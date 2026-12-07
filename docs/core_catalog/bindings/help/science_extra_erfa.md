@@ -16,7 +16,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | `ndp` | `int` | [in] resolution |
 | `angle` | `double` | [in] angle in radians |
 | `sign` | `@char` | [out] '+' or '-' |
-| `idmsf` | `c.lmx_science_extra_erfa_int_4_fff91b6e71` | [out] degrees, arcminutes, arcseconds, fraction |
+| `idmsf` | `int_array_4_parameter` | [out] degrees, arcminutes, arcseconds, fraction |
 
 ```c
 void eraA2af ( int ndp , double angle , char * sign , int idmsf [ 4 ] )
@@ -26,7 +26,7 @@ VectorMatrix/AngleOps
 
 **Native result:** `void`.
 
-**Call shape [`eraA2af`](../astro.lm2#L3628):**
+**Call shape [`eraA2af`](../astro.lm2#L3657):**
 
 ```lm2
 astro\erfa\eraA2af(input_ndp input_angle input_sign input_idmsf)
@@ -47,7 +47,7 @@ Source: [erfa.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ndp` | `int` | [in] resolution |
 | `angle` | `double` | [in] angle in radians |
 | `sign` | `@char` | [out] '+' or '-' |
-| `ihmsf` | `c.lmx_science_extra_erfa_int_4_fff91b6e71` | [out] hours, minutes, seconds, fraction |
+| `ihmsf` | `int_array_4_parameter` | [out] hours, minutes, seconds, fraction |
 
 ```c
 void eraA2tf ( int ndp , double angle , char * sign , int ihmsf [ 4 ] )
@@ -55,7 +55,7 @@ void eraA2tf ( int ndp , double angle , char * sign , int ihmsf [ 4 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraA2tf`](../astro.lm2#L3642):**
+**Call shape [`eraA2tf`](../astro.lm2#L3671):**
 
 ```lm2
 astro\erfa\eraA2tf(input_ndp input_angle input_sign input_ihmsf)
@@ -73,11 +73,11 @@ Source: [erfa.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pnat` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] natural direction to the source (unit vector) |
-| `v` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] observer barycentric velocity in units of c |
+| `pnat` | `double_array_3_parameter` | [in] natural direction to the source (unit vector) |
+| `v` | `double_array_3_parameter` | [in] observer barycentric velocity in units of c |
 | `s` | `double` | [in] distance between the Sun and the observer (au) |
 | `bm1` | `double` | [in] sqrt(1-\|v\|^2): reciprocal of Lorenz factor |
-| `ppr` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] proper direction to source (unit vector) |
+| `ppr` | `double_array_3_parameter` | [out] proper direction to source (unit vector) |
 
 ```c
 void eraAb ( double pnat [ 3 ] , double v [ 3 ] , double s , double bm1 , double ppr [ 3 ] )
@@ -87,7 +87,7 @@ Astronomy/Astrometry
 
 **Native result:** `void`.
 
-**Call shape [`eraAb`](../astro.lm2#L777):**
+**Call shape [`eraAb`](../astro.lm2#L1023):**
 
 ```lm2
 astro\erfa\eraAb(input_pnat input_v input_s input_bm1 input_ppr)
@@ -119,7 +119,7 @@ Astronomy/HorizonEquatorial
 
 **Native result:** `void`.
 
-**Call shape [`eraAe2hd`](../astro.lm2#L2749):**
+**Call shape [`eraAe2hd`](../astro.lm2#L2793):**
 
 ```lm2
 astro\erfa\eraAe2hd(input_az input_el input_phi input_ha input_dec)
@@ -143,13 +143,15 @@ Source: [erfa.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `asec` | `double` | [in] arcseconds |
 | `rad` | `@double` | [out] angle in radians |
 
+**LMX result type:** `int`.
+
 ```c
 int eraAf2a ( char s , int ideg , int iamin , double asec , double * rad )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraAf2a`](../astro.lm2#L1047):**
+**Call shape [`eraAf2a`](../astro.lm2#L589):**
 
 ```lm2
 astro\erfa\eraAf2a(input_s input_ideg input_iamin input_asec input_rad)
@@ -169,6 +171,8 @@ Source: [erfa.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `a` | `double` | [in] angle (radians) |
 
+**LMX result type:** `double`.
+
 ```c
 double eraAnp ( double a )
 ```
@@ -183,7 +187,7 @@ astro\erfa\eraAnp(-0.1)
 
 Source-grounded example from the component help. Expected result: 6.183185307179587. Execution: NOT_RUN.
 
-**Call shape [`eraAnp`](../astro.lm2#L205):**
+**Call shape [`eraAnp`](../astro.lm2#L12):**
 
 ```lm2
 astro\erfa\eraAnp(input_a)
@@ -203,13 +207,15 @@ Source: [erfa.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `a` | `double` | [in] angle (radians) |
 
+**LMX result type:** `double`.
+
 ```c
 double eraAnpm ( double a )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraAnpm`](../astro.lm2#L210):**
+**Call shape [`eraAnpm`](../astro.lm2#L17):**
 
 ```lm2
 astro\erfa\eraAnpm(input_a)
@@ -229,9 +235,9 @@ Source: [erfa.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
-| `ebpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Earth barycentric pos/vel (au, au/day) |
-| `ehp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Earth heliocentric position (au) |
-| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
+| `ebpv` | `double_array_2_by_3_parameter` | [in] Earth barycentric pos/vel (au, au/day) |
+| `ehp` | `double_array_3_parameter` | [in] Earth heliocentric position (au) |
+| `astrom` | `@eraASTROM` | [out] star-independent astrometry parameters: |
 
 ```c
 void eraApcg ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , eraASTROM * astrom )
@@ -239,7 +245,7 @@ void eraApcg ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double eh
 
 **Native result:** `void`.
 
-**Call shape [`eraApcg`](../astro.lm2#L1316):**
+**Call shape [`eraApcg`](../astro.lm2#L1410):**
 
 ```lm2
 astro\erfa\eraApcg(input_date1 input_date2 input_ebpv input_ehp input_astrom)
@@ -259,7 +265,7 @@ Source: [erfa.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
-| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [out] star-independent astrometry parameters: |
 
 ```c
 void eraApcg13 ( double date1 , double date2 , eraASTROM * astrom )
@@ -267,7 +273,7 @@ void eraApcg13 ( double date1 , double date2 , eraASTROM * astrom )
 
 **Native result:** `void`.
 
-**Call shape [`eraApcg13`](../astro.lm2#L2999):**
+**Call shape [`eraApcg13`](../astro.lm2#L3429):**
 
 ```lm2
 astro\erfa\eraApcg13(input_date1 input_date2 input_astrom)
@@ -287,12 +293,12 @@ Source: [erfa.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
-| `ebpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Earth barycentric position/velocity (au, au/day) |
-| `ehp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Earth heliocentric position (au) |
+| `ebpv` | `double_array_2_by_3_parameter` | [in] Earth barycentric position/velocity (au, au/day) |
+| `ehp` | `double_array_3_parameter` | [in] Earth heliocentric position (au) |
 | `x` | `double` | [in] CIP X,Y (components of unit vector) (argument 1 of the source group `x, y`). |
 | `y` | `double` | [in] CIP X,Y (components of unit vector) (argument 2 of the source group `x, y`). |
 | `s` | `double` | [in] the CIO locator s (radians) |
-| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [out] star-independent astrometry parameters: |
 
 ```c
 void eraApci ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , double x , double y , double s , eraASTROM * astrom )
@@ -300,7 +306,7 @@ void eraApci ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double eh
 
 **Native result:** `void`.
 
-**Call shape [`eraApci`](../astro.lm2#L1380):**
+**Call shape [`eraApci`](../astro.lm2#L1393):**
 
 ```lm2
 astro\erfa\eraApci(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_astrom)
@@ -320,7 +326,7 @@ Source: [erfa.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
-| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [out] star-independent astrometry parameters: |
 | `eo` | `@double` | [out] equation of the origins (ERA-GST, radians) |
 
 ```c
@@ -329,7 +335,7 @@ void eraApci13 ( double date1 , double date2 , eraASTROM * astrom , double * eo 
 
 **Native result:** `void`.
 
-**Call shape [`eraApci13`](../astro.lm2#L3047):**
+**Call shape [`eraApci13`](../astro.lm2#L3477):**
 
 ```lm2
 astro\erfa\eraApci13(input_date1 input_date2 input_astrom input_eo)
@@ -349,8 +355,8 @@ Source: [erfa.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
-| `ebpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Earth barycentric PV (au, au/day, Note 2) |
-| `ehp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Earth heliocentric P (au, Note 2) |
+| `ebpv` | `double_array_2_by_3_parameter` | [in] Earth barycentric PV (au, au/day, Note 2) |
+| `ehp` | `double_array_3_parameter` | [in] Earth heliocentric P (au, Note 2) |
 | `x` | `double` | [in] CIP X,Y (components of unit vector) (argument 1 of the source group `x, y`). |
 | `y` | `double` | [in] CIP X,Y (components of unit vector) (argument 2 of the source group `x, y`). |
 | `s` | `double` | [in] the CIO locator s (radians) |
@@ -363,7 +369,7 @@ Source: [erfa.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `sp` | `double` | [in] the TIO locator s' (radians, Note 4) |
 | `refa` | `double` | [in] refraction constant A (radians, Note 5) |
 | `refb` | `double` | [in] refraction constant B (radians, Note 5) |
-| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [out] star-independent astrometry parameters: |
 
 ```c
 void eraApco ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , double x , double y , double s , double theta , double elong , double phi , double hm , double xp , double yp , double sp , double refa , double refb , eraASTROM * astrom )
@@ -371,7 +377,7 @@ void eraApco ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double eh
 
 **Native result:** `void`.
 
-**Call shape [`eraApco`](../astro.lm2#L1357):**
+**Call shape [`eraApco`](../astro.lm2#L1370):**
 
 ```lm2
 astro\erfa\eraApco(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_theta input_elong input_phi input_hm input_xp input_yp input_sp input_refa input_refb input_astrom)
@@ -401,8 +407,10 @@ Source: [erfa.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `tc` | `double` | [in] ambient temperature at the observer (deg C) |
 | `rh` | `double` | [in] relative humidity at the observer (range 0-1) |
 | `wl` | `double` | [in] wavelength (micrometers, Note 7) |
-| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [out] star-independent astrometry parameters: |
 | `eo` | `@double` | [out] equation of the origins (ERA-GST, radians) |
+
+**LMX result type:** `int`.
 
 ```c
 int eraApco13 ( double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , eraASTROM * astrom , double * eo )
@@ -410,7 +418,7 @@ int eraApco13 ( double utc1 , double utc2 , double dut1 , double elong , double 
 
 **Native result:** `int`.
 
-**Call shape [`eraApco13`](../astro.lm2#L1994):**
+**Call shape [`eraApco13`](../astro.lm2#L2130):**
 
 ```lm2
 astro\erfa\eraApco13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom input_eo)
@@ -430,10 +438,10 @@ Source: [erfa.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] observer's geocentric pos/vel (m, m/s) |
-| `ebpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Earth barycentric PV (au, au/day) |
-| `ehp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Earth heliocentric P (au) |
-| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
+| `pv` | `double_array_2_by_3_parameter` | [in] observer's geocentric pos/vel (m, m/s) |
+| `ebpv` | `double_array_2_by_3_parameter` | [in] Earth barycentric PV (au, au/day) |
+| `ehp` | `double_array_3_parameter` | [in] Earth heliocentric P (au) |
+| `astrom` | `@eraASTROM` | [out] star-independent astrometry parameters: |
 
 ```c
 void eraApcs ( double date1 , double date2 , double pv [ 2 ] [ 3 ] , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , eraASTROM * astrom )
@@ -441,7 +449,7 @@ void eraApcs ( double date1 , double date2 , double pv [ 2 ] [ 3 ] , double ebpv
 
 **Native result:** `void`.
 
-**Call shape [`eraApcs`](../astro.lm2#L1299):**
+**Call shape [`eraApcs`](../astro.lm2#L1298):**
 
 ```lm2
 astro\erfa\eraApcs(input_date1 input_date2 input_pv input_ebpv input_ehp input_astrom)
@@ -461,8 +469,8 @@ Source: [erfa.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `date1` | `double` | [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TDB as a 2-part Julian Date; the date is `date1 + date2`. |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] observer's geocentric pos/vel |
-| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
+| `pv` | `double_array_2_by_3_parameter` | [in] observer's geocentric pos/vel |
+| `astrom` | `@eraASTROM` | [out] star-independent astrometry parameters: |
 
 ```c
 void eraApcs13 ( double date1 , double date2 , double pv [ 2 ] [ 3 ] , eraASTROM * astrom )
@@ -470,7 +478,7 @@ void eraApcs13 ( double date1 , double date2 , double pv [ 2 ] [ 3 ] , eraASTROM
 
 **Native result:** `void`.
 
-**Call shape [`eraApcs13`](../astro.lm2#L1395):**
+**Call shape [`eraApcs13`](../astro.lm2#L1425):**
 
 ```lm2
 astro\erfa\eraApcs13(input_date1 input_date2 input_pv input_astrom)
@@ -489,7 +497,7 @@ Source: [erfa.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `theta` | `double` | [in] Earth rotation angle (radians, Note 2) |
-| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [in] star-independent astrometry parameters: |
 
 ```c
 void eraAper ( double theta , eraASTROM * astrom )
@@ -497,7 +505,7 @@ void eraAper ( double theta , eraASTROM * astrom )
 
 **Native result:** `void`.
 
-**Call shape [`eraAper`](../astro.lm2#L3518):**
+**Call shape [`eraAper`](../astro.lm2#L3589):**
 
 ```lm2
 astro\erfa\eraAper(input_theta input_astrom)
@@ -517,7 +525,7 @@ Source: [erfa.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `ut11` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
 | `ut12` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
-| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [in] star-independent astrometry parameters: |
 
 ```c
 void eraAper13 ( double ut11 , double ut12 , eraASTROM * astrom )
@@ -525,7 +533,7 @@ void eraAper13 ( double ut11 , double ut12 , eraASTROM * astrom )
 
 **Native result:** `void`.
 
-**Call shape [`eraAper13`](../astro.lm2#L3011):**
+**Call shape [`eraAper13`](../astro.lm2#L3441):**
 
 ```lm2
 astro\erfa\eraAper13(input_ut11 input_ut12 input_astrom)
@@ -552,7 +560,7 @@ Source: [erfa.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `yp` | `double` | [in] polar motion coordinates (radians, Note 3) (argument 2 of the source group `xp, yp`). |
 | `refa` | `double` | [in] refraction constant A (radians, Note 4) |
 | `refb` | `double` | [in] refraction constant B (radians, Note 4) |
-| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [out] star-independent astrometry parameters: |
 
 ```c
 void eraApio ( double sp , double theta , double elong , double phi , double hm , double xp , double yp , double refa , double refb , eraASTROM * astrom )
@@ -560,7 +568,7 @@ void eraApio ( double sp , double theta , double elong , double phi , double hm 
 
 **Native result:** `void`.
 
-**Call shape [`eraApio`](../astro.lm2#L2217):**
+**Call shape [`eraApio`](../astro.lm2#L2247):**
 
 ```lm2
 astro\erfa\eraApio(input_sp input_theta input_elong input_phi input_hm input_xp input_yp input_refa input_refb input_astrom)
@@ -590,7 +598,9 @@ Source: [erfa.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `tc` | `double` | [in] ambient temperature at the observer (deg C) |
 | `rh` | `double` | [in] relative humidity at the observer (range 0-1) |
 | `wl` | `double` | [in] wavelength (micrometers, Note 7) |
-| `astrom` | `@c.eraASTROM` | [out] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [out] star-independent astrometry parameters: |
+
+**LMX result type:** `int`.
 
 ```c
 int eraApio13 ( double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , eraASTROM * astrom )
@@ -598,7 +608,7 @@ int eraApio13 ( double utc1 , double utc2 , double dut1 , double elong , double 
 
 **Native result:** `int`.
 
-**Call shape [`eraApio13`](../astro.lm2#L2134):**
+**Call shape [`eraApio13`](../astro.lm2#L2220):**
 
 ```lm2
 astro\erfa\eraApio13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom)
@@ -633,7 +643,7 @@ void eraAtcc13 ( double rc , double dc , double pr , double pd , double px , dou
 
 **Native result:** `void`.
 
-**Call shape [`eraAtcc13`](../astro.lm2#L2273):**
+**Call shape [`eraAtcc13`](../astro.lm2#L2303):**
 
 ```lm2
 astro\erfa\eraAtcc13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ra input_da)
@@ -657,7 +667,7 @@ Source: [erfa.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `pd` | `double` | [in] Dec proper motion (radians/year) |
 | `px` | `double` | [in] parallax (arcsec) |
 | `rv` | `double` | [in] radial velocity (km/s, +ve if receding) |
-| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [in] star-independent astrometry parameters: |
 | `ra` | `@double` | [out] ICRS astrometric RA (radians) |
 | `da` | `@double` | [out] ICRS astrometric Dec (radians) |
 
@@ -667,7 +677,7 @@ void eraAtccq ( double rc , double dc , double pr , double pd , double px , doub
 
 **Native result:** `void`.
 
-**Call shape [`eraAtccq`](../astro.lm2#L2327):**
+**Call shape [`eraAtccq`](../astro.lm2#L2487):**
 
 ```lm2
 astro\erfa\eraAtccq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ra input_da)
@@ -703,7 +713,7 @@ void eraAtci13 ( double rc , double dc , double pr , double pd , double px , dou
 
 **Native result:** `void`.
 
-**Call shape [`eraAtci13`](../astro.lm2#L2246):**
+**Call shape [`eraAtci13`](../astro.lm2#L2276):**
 
 ```lm2
 astro\erfa\eraAtci13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ri input_di input_eo)
@@ -727,7 +737,7 @@ Source: [erfa.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `pd` | `double` | [in] Dec proper motion (radians/year) |
 | `px` | `double` | [in] parallax (arcsec) |
 | `rv` | `double` | [in] radial velocity (km/s, +ve if receding) |
-| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [in] star-independent astrometry parameters: |
 | `ri` | `@double` | [out] CIRS RA (radians) |
 | `di` | `@double` | [out] CIRS Dec (radians) |
 
@@ -737,7 +747,7 @@ void eraAtciq ( double rc , double dc , double pr , double pd , double px , doub
 
 **Native result:** `void`.
 
-**Call shape [`eraAtciq`](../astro.lm2#L2351):**
+**Call shape [`eraAtciq`](../astro.lm2#L2511):**
 
 ```lm2
 astro\erfa\eraAtciq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ri input_di)
@@ -761,9 +771,9 @@ Source: [erfa.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `pd` | `double` | [in] Dec proper motion (radians/year) |
 | `px` | `double` | [in] parallax (arcsec) |
 | `rv` | `double` | [in] radial velocity (km/s, +ve if receding) |
-| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [in] star-independent astrometry parameters: |
 | `n` | `int` | [in] number of bodies |
-| `b` | `c.lmx_science_extra_erfa_eraLDBODY_6042e8b6d2` | [in] data for each of the n bodies: |
+| `b` | `eraLDBODY_array` | [in] data for each of the n bodies: |
 | `ri` | `@double` | [out] CIRS RA (radians) |
 | `di` | `@double` | [out] CIRS Dec (radians) |
 
@@ -773,7 +783,7 @@ void eraAtciqn ( double rc , double dc , double pr , double pd , double px , dou
 
 **Native result:** `void`.
 
-**Call shape [`eraAtciqn`](../astro.lm2#L2302):**
+**Call shape [`eraAtciqn`](../astro.lm2#L2462):**
 
 ```lm2
 astro\erfa\eraAtciqn(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_n input_b input_ri input_di)
@@ -793,7 +803,7 @@ Source: [erfa.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `rc` | `double` | [in] ICRS astrometric RA (radians) |
 | `dc` | `double` | [in] ICRS astrometric Dec (radians) |
-| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [in] star-independent astrometry parameters: |
 | `ri` | `@double` | [out] CIRS RA (radians) |
 | `di` | `@double` | [out] CIRS Dec (radians) |
 
@@ -803,7 +813,7 @@ void eraAtciqz ( double rc , double dc , eraASTROM * astrom , double * ri , doub
 
 **Native result:** `void`.
 
-**Call shape [`eraAtciqz`](../astro.lm2#L3064):**
+**Call shape [`eraAtciqz`](../astro.lm2#L3494):**
 
 ```lm2
 astro\erfa\eraAtciqz(input_rc input_dc input_astrom input_ri input_di)
@@ -846,13 +856,15 @@ Source: [erfa.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `rob` | `@double` | [out] observed right ascension (CIO-based, radians) |
 | `eo` | `@double` | [out] equation of the origins (ERA-GST, radians) |
 
+**LMX result type:** `int`.
+
 ```c
 int eraAtco13 ( double rc , double dc , double pr , double pd , double px , double rv , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * aob , double * zob , double * hob , double * dob , double * rob , double * eo )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraAtco13`](../astro.lm2#L2190):**
+**Call shape [`eraAtco13`](../astro.lm2#L2186):**
 
 ```lm2
 astro\erfa\eraAtco13(input_rc input_dc input_pr input_pd input_px input_rv input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob input_eo)
@@ -884,7 +896,7 @@ void eraAtic13 ( double ri , double di , double date1 , double date2 , double * 
 
 **Native result:** `void`.
 
-**Call shape [`eraAtic13`](../astro.lm2#L2684):**
+**Call shape [`eraAtic13`](../astro.lm2#L2724):**
 
 ```lm2
 astro\erfa\eraAtic13(input_ri input_di input_date1 input_date2 input_rc input_dc input_eo)
@@ -904,7 +916,7 @@ Source: [erfa.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `ri` | `double` | [in] CIRS RA (radians) |
 | `di` | `double` | [in] CIRS Dec (radians) |
-| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [in] star-independent astrometry parameters: |
 | `rc` | `@double` | [out] ICRS astrometric RA (radians) |
 | `dc` | `@double` | [out] ICRS astrometric Dec (radians) |
 
@@ -914,7 +926,7 @@ void eraAticq ( double ri , double di , eraASTROM * astrom , double * rc , doubl
 
 **Native result:** `void`.
 
-**Call shape [`eraAticq`](../astro.lm2#L3080):**
+**Call shape [`eraAticq`](../astro.lm2#L3510):**
 
 ```lm2
 astro\erfa\eraAticq(input_ri input_di input_astrom input_rc input_dc)
@@ -934,9 +946,9 @@ Source: [erfa.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `ri` | `double` | [in] CIRS RA (radians) |
 | `di` | `double` | [in] CIRS Dec (radians) |
-| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [in] star-independent astrometry parameters: |
 | `n` | `int` | [in] number of bodies |
-| `b` | `c.lmx_science_extra_erfa_eraLDBODY_6042e8b6d2` | [in] data for each of the n bodies: |
+| `b` | `eraLDBODY_array` | [in] data for each of the n bodies: |
 | `rc` | `@double` | [out] ICRS astrometric RA (radians) |
 | `dc` | `@double` | [out] ICRS astrometric Dec (radians) |
 
@@ -946,7 +958,7 @@ void eraAticqn ( double ri , double di , eraASTROM * astrom , int n , eraLDBODY 
 
 **Native result:** `void`.
 
-**Call shape [`eraAticqn`](../astro.lm2#L3032):**
+**Call shape [`eraAticqn`](../astro.lm2#L3462):**
 
 ```lm2
 astro\erfa\eraAticqn(input_ri input_di input_astrom input_n input_b input_rc input_dc)
@@ -984,13 +996,15 @@ Source: [erfa.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `dob` | `@double` | [out] observed declination (radians) |
 | `rob` | `@double` | [out] observed right ascension (CIO-based, radians) |
 
+**LMX result type:** `int`.
+
 ```c
 int eraAtio13 ( double ri , double di , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * aob , double * zob , double * hob , double * dob , double * rob )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraAtio13`](../astro.lm2#L2100):**
+**Call shape [`eraAtio13`](../astro.lm2#L2094):**
 
 ```lm2
 astro\erfa\eraAtio13(input_ri input_di input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob)
@@ -1010,7 +1024,7 @@ Source: [erfa.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `ri` | `double` | [in] CIRS right ascension |
 | `di` | `double` | [in] CIRS declination |
-| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [in] star-independent astrometry parameters: |
 | `aob` | `@double` | [out] observed azimuth (radians: N=0,E=90) |
 | `zob` | `@double` | [out] observed zenith distance (radians) |
 | `hob` | `@double` | [out] observed hour angle (radians) |
@@ -1023,7 +1037,7 @@ void eraAtioq ( double ri , double di , eraASTROM * astrom , double * aob , doub
 
 **Native result:** `void`.
 
-**Call shape [`eraAtioq`](../astro.lm2#L3103):**
+**Call shape [`eraAtioq`](../astro.lm2#L3533):**
 
 ```lm2
 astro\erfa\eraAtioq(input_ri input_di input_astrom input_aob input_zob input_hob input_dob input_rob)
@@ -1041,7 +1055,7 @@ Source: [erfa.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `c.lmx_science_extra_erfa_readonly_char_307e5c8482` | [in] type of coordinates - "R", "H" or "A" |
+| `type` | `const_char_ptr` | [in] type of coordinates - "R", "H" or "A" |
 | `ob1` | `double` | [in] observed Az, HA or RA (radians; Az is N=0,E=90) |
 | `ob2` | `double` | [in] observed ZD or Dec (radians) |
 | `utc1` | `double` | [in] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
@@ -1059,13 +1073,15 @@ Source: [erfa.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `rc` | `@double` | [out] ICRS astrometric RA (radians) |
 | `dc` | `@double` | [out] ICRS astrometric Dec (radians) |
 
+**LMX result type:** `int`.
+
 ```c
 int eraAtoc13 ( const char * type , double ob1 , double ob2 , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * rc , double * dc )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraAtoc13`](../astro.lm2#L937):**
+**Call shape [`eraAtoc13`](../astro.lm2#L665):**
 
 ```lm2
 astro\erfa\eraAtoc13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_rc input_dc)
@@ -1083,7 +1099,7 @@ Source: [erfa.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `c.lmx_science_extra_erfa_readonly_char_307e5c8482` | [in] type of coordinates - "R", "H" or "A" |
+| `type` | `const_char_ptr` | [in] type of coordinates - "R", "H" or "A" |
 | `ob1` | `double` | [in] observed Az, HA or RA (radians; Az is N=0,E=90) |
 | `ob2` | `double` | [in] observed ZD or Dec (radians) |
 | `utc1` | `double` | [in] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
@@ -1101,13 +1117,15 @@ Source: [erfa.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ri` | `@double` | [out] CIRS right ascension (CIO-based, radians) |
 | `di` | `@double` | [out] CIRS declination (radians) |
 
+**LMX result type:** `int`.
+
 ```c
 int eraAtoi13 ( const char * type , double ob1 , double ob2 , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * ri , double * di )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraAtoi13`](../astro.lm2#L978):**
+**Call shape [`eraAtoi13`](../astro.lm2#L706):**
 
 ```lm2
 astro\erfa\eraAtoi13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_ri input_di)
@@ -1125,10 +1143,10 @@ Source: [erfa.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `c.lmx_science_extra_erfa_readonly_char_307e5c8482` | [in] type of coordinates: "R", "H" or "A" |
+| `type` | `const_char_ptr` | [in] type of coordinates: "R", "H" or "A" |
 | `ob1` | `double` | [in] observed Az, HA or RA (radians; Az is N=0,E=90) |
 | `ob2` | `double` | [in] observed ZD or Dec (radians) |
-| `astrom` | `@c.eraASTROM` | [in] star-independent astrometry parameters: |
+| `astrom` | `@eraASTROM` | [in] star-independent astrometry parameters: |
 | `ri` | `@double` | [out] CIRS right ascension (CIO-based, radians) |
 | `di` | `@double` | [out] CIRS declination (radians) |
 
@@ -1138,7 +1156,7 @@ void eraAtoiq ( const char * type , double ob1 , double ob2 , eraASTROM * astrom
 
 **Native result:** `void`.
 
-**Call shape [`eraAtoiq`](../astro.lm2#L895):**
+**Call shape [`eraAtoiq`](../astro.lm2#L725):**
 
 ```lm2
 astro\erfa\eraAtoiq(input_type input_ob1 input_ob2 input_astrom input_ri input_di)
@@ -1168,7 +1186,7 @@ Astronomy/PrecNutPolar
 
 **Native result:** `void`.
 
-**Call shape [`eraBi00`](../astro.lm2#L3770):**
+**Call shape [`eraBi00`](../astro.lm2#L3816):**
 
 ```lm2
 astro\erfa\eraBi00(input_dpsibi input_depsbi input_dra)
@@ -1188,9 +1206,9 @@ Source: [erfa.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
-| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] frame bias matrix |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
+| `rb` | `double_array_3_by_3_parameter` | [out] frame bias matrix |
+| `rp` | `double_array_3_by_3_parameter` | [out] precession matrix |
+| `rbp` | `double_array_3_by_3_parameter` | [out] bias-precession matrix |
 
 ```c
 void eraBp00 ( double date1 , double date2 , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] )
@@ -1198,7 +1216,7 @@ void eraBp00 ( double date1 , double date2 , double rb [ 3 ] [ 3 ] , double rp [
 
 **Native result:** `void`.
 
-**Call shape [`eraBp00`](../astro.lm2#L1573):**
+**Call shape [`eraBp00`](../astro.lm2#L1603):**
 
 ```lm2
 astro\erfa\eraBp00(input_date1 input_date2 input_rb input_rp input_rbp)
@@ -1218,9 +1236,9 @@ Source: [erfa.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
-| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] frame bias matrix |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
+| `rb` | `double_array_3_by_3_parameter` | [out] frame bias matrix |
+| `rp` | `double_array_3_by_3_parameter` | [out] precession matrix |
+| `rbp` | `double_array_3_by_3_parameter` | [out] bias-precession matrix |
 
 ```c
 void eraBp06 ( double date1 , double date2 , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] )
@@ -1228,7 +1246,7 @@ void eraBp06 ( double date1 , double date2 , double rb [ 3 ] [ 3 ] , double rp [
 
 **Native result:** `void`.
 
-**Call shape [`eraBp06`](../astro.lm2#L1582):**
+**Call shape [`eraBp06`](../astro.lm2#L1612):**
 
 ```lm2
 astro\erfa\eraBp06(input_date1 input_date2 input_rb input_rp input_rbp)
@@ -1246,7 +1264,7 @@ Source: [erfa.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] celestial-to-true matrix |
+| `rbpn` | `double_array_3_by_3_parameter` | [in] celestial-to-true matrix |
 | `x` | `@double` | [out] Celestial Intermediate Pole (argument 1 of the source group `x, y`). |
 | `y` | `@double` | [out] Celestial Intermediate Pole (argument 2 of the source group `x, y`). |
 
@@ -1256,7 +1274,7 @@ void eraBpn2xy ( double rbpn [ 3 ] [ 3 ] , double * x , double * y )
 
 **Native result:** `void`.
 
-**Call shape [`eraBpn2xy`](../astro.lm2#L748):**
+**Call shape [`eraBpn2xy`](../astro.lm2#L983):**
 
 ```lm2
 astro\erfa\eraBpn2xy(input_rbpn input_x input_y)
@@ -1276,7 +1294,7 @@ Source: [erfa.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
-| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-intermediate matrix |
+| `rc2i` | `double_array_3_by_3_parameter` | [out] celestial-to-intermediate matrix |
 
 ```c
 void eraC2i00a ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
@@ -1284,7 +1302,7 @@ void eraC2i00a ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraC2i00a`](../astro.lm2#L1446):**
+**Call shape [`eraC2i00a`](../astro.lm2#L1476):**
 
 ```lm2
 astro\erfa\eraC2i00a(input_date1 input_date2 input_rc2i)
@@ -1304,7 +1322,7 @@ Source: [erfa.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
-| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-intermediate matrix |
+| `rc2i` | `double_array_3_by_3_parameter` | [out] celestial-to-intermediate matrix |
 
 ```c
 void eraC2i00b ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
@@ -1312,7 +1330,7 @@ void eraC2i00b ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraC2i00b`](../astro.lm2#L1453):**
+**Call shape [`eraC2i00b`](../astro.lm2#L1483):**
 
 ```lm2
 astro\erfa\eraC2i00b(input_date1 input_date2 input_rc2i)
@@ -1332,7 +1350,7 @@ Source: [erfa.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
-| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-intermediate matrix |
+| `rc2i` | `double_array_3_by_3_parameter` | [out] celestial-to-intermediate matrix |
 
 ```c
 void eraC2i06a ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
@@ -1340,7 +1358,7 @@ void eraC2i06a ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraC2i06a`](../astro.lm2#L1460):**
+**Call shape [`eraC2i06a`](../astro.lm2#L1490):**
 
 ```lm2
 astro\erfa\eraC2i06a(input_date1 input_date2 input_rc2i)
@@ -1360,8 +1378,8 @@ Source: [erfa.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] celestial-to-true matrix |
-| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-intermediate matrix |
+| `rbpn` | `double_array_3_by_3_parameter` | [in] celestial-to-true matrix |
+| `rc2i` | `double_array_3_by_3_parameter` | [out] celestial-to-intermediate matrix |
 
 ```c
 void eraC2ibpn ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] , double rc2i [ 3 ] [ 3 ] )
@@ -1369,7 +1387,7 @@ void eraC2ibpn ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] , double 
 
 **Native result:** `void`.
 
-**Call shape [`eraC2ibpn`](../astro.lm2#L1556):**
+**Call shape [`eraC2ibpn`](../astro.lm2#L1586):**
 
 ```lm2
 astro\erfa\eraC2ibpn(input_date1 input_date2 input_rbpn input_rc2i)
@@ -1391,7 +1409,7 @@ Source: [erfa.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `x` | `double` | [in] Celestial Intermediate Pole (argument 1 of the source group `x, y`). |
 | `y` | `double` | [in] Celestial Intermediate Pole (argument 2 of the source group `x, y`). |
-| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-intermediate matrix |
+| `rc2i` | `double_array_3_by_3_parameter` | [out] celestial-to-intermediate matrix |
 
 ```c
 void eraC2ixy ( double date1 , double date2 , double x , double y , double rc2i [ 3 ] [ 3 ] )
@@ -1399,7 +1417,7 @@ void eraC2ixy ( double date1 , double date2 , double x , double y , double rc2i 
 
 **Native result:** `void`.
 
-**Call shape [`eraC2ixy`](../astro.lm2#L1723):**
+**Call shape [`eraC2ixy`](../astro.lm2#L1753):**
 
 ```lm2
 astro\erfa\eraC2ixy(input_date1 input_date2 input_x input_y input_rc2i)
@@ -1420,7 +1438,7 @@ Source: [erfa.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `x` | `double` | [in] Celestial Intermediate Pole (argument 1 of the source group `x, y`). |
 | `y` | `double` | [in] Celestial Intermediate Pole (argument 2 of the source group `x, y`). |
 | `s` | `double` | [in] the CIO locator s |
-| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-intermediate matrix |
+| `rc2i` | `double_array_3_by_3_parameter` | [out] celestial-to-intermediate matrix |
 
 ```c
 void eraC2ixys ( double x , double y , double s , double rc2i [ 3 ] [ 3 ] )
@@ -1428,7 +1446,7 @@ void eraC2ixys ( double x , double y , double s , double rc2i [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraC2ixys`](../astro.lm2#L1677):**
+**Call shape [`eraC2ixys`](../astro.lm2#L1707):**
 
 ```lm2
 astro\erfa\eraC2ixys(input_x input_y input_s input_rc2i)
@@ -1446,7 +1464,7 @@ Source: [erfa.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
+| `p` | `double_array_3_parameter` | [in] p-vector |
 | `theta` | `@double` | [out] longitude angle (radians) |
 | `phi` | `@double` | [out] latitude angle (radians) |
 
@@ -1458,7 +1476,7 @@ VectorMatrix/SphericalCartesian
 
 **Native result:** `void`.
 
-**Call shape [`eraC2s`](../astro.lm2#L861):**
+**Call shape [`eraC2s`](../astro.lm2#L1096):**
 
 ```lm2
 astro\erfa\eraC2s(input_p input_theta input_phi)
@@ -1482,7 +1500,7 @@ Source: [erfa.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
 | `xp` | `double` | [in] CIP coordinates (radians, Note 2) (argument 1 of the source group `xp, yp`). |
 | `yp` | `double` | [in] CIP coordinates (radians, Note 2) (argument 2 of the source group `xp, yp`). |
-| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-terrestrial matrix |
+| `rc2t` | `double_array_3_by_3_parameter` | [out] celestial-to-terrestrial matrix |
 
 ```c
 void eraC2t00a ( double tta , double ttb , double uta , double utb , double xp , double yp , double rc2t [ 3 ] [ 3 ] )
@@ -1490,7 +1508,7 @@ void eraC2t00a ( double tta , double ttb , double uta , double utb , double xp ,
 
 **Native result:** `void`.
 
-**Call shape [`eraC2t00a`](../astro.lm2#L1839):**
+**Call shape [`eraC2t00a`](../astro.lm2#L1869):**
 
 ```lm2
 astro\erfa\eraC2t00a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
@@ -1514,7 +1532,7 @@ Source: [erfa.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
 | `xp` | `double` | [in] coordinates of the pole (radians, Note 2) (argument 1 of the source group `xp, yp`). |
 | `yp` | `double` | [in] coordinates of the pole (radians, Note 2) (argument 2 of the source group `xp, yp`). |
-| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-terrestrial matrix |
+| `rc2t` | `double_array_3_by_3_parameter` | [out] celestial-to-terrestrial matrix |
 
 ```c
 void eraC2t00b ( double tta , double ttb , double uta , double utb , double xp , double yp , double rc2t [ 3 ] [ 3 ] )
@@ -1522,7 +1540,7 @@ void eraC2t00b ( double tta , double ttb , double uta , double utb , double xp ,
 
 **Native result:** `void`.
 
-**Call shape [`eraC2t00b`](../astro.lm2#L1850):**
+**Call shape [`eraC2t00b`](../astro.lm2#L1880):**
 
 ```lm2
 astro\erfa\eraC2t00b(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
@@ -1546,7 +1564,7 @@ Source: [erfa.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
 | `xp` | `double` | [in] coordinates of the pole (radians, Note 2) (argument 1 of the source group `xp, yp`). |
 | `yp` | `double` | [in] coordinates of the pole (radians, Note 2) (argument 2 of the source group `xp, yp`). |
-| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-terrestrial matrix |
+| `rc2t` | `double_array_3_by_3_parameter` | [out] celestial-to-terrestrial matrix |
 
 ```c
 void eraC2t06a ( double tta , double ttb , double uta , double utb , double xp , double yp , double rc2t [ 3 ] [ 3 ] )
@@ -1554,7 +1572,7 @@ void eraC2t06a ( double tta , double ttb , double uta , double utb , double xp ,
 
 **Native result:** `void`.
 
-**Call shape [`eraC2t06a`](../astro.lm2#L1861):**
+**Call shape [`eraC2t06a`](../astro.lm2#L1891):**
 
 ```lm2
 astro\erfa\eraC2t06a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
@@ -1572,10 +1590,10 @@ Source: [erfa.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] celestial-to-intermediate matrix |
+| `rc2i` | `double_array_3_by_3_parameter` | [in] celestial-to-intermediate matrix |
 | `era` | `double` | [in] Earth rotation angle (radians) |
-| `rpom` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] polar-motion matrix |
-| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-terrestrial matrix |
+| `rpom` | `double_array_3_by_3_parameter` | [in] polar-motion matrix |
+| `rc2t` | `double_array_3_by_3_parameter` | [out] celestial-to-terrestrial matrix |
 
 ```c
 void eraC2tcio ( double rc2i [ 3 ] [ 3 ] , double era , double rpom [ 3 ] [ 3 ] , double rc2t [ 3 ] [ 3 ] )
@@ -1583,7 +1601,7 @@ void eraC2tcio ( double rc2i [ 3 ] [ 3 ] , double era , double rpom [ 3 ] [ 3 ] 
 
 **Native result:** `void`.
 
-**Call shape [`eraC2tcio`](../astro.lm2#L735):**
+**Call shape [`eraC2tcio`](../astro.lm2#L970):**
 
 ```lm2
 astro\erfa\eraC2tcio(input_rc2i input_era input_rpom input_rc2t)
@@ -1601,10 +1619,10 @@ Source: [erfa.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] celestial-to-true matrix |
+| `rbpn` | `double_array_3_by_3_parameter` | [in] celestial-to-true matrix |
 | `gst` | `double` | [in] Greenwich (apparent) Sidereal Time (radians) |
-| `rpom` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] polar-motion matrix |
-| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-terrestrial matrix |
+| `rpom` | `double_array_3_by_3_parameter` | [in] polar-motion matrix |
+| `rc2t` | `double_array_3_by_3_parameter` | [out] celestial-to-terrestrial matrix |
 
 ```c
 void eraC2teqx ( double rbpn [ 3 ] [ 3 ] , double gst , double rpom [ 3 ] [ 3 ] , double rc2t [ 3 ] [ 3 ] )
@@ -1612,7 +1630,7 @@ void eraC2teqx ( double rbpn [ 3 ] [ 3 ] , double gst , double rpom [ 3 ] [ 3 ] 
 
 **Native result:** `void`.
 
-**Call shape [`eraC2teqx`](../astro.lm2#L721):**
+**Call shape [`eraC2teqx`](../astro.lm2#L956):**
 
 ```lm2
 astro\erfa\eraC2teqx(input_rbpn input_gst input_rpom input_rc2t)
@@ -1638,7 +1656,7 @@ Source: [erfa.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `deps` | `double` | [in] nutation (argument 2 of the source group `dpsi, deps`). |
 | `xp` | `double` | [in] coordinates of the pole (radians, Note 3) (argument 1 of the source group `xp, yp`). |
 | `yp` | `double` | [in] coordinates of the pole (radians, Note 3) (argument 2 of the source group `xp, yp`). |
-| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-terrestrial matrix |
+| `rc2t` | `double_array_3_by_3_parameter` | [out] celestial-to-terrestrial matrix |
 
 ```c
 void eraC2tpe ( double tta , double ttb , double uta , double utb , double dpsi , double deps , double xp , double yp , double rc2t [ 3 ] [ 3 ] )
@@ -1646,7 +1664,7 @@ void eraC2tpe ( double tta , double ttb , double uta , double utb , double dpsi 
 
 **Native result:** `void`.
 
-**Call shape [`eraC2tpe`](../astro.lm2#L1934):**
+**Call shape [`eraC2tpe`](../astro.lm2#L1964):**
 
 ```lm2
 astro\erfa\eraC2tpe(input_tta input_ttb input_uta input_utb input_dpsi input_deps input_xp input_yp input_rc2t)
@@ -1672,7 +1690,7 @@ Source: [erfa.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `y` | `double` | [in] Celestial Intermediate Pole (argument 2 of the source group `x, y`). |
 | `xp` | `double` | [in] coordinates of the pole (radians, Note 3) (argument 1 of the source group `xp, yp`). |
 | `yp` | `double` | [in] coordinates of the pole (radians, Note 3) (argument 2 of the source group `xp, yp`). |
-| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] celestial-to-terrestrial matrix |
+| `rc2t` | `double_array_3_by_3_parameter` | [out] celestial-to-terrestrial matrix |
 
 ```c
 void eraC2txy ( double tta , double ttb , double uta , double utb , double x , double y , double xp , double yp , double rc2t [ 3 ] [ 3 ] )
@@ -1680,7 +1698,7 @@ void eraC2txy ( double tta , double ttb , double uta , double utb , double x , d
 
 **Native result:** `void`.
 
-**Call shape [`eraC2txy`](../astro.lm2#L1958):**
+**Call shape [`eraC2txy`](../astro.lm2#L1988):**
 
 ```lm2
 astro\erfa\eraC2txy(input_tta input_ttb input_uta input_utb input_x input_y input_xp input_yp input_rc2t)
@@ -1704,6 +1722,8 @@ Source: [erfa.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `djm0` | `@double` | [out] MJD zero-point: always 2400000.5 |
 | `djm` | `@double` | [out] Modified Julian Date for 0 hrs |
 
+**LMX result type:** `int`.
+
 ```c
 int eraCal2jd ( int iy , int im , int id , double * djm0 , double * djm )
 ```
@@ -1712,7 +1732,7 @@ Astronomy/Calendars
 
 **Native result:** `int`.
 
-**Call shape [`eraCal2jd`](../astro.lm2#L3693):**
+**Call shape [`eraCal2jd`](../astro.lm2#L3739):**
 
 ```lm2
 astro\erfa\eraCal2jd(input_iy input_im input_id input_djm0 input_djm)
@@ -1730,8 +1750,8 @@ Source: [erfa.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector to be copied |
-| `c` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] copy |
+| `p` | `double_array_3_parameter` | [in] p-vector to be copied |
+| `c` | `double_array_3_parameter` | [out] copy |
 
 ```c
 void eraCp ( double p [ 3 ] , double c [ 3 ] )
@@ -1741,7 +1761,7 @@ VectorMatrix/CopyExtendExtract
 
 **Native result:** `void`.
 
-**Call shape [`eraCp`](../astro.lm2#L195):**
+**Call shape [`eraCp`](../astro.lm2#L541):**
 
 ```lm2
 astro\erfa\eraCp(input_p input_c)
@@ -1759,8 +1779,8 @@ Source: [erfa.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] position/velocity vector to be copied |
-| `c` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] copy |
+| `pv` | `double_array_2_by_3_parameter` | [in] position/velocity vector to be copied |
+| `c` | `double_array_2_by_3_parameter` | [out] copy |
 
 ```c
 void eraCpv ( double pv [ 2 ] [ 3 ] , double c [ 2 ] [ 3 ] )
@@ -1768,7 +1788,7 @@ void eraCpv ( double pv [ 2 ] [ 3 ] , double c [ 2 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraCpv`](../astro.lm2#L49):**
+**Call shape [`eraCpv`](../astro.lm2#L395):**
 
 ```lm2
 astro\erfa\eraCpv(input_pv input_c)
@@ -1786,8 +1806,8 @@ Source: [erfa.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] r-matrix to be copied |
-| `c` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] copy |
+| `r` | `double_array_3_by_3_parameter` | [in] r-matrix to be copied |
+| `c` | `double_array_3_by_3_parameter` | [out] copy |
 
 ```c
 void eraCr ( double r [ 3 ] [ 3 ] , double c [ 3 ] [ 3 ] )
@@ -1795,7 +1815,7 @@ void eraCr ( double r [ 3 ] [ 3 ] , double c [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraCr`](../astro.lm2#L105):**
+**Call shape [`eraCr`](../astro.lm2#L451):**
 
 ```lm2
 astro\erfa\eraCr(input_r input_c)
@@ -1813,14 +1833,16 @@ Source: [erfa.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `scale` | `c.lmx_science_extra_erfa_readonly_char_307e5c8482` | [in] time scale ID |
+| `scale` | `const_char_ptr` | [in] time scale ID |
 | `ndp` | `int` | [in] resolution |
 | `d1` | `double` | [in] First part of time as a 2-part Julian Date; the date is `d1 + d2`. |
 | `d2` | `double` | [in] Second part of time as a 2-part Julian Date; the date is `d1 + d2`. |
 | `iy` | `@int` | [out] year in Gregorian calendar |
 | `im` | `@int` | [out] month in Gregorian calendar |
 | `id` | `@int` | [out] day in Gregorian calendar |
-| `ihmsf` | `c.lmx_science_extra_erfa_int_4_fff91b6e71` | [out] hours, minutes, seconds, fraction |
+| `ihmsf` | `int_array_4_parameter` | [out] hours, minutes, seconds, fraction |
+
+**LMX result type:** `int`.
 
 ```c
 int eraD2dtf ( const char * scale , int ndp , double d1 , double d2 , int * iy , int * im , int * id , int ihmsf [ 4 ] )
@@ -1830,7 +1852,7 @@ Astronomy/Timescales
 
 **Native result:** `int`.
 
-**Call shape [`eraD2dtf`](../astro.lm2#L1003):**
+**Call shape [`eraD2dtf`](../astro.lm2#L750):**
 
 ```lm2
 astro\erfa\eraD2dtf(input_scale input_ndp input_d1 input_d2 input_iy input_im input_id input_ihmsf)
@@ -1851,7 +1873,7 @@ Source: [erfa.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ndp` | `int` | [in] resolution |
 | `days` | `double` | [in] interval in days |
 | `sign` | `@char` | [out] '+' or '-' |
-| `ihmsf` | `c.lmx_science_extra_erfa_int_4_fff91b6e71` | [out] hours, minutes, seconds, fraction |
+| `ihmsf` | `int_array_4_parameter` | [out] hours, minutes, seconds, fraction |
 
 ```c
 void eraD2tf ( int ndp , double days , char * sign , int ihmsf [ 4 ] )
@@ -1859,7 +1881,7 @@ void eraD2tf ( int ndp , double days , char * sign , int ihmsf [ 4 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraD2tf`](../astro.lm2#L3656):**
+**Call shape [`eraD2tf`](../astro.lm2#L3685):**
 
 ```lm2
 astro\erfa\eraD2tf(input_ndp input_days input_sign input_ihmsf)
@@ -1883,13 +1905,15 @@ Source: [erfa.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `fd` | `double` | [in] fraction of day |
 | `deltat` | `@double` | [out] TAI minus UTC, seconds |
 
+**LMX result type:** `int`.
+
 ```c
 int eraDat ( int iy , int im , int id , double fd , double * deltat )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraDat`](../astro.lm2#L3674):**
+**Call shape [`eraDat`](../astro.lm2#L3720):**
 
 ```lm2
 astro\erfa\eraDat(input_iy input_im input_id input_fd input_deltat)
@@ -1914,13 +1938,15 @@ Source: [erfa.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `u` | `double` | [in] distance from Earth spin axis (km) |
 | `v` | `double` | [in] distance north of equatorial plane (km) |
 
+**LMX result type:** `double`.
+
 ```c
 double eraDtdb ( double date1 , double date2 , double ut , double elong , double u , double v )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraDtdb`](../astro.lm2#L345):**
+**Call shape [`eraDtdb`](../astro.lm2#L152):**
 
 ```lm2
 astro\erfa\eraDtdb(input_date1 input_date2 input_ut input_elong input_u input_v)
@@ -1938,7 +1964,7 @@ Source: [erfa.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `scale` | `c.lmx_science_extra_erfa_readonly_char_307e5c8482` | [in] time scale ID |
+| `scale` | `const_char_ptr` | [in] time scale ID |
 | `iy` | `int` | [in] year in Gregorian calendar |
 | `im` | `int` | [in] month in Gregorian calendar |
 | `id` | `int` | [in] day in Gregorian calendar |
@@ -1948,13 +1974,15 @@ Source: [erfa.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `d1` | `@double` | [out] First part of 2-part Julian Date; the date is `d1 + d2`. |
 | `d2` | `@double` | [out] Second part of 2-part Julian Date; the date is `d1 + d2`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraDtf2d ( const char * scale , int iy , int im , int id , int ihr , int imn , double sec , double * d1 , double * d2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraDtf2d`](../astro.lm2#L1029):**
+**Call shape [`eraDtf2d`](../astro.lm2#L776):**
 
 ```lm2
 astro\erfa\eraDtf2d(input_scale input_iy input_im input_id input_ihr input_imn input_sec input_d1 input_d2)
@@ -1987,7 +2015,7 @@ Astronomy/EclipticCoordinates
 
 **Native result:** `void`.
 
-**Call shape [`eraEceq06`](../astro.lm2#L2553):**
+**Call shape [`eraEceq06`](../astro.lm2#L2593):**
 
 ```lm2
 astro\erfa\eraEceq06(input_date1 input_date2 input_dl input_db input_dr input_dd)
@@ -2007,7 +2035,7 @@ Source: [erfa.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian date; the date is `date1 + date2`. |
-| `rm` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] ICRS to ecliptic rotation matrix |
+| `rm` | `double_array_3_by_3_parameter` | [out] ICRS to ecliptic rotation matrix |
 
 ```c
 void eraEcm06 ( double date1 , double date2 , double rm [ 3 ] [ 3 ] )
@@ -2015,7 +2043,7 @@ void eraEcm06 ( double date1 , double date2 , double rm [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraEcm06`](../astro.lm2#L1472):**
+**Call shape [`eraEcm06`](../astro.lm2#L1502):**
 
 ```lm2
 astro\erfa\eraEcm06(input_date1 input_date2 input_rm)
@@ -2038,6 +2066,8 @@ Source: [erfa.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `epsa` | `double` | [in] mean obliquity |
 | `dpsi` | `double` | [in] nutation in longitude |
 
+**LMX result type:** `double`.
+
 ```c
 double eraEe00 ( double date1 , double date2 , double epsa , double dpsi )
 ```
@@ -2046,7 +2076,7 @@ Astronomy/RotationAndTime
 
 **Native result:** `double`.
 
-**Call shape [`eraEe00`](../astro.lm2#L326):**
+**Call shape [`eraEe00`](../astro.lm2#L133):**
 
 ```lm2
 astro\erfa\eraEe00(input_date1 input_date2 input_epsa input_dpsi)
@@ -2067,13 +2097,15 @@ Source: [erfa.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraEe00a ( double date1 , double date2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraEe00a`](../astro.lm2#L244):**
+**Call shape [`eraEe00a`](../astro.lm2#L51):**
 
 ```lm2
 astro\erfa\eraEe00a(input_date1 input_date2)
@@ -2094,13 +2126,15 @@ Source: [erfa.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraEe00b ( double date1 , double date2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraEe00b`](../astro.lm2#L250):**
+**Call shape [`eraEe00b`](../astro.lm2#L57):**
 
 ```lm2
 astro\erfa\eraEe00b(input_date1 input_date2)
@@ -2121,13 +2155,15 @@ Source: [erfa.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraEe06a ( double date1 , double date2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraEe06a`](../astro.lm2#L256):**
+**Call shape [`eraEe06a`](../astro.lm2#L63):**
 
 ```lm2
 astro\erfa\eraEe06a(input_date1 input_date2)
@@ -2148,13 +2184,15 @@ Source: [erfa.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraEect00 ( double date1 , double date2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraEect00`](../astro.lm2#L262):**
+**Call shape [`eraEect00`](../astro.lm2#L69):**
 
 ```lm2
 astro\erfa\eraEect00(input_date1 input_date2)
@@ -2176,6 +2214,8 @@ Source: [erfa.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `a` | `@double` | [out] equatorial radius (meters, Note 2) |
 | `f` | `@double` | [out] flattening |
 
+**LMX result type:** `int`.
+
 ```c
 int eraEform ( int n , double * a , double * f )
 ```
@@ -2184,7 +2224,7 @@ Astronomy/GeodeticGeocentric
 
 **Native result:** `int`.
 
-**Call shape [`eraEform`](../astro.lm2#L3708):**
+**Call shape [`eraEform`](../astro.lm2#L3754):**
 
 ```lm2
 astro\erfa\eraEform(input_n input_a input_f)
@@ -2205,13 +2245,15 @@ Source: [erfa.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraEo06a ( double date1 , double date2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraEo06a`](../astro.lm2#L268):**
+**Call shape [`eraEo06a`](../astro.lm2#L75):**
 
 ```lm2
 astro\erfa\eraEo06a(input_date1 input_date2)
@@ -2229,8 +2271,10 @@ Source: [erfa.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rnpb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] classical nutation x precession x bias matrix |
+| `rnpb` | `double_array_3_by_3_parameter` | [in] classical nutation x precession x bias matrix |
 | `s` | `double` | [in] the quantity s (the CIO locator) in radians |
+
+**LMX result type:** `double`.
 
 ```c
 double eraEors ( double rnpb [ 3 ] [ 3 ] , double s )
@@ -2238,7 +2282,7 @@ double eraEors ( double rnpb [ 3 ] [ 3 ] , double s )
 
 **Native result:** `double`.
 
-**Call shape [`eraEors`](../astro.lm2#L706):**
+**Call shape [`eraEors`](../astro.lm2#L868):**
 
 ```lm2
 astro\erfa\eraEors(input_rnpb input_s)
@@ -2259,13 +2303,15 @@ Source: [erfa.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `dj1` | `double` | [in] Julian Date (argument 1 of the source group `dj1, dj2`). |
 | `dj2` | `double` | [in] Julian Date (argument 2 of the source group `dj1, dj2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double eraEpb ( double dj1 , double dj2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraEpb`](../astro.lm2#L379):**
+**Call shape [`eraEpb`](../astro.lm2#L186):**
 
 ```lm2
 astro\erfa\eraEpb(input_dj1 input_dj2)
@@ -2293,7 +2339,7 @@ void eraEpb2jd ( double epb , double * djm0 , double * djm )
 
 **Native result:** `void`.
 
-**Call shape [`eraEpb2jd`](../astro.lm2#L3531):**
+**Call shape [`eraEpb2jd`](../astro.lm2#L3566):**
 
 ```lm2
 astro\erfa\eraEpb2jd(input_epb input_djm0 input_djm)
@@ -2314,13 +2360,15 @@ Source: [erfa.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `dj1` | `double` | [in] Julian Date (argument 1 of the source group `dj1, dj2`). |
 | `dj2` | `double` | [in] Julian Date (argument 2 of the source group `dj1, dj2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double eraEpj ( double dj1 , double dj2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraEpj`](../astro.lm2#L385):**
+**Call shape [`eraEpj`](../astro.lm2#L192):**
 
 ```lm2
 astro\erfa\eraEpj(input_dj1 input_dj2)
@@ -2348,7 +2396,7 @@ void eraEpj2jd ( double epj , double * djm0 , double * djm )
 
 **Native result:** `void`.
 
-**Call shape [`eraEpj2jd`](../astro.lm2#L3543):**
+**Call shape [`eraEpj2jd`](../astro.lm2#L3578):**
 
 ```lm2
 astro\erfa\eraEpj2jd(input_epj input_djm0 input_djm)
@@ -2368,8 +2416,10 @@ Source: [erfa.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `date1` | `double` | [in] TDB date (argument 1 of the source group `date1, date2`). |
 | `date2` | `double` | [in] TDB date (argument 2 of the source group `date1, date2`). |
-| `pvh` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] heliocentric Earth position/velocity |
-| `pvb` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] barycentric Earth position/velocity |
+| `pvh` | `double_array_2_by_3_parameter` | [out] heliocentric Earth position/velocity |
+| `pvb` | `double_array_2_by_3_parameter` | [out] barycentric Earth position/velocity |
+
+**LMX result type:** `int`.
 
 ```c
 int eraEpv00 ( double date1 , double date2 , double pvh [ 2 ] [ 3 ] , double pvb [ 2 ] [ 3 ] )
@@ -2379,7 +2429,7 @@ Astronomy/Ephemerides
 
 **Native result:** `int`.
 
-**Call shape [`eraEpv00`](../astro.lm2#L1266):**
+**Call shape [`eraEpv00`](../astro.lm2#L1315):**
 
 ```lm2
 astro\erfa\eraEpv00(input_date1 input_date2 input_pvh input_pvb)
@@ -2410,7 +2460,7 @@ void eraEqec06 ( double date1 , double date2 , double dr , double dd , double * 
 
 **Native result:** `void`.
 
-**Call shape [`eraEqec06`](../astro.lm2#L2571):**
+**Call shape [`eraEqec06`](../astro.lm2#L2611):**
 
 ```lm2
 astro\erfa\eraEqec06(input_date1 input_date2 input_dr input_dd input_dl input_db)
@@ -2431,13 +2481,15 @@ Source: [erfa.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `date1` | `double` | [in] TDB date (argument 1 of the source group `date1, date2`). |
 | `date2` | `double` | [in] TDB date (argument 2 of the source group `date1, date2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double eraEqeq94 ( double date1 , double date2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraEqeq94`](../astro.lm2#L274):**
+**Call shape [`eraEqeq94`](../astro.lm2#L81):**
 
 ```lm2
 astro\erfa\eraEqeq94(input_date1 input_date2)
@@ -2458,13 +2510,15 @@ Source: [erfa.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `dj1` | `double` | [in] First part of UT1 as a 2-part Julian Date (see note); the date is `dj1 + dj2`. |
 | `dj2` | `double` | [in] Second part of UT1 as a 2-part Julian Date (see note); the date is `dj1 + dj2`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraEra00 ( double dj1 , double dj2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraEra00`](../astro.lm2#L391):**
+**Call shape [`eraEra00`](../astro.lm2#L198):**
 
 ```lm2
 astro\erfa\eraEra00(input_dj1 input_dj2)
@@ -2484,6 +2538,8 @@ Source: [erfa.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
+**LMX result type:** `double`.
+
 ```c
 double eraFad03 ( double t )
 ```
@@ -2492,7 +2548,7 @@ Astronomy/FundamentalArgs
 
 **Native result:** `double`.
 
-**Call shape [`eraFad03`](../astro.lm2#L420):**
+**Call shape [`eraFad03`](../astro.lm2#L227):**
 
 ```lm2
 astro\erfa\eraFad03(input_t)
@@ -2512,13 +2568,15 @@ Source: [erfa.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
+**LMX result type:** `double`.
+
 ```c
 double eraFae03 ( double t )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraFae03`](../astro.lm2#L425):**
+**Call shape [`eraFae03`](../astro.lm2#L232):**
 
 ```lm2
 astro\erfa\eraFae03(input_t)
@@ -2538,13 +2596,15 @@ Source: [erfa.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
+**LMX result type:** `double`.
+
 ```c
 double eraFaf03 ( double t )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraFaf03`](../astro.lm2#L430):**
+**Call shape [`eraFaf03`](../astro.lm2#L237):**
 
 ```lm2
 astro\erfa\eraFaf03(input_t)
@@ -2564,13 +2624,15 @@ Source: [erfa.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
+**LMX result type:** `double`.
+
 ```c
 double eraFaju03 ( double t )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraFaju03`](../astro.lm2#L435):**
+**Call shape [`eraFaju03`](../astro.lm2#L242):**
 
 ```lm2
 astro\erfa\eraFaju03(input_t)
@@ -2590,13 +2652,15 @@ Source: [erfa.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
+**LMX result type:** `double`.
+
 ```c
 double eraFal03 ( double t )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraFal03`](../astro.lm2#L440):**
+**Call shape [`eraFal03`](../astro.lm2#L247):**
 
 ```lm2
 astro\erfa\eraFal03(input_t)
@@ -2616,13 +2680,15 @@ Source: [erfa.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
+**LMX result type:** `double`.
+
 ```c
 double eraFalp03 ( double t )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraFalp03`](../astro.lm2#L445):**
+**Call shape [`eraFalp03`](../astro.lm2#L252):**
 
 ```lm2
 astro\erfa\eraFalp03(input_t)
@@ -2642,13 +2708,15 @@ Source: [erfa.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
+**LMX result type:** `double`.
+
 ```c
 double eraFama03 ( double t )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraFama03`](../astro.lm2#L450):**
+**Call shape [`eraFama03`](../astro.lm2#L257):**
 
 ```lm2
 astro\erfa\eraFama03(input_t)
@@ -2668,13 +2736,15 @@ Source: [erfa.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
+**LMX result type:** `double`.
+
 ```c
 double eraFame03 ( double t )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraFame03`](../astro.lm2#L455):**
+**Call shape [`eraFame03`](../astro.lm2#L262):**
 
 ```lm2
 astro\erfa\eraFame03(input_t)
@@ -2694,13 +2764,15 @@ Source: [erfa.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
+**LMX result type:** `double`.
+
 ```c
 double eraFane03 ( double t )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraFane03`](../astro.lm2#L460):**
+**Call shape [`eraFane03`](../astro.lm2#L267):**
 
 ```lm2
 astro\erfa\eraFane03(input_t)
@@ -2720,13 +2792,15 @@ Source: [erfa.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
+**LMX result type:** `double`.
+
 ```c
 double eraFaom03 ( double t )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraFaom03`](../astro.lm2#L465):**
+**Call shape [`eraFaom03`](../astro.lm2#L272):**
 
 ```lm2
 astro\erfa\eraFaom03(input_t)
@@ -2746,13 +2820,15 @@ Source: [erfa.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
+**LMX result type:** `double`.
+
 ```c
 double eraFapa03 ( double t )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraFapa03`](../astro.lm2#L470):**
+**Call shape [`eraFapa03`](../astro.lm2#L277):**
 
 ```lm2
 astro\erfa\eraFapa03(input_t)
@@ -2772,13 +2848,15 @@ Source: [erfa.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
+**LMX result type:** `double`.
+
 ```c
 double eraFasa03 ( double t )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraFasa03`](../astro.lm2#L475):**
+**Call shape [`eraFasa03`](../astro.lm2#L282):**
 
 ```lm2
 astro\erfa\eraFasa03(input_t)
@@ -2798,13 +2876,15 @@ Source: [erfa.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
+**LMX result type:** `double`.
+
 ```c
 double eraFaur03 ( double t )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraFaur03`](../astro.lm2#L480):**
+**Call shape [`eraFaur03`](../astro.lm2#L287):**
 
 ```lm2
 astro\erfa\eraFaur03(input_t)
@@ -2824,13 +2904,15 @@ Source: [erfa.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `t` | `double` | [in] TDB, Julian centuries since J2000.0 |
 
+**LMX result type:** `double`.
+
 ```c
 double eraFave03 ( double t )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraFave03`](../astro.lm2#L485):**
+**Call shape [`eraFave03`](../astro.lm2#L292):**
 
 ```lm2
 astro\erfa\eraFave03(input_t)
@@ -2869,7 +2951,7 @@ Astronomy/StarCatalogs
 
 **Native result:** `void`.
 
-**Call shape [`eraFk425`](../astro.lm2#L2383):**
+**Call shape [`eraFk425`](../astro.lm2#L2339):**
 
 ```lm2
 astro\erfa\eraFk425(input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950 input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000)
@@ -2899,7 +2981,7 @@ void eraFk45z ( double r1950 , double d1950 , double bepoch , double * r2000 , d
 
 **Native result:** `void`.
 
-**Call shape [`eraFk45z`](../astro.lm2#L2813):**
+**Call shape [`eraFk45z`](../astro.lm2#L2857):**
 
 ```lm2
 astro\erfa\eraFk45z(input_r1950 input_d1950 input_bepoch input_r2000 input_d2000)
@@ -2936,7 +3018,7 @@ void eraFk524 ( double r2000 , double d2000 , double dr2000 , double dd2000 , do
 
 **Native result:** `void`.
 
-**Call shape [`eraFk524`](../astro.lm2#L2413):**
+**Call shape [`eraFk524`](../astro.lm2#L2373):**
 
 ```lm2
 astro\erfa\eraFk524(input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000 input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950)
@@ -2973,7 +3055,7 @@ void eraFk52h ( double r5 , double d5 , double dr5 , double dd5 , double px5 , d
 
 **Native result:** `void`.
 
-**Call shape [`eraFk52h`](../astro.lm2#L2443):**
+**Call shape [`eraFk52h`](../astro.lm2#L2403):**
 
 ```lm2
 astro\erfa\eraFk52h(input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5 input_rh input_dh input_drh input_ddh input_pxh input_rvh)
@@ -3005,7 +3087,7 @@ void eraFk54z ( double r2000 , double d2000 , double bepoch , double * r1950 , d
 
 **Native result:** `void`.
 
-**Call shape [`eraFk54z`](../astro.lm2#L2970):**
+**Call shape [`eraFk54z`](../astro.lm2#L3016):**
 
 ```lm2
 astro\erfa\eraFk54z(input_r2000 input_d2000 input_bepoch input_r1950 input_d1950 input_dr1950 input_dd1950)
@@ -3023,8 +3105,8 @@ Source: [erfa.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r5h` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] r-matrix: FK5 rotation wrt Hipparcos |
-| `s5h` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] r-vector: FK5 spin wrt Hipparcos |
+| `r5h` | `double_array_3_by_3_parameter` | [out] r-matrix: FK5 rotation wrt Hipparcos |
+| `s5h` | `double_array_3_parameter` | [out] r-vector: FK5 spin wrt Hipparcos |
 
 ```c
 void eraFk5hip ( double r5h [ 3 ] [ 3 ] , double s5h [ 3 ] )
@@ -3032,7 +3114,7 @@ void eraFk5hip ( double r5h [ 3 ] [ 3 ] , double s5h [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraFk5hip`](../astro.lm2#L632):**
+**Call shape [`eraFk5hip`](../astro.lm2#L904):**
 
 ```lm2
 astro\erfa\eraFk5hip(input_r5h input_s5h)
@@ -3063,7 +3145,7 @@ void eraFk5hz ( double r5 , double d5 , double date1 , double date2 , double * r
 
 **Native result:** `void`.
 
-**Call shape [`eraFk5hz`](../astro.lm2#L2625):**
+**Call shape [`eraFk5hz`](../astro.lm2#L2665):**
 
 ```lm2
 astro\erfa\eraFk5hz(input_r5 input_d5 input_date1 input_date2 input_rh input_dh)
@@ -3085,7 +3167,7 @@ Source: [erfa.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `phib` | `double` | [in] F-W angle phi_bar (radians) |
 | `psi` | `double` | [in] F-W angle psi (radians) |
 | `eps` | `double` | [in] F-W angle epsilon (radians) |
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] rotation matrix |
+| `r` | `double_array_3_by_3_parameter` | [out] rotation matrix |
 
 ```c
 void eraFw2m ( double gamb , double phib , double psi , double eps , double r [ 3 ] [ 3 ] )
@@ -3093,7 +3175,7 @@ void eraFw2m ( double gamb , double phib , double psi , double eps , double r [ 
 
 **Native result:** `void`.
 
-**Call shape [`eraFw2m`](../astro.lm2#L1739):**
+**Call shape [`eraFw2m`](../astro.lm2#L1769):**
 
 ```lm2
 astro\erfa\eraFw2m(input_gamb input_phib input_psi input_eps input_r)
@@ -3124,7 +3206,7 @@ void eraFw2xy ( double gamb , double phib , double psi , double eps , double * x
 
 **Native result:** `void`.
 
-**Call shape [`eraFw2xy`](../astro.lm2#L2589):**
+**Call shape [`eraFw2xy`](../astro.lm2#L2629):**
 
 ```lm2
 astro\erfa\eraFw2xy(input_gamb input_phib input_psi input_eps input_x input_y)
@@ -3155,7 +3237,7 @@ Astronomy/GalacticCoordinates
 
 **Native result:** `void`.
 
-**Call shape [`eraG2icrs`](../astro.lm2#L3185):**
+**Call shape [`eraG2icrs`](../astro.lm2#L3114):**
 
 ```lm2
 astro\erfa\eraG2icrs(input_dl input_db input_dr input_dd)
@@ -3174,10 +3256,12 @@ Source: [erfa.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] ellipsoid identifier |
-| `xyz` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] geocentric vector |
+| `xyz` | `double_array_3_parameter` | [in] geocentric vector |
 | `elong` | `@double` | [out] longitude (radians, east +ve, Note 3) |
 | `phi` | `@double` | [out] latitude (geodetic, radians, Note 3) |
 | `height` | `@double` | [out] height above ellipsoid (geodetic, Notes 2,3) |
+
+**LMX result type:** `int`.
 
 ```c
 int eraGc2gd ( int n , double xyz [ 3 ] , double * elong , double * phi , double * height )
@@ -3185,7 +3269,7 @@ int eraGc2gd ( int n , double xyz [ 3 ] , double * elong , double * phi , double
 
 **Native result:** `int`.
 
-**Call shape [`eraGc2gd`](../astro.lm2#L3561):**
+**Call shape [`eraGc2gd`](../astro.lm2#L3607):**
 
 ```lm2
 astro\erfa\eraGc2gd(input_n input_xyz input_elong input_phi input_height)
@@ -3205,10 +3289,12 @@ Source: [erfa.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `a` | `double` | [in] equatorial radius |
 | `f` | `double` | [in] flattening |
-| `xyz` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] geocentric vector |
+| `xyz` | `double_array_3_parameter` | [in] geocentric vector |
 | `elong` | `@double` | [out] longitude (radians, east +ve) |
 | `phi` | `@double` | [out] latitude (geodetic, radians) |
 | `height` | `@double` | [out] height above ellipsoid (geodetic, Note 4) |
+
+**LMX result type:** `int`.
 
 ```c
 int eraGc2gde ( double a , double f , double xyz [ 3 ] , double * elong , double * phi , double * height )
@@ -3216,7 +3302,7 @@ int eraGc2gde ( double a , double f , double xyz [ 3 ] , double * elong , double
 
 **Native result:** `int`.
 
-**Call shape [`eraGc2gde`](../astro.lm2#L1648):**
+**Call shape [`eraGc2gde`](../astro.lm2#L1678):**
 
 ```lm2
 astro\erfa\eraGc2gde(input_a input_f input_xyz input_elong input_phi input_height)
@@ -3238,7 +3324,9 @@ Source: [erfa.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `elong` | `double` | [in] longitude (radians, east +ve, Note 3) |
 | `phi` | `double` | [in] latitude (geodetic, radians, Note 3) |
 | `height` | `double` | [in] height above ellipsoid (geodetic, Notes 2,3) |
-| `xyz` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] geocentric vector |
+| `xyz` | `double_array_3_parameter` | [out] geocentric vector |
+
+**LMX result type:** `int`.
 
 ```c
 int eraGd2gc ( int n , double elong , double phi , double height , double xyz [ 3 ] )
@@ -3246,7 +3334,7 @@ int eraGd2gc ( int n , double elong , double phi , double height , double xyz [ 
 
 **Native result:** `int`.
 
-**Call shape [`eraGd2gc`](../astro.lm2#L3612):**
+**Call shape [`eraGd2gc`](../astro.lm2#L3625):**
 
 ```lm2
 astro\erfa\eraGd2gc(input_n input_elong input_phi input_height input_xyz)
@@ -3269,7 +3357,9 @@ Source: [erfa.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `elong` | `double` | [in] longitude (radians, east +ve, Note 4) |
 | `phi` | `double` | [in] latitude (geodetic, radians, Note 4) |
 | `height` | `double` | [in] height above ellipsoid (geodetic, Notes 3,4) |
-| `xyz` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] geocentric vector |
+| `xyz` | `double_array_3_parameter` | [out] geocentric vector |
+
+**LMX result type:** `int`.
 
 ```c
 int eraGd2gce ( double a , double f , double elong , double phi , double height , double xyz [ 3 ] )
@@ -3277,7 +3367,7 @@ int eraGd2gce ( double a , double f , double elong , double phi , double height 
 
 **Native result:** `int`.
 
-**Call shape [`eraGd2gce`](../astro.lm2#L1776):**
+**Call shape [`eraGd2gce`](../astro.lm2#L1806):**
 
 ```lm2
 astro\erfa\eraGd2gce(input_a input_f input_elong input_phi input_height input_xyz)
@@ -3295,7 +3385,9 @@ Source: [erfa.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `leapseconds` | `@@c.eraLEAPSECOND` | [out] Array of year, month, TAI minus UTC |
+| `leapseconds` | `@@eraLEAPSECOND` | [out] Array of year, month, TAI minus UTC |
+
+**LMX result type:** `int`.
 
 ```c
 int eraGetLeapSeconds ( eraLEAPSECOND * * leapseconds )
@@ -3303,7 +3395,7 @@ int eraGetLeapSeconds ( eraLEAPSECOND * * leapseconds )
 
 **Native result:** `int`.
 
-**Call shape [`eraGetLeapSeconds`](../astro.lm2#L3780):**
+**Call shape [`eraGetLeapSeconds`](../astro.lm2#L3826):**
 
 ```lm2
 astro\erfa\eraGetLeapSeconds(input_leapseconds)
@@ -3326,13 +3418,15 @@ Source: [erfaextra.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | `tta` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
 | `ttb` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraGmst00 ( double uta , double utb , double tta , double ttb )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraGmst00`](../astro.lm2#L517):**
+**Call shape [`eraGmst00`](../astro.lm2#L324):**
 
 ```lm2
 astro\erfa\eraGmst00(input_uta input_utb input_tta input_ttb)
@@ -3355,13 +3449,15 @@ Source: [erfa.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `tta` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
 | `ttb` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraGmst06 ( double uta , double utb , double tta , double ttb )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraGmst06`](../astro.lm2#L525):**
+**Call shape [`eraGmst06`](../astro.lm2#L332):**
 
 ```lm2
 astro\erfa\eraGmst06(input_uta input_utb input_tta input_ttb)
@@ -3382,13 +3478,15 @@ Source: [erfa.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `dj1` | `double` | [in] UT1 Julian Date (see note) (argument 1 of the source group `dj1, dj2`). |
 | `dj2` | `double` | [in] UT1 Julian Date (see note) (argument 2 of the source group `dj1, dj2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double eraGmst82 ( double dj1 , double dj2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraGmst82`](../astro.lm2#L397):**
+**Call shape [`eraGmst82`](../astro.lm2#L204):**
 
 ```lm2
 astro\erfa\eraGmst82(input_dj1 input_dj2)
@@ -3411,13 +3509,15 @@ Source: [erfa.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `tta` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
 | `ttb` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraGst00a ( double uta , double utb , double tta , double ttb )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraGst00a`](../astro.lm2#L533):**
+**Call shape [`eraGst00a`](../astro.lm2#L340):**
 
 ```lm2
 astro\erfa\eraGst00a(input_uta input_utb input_tta input_ttb)
@@ -3438,13 +3538,15 @@ Source: [erfa.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `uta` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
 | `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraGst00b ( double uta , double utb )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraGst00b`](../astro.lm2#L496):**
+**Call shape [`eraGst00b`](../astro.lm2#L303):**
 
 ```lm2
 astro\erfa\eraGst00b(input_uta input_utb)
@@ -3466,7 +3568,9 @@ Source: [erfa.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
 | `tta` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
 | `ttb` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
-| `rnpb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] nutation x precession x bias matrix |
+| `rnpb` | `double_array_3_by_3_parameter` | [in] nutation x precession x bias matrix |
+
+**LMX result type:** `double`.
 
 ```c
 double eraGst06 ( double uta , double utb , double tta , double ttb , double rnpb [ 3 ] [ 3 ] )
@@ -3474,7 +3578,7 @@ double eraGst06 ( double uta , double utb , double tta , double ttb , double rnp
 
 **Native result:** `double`.
 
-**Call shape [`eraGst06`](../astro.lm2#L1756):**
+**Call shape [`eraGst06`](../astro.lm2#L1786):**
 
 ```lm2
 astro\erfa\eraGst06(input_uta input_utb input_tta input_ttb input_rnpb)
@@ -3497,13 +3601,15 @@ Source: [erfa.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `tta` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
 | `ttb` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraGst06a ( double uta , double utb , double tta , double ttb )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraGst06a`](../astro.lm2#L541):**
+**Call shape [`eraGst06a`](../astro.lm2#L348):**
 
 ```lm2
 astro\erfa\eraGst06a(input_uta input_utb input_tta input_ttb)
@@ -3524,13 +3630,15 @@ Source: [erfa.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `uta` | `double` | [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
 | `utb` | `double` | [in] Second part of UT1 as a 2-part Julian Date; the date is `uta + utb`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraGst94 ( double uta , double utb )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraGst94`](../astro.lm2#L502):**
+**Call shape [`eraGst94`](../astro.lm2#L309):**
 
 ```lm2
 astro\erfa\eraGst94(input_uta input_utb)
@@ -3567,7 +3675,7 @@ void eraH2fk5 ( double rh , double dh , double drh , double ddh , double pxh , d
 
 **Native result:** `void`.
 
-**Call shape [`eraH2fk5`](../astro.lm2#L2473):**
+**Call shape [`eraH2fk5`](../astro.lm2#L2433):**
 
 ```lm2
 astro\erfa\eraH2fk5(input_rh input_dh input_drh input_ddh input_pxh input_rvh input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5)
@@ -3597,7 +3705,7 @@ void eraHd2ae ( double ha , double dec , double phi , double * az , double * el 
 
 **Native result:** `void`.
 
-**Call shape [`eraHd2ae`](../astro.lm2#L2797):**
+**Call shape [`eraHd2ae`](../astro.lm2#L2841):**
 
 ```lm2
 astro\erfa\eraHd2ae(input_ha input_dec input_phi input_az input_el)
@@ -3619,13 +3727,15 @@ Source: [erfa.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `dec` | `double` | [in] declination (radians) |
 | `phi` | `double` | [in] site latitude (radians) |
 
+**LMX result type:** `double`.
+
 ```c
 double eraHd2pa ( double ha , double dec , double phi )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraHd2pa`](../astro.lm2#L410):**
+**Call shape [`eraHd2pa`](../astro.lm2#L217):**
 
 ```lm2
 astro\erfa\eraHd2pa(input_ha input_dec input_phi)
@@ -3658,7 +3768,7 @@ void eraHfk5z ( double rh , double dh , double date1 , double date2 , double * r
 
 **Native result:** `void`.
 
-**Call shape [`eraHfk5z`](../astro.lm2#L2707):**
+**Call shape [`eraHfk5z`](../astro.lm2#L2747):**
 
 ```lm2
 astro\erfa\eraHfk5z(input_rh input_dh input_date1 input_date2 input_r5 input_d5 input_dr5 input_dd5)
@@ -3687,7 +3797,7 @@ void eraIcrs2g ( double dr , double dd , double * dl , double * db )
 
 **Native result:** `void`.
 
-**Call shape [`eraIcrs2g`](../astro.lm2#L3199):**
+**Call shape [`eraIcrs2g`](../astro.lm2#L3128):**
 
 ```lm2
 astro\erfa\eraIcrs2g(input_dr input_dd input_dl input_db)
@@ -3705,7 +3815,7 @@ Source: [erfa.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] r-matrix |
+| `r` | `double_array_3_by_3_parameter` | [out] r-matrix |
 
 ```c
 void eraIr ( double r [ 3 ] [ 3 ] )
@@ -3715,7 +3825,7 @@ VectorMatrix/Initialization
 
 **Native result:** `void`.
 
-**Call shape [`eraIr`](../astro.lm2#L90):**
+**Call shape [`eraIr`](../astro.lm2#L436):**
 
 ```lm2
 astro\erfa\eraIr(input_r)
@@ -3740,13 +3850,15 @@ Source: [erfa.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `id` | `@int` | [out] day |
 | `fd` | `@double` | [out] fraction of day |
 
+**LMX result type:** `int`.
+
 ```c
 int eraJd2cal ( double dj1 , double dj2 , int * iy , int * im , int * id , double * fd )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraJd2cal`](../astro.lm2#L3507):**
+**Call shape [`eraJd2cal`](../astro.lm2#L3553):**
 
 ```lm2
 astro\erfa\eraJd2cal(input_dj1 input_dj2 input_iy input_im input_id input_fd)
@@ -3767,7 +3879,9 @@ Source: [erfa.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `ndp` | `int` | [in] number of decimal places of days in fraction |
 | `dj1` | `double` | [in] dj1+dj2 = Julian Date (argument 1 of the source group `dj1, dj2`). |
 | `dj2` | `double` | [in] dj1+dj2 = Julian Date (argument 2 of the source group `dj1, dj2`). |
-| `iymdf` | `c.lmx_science_extra_erfa_int_4_fff91b6e71` | [out] year, month, day, fraction in Gregorian calendar |
+| `iymdf` | `int_array_4_parameter` | [out] year, month, day, fraction in Gregorian calendar |
+
+**LMX result type:** `int`.
 
 ```c
 int eraJdcalf ( int ndp , double dj1 , double dj2 , int iymdf [ 4 ] )
@@ -3775,7 +3889,7 @@ int eraJdcalf ( int ndp , double dj1 , double dj2 , int iymdf [ 4 ] )
 
 **Native result:** `int`.
 
-**Call shape [`eraJdcalf`](../astro.lm2#L3594):**
+**Call shape [`eraJdcalf`](../astro.lm2#L3641):**
 
 ```lm2
 astro\erfa\eraJdcalf(input_ndp input_dj1 input_dj2 input_iymdf)
@@ -3794,12 +3908,12 @@ Source: [erfa.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bm` | `double` | [in] mass of the gravitating body (solar masses) |
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction from observer to source (unit vector) |
-| `q` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction from body to source (unit vector) |
-| `e` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction from body to observer (unit vector) |
+| `p` | `double_array_3_parameter` | [in] direction from observer to source (unit vector) |
+| `q` | `double_array_3_parameter` | [in] direction from body to source (unit vector) |
+| `e` | `double_array_3_parameter` | [in] direction from body to observer (unit vector) |
 | `em` | `double` | [in] distance from body to observer (au) |
 | `dlim` | `double` | [in] deflection limiter |
-| `p1` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] observer to deflected source (unit vector) |
+| `p1` | `double_array_3_parameter` | [out] observer to deflected source (unit vector) |
 
 ```c
 void eraLd ( double bm , double p [ 3 ] , double q [ 3 ] , double e [ 3 ] , double em , double dlim , double p1 [ 3 ] )
@@ -3807,7 +3921,7 @@ void eraLd ( double bm , double p [ 3 ] , double q [ 3 ] , double e [ 3 ] , doub
 
 **Native result:** `void`.
 
-**Call shape [`eraLd`](../astro.lm2#L1223):**
+**Call shape [`eraLd`](../astro.lm2#L1266):**
 
 ```lm2
 astro\erfa\eraLd(input_bm input_p input_q input_e input_em input_dlim input_p1)
@@ -3826,10 +3940,10 @@ Source: [erfa.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] number of bodies |
-| `b` | `c.lmx_science_extra_erfa_eraLDBODY_6042e8b6d2` | [in] data for each of the n bodies: |
-| `ob` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] barycentric position of the observer (au) |
-| `sc` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] observer to star coord direction (unit vector) |
-| `sn` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] observer to deflected star (unit vector) |
+| `b` | `eraLDBODY_array` | [in] data for each of the n bodies: |
+| `ob` | `double_array_3_parameter` | [in] barycentric position of the observer (au) |
+| `sc` | `double_array_3_parameter` | [in] observer to star coord direction (unit vector) |
+| `sn` | `double_array_3_parameter` | [out] observer to deflected star (unit vector) |
 
 ```c
 void eraLdn ( int n , eraLDBODY b [ ] , double ob [ 3 ] , double sc [ 3 ] , double sn [ 3 ] )
@@ -3837,7 +3951,7 @@ void eraLdn ( int n , eraLDBODY b [ ] , double ob [ 3 ] , double sc [ 3 ] , doub
 
 **Native result:** `void`.
 
-**Call shape [`eraLdn`](../astro.lm2#L3578):**
+**Call shape [`eraLdn`](../astro.lm2#L3702):**
 
 ```lm2
 astro\erfa\eraLdn(input_n input_b input_ob input_sc input_sn)
@@ -3855,10 +3969,10 @@ Source: [erfa.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction from observer to star (unit vector) |
-| `e` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction from Sun to observer (unit vector) |
+| `p` | `double_array_3_parameter` | [in] direction from observer to star (unit vector) |
+| `e` | `double_array_3_parameter` | [in] direction from Sun to observer (unit vector) |
 | `em` | `double` | [in] distance from Sun to observer (au) |
-| `p1` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] observer to deflected star (unit vector) |
+| `p1` | `double_array_3_parameter` | [out] observer to deflected star (unit vector) |
 
 ```c
 void eraLdsun ( double p [ 3 ] , double e [ 3 ] , double em , double p1 [ 3 ] )
@@ -3866,7 +3980,7 @@ void eraLdsun ( double p [ 3 ] , double e [ 3 ] , double em , double p1 [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraLdsun`](../astro.lm2#L792):**
+**Call shape [`eraLdsun`](../astro.lm2#L1038):**
 
 ```lm2
 astro\erfa\eraLdsun(input_p input_e input_em input_p1)
@@ -3896,7 +4010,7 @@ void eraLteceq ( double epj , double dl , double db , double * dr , double * dd 
 
 **Native result:** `void`.
 
-**Call shape [`eraLteceq`](../astro.lm2#L2765):**
+**Call shape [`eraLteceq`](../astro.lm2#L2809):**
 
 ```lm2
 astro\erfa\eraLteceq(input_epj input_dl input_db input_dr input_dd)
@@ -3915,7 +4029,7 @@ Source: [erfa.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `epj` | `double` | [in] Julian epoch (TT) |
-| `rm` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] ICRS to ecliptic rotation matrix |
+| `rm` | `double_array_3_by_3_parameter` | [out] ICRS to ecliptic rotation matrix |
 
 ```c
 void eraLtecm ( double epj , double rm [ 3 ] [ 3 ] )
@@ -3923,7 +4037,7 @@ void eraLtecm ( double epj , double rm [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraLtecm`](../astro.lm2#L1130):**
+**Call shape [`eraLtecm`](../astro.lm2#L1160):**
 
 ```lm2
 astro\erfa\eraLtecm(input_epj input_rm)
@@ -3953,7 +4067,7 @@ void eraLteqec ( double epj , double dr , double dd , double * dl , double * db 
 
 **Native result:** `void`.
 
-**Call shape [`eraLteqec`](../astro.lm2#L2781):**
+**Call shape [`eraLteqec`](../astro.lm2#L2825):**
 
 ```lm2
 astro\erfa\eraLteqec(input_epj input_dr input_dd input_dl input_db)
@@ -3972,7 +4086,7 @@ Source: [erfa.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `epj` | `double` | [in] Julian epoch (TT) |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix, J2000.0 to date |
+| `rp` | `double_array_3_by_3_parameter` | [out] precession matrix, J2000.0 to date |
 
 ```c
 void eraLtp ( double epj , double rp [ 3 ] [ 3 ] )
@@ -3980,7 +4094,7 @@ void eraLtp ( double epj , double rp [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraLtp`](../astro.lm2#L1140):**
+**Call shape [`eraLtp`](../astro.lm2#L1170):**
 
 ```lm2
 astro\erfa\eraLtp(input_epj input_rp)
@@ -3999,7 +4113,7 @@ Source: [erfa.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `epj` | `double` | [in] Julian epoch (TT) |
-| `rpb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession+bias matrix, J2000.0 to date |
+| `rpb` | `double_array_3_by_3_parameter` | [out] precession+bias matrix, J2000.0 to date |
 
 ```c
 void eraLtpb ( double epj , double rpb [ 3 ] [ 3 ] )
@@ -4007,7 +4121,7 @@ void eraLtpb ( double epj , double rpb [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraLtpb`](../astro.lm2#L1150):**
+**Call shape [`eraLtpb`](../astro.lm2#L1180):**
 
 ```lm2
 astro\erfa\eraLtpb(input_epj input_rpb)
@@ -4026,7 +4140,7 @@ Source: [erfa.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `epj` | `double` | [in] Julian epoch (TT) |
-| `vec` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] ecliptic pole unit vector |
+| `vec` | `double_array_3_parameter` | [out] ecliptic pole unit vector |
 
 ```c
 void eraLtpecl ( double epj , double vec [ 3 ] )
@@ -4034,7 +4148,7 @@ void eraLtpecl ( double epj , double vec [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraLtpecl`](../astro.lm2#L1192):**
+**Call shape [`eraLtpecl`](../astro.lm2#L1222):**
 
 ```lm2
 astro\erfa\eraLtpecl(input_epj input_vec)
@@ -4053,7 +4167,7 @@ Source: [erfa.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `epj` | `double` | [in] Julian epoch (TT) |
-| `veq` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] equator pole unit vector |
+| `veq` | `double_array_3_parameter` | [out] equator pole unit vector |
 
 ```c
 void eraLtpequ ( double epj , double veq [ 3 ] )
@@ -4061,7 +4175,7 @@ void eraLtpequ ( double epj , double veq [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraLtpequ`](../astro.lm2#L1202):**
+**Call shape [`eraLtpequ`](../astro.lm2#L1232):**
 
 ```lm2
 astro\erfa\eraLtpequ(input_epj input_veq)
@@ -4081,7 +4195,7 @@ Source: [erfa.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] TT date part A |
 | `date2` | `double` | [in] TT date part B |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Moon p,v, GCRS (au, au/d, Note 5) |
+| `pv` | `double_array_2_by_3_parameter` | [out] Moon p,v, GCRS (au, au/d, Note 5) |
 
 ```c
 void eraMoon98 ( double date1 , double date2 , double pv [ 2 ] [ 3 ] )
@@ -4089,7 +4203,7 @@ void eraMoon98 ( double date1 , double date2 , double pv [ 2 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraMoon98`](../astro.lm2#L1249):**
+**Call shape [`eraMoon98`](../astro.lm2#L1279):**
 
 ```lm2
 astro\erfa\eraMoon98(input_date1 input_date2 input_pv)
@@ -4109,7 +4223,7 @@ Source: [erfa.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
-| `rmatn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
+| `rmatn` | `double_array_3_by_3_parameter` | [out] nutation matrix |
 
 ```c
 void eraNum00a ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
@@ -4117,7 +4231,7 @@ void eraNum00a ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraNum00a`](../astro.lm2#L1484):**
+**Call shape [`eraNum00a`](../astro.lm2#L1514):**
 
 ```lm2
 astro\erfa\eraNum00a(input_date1 input_date2 input_rmatn)
@@ -4137,7 +4251,7 @@ Source: [erfa.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
-| `rmatn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
+| `rmatn` | `double_array_3_by_3_parameter` | [out] nutation matrix |
 
 ```c
 void eraNum00b ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
@@ -4145,7 +4259,7 @@ void eraNum00b ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraNum00b`](../astro.lm2#L1491):**
+**Call shape [`eraNum00b`](../astro.lm2#L1521):**
 
 ```lm2
 astro\erfa\eraNum00b(input_date1 input_date2 input_rmatn)
@@ -4165,7 +4279,7 @@ Source: [erfa.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
-| `rmatn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
+| `rmatn` | `double_array_3_by_3_parameter` | [out] nutation matrix |
 
 ```c
 void eraNum06a ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
@@ -4173,7 +4287,7 @@ void eraNum06a ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraNum06a`](../astro.lm2#L1498):**
+**Call shape [`eraNum06a`](../astro.lm2#L1528):**
 
 ```lm2
 astro\erfa\eraNum06a(input_date1 input_date2 input_rmatn)
@@ -4194,7 +4308,7 @@ Source: [erfa.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `epsa` | `double` | [in] mean obliquity of date |
 | `dpsi` | `double` | [in] nutation (argument 1 of the source group `dpsi, deps`). |
 | `deps` | `double` | [in] nutation (argument 2 of the source group `dpsi, deps`). |
-| `rmatn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
+| `rmatn` | `double_array_3_by_3_parameter` | [out] nutation matrix |
 
 ```c
 void eraNumat ( double epsa , double dpsi , double deps , double rmatn [ 3 ] [ 3 ] )
@@ -4202,7 +4316,7 @@ void eraNumat ( double epsa , double dpsi , double deps , double rmatn [ 3 ] [ 3
 
 **Native result:** `void`.
 
-**Call shape [`eraNumat`](../astro.lm2#L1663):**
+**Call shape [`eraNumat`](../astro.lm2#L1693):**
 
 ```lm2
 astro\erfa\eraNumat(input_epsa input_dpsi input_deps input_rmatn)
@@ -4231,7 +4345,7 @@ void eraNut00a ( double date1 , double date2 , double * dpsi , double * deps )
 
 **Native result:** `void`.
 
-**Call shape [`eraNut00a`](../astro.lm2#L3118):**
+**Call shape [`eraNut00a`](../astro.lm2#L3047):**
 
 ```lm2
 astro\erfa\eraNut00a(input_date1 input_date2 input_dpsi input_deps)
@@ -4260,7 +4374,7 @@ void eraNut00b ( double date1 , double date2 , double * dpsi , double * deps )
 
 **Native result:** `void`.
 
-**Call shape [`eraNut00b`](../astro.lm2#L3126):**
+**Call shape [`eraNut00b`](../astro.lm2#L3055):**
 
 ```lm2
 astro\erfa\eraNut00b(input_date1 input_date2 input_dpsi input_deps)
@@ -4289,7 +4403,7 @@ void eraNut06a ( double date1 , double date2 , double * dpsi , double * deps )
 
 **Native result:** `void`.
 
-**Call shape [`eraNut06a`](../astro.lm2#L3134):**
+**Call shape [`eraNut06a`](../astro.lm2#L3063):**
 
 ```lm2
 astro\erfa\eraNut06a(input_date1 input_date2 input_dpsi input_deps)
@@ -4318,7 +4432,7 @@ void eraNut80 ( double date1 , double date2 , double * dpsi , double * deps )
 
 **Native result:** `void`.
 
-**Call shape [`eraNut80`](../astro.lm2#L3142):**
+**Call shape [`eraNut80`](../astro.lm2#L3071):**
 
 ```lm2
 astro\erfa\eraNut80(input_date1 input_date2 input_dpsi input_deps)
@@ -4338,7 +4452,7 @@ Source: [erfa.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] TDB date (argument 1 of the source group `date1, date2`). |
 | `date2` | `double` | [in] TDB date (argument 2 of the source group `date1, date2`). |
-| `rmatn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
+| `rmatn` | `double_array_3_by_3_parameter` | [out] nutation matrix |
 
 ```c
 void eraNutm80 ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
@@ -4346,7 +4460,7 @@ void eraNutm80 ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraNutm80`](../astro.lm2#L1505):**
+**Call shape [`eraNutm80`](../astro.lm2#L1535):**
 
 ```lm2
 astro\erfa\eraNutm80(input_date1 input_date2 input_rmatn)
@@ -4367,13 +4481,15 @@ Source: [erfa.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraObl06 ( double date1 , double date2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraObl06`](../astro.lm2#L280):**
+**Call shape [`eraObl06`](../astro.lm2#L87):**
 
 ```lm2
 astro\erfa\eraObl06(input_date1 input_date2)
@@ -4394,13 +4510,15 @@ Source: [erfa.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraObl80 ( double date1 , double date2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraObl80`](../astro.lm2#L286):**
+**Call shape [`eraObl80`](../astro.lm2#L93):**
 
 ```lm2
 astro\erfa\eraObl80(input_date1 input_date2)
@@ -4443,7 +4561,7 @@ void eraP06e ( double date1 , double date2 , double * eps0 , double * psia , dou
 
 **Native result:** `void`.
 
-**Call shape [`eraP06e`](../astro.lm2#L3487):**
+**Call shape [`eraP06e`](../astro.lm2#L3416):**
 
 ```lm2
 astro\erfa\eraP06e(input_date1 input_date2 input_eps0 input_psia input_oma input_bpa input_bqa input_pia input_bpia input_epsa input_chia input_za input_zetaa input_thetaa input_pa input_gam input_phi input_psi)
@@ -4461,8 +4579,8 @@ Source: [erfa.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] pv-vector |
+| `p` | `double_array_3_parameter` | [in] p-vector |
+| `pv` | `double_array_2_by_3_parameter` | [out] pv-vector |
 
 ```c
 void eraP2pv ( double p [ 3 ] , double pv [ 2 ] [ 3 ] )
@@ -4470,7 +4588,7 @@ void eraP2pv ( double p [ 3 ] , double pv [ 2 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraP2pv`](../astro.lm2#L819):**
+**Call shape [`eraP2pv`](../astro.lm2#L994):**
 
 ```lm2
 astro\erfa\eraP2pv(input_p input_pv)
@@ -4488,7 +4606,7 @@ Source: [erfa.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
+| `p` | `double_array_3_parameter` | [in] p-vector |
 | `theta` | `@double` | [out] longitude angle (radians) |
 | `phi` | `@double` | [out] latitude angle (radians) |
 | `r` | `@double` | [out] radial distance |
@@ -4499,7 +4617,7 @@ void eraP2s ( double p [ 3 ] , double * theta , double * phi , double * r )
 
 **Native result:** `void`.
 
-**Call shape [`eraP2s`](../astro.lm2#L876):**
+**Call shape [`eraP2s`](../astro.lm2#L1111):**
 
 ```lm2
 astro\erfa\eraP2s(input_p input_theta input_phi input_r)
@@ -4517,8 +4635,10 @@ Source: [erfa.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction of reference point |
-| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction of point whose PA is required |
+| `a` | `double_array_3_parameter` | [in] direction of reference point |
+| `b` | `double_array_3_parameter` | [in] direction of point whose PA is required |
+
+**LMX result type:** `double`.
 
 ```c
 double eraPap ( double a [ 3 ] , double b [ 3 ] )
@@ -4528,7 +4648,7 @@ VectorMatrix/SeparationAndAngle
 
 **Native result:** `double`.
 
-**Call shape [`eraPap`](../astro.lm2#L154):**
+**Call shape [`eraPap`](../astro.lm2#L500):**
 
 ```lm2
 astro\erfa\eraPap(input_a input_b)
@@ -4551,13 +4671,15 @@ Source: [erfa.h:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `bl` | `double` | [in] longitude of point B |
 | `bp` | `double` | [in] latitude of point B |
 
+**LMX result type:** `double`.
+
 ```c
 double eraPas ( double al , double ap , double bl , double bp )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraPas`](../astro.lm2#L225):**
+**Call shape [`eraPas`](../astro.lm2#L32):**
 
 ```lm2
 astro\erfa\eraPas(input_al input_ap input_bl input_bp)
@@ -4587,7 +4709,7 @@ void eraPb06 ( double date1 , double date2 , double * bzeta , double * bz , doub
 
 **Native result:** `void`.
 
-**Call shape [`eraPb06`](../astro.lm2#L3336):**
+**Call shape [`eraPb06`](../astro.lm2#L3265):**
 
 ```lm2
 astro\erfa\eraPb06(input_date1 input_date2 input_bzeta input_bz input_btheta)
@@ -4605,8 +4727,10 @@ Source: [erfa.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] first p-vector |
-| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] second p-vector |
+| `a` | `double_array_3_parameter` | [in] first p-vector |
+| `b` | `double_array_3_parameter` | [in] second p-vector |
+
+**LMX result type:** `double`.
 
 ```c
 double eraPdp ( double a [ 3 ] , double b [ 3 ] )
@@ -4616,7 +4740,7 @@ VectorMatrix/VectorOps
 
 **Native result:** `double`.
 
-**Call shape [`eraPdp`](../astro.lm2#L161):**
+**Call shape [`eraPdp`](../astro.lm2#L507):**
 
 ```lm2
 astro\erfa\eraPdp(input_a input_b)
@@ -4647,7 +4771,7 @@ void eraPfw06 ( double date1 , double date2 , double * gamb , double * phib , do
 
 **Native result:** `void`.
 
-**Call shape [`eraPfw06`](../astro.lm2#L3444):**
+**Call shape [`eraPfw06`](../astro.lm2#L3373):**
 
 ```lm2
 astro\erfa\eraPfw06(input_date1 input_date2 input_gamb input_phib input_psib input_epsa)
@@ -4668,7 +4792,9 @@ Source: [erfa.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `date1` | `double` | [in] TDB date part A |
 | `date2` | `double` | [in] TDB date part B |
 | `np` | `int` | [in] planet (1=Mercury, 2=Venus, 3=EMB, 4=Mars, 5=Jupiter, 6=Saturn, 7=Uranus, 8=Neptune) |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] planet p,v (heliocentric, J2000.0, au,au/d) |
+| `pv` | `double_array_2_by_3_parameter` | [out] planet p,v (heliocentric, J2000.0, au,au/d) |
+
+**LMX result type:** `int`.
 
 ```c
 int eraPlan94 ( double date1 , double date2 , int np , double pv [ 2 ] [ 3 ] )
@@ -4676,7 +4802,7 @@ int eraPlan94 ( double date1 , double date2 , int np , double pv [ 2 ] [ 3 ] )
 
 **Native result:** `int`.
 
-**Call shape [`eraPlan94`](../astro.lm2#L2986):**
+**Call shape [`eraPlan94`](../astro.lm2#L3032):**
 
 ```lm2
 astro\erfa\eraPlan94(input_date1 input_date2 input_np input_pv)
@@ -4694,7 +4820,9 @@ Source: [erfa.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
+| `p` | `double_array_3_parameter` | [in] p-vector |
+
+**LMX result type:** `double`.
 
 ```c
 double eraPm ( double p [ 3 ] )
@@ -4702,7 +4830,7 @@ double eraPm ( double p [ 3 ] )
 
 **Native result:** `double`.
 
-**Call shape [`eraPm`](../astro.lm2#L176):**
+**Call shape [`eraPm`](../astro.lm2#L522):**
 
 ```lm2
 astro\erfa\eraPm(input_p)
@@ -4722,7 +4850,7 @@ Source: [erfa.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
+| `rbp` | `double_array_3_by_3_parameter` | [out] bias-precession matrix |
 
 ```c
 void eraPmat00 ( double date1 , double date2 , double rbp [ 3 ] [ 3 ] )
@@ -4730,7 +4858,7 @@ void eraPmat00 ( double date1 , double date2 , double rbp [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPmat00`](../astro.lm2#L1408):**
+**Call shape [`eraPmat00`](../astro.lm2#L1438):**
 
 ```lm2
 astro\erfa\eraPmat00(input_date1 input_date2 input_rbp)
@@ -4750,7 +4878,7 @@ Source: [erfa.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
+| `rbp` | `double_array_3_by_3_parameter` | [out] bias-precession matrix |
 
 ```c
 void eraPmat06 ( double date1 , double date2 , double rbp [ 3 ] [ 3 ] )
@@ -4758,7 +4886,7 @@ void eraPmat06 ( double date1 , double date2 , double rbp [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPmat06`](../astro.lm2#L1415):**
+**Call shape [`eraPmat06`](../astro.lm2#L1445):**
 
 ```lm2
 astro\erfa\eraPmat06(input_date1 input_date2 input_rbp)
@@ -4778,7 +4906,7 @@ Source: [erfa.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] ending date, TT (argument 1 of the source group `date1, date2`). |
 | `date2` | `double` | [in] ending date, TT (argument 2 of the source group `date1, date2`). |
-| `rmatp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix, J2000.0 -> date1+date2 |
+| `rmatp` | `double_array_3_by_3_parameter` | [out] precession matrix, J2000.0 -> date1+date2 |
 
 ```c
 void eraPmat76 ( double date1 , double date2 , double rmatp [ 3 ] [ 3 ] )
@@ -4786,7 +4914,7 @@ void eraPmat76 ( double date1 , double date2 , double rmatp [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPmat76`](../astro.lm2#L1517):**
+**Call shape [`eraPmat76`](../astro.lm2#L1547):**
 
 ```lm2
 astro\erfa\eraPmat76(input_date1 input_date2 input_rmatp)
@@ -4804,9 +4932,9 @@ Source: [erfa.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] first p-vector |
-| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] second p-vector |
-| `amb` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] a - b |
+| `a` | `double_array_3_parameter` | [in] first p-vector |
+| `b` | `double_array_3_parameter` | [in] second p-vector |
+| `amb` | `double_array_3_parameter` | [out] a - b |
 
 ```c
 void eraPmp ( double a [ 3 ] , double b [ 3 ] , double amb [ 3 ] )
@@ -4814,7 +4942,7 @@ void eraPmp ( double a [ 3 ] , double b [ 3 ] , double amb [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPmp`](../astro.lm2#L118):**
+**Call shape [`eraPmp`](../astro.lm2#L464):**
 
 ```lm2
 astro\erfa\eraPmp(input_a input_b input_amb)
@@ -4839,8 +4967,8 @@ Source: [erfa.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `px` | `double` | [in] parallax (arcsec) |
 | `rv` | `double` | [in] radial velocity (km/s, +ve if receding) |
 | `pmt` | `double` | [in] proper motion time interval (SSB, Julian years) |
-| `pob` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] SSB to observer vector (au) |
-| `pco` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] coordinate direction (BCRS unit vector) |
+| `pob` | `double_array_3_parameter` | [in] SSB to observer vector (au) |
+| `pco` | `double_array_3_parameter` | [out] coordinate direction (BCRS unit vector) |
 
 ```c
 void eraPmpx ( double rc , double dc , double pr , double pd , double px , double rv , double pmt , double pob [ 3 ] , double pco [ 3 ] )
@@ -4848,7 +4976,7 @@ void eraPmpx ( double rc , double dc , double pr , double pd , double px , doubl
 
 **Native result:** `void`.
 
-**Call shape [`eraPmpx`](../astro.lm2#L1909):**
+**Call shape [`eraPmpx`](../astro.lm2#L1939):**
 
 ```lm2
 astro\erfa\eraPmpx(input_rc input_dc input_pr input_pd input_px input_rv input_pmt input_pob input_pco)
@@ -4883,13 +5011,15 @@ Source: [erfa.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `px2` | `@double` | [out] parallax (arcseconds), after |
 | `rv2` | `@double` | [out] radial velocity (km/s, +ve = receding), after |
 
+**LMX result type:** `int`.
+
 ```c
 int eraPmsafe ( double ra1 , double dec1 , double pmr1 , double pmd1 , double px1 , double rv1 , double ep1a , double ep1b , double ep2a , double ep2b , double * ra2 , double * dec2 , double * pmr2 , double * pmd2 , double * px2 , double * rv2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraPmsafe`](../astro.lm2#L2034):**
+**Call shape [`eraPmsafe`](../astro.lm2#L2028):**
 
 ```lm2
 astro\erfa\eraPmsafe(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
@@ -4907,9 +5037,9 @@ Source: [erfa.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
+| `p` | `double_array_3_parameter` | [in] p-vector |
 | `r` | `@double` | [out] modulus |
-| `u` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] unit vector |
+| `u` | `double_array_3_parameter` | [out] unit vector |
 
 ```c
 void eraPn ( double p [ 3 ] , double * r , double u [ 3 ] )
@@ -4917,7 +5047,7 @@ void eraPn ( double p [ 3 ] , double * r , double u [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPn`](../astro.lm2#L847):**
+**Call shape [`eraPn`](../astro.lm2#L1082):**
 
 ```lm2
 astro\erfa\eraPn(input_p input_r input_u)
@@ -4940,11 +5070,11 @@ Source: [erfa.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `dpsi` | `double` | [in] nutation (argument 1 of the source group `dpsi, deps`). |
 | `deps` | `double` | [in] nutation (argument 2 of the source group `dpsi, deps`). |
 | `epsa` | `@double` | [out] mean obliquity |
-| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] frame bias matrix |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
-| `rn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] GCRS-to-true matrix |
+| `rb` | `double_array_3_by_3_parameter` | [out] frame bias matrix |
+| `rp` | `double_array_3_by_3_parameter` | [out] precession matrix |
+| `rbp` | `double_array_3_by_3_parameter` | [out] bias-precession matrix |
+| `rn` | `double_array_3_by_3_parameter` | [out] nutation matrix |
+| `rbpn` | `double_array_3_by_3_parameter` | [out] GCRS-to-true matrix |
 
 ```c
 void eraPn00 ( double date1 , double date2 , double dpsi , double deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )
@@ -4952,7 +5082,7 @@ void eraPn00 ( double date1 , double date2 , double dpsi , double deps , double 
 
 **Native result:** `void`.
 
-**Call shape [`eraPn00`](../astro.lm2#L2500):**
+**Call shape [`eraPn00`](../astro.lm2#L2538):**
 
 ```lm2
 astro\erfa\eraPn00(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
@@ -4975,11 +5105,11 @@ Source: [erfa.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `dpsi` | `@double` | [out] nutation (argument 1 of the source group `dpsi, deps`). |
 | `deps` | `@double` | [out] nutation (argument 2 of the source group `dpsi, deps`). |
 | `epsa` | `@double` | [out] mean obliquity |
-| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] frame bias matrix |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
-| `rn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] GCRS-to-true matrix |
+| `rb` | `double_array_3_by_3_parameter` | [out] frame bias matrix |
+| `rp` | `double_array_3_by_3_parameter` | [out] precession matrix |
+| `rbp` | `double_array_3_by_3_parameter` | [out] bias-precession matrix |
+| `rn` | `double_array_3_by_3_parameter` | [out] nutation matrix |
+| `rbpn` | `double_array_3_by_3_parameter` | [out] GCRS-to-true matrix |
 
 ```c
 void eraPn00a ( double date1 , double date2 , double * dpsi , double * deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )
@@ -4987,7 +5117,7 @@ void eraPn00a ( double date1 , double date2 , double * dpsi , double * deps , do
 
 **Native result:** `void`.
 
-**Call shape [`eraPn00a`](../astro.lm2#L3397):**
+**Call shape [`eraPn00a`](../astro.lm2#L3326):**
 
 ```lm2
 astro\erfa\eraPn00a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
@@ -5010,11 +5140,11 @@ Source: [erfa.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `dpsi` | `@double` | [out] nutation (argument 1 of the source group `dpsi, deps`). |
 | `deps` | `@double` | [out] nutation (argument 2 of the source group `dpsi, deps`). |
 | `epsa` | `@double` | [out] mean obliquity |
-| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] frame bias matrix |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
-| `rn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] GCRS-to-true matrix |
+| `rb` | `double_array_3_by_3_parameter` | [out] frame bias matrix |
+| `rp` | `double_array_3_by_3_parameter` | [out] precession matrix |
+| `rbp` | `double_array_3_by_3_parameter` | [out] bias-precession matrix |
+| `rn` | `double_array_3_by_3_parameter` | [out] nutation matrix |
+| `rbpn` | `double_array_3_by_3_parameter` | [out] GCRS-to-true matrix |
 
 ```c
 void eraPn00b ( double date1 , double date2 , double * dpsi , double * deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )
@@ -5022,7 +5152,7 @@ void eraPn00b ( double date1 , double date2 , double * dpsi , double * deps , do
 
 **Native result:** `void`.
 
-**Call shape [`eraPn00b`](../astro.lm2#L3411):**
+**Call shape [`eraPn00b`](../astro.lm2#L3340):**
 
 ```lm2
 astro\erfa\eraPn00b(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
@@ -5045,11 +5175,11 @@ Source: [erfa.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `dpsi` | `double` | [in] nutation (argument 1 of the source group `dpsi, deps`). |
 | `deps` | `double` | [in] nutation (argument 2 of the source group `dpsi, deps`). |
 | `epsa` | `@double` | [out] mean obliquity |
-| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] frame bias matrix |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
-| `rn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] GCRS-to-true matrix |
+| `rb` | `double_array_3_by_3_parameter` | [out] frame bias matrix |
+| `rp` | `double_array_3_by_3_parameter` | [out] precession matrix |
+| `rbp` | `double_array_3_by_3_parameter` | [out] bias-precession matrix |
+| `rn` | `double_array_3_by_3_parameter` | [out] nutation matrix |
+| `rbpn` | `double_array_3_by_3_parameter` | [out] GCRS-to-true matrix |
 
 ```c
 void eraPn06 ( double date1 , double date2 , double dpsi , double deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )
@@ -5057,7 +5187,7 @@ void eraPn06 ( double date1 , double date2 , double dpsi , double deps , double 
 
 **Native result:** `void`.
 
-**Call shape [`eraPn06`](../astro.lm2#L2514):**
+**Call shape [`eraPn06`](../astro.lm2#L2552):**
 
 ```lm2
 astro\erfa\eraPn06(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
@@ -5080,11 +5210,11 @@ Source: [erfa.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `dpsi` | `@double` | [out] nutation (argument 1 of the source group `dpsi, deps`). |
 | `deps` | `@double` | [out] nutation (argument 2 of the source group `dpsi, deps`). |
 | `epsa` | `@double` | [out] mean obliquity |
-| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] frame bias matrix |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] precession matrix |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession matrix |
-| `rn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] nutation matrix |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] GCRS-to-true matrix |
+| `rb` | `double_array_3_by_3_parameter` | [out] frame bias matrix |
+| `rp` | `double_array_3_by_3_parameter` | [out] precession matrix |
+| `rbp` | `double_array_3_by_3_parameter` | [out] bias-precession matrix |
+| `rn` | `double_array_3_by_3_parameter` | [out] nutation matrix |
+| `rbpn` | `double_array_3_by_3_parameter` | [out] GCRS-to-true matrix |
 
 ```c
 void eraPn06a ( double date1 , double date2 , double * dpsi , double * deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )
@@ -5092,7 +5222,7 @@ void eraPn06a ( double date1 , double date2 , double * dpsi , double * deps , do
 
 **Native result:** `void`.
 
-**Call shape [`eraPn06a`](../astro.lm2#L3425):**
+**Call shape [`eraPn06a`](../astro.lm2#L3354):**
 
 ```lm2
 astro\erfa\eraPn06a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
@@ -5112,7 +5242,7 @@ Source: [erfa.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession-nutation matrix |
+| `rbpn` | `double_array_3_by_3_parameter` | [out] bias-precession-nutation matrix |
 
 ```c
 void eraPnm00a ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] )
@@ -5120,7 +5250,7 @@ void eraPnm00a ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPnm00a`](../astro.lm2#L1427):**
+**Call shape [`eraPnm00a`](../astro.lm2#L1457):**
 
 ```lm2
 astro\erfa\eraPnm00a(input_date1 input_date2 input_rbpn)
@@ -5140,7 +5270,7 @@ Source: [erfa.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession-nutation matrix |
+| `rbpn` | `double_array_3_by_3_parameter` | [out] bias-precession-nutation matrix |
 
 ```c
 void eraPnm00b ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] )
@@ -5148,7 +5278,7 @@ void eraPnm00b ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPnm00b`](../astro.lm2#L1434):**
+**Call shape [`eraPnm00b`](../astro.lm2#L1464):**
 
 ```lm2
 astro\erfa\eraPnm00b(input_date1 input_date2 input_rbpn)
@@ -5168,7 +5298,7 @@ Source: [erfa.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
-| `rnpb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] bias-precession-nutation matrix |
+| `rnpb` | `double_array_3_by_3_parameter` | [out] bias-precession-nutation matrix |
 
 ```c
 void eraPnm06a ( double date1 , double date2 , double rnpb [ 3 ] [ 3 ] )
@@ -5176,7 +5306,7 @@ void eraPnm06a ( double date1 , double date2 , double rnpb [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPnm06a`](../astro.lm2#L1541):**
+**Call shape [`eraPnm06a`](../astro.lm2#L1571):**
 
 ```lm2
 astro\erfa\eraPnm06a(input_date1 input_date2 input_rnpb)
@@ -5196,7 +5326,7 @@ Source: [erfa.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
-| `rmatpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] combined precession/nutation matrix |
+| `rmatpn` | `double_array_3_by_3_parameter` | [out] combined precession/nutation matrix |
 
 ```c
 void eraPnm80 ( double date1 , double date2 , double rmatpn [ 3 ] [ 3 ] )
@@ -5204,7 +5334,7 @@ void eraPnm80 ( double date1 , double date2 , double rmatpn [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPnm80`](../astro.lm2#L1529):**
+**Call shape [`eraPnm80`](../astro.lm2#L1559):**
 
 ```lm2
 astro\erfa\eraPnm80(input_date1 input_date2 input_rmatpn)
@@ -5225,7 +5355,7 @@ Source: [erfa.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `xp` | `double` | [in] coordinates of the pole (radians, Note 1) (argument 1 of the source group `xp, yp`). |
 | `yp` | `double` | [in] coordinates of the pole (radians, Note 1) (argument 2 of the source group `xp, yp`). |
 | `sp` | `double` | [in] the TIO locator s' (radians, Note 2) |
-| `rpom` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] polar-motion matrix |
+| `rpom` | `double_array_3_by_3_parameter` | [out] polar-motion matrix |
 
 ```c
 void eraPom00 ( double xp , double yp , double sp , double rpom [ 3 ] [ 3 ] )
@@ -5233,7 +5363,7 @@ void eraPom00 ( double xp , double yp , double sp , double rpom [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPom00`](../astro.lm2#L1691):**
+**Call shape [`eraPom00`](../astro.lm2#L1721):**
 
 ```lm2
 astro\erfa\eraPom00(input_xp input_yp input_sp input_rpom)
@@ -5251,9 +5381,9 @@ Source: [erfa.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] first p-vector |
-| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] second p-vector |
-| `apb` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] a + b |
+| `a` | `double_array_3_parameter` | [in] first p-vector |
+| `b` | `double_array_3_parameter` | [in] second p-vector |
+| `apb` | `double_array_3_parameter` | [out] a + b |
 
 ```c
 void eraPpp ( double a [ 3 ] , double b [ 3 ] , double apb [ 3 ] )
@@ -5261,7 +5391,7 @@ void eraPpp ( double a [ 3 ] , double b [ 3 ] , double apb [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPpp`](../astro.lm2#L130):**
+**Call shape [`eraPpp`](../astro.lm2#L476):**
 
 ```lm2
 astro\erfa\eraPpp(input_a input_b input_apb)
@@ -5279,10 +5409,10 @@ Source: [erfa.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] first p-vector |
+| `a` | `double_array_3_parameter` | [in] first p-vector |
 | `s` | `double` | [in] scalar (multiplier for b) |
-| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] second p-vector |
-| `apsb` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] a + s*b |
+| `b` | `double_array_3_parameter` | [in] second p-vector |
+| `apsb` | `double_array_3_parameter` | [out] a + s*b |
 
 ```c
 void eraPpsp ( double a [ 3 ] , double s , double b [ 3 ] , double apsb [ 3 ] )
@@ -5290,7 +5420,7 @@ void eraPpsp ( double a [ 3 ] , double s , double b [ 3 ] , double apsb [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPpsp`](../astro.lm2#L834):**
+**Call shape [`eraPpsp`](../astro.lm2#L1069):**
 
 ```lm2
 astro\erfa\eraPpsp(input_a input_s input_b input_apsb)
@@ -5319,7 +5449,7 @@ void eraPr00 ( double date1 , double date2 , double * dpsipr , double * depspr )
 
 **Native result:** `void`.
 
-**Call shape [`eraPr00`](../astro.lm2#L3156):**
+**Call shape [`eraPr00`](../astro.lm2#L3085):**
 
 ```lm2
 astro\erfa\eraPr00(input_date1 input_date2 input_dpsipr input_depspr)
@@ -5351,7 +5481,7 @@ void eraPrec76 ( double date01 , double date02 , double date11 , double date12 ,
 
 **Native result:** `void`.
 
-**Call shape [`eraPrec76`](../astro.lm2#L2664):**
+**Call shape [`eraPrec76`](../astro.lm2#L2704):**
 
 ```lm2
 astro\erfa\eraPrec76(input_date01 input_date02 input_date11 input_date12 input_zeta input_z input_theta)
@@ -5369,8 +5499,8 @@ Source: [erfa.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] p-vector |
+| `pv` | `double_array_2_by_3_parameter` | [in] pv-vector |
+| `p` | `double_array_3_parameter` | [out] p-vector |
 
 ```c
 void eraPv2p ( double pv [ 2 ] [ 3 ] , double p [ 3 ] )
@@ -5378,7 +5508,7 @@ void eraPv2p ( double pv [ 2 ] [ 3 ] , double p [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPv2p`](../astro.lm2#L552):**
+**Call shape [`eraPv2p`](../astro.lm2#L800):**
 
 ```lm2
 astro\erfa\eraPv2p(input_pv input_p)
@@ -5396,7 +5526,7 @@ Source: [erfa.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
+| `pv` | `double_array_2_by_3_parameter` | [in] pv-vector |
 | `theta` | `@double` | [out] longitude angle (radians) |
 | `phi` | `@double` | [out] latitude angle (radians) |
 | `r` | `@double` | [out] radial distance |
@@ -5410,7 +5540,7 @@ void eraPv2s ( double pv [ 2 ] [ 3 ] , double * theta , double * phi , double * 
 
 **Native result:** `void`.
 
-**Call shape [`eraPv2s`](../astro.lm2#L608):**
+**Call shape [`eraPv2s`](../astro.lm2#L856):**
 
 ```lm2
 astro\erfa\eraPv2s(input_pv input_theta input_phi input_r input_td input_pd input_rd)
@@ -5428,9 +5558,9 @@ Source: [erfa.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] first pv-vector |
-| `b` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] second pv-vector |
-| `adb` | `c.lmx_science_extra_erfa_double_2_94299801b3` | [out] a . b (see note) |
+| `a` | `double_array_2_by_3_parameter` | [in] first pv-vector |
+| `b` | `double_array_2_by_3_parameter` | [in] second pv-vector |
+| `adb` | `double_array_2_parameter` | [out] a . b (see note) |
 
 ```c
 void eraPvdpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double adb [ 2 ] )
@@ -5438,7 +5568,7 @@ void eraPvdpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double adb [ 2 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPvdpv`](../astro.lm2#L565):**
+**Call shape [`eraPvdpv`](../astro.lm2#L789):**
 
 ```lm2
 astro\erfa\eraPvdpv(input_a input_b input_adb)
@@ -5456,7 +5586,7 @@ Source: [erfa.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
+| `pv` | `double_array_2_by_3_parameter` | [in] pv-vector |
 | `r` | `@double` | [out] modulus of position component |
 | `s` | `@double` | [out] modulus of velocity component |
 
@@ -5466,7 +5596,7 @@ void eraPvm ( double pv [ 2 ] [ 3 ] , double * r , double * s )
 
 **Native result:** `void`.
 
-**Call shape [`eraPvm`](../astro.lm2#L621):**
+**Call shape [`eraPvm`](../astro.lm2#L813):**
 
 ```lm2
 astro\erfa\eraPvm(input_pv input_r input_s)
@@ -5484,9 +5614,9 @@ Source: [erfa.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] first pv-vector |
-| `b` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] second pv-vector |
-| `amb` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] a - b |
+| `a` | `double_array_2_by_3_parameter` | [in] first pv-vector |
+| `b` | `double_array_2_by_3_parameter` | [in] second pv-vector |
+| `amb` | `double_array_2_by_3_parameter` | [out] a - b |
 
 ```c
 void eraPvmpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double amb [ 2 ] [ 3 ] )
@@ -5494,7 +5624,7 @@ void eraPvmpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double amb [ 2 ] [
 
 **Native result:** `void`.
 
-**Call shape [`eraPvmpv`](../astro.lm2#L15):**
+**Call shape [`eraPvmpv`](../astro.lm2#L361):**
 
 ```lm2
 astro\erfa\eraPvmpv(input_a input_b input_amb)
@@ -5512,9 +5642,9 @@ Source: [erfa.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] first pv-vector |
-| `b` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] second pv-vector |
-| `apb` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] a + b |
+| `a` | `double_array_2_by_3_parameter` | [in] first pv-vector |
+| `b` | `double_array_2_by_3_parameter` | [in] second pv-vector |
+| `apb` | `double_array_2_by_3_parameter` | [out] a + b |
 
 ```c
 void eraPvppv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double apb [ 2 ] [ 3 ] )
@@ -5522,7 +5652,7 @@ void eraPvppv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double apb [ 2 ] [
 
 **Native result:** `void`.
 
-**Call shape [`eraPvppv`](../astro.lm2#L27):**
+**Call shape [`eraPvppv`](../astro.lm2#L373):**
 
 ```lm2
 astro\erfa\eraPvppv(input_a input_b input_apb)
@@ -5540,13 +5670,15 @@ Source: [erfa.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector (au, au/day) |
+| `pv` | `double_array_2_by_3_parameter` | [in] pv-vector (au, au/day) |
 | `ra` | `@double` | [out] right ascension (radians) |
 | `dec` | `@double` | [out] declination (radians) |
 | `pmr` | `@double` | [out] RA proper motion (radians/year) |
 | `pmd` | `@double` | [out] Dec proper motion (radians/year) |
 | `px` | `@double` | [out] parallax (arcsec) |
 | `rv` | `@double` | [out] radial velocity (km/s, positive = receding) |
+
+**LMX result type:** `int`.
 
 ```c
 int eraPvstar ( double pv [ 2 ] [ 3 ] , double * ra , double * dec , double * pmr , double * pmd , double * px , double * rv )
@@ -5556,7 +5688,7 @@ Astronomy/SpaceMotion
 
 **Native result:** `int`.
 
-**Call shape [`eraPvstar`](../astro.lm2#L588):**
+**Call shape [`eraPvstar`](../astro.lm2#L836):**
 
 ```lm2
 astro\erfa\eraPvstar(input_pv input_ra input_dec input_pmr input_pmd input_px input_rv)
@@ -5581,7 +5713,7 @@ Source: [erfa.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `yp` | `double` | [in] coordinates of the pole (radians, Note 2) (argument 2 of the source group `xp, yp`). |
 | `sp` | `double` | [in] the TIO locator s' (radians, Note 2) |
 | `theta` | `double` | [in] Earth rotation angle (radians, Note 3) |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] position/velocity vector (m, m/s, CIRS) |
+| `pv` | `double_array_2_by_3_parameter` | [out] position/velocity vector (m, m/s, CIRS) |
 
 ```c
 void eraPvtob ( double elong , double phi , double height , double xp , double yp , double sp , double theta , double pv [ 2 ] [ 3 ] )
@@ -5589,7 +5721,7 @@ void eraPvtob ( double elong , double phi , double height , double xp , double y
 
 **Native result:** `void`.
 
-**Call shape [`eraPvtob`](../astro.lm2#L1884):**
+**Call shape [`eraPvtob`](../astro.lm2#L1914):**
 
 ```lm2
 astro\erfa\eraPvtob(input_elong input_phi input_height input_xp input_yp input_sp input_theta input_pv)
@@ -5608,8 +5740,8 @@ Source: [erfa.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dt` | `double` | [in] time interval |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
-| `upv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] p updated, v unchanged |
+| `pv` | `double_array_2_by_3_parameter` | [in] pv-vector |
+| `upv` | `double_array_2_by_3_parameter` | [out] p updated, v unchanged |
 
 ```c
 void eraPvu ( double dt , double pv [ 2 ] [ 3 ] , double upv [ 2 ] [ 3 ] )
@@ -5617,7 +5749,7 @@ void eraPvu ( double dt , double pv [ 2 ] [ 3 ] , double upv [ 2 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPvu`](../astro.lm2#L1107):**
+**Call shape [`eraPvu`](../astro.lm2#L1124):**
 
 ```lm2
 astro\erfa\eraPvu(input_dt input_pv input_upv)
@@ -5636,8 +5768,8 @@ Source: [erfa.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dt` | `double` | [in] time interval |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] p-vector |
+| `pv` | `double_array_2_by_3_parameter` | [in] pv-vector |
+| `p` | `double_array_3_parameter` | [out] p-vector |
 
 ```c
 void eraPvup ( double dt , double pv [ 2 ] [ 3 ] , double p [ 3 ] )
@@ -5645,7 +5777,7 @@ void eraPvup ( double dt , double pv [ 2 ] [ 3 ] , double p [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPvup`](../astro.lm2#L1094):**
+**Call shape [`eraPvup`](../astro.lm2#L1149):**
 
 ```lm2
 astro\erfa\eraPvup(input_dt input_pv input_p)
@@ -5663,9 +5795,9 @@ Source: [erfa.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] first pv-vector |
-| `b` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] second pv-vector |
-| `axb` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] a x b |
+| `a` | `double_array_2_by_3_parameter` | [in] first pv-vector |
+| `b` | `double_array_2_by_3_parameter` | [in] second pv-vector |
+| `axb` | `double_array_2_by_3_parameter` | [out] a x b |
 
 ```c
 void eraPvxpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double axb [ 2 ] [ 3 ] )
@@ -5673,7 +5805,7 @@ void eraPvxpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double axb [ 2 ] [
 
 **Native result:** `void`.
 
-**Call shape [`eraPvxpv`](../astro.lm2#L39):**
+**Call shape [`eraPvxpv`](../astro.lm2#L385):**
 
 ```lm2
 astro\erfa\eraPvxpv(input_a input_b input_axb)
@@ -5691,9 +5823,9 @@ Source: [erfa.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] first p-vector |
-| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] second p-vector |
-| `axb` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] a x b |
+| `a` | `double_array_3_parameter` | [in] first p-vector |
+| `b` | `double_array_3_parameter` | [in] second p-vector |
+| `axb` | `double_array_3_parameter` | [out] a x b |
 
 ```c
 void eraPxp ( double a [ 3 ] , double b [ 3 ] , double axb [ 3 ] )
@@ -5701,7 +5833,7 @@ void eraPxp ( double a [ 3 ] , double b [ 3 ] , double axb [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraPxp`](../astro.lm2#L142):**
+**Call shape [`eraPxp`](../astro.lm2#L488):**
 
 ```lm2
 astro\erfa\eraPxp(input_a input_b input_axb)
@@ -5732,7 +5864,7 @@ void eraRefco ( double phpa , double tc , double rh , double wl , double * refa 
 
 **Native result:** `void`.
 
-**Call shape [`eraRefco`](../astro.lm2#L2607):**
+**Call shape [`eraRefco`](../astro.lm2#L2647):**
 
 ```lm2
 astro\erfa\eraRefco(input_phpa input_tc input_rh input_wl input_refa input_refb)
@@ -5750,8 +5882,8 @@ Source: [erfa.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] rotation matrix |
-| `w` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] rotation vector |
+| `r` | `double_array_3_by_3_parameter` | [in] rotation matrix |
+| `w` | `double_array_3_parameter` | [out] rotation vector |
 
 ```c
 void eraRm2v ( double r [ 3 ] [ 3 ] , double w [ 3 ] )
@@ -5761,7 +5893,7 @@ VectorMatrix/RotationVectors
 
 **Native result:** `void`.
 
-**Call shape [`eraRm2v`](../astro.lm2#L643):**
+**Call shape [`eraRm2v`](../astro.lm2#L915):**
 
 ```lm2
 astro\erfa\eraRm2v(input_r input_w)
@@ -5779,8 +5911,8 @@ Source: [erfa.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `w` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] rotation vector |
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] rotation matrix |
+| `w` | `double_array_3_parameter` | [in] rotation vector |
+| `r` | `double_array_3_by_3_parameter` | [out] rotation matrix |
 
 ```c
 void eraRv2m ( double w [ 3 ] , double r [ 3 ] [ 3 ] )
@@ -5788,7 +5920,7 @@ void eraRv2m ( double w [ 3 ] , double r [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraRv2m`](../astro.lm2#L759):**
+**Call shape [`eraRv2m`](../astro.lm2#L1005):**
 
 ```lm2
 astro\erfa\eraRv2m(input_w input_r)
@@ -5807,7 +5939,7 @@ Source: [erfa.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `phi` | `double` | [in] angle (radians) |
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in,out] r-matrix, rotated |
+| `r` | `double_array_3_by_3_parameter` | [in,out] r-matrix, rotated |
 
 ```c
 void eraRx ( double phi , double r [ 3 ] [ 3 ] )
@@ -5817,7 +5949,7 @@ VectorMatrix/BuildRotations
 
 **Native result:** `void`.
 
-**Call shape [`eraRx`](../astro.lm2#L1161):**
+**Call shape [`eraRx`](../astro.lm2#L1191):**
 
 ```lm2
 astro\erfa\eraRx(input_phi input_r)
@@ -5835,9 +5967,9 @@ Source: [erfa.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] r-matrix |
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
-| `rp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] r * p |
+| `r` | `double_array_3_by_3_parameter` | [in] r-matrix |
+| `p` | `double_array_3_parameter` | [in] p-vector |
+| `rp` | `double_array_3_parameter` | [out] r * p |
 
 ```c
 void eraRxp ( double r [ 3 ] [ 3 ] , double p [ 3 ] , double rp [ 3 ] )
@@ -5847,7 +5979,7 @@ VectorMatrix/MatrixVectorProducts
 
 **Native result:** `void`.
 
-**Call shape [`eraRxp`](../astro.lm2#L682):**
+**Call shape [`eraRxp`](../astro.lm2#L929):**
 
 ```lm2
 astro\erfa\eraRxp(input_r input_p input_rp)
@@ -5865,9 +5997,9 @@ Source: [erfa.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] r-matrix |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
-| `rpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] r * pv |
+| `r` | `double_array_3_by_3_parameter` | [in] r-matrix |
+| `pv` | `double_array_2_by_3_parameter` | [in] pv-vector |
+| `rpv` | `double_array_2_by_3_parameter` | [out] r * pv |
 
 ```c
 void eraRxpv ( double r [ 3 ] [ 3 ] , double pv [ 2 ] [ 3 ] , double rpv [ 2 ] [ 3 ] )
@@ -5875,7 +6007,7 @@ void eraRxpv ( double r [ 3 ] [ 3 ] , double pv [ 2 ] [ 3 ] , double rpv [ 2 ] [
 
 **Native result:** `void`.
 
-**Call shape [`eraRxpv`](../astro.lm2#L656):**
+**Call shape [`eraRxpv`](../astro.lm2#L881):**
 
 ```lm2
 astro\erfa\eraRxpv(input_r input_pv input_rpv)
@@ -5893,9 +6025,9 @@ Source: [erfa.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] first r-matrix |
-| `b` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] second r-matrix |
-| `atb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] a * b |
+| `a` | `double_array_3_by_3_parameter` | [in] first r-matrix |
+| `b` | `double_array_3_by_3_parameter` | [in] second r-matrix |
+| `atb` | `double_array_3_by_3_parameter` | [out] a * b |
 
 ```c
 void eraRxr ( double a [ 3 ] [ 3 ] , double b [ 3 ] [ 3 ] , double atb [ 3 ] [ 3 ] )
@@ -5905,7 +6037,7 @@ VectorMatrix/MatrixOps
 
 **Native result:** `void`.
 
-**Call shape [`eraRxr`](../astro.lm2#L71):**
+**Call shape [`eraRxr`](../astro.lm2#L417):**
 
 ```lm2
 astro\erfa\eraRxr(input_a input_b input_atb)
@@ -5924,7 +6056,7 @@ Source: [erfa.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `theta` | `double` | [in] angle (radians) |
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in,out] r-matrix, rotated |
+| `r` | `double_array_3_by_3_parameter` | [in,out] r-matrix, rotated |
 
 ```c
 void eraRy ( double theta , double r [ 3 ] [ 3 ] )
@@ -5932,7 +6064,7 @@ void eraRy ( double theta , double r [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraRy`](../astro.lm2#L1181):**
+**Call shape [`eraRy`](../astro.lm2#L1211):**
 
 ```lm2
 astro\erfa\eraRy(input_theta input_r)
@@ -5951,7 +6083,7 @@ Source: [erfa.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `psi` | `double` | [in] angle (radians) |
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in,out] r-matrix, rotated |
+| `r` | `double_array_3_by_3_parameter` | [in,out] r-matrix, rotated |
 
 ```c
 void eraRz ( double psi , double r [ 3 ] [ 3 ] )
@@ -5959,7 +6091,7 @@ void eraRz ( double psi , double r [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraRz`](../astro.lm2#L1171):**
+**Call shape [`eraRz`](../astro.lm2#L1201):**
 
 ```lm2
 astro\erfa\eraRz(input_psi input_r)
@@ -5982,13 +6114,15 @@ Source: [erfa.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `x` | `double` | [in] CIP coordinates (argument 1 of the source group `x, y`). |
 | `y` | `double` | [in] CIP coordinates (argument 2 of the source group `x, y`). |
 
+**LMX result type:** `double`.
+
 ```c
 double eraS00 ( double date1 , double date2 , double x , double y )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraS00`](../astro.lm2#L360):**
+**Call shape [`eraS00`](../astro.lm2#L167):**
 
 ```lm2
 astro\erfa\eraS00(input_date1 input_date2 input_x input_y)
@@ -6009,13 +6143,15 @@ Source: [erfa.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraS00a ( double date1 , double date2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraS00a`](../astro.lm2#L292):**
+**Call shape [`eraS00a`](../astro.lm2#L99):**
 
 ```lm2
 astro\erfa\eraS00a(input_date1 input_date2)
@@ -6036,13 +6172,15 @@ Source: [erfa.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraS00b ( double date1 , double date2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraS00b`](../astro.lm2#L298):**
+**Call shape [`eraS00b`](../astro.lm2#L105):**
 
 ```lm2
 astro\erfa\eraS00b(input_date1 input_date2)
@@ -6065,13 +6203,15 @@ Source: [erfa.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `x` | `double` | [in] CIP coordinates (argument 1 of the source group `x, y`). |
 | `y` | `double` | [in] CIP coordinates (argument 2 of the source group `x, y`). |
 
+**LMX result type:** `double`.
+
 ```c
 double eraS06 ( double date1 , double date2 , double x , double y )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraS06`](../astro.lm2#L368):**
+**Call shape [`eraS06`](../astro.lm2#L175):**
 
 ```lm2
 astro\erfa\eraS06(input_date1 input_date2 input_x input_y)
@@ -6092,13 +6232,15 @@ Source: [erfa.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraS06a ( double date1 , double date2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraS06a`](../astro.lm2#L304):**
+**Call shape [`eraS06a`](../astro.lm2#L111):**
 
 ```lm2
 astro\erfa\eraS06a(input_date1 input_date2)
@@ -6118,7 +6260,7 @@ Source: [erfa.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `theta` | `double` | [in] longitude angle (radians) |
 | `phi` | `double` | [in] latitude angle (radians) |
-| `c` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] direction cosines |
+| `c` | `double_array_3_parameter` | [out] direction cosines |
 
 ```c
 void eraS2c ( double theta , double phi , double c [ 3 ] )
@@ -6126,7 +6268,7 @@ void eraS2c ( double theta , double phi , double c [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraS2c`](../astro.lm2#L1595):**
+**Call shape [`eraS2c`](../astro.lm2#L1625):**
 
 ```lm2
 astro\erfa\eraS2c(input_theta input_phi input_c)
@@ -6147,7 +6289,7 @@ Source: [erfa.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `theta` | `double` | [in] longitude angle (radians) |
 | `phi` | `double` | [in] latitude angle (radians) |
 | `r` | `double` | [in] radial distance |
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Cartesian coordinates |
+| `p` | `double_array_3_parameter` | [out] Cartesian coordinates |
 
 ```c
 void eraS2p ( double theta , double phi , double r , double p [ 3 ] )
@@ -6155,7 +6297,7 @@ void eraS2p ( double theta , double phi , double r , double p [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraS2p`](../astro.lm2#L1706):**
+**Call shape [`eraS2p`](../astro.lm2#L1736):**
 
 ```lm2
 astro\erfa\eraS2p(input_theta input_phi input_r input_p)
@@ -6179,7 +6321,7 @@ Source: [erfa.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `td` | `double` | [in] rate of change of theta |
 | `pd` | `double` | [in] rate of change of phi |
 | `rd` | `double` | [in] rate of change of r |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] pv-vector |
+| `pv` | `double_array_2_by_3_parameter` | [out] pv-vector |
 
 ```c
 void eraS2pv ( double theta , double phi , double r , double td , double pd , double rd , double pv [ 2 ] [ 3 ] )
@@ -6187,7 +6329,7 @@ void eraS2pv ( double theta , double phi , double r , double td , double pd , do
 
 **Native result:** `void`.
 
-**Call shape [`eraS2pv`](../astro.lm2#L1818):**
+**Call shape [`eraS2pv`](../astro.lm2#L1848):**
 
 ```lm2
 astro\erfa\eraS2pv(input_theta input_phi input_r input_td input_pd input_rd input_pv)
@@ -6207,8 +6349,8 @@ Source: [erfa.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `s1` | `double` | [in] scalar to multiply position component by |
 | `s2` | `double` | [in] scalar to multiply velocity component by |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
-| `spv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] pv-vector: p scaled by s1, v scaled by s2 |
+| `pv` | `double_array_2_by_3_parameter` | [in] pv-vector |
+| `spv` | `double_array_2_by_3_parameter` | [out] pv-vector: p scaled by s1, v scaled by s2 |
 
 ```c
 void eraS2xpv ( double s1 , double s2 , double pv [ 2 ] [ 3 ] , double spv [ 2 ] [ 3 ] )
@@ -6216,7 +6358,7 @@ void eraS2xpv ( double s1 , double s2 , double pv [ 2 ] [ 3 ] , double spv [ 2 ]
 
 **Native result:** `void`.
 
-**Call shape [`eraS2xpv`](../astro.lm2#L1280):**
+**Call shape [`eraS2xpv`](../astro.lm2#L1329):**
 
 ```lm2
 astro\erfa\eraS2xpv(input_s1 input_s2 input_pv input_spv)
@@ -6234,8 +6376,10 @@ Source: [erfa.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] first p-vector (not necessarily unit length) |
-| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] second p-vector (not necessarily unit length) |
+| `a` | `double_array_3_parameter` | [in] first p-vector (not necessarily unit length) |
+| `b` | `double_array_3_parameter` | [in] second p-vector (not necessarily unit length) |
+
+**LMX result type:** `double`.
 
 ```c
 double eraSepp ( double a [ 3 ] , double b [ 3 ] )
@@ -6243,7 +6387,7 @@ double eraSepp ( double a [ 3 ] , double b [ 3 ] )
 
 **Native result:** `double`.
 
-**Call shape [`eraSepp`](../astro.lm2#L167):**
+**Call shape [`eraSepp`](../astro.lm2#L513):**
 
 ```lm2
 astro\erfa\eraSepp(input_a input_b)
@@ -6266,13 +6410,15 @@ Source: [erfa.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `bl` | `double` | [in] second longitude (radians) |
 | `bp` | `double` | [in] second latitude (radians) |
 
+**LMX result type:** `double`.
+
 ```c
 double eraSeps ( double al , double ap , double bl , double bp )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraSeps`](../astro.lm2#L233):**
+**Call shape [`eraSeps`](../astro.lm2#L40):**
 
 ```lm2
 astro\erfa\eraSeps(input_al input_ap input_bl input_bp)
@@ -6290,7 +6436,7 @@ Source: [erfa.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `leapseconds` | `@c.eraLEAPSECOND` | [in] Array of year, month, TAI minus UTC |
+| `leapseconds` | `@eraLEAPSECOND` | [in] Array of year, month, TAI minus UTC |
 | `count` | `int` | [in] Number of entries. If <= 0, causes a reset of the table to the built-in version. |
 
 ```c
@@ -6299,7 +6445,7 @@ void eraSetLeapSeconds ( eraLEAPSECOND * leapseconds , int count )
 
 **Native result:** `void`.
 
-**Call shape [`eraSetLeapSeconds`](../astro.lm2#L3719):**
+**Call shape [`eraSetLeapSeconds`](../astro.lm2#L3765):**
 
 ```lm2
 astro\erfa\eraSetLeapSeconds(input_leapseconds input_count)
@@ -6317,6 +6463,8 @@ Source: [erfaextra.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 const char * eraSofaVersion ( void )
 ```
@@ -6325,7 +6473,7 @@ const char * eraSofaVersion ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`eraSofaVersion`](../astro.lm2#L3729):**
+**Call shape [`eraSofaVersion`](../astro.lm2#L3775):**
 
 ```lm2
 astro\erfa\eraSofaVersion()
@@ -6346,13 +6494,15 @@ Source: [erfaextra.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | `date1` | `double` | [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 | `date2` | `double` | [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`. |
 
+**LMX result type:** `double`.
+
 ```c
 double eraSp00 ( double date1 , double date2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`eraSp00`](../astro.lm2#L310):**
+**Call shape [`eraSp00`](../astro.lm2#L117):**
 
 ```lm2
 astro\erfa\eraSp00(input_date1 input_date2)
@@ -6387,13 +6537,15 @@ Source: [erfa.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `px2` | `@double` | [out] parallax (arcseconds), after |
 | `rv2` | `@double` | [out] radial velocity (km/s, +ve = receding), after |
 
+**LMX result type:** `int`.
+
 ```c
 int eraStarpm ( double ra1 , double dec1 , double pmr1 , double pmd1 , double px1 , double rv1 , double ep1a , double ep1b , double ep2a , double ep2b , double * ra2 , double * dec2 , double * pmr2 , double * pmd2 , double * px2 , double * rv2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraStarpm`](../astro.lm2#L2054):**
+**Call shape [`eraStarpm`](../astro.lm2#L2048):**
 
 ```lm2
 astro\erfa\eraStarpm(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
@@ -6417,7 +6569,9 @@ Source: [erfa.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `pmd` | `double` | [in] Dec proper motion (radians/year) |
 | `px` | `double` | [in] parallax (arcseconds) |
 | `rv` | `double` | [in] radial velocity (km/s, positive = receding) |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] pv-vector (au, au/day) |
+| `pv` | `double_array_2_by_3_parameter` | [out] pv-vector (au, au/day) |
+
+**LMX result type:** `int`.
 
 ```c
 int eraStarpv ( double ra , double dec , double pmr , double pmd , double px , double rv , double pv [ 2 ] [ 3 ] )
@@ -6425,7 +6579,7 @@ int eraStarpv ( double ra , double dec , double pmr , double pmd , double px , d
 
 **Native result:** `int`.
 
-**Call shape [`eraStarpv`](../astro.lm2#L1798):**
+**Call shape [`eraStarpv`](../astro.lm2#L1828):**
 
 ```lm2
 astro\erfa\eraStarpv(input_ra input_dec input_pmr input_pmd input_px input_rv input_pv)
@@ -6444,8 +6598,8 @@ Source: [erfa.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `double` | [in] scalar |
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
-| `sp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] s * p |
+| `p` | `double_array_3_parameter` | [in] p-vector |
+| `sp` | `double_array_3_parameter` | [out] s * p |
 
 ```c
 void eraSxp ( double s , double p [ 3 ] , double sp [ 3 ] )
@@ -6453,7 +6607,7 @@ void eraSxp ( double s , double p [ 3 ] , double sp [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraSxp`](../astro.lm2#L1236):**
+**Call shape [`eraSxp`](../astro.lm2#L1245):**
 
 ```lm2
 astro\erfa\eraSxp(input_s input_p input_sp)
@@ -6472,8 +6626,8 @@ Source: [erfa.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `double` | [in] scalar |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
-| `spv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] s * pv |
+| `pv` | `double_array_2_by_3_parameter` | [in] pv-vector |
+| `spv` | `double_array_2_by_3_parameter` | [out] s * pv |
 
 ```c
 void eraSxpv ( double s , double pv [ 2 ] [ 3 ] , double spv [ 2 ] [ 3 ] )
@@ -6481,7 +6635,7 @@ void eraSxpv ( double s , double pv [ 2 ] [ 3 ] , double spv [ 2 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraSxpv`](../astro.lm2#L1119):**
+**Call shape [`eraSxpv`](../astro.lm2#L1136):**
 
 ```lm2
 astro\erfa\eraSxpv(input_s input_pv input_spv)
@@ -6504,13 +6658,15 @@ Source: [erfa.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `tt1` | `@double` | [out] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
 | `tt2` | `@double` | [out] Second part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraTaitt ( double tai1 , double tai2 , double * tt1 , double * tt2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraTaitt`](../astro.lm2#L3214):**
+**Call shape [`eraTaitt`](../astro.lm2#L3143):**
 
 ```lm2
 astro\erfa\eraTaitt(input_tai1 input_tai2 input_tt1 input_tt2)
@@ -6534,13 +6690,15 @@ Source: [erfa.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ut11` | `@double` | [out] First part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
 | `ut12` | `@double` | [out] Second part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraTaiut1 ( double tai1 , double tai2 , double dta , double * ut11 , double * ut12 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraTaiut1`](../astro.lm2#L2830):**
+**Call shape [`eraTaiut1`](../astro.lm2#L2874):**
 
 ```lm2
 astro\erfa\eraTaiut1(input_tai1 input_tai2 input_dta input_ut11 input_ut12)
@@ -6563,13 +6721,15 @@ Source: [erfa.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `utc1` | `@double` | [out] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
 | `utc2` | `@double` | [out] Second part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraTaiutc ( double tai1 , double tai2 , double * utc1 , double * utc2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraTaiutc`](../astro.lm2#L3229):**
+**Call shape [`eraTaiutc`](../astro.lm2#L3158):**
 
 ```lm2
 astro\erfa\eraTaiutc(input_tai1 input_tai2 input_utc1 input_utc2)
@@ -6592,13 +6752,15 @@ Source: [erfa.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `tdb1` | `@double` | [out] First part of TDB as a 2-part Julian Date; the date is `tdb1 + tdb2`. |
 | `tdb2` | `@double` | [out] Second part of TDB as a 2-part Julian Date; the date is `tdb1 + tdb2`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraTcbtdb ( double tcb1 , double tcb2 , double * tdb1 , double * tdb2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraTcbtdb`](../astro.lm2#L3244):**
+**Call shape [`eraTcbtdb`](../astro.lm2#L3173):**
 
 ```lm2
 astro\erfa\eraTcbtdb(input_tcb1 input_tcb2 input_tdb1 input_tdb2)
@@ -6621,13 +6783,15 @@ Source: [erfa.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `tt1` | `@double` | [out] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
 | `tt2` | `@double` | [out] Second part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraTcgtt ( double tcg1 , double tcg2 , double * tt1 , double * tt2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraTcgtt`](../astro.lm2#L3259):**
+**Call shape [`eraTcgtt`](../astro.lm2#L3188):**
 
 ```lm2
 astro\erfa\eraTcgtt(input_tcg1 input_tcg2 input_tt1 input_tt2)
@@ -6650,13 +6814,15 @@ Source: [erfa.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `tcb1` | `@double` | [out] First part of TCB as a 2-part Julian Date; the date is `tcb1 + tcb2`. |
 | `tcb2` | `@double` | [out] Second part of TCB as a 2-part Julian Date; the date is `tcb1 + tcb2`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraTdbtcb ( double tdb1 , double tdb2 , double * tcb1 , double * tcb2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraTdbtcb`](../astro.lm2#L3274):**
+**Call shape [`eraTdbtcb`](../astro.lm2#L3203):**
 
 ```lm2
 astro\erfa\eraTdbtcb(input_tdb1 input_tdb2 input_tcb1 input_tcb2)
@@ -6680,13 +6846,15 @@ Source: [erfa.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `tt1` | `@double` | [out] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
 | `tt2` | `@double` | [out] Second part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraTdbtt ( double tdb1 , double tdb2 , double dtr , double * tt1 , double * tt2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraTdbtt`](../astro.lm2#L2847):**
+**Call shape [`eraTdbtt`](../astro.lm2#L2891):**
 
 ```lm2
 astro\erfa\eraTdbtt(input_tdb1 input_tdb2 input_dtr input_tt1 input_tt2)
@@ -6710,13 +6878,15 @@ Source: [erfa.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `sec` | `double` | [in] seconds |
 | `rad` | `@double` | [out] angle in radians |
 
+**LMX result type:** `int`.
+
 ```c
 int eraTf2a ( char s , int ihour , int imin , double sec , double * rad )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraTf2a`](../astro.lm2#L1081):**
+**Call shape [`eraTf2a`](../astro.lm2#L623):**
 
 ```lm2
 astro\erfa\eraTf2a(input_s input_ihour input_imin input_sec input_rad)
@@ -6740,13 +6910,15 @@ Source: [erfa.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `sec` | `double` | [in] seconds |
 | `days` | `@double` | [out] interval in days |
 
+**LMX result type:** `int`.
+
 ```c
 int eraTf2d ( char s , int ihour , int imin , double sec , double * days )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraTf2d`](../astro.lm2#L1064):**
+**Call shape [`eraTf2d`](../astro.lm2#L606):**
 
 ```lm2
 astro\erfa\eraTf2d(input_s input_ihour input_imin input_sec input_days)
@@ -6773,6 +6945,8 @@ Source: [erfa.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `a02` | `@double` | [out] tangent point's spherical coordinates, Soln. 2 (argument 1 of the source group `a02, b02`). (radians) |
 | `b02` | `@double` | [out] tangent point's spherical coordinates, Soln. 2 (argument 2 of the source group `a02, b02`). (radians) |
 
+**LMX result type:** `int`.
+
 ```c
 int eraTpors ( double xi , double eta , double a , double b , double * a01 , double * b01 , double * a02 , double * b02 )
 ```
@@ -6781,7 +6955,7 @@ Astronomy/Gnomonic
 
 **Native result:** `int`.
 
-**Call shape [`eraTpors`](../astro.lm2#L2731):**
+**Call shape [`eraTpors`](../astro.lm2#L2775):**
 
 ```lm2
 astro\erfa\eraTpors(input_xi input_eta input_a input_b input_a01 input_b01 input_a02 input_b02)
@@ -6801,9 +6975,11 @@ Source: [erfa.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `xi` | `double` | [in] rectangular coordinates of star image (argument 1 of the source group `xi, eta`). |
 | `eta` | `double` | [in] rectangular coordinates of star image (argument 2 of the source group `xi, eta`). |
-| `v` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] star's direction cosines |
-| `v01` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] tangent point's direction cosines, Solution 1 |
-| `v02` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] tangent point's direction cosines, Solution 2 |
+| `v` | `double_array_3_parameter` | [in] star's direction cosines |
+| `v01` | `double_array_3_parameter` | [out] tangent point's direction cosines, Solution 1 |
+| `v02` | `double_array_3_parameter` | [out] tangent point's direction cosines, Solution 2 |
+
+**LMX result type:** `int`.
 
 ```c
 int eraTporv ( double xi , double eta , double v [ 3 ] , double v01 [ 3 ] , double v02 [ 3 ] )
@@ -6811,7 +6987,7 @@ int eraTporv ( double xi , double eta , double v [ 3 ] , double v01 [ 3 ] , doub
 
 **Native result:** `int`.
 
-**Call shape [`eraTporv`](../astro.lm2#L1613):**
+**Call shape [`eraTporv`](../astro.lm2#L1643):**
 
 ```lm2
 astro\erfa\eraTporv(input_xi input_eta input_v input_v01 input_v02)
@@ -6842,7 +7018,7 @@ void eraTpsts ( double xi , double eta , double a0 , double b0 , double * a , do
 
 **Native result:** `void`.
 
-**Call shape [`eraTpsts`](../astro.lm2#L2643):**
+**Call shape [`eraTpsts`](../astro.lm2#L2683):**
 
 ```lm2
 astro\erfa\eraTpsts(input_xi input_eta input_a0 input_b0 input_a input_b)
@@ -6862,8 +7038,8 @@ Source: [erfa.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `xi` | `double` | [in] rectangular coordinates of star image (argument 1 of the source group `xi, eta`). |
 | `eta` | `double` | [in] rectangular coordinates of star image (argument 2 of the source group `xi, eta`). |
-| `v0` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] tangent point's direction cosines |
-| `v` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] star's direction cosines |
+| `v0` | `double_array_3_parameter` | [in] tangent point's direction cosines |
+| `v` | `double_array_3_parameter` | [out] star's direction cosines |
 
 ```c
 void eraTpstv ( double xi , double eta , double v0 [ 3 ] , double v [ 3 ] )
@@ -6871,7 +7047,7 @@ void eraTpstv ( double xi , double eta , double v0 [ 3 ] , double v [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraTpstv`](../astro.lm2#L1628):**
+**Call shape [`eraTpstv`](../astro.lm2#L1658):**
 
 ```lm2
 astro\erfa\eraTpstv(input_xi input_eta input_v0 input_v)
@@ -6896,13 +7072,15 @@ Source: [erfa.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `xi` | `@double` | [out] rectangular coordinates of star image (argument 1 of the source group `xi, eta`). (radians) |
 | `eta` | `@double` | [out] rectangular coordinates of star image (argument 2 of the source group `xi, eta`). (radians) |
 
+**LMX result type:** `int`.
+
 ```c
 int eraTpxes ( double a , double b , double a0 , double b0 , double * xi , double * eta )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraTpxes`](../astro.lm2#L2534):**
+**Call shape [`eraTpxes`](../astro.lm2#L2574):**
 
 ```lm2
 astro\erfa\eraTpxes(input_a input_b input_a0 input_b0 input_xi input_eta)
@@ -6920,10 +7098,12 @@ Source: [erfa.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction cosines of star |
-| `v0` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] direction cosines of tangent point |
+| `v` | `double_array_3_parameter` | [in] direction cosines of star |
+| `v0` | `double_array_3_parameter` | [in] direction cosines of tangent point |
 | `xi` | `@double` | [out] tangent plane coordinates of star (argument 1 of the source group `xi, eta`). |
 | `eta` | `@double` | [out] tangent plane coordinates of star (argument 2 of the source group `xi, eta`). |
+
+**LMX result type:** `int`.
 
 ```c
 int eraTpxev ( double v [ 3 ] , double v0 [ 3 ] , double * xi , double * eta )
@@ -6931,7 +7111,7 @@ int eraTpxev ( double v [ 3 ] , double v0 [ 3 ] , double * xi , double * eta )
 
 **Native result:** `int`.
 
-**Call shape [`eraTpxev`](../astro.lm2#L808):**
+**Call shape [`eraTpxev`](../astro.lm2#L1054):**
 
 ```lm2
 astro\erfa\eraTpxev(input_v input_v0 input_xi input_eta)
@@ -6949,8 +7129,8 @@ Source: [erfa.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] r-matrix |
-| `rt` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] transpose |
+| `r` | `double_array_3_by_3_parameter` | [in] r-matrix |
+| `rt` | `double_array_3_by_3_parameter` | [out] transpose |
 
 ```c
 void eraTr ( double r [ 3 ] [ 3 ] , double rt [ 3 ] [ 3 ] )
@@ -6958,7 +7138,7 @@ void eraTr ( double r [ 3 ] [ 3 ] , double rt [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraTr`](../astro.lm2#L81):**
+**Call shape [`eraTr`](../astro.lm2#L427):**
 
 ```lm2
 astro\erfa\eraTr(input_r input_rt)
@@ -6976,9 +7156,9 @@ Source: [erfa.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] r-matrix |
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] p-vector |
-| `trp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] r^T * p |
+| `r` | `double_array_3_by_3_parameter` | [in] r-matrix |
+| `p` | `double_array_3_parameter` | [in] p-vector |
+| `trp` | `double_array_3_parameter` | [out] r^T * p |
 
 ```c
 void eraTrxp ( double r [ 3 ] [ 3 ] , double p [ 3 ] , double trp [ 3 ] )
@@ -6986,7 +7166,7 @@ void eraTrxp ( double r [ 3 ] [ 3 ] , double p [ 3 ] , double trp [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraTrxp`](../astro.lm2#L694):**
+**Call shape [`eraTrxp`](../astro.lm2#L941):**
 
 ```lm2
 astro\erfa\eraTrxp(input_r input_p input_trp)
@@ -7004,9 +7184,9 @@ Source: [erfa.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] r-matrix |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] pv-vector |
-| `trpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] r^T * pv |
+| `r` | `double_array_3_by_3_parameter` | [in] r-matrix |
+| `pv` | `double_array_2_by_3_parameter` | [in] pv-vector |
+| `trpv` | `double_array_2_by_3_parameter` | [out] r^T * pv |
 
 ```c
 void eraTrxpv ( double r [ 3 ] [ 3 ] , double pv [ 2 ] [ 3 ] , double trpv [ 2 ] [ 3 ] )
@@ -7014,7 +7194,7 @@ void eraTrxpv ( double r [ 3 ] [ 3 ] , double pv [ 2 ] [ 3 ] , double trpv [ 2 ]
 
 **Native result:** `void`.
 
-**Call shape [`eraTrxpv`](../astro.lm2#L668):**
+**Call shape [`eraTrxpv`](../astro.lm2#L893):**
 
 ```lm2
 astro\erfa\eraTrxpv(input_r input_pv input_trpv)
@@ -7037,13 +7217,15 @@ Source: [erfa.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `tai1` | `@double` | [out] First part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
 | `tai2` | `@double` | [out] Second part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraTttai ( double tt1 , double tt2 , double * tai1 , double * tai2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraTttai`](../astro.lm2#L3289):**
+**Call shape [`eraTttai`](../astro.lm2#L3218):**
 
 ```lm2
 astro\erfa\eraTttai(input_tt1 input_tt2 input_tai1 input_tai2)
@@ -7066,13 +7248,15 @@ Source: [erfa.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `tcg1` | `@double` | [out] First part of TCG as a 2-part Julian Date; the date is `tcg1 + tcg2`. |
 | `tcg2` | `@double` | [out] Second part of TCG as a 2-part Julian Date; the date is `tcg1 + tcg2`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraTttcg ( double tt1 , double tt2 , double * tcg1 , double * tcg2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraTttcg`](../astro.lm2#L3304):**
+**Call shape [`eraTttcg`](../astro.lm2#L3233):**
 
 ```lm2
 astro\erfa\eraTttcg(input_tt1 input_tt2 input_tcg1 input_tcg2)
@@ -7096,13 +7280,15 @@ Source: [erfa.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `tdb1` | `@double` | [out] First part of TDB as a 2-part Julian Date; the date is `tdb1 + tdb2`. |
 | `tdb2` | `@double` | [out] Second part of TDB as a 2-part Julian Date; the date is `tdb1 + tdb2`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraTttdb ( double tt1 , double tt2 , double dtr , double * tdb1 , double * tdb2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraTttdb`](../astro.lm2#L2881):**
+**Call shape [`eraTttdb`](../astro.lm2#L2925):**
 
 ```lm2
 astro\erfa\eraTttdb(input_tt1 input_tt2 input_dtr input_tdb1 input_tdb2)
@@ -7126,13 +7312,15 @@ Source: [erfa.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ut11` | `@double` | [out] First part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
 | `ut12` | `@double` | [out] Second part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraTtut1 ( double tt1 , double tt2 , double dt , double * ut11 , double * ut12 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraTtut1`](../astro.lm2#L2864):**
+**Call shape [`eraTtut1`](../astro.lm2#L2908):**
 
 ```lm2
 astro\erfa\eraTtut1(input_tt1 input_tt2 input_dt input_ut11 input_ut12)
@@ -7156,13 +7344,15 @@ Source: [erfa.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `tai1` | `@double` | [out] First part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
 | `tai2` | `@double` | [out] Second part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraUt1tai ( double ut11 , double ut12 , double dta , double * tai1 , double * tai2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraUt1tai`](../astro.lm2#L2915):**
+**Call shape [`eraUt1tai`](../astro.lm2#L2959):**
 
 ```lm2
 astro\erfa\eraUt1tai(input_ut11 input_ut12 input_dta input_tai1 input_tai2)
@@ -7186,13 +7376,15 @@ Source: [erfa.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `tt1` | `@double` | [out] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
 | `tt2` | `@double` | [out] Second part of TT as a 2-part Julian Date; the date is `tt1 + tt2`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraUt1tt ( double ut11 , double ut12 , double dt , double * tt1 , double * tt2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraUt1tt`](../astro.lm2#L2898):**
+**Call shape [`eraUt1tt`](../astro.lm2#L2942):**
 
 ```lm2
 astro\erfa\eraUt1tt(input_ut11 input_ut12 input_dt input_tt1 input_tt2)
@@ -7216,13 +7408,15 @@ Source: [erfa.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `utc1` | `@double` | [out] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
 | `utc2` | `@double` | [out] Second part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraUt1utc ( double ut11 , double ut12 , double dut1 , double * utc1 , double * utc2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraUt1utc`](../astro.lm2#L2932):**
+**Call shape [`eraUt1utc`](../astro.lm2#L2976):**
 
 ```lm2
 astro\erfa\eraUt1utc(input_ut11 input_ut12 input_dut1 input_utc1 input_utc2)
@@ -7245,13 +7439,15 @@ Source: [erfa.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `tai1` | `@double` | [out] First part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
 | `tai2` | `@double` | [out] Second part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraUtctai ( double utc1 , double utc2 , double * tai1 , double * tai2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraUtctai`](../astro.lm2#L3319):**
+**Call shape [`eraUtctai`](../astro.lm2#L3248):**
 
 ```lm2
 astro\erfa\eraUtctai(input_utc1 input_utc2 input_tai1 input_tai2)
@@ -7275,13 +7471,15 @@ Source: [erfa.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ut11` | `@double` | [out] First part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
 | `ut12` | `@double` | [out] Second part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`. |
 
+**LMX result type:** `int`.
+
 ```c
 int eraUtcut1 ( double utc1 , double utc2 , double dut1 , double * ut11 , double * ut12 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`eraUtcut1`](../astro.lm2#L2949):**
+**Call shape [`eraUtcut1`](../astro.lm2#L2993):**
 
 ```lm2
 astro\erfa\eraUtcut1(input_utc1 input_utc2 input_dut1 input_ut11 input_ut12)
@@ -7299,6 +7497,8 @@ Source: [erfa.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 const char * eraVersion ( void )
 ```
@@ -7312,7 +7512,7 @@ in the call to the compiler.
 
 **Native result:** `const char *`.
 
-**Call shape [`eraVersion`](../astro.lm2#L3735):**
+**Call shape [`eraVersion`](../astro.lm2#L3781):**
 
 ```lm2
 astro\erfa\eraVersion()
@@ -7330,6 +7530,8 @@ Source: [erfaversion.c:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 int eraVersionMajor ( void )
 ```
@@ -7338,7 +7540,7 @@ int eraVersionMajor ( void )
 
 **Native result:** `int`.
 
-**Call shape [`eraVersionMajor`](../astro.lm2#L3744):**
+**Call shape [`eraVersionMajor`](../astro.lm2#L3790):**
 
 ```lm2
 astro\erfa\eraVersionMajor()
@@ -7356,6 +7558,8 @@ Source: [erfaextra.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 int eraVersionMicro ( void )
 ```
@@ -7364,7 +7568,7 @@ int eraVersionMicro ( void )
 
 **Native result:** `int`.
 
-**Call shape [`eraVersionMicro`](../astro.lm2#L3750):**
+**Call shape [`eraVersionMicro`](../astro.lm2#L3796):**
 
 ```lm2
 astro\erfa\eraVersionMicro()
@@ -7382,6 +7586,8 @@ Source: [erfaextra.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 int eraVersionMinor ( void )
 ```
@@ -7390,7 +7596,7 @@ int eraVersionMinor ( void )
 
 **Native result:** `int`.
 
-**Call shape [`eraVersionMinor`](../astro.lm2#L3756):**
+**Call shape [`eraVersionMinor`](../astro.lm2#L3802):**
 
 ```lm2
 astro\erfa\eraVersionMinor()
@@ -7419,7 +7625,7 @@ void eraXy06 ( double date1 , double date2 , double * x , double * y )
 
 **Native result:** `void`.
 
-**Call shape [`eraXy06`](../astro.lm2#L3170):**
+**Call shape [`eraXy06`](../astro.lm2#L3099):**
 
 ```lm2
 astro\erfa\eraXy06(input_date1 input_date2 input_x input_y)
@@ -7449,7 +7655,7 @@ void eraXys00a ( double date1 , double date2 , double * x , double * y , double 
 
 **Native result:** `void`.
 
-**Call shape [`eraXys00a`](../astro.lm2#L3352):**
+**Call shape [`eraXys00a`](../astro.lm2#L3281):**
 
 ```lm2
 astro\erfa\eraXys00a(input_date1 input_date2 input_x input_y input_s)
@@ -7479,7 +7685,7 @@ void eraXys00b ( double date1 , double date2 , double * x , double * y , double 
 
 **Native result:** `void`.
 
-**Call shape [`eraXys00b`](../astro.lm2#L3361):**
+**Call shape [`eraXys00b`](../astro.lm2#L3290):**
 
 ```lm2
 astro\erfa\eraXys00b(input_date1 input_date2 input_x input_y input_s)
@@ -7509,7 +7715,7 @@ void eraXys06a ( double date1 , double date2 , double * x , double * y , double 
 
 **Native result:** `void`.
 
-**Call shape [`eraXys06a`](../astro.lm2#L3370):**
+**Call shape [`eraXys06a`](../astro.lm2#L3299):**
 
 ```lm2
 astro\erfa\eraXys06a(input_date1 input_date2 input_x input_y input_s)
@@ -7527,7 +7733,7 @@ Source: [erfa.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] zero p-vector |
+| `p` | `double_array_3_parameter` | [out] zero p-vector |
 
 ```c
 void eraZp ( double p [ 3 ] )
@@ -7535,7 +7741,7 @@ void eraZp ( double p [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraZp`](../astro.lm2#L184):**
+**Call shape [`eraZp`](../astro.lm2#L530):**
 
 ```lm2
 astro\erfa\eraZp(input_p)
@@ -7553,7 +7759,7 @@ Source: [erfa.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] zero pv-vector |
+| `pv` | `double_array_2_by_3_parameter` | [out] zero pv-vector |
 
 ```c
 void eraZpv ( double pv [ 2 ] [ 3 ] )
@@ -7561,7 +7767,7 @@ void eraZpv ( double pv [ 2 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraZpv`](../astro.lm2#L57):**
+**Call shape [`eraZpv`](../astro.lm2#L403):**
 
 ```lm2
 astro\erfa\eraZpv(input_pv)
@@ -7579,7 +7785,7 @@ Source: [erfa.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] r-matrix |
+| `r` | `double_array_3_by_3_parameter` | [out] r-matrix |
 
 ```c
 void eraZr ( double r [ 3 ] [ 3 ] )
@@ -7587,7 +7793,7 @@ void eraZr ( double r [ 3 ] [ 3 ] )
 
 **Native result:** `void`.
 
-**Call shape [`eraZr`](../astro.lm2#L95):**
+**Call shape [`eraZr`](../astro.lm2#L441):**
 
 ```lm2
 astro\erfa\eraZr(input_r)

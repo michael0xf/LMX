@@ -17,13 +17,15 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | `nhid` | `int` | — |
 | `nops` | `int` | — |
 
+**LMX result type:** `Tinn`.
+
 ```c
 Tinn xtbuild ( int nips , int nhid , int nops )
 ```
 
 **Native result:** `Tinn`.
 
-**Call shape [`xtbuild`](../ml.lm2#L6969):**
+**Call shape [`xtbuild`](../ml.lm2#L7720):**
 
 ```lm2
 ml\tinn\xtbuild(input_nips input_nhid input_nops)
@@ -43,7 +45,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.Tinn` | — |
+| `arg1` | `Tinn` | — |
 
 ```c
 void xtfree ( Tinn )
@@ -51,7 +53,7 @@ void xtfree ( Tinn )
 
 **Native result:** `void`.
 
-**Call shape [`xtfree`](../ml.lm2#L6945):**
+**Call shape [`xtfree`](../ml.lm2#L7696):**
 
 ```lm2
 ml\tinn\xtfree(input_arg1)
@@ -71,7 +73,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_micro_mlp_tinn_readonly_char_a1e8ea21e9` | — |
+| `path` | `const_char_ptr` | — |
+
+**LMX result type:** `Tinn`.
 
 ```c
 Tinn xtload ( const char * path )
@@ -79,7 +83,7 @@ Tinn xtload ( const char * path )
 
 **Native result:** `Tinn`.
 
-**Call shape [`xtload`](../ml.lm2#L6955):**
+**Call shape [`xtload`](../ml.lm2#L7706):**
 
 ```lm2
 ml\tinn\xtload(input_path)
@@ -99,8 +103,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.Tinn` | — |
-| `in` | `c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8` | — |
+| `arg1` | `Tinn` | — |
+| `in` | `const_float_ptr` | — |
+
+**LMX result type:** `@float`.
 
 ```c
 float * xtpredict ( Tinn , const float * in )
@@ -108,7 +114,7 @@ float * xtpredict ( Tinn , const float * in )
 
 **Native result:** `float *`.
 
-**Call shape [`xtpredict`](../ml.lm2#L6992):**
+**Call shape [`xtpredict`](../ml.lm2#L7743):**
 
 ```lm2
 ml\tinn\xtpredict(input_arg1 input_in)
@@ -128,8 +134,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8` | — |
-| `size` | `c.lmx_micro_mlp_tinn_readonly_int_a177cf1c4d` | — |
+| `arr` | `const_float_ptr` | — |
+| `size` | `const_int` | — |
 
 ```c
 void xtprint ( const float * arr , const int size )
@@ -139,7 +145,7 @@ Prints an array of floats. Useful for printing predictions.
 
 **Native result:** `void`.
 
-**Call shape [`xtprint`](../ml.lm2#L7020):**
+**Call shape [`xtprint`](../ml.lm2#L7771):**
 
 ```lm2
 ml\tinn\xtprint(input_arr input_size)
@@ -157,8 +163,8 @@ Source: [Tinn.c:169](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.Tinn` | — |
-| `path` | `c.lmx_micro_mlp_tinn_readonly_char_a1e8ea21e9` | — |
+| `arg1` | `Tinn` | — |
+| `path` | `const_char_ptr` | — |
 
 ```c
 void xtsave ( Tinn , const char * path )
@@ -166,7 +172,7 @@ void xtsave ( Tinn , const char * path )
 
 **Native result:** `void`.
 
-**Call shape [`xtsave`](../ml.lm2#L6980):**
+**Call shape [`xtsave`](../ml.lm2#L7731):**
 
 ```lm2
 ml\tinn\xtsave(input_arg1 input_path)
@@ -186,10 +192,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.Tinn` | — |
-| `in` | `c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8` | — |
-| `tg` | `c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8` | — |
+| `arg1` | `Tinn` | — |
+| `in` | `const_float_ptr` | — |
+| `tg` | `const_float_ptr` | — |
 | `rate` | `float` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float xttrain ( Tinn , const float * in , const float * tg , float rate )
@@ -197,7 +205,7 @@ float xttrain ( Tinn , const float * in , const float * tg , float rate )
 
 **Native result:** `float`.
 
-**Call shape [`xttrain`](../ml.lm2#L7008):**
+**Call shape [`xttrain`](../ml.lm2#L7759):**
 
 ```lm2
 ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)

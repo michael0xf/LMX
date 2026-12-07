@@ -14,7 +14,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
-| `func` | `c.ActivationFunction` | — |
+| `func` | `ActivationFunction` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double activation_function ( double x , ActivationFunction func )
@@ -22,7 +24,7 @@ double activation_function ( double x , ActivationFunction func )
 
 **Native result:** `double`.
 
-**Call shape [`activation_function`](../ml.lm2#L42):**
+**Call shape [`activation_function`](../ml.lm2#L72):**
 
 ```lm2
 ml\afan_neural_network\activation_function(input_x input_func)
@@ -43,7 +45,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
-| `func` | `c.ActivationFunction` | — |
+| `func` | `ActivationFunction` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double activation_function_derivative ( double x , ActivationFunction func )
@@ -51,7 +55,7 @@ double activation_function_derivative ( double x , ActivationFunction func )
 
 **Native result:** `double`.
 
-**Call shape [`activation_function_derivative`](../ml.lm2#L48):**
+**Call shape [`activation_function_derivative`](../ml.lm2#L78):**
 
 ```lm2
 ml\afan_neural_network\activation_function_derivative(input_x input_func)
@@ -71,7 +75,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `network` | `@c.NeuralNetwork` | — |
+| `network` | `@NeuralNetwork` | — |
 | `expected_output` | `@double` | — |
 | `learning_rate` | `double` | — |
 
@@ -81,7 +85,7 @@ void backward_propagation ( NeuralNetwork * network , double * expected_output ,
 
 **Native result:** `void`.
 
-**Call shape [`backward_propagation`](../ml.lm2#L127):**
+**Call shape [`backward_propagation`](../ml.lm2#L157):**
 
 ```lm2
 ml\afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
@@ -104,6 +108,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `output` | `double` | — |
 | `expected_output` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 double compute_error ( double output , double expected_output )
 ```
@@ -118,7 +124,7 @@ ml\afan_neural_network\compute_error(3.0 1.0)
 
 Source-grounded example from the component help. Expected result: 2.0. Execution: NOT_RUN.
 
-**Call shape [`compute_error`](../ml.lm2#L30):**
+**Call shape [`compute_error`](../ml.lm2#L60):**
 
 ```lm2
 ml\afan_neural_network\compute_error(input_output input_expected_output)
@@ -141,7 +147,9 @@ The retained source has no individual prose comment for this declaration. The si
 | `output` | `@double` | — |
 | `expected_output` | `@double` | — |
 | `length` | `int` | — |
-| `loss_function` | `c.LossFunction` | — |
+| `loss_function` | `LossFunction` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double compute_loss ( double * output , double * expected_output , int length , LossFunction loss_function )
@@ -149,7 +157,7 @@ double compute_loss ( double * output , double * expected_output , int length , 
 
 **Native result:** `double`.
 
-**Call shape [`compute_loss`](../ml.lm2#L143):**
+**Call shape [`compute_loss`](../ml.lm2#L173):**
 
 ```lm2
 ml\afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
@@ -171,7 +179,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `output` | `double` | — |
 | `expected_output` | `double` | — |
-| `loss_function` | `c.LossFunction` | — |
+| `loss_function` | `LossFunction` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double compute_loss_derivative ( double output , double expected_output , LossFunction loss_function )
@@ -179,7 +189,7 @@ double compute_loss_derivative ( double output , double expected_output , LossFu
 
 **Native result:** `double`.
 
-**Call shape [`compute_loss_derivative`](../ml.lm2#L62):**
+**Call shape [`compute_loss_derivative`](../ml.lm2#L92):**
 
 ```lm2
 ml\afan_neural_network\compute_loss_derivative(input_output input_expected_output input_loss_function)
@@ -200,9 +210,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `num_layers` | `int` | — |
-| `neurons_per_layer` | `c.lmx_micro_mlp_afan_neural_network_readonly_int_83ab415c6f` | — |
-| `activation` | `c.ActivationFunction` | — |
-| `lossFunction` | `c.LossFunction` | — |
+| `neurons_per_layer` | `const_int_ptr` | — |
+| `activation` | `ActivationFunction` | — |
+| `lossFunction` | `LossFunction` | — |
+
+**LMX result type:** `@NeuralNetwork`.
 
 ```c
 NeuralNetwork * create_network ( int num_layers , const int * neurons_per_layer , ActivationFunction activation , LossFunction lossFunction )
@@ -212,7 +224,7 @@ Created by afan on 2024/7/6.
 
 **Native result:** `NeuralNetwork *`.
 
-**Call shape [`create_network`](../ml.lm2#L79):**
+**Call shape [`create_network`](../ml.lm2#L109):**
 
 ```lm2
 ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer input_activation input_lossFunction)
@@ -230,8 +242,8 @@ Source: [neural_network.c:1](https://github.com/afan0918/Neural-Network/blob/739
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `network` | `@c.NeuralNetwork` | — |
-| `input` | `c.lmx_micro_mlp_afan_neural_network_readonly_double_4429459082` | — |
+| `network` | `@NeuralNetwork` | — |
+| `input` | `const_double_ptr` | — |
 
 ```c
 void forward_propagation ( NeuralNetwork * network , const double * input )
@@ -239,7 +251,7 @@ void forward_propagation ( NeuralNetwork * network , const double * input )
 
 **Native result:** `void`.
 
-**Call shape [`forward_propagation`](../ml.lm2#L101):**
+**Call shape [`forward_propagation`](../ml.lm2#L131):**
 
 ```lm2
 ml\afan_neural_network\forward_propagation(input_network input_input)
@@ -259,7 +271,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `network` | `@c.NeuralNetwork` | — |
+| `network` | `@NeuralNetwork` | — |
 
 ```c
 void free_network ( NeuralNetwork * network )
@@ -267,7 +279,7 @@ void free_network ( NeuralNetwork * network )
 
 **Native result:** `void`.
 
-**Call shape [`free_network`](../ml.lm2#L152):**
+**Call shape [`free_network`](../ml.lm2#L182):**
 
 ```lm2
 ml\afan_neural_network\free_network(input_network)
@@ -287,7 +299,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `network` | `@c.NeuralNetwork` | — |
+| `network` | `@NeuralNetwork` | — |
 | `min` | `double` | — |
 | `max` | `double` | — |
 
@@ -297,7 +309,7 @@ void initialize_weights ( NeuralNetwork * network , double min , double max )
 
 **Native result:** `void`.
 
-**Call shape [`initialize_weights`](../ml.lm2#L114):**
+**Call shape [`initialize_weights`](../ml.lm2#L144):**
 
 ```lm2
 ml\afan_neural_network\initialize_weights(input_network input_min input_max)
@@ -317,7 +329,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_micro_mlp_afan_neural_network_readonly_char_be62b09105` | — |
+| `filename` | `const_char_ptr` | — |
+
+**LMX result type:** `@NeuralNetwork`.
 
 ```c
 NeuralNetwork * load_network ( const char * filename )
@@ -325,7 +339,7 @@ NeuralNetwork * load_network ( const char * filename )
 
 **Native result:** `NeuralNetwork *`.
 
-**Call shape [`load_network`](../ml.lm2#L18):**
+**Call shape [`load_network`](../ml.lm2#L48):**
 
 ```lm2
 ml\afan_neural_network\load_network(input_filename)
@@ -345,8 +359,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `network` | `@c.NeuralNetwork` | — |
-| `filename` | `c.lmx_micro_mlp_afan_neural_network_readonly_char_be62b09105` | — |
+| `network` | `@NeuralNetwork` | — |
+| `filename` | `const_char_ptr` | — |
 
 ```c
 void save_network ( NeuralNetwork * network , const char * filename )
@@ -354,7 +368,7 @@ void save_network ( NeuralNetwork * network , const char * filename )
 
 **Native result:** `void`.
 
-**Call shape [`save_network`](../ml.lm2#L90):**
+**Call shape [`save_network`](../ml.lm2#L120):**
 
 ```lm2
 ml\afan_neural_network\save_network(input_network input_filename)

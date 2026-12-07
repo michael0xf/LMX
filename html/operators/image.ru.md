@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L67935) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1977) | Работа с PNG и распаковка DEFLATE. |
-| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L63513) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
-| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L64743) | Декодирование baseline JPEG в буферы библиотеки. |
-| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L64831) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L66063) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L77065) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2337) | Работа с PNG и распаковка DEFLATE. |
+| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L71783) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
+| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73183) | Декодирование baseline JPEG в буферы библиотеки. |
+| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73281) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L74883) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Связанные группы
 
@@ -74,13 +74,13 @@ Pixels:
 | `format` | Представление пикселя: состав и порядок каналов, тип компонента и разрядность. Выбирайте его для фактически передаваемых данных. |
 | `pixels` | Память пикселей для создания поверхности поверх существующего буфера; сохраняйте её до конца использования поверхности. |
 
-- [`image\CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L66527)
+- [`image\CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L75247)
 
   Выделите новую поверхность с определенным format пикселей.
 
   **Результат:** новая structure SDL_Surface, которая создается, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L66527):**
+  **Форма вызова [`SDL_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L75247):**
 
   ```lm2
   image\sdl\CreateSurface(input_width input_height input_format)
@@ -92,13 +92,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1b834c71246af6d5).
 
-- [`image\CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L66637)
+- [`image\CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L75357)
 
   Выделите новую поверхность с определенным format пикселей и существующими данными пикселей.
 
   **Результат:** новая structure SDL_Surface, которая создается, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L66637):**
+  **Форма вызова [`SDL_CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L75357):**
 
   ```lm2
   image\sdl\CreateSurfaceFrom(input_width input_height input_format input_pixels input_pitch)
@@ -110,11 +110,11 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_00e5e79faeab20dc).
 
-- [`image\DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L67494)
+- [`image\DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L76438)
 
   Освободите поверхность.
 
-  **Форма вызова [`SDL_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L67494):**
+  **Форма вызова [`SDL_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L76438):**
 
   ```lm2
   image\sdl\DestroySurface(input_surface)
@@ -126,13 +126,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e7e433af554a6353).
 
-- [`image\DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L67399)
+- [`image\DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L76343)
 
   Создает новую поверхность, идентичную существующей поверхности.
 
   **Результат:** копия поверхности или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L67399):**
+  **Форма вызова [`SDL_DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L76343):**
 
   ```lm2
   image\sdl\DuplicateSurface(input_surface)
@@ -158,13 +158,13 @@ Pixels:
 | `angle`, `flip`, `scale`, `scaleMode` | Поворот, отражение, масштаб и способ фильтрации при изменении размера. |
 | `top_height`, `bottom_height`, `left_width`, `right_width` | Размеры краёв для девятичастного масштабирования; центральная область масштабируется отдельно. |
 
-- [`image\BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L66987)
+- [`image\BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L76012)
 
   Выполняет быстрый перенос от исходной поверхности к целевой поверхности с обрезкой.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L66987):**
+  **Форма вызова [`SDL_BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L76012):**
 
   ```lm2
   image\sdl\BlitSurface(input_src input_srcrect input_dst input_dstrect)
@@ -176,13 +176,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8b7fa07421a45bb6).
 
-- [`image\BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L66966)
+- [`image\BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L75991)
 
   Выполните масштабированный блит с использованием алгоритма сетки 9 до целевой поверхности, которая может иметь другой format.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L66966):**
+  **Форма вызова [`SDL_BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L75991):**
 
   ```lm2
   image\sdl\BlitSurface9Grid(input_src input_srcrect input_left_width input_right_width input_top_height input_bottom_height input_scale input_scaleMode input_dst input_dstrect)
@@ -194,13 +194,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ba0da467e7d1e5b0).
 
-- [`image\BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L66999)
+- [`image\BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L76024)
 
   Выполните мозаичный блит до целевой поверхности, которая может иметь другой format.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L66999):**
+  **Форма вызова [`SDL_BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L76024):**
 
   ```lm2
   image\sdl\BlitSurfaceTiled(input_src input_srcrect input_dst input_dstrect)
@@ -212,13 +212,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6945a99db09cc76b).
 
-- [`image\BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L67010)
+- [`image\BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L76035)
 
   Выполняйте только поверхностный блиттинг на низком уровне.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L67010):**
+  **Форма вызова [`SDL_BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L76035):**
 
   ```lm2
   image\sdl\BlitSurfaceUnchecked(input_src input_srcrect input_dst input_dstrect)
@@ -230,13 +230,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_de48f9552a146265).
 
-- [`image\ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L67131)
+- [`image\ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L75608)
 
   Очистите поверхность определенным цветом с точностью с плавающей запятой.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L67131):**
+  **Форма вызова [`SDL_ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L75608):**
 
   ```lm2
   image\sdl\ClearSurface(input_surface input_r input_g input_b input_a)
@@ -248,13 +248,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_85c9bef8f650e14b).
 
-- [`image\FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L66727)
+- [`image\FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L75447)
 
   Перевернуть поверхность вертикально или горизонтально.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L66727):**
+  **Форма вызова [`SDL_FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L75447):**
 
   ```lm2
   image\sdl\FlipSurface(input_surface input_flip)
@@ -266,13 +266,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bbdb65bfaabc7fe9).
 
-- [`image\RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L67111)
+- [`image\RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L75588)
 
   Возвращает копию поверхности, повернутой на несколько градусов по часовой стрелке.
 
   **Результат:** повернутая копия поверхности или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L67111):**
+  **Форма вызова [`SDL_RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L75588):**
 
   ```lm2
   image\sdl\RotateSurface(input_surface input_angle)
@@ -284,9 +284,9 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff34f7f20e896699).
 
-- [`image\cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2143)
+- [`image\cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2563)
 
-  **Форма вызова [`cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2143):**
+  **Форма вызова [`cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2563):**
 
   ```lm2
   image\cute_png\cp_flip_image_horizontal(input_img)
@@ -298,11 +298,11 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_87b5c4379f0af786).
 
-- [`image\lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L64210)
+- [`image\lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L72242)
 
   return value — это error code (0 означает отсутствие ошибки)
 
-  **Форма вызова [`lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L64210):**
+  **Форма вызова [`lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L72242):**
 
   ```lm2
   image\lodepng\lodepng_info_copy(input_dest input_source)
@@ -314,11 +314,11 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_bac932605d2c4710).
 
-- [`image\lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L64289)
+- [`image\lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L72255)
 
   return value — это error code (0 означает отсутствие ошибки)
 
-  **Форма вызова [`lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L64289):**
+  **Форма вызова [`lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L72255):**
 
   ```lm2
   image\lodepng\lodepng_state_copy(input_dest input_source)
@@ -330,7 +330,7 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_75c730d77e3b3d6b).
 
-- [`image\olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L64861)
+- [`image\olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L73665)
 
   **Фрагмент исходного примера:**
 
@@ -352,7 +352,7 @@ Pixels:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-  **Форма вызова [`olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L64861):**
+  **Форма вызова [`olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L73665):**
 
   ```lm2
   image\olive\olivec_fill(input_oc input_color)
@@ -364,9 +364,9 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_df883c9ef71b0a37).
 
-- [`image\olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L64958)
+- [`image\olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L73410)
 
-  **Форма вызова [`olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L64958):**
+  **Форма вызова [`olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L73410):**
 
   ```lm2
   image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sprite)
@@ -387,13 +387,13 @@ Pixels:
 | --- | --- |
 | `surface` | Поверхность, память которой блокируется для прямого доступа к пикселям. После работы с пикселями передайте ту же поверхность в UnlockSurface. |
 
-- [`image\LockSurface`](../../docs/core_catalog/bindings/image.lm2#L67445)
+- [`image\LockSurface`](../../docs/core_catalog/bindings/image.lm2#L76389)
 
   Настройте поверхность для прямого доступа к пикселям.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_LockSurface`](../../docs/core_catalog/bindings/image.lm2#L67445):**
+  **Форма вызова [`SDL_LockSurface`](../../docs/core_catalog/bindings/image.lm2#L76389):**
 
   ```lm2
   image\sdl\LockSurface(input_surface)
@@ -405,11 +405,11 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9e1c11198c5ed9fb).
 
-- [`image\UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L67506)
+- [`image\UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L76450)
 
   Отпустите поверхность после прямого доступа к пикселям.
 
-  **Форма вызова [`SDL_UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L67506):**
+  **Форма вызова [`SDL_UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L76450):**
 
   ```lm2
   image\sdl\UnlockSurface(input_surface)
@@ -432,13 +432,13 @@ Pixels:
 | `blendMode`, `enabled` | Режим смешивания и включение выбранного свойства поверхности. |
 | `count` | Место для количества возвращённых альтернативных изображений. |
 
-- [`image\AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L67412)
+- [`image\AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L76356)
 
   Добавьте альтернативную версию поверхности.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L67412):**
+  **Форма вызова [`SDL_AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L76356):**
 
   ```lm2
   image\sdl\AddSurfaceAlternateImage(input_surface input_image)
@@ -450,13 +450,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_da59074a3c2d01ca).
 
-- [`image\GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L67263)
+- [`image\GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L75784)
 
   Получите режим наложения, используемый для операций копирования.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L67263):**
+  **Форма вызова [`SDL_GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L75784):**
 
   ```lm2
   image\sdl\GetSurfaceBlendMode(input_surface input_blendMode)
@@ -468,13 +468,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6fe5c0bdc520fbe2).
 
-- [`image\GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L67377)
+- [`image\GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L76097)
 
   Получите array, включающий все версии поверхности.
 
   **Результат:** завершенный array pointer NULL SDL_Surface или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L67377):**
+  **Форма вызова [`SDL_GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L76097):**
 
   ```lm2
   image\sdl\GetSurfaceImages(input_surface input_count)
@@ -486,13 +486,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aeba1cf708f9c7a9).
 
-- [`image\GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L67434)
+- [`image\GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L76378)
 
   Получите свойства, связанные с поверхностью.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L67434):**
+  **Форма вызова [`SDL_GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L76378):**
 
   ```lm2
   image\sdl\GetSurfaceProperties(input_surface)
@@ -504,11 +504,11 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d3ff48f2a9938158).
 
-- [`image\RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L67500)
+- [`image\RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L76444)
 
   Удалите все альтернативные версии поверхности.
 
-  **Форма вызова [`SDL_RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L67500):**
+  **Форма вызова [`SDL_RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L76444):**
 
   ```lm2
   image\sdl\RemoveSurfaceAlternateImages(input_surface)
@@ -520,13 +520,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_65f2c0a89ffc67df).
 
-- [`image\SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L66699)
+- [`image\SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L75419)
 
   Установите режим наложения, используемый для операций копирования.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L66699):**
+  **Форма вызова [`SDL_SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L75419):**
 
   ```lm2
   image\sdl\SetSurfaceBlendMode(input_surface input_blendMode)
@@ -538,13 +538,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_adca27232af044f3).
 
-- [`image\SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L66846)
+- [`image\SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L75740)
 
   Установите подсказку ускорения RLE для поверхности.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L66846):**
+  **Форма вызова [`SDL_SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L75740):**
 
   ```lm2
   image\sdl\SetSurfaceRLE(input_surface input_enabled)
@@ -556,13 +556,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0c766df9738e9d84).
 
-- [`image\SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L67452)
+- [`image\SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L76396)
 
   Возвращает информацию о том, имеются ли у поверхности альтернативные версии.
 
   **Результат:** true, если доступны альтернативные версии, или false в противном случае.
 
-  **Форма вызова [`SDL_SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L67452):**
+  **Форма вызова [`SDL_SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L76396):**
 
   ```lm2
   image\sdl\SurfaceHasAlternateImages(input_surface)
@@ -574,13 +574,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9aba7463a927f3be).
 
-- [`image\SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L67466)
+- [`image\SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L76410)
 
   Возвращает, включена ли поверхность RLE.
 
   **Результат:** true, если поверхность включена RLE, в противном случае — false.
 
-  **Форма вызова [`SDL_SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L67466):**
+  **Форма вызова [`SDL_SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L76410):**
 
   ```lm2
   image\sdl\SurfaceHasRLE(input_surface)
@@ -592,11 +592,11 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_88c9b1946c8b541d).
 
-- [`image\njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L64786)
+- [`image\njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L73224)
 
   njGetImageSize: Возвращает размер (в byte) данных изображения, возвращаемых функцией njGetImage(). Если njDecode() завершился неудачно, результат njGetImageSize() не определен.
 
-  **Форма вызова [`njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L64786):**
+  **Форма вызова [`njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L73224):**
 
   ```lm2
   image\nanojpeg\njGetImageSize()
@@ -622,7 +622,7 @@ Pixels:
 | `stride` | Расстояние между строками Olivec в пикселях. |
 | `sprite` | Исходный холст спрайта для смешивания. |
 
-- [`image\olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L65268)
+- [`image\olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L73736)
 
   **Фрагмент исходного примера:**
 
@@ -644,7 +644,7 @@ Pixels:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-  **Форма вызова [`olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L65268):**
+  **Форма вызова [`olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L73736):**
 
   ```lm2
   image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
@@ -656,9 +656,9 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_4d08bfbc3e4edc02).
 
-- [`image\olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L64948)
+- [`image\olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L73400)
 
-  **Форма вызова [`olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L64948):**
+  **Форма вызова [`olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L73400):**
 
   ```lm2
   image\olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_sprite)
@@ -670,7 +670,7 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_53acd31effbfe88a).
 
-- [`image\olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L64910)
+- [`image\olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L73362)
 
   **Фрагмент исходного примера:**
 
@@ -692,7 +692,7 @@ Pixels:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L64910):**
+  **Форма вызова [`olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L73362):**
 
   ```lm2
   image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
@@ -715,13 +715,13 @@ Pixels:
 | `srcrect`, `dstrect` | Координаты и прямоугольники обрабатываемой области. Исходная и целевая области задаются в координатах своих изображений. |
 | `scaleMode` | Фильтр изменения размера: метод применяет его при переносе исходного прямоугольника в целевой. |
 
-- [`image\StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L67075)
+- [`image\StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L76082)
 
   Выполните растянутую копию пикселя с одной поверхности на другую.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L67075):**
+  **Форма вызова [`SDL_StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L76082):**
 
   ```lm2
   image\sdl\StretchSurface(input_src input_srcrect input_dst input_dstrect input_scaleMode)
@@ -755,13 +755,13 @@ Pixels:
 | `color` | Цвет или его компоненты. Отдельные каналы и упакованный цвет передаются в представлении, указанном в сигнатуре метода. |
 | `X1`, `Y1`, `X2`, `Y2` | Координаты концов отрезка; операция пересечения с прямоугольником обновляет их. |
 
-- [`image\FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L66908)
+- [`image\FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L75915)
 
   Выполните быструю заливку прямоугольника определенным цветом.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L66908):**
+  **Форма вызова [`SDL_FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L75915):**
 
   ```lm2
   image\sdl\FillSurfaceRect(input_dst input_rect input_color)
@@ -773,13 +773,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5529e806cd22aa69).
 
-- [`image\FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L67028)
+- [`image\FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L75958)
 
   Выполните быструю заливку набора прямоугольников определенным цветом.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L67028):**
+  **Форма вызова [`SDL_FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L75958):**
 
   ```lm2
   image\sdl\FillSurfaceRects(input_dst input_rects input_count input_color)
@@ -791,13 +791,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7910f2e5528358cf).
 
-- [`image\GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L66489)
+- [`image\GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L76321)
 
   Вычислить пересечение прямоугольника и отрезка.
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова [`SDL_GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L66489):**
+  **Форма вызова [`SDL_GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L76321):**
 
   ```lm2
   image\sdl\GetRectAndLineIntersection(input_rect input_X1 input_Y1 input_X2 input_Y2)
@@ -809,13 +809,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_277bf1ec1ccd3669).
 
-- [`image\GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66358)
+- [`image\GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76190)
 
   Вычислите пересечение прямоугольника и отрезка линии с точностью float.
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова [`SDL_GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66358):**
+  **Форма вызова [`SDL_GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76190):**
 
   ```lm2
   image\sdl\GetRectAndLineIntersectionFloat(input_rect input_X1 input_Y1 input_X2 input_Y2)
@@ -827,13 +827,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_384d1eda67b1f478).
 
-- [`image\GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L66432)
+- [`image\GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L76250)
 
   Вычислите минимальный прямоугольник, охватывающий набор точек.
 
   **Результат:** true, если какие-либо точки были заключены в рамки, или false, если все точки находились за пределами прямоугольника отсечения.
 
-  **Форма вызова [`SDL_GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L66432):**
+  **Форма вызова [`SDL_GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L76250):**
 
   ```lm2
   image\sdl\GetRectEnclosingPoints(input_points input_count input_clip input_result)
@@ -845,13 +845,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6360442198ab2ea4).
 
-- [`image\GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L66297)
+- [`image\GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L76115)
 
   Вычислите минимальный прямоугольник, охватывающий набор точек, с точностью float.
 
   **Результат:** true, если какие-либо точки были заключены в рамки, или false, если все точки находились за пределами прямоугольника отсечения.
 
-  **Форма вызова [`SDL_GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L66297):**
+  **Форма вызова [`SDL_GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L76115):**
 
   ```lm2
   image\sdl\GetRectEnclosingPointsFloat(input_points input_count input_clip input_result)
@@ -863,13 +863,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b496aa033b88de04).
 
-- [`image\GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L66448)
+- [`image\GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L76292)
 
   Вычислите пересечение двух прямоугольников.
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова [`SDL_GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L66448):**
+  **Форма вызова [`SDL_GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L76292):**
 
   ```lm2
   image\sdl\GetRectIntersection(input_A input_B input_result)
@@ -881,13 +881,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_82ef3dccbbe72076).
 
-- [`image\GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66313)
+- [`image\GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76161)
 
   Вычислите пересечение двух прямоугольников с точностью float.
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова [`SDL_GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66313):**
+  **Форма вызова [`SDL_GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76161):**
 
   ```lm2
   image\sdl\GetRectIntersectionFloat(input_A input_B input_result)
@@ -899,13 +899,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4aa595084225e8f0).
 
-- [`image\GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L66457)
+- [`image\GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L76301)
 
   Вычислить объединение двух прямоугольников.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L66457):**
+  **Форма вызова [`SDL_GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L76301):**
 
   ```lm2
   image\sdl\GetRectUnion(input_A input_B input_result)
@@ -917,13 +917,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b8a445521ecacdcc).
 
-- [`image\GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L66322)
+- [`image\GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L76170)
 
   Вычислите объединение двух прямоугольников с точностью float.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L66322):**
+  **Форма вызова [`SDL_GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L76170):**
 
   ```lm2
   image\sdl\GetRectUnionFloat(input_A input_B input_result)
@@ -935,13 +935,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ca570da01f65227f).
 
-- [`image\GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L67316)
+- [`image\GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75837)
 
   Получите обтравочный прямоугольник для поверхности.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L67316):**
+  **Форма вызова [`SDL_GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75837):**
 
   ```lm2
   image\sdl\GetSurfaceClipRect(input_surface input_rect)
@@ -953,13 +953,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_af34d5eb8e98567b).
 
-- [`image\HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L66138)
+- [`image\HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L76502)
 
   Определите, пересекаются ли два прямоугольника.
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова [`SDL_HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L66138):**
+  **Форма вызова [`SDL_HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L76502):**
 
   ```lm2
   image\sdl\HasRectIntersection(input_A input_B)
@@ -971,13 +971,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5c29ab4ea1ee0b0).
 
-- [`image\HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66100)
+- [`image\HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76464)
 
   Определите, пересекаются ли два прямоугольника с точностью float.
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова [`SDL_HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66100):**
+  **Форма вызова [`SDL_HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76464):**
 
   ```lm2
   image\sdl\HasRectIntersectionFloat(input_A input_B)
@@ -989,13 +989,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5dc8582802856e52).
 
-- [`image\PointInRect`](../../docs/core_catalog/bindings/image.lm2#L66414)
+- [`image\PointInRect`](../../docs/core_catalog/bindings/image.lm2#L76264)
 
   Определите, находится ли точка внутри прямоугольника.
 
   **Результат:** true, если `p` содержится в `r`, в противном случае — false.
 
-  **Форма вызова [`SDL_PointInRect`](../../docs/core_catalog/bindings/image.lm2#L66414):**
+  **Форма вызова [`SDL_PointInRect`](../../docs/core_catalog/bindings/image.lm2#L76264):**
 
   ```lm2
   image\sdl\PointInRect(input_p input_r)
@@ -1007,13 +1007,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_20e87a0d37832af6).
 
-- [`image\PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L66279)
+- [`image\PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L76129)
 
   Определите, находится ли точка внутри прямоугольника с плавающей запятой.
 
   **Результат:** true, если `p` содержится в `r`, в противном случае — false.
 
-  **Форма вызова [`SDL_PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L66279):**
+  **Форма вызова [`SDL_PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L76129):**
 
   ```lm2
   image\sdl\PointInRectFloat(input_p input_r)
@@ -1025,13 +1025,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b54baadcfa4eb88e).
 
-- [`image\RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L66162)
+- [`image\RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L76526)
 
   Определите, имеет ли прямоугольник площадь.
 
   **Результат:** true, если прямоугольник имеет вид "empty", в противном случае — false.
 
-  **Форма вызова [`SDL_RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L66162):**
+  **Форма вызова [`SDL_RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L76526):**
 
   ```lm2
   image\sdl\RectEmpty(input_r)
@@ -1043,13 +1043,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5158685a8abf0c25).
 
-- [`image\RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L66124)
+- [`image\RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L76488)
 
   Определите, занимает ли прямоугольник с плавающей запятой место.
 
   **Результат:** true, если прямоугольник имеет вид "empty", в противном случае — false.
 
-  **Форма вызова [`SDL_RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L66124):**
+  **Форма вызова [`SDL_RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L76488):**
 
   ```lm2
   image\sdl\RectEmptyFloat(input_r)
@@ -1061,11 +1061,11 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9e4b182a7cf6a03c).
 
-- [`image\RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L66469)
+- [`image\RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L76276)
 
   Преобразование SDL_Rect в SDL_FRect
 
-  **Форма вызова [`SDL_RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L66469):**
+  **Форма вызова [`SDL_RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L76276):**
 
   ```lm2
   image\sdl\RectToFRect(input_rect input_frect)
@@ -1077,13 +1077,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6bfb0453c131512e).
 
-- [`image\RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L66151)
+- [`image\RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L76515)
 
   Определите, равны ли два прямоугольника.
 
   **Результат:** true, если прямоугольники равны, и false в противном случае.
 
-  **Форма вызова [`SDL_RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L66151):**
+  **Форма вызова [`SDL_RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L76515):**
 
   ```lm2
   image\sdl\RectsEqual(input_a input_b)
@@ -1095,13 +1095,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c8cb12d90c5337b7).
 
-- [`image\RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L66338)
+- [`image\RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L76145)
 
   Определите, равны ли два прямоугольника с плавающей запятой в пределах некоторого заданного эпсилона.
 
   **Результат:** true, если прямоугольники равны, и false в противном случае.
 
-  **Форма вызова [`SDL_RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L66338):**
+  **Форма вызова [`SDL_RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L76145):**
 
   ```lm2
   image\sdl\RectsEqualEpsilon(input_a input_b input_epsilon)
@@ -1113,13 +1113,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1495063b837d3d73).
 
-- [`image\RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L66113)
+- [`image\RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L76477)
 
   Определите, равны ли два прямоугольника с плавающей запятой в пределах эпсилона по умолчанию.
 
   **Результат:** true, если прямоугольники равны, и false в противном случае.
 
-  **Форма вызова [`SDL_RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L66113):**
+  **Форма вызова [`SDL_RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L76477):**
 
   ```lm2
   image\sdl\RectsEqualFloat(input_a input_b)
@@ -1131,13 +1131,13 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e9ddef1d318fb82d).
 
-- [`image\SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L66891)
+- [`image\SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75898)
 
   Установите прямоугольник отсечения для поверхности.
 
   **Результат:** true, если прямоугольник пересекает поверхность, в противном случае — false, и блики будут полностью обрезаны.
 
-  **Форма вызова [`SDL_SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L66891):**
+  **Форма вызова [`SDL_SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75898):**
 
   ```lm2
   image\sdl\SetSurfaceClipRect(input_surface input_rect)
@@ -1149,11 +1149,11 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_52532f219bda340f).
 
-- [`image\olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L65240)
+- [`image\olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L73720)
 
   Целью этой function является создание двух диапазонов x1..x2 и y1..y2, которые гарантированно можно будет безопасно перебирать по холсту размером pixels_width по pixels_height без каких-либо проверок границ.
 
-  **Форма вызова [`olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L65240):**
+  **Форма вызова [`olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L73720):**
 
   ```lm2
   image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
@@ -1165,9 +1165,9 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_40b10d4f82dc2b17).
 
-- [`image\olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L65024)
+- [`image\olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L73637)
 
-  **Форма вызова [`olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L65024):**
+  **Форма вызова [`olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L73637):**
 
   ```lm2
   image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
@@ -1179,11 +1179,11 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_259a65bacebe7e97).
 
-- [`image\stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L69675)
+- [`image\stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L78948)
 
   В основном для внутреннего использования, но это максимальное поддерживаемое значение координат.
 
-  **Форма вызова [`stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L69675):**
+  **Форма вызова [`stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L78948):**
 
   ```lm2
   image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
@@ -1211,7 +1211,7 @@ Pixels:
 | `sprite`, `texture` | Исходные пиксели спрайта или текстуры. |
 | `tx1`, `ty1`, `tx2`, `ty2`, `tx3`, `ty3`, `z1`, `z2`, `z3` | Текстурные координаты и глубины вершин для текстурированного треугольника. |
 
-- [`image\olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L64892)
+- [`image\olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L73654)
 
   **Фрагмент исходного примера:**
 
@@ -1233,7 +1233,7 @@ Pixels:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-  **Форма вызова [`olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L64892):**
+  **Форма вызова [`olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L73654):**
 
   ```lm2
   image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
@@ -1245,9 +1245,9 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_34da2eadac15f32b).
 
-- [`image\olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L64987)
+- [`image\olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L73600)
 
-  **Форма вызова [`olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L64987):**
+  **Форма вызова [`olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L73600):**
 
   ```lm2
   image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_color)
@@ -1259,11 +1259,11 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_5066820c9d23df8b).
 
-- [`image\olivec_line`](../../docs/core_catalog/bindings/image.lm2#L65006)
+- [`image\olivec_line`](../../docs/core_catalog/bindings/image.lm2#L73619)
 
   TODO: линии разной толщины.
 
-  **Форма вызова [`olivec_line`](../../docs/core_catalog/bindings/image.lm2#L65006):**
+  **Форма вызова [`olivec_line`](../../docs/core_catalog/bindings/image.lm2#L73619):**
 
   ```lm2
   image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
@@ -1275,9 +1275,9 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_f122704adca9e1c9).
 
-- [`image\olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L65300)
+- [`image\olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L73780)
 
-  **Форма вызова [`olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L65300):**
+  **Форма вызова [`olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L73780):**
 
   ```lm2
   image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_lx input_hx input_ly input_hy)
@@ -1289,11 +1289,11 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_c48b262c45308fc4).
 
-- [`image\olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64929)
+- [`image\olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73381)
 
   TODO: olivec_pixel_bilinear  не проверяет выход за пределы поля. Но, возможно, этого и не должно быть. Возможно, это ответственность вызывающего function.
 
-  **Форма вызова [`olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64929):**
+  **Форма вызова [`olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73381):**
 
   ```lm2
   image\olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h)
@@ -1305,9 +1305,9 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_4722bec7f1f36495).
 
-- [`image\olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64968)
+- [`image\olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73420)
 
-  **Форма вызова [`olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64968):**
+  **Форма вызова [`olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73420):**
 
   ```lm2
   image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h input_sprite)
@@ -1319,11 +1319,11 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_d78e2fb7afe62b67).
 
-- [`image\olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L65048)
+- [`image\olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L73533)
 
   TODO: AA для треугольника
 
-  **Форма вызова [`olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L65048):**
+  **Форма вызова [`olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L73533):**
 
   ```lm2
   image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_color)
@@ -1335,7 +1335,7 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_ef98a55772782ac9).
 
-- [`image\olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L65075)
+- [`image\olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L73560)
 
   **Фрагмент исходного примера:**
 
@@ -1357,7 +1357,7 @@ Pixels:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-  **Форма вызова [`olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L65075):**
+  **Форма вызова [`olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L73560):**
 
   ```lm2
   image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_c1 input_c2 input_c3)
@@ -1369,9 +1369,9 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_67b1a70f34528390).
 
-- [`image\olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L65143)
+- [`image\olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L73488)
 
-  **Форма вызова [`olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L65143):**
+  **Форма вызова [`olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L73488):**
 
   ```lm2
   image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
@@ -1383,9 +1383,9 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_a3daab9f275e26b5).
 
-- [`image\olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L65164)
+- [`image\olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73509)
 
-  **Форма вызова [`olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L65164):**
+  **Форма вызова [`olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73509):**
 
   ```lm2
   image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
@@ -1397,7 +1397,7 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_1cf1fd9093b0bd61).
 
-- [`image\olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L65102)
+- [`image\olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L73447)
 
   **Фрагмент исходного примера:**
 
@@ -1419,7 +1419,7 @@ Pixels:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-  **Форма вызова [`olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L65102):**
+  **Форма вызова [`olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L73447):**
 
   ```lm2
   image\olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_z1 input_z2 input_z3)
@@ -1441,9 +1441,9 @@ Pixels:
 | `oc`, `x`, `y` | Холст и проверяемая точка для olivec_in_bounds. |
 | `mm`, `bounds` | Построитель воксельного mesh и выходной массив границ `bounds[2][3]`. |
 
-- [`image\olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L64875)
+- [`image\olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L73344)
 
-  **Форма вызова [`olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L64875):**
+  **Форма вызова [`olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L73344):**
 
   ```lm2
   image\olive\olivec_in_bounds(input_oc input_x input_y)
@@ -1455,11 +1455,11 @@ Pixels:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_72a92ba9e6bc5650).
 
-- [`image\stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L69979)
+- [`image\stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L79252)
 
   Устанавливает глобальные координаты для этого фрагмента, например, (0,0,0) относительные координаты будут в (x,y,z) в глобальных координатах.
 
-  **Форма вызова [`stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L69979):**
+  **Форма вызова [`stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L79252):**
 
   ```lm2
   image\stb\stbvox_get_bounds(input_mm input_bounds)
@@ -1481,10 +1481,10 @@ Pixels:
 ```lm2
 Examples:
     usage:
-        c.Olivec_Canvas: oc
+        image\olive\Olivec_Canvas: oc
         int: x
         int: y
-        return: c.bool
+        return: native_bool
         run:
             return: image\olivec_in_bounds(oc x y)
 ```
@@ -1499,7 +1499,7 @@ Examples:
 
 Проверка ожидает нативный результат: `1`.
 
-[Пример LMX](../../docs/core_catalog/bindings/graphics_olive.help.lm2#L55) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_olive.help.lm2#L70)
+[Пример LMX](../../docs/core_catalog/bindings/graphics_olive.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_olive.help.lm2#L71)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1514,9 +1514,9 @@ Examples:
 | `width`, `height` | Ширина и высота в пикселях. Для преобразования отдельно задаются размеры входного и выходного изображения. |
 | `allow_out_of_mem`, `heuristic` | Разрешение нехватки рабочих узлов и выбранная эвристика размещения. |
 
-- [`image\stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L69660)
+- [`image\stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L78933)
 
-  **Форма вызова [`stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L69660):**
+  **Форма вызова [`stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L78933):**
 
   ```lm2
   image\stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
@@ -1528,11 +1528,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8ef482fd5e940770).
 
-- [`image\stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L69631)
+- [`image\stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L78904)
 
   Инициализировать упаковщик прямоугольников, чтобы: упаковать прямоугольник размером 'width' на 'height' по размерам, используя временное storage, предоставляемое array 'nodes' длиной 'num_nodes'.
 
-  **Форма вызова [`stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L69631):**
+  **Форма вызова [`stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L78904):**
 
   ```lm2
   image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
@@ -1544,11 +1544,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_cc91fb9034ef88a5).
 
-- [`image\stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L69643)
+- [`image\stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L78916)
 
   При необходимости вызовите эту function после инициализации, но перед выполнением какой-либо упаковки, чтобы изменить обработку сценария нехватки временной memory, описанного выше. Если вы снова вызовете init, оно будет сброшено до значения по умолчанию (false).
 
-  **Форма вызова [`stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L69643):**
+  **Форма вызова [`stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L78916):**
 
   ```lm2
   image\stb\stbrp_setup_heuristic(input_context input_heuristic)
@@ -1570,11 +1570,11 @@ Examples:
 | `x1`, `y1`, `x2`, `y2`, `x3`, `y3`, `xp`, `yp` | Три вершины треугольника и проверяемая точка. |
 | `u1`, `u2`, `det` | Выходные числители барицентрических координат и определитель. Нормированные координаты получаются делением на det. |
 
-- [`image\olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L65216)
+- [`image\olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L73696)
 
   примечание: мы подразумеваем u3 = det - u1 - u2
 
-  **Форма вызова [`olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L65216):**
+  **Форма вызова [`olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L73696):**
 
   ```lm2
   image\olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_xp input_yp input_u1 input_u2 input_det)
@@ -1607,11 +1607,11 @@ Examples:
 | `subx`, `suby`, `subw`, `subh`, `s0`, `t0`, `s1`, `t1` | Исходная подобласть, целевая область или масштаб преобразования. |
 | `input_cb`, `output_cb`, `user_data`, `try_splits`, `non_pma_alpha_speed_over_quality` | Обработчики ввода/вывода и их данные, разбиение работы и настройки обработки alpha. Индекс части относится к подготовленному разбиению. |
 
-- [`image\stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L70328)
+- [`image\stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L79578)
 
   ===============================================================
 
-  **Форма вызова [`stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L70328):**
+  **Форма вызова [`stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L79578):**
 
   ```lm2
   image\stb\stbir_build_samplers(input_resize)
@@ -1623,11 +1623,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_3af6b0963c29cc16).
 
-- [`image\stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L69171)
+- [`image\stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L78037)
 
   =========================================================== Используйте эти function для многопоточности. 1) Сначала вы вызываете stbir_build_samplers_with_splits в main thread 2) Затем stbir_resize_extended_split в каждом thread 3) stbir_free_samplers , когда это делается в main thread --------------------------------
 
-  **Форма вызова [`stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L69171):**
+  **Форма вызова [`stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L78037):**
 
   ```lm2
   image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
@@ -1639,11 +1639,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0153428a8ff2c4e0).
 
-- [`image\stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L70342)
+- [`image\stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L79592)
 
   Вы должны позвонить сюда, если вы звоните stbir_build_samplers или stbir_build_samplers_with_splits.
 
-  **Форма вызова [`stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L70342):**
+  **Форма вызова [`stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L79592):**
 
   ```lm2
   image\stb\stbir_free_samplers(input_resize)
@@ -1655,11 +1655,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4aef9a118ed58a70).
 
-- [`image\stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L69072)
+- [`image\stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L77994)
 
   API расширенной сложности
 
-  **Форма вызова [`stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L69072):**
+  **Форма вызова [`stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L77994):**
 
   ```lm2
   image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
@@ -1671,9 +1671,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1fe61da615a9aed5).
 
-- [`image\stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L69042)
+- [`image\stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L78011)
 
-  **Форма вызова [`stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L69042):**
+  **Форма вызова [`stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L78011):**
 
   ```lm2
   image\stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
@@ -1685,9 +1685,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_08200c0bdf2b84ca).
 
-- [`image\stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L69085)
+- [`image\stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L78159)
 
-  **Форма вызова [`stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L69085):**
+  **Форма вызова [`stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L78159):**
 
   ```lm2
   image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
@@ -1699,9 +1699,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a51dff097f65b289).
 
-- [`image\stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L69099)
+- [`image\stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L78173)
 
-  **Форма вызова [`stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L69099):**
+  **Форма вызова [`stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L78173):**
 
   ```lm2
   image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
@@ -1713,11 +1713,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a507970306830b55).
 
-- [`image\stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69267)
+- [`image\stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78133)
 
   Старая версия callback фильтра (для обратной совместимости) — для нового кода используйте stbir_set_filter_callbacks_new.
 
-  **Форма вызова [`stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69267):**
+  **Форма вызова [`stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78133):**
 
   ```lm2
   image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
@@ -1729,9 +1729,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_807d4f994d675e39).
 
-- [`image\stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L69247)
+- [`image\stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L78113)
 
-  **Форма вызова [`stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L69247):**
+  **Форма вызова [`stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L78113):**
 
   ```lm2
   image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
@@ -1743,9 +1743,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_dcf819341bbba78a).
 
-- [`image\stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L69113)
+- [`image\stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L78187)
 
-  **Форма вызова [`stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L69113):**
+  **Форма вызова [`stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L78187):**
 
   ```lm2
   image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
@@ -1757,9 +1757,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_d5f73500c85f6c54).
 
-- [`image\stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L69145)
+- [`image\stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L78219)
 
-  **Форма вызова [`stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L69145):**
+  **Форма вызова [`stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L78219):**
 
   ```lm2
   image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
@@ -1771,9 +1771,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a8fd8a9c6520e220).
 
-- [`image\stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L69157)
+- [`image\stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L78023)
 
-  **Форма вызова [`stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L69157):**
+  **Форма вызова [`stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L78023):**
 
   ```lm2
   image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
@@ -1785,9 +1785,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_763d5770bb2dd361).
 
-- [`image\stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69205)
+- [`image\stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L78071)
 
-  **Форма вызова [`stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69205):**
+  **Форма вызова [`stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L78071):**
 
   ```lm2
   image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
@@ -1799,9 +1799,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4aeb4be2ab780d7c).
 
-- [`image\stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69280)
+- [`image\stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78146)
 
-  **Форма вызова [`stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69280):**
+  **Форма вызова [`stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78146):**
 
   ```lm2
   image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
@@ -1813,9 +1813,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9be0ea0f30ac903e).
 
-- [`image\stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L69127)
+- [`image\stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L78201)
 
-  **Форма вызова [`stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L69127):**
+  **Форма вызова [`stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L78201):**
 
   ```lm2
   image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
@@ -1827,9 +1827,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f73351b628826de0).
 
-- [`image\stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69214)
+- [`image\stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L78080)
 
-  **Форма вызова [`stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69214):**
+  **Форма вызова [`stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L78080):**
 
   ```lm2
   image\stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
@@ -1841,9 +1841,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_99465efdbabc57e8).
 
-- [`image\stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L69225)
+- [`image\stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L78091)
 
-  **Форма вызова [`stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L69225):**
+  **Форма вызова [`stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L78091):**
 
   ```lm2
   image\stb\stbir_set_user_data(input_resize input_user_data)
@@ -1871,13 +1871,13 @@ Examples:
 | `src`, `srcrect`, `dst`, `dstrect`, `surface`, `scale` | Исходная подобласть, целевая область или масштаб преобразования. |
 | `split_count`, `split_num`, `split_start`, `out_info` | Обработчики ввода/вывода и их данные, разбиение работы и настройки обработки alpha. Индекс части относится к подготовленному разбиению. |
 
-- [`image\BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L67050)
+- [`image\BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L76057)
 
   Выполните масштабированное копирование на целевую поверхность, которая может иметь другой format.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L67050):**
+  **Форма вызова [`SDL_BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L76057):**
 
   ```lm2
   image\sdl\BlitSurfaceScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
@@ -1889,13 +1889,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9ba7c50ea4da61fb).
 
-- [`image\BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L66933)
+- [`image\BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L75940)
 
   Выполните масштабированный и мозаичный блит до целевой поверхности, которая может иметь другой format.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L66933):**
+  **Форма вызова [`SDL_BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L75940):**
 
   ```lm2
   image\sdl\BlitSurfaceTiledWithScale(input_src input_srcrect input_scale input_scaleMode input_dst input_dstrect)
@@ -1907,13 +1907,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_be0742510a002cdc).
 
-- [`image\BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L67062)
+- [`image\BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L76069)
 
   Выполняйте только масштабированный блиттинг на низком уровне.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L67062):**
+  **Форма вызова [`SDL_BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L76069):**
 
   ```lm2
   image\sdl\BlitSurfaceUncheckedScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
@@ -1925,13 +1925,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_56598812b15c060a).
 
-- [`image\ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L67149)
+- [`image\ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L75626)
 
   Создает новую поверхность, идентичную существующей поверхности, масштабированную до нужного размера.
 
   **Результат:** копия поверхности или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L67149):**
+  **Форма вызова [`SDL_ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L75626):**
 
   ```lm2
   image\sdl\ScaleSurface(input_surface input_width input_height input_scaleMode)
@@ -1943,9 +1943,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_db260b444aefaaa8).
 
-- [`image\stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L67979)
+- [`image\stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L77229)
 
-  **Форма вызова [`stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L67979):**
+  **Форма вызова [`stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L77229):**
 
   ```lm2
   image\stb\stbi_hdr_to_ldr_scale(input_scale)
@@ -1957,9 +1957,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0017123b4dd58aa7).
 
-- [`image\stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L67984)
+- [`image\stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L77234)
 
-  **Форма вызова [`stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L67984):**
+  **Форма вызова [`stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L77234):**
 
   ```lm2
   image\stb\stbi_ldr_to_hdr_scale(input_scale)
@@ -1971,11 +1971,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_73d10a9ddf44a605).
 
-- [`image\stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L68584)
+- [`image\stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L77817)
 
   средний API
 
-  **Форма вызова [`stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L68584):**
+  **Форма вызова [`stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L77817):**
 
   ```lm2
   image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
@@ -1987,11 +1987,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_b014bfb1105a2983).
 
-- [`image\stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69002)
+- [`image\stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77941)
 
   используйте после вызова stbir_resize_extended (или stbir_build_samplers или stbir_build_samplers_with_splits)
 
-  **Форма вызова [`stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69002):**
+  **Форма вызова [`stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77941):**
 
   ```lm2
   image\stb\stbir_resize_build_profile_info(input_out_info input_resize)
@@ -2003,9 +2003,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1188ed2139a37eec).
 
-- [`image\stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L70333)
+- [`image\stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L79583)
 
-  **Форма вызова [`stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L70333):**
+  **Форма вызова [`stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L79583):**
 
   ```lm2
   image\stb\stbir_resize_extended(input_resize)
@@ -2017,11 +2017,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_e256e4651278c9a2).
 
-- [`image\stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69009)
+- [`image\stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77948)
 
   использовать после вызова stbir_resize_extended
 
-  **Форма вызова [`stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69009):**
+  **Форма вызова [`stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77948):**
 
   ```lm2
   image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
@@ -2033,11 +2033,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_815bd6999038b718).
 
-- [`image\stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L69187)
+- [`image\stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L78053)
 
   Эта function выполняет разделение изменения размера (вы вызываете эту function для каждого разделения в нескольких thread). Разделение — это часть выходного пиксельного пространства изменения размера.
 
-  **Форма вызова [`stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L69187):**
+  **Форма вызова [`stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L78053):**
 
   ```lm2
   image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
@@ -2049,9 +2049,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_03897341e6f0702f).
 
-- [`image\stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L68494)
+- [`image\stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L77744)
 
-  **Форма вызова [`stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L68494):**
+  **Форма вызова [`stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L77744):**
 
   ```lm2
   image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
@@ -2063,11 +2063,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_ff6fed144300de9e).
 
-- [`image\stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69025)
+- [`image\stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77964)
 
   использовать после вызова stbir_resize_extended_split
 
-  **Форма вызова [`stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69025):**
+  **Форма вызова [`stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77964):**
 
   ```lm2
   image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
@@ -2079,9 +2079,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8fb79974020cb91d).
 
-- [`image\stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L68537)
+- [`image\stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L77770)
 
-  **Форма вызова [`stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L68537):**
+  **Форма вызова [`stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L77770):**
 
   ```lm2
   image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
@@ -2093,11 +2093,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1819c98f201f7a77).
 
-- [`image\stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L68551)
+- [`image\stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L77784)
 
   =========================================================== Простое-сложное API
 
-  **Форма вызова [`stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L68551):**
+  **Форма вызова [`stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L77784):**
 
   ```lm2
   image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)

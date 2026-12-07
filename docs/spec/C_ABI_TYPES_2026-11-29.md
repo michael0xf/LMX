@@ -1,41 +1,48 @@
 # Типы C ABI и черновики адаптеров LMX
 
-**Редакция 29 ноября 2026.** Основание — текущий снимок `LMX.TAR(2).GZ`.
+**Исходный аудит — 29 ноября 2026; имена типов обновлены 7 декабря 2026.**
+Исходная сводка относится к снимку `LMX.TAR(2).GZ`. Действующие общие имена,
+точные C-представления и подключения задаёт
+[таблица настроек типов](../core_catalog/types/type_table.lmx).
 Это дополнение к контракту границы L3/L2 и конкретные черновики; оно не
-объявляет уже исполненными LMX-примеры и не подменяет таблицы ядра.
+объявляет уже исполненными LMX-примеры и не подменяет ABI ядра.
 
 Первичные данные:
 [общие модели](../core_catalog/types/abi_types.lmx),
 [64 плана стандартных типов](../core_catalog/types/abi_registry.lmx),
 [90 тел преобразователей на LMX](../core_catalog/types/native_adapters/README.md),
 [C99 reference](../core_catalog/types/abi_value_bridge.c),
-[аудит исходных сигнатур](../core_catalog/types/abi_source_audit.json).
+[аудит исходных сигнатур](https://github.com/michael0xf/LMX/blob/main/docs/core_catalog/types/abi_source_audit.json).
 
-## 1. Что уже есть в текущем ядре
+## 1. Действующая таблица dev и общие native-описания
 
-В [primitive.lm2](../../selfbuild/src/l2src/primitive.lm2) находятся 35 имён,
-включая `None` и `void`. Уже присутствуют `schar`, `short`, `long`, `llong`,
-`flong`, `uchar`, `ushort`, `unsigned`, `uint`, `ulong`, `ullong`, `size_t`,
-`_Bool`, `i8..i64`, `u8..u64`, `f32`, `f64` и `FILE`. Поэтому повторно вводить
-`long long` под новым выдуманным именем не требуется: выбранное имя — `llong`;
-для `long double` уже есть `flong`.
+Текущий dev-переводчик распознаёт 31 машинное имя из `SCALARS` в
+[model.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/model.py).
+Их C-проекция находится в `SCALAR_C` файла
+[compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py).
+Общая таблица настроек использует эти имена для совпадающих машинных типов:
+`uint` соответствует `unsigned int`, `longlong` — `long long`,
+`ulonglong` — `unsigned long long`, `ldouble` — `long double`.
+Типы точной ширины записываются как `int8_t`…`int64_t` и `uint8_t`…`uint64_t`.
+`ptrdiff_t`, `intptr_t`, `uintptr_t` и `wchar_t` уже есть в dev-таблице.
 
-Наличие строки в этой таблице означает распознавание имени и его профиля.
-Оно само по себе не подтверждает весь цикл: размещение значения, правильный
-TypeRef, C lowering, интерпретацию, копирование, сериализацию и обратное
-восстановление. Сам файл таблицы предупреждает об этом различии. Реальное
-использование активной таблицы и foreign spellings видно в
-[l2_frontend_values.lm2](../../selfbuild/src/l2src/l2_frontend_values.lm2).
+Архивный [primitive.lm2](https://github.com/michael0xf/LMX/blob/main/selfbuild/src/l2src/primitive.lm2)
+содержит прежние имена `llong`, `ullong`, `flong`, `i32` и другие. Это источник
+исторического аудита, а не действующая таблица имён нового dev.
+Обычная строка настройки описывает точное native-соответствие; она сама по себе
+не подтверждает весь цикл TypeRef, размещения, интерпретации, копирования и
+сериализации. Статус каждой строки отделяет машинный тип dev от native-описания
+адаптера и библиотечного числового provider.
 
-Нормативный [машинный профиль L2](L2_spec_en.md#lowlevel-scope) требует
-свойства соответствующего C99 типа выбранной цели, включая signedness
-plain `char`. В bootstrap-таблице `char` пока стоит `signed=1`, а `bool`
-помечен `fixed8` при отдельной строке `_Bool` с `profile`. Эти исторические
-ячейки нельзя использовать как универсальное описание C ABI. Новые
-адаптеры для C `_Bool` выбирают именно `_Bool` и реальное native
-представление; для `char` проверяют `CHAR_MIN` целевого компилятора.
+Нормативный [машинный профиль L2](L2_spec_en.md#lowlevel-scope) требует свойства
+соответствующего C99 типа выбранной цели. У текущего bootstrap `bool` имеет
+C-проекцию `int`, а `ssize_t` — `ptrdiff_t`; эти проекции нельзя выдавать за
+точный ABI C `bool` или POSIX `ssize_t`. Общие native-описания сохраняют
+`native_bool`, `_Bool` и `native_ssize_t` с их собственными C-типами.
+Signedness plain `char`, размер `_Bool` и представление typedef проверяются по
+выбранному компилятору и header, без догадки по имени.
 
-### Найденные применения отсутствующих простых имён
+### Историческая сводка исходных позиций
 
 Сводка получена из первичных return/parameter позиций 54 261 записи
 канонического каталога. Указанное число — количество таких позиций с
@@ -45,12 +52,12 @@ component-scoped typedef resolution остаются в планах конкр�
 
 | Тип | Позиций | Конкретное место в снимке |
 | --- | ---: | --- |
-| `ptrdiff_t` | 137 | `stbds_hm_find_slot` в [stb_ds.h](../../third_party/lmx_c99_compact/vendor/stb/stb_ds.h) |
-| `intmax_t` | 4 | `lmx_ea_imaxabs` в [lmx_ea_libc.h](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h) |
-| `uintptr_t` | 21 | `mbedtls_ssl_conf_get_user_data_n` в [ssl.h](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h) |
+| `ptrdiff_t` | 137 | `stbds_hm_find_slot` в [stb_ds.h](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/stb/stb_ds.h) |
+| `intmax_t` | 4 | `lmx_ea_imaxabs` в [lmx_ea_libc.h](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h) |
+| `uintptr_t` | 21 | `mbedtls_ssl_conf_get_user_data_n` в [ssl.h](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h) |
 | `wchar_t` | 193 | Windows wide-character поверхности и библиотечные API; точные источники перечислены в отчёте |
-| `va_list` | 88 | `json_vpack_ex` в [jansson.h](../../third_party/lmx_c99_compact/vendor/jansson/src/jansson.h) |
-| `time_t` | 25 | `quiet_decoder_set_blocking` в [quiet.h](../../third_party/lmx_c99_compact/vendor/quiet/include/quiet.h) |
+| `va_list` | 88 | `json_vpack_ex` в [jansson.h](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/jansson/src/jansson.h) |
+| `time_t` | 25 | `quiet_decoder_set_blocking` в [quiet.h](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/quiet/include/quiet.h) |
 
 Аудит также обнаружил 448 позиций `int64_t`, 5 033 `size_t`, 164 `FILE` и
 3 непосредственно записанные `float complex`. Это не перечень только
@@ -132,24 +139,26 @@ Qualifier, pointer depth, Array shape и выбранный native профил�
 ресурса. Эта роль остаётся в плане конкретного параметра.
 
 `BridgeAbi\Integer` — переносимая точная форма границы, не новый числовой
-операнд и не замена готовому `i64` там, где его тип уже доказан. Она полезна
+операнд и не замена готовому `int64_t` там, где его тип уже доказан. Она полезна
 для значений, которые иначе пришлось бы ошибочно сузить до знакомого типа.
 Для обычного typed scalar путь остаётся прямым; дополнительные wrapper
 не навязываются каждому числу или элементу массива.
 
-### Простые имена для дальнейшей интеграции в ядро
+### Простые имена и состояние интеграции
 
 В [c_abi_alias_proposals.lmx](../core_catalog/new_primitives/c_abi_alias_proposals.lmx)
-добавлены предложения `ptrdiff_t`, `intmax_t`, `uintmax_t` как имён штатных
-native alias. Их адаптеры уже имеют реальные тела, использующие C typedef
-в L2. Новая строка спецификации сама по себе не меняет primitive table.
+сохранены исходные предложения `ptrdiff_t`, `intmax_t`, `uintmax_t`; их
+актуальное именование задаёт [type_table.lmx](../core_catalog/types/type_table.lmx).
+`ptrdiff_t` уже является машинным типом dev. Для `intmax_t` и `uintmax_t`
+сохраняется точный typedef выбранного C99 header; равенство `longlong` или
+фиксированным 64 битам не предполагается. Реальные тела преобразователей
+используют соответствующие C-типы, а переносимая форма `BridgeAbi\Integer`
+остаётся доступной для явного обмена точными значениями.
 
-До интеграции простого имени переносимое значение хранится в
-`BridgeAbi\Integer`, а `c.ptrdiff_t`/`c.intmax_t`/`c.uintmax_t` используются
-только в соответствующем foreign L2-профиле. Введение простого alias требует
-обычной канонизации, `uninit:T`, размещения, чтения/записи, `toLmx/fromLmx`
-и граничных тестов. Дополнительный фундаментальный вид graph value для
-каждого typedef не нужен.
+Регистрация нового native-описания в полном runtime требует обычной
+канонизации, `uninit:T`, размещения, чтения/записи, `toLmx/fromLmx` и граничных
+проверок. Дополнительный фундаментальный вид graph value для каждого typedef
+не нужен. Изменение настроек адаптера не означает, что этот цикл уже выполнен.
 
 ## 5. Что делают реальные преобразователи
 
@@ -223,7 +232,7 @@ owner/context, native thread contract, срок жизни callable и допу�
 
 ## 7. Проверки и границы результата
 
-[abi_verification.json](../core_catalog/types/abi_verification.json)
+[abi_verification.json](https://github.com/michael0xf/LMX/blob/main/docs/core_catalog/types/abi_verification.json)
 фиксирует четыре сборки одного локального C99 host reference. Проверены
 минимумы/максимумы типов, отказ за границей, embedded NUL, неканонический
 текст, output atomicity, оба режима plain char, exact narrowing и complex

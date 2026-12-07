@@ -32,7 +32,7 @@ Reading returns data and the length actually received; handle end of input and e
 | `buf`, `buf_size` | The output report-descriptor buffer and its byte capacity. |
 | `milliseconds` | The read_timeout limit in milliseconds; -1 selects a blocking wait. |
 
-- [`io\device\hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L132)
+- [`io\device\hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L161)
 
   Get an input report from a HID device.
 
@@ -40,7 +40,7 @@ Reading returns data and the length actually received; handle end of input and e
   still in the first byte), or -1 on on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L132):**
+  **Call shape [`SDL_hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L161):**
 
   ```lm2
   io\device\sdl\hid_get_input_report(input_dev input_data input_length)
@@ -52,14 +52,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52c8bc95baeec7cc).
 
-- [`io\device\hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L100)
+- [`io\device\hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L129)
 
   Get a report descriptor from a HID device.
 
   **Result:** the number of bytes actually copied or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L100):**
+  **Call shape [`SDL_hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L129):**
 
   ```lm2
   io\device\sdl\hid_get_report_descriptor(input_dev input_buf input_buf_size)
@@ -71,7 +71,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_02e93c1250e57912).
 
-- [`io\device\hid_read`](../../docs/core_catalog/bindings/io.lm2#L143)
+- [`io\device\hid_read`](../../docs/core_catalog/bindings/io.lm2#L172)
 
   Read an Input report from a HID device.
 
@@ -80,7 +80,7 @@ Reading returns data and the length actually received; handle end of input and e
   be read and the handle is in non-blocking mode, this function
   returns 0.
 
-  **Call shape [`SDL_hid_read`](../../docs/core_catalog/bindings/io.lm2#L143):**
+  **Call shape [`SDL_hid_read`](../../docs/core_catalog/bindings/io.lm2#L172):**
 
   ```lm2
   io\device\sdl\hid_read(input_dev input_data input_length)
@@ -92,7 +92,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0c71d80cac7b5db).
 
-- [`io\device\hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L163)
+- [`io\device\hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L192)
 
   Read an Input report from a HID device with timeout.
 
@@ -100,7 +100,7 @@ Reading returns data and the length actually received; handle end of input and e
   SDL_GetError() for more information. If no packet was available to
   be read within the timeout period, this function returns 0.
 
-  **Call shape [`SDL_hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L163):**
+  **Call shape [`SDL_hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L192):**
 
   ```lm2
   io\device\sdl\hid_read_timeout(input_dev input_data input_length input_milliseconds)
@@ -122,14 +122,14 @@ Writing sends prepared data and reports how much of the operation completed.
 | `dev` | The open destination HID device. |
 | `data`, `length` | The input report and its byte size, including the Report ID in data[0]. Pass 0 as the first byte for an unnumbered report. |
 
-- [`io\device\hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L75)
+- [`io\device\hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L72)
 
   Send a Feature report to the device.
 
   **Result:** the actual number of bytes written and -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L75):**
+  **Call shape [`SDL_hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L72):**
 
   ```lm2
   io\device\sdl\hid_send_feature_report(input_dev input_data input_length)
@@ -141,14 +141,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03559425693b43f5).
 
-- [`io\device\hid_write`](../../docs/core_catalog/bindings/io.lm2#L84)
+- [`io\device\hid_write`](../../docs/core_catalog/bindings/io.lm2#L81)
 
   Write an Output report to a HID device.
 
   **Result:** the actual number of bytes written and -1 on on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_write`](../../docs/core_catalog/bindings/io.lm2#L84):**
+  **Call shape [`SDL_hid_write`](../../docs/core_catalog/bindings/io.lm2#L81):**
 
   ```lm2
   io\device\sdl\hid_write(input_dev input_data input_length)
@@ -176,11 +176,11 @@ Opening selects a source or destination and creates state for subsequent operati
 
 Init/exit manage the HID subsystem without arguments; device_change_count returns the device-list change counter.
 
-- [`io\device\hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L13)
+- [`io\device\hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L253)
 
   Start or stop a BLE scan on iOS and tvOS to pair Steam Controllers.
 
-  **Call shape [`SDL_hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L13):**
+  **Call shape [`SDL_hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L253):**
 
   ```lm2
   io\device\sdl\hid_ble_scan(input_active)
@@ -192,14 +192,14 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb18ed571759d8b6).
 
-- [`io\device\hid_close`](../../docs/core_catalog/bindings/io.lm2#L281)
+- [`io\device\hid_close`](../../docs/core_catalog/bindings/io.lm2#L305)
 
   Close a HID device.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_close`](../../docs/core_catalog/bindings/io.lm2#L281):**
+  **Call shape [`SDL_hid_close`](../../docs/core_catalog/bindings/io.lm2#L305):**
 
   ```lm2
   io\device\sdl\hid_close(input_dev)
@@ -211,14 +211,14 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b4d54f4f91eefd37).
 
-- [`io\device\hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L241)
+- [`io\device\hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L265)
 
   Check to see if devices may have been added or removed.
 
   **Result:** a change counter that is incremented with each potential device
   change, or 0 if device change detection isn't available.
 
-  **Call shape [`SDL_hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L241):**
+  **Call shape [`SDL_hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L265):**
 
   ```lm2
   io\device\sdl\hid_device_change_count()
@@ -230,7 +230,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7dc3ac42d9858536).
 
-- [`io\device\hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L42)
+- [`io\device\hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L343)
 
   Enumerate the HID Devices.
 
@@ -239,7 +239,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   in the case of failure. Free this linked list by calling
   SDL_hid_free_enumeration().
 
-  **Call shape [`SDL_hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L42):**
+  **Call shape [`SDL_hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L343):**
 
   ```lm2
   io\device\sdl\hid_enumerate(input_vendor_id input_product_id)
@@ -251,14 +251,14 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1951b67f3cebbbd8).
 
-- [`io\device\hid_exit`](../../docs/core_catalog/bindings/io.lm2#L251)
+- [`io\device\hid_exit`](../../docs/core_catalog/bindings/io.lm2#L275)
 
   Finalize the HIDAPI library.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_exit`](../../docs/core_catalog/bindings/io.lm2#L251):**
+  **Call shape [`SDL_hid_exit`](../../docs/core_catalog/bindings/io.lm2#L275):**
 
   ```lm2
   io\device\sdl\hid_exit()
@@ -270,11 +270,11 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3946230861bc0584).
 
-- [`io\device\hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L303)
+- [`io\device\hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L327)
 
   Free an enumeration linked list.
 
-  **Call shape [`SDL_hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L303):**
+  **Call shape [`SDL_hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L327):**
 
   ```lm2
   io\device\sdl\hid_free_enumeration(input_devs)
@@ -286,7 +286,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bf5a74159897a17).
 
-- [`io\device\hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L293)
+- [`io\device\hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L317)
 
   Get the device info from a HID device.
 
@@ -294,7 +294,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   on failure; call SDL_GetError() for more information. This struct
   is valid until the device is closed with SDL_hid_close().
 
-  **Call shape [`SDL_hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L293):**
+  **Call shape [`SDL_hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L317):**
 
   ```lm2
   io\device\sdl\hid_get_device_info(input_dev)
@@ -306,7 +306,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c51ea612764c4e66).
 
-- [`io\device\hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L119)
+- [`io\device\hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L148)
 
   Get a feature report from a HID device.
 
@@ -314,7 +314,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   still in the first byte), or -1 on on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L119):**
+  **Call shape [`SDL_hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L148):**
 
   ```lm2
   io\device\sdl\hid_get_feature_report(input_dev input_data input_length)
@@ -326,14 +326,14 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_efc010c3e4ba20dc).
 
-- [`io\device\hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L195)
+- [`io\device\hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L113)
 
   Get a string from a HID device, based on its string index.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L195):**
+  **Call shape [`SDL_hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L113):**
 
   ```lm2
   io\device\sdl\hid_get_indexed_string(input_dev input_string_index input_string input_maxlen)
@@ -345,14 +345,14 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97adcbe6ce69b39b).
 
-- [`io\device\hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L211)
+- [`io\device\hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L208)
 
   Get The Manufacturer String from a HID device.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L211):**
+  **Call shape [`SDL_hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L208):**
 
   ```lm2
   io\device\sdl\hid_get_manufacturer_string(input_dev input_string input_maxlen)
@@ -364,14 +364,14 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b67b2a31ff5a56a).
 
-- [`io\device\hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L220)
+- [`io\device\hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L217)
 
   Get The Product String from a HID device.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L220):**
+  **Call shape [`SDL_hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L217):**
 
   ```lm2
   io\device\sdl\hid_get_product_string(input_dev input_string input_maxlen)
@@ -383,14 +383,14 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57f8d82559a34ec9).
 
-- [`io\device\hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L270)
+- [`io\device\hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L294)
 
   Get the properties associated with an SDL_hid_device.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L270):**
+  **Call shape [`SDL_hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L294):**
 
   ```lm2
   io\device\sdl\hid_get_properties(input_dev)
@@ -402,14 +402,14 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_290fb28b0b8e66cf).
 
-- [`io\device\hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L229)
+- [`io\device\hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L226)
 
   Get The Serial Number String from a HID device.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L229):**
+  **Call shape [`SDL_hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L226):**
 
   ```lm2
   io\device\sdl\hid_get_serial_number_string(input_dev input_string input_maxlen)
@@ -421,14 +421,14 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a2aded1b6ed32a8).
 
-- [`io\device\hid_init`](../../docs/core_catalog/bindings/io.lm2#L258)
+- [`io\device\hid_init`](../../docs/core_catalog/bindings/io.lm2#L282)
 
   Initialize the HIDAPI library.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_init`](../../docs/core_catalog/bindings/io.lm2#L258):**
+  **Call shape [`SDL_hid_init`](../../docs/core_catalog/bindings/io.lm2#L282):**
 
   ```lm2
   io\device\sdl\hid_init()
@@ -440,14 +440,14 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58d415123058211b).
 
-- [`io\device\hid_open`](../../docs/core_catalog/bindings/io.lm2#L59)
+- [`io\device\hid_open`](../../docs/core_catalog/bindings/io.lm2#L243)
 
   Open a HID device using a Vendor ID (VID), Product ID (PID) and optionally a serial number.
 
   **Result:** a pointer to a SDL_hid_device object on success or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_open`](../../docs/core_catalog/bindings/io.lm2#L59):**
+  **Call shape [`SDL_hid_open`](../../docs/core_catalog/bindings/io.lm2#L243):**
 
   ```lm2
   io\device\sdl\hid_open(input_vendor_id input_product_id input_serial_number)
@@ -459,14 +459,14 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_66a104d18d2902a3).
 
-- [`io\device\hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L26)
+- [`io\device\hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L56)
 
   Open a HID device by its path name.
 
   **Result:** a pointer to a SDL_hid_device object on success or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L26):**
+  **Call shape [`SDL_hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L56):**
 
   ```lm2
   io\device\sdl\hid_open_path(input_path)
@@ -478,14 +478,14 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_08eac81d3fb4233d).
 
-- [`io\device\hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L177)
+- [`io\device\hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L95)
 
   Set the device handle to be non-blocking.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L177):**
+  **Call shape [`SDL_hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L95):**
 
   ```lm2
   io\device\sdl\hid_set_nonblocking(input_dev input_nonblock)

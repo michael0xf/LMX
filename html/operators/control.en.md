@@ -24,9 +24,9 @@ A PID controller retains state between measurements. Set its gains, sample perio
 | `pid` | PID state. Before updating, set `Kp`, `Ki`, `Kd`, sample period `T` in seconds and output/integrator limits. |
 | `setpoint`, `measurement` | Target and measured values; error is `setpoint − measurement`, and the result is the new control output. |
 
-- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L25)
+- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L35)
 
-  **Call shape [`PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L25):**
+  **Call shape [`PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L35):**
 
   ```lm2
   control\pid\PIDController_Init(input_pid)
@@ -38,9 +38,9 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_3b81ddd5a532c191).
 
-- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L16)
+- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L26)
 
-  **Call shape [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L16):**
+  **Call shape [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L26):**
 
   ```lm2
   control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
@@ -62,7 +62,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.PIDController: pid
+        @control\pid\PIDController: pid
         float: setpoint
         float: measurement
         return: float
@@ -84,6 +84,6 @@ Conditions of this example:
 
 The check expects the native result: `4.0 ± 0.000001`.
 
-[LMX example](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L71)
+[LMX example](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L72)
 
 Test execution status: `NOT_RUN`.

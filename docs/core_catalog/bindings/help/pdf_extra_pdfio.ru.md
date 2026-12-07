@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
-| `value` | `@c.pdfio_array_t` | [in] Значение. |
+| `a` | `@pdfio_array_t` | [in] Array. |
+| `value` | `@pdfio_array_t` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendArray ( pdfio_array_t * a , pdfio_array_t * value ) _PDFIO_PUBLIC
@@ -22,9 +24,9 @@ extern bool pdfioArrayAppendArray ( pdfio_array_t * a , pdfio_array_t * value ) 
 
 function...
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioArrayAppendArray`](../document.lm2#L91980):**
+**Форма вызова [`pdfioArrayAppendArray`](../document.lm2#L102126):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendArray(input_a input_value)
@@ -42,17 +44,19 @@ document\pdf\pdfio\pdfioArrayAppendArray(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e` | [in] Значение. |
+| `a` | `@pdfio_array_t` | [in] Array. |
+| `value` | `const_uchar_ptr` | [in] Значение. |
 | `valuelen` | `size_t` | [in] Длина value. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendBinary ( pdfio_array_t * a , const unsigned char * value , size_t valuelen ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioArrayAppendBinary`](../document.lm2#L90266):**
+**Форма вызова [`pdfioArrayAppendBinary`](../document.lm2#L100232):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendBinary(input_a input_value input_valuelen)
@@ -70,16 +74,18 @@ document\pdf\pdfio\pdfioArrayAppendBinary(input_a input_value input_valuelen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
-| `value` | `c.bool` | [in] Значение. |
+| `a` | `@pdfio_array_t` | [in] Array. |
+| `value` | `native_bool` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendBoolean ( pdfio_array_t * a , bool value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioArrayAppendBoolean`](../document.lm2#L90234):**
+**Форма вызова [`pdfioArrayAppendBoolean`](../document.lm2#L100256):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendBoolean(input_a input_value)
@@ -97,16 +103,18 @@ document\pdf\pdfio\pdfioArrayAppendBoolean(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
-| `value` | `c.time_t` | [in] Значение. |
+| `a` | `@pdfio_array_t` | [in] Array. |
+| `value` | `time_t` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendDate ( pdfio_array_t * a , time_t value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioArrayAppendDate`](../document.lm2#L90278):**
+**Форма вызова [`pdfioArrayAppendDate`](../document.lm2#L100407):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendDate(input_a input_value)
@@ -124,16 +132,18 @@ document\pdf\pdfio\pdfioArrayAppendDate(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
-| `value` | `@c.pdfio_dict_t` | [in] Значение. |
+| `a` | `@pdfio_array_t` | [in] Array. |
+| `value` | `@pdfio_dict_t` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendDict ( pdfio_array_t * a , pdfio_dict_t * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioArrayAppendDict`](../document.lm2#L90302):**
+**Форма вызова [`pdfioArrayAppendDict`](../document.lm2#L100268):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendDict(input_a input_value)
@@ -151,16 +161,18 @@ document\pdf\pdfio\pdfioArrayAppendDict(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
+| `a` | `@pdfio_array_t` | [in] Array. |
+| `value` | `const_char_ptr` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendName ( pdfio_array_t * a , const char * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioArrayAppendName`](../document.lm2#L90246):**
+**Форма вызова [`pdfioArrayAppendName`](../document.lm2#L100212):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendName(input_a input_value)
@@ -178,16 +190,18 @@ document\pdf\pdfio\pdfioArrayAppendName(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `a` | `@pdfio_array_t` | [in] Array. |
 | `value` | `double` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendNumber ( pdfio_array_t * a , double value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioArrayAppendNumber`](../document.lm2#L90290):**
+**Форма вызова [`pdfioArrayAppendNumber`](../document.lm2#L100244):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendNumber(input_a input_value)
@@ -205,16 +219,18 @@ document\pdf\pdfio\pdfioArrayAppendNumber(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
-| `value` | `@c.pdfio_obj_t` | [in] Значение. |
+| `a` | `@pdfio_array_t` | [in] Array. |
+| `value` | `@pdfio_obj_t` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendObj ( pdfio_array_t * a , pdfio_obj_t * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioArrayAppendObj`](../document.lm2#L90314):**
+**Форма вызова [`pdfioArrayAppendObj`](../document.lm2#L100280):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendObj(input_a input_value)
@@ -232,16 +248,18 @@ document\pdf\pdfio\pdfioArrayAppendObj(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
+| `a` | `@pdfio_array_t` | [in] Array. |
+| `value` | `const_char_ptr` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendString ( pdfio_array_t * a , const char * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioArrayAppendString`](../document.lm2#L90252):**
+**Форма вызова [`pdfioArrayAppendString`](../document.lm2#L100218):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendString(input_a input_value)
@@ -259,16 +277,18 @@ document\pdf\pdfio\pdfioArrayAppendString(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `a` | `@c.pdfio_array_t` | [in] Исходный array. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `a` | `@pdfio_array_t` | [in] Исходный array. |
+
+**Тип результата LMX:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioArrayCopy ( pdfio_file_t * pdf , pdfio_array_t * a ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_array_t *`.
+**Нативный результат:** `pdfio_array_t *`.
 
-**Форма вызова [`pdfioArrayCopy`](../document.lm2#L91015):**
+**Форма вызова [`pdfioArrayCopy`](../document.lm2#L100976):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayCopy(input_pdf input_a)
@@ -286,15 +306,17 @@ document\pdf\pdfio\pdfioArrayCopy(input_pdf input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**Тип результата LMX:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioArrayCreate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_array_t *`.
+**Нативный результат:** `pdfio_array_t *`.
 
-**Форма вызова [`pdfioArrayCreate`](../document.lm2#L92072):**
+**Форма вызова [`pdfioArrayCreate`](../document.lm2#L102204):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayCreate(input_pdf)
@@ -314,8 +336,10 @@ document\pdf\pdfio\pdfioArrayCreate(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `icc_object` | `@c.pdfio_obj_t` | [in] Object ICC profile. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `icc_object` | `@pdfio_obj_t` | [in] Object ICC profile. |
+
+**Тип результата LMX:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioArrayCreateColorFromICCObj ( pdfio_file_t * pdf , pdfio_obj_t * icc_object ) _PDFIO_PUBLIC
@@ -325,9 +349,9 @@ function...
 
 function цветового array...
 
-**Native result:** `pdfio_array_t *`.
+**Нативный результат:** `pdfio_array_t *`.
 
-**Форма вызова [`pdfioArrayCreateColorFromICCObj`](../document.lm2#L91086):**
+**Форма вызова [`pdfioArrayCreateColorFromICCObj`](../document.lm2#L101047):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayCreateColorFromICCObj(input_pdf input_icc_object)
@@ -345,19 +369,21 @@ document\pdf\pdfio\pdfioArrayCreateColorFromICCObj(input_pdf input_icc_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
 | `num_colors` | `size_t` | [in] Число colors: 1 или 3. |
 | `gamma` | `double` | [in] Значение gamma. |
-| `matrix` | `c.lmx_pdf_extra_pdfio_readonly_double_3_3_a27c7b94a2` | [in] XYZ transform. |
-| `white_point` | `c.lmx_pdf_extra_pdfio_readonly_double_3_55995bbdd1` | [in] White point. |
+| `matrix` | `const_double_array_3_by_3_parameter` | [in] XYZ transform. |
+| `white_point` | `const_double_array_3_parameter` | [in] White point. |
+
+**Тип результата LMX:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioArrayCreateColorFromMatrix ( pdfio_file_t * pdf , size_t num_colors , double gamma , const double matrix [ 3 ] [ 3 ] , const double white_point [ 3 ] ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_array_t *`.
+**Нативный результат:** `pdfio_array_t *`.
 
-**Форма вызова [`pdfioArrayCreateColorFromMatrix`](../document.lm2#L91183):**
+**Форма вызова [`pdfioArrayCreateColorFromMatrix`](../document.lm2#L101130):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayCreateColorFromMatrix(input_pdf input_num_colors input_gamma input_matrix input_white_point)
@@ -375,17 +401,19 @@ document\pdf\pdfio\pdfioArrayCreateColorFromMatrix(input_pdf input_num_colors in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
 | `num_colors` | `size_t` | [in] Число colors. |
-| `colors` | `c.lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e` | [in] RGB values цветов. |
+| `colors` | `const_uchar_ptr` | [in] RGB values цветов. |
+
+**Тип результата LMX:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioArrayCreateColorFromPalette ( pdfio_file_t * pdf , size_t num_colors , const unsigned char * colors ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_array_t *`.
+**Нативный результат:** `pdfio_array_t *`.
 
-**Форма вызова [`pdfioArrayCreateColorFromPalette`](../document.lm2#L91151):**
+**Форма вызова [`pdfioArrayCreateColorFromPalette`](../document.lm2#L101112):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayCreateColorFromPalette(input_pdf input_num_colors input_colors)
@@ -403,7 +431,7 @@ document\pdf\pdfio\pdfioArrayCreateColorFromPalette(input_pdf input_num_colors i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
 | `num_colors` | `size_t` | [in] Число colors: 1 или 3. |
 | `gamma` | `double` | [in] Значение gamma. |
 | `wx` | `double` | [in] X chromaticity white point. |
@@ -415,13 +443,15 @@ document\pdf\pdfio\pdfioArrayCreateColorFromPalette(input_pdf input_num_colors i
 | `bx` | `double` | [in] X chromaticity blue primary. |
 | `by` | `double` | [in] Y chromaticity blue primary. |
 
+**Тип результата LMX:** `@pdfio_array_t`.
+
 ```c
 extern pdfio_array_t * pdfioArrayCreateColorFromPrimaries ( pdfio_file_t * pdf , size_t num_colors , double gamma , double wx , double wy , double rx , double ry , double gx , double gy , double bx , double by ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_array_t *`.
+**Нативный результат:** `pdfio_array_t *`.
 
-**Форма вызова [`pdfioArrayCreateColorFromPrimaries`](../document.lm2#L91213):**
+**Форма вызова [`pdfioArrayCreateColorFromPrimaries`](../document.lm2#L101160):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayCreateColorFromPrimaries(input_pdf input_num_colors input_gamma input_wx input_wy input_rx input_ry input_gx input_gy input_bx input_by)
@@ -439,17 +469,19 @@ document\pdf\pdfio\pdfioArrayCreateColorFromPrimaries(input_pdf input_num_colors
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
 | `num_colors` | `size_t` | [in] Число colors: 1, 3 или 4. |
-| `cs` | `c.pdfio_cs_t` | [in] Color space enum. |
+| `cs` | `pdfio_cs_t` | [in] Color space enum. |
+
+**Тип результата LMX:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioArrayCreateColorFromStandard ( pdfio_file_t * pdf , size_t num_colors , pdfio_cs_t cs )
 ```
 
-**Native result:** `pdfio_array_t *`.
+**Нативный результат:** `pdfio_array_t *`.
 
-**Форма вызова [`pdfioArrayCreateColorFromStandard`](../document.lm2#L91165):**
+**Форма вызова [`pdfioArrayCreateColorFromStandard`](../document.lm2#L101174):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayCreateColorFromStandard(input_pdf input_num_colors input_cs)
@@ -467,16 +499,18 @@ document\pdf\pdfio\pdfioArrayCreateColorFromStandard(input_pdf input_num_colors 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `a` | `@pdfio_array_t` | [in] Array. |
 | `n` | `size_t` | [in] Index. |
+
+**Тип результата LMX:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioArrayGetArray ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_array_t *`.
+**Нативный результат:** `pdfio_array_t *`.
 
-**Форма вызова [`pdfioArrayGetArray`](../document.lm2#L90326):**
+**Форма вызова [`pdfioArrayGetArray`](../document.lm2#L100292):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetArray(input_a input_n)
@@ -494,17 +528,19 @@ document\pdf\pdfio\pdfioArrayGetArray(input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `a` | `@pdfio_array_t` | [in] Array. |
 | `n` | `size_t` | [in] Index. |
 | `length` | `@size_t` | [out] Длина string. |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 extern unsigned char * pdfioArrayGetBinary ( pdfio_array_t * a , size_t n , size_t * length ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`pdfioArrayGetBinary`](../document.lm2#L90429):**
+**Форма вызова [`pdfioArrayGetBinary`](../document.lm2#L100395):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetBinary(input_a input_n input_length)
@@ -522,16 +558,18 @@ document\pdf\pdfio\pdfioArrayGetBinary(input_a input_n input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `a` | `@pdfio_array_t` | [in] Array. |
 | `n` | `size_t` | [in] Index. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioArrayGetBoolean ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioArrayGetBoolean`](../document.lm2#L90337):**
+**Форма вызова [`pdfioArrayGetBoolean`](../document.lm2#L100331):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetBoolean(input_a input_n)
@@ -549,16 +587,18 @@ document\pdf\pdfio\pdfioArrayGetBoolean(input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `a` | `@pdfio_array_t` | [in] Array. |
 | `n` | `size_t` | [in] Index. |
+
+**Тип результата LMX:** `time_t`.
 
 ```c
 extern time_t pdfioArrayGetDate ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `time_t`.
+**Нативный результат:** `time_t`.
 
-**Форма вызова [`pdfioArrayGetDate`](../document.lm2#L90382):**
+**Форма вызова [`pdfioArrayGetDate`](../document.lm2#L100381):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetDate(input_a input_n)
@@ -576,16 +616,18 @@ document\pdf\pdfio\pdfioArrayGetDate(input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `a` | `@pdfio_array_t` | [in] Array. |
 | `n` | `size_t` | [in] Index. |
+
+**Тип результата LMX:** `@pdfio_dict_t`.
 
 ```c
 extern pdfio_dict_t * pdfioArrayGetDict ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_dict_t *`.
+**Нативный результат:** `pdfio_dict_t *`.
 
-**Форма вызова [`pdfioArrayGetDict`](../document.lm2#L90404):**
+**Форма вызова [`pdfioArrayGetDict`](../document.lm2#L100359):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetDict(input_a input_n)
@@ -603,16 +645,18 @@ document\pdf\pdfio\pdfioArrayGetDict(input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `a` | `@pdfio_array_t` | [in] Array. |
 | `n` | `size_t` | [in] Index. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioArrayGetName ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioArrayGetName`](../document.lm2#L90354):**
+**Форма вызова [`pdfioArrayGetName`](../document.lm2#L100303):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetName(input_a input_n)
@@ -630,16 +674,18 @@ document\pdf\pdfio\pdfioArrayGetName(input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `a` | `@pdfio_array_t` | [in] Array. |
 | `n` | `size_t` | [in] Index. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 extern double pdfioArrayGetNumber ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`pdfioArrayGetNumber`](../document.lm2#L90393):**
+**Форма вызова [`pdfioArrayGetNumber`](../document.lm2#L100320):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetNumber(input_a input_n)
@@ -657,16 +703,18 @@ document\pdf\pdfio\pdfioArrayGetNumber(input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `a` | `@pdfio_array_t` | [in] Array. |
 | `n` | `size_t` | [in] Index. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioArrayGetObj ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioArrayGetObj`](../document.lm2#L90415):**
+**Форма вызова [`pdfioArrayGetObj`](../document.lm2#L100370):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetObj(input_a input_n)
@@ -684,15 +732,17 @@ document\pdf\pdfio\pdfioArrayGetObj(input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | — |
+| `a` | `@pdfio_array_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 extern size_t pdfioArrayGetSize ( pdfio_array_t * a ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`pdfioArrayGetSize`](../document.lm2#L91968):**
+**Форма вызова [`pdfioArrayGetSize`](../document.lm2#L102114):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetSize(input_a)
@@ -712,16 +762,18 @@ document\pdf\pdfio\pdfioArrayGetSize(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `a` | `@pdfio_array_t` | [in] Array. |
 | `n` | `size_t` | [in] Index. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioArrayGetString ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioArrayGetString`](../document.lm2#L90360):**
+**Форма вызова [`pdfioArrayGetString`](../document.lm2#L100309):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetString(input_a input_n)
@@ -739,16 +791,18 @@ document\pdf\pdfio\pdfioArrayGetString(input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `a` | `@pdfio_array_t` | [in] Array. |
 | `n` | `size_t` | [in] Index. |
+
+**Тип результата LMX:** `pdfio_valtype_t`.
 
 ```c
 extern pdfio_valtype_t pdfioArrayGetType ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_valtype_t`.
+**Нативный результат:** `pdfio_valtype_t`.
 
-**Форма вызова [`pdfioArrayGetType`](../document.lm2#L90371):**
+**Форма вызова [`pdfioArrayGetType`](../document.lm2#L100348):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetType(input_a input_n)
@@ -766,16 +820,18 @@ document\pdf\pdfio\pdfioArrayGetType(input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `a` | `@pdfio_array_t` | [in] Array. |
 | `n` | `size_t` | [in] Index. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioArrayRemove ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioArrayRemove`](../document.lm2#L90343):**
+**Форма вызова [`pdfioArrayRemove`](../document.lm2#L100337):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayRemove(input_a input_n)
@@ -793,9 +849,11 @@ document\pdf\pdfio\pdfioArrayRemove(input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `tag` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя tag для marked content. |
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary parameters либо `NULL`, если их нет. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `tag` | `const_char_ptr` | [in] Имя tag для marked content. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary parameters либо `NULL`, если их нет. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentBeginMarked ( pdfio_stream_t * st , const char * tag , pdfio_dict_t * dict ) _PDFIO_PUBLIC
@@ -803,9 +861,9 @@ extern bool pdfioContentBeginMarked ( pdfio_stream_t * st , const char * tag , p
 
 PDF function рисования контента...
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentBeginMarked`](../document.lm2#L91336):**
+**Форма вызова [`pdfioContentBeginMarked`](../document.lm2#L101321):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentBeginMarked(input_st input_tag input_dict)
@@ -823,16 +881,18 @@ document\pdf\pdfio\pdfioContentBeginMarked(input_st input_tag input_dict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `even_odd` | `c.bool` | [in] Выбор even/odd fill вместо non-zero winding rule. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `even_odd` | `native_bool` | [in] Выбор even/odd fill вместо non-zero winding rule. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentClip ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentClip`](../document.lm2#L91277):**
+**Форма вызова [`pdfioContentClip`](../document.lm2#L101717):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentClip(input_st input_even_odd)
@@ -850,20 +910,22 @@ document\pdf\pdfio\pdfioContentClip(input_st input_even_odd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя image. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `name` | `const_char_ptr` | [in] Имя image. |
 | `x` | `double` | [in] X offset image. |
 | `y` | `double` | [in] Y offset image. |
 | `w` | `double` | [in] Ширина image. |
 | `h` | `double` | [in] Высота image. |
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 extern bool pdfioContentDrawImage ( pdfio_stream_t * st , const char * name , double x , double y , double w , double h ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentDrawImage`](../document.lm2#L91356):**
+**Форма вызова [`pdfioContentDrawImage`](../document.lm2#L101306):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentDrawImage(input_st input_name input_x input_y input_w input_h)
@@ -881,15 +943,17 @@ document\pdf\pdfio\pdfioContentDrawImage(input_st input_name input_x input_y inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentEndMarked ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentEndMarked`](../document.lm2#L92214):**
+**Форма вызова [`pdfioContentEndMarked`](../document.lm2#L102360):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentEndMarked(input_st)
@@ -907,16 +971,18 @@ document\pdf\pdfio\pdfioContentEndMarked(input_st)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `even_odd` | `c.bool` | [in] Выбор even/odd fill вместо non-zero winding rule. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `even_odd` | `native_bool` | [in] Выбор even/odd fill вместо non-zero winding rule. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentFill ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentFill`](../document.lm2#L91283):**
+**Форма вызова [`pdfioContentFill`](../document.lm2#L101723):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentFill(input_st input_even_odd)
@@ -934,16 +1000,18 @@ document\pdf\pdfio\pdfioContentFill(input_st input_even_odd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `even_odd` | `c.bool` | [in] Выбор even/odd fill вместо non-zero winding. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `even_odd` | `native_bool` | [in] Выбор even/odd fill вместо non-zero winding. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentFillAndStroke ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentFillAndStroke`](../document.lm2#L91289):**
+**Форма вызова [`pdfioContentFillAndStroke`](../document.lm2#L101729):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentFillAndStroke(input_st input_even_odd)
@@ -961,16 +1029,18 @@ document\pdf\pdfio\pdfioContentFillAndStroke(input_st input_even_odd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `m` | `c.pdfio_matrix_t` | [in] Transform matrix. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `m` | `pdfio_matrix_t` | [in] Transform matrix. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentMatrixConcat ( pdfio_stream_t * st , pdfio_matrix_t m ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentMatrixConcat`](../document.lm2#L91449):**
+**Форма вызова [`pdfioContentMatrixConcat`](../document.lm2#L101797):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentMatrixConcat(input_st input_m)
@@ -988,16 +1058,18 @@ document\pdf\pdfio\pdfioContentMatrixConcat(input_st input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `degrees` | `double` | [in] Угол rotation в градусах против часовой стрелки. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentMatrixRotate ( pdfio_stream_t * st , double degrees ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentMatrixRotate`](../document.lm2#L91479):**
+**Форма вызова [`pdfioContentMatrixRotate`](../document.lm2#L101347):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentMatrixRotate(input_st input_degrees)
@@ -1015,17 +1087,19 @@ document\pdf\pdfio\pdfioContentMatrixRotate(input_st input_degrees)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `sx` | `double` | [in] X scale. |
 | `sy` | `double` | [in] Y scale. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentMatrixScale ( pdfio_stream_t * st , double sx , double sy ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentMatrixScale`](../document.lm2#L91605):**
+**Форма вызова [`pdfioContentMatrixScale`](../document.lm2#L101473):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentMatrixScale(input_st input_sx input_sy)
@@ -1043,17 +1117,19 @@ document\pdf\pdfio\pdfioContentMatrixScale(input_st input_sx input_sy)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `tx` | `double` | [in] X offset. |
 | `ty` | `double` | [in] Y offset. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentMatrixTranslate ( pdfio_stream_t * st , double tx , double ty ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentMatrixTranslate`](../document.lm2#L91618):**
+**Форма вызова [`pdfioContentMatrixTranslate`](../document.lm2#L101486):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentMatrixTranslate(input_st input_tx input_ty)
@@ -1071,15 +1147,17 @@ document\pdf\pdfio\pdfioContentMatrixTranslate(input_st input_tx input_ty)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentPathClose ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentPathClose`](../document.lm2#L92219):**
+**Форма вызова [`pdfioContentPathClose`](../document.lm2#L102365):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathClose(input_st)
@@ -1097,7 +1175,7 @@ document\pdf\pdfio\pdfioContentPathClose(input_st)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `x1` | `double` | [in] X position 1. |
 | `y1` | `double` | [in] Y position 1. |
 | `x2` | `double` | [in] X position 2. |
@@ -1105,13 +1183,15 @@ document\pdf\pdfio\pdfioContentPathClose(input_st)
 | `x3` | `double` | [in] X position 3. |
 | `y3` | `double` | [in] Y position 3. |
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 extern bool pdfioContentPathCurve ( pdfio_stream_t * st , double x1 , double y1 , double x2 , double y2 , double x3 , double y3 ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentPathCurve`](../document.lm2#L91825):**
+**Форма вызова [`pdfioContentPathCurve`](../document.lm2#L101675):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathCurve(input_st input_x1 input_y1 input_x2 input_y2 input_x3 input_y3)
@@ -1129,19 +1209,21 @@ document\pdf\pdfio\pdfioContentPathCurve(input_st input_x1 input_y1 input_x2 inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `x1` | `double` | [in] X position 1. |
 | `y1` | `double` | [in] Y position 1. |
 | `x3` | `double` | [in] X position 3. |
 | `y3` | `double` | [in] Y position 3. |
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 extern bool pdfioContentPathCurve13 ( pdfio_stream_t * st , double x1 , double y1 , double x3 , double y3 ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentPathCurve13`](../document.lm2#L91769):**
+**Форма вызова [`pdfioContentPathCurve13`](../document.lm2#L101619):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathCurve13(input_st input_x1 input_y1 input_x3 input_y3)
@@ -1159,19 +1241,21 @@ document\pdf\pdfio\pdfioContentPathCurve13(input_st input_x1 input_y1 input_x3 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `x2` | `double` | [in] X position 2. |
 | `y2` | `double` | [in] Y position 2. |
 | `x3` | `double` | [in] X position 3. |
 | `y3` | `double` | [in] Y position 3. |
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 extern bool pdfioContentPathCurve23 ( pdfio_stream_t * st , double x2 , double y2 , double x3 , double y3 ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentPathCurve23`](../document.lm2#L91786):**
+**Форма вызова [`pdfioContentPathCurve23`](../document.lm2#L101636):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathCurve23(input_st input_x2 input_y2 input_x3 input_y3)
@@ -1189,15 +1273,17 @@ document\pdf\pdfio\pdfioContentPathCurve23(input_st input_x2 input_y2 input_x3 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentPathEnd ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentPathEnd`](../document.lm2#L92224):**
+**Форма вызова [`pdfioContentPathEnd`](../document.lm2#L102370):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathEnd(input_st)
@@ -1217,17 +1303,19 @@ document\pdf\pdfio\pdfioContentPathEnd(input_st)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `x` | `double` | [in] X position. |
 | `y` | `double` | [in] Y position. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentPathLineTo ( pdfio_stream_t * st , double x , double y ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentPathLineTo`](../document.lm2#L91645):**
+**Форма вызова [`pdfioContentPathLineTo`](../document.lm2#L101513):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathLineTo(input_st input_x input_y)
@@ -1245,17 +1333,19 @@ document\pdf\pdfio\pdfioContentPathLineTo(input_st input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `x` | `double` | [in] X position. |
 | `y` | `double` | [in] Y position. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentPathMoveTo ( pdfio_stream_t * st , double x , double y ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentPathMoveTo`](../document.lm2#L91652):**
+**Форма вызова [`pdfioContentPathMoveTo`](../document.lm2#L101520):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathMoveTo(input_st input_x input_y)
@@ -1273,19 +1363,21 @@ document\pdf\pdfio\pdfioContentPathMoveTo(input_st input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `x` | `double` | [in] X offset. |
 | `y` | `double` | [in] Y offset. |
 | `width` | `double` | [in] Ширина. |
 | `height` | `double` | [in] Высота. |
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 extern bool pdfioContentPathRect ( pdfio_stream_t * st , double x , double y , double width , double height ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentPathRect`](../document.lm2#L91803):**
+**Форма вызова [`pdfioContentPathRect`](../document.lm2#L101653):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathRect(input_st input_x input_y input_width input_height)
@@ -1303,15 +1395,17 @@ document\pdf\pdfio\pdfioContentPathRect(input_st input_x input_y input_width inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentRestore ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentRestore`](../document.lm2#L92229):**
+**Форма вызова [`pdfioContentRestore`](../document.lm2#L102375):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentRestore(input_st)
@@ -1329,15 +1423,17 @@ document\pdf\pdfio\pdfioContentRestore(input_st)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSave ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSave`](../document.lm2#L92234):**
+**Форма вызова [`pdfioContentSave`](../document.lm2#L102380):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSave(input_st)
@@ -1357,18 +1453,20 @@ document\pdf\pdfio\pdfioContentSave(input_st)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `phase` | `double` | [in] Phase — offset внутри pattern. |
 | `on` | `double` | [in] Длина штриха (on). |
 | `off` | `double` | [in] Длина пропуска (off). |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetDashPattern ( pdfio_stream_t * st , double phase , double on , double off ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetDashPattern`](../document.lm2#L91686):**
+**Форма вызова [`pdfioContentSetDashPattern`](../document.lm2#L101536):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetDashPattern(input_st input_phase input_on input_off)
@@ -1386,19 +1484,21 @@ document\pdf\pdfio\pdfioContentSetDashPattern(input_st input_phase input_on inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `c` | `double` | [in] Cyan component от 0.0 до 1.0. |
 | `m` | `double` | [in] Значение magenta от 0.0 до 1.0. |
 | `y` | `double` | [in] Значение yellow от 0.0 до 1.0. |
 | `k` | `double` | [in] Black component от 0.0 до 1.0. |
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 extern bool pdfioContentSetFillColorDeviceCMYK ( pdfio_stream_t * st , double c , double m , double y , double k ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetFillColorDeviceCMYK`](../document.lm2#L91743):**
+**Форма вызова [`pdfioContentSetFillColorDeviceCMYK`](../document.lm2#L101593):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetFillColorDeviceCMYK(input_st input_c input_m input_y input_k)
@@ -1416,16 +1516,18 @@ document\pdf\pdfio\pdfioContentSetFillColorDeviceCMYK(input_st input_c input_m i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `g` | `double` | [in] Значение gray от 0.0 до 1.0. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetFillColorDeviceGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetFillColorDeviceGray`](../document.lm2#L91501):**
+**Форма вызова [`pdfioContentSetFillColorDeviceGray`](../document.lm2#L101369):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetFillColorDeviceGray(input_st input_g)
@@ -1443,18 +1545,20 @@ document\pdf\pdfio\pdfioContentSetFillColorDeviceGray(input_st input_g)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `r` | `double` | [in] Значение red от 0.0 до 1.0. |
 | `g` | `double` | [in] Значение green от 0.0 до 1.0. |
 | `b` | `double` | [in] Blue component от 0.0 до 1.0. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetFillColorDeviceRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetFillColorDeviceRGB`](../document.lm2#L91701):**
+**Форма вызова [`pdfioContentSetFillColorDeviceRGB`](../document.lm2#L101551):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetFillColorDeviceRGB(input_st input_r input_g input_b)
@@ -1472,16 +1576,18 @@ document\pdf\pdfio\pdfioContentSetFillColorDeviceRGB(input_st input_r input_g in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `g` | `double` | [in] Значение gray от 0.0 до 1.0. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetFillColorGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetFillColorGray`](../document.lm2#L91507):**
+**Форма вызова [`pdfioContentSetFillColorGray`](../document.lm2#L101375):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetFillColorGray(input_st input_g)
@@ -1499,18 +1605,20 @@ document\pdf\pdfio\pdfioContentSetFillColorGray(input_st input_g)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `r` | `double` | [in] Значение red от 0.0 до 1.0. |
 | `g` | `double` | [in] Значение green от 0.0 до 1.0. |
 | `b` | `double` | [in] Blue component от 0.0 до 1.0. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetFillColorRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetFillColorRGB`](../document.lm2#L91709):**
+**Форма вызова [`pdfioContentSetFillColorRGB`](../document.lm2#L101559):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetFillColorRGB(input_st input_r input_g input_b)
@@ -1528,16 +1636,18 @@ document\pdf\pdfio\pdfioContentSetFillColorRGB(input_st input_r input_g input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя color space. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `name` | `const_char_ptr` | [in] Имя color space. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetFillColorSpace ( pdfio_stream_t * st , const char * name ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetFillColorSpace`](../document.lm2#L91368):**
+**Форма вызова [`pdfioContentSetFillColorSpace`](../document.lm2#L101255):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetFillColorSpace(input_st input_name)
@@ -1555,16 +1665,18 @@ document\pdf\pdfio\pdfioContentSetFillColorSpace(input_st input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `f` | `double` | [in] Значение flatness от 0.0 до 100.0. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetFlatness ( pdfio_stream_t * st , double f ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetFlatness`](../document.lm2#L91490):**
+**Форма вызова [`pdfioContentSetFlatness`](../document.lm2#L101358):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetFlatness(input_st input_f)
@@ -1582,16 +1694,18 @@ document\pdf\pdfio\pdfioContentSetFlatness(input_st input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `lc` | `c.pdfio_linecap_t` | [in] Значение line cap. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `lc` | `pdfio_linecap_t` | [in] Значение line cap. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetLineCap ( pdfio_stream_t * st , pdfio_linecap_t lc ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetLineCap`](../document.lm2#L91425):**
+**Форма вызова [`pdfioContentSetLineCap`](../document.lm2#L101773):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetLineCap(input_st input_lc)
@@ -1609,16 +1723,18 @@ document\pdf\pdfio\pdfioContentSetLineCap(input_st input_lc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `lj` | `c.pdfio_linejoin_t` | [in] Значение line join. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `lj` | `pdfio_linejoin_t` | [in] Значение line join. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetLineJoin ( pdfio_stream_t * st , pdfio_linejoin_t lj ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetLineJoin`](../document.lm2#L91437):**
+**Форма вызова [`pdfioContentSetLineJoin`](../document.lm2#L101785):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetLineJoin(input_st input_lj)
@@ -1636,16 +1752,18 @@ document\pdf\pdfio\pdfioContentSetLineJoin(input_st input_lj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `width` | `double` | [in] Ширина линии. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetLineWidth ( pdfio_stream_t * st , double width ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetLineWidth`](../document.lm2#L91591):**
+**Форма вызова [`pdfioContentSetLineWidth`](../document.lm2#L101459):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetLineWidth(input_st input_width)
@@ -1663,16 +1781,18 @@ document\pdf\pdfio\pdfioContentSetLineWidth(input_st input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `limit` | `double` | [in] Значение miter limit. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetMiterLimit ( pdfio_stream_t * st , double limit ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetMiterLimit`](../document.lm2#L91541):**
+**Форма вызова [`pdfioContentSetMiterLimit`](../document.lm2#L101409):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetMiterLimit(input_st input_limit)
@@ -1690,19 +1810,21 @@ document\pdf\pdfio\pdfioContentSetMiterLimit(input_st input_limit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `c` | `double` | [in] Cyan component от 0.0 до 1.0. |
 | `m` | `double` | [in] Значение magenta от 0.0 до 1.0. |
 | `y` | `double` | [in] Значение yellow от 0.0 до 1.0. |
 | `k` | `double` | [in] Black component от 0.0 до 1.0. |
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 extern bool pdfioContentSetStrokeColorDeviceCMYK ( pdfio_stream_t * st , double c , double m , double y , double k ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetStrokeColorDeviceCMYK`](../document.lm2#L91752):**
+**Форма вызова [`pdfioContentSetStrokeColorDeviceCMYK`](../document.lm2#L101602):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetStrokeColorDeviceCMYK(input_st input_c input_m input_y input_k)
@@ -1720,16 +1842,18 @@ document\pdf\pdfio\pdfioContentSetStrokeColorDeviceCMYK(input_st input_c input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `g` | `double` | [in] Значение gray от 0.0 до 1.0. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetStrokeColorDeviceGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetStrokeColorDeviceGray`](../document.lm2#L91513):**
+**Форма вызова [`pdfioContentSetStrokeColorDeviceGray`](../document.lm2#L101381):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetStrokeColorDeviceGray(input_st input_g)
@@ -1747,18 +1871,20 @@ document\pdf\pdfio\pdfioContentSetStrokeColorDeviceGray(input_st input_g)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `r` | `double` | [in] Значение red от 0.0 до 1.0. |
 | `g` | `double` | [in] Значение green от 0.0 до 1.0. |
 | `b` | `double` | [in] Blue component от 0.0 до 1.0. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetStrokeColorDeviceRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetStrokeColorDeviceRGB`](../document.lm2#L91717):**
+**Форма вызова [`pdfioContentSetStrokeColorDeviceRGB`](../document.lm2#L101567):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetStrokeColorDeviceRGB(input_st input_r input_g input_b)
@@ -1776,16 +1902,18 @@ document\pdf\pdfio\pdfioContentSetStrokeColorDeviceRGB(input_st input_r input_g 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `g` | `double` | [in] Значение gray от 0.0 до 1.0. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetStrokeColorGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetStrokeColorGray`](../document.lm2#L91519):**
+**Форма вызова [`pdfioContentSetStrokeColorGray`](../document.lm2#L101387):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetStrokeColorGray(input_st input_g)
@@ -1803,18 +1931,20 @@ document\pdf\pdfio\pdfioContentSetStrokeColorGray(input_st input_g)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `r` | `double` | [in] Значение red от 0.0 до 1.0. |
 | `g` | `double` | [in] Значение green от 0.0 до 1.0. |
 | `b` | `double` | [in] Blue component от 0.0 до 1.0. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetStrokeColorRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetStrokeColorRGB`](../document.lm2#L91725):**
+**Форма вызова [`pdfioContentSetStrokeColorRGB`](../document.lm2#L101575):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetStrokeColorRGB(input_st input_r input_g input_b)
@@ -1832,16 +1962,18 @@ document\pdf\pdfio\pdfioContentSetStrokeColorRGB(input_st input_r input_g input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя color space. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `name` | `const_char_ptr` | [in] Имя color space. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetStrokeColorSpace ( pdfio_stream_t * st , const char * name ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetStrokeColorSpace`](../document.lm2#L91374):**
+**Форма вызова [`pdfioContentSetStrokeColorSpace`](../document.lm2#L101261):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetStrokeColorSpace(input_st input_name)
@@ -1859,16 +1991,18 @@ document\pdf\pdfio\pdfioContentSetStrokeColorSpace(input_st input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `spacing` | `double` | [in] Character spacing. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextCharacterSpacing ( pdfio_stream_t * st , double spacing ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetTextCharacterSpacing`](../document.lm2#L91574):**
+**Форма вызова [`pdfioContentSetTextCharacterSpacing`](../document.lm2#L101442):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextCharacterSpacing(input_st input_spacing)
@@ -1886,17 +2020,19 @@ document\pdf\pdfio\pdfioContentSetTextCharacterSpacing(input_st input_spacing)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя font. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `name` | `const_char_ptr` | [in] Имя font. |
 | `size` | `double` | [in] Размер font. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextFont ( pdfio_stream_t * st , const char * name , double size ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetTextFont`](../document.lm2#L91399):**
+**Форма вызова [`pdfioContentSetTextFont`](../document.lm2#L101286):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextFont(input_st input_name input_size)
@@ -1914,16 +2050,18 @@ document\pdf\pdfio\pdfioContentSetTextFont(input_st input_name input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `leading` | `double` | [in] Значение leading — высота строки. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextLeading ( pdfio_stream_t * st , double leading ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetTextLeading`](../document.lm2#L91530):**
+**Форма вызова [`pdfioContentSetTextLeading`](../document.lm2#L101398):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextLeading(input_st input_leading)
@@ -1941,16 +2079,18 @@ document\pdf\pdfio\pdfioContentSetTextLeading(input_st input_leading)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `m` | `c.pdfio_matrix_t` | [in] Transform matrix. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `m` | `pdfio_matrix_t` | [in] Transform matrix. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextMatrix ( pdfio_stream_t * st , pdfio_matrix_t m ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetTextMatrix`](../document.lm2#L91455):**
+**Форма вызова [`pdfioContentSetTextMatrix`](../document.lm2#L101803):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextMatrix(input_st input_m)
@@ -1968,16 +2108,18 @@ document\pdf\pdfio\pdfioContentSetTextMatrix(input_st input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `mode` | `c.pdfio_textrendering_t` | [in] Text rendering mode. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `mode` | `pdfio_textrendering_t` | [in] Text rendering mode. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextRenderingMode ( pdfio_stream_t * st , pdfio_textrendering_t mode ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetTextRenderingMode`](../document.lm2#L91467):**
+**Форма вызова [`pdfioContentSetTextRenderingMode`](../document.lm2#L101815):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextRenderingMode(input_st input_mode)
@@ -1995,16 +2137,18 @@ document\pdf\pdfio\pdfioContentSetTextRenderingMode(input_st input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `rise` | `double` | [in] Y offset. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextRise ( pdfio_stream_t * st , double rise ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetTextRise`](../document.lm2#L91563):**
+**Форма вызова [`pdfioContentSetTextRise`](../document.lm2#L101431):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextRise(input_st input_rise)
@@ -2022,16 +2166,18 @@ document\pdf\pdfio\pdfioContentSetTextRise(input_st input_rise)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `spacing` | `double` | [in] Расстояние между словами. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextWordSpacing ( pdfio_stream_t * st , double spacing ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetTextWordSpacing`](../document.lm2#L91580):**
+**Форма вызова [`pdfioContentSetTextWordSpacing`](../document.lm2#L101448):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextWordSpacing(input_st input_spacing)
@@ -2049,16 +2195,18 @@ document\pdf\pdfio\pdfioContentSetTextWordSpacing(input_st input_spacing)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `percent` | `double` | [in] Горизонтальный scale в процентах. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextXScaling ( pdfio_stream_t * st , double percent ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentSetTextXScaling`](../document.lm2#L91552):**
+**Форма вызова [`pdfioContentSetTextXScaling`](../document.lm2#L101420):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextXScaling(input_st input_percent)
@@ -2076,15 +2224,17 @@ document\pdf\pdfio\pdfioContentSetTextXScaling(input_st input_percent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentStroke ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentStroke`](../document.lm2#L92239):**
+**Форма вызова [`pdfioContentStroke`](../document.lm2#L102385):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentStroke(input_st)
@@ -2104,15 +2254,17 @@ document\pdf\pdfio\pdfioContentStroke(input_st)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextBegin ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentTextBegin`](../document.lm2#L92244):**
+**Форма вызова [`pdfioContentTextBegin`](../document.lm2#L102390):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextBegin(input_st)
@@ -2130,15 +2282,17 @@ document\pdf\pdfio\pdfioContentTextBegin(input_st)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextEnd ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentTextEnd`](../document.lm2#L92249):**
+**Форма вызова [`pdfioContentTextEnd`](../document.lm2#L102395):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextEnd(input_st)
@@ -2158,17 +2312,19 @@ document\pdf\pdfio\pdfioContentTextEnd(input_st)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.pdfio_obj_t` | [in] Font object, созданный @link pdfioFileCreateFontObjFromFile@. |
-| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] UTF-8 string. |
+| `font` | `@pdfio_obj_t` | [in] Font object, созданный @link pdfioFileCreateFontObjFromFile@. |
+| `s` | `const_char_ptr` | [in] UTF-8 string. |
 | `size` | `double` | [in] Размер/высота font. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 extern double pdfioContentTextMeasure ( pdfio_obj_t * font , const char * s , double size ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`pdfioContentTextMeasure`](../document.lm2#L91239):**
+**Форма вызова [`pdfioContentTextMeasure`](../document.lm2#L101205):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextMeasure(input_font input_s input_size)
@@ -2186,17 +2342,19 @@ document\pdf\pdfio\pdfioContentTextMeasure(input_font input_s input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `tx` | `double` | [in] X offset. |
 | `ty` | `double` | [in] Y offset. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextMoveLine ( pdfio_stream_t * st , double tx , double ty ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentTextMoveLine`](../document.lm2#L91625):**
+**Форма вызова [`pdfioContentTextMoveLine`](../document.lm2#L101493):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextMoveLine(input_st input_tx input_ty)
@@ -2214,17 +2372,19 @@ document\pdf\pdfio\pdfioContentTextMoveLine(input_st input_tx input_ty)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `tx` | `double` | [in] X offset. |
 | `ty` | `double` | [in] Y offset. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextMoveTo ( pdfio_stream_t * st , double tx , double ty ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentTextMoveTo`](../document.lm2#L91632):**
+**Форма вызова [`pdfioContentTextMoveTo`](../document.lm2#L101500):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextMoveTo(input_st input_tx input_ty)
@@ -2242,15 +2402,17 @@ document\pdf\pdfio\pdfioContentTextMoveTo(input_st input_tx input_ty)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextNewLine ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentTextNewLine`](../document.lm2#L92254):**
+**Форма вызова [`pdfioContentTextNewLine`](../document.lm2#L102400):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextNewLine(input_st)
@@ -2268,19 +2430,21 @@ document\pdf\pdfio\pdfioContentTextNewLine(input_st)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `ws` | `double` | [in] Word spacing либо `0.0`, если его нет. |
 | `cs` | `double` | [in] Character spacing; 0.0 отключает дополнительный интервал. |
-| `unicode` | `c.bool` | [in] Является ли текст Unicode. |
-| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] String для отображения. |
+| `unicode` | `native_bool` | [in] Является ли текст Unicode. |
+| `s` | `const_char_ptr` | [in] String для отображения. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextNewLineShow ( pdfio_stream_t * st , double ws , double cs , bool unicode , const char * s ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentTextNewLineShow`](../document.lm2#L91670):**
+**Форма вызова [`pdfioContentTextNewLineShow`](../document.lm2#L101693):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextNewLineShow(input_st input_ws input_cs input_unicode input_s)
@@ -2298,20 +2462,22 @@ document\pdf\pdfio\pdfioContentTextNewLineShow(input_st input_ws input_cs input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `ws` | `double` | [in] Word spacing либо `0.0`, если его нет. |
 | `cs` | `double` | [in] Character spacing; 0.0 отключает дополнительный интервал. |
-| `unicode` | `c.bool` | [in] Является ли текст Unicode. |
-| `format` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Format string в стиле `printf`. |
+| `unicode` | `native_bool` | [in] Является ли текст Unicode. |
+| `format` | `const_char_ptr` | [in] Format string в стиле `printf`. |
 | `varargs` | `[]lmx` | [in] Дополнительные arguments по необходимости. |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextNewLineShowf ( pdfio_stream_t * st , double ws , double cs , bool unicode , const char * format , ... ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 **Форма вызова `pdfioContentTextNewLineShowf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -2325,15 +2491,17 @@ extern bool pdfioContentTextNewLineShowf ( pdfio_stream_t * st , double ws , dou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextNextLine ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentTextNextLine`](../document.lm2#L92259):**
+**Форма вызова [`pdfioContentTextNextLine`](../document.lm2#L102405):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextNextLine(input_st)
@@ -2351,17 +2519,19 @@ document\pdf\pdfio\pdfioContentTextNextLine(input_st)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `unicode` | `c.bool` | [in] Является ли текст Unicode. |
-| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] String для отображения. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `unicode` | `native_bool` | [in] Является ли текст Unicode. |
+| `s` | `const_char_ptr` | [in] String для отображения. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextShow ( pdfio_stream_t * st , bool unicode , const char * s ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentTextShow`](../document.lm2#L91303):**
+**Форма вызова [`pdfioContentTextShow`](../document.lm2#L101743):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextShow(input_st input_unicode input_s)
@@ -2379,19 +2549,21 @@ document\pdf\pdfio\pdfioContentTextShow(input_st input_unicode input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `unicode` | `c.bool` | [in] Является ли текст Unicode. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `unicode` | `native_bool` | [in] Является ли текст Unicode. |
 | `num_fragments` | `size_t` | [in] Число text fragments. |
-| `offsets` | `c.lmx_pdf_extra_pdfio_readonly_double_cefd6b01b1` | [in] Text offsets перед fragments. |
-| `fragments` | `c.lmx_pdf_extra_pdfio_readonly_char_const_b8a26da8ca` | [in] Text fragments. |
+| `offsets` | `const_double_ptr` | [in] Text offsets перед fragments. |
+| `fragments` | `const_char_ptr_const_ptr` | [in] Text fragments. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextShowJustified ( pdfio_stream_t * st , bool unicode , size_t num_fragments , const double * offsets , const char * const * fragments ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioContentTextShowJustified`](../document.lm2#L91321):**
+**Форма вызова [`pdfioContentTextShowJustified`](../document.lm2#L101761):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextShowJustified(input_st input_unicode input_num_fragments input_offsets input_fragments)
@@ -2409,18 +2581,20 @@ document\pdf\pdfio\pdfioContentTextShowJustified(input_st input_unicode input_nu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `unicode` | `c.bool` | [in] Является ли текст Unicode. |
-| `format` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Format string в стиле `printf`. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `unicode` | `native_bool` | [in] Является ли текст Unicode. |
+| `format` | `const_char_ptr` | [in] Format string в стиле `printf`. |
 | `varargs` | `[]lmx` | [in] Дополнительные arguments по необходимости. |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextShowf ( pdfio_stream_t * st , bool unicode , const char * format , ... ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 **Форма вызова `pdfioContentTextShowf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -2434,16 +2608,18 @@ extern bool pdfioContentTextShowf ( pdfio_stream_t * st , bool unicode , const c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioDictClear ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioDictClear`](../document.lm2#L90452):**
+**Форма вызова [`pdfioDictClear`](../document.lm2#L100458):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictClear(input_dict input_key)
@@ -2461,16 +2637,18 @@ document\pdf\pdfio\pdfioDictClear(input_dict input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `dict` | `@c.pdfio_dict_t` | [in] Исходный dictionary. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `dict` | `@pdfio_dict_t` | [in] Исходный dictionary. |
+
+**Тип результата LMX:** `@pdfio_dict_t`.
 
 ```c
 extern pdfio_dict_t * pdfioDictCopy ( pdfio_file_t * pdf , pdfio_dict_t * dict ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_dict_t *`.
+**Нативный результат:** `pdfio_dict_t *`.
 
-**Форма вызова [`pdfioDictCopy`](../document.lm2#L91038):**
+**Форма вызова [`pdfioDictCopy`](../document.lm2#L100999):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictCopy(input_pdf input_dict)
@@ -2488,15 +2666,17 @@ document\pdf\pdfio\pdfioDictCopy(input_pdf input_dict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**Тип результата LMX:** `@pdfio_dict_t`.
 
 ```c
 extern pdfio_dict_t * pdfioDictCreate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_dict_t *`.
+**Нативный результат:** `pdfio_dict_t *`.
 
-**Форма вызова [`pdfioDictCreate`](../document.lm2#L92086):**
+**Форма вызова [`pdfioDictCreate`](../document.lm2#L102218):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictCreate(input_pdf)
@@ -2516,16 +2696,18 @@ document\pdf\pdfio\pdfioDictCreate(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+
+**Тип результата LMX:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioDictGetArray ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_array_t *`.
+**Нативный результат:** `pdfio_array_t *`.
 
-**Форма вызова [`pdfioDictGetArray`](../document.lm2#L90525):**
+**Форма вызова [`pdfioDictGetArray`](../document.lm2#L100492):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetArray(input_dict input_key)
@@ -2543,17 +2725,19 @@ document\pdf\pdfio\pdfioDictGetArray(input_dict input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
 | `length` | `@size_t` | [out] Длина value. |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 extern unsigned char * pdfioDictGetBinary ( pdfio_dict_t * dict , const char * key , size_t * length ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`pdfioDictGetBinary`](../document.lm2#L90592):**
+**Форма вызова [`pdfioDictGetBinary`](../document.lm2#L100696):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetBinary(input_dict input_key input_length)
@@ -2571,16 +2755,18 @@ document\pdf\pdfio\pdfioDictGetBinary(input_dict input_key input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioDictGetBoolean ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioDictGetBoolean`](../document.lm2#L90458):**
+**Форма вызова [`pdfioDictGetBoolean`](../document.lm2#L100464):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetBoolean(input_dict input_key)
@@ -2598,16 +2784,18 @@ document\pdf\pdfio\pdfioDictGetBoolean(input_dict input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+
+**Тип результата LMX:** `time_t`.
 
 ```c
 extern time_t pdfioDictGetDate ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `time_t`.
+**Нативный результат:** `time_t`.
 
-**Форма вызова [`pdfioDictGetDate`](../document.lm2#L90503):**
+**Форма вызова [`pdfioDictGetDate`](../document.lm2#L100514):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetDate(input_dict input_key)
@@ -2625,16 +2813,18 @@ document\pdf\pdfio\pdfioDictGetDate(input_dict input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+
+**Тип результата LMX:** `@pdfio_dict_t`.
 
 ```c
 extern pdfio_dict_t * pdfioDictGetDict ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_dict_t *`.
+**Нативный результат:** `pdfio_dict_t *`.
 
-**Форма вызова [`pdfioDictGetDict`](../document.lm2#L90441):**
+**Форма вызова [`pdfioDictGetDict`](../document.lm2#L100419):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetDict(input_dict input_key)
@@ -2652,16 +2842,18 @@ document\pdf\pdfio\pdfioDictGetDict(input_dict input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
 | `n` | `size_t` | [in] Index пары, начиная с `0`. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioDictGetKey ( pdfio_dict_t * dict , size_t n ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioDictGetKey`](../document.lm2#L90757):**
+**Форма вызова [`pdfioDictGetKey`](../document.lm2#L100735):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetKey(input_dict input_n)
@@ -2679,16 +2871,18 @@ document\pdf\pdfio\pdfioDictGetKey(input_dict input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioDictGetName ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioDictGetName`](../document.lm2#L90475):**
+**Форма вызова [`pdfioDictGetName`](../document.lm2#L100430):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetName(input_dict input_key)
@@ -2706,15 +2900,17 @@ document\pdf\pdfio\pdfioDictGetName(input_dict input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | — |
+| `dict` | `@pdfio_dict_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 extern size_t pdfioDictGetNumPairs ( pdfio_dict_t * dict ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`pdfioDictGetNumPairs`](../document.lm2#L91990):**
+**Форма вызова [`pdfioDictGetNumPairs`](../document.lm2#L102136):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetNumPairs(input_dict)
@@ -2734,16 +2930,18 @@ document\pdf\pdfio\pdfioDictGetNumPairs(input_dict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 extern double pdfioDictGetNumber ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`pdfioDictGetNumber`](../document.lm2#L90514):**
+**Форма вызова [`pdfioDictGetNumber`](../document.lm2#L100447):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetNumber(input_dict input_key)
@@ -2761,16 +2959,18 @@ document\pdf\pdfio\pdfioDictGetNumber(input_dict input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioDictGetObj ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioDictGetObj`](../document.lm2#L90536):**
+**Форма вызова [`pdfioDictGetObj`](../document.lm2#L100503):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetObj(input_dict input_key)
@@ -2788,17 +2988,19 @@ document\pdf\pdfio\pdfioDictGetObj(input_dict input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
-| `rect` | `@c.pdfio_rect_t` | [in] Прямоугольник. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+| `rect` | `@pdfio_rect_t` | [in] Прямоугольник. |
+
+**Тип результата LMX:** `@pdfio_rect_t`.
 
 ```c
 extern pdfio_rect_t * pdfioDictGetRect ( pdfio_dict_t * dict , const char * key , pdfio_rect_t * rect ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_rect_t *`.
+**Нативный результат:** `pdfio_rect_t *`.
 
-**Форма вызова [`pdfioDictGetRect`](../document.lm2#L90719):**
+**Форма вызова [`pdfioDictGetRect`](../document.lm2#L100669):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetRect(input_dict input_key input_rect)
@@ -2816,16 +3018,18 @@ document\pdf\pdfio\pdfioDictGetRect(input_dict input_key input_rect)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioDictGetString ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioDictGetString`](../document.lm2#L90481):**
+**Форма вызова [`pdfioDictGetString`](../document.lm2#L100436):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetString(input_dict input_key)
@@ -2843,16 +3047,18 @@ document\pdf\pdfio\pdfioDictGetString(input_dict input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+
+**Тип результата LMX:** `pdfio_valtype_t`.
 
 ```c
 extern pdfio_valtype_t pdfioDictGetType ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_valtype_t`.
+**Нативный результат:** `pdfio_valtype_t`.
 
-**Форма вызова [`pdfioDictGetType`](../document.lm2#L90492):**
+**Форма вызова [`pdfioDictGetType`](../document.lm2#L100481):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetType(input_dict input_key)
@@ -2870,17 +3076,17 @@ document\pdf\pdfio\pdfioDictGetType(input_dict input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `cb` | `c.pdfio_dict_cb_t` | [in] Callback function |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `cb` | `pdfio_dict_cb_t` | [in] Callback function |
 | `cb_data` | `@` | [in] Callback data. |
 
 ```c
 extern void pdfioDictIterateKeys ( pdfio_dict_t * dict , pdfio_dict_cb_t cb , void * cb_data ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pdfioDictIterateKeys`](../document.lm2#L90745):**
+**Форма вызова [`pdfioDictIterateKeys`](../document.lm2#L100723):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictIterateKeys(input_dict input_cb input_cb_data)
@@ -2898,17 +3104,19 @@ document\pdf\pdfio\pdfioDictIterateKeys(input_dict input_cb input_cb_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
-| `value` | `@c.pdfio_array_t` | [in] Значение. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+| `value` | `@pdfio_array_t` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetArray ( pdfio_dict_t * dict , const char * key , pdfio_array_t * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioDictSetArray`](../document.lm2#L90657):**
+**Форма вызова [`pdfioDictSetArray`](../document.lm2#L100593):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetArray(input_dict input_key input_value)
@@ -2926,18 +3134,20 @@ document\pdf\pdfio\pdfioDictSetArray(input_dict input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e` | [in] Значение. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+| `value` | `const_uchar_ptr` | [in] Значение. |
 | `valuelen` | `size_t` | [in] Длина value. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetBinary ( pdfio_dict_t * dict , const char * key , const unsigned char * value , size_t valuelen ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioDictSetBinary`](../document.lm2#L90643):**
+**Форма вызова [`pdfioDictSetBinary`](../document.lm2#L100551):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetBinary(input_dict input_key input_value input_valuelen)
@@ -2955,17 +3165,19 @@ document\pdf\pdfio\pdfioDictSetBinary(input_dict input_key input_value input_val
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
-| `value` | `c.bool` | [in] Значение. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+| `value` | `native_bool` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetBoolean ( pdfio_dict_t * dict , const char * key , bool value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioDictSetBoolean`](../document.lm2#L90550):**
+**Форма вызова [`pdfioDictSetBoolean`](../document.lm2#L100579):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetBoolean(input_dict input_key input_value)
@@ -2983,17 +3195,19 @@ document\pdf\pdfio\pdfioDictSetBoolean(input_dict input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
-| `value` | `c.time_t` | [in] Значение. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+| `value` | `time_t` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetDate ( pdfio_dict_t * dict , const char * key , time_t value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioDictSetDate`](../document.lm2#L90564):**
+**Форма вызова [`pdfioDictSetDate`](../document.lm2#L100710):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetDate(input_dict input_key input_value)
@@ -3011,17 +3225,19 @@ document\pdf\pdfio\pdfioDictSetDate(input_dict input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
-| `value` | `@c.pdfio_dict_t` | [in] Значение. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+| `value` | `@pdfio_dict_t` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetDict ( pdfio_dict_t * dict , const char * key , pdfio_dict_t * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioDictSetDict`](../document.lm2#L90627):**
+**Форма вызова [`pdfioDictSetDict`](../document.lm2#L100621):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetDict(input_dict input_key input_value)
@@ -3039,17 +3255,19 @@ document\pdf\pdfio\pdfioDictSetDict(input_dict input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+| `value` | `const_char_ptr` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetName ( pdfio_dict_t * dict , const char * key , const char * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioDictSetName`](../document.lm2#L90606):**
+**Форма вызова [`pdfioDictSetName`](../document.lm2#L100528):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetName(input_dict input_key input_value)
@@ -3067,16 +3285,18 @@ document\pdf\pdfio\pdfioDictSetName(input_dict input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetNull ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioDictSetNull`](../document.lm2#L90464):**
+**Форма вызова [`pdfioDictSetNull`](../document.lm2#L100470):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetNull(input_dict input_key)
@@ -3094,17 +3314,19 @@ document\pdf\pdfio\pdfioDictSetNull(input_dict input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
 | `value` | `double` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetNumber ( pdfio_dict_t * dict , const char * key , double value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioDictSetNumber`](../document.lm2#L90578):**
+**Форма вызова [`pdfioDictSetNumber`](../document.lm2#L100565):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetNumber(input_dict input_key input_value)
@@ -3122,17 +3344,19 @@ document\pdf\pdfio\pdfioDictSetNumber(input_dict input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
-| `value` | `@c.pdfio_obj_t` | [in] Значение. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+| `value` | `@pdfio_obj_t` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetObj ( pdfio_dict_t * dict , const char * key , pdfio_obj_t * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioDictSetObj`](../document.lm2#L90685):**
+**Форма вызова [`pdfioDictSetObj`](../document.lm2#L100635):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetObj(input_dict input_key input_value)
@@ -3150,17 +3374,19 @@ document\pdf\pdfio\pdfioDictSetObj(input_dict input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
-| `value` | `@c.pdfio_rect_t` | [in] Значение. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+| `value` | `@pdfio_rect_t` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetRect ( pdfio_dict_t * dict , const char * key , pdfio_rect_t * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioDictSetRect`](../document.lm2#L90732):**
+**Форма вызова [`pdfioDictSetRect`](../document.lm2#L100682):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetRect(input_dict input_key input_value)
@@ -3178,17 +3404,19 @@ document\pdf\pdfio\pdfioDictSetRect(input_dict input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+| `value` | `const_char_ptr` | [in] Значение. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetString ( pdfio_dict_t * dict , const char * key , const char * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioDictSetString`](../document.lm2#L90613):**
+**Форма вызова [`pdfioDictSetString`](../document.lm2#L100535):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetString(input_dict input_key input_value)
@@ -3206,18 +3434,20 @@ document\pdf\pdfio\pdfioDictSetString(input_dict input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
-| `format` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Format string в стиле `printf`. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary. |
+| `key` | `const_char_ptr` | [in] Ключ. |
+| `format` | `const_char_ptr` | [in] Format string в стиле `printf`. |
 | `varargs` | `[]lmx` | [in] Дополнительные arguments по необходимости. |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetStringf ( pdfio_dict_t * dict , const char * key , const char * format , ... ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 **Форма вызова `pdfioDictSetStringf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3231,13 +3461,13 @@ extern bool pdfioDictSetStringf ( pdfio_dict_t * dict , const char * key , const
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `subtype` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Подтип intent (стандарт). |
-| `condition` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя condition; NULL означает отсутствие condition. |
-| `cond_id` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Identifier, например registration name, либо `NULL`, если его нет. |
-| `reg_name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Registry URL либо `NULL`, если его нет. |
-| `info` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Описание либо `NULL`, если его нет. |
-| `profile` | `@c.pdfio_obj_t` | [in] Object ICC profile либо `NULL`, если его нет. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `subtype` | `const_char_ptr` | [in] Подтип intent (стандарт). |
+| `condition` | `const_char_ptr` | [in] Имя condition; NULL означает отсутствие condition. |
+| `cond_id` | `const_char_ptr` | [in] Identifier, например registration name, либо `NULL`, если его нет. |
+| `reg_name` | `const_char_ptr` | [in] Registry URL либо `NULL`, если его нет. |
+| `info` | `const_char_ptr` | [in] Описание либо `NULL`, если его нет. |
+| `profile` | `@pdfio_obj_t` | [in] Object ICC profile либо `NULL`, если его нет. |
 
 ```c
 extern void pdfioFileAddOutputIntent ( pdfio_file_t * pdf , const char * subtype , const char * condition , const char * cond_id , const char * reg_name , const char * info , pdfio_obj_t * profile ) _PDFIO_PUBLIC
@@ -3245,9 +3475,9 @@ extern void pdfioFileAddOutputIntent ( pdfio_file_t * pdf , const char * subtype
 
 Ресурсные помощники...
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pdfioFileAddOutputIntent`](../document.lm2#L90900):**
+**Форма вызова [`pdfioFileAddOutputIntent`](../document.lm2#L100837):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileAddOutputIntent(input_pdf input_subtype input_condition input_cond_id input_reg_name input_info input_profile)
@@ -3265,15 +3495,17 @@ document\pdf\pdfio\pdfioFileAddOutputIntent(input_pdf input_subtype input_condit
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioFileClose ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioFileClose`](../document.lm2#L92000):**
+**Форма вызова [`pdfioFileClose`](../document.lm2#L102195):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileClose(input_pdf)
@@ -3293,20 +3525,22 @@ document\pdf\pdfio\pdfioFileClose(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя файла. |
-| `version` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Номер версии PDF либо `NULL` для версии по умолчанию (2.0). |
-| `media_box` | `@c.pdfio_rect_t` | [in] MediaBox по умолчанию для страниц. |
-| `crop_box` | `@c.pdfio_rect_t` | [in] Default CropBox для pages. |
-| `error_cb` | `c.pdfio_error_cb_t` | [in] Error callback либо `NULL` для callback по умолчанию. |
+| `filename` | `const_char_ptr` | [in] Имя файла. |
+| `version` | `const_char_ptr` | [in] Номер версии PDF либо `NULL` для версии по умолчанию (2.0). |
+| `media_box` | `@pdfio_rect_t` | [in] MediaBox по умолчанию для страниц. |
+| `crop_box` | `@pdfio_rect_t` | [in] Default CropBox для pages. |
+| `error_cb` | `pdfio_error_cb_t` | [in] Error callback либо `NULL` для callback по умолчанию. |
 | `error_data` | `@` | [in] Данные для error callback, если есть. |
+
+**Тип результата LMX:** `@pdfio_file_t`.
 
 ```c
 extern pdfio_file_t * pdfioFileCreate ( const char * filename , const char * version , pdfio_rect_t * media_box , pdfio_rect_t * crop_box , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_file_t *`.
+**Нативный результат:** `pdfio_file_t *`.
 
-**Форма вызова [`pdfioFileCreate`](../document.lm2#L90147):**
+**Форма вызова [`pdfioFileCreate`](../document.lm2#L100103):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreate(input_filename input_version input_media_box input_crop_box input_error_cb input_error_data)
@@ -3324,16 +3558,18 @@ document\pdf\pdfio\pdfioFileCreate(input_filename input_version input_media_box 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `array` | `@c.pdfio_array_t` | [in] Array objects. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `array` | `@pdfio_array_t` | [in] Array objects. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateArrayObj ( pdfio_file_t * pdf , pdfio_array_t * array ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioFileCreateArrayObj`](../document.lm2#L91026):**
+**Форма вызова [`pdfioFileCreateArrayObj`](../document.lm2#L100987):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateArrayObj(input_pdf input_array)
@@ -3351,16 +3587,18 @@ document\pdf\pdfio\pdfioFileCreateArrayObj(input_pdf input_array)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя font. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `name` | `const_char_ptr` | [in] Имя font. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateFontObjFromBase ( pdfio_file_t * pdf , const char * name ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioFileCreateFontObjFromBase`](../document.lm2#L90769):**
+**Форма вызова [`pdfioFileCreateFontObjFromBase`](../document.lm2#L100747):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateFontObjFromBase(input_pdf input_name)
@@ -3378,18 +3616,20 @@ document\pdf\pdfio\pdfioFileCreateFontObjFromBase(input_pdf input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `data` | `c.lmx_pdf_extra_pdfio_readonly_void_c798e83306` | [in] Данные font в memory. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `data` | `const_void_ptr` | [in] Данные font в memory. |
 | `datasize` | `size_t` | [in] Размер font в memory. |
-| `unicode` | `c.bool` | [in] Принудительно использовать Unicode. |
+| `unicode` | `native_bool` | [in] Принудительно использовать Unicode. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateFontObjFromData ( pdfio_file_t * pdf , const void * data , size_t datasize , bool unicode ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioFileCreateFontObjFromData`](../document.lm2#L90956):**
+**Форма вызова [`pdfioFileCreateFontObjFromData`](../document.lm2#L100934):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateFontObjFromData(input_pdf input_data input_datasize input_unicode)
@@ -3407,17 +3647,19 @@ document\pdf\pdfio\pdfioFileCreateFontObjFromData(input_pdf input_data input_dat
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя файла. |
-| `unicode` | `c.bool` | [in] Принудительно использовать Unicode. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `filename` | `const_char_ptr` | [in] Имя файла. |
+| `unicode` | `native_bool` | [in] Принудительно использовать Unicode. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateFontObjFromFile ( pdfio_file_t * pdf , const char * filename , bool unicode ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioFileCreateFontObjFromFile`](../document.lm2#L90864):**
+**Форма вызова [`pdfioFileCreateFontObjFromFile`](../document.lm2#L100864):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateFontObjFromFile(input_pdf input_filename input_unicode)
@@ -3435,18 +3677,20 @@ document\pdf\pdfio\pdfioFileCreateFontObjFromFile(input_pdf input_filename input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `data` | `c.lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e` | [in] Buffer с ICC profile. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `data` | `const_uchar_ptr` | [in] Buffer с ICC profile. |
 | `datalen` | `size_t` | [in] Длина ICC profile. |
 | `num_colors` | `size_t` | [in] Число color components: 1, 3 или 4. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateICCObjFromData ( pdfio_file_t * pdf , const unsigned char * data , size_t datalen , size_t num_colors ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioFileCreateICCObjFromData`](../document.lm2#L90940):**
+**Форма вызова [`pdfioFileCreateICCObjFromData`](../document.lm2#L100894):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateICCObjFromData(input_pdf input_data input_datalen input_num_colors)
@@ -3464,17 +3708,19 @@ document\pdf\pdfio\pdfioFileCreateICCObjFromData(input_pdf input_data input_data
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя файла. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `filename` | `const_char_ptr` | [in] Имя файла. |
 | `num_colors` | `size_t` | [in] Число color components: 1, 3 или 4. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateICCObjFromFile ( pdfio_file_t * pdf , const char * filename , size_t num_colors ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioFileCreateICCObjFromFile`](../document.lm2#L90878):**
+**Форма вызова [`pdfioFileCreateICCObjFromFile`](../document.lm2#L100878):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateICCObjFromFile(input_pdf input_filename input_num_colors)
@@ -3492,22 +3738,24 @@ document\pdf\pdfio\pdfioFileCreateICCObjFromFile(input_pdf input_filename input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `data` | `c.lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e` | [in] Pointer на image data. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `data` | `const_uchar_ptr` | [in] Pointer на image data. |
 | `width` | `size_t` | [in] Ширина image. |
 | `height` | `size_t` | [in] Высота image. |
 | `num_colors` | `size_t` | [in] Число colors. |
-| `color_data` | `@c.pdfio_array_t` | [in] Colorspace data; NULL выбирает default. |
-| `alpha` | `c.bool` | [in] `true`, если data содержит alpha channel. |
-| `interpolate` | `c.bool` | [in] Следует ли интерполировать image data. |
+| `color_data` | `@pdfio_array_t` | [in] Colorspace data; NULL выбирает default. |
+| `alpha` | `native_bool` | [in] `true`, если data содержит alpha channel. |
+| `interpolate` | `native_bool` | [in] Следует ли интерполировать image data. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateImageObjFromData ( pdfio_file_t * pdf , const unsigned char * data , size_t width , size_t height , size_t num_colors , pdfio_array_t * color_data , bool alpha , bool interpolate ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioFileCreateImageObjFromData`](../document.lm2#L90924):**
+**Форма вызова [`pdfioFileCreateImageObjFromData`](../document.lm2#L100918):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateImageObjFromData(input_pdf input_data input_width input_height input_num_colors input_color_data input_alpha input_interpolate)
@@ -3525,17 +3773,19 @@ document\pdf\pdfio\pdfioFileCreateImageObjFromData(input_pdf input_data input_wi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя файла. |
-| `interpolate` | `c.bool` | [in] Следует ли интерполировать image data. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `filename` | `const_char_ptr` | [in] Имя файла. |
+| `interpolate` | `native_bool` | [in] Следует ли интерполировать image data. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateImageObjFromFile ( pdfio_file_t * pdf , const char * filename , bool interpolate ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioFileCreateImageObjFromFile`](../document.lm2#L90851):**
+**Форма вызова [`pdfioFileCreateImageObjFromFile`](../document.lm2#L100851):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateImageObjFromFile(input_pdf input_filename input_interpolate)
@@ -3553,16 +3803,18 @@ document\pdf\pdfio\pdfioFileCreateImageObjFromFile(input_pdf input_filename inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение name. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `name` | `const_char_ptr` | [in] Значение name. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateNameObj ( pdfio_file_t * pdf , const char * name ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioFileCreateNameObj`](../document.lm2#L90775):**
+**Форма вызова [`pdfioFileCreateNameObj`](../document.lm2#L100753):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateNameObj(input_pdf input_name)
@@ -3580,16 +3832,18 @@ document\pdf\pdfio\pdfioFileCreateNameObj(input_pdf input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
 | `number` | `double` | [in] Числовое значение. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateNumberObj ( pdfio_file_t * pdf , double number ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioFileCreateNumberObj`](../document.lm2#L91003):**
+**Форма вызова [`pdfioFileCreateNumberObj`](../document.lm2#L100946):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateNumberObj(input_pdf input_number)
@@ -3607,16 +3861,18 @@ document\pdf\pdfio\pdfioFileCreateNumberObj(input_pdf input_number)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary объекта. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary объекта. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateObj ( pdfio_file_t * pdf , pdfio_dict_t * dict ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioFileCreateObj`](../document.lm2#L91049):**
+**Форма вызова [`pdfioFileCreateObj`](../document.lm2#L101010):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateObj(input_pdf input_dict)
@@ -3634,21 +3890,23 @@ document\pdf\pdfio\pdfioFileCreateObj(input_pdf input_dict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output_cb` | `c.pdfio_output_cb_t` | [in] Function output callback. |
+| `output_cb` | `pdfio_output_cb_t` | [in] Function output callback. |
 | `output_ctx` | `@` | [in] Данные для output callback. |
-| `version` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Номер версии PDF либо `NULL` для версии по умолчанию (2.0). |
-| `media_box` | `@c.pdfio_rect_t` | [in] MediaBox по умолчанию для страниц. |
-| `crop_box` | `@c.pdfio_rect_t` | [in] Default CropBox для pages. |
-| `error_cb` | `c.pdfio_error_cb_t` | [in] Error callback либо `NULL` для callback по умолчанию. |
+| `version` | `const_char_ptr` | [in] Номер версии PDF либо `NULL` для версии по умолчанию (2.0). |
+| `media_box` | `@pdfio_rect_t` | [in] MediaBox по умолчанию для страниц. |
+| `crop_box` | `@pdfio_rect_t` | [in] Default CropBox для pages. |
+| `error_cb` | `pdfio_error_cb_t` | [in] Error callback либо `NULL` для callback по умолчанию. |
 | `error_data` | `@` | [in] Данные для error callback, если есть. |
+
+**Тип результата LMX:** `@pdfio_file_t`.
 
 ```c
 extern pdfio_file_t * pdfioFileCreateOutput ( pdfio_output_cb_t output_cb , void * output_ctx , const char * version , pdfio_rect_t * media_box , pdfio_rect_t * crop_box , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_file_t *`.
+**Нативный результат:** `pdfio_file_t *`.
 
-**Форма вызова [`pdfioFileCreateOutput`](../document.lm2#L90222):**
+**Форма вызова [`pdfioFileCreateOutput`](../document.lm2#L100178):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateOutput(input_output_cb input_output_ctx input_version input_media_box input_crop_box input_error_cb input_error_data)
@@ -3666,8 +3924,10 @@ document\pdf\pdfio\pdfioFileCreateOutput(input_output_cb input_output_ctx input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary страницы. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary страницы. |
+
+**Тип результата LMX:** `@pdfio_stream_t`.
 
 ```c
 extern pdfio_stream_t * pdfioFileCreatePage ( pdfio_file_t * pdf , pdfio_dict_t * dict ) _PDFIO_PUBLIC
@@ -3675,9 +3935,9 @@ extern pdfio_stream_t * pdfioFileCreatePage ( pdfio_file_t * pdf , pdfio_dict_t 
 
 TODO: Добавить номер, array, string и т. д. версии pdfioFileCreateObject?
 
-**Native result:** `pdfio_stream_t *`.
+**Нативный результат:** `pdfio_stream_t *`.
 
-**Форма вызова [`pdfioFileCreatePage`](../document.lm2#L91061):**
+**Форма вызова [`pdfioFileCreatePage`](../document.lm2#L101022):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreatePage(input_pdf input_dict)
@@ -3695,16 +3955,18 @@ document\pdf\pdfio\pdfioFileCreatePage(input_pdf input_dict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] String. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `s` | `const_char_ptr` | [in] String. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateStringObj ( pdfio_file_t * pdf , const char * s ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioFileCreateStringObj`](../document.lm2#L90786):**
+**Форма вызова [`pdfioFileCreateStringObj`](../document.lm2#L100775):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateStringObj(input_pdf input_s)
@@ -3724,19 +3986,21 @@ document\pdf\pdfio\pdfioFileCreateStringObj(input_pdf input_s)
 |---|---|---|
 | `buffer` | `@char` | [in] Buffer для имени файла. |
 | `bufsize` | `size_t` | [in] Размер buffer для имени файла. |
-| `version` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Номер версии PDF либо `NULL` для версии по умолчанию (2.0). |
-| `media_box` | `@c.pdfio_rect_t` | [in] MediaBox по умолчанию для страниц. |
-| `crop_box` | `@c.pdfio_rect_t` | [in] Default CropBox для pages. |
-| `error_cb` | `c.pdfio_error_cb_t` | [in] Error callback либо `NULL` для callback по умолчанию. |
+| `version` | `const_char_ptr` | [in] Номер версии PDF либо `NULL` для версии по умолчанию (2.0). |
+| `media_box` | `@pdfio_rect_t` | [in] MediaBox по умолчанию для страниц. |
+| `crop_box` | `@pdfio_rect_t` | [in] Default CropBox для pages. |
+| `error_cb` | `pdfio_error_cb_t` | [in] Error callback либо `NULL` для callback по умолчанию. |
 | `error_data` | `@` | [in] Данные для error callback, если есть. |
+
+**Тип результата LMX:** `@pdfio_file_t`.
 
 ```c
 extern pdfio_file_t * pdfioFileCreateTemporary ( char * buffer , size_t bufsize , const char * version , pdfio_rect_t * media_box , pdfio_rect_t * crop_box , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_file_t *`.
+**Нативный результат:** `pdfio_file_t *`.
 
-**Форма вызова [`pdfioFileCreateTemporary`](../document.lm2#L91958):**
+**Форма вызова [`pdfioFileCreateTemporary`](../document.lm2#L100200):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateTemporary(input_buffer input_bufsize input_version input_media_box input_crop_box input_error_cb input_error_data)
@@ -3754,16 +4018,18 @@ document\pdf\pdfio\pdfioFileCreateTemporary(input_buffer input_bufsize input_ver
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
 | `number` | `size_t` | [in] Номер object от 1 до N. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileFindObj ( pdfio_file_t * pdf , size_t number ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioFileFindObj`](../document.lm2#L91137):**
+**Форма вызова [`pdfioFileFindObj`](../document.lm2#L101098):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileFindObj(input_pdf input_number)
@@ -3781,15 +4047,17 @@ document\pdf\pdfio\pdfioFileFindObj(input_pdf input_number)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetAuthor ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioFileGetAuthor`](../document.lm2#L92009):**
+**Форма вызова [`pdfioFileGetAuthor`](../document.lm2#L102146):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetAuthor(input_pdf)
@@ -3809,15 +4077,17 @@ document\pdf\pdfio\pdfioFileGetAuthor(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**Тип результата LMX:** `@pdfio_dict_t`.
 
 ```c
 extern pdfio_dict_t * pdfioFileGetCatalog ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_dict_t *`.
+**Нативный результат:** `pdfio_dict_t *`.
 
-**Форма вызова [`pdfioFileGetCatalog`](../document.lm2#L92091):**
+**Форма вызова [`pdfioFileGetCatalog`](../document.lm2#L102223):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetCatalog(input_pdf)
@@ -3837,15 +4107,17 @@ document\pdf\pdfio\pdfioFileGetCatalog(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+
+**Тип результата LMX:** `time_t`.
 
 ```c
 extern time_t pdfioFileGetCreationDate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `time_t`.
+**Нативный результат:** `time_t`.
 
-**Форма вызова [`pdfioFileGetCreationDate`](../document.lm2#L92058):**
+**Форма вызова [`pdfioFileGetCreationDate`](../document.lm2#L102246):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetCreationDate(input_pdf)
@@ -3863,15 +4135,17 @@ document\pdf\pdfio\pdfioFileGetCreationDate(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetCreator ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioFileGetCreator`](../document.lm2#L92014):**
+**Форма вызова [`pdfioFileGetCreator`](../document.lm2#L102151):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetCreator(input_pdf)
@@ -3891,15 +4165,17 @@ document\pdf\pdfio\pdfioFileGetCreator(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**Тип результата LMX:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioFileGetID ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_array_t *`.
+**Нативный результат:** `pdfio_array_t *`.
 
-**Форма вызова [`pdfioFileGetID`](../document.lm2#L92077):**
+**Форма вызова [`pdfioFileGetID`](../document.lm2#L102209):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetID(input_pdf)
@@ -3919,15 +4195,17 @@ document\pdf\pdfio\pdfioFileGetID(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetKeywords ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioFileGetKeywords`](../document.lm2#L92019):**
+**Форма вызова [`pdfioFileGetKeywords`](../document.lm2#L102156):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetKeywords(input_pdf)
@@ -3947,15 +4225,17 @@ document\pdf\pdfio\pdfioFileGetKeywords(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetLanguage ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioFileGetLanguage`](../document.lm2#L92024):**
+**Форма вызова [`pdfioFileGetLanguage`](../document.lm2#L102161):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetLanguage(input_pdf)
@@ -3975,15 +4255,17 @@ document\pdf\pdfio\pdfioFileGetLanguage(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+
+**Тип результата LMX:** `time_t`.
 
 ```c
 extern time_t pdfioFileGetModificationDate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `time_t`.
+**Нативный результат:** `time_t`.
 
-**Форма вызова [`pdfioFileGetModificationDate`](../document.lm2#L92063):**
+**Форма вызова [`pdfioFileGetModificationDate`](../document.lm2#L102251):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetModificationDate(input_pdf)
@@ -4001,15 +4283,17 @@ document\pdf\pdfio\pdfioFileGetModificationDate(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetName ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioFileGetName`](../document.lm2#L92029):**
+**Форма вызова [`pdfioFileGetName`](../document.lm2#L102166):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetName(input_pdf)
@@ -4029,15 +4313,17 @@ document\pdf\pdfio\pdfioFileGetName(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 extern size_t pdfioFileGetNumObjs ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`pdfioFileGetNumObjs`](../document.lm2#L92100):**
+**Форма вызова [`pdfioFileGetNumObjs`](../document.lm2#L102232):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetNumObjs(input_pdf)
@@ -4055,15 +4341,17 @@ document\pdf\pdfio\pdfioFileGetNumObjs(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 extern size_t pdfioFileGetNumPages ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`pdfioFileGetNumPages`](../document.lm2#L92105):**
+**Форма вызова [`pdfioFileGetNumPages`](../document.lm2#L102237):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetNumPages(input_pdf)
@@ -4083,16 +4371,18 @@ document\pdf\pdfio\pdfioFileGetNumPages(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
 | `n` | `size_t` | [in] Index object, начиная с 0. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileGetObj ( pdfio_file_t * pdf , size_t n ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioFileGetObj`](../document.lm2#L91120):**
+**Форма вызова [`pdfioFileGetObj`](../document.lm2#L101081):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetObj(input_pdf input_n)
@@ -4110,16 +4400,18 @@ document\pdf\pdfio\pdfioFileGetObj(input_pdf input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
 | `n` | `size_t` | [in] Index страницы, начиная с 0. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileGetPage ( pdfio_file_t * pdf , size_t n ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioFileGetPage`](../document.lm2#L91126):**
+**Форма вызова [`pdfioFileGetPage`](../document.lm2#L101087):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetPage(input_pdf input_n)
@@ -4137,16 +4429,18 @@ document\pdf\pdfio\pdfioFileGetPage(input_pdf input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `encryption` | `@c.pdfio_encryption_t` | [out] Использованный type encryption либо `NULL`, чтобы не получать его. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `encryption` | `@pdfio_encryption_t` | [out] Использованный type encryption либо `NULL`, чтобы не получать его. |
+
+**Тип результата LMX:** `pdfio_permission_t`.
 
 ```c
 extern pdfio_permission_t pdfioFileGetPermissions ( pdfio_file_t * pdf , pdfio_encryption_t * encryption ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_permission_t`.
+**Нативный результат:** `pdfio_permission_t`.
 
-**Форма вызова [`pdfioFileGetPermissions`](../document.lm2#L91073):**
+**Форма вызова [`pdfioFileGetPermissions`](../document.lm2#L101034):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetPermissions(input_pdf input_encryption)
@@ -4164,15 +4458,17 @@ document\pdf\pdfio\pdfioFileGetPermissions(input_pdf input_encryption)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetProducer ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioFileGetProducer`](../document.lm2#L92034):**
+**Форма вызова [`pdfioFileGetProducer`](../document.lm2#L102171):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetProducer(input_pdf)
@@ -4192,15 +4488,17 @@ document\pdf\pdfio\pdfioFileGetProducer(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetSubject ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioFileGetSubject`](../document.lm2#L92039):**
+**Форма вызова [`pdfioFileGetSubject`](../document.lm2#L102176):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetSubject(input_pdf)
@@ -4220,15 +4518,17 @@ document\pdf\pdfio\pdfioFileGetSubject(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetTitle ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioFileGetTitle`](../document.lm2#L92044):**
+**Форма вызова [`pdfioFileGetTitle`](../document.lm2#L102181):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetTitle(input_pdf)
@@ -4248,15 +4548,17 @@ document\pdf\pdfio\pdfioFileGetTitle(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetVersion ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioFileGetVersion`](../document.lm2#L92049):**
+**Форма вызова [`pdfioFileGetVersion`](../document.lm2#L102186):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetVersion(input_pdf)
@@ -4274,19 +4576,21 @@ document\pdf\pdfio\pdfioFileGetVersion(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя файла. |
-| `password_cb` | `c.pdfio_password_cb_t` | [in] Password callback либо `NULL`, если его нет. |
+| `filename` | `const_char_ptr` | [in] Имя файла. |
+| `password_cb` | `pdfio_password_cb_t` | [in] Password callback либо `NULL`, если его нет. |
 | `password_data` | `@` | — |
-| `error_cb` | `c.pdfio_error_cb_t` | [in] Error callback либо `NULL` для callback по умолчанию. |
+| `error_cb` | `pdfio_error_cb_t` | [in] Error callback либо `NULL` для callback по умолчанию. |
 | `error_data` | `@` | [in] Данные для error callback, если есть. |
+
+**Тип результата LMX:** `@pdfio_file_t`.
 
 ```c
 extern pdfio_file_t * pdfioFileOpen ( const char * filename , pdfio_password_cb_t password_cb , void * password_data , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_file_t *`.
+**Нативный результат:** `pdfio_file_t *`.
 
-**Форма вызова [`pdfioFileOpen`](../document.lm2#L90165):**
+**Форма вызова [`pdfioFileOpen`](../document.lm2#L100121):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileOpen(input_filename input_password_cb input_password_data input_error_cb input_error_data)
@@ -4304,16 +4608,16 @@ document\pdf\pdfio\pdfioFileOpen(input_filename input_password_cb input_password
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `value` | `const_char_ptr` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetAuthor ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pdfioFileSetAuthor`](../document.lm2#L90807):**
+**Форма вызова [`pdfioFileSetAuthor`](../document.lm2#L100785):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetAuthor(input_pdf input_value)
@@ -4331,16 +4635,16 @@ document\pdf\pdfio\pdfioFileSetAuthor(input_pdf input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `value` | `c.time_t` | [in] Значение. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `value` | `time_t` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetCreationDate ( pdfio_file_t * pdf , time_t value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pdfioFileSetCreationDate`](../document.lm2#L90985):**
+**Форма вызова [`pdfioFileSetCreationDate`](../document.lm2#L101185):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetCreationDate(input_pdf input_value)
@@ -4358,16 +4662,16 @@ document\pdf\pdfio\pdfioFileSetCreationDate(input_pdf input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `value` | `const_char_ptr` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetCreator ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pdfioFileSetCreator`](../document.lm2#L90813):**
+**Форма вызова [`pdfioFileSetCreator`](../document.lm2#L100791):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetCreator(input_pdf input_value)
@@ -4385,16 +4689,16 @@ document\pdf\pdfio\pdfioFileSetCreator(input_pdf input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `value` | `const_char_ptr` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetKeywords ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pdfioFileSetKeywords`](../document.lm2#L90819):**
+**Форма вызова [`pdfioFileSetKeywords`](../document.lm2#L100797):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetKeywords(input_pdf input_value)
@@ -4412,16 +4716,16 @@ document\pdf\pdfio\pdfioFileSetKeywords(input_pdf input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `value` | `const_char_ptr` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetLanguage ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pdfioFileSetLanguage`](../document.lm2#L90825):**
+**Форма вызова [`pdfioFileSetLanguage`](../document.lm2#L100803):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetLanguage(input_pdf input_value)
@@ -4439,16 +4743,16 @@ document\pdf\pdfio\pdfioFileSetLanguage(input_pdf input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `value` | `c.time_t` | [in] Значение. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `value` | `time_t` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetModificationDate ( pdfio_file_t * pdf , time_t value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pdfioFileSetModificationDate`](../document.lm2#L90991):**
+**Форма вызова [`pdfioFileSetModificationDate`](../document.lm2#L101191):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetModificationDate(input_pdf input_value)
@@ -4466,19 +4770,21 @@ document\pdf\pdfio\pdfioFileSetModificationDate(input_pdf input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `permissions` | `c.pdfio_permission_t` | [in] Разрешения использования. |
-| `encryption` | `c.pdfio_encryption_t` | [in] Используемый type encryption. |
-| `owner_password` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Owner password, если есть. |
-| `user_password` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] User password, если есть. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `permissions` | `pdfio_permission_t` | [in] Разрешения использования. |
+| `encryption` | `pdfio_encryption_t` | [in] Используемый type encryption. |
+| `owner_password` | `const_char_ptr` | [in] Owner password, если есть. |
+| `user_password` | `const_char_ptr` | [in] User password, если есть. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioFileSetPermissions ( pdfio_file_t * pdf , pdfio_permission_t permissions , pdfio_encryption_t encryption , const char * owner_password , const char * user_password ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioFileSetPermissions`](../document.lm2#L90974):**
+**Форма вызова [`pdfioFileSetPermissions`](../document.lm2#L100964):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetPermissions(input_pdf input_permissions input_encryption input_owner_password input_user_password)
@@ -4496,16 +4802,16 @@ document\pdf\pdfio\pdfioFileSetPermissions(input_pdf input_permissions input_enc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `value` | `const_char_ptr` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetSubject ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pdfioFileSetSubject`](../document.lm2#L90831):**
+**Форма вызова [`pdfioFileSetSubject`](../document.lm2#L100809):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetSubject(input_pdf input_value)
@@ -4523,16 +4829,16 @@ document\pdf\pdfio\pdfioFileSetSubject(input_pdf input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `value` | `const_char_ptr` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetTitle ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pdfioFileSetTitle`](../document.lm2#L90837):**
+**Форма вызова [`pdfioFileSetTitle`](../document.lm2#L100815):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetTitle(input_pdf input_value)
@@ -4550,7 +4856,9 @@ document\pdf\pdfio\pdfioFileSetTitle(input_pdf input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | [in] Image object. |
+| `obj` | `@pdfio_obj_t` | [in] Image object. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 extern size_t pdfioImageGetBytesPerLine ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4558,9 +4866,9 @@ extern size_t pdfioImageGetBytesPerLine ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 Помощники object изображения...
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`pdfioImageGetBytesPerLine`](../document.lm2#L92185):**
+**Форма вызова [`pdfioImageGetBytesPerLine`](../document.lm2#L102322):**
 
 ```lm2
 document\pdf\pdfio\pdfioImageGetBytesPerLine(input_obj)
@@ -4578,15 +4886,17 @@ document\pdf\pdfio\pdfioImageGetBytesPerLine(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 extern double pdfioImageGetHeight ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`pdfioImageGetHeight`](../document.lm2#L92152):**
+**Форма вызова [`pdfioImageGetHeight`](../document.lm2#L102280):**
 
 ```lm2
 document\pdf\pdfio\pdfioImageGetHeight(input_obj)
@@ -4606,15 +4916,17 @@ document\pdf\pdfio\pdfioImageGetHeight(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 extern double pdfioImageGetWidth ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`pdfioImageGetWidth`](../document.lm2#L92157):**
+**Форма вызова [`pdfioImageGetWidth`](../document.lm2#L102285):**
 
 ```lm2
 document\pdf\pdfio\pdfioImageGetWidth(input_obj)
@@ -4634,15 +4946,17 @@ document\pdf\pdfio\pdfioImageGetWidth(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioObjClose ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioObjClose`](../document.lm2#L92115):**
+**Форма вызова [`pdfioObjClose`](../document.lm2#L102294):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjClose(input_obj)
@@ -4662,16 +4976,18 @@ document\pdf\pdfio\pdfioObjClose(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `srcobj` | `@c.pdfio_obj_t` | [in] Object для копирования. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `srcobj` | `@pdfio_obj_t` | [in] Object для копирования. |
+
+**Тип результата LMX:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioObjCopy ( pdfio_file_t * pdf , pdfio_obj_t * srcobj ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_obj_t *`.
+**Нативный результат:** `pdfio_obj_t *`.
 
-**Форма вызова [`pdfioObjCopy`](../document.lm2#L91097):**
+**Форма вызова [`pdfioObjCopy`](../document.lm2#L101058):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjCopy(input_pdf input_srcobj)
@@ -4689,16 +5005,18 @@ document\pdf\pdfio\pdfioObjCopy(input_pdf input_srcobj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | [in] Object. |
-| `compression` | `c.pdfio_filter_t` | [in] Применяемый type compression. |
+| `obj` | `@pdfio_obj_t` | [in] Object. |
+| `compression` | `pdfio_filter_t` | [in] Применяемый type compression. |
+
+**Тип результата LMX:** `@pdfio_stream_t`.
 
 ```c
 extern pdfio_stream_t * pdfioObjCreateStream ( pdfio_obj_t * obj , pdfio_filter_t compression ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_stream_t *`.
+**Нативный результат:** `pdfio_stream_t *`.
 
-**Форма вызова [`pdfioObjCreateStream`](../document.lm2#L91251):**
+**Форма вызова [`pdfioObjCreateStream`](../document.lm2#L101229):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjCreateStream(input_obj input_compression)
@@ -4716,15 +5034,17 @@ document\pdf\pdfio\pdfioObjCreateStream(input_obj input_compression)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**Тип результата LMX:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioObjGetArray ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_array_t *`.
+**Нативный результат:** `pdfio_array_t *`.
 
-**Форма вызова [`pdfioObjGetArray`](../document.lm2#L92166):**
+**Форма вызова [`pdfioObjGetArray`](../document.lm2#L102303):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetArray(input_obj)
@@ -4744,15 +5064,17 @@ document\pdf\pdfio\pdfioObjGetArray(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**Тип результата LMX:** `@pdfio_dict_t`.
 
 ```c
 extern pdfio_dict_t * pdfioObjGetDict ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_dict_t *`.
+**Нативный результат:** `pdfio_dict_t *`.
 
-**Форма вызова [`pdfioObjGetDict`](../document.lm2#L92175):**
+**Форма вызова [`pdfioObjGetDict`](../document.lm2#L102312):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetDict(input_obj)
@@ -4772,15 +5094,17 @@ document\pdf\pdfio\pdfioObjGetDict(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**Тип результата LMX:** `ushort`.
 
 ```c
 extern unsigned short pdfioObjGetGeneration ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `unsigned short`.
+**Нативный результат:** `unsigned short`.
 
-**Форма вызова [`pdfioObjGetGeneration`](../document.lm2#L92143):**
+**Форма вызова [`pdfioObjGetGeneration`](../document.lm2#L102341):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetGeneration(input_obj)
@@ -4800,15 +5124,17 @@ document\pdf\pdfio\pdfioObjGetGeneration(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 extern size_t pdfioObjGetLength ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`pdfioObjGetLength`](../document.lm2#L92190):**
+**Форма вызова [`pdfioObjGetLength`](../document.lm2#L102327):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetLength(input_obj)
@@ -4828,15 +5154,17 @@ document\pdf\pdfio\pdfioObjGetLength(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioObjGetName ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioObjGetName`](../document.lm2#L92124):**
+**Форма вызова [`pdfioObjGetName`](../document.lm2#L102261):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetName(input_obj)
@@ -4856,15 +5184,17 @@ document\pdf\pdfio\pdfioObjGetName(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 extern size_t pdfioObjGetNumber ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`pdfioObjGetNumber`](../document.lm2#L92195):**
+**Форма вызова [`pdfioObjGetNumber`](../document.lm2#L102332):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetNumber(input_obj)
@@ -4884,15 +5214,17 @@ document\pdf\pdfio\pdfioObjGetNumber(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioObjGetSubtype ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioObjGetSubtype`](../document.lm2#L92129):**
+**Форма вызова [`pdfioObjGetSubtype`](../document.lm2#L102266):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetSubtype(input_obj)
@@ -4912,15 +5244,17 @@ document\pdf\pdfio\pdfioObjGetSubtype(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioObjGetType ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pdfioObjGetType`](../document.lm2#L92134):**
+**Форма вызова [`pdfioObjGetType`](../document.lm2#L102271):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetType(input_obj)
@@ -4940,16 +5274,18 @@ document\pdf\pdfio\pdfioObjGetType(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | [in] Object. |
-| `decode` | `c.bool` | [in] Нужно ли decode/decompress данные. |
+| `obj` | `@pdfio_obj_t` | [in] Object. |
+| `decode` | `native_bool` | [in] Нужно ли decode/decompress данные. |
+
+**Тип результата LMX:** `@pdfio_stream_t`.
 
 ```c
 extern pdfio_stream_t * pdfioObjOpenStream ( pdfio_obj_t * obj , bool decode ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_stream_t *`.
+**Нативный результат:** `pdfio_stream_t *`.
 
-**Форма вызова [`pdfioObjOpenStream`](../document.lm2#L91225):**
+**Форма вызова [`pdfioObjOpenStream`](../document.lm2#L101217):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjOpenStream(input_obj input_decode)
@@ -4967,16 +5303,18 @@ document\pdf\pdfio\pdfioObjOpenStream(input_obj input_decode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `srcpage` | `@c.pdfio_obj_t` | [in] Исходная страница. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `srcpage` | `@pdfio_obj_t` | [in] Исходная страница. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioPageCopy ( pdfio_file_t * pdf , pdfio_obj_t * srcpage ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioPageCopy`](../document.lm2#L91108):**
+**Форма вызова [`pdfioPageCopy`](../document.lm2#L101069):**
 
 ```lm2
 document\pdf\pdfio\pdfioPageCopy(input_pdf input_srcpage)
@@ -4994,9 +5332,11 @@ document\pdf\pdfio\pdfioPageCopy(input_pdf input_srcpage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary страницы. |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя color space. |
-| `data` | `@c.pdfio_array_t` | [in] Color space array. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary страницы. |
+| `name` | `const_char_ptr` | [in] Имя color space. |
+| `data` | `@pdfio_array_t` | [in] Color space array. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioPageDictAddColorSpace ( pdfio_dict_t * dict , const char * name , pdfio_array_t * data ) _PDFIO_PUBLIC
@@ -5004,9 +5344,9 @@ extern bool pdfioPageDictAddColorSpace ( pdfio_dict_t * dict , const char * name
 
 Помощники по словарям страниц...
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioPageDictAddColorSpace`](../document.lm2#L90671):**
+**Форма вызова [`pdfioPageDictAddColorSpace`](../document.lm2#L100607):**
 
 ```lm2
 document\pdf\pdfio\pdfioPageDictAddColorSpace(input_dict input_name input_data)
@@ -5024,17 +5364,19 @@ document\pdf\pdfio\pdfioPageDictAddColorSpace(input_dict input_name input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary страницы. |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя font; не должно содержать пробелы. |
-| `obj` | `@c.pdfio_obj_t` | [in] Font object. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary страницы. |
+| `name` | `const_char_ptr` | [in] Имя font; не должно содержать пробелы. |
+| `obj` | `@pdfio_obj_t` | [in] Font object. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioPageDictAddFont ( pdfio_dict_t * dict , const char * name , pdfio_obj_t * obj ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioPageDictAddFont`](../document.lm2#L90698):**
+**Форма вызова [`pdfioPageDictAddFont`](../document.lm2#L100648):**
 
 ```lm2
 document\pdf\pdfio\pdfioPageDictAddFont(input_dict input_name input_obj)
@@ -5052,17 +5394,19 @@ document\pdf\pdfio\pdfioPageDictAddFont(input_dict input_name input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary страницы. |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя image. |
-| `obj` | `@c.pdfio_obj_t` | [in] Image object. |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary страницы. |
+| `name` | `const_char_ptr` | [in] Имя image. |
+| `obj` | `@pdfio_obj_t` | [in] Image object. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioPageDictAddImage ( pdfio_dict_t * dict , const char * name , pdfio_obj_t * obj ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioPageDictAddImage`](../document.lm2#L90705):**
+**Форма вызова [`pdfioPageDictAddImage`](../document.lm2#L100655):**
 
 ```lm2
 document\pdf\pdfio\pdfioPageDictAddImage(input_dict input_name input_obj)
@@ -5080,15 +5424,17 @@ document\pdf\pdfio\pdfioPageDictAddImage(input_dict input_name input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `page` | `@c.pdfio_obj_t` | [in] Object страницы. |
+| `page` | `@pdfio_obj_t` | [in] Object страницы. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 extern size_t pdfioPageGetNumStreams ( pdfio_obj_t * page ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`pdfioPageGetNumStreams`](../document.lm2#L92204):**
+**Форма вызова [`pdfioPageGetNumStreams`](../document.lm2#L102350):**
 
 ```lm2
 document\pdf\pdfio\pdfioPageGetNumStreams(input_page)
@@ -5106,17 +5452,19 @@ document\pdf\pdfio\pdfioPageGetNumStreams(input_page)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `page` | `@c.pdfio_obj_t` | [in] Object страницы. |
+| `page` | `@pdfio_obj_t` | [in] Object страницы. |
 | `n` | `size_t` | [in] Index stream, начиная с 0. |
-| `decode` | `c.bool` | [in] `true` для decode/decompress stream. |
+| `decode` | `native_bool` | [in] `true` для decode/decompress stream. |
+
+**Тип результата LMX:** `@pdfio_stream_t`.
 
 ```c
 extern pdfio_stream_t * pdfioPageOpenStream ( pdfio_obj_t * page , size_t n , bool decode ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `pdfio_stream_t *`.
+**Нативный результат:** `pdfio_stream_t *`.
 
-**Форма вызова [`pdfioPageOpenStream`](../document.lm2#L91265):**
+**Форма вызова [`pdfioPageOpenStream`](../document.lm2#L101243):**
 
 ```lm2
 document\pdf\pdfio\pdfioPageOpenStream(input_page input_n input_decode)
@@ -5134,15 +5482,17 @@ document\pdf\pdfio\pdfioPageOpenStream(input_page input_n input_decode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioStreamClose ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioStreamClose`](../document.lm2#L92264):**
+**Форма вызова [`pdfioStreamClose`](../document.lm2#L102410):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamClose(input_st)
@@ -5162,16 +5512,18 @@ document\pdf\pdfio\pdfioStreamClose(input_st)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `bytes` | `size_t` | [in] Число bytes для потребления. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioStreamConsume ( pdfio_stream_t * st , size_t bytes ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioStreamConsume`](../document.lm2#L91884):**
+**Форма вызова [`pdfioStreamConsume`](../document.lm2#L101862):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamConsume(input_st input_bytes)
@@ -5189,17 +5541,19 @@ document\pdf\pdfio\pdfioStreamConsume(input_st input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `buffer` | `@char` | [in] Buffer для string. |
 | `bufsize` | `size_t` | [in] Размер string buffer. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioStreamGetToken ( pdfio_stream_t * st , char * buffer , size_t bufsize ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioStreamGetToken`](../document.lm2#L91872):**
+**Форма вызова [`pdfioStreamGetToken`](../document.lm2#L101850):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamGetToken(input_st input_buffer input_bufsize)
@@ -5217,17 +5571,19 @@ document\pdf\pdfio\pdfioStreamGetToken(input_st input_buffer input_bufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `buffer` | `@` | [in] Buffer. |
 | `bytes` | `size_t` | [in] Размер buffer. |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 extern ssize_t pdfioStreamPeek ( pdfio_stream_t * st , void * buffer , size_t bytes ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`pdfioStreamPeek`](../document.lm2#L91851):**
+**Форма вызова [`pdfioStreamPeek`](../document.lm2#L101829):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamPeek(input_st input_buffer input_bytes)
@@ -5245,17 +5601,19 @@ document\pdf\pdfio\pdfioStreamPeek(input_st input_buffer input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `format` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Format string в стиле `printf`. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `format` | `const_char_ptr` | [in] Format string в стиле `printf`. |
 | `varargs` | `[]lmx` | [in] Дополнительные arguments по необходимости. |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioStreamPrintf ( pdfio_stream_t * st , const char * format , ... ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 **Форма вызова `pdfioStreamPrintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -5269,16 +5627,18 @@ extern bool pdfioStreamPrintf ( pdfio_stream_t * st , const char * format , ... 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `ch` | `int` | [in] Character. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioStreamPutChar ( pdfio_stream_t * st , int ch ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioStreamPutChar`](../document.lm2#L91837):**
+**Форма вызова [`pdfioStreamPutChar`](../document.lm2#L101705):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamPutChar(input_st input_ch)
@@ -5296,16 +5656,18 @@ document\pdf\pdfio\pdfioStreamPutChar(input_st input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Literal string. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `s` | `const_char_ptr` | [in] Literal string. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioStreamPuts ( pdfio_stream_t * st , const char * s ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioStreamPuts`](../document.lm2#L91385):**
+**Форма вызова [`pdfioStreamPuts`](../document.lm2#L101272):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamPuts(input_st input_s)
@@ -5323,17 +5685,19 @@ document\pdf\pdfio\pdfioStreamPuts(input_st input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
 | `buffer` | `@` | [in] Buffer. |
 | `bytes` | `size_t` | [in] Число байтов для чтения. |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 extern ssize_t pdfioStreamRead ( pdfio_stream_t * st , void * buffer , size_t bytes ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`pdfioStreamRead`](../document.lm2#L91858):**
+**Форма вызова [`pdfioStreamRead`](../document.lm2#L101836):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamRead(input_st input_buffer input_bytes)
@@ -5351,17 +5715,19 @@ document\pdf\pdfio\pdfioStreamRead(input_st input_buffer input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream. |
-| `buffer` | `c.lmx_pdf_extra_pdfio_readonly_void_c798e83306` | [in] Данные для записи. |
+| `st` | `@pdfio_stream_t` | [in] Stream. |
+| `buffer` | `const_void_ptr` | [in] Данные для записи. |
 | `bytes` | `size_t` | [in] Число bytes для записи. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pdfioStreamWrite ( pdfio_stream_t * st , const void * buffer , size_t bytes ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pdfioStreamWrite`](../document.lm2#L91413):**
+**Форма вызова [`pdfioStreamWrite`](../document.lm2#L101335):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamWrite(input_st input_buffer input_bytes)
@@ -5379,16 +5745,18 @@ document\pdf\pdfio\pdfioStreamWrite(input_st input_buffer input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Nul-terminated string. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `s` | `const_char_ptr` | [in] Nul-terminated string. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * pdfioStringCreate ( pdfio_file_t * pdf , const char * s ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`pdfioStringCreate`](../document.lm2#L90797):**
+**Форма вызова [`pdfioStringCreate`](../document.lm2#L100764):**
 
 ```lm2
 document\pdf\pdfio\pdfioStringCreate(input_pdf input_s)
@@ -5406,17 +5774,19 @@ document\pdf\pdfio\pdfioStringCreate(input_pdf input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
-| `format` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Format string в стиле `printf`. |
+| `pdf` | `@pdfio_file_t` | [in] PDF file. |
+| `format` | `const_char_ptr` | [in] Format string в стиле `printf`. |
 | `varargs` | `[]lmx` | [in] Дополнительные arguments по необходимости. |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * pdfioStringCreatef ( pdfio_file_t * pdf , const char * format , ... ) _PDFIO_PUBLIC
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
 **Форма вызова `pdfioStringCreatef`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -5430,10 +5800,12 @@ extern char * pdfioStringCreatef ( pdfio_file_t * pdf , const char * format , ..
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя файла. |
+| `filename` | `const_char_ptr` | [in] Имя файла. |
 | `idx` | `size_t` | [in] Номер создаваемого font в collection, начиная с 0. |
-| `err_cb` | `c.ttf_err_cb_t` | [in] Error callback либо `NULL` для записи в stderr. |
+| `err_cb` | `ttf_err_cb_t` | [in] Error callback либо `NULL` для записи в stderr. |
 | `err_data` | `@` | [in] Данные для error callback. |
+
+**Тип результата LMX:** `@ttf_t`.
 
 ```c
 extern ttf_t * ttfCreate ( const char * filename , size_t idx , ttf_err_cb_t err_cb , void * err_data )
@@ -5441,9 +5813,9 @@ extern ttf_t * ttfCreate ( const char * filename , size_t idx , ttf_err_cb_t err
 
 function...
 
-**Native result:** `ttf_t *`.
+**Нативный результат:** `ttf_t *`.
 
-**Форма вызова [`ttfCreate`](../document.lm2#L90182):**
+**Форма вызова [`ttfCreate`](../document.lm2#L100138):**
 
 ```lm2
 document\pdf\pdfio\ttfCreate(input_filename input_idx input_err_cb input_err_data)
@@ -5461,19 +5833,21 @@ document\pdf\pdfio\ttfCreate(input_filename input_idx input_err_cb input_err_dat
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_pdf_extra_pdfio_readonly_void_c798e83306` | [in] Buffer. |
+| `data` | `const_void_ptr` | [in] Buffer. |
 | `data_size` | `size_t` | [in] Размер buffer в bytes. |
 | `idx` | `size_t` | [in] Номер создаваемого font в collection, начиная с 0. |
-| `err_cb` | `c.ttf_err_cb_t` | [in] Error callback либо `NULL` для записи в stderr. |
+| `err_cb` | `ttf_err_cb_t` | [in] Error callback либо `NULL` для записи в stderr. |
 | `err_data` | `@` | [in] Данные для error callback. |
+
+**Тип результата LMX:** `@ttf_t`.
 
 ```c
 extern ttf_t * ttfCreateData ( const void * data , size_t data_size , size_t idx , ttf_err_cb_t err_cb , void * err_data )
 ```
 
-**Native result:** `ttf_t *`.
+**Нативный результат:** `ttf_t *`.
 
-**Форма вызова [`ttfCreateData`](../document.lm2#L90200):**
+**Форма вызова [`ttfCreateData`](../document.lm2#L100156):**
 
 ```lm2
 document\pdf\pdfio\ttfCreateData(input_data input_data_size input_idx input_err_cb input_err_data)
@@ -5491,15 +5865,15 @@ document\pdf\pdfio\ttfCreateData(input_data input_data_size input_idx input_err_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
 
 ```c
 extern void ttfDelete ( ttf_t * font )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ttfDelete`](../document.lm2#L92385):**
+**Форма вызова [`ttfDelete`](../document.lm2#L102531):**
 
 ```lm2
 document\pdf\pdfio\ttfDelete(input_font)
@@ -5519,15 +5893,17 @@ document\pdf\pdfio\ttfDelete(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ttfGetAscent ( ttf_t * font )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ttfGetAscent`](../document.lm2#L92343):**
+**Форма вызова [`ttfGetAscent`](../document.lm2#L102453):**
 
 ```lm2
 document\pdf\pdfio\ttfGetAscent(input_font)
@@ -5547,16 +5923,18 @@ document\pdf\pdfio\ttfGetAscent(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | [in] Font. |
-| `bounds` | `@c.ttf_rect_t` | [in] Buffer для bounds. |
+| `font` | `@ttf_t` | [in] Font. |
+| `bounds` | `@ttf_rect_t` | [in] Buffer для bounds. |
+
+**Тип результата LMX:** `@ttf_rect_t`.
 
 ```c
 extern ttf_rect_t * ttfGetBounds ( ttf_t * font , ttf_rect_t * bounds )
 ```
 
-**Native result:** `ttf_rect_t *`.
+**Нативный результат:** `ttf_rect_t *`.
 
-**Форма вызова [`ttfGetBounds`](../document.lm2#L91924):**
+**Форма вызова [`ttfGetBounds`](../document.lm2#L101914):**
 
 ```lm2
 document\pdf\pdfio\ttfGetBounds(input_font input_bounds)
@@ -5574,16 +5952,18 @@ document\pdf\pdfio\ttfGetBounds(input_font input_bounds)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | [in] Font. |
+| `font` | `@ttf_t` | [in] Font. |
 | `num_cmap` | `@size_t` | [out] Число entries в table. |
+
+**Тип результата LMX:** `const_int_ptr`.
 
 ```c
 extern const int * ttfGetCMap ( ttf_t * font , size_t * num_cmap )
 ```
 
-**Native result:** `const int *`.
+**Нативный результат:** `const int *`.
 
-**Форма вызова [`ttfGetCMap`](../document.lm2#L91936):**
+**Форма вызова [`ttfGetCMap`](../document.lm2#L101902):**
 
 ```lm2
 document\pdf\pdfio\ttfGetCMap(input_font input_num_cmap)
@@ -5601,15 +5981,17 @@ document\pdf\pdfio\ttfGetCMap(input_font input_num_cmap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ttfGetCapHeight ( ttf_t * font )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ttfGetCapHeight`](../document.lm2#L92348):**
+**Форма вызова [`ttfGetCapHeight`](../document.lm2#L102458):**
 
 ```lm2
 document\pdf\pdfio\ttfGetCapHeight(input_font)
@@ -5629,15 +6011,17 @@ document\pdf\pdfio\ttfGetCapHeight(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * ttfGetCopyright ( ttf_t * font )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`ttfGetCopyright`](../document.lm2#L92283):**
+**Форма вызова [`ttfGetCopyright`](../document.lm2#L102420):**
 
 ```lm2
 document\pdf\pdfio\ttfGetCopyright(input_font)
@@ -5657,15 +6041,17 @@ document\pdf\pdfio\ttfGetCopyright(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ttfGetDescent ( ttf_t * font )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ttfGetDescent`](../document.lm2#L92353):**
+**Форма вызова [`ttfGetDescent`](../document.lm2#L102463):**
 
 ```lm2
 document\pdf\pdfio\ttfGetDescent(input_font)
@@ -5685,18 +6071,20 @@ document\pdf\pdfio\ttfGetDescent(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | [in] Font. |
+| `font` | `@ttf_t` | [in] Font. |
 | `size` | `float` | [in] Размер font. |
-| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] String. |
-| `extents` | `@c.ttf_rect_t` | [out] Границы string. |
+| `s` | `const_char_ptr` | [in] String. |
+| `extents` | `@ttf_rect_t` | [out] Границы string. |
+
+**Тип результата LMX:** `@ttf_rect_t`.
 
 ```c
 extern ttf_rect_t * ttfGetExtents ( ttf_t * font , float size , const char * s , ttf_rect_t * extents )
 ```
 
-**Native result:** `ttf_rect_t *`.
+**Нативный результат:** `ttf_rect_t *`.
 
-**Форма вызова [`ttfGetExtents`](../document.lm2#L91900):**
+**Форма вызова [`ttfGetExtents`](../document.lm2#L101878):**
 
 ```lm2
 document\pdf\pdfio\ttfGetExtents(input_font input_size input_s input_extents)
@@ -5714,15 +6102,17 @@ document\pdf\pdfio\ttfGetExtents(input_font input_size input_s input_extents)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * ttfGetFamily ( ttf_t * font )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`ttfGetFamily`](../document.lm2#L92288):**
+**Форма вызова [`ttfGetFamily`](../document.lm2#L102425):**
 
 ```lm2
 document\pdf\pdfio\ttfGetFamily(input_font)
@@ -5742,15 +6132,17 @@ document\pdf\pdfio\ttfGetFamily(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 extern float ttfGetItalicAngle ( ttf_t * font )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`ttfGetItalicAngle`](../document.lm2#L92334):**
+**Форма вызова [`ttfGetItalicAngle`](../document.lm2#L102444):**
 
 ```lm2
 document\pdf\pdfio\ttfGetItalicAngle(input_font)
@@ -5770,15 +6162,17 @@ document\pdf\pdfio\ttfGetItalicAngle(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ttfGetMaxChar ( ttf_t * font )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ttfGetMaxChar`](../document.lm2#L92358):**
+**Форма вызова [`ttfGetMaxChar`](../document.lm2#L102468):**
 
 ```lm2
 document\pdf\pdfio\ttfGetMaxChar(input_font)
@@ -5798,15 +6192,17 @@ document\pdf\pdfio\ttfGetMaxChar(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ttfGetMinChar ( ttf_t * font )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ttfGetMinChar`](../document.lm2#L92363):**
+**Форма вызова [`ttfGetMinChar`](../document.lm2#L102473):**
 
 ```lm2
 document\pdf\pdfio\ttfGetMinChar(input_font)
@@ -5826,15 +6222,17 @@ document\pdf\pdfio\ttfGetMinChar(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 extern size_t ttfGetNumFonts ( ttf_t * font )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ttfGetNumFonts`](../document.lm2#L92377):**
+**Форма вызова [`ttfGetNumFonts`](../document.lm2#L102496):**
 
 ```lm2
 document\pdf\pdfio\ttfGetNumFonts(input_font)
@@ -5854,15 +6252,17 @@ document\pdf\pdfio\ttfGetNumFonts(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | [in] Font. |
+| `font` | `@ttf_t` | [in] Font. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * ttfGetPostScriptName ( ttf_t * font )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`ttfGetPostScriptName`](../document.lm2#L92293):**
+**Форма вызова [`ttfGetPostScriptName`](../document.lm2#L102430):**
 
 ```lm2
 document\pdf\pdfio\ttfGetPostScriptName(input_font)
@@ -5880,15 +6280,17 @@ document\pdf\pdfio\ttfGetPostScriptName(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**Тип результата LMX:** `ttf_stretch_t`.
 
 ```c
 extern ttf_stretch_t ttfGetStretch ( ttf_t * font )
 ```
 
-**Native result:** `ttf_stretch_t`.
+**Нативный результат:** `ttf_stretch_t`.
 
-**Форма вызова [`ttfGetStretch`](../document.lm2#L92307):**
+**Форма вызова [`ttfGetStretch`](../document.lm2#L102505):**
 
 ```lm2
 document\pdf\pdfio\ttfGetStretch(input_font)
@@ -5908,15 +6310,17 @@ document\pdf\pdfio\ttfGetStretch(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**Тип результата LMX:** `ttf_style_t`.
 
 ```c
 extern ttf_style_t ttfGetStyle ( ttf_t * font )
 ```
 
-**Native result:** `ttf_style_t`.
+**Нативный результат:** `ttf_style_t`.
 
-**Форма вызова [`ttfGetStyle`](../document.lm2#L92316):**
+**Форма вызова [`ttfGetStyle`](../document.lm2#L102514):**
 
 ```lm2
 document\pdf\pdfio\ttfGetStyle(input_font)
@@ -5936,15 +6340,17 @@ document\pdf\pdfio\ttfGetStyle(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * ttfGetVersion ( ttf_t * font )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`ttfGetVersion`](../document.lm2#L92298):**
+**Форма вызова [`ttfGetVersion`](../document.lm2#L102435):**
 
 ```lm2
 document\pdf\pdfio\ttfGetVersion(input_font)
@@ -5964,15 +6370,17 @@ document\pdf\pdfio\ttfGetVersion(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**Тип результата LMX:** `ttf_weight_t`.
 
 ```c
 extern ttf_weight_t ttfGetWeight ( ttf_t * font )
 ```
 
-**Native result:** `ttf_weight_t`.
+**Нативный результат:** `ttf_weight_t`.
 
-**Форма вызова [`ttfGetWeight`](../document.lm2#L92325):**
+**Форма вызова [`ttfGetWeight`](../document.lm2#L102523):**
 
 ```lm2
 document\pdf\pdfio\ttfGetWeight(input_font)
@@ -5992,16 +6400,18 @@ document\pdf\pdfio\ttfGetWeight(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | [in] Font. |
+| `font` | `@ttf_t` | [in] Font. |
 | `ch` | `int` | [in] Unicode character. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ttfGetWidth ( ttf_t * font , int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ttfGetWidth`](../document.lm2#L91912):**
+**Форма вызова [`ttfGetWidth`](../document.lm2#L101890):**
 
 ```lm2
 document\pdf\pdfio\ttfGetWidth(input_font input_ch)
@@ -6019,15 +6429,17 @@ document\pdf\pdfio\ttfGetWidth(input_font input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ttfGetXHeight ( ttf_t * font )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ttfGetXHeight`](../document.lm2#L92368):**
+**Форма вызова [`ttfGetXHeight`](../document.lm2#L102478):**
 
 ```lm2
 document\pdf\pdfio\ttfGetXHeight(input_font)
@@ -6047,15 +6459,17 @@ document\pdf\pdfio\ttfGetXHeight(input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool ttfIsFixedPitch ( ttf_t * font )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ttfIsFixedPitch`](../document.lm2#L92274):**
+**Форма вызова [`ttfIsFixedPitch`](../document.lm2#L102487):**
 
 ```lm2
 document\pdf\pdfio\ttfIsFixedPitch(input_font)

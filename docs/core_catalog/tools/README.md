@@ -140,6 +140,39 @@ This also writes `source-proposal-coverage.json`. The collector requires evidenc
 that associates the text with the named parameter; an API name alone is not an
 argument description. Review the proposal before admitting it to the supplement.
 
+The following collectors extend that source evidence. Each accepts
+`--project-root . --output PATH` and writes a proposal for review:
+
+| Collector | Evidence and scope |
+| --- | --- |
+| `argument_preprocessed_documentation.py` | Retained C99 preprocessing profiles for cglm and liquid-dsp, original comment locations and complete parameter-vector matching; `--component` selects a component. |
+| `argument_cglm_semantics.py` | Reviewed bilingual operation roles from those expanded cglm declarations, with exact wrapper/implementation evidence and corrections for values passed by value. |
+| `argument_decimal_semantics.py` | mpdecimal operand/result roles, context and status contracts, including static-storage setters. |
+| `argument_hdf5_documentation.py` | Versioned Doxygen parameter aliases; async inheritance additionally requires an explicit relationship and a complete remaining name/type match. |
+| `argument_nuklear_semantics.py` | Unnamed header parameters matched to named implementation parameters by the full declaration/definition type vector. |
+| `argument_prepared_contents.py` | Documented information in native contexts/configuration objects, tied to exact structure fields and public type declarations. |
+
+HDF5 additionally requires `--alias-file PATH`: a local copy of
+[`HDF5/hdf5` tag `2.3.0`, `docs/doxygen/aliases`](https://github.com/HDFGroup/hdf5/blob/2.3.0/docs/doxygen/aliases).
+The collector verifies SHA-256
+`80518f4db002fd5285dd62e7d7f0d92116e74d3e24a8ed42ccb9e784986574e9`;
+it does not fetch or substitute another revision.
+
+Run the prepared-content collector after the specific operation-role collectors.
+Its repeatable `--preceding PROPOSAL` option applies reviewed proposals in the
+given order before filling remaining gaps. Existing supplement/source meanings
+take precedence; the first preceding proposal for a still-empty argument wins.
+Prepared-content prose therefore cannot displace a more specific operation role:
+
+```sh
+python docs/core_catalog/tools/argument_hdf5_documentation.py --project-root . \
+  --alias-file build2/upstream/hdf5-2.3.0-aliases --output build2/argument-help/hdf5-proposal.json
+python docs/core_catalog/tools/argument_prepared_contents.py --project-root . \
+  --preceding build2/argument-help/source-proposal.json \
+  --preceding build2/argument-help/hdf5-proposal.json \
+  --output build2/argument-help/prepared-proposal.json
+```
+
 For Khronos, first prepare local checkouts at the revisions selected for the
 refresh. The importer reads them without fetching repositories and records each
 revision and XML content hash. The following example uses local directories
@@ -157,6 +190,11 @@ python docs/core_catalog/tools/import_khronos_arguments.py \
 The importer matches the complete parameter signature. It follows extension
 aliases only when the registry explicitly records them and the signatures match.
 The proposals preserve source and registry evidence for these matches.
+The comparison accepts equivalent qualifier order and typedefs whose complete
+declarations are identical in the registry; pointer levels and callback calling
+conventions remain significant. `--registry-roles` additionally imports explicit
+enum/object roles and content annotations such as matrix dimensions, coordinates
+and stencil masks. A numeric storage annotation alone is not an argument meaning.
 
 Prepare a JSON object whose keys are exact English descriptions and whose values
 are their reviewed Russian translations, then assemble the supplement:
@@ -167,6 +205,7 @@ python docs/core_catalog/tools/build_argument_help.py \
   --proposal build2/argument-help/source-proposal.json \
   --proposal build2/argument-help/khronos-proposal.json \
   --translations build2/argument-help/reviewed-ru.json \
+  --merge-existing \
   --report build2/argument-help/refresh-report.json
 ```
 
@@ -177,3 +216,30 @@ contract/evidence data are admitted; missing translations and competing proposal
 are listed in the refresh report. Rebuild both full help editions after updating
 the supplement. Coverage describes the evidence actually found; remaining gaps
 stay `—` in the argument tables.
+
+`--merge-existing` retains earlier reviewed meanings and source evidence while
+adding the new batch. A translation or explanation can be replaced only under
+the same method signature and exact C parameter contract. Prepared configuration
+and context values may be described by their documented contents; their pointer
+type alone does not establish an operation's ownership or transfer direction.
+
+## Refreshing readable types
+
+The editable `types/type_table.lmx` is an ordinary LMX settings Structure.
+`native_type_table.py` reads its exact source spellings and exposes shared names;
+library-specific declarations are placed beside the library's operation aliases.
+The retained `native_types` registration keeps the previous native type for every
+parameter and result, including qualifiers and the declarator role.
+
+```sh
+python docs/core_catalog/tools/refresh_readable_types.py --catalog-root docs/core_catalog --generate
+python docs/core_catalog/tools/render_type_table.py --generate
+python docs/core_catalog/tools/build_method_help.py --catalog-root docs/core_catalog --generate
+```
+
+The first command verifies the existing DATA and C forwarding calls before
+writing. It rebuilds the readable DATA groups and source coordinates, preserves
+legacy routes and rejects changes to native contracts or admission. It does not
+scan headers or rebuild the kernel. The second command derives both language
+editions of the type table from the same settings. Each command also supports
+`--check`; refresh the ordinary method help and site after changes.

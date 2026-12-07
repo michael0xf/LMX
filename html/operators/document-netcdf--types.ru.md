@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L63551) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
+| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L70192) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
 
 <a id="purpose-types"></a>
 ## Типы и составные значения
@@ -26,13 +26,13 @@
 | `xtype`, `xtypeid`, `typeidp` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `fieldid`, `sizep`, `nfieldsp`, `field_typeid`, `field_typeidp`, `offset`, `offsetp`, `dim_sizes` | Размер compound, номер/тип поля, его байтовое смещение и форма array-поля. Def/insert получает описание, inq возвращает его через соответствующие места. |
 
-- [`document\netcdf\NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71123)
+- [`document\netcdf\NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78152)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71123):**
+  **Форма вызова [`NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78152):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -44,13 +44,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_c0529f17f8dc8680).
 
-- [`document\netcdf\NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65475)
+- [`document\netcdf\NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77214)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65475):**
+  **Форма вызова [`NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77214):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8)
@@ -62,13 +62,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_3ec35f1c12418fed).
 
-- [`document\netcdf\NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65290)
+- [`document\netcdf\NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76918)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65290):**
+  **Форма вызова [`NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76918):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -80,9 +80,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_ea5393407a92a016).
 
-- [`document\netcdf\NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65245)
+- [`document\netcdf\NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77039)
 
-  **Форма вызова [`NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65245):**
+  **Форма вызова [`NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77039):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -94,13 +94,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_09aedf363e5a516b).
 
-- [`document\netcdf\NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65162)
+- [`document\netcdf\NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L76995)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65162):**
+  **Форма вызова [`NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L76995):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -112,7 +112,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_1f5fa5bd082cc381).
 
-- [`document\netcdf\nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71155)
+- [`document\netcdf\nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78184)
 
   Создайте составной type.
 
@@ -152,7 +152,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71155):**
+  **Форма вызова [`nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78184):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
@@ -164,7 +164,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_fb1b34b00856f485).
 
-- [`document\netcdf\nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L65805)
+- [`document\netcdf\nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L77599)
 
   Получите имя, размер и количество field в составном type.
 
@@ -174,7 +174,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L65805):**
+  **Форма вызова [`nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L77599):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_sizep input_nfieldsp)
@@ -186,7 +186,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_02bd18884575dc28).
 
-- [`document\netcdf\nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65501)
+- [`document\netcdf\nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77240)
 
   Учитывая xtype и fieldid, получите всю информацию об этом.
 
@@ -196,7 +196,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65501):**
+  **Форма вызова [`nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77240):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldid input_name input_offsetp input_field_typeidp input_ndimsp input_dim_sizesp)
@@ -208,7 +208,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_2c0a321b6a32f2cb).
 
-- [`document\netcdf\nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L65521)
+- [`document\netcdf\nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L77260)
 
   Учитывая xtype и fieldid, получите размеры измерений для этого field. Пользователь должен выделить storage для dim_sizes.
 
@@ -218,7 +218,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L65521):**
+  **Форма вызова [`nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L77260):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype input_fieldid input_dim_sizes)
@@ -230,7 +230,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_dbb5c725bbf61d55).
 
-- [`document\netcdf\nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65308)
+- [`document\netcdf\nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76936)
 
   Учитывая xtype и имя, получите fieldid.
 
@@ -240,7 +240,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65308):**
+  **Форма вызова [`nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76936):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_name input_fieldidp)
@@ -252,7 +252,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_1932aab50827f7b0).
 
-- [`document\netcdf\nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L65409)
+- [`document\netcdf\nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L77148)
 
   Учитывая typeid и fieldid, получите имя.
 
@@ -262,7 +262,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L65409):**
+  **Форма вызова [`nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L77148):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fieldid input_name)
@@ -274,7 +274,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_284a4a419836baf3).
 
-- [`document\netcdf\nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L65539)
+- [`document\netcdf\nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L77278)
 
   Учитывая xtype и fieldid, получите количество измерений для этого field (скаляры — 0).
 
@@ -284,7 +284,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L65539):**
+  **Форма вызова [`nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L77278):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_fieldid input_ndimsp)
@@ -296,7 +296,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_5dd4fa198932f6e2).
 
-- [`document\netcdf\nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L65558)
+- [`document\netcdf\nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L77316)
 
   Учитывая xtype и fieldid, получите offset.
 
@@ -306,7 +306,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L65558):**
+  **Форма вызова [`nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L77316):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_fieldid input_offsetp)
@@ -318,7 +318,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_84f872b9aab055e9).
 
-- [`document\netcdf\nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L65390)
+- [`document\netcdf\nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L77297)
 
   Учитывая xtype и fieldid, получите type этого field.
 
@@ -328,7 +328,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L65390):**
+  **Форма вызова [`nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L77297):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fieldid input_field_typeidp)
@@ -340,7 +340,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_93b2711016c43f97).
 
-- [`document\netcdf\nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L65622)
+- [`document\netcdf\nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L77416)
 
   Получить имя составного type.
 
@@ -350,7 +350,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L65622):**
+  **Форма вызова [`nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L77416):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
@@ -362,7 +362,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_8d039cb798dfd153).
 
-- [`document\netcdf\nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L65822)
+- [`document\netcdf\nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L77616)
 
   Получите количество field в этом составном type.
 
@@ -372,7 +372,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L65822):**
+  **Форма вызова [`nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L77616):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfieldsp)
@@ -384,7 +384,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_450c277f1ebd0c3f).
 
-- [`document\netcdf\nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L65838)
+- [`document\netcdf\nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L77632)
 
   Получите размер составного type.
 
@@ -394,7 +394,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L65838):**
+  **Форма вызова [`nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L77632):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
@@ -406,7 +406,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_0ca9c5eb5fd63b37).
 
-- [`document\netcdf\nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65272)
+- [`document\netcdf\nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77066)
 
   Вставьте именованный array в составной type.
 
@@ -422,7 +422,7 @@
   ::NC_EPERM Попытка записи в файл, доступный read-only.
   ::NC_ENOTINDEFINE Не в режиме определения.
 
-  **Форма вызова [`nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65272):**
+  **Форма вызова [`nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77066):**
 
   ```lm2
   document\netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_name input_offset input_field_typeid input_ndims input_dim_sizes)
@@ -434,7 +434,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_ddb5678aa282b3be).
 
-- [`document\netcdf\nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65184)
+- [`document\netcdf\nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L77017)
 
   Вставьте именованное field в составной type.
 
@@ -449,7 +449,7 @@
   ::NC_EPERM Попытка записи в файл, доступный read-only.
   ::NC_ENOTINDEFINE Не в режиме определения.
 
-  **Форма вызова [`nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65184):**
+  **Форма вызова [`nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L77017):**
 
   ```lm2
   document\netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name input_offset input_field_typeid)
@@ -461,9 +461,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_b55ba291b249d9c0).
 
-- [`document\netcdf\ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L71570)
+- [`document\netcdf\ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L78700)
 
-  **Форма вызова [`ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L71570):**
+  **Форма вызова [`ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L78700):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_abort_compound(input_tag)
@@ -475,11 +475,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_3f018a55c4a7a61b).
 
-- [`document\netcdf\ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L64841)
+- [`document\netcdf\ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L71353)
 
   Этот код является вариантом кода H5detect.c из HDF5. Автор: Д. Хаймбигнер 10/7/2008
 
-  **Форма вызова [`ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L64841):**
+  **Форма вызова [`ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L71353):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmode input_tag)
@@ -491,9 +491,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_6f1f0a9d2b089e33).
 
-- [`document\netcdf\ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L71260)
+- [`document\netcdf\ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L78433)
 
-  **Форма вызова [`ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L71260):**
+  **Форма вызова [`ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L78433):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
@@ -514,13 +514,13 @@
 | `xtype`, `typeidp`, `base_typeid`, `base_nc_typep` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `value`, `base_typeid`, `base_nc_typep`, `base_sizep`, `num_membersp`, `identifier`, `idx` | Базовый целочисленный тип enum, имя и значение элемента либо его индекс. Запросы отдельно возвращают размер базового типа и число элементов. |
 
-- [`document\netcdf\NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65121)
+- [`document\netcdf\NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76954)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65121):**
+  **Форма вызова [`NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76954):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -532,13 +532,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e38cdd833fbfd494).
 
-- [`document\netcdf\NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65085)
+- [`document\netcdf\NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77334)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65085):**
+  **Форма вызова [`NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77334):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -550,13 +550,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_297595b3a5ff39cf).
 
-- [`document\netcdf\NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65429)
+- [`document\netcdf\NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77168)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65429):**
+  **Форма вызова [`NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77168):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -568,13 +568,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_b856df72b2e345ec).
 
-- [`document\netcdf\NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65202)
+- [`document\netcdf\NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76879)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65202):**
+  **Форма вызова [`NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76879):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -586,7 +586,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_904759afdb0b14f5).
 
-- [`document\netcdf\nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65142)
+- [`document\netcdf\nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76975)
 
   Создайте type перечисления. Укажите базовый type и имя. На данный момент в качестве базовых type принимаются только целые числа.
 
@@ -601,7 +601,7 @@
   ::NC_EPERM Попытка записи в файл, доступный read-only.
   ::NC_ENOTINDEFINE Не в режиме определения.
 
-  **Форма вызова [`nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65142):**
+  **Форма вызова [`nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76975):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input_typeidp)
@@ -613,7 +613,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_7fb5e3d705f4c8e8).
 
-- [`document\netcdf\nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L65646)
+- [`document\netcdf\nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L77440)
 
   Получите информацию о type перечисления: его имя, базовый type и количество определенных member.
 
@@ -623,7 +623,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L65646):**
+  **Форма вызова [`nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L77440):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_nc_typep input_base_sizep input_num_membersp)
@@ -635,7 +635,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_a7eb2eaed65a7fdd).
 
-- [`document\netcdf\nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65103)
+- [`document\netcdf\nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77352)
 
   Если значение равно нулю и соответствующий идентификатор отсутствует, верните _UNDEFINED.
 
@@ -645,7 +645,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65103):**
+  **Форма вызова [`nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77352):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value input_identifier)
@@ -657,7 +657,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_cfa299fabc452bd3).
 
-- [`document\netcdf\nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65449)
+- [`document\netcdf\nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77188)
 
   Получите информацию об member перечисления: имя и значение. Размер имени будет <= NC_MAX_NAME.
 
@@ -667,7 +667,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65449):**
+  **Форма вызова [`nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77188):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input_name input_value)
@@ -679,7 +679,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_49a95f21947059f5).
 
-- [`document\netcdf\nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65223)
+- [`document\netcdf\nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76900)
 
   Вставьте именованное значение в type перечисления. Значение должно соответствовать размеру type перечисления, размер имени должен быть <= NC_MAX_NAME.
 
@@ -694,7 +694,7 @@
   ::NC_EPERM Попытка записи в файл, доступный read-only.
   ::NC_ENOTINDEFINE Не в режиме определения.
 
-  **Форма вызова [`nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65223):**
+  **Форма вызова [`nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76900):**
 
   ```lm2
   document\netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_value)
@@ -715,13 +715,13 @@
 | `xtype`, `xtypep`, `base_typeid`, `base_nc_typep` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `size`, `sizep`, `vl`, `vlens`, `nelems`, `datum_sizep` | Размер opaque-типа или значения переменной длины. Vl/vlens задаёт одно значение или массив таких значений; nelems — число элементов массива. |
 
-- [`document\netcdf\NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71133)
+- [`document\netcdf\NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78162)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71133):**
+  **Форма вызова [`NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78162):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -733,13 +733,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_cbdfc65f3d5e527c).
 
-- [`document\netcdf\NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64788)
+- [`document\netcdf\NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71449)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64788):**
+  **Форма вызова [`NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71449):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typeid input_arg4)
@@ -751,7 +751,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_52277822afabf028).
 
-- [`document\netcdf\nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71175)
+- [`document\netcdf\nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78204)
 
   Создайте непрозрачный type. Укажите размер и имя.
 
@@ -766,7 +766,7 @@
   ::NC_EPERM Попытка записи в файл, доступный read-only.
   ::NC_ENOTINDEFINE Не в режиме определения.
 
-  **Форма вызова [`nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71175):**
+  **Форма вызова [`nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78204):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtypep)
@@ -778,7 +778,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_69e2a39e28bf605e).
 
-- [`document\netcdf\nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64809)
+- [`document\netcdf\nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71470)
 
   Создайте type переменной длины.
 
@@ -793,7 +793,7 @@
   ::NC_EPERM Попытка записи в файл, доступный read-only.
   ::NC_ENOTINDEFINE Не в режиме определения.
 
-  **Форма вызова [`nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64809):**
+  **Форма вызова [`nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71470):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input_xtypep)
@@ -805,13 +805,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_ed142449a1d2aa02).
 
-- [`document\netcdf\nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L71662)
+- [`document\netcdf\nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L78806)
 
   Эта function является частным случаем "nc_free_vlens", где nelem == 1.
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
-  **Форма вызова [`nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L71662):**
+  **Форма вызова [`nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L78806):**
 
   ```lm2
   document\netcdf\netcdf\nc_free_vlen(input_vl)
@@ -823,13 +823,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_74a7071b00924fa1).
 
-- [`document\netcdf\nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L71437)
+- [`document\netcdf\nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L78546)
 
   Когда вы читаете array instance типа VLEN, библиотека выделяет место для хранения данных в каждом VLEN в array (но не в самом array). Эти данные VLEN в конечном итоге должны быть освобождены, поэтому передайте pointer на array плюс количество элементов в array в эту function, когда вы закончите с данными, и она освободит все instance VLEN. Вызывающий объект по-прежнему несет ответственность за освобождение самого array, если он был выделен динамически.
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
-  **Форма вызова [`nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L71437):**
+  **Форма вызова [`nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L78546):**
 
   ```lm2
   document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
@@ -841,7 +841,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_8a7bd71771cf02ac).
 
-- [`document\netcdf\nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L65690)
+- [`document\netcdf\nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L77484)
 
   Получите информацию о непрозрачном type.
 
@@ -851,7 +851,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L65690):**
+  **Форма вызова [`nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L77484):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_sizep)
@@ -863,7 +863,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_523bfb96cafe9a3d).
 
-- [`document\netcdf\nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L65712)
+- [`document\netcdf\nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L77506)
 
   Узнайте о влене.
 
@@ -873,7 +873,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L65712):**
+  **Форма вызова [`nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L77506):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum_sizep input_base_nc_typep)
@@ -893,13 +893,13 @@
 | `xtype`, `xtypeid` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `memory`, `count`, `nelems`, `copy`, `copyp`, `data` | Массив значений с числом элементов для глубокого копирования/освобождения. Copyp получает новый буфер; тип позволяет обработать вложенные строки и variable-length значения. |
 
-- [`document\netcdf\nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L65329)
+- [`document\netcdf\nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L77087)
 
   Копировать вектор instance произвольного type. Это рекурсивно обходит instance верхнего уровня для копирования любых вложенных данных, таких как vlen, string и т. д.
 
   **Результат:** error code
 
-  **Форма вызова [`nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L65329):**
+  **Форма вызова [`nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L77087):**
 
   ```lm2
   document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
@@ -911,11 +911,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_478c57de784adbac).
 
-- [`document\netcdf\nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L65348)
+- [`document\netcdf\nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L77106)
 
   **Результат:** error code
 
-  **Форма вызова [`nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L65348):**
+  **Форма вызова [`nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L77106):**
 
   ```lm2
   document\netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory input_count input_copyp)
@@ -927,13 +927,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_80febe0712c8e96a).
 
-- [`document\netcdf\nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L71475)
+- [`document\netcdf\nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L78563)
 
   Когда вы читаете array instance строкового типа, библиотека выделяет место для хранения string в array (но не для самого array). В конечном итоге string должны быть освобождены, поэтому передайте pointer на array плюс количество элементов в array в эту function, когда вы закончите с данными, и она освободит все instance string. Вызывающий объект по-прежнему несет ответственность за освобождение самого array, если он был выделен динамически.
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
-  **Форма вызова [`nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L71475):**
+  **Форма вызова [`nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L78563):**
 
   ```lm2
   document\netcdf\netcdf\nc_free_string(input_nelems input_data)
@@ -945,13 +945,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_955e3e5d165f1f62).
 
-- [`document\netcdf\nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L65578)
+- [`document\netcdf\nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L77372)
 
   Восстановить array instance произвольного type. Эта function предназначена для использования, например. nc_get_vara или вход, например. nc_put_vara. Эта function рекурсивно обходит instance верхнего уровня, чтобы восстановить любые вложенные данные, такие как vlen, string и т. д.
 
   **Результат:** error code
 
-  **Форма вызова [`nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L65578):**
+  **Форма вызова [`nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L77372):**
 
   ```lm2
   document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
@@ -963,11 +963,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_bfa47070e49547bd).
 
-- [`document\netcdf\nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L65587)
+- [`document\netcdf\nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L77381)
 
   **Результат:** error code
 
-  **Форма вызова [`nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L65587):**
+  **Форма вызова [`nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L77381):**
 
   ```lm2
   document\netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory input_nelems)
@@ -995,13 +995,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_fddf07b7e34051e8).
 
-- [`document\netcdf\ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L69763)
+- [`document\netcdf\ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L75862)
 
   Восстановить вектор instance произвольного type. Предназначен для использования, напр. nc_get_vara или вход, например. nc_put_vara. Это рекурсивно обходит instance верхнего уровня, чтобы вернуть любые вложенные данные, такие как vlen, string и т. д.
 
   **Результат:** error code
 
-  **Форма вызова [`ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L69763):**
+  **Форма вызова [`ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L75862):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
@@ -1013,13 +1013,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_a0bd1a559e17595b).
 
-- [`document\netcdf\ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L69773)
+- [`document\netcdf\ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L75872)
 
   Эта function является просто оберткой nc_reclaim_data_all.
 
   **Результат:** error code
 
-  **Форма вызова [`ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L69773):**
+  **Форма вызова [`ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L75872):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memory input_count)
@@ -1040,13 +1040,13 @@
 | `xtype`, `typeidp`, `base_nc_typep`, `datatype` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `size`, `nfieldsp`, `classp`, `ntypes`, `typeids`, `basetypep`, `alignp`, `datatype` | Места для размера, класса, базового типа и выравнивания; typeids/ntypes возвращают перечень пользовательских типов. |
 
-- [`document\netcdf\NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64857)
+- [`document\netcdf\NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71617)
 
   Получите идентификатор type из имени.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64857):**
+  **Форма вызова [`NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71617):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
@@ -1058,13 +1058,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_5c41036cbd5a3589).
 
-- [`document\netcdf\NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70826)
+- [`document\netcdf\NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77855)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70826):**
+  **Форма вызова [`NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77855):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
@@ -1076,13 +1076,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_70f063beb029a845).
 
-- [`document\netcdf\NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65736)
+- [`document\netcdf\NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77530)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65736):**
+  **Форма вызова [`NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77530):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -1094,7 +1094,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_014567aa24d74df8).
 
-- [`document\netcdf\nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L65672)
+- [`document\netcdf\nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L77466)
 
   Получите имя и размер type.
 
@@ -1140,7 +1140,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L65672):**
+  **Форма вызова [`nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L77466):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
@@ -1152,7 +1152,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_6c2680747e67b709).
 
-- [`document\netcdf\nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64873)
+- [`document\netcdf\nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71633)
 
   Получите идентификатор type по имени, которое может быть полным именем.
 
@@ -1162,7 +1162,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64873):**
+  **Форма вызова [`nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71633):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
@@ -1174,14 +1174,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e24ec1da8e63afe6).
 
-- [`document\netcdf\nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70866)
+- [`document\netcdf\nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77895)
 
   Найдите все определяемые пользователем type для местоположения. При этом будут найдены все определяемые пользователем type в группе.
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EBADID Неверный NCID.
 
-  **Форма вызова [`nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70866):**
+  **Форма вызова [`nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77895):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
@@ -1193,7 +1193,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_fa6751c816e4ec04).
 
-- [`document\netcdf\nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65784)
+- [`document\netcdf\nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77578)
 
   Узнайте о type, определяемом пользователем.
 
@@ -1203,7 +1203,7 @@
   ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
   ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-  **Форма вызова [`nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65784):**
+  **Форма вызова [`nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77578):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_size input_base_nc_typep input_nfieldsp input_classp)
@@ -1215,9 +1215,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_14dea96e40318c1c).
 
-- [`document\netcdf\ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L65757)
+- [`document\netcdf\ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L77551)
 
-  **Форма вызова [`ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L65757):**
+  **Форма вызова [`ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L77551):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name input_size input_basetypep input_nfieldsp input_classp)
@@ -1229,11 +1229,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_9c44967fa4688704).
 
-- [`document\netcdf\ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L70367)
+- [`document\netcdf\ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L76503)
 
   Берет любой type
 
-  **Форма вызова [`ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L70367):**
+  **Форма вызова [`ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L76503):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
@@ -1245,13 +1245,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_fc506059e074e545).
 
-- [`document\netcdf\nctypelen`](../../docs/core_catalog/bindings/document.lm2#L63627)
+- [`document\netcdf\nctypelen`](../../docs/core_catalog/bindings/document.lm2#L78611)
 
   Эта function v2 используется в программе nc_test.
 
   **Результат:** Длина type в byte или -1, если type не найден.
 
-  **Форма вызова [`nctypelen`](../../docs/core_catalog/bindings/document.lm2#L63627):**
+  **Форма вызова [`nctypelen`](../../docs/core_catalog/bindings/document.lm2#L78611):**
 
   ```lm2
   document\netcdf\netcdf\nctypelen(input_datatype)

@@ -4,6 +4,7 @@ C99Help_base_decnumber:
     []char: component "base:decnumber"
     []char: revision "2026-12-06"
     []char: adapterFile "number.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_decnumber.lmx"
     []char: methodGuide "help/base_decnumber.md#method-capi_29b390a260c00729"
     Brief:
@@ -13,8 +14,8 @@ C99Help_base_decnumber:
         []char: nativeSymbol "decContextTestSavedStatus"
         []char: cDeclaration "extern uint32_t decContextTestSavedStatus ( uint32_t , uint32_t )"
         []char: nativeResult "uint32_t"
-        []char: resultModel "c.uint32_t"
-        []char: adapterResult "c.uint32_t"
+        []char: resultModel "uint32_t"
+        []char: adapterResult "uint32_t"
         []char: version "3.68"
         []char: license "ICU License (ICU 1.8.1 and later)"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -45,9 +46,9 @@ C99Help_base_decnumber:
     ---
     Examples:
         usage:
-            c.uint32_t: arg1
-            c.uint32_t: arg2
-            return: c.uint32_t
+            uint32_t: arg1
+            uint32_t: arg2
+            return: uint32_t
             run:
                 return: number\decimal\decContextTestSavedStatus(arg1 arg2)
     ---
@@ -59,13 +60,13 @@ C99Help_base_decnumber:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Check whether a saved status word contains any bits selected by a mask."
         behavior:
-            c.uint32_t: arg1
-            c.uint32_t: arg2
+            uint32_t: arg1
+            uint32_t: arg2
             return: int
             check:
-                c.uint32_t: input00_00 arg1
-                c.uint32_t: input00_01 arg2
-                c.uint32_t: actual00 C99Help_base_decnumber\Examples\usage\run(input00_00 input00_01)
+                uint32_t: input00_00 arg1
+                uint32_t: input00_01 arg2
+                uint32_t: actual00 C99Help_base_decnumber\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
                 return: 1

@@ -12,7 +12,7 @@ Establish an SSH session, verify the remote peer’s key and authenticate the us
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libssh2 | [Help](../../docs/core_catalog/bindings/systems_libssh2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L24650) | SSH2 connections, remote commands and SCP/SFTP file transfer. |
+| libssh2 | [Help](../../docs/core_catalog/bindings/systems_libssh2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L29804) | SSH2 connections, remote commands and SCP/SFTP file transfer. |
 
 ## Contents
 
@@ -37,11 +37,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `cbtype`, `callback`, `errcode`, `errmsg` | cbtype selects the callback role. Set_last_error stores errcode and errmsg in the session. |
 | `want_reply`, `interval`, `timeout` | want_reply requests a keepalive reply; interval is seconds between checks. Set_timeout takes milliseconds and 0 disables the timeout. Set_read_timeout takes seconds; a value ≤ 0 selects 60 seconds. |
 
-- [`net\ssh\keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L25720)
+- [`net\ssh\keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L31091)
 
   libssh2_keepalive_config()
 
-  **Call shape [`libssh2_keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L25720):**
+  **Call shape [`libssh2_keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L31091):**
 
   ```lm2
   net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
@@ -53,11 +53,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_922b44198dec93cf).
 
-- [`net\ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L25513)
+- [`net\ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L30713)
 
   libssh2_session_banner_set Set the local banner to use in the server handshake.
 
-  **Call shape [`libssh2_session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L25513):**
+  **Call shape [`libssh2_session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L30713):**
 
   ```lm2
   net\ssh\libssh2\session_banner_set(input_session input_banner)
@@ -79,11 +79,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d434939f4decbffd).
 
-- [`net\ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L25706)
+- [`net\ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L31077)
 
   libssh2_session_callback_set2
 
-  **Call shape [`libssh2_session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L25706):**
+  **Call shape [`libssh2_session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L31077):**
 
   ```lm2
   net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
@@ -95,7 +95,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_41d2708655d39350).
 
-- [`net\ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L25591)
+- [`net\ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30962)
 
   libssh2_session_set_blocking
 
@@ -119,7 +119,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L25591):**
+  **Call shape [`libssh2_session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30962):**
 
   ```lm2
   net\ssh\libssh2\session_set_blocking(input_session input_blocking)
@@ -131,11 +131,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_dec40dc1cf20fe86).
 
-- [`net\ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L25645)
+- [`net\ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L31001)
 
   libssh2_session_set_last_error
 
-  **Call shape [`libssh2_session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L25645):**
+  **Call shape [`libssh2_session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L31001):**
 
   ```lm2
   net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
@@ -147,11 +147,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_08db38349e9ff476).
 
-- [`net\ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L25560)
+- [`net\ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31117)
 
   libssh2_session_set_read_timeout
 
-  **Call shape [`libssh2_session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L25560):**
+  **Call shape [`libssh2_session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31117):**
 
   ```lm2
   net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
@@ -163,11 +163,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_206ddc39c1b4d003).
 
-- [`net\ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L25567)
+- [`net\ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L31124)
 
   libssh2_session_set_timeout
 
-  **Call shape [`libssh2_session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L25567):**
+  **Call shape [`libssh2_session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L31124):**
 
   ```lm2
   net\ssh\libssh2\session_set_timeout(input_session input_timeout)
@@ -190,11 +190,11 @@ The following methods operate on the selected family’s state and data.
 | `errmsg`, `errmsg_len`, `want_buf` | Last_error returns text and its byte length; want_buf requests an allocated copy instead of the internal pointer. Release the copy with libssh2_free. |
 | `method_type`, `prefs`, `algs` | method_type selects an algorithm category. prefs supplies preferences, methods returns the negotiated algorithm, and supported_algs returns available names through algs. |
 
-- [`net\ssh\keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L25759)
+- [`net\ssh\keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L31163)
 
   libssh2_keepalive_send()
 
-  **Call shape [`libssh2_keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L25759):**
+  **Call shape [`libssh2_keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L31163):**
 
   ```lm2
   net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
@@ -206,11 +206,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b3e06160e6e38e7b).
 
-- [`net\ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L26360)
+- [`net\ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L31784)
 
   libssh2_session_abstract Retrieve a pointer to the abstract property
 
-  **Call shape [`libssh2_session_abstract`](../../docs/core_catalog/bindings/net.lm2#L26360):**
+  **Call shape [`libssh2_session_abstract`](../../docs/core_catalog/bindings/net.lm2#L31784):**
 
   ```lm2
   net\ssh\libssh2\session_abstract(input_session)
@@ -222,11 +222,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_47aa38ff0fa10c0f).
 
-- [`net\ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L25676)
+- [`net\ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L31032)
 
   libssh2_session_disconnect_ex
 
-  **Call shape [`libssh2_session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L25676):**
+  **Call shape [`libssh2_session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L31032):**
 
   ```lm2
   net\ssh\libssh2\session_disconnect_ex(input_session input_reason input_description input_lang)
@@ -238,11 +238,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b2a6c5a7294a0702).
 
-- [`net\ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L25691)
+- [`net\ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L31062)
 
   libssh2_session_flag
 
-  **Call shape [`libssh2_session_flag`](../../docs/core_catalog/bindings/net.lm2#L25691):**
+  **Call shape [`libssh2_session_flag`](../../docs/core_catalog/bindings/net.lm2#L31062):**
 
   ```lm2
   net\ssh\libssh2\session_flag(input_session input_flag input_value)
@@ -254,7 +254,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b1ea56fab3b87cda).
 
-- [`net\ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L25290)
+- [`net\ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L31105)
 
   libssh2_session_handshake
 
@@ -280,7 +280,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_session_handshake`](../../docs/core_catalog/bindings/net.lm2#L25290):**
+  **Call shape [`libssh2_session_handshake`](../../docs/core_catalog/bindings/net.lm2#L31105):**
 
   ```lm2
   net\ssh\libssh2\session_handshake(input_session input_sock)
@@ -292,7 +292,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_0f77e79cdd32c328).
 
-- [`net\ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L26303)
+- [`net\ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L31711)
 
   libssh2_session_last_errno
 
@@ -316,7 +316,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L26303):**
+  **Call shape [`libssh2_session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L31711):**
 
   ```lm2
   net\ssh\libssh2\session_last_errno(input_session)
@@ -328,7 +328,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_3ec512da8f82916d).
 
-- [`net\ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L25808)
+- [`net\ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L31193)
 
   libssh2_session_last_error
 
@@ -352,7 +352,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_session_last_error`](../../docs/core_catalog/bindings/net.lm2#L25808):**
+  **Call shape [`libssh2_session_last_error`](../../docs/core_catalog/bindings/net.lm2#L31193):**
 
   ```lm2
   net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
@@ -364,11 +364,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_0ce0e800cd9a0091).
 
-- [`net\ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L25659)
+- [`net\ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L31015)
 
   libssh2_session_method_pref Set preferred method
 
-  **Call shape [`libssh2_session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L25659):**
+  **Call shape [`libssh2_session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L31015):**
 
   ```lm2
   net\ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
@@ -380,11 +380,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_719b0229e833d928).
 
-- [`net\ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L25615)
+- [`net\ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L30986)
 
   libssh2_session_methods
 
-  **Call shape [`libssh2_session_methods`](../../docs/core_catalog/bindings/net.lm2#L25615):**
+  **Call shape [`libssh2_session_methods`](../../docs/core_catalog/bindings/net.lm2#L30986):**
 
   ```lm2
   net\ssh\libssh2\session_methods(input_session input_method_type)
@@ -408,11 +408,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2e7e2cc2bee2615a).
 
-- [`net\ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L25630)
+- [`net\ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L31047)
 
   libssh2_session_supported_algs()
 
-  **Call shape [`libssh2_session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L25630):**
+  **Call shape [`libssh2_session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L31047):**
 
   ```lm2
   net\ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
@@ -430,11 +430,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `session` is an existing session; the query returns its banner, blocking mode, or timeout. Get_timeout returns milliseconds; get_read_timeout returns seconds.
 
-- [`net\ssh\session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L26259)
+- [`net\ssh\session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L31683)
 
   libssh2_session_banner_get Get the remote banner (server ID string)
 
-  **Call shape [`libssh2_session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L26259):**
+  **Call shape [`libssh2_session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L31683):**
 
   ```lm2
   net\ssh\libssh2\session_banner_get(input_session)
@@ -446,11 +446,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6e6338cbe1ee54d4).
 
-- [`net\ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L26297)
+- [`net\ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L31705)
 
   libssh2_session_get_blocking
 
-  **Call shape [`libssh2_session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L26297):**
+  **Call shape [`libssh2_session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L31705):**
 
   ```lm2
   net\ssh\libssh2\session_get_blocking(input_session)
@@ -462,11 +462,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a6a231b558cfc21e).
 
-- [`net\ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26269)
+- [`net\ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31728)
 
   libssh2_session_get_read_timeout
 
-  **Call shape [`libssh2_session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26269):**
+  **Call shape [`libssh2_session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31728):**
 
   ```lm2
   net\ssh\libssh2\session_get_read_timeout(input_session)
@@ -478,11 +478,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4b844768fb82112d).
 
-- [`net\ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L26275)
+- [`net\ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L31734)
 
   libssh2_session_get_timeout
 
-  **Call shape [`libssh2_session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L26275):**
+  **Call shape [`libssh2_session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L31734):**
 
   ```lm2
   net\ssh\libssh2\session_get_timeout(input_session)
@@ -504,7 +504,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.LIBSSH2_SESSION: session
+        @net\ssh\libssh2\LIBSSH2_SESSION: session
         return: int
         run:
             return: net\ssh\session_get_blocking(session)
@@ -523,7 +523,7 @@ Conditions of this example:
 
 The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/systems_libssh2.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/systems_libssh2.help.lm2#L60)
+[LMX example](../../docs/core_catalog/bindings/systems_libssh2.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/systems_libssh2.help.lm2#L61)
 
 Test execution status: `NOT_RUN`.
 
@@ -533,7 +533,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `session` is the SSH session to free; a successful return ends its lifetime.
 
-- [`net\ssh\session_free`](../../docs/core_catalog/bindings/net.lm2#L26291)
+- [`net\ssh\session_free`](../../docs/core_catalog/bindings/net.lm2#L31699)
 
   libssh2_session_free
 
@@ -557,7 +557,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_session_free`](../../docs/core_catalog/bindings/net.lm2#L26291):**
+  **Call shape [`libssh2_session_free`](../../docs/core_catalog/bindings/net.lm2#L31699):**
 
   ```lm2
   net\ssh\libssh2\session_free(input_session)
@@ -608,11 +608,11 @@ The following methods operate on the selected family’s state and data.
 | `filename`, `line`, `len`, `type`, `known`, `buffer`, `buflen`, `outlen`, `comment`, `commentlen` | Readfile/writeline reads or writes records in format type; line/comment have byte lengths. Writeline formats known into buffer of capacity buflen and reports outlen. For session_hostkey, len/type are key-length/type outputs. |
 | `name`, `name_len`, `blob`, `blob_len`, `attrs`, `num_attrs`, `overwrite`, `num_keys`, `pkey_list`, `banner` | Public-key management takes a name, binary data, and num_attrs attributes; overwrite permits replacement. List_fetch returns num_keys records through pkey_list. Userauth_banner returns a greeting through banner. |
 
-- [`net\ssh\agent_connect`](../../docs/core_catalog/bindings/net.lm2#L26132)
+- [`net\ssh\agent_connect`](../../docs/core_catalog/bindings/net.lm2#L31556)
 
   libssh2_agent_connect()
 
-  **Call shape [`libssh2_agent_connect`](../../docs/core_catalog/bindings/net.lm2#L26132):**
+  **Call shape [`libssh2_agent_connect`](../../docs/core_catalog/bindings/net.lm2#L31556):**
 
   ```lm2
   net\ssh\libssh2\agent_connect(input_agent)
@@ -624,11 +624,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f4a34fad7704030c).
 
-- [`net\ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L26138)
+- [`net\ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L31562)
 
   libssh2_agent_disconnect()
 
-  **Call shape [`libssh2_agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L26138):**
+  **Call shape [`libssh2_agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L31562):**
 
   ```lm2
   net\ssh\libssh2\agent_disconnect(input_agent)
@@ -640,11 +640,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1ecb223bb7401e6e).
 
-- [`net\ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L26144)
+- [`net\ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L31568)
 
   libssh2_agent_list_identities()
 
-  **Call shape [`libssh2_agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L26144):**
+  **Call shape [`libssh2_agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L31568):**
 
   ```lm2
   net\ssh\libssh2\agent_list_identities(input_agent)
@@ -656,11 +656,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_3b175b5881bd333f).
 
-- [`net\ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L24720)
+- [`net\ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L30160)
 
   libssh2_agent_sign()
 
-  **Call shape [`libssh2_agent_sign`](../../docs/core_catalog/bindings/net.lm2#L24720):**
+  **Call shape [`libssh2_agent_sign`](../../docs/core_catalog/bindings/net.lm2#L30160):**
 
   ```lm2
   net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
@@ -672,11 +672,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c14b67e02db40f2d).
 
-- [`net\ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L24695)
+- [`net\ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L30119)
 
   libssh2_agent_userauth()
 
-  **Call shape [`libssh2_agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L24695):**
+  **Call shape [`libssh2_agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L30119):**
 
   ```lm2
   net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
@@ -688,11 +688,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cef5e4bd797a009c).
 
-- [`net\ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L26188)
+- [`net\ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L31612)
 
   libssh2_channel_request_auth_agent
 
-  **Call shape [`libssh2_channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L26188):**
+  **Call shape [`libssh2_channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L31612):**
 
   ```lm2
   net\ssh\libssh2\channel_request_auth_agent(input_channel)
@@ -704,7 +704,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1a92a97867dee381).
 
-- [`net\ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L25603)
+- [`net\ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L30974)
 
   libssh2_hostkey_hash
 
@@ -728,7 +728,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L25603):**
+  **Call shape [`libssh2_hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L30974):**
 
   ```lm2
   net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
@@ -740,11 +740,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b29d195275c1b6a0).
 
-- [`net\ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L25089)
+- [`net\ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L30474)
 
   libssh2_knownhost_add
 
-  **Call shape [`libssh2_knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L25089):**
+  **Call shape [`libssh2_knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L30474):**
 
   ```lm2
   net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
@@ -756,11 +756,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_25c6910a61a3edcb).
 
-- [`net\ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L25116)
+- [`net\ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L30451)
 
   libssh2_knownhost_addc()
 
-  **Call shape [`libssh2_knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L25116):**
+  **Call shape [`libssh2_knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L30451):**
 
   ```lm2
   net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
@@ -772,7 +772,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b36be01363a6c0ad).
 
-- [`net\ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L25139)
+- [`net\ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L30497)
 
   libssh2_knownhost_check()
 
@@ -783,7 +783,7 @@ The following methods operate on the selected family’s state and data.
   LIBSSH2_KNOWNHOST_CHECK_MATCH
   LIBSSH2_KNOWNHOST_CHECK_MISMATCH
 
-  **Call shape [`libssh2_knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L25139):**
+  **Call shape [`libssh2_knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L30497):**
 
   ```lm2
   net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
@@ -795,7 +795,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_7dabfdfc1ca7606c).
 
-- [`net\ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L25066)
+- [`net\ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L30546)
 
   this function is identital to the above one, but also takes a port argument that allows libssh2 to do a better check
 
@@ -824,7 +824,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L25066):**
+  **Call shape [`libssh2_knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L30546):**
 
   ```lm2
   net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
@@ -836,11 +836,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4bf9e2b984771692).
 
-- [`net\ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L25189)
+- [`net\ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L30592)
 
   libssh2_knownhost_del()
 
-  **Call shape [`libssh2_knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L25189):**
+  **Call shape [`libssh2_knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L30592):**
 
   ```lm2
   net\ssh\libssh2\knownhost_del(input_hosts input_entry)
@@ -852,7 +852,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2bfbf83ba1fdf475).
 
-- [`net\ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L25015)
+- [`net\ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L30512)
 
   libssh2_knownhost_readfile()
 
@@ -876,7 +876,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L25015):**
+  **Call shape [`libssh2_knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L30512):**
 
   ```lm2
   net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
@@ -888,11 +888,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_fb03d0be8dc139a2).
 
-- [`net\ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L25040)
+- [`net\ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L30563)
 
   libssh2_knownhost_readline()
 
-  **Call shape [`libssh2_knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L25040):**
+  **Call shape [`libssh2_knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L30563):**
 
   ```lm2
   net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
@@ -904,7 +904,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_3d2af56b34609659).
 
-- [`net\ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L25023)
+- [`net\ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L30520)
 
   libssh2_knownhost_writefile()
 
@@ -928,7 +928,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L25023):**
+  **Call shape [`libssh2_knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L30520):**
 
   ```lm2
   net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
@@ -940,11 +940,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2c138bfd0cd9a675).
 
-- [`net\ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L25160)
+- [`net\ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L30613)
 
   libssh2_knownhost_writeline()
 
-  **Call shape [`libssh2_knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L25160):**
+  **Call shape [`libssh2_knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L30613):**
 
   ```lm2
   net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
@@ -956,11 +956,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_959f615e4685c70b).
 
-- [`net\ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L25249)
+- [`net\ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L30653)
 
   libssh2_publickey_add_ex
 
-  **Call shape [`libssh2_publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L25249):**
+  **Call shape [`libssh2_publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L30653):**
 
   ```lm2
   net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
@@ -972,11 +972,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c8fc0a4d736106dd).
 
-- [`net\ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L25264)
+- [`net\ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L30700)
 
   libssh2_publickey_list_fetch Fetch a list of supported public key from a server
 
-  **Call shape [`libssh2_publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L25264):**
+  **Call shape [`libssh2_publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L30700):**
 
   ```lm2
   net\ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
@@ -988,11 +988,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b5dba35622047202).
 
-- [`net\ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L25224)
+- [`net\ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L30673)
 
   libssh2_publickey_remove_ex Remove an existing publickey so that authentication can no longer be performed using it
 
-  **Call shape [`libssh2_publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L25224):**
+  **Call shape [`libssh2_publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L30673):**
 
   ```lm2
   net\ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_blob input_blob_len)
@@ -1004,7 +1004,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_787cf16e0a8d3973).
 
-- [`net\ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L25823)
+- [`net\ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L31247)
 
   libssh2_session_hostkey
 
@@ -1028,7 +1028,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L25823):**
+  **Call shape [`libssh2_session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L31247):**
 
   ```lm2
   net\ssh\libssh2\session_hostkey(input_session input_len input_type)
@@ -1040,14 +1040,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1ca62bf4663872fe).
 
-- [`net\ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L26310)
+- [`net\ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L31718)
 
   libssh2_userauth_authenticated
 
   **Result:** 0 if not yet authenticated
   1 if already authenticated
 
-  **Call shape [`libssh2_userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L26310):**
+  **Call shape [`libssh2_userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L31718):**
 
   ```lm2
   net\ssh\libssh2\userauth_authenticated(input_session)
@@ -1059,11 +1059,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_dcbe8b7dab6343f5).
 
-- [`net\ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L25772)
+- [`net\ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L31176)
 
   libssh2_userauth_banner
 
-  **Call shape [`libssh2_userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L25772):**
+  **Call shape [`libssh2_userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L31176):**
 
   ```lm2
   net\ssh\libssh2\userauth_banner(input_session input_banner)
@@ -1075,11 +1075,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2f63f6fe3c1e96a0).
 
-- [`net\ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L25397)
+- [`net\ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30915)
 
   libssh2_userauth_hostbased_fromfile_ex Authenticate using a keypair found in the named files
 
-  **Call shape [`libssh2_userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L25397):**
+  **Call shape [`libssh2_userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30915):**
 
   ```lm2
   net\ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase input_hostname input_hostname_len input_local_username input_local_username_len)
@@ -1101,7 +1101,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5c25bd71c5fa0b69).
 
-- [`net\ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L25528)
+- [`net\ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L30865)
 
   Userauth API
 
@@ -1125,7 +1125,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_userauth_list`](../../docs/core_catalog/bindings/net.lm2#L25528):**
+  **Call shape [`libssh2_userauth_list`](../../docs/core_catalog/bindings/net.lm2#L30865):**
 
   ```lm2
   net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
@@ -1157,11 +1157,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_80c74a563918c3b1).
 
-- [`net\ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L25311)
+- [`net\ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30886)
 
   libssh2_userauth_publickey_fromfile_ex Authenticate using a keypair found in the named files
 
-  **Call shape [`libssh2_userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L25311):**
+  **Call shape [`libssh2_userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30886):**
 
   ```lm2
   net\ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase)
@@ -1173,11 +1173,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4c6e8a25c016e258).
 
-- [`net\ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L25422)
+- [`net\ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L30850)
 
   libssh2_userauth_publickey_frommemory Authenticate using a keypair from memory
 
-  **Call shape [`libssh2_userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L25422):**
+  **Call shape [`libssh2_userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L30850):**
 
   ```lm2
   net\ssh\libssh2\userauth_publickey_frommemory(input_session input_username input_username_len input_publickeyfiledata input_publickeyfiledata_len input_privatekeyfiledata input_privatekeyfiledata_len input_passphrase)
@@ -1208,11 +1208,11 @@ Completion operations close an exchange or release resources owned by an object.
 | `agent`, `hosts` | Agent object or known-host collection released by the corresponding free function. |
 | `pkey`, `pkey_list` | List_free releases pkey_list obtained from subsystem pkey; shutdown closes the subsystem itself. |
 
-- [`net\ssh\agent_free`](../../docs/core_catalog/bindings/net.lm2#L26153)
+- [`net\ssh\agent_free`](../../docs/core_catalog/bindings/net.lm2#L31577)
 
   libssh2_agent_free()
 
-  **Call shape [`libssh2_agent_free`](../../docs/core_catalog/bindings/net.lm2#L26153):**
+  **Call shape [`libssh2_agent_free`](../../docs/core_catalog/bindings/net.lm2#L31577):**
 
   ```lm2
   net\ssh\libssh2\agent_free(input_agent)
@@ -1224,7 +1224,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a612651f2d8bd1a7).
 
-- [`net\ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L26216)
+- [`net\ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L31640)
 
   libssh2_knownhost_free()
 
@@ -1248,7 +1248,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L26216):**
+  **Call shape [`libssh2_knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L31640):**
 
   ```lm2
   net\ssh\libssh2\knownhost_free(input_hosts)
@@ -1260,11 +1260,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_16a9392296e547b5).
 
-- [`net\ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L25276)
+- [`net\ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L30685)
 
   libssh2_publickey_list_free Free a previously fetched list of public keys
 
-  **Call shape [`libssh2_publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L25276):**
+  **Call shape [`libssh2_publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L30685):**
 
   ```lm2
   net\ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
@@ -1276,11 +1276,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_12c83ff6bd789d63).
 
-- [`net\ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L26248)
+- [`net\ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31672)
 
   libssh2_publickey_shutdown Shutdown the publickey subsystem
 
-  **Call shape [`libssh2_publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L26248):**
+  **Call shape [`libssh2_publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31672):**
 
   ```lm2
   net\ssh\libssh2\publickey_shutdown(input_pkey)
@@ -1301,7 +1301,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `agent`, `hosts` | Agent object or known-host collection to enumerate; get_identity_path returns the agent socket path. |
 | `prev`, `store` | prev is the previous record, or NULL to start enumeration; store receives the next record. |
 
-- [`net\ssh\agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L24736)
+- [`net\ssh\agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L30135)
 
   libssh2_agent_get_identity()
 
@@ -1309,7 +1309,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   1 if end of public keys
   [negative] on errors
 
-  **Call shape [`libssh2_agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L24736):**
+  **Call shape [`libssh2_agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L30135):**
 
   ```lm2
   net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
@@ -1321,11 +1321,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c8fb2fa8cd8e04e5).
 
-- [`net\ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L26122)
+- [`net\ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L31546)
 
   libssh2_agent_get_identity_path()
 
-  **Call shape [`libssh2_agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L26122):**
+  **Call shape [`libssh2_agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L31546):**
 
   ```lm2
   net\ssh\libssh2\agent_get_identity_path(input_agent)
@@ -1337,7 +1337,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6278d81e00628fa5).
 
-- [`net\ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L25176)
+- [`net\ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L30579)
 
   libssh2_knownhost_get()
 
@@ -1345,7 +1345,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   1 if end of hosts
   [negative] on errors
 
-  **Call shape [`libssh2_knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L25176):**
+  **Call shape [`libssh2_knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L30579):**
 
   ```lm2
   net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
@@ -1363,11 +1363,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `session` is the session associated with the new agent, known-host collection, or public-key subsystem.
 
-- [`net\ssh\agent_init`](../../docs/core_catalog/bindings/net.lm2#L26320)
+- [`net\ssh\agent_init`](../../docs/core_catalog/bindings/net.lm2#L31744)
 
   libssh2_agent_init()
 
-  **Call shape [`libssh2_agent_init`](../../docs/core_catalog/bindings/net.lm2#L26320):**
+  **Call shape [`libssh2_agent_init`](../../docs/core_catalog/bindings/net.lm2#L31744):**
 
   ```lm2
   net\ssh\libssh2\agent_init(input_session)
@@ -1379,7 +1379,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_227f387c01fc0796).
 
-- [`net\ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L26330)
+- [`net\ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L31754)
 
   libssh2_knownhost_init()
 
@@ -1403,7 +1403,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L26330):**
+  **Call shape [`libssh2_knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L31754):**
 
   ```lm2
   net\ssh\libssh2\knownhost_init(input_session)
@@ -1415,11 +1415,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6c838e22d303555a).
 
-- [`net\ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L26340)
+- [`net\ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L31764)
 
   Publickey Subsystem
 
-  **Call shape [`libssh2_publickey_init`](../../docs/core_catalog/bindings/net.lm2#L26340):**
+  **Call shape [`libssh2_publickey_init`](../../docs/core_catalog/bindings/net.lm2#L31764):**
 
   ```lm2
   net\ssh\libssh2\publickey_init(input_session)
@@ -1437,11 +1437,11 @@ Settings control subsequent work; a callback connects an event to an application
 
 `agent` is the agent object; `path` supplies its socket path for the subsequent connection.
 
-- [`net\ssh\agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L24680)
+- [`net\ssh\agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L30104)
 
   libssh2_agent_set_identity_path()
 
-  **Call shape [`libssh2_agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L24680):**
+  **Call shape [`libssh2_agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L30104):**
 
   ```lm2
   net\ssh\libssh2\agent_set_identity_path(input_agent input_path)
@@ -1464,7 +1464,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `channel` is the channel: close starts closing it, wait_closed waits for completion, and free releases the channel object.
 
-- [`net\ssh\channel_close`](../../docs/core_catalog/bindings/net.lm2#L26164)
+- [`net\ssh\channel_close`](../../docs/core_catalog/bindings/net.lm2#L31588)
 
   libssh2_channel_close
 
@@ -1488,7 +1488,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_channel_close`](../../docs/core_catalog/bindings/net.lm2#L26164):**
+  **Call shape [`libssh2_channel_close`](../../docs/core_catalog/bindings/net.lm2#L31588):**
 
   ```lm2
   net\ssh\libssh2\channel_close(input_channel)
@@ -1500,7 +1500,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_29cb60341dd84180).
 
-- [`net\ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L26176)
+- [`net\ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L31600)
 
   libssh2_channel_free
 
@@ -1524,7 +1524,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_channel_free`](../../docs/core_catalog/bindings/net.lm2#L26176):**
+  **Call shape [`libssh2_channel_free`](../../docs/core_catalog/bindings/net.lm2#L31600):**
 
   ```lm2
   net\ssh\libssh2\channel_free(input_channel)
@@ -1536,11 +1536,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f1699f30b1988a24).
 
-- [`net\ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L26200)
+- [`net\ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L31624)
 
   libssh2_channel_wait_closed
 
-  **Call shape [`libssh2_channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L26200):**
+  **Call shape [`libssh2_channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L31624):**
 
   ```lm2
   net\ssh\libssh2\channel_wait_closed(input_channel)
@@ -1566,11 +1566,11 @@ The following methods operate on the selected family’s state and data.
 | `term`, `term_len`, `modes`, `modes_len`, `width`, `height`, `width_px`, `height_px` | PTY takes a terminal name and encoded modes with byte lengths; width/height are columns/rows and width_px/height_px are pixels. |
 | `signame`, `signame_len`, `single_connection`, `auth_proto`, `auth_cookie`, `screen_number` | signame identifies the signal to send. For X11, single_connection limits connections, auth_proto/auth_cookie supplies authentication, and screen_number selects the screen. |
 
-- [`net\ssh\channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L25349)
+- [`net\ssh\channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L30730)
 
   libssh2_channel_direct_streamlocal_ex
 
-  **Call shape [`libssh2_channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L25349):**
+  **Call shape [`libssh2_channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L30730):**
 
   ```lm2
   net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
@@ -1582,11 +1582,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5b4de338abe80f04).
 
-- [`net\ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L25479)
+- [`net\ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L30749)
 
   libssh2_channel_direct_tcpip_ex
 
-  **Call shape [`libssh2_channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L25479):**
+  **Call shape [`libssh2_channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L30749):**
 
   ```lm2
   net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
@@ -1598,11 +1598,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_0d07ae9c9df07499).
 
-- [`net\ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L26170)
+- [`net\ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L31594)
 
   libssh2_channel_eof
 
-  **Call shape [`libssh2_channel_eof`](../../docs/core_catalog/bindings/net.lm2#L26170):**
+  **Call shape [`libssh2_channel_eof`](../../docs/core_catalog/bindings/net.lm2#L31594):**
 
   ```lm2
   net\ssh\libssh2\channel_eof(input_channel)
@@ -1614,11 +1614,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4bbed693c5d12453).
 
-- [`net\ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L24906)
+- [`net\ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L30286)
 
   libssh2_channel_flush_ex
 
-  **Call shape [`libssh2_channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L24906):**
+  **Call shape [`libssh2_channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L30286):**
 
   ```lm2
   net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
@@ -1630,11 +1630,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c7a3771913413b26).
 
-- [`net\ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L26237)
+- [`net\ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L31661)
 
   libssh2_channel_forward_accept
 
-  **Call shape [`libssh2_channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L26237):**
+  **Call shape [`libssh2_channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L31661):**
 
   ```lm2
   net\ssh\libssh2\channel_forward_accept(input_listener)
@@ -1646,11 +1646,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a7569e0363015ed4).
 
-- [`net\ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L26227)
+- [`net\ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L31651)
 
   libssh2_channel_forward_cancel
 
-  **Call shape [`libssh2_channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L26227):**
+  **Call shape [`libssh2_channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L31651):**
 
   ```lm2
   net\ssh\libssh2\channel_forward_cancel(input_listener)
@@ -1662,11 +1662,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_84ab3728bf1adf4e).
 
-- [`net\ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L25368)
+- [`net\ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L30789)
 
   libssh2_channel_forward_listen_ex
 
-  **Call shape [`libssh2_channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L25368):**
+  **Call shape [`libssh2_channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L30789):**
 
   ```lm2
   net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
@@ -1688,11 +1688,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a327227147429239).
 
-- [`net\ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L24894)
+- [`net\ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L30274)
 
   libssh2_channel_handle_extended_data2
 
-  **Call shape [`libssh2_channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L24894):**
+  **Call shape [`libssh2_channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L30274):**
 
   ```lm2
   net\ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
@@ -1704,11 +1704,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_efdfa59577d4b8a1).
 
-- [`net\ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L25445)
+- [`net\ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30938)
 
   Returned by any function that would block during a read/write operation
 
-  **Call shape [`libssh2_channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L25445):**
+  **Call shape [`libssh2_channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30938):**
 
   ```lm2
   net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
@@ -1720,11 +1720,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_8795cf0e3701a886).
 
-- [`net\ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L24782)
+- [`net\ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L30193)
 
   libssh2_channel_process_startup
 
-  **Call shape [`libssh2_channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L24782):**
+  **Call shape [`libssh2_channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L30193):**
 
   ```lm2
   net\ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
@@ -1736,11 +1736,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_ae41489e08b6da18).
 
-- [`net\ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L24977)
+- [`net\ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30357)
 
   libssh2_channel_read_ex
 
-  **Call shape [`libssh2_channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L24977):**
+  **Call shape [`libssh2_channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30357):**
 
   ```lm2
   net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
@@ -1762,11 +1762,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6aca0076577e2710).
 
-- [`net\ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L24858)
+- [`net\ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L30424)
 
   libssh2_channel_receive_window_adjust2
 
-  **Call shape [`libssh2_channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L24858):**
+  **Call shape [`libssh2_channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L30424):**
 
   ```lm2
   net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
@@ -1778,11 +1778,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_557b5bc57d5cd720).
 
-- [`net\ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L24763)
+- [`net\ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L30238)
 
   libssh2_channel_request_pty_ex Duh... Request a PTY
 
-  **Call shape [`libssh2_channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L24763):**
+  **Call shape [`libssh2_channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L30238):**
 
   ```lm2
   net\ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len input_modes input_modes_len input_width input_height input_width_px input_height_px)
@@ -1794,11 +1794,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d46838c0bd6285d1).
 
-- [`net\ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L26194)
+- [`net\ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L31618)
 
   libssh2_channel_send_eof
 
-  **Call shape [`libssh2_channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L26194):**
+  **Call shape [`libssh2_channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L31618):**
 
   ```lm2
   net\ssh\libssh2\channel_send_eof(input_channel)
@@ -1810,9 +1810,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c7dea1e9c895aacf).
 
-- [`net\ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L24814)
+- [`net\ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L30174)
 
-  **Call shape [`libssh2_channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L24814):**
+  **Call shape [`libssh2_channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L30174):**
 
   ```lm2
   net\ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
@@ -1824,11 +1824,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_617e229cdc8a9574).
 
-- [`net\ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L26206)
+- [`net\ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L31630)
 
   libssh2_channel_wait_eof
 
-  **Call shape [`libssh2_channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L26206):**
+  **Call shape [`libssh2_channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L31630):**
 
   ```lm2
   net\ssh\libssh2\channel_wait_eof(input_channel)
@@ -1840,9 +1840,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f4f7fb14a0a26456).
 
-- [`net\ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L24828)
+- [`net\ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30407)
 
-  **Call shape [`libssh2_channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L24828):**
+  **Call shape [`libssh2_channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30407):**
 
   ```lm2
   net\ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_window_size_initial)
@@ -1854,11 +1854,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_00a091b3db677d48).
 
-- [`net\ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L24841)
+- [`net\ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30393)
 
   libssh2_channel_window_write_ex
 
-  **Call shape [`libssh2_channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L24841):**
+  **Call shape [`libssh2_channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30393):**
 
   ```lm2
   net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
@@ -1870,11 +1870,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_98c75183f8d2440e).
 
-- [`net\ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L24942)
+- [`net\ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30322)
 
   libssh2_channel_write_ex
 
-  **Call shape [`libssh2_channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L24942):**
+  **Call shape [`libssh2_channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30322):**
 
   ```lm2
   net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
@@ -1886,11 +1886,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_33ed26c8697e55d6).
 
-- [`net\ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L24925)
+- [`net\ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L30305)
 
   libssh2_channel_x11_req_ex Request X11 forwarding
 
-  **Call shape [`libssh2_channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L24925):**
+  **Call shape [`libssh2_channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L30305):**
 
   ```lm2
   net\ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_auth_proto input_auth_cookie input_screen_number)
@@ -1902,11 +1902,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_313bc317232d20b7).
 
-- [`net\ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L24882)
+- [`net\ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L30262)
 
   libssh2_poll_channel_read
 
-  **Call shape [`libssh2_poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L24882):**
+  **Call shape [`libssh2_poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L30262):**
 
   ```lm2
   net\ssh\libssh2\poll_channel_read(input_channel input_extended)
@@ -1928,7 +1928,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `exitsignal`, `exitsignal_len`, `errmsg`, `errmsg_len`, `langtag`, `langtag_len` | Outputs receive the exit signal, error description, and language with separate byte lengths. |
 | `width`, `height`, `width_px`, `height_px` | Request_pty_size changes terminal dimensions: columns/rows and optional pixel dimensions. |
 
-- [`net\ssh\channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L25000)
+- [`net\ssh\channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L30380)
 
   libssh2_channel_get_exit_signal
 
@@ -1952,7 +1952,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L25000):**
+  **Call shape [`libssh2_channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L30380):**
 
   ```lm2
   net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
@@ -1964,7 +1964,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c869d83719fe01ea).
 
-- [`net\ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L26182)
+- [`net\ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L31606)
 
   libssh2_channel_get_exit_status
 
@@ -1988,7 +1988,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L26182):**
+  **Call shape [`libssh2_channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L31606):**
 
   ```lm2
   net\ssh\libssh2\channel_get_exit_status(input_channel)
@@ -2000,9 +2000,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_8c6a767239004f0c).
 
-- [`net\ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L24960)
+- [`net\ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L30340)
 
-  **Call shape [`libssh2_channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L24960):**
+  **Call shape [`libssh2_channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L30340):**
 
   ```lm2
   net\ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_height input_width_px input_height_px)
@@ -2014,11 +2014,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b28aafd557264b20).
 
-- [`net\ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L26391)
+- [`net\ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L31805)
 
   libssh2_sftp_get_channel Return the channel of sftp, then caller can control the channel's behavior.
 
-  **Call shape [`libssh2_sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L26391):**
+  **Call shape [`libssh2_sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L31805):**
 
   ```lm2
   net\ssh\libssh2\sftp_get_channel(input_sftp)
@@ -2039,11 +2039,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `channel`, `blocking` | Channel and blocking-mode flag; the mode is associated with the session containing the channel. |
 | `varname`, `varname_len`, `value`, `value_len` | Remote-process environment variable name and value, each with its byte length. |
 
-- [`net\ssh\channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L24870)
+- [`net\ssh\channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30250)
 
   libssh2_channel_set_blocking
 
-  **Call shape [`libssh2_channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L24870):**
+  **Call shape [`libssh2_channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30250):**
 
   ```lm2
   net\ssh\libssh2\channel_set_blocking(input_channel input_blocking)
@@ -2055,11 +2055,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_076f159eff9774af).
 
-- [`net\ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L24800)
+- [`net\ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L30211)
 
   libssh2_channel_setenv_ex
 
-  **Call shape [`libssh2_channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L24800):**
+  **Call shape [`libssh2_channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L30211):**
 
   ```lm2
   net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
@@ -2099,11 +2099,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f28f18025ebd8d5b).
 
-- [`net\ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L25460)
+- [`net\ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L30825)
 
   Use libssh2_scp_recv2() for large (> 2GB) file support on windows
 
-  **Call shape [`libssh2_scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L25460):**
+  **Call shape [`libssh2_scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L30825):**
 
   ```lm2
   net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
@@ -2115,11 +2115,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_10b582d6f0c5d488).
 
-- [`net\ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L25332)
+- [`net\ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L30770)
 
   libssh2_scp_send64
 
-  **Call shape [`libssh2_scp_send64`](../../docs/core_catalog/bindings/net.lm2#L25332):**
+  **Call shape [`libssh2_scp_send64`](../../docs/core_catalog/bindings/net.lm2#L30770):**
 
   ```lm2
   net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
@@ -2131,11 +2131,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f7c5ff43bfaa6a6e).
 
-- [`net\ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L25500)
+- [`net\ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L30810)
 
   libssh2_scp_send_ex
 
-  **Call shape [`libssh2_scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L25500):**
+  **Call shape [`libssh2_scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L30810):**
 
   ```lm2
   net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
@@ -2147,7 +2147,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_bdd56adb547cf008).
 
-- [`net\ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L26285)
+- [`net\ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L31693)
 
   libssh2_session_block_directions
 
@@ -2171,7 +2171,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L26285):**
+  **Call shape [`libssh2_session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L31693):**
 
   ```lm2
   net\ssh\libssh2\session_block_directions(input_session)
@@ -2183,11 +2183,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_155648a6f97585a5).
 
-- [`net\ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L25865)
+- [`net\ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L31289)
 
   libssh2_sftp_fstat_ex Get or Set stat on a file
 
-  **Call shape [`libssh2_sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L25865):**
+  **Call shape [`libssh2_sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L31289):**
 
   ```lm2
   net\ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
@@ -2199,11 +2199,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_bcd4fd3e5b3d0d83).
 
-- [`net\ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L25879)
+- [`net\ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L31303)
 
   libssh2_sftp_fstatvfs Get filesystem space and inode utilization (requires fstatvfs@openssh.com support on the server)
 
-  **Call shape [`libssh2_sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L25879):**
+  **Call shape [`libssh2_sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L31303):**
 
   ```lm2
   net\ssh\libssh2\sftp_fstatvfs(input_handle input_st)
@@ -2215,11 +2215,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4271df1d8bf7937a).
 
-- [`net\ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L26418)
+- [`net\ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L31832)
 
   libssh2_sftp_fsync Commit data on the handle to disk.
 
-  **Call shape [`libssh2_sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L26418):**
+  **Call shape [`libssh2_sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L31832):**
 
   ```lm2
   net\ssh\libssh2\sftp_fsync(input_handle)
@@ -2231,7 +2231,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_e5b955b2b6204c5a).
 
-- [`net\ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L26371)
+- [`net\ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L31815)
 
   libssh2_sftp_last_error Returns the last error code reported by SFTP
 
@@ -2255,7 +2255,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L26371):**
+  **Call shape [`libssh2_sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L31815):**
 
   ```lm2
   net\ssh\libssh2\sftp_last_error(input_sftp)
@@ -2267,11 +2267,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2179e8f3ca5e952b).
 
-- [`net\ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L25952)
+- [`net\ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31476)
 
   libssh2_sftp_mkdir_ex Create an SFTP directory
 
-  **Call shape [`libssh2_sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L25952):**
+  **Call shape [`libssh2_sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31476):**
 
   ```lm2
   net\ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
@@ -2283,11 +2283,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4b193c5b48d3f857).
 
-- [`net\ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L26057)
+- [`net\ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L31518)
 
   File / Directory Ops
 
-  **Call shape [`libssh2_sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L26057):**
+  **Call shape [`libssh2_sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L31518):**
 
   ```lm2
   net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
@@ -2299,11 +2299,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_447cc4fe1e29752f).
 
-- [`net\ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L25975)
+- [`net\ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L31390)
 
   libssh2_sftp_open_ex_r
 
-  **Call shape [`libssh2_sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L25975):**
+  **Call shape [`libssh2_sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L31390):**
 
   ```lm2
   net\ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len input_flags input_mode input_open_type input_attrs)
@@ -2315,11 +2315,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_85130bc48d4a9b2e).
 
-- [`net\ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L26036)
+- [`net\ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31349)
 
   libssh2_sftp_posix_rename_ex Rename a file on the remote server using the posix-rename@openssh.com extension.
 
-  **Call shape [`libssh2_sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L26036):**
+  **Call shape [`libssh2_sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31349):**
 
   ```lm2
   net\ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len)
@@ -2331,7 +2331,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_825dc0350b0b3808).
 
-- [`net\ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L25894)
+- [`net\ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L31318)
 
   libssh2_sftp_read Read from an SFTP file handle
 
@@ -2355,7 +2355,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_sftp_read`](../../docs/core_catalog/bindings/net.lm2#L25894):**
+  **Call shape [`libssh2_sftp_read`](../../docs/core_catalog/bindings/net.lm2#L31318):**
 
   ```lm2
   net\ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
@@ -2375,11 +2375,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_57278a8942ada1d9).
 
-- [`net\ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L26017)
+- [`net\ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31440)
 
   Miscellaneous Ops
 
-  **Call shape [`libssh2_sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L26017):**
+  **Call shape [`libssh2_sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31440):**
 
   ```lm2
   net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
@@ -2391,11 +2391,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_0a968e5e684d38e2).
 
-- [`net\ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L25935)
+- [`net\ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31419)
 
   libssh2_sftp_rmdir_ex Remove a directory
 
-  **Call shape [`libssh2_sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L25935):**
+  **Call shape [`libssh2_sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31419):**
 
   ```lm2
   net\ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
@@ -2407,11 +2407,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4ad12504d74337fe).
 
-- [`net\ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L25906)
+- [`net\ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L31330)
 
   libssh2_sftp_seek Set the read/write pointer to an arbitrary position within the file
 
-  **Call shape [`libssh2_sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L25906):**
+  **Call shape [`libssh2_sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L31330):**
 
   ```lm2
   net\ssh\libssh2\sftp_seek(input_handle input_offset)
@@ -2423,11 +2423,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b6a32bd3b0c4746a).
 
-- [`net\ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L25835)
+- [`net\ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L31274)
 
   libssh2_sftp_seek64 Set the read/write pointer to an arbitrary position within the file
 
-  **Call shape [`libssh2_sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L25835):**
+  **Call shape [`libssh2_sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L31274):**
 
   ```lm2
   net\ssh\libssh2\sftp_seek64(input_handle input_offset)
@@ -2439,11 +2439,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5d90aa1cc207e87c).
 
-- [`net\ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L26094)
+- [`net\ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L31459)
 
   libssh2_sftp_stat_ex Stat a file or symbolic link
 
-  **Call shape [`libssh2_sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L26094):**
+  **Call shape [`libssh2_sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L31459):**
 
   ```lm2
   net\ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_type input_attrs)
@@ -2455,11 +2455,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5ba3b6e6b339c446).
 
-- [`net\ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L26075)
+- [`net\ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L31367)
 
   libssh2_sftp_statvfs_ex Get filesystem space and inode utilization (requires statvfs@openssh.com support on the server)
 
-  **Call shape [`libssh2_sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L26075):**
+  **Call shape [`libssh2_sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L31367):**
 
   ```lm2
   net\ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
@@ -2471,11 +2471,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_84afa6da9808c7ce).
 
-- [`net\ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L25996)
+- [`net\ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31497)
 
   libssh2_sftp_symlink_ex Read or set a symlink
 
-  **Call shape [`libssh2_sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L25996):**
+  **Call shape [`libssh2_sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31497):**
 
   ```lm2
   net\ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_target input_target_len input_link_type)
@@ -2487,11 +2487,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a3007cba8463940d).
 
-- [`net\ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L26428)
+- [`net\ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L31852)
 
   libssh2_sftp_tell Return the current read/write pointer's offset
 
-  **Call shape [`libssh2_sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L26428):**
+  **Call shape [`libssh2_sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L31852):**
 
   ```lm2
   net\ssh\libssh2\sftp_tell(input_handle)
@@ -2503,11 +2503,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_94d3e65703ee3026).
 
-- [`net\ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L26402)
+- [`net\ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L31842)
 
   libssh2_sftp_tell64 Return the current read/write pointer's offset
 
-  **Call shape [`libssh2_sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L26402):**
+  **Call shape [`libssh2_sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L31842):**
 
   ```lm2
   net\ssh\libssh2\sftp_tell64(input_handle)
@@ -2519,11 +2519,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b507f35658462b24).
 
-- [`net\ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L25921)
+- [`net\ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31405)
 
   libssh2_sftp_unlink_ex Delete a file from the remote server
 
-  **Call shape [`libssh2_sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L25921):**
+  **Call shape [`libssh2_sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31405):**
 
   ```lm2
   net\ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
@@ -2535,11 +2535,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c5b364146b72541b).
 
-- [`net\ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L25850)
+- [`net\ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L31262)
 
   libssh2_sftp_write Write data to a file handle
 
-  **Call shape [`libssh2_sftp_write`](../../docs/core_catalog/bindings/net.lm2#L25850):**
+  **Call shape [`libssh2_sftp_write`](../../docs/core_catalog/bindings/net.lm2#L31262):**
 
   ```lm2
   net\ssh\libssh2\sftp_write(input_handle input_buffer input_count)
@@ -2557,11 +2557,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `handle` is the file/directory to close; `sftp` is the file-transfer subsystem to shut down.
 
-- [`net\ssh\sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L26412)
+- [`net\ssh\sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L31826)
 
   libssh2_sftp_close_handle
 
-  **Call shape [`libssh2_sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L26412):**
+  **Call shape [`libssh2_sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L31826):**
 
   ```lm2
   net\ssh\libssh2\sftp_close_handle(input_handle)
@@ -2573,7 +2573,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_e16496f5ee64722b).
 
-- [`net\ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L26381)
+- [`net\ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31795)
 
   libssh2_sftp_shutdown Shutsdown the SFTP subsystem
 
@@ -2597,7 +2597,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L26381):**
+  **Call shape [`libssh2_sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31795):**
 
   ```lm2
   net\ssh\libssh2\sftp_shutdown(input_sftp)
@@ -2615,7 +2615,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `session` is the established SSH session in which the SFTP subsystem is created.
 
-- [`net\ssh\sftp_init`](../../docs/core_catalog/bindings/net.lm2#L26350)
+- [`net\ssh\sftp_init`](../../docs/core_catalog/bindings/net.lm2#L31774)
 
   SFTP API
 
@@ -2639,7 +2639,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_sftp_init`](../../docs/core_catalog/bindings/net.lm2#L26350):**
+  **Call shape [`libssh2_sftp_init`](../../docs/core_catalog/bindings/net.lm2#L31774):**
 
   ```lm2
   net\ssh\libssh2\sftp_init(input_session)
@@ -2674,11 +2674,11 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cdf0133956abeb3e).
 
-- [`net\ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L25791)
+- [`net\ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L31212)
 
   DEPRECATED
 
-  **Call shape [`libssh2_base64_decode`](../../docs/core_catalog/bindings/net.lm2#L25791):**
+  **Call shape [`libssh2_base64_decode`](../../docs/core_catalog/bindings/net.lm2#L31212):**
 
   ```lm2
   net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
@@ -2690,9 +2690,9 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cf3ddf31bace3461).
 
-- [`net\ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L26103)
+- [`net\ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L31527)
 
-  **Call shape [`libssh2_crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L26103):**
+  **Call shape [`libssh2_crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L31527):**
 
   ```lm2
   net\ssh\libssh2\crypto_engine()
@@ -2704,7 +2704,7 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d2ae6c00b02086bd).
 
-- [`net\ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L26111)
+- [`net\ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L31535)
 
   libssh2_exit()
 
@@ -2728,7 +2728,7 @@ Settings determine operating mode; error codes and text describe session-operati
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_exit`](../../docs/core_catalog/bindings/net.lm2#L26111):**
+  **Call shape [`libssh2_exit`](../../docs/core_catalog/bindings/net.lm2#L31535):**
 
   ```lm2
   net\ssh\libssh2\exit()
@@ -2740,11 +2740,11 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1b35217636878d6a).
 
-- [`net\ssh\free`](../../docs/core_catalog/bindings/net.lm2#L25732)
+- [`net\ssh\free`](../../docs/core_catalog/bindings/net.lm2#L31136)
 
   libssh2_free()
 
-  **Call shape [`libssh2_free`](../../docs/core_catalog/bindings/net.lm2#L25732):**
+  **Call shape [`libssh2_free`](../../docs/core_catalog/bindings/net.lm2#L31136):**
 
   ```lm2
   net\ssh\libssh2\free(input_session input_ptr)
@@ -2756,7 +2756,7 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_09cc2e799c91c792).
 
-- [`net\ssh\init`](../../docs/core_catalog/bindings/net.lm2#L24659)
+- [`net\ssh\init`](../../docs/core_catalog/bindings/net.lm2#L30003)
 
   libssh2_init()
 
@@ -2780,7 +2780,7 @@ Settings determine operating mode; error codes and text describe session-operati
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_init`](../../docs/core_catalog/bindings/net.lm2#L24659):**
+  **Call shape [`libssh2_init`](../../docs/core_catalog/bindings/net.lm2#L30003):**
 
   ```lm2
   net\ssh\libssh2\init(input_flags)
@@ -2792,11 +2792,11 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d2e2a72555aba9ee).
 
-- [`net\ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L25204)
+- [`net\ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L30628)
 
   libssh2_poll
 
-  **Call shape [`libssh2_poll`](../../docs/core_catalog/bindings/net.lm2#L25204):**
+  **Call shape [`libssh2_poll`](../../docs/core_catalog/bindings/net.lm2#L30628):**
 
   ```lm2
   net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
@@ -2808,9 +2808,9 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_11a50de4e7a9fece).
 
-- [`net\ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L25548)
+- [`net\ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L31232)
 
-  **Call shape [`libssh2_sign_sk`](../../docs/core_catalog/bindings/net.lm2#L25548):**
+  **Call shape [`libssh2_sign_sk`](../../docs/core_catalog/bindings/net.lm2#L31232):**
 
   ```lm2
   net\ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_data_len input_abstract)
@@ -2822,7 +2822,7 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_bab9f4e3f5f3c953).
 
-- [`net\ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L25580)
+- [`net\ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L30951)
 
   NOTE NOTE NOTE libssh2_trace() has no function in builds that aren't built with debug enabled
 
@@ -2846,7 +2846,7 @@ Settings determine operating mode; error codes and text describe session-operati
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-  **Call shape [`libssh2_trace`](../../docs/core_catalog/bindings/net.lm2#L25580):**
+  **Call shape [`libssh2_trace`](../../docs/core_catalog/bindings/net.lm2#L30951):**
 
   ```lm2
   net\ssh\libssh2\trace(input_session input_bitmask)
@@ -2858,9 +2858,9 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b2920da4f2ecf27d).
 
-- [`net\ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L25746)
+- [`net\ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L31150)
 
-  **Call shape [`libssh2_trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L25746):**
+  **Call shape [`libssh2_trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L31150):**
 
   ```lm2
   net\ssh\libssh2\trace_sethandler(input_session input_context input_callback)
@@ -2872,9 +2872,9 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d3d7d932e64b5a15).
 
-- [`net\ssh\version`](../../docs/core_catalog/bindings/net.lm2#L24668)
+- [`net\ssh\version`](../../docs/core_catalog/bindings/net.lm2#L30012)
 
-  **Call shape [`libssh2_version`](../../docs/core_catalog/bindings/net.lm2#L24668):**
+  **Call shape [`libssh2_version`](../../docs/core_catalog/bindings/net.lm2#L30012):**
 
   ```lm2
   net\ssh\libssh2\version(input_req_version_num)

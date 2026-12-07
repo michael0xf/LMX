@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/media_dr_wav.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [audio](../bindings/audio.lm2#L2325).
+Адаптеры: [audio](../bindings/audio.lm2#L2886).
 
 Версия: `0.14.7`.
 Записей: **260**; кандидатов вызова: **94**; scalar prototypes: **0**.

@@ -13,13 +13,13 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 
 ```c
 SPNG_API void spng_ctx_free ( spng_ctx * ctx )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -41,7 +41,7 @@ const char *color_type_str(enum spng_color_type color_type)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_ctx_free`](../image.lm2#L60897):**
+**Форма вызова [`spng_ctx_free`](../image.lm2#L68317):**
 
 ```lm2
 image\libspng\spng_ctx_free(input_ctx)
@@ -63,11 +63,13 @@ image\libspng\spng_ctx_free(input_ctx)
 |---|---|---|
 | `flags` | `int` | — |
 
+**Тип результата LMX:** `@spng_ctx`.
+
 ```c
 SPNG_API spng_ctx * spng_ctx_new ( int flags )
 ```
 
-**Native result:** `spng_ctx *`.
+**Нативный результат:** `spng_ctx *`.
 
 **Фрагмент исходного примера:**
 
@@ -89,7 +91,7 @@ spng_set_option(ctx, SPNG_ENCODE_TO_BUFFER, 1);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_ctx_new`](../image.lm2#L60195):**
+**Форма вызова [`spng_ctx_new`](../image.lm2#L67615):**
 
 ```lm2
 image\libspng\spng_ctx_new(input_flags)
@@ -109,16 +111,18 @@ image\libspng\spng_ctx_new(input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alloc` | `c.lmx_graphics_libspng_struct_spng_alloc_65559f71ec` | — |
+| `alloc` | `@struct_spng_alloc` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `@spng_ctx`.
 
 ```c
 SPNG_API spng_ctx * spng_ctx_new2 ( struct spng_alloc * alloc , int flags )
 ```
 
-**Native result:** `spng_ctx *`.
+**Нативный результат:** `spng_ctx *`.
 
-**Форма вызова [`spng_ctx_new2`](../image.lm2#L60207):**
+**Форма вызова [`spng_ctx_new2`](../image.lm2#L68285):**
 
 ```lm2
 image\libspng\spng_ctx_new2(input_alloc input_flags)
@@ -138,15 +142,17 @@ image\libspng\spng_ctx_new2(input_alloc input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_decode_chunks ( spng_ctx * ctx )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_decode_chunks`](../image.lm2#L60884):**
+**Форма вызова [`spng_decode_chunks`](../image.lm2#L68304):**
 
 ```lm2
 image\libspng\spng_decode_chunks(input_ctx)
@@ -166,11 +172,13 @@ image\libspng\spng_decode_chunks(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `out` | `@` | — |
 | `len` | `size_t` | — |
 | `fmt` | `int` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_decode_image ( spng_ctx * ctx , void * out , size_t len , int fmt , int flags )
@@ -178,7 +186,7 @@ SPNG_API int spng_decode_image ( spng_ctx * ctx , void * out , size_t len , int 
 
 Декодировать
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -200,7 +208,7 @@ if(ret)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_decode_image`](../image.lm2#L60747):**
+**Форма вызова [`spng_decode_image`](../image.lm2#L67796):**
 
 ```lm2
 image\libspng\spng_decode_image(input_ctx input_out input_len input_fmt input_flags)
@@ -218,15 +226,17 @@ image\libspng\spng_decode_image(input_ctx input_out input_len input_fmt input_fl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `out` | `@` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_decode_row ( spng_ctx * ctx , void * out , size_t len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -248,7 +258,7 @@ if(ret != SPNG_EOI)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_decode_row`](../image.lm2#L60720):**
+**Форма вызова [`spng_decode_row`](../image.lm2#L67769):**
 
 ```lm2
 image\libspng\spng_decode_row(input_ctx input_out input_len)
@@ -268,9 +278,11 @@ image\libspng\spng_decode_row(input_ctx input_out input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `out` | `@` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_decode_scanline ( spng_ctx * ctx , void * out , size_t len )
@@ -278,9 +290,9 @@ SPNG_API int spng_decode_scanline ( spng_ctx * ctx , void * out , size_t len )
 
 Прогрессивное декодирование
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_decode_scanline`](../image.lm2#L60728):**
+**Форма вызова [`spng_decode_scanline`](../image.lm2#L67777):**
 
 ```lm2
 image\libspng\spng_decode_scanline(input_ctx input_out input_len)
@@ -298,15 +310,17 @@ image\libspng\spng_decode_scanline(input_ctx input_out input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `fmt` | `int` | — |
 | `len` | `@size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_decoded_image_size ( spng_ctx * ctx , int fmt , size_t * len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -328,7 +342,7 @@ if(image == NULL) goto error;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_decoded_image_size`](../image.lm2#L60706):**
+**Форма вызова [`spng_decoded_image_size`](../image.lm2#L67743):**
 
 ```lm2
 image\libspng\spng_decoded_image_size(input_ctx input_fmt input_len)
@@ -348,15 +362,17 @@ image\libspng\spng_decoded_image_size(input_ctx input_fmt input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_encode_chunks ( spng_ctx * ctx )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_encode_chunks`](../image.lm2#L60889):**
+**Форма вызова [`spng_encode_chunks`](../image.lm2#L68309):**
 
 ```lm2
 image\libspng\spng_encode_chunks(input_ctx)
@@ -376,11 +392,13 @@ image\libspng\spng_encode_chunks(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `img` | `c.lmx_graphics_libspng_readonly_void_6e8e2c5dba` | — |
+| `ctx` | `@spng_ctx` | — |
+| `img` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
 | `fmt` | `int` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_encode_image ( spng_ctx * ctx , const void * img , size_t len , int fmt , int flags )
@@ -388,7 +406,7 @@ SPNG_API int spng_encode_image ( spng_ctx * ctx , const void * img , size_t len 
 
 Кодировать
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -410,7 +428,7 @@ if(ret)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_encode_image`](../image.lm2#L60295):**
+**Форма вызова [`spng_encode_image`](../image.lm2#L67675):**
 
 ```lm2
 image\libspng\spng_encode_image(input_ctx input_img input_len input_fmt input_flags)
@@ -428,17 +446,19 @@ image\libspng\spng_encode_image(input_ctx input_img input_len input_fmt input_fl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `row` | `c.lmx_graphics_libspng_readonly_void_6e8e2c5dba` | — |
+| `ctx` | `@spng_ctx` | — |
+| `row` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_encode_row ( spng_ctx * ctx , const void * row , size_t len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_encode_row`](../image.lm2#L60262):**
+**Форма вызова [`spng_encode_row`](../image.lm2#L67642):**
 
 ```lm2
 image\libspng\spng_encode_row(input_ctx input_row input_len)
@@ -458,9 +478,11 @@ image\libspng\spng_encode_row(input_ctx input_row input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `scanline` | `c.lmx_graphics_libspng_readonly_void_6e8e2c5dba` | — |
+| `ctx` | `@spng_ctx` | — |
+| `scanline` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_encode_scanline ( spng_ctx * ctx , const void * scanline , size_t len )
@@ -468,9 +490,9 @@ SPNG_API int spng_encode_scanline ( spng_ctx * ctx , const void * scanline , siz
 
 Прогрессивное кодирование
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_encode_scanline`](../image.lm2#L60276):**
+**Форма вызова [`spng_encode_scanline`](../image.lm2#L67656):**
 
 ```lm2
 image\libspng\spng_encode_scanline(input_ctx input_scanline input_len)
@@ -488,16 +510,18 @@ image\libspng\spng_encode_scanline(input_ctx input_scanline input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `bkgd` | `c.lmx_graphics_libspng_struct_spng_bkgd_f0085a28ae` | — |
+| `ctx` | `@spng_ctx` | — |
+| `bkgd` | `@struct_spng_bkgd` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_bkgd`](../image.lm2#L60307):**
+**Форма вызова [`spng_get_bkgd`](../image.lm2#L67862):**
 
 ```lm2
 image\libspng\spng_get_bkgd(input_ctx input_bkgd)
@@ -517,16 +541,18 @@ image\libspng\spng_get_bkgd(input_ctx input_bkgd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `chrm` | `c.lmx_graphics_libspng_struct_spng_chrm_fb484e9445` | — |
+| `ctx` | `@spng_ctx` | — |
+| `chrm` | `@struct_spng_chrm` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_chrm`](../image.lm2#L60325):**
+**Форма вызова [`spng_get_chrm`](../image.lm2#L67880):**
 
 ```lm2
 image\libspng\spng_get_chrm(input_ctx input_chrm)
@@ -546,16 +572,18 @@ image\libspng\spng_get_chrm(input_ctx input_chrm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `chrm_int` | `c.lmx_graphics_libspng_struct_spng_chrm_int_556bab73ae` | — |
+| `ctx` | `@spng_ctx` | — |
+| `chrm_int` | `@struct_spng_chrm_int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_int )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_chrm_int`](../image.lm2#L60343):**
+**Форма вызова [`spng_get_chrm_int`](../image.lm2#L67898):**
 
 ```lm2
 image\libspng\spng_get_chrm_int(input_ctx input_chrm_int)
@@ -575,17 +603,19 @@ image\libspng\spng_get_chrm_int(input_ctx input_chrm_int)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `chunk_size` | `@size_t` | — |
 | `cache_size` | `@size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_chunk_limits ( spng_ctx * ctx , size_t * chunk_size , size_t * cache_size )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_chunk_limits`](../image.lm2#L60851):**
+**Форма вызова [`spng_get_chunk_limits`](../image.lm2#L67836):**
 
 ```lm2
 image\libspng\spng_get_chunk_limits(input_ctx input_chunk_size input_cache_size)
@@ -605,16 +635,18 @@ image\libspng\spng_get_chunk_limits(input_ctx input_chunk_size input_cache_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `exif` | `c.lmx_graphics_libspng_struct_spng_exif_cc12ae68ed` | — |
+| `ctx` | `@spng_ctx` | — |
+| `exif` | `@struct_spng_exif` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_exif ( spng_ctx * ctx , struct spng_exif * exif )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_exif`](../image.lm2#L60361):**
+**Форма вызова [`spng_get_exif`](../image.lm2#L67916):**
 
 ```lm2
 image\libspng\spng_get_exif(input_ctx input_exif)
@@ -634,16 +666,18 @@ image\libspng\spng_get_exif(input_ctx input_exif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `gamma` | `@double` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_gama ( spng_ctx * ctx , double * gamma )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_gama`](../image.lm2#L60823):**
+**Форма вызова [`spng_get_gama`](../image.lm2#L67808):**
 
 ```lm2
 image\libspng\spng_get_gama(input_ctx input_gamma)
@@ -663,16 +697,18 @@ image\libspng\spng_get_gama(input_ctx input_gamma)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `gama_int` | `@c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `gama_int` | `@uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_gama_int ( spng_ctx * ctx , uint32_t * gama_int )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_gama_int`](../image.lm2#L60785):**
+**Форма вызова [`spng_get_gama_int`](../image.lm2#L68195):**
 
 ```lm2
 image\libspng\spng_get_gama_int(input_ctx input_gama_int)
@@ -692,16 +728,18 @@ image\libspng\spng_get_gama_int(input_ctx input_gama_int)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `hist` | `c.lmx_graphics_libspng_struct_spng_hist_8ba768fca5` | — |
+| `ctx` | `@spng_ctx` | — |
+| `hist` | `@struct_spng_hist` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_hist ( spng_ctx * ctx , struct spng_hist * hist )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_hist`](../image.lm2#L60379):**
+**Форма вызова [`spng_get_hist`](../image.lm2#L67934):**
 
 ```lm2
 image\libspng\spng_get_hist(input_ctx input_hist)
@@ -721,16 +759,18 @@ image\libspng\spng_get_hist(input_ctx input_hist)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `iccp` | `c.lmx_graphics_libspng_struct_spng_iccp_9ace9384f7` | — |
+| `ctx` | `@spng_ctx` | — |
+| `iccp` | `@struct_spng_iccp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_iccp`](../image.lm2#L60397):**
+**Форма вызова [`spng_get_iccp`](../image.lm2#L67952):**
 
 ```lm2
 image\libspng\spng_get_iccp(input_ctx input_iccp)
@@ -750,14 +790,16 @@ image\libspng\spng_get_iccp(input_ctx input_iccp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `ihdr` | `c.lmx_graphics_libspng_struct_spng_ihdr_b740daceab` | — |
+| `ctx` | `@spng_ctx` | — |
+| `ihdr` | `@struct_spng_ihdr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_ihdr ( spng_ctx * ctx , struct spng_ihdr * ihdr )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -779,7 +821,7 @@ if(ret)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_get_ihdr`](../image.lm2#L60415):**
+**Форма вызова [`spng_get_ihdr`](../image.lm2#L67970):**
 
 ```lm2
 image\libspng\spng_get_ihdr(input_ctx input_ihdr)
@@ -799,17 +841,19 @@ image\libspng\spng_get_ihdr(input_ctx input_ihdr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `width` | `@c.uint32_t` | — |
-| `height` | `@c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `width` | `@uint32_t` | — |
+| `height` | `@uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_image_limits ( spng_ctx * ctx , uint32_t * width , uint32_t * height )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_image_limits`](../image.lm2#L60799):**
+**Форма вызова [`spng_get_image_limits`](../image.lm2#L68209):**
 
 ```lm2
 image\libspng\spng_get_image_limits(input_ctx input_width input_height)
@@ -829,8 +873,10 @@ image\libspng\spng_get_image_limits(input_ctx input_width input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `offs` | `c.lmx_graphics_libspng_struct_spng_offs_82d4b67b7d` | — |
+| `ctx` | `@spng_ctx` | — |
+| `offs` | `@struct_spng_offs` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_offs ( spng_ctx * ctx , struct spng_offs * offs )
@@ -838,9 +884,9 @@ SPNG_API int spng_get_offs ( spng_ctx * ctx , struct spng_offs * offs )
 
 Официальные расширения
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_offs`](../image.lm2#L60434):**
+**Форма вызова [`spng_get_offs`](../image.lm2#L67989):**
 
 ```lm2
 image\libspng\spng_get_offs(input_ctx input_offs)
@@ -858,17 +904,19 @@ image\libspng\spng_get_offs(input_ctx input_offs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `option` | `c.lmx_graphics_libspng_enum_spng_option_2d0765c816` | — |
+| `ctx` | `@spng_ctx` | — |
+| `option` | `enum_spng_option` | — |
 | `value` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_option ( spng_ctx * ctx , enum spng_option option , int * value )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_option`](../image.lm2#L60235):**
+**Форма вызова [`spng_get_option`](../image.lm2#L67715):**
 
 ```lm2
 image\libspng\spng_get_option(input_ctx input_option input_value)
@@ -888,16 +936,18 @@ image\libspng\spng_get_option(input_ctx input_option input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `phys` | `c.lmx_graphics_libspng_struct_spng_phys_d2e6904b41` | — |
+| `ctx` | `@spng_ctx` | — |
+| `phys` | `@struct_spng_phys` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_phys ( spng_ctx * ctx , struct spng_phys * phys )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_phys`](../image.lm2#L60453):**
+**Форма вызова [`spng_get_phys`](../image.lm2#L68008):**
 
 ```lm2
 image\libspng\spng_get_phys(input_ctx input_phys)
@@ -917,14 +967,16 @@ image\libspng\spng_get_phys(input_ctx input_phys)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `plte` | `c.lmx_graphics_libspng_struct_spng_plte_64f6c18f85` | — |
+| `ctx` | `@spng_ctx` | — |
+| `plte` | `@struct_spng_plte` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_plte ( spng_ctx * ctx , struct spng_plte * plte )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -946,7 +998,7 @@ if(ret && ret != SPNG_ECHUNKAVAIL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_get_plte`](../image.lm2#L60471):**
+**Форма вызова [`spng_get_plte`](../image.lm2#L68026):**
 
 ```lm2
 image\libspng\spng_get_plte(input_ctx input_plte)
@@ -966,15 +1018,17 @@ image\libspng\spng_get_plte(input_ctx input_plte)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `len` | `@size_t` | — |
 | `error` | `@int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 SPNG_API void * spng_get_png_buffer ( spng_ctx * ctx , size_t * len , int * error )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
 **Фрагмент исходного примера:**
 
@@ -996,7 +1050,7 @@ if(png_buf == NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_get_png_buffer`](../image.lm2#L60837):**
+**Форма вызова [`spng_get_png_buffer`](../image.lm2#L67822):**
 
 ```lm2
 image\libspng\spng_get_png_buffer(input_ctx input_len input_error)
@@ -1016,8 +1070,10 @@ image\libspng\spng_get_png_buffer(input_ctx input_len input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `row_info` | `c.lmx_graphics_libspng_struct_spng_row_info_5b5bfca158` | — |
+| `ctx` | `@spng_ctx` | — |
+| `row_info` | `@struct_spng_row_info` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_row_info ( spng_ctx * ctx , struct spng_row_info * row_info )
@@ -1025,7 +1081,7 @@ SPNG_API int spng_get_row_info ( spng_ctx * ctx , struct spng_row_info * row_inf
 
 Кодировать/декодировать
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1047,7 +1103,7 @@ if(ret != SPNG_EOI)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_get_row_info`](../image.lm2#L60490):**
+**Форма вызова [`spng_get_row_info`](../image.lm2#L68045):**
 
 ```lm2
 image\libspng\spng_get_row_info(input_ctx input_row_info)
@@ -1065,16 +1121,18 @@ image\libspng\spng_get_row_info(input_ctx input_row_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `sbit` | `c.lmx_graphics_libspng_struct_spng_sbit_bef3174d50` | — |
+| `ctx` | `@spng_ctx` | — |
+| `sbit` | `@struct_spng_sbit` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_sbit`](../image.lm2#L60502):**
+**Форма вызова [`spng_get_sbit`](../image.lm2#L68057):**
 
 ```lm2
 image\libspng\spng_get_sbit(input_ctx input_sbit)
@@ -1094,17 +1152,19 @@ image\libspng\spng_get_sbit(input_ctx input_sbit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `splt` | `c.lmx_graphics_libspng_struct_spng_splt_2d4556bea8` | — |
-| `n_splt` | `@c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `splt` | `@struct_spng_splt` | — |
+| `n_splt` | `@uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t * n_splt )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_splt`](../image.lm2#L60536):**
+**Форма вызова [`spng_get_splt`](../image.lm2#L68077):**
 
 ```lm2
 image\libspng\spng_get_splt(input_ctx input_splt input_n_splt)
@@ -1124,16 +1184,18 @@ image\libspng\spng_get_splt(input_ctx input_splt input_n_splt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `rendering_intent` | `@c.uint8_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `rendering_intent` | `@uint8_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_srgb ( spng_ctx * ctx , uint8_t * rendering_intent )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_srgb`](../image.lm2#L60811):**
+**Форма вызова [`spng_get_srgb`](../image.lm2#L68221):**
 
 ```lm2
 image\libspng\spng_get_srgb(input_ctx input_rendering_intent)
@@ -1153,15 +1215,17 @@ image\libspng\spng_get_srgb(input_ctx input_rendering_intent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `text` | `c.lmx_graphics_libspng_struct_spng_text_1406e39d71` | — |
-| `n_text` | `@c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `text` | `@struct_spng_text` | — |
+| `n_text` | `@uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_text ( spng_ctx * ctx , struct spng_text * text , uint32_t * n_text )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1183,7 +1247,7 @@ if(ret == SPNG_ECHUNKAVAIL) /* No text chunks in file */
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_get_text`](../image.lm2#L60564):**
+**Форма вызова [`spng_get_text`](../image.lm2#L68105):**
 
 ```lm2
 image\libspng\spng_get_text(input_ctx input_text input_n_text)
@@ -1203,16 +1267,18 @@ image\libspng\spng_get_text(input_ctx input_text input_n_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `time` | `c.lmx_graphics_libspng_struct_spng_time_d8de838f60` | — |
+| `ctx` | `@spng_ctx` | — |
+| `time` | `@struct_spng_time` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_time ( spng_ctx * ctx , struct spng_time * time )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_time`](../image.lm2#L60576):**
+**Форма вызова [`spng_get_time`](../image.lm2#L68131):**
 
 ```lm2
 image\libspng\spng_get_time(input_ctx input_time)
@@ -1232,16 +1298,18 @@ image\libspng\spng_get_time(input_ctx input_time)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `trns` | `c.lmx_graphics_libspng_struct_spng_trns_0f08a29356` | — |
+| `ctx` | `@spng_ctx` | — |
+| `trns` | `@struct_spng_trns` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_trns ( spng_ctx * ctx , struct spng_trns * trns )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_trns`](../image.lm2#L60594):**
+**Форма вызова [`spng_get_trns`](../image.lm2#L68149):**
 
 ```lm2
 image\libspng\spng_get_trns(input_ctx input_trns)
@@ -1261,17 +1329,19 @@ image\libspng\spng_get_trns(input_ctx input_trns)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `chunks` | `c.lmx_graphics_libspng_struct_spng_unknown_chunk_44cc4d77f1` | — |
-| `n_chunks` | `@c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `chunks` | `@struct_spng_unknown_chunk` | — |
+| `n_chunks` | `@uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_get_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chunk * chunks , uint32_t * n_chunks )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_get_unknown_chunks`](../image.lm2#L60614):**
+**Форма вызова [`spng_get_unknown_chunks`](../image.lm2#L68169):**
 
 ```lm2
 image\libspng\spng_get_unknown_chunks(input_ctx input_chunks input_n_chunks)
@@ -1291,16 +1361,18 @@ image\libspng\spng_get_unknown_chunks(input_ctx input_chunks input_n_chunks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `bkgd` | `c.lmx_graphics_libspng_struct_spng_bkgd_f0085a28ae` | — |
+| `ctx` | `@spng_ctx` | — |
+| `bkgd` | `@struct_spng_bkgd` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_bkgd`](../image.lm2#L60313):**
+**Форма вызова [`spng_set_bkgd`](../image.lm2#L67868):**
 
 ```lm2
 image\libspng\spng_set_bkgd(input_ctx input_bkgd)
@@ -1320,16 +1392,18 @@ image\libspng\spng_set_bkgd(input_ctx input_bkgd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `chrm` | `c.lmx_graphics_libspng_struct_spng_chrm_fb484e9445` | — |
+| `ctx` | `@spng_ctx` | — |
+| `chrm` | `@struct_spng_chrm` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_chrm`](../image.lm2#L60331):**
+**Форма вызова [`spng_set_chrm`](../image.lm2#L67886):**
 
 ```lm2
 image\libspng\spng_set_chrm(input_ctx input_chrm)
@@ -1349,16 +1423,18 @@ image\libspng\spng_set_chrm(input_ctx input_chrm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `chrm_int` | `c.lmx_graphics_libspng_struct_spng_chrm_int_556bab73ae` | — |
+| `ctx` | `@spng_ctx` | — |
+| `chrm_int` | `@struct_spng_chrm_int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_int )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_chrm_int`](../image.lm2#L60349):**
+**Форма вызова [`spng_set_chrm_int`](../image.lm2#L67904):**
 
 ```lm2
 image\libspng\spng_set_chrm_int(input_ctx input_chrm_int)
@@ -1378,15 +1454,17 @@ image\libspng\spng_set_chrm_int(input_ctx input_chrm_int)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `chunk_size` | `size_t` | — |
 | `cache_size` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_chunk_limits ( spng_ctx * ctx , size_t chunk_size , size_t cache_size )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1408,7 +1486,7 @@ ret = spng_get_ihdr(ctx, &ihdr);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_set_chunk_limits`](../image.lm2#L60865):**
+**Форма вызова [`spng_set_chunk_limits`](../image.lm2#L68235):**
 
 ```lm2
 image\libspng\spng_set_chunk_limits(input_ctx input_chunk_size input_cache_size)
@@ -1428,15 +1506,17 @@ image\libspng\spng_set_chunk_limits(input_ctx input_chunk_size input_cache_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `critical` | `int` | — |
 | `ancillary` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_crc_action ( spng_ctx * ctx , int critical , int ancillary )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1458,7 +1538,7 @@ spng_set_chunk_limits(ctx, limit, limit);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_set_crc_action`](../image.lm2#L60692):**
+**Форма вызова [`spng_set_crc_action`](../image.lm2#L67729):**
 
 ```lm2
 image\libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
@@ -1478,16 +1558,18 @@ image\libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `exif` | `c.lmx_graphics_libspng_struct_spng_exif_cc12ae68ed` | — |
+| `ctx` | `@spng_ctx` | — |
+| `exif` | `@struct_spng_exif` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_exif ( spng_ctx * ctx , struct spng_exif * exif )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_exif`](../image.lm2#L60367):**
+**Форма вызова [`spng_set_exif`](../image.lm2#L67922):**
 
 ```lm2
 image\libspng\spng_set_exif(input_ctx input_exif)
@@ -1507,16 +1589,18 @@ image\libspng\spng_set_exif(input_ctx input_exif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `gamma` | `double` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_gama ( spng_ctx * ctx , double gamma )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_gama`](../image.lm2#L60678):**
+**Форма вызова [`spng_set_gama`](../image.lm2#L67687):**
 
 ```lm2
 image\libspng\spng_set_gama(input_ctx input_gamma)
@@ -1536,16 +1620,18 @@ image\libspng\spng_set_gama(input_ctx input_gamma)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `gamma` | `c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `gamma` | `uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_gama_int ( spng_ctx * ctx , uint32_t gamma )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_gama_int`](../image.lm2#L60640):**
+**Форма вызова [`spng_set_gama_int`](../image.lm2#L68247):**
 
 ```lm2
 image\libspng\spng_set_gama_int(input_ctx input_gamma)
@@ -1565,16 +1651,18 @@ image\libspng\spng_set_gama_int(input_ctx input_gamma)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `hist` | `c.lmx_graphics_libspng_struct_spng_hist_8ba768fca5` | — |
+| `ctx` | `@spng_ctx` | — |
+| `hist` | `@struct_spng_hist` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_hist ( spng_ctx * ctx , struct spng_hist * hist )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_hist`](../image.lm2#L60385):**
+**Форма вызова [`spng_set_hist`](../image.lm2#L67940):**
 
 ```lm2
 image\libspng\spng_set_hist(input_ctx input_hist)
@@ -1594,16 +1682,18 @@ image\libspng\spng_set_hist(input_ctx input_hist)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `iccp` | `c.lmx_graphics_libspng_struct_spng_iccp_9ace9384f7` | — |
+| `ctx` | `@spng_ctx` | — |
+| `iccp` | `@struct_spng_iccp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_iccp`](../image.lm2#L60403):**
+**Форма вызова [`spng_set_iccp`](../image.lm2#L67958):**
 
 ```lm2
 image\libspng\spng_set_iccp(input_ctx input_iccp)
@@ -1623,14 +1713,16 @@ image\libspng\spng_set_iccp(input_ctx input_iccp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `ihdr` | `c.lmx_graphics_libspng_struct_spng_ihdr_b740daceab` | — |
+| `ctx` | `@spng_ctx` | — |
+| `ihdr` | `@struct_spng_ihdr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_ihdr ( spng_ctx * ctx , struct spng_ihdr * ihdr )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1652,7 +1744,7 @@ ret = spng_encode_image(ctx, image, length, fmt, SPNG_ENCODE_FINALIZE);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_set_ihdr`](../image.lm2#L60421):**
+**Форма вызова [`spng_set_ihdr`](../image.lm2#L67976):**
 
 ```lm2
 image\libspng\spng_set_ihdr(input_ctx input_ihdr)
@@ -1672,17 +1764,19 @@ image\libspng\spng_set_ihdr(input_ctx input_ihdr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `width` | `c.uint32_t` | — |
-| `height` | `c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `width` | `uint32_t` | — |
+| `height` | `uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_image_limits ( spng_ctx * ctx , uint32_t width , uint32_t height )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_image_limits`](../image.lm2#L60654):**
+**Форма вызова [`spng_set_image_limits`](../image.lm2#L68261):**
 
 ```lm2
 image\libspng\spng_set_image_limits(input_ctx input_width input_height)
@@ -1702,8 +1796,10 @@ image\libspng\spng_set_image_limits(input_ctx input_width input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `offs` | `c.lmx_graphics_libspng_struct_spng_offs_82d4b67b7d` | — |
+| `ctx` | `@spng_ctx` | — |
+| `offs` | `@struct_spng_offs` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_offs ( spng_ctx * ctx , struct spng_offs * offs )
@@ -1711,9 +1807,9 @@ SPNG_API int spng_set_offs ( spng_ctx * ctx , struct spng_offs * offs )
 
 Официальные расширения
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_offs`](../image.lm2#L60441):**
+**Форма вызова [`spng_set_offs`](../image.lm2#L67996):**
 
 ```lm2
 image\libspng\spng_set_offs(input_ctx input_offs)
@@ -1731,15 +1827,17 @@ image\libspng\spng_set_offs(input_ctx input_offs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `option` | `c.lmx_graphics_libspng_enum_spng_option_2d0765c816` | — |
+| `ctx` | `@spng_ctx` | — |
+| `option` | `enum_spng_option` | — |
 | `value` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_option ( spng_ctx * ctx , enum spng_option option , int value )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1761,7 +1859,7 @@ ihdr.color_type = color_type;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_set_option`](../image.lm2#L60221):**
+**Форма вызова [`spng_set_option`](../image.lm2#L67701):**
 
 ```lm2
 image\libspng\spng_set_option(input_ctx input_option input_value)
@@ -1781,16 +1879,18 @@ image\libspng\spng_set_option(input_ctx input_option input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `phys` | `c.lmx_graphics_libspng_struct_spng_phys_d2e6904b41` | — |
+| `ctx` | `@spng_ctx` | — |
+| `phys` | `@struct_spng_phys` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_phys ( spng_ctx * ctx , struct spng_phys * phys )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_phys`](../image.lm2#L60459):**
+**Форма вызова [`spng_set_phys`](../image.lm2#L68014):**
 
 ```lm2
 image\libspng\spng_set_phys(input_ctx input_phys)
@@ -1810,16 +1910,18 @@ image\libspng\spng_set_phys(input_ctx input_phys)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `plte` | `c.lmx_graphics_libspng_struct_spng_plte_64f6c18f85` | — |
+| `ctx` | `@spng_ctx` | — |
+| `plte` | `@struct_spng_plte` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_plte ( spng_ctx * ctx , struct spng_plte * plte )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_plte`](../image.lm2#L60477):**
+**Форма вызова [`spng_set_plte`](../image.lm2#L68032):**
 
 ```lm2
 image\libspng\spng_set_plte(input_ctx input_plte)
@@ -1839,17 +1941,19 @@ image\libspng\spng_set_plte(input_ctx input_plte)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `buf` | `c.lmx_graphics_libspng_readonly_void_6e8e2c5dba` | — |
+| `ctx` | `@spng_ctx` | — |
+| `buf` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_png_buffer ( spng_ctx * ctx , const void * buf , size_t size )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_png_buffer`](../image.lm2#L60249):**
+**Форма вызова [`spng_set_png_buffer`](../image.lm2#L67629):**
 
 ```lm2
 image\libspng\spng_set_png_buffer(input_ctx input_buf input_size)
@@ -1869,14 +1973,16 @@ image\libspng\spng_set_png_buffer(input_ctx input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `file` | `@c.FILE` | — |
+| `ctx` | `@spng_ctx` | — |
+| `file` | `@FILE` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_png_file ( spng_ctx * ctx , FILE * file )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1898,7 +2004,7 @@ if(ret)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_set_png_file`](../image.lm2#L60759):**
+**Форма вызова [`spng_set_png_file`](../image.lm2#L67755):**
 
 ```lm2
 image\libspng\spng_set_png_file(input_ctx input_file)
@@ -1918,17 +2024,19 @@ image\libspng\spng_set_png_file(input_ctx input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `rw_func` | `@c.spng_rw_fn` | — |
+| `ctx` | `@spng_ctx` | — |
+| `rw_func` | `@spng_rw_fn` | — |
 | `user` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_png_stream ( spng_ctx * ctx , spng_rw_fn * rw_func , void * user )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_png_stream`](../image.lm2#L60773):**
+**Форма вызова [`spng_set_png_stream`](../image.lm2#L67850):**
 
 ```lm2
 image\libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
@@ -1948,16 +2056,18 @@ image\libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `sbit` | `c.lmx_graphics_libspng_struct_spng_sbit_bef3174d50` | — |
+| `ctx` | `@spng_ctx` | — |
+| `sbit` | `@struct_spng_sbit` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_sbit`](../image.lm2#L60508):**
+**Форма вызова [`spng_set_sbit`](../image.lm2#L68063):**
 
 ```lm2
 image\libspng\spng_set_sbit(input_ctx input_sbit)
@@ -1977,17 +2087,19 @@ image\libspng\spng_set_sbit(input_ctx input_sbit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `splt` | `c.lmx_graphics_libspng_struct_spng_splt_2d4556bea8` | — |
-| `n_splt` | `c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `splt` | `@struct_spng_splt` | — |
+| `n_splt` | `uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t n_splt )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_splt`](../image.lm2#L60522):**
+**Форма вызова [`spng_set_splt`](../image.lm2#L68091):**
 
 ```lm2
 image\libspng\spng_set_splt(input_ctx input_splt input_n_splt)
@@ -2007,16 +2119,18 @@ image\libspng\spng_set_splt(input_ctx input_splt input_n_splt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `rendering_intent` | `c.uint8_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `rendering_intent` | `uint8_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_srgb ( spng_ctx * ctx , uint8_t rendering_intent )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_srgb`](../image.lm2#L60666):**
+**Форма вызова [`spng_set_srgb`](../image.lm2#L68273):**
 
 ```lm2
 image\libspng\spng_set_srgb(input_ctx input_rendering_intent)
@@ -2036,17 +2150,19 @@ image\libspng\spng_set_srgb(input_ctx input_rendering_intent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `text` | `c.lmx_graphics_libspng_struct_spng_text_1406e39d71` | — |
-| `n_text` | `c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `text` | `@struct_spng_text` | — |
+| `n_text` | `uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_text ( spng_ctx * ctx , struct spng_text * text , uint32_t n_text )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_text`](../image.lm2#L60550):**
+**Форма вызова [`spng_set_text`](../image.lm2#L68119):**
 
 ```lm2
 image\libspng\spng_set_text(input_ctx input_text input_n_text)
@@ -2066,16 +2182,18 @@ image\libspng\spng_set_text(input_ctx input_text input_n_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `time` | `c.lmx_graphics_libspng_struct_spng_time_d8de838f60` | — |
+| `ctx` | `@spng_ctx` | — |
+| `time` | `@struct_spng_time` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_time ( spng_ctx * ctx , struct spng_time * time )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_time`](../image.lm2#L60582):**
+**Форма вызова [`spng_set_time`](../image.lm2#L68137):**
 
 ```lm2
 image\libspng\spng_set_time(input_ctx input_time)
@@ -2095,16 +2213,18 @@ image\libspng\spng_set_time(input_ctx input_time)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `trns` | `c.lmx_graphics_libspng_struct_spng_trns_0f08a29356` | — |
+| `ctx` | `@spng_ctx` | — |
+| `trns` | `@struct_spng_trns` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_trns ( spng_ctx * ctx , struct spng_trns * trns )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_trns`](../image.lm2#L60600):**
+**Форма вызова [`spng_set_trns`](../image.lm2#L68155):**
 
 ```lm2
 image\libspng\spng_set_trns(input_ctx input_trns)
@@ -2124,17 +2244,19 @@ image\libspng\spng_set_trns(input_ctx input_trns)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `chunks` | `c.lmx_graphics_libspng_struct_spng_unknown_chunk_44cc4d77f1` | — |
-| `n_chunks` | `c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `chunks` | `@struct_spng_unknown_chunk` | — |
+| `n_chunks` | `uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SPNG_API int spng_set_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chunk * chunks , uint32_t n_chunks )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spng_set_unknown_chunks`](../image.lm2#L60628):**
+**Форма вызова [`spng_set_unknown_chunks`](../image.lm2#L68183):**
 
 ```lm2
 image\libspng\spng_set_unknown_chunks(input_ctx input_chunks input_n_chunks)
@@ -2156,11 +2278,13 @@ image\libspng\spng_set_unknown_chunks(input_ctx input_chunks input_n_chunks)
 |---|---|---|
 | `err` | `int` | — |
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SPNG_API const char * spng_strerror ( int err )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
 **Фрагмент исходного примера:**
 
@@ -2182,7 +2306,7 @@ void *png_buf = NULL;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-**Форма вызова [`spng_strerror`](../image.lm2#L60186):**
+**Форма вызова [`spng_strerror`](../image.lm2#L67606):**
 
 ```lm2
 image\libspng\spng_strerror(input_err)
@@ -2202,13 +2326,15 @@ image\libspng\spng_strerror(input_err)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SPNG_API const char * spng_version_string ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`spng_version_string`](../image.lm2#L60874):**
+**Форма вызова [`spng_version_string`](../image.lm2#L68294):**
 
 ```lm2
 image\libspng\spng_version_string()

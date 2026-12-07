@@ -10,7 +10,7 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96317) | XML parsing, creation and editing, XPath queries and document validation. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107393) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-validation"></a>
 ## DTD and document validation
@@ -25,13 +25,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 | `name`, `pubid`, `sysid`, `content` | DTD declaration name/content: element, attribute, entity or notation. Type/defaultValue sets type/default value; public/system IDs identify an external resource. |
 | `writer`, `format`, `pe`, `varargs`, `argptr`, `ndataid`, `subset` | Writer and declaration format; pe selects a parameter entity, ndataid identifies an external unparsed entity’s notation, and subset supplies DTD text. |
 
-- [`document\xml\xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L108955)
+- [`document\xml\xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L120315)
 
   End an xml DTD.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L108955):**
+  **Call shape [`xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L120315):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndDTD(input_writer)
@@ -43,13 +43,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6bfb57516dce31b2).
 
-- [`document\xml\xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L108962)
+- [`document\xml\xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L120322)
 
   End an xml DTD attribute list.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L108962):**
+  **Call shape [`xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L120322):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndDTDAttlist(input_writer)
@@ -61,13 +61,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a61c66b5c43f7542).
 
-- [`document\xml\xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L108969)
+- [`document\xml\xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L120329)
 
   End an xml DTD element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L108969):**
+  **Call shape [`xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L120329):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndDTDElement(input_writer)
@@ -79,13 +79,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_026b7e57b1db7507).
 
-- [`document\xml\xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L108976)
+- [`document\xml\xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L120336)
 
   End an xml DTD entity.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L108976):**
+  **Call shape [`xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L120336):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndDTDEntity(input_writer)
@@ -97,13 +97,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5df57ce24fac0a23).
 
-- [`document\xml\xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L105103)
+- [`document\xml\xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L116164)
 
   DTD
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L105103):**
+  **Call shape [`xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L116164):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartDTD(input_writer input_name input_pubid input_sysid)
@@ -115,13 +115,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9c8bd681fe778d17).
 
-- [`document\xml\xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105551)
+- [`document\xml\xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L115860)
 
   DTD attribute list definition
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105551):**
+  **Call shape [`xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L115860):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartDTDAttlist(input_writer input_name)
@@ -133,13 +133,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_158b5d4c447ff4a3).
 
-- [`document\xml\xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105559)
+- [`document\xml\xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L115868)
 
   DTD element definition
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105559):**
+  **Call shape [`xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L115868):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartDTDElement(input_writer input_name)
@@ -151,13 +151,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9d9cd1b14cc5b1c4).
 
-- [`document\xml\xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L105637)
+- [`document\xml\xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L115717)
 
   DTD entity definition
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L105637):**
+  **Call shape [`xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L115717):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartDTDEntity(input_writer input_pe input_name)
@@ -169,13 +169,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_da31f2a133cb9acf).
 
-- [`document\xml\xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L105177)
+- [`document\xml\xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L116116)
 
   Write a DTD.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L105177):**
+  **Call shape [`xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L116116):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTD(input_writer input_name input_pubid input_sysid input_subset)
@@ -187,13 +187,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_718acdb1b7d1f13c).
 
-- [`document\xml\xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105232)
+- [`document\xml\xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L116008)
 
   Write a DTD ATTLIST.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105232):**
+  **Call shape [`xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L116008):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDAttlist(input_writer input_name input_content)
@@ -205,13 +205,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4fe6d907f2dcf766).
 
-- [`document\xml\xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105241)
+- [`document\xml\xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L116017)
 
   Write a DTD element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105241):**
+  **Call shape [`xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L116017):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDElement(input_writer input_name input_content)
@@ -223,13 +223,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3a048fa0eb5007e1).
 
-- [`document\xml\xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L105661)
+- [`document\xml\xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L115779)
 
   Write a DTD entity.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L105661):**
+  **Call shape [`xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L115779):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid input_content)
@@ -241,13 +241,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_df084bc4133e66ff).
 
-- [`document\xml\xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105721)
+- [`document\xml\xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L115801)
 
   Write a DTD external entity. The entity must have been started with #xmlTextWriterStartDTDEntity
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105721):**
+  **Call shape [`xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L115801):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDExternalEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid)
@@ -259,13 +259,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f3a93dcb4c4b2463).
 
-- [`document\xml\xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L105157)
+- [`document\xml\xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L116218)
 
   Write the contents of a DTD external entity.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L105157):**
+  **Call shape [`xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L116218):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDExternalEntityContents(input_writer input_pubid input_sysid input_ndataid)
@@ -277,13 +277,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_16b402ee722004bc).
 
-- [`document\xml\xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105679)
+- [`document\xml\xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L115755)
 
   Write a DTD internal entity.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105679):**
+  **Call shape [`xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L115755):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDInternalEntity(input_writer input_pe input_name input_content)
@@ -295,13 +295,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5b80508aa1d4120a).
 
-- [`document\xml\xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L105113)
+- [`document\xml\xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L116174)
 
   DTD notation definition
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L105113):**
+  **Call shape [`xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L116174):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDNotation(input_writer input_name input_pubid input_sysid)
@@ -353,13 +353,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cd4c6b18ab159777).
 
-- [`document\xml\xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L105346)
+- [`document\xml\xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L116063)
 
   Write a DTD with a formatted markup declarations part.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L105346):**
+  **Call shape [`xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L116063):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatDTD(input_writer input_name input_pubid input_sysid input_format input_argptr)
@@ -371,13 +371,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dcc8d03ee95773e1).
 
-- [`document\xml\xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105437)
+- [`document\xml\xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L115930)
 
   Write a formatted DTD ATTLIST.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105437):**
+  **Call shape [`xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L115930):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatDTDAttlist(input_writer input_name input_format input_argptr)
@@ -389,13 +389,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a4fe618a16f0a6b0).
 
-- [`document\xml\xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105447)
+- [`document\xml\xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L115940)
 
   Write a formatted DTD element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105447):**
+  **Call shape [`xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L115940):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatDTDElement(input_writer input_name input_format input_argptr)
@@ -407,13 +407,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c92e99246467268a).
 
-- [`document\xml\xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105699)
+- [`document\xml\xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L115737)
 
   Write a formatted DTD internal entity.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105699):**
+  **Call shape [`xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L115737):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatDTDInternalEntity(input_writer input_pe input_name input_format input_argptr)
@@ -433,11 +433,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 | `value`, `elem`, `attr`, `name`, `dtd`, `type` | DTD declaration name/content: element, attribute, entity or notation. Type/defaultValue sets type/default value; public/system IDs identify an external resource. |
 | `doc`, `value`, `elem`, `attr`, `reader`, `options`, `qname`, `rng` | A document, node or text value/length to validate and its DTD/Relax NG/XSD model. QName/namespace identifies the element under validation. |
 
-- [`document\xml\xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L108238)
+- [`document\xml\xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L119586)
 
   **Result:** the validation context.
 
-  **Call shape [`xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L108238):**
+  **Call shape [`xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L119586):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetValidCtxt(input_ctxt)
@@ -449,13 +449,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2ec2ebaa42c89d1e).
 
-- [`document\xml\xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L103714)
+- [`document\xml\xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L114236)
 
   Validate a document.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L103714):**
+  **Call shape [`xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L114236):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtValidateDocument(input_ctxt input_doc)
@@ -467,13 +467,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b217c1560f490885).
 
-- [`document\xml\xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L103730)
+- [`document\xml\xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L114252)
 
   Validate a document against a DTD.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L103730):**
+  **Call shape [`xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L114252):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtValidateDtd(input_ctxt input_doc input_dtd)
@@ -485,11 +485,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9504dafc05a868de).
 
-- [`document\xml\xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L109065)
+- [`document\xml\xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L120425)
 
   Free a validation context structure.
 
-  **Call shape [`xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L109065):**
+  **Call shape [`xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L120425):**
 
   ```lm2
   document\xml\libxml2\xmlFreeValidCtxt(input_arg1)
@@ -501,11 +501,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9663ba690f3ce2e9).
 
-- [`document\xml\xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L109131)
+- [`document\xml\xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L120499)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape [`xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L109131):**
+  **Call shape [`xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L120499):**
 
   ```lm2
   document\xml\libxml2\xmlIsBaseChar(input_ch)
@@ -517,11 +517,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0a660bfa071fdc92).
 
-- [`document\xml\xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L109137)
+- [`document\xml\xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L120505)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape [`xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L109137):**
+  **Call shape [`xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L120505):**
 
   ```lm2
   document\xml\libxml2\xmlIsBlank(input_ch)
@@ -533,11 +533,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_66ca1f3c23b7103c).
 
-- [`document\xml\xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L109143)
+- [`document\xml\xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L120511)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape [`xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L109143):**
+  **Call shape [`xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L120511):**
 
   ```lm2
   document\xml\libxml2\xmlIsChar(input_ch)
@@ -549,11 +549,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_546903b7b98feb45).
 
-- [`document\xml\xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L109149)
+- [`document\xml\xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L120517)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape [`xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L109149):**
+  **Call shape [`xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L120517):**
 
   ```lm2
   document\xml\libxml2\xmlIsCombining(input_ch)
@@ -565,11 +565,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b78bfcc1fa497252).
 
-- [`document\xml\xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L109155)
+- [`document\xml\xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L120523)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape [`xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L109155):**
+  **Call shape [`xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L120523):**
 
   ```lm2
   document\xml\libxml2\xmlIsDigit(input_ch)
@@ -581,11 +581,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cf9aa9c3346a9041).
 
-- [`document\xml\xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L109161)
+- [`document\xml\xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L120529)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape [`xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L109161):**
+  **Call shape [`xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L120529):**
 
   ```lm2
   document\xml\libxml2\xmlIsExtender(input_ch)
@@ -597,14 +597,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ae6146a8c138b3f8).
 
-- [`document\xml\xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L101705)
+- [`document\xml\xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L112253)
 
   Determine whether an attribute is of type ID. In case we have DTD(s) then this is done if DTD loading has been requested. In case of HTML documents parsed with the HTML parser, ID detection is done systematically.
 
   **Result:** 0 or 1 depending on the lookup result or -1 if a memory
   allocation failed.
 
-  **Call shape [`xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L101705):**
+  **Call shape [`xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L112253):**
 
   ```lm2
   document\xml\libxml2\xmlIsID(input_doc input_elem input_attr)
@@ -616,11 +616,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_63fafcd16ed9c0b8).
 
-- [`document\xml\xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L109167)
+- [`document\xml\xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L120535)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape [`xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L109167):**
+  **Call shape [`xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L120535):**
 
   ```lm2
   document\xml\libxml2\xmlIsIdeographic(input_ch)
@@ -632,14 +632,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_644171fc08bb8b74).
 
-- [`document\xml\xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L101117)
+- [`document\xml\xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L111709)
 
   Search in the DTDs whether an element accepts mixed content or ANY (basically if it is supposed to accept text children).
 
   **Result:** 0 if no, 1 if yes, and -1 if no element description
   is available.
 
-  **Call shape [`xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L101117):**
+  **Call shape [`xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L111709):**
 
   ```lm2
   document\xml\libxml2\xmlIsMixedElement(input_doc input_name)
@@ -651,11 +651,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d52c3619d8d23a13).
 
-- [`document\xml\xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L109173)
+- [`document\xml\xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L120541)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape [`xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L109173):**
+  **Call shape [`xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L120541):**
 
   ```lm2
   document\xml\libxml2\xmlIsPubidChar(input_ch)
@@ -667,13 +667,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_977e5959e439679b).
 
-- [`document\xml\xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L101689)
+- [`document\xml\xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L112237)
 
   Determine whether an attribute is of type Ref. In case we have DTD(s) then this is simple, otherwise we use an heuristic: name Ref (upper or lowercase).
 
   **Result:** 0 or 1 depending on the lookup result.
 
-  **Call shape [`xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L101689):**
+  **Call shape [`xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L112237):**
 
   ```lm2
   document\xml\libxml2\xmlIsRef(input_doc input_elem input_attr)
@@ -685,14 +685,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7a4c3d2b329b3b8d).
 
-- [`document\xml\xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L106575)
+- [`document\xml\xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L117230)
 
   Allocate/Release Validation Contexts
 
   **Result:** the new validation context or NULL if a memory
   allocation failed.
 
-  **Call shape [`xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L106575):**
+  **Call shape [`xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L117230):**
 
   ```lm2
   document\xml\libxml2\xmlNewValidCtxt()
@@ -704,14 +704,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_74805546136987d9).
 
-- [`document\xml\xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L104706)
+- [`document\xml\xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L115141)
 
   Use RelaxNG schema to validate the document as it is processed. Activation is only possible before the first Read(). If `rng` is NULL, then RelaxNG schema validation is deactivated.
 
   **Result:** 0 in case the schemas validation could be (de)activated and
   -1 in case of error.
 
-  **Call shape [`xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L104706):**
+  **Call shape [`xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L115141):**
 
   ```lm2
   document\xml\libxml2\xmlTextReaderRelaxNGValidate(input_reader input_rng)
@@ -723,14 +723,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a8b8c49d21d9449f).
 
-- [`document\xml\xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L105026)
+- [`document\xml\xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L115470)
 
   Use RelaxNG schema context to validate the document as it is processed. Activation is only possible before the first Read(). If `ctxt` is NULL, then RelaxNG schema validation is deactivated.
 
   **Result:** 0 in case the schemas validation could be (de)activated and
   -1 in case of error.
 
-  **Call shape [`xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L105026):**
+  **Call shape [`xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L115470):**
 
   ```lm2
   document\xml\libxml2\xmlTextReaderRelaxNGValidateCtxt(input_reader input_ctxt input_options)
@@ -742,14 +742,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_297e212b4f9b914c).
 
-- [`document\xml\xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L104720)
+- [`document\xml\xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L115155)
 
   Use W3C XSD schema to validate the document as it is processed. Activation is only possible before the first Read(). If `xsd` is NULL, then XML Schema validation is deactivated.
 
   **Result:** 0 in case the schemas validation could be (de)activated and
   -1 in case of error.
 
-  **Call shape [`xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L104720):**
+  **Call shape [`xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L115155):**
 
   ```lm2
   document\xml\libxml2\xmlTextReaderSchemaValidate(input_reader input_xsd)
@@ -761,14 +761,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c1147984bfecf67c).
 
-- [`document\xml\xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L105059)
+- [`document\xml\xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L115503)
 
   Use W3C XSD schema context to validate the document as it is processed. Activation is only possible before the first Read(). If `ctxt` is NULL, then XML Schema validation is deactivated.
 
   **Result:** 0 in case the schemas validation could be (de)activated and
   -1 in case of error.
 
-  **Call shape [`xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L105059):**
+  **Call shape [`xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L115503):**
 
   ```lm2
   document\xml\libxml2\xmlTextReaderSchemaValidateCtxt(input_reader input_ctxt input_options)
@@ -780,14 +780,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ddbfcca0964dfb19).
 
-- [`document\xml\xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L105948)
+- [`document\xml\xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L116508)
 
   Performs the validation-related extra step of the normalization of attribute values:
 
   **Result:** a new normalized string if normalization is needed, NULL
   otherwise. The caller must free the returned value.
 
-  **Call shape [`xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L105948):**
+  **Call shape [`xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L116508):**
 
   ```lm2
   document\xml\libxml2\xmlValidCtxtNormalizeAttributeValue(input_ctxt input_doc input_elem input_name input_value)
@@ -799,13 +799,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fd8c1c7c57d3606e).
 
-- [`document\xml\xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L105862)
+- [`document\xml\xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L116373)
 
   Try to validate a single attribute definition. Performs the following checks as described by the XML-1.0 recommendation:
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L105862):**
+  **Call shape [`xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L116373):**
 
   ```lm2
   document\xml\libxml2\xmlValidateAttributeDecl(input_ctxt input_doc input_attr)
@@ -817,13 +817,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9ff46f37155dadb7).
 
-- [`document\xml\xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L99013)
+- [`document\xml\xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L116732)
 
   Validate that the given attribute value matches the proper production.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L99013):**
+  **Call shape [`xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L116732):**
 
   ```lm2
   document\xml\libxml2\xmlValidateAttributeValue(input_type input_value)
@@ -835,13 +835,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_797deeff265b4d61).
 
-- [`document\xml\xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L105794)
+- [`document\xml\xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L116305)
 
   Try to validate the document instance.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L105794):**
+  **Call shape [`xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L116305):**
 
   ```lm2
   document\xml\libxml2\xmlValidateDocument(input_ctxt input_doc)
@@ -853,13 +853,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d381f041796c030c).
 
-- [`document\xml\xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L105765)
+- [`document\xml\xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L116276)
 
   Performs the final step of document validation once all the incremental validation steps have been completed.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L105765):**
+  **Call shape [`xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L116276):**
 
   ```lm2
   document\xml\libxml2\xmlValidateDocumentFinal(input_ctxt input_doc)
@@ -871,13 +871,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_288ec1be5dfaddb6).
 
-- [`document\xml\xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L105878)
+- [`document\xml\xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L116389)
 
   Try to validate the document against the DTD instance.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L105878):**
+  **Call shape [`xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L116389):**
 
   ```lm2
   document\xml\libxml2\xmlValidateDtd(input_ctxt input_doc input_dtd)
@@ -889,13 +889,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bb5688a264e7da97).
 
-- [`document\xml\xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L105773)
+- [`document\xml\xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L116284)
 
   Performs the final validation steps of DTD content once all the subsets have been parsed.
 
   **Result:** 1 if valid or 0 if invalid and -1 if not well-formed.
 
-  **Call shape [`xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L105773):**
+  **Call shape [`xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L116284):**
 
   ```lm2
   document\xml\libxml2\xmlValidateDtdFinal(input_ctxt input_doc)
@@ -907,13 +907,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f49028a4af8ad6f9).
 
-- [`document\xml\xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L105927)
+- [`document\xml\xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L116438)
 
   Try to validate the subtree under an element.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L105927):**
+  **Call shape [`xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L116438):**
 
   ```lm2
   document\xml\libxml2\xmlValidateElement(input_ctxt input_doc input_elem)
@@ -925,13 +925,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cc1ecf5eaa3aed25).
 
-- [`document\xml\xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L105895)
+- [`document\xml\xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116406)
 
   Try to validate a single element definition. Performs the following checks as described by the XML-1.0 recommendation:
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L105895):**
+  **Call shape [`xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116406):**
 
   ```lm2
   document\xml\libxml2\xmlValidateElementDecl(input_ctxt input_doc input_elem)
@@ -943,14 +943,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_08a57dc09b51598d).
 
-- [`document\xml\xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L98547)
+- [`document\xml\xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L110006)
 
   Some helper functions
 
   **Result:** 0 if this validates, a positive error code number otherwise
   and -1 in case of internal or API error.
 
-  **Call shape [`xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L98547):**
+  **Call shape [`xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L110006):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNCName(input_value input_space)
@@ -962,14 +962,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6dff3e929aeedc61).
 
-- [`document\xml\xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L98555)
+- [`document\xml\xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L110014)
 
   Check that a value conforms to the lexical space of NMToken
 
   **Result:** 0 if this validates, a positive error code number otherwise
   and -1 in case of internal or API error.
 
-  **Call shape [`xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L98555):**
+  **Call shape [`xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L110014):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNMToken(input_value input_space)
@@ -981,14 +981,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_98484020db25d502).
 
-- [`document\xml\xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L98563)
+- [`document\xml\xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L110022)
 
   Check that a value conforms to the lexical space of Name
 
   **Result:** 0 if this validates, a positive error code number otherwise
   and -1 in case of internal or API error.
 
-  **Call shape [`xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L98563):**
+  **Call shape [`xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L110022):**
 
   ```lm2
   document\xml\libxml2\xmlValidateName(input_value input_space)
@@ -1000,13 +1000,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aefecff9b0ae97b6).
 
-- [`document\xml\xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L97096)
+- [`document\xml\xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L118036)
 
   Validate that the given value matches the Name production.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L97096):**
+  **Call shape [`xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L118036):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNameValue(input_value)
@@ -1018,13 +1018,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_03844ef054e50807).
 
-- [`document\xml\xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L97103)
+- [`document\xml\xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L118043)
 
   Validate that the given value matches the Names production.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L97103):**
+  **Call shape [`xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L118043):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNamesValue(input_value)
@@ -1036,13 +1036,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4343db7ce5d44817).
 
-- [`document\xml\xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L97110)
+- [`document\xml\xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L118050)
 
   Validate that the given value matches the Nmtoken production.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L97110):**
+  **Call shape [`xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L118050):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNmtokenValue(input_value)
@@ -1054,13 +1054,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fddbddf739579c24).
 
-- [`document\xml\xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L97117)
+- [`document\xml\xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L118057)
 
   Validate that the given value matches the Nmtokens production.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L97117):**
+  **Call shape [`xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L118057):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNmtokensValue(input_value)
@@ -1072,9 +1072,9 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f6cf43b6327e21f2).
 
-- [`document\xml\xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L106032)
+- [`document\xml\xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116543)
 
-  **Call shape [`xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L106032):**
+  **Call shape [`xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116543):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNotationDecl(input_ctxt input_doc input_nota)
@@ -1086,13 +1086,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5f670b24fae27ee9).
 
-- [`document\xml\xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L105845)
+- [`document\xml\xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L116321)
 
   Validate that the given name match a notation declaration. [ VC: Notation Declared ]
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L105845):**
+  **Call shape [`xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L116321):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNotationUse(input_ctxt input_doc input_notationName)
@@ -1104,13 +1104,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4efc2377ccfd03b9).
 
-- [`document\xml\xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L106018)
+- [`document\xml\xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L116529)
 
   Try to validate a single attribute for an element. Performs the following checks as described by the XML-1.0 recommendation:
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L106018):**
+  **Call shape [`xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L116529):**
 
   ```lm2
   document\xml\libxml2\xmlValidateOneAttribute(input_ctxt input_doc input_elem input_attr input_value)
@@ -1122,13 +1122,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_536ee64d58f86173).
 
-- [`document\xml\xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L105912)
+- [`document\xml\xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L116423)
 
   Try to validate a single element and its attributes. Performs the following checks as described by the XML-1.0 recommendation:
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L105912):**
+  **Call shape [`xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L116423):**
 
   ```lm2
   document\xml\libxml2\xmlValidateOneElement(input_ctxt input_doc input_elem)
@@ -1140,13 +1140,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_611084e0ec20e5ff).
 
-- [`document\xml\xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L105971)
+- [`document\xml\xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L116487)
 
   Try to validate a single namespace declaration for an element. Performs the following checks as described by the XML-1.0 recommendation:
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L105971):**
+  **Call shape [`xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L116487):**
 
   ```lm2
   document\xml\libxml2\xmlValidateOneNamespace(input_ctxt input_doc input_elem input_prefix input_ns input_value)
@@ -1158,9 +1158,9 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_67f2dc13b0c54c47).
 
-- [`document\xml\xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L105987)
+- [`document\xml\xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L116454)
 
-  **Call shape [`xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L105987):**
+  **Call shape [`xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L116454):**
 
   ```lm2
   document\xml\libxml2\xmlValidatePopElement(input_ctxt input_doc input_elem input_qname)
@@ -1172,13 +1172,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ef6d032787434a5).
 
-- [`document\xml\xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L105751)
+- [`document\xml\xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L116262)
 
   Check the CData parsed for validation in the current stack.
 
   **Result:** 1 if no validation problem was found or 0 otherwise.
 
-  **Call shape [`xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L105751):**
+  **Call shape [`xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L116262):**
 
   ```lm2
   document\xml\libxml2\xmlValidatePushCData(input_ctxt input_data input_len)
@@ -1190,13 +1190,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_845b73372ab2b7ad).
 
-- [`document\xml\xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L105997)
+- [`document\xml\xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L116464)
 
   Push a new element start on the validation stack.
 
   **Result:** 1 if no validation problem was found or 0 otherwise.
 
-  **Call shape [`xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L105997):**
+  **Call shape [`xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L116464):**
 
   ```lm2
   document\xml\libxml2\xmlValidatePushElement(input_ctxt input_doc input_elem input_qname)
@@ -1208,14 +1208,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9c6ebabe7da6e363).
 
-- [`document\xml\xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L98571)
+- [`document\xml\xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L110030)
 
   Check that a value conforms to the lexical space of QName
 
   **Result:** 0 if this validates, a positive error code number otherwise
   and -1 in case of internal or API error.
 
-  **Call shape [`xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L98571):**
+  **Call shape [`xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L110030):**
 
   ```lm2
   document\xml\libxml2\xmlValidateQName(input_value input_space)
@@ -1227,13 +1227,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e842b43d81287ebd).
 
-- [`document\xml\xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L105781)
+- [`document\xml\xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L116292)
 
   Try to validate the root element. Performs the following check as described by the XML-1.0 recommendation:
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape [`xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L105781):**
+  **Call shape [`xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L116292):**
 
   ```lm2
   document\xml\libxml2\xmlValidateRoot(input_ctxt input_doc)
@@ -1252,13 +1252,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 | `doc`, `ctxt`, `elem`, `cur`, `ctx`, `reader` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `name`, `table`, `dtd`, `publicId`, `systemId`, `content`, `attr`, `elem` | DTD declaration name/content: element, attribute, entity or notation. Type/defaultValue sets type/default value; public/system IDs identify an external resource. |
 
-- [`document\xml\xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L106060)
+- [`document\xml\xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L116571)
 
   Attribute
 
   **Result:** the attribute decl or NULL on error.
 
-  **Call shape [`xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L106060):**
+  **Call shape [`xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L116571):**
 
   ```lm2
   document\xml\libxml2\xmlAddAttributeDecl(input_ctxt input_dtd input_elem input_name input_ns input_type input_def input_defaultValue input_tree)
@@ -1270,13 +1270,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_91fb2a9233db601a).
 
-- [`document\xml\xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L101210)
+- [`document\xml\xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L111802)
 
   Add a new entity to the document's external subset.
 
   **Result:** a pointer to the entity or NULL in case of error
 
-  **Call shape [`xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L101210):**
+  **Call shape [`xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L111802):**
 
   ```lm2
   document\xml\libxml2\xmlAddDtdEntity(input_doc input_name input_type input_publicId input_systemId input_content)
@@ -1288,13 +1288,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5d421e366c4a2670).
 
-- [`document\xml\xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L106100)
+- [`document\xml\xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116611)
 
   Element
 
   **Result:** the entity or NULL on error.
 
-  **Call shape [`xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L106100):**
+  **Call shape [`xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116611):**
 
   ```lm2
   document\xml\libxml2\xmlAddElementDecl(input_ctxt input_dtd input_name input_type input_content)
@@ -1306,13 +1306,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1972206efd2a2ca0).
 
-- [`document\xml\xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L105829)
+- [`document\xml\xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L116356)
 
   Add an attribute to the docment's ID table.
 
   **Result:** the new xmlID or NULL on error.
 
-  **Call shape [`xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L105829):**
+  **Call shape [`xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L116356):**
 
   ```lm2
   document\xml\libxml2\xmlAddID(input_ctxt input_doc input_value input_attr)
@@ -1324,14 +1324,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bc6c5b4eab203ae8).
 
-- [`document\xml\xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L100089)
+- [`document\xml\xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L110600)
 
   IDs
 
   **Result:** 1 on success, 0 if the ID already exists, -1 if a memory
   allocation fails.
 
-  **Call shape [`xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L100089):**
+  **Call shape [`xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L110600):**
 
   ```lm2
   document\xml\libxml2\xmlAddIDSafe(input_attr input_value)
@@ -1343,13 +1343,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9ec29c264d270ac1).
 
-- [`document\xml\xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L106080)
+- [`document\xml\xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116591)
 
   Notation
 
   **Result:** the notation or NULL on error.
 
-  **Call shape [`xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L106080):**
+  **Call shape [`xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116591):**
 
   ```lm2
   document\xml\libxml2\xmlAddNotationDecl(input_ctxt input_dtd input_name input_publicId input_systemId)
@@ -1361,13 +1361,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b8cb82640e93408a).
 
-- [`document\xml\xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L105812)
+- [`document\xml\xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L116339)
 
   IDREFs
 
   **Result:** the new xmlRef or NULL o error.
 
-  **Call shape [`xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L105812):**
+  **Call shape [`xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L116339):**
 
   ```lm2
   document\xml\libxml2\xmlAddRef(input_ctxt input_doc input_value input_attr)
@@ -1379,13 +1379,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_588c29c6d4013795).
 
-- [`document\xml\xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L106252)
+- [`document\xml\xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L116718)
 
   Range checking routine
 
   **Result:** true if character valid, false otherwise
 
-  **Call shape [`xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L106252):**
+  **Call shape [`xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L116718):**
 
   ```lm2
   document\xml\libxml2\xmlCharInRange(input_val input_group)
@@ -1397,13 +1397,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_92b086f98320c12e).
 
-- [`document\xml\xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L106901)
+- [`document\xml\xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L118261)
 
   Build a copy of an attribute table.
 
   **Result:** the new xmlAttributeTable or NULL in case of error.
 
-  **Call shape [`xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L106901):**
+  **Call shape [`xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L118261):**
 
   ```lm2
   document\xml\libxml2\xmlCopyAttributeTable(input_table)
@@ -1415,13 +1415,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0c2a318ce38917ca).
 
-- [`document\xml\xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101463)
+- [`document\xml\xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L112011)
 
   Build a copy of an element content description.
 
   **Result:** the new xmlElementContent or NULL in case of error.
 
-  **Call shape [`xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101463):**
+  **Call shape [`xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L112011):**
 
   ```lm2
   document\xml\libxml2\xmlCopyDocElementContent(input_doc input_content)
@@ -1433,13 +1433,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9eba0a1fa54191ed).
 
-- [`document\xml\xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L107200)
+- [`document\xml\xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L118560)
 
   Copy a DTD.
 
   **Result:** the copied DTD or NULL if a memory allocation failed.
 
-  **Call shape [`xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L107200):**
+  **Call shape [`xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L118560):**
 
   ```lm2
   document\xml\libxml2\xmlCopyDtd(input_dtd)
@@ -1451,13 +1451,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d068c026176ebce6).
 
-- [`document\xml\xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L107212)
+- [`document\xml\xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L118572)
 
   Build a copy of an element content description. Deprecated, use #xmlCopyDocElementContent instead
 
   **Result:** the new xmlElementContent or NULL in case of error.
 
-  **Call shape [`xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L107212):**
+  **Call shape [`xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L118572):**
 
   ```lm2
   document\xml\libxml2\xmlCopyElementContent(input_content)
@@ -1469,13 +1469,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cde7102bcda324f6).
 
-- [`document\xml\xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L107245)
+- [`document\xml\xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L118605)
 
   Build a copy of an element table.
 
   **Result:** the new xmlElementTable or NULL in case of error.
 
-  **Call shape [`xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L107245):**
+  **Call shape [`xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L118605):**
 
   ```lm2
   document\xml\libxml2\xmlCopyElementTable(input_table)
@@ -1487,14 +1487,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1e240510e4390922).
 
-- [`document\xml\xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L107289)
+- [`document\xml\xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L118649)
 
   Copy an enumeration attribute node (recursive).
 
   **Result:** the xmlEnumeration just created or NULL in case
   of error.
 
-  **Call shape [`xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L107289):**
+  **Call shape [`xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L118649):**
 
   ```lm2
   document\xml\libxml2\xmlCopyEnumeration(input_cur)
@@ -1506,13 +1506,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_924af4708d558290).
 
-- [`document\xml\xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L107685)
+- [`document\xml\xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L119045)
 
   Build a copy of a notation table.
 
   **Result:** the new xmlNotationTable or NULL in case of error.
 
-  **Call shape [`xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L107685):**
+  **Call shape [`xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L119045):**
 
   ```lm2
   document\xml\libxml2\xmlCopyNotationTable(input_table)
@@ -1524,14 +1524,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a0887b42f4925913).
 
-- [`document\xml\xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L96781)
+- [`document\xml\xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L117721)
 
   Enumeration
 
   **Result:** the xmlEnumeration just created or NULL in case
   of error.
 
-  **Call shape [`xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L96781):**
+  **Call shape [`xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L117721):**
 
   ```lm2
   document\xml\libxml2\xmlCreateEnumeration(input_name)
@@ -1543,12 +1543,12 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d3008629552ed819).
 
-- [`document\xml\xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L108076)
+- [`document\xml\xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L119510)
 
   **Result:** the encoding from the encoding declaration. This can differ
   from the actual encoding.
 
-  **Call shape [`xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L108076):**
+  **Call shape [`xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L119510):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetDeclaredEncoding(input_ctxt)
@@ -1560,14 +1560,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8ff146de47d138eb).
 
-- [`document\xml\xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L103843)
+- [`document\xml\xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L114365)
 
   Parse a DTD.
 
   **Result:** the resulting xmlDtd or NULL in case of error.
   `input` will be freed by the function in any case.
 
-  **Call shape [`xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L103843):**
+  **Call shape [`xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L114365):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtParseDtd(input_ctxt input_input input_publicId input_systemId)
@@ -1579,11 +1579,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_acd8b5e33404b46e).
 
-- [`document\xml\xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L100021)
+- [`document\xml\xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L109293)
 
   Dumps debug information for the DTD
 
-  **Call shape [`xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L100021):**
+  **Call shape [`xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L109293):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpDTD(input_output input_dtd)
@@ -1595,11 +1595,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d1e63310542f0dc5).
 
-- [`document\xml\xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L100525)
+- [`document\xml\xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L111025)
 
   This will dump the content of the attribute declaration as an XML DTD definition.
 
-  **Call shape [`xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L100525):**
+  **Call shape [`xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L111025):**
 
   ```lm2
   document\xml\libxml2\xmlDumpAttributeDecl(input_buf input_attr)
@@ -1611,11 +1611,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_50d6a9ead9dc45bf).
 
-- [`document\xml\xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L100538)
+- [`document\xml\xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L111038)
 
   This will dump the content of the attribute table as an XML DTD definition.
 
-  **Call shape [`xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L100538):**
+  **Call shape [`xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L111038):**
 
   ```lm2
   document\xml\libxml2\xmlDumpAttributeTable(input_buf input_table)
@@ -1627,11 +1627,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0e45abf2558a1de0).
 
-- [`document\xml\xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L100600)
+- [`document\xml\xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L111100)
 
   This will dump the content of the element declaration as an XML DTD definition.
 
-  **Call shape [`xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L100600):**
+  **Call shape [`xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L111100):**
 
   ```lm2
   document\xml\libxml2\xmlDumpElementDecl(input_buf input_elem)
@@ -1643,11 +1643,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_990b6527305c671c).
 
-- [`document\xml\xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L100613)
+- [`document\xml\xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L111113)
 
   This will dump the content of the element table as an XML DTD definition.
 
-  **Call shape [`xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L100613):**
+  **Call shape [`xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L111113):**
 
   ```lm2
   document\xml\libxml2\xmlDumpElementTable(input_buf input_table)
@@ -1659,11 +1659,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ebd4de52e8170e32).
 
-- [`document\xml\xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L100652)
+- [`document\xml\xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L111152)
 
   This will dump the content the notation declaration as an XML DTD definition.
 
-  **Call shape [`xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L100652):**
+  **Call shape [`xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L111152):**
 
   ```lm2
   document\xml\libxml2\xmlDumpNotationDecl(input_buf input_nota)
@@ -1675,11 +1675,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ebfddefe57af592).
 
-- [`document\xml\xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L100664)
+- [`document\xml\xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L111164)
 
   XML_DEPRECATED, still used in lxml
 
-  **Call shape [`xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L100664):**
+  **Call shape [`xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L111164):**
 
   ```lm2
   document\xml\libxml2\xmlDumpNotationTable(input_buf input_table)
@@ -1691,11 +1691,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5e78000ce0eeafc7).
 
-- [`document\xml\xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L106890)
+- [`document\xml\xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L118250)
 
   Deallocate the memory used by an entities hash table.
 
-  **Call shape [`xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L106890):**
+  **Call shape [`xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L118250):**
 
   ```lm2
   document\xml\libxml2\xmlFreeAttributeTable(input_table)
@@ -1707,11 +1707,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e1a5c77d1a71e6e6).
 
-- [`document\xml\xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101475)
+- [`document\xml\xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L112023)
 
   Free an element content structure. The whole subtree is removed.
 
-  **Call shape [`xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101475):**
+  **Call shape [`xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L112023):**
 
   ```lm2
   document\xml\libxml2\xmlFreeDocElementContent(input_doc input_cur)
@@ -1723,11 +1723,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ac9c33ea162244f0).
 
-- [`document\xml\xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L107189)
+- [`document\xml\xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L118549)
 
   Free a DTD structure.
 
-  **Call shape [`xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L107189):**
+  **Call shape [`xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L118549):**
 
   ```lm2
   document\xml\libxml2\xmlFreeDtd(input_cur)
@@ -1739,11 +1739,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_96ce7b7d99cc694e).
 
-- [`document\xml\xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L107223)
+- [`document\xml\xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L118583)
 
   Free an element content structure. The whole subtree is removed. Deprecated, use #xmlFreeDocElementContent instead
 
-  **Call shape [`xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L107223):**
+  **Call shape [`xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L118583):**
 
   ```lm2
   document\xml\libxml2\xmlFreeElementContent(input_cur)
@@ -1755,11 +1755,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0e2bacfb694b6a90).
 
-- [`document\xml\xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L107234)
+- [`document\xml\xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L118594)
 
   Deallocate the memory used by an element hash table.
 
-  **Call shape [`xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L107234):**
+  **Call shape [`xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L118594):**
 
   ```lm2
   document\xml\libxml2\xmlFreeElementTable(input_table)
@@ -1771,11 +1771,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_97c72168d0a38b28).
 
-- [`document\xml\xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L107298)
+- [`document\xml\xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L118658)
 
   XML_DEPRECATED, needed for custom attributeDecl SAX handler
 
-  **Call shape [`xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L107298):**
+  **Call shape [`xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L118658):**
 
   ```lm2
   document\xml\libxml2\xmlFreeEnumeration(input_cur)
@@ -1787,11 +1787,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5eb0309bddfafa22).
 
-- [`document\xml\xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L107330)
+- [`document\xml\xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L118690)
 
   Deallocate the memory used by an ID hash table.
 
-  **Call shape [`xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L107330):**
+  **Call shape [`xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L118690):**
 
   ```lm2
   document\xml\libxml2\xmlFreeIDTable(input_table)
@@ -1803,11 +1803,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_56ee4800bb3558f2).
 
-- [`document\xml\xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L107674)
+- [`document\xml\xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L119034)
 
   Deallocate the memory used by an entities hash table.
 
-  **Call shape [`xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L107674):**
+  **Call shape [`xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L119034):**
 
   ```lm2
   document\xml\libxml2\xmlFreeNotationTable(input_table)
@@ -1819,11 +1819,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ddf47dfb471428ac).
 
-- [`document\xml\xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L108410)
+- [`document\xml\xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L119770)
 
   Deallocate the memory used by an Ref hash table.
 
-  **Call shape [`xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L108410):**
+  **Call shape [`xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L119770):**
 
   ```lm2
   document\xml\libxml2\xmlFreeRefTable(input_table)
@@ -1835,13 +1835,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4d4927e91f671660).
 
-- [`document\xml\xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L101964)
+- [`document\xml\xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L112457)
 
   Search the DTD for the description of this attribute on this element.
 
   **Result:** the xmlAttribute or NULL if not found.
 
-  **Call shape [`xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L101964):**
+  **Call shape [`xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L112457):**
 
   ```lm2
   document\xml\libxml2\xmlGetDtdAttrDesc(input_dtd input_elem input_name)
@@ -1853,13 +1853,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f2d32d81c1de8016).
 
-- [`document\xml\xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L101917)
+- [`document\xml\xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L112428)
 
   Search the DTD for the description of this element.
 
   **Result:** the xmlElement or NULL if not found.
 
-  **Call shape [`xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L101917):**
+  **Call shape [`xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L112428):**
 
   ```lm2
   document\xml\libxml2\xmlGetDtdElementDesc(input_dtd input_name)
@@ -1871,13 +1871,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_80d20bda7190e2e7).
 
-- [`document\xml\xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L101130)
+- [`document\xml\xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L111722)
 
   Look up a general entity in the external subset of `doc`.
 
   **Result:** a pointer to the entity or NULL if not found.
 
-  **Call shape [`xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L101130):**
+  **Call shape [`xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L111722):**
 
   ```lm2
   document\xml\libxml2\xmlGetDtdEntity(input_doc input_name)
@@ -1889,13 +1889,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_59b7335254944443).
 
-- [`document\xml\xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L101930)
+- [`document\xml\xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L112441)
 
   Search the DTD for the description of this notation.
 
   **Result:** the xmlNotation or NULL if not found.
 
-  **Call shape [`xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L101930):**
+  **Call shape [`xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L112441):**
 
   ```lm2
   document\xml\libxml2\xmlGetDtdNotationDesc(input_dtd input_name)
@@ -1907,13 +1907,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_40aabe17a237c206).
 
-- [`document\xml\xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L101948)
+- [`document\xml\xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L112490)
 
   Search the DTD for the description of this qualified attribute on this element.
 
   **Result:** the xmlAttribute or NULL if not found.
 
-  **Call shape [`xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L101948):**
+  **Call shape [`xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L112490):**
 
   ```lm2
   document\xml\libxml2\xmlGetDtdQAttrDesc(input_dtd input_elem input_name input_prefix)
@@ -1925,13 +1925,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b7bdb58f951474c2).
 
-- [`document\xml\xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L101979)
+- [`document\xml\xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L112472)
 
   Search the DTD for the description of this element.
 
   **Result:** the xmlElement or NULL if not found.
 
-  **Call shape [`xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L101979):**
+  **Call shape [`xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L112472):**
 
   ```lm2
   document\xml\libxml2\xmlGetDtdQElementDesc(input_dtd input_name input_prefix)
@@ -1943,13 +1943,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e198299448f99fc8).
 
-- [`document\xml\xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L101077)
+- [`document\xml\xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L111669)
 
   Search the document's ID table for the attribute with the given ID.
 
   **Result:** the attribute or NULL if not found.
 
-  **Call shape [`xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L101077):**
+  **Call shape [`xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L111669):**
 
   ```lm2
   document\xml\libxml2\xmlGetID(input_doc input_ID)
@@ -1961,13 +1961,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d77fc92b47fa72d3).
 
-- [`document\xml\xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L101064)
+- [`document\xml\xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L111656)
 
   Find the set of references for the supplied ID.
 
   **Result:** the list of nodes matching the ID or NULL on error.
 
-  **Call shape [`xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L101064):**
+  **Call shape [`xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L111656):**
 
   ```lm2
   document\xml\libxml2\xmlGetRefs(input_doc input_ID)
@@ -1979,14 +1979,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d24ae257883b0736).
 
-- [`document\xml\xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L104504)
+- [`document\xml\xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L115015)
 
   Load and parse a DTD
 
   **Result:** the resulting xmlDtd or NULL in case of error.
   `input` will be freed by the function in any case.
 
-  **Call shape [`xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L104504):**
+  **Call shape [`xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L115015):**
 
   ```lm2
   document\xml\libxml2\xmlIOParseDTD(input_sax input_input input_enc)
@@ -1998,14 +1998,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3a9fa810b59d59e4).
 
-- [`document\xml\xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101298)
+- [`document\xml\xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L111890)
 
   Allocate an element content structure for the document.
 
   **Result:** the new element content structure or NULL on
   error.
 
-  **Call shape [`xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101298):**
+  **Call shape [`xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L111890):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocElementContent(input_doc input_name input_type)
@@ -2017,14 +2017,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_17455cf6f6336e6c).
 
-- [`document\xml\xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L101251)
+- [`document\xml\xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L111874)
 
   Create a DTD node.
 
   **Result:** a pointer to the new DTD object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape [`xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L101251):**
+  **Call shape [`xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L111874):**
 
   ```lm2
   document\xml\libxml2\xmlNewDtd(input_doc input_name input_publicId input_systemId)
@@ -2036,14 +2036,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e8feff7aff7bcd4a).
 
-- [`document\xml\xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L98454)
+- [`document\xml\xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L110258)
 
   Element Content
 
   **Result:** the new element content structure or NULL on
   error.
 
-  **Call shape [`xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L98454):**
+  **Call shape [`xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L110258):**
 
   ```lm2
   document\xml\libxml2\xmlNewElementContent(input_name input_type)
@@ -2055,13 +2055,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_62b8cf8f1d21a52c).
 
-- [`document\xml\xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L96885)
+- [`document\xml\xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L117825)
 
   Load and parse an external subset.
 
   **Result:** the resulting xmlDtd or NULL in case of error.
 
-  **Call shape [`xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L96885):**
+  **Call shape [`xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L117825):**
 
   ```lm2
   document\xml\libxml2\xmlParseDTD(input_publicId input_systemId)
@@ -2073,11 +2073,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_05b0ba6d58181955).
 
-- [`document\xml\xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L107936)
+- [`document\xml\xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L119264)
 
   Parse a notation declaration. Always consumes '<!'.
 
-  **Call shape [`xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L107936):**
+  **Call shape [`xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L119264):**
 
   ```lm2
   document\xml\libxml2\xmlParseNotationDecl(input_ctxt)
@@ -2089,13 +2089,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_52088940d4b447db).
 
-- [`document\xml\xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L108066)
+- [`document\xml\xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L119500)
 
   Parse an Notation attribute type.
 
   **Result:** the notation attribute tree built while parsing
 
-  **Call shape [`xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L108066):**
+  **Call shape [`xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L119500):**
 
   ```lm2
   document\xml\libxml2\xmlParseNotationType(input_ctxt)
@@ -2123,13 +2123,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_44bfd6f6e786babb).
 
-- [`document\xml\xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L101449)
+- [`document\xml\xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L111997)
 
   Remove the given attribute from the document's ID table.
 
   **Result:** -1 if the lookup failed and 0 otherwise.
 
-  **Call shape [`xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L101449):**
+  **Call shape [`xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L111997):**
 
   ```lm2
   document\xml\libxml2\xmlRemoveID(input_doc input_attr)
@@ -2141,13 +2141,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7a222dd0bc0519ae).
 
-- [`document\xml\xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L101436)
+- [`document\xml\xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L111984)
 
   Remove the given attribute from the Ref table maintained internally.
 
   **Result:** -1 if the lookup failed and 0 otherwise.
 
-  **Call shape [`xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L101436):**
+  **Call shape [`xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L111984):**
 
   ```lm2
   document\xml\libxml2\xmlRemoveRef(input_doc input_attr)
@@ -2159,11 +2159,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ef22999403e11e0b).
 
-- [`document\xml\xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L99496)
+- [`document\xml\xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L109684)
 
   What to do when a notation declaration has been parsed.
 
-  **Call shape [`xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L99496):**
+  **Call shape [`xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L109684):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2NotationDecl(input_ctx input_name input_publicId input_systemId)
@@ -2175,13 +2175,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_69c77bfd4146912b).
 
-- [`document\xml\xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L104276)
+- [`document\xml\xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L114999)
 
   Load and parse an external subset.
 
   **Result:** the resulting xmlDtd or NULL in case of error.
 
-  **Call shape [`xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L104276):**
+  **Call shape [`xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L114999):**
 
   ```lm2
   document\xml\libxml2\xmlSAXParseDTD(input_sax input_publicId input_systemId)
@@ -2193,11 +2193,11 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_91fce35a17373938).
 
-- [`document\xml\xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L106189)
+- [`document\xml\xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L109877)
 
   This will dump the content of the element content definition Intended just for the debug routine
 
-  **Call shape [`xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L106189):**
+  **Call shape [`xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L109877):**
 
   ```lm2
   document\xml\libxml2\xmlSnprintfElementContent(input_buf input_size input_content input_englob)
@@ -2209,9 +2209,9 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8ea2527d2141e380).
 
-- [`document\xml\xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L106203)
+- [`document\xml\xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L109891)
 
-  **Call shape [`xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L106203):**
+  **Call shape [`xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L109891):**
 
   ```lm2
   document\xml\libxml2\xmlSprintfElementContent(input_buf input_content input_englob)
@@ -2223,13 +2223,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9a58efbd621692e0).
 
-- [`document\xml\xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L108686)
+- [`document\xml\xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L119956)
 
   Retrieve the validity status from the parser context
 
   **Result:** the flag value 1 if valid, 0 if no, and -1 in case of error
 
-  **Call shape [`xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L108686):**
+  **Call shape [`xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L119956):**
 
   ```lm2
   document\xml\libxml2\xmlTextReaderIsValid(input_reader)
@@ -2241,13 +2241,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d8f7bfd51e23ef8e).
 
-- [`document\xml\xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97535)
+- [`document\xml\xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108220)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97535):**
+  **Call shape [`xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108220):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefDoValidityCheckingDefaultValue(input_v)
@@ -2259,13 +2259,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_962e810c6d3a30d2).
 
-- [`document\xml\xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97568)
+- [`document\xml\xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108253)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97568):**
+  **Call shape [`xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108253):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefLoadExtDtdDefaultValue(input_v)
@@ -2277,13 +2277,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e28977792512ab6d).
 
-- [`document\xml\xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L106114)
+- [`document\xml\xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L116625)
 
   Validation based on the regexp support
 
   **Result:** 1 in case of success, 0 in case of error
 
-  **Call shape [`xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L106114):**
+  **Call shape [`xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L116625):**
 
   ```lm2
   document\xml\libxml2\xmlValidBuildContentModel(input_ctxt input_elem)
@@ -2295,13 +2295,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ea5ae671f30e91b6).
 
-- [`document\xml\xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L101997)
+- [`document\xml\xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L112508)
 
   Build/extend a list of potential children allowed by the content tree
 
   **Result:** the number of element in the list, or -1 in case of error.
 
-  **Call shape [`xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L101997):**
+  **Call shape [`xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L112508):**
 
   ```lm2
   document\xml\libxml2\xmlValidGetPotentialChildren(input_ctree input_names input_len input_max)
@@ -2313,7 +2313,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1d19851a0f102a6).
 
-- [`document\xml\xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L102897)
+- [`document\xml\xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L113408)
 
   only needed for `xmllint --insert`
 
@@ -2321,7 +2321,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   the function returns the value `max` the caller is invited to grow the
   receiving array and retry.
 
-  **Call shape [`xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L102897):**
+  **Call shape [`xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L113408):**
 
   ```lm2
   document\xml\libxml2\xmlValidGetValidElements(input_prev input_next input_names input_max)
@@ -2333,14 +2333,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_96b95b90fd4e63b9).
 
-- [`document\xml\xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L101656)
+- [`document\xml\xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L112220)
 
   Performs the validation-related extra step of the normalization of attribute values:
 
   **Result:** a new normalized string if normalization is needed, NULL
   otherwise. The caller must free the returned value.
 
-  **Call shape [`xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L101656):**
+  **Call shape [`xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L112220):**
 
   ```lm2
   document\xml\libxml2\xmlValidNormalizeAttributeValue(input_doc input_elem input_name input_value)

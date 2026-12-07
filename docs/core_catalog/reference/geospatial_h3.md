@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/geospatial_h3.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [geo](../bindings/geo.lm2#L2296).
+Адаптеры: [geo](../bindings/geo.lm2#L2646).
 
 Версия: `4.6.0`.
 Записей: **84**; кандидатов вызова: **80**; scalar prototypes: **0**.

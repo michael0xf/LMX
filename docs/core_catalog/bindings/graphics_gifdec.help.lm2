@@ -4,6 +4,7 @@ C99Help_graphics_gifdec:
     []char: component "graphics:gifdec"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/graphics_gifdec.lmx"
     []char: methodGuide "help/graphics_gifdec.md#method-capi_f3edcc8f2606fd75"
     Brief:
@@ -44,8 +45,8 @@ C99Help_graphics_gifdec:
     ---
     Examples:
         usage:
-            @c.gd_GIF: gif
-            c.lmx_graphics_gifdec_uint8_t_3_e57197659a: color
+            @image\gifdec\gd_GIF: gif
+            uint8_t_array_3_parameter: color
             return: int
             run:
                 return: image\gd_is_bgcolor(gif color)
@@ -58,12 +59,12 @@ C99Help_graphics_gifdec:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Recognize the palette background color [10, 20, 30]."
         behavior:
-            @c.gd_GIF: gif
-            c.lmx_graphics_gifdec_uint8_t_3_e57197659a: color
+            @image\gifdec\gd_GIF: gif
+            uint8_t_array_3_parameter: color
             return: int
             check:
-                @c.gd_GIF: input00_00 gif
-                c.lmx_graphics_gifdec_uint8_t_3_e57197659a: input00_01 color
+                @image\gifdec\gd_GIF: input00_00 gif
+                uint8_t_array_3_parameter: input00_01 color
                 int: actual00 C99Help_graphics_gifdec\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0

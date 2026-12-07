@@ -16,42 +16,42 @@ C99Signatures_base_cephes:
         lmx_cephes_bdtri :: math\cephes\mixed_int_int_double\kny_to_double
         lmx_cephes_beta :: math\cephes\double\ab
         lmx_cephes_btdtr :: math\cephes\double\abx
-        lmx_cephes_cabs :: math\cephes\ref_c_lmx_cephes_complex\z_to_double
-        lmx_cephes_cacos :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_cacosh :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_cadd :: math\cephes\ref_c_lmx_cephes_complex\abc_to_void
-        lmx_cephes_casin :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_casinh :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_catan :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_catanh :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
+        lmx_cephes_cabs :: math\cephes\ref_lmx_cephes_complex\z_to_double
+        lmx_cephes_cacos :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_cacosh :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_cadd :: math\cephes\ref_lmx_cephes_complex\abc_to_void
+        lmx_cephes_casin :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_casinh :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_catan :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_catanh :: math\cephes\ref_lmx_cephes_complex\zw_to_void
         lmx_cephes_cbrt :: math\cephes\double\x
-        lmx_cephes_ccos :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_ccosh :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_ccot :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_cdiv :: math\cephes\ref_c_lmx_cephes_complex\abc_to_void
+        lmx_cephes_ccos :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_ccosh :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_ccot :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_cdiv :: math\cephes\ref_lmx_cephes_complex\abc_to_void
         lmx_cephes_ceil :: math\cephes\double\x
-        lmx_cephes_cexp :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
+        lmx_cephes_cexp :: math\cephes\ref_lmx_cephes_complex\zw_to_void
         lmx_cephes_chbevl :: math\cephes\mixed_double_ref_double_int\x_array_n
         lmx_cephes_chdtr :: math\cephes\double\df_x
         lmx_cephes_chdtrc :: math\cephes\double\df_x
         lmx_cephes_chdtri :: math\cephes\double\df_y
-        lmx_cephes_clog :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
+        lmx_cephes_clog :: math\cephes\ref_lmx_cephes_complex\zw_to_void
         lmx_cephes_cmov :: math\cephes\ref_\ab_to_void
-        lmx_cephes_cmul :: math\cephes\ref_c_lmx_cephes_complex\abc_to_void
-        lmx_cephes_cneg :: math\cephes\ref_c_lmx_cephes_complex\a_to_void
+        lmx_cephes_cmul :: math\cephes\ref_lmx_cephes_complex\abc_to_void
+        lmx_cephes_cneg :: math\cephes\ref_lmx_cephes_complex\a_to_void
         lmx_cephes_cos :: math\cephes\double\x
         lmx_cephes_cosdg :: math\cephes\double\x
         lmx_cephes_cosh :: math\cephes\double\x
         lmx_cephes_cosm1 :: math\cephes\double\x
         lmx_cephes_cot :: math\cephes\double\x
         lmx_cephes_cotdg :: math\cephes\double\x
-        lmx_cephes_cpow :: math\cephes\ref_c_lmx_cephes_complex\azw_to_void
-        lmx_cephes_csin :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_csinh :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_csqrt :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_csub :: math\cephes\ref_c_lmx_cephes_complex\abc_to_void
-        lmx_cephes_ctan :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_ctanh :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
+        lmx_cephes_cpow :: math\cephes\ref_lmx_cephes_complex\azw_to_void
+        lmx_cephes_csin :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_csinh :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_csqrt :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_csub :: math\cephes\ref_lmx_cephes_complex\abc_to_void
+        lmx_cephes_ctan :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_ctanh :: math\cephes\ref_lmx_cephes_complex\zw_to_void
         lmx_cephes_drand :: math\cephes\ref_double\a_to_int
         lmx_cephes_erf :: math\cephes\double\x
         lmx_cephes_erfc :: math\cephes\double\a
@@ -152,42 +152,42 @@ C99Signatures_base_cephes:
         lmx_cephes_bdtri :: math\cephes\mixed_int_int_double\kny_to_double
         lmx_cephes_beta :: math\cephes\double\ab
         lmx_cephes_btdtr :: math\cephes\double\abx
-        lmx_cephes_cabs :: math\cephes\ref_c_lmx_cephes_complex\z_to_double
-        lmx_cephes_cacos :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_cacosh :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_cadd :: math\cephes\ref_c_lmx_cephes_complex\abc_to_void
-        lmx_cephes_casin :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_casinh :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_catan :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_catanh :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
+        lmx_cephes_cabs :: math\cephes\ref_lmx_cephes_complex\z_to_double
+        lmx_cephes_cacos :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_cacosh :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_cadd :: math\cephes\ref_lmx_cephes_complex\abc_to_void
+        lmx_cephes_casin :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_casinh :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_catan :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_catanh :: math\cephes\ref_lmx_cephes_complex\zw_to_void
         lmx_cephes_cbrt :: math\cephes\double\x
-        lmx_cephes_ccos :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_ccosh :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_ccot :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_cdiv :: math\cephes\ref_c_lmx_cephes_complex\abc_to_void
+        lmx_cephes_ccos :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_ccosh :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_ccot :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_cdiv :: math\cephes\ref_lmx_cephes_complex\abc_to_void
         lmx_cephes_ceil :: math\cephes\double\x
-        lmx_cephes_cexp :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
+        lmx_cephes_cexp :: math\cephes\ref_lmx_cephes_complex\zw_to_void
         lmx_cephes_chbevl :: math\cephes\mixed_double_ref_double_int\x_array_n
         lmx_cephes_chdtr :: math\cephes\double\df_x
         lmx_cephes_chdtrc :: math\cephes\double\df_x
         lmx_cephes_chdtri :: math\cephes\double\df_y
-        lmx_cephes_clog :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
+        lmx_cephes_clog :: math\cephes\ref_lmx_cephes_complex\zw_to_void
         lmx_cephes_cmov :: math\cephes\ref_\ab_to_void
-        lmx_cephes_cmul :: math\cephes\ref_c_lmx_cephes_complex\abc_to_void
-        lmx_cephes_cneg :: math\cephes\ref_c_lmx_cephes_complex\a_to_void
+        lmx_cephes_cmul :: math\cephes\ref_lmx_cephes_complex\abc_to_void
+        lmx_cephes_cneg :: math\cephes\ref_lmx_cephes_complex\a_to_void
         lmx_cephes_cos :: math\cephes\double\x
         lmx_cephes_cosdg :: math\cephes\double\x
         lmx_cephes_cosh :: math\cephes\double\x
         lmx_cephes_cosm1 :: math\cephes\double\x
         lmx_cephes_cot :: math\cephes\double\x
         lmx_cephes_cotdg :: math\cephes\double\x
-        lmx_cephes_cpow :: math\cephes\ref_c_lmx_cephes_complex\azw_to_void
-        lmx_cephes_csin :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_csinh :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_csqrt :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_csub :: math\cephes\ref_c_lmx_cephes_complex\abc_to_void
-        lmx_cephes_ctan :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
-        lmx_cephes_ctanh :: math\cephes\ref_c_lmx_cephes_complex\zw_to_void
+        lmx_cephes_cpow :: math\cephes\ref_lmx_cephes_complex\azw_to_void
+        lmx_cephes_csin :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_csinh :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_csqrt :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_csub :: math\cephes\ref_lmx_cephes_complex\abc_to_void
+        lmx_cephes_ctan :: math\cephes\ref_lmx_cephes_complex\zw_to_void
+        lmx_cephes_ctanh :: math\cephes\ref_lmx_cephes_complex\zw_to_void
         lmx_cephes_drand :: math\cephes\ref_double\a_to_int
         lmx_cephes_erf :: math\cephes\double\x
         lmx_cephes_erfc :: math\cephes\double\a

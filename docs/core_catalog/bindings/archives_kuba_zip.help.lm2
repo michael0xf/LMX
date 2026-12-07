@@ -4,6 +4,7 @@ C99Help_archives_kuba_zip:
     []char: component "archives:kuba_zip"
     []char: revision "2026-12-06"
     []char: adapterFile "archive.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/archives_kuba_zip.lmx"
     []char: methodGuide "help/archives_kuba_zip.md#method-capi_f65ca532064869ff"
     Brief:
@@ -13,8 +14,8 @@ C99Help_archives_kuba_zip:
         []char: nativeSymbol "zip_entry_size"
         []char: cDeclaration "extern ZIP_EXPORT unsigned long long zip_entry_size ( struct zip_t * zip )"
         []char: nativeResult "unsigned long long"
-        []char: resultModel "c.lmx_archives_kuba_zip_unsigned_long_long_defbd7650f"
-        []char: adapterResult "c.lmx_archives_kuba_zip_unsigned_long_long_defbd7650f"
+        []char: resultModel "ulonglong"
+        []char: adapterResult "ulonglong"
         []char: version "v0.3.15+miniz.3.1.2"
         []char: license "MIT; bundled miniz retains MIT and Unlicense notices"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -41,8 +42,8 @@ C99Help_archives_kuba_zip:
     ---
     Examples:
         usage:
-            c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338: zip
-            return: c.lmx_archives_kuba_zip_unsigned_long_long_defbd7650f
+            @archive\kuba_zip\struct_zip_t: zip
+            return: ulonglong
             run:
                 return: archive\zip_entry_size(zip)
     ---
@@ -54,11 +55,11 @@ C99Help_archives_kuba_zip:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Read the uncompressed size of an in-memory ZIP entry containing abc."
         behavior:
-            c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338: zip
+            @archive\kuba_zip\struct_zip_t: zip
             return: int
             check:
-                c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338: input00_00 zip
-                c.lmx_archives_kuba_zip_unsigned_long_long_defbd7650f: actual00 C99Help_archives_kuba_zip\Examples\usage\run(input00_00)
+                @archive\kuba_zip\struct_zip_t: input00_00 zip
+                ulonglong: actual00 C99Help_archives_kuba_zip\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

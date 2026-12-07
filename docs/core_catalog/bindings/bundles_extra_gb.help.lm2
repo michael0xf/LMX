@@ -4,6 +4,7 @@ C99Help_bundles_extra_gb:
     []char: component "bundles_extra:gb"
     []char: revision "2026-12-06"
     []char: adapterFile "os.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/bundles_extra_gb.lmx"
     []char: methodGuide "help/bundles_extra_gb.md#method-capi_c74dca6e262e96e0"
     Brief:

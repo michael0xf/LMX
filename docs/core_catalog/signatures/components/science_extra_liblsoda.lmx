@@ -11,17 +11,17 @@ C99SignatureData_science_extra_liblsoda:
 
 C99Signatures_science_extra_liblsoda:
     Facades:
-        lsoda :: math\ode\liblsoda\mixed_c_lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b_13969bd6c990\ctx_y_t_tout_to_int
-        lsoda_free :: math\ode\liblsoda\c_lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b\ctx_to_void
-        lsoda_free_opt :: math\ode\liblsoda\c_lmx_science_extra_liblsoda_struct_lsoda_opt_t_8f30ed7455\opt_to_void
-        lsoda_prepare :: math\ode\liblsoda\mixed_c_lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b_6b28b16a5455\ctx_opt_to_int
-        lsoda_reset :: math\ode\liblsoda\c_lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b\ctx_to_void
+        lsoda :: math\ode\liblsoda\mixed_ref_struct_lsoda_context_t_ref_double_ref_double_double\ctx_y_t_tout_to_int
+        lsoda_free :: math\ode\liblsoda\ref_struct_lsoda_context_t\ctx_to_void
+        lsoda_free_opt :: math\ode\liblsoda\ref_struct_lsoda_opt_t\opt_to_void
+        lsoda_prepare :: math\ode\liblsoda\mixed_ref_struct_lsoda_context_t_ref_struct_lsoda_opt_t\ctx_opt_to_int
+        lsoda_reset :: math\ode\liblsoda\ref_struct_lsoda_context_t\ctx_to_void
     Native:
-        lsoda :: math\ode\liblsoda\mixed_c_lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b_13969bd6c990\ctx_y_t_tout_to_int
-        lsoda_free :: math\ode\liblsoda\c_lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b\ctx_to_void
-        lsoda_free_opt :: math\ode\liblsoda\c_lmx_science_extra_liblsoda_struct_lsoda_opt_t_8f30ed7455\opt_to_void
-        lsoda_prepare :: math\ode\liblsoda\mixed_c_lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b_6b28b16a5455\ctx_opt_to_int
-        lsoda_reset :: math\ode\liblsoda\c_lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b\ctx_to_void
+        lsoda :: math\ode\liblsoda\mixed_ref_struct_lsoda_context_t_ref_double_ref_double_double\ctx_y_t_tout_to_int
+        lsoda_free :: math\ode\liblsoda\ref_struct_lsoda_context_t\ctx_to_void
+        lsoda_free_opt :: math\ode\liblsoda\ref_struct_lsoda_opt_t\opt_to_void
+        lsoda_prepare :: math\ode\liblsoda\mixed_ref_struct_lsoda_context_t_ref_struct_lsoda_opt_t\ctx_opt_to_int
+        lsoda_reset :: math\ode\liblsoda\ref_struct_lsoda_context_t\ctx_to_void
     Callbacks:
         _lsoda_f :: C99SignatureData_science_extra_liblsoda\d_8ebeb438f615008f67e7
 

@@ -13,12 +13,14 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `@c.H264E_persist_t` | < Encoder object |
-| `scratch` | `@c.H264E_scratch_t` | < Scratch memory |
-| `run_param` | `c.lmx_media_minih264_readonly_H264E_run_param_t_68876384ee` | < run-time parameters |
-| `frame` | `@c.H264E_io_yuv_t` | < Input video frame |
-| `coded_data` | `c.lmx_media_minih264_unsigned_char_ac32bcb845` | < [OUT] Pointer to coded data |
+| `enc` | `@H264E_persist_t` | < Encoder object |
+| `scratch` | `@H264E_scratch_t` | < Scratch memory |
+| `run_param` | `@const_H264E_run_param_t` | < run-time parameters |
+| `frame` | `@H264E_io_yuv_t` | < Input video frame |
+| `coded_data` | `@@uchar` | < [OUT] Pointer to coded data |
 | `sizeof_coded_data` | `@int` | < [OUT] Size of coded data |
+
+**LMX result type:** `int`.
 
 ```c
 int H264E_encode ( H264E_persist_t * enc , H264E_scratch_t * scratch , const H264E_run_param_t * run_param , H264E_io_yuv_t * frame , unsigned char * * coded_data , int * sizeof_coded_data )
@@ -31,7 +33,7 @@ Output buffer is in the scratch RAM
 **Result:** -zero in case of success
 -error code (H264E_STATUS_*), if fails
 
-**Call shape [`H264E_encode`](../video.lm2#L2100):**
+**Call shape [`H264E_encode`](../video.lm2#L2427):**
 
 ```lm2
 video\minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
@@ -49,8 +51,10 @@ Source: [minih264e.h:282](https://github.com/lieff/minih264/blob/207dee34b6996cc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `@c.H264E_persist_t` | < Encoder object |
-| `param` | `c.lmx_media_minih264_readonly_H264E_create_param_t_b7702f6ef8` | < Encoder creation parameters |
+| `enc` | `@H264E_persist_t` | < Encoder object |
+| `param` | `@const_H264E_create_param_t` | < Encoder creation parameters |
+
+**LMX result type:** `int`.
 
 ```c
 int H264E_init ( H264E_persist_t * enc , const H264E_create_param_t * param )
@@ -61,7 +65,7 @@ Initialize encoding session
 **Result:** -zero in case of success
 -error code (H264E_STATUS_*), if fails
 
-**Call shape [`H264E_init`](../video.lm2#L2062):**
+**Call shape [`H264E_init`](../video.lm2#L2441):**
 
 ```lm2
 video\minih264\H264E_init(input_enc input_param)
@@ -79,7 +83,7 @@ Source: [minih264e.h:270](https://github.com/lieff/minih264/blob/207dee34b6996cc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `@c.H264E_persist_t` | < Encoder object |
+| `enc` | `@H264E_persist_t` | < Encoder object |
 | `vbv_size_bytes` | `int` | < New VBV size |
 | `vbv_fullness_bytes` | `int` | < New VBV fulness, -1 = no change |
 
@@ -93,7 +97,7 @@ Note that H.264 level defined by VBV size on initialization.
 
 **Native result:** `void`.
 
-**Call shape [`H264E_set_vbv_state`](../video.lm2#L2078):**
+**Call shape [`H264E_set_vbv_state`](../video.lm2#L2405):**
 
 ```lm2
 video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
@@ -111,9 +115,11 @@ Source: [minih264e.h:300](https://github.com/lieff/minih264/blob/207dee34b6996cc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `param` | `c.lmx_media_minih264_readonly_H264E_create_param_t_b7702f6ef8` | < Encoder creation parameters |
+| `param` | `@const_H264E_create_param_t` | < Encoder creation parameters |
 | `sizeof_persist` | `@int` | < [OUT] Size of persistent RAM |
 | `sizeof_scratch` | `@int` | < [OUT] Size of scratch RAM |
+
+**LMX result type:** `int`.
 
 ```c
 int H264E_sizeof ( const H264E_create_param_t * param , int * sizeof_persist , int * sizeof_scratch )
@@ -138,7 +144,7 @@ scratch = malloc(sizeof_scratch);
 error = H264E_init(enc, param);
 }
 
-**Call shape [`H264E_sizeof`](../video.lm2#L2048):**
+**Call shape [`H264E_sizeof`](../video.lm2#L2460):**
 
 ```lm2
 video\minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)

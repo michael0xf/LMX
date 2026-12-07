@@ -15,16 +15,18 @@
 |---|---|---|
 | `str` | `@char` | — |
 | `size` | `size_t` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 __inline int c99_snprintf ( char * str , size_t size , const char * format , ... )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `c99_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -42,16 +44,18 @@ __inline int c99_snprintf ( char * str , size_t size , const char * format , ...
 |---|---|---|
 | `str` | `@char` | — |
 | `size` | `size_t` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `ap` | `c.va_list` | — |
+| `format` | `const_char_ptr` | — |
+| `ap` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 __inline int c99_vsnprintf ( char * str , size_t size , const char * format , va_list ap )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c99_vsnprintf`](../db.lm2#L15901):**
+**Форма вызова [`c99_vsnprintf`](../db.lm2#L18270):**
 
 ```lm2
 db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
@@ -71,9 +75,11 @@ db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `@c.dict` | — |
+| `ht` | `@dict` | — |
 | `key` | `@` | — |
 | `val` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int dictAdd ( dict * ht , void * key , void * val )
@@ -81,9 +87,9 @@ static int dictAdd ( dict * ht , void * key , void * val )
 
 Добавить элемент в целевую hash table
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dictAdd`](../db.lm2#L15248):**
+**Форма вызова [`dictAdd`](../db.lm2#L18333):**
 
 ```lm2
 db\redis\hiredis\dictAdd(input_ht input_key input_val)
@@ -101,8 +107,10 @@ db\redis\hiredis\dictAdd(input_ht input_key input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `@c.dictType` | — |
+| `type` | `@dictType` | — |
 | `privDataPtr` | `@` | — |
+
+**Тип результата LMX:** `@dict`.
 
 ```c
 static dict * dictCreate ( dictType * type , void * privDataPtr )
@@ -110,9 +118,9 @@ static dict * dictCreate ( dictType * type , void * privDataPtr )
 
 Создайте новую hash table
 
-**Native result:** `dict *`.
+**Нативный результат:** `dict *`.
 
-**Форма вызова [`dictCreate`](../db.lm2#L15196):**
+**Форма вызова [`dictCreate`](../db.lm2#L18294):**
 
 ```lm2
 db\redis\hiredis\dictCreate(input_type input_privDataPtr)
@@ -130,8 +138,10 @@ db\redis\hiredis\dictCreate(input_type input_privDataPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `@c.dict` | — |
-| `key` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `ht` | `@dict` | — |
+| `key` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int dictDelete ( dict * ht , const void * key )
@@ -139,9 +149,9 @@ static int dictDelete ( dict * ht , const void * key )
 
 Найти и удалить элемент
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dictDelete`](../db.lm2#L15209):**
+**Форма вызова [`dictDelete`](../db.lm2#L18307):**
 
 ```lm2
 db\redis\hiredis\dictDelete(input_ht input_key)
@@ -159,8 +169,10 @@ db\redis\hiredis\dictDelete(input_ht input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `@c.dict` | — |
-| `size` | `c.lmx_databases_hiredis_unsigned_long_982b1b0038` | — |
+| `ht` | `@dict` | — |
+| `size` | `ulong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int dictExpand ( dict * ht , unsigned long size )
@@ -168,9 +180,9 @@ static int dictExpand ( dict * ht , unsigned long size )
 
 Разверните или создайте хеш-таблицу
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dictExpand`](../db.lm2#L15233):**
+**Форма вызова [`dictExpand`](../db.lm2#L18355):**
 
 ```lm2
 db\redis\hiredis\dictExpand(input_ht input_size)
@@ -188,16 +200,18 @@ db\redis\hiredis\dictExpand(input_ht input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `@c.dict` | — |
-| `key` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `ht` | `@dict` | — |
+| `key` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `@dictEntry`.
 
 ```c
 static dictEntry * dictFind ( dict * ht , const void * key )
 ```
 
-**Native result:** `dictEntry *`.
+**Нативный результат:** `dictEntry *`.
 
-**Форма вызова [`dictFind`](../db.lm2#L15220):**
+**Форма вызова [`dictFind`](../db.lm2#L18318):**
 
 ```lm2
 db\redis\hiredis\dictFind(input_ht input_key)
@@ -217,8 +231,10 @@ db\redis\hiredis\dictFind(input_ht input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_databases_hiredis_readonly_unsigned_char_3fa485b21f` | — |
+| `buf` | `const_uchar_ptr` | — |
 | `len` | `int` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 static unsigned int dictGenHashFunction ( const unsigned char * buf , int len )
@@ -229,9 +245,9 @@ API
 Общая хэш-function (популярная от Бернштейна).
 Я протестировал несколько, и это было лучшее.
 
-**Native result:** `unsigned int`.
+**Нативный результат:** `unsigned int`.
 
-**Форма вызова [`dictGenHashFunction`](../db.lm2#L14744):**
+**Форма вызова [`dictGenHashFunction`](../db.lm2#L18009):**
 
 ```lm2
 db\redis\hiredis\dictGenHashFunction(input_buf input_len)
@@ -249,16 +265,16 @@ db\redis\hiredis\dictGenHashFunction(input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@c.dictIterator` | — |
-| `ht` | `@c.dict` | — |
+| `iter` | `@dictIterator` | — |
+| `ht` | `@dict` | — |
 
 ```c
 static void dictInitIterator ( dictIterator * iter , dict * ht )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dictInitIterator`](../db.lm2#L15183):**
+**Форма вызова [`dictInitIterator`](../db.lm2#L18281):**
 
 ```lm2
 db\redis\hiredis\dictInitIterator(input_iter input_ht)
@@ -278,15 +294,17 @@ db\redis\hiredis\dictInitIterator(input_iter input_ht)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@c.dictIterator` | — |
+| `iter` | `@dictIterator` | — |
+
+**Тип результата LMX:** `@dictEntry`.
 
 ```c
 static dictEntry * dictNext ( dictIterator * iter )
 ```
 
-**Native result:** `dictEntry *`.
+**Нативный результат:** `dictEntry *`.
 
-**Форма вызова [`dictNext`](../db.lm2#L16547):**
+**Форма вызова [`dictNext`](../db.lm2#L20083):**
 
 ```lm2
 db\redis\hiredis\dictNext(input_iter)
@@ -306,7 +324,7 @@ db\redis\hiredis\dictNext(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `@c.dict` | — |
+| `ht` | `@dict` | — |
 
 ```c
 static void dictRelease ( dict * ht )
@@ -314,9 +332,9 @@ static void dictRelease ( dict * ht )
 
 Очистить и освободить hash table
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dictRelease`](../db.lm2#L16537):**
+**Форма вызова [`dictRelease`](../db.lm2#L20073):**
 
 ```lm2
 db\redis\hiredis\dictRelease(input_ht)
@@ -334,9 +352,11 @@ db\redis\hiredis\dictRelease(input_ht)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ht` | `@c.dict` | — |
+| `ht` | `@dict` | — |
 | `key` | `@` | — |
 | `val` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int dictReplace ( dict * ht , void * key , void * val )
@@ -344,9 +364,9 @@ static int dictReplace ( dict * ht , void * key , void * val )
 
 Добавьте элемент, отбросив старый, если ключ уже существует. Верните 1, если ключ был добавлен с нуля, 0, если элемент с таким ключом уже существовал, а dictReplace() только что выполнил операцию обновления значения.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dictReplace`](../db.lm2#L15257):**
+**Форма вызова [`dictReplace`](../db.lm2#L18342):**
 
 ```lm2
 db\redis\hiredis\dictReplace(input_ht input_key input_val)
@@ -364,9 +384,11 @@ db\redis\hiredis\dictReplace(input_ht input_key input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `start` | `const_char_ptr` | — |
+| `end` | `const_char_ptr` | — |
 | `out` | `@double` | — |
+
+**Тип результата LMX:** `ffc_result`.
 
 ```c
 ffc_result ffc_from_chars_double ( const char * start , const char * end , double * out )
@@ -374,9 +396,9 @@ ffc_result ffc_from_chars_double ( const char * start , const char * end , doubl
 
 При включении из модуля трансляции FFC_IMPL function критического пути API объявляются always_inline, поэтому GCC встраивает их в сайты вызовов в тот же TU. В TU, отличных от FFC_IMPL, объявления являются простыми extern.
 
-**Native result:** `ffc_result`.
+**Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_from_chars_double`](../db.lm2#L14549):**
+**Форма вызова [`ffc_from_chars_double`](../db.lm2#L17805):**
 
 ```lm2
 db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
@@ -394,18 +416,20 @@ db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `start` | `const_char_ptr` | — |
+| `end` | `const_char_ptr` | — |
 | `out` | `@double` | — |
-| `options` | `c.ffc_parse_options` | — |
+| `options` | `ffc_parse_options` | — |
+
+**Тип результата LMX:** `ffc_result`.
 
 ```c
 ffc_result ffc_from_chars_double_options ( const char * start , const char * end , double * out , ffc_parse_options options )
 ```
 
-**Native result:** `ffc_result`.
+**Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_from_chars_double_options`](../db.lm2#L14519):**
+**Форма вызова [`ffc_from_chars_double_options`](../db.lm2#L17821):**
 
 ```lm2
 db\redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
@@ -425,17 +449,19 @@ db\redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `start` | `const_char_ptr` | — |
+| `end` | `const_char_ptr` | — |
 | `out` | `@float` | — |
+
+**Тип результата LMX:** `ffc_result`.
 
 ```c
 ffc_result ffc_from_chars_float ( const char * start , const char * end , float * out )
 ```
 
-**Native result:** `ffc_result`.
+**Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_from_chars_float`](../db.lm2#L14533):**
+**Форма вызова [`ffc_from_chars_float`](../db.lm2#L17849):**
 
 ```lm2
 db\redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
@@ -455,18 +481,20 @@ db\redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `start` | `const_char_ptr` | — |
+| `end` | `const_char_ptr` | — |
 | `out` | `@float` | — |
-| `options` | `c.ffc_parse_options` | — |
+| `options` | `ffc_parse_options` | — |
+
+**Тип результата LMX:** `ffc_result`.
 
 ```c
 ffc_result ffc_from_chars_float_options ( const char * start , const char * end , float * out , ffc_parse_options options )
 ```
 
-**Native result:** `ffc_result`.
+**Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_from_chars_float_options`](../db.lm2#L14600):**
+**Форма вызова [`ffc_from_chars_float_options`](../db.lm2#L17865):**
 
 ```lm2
 db\redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
@@ -487,16 +515,18 @@ db\redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `out` | `@double` | — |
+
+**Тип результата LMX:** `ffc_result`.
 
 ```c
 ffc_result ffc_parse_double ( size_t len , const char * input , double * out )
 ```
 
-**Native result:** `ffc_result`.
+**Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_parse_double`](../db.lm2#L16122):**
+**Форма вызова [`ffc_parse_double`](../db.lm2#L19397):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
@@ -517,8 +547,10 @@ db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `outcome` | `@c.ffc_outcome` | — |
+| `input` | `const_char_ptr` | — |
+| `outcome` | `@ffc_outcome` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double ffc_parse_double_simple ( size_t len , const char * input , ffc_outcome * outcome )
@@ -526,9 +558,9 @@ double ffc_parse_double_simple ( size_t len , const char * input , ffc_outcome *
 
 Упрощенный API; в случае ошибки результатом будет 0.0, а не неинициализированный. Если результат равен нулю, он не будет записан в
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`ffc_parse_double_simple`](../db.lm2#L16093):**
+**Форма вызова [`ffc_parse_double_simple`](../db.lm2#L19413):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
@@ -547,16 +579,18 @@ db\redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `len` | `size_t` | — |
-| `s` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `const_char_ptr` | — |
 | `out` | `@float` | — |
+
+**Тип результата LMX:** `ffc_result`.
 
 ```c
 ffc_result ffc_parse_float ( size_t len , const char * s , float * out )
 ```
 
-**Native result:** `ffc_result`.
+**Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_parse_float`](../db.lm2#L16136):**
+**Форма вызова [`ffc_parse_float`](../db.lm2#L19442):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
@@ -577,8 +611,10 @@ db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `len` | `size_t` | — |
-| `s` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `outcome` | `@c.ffc_outcome` | — |
+| `s` | `const_char_ptr` | — |
+| `outcome` | `@ffc_outcome` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float ffc_parse_float_simple ( size_t len , const char * s , ffc_outcome * outcome )
@@ -586,9 +622,9 @@ float ffc_parse_float_simple ( size_t len , const char * s , ffc_outcome * outco
 
 Упрощенный API; в случае ошибки результатом будет 0.0, а не неинициализированный. Если результат равен нулю, он не будет записан в
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`ffc_parse_float_simple`](../db.lm2#L16108):**
+**Форма вызова [`ffc_parse_float_simple`](../db.lm2#L19428):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
@@ -607,17 +643,19 @@ db\redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `out` | `@c.int32_t` | — |
+| `out` | `@int32_t` | — |
+
+**Тип результата LMX:** `ffc_result`.
 
 ```c
 ffc_result ffc_parse_i32 ( size_t len , const char * input , int base , int32_t * out )
 ```
 
-**Native result:** `ffc_result`.
+**Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_parse_i32`](../db.lm2#L16029):**
+**Форма вызова [`ffc_parse_i32`](../db.lm2#L19335):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
@@ -638,17 +676,19 @@ db\redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `outcome` | `@c.ffc_outcome` | — |
+| `outcome` | `@ffc_outcome` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 int32_t ffc_parse_i32_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`ffc_parse_i32_simple`](../db.lm2#L15966):**
+**Форма вызова [`ffc_parse_i32_simple`](../db.lm2#L19272):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
@@ -669,17 +709,19 @@ db\redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_out
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `out` | `@c.int64_t` | — |
+| `out` | `@int64_t` | — |
+
+**Тип результата LMX:** `ffc_result`.
 
 ```c
 ffc_result ffc_parse_i64 ( size_t len , const char * input , int base , int64_t * out )
 ```
 
-**Native result:** `ffc_result`.
+**Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_parse_i64`](../db.lm2#L16045):**
+**Форма вызова [`ffc_parse_i64`](../db.lm2#L19351):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
@@ -700,9 +742,11 @@ db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `outcome` | `@c.ffc_outcome` | — |
+| `outcome` | `@ffc_outcome` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 int64_t ffc_parse_i64_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
@@ -710,9 +754,9 @@ int64_t ffc_parse_i64_simple ( size_t len , const char * input , int base , ffc_
 
 Упрощенный API; в случае ошибки результатом будет 0, а не неинициализированный. Если результат равен нулю, он не будет записан в
 
-**Native result:** `int64_t`.
+**Нативный результат:** `int64_t`.
 
-**Форма вызова [`ffc_parse_i64_simple`](../db.lm2#L15983):**
+**Форма вызова [`ffc_parse_i64_simple`](../db.lm2#L19289):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
@@ -730,17 +774,19 @@ db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_out
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `out` | `@c.ffc_json_number` | — |
+| `start` | `const_char_ptr` | — |
+| `end` | `const_char_ptr` | — |
+| `out` | `@ffc_json_number` | — |
+
+**Тип результата LMX:** `ffc_result`.
 
 ```c
 ffc_result ffc_parse_json_number ( const char * start , const char * end , ffc_json_number * out )
 ```
 
-**Native result:** `ffc_result`.
+**Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_parse_json_number`](../db.lm2#L14584):**
+**Форма вызова [`ffc_parse_json_number`](../db.lm2#L17835):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
@@ -760,15 +806,17 @@ db\redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
 
 Без аргументов.
 
+**Тип результата LMX:** `ffc_parse_options`.
+
 ```c
 ffc_parse_options ffc_parse_options_default ( void )
 ```
 
 раздел: разбор
 
-**Native result:** `ffc_parse_options`.
+**Нативный результат:** `ffc_parse_options`.
 
-**Форма вызова [`ffc_parse_options_default`](../db.lm2#L16146):**
+**Форма вызова [`ffc_parse_options_default`](../db.lm2#L19470):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_options_default()
@@ -787,17 +835,19 @@ db\redis\hiredis\ffc_parse_options_default()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `out` | `@c.uint32_t` | — |
+| `out` | `@uint32_t` | — |
+
+**Тип результата LMX:** `ffc_result`.
 
 ```c
 ffc_result ffc_parse_u32 ( size_t len , const char * input , int base , uint32_t * out )
 ```
 
-**Native result:** `ffc_result`.
+**Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_parse_u32`](../db.lm2#L16061):**
+**Форма вызова [`ffc_parse_u32`](../db.lm2#L19367):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
@@ -818,17 +868,19 @@ db\redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `outcome` | `@c.ffc_outcome` | — |
+| `outcome` | `@ffc_outcome` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t ffc_parse_u32_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`ffc_parse_u32_simple`](../db.lm2#L15998):**
+**Форма вызова [`ffc_parse_u32_simple`](../db.lm2#L19304):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
@@ -849,17 +901,19 @@ db\redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_out
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `out` | `@c.uint64_t` | — |
+| `out` | `@uint64_t` | — |
+
+**Тип результата LMX:** `ffc_result`.
 
 ```c
 ffc_result ffc_parse_u64 ( size_t len , const char * input , int base , uint64_t * out )
 ```
 
-**Native result:** `ffc_result`.
+**Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_parse_u64`](../db.lm2#L16077):**
+**Форма вызова [`ffc_parse_u64`](../db.lm2#L19383):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
@@ -880,17 +934,19 @@ db\redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `outcome` | `@c.ffc_outcome` | — |
+| `outcome` | `@ffc_outcome` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 uint64_t ffc_parse_u64_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`ffc_parse_u64_simple`](../db.lm2#L16013):**
+**Форма вызова [`ffc_parse_u64_simple`](../db.lm2#L19319):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
@@ -910,15 +966,17 @@ db\redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_out
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `redisRunLoop` | `@c.RedisRunLoop` | — |
+| `redisRunLoop` | `@RedisRunLoop` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int freeRedisRunLoop ( RedisRunLoop * redisRunLoop )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`freeRedisRunLoop`](../db.lm2#L16527):**
+**Форма вызова [`freeRedisRunLoop`](../db.lm2#L20034):**
 
 ```lm2
 db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
@@ -948,7 +1006,7 @@ function освобождения object ответа Hiredis возвращае
 
 Освободить object ответа
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -970,7 +1028,7 @@ free(argv);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
-**Форма вызова [`freeReplyObject`](../db.lm2#L16471):**
+**Форма вызова [`freeReplyObject`](../db.lm2#L19968):**
 
 ```lm2
 db\redis\hiredis\freeReplyObject(input_reply)
@@ -991,13 +1049,15 @@ db\redis\hiredis\freeReplyObject(input_reply)
 | `nmemb` | `size_t` | — |
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * hi_calloc ( size_t nmemb , size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`hi_calloc`](../db.lm2#L16794):**
+**Форма вызова [`hi_calloc`](../db.lm2#L20438):**
 
 ```lm2
 db\redis\hiredis\hi_calloc(input_nmemb input_size)
@@ -1023,9 +1083,9 @@ db\redis\hiredis\hi_calloc(input_nmemb input_size)
 void hi_free ( void * ptr )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`hi_free`](../db.lm2#L16457):**
+**Форма вызова [`hi_free`](../db.lm2#L19954):**
 
 ```lm2
 db\redis\hiredis\hi_free(input_ptr)
@@ -1047,13 +1107,15 @@ db\redis\hiredis\hi_free(input_ptr)
 |---|---|---|
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * hi_malloc ( size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`hi_malloc`](../db.lm2#L16803):**
+**Форма вызова [`hi_malloc`](../db.lm2#L20447):**
 
 ```lm2
 db\redis\hiredis\hi_malloc(input_size)
@@ -1076,13 +1138,15 @@ db\redis\hiredis\hi_malloc(input_size)
 | `ptr` | `@` | — |
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * hi_realloc ( void * ptr , size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`hi_realloc`](../db.lm2#L15094):**
+**Форма вызова [`hi_realloc`](../db.lm2#L18158):**
 
 ```lm2
 db\redis\hiredis\hi_realloc(input_ptr input_size)
@@ -1102,15 +1166,17 @@ db\redis\hiredis\hi_realloc(input_ptr input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * hi_strdup ( const char * str )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`hi_strdup`](../db.lm2#L14106):**
+**Форма вызова [`hi_strdup`](../db.lm2#L17290):**
 
 ```lm2
 db\redis\hiredis\hi_strdup(input_str)
@@ -1136,9 +1202,9 @@ void hiredisResetAllocators ( void )
 
 Сбросить allocator для использования значений по умолчанию в libc
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`hiredisResetAllocators`](../db.lm2#L16194):**
+**Форма вызова [`hiredisResetAllocators`](../db.lm2#L19510):**
 
 ```lm2
 db\redis\hiredis\hiredisResetAllocators()
@@ -1156,7 +1222,9 @@ db\redis\hiredis\hiredisResetAllocators()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ha` | `@c.hiredisAllocFuncs` | — |
+| `ha` | `@hiredisAllocFuncs` | — |
+
+**Тип результата LMX:** `hiredisAllocFuncs`.
 
 ```c
 hiredisAllocFuncs hiredisSetAllocators ( hiredisAllocFuncs * ha )
@@ -1164,9 +1232,9 @@ hiredisAllocFuncs hiredisSetAllocators ( hiredisAllocFuncs * ha )
 
 Переопределить allocator Hiredis теми, которые предоставлены пользователем.
 
-**Native result:** `hiredisAllocFuncs`.
+**Нативный результат:** `hiredisAllocFuncs`.
 
-**Форма вызова [`hiredisSetAllocators`](../db.lm2#L16567):**
+**Форма вызова [`hiredisSetAllocators`](../db.lm2#L20103):**
 
 ```lm2
 db\redis\hiredis\hiredisSetAllocators(input_ha)
@@ -1184,15 +1252,15 @@ db\redis\hiredis\hiredisSetAllocators(input_ha)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@c.uv_handle_t` | — |
+| `handle` | `@uv_handle_t` | — |
 
 ```c
 static void on_handle_close ( uv_handle_t * handle )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`on_handle_close`](../db.lm2#L16768):**
+**Форма вызова [`on_handle_close`](../db.lm2#L20323):**
 
 ```lm2
 db\redis\hiredis\on_handle_close(input_handle)
@@ -1212,15 +1280,15 @@ db\redis\hiredis\on_handle_close(input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@c.uv_handle_t` | — |
+| `handle` | `@uv_handle_t` | — |
 
 ```c
 static void on_timer_close ( uv_handle_t * handle )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`on_timer_close`](../db.lm2#L16773):**
+**Форма вызова [`on_timer_close`](../db.lm2#L20328):**
 
 ```lm2
 db\redis\hiredis\on_timer_close(input_handle)
@@ -1246,9 +1314,9 @@ db\redis\hiredis\on_timer_close(input_handle)
 static void redisAeAddRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisAeAddRead`](../db.lm2#L16244):**
+**Форма вызова [`redisAeAddRead`](../db.lm2#L19741):**
 
 ```lm2
 db\redis\hiredis\redisAeAddRead(input_privdata)
@@ -1274,9 +1342,9 @@ db\redis\hiredis\redisAeAddRead(input_privdata)
 static void redisAeAddWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisAeAddWrite`](../db.lm2#L16249):**
+**Форма вызова [`redisAeAddWrite`](../db.lm2#L19746):**
 
 ```lm2
 db\redis\hiredis\redisAeAddWrite(input_privdata)
@@ -1296,16 +1364,18 @@ db\redis\hiredis\redisAeAddWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `loop` | `@c.aeEventLoop` | — |
-| `ac` | `@c.redisAsyncContext` | — |
+| `loop` | `@aeEventLoop` | — |
+| `ac` | `@redisAsyncContext` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int redisAeAttach ( aeEventLoop * loop , redisAsyncContext * ac )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisAeAttach`](../db.lm2#L15172):**
+**Форма вызова [`redisAeAttach`](../db.lm2#L18254):**
 
 ```lm2
 db\redis\hiredis\redisAeAttach(input_loop input_ac)
@@ -1331,9 +1401,9 @@ db\redis\hiredis\redisAeAttach(input_loop input_ac)
 static void redisAeCleanup ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisAeCleanup`](../db.lm2#L16254):**
+**Форма вызова [`redisAeCleanup`](../db.lm2#L19751):**
 
 ```lm2
 db\redis\hiredis\redisAeCleanup(input_privdata)
@@ -1359,9 +1429,9 @@ db\redis\hiredis\redisAeCleanup(input_privdata)
 static void redisAeDelRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisAeDelRead`](../db.lm2#L16259):**
+**Форма вызова [`redisAeDelRead`](../db.lm2#L19756):**
 
 ```lm2
 db\redis\hiredis\redisAeDelRead(input_privdata)
@@ -1387,9 +1457,9 @@ db\redis\hiredis\redisAeDelRead(input_privdata)
 static void redisAeDelWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisAeDelWrite`](../db.lm2#L16264):**
+**Форма вызова [`redisAeDelWrite`](../db.lm2#L19761):**
 
 ```lm2
 db\redis\hiredis\redisAeDelWrite(input_privdata)
@@ -1409,7 +1479,7 @@ db\redis\hiredis\redisAeDelWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `el` | `@c.aeEventLoop` | — |
+| `el` | `@aeEventLoop` | — |
 | `fd` | `int` | — |
 | `privdata` | `@` | — |
 | `mask` | `int` | — |
@@ -1418,9 +1488,9 @@ db\redis\hiredis\redisAeDelWrite(input_privdata)
 static void redisAeReadEvent ( aeEventLoop * el , int fd , void * privdata , int mask )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisAeReadEvent`](../db.lm2#L15152):**
+**Форма вызова [`redisAeReadEvent`](../db.lm2#L18234):**
 
 ```lm2
 db\redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
@@ -1440,7 +1510,7 @@ db\redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `el` | `@c.aeEventLoop` | — |
+| `el` | `@aeEventLoop` | — |
 | `fd` | `int` | — |
 | `privdata` | `@` | — |
 | `mask` | `int` | — |
@@ -1449,9 +1519,9 @@ db\redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
 static void redisAeWriteEvent ( aeEventLoop * el , int fd , void * privdata , int mask )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisAeWriteEvent`](../db.lm2#L15160):**
+**Форма вызова [`redisAeWriteEvent`](../db.lm2#L18242):**
 
 ```lm2
 db\redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
@@ -1471,17 +1541,19 @@ db\redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `c` | `@redisContext` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisAppendCommand ( redisContext * c , const char * format , ... )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `redisAppendCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1497,18 +1569,20 @@ int redisAppendCommand ( redisContext * c , const char * format , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `argc` | `int` | — |
-| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
-| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
+| `argv` | `const_char_ptr_ptr` | — |
+| `argvlen` | `const_size_t_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisAppendCommandArgv ( redisContext * c , int argc , const char * * argv , const size_t * argvlen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisAppendCommandArgv`](../db.lm2#L15623):**
+**Форма вызова [`redisAppendCommandArgv`](../db.lm2#L18708):**
 
 ```lm2
 db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -1528,9 +1602,11 @@ db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argv
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `cmd` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `c` | `@redisContext` | — |
+| `cmd` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisAppendFormattedCommand ( redisContext * c , const char * cmd , size_t len )
@@ -1538,9 +1614,9 @@ int redisAppendFormattedCommand ( redisContext * c , const char * cmd , size_t l
 
 Запишите отформатированную команду в output buffer. Используйте эти function в режиме блокировки, чтобы получить конвейер команд.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisAppendFormattedCommand`](../db.lm2#L15509):**
+**Форма вызова [`redisAppendFormattedCommand`](../db.lm2#L18623):**
 
 ```lm2
 db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
@@ -1558,19 +1634,21 @@ db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisCallbackFn` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisCallbackFn` | — |
 | `privdata` | `@` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , const char * format , ... )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `redisAsyncCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1606,20 +1684,22 @@ int redisAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisCallbackFn` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisCallbackFn` | — |
 | `privdata` | `@` | — |
 | `argc` | `int` | — |
-| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
-| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
+| `argv` | `const_char_ptr_ptr` | — |
+| `argvlen` | `const_size_t_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisAsyncCommandArgv ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , int argc , const char * * argv , const size_t * argvlen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisAsyncCommandArgv`](../db.lm2#L15413):**
+**Форма вызова [`redisAsyncCommandArgv`](../db.lm2#L18475):**
 
 ```lm2
 db\redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
@@ -1639,14 +1719,16 @@ db\redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
+
+**Тип результата LMX:** `@redisAsyncContext`.
 
 ```c
 redisAsyncContext * redisAsyncConnect ( const char * ip , int port )
 ```
 
-**Native result:** `redisAsyncContext *`.
+**Нативный результат:** `redisAsyncContext *`.
 
 **Фрагмент исходного примера:**
 
@@ -1668,7 +1750,7 @@ int main (int argc, char **argv) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Форма вызова [`redisAsyncConnect`](../db.lm2#L14624):**
+**Форма вызова [`redisAsyncConnect`](../db.lm2#L17889):**
 
 ```lm2
 db\redis\hiredis\redisAsyncConnect(input_ip input_port)
@@ -1688,17 +1770,19 @@ db\redis\hiredis\redisAsyncConnect(input_ip input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `source_addr` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@redisAsyncContext`.
 
 ```c
 redisAsyncContext * redisAsyncConnectBind ( const char * ip , int port , const char * source_addr )
 ```
 
-**Native result:** `redisAsyncContext *`.
+**Нативный результат:** `redisAsyncContext *`.
 
-**Форма вызова [`redisAsyncConnectBind`](../db.lm2#L14657):**
+**Форма вызова [`redisAsyncConnectBind`](../db.lm2#L17922):**
 
 ```lm2
 db\redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
@@ -1718,17 +1802,19 @@ db\redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `source_addr` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@redisAsyncContext`.
 
 ```c
 redisAsyncContext * redisAsyncConnectBindWithReuse ( const char * ip , int port , const char * source_addr )
 ```
 
-**Native result:** `redisAsyncContext *`.
+**Нативный результат:** `redisAsyncContext *`.
 
-**Форма вызова [`redisAsyncConnectBindWithReuse`](../db.lm2#L14664):**
+**Форма вызова [`redisAsyncConnectBindWithReuse`](../db.lm2#L17929):**
 
 ```lm2
 db\redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
@@ -1748,15 +1834,17 @@ db\redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@redisAsyncContext`.
 
 ```c
 redisAsyncContext * redisAsyncConnectUnix ( const char * path )
 ```
 
-**Native result:** `redisAsyncContext *`.
+**Нативный результат:** `redisAsyncContext *`.
 
-**Форма вызова [`redisAsyncConnectUnix`](../db.lm2#L14083):**
+**Форма вызова [`redisAsyncConnectUnix`](../db.lm2#L17267):**
 
 ```lm2
 db\redis\hiredis\redisAsyncConnectUnix(input_path)
@@ -1776,7 +1864,9 @@ db\redis\hiredis\redisAsyncConnectUnix(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `c.lmx_databases_hiredis_readonly_redisOptions_399ceaa51e` | — |
+| `options` | `@const_redisOptions` | — |
+
+**Тип результата LMX:** `@redisAsyncContext`.
 
 ```c
 redisAsyncContext * redisAsyncConnectWithOptions ( const redisOptions * options )
@@ -1784,9 +1874,9 @@ redisAsyncContext * redisAsyncConnectWithOptions ( const redisOptions * options 
 
 function, прокси-сервер для Hiredis
 
-**Native result:** `redisAsyncContext *`.
+**Нативный результат:** `redisAsyncContext *`.
 
-**Форма вызова [`redisAsyncConnectWithOptions`](../db.lm2#L14117):**
+**Форма вызова [`redisAsyncConnectWithOptions`](../db.lm2#L20054):**
 
 ```lm2
 db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
@@ -1804,7 +1894,7 @@ db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 
 ```c
 void redisAsyncDisconnect ( redisAsyncContext * ac )
@@ -1812,7 +1902,7 @@ void redisAsyncDisconnect ( redisAsyncContext * ac )
 
 Пытается полностью отключиться от Redis, то есть останавливает выдачу новых команд, но пытается очистить output buffer и выполнить callback для всех оставшихся ответов. Когда эта function вызывается из callback, ответов может быть больше, и мы можем безопасно отложить отключение до redisProcessCallbacks(). В противном случае мы сможем немедленно отключиться только тогда, когда нет ожидающих callback.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -1834,7 +1924,7 @@ void connectCallback(const redisAsyncContext *c, int status) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Форма вызова [`redisAsyncDisconnect`](../db.lm2#L16612):**
+**Форма вызова [`redisAsyncDisconnect`](../db.lm2#L20148):**
 
 ```lm2
 db\redis\hiredis\redisAsyncDisconnect(input_ac)
@@ -1852,19 +1942,21 @@ db\redis\hiredis\redisAsyncDisconnect(input_ac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisCallbackFn` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisCallbackFn` | — |
 | `privdata` | `@` | — |
-| `cmd` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `cmd` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisAsyncFormattedCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , const char * cmd , size_t len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisAsyncFormattedCommand`](../db.lm2#L15373):**
+**Форма вызова [`redisAsyncFormattedCommand`](../db.lm2#L18435):**
 
 ```lm2
 db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
@@ -1884,7 +1976,7 @@ db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 
 ```c
 void redisAsyncFree ( redisAsyncContext * ac )
@@ -1892,9 +1984,9 @@ void redisAsyncFree ( redisAsyncContext * ac )
 
 Освободите асинхронный context. Когда эта function вызывается из callback, управление необходимо вернуть в redisProcessCallbacks() перед фактическим освобождением. Для этого в context устанавливается flag, который подхватывается function redisProcessCallbacks(). В противном случае context немедленно освобождается.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisAsyncFree`](../db.lm2#L16620):**
+**Форма вызова [`redisAsyncFree`](../db.lm2#L20156):**
 
 ```lm2
 db\redis\hiredis\redisAsyncFree(input_ac)
@@ -1912,7 +2004,7 @@ db\redis\hiredis\redisAsyncFree(input_ac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 
 ```c
 void redisAsyncHandleRead ( redisAsyncContext * ac )
@@ -1923,9 +2015,9 @@ void redisAsyncHandleRead ( redisAsyncContext * ac )
 Эту function следует вызывать, когда socket доступен для чтения.
 Он обрабатывает все ответы, которые можно прочитать, и выполняет их callback.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisAsyncHandleRead`](../db.lm2#L16626):**
+**Форма вызова [`redisAsyncHandleRead`](../db.lm2#L20162):**
 
 ```lm2
 db\redis\hiredis\redisAsyncHandleRead(input_ac)
@@ -1943,15 +2035,15 @@ db\redis\hiredis\redisAsyncHandleRead(input_ac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 
 ```c
 void redisAsyncHandleTimeout ( redisAsyncContext * ac )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisAsyncHandleTimeout`](../db.lm2#L16631):**
+**Форма вызова [`redisAsyncHandleTimeout`](../db.lm2#L20167):**
 
 ```lm2
 db\redis\hiredis\redisAsyncHandleTimeout(input_ac)
@@ -1971,15 +2063,15 @@ db\redis\hiredis\redisAsyncHandleTimeout(input_ac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 
 ```c
 void redisAsyncHandleWrite ( redisAsyncContext * ac )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisAsyncHandleWrite`](../db.lm2#L16636):**
+**Форма вызова [`redisAsyncHandleWrite`](../db.lm2#L20172):**
 
 ```lm2
 db\redis\hiredis\redisAsyncHandleWrite(input_ac)
@@ -1999,15 +2091,15 @@ db\redis\hiredis\redisAsyncHandleWrite(input_ac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 
 ```c
 void redisAsyncRead ( redisAsyncContext * ac )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisAsyncRead`](../db.lm2#L16641):**
+**Форма вызова [`redisAsyncRead`](../db.lm2#L20177):**
 
 ```lm2
 db\redis\hiredis\redisAsyncRead(input_ac)
@@ -2027,14 +2119,16 @@ db\redis\hiredis\redisAsyncRead(input_ac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisConnectCallback` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisConnectCallback` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisAsyncSetConnectCallback ( redisAsyncContext * ac , redisConnectCallback * fn )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -2056,7 +2150,7 @@ while (!exit_loop)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Форма вызова [`redisAsyncSetConnectCallback`](../db.lm2#L15425):**
+**Форма вызова [`redisAsyncSetConnectCallback`](../db.lm2#L18487):**
 
 ```lm2
 db\redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
@@ -2076,16 +2170,18 @@ db\redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisConnectCallbackNC` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisConnectCallbackNC` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisAsyncSetConnectCallbackNC ( redisAsyncContext * ac , redisConnectCallbackNC * fn )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisAsyncSetConnectCallbackNC`](../db.lm2#L15437):**
+**Форма вызова [`redisAsyncSetConnectCallbackNC`](../db.lm2#L18499):**
 
 ```lm2
 db\redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
@@ -2105,14 +2201,16 @@ db\redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisDisconnectCallback` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisDisconnectCallback` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisAsyncSetDisconnectCallback ( redisAsyncContext * ac , redisDisconnectCallback * fn )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -2134,7 +2232,7 @@ return 0;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Форма вызова [`redisAsyncSetDisconnectCallback`](../db.lm2#L15449):**
+**Форма вызова [`redisAsyncSetDisconnectCallback`](../db.lm2#L18511):**
 
 ```lm2
 db\redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
@@ -2154,16 +2252,18 @@ db\redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisAsyncPushFn` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisAsyncPushFn` | — |
+
+**Тип результата LMX:** `@redisAsyncPushFn`.
 
 ```c
 redisAsyncPushFn * redisAsyncSetPushCallback ( redisAsyncContext * ac , redisAsyncPushFn * fn )
 ```
 
-**Native result:** `redisAsyncPushFn *`.
+**Нативный результат:** `redisAsyncPushFn *`.
 
-**Форма вызова [`redisAsyncSetPushCallback`](../db.lm2#L15355):**
+**Форма вызова [`redisAsyncSetPushCallback`](../db.lm2#L18417):**
 
 ```lm2
 db\redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
@@ -2183,16 +2283,18 @@ db\redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `tv` | `struct_timeval` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisAsyncSetTimeout ( redisAsyncContext * ac , struct timeval tv )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisAsyncSetTimeout`](../db.lm2#L15305):**
+**Форма вызова [`redisAsyncSetTimeout`](../db.lm2#L18559):**
 
 ```lm2
 db\redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
@@ -2212,15 +2314,15 @@ db\redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 
 ```c
 void redisAsyncWrite ( redisAsyncContext * ac )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisAsyncWrite`](../db.lm2#L16646):**
+**Форма вызова [`redisAsyncWrite`](../db.lm2#L20182):**
 
 ```lm2
 db\redis\hiredis\redisAsyncWrite(input_ac)
@@ -2240,7 +2342,9 @@ db\redis\hiredis\redisAsyncWrite(input_ac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisBufferRead ( redisContext * c )
@@ -2250,9 +2354,9 @@ int redisBufferRead ( redisContext * c )
 
 После вызова этой function вы можете использовать redisGetReplyFromReader, чтобы узнать, доступен ли ответ.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisBufferRead`](../db.lm2#L16676):**
+**Форма вызова [`redisBufferRead`](../db.lm2#L20194):**
 
 ```lm2
 db\redis\hiredis\redisBufferRead(input_c)
@@ -2270,8 +2374,10 @@ db\redis\hiredis\redisBufferRead(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `done` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisBufferWrite ( redisContext * c , int * done )
@@ -2283,9 +2389,9 @@ int redisBufferWrite ( redisContext * c , int * done )
 
 Возвращает REDIS_ERR, если в базовой function c->funcs->write произошла неисправимая ошибка.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisBufferWrite`](../db.lm2#L15702):**
+**Форма вызова [`redisBufferWrite`](../db.lm2#L18761):**
 
 ```lm2
 db\redis\hiredis\redisBufferWrite(input_c input_done)
@@ -2303,16 +2409,18 @@ db\redis\hiredis\redisBufferWrite(input_c input_done)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `completed` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisCheckConnectDone ( redisContext * c , int * completed )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisCheckConnectDone`](../db.lm2#L15690):**
+**Форма вызова [`redisCheckConnectDone`](../db.lm2#L18749):**
 
 ```lm2
 db\redis\hiredis\redisCheckConnectDone(input_c input_completed)
@@ -2332,15 +2440,17 @@ db\redis\hiredis\redisCheckConnectDone(input_c input_completed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisCheckSocketError ( redisContext * c )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisCheckSocketError`](../db.lm2#L16681):**
+**Форма вызова [`redisCheckSocketError`](../db.lm2#L20199):**
 
 ```lm2
 db\redis\hiredis\redisCheckSocketError(input_c)
@@ -2360,17 +2470,19 @@ db\redis\hiredis\redisCheckSocketError(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `c` | `@redisContext` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * redisCommand ( redisContext * c , const char * format , ... )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
 **Форма вызова `redisCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -2406,16 +2518,18 @@ freeReplyObject(reply);
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `argc` | `int` | — |
-| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
-| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
+| `argv` | `const_char_ptr_ptr` | — |
+| `argvlen` | `const_size_t_ptr` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * redisCommandArgv ( redisContext * c , int argc , const char * * argv , const size_t * argvlen )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
 **Фрагмент исходного примера:**
 
@@ -2437,7 +2551,7 @@ if (reply->type == REDIS_REPLY_INTEGER) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
-**Форма вызова [`redisCommandArgv`](../db.lm2#L15638):**
+**Форма вызова [`redisCommandArgv`](../db.lm2#L18723):**
 
 ```lm2
 db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -2457,8 +2571,10 @@ db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
+
+**Тип результата LMX:** `@redisContext`.
 
 ```c
 redisContext * redisConnect ( const char * ip , int port )
@@ -2466,9 +2582,9 @@ redisContext * redisConnect ( const char * ip , int port )
 
 Подключитесь к instance Redis. В случае ошибки field error в возвращаемом context будет установлено в return value function ошибки. Если набор function ответа не указан, будет использоваться набор по умолчанию.
 
-**Native result:** `redisContext *`.
+**Нативный результат:** `redisContext *`.
 
-**Форма вызова [`redisConnect`](../db.lm2#L14637):**
+**Форма вызова [`redisConnect`](../db.lm2#L17902):**
 
 ```lm2
 db\redis\hiredis\redisConnect(input_ip input_port)
@@ -2486,17 +2602,19 @@ db\redis\hiredis\redisConnect(input_ip input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `source_addr` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@redisContext`.
 
 ```c
 redisContext * redisConnectBindNonBlock ( const char * ip , int port , const char * source_addr )
 ```
 
-**Native result:** `redisContext *`.
+**Нативный результат:** `redisContext *`.
 
-**Форма вызова [`redisConnectBindNonBlock`](../db.lm2#L14677):**
+**Форма вызова [`redisConnectBindNonBlock`](../db.lm2#L17942):**
 
 ```lm2
 db\redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
@@ -2516,17 +2634,19 @@ db\redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `source_addr` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@redisContext`.
 
 ```c
 redisContext * redisConnectBindNonBlockWithReuse ( const char * ip , int port , const char * source_addr )
 ```
 
-**Native result:** `redisContext *`.
+**Нативный результат:** `redisContext *`.
 
-**Форма вызова [`redisConnectBindNonBlockWithReuse`](../db.lm2#L14684):**
+**Форма вызова [`redisConnectBindNonBlockWithReuse`](../db.lm2#L17949):**
 
 ```lm2
 db\redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
@@ -2546,15 +2666,17 @@ db\redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_sou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `c.redisFD` | — |
+| `fd` | `redisFD` | — |
+
+**Тип результата LMX:** `@redisContext`.
 
 ```c
 redisContext * redisConnectFd ( redisFD fd )
 ```
 
-**Native result:** `redisContext *`.
+**Нативный результат:** `redisContext *`.
 
-**Форма вызова [`redisConnectFd`](../db.lm2#L14201):**
+**Форма вызова [`redisConnectFd`](../db.lm2#L19600):**
 
 ```lm2
 db\redis\hiredis\redisConnectFd(input_fd)
@@ -2574,16 +2696,18 @@ db\redis\hiredis\redisConnectFd(input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
+
+**Тип результата LMX:** `@redisContext`.
 
 ```c
 redisContext * redisConnectNonBlock ( const char * ip , int port )
 ```
 
-**Native result:** `redisContext *`.
+**Нативный результат:** `redisContext *`.
 
-**Форма вызова [`redisConnectNonBlock`](../db.lm2#L14643):**
+**Форма вызова [`redisConnectNonBlock`](../db.lm2#L17908):**
 
 ```lm2
 db\redis\hiredis\redisConnectNonBlock(input_ip input_port)
@@ -2603,15 +2727,17 @@ db\redis\hiredis\redisConnectNonBlock(input_ip input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@redisContext`.
 
 ```c
 redisContext * redisConnectUnix ( const char * path )
 ```
 
-**Native result:** `redisContext *`.
+**Нативный результат:** `redisContext *`.
 
-**Форма вызова [`redisConnectUnix`](../db.lm2#L14092):**
+**Форма вызова [`redisConnectUnix`](../db.lm2#L17276):**
 
 ```lm2
 db\redis\hiredis\redisConnectUnix(input_path)
@@ -2631,15 +2757,17 @@ db\redis\hiredis\redisConnectUnix(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@redisContext`.
 
 ```c
 redisContext * redisConnectUnixNonBlock ( const char * path )
 ```
 
-**Native result:** `redisContext *`.
+**Нативный результат:** `redisContext *`.
 
-**Форма вызова [`redisConnectUnixNonBlock`](../db.lm2#L14097):**
+**Форма вызова [`redisConnectUnixNonBlock`](../db.lm2#L17281):**
 
 ```lm2
 db\redis\hiredis\redisConnectUnixNonBlock(input_path)
@@ -2659,14 +2787,16 @@ db\redis\hiredis\redisConnectUnixNonBlock(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
+| `path` | `const_char_ptr` | — |
+| `tv` | `const_struct_timeval` | — |
+
+**Тип результата LMX:** `@redisContext`.
 
 ```c
 redisContext * redisConnectUnixWithTimeout ( const char * path , const struct timeval tv )
 ```
 
-**Native result:** `redisContext *`.
+**Нативный результат:** `redisContext *`.
 
 **Фрагмент исходного примера:**
 
@@ -2688,7 +2818,7 @@ if (c == NULL || c->err) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
-**Форма вызова [`redisConnectUnixWithTimeout`](../db.lm2#L14612):**
+**Форма вызова [`redisConnectUnixWithTimeout`](../db.lm2#L17877):**
 
 ```lm2
 db\redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
@@ -2708,13 +2838,15 @@ db\redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `c.lmx_databases_hiredis_readonly_redisOptions_399ceaa51e` | — |
+| `options` | `@const_redisOptions` | — |
+
+**Тип результата LMX:** `@redisContext`.
 
 ```c
 redisContext * redisConnectWithOptions ( const redisOptions * options )
 ```
 
-**Native result:** `redisContext *`.
+**Нативный результат:** `redisContext *`.
 
 **Фрагмент исходного примера:**
 
@@ -2736,7 +2868,7 @@ enableClientTracking(c);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis 6+ с RESP3, без обязательных TLS и аутентификации; тестовые key:* будут изменены.
 
-**Форма вызова [`redisConnectWithOptions`](../db.lm2#L14126):**
+**Форма вызова [`redisConnectWithOptions`](../db.lm2#L20063):**
 
 ```lm2
 db\redis\hiredis\redisConnectWithOptions(input_options)
@@ -2756,15 +2888,17 @@ db\redis\hiredis\redisConnectWithOptions(input_options)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
+| `tv` | `const_struct_timeval` | — |
+
+**Тип результата LMX:** `@redisContext`.
 
 ```c
 redisContext * redisConnectWithTimeout ( const char * ip , int port , const struct timeval tv )
 ```
 
-**Native result:** `redisContext *`.
+**Нативный результат:** `redisContext *`.
 
 **Фрагмент исходного примера:**
 
@@ -2786,7 +2920,7 @@ if (c == NULL || c->err) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
-**Форма вызова [`redisConnectWithTimeout`](../db.lm2#L14698):**
+**Форма вызова [`redisConnectWithTimeout`](../db.lm2#L17983):**
 
 ```lm2
 db\redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
@@ -2806,19 +2940,21 @@ db\redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `c` | `@redisContext` | — |
+| `addr` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `timeout` | `c.lmx_databases_hiredis_readonly_struct_timeval_3f06c64acc` | — |
-| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `timeout` | `@const_struct_timeval` | — |
+| `source_addr` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisContextConnectBindTcp ( redisContext * c , const char * addr , int port , const struct timeval * timeout , const char * source_addr )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisContextConnectBindTcp`](../db.lm2#L15543):**
+**Форма вызова [`redisContextConnectBindTcp`](../db.lm2#L18593):**
 
 ```lm2
 db\redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
@@ -2838,18 +2974,20 @@ db\redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `c` | `@redisContext` | — |
+| `addr` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `timeout` | `c.lmx_databases_hiredis_readonly_struct_timeval_3f06c64acc` | — |
+| `timeout` | `@const_struct_timeval` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisContextConnectTcp ( redisContext * c , const char * addr , int port , const struct timeval * timeout )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisContextConnectTcp`](../db.lm2#L15525):**
+**Форма вызова [`redisContextConnectTcp`](../db.lm2#L18575):**
 
 ```lm2
 db\redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
@@ -2869,17 +3007,19 @@ db\redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_time
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `timeout` | `c.lmx_databases_hiredis_readonly_struct_timeval_3f06c64acc` | — |
+| `c` | `@redisContext` | — |
+| `path` | `const_char_ptr` | — |
+| `timeout` | `@const_struct_timeval` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisContextConnectUnix ( redisContext * c , const char * path , const struct timeval * timeout )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisContextConnectUnix`](../db.lm2#L15557):**
+**Форма вызова [`redisContextConnectUnix`](../db.lm2#L18607):**
 
 ```lm2
 db\redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
@@ -2899,16 +3039,18 @@ db\redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `timeout` | `unsigned` | — |
+| `c` | `@redisContext` | — |
+| `timeout` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisContextSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisContextSetTcpUserTimeout`](../db.lm2#L15736):**
+**Форма вызова [`redisContextSetTcpUserTimeout`](../db.lm2#L18834):**
 
 ```lm2
 db\redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
@@ -2928,16 +3070,18 @@ db\redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
+| `c` | `@redisContext` | — |
+| `tv` | `const_struct_timeval` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisContextSetTimeout ( redisContext * c , const struct timeval tv )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisContextSetTimeout`](../db.lm2#L15569):**
+**Форма вызова [`redisContextSetTimeout`](../db.lm2#L18667):**
 
 ```lm2
 db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
@@ -2957,12 +3101,14 @@ db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cacert_filename` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `capath` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `cert_filename` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `private_key_filename` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `server_name` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `error` | `@c.redisSSLContextError` | — |
+| `cacert_filename` | `const_char_ptr` | — |
+| `capath` | `const_char_ptr` | — |
+| `cert_filename` | `const_char_ptr` | — |
+| `private_key_filename` | `const_char_ptr` | — |
+| `server_name` | `const_char_ptr` | — |
+| `error` | `@redisSSLContextError` | — |
+
+**Тип результата LMX:** `@redisSSLContext`.
 
 ```c
 redisSSLContext * redisCreateSSLContext ( const char * cacert_filename , const char * capath , const char * cert_filename , const char * private_key_filename , const char * server_name , redisSSLContextError * error )
@@ -2982,9 +3128,9 @@ server_name является необязательным и будет испо
 
 redisSSLContext helper.
 
-**Native result:** `redisSSLContext *`.
+**Нативный результат:** `redisSSLContext *`.
 
-**Форма вызова [`redisCreateSSLContext`](../db.lm2#L14570):**
+**Форма вызова [`redisCreateSSLContext`](../db.lm2#L17772):**
 
 ```lm2
 db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
@@ -3002,8 +3148,10 @@ db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `@c.redisSSLOptions` | — |
-| `error` | `@c.redisSSLContextError` | — |
+| `options` | `@redisSSLOptions` | — |
+| `error` | `@redisSSLContextError` | — |
+
+**Тип результата LMX:** `@redisSSLContext`.
 
 ```c
 redisSSLContext * redisCreateSSLContextWithOptions ( redisSSLOptions * options , redisSSLContextError * error )
@@ -3015,9 +3163,9 @@ options содержит structure используемых опций SSL.
 
 Если ошибка не равна нулю, она будет заполнена в случае сбоя создания context (возврат NULL).
 
-**Native result:** `redisSSLContext *`.
+**Нативный результат:** `redisSSLContext *`.
 
-**Форма вызова [`redisCreateSSLContextWithOptions`](../db.lm2#L15783):**
+**Форма вызова [`redisCreateSSLContextWithOptions`](../db.lm2#L18881):**
 
 ```lm2
 db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
@@ -3035,7 +3183,9 @@ db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisEnableKeepAlive ( redisContext * c )
@@ -3043,9 +3193,9 @@ int redisEnableKeepAlive ( redisContext * c )
 
 Включите соединение KeepAlive.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisEnableKeepAlive`](../db.lm2#L16687):**
+**Форма вызова [`redisEnableKeepAlive`](../db.lm2#L20205):**
 
 ```lm2
 db\redis\hiredis\redisEnableKeepAlive(input_c)
@@ -3063,16 +3213,18 @@ db\redis\hiredis\redisEnableKeepAlive(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `interval` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisEnableKeepAliveWithInterval ( redisContext * c , int interval )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisEnableKeepAliveWithInterval`](../db.lm2#L15601):**
+**Форма вызова [`redisEnableKeepAliveWithInterval`](../db.lm2#L18686):**
 
 ```lm2
 db\redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
@@ -3093,16 +3245,18 @@ db\redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `target` | `@@char` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisFormatCommand ( char * * target , const char * format , ... )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `redisFormatCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3120,8 +3274,10 @@ int redisFormatCommand ( char * * target , const char * format , ... )
 |---|---|---|
 | `target` | `@@char` | — |
 | `argc` | `int` | — |
-| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
-| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
+| `argv` | `const_char_ptr_ptr` | — |
+| `argvlen` | `const_size_t_ptr` | — |
+
+**Тип результата LMX:** `longlong`.
 
 ```c
 long long redisFormatCommandArgv ( char * * target , int argc , const char * * argv , const size_t * argvlen )
@@ -3129,9 +3285,9 @@ long long redisFormatCommandArgv ( char * * target , int argc , const char * * a
 
 Отформатируйте команду в соответствии с протоколом Redis. Эта function принимает количество argument, array с argument и array с их длинами. Если для последнего установлено значение NULL, strlen будет использоваться для вычисления длин argument.
 
-**Native result:** `long long`.
+**Нативный результат:** `long long`.
 
-**Форма вызова [`redisFormatCommandArgv`](../db.lm2#L15935):**
+**Форма вызова [`redisFormatCommandArgv`](../db.lm2#L18915):**
 
 ```lm2
 db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -3149,10 +3305,12 @@ db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `@c.sds` | — |
+| `target` | `@sds` | — |
 | `argc` | `int` | — |
-| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
-| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
+| `argv` | `const_char_ptr_ptr` | — |
+| `argvlen` | `const_size_t_ptr` | — |
+
+**Тип результата LMX:** `longlong`.
 
 ```c
 long long redisFormatSdsCommandArgv ( sds * target , int argc , const char * * argv , const size_t * argvlen )
@@ -3160,9 +3318,9 @@ long long redisFormatSdsCommandArgv ( sds * target , int argc , const char * * a
 
 Отформатируйте команду по протоколу Redis, используя string sds и sdscatfmt для обработки argument. Эта function принимает количество argument, array с argument и array с их длинами. Если для последнего установлено значение NULL, strlen будет использоваться для вычисления длин argument.
 
-**Native result:** `long long`.
+**Нативный результат:** `long long`.
 
-**Форма вызова [`redisFormatSdsCommandArgv`](../db.lm2#L15844):**
+**Форма вызова [`redisFormatSdsCommandArgv`](../db.lm2#L18991):**
 
 ```lm2
 db\redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -3180,13 +3338,13 @@ db\redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 
 ```c
 void redisFree ( redisContext * c )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -3208,7 +3366,7 @@ if (c == NULL || c->err) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
-**Форма вызова [`redisFree`](../db.lm2#L16706):**
+**Форма вызова [`redisFree`](../db.lm2#L20242):**
 
 ```lm2
 db\redis\hiredis\redisFree(input_c)
@@ -3234,9 +3392,9 @@ db\redis\hiredis\redisFree(input_c)
 void redisFreeCommand ( char * cmd )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisFreeCommand`](../db.lm2#L16782):**
+**Форма вызова [`redisFreeCommand`](../db.lm2#L20043):**
 
 ```lm2
 db\redis\hiredis\redisFreeCommand(input_cmd)
@@ -3256,15 +3414,17 @@ db\redis\hiredis\redisFreeCommand(input_cmd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
+
+**Тип результата LMX:** `redisFD`.
 
 ```c
 redisFD redisFreeKeepFd ( redisContext * c )
 ```
 
-**Native result:** `redisFD`.
+**Нативный результат:** `redisFD`.
 
-**Форма вызова [`redisFreeKeepFd`](../db.lm2#L16656):**
+**Форма вызова [`redisFreeKeepFd`](../db.lm2#L20234):**
 
 ```lm2
 db\redis\hiredis\redisFreeKeepFd(input_c)
@@ -3284,7 +3444,7 @@ db\redis\hiredis\redisFreeKeepFd(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `redis_ssl_ctx` | `@c.redisSSLContext` | — |
+| `redis_ssl_ctx` | `@redisSSLContext` | — |
 
 ```c
 void redisFreeSSLContext ( redisSSLContext * redis_ssl_ctx )
@@ -3292,9 +3452,9 @@ void redisFreeSSLContext ( redisSSLContext * redis_ssl_ctx )
 
 Освободите ранее созданный context OpenSSL.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisFreeSSLContext`](../db.lm2#L16759):**
+**Форма вызова [`redisFreeSSLContext`](../db.lm2#L20295):**
 
 ```lm2
 db\redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
@@ -3312,15 +3472,15 @@ db\redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cmd` | `c.sds` | — |
+| `cmd` | `sds` | — |
 
 ```c
 void redisFreeSdsCommand ( sds cmd )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisFreeSdsCommand`](../db.lm2#L14221):**
+**Форма вызова [`redisFreeSdsCommand`](../db.lm2#L20357):**
 
 ```lm2
 db\redis\hiredis\redisFreeSdsCommand(input_cmd)
@@ -3340,8 +3500,10 @@ db\redis\hiredis\redisFreeSdsCommand(input_cmd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `reply` | `@@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisGetReply ( redisContext * c , void * * reply )
@@ -3349,9 +3511,9 @@ int redisGetReply ( redisContext * c , void * * reply )
 
 В context блокировки эта function сначала проверяет, есть ли неиспользованные ответы для возврата, и возвращает один, если да. В противном случае он сбрасывает output buffer в socket и читает до тех пор, пока не получит ответ. В неблокирующем context он будет возвращать неиспользованные ответы до тех пор, пока их больше не останется.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisGetReply`](../db.lm2#L15717):**
+**Форма вызова [`redisGetReply`](../db.lm2#L18802):**
 
 ```lm2
 db\redis\hiredis\redisGetReply(input_c input_reply)
@@ -3369,8 +3531,10 @@ db\redis\hiredis\redisGetReply(input_c input_reply)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `reply` | `@@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisGetReplyFromReader ( redisContext * c , void * * reply )
@@ -3378,9 +3542,9 @@ int redisGetReplyFromReader ( redisContext * c , void * * reply )
 
 Получите ответ от нашего читателя или укажите ошибку в context.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisGetReplyFromReader`](../db.lm2#L15724):**
+**Форма вызова [`redisGetReplyFromReader`](../db.lm2#L18809):**
 
 ```lm2
 db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
@@ -3398,6 +3562,8 @@ db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int redisInitOpenSSL ( void )
 ```
@@ -3406,9 +3572,9 @@ int redisInitOpenSSL ( void )
 
 OpenSSL требует однократной инициализации, прежде чем его можно будет использовать. Вызывающая сторона должна вызывать эту function только один раз и только в том случае, если OpenSSL не инициализирован напрямую где-либо еще.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisInitOpenSSL`](../db.lm2#L16172):**
+**Форма вызова [`redisInitOpenSSL`](../db.lm2#L19479):**
 
 ```lm2
 db\redis\hiredis\redisInitOpenSSL()
@@ -3426,8 +3592,10 @@ db\redis\hiredis\redisInitOpenSSL()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `ssl` | `c.lmx_databases_hiredis_struct_ssl_st_a49444bfcb` | — |
+| `c` | `@redisContext` | — |
+| `ssl` | `@struct_ssl_st` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisInitiateSSL ( redisContext * c , struct ssl_st * ssl )
@@ -3435,9 +3603,9 @@ int redisInitiateSSL ( redisContext * c , struct ssl_st * ssl )
 
 Инициируйте согласование SSL/TLS  для предоставленного object OpenSSL SSL.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisInitiateSSL`](../db.lm2#L15589):**
+**Форма вызова [`redisInitiateSSL`](../db.lm2#L18822):**
 
 ```lm2
 db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
@@ -3455,8 +3623,10 @@ db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `redis_ssl_ctx` | `@c.redisSSLContext` | — |
+| `c` | `@redisContext` | — |
+| `redis_ssl_ctx` | `@redisSSLContext` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisInitiateSSLWithContext ( redisContext * c , redisSSLContext * redis_ssl_ctx )
@@ -3468,9 +3638,9 @@ int redisInitiateSSLWithContext ( redisContext * c , redisSSLContext * redis_ssl
 
 Обертка redisSSLConnect() для пользователей, которые используют redisSSLContext и не управляют собственными object SSL.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisInitiateSSLWithContext`](../db.lm2#L15664):**
+**Форма вызова [`redisInitiateSSLWithContext`](../db.lm2#L18787):**
 
 ```lm2
 db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
@@ -3494,9 +3664,9 @@ db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
 static void redisIvykisAddRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisIvykisAddRead`](../db.lm2#L16269):**
+**Форма вызова [`redisIvykisAddRead`](../db.lm2#L19766):**
 
 ```lm2
 db\redis\hiredis\redisIvykisAddRead(input_privdata)
@@ -3522,9 +3692,9 @@ db\redis\hiredis\redisIvykisAddRead(input_privdata)
 static void redisIvykisAddWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisIvykisAddWrite`](../db.lm2#L16274):**
+**Форма вызова [`redisIvykisAddWrite`](../db.lm2#L19771):**
 
 ```lm2
 db\redis\hiredis\redisIvykisAddWrite(input_privdata)
@@ -3544,15 +3714,17 @@ db\redis\hiredis\redisIvykisAddWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int redisIvykisAttach ( redisAsyncContext * ac )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisIvykisAttach`](../db.lm2#L16586):**
+**Форма вызова [`redisIvykisAttach`](../db.lm2#L20122):**
 
 ```lm2
 db\redis\hiredis\redisIvykisAttach(input_ac)
@@ -3578,9 +3750,9 @@ db\redis\hiredis\redisIvykisAttach(input_ac)
 static void redisIvykisCleanup ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisIvykisCleanup`](../db.lm2#L16279):**
+**Форма вызова [`redisIvykisCleanup`](../db.lm2#L19776):**
 
 ```lm2
 db\redis\hiredis\redisIvykisCleanup(input_privdata)
@@ -3606,9 +3778,9 @@ db\redis\hiredis\redisIvykisCleanup(input_privdata)
 static void redisIvykisDelRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisIvykisDelRead`](../db.lm2#L16284):**
+**Форма вызова [`redisIvykisDelRead`](../db.lm2#L19781):**
 
 ```lm2
 db\redis\hiredis\redisIvykisDelRead(input_privdata)
@@ -3634,9 +3806,9 @@ db\redis\hiredis\redisIvykisDelRead(input_privdata)
 static void redisIvykisDelWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisIvykisDelWrite`](../db.lm2#L16289):**
+**Форма вызова [`redisIvykisDelWrite`](../db.lm2#L19786):**
 
 ```lm2
 db\redis\hiredis\redisIvykisDelWrite(input_privdata)
@@ -3662,9 +3834,9 @@ db\redis\hiredis\redisIvykisDelWrite(input_privdata)
 static void redisIvykisReadEvent ( void * arg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisIvykisReadEvent`](../db.lm2#L16203):**
+**Форма вызова [`redisIvykisReadEvent`](../db.lm2#L19700):**
 
 ```lm2
 db\redis\hiredis\redisIvykisReadEvent(input_arg)
@@ -3690,9 +3862,9 @@ db\redis\hiredis\redisIvykisReadEvent(input_arg)
 static void redisIvykisWriteEvent ( void * arg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisIvykisWriteEvent`](../db.lm2#L16208):**
+**Форма вызова [`redisIvykisWriteEvent`](../db.lm2#L19705):**
 
 ```lm2
 db\redis\hiredis\redisIvykisWriteEvent(input_arg)
@@ -3712,16 +3884,18 @@ db\redis\hiredis\redisIvykisWriteEvent(input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `interval` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisKeepAlive ( redisContext * c , int interval )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisKeepAlive`](../db.lm2#L15607):**
+**Форма вызова [`redisKeepAlive`](../db.lm2#L18692):**
 
 ```lm2
 db\redis\hiredis\redisKeepAlive(input_c input_interval)
@@ -3747,9 +3921,9 @@ db\redis\hiredis\redisKeepAlive(input_c input_interval)
 static void redisLibevAddRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevAddRead`](../db.lm2#L16294):**
+**Форма вызова [`redisLibevAddRead`](../db.lm2#L19791):**
 
 ```lm2
 db\redis\hiredis\redisLibevAddRead(input_privdata)
@@ -3775,9 +3949,9 @@ db\redis\hiredis\redisLibevAddRead(input_privdata)
 static void redisLibevAddWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevAddWrite`](../db.lm2#L16299):**
+**Форма вызова [`redisLibevAddWrite`](../db.lm2#L19796):**
 
 ```lm2
 db\redis\hiredis\redisLibevAddWrite(input_privdata)
@@ -3797,15 +3971,17 @@ db\redis\hiredis\redisLibevAddWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `c.lmx_databases_hiredis_EV_P__redisAsyncContext_4cab6ea435` | — |
+| `ac` | `@EV_P__redisAsyncContext` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int redisLibevAttach ( EV_P_ redisAsyncContext * ac )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisLibevAttach`](../db.lm2#L14052):**
+**Форма вызова [`redisLibevAttach`](../db.lm2#L20006):**
 
 ```lm2
 db\redis\hiredis\redisLibevAttach(input_ac)
@@ -3831,9 +4007,9 @@ db\redis\hiredis\redisLibevAttach(input_ac)
 static void redisLibevCleanup ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevCleanup`](../db.lm2#L16304):**
+**Форма вызова [`redisLibevCleanup`](../db.lm2#L19801):**
 
 ```lm2
 db\redis\hiredis\redisLibevCleanup(input_privdata)
@@ -3859,9 +4035,9 @@ db\redis\hiredis\redisLibevCleanup(input_privdata)
 static void redisLibevDelRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevDelRead`](../db.lm2#L16309):**
+**Форма вызова [`redisLibevDelRead`](../db.lm2#L19806):**
 
 ```lm2
 db\redis\hiredis\redisLibevDelRead(input_privdata)
@@ -3887,9 +4063,9 @@ db\redis\hiredis\redisLibevDelRead(input_privdata)
 static void redisLibevDelWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevDelWrite`](../db.lm2#L16314):**
+**Форма вызова [`redisLibevDelWrite`](../db.lm2#L19811):**
 
 ```lm2
 db\redis\hiredis\redisLibevDelWrite(input_privdata)
@@ -3909,16 +4085,16 @@ db\redis\hiredis\redisLibevDelWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `watcher` | `c.lmx_databases_hiredis_EV_P__ev_io_34d16f40d3` | — |
+| `watcher` | `@EV_P__ev_io` | — |
 | `revents` | `int` | — |
 
 ```c
 static void redisLibevReadEvent ( EV_P_ ev_io * watcher , int revents )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevReadEvent`](../db.lm2#L14469):**
+**Форма вызова [`redisLibevReadEvent`](../db.lm2#L18079):**
 
 ```lm2
 db\redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
@@ -3939,15 +4115,15 @@ db\redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `privdata` | `@` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `tv` | `struct_timeval` | — |
 
 ```c
 static void redisLibevSetTimeout ( void * privdata , struct timeval tv )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevSetTimeout`](../db.lm2#L15035):**
+**Форма вызова [`redisLibevSetTimeout`](../db.lm2#L18185):**
 
 ```lm2
 db\redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
@@ -3973,9 +4149,9 @@ db\redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
 static void redisLibevStopTimer ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevStopTimer`](../db.lm2#L16319):**
+**Форма вызова [`redisLibevStopTimer`](../db.lm2#L19816):**
 
 ```lm2
 db\redis\hiredis\redisLibevStopTimer(input_privdata)
@@ -3995,16 +4171,16 @@ db\redis\hiredis\redisLibevStopTimer(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `c.lmx_databases_hiredis_EV_P__ev_timer_74f9202fac` | — |
+| `timer` | `@EV_P__ev_timer` | — |
 | `revents` | `int` | — |
 
 ```c
 static void redisLibevTimeout ( EV_P_ ev_timer * timer , int revents )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevTimeout`](../db.lm2#L14486):**
+**Форма вызова [`redisLibevTimeout`](../db.lm2#L18096):**
 
 ```lm2
 db\redis\hiredis\redisLibevTimeout(input_timer input_revents)
@@ -4024,16 +4200,16 @@ db\redis\hiredis\redisLibevTimeout(input_timer input_revents)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `watcher` | `c.lmx_databases_hiredis_EV_P__ev_io_34d16f40d3` | — |
+| `watcher` | `@EV_P__ev_io` | — |
 | `revents` | `int` | — |
 
 ```c
 static void redisLibevWriteEvent ( EV_P_ ev_io * watcher , int revents )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevWriteEvent`](../db.lm2#L14475):**
+**Форма вызова [`redisLibevWriteEvent`](../db.lm2#L18085):**
 
 ```lm2
 db\redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
@@ -4059,9 +4235,9 @@ db\redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
 static void redisLibeventAddRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventAddRead`](../db.lm2#L16324):**
+**Форма вызова [`redisLibeventAddRead`](../db.lm2#L19821):**
 
 ```lm2
 db\redis\hiredis\redisLibeventAddRead(input_privdata)
@@ -4087,9 +4263,9 @@ db\redis\hiredis\redisLibeventAddRead(input_privdata)
 static void redisLibeventAddWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventAddWrite`](../db.lm2#L16329):**
+**Форма вызова [`redisLibeventAddWrite`](../db.lm2#L19826):**
 
 ```lm2
 db\redis\hiredis\redisLibeventAddWrite(input_privdata)
@@ -4109,16 +4285,18 @@ db\redis\hiredis\redisLibeventAddWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `base` | `c.lmx_databases_hiredis_struct_event_base_4a0ab717c6` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `base` | `@struct_event_base` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int redisLibeventAttach ( redisAsyncContext * ac , struct event_base * base )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisLibeventAttach`](../db.lm2#L15281):**
+**Форма вызова [`redisLibeventAttach`](../db.lm2#L18523):**
 
 ```lm2
 db\redis\hiredis\redisLibeventAttach(input_ac input_base)
@@ -4144,9 +4322,9 @@ db\redis\hiredis\redisLibeventAttach(input_ac input_base)
 static void redisLibeventCleanup ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventCleanup`](../db.lm2#L16334):**
+**Форма вызова [`redisLibeventCleanup`](../db.lm2#L19831):**
 
 ```lm2
 db\redis\hiredis\redisLibeventCleanup(input_privdata)
@@ -4172,9 +4350,9 @@ db\redis\hiredis\redisLibeventCleanup(input_privdata)
 static void redisLibeventDelRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventDelRead`](../db.lm2#L16339):**
+**Форма вызова [`redisLibeventDelRead`](../db.lm2#L19836):**
 
 ```lm2
 db\redis\hiredis\redisLibeventDelRead(input_privdata)
@@ -4200,9 +4378,9 @@ db\redis\hiredis\redisLibeventDelRead(input_privdata)
 static void redisLibeventDelWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventDelWrite`](../db.lm2#L16344):**
+**Форма вызова [`redisLibeventDelWrite`](../db.lm2#L19841):**
 
 ```lm2
 db\redis\hiredis\redisLibeventDelWrite(input_privdata)
@@ -4222,15 +4400,15 @@ db\redis\hiredis\redisLibeventDelWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.redisLibeventEvents` | — |
+| `e` | `@redisLibeventEvents` | — |
 
 ```c
 static void redisLibeventDestroy ( redisLibeventEvents * e )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventDestroy`](../db.lm2#L16720):**
+**Форма вызова [`redisLibeventDestroy`](../db.lm2#L20256):**
 
 ```lm2
 db\redis\hiredis\redisLibeventDestroy(input_e)
@@ -4250,17 +4428,17 @@ db\redis\hiredis\redisLibeventDestroy(input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `c.evutil_socket_t` | — |
-| `event` | `c.short` | — |
+| `fd` | `evutil_socket_t` | — |
+| `event` | `short` | — |
 | `arg` | `@` | — |
 
 ```c
 static void redisLibeventHandler ( evutil_socket_t fd , short event , void * arg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventHandler`](../db.lm2#L14441):**
+**Форма вызова [`redisLibeventHandler`](../db.lm2#L18036):**
 
 ```lm2
 db\redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
@@ -4281,15 +4459,15 @@ db\redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `privdata` | `@` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `tv` | `struct_timeval` | — |
 
 ```c
 static void redisLibeventSetTimeout ( void * privdata , struct timeval tv )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventSetTimeout`](../db.lm2#L15041):**
+**Форма вызова [`redisLibeventSetTimeout`](../db.lm2#L18191):**
 
 ```lm2
 db\redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
@@ -4310,16 +4488,16 @@ db\redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `privdata` | `@` | — |
-| `flag` | `c.short` | — |
+| `flag` | `short` | — |
 | `isRemove` | `int` | — |
 
 ```c
 static void redisLibeventUpdate ( void * privdata , short flag , int isRemove )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventUpdate`](../db.lm2#L15082):**
+**Форма вызова [`redisLibeventUpdate`](../db.lm2#L18146):**
 
 ```lm2
 db\redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
@@ -4345,9 +4523,9 @@ db\redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
 static void redisLibhvAddRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvAddRead`](../db.lm2#L16349):**
+**Форма вызова [`redisLibhvAddRead`](../db.lm2#L19846):**
 
 ```lm2
 db\redis\hiredis\redisLibhvAddRead(input_privdata)
@@ -4373,9 +4551,9 @@ db\redis\hiredis\redisLibhvAddRead(input_privdata)
 static void redisLibhvAddWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvAddWrite`](../db.lm2#L16354):**
+**Форма вызова [`redisLibhvAddWrite`](../db.lm2#L19851):**
 
 ```lm2
 db\redis\hiredis\redisLibhvAddWrite(input_privdata)
@@ -4395,16 +4573,18 @@ db\redis\hiredis\redisLibhvAddWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `loop` | `@c.hloop_t` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `loop` | `@hloop_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int redisLibhvAttach ( redisAsyncContext * ac , hloop_t * loop )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisLibhvAttach`](../db.lm2#L15343):**
+**Форма вызова [`redisLibhvAttach`](../db.lm2#L18405):**
 
 ```lm2
 db\redis\hiredis\redisLibhvAttach(input_ac input_loop)
@@ -4430,9 +4610,9 @@ db\redis\hiredis\redisLibhvAttach(input_ac input_loop)
 static void redisLibhvCleanup ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvCleanup`](../db.lm2#L16359):**
+**Форма вызова [`redisLibhvCleanup`](../db.lm2#L19856):**
 
 ```lm2
 db\redis\hiredis\redisLibhvCleanup(input_privdata)
@@ -4458,9 +4638,9 @@ db\redis\hiredis\redisLibhvCleanup(input_privdata)
 static void redisLibhvDelRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvDelRead`](../db.lm2#L16364):**
+**Форма вызова [`redisLibhvDelRead`](../db.lm2#L19861):**
 
 ```lm2
 db\redis\hiredis\redisLibhvDelRead(input_privdata)
@@ -4486,9 +4666,9 @@ db\redis\hiredis\redisLibhvDelRead(input_privdata)
 static void redisLibhvDelWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvDelWrite`](../db.lm2#L16369):**
+**Форма вызова [`redisLibhvDelWrite`](../db.lm2#L19866):**
 
 ```lm2
 db\redis\hiredis\redisLibhvDelWrite(input_privdata)
@@ -4508,15 +4688,15 @@ db\redis\hiredis\redisLibhvDelWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `io` | `@c.hio_t` | — |
+| `io` | `@hio_t` | — |
 
 ```c
 static void redisLibhvHandleEvents ( hio_t * io )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvHandleEvents`](../db.lm2#L16556):**
+**Форма вызова [`redisLibhvHandleEvents`](../db.lm2#L20092):**
 
 ```lm2
 db\redis\hiredis\redisLibhvHandleEvents(input_io)
@@ -4537,15 +4717,15 @@ db\redis\hiredis\redisLibhvHandleEvents(input_io)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `privdata` | `@` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `tv` | `struct_timeval` | — |
 
 ```c
 static void redisLibhvSetTimeout ( void * privdata , struct timeval tv )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvSetTimeout`](../db.lm2#L15047):**
+**Форма вызова [`redisLibhvSetTimeout`](../db.lm2#L18197):**
 
 ```lm2
 db\redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
@@ -4565,15 +4745,15 @@ db\redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `@c.htimer_t` | — |
+| `timer` | `@htimer_t` | — |
 
 ```c
 static void redisLibhvTimeout ( htimer_t * timer )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvTimeout`](../db.lm2#L16576):**
+**Форма вызова [`redisLibhvTimeout`](../db.lm2#L20112):**
 
 ```lm2
 db\redis\hiredis\redisLibhvTimeout(input_timer)
@@ -4599,9 +4779,9 @@ db\redis\hiredis\redisLibhvTimeout(input_timer)
 static void redisLibsdeventAddRead ( void * userdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibsdeventAddRead`](../db.lm2#L16479):**
+**Форма вызова [`redisLibsdeventAddRead`](../db.lm2#L19976):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventAddRead(input_userdata)
@@ -4627,9 +4807,9 @@ db\redis\hiredis\redisLibsdeventAddRead(input_userdata)
 static void redisLibsdeventAddWrite ( void * userdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibsdeventAddWrite`](../db.lm2#L16484):**
+**Форма вызова [`redisLibsdeventAddWrite`](../db.lm2#L19981):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventAddWrite(input_userdata)
@@ -4649,16 +4829,18 @@ db\redis\hiredis\redisLibsdeventAddWrite(input_userdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `event` | `c.lmx_databases_hiredis_struct_sd_event_6be00ce5a6` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `event` | `@struct_sd_event` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int redisLibsdeventAttach ( redisAsyncContext * ac , struct sd_event * event )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisLibsdeventAttach`](../db.lm2#L15293):**
+**Форма вызова [`redisLibsdeventAttach`](../db.lm2#L18535):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventAttach(input_ac input_event)
@@ -4684,9 +4866,9 @@ db\redis\hiredis\redisLibsdeventAttach(input_ac input_event)
 static void redisLibsdeventCleanup ( void * userdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibsdeventCleanup`](../db.lm2#L16489):**
+**Форма вызова [`redisLibsdeventCleanup`](../db.lm2#L19986):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventCleanup(input_userdata)
@@ -4712,9 +4894,9 @@ db\redis\hiredis\redisLibsdeventCleanup(input_userdata)
 static void redisLibsdeventDelRead ( void * userdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibsdeventDelRead`](../db.lm2#L16494):**
+**Форма вызова [`redisLibsdeventDelRead`](../db.lm2#L19991):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventDelRead(input_userdata)
@@ -4740,9 +4922,9 @@ db\redis\hiredis\redisLibsdeventDelRead(input_userdata)
 static void redisLibsdeventDelWrite ( void * userdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibsdeventDelWrite`](../db.lm2#L16499):**
+**Форма вызова [`redisLibsdeventDelWrite`](../db.lm2#L19996):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventDelWrite(input_userdata)
@@ -4762,15 +4944,15 @@ db\redis\hiredis\redisLibsdeventDelWrite(input_userdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.redisLibsdeventEvents` | — |
+| `e` | `@redisLibsdeventEvents` | — |
 
 ```c
 static void redisLibsdeventDestroy ( redisLibsdeventEvents * e )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibsdeventDestroy`](../db.lm2#L16729):**
+**Форма вызова [`redisLibsdeventDestroy`](../db.lm2#L20265):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventDestroy(input_e)
@@ -4790,18 +4972,20 @@ db\redis\hiredis\redisLibsdeventDestroy(input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.sd_event_source` | — |
+| `s` | `@sd_event_source` | — |
 | `fd` | `int` | — |
-| `event` | `c.uint32_t` | — |
+| `event` | `uint32_t` | — |
 | `userdata` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int redisLibsdeventHandler ( sd_event_source * s , int fd , uint32_t event , void * userdata )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisLibsdeventHandler`](../db.lm2#L15813):**
+**Форма вызова [`redisLibsdeventHandler`](../db.lm2#L18946):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
@@ -4822,15 +5006,15 @@ db\redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userd
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `userdata` | `@` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `tv` | `struct_timeval` | — |
 
 ```c
 static void redisLibsdeventSetTimeout ( void * userdata , struct timeval tv )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibsdeventSetTimeout`](../db.lm2#L15069):**
+**Форма вызова [`redisLibsdeventSetTimeout`](../db.lm2#L18219):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
@@ -4850,17 +5034,19 @@ db\redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.sd_event_source` | — |
-| `usec` | `c.uint64_t` | — |
+| `s` | `@sd_event_source` | — |
+| `usec` | `uint64_t` | — |
 | `userdata` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int redisLibsdeventTimeoutHandler ( sd_event_source * s , uint64_t usec , void * userdata )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisLibsdeventTimeoutHandler`](../db.lm2#L15797):**
+**Форма вызова [`redisLibsdeventTimeoutHandler`](../db.lm2#L18960):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
@@ -4886,9 +5072,9 @@ db\redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata
 static void redisLibuvAddRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvAddRead`](../db.lm2#L16374):**
+**Форма вызова [`redisLibuvAddRead`](../db.lm2#L19871):**
 
 ```lm2
 db\redis\hiredis\redisLibuvAddRead(input_privdata)
@@ -4914,9 +5100,9 @@ db\redis\hiredis\redisLibuvAddRead(input_privdata)
 static void redisLibuvAddWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvAddWrite`](../db.lm2#L16379):**
+**Форма вызова [`redisLibuvAddWrite`](../db.lm2#L19876):**
 
 ```lm2
 db\redis\hiredis\redisLibuvAddWrite(input_privdata)
@@ -4936,16 +5122,18 @@ db\redis\hiredis\redisLibuvAddWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `loop` | `@c.uv_loop_t` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `loop` | `@uv_loop_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int redisLibuvAttach ( redisAsyncContext * ac , uv_loop_t * loop )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisLibuvAttach`](../db.lm2#L15461):**
+**Форма вызова [`redisLibuvAttach`](../db.lm2#L18547):**
 
 ```lm2
 db\redis\hiredis\redisLibuvAttach(input_ac input_loop)
@@ -4971,9 +5159,9 @@ db\redis\hiredis\redisLibuvAttach(input_ac input_loop)
 static void redisLibuvCleanup ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvCleanup`](../db.lm2#L16384):**
+**Форма вызова [`redisLibuvCleanup`](../db.lm2#L19881):**
 
 ```lm2
 db\redis\hiredis\redisLibuvCleanup(input_privdata)
@@ -4999,9 +5187,9 @@ db\redis\hiredis\redisLibuvCleanup(input_privdata)
 static void redisLibuvDelRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvDelRead`](../db.lm2#L16389):**
+**Форма вызова [`redisLibuvDelRead`](../db.lm2#L19886):**
 
 ```lm2
 db\redis\hiredis\redisLibuvDelRead(input_privdata)
@@ -5027,9 +5215,9 @@ db\redis\hiredis\redisLibuvDelRead(input_privdata)
 static void redisLibuvDelWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvDelWrite`](../db.lm2#L16394):**
+**Форма вызова [`redisLibuvDelWrite`](../db.lm2#L19891):**
 
 ```lm2
 db\redis\hiredis\redisLibuvDelWrite(input_privdata)
@@ -5049,7 +5237,7 @@ db\redis\hiredis\redisLibuvDelWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@c.uv_poll_t` | — |
+| `handle` | `@uv_poll_t` | — |
 | `status` | `int` | — |
 | `events` | `int` | — |
 
@@ -5057,9 +5245,9 @@ db\redis\hiredis\redisLibuvDelWrite(input_privdata)
 static void redisLibuvPoll ( uv_poll_t * handle , int status , int events )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvPoll`](../db.lm2#L15874):**
+**Форма вызова [`redisLibuvPoll`](../db.lm2#L19035):**
 
 ```lm2
 db\redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
@@ -5080,15 +5268,15 @@ db\redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `privdata` | `@` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `tv` | `struct_timeval` | — |
 
 ```c
 static void redisLibuvSetTimeout ( void * privdata , struct timeval tv )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvSetTimeout`](../db.lm2#L15053):**
+**Форма вызова [`redisLibuvSetTimeout`](../db.lm2#L18203):**
 
 ```lm2
 db\redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
@@ -5108,16 +5296,16 @@ db\redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `@c.uv_timer_t` | — |
+| `timer` | `@uv_timer_t` | — |
 | `status` | `int` | — |
 
 ```c
 static void redisLibuvTimeout ( uv_timer_t * timer , int status )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvTimeout`](../db.lm2#L15885):**
+**Форма вызова [`redisLibuvTimeout`](../db.lm2#L19046):**
 
 ```lm2
 db\redis\hiredis\redisLibuvTimeout(input_timer input_status)
@@ -5143,9 +5331,9 @@ db\redis\hiredis\redisLibuvTimeout(input_timer input_status)
 static void redisMacOSAddRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisMacOSAddRead`](../db.lm2#L16399):**
+**Форма вызова [`redisMacOSAddRead`](../db.lm2#L19896):**
 
 ```lm2
 db\redis\hiredis\redisMacOSAddRead(input_privdata)
@@ -5171,9 +5359,9 @@ db\redis\hiredis\redisMacOSAddRead(input_privdata)
 static void redisMacOSAddWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisMacOSAddWrite`](../db.lm2#L16404):**
+**Форма вызова [`redisMacOSAddWrite`](../db.lm2#L19901):**
 
 ```lm2
 db\redis\hiredis\redisMacOSAddWrite(input_privdata)
@@ -5193,19 +5381,19 @@ db\redis\hiredis\redisMacOSAddWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_databases_hiredis_CFSocketRef___unused_4c1f3bd1e9` | — |
-| `callbackType` | `c.CFSocketCallBackType` | — |
-| `address` | `c.lmx_databases_hiredis_CFDataRef___unused_d44cbcbf7c` | — |
-| `data` | `c.lmx_databases_hiredis_readonly_void___unused_2cccf48244` | — |
+| `s` | `CFSocketRef___unused` | — |
+| `callbackType` | `CFSocketCallBackType` | — |
+| `address` | `CFDataRef___unused` | — |
+| `data` | `@const_void___unused` | — |
 | `info` | `@` | — |
 
 ```c
 static void redisMacOSAsyncCallback ( CFSocketRef __unused s , CFSocketCallBackType callbackType , CFDataRef __unused address , const void __unused * data , void * info )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisMacOSAsyncCallback`](../db.lm2#L14458):**
+**Форма вызова [`redisMacOSAsyncCallback`](../db.lm2#L17636):**
 
 ```lm2
 db\redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
@@ -5225,16 +5413,18 @@ db\redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_addres
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `redisAsyncCtx` | `@c.redisAsyncContext` | — |
-| `runLoop` | `c.CFRunLoopRef` | — |
+| `redisAsyncCtx` | `@redisAsyncContext` | — |
+| `runLoop` | `CFRunLoopRef` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int redisMacOSAttach ( redisAsyncContext * redisAsyncCtx , CFRunLoopRef runLoop )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisMacOSAttach`](../db.lm2#L15269):**
+**Форма вызова [`redisMacOSAttach`](../db.lm2#L18367):**
 
 ```lm2
 db\redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
@@ -5260,9 +5450,9 @@ db\redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
 static void redisMacOSCleanup ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisMacOSCleanup`](../db.lm2#L16409):**
+**Форма вызова [`redisMacOSCleanup`](../db.lm2#L19906):**
 
 ```lm2
 db\redis\hiredis\redisMacOSCleanup(input_privdata)
@@ -5288,9 +5478,9 @@ db\redis\hiredis\redisMacOSCleanup(input_privdata)
 static void redisMacOSDelRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisMacOSDelRead`](../db.lm2#L16414):**
+**Форма вызова [`redisMacOSDelRead`](../db.lm2#L19911):**
 
 ```lm2
 db\redis\hiredis\redisMacOSDelRead(input_privdata)
@@ -5316,9 +5506,9 @@ db\redis\hiredis\redisMacOSDelRead(input_privdata)
 static void redisMacOSDelWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisMacOSDelWrite`](../db.lm2#L16419):**
+**Форма вызова [`redisMacOSDelWrite`](../db.lm2#L19916):**
 
 ```lm2
 db\redis\hiredis\redisMacOSDelWrite(input_privdata)
@@ -5344,9 +5534,9 @@ db\redis\hiredis\redisMacOSDelWrite(input_privdata)
 static inline void redisModuleAddRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleAddRead`](../db.lm2#L16424):**
+**Форма вызова [`redisModuleAddRead`](../db.lm2#L19921):**
 
 ```lm2
 db\redis\hiredis\redisModuleAddRead(input_privdata)
@@ -5372,9 +5562,9 @@ db\redis\hiredis\redisModuleAddRead(input_privdata)
 static inline void redisModuleAddWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleAddWrite`](../db.lm2#L16429):**
+**Форма вызова [`redisModuleAddWrite`](../db.lm2#L19926):**
 
 ```lm2
 db\redis\hiredis\redisModuleAddWrite(input_privdata)
@@ -5394,16 +5584,18 @@ db\redis\hiredis\redisModuleAddWrite(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `module_ctx` | `@c.RedisModuleCtx` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `module_ctx` | `@RedisModuleCtx` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int redisModuleAttach ( redisAsyncContext * ac , RedisModuleCtx * module_ctx )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisModuleAttach`](../db.lm2#L15331):**
+**Форма вызова [`redisModuleAttach`](../db.lm2#L18393):**
 
 ```lm2
 db\redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
@@ -5429,9 +5621,9 @@ db\redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
 static inline void redisModuleCleanup ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleCleanup`](../db.lm2#L16434):**
+**Форма вызова [`redisModuleCleanup`](../db.lm2#L19931):**
 
 ```lm2
 db\redis\hiredis\redisModuleCleanup(input_privdata)
@@ -5451,15 +5643,17 @@ db\redis\hiredis\redisModuleCleanup(input_privdata)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 static inline int redisModuleCompatibilityCheck ( void )
 ```
 
 Проверьте, совместима ли версия Redis с адаптером.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisModuleCompatibilityCheck`](../db.lm2#L16178):**
+**Форма вызова [`redisModuleCompatibilityCheck`](../db.lm2#L19485):**
 
 ```lm2
 db\redis\hiredis\redisModuleCompatibilityCheck()
@@ -5483,9 +5677,9 @@ db\redis\hiredis\redisModuleCompatibilityCheck()
 static inline void redisModuleDelRead ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleDelRead`](../db.lm2#L16439):**
+**Форма вызова [`redisModuleDelRead`](../db.lm2#L19936):**
 
 ```lm2
 db\redis\hiredis\redisModuleDelRead(input_privdata)
@@ -5511,9 +5705,9 @@ db\redis\hiredis\redisModuleDelRead(input_privdata)
 static inline void redisModuleDelWrite ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleDelWrite`](../db.lm2#L16444):**
+**Форма вызова [`redisModuleDelWrite`](../db.lm2#L19941):**
 
 ```lm2
 db\redis\hiredis\redisModuleDelWrite(input_privdata)
@@ -5541,9 +5735,9 @@ db\redis\hiredis\redisModuleDelWrite(input_privdata)
 static inline void redisModuleReadEvent ( int fd , void * privdata , int mask )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleReadEvent`](../db.lm2#L15007):**
+**Форма вызова [`redisModuleReadEvent`](../db.lm2#L18061):**
 
 ```lm2
 db\redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
@@ -5564,15 +5758,15 @@ db\redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `privdata` | `@` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `tv` | `struct_timeval` | — |
 
 ```c
 static inline void redisModuleSetTimeout ( void * privdata , struct timeval tv )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleSetTimeout`](../db.lm2#L15059):**
+**Форма вызова [`redisModuleSetTimeout`](../db.lm2#L18209):**
 
 ```lm2
 db\redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
@@ -5598,9 +5792,9 @@ db\redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
 static inline void redisModuleStopTimer ( void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleStopTimer`](../db.lm2#L16449):**
+**Форма вызова [`redisModuleStopTimer`](../db.lm2#L19946):**
 
 ```lm2
 db\redis\hiredis\redisModuleStopTimer(input_privdata)
@@ -5620,16 +5814,16 @@ db\redis\hiredis\redisModuleStopTimer(input_privdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.RedisModuleCtx` | — |
+| `ctx` | `@RedisModuleCtx` | — |
 | `privdata` | `@` | — |
 
 ```c
 static inline void redisModuleTimeout ( RedisModuleCtx * ctx , void * privdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleTimeout`](../db.lm2#L15137):**
+**Форма вызова [`redisModuleTimeout`](../db.lm2#L18133):**
 
 ```lm2
 db\redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
@@ -5657,9 +5851,9 @@ db\redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
 static inline void redisModuleWriteEvent ( int fd , void * privdata , int mask )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleWriteEvent`](../db.lm2#L15014):**
+**Форма вызова [`redisModuleWriteEvent`](../db.lm2#L18068):**
 
 ```lm2
 db\redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
@@ -5679,15 +5873,15 @@ db\redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 
 ```c
 void redisNetClose ( redisContext * c )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisNetClose`](../db.lm2#L16711):**
+**Форма вызова [`redisNetClose`](../db.lm2#L20247):**
 
 ```lm2
 db\redis\hiredis\redisNetClose(input_c)
@@ -5707,17 +5901,19 @@ db\redis\hiredis\redisNetClose(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `buf` | `@char` | — |
 | `bufcap` | `size_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t redisNetRead ( redisContext * c , char * buf , size_t bufcap )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`redisNetRead`](../db.lm2#L15678):**
+**Форма вызова [`redisNetRead`](../db.lm2#L18737):**
 
 ```lm2
 db\redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
@@ -5737,15 +5933,17 @@ db\redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t redisNetWrite ( redisContext * c )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`redisNetWrite`](../db.lm2#L16665):**
+**Форма вызова [`redisNetWrite`](../db.lm2#L20225):**
 
 ```lm2
 db\redis\hiredis\redisNetWrite(input_c)
@@ -5771,9 +5969,9 @@ db\redis\hiredis\redisNetWrite(input_c)
 static void redisPollAddRead ( void * data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisPollAddRead`](../db.lm2#L16216):**
+**Форма вызова [`redisPollAddRead`](../db.lm2#L19713):**
 
 ```lm2
 db\redis\hiredis\redisPollAddRead(input_data)
@@ -5799,9 +5997,9 @@ db\redis\hiredis\redisPollAddRead(input_data)
 static void redisPollAddWrite ( void * data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisPollAddWrite`](../db.lm2#L16221):**
+**Форма вызова [`redisPollAddWrite`](../db.lm2#L19718):**
 
 ```lm2
 db\redis\hiredis\redisPollAddWrite(input_data)
@@ -5821,13 +6019,15 @@ db\redis\hiredis\redisPollAddWrite(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int redisPollAttach ( redisAsyncContext * ac )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -5849,7 +6049,7 @@ while (!exit_loop)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Форма вызова [`redisPollAttach`](../db.lm2#L16591):**
+**Форма вызова [`redisPollAttach`](../db.lm2#L20127):**
 
 ```lm2
 db\redis\hiredis\redisPollAttach(input_ac)
@@ -5875,9 +6075,9 @@ db\redis\hiredis\redisPollAttach(input_ac)
 static void redisPollCleanup ( void * data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisPollCleanup`](../db.lm2#L16226):**
+**Форма вызова [`redisPollCleanup`](../db.lm2#L19723):**
 
 ```lm2
 db\redis\hiredis\redisPollCleanup(input_data)
@@ -5903,9 +6103,9 @@ db\redis\hiredis\redisPollCleanup(input_data)
 static void redisPollDelRead ( void * data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisPollDelRead`](../db.lm2#L16231):**
+**Форма вызова [`redisPollDelRead`](../db.lm2#L19728):**
 
 ```lm2
 db\redis\hiredis\redisPollDelRead(input_data)
@@ -5931,9 +6131,9 @@ db\redis\hiredis\redisPollDelRead(input_data)
 static void redisPollDelWrite ( void * data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisPollDelWrite`](../db.lm2#L16236):**
+**Форма вызова [`redisPollDelWrite`](../db.lm2#L19733):**
 
 ```lm2
 db\redis\hiredis\redisPollDelWrite(input_data)
@@ -5953,13 +6153,15 @@ db\redis\hiredis\redisPollDelWrite(input_data)
 
 Без аргументов.
 
+**Тип результата LMX:** `double`.
+
 ```c
 static double redisPollGetNow ( void )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`redisPollGetNow`](../db.lm2#L16163):**
+**Форма вызова [`redisPollGetNow`](../db.lm2#L19461):**
 
 ```lm2
 db\redis\hiredis\redisPollGetNow()
@@ -5980,15 +6182,15 @@ db\redis\hiredis\redisPollGetNow()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `data` | `@` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `tv` | `struct_timeval` | — |
 
 ```c
 static void redisPollScheduleTimer ( void * data , struct timeval tv )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisPollScheduleTimer`](../db.lm2#L15025):**
+**Форма вызова [`redisPollScheduleTimer`](../db.lm2#L18175):**
 
 ```lm2
 db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
@@ -6008,8 +6210,10 @@ db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 | `timeout` | `double` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int redisPollTick ( redisAsyncContext * ac , double timeout )
@@ -6017,7 +6221,7 @@ static int redisPollTick ( redisAsyncContext * ac , double timeout )
 
 Опрос io, обработка любых ожидающих callback. argument timeout может быть положительным для ожидания максимального заданного времени для IO, нулевым для опроса или отрицательным для бесконечного ожидания.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -6035,7 +6239,7 @@ static int redisPollTick ( redisAsyncContext * ac , double timeout )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Форма вызова [`redisPollTick`](../db.lm2#L15319):**
+**Форма вызова [`redisPollTick`](../db.lm2#L18381):**
 
 ```lm2
 db\redis\hiredis\redisPollTick(input_ac input_timeout)
@@ -6053,15 +6257,17 @@ db\redis\hiredis\redisPollTick(input_ac input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_9070f75e66` | — |
+| `tv` | `@struct_timeval` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 static double redisPollTimevalToDouble ( struct timeval * tv )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`redisPollTimevalToDouble`](../db.lm2#L14191):**
+**Форма вызова [`redisPollTimevalToDouble`](../db.lm2#L20314):**
 
 ```lm2
 db\redis\hiredis\redisPollTimevalToDouble(input_tv)
@@ -6081,13 +6287,15 @@ db\redis\hiredis\redisPollTimevalToDouble(input_tv)
 
 Без аргументов.
 
+**Тип результата LMX:** `@redisReader`.
+
 ```c
 redisReader * redisReaderCreate ( void )
 ```
 
-**Native result:** `redisReader *`.
+**Нативный результат:** `redisReader *`.
 
-**Форма вызова [`redisReaderCreate`](../db.lm2#L16186):**
+**Форма вызова [`redisReaderCreate`](../db.lm2#L19493):**
 
 ```lm2
 db\redis\hiredis\redisReaderCreate()
@@ -6107,7 +6315,9 @@ db\redis\hiredis\redisReaderCreate()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `@c.redisReplyObjectFunctions` | — |
+| `fn` | `@redisReplyObjectFunctions` | — |
+
+**Тип результата LMX:** `@redisReader`.
 
 ```c
 redisReader * redisReaderCreateWithFunctions ( redisReplyObjectFunctions * fn )
@@ -6115,9 +6325,9 @@ redisReader * redisReaderCreateWithFunctions ( redisReplyObjectFunctions * fn )
 
 Публичный API для анализатора протокола.
 
-**Native result:** `redisReader *`.
+**Нативный результат:** `redisReader *`.
 
-**Форма вызова [`redisReaderCreateWithFunctions`](../db.lm2#L16749):**
+**Форма вызова [`redisReaderCreateWithFunctions`](../db.lm2#L20285):**
 
 ```lm2
 db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
@@ -6135,17 +6345,19 @@ db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.redisReader` | — |
-| `buf` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `r` | `@redisReader` | — |
+| `buf` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisReaderFeed ( redisReader * r , const char * buf , size_t len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisReaderFeed`](../db.lm2#L15757):**
+**Форма вызова [`redisReaderFeed`](../db.lm2#L18855):**
 
 ```lm2
 db\redis\hiredis\redisReaderFeed(input_r input_buf input_len)
@@ -6165,15 +6377,15 @@ db\redis\hiredis\redisReaderFeed(input_r input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.redisReader` | — |
+| `r` | `@redisReader` | — |
 
 ```c
 void redisReaderFree ( redisReader * r )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redisReaderFree`](../db.lm2#L16738):**
+**Форма вызова [`redisReaderFree`](../db.lm2#L20274):**
 
 ```lm2
 db\redis\hiredis\redisReaderFree(input_r)
@@ -6193,16 +6405,18 @@ db\redis\hiredis\redisReaderFree(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.redisReader` | — |
+| `r` | `@redisReader` | — |
 | `reply` | `@@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisReaderGetReply ( redisReader * r , void * * reply )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisReaderGetReply`](../db.lm2#L15769):**
+**Форма вызова [`redisReaderGetReply`](../db.lm2#L18867):**
 
 ```lm2
 db\redis\hiredis\redisReaderGetReply(input_r input_reply)
@@ -6222,7 +6436,9 @@ db\redis\hiredis\redisReaderGetReply(input_r input_reply)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisReconnect ( redisContext * c )
@@ -6235,9 +6451,9 @@ int redisReconnect ( redisContext * c )
 
 Возвращает REDIS_OK при успешном подключении или REDIS_ERR в противном случае.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisReconnect`](../db.lm2#L16693):**
+**Форма вызова [`redisReconnect`](../db.lm2#L20211):**
 
 ```lm2
 db\redis\hiredis\redisReconnect(input_c)
@@ -6255,7 +6471,9 @@ db\redis\hiredis\redisReconnect(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `c.redisSSLContextError` | — |
+| `error` | `redisSSLContextError` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * redisSSLContextGetError ( redisSSLContextError error )
@@ -6265,9 +6483,9 @@ const char * redisSSLContextGetError ( redisSSLContextError error )
 
 redisSSLContext Уничтожение вспомогательного context.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`redisSSLContextGetError`](../db.lm2#L14212):**
+**Форма вызова [`redisSSLContextGetError`](../db.lm2#L19681):**
 
 ```lm2
 db\redis\hiredis\redisSSLContextGetError(input_error)
@@ -6285,8 +6503,10 @@ db\redis\hiredis\redisSSLContextGetError(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `fn` | `@c.redisPushFn` | — |
+| `c` | `@redisContext` | — |
+| `fn` | `@redisPushFn` | — |
+
+**Тип результата LMX:** `@redisPushFn`.
 
 ```c
 redisPushFn * redisSetPushCallback ( redisContext * c , redisPushFn * fn )
@@ -6294,9 +6514,9 @@ redisPushFn * redisSetPushCallback ( redisContext * c , redisPushFn * fn )
 
 Установите предоставленный пользователем RESP3 PUSH handler и верните любой старый набор.
 
-**Native result:** `redisPushFn *`.
+**Нативный результат:** `redisPushFn *`.
 
-**Форма вызова [`redisSetPushCallback`](../db.lm2#L15651):**
+**Форма вызова [`redisSetPushCallback`](../db.lm2#L18774):**
 
 ```lm2
 db\redis\hiredis\redisSetPushCallback(input_c input_fn)
@@ -6314,15 +6534,17 @@ db\redis\hiredis\redisSetPushCallback(input_c input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisSetTcpNoDelay ( redisContext * c )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisSetTcpNoDelay`](../db.lm2#L16698):**
+**Форма вызова [`redisSetTcpNoDelay`](../db.lm2#L20216):**
 
 ```lm2
 db\redis\hiredis\redisSetTcpNoDelay(input_c)
@@ -6342,8 +6564,10 @@ db\redis\hiredis\redisSetTcpNoDelay(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `timeout` | `unsigned` | — |
+| `c` | `@redisContext` | — |
+| `timeout` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
@@ -6351,9 +6575,9 @@ int redisSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 
 Установите опцию socket TCP_USER_TIMEOUT.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisSetTcpUserTimeout`](../db.lm2#L15743):**
+**Форма вызова [`redisSetTcpUserTimeout`](../db.lm2#L18841):**
 
 ```lm2
 db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
@@ -6371,8 +6595,10 @@ db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
+| `c` | `@redisContext` | — |
+| `tv` | `const_struct_timeval` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisSetTimeout ( redisContext * c , const struct timeval tv )
@@ -6380,9 +6606,9 @@ int redisSetTimeout ( redisContext * c , const struct timeval tv )
 
 Установите timeout чтения/записи для блокирующего socket.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisSetTimeout`](../db.lm2#L15576):**
+**Форма вызова [`redisSetTimeout`](../db.lm2#L18674):**
 
 ```lm2
 db\redis\hiredis\redisSetTimeout(input_c input_tv)
@@ -6400,15 +6626,15 @@ db\redis\hiredis\redisSetTimeout(input_c input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.gpointer` | — |
+| `data` | `gpointer` | — |
 
 ```c
 static void redis_source_add_read ( gpointer data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redis_source_add_read`](../db.lm2#L14022):**
+**Форма вызова [`redis_source_add_read`](../db.lm2#L17525):**
 
 ```lm2
 db\redis\hiredis\redis_source_add_read(input_data)
@@ -6428,15 +6654,15 @@ db\redis\hiredis\redis_source_add_read(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.gpointer` | — |
+| `data` | `gpointer` | — |
 
 ```c
 static void redis_source_add_write ( gpointer data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redis_source_add_write`](../db.lm2#L14027):**
+**Форма вызова [`redis_source_add_write`](../db.lm2#L17530):**
 
 ```lm2
 db\redis\hiredis\redis_source_add_write(input_data)
@@ -6456,15 +6682,17 @@ db\redis\hiredis\redis_source_add_write(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `@c.GSource` | — |
+| `source` | `@GSource` | — |
+
+**Тип результата LMX:** `gboolean`.
 
 ```c
 static gboolean redis_source_check ( GSource * source )
 ```
 
-**Native result:** `gboolean`.
+**Нативный результат:** `gboolean`.
 
-**Форма вызова [`redis_source_check`](../db.lm2#L16509):**
+**Форма вызова [`redis_source_check`](../db.lm2#L20016):**
 
 ```lm2
 db\redis\hiredis\redis_source_check(input_source)
@@ -6484,15 +6712,15 @@ db\redis\hiredis\redis_source_check(input_source)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.gpointer` | — |
+| `data` | `gpointer` | — |
 
 ```c
 static void redis_source_cleanup ( gpointer data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redis_source_cleanup`](../db.lm2#L14032):**
+**Форма вызова [`redis_source_cleanup`](../db.lm2#L17535):**
 
 ```lm2
 db\redis\hiredis\redis_source_cleanup(input_data)
@@ -6512,15 +6740,15 @@ db\redis\hiredis\redis_source_cleanup(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.gpointer` | — |
+| `data` | `gpointer` | — |
 
 ```c
 static void redis_source_del_read ( gpointer data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redis_source_del_read`](../db.lm2#L14037):**
+**Форма вызова [`redis_source_del_read`](../db.lm2#L17540):**
 
 ```lm2
 db\redis\hiredis\redis_source_del_read(input_data)
@@ -6540,15 +6768,15 @@ db\redis\hiredis\redis_source_del_read(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.gpointer` | — |
+| `data` | `gpointer` | — |
 
 ```c
 static void redis_source_del_write ( gpointer data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redis_source_del_write`](../db.lm2#L14042):**
+**Форма вызова [`redis_source_del_write`](../db.lm2#L17545):**
 
 ```lm2
 db\redis\hiredis\redis_source_del_write(input_data)
@@ -6568,17 +6796,19 @@ db\redis\hiredis\redis_source_del_write(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `@c.GSource` | — |
-| `callback` | `c.GSourceFunc` | — |
-| `user_data` | `c.gpointer` | — |
+| `source` | `@GSource` | — |
+| `callback` | `GSourceFunc` | — |
+| `user_data` | `gpointer` | — |
+
+**Тип результата LMX:** `gboolean`.
 
 ```c
 static gboolean redis_source_dispatch ( GSource * source , GSourceFunc callback , gpointer user_data )
 ```
 
-**Native result:** `gboolean`.
+**Нативный результат:** `gboolean`.
 
-**Форма вызова [`redis_source_dispatch`](../db.lm2#L15114):**
+**Форма вызова [`redis_source_dispatch`](../db.lm2#L18110):**
 
 ```lm2
 db\redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
@@ -6598,15 +6828,15 @@ db\redis\hiredis\redis_source_dispatch(input_source input_callback input_user_da
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `@c.GSource` | — |
+| `source` | `@GSource` | — |
 
 ```c
 static void redis_source_finalize ( GSource * source )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`redis_source_finalize`](../db.lm2#L16517):**
+**Форма вызова [`redis_source_finalize`](../db.lm2#L20024):**
 
 ```lm2
 db\redis\hiredis\redis_source_finalize(input_source)
@@ -6626,15 +6856,17 @@ db\redis\hiredis\redis_source_finalize(input_source)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
+
+**Тип результата LMX:** `@GSource`.
 
 ```c
 static GSource * redis_source_new ( redisAsyncContext * ac )
 ```
 
-**Native result:** `GSource *`.
+**Нативный результат:** `GSource *`.
 
-**Форма вызова [`redis_source_new`](../db.lm2#L16600):**
+**Форма вызова [`redis_source_new`](../db.lm2#L20136):**
 
 ```lm2
 db\redis\hiredis\redis_source_new(input_ac)
@@ -6654,16 +6886,18 @@ db\redis\hiredis\redis_source_new(input_ac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `@c.GSource` | — |
-| `timeout_` | `@c.gint` | — |
+| `source` | `@GSource` | — |
+| `timeout_` | `@gint` | — |
+
+**Тип результата LMX:** `gboolean`.
 
 ```c
 static gboolean redis_source_prepare ( GSource * source , gint * timeout_ )
 ```
 
-**Native result:** `gboolean`.
+**Нативный результат:** `gboolean`.
 
-**Форма вызова [`redis_source_prepare`](../db.lm2#L15126):**
+**Форма вызова [`redis_source_prepare`](../db.lm2#L18122):**
 
 ```lm2
 db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
@@ -6683,9 +6917,11 @@ db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `ap` | `c.va_list` | — |
+| `c` | `@redisContext` | — |
+| `format` | `const_char_ptr` | — |
+| `ap` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisvAppendCommand ( redisContext * c , const char * format , va_list ap )
@@ -6693,9 +6929,9 @@ int redisvAppendCommand ( redisContext * c , const char * format , va_list ap )
 
 Запишите команду в output buffer. Используйте эти function в режиме блокировки, чтобы получить конвейер команд.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisvAppendCommand`](../db.lm2#L15476):**
+**Форма вызова [`redisvAppendCommand`](../db.lm2#L18638):**
 
 ```lm2
 db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
@@ -6713,11 +6949,13 @@ db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisCallbackFn` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisCallbackFn` | — |
 | `privdata` | `@` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `ap` | `c.va_list` | — |
+| `format` | `const_char_ptr` | — |
+| `ap` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisvAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , const char * format , va_list ap )
@@ -6725,9 +6963,9 @@ int redisvAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * 
 
 Командные function для асинхронного context. Запишите команду в output buffer и зарегистрируйте предоставленный callback.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisvAsyncCommand`](../db.lm2#L15393):**
+**Форма вызова [`redisvAsyncCommand`](../db.lm2#L18455):**
 
 ```lm2
 db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
@@ -6745,9 +6983,11 @@ db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_forma
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `ap` | `c.va_list` | — |
+| `c` | `@redisContext` | — |
+| `format` | `const_char_ptr` | — |
+| `ap` | `va_list` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * redisvCommand ( redisContext * c , const char * format , va_list ap )
@@ -6755,9 +6995,9 @@ void * redisvCommand ( redisContext * c , const char * format , va_list ap )
 
 Отправьте команду Redis. В context блокировки это идентично вызову redisAppendCommand, за которым следует redisGetReply. function вернет NULL, если при выполнении запроса произошла ошибка, в противном случае она вернет ответ. В неблокирующем context это идентично вызову redisAppendCommand и всегда возвращает NULL.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`redisvCommand`](../db.lm2#L15493):**
+**Форма вызова [`redisvCommand`](../db.lm2#L18655):**
 
 ```lm2
 db\redis\hiredis\redisvCommand(input_c input_format input_ap)
@@ -6776,8 +7016,10 @@ db\redis\hiredis\redisvCommand(input_c input_format input_ap)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `target` | `@@char` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `ap` | `c.va_list` | — |
+| `format` | `const_char_ptr` | — |
+| `ap` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int redisvFormatCommand ( char * * target , const char * format , va_list ap )
@@ -6785,9 +7027,9 @@ int redisvFormatCommand ( char * * target , const char * format , va_list ap )
 
 function форматирования команды согласно протоколу.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`redisvFormatCommand`](../db.lm2#L15916):**
+**Форма вызова [`redisvFormatCommand`](../db.lm2#L18896):**
 
 ```lm2
 db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
@@ -6805,7 +7047,9 @@ db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * sdsAllocPtr ( sds s )
@@ -6813,9 +7057,9 @@ void * sdsAllocPtr ( sds s )
 
 Возвращает pointer фактического выделения SDS (обычно на string SDS ссылается начало строкового buffer).
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`sdsAllocPtr`](../db.lm2#L14243):**
+**Форма вызова [`sdsAllocPtr`](../db.lm2#L20379):**
 
 ```lm2
 db\redis\hiredis\sdsAllocPtr(input_s)
@@ -6833,7 +7077,9 @@ db\redis\hiredis\sdsAllocPtr(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t sdsAllocSize ( sds s )
@@ -6841,9 +7087,9 @@ size_t sdsAllocSize ( sds s )
 
 Возвращает общий размер выделения указанной string sds, включая: 1) Заголовок sds перед pointer. 2) string. 3) Свободный buffer в конце, если есть. 4) Неявный нулевой термин.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`sdsAllocSize`](../db.lm2#L14254):**
+**Форма вызова [`sdsAllocSize`](../db.lm2#L20390):**
 
 ```lm2
 db\redis\hiredis\sdsAllocSize(input_s)
@@ -6861,7 +7107,7 @@ db\redis\hiredis\sdsAllocSize(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 | `incr` | `int` | — |
 
 ```c
@@ -6881,9 +7127,9 @@ void sdsIncrLen ( sds s , int incr )
 Олдлен = SDSLEN(ы); с = sdsMakeRoomFor(s, BUFFER_SIZE); nread = read(fd, s+oldlen, BUFFER_SIZE); ... проверьте nread <= 0 и обработайте его...
 sdsIncrLen(s, nread);
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdsIncrLen`](../db.lm2#L14930):**
+**Форма вызова [`sdsIncrLen`](../db.lm2#L19186):**
 
 ```lm2
 db\redis\hiredis\sdsIncrLen(input_s input_incr)
@@ -6901,8 +7147,10 @@ db\redis\hiredis\sdsIncrLen(input_s input_incr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 | `addlen` | `size_t` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdsMakeRoomFor ( sds s , size_t addlen )
@@ -6914,9 +7162,9 @@ function низкого уровня, доступные пользовател�
 
 Примечание: это не меняет *длину* string sds, возвращаемой function sdslen(), а изменяет только имеющееся у нас свободное буферное пространство.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdsMakeRoomFor`](../db.lm2#L14943):**
+**Форма вызова [`sdsMakeRoomFor`](../db.lm2#L19217):**
 
 ```lm2
 db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
@@ -6934,7 +7182,9 @@ db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdsRemoveFreeSpace ( sds s )
@@ -6944,9 +7194,9 @@ sds sdsRemoveFreeSpace ( sds s )
 
 После вызова переданная string sds больше не действительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdsRemoveFreeSpace`](../db.lm2#L14232):**
+**Форма вызова [`sdsRemoveFreeSpace`](../db.lm2#L20368):**
 
 ```lm2
 db\redis\hiredis\sdsRemoveFreeSpace(input_s)
@@ -6965,15 +7215,17 @@ db\redis\hiredis\sdsRemoveFreeSpace(input_s)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `argc` | `int` | — |
-| `argv` | `c.lmx_databases_hiredis_char_3511b58cd7` | — |
+| `argv` | `char_ptr_array_parameter` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int sdsTest ( int argc , char * argv [ ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sdsTest`](../db.lm2#L14994):**
+**Форма вызова [`sdsTest`](../db.lm2#L18048):**
 
 ```lm2
 db\redis\hiredis\sdsTest(input_argc input_argv)
@@ -6999,9 +7251,9 @@ db\redis\hiredis\sdsTest(input_argc input_argv)
 void sds_free ( void * ptr )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sds_free`](../db.lm2#L16462):**
+**Форма вызова [`sds_free`](../db.lm2#L19959):**
 
 ```lm2
 db\redis\hiredis\sds_free(input_ptr)
@@ -7023,6 +7275,8 @@ db\redis\hiredis\sds_free(input_ptr)
 |---|---|---|
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * sds_malloc ( size_t size )
 ```
@@ -7031,9 +7285,9 @@ void * sds_malloc ( size_t size )
 
 Обертки для allocator, используемых SDS. Обратите внимание, что SDS на самом деле будет просто использовать макросы, определенные в sdsalloc.h, чтобы избежать накладных расходов на вызовы function. Здесь мы определяем эти оболочки только для программ, с которыми связан SDS, если они хотят использовать внутренние компоненты SDS, даже если они используют другой allocator.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`sds_malloc`](../db.lm2#L16811):**
+**Форма вызова [`sds_malloc`](../db.lm2#L20455):**
 
 ```lm2
 db\redis\hiredis\sds_malloc(input_size)
@@ -7054,13 +7308,15 @@ db\redis\hiredis\sds_malloc(input_size)
 | `ptr` | `@` | — |
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * sds_realloc ( void * ptr , size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`sds_realloc`](../db.lm2#L15100):**
+**Форма вызова [`sds_realloc`](../db.lm2#L18164):**
 
 ```lm2
 db\redis\hiredis\sds_realloc(input_ptr input_size)
@@ -7080,7 +7336,9 @@ db\redis\hiredis\sds_realloc(input_ptr input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
+| `s` | `const_sds` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static inline size_t sdsalloc ( const sds s )
@@ -7088,9 +7346,9 @@ static inline size_t sdsalloc ( const sds s )
 
 sdsalloc() = sdsavail() + sdslen()
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`sdsalloc`](../db.lm2#L14162):**
+**Форма вызова [`sdsalloc`](../db.lm2#L17346):**
 
 ```lm2
 db\redis\hiredis\sdsalloc(input_s)
@@ -7108,15 +7366,17 @@ db\redis\hiredis\sdsalloc(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
+| `s` | `const_sds` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static inline size_t sdsavail ( const sds s )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`sdsavail`](../db.lm2#L14167):**
+**Форма вызова [`sdsavail`](../db.lm2#L17351):**
 
 ```lm2
 db\redis\hiredis\sdsavail(input_s)
@@ -7136,8 +7396,10 @@ db\redis\hiredis\sdsavail(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `t` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `sds` | — |
+| `t` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdscat ( sds s , const char * t )
@@ -7147,9 +7409,9 @@ sds sdscat ( sds s , const char * t )
 
 После вызова переданная string sds больше не действительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdscat`](../db.lm2#L14798):**
+**Форма вызова [`sdscat`](../db.lm2#L19072):**
 
 ```lm2
 db\redis\hiredis\sdscat(input_s input_t)
@@ -7167,17 +7429,19 @@ db\redis\hiredis\sdscat(input_s input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `fmt` | `c.lmx_databases_hiredis_char_const_9a66d2d31e` | — |
+| `s` | `sds` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdscatfmt ( sds s , char const * fmt , ... )
 ```
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
 **Форма вызова `sdscatfmt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -7193,9 +7457,11 @@ sds sdscatfmt ( sds s , char const * fmt , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `t` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `s` | `sds` | — |
+| `t` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdscatlen ( sds s , const void * t , size_t len )
@@ -7205,9 +7471,9 @@ sds sdscatlen ( sds s , const void * t , size_t len )
 
 После вызова переданная string sds больше не действительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdscatlen`](../db.lm2#L14899):**
+**Форма вызова [`sdscatlen`](../db.lm2#L19173):**
 
 ```lm2
 db\redis\hiredis\sdscatlen(input_s input_t input_len)
@@ -7225,17 +7491,19 @@ db\redis\hiredis\sdscatlen(input_s input_t input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `fmt` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `sds` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdscatprintf ( sds s , const char * fmt , ... ) __attribute__ ( ( format ( printf , 2 , 3 ) ) )
 ```
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
 **Форма вызова `sdscatprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -7251,9 +7519,11 @@ sds sdscatprintf ( sds s , const char * fmt , ... ) __attribute__ ( ( format ( p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `p` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `sds` | — |
+| `p` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdscatrepr ( sds s , const char * p , size_t len )
@@ -7263,9 +7533,9 @@ sds sdscatrepr ( sds s , const char * p , size_t len )
 
 После вызова измененная string sds больше недействительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdscatrepr`](../db.lm2#L14855):**
+**Форма вызова [`sdscatrepr`](../db.lm2#L19114):**
 
 ```lm2
 db\redis\hiredis\sdscatrepr(input_s input_p input_len)
@@ -7283,8 +7553,10 @@ db\redis\hiredis\sdscatrepr(input_s input_p input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `t` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
+| `s` | `sds` | — |
+| `t` | `const_sds` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdscatsds ( sds s , const sds t )
@@ -7294,9 +7566,9 @@ sds sdscatsds ( sds s , const sds t )
 
 После вызова измененная string sds больше недействительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdscatsds`](../db.lm2#L14883):**
+**Форма вызова [`sdscatsds`](../db.lm2#L19157):**
 
 ```lm2
 db\redis\hiredis\sdscatsds(input_s input_t)
@@ -7314,9 +7586,11 @@ db\redis\hiredis\sdscatsds(input_s input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `fmt` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `ap` | `c.va_list` | — |
+| `s` | `sds` | — |
+| `fmt` | `const_char_ptr` | — |
+| `ap` | `va_list` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdscatvprintf ( sds s , const char * fmt , va_list ap )
@@ -7324,9 +7598,9 @@ sds sdscatvprintf ( sds s , const char * fmt , va_list ap )
 
 Похож на sdscatprintf(), но получает va_list вместо вариативного значения.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdscatvprintf`](../db.lm2#L14839):**
+**Форма вызова [`sdscatvprintf`](../db.lm2#L19144):**
 
 ```lm2
 db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
@@ -7344,7 +7618,7 @@ db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 
 ```c
 void sdsclear ( sds s )
@@ -7352,9 +7626,9 @@ void sdsclear ( sds s )
 
 Измените string sds на месте, чтобы сделать ее пустой (нулевой длины). Однако весь существующий buffer не удаляется, а устанавливается как свободное пространство, чтобы следующие операции добавления не требовали выделения ранее доступного количества byte.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdsclear`](../db.lm2#L14265):**
+**Форма вызова [`sdsclear`](../db.lm2#L20401):**
 
 ```lm2
 db\redis\hiredis\sdsclear(input_s)
@@ -7372,8 +7646,10 @@ db\redis\hiredis\sdsclear(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
-| `s2` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
+| `s1` | `const_sds` | — |
+| `s2` | `const_sds` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int sdscmp ( const sds s1 , const sds s2 )
@@ -7387,7 +7663,7 @@ int sdscmp ( const sds s1 , const sds s2 )
 
 Если две string имеют один и тот же префикс, но одна из двух содержит дополнительные символы, считается, что более длинная string больше, чем меньшая.
 
-**Форма вызова [`sdscmp`](../db.lm2#L14142):**
+**Форма вызова [`sdscmp`](../db.lm2#L17326):**
 
 ```lm2
 db\redis\hiredis\sdscmp(input_s1 input_s2)
@@ -7405,8 +7681,10 @@ db\redis\hiredis\sdscmp(input_s1 input_s2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `t` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `sds` | — |
+| `t` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdscpy ( sds s , const char * t )
@@ -7414,9 +7692,9 @@ sds sdscpy ( sds s , const char * t )
 
 Как и sdscpylen(), но 't' должен быть string с нулевым завершением, чтобы длина string получалась с помощью strlen().
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdscpy`](../db.lm2#L14806):**
+**Форма вызова [`sdscpy`](../db.lm2#L19080):**
 
 ```lm2
 db\redis\hiredis\sdscpy(input_s input_t)
@@ -7434,9 +7712,11 @@ db\redis\hiredis\sdscpy(input_s input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `t` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `sds` | — |
+| `t` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdscpylen ( sds s , const char * t , size_t len )
@@ -7444,9 +7724,9 @@ sds sdscpylen ( sds s , const char * t , size_t len )
 
 Деструктивно измените string sds 's', чтобы она содержала указанную двоичную безопасную string, указанную 't', длиной 'len' byte.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdscpylen`](../db.lm2#L14870):**
+**Форма вызова [`sdscpylen`](../db.lm2#L19129):**
 
 ```lm2
 db\redis\hiredis\sdscpylen(input_s input_t input_len)
@@ -7464,7 +7744,9 @@ db\redis\hiredis\sdscpylen(input_s input_t input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
+| `s` | `const_sds` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdsdup ( const sds s )
@@ -7472,9 +7754,9 @@ sds sdsdup ( const sds s )
 
 Дублируйте string SDS.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdsdup`](../db.lm2#L14152):**
+**Форма вызова [`sdsdup`](../db.lm2#L17336):**
 
 ```lm2
 db\redis\hiredis\sdsdup(input_s)
@@ -7492,15 +7774,17 @@ db\redis\hiredis\sdsdup(input_s)
 
 Без аргументов.
 
+**Тип результата LMX:** `sds`.
+
 ```c
 sds sdsempty ( void )
 ```
 
 Создайте пустую (нулевой длины) string SDS. Даже в этом случае string всегда содержит неявный нулевой термин.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdsempty`](../db.lm2#L16155):**
+**Форма вызова [`sdsempty`](../db.lm2#L19502):**
 
 ```lm2
 db\redis\hiredis\sdsempty()
@@ -7518,7 +7802,7 @@ db\redis\hiredis\sdsempty()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 
 ```c
 void sdsfree ( sds s )
@@ -7526,9 +7810,9 @@ void sdsfree ( sds s )
 
 Освободите string SDS. Никакая операция не выполняется, если 's' равен NULL.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdsfree`](../db.lm2#L14271):**
+**Форма вызова [`sdsfree`](../db.lm2#L20407):**
 
 ```lm2
 db\redis\hiredis\sdsfree(input_s)
@@ -7546,7 +7830,7 @@ db\redis\hiredis\sdsfree(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tokens` | `@c.sds` | — |
+| `tokens` | `@sds` | — |
 | `count` | `int` | — |
 
 ```c
@@ -7555,9 +7839,9 @@ void sdsfreesplitres ( sds * tokens , int count )
 
 Освободите результат, возвращаемый функцией sdssplitlen(), или ничего не делайте, если 'tokens' равен NULL.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdsfreesplitres`](../db.lm2#L15825):**
+**Форма вызова [`sdsfreesplitres`](../db.lm2#L18972):**
 
 ```lm2
 db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
@@ -7575,7 +7859,9 @@ db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_databases_hiredis_long_long_a2f21382fd` | — |
+| `value` | `longlong` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdsfromlonglong ( long long value )
@@ -7585,9 +7871,9 @@ sds sdsfromlonglong ( long long value )
 
 sdscatprintf(sdsempty(),"%lld\n", значение);
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdsfromlonglong`](../db.lm2#L14063):**
+**Форма вызова [`sdsfromlonglong`](../db.lm2#L17619):**
 
 ```lm2
 db\redis\hiredis\sdsfromlonglong(input_value)
@@ -7605,8 +7891,10 @@ db\redis\hiredis\sdsfromlonglong(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdsgrowzero ( sds s , size_t len )
@@ -7616,9 +7904,9 @@ sds sdsgrowzero ( sds s , size_t len )
 
 если указанная длина меньше текущей длины, никакая операция не выполняется.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdsgrowzero`](../db.lm2#L14966):**
+**Форма вызова [`sdsgrowzero`](../db.lm2#L19240):**
 
 ```lm2
 db\redis\hiredis\sdsgrowzero(input_s input_len)
@@ -7636,16 +7924,16 @@ db\redis\hiredis\sdsgrowzero(input_s input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 | `inc` | `size_t` | — |
 
 ```c
 static inline void sdsinclen ( sds s , size_t inc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdsinclen`](../db.lm2#L14953):**
+**Форма вызова [`sdsinclen`](../db.lm2#L19227):**
 
 ```lm2
 db\redis\hiredis\sdsinclen(input_s input_inc)
@@ -7669,15 +7957,17 @@ db\redis\hiredis\sdsinclen(input_s input_inc)
 | `argc` | `int` | — |
 | `sep` | `@char` | — |
 
+**Тип результата LMX:** `sds`.
+
 ```c
 sds sdsjoin ( char * * argv , int argc , char * sep )
 ```
 
 Объедините array string C, используя указанный разделитель (также string C). Возвращает результат в виде string SDS.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdsjoin`](../db.lm2#L15950):**
+**Форма вызова [`sdsjoin`](../db.lm2#L18930):**
 
 ```lm2
 db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
@@ -7695,10 +7985,12 @@ db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `argv` | `@c.sds` | — |
+| `argv` | `@sds` | — |
 | `argc` | `int` | — |
-| `sep` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `sep` | `const_char_ptr` | — |
 | `seplen` | `size_t` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdsjoinsds ( sds * argv , int argc , const char * sep , size_t seplen )
@@ -7706,9 +7998,9 @@ sds sdsjoinsds ( sds * argv , int argc , const char * sep , size_t seplen )
 
 Аналогично sdsjoin, но объединяет array string SDS.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdsjoinsds`](../db.lm2#L15861):**
+**Форма вызова [`sdsjoinsds`](../db.lm2#L19008):**
 
 ```lm2
 db\redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
@@ -7726,15 +8018,17 @@ db\redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
+| `s` | `const_sds` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static inline size_t sdslen ( const sds s )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`sdslen`](../db.lm2#L14172):**
+**Форма вызова [`sdslen`](../db.lm2#L17356):**
 
 ```lm2
 db\redis\hiredis\sdslen(input_s)
@@ -7754,10 +8048,12 @@ db\redis\hiredis\sdslen(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `from` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `to` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `sds` | — |
+| `from` | `const_char_ptr` | — |
+| `to` | `const_char_ptr` | — |
 | `setlen` | `size_t` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdsmapchars ( sds s , const char * from , const char * to , size_t setlen )
@@ -7770,9 +8066,9 @@ sds sdsmapchars ( sds s , const char * from , const char * to , size_t setlen )
 
 function возвращает pointer string sds, который всегда совпадает с pointer ввода, поскольку изменение размера не требуется.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdsmapchars`](../db.lm2#L14824):**
+**Форма вызова [`sdsmapchars`](../db.lm2#L19098):**
 
 ```lm2
 db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
@@ -7790,7 +8086,9 @@ db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `init` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `init` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdsnew ( const char * init )
@@ -7798,9 +8096,9 @@ sds sdsnew ( const char * init )
 
 Создайте новую string sds, начиная с string C с нулевым завершением.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdsnew`](../db.lm2#L14074):**
+**Форма вызова [`sdsnew`](../db.lm2#L17258):**
 
 ```lm2
 db\redis\hiredis\sdsnew(input_init)
@@ -7818,8 +8116,10 @@ db\redis\hiredis\sdsnew(input_init)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `init` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `init` | `const_void_ptr` | — |
 | `initlen` | `size_t` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdsnewlen ( const void * init , size_t initlen )
@@ -7833,9 +8133,9 @@ mystring = sdsnewlen("abc",3);
 
 Вы можете напечатать string с помощью printf(), так как в конце string есть неявный \0. Однако string является двоичной и может содержать символы \0 в середине, поскольку длина хранится в заголовке sds.
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdsnewlen`](../db.lm2#L14758):**
+**Форма вызова [`sdsnewlen`](../db.lm2#L18023):**
 
 ```lm2
 db\redis\hiredis\sdsnewlen(input_init input_initlen)
@@ -7853,9 +8153,11 @@ db\redis\hiredis\sdsnewlen(input_init input_initlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `start` | `c.ssize_t` | — |
-| `end` | `c.ssize_t` | — |
+| `s` | `sds` | — |
+| `start` | `native_ssize_t` | — |
+| `end` | `native_ssize_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int sdsrange ( sds s , ssize_t start , ssize_t end )
@@ -7876,7 +8178,7 @@ string изменяется на месте.
 
 s = sdsnew("Hello World"); sdsrange(s,1,-1); => "ello World"
 
-**Форма вызова [`sdsrange`](../db.lm2#L14917):**
+**Форма вызова [`sdsrange`](../db.lm2#L19204):**
 
 ```lm2
 db\redis\hiredis\sdsrange(input_s input_start input_end)
@@ -7894,16 +8196,16 @@ db\redis\hiredis\sdsrange(input_s input_start input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 | `newlen` | `size_t` | — |
 
 ```c
 static inline void sdssetalloc ( sds s , size_t newlen )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdssetalloc`](../db.lm2#L14976):**
+**Форма вызова [`sdssetalloc`](../db.lm2#L19250):**
 
 ```lm2
 db\redis\hiredis\sdssetalloc(input_s input_newlen)
@@ -7923,16 +8225,16 @@ db\redis\hiredis\sdssetalloc(input_s input_newlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 | `newlen` | `size_t` | — |
 
 ```c
 static inline void sdssetlen ( sds s , size_t newlen )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdssetlen`](../db.lm2#L14982):**
+**Форма вызова [`sdssetlen`](../db.lm2#L19256):**
 
 ```lm2
 db\redis\hiredis\sdssetlen(input_s input_newlen)
@@ -7952,8 +8254,10 @@ db\redis\hiredis\sdssetlen(input_s input_newlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `line` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `line` | `const_char_ptr` | — |
 | `argc` | `@int` | — |
+
+**Тип результата LMX:** `@sds`.
 
 ```c
 sds * sdssplitargs ( const char * line , int * argc )
@@ -7971,9 +8275,9 @@ foo bar "newline are supported\n" и "\xff\x00otherstuff"
 
 function возвращает выделенные token в случае успеха, даже если входная string пуста, или NULL, если входные данные содержат несбалансированные кавычки или закрытые кавычки, за которыми следуют символы без пробелов, например: "foo"bar или «foo».
 
-**Native result:** `sds *`.
+**Нативный результат:** `sds *`.
 
-**Форма вызова [`sdssplitargs`](../db.lm2#L14731):**
+**Форма вызова [`sdssplitargs`](../db.lm2#L17996):**
 
 ```lm2
 db\redis\hiredis\sdssplitargs(input_line input_argc)
@@ -7991,11 +8295,13 @@ db\redis\hiredis\sdssplitargs(input_line input_argc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `const_char_ptr` | — |
 | `len` | `int` | — |
-| `sep` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `sep` | `const_char_ptr` | — |
 | `seplen` | `int` | — |
 | `count` | `@int` | — |
+
+**Тип результата LMX:** `@sds`.
 
 ```c
 sds * sdssplitlen ( const char * s , int len , const char * sep , int seplen , int * count )
@@ -8009,9 +8315,9 @@ sds * sdssplitlen ( const char * s , int len , const char * sep , int seplen , i
 
 Эта версия function является бинарно-безопасной, но требует argument длины. sdssplit() — это та же function, но для string с нулевым завершением.
 
-**Native result:** `sds *`.
+**Нативный результат:** `sds *`.
 
-**Форма вызова [`sdssplitlen`](../db.lm2#L14718):**
+**Форма вызова [`sdssplitlen`](../db.lm2#L17969):**
 
 ```lm2
 db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
@@ -8029,7 +8335,7 @@ db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_coun
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 
 ```c
 void sdstolower ( sds s )
@@ -8037,9 +8343,9 @@ void sdstolower ( sds s )
 
 Примените tolower() к каждому символу string SDS 's'.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdstolower`](../db.lm2#L14277):**
+**Форма вызова [`sdstolower`](../db.lm2#L20413):**
 
 ```lm2
 db\redis\hiredis\sdstolower(input_s)
@@ -8057,7 +8363,7 @@ db\redis\hiredis\sdstolower(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 
 ```c
 void sdstoupper ( sds s )
@@ -8065,9 +8371,9 @@ void sdstoupper ( sds s )
 
 Примените toupper() к каждому символу string SDS 's'.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdstoupper`](../db.lm2#L14283):**
+**Форма вызова [`sdstoupper`](../db.lm2#L20419):**
 
 ```lm2
 db\redis\hiredis\sdstoupper(input_s)
@@ -8085,8 +8391,10 @@ db\redis\hiredis\sdstoupper(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `cset` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `sds` | — |
+| `cset` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `sds`.
 
 ```c
 sds sdstrim ( sds s , const char * cset )
@@ -8102,9 +8410,9 @@ s = sdsnew("AA...AA.a.aa.aHelloWorld     :::"); s = sdstrim(s,"Aa. :"); printf("
 
 Вывод будет просто "Hello World".
 
-**Native result:** `sds`.
+**Нативный результат:** `sds`.
 
-**Форма вызова [`sdstrim`](../db.lm2#L14786):**
+**Форма вызова [`sdstrim`](../db.lm2#L19060):**
 
 ```lm2
 db\redis\hiredis\sdstrim(input_s input_cset)
@@ -8122,7 +8430,7 @@ db\redis\hiredis\sdstrim(input_s input_cset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 
 ```c
 void sdsupdatelen ( sds s )
@@ -8137,9 +8445,9 @@ sdsupdatelen(s); printf("%d\n", sdslen(s));
 
 Выходные данные будут "2", но если мы закомментируем вызов sdsupdatelen(), выходные данные будут "6", поскольку string была изменена, но логическая длина останется 6 byte.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdsupdatelen`](../db.lm2#L14290):**
+**Форма вызова [`sdsupdatelen`](../db.lm2#L20426):**
 
 ```lm2
 db\redis\hiredis\sdsupdatelen(input_s)
@@ -8157,17 +8465,19 @@ db\redis\hiredis\sdsupdatelen(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `c.SOCKET` | — |
-| `addr` | `c.lmx_databases_hiredis_readonly_struct_sockaddr_5add3f83e1` | — |
-| `addrlen` | `c.socklen_t` | — |
+| `sockfd` | `SOCKET` | — |
+| `addr` | `@const_struct_sockaddr` | — |
+| `addrlen` | `socklen_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int win32_bind ( SOCKET sockfd , const struct sockaddr * addr , socklen_t addrlen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`win32_bind`](../db.lm2#L14327):**
+**Форма вызова [`win32_bind`](../db.lm2#L17730):**
 
 ```lm2
 db\redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
@@ -8187,15 +8497,17 @@ db\redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `c.SOCKET` | — |
+| `fd` | `SOCKET` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int win32_close ( SOCKET fd )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`win32_close`](../db.lm2#L14013):**
+**Форма вызова [`win32_close`](../db.lm2#L17237):**
 
 ```lm2
 db\redis\hiredis\win32_close(input_fd)
@@ -8215,17 +8527,19 @@ db\redis\hiredis\win32_close(input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `c.SOCKET` | — |
-| `addr` | `c.lmx_databases_hiredis_readonly_struct_sockaddr_5add3f83e1` | — |
-| `addrlen` | `c.socklen_t` | — |
+| `sockfd` | `SOCKET` | — |
+| `addr` | `@const_struct_sockaddr` | — |
+| `addrlen` | `socklen_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int win32_connect ( SOCKET sockfd , const struct sockaddr * addr , socklen_t addrlen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`win32_connect`](../db.lm2#L14334):**
+**Форма вызова [`win32_connect`](../db.lm2#L17737):**
 
 ```lm2
 db\redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
@@ -8245,15 +8559,15 @@ db\redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_databases_hiredis_struct_addrinfo_36063784cc` | — |
+| `res` | `@struct_addrinfo` | — |
 
 ```c
 void win32_freeaddrinfo ( struct addrinfo * res )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`win32_freeaddrinfo`](../db.lm2#L14181):**
+**Форма вызова [`win32_freeaddrinfo`](../db.lm2#L20304):**
 
 ```lm2
 db\redis\hiredis\win32_freeaddrinfo(input_res)
@@ -8275,13 +8589,15 @@ db\redis\hiredis\win32_freeaddrinfo(input_res)
 |---|---|---|
 | `errcode` | `int` | — |
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 const char * win32_gai_strerror ( int errcode )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`win32_gai_strerror`](../db.lm2#L14313):**
+**Форма вызова [`win32_gai_strerror`](../db.lm2#L17608):**
 
 ```lm2
 db\redis\hiredis\win32_gai_strerror(input_errcode)
@@ -8301,10 +8617,12 @@ db\redis\hiredis\win32_gai_strerror(input_errcode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `service` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `hints` | `c.lmx_databases_hiredis_readonly_struct_addrinfo_a8c9393617` | — |
-| `res` | `c.lmx_databases_hiredis_struct_addrinfo_0f4060689a` | — |
+| `node` | `const_char_ptr` | — |
+| `service` | `const_char_ptr` | — |
+| `hints` | `@const_struct_addrinfo` | — |
+| `res` | `@@struct_addrinfo` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int win32_getaddrinfo ( const char * node , const char * service , const struct addrinfo * hints , struct addrinfo * * res )
@@ -8312,9 +8630,9 @@ int win32_getaddrinfo ( const char * node , const char * service , const struct 
 
 Эмулируем те части socket BSD API, которые нам нужны (переопределяем подписи Winsock).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`win32_getaddrinfo`](../db.lm2#L14503):**
+**Форма вызова [`win32_getaddrinfo`](../db.lm2#L17789):**
 
 ```lm2
 db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
@@ -8332,19 +8650,21 @@ db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_re
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `c.SOCKET` | — |
+| `sockfd` | `SOCKET` | — |
 | `level` | `int` | — |
 | `optname` | `int` | — |
 | `optval` | `@` | — |
-| `optlen` | `@c.socklen_t` | — |
+| `optlen` | `@socklen_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int win32_getsockopt ( SOCKET sockfd , int level , int optname , void * optval , socklen_t * optlen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`win32_getsockopt`](../db.lm2#L14412):**
+**Форма вызова [`win32_getsockopt`](../db.lm2#L17700):**
 
 ```lm2
 db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -8364,17 +8684,19 @@ db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `c.SOCKET` | — |
-| `request` | `c.lmx_databases_hiredis_unsigned_long_982b1b0038` | — |
-| `argp` | `c.lmx_databases_hiredis_unsigned_long_9454ea456f` | — |
+| `fd` | `SOCKET` | — |
+| `request` | `ulong` | — |
+| `argp` | `@ulong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int win32_ioctl ( SOCKET fd , unsigned long request , unsigned long * argp )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`win32_ioctl`](../db.lm2#L14364):**
+**Форма вызова [`win32_ioctl`](../db.lm2#L17751):**
 
 ```lm2
 db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
@@ -8394,17 +8716,19 @@ db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fds` | `c.lmx_databases_hiredis_struct_pollfd_c54012f786` | — |
-| `nfds` | `c.nfds_t` | — |
+| `fds` | `@struct_pollfd` | — |
+| `nfds` | `nfds_t` | — |
 | `timeout` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int win32_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`win32_poll`](../db.lm2#L14772):**
+**Форма вызова [`win32_poll`](../db.lm2#L19022):**
 
 ```lm2
 db\redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
@@ -8424,18 +8748,20 @@ db\redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `c.SOCKET` | — |
+| `sockfd` | `SOCKET` | — |
 | `buf` | `@` | — |
 | `len` | `size_t` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t win32_recv ( SOCKET sockfd , void * buf , size_t len , int flags )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`win32_recv`](../db.lm2#L14428):**
+**Форма вызова [`win32_recv`](../db.lm2#L17716):**
 
 ```lm2
 db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
@@ -8455,16 +8781,18 @@ db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `c.SOCKET` | — |
+| `sockfd` | `SOCKET` | — |
 | `interval_ms` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int win32_redisKeepAlive ( SOCKET sockfd , int interval_ms )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`win32_redisKeepAlive`](../db.lm2#L14376):**
+**Форма вызова [`win32_redisKeepAlive`](../db.lm2#L17664):**
 
 ```lm2
 db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
@@ -8484,18 +8812,20 @@ db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `c.SOCKET` | — |
-| `buf` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `sockfd` | `SOCKET` | — |
+| `buf` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t win32_send ( SOCKET sockfd , const void * buf , size_t len , int flags )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`win32_send`](../db.lm2#L14350):**
+**Форма вызова [`win32_send`](../db.lm2#L17652):**
 
 ```lm2
 db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
@@ -8515,19 +8845,21 @@ db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sockfd` | `c.SOCKET` | — |
+| `sockfd` | `SOCKET` | — |
 | `level` | `int` | — |
 | `optname` | `int` | — |
-| `optval` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
-| `optlen` | `c.socklen_t` | — |
+| `optval` | `const_void_ptr` | — |
+| `optlen` | `socklen_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int win32_setsockopt ( SOCKET sockfd , int level , int optname , const void * optval , socklen_t optlen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`win32_setsockopt`](../db.lm2#L14394):**
+**Форма вызова [`win32_setsockopt`](../db.lm2#L17682):**
 
 ```lm2
 db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -8551,13 +8883,15 @@ db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_o
 | `type` | `int` | — |
 | `protocol` | `int` | — |
 
+**Тип результата LMX:** `SOCKET`.
+
 ```c
 SOCKET win32_socket ( int domain , int type , int protocol )
 ```
 
-**Native result:** `SOCKET`.
+**Нативный результат:** `SOCKET`.
 
-**Форма вызова [`win32_socket`](../db.lm2#L14304):**
+**Форма вызова [`win32_socket`](../db.lm2#L17599):**
 
 ```lm2
 db\redis\hiredis\win32_socket(input_domain input_type input_protocol)

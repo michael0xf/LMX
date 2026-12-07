@@ -12,9 +12,9 @@ Symmetric encryption uses a shared secret key. Select an algorithm and mode, pre
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Authenticated encryption, hashing and secure-memory utilities. |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
-| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L23393) | Encryption, hashing, key exchange and digital signatures. |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L27024) | Encryption, hashing, key exchange and digital signatures. |
 | Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L7) | Additional APR services: encoding, containers, XML and data access. |
 
 <a id="purpose-symmetric"></a>
@@ -37,13 +37,13 @@ Variants differ in nonce and counter representation; HChaCha20 derives a subkey.
 
 For a new message, use a new nonce with the same key. Monocypher continues from the returned ctr; to match a single call, all intermediate chunks must be multiples of 64 bytes. These stream functions encrypt without a MAC.
 
-- [`crypto\crypto_chacha20_djb`](../../docs/core_catalog/bindings/crypto.lm2#L24050)
+- [`crypto\crypto_chacha20_djb`](../../docs/core_catalog/bindings/crypto.lm2#L27506)
 
   ChaCha20 transforms text by XOR with a key/nonce-derived stream. The same operation decrypts it. This variant uses a 8-byte nonce and a 64-bit block counter. A null plain_text requests the raw stream.
 
   **Result:** The next block counter: initial ctr plus ceil(text_size / 64), in the declared unsigned counter type. It is not an authentication result.
 
-  **Call shape [`crypto_chacha20_djb`](../../docs/core_catalog/bindings/crypto.lm2#L24050):**
+  **Call shape [`crypto_chacha20_djb`](../../docs/core_catalog/bindings/crypto.lm2#L27506):**
 
   ```lm2
   crypto\monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
@@ -55,13 +55,13 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_de3740ee022f0358).
 
-- [`crypto\crypto_chacha20_h`](../../docs/core_catalog/bindings/crypto.lm2#L23674)
+- [`crypto\crypto_chacha20_h`](../../docs/core_catalog/bindings/crypto.lm2#L27806)
 
   HChaCha20 derives a 32-byte output from a 32-byte key and 16-byte input. The XChaCha20 implementation uses it to obtain its subkey before calling ChaCha20.
 
   **Result:** No C return value; the result is written to out.
 
-  **Call shape [`crypto_chacha20_h`](../../docs/core_catalog/bindings/crypto.lm2#L23674):**
+  **Call shape [`crypto_chacha20_h`](../../docs/core_catalog/bindings/crypto.lm2#L27806):**
 
   ```lm2
   crypto\monocypher\crypto_chacha20_h(input_out input_key input_in)
@@ -73,13 +73,13 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_3ad2ad99796abd31).
 
-- [`crypto\crypto_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L24077)
+- [`crypto\crypto_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L27479)
 
   ChaCha20 transforms text by XOR with a key/nonce-derived stream. The same operation decrypts it. This variant uses a 12-byte nonce and a 32-bit block counter. A null plain_text requests the raw stream.
 
   **Result:** The next block counter: initial ctr plus ceil(text_size / 64), in the declared unsigned counter type. It is not an authentication result.
 
-  **Call shape [`crypto_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L24077):**
+  **Call shape [`crypto_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L27479):**
 
   ```lm2
   crypto\monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
@@ -91,13 +91,13 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_bfa8ba0694e99bdb).
 
-- [`crypto\crypto_chacha20_x`](../../docs/core_catalog/bindings/crypto.lm2#L24104)
+- [`crypto\crypto_chacha20_x`](../../docs/core_catalog/bindings/crypto.lm2#L27533)
 
   XChaCha20 transforms text by XOR with a key/nonce-derived stream. The same operation decrypts it. This variant uses a 24-byte nonce and a 64-bit block counter. A null plain_text requests the raw stream.
 
   **Result:** The next block counter: initial ctr plus ceil(text_size / 64), in the declared unsigned counter type. It is not an authentication result.
 
-  **Call shape [`crypto_chacha20_x`](../../docs/core_catalog/bindings/crypto.lm2#L24104):**
+  **Call shape [`crypto_chacha20_x`](../../docs/core_catalog/bindings/crypto.lm2#L27533):**
 
   ```lm2
   crypto\monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
@@ -109,9 +109,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_013c815f79d9dcfb).
 
-- [`crypto\crypto_core_hchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L3090)
+- [`crypto\crypto_core_hchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L4557)
 
-  **Call shape [`crypto_core_hchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L3090):**
+  **Call shape [`crypto_core_hchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L4557):**
 
   ```lm2
   crypto\libsodium\crypto_core_hchacha20(input_out input_in input_k input_c)
@@ -123,9 +123,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1f3b1bfa47d9649d).
 
-- [`crypto\crypto_core_hchacha20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6610)
+- [`crypto\crypto_core_hchacha20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7506)
 
-  **Call shape [`crypto_core_hchacha20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6610):**
+  **Call shape [`crypto_core_hchacha20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7506):**
 
   ```lm2
   crypto\libsodium\crypto_core_hchacha20_constbytes()
@@ -137,9 +137,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_206212b173409fff).
 
-- [`crypto\crypto_core_hchacha20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6615)
+- [`crypto\crypto_core_hchacha20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7511)
 
-  **Call shape [`crypto_core_hchacha20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6615):**
+  **Call shape [`crypto_core_hchacha20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7511):**
 
   ```lm2
   crypto\libsodium\crypto_core_hchacha20_inputbytes()
@@ -151,9 +151,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_549267bcd2933f29).
 
-- [`crypto\crypto_core_hchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6620)
+- [`crypto\crypto_core_hchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7516)
 
-  **Call shape [`crypto_core_hchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6620):**
+  **Call shape [`crypto_core_hchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7516):**
 
   ```lm2
   crypto\libsodium\crypto_core_hchacha20_keybytes()
@@ -165,9 +165,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f0894491ba821875).
 
-- [`crypto\crypto_core_hchacha20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6625)
+- [`crypto\crypto_core_hchacha20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7521)
 
-  **Call shape [`crypto_core_hchacha20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6625):**
+  **Call shape [`crypto_core_hchacha20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7521):**
 
   ```lm2
   crypto\libsodium\crypto_core_hchacha20_outputbytes()
@@ -179,11 +179,11 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0d99c88e9a18b73a).
 
-- [`crypto\crypto_stream_chacha20`](../../docs/core_catalog/bindings/crypto.lm2#L2925)
+- [`crypto\crypto_stream_chacha20`](../../docs/core_catalog/bindings/crypto.lm2#L6371)
 
   ChaCha20 with a 64-bit nonce and a 64-bit counter, as originally designed
 
-  **Call shape [`crypto_stream_chacha20`](../../docs/core_catalog/bindings/crypto.lm2#L2925):**
+  **Call shape [`crypto_stream_chacha20`](../../docs/core_catalog/bindings/crypto.lm2#L6371):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20(input_c input_clen input_n input_k)
@@ -195,9 +195,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_bc64b56d7f4d306c).
 
-- [`crypto\crypto_stream_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L2933)
+- [`crypto\crypto_stream_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L6381)
 
-  **Call shape [`crypto_stream_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L2933):**
+  **Call shape [`crypto_stream_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L6381):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_ietf(input_c input_clen input_n input_k)
@@ -209,11 +209,11 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d7242f529a0e2c55).
 
-- [`crypto\crypto_stream_chacha20_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7675)
+- [`crypto\crypto_stream_chacha20_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8571)
 
   ChaCha20 with a 96-bit nonce and a 32-bit counter (IETF)
 
-  **Call shape [`crypto_stream_chacha20_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7675):**
+  **Call shape [`crypto_stream_chacha20_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8571):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
@@ -225,9 +225,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_04fb3d65982a0ea6).
 
-- [`crypto\crypto_stream_chacha20_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2127)
+- [`crypto\crypto_stream_chacha20_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9795)
 
-  **Call shape [`crypto_stream_chacha20_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2127):**
+  **Call shape [`crypto_stream_chacha20_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9795):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_ietf_keygen(input_k)
@@ -239,9 +239,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f2bc6d32c93487a0).
 
-- [`crypto\crypto_stream_chacha20_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7680)
+- [`crypto\crypto_stream_chacha20_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8576)
 
-  **Call shape [`crypto_stream_chacha20_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7680):**
+  **Call shape [`crypto_stream_chacha20_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8576):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_ietf_messagebytes_max()
@@ -253,9 +253,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c9e237a2e9300137).
 
-- [`crypto\crypto_stream_chacha20_ietf_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7685)
+- [`crypto\crypto_stream_chacha20_ietf_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8581)
 
-  **Call shape [`crypto_stream_chacha20_ietf_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7685):**
+  **Call shape [`crypto_stream_chacha20_ietf_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8581):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_ietf_noncebytes()
@@ -267,9 +267,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_012e45976910afea).
 
-- [`crypto\crypto_stream_chacha20_ietf_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2689)
+- [`crypto\crypto_stream_chacha20_ietf_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5074)
 
-  **Call shape [`crypto_stream_chacha20_ietf_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2689):**
+  **Call shape [`crypto_stream_chacha20_ietf_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5074):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_ietf_xor(input_c input_m input_mlen input_n input_k)
@@ -281,9 +281,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7f2c83ecd18380a7).
 
-- [`crypto\crypto_stream_chacha20_ietf_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3449)
+- [`crypto\crypto_stream_chacha20_ietf_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L5295)
 
-  **Call shape [`crypto_stream_chacha20_ietf_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3449):**
+  **Call shape [`crypto_stream_chacha20_ietf_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L5295):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_ietf_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
@@ -295,9 +295,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6855d3d0f9239fd2).
 
-- [`crypto\crypto_stream_chacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7690)
+- [`crypto\crypto_stream_chacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8586)
 
-  **Call shape [`crypto_stream_chacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7690):**
+  **Call shape [`crypto_stream_chacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8586):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_keybytes()
@@ -309,9 +309,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_bdc39adb65838817).
 
-- [`crypto\crypto_stream_chacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2118)
+- [`crypto\crypto_stream_chacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9775)
 
-  **Call shape [`crypto_stream_chacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2118):**
+  **Call shape [`crypto_stream_chacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9775):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_keygen(input_k)
@@ -323,9 +323,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1c603cdfcc8b93a8).
 
-- [`crypto\crypto_stream_chacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7695)
+- [`crypto\crypto_stream_chacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8591)
 
-  **Call shape [`crypto_stream_chacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7695):**
+  **Call shape [`crypto_stream_chacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8591):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_messagebytes_max()
@@ -337,9 +337,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2f98c8ae0ce2057c).
 
-- [`crypto\crypto_stream_chacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7700)
+- [`crypto\crypto_stream_chacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8596)
 
-  **Call shape [`crypto_stream_chacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7700):**
+  **Call shape [`crypto_stream_chacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8596):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_noncebytes()
@@ -351,9 +351,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3e56f4f2b10b0379).
 
-- [`crypto\crypto_stream_chacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2698)
+- [`crypto\crypto_stream_chacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5085)
 
-  **Call shape [`crypto_stream_chacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2698):**
+  **Call shape [`crypto_stream_chacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5085):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_xor(input_c input_m input_mlen input_n input_k)
@@ -365,9 +365,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9a6dce278186bbe7).
 
-- [`crypto\crypto_stream_chacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3861)
+- [`crypto\crypto_stream_chacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L5317)
 
-  **Call shape [`crypto_stream_chacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3861):**
+  **Call shape [`crypto_stream_chacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L5317):**
 
   ```lm2
   crypto\libsodium\crypto_stream_chacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
@@ -379,9 +379,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_08cd364944ae1414).
 
-- [`crypto\crypto_stream_xchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L2967)
+- [`crypto\crypto_stream_xchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L6423)
 
-  **Call shape [`crypto_stream_xchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L2967):**
+  **Call shape [`crypto_stream_xchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L6423):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xchacha20(input_c input_clen input_n input_k)
@@ -393,9 +393,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8ebc10ecdff6a2d8).
 
-- [`crypto\crypto_stream_xchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7766)
+- [`crypto\crypto_stream_xchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8662)
 
-  **Call shape [`crypto_stream_xchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7766):**
+  **Call shape [`crypto_stream_xchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8662):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xchacha20_keybytes()
@@ -407,9 +407,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f7b7e64153d553da).
 
-- [`crypto\crypto_stream_xchacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2163)
+- [`crypto\crypto_stream_xchacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9875)
 
-  **Call shape [`crypto_stream_xchacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2163):**
+  **Call shape [`crypto_stream_xchacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9875):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xchacha20_keygen(input_k)
@@ -421,9 +421,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ceb4864399c58710).
 
-- [`crypto\crypto_stream_xchacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7771)
+- [`crypto\crypto_stream_xchacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8667)
 
-  **Call shape [`crypto_stream_xchacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7771):**
+  **Call shape [`crypto_stream_xchacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8667):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xchacha20_messagebytes_max()
@@ -435,9 +435,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_aea88c8a30be51ca).
 
-- [`crypto\crypto_stream_xchacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7776)
+- [`crypto\crypto_stream_xchacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8672)
 
-  **Call shape [`crypto_stream_xchacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7776):**
+  **Call shape [`crypto_stream_xchacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8672):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xchacha20_noncebytes()
@@ -449,9 +449,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9b679bdc788a652f).
 
-- [`crypto\crypto_stream_xchacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2734)
+- [`crypto\crypto_stream_xchacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5129)
 
-  **Call shape [`crypto_stream_xchacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2734):**
+  **Call shape [`crypto_stream_xchacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5129):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xchacha20_xor(input_c input_m input_mlen input_n input_k)
@@ -463,9 +463,9 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_819352fda1fcf165).
 
-- [`crypto\crypto_stream_xchacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3881)
+- [`crypto\crypto_stream_xchacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L5341)
 
-  **Call shape [`crypto_stream_xchacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3881):**
+  **Call shape [`crypto_stream_xchacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L5341):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xchacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
@@ -477,7 +477,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_20679c5c83c220a6).
 
-- [`crypto\mbedtls_chacha20_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L11981)
+- [`crypto\mbedtls_chacha20_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L12961)
 
   This function encrypts or decrypts data with ChaCha20 and the given key and nonce.
 
@@ -487,7 +487,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   counter wrap.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_chacha20_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L11981):**
+  **Call shape [`mbedtls_chacha20_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L12961):**
 
   ```lm2
   crypto\mbedtls\mbedtls_chacha20_crypt(input_key input_nonce input_counter input_size input_input input_output)
@@ -499,11 +499,11 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_55e8cc6a33d71901).
 
-- [`crypto\mbedtls_chacha20_free`](../../docs/core_catalog/bindings/crypto.lm2#L20994)
+- [`crypto\mbedtls_chacha20_free`](../../docs/core_catalog/bindings/crypto.lm2#L24539)
 
   This function releases and clears the specified ChaCha20 context.
 
-  **Call shape [`mbedtls_chacha20_free`](../../docs/core_catalog/bindings/crypto.lm2#L20994):**
+  **Call shape [`mbedtls_chacha20_free`](../../docs/core_catalog/bindings/crypto.lm2#L24539):**
 
   ```lm2
   crypto\mbedtls\mbedtls_chacha20_free(input_ctx)
@@ -515,11 +515,11 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cae57c2f3490572d).
 
-- [`crypto\mbedtls_chacha20_init`](../../docs/core_catalog/bindings/crypto.lm2#L21000)
+- [`crypto\mbedtls_chacha20_init`](../../docs/core_catalog/bindings/crypto.lm2#L24545)
 
   This function initializes the specified ChaCha20 context.
 
-  **Call shape [`mbedtls_chacha20_init`](../../docs/core_catalog/bindings/crypto.lm2#L21000):**
+  **Call shape [`mbedtls_chacha20_init`](../../docs/core_catalog/bindings/crypto.lm2#L24545):**
 
   ```lm2
   crypto\mbedtls\mbedtls_chacha20_init(input_ctx)
@@ -531,14 +531,14 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2344b8504c5fb14b).
 
-- [`crypto\mbedtls_chacha20_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10140)
+- [`crypto\mbedtls_chacha20_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11534)
 
   The ChaCha20 checkup routine.
 
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape [`mbedtls_chacha20_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10140):**
+  **Call shape [`mbedtls_chacha20_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11534):**
 
   ```lm2
   crypto\mbedtls\mbedtls_chacha20_self_test(input_verbose)
@@ -550,14 +550,14 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1cd551f68f7031fc).
 
-- [`crypto\mbedtls_chacha20_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14846)
+- [`crypto\mbedtls_chacha20_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L16770)
 
   This function sets the encryption/decryption key.
 
   **Result:** `0` on success.
   #MBEDTLS_ERR_CHACHA20_BAD_INPUT_DATA if ctx or key is NULL.
 
-  **Call shape [`mbedtls_chacha20_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14846):**
+  **Call shape [`mbedtls_chacha20_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L16770):**
 
   ```lm2
   crypto\mbedtls\mbedtls_chacha20_setkey(input_ctx input_key)
@@ -569,7 +569,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a48325d93201f6e7).
 
-- [`crypto\mbedtls_chacha20_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14831)
+- [`crypto\mbedtls_chacha20_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16755)
 
   This function sets the nonce and initial counter value.
 
@@ -577,7 +577,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   #MBEDTLS_ERR_CHACHA20_BAD_INPUT_DATA if ctx or nonce is
   NULL.
 
-  **Call shape [`mbedtls_chacha20_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14831):**
+  **Call shape [`mbedtls_chacha20_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16755):**
 
   ```lm2
   crypto\mbedtls\mbedtls_chacha20_starts(input_ctx input_nonce input_counter)
@@ -589,7 +589,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f7ab7013c4080ff2).
 
-- [`crypto\mbedtls_chacha20_update`](../../docs/core_catalog/bindings/crypto.lm2#L14867)
+- [`crypto\mbedtls_chacha20_update`](../../docs/core_catalog/bindings/crypto.lm2#L16791)
 
   This function encrypts or decrypts data.
 
@@ -599,7 +599,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   counter wrap.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_chacha20_update`](../../docs/core_catalog/bindings/crypto.lm2#L14867):**
+  **Call shape [`mbedtls_chacha20_update`](../../docs/core_catalog/bindings/crypto.lm2#L16791):**
 
   ```lm2
   crypto\mbedtls\mbedtls_chacha20_update(input_ctx input_size input_input input_output)
@@ -621,11 +621,11 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 | `m`, `mlen`, `c`, `clen` | Xor reads m and writes the same number of bytes to c; stream without xor writes clen keystream bytes. |
 | Core: `in`, `out`, `c` | Core takes in[16] and optional constant c[16]; out is 64 bytes for Salsa20 and 32 for HSalsa20. NULL c selects the standard constant. |
 
-- [`crypto\crypto_core_hsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3099)
+- [`crypto\crypto_core_hsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L4566)
 
   version 20080912 D. J. Bernstein Public domain.
 
-  **Call shape [`crypto_core_hsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3099):**
+  **Call shape [`crypto_core_hsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L4566):**
 
   ```lm2
   crypto\libsodium\crypto_core_hsalsa20(input_out input_in input_k input_c)
@@ -637,9 +637,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1a9a5444b7022c9a).
 
-- [`crypto\crypto_core_hsalsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6630)
+- [`crypto\crypto_core_hsalsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7526)
 
-  **Call shape [`crypto_core_hsalsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6630):**
+  **Call shape [`crypto_core_hsalsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7526):**
 
   ```lm2
   crypto\libsodium\crypto_core_hsalsa20_constbytes()
@@ -651,9 +651,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_82855fe6662d504e).
 
-- [`crypto\crypto_core_hsalsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6635)
+- [`crypto\crypto_core_hsalsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7531)
 
-  **Call shape [`crypto_core_hsalsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6635):**
+  **Call shape [`crypto_core_hsalsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7531):**
 
   ```lm2
   crypto\libsodium\crypto_core_hsalsa20_inputbytes()
@@ -665,9 +665,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6e4f35127a90479e).
 
-- [`crypto\crypto_core_hsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6640)
+- [`crypto\crypto_core_hsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7536)
 
-  **Call shape [`crypto_core_hsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6640):**
+  **Call shape [`crypto_core_hsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7536):**
 
   ```lm2
   crypto\libsodium\crypto_core_hsalsa20_keybytes()
@@ -679,9 +679,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6192808ca2fd20fe).
 
-- [`crypto\crypto_core_hsalsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6645)
+- [`crypto\crypto_core_hsalsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7541)
 
-  **Call shape [`crypto_core_hsalsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6645):**
+  **Call shape [`crypto_core_hsalsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7541):**
 
   ```lm2
   crypto\libsodium\crypto_core_hsalsa20_outputbytes()
@@ -693,9 +693,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7ae86fccd823f1a0).
 
-- [`crypto\crypto_core_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3107)
+- [`crypto\crypto_core_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L4574)
 
-  **Call shape [`crypto_core_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3107):**
+  **Call shape [`crypto_core_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L4574):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
@@ -707,11 +707,11 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_18a9331a30457c7f).
 
-- [`crypto\crypto_core_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L3116)
+- [`crypto\crypto_core_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L4583)
 
   LCOV_EXCL_START
 
-  **Call shape [`crypto_core_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L3116):**
+  **Call shape [`crypto_core_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L4583):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa2012(input_out input_in input_k input_c)
@@ -723,9 +723,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9d136b21fcc90c73).
 
-- [`crypto\crypto_core_salsa2012_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6675)
+- [`crypto\crypto_core_salsa2012_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7571)
 
-  **Call shape [`crypto_core_salsa2012_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6675):**
+  **Call shape [`crypto_core_salsa2012_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7571):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa2012_constbytes()
@@ -737,9 +737,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cb8cb04330182cfd).
 
-- [`crypto\crypto_core_salsa2012_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6680)
+- [`crypto\crypto_core_salsa2012_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7576)
 
-  **Call shape [`crypto_core_salsa2012_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6680):**
+  **Call shape [`crypto_core_salsa2012_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7576):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa2012_inputbytes()
@@ -751,9 +751,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5090b3a6f7afc523).
 
-- [`crypto\crypto_core_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6685)
+- [`crypto\crypto_core_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7581)
 
-  **Call shape [`crypto_core_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6685):**
+  **Call shape [`crypto_core_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7581):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa2012_keybytes()
@@ -765,9 +765,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_321ccd37d9081077).
 
-- [`crypto\crypto_core_salsa2012_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6690)
+- [`crypto\crypto_core_salsa2012_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7586)
 
-  **Call shape [`crypto_core_salsa2012_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6690):**
+  **Call shape [`crypto_core_salsa2012_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7586):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa2012_outputbytes()
@@ -779,9 +779,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5c1ea835dfeb86a2).
 
-- [`crypto\crypto_core_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L3124)
+- [`crypto\crypto_core_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L4591)
 
-  **Call shape [`crypto_core_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L3124):**
+  **Call shape [`crypto_core_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L4591):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa208(input_out input_in input_k input_c)
@@ -793,9 +793,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0adbd05d22354684).
 
-- [`crypto\crypto_core_salsa208_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6695)
+- [`crypto\crypto_core_salsa208_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7591)
 
-  **Call shape [`crypto_core_salsa208_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6695):**
+  **Call shape [`crypto_core_salsa208_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7591):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa208_constbytes()
@@ -807,9 +807,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_857ea85f2da72f06).
 
-- [`crypto\crypto_core_salsa208_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6700)
+- [`crypto\crypto_core_salsa208_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7596)
 
-  **Call shape [`crypto_core_salsa208_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6700):**
+  **Call shape [`crypto_core_salsa208_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7596):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa208_inputbytes()
@@ -821,9 +821,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_67710e5f31e5a5ab).
 
-- [`crypto\crypto_core_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6705)
+- [`crypto\crypto_core_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7601)
 
-  **Call shape [`crypto_core_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6705):**
+  **Call shape [`crypto_core_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7601):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa208_keybytes()
@@ -835,9 +835,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6247f1886a2a8bc9).
 
-- [`crypto\crypto_core_salsa208_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6710)
+- [`crypto\crypto_core_salsa208_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7606)
 
-  **Call shape [`crypto_core_salsa208_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6710):**
+  **Call shape [`crypto_core_salsa208_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7606):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa208_outputbytes()
@@ -849,9 +849,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0e38b61f242bf06d).
 
-- [`crypto\crypto_core_salsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6715)
+- [`crypto\crypto_core_salsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7611)
 
-  **Call shape [`crypto_core_salsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6715):**
+  **Call shape [`crypto_core_salsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7611):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa20_constbytes()
@@ -863,9 +863,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0a3c0be5972a7087).
 
-- [`crypto\crypto_core_salsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6720)
+- [`crypto\crypto_core_salsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7616)
 
-  **Call shape [`crypto_core_salsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6720):**
+  **Call shape [`crypto_core_salsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7616):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa20_inputbytes()
@@ -877,9 +877,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4675867fa2bc66b5).
 
-- [`crypto\crypto_core_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6725)
+- [`crypto\crypto_core_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7621)
 
-  **Call shape [`crypto_core_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6725):**
+  **Call shape [`crypto_core_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7621):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa20_keybytes()
@@ -891,9 +891,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b9f86283934f5dd5).
 
-- [`crypto\crypto_core_salsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6730)
+- [`crypto\crypto_core_salsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7626)
 
-  **Call shape [`crypto_core_salsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6730):**
+  **Call shape [`crypto_core_salsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7626):**
 
   ```lm2
   crypto\libsodium\crypto_core_salsa20_outputbytes()
@@ -905,9 +905,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_fd66b557a475f73f).
 
-- [`crypto\crypto_stream_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L2941)
+- [`crypto\crypto_stream_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L6391)
 
-  **Call shape [`crypto_stream_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L2941):**
+  **Call shape [`crypto_stream_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L6391):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
@@ -919,11 +919,11 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6c2e3e83075b992a).
 
-- [`crypto\crypto_stream_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L2950)
+- [`crypto\crypto_stream_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L6402)
 
   version 20140420 D. J. Bernstein Public domain.
 
-  **Call shape [`crypto_stream_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L2950):**
+  **Call shape [`crypto_stream_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L6402):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa2012(input_c input_clen input_n input_k)
@@ -935,9 +935,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_72b7f4ea5564347c).
 
-- [`crypto\crypto_stream_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7720)
+- [`crypto\crypto_stream_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8616)
 
-  **Call shape [`crypto_stream_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7720):**
+  **Call shape [`crypto_stream_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8616):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa2012_keybytes()
@@ -949,9 +949,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e9ce3af841caef74).
 
-- [`crypto\crypto_stream_salsa2012_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2136)
+- [`crypto\crypto_stream_salsa2012_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9815)
 
-  **Call shape [`crypto_stream_salsa2012_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2136):**
+  **Call shape [`crypto_stream_salsa2012_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9815):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa2012_keygen(input_k)
@@ -963,9 +963,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b261ded5f138e606).
 
-- [`crypto\crypto_stream_salsa2012_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7725)
+- [`crypto\crypto_stream_salsa2012_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8621)
 
-  **Call shape [`crypto_stream_salsa2012_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7725):**
+  **Call shape [`crypto_stream_salsa2012_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8621):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa2012_messagebytes_max()
@@ -977,9 +977,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8e12a0172e22f536).
 
-- [`crypto\crypto_stream_salsa2012_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7730)
+- [`crypto\crypto_stream_salsa2012_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8626)
 
-  **Call shape [`crypto_stream_salsa2012_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7730):**
+  **Call shape [`crypto_stream_salsa2012_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8626):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa2012_noncebytes()
@@ -991,9 +991,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_eecabb60d1829637).
 
-- [`crypto\crypto_stream_salsa2012_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2707)
+- [`crypto\crypto_stream_salsa2012_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5096)
 
-  **Call shape [`crypto_stream_salsa2012_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2707):**
+  **Call shape [`crypto_stream_salsa2012_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5096):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n input_k)
@@ -1005,11 +1005,11 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b157686558d233bc).
 
-- [`crypto\crypto_stream_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L2959)
+- [`crypto\crypto_stream_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L6413)
 
   LCOV_EXCL_START
 
-  **Call shape [`crypto_stream_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L2959):**
+  **Call shape [`crypto_stream_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L6413):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa208(input_c input_clen input_n input_k)
@@ -1021,11 +1021,11 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7906d9610e000348).
 
-- [`crypto\crypto_stream_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7736)
+- [`crypto\crypto_stream_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8632)
 
   LCOV_EXCL_START
 
-  **Call shape [`crypto_stream_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7736):**
+  **Call shape [`crypto_stream_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8632):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa208_keybytes()
@@ -1037,9 +1037,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_47edd2f31d67d4c3).
 
-- [`crypto\crypto_stream_salsa208_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2145)
+- [`crypto\crypto_stream_salsa208_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9835)
 
-  **Call shape [`crypto_stream_salsa208_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2145):**
+  **Call shape [`crypto_stream_salsa208_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9835):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa208_keygen(input_k)
@@ -1051,9 +1051,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4df8cba490295d0d).
 
-- [`crypto\crypto_stream_salsa208_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7741)
+- [`crypto\crypto_stream_salsa208_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8637)
 
-  **Call shape [`crypto_stream_salsa208_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7741):**
+  **Call shape [`crypto_stream_salsa208_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8637):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa208_messagebytes_max()
@@ -1065,9 +1065,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a155bdcc4d6a7146).
 
-- [`crypto\crypto_stream_salsa208_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7746)
+- [`crypto\crypto_stream_salsa208_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8642)
 
-  **Call shape [`crypto_stream_salsa208_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7746):**
+  **Call shape [`crypto_stream_salsa208_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8642):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa208_noncebytes()
@@ -1079,9 +1079,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_92d2beb187843869).
 
-- [`crypto\crypto_stream_salsa208_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2716)
+- [`crypto\crypto_stream_salsa208_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5107)
 
-  **Call shape [`crypto_stream_salsa208_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2716):**
+  **Call shape [`crypto_stream_salsa208_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5107):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa208_xor(input_c input_m input_mlen input_n input_k)
@@ -1093,9 +1093,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_99a03131d0fc3b0d).
 
-- [`crypto\crypto_stream_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7751)
+- [`crypto\crypto_stream_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8647)
 
-  **Call shape [`crypto_stream_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7751):**
+  **Call shape [`crypto_stream_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8647):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa20_keybytes()
@@ -1107,9 +1107,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_61814b008aef9b96).
 
-- [`crypto\crypto_stream_salsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2154)
+- [`crypto\crypto_stream_salsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9855)
 
-  **Call shape [`crypto_stream_salsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2154):**
+  **Call shape [`crypto_stream_salsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9855):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa20_keygen(input_k)
@@ -1121,9 +1121,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_fb35c69ad7695ce3).
 
-- [`crypto\crypto_stream_salsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7756)
+- [`crypto\crypto_stream_salsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8652)
 
-  **Call shape [`crypto_stream_salsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7756):**
+  **Call shape [`crypto_stream_salsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8652):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa20_messagebytes_max()
@@ -1135,9 +1135,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_98d478dfe647e7f0).
 
-- [`crypto\crypto_stream_salsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7761)
+- [`crypto\crypto_stream_salsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8657)
 
-  **Call shape [`crypto_stream_salsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7761):**
+  **Call shape [`crypto_stream_salsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8657):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa20_noncebytes()
@@ -1149,9 +1149,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4bc12eb32e1860a7).
 
-- [`crypto\crypto_stream_salsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2725)
+- [`crypto\crypto_stream_salsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5118)
 
-  **Call shape [`crypto_stream_salsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2725):**
+  **Call shape [`crypto_stream_salsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5118):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa20_xor(input_c input_m input_mlen input_n input_k)
@@ -1163,9 +1163,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a258c60c035ea761).
 
-- [`crypto\crypto_stream_salsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3871)
+- [`crypto\crypto_stream_salsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L5329)
 
-  **Call shape [`crypto_stream_salsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3871):**
+  **Call shape [`crypto_stream_salsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L5329):**
 
   ```lm2
   crypto\libsodium\crypto_stream_salsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
@@ -1177,9 +1177,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_aaf1bc3caad986ce).
 
-- [`crypto\crypto_stream_xsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L2975)
+- [`crypto\crypto_stream_xsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L6433)
 
-  **Call shape [`crypto_stream_xsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L2975):**
+  **Call shape [`crypto_stream_xsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L6433):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xsalsa20(input_c input_clen input_n input_k)
@@ -1191,9 +1191,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f66d96d5d562ffe9).
 
-- [`crypto\crypto_stream_xsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7781)
+- [`crypto\crypto_stream_xsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8677)
 
-  **Call shape [`crypto_stream_xsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7781):**
+  **Call shape [`crypto_stream_xsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8677):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xsalsa20_keybytes()
@@ -1205,9 +1205,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e7e30a3b856fe0ed).
 
-- [`crypto\crypto_stream_xsalsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2172)
+- [`crypto\crypto_stream_xsalsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9895)
 
-  **Call shape [`crypto_stream_xsalsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2172):**
+  **Call shape [`crypto_stream_xsalsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9895):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xsalsa20_keygen(input_k)
@@ -1219,9 +1219,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_847fef1b6787e704).
 
-- [`crypto\crypto_stream_xsalsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7786)
+- [`crypto\crypto_stream_xsalsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8682)
 
-  **Call shape [`crypto_stream_xsalsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7786):**
+  **Call shape [`crypto_stream_xsalsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8682):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xsalsa20_messagebytes_max()
@@ -1233,9 +1233,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e2c8a55e1e4e2557).
 
-- [`crypto\crypto_stream_xsalsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7791)
+- [`crypto\crypto_stream_xsalsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8687)
 
-  **Call shape [`crypto_stream_xsalsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7791):**
+  **Call shape [`crypto_stream_xsalsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8687):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xsalsa20_noncebytes()
@@ -1247,9 +1247,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d9a5557eb144c791).
 
-- [`crypto\crypto_stream_xsalsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2752)
+- [`crypto\crypto_stream_xsalsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5149)
 
-  **Call shape [`crypto_stream_xsalsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2752):**
+  **Call shape [`crypto_stream_xsalsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5149):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xsalsa20_xor(input_c input_m input_mlen input_n input_k)
@@ -1261,9 +1261,9 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4a347cd530edef59).
 
-- [`crypto\crypto_stream_xsalsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3891)
+- [`crypto\crypto_stream_xsalsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L5353)
 
-  **Call shape [`crypto_stream_xsalsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L3891):**
+  **Call shape [`crypto_stream_xsalsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L5353):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xsalsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
@@ -1284,9 +1284,9 @@ This family transforms addresses with a selected key; variants differ in input f
 | `in`, `out` | In contains a binary IP address or ciphertext; out receives the transformed representation. Encrypt/decrypt selects the direction. |
 | `k`, `t` | K is the selected IPcrypt variant’s key; ND/NDX encrypt also takes a tweak t. Corresponding size functions define key/input/output/tweak sizes. |
 
-- [`crypto\crypto_ipcrypt_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6860)
+- [`crypto\crypto_ipcrypt_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7756)
 
-  **Call shape [`crypto_ipcrypt_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6860):**
+  **Call shape [`crypto_ipcrypt_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7756):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_bytes()
@@ -1298,9 +1298,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b591a47b11475341).
 
-- [`crypto\crypto_ipcrypt_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4750)
+- [`crypto\crypto_ipcrypt_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6578)
 
-  **Call shape [`crypto_ipcrypt_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4750):**
+  **Call shape [`crypto_ipcrypt_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6578):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_decrypt(input_out input_in input_k)
@@ -1312,9 +1312,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_180b17e032fbbb4d).
 
-- [`crypto\crypto_ipcrypt_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4757)
+- [`crypto\crypto_ipcrypt_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6585)
 
-  **Call shape [`crypto_ipcrypt_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4757):**
+  **Call shape [`crypto_ipcrypt_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6585):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_encrypt(input_out input_in input_k)
@@ -1326,9 +1326,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7725907f9c1986f2).
 
-- [`crypto\crypto_ipcrypt_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6865)
+- [`crypto\crypto_ipcrypt_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7761)
 
-  **Call shape [`crypto_ipcrypt_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6865):**
+  **Call shape [`crypto_ipcrypt_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7761):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_keybytes()
@@ -1340,9 +1340,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b3397bcf2995b478).
 
-- [`crypto\crypto_ipcrypt_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1992)
+- [`crypto\crypto_ipcrypt_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9333)
 
-  **Call shape [`crypto_ipcrypt_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1992):**
+  **Call shape [`crypto_ipcrypt_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9333):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_keygen(input_k)
@@ -1354,9 +1354,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9dbeffaef6d6af8e).
 
-- [`crypto\crypto_ipcrypt_nd_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4798)
+- [`crypto\crypto_ipcrypt_nd_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6626)
 
-  **Call shape [`crypto_ipcrypt_nd_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4798):**
+  **Call shape [`crypto_ipcrypt_nd_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6626):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_nd_decrypt(input_out input_in input_k)
@@ -1368,9 +1368,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_908093c40f7c9ee1).
 
-- [`crypto\crypto_ipcrypt_nd_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4813)
+- [`crypto\crypto_ipcrypt_nd_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6641)
 
-  **Call shape [`crypto_ipcrypt_nd_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4813):**
+  **Call shape [`crypto_ipcrypt_nd_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6641):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_nd_encrypt(input_out input_in input_t input_k)
@@ -1382,9 +1382,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_79ae2369ce33cd86).
 
-- [`crypto\crypto_ipcrypt_nd_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6870)
+- [`crypto\crypto_ipcrypt_nd_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7766)
 
-  **Call shape [`crypto_ipcrypt_nd_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6870):**
+  **Call shape [`crypto_ipcrypt_nd_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7766):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_nd_inputbytes()
@@ -1396,9 +1396,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7b6cf59d14627927).
 
-- [`crypto\crypto_ipcrypt_nd_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6875)
+- [`crypto\crypto_ipcrypt_nd_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7771)
 
-  **Call shape [`crypto_ipcrypt_nd_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6875):**
+  **Call shape [`crypto_ipcrypt_nd_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7771):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_nd_keybytes()
@@ -1410,9 +1410,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_48090b2117914d19).
 
-- [`crypto\crypto_ipcrypt_nd_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2010)
+- [`crypto\crypto_ipcrypt_nd_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9401)
 
-  **Call shape [`crypto_ipcrypt_nd_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2010):**
+  **Call shape [`crypto_ipcrypt_nd_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9401):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_nd_keygen(input_k)
@@ -1424,9 +1424,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f8cbc26f3cf5851d).
 
-- [`crypto\crypto_ipcrypt_nd_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6880)
+- [`crypto\crypto_ipcrypt_nd_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7776)
 
-  **Call shape [`crypto_ipcrypt_nd_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6880):**
+  **Call shape [`crypto_ipcrypt_nd_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7776):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_nd_outputbytes()
@@ -1438,9 +1438,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d306f5ff7a064a4c).
 
-- [`crypto\crypto_ipcrypt_nd_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6885)
+- [`crypto\crypto_ipcrypt_nd_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7781)
 
-  **Call shape [`crypto_ipcrypt_nd_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6885):**
+  **Call shape [`crypto_ipcrypt_nd_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7781):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_nd_tweakbytes()
@@ -1452,9 +1452,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1056380849142d95).
 
-- [`crypto\crypto_ipcrypt_ndx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4770)
+- [`crypto\crypto_ipcrypt_ndx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6598)
 
-  **Call shape [`crypto_ipcrypt_ndx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4770):**
+  **Call shape [`crypto_ipcrypt_ndx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6598):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_ndx_decrypt(input_out input_in input_k)
@@ -1466,9 +1466,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5c078d34cbb36e4b).
 
-- [`crypto\crypto_ipcrypt_ndx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4785)
+- [`crypto\crypto_ipcrypt_ndx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6613)
 
-  **Call shape [`crypto_ipcrypt_ndx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4785):**
+  **Call shape [`crypto_ipcrypt_ndx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6613):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_ndx_encrypt(input_out input_in input_t input_k)
@@ -1480,9 +1480,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5848ac0a9e01802c).
 
-- [`crypto\crypto_ipcrypt_ndx_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6890)
+- [`crypto\crypto_ipcrypt_ndx_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7786)
 
-  **Call shape [`crypto_ipcrypt_ndx_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6890):**
+  **Call shape [`crypto_ipcrypt_ndx_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7786):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_ndx_inputbytes()
@@ -1494,9 +1494,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_531e3c5e9099bd8b).
 
-- [`crypto\crypto_ipcrypt_ndx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6895)
+- [`crypto\crypto_ipcrypt_ndx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7791)
 
-  **Call shape [`crypto_ipcrypt_ndx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6895):**
+  **Call shape [`crypto_ipcrypt_ndx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7791):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_ndx_keybytes()
@@ -1508,9 +1508,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a306db5f91d4c64b).
 
-- [`crypto\crypto_ipcrypt_ndx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2001)
+- [`crypto\crypto_ipcrypt_ndx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9362)
 
-  **Call shape [`crypto_ipcrypt_ndx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2001):**
+  **Call shape [`crypto_ipcrypt_ndx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9362):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_ndx_keygen(input_k)
@@ -1522,9 +1522,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7816aec9fbf3eee4).
 
-- [`crypto\crypto_ipcrypt_ndx_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6900)
+- [`crypto\crypto_ipcrypt_ndx_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7796)
 
-  **Call shape [`crypto_ipcrypt_ndx_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6900):**
+  **Call shape [`crypto_ipcrypt_ndx_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7796):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_ndx_outputbytes()
@@ -1536,9 +1536,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a77f84785069214a).
 
-- [`crypto\crypto_ipcrypt_ndx_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6905)
+- [`crypto\crypto_ipcrypt_ndx_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7801)
 
-  **Call shape [`crypto_ipcrypt_ndx_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6905):**
+  **Call shape [`crypto_ipcrypt_ndx_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7801):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_ndx_tweakbytes()
@@ -1550,9 +1550,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_eff7ca2132b0c1fd).
 
-- [`crypto\crypto_ipcrypt_pfx_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6910)
+- [`crypto\crypto_ipcrypt_pfx_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7806)
 
-  **Call shape [`crypto_ipcrypt_pfx_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6910):**
+  **Call shape [`crypto_ipcrypt_pfx_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7806):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_pfx_bytes()
@@ -1564,9 +1564,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ffb179dc66f4a731).
 
-- [`crypto\crypto_ipcrypt_pfx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4826)
+- [`crypto\crypto_ipcrypt_pfx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6654)
 
-  **Call shape [`crypto_ipcrypt_pfx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4826):**
+  **Call shape [`crypto_ipcrypt_pfx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6654):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_pfx_decrypt(input_out input_in input_k)
@@ -1578,9 +1578,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2858feb66334b31d).
 
-- [`crypto\crypto_ipcrypt_pfx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4833)
+- [`crypto\crypto_ipcrypt_pfx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6661)
 
-  **Call shape [`crypto_ipcrypt_pfx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4833):**
+  **Call shape [`crypto_ipcrypt_pfx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L6661):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_pfx_encrypt(input_out input_in input_k)
@@ -1592,9 +1592,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_836944de67556f55).
 
-- [`crypto\crypto_ipcrypt_pfx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6915)
+- [`crypto\crypto_ipcrypt_pfx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7811)
 
-  **Call shape [`crypto_ipcrypt_pfx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6915):**
+  **Call shape [`crypto_ipcrypt_pfx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7811):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_pfx_keybytes()
@@ -1606,9 +1606,9 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b78a2e4bbc6334bb).
 
-- [`crypto\crypto_ipcrypt_pfx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2019)
+- [`crypto\crypto_ipcrypt_pfx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9440)
 
-  **Call shape [`crypto_ipcrypt_pfx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2019):**
+  **Call shape [`crypto_ipcrypt_pfx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9440):**
 
   ```lm2
   crypto\libsodium\crypto_ipcrypt_pfx_keygen(input_k)
@@ -1629,9 +1629,9 @@ Functions produce a byte stream or combine it with a message using XOR.
 | `k`, `n` | Key and nonce of the selected libsodium stream primitive; keybytes and noncebytes return their sizes. |
 | `c`, `clen`, `m`, `mlen` | Crypto_stream writes clen keystream bytes to c; crypto_stream_xor reads m and writes mlen transformed bytes to c. |
 
-- [`crypto\crypto_stream`](../../docs/core_catalog/bindings/crypto.lm2#L2916)
+- [`crypto\crypto_stream`](../../docs/core_catalog/bindings/crypto.lm2#L6360)
 
-  **Call shape [`crypto_stream`](../../docs/core_catalog/bindings/crypto.lm2#L2916):**
+  **Call shape [`crypto_stream`](../../docs/core_catalog/bindings/crypto.lm2#L6360):**
 
   ```lm2
   crypto\libsodium\crypto_stream(input_c input_clen input_n input_k)
@@ -1643,9 +1643,9 @@ Functions produce a byte stream or combine it with a message using XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e96bfbf04d6e3d84).
 
-- [`crypto\crypto_stream_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7705)
+- [`crypto\crypto_stream_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8601)
 
-  **Call shape [`crypto_stream_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7705):**
+  **Call shape [`crypto_stream_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8601):**
 
   ```lm2
   crypto\libsodium\crypto_stream_keybytes()
@@ -1657,9 +1657,9 @@ Functions produce a byte stream or combine it with a message using XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f293857cdcc5cce1).
 
-- [`crypto\crypto_stream_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2109)
+- [`crypto\crypto_stream_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9755)
 
-  **Call shape [`crypto_stream_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2109):**
+  **Call shape [`crypto_stream_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9755):**
 
   ```lm2
   crypto\libsodium\crypto_stream_keygen(input_k)
@@ -1671,9 +1671,9 @@ Functions produce a byte stream or combine it with a message using XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_56570987913717a4).
 
-- [`crypto\crypto_stream_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7710)
+- [`crypto\crypto_stream_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8606)
 
-  **Call shape [`crypto_stream_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7710):**
+  **Call shape [`crypto_stream_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8606):**
 
   ```lm2
   crypto\libsodium\crypto_stream_messagebytes_max()
@@ -1685,9 +1685,9 @@ Functions produce a byte stream or combine it with a message using XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d05b46461c71c201).
 
-- [`crypto\crypto_stream_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7715)
+- [`crypto\crypto_stream_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8611)
 
-  **Call shape [`crypto_stream_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7715):**
+  **Call shape [`crypto_stream_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8611):**
 
   ```lm2
   crypto\libsodium\crypto_stream_noncebytes()
@@ -1699,9 +1699,9 @@ Functions produce a byte stream or combine it with a message using XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_03fe4c3df302fa53).
 
-- [`crypto\crypto_stream_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6145)
+- [`crypto\crypto_stream_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7084)
 
-  **Call shape [`crypto_stream_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6145):**
+  **Call shape [`crypto_stream_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7084):**
 
   ```lm2
   crypto\libsodium\crypto_stream_primitive()
@@ -1713,9 +1713,9 @@ Functions produce a byte stream or combine it with a message using XOR.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_758f32917bb28931).
 
-- [`crypto\crypto_stream_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2743)
+- [`crypto\crypto_stream_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5138)
 
-  **Call shape [`crypto_stream_xor`](../../docs/core_catalog/bindings/crypto.lm2#L2743):**
+  **Call shape [`crypto_stream_xor`](../../docs/core_catalog/bindings/crypto.lm2#L5138):**
 
   ```lm2
   crypto\libsodium\crypto_stream_xor(input_c input_m input_mlen input_n input_k)
@@ -1740,7 +1740,7 @@ The mode defines block processing, the IV and state between message chunks.
 | `data_unit` | XTS takes a 16-byte data-unit number and processes length from 16 to 2²⁴ bytes. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\mbedtls_aes_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L14076)
+- [`crypto\mbedtls_aes_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L16027)
 
   This function performs an AES-CBC encryption or decryption operation on full blocks.
 
@@ -1748,7 +1748,7 @@ The mode defines block processing, the IV and state between message chunks.
   #MBEDTLS_ERR_AES_INVALID_INPUT_LENGTH
   on failure.
 
-  **Call shape [`mbedtls_aes_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L14076):**
+  **Call shape [`mbedtls_aes_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L16027):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
@@ -1760,13 +1760,13 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_82f7693205ec1a29).
 
-- [`crypto\mbedtls_aes_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L14118)
+- [`crypto\mbedtls_aes_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L16001)
 
   This function performs an AES-CFB128 encryption or decryption operation.
 
   **Result:** `0` on success.
 
-  **Call shape [`mbedtls_aes_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L14118):**
+  **Call shape [`mbedtls_aes_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L16001):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
@@ -1778,13 +1778,13 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2cea451c30b00df4).
 
-- [`crypto\mbedtls_aes_crypt_cfb8`](../../docs/core_catalog/bindings/crypto.lm2#L14091)
+- [`crypto\mbedtls_aes_crypt_cfb8`](../../docs/core_catalog/bindings/crypto.lm2#L16042)
 
   This function performs an AES-CFB8 encryption or decryption operation.
 
   **Result:** `0` on success.
 
-  **Call shape [`mbedtls_aes_crypt_cfb8`](../../docs/core_catalog/bindings/crypto.lm2#L14091):**
+  **Call shape [`mbedtls_aes_crypt_cfb8`](../../docs/core_catalog/bindings/crypto.lm2#L16042):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_crypt_cfb8(input_ctx input_mode input_length input_iv input_input input_output)
@@ -1796,13 +1796,13 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e769ee4d89ffbb02).
 
-- [`crypto\mbedtls_aes_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L14147)
+- [`crypto\mbedtls_aes_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L16071)
 
   This function performs an AES-CTR encryption or decryption operation.
 
   **Result:** `0` on success.
 
-  **Call shape [`mbedtls_aes_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L14147):**
+  **Call shape [`mbedtls_aes_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L16071):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
@@ -1814,13 +1814,13 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_461e675f1a073c66).
 
-- [`crypto\mbedtls_aes_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L14050)
+- [`crypto\mbedtls_aes_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15974)
 
   This function performs an AES single-block encryption or decryption operation.
 
   **Result:** `0` on success.
 
-  **Call shape [`mbedtls_aes_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L14050):**
+  **Call shape [`mbedtls_aes_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15974):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_crypt_ecb(input_ctx input_mode input_input input_output)
@@ -1832,13 +1832,13 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cafd740030aaebb8).
 
-- [`crypto\mbedtls_aes_crypt_ofb`](../../docs/core_catalog/bindings/crypto.lm2#L14172)
+- [`crypto\mbedtls_aes_crypt_ofb`](../../docs/core_catalog/bindings/crypto.lm2#L16096)
 
   This function performs an AES-OFB (Output Feedback Mode) encryption or decryption operation.
 
   **Result:** `0` on success.
 
-  **Call shape [`mbedtls_aes_crypt_ofb`](../../docs/core_catalog/bindings/crypto.lm2#L14172):**
+  **Call shape [`mbedtls_aes_crypt_ofb`](../../docs/core_catalog/bindings/crypto.lm2#L16096):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_crypt_ofb(input_ctx input_length input_iv_off input_iv input_input input_output)
@@ -1850,7 +1850,7 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_271050a513a0e30f).
 
-- [`crypto\mbedtls_aes_crypt_xts`](../../docs/core_catalog/bindings/crypto.lm2#L14230)
+- [`crypto\mbedtls_aes_crypt_xts`](../../docs/core_catalog/bindings/crypto.lm2#L16154)
 
   This function performs an AES-XTS encryption or decryption operation for an entire XTS data unit.
 
@@ -1859,7 +1859,7 @@ The mode defines block processing, the IV and state between message chunks.
   smaller than an AES block in size (16 Bytes) or if \p
   length is larger than 2^20 blocks (16 MiB).
 
-  **Call shape [`mbedtls_aes_crypt_xts`](../../docs/core_catalog/bindings/crypto.lm2#L14230):**
+  **Call shape [`mbedtls_aes_crypt_xts`](../../docs/core_catalog/bindings/crypto.lm2#L16154):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_crypt_xts(input_ctx input_mode input_length input_data_unit input_input input_output)
@@ -1871,11 +1871,11 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cc5f330f87ccbc3b).
 
-- [`crypto\mbedtls_aes_free`](../../docs/core_catalog/bindings/crypto.lm2#L20875)
+- [`crypto\mbedtls_aes_free`](../../docs/core_catalog/bindings/crypto.lm2#L24420)
 
   This function releases and clears the specified AES context.
 
-  **Call shape [`mbedtls_aes_free`](../../docs/core_catalog/bindings/crypto.lm2#L20875):**
+  **Call shape [`mbedtls_aes_free`](../../docs/core_catalog/bindings/crypto.lm2#L24420):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_free(input_ctx)
@@ -1887,11 +1887,11 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bea167a923487409).
 
-- [`crypto\mbedtls_aes_init`](../../docs/core_catalog/bindings/crypto.lm2#L20881)
+- [`crypto\mbedtls_aes_init`](../../docs/core_catalog/bindings/crypto.lm2#L24426)
 
   This function initializes the specified AES context.
 
-  **Call shape [`mbedtls_aes_init`](../../docs/core_catalog/bindings/crypto.lm2#L20881):**
+  **Call shape [`mbedtls_aes_init`](../../docs/core_catalog/bindings/crypto.lm2#L24426):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_init(input_ctx)
@@ -1903,14 +1903,14 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bd78d54a4f68c9a5).
 
-- [`crypto\mbedtls_aes_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10305)
+- [`crypto\mbedtls_aes_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11699)
 
   Checkup routine.
 
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape [`mbedtls_aes_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10305):**
+  **Call shape [`mbedtls_aes_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11699):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_self_test(input_verbose)
@@ -1922,14 +1922,14 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6355911b98313bfc).
 
-- [`crypto\mbedtls_aes_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13992)
+- [`crypto\mbedtls_aes_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15943)
 
   This function sets the decryption key.
 
   **Result:** `0` on success.
   #MBEDTLS_ERR_AES_INVALID_KEY_LENGTH on failure.
 
-  **Call shape [`mbedtls_aes_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13992):**
+  **Call shape [`mbedtls_aes_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15943):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_setkey_dec(input_ctx input_key input_keybits)
@@ -1941,14 +1941,14 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_16c43cf0c1d82088).
 
-- [`crypto\mbedtls_aes_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14002)
+- [`crypto\mbedtls_aes_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15953)
 
   This function sets the encryption key.
 
   **Result:** `0` on success.
   #MBEDTLS_ERR_AES_INVALID_KEY_LENGTH on failure.
 
-  **Call shape [`mbedtls_aes_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14002):**
+  **Call shape [`mbedtls_aes_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15953):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_setkey_enc(input_ctx input_key input_keybits)
@@ -1960,11 +1960,11 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_98dcfbc9bcd87a88).
 
-- [`crypto\mbedtls_aes_xts_free`](../../docs/core_catalog/bindings/crypto.lm2#L20892)
+- [`crypto\mbedtls_aes_xts_free`](../../docs/core_catalog/bindings/crypto.lm2#L24437)
 
   This function releases and clears the specified AES XTS context.
 
-  **Call shape [`mbedtls_aes_xts_free`](../../docs/core_catalog/bindings/crypto.lm2#L20892):**
+  **Call shape [`mbedtls_aes_xts_free`](../../docs/core_catalog/bindings/crypto.lm2#L24437):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_xts_free(input_ctx)
@@ -1976,11 +1976,11 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4f991aaaa405d50f).
 
-- [`crypto\mbedtls_aes_xts_init`](../../docs/core_catalog/bindings/crypto.lm2#L20898)
+- [`crypto\mbedtls_aes_xts_init`](../../docs/core_catalog/bindings/crypto.lm2#L24443)
 
   This function initializes the specified AES XTS context.
 
-  **Call shape [`mbedtls_aes_xts_init`](../../docs/core_catalog/bindings/crypto.lm2#L20898):**
+  **Call shape [`mbedtls_aes_xts_init`](../../docs/core_catalog/bindings/crypto.lm2#L24443):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_xts_init(input_ctx)
@@ -1992,14 +1992,14 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_93bd3240f9f178a5).
 
-- [`crypto\mbedtls_aes_xts_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L14190)
+- [`crypto\mbedtls_aes_xts_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L16114)
 
   This function prepares an XTS context for decryption and sets the decryption key.
 
   **Result:** `0` on success.
   #MBEDTLS_ERR_AES_INVALID_KEY_LENGTH on failure.
 
-  **Call shape [`mbedtls_aes_xts_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L14190):**
+  **Call shape [`mbedtls_aes_xts_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L16114):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_xts_setkey_dec(input_ctx input_key input_keybits)
@@ -2011,14 +2011,14 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_91b5a9f93a16c56f).
 
-- [`crypto\mbedtls_aes_xts_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14201)
+- [`crypto\mbedtls_aes_xts_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L16125)
 
   This function prepares an XTS context for encryption and sets the encryption key.
 
   **Result:** `0` on success.
   #MBEDTLS_ERR_AES_INVALID_KEY_LENGTH on failure.
 
-  **Call shape [`mbedtls_aes_xts_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14201):**
+  **Call shape [`mbedtls_aes_xts_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L16125):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_xts_setkey_enc(input_ctx input_key input_keybits)
@@ -2030,13 +2030,13 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_63b4be51f715be50).
 
-- [`crypto\mbedtls_internal_aes_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14019)
+- [`crypto\mbedtls_internal_aes_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L15916)
 
   Internal AES block decryption function. This is only exposed to allow overriding it using see MBEDTLS_AES_DECRYPT_ALT.
 
   **Result:** `0` on success.
 
-  **Call shape [`mbedtls_internal_aes_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14019):**
+  **Call shape [`mbedtls_internal_aes_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L15916):**
 
   ```lm2
   crypto\mbedtls\mbedtls_internal_aes_decrypt(input_ctx input_input input_output)
@@ -2048,13 +2048,13 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_439eb0c478ea8d86).
 
-- [`crypto\mbedtls_internal_aes_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14029)
+- [`crypto\mbedtls_internal_aes_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L15926)
 
   Internal AES block encryption function. This is only exposed to allow overriding it using MBEDTLS_AES_ENCRYPT_ALT.
 
   **Result:** `0` on success.
 
-  **Call shape [`mbedtls_internal_aes_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14029):**
+  **Call shape [`mbedtls_internal_aes_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L15926):**
 
   ```lm2
   crypto\mbedtls\mbedtls_internal_aes_encrypt(input_ctx input_input input_output)
@@ -2066,9 +2066,9 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2230c161b42b3d79).
 
-- [`crypto\runtime_has_aesni`](../../docs/core_catalog/bindings/crypto.lm2#L5997)
+- [`crypto\runtime_has_aesni`](../../docs/core_catalog/bindings/crypto.lm2#L6936)
 
-  **Call shape [`sodium_runtime_has_aesni`](../../docs/core_catalog/bindings/crypto.lm2#L5997):**
+  **Call shape [`sodium_runtime_has_aesni`](../../docs/core_catalog/bindings/crypto.lm2#L6936):**
 
   ```lm2
   crypto\libsodium\runtime_has_aesni()
@@ -2093,14 +2093,14 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 | `info` | Cipher descriptor queried for variable IV-size or key-size support. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\mbedtls_aria_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L14301)
+- [`crypto\mbedtls_aria_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L16254)
 
   This function performs an ARIA-CBC encryption or decryption operation on full blocks.
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_aria_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L14301):**
+  **Call shape [`mbedtls_aria_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L16254):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aria_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
@@ -2112,14 +2112,14 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6b01b7bf9726a40e).
 
-- [`crypto\mbedtls_aria_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L14330)
+- [`crypto\mbedtls_aria_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L16227)
 
   This function performs an ARIA-CFB128 encryption or decryption operation.
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_aria_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L14330):**
+  **Call shape [`mbedtls_aria_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L16227):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aria_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
@@ -2131,14 +2131,14 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9e5688e2f9083a9c).
 
-- [`crypto\mbedtls_aria_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L14360)
+- [`crypto\mbedtls_aria_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L16284)
 
   This function performs an ARIA-CTR encryption or decryption operation.
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_aria_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L14360):**
+  **Call shape [`mbedtls_aria_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L16284):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aria_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
@@ -2150,14 +2150,14 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3eb4d3122a8ba7ad).
 
-- [`crypto\mbedtls_aria_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L14247)
+- [`crypto\mbedtls_aria_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L16198)
 
   This function performs an ARIA single-block encryption or decryption operation.
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_aria_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L14247):**
+  **Call shape [`mbedtls_aria_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L16198):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aria_crypt_ecb(input_ctx input_input input_output)
@@ -2169,11 +2169,11 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b712ef48deda7271).
 
-- [`crypto\mbedtls_aria_free`](../../docs/core_catalog/bindings/crypto.lm2#L20909)
+- [`crypto\mbedtls_aria_free`](../../docs/core_catalog/bindings/crypto.lm2#L24454)
 
   This function releases and clears the specified ARIA context.
 
-  **Call shape [`mbedtls_aria_free`](../../docs/core_catalog/bindings/crypto.lm2#L20909):**
+  **Call shape [`mbedtls_aria_free`](../../docs/core_catalog/bindings/crypto.lm2#L24454):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aria_free(input_ctx)
@@ -2185,11 +2185,11 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bbd42e6898ed0924).
 
-- [`crypto\mbedtls_aria_init`](../../docs/core_catalog/bindings/crypto.lm2#L20915)
+- [`crypto\mbedtls_aria_init`](../../docs/core_catalog/bindings/crypto.lm2#L24460)
 
   This function initializes the specified ARIA context.
 
-  **Call shape [`mbedtls_aria_init`](../../docs/core_catalog/bindings/crypto.lm2#L20915):**
+  **Call shape [`mbedtls_aria_init`](../../docs/core_catalog/bindings/crypto.lm2#L24460):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aria_init(input_ctx)
@@ -2201,13 +2201,13 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8c0ec49dcc516ce2).
 
-- [`crypto\mbedtls_aria_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10112)
+- [`crypto\mbedtls_aria_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11506)
 
   Checkup routine.
 
   **Result:** `0` on success, or `1` on failure.
 
-  **Call shape [`mbedtls_aria_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10112):**
+  **Call shape [`mbedtls_aria_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11506):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aria_self_test(input_verbose)
@@ -2219,14 +2219,14 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_427c6c5c832e5d24).
 
-- [`crypto\mbedtls_aria_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L14264)
+- [`crypto\mbedtls_aria_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L16171)
 
   This function sets the decryption key.
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_aria_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L14264):**
+  **Call shape [`mbedtls_aria_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L16171):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aria_setkey_dec(input_ctx input_key input_keybits)
@@ -2238,14 +2238,14 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f8ee665a1475546d).
 
-- [`crypto\mbedtls_aria_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14274)
+- [`crypto\mbedtls_aria_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L16181)
 
   This function sets the encryption key.
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_aria_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14274):**
+  **Call shape [`mbedtls_aria_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L16181):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aria_setkey_enc(input_ctx input_key input_keybits)
@@ -2257,14 +2257,14 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_af1c36bc1c3748bf).
 
-- [`crypto\mbedtls_cipher_info_has_variable_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L9242)
+- [`crypto\mbedtls_cipher_info_has_variable_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L23879)
 
   This function returns a non-zero value if the IV size for the given cipher is variable.
 
   **Result:** Non-zero if the IV size is variable, `0` otherwise.
   `0` if the given pointer is `NULL.`
 
-  **Call shape [`mbedtls_cipher_info_has_variable_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L9242):**
+  **Call shape [`mbedtls_cipher_info_has_variable_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L23879):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(input_info)
@@ -2276,14 +2276,14 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e628d2c2d29ecf36).
 
-- [`crypto\mbedtls_cipher_info_has_variable_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9249)
+- [`crypto\mbedtls_cipher_info_has_variable_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L23886)
 
   This function returns a non-zero value if the key length for the given cipher is variable.
 
   **Result:** Non-zero if the key length is variable, `0` otherwise.
   `0` if the given pointer is `NULL.`
 
-  **Call shape [`mbedtls_cipher_info_has_variable_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9249):**
+  **Call shape [`mbedtls_cipher_info_has_variable_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L23886):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_info_has_variable_key_bitlen(input_info)
@@ -2307,14 +2307,14 @@ After key setup, the selected mode processes message blocks.
 | `nonce_counter`, `stream_block`, `nc_off` | CTR uses two 16-byte working buffers and an offset from 0 to 15. Start the first call with nc_off = 0; retain all three values for continuation. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\mbedtls_camellia_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L14512)
+- [`crypto\mbedtls_camellia_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L16464)
 
   Perform a CAMELLIA-CBC buffer encryption/decryption operation.
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_camellia_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L14512):**
+  **Call shape [`mbedtls_camellia_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L16464):**
 
   ```lm2
   crypto\mbedtls\mbedtls_camellia_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
@@ -2326,14 +2326,14 @@ After key setup, the selected mode processes message blocks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c299aef477e9f6dd).
 
-- [`crypto\mbedtls_camellia_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L14540)
+- [`crypto\mbedtls_camellia_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L16439)
 
   Perform a CAMELLIA-CFB128 buffer encryption/decryption operation.
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_camellia_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L14540):**
+  **Call shape [`mbedtls_camellia_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L16439):**
 
   ```lm2
   crypto\mbedtls\mbedtls_camellia_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
@@ -2345,14 +2345,14 @@ After key setup, the selected mode processes message blocks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2c9cd82bd5d275f2).
 
-- [`crypto\mbedtls_camellia_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L14567)
+- [`crypto\mbedtls_camellia_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L16491)
 
   Perform a CAMELLIA-CTR buffer encryption/decryption operation.
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_camellia_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L14567):**
+  **Call shape [`mbedtls_camellia_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L16491):**
 
   ```lm2
   crypto\mbedtls\mbedtls_camellia_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
@@ -2364,14 +2364,14 @@ After key setup, the selected mode processes message blocks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8ae42bb16e1d543e).
 
-- [`crypto\mbedtls_camellia_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L14487)
+- [`crypto\mbedtls_camellia_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L16411)
 
   Perform a CAMELLIA-ECB block encryption/decryption operation.
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_camellia_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L14487):**
+  **Call shape [`mbedtls_camellia_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L16411):**
 
   ```lm2
   crypto\mbedtls\mbedtls_camellia_crypt_ecb(input_ctx input_mode input_input input_output)
@@ -2383,11 +2383,11 @@ After key setup, the selected mode processes message blocks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bd9a7eed8a22efbb).
 
-- [`crypto\mbedtls_camellia_free`](../../docs/core_catalog/bindings/crypto.lm2#L20959)
+- [`crypto\mbedtls_camellia_free`](../../docs/core_catalog/bindings/crypto.lm2#L24504)
 
   Clear a CAMELLIA context.
 
-  **Call shape [`mbedtls_camellia_free`](../../docs/core_catalog/bindings/crypto.lm2#L20959):**
+  **Call shape [`mbedtls_camellia_free`](../../docs/core_catalog/bindings/crypto.lm2#L24504):**
 
   ```lm2
   crypto\mbedtls\mbedtls_camellia_free(input_ctx)
@@ -2399,11 +2399,11 @@ After key setup, the selected mode processes message blocks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0de4d686df882fe1).
 
-- [`crypto\mbedtls_camellia_init`](../../docs/core_catalog/bindings/crypto.lm2#L20965)
+- [`crypto\mbedtls_camellia_init`](../../docs/core_catalog/bindings/crypto.lm2#L24510)
 
   Initialize a CAMELLIA context.
 
-  **Call shape [`mbedtls_camellia_init`](../../docs/core_catalog/bindings/crypto.lm2#L20965):**
+  **Call shape [`mbedtls_camellia_init`](../../docs/core_catalog/bindings/crypto.lm2#L24510):**
 
   ```lm2
   crypto\mbedtls\mbedtls_camellia_init(input_ctx)
@@ -2415,13 +2415,13 @@ After key setup, the selected mode processes message blocks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_19cbd650ea8e6be6).
 
-- [`crypto\mbedtls_camellia_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10126)
+- [`crypto\mbedtls_camellia_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11520)
 
   Checkup routine
 
   **Result:** 0 if successful, or 1 if the test failed
 
-  **Call shape [`mbedtls_camellia_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10126):**
+  **Call shape [`mbedtls_camellia_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11520):**
 
   ```lm2
   crypto\mbedtls\mbedtls_camellia_self_test(input_verbose)
@@ -2433,14 +2433,14 @@ After key setup, the selected mode processes message blocks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e27e9e53b0f35970).
 
-- [`crypto\mbedtls_camellia_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L14460)
+- [`crypto\mbedtls_camellia_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L16384)
 
   Perform a CAMELLIA key schedule operation for decryption.
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_camellia_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L14460):**
+  **Call shape [`mbedtls_camellia_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L16384):**
 
   ```lm2
   crypto\mbedtls\mbedtls_camellia_setkey_dec(input_ctx input_key input_keybits)
@@ -2452,14 +2452,14 @@ After key setup, the selected mode processes message blocks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1d45527e9f0e1351).
 
-- [`crypto\mbedtls_camellia_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14469)
+- [`crypto\mbedtls_camellia_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L16393)
 
   Perform a CAMELLIA key schedule operation for encryption.
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_camellia_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14469):**
+  **Call shape [`mbedtls_camellia_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L16393):**
 
   ```lm2
   crypto\mbedtls\mbedtls_camellia_setkey_enc(input_ctx input_key input_keybits)
@@ -2485,14 +2485,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 | `ad`, `ad_len`, `tag`, `tag_len`, `taglen` | Additional authenticated data and tag, with byte lengths. Encryption produces the tag; decryption checks the supplied tag. |
 | `invalid_padding` | Output of `finish_padded`: 0 for valid padding, all bits set for invalid padding. |
 
-- [`crypto\mbedtls_cipher_check_tag`](../../docs/core_catalog/bindings/crypto.lm2#L15293)
+- [`crypto\mbedtls_cipher_check_tag`](../../docs/core_catalog/bindings/crypto.lm2#L17051)
 
   This function checks the tag for AEAD ciphers. Currently supported with GCM and ChaCha20+Poly1305. This must be called after mbedtls_cipher_finish() or mbedtls_cipher_finish_padded().
 
   **Result:** `0` on success.
   A specific error code on failure.
 
-  **Call shape [`mbedtls_cipher_check_tag`](../../docs/core_catalog/bindings/crypto.lm2#L15293):**
+  **Call shape [`mbedtls_cipher_check_tag`](../../docs/core_catalog/bindings/crypto.lm2#L17051):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_check_tag(input_ctx input_tag input_tag_len)
@@ -2504,7 +2504,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c26a460c8e5182f0).
 
-- [`crypto\mbedtls_cipher_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L15116)
+- [`crypto\mbedtls_cipher_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L17154)
 
   The generic all-in-one encryption/decryption function, for all ciphers except AEAD constructs.
 
@@ -2517,7 +2517,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   while decrypting.
   A cipher-specific error code on failure.
 
-  **Call shape [`mbedtls_cipher_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L15116):**
+  **Call shape [`mbedtls_cipher_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L17154):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_crypt(input_ctx input_iv input_iv_len input_input input_ilen input_output input_olen)
@@ -2529,7 +2529,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d68df717b8acc142).
 
-- [`crypto\mbedtls_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L15316)
+- [`crypto\mbedtls_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17270)
 
   The generic cipher finalization function. If data still needs to be flushed from an incomplete block, the data contained in it is padded to the size of the last block, and written to the `output` buffer.
 
@@ -2563,7 +2563,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L15316):**
+  **Call shape [`mbedtls_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17270):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_finish(input_ctx input_output input_olen)
@@ -2575,7 +2575,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_12f978ee0e7dce9c).
 
-- [`crypto\mbedtls_cipher_finish_padded`](../../docs/core_catalog/bindings/crypto.lm2#L15341)
+- [`crypto\mbedtls_cipher_finish_padded`](../../docs/core_catalog/bindings/crypto.lm2#L17295)
 
   The generic cipher finalization function. If data still needs to be flushed from an incomplete block, the data contained in it is padded to the size of the last block, and written to the `output` buffer.
 
@@ -2587,7 +2587,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   expecting a full block but not receiving one.
   A cipher-specific error code on failure.
 
-  **Call shape [`mbedtls_cipher_finish_padded`](../../docs/core_catalog/bindings/crypto.lm2#L15341):**
+  **Call shape [`mbedtls_cipher_finish_padded`](../../docs/core_catalog/bindings/crypto.lm2#L17295):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_finish_padded(input_ctx input_output input_olen input_invalid_padding)
@@ -2599,7 +2599,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ad00e3a4a288801b).
 
-- [`crypto\mbedtls_cipher_free`](../../docs/core_catalog/bindings/crypto.lm2#L21047)
+- [`crypto\mbedtls_cipher_free`](../../docs/core_catalog/bindings/crypto.lm2#L24592)
 
   This function frees and clears the cipher-specific context of `ctx.` Freeing `ctx` itself remains the responsibility of the caller.
 
@@ -2623,7 +2623,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_cipher_free`](../../docs/core_catalog/bindings/crypto.lm2#L21047):**
+  **Call shape [`mbedtls_cipher_free`](../../docs/core_catalog/bindings/crypto.lm2#L24592):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_free(input_ctx)
@@ -2635,7 +2635,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5f4f7a6546379d0d).
 
-- [`crypto\mbedtls_cipher_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L9196)
+- [`crypto\mbedtls_cipher_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L23855)
 
   This function returns the block size of the given cipher in bytes.
 
@@ -2643,7 +2643,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   `1` if the cipher is a stream cipher.
   `0` if `ctx` has not been initialized.
 
-  **Call shape [`mbedtls_cipher_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L9196):**
+  **Call shape [`mbedtls_cipher_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L23855):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_get_block_size(input_ctx)
@@ -2655,7 +2655,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_778debfdc02875d6).
 
-- [`crypto\mbedtls_cipher_get_cipher_mode`](../../docs/core_catalog/bindings/crypto.lm2#L9142)
+- [`crypto\mbedtls_cipher_get_cipher_mode`](../../docs/core_catalog/bindings/crypto.lm2#L23820)
 
   This function returns the mode of operation for the cipher. For example, MBEDTLS_MODE_CBC.
 
@@ -2682,7 +2682,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_cipher_get_cipher_mode`](../../docs/core_catalog/bindings/crypto.lm2#L9142):**
+  **Call shape [`mbedtls_cipher_get_cipher_mode`](../../docs/core_catalog/bindings/crypto.lm2#L23820):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_get_cipher_mode(input_ctx)
@@ -2694,7 +2694,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_49bcac531bfceebd).
 
-- [`crypto\mbedtls_cipher_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L9177)
+- [`crypto\mbedtls_cipher_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L23802)
 
   This function returns the size of the IV or nonce of the cipher, in Bytes.
 
@@ -2702,7 +2702,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   `0` for ciphers not using an IV or a nonce.
   The actual size if an IV has been set.
 
-  **Call shape [`mbedtls_cipher_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L9177):**
+  **Call shape [`mbedtls_cipher_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L23802):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_get_iv_size(input_ctx)
@@ -2714,7 +2714,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3aa2417f793de706).
 
-- [`crypto\mbedtls_cipher_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9184)
+- [`crypto\mbedtls_cipher_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L23809)
 
   This function returns the key length of the cipher.
 
@@ -2742,7 +2742,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_cipher_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9184):**
+  **Call shape [`mbedtls_cipher_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L23809):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_get_key_bitlen(input_ctx)
@@ -2754,14 +2754,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cdc0d9d0fb3c8982).
 
-- [`crypto\mbedtls_cipher_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L9131)
+- [`crypto\mbedtls_cipher_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L23790)
 
   This function returns the name of the given cipher as a string.
 
   **Result:** The name of the cipher.
   NULL if `ctx` has not been not initialized.
 
-  **Call shape [`mbedtls_cipher_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L9131):**
+  **Call shape [`mbedtls_cipher_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L23790):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_get_name(input_ctx)
@@ -2773,14 +2773,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4426f7d2807b17c2).
 
-- [`crypto\mbedtls_cipher_get_operation`](../../docs/core_catalog/bindings/crypto.lm2#L9165)
+- [`crypto\mbedtls_cipher_get_operation`](../../docs/core_catalog/bindings/crypto.lm2#L23843)
 
   This function returns the operation of the given cipher.
 
   **Result:** The type of operation: #MBEDTLS_ENCRYPT or #MBEDTLS_DECRYPT.
   #MBEDTLS_OPERATION_NONE if `ctx` has not been initialized.
 
-  **Call shape [`mbedtls_cipher_get_operation`](../../docs/core_catalog/bindings/crypto.lm2#L9165):**
+  **Call shape [`mbedtls_cipher_get_operation`](../../docs/core_catalog/bindings/crypto.lm2#L23843):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_get_operation(input_ctx)
@@ -2792,7 +2792,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3e6a007ed0a52479).
 
-- [`crypto\mbedtls_cipher_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L9153)
+- [`crypto\mbedtls_cipher_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L23831)
 
   This function returns the type of the given cipher.
 
@@ -2819,7 +2819,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_cipher_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L9153):**
+  **Call shape [`mbedtls_cipher_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L23831):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_get_type(input_ctx)
@@ -2831,7 +2831,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8b179796b1a2fc1d).
 
-- [`crypto\mbedtls_cipher_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L9083)
+- [`crypto\mbedtls_cipher_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L10894)
 
   This function retrieves the cipher-information structure associated with the given cipher name.
 
@@ -2839,7 +2839,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   given `cipher_name.`
   `NULL` if the associated cipher information is not found.
 
-  **Call shape [`mbedtls_cipher_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L9083):**
+  **Call shape [`mbedtls_cipher_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L10894):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_info_from_string(input_cipher_name)
@@ -2851,7 +2851,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_82bd8495eadeb6ba).
 
-- [`crypto\mbedtls_cipher_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9288)
+- [`crypto\mbedtls_cipher_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L11013)
 
   This function retrieves the cipher-information structure associated with the given cipher type.
 
@@ -2879,7 +2879,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_cipher_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9288):**
+  **Call shape [`mbedtls_cipher_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L11013):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_info_from_type(input_cipher_type)
@@ -2891,7 +2891,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dcf590484b53af57).
 
-- [`crypto\mbedtls_cipher_info_from_values`](../../docs/core_catalog/bindings/crypto.lm2#L10627)
+- [`crypto\mbedtls_cipher_info_from_values`](../../docs/core_catalog/bindings/crypto.lm2#L12937)
 
   This function retrieves the cipher-information structure associated with the given cipher ID, key size and mode.
 
@@ -2899,7 +2899,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   given `cipher_id.`
   `NULL` if the associated cipher information is not found.
 
-  **Call shape [`mbedtls_cipher_info_from_values`](../../docs/core_catalog/bindings/crypto.lm2#L10627):**
+  **Call shape [`mbedtls_cipher_info_from_values`](../../docs/core_catalog/bindings/crypto.lm2#L12937):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_info_from_values(input_cipher_id input_key_bitlen input_mode)
@@ -2911,7 +2911,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_988219325a09d819).
 
-- [`crypto\mbedtls_cipher_info_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L9260)
+- [`crypto\mbedtls_cipher_info_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L23919)
 
   This function returns the block size of the given cipher info structure in bytes.
 
@@ -2919,7 +2919,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   `1` if the cipher is a stream cipher.
   `0` if `info` is `NULL.`
 
-  **Call shape [`mbedtls_cipher_info_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L9260):**
+  **Call shape [`mbedtls_cipher_info_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L23919):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_info_get_block_size(input_info)
@@ -2931,7 +2931,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f1357dd5b052c4a1).
 
-- [`crypto\mbedtls_cipher_info_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L9267)
+- [`crypto\mbedtls_cipher_info_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L23926)
 
   This function returns the size of the IV or nonce for the cipher info structure, in bytes.
 
@@ -2939,7 +2939,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   `0` for ciphers not using an IV or a nonce.
   `0` if `info` is `NULL.`
 
-  **Call shape [`mbedtls_cipher_info_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L9267):**
+  **Call shape [`mbedtls_cipher_info_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L23926):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_info_get_iv_size(input_info)
@@ -2951,7 +2951,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3e7dab7c64b802dd).
 
-- [`crypto\mbedtls_cipher_info_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9275)
+- [`crypto\mbedtls_cipher_info_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L23934)
 
   Retrieve the key size for a cipher info structure.
 
@@ -2960,7 +2960,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   For DES, this includes the parity bits.
   `0` if `info` is `NULL.`
 
-  **Call shape [`mbedtls_cipher_info_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9275):**
+  **Call shape [`mbedtls_cipher_info_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L23934):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_info_get_key_bitlen(input_info)
@@ -2972,14 +2972,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_016a51ae39592fb4).
 
-- [`crypto\mbedtls_cipher_info_get_mode`](../../docs/core_catalog/bindings/crypto.lm2#L9220)
+- [`crypto\mbedtls_cipher_info_get_mode`](../../docs/core_catalog/bindings/crypto.lm2#L23897)
 
   Retrieve the operation mode for a cipher info structure.
 
   **Result:** The cipher mode (`MBEDTLS_MODE_xxx`).
   #MBEDTLS_MODE_NONE if `info` is `NULL.`
 
-  **Call shape [`mbedtls_cipher_info_get_mode`](../../docs/core_catalog/bindings/crypto.lm2#L9220):**
+  **Call shape [`mbedtls_cipher_info_get_mode`](../../docs/core_catalog/bindings/crypto.lm2#L23897):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_info_get_mode(input_info)
@@ -2991,7 +2991,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6379cbfd616f30cb).
 
-- [`crypto\mbedtls_cipher_info_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L9209)
+- [`crypto\mbedtls_cipher_info_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L23868)
 
   Retrieve the human-readable name for a cipher info structure.
 
@@ -3019,7 +3019,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_cipher_info_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L9209):**
+  **Call shape [`mbedtls_cipher_info_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L23868):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_info_get_name(input_info)
@@ -3031,14 +3031,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2baa5c43db5e7dc3).
 
-- [`crypto\mbedtls_cipher_info_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L9231)
+- [`crypto\mbedtls_cipher_info_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L23908)
 
   Retrieve the identifier for a cipher info structure.
 
   **Result:** The full cipher identifier (`MBEDTLS_CIPHER_xxx`).
   #MBEDTLS_CIPHER_NONE if `info` is `NULL.`
 
-  **Call shape [`mbedtls_cipher_info_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L9231):**
+  **Call shape [`mbedtls_cipher_info_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L23908):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_info_get_type(input_info)
@@ -3050,7 +3050,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_00ce75ae59fe2d2e).
 
-- [`crypto\mbedtls_cipher_init`](../../docs/core_catalog/bindings/crypto.lm2#L21053)
+- [`crypto\mbedtls_cipher_init`](../../docs/core_catalog/bindings/crypto.lm2#L24598)
 
   This function initializes a `ctx` as NONE.
 
@@ -3074,7 +3074,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_cipher_init`](../../docs/core_catalog/bindings/crypto.lm2#L21053):**
+  **Call shape [`mbedtls_cipher_init`](../../docs/core_catalog/bindings/crypto.lm2#L24598):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_init(input_ctx)
@@ -3086,14 +3086,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5405aee85c4e6ff5).
 
-- [`crypto\mbedtls_cipher_list`](../../docs/core_catalog/bindings/crypto.lm2#L20611)
+- [`crypto\mbedtls_cipher_list`](../../docs/core_catalog/bindings/crypto.lm2#L23177)
 
   This function retrieves the list of ciphers supported by the generic cipher module.
 
   **Result:** A statically-allocated array of cipher identifiers
   of type cipher_type_t. The last entry is zero.
 
-  **Call shape [`mbedtls_cipher_list`](../../docs/core_catalog/bindings/crypto.lm2#L20611):**
+  **Call shape [`mbedtls_cipher_list`](../../docs/core_catalog/bindings/crypto.lm2#L23177):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_list()
@@ -3105,7 +3105,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d1ae7bfb2d41dbd7).
 
-- [`crypto\mbedtls_cipher_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21036)
+- [`crypto\mbedtls_cipher_reset`](../../docs/core_catalog/bindings/crypto.lm2#L24581)
 
   This function resets the cipher state.
 
@@ -3133,7 +3133,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_cipher_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21036):**
+  **Call shape [`mbedtls_cipher_reset`](../../docs/core_catalog/bindings/crypto.lm2#L24581):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_reset(input_ctx)
@@ -3145,7 +3145,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3d501e3ac9f4d9ec).
 
-- [`crypto\mbedtls_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L15258)
+- [`crypto\mbedtls_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L17016)
 
   This function sets the initialization vector (IV) or nonce.
 
@@ -3173,7 +3173,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L15258):**
+  **Call shape [`mbedtls_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L17016):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_set_iv(input_ctx input_iv input_iv_len)
@@ -3185,7 +3185,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_58779f49ed6ac044).
 
-- [`crypto\mbedtls_cipher_set_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L15390)
+- [`crypto\mbedtls_cipher_set_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L17198)
 
   This function sets the padding mode, for cipher modes that use padding.
 
@@ -3195,7 +3195,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   #MBEDTLS_ERR_CIPHER_BAD_INPUT_DATA if the cipher mode
   does not support padding.
 
-  **Call shape [`mbedtls_cipher_set_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L15390):**
+  **Call shape [`mbedtls_cipher_set_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L17198):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_set_padding_mode(input_ctx input_mode)
@@ -3207,7 +3207,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0644fe4935f7f8e2).
 
-- [`crypto\mbedtls_cipher_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L15208)
+- [`crypto\mbedtls_cipher_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L16966)
 
   This function sets the key to use with the given context.
 
@@ -3236,7 +3236,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_cipher_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L15208):**
+  **Call shape [`mbedtls_cipher_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L16966):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_setkey(input_ctx input_key input_key_bitlen input_operation)
@@ -3248,7 +3248,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c8ce7dbff99b5d37).
 
-- [`crypto\mbedtls_cipher_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15037)
+- [`crypto\mbedtls_cipher_setup`](../../docs/core_catalog/bindings/crypto.lm2#L17214)
 
   This function prepares a cipher context for use with the given cipher primitive.
 
@@ -3278,7 +3278,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_cipher_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15037):**
+  **Call shape [`mbedtls_cipher_setup`](../../docs/core_catalog/bindings/crypto.lm2#L17214):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_setup(input_ctx input_cipher_info)
@@ -3290,7 +3290,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5afa9db0ac1f81d8).
 
-- [`crypto\mbedtls_cipher_setup_psa`](../../docs/core_catalog/bindings/crypto.lm2#L15056)
+- [`crypto\mbedtls_cipher_setup_psa`](../../docs/core_catalog/bindings/crypto.lm2#L17233)
 
   This function initializes a cipher context for PSA-based use with the given cipher primitive.
 
@@ -3300,7 +3300,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   #MBEDTLS_ERR_CIPHER_ALLOC_FAILED if allocation of the
   cipher-specific context fails.
 
-  **Call shape [`mbedtls_cipher_setup_psa`](../../docs/core_catalog/bindings/crypto.lm2#L15056):**
+  **Call shape [`mbedtls_cipher_setup_psa`](../../docs/core_catalog/bindings/crypto.lm2#L17233):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_setup_psa(input_ctx input_cipher_info input_taglen)
@@ -3312,7 +3312,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_68cf3c1d31798689).
 
-- [`crypto\mbedtls_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L15084)
+- [`crypto\mbedtls_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L17182)
 
   The generic cipher update function. It encrypts or decrypts using the given cipher context. Writes as many block-sized blocks of data as possible to output. Any data that cannot be written immediately is either added to the next block, or flushed when mbedtls_cipher_finish() or mbedtls_cipher_finish_padded() is called. Exception: For MBEDTLS_MODE_ECB, expects a single block in size. For example, 16 Bytes for AES.
 
@@ -3343,7 +3343,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L15084):**
+  **Call shape [`mbedtls_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L17182):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_update(input_ctx input_input input_ilen input_output input_olen)
@@ -3355,7 +3355,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_083dd5f2ce287d85).
 
-- [`crypto\mbedtls_cipher_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L15225)
+- [`crypto\mbedtls_cipher_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L16983)
 
   This function adds additional data for AEAD ciphers. Currently supported with GCM and ChaCha20+Poly1305.
 
@@ -3382,7 +3382,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_cipher_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L15225):**
+  **Call shape [`mbedtls_cipher_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L16983):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_update_ad(input_ctx input_ad input_ad_len)
@@ -3394,7 +3394,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3d7b6f697badda5b).
 
-- [`crypto\mbedtls_cipher_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L15374)
+- [`crypto\mbedtls_cipher_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L17314)
 
   This function writes a tag for AEAD ciphers. Currently supported with GCM and ChaCha20+Poly1305. This must be called after mbedtls_cipher_finish() or mbedtls_cipher_finish_padded().
 
@@ -3421,7 +3421,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_cipher_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L15374):**
+  **Call shape [`mbedtls_cipher_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L17314):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_write_tag(input_ctx input_tag input_tag_len)
@@ -3433,13 +3433,13 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cb9f563a19685326).
 
-- [`crypto\psa_can_do_cipher`](../../docs/core_catalog/bindings/crypto.lm2#L13812)
+- [`crypto\psa_can_do_cipher`](../../docs/core_catalog/bindings/crypto.lm2#L14204)
 
   Tell if PSA is ready for this cipher.
 
   **Result:** 1 if the PSA can handle `cipher_alg`, 0 otherwise.
 
-  **Call shape [`psa_can_do_cipher`](../../docs/core_catalog/bindings/crypto.lm2#L13812):**
+  **Call shape [`psa_can_do_cipher`](../../docs/core_catalog/bindings/crypto.lm2#L14204):**
 
   ```lm2
   crypto\mbedtls\psa_can_do_cipher(input_key_type input_cipher_alg)
@@ -3451,7 +3451,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4e76845ff367ff0c).
 
-- [`crypto\psa_cipher_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21742)
+- [`crypto\psa_cipher_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25287)
 
   Abort a cipher operation.
 
@@ -3464,7 +3464,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_cipher_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21742):**
+  **Call shape [`psa_cipher_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25287):**
 
   ```lm2
   crypto\mbedtls\psa_cipher_abort(input_operation)
@@ -3476,7 +3476,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9d8d43102a6a6bd0).
 
-- [`crypto\psa_cipher_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13313)
+- [`crypto\psa_cipher_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13804)
 
   Decrypt a message using a symmetric cipher.
 
@@ -3497,7 +3497,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_cipher_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13313):**
+  **Call shape [`psa_cipher_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13804):**
 
   ```lm2
   crypto\mbedtls\psa_cipher_decrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
@@ -3509,7 +3509,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6d17218fc232a490).
 
-- [`crypto\psa_cipher_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19509)
+- [`crypto\psa_cipher_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21433)
 
   Set the key for a multipart symmetric decryption operation.
 
@@ -3530,7 +3530,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_cipher_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19509):**
+  **Call shape [`psa_cipher_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21433):**
 
   ```lm2
   crypto\mbedtls\psa_cipher_decrypt_setup(input_operation input_key input_alg)
@@ -3542,7 +3542,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_325aff741c88a7be).
 
-- [`crypto\psa_cipher_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13335)
+- [`crypto\psa_cipher_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13826)
 
   Encrypt a message using a symmetric cipher.
 
@@ -3563,7 +3563,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_cipher_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13335):**
+  **Call shape [`psa_cipher_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13826):**
 
   ```lm2
   crypto\mbedtls\psa_cipher_encrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
@@ -3575,7 +3575,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6f2991f788df8c86).
 
-- [`crypto\psa_cipher_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19527)
+- [`crypto\psa_cipher_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21451)
 
   Set the key for a multipart symmetric encryption operation.
 
@@ -3596,7 +3596,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_cipher_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19527):**
+  **Call shape [`psa_cipher_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21451):**
 
   ```lm2
   crypto\mbedtls\psa_cipher_encrypt_setup(input_operation input_key input_alg)
@@ -3608,7 +3608,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8ed99954391c9975).
 
-- [`crypto\psa_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19576)
+- [`crypto\psa_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L21500)
 
   Finish encrypting or decrypting a message in a cipher operation.
 
@@ -3636,7 +3636,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19576):**
+  **Call shape [`psa_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L21500):**
 
   ```lm2
   crypto\mbedtls\psa_cipher_finish(input_operation input_output input_output_size input_output_length)
@@ -3648,7 +3648,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a0aa5a005dd92a45).
 
-- [`crypto\psa_cipher_generate_iv`](../../docs/core_catalog/bindings/crypto.lm2#L19550)
+- [`crypto\psa_cipher_generate_iv`](../../docs/core_catalog/bindings/crypto.lm2#L21474)
 
   Generate an IV for a symmetric encryption operation.
 
@@ -3668,7 +3668,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_cipher_generate_iv`](../../docs/core_catalog/bindings/crypto.lm2#L19550):**
+  **Call shape [`psa_cipher_generate_iv`](../../docs/core_catalog/bindings/crypto.lm2#L21474):**
 
   ```lm2
   crypto\mbedtls\psa_cipher_generate_iv(input_operation input_iv input_iv_size input_iv_length)
@@ -3680,11 +3680,11 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_98aeb11187970db1).
 
-- [`crypto\psa_cipher_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20692)
+- [`crypto\psa_cipher_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23231)
 
   Return an initial value for a cipher operation object.
 
-  **Call shape [`psa_cipher_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20692):**
+  **Call shape [`psa_cipher_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23231):**
 
   ```lm2
   crypto\mbedtls\psa_cipher_operation_init()
@@ -3696,7 +3696,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c7a36fee4801cd2d).
 
-- [`crypto\psa_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L19484)
+- [`crypto\psa_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L21381)
 
   Set the IV for a symmetric encryption or decryption operation.
 
@@ -3717,7 +3717,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L19484):**
+  **Call shape [`psa_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L21381):**
 
   ```lm2
   crypto\mbedtls\psa_cipher_set_iv(input_operation input_iv input_iv_length)
@@ -3729,7 +3729,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_045e22e0f0cba5bf).
 
-- [`crypto\psa_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L19462)
+- [`crypto\psa_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L21408)
 
   Encrypt or decrypt a message fragment in an active cipher operation.
 
@@ -3749,7 +3749,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L19462):**
+  **Call shape [`psa_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L21408):**
 
   ```lm2
   crypto\mbedtls\psa_cipher_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
@@ -3761,13 +3761,13 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_89610bd35ae5e94f).
 
-- [`crypto\crypto_block_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L338)
+- [`crypto\crypto_block_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L455)
 
   Clean encryption / decryption context.
 
   **Result:** Returns APR_ENOTIMPL if not supported.
 
-  **Call shape [`apr_crypto_block_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L338):**
+  **Call shape [`apr_crypto_block_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L455):**
 
   ```lm2
   crypto\apr_util\crypto_block_cleanup(input_ctx)
@@ -3779,14 +3779,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_dc907dbef6cca061).
 
-- [`crypto\crypto_block_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L100)
+- [`crypto\crypto_block_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L403)
 
   Decrypt data provided by in, write it to out.
 
   **Result:** APR_ECRYPT if an error occurred. Returns APR_ENOTIMPL if
   not implemented.
 
-  **Call shape [`apr_crypto_block_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L100):**
+  **Call shape [`apr_crypto_block_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L403):**
 
   ```lm2
   crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
@@ -3798,7 +3798,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_569a026a2aa8cecc).
 
-- [`crypto\crypto_block_decrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L129)
+- [`crypto\crypto_block_decrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L432)
 
   Decrypt final data block, write it to out.
 
@@ -3807,7 +3807,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   formatted.
   APR_ENOTIMPL if not implemented.
 
-  **Call shape [`apr_crypto_block_decrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L129):**
+  **Call shape [`apr_crypto_block_decrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L432):**
 
   ```lm2
   crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
@@ -3819,7 +3819,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_468ea2c610d6aff7).
 
-- [`crypto\crypto_block_decrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L212)
+- [`crypto\crypto_block_decrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L234)
 
   Initialise a context for decrypting arbitrary data using the given key.
 
@@ -3827,7 +3827,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   Returns APR_EINIT if the backend failed to initialise the context. Returns
   APR_ENOTIMPL if not implemented.
 
-  **Call shape [`apr_crypto_block_decrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L212):**
+  **Call shape [`apr_crypto_block_decrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L234):**
 
   ```lm2
   crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
@@ -3839,14 +3839,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_35829cc15b231c92).
 
-- [`crypto\crypto_block_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L111)
+- [`crypto\crypto_block_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L414)
 
   Encrypt data provided by in, write it to out.
 
   **Result:** APR_ECRYPT if an error occurred. Returns APR_ENOTIMPL if
   not implemented.
 
-  **Call shape [`apr_crypto_block_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L111):**
+  **Call shape [`apr_crypto_block_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L414):**
 
   ```lm2
   crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
@@ -3858,7 +3858,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_241950f06d7beae7).
 
-- [`crypto\crypto_block_encrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L140)
+- [`crypto\crypto_block_encrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L443)
 
   Encrypt final data block, write it to out.
 
@@ -3867,7 +3867,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   formatted.
   APR_ENOTIMPL if not implemented.
 
-  **Call shape [`apr_crypto_block_encrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L140):**
+  **Call shape [`apr_crypto_block_encrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L443):**
 
   ```lm2
   crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
@@ -3879,7 +3879,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_57b358449166ca40).
 
-- [`crypto\crypto_block_encrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L191)
+- [`crypto\crypto_block_encrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L213)
 
   Initialise a context for encrypting arbitrary data using the given key.
 
@@ -3887,7 +3887,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   Returns APR_EINIT if the backend failed to initialise the context. Returns
   APR_ENOTIMPL if not implemented.
 
-  **Call shape [`apr_crypto_block_encrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L191):**
+  **Call shape [`apr_crypto_block_encrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L213):**
 
   ```lm2
   crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
@@ -3909,13 +3909,13 @@ This family contains key setup, key-property checks and block processing.
 | `input`, `output`, `mode`, `length`, `iv` | ECB processes 8 bytes; CBC takes a length divisible by 8 and a mutable IV[8]. Mode selects the direction. |
 | `SK`, `verbose` | Low-level setkey writes the schedule to SK; verbose enables detailed self-test output. |
 
-- [`crypto\mbedtls_des3_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15609)
+- [`crypto\mbedtls_des3_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L17533)
 
   3DES-CBC buffer encryption/decryption
 
   **Result:** 0 if successful, or MBEDTLS_ERR_DES_INVALID_INPUT_LENGTH
 
-  **Call shape [`mbedtls_des3_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15609):**
+  **Call shape [`mbedtls_des3_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L17533):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des3_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
@@ -3927,13 +3927,13 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dd23677cfb29aefc).
 
-- [`crypto\mbedtls_des3_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15565)
+- [`crypto\mbedtls_des3_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L17467)
 
   3DES-ECB block encryption/decryption
 
   **Result:** 0 if successful
 
-  **Call shape [`mbedtls_des3_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15565):**
+  **Call shape [`mbedtls_des3_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L17467):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des3_crypt_ecb(input_ctx input_input input_output)
@@ -3945,11 +3945,11 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e7059e8ef9a328bd).
 
-- [`crypto\mbedtls_des3_free`](../../docs/core_catalog/bindings/crypto.lm2#L21080)
+- [`crypto\mbedtls_des3_free`](../../docs/core_catalog/bindings/crypto.lm2#L24625)
 
   Clear Triple-DES context
 
-  **Call shape [`mbedtls_des3_free`](../../docs/core_catalog/bindings/crypto.lm2#L21080):**
+  **Call shape [`mbedtls_des3_free`](../../docs/core_catalog/bindings/crypto.lm2#L24625):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des3_free(input_ctx)
@@ -3961,11 +3961,11 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7dc90e8e7708e275).
 
-- [`crypto\mbedtls_des3_init`](../../docs/core_catalog/bindings/crypto.lm2#L21086)
+- [`crypto\mbedtls_des3_init`](../../docs/core_catalog/bindings/crypto.lm2#L24631)
 
   Initialize Triple-DES context
 
-  **Call shape [`mbedtls_des3_init`](../../docs/core_catalog/bindings/crypto.lm2#L21086):**
+  **Call shape [`mbedtls_des3_init`](../../docs/core_catalog/bindings/crypto.lm2#L24631):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des3_init(input_ctx)
@@ -3977,13 +3977,13 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a2bce947d6edf41e).
 
-- [`crypto\mbedtls_des3_set2key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15579)
+- [`crypto\mbedtls_des3_set2key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L17481)
 
   Triple-DES key schedule (112-bit, decryption)
 
   **Result:** 0
 
-  **Call shape [`mbedtls_des3_set2key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15579):**
+  **Call shape [`mbedtls_des3_set2key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L17481):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des3_set2key_dec(input_ctx input_key)
@@ -3995,13 +3995,13 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_907770f0981a5656).
 
-- [`crypto\mbedtls_des3_set2key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15587)
+- [`crypto\mbedtls_des3_set2key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L17489)
 
   Triple-DES key schedule (112-bit, encryption)
 
   **Result:** 0
 
-  **Call shape [`mbedtls_des3_set2key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15587):**
+  **Call shape [`mbedtls_des3_set2key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L17489):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des3_set2key_enc(input_ctx input_key)
@@ -4013,13 +4013,13 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_34586ce921fb7f56).
 
-- [`crypto\mbedtls_des3_set3key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15541)
+- [`crypto\mbedtls_des3_set3key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L17503)
 
   Triple-DES key schedule (168-bit, decryption)
 
   **Result:** 0
 
-  **Call shape [`mbedtls_des3_set3key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15541):**
+  **Call shape [`mbedtls_des3_set3key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L17503):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des3_set3key_dec(input_ctx input_key)
@@ -4031,13 +4031,13 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_02c1e63c8fdb90f5).
 
-- [`crypto\mbedtls_des3_set3key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15549)
+- [`crypto\mbedtls_des3_set3key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L17511)
 
   Triple-DES key schedule (168-bit, encryption)
 
   **Result:** 0
 
-  **Call shape [`mbedtls_des3_set3key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15549):**
+  **Call shape [`mbedtls_des3_set3key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L17511):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des3_set3key_enc(input_ctx input_key)
@@ -4049,11 +4049,11 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_229cbe434f3ec066).
 
-- [`crypto\mbedtls_des_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15668)
+- [`crypto\mbedtls_des_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L17592)
 
   DES-CBC buffer encryption/decryption
 
-  **Call shape [`mbedtls_des_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15668):**
+  **Call shape [`mbedtls_des_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L17592):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
@@ -4065,13 +4065,13 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_009465f4070500e7).
 
-- [`crypto\mbedtls_des_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15625)
+- [`crypto\mbedtls_des_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L17549)
 
   DES-ECB block encryption/decryption
 
   **Result:** 0 if successful
 
-  **Call shape [`mbedtls_des_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15625):**
+  **Call shape [`mbedtls_des_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L17549):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des_crypt_ecb(input_ctx input_input input_output)
@@ -4083,11 +4083,11 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3d81a5e1347a6a7f).
 
-- [`crypto\mbedtls_des_free`](../../docs/core_catalog/bindings/crypto.lm2#L21096)
+- [`crypto\mbedtls_des_free`](../../docs/core_catalog/bindings/crypto.lm2#L24641)
 
   Clear DES context
 
-  **Call shape [`mbedtls_des_free`](../../docs/core_catalog/bindings/crypto.lm2#L21096):**
+  **Call shape [`mbedtls_des_free`](../../docs/core_catalog/bindings/crypto.lm2#L24641):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des_free(input_ctx)
@@ -4099,11 +4099,11 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f4b3eb52fe7bb706).
 
-- [`crypto\mbedtls_des_init`](../../docs/core_catalog/bindings/crypto.lm2#L21102)
+- [`crypto\mbedtls_des_init`](../../docs/core_catalog/bindings/crypto.lm2#L24647)
 
   Initialize DES context
 
-  **Call shape [`mbedtls_des_init`](../../docs/core_catalog/bindings/crypto.lm2#L21102):**
+  **Call shape [`mbedtls_des_init`](../../docs/core_catalog/bindings/crypto.lm2#L24647):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des_init(input_ctx)
@@ -4115,13 +4115,13 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3e29412e78e09478).
 
-- [`crypto\mbedtls_des_key_check_key_parity`](../../docs/core_catalog/bindings/crypto.lm2#L9798)
+- [`crypto\mbedtls_des_key_check_key_parity`](../../docs/core_catalog/bindings/crypto.lm2#L11438)
 
   Check that key parity on the given key is odd.
 
   **Result:** 0 is parity was ok, 1 if parity was not correct.
 
-  **Call shape [`mbedtls_des_key_check_key_parity`](../../docs/core_catalog/bindings/crypto.lm2#L9798):**
+  **Call shape [`mbedtls_des_key_check_key_parity`](../../docs/core_catalog/bindings/crypto.lm2#L11438):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des_key_check_key_parity(input_key)
@@ -4133,13 +4133,13 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6dab15e1dc48b479).
 
-- [`crypto\mbedtls_des_key_check_weak`](../../docs/core_catalog/bindings/crypto.lm2#L9805)
+- [`crypto\mbedtls_des_key_check_weak`](../../docs/core_catalog/bindings/crypto.lm2#L11445)
 
   Check that key is not a weak or semi-weak DES key
 
   **Result:** 0 if no weak key was found, 1 if a weak key was identified.
 
-  **Call shape [`mbedtls_des_key_check_weak`](../../docs/core_catalog/bindings/crypto.lm2#L9805):**
+  **Call shape [`mbedtls_des_key_check_weak`](../../docs/core_catalog/bindings/crypto.lm2#L11445):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des_key_check_weak(input_key)
@@ -4151,11 +4151,11 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bb7e243644fc8284).
 
-- [`crypto\mbedtls_des_key_set_parity`](../../docs/core_catalog/bindings/crypto.lm2#L9815)
+- [`crypto\mbedtls_des_key_set_parity`](../../docs/core_catalog/bindings/crypto.lm2#L25600)
 
   Set key parity on the given key to odd.
 
-  **Call shape [`mbedtls_des_key_set_parity`](../../docs/core_catalog/bindings/crypto.lm2#L9815):**
+  **Call shape [`mbedtls_des_key_set_parity`](../../docs/core_catalog/bindings/crypto.lm2#L25600):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des_key_set_parity(input_key)
@@ -4167,13 +4167,13 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8645e35c3965a0e6).
 
-- [`crypto\mbedtls_des_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10312)
+- [`crypto\mbedtls_des_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11706)
 
   Checkup routine
 
   **Result:** 0 if successful, or 1 if the test failed
 
-  **Call shape [`mbedtls_des_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10312):**
+  **Call shape [`mbedtls_des_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11706):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des_self_test(input_verbose)
@@ -4185,11 +4185,11 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7e7511bfd0c09f6e).
 
-- [`crypto\mbedtls_des_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L12145)
+- [`crypto\mbedtls_des_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L23153)
 
   Internal function for key expansion. (Only exposed to allow overriding it, see MBEDTLS_DES_SETKEY_ALT)
 
-  **Call shape [`mbedtls_des_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L12145):**
+  **Call shape [`mbedtls_des_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L23153):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des_setkey(input_SK input_key)
@@ -4201,13 +4201,13 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac827f391b4c7af5).
 
-- [`crypto\mbedtls_des_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15639)
+- [`crypto\mbedtls_des_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L17563)
 
   DES key schedule (56-bit, decryption)
 
   **Result:** 0
 
-  **Call shape [`mbedtls_des_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15639):**
+  **Call shape [`mbedtls_des_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L17563):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des_setkey_dec(input_ctx input_key)
@@ -4219,13 +4219,13 @@ This family contains key setup, key-property checks and block processing.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_89987a4d8ec29086).
 
-- [`crypto\mbedtls_des_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15647)
+- [`crypto\mbedtls_des_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L17571)
 
   DES key schedule (56-bit, encryption)
 
   **Result:** 0
 
-  **Call shape [`mbedtls_des_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15647):**
+  **Call shape [`mbedtls_des_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L17571):**
 
   ```lm2
   crypto\mbedtls\mbedtls_des_setkey_enc(input_ctx input_key)
@@ -4243,13 +4243,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `oid` is an ASN.1 object identifier; `cipher_alg` receives the corresponding mbedtls_cipher_type_t.
 
-- [`crypto\mbedtls_oid_get_cipher_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10483)
+- [`crypto\mbedtls_oid_get_cipher_alg`](../../docs/core_catalog/bindings/crypto.lm2#L14496)
 
   Translate encryption algorithm OID into cipher_type
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_cipher_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10483):**
+  **Call shape [`mbedtls_oid_get_cipher_alg`](../../docs/core_catalog/bindings/crypto.lm2#L14496):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_cipher_alg(input_oid input_cipher_alg)

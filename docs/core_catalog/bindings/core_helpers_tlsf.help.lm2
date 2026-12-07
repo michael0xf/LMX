@@ -4,6 +4,7 @@ C99Help_core_helpers_tlsf:
     []char: component "core_helpers:tlsf"
     []char: revision "2026-12-06"
     []char: adapterFile "os.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/core_helpers_tlsf.lmx"
     []char: methodGuide "help/core_helpers_tlsf.md#method-capi_3fc7eeb5bb58776d"
     Brief:

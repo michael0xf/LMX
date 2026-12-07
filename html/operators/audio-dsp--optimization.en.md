@@ -12,7 +12,7 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L3835) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4616) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 <a id="purpose-optimization"></a>
 ## Optimization and genetic algorithms
@@ -29,14 +29,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 | `_v`, `_rank`, `_len`, `_descending` | Value array, output index ordering, element count and sort direction. |
 | `_u0`, `_u1` | Objective values selected by the threshold function. |
 
-- [`audio\dsp\optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L22760)
+- [`audio\dsp\optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L15129)
 
   MODULE : optimization
 
   **Result:** (_u0 > _u1) if (_minimize == 1)
   (_u0 < _u1) otherwise
 
-  **Call shape [`optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L22760):**
+  **Call shape [`optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L15129):**
 
   ```lm2
   audio\dsp\liquid_dsp\optim_threshold_switch(input__u0 input__u1 input__minimize)
@@ -48,11 +48,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5e98ba5f6e6ed4a).
 
-- [`audio\dsp\optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L25970)
+- [`audio\dsp\optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L20490)
 
   sort candidate values by index
 
-  **Call shape [`optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L25970):**
+  **Call shape [`optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L20490):**
 
   ```lm2
   audio\dsp\liquid_dsp\optim_sort(input__v input__rank input__len input__descending)
@@ -64,9 +64,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ef1decf81b95cb33).
 
-- [`audio\dsp\qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L9506)
+- [`audio\dsp\qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L30169)
 
-  **Call shape [`qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L9506):**
+  **Call shape [`qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L30169):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_copy(input__q)
@@ -78,11 +78,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c249b688db89f04c).
 
-- [`audio\dsp\qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18282)
+- [`audio\dsp\qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L17803)
 
   create quasi-newton method search object
 
-  **Call shape [`qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18282):**
+  **Call shape [`qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L17803):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_create(input__u input__userdata input__direction)
@@ -94,9 +94,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4fe267c3f3eb04ec).
 
-- [`audio\dsp\qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9529)
+- [`audio\dsp\qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L30192)
 
-  **Call shape [`qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9529):**
+  **Call shape [`qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L30192):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_destroy(input__q)
@@ -108,9 +108,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b75fc930a7858480).
 
-- [`audio\dsp\qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L9534)
+- [`audio\dsp\qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L30197)
 
-  **Call shape [`qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L9534):**
+  **Call shape [`qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L30197):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_execute(input__q)
@@ -122,9 +122,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_36d8471482c332e2).
 
-- [`audio\dsp\qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L9558)
+- [`audio\dsp\qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L30221)
 
-  **Call shape [`qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L9558):**
+  **Call shape [`qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L30221):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(input__q)
@@ -136,9 +136,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ce2b1f1072463abb).
 
-- [`audio\dsp\qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L9515)
+- [`audio\dsp\qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L30178)
 
-  **Call shape [`qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L9515):**
+  **Call shape [`qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L30178):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_get_opt_u(input__q)
@@ -150,9 +150,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e6ea4fdc0dfed443).
 
-- [`audio\dsp\qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L9520)
+- [`audio\dsp\qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L30183)
 
-  **Call shape [`qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L9520):**
+  **Call shape [`qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L30183):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_get_opt_v(input__q)
@@ -164,11 +164,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5bea141e2ee8acb4).
 
-- [`audio\dsp\qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L20222)
+- [`audio\dsp\qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L19375)
 
   perform initial search
 
-  **Call shape [`qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L20222):**
+  **Call shape [`qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L19375):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_init(input__q input__v0)
@@ -180,9 +180,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7a61d5e36111e1d2).
 
-- [`audio\dsp\qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L20250)
+- [`audio\dsp\qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L19403)
 
-  **Call shape [`qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L20250):**
+  **Call shape [`qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L19403):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_init_bounds(input__q input__vn input__vp)
@@ -194,11 +194,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_094aa5efabebdfbc).
 
-- [`audio\dsp\qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L20237)
+- [`audio\dsp\qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L19390)
 
   perform initial search along a particular direction
 
-  **Call shape [`qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L20237):**
+  **Call shape [`qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L19390):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_init_direction(input__q input__v_init input__step)
@@ -210,9 +210,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_25b1e0b8637cb419).
 
-- [`audio\dsp\qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9539)
+- [`audio\dsp\qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L30202)
 
-  **Call shape [`qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9539):**
+  **Call shape [`qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L30202):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_print(input__q)
@@ -224,9 +224,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e65dc547f272989b).
 
-- [`audio\dsp\qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L9544)
+- [`audio\dsp\qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L30207)
 
-  **Call shape [`qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L9544):**
+  **Call shape [`qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L30207):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_reset(input__q)
@@ -238,9 +238,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d82b41198ef98a33).
 
-- [`audio\dsp\qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9549)
+- [`audio\dsp\qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L30212)
 
-  **Call shape [`qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9549):**
+  **Call shape [`qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L30212):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_step(input__q)
@@ -264,11 +264,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 | `_population_size`, `_mutation_rate` | Population size and mutation probability. |
 | `_max_iterations`, `_target_utility`, `_utility_opt` | Iteration limit, target fitness and destination for achieved fitness. |
 
-- [`audio\dsp\chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L4744)
+- [`audio\dsp\chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L5765)
 
   copy existing chromosomes' internal traits (all other internal parameters must be equal)
 
-  **Call shape [`chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L4744):**
+  **Call shape [`chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L5765):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_copy(input__parent input__child)
@@ -280,11 +280,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d18214b273954ff5).
 
-- [`audio\dsp\chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L18675)
+- [`audio\dsp\chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L23451)
 
   create a chromosome object, variable bits/trait
 
-  **Call shape [`chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L18675):**
+  **Call shape [`chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L23451):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_create(input__bits_per_trait input__num_traits)
@@ -296,11 +296,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0115a0f832a3024b).
 
-- [`audio\dsp\chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L30625)
+- [`audio\dsp\chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L33288)
 
   create a chromosome object, all traits same resolution
 
-  **Call shape [`chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L30625):**
+  **Call shape [`chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L33288):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_create_basic(input__num_traits input__bits_per_trait)
@@ -312,11 +312,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_98d48f5d0a736501).
 
-- [`audio\dsp\chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L4732)
+- [`audio\dsp\chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L5753)
 
   create a chromosome object, cloning a parent
 
-  **Call shape [`chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L4732):**
+  **Call shape [`chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L5753):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_create_clone(input__parent)
@@ -328,11 +328,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5a3d0ddd27d1e63d).
 
-- [`audio\dsp\chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L13068)
+- [`audio\dsp\chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L11751)
 
   Resulting chromosome _c is a crossover of parents _p1 and _p2 at _threshold
 
-  **Call shape [`chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L13068):**
+  **Call shape [`chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L11751):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_crossover(input__p1 input__p2 input__c input__threshold)
@@ -344,11 +344,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fe6de6a38f0e5944).
 
-- [`audio\dsp\chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4688)
+- [`audio\dsp\chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5709)
 
   Destroy a chromosome object
 
-  **Call shape [`chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4688):**
+  **Call shape [`chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5709):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_destroy(input__c)
@@ -360,11 +360,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5414c3cf3088d77).
 
-- [`audio\dsp\chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L4722)
+- [`audio\dsp\chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L5743)
 
   get number of traits in chromosome
 
-  **Call shape [`chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L4722):**
+  **Call shape [`chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L5743):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_get_num_traits(input__c)
@@ -376,11 +376,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_35cf56ece392f5a1).
 
-- [`audio\dsp\chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L13081)
+- [`audio\dsp\chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L11777)
 
   initialize chromosome on integer values
 
-  **Call shape [`chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L13081):**
+  **Call shape [`chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L11777):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_init(input__c input__v)
@@ -392,11 +392,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cfbc6a9a220c8a4c).
 
-- [`audio\dsp\chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L4694)
+- [`audio\dsp\chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L5715)
 
   Initializes chromosome to random value
 
-  **Call shape [`chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L4694):**
+  **Call shape [`chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L5715):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_init_random(input__c)
@@ -408,11 +408,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_76b6164353499601).
 
-- [`audio\dsp\chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L13094)
+- [`audio\dsp\chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L11764)
 
   initialize chromosome on floating-point values
 
-  **Call shape [`chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L13094):**
+  **Call shape [`chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L11764):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_initf(input__c input__v)
@@ -424,11 +424,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5d326d6322b3a846).
 
-- [`audio\dsp\chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L13119)
+- [`audio\dsp\chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L11802)
 
   Mutates chromosome _c at _index
 
-  **Call shape [`chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L13119):**
+  **Call shape [`chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L11802):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_mutate(input__c input__index)
@@ -440,11 +440,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a5f3b1f272915e83).
 
-- [`audio\dsp\chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L4700)
+- [`audio\dsp\chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L5721)
 
   Print chromosome values to screen (binary representation)
 
-  **Call shape [`chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L4700):**
+  **Call shape [`chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L5721):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_print(input__c)
@@ -456,11 +456,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e7941fccf7b6cd9e).
 
-- [`audio\dsp\chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L4706)
+- [`audio\dsp\chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L5727)
 
   Print chromosome values to screen (floating-point representation)
 
-  **Call shape [`chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L4706):**
+  **Call shape [`chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L5727):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_printf(input__c)
@@ -472,11 +472,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_308f5d3e6855fa8a).
 
-- [`audio\dsp\chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L4712)
+- [`audio\dsp\chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L5733)
 
   clear chromosome (set traits to zero)
 
-  **Call shape [`chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L4712):**
+  **Call shape [`chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L5733):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_reset(input__c)
@@ -488,11 +488,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6b834b56fad854e0).
 
-- [`audio\dsp\chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L13131)
+- [`audio\dsp\chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L11814)
 
   Returns integer representation of chromosome
 
-  **Call shape [`chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L13131):**
+  **Call shape [`chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L11814):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_value(input__c input__index)
@@ -504,11 +504,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_01c1c0dfb9fba0ad).
 
-- [`audio\dsp\chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L13107)
+- [`audio\dsp\chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L11790)
 
   Returns floating-point representation of chromosome
 
-  **Call shape [`chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L13107):**
+  **Call shape [`chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L11790):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_valuef(input__c input__index)
@@ -520,11 +520,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fa01661c00d7d056).
 
-- [`audio\dsp\gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L16836)
+- [`audio\dsp\gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L15689)
 
   Create a simple gasearch object; parameters are specified internally _utility : chromosome fitness utility function
 
-  **Call shape [`gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L16836):**
+  **Call shape [`gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L15689):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_create(input__u input__userdata input__parent input__minmax)
@@ -536,11 +536,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_29352d152dae95f3).
 
-- [`audio\dsp\gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L16857)
+- [`audio\dsp\gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L15710)
 
   Create a gasearch object, specifying search parameters
 
-  **Call shape [`gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L16857):**
+  **Call shape [`gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L15710):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_create_advanced(input__utility input__userdata input__parent input__minmax input__population_size input__mutation_rate)
@@ -552,11 +552,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e35bd3226ebf1881).
 
-- [`audio\dsp\gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7049)
+- [`audio\dsp\gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9389)
 
   Destroy a gasearch object
 
-  **Call shape [`gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7049):**
+  **Call shape [`gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9389):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_destroy(input__q)
@@ -568,11 +568,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_765cb2bf46b05db5).
 
-- [`audio\dsp\gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L7055)
+- [`audio\dsp\gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L9395)
 
   Iterate over one evolution of the search algorithm
 
-  **Call shape [`gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L7055):**
+  **Call shape [`gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L9395):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_evolve(input__q)
@@ -584,11 +584,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9ef1287f6804543f).
 
-- [`audio\dsp\gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L16775)
+- [`audio\dsp\gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L15628)
 
   Get optimal chromosome
 
-  **Call shape [`gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L16775):**
+  **Call shape [`gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L15628):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_getopt(input__q input__c input__utility_opt)
@@ -600,11 +600,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d06a34aa2f482fe2).
 
-- [`audio\dsp\gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L7061)
+- [`audio\dsp\gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9401)
 
   Print search parameter internals
 
-  **Call shape [`gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L7061):**
+  **Call shape [`gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9401):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_print(input__q)
@@ -616,11 +616,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9bf159d9bad7157e).
 
-- [`audio\dsp\gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L16803)
+- [`audio\dsp\gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L15656)
 
   Execute the search for a maximum number of iterations or target utility
 
-  **Call shape [`gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L16803):**
+  **Call shape [`gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L15656):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_run(input__q input__max_iterations input__target_utility)
@@ -632,11 +632,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2ebd265335e861eb).
 
-- [`audio\dsp\gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L16788)
+- [`audio\dsp\gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L15641)
 
   Set mutation rate for gasearch object
 
-  **Call shape [`gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L16788):**
+  **Call shape [`gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L15641):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_set_mutation_rate(input__q input__mutation_rate)
@@ -648,11 +648,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_13e6698285f35f65).
 
-- [`audio\dsp\gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L16818)
+- [`audio\dsp\gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L15671)
 
   Set population/selection size
 
-  **Call shape [`gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L16818):**
+  **Call shape [`gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L15671):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_set_population_size(input__q input__population_size input__selection_size)
@@ -675,11 +675,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 | `_g` | Computed gradient vector. |
 | `_max_iterations`, `_target_utility` | Stopping criteria: iteration count and target objective. |
 
-- [`audio\dsp\gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L23611)
+- [`audio\dsp\gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L19541)
 
   Create a gradient search object _u : utility function pointer
 
-  **Call shape [`gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L23611):**
+  **Call shape [`gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L19541):**
 
   ```lm2
   audio\dsp\liquid_dsp\gradsearch_create(input__userdata input__v input__num_parameters input__utility input__direction)
@@ -691,11 +691,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_718f0315d49916a6).
 
-- [`audio\dsp\gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7242)
+- [`audio\dsp\gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9642)
 
   Destroy a gradsearch object
 
-  **Call shape [`gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7242):**
+  **Call shape [`gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9642):**
 
   ```lm2
   audio\dsp\liquid_dsp\gradsearch_destroy(input__q)
@@ -707,11 +707,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d48ab9b984391b79).
 
-- [`audio\dsp\gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L17029)
+- [`audio\dsp\gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L15882)
 
   Execute the search for multiple iterations until stopping criteria are met
 
-  **Call shape [`gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L17029):**
+  **Call shape [`gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L15882):**
 
   ```lm2
   audio\dsp\liquid_dsp\gradsearch_execute(input__q input__max_iterations input__target_utility)
@@ -723,11 +723,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0353b1db4778515c).
 
-- [`audio\dsp\gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L7248)
+- [`audio\dsp\gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9648)
 
   Prints current status of search
 
-  **Call shape [`gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L7248):**
+  **Call shape [`gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9648):**
 
   ```lm2
   audio\dsp\liquid_dsp\gradsearch_print(input__q)
@@ -739,11 +739,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f653b3474fc45b69).
 
-- [`audio\dsp\gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L7233)
+- [`audio\dsp\gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9633)
 
   Iterate one single step, returning the current utility
 
-  **Call shape [`gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L7233):**
+  **Call shape [`gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9633):**
 
   ```lm2
   audio\dsp\liquid_dsp\gradsearch_step(input__q)
@@ -755,11 +755,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0ea29c50e10756b2).
 
-- [`audio\dsp\qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L23593)
+- [`audio\dsp\qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L19523)
 
   Create a simple qnsearch object; parameters are specified internally _get_utility : utility function pointer
 
-  **Call shape [`qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L23593):**
+  **Call shape [`qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L19523):**
 
   ```lm2
   audio\dsp\liquid_dsp\qnsearch_create(input__userdata input__v input__num_parameters input__u input__direction)
@@ -771,11 +771,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3f932a6d86775346).
 
-- [`audio\dsp\qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9275)
+- [`audio\dsp\qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29898)
 
   Destroy a qnsearch object
 
-  **Call shape [`qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9275):**
+  **Call shape [`qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29898):**
 
   ```lm2
   audio\dsp\liquid_dsp\qnsearch_destroy(input__g)
@@ -787,11 +787,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7ffb76280af57f9e).
 
-- [`audio\dsp\qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L20015)
+- [`audio\dsp\qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L19168)
 
   Execute the search for multiple iterations until stopping criteria are met
 
-  **Call shape [`qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L20015):**
+  **Call shape [`qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L19168):**
 
   ```lm2
   audio\dsp\liquid_dsp\qnsearch_execute(input__q input__max_iterations input__target_utility)
@@ -803,11 +803,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_63282b56b529181b).
 
-- [`audio\dsp\qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9281)
+- [`audio\dsp\qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L29904)
 
   Prints current status of search
 
-  **Call shape [`qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9281):**
+  **Call shape [`qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L29904):**
 
   ```lm2
   audio\dsp\liquid_dsp\qnsearch_print(input__g)
@@ -819,11 +819,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6f2d1c7838ff5316).
 
-- [`audio\dsp\qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L9287)
+- [`audio\dsp\qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L29910)
 
   Resets internal state
 
-  **Call shape [`qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L9287):**
+  **Call shape [`qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L29910):**
 
   ```lm2
   audio\dsp\liquid_dsp\qnsearch_reset(input__g)
@@ -835,11 +835,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2ff1c8464dbe6e8b).
 
-- [`audio\dsp\qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9293)
+- [`audio\dsp\qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L29916)
 
   Iterate one single step, returning the current utility
 
-  **Call shape [`qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9293):**
+  **Call shape [`qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L29916):**
 
   ```lm2
   audio\dsp\liquid_dsp\qnsearch_step(input__g)
@@ -859,11 +859,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 | `_v`, `_n` | Vector of `_n` parameters for the test objective. |
 | `_userdata` | Data passed to the objective by the calling algorithm. |
 
-- [`audio\dsp\liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L23558)
+- [`audio\dsp\liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L19488)
 
   n-dimensional multimodal utility function (minimum at _v = {0,0,0...}
 
-  **Call shape [`liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L23558):**
+  **Call shape [`liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L19488):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_multimodal(input__userdata input__v input__n)
@@ -875,11 +875,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a256ca722ef5a9f2).
 
-- [`audio\dsp\liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L23566)
+- [`audio\dsp\liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L19496)
 
   n-dimensional Rosenbrock utility function (minimum at _v = {1,1,1...}
 
-  **Call shape [`liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L23566):**
+  **Call shape [`liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L19496):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_rosenbrock(input__userdata input__v input__n)
@@ -891,11 +891,11 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cf40c698549ba71e).
 
-- [`audio\dsp\liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L23574)
+- [`audio\dsp\liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L19504)
 
   n-dimensional spiral utility function (minimum at _v = {0,0,0...}
 
-  **Call shape [`liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L23574):**
+  **Call shape [`liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L19504):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_spiral(input__userdata input__v input__n)

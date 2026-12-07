@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L3835) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
+| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L4616) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
 
 <a id="purpose-oscillators"></a>
 ## Осцилляторы и генерация сигналов
@@ -28,9 +28,9 @@
 | `_eta`, `_sig`, `_nstd` | Среднее и стандартное отклонение нормального распределения; `_nstd` — стандартное отклонение добавляемого шума. |
 | `_alpha`, `_beta`, `_gamma`, `_g`, `_lambda`, `_m`, `_omega`, `_K` | Параметры выбранного распределения: Gamma/Weibull, интенсивность exponential, форма/мощность Nakagami или коэффициент Rice. |
 
-- [`audio\dsp\awgn`](../../docs/core_catalog/bindings/audio.lm2#L25981)
+- [`audio\dsp\awgn`](../../docs/core_catalog/bindings/audio.lm2#L20187)
 
-  **Форма вызова [`awgn`](../../docs/core_catalog/bindings/audio.lm2#L25981):**
+  **Форма вызова [`awgn`](../../docs/core_catalog/bindings/audio.lm2#L20187):**
 
   ```lm2
   audio\dsp\liquid_dsp\awgn(input__x input__nstd)
@@ -42,9 +42,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2dad3968b468159b).
 
-- [`audio\dsp\cawgn`](../../docs/core_catalog/bindings/audio.lm2#L24229)
+- [`audio\dsp\cawgn`](../../docs/core_catalog/bindings/audio.lm2#L21970)
 
-  **Форма вызова [`cawgn`](../../docs/core_catalog/bindings/audio.lm2#L24229):**
+  **Форма вызова [`cawgn`](../../docs/core_catalog/bindings/audio.lm2#L21970):**
 
   ```lm2
   audio\dsp\liquid_dsp\cawgn(input__x input__nstd)
@@ -56,9 +56,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_24a29dcf5e9807c0).
 
-- [`audio\dsp\crandnf`](../../docs/core_catalog/bindings/audio.lm2#L29725)
+- [`audio\dsp\crandnf`](../../docs/core_catalog/bindings/audio.lm2#L30416)
 
-  **Форма вызова [`crandnf`](../../docs/core_catalog/bindings/audio.lm2#L29725):**
+  **Форма вызова [`crandnf`](../../docs/core_catalog/bindings/audio.lm2#L30416):**
 
   ```lm2
   audio\dsp\liquid_dsp\crandnf(input__y)
@@ -70,11 +70,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_696c9ffa94d382a1).
 
-- [`audio\dsp\randexpf`](../../docs/core_catalog/bindings/audio.lm2#L11566)
+- [`audio\dsp\randexpf`](../../docs/core_catalog/bindings/audio.lm2#L8514)
 
   Экспонента f(x) = лямбда exp{ -lambda x } где лямбда = parameter распространения, лямбда > 0 x >= 0
 
-  **Форма вызова [`randexpf`](../../docs/core_catalog/bindings/audio.lm2#L11566):**
+  **Форма вызова [`randexpf`](../../docs/core_catalog/bindings/audio.lm2#L8514):**
 
   ```lm2
   audio\dsp\liquid_dsp\randexpf(input__lambda)
@@ -86,11 +86,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_542b5682a7c3cd08).
 
-- [`audio\dsp\randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11873)
+- [`audio\dsp\randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8821)
 
   Кумулятивная function распределения экспоненциальных случайных чисел
 
-  **Форма вызова [`randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11873):**
+  **Форма вызова [`randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8821):**
 
   ```lm2
   audio\dsp\liquid_dsp\randexpf_cdf(input__x input__lambda)
@@ -102,11 +102,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_db200a03e9f28f16).
 
-- [`audio\dsp\randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11880)
+- [`audio\dsp\randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8828)
 
   Экспоненциальная function распределения вероятностей случайных чисел
 
-  **Форма вызова [`randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11880):**
+  **Форма вызова [`randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8828):**
 
   ```lm2
   audio\dsp\liquid_dsp\randexpf_pdf(input__x input__lambda)
@@ -128,11 +128,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fd8bb2080fccb3a0).
 
-- [`audio\dsp\randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11732)
+- [`audio\dsp\randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8680)
 
   кумулятивная function распределения равномерного случайного числа
 
-  **Форма вызова [`randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11732):**
+  **Форма вызова [`randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8680):**
 
   ```lm2
   audio\dsp\liquid_dsp\randf_cdf(input__x)
@@ -144,11 +144,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e35c962a103a2ba9).
 
-- [`audio\dsp\randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11738)
+- [`audio\dsp\randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8686)
 
   function распределения вероятностей равномерного случайного числа
 
-  **Форма вызова [`randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11738):**
+  **Форма вызова [`randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8686):**
 
   ```lm2
   audio\dsp\liquid_dsp\randf_pdf(input__x)
@@ -160,11 +160,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_60e32078d587760b).
 
-- [`audio\dsp\randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L11466)
+- [`audio\dsp\randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L8414)
 
   Гамма x^(a-1) exp(-x/b) f(x) = ------------------- Гамма(a) b^a где a = альфа: parameter формы, a > 0 b = бета: parameter масштаба, b > 0 Гамма(z) = обычная гамма-function x >= 0
 
-  **Форма вызова [`randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L11466):**
+  **Форма вызова [`randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L8414):**
 
   ```lm2
   audio\dsp\liquid_dsp\randgammaf(input__alpha input__beta)
@@ -176,11 +176,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4ee6df3c2b3df618).
 
-- [`audio\dsp\randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11830)
+- [`audio\dsp\randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8778)
 
   Кумулятивная function распределения гамма-распределения F(x) = гамма(a,x/b) / Gamma(a), где a = альфа, альфа > 0 b = бета, бета > 0 gamma(a,z) = нижняя неполная гамма-function Gamma(z) = обычная гамма-function
 
-  **Форма вызова [`randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11830):**
+  **Форма вызова [`randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8778):**
 
   ```lm2
   audio\dsp\liquid_dsp\randgammaf_cdf(input__x input__alpha input__beta)
@@ -192,11 +192,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_951d887a902d8082).
 
-- [`audio\dsp\randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11839)
+- [`audio\dsp\randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8787)
 
   Кумулятивная function распределения гамма-распределения x^(a-1) exp{-x/b) f(x) = ------------------- Gamma(a) b^a где a = альфа, a > 0 b = бета, b > 0 Гамма(z) = обычная гамма-function x >= 0
 
-  **Форма вызова [`randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11839):**
+  **Форма вызова [`randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8787):**
 
   ```lm2
   audio\dsp\liquid_dsp\randgammaf_pdf(input__x input__alpha input__beta)
@@ -208,11 +208,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2f816bae48d93bcf).
 
-- [`audio\dsp\randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L11579)
+- [`audio\dsp\randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L8527)
 
   Nakagami-m f(x) = (2/Gamma(m)) (m/omega)^m x^(2m-1) exp{-(m/omega)x^2} где m : parameter формы, m >= 0.5 omega : parameter распространения, omega > 0 Gamma(z): обычная полная гамма-function x >= 0
 
-  **Форма вызова [`randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L11579):**
+  **Форма вызова [`randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L8527):**
 
   ```lm2
   audio\dsp\liquid_dsp\randnakmf(input__m input__omega)
@@ -224,11 +224,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_477ffe7e1020afa1).
 
-- [`audio\dsp\randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11895)
+- [`audio\dsp\randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8843)
 
   Кумулятивная function распределения распределения Накагами-м F(x) = гамма(m, x^2 m / omega) / Gamma(m), где gamma(z,a) = нижняя неполная гамма-function Gamma(z) = обычная гамма-function
 
-  **Форма вызова [`randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11895):**
+  **Форма вызова [`randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8843):**
 
   ```lm2
   audio\dsp\liquid_dsp\randnakmf_cdf(input__x input__m input__omega)
@@ -240,11 +240,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c459dce503ae581c).
 
-- [`audio\dsp\randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11905)
+- [`audio\dsp\randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8853)
 
   function распределения вероятностей распределения Накагами-м Накагами-м f(x) = (2/Gamma(m)) (m/omega)^m x^(2m-1) exp{-(m/omega)x^2} где m : parameter формы, m >= 0.5 omega : parameter распространения, omega > 0 Gamma(z): обычная полная гамма-function x >= 0
 
-  **Форма вызова [`randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11905):**
+  **Форма вызова [`randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8853):**
 
   ```lm2
   audio\dsp\liquid_dsp\randnakmf_pdf(input__x input__m input__omega)
@@ -266,11 +266,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f693373e764aca09).
 
-- [`audio\dsp\randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11853)
+- [`audio\dsp\randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8801)
 
   Кумулятивная function распределения случайных чисел Гаусса
 
-  **Форма вызова [`randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11853):**
+  **Форма вызова [`randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8801):**
 
   ```lm2
   audio\dsp\liquid_dsp\randnf_cdf(input__x input__eta input__sig)
@@ -282,11 +282,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5a8d6104cfb1923e).
 
-- [`audio\dsp\randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11861)
+- [`audio\dsp\randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8809)
 
   function распределения вероятностей случайных чисел Гаусса
 
-  **Форма вызова [`randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11861):**
+  **Форма вызова [`randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8809):**
 
   ```lm2
   audio\dsp\liquid_dsp\randnf_pdf(input__x input__eta input__sig)
@@ -298,11 +298,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0fa8c5cb4e465f23).
 
-- [`audio\dsp\randricekf`](../../docs/core_catalog/bindings/audio.lm2#L11434)
+- [`audio\dsp\randricekf`](../../docs/core_catalog/bindings/audio.lm2#L8382)
 
   Рис-K f(x) = (x/sigma^2) exp{ -(x^2+s^2)/(2sigma^2) } I0( x s / sigma^2 ) где s = sqrt( omega*K/(K+1) ) sigma = sqrt(0.5 omega/(K+1)) и K = parameter формы omega = parameter распространения I0 = модифицированная function Бесселя первого рода x >= 0
 
-  **Форма вызова [`randricekf`](../../docs/core_catalog/bindings/audio.lm2#L11434):**
+  **Форма вызова [`randricekf`](../../docs/core_catalog/bindings/audio.lm2#L8382):**
 
   ```lm2
   audio\dsp\liquid_dsp\randricekf(input__K input__omega)
@@ -314,11 +314,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_51f879c1f9ee545f).
 
-- [`audio\dsp\randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11758)
+- [`audio\dsp\randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8706)
 
   Кумулятивная function распределения случайных чисел Райса-К
 
-  **Форма вызова [`randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11758):**
+  **Форма вызова [`randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8706):**
 
   ```lm2
   audio\dsp\liquid_dsp\randricekf_cdf(input__x input__K input__omega)
@@ -330,11 +330,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7e0f30b3fde2b9ae).
 
-- [`audio\dsp\randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11768)
+- [`audio\dsp\randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8716)
 
   function распределения вероятностей случайных чисел Rice-K f(x) = (x/sigma^2) exp{ -(x^2+s^2)/(2sigma^2) } I0( x s / sigma^2 ) где s = sqrt( omega*K/(K+1) ) sigma = sqrt(0.5 omega/(K+1)) и K = parameter формы omega = parameter распространения I0 = модифицированная function Бесселя первого рода x >= 0
 
-  **Форма вызова [`randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11768):**
+  **Форма вызова [`randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8716):**
 
   ```lm2
   audio\dsp\liquid_dsp\randricekf_pdf(input__x input__K input__omega)
@@ -346,11 +346,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_df26af60b1a4c838).
 
-- [`audio\dsp\randuf`](../../docs/core_catalog/bindings/audio.lm2#L11446)
+- [`audio\dsp\randuf`](../../docs/core_catalog/bindings/audio.lm2#L8394)
 
   Равномерный генератор случайных чисел с произвольными границами, [a,b)
 
-  **Форма вызова [`randuf`](../../docs/core_catalog/bindings/audio.lm2#L11446):**
+  **Форма вызова [`randuf`](../../docs/core_catalog/bindings/audio.lm2#L8394):**
 
   ```lm2
   audio\dsp\liquid_dsp\randuf(input__a input__b)
@@ -362,11 +362,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6be4c30cb94a7124).
 
-- [`audio\dsp\randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11782)
+- [`audio\dsp\randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8730)
 
   кумулятивная function распределения равномерного случайного числа
 
-  **Форма вызова [`randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11782):**
+  **Форма вызова [`randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8730):**
 
   ```lm2
   audio\dsp\liquid_dsp\randuf_cdf(input__x input__a input__b)
@@ -378,11 +378,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_97d54f39ace981cd).
 
-- [`audio\dsp\randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11790)
+- [`audio\dsp\randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8738)
 
   function распределения вероятностей равномерного случайного числа
 
-  **Форма вызова [`randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11790):**
+  **Форма вызова [`randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8738):**
 
   ```lm2
   audio\dsp\liquid_dsp\randuf_pdf(input__x input__a input__b)
@@ -394,11 +394,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8dba88d10d49a849).
 
-- [`audio\dsp\randweibf`](../../docs/core_catalog/bindings/audio.lm2#L11481)
+- [`audio\dsp\randweibf`](../../docs/core_catalog/bindings/audio.lm2#L8429)
 
   Weibull f(x) = (a/b) (x/b)^(a-1) exp{ -(x/b)^a } где a = альфа: parameter формы b = бета: parameter масштабирования g = гамма: parameter местоположения (порога)
 
-  **Форма вызова [`randweibf`](../../docs/core_catalog/bindings/audio.lm2#L11481):**
+  **Форма вызова [`randweibf`](../../docs/core_catalog/bindings/audio.lm2#L8429):**
 
   ```lm2
   audio\dsp\liquid_dsp\randweibf(input__alpha input__beta input__gamma)
@@ -410,11 +410,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f4b1fc66dc08663e).
 
-- [`audio\dsp\randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11806)
+- [`audio\dsp\randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8754)
 
   Кумулятивная function распределения случайных чисел Вейбулла
 
-  **Форма вызова [`randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11806):**
+  **Форма вызова [`randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8754):**
 
   ```lm2
   audio\dsp\liquid_dsp\randweibf_cdf(input__x input__a input__b input__g)
@@ -426,11 +426,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c726a7c44a7f4cfa).
 
-- [`audio\dsp\randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11815)
+- [`audio\dsp\randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8763)
 
   function распределения вероятностей случайных чисел Вейбулла
 
-  **Форма вызова [`randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11815):**
+  **Форма вызова [`randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8763):**
 
   ```lm2
   audio\dsp\liquid_dsp\randweibf_pdf(input__x input__a input__b input__g)
@@ -450,11 +450,11 @@
 | `_q` | Объект обработки с текущими настройками и историей; `copy` получает исходный объект, `reset` сбрасывает его состояние. |
 | `_noise_floor`, `_snr` | Уровень шума и отношение сигнал/шум в dB для модели AWGN-канала. |
 
-- [`audio\dsp\channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L13005)
+- [`audio\dsp\channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L11673)
 
   Включить аддитивное ухудшение белого гауссовского шума
 
-  **Форма вызова [`channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L13005):**
+  **Форма вызова [`channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L11673):**
 
   ```lm2
   audio\dsp\liquid_dsp\channel_cccf_add_awgn(input__q input__noise_floor input__snr)
@@ -476,11 +476,11 @@
 | `_fc`, `_bw`, `_as` | Частота/полоса нормированы к частоте дискретизации; подавление `_as`/`_As` и неравномерность `_ap` задаются в dB. |
 | `_scale` | Множитель выходных отсчётов: значение для `set_scale`, место для результата `get_scale`. |
 
-- [`audio\dsp\dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4943)
+- [`audio\dsp\dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6102)
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова [`dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4943):**
+  **Форма вызова [`dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6102):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_copy(input__q)
@@ -492,11 +492,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_265081667e7a9401).
 
-- [`audio\dsp\dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L27703)
+- [`audio\dsp\dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25967)
 
   Создайте object цифрового синтезатора
 
-  **Форма вызова [`dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L27703):**
+  **Форма вызова [`dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25967):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_create(input__num_stages input__fc input__bw input__as)
@@ -508,11 +508,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_dd98602e11a7fc5c).
 
-- [`audio\dsp\dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4963)
+- [`audio\dsp\dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6122)
 
   Уничтожить object цифрового синтезатора
 
-  **Форма вызова [`dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4963):**
+  **Форма вызова [`dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6122):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_destroy(input__q)
@@ -524,11 +524,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b0bf688d83e5f94d).
 
-- [`audio\dsp\dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L4991)
+- [`audio\dsp\dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L6150)
 
   Получить количество состояний полузоны в object DDS.
 
-  **Форма вызова [`dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L4991):**
+  **Форма вызова [`dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L6150):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_get_num_stages(input__q)
@@ -540,11 +540,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9f13e642e4f943d1).
 
-- [`audio\dsp\dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13311)
+- [`audio\dsp\dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L11994)
 
   Получите выходное масштабирование для синтезатора
 
-  **Форма вызова [`dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13311):**
+  **Форма вызова [`dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L11994):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_get_scale(input__q input__scale)
@@ -556,11 +556,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5881669189f0de50).
 
-- [`audio\dsp\dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4969)
+- [`audio\dsp\dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6128)
 
   Распечатать внутренние данные object синтезатора
 
-  **Форма вызова [`dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4969):**
+  **Форма вызова [`dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6128):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_print(input__q)
@@ -572,11 +572,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d620c9addccde652).
 
-- [`audio\dsp\dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4975)
+- [`audio\dsp\dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6134)
 
   Сбросить внутренние параметры object синтезатора
 
-  **Форма вызова [`dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4975):**
+  **Форма вызова [`dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6134):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_reset(input__q)
@@ -588,11 +588,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_56fbea64bfa8b133).
 
-- [`audio\dsp\dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13283)
+- [`audio\dsp\dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L11966)
 
   Установить масштабирование вывода для синтезатора
 
-  **Форма вызова [`dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13283):**
+  **Форма вызова [`dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L11966):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_set_scale(input__q input__scale)
@@ -609,11 +609,11 @@
 
 **Аргументы:** `_q` — Объект обработки с текущими настройками и историей; `copy` получает исходный объект, `reset` сбрасывает его состояние.
 
-- [`audio\dsp\modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L8067)
+- [`audio\dsp\modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L28261)
 
   Сгенерируйте случайный символ для модуляции
 
-  **Форма вызова [`modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L8067):**
+  **Форма вызова [`modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L28261):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_gen_rand_sym(input__q)
@@ -625,11 +625,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e0b33ad8a211e736).
 
-- [`audio\dsp\modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L8143)
+- [`audio\dsp\modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L28347)
 
   Сгенерируйте случайный символ для модуляции
 
-  **Форма вызова [`modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L8143):**
+  **Форма вызова [`modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L28347):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_gen_rand_sym(input__q)
@@ -653,11 +653,11 @@
 | `_buf`, `_num_samples` | Выходной буфер из `_num_samples` комплексных отсчётов суммарного сигнала. |
 | `_userdata`, `_callback` | Пользовательский генератор отсчётов и передаваемые ему данные. |
 
-- [`audio\dsp\msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L18903)
+- [`audio\dsp\msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L18048)
 
   Добавить чириканье в генератор сигналов, возвращающее идентификатор сигнала _single: запустить одиночный чириканье? или неоднократно
 
-  **Форма вызова [`msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L18903):**
+  **Форма вызова [`msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L18048):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_chirp(input__q input__fc input__bw input__gain input__duration input__negate input__repeat)
@@ -669,11 +669,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_70ae7286f01fb731).
 
-- [`audio\dsp\msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L18989)
+- [`audio\dsp\msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L18134)
 
   Добавить источник сигнала модема с частотной манипуляцией, возвращающий идентификатор сигнала
 
-  **Форма вызова [`msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L18989):**
+  **Форма вызова [`msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L18134):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_fsk(input__q input__fc input__bw input__gain input__m input__k)
@@ -685,11 +685,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_70c13d2ac97b678c).
 
-- [`audio\dsp\msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18968)
+- [`audio\dsp\msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18113)
 
   Добавьте источник сигнала модема GMSK, возвращающий идентификатор сигнала.
 
-  **Форма вызова [`msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18968):**
+  **Форма вызова [`msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18113):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_gmsk(input__q input__fc input__bw input__gain input__m input__bt)
@@ -701,11 +701,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0d0b5d16949eacce).
 
-- [`audio\dsp\msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L18926)
+- [`audio\dsp\msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L18071)
 
   Добавить источник сигнала модема, возвращая идентификатор сигнала
 
-  **Форма вызова [`msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L18926):**
+  **Форма вызова [`msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L18071):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_modem(input__q input__fc input__bw input__gain input__ms input__m input__beta)
@@ -717,11 +717,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_45430c49b2886ff1).
 
-- [`audio\dsp\msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L18871)
+- [`audio\dsp\msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L18016)
 
   Добавьте источник шума в генератор сигналов, возвращая идентификатор сигнала _nstd: ...
 
-  **Форма вызова [`msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L18871):**
+  **Форма вызова [`msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L18016):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_noise(input__q input__fc input__bw input__gain)
@@ -733,11 +733,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_79f459164369ee09).
 
-- [`audio\dsp\msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L18880)
+- [`audio\dsp\msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L18025)
 
   Добавить тон в генератор сигналов, возвращая идентификатор сигнала
 
-  **Форма вызова [`msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L18880):**
+  **Форма вызова [`msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L18025):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_tone(input__q input__fc input__bw input__gain)
@@ -749,11 +749,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_126058dda8bcca07).
 
-- [`audio\dsp\msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L18947)
+- [`audio\dsp\msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L18092)
 
   Добавить пользовательский генератор сигналов
 
-  **Форма вызова [`msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L18947):**
+  **Форма вызова [`msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L18092):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_user(input__q input__fc input__bw input__gain input__userdata input__callback)
@@ -765,11 +765,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_06a5031f69cb40d4).
 
-- [`audio\dsp\msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8290)
+- [`audio\dsp\msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28524)
 
   Рекурсивно копировать object, включая все внутренние object и состояние.
 
-  **Форма вызова [`msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8290):**
+  **Форма вызова [`msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28524):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_copy(input__q)
@@ -781,11 +781,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_52c5d65ba1ef6d4a).
 
-- [`audio\dsp\msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L28606)
+- [`audio\dsp\msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L27065)
 
   Создайте object msource, указав parameter канализатора.
 
-  **Форма вызова [`msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L28606):**
+  **Форма вызова [`msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L27065):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_create(input__M input__m input__as)
@@ -797,11 +797,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a6709f85606b038b).
 
-- [`audio\dsp\msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29578)
+- [`audio\dsp\msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29175)
 
   Создайте object msource по умолчанию с parameter по умолчанию: M = 1200, m = 4, as = 60.
 
-  **Форма вызова [`msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29578):**
+  **Форма вызова [`msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29175):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_create_default()
@@ -813,11 +813,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cf44627abb5e2c56).
 
-- [`audio\dsp\msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8310)
+- [`audio\dsp\msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28534)
 
   Уничтожить object msource
 
-  **Форма вызова [`msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8310):**
+  **Форма вызова [`msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28534):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_destroy(input__q)
@@ -829,11 +829,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2c6bd669476a3d25).
 
-- [`audio\dsp\msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L19002)
+- [`audio\dsp\msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L18147)
 
   Отключить источник сигнала с определенным идентификатором
 
-  **Форма вызова [`msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L19002):**
+  **Форма вызова [`msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L18147):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_disable(input__q input__id)
@@ -845,11 +845,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_888b9ac4b8bf5f10).
 
-- [`audio\dsp\msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L19009)
+- [`audio\dsp\msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L18154)
 
   Включить источник сигнала с определенным идентификатором
 
-  **Форма вызова [`msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L19009):**
+  **Форма вызова [`msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L18154):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_enable(input__q input__id)
@@ -861,11 +861,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_605fe3e918a63f23).
 
-- [`audio\dsp\msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19075)
+- [`audio\dsp\msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18205)
 
   Получить offset несущей для сигнала _fc: нормализованное offset несущей частоты.
 
-  **Форма вызова [`msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19075):**
+  **Форма вызова [`msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18205):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_get_frequency(input__q input__id input__dphi)
@@ -877,11 +877,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_dc23c95a047de57e).
 
-- [`audio\dsp\msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L19089)
+- [`audio\dsp\msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L18219)
 
   Получить усиление в децибелах по сигналу
 
-  **Форма вызова [`msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L19089):**
+  **Форма вызова [`msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L18219):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_get_gain(input__q input__id input__gain)
@@ -893,11 +893,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1b670a72bee5c138).
 
-- [`audio\dsp\msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L8300)
+- [`audio\dsp\msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L28556)
 
   Получить количество сэмплов, сгенерированных object на данный момент. _return: количество сгенерированных сэмплов во временной области.
 
-  **Форма вызова [`msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L8300):**
+  **Форма вызова [`msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L28556):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_get_num_samples(input__q)
@@ -909,11 +909,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2152903379d67d4d).
 
-- [`audio\dsp\msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L19031)
+- [`audio\dsp\msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L18234)
 
   Получить количество образцов, сгенерированных конкретным источником на данный момент
 
-  **Форма вызова [`msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L19031):**
+  **Форма вызова [`msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L18234):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_get_num_samples_source(input__q input__id input__num_samples)
@@ -925,11 +925,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f2eae4716152e4fe).
 
-- [`audio\dsp\msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L8316)
+- [`audio\dsp\msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L28540)
 
   Распечатать object msource
 
-  **Форма вызова [`msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L8316):**
+  **Форма вызова [`msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L28540):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_print(input__q)
@@ -941,11 +941,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a9e5864d25758cae).
 
-- [`audio\dsp\msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L19016)
+- [`audio\dsp\msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L18161)
 
   Удалить сигнал с определенным идентификатором, вернув 0 в случае успеха.
 
-  **Форма вызова [`msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L19016):**
+  **Форма вызова [`msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L18161):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_remove(input__q input__id)
@@ -957,11 +957,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bfc7ae33594d8b05).
 
-- [`audio\dsp\msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8322)
+- [`audio\dsp\msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28546)
 
   Сбросить object msource
 
-  **Форма вызова [`msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8322):**
+  **Форма вызова [`msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28546):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_reset(input__q)
@@ -973,11 +973,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3359379434d7dab7).
 
-- [`audio\dsp\msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19046)
+- [`audio\dsp\msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18176)
 
   Установите offset несущей для сигнала _fc : нормализованное offset несущей частоты, -0.5 <= _fc <= 0.5
 
-  **Форма вызова [`msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19046):**
+  **Форма вызова [`msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18176):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_set_frequency(input__q input__id input__dphi)
@@ -989,11 +989,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_384375ed75061c17).
 
-- [`audio\dsp\msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L19060)
+- [`audio\dsp\msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L18190)
 
   Установить усиление сигнала в децибелах
 
-  **Форма вызова [`msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L19060):**
+  **Форма вызова [`msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L18190):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_set_gain(input__q input__id input__gain)
@@ -1005,11 +1005,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_06ec6e00d2750e3b).
 
-- [`audio\dsp\msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L19104)
+- [`audio\dsp\msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L18249)
 
   Записать блок выборок в output buffer
 
-  **Форма вызова [`msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L19104):**
+  **Форма вызова [`msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L18249):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_write_samples(input__q input__buf input__buf_len)
@@ -1033,11 +1033,11 @@
 | `_s`, `_c` | Места для синуса и косинуса текущей фазы. |
 | `_bw`, `_type` | Полоса PLL и тип генератора NCO. |
 
-- [`audio\dsp\nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19346)
+- [`audio\dsp\nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18468)
 
   Отрегулируйте частоту object nco с помощью размера шага в радианах на выборку.
 
-  **Форма вызова [`nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19346):**
+  **Форма вызова [`nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18468):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_adjust_frequency(input__q input__step)
@@ -1049,11 +1049,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4010f8e8c451c456).
 
-- [`audio\dsp\nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L19302)
+- [`audio\dsp\nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L18424)
 
   Отрегулируйте фазу object nco на шаг \(\Delta \phi\) радиан.
 
-  **Форма вызова [`nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L19302):**
+  **Форма вызова [`nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L18424):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_adjust_phase(input__q input__dphi)
@@ -1065,11 +1065,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ac6ef58d711f0fb9).
 
-- [`audio\dsp\nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L19373)
+- [`audio\dsp\nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L18547)
 
   Вычислите комплексный экспоненциальный выходной сигнал с учетом внутренней фазы
 
-  **Форма вызова [`nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L19373):**
+  **Форма вызова [`nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L18547):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_cexpf(input__q input__y)
@@ -1081,11 +1081,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fa653f01b8113871).
 
-- [`audio\dsp\nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8675)
+- [`audio\dsp\nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28990)
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова [`nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8675):**
+  **Форма вызова [`nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28990):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_copy(input__q)
@@ -1097,11 +1097,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e2b1f4bb1c02955f).
 
-- [`audio\dsp\nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L8685)
+- [`audio\dsp\nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L29001)
 
   Вычислите выходной косинус, учитывая внутреннюю фазу
 
-  **Форма вызова [`nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L8685):**
+  **Форма вызова [`nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L29001):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_cos(input__q)
@@ -1113,11 +1113,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cb51f836f0a7b936).
 
-- [`audio\dsp\nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L7861)
+- [`audio\dsp\nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L10587)
 
   Создайте object nco с фазой с фиксированной или с плавающей запятой.
 
-  **Форма вызова [`nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L7861):**
+  **Форма вызова [`nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L10587):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_create(input__type)
@@ -1129,11 +1129,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2cdf380984b5b252).
 
-- [`audio\dsp\nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8713)
+- [`audio\dsp\nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29033)
 
   Уничтожить object nco, освободив всю внутренне выделенную memory.
 
-  **Форма вызова [`nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8713):**
+  **Форма вызова [`nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29033):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_destroy(input__q)
@@ -1145,11 +1145,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1e4b58c10cd74213).
 
-- [`audio\dsp\nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L8691)
+- [`audio\dsp\nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L29008)
 
   Получить частоту object nco в радианах на выборку
 
-  **Форма вызова [`nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L8691):**
+  **Форма вызова [`nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L29008):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_get_frequency(input__q)
@@ -1161,11 +1161,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a3e718ea2fe799b2).
 
-- [`audio\dsp\nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L8697)
+- [`audio\dsp\nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L29015)
 
   Получить фазу object nco в радианах
 
-  **Форма вызова [`nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L8697):**
+  **Форма вызова [`nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L29015):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_get_phase(input__q)
@@ -1177,11 +1177,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_897618694965e4d4).
 
-- [`audio\dsp\nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19430)
+- [`audio\dsp\nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18534)
 
   Получить частоту object nco как долю частоты дискретизации (n/m)
 
-  **Форма вызова [`nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19430):**
+  **Форма вызова [`nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18534):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_get_vcodirect_frequency(input__q input__n input__m)
@@ -1193,11 +1193,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_27587cacfa802ec4).
 
-- [`audio\dsp\nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L19391)
+- [`audio\dsp\nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L18565)
 
   Поворот входного вектора вниз на угол NCO (шаг). Обратите внимание, что это *действительно* регулирует внутреннюю фазу по мере того, как сигнал проходит через каждую входную выборку.
 
-  **Форма вызова [`nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L19391):**
+  **Форма вызова [`nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L18565):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_mix_block_down(input__q input__x input__y input__n)
@@ -1209,11 +1209,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cb57942dc90471f8).
 
-- [`audio\dsp\nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L19401)
+- [`audio\dsp\nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L18575)
 
   Поворот входного вектора вверх на угол NCO (шаг). Обратите внимание, что это *действительно* регулирует внутреннюю фазу по мере того, как сигнал проходит через каждую входную выборку.
 
-  **Форма вызова [`nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L19401):**
+  **Форма вызова [`nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L18575):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_mix_block_up(input__q input__x input__y input__n)
@@ -1225,11 +1225,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7e10d1ce50114d40).
 
-- [`audio\dsp\nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L19269)
+- [`audio\dsp\nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L18497)
 
   Поверните входной образец вниз на угол nco. Обратите внимание, что это не регулирует внутреннюю фазу или частоту.
 
-  **Форма вызова [`nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L19269):**
+  **Форма вызова [`nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L18497):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_mix_down(input__q input__x input__y)
@@ -1241,11 +1241,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bec9da87d1798685).
 
-- [`audio\dsp\nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L19277)
+- [`audio\dsp\nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L18505)
 
   Поверните входной образец вверх на угол nco. Обратите внимание, что это не регулирует внутреннюю фазу или частоту.
 
-  **Форма вызова [`nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L19277):**
+  **Форма вызова [`nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L18505):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_mix_up(input__q input__x input__y)
@@ -1257,11 +1257,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a8fb1683cf4a1e4c).
 
-- [`audio\dsp\nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L19290)
+- [`audio\dsp\nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L18412)
 
   Установите полосу пропускания внутренней системы фазовой автоподстройки частоты
 
-  **Форма вызова [`nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L19290):**
+  **Форма вызова [`nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L18412):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(input__q input__bw)
@@ -1273,11 +1273,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7530c861ac4d0567).
 
-- [`audio\dsp\nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L19310)
+- [`audio\dsp\nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L18432)
 
   Шаг внутренней фазовой автоподстройки частоты с учетом входной фазовой ошибки, регулировка внутренней фазы и частоты пропорциональны коэффициентам, определяемым внутренней полосой пропускания PLL
 
-  **Форма вызова [`nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L19310):**
+  **Форма вызова [`nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L18432):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_pll_step(input__q input__dphi)
@@ -1289,11 +1289,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_de8ecb6301b620ef).
 
-- [`audio\dsp\nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L8719)
+- [`audio\dsp\nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29040)
 
   Распечатать внутренние данные object nco на стандартный вывод
 
-  **Форма вызова [`nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L8719):**
+  **Форма вызова [`nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29040):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_print(input__q)
@@ -1305,11 +1305,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_123c197e5b041b5f).
 
-- [`audio\dsp\nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8725)
+- [`audio\dsp\nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29047)
 
   Установите фазу/частоту на ноль и сбросьте состояние фильтра фазовой автоподстройки частоты.
 
-  **Форма вызова [`nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8725):**
+  **Форма вызова [`nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29047):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_reset(input__q)
@@ -1321,11 +1321,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5e022edbff768880).
 
-- [`audio\dsp\nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19322)
+- [`audio\dsp\nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18444)
 
   Установить частоту object nco в радианах на выборку
 
-  **Форма вызова [`nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19322):**
+  **Форма вызова [`nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18444):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_set_frequency(input__q input__dtheta)
@@ -1337,11 +1337,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f1912c654488865d).
 
-- [`audio\dsp\nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L19334)
+- [`audio\dsp\nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L18456)
 
   Установить фазу object nco в радианах
 
-  **Форма вызова [`nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L19334):**
+  **Форма вызова [`nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L18456):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_set_phase(input__q input__phi)
@@ -1353,11 +1353,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3135db85870c62b4).
 
-- [`audio\dsp\nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19360)
+- [`audio\dsp\nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18482)
 
   Установите частоту object nco как долю частоты дискретизации (n/m)
 
-  **Форма вызова [`nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19360):**
+  **Форма вызова [`nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18482):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_set_vcodirect_frequency(input__q input__n input__m)
@@ -1369,11 +1369,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c8aaea2d42896f2e).
 
-- [`audio\dsp\nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L8703)
+- [`audio\dsp\nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L29022)
 
   Вычислите синусоидальный выход, учитывая внутреннюю фазу
 
-  **Форма вызова [`nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L8703):**
+  **Форма вызова [`nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L29022):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_sin(input__q)
@@ -1385,11 +1385,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c891eabcb7292a43).
 
-- [`audio\dsp\nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L19416)
+- [`audio\dsp\nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L18520)
 
   Вычислите синусоидальные и косинусоидальные выходные данные, учитывая внутреннюю фазу
 
-  **Форма вызова [`nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L19416):**
+  **Форма вызова [`nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L18520):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_sincos(input__q input__s input__c)
@@ -1401,11 +1401,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e17837d3a214d2ad).
 
-- [`audio\dsp\nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L8731)
+- [`audio\dsp\nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L29054)
 
   Увеличение фазы на внутренний шаг фазы (частота)
 
-  **Форма вызова [`nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L8731):**
+  **Форма вызова [`nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L29054):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_step(input__q)
@@ -1477,11 +1477,11 @@
 | `_bw` | Нормированная полоса сигнала для `symstreamr`. |
 | `_buf`, `_buf_len` | Выходной буфер и число записываемых комплексных отсчётов. |
 
-- [`audio\dsp\symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10711)
+- [`audio\dsp\symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31832)
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
-  **Форма вызова [`symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10711):**
+  **Форма вызова [`symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31832):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_copy(input__q)
@@ -1493,11 +1493,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_701751f6fdf59885).
 
-- [`audio\dsp\symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29588)
+- [`audio\dsp\symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29185)
 
   Создайте object symstream с parameter по умолчанию. Это эквивалентно вызову method create_linear() с _ftype=LIQUID_FIRFILT_ARKAISER, _k=2, _m=7, _beta=0.3 и _ms=LIQUID_MODEM_QPSK.
 
-  **Форма вызова [`symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29588):**
+  **Форма вызова [`symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29185):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_create()
@@ -1509,11 +1509,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e9f0181235feda25).
 
-- [`audio\dsp\symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L23249)
+- [`audio\dsp\symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L17096)
 
   Создайте object symstream с линейной модуляцией
 
-  **Форма вызова [`symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L23249):**
+  **Форма вызова [`symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L17096):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_create_linear(input__ftype input__k input__m input__beta input__ms)
@@ -1525,11 +1525,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1b390c3189b58733).
 
-- [`audio\dsp\symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10753)
+- [`audio\dsp\symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31864)
 
   Уничтожить object symstream, освободив всю внутреннюю memory
 
-  **Форма вызова [`symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10753):**
+  **Форма вызова [`symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31864):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_destroy(input__q)
@@ -1541,11 +1541,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_10afbf820470c5a6).
 
-- [`audio\dsp\symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L10731)
+- [`audio\dsp\symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L31842)
 
   Получить коэффициент избыточной полосы пропускания внутреннего фильтра
 
-  **Форма вызова [`symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L10731):**
+  **Форма вызова [`symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L31842):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_beta(input__q)
@@ -1557,11 +1557,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_db8b84053d6c0576).
 
-- [`audio\dsp\symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10787)
+- [`audio\dsp\symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31898)
 
   Получить задержку в образцах
 
-  **Форма вызова [`symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10787):**
+  **Форма вызова [`symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31898):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_delay(input__q)
@@ -1573,11 +1573,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d2bbd7a9e1610559).
 
-- [`audio\dsp\symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L10759)
+- [`audio\dsp\symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L31870)
 
   Получить type внутреннего фильтра
 
-  **Форма вызова [`symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L10759):**
+  **Форма вызова [`symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L31870):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_ftype(input__q)
@@ -1589,11 +1589,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_24226fb48f568cfc).
 
-- [`audio\dsp\symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L10737)
+- [`audio\dsp\symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L31848)
 
   Получите внутреннее линейное усиление (до интерполяции)
 
-  **Форма вызова [`symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L10737):**
+  **Форма вызова [`symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L31848):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_gain(input__q)
@@ -1605,11 +1605,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_19c7fe38c5c54e1a).
 
-- [`audio\dsp\symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L10743)
+- [`audio\dsp\symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L31854)
 
   Получите внутренние выборки для каждого символа
 
-  **Форма вызова [`symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L10743):**
+  **Форма вызова [`symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L31854):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_k(input__q)
@@ -1621,11 +1621,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1274b114570822b9).
 
-- [`audio\dsp\symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L10793)
+- [`audio\dsp\symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L31904)
 
   Получить полудлину внутреннего фильтра
 
-  **Форма вызова [`symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L10793):**
+  **Форма вызова [`symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L31904):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_m(input__q)
@@ -1637,11 +1637,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_20d8d88aa95867ce).
 
-- [`audio\dsp\symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10721)
+- [`audio\dsp\symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L31914)
 
   Получить количество сэмплов, сгенерированных object на данный момент. _return: количество сгенерированных сэмплов во временной области.
 
-  **Форма вызова [`symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10721):**
+  **Форма вызова [`symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L31914):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(input__q)
@@ -1653,11 +1653,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_767a8907903e1bea).
 
-- [`audio\dsp\symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L10765)
+- [`audio\dsp\symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L31876)
 
   Получите внутреннюю схему линейной модуляции
 
-  **Форма вызова [`symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L10765):**
+  **Форма вызова [`symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L31876):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_scheme(input__q)
@@ -1669,11 +1669,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_362a77eaeac254eb).
 
-- [`audio\dsp\symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10771)
+- [`audio\dsp\symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31882)
 
   Распечатать parameter object symstream
 
-  **Форма вызова [`symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10771):**
+  **Форма вызова [`symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31882):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_print(input__q)
@@ -1685,11 +1685,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_51bd3119bb74d3c6).
 
-- [`audio\dsp\symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10777)
+- [`audio\dsp\symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31888)
 
   Сброс внутреннего состояния симстрима
 
-  **Форма вызова [`symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10777):**
+  **Форма вызова [`symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31888):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_reset(input__q)
@@ -1701,11 +1701,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d45aa8364e0f5714).
 
-- [`audio\dsp\symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L21970)
+- [`audio\dsp\symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L25109)
 
   Установите внутреннее линейное усиление (до интерполяции)
 
-  **Форма вызова [`symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L21970):**
+  **Форма вызова [`symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L25109):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_set_gain(input__q input__gain)
@@ -1717,11 +1717,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3b59be4ef985f1b7).
 
-- [`audio\dsp\symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L21983)
+- [`audio\dsp\symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L25122)
 
   Установите внутреннюю схему линейной модуляции, оставив parameter фильтра (интерполятор) неизмененными.
 
-  **Форма вызова [`symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L21983):**
+  **Форма вызова [`symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L25122):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_set_scheme(input__q input__ms)
@@ -1733,11 +1733,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_72e31678aa5c3b4a).
 
-- [`audio\dsp\symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L21998)
+- [`audio\dsp\symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L25137)
 
   Записать блок выборок в output buffer
 
-  **Форма вызова [`symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L21998):**
+  **Форма вызова [`symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L25137):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_write_samples(input__q input__buf input__buf_len)
@@ -1749,11 +1749,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0d8cdc730ed9e88f).
 
-- [`audio\dsp\symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10804)
+- [`audio\dsp\symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31935)
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
-  **Форма вызова [`symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10804):**
+  **Форма вызова [`symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31935):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_copy(input__q)
@@ -1765,11 +1765,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2edb1fe27832901d).
 
-- [`audio\dsp\symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29598)
+- [`audio\dsp\symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29195)
 
   Создайте object symstream с parameter по умолчанию. Это эквивалентно вызову method create_linear() с _ftype=LIQUID_FIRFILT_ARKAISER, _k=2, _m=7, _beta=0.3 и _ms=LIQUID_MODEM_QPSK.
 
-  **Форма вызова [`symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29598):**
+  **Форма вызова [`symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29195):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_create()
@@ -1781,11 +1781,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_73777ff2543c7dcd).
 
-- [`audio\dsp\symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L22901)
+- [`audio\dsp\symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L16748)
 
   Создайте object symstream с линейной модуляцией
 
-  **Форма вызова [`symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L22901):**
+  **Форма вызова [`symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L16748):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_create_linear(input__ftype input__bw input__m input__beta input__ms)
@@ -1797,11 +1797,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_522ce1924bd4ec81).
 
-- [`audio\dsp\symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10842)
+- [`audio\dsp\symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31973)
 
   Уничтожить object symstream, освободив всю внутреннюю memory
 
-  **Форма вызова [`symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10842):**
+  **Форма вызова [`symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31973):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_destroy(input__q)
@@ -1813,11 +1813,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_46a59b45cbe2cf6d).
 
-- [`audio\dsp\symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L10814)
+- [`audio\dsp\symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L31945)
 
   Получить коэффициент избыточной полосы пропускания внутреннего фильтра
 
-  **Форма вызова [`symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L10814):**
+  **Форма вызова [`symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L31945):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_beta(input__q)
@@ -1829,11 +1829,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_137e50ac3234c8de).
 
-- [`audio\dsp\symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L10820)
+- [`audio\dsp\symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L31951)
 
   Получить внутреннюю полосу пропускания сигнала (скорость передачи символов)
 
-  **Форма вызова [`symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L10820):**
+  **Форма вызова [`symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L31951):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_bw(input__q)
@@ -1845,11 +1845,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3d4679293e15c875).
 
-- [`audio\dsp\symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10826)
+- [`audio\dsp\symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31957)
 
   Получить задержку в образцах
 
-  **Форма вызова [`symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10826):**
+  **Форма вызова [`symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31957):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_delay(input__q)
@@ -1861,11 +1861,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9e8dadc5951b2d36).
 
-- [`audio\dsp\symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L10848)
+- [`audio\dsp\symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L31979)
 
   Получить type внутреннего фильтра
 
-  **Форма вызова [`symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L10848):**
+  **Форма вызова [`symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L31979):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_ftype(input__q)
@@ -1877,11 +1877,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e2427cdac96173b9).
 
-- [`audio\dsp\symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L10832)
+- [`audio\dsp\symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L31963)
 
   Получите внутреннее линейное усиление (до интерполяции)
 
-  **Форма вызова [`symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L10832):**
+  **Форма вызова [`symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L31963):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_gain(input__q)
@@ -1893,11 +1893,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_869ca21f4c826d44).
 
-- [`audio\dsp\symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L10876)
+- [`audio\dsp\symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L32007)
 
   Получить полудлину внутреннего фильтра
 
-  **Форма вызова [`symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L10876):**
+  **Форма вызова [`symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L32007):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_m(input__q)
@@ -1909,11 +1909,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1bd8e93c2e4f70f5).
 
-- [`audio\dsp\symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L10854)
+- [`audio\dsp\symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L31985)
 
   Получите внутреннюю схему линейной модуляции
 
-  **Форма вызова [`symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L10854):**
+  **Форма вызова [`symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L31985):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_scheme(input__q)
@@ -1925,11 +1925,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2049ed69f5c50861).
 
-- [`audio\dsp\symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10860)
+- [`audio\dsp\symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31991)
 
   Распечатать parameter object symstream
 
-  **Форма вызова [`symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10860):**
+  **Форма вызова [`symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31991):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_print(input__q)
@@ -1941,11 +1941,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3a06c655249c5b9f).
 
-- [`audio\dsp\symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10866)
+- [`audio\dsp\symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31997)
 
   Сброс внутреннего состояния симстрима
 
-  **Форма вызова [`symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10866):**
+  **Форма вызова [`symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31997):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_reset(input__q)
@@ -1957,11 +1957,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9a07b5be203f251e).
 
-- [`audio\dsp\symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L22011)
+- [`audio\dsp\symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L25150)
 
   Установите внутреннее линейное усиление (до интерполяции)
 
-  **Форма вызова [`symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L22011):**
+  **Форма вызова [`symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L25150):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_set_gain(input__q input__gain)
@@ -1973,11 +1973,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5675237609e7c384).
 
-- [`audio\dsp\symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L22024)
+- [`audio\dsp\symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L25163)
 
   Установите внутреннюю схему линейной модуляции, оставив parameter фильтра (интерполятор) неизмененными.
 
-  **Форма вызова [`symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L22024):**
+  **Форма вызова [`symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L25163):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_set_scheme(input__q input__ms)
@@ -1989,11 +1989,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9989634be4979788).
 
-- [`audio\dsp\symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L22039)
+- [`audio\dsp\symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L25178)
 
   Записать блок выборок в output buffer
 
-  **Форма вызова [`symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L22039):**
+  **Форма вызова [`symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L25178):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_write_samples(input__q input__buf input__buf_len)
@@ -2017,9 +2017,9 @@
 | `_x`, `_y`, `_n` | Входные `_x` и выходные `_y` отсчёты; блочные формы обрабатывают `_n` элементов. |
 | `_early`, `_punctual`, `_late`, `_bandwidth` | Точки корреляции для слежения и полоса контура. |
 
-- [`audio\dsp\synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22314)
+- [`audio\dsp\synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L25430)
 
-  **Форма вызова [`synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22314):**
+  **Форма вызова [`synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L25430):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_adjust_frequency(input__q input__df)
@@ -2027,13 +2027,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6505d5451ae96667).
 
-- [`audio\dsp\synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L22324)
+- [`audio\dsp\synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L25441)
 
-  **Форма вызова [`synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L22324):**
+  **Форма вызова [`synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L25441):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_adjust_phase(input__q input__dphi)
@@ -2041,13 +2041,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d430ba30ffd31bef).
 
-- [`audio\dsp\synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L18311)
+- [`audio\dsp\synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19583)
 
-  **Форма вызова [`synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L18311):**
+  **Форма вызова [`synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19583):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_create(input__table input__length)
@@ -2059,9 +2059,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_076179db7ea01e3e).
 
-- [`audio\dsp\synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L22380)
+- [`audio\dsp\synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L25516)
 
-  **Форма вызова [`synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L22380):**
+  **Форма вызова [`synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L25516):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_despread(input__q input__x input__y)
@@ -2069,13 +2069,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fd5becd9ec4b3dc3).
 
-- [`audio\dsp\synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L22367)
+- [`audio\dsp\synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L25534)
 
-  **Форма вызова [`synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L22367):**
+  **Форма вызова [`synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L25534):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_despread_triple(input__q input__x input__early input__punctual input__late)
@@ -2083,13 +2083,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ebdda31db07f0285).
 
-- [`audio\dsp\synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11161)
+- [`audio\dsp\synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L32381)
 
-  **Форма вызова [`synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11161):**
+  **Форма вызова [`synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L32381):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_destroy(input__q)
@@ -2097,13 +2097,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f98a2720dd3d80d1).
 
-- [`audio\dsp\synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L11119)
+- [`audio\dsp\synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L32350)
 
-  **Форма вызова [`synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L11119):**
+  **Форма вызова [`synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L32350):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_get_current(input__q)
@@ -2111,15 +2111,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_81f2f42a862ae132).
 
-- [`audio\dsp\synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L11139)
+- [`audio\dsp\synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L32334)
 
   получить/установить/отрегулировать внутреннюю частоту/фазу
 
-  **Форма вызова [`synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L11139):**
+  **Форма вызова [`synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L32334):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_get_frequency(input__q)
@@ -2131,9 +2131,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ff3696ede86c925d).
 
-- [`audio\dsp\synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L11124)
+- [`audio\dsp\synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L32356)
 
-  **Форма вызова [`synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L11124):**
+  **Форма вызова [`synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L32356):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_get_half_next(input__q)
@@ -2141,13 +2141,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b37c87948e49c220).
 
-- [`audio\dsp\synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L11129)
+- [`audio\dsp\synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L32362)
 
-  **Форма вызова [`synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L11129):**
+  **Форма вызова [`synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L32362):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_get_half_previous(input__q)
@@ -2155,13 +2155,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1eece961c44520a7).
 
-- [`audio\dsp\synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L11153)
+- [`audio\dsp\synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L32372)
 
-  **Форма вызова [`synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L11153):**
+  **Форма вызова [`synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L32372):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_get_length(input__q)
@@ -2169,13 +2169,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9067c865a3a152a9).
 
-- [`audio\dsp\synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L11144)
+- [`audio\dsp\synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L32340)
 
-  **Форма вызова [`synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L11144):**
+  **Форма вызова [`synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L32340):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_get_phase(input__q)
@@ -2183,15 +2183,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_27a0ce0b9ca2ba10).
 
-- [`audio\dsp\synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L22396)
+- [`audio\dsp\synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L25551)
 
   Поворот входного вектора вниз на угол SYNTH (шаговый ход)
 
-  **Форма вызова [`synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L22396):**
+  **Форма вызова [`synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L25551):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_mix_block_down(input__q input__x input__y input__n)
@@ -2203,11 +2203,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d7878eeb8ba6441b).
 
-- [`audio\dsp\synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L22405)
+- [`audio\dsp\synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L25561)
 
   Поворот входного вектора вверх на угол SYNTH (шаговый переход)
 
-  **Форма вызова [`synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L22405):**
+  **Форма вызова [`synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L25561):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_mix_block_up(input__q input__x input__y input__n)
@@ -2219,11 +2219,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c40e3abe15a5c743).
 
-- [`audio\dsp\synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L22277)
+- [`audio\dsp\synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L25485)
 
   Повернуть входной образец вниз на угол SYNTH (без шага)
 
-  **Форма вызова [`synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L22277):**
+  **Форма вызова [`synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L25485):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_mix_down(input__q input__x input__y)
@@ -2235,11 +2235,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4f807c8ebab2f204).
 
-- [`audio\dsp\synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L22285)
+- [`audio\dsp\synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L25494)
 
   Поворот входного образца вверх на угол SYNTH (без шага)
 
-  **Форма вызова [`synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L22285):**
+  **Форма вызова [`synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L25494):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_mix_up(input__q input__x input__y)
@@ -2251,11 +2251,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_225c0c535132791e).
 
-- [`audio\dsp\synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L22304)
+- [`audio\dsp\synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L25419)
 
   pll: петля фазовой автоподстройки частоты
 
-  **Форма вызова [`synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L22304):**
+  **Форма вызова [`synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L25419):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_pll_set_bandwidth(input__q input__bandwidth)
@@ -2267,9 +2267,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_be396e3e48fa6905).
 
-- [`audio\dsp\synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L22330)
+- [`audio\dsp\synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L25448)
 
-  **Форма вызова [`synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L22330):**
+  **Форма вызова [`synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L25448):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_pll_step(input__q input__dphi)
@@ -2277,13 +2277,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_991e2bef8720deb6).
 
-- [`audio\dsp\synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11166)
+- [`audio\dsp\synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L32387)
 
-  **Форма вызова [`synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11166):**
+  **Форма вызова [`synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L32387):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_reset(input__q)
@@ -2291,13 +2291,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_139857a04cf68e35).
 
-- [`audio\dsp\synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22340)
+- [`audio\dsp\synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L25459)
 
-  **Форма вызова [`synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22340):**
+  **Форма вызова [`synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L25459):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_set_frequency(input__q input__f)
@@ -2305,13 +2305,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c79a49a7eeadea24).
 
-- [`audio\dsp\synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L22350)
+- [`audio\dsp\synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L25470)
 
-  **Форма вызова [`synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L22350):**
+  **Форма вызова [`synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L25470):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_set_phase(input__q input__phi)
@@ -2319,13 +2319,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_162f982009e03459).
 
-- [`audio\dsp\synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L22292)
+- [`audio\dsp\synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L25502)
 
-  **Форма вызова [`synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L22292):**
+  **Форма вызова [`synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L25502):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_spread(input__q input__x input__y)
@@ -2333,13 +2333,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5971fa78604f2cf1).
 
-- [`audio\dsp\synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L11171)
+- [`audio\dsp\synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L32393)
 
-  **Форма вызова [`synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L11171):**
+  **Форма вызова [`synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L32393):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_step(input__q)
@@ -2347,7 +2347,7 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Источник: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c8affb4340ba1f03).
 

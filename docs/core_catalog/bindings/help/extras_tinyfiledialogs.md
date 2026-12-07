@@ -41,7 +41,7 @@ wcscat(lBuffer, lWcharBuff);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-**Call shape [`tinyfd_beep`](../ui.lm2#L12145):**
+**Call shape [`tinyfd_beep`](../ui.lm2#L14210):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_beep()
@@ -59,10 +59,12 @@ Source: [tinyfiledialogs.h:120](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aDefaultHexRGB` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Initial color as a hexadecimal RGB string such as "#FF0000"; when absent, aDefaultRGB supplies the initial color. |
-| `aDefaultRGB` | `c.lmx_extras_tinyfiledialogs_unsigned_char_readonly_3_d24c71477d` | [in] Three initial color bytes in red, green, blue order, used when aDefaultHexRGB is absent. This array may also be used as aoResultRGB. |
-| `aoResultRGB` | `c.lmx_extras_tinyfiledialogs_unsigned_char_3_fa1e07b7b1` | [out] Output array of three bytes receiving the accepted color in red, green, blue order. |
+| `aTitle` | `const_char_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aDefaultHexRGB` | `const_char_ptr` | [in] Initial color as a hexadecimal RGB string such as "#FF0000"; when absent, aDefaultRGB supplies the initial color. |
+| `aDefaultRGB` | `const_uchar_array_3_parameter` | [in] Three initial color bytes in red, green, blue order, used when aDefaultHexRGB is absent. This array may also be used as aoResultRGB. |
+| `aoResultRGB` | `uchar_array_3_parameter` | [out] Output array of three bytes receiving the accepted color in red, green, blue order. |
+
+**LMX result type:** `@char`.
 
 ```c
 char * tinyfd_colorChooser ( char const * aTitle , char const * aDefaultHexRGB , unsigned char const aDefaultRGB [ 3 ] , unsigned char aoResultRGB [ 3 ] )
@@ -92,7 +94,7 @@ if (!lTheHexColor)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-**Call shape [`tinyfd_colorChooser`](../ui.lm2#L12044):**
+**Call shape [`tinyfd_colorChooser`](../ui.lm2#L14044):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
@@ -110,10 +112,12 @@ Source: [tinyfiledialogs.h:175](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Reserved dialog-title parameter; this Windows color dialog does not display it. "tinyfd_query" still requests backend information. |
-| `aDefaultHexRGB` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Initial color as a hexadecimal RGB string such as "#FF0000"; when absent, aDefaultRGB supplies the initial color. |
-| `aDefaultRGB` | `c.lmx_extras_tinyfiledialogs_unsigned_char_readonly_3_d24c71477d` | [in] Three initial color bytes in red, green, blue order, used when aDefaultHexRGB is absent. This array may also be used as aoResultRGB. |
-| `aoResultRGB` | `c.lmx_extras_tinyfiledialogs_unsigned_char_3_fa1e07b7b1` | [out] Output array of three bytes receiving the accepted color in red, green, blue order. |
+| `aTitle` | `const_wchar_t_ptr` | [in] Reserved dialog-title parameter; this Windows color dialog does not display it. "tinyfd_query" still requests backend information. |
+| `aDefaultHexRGB` | `const_wchar_t_ptr` | [in] Initial color as a hexadecimal RGB string such as "#FF0000"; when absent, aDefaultRGB supplies the initial color. |
+| `aDefaultRGB` | `const_uchar_array_3_parameter` | [in] Three initial color bytes in red, green, blue order, used when aDefaultHexRGB is absent. This array may also be used as aoResultRGB. |
+| `aoResultRGB` | `uchar_array_3_parameter` | [out] Output array of three bytes receiving the accepted color in red, green, blue order. |
+
+**LMX result type:** `@wchar_t`.
 
 ```c
 wchar_t * tinyfd_colorChooserW ( wchar_t const * aTitle , wchar_t const * aDefaultHexRGB , unsigned char const aDefaultRGB [ 3 ] , unsigned char aoResultRGB [ 3 ] )
@@ -143,7 +147,7 @@ if (!lTheHexColor)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-**Call shape [`tinyfd_colorChooserW`](../ui.lm2#L12133):**
+**Call shape [`tinyfd_colorChooserW`](../ui.lm2#L14128):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
@@ -161,7 +165,9 @@ Source: [tinyfiledialogs.h:239](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aCharVariableName` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Name of the global string to read: "tinyfd_version", "tinyfd_needs", or "tinyfd_response". |
+| `aCharVariableName` | `const_char_ptr` | [in] Name of the global string to read: "tinyfd_version", "tinyfd_needs", or "tinyfd_response". |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 char const * tinyfd_getGlobalChar ( char const * aCharVariableName )
@@ -171,7 +177,7 @@ char const * tinyfd_getGlobalChar ( char const * aCharVariableName )
 
 **Native result:** `char const *`.
 
-**Call shape [`tinyfd_getGlobalChar`](../ui.lm2#L11826):**
+**Call shape [`tinyfd_getGlobalChar`](../ui.lm2#L13851):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
@@ -189,7 +195,9 @@ Source: [tinyfiledialogs.h:90](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aIntVariableName` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Name of the global integer setting: "tinyfd_verbose", "tinyfd_silent", "tinyfd_allowCursesDialogs", "tinyfd_forceConsole", or, on Windows, "tinyfd_winUtf8". |
+| `aIntVariableName` | `const_char_ptr` | [in] Name of the global integer setting: "tinyfd_verbose", "tinyfd_silent", "tinyfd_allowCursesDialogs", "tinyfd_forceConsole", or, on Windows, "tinyfd_winUtf8". |
+
+**LMX result type:** `int`.
 
 ```c
 int tinyfd_getGlobalInt ( char const * aIntVariableName )
@@ -199,7 +207,7 @@ returns -1 on error
 
 **Native result:** `int`.
 
-**Call shape [`tinyfd_getGlobalInt`](../ui.lm2#L11836):**
+**Call shape [`tinyfd_getGlobalInt`](../ui.lm2#L13862):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
@@ -217,9 +225,11 @@ Source: [tinyfiledialogs.h:92](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aMessage` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Message or prompt text displayed to the user. |
-| `aDefaultInput` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Initial input-field text. NULL selects a password field; an empty string selects an empty ordinary input field. |
+| `aTitle` | `const_char_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aMessage` | `const_char_ptr` | [in] Message or prompt text displayed to the user. |
+| `aDefaultInput` | `const_char_ptr` | [in] Initial input-field text. NULL selects a password field; an empty string selects an empty ordinary input field. |
+
+**LMX result type:** `@char`.
 
 ```c
 char * tinyfd_inputBox ( char const * aTitle , char const * aMessage , char const * aDefaultInput )
@@ -249,7 +259,7 @@ char * tinyfd_inputBox ( char const * aTitle , char const * aMessage , char cons
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-**Call shape [`tinyfd_inputBox`](../ui.lm2#L11880):**
+**Call shape [`tinyfd_inputBox`](../ui.lm2#L13909):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInput)
@@ -267,9 +277,11 @@ Source: [tinyfiledialogs.h:146](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aMessage` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Message or prompt text displayed to the user. |
-| `aDefaultInput` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Initial input-field text. NULL selects a password field; an empty string selects an empty ordinary input field. |
+| `aTitle` | `const_wchar_t_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aMessage` | `const_wchar_t_ptr` | [in] Message or prompt text displayed to the user. |
+| `aDefaultInput` | `const_wchar_t_ptr` | [in] Initial input-field text. NULL selects a password field; an empty string selects an empty ordinary input field. |
+
+**LMX result type:** `@wchar_t`.
 
 ```c
 wchar_t * tinyfd_inputBoxW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aDefaultInput )
@@ -299,7 +311,7 @@ if (lWillBeGraphicMode)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-**Call shape [`tinyfd_inputBoxW`](../ui.lm2#L11940):**
+**Call shape [`tinyfd_inputBoxW`](../ui.lm2#L13973):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultInput)
@@ -317,7 +329,9 @@ Source: [tinyfiledialogs.h:207](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aMbcsString` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Null-terminated source string in Windows MBCS to convert to UTF-16. |
+| `aMbcsString` | `const_char_ptr` | [in] Null-terminated source string in Windows MBCS to convert to UTF-16. |
+
+**LMX result type:** `@wchar_t`.
 
 ```c
 wchar_t * tinyfd_mbcsTo16 ( char const * aMbcsString )
@@ -325,7 +339,7 @@ wchar_t * tinyfd_mbcsTo16 ( char const * aMbcsString )
 
 **Native result:** `wchar_t *`.
 
-**Call shape [`tinyfd_mbcsTo16`](../ui.lm2#L11845):**
+**Call shape [`tinyfd_mbcsTo16`](../ui.lm2#L13880):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
@@ -343,7 +357,9 @@ Source: [tinyfiledialogs.h:81](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aMbcsString` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Null-terminated source string in Windows MBCS to convert to UTF-8. |
+| `aMbcsString` | `const_char_ptr` | [in] Null-terminated source string in Windows MBCS to convert to UTF-8. |
+
+**LMX result type:** `@char`.
 
 ```c
 char * tinyfd_mbcsTo8 ( char const * aMbcsString )
@@ -351,7 +367,7 @@ char * tinyfd_mbcsTo8 ( char const * aMbcsString )
 
 **Native result:** `char *`.
 
-**Call shape [`tinyfd_mbcsTo8`](../ui.lm2#L11854):**
+**Call shape [`tinyfd_mbcsTo8`](../ui.lm2#L13871):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
@@ -369,11 +385,13 @@ Source: [tinyfiledialogs.h:82](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aMessage` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Message or prompt text displayed to the user. |
-| `aDialogType` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Button arrangement: "ok", "okcancel", "yesno", or "yesnocancel". |
-| `aIconType` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Message icon: "info", "warning", "error", or "question". |
+| `aTitle` | `const_char_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aMessage` | `const_char_ptr` | [in] Message or prompt text displayed to the user. |
+| `aDialogType` | `const_char_ptr` | [in] Button arrangement: "ok", "okcancel", "yesno", or "yesnocancel". |
+| `aIconType` | `const_char_ptr` | [in] Message icon: "info", "warning", "error", or "question". |
 | `aDefaultButton` | `int` | [in] Initially selected button: 1 selects OK/Yes, 0 selects Cancel/No; in a yesnocancel dialog, 0 selects Cancel and 2 selects No. |
+
+**LMX result type:** `int`.
 
 ```c
 int tinyfd_messageBox ( char const * aTitle , char const * aMessage , char const * aDialogType , char const * aIconType , int aDefaultButton )
@@ -403,7 +421,7 @@ return has only meaning for tinyfd_query
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-**Call shape [`tinyfd_messageBox`](../ui.lm2#L12006):**
+**Call shape [`tinyfd_messageBox`](../ui.lm2#L14023):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
@@ -421,11 +439,13 @@ Source: [tinyfiledialogs.h:138](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aMessage` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Message or prompt text displayed to the user. |
-| `aDialogType` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Button arrangement: "ok", "okcancel", "yesno", or "yesnocancel". |
-| `aIconType` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Message icon: "info", "warning", "error", or "question". |
+| `aTitle` | `const_wchar_t_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aMessage` | `const_wchar_t_ptr` | [in] Message or prompt text displayed to the user. |
+| `aDialogType` | `const_wchar_t_ptr` | [in] Button arrangement: "ok", "okcancel", "yesno", or "yesnocancel". |
+| `aIconType` | `const_wchar_t_ptr` | [in] Message icon: "info", "warning", "error", or "question". |
 | `aDefaultButton` | `int` | [in] Initially selected button: 1 selects OK/Yes, 0 selects Cancel/No; in a yesnocancel dialog, 0 selects Cancel and 2 selects No. |
+
+**LMX result type:** `int`.
 
 ```c
 int tinyfd_messageBoxW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aDialogType , wchar_t const * aIconType , int aDefaultButton )
@@ -455,7 +475,7 @@ if (!lPassword) return 1;
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-**Call shape [`tinyfd_messageBoxW`](../ui.lm2#L12076):**
+**Call shape [`tinyfd_messageBoxW`](../ui.lm2#L14149):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
@@ -473,9 +493,11 @@ Source: [tinyfiledialogs.h:198](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aMessage` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Message or prompt text displayed to the user. |
-| `aIconType` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Notification icon: "info", "warning", or "error". |
+| `aTitle` | `const_char_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aMessage` | `const_char_ptr` | [in] Message or prompt text displayed to the user. |
+| `aIconType` | `const_char_ptr` | [in] Notification icon: "info", "warning", or "error". |
+
+**LMX result type:** `int`.
 
 ```c
 int tinyfd_notifyPopup ( char const * aTitle , char const * aMessage , char const * aIconType )
@@ -505,7 +527,7 @@ console mode [No]\n\
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-**Call shape [`tinyfd_notifyPopup`](../ui.lm2#L11894):**
+**Call shape [`tinyfd_notifyPopup`](../ui.lm2#L13924):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconType)
@@ -523,9 +545,11 @@ Source: [tinyfiledialogs.h:134](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aMessage` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Message or prompt text displayed to the user. |
-| `aIconType` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Notification icon: "info", "warning", or "error". |
+| `aTitle` | `const_wchar_t_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aMessage` | `const_wchar_t_ptr` | [in] Message or prompt text displayed to the user. |
+| `aIconType` | `const_wchar_t_ptr` | [in] Notification icon: "info", "warning", or "error". |
+
+**LMX result type:** `int`.
 
 ```c
 int tinyfd_notifyPopupW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aIconType )
@@ -555,7 +579,7 @@ lTheSaveFileName = tinyfd_saveFileDialogW(
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-**Call shape [`tinyfd_notifyPopupW`](../ui.lm2#L11954):**
+**Call shape [`tinyfd_notifyPopupW`](../ui.lm2#L13988):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconType)
@@ -573,12 +597,14 @@ Source: [tinyfiledialogs.h:192](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aDefaultPathAndOrFile` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
+| `aTitle` | `const_char_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aDefaultPathAndOrFile` | `const_char_ptr` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
 | `aNumOfFilterPatterns` | `int` | [in] Number of filename patterns in aFilterPatterns; 0 means no supplied patterns. |
-| `aFilterPatterns` | `c.lmx_extras_tinyfiledialogs_char_readonly_const_65b8f0a84a` | [in] Array of filename patterns used to filter the displayed files, for example "*.png" and "*.jpg". |
-| `aSingleFilterDescription` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Human-readable label for the supplied group of filename patterns. |
+| `aFilterPatterns` | `const_char_ptr_const_ptr` | [in] Array of filename patterns used to filter the displayed files, for example "*.png" and "*.jpg". |
+| `aSingleFilterDescription` | `const_char_ptr` | [in] Human-readable label for the supplied group of filename patterns. |
 | `aAllowMultipleSelects` | `int` | [in] Whether the user may select multiple files: 0 permits one file, 1 permits multiple files. Multiple returned paths are separated by \|. |
+
+**LMX result type:** `@char`.
 
 ```c
 char * tinyfd_openFileDialog ( char const * aTitle , char const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , char const * const * aFilterPatterns , char const * aSingleFilterDescription , int aAllowMultipleSelects )
@@ -608,7 +634,7 @@ lTheOpenFileName = tinyfd_openFileDialog(
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-**Call shape [`tinyfd_openFileDialog`](../ui.lm2#L12027):**
+**Call shape [`tinyfd_openFileDialog`](../ui.lm2#L14093):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
@@ -626,12 +652,14 @@ Source: [tinyfiledialogs.h:160](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aDefaultPathAndOrFile` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
+| `aTitle` | `const_wchar_t_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aDefaultPathAndOrFile` | `const_wchar_t_ptr` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
 | `aNumOfFilterPatterns` | `int` | [in] Number of filename patterns in aFilterPatterns; 0 means no supplied patterns. |
-| `aFilterPatterns` | `c.lmx_extras_tinyfiledialogs_wchar_t_readonly_const_e6ed2b7c8a` | [in] Array of filename patterns used to filter the displayed files, for example "*.png" and "*.jpg". |
-| `aSingleFilterDescription` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Human-readable label for the supplied group of filename patterns. |
+| `aFilterPatterns` | `const_wchar_t_ptr_const_ptr` | [in] Array of filename patterns used to filter the displayed files, for example "*.png" and "*.jpg". |
+| `aSingleFilterDescription` | `const_wchar_t_ptr` | [in] Human-readable label for the supplied group of filename patterns. |
 | `aAllowMultipleSelects` | `int` | [in] Whether the user may select multiple files: 0 permits one file, 1 permits multiple files. Multiple returned paths are separated by \|. |
+
+**LMX result type:** `@wchar_t`.
 
 ```c
 wchar_t * tinyfd_openFileDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , wchar_t const * const * aFilterPatterns , wchar_t const * aSingleFilterDescription , int aAllowMultipleSelects )
@@ -661,7 +689,7 @@ lTheOpenFileName = tinyfd_openFileDialogW(
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-**Call shape [`tinyfd_openFileDialogW`](../ui.lm2#L12116):**
+**Call shape [`tinyfd_openFileDialogW`](../ui.lm2#L14175):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
@@ -679,11 +707,13 @@ Source: [tinyfiledialogs.h:222](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aDefaultPathAndOrFile` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
+| `aTitle` | `const_char_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aDefaultPathAndOrFile` | `const_char_ptr` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
 | `aNumOfFilterPatterns` | `int` | [in] Number of filename patterns in aFilterPatterns; 0 means no supplied patterns. |
-| `aFilterPatterns` | `c.lmx_extras_tinyfiledialogs_char_readonly_const_65b8f0a84a` | [in] Array of filename patterns used to filter the displayed files, for example "*.png" and "*.jpg". |
-| `aSingleFilterDescription` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Human-readable label for the supplied group of filename patterns. |
+| `aFilterPatterns` | `const_char_ptr_const_ptr` | [in] Array of filename patterns used to filter the displayed files, for example "*.png" and "*.jpg". |
+| `aSingleFilterDescription` | `const_char_ptr` | [in] Human-readable label for the supplied group of filename patterns. |
+
+**LMX result type:** `@char`.
 
 ```c
 char * tinyfd_saveFileDialog ( char const * aTitle , char const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , char const * const * aFilterPatterns , char const * aSingleFilterDescription )
@@ -713,7 +743,7 @@ if (! lTheSaveFileName)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-**Call shape [`tinyfd_saveFileDialog`](../ui.lm2#L11987):**
+**Call shape [`tinyfd_saveFileDialog`](../ui.lm2#L14067):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
@@ -731,11 +761,13 @@ Source: [tinyfiledialogs.h:152](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aDefaultPathAndOrFile` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
+| `aTitle` | `const_wchar_t_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aDefaultPathAndOrFile` | `const_wchar_t_ptr` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
 | `aNumOfFilterPatterns` | `int` | [in] Number of filename patterns in aFilterPatterns; 0 means no supplied patterns. |
-| `aFilterPatterns` | `c.lmx_extras_tinyfiledialogs_wchar_t_readonly_const_e6ed2b7c8a` | [in] Array of filename patterns used to filter the displayed files, for example "*.png" and "*.jpg". |
-| `aSingleFilterDescription` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Human-readable label for the supplied group of filename patterns. |
+| `aFilterPatterns` | `const_wchar_t_ptr_const_ptr` | [in] Array of filename patterns used to filter the displayed files, for example "*.png" and "*.jpg". |
+| `aSingleFilterDescription` | `const_wchar_t_ptr` | [in] Human-readable label for the supplied group of filename patterns. |
+
+**LMX result type:** `@wchar_t`.
 
 ```c
 wchar_t * tinyfd_saveFileDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , wchar_t const * const * aFilterPatterns , wchar_t const * aSingleFilterDescription )
@@ -765,7 +797,7 @@ if (! lTheSaveFileName)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-**Call shape [`tinyfd_saveFileDialogW`](../ui.lm2#L12095):**
+**Call shape [`tinyfd_saveFileDialogW`](../ui.lm2#L14198):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
@@ -783,8 +815,10 @@ Source: [tinyfiledialogs.h:213](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aDefaultPath` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Initial directory shown in the folder-selection dialog. |
+| `aTitle` | `const_char_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aDefaultPath` | `const_char_ptr` | [in] Initial directory shown in the folder-selection dialog. |
+
+**LMX result type:** `@char`.
 
 ```c
 char * tinyfd_selectFolderDialog ( char const * aTitle , char const * aDefaultPath )
@@ -814,7 +848,7 @@ if (!lTheSelectFolderName)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-**Call shape [`tinyfd_selectFolderDialog`](../ui.lm2#L11866):**
+**Call shape [`tinyfd_selectFolderDialog`](../ui.lm2#L13893):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
@@ -832,8 +866,10 @@ Source: [tinyfiledialogs.h:170](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aDefaultPath` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Initial directory shown in the folder-selection dialog. |
+| `aTitle` | `const_wchar_t_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aDefaultPath` | `const_wchar_t_ptr` | [in] Initial directory shown in the folder-selection dialog. |
+
+**LMX result type:** `@wchar_t`.
 
 ```c
 wchar_t * tinyfd_selectFolderDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPath )
@@ -863,7 +899,7 @@ if (!lTheSelectFolderName)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-**Call shape [`tinyfd_selectFolderDialogW`](../ui.lm2#L11926):**
+**Call shape [`tinyfd_selectFolderDialogW`](../ui.lm2#L13957):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
@@ -881,8 +917,10 @@ Source: [tinyfiledialogs.h:233](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aIntVariableName` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Name of the global integer setting: "tinyfd_verbose", "tinyfd_silent", "tinyfd_allowCursesDialogs", "tinyfd_forceConsole", or, on Windows, "tinyfd_winUtf8". |
+| `aIntVariableName` | `const_char_ptr` | [in] Name of the global integer setting: "tinyfd_verbose", "tinyfd_silent", "tinyfd_allowCursesDialogs", "tinyfd_forceConsole", or, on Windows, "tinyfd_winUtf8". |
 | `aValue` | `int` | [in] New integer value to store in the setting named by aIntVariableName. |
+
+**LMX result type:** `int`.
 
 ```c
 int tinyfd_setGlobalInt ( char const * aIntVariableName , int aValue )
@@ -892,7 +930,7 @@ returns -1 on error
 
 **Native result:** `int`.
 
-**Call shape [`tinyfd_setGlobalInt`](../ui.lm2#L12057):**
+**Call shape [`tinyfd_setGlobalInt`](../ui.lm2#L14107):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_setGlobalInt(input_aIntVariableName input_aValue)
@@ -910,7 +948,9 @@ Source: [tinyfiledialogs.h:93](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aUtf16string` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Null-terminated source string in UTF-16 to convert to UTF-8. |
+| `aUtf16string` | `const_wchar_t_ptr` | [in] Null-terminated source string in UTF-16 to convert to UTF-8. |
+
+**LMX result type:** `@char`.
 
 ```c
 char * tinyfd_utf16to8 ( wchar_t const * aUtf16string )
@@ -918,7 +958,7 @@ char * tinyfd_utf16to8 ( wchar_t const * aUtf16string )
 
 **Native result:** `char *`.
 
-**Call shape [`tinyfd_utf16to8`](../ui.lm2#L11963):**
+**Call shape [`tinyfd_utf16to8`](../ui.lm2#L13997):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
@@ -936,7 +976,9 @@ Source: [tinyfiledialogs.h:84](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aUtf16string` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Null-terminated source string in UTF-16 to convert to Windows MBCS. |
+| `aUtf16string` | `const_wchar_t_ptr` | [in] Null-terminated source string in UTF-16 to convert to Windows MBCS. |
+
+**LMX result type:** `@char`.
 
 ```c
 char * tinyfd_utf16toMbcs ( wchar_t const * aUtf16string )
@@ -944,7 +986,7 @@ char * tinyfd_utf16toMbcs ( wchar_t const * aUtf16string )
 
 **Native result:** `char *`.
 
-**Call shape [`tinyfd_utf16toMbcs`](../ui.lm2#L11968):**
+**Call shape [`tinyfd_utf16toMbcs`](../ui.lm2#L14002):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
@@ -962,7 +1004,9 @@ Source: [tinyfiledialogs.h:80](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aUtf8string` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Null-terminated source string in UTF-8 to convert to UTF-16. |
+| `aUtf8string` | `const_char_ptr` | [in] Null-terminated source string in UTF-8 to convert to UTF-16. |
+
+**LMX result type:** `@wchar_t`.
 
 ```c
 wchar_t * tinyfd_utf8to16 ( char const * aUtf8string )
@@ -990,7 +1034,7 @@ wchar_t * tinyfd_utf8to16 ( char const * aUtf8string )
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-**Call shape [`tinyfd_utf8to16`](../ui.lm2#L11903):**
+**Call shape [`tinyfd_utf8to16`](../ui.lm2#L13943):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
@@ -1008,7 +1052,9 @@ Source: [tinyfiledialogs.h:83](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aUtf8string` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Null-terminated source string in UTF-8 to convert to Windows MBCS. |
+| `aUtf8string` | `const_char_ptr` | [in] Null-terminated source string in UTF-8 to convert to Windows MBCS. |
+
+**LMX result type:** `@char`.
 
 ```c
 char * tinyfd_utf8toMbcs ( char const * aUtf8string )
@@ -1018,7 +1064,7 @@ Here are some functions to help you convert between UTF-16 UTF-8 MBSC
 
 **Native result:** `char *`.
 
-**Call shape [`tinyfd_utf8toMbcs`](../ui.lm2#L11913):**
+**Call shape [`tinyfd_utf8toMbcs`](../ui.lm2#L13934):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_utf8toMbcs(input_aUtf8string)

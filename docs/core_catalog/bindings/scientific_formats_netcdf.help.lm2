@@ -4,6 +4,7 @@ C99Help_scientific_formats_netcdf:
     []char: component "scientific_formats:netcdf"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/scientific_formats_netcdf.lmx"
     []char: methodGuide "help/scientific_formats_netcdf.md#method-capi_f5aee3a7923cf9c6"
     Brief:
@@ -53,7 +54,7 @@ C99Help_scientific_formats_netcdf:
     Examples:
         usage:
             int: ncid
-            c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1: name
+            const_char_ptr: name
             @int: varidp
             return: int
             run:
@@ -68,12 +69,12 @@ C99Help_scientific_formats_netcdf:
         []char: oracle "Look up a name that is absent from a valid empty dataset and check NC_ENOTVAR."
         behavior:
             int: ncid
-            c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1: name
+            const_char_ptr: name
             @int: varidp
             return: int
             check:
                 int: input00_00 ncid
-                c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1: input00_01 name
+                const_char_ptr: input00_01 name
                 @int: input00_02 varidp
                 int: actual00 C99Help_scientific_formats_netcdf\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (-49)

@@ -12,9 +12,9 @@ IP carries individual packets; ICMP reports network errors and control events. A
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L2784) | Client/server packet transport, endpoint values and connection tokens. |
-| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L15240) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
-| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L6434) | Reliable packet delivery over UDP and connection management. |
+| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L3604) | Client/server packet transport, endpoint values and connection tokens. |
+| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L18800) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
+| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L8214) | Reliable packet delivery over UDP and connection management. |
 
 <a id="purpose-ip"></a>
 ## IP, ICMP and packets
@@ -30,11 +30,11 @@ Input handling, routing and output connect a packet to the appropriate interface
 | `ip_options`, `optlen`, `netif_hint`, `value` | Ip_options holds optlen bytes of IPv4 options. Netif_hint supplies a routing hint. Value sets the IPv6 Router Alert value. |
 | `allocator`, `ip_type`, `type` | Allocator supplies ALTCP layer creation; ip_type/type selects IPv4, IPv6, or both families. |
 
-- [`net\altcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L20461)
+- [`net\altcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L20186)
 
   **Result:** a new altcp_pcb or NULL on error
 
-  **Call shape [`altcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L20461):**
+  **Call shape [`altcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L20186):**
 
   ```lm2
   net\lwip\altcp_new_ip_type(input_allocator input_ip_type)
@@ -46,9 +46,9 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_96829722bed9bbcf).
 
-- [`net\altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16315)
+- [`net\altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25620)
 
-  **Call shape [`altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16315):**
+  **Call shape [`altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25620):**
 
   ```lm2
   net\lwip\altcp_tcp_new_ip_type(input_ip_type)
@@ -60,11 +60,11 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_49cb346d6be17ac1).
 
-- [`net\ip4_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16030)
+- [`net\ip4_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24734)
 
   Print an IP header by using LWIP_DEBUGF
 
-  **Call shape [`ip4_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16030):**
+  **Call shape [`ip4_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24734):**
 
   ```lm2
   net\lwip\ip4_debug_print(input_p)
@@ -76,13 +76,13 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_db738985f2d4f373).
 
-- [`net\ip4_frag`](../../docs/core_catalog/bindings/net.lm2#L18287)
+- [`net\ip4_frag`](../../docs/core_catalog/bindings/net.lm2#L22277)
 
   Fragment an IP datagram if too large for the netif.
 
   **Result:** ERR_OK if sent successfully, err_t otherwise
 
-  **Call shape [`ip4_frag`](../../docs/core_catalog/bindings/net.lm2#L18287):**
+  **Call shape [`ip4_frag`](../../docs/core_catalog/bindings/net.lm2#L22277):**
 
   ```lm2
   net\lwip\ip4_frag(input_p input_netif input_dest)
@@ -94,14 +94,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e46bbe349bd69fea).
 
-- [`net\ip4_input`](../../docs/core_catalog/bindings/net.lm2#L18728)
+- [`net\ip4_input`](../../docs/core_catalog/bindings/net.lm2#L22154)
 
   This function is called by the network interface device driver when an IP packet is received. The function does the basic checks of the IP header such as packet size being at least larger than the header size etc. If the packet was not destined for us, the packet is forwarded (using ip_forward). The IP checksum is always checked.
 
   **Result:** ERR_OK if the packet was processed (could return ERR_* if it wasn't
   processed, but currently always returns ERR_OK)
 
-  **Call shape [`ip4_input`](../../docs/core_catalog/bindings/net.lm2#L18728):**
+  **Call shape [`ip4_input`](../../docs/core_catalog/bindings/net.lm2#L22154):**
 
   ```lm2
   net\lwip\ip4_input(input_p input_inp)
@@ -113,14 +113,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_be0731e205be0833).
 
-- [`net\ip4_output`](../../docs/core_catalog/bindings/net.lm2#L18396)
+- [`net\ip4_output`](../../docs/core_catalog/bindings/net.lm2#L21995)
 
   Simple interface to ip_output_if. It finds the outgoing network interface and calls upon ip_output_if to do the actual work.
 
   **Result:** ERR_RTE if no route is found
   see ip_output_if() for more return values
 
-  **Call shape [`ip4_output`](../../docs/core_catalog/bindings/net.lm2#L18396):**
+  **Call shape [`ip4_output`](../../docs/core_catalog/bindings/net.lm2#L21995):**
 
   ```lm2
   net\lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto)
@@ -132,14 +132,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c38e663f33522f55).
 
-- [`net\ip4_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L18591)
+- [`net\ip4_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L21970)
 
   Like ip_output, but takes and addr_hint pointer that is passed on to netif->addr_hint before calling ip_output_if.
 
   **Result:** ERR_RTE if no route is found
   see ip_output_if() for more return values
 
-  **Call shape [`ip4_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L18591):**
+  **Call shape [`ip4_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L21970):**
 
   ```lm2
   net\lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos input_proto input_netif_hint)
@@ -151,7 +151,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_317a2ab6699536d7).
 
-- [`net\ip4_output_if`](../../docs/core_catalog/bindings/net.lm2#L18552)
+- [`net\ip4_output_if`](../../docs/core_catalog/bindings/net.lm2#L21890)
 
   Sends an IP packet on a network interface. This function constructs the IP header and calculates the IP header checksum. If the source IP address is NULL, the IP address of the outgoing network interface is filled in as source address. If the destination IP address is LWIP_IP_HDRINCL, p is assumed to already include an IP header and p->payload points to it instead of the data.
 
@@ -159,7 +159,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   ERR_BUF if p doesn't have enough space for IP/LINK headers
   returns errors returned by netif->output
 
-  **Call shape [`ip4_output_if`](../../docs/core_catalog/bindings/net.lm2#L18552):**
+  **Call shape [`ip4_output_if`](../../docs/core_catalog/bindings/net.lm2#L21890):**
 
   ```lm2
   net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
@@ -171,11 +171,11 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8551d02f3f812191).
 
-- [`net\ip4_output_if_opt`](../../docs/core_catalog/bindings/net.lm2#L18332)
+- [`net\ip4_output_if_opt`](../../docs/core_catalog/bindings/net.lm2#L21929)
 
   Same as ip_output_if() but with the possibility to include IP options:
 
-  **Call shape [`ip4_output_if_opt`](../../docs/core_catalog/bindings/net.lm2#L18332):**
+  **Call shape [`ip4_output_if_opt`](../../docs/core_catalog/bindings/net.lm2#L21929):**
 
   ```lm2
   net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
@@ -187,11 +187,11 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5d266a91bb1b358f).
 
-- [`net\ip4_output_if_opt_src`](../../docs/core_catalog/bindings/net.lm2#L18346)
+- [`net\ip4_output_if_opt_src`](../../docs/core_catalog/bindings/net.lm2#L21943)
 
   Same as ip_output_if_opt() but 'src' address is not replaced by netif address when it is 'any'.
 
-  **Call shape [`ip4_output_if_opt_src`](../../docs/core_catalog/bindings/net.lm2#L18346):**
+  **Call shape [`ip4_output_if_opt_src`](../../docs/core_catalog/bindings/net.lm2#L21943):**
 
   ```lm2
   net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
@@ -203,11 +203,11 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_000111d1f01c4315).
 
-- [`net\ip4_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L18564)
+- [`net\ip4_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L21902)
 
   Same as ip_output_if() but 'src' address is not replaced by netif address when it is 'any'.
 
-  **Call shape [`ip4_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L18564):**
+  **Call shape [`ip4_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L21902):**
 
   ```lm2
   net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
@@ -219,13 +219,13 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_390703fed9889b96).
 
-- [`net\ip4_reass`](../../docs/core_catalog/bindings/net.lm2#L15985)
+- [`net\ip4_reass`](../../docs/core_catalog/bindings/net.lm2#L24679)
 
   Reassembles incoming IP fragments into an IP datagram.
 
   **Result:** NULL if reassembly is incomplete, ? otherwise
 
-  **Call shape [`ip4_reass`](../../docs/core_catalog/bindings/net.lm2#L15985):**
+  **Call shape [`ip4_reass`](../../docs/core_catalog/bindings/net.lm2#L24679):**
 
   ```lm2
   net\lwip\ip4_reass(input_p)
@@ -237,11 +237,11 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_469e5363547d7fd6).
 
-- [`net\ip6_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16036)
+- [`net\ip6_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24740)
 
   Print an IPv6 header by using LWIP_DEBUGF
 
-  **Call shape [`ip6_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16036):**
+  **Call shape [`ip6_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24740):**
 
   ```lm2
   net\lwip\ip6_debug_print(input_p)
@@ -253,13 +253,13 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_aba3b774e28f0bb9).
 
-- [`net\ip6_frag`](../../docs/core_catalog/bindings/net.lm2#L18522)
+- [`net\ip6_frag`](../../docs/core_catalog/bindings/net.lm2#L22293)
 
   Fragment an IPv6 datagram if too large for the netif or path MTU.
 
   **Result:** ERR_OK if sent successfully, err_t otherwise
 
-  **Call shape [`ip6_frag`](../../docs/core_catalog/bindings/net.lm2#L18522):**
+  **Call shape [`ip6_frag`](../../docs/core_catalog/bindings/net.lm2#L22293):**
 
   ```lm2
   net\lwip\ip6_frag(input_p input_netif input_dest)
@@ -271,14 +271,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8cd9e199051e4723).
 
-- [`net\ip6_input`](../../docs/core_catalog/bindings/net.lm2#L18739)
+- [`net\ip6_input`](../../docs/core_catalog/bindings/net.lm2#L22165)
 
   This function is called by the network interface device driver when an IPv6 packet is received. The function does the basic checks of the IP header such as packet size being at least larger than the header size etc. If the packet was not destined for us, the packet is forwarded (using ip6_forward).
 
   **Result:** ERR_OK if the packet was processed (could return ERR_* if it wasn't
   processed, but currently always returns ERR_OK)
 
-  **Call shape [`ip6_input`](../../docs/core_catalog/bindings/net.lm2#L18739):**
+  **Call shape [`ip6_input`](../../docs/core_catalog/bindings/net.lm2#L22165):**
 
   ```lm2
   net\lwip\ip6_input(input_p input_inp)
@@ -290,13 +290,13 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fd1ca293dde9fbe9).
 
-- [`net\ip6_options_add_hbh_ra`](../../docs/core_catalog/bindings/net.lm2#L19079)
+- [`net\ip6_options_add_hbh_ra`](../../docs/core_catalog/bindings/net.lm2#L22590)
 
   Add a hop-by-hop options header with a router alert option and padding.
 
   **Result:** ERR_OK if hop-by-hop header was added, ERR_* otherwise
 
-  **Call shape [`ip6_options_add_hbh_ra`](../../docs/core_catalog/bindings/net.lm2#L19079):**
+  **Call shape [`ip6_options_add_hbh_ra`](../../docs/core_catalog/bindings/net.lm2#L22590):**
 
   ```lm2
   net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
@@ -308,14 +308,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c92bbe67cd0c77ae).
 
-- [`net\ip6_output`](../../docs/core_catalog/bindings/net.lm2#L18371)
+- [`net\ip6_output`](../../docs/core_catalog/bindings/net.lm2#L22090)
 
   Simple interface to ip6_output_if. It finds the outgoing network interface and calls upon ip6_output_if to do the actual work.
 
   **Result:** ERR_RTE if no route is found
   see ip_output_if() for more return values
 
-  **Call shape [`ip6_output`](../../docs/core_catalog/bindings/net.lm2#L18371):**
+  **Call shape [`ip6_output`](../../docs/core_catalog/bindings/net.lm2#L22090):**
 
   ```lm2
   net\lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
@@ -327,14 +327,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0593b55f40901873).
 
-- [`net\ip6_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L18423)
+- [`net\ip6_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L22022)
 
   Like ip6_output, but takes and addr_hint pointer that is passed on to netif->addr_hint before calling ip6_output_if.
 
   **Result:** ERR_RTE if no route is found
   see ip_output_if() for more return values
 
-  **Call shape [`ip6_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L18423):**
+  **Call shape [`ip6_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L22022):**
 
   ```lm2
   net\lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_nexth input_netif_hint)
@@ -346,7 +346,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d457ca01e73ccf10).
 
-- [`net\ip6_output_if`](../../docs/core_catalog/bindings/net.lm2#L18682)
+- [`net\ip6_output_if`](../../docs/core_catalog/bindings/net.lm2#L22053)
 
   Sends an IPv6 packet on a network interface. This function constructs the IPv6 header. If the source IPv6 address is NULL, the IPv6 "ANY" address is used as source (usually during network startup). If the source IPv6 address it IP6_ADDR_ANY, the most appropriate IPv6 address of the outgoing network interface is filled in as source address. If the destination IPv6 address is LWIP_IP_HDRINCL, p is assumed to already include an IPv6 header and p->payload points to it instead of the data.
 
@@ -354,7 +354,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   ERR_BUF if p doesn't have enough space for IPv6/LINK headers
   returns errors returned by netif->output_ip6
 
-  **Call shape [`ip6_output_if`](../../docs/core_catalog/bindings/net.lm2#L18682):**
+  **Call shape [`ip6_output_if`](../../docs/core_catalog/bindings/net.lm2#L22053):**
 
   ```lm2
   net\lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
@@ -366,11 +366,11 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1c9e7fb201a0de14).
 
-- [`net\ip6_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L18694)
+- [`net\ip6_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L22065)
 
   Same as ip6_output_if() but 'src' address is not replaced by netif address when it is 'any'.
 
-  **Call shape [`ip6_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L18694):**
+  **Call shape [`ip6_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L22065):**
 
   ```lm2
   net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
@@ -382,14 +382,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_82120e17a4ac46d7).
 
-- [`net\ip6_reass`](../../docs/core_catalog/bindings/net.lm2#L15992)
+- [`net\ip6_reass`](../../docs/core_catalog/bindings/net.lm2#L24686)
 
   Reassembles incoming IPv6 fragments into an IPv6 datagram.
 
   **Result:** NULL if reassembly is incomplete, pbuf pointing to
   IPv6 Header if reassembly is complete
 
-  **Call shape [`ip6_reass`](../../docs/core_catalog/bindings/net.lm2#L15992):**
+  **Call shape [`ip6_reass`](../../docs/core_catalog/bindings/net.lm2#L24686):**
 
   ```lm2
   net\lwip\ip6_reass(input_p)
@@ -401,9 +401,9 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9cff27c3aeb9afe2).
 
-- [`net\ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20776)
+- [`net\ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L23832)
 
-  **Call shape [`ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20776):**
+  **Call shape [`ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L23832):**
 
   ```lm2
   net\lwip\ip6_reass_tmr()
@@ -415,9 +415,9 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3fe6644bf6f03c60).
 
-- [`net\ip_input`](../../docs/core_catalog/bindings/net.lm2#L18745)
+- [`net\ip_input`](../../docs/core_catalog/bindings/net.lm2#L22171)
 
-  **Call shape [`ip_input`](../../docs/core_catalog/bindings/net.lm2#L18745):**
+  **Call shape [`ip_input`](../../docs/core_catalog/bindings/net.lm2#L22171):**
 
   ```lm2
   net\lwip\ip_input(input_p input_inp)
@@ -429,9 +429,9 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_45f60131d2b8f63d).
 
-- [`net\ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L20781)
+- [`net\ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L23837)
 
-  **Call shape [`ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L20781):**
+  **Call shape [`ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L23837):**
 
   ```lm2
   net\lwip\ip_reass_init()
@@ -443,11 +443,11 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e72cdd4c95e04778).
 
-- [`net\ip_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20787)
+- [`net\ip_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L23843)
 
   Reassembly timer base function for both NO_SYS == 0 and 1 (!).
 
-  **Call shape [`ip_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20787):**
+  **Call shape [`ip_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L23843):**
 
   ```lm2
   net\lwip\ip_reass_tmr()
@@ -459,9 +459,9 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_08cd8ecac67f1ac8).
 
-- [`net\raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16347)
+- [`net\raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25652)
 
-  **Call shape [`raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16347):**
+  **Call shape [`raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25652):**
 
   ```lm2
   net\lwip\raw_new_ip_type(input_type input_proto)
@@ -473,11 +473,11 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c8802426da16a2ec).
 
-- [`net\tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16358)
+- [`net\tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25663)
 
   **Result:** a new tcp_pcb that initially is in state CLOSED
 
-  **Call shape [`tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16358):**
+  **Call shape [`tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25663):**
 
   ```lm2
   net\lwip\tcp_new_ip_type(input_type)
@@ -489,12 +489,12 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9536ed613bcc31d2).
 
-- [`net\udp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16369)
+- [`net\udp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25674)
 
   **Result:** The UDP PCB which was created. NULL if the PCB data structure
   could not be allocated.
 
-  **Call shape [`udp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16369):**
+  **Call shape [`udp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25674):**
 
   ```lm2
   net\lwip\udp_new_ip_type(input_type)
@@ -519,9 +519,9 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 | `l`, `layer`, `type`, `flags`, `apiflags`, `mtu` | L/layer reserves protocol-header space; type/flags selects packet storage. Apiflags controls netconn recv; mtu is the allowed IP-packet size for ICMPv6 Too Big. |
 | `chksum` | Fill_chksum updates the supplied checksum while copying. |
 
-- [`net\cn_client_free_packet`](../../docs/core_catalog/bindings/net.lm2#L2995)
+- [`net\cn_client_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3885)
 
-  **Call shape [`cn_client_free_packet`](../../docs/core_catalog/bindings/net.lm2#L2995):**
+  **Call shape [`cn_client_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3885):**
 
   ```lm2
   net\cute_net\cn_client_free_packet(input_client input_packet)
@@ -533,9 +533,9 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_86b66e8032b77b4d).
 
-- [`net\cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3229)
+- [`net\cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L4179)
 
-  **Call shape [`cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3229):**
+  **Call shape [`cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L4179):**
 
   ```lm2
   net\cute_net\cn_client_get_packet_loss_estimate(input_client)
@@ -547,11 +547,11 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_35b2ed3e009c996c).
 
-- [`net\cn_client_pop_packet`](../../docs/core_catalog/bindings/net.lm2#L3013)
+- [`net\cn_client_pop_packet`](../../docs/core_catalog/bindings/net.lm2#L3903)
 
   Returns a packet from the server if one is available. You must free this packet when you're done by calling `cn_client_free_packet`.
 
-  **Call shape [`cn_client_pop_packet`](../../docs/core_catalog/bindings/net.lm2#L3013):**
+  **Call shape [`cn_client_pop_packet`](../../docs/core_catalog/bindings/net.lm2#L3903):**
 
   ```lm2
   net\cute_net\cn_client_pop_packet(input_client input_packet input_size input_was_sent_reliably)
@@ -563,9 +563,9 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_15e1535b21b03be7).
 
-- [`net\cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3178)
+- [`net\cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L4068)
 
-  **Call shape [`cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3178):**
+  **Call shape [`cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L4068):**
 
   ```lm2
   net\cute_net\cn_server_free_packet(input_server input_client_index input_data)
@@ -577,9 +577,9 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_a3b96de2a6b48baf).
 
-- [`net\cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3146)
+- [`net\cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L4025)
 
-  **Call shape [`cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3146):**
+  **Call shape [`cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L4025):**
 
   ```lm2
   net\cute_net\cn_server_get_packet_loss_estimate(input_server input_client_index)
@@ -591,13 +591,13 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_bd9073eaade9ba85).
 
-- [`net\enet_packet_create`](../../docs/core_catalog/bindings/net.lm2#L6757)
+- [`net\enet_packet_create`](../../docs/core_catalog/bindings/net.lm2#L8746)
 
   Creates a packet that may be sent to a peer.
 
   **Result:** the packet on success, NULL on failure
 
-  **Call shape [`enet_packet_create`](../../docs/core_catalog/bindings/net.lm2#L6757):**
+  **Call shape [`enet_packet_create`](../../docs/core_catalog/bindings/net.lm2#L8746):**
 
   ```lm2
   net\enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
@@ -609,11 +609,11 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_fb15a872bee1a47c).
 
-- [`net\enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L7258)
+- [`net\enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L9308)
 
   Destroys the packet and deallocates its data.
 
-  **Call shape [`enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L7258):**
+  **Call shape [`enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L9308):**
 
   ```lm2
   net\enet\enet_packet_destroy(input_arg1)
@@ -625,13 +625,13 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_bc4f91bd7cb1a65d).
 
-- [`net\enet_packet_resize`](../../docs/core_catalog/bindings/net.lm2#L6937)
+- [`net\enet_packet_resize`](../../docs/core_catalog/bindings/net.lm2#L8888)
 
   Attempts to resize the data in the packet to length specified in the dataLength parameter
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape [`enet_packet_resize`](../../docs/core_catalog/bindings/net.lm2#L6937):**
+  **Call shape [`enet_packet_resize`](../../docs/core_catalog/bindings/net.lm2#L8888):**
 
   ```lm2
   net\enet\enet_packet_resize(input_arg1 input_arg2)
@@ -643,11 +643,11 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_f5b2ccadcaf39144).
 
-- [`net\icmp6_packet_too_big`](../../docs/core_catalog/bindings/net.lm2#L18935)
+- [`net\icmp6_packet_too_big`](../../docs/core_catalog/bindings/net.lm2#L22446)
 
   Send an icmpv6 'packet too big' packet.
 
-  **Call shape [`icmp6_packet_too_big`](../../docs/core_catalog/bindings/net.lm2#L18935):**
+  **Call shape [`icmp6_packet_too_big`](../../docs/core_catalog/bindings/net.lm2#L22446):**
 
   ```lm2
   net\lwip\icmp6_packet_too_big(input_p input_mtu)
@@ -659,9 +659,9 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6acc2670d11c5589).
 
-- [`net\netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L17555)
+- [`net\netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L20984)
 
-  **Call shape [`netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L17555):**
+  **Call shape [`netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L20984):**
 
   ```lm2
   net\lwip\netconn_recv_tcp_pbuf(input_conn input_new_buf)
@@ -673,9 +673,9 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4f6ff7b02de6fbe5).
 
-- [`net\netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17444)
+- [`net\netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20998)
 
-  **Call shape [`netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17444):**
+  **Call shape [`netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20998):**
 
   ```lm2
   net\lwip\netconn_recv_tcp_pbuf_flags(input_conn input_new_buf input_apiflags)
@@ -687,14 +687,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_45187cd402e08852).
 
-- [`net\pbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L19780)
+- [`net\pbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L20062)
 
   Initializes the pbuf module. This call is empty for now, but may not be in future.
 
   **Result:** the allocated pbuf. If multiple pbufs where allocated, this
   is the first pbuf of a pbuf chain.
 
-  **Call shape [`pbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L19780):**
+  **Call shape [`pbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L20062):**
 
   ```lm2
   net\lwip\pbuf_alloc(input_l input_length input_type)
@@ -706,11 +706,11 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d27c9a6134b27af4).
 
-- [`net\pbuf_alloc_reference`](../../docs/core_catalog/bindings/net.lm2#L20428)
+- [`net\pbuf_alloc_reference`](../../docs/core_catalog/bindings/net.lm2#L20153)
 
   **Result:** the allocated pbuf.
 
-  **Call shape [`pbuf_alloc_reference`](../../docs/core_catalog/bindings/net.lm2#L20428):**
+  **Call shape [`pbuf_alloc_reference`](../../docs/core_catalog/bindings/net.lm2#L20153):**
 
   ```lm2
   net\lwip\pbuf_alloc_reference(input_payload input_length input_type)
@@ -722,9 +722,9 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f608665e3e9667c2).
 
-- [`net\pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L19804)
+- [`net\pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L20086)
 
-  **Call shape [`pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L19804):**
+  **Call shape [`pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L20086):**
 
   ```lm2
   net\lwip\pbuf_alloced_custom(input_l input_length input_type input_p input_payload_mem input_payload_mem_len)
@@ -736,9 +736,9 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_57e08556a47fae8e).
 
-- [`net\pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L15958)
+- [`net\pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L24662)
 
-  **Call shape [`pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L15958):**
+  **Call shape [`pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L24662):**
 
   ```lm2
   net\lwip\pbuf_cat(input_head input_tail)
@@ -750,9 +750,9 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9a0600b62305ce72).
 
-- [`net\pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15964)
+- [`net\pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L24668)
 
-  **Call shape [`pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15964):**
+  **Call shape [`pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L24668):**
 
   ```lm2
   net\lwip\pbuf_chain(input_head input_tail)
@@ -764,13 +764,13 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c6538354f7bb674f).
 
-- [`net\pbuf_clen`](../../docs/core_catalog/bindings/net.lm2#L15517)
+- [`net\pbuf_clen`](../../docs/core_catalog/bindings/net.lm2#L24212)
 
   Count number of pbufs in a chain
 
   **Result:** the number of pbufs in a chain
 
-  **Call shape [`pbuf_clen`](../../docs/core_catalog/bindings/net.lm2#L15517):**
+  **Call shape [`pbuf_clen`](../../docs/core_catalog/bindings/net.lm2#L24212):**
 
   ```lm2
   net\lwip\pbuf_clen(input_p)
@@ -782,11 +782,11 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5e9b6def63c2017b).
 
-- [`net\pbuf_clone`](../../docs/core_catalog/bindings/net.lm2#L19756)
+- [`net\pbuf_clone`](../../docs/core_catalog/bindings/net.lm2#L20038)
 
   **Result:** a new pbuf or NULL if allocation fails
 
-  **Call shape [`pbuf_clone`](../../docs/core_catalog/bindings/net.lm2#L19756):**
+  **Call shape [`pbuf_clone`](../../docs/core_catalog/bindings/net.lm2#L20038):**
 
   ```lm2
   net\lwip\pbuf_clone(input_l input_type input_p)
@@ -798,12 +798,12 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f5eb6af44d0edd77).
 
-- [`net\pbuf_coalesce`](../../docs/core_catalog/bindings/net.lm2#L18821)
+- [`net\pbuf_coalesce`](../../docs/core_catalog/bindings/net.lm2#L21860)
 
   **Result:** a new, single pbuf (p->next is NULL)
   or the old pbuf if allocation fails
 
-  **Call shape [`pbuf_coalesce`](../../docs/core_catalog/bindings/net.lm2#L18821):**
+  **Call shape [`pbuf_coalesce`](../../docs/core_catalog/bindings/net.lm2#L21860):**
 
   ```lm2
   net\lwip\pbuf_coalesce(input_p input_layer)
@@ -815,14 +815,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2a5185e81d1af10d).
 
-- [`net\pbuf_copy`](../../docs/core_catalog/bindings/net.lm2#L18437)
+- [`net\pbuf_copy`](../../docs/core_catalog/bindings/net.lm2#L22104)
 
   **Result:** ERR_OK if pbuf was copied
   ERR_ARG if one of the pbufs is NULL or p_to is not big
   enough to hold p_from
   ERR_VAL if any of the pbufs are part of a queue
 
-  **Call shape [`pbuf_copy`](../../docs/core_catalog/bindings/net.lm2#L18437):**
+  **Call shape [`pbuf_copy`](../../docs/core_catalog/bindings/net.lm2#L22104):**
 
   ```lm2
   net\lwip\pbuf_copy(input_p_to input_p_from)
@@ -834,11 +834,11 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5a8e5eaaa2b90886).
 
-- [`net\pbuf_copy_partial`](../../docs/core_catalog/bindings/net.lm2#L16926)
+- [`net\pbuf_copy_partial`](../../docs/core_catalog/bindings/net.lm2#L20376)
 
   **Result:** the number of bytes copied, or 0 on failure
 
-  **Call shape [`pbuf_copy_partial`](../../docs/core_catalog/bindings/net.lm2#L16926):**
+  **Call shape [`pbuf_copy_partial`](../../docs/core_catalog/bindings/net.lm2#L20376):**
 
   ```lm2
   net\lwip\pbuf_copy_partial(input_p input_dataptr input_len input_offset)
@@ -850,14 +850,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fc3d521819fc1b48).
 
-- [`net\pbuf_copy_partial_pbuf`](../../docs/core_catalog/bindings/net.lm2#L18305)
+- [`net\pbuf_copy_partial_pbuf`](../../docs/core_catalog/bindings/net.lm2#L22122)
 
   **Result:** ERR_OK if copy_len bytes were copied
   ERR_ARG if one of the pbufs is NULL or p_from is shorter than copy_len
   or p_to is not big enough to hold copy_len at offset
   ERR_VAL if any of the pbufs are part of a queue
 
-  **Call shape [`pbuf_copy_partial_pbuf`](../../docs/core_catalog/bindings/net.lm2#L18305):**
+  **Call shape [`pbuf_copy_partial_pbuf`](../../docs/core_catalog/bindings/net.lm2#L22122):**
 
   ```lm2
   net\lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_offset)
@@ -869,13 +869,13 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_853cd65c1eacffcb).
 
-- [`net\pbuf_dechain`](../../docs/core_catalog/bindings/net.lm2#L15999)
+- [`net\pbuf_dechain`](../../docs/core_catalog/bindings/net.lm2#L24693)
 
   Dechains the first pbuf from its succeeding pbufs in the chain.
 
   **Result:** remainder of the pbuf chain, or NULL if it was de-allocated.
 
-  **Call shape [`pbuf_dechain`](../../docs/core_catalog/bindings/net.lm2#L15999):**
+  **Call shape [`pbuf_dechain`](../../docs/core_catalog/bindings/net.lm2#L24693):**
 
   ```lm2
   net\lwip\pbuf_dechain(input_p)
@@ -887,14 +887,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_38cb854d2ed0a991).
 
-- [`net\pbuf_fill_chksum`](../../docs/core_catalog/bindings/net.lm2#L18894)
+- [`net\pbuf_fill_chksum`](../../docs/core_catalog/bindings/net.lm2#L22405)
 
   Copies data into a single pbuf (*not* into a pbuf queue!) and updates the checksum while copying
 
   **Result:** ERR_OK if successful, another error if the data does not fit
   within the (first) pbuf (no pbuf queues!)
 
-  **Call shape [`pbuf_fill_chksum`](../../docs/core_catalog/bindings/net.lm2#L18894):**
+  **Call shape [`pbuf_fill_chksum`](../../docs/core_catalog/bindings/net.lm2#L22405):**
 
   ```lm2
   net\lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len input_chksum)
@@ -906,14 +906,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_175eba5d46b20ad3).
 
-- [`net\pbuf_free`](../../docs/core_catalog/bindings/net.lm2#L16021)
+- [`net\pbuf_free`](../../docs/core_catalog/bindings/net.lm2#L24725)
 
   examples:
 
   **Result:** the number of pbufs that were de-allocated
   from the head of the chain.
 
-  **Call shape [`pbuf_free`](../../docs/core_catalog/bindings/net.lm2#L16021):**
+  **Call shape [`pbuf_free`](../../docs/core_catalog/bindings/net.lm2#L24725):**
 
   ```lm2
   net\lwip\pbuf_free(input_p)
@@ -925,11 +925,11 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_79485116dcb034a4).
 
-- [`net\pbuf_free_callback`](../../docs/core_catalog/bindings/net.lm2#L15974)
+- [`net\pbuf_free_callback`](../../docs/core_catalog/bindings/net.lm2#L24703)
 
   free pbufs or heap memory from another context without blocking
 
-  **Call shape [`pbuf_free_callback`](../../docs/core_catalog/bindings/net.lm2#L15974):**
+  **Call shape [`pbuf_free_callback`](../../docs/core_catalog/bindings/net.lm2#L24703):**
 
   ```lm2
   net\lwip\pbuf_free_callback(input_p)
@@ -941,11 +941,11 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4b79651837d41363).
 
-- [`net\pbuf_free_ooseq`](../../docs/core_catalog/bindings/net.lm2#L20862)
+- [`net\pbuf_free_ooseq`](../../docs/core_catalog/bindings/net.lm2#L23918)
 
   Attempt to reclaim some memory from queued out-of-sequence TCP segments if we run out of pool pbufs. It's better to give priority to new packets if we're running out.
 
-  **Call shape [`pbuf_free_ooseq`](../../docs/core_catalog/bindings/net.lm2#L20862):**
+  **Call shape [`pbuf_free_ooseq`](../../docs/core_catalog/bindings/net.lm2#L23918):**
 
   ```lm2
   net\lwip\pbuf_free_ooseq()
@@ -957,11 +957,11 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_74e0b0da2544998e).
 
-- [`net\pbuf_get_at`](../../docs/core_catalog/bindings/net.lm2#L16874)
+- [`net\pbuf_get_at`](../../docs/core_catalog/bindings/net.lm2#L20401)
 
   **Result:** byte at an offset into p OR ZERO IF 'offset' >= p->tot_len
 
-  **Call shape [`pbuf_get_at`](../../docs/core_catalog/bindings/net.lm2#L16874):**
+  **Call shape [`pbuf_get_at`](../../docs/core_catalog/bindings/net.lm2#L20401):**
 
   ```lm2
   net\lwip\pbuf_get_at(input_p input_offset)
@@ -973,13 +973,13 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f63d56856f0c5228).
 
-- [`net\pbuf_get_contiguous`](../../docs/core_catalog/bindings/net.lm2#L16908)
+- [`net\pbuf_get_contiguous`](../../docs/core_catalog/bindings/net.lm2#L20358)
 
   **Result:** - pointer into pbuf payload if that is already contiguous (no copy needed)
   - pointer to 'buffer' if data was not contiguous and had to be copied
   - NULL on error
 
-  **Call shape [`pbuf_get_contiguous`](../../docs/core_catalog/bindings/net.lm2#L16908):**
+  **Call shape [`pbuf_get_contiguous`](../../docs/core_catalog/bindings/net.lm2#L20358):**
 
   ```lm2
   net\lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_offset)
@@ -991,12 +991,12 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7e6686b96054e8a3).
 
-- [`net\pbuf_memcmp`](../../docs/core_catalog/bindings/net.lm2#L16861)
+- [`net\pbuf_memcmp`](../../docs/core_catalog/bindings/net.lm2#L20418)
 
   **Result:** zero if equal, nonzero otherwise
   (0xffff if p is too short, diffoffset+1 otherwise)
 
-  **Call shape [`pbuf_memcmp`](../../docs/core_catalog/bindings/net.lm2#L16861):**
+  **Call shape [`pbuf_memcmp`](../../docs/core_catalog/bindings/net.lm2#L20418):**
 
   ```lm2
   net\lwip\pbuf_memcmp(input_p input_offset input_s2 input_n)
@@ -1008,11 +1008,11 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1b399559c72437f7).
 
-- [`net\pbuf_memfind`](../../docs/core_catalog/bindings/net.lm2#L16844)
+- [`net\pbuf_memfind`](../../docs/core_catalog/bindings/net.lm2#L20336)
 
   **Result:** 0xFFFF if substr was not found in p or the index where it was found
 
-  **Call shape [`pbuf_memfind`](../../docs/core_catalog/bindings/net.lm2#L16844):**
+  **Call shape [`pbuf_memfind`](../../docs/core_catalog/bindings/net.lm2#L20336):**
 
   ```lm2
   net\lwip\pbuf_memfind(input_p input_mem input_mem_len input_start_offset)
@@ -1024,9 +1024,9 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8966f2ef2ab887fb).
 
-- [`net\pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L18907)
+- [`net\pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L22433)
 
-  **Call shape [`pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L18907):**
+  **Call shape [`pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L22433):**
 
   ```lm2
   net\lwip\pbuf_put_at(input_p input_offset input_data)
@@ -1038,9 +1038,9 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_25cc017e790a1539).
 
-- [`net\pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L18860)
+- [`net\pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L22371)
 
-  **Call shape [`pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L18860):**
+  **Call shape [`pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L22371):**
 
   ```lm2
   net\lwip\pbuf_realloc(input_p input_size)
@@ -1052,9 +1052,9 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_302077756eac27ea).
 
-- [`net\pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L16041)
+- [`net\pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L24745)
 
-  **Call shape [`pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L16041):**
+  **Call shape [`pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L24745):**
 
   ```lm2
   net\lwip\pbuf_ref(input_p)
@@ -1066,11 +1066,11 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_478c20fa9a67a479).
 
-- [`net\pbuf_skip`](../../docs/core_catalog/bindings/net.lm2#L18922)
+- [`net\pbuf_skip`](../../docs/core_catalog/bindings/net.lm2#L22420)
 
   **Result:** the pbuf in the queue where the offset is or NULL when the offset is too high
 
-  **Call shape [`pbuf_skip`](../../docs/core_catalog/bindings/net.lm2#L18922):**
+  **Call shape [`pbuf_skip`](../../docs/core_catalog/bindings/net.lm2#L22420):**
 
   ```lm2
   net\lwip\pbuf_skip(input_in input_in_offset input_out_offset)
@@ -1082,11 +1082,11 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_79a5301de8ad5e33).
 
-- [`net\pbuf_split_64k`](../../docs/core_catalog/bindings/net.lm2#L18651)
+- [`net\pbuf_split_64k`](../../docs/core_catalog/bindings/net.lm2#L22137)
 
   This method modifies a 'pbuf chain', so that its total length is smaller than 64K. The remainder of the original pbuf chain is stored in *rest. This function never creates new pbufs, but splits an existing chain in two parts. The tot_len of the modified packet queue will likely be smaller than 64K. 'packet queues' are not supported by this function.
 
-  **Call shape [`pbuf_split_64k`](../../docs/core_catalog/bindings/net.lm2#L18651):**
+  **Call shape [`pbuf_split_64k`](../../docs/core_catalog/bindings/net.lm2#L22137):**
 
   ```lm2
   net\lwip\pbuf_split_64k(input_p input_rest)
@@ -1098,13 +1098,13 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6b24b62f7330f10c).
 
-- [`net\pbuf_strstr`](../../docs/core_catalog/bindings/net.lm2#L16826)
+- [`net\pbuf_strstr`](../../docs/core_catalog/bindings/net.lm2#L20318)
 
   Find occurrence of substr with length substr_len in pbuf p, start at offset start_offset WARNING: in contrast to strstr(), this one does not stop at the first \0 in the pbuf/source string!
 
   **Result:** 0xFFFF if substr was not found in p or the index where it was found
 
-  **Call shape [`pbuf_strstr`](../../docs/core_catalog/bindings/net.lm2#L16826):**
+  **Call shape [`pbuf_strstr`](../../docs/core_catalog/bindings/net.lm2#L20318):**
 
   ```lm2
   net\lwip\pbuf_strstr(input_p input_substr)
@@ -1116,11 +1116,11 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7f93c6095a920279).
 
-- [`net\pbuf_take`](../../docs/core_catalog/bindings/net.lm2#L18606)
+- [`net\pbuf_take`](../../docs/core_catalog/bindings/net.lm2#L21745)
 
   **Result:** ERR_OK if successful, ERR_MEM if the pbuf is not big enough
 
-  **Call shape [`pbuf_take`](../../docs/core_catalog/bindings/net.lm2#L18606):**
+  **Call shape [`pbuf_take`](../../docs/core_catalog/bindings/net.lm2#L21745):**
 
   ```lm2
   net\lwip\pbuf_take(input_buf input_dataptr input_len)
@@ -1132,11 +1132,11 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_050ea0600c0429ae).
 
-- [`net\pbuf_take_at`](../../docs/core_catalog/bindings/net.lm2#L18711)
+- [`net\pbuf_take_at`](../../docs/core_catalog/bindings/net.lm2#L21762)
 
   **Result:** ERR_OK if successful, ERR_MEM if the pbuf is not big enough
 
-  **Call shape [`pbuf_take_at`](../../docs/core_catalog/bindings/net.lm2#L18711):**
+  **Call shape [`pbuf_take_at`](../../docs/core_catalog/bindings/net.lm2#L21762):**
 
   ```lm2
   net\lwip\pbuf_take_at(input_buf input_dataptr input_len input_offset)
@@ -1148,11 +1148,11 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a1c04e49e5046863).
 
-- [`net\pbuf_try_get_at`](../../docs/core_catalog/bindings/net.lm2#L16886)
+- [`net\pbuf_try_get_at`](../../docs/core_catalog/bindings/net.lm2#L20389)
 
   **Result:** byte at an offset into p [0..0xFF] OR negative if 'offset' >= p->tot_len
 
-  **Call shape [`pbuf_try_get_at`](../../docs/core_catalog/bindings/net.lm2#L16886):**
+  **Call shape [`pbuf_try_get_at`](../../docs/core_catalog/bindings/net.lm2#L20389):**
 
   ```lm2
   net\lwip\pbuf_try_get_at(input_p input_offset)
@@ -1173,11 +1173,11 @@ ICMP handles control replies and reports problems delivering IP packets.
 | `p`, `inp`, `c`, `t`, `pointer` | P holds the original packet; inp is its receiving interface. C/t selects the ICMP response reason. Pointer identifies the offending field within the packet for Parameter Problem. |
 | `str1`, `str2`, `len` | Stricmp compares two strings case-insensitively; strnicmp limits comparison to the first len characters. |
 
-- [`net\icmp6_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L18464)
+- [`net\icmp6_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L21775)
 
   Send an icmpv6 'destination unreachable' packet.
 
-  **Call shape [`icmp6_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L18464):**
+  **Call shape [`icmp6_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L21775):**
 
   ```lm2
   net\lwip\icmp6_dest_unreach(input_p input_c)
@@ -1189,11 +1189,11 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e0f7e133891d07de).
 
-- [`net\icmp6_input`](../../docs/core_catalog/bindings/net.lm2#L18768)
+- [`net\icmp6_input`](../../docs/core_catalog/bindings/net.lm2#L22194)
 
   Process an input ICMPv6 message. Called by ip6_input.
 
-  **Call shape [`icmp6_input`](../../docs/core_catalog/bindings/net.lm2#L18768):**
+  **Call shape [`icmp6_input`](../../docs/core_catalog/bindings/net.lm2#L22194):**
 
   ```lm2
   net\lwip\icmp6_input(input_p input_inp)
@@ -1205,11 +1205,11 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1dbae10803df6da4).
 
-- [`net\icmp6_param_problem`](../../docs/core_catalog/bindings/net.lm2#L18492)
+- [`net\icmp6_param_problem`](../../docs/core_catalog/bindings/net.lm2#L21790)
 
   Send an icmpv6 'parameter problem' packet.
 
-  **Call shape [`icmp6_param_problem`](../../docs/core_catalog/bindings/net.lm2#L18492):**
+  **Call shape [`icmp6_param_problem`](../../docs/core_catalog/bindings/net.lm2#L21790):**
 
   ```lm2
   net\lwip\icmp6_param_problem(input_p input_c input_pointer)
@@ -1221,11 +1221,11 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_96278acbbd4cf6d3).
 
-- [`net\icmp6_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L18477)
+- [`net\icmp6_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L21803)
 
   Send an icmpv6 'time exceeded' packet.
 
-  **Call shape [`icmp6_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L18477):**
+  **Call shape [`icmp6_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L21803):**
 
   ```lm2
   net\lwip\icmp6_time_exceeded(input_p input_c)
@@ -1237,11 +1237,11 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4cae3309a27a2b12).
 
-- [`net\icmp_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L18506)
+- [`net\icmp_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L21834)
 
   Send an icmp 'destination unreachable' packet, called from ip_input() if the transport layer protocol is unknown and from udp_input() if the local port is not bound.
 
-  **Call shape [`icmp_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L18506):**
+  **Call shape [`icmp_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L21834):**
 
   ```lm2
   net\lwip\icmp_dest_unreach(input_p input_t)
@@ -1253,11 +1253,11 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_69f73d57ce8bb236).
 
-- [`net\icmp_input`](../../docs/core_catalog/bindings/net.lm2#L18775)
+- [`net\icmp_input`](../../docs/core_catalog/bindings/net.lm2#L22201)
 
   Processes ICMP input packets, called from ip_input().
 
-  **Call shape [`icmp_input`](../../docs/core_catalog/bindings/net.lm2#L18775):**
+  **Call shape [`icmp_input`](../../docs/core_catalog/bindings/net.lm2#L22201):**
 
   ```lm2
   net\lwip\icmp_input(input_p input_inp)
@@ -1269,11 +1269,11 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c30869c7733ea0ba).
 
-- [`net\icmp_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L18619)
+- [`net\icmp_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L21847)
 
   Send a 'time exceeded' packet, called from ip_forward() if TTL is 0.
 
-  **Call shape [`icmp_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L18619):**
+  **Call shape [`icmp_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L21847):**
 
   ```lm2
   net\lwip\icmp_time_exceeded(input_p input_t)
@@ -1285,11 +1285,11 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_266640a1ab188ae2).
 
-- [`net\lwip_stricmp`](../../docs/core_catalog/bindings/net.lm2#L15331)
+- [`net\lwip_stricmp`](../../docs/core_catalog/bindings/net.lm2#L18941)
 
   This can be #defined to stricmp() or strcasecmp() depending on your platform
 
-  **Call shape [`lwip_stricmp`](../../docs/core_catalog/bindings/net.lm2#L15331):**
+  **Call shape [`lwip_stricmp`](../../docs/core_catalog/bindings/net.lm2#L18941):**
 
   ```lm2
   net\lwip\lwip_stricmp(input_str1 input_str2)
@@ -1301,11 +1301,11 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_94ca03ca4947524c).
 
-- [`net\lwip_strnicmp`](../../docs/core_catalog/bindings/net.lm2#L16507)
+- [`net\lwip_strnicmp`](../../docs/core_catalog/bindings/net.lm2#L19436)
 
   This can be #defined to strnicmp() or strncasecmp() depending on your platform
 
-  **Call shape [`lwip_strnicmp`](../../docs/core_catalog/bindings/net.lm2#L16507):**
+  **Call shape [`lwip_strnicmp`](../../docs/core_catalog/bindings/net.lm2#L19436):**
 
   ```lm2
   net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)

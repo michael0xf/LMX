@@ -4,6 +4,7 @@ C99Help_control_extra_fusion:
     []char: component "control_extra:fusion"
     []char: revision "2026-12-06"
     []char: adapterFile "sensor.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/control_extra_fusion.lmx"
     []char: methodGuide "help/control_extra_fusion.md#method-capi_dfee8ba25a523c7d"
     Brief:
@@ -36,7 +37,7 @@ C99Help_control_extra_fusion:
     ---
     Examples:
         usage:
-            c.lmx_control_extra_fusion_readonly_float_b970c677c6: degrees 180.0
+            const_float: degrees 180.0
             return: float
             run:
                 return: sensor\FusionDegreesToRadians(degrees)
@@ -51,7 +52,7 @@ C99Help_control_extra_fusion:
         behavior:
             return: int
             check:
-                c.lmx_control_extra_fusion_readonly_float_b970c677c6: input00_00 180.0
+                const_float: input00_00 180.0
                 float: actual00 C99Help_control_extra_fusion\Examples\usage\run(input00_00)
                 if: actual00 < (3.141592653589793) - (0.000001)
                     return: 0
@@ -68,10 +69,10 @@ C99Help_control_extra_fusion:
             []char: sha256 "c7f8a14111418ccc2e8c81ab7718baa7c2b3a6f87756954a2922579405d056a0"
         local001:
             []char: file "sensor.lm2"
-            int: line 342
+            int: line 512
             []char: role "Source of this example and its expected behavior; not the LMX test entry."
             []char: note "Authoritative grouped scalar adapter DATA and method body, including the scalar return type."
-            []char: sha256 "d7b55497fb6abef534295e051d07050daf29c209be4b288616a978a88f3c3107"
+            []char: sha256 "a0c60f0f2ff67199f7e60850c2d6772ce007cc5705e84612ef7d14af0f4b935d"
         upstream000:
             []char: url "https://github.com/xioTechnologies/Fusion"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

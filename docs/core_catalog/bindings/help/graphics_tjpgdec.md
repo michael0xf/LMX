@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jd` | `@c.JDEC` | Initialized decompression object |
-| `outfunc` | `c.lmx_graphics_tjpgdec_int_JDEC_void_JRECT_5fd10576d8` | RGB output function |
-| `scale` | `c.uint8_t` | Output de-scaling factor (0 to 3) |
+| `jd` | `@JDEC` | Initialized decompression object |
+| `outfunc` | `jd_decomp_outfunc_callback` | RGB output function |
+| `scale` | `uint8_t` | Output de-scaling factor (0 to 3) |
+
+**LMX result type:** `JRESULT`.
 
 ```c
 JRESULT jd_decomp ( JDEC * jd , int ( * outfunc ) ( JDEC * , void * , JRECT * ) , uint8_t scale )
@@ -23,7 +25,7 @@ JRESULT jd_decomp ( JDEC * jd , int ( * outfunc ) ( JDEC * , void * , JRECT * ) 
 
 **Native result:** `JRESULT`.
 
-**Call shape [`jd_decomp`](../image.lm2#L73375):**
+**Call shape [`jd_decomp`](../image.lm2#L83265):**
 
 ```lm2
 image\tjpgdec\jd_decomp(input_jd input_outfunc input_scale)
@@ -41,11 +43,13 @@ Source: [tjpgd.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jd` | `@c.JDEC` | Blank decompressor object |
-| `infunc` | `c.lmx_graphics_tjpgdec_size_t_JDEC_uint8_t_size_t_cf2deaacdf` | JPEG strem input function |
+| `jd` | `@JDEC` | Blank decompressor object |
+| `infunc` | `jd_prepare_infunc_callback` | JPEG strem input function |
 | `pool` | `@` | Working buffer for the decompression session |
 | `sz_pool` | `size_t` | Size of working buffer |
 | `dev` | `@` | I/O device identifier for the session |
+
+**LMX result type:** `JRESULT`.
 
 ```c
 JRESULT jd_prepare ( JDEC * jd , size_t ( * infunc ) ( JDEC * , uint8_t * , size_t ) , void * pool , size_t sz_pool , void * dev )
@@ -55,7 +59,7 @@ TJpgDec API functions
 
 **Native result:** `JRESULT`.
 
-**Call shape [`jd_prepare`](../image.lm2#L73394):**
+**Call shape [`jd_prepare`](../image.lm2#L83284):**
 
 ```lm2
 image\tjpgdec\jd_prepare(input_jd input_infunc input_pool input_sz_pool input_dev)

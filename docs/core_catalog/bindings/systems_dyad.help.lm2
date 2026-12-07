@@ -4,6 +4,7 @@ C99Help_systems_dyad:
     []char: component "systems:dyad"
     []char: revision "2026-12-06"
     []char: adapterFile "net.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/systems_dyad.lmx"
     []char: methodGuide "help/systems_dyad.md#method-capi_5d416440fd4f8901"
     Brief:
@@ -42,7 +43,7 @@ C99Help_systems_dyad:
     ---
     Examples:
         usage:
-            @c.dyad_Stream: stream
+            @net\dyad\dyad_Stream: stream
             return: int
             run:
                 return: net\dyad_getBytesSent(stream)
@@ -55,10 +56,10 @@ C99Help_systems_dyad:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Read the sent-byte counter from a newly allocated stream before any connection or write."
         behavior:
-            @c.dyad_Stream: stream
+            @net\dyad\dyad_Stream: stream
             return: int
             check:
-                @c.dyad_Stream: input00_00 stream
+                @net\dyad\dyad_Stream: input00_00 stream
                 int: actual00 C99Help_systems_dyad\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0

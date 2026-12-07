@@ -10,11 +10,11 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L604) | Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. |
+| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L644) | Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. |
 | Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L38) | Преобразование двоичных данных в Base64 и другие текстовые представления. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L507) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| QCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L7817) | Кодирование и декодирование CBOR с поддержкой семантических тегов. |
-| TinyCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L14425) | Компактный кодер и декодер CBOR с буферами вызывающего и явными результатами ошибок. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L547) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| QCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L8297) | Кодирование и декодирование CBOR с поддержкой семантических тегов. |
+| TinyCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L15115) | Компактный кодер и декодер CBOR с буферами вызывающего и явными результатами ошибок. |
 
 <a id="purpose-write"></a>
 ## Кодирование и запись
@@ -33,11 +33,11 @@
 | `nMantissa`, `Mantissa`, `nBase2Exponent`, `nBase10Exponent`, `bIsNegative`, `BigNumber` | Мантисса, знак и степень для больших чисел и дробей CBOR; варианты Base2 и Base10 задают основание степени. |
 | `parentEncoder`, `containerEncoder` | Вложенный encoder связывают с родительским; Nanopb получает описание полей и исходный объект. Finish возвращает закодированный диапазон, callbacks обслуживают вывод и завершение. |
 
-- [`document\binary\QCBOREncode_AddB64TextToMap`](../../docs/core_catalog/bindings/document.lm2#L11286)
+- [`document\binary\QCBOREncode_AddB64TextToMap`](../../docs/core_catalog/bindings/document.lm2#L11263)
 
   Вместо этого используйте QCBOREncode_AddTB64TextToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddB64TextToMap`](../../docs/core_catalog/bindings/document.lm2#L11286):**
+  **Форма вызова [`QCBOREncode_AddB64TextToMap`](../../docs/core_catalog/bindings/document.lm2#L11263):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddB64TextToMap(input_pCtx input_szLabel input_B64Text)
@@ -49,11 +49,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_7ba1112261d1cc6d).
 
-- [`document\binary\QCBOREncode_AddB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10669)
+- [`document\binary\QCBOREncode_AddB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12172)
 
   Вместо этого используйте QCBOREncode_AddTB64TextToMapN().
 
-  **Форма вызова [`QCBOREncode_AddB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10669):**
+  **Форма вызова [`QCBOREncode_AddB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12172):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddB64TextToMapN(input_pCtx input_nLabel input_B64Text)
@@ -65,11 +65,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_3b823661a0dadfe3).
 
-- [`document\binary\QCBOREncode_AddB64URLTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11294)
+- [`document\binary\QCBOREncode_AddB64URLTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11271)
 
   Вместо этого используйте QCBOREncode_AddTB64URLTextToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddB64URLTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11294):**
+  **Форма вызова [`QCBOREncode_AddB64URLTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11271):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddB64URLTextToMap(input_pCtx input_szLabel input_B64Text)
@@ -81,11 +81,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_121a34921b0888d9).
 
-- [`document\binary\QCBOREncode_AddB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10677)
+- [`document\binary\QCBOREncode_AddB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12180)
 
   Вместо этого используйте QCBOREncode_AddTB64URLTextToMapN().
 
-  **Форма вызова [`QCBOREncode_AddB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10677):**
+  **Форма вызова [`QCBOREncode_AddB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12180):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddB64URLTextToMapN(input_pCtx input_nLabel input_B64Text)
@@ -97,11 +97,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_1c1b9df43a2c9bf8).
 
-- [`document\binary\QCBOREncode_AddBigFloatBigNumToMap`](../../docs/core_catalog/bindings/document.lm2#L11527)
+- [`document\binary\QCBOREncode_AddBigFloatBigNumToMap`](../../docs/core_catalog/bindings/document.lm2#L11441)
 
   Вместо этого используйте QCBOREncode_AddTBigFloatBigNumToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddBigFloatBigNumToMap`](../../docs/core_catalog/bindings/document.lm2#L11527):**
+  **Форма вызова [`QCBOREncode_AddBigFloatBigNumToMap`](../../docs/core_catalog/bindings/document.lm2#L11441):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMap(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
@@ -113,11 +113,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_37ca9dadc56ab263).
 
-- [`document\binary\QCBOREncode_AddBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10823)
+- [`document\binary\QCBOREncode_AddBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12326)
 
   Вместо этого используйте QCBOREncode_AddTBigFloatBigNumToMapN().
 
-  **Форма вызова [`QCBOREncode_AddBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10823):**
+  **Форма вызова [`QCBOREncode_AddBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12326):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
@@ -129,11 +129,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_8cc94a0cb03f6ac6).
 
-- [`document\binary\QCBOREncode_AddBigFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11579)
+- [`document\binary\QCBOREncode_AddBigFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11633)
 
   Вместо этого используйте QCBOREncode_AddTBigFloatToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddBigFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11579):**
+  **Форма вызова [`QCBOREncode_AddBigFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11633):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBigFloatToMap(input_pCtx input_szLabel input_nMantissa input_nBase2Exponent)
@@ -145,11 +145,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_27d3ed680c38701d).
 
-- [`document\binary\QCBOREncode_AddBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L10919)
+- [`document\binary\QCBOREncode_AddBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12480)
 
   Вместо этого используйте QCBOREncode_AddTBigFloatToMapN().
 
-  **Форма вызова [`QCBOREncode_AddBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L10919):**
+  **Форма вызова [`QCBOREncode_AddBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12480):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBigFloatToMapN(input_pCtx input_nLabel input_nMantissa input_nBase2Exponent)
@@ -161,11 +161,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_2ddc351002304c94).
 
-- [`document\binary\QCBOREncode_AddBinaryUUIDToMap`](../../docs/core_catalog/bindings/document.lm2#L11328)
+- [`document\binary\QCBOREncode_AddBinaryUUIDToMap`](../../docs/core_catalog/bindings/document.lm2#L11305)
 
   Вместо этого используйте QCBOREncode_AddTBinaryUUIDToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddBinaryUUIDToMap`](../../docs/core_catalog/bindings/document.lm2#L11328):**
+  **Форма вызова [`QCBOREncode_AddBinaryUUIDToMap`](../../docs/core_catalog/bindings/document.lm2#L11305):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMap(input_pCtx input_szLabel input_Bytes)
@@ -177,11 +177,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_f96b159b6b25f8b2).
 
-- [`document\binary\QCBOREncode_AddBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L10711)
+- [`document\binary\QCBOREncode_AddBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12214)
 
   Вместо этого используйте QCBOREncode_AddTBinaryUUIDToMapN().
 
-  **Форма вызова [`QCBOREncode_AddBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L10711):**
+  **Форма вызова [`QCBOREncode_AddBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12214):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMapN(input_pCtx input_nLabel input_Bytes)
@@ -193,11 +193,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_fdfa761053be03b3).
 
-- [`document\binary\QCBOREncode_AddBoolToMap`](../../docs/core_catalog/bindings/document.lm2#L11940)
+- [`document\binary\QCBOREncode_AddBoolToMap`](../../docs/core_catalog/bindings/document.lm2#L11647)
 
   Вместо этого используйте QCBOREncode_AddBoolToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddBoolToMap`](../../docs/core_catalog/bindings/document.lm2#L11940):**
+  **Форма вызова [`QCBOREncode_AddBoolToMap`](../../docs/core_catalog/bindings/document.lm2#L11647):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBoolToMap(input_pCtx input_szLabel input_b)
@@ -209,9 +209,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_0ed7036221e72333).
 
-- [`document\binary\QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L10836)
+- [`document\binary\QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L12493)
 
-  **Форма вызова [`QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L10836):**
+  **Форма вызова [`QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L12493):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBoolToMapN(input_pCtx input_nLabel input_b)
@@ -223,9 +223,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_5a9877ad6416b160).
 
-- [`document\binary\QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11947)
+- [`document\binary\QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11654)
 
-  **Форма вызова [`QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11947):**
+  **Форма вызова [`QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11654):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBoolToMapSZ(input_pCtx input_szLabel input_b)
@@ -237,9 +237,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_0053932039d23dda).
 
-- [`document\binary\QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11335)
+- [`document\binary\QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11312)
 
-  **Форма вызова [`QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11335):**
+  **Форма вызова [`QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11312):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMap(input_pCtx input_szLabel input_Bytes)
@@ -251,9 +251,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_8da220cfb562480a).
 
-- [`document\binary\QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L10718)
+- [`document\binary\QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L12221)
 
-  **Форма вызова [`QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L10718):**
+  **Форма вызова [`QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L12221):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMapN(input_pCtx input_nLabel input_Bytes)
@@ -265,11 +265,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_b2b48ccfc2b1282e).
 
-- [`document\binary\QCBOREncode_AddBytesToMap`](../../docs/core_catalog/bindings/document.lm2#L11343)
+- [`document\binary\QCBOREncode_AddBytesToMap`](../../docs/core_catalog/bindings/document.lm2#L11320)
 
   Вместо этого используйте QCBOREncode_AddBytesToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddBytesToMap`](../../docs/core_catalog/bindings/document.lm2#L11343):**
+  **Форма вызова [`QCBOREncode_AddBytesToMap`](../../docs/core_catalog/bindings/document.lm2#L11320):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBytesToMap(input_pCtx input_szLabel input_Bytes)
@@ -281,9 +281,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_b183e9e1084f0b3a).
 
-- [`document\binary\QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L10725)
+- [`document\binary\QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L12228)
 
-  **Форма вызова [`QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L10725):**
+  **Форма вызова [`QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L12228):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBytesToMapN(input_pCtx input_nLabel input_Bytes)
@@ -295,9 +295,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_719be8c075a64963).
 
-- [`document\binary\QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11350)
+- [`document\binary\QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11327)
 
-  **Форма вызова [`QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11350):**
+  **Форма вызова [`QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11327):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBytesToMapSZ(input_pCtx input_szLabel input_Bytes)
@@ -309,11 +309,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_f436095f1c2aca57).
 
-- [`document\binary\QCBOREncode_AddDateEpochToMap`](../../docs/core_catalog/bindings/document.lm2#L11593)
+- [`document\binary\QCBOREncode_AddDateEpochToMap`](../../docs/core_catalog/bindings/document.lm2#L11582)
 
   Вместо этого используйте QCBOREncode_AddTDateEpochToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddDateEpochToMap`](../../docs/core_catalog/bindings/document.lm2#L11593):**
+  **Форма вызова [`QCBOREncode_AddDateEpochToMap`](../../docs/core_catalog/bindings/document.lm2#L11582):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDateEpochToMap(input_pCtx input_szLabel input_nDate)
@@ -325,11 +325,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_16382eae73da181b).
 
-- [`document\binary\QCBOREncode_AddDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L10850)
+- [`document\binary\QCBOREncode_AddDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12411)
 
   Вместо этого используйте QCBOREncode_AddTDateEpochToMapN().
 
-  **Форма вызова [`QCBOREncode_AddDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L10850):**
+  **Форма вызова [`QCBOREncode_AddDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12411):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDateEpochToMapN(input_pCtx input_nLabel input_nDate)
@@ -341,11 +341,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_035901e701535699).
 
-- [`document\binary\QCBOREncode_AddDateStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11751)
+- [`document\binary\QCBOREncode_AddDateStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11455)
 
   Вместо этого используйте QCBOREncode_AddTDateStringToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddDateStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11751):**
+  **Форма вызова [`QCBOREncode_AddDateStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11455):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDateStringToMap(input_pCtx input_szLabel input_szDate)
@@ -357,11 +357,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_3fc331892ef1abe2).
 
-- [`document\binary\QCBOREncode_AddDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L10933)
+- [`document\binary\QCBOREncode_AddDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12340)
 
   Вместо этого используйте QCBOREncode_AddTDateStringToMapN.
 
-  **Форма вызова [`QCBOREncode_AddDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L10933):**
+  **Форма вызова [`QCBOREncode_AddDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12340):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDateStringToMapN(input_pCtx input_nLabel input_szDate)
@@ -373,11 +373,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_0344642129de2da8).
 
-- [`document\binary\QCBOREncode_AddDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10806)
+- [`document\binary\QCBOREncode_AddDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12309)
 
   Вместо этого используйте QCBOREncode_AddTDecimalFractionBigNumToMapN().
 
-  **Форма вызова [`QCBOREncode_AddDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10806):**
+  **Форма вызова [`QCBOREncode_AddDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12309):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
@@ -389,11 +389,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_3ce5209b9d31312a).
 
-- [`document\binary\QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11510)
+- [`document\binary\QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11424)
 
   Вместо этого используйте QCBOREncode_AddTDecimalFractionBigNumToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11510):**
+  **Форма вызова [`QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11424):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
@@ -405,11 +405,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_44f8bfbd2287a318).
 
-- [`document\binary\QCBOREncode_AddDecimalFractionToMap`](../../docs/core_catalog/bindings/document.lm2#L11564)
+- [`document\binary\QCBOREncode_AddDecimalFractionToMap`](../../docs/core_catalog/bindings/document.lm2#L11618)
 
   Вместо этого используйте QCBOREncode_AddTDecimalFractionToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddDecimalFractionToMap`](../../docs/core_catalog/bindings/document.lm2#L11564):**
+  **Форма вызова [`QCBOREncode_AddDecimalFractionToMap`](../../docs/core_catalog/bindings/document.lm2#L11618):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDecimalFractionToMap(input_pCtx input_szLabel input_nMantissa input_nBase10Exponent)
@@ -421,11 +421,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_7a7cb70cfd82e704).
 
-- [`document\binary\QCBOREncode_AddDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L10904)
+- [`document\binary\QCBOREncode_AddDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12465)
 
   Вместо этого используйте QCBOREncode_AddTDecimalFractionToMapN().
 
-  **Форма вызова [`QCBOREncode_AddDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L10904):**
+  **Форма вызова [`QCBOREncode_AddDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12465):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDecimalFractionToMapN(input_pCtx input_nLabel input_nMantissa input_nBase10Exponent)
@@ -437,11 +437,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_b0ed83355d8a7fbf).
 
-- [`document\binary\QCBOREncode_AddDoubleNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11961)
+- [`document\binary\QCBOREncode_AddDoubleNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11510)
 
   Вместо этого используйте QCBOREncode_AddDoubleNoPreferredToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11961):**
+  **Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11510):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(input_pCtx input_szLabel input_dNum)
@@ -453,9 +453,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_a50fb9c72b6b14b7).
 
-- [`document\binary\QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L11194)
+- [`document\binary\QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12365)
 
-  **Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L11194):**
+  **Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12365):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapN(input_pCtx input_nLabel input_dNum)
@@ -467,9 +467,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_e7c6824ddc443109).
 
-- [`document\binary\QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11968)
+- [`document\binary\QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11517)
 
-  **Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11968):**
+  **Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11517):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapSZ(input_pCtx input_szLabel input_dNum)
@@ -481,11 +481,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_01747b87feefaf81).
 
-- [`document\binary\QCBOREncode_AddDoubleToMap`](../../docs/core_catalog/bindings/document.lm2#L11976)
+- [`document\binary\QCBOREncode_AddDoubleToMap`](../../docs/core_catalog/bindings/document.lm2#L11525)
 
   Вместо этого используйте QCBOREncode_AddDoubleToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddDoubleToMap`](../../docs/core_catalog/bindings/document.lm2#L11976):**
+  **Форма вызова [`QCBOREncode_AddDoubleToMap`](../../docs/core_catalog/bindings/document.lm2#L11525):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDoubleToMap(input_pCtx input_szLabel input_dNum)
@@ -497,9 +497,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_ad97eb14f1dd8dfc).
 
-- [`document\binary\QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L11201)
+- [`document\binary\QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12372)
 
-  **Форма вызова [`QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L11201):**
+  **Форма вызова [`QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12372):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDoubleToMapN(input_pCtx input_nLabel input_dNum)
@@ -511,9 +511,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_df866b18f70bbfd8).
 
-- [`document\binary\QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11983)
+- [`document\binary\QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11532)
 
-  **Форма вызова [`QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11983):**
+  **Форма вызова [`QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11532):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDoubleToMapSZ(input_pCtx input_szLabel input_dNum)
@@ -525,11 +525,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_de62b74a3fea9251).
 
-- [`document\binary\QCBOREncode_AddEncodedToMap`](../../docs/core_catalog/bindings/document.lm2#L11363)
+- [`document\binary\QCBOREncode_AddEncodedToMap`](../../docs/core_catalog/bindings/document.lm2#L11340)
 
   Вместо этого используйте QCBOREncode_AddEncodedToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddEncodedToMap`](../../docs/core_catalog/bindings/document.lm2#L11363):**
+  **Форма вызова [`QCBOREncode_AddEncodedToMap`](../../docs/core_catalog/bindings/document.lm2#L11340):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddEncodedToMap(input_pCtx input_szLabel input_Encoded)
@@ -541,9 +541,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_2a8f5b6a50d16cbb).
 
-- [`document\binary\QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L10737)
+- [`document\binary\QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L12240)
 
-  **Форма вызова [`QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L10737):**
+  **Форма вызова [`QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L12240):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddEncodedToMapN(input_pCtx input_nLabel input_Encoded)
@@ -555,9 +555,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_90cfce567cc18a69).
 
-- [`document\binary\QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11370)
+- [`document\binary\QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11347)
 
-  **Форма вызова [`QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11370):**
+  **Форма вызова [`QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11347):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddEncodedToMapSZ(input_pCtx input_szLabel input_Encoded)
@@ -569,11 +569,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_164ad9d8effa5cb0).
 
-- [`document\binary\QCBOREncode_AddFloatNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11997)
+- [`document\binary\QCBOREncode_AddFloatNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11546)
 
   Вместо этого используйте QCBOREncode_AddFloatNoPreferredToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddFloatNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11997):**
+  **Форма вызова [`QCBOREncode_AddFloatNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11546):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(input_pCtx input_szLabel input_fNum)
@@ -585,9 +585,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_93aa7cc12143f2de).
 
-- [`document\binary\QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L11226)
+- [`document\binary\QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12397)
 
-  **Форма вызова [`QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L11226):**
+  **Форма вызова [`QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12397):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapN(input_pCtx input_nLabel input_fNum)
@@ -599,9 +599,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_51e6c154aa3ab369).
 
-- [`document\binary\QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12004)
+- [`document\binary\QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11553)
 
-  **Форма вызова [`QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12004):**
+  **Форма вызова [`QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11553):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapSZ(input_pCtx input_szLabel input_fNum)
@@ -613,11 +613,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_a95d01768ccc2e78).
 
-- [`document\binary\QCBOREncode_AddFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L12012)
+- [`document\binary\QCBOREncode_AddFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11561)
 
   Вместо этого используйте QCBOREncode_AddFloatToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L12012):**
+  **Форма вызова [`QCBOREncode_AddFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11561):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddFloatToMap(input_pCtx input_szLabel input_fNum)
@@ -629,9 +629,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_19607bfd5af0e6f4).
 
-- [`document\binary\QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11214)
+- [`document\binary\QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12385)
 
-  **Форма вызова [`QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11214):**
+  **Форма вызова [`QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12385):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddFloatToMapN(input_pCtx input_nLabel input_dNum)
@@ -643,9 +643,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_3502ecff52828ed9).
 
-- [`document\binary\QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12019)
+- [`document\binary\QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11568)
 
-  **Форма вызова [`QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12019):**
+  **Форма вызова [`QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11568):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddFloatToMapSZ(input_pCtx input_szLabel input_fNum)
@@ -657,11 +657,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_344730ac5fbda747).
 
-- [`document\binary\QCBOREncode_AddInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11606)
+- [`document\binary\QCBOREncode_AddInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11595)
 
   Вместо этого используйте QCBOREncode_AddInt64ToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11606):**
+  **Форма вызова [`QCBOREncode_AddInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11595):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddInt64ToMap(input_pCtx input_szLabel input_nNum)
@@ -673,9 +673,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_780cfb63070e7bf0).
 
-- [`document\binary\QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L10862)
+- [`document\binary\QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12423)
 
-  **Форма вызова [`QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L10862):**
+  **Форма вызова [`QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12423):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddInt64ToMapN(input_pCtx input_nLabel input_nNum)
@@ -687,9 +687,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_13ef46b2b70f4cf4).
 
-- [`document\binary\QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11613)
+- [`document\binary\QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11602)
 
-  **Форма вызова [`QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11613):**
+  **Форма вызова [`QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11602):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddInt64ToMapSZ(input_pCtx input_szLabel input_nNum)
@@ -701,11 +701,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_1557746cbd4a3ba4).
 
-- [`document\binary\QCBOREncode_AddMIMEDataToMap`](../../docs/core_catalog/bindings/document.lm2#L11383)
+- [`document\binary\QCBOREncode_AddMIMEDataToMap`](../../docs/core_catalog/bindings/document.lm2#L11360)
 
   Вместо этого используйте QCBOREncode_AddTMIMEDataToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddMIMEDataToMap`](../../docs/core_catalog/bindings/document.lm2#L11383):**
+  **Форма вызова [`QCBOREncode_AddMIMEDataToMap`](../../docs/core_catalog/bindings/document.lm2#L11360):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddMIMEDataToMap(input_pCtx input_szLabel input_MIMEData)
@@ -717,11 +717,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_6f8cc28fcd3defb0).
 
-- [`document\binary\QCBOREncode_AddMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L10750)
+- [`document\binary\QCBOREncode_AddMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12253)
 
   Вместо этого используйте QCBOREncode_AddTMIMEDataToMapN().
 
-  **Форма вызова [`QCBOREncode_AddMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L10750):**
+  **Форма вызова [`QCBOREncode_AddMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12253):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddMIMEDataToMapN(input_pCtx input_nLabel input_MIMEData)
@@ -733,11 +733,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_fb5a5f99edd33a09).
 
-- [`document\binary\QCBOREncode_AddNULLToMap`](../../docs/core_catalog/bindings/document.lm2#L11831)
+- [`document\binary\QCBOREncode_AddNULLToMap`](../../docs/core_catalog/bindings/document.lm2#L11154)
 
   Вместо этого используйте QCBOREncode_AddNULLToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddNULLToMap`](../../docs/core_catalog/bindings/document.lm2#L11831):**
+  **Форма вызова [`QCBOREncode_AddNULLToMap`](../../docs/core_catalog/bindings/document.lm2#L11154):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddNULLToMap(input_pCtx input_szLabel)
@@ -749,9 +749,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_7b0023d2366f2dfa).
 
-- [`document\binary\QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L10592)
+- [`document\binary\QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L12095)
 
-  **Форма вызова [`QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L10592):**
+  **Форма вызова [`QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L12095):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddNULLToMapN(input_pCtx input_nLabel)
@@ -763,9 +763,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_c981bce2b549e8e1).
 
-- [`document\binary\QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11837)
+- [`document\binary\QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11160)
 
-  **Форма вызова [`QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11837):**
+  **Форма вызова [`QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11160):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddNULLToMapSZ(input_pCtx input_szLabel)
@@ -777,11 +777,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_2899ce3d63222ee0).
 
-- [`document\binary\QCBOREncode_AddNegativeBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11307)
+- [`document\binary\QCBOREncode_AddNegativeBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11284)
 
   Вместо этого используйте QCBOREncode_AddTNegativeBignumToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddNegativeBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11307):**
+  **Форма вызова [`QCBOREncode_AddNegativeBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11284):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddNegativeBignumToMap(input_pCtx input_szLabel input_BigNumber)
@@ -793,11 +793,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_4b2b1b01655d335a).
 
-- [`document\binary\QCBOREncode_AddNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10690)
+- [`document\binary\QCBOREncode_AddNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12193)
 
   Вместо этого используйте QCBOREncode_AddTNegativeBignumToMapN().
 
-  **Форма вызова [`QCBOREncode_AddNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10690):**
+  **Форма вызова [`QCBOREncode_AddNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12193):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddNegativeBignumToMapN(input_pCtx input_nLabel input_BigNumber)
@@ -809,11 +809,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_e11bb083eaaca0cf).
 
-- [`document\binary\QCBOREncode_AddPositiveBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11315)
+- [`document\binary\QCBOREncode_AddPositiveBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11292)
 
   QCBOREncode_AddTPositiveBignumToMapSZ() вместо этого
 
-  **Форма вызова [`QCBOREncode_AddPositiveBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11315):**
+  **Форма вызова [`QCBOREncode_AddPositiveBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11292):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddPositiveBignumToMap(input_pCtx input_szLabel input_BigNumber)
@@ -825,11 +825,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_56f5c3d79d6014ae).
 
-- [`document\binary\QCBOREncode_AddPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10698)
+- [`document\binary\QCBOREncode_AddPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12201)
 
   Вместо этого используйте QCBOREncode_AddTPositiveBignumToMapN().
 
-  **Форма вызова [`QCBOREncode_AddPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10698):**
+  **Форма вызова [`QCBOREncode_AddPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12201):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddPositiveBignumToMapN(input_pCtx input_nLabel input_BigNumber)
@@ -841,11 +841,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_ec2badffec5df847).
 
-- [`document\binary\QCBOREncode_AddRegexToMap`](../../docs/core_catalog/bindings/document.lm2#L11396)
+- [`document\binary\QCBOREncode_AddRegexToMap`](../../docs/core_catalog/bindings/document.lm2#L11373)
 
   Вместо этого используйте QCBOREncode_AddTRegexToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddRegexToMap`](../../docs/core_catalog/bindings/document.lm2#L11396):**
+  **Форма вызова [`QCBOREncode_AddRegexToMap`](../../docs/core_catalog/bindings/document.lm2#L11373):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddRegexToMap(input_pCtx input_szLabel input_Regex)
@@ -857,11 +857,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_327e3989f317dfc0).
 
-- [`document\binary\QCBOREncode_AddRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L10763)
+- [`document\binary\QCBOREncode_AddRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12266)
 
   Вместо этого используйте QCBOREncode_AddTRegexToMapN().
 
-  **Форма вызова [`QCBOREncode_AddRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L10763):**
+  **Форма вызова [`QCBOREncode_AddRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12266):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddRegexToMapN(input_pCtx input_nLabel input_Regex)
@@ -873,11 +873,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_a71ba1905f96956f).
 
-- [`document\binary\QCBOREncode_AddSZStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11764)
+- [`document\binary\QCBOREncode_AddSZStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11468)
 
   Вместо этого используйте QCBOREncode_AddSZStringToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddSZStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11764):**
+  **Форма вызова [`QCBOREncode_AddSZStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11468):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddSZStringToMap(input_pCtx input_szLabel input_szString)
@@ -889,9 +889,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_054857e7d082c95e).
 
-- [`document\binary\QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L10945)
+- [`document\binary\QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12352)
 
-  **Форма вызова [`QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L10945):**
+  **Форма вызова [`QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12352):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddSZStringToMapN(input_pCtx input_nLabel input_szString)
@@ -903,9 +903,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_2e8210011507e0c3).
 
-- [`document\binary\QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11771)
+- [`document\binary\QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11475)
 
-  **Форма вызова [`QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11771):**
+  **Форма вызова [`QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11475):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddSZStringToMapSZ(input_pCtx input_szLabel input_szString)
@@ -917,11 +917,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_65fc61bb01abb08c).
 
-- [`document\binary\QCBOREncode_AddSimpleToMap`](../../docs/core_catalog/bindings/document.lm2#L11541)
+- [`document\binary\QCBOREncode_AddSimpleToMap`](../../docs/core_catalog/bindings/document.lm2#L11489)
 
   Вместо этого используйте QCBOREncode_AddSimpleToMapSZ.
 
-  **Форма вызова [`QCBOREncode_AddSimpleToMap`](../../docs/core_catalog/bindings/document.lm2#L11541):**
+  **Форма вызова [`QCBOREncode_AddSimpleToMap`](../../docs/core_catalog/bindings/document.lm2#L11489):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddSimpleToMap(input_pCtx input_szLabel input_uSimple)
@@ -933,9 +933,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_32bcf6e5b214ea13).
 
-- [`document\binary\QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12058)
+- [`document\binary\QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L11950)
 
-  **Форма вызова [`QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12058):**
+  **Форма вызова [`QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L11950):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddSimpleToMapN(input_pCtx input_nLabel input_uSimple)
@@ -947,9 +947,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_bc99b056ae0b42f2).
 
-- [`document\binary\QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11548)
+- [`document\binary\QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11496)
 
-  **Форма вызова [`QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11548):**
+  **Форма вызова [`QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11496):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddSimpleToMapSZ(input_pCtx input_szLabel input_uSimple)
@@ -961,9 +961,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_251619d97d4d44b1).
 
-- [`document\binary\QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10973)
+- [`document\binary\QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12534)
 
-  **Форма вызова [`QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10973):**
+  **Форма вызова [`QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12534):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTB64TextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
@@ -975,9 +975,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_12c5ac79b6ced970).
 
-- [`document\binary\QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11651)
+- [`document\binary\QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11703)
 
-  **Форма вызова [`QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11651):**
+  **Форма вызова [`QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11703):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTB64TextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
@@ -989,9 +989,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_04a385c5d41c0474).
 
-- [`document\binary\QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10981)
+- [`document\binary\QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12542)
 
-  **Форма вызова [`QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10981):**
+  **Форма вызова [`QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12542):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
@@ -1003,9 +1003,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_f688b0cdb69025f0).
 
-- [`document\binary\QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11659)
+- [`document\binary\QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11711)
 
-  **Форма вызова [`QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11659):**
+  **Форма вызова [`QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11711):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
@@ -1017,9 +1017,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_4a268222c72eb58e).
 
-- [`document\binary\QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11096)
+- [`document\binary\QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12657)
 
-  **Форма вызова [`QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11096):**
+  **Форма вызова [`QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12657):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
@@ -1031,9 +1031,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_9a72ba79a2b5f37e).
 
-- [`document\binary\QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11808)
+- [`document\binary\QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11826)
 
-  **Форма вызова [`QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11808):**
+  **Форма вызова [`QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11826):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
@@ -1045,9 +1045,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_eb006b3997d8ea59).
 
-- [`document\binary\QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11158)
+- [`document\binary\QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12742)
 
-  **Форма вызова [`QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11158):**
+  **Форма вызова [`QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12742):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTBigFloatToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
@@ -1059,9 +1059,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_5e8829f96465394a).
 
-- [`document\binary\QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11272)
+- [`document\binary\QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11911)
 
-  **Форма вызова [`QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11272):**
+  **Форма вызова [`QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11911):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTBigFloatToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
@@ -1073,9 +1073,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_631048c2ebae9c9b).
 
-- [`document\binary\QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L11017)
+- [`document\binary\QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12578)
 
-  **Форма вызова [`QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L11017):**
+  **Форма вызова [`QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12578):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapN(input_pCtx input_nLabel input_uTagRequirement input_Bytes)
@@ -1087,9 +1087,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_aa0be28e832b35a3).
 
-- [`document\binary\QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11695)
+- [`document\binary\QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11747)
 
-  **Форма вызова [`QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11695):**
+  **Форма вызова [`QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11747):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Bytes)
@@ -1101,9 +1101,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_0fd299e8e665ce3e).
 
-- [`document\binary\QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11111)
+- [`document\binary\QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12695)
 
-  **Форма вызова [`QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11111):**
+  **Форма вызова [`QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12695):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDateEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDate)
@@ -1115,9 +1115,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_fc5cf2b1b9973869).
 
-- [`document\binary\QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11478)
+- [`document\binary\QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11864)
 
-  **Форма вызова [`QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11478):**
+  **Форма вызова [`QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11864):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDateEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDate)
@@ -1129,9 +1129,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_8e2d4a933906cc86).
 
-- [`document\binary\QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11173)
+- [`document\binary\QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12672)
 
-  **Форма вызова [`QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11173):**
+  **Форма вызова [`QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12672):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDateStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
@@ -1143,9 +1143,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_53f42ccb6e963166).
 
-- [`document\binary\QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11628)
+- [`document\binary\QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11841)
 
-  **Форма вызова [`QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11628):**
+  **Форма вызова [`QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11841):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDateStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
@@ -1157,9 +1157,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_6f25c1a7900b4275).
 
-- [`document\binary\QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11125)
+- [`document\binary\QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12709)
 
-  **Форма вызова [`QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11125):**
+  **Форма вызова [`QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12709):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDays)
@@ -1171,9 +1171,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_ba5fa92b55736a95).
 
-- [`document\binary\QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11492)
+- [`document\binary\QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11878)
 
-  **Форма вызова [`QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11492):**
+  **Форма вызова [`QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11878):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDays)
@@ -1185,9 +1185,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_9e8a656d658d3f65).
 
-- [`document\binary\QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11181)
+- [`document\binary\QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12680)
 
-  **Форма вызова [`QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11181):**
+  **Форма вызова [`QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12680):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDaysStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
@@ -1199,9 +1199,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_2c5c1eb91c14e6ba).
 
-- [`document\binary\QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11636)
+- [`document\binary\QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11849)
 
-  **Форма вызова [`QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11636):**
+  **Форма вызова [`QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11849):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDaysStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
@@ -1213,9 +1213,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_0544e969399f74e6).
 
-- [`document\binary\QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11078)
+- [`document\binary\QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12639)
 
-  **Форма вызова [`QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11078):**
+  **Форма вызова [`QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12639):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
@@ -1227,9 +1227,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_0932281b956ed610).
 
-- [`document\binary\QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11790)
+- [`document\binary\QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11808)
 
-  **Форма вызова [`QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11790):**
+  **Форма вызова [`QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11808):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
@@ -1241,9 +1241,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_d48f6656486f4ed6).
 
-- [`document\binary\QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L11142)
+- [`document\binary\QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12726)
 
-  **Форма вызова [`QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L11142):**
+  **Форма вызова [`QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12726):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
@@ -1255,9 +1255,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_bd3164b3a6d4b966).
 
-- [`document\binary\QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11256)
+- [`document\binary\QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11895)
 
-  **Форма вызова [`QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11256):**
+  **Форма вызова [`QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11895):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
@@ -1269,9 +1269,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_00bb7e43f37c89d1).
 
-- [`document\binary\QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L11031)
+- [`document\binary\QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12592)
 
-  **Форма вызова [`QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L11031):**
+  **Форма вызова [`QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12592):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapN(input_pCtx input_nLabel input_uTagRequirement input_MIMEData)
@@ -1283,9 +1283,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_b9eb0d9d2734316d).
 
-- [`document\binary\QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11709)
+- [`document\binary\QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11761)
 
-  **Форма вызова [`QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11709):**
+  **Форма вызова [`QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11761):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MIMEData)
@@ -1297,9 +1297,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_cc7195ca69a186e1).
 
-- [`document\binary\QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10995)
+- [`document\binary\QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12556)
 
-  **Форма вызова [`QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10995):**
+  **Форма вызова [`QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12556):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
@@ -1311,9 +1311,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_830f5bc244fe9a88).
 
-- [`document\binary\QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11673)
+- [`document\binary\QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11725)
 
-  **Форма вызова [`QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11673):**
+  **Форма вызова [`QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11725):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
@@ -1325,9 +1325,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_ea6b018e598b18a9).
 
-- [`document\binary\QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11003)
+- [`document\binary\QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12564)
 
-  **Форма вызова [`QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11003):**
+  **Форма вызова [`QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12564):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
@@ -1339,9 +1339,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_9798afdfb6834e41).
 
-- [`document\binary\QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11681)
+- [`document\binary\QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11733)
 
-  **Форма вызова [`QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11681):**
+  **Форма вызова [`QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11733):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
@@ -1353,9 +1353,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_acf9068428c074a6).
 
-- [`document\binary\QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L11045)
+- [`document\binary\QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12606)
 
-  **Форма вызова [`QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L11045):**
+  **Форма вызова [`QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12606):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTRegexToMapN(input_pCtx input_nLabel input_uTagRequirement input_Regex)
@@ -1367,9 +1367,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_61a5a3fc23665851).
 
-- [`document\binary\QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11723)
+- [`document\binary\QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11775)
 
-  **Форма вызова [`QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11723):**
+  **Форма вызова [`QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11775):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTRegexToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Regex)
@@ -1381,9 +1381,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_5460369e61ce1a73).
 
-- [`document\binary\QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L11059)
+- [`document\binary\QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12620)
 
-  **Форма вызова [`QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L11059):**
+  **Форма вызова [`QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12620):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTURIToMapN(input_pCtx input_nLabel input_uTagRequirement input_URI)
@@ -1395,9 +1395,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_cf888e74f3f54918).
 
-- [`document\binary\QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11737)
+- [`document\binary\QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11789)
 
-  **Форма вызова [`QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11737):**
+  **Форма вызова [`QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11789):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTURIToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_URI)
@@ -1409,11 +1409,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_d9d8366878588873).
 
-- [`document\binary\QCBOREncode_AddTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11409)
+- [`document\binary\QCBOREncode_AddTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11386)
 
   Вместо этого используйте QCBOREncode_AddTextToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11409):**
+  **Форма вызова [`QCBOREncode_AddTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11386):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTextToMap(input_pCtx input_szLabel input_Text)
@@ -1425,9 +1425,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_c0e5a0811fc63ad3).
 
-- [`document\binary\QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10775)
+- [`document\binary\QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12278)
 
-  **Форма вызова [`QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10775):**
+  **Форма вызова [`QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12278):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTextToMapN(input_pCtx input_nLabel input_Text)
@@ -1439,9 +1439,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_e0d69865a7ced0e8).
 
-- [`document\binary\QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11416)
+- [`document\binary\QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11393)
 
-  **Форма вызова [`QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11416):**
+  **Форма вызова [`QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11393):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTextToMapSZ(input_pCtx input_szLabel input_Text)
@@ -1453,11 +1453,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_4e8ea98c25ae7037).
 
-- [`document\binary\QCBOREncode_AddUInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11443)
+- [`document\binary\QCBOREncode_AddUInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11681)
 
   Вместо этого используйте QCBOREncode_AddUInt64ToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddUInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11443):**
+  **Форма вызова [`QCBOREncode_AddUInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11681):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddUInt64ToMap(input_pCtx input_szLabel input_uNum)
@@ -1469,9 +1469,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_2a7477cfbf939be3).
 
-- [`document\binary\QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L10958)
+- [`document\binary\QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12519)
 
-  **Форма вызова [`QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L10958):**
+  **Форма вызова [`QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12519):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddUInt64ToMapN(input_pCtx input_nLabel input_uNum)
@@ -1483,9 +1483,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_c53bdad16b9fc2a7).
 
-- [`document\binary\QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11450)
+- [`document\binary\QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11688)
 
-  **Форма вызова [`QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11450):**
+  **Форма вызова [`QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11688):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddUInt64ToMapSZ(input_pCtx input_szLabel input_uNum)
@@ -1497,11 +1497,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_b096d533959ae064).
 
-- [`document\binary\QCBOREncode_AddURIToMap`](../../docs/core_catalog/bindings/document.lm2#L11429)
+- [`document\binary\QCBOREncode_AddURIToMap`](../../docs/core_catalog/bindings/document.lm2#L11406)
 
   Вместо этого используйте QCBOREncode_AddTURIToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddURIToMap`](../../docs/core_catalog/bindings/document.lm2#L11429):**
+  **Форма вызова [`QCBOREncode_AddURIToMap`](../../docs/core_catalog/bindings/document.lm2#L11406):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddURIToMap(input_pCtx input_szLabel input_URI)
@@ -1513,11 +1513,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_12547a8e4ecf438f).
 
-- [`document\binary\QCBOREncode_AddURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L10788)
+- [`document\binary\QCBOREncode_AddURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12291)
 
   Вместо этого используйте QCBOREncode_AddTURIToMapN().
 
-  **Форма вызова [`QCBOREncode_AddURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L10788):**
+  **Форма вызова [`QCBOREncode_AddURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12291):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddURIToMapN(input_pCtx input_nLabel input_URI)
@@ -1529,11 +1529,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_dd9b9a85a45f2216).
 
-- [`document\binary\QCBOREncode_AddUndefToMap`](../../docs/core_catalog/bindings/document.lm2#L11844)
+- [`document\binary\QCBOREncode_AddUndefToMap`](../../docs/core_catalog/bindings/document.lm2#L11167)
 
   Вместо этого используйте QCBOREncode_AddUndefToMapSZ().
 
-  **Форма вызова [`QCBOREncode_AddUndefToMap`](../../docs/core_catalog/bindings/document.lm2#L11844):**
+  **Форма вызова [`QCBOREncode_AddUndefToMap`](../../docs/core_catalog/bindings/document.lm2#L11167):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddUndefToMap(input_pCtx input_szLabel)
@@ -1545,9 +1545,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_85a1eb30673ab3bf).
 
-- [`document\binary\QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L10598)
+- [`document\binary\QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L12101)
 
-  **Форма вызова [`QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L10598):**
+  **Форма вызова [`QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L12101):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddUndefToMapN(input_pCtx input_nLabel)
@@ -1559,9 +1559,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_ac918d3a4ad4e8a8).
 
-- [`document\binary\QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11850)
+- [`document\binary\QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11173)
 
-  **Форма вызова [`QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11850):**
+  **Форма вызова [`QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11173):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddUndefToMapSZ(input_pCtx input_szLabel)
@@ -1573,11 +1573,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_084b8200a1c96fcd).
 
-- [`document\binary\QCBOREncode_BstrWrapInMap`](../../docs/core_catalog/bindings/document.lm2#L11857)
+- [`document\binary\QCBOREncode_BstrWrapInMap`](../../docs/core_catalog/bindings/document.lm2#L11180)
 
   Вместо этого используйте QCBOREncode_BstrWrapInMapSZ().
 
-  **Форма вызова [`QCBOREncode_BstrWrapInMap`](../../docs/core_catalog/bindings/document.lm2#L11857):**
+  **Форма вызова [`QCBOREncode_BstrWrapInMap`](../../docs/core_catalog/bindings/document.lm2#L11180):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_BstrWrapInMap(input_pCtx input_szLabel)
@@ -1589,9 +1589,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_900b5474c33caa54).
 
-- [`document\binary\QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10604)
+- [`document\binary\QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12107)
 
-  **Форма вызова [`QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10604):**
+  **Форма вызова [`QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12107):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_BstrWrapInMapN(input_pCtx input_nLabel)
@@ -1603,9 +1603,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_f4d41619faf0b2ed).
 
-- [`document\binary\QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11863)
+- [`document\binary\QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11186)
 
-  **Форма вызова [`QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11863):**
+  **Форма вызова [`QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11186):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_BstrWrapInMapSZ(input_pCtx input_szLabel)
@@ -1617,11 +1617,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_256893b4f4da49a1).
 
-- [`document\binary\QCBOREncode_CloseArray`](../../docs/core_catalog/bindings/document.lm2#L13330)
+- [`document\binary\QCBOREncode_CloseArray`](../../docs/core_catalog/bindings/document.lm2#L13964)
 
   Закройте открытый array.
 
-  **Форма вызова [`QCBOREncode_CloseArray`](../../docs/core_catalog/bindings/document.lm2#L13330):**
+  **Форма вызова [`QCBOREncode_CloseArray`](../../docs/core_catalog/bindings/document.lm2#L13964):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_CloseArray(input_pCtx)
@@ -1633,11 +1633,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_d33c3a9638e20e49).
 
-- [`document\binary\QCBOREncode_CloseArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13337)
+- [`document\binary\QCBOREncode_CloseArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13971)
 
   Закройте открытый array неопределенной длины.
 
-  **Форма вызова [`QCBOREncode_CloseArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13337):**
+  **Форма вызова [`QCBOREncode_CloseArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13971):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_CloseArrayIndefiniteLength(input_pCtx)
@@ -1649,9 +1649,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_7211e07611f448e8).
 
-- [`document\binary\QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L12606)
+- [`document\binary\QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L12842)
 
-  **Форма вызова [`QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L12606):**
+  **Форма вызова [`QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L12842):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_CloseBstrWrap(input_pCtx input_pWrappedCBOR)
@@ -1663,11 +1663,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_c615c401475ca0bd).
 
-- [`document\binary\QCBOREncode_CloseBstrWrap2`](../../docs/core_catalog/bindings/document.lm2#L10570)
+- [`document\binary\QCBOREncode_CloseBstrWrap2`](../../docs/core_catalog/bindings/document.lm2#L12781)
 
   Закройте обертку bstr.
 
-  **Форма вызова [`QCBOREncode_CloseBstrWrap2`](../../docs/core_catalog/bindings/document.lm2#L10570):**
+  **Форма вызова [`QCBOREncode_CloseBstrWrap2`](../../docs/core_catalog/bindings/document.lm2#L12781):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_CloseBstrWrap2(input_pCtx input_bIncludeCBORHead input_pWrappedCBOR)
@@ -1679,11 +1679,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_0ae4a9b3b9e4e298).
 
-- [`document\binary\QCBOREncode_CloseBytes`](../../docs/core_catalog/bindings/document.lm2#L12636)
+- [`document\binary\QCBOREncode_CloseBytes`](../../docs/core_catalog/bindings/document.lm2#L12872)
 
   Закройте string byte, записанную непосредственно в закодированный вывод.
 
-  **Форма вызова [`QCBOREncode_CloseBytes`](../../docs/core_catalog/bindings/document.lm2#L12636):**
+  **Форма вызова [`QCBOREncode_CloseBytes`](../../docs/core_catalog/bindings/document.lm2#L12872):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_CloseBytes(input_pCtx input_uAmount)
@@ -1695,11 +1695,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_260e624667ba42cc).
 
-- [`document\binary\QCBOREncode_CloseMap`](../../docs/core_catalog/bindings/document.lm2#L13346)
+- [`document\binary\QCBOREncode_CloseMap`](../../docs/core_catalog/bindings/document.lm2#L13980)
 
   Закройте открытую карту.
 
-  **Форма вызова [`QCBOREncode_CloseMap`](../../docs/core_catalog/bindings/document.lm2#L13346):**
+  **Форма вызова [`QCBOREncode_CloseMap`](../../docs/core_catalog/bindings/document.lm2#L13980):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_CloseMap(input_pCtx)
@@ -1711,11 +1711,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_87056016a159aa6f).
 
-- [`document\binary\QCBOREncode_CloseMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13353)
+- [`document\binary\QCBOREncode_CloseMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13987)
 
   Закройте открытую карту неопределенной длины.
 
-  **Форма вызова [`QCBOREncode_CloseMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13353):**
+  **Форма вызова [`QCBOREncode_CloseMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13987):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_CloseMapIndefiniteLength(input_pCtx)
@@ -1727,11 +1727,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_f75c89fbe4b39e21).
 
-- [`document\binary\QCBOREncode_OpenArray`](../../docs/core_catalog/bindings/document.lm2#L13360)
+- [`document\binary\QCBOREncode_OpenArray`](../../docs/core_catalog/bindings/document.lm2#L13994)
 
   Указывает, что следующие добавленные элементы находятся в array.
 
-  **Форма вызова [`QCBOREncode_OpenArray`](../../docs/core_catalog/bindings/document.lm2#L13360):**
+  **Форма вызова [`QCBOREncode_OpenArray`](../../docs/core_catalog/bindings/document.lm2#L13994):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
@@ -1743,11 +1743,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_b0e45de2f7f5a22f).
 
-- [`document\binary\QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L11870)
+- [`document\binary\QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L11193)
 
   Вместо этого используйте QCBOREncode_OpenArrayInMapSZ().
 
-  **Форма вызова [`QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L11870):**
+  **Форма вызова [`QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L11193):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenArrayInMap(input_pCtx input_szLabel)
@@ -1759,9 +1759,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_2e086e284890ef6d).
 
-- [`document\binary\QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L10610)
+- [`document\binary\QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L12113)
 
-  **Форма вызова [`QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L10610):**
+  **Форма вызова [`QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L12113):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenArrayInMapN(input_pCtx input_nLabel)
@@ -1773,9 +1773,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_23e24a24707fa930).
 
-- [`document\binary\QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11876)
+- [`document\binary\QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11199)
 
-  **Форма вызова [`QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11876):**
+  **Форма вызова [`QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11199):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenArrayInMapSZ(input_pCtx input_szLabel)
@@ -1787,11 +1787,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_228fb5fe1e89db6e).
 
-- [`document\binary\QCBOREncode_OpenArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13368)
+- [`document\binary\QCBOREncode_OpenArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14002)
 
   Указывает, что следующие добавленные элементы находятся в array неопределенной длины.
 
-  **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13368):**
+  **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14002):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLength(input_pCtx)
@@ -1803,11 +1803,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_0c95333196e102bb).
 
-- [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11883)
+- [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11206)
 
   Вместо этого используйте QCBOREncode_OpenArrayIndefiniteLengthInMapSZ().
 
-  **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11883):**
+  **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11206):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMap(input_pCtx input_szLabel)
@@ -1819,9 +1819,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_15d20460473dbe26).
 
-- [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10616)
+- [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12119)
 
-  **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10616):**
+  **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12119):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapN(input_pCtx input_nLabel)
@@ -1833,9 +1833,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_608b0c7f1bef3437).
 
-- [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11889)
+- [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11212)
 
-  **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11889):**
+  **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11212):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
@@ -1847,11 +1847,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_1f07b21e5bb87a3a).
 
-- [`document\binary\QCBOREncode_OpenBytes`](../../docs/core_catalog/bindings/document.lm2#L12568)
+- [`document\binary\QCBOREncode_OpenBytes`](../../docs/core_catalog/bindings/document.lm2#L12804)
 
   Настройте запись значения байтовой string непосредственно в закодированный вывод.
 
-  **Форма вызова [`QCBOREncode_OpenBytes`](../../docs/core_catalog/bindings/document.lm2#L12568):**
+  **Форма вызова [`QCBOREncode_OpenBytes`](../../docs/core_catalog/bindings/document.lm2#L12804):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenBytes(input_pCtx input_pPlace)
@@ -1863,9 +1863,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_0b32c8334303ff3f).
 
-- [`document\binary\QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L11239)
+- [`document\binary\QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L12506)
 
-  **Форма вызова [`QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L11239):**
+  **Форма вызова [`QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L12506):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenBytesInMapN(input_pCtx input_nLabel input_pPlace)
@@ -1877,9 +1877,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_d3d3fc87c4e65db8).
 
-- [`document\binary\QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11463)
+- [`document\binary\QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11667)
 
-  **Форма вызова [`QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11463):**
+  **Форма вызова [`QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11667):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenBytesInMapSZ(input_pCtx input_szLabel input_pPlace)
@@ -1891,11 +1891,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_8a360af2297c9be3).
 
-- [`document\binary\QCBOREncode_OpenMap`](../../docs/core_catalog/bindings/document.lm2#L13379)
+- [`document\binary\QCBOREncode_OpenMap`](../../docs/core_catalog/bindings/document.lm2#L14013)
 
   Указывает, что следующие добавленные элементы находятся на карте.
 
-  **Форма вызова [`QCBOREncode_OpenMap`](../../docs/core_catalog/bindings/document.lm2#L13379):**
+  **Форма вызова [`QCBOREncode_OpenMap`](../../docs/core_catalog/bindings/document.lm2#L14013):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
@@ -1907,11 +1907,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_51161fbcc30cd078).
 
-- [`document\binary\QCBOREncode_OpenMapInMap`](../../docs/core_catalog/bindings/document.lm2#L11896)
+- [`document\binary\QCBOREncode_OpenMapInMap`](../../docs/core_catalog/bindings/document.lm2#L11219)
 
   Вместо этого используйте QCBOREncode_OpenMapInMapSZ().
 
-  **Форма вызова [`QCBOREncode_OpenMapInMap`](../../docs/core_catalog/bindings/document.lm2#L11896):**
+  **Форма вызова [`QCBOREncode_OpenMapInMap`](../../docs/core_catalog/bindings/document.lm2#L11219):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenMapInMap(input_pCtx input_szLabel)
@@ -1923,9 +1923,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_869021cfab6248c7).
 
-- [`document\binary\QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10622)
+- [`document\binary\QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12125)
 
-  **Форма вызова [`QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10622):**
+  **Форма вызова [`QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12125):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenMapInMapN(input_pCtx input_nLabel)
@@ -1937,9 +1937,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_57fefece97acf1b9).
 
-- [`document\binary\QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11902)
+- [`document\binary\QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11225)
 
-  **Форма вызова [`QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11902):**
+  **Форма вызова [`QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11225):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenMapInMapSZ(input_pCtx input_szLabel)
@@ -1951,11 +1951,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_fca7b389d6e51444).
 
-- [`document\binary\QCBOREncode_OpenMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13387)
+- [`document\binary\QCBOREncode_OpenMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14021)
 
   Указывает, что следующие добавленные элементы находятся на карте неопределенной длины.
 
-  **Форма вызова [`QCBOREncode_OpenMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13387):**
+  **Форма вызова [`QCBOREncode_OpenMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14021):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(input_pCtx)
@@ -1967,11 +1967,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_f5c16c4e87434922).
 
-- [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11909)
+- [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11232)
 
   Вместо этого используйте QCBOREncode_OpenMapIndefiniteLengthInMapSZ().
 
-  **Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11909):**
+  **Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11232):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMap(input_pCtx input_szLabel)
@@ -1983,9 +1983,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_85f142e38ab6e7cc).
 
-- [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10628)
+- [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12131)
 
-  **Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10628):**
+  **Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12131):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapN(input_pCtx input_nLabel)
@@ -1997,9 +1997,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_6e90be68541a1f51).
 
-- [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11915)
+- [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11238)
 
-  **Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11915):**
+  **Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11238):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
@@ -2011,11 +2011,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_aaadf5865a951636).
 
-- [`document\binary\QCBOREncode_Private_CloseMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L12186)
+- [`document\binary\QCBOREncode_Private_CloseMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L12935)
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-  **Форма вызова [`QCBOREncode_Private_CloseMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L12186):**
+  **Форма вызова [`QCBOREncode_Private_CloseMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L12935):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_Private_CloseMapOrArray(input_pCtx input_uMajorType)
@@ -2027,11 +2027,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_6f3c03d3c34312da).
 
-- [`document\binary\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L12193)
+- [`document\binary\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L12942)
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-  **Форма вызова [`QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L12193):**
+  **Форма вызова [`QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L12942):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
@@ -2043,11 +2043,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_406f978d99005a8f).
 
-- [`document\binary\QCBOREncode_Private_OpenMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L12200)
+- [`document\binary\QCBOREncode_Private_OpenMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L12949)
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-  **Форма вызова [`QCBOREncode_Private_OpenMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L12200):**
+  **Форма вызова [`QCBOREncode_Private_OpenMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L12949):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_Private_OpenMapOrArray(input_pCtx input_uMajorType)
@@ -2059,11 +2059,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_fd49c6f2eb2ab14c).
 
-- [`document\binary\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L12207)
+- [`document\binary\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L12956)
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-  **Форма вызова [`QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L12207):**
+  **Форма вызова [`QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L12956):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
@@ -2075,11 +2075,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_44627be16f57cc3d).
 
-- [`document\binary\cbor_encoder_close_container`](../../docs/core_catalog/bindings/document.lm2#L15084)
+- [`document\binary\cbor_encoder_close_container`](../../docs/core_catalog/bindings/document.lm2#L15492)
 
   Закрывает контейнер CBOR (array or map), предоставленный `containerEncoder`, и обновляет stream CBOR, предоставленный `encoder.`. Оба parameter должны быть такими же, как были переданы в cbor_encoder_create_array() или cbor_encoder_create_map().
 
-  **Форма вызова [`cbor_encoder_close_container`](../../docs/core_catalog/bindings/document.lm2#L15084):**
+  **Форма вызова [`cbor_encoder_close_container`](../../docs/core_catalog/bindings/document.lm2#L15492):**
 
   ```lm2
   document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
@@ -2091,9 +2091,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_ff38cfdaaceea25a).
 
-- [`document\binary\cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15090)
+- [`document\binary\cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15498)
 
-  **Форма вызова [`cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15090):**
+  **Форма вызова [`cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15498):**
 
   ```lm2
   document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
@@ -2105,11 +2105,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_3be371876f420812).
 
-- [`document\binary\cmp_write_array`](../../docs/core_catalog/bindings/document.lm2#L1401)
+- [`document\binary\cmp_write_array`](../../docs/core_catalog/bindings/document.lm2#L1808)
 
   Записывает array на серверную часть.
 
-  **Форма вызова [`cmp_write_array`](../../docs/core_catalog/bindings/document.lm2#L1401):**
+  **Форма вызова [`cmp_write_array`](../../docs/core_catalog/bindings/document.lm2#L1808):**
 
   ```lm2
   document\binary\cmp\cmp_write_array(input_ctx input_size)
@@ -2121,9 +2121,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_798f82f9d92ebb39).
 
-- [`document\binary\cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1359)
+- [`document\binary\cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1766)
 
-  **Форма вызова [`cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1359):**
+  **Форма вызова [`cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1766):**
 
   ```lm2
   document\binary\cmp\cmp_write_array16(input_ctx input_size)
@@ -2135,9 +2135,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_aa08e38259e058c3).
 
-- [`document\binary\cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1407)
+- [`document\binary\cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1814)
 
-  **Форма вызова [`cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1407):**
+  **Форма вызова [`cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1814):**
 
   ```lm2
   document\binary\cmp\cmp_write_array32(input_ctx input_size)
@@ -2159,11 +2159,11 @@
 | `uTagRequirement` | Тип или семантический тег формата. Для Protocol Buffers field_number выбирает поле, wiretype задаёт его представление. |
 | `nMantissa`, `Mantissa`, `nBase2Exponent`, `nBase10Exponent`, `bIsNegative`, `BigNumber` | Мантисса, знак и степень для больших чисел и дробей CBOR; варианты Base2 и Base10 задают основание степени. |
 
-- [`document\binary\QCBOREncode_AddBigFloat`](../../docs/core_catalog/bindings/document.lm2#L10888)
+- [`document\binary\QCBOREncode_AddBigFloat`](../../docs/core_catalog/bindings/document.lm2#L12449)
 
   Вместо этого используйте QCBOREncode_AddTBigFloat().
 
-  **Форма вызова [`QCBOREncode_AddBigFloat`](../../docs/core_catalog/bindings/document.lm2#L10888):**
+  **Форма вызова [`QCBOREncode_AddBigFloat`](../../docs/core_catalog/bindings/document.lm2#L12449):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBigFloat(input_pCtx input_nMantissa input_nBase2Exponent)
@@ -2175,11 +2175,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_8c3310b3d1c98fb6).
 
-- [`document\binary\QCBOREncode_AddBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L10531)
+- [`document\binary\QCBOREncode_AddBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L11131)
 
   Вместо этого используйте QCBOREncode_AddTBigFloatBigNum().
 
-  **Форма вызова [`QCBOREncode_AddBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L10531):**
+  **Форма вызова [`QCBOREncode_AddBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L11131):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBigFloatBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase2Exponent)
@@ -2191,11 +2191,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_8db36298ed9b31f1).
 
-- [`document\binary\QCBOREncode_AddBool`](../../docs/core_catalog/bindings/document.lm2#L10544)
+- [`document\binary\QCBOREncode_AddBool`](../../docs/core_catalog/bindings/document.lm2#L12755)
 
   Добавьте стандартное boolean значение.
 
-  **Форма вызова [`QCBOREncode_AddBool`](../../docs/core_catalog/bindings/document.lm2#L10544):**
+  **Форма вызова [`QCBOREncode_AddBool`](../../docs/core_catalog/bindings/document.lm2#L12755):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBool(input_pCtx input_b)
@@ -2207,11 +2207,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_8163573b9a7410f4).
 
-- [`document\binary\QCBOREncode_AddDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L10875)
+- [`document\binary\QCBOREncode_AddDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L12436)
 
   Вместо этого используйте QCBOREncode_AddTDecimalFraction().
 
-  **Форма вызова [`QCBOREncode_AddDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L10875):**
+  **Форма вызова [`QCBOREncode_AddDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L12436):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDecimalFraction(input_pCtx input_nMantissa input_nBase10Exponent)
@@ -2223,11 +2223,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_de03b68b2e90f32d).
 
-- [`document\binary\QCBOREncode_AddDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L10516)
+- [`document\binary\QCBOREncode_AddDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L11116)
 
   Вместо этого используйте QCBOREncode_AddTDecimalFractionBigNum().
 
-  **Форма вызова [`QCBOREncode_AddDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L10516):**
+  **Форма вызова [`QCBOREncode_AddDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L11116):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase10Exponent)
@@ -2239,11 +2239,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_67abd936248ab31a).
 
-- [`document\binary\QCBOREncode_AddDouble`](../../docs/core_catalog/bindings/document.lm2#L12512)
+- [`document\binary\QCBOREncode_AddDouble`](../../docs/core_catalog/bindings/document.lm2#L12040)
 
   Добавьте число с плавающей запятой точностью double к закодированному выводу.
 
-  **Форма вызова [`QCBOREncode_AddDouble`](../../docs/core_catalog/bindings/document.lm2#L12512):**
+  **Форма вызова [`QCBOREncode_AddDouble`](../../docs/core_catalog/bindings/document.lm2#L12040):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDouble(input_pCtx input_dNum)
@@ -2255,11 +2255,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_22e9f0f1c56f8760).
 
-- [`document\binary\QCBOREncode_AddDoubleNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12521)
+- [`document\binary\QCBOREncode_AddDoubleNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12049)
 
   Добавьте число с плавающей запятой точностью double без предпочтительной кодировки.
 
-  **Форма вызова [`QCBOREncode_AddDoubleNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12521):**
+  **Форма вызова [`QCBOREncode_AddDoubleNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12049):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDoubleNoPreferred(input_pCtx input_dNum)
@@ -2271,11 +2271,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_44f541a9cdb257ab).
 
-- [`document\binary\QCBOREncode_AddFloat`](../../docs/core_catalog/bindings/document.lm2#L12536)
+- [`document\binary\QCBOREncode_AddFloat`](../../docs/core_catalog/bindings/document.lm2#L12064)
 
   Добавьте число single precision с плавающей запятой к закодированному выводу.
 
-  **Форма вызова [`QCBOREncode_AddFloat`](../../docs/core_catalog/bindings/document.lm2#L12536):**
+  **Форма вызова [`QCBOREncode_AddFloat`](../../docs/core_catalog/bindings/document.lm2#L12064):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddFloat(input_pCtx input_fNum)
@@ -2287,11 +2287,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_599b14a0d22fed9c).
 
-- [`document\binary\QCBOREncode_AddFloatNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12545)
+- [`document\binary\QCBOREncode_AddFloatNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12073)
 
   Добавьте число с плавающей запятой single precision без предпочтительной кодировки.
 
-  **Форма вызова [`QCBOREncode_AddFloatNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12545):**
+  **Форма вызова [`QCBOREncode_AddFloatNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12073):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddFloatNoPreferred(input_pCtx input_fNum)
@@ -2303,11 +2303,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_f8379f8076741be0).
 
-- [`document\binary\QCBOREncode_AddInt64`](../../docs/core_catalog/bindings/document.lm2#L10655)
+- [`document\binary\QCBOREncode_AddInt64`](../../docs/core_catalog/bindings/document.lm2#L12158)
 
   Добавьте битовое integer 64 со знаком в закодированный вывод.
 
-  **Форма вызова [`QCBOREncode_AddInt64`](../../docs/core_catalog/bindings/document.lm2#L10655):**
+  **Форма вызова [`QCBOREncode_AddInt64`](../../docs/core_catalog/bindings/document.lm2#L12158):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddInt64(input_pCtx input_nNum)
@@ -2319,11 +2319,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_7d4a38de93f55aba).
 
-- [`document\binary\QCBOREncode_AddNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L10386)
+- [`document\binary\QCBOREncode_AddNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L10986)
 
   Вместо этого используйте QCBOREncode_AddTNegativeBignum().
 
-  **Форма вызова [`QCBOREncode_AddNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L10386):**
+  **Форма вызова [`QCBOREncode_AddNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L10986):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddNegativeBignum(input_pCtx input_BigNumber)
@@ -2335,11 +2335,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_3ae51b14838e83af).
 
-- [`document\binary\QCBOREncode_AddPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L10393)
+- [`document\binary\QCBOREncode_AddPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L10993)
 
   Вместо этого используйте QCBOREncode_AddTPositiveBignum().
 
-  **Форма вызова [`QCBOREncode_AddPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L10393):**
+  **Форма вызова [`QCBOREncode_AddPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L10993):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddPositiveBignum(input_pCtx input_BigNumber)
@@ -2351,11 +2351,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_e9d11a8d13690ba7).
 
-- [`document\binary\QCBOREncode_AddTBigFloat`](../../docs/core_catalog/bindings/document.lm2#L12453)
+- [`document\binary\QCBOREncode_AddTBigFloat`](../../docs/core_catalog/bindings/document.lm2#L13236)
 
   Добавьте большое число с плавающей запятой к закодированному выводу.
 
-  **Форма вызова [`QCBOREncode_AddTBigFloat`](../../docs/core_catalog/bindings/document.lm2#L12453):**
+  **Форма вызова [`QCBOREncode_AddTBigFloat`](../../docs/core_catalog/bindings/document.lm2#L13236):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTBigFloat(input_pCtx input_uTagRequirement input_nMantissa input_nBase2Exponent)
@@ -2367,11 +2367,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_b7ba66835d6933f7).
 
-- [`document\binary\QCBOREncode_AddTBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L12370)
+- [`document\binary\QCBOREncode_AddTBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L13119)
 
   Добавьте в закодированный вывод большое число с плавающей запятой и большой мантиссой.
 
-  **Форма вызова [`QCBOREncode_AddTBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L12370):**
+  **Форма вызова [`QCBOREncode_AddTBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L13119):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTBigFloatBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
@@ -2383,11 +2383,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_6ed93b9ce87ba9bb).
 
-- [`document\binary\QCBOREncode_AddTDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L12432)
+- [`document\binary\QCBOREncode_AddTDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L13215)
 
   Добавьте десятичную дробь к закодированному выводу.
 
-  **Форма вызова [`QCBOREncode_AddTDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L12432):**
+  **Форма вызова [`QCBOREncode_AddTDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L13215):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDecimalFraction(input_pCtx input_uTagRequirement input_nMantissa input_nBase10Exponent)
@@ -2399,11 +2399,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_5541db1b82b5e91a).
 
-- [`document\binary\QCBOREncode_AddTDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L12350)
+- [`document\binary\QCBOREncode_AddTDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L13099)
 
   Добавьте десятичную дробь с большой мантиссой к закодированному выводу.
 
-  **Форма вызова [`QCBOREncode_AddTDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L12350):**
+  **Форма вызова [`QCBOREncode_AddTDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L13099):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
@@ -2415,11 +2415,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_36cba87e48d12ce3).
 
-- [`document\binary\QCBOREncode_AddTNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L12259)
+- [`document\binary\QCBOREncode_AddTNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L13008)
 
   Добавьте отрицательное большое число к закодированному выводу.
 
-  **Форма вызова [`QCBOREncode_AddTNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L12259):**
+  **Форма вызова [`QCBOREncode_AddTNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L13008):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequirement input_BigNumber)
@@ -2431,11 +2431,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_469a5eb2fc0558ed).
 
-- [`document\binary\QCBOREncode_AddTPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L12267)
+- [`document\binary\QCBOREncode_AddTPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L13016)
 
   Добавьте положительное большое число к закодированному выводу.
 
-  **Форма вызова [`QCBOREncode_AddTPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L12267):**
+  **Форма вызова [`QCBOREncode_AddTPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L13016):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequirement input_BigNumber)
@@ -2447,11 +2447,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_5c76516daae9f2c8).
 
-- [`document\binary\QCBOREncode_AddUInt64`](../../docs/core_catalog/bindings/document.lm2#L12136)
+- [`document\binary\QCBOREncode_AddUInt64`](../../docs/core_catalog/bindings/document.lm2#L12885)
 
   Добавьте unsigned 64-битное integer к закодированному выводу.
 
-  **Форма вызова [`QCBOREncode_AddUInt64`](../../docs/core_catalog/bindings/document.lm2#L12136):**
+  **Форма вызова [`QCBOREncode_AddUInt64`](../../docs/core_catalog/bindings/document.lm2#L12885):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddUInt64(input_pCtx input_uNum)
@@ -2463,11 +2463,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_bfb5b767ddb4cd21).
 
-- [`document\binary\QCBOREncode_Private_AddPreferredDouble`](../../docs/core_catalog/bindings/document.lm2#L12032)
+- [`document\binary\QCBOREncode_Private_AddPreferredDouble`](../../docs/core_catalog/bindings/document.lm2#L11924)
 
   Полуприватная function для добавления double с предпочтительной кодировкой. См. qcbor_encode.c.
 
-  **Форма вызова [`QCBOREncode_Private_AddPreferredDouble`](../../docs/core_catalog/bindings/document.lm2#L12032):**
+  **Форма вызова [`QCBOREncode_Private_AddPreferredDouble`](../../docs/core_catalog/bindings/document.lm2#L11924):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_Private_AddPreferredDouble(input_pMe input_dNum)
@@ -2479,11 +2479,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_a8b3ab26eaa1c3a4).
 
-- [`document\binary\QCBOREncode_Private_AddPreferredFloat`](../../docs/core_catalog/bindings/document.lm2#L12045)
+- [`document\binary\QCBOREncode_Private_AddPreferredFloat`](../../docs/core_catalog/bindings/document.lm2#L11937)
 
   Полуприватная function для добавления float с предпочтительной кодировкой. См. qcbor_encode.c.
 
-  **Форма вызова [`QCBOREncode_Private_AddPreferredFloat`](../../docs/core_catalog/bindings/document.lm2#L12045):**
+  **Форма вызова [`QCBOREncode_Private_AddPreferredFloat`](../../docs/core_catalog/bindings/document.lm2#L11937):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_Private_AddPreferredFloat(input_pMe input_fNum)
@@ -2495,11 +2495,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_26edc01e051e9057).
 
-- [`document\binary\UsefulOutBuf_AppendDouble`](../../docs/core_catalog/bindings/document.lm2#L13010)
+- [`document\binary\UsefulOutBuf_AppendDouble`](../../docs/core_catalog/bindings/document.lm2#L13492)
 
   Добавьте `double` к `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_AppendDouble`](../../docs/core_catalog/bindings/document.lm2#L13010):**
+  **Форма вызова [`UsefulOutBuf_AppendDouble`](../../docs/core_catalog/bindings/document.lm2#L13492):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_AppendDouble(input_pUOutBuf input_d)
@@ -2511,11 +2511,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_43b50ed29bf0b49d).
 
-- [`document\binary\UsefulOutBuf_AppendFloat`](../../docs/core_catalog/bindings/document.lm2#L13039)
+- [`document\binary\UsefulOutBuf_AppendFloat`](../../docs/core_catalog/bindings/document.lm2#L13521)
 
   Добавьте `float` к `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_AppendFloat`](../../docs/core_catalog/bindings/document.lm2#L13039):**
+  **Форма вызова [`UsefulOutBuf_AppendFloat`](../../docs/core_catalog/bindings/document.lm2#L13521):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_AppendFloat(input_pUOutBuf input_f)
@@ -2527,11 +2527,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_92ff907c5b7ee3e9).
 
-- [`document\binary\UsefulOutBuf_AppendUint16`](../../docs/core_catalog/bindings/document.lm2#L12893)
+- [`document\binary\UsefulOutBuf_AppendUint16`](../../docs/core_catalog/bindings/document.lm2#L13579)
 
   Добавьте integer к `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_AppendUint16`](../../docs/core_catalog/bindings/document.lm2#L12893):**
+  **Форма вызова [`UsefulOutBuf_AppendUint16`](../../docs/core_catalog/bindings/document.lm2#L13579):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_AppendUint16(input_pUOutBuf input_uInteger16)
@@ -2543,11 +2543,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_020a5200f25c469d).
 
-- [`document\binary\UsefulOutBuf_AppendUint32`](../../docs/core_catalog/bindings/document.lm2#L12923)
+- [`document\binary\UsefulOutBuf_AppendUint32`](../../docs/core_catalog/bindings/document.lm2#L13609)
 
   Добавьте integer к `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_AppendUint32`](../../docs/core_catalog/bindings/document.lm2#L12923):**
+  **Форма вызова [`UsefulOutBuf_AppendUint32`](../../docs/core_catalog/bindings/document.lm2#L13609):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_AppendUint32(input_pUOutBuf input_uInteger32)
@@ -2559,11 +2559,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_a5e96707dee58d99).
 
-- [`document\binary\UsefulOutBuf_AppendUint64`](../../docs/core_catalog/bindings/document.lm2#L12953)
+- [`document\binary\UsefulOutBuf_AppendUint64`](../../docs/core_catalog/bindings/document.lm2#L13639)
 
   Добавьте integer к `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_AppendUint64`](../../docs/core_catalog/bindings/document.lm2#L12953):**
+  **Форма вызова [`UsefulOutBuf_AppendUint64`](../../docs/core_catalog/bindings/document.lm2#L13639):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_AppendUint64(input_pUOutBuf input_uInteger64)
@@ -2575,11 +2575,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_43f3c6950eea39d3).
 
-- [`document\binary\UsefulOutBuf_InsertDouble`](../../docs/core_catalog/bindings/document.lm2#L13026)
+- [`document\binary\UsefulOutBuf_InsertDouble`](../../docs/core_catalog/bindings/document.lm2#L13508)
 
   Вставьте `double` в `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_InsertDouble`](../../docs/core_catalog/bindings/document.lm2#L13026):**
+  **Форма вызова [`UsefulOutBuf_InsertDouble`](../../docs/core_catalog/bindings/document.lm2#L13508):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_InsertDouble(input_pUOutBuf input_d input_uPos)
@@ -2591,11 +2591,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_a9bb2aaad58365c0).
 
-- [`document\binary\UsefulOutBuf_InsertFloat`](../../docs/core_catalog/bindings/document.lm2#L13055)
+- [`document\binary\UsefulOutBuf_InsertFloat`](../../docs/core_catalog/bindings/document.lm2#L13537)
 
   Вставьте `float` в `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_InsertFloat`](../../docs/core_catalog/bindings/document.lm2#L13055):**
+  **Форма вызова [`UsefulOutBuf_InsertFloat`](../../docs/core_catalog/bindings/document.lm2#L13537):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_InsertFloat(input_pUOutBuf input_f input_uPos)
@@ -2607,11 +2607,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_6c88abef91a03ab9).
 
-- [`document\binary\UsefulOutBuf_InsertUint16`](../../docs/core_catalog/bindings/document.lm2#L12909)
+- [`document\binary\UsefulOutBuf_InsertUint16`](../../docs/core_catalog/bindings/document.lm2#L13595)
 
   Вставьте битовое integer 16 в `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_InsertUint16`](../../docs/core_catalog/bindings/document.lm2#L12909):**
+  **Форма вызова [`UsefulOutBuf_InsertUint16`](../../docs/core_catalog/bindings/document.lm2#L13595):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_InsertUint16(input_pUOutBuf input_uInteger16 input_uPos)
@@ -2623,11 +2623,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_623b83dc39a1f833).
 
-- [`document\binary\UsefulOutBuf_InsertUint32`](../../docs/core_catalog/bindings/document.lm2#L12939)
+- [`document\binary\UsefulOutBuf_InsertUint32`](../../docs/core_catalog/bindings/document.lm2#L13625)
 
   Вставьте битовое integer 32 в `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_InsertUint32`](../../docs/core_catalog/bindings/document.lm2#L12939):**
+  **Форма вызова [`UsefulOutBuf_InsertUint32`](../../docs/core_catalog/bindings/document.lm2#L13625):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_InsertUint32(input_pUOutBuf input_uInteger32 input_uPos)
@@ -2639,11 +2639,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_b33894a3c4c3c0b3).
 
-- [`document\binary\UsefulOutBuf_InsertUint64`](../../docs/core_catalog/bindings/document.lm2#L12969)
+- [`document\binary\UsefulOutBuf_InsertUint64`](../../docs/core_catalog/bindings/document.lm2#L13655)
 
   Вставьте битовое integer 64 в `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_InsertUint64`](../../docs/core_catalog/bindings/document.lm2#L12969):**
+  **Форма вызова [`UsefulOutBuf_InsertUint64`](../../docs/core_catalog/bindings/document.lm2#L13655):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_InsertUint64(input_pUOutBuf input_uInteger64 input_uPos)
@@ -2655,9 +2655,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_931f2cbf7894f92a).
 
-- [`document\binary\cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15056)
+- [`document\binary\cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15442)
 
-  **Форма вызова [`cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15056):**
+  **Форма вызова [`cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15442):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
@@ -2669,9 +2669,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_fd9b235559a8a400).
 
-- [`document\binary\cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15214)
+- [`document\binary\cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15399)
 
-  **Форма вызова [`cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15214):**
+  **Форма вызова [`cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15399):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_double(input_encoder input_value)
@@ -2683,9 +2683,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_2ec45fef08afa3c8).
 
-- [`document\binary\cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15226)
+- [`document\binary\cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15411)
 
-  **Форма вызова [`cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15226):**
+  **Форма вызова [`cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15411):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_float(input_encoder input_value)
@@ -2697,9 +2697,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_667e2f5d3be5a8fa).
 
-- [`document\binary\cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15232)
+- [`document\binary\cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15417)
 
-  **Форма вызова [`cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15232):**
+  **Форма вызова [`cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15417):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_value)
@@ -2711,11 +2711,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_5ad9e83294d022bc).
 
-- [`document\binary\cbor_encode_floating_point`](../../docs/core_catalog/bindings/document.lm2#L15044)
+- [`document\binary\cbor_encode_floating_point`](../../docs/core_catalog/bindings/document.lm2#L15314)
 
   Добавляет значение с плавающей запятой type `fpType`, на которое указывает значение \a, к stream CBOR, предоставленному `encoder.`. Значение `fpType` должно быть одним из CborHalfFloatType, CborFloatType или CborDoubleType, в противном случае поведение этой function не определено.
 
-  **Форма вызова [`cbor_encode_floating_point`](../../docs/core_catalog/bindings/document.lm2#L15044):**
+  **Форма вызова [`cbor_encode_floating_point`](../../docs/core_catalog/bindings/document.lm2#L15314):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
@@ -2727,9 +2727,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_7a72603aae96a3cf).
 
-- [`document\binary\cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15163)
+- [`document\binary\cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15387)
 
-  **Форма вызова [`cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15163):**
+  **Форма вызова [`cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15387):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
@@ -2741,11 +2741,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_516d0e40f68be172).
 
-- [`document\binary\cbor_encode_int`](../../docs/core_catalog/bindings/document.lm2#L15069)
+- [`document\binary\cbor_encode_int`](../../docs/core_catalog/bindings/document.lm2#L15430)
 
   Добавляет подписанное битовое integer 64 `value` к stream CBOR, предоставленному кодировщиком.
 
-  **Форма вызова [`cbor_encode_int`](../../docs/core_catalog/bindings/document.lm2#L15069):**
+  **Форма вызова [`cbor_encode_int`](../../docs/core_catalog/bindings/document.lm2#L15430):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
@@ -2757,11 +2757,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_870a3e6cf75adef5).
 
-- [`document\binary\cbor_encode_negative_int`](../../docs/core_catalog/bindings/document.lm2#L15177)
+- [`document\binary\cbor_encode_negative_int`](../../docs/core_catalog/bindings/document.lm2#L15529)
 
   Добавляет отрицательное integer 64, абсолютное значение которого равно \a absolute_value, к stream CBOR, предоставленному `encoder.`.
 
-  **Форма вызова [`cbor_encode_negative_int`](../../docs/core_catalog/bindings/document.lm2#L15177):**
+  **Форма вызова [`cbor_encode_negative_int`](../../docs/core_catalog/bindings/document.lm2#L15529):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
@@ -2773,11 +2773,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_804ef0db8e4520bf).
 
-- [`document\binary\cbor_encode_uint`](../../docs/core_catalog/bindings/document.lm2#L15189)
+- [`document\binary\cbor_encode_uint`](../../docs/core_catalog/bindings/document.lm2#L15541)
 
   Добавляет unsigned битовое integer 64 `value` к stream CBOR, предоставленному кодировщиком.
 
-  **Форма вызова [`cbor_encode_uint`](../../docs/core_catalog/bindings/document.lm2#L15189):**
+  **Форма вызова [`cbor_encode_uint`](../../docs/core_catalog/bindings/document.lm2#L15541):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
@@ -2789,11 +2789,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_0b001572144f2387).
 
-- [`document\binary\cmp_write_bool`](../../docs/core_catalog/bindings/document.lm2#L908)
+- [`document\binary\cmp_write_bool`](../../docs/core_catalog/bindings/document.lm2#L1121)
 
   Записывает boolean значение в серверную часть
 
-  **Форма вызова [`cmp_write_bool`](../../docs/core_catalog/bindings/document.lm2#L908):**
+  **Форма вызова [`cmp_write_bool`](../../docs/core_catalog/bindings/document.lm2#L1121):**
 
   ```lm2
   document\binary\cmp\cmp_write_bool(input_ctx input_b)
@@ -2805,11 +2805,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_b784a2e284b05fc3).
 
-- [`document\binary\cmp_write_decimal`](../../docs/core_catalog/bindings/document.lm2#L1566)
+- [`document\binary\cmp_write_decimal`](../../docs/core_catalog/bindings/document.lm2#L833)
 
   Записывает значение с плавающей запятой (одинарной точности или точности double) на серверную часть.
 
-  **Форма вызова [`cmp_write_decimal`](../../docs/core_catalog/bindings/document.lm2#L1566):**
+  **Форма вызова [`cmp_write_decimal`](../../docs/core_catalog/bindings/document.lm2#L833):**
 
   ```lm2
   document\binary\cmp\cmp_write_decimal(input_ctx input_d)
@@ -2821,9 +2821,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_28824b8a4487b1d1).
 
-- [`document\binary\cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L1572)
+- [`document\binary\cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L839)
 
-  **Форма вызова [`cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L1572):**
+  **Форма вызова [`cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L839):**
 
   ```lm2
   document\binary\cmp\cmp_write_double(input_ctx input_d)
@@ -2844,11 +2844,11 @@
 | `size`, `len`, `slen`, `length`, `uPos`, `uStart` | Число элементов контейнера или длина строковых данных; позиции и длины UsefulOutBuf измеряются в байтах. |
 | `type`, `uTagRequirement`, `uTag`, `tag` | Тип или семантический тег формата. Для Protocol Buffers field_number выбирает поле, wiretype задаёт его представление. |
 
-- [`document\binary\QCBOREncode_AddB64Text`](../../docs/core_catalog/bindings/document.lm2#L10368)
+- [`document\binary\QCBOREncode_AddB64Text`](../../docs/core_catalog/bindings/document.lm2#L10968)
 
   Вместо этого используйте QCBOREncode_AddTB64Text().
 
-  **Форма вызова [`QCBOREncode_AddB64Text`](../../docs/core_catalog/bindings/document.lm2#L10368):**
+  **Форма вызова [`QCBOREncode_AddB64Text`](../../docs/core_catalog/bindings/document.lm2#L10968):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddB64Text(input_pCtx input_B64Text)
@@ -2860,11 +2860,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_a616d2201b55f6ca).
 
-- [`document\binary\QCBOREncode_AddB64URLText`](../../docs/core_catalog/bindings/document.lm2#L10375)
+- [`document\binary\QCBOREncode_AddB64URLText`](../../docs/core_catalog/bindings/document.lm2#L10975)
 
   Вместо этого используйте QCBOREncode_AddTB64URLText().
 
-  **Форма вызова [`QCBOREncode_AddB64URLText`](../../docs/core_catalog/bindings/document.lm2#L10375):**
+  **Форма вызова [`QCBOREncode_AddB64URLText`](../../docs/core_catalog/bindings/document.lm2#L10975):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddB64URLText(input_pCtx input_B64Text)
@@ -2876,11 +2876,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_64240c88dd3bdd07).
 
-- [`document\binary\QCBOREncode_AddBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L10404)
+- [`document\binary\QCBOREncode_AddBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L11004)
 
   Вместо этого используйте QCBOREncode_AddTBinaryUUID().
 
-  **Форма вызова [`QCBOREncode_AddBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L10404):**
+  **Форма вызова [`QCBOREncode_AddBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L11004):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBinaryUUID(input_pCtx input_Bytes)
@@ -2892,11 +2892,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_b3c4a47ced47db59).
 
-- [`document\binary\QCBOREncode_AddBytes`](../../docs/core_catalog/bindings/document.lm2#L10413)
+- [`document\binary\QCBOREncode_AddBytes`](../../docs/core_catalog/bindings/document.lm2#L11013)
 
   Добавьте string byte в закодированный вывод.
 
-  **Форма вызова [`QCBOREncode_AddBytes`](../../docs/core_catalog/bindings/document.lm2#L10413):**
+  **Форма вызова [`QCBOREncode_AddBytes`](../../docs/core_catalog/bindings/document.lm2#L11013):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBytes(input_pCtx input_Bytes)
@@ -2908,11 +2908,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_123eb2a2fe9749e8).
 
-- [`document\binary\QCBOREncode_AddBytesLenOnly`](../../docs/core_catalog/bindings/document.lm2#L10428)
+- [`document\binary\QCBOREncode_AddBytesLenOnly`](../../docs/core_catalog/bindings/document.lm2#L11028)
 
   Полуприватный method, позволяющий добавить только type и длину байтовой string.
 
-  **Форма вызова [`QCBOREncode_AddBytesLenOnly`](../../docs/core_catalog/bindings/document.lm2#L10428):**
+  **Форма вызова [`QCBOREncode_AddBytesLenOnly`](../../docs/core_catalog/bindings/document.lm2#L11028):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddBytesLenOnly(input_pCtx input_Bytes)
@@ -2924,11 +2924,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_da18987150e50bfc).
 
-- [`document\binary\QCBOREncode_AddDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L10582)
+- [`document\binary\QCBOREncode_AddDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L12085)
 
   Вместо этого используйте QCBOREncode_AddTDateEpoch().
 
-  **Форма вызова [`QCBOREncode_AddDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L10582):**
+  **Форма вызова [`QCBOREncode_AddDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L12085):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDateEpoch(input_pCtx input_nDate)
@@ -2940,11 +2940,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_e7c7fa8af9fc6ed3).
 
-- [`document\binary\QCBOREncode_AddDateString`](../../docs/core_catalog/bindings/document.lm2#L11820)
+- [`document\binary\QCBOREncode_AddDateString`](../../docs/core_catalog/bindings/document.lm2#L11143)
 
   Вместо этого используйте QCBOREncode_AddTDateString().
 
-  **Форма вызова [`QCBOREncode_AddDateString`](../../docs/core_catalog/bindings/document.lm2#L11820):**
+  **Форма вызова [`QCBOREncode_AddDateString`](../../docs/core_catalog/bindings/document.lm2#L11143):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddDateString(input_pCtx input_szDate)
@@ -2956,11 +2956,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_552b731ae8681f2c).
 
-- [`document\binary\QCBOREncode_AddMIMEData`](../../docs/core_catalog/bindings/document.lm2#L10455)
+- [`document\binary\QCBOREncode_AddMIMEData`](../../docs/core_catalog/bindings/document.lm2#L11055)
 
   Вместо этого используйте QCBOREncode_AddTMIMEData().
 
-  **Форма вызова [`QCBOREncode_AddMIMEData`](../../docs/core_catalog/bindings/document.lm2#L10455):**
+  **Форма вызова [`QCBOREncode_AddMIMEData`](../../docs/core_catalog/bindings/document.lm2#L11055):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddMIMEData(input_pCtx input_MIMEData)
@@ -2972,11 +2972,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_2825120695121111).
 
-- [`document\binary\QCBOREncode_AddNULL`](../../docs/core_catalog/bindings/document.lm2#L13283)
+- [`document\binary\QCBOREncode_AddNULL`](../../docs/core_catalog/bindings/document.lm2#L13917)
 
   Добавьте NULL к закодированному выводу.
 
-  **Форма вызова [`QCBOREncode_AddNULL`](../../docs/core_catalog/bindings/document.lm2#L13283):**
+  **Форма вызова [`QCBOREncode_AddNULL`](../../docs/core_catalog/bindings/document.lm2#L13917):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddNULL(input_pCtx)
@@ -2988,11 +2988,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_50773885ba193c4d).
 
-- [`document\binary\QCBOREncode_AddSZString`](../../docs/core_catalog/bindings/document.lm2#L11926)
+- [`document\binary\QCBOREncode_AddSZString`](../../docs/core_catalog/bindings/document.lm2#L11249)
 
   Добавьте текстовую string UTF-8  к закодированному выводу.
 
-  **Форма вызова [`QCBOREncode_AddSZString`](../../docs/core_catalog/bindings/document.lm2#L11926):**
+  **Форма вызова [`QCBOREncode_AddSZString`](../../docs/core_catalog/bindings/document.lm2#L11249):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddSZString(input_pCtx input_szString)
@@ -3004,11 +3004,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_ae049ff88c80597f).
 
-- [`document\binary\QCBOREncode_AddSimple`](../../docs/core_catalog/bindings/document.lm2#L12123)
+- [`document\binary\QCBOREncode_AddSimple`](../../docs/core_catalog/bindings/document.lm2#L11981)
 
   Добавьте простое значение.
 
-  **Форма вызова [`QCBOREncode_AddSimple`](../../docs/core_catalog/bindings/document.lm2#L12123):**
+  **Форма вызова [`QCBOREncode_AddSimple`](../../docs/core_catalog/bindings/document.lm2#L11981):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddSimple(input_pCtx input_uNum)
@@ -3020,11 +3020,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_11786bd6aa0f684a).
 
-- [`document\binary\QCBOREncode_AddTB64Text`](../../docs/core_catalog/bindings/document.lm2#L12236)
+- [`document\binary\QCBOREncode_AddTB64Text`](../../docs/core_catalog/bindings/document.lm2#L12985)
 
   Добавьте текст в кодировке Base64 в закодированный вывод.
 
-  **Форма вызова [`QCBOREncode_AddTB64Text`](../../docs/core_catalog/bindings/document.lm2#L12236):**
+  **Форма вызова [`QCBOREncode_AddTB64Text`](../../docs/core_catalog/bindings/document.lm2#L12985):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTB64Text(input_pCtx input_uTagRequirement input_B64Text)
@@ -3036,11 +3036,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_9c53e670c0032226).
 
-- [`document\binary\QCBOREncode_AddTB64URLText`](../../docs/core_catalog/bindings/document.lm2#L12246)
+- [`document\binary\QCBOREncode_AddTB64URLText`](../../docs/core_catalog/bindings/document.lm2#L12995)
 
   Добавьте данные в кодировке base64url в закодированный вывод.
 
-  **Форма вызова [`QCBOREncode_AddTB64URLText`](../../docs/core_catalog/bindings/document.lm2#L12246):**
+  **Форма вызова [`QCBOREncode_AddTB64URLText`](../../docs/core_catalog/bindings/document.lm2#L12995):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTB64URLText(input_pCtx input_uTagRequirement input_B64Text)
@@ -3052,11 +3052,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_b4d69e1d64986e22).
 
-- [`document\binary\QCBOREncode_AddTBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L12282)
+- [`document\binary\QCBOREncode_AddTBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L13031)
 
   Добавьте двоичный код UUID к закодированному выводу.
 
-  **Форма вызова [`QCBOREncode_AddTBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L12282):**
+  **Форма вызова [`QCBOREncode_AddTBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L13031):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTBinaryUUID(input_pCtx input_uTagRequirement input_Bytes)
@@ -3068,11 +3068,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_3553f495834444ec).
 
-- [`document\binary\QCBOREncode_AddTDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L12394)
+- [`document\binary\QCBOREncode_AddTDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L13177)
 
   Добавьте дату на основе эпохи.
 
-  **Форма вызова [`QCBOREncode_AddTDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L12394):**
+  **Форма вызова [`QCBOREncode_AddTDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L13177):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDateEpoch(input_pCtx input_uTagRequirement input_nDate)
@@ -3084,11 +3084,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_65e617a5631f727e).
 
-- [`document\binary\QCBOREncode_AddTDateString`](../../docs/core_catalog/bindings/document.lm2#L12473)
+- [`document\binary\QCBOREncode_AddTDateString`](../../docs/core_catalog/bindings/document.lm2#L13139)
 
   Добавьте string RFC 3339 date.
 
-  **Форма вызова [`QCBOREncode_AddTDateString`](../../docs/core_catalog/bindings/document.lm2#L12473):**
+  **Форма вызова [`QCBOREncode_AddTDateString`](../../docs/core_catalog/bindings/document.lm2#L13139):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDateString(input_pCtx input_uTagRequirement input_szDate)
@@ -3100,11 +3100,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_ee6cb086fff05157).
 
-- [`document\binary\QCBOREncode_AddTDaysEpoch`](../../docs/core_catalog/bindings/document.lm2#L12411)
+- [`document\binary\QCBOREncode_AddTDaysEpoch`](../../docs/core_catalog/bindings/document.lm2#L13194)
 
   Добавьте дату отсчета дней на основе эпохи.
 
-  **Форма вызова [`QCBOREncode_AddTDaysEpoch`](../../docs/core_catalog/bindings/document.lm2#L12411):**
+  **Форма вызова [`QCBOREncode_AddTDaysEpoch`](../../docs/core_catalog/bindings/document.lm2#L13194):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDaysEpoch(input_pCtx input_uTagRequirement input_nDays)
@@ -3116,11 +3116,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_ebd59f7fcb0761ea).
 
-- [`document\binary\QCBOREncode_AddTDaysString`](../../docs/core_catalog/bindings/document.lm2#L12487)
+- [`document\binary\QCBOREncode_AddTDaysString`](../../docs/core_catalog/bindings/document.lm2#L13153)
 
   Добавьте string только с датой.
 
-  **Форма вызова [`QCBOREncode_AddTDaysString`](../../docs/core_catalog/bindings/document.lm2#L12487):**
+  **Форма вызова [`QCBOREncode_AddTDaysString`](../../docs/core_catalog/bindings/document.lm2#L13153):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDaysString(input_pCtx input_uTagRequirement input_szDate)
@@ -3132,11 +3132,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_f0a3b53923ac2f85).
 
-- [`document\binary\QCBOREncode_AddTMIMEData`](../../docs/core_catalog/bindings/document.lm2#L12297)
+- [`document\binary\QCBOREncode_AddTMIMEData`](../../docs/core_catalog/bindings/document.lm2#L13046)
 
   MIME закодированные данные на закодированный вывод.
 
-  **Форма вызова [`QCBOREncode_AddTMIMEData`](../../docs/core_catalog/bindings/document.lm2#L12297):**
+  **Форма вызова [`QCBOREncode_AddTMIMEData`](../../docs/core_catalog/bindings/document.lm2#L13046):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement input_MIMEData)
@@ -3148,11 +3148,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_f776ee8e2d65153d).
 
-- [`document\binary\QCBOREncode_AddTURI`](../../docs/core_catalog/bindings/document.lm2#L12328)
+- [`document\binary\QCBOREncode_AddTURI`](../../docs/core_catalog/bindings/document.lm2#L13077)
 
   Добавьте текст URI к закодированному выводу.
 
-  **Форма вызова [`QCBOREncode_AddTURI`](../../docs/core_catalog/bindings/document.lm2#L12328):**
+  **Форма вызова [`QCBOREncode_AddTURI`](../../docs/core_catalog/bindings/document.lm2#L13077):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTURI(input_pCtx input_uTagRequirement input_URI)
@@ -3164,11 +3164,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_cdd691ed25ea22df).
 
-- [`document\binary\QCBOREncode_AddTag`](../../docs/core_catalog/bindings/document.lm2#L12154)
+- [`document\binary\QCBOREncode_AddTag`](../../docs/core_catalog/bindings/document.lm2#L12903)
 
   Добавьте номер тега.
 
-  **Форма вызова [`QCBOREncode_AddTag`](../../docs/core_catalog/bindings/document.lm2#L12154):**
+  **Форма вызова [`QCBOREncode_AddTag`](../../docs/core_catalog/bindings/document.lm2#L12903):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTag(input_pCtx input_uTag)
@@ -3180,11 +3180,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_9c30bd0346293e21).
 
-- [`document\binary\QCBOREncode_AddText`](../../docs/core_catalog/bindings/document.lm2#L10489)
+- [`document\binary\QCBOREncode_AddText`](../../docs/core_catalog/bindings/document.lm2#L11089)
 
   Добавьте текстовую string UTF-8  к закодированному выводу.
 
-  **Форма вызова [`QCBOREncode_AddText`](../../docs/core_catalog/bindings/document.lm2#L10489):**
+  **Форма вызова [`QCBOREncode_AddText`](../../docs/core_catalog/bindings/document.lm2#L11089):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddText(input_pCtx input_Text)
@@ -3196,11 +3196,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_03cbea4c681446d9).
 
-- [`document\binary\QCBOREncode_AddURI`](../../docs/core_catalog/bindings/document.lm2#L10500)
+- [`document\binary\QCBOREncode_AddURI`](../../docs/core_catalog/bindings/document.lm2#L11100)
 
   Вместо этого используйте QCBOREncode_AddTURI().
 
-  **Форма вызова [`QCBOREncode_AddURI`](../../docs/core_catalog/bindings/document.lm2#L10500):**
+  **Форма вызова [`QCBOREncode_AddURI`](../../docs/core_catalog/bindings/document.lm2#L11100):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddURI(input_pCtx input_URI)
@@ -3212,11 +3212,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_6c9e7ce7c1aacb3c).
 
-- [`document\binary\QCBOREncode_BstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13311)
+- [`document\binary\QCBOREncode_BstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13945)
 
   Укажите начало закодированного CBOR, которое нужно обернуть в bstr.
 
-  **Форма вызова [`QCBOREncode_BstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13311):**
+  **Форма вызова [`QCBOREncode_BstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13945):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_BstrWrap(input_pCtx)
@@ -3228,11 +3228,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_7c62738cdbecb7e2).
 
-- [`document\binary\QCBOREncode_CancelBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13320)
+- [`document\binary\QCBOREncode_CancelBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13954)
 
   Отменить перенос string byte.
 
-  **Форма вызова [`QCBOREncode_CancelBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13320):**
+  **Форма вызова [`QCBOREncode_CancelBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13954):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_CancelBstrWrap(input_pCtx)
@@ -3244,7 +3244,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_1ac16fb0aea0aec7).
 
-- [`document\binary\QCBOREncode_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L13250)
+- [`document\binary\QCBOREncode_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L13884)
 
   Укажите, является ли выходной buffer хранения NULL.
 
@@ -3252,7 +3252,7 @@
 
   Как описано в QCBOREncode_Init(), `Storage.ptr` , для расчета выходного размера можно указать `NULL`. Это возвращает 1, если это правда, и 0, если нет.
 
-  **Форма вызова [`QCBOREncode_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L13250):**
+  **Форма вызова [`QCBOREncode_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L13884):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_IsBufferNULL(input_pCtx)
@@ -3264,13 +3264,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_c6a797e5dae0ace3).
 
-- [`document\binary\QCBOREncode_SubString`](../../docs/core_catalog/bindings/document.lm2#L12072)
+- [`document\binary\QCBOREncode_SubString`](../../docs/core_catalog/bindings/document.lm2#L11964)
 
   Получите подстроку закодированного CBOR для криптографического хеша.
 
   **Результат:** pointer и длина подстроки.
 
-  **Форма вызова [`QCBOREncode_SubString`](../../docs/core_catalog/bindings/document.lm2#L12072):**
+  **Форма вызова [`QCBOREncode_SubString`](../../docs/core_catalog/bindings/document.lm2#L11964):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_SubString(input_pCtx input_uStart)
@@ -3282,11 +3282,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_5b5ac1f25193aeb2).
 
-- [`document\binary\UsefulOutBuf_AppendByte`](../../docs/core_catalog/bindings/document.lm2#L12982)
+- [`document\binary\UsefulOutBuf_AppendByte`](../../docs/core_catalog/bindings/document.lm2#L13668)
 
   Добавить byte к `UsefulOutBuf`
 
-  **Форма вызова [`UsefulOutBuf_AppendByte`](../../docs/core_catalog/bindings/document.lm2#L12982):**
+  **Форма вызова [`UsefulOutBuf_AppendByte`](../../docs/core_catalog/bindings/document.lm2#L13668):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_AppendByte(input_pUOutBuf input_byte)
@@ -3298,11 +3298,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_3547bba9b6f8d936).
 
-- [`document\binary\UsefulOutBuf_AppendString`](../../docs/core_catalog/bindings/document.lm2#L12816)
+- [`document\binary\UsefulOutBuf_AppendString`](../../docs/core_catalog/bindings/document.lm2#L13416)
 
   Добавьте string, завершающуюся NULL, к `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_AppendString`](../../docs/core_catalog/bindings/document.lm2#L12816):**
+  **Форма вызова [`UsefulOutBuf_AppendString`](../../docs/core_catalog/bindings/document.lm2#L13416):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_AppendString(input_pUOutBuf input_szString)
@@ -3314,11 +3314,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_135389ac075ec40d).
 
-- [`document\binary\UsefulOutBuf_InsertByte`](../../docs/core_catalog/bindings/document.lm2#L12997)
+- [`document\binary\UsefulOutBuf_InsertByte`](../../docs/core_catalog/bindings/document.lm2#L13683)
 
   Вставьте byte в `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_InsertByte`](../../docs/core_catalog/bindings/document.lm2#L12997):**
+  **Форма вызова [`UsefulOutBuf_InsertByte`](../../docs/core_catalog/bindings/document.lm2#L13683):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_InsertByte(input_pUOutBuf input_byte input_uPos)
@@ -3330,11 +3330,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_f169a66743292d86).
 
-- [`document\binary\UsefulOutBuf_InsertString`](../../docs/core_catalog/bindings/document.lm2#L12830)
+- [`document\binary\UsefulOutBuf_InsertString`](../../docs/core_catalog/bindings/document.lm2#L13430)
 
   Вставьте string, завершающуюся NULL, в UsefulOutBuf.
 
-  **Форма вызова [`UsefulOutBuf_InsertString`](../../docs/core_catalog/bindings/document.lm2#L12830):**
+  **Форма вызова [`UsefulOutBuf_InsertString`](../../docs/core_catalog/bindings/document.lm2#L13430):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_InsertString(input_pUOutBuf input_szString input_uPos)
@@ -3346,13 +3346,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_2aaf62a764bd359c).
 
-- [`document\binary\base64_encode_binary`](../../docs/core_catalog/bindings/document.lm2#L589)
+- [`document\binary\base64_encode_binary`](../../docs/core_catalog/bindings/document.lm2#L615)
 
   Закодируйте string EBCDIC, используя кодировку base64.
 
   **Результат:** длина закодированной string
 
-  **Форма вызова [`apr_base64_encode_binary`](../../docs/core_catalog/bindings/document.lm2#L589):**
+  **Форма вызова [`apr_base64_encode_binary`](../../docs/core_catalog/bindings/document.lm2#L615):**
 
   ```lm2
   document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src input_len_plain_src)
@@ -3364,13 +3364,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_fbd6edc84e2fb2f8).
 
-- [`document\binary\decode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L65)
+- [`document\binary\decode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L474)
 
   Преобразуйте base16 (шестнадцатеричный) в двоичные данные.
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` равен NULL, или APR_ENOSPC, если `dest` равен NULL и исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для декодирования, или APR_EINCOMPLETE, если исходная длина (на основе `slen` или APR_ENCODE_STRING) недействительна. для кодировки base16 или APR_BADCH, если присутствует символ, отличный от base16, и APR_ENCODE_RELAXED не указан.
 
-  **Форма вызова [`apr_decode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L65):**
+  **Форма вызова [`apr_decode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L474):**
 
   ```lm2
   document\binary\apr\decode_base16_binary(input_dest input_src input_slen input_flags input_len)
@@ -3382,13 +3382,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4c9205777c369a1b).
 
-- [`document\binary\decode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L85)
+- [`document\binary\decode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L494)
 
   Преобразуйте base32 или base32hex с заполнением или без него в двоичные данные.
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` равен NULL, или APR_ENOSPC, если `dest` равен NULL и исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для декодирования, или APR_EINCOMPLETE, если исходная длина (на основе `slen` или APR_ENCODE_STRING) недействительна. для кодировки base32 или APR_BADCH, если присутствует символ, отличный от base32, и APR_ENCODE_RELAXED не указан.
 
-  **Форма вызова [`apr_decode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L85):**
+  **Форма вызова [`apr_decode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L494):**
 
   ```lm2
   document\binary\apr\decode_base32_binary(input_dest input_src input_slen input_flags input_len)
@@ -3400,13 +3400,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_caef99ffcca2ed3c).
 
-- [`document\binary\decode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L105)
+- [`document\binary\decode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L514)
 
   Преобразуйте base64 или base64url с заполнением или без него в двоичные данные.
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` равен NULL, или APR_ENOSPC, если `dest` равен NULL и исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для декодирования, или APR_EINCOMPLETE, если исходная длина (на основе `slen` или APR_ENCODE_STRING) недействительна. для кодировки base64 или APR_BADCH, если присутствует символ, отличный от base64, и APR_ENCODE_RELAXED не указан.
 
-  **Форма вызова [`apr_decode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L105):**
+  **Форма вызова [`apr_decode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L514):**
 
   ```lm2
   document\binary\apr\decode_base64_binary(input_dest input_src input_slen input_flags input_len)
@@ -3418,13 +3418,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_83e08e9cb4cb5d5d).
 
-- [`document\binary\encode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L441)
+- [`document\binary\encode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L412)
 
   Преобразуйте двоичные данные в base16 (шестнадцатеричный).
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` отрицательный, или APR_NOTFOUND, если `dest` не NULL, а `src` равен NULL, или APR_ENOSPC, если `dest` — это NULL, а длина источника (на основе `slen` или APR_ENCODE_STRING) слишком велика для кодирования.
 
-  **Форма вызова [`apr_encode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L441):**
+  **Форма вызова [`apr_encode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L412):**
 
   ```lm2
   document\binary\apr\encode_base16_binary(input_dest input_src input_slen input_flags input_len)
@@ -3436,13 +3436,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_707f4b5ed133e322).
 
-- [`document\binary\encode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L457)
+- [`document\binary\encode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L428)
 
   Преобразование двоичных данных в base32.
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` отрицательный, или APR_NOTFOUND, если `dest` не NULL, а `src` равен NULL, или APR_ENOSPC, если `dest` — это NULL, а длина источника (на основе `slen` или APR_ENCODE_STRING) слишком велика для кодирования.
 
-  **Форма вызова [`apr_encode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L457):**
+  **Форма вызова [`apr_encode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L428):**
 
   ```lm2
   document\binary\apr\encode_base32_binary(input_dest input_src input_slen input_flags input_len)
@@ -3454,13 +3454,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_05475446fd031b31).
 
-- [`document\binary\encode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L474)
+- [`document\binary\encode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L445)
 
   Преобразуйте двоичные данные в base64.
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` отрицательный, или APR_NOTFOUND, если `dest` не NULL, а `src` равен NULL, или APR_ENOSPC, если `dest` — это NULL, а длина источника (на основе `slen` или APR_ENCODE_STRING) слишком велика для кодирования.
 
-  **Форма вызова [`apr_encode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L474):**
+  **Форма вызова [`apr_encode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L445):**
 
   ```lm2
   document\binary\apr\encode_base64_binary(input_dest input_src input_slen input_flags input_len)
@@ -3472,13 +3472,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4bddd0d97753e159).
 
-- [`document\binary\pdecode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L221)
+- [`document\binary\pdecode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L192)
 
   Преобразуйте base16 (шестнадцатеричный) в двоичные данные и верните результаты из пула.
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или декодирование невозможно (см. ошибки apr_decode_base16_binary).
 
-  **Форма вызова [`apr_pdecode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L221):**
+  **Форма вызова [`apr_pdecode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L192):**
 
   ```lm2
   document\binary\apr\pdecode_base16_binary(input_p input_src input_slen input_flags input_len)
@@ -3490,13 +3490,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cca1eb2b12f2f6c2).
 
-- [`document\binary\pdecode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L235)
+- [`document\binary\pdecode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L206)
 
   Преобразуйте base32 или base32hex с заполнением или без него в двоичные данные и верните результаты из пула.
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или декодирование невозможно (см. ошибки apr_decode_base32_binary).
 
-  **Форма вызова [`apr_pdecode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L235):**
+  **Форма вызова [`apr_pdecode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L206):**
 
   ```lm2
   document\binary\apr\pdecode_base32_binary(input_p input_src input_slen input_flags input_len)
@@ -3508,13 +3508,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4c71e00d05c83701).
 
-- [`document\binary\pdecode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L249)
+- [`document\binary\pdecode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L220)
 
   Преобразуйте base64 или base64url с заполнением или без него в двоичные данные и верните результаты из пула.
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или декодирование невозможно (см. ошибки apr_decode_base64_binary).
 
-  **Форма вызова [`apr_pdecode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L249):**
+  **Форма вызова [`apr_pdecode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L220):**
 
   ```lm2
   document\binary\apr\pdecode_base64_binary(input_p input_src input_slen input_flags input_len)
@@ -3526,13 +3526,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ce384f583f23f9e5).
 
-- [`document\binary\pencode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L271)
+- [`document\binary\pencode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L242)
 
   Преобразуйте двоичные данные в формат base16 (шестнадцатеричный) и верните результаты из пула.
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или кодирование невозможно (см. ошибки apr_encode_base16_binary).
 
-  **Форма вызова [`apr_pencode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L271):**
+  **Форма вызова [`apr_pencode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L242):**
 
   ```lm2
   document\binary\apr\pencode_base16_binary(input_p input_src input_slen input_flags input_len)
@@ -3544,13 +3544,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5e8dd1c9282f3be7).
 
-- [`document\binary\pencode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L284)
+- [`document\binary\pencode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L255)
 
   Преобразуйте двоичные данные в base32 и верните результаты из пула.
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или кодирование невозможно (см. ошибки apr_encode_base32_binary).
 
-  **Форма вызова [`apr_pencode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L284):**
+  **Форма вызова [`apr_pencode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L255):**
 
   ```lm2
   document\binary\apr\pencode_base32_binary(input_p input_src input_slen input_flags input_len)
@@ -3562,13 +3562,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_df90b5125e8ec03f).
 
-- [`document\binary\pencode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L298)
+- [`document\binary\pencode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L269)
 
   Преобразуйте двоичные данные в base64 и верните результаты из пула.
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или кодирование невозможно (см. ошибки apr_encode_base64_binary).
 
-  **Форма вызова [`apr_pencode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L298):**
+  **Форма вызова [`apr_pencode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L269):**
 
   ```lm2
   document\binary\apr\pencode_base64_binary(input_p input_src input_slen input_flags input_len)
@@ -3580,11 +3580,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8403892f34d54a45).
 
-- [`document\binary\cbor_encode_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15151)
+- [`document\binary\cbor_encode_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15375)
 
   Добавляет string byte `string` длиной `length` к stream CBOR, предоставленному `encoder.` CBOR . string byte представляют собой произвольные необработанные данные.
 
-  **Форма вызова [`cbor_encode_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15151):**
+  **Форма вызова [`cbor_encode_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15375):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
@@ -3596,9 +3596,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_9897ab74852ae1c3).
 
-- [`document\binary\cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L15351)
+- [`document\binary\cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L15994)
 
-  **Форма вызова [`cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L15351):**
+  **Форма вызова [`cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L15994):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_null(input_encoder)
@@ -3610,11 +3610,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_0c319438c6713f6e).
 
-- [`document\binary\cbor_encode_simple_value`](../../docs/core_catalog/bindings/document.lm2#L15202)
+- [`document\binary\cbor_encode_simple_value`](../../docs/core_catalog/bindings/document.lm2#L15554)
 
   Добавляет значение CBOR Simple Type `value` к stream CBOR, предоставленному кодировщиком.
 
-  **Форма вызова [`cbor_encode_simple_value`](../../docs/core_catalog/bindings/document.lm2#L15202):**
+  **Форма вызова [`cbor_encode_simple_value`](../../docs/core_catalog/bindings/document.lm2#L15554):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
@@ -3626,11 +3626,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_f09bcc52bab29783).
 
-- [`document\binary\cbor_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L15027)
+- [`document\binary\cbor_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L15297)
 
   Добавляет тег CBOR `tag` к stream CBOR, предоставленному `encoder.`.
 
-  **Форма вызова [`cbor_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L15027):**
+  **Форма вызова [`cbor_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L15297):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
@@ -3642,11 +3642,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_3c731a0a6687cfab).
 
-- [`document\binary\cbor_encode_text_string`](../../docs/core_catalog/bindings/document.lm2#L15118)
+- [`document\binary\cbor_encode_text_string`](../../docs/core_catalog/bindings/document.lm2#L15342)
 
   Добавляет текстовую string `string` длины `length` к stream CBOR, предоставленному `encoder.` CBOR , требуется, чтобы `string` был действительным UTF-8, , но TinyCBOR не выполняет проверку правильности.
 
-  **Форма вызова [`cbor_encode_text_string`](../../docs/core_catalog/bindings/document.lm2#L15118):**
+  **Форма вызова [`cbor_encode_text_string`](../../docs/core_catalog/bindings/document.lm2#L15342):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
@@ -3658,9 +3658,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_0a4e4e1df444fd28).
 
-- [`document\binary\cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15102)
+- [`document\binary\cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15326)
 
-  **Форма вызова [`cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15102):**
+  **Форма вызова [`cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15326):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
@@ -3672,9 +3672,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_2c514d2518f2afbb).
 
-- [`document\binary\cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L15356)
+- [`document\binary\cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L15999)
 
-  **Форма вызова [`cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L15356):**
+  **Форма вызова [`cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L15999):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_undefined(input_encoder)
@@ -3686,9 +3686,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_e7f2f7406fd20a8b).
 
-- [`document\binary\cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L14443)
+- [`document\binary\cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L16057)
 
-  **Форма вызова [`cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L14443):**
+  **Форма вызова [`cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L16057):**
 
   ```lm2
   document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
@@ -3700,9 +3700,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_a902960495df5f9d).
 
-- [`document\binary\cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L15404)
+- [`document\binary\cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16047)
 
-  **Форма вызова [`cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L15404):**
+  **Форма вызова [`cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16047):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_finish_string_iteration(input_value)
@@ -3714,11 +3714,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_fe4672b56ff872cf).
 
-- [`document\binary\cmp_write_bin`](../../docs/core_catalog/bindings/document.lm2#L1315)
+- [`document\binary\cmp_write_bin`](../../docs/core_catalog/bindings/document.lm2#L799)
 
   Записывает двоичные данные на серверную часть
 
-  **Форма вызова [`cmp_write_bin`](../../docs/core_catalog/bindings/document.lm2#L1315):**
+  **Форма вызова [`cmp_write_bin`](../../docs/core_catalog/bindings/document.lm2#L799):**
 
   ```lm2
   document\binary\cmp\cmp_write_bin(input_ctx input_data input_size)
@@ -3730,9 +3730,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_f7319ee4b9eb8076).
 
-- [`document\binary\cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L1300)
+- [`document\binary\cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L784)
 
-  **Форма вызова [`cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L1300):**
+  **Форма вызова [`cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L784):**
 
   ```lm2
   document\binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
@@ -3744,9 +3744,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_cd257871b9acd186).
 
-- [`document\binary\cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1365)
+- [`document\binary\cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1772)
 
-  **Форма вызова [`cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1365):**
+  **Форма вызова [`cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1772):**
 
   ```lm2
   document\binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
@@ -3758,9 +3758,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d69dafc0201525dd).
 
-- [`document\binary\cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L1322)
+- [`document\binary\cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L806)
 
-  **Форма вызова [`cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L1322):**
+  **Форма вызова [`cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L806):**
 
   ```lm2
   document\binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
@@ -3772,9 +3772,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_cab43d4d75b94f6b).
 
-- [`document\binary\cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1413)
+- [`document\binary\cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1820)
 
-  **Форма вызова [`cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1413):**
+  **Форма вызова [`cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1820):**
 
   ```lm2
   document\binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
@@ -3786,9 +3786,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_529e6dbe75ce9b71).
 
-- [`document\binary\cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L1336)
+- [`document\binary\cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L820)
 
-  **Форма вызова [`cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L1336):**
+  **Форма вызова [`cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L820):**
 
   ```lm2
   document\binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
@@ -3800,9 +3800,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_ddb1239a2dd62fc1).
 
-- [`document\binary\cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L1529)
+- [`document\binary\cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L1936)
 
-  **Форма вызова [`cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L1529):**
+  **Форма вызова [`cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L1936):**
 
   ```lm2
   document\binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
@@ -3814,11 +3814,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_c450b79a4cd29f78).
 
-- [`document\binary\cmp_write_bin_marker`](../../docs/core_catalog/bindings/document.lm2#L1421)
+- [`document\binary\cmp_write_bin_marker`](../../docs/core_catalog/bindings/document.lm2#L1828)
 
   Записывает маркер двоичных данных на серверную часть. Это полезно, если вы записываете данные порциями, а не по одному.
 
-  **Форма вызова [`cmp_write_bin_marker`](../../docs/core_catalog/bindings/document.lm2#L1421):**
+  **Форма вызова [`cmp_write_bin_marker`](../../docs/core_catalog/bindings/document.lm2#L1828):**
 
   ```lm2
   document\binary\cmp\cmp_write_bin_marker(input_ctx input_size)
@@ -3830,11 +3830,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_47d19190a37e840b).
 
-- [`document\binary\cmp_write_ext`](../../docs/core_catalog/bindings/document.lm2#L1127)
+- [`document\binary\cmp_write_ext`](../../docs/core_catalog/bindings/document.lm2#L1070)
 
   Записывает расширенный type в бэкэнд
 
-  **Форма вызова [`cmp_write_ext`](../../docs/core_catalog/bindings/document.lm2#L1127):**
+  **Форма вызова [`cmp_write_ext`](../../docs/core_catalog/bindings/document.lm2#L1070):**
 
   ```lm2
   document\binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
@@ -3846,9 +3846,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_3831e1bf4c984107).
 
-- [`document\binary\cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1087)
+- [`document\binary\cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1030)
 
-  **Форма вызова [`cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1087):**
+  **Форма вызова [`cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1030):**
 
   ```lm2
   document\binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
@@ -3860,9 +3860,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_7e9e698e49a5f143).
 
-- [`document\binary\cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1071)
+- [`document\binary\cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1014)
 
-  **Форма вызова [`cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1071):**
+  **Форма вызова [`cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1014):**
 
   ```lm2
   document\binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
@@ -3874,9 +3874,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_c06d5d9cbbb366bf).
 
-- [`document\binary\cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1135)
+- [`document\binary\cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1078)
 
-  **Форма вызова [`cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1135):**
+  **Форма вызова [`cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1078):**
 
   ```lm2
   document\binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
@@ -3888,9 +3888,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_616527daebee7c3d).
 
-- [`document\binary\cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1101)
+- [`document\binary\cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1044)
 
-  **Форма вызова [`cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1101):**
+  **Форма вызова [`cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1044):**
 
   ```lm2
   document\binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
@@ -3902,9 +3902,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_b0ab43f7200f8dfb).
 
-- [`document\binary\cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1165)
+- [`document\binary\cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1108)
 
-  **Форма вызова [`cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1165):**
+  **Форма вызова [`cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1108):**
 
   ```lm2
   document\binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
@@ -3916,9 +3916,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_6bae142263d72eed).
 
-- [`document\binary\cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1149)
+- [`document\binary\cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1092)
 
-  **Форма вызова [`cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1149):**
+  **Форма вызова [`cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1092):**
 
   ```lm2
   document\binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
@@ -3930,11 +3930,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_2e618ed425a6381b).
 
-- [`document\binary\cmp_write_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1110)
+- [`document\binary\cmp_write_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1053)
 
   Записывает маркер расширенного type в серверную часть. Это полезно, если вы хотите записывать данные type порциями, а не по одному.
 
-  **Форма вызова [`cmp_write_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1110):**
+  **Форма вызова [`cmp_write_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1053):**
 
   ```lm2
   document\binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
@@ -3946,9 +3946,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_abf4f14fe8d5eb9b).
 
-- [`document\binary\cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1029)
+- [`document\binary\cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L972)
 
-  **Форма вызова [`cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1029):**
+  **Форма вызова [`cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L972):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
@@ -3960,9 +3960,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_8a2bfaef832b60d8).
 
-- [`document\binary\cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1036)
+- [`document\binary\cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L979)
 
-  **Форма вызова [`cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1036):**
+  **Форма вызова [`cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L979):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
@@ -3985,11 +3985,11 @@
 | `nMantissa`, `nExponent`, `BigNumMantissa`, `bBigNumIsNegative` | Мантисса, знак и степень для больших чисел и дробей CBOR; варианты Base2 и Base10 задают основание степени. |
 | `parentEncoder`, `buffer`, `pBytes`, `Storage`, `pEncodedCBOR`, `uEncodedLen` | Вложенный encoder связывают с родительским; Nanopb получает описание полей и исходный объект. Finish возвращает закодированный диапазон, callbacks обслуживают вывод и завершение. |
 
-- [`document\binary\QCBOREncode_AddEncoded`](../../docs/core_catalog/bindings/document.lm2#L10444)
+- [`document\binary\QCBOREncode_AddEncoded`](../../docs/core_catalog/bindings/document.lm2#L11044)
 
   Добавьте несколько уже закодированных byte CBOR.
 
-  **Форма вызова [`QCBOREncode_AddEncoded`](../../docs/core_catalog/bindings/document.lm2#L10444):**
+  **Форма вызова [`QCBOREncode_AddEncoded`](../../docs/core_catalog/bindings/document.lm2#L11044):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddEncoded(input_pCtx input_Encoded)
@@ -4001,11 +4001,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_975fb575b95f18af).
 
-- [`document\binary\QCBOREncode_AddRegex`](../../docs/core_catalog/bindings/document.lm2#L10466)
+- [`document\binary\QCBOREncode_AddRegex`](../../docs/core_catalog/bindings/document.lm2#L11066)
 
   Вместо этого используйте QCBOREncode_AddTRegex().
 
-  **Форма вызова [`QCBOREncode_AddRegex`](../../docs/core_catalog/bindings/document.lm2#L10466):**
+  **Форма вызова [`QCBOREncode_AddRegex`](../../docs/core_catalog/bindings/document.lm2#L11066):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddRegex(input_pCtx input_Regex)
@@ -4017,11 +4017,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_2f82fea169b5d45a).
 
-- [`document\binary\QCBOREncode_AddTRegex`](../../docs/core_catalog/bindings/document.lm2#L12312)
+- [`document\binary\QCBOREncode_AddTRegex`](../../docs/core_catalog/bindings/document.lm2#L13061)
 
   Добавьте регулярное выражение, совместимое с Perl.
 
-  **Форма вызова [`QCBOREncode_AddTRegex`](../../docs/core_catalog/bindings/document.lm2#L12312):**
+  **Форма вызова [`QCBOREncode_AddTRegex`](../../docs/core_catalog/bindings/document.lm2#L13061):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTRegex(input_pCtx input_uTagRequirement input_Regex)
@@ -4033,11 +4033,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_aaa8ed91f7428828).
 
-- [`document\binary\QCBOREncode_AddUndef`](../../docs/core_catalog/bindings/document.lm2#L13292)
+- [`document\binary\QCBOREncode_AddUndef`](../../docs/core_catalog/bindings/document.lm2#L13926)
 
   Добавьте "undef" к закодированному выводу.
 
-  **Форма вызова [`QCBOREncode_AddUndef`](../../docs/core_catalog/bindings/document.lm2#L13292):**
+  **Форма вызова [`QCBOREncode_AddUndef`](../../docs/core_catalog/bindings/document.lm2#L13926):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddUndef(input_pCtx)
@@ -4049,13 +4049,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_8cb5ac618d0d2da8).
 
-- [`document\binary\QCBOREncode_EncodeHead`](../../docs/core_catalog/bindings/document.lm2#L8156)
+- [`document\binary\QCBOREncode_EncodeHead`](../../docs/core_catalog/bindings/document.lm2#L8810)
 
   Закодируйте заголовок элемента данных CBOR.
 
   **Результат:** pointer и длина закодированной головки или
 
-  **Форма вызова [`QCBOREncode_EncodeHead`](../../docs/core_catalog/bindings/document.lm2#L8156):**
+  **Форма вызова [`QCBOREncode_EncodeHead`](../../docs/core_catalog/bindings/document.lm2#L8810):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_EncodeHead(input_Buffer input_uMajorType input_uMinLen input_uNumber)
@@ -4067,7 +4067,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_ef6f1f9a89cb86b4).
 
-- [`document\binary\QCBOREncode_Finish`](../../docs/core_catalog/bindings/document.lm2#L12596)
+- [`document\binary\QCBOREncode_Finish`](../../docs/core_catalog/bindings/document.lm2#L12832)
 
   Получите закодированный результат.
 
@@ -4099,7 +4099,7 @@
 
   Третий type связан с ограничениями в этой реализации.
 
-  **Форма вызова [`QCBOREncode_Finish`](../../docs/core_catalog/bindings/document.lm2#L12596):**
+  **Форма вызова [`QCBOREncode_Finish`](../../docs/core_catalog/bindings/document.lm2#L12832):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_Finish(input_pCtx input_pEncodedCBOR)
@@ -4111,7 +4111,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_e6647c020fd84248).
 
-- [`document\binary\QCBOREncode_FinishGetSize`](../../docs/core_catalog/bindings/document.lm2#L12621)
+- [`document\binary\QCBOREncode_FinishGetSize`](../../docs/core_catalog/bindings/document.lm2#L12857)
 
   Получите закодированный CBOR и статус ошибки.
 
@@ -4119,7 +4119,7 @@
 
   Эта function аналогична QCBOREncode_Finish(), но возвращает только размер закодированного вывода.
 
-  **Форма вызова [`QCBOREncode_FinishGetSize`](../../docs/core_catalog/bindings/document.lm2#L12621):**
+  **Форма вызова [`QCBOREncode_FinishGetSize`](../../docs/core_catalog/bindings/document.lm2#L12857):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_FinishGetSize(input_pCtx input_uEncodedLen)
@@ -4131,7 +4131,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_a540d99b5d4e2cfc).
 
-- [`document\binary\QCBOREncode_GetErrorState`](../../docs/core_catalog/bindings/document.lm2#L13226)
+- [`document\binary\QCBOREncode_GetErrorState`](../../docs/core_catalog/bindings/document.lm2#L13860)
 
   Получите состояние ошибки кодирования.
 
@@ -4139,7 +4139,7 @@
 
   Обычно ошибки кодирования необходимо обрабатывать только в конце кодирования, когда вызывается QCBOREncode_Finish(). Это можно вызвать, чтобы получить результат ошибки до завершения, если возникнет необходимость остановить кодирование перед вызовом QCBOREncode_Finish().
 
-  **Форма вызова [`QCBOREncode_GetErrorState`](../../docs/core_catalog/bindings/document.lm2#L13226):**
+  **Форма вызова [`QCBOREncode_GetErrorState`](../../docs/core_catalog/bindings/document.lm2#L13860):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_GetErrorState(input_pCtx)
@@ -4151,11 +4151,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_70693b5c57065d9c).
 
-- [`document\binary\QCBOREncode_Init`](../../docs/core_catalog/bindings/document.lm2#L10356)
+- [`document\binary\QCBOREncode_Init`](../../docs/core_catalog/bindings/document.lm2#L10956)
 
   Инициализируйте кодировщик.
 
-  **Форма вызова [`QCBOREncode_Init`](../../docs/core_catalog/bindings/document.lm2#L10356):**
+  **Форма вызова [`QCBOREncode_Init`](../../docs/core_catalog/bindings/document.lm2#L10956):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_Init(input_pCtx input_Storage)
@@ -4167,11 +4167,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_408f897c03725f99).
 
-- [`document\binary\QCBOREncode_Private_AddBuffer`](../../docs/core_catalog/bindings/document.lm2#L12221)
+- [`document\binary\QCBOREncode_Private_AddBuffer`](../../docs/core_catalog/bindings/document.lm2#L12970)
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-  **Форма вызова [`QCBOREncode_Private_AddBuffer`](../../docs/core_catalog/bindings/document.lm2#L12221):**
+  **Форма вызова [`QCBOREncode_Private_AddBuffer`](../../docs/core_catalog/bindings/document.lm2#L12970):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_Private_AddBuffer(input_pCtx input_uMajorType input_Bytes)
@@ -4183,11 +4183,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_af3d981c95ba879b).
 
-- [`document\binary\QCBOREncode_Private_AddExpMantissa`](../../docs/core_catalog/bindings/document.lm2#L12174)
+- [`document\binary\QCBOREncode_Private_AddExpMantissa`](../../docs/core_catalog/bindings/document.lm2#L12923)
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-  **Форма вызова [`QCBOREncode_Private_AddExpMantissa`](../../docs/core_catalog/bindings/document.lm2#L12174):**
+  **Форма вызова [`QCBOREncode_Private_AddExpMantissa`](../../docs/core_catalog/bindings/document.lm2#L12923):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_Private_AddExpMantissa(input_pCtx input_uTag input_BigNumMantissa input_bBigNumIsNegative input_nMantissa input_nExponent)
@@ -4199,11 +4199,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_c5414ce7ed5ad81c).
 
-- [`document\binary\QCBOREncode_Private_AddType7`](../../docs/core_catalog/bindings/document.lm2#L12106)
+- [`document\binary\QCBOREncode_Private_AddType7`](../../docs/core_catalog/bindings/document.lm2#L11998)
 
   Полуприватный method для добавления простых элементов и чисел с плавающей запятой.
 
-  **Форма вызова [`QCBOREncode_Private_AddType7`](../../docs/core_catalog/bindings/document.lm2#L12106):**
+  **Форма вызова [`QCBOREncode_Private_AddType7`](../../docs/core_catalog/bindings/document.lm2#L11998):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_Private_AddType7(input_pMe input_uMinLen input_uArgument)
@@ -4215,11 +4215,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_1f0027d9b27dfd0a).
 
-- [`document\binary\QCBOREncode_Private_AppendCBORHead`](../../docs/core_catalog/bindings/document.lm2#L12089)
+- [`document\binary\QCBOREncode_Private_AppendCBORHead`](../../docs/core_catalog/bindings/document.lm2#L12015)
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-  **Форма вызова [`QCBOREncode_Private_AppendCBORHead`](../../docs/core_catalog/bindings/document.lm2#L12089):**
+  **Форма вызова [`QCBOREncode_Private_AppendCBORHead`](../../docs/core_catalog/bindings/document.lm2#L12015):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_Private_AppendCBORHead(input_pMe input_uMajorType input_uArgument input_uMinLen)
@@ -4231,7 +4231,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_ba0daeeb620d8333).
 
-- [`document\binary\QCBOREncode_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L13238)
+- [`document\binary\QCBOREncode_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L13872)
 
   Получите buffer хранения, переданный в QCBOREncode_Init().
 
@@ -4239,7 +4239,7 @@
 
   Это не дает никакой информации о том, сколько было закодировано или о состоянии ошибки. Он просто возвращает точный `UsefulOutBuf`, указанный в QCBOREncode_Init().
 
-  **Форма вызова [`QCBOREncode_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L13238):**
+  **Форма вызова [`QCBOREncode_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L13872):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_RetrieveOutputStorage(input_pCtx)
@@ -4251,7 +4251,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_0c14e08a600a8956).
 
-- [`document\binary\QCBOREncode_Tell`](../../docs/core_catalog/bindings/document.lm2#L13272)
+- [`document\binary\QCBOREncode_Tell`](../../docs/core_catalog/bindings/document.lm2#L13906)
 
   Возвращает текущий конец закодированных данных.
 
@@ -4268,7 +4268,7 @@
   предупреждение: все array и карты определенной длины, открытые до первого вызова QCBOREncode_Tell(), не должны закрываться до тех пор, пока подстрока не будет получена и обработана. Аналогично, каждый array или карта определенной длины, открытый после первого вызова QCBOREncode_Tell(), должен быть закрыт до того, как будет получена подстрока.
   и обработано.  То же самое относится и к открытым байтовым string. Эти ошибки не обнаруживаются. Это происходит потому, что QCBOR возвращается и вставляет длины array и карт определенной длины, когда они закрыты. Эта вставка сделает offset неправильными.
 
-  **Форма вызова [`QCBOREncode_Tell`](../../docs/core_catalog/bindings/document.lm2#L13272):**
+  **Форма вызова [`QCBOREncode_Tell`](../../docs/core_catalog/bindings/document.lm2#L13906):**
 
   ```lm2
   document\binary\qcbor\QCBOREncode_Tell(input_pCtx)
@@ -4280,11 +4280,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_2df2ef5f2c86a43a).
 
-- [`document\binary\UsefulOutBuf_AppendData`](../../docs/core_catalog/bindings/document.lm2#L12879)
+- [`document\binary\UsefulOutBuf_AppendData`](../../docs/core_catalog/bindings/document.lm2#L13462)
 
   Добавьте byte в `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_AppendData`](../../docs/core_catalog/bindings/document.lm2#L12879):**
+  **Форма вызова [`UsefulOutBuf_AppendData`](../../docs/core_catalog/bindings/document.lm2#L13462):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_AppendData(input_pUOutBuf input_pBytes input_uLen)
@@ -4296,11 +4296,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_628d1844a1850c99).
 
-- [`document\binary\UsefulOutBuf_AppendUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L12790)
+- [`document\binary\UsefulOutBuf_AppendUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13390)
 
   Добавьте `UsefulBuf` в `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_AppendUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L12790):**
+  **Форма вызова [`UsefulOutBuf_AppendUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13390):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_AppendUsefulBuf(input_pUOutBuf input_NewData)
@@ -4312,13 +4312,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_878181554c338cce).
 
-- [`document\binary\UsefulOutBuf_AtStart`](../../docs/core_catalog/bindings/document.lm2#L13568)
+- [`document\binary\UsefulOutBuf_AtStart`](../../docs/core_catalog/bindings/document.lm2#L14202)
 
   Возвращает, были ли добавлены какие-либо данные в `UsefulOutBuf`.
 
   **Результат:** 1, если выходное положение находится в начале, 0, если нет.
 
-  **Форма вызова [`UsefulOutBuf_AtStart`](../../docs/core_catalog/bindings/document.lm2#L13568):**
+  **Форма вызова [`UsefulOutBuf_AtStart`](../../docs/core_catalog/bindings/document.lm2#L14202):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_AtStart(input_pUOutBuf)
@@ -4330,11 +4330,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_d9044b9d41ffac7d).
 
-- [`document\binary\UsefulOutBuf_InsertData`](../../docs/core_catalog/bindings/document.lm2#L12864)
+- [`document\binary\UsefulOutBuf_InsertData`](../../docs/core_catalog/bindings/document.lm2#L13479)
 
   Вставьте buffer данных в `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_InsertData`](../../docs/core_catalog/bindings/document.lm2#L12864):**
+  **Форма вызова [`UsefulOutBuf_InsertData`](../../docs/core_catalog/bindings/document.lm2#L13479):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_InsertData(input_pUOutBuf input_pBytes input_uLen input_uPos)
@@ -4346,11 +4346,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_aac6a6d14cfea7cc).
 
-- [`document\binary\UsefulOutBuf_InsertUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L12804)
+- [`document\binary\UsefulOutBuf_InsertUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13404)
 
   Вставляет byte в `UsefulOutBuf`.
 
-  **Форма вызова [`UsefulOutBuf_InsertUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L12804):**
+  **Форма вызова [`UsefulOutBuf_InsertUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13404):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_InsertUsefulBuf(input_pUOutBuf input_NewData input_uPos)
@@ -4362,13 +4362,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_a6ae11544afc013f).
 
-- [`document\binary\base64_encode`](../../docs/core_catalog/bindings/document.lm2#L573)
+- [`document\binary\base64_encode`](../../docs/core_catalog/bindings/document.lm2#L599)
 
   Закодируйте текстовую string, используя кодировку base64.
 
   **Результат:** длина закодированной string
 
-  **Форма вызова [`apr_base64_encode`](../../docs/core_catalog/bindings/document.lm2#L573):**
+  **Форма вызова [`apr_base64_encode`](../../docs/core_catalog/bindings/document.lm2#L599):**
 
   ```lm2
   document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len_plain_src)
@@ -4380,13 +4380,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_becddb92e2c387dc).
 
-- [`document\binary\base64_encode_len`](../../docs/core_catalog/bindings/document.lm2#L529)
+- [`document\binary\base64_encode_len`](../../docs/core_catalog/bindings/document.lm2#L569)
 
   Учитывая длину незакодированной string, получите длину закодированной string.
 
   **Результат:** длина string после ее кодирования, включая завершающий \0
 
-  **Форма вызова [`apr_base64_encode_len`](../../docs/core_catalog/bindings/document.lm2#L529):**
+  **Форма вызова [`apr_base64_encode_len`](../../docs/core_catalog/bindings/document.lm2#L569):**
 
   ```lm2
   document\binary\apr_util\base64_encode_len(input_len)
@@ -4398,13 +4398,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_4995926417c4fdcd).
 
-- [`document\binary\decode_base16`](../../docs/core_catalog/bindings/document.lm2#L326)
+- [`document\binary\decode_base16`](../../docs/core_catalog/bindings/document.lm2#L297)
 
   Преобразование base16 (шестнадцатеричного) в текстовые данные.
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` равен NULL, или APR_ENOSPC, если `dest` равен NULL и исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для декодирования, или APR_EINCOMPLETE, если исходная длина (на основе `slen` или APR_ENCODE_STRING) недействительна. для кодировки base16 или APR_BADCH, если присутствует символ, отличный от base16, и APR_ENCODE_RELAXED не указан.
 
-  **Форма вызова [`apr_decode_base16`](../../docs/core_catalog/bindings/document.lm2#L326):**
+  **Форма вызова [`apr_decode_base16`](../../docs/core_catalog/bindings/document.lm2#L297):**
 
   ```lm2
   document\binary\apr\decode_base16(input_dest input_src input_slen input_flags input_len)
@@ -4416,13 +4416,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3165a34b7313dd81).
 
-- [`document\binary\decode_base32`](../../docs/core_catalog/bindings/document.lm2#L345)
+- [`document\binary\decode_base32`](../../docs/core_catalog/bindings/document.lm2#L316)
 
   Преобразование base32 или base32hex с заполнением или без него в текстовые данные.
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` равен NULL, или APR_ENOSPC, если `dest` равен NULL и исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для декодирования, или APR_EINCOMPLETE, если исходная длина (на основе `slen` или APR_ENCODE_STRING) недействительна. для кодировки base32 или APR_BADCH, если присутствует символ, отличный от base32, и APR_ENCODE_RELAXED не указан.
 
-  **Форма вызова [`apr_decode_base32`](../../docs/core_catalog/bindings/document.lm2#L345):**
+  **Форма вызова [`apr_decode_base32`](../../docs/core_catalog/bindings/document.lm2#L316):**
 
   ```lm2
   document\binary\apr\decode_base32(input_dest input_src input_slen input_flags input_len)
@@ -4434,13 +4434,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b5c1ce9bec8bffb5).
 
-- [`document\binary\decode_base64`](../../docs/core_catalog/bindings/document.lm2#L364)
+- [`document\binary\decode_base64`](../../docs/core_catalog/bindings/document.lm2#L335)
 
   Преобразуйте base64 или base64url с заполнением или без него в текстовые данные.
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` равен NULL, или APR_ENOSPC, если `dest` равен NULL и исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для декодирования, или APR_EINCOMPLETE, если исходная длина (на основе `slen` или APR_ENCODE_STRING) недействительна. для кодировки base64 или APR_BADCH, если присутствует символ, отличный от base64, и APR_ENCODE_RELAXED не указан.
 
-  **Форма вызова [`apr_decode_base64`](../../docs/core_catalog/bindings/document.lm2#L364):**
+  **Форма вызова [`apr_decode_base64`](../../docs/core_catalog/bindings/document.lm2#L335):**
 
   ```lm2
   document\binary\apr\decode_base64(input_dest input_src input_slen input_flags input_len)
@@ -4452,13 +4452,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_688b34c38afc3349).
 
-- [`document\binary\encode_base16`](../../docs/core_catalog/bindings/document.lm2#L381)
+- [`document\binary\encode_base16`](../../docs/core_catalog/bindings/document.lm2#L352)
 
   Преобразование текстовых данных в формат base16 (шестнадцатеричный).
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` не NULL, или APR_ENOSPC, если `dest` — это NULL, а исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для кодирования.
 
-  **Форма вызова [`apr_encode_base16`](../../docs/core_catalog/bindings/document.lm2#L381):**
+  **Форма вызова [`apr_encode_base16`](../../docs/core_catalog/bindings/document.lm2#L352):**
 
   ```lm2
   document\binary\apr\encode_base16(input_dest input_src input_slen input_flags input_len)
@@ -4470,13 +4470,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9db2edfa2a75cd61).
 
-- [`document\binary\encode_base32`](../../docs/core_catalog/bindings/document.lm2#L398)
+- [`document\binary\encode_base32`](../../docs/core_catalog/bindings/document.lm2#L369)
 
   Преобразование текстовых данных в base32.
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` не NULL, или APR_ENOSPC, если `dest` — это NULL, а исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для кодирования.
 
-  **Форма вызова [`apr_encode_base32`](../../docs/core_catalog/bindings/document.lm2#L398):**
+  **Форма вызова [`apr_encode_base32`](../../docs/core_catalog/bindings/document.lm2#L369):**
 
   ```lm2
   document\binary\apr\encode_base32(input_dest input_src input_slen input_flags input_len)
@@ -4488,13 +4488,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d72d6aac7a7af5e2).
 
-- [`document\binary\encode_base64`](../../docs/core_catalog/bindings/document.lm2#L416)
+- [`document\binary\encode_base64`](../../docs/core_catalog/bindings/document.lm2#L387)
 
   Преобразование текстовых данных в base64.
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` не NULL, или APR_ENOSPC, если `dest` — это NULL, а исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для кодирования.
 
-  **Форма вызова [`apr_encode_base64`](../../docs/core_catalog/bindings/document.lm2#L416):**
+  **Форма вызова [`apr_encode_base64`](../../docs/core_catalog/bindings/document.lm2#L387):**
 
   ```lm2
   document\binary\apr\encode_base64(input_dest input_src input_slen input_flags input_len)
@@ -4506,13 +4506,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c6abc19fc9e0d94b).
 
-- [`document\binary\pdecode_base16`](../../docs/core_catalog/bindings/document.lm2#L128)
+- [`document\binary\pdecode_base16`](../../docs/core_catalog/bindings/document.lm2#L99)
 
   Преобразуйте base16 (шестнадцатеричный) и верните результаты из пула.
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или декодирование невозможно (см. ошибки apr_decode_base16).
 
-  **Форма вызова [`apr_pdecode_base16`](../../docs/core_catalog/bindings/document.lm2#L128):**
+  **Форма вызова [`apr_pdecode_base16`](../../docs/core_catalog/bindings/document.lm2#L99):**
 
   ```lm2
   document\binary\apr\pdecode_base16(input_p input_src input_slen input_flags input_len)
@@ -4524,13 +4524,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_226196d816cff592).
 
-- [`document\binary\pdecode_base32`](../../docs/core_catalog/bindings/document.lm2#L142)
+- [`document\binary\pdecode_base32`](../../docs/core_catalog/bindings/document.lm2#L113)
 
   Преобразуйте base32 или base32hex с заполнением или без него в текстовые данные и возвращайте результаты из пула.
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или декодирование невозможно (см. ошибки apr_decode_base32).
 
-  **Форма вызова [`apr_pdecode_base32`](../../docs/core_catalog/bindings/document.lm2#L142):**
+  **Форма вызова [`apr_pdecode_base32`](../../docs/core_catalog/bindings/document.lm2#L113):**
 
   ```lm2
   document\binary\apr\pdecode_base32(input_p input_src input_slen input_flags input_len)
@@ -4542,13 +4542,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_297ece0fd111b1f5).
 
-- [`document\binary\pdecode_base64`](../../docs/core_catalog/bindings/document.lm2#L156)
+- [`document\binary\pdecode_base64`](../../docs/core_catalog/bindings/document.lm2#L127)
 
   Преобразуйте base64 или base64url с заполнением или без него в текстовые данные и верните результаты из пула.
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или декодирование невозможно (см. ошибки apr_decode_base64_binary).
 
-  **Форма вызова [`apr_pdecode_base64`](../../docs/core_catalog/bindings/document.lm2#L156):**
+  **Форма вызова [`apr_pdecode_base64`](../../docs/core_catalog/bindings/document.lm2#L127):**
 
   ```lm2
   document\binary\apr\pdecode_base64(input_p input_src input_slen input_flags input_len)
@@ -4560,13 +4560,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d51f3374bdae55f3).
 
-- [`document\binary\pencode_base16`](../../docs/core_catalog/bindings/document.lm2#L170)
+- [`document\binary\pencode_base16`](../../docs/core_catalog/bindings/document.lm2#L141)
 
   Преобразуйте текстовые данные в формат base16 (шестнадцатеричный) и верните результаты из пула.
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или кодирование невозможно (см. ошибки apr_encode_base16).
 
-  **Форма вызова [`apr_pencode_base16`](../../docs/core_catalog/bindings/document.lm2#L170):**
+  **Форма вызова [`apr_pencode_base16`](../../docs/core_catalog/bindings/document.lm2#L141):**
 
   ```lm2
   document\binary\apr\pencode_base16(input_p input_src input_slen input_flags input_len)
@@ -4578,13 +4578,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6faed1cb2468169b).
 
-- [`document\binary\pencode_base32`](../../docs/core_catalog/bindings/document.lm2#L184)
+- [`document\binary\pencode_base32`](../../docs/core_catalog/bindings/document.lm2#L155)
 
   Преобразуйте текстовые данные в формат base32 и верните результаты из пула.
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или кодирование невозможно (см. ошибки apr_encode_base32).
 
-  **Форма вызова [`apr_pencode_base32`](../../docs/core_catalog/bindings/document.lm2#L184):**
+  **Форма вызова [`apr_pencode_base32`](../../docs/core_catalog/bindings/document.lm2#L155):**
 
   ```lm2
   document\binary\apr\pencode_base32(input_p input_src input_slen input_flags input_len)
@@ -4596,13 +4596,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8425c9b9605718ba).
 
-- [`document\binary\pencode_base64`](../../docs/core_catalog/bindings/document.lm2#L199)
+- [`document\binary\pencode_base64`](../../docs/core_catalog/bindings/document.lm2#L170)
 
   Преобразуйте текстовые данные в формат base64 и верните результаты из пула.
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или кодирование невозможно (см. ошибки apr_encode_base64).
 
-  **Форма вызова [`apr_pencode_base64`](../../docs/core_catalog/bindings/document.lm2#L199):**
+  **Форма вызова [`apr_pencode_base64`](../../docs/core_catalog/bindings/document.lm2#L170):**
 
   ```lm2
   document\binary\apr\pencode_base64(input_p input_src input_slen input_flags input_len)
@@ -4614,11 +4614,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_68b889904b38692e).
 
-- [`document\binary\cbor_encode_raw`](../../docs/core_catalog/bindings/document.lm2#L15136)
+- [`document\binary\cbor_encode_raw`](../../docs/core_catalog/bindings/document.lm2#L15360)
 
   Помещает данные длиной `length` из `raw` в buffer кодирования \a encoder. Эту function можно использовать, если вы сохранили данные в кодировке CBOR и хотите поместить их в текущий buffer кодирования. Помните, что вы несете ответственность за достоверность данных в `raw` и за то, чтобы достоверность результирующего stream после этой операции оставалась действительной.
 
-  **Форма вызова [`cbor_encode_raw`](../../docs/core_catalog/bindings/document.lm2#L15136):**
+  **Форма вызова [`cbor_encode_raw`](../../docs/core_catalog/bindings/document.lm2#L15360):**
 
   ```lm2
   document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
@@ -4630,11 +4630,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_19d3364e050caf23).
 
-- [`document\binary\cbor_encoder_create_array`](../../docs/core_catalog/bindings/document.lm2#L15250)
+- [`document\binary\cbor_encoder_create_array`](../../docs/core_catalog/bindings/document.lm2#L15460)
 
   Создает array CBOR в stream CBOR, предоставленном `parentEncoder`, и инициализирует `arrayEncoder`, чтобы элементы можно было добавлять в array с помощью function CborEncoder. array необходимо завершить вызовом cbor_encoder_close_container() или cbor_encoder_close_container_checked() с теми же parameter `encoder` и `arrayEncoder`.
 
-  **Форма вызова [`cbor_encoder_create_array`](../../docs/core_catalog/bindings/document.lm2#L15250):**
+  **Форма вызова [`cbor_encoder_create_array`](../../docs/core_catalog/bindings/document.lm2#L15460):**
 
   ```lm2
   document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
@@ -4646,11 +4646,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_b6416bcee224a875).
 
-- [`document\binary\cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L15267)
+- [`document\binary\cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L15477)
 
   Создает карту CBOR в stream CBOR, предоставленном `parentEncoder`, и инициализирует `mapEncoder`, чтобы элементы можно было добавлять на карту с помощью function CborEncoder. Сопоставление должно быть завершено путем вызова cbor_encoder_close_container() или cbor_encoder_close_container_checked() с теми же parameter `encoder` и `mapEncoder`.
 
-  **Форма вызова [`cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L15267):**
+  **Форма вызова [`cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L15477):**
 
   ```lm2
   document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
@@ -4662,9 +4662,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_51dca7d4afcb8b06).
 
-- [`document\binary\cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L14620)
+- [`document\binary\cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L15623)
 
-  **Форма вызова [`cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L14620):**
+  **Форма вызова [`cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L15623):**
 
   ```lm2
   document\binary\tinycbor\cbor_encoder_get_buffer_size(input_encoder input_buffer)
@@ -4676,11 +4676,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_b4614a8ac8da2f6c).
 
-- [`document\binary\cbor_encoder_init`](../../docs/core_catalog/bindings/document.lm2#L15284)
+- [`document\binary\cbor_encoder_init`](../../docs/core_catalog/bindings/document.lm2#L15515)
 
   Инициализирует structure CborEncoder `encoder`, указывая ее на buffer \a buffer размера `size.`. field `flags` в настоящее время не используется и должно быть равно нулю.
 
-  **Форма вызова [`cbor_encoder_init`](../../docs/core_catalog/bindings/document.lm2#L15284):**
+  **Форма вызова [`cbor_encoder_init`](../../docs/core_catalog/bindings/document.lm2#L15515):**
 
   ```lm2
   document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size input_flags)
@@ -4692,9 +4692,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_1cbc8a834cc08c9e).
 
-- [`document\binary\cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15014)
+- [`document\binary\cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15284)
 
-  **Форма вызова [`cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15014):**
+  **Форма вызова [`cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15284):**
 
   ```lm2
   document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer input_arg3)
@@ -4706,11 +4706,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_0c0b86380a757226).
 
-- [`document\binary\cmp_write_false`](../../docs/core_catalog/bindings/document.lm2#L2192)
+- [`document\binary\cmp_write_false`](../../docs/core_catalog/bindings/document.lm2#L2196)
 
   Записывает false на серверную часть
 
-  **Форма вызова [`cmp_write_false`](../../docs/core_catalog/bindings/document.lm2#L2192):**
+  **Форма вызова [`cmp_write_false`](../../docs/core_catalog/bindings/document.lm2#L2196):**
 
   ```lm2
   document\binary\cmp\cmp_write_false(input_ctx)
@@ -4722,9 +4722,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_a983a6e7bdc377da).
 
-- [`document\binary\cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L1535)
+- [`document\binary\cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L1942)
 
-  **Форма вызова [`cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L1535):**
+  **Форма вызова [`cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L1942):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixarray(input_ctx input_size)
@@ -4764,7 +4764,7 @@ Examples:
 
 Проверка ожидает нативный результат: `5`.
 
-[Пример LMX](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2#L60)
+[Пример LMX](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2#L61)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -4778,8 +4778,8 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79: encoder
-        c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f: buffer
+        @document\binary\tinycbor\const_CborEncoder: encoder
+        const_uint8_t_ptr: buffer
         return: size_t
         run:
             return: document\binary\cbor_encoder_get_buffer_size(encoder buffer)
@@ -4805,6 +4805,6 @@ Examples:
 | --- | --- |
 | CBOR additional-information marker 24 followed by the byte value 24. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[24, 24]` |
 
-[Пример LMX](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2#L76)
+[Пример LMX](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2#L57) · [Проверка LMX](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2#L77)
 
 Статус исполнения проверок: `NOT_RUN`.

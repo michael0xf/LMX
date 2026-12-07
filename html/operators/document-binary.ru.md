@@ -10,11 +10,11 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L604) | Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. |
-| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L2466) | Чтение и запись MessagePack, теги и деревья. |
-| Nanopb | [Справка](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L7227) | Компактный кодер и декодер Protocol Buffers с генерируемыми описаниями сообщений и ограниченными потоками. |
-| QCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L7817) | Кодирование и декодирование CBOR с поддержкой семантических тегов. |
-| TinyCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L14425) | Компактный кодер и декодер CBOR с буферами вызывающего и явными результатами ошибок. |
+| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L644) | Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. |
+| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L2566) | Чтение и запись MessagePack, теги и деревья. |
+| Nanopb | [Справка](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L7597) | Компактный кодер и декодер Protocol Buffers с генерируемыми описаниями сообщений и ограниченными потоками. |
+| QCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L8297) | Кодирование и декодирование CBOR с поддержкой семантических тегов. |
+| TinyCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L15115) | Компактный кодер и декодер CBOR с буферами вызывающего и явными результатами ошибок. |
 
 ## Операции по назначению
 
@@ -44,9 +44,9 @@
 | `error`, `read`, `write`, `skip`, `context` | Callbacks ввода-вывода, обработки ошибок и завершения с пользовательским контекстом; close_when_done задаёт закрытие переданного файлового потока. |
 | `str`, `bytes`, `message`, `format`, `varargs`, `print`, `istream`, `ostream` | Строка/байты сообщения, формат диагностического вывода или Nanopb-поток с описанием поля. Flags задаёт режим операции, uErr — сохраняемый код ошибки QCBOR. |
 
-- [`document\binary\cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L14433)
+- [`document\binary\cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L15153)
 
-  **Форма вызова [`cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L14433):**
+  **Форма вызова [`cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L15153):**
 
   ```lm2
   document\binary\tinycbor\cbor_error_string(input_error)
@@ -58,11 +58,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_af53907239dc3b15).
 
-- [`document\binary\cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15001)
+- [`document\binary\cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15271)
 
   Инициализирует анализатор CBOR для анализа byte `size`, начинающихся с buffer \a. При анализе будут использоваться flag, установленные в `flags.`. iterator для первого элемента возвращается в `it.`.
 
-  **Форма вызова [`cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15001):**
+  **Форма вызова [`cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15271):**
 
   ```lm2
   document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
@@ -74,11 +74,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_7bc3525d35c88fd2).
 
-- [`document\binary\cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1602)
+- [`document\binary\cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1139)
 
   Инициализирует context CMP.
 
-  **Форма вызова [`cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1602):**
+  **Форма вызова [`cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1139):**
 
   ```lm2
   document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
@@ -90,11 +90,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_3fede6602bf80f33).
 
-- [`document\binary\cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2163)
+- [`document\binary\cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2157)
 
   Возвращает версию MessagePack, используемую CMP.
 
-  **Форма вызова [`cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2163):**
+  **Форма вызова [`cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2157):**
 
   ```lm2
   document\binary\cmp\cmp_mp_version()
@@ -106,11 +106,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_08f8746b69de6589).
 
-- [`document\binary\cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2214)
+- [`document\binary\cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2174)
 
   Возвращает строковое описание ошибки context CMP.
 
-  **Форма вызова [`cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2214):**
+  **Форма вызова [`cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2174):**
 
   ```lm2
   document\binary\cmp\cmp_strerror(input_ctx)
@@ -122,11 +122,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_09dcba533d2ecf6b).
 
-- [`document\binary\cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2169)
+- [`document\binary\cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2163)
 
   Возвращает версию CMP.
 
-  **Форма вызова [`cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2169):**
+  **Форма вызова [`cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2163):**
 
   ```lm2
   document\binary\cmp\cmp_version()
@@ -138,11 +138,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_481dd9eb7c705fb6).
 
-- [`document\binary\mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2535)
+- [`document\binary\mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2584)
 
   Реализуйте это и определите `MPACK_CUSTOM_ASSERT` для использования пользовательской function утверждения.
 
-  **Форма вызова [`mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2535):**
+  **Форма вызова [`mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2584):**
 
   ```lm2
   document\binary\mpack\mpack_assert_fail(input_message)
@@ -154,11 +154,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fc6b05a21c9a44cf).
 
-- [`document\binary\mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2542)
+- [`document\binary\mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2591)
 
   Если у нас есть собственный обработчик утверждений, по умолчанию он оборачивается функцией разрыва. Это позволяет пользователям MPack реализовывать только mpack_assert_fail(), не беспокоясь о разнице между утверждением и прерыванием.
 
-  **Форма вызова [`mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2542):**
+  **Форма вызова [`mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2591):**
 
   ```lm2
   document\binary\mpack\mpack_break_hit(input_message)
@@ -178,11 +178,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_dd858b6825ec94b2).
 
-- [`document\binary\mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L2682)
+- [`document\binary\mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L5545)
 
   Преобразует ошибку MPack в string. Эта function возвращает пустую string, если MPACK_DEBUG не установлен.
 
-  **Форма вызова [`mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L2682):**
+  **Форма вызова [`mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L5545):**
 
   ```lm2
   document\binary\mpack\mpack_error_to_string(input_error)
@@ -194,9 +194,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f23c0e829806d130).
 
-- [`document\binary\mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3689)
+- [`document\binary\mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3307)
 
-  **Форма вызова [`mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3689):**
+  **Форма вызова [`mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3307):**
 
   ```lm2
   document\binary\mpack\mpack_print_file_callback(input_context input_data input_count)
@@ -208,9 +208,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fb9c78e4683bccee).
 
-- [`document\binary\mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L5953)
+- [`document\binary\mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L6215)
 
-  **Форма вызова [`mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L5953):**
+  **Форма вызова [`mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L6215):**
 
   ```lm2
   document\binary\mpack\mpack_print_flush(input_print)
@@ -222,11 +222,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fe2a7213dfc5307b).
 
-- [`document\binary\mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L3206)
+- [`document\binary\mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2798)
 
   Возвращает true, если данная string не содержит нулевых byte.
 
-  **Форма вызова [`mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L3206):**
+  **Форма вызова [`mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2798):**
 
   ```lm2
   document\binary\mpack\mpack_str_check_no_null(input_str input_bytes)
@@ -238,11 +238,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e929009c2c9d9af3).
 
-- [`document\binary\mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L3213)
+- [`document\binary\mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L2805)
 
   Возвращает true, если заданная string UTF-8  действительна.
 
-  **Форма вызова [`mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L3213):**
+  **Форма вызова [`mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L2805):**
 
   ```lm2
   document\binary\mpack\mpack_utf8_check(input_str input_bytes)
@@ -254,11 +254,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_bbbb000d8d92d23f).
 
-- [`document\binary\mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L3220)
+- [`document\binary\mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2812)
 
   Возвращает true, если заданная string UTF-8  действительна и не содержит нулевых символов.
 
-  **Форма вызова [`mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L3220):**
+  **Форма вызова [`mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2812):**
 
   ```lm2
   document\binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
@@ -270,9 +270,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cb79da0415c2c689).
 
-- [`document\binary\pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L7469)
+- [`document\binary\pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L7902)
 
-  **Форма вызова [`pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L7469):**
+  **Форма вызова [`pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L7902):**
 
   ```lm2
   document\binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
@@ -284,11 +284,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_3eab66be499737ff).
 
-- [`document\binary\pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7236)
+- [`document\binary\pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7606)
 
   Проверьте текстовую string UTF-8 .
 
-  **Форма вызова [`pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7236):**
+  **Форма вызова [`pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7606):**
 
   ```lm2
   document\binary\nanopb\pb_validate_utf8(input_s)
@@ -300,7 +300,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_a91b7bd7b30e865e).
 
-- [`document\binary\qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L7853)
+- [`document\binary\qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L8349)
 
   Получить string, описывающую error code.
 
@@ -308,7 +308,7 @@
 
   Это не является thread-safe, поскольку для форматирования используется статический buffer, но это всего лишь диагностика, а единственным последствием является неправильное описание.
 
-  **Форма вызова [`qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L7853):**
+  **Форма вызова [`qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L8349):**
 
   ```lm2
   document\binary\qcbor\qcbor_err_to_str(input_uErr)
@@ -328,7 +328,7 @@
 ```lm2
 Examples:
     usage:
-        return: c.uint32_t
+        return: uint32_t
         run:
             return: document\binary\cmp_mp_version()
 ```
@@ -341,7 +341,7 @@ C99Help_archives_cmp\Examples\usage\run()
 
 Проверка ожидает нативный результат: `5`.
 
-[Пример LMX](../../docs/core_catalog/bindings/archives_cmp.help.lm2#L40) · [Проверка LMX](../../docs/core_catalog/bindings/archives_cmp.help.lm2#L52)
+[Пример LMX](../../docs/core_catalog/bindings/archives_cmp.help.lm2#L41) · [Проверка LMX](../../docs/core_catalog/bindings/archives_cmp.help.lm2#L53)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -356,11 +356,11 @@ MPack может разобрать сообщение в дерево и пре
 | `data`, `length`, `max_bytes`, `max_message_size`, `max_message_nodes`, `node_pool`, `node_pool_count` | Исходный или выходной буфер с длиной; пределы MPack ограничивают размер сообщения и число узлов, node_pool предоставляет заранее выделенные узлы. |
 | `context`, `error`, `filename`, `read`, `read_fn`, `error_fn`, `teardown`, `stdfile` | Callbacks ввода-вывода, обработки ошибок и завершения с пользовательским контекстом; close_when_done задаёт закрытие переданного файлового потока. |
 
-- [`document\binary\UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13069)
+- [`document\binary\UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13551)
 
   Продвинуть вывод суммы, предполагая, что она была записана вызывающим абонентом.
 
-  **Форма вызова [`UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13069):**
+  **Форма вызова [`UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13551):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
@@ -372,9 +372,9 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_158568affc2b0550).
 
-- [`document\binary\mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4954)
+- [`document\binary\mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4706)
 
-  **Форма вызова [`mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4954):**
+  **Форма вызова [`mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4706):**
 
   ```lm2
   document\binary\mpack\mpack_track_peek_element(input_track input_read)
@@ -386,11 +386,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_85e623e5fbcb75d3).
 
-- [`document\binary\mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6433)
+- [`document\binary\mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6695)
 
   Возвращает пользовательский context для callback дерева.
 
-  **Форма вызова [`mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6433):**
+  **Форма вызова [`mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6695):**
 
   ```lm2
   document\binary\mpack\mpack_tree_context(input_tree)
@@ -402,11 +402,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ea234ce4878c7653).
 
-- [`document\binary\mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6397)
+- [`document\binary\mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6649)
 
   Уничтожает дерево.
 
-  **Форма вызова [`mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6397):**
+  **Форма вызова [`mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6649):**
 
   ```lm2
   document\binary\mpack\mpack_tree_destroy(input_tree)
@@ -418,11 +418,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d82bd3f9b9389285).
 
-- [`document\binary\mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6403)
+- [`document\binary\mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6655)
 
   Возвращает состояние ошибки дерева.
 
-  **Форма вызова [`mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6403):**
+  **Форма вызова [`mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6655):**
 
   ```lm2
   document\binary\mpack\mpack_tree_error(input_tree)
@@ -434,11 +434,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4ff9db1471756334).
 
-- [`document\binary\mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5088)
+- [`document\binary\mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4801)
 
   Помещает дерево в заданное состояние ошибки, вызывая callback ошибки, если он установлен.
 
-  **Форма вызова [`mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5088):**
+  **Форма вызова [`mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4801):**
 
   ```lm2
   document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
@@ -450,11 +450,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8e68a095e8fb8e30).
 
-- [`document\binary\mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L5028)
+- [`document\binary\mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L4741)
 
   Устарело.
 
-  **Форма вызова [`mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L5028):**
+  **Форма вызова [`mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L4741):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
@@ -466,11 +466,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b5f4785bd744c09f).
 
-- [`document\binary\mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L5036)
+- [`document\binary\mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L4749)
 
   Инициализирует анализатор дерева с заданными данными.
 
-  **Форма вызова [`mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L5036):**
+  **Форма вызова [`mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L4749):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
@@ -482,11 +482,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b9db04ab02eec767).
 
-- [`document\binary\mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L5096)
+- [`document\binary\mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L4809)
 
   Инициализирует дерево MPack непосредственно в состояние ошибки. Используйте это, если вы пишете оболочку для другой function <tt>mpack_tree_init*()</tt> , установка которой может привести к сбою.
 
-  **Форма вызова [`mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L5096):**
+  **Форма вызова [`mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L4809):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init_error(input_tree input_error)
@@ -498,11 +498,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ed9fb60c06aea73e).
 
-- [`document\binary\mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L5049)
+- [`document\binary\mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L4762)
 
   Устарело.
 
-  **Форма вызова [`mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L5049):**
+  **Форма вызова [`mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L4762):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
@@ -514,11 +514,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_89b5ec8723c3ebc8).
 
-- [`document\binary\mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5058)
+- [`document\binary\mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L4771)
 
   Инициализирует дерево для анализа данного файла. Дерево должно быть уничтожено с помощью mpack_tree_destroy(), даже если анализ не удался.
 
-  **Форма вызова [`mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5058):**
+  **Форма вызова [`mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L4771):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
@@ -530,11 +530,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e000073b4aad11ac).
 
-- [`document\binary\mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L5076)
+- [`document\binary\mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L4789)
 
   Инициализирует анализатор дерева с заданными данными, используя заданный пул данных узла для хранения результатов.
 
-  **Форма вызова [`mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L5076):**
+  **Форма вызова [`mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L4789):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
@@ -546,11 +546,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_93e2e3aadc3dcf0d).
 
-- [`document\binary\mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5168)
+- [`document\binary\mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4881)
 
   Инициализирует дерево для анализа данного libc FILE. Это можно использовать для чтения со стандартного ввода или из файла, открытого отдельно.
 
-  **Форма вызова [`mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5168):**
+  **Форма вызова [`mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4881):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
@@ -562,11 +562,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4e18b47ce8fa9e08).
 
-- [`document\binary\mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L5126)
+- [`document\binary\mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L4839)
 
   Инициализирует анализатор дерева из неограниченного stream или stream неизвестной длины.
 
-  **Форма вызова [`mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L5126):**
+  **Форма вызова [`mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L4839):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
@@ -578,11 +578,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2428ea94225aa229).
 
-- [`document\binary\mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6452)
+- [`document\binary\mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6714)
 
   Анализирует сообщение MessagePack в дереве immutable узлов.
 
-  **Форма вызова [`mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6452):**
+  **Форма вызова [`mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6714):**
 
   ```lm2
   document\binary\mpack\mpack_tree_parse(input_tree)
@@ -594,11 +594,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_eef4ec5a7dc3f07d).
 
-- [`document\binary\mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6423)
+- [`document\binary\mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6675)
 
   Возвращает корневой узел дерева, если дерево не находится в состоянии ошибки. В противном случае возвращает нулевой узел.
 
-  **Форма вызова [`mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6423):**
+  **Форма вызова [`mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6675):**
 
   ```lm2
   document\binary\mpack\mpack_tree_root(input_tree)
@@ -610,11 +610,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f8e99d1f938a5226).
 
-- [`document\binary\mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L5150)
+- [`document\binary\mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L4863)
 
   Устанавливает пользовательский pointer для передачи в callback дерева, такие как демонтаж.
 
-  **Форма вызова [`mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L5150):**
+  **Форма вызова [`mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L4863):**
 
   ```lm2
   document\binary\mpack\mpack_tree_set_context(input_tree input_context)
@@ -626,11 +626,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c805ded352b63f2f).
 
-- [`document\binary\mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5108)
+- [`document\binary\mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L4821)
 
   Устанавливает function ошибки, которая будет вызываться, когда в дереве отмечена ошибка.
 
-  **Форма вызова [`mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5108):**
+  **Форма вызова [`mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L4821):**
 
   ```lm2
   document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
@@ -642,11 +642,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7c545f350576b7e9).
 
-- [`document\binary\mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L5195)
+- [`document\binary\mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L4908)
 
   Устанавливает максимальный размер byte и максимальное количество узлов, разрешенных для одного сообщения.
 
-  **Форма вызова [`mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L5195):**
+  **Форма вызова [`mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L4908):**
 
   ```lm2
   document\binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
@@ -658,11 +658,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cffb990a5e1d2993).
 
-- [`document\binary\mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5138)
+- [`document\binary\mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4851)
 
   Устанавливает function удаления, которая будет вызываться при уничтожении дерева.
 
-  **Форма вызова [`mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5138):**
+  **Форма вызова [`mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4851):**
 
   ```lm2
   document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
@@ -674,11 +674,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c2bc267336e27c1a).
 
-- [`document\binary\mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6443)
+- [`document\binary\mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6705)
 
   Возвращает размер текущего проанализированного сообщения в byte.
 
-  **Форма вызова [`mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6443):**
+  **Форма вызова [`mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6705):**
 
   ```lm2
   document\binary\mpack\mpack_tree_size(input_tree)
@@ -690,11 +690,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a5ac14d4475c244a).
 
-- [`document\binary\mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6387)
+- [`document\binary\mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6685)
 
   Пытается проанализировать сообщение MessagePack из неблокирующего stream в дерево immutable узлов.
 
-  **Форма вызова [`mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6387):**
+  **Форма вызова [`mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6685):**
 
   ```lm2
   document\binary\mpack\mpack_tree_try_parse(input_tree)
@@ -706,11 +706,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b06c3d134583060c).
 
-- [`document\binary\pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7320)
+- [`document\binary\pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7740)
 
   Инициализируйте structure iterator field в начале. Возвращает false, если type сообщения пуст.
 
-  **Форма вызова [`pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7320):**
+  **Форма вызова [`pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7740):**
 
   ```lm2
   document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
@@ -722,11 +722,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_eb471c4867fb7323).
 
-- [`document\binary\pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7305)
+- [`document\binary\pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7725)
 
   То же, что pb_field_iter_begin(), но для константного pointer сообщения. Обратите внимание, что pointer в pb_field_iter_t не будут константными, но их не следует записывать при использовании этих function.
 
-  **Форма вызова [`pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7305):**
+  **Форма вызова [`pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7725):**
 
   ```lm2
   document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
@@ -738,11 +738,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_b893e321c12cd883).
 
-- [`document\binary\pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7346)
+- [`document\binary\pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7753)
 
   Получите iterator field для field расширения.
 
-  **Форма вызова [`pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7346):**
+  **Форма вызова [`pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7753):**
 
   ```lm2
   document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
@@ -754,9 +754,9 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_578b259e10b59f75).
 
-- [`document\binary\pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7289)
+- [`document\binary\pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7709)
 
-  **Форма вызова [`pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7289):**
+  **Форма вызова [`pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7709):**
 
   ```lm2
   document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
@@ -768,11 +768,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_3eb6e85baedeaa3d).
 
-- [`document\binary\pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7333)
+- [`document\binary\pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7766)
 
   Перемещайте iterator до тех пор, пока он не укажет на field с данным тегом. Возвращает false, если такого field не существует.
 
-  **Форма вызова [`pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7333):**
+  **Форма вызова [`pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7766):**
 
   ```lm2
   document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
@@ -784,11 +784,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_9b9ee467dc069452).
 
-- [`document\binary\pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L7716)
+- [`document\binary\pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L8196)
 
   Найдите field type PB_LTYPE_EXTENSION или верните false, если оно не найдено. В сообщении может быть только одно field диапазона расширений.
 
-  **Форма вызова [`pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L7716):**
+  **Форма вызова [`pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L8196):**
 
   ```lm2
   document\binary\nanopb\pb_field_iter_find_extension(input_iter)
@@ -800,11 +800,11 @@ MPack может разобрать сообщение в дерево и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_0ce51e3e884ffe94).
 
-- [`document\binary\pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L7722)
+- [`document\binary\pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L8202)
 
   Переместить iterator к следующему field. Возвращает false, когда iterator возвращается к первому field.
 
-  **Форма вызова [`pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L7722):**
+  **Форма вызова [`pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L8202):**
 
   ```lm2
   document\binary\nanopb\pb_field_iter_next(input_iter)

@@ -4,6 +4,7 @@ C99Help_numeric_extra_fp16:
     []char: component "numeric_extra:fp16"
     []char: revision "2026-12-06"
     []char: adapterFile "number.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/numeric_extra_fp16.lmx"
     []char: methodGuide "help/numeric_extra_fp16.md#method-capi_e39a35e284e54833"
     Brief:
@@ -41,7 +42,7 @@ C99Help_numeric_extra_fp16:
     ---
     Examples:
         usage:
-            c.uint16_t: encoded
+            uint16_t: encoded
             return: float
             run:
                 return: number\float\lmx_fp16_ieee_to_float(encoded)
@@ -54,10 +55,10 @@ C99Help_numeric_extra_fp16:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Decode IEEE binary16 bit pattern 0x3e00 to the exactly representable float 1.5."
         behavior:
-            c.uint16_t: encoded
+            uint16_t: encoded
             return: int
             check:
-                c.uint16_t: input00_00 encoded
+                uint16_t: input00_00 encoded
                 float: actual00 C99Help_numeric_extra_fp16\Examples\usage\run(input00_00)
                 if: actual00 != (1.5)
                     return: 0

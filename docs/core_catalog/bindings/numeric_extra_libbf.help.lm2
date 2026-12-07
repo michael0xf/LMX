@@ -4,6 +4,7 @@ C99Help_numeric_extra_libbf:
     []char: component "numeric_extra:libbf"
     []char: revision "2026-12-06"
     []char: adapterFile "number.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/numeric_extra_libbf.lmx"
     []char: methodGuide "help/numeric_extra_libbf.md#method-capi_da0b7b16007e4fd2"
     Brief:
@@ -45,8 +46,8 @@ C99Help_numeric_extra_libbf:
     ---
     Examples:
         usage:
-            c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: a
-            c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: b
+            @number\real\libbf\const_bf_t: a
+            @number\real\libbf\const_bf_t: b
             return: int
             run:
                 return: number\real\cmp(a b)
@@ -59,12 +60,12 @@ C99Help_numeric_extra_libbf:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compare finite LibBF values 2 and 3."
         behavior:
-            c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: a
-            c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: b
+            @number\real\libbf\const_bf_t: a
+            @number\real\libbf\const_bf_t: b
             return: int
             check:
-                c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: input00_00 a
-                c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: input00_01 b
+                @number\real\libbf\const_bf_t: input00_00 a
+                @number\real\libbf\const_bf_t: input00_01 b
                 int: actual00 C99Help_numeric_extra_libbf\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-1)
                     return: 0

@@ -10,9 +10,9 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L60178) | Decode and encode PNG data with explicit contexts and checked output sizes. |
-| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L63513) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
-| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L64831) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
+| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67588) | Decode and encode PNG data with explicit contexts and checked output sizes. |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L71783) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
+| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73281) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
 
 <a id="purpose-metadata"></a>
 ## Metadata and file chunks
@@ -31,11 +31,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 | `ctx`, `state` | PNG context or metadata description being read or modified. |
 | `chunk`, `chunks`, `n_chunks`, `type`, `length`, `chunk_size`, `data`, `cache_size`, `out`, `outsize`, `in`, `insize`, `pos`, `end` | PNG chunk type/content, counts, sizes and buffer bounds. CRC is computed for the selected chunk data. |
 
-- [`image\lodepng_chunk_ancillary`](../../docs/core_catalog/bindings/image.lm2#L63594)
+- [`image\lodepng_chunk_ancillary`](../../docs/core_catalog/bindings/image.lm2#L71952)
 
   0: it's one of the critical chunk types, 1: it's an ancillary chunk (see PNG standard)
 
-  **Call shape [`lodepng_chunk_ancillary`](../../docs/core_catalog/bindings/image.lm2#L63594):**
+  **Call shape [`lodepng_chunk_ancillary`](../../docs/core_catalog/bindings/image.lm2#L71952):**
 
   ```lm2
   image\lodepng\lodepng_chunk_ancillary(input_chunk)
@@ -47,11 +47,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_20d0bd0545563b5b).
 
-- [`image\lodepng_chunk_append`](../../docs/core_catalog/bindings/image.lm2#L63938)
+- [`image\lodepng_chunk_append`](../../docs/core_catalog/bindings/image.lm2#L72307)
 
   Appends chunk to the data in out. The given chunk should already have its chunk header. The out variable and outsize are updated to reflect the new reallocated buffer. Returns error code (0 if it went ok)
 
-  **Call shape [`lodepng_chunk_append`](../../docs/core_catalog/bindings/image.lm2#L63938):**
+  **Call shape [`lodepng_chunk_append`](../../docs/core_catalog/bindings/image.lm2#L72307):**
 
   ```lm2
   image\lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
@@ -63,11 +63,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_95c30cd6def3ade7).
 
-- [`image\lodepng_chunk_check_crc`](../../docs/core_catalog/bindings/image.lm2#L63616)
+- [`image\lodepng_chunk_check_crc`](../../docs/core_catalog/bindings/image.lm2#L71974)
 
   returns 0 if the crc is correct, 1 if it's incorrect (0 for OK as usual!)
 
-  **Call shape [`lodepng_chunk_check_crc`](../../docs/core_catalog/bindings/image.lm2#L63616):**
+  **Call shape [`lodepng_chunk_check_crc`](../../docs/core_catalog/bindings/image.lm2#L71974):**
 
   ```lm2
   image\lodepng\lodepng_chunk_check_crc(input_chunk)
@@ -79,11 +79,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_857fc7f65c859625).
 
-- [`image\lodepng_chunk_create`](../../docs/core_catalog/bindings/image.lm2#L64019)
+- [`image\lodepng_chunk_create`](../../docs/core_catalog/bindings/image.lm2#L72466)
 
   Appends new chunk to out. The chunk to append is given by giving its length, type and data separately. The type is a 4-letter string. The out variable and outsize are updated to reflect the new reallocated buffer. Returns error code (0 if it went ok)
 
-  **Call shape [`lodepng_chunk_create`](../../docs/core_catalog/bindings/image.lm2#L64019):**
+  **Call shape [`lodepng_chunk_create`](../../docs/core_catalog/bindings/image.lm2#L72466):**
 
   ```lm2
   image\lodepng\lodepng_chunk_create(input_out input_outsize input_length input_type input_data)
@@ -95,11 +95,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_4e58c8b740030ae3).
 
-- [`image\lodepng_chunk_data`](../../docs/core_catalog/bindings/image.lm2#L63649)
+- [`image\lodepng_chunk_data`](../../docs/core_catalog/bindings/image.lm2#L72868)
 
   get pointer to the data of the chunk, where the input points to the header of the chunk
 
-  **Call shape [`lodepng_chunk_data`](../../docs/core_catalog/bindings/image.lm2#L63649):**
+  **Call shape [`lodepng_chunk_data`](../../docs/core_catalog/bindings/image.lm2#L72868):**
 
   ```lm2
   image\lodepng\lodepng_chunk_data(input_chunk)
@@ -111,9 +111,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_19309b1e0b661c57).
 
-- [`image\lodepng_chunk_data_const`](../../docs/core_catalog/bindings/image.lm2#L63584)
+- [`image\lodepng_chunk_data_const`](../../docs/core_catalog/bindings/image.lm2#L71931)
 
-  **Call shape [`lodepng_chunk_data_const`](../../docs/core_catalog/bindings/image.lm2#L63584):**
+  **Call shape [`lodepng_chunk_data_const`](../../docs/core_catalog/bindings/image.lm2#L71931):**
 
   ```lm2
   image\lodepng\lodepng_chunk_data_const(input_chunk)
@@ -125,11 +125,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_3a4f49f323c571e5).
 
-- [`image\lodepng_chunk_find`](../../docs/core_catalog/bindings/image.lm2#L63803)
+- [`image\lodepng_chunk_find`](../../docs/core_catalog/bindings/image.lm2#L72631)
 
   Finds the first chunk with the given type in the range [chunk, end), or returns NULL if not found.
 
-  **Call shape [`lodepng_chunk_find`](../../docs/core_catalog/bindings/image.lm2#L63803):**
+  **Call shape [`lodepng_chunk_find`](../../docs/core_catalog/bindings/image.lm2#L72631):**
 
   ```lm2
   image\lodepng\lodepng_chunk_find(input_chunk input_end input_type)
@@ -141,9 +141,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_856195355132512f).
 
-- [`image\lodepng_chunk_find_const`](../../docs/core_catalog/bindings/image.lm2#L63758)
+- [`image\lodepng_chunk_find_const`](../../docs/core_catalog/bindings/image.lm2#L72081)
 
-  **Call shape [`lodepng_chunk_find_const`](../../docs/core_catalog/bindings/image.lm2#L63758):**
+  **Call shape [`lodepng_chunk_find_const`](../../docs/core_catalog/bindings/image.lm2#L72081):**
 
   ```lm2
   image\lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
@@ -155,11 +155,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_837546cb5e998ca2).
 
-- [`image\lodepng_chunk_generate_crc`](../../docs/core_catalog/bindings/image.lm2#L63658)
+- [`image\lodepng_chunk_generate_crc`](../../docs/core_catalog/bindings/image.lm2#L72892)
 
   generates the correct CRC from the data and puts it in the last 4 bytes of the chunk
 
-  **Call shape [`lodepng_chunk_generate_crc`](../../docs/core_catalog/bindings/image.lm2#L63658):**
+  **Call shape [`lodepng_chunk_generate_crc`](../../docs/core_catalog/bindings/image.lm2#L72892):**
 
   ```lm2
   image\lodepng\lodepng_chunk_generate_crc(input_chunk)
@@ -171,11 +171,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_b62d3d83e03e107f).
 
-- [`image\lodepng_chunk_length`](../../docs/core_catalog/bindings/image.lm2#L63623)
+- [`image\lodepng_chunk_length`](../../docs/core_catalog/bindings/image.lm2#L71981)
 
   Gets the length of the data of the chunk. Total chunk length has 12 bytes more. There must be at least 4 bytes to read from. If the result value is too large, it may be corrupt data.
 
-  **Call shape [`lodepng_chunk_length`](../../docs/core_catalog/bindings/image.lm2#L63623):**
+  **Call shape [`lodepng_chunk_length`](../../docs/core_catalog/bindings/image.lm2#L71981):**
 
   ```lm2
   image\lodepng\lodepng_chunk_length(input_chunk)
@@ -187,11 +187,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_e2c04f972e478c6c).
 
-- [`image\lodepng_chunk_next`](../../docs/core_catalog/bindings/image.lm2#L63639)
+- [`image\lodepng_chunk_next`](../../docs/core_catalog/bindings/image.lm2#L72883)
 
   Iterate to next chunks, allows iterating through all chunks of the PNG file. Input must be at the beginning of a chunk (result of a previous lodepng_chunk_next call, or the 8th byte of a PNG file which always has the first chunk), or alternatively may point to the first byte of the PNG file (which is not a chunk but the magic header, the function will then skip over it and return the first real chunk). Will output pointer to the start of the next chunk, or at or beyond end of the file if there is no more chunk after this or possibly if the chunk is corrupt. Start this process at the 8th byte of the PNG file. In a non-corrupt PNG file, the last chunk should have name "IEND".
 
-  **Call shape [`lodepng_chunk_next`](../../docs/core_catalog/bindings/image.lm2#L63639):**
+  **Call shape [`lodepng_chunk_next`](../../docs/core_catalog/bindings/image.lm2#L72883):**
 
   ```lm2
   image\lodepng\lodepng_chunk_next(input_chunk input_end)
@@ -203,9 +203,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_96866e22aa5c2733).
 
-- [`image\lodepng_chunk_next_const`](../../docs/core_catalog/bindings/image.lm2#L63575)
+- [`image\lodepng_chunk_next_const`](../../docs/core_catalog/bindings/image.lm2#L71942)
 
-  **Call shape [`lodepng_chunk_next_const`](../../docs/core_catalog/bindings/image.lm2#L63575):**
+  **Call shape [`lodepng_chunk_next_const`](../../docs/core_catalog/bindings/image.lm2#L71942):**
 
   ```lm2
   image\lodepng\lodepng_chunk_next_const(input_chunk input_end)
@@ -217,11 +217,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_e0aa9647e31e651e).
 
-- [`image\lodepng_chunk_private`](../../docs/core_catalog/bindings/image.lm2#L63600)
+- [`image\lodepng_chunk_private`](../../docs/core_catalog/bindings/image.lm2#L71958)
 
   0: public, 1: private (see PNG standard)
 
-  **Call shape [`lodepng_chunk_private`](../../docs/core_catalog/bindings/image.lm2#L63600):**
+  **Call shape [`lodepng_chunk_private`](../../docs/core_catalog/bindings/image.lm2#L71958):**
 
   ```lm2
   image\lodepng\lodepng_chunk_private(input_chunk)
@@ -233,11 +233,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_76cbdbdd9beda4de).
 
-- [`image\lodepng_chunk_safetocopy`](../../docs/core_catalog/bindings/image.lm2#L63606)
+- [`image\lodepng_chunk_safetocopy`](../../docs/core_catalog/bindings/image.lm2#L71964)
 
   0: the chunk is unsafe to copy, 1: the chunk is safe to copy (see PNG standard)
 
-  **Call shape [`lodepng_chunk_safetocopy`](../../docs/core_catalog/bindings/image.lm2#L63606):**
+  **Call shape [`lodepng_chunk_safetocopy`](../../docs/core_catalog/bindings/image.lm2#L71964):**
 
   ```lm2
   image\lodepng\lodepng_chunk_safetocopy(input_chunk)
@@ -249,11 +249,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_2ea9e4e2560964af).
 
-- [`image\lodepng_chunk_type`](../../docs/core_catalog/bindings/image.lm2#L63683)
+- [`image\lodepng_chunk_type`](../../docs/core_catalog/bindings/image.lm2#L72006)
 
   puts the 4-byte type in null terminated string
 
-  **Call shape [`lodepng_chunk_type`](../../docs/core_catalog/bindings/image.lm2#L63683):**
+  **Call shape [`lodepng_chunk_type`](../../docs/core_catalog/bindings/image.lm2#L72006):**
 
   ```lm2
   image\lodepng\lodepng_chunk_type(input_type input_chunk)
@@ -265,11 +265,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_c2c4ffb24c61c247).
 
-- [`image\lodepng_chunk_type_equals`](../../docs/core_catalog/bindings/image.lm2#L63744)
+- [`image\lodepng_chunk_type_equals`](../../docs/core_catalog/bindings/image.lm2#L72067)
 
   check if the type is the given type
 
-  **Call shape [`lodepng_chunk_type_equals`](../../docs/core_catalog/bindings/image.lm2#L63744):**
+  **Call shape [`lodepng_chunk_type_equals`](../../docs/core_catalog/bindings/image.lm2#L72067):**
 
   ```lm2
   image\lodepng\lodepng_chunk_type_equals(input_chunk input_type)
@@ -281,11 +281,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_ebfc725fa75d230c).
 
-- [`image\lodepng_inspect_chunk`](../../docs/core_catalog/bindings/image.lm2#L64308)
+- [`image\lodepng_inspect_chunk`](../../docs/core_catalog/bindings/image.lm2#L72274)
 
   Reads one metadata chunk (other than IHDR, which is handled by lodepng_inspect) of the PNG file and outputs what it read in the state. Returns error code on failure. Use lodepng_inspect first with a new state, then e.g. lodepng_chunk_find_const to find the desired chunk type, and if non null use lodepng_inspect_chunk (with chunk_pointer - start_of_file as pos). Supports most metadata chunks from the PNG standard (gAMA, bKGD, tEXt, ...). Ignores unsupported, unknown, non-metadata or IHDR chunks (without error). Requirements: &in[pos] must point to start of a chunk, must use regular lodepng_inspect first since format of most other chunks depends on IHDR, and if there is a PLTE chunk, that one must be inspected before tRNS or bKGD.
 
-  **Call shape [`lodepng_inspect_chunk`](../../docs/core_catalog/bindings/image.lm2#L64308):**
+  **Call shape [`lodepng_inspect_chunk`](../../docs/core_catalog/bindings/image.lm2#L72274):**
 
   ```lm2
   image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
@@ -297,9 +297,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_948828f91e37bfec).
 
-- [`image\spng_get_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L60851)
+- [`image\spng_get_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L67836)
 
-  **Call shape [`spng_get_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L60851):**
+  **Call shape [`spng_get_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L67836):**
 
   ```lm2
   image\libspng\spng_get_chunk_limits(input_ctx input_chunk_size input_cache_size)
@@ -311,9 +311,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_320bdd9d66326134).
 
-- [`image\spng_get_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L60614)
+- [`image\spng_get_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L68169)
 
-  **Call shape [`spng_get_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L60614):**
+  **Call shape [`spng_get_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L68169):**
 
   ```lm2
   image\libspng\spng_get_unknown_chunks(input_ctx input_chunks input_n_chunks)
@@ -325,7 +325,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_d605b95fb618cd95).
 
-- [`image\spng_set_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L60865)
+- [`image\spng_set_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L68235)
 
   **Upstream usage excerpt:**
 
@@ -347,7 +347,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-  **Call shape [`spng_set_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L60865):**
+  **Call shape [`spng_set_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L68235):**
 
   ```lm2
   image\libspng\spng_set_chunk_limits(input_ctx input_chunk_size input_cache_size)
@@ -359,9 +359,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_c5cdda4b1ce8edfa).
 
-- [`image\spng_set_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L60628)
+- [`image\spng_set_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L68183)
 
-  **Call shape [`spng_set_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L60628):**
+  **Call shape [`spng_set_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L68183):**
 
   ```lm2
   image\libspng\spng_set_unknown_chunks(input_ctx input_chunks input_n_chunks)
@@ -383,11 +383,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 | `ctx`, `info`, `color` | PNG context or metadata description being read or modified. |
 | `key`, `text`, `n_text`, `langtag`, `transkey`, `str`, `font`, `code`, `oc`, `x`, `y`, `size` | Text keys/entries, language and translated key; text-drawing operations instead take a string, font, canvas and position. |
 
-- [`image\lodepng_add_itext`](../../docs/core_catalog/bindings/image.lm2#L64229)
+- [`image\lodepng_add_itext`](../../docs/core_catalog/bindings/image.lm2#L72197)
 
   push back the 4 texts of 1 chunk at once
 
-  **Call shape [`lodepng_add_itext`](../../docs/core_catalog/bindings/image.lm2#L64229):**
+  **Call shape [`lodepng_add_itext`](../../docs/core_catalog/bindings/image.lm2#L72197):**
 
   ```lm2
   image\lodepng\lodepng_add_itext(input_info input_key input_langtag input_transkey input_str)
@@ -399,11 +399,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_26d5e7736706b048).
 
-- [`image\lodepng_add_text`](../../docs/core_catalog/bindings/image.lm2#L64244)
+- [`image\lodepng_add_text`](../../docs/core_catalog/bindings/image.lm2#L72178)
 
   push back both texts at once
 
-  **Call shape [`lodepng_add_text`](../../docs/core_catalog/bindings/image.lm2#L64244):**
+  **Call shape [`lodepng_add_text`](../../docs/core_catalog/bindings/image.lm2#L72178):**
 
   ```lm2
   image\lodepng\lodepng_add_text(input_info input_key input_str)
@@ -415,11 +415,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_8bb31ea405765036).
 
-- [`image\lodepng_clear_itext`](../../docs/core_catalog/bindings/image.lm2#L64448)
+- [`image\lodepng_clear_itext`](../../docs/core_catalog/bindings/image.lm2#L72771)
 
   use this to clear the itexts again after you filled them in
 
-  **Call shape [`lodepng_clear_itext`](../../docs/core_catalog/bindings/image.lm2#L64448):**
+  **Call shape [`lodepng_clear_itext`](../../docs/core_catalog/bindings/image.lm2#L72771):**
 
   ```lm2
   image\lodepng\lodepng_clear_itext(input_info)
@@ -431,11 +431,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_750251b9d3ca687d).
 
-- [`image\lodepng_clear_text`](../../docs/core_catalog/bindings/image.lm2#L64454)
+- [`image\lodepng_clear_text`](../../docs/core_catalog/bindings/image.lm2#L72777)
 
   use this to clear the texts again after you filled them in
 
-  **Call shape [`lodepng_clear_text`](../../docs/core_catalog/bindings/image.lm2#L64454):**
+  **Call shape [`lodepng_clear_text`](../../docs/core_catalog/bindings/image.lm2#L72777):**
 
   ```lm2
   image\lodepng\lodepng_clear_text(input_info)
@@ -447,7 +447,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_a4bb3a5e32ae5d04).
 
-- [`image\lodepng_error_text`](../../docs/core_catalog/bindings/image.lm2#L64493)
+- [`image\lodepng_error_text`](../../docs/core_catalog/bindings/image.lm2#L72903)
 
   Returns an English description of the numerical error code.
 
@@ -471,7 +471,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-  **Call shape [`lodepng_error_text`](../../docs/core_catalog/bindings/image.lm2#L64493):**
+  **Call shape [`lodepng_error_text`](../../docs/core_catalog/bindings/image.lm2#L72903):**
 
   ```lm2
   image\lodepng\lodepng_error_text(input_code)
@@ -483,7 +483,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_239ae9440e2ecd14).
 
-- [`image\olivec_text`](../../docs/core_catalog/bindings/image.lm2#L64850)
+- [`image\olivec_text`](../../docs/core_catalog/bindings/image.lm2#L73330)
 
   **Upstream usage excerpt:**
 
@@ -501,7 +501,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
-  **Call shape [`olivec_text`](../../docs/core_catalog/bindings/image.lm2#L64850):**
+  **Call shape [`olivec_text`](../../docs/core_catalog/bindings/image.lm2#L73330):**
 
   ```lm2
   image\olive\olivec_text(input_oc input_text input_x input_y input_font input_size input_color)
@@ -513,7 +513,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_91dd8ebf683f2dd3).
 
-- [`image\spng_get_text`](../../docs/core_catalog/bindings/image.lm2#L60564)
+- [`image\spng_get_text`](../../docs/core_catalog/bindings/image.lm2#L68105)
 
   **Upstream usage excerpt:**
 
@@ -535,7 +535,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-  **Call shape [`spng_get_text`](../../docs/core_catalog/bindings/image.lm2#L60564):**
+  **Call shape [`spng_get_text`](../../docs/core_catalog/bindings/image.lm2#L68105):**
 
   ```lm2
   image\libspng\spng_get_text(input_ctx input_text input_n_text)
@@ -547,9 +547,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_85d86ee91fa46533).
 
-- [`image\spng_set_text`](../../docs/core_catalog/bindings/image.lm2#L60550)
+- [`image\spng_set_text`](../../docs/core_catalog/bindings/image.lm2#L68119)
 
-  **Call shape [`spng_set_text`](../../docs/core_catalog/bindings/image.lm2#L60550):**
+  **Call shape [`spng_set_text`](../../docs/core_catalog/bindings/image.lm2#L68119):**
 
   ```lm2
   image\libspng\spng_set_text(input_ctx input_text input_n_text)
@@ -571,9 +571,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 | `ctx` | PNG context or metadata description being read or modified. |
 | `bkgd`, `chrm`, `chrm_int`, `gama_int`, `gamma`, `iccp`, `n_splt`, `phys`, `rendering_intent`, `sbit`, `splt`, `trns` | Metadata of the named PNG type: background, chromaticity, gamma/ICC, palette, transparency, EXIF or time. Get reads it; Set supplies a replacement. |
 
-- [`image\spng_get_bkgd`](../../docs/core_catalog/bindings/image.lm2#L60307)
+- [`image\spng_get_bkgd`](../../docs/core_catalog/bindings/image.lm2#L67862)
 
-  **Call shape [`spng_get_bkgd`](../../docs/core_catalog/bindings/image.lm2#L60307):**
+  **Call shape [`spng_get_bkgd`](../../docs/core_catalog/bindings/image.lm2#L67862):**
 
   ```lm2
   image\libspng\spng_get_bkgd(input_ctx input_bkgd)
@@ -585,9 +585,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_6fb9848c8f91d4d8).
 
-- [`image\spng_get_chrm`](../../docs/core_catalog/bindings/image.lm2#L60325)
+- [`image\spng_get_chrm`](../../docs/core_catalog/bindings/image.lm2#L67880)
 
-  **Call shape [`spng_get_chrm`](../../docs/core_catalog/bindings/image.lm2#L60325):**
+  **Call shape [`spng_get_chrm`](../../docs/core_catalog/bindings/image.lm2#L67880):**
 
   ```lm2
   image\libspng\spng_get_chrm(input_ctx input_chrm)
@@ -599,9 +599,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_deaede90f813cb30).
 
-- [`image\spng_get_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L60343)
+- [`image\spng_get_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L67898)
 
-  **Call shape [`spng_get_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L60343):**
+  **Call shape [`spng_get_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L67898):**
 
   ```lm2
   image\libspng\spng_get_chrm_int(input_ctx input_chrm_int)
@@ -613,9 +613,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_d63205329bc59ec6).
 
-- [`image\spng_get_gama`](../../docs/core_catalog/bindings/image.lm2#L60823)
+- [`image\spng_get_gama`](../../docs/core_catalog/bindings/image.lm2#L67808)
 
-  **Call shape [`spng_get_gama`](../../docs/core_catalog/bindings/image.lm2#L60823):**
+  **Call shape [`spng_get_gama`](../../docs/core_catalog/bindings/image.lm2#L67808):**
 
   ```lm2
   image\libspng\spng_get_gama(input_ctx input_gamma)
@@ -627,9 +627,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_eee11fabec716af0).
 
-- [`image\spng_get_gama_int`](../../docs/core_catalog/bindings/image.lm2#L60785)
+- [`image\spng_get_gama_int`](../../docs/core_catalog/bindings/image.lm2#L68195)
 
-  **Call shape [`spng_get_gama_int`](../../docs/core_catalog/bindings/image.lm2#L60785):**
+  **Call shape [`spng_get_gama_int`](../../docs/core_catalog/bindings/image.lm2#L68195):**
 
   ```lm2
   image\libspng\spng_get_gama_int(input_ctx input_gama_int)
@@ -641,9 +641,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_b5d0a2e23610f60c).
 
-- [`image\spng_get_iccp`](../../docs/core_catalog/bindings/image.lm2#L60397)
+- [`image\spng_get_iccp`](../../docs/core_catalog/bindings/image.lm2#L67952)
 
-  **Call shape [`spng_get_iccp`](../../docs/core_catalog/bindings/image.lm2#L60397):**
+  **Call shape [`spng_get_iccp`](../../docs/core_catalog/bindings/image.lm2#L67952):**
 
   ```lm2
   image\libspng\spng_get_iccp(input_ctx input_iccp)
@@ -655,9 +655,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_9cc24b9f62e4ac59).
 
-- [`image\spng_get_phys`](../../docs/core_catalog/bindings/image.lm2#L60453)
+- [`image\spng_get_phys`](../../docs/core_catalog/bindings/image.lm2#L68008)
 
-  **Call shape [`spng_get_phys`](../../docs/core_catalog/bindings/image.lm2#L60453):**
+  **Call shape [`spng_get_phys`](../../docs/core_catalog/bindings/image.lm2#L68008):**
 
   ```lm2
   image\libspng\spng_get_phys(input_ctx input_phys)
@@ -669,9 +669,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_517f16e65effa478).
 
-- [`image\spng_get_sbit`](../../docs/core_catalog/bindings/image.lm2#L60502)
+- [`image\spng_get_sbit`](../../docs/core_catalog/bindings/image.lm2#L68057)
 
-  **Call shape [`spng_get_sbit`](../../docs/core_catalog/bindings/image.lm2#L60502):**
+  **Call shape [`spng_get_sbit`](../../docs/core_catalog/bindings/image.lm2#L68057):**
 
   ```lm2
   image\libspng\spng_get_sbit(input_ctx input_sbit)
@@ -683,9 +683,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_f47f9d8011342bcc).
 
-- [`image\spng_get_splt`](../../docs/core_catalog/bindings/image.lm2#L60536)
+- [`image\spng_get_splt`](../../docs/core_catalog/bindings/image.lm2#L68077)
 
-  **Call shape [`spng_get_splt`](../../docs/core_catalog/bindings/image.lm2#L60536):**
+  **Call shape [`spng_get_splt`](../../docs/core_catalog/bindings/image.lm2#L68077):**
 
   ```lm2
   image\libspng\spng_get_splt(input_ctx input_splt input_n_splt)
@@ -697,9 +697,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_b2bc33c178583cec).
 
-- [`image\spng_get_srgb`](../../docs/core_catalog/bindings/image.lm2#L60811)
+- [`image\spng_get_srgb`](../../docs/core_catalog/bindings/image.lm2#L68221)
 
-  **Call shape [`spng_get_srgb`](../../docs/core_catalog/bindings/image.lm2#L60811):**
+  **Call shape [`spng_get_srgb`](../../docs/core_catalog/bindings/image.lm2#L68221):**
 
   ```lm2
   image\libspng\spng_get_srgb(input_ctx input_rendering_intent)
@@ -711,9 +711,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_5d4f8083ddb456a8).
 
-- [`image\spng_get_trns`](../../docs/core_catalog/bindings/image.lm2#L60594)
+- [`image\spng_get_trns`](../../docs/core_catalog/bindings/image.lm2#L68149)
 
-  **Call shape [`spng_get_trns`](../../docs/core_catalog/bindings/image.lm2#L60594):**
+  **Call shape [`spng_get_trns`](../../docs/core_catalog/bindings/image.lm2#L68149):**
 
   ```lm2
   image\libspng\spng_get_trns(input_ctx input_trns)
@@ -725,9 +725,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_63204cdff044708e).
 
-- [`image\spng_set_bkgd`](../../docs/core_catalog/bindings/image.lm2#L60313)
+- [`image\spng_set_bkgd`](../../docs/core_catalog/bindings/image.lm2#L67868)
 
-  **Call shape [`spng_set_bkgd`](../../docs/core_catalog/bindings/image.lm2#L60313):**
+  **Call shape [`spng_set_bkgd`](../../docs/core_catalog/bindings/image.lm2#L67868):**
 
   ```lm2
   image\libspng\spng_set_bkgd(input_ctx input_bkgd)
@@ -739,9 +739,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_20847bca5987fab3).
 
-- [`image\spng_set_chrm`](../../docs/core_catalog/bindings/image.lm2#L60331)
+- [`image\spng_set_chrm`](../../docs/core_catalog/bindings/image.lm2#L67886)
 
-  **Call shape [`spng_set_chrm`](../../docs/core_catalog/bindings/image.lm2#L60331):**
+  **Call shape [`spng_set_chrm`](../../docs/core_catalog/bindings/image.lm2#L67886):**
 
   ```lm2
   image\libspng\spng_set_chrm(input_ctx input_chrm)
@@ -753,9 +753,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_d165cf79c69697a7).
 
-- [`image\spng_set_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L60349)
+- [`image\spng_set_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L67904)
 
-  **Call shape [`spng_set_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L60349):**
+  **Call shape [`spng_set_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L67904):**
 
   ```lm2
   image\libspng\spng_set_chrm_int(input_ctx input_chrm_int)
@@ -767,9 +767,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_ea4af888dd2f8b7f).
 
-- [`image\spng_set_gama`](../../docs/core_catalog/bindings/image.lm2#L60678)
+- [`image\spng_set_gama`](../../docs/core_catalog/bindings/image.lm2#L67687)
 
-  **Call shape [`spng_set_gama`](../../docs/core_catalog/bindings/image.lm2#L60678):**
+  **Call shape [`spng_set_gama`](../../docs/core_catalog/bindings/image.lm2#L67687):**
 
   ```lm2
   image\libspng\spng_set_gama(input_ctx input_gamma)
@@ -781,9 +781,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_872c65ae304a9c91).
 
-- [`image\spng_set_gama_int`](../../docs/core_catalog/bindings/image.lm2#L60640)
+- [`image\spng_set_gama_int`](../../docs/core_catalog/bindings/image.lm2#L68247)
 
-  **Call shape [`spng_set_gama_int`](../../docs/core_catalog/bindings/image.lm2#L60640):**
+  **Call shape [`spng_set_gama_int`](../../docs/core_catalog/bindings/image.lm2#L68247):**
 
   ```lm2
   image\libspng\spng_set_gama_int(input_ctx input_gamma)
@@ -795,9 +795,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_76554bfab8ea74de).
 
-- [`image\spng_set_iccp`](../../docs/core_catalog/bindings/image.lm2#L60403)
+- [`image\spng_set_iccp`](../../docs/core_catalog/bindings/image.lm2#L67958)
 
-  **Call shape [`spng_set_iccp`](../../docs/core_catalog/bindings/image.lm2#L60403):**
+  **Call shape [`spng_set_iccp`](../../docs/core_catalog/bindings/image.lm2#L67958):**
 
   ```lm2
   image\libspng\spng_set_iccp(input_ctx input_iccp)
@@ -809,9 +809,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_4ad1202d5dfc8748).
 
-- [`image\spng_set_phys`](../../docs/core_catalog/bindings/image.lm2#L60459)
+- [`image\spng_set_phys`](../../docs/core_catalog/bindings/image.lm2#L68014)
 
-  **Call shape [`spng_set_phys`](../../docs/core_catalog/bindings/image.lm2#L60459):**
+  **Call shape [`spng_set_phys`](../../docs/core_catalog/bindings/image.lm2#L68014):**
 
   ```lm2
   image\libspng\spng_set_phys(input_ctx input_phys)
@@ -823,9 +823,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_bb795d9db1b20869).
 
-- [`image\spng_set_sbit`](../../docs/core_catalog/bindings/image.lm2#L60508)
+- [`image\spng_set_sbit`](../../docs/core_catalog/bindings/image.lm2#L68063)
 
-  **Call shape [`spng_set_sbit`](../../docs/core_catalog/bindings/image.lm2#L60508):**
+  **Call shape [`spng_set_sbit`](../../docs/core_catalog/bindings/image.lm2#L68063):**
 
   ```lm2
   image\libspng\spng_set_sbit(input_ctx input_sbit)
@@ -837,9 +837,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_8f430d3fee5d574c).
 
-- [`image\spng_set_splt`](../../docs/core_catalog/bindings/image.lm2#L60522)
+- [`image\spng_set_splt`](../../docs/core_catalog/bindings/image.lm2#L68091)
 
-  **Call shape [`spng_set_splt`](../../docs/core_catalog/bindings/image.lm2#L60522):**
+  **Call shape [`spng_set_splt`](../../docs/core_catalog/bindings/image.lm2#L68091):**
 
   ```lm2
   image\libspng\spng_set_splt(input_ctx input_splt input_n_splt)
@@ -851,9 +851,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_4e4b724b67114884).
 
-- [`image\spng_set_srgb`](../../docs/core_catalog/bindings/image.lm2#L60666)
+- [`image\spng_set_srgb`](../../docs/core_catalog/bindings/image.lm2#L68273)
 
-  **Call shape [`spng_set_srgb`](../../docs/core_catalog/bindings/image.lm2#L60666):**
+  **Call shape [`spng_set_srgb`](../../docs/core_catalog/bindings/image.lm2#L68273):**
 
   ```lm2
   image\libspng\spng_set_srgb(input_ctx input_rendering_intent)
@@ -865,9 +865,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_584d1d5b95625ef9).
 
-- [`image\spng_set_trns`](../../docs/core_catalog/bindings/image.lm2#L60600)
+- [`image\spng_set_trns`](../../docs/core_catalog/bindings/image.lm2#L68155)
 
-  **Call shape [`spng_set_trns`](../../docs/core_catalog/bindings/image.lm2#L60600):**
+  **Call shape [`spng_set_trns`](../../docs/core_catalog/bindings/image.lm2#L68155):**
 
   ```lm2
   image\libspng\spng_set_trns(input_ctx input_trns)
@@ -889,11 +889,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 | `ctx`, `info` | PNG context or metadata description being read or modified. |
 | `hist`, `exif`, `exif_size`, `time` | Metadata of the named PNG type: background, chromaticity, gamma/ICC, palette, transparency, EXIF or time. Get reads it; Set supplies a replacement. |
 
-- [`image\lodepng_clear_exif`](../../docs/core_catalog/bindings/image.lm2#L64436)
+- [`image\lodepng_clear_exif`](../../docs/core_catalog/bindings/image.lm2#L72759)
 
   use this to clear the exif metadata again after you filled it in
 
-  **Call shape [`lodepng_clear_exif`](../../docs/core_catalog/bindings/image.lm2#L64436):**
+  **Call shape [`lodepng_clear_exif`](../../docs/core_catalog/bindings/image.lm2#L72759):**
 
   ```lm2
   image\lodepng\lodepng_clear_exif(input_info)
@@ -905,11 +905,11 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_8e2df04a927711c7).
 
-- [`image\lodepng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L64276)
+- [`image\lodepng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L72229)
 
   replaces if exists
 
-  **Call shape [`lodepng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L64276):**
+  **Call shape [`lodepng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L72229):**
 
   ```lm2
   image\lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
@@ -921,9 +921,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_a0534406bb2d535b).
 
-- [`image\spng_get_exif`](../../docs/core_catalog/bindings/image.lm2#L60361)
+- [`image\spng_get_exif`](../../docs/core_catalog/bindings/image.lm2#L67916)
 
-  **Call shape [`spng_get_exif`](../../docs/core_catalog/bindings/image.lm2#L60361):**
+  **Call shape [`spng_get_exif`](../../docs/core_catalog/bindings/image.lm2#L67916):**
 
   ```lm2
   image\libspng\spng_get_exif(input_ctx input_exif)
@@ -935,9 +935,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_933bb68d5148cb4a).
 
-- [`image\spng_get_hist`](../../docs/core_catalog/bindings/image.lm2#L60379)
+- [`image\spng_get_hist`](../../docs/core_catalog/bindings/image.lm2#L67934)
 
-  **Call shape [`spng_get_hist`](../../docs/core_catalog/bindings/image.lm2#L60379):**
+  **Call shape [`spng_get_hist`](../../docs/core_catalog/bindings/image.lm2#L67934):**
 
   ```lm2
   image\libspng\spng_get_hist(input_ctx input_hist)
@@ -949,9 +949,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_cd6e764b40429fae).
 
-- [`image\spng_get_time`](../../docs/core_catalog/bindings/image.lm2#L60576)
+- [`image\spng_get_time`](../../docs/core_catalog/bindings/image.lm2#L68131)
 
-  **Call shape [`spng_get_time`](../../docs/core_catalog/bindings/image.lm2#L60576):**
+  **Call shape [`spng_get_time`](../../docs/core_catalog/bindings/image.lm2#L68131):**
 
   ```lm2
   image\libspng\spng_get_time(input_ctx input_time)
@@ -963,9 +963,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_43883c54941048ea).
 
-- [`image\spng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L60367)
+- [`image\spng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L67922)
 
-  **Call shape [`spng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L60367):**
+  **Call shape [`spng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L67922):**
 
   ```lm2
   image\libspng\spng_set_exif(input_ctx input_exif)
@@ -977,9 +977,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_ef6e8b6578d40e63).
 
-- [`image\spng_set_hist`](../../docs/core_catalog/bindings/image.lm2#L60385)
+- [`image\spng_set_hist`](../../docs/core_catalog/bindings/image.lm2#L67940)
 
-  **Call shape [`spng_set_hist`](../../docs/core_catalog/bindings/image.lm2#L60385):**
+  **Call shape [`spng_set_hist`](../../docs/core_catalog/bindings/image.lm2#L67940):**
 
   ```lm2
   image\libspng\spng_set_hist(input_ctx input_hist)
@@ -991,9 +991,9 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_432676ad50ad00a4).
 
-- [`image\spng_set_time`](../../docs/core_catalog/bindings/image.lm2#L60582)
+- [`image\spng_set_time`](../../docs/core_catalog/bindings/image.lm2#L68137)
 
-  **Call shape [`spng_set_time`](../../docs/core_catalog/bindings/image.lm2#L60582):**
+  **Call shape [`spng_set_time`](../../docs/core_catalog/bindings/image.lm2#L68137):**
 
   ```lm2
   image\libspng\spng_set_time(input_ctx input_time)

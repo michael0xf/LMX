@@ -12,7 +12,7 @@ Prepare the context, input tensors and storage before executing a network and re
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| NNabla C Runtime | [Help](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L1864) | Executes NNabla networks with explicit tensors and function contexts. |
+| NNabla C Runtime | [Help](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L2014) | Executes NNabla networks with explicit tensors and function contexts. |
 
 ## Contents
 
@@ -33,11 +33,11 @@ Prepare the context, input tensors and storage before executing a network and re
 | `data`, `size` | Serialized-network buffer and its byte size for NNB reading/validation. |
 | `context` | Runtime context to bind to the loaded NNB network. |
 
-- [`ml\nnabla\allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2288)
+- [`ml\nnabla\allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2496)
 
   Allocate Flip local context
 
-  **Call shape [`allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2288):**
+  **Call shape [`allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2496):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
@@ -49,11 +49,11 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_36991db850eabe56).
 
-- [`ml\nnabla\allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2294)
+- [`ml\nnabla\allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2502)
 
   @}
 
-  **Call shape [`allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2294):**
+  **Call shape [`allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2502):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
@@ -65,11 +65,11 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_392539d46c2ad35a).
 
-- [`ml\nnabla\allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2312)
+- [`ml\nnabla\allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2520)
 
   @}
 
-  **Call shape [`allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2312):**
+  **Call shape [`allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2520):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
@@ -81,11 +81,11 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_acefa5d7f14cdfc5).
 
-- [`ml\nnabla\allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2318)
+- [`ml\nnabla\allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2526)
 
   @}
 
-  **Call shape [`allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2318):**
+  **Call shape [`allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2526):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
@@ -97,11 +97,11 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_52265642c0302fbe).
 
-- [`ml\nnabla\allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2438)
+- [`ml\nnabla\allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2646)
 
   Allocate Shift local context
 
-  **Call shape [`allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2438):**
+  **Call shape [`allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2646):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
@@ -113,11 +113,11 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_65b0fe3483d46ad5).
 
-- [`ml\nnabla\free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3032)
+- [`ml\nnabla\free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3240)
 
   Free Flip local context
 
-  **Call shape [`free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3032):**
+  **Call shape [`free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3240):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
@@ -129,11 +129,11 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b4aaf2256969bab9).
 
-- [`ml\nnabla\free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3038)
+- [`ml\nnabla\free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3246)
 
   Free Identity local context
 
-  **Call shape [`free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3038):**
+  **Call shape [`free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3246):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
@@ -145,11 +145,11 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_60ed00a04facc59f).
 
-- [`ml\nnabla\free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3056)
+- [`ml\nnabla\free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3264)
 
   Free MatrixDiag local context
 
-  **Call shape [`free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3056):**
+  **Call shape [`free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3264):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
@@ -161,11 +161,11 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8b337257f9077ac3).
 
-- [`ml\nnabla\free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3062)
+- [`ml\nnabla\free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3270)
 
   Free MatrixDiagPart local context
 
-  **Call shape [`free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3062):**
+  **Call shape [`free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3270):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
@@ -177,11 +177,11 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ce4854e8aef1266e).
 
-- [`ml\nnabla\free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3182)
+- [`ml\nnabla\free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3390)
 
   Free Shift local context
 
-  **Call shape [`free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3182):**
+  **Call shape [`free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3390):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
@@ -193,9 +193,9 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_2c523d04c5c03512).
 
-- [`ml\nnabla\lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1966)
+- [`ml\nnabla\lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L2144)
 
-  **Call shape [`lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1966):**
+  **Call shape [`lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L2144):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data input_size)
@@ -215,11 +215,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3200)
+- [`ml\nnabla\free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3408)
 
   Free Slice local context
 
-  **Call shape [`free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3200):**
+  **Call shape [`free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3408):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
@@ -231,11 +231,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_2d48eaa9a8a26d7b).
 
-- [`ml\nnabla\allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2456)
+- [`ml\nnabla\allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2664)
 
   Allocate Slice local context
 
-  **Call shape [`allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2456):**
+  **Call shape [`allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2664):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
@@ -247,11 +247,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6ed5d0d6d85158e6).
 
-- [`ml\nnabla\allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2234)
+- [`ml\nnabla\allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2442)
 
   Allocate Concatenate local context
 
-  **Call shape [`allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2234):**
+  **Call shape [`allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2442):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
@@ -263,11 +263,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_93d71af56bc1c8e4).
 
-- [`ml\nnabla\allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2372)
+- [`ml\nnabla\allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2580)
 
   Allocate Pad local context
 
-  **Call shape [`allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2372):**
+  **Call shape [`allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2580):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
@@ -279,11 +279,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_5494789656642022).
 
-- [`ml\nnabla\allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2420)
+- [`ml\nnabla\allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2628)
 
   Allocate Reshape local context
 
-  **Call shape [`allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2420):**
+  **Call shape [`allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2628):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
@@ -295,11 +295,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_7a936bd22f3e9ffe).
 
-- [`ml\nnabla\allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2468)
+- [`ml\nnabla\allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2676)
 
   Allocate Split local context
 
-  **Call shape [`allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2468):**
+  **Call shape [`allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2676):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
@@ -311,11 +311,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8d512ac152f0adff).
 
-- [`ml\nnabla\allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2474)
+- [`ml\nnabla\allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2682)
 
   Allocate Stack local context
 
-  **Call shape [`allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2474):**
+  **Call shape [`allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2682):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
@@ -327,11 +327,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_161513a1a42f5ec1).
 
-- [`ml\nnabla\allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2510)
+- [`ml\nnabla\allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2718)
 
   Allocate Transpose local context
 
-  **Call shape [`allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2510):**
+  **Call shape [`allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2718):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
@@ -343,11 +343,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_840f13c0dc093370).
 
-- [`ml\nnabla\exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2606)
+- [`ml\nnabla\exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2814)
 
   Exec Concatenate
 
-  **Call shape [`exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2606):**
+  **Call shape [`exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2814):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_concatenate(input_f)
@@ -359,11 +359,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_7cc570286eb08c33).
 
-- [`ml\nnabla\exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L2792)
+- [`ml\nnabla\exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L3000)
 
   Exec Reshape
 
-  **Call shape [`exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L2792):**
+  **Call shape [`exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L3000):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_reshape(input_f)
@@ -375,11 +375,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8c37f9962ab6d4f4).
 
-- [`ml\nnabla\exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L2828)
+- [`ml\nnabla\exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L3036)
 
   Exec Slice
 
-  **Call shape [`exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L2828):**
+  **Call shape [`exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L3036):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_slice(input_f)
@@ -391,11 +391,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8b99bffc782babe6).
 
-- [`ml\nnabla\exec_split`](../../docs/core_catalog/bindings/ml.lm2#L2840)
+- [`ml\nnabla\exec_split`](../../docs/core_catalog/bindings/ml.lm2#L3048)
 
   Exec Split
 
-  **Call shape [`exec_split`](../../docs/core_catalog/bindings/ml.lm2#L2840):**
+  **Call shape [`exec_split`](../../docs/core_catalog/bindings/ml.lm2#L3048):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_split(input_f)
@@ -407,11 +407,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_24f46ad650854baa).
 
-- [`ml\nnabla\exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L2846)
+- [`ml\nnabla\exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L3054)
 
   Exec Stack
 
-  **Call shape [`exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L2846):**
+  **Call shape [`exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L3054):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_stack(input_f)
@@ -423,11 +423,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_a684a1779518f0ae).
 
-- [`ml\nnabla\exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L2882)
+- [`ml\nnabla\exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L3090)
 
   Exec Transpose
 
-  **Call shape [`exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L2882):**
+  **Call shape [`exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L3090):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_transpose(input_f)
@@ -439,11 +439,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_0af84a6406c702bd).
 
-- [`ml\nnabla\free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2978)
+- [`ml\nnabla\free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3186)
 
   Free Concatenate local context
 
-  **Call shape [`free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2978):**
+  **Call shape [`free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3186):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
@@ -455,11 +455,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_540975d1520f0e66).
 
-- [`ml\nnabla\free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3116)
+- [`ml\nnabla\free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3324)
 
   Free Pad local context
 
-  **Call shape [`free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3116):**
+  **Call shape [`free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3324):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
@@ -471,11 +471,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_94f3c3a568f8127f).
 
-- [`ml\nnabla\free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3164)
+- [`ml\nnabla\free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3372)
 
   Free Reshape local context
 
-  **Call shape [`free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3164):**
+  **Call shape [`free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3372):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
@@ -487,11 +487,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_a23c07afc8727176).
 
-- [`ml\nnabla\free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3212)
+- [`ml\nnabla\free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3420)
 
   Free Split local context
 
-  **Call shape [`free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3212):**
+  **Call shape [`free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3420):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_split_local_context(input_f)
@@ -503,11 +503,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_894a4b745a7b23c4).
 
-- [`ml\nnabla\free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3218)
+- [`ml\nnabla\free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3426)
 
   Free Stack local context
 
-  **Call shape [`free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3218):**
+  **Call shape [`free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3426):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
@@ -519,11 +519,11 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b8f18d0f0f8e3606).
 
-- [`ml\nnabla\free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3254)
+- [`ml\nnabla\free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3462)
 
   Free Transpose local context
 
-  **Call shape [`free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3254):**
+  **Call shape [`free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3462):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
@@ -546,11 +546,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2150)
+- [`ml\nnabla\allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2358)
 
   @}
 
-  **Call shape [`allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2150):**
+  **Call shape [`allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2358):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
@@ -562,11 +562,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_5053ff09decb8782).
 
-- [`ml\nnabla\allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2156)
+- [`ml\nnabla\allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2364)
 
   Allocate Add2 local context
 
-  **Call shape [`allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2156):**
+  **Call shape [`allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2364):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
@@ -578,11 +578,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_9ec1a82c1083b50d).
 
-- [`ml\nnabla\allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2162)
+- [`ml\nnabla\allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2370)
 
   Allocate AddScalar local context
 
-  **Call shape [`allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2162):**
+  **Call shape [`allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2370):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
@@ -594,11 +594,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_3d0e2bc3ff24ae3e).
 
-- [`ml\nnabla\allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2264)
+- [`ml\nnabla\allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2472)
 
   Allocate Div2 local context
 
-  **Call shape [`allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2264):**
+  **Call shape [`allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2472):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
@@ -610,11 +610,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_dd05833c327893a0).
 
-- [`ml\nnabla\allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2282)
+- [`ml\nnabla\allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2490)
 
   @}
 
-  **Call shape [`allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2282):**
+  **Call shape [`allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2490):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
@@ -626,11 +626,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_435073533d505420).
 
-- [`ml\nnabla\allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2306)
+- [`ml\nnabla\allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2514)
 
   @}
 
-  **Call shape [`allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2306):**
+  **Call shape [`allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2514):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
@@ -642,11 +642,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_fc0494b0ecfa5eb2).
 
-- [`ml\nnabla\allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2330)
+- [`ml\nnabla\allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2538)
 
   @}
 
-  **Call shape [`allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2330):**
+  **Call shape [`allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2538):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
@@ -658,11 +658,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8b02b6363d60098f).
 
-- [`ml\nnabla\allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2336)
+- [`ml\nnabla\allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2544)
 
   Allocate MaximumScalar local context
 
-  **Call shape [`allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2336):**
+  **Call shape [`allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2544):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
@@ -674,11 +674,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_5518bb03eb4b9013).
 
-- [`ml\nnabla\allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2348)
+- [`ml\nnabla\allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2556)
 
   @}
 
-  **Call shape [`allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2348):**
+  **Call shape [`allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2556):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
@@ -690,11 +690,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_09ed25762606e064).
 
-- [`ml\nnabla\allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2354)
+- [`ml\nnabla\allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2562)
 
   Allocate MinimumScalar local context
 
-  **Call shape [`allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2354):**
+  **Call shape [`allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2562):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
@@ -706,11 +706,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d6f7942b84dfb584).
 
-- [`ml\nnabla\allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2360)
+- [`ml\nnabla\allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2568)
 
   Allocate Mul2 local context
 
-  **Call shape [`allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2360):**
+  **Call shape [`allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2568):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
@@ -722,11 +722,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_a07566dda4c12aa2).
 
-- [`ml\nnabla\allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2366)
+- [`ml\nnabla\allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2574)
 
   Allocate MulScalar local context
 
-  **Call shape [`allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2366):**
+  **Call shape [`allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2574):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
@@ -738,11 +738,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_123240844b994c0c).
 
-- [`ml\nnabla\allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2378)
+- [`ml\nnabla\allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2586)
 
   Allocate Pow2 local context
 
-  **Call shape [`allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2378):**
+  **Call shape [`allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2586):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
@@ -754,11 +754,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1023a08d5cc1ee44).
 
-- [`ml\nnabla\allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2384)
+- [`ml\nnabla\allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2592)
 
   Allocate PowScalar local context
 
-  **Call shape [`allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2384):**
+  **Call shape [`allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2592):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
@@ -770,11 +770,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_3198bc7f2fe9668a).
 
-- [`ml\nnabla\allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2396)
+- [`ml\nnabla\allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2604)
 
   Allocate RDivScalar local context
 
-  **Call shape [`allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2396):**
+  **Call shape [`allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2604):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
@@ -786,11 +786,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d98103235d3fe925).
 
-- [`ml\nnabla\allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2402)
+- [`ml\nnabla\allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2610)
 
   Allocate RPowScalar local context
 
-  **Call shape [`allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2402):**
+  **Call shape [`allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2610):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
@@ -802,11 +802,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_00f287e4c6a37d88).
 
-- [`ml\nnabla\allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2408)
+- [`ml\nnabla\allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2616)
 
   Allocate RSubScalar local context
 
-  **Call shape [`allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2408):**
+  **Call shape [`allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2616):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
@@ -818,11 +818,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_f6199dd4e96cd374).
 
-- [`ml\nnabla\allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2426)
+- [`ml\nnabla\allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2634)
 
   @}
 
-  **Call shape [`allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2426):**
+  **Call shape [`allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2634):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
@@ -834,11 +834,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d0aaf1cdda55847f).
 
-- [`ml\nnabla\allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2450)
+- [`ml\nnabla\allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2658)
 
   Allocate Sign local context
 
-  **Call shape [`allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2450):**
+  **Call shape [`allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2658):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
@@ -850,11 +850,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b54a518fb8afdbd1).
 
-- [`ml\nnabla\allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2480)
+- [`ml\nnabla\allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2688)
 
   Allocate Sub2 local context
 
-  **Call shape [`allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2480):**
+  **Call shape [`allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2688):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
@@ -866,11 +866,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_99b20dbb724da28a).
 
-- [`ml\nnabla\exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2522)
+- [`ml\nnabla\exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2730)
 
   Exec Abs
 
-  **Call shape [`exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2522):**
+  **Call shape [`exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2730):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_abs(input_f)
@@ -882,11 +882,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_7086e769364ea4bd).
 
-- [`ml\nnabla\exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2528)
+- [`ml\nnabla\exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2736)
 
   Exec Add2
 
-  **Call shape [`exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2528):**
+  **Call shape [`exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2736):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_add2(input_f)
@@ -898,11 +898,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_282e273706882684).
 
-- [`ml\nnabla\exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2534)
+- [`ml\nnabla\exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2742)
 
   Exec AddScalar
 
-  **Call shape [`exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2534):**
+  **Call shape [`exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2742):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
@@ -914,11 +914,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1def07b87fadd859).
 
-- [`ml\nnabla\exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2636)
+- [`ml\nnabla\exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2844)
 
   Exec Div2
 
-  **Call shape [`exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2636):**
+  **Call shape [`exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2844):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_div2(input_f)
@@ -930,11 +930,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_449b35d5af6a5bfa).
 
-- [`ml\nnabla\exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2654)
+- [`ml\nnabla\exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2862)
 
   Exec Exp
 
-  **Call shape [`exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2654):**
+  **Call shape [`exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2862):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_exp(input_f)
@@ -946,11 +946,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ced020ad915caba8).
 
-- [`ml\nnabla\exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2678)
+- [`ml\nnabla\exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2886)
 
   Exec Log
 
-  **Call shape [`exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2678):**
+  **Call shape [`exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2886):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_log(input_f)
@@ -962,11 +962,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_23fbc208d4c2274d).
 
-- [`ml\nnabla\exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2702)
+- [`ml\nnabla\exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2910)
 
   Exec Maximum2
 
-  **Call shape [`exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2702):**
+  **Call shape [`exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2910):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_maximum2(input_f)
@@ -978,11 +978,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_83ed4eaf01ca6c88).
 
-- [`ml\nnabla\exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2708)
+- [`ml\nnabla\exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2916)
 
   Exec MaximumScalar
 
-  **Call shape [`exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2708):**
+  **Call shape [`exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2916):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
@@ -994,11 +994,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_734d8e4cf305d6a9).
 
-- [`ml\nnabla\exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2720)
+- [`ml\nnabla\exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2928)
 
   Exec Minimum2
 
-  **Call shape [`exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2720):**
+  **Call shape [`exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2928):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_minimum2(input_f)
@@ -1010,11 +1010,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_9bd220bceeb570ba).
 
-- [`ml\nnabla\exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2726)
+- [`ml\nnabla\exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2934)
 
   Exec MinimumScalar
 
-  **Call shape [`exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2726):**
+  **Call shape [`exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2934):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
@@ -1026,11 +1026,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_eb5e6aa8b44ec3c5).
 
-- [`ml\nnabla\exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2732)
+- [`ml\nnabla\exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2940)
 
   Exec Mul2
 
-  **Call shape [`exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2732):**
+  **Call shape [`exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2940):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_mul2(input_f)
@@ -1042,11 +1042,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1d897cd503289f85).
 
-- [`ml\nnabla\exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2738)
+- [`ml\nnabla\exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2946)
 
   Exec MulScalar
 
-  **Call shape [`exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2738):**
+  **Call shape [`exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2946):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
@@ -1058,11 +1058,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_bdc2e9efd03a3ebf).
 
-- [`ml\nnabla\exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2750)
+- [`ml\nnabla\exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2958)
 
   Exec Pow2
 
-  **Call shape [`exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2750):**
+  **Call shape [`exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2958):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_pow2(input_f)
@@ -1074,11 +1074,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_698f22ad4c64d7a4).
 
-- [`ml\nnabla\exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2756)
+- [`ml\nnabla\exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2964)
 
   Exec PowScalar
 
-  **Call shape [`exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2756):**
+  **Call shape [`exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2964):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
@@ -1090,11 +1090,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_9f37e5d84d429d91).
 
-- [`ml\nnabla\exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2768)
+- [`ml\nnabla\exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2976)
 
   Exec RDivScalar
 
-  **Call shape [`exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2768):**
+  **Call shape [`exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2976):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
@@ -1106,11 +1106,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_63a0453383b93ed3).
 
-- [`ml\nnabla\exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2774)
+- [`ml\nnabla\exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2982)
 
   Exec RPowScalar
 
-  **Call shape [`exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2774):**
+  **Call shape [`exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2982):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
@@ -1122,11 +1122,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6f7712bdf7003dea).
 
-- [`ml\nnabla\exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2780)
+- [`ml\nnabla\exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2988)
 
   Exec RSubScalar
 
-  **Call shape [`exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2780):**
+  **Call shape [`exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2988):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
@@ -1138,11 +1138,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_f4ec30306c760845).
 
-- [`ml\nnabla\exec_round`](../../docs/core_catalog/bindings/ml.lm2#L2798)
+- [`ml\nnabla\exec_round`](../../docs/core_catalog/bindings/ml.lm2#L3006)
 
   Exec Round
 
-  **Call shape [`exec_round`](../../docs/core_catalog/bindings/ml.lm2#L2798):**
+  **Call shape [`exec_round`](../../docs/core_catalog/bindings/ml.lm2#L3006):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_round(input_f)
@@ -1154,11 +1154,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_cddc7b815cbc124f).
 
-- [`ml\nnabla\exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L2822)
+- [`ml\nnabla\exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L3030)
 
   Exec Sign
 
-  **Call shape [`exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L2822):**
+  **Call shape [`exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L3030):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_sign(input_f)
@@ -1170,11 +1170,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6c991cfae0edf4e1).
 
-- [`ml\nnabla\exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L2852)
+- [`ml\nnabla\exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L3060)
 
   Exec Sub2
 
-  **Call shape [`exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L2852):**
+  **Call shape [`exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L3060):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_sub2(input_f)
@@ -1186,11 +1186,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_9feffe6a98ea6562).
 
-- [`ml\nnabla\free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2894)
+- [`ml\nnabla\free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3102)
 
   Free Abs local context
 
-  **Call shape [`free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2894):**
+  **Call shape [`free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3102):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
@@ -1202,11 +1202,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_be7be342afc396bc).
 
-- [`ml\nnabla\free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2900)
+- [`ml\nnabla\free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3108)
 
   Free Add2 local context
 
-  **Call shape [`free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2900):**
+  **Call shape [`free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3108):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
@@ -1218,11 +1218,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ba21cadd59e5b13f).
 
-- [`ml\nnabla\free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2906)
+- [`ml\nnabla\free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3114)
 
   Free AddScalar local context
 
-  **Call shape [`free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2906):**
+  **Call shape [`free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3114):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
@@ -1234,11 +1234,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_87fc70b9849dbe57).
 
-- [`ml\nnabla\free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3008)
+- [`ml\nnabla\free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3216)
 
   Free Div2 local context
 
-  **Call shape [`free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3008):**
+  **Call shape [`free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3216):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
@@ -1250,11 +1250,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_5623847fdf52f4e7).
 
-- [`ml\nnabla\free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3026)
+- [`ml\nnabla\free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3234)
 
   Free Exp local context
 
-  **Call shape [`free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3026):**
+  **Call shape [`free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3234):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
@@ -1266,11 +1266,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d7291963c5aba664).
 
-- [`ml\nnabla\free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3050)
+- [`ml\nnabla\free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3258)
 
   Free Log local context
 
-  **Call shape [`free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3050):**
+  **Call shape [`free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3258):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_log_local_context(input_f)
@@ -1282,11 +1282,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1a15935e408397e4).
 
-- [`ml\nnabla\free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3074)
+- [`ml\nnabla\free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3282)
 
   Free Maximum2 local context
 
-  **Call shape [`free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3074):**
+  **Call shape [`free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3282):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
@@ -1298,11 +1298,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_cf18be5fa3d7e2b9).
 
-- [`ml\nnabla\free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3080)
+- [`ml\nnabla\free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3288)
 
   Free MaximumScalar local context
 
-  **Call shape [`free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3080):**
+  **Call shape [`free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3288):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
@@ -1314,11 +1314,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_be41390369c3d5c2).
 
-- [`ml\nnabla\free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3092)
+- [`ml\nnabla\free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3300)
 
   Free Minimum2 local context
 
-  **Call shape [`free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3092):**
+  **Call shape [`free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3300):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
@@ -1330,11 +1330,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1237832555f3b29c).
 
-- [`ml\nnabla\free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3098)
+- [`ml\nnabla\free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3306)
 
   Free MinimumScalar local context
 
-  **Call shape [`free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3098):**
+  **Call shape [`free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3306):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
@@ -1346,11 +1346,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_839e38b1f7bf17a5).
 
-- [`ml\nnabla\free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3104)
+- [`ml\nnabla\free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3312)
 
   Free Mul2 local context
 
-  **Call shape [`free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3104):**
+  **Call shape [`free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3312):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
@@ -1362,11 +1362,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_dd356a151a973a06).
 
-- [`ml\nnabla\free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3110)
+- [`ml\nnabla\free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3318)
 
   Free MulScalar local context
 
-  **Call shape [`free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3110):**
+  **Call shape [`free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3318):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
@@ -1378,11 +1378,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_880b35d49d99e501).
 
-- [`ml\nnabla\free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3122)
+- [`ml\nnabla\free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3330)
 
   Free Pow2 local context
 
-  **Call shape [`free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3122):**
+  **Call shape [`free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3330):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
@@ -1394,11 +1394,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_319ff3bef1fe7167).
 
-- [`ml\nnabla\free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3128)
+- [`ml\nnabla\free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3336)
 
   Free PowScalar local context
 
-  **Call shape [`free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3128):**
+  **Call shape [`free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3336):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
@@ -1410,11 +1410,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b216e78234a5273e).
 
-- [`ml\nnabla\free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3140)
+- [`ml\nnabla\free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3348)
 
   Free RDivScalar local context
 
-  **Call shape [`free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3140):**
+  **Call shape [`free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3348):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
@@ -1426,11 +1426,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_50a3385bcb5319c5).
 
-- [`ml\nnabla\free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3146)
+- [`ml\nnabla\free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3354)
 
   Free RPowScalar local context
 
-  **Call shape [`free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3146):**
+  **Call shape [`free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3354):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
@@ -1442,11 +1442,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_a859cc9c441bafff).
 
-- [`ml\nnabla\free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3152)
+- [`ml\nnabla\free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3360)
 
   Free RSubScalar local context
 
-  **Call shape [`free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3152):**
+  **Call shape [`free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3360):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
@@ -1458,11 +1458,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_08fad4a89d68eb14).
 
-- [`ml\nnabla\free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3170)
+- [`ml\nnabla\free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3378)
 
   Free Round local context
 
-  **Call shape [`free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3170):**
+  **Call shape [`free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3378):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_round_local_context(input_f)
@@ -1474,11 +1474,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_bc59c96fa6b796dc).
 
-- [`ml\nnabla\free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3194)
+- [`ml\nnabla\free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3402)
 
   Free Sign local context
 
-  **Call shape [`free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3194):**
+  **Call shape [`free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3402):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
@@ -1490,11 +1490,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_bda6fc2c0b3374dd).
 
-- [`ml\nnabla\free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3224)
+- [`ml\nnabla\free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3432)
 
   Free Sub2 local context
 
-  **Call shape [`free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3224):**
+  **Call shape [`free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3432):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
@@ -1511,11 +1511,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2180)
+- [`ml\nnabla\allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2388)
 
   Allocate BatchMatmul local context
 
-  **Call shape [`allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2180):**
+  **Call shape [`allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2388):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
@@ -1527,11 +1527,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_2e6de29dee3316fc).
 
-- [`ml\nnabla\exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2552)
+- [`ml\nnabla\exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2760)
 
   Exec BatchMatmul
 
-  **Call shape [`exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2552):**
+  **Call shape [`exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2760):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
@@ -1543,11 +1543,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1af3c3f7fbccb42f).
 
-- [`ml\nnabla\free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2924)
+- [`ml\nnabla\free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3132)
 
   Free BatchMatmul local context
 
-  **Call shape [`free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2924):**
+  **Call shape [`free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3132):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
@@ -1564,11 +1564,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2186)
+- [`ml\nnabla\allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2394)
 
   Allocate BatchNormalization local context
 
-  **Call shape [`allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2186):**
+  **Call shape [`allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2394):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
@@ -1580,11 +1580,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_fa6fb2d6c48d434e).
 
-- [`ml\nnabla\exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2558)
+- [`ml\nnabla\exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2766)
 
   Exec BatchNormalization
 
-  **Call shape [`exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2558):**
+  **Call shape [`exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2766):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
@@ -1596,11 +1596,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1c38ae42c07e6d5a).
 
-- [`ml\nnabla\free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2930)
+- [`ml\nnabla\free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3138)
 
   Free BatchNormalization local context
 
-  **Call shape [`free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2930):**
+  **Call shape [`free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3138):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
@@ -1617,11 +1617,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2342)
+- [`ml\nnabla\allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2550)
 
   Allocate MeanSubtraction local context
 
-  **Call shape [`allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2342):**
+  **Call shape [`allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2550):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
@@ -1633,11 +1633,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_83381025bcfbee43).
 
-- [`ml\nnabla\exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2714)
+- [`ml\nnabla\exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2922)
 
   Exec MeanSubtraction
 
-  **Call shape [`exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2714):**
+  **Call shape [`exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2922):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
@@ -1649,11 +1649,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b63a70e5b2148838).
 
-- [`ml\nnabla\free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3086)
+- [`ml\nnabla\free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3294)
 
   Free MeanSubtraction local context
 
-  **Call shape [`free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3086):**
+  **Call shape [`free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3294):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
@@ -1670,11 +1670,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2486)
+- [`ml\nnabla\allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2694)
 
   Allocate Sum local context
 
-  **Call shape [`allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2486):**
+  **Call shape [`allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2694):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
@@ -1686,11 +1686,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_bafb130cca2e6e0b).
 
-- [`ml\nnabla\exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L2858)
+- [`ml\nnabla\exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L3066)
 
   Exec Sum
 
-  **Call shape [`exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L2858):**
+  **Call shape [`exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L3066):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_sum(input_f)
@@ -1702,11 +1702,11 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_a05a946e247687a2).
 
-- [`ml\nnabla\free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3230)
+- [`ml\nnabla\free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3438)
 
   Free Sum local context
 
-  **Call shape [`free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3230):**
+  **Call shape [`free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3438):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
@@ -1729,11 +1729,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2204)
+- [`ml\nnabla\allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2412)
 
   @}
 
-  **Call shape [`allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2204):**
+  **Call shape [`allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2412):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
@@ -1745,11 +1745,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_19fb4dcc0e3a0dda).
 
-- [`ml\nnabla\allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2210)
+- [`ml\nnabla\allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2418)
 
   @}
 
-  **Call shape [`allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2210):**
+  **Call shape [`allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2418):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
@@ -1761,11 +1761,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_c84735183e4303a9).
 
-- [`ml\nnabla\allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2246)
+- [`ml\nnabla\allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2454)
 
   Allocate CReLU local context
 
-  **Call shape [`allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2246):**
+  **Call shape [`allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2454):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
@@ -1777,11 +1777,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_776cd883c107ccb1).
 
-- [`ml\nnabla\allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2300)
+- [`ml\nnabla\allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2508)
 
   Allocate LeakyReLU local context
 
-  **Call shape [`allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2300):**
+  **Call shape [`allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2508):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
@@ -1793,11 +1793,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_9c57e20451a117c5).
 
-- [`ml\nnabla\allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2390)
+- [`ml\nnabla\allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2598)
 
   Allocate PReLU local context
 
-  **Call shape [`allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2390):**
+  **Call shape [`allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2598):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
@@ -1809,11 +1809,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ffb17441094d1876).
 
-- [`ml\nnabla\allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2414)
+- [`ml\nnabla\allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2622)
 
   Allocate ReLU local context
 
-  **Call shape [`allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2414):**
+  **Call shape [`allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2622):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
@@ -1825,11 +1825,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_59c8d73901f148d4).
 
-- [`ml\nnabla\allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2444)
+- [`ml\nnabla\allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2652)
 
   @}
 
-  **Call shape [`allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2444):**
+  **Call shape [`allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2652):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
@@ -1841,11 +1841,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_c73ba4d6c315c569).
 
-- [`ml\nnabla\allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2504)
+- [`ml\nnabla\allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2712)
 
   @}
 
-  **Call shape [`allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2504):**
+  **Call shape [`allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2712):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
@@ -1857,11 +1857,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_43c5d4ac7645850c).
 
-- [`ml\nnabla\exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2576)
+- [`ml\nnabla\exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2784)
 
   Exec BinarySigmoid
 
-  **Call shape [`exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2576):**
+  **Call shape [`exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2784):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
@@ -1873,11 +1873,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_c87603918a2192b3).
 
-- [`ml\nnabla\exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2582)
+- [`ml\nnabla\exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2790)
 
   Exec BinaryTanh
 
-  **Call shape [`exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2582):**
+  **Call shape [`exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2790):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
@@ -1889,11 +1889,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_80ac6c33a35b36e1).
 
-- [`ml\nnabla\exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2618)
+- [`ml\nnabla\exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2826)
 
   Exec CReLU
 
-  **Call shape [`exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2618):**
+  **Call shape [`exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2826):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
@@ -1905,11 +1905,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_aeb08e320766394f).
 
-- [`ml\nnabla\exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2672)
+- [`ml\nnabla\exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2880)
 
   Exec LeakyReLU
 
-  **Call shape [`exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2672):**
+  **Call shape [`exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2880):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
@@ -1921,11 +1921,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1f267960f1fa1ea8).
 
-- [`ml\nnabla\exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2762)
+- [`ml\nnabla\exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2970)
 
   Exec PReLU
 
-  **Call shape [`exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2762):**
+  **Call shape [`exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2970):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_prelu(input_f)
@@ -1937,11 +1937,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_e270ea391425ce7e).
 
-- [`ml\nnabla\exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2786)
+- [`ml\nnabla\exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2994)
 
   Exec ReLU
 
-  **Call shape [`exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2786):**
+  **Call shape [`exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2994):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_relu(input_f)
@@ -1953,11 +1953,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_042a9c4f38cc5ef9).
 
-- [`ml\nnabla\exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2816)
+- [`ml\nnabla\exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3024)
 
   Exec Sigmoid
 
-  **Call shape [`exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2816):**
+  **Call shape [`exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3024):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
@@ -1969,11 +1969,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6930e6513f04ad28).
 
-- [`ml\nnabla\exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2876)
+- [`ml\nnabla\exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3084)
 
   Exec Tanh
 
-  **Call shape [`exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2876):**
+  **Call shape [`exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3084):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_tanh(input_f)
@@ -1985,11 +1985,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_e39505f7d633c434).
 
-- [`ml\nnabla\free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2948)
+- [`ml\nnabla\free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3156)
 
   Free BinarySigmoid local context
 
-  **Call shape [`free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2948):**
+  **Call shape [`free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3156):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
@@ -2001,11 +2001,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1f2865b968cc3bee).
 
-- [`ml\nnabla\free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2954)
+- [`ml\nnabla\free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3162)
 
   Free BinaryTanh local context
 
-  **Call shape [`free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2954):**
+  **Call shape [`free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3162):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
@@ -2017,11 +2017,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_5ecad27a81a689f9).
 
-- [`ml\nnabla\free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2990)
+- [`ml\nnabla\free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3198)
 
   Free CReLU local context
 
-  **Call shape [`free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2990):**
+  **Call shape [`free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3198):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
@@ -2033,11 +2033,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_0aea2e13a9fc07a1).
 
-- [`ml\nnabla\free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3044)
+- [`ml\nnabla\free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3252)
 
   Free LeakyReLU local context
 
-  **Call shape [`free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3044):**
+  **Call shape [`free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3252):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
@@ -2049,11 +2049,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_5fdf4b1547ba3f2c).
 
-- [`ml\nnabla\free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3134)
+- [`ml\nnabla\free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3342)
 
   Free PReLU local context
 
-  **Call shape [`free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3134):**
+  **Call shape [`free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3342):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
@@ -2065,11 +2065,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_af0b10a3866a2e3e).
 
-- [`ml\nnabla\free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3158)
+- [`ml\nnabla\free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3366)
 
   Free ReLU local context
 
-  **Call shape [`free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3158):**
+  **Call shape [`free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3366):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
@@ -2081,11 +2081,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_4bfb250ef919b4d7).
 
-- [`ml\nnabla\free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3188)
+- [`ml\nnabla\free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3396)
 
   Free Sigmoid local context
 
-  **Call shape [`free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3188):**
+  **Call shape [`free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3396):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
@@ -2097,11 +2097,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d02eb93e3da8ffd8).
 
-- [`ml\nnabla\free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3248)
+- [`ml\nnabla\free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3456)
 
   Free Tanh local context
 
-  **Call shape [`free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3248):**
+  **Call shape [`free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3456):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
@@ -2118,11 +2118,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2228)
+- [`ml\nnabla\allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2436)
 
   Allocate CELU local context
 
-  **Call shape [`allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2228):**
+  **Call shape [`allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2436):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
@@ -2134,11 +2134,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_27736f5621e9abb5).
 
-- [`ml\nnabla\allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2276)
+- [`ml\nnabla\allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2484)
 
   Allocate ELU local context
 
-  **Call shape [`allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2276):**
+  **Call shape [`allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2484):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
@@ -2150,11 +2150,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6931f941e795126e).
 
-- [`ml\nnabla\allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2432)
+- [`ml\nnabla\allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2640)
 
   Allocate SELU local context
 
-  **Call shape [`allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2432):**
+  **Call shape [`allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2640):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
@@ -2166,11 +2166,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_cf88b6116eb48b2e).
 
-- [`ml\nnabla\allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2498)
+- [`ml\nnabla\allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2706)
 
   @}
 
-  **Call shape [`allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2498):**
+  **Call shape [`allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2706):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
@@ -2182,11 +2182,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_aaae92efb48a9079).
 
-- [`ml\nnabla\exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2600)
+- [`ml\nnabla\exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2808)
 
   Exec CELU
 
-  **Call shape [`exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2600):**
+  **Call shape [`exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2808):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
@@ -2198,11 +2198,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b3f07a8d2e83b1a3).
 
-- [`ml\nnabla\exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2648)
+- [`ml\nnabla\exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2856)
 
   Exec ELU
 
-  **Call shape [`exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2648):**
+  **Call shape [`exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2856):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_elu(input_f)
@@ -2214,11 +2214,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_553420b88ae17257).
 
-- [`ml\nnabla\exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L2804)
+- [`ml\nnabla\exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L3012)
 
   Exec SELU
 
-  **Call shape [`exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L2804):**
+  **Call shape [`exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L3012):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_selu(input_f)
@@ -2230,11 +2230,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6ed9bef827618b00).
 
-- [`ml\nnabla\exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L2870)
+- [`ml\nnabla\exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L3078)
 
   Exec Swish
 
-  **Call shape [`exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L2870):**
+  **Call shape [`exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L3078):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_swish(input_f)
@@ -2246,11 +2246,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1604ca3d7fa0b3d0).
 
-- [`ml\nnabla\free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2972)
+- [`ml\nnabla\free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3180)
 
   Free CELU local context
 
-  **Call shape [`free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2972):**
+  **Call shape [`free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3180):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
@@ -2262,11 +2262,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_aa7c9fe455e88bd6).
 
-- [`ml\nnabla\free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3020)
+- [`ml\nnabla\free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3228)
 
   Free ELU local context
 
-  **Call shape [`free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3020):**
+  **Call shape [`free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3228):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
@@ -2278,11 +2278,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_870ffe1ed0e4599d).
 
-- [`ml\nnabla\free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3176)
+- [`ml\nnabla\free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3384)
 
   Free SELU local context
 
-  **Call shape [`free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3176):**
+  **Call shape [`free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3384):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
@@ -2294,11 +2294,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_28ed0a7a4c290114).
 
-- [`ml\nnabla\free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3242)
+- [`ml\nnabla\free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3450)
 
   Free Swish local context
 
-  **Call shape [`free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3242):**
+  **Call shape [`free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3450):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
@@ -2315,11 +2315,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2462)
+- [`ml\nnabla\allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2670)
 
   Allocate Softmax local context
 
-  **Call shape [`allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2462):**
+  **Call shape [`allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2670):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
@@ -2331,11 +2331,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_dd58b140fae6efa8).
 
-- [`ml\nnabla\exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L2834)
+- [`ml\nnabla\exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L3042)
 
   Exec Softmax
 
-  **Call shape [`exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L2834):**
+  **Call shape [`exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L3042):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_softmax(input_f)
@@ -2347,11 +2347,11 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_37a9350ce8f5a4e4).
 
-- [`ml\nnabla\free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3206)
+- [`ml\nnabla\free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3414)
 
   Free Softmax local context
 
-  **Call shape [`free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3206):**
+  **Call shape [`free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3414):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
@@ -2370,11 +2370,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2174)
+- [`ml\nnabla\allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2382)
 
   Allocate AveragePooling local context
 
-  **Call shape [`allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2174):**
+  **Call shape [`allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2382):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
@@ -2386,11 +2386,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_94cb100905f18b80).
 
-- [`ml\nnabla\allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2198)
+- [`ml\nnabla\allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2406)
 
   Allocate BinaryConnectConvolution local context
 
-  **Call shape [`allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2198):**
+  **Call shape [`allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2406):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(input_f)
@@ -2402,11 +2402,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_e2e3bb43d74776db).
 
-- [`ml\nnabla\allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2222)
+- [`ml\nnabla\allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2430)
 
   Allocate BinaryWeightConvolution local context
 
-  **Call shape [`allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2222):**
+  **Call shape [`allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2430):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(input_f)
@@ -2418,11 +2418,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_da2acd6ad9615584).
 
-- [`ml\nnabla\allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2240)
+- [`ml\nnabla\allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2448)
 
   Allocate Convolution local context
 
-  **Call shape [`allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2240):**
+  **Call shape [`allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2448):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
@@ -2434,11 +2434,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_c801c84e1c7dd0a9).
 
-- [`ml\nnabla\allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2252)
+- [`ml\nnabla\allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2460)
 
   Allocate Deconvolution local context
 
-  **Call shape [`allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2252):**
+  **Call shape [`allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2460):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
@@ -2450,11 +2450,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d3a6651e9f76a17c).
 
-- [`ml\nnabla\allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2258)
+- [`ml\nnabla\allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2466)
 
   Allocate DepthwiseConvolution local context
 
-  **Call shape [`allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2258):**
+  **Call shape [`allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2466):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
@@ -2466,11 +2466,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b6599fcf28bc6a07).
 
-- [`ml\nnabla\allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2324)
+- [`ml\nnabla\allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2532)
 
   Allocate MaxPooling local context
 
-  **Call shape [`allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2324):**
+  **Call shape [`allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2532):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
@@ -2482,11 +2482,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6219b501b40f60ee).
 
-- [`ml\nnabla\allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2492)
+- [`ml\nnabla\allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2700)
 
   Allocate SumPooling local context
 
-  **Call shape [`allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2492):**
+  **Call shape [`allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2700):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
@@ -2498,11 +2498,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_70a43997e00a24a6).
 
-- [`ml\nnabla\allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2516)
+- [`ml\nnabla\allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2724)
 
   Allocate Unpooling local context
 
-  **Call shape [`allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2516):**
+  **Call shape [`allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2724):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
@@ -2514,11 +2514,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1fd3b66a0b72e0d0).
 
-- [`ml\nnabla\exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2546)
+- [`ml\nnabla\exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2754)
 
   Exec AveragePooling
 
-  **Call shape [`exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2546):**
+  **Call shape [`exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2754):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
@@ -2530,11 +2530,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1c74c741a4cf3ecb).
 
-- [`ml\nnabla\exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2570)
+- [`ml\nnabla\exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2778)
 
   Exec BinaryConnectConvolution
 
-  **Call shape [`exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2570):**
+  **Call shape [`exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2778):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
@@ -2546,11 +2546,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_db6daca4fa240ad8).
 
-- [`ml\nnabla\exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2594)
+- [`ml\nnabla\exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2802)
 
   Exec BinaryWeightConvolution
 
-  **Call shape [`exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2594):**
+  **Call shape [`exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2802):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
@@ -2562,11 +2562,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_e9f270b5743180a7).
 
-- [`ml\nnabla\exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2612)
+- [`ml\nnabla\exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2820)
 
   Exec Convolution
 
-  **Call shape [`exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2612):**
+  **Call shape [`exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2820):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_convolution(input_f)
@@ -2578,11 +2578,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_02ccca4aec0d4641).
 
-- [`ml\nnabla\exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2624)
+- [`ml\nnabla\exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2832)
 
   Exec Deconvolution
 
-  **Call shape [`exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2624):**
+  **Call shape [`exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2832):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
@@ -2594,11 +2594,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_22428a19631acee5).
 
-- [`ml\nnabla\exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2630)
+- [`ml\nnabla\exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2838)
 
   Exec DepthwiseConvolution
 
-  **Call shape [`exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2630):**
+  **Call shape [`exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2838):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
@@ -2610,11 +2610,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_f4615defc46f9b8a).
 
-- [`ml\nnabla\exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2696)
+- [`ml\nnabla\exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2904)
 
   Exec MaxPooling
 
-  **Call shape [`exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2696):**
+  **Call shape [`exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2904):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
@@ -2626,11 +2626,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b530a8ad3d9cbf62).
 
-- [`ml\nnabla\exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2864)
+- [`ml\nnabla\exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L3072)
 
   Exec SumPooling
 
-  **Call shape [`exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2864):**
+  **Call shape [`exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L3072):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
@@ -2642,11 +2642,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_db7231f3c9d87072).
 
-- [`ml\nnabla\exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L2888)
+- [`ml\nnabla\exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L3096)
 
   Exec Unpooling
 
-  **Call shape [`exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L2888):**
+  **Call shape [`exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L3096):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_unpooling(input_f)
@@ -2658,11 +2658,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d9343089e08687dd).
 
-- [`ml\nnabla\free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2918)
+- [`ml\nnabla\free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3126)
 
   Free AveragePooling local context
 
-  **Call shape [`free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2918):**
+  **Call shape [`free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3126):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
@@ -2674,11 +2674,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_2353530d2f62e9c9).
 
-- [`ml\nnabla\free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2942)
+- [`ml\nnabla\free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3150)
 
   Free BinaryConnectConvolution local context
 
-  **Call shape [`free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2942):**
+  **Call shape [`free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3150):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f)
@@ -2690,11 +2690,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_f026de18208aed2d).
 
-- [`ml\nnabla\free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2966)
+- [`ml\nnabla\free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3174)
 
   Free BinaryWeightConvolution local context
 
-  **Call shape [`free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2966):**
+  **Call shape [`free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3174):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
@@ -2706,11 +2706,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_4b3d2f16b774a84b).
 
-- [`ml\nnabla\free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2984)
+- [`ml\nnabla\free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3192)
 
   Free Convolution local context
 
-  **Call shape [`free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2984):**
+  **Call shape [`free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3192):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
@@ -2722,11 +2722,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_9d2e1539bfc71796).
 
-- [`ml\nnabla\free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2996)
+- [`ml\nnabla\free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3204)
 
   Free Deconvolution local context
 
-  **Call shape [`free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2996):**
+  **Call shape [`free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3204):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
@@ -2738,11 +2738,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_82f07069f2a35148).
 
-- [`ml\nnabla\free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3002)
+- [`ml\nnabla\free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3210)
 
   Free DepthwiseConvolution local context
 
-  **Call shape [`free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3002):**
+  **Call shape [`free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3210):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
@@ -2754,11 +2754,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d8cd9e12b8403932).
 
-- [`ml\nnabla\free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3068)
+- [`ml\nnabla\free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3276)
 
   Free MaxPooling local context
 
-  **Call shape [`free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3068):**
+  **Call shape [`free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3276):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
@@ -2770,11 +2770,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_7a0cb2c764214d2d).
 
-- [`ml\nnabla\free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3236)
+- [`ml\nnabla\free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3444)
 
   Free SumPooling local context
 
-  **Call shape [`free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3236):**
+  **Call shape [`free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3444):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
@@ -2786,11 +2786,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_7742a0cef16ba174).
 
-- [`ml\nnabla\free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3260)
+- [`ml\nnabla\free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3468)
 
   Free Unpooling local context
 
-  **Call shape [`free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3260):**
+  **Call shape [`free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3468):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
@@ -2812,13 +2812,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 | `f`, `type`, `allocate_local_context` | Function object, function type and local-state allocation callback for registering an operation. |
 | `user_malloc`, `user_free` | Runtime variable allocation and release callbacks. |
 
-- [`ml\nnabla\rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L1952)
+- [`ml\nnabla\rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L2130)
 
   Add callback function to runtime context.
 
   **Result:** `rt_return_value_t`
 
-  **Call shape [`rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L1952):**
+  **Call shape [`rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L2130):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_allocate_local_context)
@@ -2830,11 +2830,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_0cbb6064365e6d3c).
 
-- [`ml\nnabla\allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2168)
+- [`ml\nnabla\allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2376)
 
   Allocate Affine local context
 
-  **Call shape [`allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2168):**
+  **Call shape [`allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2376):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
@@ -2846,11 +2846,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_2c27f6f45e1ca536).
 
-- [`ml\nnabla\allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2192)
+- [`ml\nnabla\allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2400)
 
   Allocate BinaryConnectAffine local context
 
-  **Call shape [`allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2192):**
+  **Call shape [`allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2400):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
@@ -2862,11 +2862,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1ee0eaf67601c714).
 
-- [`ml\nnabla\allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2216)
+- [`ml\nnabla\allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2424)
 
   Allocate BinaryWeightAffine local context
 
-  **Call shape [`allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2216):**
+  **Call shape [`allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2424):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
@@ -2878,11 +2878,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_9b1aee2d1821ef7f).
 
-- [`ml\nnabla\allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2270)
+- [`ml\nnabla\allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2478)
 
   Allocate Dropout local context
 
-  **Call shape [`allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2270):**
+  **Call shape [`allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2478):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
@@ -2894,11 +2894,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_aa03fb2f4583d043).
 
-- [`ml\nnabla\exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2540)
+- [`ml\nnabla\exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2748)
 
   Exec Affine
 
-  **Call shape [`exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2540):**
+  **Call shape [`exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2748):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_affine(input_f)
@@ -2910,11 +2910,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_0a5ae4b46a0a9063).
 
-- [`ml\nnabla\exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2564)
+- [`ml\nnabla\exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2772)
 
   Exec BinaryConnectAffine
 
-  **Call shape [`exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2564):**
+  **Call shape [`exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2772):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
@@ -2926,11 +2926,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_c7ea6674a7229b3b).
 
-- [`ml\nnabla\exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2588)
+- [`ml\nnabla\exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2796)
 
   Exec BinaryWeightAffine
 
-  **Call shape [`exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2588):**
+  **Call shape [`exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2796):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
@@ -2942,11 +2942,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_e7e3a6fbbb715b27).
 
-- [`ml\nnabla\exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2642)
+- [`ml\nnabla\exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2850)
 
   Exec Dropout
 
-  **Call shape [`exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2642):**
+  **Call shape [`exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2850):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_dropout(input_f)
@@ -2958,11 +2958,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_f861907d1a7d3a43).
 
-- [`ml\nnabla\free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2912)
+- [`ml\nnabla\free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3120)
 
   Free Affine local context
 
-  **Call shape [`free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2912):**
+  **Call shape [`free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3120):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
@@ -2974,11 +2974,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_e08d11b10c30164e).
 
-- [`ml\nnabla\free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2936)
+- [`ml\nnabla\free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3144)
 
   Free BinaryConnectAffine local context
 
-  **Call shape [`free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2936):**
+  **Call shape [`free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3144):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
@@ -2990,11 +2990,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ab8a604b82a2efcc).
 
-- [`ml\nnabla\free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2960)
+- [`ml\nnabla\free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3168)
 
   Free BinaryWeightAffine local context
 
-  **Call shape [`free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2960):**
+  **Call shape [`free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3168):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
@@ -3006,11 +3006,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ed052ea6117ec483).
 
-- [`ml\nnabla\free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3014)
+- [`ml\nnabla\free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3222)
 
   Free Dropout local context
 
-  **Call shape [`free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3014):**
+  **Call shape [`free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3222):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
@@ -3022,13 +3022,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_68eb6829d1eec359).
 
-- [`ml\nnabla\rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2132)
+- [`ml\nnabla\rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2340)
 
   Create runtime context. In this function only allocates runtime context. You must initialize context with `rt_initialize_context`
 
   **Result:** `rt_return_value_t`
 
-  **Call shape [`rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2132):**
+  **Call shape [`rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2340):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
@@ -3040,11 +3040,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_a053ee6d3dfef8cb).
 
-- [`ml\nnabla\rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2098)
+- [`ml\nnabla\rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2306)
 
   return c runtime version string
 
-  **Call shape [`rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2098):**
+  **Call shape [`rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2306):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_c_runtime_version()
@@ -3056,13 +3056,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_32da5c15bfc12106).
 
-- [`ml\nnabla\rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L1906)
+- [`ml\nnabla\rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L3508)
 
   Execute feed forward calculation.
 
   **Result:** `rt_return_value_t`
 
-  **Call shape [`rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L1906):**
+  **Call shape [`rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L3508):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_forward(input_context)
@@ -3074,13 +3074,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6fd75676788467ad).
 
-- [`ml\nnabla\rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2139)
+- [`ml\nnabla\rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2347)
 
   Free context.
 
   **Result:** `rt_return_value_t`
 
-  **Call shape [`rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2139):**
+  **Call shape [`rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2347):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_free_context(input_context)
@@ -3092,13 +3092,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_abc7864c9fbe511f).
 
-- [`ml\nnabla\rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L1981)
+- [`ml\nnabla\rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L2159)
 
   Initialize runtime context with parsing `nn_network_t`. Initialize all functions in context and prepare forward calculation.
 
   **Result:** `rt_return_value_t`
 
-  **Call shape [`rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L1981):**
+  **Call shape [`rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L2159):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
@@ -3110,13 +3110,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_995b1cfa76d1d63b).
 
-- [`ml\nnabla\rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2032)
+- [`ml\nnabla\rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2210)
 
   Get input buffer at index NOTE: This function may use for debug purpose.
 
   **Result:** pointer
 
-  **Call shape [`rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2032):**
+  **Call shape [`rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2210):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
@@ -3128,13 +3128,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_2808dfbd7aa994bd).
 
-- [`ml\nnabla\rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L1995)
+- [`ml\nnabla\rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2173)
 
   Get dimension of input data at index
 
   **Result:** Dimension size
 
-  **Call shape [`rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L1995):**
+  **Call shape [`rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2173):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
@@ -3146,13 +3146,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_04972c92424587f8).
 
-- [`ml\nnabla\rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2079)
+- [`ml\nnabla\rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2257)
 
   Shape size at shape_index.
 
   **Result:** Size
 
-  **Call shape [`rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2079):**
+  **Call shape [`rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2257):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_index)
@@ -3164,13 +3164,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_f458dc82f69b2b94).
 
-- [`ml\nnabla\rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2003)
+- [`ml\nnabla\rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2181)
 
   Size of input data at index
 
   **Result:** Size of data
 
-  **Call shape [`rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2003):**
+  **Call shape [`rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2181):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
@@ -3182,13 +3182,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8687f6f531099ef7).
 
-- [`ml\nnabla\rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2054)
+- [`ml\nnabla\rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2232)
 
   Get input variable description at index This function obtains variable description such as data type, floating point position(e.g.0.5 means fp=1), and so on. NOTE: This function may use for debug purpose.
 
   **Result:** pointer to variable description.
 
-  **Call shape [`rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2054):**
+  **Call shape [`rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2232):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
@@ -3200,11 +3200,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b5bcd6010ee364d7).
 
-- [`ml\nnabla\rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2104)
+- [`ml\nnabla\rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2312)
 
   return nnabla version string
 
-  **Call shape [`rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2104):**
+  **Call shape [`rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2312):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_nnabla_version()
@@ -3216,11 +3216,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_13c3614275336dfe).
 
-- [`ml\nnabla\rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2110)
+- [`ml\nnabla\rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2318)
 
   return nnb revision
 
-  **Call shape [`rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2110):**
+  **Call shape [`rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2318):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_nnb_revision()
@@ -3232,7 +3232,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_bc04d706a56fdb1a).
 
-- [`ml\nnabla\rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2119)
+- [`ml\nnabla\rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2327)
 
   return nnb version number
 
@@ -3244,7 +3244,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Source-grounded example from the component help. Expected result: 3. Execution: NOT_RUN.
 
-  **Call shape [`rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2119):**
+  **Call shape [`rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2327):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_nnb_version()
@@ -3256,13 +3256,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ba13fbc7a4db6d45).
 
-- [`ml\nnabla\rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L1917)
+- [`ml\nnabla\rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L3490)
 
   Get number of network inputs.
 
   **Result:** Number of inputs
 
-  **Call shape [`rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L1917):**
+  **Call shape [`rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L3490):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
@@ -3274,13 +3274,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_94f0e8bd75b127bf).
 
-- [`ml\nnabla\rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L1924)
+- [`ml\nnabla\rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L3497)
 
   Get number of network outputs.
 
   **Result:** Number of outputs
 
-  **Call shape [`rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L1924):**
+  **Call shape [`rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L3497):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
@@ -3292,13 +3292,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_26cec71d738841ee).
 
-- [`ml\nnabla\rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2040)
+- [`ml\nnabla\rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2218)
 
   Get output buffer at index NOTE: This function may use for debug purpose.
 
   **Result:** pointer
 
-  **Call shape [`rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2040):**
+  **Call shape [`rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2218):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
@@ -3310,13 +3310,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_971e85d3d56dbe3c).
 
-- [`ml\nnabla\rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2011)
+- [`ml\nnabla\rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2189)
 
   Get dimension of output data at index
 
   **Result:** Dimension size
 
-  **Call shape [`rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2011):**
+  **Call shape [`rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2189):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
@@ -3328,13 +3328,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_a987b954dca43e9b).
 
-- [`ml\nnabla\rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2088)
+- [`ml\nnabla\rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2266)
 
   Shape size at shape_index.
 
   **Result:** Size
 
-  **Call shape [`rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2088):**
+  **Call shape [`rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2266):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape_index)
@@ -3346,13 +3346,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_833c153b1de6df78).
 
-- [`ml\nnabla\rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2019)
+- [`ml\nnabla\rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2197)
 
   Size of output data at index
 
   **Result:** Size of data
 
-  **Call shape [`rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2019):**
+  **Call shape [`rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2197):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
@@ -3364,13 +3364,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_28f5bf46de8a0dfb).
 
-- [`ml\nnabla\rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2063)
+- [`ml\nnabla\rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2241)
 
   Get output variable description at index This function obtains variable description such as data type, floating point position(e.g.0.5 means fp=1), and so on. NOTE: This function may use for debug purpose.
 
   **Result:** pointer to variable description.
 
-  **Call shape [`rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2063):**
+  **Call shape [`rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2241):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
@@ -3382,11 +3382,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ca20214b674c778e).
 
-- [`ml\nnabla\rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L1888)
+- [`ml\nnabla\rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L2042)
 
   user set free func.
 
-  **Call shape [`rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L1888):**
+  **Call shape [`rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L2042):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
@@ -3398,11 +3398,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8553347ed4ad0f7f).
 
-- [`ml\nnabla\rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1872)
+- [`ml\nnabla\rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L2062)
 
   user set malloc func.
 
-  **Call shape [`rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1872):**
+  **Call shape [`rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L2062):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
@@ -3414,11 +3414,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_c43222506a7d1d2f).
 
-- [`ml\nnabla\rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L1894)
+- [`ml\nnabla\rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L2082)
 
   user set variable free func.
 
-  **Call shape [`rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L1894):**
+  **Call shape [`rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L2082):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
@@ -3430,11 +3430,11 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d6bb4ddce729a7a3).
 
-- [`ml\nnabla\rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1878)
+- [`ml\nnabla\rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L2102)
 
   user set variable malloc func.
 
-  **Call shape [`rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1878):**
+  **Call shape [`rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L2102):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_set_variable_malloc(input_user_malloc)
@@ -3454,7 +3454,7 @@ Read the binary-format version expected by the pinned runtime before admitting a
 ```lm2
 Examples:
     usage:
-        return: c.lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_int_dc717f0d8f
+        return: const_int
         run:
             return: ml\nnabla\rt_nnb_version()
 ```
@@ -3471,7 +3471,7 @@ Conditions of this example:
 
 The check expects the native result: `3`.
 
-[LMX example](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -3483,11 +3483,11 @@ Test execution status: `NOT_RUN`.
 | `f` | `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace. |
 | `data`, `size` | Serialized-network buffer and its byte size for NNB reading/validation. |
 
-- [`ml\nnabla\exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2660)
+- [`ml\nnabla\exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2868)
 
   Exec Flip
 
-  **Call shape [`exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2660):**
+  **Call shape [`exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2868):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_flip(input_f)
@@ -3499,11 +3499,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_aef941bbf596908e).
 
-- [`ml\nnabla\exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2666)
+- [`ml\nnabla\exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2874)
 
   Exec Identity
 
-  **Call shape [`exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2666):**
+  **Call shape [`exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2874):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_identity(input_f)
@@ -3515,11 +3515,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_3028934063a2c1c5).
 
-- [`ml\nnabla\exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2684)
+- [`ml\nnabla\exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2892)
 
   Exec MatrixDiag
 
-  **Call shape [`exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2684):**
+  **Call shape [`exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2892):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
@@ -3531,11 +3531,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_5e1738fc705217f3).
 
-- [`ml\nnabla\exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2690)
+- [`ml\nnabla\exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2898)
 
   Exec MatrixDiagPart
 
-  **Call shape [`exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2690):**
+  **Call shape [`exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2898):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
@@ -3547,11 +3547,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_426f22462c2d059c).
 
-- [`ml\nnabla\exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2744)
+- [`ml\nnabla\exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2952)
 
   Exec Pad
 
-  **Call shape [`exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2744):**
+  **Call shape [`exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2952):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_pad(input_f)
@@ -3563,11 +3563,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_4d1bf3072e26bec3).
 
-- [`ml\nnabla\exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L2810)
+- [`ml\nnabla\exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L3018)
 
   Exec Shift
 
-  **Call shape [`exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L2810):**
+  **Call shape [`exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L3018):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_shift(input_f)
@@ -3579,9 +3579,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_04792bd241baacfe).
 
-- [`ml\nnabla\lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1936)
+- [`ml\nnabla\lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L2114)
 
-  **Call shape [`lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1936):**
+  **Call shape [`lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L2114):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)

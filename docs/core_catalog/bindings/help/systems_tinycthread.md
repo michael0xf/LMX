@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `@c.cnd_t` | A condition variable object. |
+| `cond` | `@cnd_t` | A condition variable object. |
+
+**LMX result type:** `int`.
 
 ```c
 int cnd_broadcast ( cnd_t * cond )
@@ -24,7 +26,7 @@ Broadcast a condition variable. Unblocks all of the threads that are blocked on 
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`cnd_broadcast`](../os.lm2#L10710):**
+**Call shape [`cnd_broadcast`](../os.lm2#L13214):**
 
 ```lm2
 os\thread\tinycthread\cnd_broadcast(input_cond)
@@ -42,7 +44,7 @@ Source: [tinycthread.h:271](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `@c.cnd_t` | A condition variable object. |
+| `cond` | `@cnd_t` | A condition variable object. |
 
 ```c
 void cnd_destroy ( cnd_t * cond )
@@ -52,7 +54,7 @@ Release any resources used by the given condition variable.
 
 **Native result:** `void`.
 
-**Call shape [`cnd_destroy`](../os.lm2#L10735):**
+**Call shape [`cnd_destroy`](../os.lm2#L13239):**
 
 ```lm2
 os\thread\tinycthread\cnd_destroy(input_cond)
@@ -70,7 +72,9 @@ Source: [tinycthread.h:256](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `@c.cnd_t` | A condition variable object. |
+| `cond` | `@cnd_t` | A condition variable object. |
+
+**LMX result type:** `int`.
 
 ```c
 int cnd_init ( cnd_t * cond )
@@ -81,7 +85,7 @@ Create a condition variable object.
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`cnd_init`](../os.lm2#L10717):**
+**Call shape [`cnd_init`](../os.lm2#L13221):**
 
 ```lm2
 os\thread\tinycthread\cnd_init(input_cond)
@@ -99,7 +103,9 @@ Source: [tinycthread.h:249](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `@c.cnd_t` | A condition variable object. |
+| `cond` | `@cnd_t` | A condition variable object. |
+
+**LMX result type:** `int`.
 
 ```c
 int cnd_signal ( cnd_t * cond )
@@ -110,7 +116,7 @@ Signal a condition variable. Unblocks one of the threads that are blocked on the
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`cnd_signal`](../os.lm2#L10726):**
+**Call shape [`cnd_signal`](../os.lm2#L13230):**
 
 ```lm2
 os\thread\tinycthread\cnd_signal(input_cond)
@@ -128,9 +134,11 @@ Source: [tinycthread.h:261](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `@c.cnd_t` | A condition variable object. |
-| `mtx` | `@c.mtx_t` | A mutex object. |
-| `ts` | `c.lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5` | — |
+| `cond` | `@cnd_t` | A condition variable object. |
+| `mtx` | `@mtx_t` | A mutex object. |
+| `ts` | `@const_struct_timespec` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cnd_timedwait ( cnd_t * cond , mtx_t * mtx , const struct timespec * ts )
@@ -141,7 +149,7 @@ Wait for a condition variable to become signaled. The function atomically unlock
 **Result:** `thrd_success` upon success, or `thrd_timeout` if the time
 specified in the call was reached without acquiring the requested resource, or
 
-**Call shape [`cnd_timedwait`](../os.lm2#L10616):**
+**Call shape [`cnd_timedwait`](../os.lm2#L13064):**
 
 ```lm2
 os\thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
@@ -159,8 +167,10 @@ Source: [tinycthread.h:293](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `@c.cnd_t` | A condition variable object. |
-| `mtx` | `@c.mtx_t` | A mutex object. |
+| `cond` | `@cnd_t` | A condition variable object. |
+| `mtx` | `@mtx_t` | A mutex object. |
+
+**LMX result type:** `int`.
 
 ```c
 int cnd_wait ( cnd_t * cond , mtx_t * mtx )
@@ -171,7 +181,7 @@ Wait for a condition variable to become signaled. The function atomically unlock
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`cnd_wait`](../os.lm2#L10597):**
+**Call shape [`cnd_wait`](../os.lm2#L13045):**
 
 ```lm2
 os\thread\tinycthread\cnd_wait(input_cond input_mtx)
@@ -189,7 +199,7 @@ Source: [tinycthread.h:281](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mtx` | `@c.mtx_t` | A mutex object. |
+| `mtx` | `@mtx_t` | A mutex object. |
 
 ```c
 void mtx_destroy ( mtx_t * mtx )
@@ -199,7 +209,7 @@ Release any resources used by the given mutex.
 
 **Native result:** `void`.
 
-**Call shape [`mtx_destroy`](../os.lm2#L10773):**
+**Call shape [`mtx_destroy`](../os.lm2#L13277):**
 
 ```lm2
 os\thread\tinycthread\mtx_destroy(input_mtx)
@@ -217,8 +227,10 @@ Source: [tinycthread.h:202](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mtx` | `@c.mtx_t` | A mutex object. |
+| `mtx` | `@mtx_t` | A mutex object. |
 | `type` | `int` | Bit-mask that must have one of the following six values: |
+
+**LMX result type:** `int`.
 
 ```c
 int mtx_init ( mtx_t * mtx , int type )
@@ -231,7 +243,7 @@ Standard, good-to-have defines
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`mtx_init`](../os.lm2#L10645):**
+**Call shape [`mtx_init`](../os.lm2#L13096):**
 
 ```lm2
 os\thread\tinycthread\mtx_init(input_mtx input_type)
@@ -249,7 +261,9 @@ Source: [tinycthread.c:39](https://github.com/tinycthread/tinycthread/blob/8d160
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mtx` | `@c.mtx_t` | A mutex object. |
+| `mtx` | `@mtx_t` | A mutex object. |
+
+**LMX result type:** `int`.
 
 ```c
 int mtx_lock ( mtx_t * mtx )
@@ -260,7 +274,7 @@ Lock the given mutex. Blocks until the given mutex can be locked. If the mutex i
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`mtx_lock`](../os.lm2#L10748):**
+**Call shape [`mtx_lock`](../os.lm2#L13252):**
 
 ```lm2
 os\thread\tinycthread\mtx_lock(input_mtx)
@@ -278,8 +292,10 @@ Source: [tinycthread.h:207](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mtx` | `@c.mtx_t` | — |
-| `ts` | `c.lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5` | — |
+| `mtx` | `@mtx_t` | — |
+| `ts` | `@const_struct_timespec` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mtx_timedlock ( mtx_t * mtx , const struct timespec * ts )
@@ -289,7 +305,7 @@ NOT YET IMPLEMENTED.
 
 **Native result:** `int`.
 
-**Call shape [`mtx_timedlock`](../os.lm2#L10629):**
+**Call shape [`mtx_timedlock`](../os.lm2#L13109):**
 
 ```lm2
 os\thread\tinycthread\mtx_timedlock(input_mtx input_ts)
@@ -307,7 +323,9 @@ Source: [tinycthread.h:217](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mtx` | `@c.mtx_t` | A mutex object. |
+| `mtx` | `@mtx_t` | A mutex object. |
+
+**LMX result type:** `int`.
 
 ```c
 int mtx_trylock ( mtx_t * mtx )
@@ -319,7 +337,7 @@ Try to lock the given mutex. The specified mutex shall support either test and r
 requested is already in use, or `thrd_error` if the request could not be
 honored.
 
-**Call shape [`mtx_trylock`](../os.lm2#L10757):**
+**Call shape [`mtx_trylock`](../os.lm2#L13261):**
 
 ```lm2
 os\thread\tinycthread\mtx_trylock(input_mtx)
@@ -337,7 +355,9 @@ Source: [tinycthread.h:221](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mtx` | `@c.mtx_t` | A mutex object. |
+| `mtx` | `@mtx_t` | A mutex object. |
+
+**LMX result type:** `int`.
 
 ```c
 int mtx_unlock ( mtx_t * mtx )
@@ -348,7 +368,7 @@ Unlock the given mutex.
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`mtx_unlock`](../os.lm2#L10764):**
+**Call shape [`mtx_unlock`](../os.lm2#L13268):**
 
 ```lm2
 os\thread\tinycthread\mtx_unlock(input_mtx)
@@ -366,9 +386,11 @@ Source: [tinycthread.h:231](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thr` | `@c.thrd_t` | Identifier of the newly created thread. |
-| `func` | `c.thrd_start_t` | A function pointer to the function that will be executed in the new thread. |
+| `thr` | `@thrd_t` | Identifier of the newly created thread. |
+| `func` | `thrd_start_t` | A function pointer to the function that will be executed in the new thread. |
 | `arg` | `@` | An argument to the thread function. |
+
+**LMX result type:** `int`.
 
 ```c
 int thrd_create ( thrd_t * thr , thrd_start_t func , void * arg )
@@ -404,7 +426,7 @@ int main()
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN.
 
-**Call shape [`thrd_create`](../os.lm2#L10662):**
+**Call shape [`thrd_create`](../os.lm2#L13126):**
 
 ```lm2
 os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
@@ -422,6 +444,8 @@ Source: [tinycthread.h:324](https://github.com/tinycthread/tinycthread/blob/8d16
 
 No arguments.
 
+**LMX result type:** `thrd_t`.
+
 ```c
 thrd_t thrd_current ( void )
 ```
@@ -430,7 +454,7 @@ Identify the calling thread.
 
 **Result:** The identifier of the calling thread.
 
-**Call shape [`thrd_current`](../os.lm2#L10687):**
+**Call shape [`thrd_current`](../os.lm2#L13191):**
 
 ```lm2
 os\thread\tinycthread\thrd_current()
@@ -448,7 +472,9 @@ Source: [tinycthread.h:338](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thr` | `c.thrd_t` | — |
+| `thr` | `thrd_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int thrd_detach ( thrd_t thr )
@@ -458,7 +484,7 @@ NOT YET IMPLEMENTED.
 
 **Native result:** `int`.
 
-**Call shape [`thrd_detach`](../os.lm2#L10504):**
+**Call shape [`thrd_detach`](../os.lm2#L13321):**
 
 ```lm2
 os\thread\tinycthread\thrd_detach(input_thr)
@@ -476,8 +502,10 @@ Source: [tinycthread.h:343](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thr0` | `c.thrd_t` | — |
-| `thr1` | `c.thrd_t` | — |
+| `thr0` | `thrd_t` | — |
+| `thr1` | `thrd_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int thrd_equal ( thrd_t thr0 , thrd_t thr1 )
@@ -488,7 +516,7 @@ Compare two thread identifiers. The function determines if two thread identifier
 **Result:** Zero if the two thread identifiers refer to different threads.
 Otherwise a nonzero value is returned.
 
-**Call shape [`thrd_equal`](../os.lm2#L10494):**
+**Call shape [`thrd_equal`](../os.lm2#L13311):**
 
 ```lm2
 os\thread\tinycthread\thrd_equal(input_thr0 input_thr1)
@@ -516,7 +544,7 @@ Terminate execution of the calling thread.
 
 **Native result:** `void`.
 
-**Call shape [`thrd_exit`](../os.lm2#L10535):**
+**Call shape [`thrd_exit`](../os.lm2#L13029):**
 
 ```lm2
 os\thread\tinycthread\thrd_exit(input_res)
@@ -534,8 +562,10 @@ Source: [tinycthread.h:354](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thr` | `c.thrd_t` | The thread to join with. |
+| `thr` | `thrd_t` | The thread to join with. |
 | `res` | `@int` | If this pointer is not NULL, the function will store the result code of the given thread in the integer pointed to by `res.` |
+
+**LMX result type:** `int`.
 
 ```c
 int thrd_join ( thrd_t thr , int * res )
@@ -563,7 +593,7 @@ not be honored.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN.
 
-**Call shape [`thrd_join`](../os.lm2#L10567):**
+**Call shape [`thrd_join`](../os.lm2#L13156):**
 
 ```lm2
 os\thread\tinycthread\thrd_join(input_thr input_res)
@@ -581,8 +611,10 @@ Source: [tinycthread.h:359](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `time_point` | `c.lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5` | A point in time at which the thread will resume (absolute time). |
-| `remaining` | `c.lmx_systems_tinycthread_struct_timespec_267a937256` | If non-NULL, this parameter will hold the remaining time until time_point upon return. This will typically be zero, but if the thread was woken up by a signal that is not ignored before time_point was reached `remaining` will hold a positive time. |
+| `time_point` | `@const_struct_timespec` | A point in time at which the thread will resume (absolute time). |
+| `remaining` | `@timespec` | If non-NULL, this parameter will hold the remaining time until time_point upon return. This will typically be zero, but if the thread was woken up by a signal that is not ignored before time_point was reached `remaining` will hold a positive time. |
+
+**LMX result type:** `int`.
 
 ```c
 int thrd_sleep ( const struct timespec * time_point , struct timespec * remaining )
@@ -592,7 +624,7 @@ Put the calling thread to sleep. Suspend execution of the calling thread.
 
 **Result:** 0 (zero) on successful sleep, or -1 if an interrupt occurred.
 
-**Call shape [`thrd_sleep`](../os.lm2#L10551):**
+**Call shape [`thrd_sleep`](../os.lm2#L13080):**
 
 ```lm2
 os\thread\tinycthread\thrd_sleep(input_time_point input_remaining)
@@ -618,7 +650,7 @@ Yield execution to another thread. Permit other threads to run, even if the curr
 
 **Native result:** `void`.
 
-**Call shape [`thrd_yield`](../os.lm2#L10696):**
+**Call shape [`thrd_yield`](../os.lm2#L13200):**
 
 ```lm2
 os\thread\tinycthread\thrd_yield()
@@ -636,8 +668,10 @@ Source: [tinycthread.h:382](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `@c.tss_t` | The unique key identifier that will be set if the function is successful. |
-| `dtor` | `c.tss_dtor_t` | Destructor function. This can be NULL. |
+| `key` | `@tss_t` | The unique key identifier that will be set if the function is successful. |
+| `dtor` | `tss_dtor_t` | Destructor function. This can be NULL. |
+
+**LMX result type:** `int`.
 
 ```c
 int tss_create ( tss_t * key , tss_dtor_t dtor )
@@ -652,7 +686,7 @@ note: The destructor function is not supported under Windows. If `dtor` is
 not NULL when calling this function under Windows, the function will fail
 and return `thrd_error`.
 
-**Call shape [`tss_create`](../os.lm2#L10676):**
+**Call shape [`tss_create`](../os.lm2#L13140):**
 
 ```lm2
 os\thread\tinycthread\tss_create(input_key input_dtor)
@@ -670,7 +704,7 @@ Source: [tinycthread.h:400](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `c.tss_t` | The key that shall be deleted. |
+| `key` | `tss_t` | The key that shall be deleted. |
 
 ```c
 void tss_delete ( tss_t key )
@@ -680,7 +714,7 @@ Delete a thread-specific storage. The function releases any resources used by th
 
 **Native result:** `void`.
 
-**Call shape [`tss_delete`](../os.lm2#L10525):**
+**Call shape [`tss_delete`](../os.lm2#L13362):**
 
 ```lm2
 os\thread\tinycthread\tss_delete(input_key)
@@ -698,7 +732,9 @@ Source: [tinycthread.h:412](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `c.tss_t` | The thread-specific storage identifier. |
+| `key` | `tss_t` | The thread-specific storage identifier. |
+
+**LMX result type:** `@`.
 
 ```c
 void * tss_get ( tss_t key )
@@ -709,7 +745,7 @@ Get the value for a thread-specific storage.
 **Result:** The value for the current thread held in the given thread-specific
 storage.
 
-**Call shape [`tss_get`](../os.lm2#L10516):**
+**Call shape [`tss_get`](../os.lm2#L13353):**
 
 ```lm2
 os\thread\tinycthread\tss_get(input_key)
@@ -727,8 +763,10 @@ Source: [tinycthread.h:419](https://github.com/tinycthread/tinycthread/blob/8d16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `c.tss_t` | The thread-specific storage identifier. |
+| `key` | `tss_t` | The thread-specific storage identifier. |
 | `val` | `@` | The value of the thread-specific storage to set for the current thread. |
+
+**LMX result type:** `int`.
 
 ```c
 int tss_set ( tss_t key , void * val )
@@ -739,7 +777,7 @@ Set the value for a thread-specific storage.
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`tss_set`](../os.lm2#L10581):**
+**Call shape [`tss_set`](../os.lm2#L13170):**
 
 ```lm2
 os\thread\tinycthread\tss_set(input_key input_val)

@@ -3,13 +3,13 @@
 
 C99Signatures_sqlite_vec_sqlite_vec:
     Facades:
-        sqlite3_vec_init :: db\sql\vector\sqlite_vec\mixed_ref_c_sqlite3_ref_ref_char_c_lmx_sqlite_vec_sqlite_vec_readonl_e6328a66e636\db_pzErrMsg_pApi_to_int
-        sqlite3_vec_numpy_init :: db\sql\vector\sqlite_vec\mixed_ref_c_sqlite3_ref_ref_char_c_lmx_sqlite_vec_sqlite_vec_readonl_e6328a66e636\db_pzErrMsg_pApi_to_int
-        sqlite3_vec_static_blobs_init :: db\sql\vector\sqlite_vec\mixed_ref_c_sqlite3_ref_ref_char_c_lmx_sqlite_vec_sqlite_vec_readonl_e6328a66e636\db_pzErrMsg_pApi_to_int
+        sqlite3_vec_init :: db\sql\vector\sqlite_vec\mixed_ref_sqlite3_ref_ref_char_ref_const_sqlite3_api_routines\db_pzErrMsg_pApi_to_int
+        sqlite3_vec_numpy_init :: db\sql\vector\sqlite_vec\mixed_ref_sqlite3_ref_ref_char_ref_const_sqlite3_api_routines\db_pzErrMsg_pApi_to_int
+        sqlite3_vec_static_blobs_init :: db\sql\vector\sqlite_vec\mixed_ref_sqlite3_ref_ref_char_ref_const_sqlite3_api_routines\db_pzErrMsg_pApi_to_int
     Native:
-        sqlite3_vec_init :: db\sql\vector\sqlite_vec\mixed_ref_c_sqlite3_ref_ref_char_c_lmx_sqlite_vec_sqlite_vec_readonl_e6328a66e636\db_pzErrMsg_pApi_to_int
-        sqlite3_vec_numpy_init :: db\sql\vector\sqlite_vec\mixed_ref_c_sqlite3_ref_ref_char_c_lmx_sqlite_vec_sqlite_vec_readonl_e6328a66e636\db_pzErrMsg_pApi_to_int
-        sqlite3_vec_static_blobs_init :: db\sql\vector\sqlite_vec\mixed_ref_c_sqlite3_ref_ref_char_c_lmx_sqlite_vec_sqlite_vec_readonl_e6328a66e636\db_pzErrMsg_pApi_to_int
+        sqlite3_vec_init :: db\sql\vector\sqlite_vec\mixed_ref_sqlite3_ref_ref_char_ref_const_sqlite3_api_routines\db_pzErrMsg_pApi_to_int
+        sqlite3_vec_numpy_init :: db\sql\vector\sqlite_vec\mixed_ref_sqlite3_ref_ref_char_ref_const_sqlite3_api_routines\db_pzErrMsg_pApi_to_int
+        sqlite3_vec_static_blobs_init :: db\sql\vector\sqlite_vec\mixed_ref_sqlite3_ref_ref_char_ref_const_sqlite3_api_routines\db_pzErrMsg_pApi_to_int
 
 C99SignatureIndex_sqlite_vec_sqlite_vec:
     []char: format "lmx.named-c-contracts.v1"

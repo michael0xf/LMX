@@ -8,24 +8,24 @@ C99SignatureData_systems_tinydir:
 
 C99Signatures_systems_tinydir:
     Facades:
-        tinydir_close :: os\path\tinydir\ref_c_tinydir_dir\dir_to_void
-        tinydir_file_open :: os\path\tinydir\mixed_ref_c_tinydir_file_c_lmx_systems_tinydir_readonly_char_aecdf12d32\file_path_to_int
-        tinydir_next :: os\path\tinydir\ref_c_tinydir_dir\dir_to_int
-        tinydir_open :: os\path\tinydir\mixed_ref_c_tinydir_dir_c_lmx_systems_tinydir_readonly_char_aecdf12d32\dir_path_to_int
-        tinydir_open_sorted :: os\path\tinydir\mixed_ref_c_tinydir_dir_c_lmx_systems_tinydir_readonly_char_aecdf12d32\dir_path_to_int
-        tinydir_open_subdir_n :: os\path\tinydir\mixed_ref_c_tinydir_dir_size_t\dir_i_to_int
-        tinydir_readfile :: os\path\tinydir\mixed_c_lmx_systems_tinydir_readonly_tinydir_dir_8e13e257ed_ref_c_tinydir_file\dir_file_to_int
-        tinydir_readfile_n :: os\path\tinydir\mixed_c_lmx_systems_tinydir_readonly_tinydir_dir_8e13e257ed_ref_c_tinydir_file_size_t\dir_file_i_to_int
+        tinydir_close :: os\path\tinydir\ref_tinydir_dir\dir_to_void
+        tinydir_file_open :: os\path\tinydir\mixed_ref_tinydir_file_const_char_ptr\file_path_to_int
+        tinydir_next :: os\path\tinydir\ref_tinydir_dir\dir_to_int
+        tinydir_open :: os\path\tinydir\mixed_ref_tinydir_dir_const_char_ptr\dir_path_to_int
+        tinydir_open_sorted :: os\path\tinydir\mixed_ref_tinydir_dir_const_char_ptr\dir_path_to_int
+        tinydir_open_subdir_n :: os\path\tinydir\mixed_ref_tinydir_dir_size_t\dir_i_to_int
+        tinydir_readfile :: os\path\tinydir\mixed_ref_const_tinydir_dir_ref_tinydir_file\dir_file_to_int
+        tinydir_readfile_n :: os\path\tinydir\mixed_ref_const_tinydir_dir_ref_tinydir_file_size_t\dir_file_i_to_int
     Native:
         _tinydir_dirent_buf_size :: C99SignatureData_systems_tinydir\d_26138ae1750bcf645a49
-        tinydir_close :: os\path\tinydir\ref_c_tinydir_dir\dir_to_void
-        tinydir_file_open :: os\path\tinydir\mixed_ref_c_tinydir_file_c_lmx_systems_tinydir_readonly_char_aecdf12d32\file_path_to_int
-        tinydir_next :: os\path\tinydir\ref_c_tinydir_dir\dir_to_int
-        tinydir_open :: os\path\tinydir\mixed_ref_c_tinydir_dir_c_lmx_systems_tinydir_readonly_char_aecdf12d32\dir_path_to_int
-        tinydir_open_sorted :: os\path\tinydir\mixed_ref_c_tinydir_dir_c_lmx_systems_tinydir_readonly_char_aecdf12d32\dir_path_to_int
-        tinydir_open_subdir_n :: os\path\tinydir\mixed_ref_c_tinydir_dir_size_t\dir_i_to_int
-        tinydir_readfile :: os\path\tinydir\mixed_c_lmx_systems_tinydir_readonly_tinydir_dir_8e13e257ed_ref_c_tinydir_file\dir_file_to_int
-        tinydir_readfile_n :: os\path\tinydir\mixed_c_lmx_systems_tinydir_readonly_tinydir_dir_8e13e257ed_ref_c_tinydir_file_size_t\dir_file_i_to_int
+        tinydir_close :: os\path\tinydir\ref_tinydir_dir\dir_to_void
+        tinydir_file_open :: os\path\tinydir\mixed_ref_tinydir_file_const_char_ptr\file_path_to_int
+        tinydir_next :: os\path\tinydir\ref_tinydir_dir\dir_to_int
+        tinydir_open :: os\path\tinydir\mixed_ref_tinydir_dir_const_char_ptr\dir_path_to_int
+        tinydir_open_sorted :: os\path\tinydir\mixed_ref_tinydir_dir_const_char_ptr\dir_path_to_int
+        tinydir_open_subdir_n :: os\path\tinydir\mixed_ref_tinydir_dir_size_t\dir_i_to_int
+        tinydir_readfile :: os\path\tinydir\mixed_ref_const_tinydir_dir_ref_tinydir_file\dir_file_to_int
+        tinydir_readfile_n :: os\path\tinydir\mixed_ref_const_tinydir_dir_ref_tinydir_file_size_t\dir_file_i_to_int
 
 C99SignatureIndex_systems_tinydir:
     []char: format "lmx.named-c-contracts.v1"

@@ -12,7 +12,7 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LMX Static Embeddings | [Help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L179) | Averaging vectors from a table with optional L2 normalization. |
+| LMX Static Embeddings | [Help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L209) | Averaging vectors from a table with optional L2 normalization. |
 
 <a id="purpose-utilities"></a>
 ## Mean vector and operation result
@@ -27,9 +27,9 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 | `output`, `output_count` | Buffer of at least `dimensions` float elements; capacity is an element count. |
 | `status` | Result code to obtain its textual description. |
 
-- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L187)
+- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L237)
 
-  **Call shape [`lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L187):**
+  **Call shape [`lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L237):**
 
   ```lm2
   ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
@@ -41,11 +41,11 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
   [Full method reference](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.md#method-capi_2d81a5a9e0f0d3cc).
 
-- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L208)
+- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L258)
 
   Arithmetic mean of the rows selected by ids, optionally L2-normalized.
 
-  **Call shape [`lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L208):**
+  **Call shape [`lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L258):**
 
   ```lm2
   ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
@@ -67,13 +67,13 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e: table
-        c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e: ids
+        @ml\embedding\static_embeddings\const_lmx_embedding_table: table
+        const_uint32_t_ptr: ids
         size_t: token_count
         int: normalize
         @float: output
         size_t: output_count
-        return: c.lmx_embedding_status
+        return: ml\embedding\static_embeddings\lmx_embedding_status
         run:
             return: ml\embedding\lmx_static_embeddings_encode_ids(table ids token_count normalize output output_count)
 ```
@@ -102,6 +102,6 @@ The check observes the result and output data:
 | Read output[0] through an admitted float-buffer observer. | `0.5` |
 | Read output[1] through an admitted float-buffer observer. | `0.5` |
 
-[LMX example](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2#L75) · [LMX test](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2#L105)
+[LMX example](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2#L76) · [LMX test](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2#L106)
 
 Test execution status: `NOT_RUN`.

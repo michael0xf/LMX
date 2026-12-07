@@ -12,7 +12,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Libevent | [Справка](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L7762) | Переносимая обработка событий и буферный ввод-вывод. evbuffer владеет очередью байтов независимо от сокета. |
+| Libevent | [Справка](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L9942) | Переносимая обработка событий и буферный ввод-вывод. evbuffer владеет очередью байтов независимо от сокета. |
 
 <a id="purpose-http"></a>
 ## HTTP-серверы и запросы
@@ -29,13 +29,13 @@ HTTP-сервер связывает адрес прослушивания с о
 | `cb`, `arg`, `cb_arg`, `function`, `argument` | Set_cb/gencb устанавливает обработчик запросов; bevcb создаёт bufferevent. Chunk callback сообщает отправку части ответа. Foreach вызывает function с argument для listeners. |
 | `methods`, `content_type`, `flags`, `max_body_size`, `timeout_in_secs`, `tv` | Methods — маска разрешённых HTTP-методов, content_type — MIME type по умолчанию. Max_body_size ограничивает байты тела, flags — режим сервера. Timeout задаётся секундами либо timeval. |
 
-- [`net\event\evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L12060)
+- [`net\event\evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L14473)
 
   Заставляет сервер HTTP принимать соединения через указанный socket.
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова [`evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L12060):**
+  **Форма вызова [`evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L14473):**
 
   ```lm2
   net\event\libevent\evhttp_accept_socket(input_http input_fd)
@@ -47,13 +47,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_5c55989ab83d6f48).
 
-- [`net\event\evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L12047)
+- [`net\event\evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L14486)
 
   Подобен evhttp_accept_socket(), но возвращает handle для ссылки на socket.
 
   **Результат:** handle socket в случае успеха, NULL в случае неудачи.
 
-  **Форма вызова [`evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L12047):**
+  **Форма вызова [`evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L14486):**
 
   ```lm2
   net\event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
@@ -65,11 +65,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_5bb74b73b35094a2).
 
-- [`net\event\evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L12173)
+- [`net\event\evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L14309)
 
   Добавьте псевдоним сервера к object http. object http может быть виртуальным хостом или основным сервером.
 
-  **Форма вызова [`evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L12173):**
+  **Форма вызова [`evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L14309):**
 
   ```lm2
   net\event\libevent\evhttp_add_server_alias(input_http input_alias)
@@ -81,13 +81,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_2bd6e4f6532a56b5).
 
-- [`net\event\evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L12101)
+- [`net\event\evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L14395)
 
   Добавляет виртуальный хост на http-сервер.
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова [`evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L12101):**
+  **Форма вызова [`evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L14395):**
 
   ```lm2
   net\event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
@@ -99,11 +99,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_bde3e99fb7c38eaa).
 
-- [`net\event\evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L12129)
+- [`net\event\evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L14552)
 
   Самый низкоуровневый method evhttp_bind/accept: принимает evconnlistener и возвращает evhttp_bound_socket. Слушатель будет освобожден, когда будет освобожден связанный socket.
 
-  **Форма вызова [`evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L12129):**
+  **Форма вызова [`evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L14552):**
 
   ```lm2
   net\event\libevent\evhttp_bind_listener(input_http input_listener)
@@ -115,13 +115,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_eabf091a57387b23).
 
-- [`net\event\evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L12238)
+- [`net\event\evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L14344)
 
   Привязывает сервер HTTP к указанному адресу и порту.
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова [`evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L12238):**
+  **Форма вызова [`evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L14344):**
 
   ```lm2
   net\event\libevent\evhttp_bind_socket(input_http input_address input_port)
@@ -133,13 +133,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ca643d15856b170c).
 
-- [`net\event\evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L12223)
+- [`net\event\evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L14359)
 
   Подобен evhttp_bind_socket(), но возвращает handle для ссылки на socket.
 
   **Результат:** handle socket в случае успеха, NULL в случае неудачи.
 
-  **Форма вызова [`evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L12223):**
+  **Форма вызова [`evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L14359):**
 
   ```lm2
   net\event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
@@ -151,13 +151,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_a2a01e26d3708aa8).
 
-- [`net\event\evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L8945)
+- [`net\event\evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L16333)
 
   Получите необработанный file descriptor, на который ссылается evhttp_bound_socket.
 
   **Результат:** file descriptor, используемый привязанным socket
 
-  **Форма вызова [`evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L8945):**
+  **Форма вызова [`evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L16333):**
 
   ```lm2
   net\event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
@@ -169,11 +169,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_d025311c594369c3).
 
-- [`net\event\evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L8955)
+- [`net\event\evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L16343)
 
   Верните прослушиватель, используемый для реализации связанного socket.
 
-  **Форма вызова [`evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L8955):**
+  **Форма вызова [`evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L16343):**
 
   ```lm2
   net\event\libevent\evhttp_bound_socket_get_listener(input_bound)
@@ -185,11 +185,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_c2a93e7f95d112a7).
 
-- [`net\event\evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L12072)
+- [`net\event\evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L14564)
 
   Заставляет сервер HTTP перестать принимать соединения на указанном socket.
 
-  **Форма вызова [`evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L12072):**
+  **Форма вызова [`evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L14564):**
 
   ```lm2
   net\event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
@@ -201,11 +201,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_30afa1f6ae05543a).
 
-- [`net\event\evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L12161)
+- [`net\event\evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L14297)
 
   Удаляет callback для указанного URI.
 
-  **Форма вызова [`evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L12161):**
+  **Форма вызова [`evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L14297):**
 
   ```lm2
   net\event\libevent\evhttp_del_cb(input_arg1 input_arg2)
@@ -217,11 +217,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_1f3cd0042ad3460d).
 
-- [`net\event\evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L12278)
+- [`net\event\evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L14538)
 
   Применяет function, указанную в первом argument, ко всем evhttp_bound_sockets, связанным с "http". Пользователь не должен пытаться освободить или удалить какие-либо соединения, socket или прослушиватели в callback "function".
 
-  **Форма вызова [`evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L12278):**
+  **Форма вызова [`evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L14538):**
 
   ```lm2
   net\event\libevent\evhttp_foreach_bound_socket(input_http input_function input_argument)
@@ -233,11 +233,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_c26ff7340a8e52d5).
 
-- [`net\event\evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L8909)
+- [`net\event\evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L16297)
 
   Освободите ранее созданный сервер HTTP.
 
-  **Форма вызова [`evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L8909):**
+  **Форма вызова [`evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L16297):**
 
   ```lm2
   net\event\libevent\evhttp_free(input_http)
@@ -249,13 +249,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_a1c4b0d22b097ff1).
 
-- [`net\event\evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L8841)
+- [`net\event\evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L16254)
 
   Создайте новый сервер HTTP.
 
   **Результат:** pointer на вновь инициализированную structure сервера evhttp или NULL в случае ошибки
 
-  **Форма вызова [`evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L8841):**
+  **Форма вызова [`evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L16254):**
 
   ```lm2
   net\event\libevent\evhttp_new(input_base)
@@ -267,13 +267,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_572f1648d8ca40a0).
 
-- [`net\event\evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L9416)
+- [`net\event\evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L11322)
 
   Вспомогательная function для анализа argument в запросе.
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова [`evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L9416):**
+  **Форма вызова [`evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L11322):**
 
   ```lm2
   net\event\libevent\evhttp_parse_query(input_uri input_headers)
@@ -285,13 +285,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_2f15a2a0fee8a0fd).
 
-- [`net\event\evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L9424)
+- [`net\event\evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L11330)
 
   Вспомогательная function для анализа argument из части запроса HTTP URI.
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова [`evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L9424):**
+  **Форма вызова [`evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L11330):**
 
   ```lm2
   net\event\libevent\evhttp_parse_query_str(input_uri input_headers)
@@ -303,11 +303,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f00fc103fd28b9a5).
 
-- [`net\event\evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L12180)
+- [`net\event\evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L14316)
 
   Удалите псевдоним сервера из object http.
 
-  **Форма вызова [`evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L12180):**
+  **Форма вызова [`evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L14316):**
 
   ```lm2
   net\event\libevent\evhttp_remove_server_alias(input_http input_alias)
@@ -319,13 +319,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f873a67c69bb23c7).
 
-- [`net\event\evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L8922)
+- [`net\event\evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L16310)
 
   Удаляет виртуальный хост с http-сервера.
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова [`evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L8922):**
+  **Форма вызова [`evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L16310):**
 
   ```lm2
   net\event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
@@ -337,11 +337,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_d307ed394366d75a).
 
-- [`net\event\evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L12478)
+- [`net\event\evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L14646)
 
   Отправьте клиенту сообщение об ошибке HTML.
 
-  **Форма вызова [`evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L12478):**
+  **Форма вызова [`evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L14646):**
 
   ```lm2
   net\event\libevent\evhttp_send_error(input_req input_error input_reason)
@@ -353,11 +353,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f7ca4e19496bb2a3).
 
-- [`net\event\evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L12537)
+- [`net\event\evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L14662)
 
   Отправьте клиенту ответ HTML.
 
-  **Форма вызова [`evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L12537):**
+  **Форма вызова [`evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L14662):**
 
   ```lm2
   net\event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
@@ -369,11 +369,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ce9357ef813eeca1).
 
-- [`net\event\evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L12549)
+- [`net\event\evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L14674)
 
   Отправьте еще один фрагмент данных как часть текущего фрагментированного ответа.
 
-  **Форма вызова [`evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L12549):**
+  **Форма вызова [`evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L14674):**
 
   ```lm2
   net\event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
@@ -385,11 +385,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_6b835b94b91ad8ca).
 
-- [`net\event\evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L12506)
+- [`net\event\evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L14690)
 
   Отправьте еще один фрагмент данных как часть текущего фрагментированного ответа.
 
-  **Форма вызова [`evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L12506):**
+  **Форма вызова [`evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L14690):**
 
   ```lm2
   net\event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
@@ -401,11 +401,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_d9e629ddcc3bd2c2).
 
-- [`net\event\evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L9105)
+- [`net\event\evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L16493)
 
   Завершите фрагментированный ответ, освободив запрос при необходимости.
 
-  **Форма вызова [`evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L9105):**
+  **Форма вызова [`evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L16493):**
 
   ```lm2
   net\event\libevent\evhttp_send_reply_end(input_req)
@@ -417,11 +417,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_cc453a7502d3306f).
 
-- [`net\event\evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L12464)
+- [`net\event\evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L14632)
 
   Инициировать ответ с использованием фрагментов Transfer-Encoding.
 
-  **Форма вызова [`evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L12464):**
+  **Форма вызова [`evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L14632):**
 
   ```lm2
   net\event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
@@ -433,11 +433,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_0b514b3eebfc27a8).
 
-- [`net\event\evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L12033)
+- [`net\event\evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L14430)
 
   Устанавливает, какие method HTTP поддерживаются в запросах, принимаемых этим сервером и передаваемых в callback пользователя.
 
-  **Форма вызова [`evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L12033):**
+  **Форма вызова [`evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L14430):**
 
   ```lm2
   net\event\libevent\evhttp_set_allowed_methods(input_http input_methods)
@@ -449,11 +449,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_e82a6e52f1b029bd).
 
-- [`net\event\evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L12207)
+- [`net\event\evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L14445)
 
   Установите callback, используемый для создания новых событий буфера для подключений к данному object evhttp.
 
-  **Форма вызова [`evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L12207):**
+  **Форма вызова [`evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L14445):**
 
   ```lm2
   net\event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
@@ -465,13 +465,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_a859ef4368d5f671).
 
-- [`net\event\evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12148)
+- [`net\event\evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L14378)
 
   Установить callback для указанного URI
 
   **Результат:** 0 в случае успеха, -1, если callback уже существовал, -2 в случае сбоя.
 
-  **Форма вызова [`evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12148):**
+  **Форма вызова [`evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L14378):**
 
   ```lm2
   net\event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
@@ -483,11 +483,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_97eb7b36643214ec).
 
-- [`net\event\evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L12192)
+- [`net\event\evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L14328)
 
   Установите значение, которое будет использоваться для заголовка Content-Type, если он не указан. Если string type контента — NULL, заголовок Content-Type не будет добавлен автоматически.
 
-  **Форма вызова [`evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L12192):**
+  **Форма вызова [`evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L14328):**
 
   ```lm2
   net\event\libevent\evhttp_set_default_content_type(input_http input_content_type)
@@ -499,13 +499,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_2d1f2062c011cdc9).
 
-- [`net\event\evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12252)
+- [`net\event\evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L14500)
 
   Установите flag подключения для сервера HTTP.
 
   **Результат:** 0 в случае успеха, в противном случае не ноль (например, если flag не поддерживается).
 
-  **Форма вызова [`evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12252):**
+  **Форма вызова [`evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L14500):**
 
   ```lm2
   net\event\libevent\evhttp_set_flags(input_http input_flags)
@@ -517,11 +517,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_5bee38a79ea80d33).
 
-- [`net\event\evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L12115)
+- [`net\event\evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L14459)
 
   Установите callback для всех запросов, которые не перехватываются конкретными callback.
 
-  **Форма вызова [`evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L12115):**
+  **Форма вызова [`evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L14459):**
 
   ```lm2
   net\event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
@@ -533,11 +533,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_e09ff1a1d859d314).
 
-- [`net\event\evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12010)
+- [`net\event\evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L14407)
 
   Документ XXX.
 
-  **Форма вызова [`evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12010):**
+  **Форма вызова [`evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L14407):**
 
   ```lm2
   net\event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
@@ -549,11 +549,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_e0a60e7e1a88893c).
 
-- [`net\event\evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12263)
+- [`net\event\evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L14511)
 
   Установите timeout для запроса HTTP.
 
-  **Форма вызова [`evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12263):**
+  **Форма вызова [`evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L14511):**
 
   ```lm2
   net\event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
@@ -565,11 +565,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_65418e68c6f93782).
 
-- [`net\event\evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L12084)
+- [`net\event\evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L14523)
 
   Установите timeout для запроса HTTP.
 
-  **Форма вызова [`evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L12084):**
+  **Форма вызова [`evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L14523):**
 
   ```lm2
   net\event\libevent\evhttp_set_timeout_tv(input_http input_tv)
@@ -581,13 +581,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_41f9e215b852c997).
 
-- [`net\event\evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L9402)
+- [`net\event\evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L11236)
 
   Запустите сервер HTTP по указанному адресу и порту.
 
   **Результат:** pointer на вновь инициализированную structure сервера evhttp или NULL в случае ошибки
 
-  **Форма вызова [`evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L9402):**
+  **Форма вызова [`evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L11236):**
 
   ```lm2
   net\event\libevent\evhttp_start(input_address input_port)
@@ -609,13 +609,13 @@ HTTP-сервер связывает адрес прослушивания с о
 | `uri`, `source_uri`, `str`, `html`, `flags`, `fragment`, `host`, `path`, `port`, `query`, `scheme`, `userinfo` | Parse читает source_uri и создаёт URI object; setters записывают соответствующие части. Encode/decode читает текст uri/str, htmlescape — html. Flags управляет обработкой URI. |
 | `buf`, `limit`, `decode_plus`, `size_out`, `size`, `space_to_plus` | Join записывает URI в buf ёмкостью limit байтов. Decode_plus разрешает преобразование «+» в пробел; size_out получает длину результата. Encode читает size байтов и при space_to_plus кодирует пробел как «+». |
 
-- [`net\event\evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L12727)
+- [`net\event\evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L14841)
 
   Добавляет заголовок в список существующих заголовков.
 
   **Результат:** 0 в случае успеха, -1 в противном случае.
 
-  **Форма вызова [`evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L12727):**
+  **Форма вызова [`evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L14841):**
 
   ```lm2
   net\event\libevent\evhttp_add_header(input_headers input_key input_value)
@@ -627,11 +627,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_a9bcb9001b826de8).
 
-- [`net\event\evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L9125)
+- [`net\event\evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L16513)
 
   Удаляет все заголовки из списка заголовков.
 
-  **Форма вызова [`evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L9125):**
+  **Форма вызова [`evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L16513):**
 
   ```lm2
   net\event\libevent\evhttp_clear_headers(input_headers)
@@ -643,9 +643,9 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_c8d397bf731d9387).
 
-- [`net\event\evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12299)
+- [`net\event\evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L14145)
 
-  **Форма вызова [`evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12299):**
+  **Форма вызова [`evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L14145):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_max_headers_size)
@@ -657,13 +657,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ba1410d6e7124574).
 
-- [`net\event\evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L7960)
+- [`net\event\evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L10061)
 
   Вспомогательная function для декодирования string, закодированной URI. В отличие от evhttp_uridecode, он декодирует все символы плюса, которые появляются как _after_ первым символом вопросительного знака, но не декодирует знаки плюса, которые встречаются перед ним. Это не лучший способ декодировать URI полностью или частично.
 
   **Результат:** вновь выделенный незакодированный URI или NULL в случае сбоя
 
-  **Форма вызова [`evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L7960):**
+  **Форма вызова [`evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L10061):**
 
   ```lm2
   net\event\libevent\evhttp_decode_uri(input_uri)
@@ -675,13 +675,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_aca1b0c41c18e394).
 
-- [`net\event\evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L7947)
+- [`net\event\evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L10048)
 
   Вспомогательная function для кодирования string для включения в URI. Все символы заменяются их шестнадцатеричными эквивалентами (%22), за исключением символов, явно не зарезервированных RFC3986, то есть буквенно-цифровых символов ASCII, дефиса, точки, подчеркивания и тильды.
 
   **Результат:** вновь выделенная string в кодировке URI или NULL в случае сбоя
 
-  **Форма вызова [`evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L7947):**
+  **Форма вызова [`evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L10048):**
 
   ```lm2
   net\event\libevent\evhttp_encode_uri(input_str)
@@ -693,13 +693,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_7c8a493b0c15e0d6).
 
-- [`net\event\evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L9630)
+- [`net\event\evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L11744)
 
   Находит значение, принадлежащее заголовку.
 
   **Результат:** pointer на значение заголовка или NULL, если заголовок не найден.
 
-  **Форма вызова [`evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L9630):**
+  **Форма вызова [`evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L11744):**
 
   ```lm2
   net\event\libevent\evhttp_find_header(input_headers input_key)
@@ -711,13 +711,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_e69be39f4123204a).
 
-- [`net\event\evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L7900)
+- [`net\event\evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L10001)
 
   Экранируйте символы HTML в string.
 
   **Результат:** экранированная string HTML или NULL в случае ошибки
 
-  **Форма вызова [`evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L7900):**
+  **Форма вызова [`evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L10001):**
 
   ```lm2
   net\event\libevent\evhttp_htmlescape(input_html)
@@ -729,13 +729,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_4ab9d71eac35d880).
 
-- [`net\event\evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L12711)
+- [`net\event\evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L14825)
 
   Удаляет заголовок из списка существующих заголовков.
 
   **Результат:** 0, если заголовок был удален, -1 в противном случае.
 
-  **Форма вызова [`evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L12711):**
+  **Форма вызова [`evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L14825):**
 
   ```lm2
   net\event\libevent\evhttp_remove_header(input_headers input_key)
@@ -747,11 +747,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_fb1a937be8260ae5).
 
-- [`net\event\evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L8149)
+- [`net\event\evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L15546)
 
   Возвращает запрос URI (проанализированный)
 
-  **Форма вызова [`evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L8149):**
+  **Форма вызова [`evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L15546):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_evhttp_uri(input_req)
@@ -763,11 +763,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_c29a56ba008f85b1).
 
-- [`net\event\evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L9062)
+- [`net\event\evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L16460)
 
   Возвращает входные заголовки
 
-  **Форма вызова [`evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L9062):**
+  **Форма вызова [`evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L16460):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_input_headers(input_req)
@@ -779,11 +779,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_70426f64163af811).
 
-- [`net\event\evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L9068)
+- [`net\event\evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L16466)
 
   Возвращает выходные заголовки
 
-  **Форма вызова [`evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L9068):**
+  **Форма вызова [`evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L16466):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_output_headers(input_req)
@@ -795,11 +795,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ea263fd03fca2bf0).
 
-- [`net\event\evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L8139)
+- [`net\event\evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L15517)
 
   Возвращает запрос URI.
 
-  **Форма вызова [`evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L8139):**
+  **Форма вызова [`evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L15517):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_uri(input_req)
@@ -811,11 +811,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_31fd7fe4a4d98f33).
 
-- [`net\event\evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L12576)
+- [`net\event\evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L14603)
 
   Зарегистрируйте callback для дополнительного анализа заголовков запросов.
 
-  **Форма вызова [`evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L12576):**
+  **Форма вызова [`evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L14603):**
 
   ```lm2
   net\event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
@@ -827,11 +827,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_dde82ef222567dd0).
 
-- [`net\event\evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12021)
+- [`net\event\evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L14418)
 
   Документ XXX.
 
-  **Форма вызова [`evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12021):**
+  **Форма вызова [`evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L14418):**
 
   ```lm2
   net\event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size)
@@ -843,11 +843,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_0bd1651f57b30cb7).
 
-- [`net\event\evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L9115)
+- [`net\event\evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L16503)
 
   Освободить всю memory, выделенную для анализируемого URI. Используйте это только для URI, сгенерированных evhttp_uri_parse.
 
-  **Форма вызова [`evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L9115):**
+  **Форма вызова [`evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L16503):**
 
   ```lm2
   net\event\libevent\evhttp_uri_free(input_uri)
@@ -859,11 +859,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_d5b4aa672cefdbaa).
 
-- [`net\event\evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L8169)
+- [`net\event\evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L15557)
 
   Возвращает часть фрагмента evhttp_uri (исключая начальный "#") или NULL, если для него не установлен фрагмент.
 
-  **Форма вызова [`evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L8169):**
+  **Форма вызова [`evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L15557):**
 
   ```lm2
   net\event\libevent\evhttp_uri_get_fragment(input_uri)
@@ -875,11 +875,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_2945dc244802ed8d).
 
-- [`net\event\evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L8177)
+- [`net\event\evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L15565)
 
   Верните часть хоста evhttp_uri или NULL, если для него не установлен хост. Хост может быть либо обычным именем хоста (в соответствии с производством RFC 3986 "regname" ), либо адресом IPv4, либо пустой string, либо адресом IPv6 в квадратных скобках, либо адресом 'IP-Future' в квадратных скобках.
 
-  **Форма вызова [`evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L8177):**
+  **Форма вызова [`evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L15565):**
 
   ```lm2
   net\event\libevent\evhttp_uri_get_host(input_uri)
@@ -891,11 +891,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_6dbd4c370c500b40).
 
-- [`net\event\evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L8183)
+- [`net\event\evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L15571)
 
   Возвращает часть пути evhttp_uri или NULL, если для него не установлен путь.
 
-  **Форма вызова [`evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L8183):**
+  **Форма вызова [`evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L15571):**
 
   ```lm2
   net\event\libevent\evhttp_uri_get_path(input_uri)
@@ -907,11 +907,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_8c22f772b9cd6324).
 
-- [`net\event\evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L8212)
+- [`net\event\evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L15600)
 
   Верните часть порта evhttp_uri или -1, если порт не установлен.
 
-  **Форма вызова [`evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L8212):**
+  **Форма вызова [`evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L15600):**
 
   ```lm2
   net\event\libevent\evhttp_uri_get_port(input_uri)
@@ -923,11 +923,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_584bc9543b27f114).
 
-- [`net\event\evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L8189)
+- [`net\event\evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L15577)
 
   Вернуть часть запроса evhttp_uri (исключая ведущий "?") или NULL, если у него нет набора запросов.
 
-  **Форма вызова [`evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L8189):**
+  **Форма вызова [`evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L15577):**
 
   ```lm2
   net\event\libevent\evhttp_uri_get_query(input_uri)
@@ -939,11 +939,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b9de77590c65db88).
 
-- [`net\event\evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L8196)
+- [`net\event\evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L15584)
 
   Верните схему evhttp_uri или NULL, если схема не установлена и evhttp_uri содержит Relative-Ref.
 
-  **Форма вызова [`evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L8196):**
+  **Форма вызова [`evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L15584):**
 
   ```lm2
   net\event\libevent\evhttp_uri_get_scheme(input_uri)
@@ -955,11 +955,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_275ad9585942f592).
 
-- [`net\event\evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L8202)
+- [`net\event\evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L15590)
 
   Верните часть информации о пользователе из evhttp_uri или NULL, если для него не установлена информация о пользователе.
 
-  **Форма вызова [`evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L8202):**
+  **Форма вызова [`evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L15590):**
 
   ```lm2
   net\event\libevent\evhttp_uri_get_userinfo(input_uri)
@@ -971,13 +971,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_6b7d430b789b8bb9).
 
-- [`net\event\evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L12685)
+- [`net\event\evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L14799)
 
   Объедините части uri из проанализированных данных, чтобы сформировать ссылку URI.
 
   **Результат:** объединенный uri в виде string или NULL в случае ошибки
 
-  **Форма вызова [`evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L12685):**
+  **Форма вызова [`evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L14799):**
 
   ```lm2
   net\event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
@@ -989,11 +989,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_11e6c46eaa259ebc).
 
-- [`net\event\evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L13337)
+- [`net\event\evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L15273)
 
   Верните новый пустой evhttp_uri без заданных field.
 
-  **Форма вызова [`evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L13337):**
+  **Форма вызова [`evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L15273):**
 
   ```lm2
   net\event\libevent\evhttp_uri_new()
@@ -1005,11 +1005,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_c3055195b88196ac).
 
-- [`net\event\evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L7921)
+- [`net\event\evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L10022)
 
   Псевдоним для evhttp_uri_parse_with_flags(source_uri, 0)
 
-  **Форма вызова [`evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L7921):**
+  **Форма вызова [`evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L10022):**
 
   ```lm2
   net\event\libevent\evhttp_uri_parse(input_source_uri)
@@ -1021,13 +1021,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_9194d51498631c40).
 
-- [`net\event\evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L9577)
+- [`net\event\evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L11375)
 
   Вспомогательная function для анализа ссылки URI, как указано в RFC3986.
 
   **Результат:** контейнер uri для хранения проанализированных данных или NULL, если есть ошибка
 
-  **Форма вызова [`evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L9577):**
+  **Форма вызова [`evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L11375):**
 
   ```lm2
   net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
@@ -1039,11 +1039,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_3e8b8c34c2a5ef50).
 
-- [`net\event\evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12697)
+- [`net\event\evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L14811)
 
   Изменяет flag, установленные для данного URI. Список flag см. в EVHTTP_URI_*.
 
-  **Форма вызова [`evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12697):**
+  **Форма вызова [`evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L14811):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_flags(input_uri input_flags)
@@ -1055,11 +1055,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_95e8edce9deafbc9).
 
-- [`net\event\evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L12590)
+- [`net\event\evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L14704)
 
   Установите фрагмент evhttp_uri или очистите фрагмент, если фрагмент == NULL. Фрагмент не должен содержать начальный "#". Возвращает 0 в случае успеха, -1, если фрагмент имеет неправильный формат.
 
-  **Форма вызова [`evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L12590):**
+  **Форма вызова [`evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L14704):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
@@ -1071,11 +1071,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_c8592880e75d0027).
 
-- [`net\event\evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L12603)
+- [`net\event\evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L14717)
 
   Установите хост evhttp_uri или очистите хост, если хост == NULL. Возвращает 0 в случае успеха, -1, если хост сформирован неправильно.
 
-  **Форма вызова [`evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L12603):**
+  **Форма вызова [`evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L14717):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_host(input_uri input_host)
@@ -1087,11 +1087,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_32a14deeb59b959d).
 
-- [`net\event\evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L12616)
+- [`net\event\evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L14730)
 
   Задайте путь к evhttp_uri или очистите путь, если путь == NULL. Возвращает 0 в случае успеха, -1, если путь сформирован неправильно.
 
-  **Форма вызова [`evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L12616):**
+  **Форма вызова [`evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L14730):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_path(input_uri input_path)
@@ -1103,11 +1103,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_63284acaba0f8d5d).
 
-- [`net\event\evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L12669)
+- [`net\event\evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L14783)
 
   Установите порт evhttp_uri или очистите порт, если порт == -1. Возвращает 0 в случае успеха, -1, если порт сформирован неправильно.
 
-  **Форма вызова [`evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L12669):**
+  **Форма вызова [`evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L14783):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_port(input_uri input_port)
@@ -1119,11 +1119,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_0db2fd4182333b1e).
 
-- [`net\event\evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L12629)
+- [`net\event\evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L14743)
 
   Установите запрос evhttp_uri или очистите запрос, если query== NULL. Запрос не должен включать начальный "?". Возвращает 0 в случае успеха и -1, если запрос сформирован неправильно.
 
-  **Форма вызова [`evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L12629):**
+  **Форма вызова [`evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L14743):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_query(input_uri input_query)
@@ -1135,11 +1135,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_fe2099d9698240ab).
 
-- [`net\event\evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L12642)
+- [`net\event\evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L14756)
 
   Установите схему evhttp_uri или очистите схему, если схема == NULL. Возвращает 0 в случае успеха, -1, если схема сформирована неправильно.
 
-  **Форма вызова [`evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L12642):**
+  **Форма вызова [`evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L14756):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
@@ -1151,11 +1151,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_913eed7aff7d782a).
 
-- [`net\event\evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L12655)
+- [`net\event\evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L14769)
 
   Установите информацию о пользователе evhttp_uri или очистите информацию о пользователе, если userinfo == NULL. Возвращает 0 в случае успеха, -1, если информация о пользователе имеет неправильный формат.
 
-  **Форма вызова [`evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L12655):**
+  **Форма вызова [`evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L14769):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
@@ -1167,13 +1167,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_55ef37ee5d4da2b6).
 
-- [`net\event\evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L9536)
+- [`net\event\evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L11293)
 
   Вспомогательная function для декодирования экранированной string URI или parameter HTTP.
 
   **Результат:** вновь выделенный незакодированный URI или NULL в случае сбоя
 
-  **Форма вызова [`evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L9536):**
+  **Форма вызова [`evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L11293):**
 
   ```lm2
   net\event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
@@ -1185,13 +1185,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_d3fad805c50bd30e).
 
-- [`net\event\evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L9375)
+- [`net\event\evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L11222)
 
   Как evhttp_encode_uri, но если 'size' неотрицательен, обрабатывайте string как длину 'size' в byte. Это позволяет кодировать string, которые могут содержать byte со значением 0.
 
   **Результат:** вновь выделяемая string в кодировке URI или NULL в случае сбоя.
 
-  **Форма вызова [`evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L9375):**
+  **Форма вызова [`evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L11222):**
 
   ```lm2
   net\event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
@@ -1213,11 +1213,11 @@ HTTP-сервер связывает адрес прослушивания с о
 | `req`, `type`, `uri`, `cb`, `arg`, `cbarg`, `cb_arg` | Req — запрос, type/uri задаёт HTTP-метод и путь. Cb с arg/cbarg/cb_arg обрабатывает завершение запроса, chunk, ошибку или закрытие соединения — по setter. |
 | `tv`, `timeout_in_secs`, `retry_max`, `new_max_body_size` | Timeout задаётся timeval либо целыми секундами. Initial_retry_tv задаёт исходную задержку повтора, retry_max — предел повторов. New_max_body_size ограничивает тело в байтах. |
 
-- [`net\event\evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L9087)
+- [`net\event\evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L16475)
 
   Отменяет ожидающий запрос HTTP.
 
-  **Форма вызова [`evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L9087):**
+  **Форма вызова [`evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L16475):**
 
   ```lm2
   net\event\libevent\evhttp_cancel_request(input_req)
@@ -1229,13 +1229,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_dd8499459c0f7981).
 
-- [`net\event\evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L11720)
+- [`net\event\evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L13879)
 
   Создайте и верните object соединения, который можно использовать для выполнения запросов HTTP. object соединения пытается разрешить адрес и установить соединение, когда ему предоставляется object HTTP-запроса.
 
   **Результат:** object evhttp_connection, который можно использовать для выполнения запросов, или NULL в случае ошибки
 
-  **Форма вызова [`evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L11720):**
+  **Форма вызова [`evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L13879):**
 
   ```lm2
   net\event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsbase input_bev input_address input_port)
@@ -1247,13 +1247,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_93388c2d02ca7f83).
 
-- [`net\event\evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L11740)
+- [`net\event\evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L13855)
 
   Создайте и верните object соединения, который можно использовать для выполнения запросов HTTP. object соединения пытается разрешить адрес и установить соединение, когда ему предоставляется object HTTP-запроса.
 
   **Результат:** object evhttp_connection, который можно использовать для выполнения запросов, или NULL в случае ошибки
 
-  **Форма вызова [`evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L11740):**
+  **Форма вызова [`evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L13855):**
 
   ```lm2
   net\event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_address input_port)
@@ -1265,11 +1265,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b1371f0f91385957).
 
-- [`net\event\evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L8997)
+- [`net\event\evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L16385)
 
   Освобождает http-соединение
 
-  **Форма вызова [`evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L8997):**
+  **Форма вызова [`evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L16385):**
 
   ```lm2
   net\event\libevent\evhttp_connection_free(input_evcon)
@@ -1281,11 +1281,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_dfc597a067da642c).
 
-- [`net\event\evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L9003)
+- [`net\event\evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L16391)
 
   Отключает данный object соединения
 
-  **Форма вызова [`evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L9003):**
+  **Форма вызова [`evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L16391):**
 
   ```lm2
   net\event\libevent\evhttp_connection_free_on_completion(input_evcon)
@@ -1297,13 +1297,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_6e39fed00f6fbf29).
 
-- [`net\event\evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L8968)
+- [`net\event\evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L16356)
 
   Получите удаленный адрес, связанный с этим соединением. извлечено из getpeername() OR с сервера имен.
 
   **Результат:** NULL, если getpeername() возвращает неудачный результат или соединение не установлено, в противном случае возвращается pointer на структуру sockaddr_storage.
 
-  **Форма вызова [`evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L8968):**
+  **Форма вызова [`evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L16356):**
 
   ```lm2
   net\event\libevent\evhttp_connection_get_addr(input_evcon)
@@ -1315,11 +1315,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_bea85a12ccce48b0).
 
-- [`net\event\evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L9013)
+- [`net\event\evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L16401)
 
   Возвращает базовый event_base для этого соединения.
 
-  **Форма вызова [`evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L9013):**
+  **Форма вызова [`evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L16401):**
 
   ```lm2
   net\event\libevent\evhttp_connection_get_base(input_req)
@@ -1331,11 +1331,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b82018826c2951d6).
 
-- [`net\event\evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L8978)
+- [`net\event\evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L16366)
 
   Верните событие буфера, которое использует evhttp_connection.
 
-  **Форма вызова [`evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L8978):**
+  **Форма вызова [`evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L16366):**
 
   ```lm2
   net\event\libevent\evhttp_connection_get_bufferevent(input_evcon)
@@ -1347,11 +1347,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_7ee680783acce6ab).
 
-- [`net\event\evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L12384)
+- [`net\event\evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L14253)
 
   Получите удаленный адрес и порт, связанные с этим соединением.
 
-  **Форма вызова [`evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L12384):**
+  **Форма вызова [`evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L14253):**
 
   ```lm2
   net\event\libevent\evhttp_connection_get_peer(input_evcon input_address input_port)
@@ -1363,11 +1363,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_8aad19b3b26eaf43).
 
-- [`net\event\evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L8988)
+- [`net\event\evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L16376)
 
   Верните сервер HTTP, связанный с этим подключением, или NULL.
 
-  **Форма вызова [`evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L8988):**
+  **Форма вызова [`evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L16376):**
 
   ```lm2
   net\event\libevent\evhttp_connection_get_server(input_evcon)
@@ -1379,11 +1379,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_002082a19f16e198).
 
-- [`net\event\evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L9389)
+- [`net\event\evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L11249)
 
   object соединения, который можно использовать для выполнения запросов HTTP. object соединения пытается установить соединение, когда ему предоставляется object HTTP-запроса.
 
-  **Форма вызова [`evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L9389):**
+  **Форма вызова [`evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L11249):**
 
   ```lm2
   net\event\libevent\evhttp_connection_new(input_address input_port)
@@ -1395,11 +1395,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_a226a6613f60cb53).
 
-- [`net\event\evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L12415)
+- [`net\event\evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L14266)
 
   Связывает базу событий с соединением — может вызываться только для только что созданного object соединения, который еще не использовался.
 
-  **Форма вызова [`evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L12415):**
+  **Форма вызова [`evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L14266):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_base(input_evcon input_base)
@@ -1411,11 +1411,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_454bed15c66250e1).
 
-- [`net\event\evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L12450)
+- [`net\event\evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L14171)
 
   Установите callback для закрытия соединения.
 
-  **Форма вызова [`evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L12450):**
+  **Форма вызова [`evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L14171):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_arg3)
@@ -1427,11 +1427,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_efeeccb38c2a0cf7).
 
-- [`net\event\evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L12323)
+- [`net\event\evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L14183)
 
   Установите подсказку семейства для запросов DNS.
 
-  **Форма вызова [`evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L12323):**
+  **Форма вызова [`evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L14183):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_family(input_evcon input_family)
@@ -1443,13 +1443,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_895c80bc392058f9).
 
-- [`net\event\evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12336)
+- [`net\event\evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L14196)
 
   Установите flag подключения.
 
   **Результат:** 0 в случае успеха, в противном случае не ноль (например, если flag не поддерживается).
 
-  **Форма вызова [`evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12336):**
+  **Форма вызова [`evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L14196):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
@@ -1461,11 +1461,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_b82ff23275d63f4c).
 
-- [`net\event\evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L12429)
+- [`net\event\evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L14232)
 
   Устанавливает задержку перед повторной попыткой запросов по этому соединению. Это используется только в том случае, если evhttp_connection_set_retries используется для того, чтобы количество повторов было не меньше одной. Каждая повторная попытка после первой длится в два раза дольше, чем предыдущая.
 
-  **Форма вызова [`evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L12429):**
+  **Форма вызова [`evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L14232):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
@@ -1477,11 +1477,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_357fefcb26579f06).
 
-- [`net\event\evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L12370)
+- [`net\event\evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L14124)
 
   устанавливает IP-адрес, с которого осуществляются http-соединения
 
-  **Форма вызова [`evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L12370):**
+  **Форма вызова [`evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L14124):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_local_address(input_evcon input_address)
@@ -1493,11 +1493,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_35271eff872f1dc9).
 
-- [`net\event\evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L12311)
+- [`net\event\evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L14157)
 
   устанавливает локальный порт, с которого выполняются http-соединения
 
-  **Форма вызова [`evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L12311):**
+  **Форма вызова [`evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L14157):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
@@ -1509,9 +1509,9 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_0399a7df95b2ea8f).
 
-- [`net\event\evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12289)
+- [`net\event\evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L14135)
 
-  **Форма вызова [`evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12289):**
+  **Форма вызова [`evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L14135):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max_body_size)
@@ -1523,11 +1523,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_1d8a18a8801fe72a).
 
-- [`net\event\evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L12347)
+- [`net\event\evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L14207)
 
   Устанавливает лимит повторов для этого соединения — -1 повторяется бесконечно.
 
-  **Форма вызова [`evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L12347):**
+  **Форма вызова [`evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L14207):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
@@ -1539,11 +1539,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_0800f58d49cee447).
 
-- [`net\event\evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12358)
+- [`net\event\evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L14218)
 
   Устанавливает timeout в секундах для событий, связанных с этим соединением
 
-  **Форма вызова [`evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12358):**
+  **Форма вызова [`evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L14218):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_secs)
@@ -1555,11 +1555,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f92bcee24dbc9359).
 
-- [`net\event\evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L12436)
+- [`net\event\evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L14239)
 
   Устанавливает timeout для событий, связанных с этим соединением. Принимает структуру timeval.
 
-  **Форма вызова [`evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L12436):**
+  **Форма вызова [`evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L14239):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
@@ -1571,13 +1571,13 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_dcb9ed19dc55d4f7).
 
-- [`net\event\evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L12402)
+- [`net\event\evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L14284)
 
   Сделайте запрос HTTP через указанное соединение.
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова [`evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L12402):**
+  **Форма вызова [`evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L14284):**
 
   ```lm2
   net\event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
@@ -1589,11 +1589,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_6955299b877232a1).
 
-- [`net\event\evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L9093)
+- [`net\event\evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L16481)
 
   Освобождает object запроса и удаляет связанные события.
 
-  **Форма вызова [`evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L9093):**
+  **Форма вызова [`evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L16481):**
 
   ```lm2
   net\event\libevent\evhttp_request_free(input_req)
@@ -1605,11 +1605,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_01da5910a3d4e38f).
 
-- [`net\event\evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L8124)
+- [`net\event\evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L15527)
 
   Возвращает команду запроса
 
-  **Форма вызова [`evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L8124):**
+  **Форма вызова [`evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L15527):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_command(input_req)
@@ -1621,11 +1621,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_43b8199b89b4be7e).
 
-- [`net\event\evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L9052)
+- [`net\event\evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L16450)
 
   Возвращает object соединения, связанный с запросом, или NULL.
 
-  **Форма вызова [`evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L9052):**
+  **Форма вызова [`evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L16450):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_connection(input_req)
@@ -1637,11 +1637,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_01e221f9c5152015).
 
-- [`net\event\evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L9026)
+- [`net\event\evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L16414)
 
   Возвращает хост, связанный с запросом. Если клиент отправляет абсолютный URI, предпочтительна часть хоста. В противном случае во входных заголовках выполняется поиск заголовка Host:. NULL возвращается, если не указан абсолютный заголовок URI или Host:.
 
-  **Форма вызова [`evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L9026):**
+  **Форма вызова [`evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L16414):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_host(input_req)
@@ -1653,11 +1653,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_cfb17dc50d213332).
 
-- [`net\event\evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L9036)
+- [`net\event\evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L16434)
 
   Возвращает input buffer
 
-  **Форма вызова [`evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L9036):**
+  **Форма вызова [`evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L16434):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_input_buffer(input_req)
@@ -1669,11 +1669,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_4016acbccf745e1a).
 
-- [`net\event\evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L9042)
+- [`net\event\evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L16440)
 
   Возвращает output buffer
 
-  **Форма вызова [`evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L9042):**
+  **Форма вызова [`evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L16440):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_output_buffer(input_req)
@@ -1685,9 +1685,9 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_4e94d138804d657e).
 
-- [`net\event\evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L8158)
+- [`net\event\evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L15536)
 
-  **Форма вызова [`evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L8158):**
+  **Форма вызова [`evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L15536):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_response_code(input_req)
@@ -1699,9 +1699,9 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_f5b1db26f13cd9cc).
 
-- [`net\event\evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L8133)
+- [`net\event\evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L15511)
 
-  **Форма вызова [`evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L8133):**
+  **Форма вызова [`evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L15511):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_response_code_line(input_req)
@@ -1713,11 +1713,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_152274f7869665cd).
 
-- [`net\event\evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L9078)
+- [`net\event\evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L16424)
 
   Возвращает 1, если запрос принадлежит пользователю.
 
-  **Форма вызова [`evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L9078):**
+  **Форма вызова [`evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L16424):**
 
   ```lm2
   net\event\libevent\evhttp_request_is_owned(input_req)
@@ -1729,11 +1729,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_eb45204751b91773).
 
-- [`net\event\evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L12974)
+- [`net\event\evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L11403)
 
   Создает новый object запроса, который необходимо заполнить parameter запроса. callback выполняется, когда запрос завершен или произошла ошибка.
 
-  **Форма вызова [`evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L12974):**
+  **Форма вызова [`evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L11403):**
 
   ```lm2
   net\event\libevent\evhttp_request_new(input_cb input_arg)
@@ -1745,11 +1745,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_eeac49bf6df4d820).
 
-- [`net\event\evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L9099)
+- [`net\event\evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L16487)
 
   Становится владельцем object запроса
 
-  **Форма вызова [`evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L9099):**
+  **Форма вызова [`evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L16487):**
 
   ```lm2
   net\event\libevent\evhttp_request_own(input_req)
@@ -1761,11 +1761,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_2c53daff04bab4c5).
 
-- [`net\event\evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L12563)
+- [`net\event\evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L14578)
 
   Включить доставку фрагментов запрашивающей стороне.
 
-  **Форма вызова [`evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L12563):**
+  **Форма вызова [`evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L14578):**
 
   ```lm2
   net\event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
@@ -1777,11 +1777,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_0664615b530cd24e).
 
-- [`net\event\evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12490)
+- [`net\event\evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L14590)
 
   Установите callback для ошибок
 
-  **Форма вызова [`evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12490):**
+  **Форма вызова [`evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L14590):**
 
   ```lm2
   net\event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
@@ -1793,11 +1793,11 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_ec08f0282f0c5a54).
 
-- [`net\event\evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L12521)
+- [`net\event\evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L14618)
 
   Установите callback, который будет вызываться по завершении запроса function evhttp_send_*.
 
-  **Форма вызова [`evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L12521):**
+  **Форма вызова [`evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L14618):**
 
   ```lm2
   net\event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)

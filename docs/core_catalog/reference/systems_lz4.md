@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/systems_lz4.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L838).
+Адаптеры: [archive](../bindings/archive.lm2#L958).
 
 Версия: `v1.11.1`.
 Записей: **133**; кандидатов вызова: **113**; scalar prototypes: **9**.

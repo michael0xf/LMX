@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/embeddings_static_embeddings.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ml\embedding](../bindings/ml.lm2#L179).
+Адаптеры: [ml\embedding](../bindings/ml.lm2#L209).
 
 Версия: `1.0.0-lmx`.
 Записей: **2**; кандидатов вызова: **2**; scalar prototypes: **0**.

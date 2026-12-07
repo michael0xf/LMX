@@ -2,20 +2,20 @@ include: "abi_value_bridge.h"
 include: "<stdlib.h>"
 BridgeAbiFast32Read:
     @BridgeAbi\Integer: source
-    return: c.int_fast32_t
+    return: int_fast32_t
     read:
         throws: BridgeAbiError
         []char: text source\decimal
         @: fields sys\descriptor(text)
         @char: bytes (cast: (@char) \(fields\storage))
-        c.int_fast32_t: value 0
+        int_fast32_t: value 0
         int: status c.lmx_abi_read_fast32(bytes, length(text), (@value))
         if: status != 0
             throw: BridgeAbiError(status "Integer does not fit int_fast32_t")
         return: value
 ---
 BridgeAbiFast32Write:
-    c.int_fast32_t: value
+    int_fast32_t: value
     return: @BridgeAbi\Integer
     write:
         throws: BridgeAbiError

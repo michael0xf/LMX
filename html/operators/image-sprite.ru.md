@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_aseprite | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L67680) | Загрузка Aseprite в объект ase_t с кадрами, слоями и пикселями. |
-| cute_spritebatch | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L67722) | Учёт атласов текстур и пакетная отрисовка спрайтов через предоставленные приложением функции управления текстурами и отправки команд. |
+| cute_aseprite | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L76700) | Загрузка Aseprite в объект ase_t с кадрами, слоями и пикселями. |
+| cute_spritebatch | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L76752) | Учёт атласов текстур и пакетная отрисовка спрайтов через предоставленные приложением функции управления текстурами и отправки команд. |
 
 ## Содержание
 
@@ -31,11 +31,11 @@
 | `texture_id`, `w`, `h` | Идентификатор готовой текстуры атласа и её размеры. |
 | `sprites`, `sprite_count` | Массив описаний спрайтов в атласе и число описаний. |
 
-- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L67793)
+- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L76863)
 
   Регистрирует готовый атлас в дозаторе спрайтов. Эта function представлена ​​здесь в основном для удобства. Иногда у вас уже есть предварительно созданный атлас и вам нужен простой способ отрисовки всех спрайтов с помощью spritebatch.
 
-  **Форма вызова [`spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L67793):**
+  **Форма вызова [`spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L76863):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
@@ -61,9 +61,9 @@
 | `generate_texture_callback`, `delete_texture_callback`, `get_pixels_callback`, `batch_callback`, `sprites_sorter_callback`, `udata` | Обработчики создания/удаления текстур, получения пикселей, вывода пакета и сортировки; udata передаётся им как данные приложения. |
 | `aseprite`, `memory`, `size`, `path`, `mem_ctx` | Документ Aseprite, его источник в памяти/файле и контекст выделения памяти. |
 
-- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L67713)
+- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L76743)
 
-  **Форма вызова [`cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L67713):**
+  **Форма вызова [`cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L76743):**
 
   ```lm2
   image\sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
@@ -75,9 +75,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.ru.md#method-capi_eb71cc28916198ee).
 
-- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L67690)
+- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L76720)
 
-  **Форма вызова [`cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L67690):**
+  **Форма вызова [`cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L76720):**
 
   ```lm2
   image\sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx)
@@ -89,9 +89,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.ru.md#method-capi_b2567857a78fadec).
 
-- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L67704)
+- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L76734)
 
-  **Форма вызова [`cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L67704):**
+  **Форма вызова [`cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L76734):**
 
   ```lm2
   image\sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_size input_mem_ctx)
@@ -103,11 +103,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.ru.md#method-capi_99b452c5565428c3).
 
-- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L67882)
+- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L76952)
 
   Очищает buffer из `spritebatch_flush` на тот случай, если вам нужно отказаться от рендеринга по какой-либо причине, например, при работе с отложенными context.
 
-  **Форма вызова [`spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L67882):**
+  **Форма вызова [`spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L76952):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
@@ -119,11 +119,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_4ed153e8708e1d06).
 
-- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L67863)
+- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L76933)
 
   Все texture, созданные на данный момент `spritebatch_flush`, будут рассматриваться как кандидаты для создания новых внутренних атласов texture. Внутренние атласы texture сжимают изображения внутри одной texture, что значительно сокращает количество вызовов отрисовки. При создании атласа приоритет отдается последним использованным instance `image_id`, чтобы обеспечить заполнение атласов изображениями, нарисованными одновременно. Поскольку некоторые texture перестают прорисовываться на экране, они со временем "decay". Как только достаточное количество изображений в атласе распадается, атлас удаляется, а любые изображения "live" в атласе используются для создания новых атласов. Может вызываться каждый 1/N раз, когда вызывается `spritebatch_flush`.
 
-  **Форма вызова [`spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L67863):**
+  **Форма вызова [`spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L76933):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
@@ -135,11 +135,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_fecf3aa8bb805184).
 
-- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L67753)
+- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L76823)
 
   Если совпадение с `image_id` найдено, идентификатор texture и UV-координаты ищутся и возвращаются в виде instance спрайта. Иногда это полезно для рендеринга спрайтов с помощью внешнего механизма, такого как Dear ImGui. Возвращаемый результат будет действителен до следующего вызова `spritebatch_defrag`.
 
-  **Форма вызова [`spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L67753):**
+  **Форма вызова [`spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L76823):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
@@ -151,11 +151,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_2192b2a42c554c8c).
 
-- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L67872)
+- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L76942)
 
   Сортирует внутренние спрайты и очищает buffer, созданный `spritebatch_push`. Вызовет function `submit_batch_fn` для каждого пакета спрайтов и вернет их в виде array. Любой `image_id` в buffer `spritebatch_push`, который еще не имеет handle texture, будет запрашивать пиксели изображения через `get_pixels_fn` и запрашивать handle texture через `generate_texture_handle_fn`. Возвращает количество созданных и отправленных пакетов.
 
-  **Форма вызова [`spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L67872):**
+  **Форма вызова [`spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L76942):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_flush(input_sb)
@@ -167,9 +167,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_edf027e54d5ea7ce).
 
-- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L67819)
+- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L76877)
 
-  **Форма вызова [`spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L67819):**
+  **Форма вызова [`spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L76877):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
@@ -181,11 +181,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_a71dca423fcf2f97).
 
-- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L67734)
+- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L76804)
 
   Полезно для повторной загрузки пикселей в GPU. Делает недействительным внутренний cache для определенного спрайта. Если этот спрайт находится в атласе texture, весь атлас перекомпилируется. Если спрайт находится в одиночном buffer, воссоздается только отдельная texture. Возможно, вы захотите усилить `lonely_buffer_count_till_flush` в конфигурации `spritebatch_config_t`, если хотите часто делать спрайты недействительными — это может помочь предотвратить постоянное признание недействительными внутренних атласов и их перекомпиляцию, а вместо этого помещать ваши динамические texture в одиночный buffer.
 
-  **Форма вызова [`spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L67734):**
+  **Форма вызова [`spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L76804):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
@@ -197,11 +197,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_65f09563ddaca1b9).
 
-- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L67771)
+- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L76841)
 
   Гарантирует, что изображение, связанное с вашим уникальным `image_id`, загружается в пакет спрайтов. Эта function делает вид, что рисует спрайт, ссылающийся на `image_id`, но на самом деле вообще не рисует. Используйте эту function в качестве оптимизации для предварительной загрузки изображений, которые, как вы знаете, будут нарисованы очень скоро, например. выполнить предварительную выборку всех десяти изображений в одной анимации, как только она начнет воспроизводиться.
 
-  **Форма вызова [`spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L67771):**
+  **Форма вызова [`spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L76841):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
@@ -213,11 +213,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_30fa220f414eded9).
 
-- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L67805)
+- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L76910)
 
   Помещает спрайт во внутренний buffer. Никакой другой логики.
 
-  **Форма вызова [`spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L67805):**
+  **Форма вызова [`spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L76910):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
@@ -229,11 +229,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_91dda54fc45d72ef).
 
-- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L67840)
+- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L76898)
 
   Устанавливает все pointer function, первоначально определенные в структуре `config` при вызове `spritebatch_init`. Полезно, если DLL перезагружаются, заменяются местами и т. д.
 
-  **Форма вызова [`spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L67840):**
+  **Форма вызова [`spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L76898):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
@@ -245,11 +245,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_a4cd6d1af5ae1d8f).
 
-- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L67850)
+- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L76920)
 
   Инициализирует набор хороших параметров по умолчанию. Пользователи по-прежнему должны установить четыре callback внутри `config`.
 
-  **Форма вызова [`spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L67850):**
+  **Форма вызова [`spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L76920):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
@@ -261,9 +261,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_ae053d8d071335f5).
 
-- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L67887)
+- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L76957)
 
-  **Форма вызова [`spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L67887):**
+  **Форма вызова [`spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L76957):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_term(input_sb)
@@ -275,11 +275,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_5465e17ef7c86d30).
 
-- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L67893)
+- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L76963)
 
   Увеличивает внутренние timestamp всех texture для использования в `spritebatch_defrag`.
 
-  **Форма вызова [`spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L67893):**
+  **Форма вызова [`spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L76963):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_tick(input_sb)
@@ -301,9 +301,9 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_bundles_extra_cute_aseprite_readonly_char_c40be75f2c: path
+        const_char_ptr: path
         @: mem_ctx
-        return: @c.ase_t
+        return: @image\sprite\cute_aseprite\ase_t
         run:
             return: image\sprite\cute_aseprite_load_from_file(path mem_ctx)
 ```
@@ -321,7 +321,7 @@ Examples:
 
 Проверка ожидает нативный результат: `NULL`.
 
-[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2#L65)
+[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2#L52) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2#L66)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -335,7 +335,7 @@ Examples:
 ```lm2
 Examples:
     usage:
-        @c.spritebatch_t: sb
+        @image\sprite\cute_spritebatch\spritebatch_t: sb
         return: int
         run:
             return: image\sprite\spritebatch_flush(sb)
@@ -359,6 +359,6 @@ Examples:
 | --- | --- |
 | Read the actual number of batch_callback invocations during this operation. | `0` |
 
-[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2#L70)
+[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2#L52) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2#L71)
 
 Статус исполнения проверок: `NOT_RUN`.

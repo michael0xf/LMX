@@ -4,6 +4,7 @@ C99Help_base_mbedtls:
     []char: component "base:mbedtls"
     []char: revision "2026-12-06"
     []char: adapterFile "crypto.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_mbedtls.lmx"
     []char: methodGuide "help/base_mbedtls.md#method-capi_b30b8cb798a1ae9c"
     Brief:
@@ -13,8 +14,8 @@ C99Help_base_mbedtls:
         []char: nativeSymbol "mbedtls_version_get_number"
         []char: cDeclaration "unsigned int mbedtls_version_get_number ( void )"
         []char: nativeResult "unsigned int"
-        []char: resultModel "unsigned"
-        []char: adapterResult "unsigned"
+        []char: resultModel "uint"
+        []char: adapterResult "uint"
         []char: version "3.6.7"
         []char: license "Apache-2.0"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -40,7 +41,7 @@ C99Help_base_mbedtls:
     ---
     Examples:
         usage:
-            return: unsigned
+            return: uint
             run:
                 return: crypto\mbedtls_version_get_number()
     ---
@@ -54,7 +55,7 @@ C99Help_base_mbedtls:
         behavior:
             return: int
             check:
-                unsigned: actual00 C99Help_base_mbedtls\Examples\usage\run()
+                uint: actual00 C99Help_base_mbedtls\Examples\usage\run()
                 if: actual00 != (50726656)
                     return: 0
                 return: 1

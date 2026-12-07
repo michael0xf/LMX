@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `tr` | `@struct_rtree` | — |
+
+**LMX result type:** `@struct_rtree`.
 
 ```c
 struct rtree * rtree_clone ( struct rtree * tr )
@@ -25,7 +27,7 @@ This operation uses shadowing / copy-on-write.
 
 **Native result:** `struct rtree *`.
 
-**Call shape [`rtree_clone`](../geo.lm2#L3600):**
+**Call shape [`rtree_clone`](../geo.lm2#L4335):**
 
 ```lm2
 geo\rtree\rtree_clone(input_tr)
@@ -43,7 +45,9 @@ Source: [rtree.h:25](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6` | — |
+| `tr` | `@const_struct_rtree` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t rtree_count ( const struct rtree * tr )
@@ -53,7 +57,7 @@ rtree_count returns the number of items in the rtree.
 
 **Native result:** `size_t`.
 
-**Call shape [`rtree_count`](../geo.lm2#L3589):**
+**Call shape [`rtree_count`](../geo.lm2#L4324):**
 
 ```lm2
 geo\rtree\rtree_count(input_tr)
@@ -71,10 +75,12 @@ Source: [rtree.h:77](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
-| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `data` | `c.lmx_geospatial_rtree_readonly_void_596d4c53fd` | — |
+| `tr` | `@struct_rtree` | — |
+| `min` | `const_double_ptr` | — |
+| `max` | `const_double_ptr` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool rtree_delete ( struct rtree * tr , const double * min , const double * max , const void * data )
@@ -90,7 +96,7 @@ Returns false if the system is out of memory.
 
 **Native result:** `bool`.
 
-**Call shape [`rtree_delete`](../geo.lm2#L3679):**
+**Call shape [`rtree_delete`](../geo.lm2#L4253):**
 
 ```lm2
 geo\rtree\rtree_delete(input_tr input_min input_max input_data)
@@ -108,12 +114,14 @@ Source: [rtree.h:80](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
-| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `data` | `c.lmx_geospatial_rtree_readonly_void_596d4c53fd` | — |
-| `compare` | `c.lmx_geospatial_rtree_int_readonly_void_a_readonly_void_b_void_udata_3df584d686` | — |
+| `tr` | `@struct_rtree` | — |
+| `min` | `const_double_ptr` | — |
+| `max` | `const_double_ptr` | — |
+| `data` | `const_void_ptr` | — |
+| `compare` | `rtree_delete_with_comparator_compare_callback` | — |
 | `udata` | `@` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool rtree_delete_with_comparator ( struct rtree * tr , const double * min , const double * max , const void * data , int ( * compare ) ( const void * a , const void * b , void * udata ) , void * udata )
@@ -125,7 +133,7 @@ Returns false if the system is out of memory.
 
 **Native result:** `bool`.
 
-**Call shape [`rtree_delete_with_comparator`](../geo.lm2#L3711):**
+**Call shape [`rtree_delete_with_comparator`](../geo.lm2#L4236):**
 
 ```lm2
 geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
@@ -143,7 +151,7 @@ Source: [rtree.h:89](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `tr` | `@struct_rtree` | — |
 
 ```c
 void rtree_free ( struct rtree * tr )
@@ -153,7 +161,7 @@ rtree_free frees an rtree
 
 **Native result:** `void`.
 
-**Call shape [`rtree_free`](../geo.lm2#L3609):**
+**Call shape [`rtree_free`](../geo.lm2#L4344):**
 
 ```lm2
 geo\rtree\rtree_free(input_tr)
@@ -171,10 +179,12 @@ Source: [rtree.h:22](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
-| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `data` | `c.lmx_geospatial_rtree_readonly_void_596d4c53fd` | — |
+| `tr` | `@struct_rtree` | — |
+| `min` | `const_double_ptr` | — |
+| `max` | `const_double_ptr` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool rtree_insert ( struct rtree * tr , const double * min , const double * max , const void * data )
@@ -194,7 +204,7 @@ Returns false if the system is out of memory.
 
 **Native result:** `bool`.
 
-**Call shape [`rtree_insert`](../geo.lm2#L3688):**
+**Call shape [`rtree_insert`](../geo.lm2#L4262):**
 
 ```lm2
 geo\rtree\rtree_insert(input_tr input_min input_max input_data)
@@ -212,6 +222,8 @@ Source: [rtree.h:48](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 No arguments.
 
+**LMX result type:** `@struct_rtree`.
+
 ```c
 struct rtree * rtree_new ( void )
 ```
@@ -222,7 +234,7 @@ Returns NULL if the system is out of memory.
 
 **Native result:** `struct rtree *`.
 
-**Call shape [`rtree_new`](../geo.lm2#L3760):**
+**Call shape [`rtree_new`](../geo.lm2#L4313):**
 
 ```lm2
 geo\rtree\rtree_new()
@@ -240,8 +252,10 @@ Source: [rtree.h:11](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `malloc` | `c.lmx_geospatial_rtree_void_size_t_13154702a6` | — |
-| `free` | `c.lmx_geospatial_rtree_void_void_8990912009` | — |
+| `malloc` | `allocator` | — |
+| `free` | `rtree_new_with_allocator_free_callback` | — |
+
+**LMX result type:** `@struct_rtree`.
 
 ```c
 struct rtree * rtree_new_with_allocator ( void * ( * malloc ) ( size_t ) , void ( * free ) ( void * ) )
@@ -253,7 +267,7 @@ Returns NULL if the system is out of memory.
 
 **Native result:** `struct rtree *`.
 
-**Call shape [`rtree_new_with_allocator`](../geo.lm2#L3750):**
+**Call shape [`rtree_new_with_allocator`](../geo.lm2#L4181):**
 
 ```lm2
 geo\rtree\rtree_new_with_allocator(input_malloc input_free)
@@ -271,7 +285,7 @@ Source: [rtree.h:17](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `tr` | `@struct_rtree` | — |
 
 ```c
 void rtree_opt_relaxed_atomics ( struct rtree * tr )
@@ -281,7 +295,7 @@ deprecated
 
 **Native result:** `void`.
 
-**Call shape [`rtree_opt_relaxed_atomics`](../geo.lm2#L3615):**
+**Call shape [`rtree_opt_relaxed_atomics`](../geo.lm2#L4350):**
 
 ```lm2
 geo\rtree\rtree_opt_relaxed_atomics(input_tr)
@@ -299,7 +313,7 @@ Source: [rtree.c:808](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `tr` | `@struct_rtree` | — |
 | `min` | `@double` | — |
 | `max` | `@double` | — |
 
@@ -311,7 +325,7 @@ rtree_rect returns the MBR.
 
 **Native result:** `void`.
 
-**Call shape [`rtree_rect`](../geo.lm2#L3737):**
+**Call shape [`rtree_rect`](../geo.lm2#L4288):**
 
 ```lm2
 geo\rtree\rtree_rect(input_tr input_min input_max)
@@ -329,8 +343,8 @@ Source: [rtree.h:101](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6` | — |
-| `iter` | `c.lmx_geospatial_rtree_bool_readonly_double_min_readonly_double_max_rea_37dd447ab2` | — |
+| `tr` | `@const_struct_rtree` | — |
+| `iter` | `rtree_scan_iter_callback` | — |
 | `udata` | `@` | — |
 
 ```c
@@ -343,7 +357,7 @@ Returning false from the iter will stop the scan.
 
 **Native result:** `void`.
 
-**Call shape [`rtree_scan`](../geo.lm2#L3647):**
+**Call shape [`rtree_scan`](../geo.lm2#L4213):**
 
 ```lm2
 geo\rtree\rtree_scan(input_tr input_iter input_udata)
@@ -361,10 +375,10 @@ Source: [rtree.h:70](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6` | — |
-| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `iter` | `c.lmx_geospatial_rtree_bool_readonly_double_min_readonly_double_max_rea_37dd447ab2` | — |
+| `tr` | `@const_struct_rtree` | — |
+| `min` | `const_double_ptr` | — |
+| `max` | `const_double_ptr` | — |
+| `iter` | `rtree_search_iter_callback` | — |
 | `udata` | `@` | — |
 
 ```c
@@ -377,7 +391,7 @@ Returning false from the iter will stop the search.
 
 **Native result:** `void`.
 
-**Call shape [`rtree_search`](../geo.lm2#L3633):**
+**Call shape [`rtree_search`](../geo.lm2#L4199):**
 
 ```lm2
 geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
@@ -395,9 +409,9 @@ Source: [rtree.h:62](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
-| `clone` | `c.lmx_geospatial_rtree_bool_readonly_void_item_void_into_void_udata_7b7b6d0d4a` | — |
-| `free` | `c.lmx_geospatial_rtree_void_readonly_void_item_void_udata_36acc7ee37` | — |
+| `tr` | `@struct_rtree` | — |
+| `clone` | `rtree_set_item_callbacks_clone_callback` | — |
+| `free` | `rtree_set_item_callbacks_free_callback` | — |
 
 ```c
 void rtree_set_item_callbacks ( struct rtree * tr , bool ( * clone ) ( const void * item , void * * into , void * udata ) , void ( * free ) ( const void * item , void * udata ) )
@@ -413,7 +427,7 @@ system is out of memory.
 
 **Native result:** `void`.
 
-**Call shape [`rtree_set_item_callbacks`](../geo.lm2#L3662):**
+**Call shape [`rtree_set_item_callbacks`](../geo.lm2#L4303):**
 
 ```lm2
 geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
@@ -431,7 +445,7 @@ Source: [rtree.h:30](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `tr` | `@struct_rtree` | — |
 | `udata` | `@` | — |
 
 ```c
@@ -445,7 +459,7 @@ the item callbacks as defined in rtree_set_item_callbacks().
 
 **Native result:** `void`.
 
-**Call shape [`rtree_set_udata`](../geo.lm2#L3723):**
+**Call shape [`rtree_set_udata`](../geo.lm2#L4274):**
 
 ```lm2
 geo\rtree\rtree_set_udata(input_tr input_udata)

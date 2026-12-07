@@ -15,18 +15,18 @@ C99SignatureData_bundles_extra_ea_libc:
 C99Signatures_bundles_extra_ea_libc:
     Facades:
         lmx_ea_abs :: math\ea_libc\int\value
-        lmx_ea_bsearch :: seq\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_void_977e1835b1_c_lmx_bun_2820c7a4b3d8\key_base_count_size_compare_to_ref_
+        lmx_ea_bsearch :: seq\ea_libc\mixed_const_void_ptr_const_void_ptr_size_t_size_t_comparator\key_base_count_size_compare_to_ref_
         lmx_ea_calloc :: os\memory\ea_libc\size_t\count_size_to_ref_
-        lmx_ea_div :: math\ea_libc\int\ab_to_c_div_t
+        lmx_ea_div :: math\ea_libc\int\ab_to_div_t
         lmx_ea_fabs :: math\ea_libc\double\value
         lmx_ea_fabsf :: math\ea_libc\float\value
         lmx_ea_fls :: math\ea_libc\int\value
-        lmx_ea_flsl :: math\ea_libc\c_long\value_to_int
-        lmx_ea_flsll :: math\ea_libc\c_lmx_bundles_extra_ea_libc_long_long_83c60dc631\value_to_int
-        lmx_ea_heapsort :: seq\ea_libc\mixed_ref__size_t_size_t_c_lmx_bundles_extra_ea_libc_int_readonly_vo_54ef0064ce12\base_count_size_compare_to_int
-        lmx_ea_heapsort_r :: seq\ea_libc\mixed_ref__size_t_size_t_ref__c_lmx_bundles_extra_ea_libc_int_void_r_6fd2ee171f41\base_count_size_context_compare_to_int
-        lmx_ea_imaxabs :: math\ea_libc\c_intmax_t\value
-        lmx_ea_imaxdiv :: math\ea_libc\c_intmax_t\ab_to_c_imaxdiv_t
+        lmx_ea_flsl :: math\ea_libc\long\value_to_int
+        lmx_ea_flsll :: math\ea_libc\longlong\value_to_int
+        lmx_ea_heapsort :: seq\ea_libc\mixed_ref__size_t_size_t_comparator\base_count_size_compare_to_int
+        lmx_ea_heapsort_r :: seq\ea_libc\mixed_ref__size_t_size_t_ref__context_comparator\base_count_size_context_compare_to_int
+        lmx_ea_imaxabs :: math\ea_libc\intmax_t\value
+        lmx_ea_imaxdiv :: math\ea_libc\intmax_t\ab_to_imaxdiv_t
         lmx_ea_isalnum :: text\ea_libc\int\ch
         lmx_ea_isalpha :: text\ea_libc\int\ch
         lmx_ea_isascii :: text\ea_libc\int\ch
@@ -39,75 +39,75 @@ C99Signatures_bundles_extra_ea_libc:
         lmx_ea_ispunct :: text\ea_libc\int\ch
         lmx_ea_isspace :: text\ea_libc\int\ch
         lmx_ea_isupper :: text\ea_libc\int\ch
-        lmx_ea_iswalnum :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswalpha :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswblank :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswcntrl :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswdigit :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswgraph :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswlower :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswprint :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswpunct :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswspace :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswupper :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswxdigit :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
+        lmx_ea_iswalnum :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswalpha :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswblank :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswcntrl :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswdigit :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswgraph :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswlower :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswprint :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswpunct :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswspace :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswupper :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswxdigit :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
         lmx_ea_isxdigit :: text\ea_libc\int\ch
-        lmx_ea_labs :: math\ea_libc\c_long\value
-        lmx_ea_ldiv :: math\ea_libc\c_long\ab_to_c_ldiv_t
-        lmx_ea_llabs :: math\ea_libc\c_lmx_bundles_extra_ea_libc_long_long_83c60dc631\value_to_c_lmx_bundles_extra_ea_libc_long_long_4db3eaad68
-        lmx_ea_lldiv :: math\ea_libc\c_lmx_bundles_extra_ea_libc_long_long_83c60dc631\ab_to_c_lldiv_t
-        lmx_ea_memchr :: os\memory\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_void_977e1835b1_int_size_t\src_value_n_to_ref_
-        lmx_ea_memcmp :: os\memory\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_void_977e1835b1_c_lmx_bun_cdc7a694b4a6\abn_to_int
-        lmx_ea_memcpy :: os\memory\ea_libc\mixed_ref__c_lmx_bundles_extra_ea_libc_readonly_void_977e1835b1_size_t\dst_src_n
-        lmx_ea_memmem :: os\memory\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_void_977e1835b1_size_t_c_694311f3147d\hay_hay_n_needle_needle_n_to_ref_
-        lmx_ea_memmove :: os\memory\ea_libc\mixed_ref__c_lmx_bundles_extra_ea_libc_readonly_void_977e1835b1_size_t\dst_src_n
-        lmx_ea_memrchr :: os\memory\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_void_977e1835b1_int_size_t\src_value_n_to_ref_
+        lmx_ea_labs :: math\ea_libc\long\value
+        lmx_ea_ldiv :: math\ea_libc\long\ab_to_ldiv_t
+        lmx_ea_llabs :: math\ea_libc\longlong\value
+        lmx_ea_lldiv :: math\ea_libc\longlong\ab_to_lldiv_t
+        lmx_ea_memchr :: os\memory\ea_libc\mixed_const_void_ptr_int_size_t\src_value_n_to_ref_
+        lmx_ea_memcmp :: os\memory\ea_libc\mixed_const_void_ptr_const_void_ptr_size_t\abn_to_int
+        lmx_ea_memcpy :: os\memory\ea_libc\mixed_ref__const_void_ptr_size_t\dst_src_n
+        lmx_ea_memmem :: os\memory\ea_libc\mixed_const_void_ptr_size_t_const_void_ptr_size_t\hay_hay_n_needle_needle_n_to_ref_
+        lmx_ea_memmove :: os\memory\ea_libc\mixed_ref__const_void_ptr_size_t\dst_src_n
+        lmx_ea_memrchr :: os\memory\ea_libc\mixed_const_void_ptr_int_size_t\src_value_n_to_ref_
         lmx_ea_memset :: os\memory\ea_libc\mixed_ref__int_size_t\dst_value_n
-        lmx_ea_qsort :: seq\ea_libc\mixed_ref__size_t_size_t_c_lmx_bundles_extra_ea_libc_int_readonly_vo_54ef0064ce12\base_count_size_compare_to_void
-        lmx_ea_qsort_r :: seq\ea_libc\mixed_ref__size_t_size_t_ref__c_lmx_bundles_extra_ea_libc_int_void_r_6fd2ee171f41\base_count_size_context_compare_to_void
+        lmx_ea_qsort :: seq\ea_libc\mixed_ref__size_t_size_t_comparator\base_count_size_compare_to_void
+        lmx_ea_qsort_r :: seq\ea_libc\mixed_ref__size_t_size_t_ref__context_comparator\base_count_size_context_compare_to_void
         lmx_ea_rand :: random\ea_libc\none\empty_to_int
-        lmx_ea_rand_r :: random\ea_libc\c_lmx_bundles_extra_ea_libc_unsigned_int_deb30ac336\state_to_int
-        lmx_ea_srand :: random\ea_libc\unsigned\seed_to_void
-        lmx_ea_strchr :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_int\sc_to_ref_char
-        lmx_ea_strchrnul :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_int\sc_to_ref_char
-        lmx_ea_strcmp :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\ab_to_int
-        lmx_ea_strcoll :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\ab_to_int
-        lmx_ea_strcspn :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\s_reject_to_size_t
-        lmx_ea_strdup :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\s_to_ref_char
-        lmx_ea_strlen :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\s_to_size_t
-        lmx_ea_strncmp :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_c_lmx_bun_45ed43b0917f\abn_to_int
-        lmx_ea_strndup :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_size_t\sn_to_ref_char
-        lmx_ea_strnlen :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_size_t\s_max_n_to_size_t
-        lmx_ea_strnstr :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_c_lmx_bun_45ed43b0917f\s_needle_n_to_ref_char
-        lmx_ea_strpbrk :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\s_accept_to_ref_char
-        lmx_ea_strrchr :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_int\sc_to_ref_char
-        lmx_ea_strspn :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\s_accept_to_size_t
-        lmx_ea_strstr :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\s_needle_to_ref_char
-        lmx_ea_strtok :: text\ea_libc\mixed_ref_char_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\s_delimiters
-        lmx_ea_strtok_r :: text\ea_libc\mixed_ref_char_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_ref_ref_char\s_delimiters_state
-        lmx_ea_strtoll :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_ref_ref_char_int\s_end_base_to_c_lmx_bundles_extra_ea_libc_long_long_4db3eaad68
-        lmx_ea_strtoull :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_ref_ref_char_int\s_end_base_to_c_lmx_bundles_extra_ea_libc_unsigned_long_long_db53b4a2a4
+        lmx_ea_rand_r :: random\ea_libc\ref_uint\state_to_int
+        lmx_ea_srand :: random\ea_libc\uint\seed_to_void
+        lmx_ea_strchr :: text\ea_libc\mixed_const_char_ptr_int\sc_to_ref_char
+        lmx_ea_strchrnul :: text\ea_libc\mixed_const_char_ptr_int\sc_to_ref_char
+        lmx_ea_strcmp :: text\ea_libc\const_char_ptr\ab_to_int
+        lmx_ea_strcoll :: text\ea_libc\const_char_ptr\ab_to_int
+        lmx_ea_strcspn :: text\ea_libc\const_char_ptr\s_reject_to_size_t
+        lmx_ea_strdup :: text\ea_libc\const_char_ptr\s_to_ref_char
+        lmx_ea_strlen :: text\ea_libc\const_char_ptr\s_to_size_t
+        lmx_ea_strncmp :: text\ea_libc\mixed_const_char_ptr_const_char_ptr_size_t\abn_to_int
+        lmx_ea_strndup :: text\ea_libc\mixed_const_char_ptr_size_t\sn_to_ref_char
+        lmx_ea_strnlen :: text\ea_libc\mixed_const_char_ptr_size_t\s_max_n_to_size_t
+        lmx_ea_strnstr :: text\ea_libc\mixed_const_char_ptr_const_char_ptr_size_t\s_needle_n_to_ref_char
+        lmx_ea_strpbrk :: text\ea_libc\const_char_ptr\s_accept_to_ref_char
+        lmx_ea_strrchr :: text\ea_libc\mixed_const_char_ptr_int\sc_to_ref_char
+        lmx_ea_strspn :: text\ea_libc\const_char_ptr\s_accept_to_size_t
+        lmx_ea_strstr :: text\ea_libc\const_char_ptr\s_needle_to_ref_char
+        lmx_ea_strtok :: text\ea_libc\mixed_ref_char_const_char_ptr\s_delimiters
+        lmx_ea_strtok_r :: text\ea_libc\mixed_ref_char_const_char_ptr_ref_ref_char\s_delimiters_state
+        lmx_ea_strtoll :: text\ea_libc\mixed_const_char_ptr_ref_ref_char_int\s_end_base_to_longlong
+        lmx_ea_strtoull :: text\ea_libc\mixed_const_char_ptr_ref_ref_char_int\s_end_base_to_ulonglong
         lmx_ea_toascii :: text\ea_libc\int\ch
         lmx_ea_tolower :: text\ea_libc\int\ch
         lmx_ea_toupper :: text\ea_libc\int\ch
-        lmx_ea_towlower :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint
-        lmx_ea_towupper :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint
-        lmx_ea_wcswidth :: text\unicode\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_lmx_ea_wchar_t_55b07ed1d9_size_t\text_count_to_int
-        lmx_ea_wcwidth :: text\unicode\ea_libc\c_lmx_ea_wchar_t\codepoint_to_int
+        lmx_ea_towlower :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint
+        lmx_ea_towupper :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint
+        lmx_ea_wcswidth :: text\unicode\ea_libc\mixed_ref_const_lmx_ea_wchar_t_size_t\text_count_to_int
+        lmx_ea_wcwidth :: text\unicode\ea_libc\lmx_ea_wchar_t_arguments\codepoint_to_int
     Native:
         lmx_ea_abs :: math\ea_libc\int\value
-        lmx_ea_bsearch :: seq\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_void_977e1835b1_c_lmx_bun_2820c7a4b3d8\key_base_count_size_compare_to_ref_
+        lmx_ea_bsearch :: seq\ea_libc\mixed_const_void_ptr_const_void_ptr_size_t_size_t_comparator\key_base_count_size_compare_to_ref_
         lmx_ea_calloc :: os\memory\ea_libc\size_t\count_size_to_ref_
-        lmx_ea_div :: math\ea_libc\int\ab_to_c_div_t
+        lmx_ea_div :: math\ea_libc\int\ab_to_div_t
         lmx_ea_fabs :: math\ea_libc\double\value
         lmx_ea_fabsf :: math\ea_libc\float\value
         lmx_ea_fls :: math\ea_libc\int\value
-        lmx_ea_flsl :: math\ea_libc\c_long\value_to_int
-        lmx_ea_flsll :: math\ea_libc\c_lmx_bundles_extra_ea_libc_long_long_83c60dc631\value_to_int
-        lmx_ea_heapsort :: seq\ea_libc\mixed_ref__size_t_size_t_c_lmx_bundles_extra_ea_libc_int_readonly_vo_54ef0064ce12\base_count_size_compare_to_int
-        lmx_ea_heapsort_r :: seq\ea_libc\mixed_ref__size_t_size_t_ref__c_lmx_bundles_extra_ea_libc_int_void_r_6fd2ee171f41\base_count_size_context_compare_to_int
-        lmx_ea_imaxabs :: math\ea_libc\c_intmax_t\value
-        lmx_ea_imaxdiv :: math\ea_libc\c_intmax_t\ab_to_c_imaxdiv_t
+        lmx_ea_flsl :: math\ea_libc\long\value_to_int
+        lmx_ea_flsll :: math\ea_libc\longlong\value_to_int
+        lmx_ea_heapsort :: seq\ea_libc\mixed_ref__size_t_size_t_comparator\base_count_size_compare_to_int
+        lmx_ea_heapsort_r :: seq\ea_libc\mixed_ref__size_t_size_t_ref__context_comparator\base_count_size_context_compare_to_int
+        lmx_ea_imaxabs :: math\ea_libc\intmax_t\value
+        lmx_ea_imaxdiv :: math\ea_libc\intmax_t\ab_to_imaxdiv_t
         lmx_ea_isalnum :: text\ea_libc\int\ch
         lmx_ea_isalpha :: text\ea_libc\int\ch
         lmx_ea_isascii :: text\ea_libc\int\ch
@@ -120,61 +120,61 @@ C99Signatures_bundles_extra_ea_libc:
         lmx_ea_ispunct :: text\ea_libc\int\ch
         lmx_ea_isspace :: text\ea_libc\int\ch
         lmx_ea_isupper :: text\ea_libc\int\ch
-        lmx_ea_iswalnum :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswalpha :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswblank :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswcntrl :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswdigit :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswgraph :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswlower :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswprint :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswpunct :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswspace :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswupper :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
-        lmx_ea_iswxdigit :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint_to_int
+        lmx_ea_iswalnum :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswalpha :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswblank :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswcntrl :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswdigit :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswgraph :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswlower :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswprint :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswpunct :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswspace :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswupper :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
+        lmx_ea_iswxdigit :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint_to_int
         lmx_ea_isxdigit :: text\ea_libc\int\ch
-        lmx_ea_labs :: math\ea_libc\c_long\value
-        lmx_ea_ldiv :: math\ea_libc\c_long\ab_to_c_ldiv_t
-        lmx_ea_llabs :: math\ea_libc\c_lmx_bundles_extra_ea_libc_long_long_83c60dc631\value_to_c_lmx_bundles_extra_ea_libc_long_long_4db3eaad68
-        lmx_ea_lldiv :: math\ea_libc\c_lmx_bundles_extra_ea_libc_long_long_83c60dc631\ab_to_c_lldiv_t
-        lmx_ea_memchr :: os\memory\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_void_977e1835b1_int_size_t\src_value_n_to_ref_
-        lmx_ea_memcmp :: os\memory\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_void_977e1835b1_c_lmx_bun_cdc7a694b4a6\abn_to_int
-        lmx_ea_memcpy :: os\memory\ea_libc\mixed_ref__c_lmx_bundles_extra_ea_libc_readonly_void_977e1835b1_size_t\dst_src_n
-        lmx_ea_memmem :: os\memory\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_void_977e1835b1_size_t_c_694311f3147d\hay_hay_n_needle_needle_n_to_ref_
-        lmx_ea_memmove :: os\memory\ea_libc\mixed_ref__c_lmx_bundles_extra_ea_libc_readonly_void_977e1835b1_size_t\dst_src_n
-        lmx_ea_memrchr :: os\memory\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_void_977e1835b1_int_size_t\src_value_n_to_ref_
+        lmx_ea_labs :: math\ea_libc\long\value
+        lmx_ea_ldiv :: math\ea_libc\long\ab_to_ldiv_t
+        lmx_ea_llabs :: math\ea_libc\longlong\value
+        lmx_ea_lldiv :: math\ea_libc\longlong\ab_to_lldiv_t
+        lmx_ea_memchr :: os\memory\ea_libc\mixed_const_void_ptr_int_size_t\src_value_n_to_ref_
+        lmx_ea_memcmp :: os\memory\ea_libc\mixed_const_void_ptr_const_void_ptr_size_t\abn_to_int
+        lmx_ea_memcpy :: os\memory\ea_libc\mixed_ref__const_void_ptr_size_t\dst_src_n
+        lmx_ea_memmem :: os\memory\ea_libc\mixed_const_void_ptr_size_t_const_void_ptr_size_t\hay_hay_n_needle_needle_n_to_ref_
+        lmx_ea_memmove :: os\memory\ea_libc\mixed_ref__const_void_ptr_size_t\dst_src_n
+        lmx_ea_memrchr :: os\memory\ea_libc\mixed_const_void_ptr_int_size_t\src_value_n_to_ref_
         lmx_ea_memset :: os\memory\ea_libc\mixed_ref__int_size_t\dst_value_n
-        lmx_ea_qsort :: seq\ea_libc\mixed_ref__size_t_size_t_c_lmx_bundles_extra_ea_libc_int_readonly_vo_54ef0064ce12\base_count_size_compare_to_void
-        lmx_ea_qsort_r :: seq\ea_libc\mixed_ref__size_t_size_t_ref__c_lmx_bundles_extra_ea_libc_int_void_r_6fd2ee171f41\base_count_size_context_compare_to_void
+        lmx_ea_qsort :: seq\ea_libc\mixed_ref__size_t_size_t_comparator\base_count_size_compare_to_void
+        lmx_ea_qsort_r :: seq\ea_libc\mixed_ref__size_t_size_t_ref__context_comparator\base_count_size_context_compare_to_void
         lmx_ea_rand :: random\ea_libc\none\empty_to_int
-        lmx_ea_rand_r :: random\ea_libc\c_lmx_bundles_extra_ea_libc_unsigned_int_deb30ac336\state_to_int
-        lmx_ea_srand :: random\ea_libc\unsigned\seed_to_void
-        lmx_ea_strchr :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_int\sc_to_ref_char
-        lmx_ea_strchrnul :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_int\sc_to_ref_char
-        lmx_ea_strcmp :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\ab_to_int
-        lmx_ea_strcoll :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\ab_to_int
-        lmx_ea_strcspn :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\s_reject_to_size_t
-        lmx_ea_strdup :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\s_to_ref_char
-        lmx_ea_strlen :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\s_to_size_t
-        lmx_ea_strncmp :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_c_lmx_bun_45ed43b0917f\abn_to_int
-        lmx_ea_strndup :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_size_t\sn_to_ref_char
-        lmx_ea_strnlen :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_size_t\s_max_n_to_size_t
-        lmx_ea_strnstr :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_c_lmx_bun_45ed43b0917f\s_needle_n_to_ref_char
-        lmx_ea_strpbrk :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\s_accept_to_ref_char
-        lmx_ea_strrchr :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_int\sc_to_ref_char
-        lmx_ea_strspn :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\s_accept_to_size_t
-        lmx_ea_strstr :: text\ea_libc\c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\s_needle_to_ref_char
-        lmx_ea_strtok :: text\ea_libc\mixed_ref_char_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c\s_delimiters
-        lmx_ea_strtok_r :: text\ea_libc\mixed_ref_char_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_ref_ref_char\s_delimiters_state
-        lmx_ea_strtoll :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_ref_ref_char_int\s_end_base_to_c_lmx_bundles_extra_ea_libc_long_long_4db3eaad68
-        lmx_ea_strtoull :: text\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_char_4de764520c_ref_ref_char_int\s_end_base_to_c_lmx_bundles_extra_ea_libc_unsigned_long_long_db53b4a2a4
+        lmx_ea_rand_r :: random\ea_libc\ref_uint\state_to_int
+        lmx_ea_srand :: random\ea_libc\uint\seed_to_void
+        lmx_ea_strchr :: text\ea_libc\mixed_const_char_ptr_int\sc_to_ref_char
+        lmx_ea_strchrnul :: text\ea_libc\mixed_const_char_ptr_int\sc_to_ref_char
+        lmx_ea_strcmp :: text\ea_libc\const_char_ptr\ab_to_int
+        lmx_ea_strcoll :: text\ea_libc\const_char_ptr\ab_to_int
+        lmx_ea_strcspn :: text\ea_libc\const_char_ptr\s_reject_to_size_t
+        lmx_ea_strdup :: text\ea_libc\const_char_ptr\s_to_ref_char
+        lmx_ea_strlen :: text\ea_libc\const_char_ptr\s_to_size_t
+        lmx_ea_strncmp :: text\ea_libc\mixed_const_char_ptr_const_char_ptr_size_t\abn_to_int
+        lmx_ea_strndup :: text\ea_libc\mixed_const_char_ptr_size_t\sn_to_ref_char
+        lmx_ea_strnlen :: text\ea_libc\mixed_const_char_ptr_size_t\s_max_n_to_size_t
+        lmx_ea_strnstr :: text\ea_libc\mixed_const_char_ptr_const_char_ptr_size_t\s_needle_n_to_ref_char
+        lmx_ea_strpbrk :: text\ea_libc\const_char_ptr\s_accept_to_ref_char
+        lmx_ea_strrchr :: text\ea_libc\mixed_const_char_ptr_int\sc_to_ref_char
+        lmx_ea_strspn :: text\ea_libc\const_char_ptr\s_accept_to_size_t
+        lmx_ea_strstr :: text\ea_libc\const_char_ptr\s_needle_to_ref_char
+        lmx_ea_strtok :: text\ea_libc\mixed_ref_char_const_char_ptr\s_delimiters
+        lmx_ea_strtok_r :: text\ea_libc\mixed_ref_char_const_char_ptr_ref_ref_char\s_delimiters_state
+        lmx_ea_strtoll :: text\ea_libc\mixed_const_char_ptr_ref_ref_char_int\s_end_base_to_longlong
+        lmx_ea_strtoull :: text\ea_libc\mixed_const_char_ptr_ref_ref_char_int\s_end_base_to_ulonglong
         lmx_ea_toascii :: text\ea_libc\int\ch
         lmx_ea_tolower :: text\ea_libc\int\ch
         lmx_ea_toupper :: text\ea_libc\int\ch
-        lmx_ea_towlower :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint
-        lmx_ea_towupper :: text\unicode\ea_libc\c_lmx_ea_wint_t\codepoint
-        lmx_ea_wcswidth :: text\unicode\ea_libc\mixed_c_lmx_bundles_extra_ea_libc_readonly_lmx_ea_wchar_t_55b07ed1d9_size_t\text_count_to_int
-        lmx_ea_wcwidth :: text\unicode\ea_libc\c_lmx_ea_wchar_t\codepoint_to_int
+        lmx_ea_towlower :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint
+        lmx_ea_towupper :: text\unicode\ea_libc\lmx_ea_wint_t_arguments\codepoint
+        lmx_ea_wcswidth :: text\unicode\ea_libc\mixed_ref_const_lmx_ea_wchar_t_size_t\text_count_to_int
+        lmx_ea_wcwidth :: text\unicode\ea_libc\lmx_ea_wchar_t_arguments\codepoint_to_int
     Callbacks:
         lmx_ea_bsearch__arg_compare :: C99SignatureData_bundles_extra_ea_libc\d_caafa3b680e6d12f067a
         lmx_ea_heapsort__arg_compare :: C99SignatureData_bundles_extra_ea_libc\d_caafa3b680e6d12f067a

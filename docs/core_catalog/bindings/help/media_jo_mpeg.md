@@ -13,8 +13,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
-| `rgbx` | `c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2` | — |
+| `fp` | `@FILE` | — |
+| `rgbx` | `const_uchar_ptr` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `fps` | `int` | — |
@@ -29,7 +29,7 @@ Returns false on failure
 
 **Native result:** `void`.
 
-**Call shape [`jo_write_mpeg`](../video.lm2#L2026):**
+**Call shape [`jo_write_mpeg`](../video.lm2#L2336):**
 
 ```lm2
 video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)

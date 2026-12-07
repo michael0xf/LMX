@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L112023) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L124719) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 ## Содержание
 
@@ -29,14 +29,14 @@ XPath вычисляется относительно контекста док�
 | `ctxt`, `ctx`, `node` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `str`, `comp`, `res`, `node` | Текст выражения или скомпилированная форма и место результата. Node/here/origin задают узлы контекста XPath/XPointer. |
 
-- [`document\xpath\xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L112067)
+- [`document\xpath\xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L125817)
 
   Отдельные точки входа для компиляции/оценки.
 
   **Результат:** xmlXPathCompExpr, полученный в результате компиляции, или NULL.
   вызывающий абонент должен освободить object.
 
-  **Форма вызова [`xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L112067):**
+  **Форма вызова [`xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L125817):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCompile(input_str)
@@ -48,14 +48,14 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cdde3f736adcc364).
 
-- [`document\xpath\xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L112407)
+- [`document\xpath\xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L125056)
 
   Оцените предварительно скомпилированное выражение XPath в данном context.
 
   **Результат:** xmlXPathObject, полученный в результате оценки, или NULL.
   вызывающий абонент должен освободить object.
 
-  **Форма вызова [`xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L112407):**
+  **Форма вызова [`xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L125056):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCompiledEval(input_comp input_ctx)
@@ -67,13 +67,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9a911a2a16af39d4).
 
-- [`document\xpath\xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112420)
+- [`document\xpath\xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L125069)
 
   Применяет function XPath boolean() к результату данного скомпилированного выражения.
 
   **Результат:** 1, если выражение имеет значение true, 0, если оно имеет значение false, и -1 в случае API и внутренних ошибок.
 
-  **Форма вызова [`xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112420):**
+  **Форма вызова [`xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L125069):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCompiledEvalToBoolean(input_comp input_ctxt)
@@ -85,14 +85,14 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b6beadce387b8b16).
 
-- [`document\xpath\xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L112588)
+- [`document\xpath\xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L125142)
 
   Скомпилируйте выражение XPath
 
   **Результат:** xmlXPathCompExpr, полученный в результате компиляции, или NULL.
   вызывающий абонент должен освободить object.
 
-  **Форма вызова [`xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L112588):**
+  **Форма вызова [`xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L125142):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCtxtCompile(input_ctxt input_str)
@@ -104,14 +104,14 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1cde4a4f540369a4).
 
-- [`document\xpath\xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L112196)
+- [`document\xpath\xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L124873)
 
   Оцените путь к местоположению XPath в данном context.
 
   **Результат:** xmlXPathObject, полученный в результате оценки, или NULL.
   вызывающий абонент должен освободить object.
 
-  **Форма вызова [`xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L112196):**
+  **Форма вызова [`xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L124873):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathEval(input_str input_ctx)
@@ -123,11 +123,11 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_05f04405e4ef547e).
 
-- [`document\xpath\xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L113543)
+- [`document\xpath\xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L126271)
 
   Разберите и оцените выражение XPath в заданном context, а затем поместите результат в stack context.
 
-  **Форма вызова [`xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L113543):**
+  **Форма вызова [`xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L126271):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathEvalExpr(input_ctxt)
@@ -139,14 +139,14 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ccce85227b0a0dff).
 
-- [`document\xpath\xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L112209)
+- [`document\xpath\xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L124886)
 
   Псевдоним #xmlXPathEval.
 
   **Результат:** xmlXPathObject, полученный в результате оценки, или NULL.
   вызывающий абонент должен освободить object.
 
-  **Форма вызова [`xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L112209):**
+  **Форма вызова [`xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L124886):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathEvalExpression(input_str input_ctxt)
@@ -158,13 +158,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f18f8f8f1b24992a).
 
-- [`document\xpath\xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L112667)
+- [`document\xpath\xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L125273)
 
   Оцените результат предиката для текущего узла. PredicateExpr оценивается путем вычисления выражения Expr и преобразования результата в boolean значение. Если результатом является число, результат будет преобразован в true, если число равно положению узла context в списке узлов context (как возвращается function позиции), и будет преобразован в false в противном случае; если результат не является числом, то результат будет преобразован, как при вызове boolean function.
 
   **Результат:** 1, если предикат истинен, 0 в противном случае.
 
-  **Форма вызова [`xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L112667):**
+  **Форма вызова [`xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L125273):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathEvalPredicate(input_ctxt input_res)
@@ -176,13 +176,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_877716a89a8a41e1).
 
-- [`document\xpath\xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L113087)
+- [`document\xpath\xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L125736)
 
   Оцените результат предиката для текущего узла. PredicateExpr оценивается путем вычисления выражения Expr и преобразования результата в boolean значение. Если результатом является число, результат будет преобразован в true, если число равно положению узла context в списке узлов context (как возвращается function позиции), и будет преобразован в false в противном случае; если результат не является числом, то результат будет преобразован, как при вызове boolean function.
 
   **Результат:** 1, если предикат истинен, 0 в противном случае.
 
-  **Форма вызова [`xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L113087):**
+  **Форма вызова [`xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L125736):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathEvaluatePredicateResult(input_ctxt input_res)
@@ -194,11 +194,11 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ce46a79b1678cd8d).
 
-- [`document\xpath\xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L113658)
+- [`document\xpath\xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L126386)
 
   Освободите xmlXPathParserContext
 
-  **Форма вызова [`xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L113658):**
+  **Форма вызова [`xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L126386):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathFreeParserContext(input_ctxt)
@@ -210,13 +210,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f6ffa4c6534c95f1).
 
-- [`document\xpath\xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L112222)
+- [`document\xpath\xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L124899)
 
   Утилиты для расширения XPath.
 
   **Результат:** только что выделенный xmlXPathParserContext.
 
-  **Форма вызова [`xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L112222):**
+  **Форма вызова [`xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L124899):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNewParserContext(input_str input_ctxt)
@@ -228,14 +228,14 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25e3ec6c863ae240).
 
-- [`document\xpath\xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L112379)
+- [`document\xpath\xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L125028)
 
   Оцените путь к местоположению XPath в данном context. Узел 'node' установлен как узел context. Узел context не восстанавливается.
 
   **Результат:** xmlXPathObject, полученный в результате оценки, или NULL.
   вызывающий абонент должен освободить object.
 
-  **Форма вызова [`xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L112379):**
+  **Форма вызова [`xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L125028):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNodeEval(input_node input_str input_ctx)
@@ -247,13 +247,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_06f4053e27efa3fa).
 
-- [`document\xpath\xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L113601)
+- [`document\xpath\xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L126329)
 
   Разберите неколонизированное имя XML.
 
   **Результат:** имя NC или NULL
 
-  **Форма вызова [`xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L113601):**
+  **Форма вызова [`xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L126329):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathParseNCName(input_ctxt)
@@ -265,13 +265,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3e63b02e20dce665).
 
-- [`document\xpath\xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L113608)
+- [`document\xpath\xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L126336)
 
   проанализировать имя XML
 
   **Результат:** имя или NULL
 
-  **Форма вызова [`xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L113608):**
+  **Форма вызова [`xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L126336):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathParseName(input_ctxt)
@@ -283,13 +283,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d8ec8d917df5d928).
 
-- [`document\xpath\xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L112056)
+- [`document\xpath\xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L125806)
 
   Существующие function.
 
   **Результат:** значение double.
 
-  **Форма вызова [`xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L112056):**
+  **Форма вызова [`xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L125806):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathStringEvalNumber(input_str)
@@ -311,13 +311,13 @@ XPath вычисляется относительно контекста док�
 | `cur`, `ctxt`, `node`, `ctx` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `val`, `ns`, `nodes`, `obj`, `nodes1`, `nodes2`, `node1`, `node2` | Набор узлов, отдельный узел или два набора для сравнения/объединения. Namespace-узлы сохраняют связь с тем элементом, которому они принадлежат. |
 
-- [`document\xpath\xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113336)
+- [`document\xpath\xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L126064)
 
   Преобразует набор узлов в его boolean значение
 
   **Результат:** boolean значение
 
-  **Форма вызова [`xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113336):**
+  **Форма вызова [`xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L126064):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCastNodeSetToBoolean(input_ns)
@@ -329,13 +329,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f3ed04a706cc6cd7).
 
-- [`document\xpath\xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L113325)
+- [`document\xpath\xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L126053)
 
   Преобразует набор узлов в его числовое значение
 
   **Результат:** числовое значение
 
-  **Форма вызова [`xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L113325):**
+  **Форма вызова [`xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L126053):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCastNodeSetToNumber(input_ns)
@@ -347,13 +347,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25b561b39584d0f0).
 
-- [`document\xpath\xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L113347)
+- [`document\xpath\xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L126075)
 
   Преобразует набор узлов в его строковое значение.
 
   **Результат:** вновь выделенная string.
 
-  **Форма вызова [`xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L113347):**
+  **Форма вызова [`xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L126075):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCastNodeSetToString(input_ns)
@@ -365,13 +365,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fd6b329b6a767b3c).
 
-- [`document\xpath\xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L113182)
+- [`document\xpath\xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L125910)
 
   Преобразует узел в его числовое значение
 
   **Результат:** числовое значение
 
-  **Форма вызова [`xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L113182):**
+  **Форма вызова [`xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L125910):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCastNodeToNumber(input_node)
@@ -383,13 +383,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a106e1bdb5922f71).
 
-- [`document\xpath\xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L113193)
+- [`document\xpath\xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L125921)
 
   Преобразует узел в его строковое значение.
 
   **Результат:** вновь выделенная string.
 
-  **Форма вызова [`xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L113193):**
+  **Форма вызова [`xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L125921):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCastNodeToString(input_node)
@@ -401,13 +401,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_116b5d79e91d9071).
 
-- [`document\xpath\xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L113171)
+- [`document\xpath\xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L125899)
 
   Сравните два узла по порядку документов
 
   **Результат:** -2 в случае ошибки 1, если первая точка < второй точки, 0, если это тот же узел, -1 в противном случае
 
-  **Форма вызова [`xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L113171):**
+  **Форма вызова [`xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L125899):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCmpNodes(input_node1 input_node2)
@@ -419,11 +419,11 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_56129da47233a563).
 
-- [`document\xpath\xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113356)
+- [`document\xpath\xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L126084)
 
   Освободите соединение NodeSet (а не сами узлы!).
 
-  **Форма вызова [`xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113356):**
+  **Форма вызова [`xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L126084):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathFreeNodeSet(input_obj)
@@ -435,11 +435,11 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_acb145861f2a8318).
 
-- [`document\xpath\xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113460)
+- [`document\xpath\xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L126188)
 
   Освободите xmlXPathObject `obj` , но не освобождайте object в списке, вопреки #xmlXPathFreeObject.
 
-  **Форма вызова [`xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113460):**
+  **Форма вызова [`xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L126188):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathFreeNodeSetList(input_obj)
@@ -451,13 +451,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ff00d1e738ce1b1a).
 
-- [`document\xpath\xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L113314)
+- [`document\xpath\xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L126042)
 
   Реализует EXSLT — устанавливает function «имеют одинаковые узлы»: boolean set:has-same-node(node-set, node-set)
 
   **Результат:** true (1), если `nodes1` имеет общий узел с `nodes2`, false (0) в противном случае
 
-  **Форма вызова [`xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L113314):**
+  **Форма вызова [`xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L126042):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathHasSameNodes(input_nodes1 input_nodes2)
@@ -469,13 +469,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4f6bdd608ed8ea6f).
 
-- [`document\xpath\xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L112045)
+- [`document\xpath\xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L125795)
 
   Имя задано как NodeType.
 
   **Результат:** 1, если истинно, 0 в противном случае.
 
-  **Форма вызова [`xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L112045):**
+  **Форма вызова [`xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L125795):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathIsNodeType(input_name)
@@ -487,13 +487,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2e9f22d3a65b966a).
 
-- [`document\xpath\xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113215)
+- [`document\xpath\xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L125943)
 
   Создайте новый xmlXPathObject type NodeSet и инициализируйте его одним узлом `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова [`xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113215):**
+  **Форма вызова [`xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L125943):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNewNodeSet(input_val)
@@ -505,13 +505,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_acd886ae37d91a79).
 
-- [`document\xpath\xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113390)
+- [`document\xpath\xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L126118)
 
   Создайте новый xmlXPathObject type NodeSet и инициализируйте его с помощью Nodeset `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова [`xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113390):**
+  **Форма вызова [`xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L126118):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNewNodeSetList(input_val)
@@ -523,13 +523,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e6655b0ffa4d6089).
 
-- [`document\xpath\xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L112958)
+- [`document\xpath\xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L125607)
 
   function обхода для направления "ancestor": родительская ось содержит предков контекстного узла; предки узла context состоят из родителя узла context и родителя родительского узла и так далее; узлы упорядочены в обратном порядке документа; таким образом, родительским узлом является первый узел на оси, а родительским узлом является второй узел на оси.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова [`xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L112958):**
+  **Форма вызова [`xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L125607):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNextAncestor(input_ctxt input_cur)
@@ -541,13 +541,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2331c8f066389730).
 
-- [`document\xpath\xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L112968)
+- [`document\xpath\xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L125617)
 
   function обхода для направления "ancestor-or-self". Ось «предок-или-сам» содержит узел context и предков узла context в обратном порядке документа; таким образом, узел context является первым узлом на оси, а родительский узел узла context — вторым; родительский элемент здесь определяется так же, как и родительская ось.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова [`xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L112968):**
+  **Форма вызова [`xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L125617):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNextAncestorOrSelf(input_ctxt input_cur)
@@ -559,13 +559,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_136db254f5501e96).
 
-- [`document\xpath\xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L112976)
+- [`document\xpath\xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L125625)
 
   function обхода для направления "attribute" TODO: поддержка DTD, унаследованных атрибутов по умолчанию.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова [`xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L112976):**
+  **Форма вызова [`xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L125625):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNextAttribute(input_ctxt input_cur)
@@ -577,13 +577,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dd9a70a3927f7735).
 
-- [`document\xpath\xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L112985)
+- [`document\xpath\xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L125634)
 
   function обхода для направления "child" Дочерняя ось содержит дочерние элементы контекстного узла в порядке документа.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова [`xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L112985):**
+  **Форма вызова [`xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L125634):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNextChild(input_ctxt input_cur)
@@ -595,13 +595,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1dccd4e627be737).
 
-- [`document\xpath\xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L112994)
+- [`document\xpath\xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L125643)
 
   function обхода для направления "descendant": ось потомков содержит потомков узла context в порядке документа; потомок — ребенок или ребенок ребенка и так далее.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова [`xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L112994):**
+  **Форма вызова [`xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L125643):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNextDescendant(input_ctxt input_cur)
@@ -613,13 +613,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c2406e78c225d37).
 
-- [`document\xpath\xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L113004)
+- [`document\xpath\xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L125653)
 
   function обхода для направления "descendant-or-self": ось «потомок-или-сам» содержит узел context и потомков узла context в порядке документа; таким образом, узел context является первым узлом на оси, а первый дочерний узел узла context является вторым узлом на оси.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова [`xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L113004):**
+  **Форма вызова [`xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L125653):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNextDescendantOrSelf(input_ctxt input_cur)
@@ -631,13 +631,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6e55cd2b621363fb).
 
-- [`document\xpath\xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L113014)
+- [`document\xpath\xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L125663)
 
   function обхода для направления "following" Следующая ось содержит все узлы в том же документе, что и узел context, которые находятся после узла context в порядке документа, исключая любых потомков и исключая узлы атрибутов и узлы namespace; узлы упорядочены в порядке документа
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова [`xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L113014):**
+  **Форма вызова [`xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L125663):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNextFollowing(input_ctxt input_cur)
@@ -649,13 +649,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a473f1ba26ce3eb4).
 
-- [`document\xpath\xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L113023)
+- [`document\xpath\xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L125672)
 
   function обхода для направления "following-sibling" Ось следующих одноуровневых элементов содержит следующие одноуровневые элементы контекстного узла в порядке документа.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова [`xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L113023):**
+  **Форма вызова [`xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L125672):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNextFollowingSibling(input_ctxt input_cur)
@@ -667,13 +667,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ce6af3d7716ad6c0).
 
-- [`document\xpath\xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L113033)
+- [`document\xpath\xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L125682)
 
   function обхода для направления "namespace": ось namespace содержит узлы namespace контекстного узла; порядок узлов на этой оси определяется реализацией; ось будет пустой, если узел context не является элементом
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова [`xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L113033):**
+  **Форма вызова [`xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L125682):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNextNamespace(input_ctxt input_cur)
@@ -685,13 +685,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4c0179b31e930ceb).
 
-- [`document\xpath\xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L113042)
+- [`document\xpath\xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L125691)
 
   function обхода для направления "parent". Родительская ось содержит родительский узел контекстного узла, если таковой имеется.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова [`xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L113042):**
+  **Форма вызова [`xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L125691):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNextParent(input_ctxt input_cur)
@@ -703,13 +703,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b18b68d3c34a7b6e).
 
-- [`document\xpath\xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L113052)
+- [`document\xpath\xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L125701)
 
   function обхода для направления "preceding": предыдущая ось содержит все узлы в том же документе, что и узел context, которые находятся перед узлом context в порядке документа, исключая любых предков и исключая узлы атрибутов и узлы namespace; узлы упорядочены в обратном порядке документа
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова [`xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L113052):**
+  **Форма вызова [`xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L125701):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNextPreceding(input_ctxt input_cur)
@@ -721,13 +721,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9e53e7962b56187d).
 
-- [`document\xpath\xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L113062)
+- [`document\xpath\xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L125711)
 
   function обхода для направления "preceding-sibling". Ось предшествующих одноуровневых элементов содержит предшествующих одноуровневых элементов контекстного узла в обратном порядке документа; первый предыдущий брат находится первым на оси; родственный узел, предшествующий этому узлу, является вторым на оси и так далее.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова [`xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L113062):**
+  **Форма вызова [`xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L125711):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNextPrecedingSibling(input_ctxt input_cur)
@@ -739,13 +739,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_13da1c9cc7da54f3).
 
-- [`document\xpath\xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L113070)
+- [`document\xpath\xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L125719)
 
   Некоторые процедуры навигации по осям.
 
   **Результат:** следующий элемент после этой оси
 
-  **Форма вызова [`xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L113070):**
+  **Форма вызова [`xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L125719):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNextSelf(input_ctxt input_cur)
@@ -757,13 +757,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bbe4a51e2831d3f2).
 
-- [`document\xpath\xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L112318)
+- [`document\xpath\xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L124967)
 
   Реализует function EXSLT - Sets Leading(): набор узлов set:leading (набор узлов, набор узлов) `nodes` сортируется по порядку документов, затем вызывается exslSetsNodeLeadingSorted.
 
   **Результат:** узлы в `nodes`, которые предшествуют `node` в порядке документа, `nodes`, если `node` — это NULL, или пустой набор узлов, если `nodes` не содержит `node`.
 
-  **Форма вызова [`xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L112318):**
+  **Форма вызова [`xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L124967):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNodeLeading(input_nodes input_node)
@@ -775,13 +775,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_39110766223f5863).
 
-- [`document\xpath\xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L112327)
+- [`document\xpath\xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L124976)
 
   Реализует function EXSLT - Sets Leading(): набор узлов set:leading (набор узлов, набор узлов)
 
   **Результат:** узлы в `nodes`, которые предшествуют `node` в порядке документа, `nodes`, если `node` — это NULL, или пустой набор узлов, если `nodes` не содержит `node`.
 
-  **Форма вызова [`xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L112327):**
+  **Форма вызова [`xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L124976):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNodeLeadingSorted(input_nodes input_node)
@@ -793,13 +793,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_be4688766d06f67c).
 
-- [`document\xpath\xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L112276)
+- [`document\xpath\xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L124925)
 
   добавить новый xmlNode в существующий NodeSet
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L112276):**
+  **Форма вызова [`xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L124925):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNodeSetAdd(input_cur input_val)
@@ -811,13 +811,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_be79368613a74724).
 
-- [`document\xpath\xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L112362)
+- [`document\xpath\xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L125011)
 
   добавить новый узел namespace в существующий NodeSet
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L112362):**
+  **Форма вызова [`xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L125011):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNodeSetAddNs(input_cur input_node input_ns)
@@ -829,13 +829,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7f45c6352b08c814).
 
-- [`document\xpath\xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L112284)
+- [`document\xpath\xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L124933)
 
   добавьте новый xmlNode к существующей оптимизированной версии NodeSet, когда мы уверены, что узел еще не находится в наборе.
 
   **Результат:** 0 в случае успеха и -1 в случае неудачи.
 
-  **Форма вызова [`xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L112284):**
+  **Форма вызова [`xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L124933):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNodeSetAddUnique(input_cur input_val)
@@ -847,13 +847,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_df0d656c26476ca5).
 
-- [`document\xpath\xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L112292)
+- [`document\xpath\xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L124941)
 
   Обработка NodeSet.
 
   **Результат:** true (1), если `cur` содержит `val`, false (0) в противном случае
 
-  **Форма вызова [`xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L112292):**
+  **Форма вызова [`xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L124941):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNodeSetContains(input_cur input_val)
@@ -865,13 +865,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_37a92dca2c59c8d2).
 
-- [`document\xpath\xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L113204)
+- [`document\xpath\xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L125932)
 
   Создайте новый xmlNodeSet type double и значения `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова [`xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L113204):**
+  **Форма вызова [`xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L125932):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNodeSetCreate(input_val)
@@ -883,11 +883,11 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0b55797bd5a7bccb).
 
-- [`document\xpath\xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L112303)
+- [`document\xpath\xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L124952)
 
   Удаляет xmlNode из существующего NodeSet.
 
-  **Форма вызова [`xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L112303):**
+  **Форма вызова [`xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L124952):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNodeSetDel(input_cur input_val)
@@ -899,11 +899,11 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_986eea66308cb631).
 
-- [`document\xpath\xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L113407)
+- [`document\xpath\xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L126135)
 
   Действительно внутренние function
 
-  **Форма вызова [`xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L113407):**
+  **Форма вызова [`xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L126135):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNodeSetFreeNs(input_ns)
@@ -915,13 +915,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_461a7a5a5683b0ba).
 
-- [`document\xpath\xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L113379)
+- [`document\xpath\xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L126107)
 
   Объединяет два набора узлов, все узлы из `val2` добавляются в `val1`, если `val1` равен NULL, создается новый набор и копируется из `val2`.
 
   **Результат:** `val1` после расширения или NULL в случае ошибки.
 
-  **Форма вызова [`xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L113379):**
+  **Форма вызова [`xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L126107):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNodeSetMerge(input_val1 input_val2)
@@ -933,11 +933,11 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_24d6dd3e31fdba9b).
 
-- [`document\xpath\xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L112262)
+- [`document\xpath\xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L124911)
 
   Удаляет запись из существующего списка NodeSet.
 
-  **Форма вызова [`xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L112262):**
+  **Форма вызова [`xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L124911):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNodeSetRemove(input_cur input_val)
@@ -949,11 +949,11 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_09695513173c5723).
 
-- [`document\xpath\xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L113365)
+- [`document\xpath\xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L126093)
 
   Сортировка набора узлов в порядке документа
 
-  **Форма вызова [`xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L113365):**
+  **Форма вызова [`xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L126093):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNodeSetSort(input_set)
@@ -965,13 +965,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_886b5f1e3dfb4eff).
 
-- [`document\xpath\xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L112337)
+- [`document\xpath\xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L124986)
 
   Реализует function EXSLT - Sets Trailing(): набор узлов set:trailing (набор узлов, набор узлов) `nodes` сортируется по порядку документов, затем вызывается #xmlXPathNodeTrailingSorted.
 
   **Результат:** узлы в `nodes`, следующие за `node` в порядке документа, `nodes`, если `node` — это NULL, или пустой набор узлов, если `nodes` не содержит `node`.
 
-  **Форма вызова [`xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L112337):**
+  **Форма вызова [`xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L124986):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNodeTrailing(input_nodes input_node)
@@ -983,13 +983,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b767a34a8dcc5104).
 
-- [`document\xpath\xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L112346)
+- [`document\xpath\xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L124995)
 
   Реализует function EXSLT - Sets Trailing(): набор узлов set:trailing (набор узлов, набор узлов)
 
   **Результат:** узлы в `nodes`, следующие за `node` в порядке документа, `nodes`, если `node` — это NULL, или пустой набор узлов, если `nodes` не содержит `node`.
 
-  **Форма вызова [`xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L112346):**
+  **Форма вызова [`xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L124995):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNodeTrailingSorted(input_nodes input_node)
@@ -1001,13 +1001,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ee19794d50863a75).
 
-- [`document\xpath\xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113626)
+- [`document\xpath\xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L126354)
 
   Извлекает набор узлов из stack, при необходимости обрабатывая преобразование. Проверьте ошибку с помощью xmlXPathCheckError.
 
   **Результат:** набор узлов
 
-  **Форма вызова [`xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113626):**
+  **Форма вызова [`xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L126354):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathPopNodeSet(input_ctxt)
@@ -1019,11 +1019,11 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_61bb15b5aec05125).
 
-- [`document\xpath\xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L113678)
+- [`document\xpath\xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L126406)
 
   Инициализировать context в корне документа
 
-  **Форма вызова [`xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L113678):**
+  **Форма вызова [`xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L126406):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathRoot(input_ctxt)
@@ -1035,13 +1035,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aa50f9986cec588a).
 
-- [`document\xpath\xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L112393)
+- [`document\xpath\xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L125042)
 
   Устанавливает 'node' в качестве узла context. Узел должен находиться в том же документе, что и узел, связанный с context.
 
   **Результат:** -1 в случае ошибки или 0 в случае успеха.
 
-  **Форма вызова [`xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L112393):**
+  **Форма вызова [`xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L125042):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathSetContextNode(input_node input_ctx)
@@ -1053,13 +1053,13 @@ XPath вычисляется относительно контекста док�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_da87d1812cc2e5eb).
 
-- [`document\xpath\xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113397)
+- [`document\xpath\xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L126125)
 
   Оберните Nodeset `val` в новый xmlXPathObject.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова [`xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113397):**
+  **Форма вызова [`xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L126125):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathWrapNodeSet(input_val)
@@ -1083,13 +1083,13 @@ XPath работает с boolean, числами, строками и набо�
 | `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `val`, `obj`, `doc` | Исходный scalar или XPath-объект для создания, преобразования, копирования или освобождения значения. |
 
-- [`document\xpath\xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L112160)
+- [`document\xpath\xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L124809)
 
   Преобразует boolean значение в его числовое значение
 
   **Результат:** числовое значение
 
-  **Форма вызова [`xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L112160):**
+  **Форма вызова [`xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L124809):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCastBooleanToNumber(input_val)
@@ -1101,13 +1101,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a05f83467d7971d8).
 
-- [`document\xpath\xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L112171)
+- [`document\xpath\xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L124820)
 
   Преобразует boolean значение в его строковое значение.
 
   **Результат:** вновь выделенная string.
 
-  **Форма вызова [`xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L112171):**
+  **Форма вызова [`xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L124820):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCastBooleanToString(input_val)
@@ -1119,13 +1119,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b5ae4b443fec12b4).
 
-- [`document\xpath\xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112112)
+- [`document\xpath\xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L124761)
 
   function преобразования к базовым type.
 
   **Результат:** boolean значение
 
-  **Форма вызова [`xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112112):**
+  **Форма вызова [`xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L124761):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCastNumberToBoolean(input_val)
@@ -1137,13 +1137,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_10e4a52b4b19d563).
 
-- [`document\xpath\xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L112137)
+- [`document\xpath\xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L124786)
 
   Преобразует число в его строковое значение.
 
   **Результат:** вновь выделенная string.
 
-  **Форма вызова [`xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L112137):**
+  **Форма вызова [`xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L124786):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCastNumberToString(input_val)
@@ -1155,13 +1155,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_195a69b43767252b).
 
-- [`document\xpath\xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112089)
+- [`document\xpath\xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L125839)
 
   Преобразует string в ее boolean значение
 
   **Результат:** boolean значение
 
-  **Форма вызова [`xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112089):**
+  **Форма вызова [`xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L125839):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCastStringToBoolean(input_val)
@@ -1173,13 +1173,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4667d218bb4e32c5).
 
-- [`document\xpath\xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L112078)
+- [`document\xpath\xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L125828)
 
   Преобразует string в ее числовое значение
 
   **Результат:** числовое значение
 
-  **Форма вызова [`xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L112078):**
+  **Форма вызова [`xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L125828):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCastStringToNumber(input_val)
@@ -1191,13 +1191,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8fe9af47c9ddcbb9).
 
-- [`document\xpath\xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113520)
+- [`document\xpath\xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L126248)
 
   Преобразует object XPath в его boolean значение.
 
   **Результат:** boolean значение
 
-  **Форма вызова [`xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113520):**
+  **Форма вызова [`xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L126248):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCastToBoolean(input_val)
@@ -1209,13 +1209,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f6870f8a049d661b).
 
-- [`document\xpath\xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L113509)
+- [`document\xpath\xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L126237)
 
   Преобразует object XPath в его числовое значение.
 
   **Результат:** числовое значение
 
-  **Форма вызова [`xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L113509):**
+  **Форма вызова [`xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L126237):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCastToNumber(input_val)
@@ -1227,14 +1227,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e26ae488f0bc4148).
 
-- [`document\xpath\xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L113532)
+- [`document\xpath\xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L126260)
 
   Преобразует существующий object в его эквивалент string().
 
   **Результат:** выделенное строковое значение object NULL в случае ошибки.
   Вызывающий object должен освободить строковую memory с помощью #xmlFree.
 
-  **Форма вызова [`xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L113532):**
+  **Форма вызова [`xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L126260):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCastToString(input_val)
@@ -1246,13 +1246,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_00236b0e20cce53d).
 
-- [`document\xpath\xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L113477)
+- [`document\xpath\xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L126205)
 
   Преобразует существующий object в его эквивалент boolean().
 
   **Результат:** новый object, старый освобождается (или операция производится непосредственно на `val`)
 
-  **Форма вызова [`xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L113477):**
+  **Форма вызова [`xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L126205):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathConvertBoolean(input_val)
@@ -1264,13 +1264,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2acaa376cfcc080d).
 
-- [`document\xpath\xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L113484)
+- [`document\xpath\xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L126212)
 
   Преобразует существующий object в его эквивалент Number().
 
   **Результат:** новый object, старый освобождается (или операция производится непосредственно на `val`)
 
-  **Форма вызова [`xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L113484):**
+  **Форма вызова [`xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L126212):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathConvertNumber(input_val)
@@ -1282,13 +1282,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_df3bff6e94cb740c).
 
-- [`document\xpath\xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L113491)
+- [`document\xpath\xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L126219)
 
   Преобразует существующий object в его эквивалент string().
 
   **Результат:** новый object, старый освобождается (или операция производится непосредственно на `val`)
 
-  **Форма вызова [`xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L113491):**
+  **Форма вызова [`xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L126219):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathConvertString(input_val)
@@ -1300,11 +1300,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_52745d11ac5d3f19).
 
-- [`document\xpath\xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L113466)
+- [`document\xpath\xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L126194)
 
   Освободите object xmlXPathObject.
 
-  **Форма вызова [`xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L113466):**
+  **Форма вызова [`xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L126194):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathFreeObject(input_obj)
@@ -1316,13 +1316,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_08781d7b1eb50e03).
 
-- [`document\xpath\xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L112182)
+- [`document\xpath\xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L124831)
 
   Создайте новый xmlXPathObject boolean type и значения `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова [`xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L112182):**
+  **Форма вызова [`xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L124831):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNewBoolean(input_val)
@@ -1334,13 +1334,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ddaa744c9a8c0bbc).
 
-- [`document\xpath\xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L112033)
+- [`document\xpath\xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L124739)
 
   Создайте новый xmlXPathObject строкового type и значения `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова [`xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L112033):**
+  **Форма вызова [`xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L124739):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNewCString(input_val)
@@ -1352,13 +1352,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_970e87f2db9a8ee6).
 
-- [`document\xpath\xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L113157)
+- [`document\xpath\xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L125885)
 
   Обработка context.
 
   **Результат:** только что выделенный xmlXPathContext. Звонящему необходимо будет освободить его.
 
-  **Форма вызова [`xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L113157):**
+  **Форма вызова [`xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L125885):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNewContext(input_doc)
@@ -1370,13 +1370,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_62e510159010a5a5).
 
-- [`document\xpath\xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L112148)
+- [`document\xpath\xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L124797)
 
   Создайте новый xmlXPathObject type double и значения `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова [`xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L112148):**
+  **Форма вызова [`xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L124797):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNewFloat(input_val)
@@ -1388,13 +1388,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c8ca06727aabc0a7).
 
-- [`document\xpath\xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L112100)
+- [`document\xpath\xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L125850)
 
   Создайте новый xmlXPathObject строкового type и значения `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова [`xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L112100):**
+  **Форма вызова [`xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L125850):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNewString(input_val)
@@ -1406,13 +1406,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_69c5a9b02645e019).
 
-- [`document\xpath\xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L113222)
+- [`document\xpath\xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L125950)
 
   Создайте новый xmlXPathObject type Value Tree (XSLT) и инициализируйте его корнем дерева `val`.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова [`xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L113222):**
+  **Форма вызова [`xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L125950):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNewValueTree(input_val)
@@ -1424,13 +1424,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_916be68c045dea84).
 
-- [`document\xpath\xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L113498)
+- [`document\xpath\xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L126226)
 
   выделить новую копию данного object
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова [`xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L113498):**
+  **Форма вызова [`xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L126226):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathObjectCopy(input_val)
@@ -1442,13 +1442,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7f2f6f65f4a9fc94).
 
-- [`document\xpath\xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L113704)
+- [`document\xpath\xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L125783)
 
   Обертывает string в object XPath.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова [`xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L113704):**
+  **Форма вызова [`xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L125783):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathWrapCString(input_val)
@@ -1460,13 +1460,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6d630772d77ab21b).
 
-- [`document\xpath\xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L113122)
+- [`document\xpath\xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L125771)
 
   Обертывает данные `val` в object XPath.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова [`xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L113122):**
+  **Форма вызова [`xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L125771):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathWrapExternal(input_val)
@@ -1478,13 +1478,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_438112e64db2329e).
 
-- [`document\xpath\xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L113134)
+- [`document\xpath\xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L125862)
 
   Обертывает string `val` в object XPath.
 
   **Результат:** вновь созданный object.
 
-  **Форма вызова [`xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L113134):**
+  **Форма вызова [`xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L125862):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathWrapString(input_val)
@@ -1503,11 +1503,11 @@ XPath работает с boolean, числами, строками и набо�
 | `ctxt` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `ctxt`, `nargs` | Контекст вычисления XPath и число аргументов встроенной функции. Сами значения берутся со стека этого контекста. |
 
-- [`document\xpath\xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L112724)
+- [`document\xpath\xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L125373)
 
   Реализуйте function concat() XPath string concat(string, string, string*) function concat возвращает объединение своих argument.
 
-  **Форма вызова [`xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L112724):**
+  **Форма вызова [`xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L125373):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathConcatFunction(input_ctxt input_nargs)
@@ -1519,11 +1519,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_49ff79a23fcc23f2).
 
-- [`document\xpath\xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L112732)
+- [`document\xpath\xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L125381)
 
   Реализуйте function contains() XPath boolean contains(string, string). function contains возвращает true, если первая string argument содержит вторую string argument, и в противном случае возвращает false.
 
-  **Форма вызова [`xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L112732):**
+  **Форма вызова [`xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L125381):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathContainsFunction(input_ctxt input_nargs)
@@ -1535,11 +1535,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f64303b40b0e401).
 
-- [`document\xpath\xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L112810)
+- [`document\xpath\xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L125459)
 
   Реализуйте function XPath normalize-space(): string normalize-space(string?) function normalize-space возвращает string argument с пробелами, нормализованными путем удаления начальных и конечных пробелов и замены последовательности символов пробелов одним пробелом. Пробельные символы аналогичны разрешенным в версии S в XML. Если argument опущен, по умолчанию используется узел context, преобразованный в string, другими словами, значение узла context.
 
-  **Форма вызова [`xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L112810):**
+  **Форма вызова [`xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L125459):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNormalizeFunction(input_ctxt input_nargs)
@@ -1551,13 +1551,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2cc126567ad30170).
 
-- [`document\xpath\xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L113615)
+- [`document\xpath\xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L126343)
 
   Извлекает string из stack, при необходимости обрабатывая преобразование. Проверьте ошибку с помощью xmlXPathCheckError.
 
   **Результат:** string
 
-  **Форма вызова [`xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L113615):**
+  **Форма вызова [`xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L126343):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathPopString(input_ctxt)
@@ -1569,11 +1569,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_81f9709d689c93e5).
 
-- [`document\xpath\xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L112851)
+- [`document\xpath\xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L125500)
 
   Реализуйте function XPath Begins-with() Boolean Begins-With(string, String) function Begins-with возвращает true, если первая string argument начинается со второй string argument, и в противном случае возвращает false.
 
-  **Форма вызова [`xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L112851):**
+  **Форма вызова [`xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L125500):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathStartsWithFunction(input_ctxt input_nargs)
@@ -1585,11 +1585,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3eacab7ca5a47cf6).
 
-- [`document\xpath\xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L112861)
+- [`document\xpath\xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L125510)
 
   Реализуйте function XPath string() string string(object?) function string преобразует object в string следующим образом: — Набор узлов преобразуется в string путем возврата значения узла в наборе узлов, который находится первым в порядке документа. Если набор узлов пуст, возвращается пустая string. - Число преобразуется в string следующим образом: + NaN преобразуется в string NaN + положительный ноль преобразуется в string 0 + отрицательный ноль преобразуется в string 0 + положительная бесконечность преобразуется в string Infinity + отрицательная бесконечность преобразуется в string -Infinity + если число является целым, то число представляется в десятичной форме как число без десятичной точки и без ведущих нулей, ему предшествует знак минус (-), если число отрицательное + в противном случае число представляется в десятичной форме как число, включающее десятичную точку, по крайней мере, с одной цифрой перед десятичной точкой и хотя бы с одной цифрой после десятичной точки, которому предшествует знак минус (-), если число отрицательное; перед десятичной запятой не должно быть ведущих нулей, за исключением, возможно, одной обязательной цифры непосредственно перед десятичной запятой; Помимо одной обязательной цифры после десятичной точки, должно быть столько цифр, но только столько, сколько необходимо, чтобы однозначно отличить число от всех других числовых значений IEEE 754 . - boolean значение false преобразуется в string false. boolean значение true преобразуется в string true.
 
-  **Форма вызова [`xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L112861):**
+  **Форма вызова [`xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L125510):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathStringFunction(input_ctxt input_nargs)
@@ -1601,11 +1601,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d168a95d067ec269).
 
-- [`document\xpath\xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L112870)
+- [`document\xpath\xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L125519)
 
   Реализуйте function XPath string-length(). string-length(string?) String-length возвращает количество символов в string (см. [3.6 Strings]). Если argument опущен, по умолчанию используется узел context, преобразованный в string, другими словами, значение узла context.
 
-  **Форма вызова [`xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L112870):**
+  **Форма вызова [`xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L125519):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathStringLengthFunction(input_ctxt input_nargs)
@@ -1617,11 +1617,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_77616555082f0edb).
 
-- [`document\xpath\xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L112880)
+- [`document\xpath\xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L125529)
 
   Реализуйте function XPath substring-after() string substring-after(string, string) function substring-after возвращает подстроку первой string argument, которая следует за первым вхождением второй string argument в первую string argument, или пустую string, если первая string argument не содержит вторую string argument. Например, substring-after("1999/04/01","/") returns 04/01, и substring-after("1999/04/01","19") returns 99/04/01.
 
-  **Форма вызова [`xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L112880):**
+  **Форма вызова [`xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L125529):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathSubstringAfterFunction(input_ctxt input_nargs)
@@ -1633,11 +1633,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_244a98e0817d89e9).
 
-- [`document\xpath\xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L112890)
+- [`document\xpath\xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L125539)
 
   Реализуйте function XPath substring-before() string substring-before(string, string) function substring-before возвращает подстроку первой string argument, которая предшествует первому вхождению второй string argument в первую string argument, или пустую string, если первая string argument не содержит вторую string argument. Например, substring-before("1999/04/01","/")  возвращает 1999.
 
-  **Форма вызова [`xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L112890):**
+  **Форма вызова [`xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L125539):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathSubstringBeforeFunction(input_ctxt input_nargs)
@@ -1649,11 +1649,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0a58b934577d8299).
 
-- [`document\xpath\xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L112900)
+- [`document\xpath\xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L125549)
 
   Реализуйте function XPath substring() string substring(string, Number, Number?) function substring возвращает подстроку первого argument, начиная с позиции, указанной во втором argument, с длиной, указанной в третьем argument. Например, substring("12345",2,3)  возвращает "234". Если третий argument не указан, она возвращает подстроку, начиная с позиции, указанной во втором argument, и продолжая до конца string. Например, substring("12345",2)  возвращает "2345". Точнее, каждый символ string (см. [3.6 Strings]) имеет числовую позицию: позиция первого символа — 1, позиция второго символа — 2 и т. д. Возвращаемая подстрока содержит те символы, у которых позиция символа больше или равна второму argument и, если указан третий argument, меньше суммы использованных второго и третьего argument; для приведенного выше следуйте стандартным правилам IEEE 754 . Таким образом: - substring("12345", 1.5, 2.6) returns "234" - substring("12345", 0, 3) returns "12" - substring("12345", 0 div 0, 3) returns. "" - подстрока("12345", 1, 0 div 0) возвращает "" - подстрока("12345", -42, 1 div 0) возвращает "12345" - подстрока("12345", -1 div 0, 1 div 0) возвращает ""
 
-  **Форма вызова [`xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L112900):**
+  **Форма вызова [`xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L125549):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathSubstringFunction(input_ctxt input_nargs)
@@ -1665,11 +1665,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_05d0c3bfdc5a6f6c).
 
-- [`document\xpath\xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L112917)
+- [`document\xpath\xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L125566)
 
   Реализуйте function Translate() XPath stringtranslate(string, string, string) function перевода возвращает первую string argument, в которой вхождения символов во второй string argument заменены символом в соответствующей позиции в третьей string argument. Например, write("bar","abc","ABC") возвращает string BAr. Если во второй string argument есть символ, а в соответствующей позиции в третьей string argument нет символа (поскольку вторая string argument длиннее третьей string argument), то вхождения этого символа в первую string argument удаляются. Например, Translation("--aaa--","abc-","ABC") возвращает "AAA". Если символ встречается во втором argument более одного раза string, то первое вхождение определяет символ замены. Если третья string argument длиннее второй string argument, лишние символы игнорируются.
 
-  **Форма вызова [`xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L112917):**
+  **Форма вызова [`xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L125566):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathTranslateFunction(input_ctxt input_nargs)
@@ -1689,11 +1689,11 @@ XPath работает с boolean, числами, строками и набо�
 | `ctxt`, `nargs` | Контекст вычисления XPath и число аргументов встроенной функции. Сами значения берутся со стека этого контекста. |
 | `name`, `f`, `ns_uri`, `funcCtxt`, `output`, `depth` | Имя с namespace для функции/переменной, её значение или обработчик. Prefix регистрирует namespace, options настраивает контекст, output/depth задают диагностический вывод. |
 
-- [`document\xpath\xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L112708)
+- [`document\xpath\xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L125357)
 
   Реализация function boolean() XPath boolean boolean(object) boolean function преобразует свой argument в boolean значение следующим образом: - число истинно тогда и только тогда, когда оно не является ни положительным, ни отрицательным нулем, ни NaN - набор узлов истинен тогда и только тогда, когда он не пуст - string истинна тогда и только тогда, когда ее длина не равна нулю
 
-  **Форма вызова [`xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L112708):**
+  **Форма вызова [`xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L125357):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathBooleanFunction(input_ctxt input_nargs)
@@ -1705,11 +1705,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8f7f00ae00512800).
 
-- [`document\xpath\xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L112716)
+- [`document\xpath\xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L125365)
 
   Реализуйте function потолок() XPath. Number потолочная function возвращает наименьшее (ближайшее к отрицательной бесконечности) число, которое не меньше argument и является integer.
 
-  **Форма вызова [`xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L112716):**
+  **Форма вызова [`xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L125365):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCeilingFunction(input_ctxt input_nargs)
@@ -1721,11 +1721,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_daa165285cffb5b4).
 
-- [`document\xpath\xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L112739)
+- [`document\xpath\xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L125388)
 
   Реализуйте function count() XPath count(node-set)
 
-  **Форма вызова [`xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L112739):**
+  **Форма вызова [`xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L125388):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCountFunction(input_ctxt input_nargs)
@@ -1737,11 +1737,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_834d9d0809ec9251).
 
-- [`document\xpath\xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L112250)
+- [`document\xpath\xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L124859)
 
   Дамп содержимого object для целей отладки.
 
-  **Форма вызова [`xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L112250):**
+  **Форма вызова [`xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L124859):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathDebugDumpObject(input_output input_cur input_depth)
@@ -1753,11 +1753,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a0750809b71b23cd).
 
-- [`document\xpath\xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L112746)
+- [`document\xpath\xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L125395)
 
   Реализуйте function false() XPath boolean false()
 
-  **Форма вызова [`xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L112746):**
+  **Форма вызова [`xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L125395):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathFalseFunction(input_ctxt input_nargs)
@@ -1769,11 +1769,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4ba0554ab5bdf235).
 
-- [`document\xpath\xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L112754)
+- [`document\xpath\xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L125403)
 
   Реализуйте function Floor() XPath. number Floor(number) function Floor возвращает наибольшее (ближайшее к положительной бесконечности) число, которое не превышает argument и является integer.
 
-  **Форма вызова [`xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L112754):**
+  **Форма вызова [`xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L125403):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathFloorFunction(input_ctxt input_nargs)
@@ -1785,13 +1785,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c3165c93a8a12102).
 
-- [`document\xpath\xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L112548)
+- [`document\xpath\xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L125115)
 
   Найдите в array Function context данную function.
 
   **Результат:** xmlXPathFunction или NULL, если не найден
 
-  **Форма вызова [`xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L112548):**
+  **Форма вызова [`xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L125115):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathFunctionLookup(input_ctxt input_name)
@@ -1803,13 +1803,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fd9ec30bb864cc57).
 
-- [`document\xpath\xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112436)
+- [`document\xpath\xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L125173)
 
   Найдите в array Function context данную function.
 
   **Результат:** xmlXPathFunction или NULL, если не найден
 
-  **Форма вызова [`xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112436):**
+  **Форма вызова [`xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L125173):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathFunctionLookupNS(input_ctxt input_name input_ns_uri)
@@ -1821,11 +1821,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0d0de7de8028571b).
 
-- [`document\xpath\xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L112764)
+- [`document\xpath\xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L125413)
 
   Реализуйте function id() XPath node-set id(object). function id выбирает элементы по их уникальному ID (см. [5.2.1 Unique IDs]). Если argument id имеет type набора узлов, то результатом является объединение результата применения id к строковому значению каждого из узлов в наборе узлов argument. Если argument id имеет любой другой type, он преобразуется в string, как если бы это был вызов строковой function; string разбивается на список token, разделенных пробелами (пробелами является любая последовательность символов, соответствующая продукции S); результатом является набор узлов, содержащий элементы в том же документе, что и узел context, который имеет уникальный ID, равный любому из token в списке.
 
-  **Форма вызова [`xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L112764):**
+  **Форма вызова [`xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L125413):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathIdFunction(input_ctxt input_nargs)
@@ -1837,11 +1837,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4fb4df294a906b5f).
 
-- [`document\xpath\xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L112774)
+- [`document\xpath\xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L125423)
 
   Реализуйте function lang() XPath boolean lang(string) function lang возвращает true или false в зависимости от того, совпадает ли язык узла context, указанный атрибутами xml:lang, с языком, указанным в string argument, или является его подъязыком. Язык узла context определяется значением атрибута xml:lang на узле context или, если узел context не имеет атрибута xml:lang, значением атрибута xml:lang на ближайшем предке узла context, который имеет атрибут xml:lang. Если такого атрибута нет, lang возвращает false. Если такой атрибут существует, то lang возвращает true, если значение атрибута равно регистру argument, игнорирующему регистр, или если существует какой-либо суффикс, начинающийся с -, такой, что значение атрибута равно argument, игнорирующему этот суффикс значения атрибута и игнорирующему регистр.
 
-  **Форма вызова [`xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L112774):**
+  **Форма вызова [`xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L125423):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathLangFunction(input_ctxt input_nargs)
@@ -1853,11 +1853,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fa608e8d0606b372).
 
-- [`document\xpath\xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L112781)
+- [`document\xpath\xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L125430)
 
   Официальное ядро function XPath.
 
-  **Форма вызова [`xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L112781):**
+  **Форма вызова [`xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L125430):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathLastFunction(input_ctxt input_nargs)
@@ -1869,11 +1869,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_76aeed998620556b).
 
-- [`document\xpath\xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L112791)
+- [`document\xpath\xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L125440)
 
   Реализуйте function local-name() XPath string local-name(node-set?) function local-name возвращает string, содержащую локальную часть имени узла в argument node-set, который находится первым в порядке документа. Если набор узлов пуст или первый узел не имеет имени, возвращается пустая string. Если argument опущен, по умолчанию используется узел context.
 
-  **Форма вызова [`xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L112791):**
+  **Форма вызова [`xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L125440):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathLocalNameFunction(input_ctxt input_nargs)
@@ -1885,11 +1885,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b2b0d15d8f6776da).
 
-- [`document\xpath\xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L112800)
+- [`document\xpath\xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L125449)
 
   Реализуйте function namespace-uri() XPath string namespace-uri(node-set?) function namespace-uri возвращает string, содержащую namespace URI расширенного имени узла в argument node-set, который является первым в порядке документа. Если набор узлов пуст, первый узел не имеет имени или расширенное имя не имеет namespace URI, возвращается пустая string. Если argument опущен, по умолчанию используется узел context.
 
-  **Форма вызова [`xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L112800):**
+  **Форма вызова [`xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L125449):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNamespaceURIFunction(input_ctxt input_nargs)
@@ -1901,11 +1901,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1661075d068378ba).
 
-- [`document\xpath\xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L112818)
+- [`document\xpath\xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L125467)
 
   Реализуйте function XPath not() boolean not(boolean) function not возвращает true, если ее argument имеет значение false, и false в противном случае.
 
-  **Форма вызова [`xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L112818):**
+  **Форма вызова [`xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L125467):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNotFunction(input_ctxt input_nargs)
@@ -1917,11 +1917,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9d29b9e7ef9c3202).
 
-- [`document\xpath\xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L112825)
+- [`document\xpath\xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L125474)
 
   Реализуйте function номер () XPath номер (object?)
 
-  **Форма вызова [`xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L112825):**
+  **Форма вызова [`xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L125474):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNumberFunction(input_ctxt input_nargs)
@@ -1933,7 +1933,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fbcb0dbcee036416).
 
-- [`document\xpath\xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L113579)
+- [`document\xpath\xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L126307)
 
   Получите узел context context XPath.
 
@@ -1941,7 +1941,7 @@ XPath работает с boolean, числами, строками и набо�
 
   boolean значение
 
-  **Форма вызова [`xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L113579):**
+  **Форма вызова [`xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L126307):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathPopBoolean(input_ctxt)
@@ -1953,13 +1953,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1e3725aded023d02).
 
-- [`document\xpath\xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L113590)
+- [`document\xpath\xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L126318)
 
   Извлекает внешний object из stack, при необходимости обрабатывая преобразование. Проверьте ошибку с помощью xmlXPathCheckError.
 
   **Результат:** object
 
-  **Форма вызова [`xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L113590):**
+  **Форма вызова [`xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L126318):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathPopExternal(input_ctxt)
@@ -1971,13 +1971,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_26b350dd73930988).
 
-- [`document\xpath\xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L113554)
+- [`document\xpath\xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L126282)
 
   Извлекает число из stack, при необходимости обрабатывая преобразование. Проверьте ошибку с помощью xmlXPathCheckError.
 
   **Результат:** число
 
-  **Форма вызова [`xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L113554):**
+  **Форма вызова [`xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L126282):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathPopNumber(input_ctxt)
@@ -1989,11 +1989,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_52e00a71d1694920).
 
-- [`document\xpath\xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L112834)
+- [`document\xpath\xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L125483)
 
   Реализуйте function позиции() XPath номер позиции() function позиции возвращает позицию узла context в списке узлов context. Первая позиция — 1, поэтому последняя позиция будет равна последней().
 
-  **Форма вызова [`xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L112834):**
+  **Форма вызова [`xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L125483):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathPositionFunction(input_ctxt input_nargs)
@@ -2005,9 +2005,9 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5a6efa668ae9d674).
 
-- [`document\xpath\xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L113432)
+- [`document\xpath\xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L126160)
 
-  **Форма вызова [`xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L113432):**
+  **Форма вызова [`xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L126160):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathRegisterAllFunctions(input_ctxt)
@@ -2019,13 +2019,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c14c33b83b1bf2c8).
 
-- [`document\xpath\xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L112482)
+- [`document\xpath\xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L125256)
 
   Зарегистрируйте новую function. Если `f` равен NULL, регистрация function отменяется.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова [`xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L112482):**
+  **Форма вызова [`xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L125256):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathRegisterFunc(input_ctxt input_name input_f)
@@ -2037,11 +2037,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_288cdb32cc5dcebd).
 
-- [`document\xpath\xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L112617)
+- [`document\xpath\xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L125302)
 
   function переадресации поиска.
 
-  **Форма вызова [`xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L112617):**
+  **Форма вызова [`xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L125302):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathRegisterFuncLookup(input_ctxt input_f input_funcCtxt)
@@ -2053,13 +2053,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_603fcd6b59623764).
 
-- [`document\xpath\xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L112534)
+- [`document\xpath\xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L125224)
 
   Зарегистрируйте новую function. Если `f` равен NULL, регистрация function отменяется.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова [`xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L112534):**
+  **Форма вызова [`xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L125224):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathRegisterFuncNS(input_ctxt input_name input_ns_uri input_f)
@@ -2071,11 +2071,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7bedef9adde3b3ba).
 
-- [`document\xpath\xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113438)
+- [`document\xpath\xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L126166)
 
   Очистка данных context XPath, связанных с зарегистрированными function.
 
-  **Форма вызова [`xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113438):**
+  **Форма вызова [`xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L126166):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathRegisteredFuncsCleanup(input_ctxt)
@@ -2087,11 +2087,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bd1ac4478c72dc6c).
 
-- [`document\xpath\xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L112843)
+- [`document\xpath\xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L125492)
 
   Реализуйте function XPath round(). round(number) function round возвращает число, ближайшее к argument и являющееся integer. Если таких чисел два, то возвращается то, которое ближе всего к положительной бесконечности.
 
-  **Форма вызова [`xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L112843):**
+  **Форма вызова [`xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L125492):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathRoundFunction(input_ctxt input_nargs)
@@ -2103,11 +2103,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_07551d2f160be7ae).
 
-- [`document\xpath\xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L112908)
+- [`document\xpath\xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L125557)
 
   Реализуйте function sum() XPath. sum(node-set) function sum возвращает сумму значений узлов в argument node-set.
 
-  **Форма вызова [`xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L112908):**
+  **Форма вызова [`xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L125557):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathSumFunction(input_ctxt input_nargs)
@@ -2119,11 +2119,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e397fa5142837424).
 
-- [`document\xpath\xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L112924)
+- [`document\xpath\xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L125573)
 
   Реализуйте function true() XPath boolean true()
 
-  **Форма вызова [`xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L112924):**
+  **Форма вызова [`xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L125573):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathTrueFunction(input_ctxt input_nargs)
@@ -2135,13 +2135,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2a0cdf6e15c96faf).
 
-- [`document\xpath\xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L113637)
+- [`document\xpath\xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L126365)
 
   Извлекает верхний object XPath из stack значений.
 
   **Результат:** object XPath только что удален
 
-  **Форма вызова [`xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L113637):**
+  **Форма вызова [`xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L126365):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathValuePop(input_ctxt)
@@ -2163,11 +2163,11 @@ XPath работает с boolean, числами, строками и набо�
 | `ctxt`, `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `name`, `value`, `ns_uri`, `prefix`, `f`, `data`, `handler`, `error` | Имя с namespace для функции/переменной, её значение или обработчик. Prefix регистрирует namespace, options настраивает контекст, output/depth задают диагностический вывод. |
 
-- [`document\xpath\xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L113647)
+- [`document\xpath\xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L126375)
 
   Реализуйте операцию добавления к object XPath: числовые operator преобразуют свои операнды в числа, как если бы они вызывали function чисел.
 
-  **Форма вызова [`xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L113647):**
+  **Форма вызова [`xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L126375):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathAddValues(input_ctxt)
@@ -2179,13 +2179,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ded10846348ea894).
 
-- [`document\xpath\xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L112941)
+- [`document\xpath\xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L125590)
 
   Реализуйте операцию сравнения для object XPath: `arg1` < `arg2` (1, 1, ... `arg1` <= `arg2` (1, 0, ... `arg1` > `arg2` (0, 1, ... `arg1` >= `arg2` (0, 0, ....
 
   **Результат:** 1, если сравнение прошло успешно, 0, если оно не удалось.
 
-  **Форма вызова [`xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L112941):**
+  **Форма вызова [`xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L125590):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathCompareValues(input_ctxt input_inf input_strict)
@@ -2197,13 +2197,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e887f11e6c38c685).
 
-- [`document\xpath\xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L112650)
+- [`document\xpath\xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L125088)
 
   Создает/освобождает cache object в context XPath. При активации object XPath (xmlXPathObject) будут кэшироваться внутри для повторного использования.
 
   **Результат:** 0, если настройка прошла успешно, и -1, если API или внутренние ошибки.
 
-  **Форма вызова [`xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L112650):**
+  **Форма вызова [`xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L125088):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathContextSetCache(input_ctxt input_active input_value input_options)
@@ -2215,11 +2215,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c73836ce5842dab2).
 
-- [`document\xpath\xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L112236)
+- [`document\xpath\xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L124845)
 
   Создает дамп дерева скомпилированного выражения XPath.
 
-  **Форма вызова [`xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L112236):**
+  **Форма вызова [`xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L124845):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathDebugDumpCompExpr(input_output input_comp input_depth)
@@ -2231,13 +2231,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_62dd17ecd545ce16).
 
-- [`document\xpath\xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L113255)
+- [`document\xpath\xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L125983)
 
   Реализует function EXSLT - Устанавливает разницу(): набор узлов, набор:разница (набор узлов, набор узлов)
 
   **Результат:** Разность двух node sets либо nodes1, если nodes2 пуст.
 
-  **Форма вызова [`xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L113255):**
+  **Форма вызова [`xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L125983):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathDifference(input_nodes1 input_nodes2)
@@ -2249,13 +2249,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_550cbb81c199965c).
 
-- [`document\xpath\xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L113235)
+- [`document\xpath\xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L125963)
 
   Реализует function EXSLT - Sets Different(): набор узлов set:distinct (набор узлов) `nodes` сортируется по порядку документов, затем вызывается exslSetsDistinctSorted с отсортированным набором узлов.
 
   **Результат:** подмножество узлов, содержащихся в `nodes` или `nodes`, если оно пусто
 
-  **Форма вызова [`xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L113235):**
+  **Форма вызова [`xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L125963):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathDistinct(input_nodes)
@@ -2267,13 +2267,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_26530c2bc76e724a).
 
-- [`document\xpath\xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L113242)
+- [`document\xpath\xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L125970)
 
   Реализует function EXSLT - Sets Different(): набор узлов set:distinct (набор узлов)
 
   **Результат:** подмножество узлов, содержащихся в `nodes` или `nodes`, если оно пусто
 
-  **Форма вызова [`xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L113242):**
+  **Форма вызова [`xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L125970):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathDistinctSorted(input_nodes)
@@ -2285,9 +2285,9 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8192329edc072cfb).
 
-- [`document\xpath\xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L113652)
+- [`document\xpath\xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L126380)
 
-  **Форма вызова [`xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L113652):**
+  **Форма вызова [`xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L126380):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathDivValues(input_ctxt)
@@ -2299,13 +2299,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_43583401e61216e3).
 
-- [`document\xpath\xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113565)
+- [`document\xpath\xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L126293)
 
   Реализуйте операцию равенства для содержимого object XPath: `arg1` == `arg2`.
 
   **Результат:** 0 или 1 в зависимости от результатов теста.
 
-  **Форма вызова [`xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113565):**
+  **Форма вызова [`xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L126293):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathEqualValues(input_ctxt)
@@ -2317,11 +2317,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_de6fbfff926eb799).
 
-- [`document\xpath\xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L112695)
+- [`document\xpath\xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L125344)
 
   Обработка ошибки XPath
 
-  **Форма вызова [`xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L112695):**
+  **Форма вызова [`xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L125344):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathErr(input_ctxt input_error)
@@ -2333,11 +2333,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_67d6d0623580e8e8).
 
-- [`document\xpath\xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L113417)
+- [`document\xpath\xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L126145)
 
   Освободите memory, выделенную `comp`.
 
-  **Форма вызова [`xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L113417):**
+  **Форма вызова [`xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L126145):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathFreeCompExpr(input_comp)
@@ -2349,11 +2349,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9ca042a9f564b60e).
 
-- [`document\xpath\xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L113427)
+- [`document\xpath\xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L126155)
 
   Освободите xmlXPathContext
 
-  **Форма вызова [`xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L113427):**
+  **Форма вызова [`xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L126155):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathFreeContext(input_ctxt)
@@ -2365,9 +2365,9 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d93add72941a46ab).
 
-- [`document\xpath\xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L113110)
+- [`document\xpath\xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L125759)
 
-  **Форма вызова [`xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L113110):**
+  **Форма вызова [`xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L125759):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathInit()
@@ -2379,13 +2379,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0e43873c1d780808).
 
-- [`document\xpath\xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L113263)
+- [`document\xpath\xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L125991)
 
   Реализует function EXSLT — Устанавливает пересечение(): набор узлов: набор узлов:пересечение (набор узлов, набор узлов)
 
   **Результат:** набор узлов, включающий узлы, которые входят в оба набора узлов, переданных в качестве argument
 
-  **Форма вызова [`xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L113263):**
+  **Форма вызова [`xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L125991):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathIntersection(input_nodes1 input_nodes2)
@@ -2397,13 +2397,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e2fb9f199c992a2c).
 
-- [`document\xpath\xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L112119)
+- [`document\xpath\xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L124768)
 
   Проверяет, является ли double бесконечностью.
 
   **Результат:** 1, если значение +бесконечное, -1, если -бесконечное, 0 в противном случае.
 
-  **Форма вызова [`xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L112119):**
+  **Форма вызова [`xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L124768):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathIsInf(input_val)
@@ -2415,13 +2415,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_650358de62fd89d5).
 
-- [`document\xpath\xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L112126)
+- [`document\xpath\xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L124775)
 
   Проверяет, является ли double NaN.
 
   **Результат:** 1, если значение равно NaN, 0 в противном случае.
 
-  **Форма вызова [`xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L112126):**
+  **Форма вызова [`xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L124775):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathIsNaN(input_val)
@@ -2433,13 +2433,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1e13cd6aad20c374).
 
-- [`document\xpath\xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L113273)
+- [`document\xpath\xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L126001)
 
   Реализует function EXSLT - Sets Leading(): node-set set:leading (node-set, node-set) `nodes1` и `nodes2` сортируются по порядку документов, затем вызывается exslSetsLeadingSorted.
 
   **Результат:** узлы в `nodes1`, которые предшествуют первому узлу в `nodes2` в порядке документа, `nodes1`, если `nodes2` равен NULL, или пустой, или пустой набор узлов, если `nodes1` не содержит `nodes2`
 
-  **Форма вызова [`xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L113273):**
+  **Форма вызова [`xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L126001):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathLeading(input_nodes1 input_nodes2)
@@ -2451,13 +2451,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_29a54e3673adfec0).
 
-- [`document\xpath\xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L113282)
+- [`document\xpath\xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L126010)
 
   Реализует function EXSLT - Sets Leading(): набор узлов set:leading (набор узлов, набор узлов)
 
   **Результат:** узлы в `nodes1`, которые предшествуют первому узлу в `nodes2` в порядке документа, `nodes1`, если `nodes2` равен NULL, или пустой, или пустой набор узлов, если `nodes1` не содержит `nodes2`
 
-  **Форма вызова [`xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L113282):**
+  **Форма вызова [`xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L126010):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathLeadingSorted(input_nodes1 input_nodes2)
@@ -2469,11 +2469,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_815755c60c10519c).
 
-- [`document\xpath\xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L113665)
+- [`document\xpath\xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L126393)
 
   Реализуйте операцию модификации для object XPath: `arg1` / `arg2` Числовые operator преобразуют свои операнды в числа, как если бы они вызывали function номера.
 
-  **Форма вызова [`xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L113665):**
+  **Форма вызова [`xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L126393):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathModValues(input_ctxt)
@@ -2485,11 +2485,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_68d8053e4fd5bed2).
 
-- [`document\xpath\xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L113672)
+- [`document\xpath\xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L126400)
 
   Реализуйте операцию умножения для object XPath: числовые operator преобразуют свои операнды в числа, как если бы они вызывали function числа.
 
-  **Форма вызова [`xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L113672):**
+  **Форма вызова [`xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L126400):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathMultValues(input_ctxt)
@@ -2501,13 +2501,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6defbb6bce188531).
 
-- [`document\xpath\xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113572)
+- [`document\xpath\xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L126300)
 
   Реализуйте операцию равенства для содержимого object XPath: `arg1` == `arg2`.
 
   **Результат:** 0 или 1 в зависимости от результатов теста.
 
-  **Форма вызова [`xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113572):**
+  **Форма вызова [`xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L126300):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNotEqualValues(input_ctxt)
@@ -2519,13 +2519,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8dc1073419b8f99c).
 
-- [`document\xpath\xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L112575)
+- [`document\xpath\xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L125129)
 
   Найдите в array объявлений namespace context заданное имя namespace, связанное с данным префиксом.
 
   **Результат:** значение или NULL, если не найдено
 
-  **Форма вызова [`xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L112575):**
+  **Форма вызова [`xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L125129):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathNsLookup(input_ctxt input_prefix)
@@ -2537,13 +2537,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f102ce203be0b41a).
 
-- [`document\xpath\xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L113146)
+- [`document\xpath\xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L125874)
 
   function оценки.
 
   **Результат:** количество элементов, найденных в документе, или -1 в случае ошибки.
 
-  **Форма вызова [`xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L113146):**
+  **Форма вызова [`xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L125874):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathOrderDocElems(input_doc)
@@ -2555,13 +2555,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_64a73dd20392b66f).
 
-- [`document\xpath\xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L112466)
+- [`document\xpath\xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L125188)
 
   Расширение context.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова [`xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L112466):**
+  **Форма вызова [`xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L125188):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathRegisterNs(input_ctxt input_prefix input_ns_uri)
@@ -2573,13 +2573,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d7fc1fa7caf3eddc).
 
-- [`document\xpath\xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L112516)
+- [`document\xpath\xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L125240)
 
   Зарегистрируйте новое значение переменной. Если `value` равен NULL, регистрация переменной отменяется.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова [`xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L112516):**
+  **Форма вызова [`xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L125240):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathRegisterVariable(input_ctxt input_name input_value)
@@ -2591,11 +2591,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0e48b195741ab30d).
 
-- [`document\xpath\xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112631)
+- [`document\xpath\xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L125316)
 
   Переадресация поиска переменных.
 
-  **Форма вызова [`xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112631):**
+  **Форма вызова [`xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L125316):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathRegisterVariableLookup(input_ctxt input_f input_data)
@@ -2607,13 +2607,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d209e18a4ff2d866).
 
-- [`document\xpath\xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L112500)
+- [`document\xpath\xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L125206)
 
   Зарегистрируйте новое значение переменной. Если `value` равен NULL, регистрация переменной отменяется.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова [`xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L112500):**
+  **Форма вызова [`xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L125206):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathRegisterVariableNS(input_ctxt input_name input_ns_uri input_value)
@@ -2625,11 +2625,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efa0efbdce6428ac).
 
-- [`document\xpath\xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113444)
+- [`document\xpath\xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L126172)
 
   Очистка данных context XPath, связанных с зарегистрированными переменными.
 
-  **Форма вызова [`xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113444):**
+  **Форма вызова [`xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L126172):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathRegisteredNsCleanup(input_ctxt)
@@ -2641,11 +2641,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0ddd0d2ca819af21).
 
-- [`document\xpath\xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L113450)
+- [`document\xpath\xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L126178)
 
   Очистка данных context XPath, связанных с зарегистрированными переменными.
 
-  **Форма вызова [`xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L113450):**
+  **Форма вызова [`xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L126178):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathRegisteredVariablesCleanup(input_ctxt)
@@ -2657,11 +2657,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4d74acf28d9180dd).
 
-- [`document\xpath\xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112603)
+- [`document\xpath\xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L125288)
 
   Зарегистрируйте callback, которая будет вызываться при ошибках и предупреждениях. Если обработчик — NULL, обработчик ошибок будет деактивирован.
 
-  **Форма вызова [`xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112603):**
+  **Форма вызова [`xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L125288):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathSetErrorHandler(input_ctxt input_handler input_context)
@@ -2673,11 +2673,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_96c765bb57883456).
 
-- [`document\xpath\xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L113685)
+- [`document\xpath\xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L126413)
 
   Реализуйте операцию вычитания для object XPath: числовые operator преобразуют свои операнды в числа, как если бы они вызывали function чисел.
 
-  **Форма вызова [`xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L113685):**
+  **Форма вызова [`xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L126413):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathSubValues(input_ctxt)
@@ -2689,13 +2689,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_838bd8628e29306d).
 
-- [`document\xpath\xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L113292)
+- [`document\xpath\xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L126020)
 
   Реализует function EXSLT - Sets Trailing(): node-set set:trailing (node-set, node-set) `nodes1` и `nodes2` сортируются по порядку документов, затем вызывается #xmlXPathTrailingSorted.
 
   **Результат:** узлы в `nodes1`, которые следуют за первым узлом в `nodes2` в порядке документа, `nodes1`, если `nodes2` равен NULL, или пустой, или пустой набор узлов, если `nodes1` не содержит `nodes2`
 
-  **Форма вызова [`xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L113292):**
+  **Форма вызова [`xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L126020):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathTrailing(input_nodes1 input_nodes2)
@@ -2707,13 +2707,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6f8da4bbd83f6f52).
 
-- [`document\xpath\xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L113301)
+- [`document\xpath\xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L126029)
 
   Реализует function EXSLT - Sets Trailing(): набор узлов set:trailing (набор узлов, набор узлов)
 
   **Результат:** узлы в `nodes1`, которые следуют за первым узлом в `nodes2` в порядке документа, `nodes1`, если `nodes2` равен NULL, или пустой, или пустой набор узлов, если `nodes1` не содержит `nodes2`
 
-  **Форма вызова [`xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L113301):**
+  **Форма вызова [`xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L126029):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathTrailingSorted(input_nodes1 input_nodes2)
@@ -2725,11 +2725,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_68884cd86137e08f).
 
-- [`document\xpath\xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L113692)
+- [`document\xpath\xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L126420)
 
   Реализуйте унарную операцию - для object XPath. Числовые operator преобразуют свои операнды в числа, как если бы они вызывали function числа.
 
-  **Форма вызова [`xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L113692):**
+  **Форма вызова [`xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L126420):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathValueFlipSign(input_ctxt)
@@ -2741,13 +2741,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f589ce2097a734f).
 
-- [`document\xpath\xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L113101)
+- [`document\xpath\xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L125750)
 
   Помещает новый object XPath поверх stack значений. Если значение равно NULL, в context анализатора записывается ошибка memory.
 
   **Результат:** количество элементов в stack значений или -1 в случае ошибки.
 
-  **Форма вызова [`xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L113101):**
+  **Форма вызова [`xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L125750):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathValuePush(input_ctxt input_value)
@@ -2759,13 +2759,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0142487b05107d3c).
 
-- [`document\xpath\xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112561)
+- [`document\xpath\xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L125102)
 
   Найдите в array переменных context заданное значение переменной.
 
   **Результат:** копия значения или NULL, если не найдено
 
-  **Форма вызова [`xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112561):**
+  **Форма вызова [`xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L125102):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathVariableLookup(input_ctxt input_name)
@@ -2777,13 +2777,13 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d861b445713c5c93).
 
-- [`document\xpath\xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112451)
+- [`document\xpath\xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L125158)
 
   Найдите в array переменных context заданное значение переменной.
 
   **Результат:** копия значения или NULL, если не найдена
 
-  **Форма вызова [`xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112451):**
+  **Форма вызова [`xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L125158):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathVariableLookupNS(input_ctxt input_name input_ns_uri)
@@ -2795,11 +2795,11 @@ XPath работает с boolean, числами, строками и набо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_001a0653d1d3ad11).
 
-- [`document\xpath\xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L112683)
+- [`document\xpath\xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L125332)
 
   Отчет об ошибках.
 
-  **Форма вызова [`xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L112683):**
+  **Форма вызова [`xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L125332):**
 
   ```lm2
   document\xpath\libxml2\xmlXPatherror(input_ctxt input_file input_line input_no)

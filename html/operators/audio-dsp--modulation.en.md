@@ -12,7 +12,7 @@ A modulator turns symbols into signal samples; a demodulator estimates symbols f
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L3835) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4616) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 <a id="purpose-modulation"></a>
 ## Modulation and demodulation
@@ -29,11 +29,11 @@ Convert symbols to signals and recover symbols from received signals.
 | `_mod_index`, `_type`, `_suppressed_carrier` | AM index/type and suppressed-carrier flag. |
 | `_x`, `_y`, `_m`, `_r`, `_s`, `_n` | Real message and complex radio signal; modulate converts message to signal, demodulate reverses this. Block forms process `_n` samples. |
 
-- [`audio\dsp\ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L22716)
+- [`audio\dsp\ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L15144)
 
   create ampmodem object _m : modulation index
 
-  **Call shape [`ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L22716):**
+  **Call shape [`ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L15144):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_create(input__mod_index input__type input__suppressed_carrier)
@@ -45,11 +45,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_139486954512c78d).
 
-- [`audio\dsp\ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L12290)
+- [`audio\dsp\ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L10985)
 
   demodulate a single sample
 
-  **Call shape [`ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L12290):**
+  **Call shape [`ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L10985):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_demodulate(input__q input__y input__x)
@@ -61,11 +61,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4c13b5ccedf90001).
 
-- [`audio\dsp\ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L12322)
+- [`audio\dsp\ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L11019)
 
   demodulate a block of samples
 
-  **Call shape [`ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L12322):**
+  **Call shape [`ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L11019):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_demodulate_block(input__q input__r input__n input__m)
@@ -77,11 +77,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_09ca18d94be0d631).
 
-- [`audio\dsp\ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4106)
+- [`audio\dsp\ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4953)
 
   destroy ampmodem object
 
-  **Call shape [`ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4106):**
+  **Call shape [`ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4953):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_destroy(input__q)
@@ -93,11 +93,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_281e4a0ccf8fd766).
 
-- [`audio\dsp\ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L4128)
+- [`audio\dsp\ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L4975)
 
   get delay from demodulation operation
 
-  **Call shape [`ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L4128):**
+  **Call shape [`ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L4975):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_get_delay_demod(input__q)
@@ -109,11 +109,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b37a6f396596c8e9).
 
-- [`audio\dsp\ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L4134)
+- [`audio\dsp\ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L4981)
 
   get delay from modulation operation
 
-  **Call shape [`ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L4134):**
+  **Call shape [`ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L4981):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_get_delay_mod(input__q)
@@ -125,11 +125,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_abf1ece6d24e7bbf).
 
-- [`audio\dsp\ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L12305)
+- [`audio\dsp\ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L10970)
 
   modulate a single sample
 
-  **Call shape [`ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L12305):**
+  **Call shape [`ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L10970):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_modulate(input__q input__x input__y)
@@ -141,11 +141,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1b6ff0e259a0e182).
 
-- [`audio\dsp\ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L12339)
+- [`audio\dsp\ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L11002)
 
   modulate block of samples
 
-  **Call shape [`ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L12339):**
+  **Call shape [`ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L11002):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_modulate_block(input__q input__m input__n input__s)
@@ -157,11 +157,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_80a5fd5507f6e4c2).
 
-- [`audio\dsp\ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L4112)
+- [`audio\dsp\ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L4959)
 
   print ampmodem object internals
 
-  **Call shape [`ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L4112):**
+  **Call shape [`ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L4959):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_print(input__q)
@@ -173,11 +173,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fe0f4a891fe3bcbd).
 
-- [`audio\dsp\ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4118)
+- [`audio\dsp\ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4965)
 
   reset ampmodem object state
 
-  **Call shape [`ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4118):**
+  **Call shape [`ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4965):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_reset(input__q)
@@ -198,11 +198,11 @@ Convert symbols to signals and recover symbols from received signals.
 | `_bps`, `_h`, `_k`, `_m`, `_beta`, `_type`, `_BT` | Bits per symbol, CPFSK index, samples per symbol, filter delay in symbols, pulse roll-off/type; `_BT` is MSK bandwidth–time. |
 | `_s`, `_y` | Symbol index and buffer of `_k` samples: the modulator writes the buffer, the demodulator reads it. |
 
-- [`audio\dsp\cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L4755)
+- [`audio\dsp\cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L5874)
 
   Copy object including all internal objects and state
 
-  **Call shape [`cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L4755):**
+  **Call shape [`cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L5874):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_copy(input__q)
@@ -214,11 +214,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4f4902a0d0dc6b41).
 
-- [`audio\dsp\cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L27900)
+- [`audio\dsp\cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L26181)
 
   create demodulator object
 
-  **Call shape [`cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L27900):**
+  **Call shape [`cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L26181):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_create(input__bps input__h input__k input__m input__beta input__type)
@@ -230,11 +230,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_27c9c80170c06d99).
 
-- [`audio\dsp\cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L28691)
+- [`audio\dsp\cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L27150)
 
   create demodulator object for Gauss minimum-shift keying
 
-  **Call shape [`cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L28691):**
+  **Call shape [`cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L27150):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_create_gmsk(input__k input__m input__BT)
@@ -246,11 +246,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c935f9cfcfe21f53).
 
-- [`audio\dsp\cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30180)
+- [`audio\dsp\cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L32843)
 
   create demodulator object for minimum-shift keying
 
-  **Call shape [`cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30180):**
+  **Call shape [`cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L32843):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_create_msk(input__k)
@@ -262,11 +262,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d33be1a9f9b12491).
 
-- [`audio\dsp\cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L13144)
+- [`audio\dsp\cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L11827)
 
   demodulate array of samples, assuming perfect timing
 
-  **Call shape [`cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L13144):**
+  **Call shape [`cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L11827):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_demodulate(input__q input__y)
@@ -278,11 +278,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9f3e3a499f10e5b9).
 
-- [`audio\dsp\cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4781)
+- [`audio\dsp\cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5900)
 
   Destroy demodulator object, freeing all internal memory
 
-  **Call shape [`cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4781):**
+  **Call shape [`cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5900):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_destroy(input__q)
@@ -294,11 +294,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_38e41cd66df0446c).
 
-- [`audio\dsp\cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L4765)
+- [`audio\dsp\cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5884)
 
   Get demodulator's bandwidth parameter
 
-  **Call shape [`cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L4765):**
+  **Call shape [`cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5884):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_get_beta(input__q)
@@ -310,11 +310,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2d9b4ceed7cbc221).
 
-- [`audio\dsp\cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4809)
+- [`audio\dsp\cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5928)
 
   Get demodulator's number of bits per symbol
 
-  **Call shape [`cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4809):**
+  **Call shape [`cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5928):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_get_bits_per_symbol(input__q)
@@ -326,11 +326,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e668fef98039cb73).
 
-- [`audio\dsp\cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L4815)
+- [`audio\dsp\cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L5934)
 
   Get demodulator's transmit delay [symbols]
 
-  **Call shape [`cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L4815):**
+  **Call shape [`cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L5934):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_get_delay(input__q)
@@ -342,11 +342,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_67782624d714f2ed).
 
-- [`audio\dsp\cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L4771)
+- [`audio\dsp\cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L5890)
 
   Get demodulator's modulation index
 
-  **Call shape [`cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L4771):**
+  **Call shape [`cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L5890):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_get_modulation_index(input__q)
@@ -358,11 +358,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_969ae99e8f8c75fd).
 
-- [`audio\dsp\cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4821)
+- [`audio\dsp\cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5940)
 
   Get demodulator's number of samples per symbol
 
-  **Call shape [`cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4821):**
+  **Call shape [`cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5940):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_get_samples_per_symbol(input__q)
@@ -374,11 +374,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7784b651f64e4b30).
 
-- [`audio\dsp\cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L4787)
+- [`audio\dsp\cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L5906)
 
   Get demodulator's filter type
 
-  **Call shape [`cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L4787):**
+  **Call shape [`cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L5906):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_get_type(input__q)
@@ -390,11 +390,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd2d8ec9df8a8d54).
 
-- [`audio\dsp\cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L4793)
+- [`audio\dsp\cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L5912)
 
   Print demodulator object internals
 
-  **Call shape [`cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L4793):**
+  **Call shape [`cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L5912):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_print(input__q)
@@ -406,11 +406,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b768c5e332278db0).
 
-- [`audio\dsp\cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4799)
+- [`audio\dsp\cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5918)
 
   Reset object's internal state
 
-  **Call shape [`cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4799):**
+  **Call shape [`cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5918):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_reset(input__q)
@@ -422,11 +422,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6958935199a92321).
 
-- [`audio\dsp\cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L4832)
+- [`audio\dsp\cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L5961)
 
   Copy object including all internal objects and state
 
-  **Call shape [`cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L4832):**
+  **Call shape [`cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L5961):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_copy(input__q)
@@ -438,11 +438,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_58fd78e19f5716fc).
 
-- [`audio\dsp\cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L27920)
+- [`audio\dsp\cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L26201)
 
   create cpfskmod object (frequency modulator)
 
-  **Call shape [`cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L27920):**
+  **Call shape [`cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L26201):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_create(input__bps input__h input__k input__m input__beta input__type)
@@ -454,11 +454,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dae47f687923641e).
 
-- [`audio\dsp\cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L28705)
+- [`audio\dsp\cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L27164)
 
   create modulator object for Gauss minimum-shift keying
 
-  **Call shape [`cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L28705):**
+  **Call shape [`cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L27164):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_create_gmsk(input__k input__m input__BT)
@@ -470,11 +470,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87cb9075ffeac966).
 
-- [`audio\dsp\cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30190)
+- [`audio\dsp\cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L32853)
 
   create modulator object for minimum-shift keying
 
-  **Call shape [`cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30190):**
+  **Call shape [`cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L32853):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_create_msk(input__k)
@@ -486,11 +486,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_05f47a21751bba6d).
 
-- [`audio\dsp\cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4858)
+- [`audio\dsp\cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5987)
 
   Destroy modulator object, freeing all allocate memory
 
-  **Call shape [`cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4858):**
+  **Call shape [`cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5987):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_destroy(input__q)
@@ -502,11 +502,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8e76e97f54fafde2).
 
-- [`audio\dsp\cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L4842)
+- [`audio\dsp\cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5971)
 
   Get modulator's bandwidth parameter
 
-  **Call shape [`cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L4842):**
+  **Call shape [`cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5971):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_get_beta(input__q)
@@ -518,11 +518,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e70dc2693cbdbb81).
 
-- [`audio\dsp\cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4886)
+- [`audio\dsp\cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6015)
 
   Get modulator's number of bits per symbol
 
-  **Call shape [`cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4886):**
+  **Call shape [`cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6015):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_get_bits_per_symbol(input__q)
@@ -534,11 +534,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f4bf516c31305359).
 
-- [`audio\dsp\cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L4892)
+- [`audio\dsp\cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6021)
 
   Get modulator's filter delay [symbols]
 
-  **Call shape [`cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L4892):**
+  **Call shape [`cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6021):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_get_delay(input__q)
@@ -550,11 +550,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d178a413be2620e2).
 
-- [`audio\dsp\cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L4848)
+- [`audio\dsp\cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L5977)
 
   Get modulator's modulation index
 
-  **Call shape [`cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L4848):**
+  **Call shape [`cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L5977):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_get_modulation_index(input__q)
@@ -566,11 +566,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9011bd0452021895).
 
-- [`audio\dsp\cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4898)
+- [`audio\dsp\cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6027)
 
   Get modulator's number of samples per symbol
 
-  **Call shape [`cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4898):**
+  **Call shape [`cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6027):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_get_samples_per_symbol(input__q)
@@ -582,11 +582,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e5b4fdbf0442c6af).
 
-- [`audio\dsp\cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L4864)
+- [`audio\dsp\cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L5993)
 
   Get modulator's filter type
 
-  **Call shape [`cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L4864):**
+  **Call shape [`cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L5993):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_get_type(input__q)
@@ -598,11 +598,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5c2f8d9054ee36e6).
 
-- [`audio\dsp\cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L13160)
+- [`audio\dsp\cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L11843)
 
   Modulate an input symbol into a series of output samples, taking into account the current state of the modulator's internal filter
 
-  **Call shape [`cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L13160):**
+  **Call shape [`cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L11843):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_modulate(input__q input__s input__y)
@@ -614,11 +614,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f73ec413fdfb17cc).
 
-- [`audio\dsp\cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L4870)
+- [`audio\dsp\cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L5999)
 
   Print modulator status to stdout
 
-  **Call shape [`cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L4870):**
+  **Call shape [`cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L5999):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_print(input__q)
@@ -630,11 +630,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_40c82a3188734eea).
 
-- [`audio\dsp\cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L4876)
+- [`audio\dsp\cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6005)
 
   Reset internal state of modulator object
 
-  **Call shape [`cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L4876):**
+  **Call shape [`cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6005):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_reset(input__q)
@@ -655,11 +655,11 @@ Convert symbols to signals and recover symbols from received signals.
 | `_kf` | FM frequency-deviation factor. |
 | `_m`, `_s`, `_r`, `_n` | Real message and complex signal; direction follows modulate/demodulate, with `_n` samples per block. |
 
-- [`audio\dsp\freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L11546)
+- [`audio\dsp\freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L8494)
 
   Create freqdem object (frequency demodulator)
 
-  **Call shape [`freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L11546):**
+  **Call shape [`freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L8494):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqdem_create(input__kf)
@@ -671,11 +671,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0dffa157386e035c).
 
-- [`audio\dsp\freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16595)
+- [`audio\dsp\freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L15448)
 
   Demodulate complex input sample and resulting real-valued
 
-  **Call shape [`freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16595):**
+  **Call shape [`freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L15448):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqdem_demodulate(input__q input__r input__m)
@@ -687,11 +687,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a5d9f7726bb978e4).
 
-- [`audio\dsp\freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L16612)
+- [`audio\dsp\freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L15465)
 
   Demodulate block of samples
 
-  **Call shape [`freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L16612):**
+  **Call shape [`freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L15465):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqdem_demodulate_block(input__q input__r input__n input__m)
@@ -703,11 +703,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bac74f668d6cd215).
 
-- [`audio\dsp\freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6859)
+- [`audio\dsp\freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9134)
 
   Destroy freqdem object
 
-  **Call shape [`freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6859):**
+  **Call shape [`freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9134):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqdem_destroy(input__q)
@@ -719,11 +719,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1eaf7090f3e0cf7a).
 
-- [`audio\dsp\freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L6865)
+- [`audio\dsp\freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L9141)
 
   Print freqdem object internals
 
-  **Call shape [`freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L6865):**
+  **Call shape [`freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L9141):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqdem_print(input__q)
@@ -735,11 +735,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8e4d6576c3f7fbd8).
 
-- [`audio\dsp\freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L6871)
+- [`audio\dsp\freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9148)
 
   Reset object's internal state
 
-  **Call shape [`freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L6871):**
+  **Call shape [`freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9148):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqdem_reset(input__q)
@@ -751,11 +751,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c74bdcb6b15d7c08).
 
-- [`audio\dsp\freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L11556)
+- [`audio\dsp\freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L8504)
 
   Create freqmod object with a particular modulation factor
 
-  **Call shape [`freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L11556):**
+  **Call shape [`freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L8504):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqmod_create(input__kf)
@@ -767,11 +767,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_00122604a0e08ced).
 
-- [`audio\dsp\freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6882)
+- [`audio\dsp\freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9170)
 
   Destroy freqmod object, freeing all internal memory
 
-  **Call shape [`freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6882):**
+  **Call shape [`freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9170):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqmod_destroy(input__q)
@@ -783,11 +783,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0c24d46afce472de).
 
-- [`audio\dsp\freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16627)
+- [`audio\dsp\freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L15480)
 
   Modulate single sample, producing single output sample at complex baseband.
 
-  **Call shape [`freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16627):**
+  **Call shape [`freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L15480):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqmod_modulate(input__q input__m input__s)
@@ -799,11 +799,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3b5a012c76de1576).
 
-- [`audio\dsp\freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L16644)
+- [`audio\dsp\freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L15497)
 
   Modulate block of samples
 
-  **Call shape [`freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L16644):**
+  **Call shape [`freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L15497):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqmod_modulate_block(input__q input__m input__n input__s)
@@ -815,11 +815,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bf09c1ed929e972e).
 
-- [`audio\dsp\freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L6888)
+- [`audio\dsp\freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L9177)
 
   Print freqmod object internals to stdout
 
-  **Call shape [`freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L6888):**
+  **Call shape [`freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L9177):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqmod_print(input__q)
@@ -831,11 +831,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_80620b9cf57ebf31).
 
-- [`audio\dsp\freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6894)
+- [`audio\dsp\freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L9184)
 
   Reset object's internal state
 
-  **Call shape [`freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6894):**
+  **Call shape [`freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L9184):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqmod_reset(input__q)
@@ -858,11 +858,11 @@ Convert symbols to signals and recover symbols from received signals.
 | `_header`, `_payload`, `_payload_len` | Header bytes, payload and payload byte length for a frame. |
 | `_callback`, `_userdata` | Frame-reception callback and user data. |
 
-- [`audio\dsp\fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L6905)
+- [`audio\dsp\fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L9205)
 
   Copy object recursively including all internal objects and state
 
-  **Call shape [`fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L6905):**
+  **Call shape [`fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L9205):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_copy(input__q)
@@ -874,11 +874,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_622cd088c85a8e05).
 
-- [`audio\dsp\fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L28761)
+- [`audio\dsp\fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L27220)
 
   create fskdem object (frequency demodulator)
 
-  **Call shape [`fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L28761):**
+  **Call shape [`fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L27220):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_create(input__m input__k input__bandwidth)
@@ -890,11 +890,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7925969c9f48e6d5).
 
-- [`audio\dsp\fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16657)
+- [`audio\dsp\fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L15510)
 
   demodulate symbol, assuming perfect symbol timing
 
-  **Call shape [`fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16657):**
+  **Call shape [`fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L15510):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_demodulate(input__q input__buf)
@@ -906,11 +906,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_706f63ffdd3943c5).
 
-- [`audio\dsp\fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6925)
+- [`audio\dsp\fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9225)
 
   destroy fskdem object
 
-  **Call shape [`fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6925):**
+  **Call shape [`fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9225):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_destroy(input__q)
@@ -922,11 +922,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3dde1a1e7eea2bfd).
 
-- [`audio\dsp\fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L6915)
+- [`audio\dsp\fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L9215)
 
   get demodulator frequency error
 
-  **Call shape [`fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L6915):**
+  **Call shape [`fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L9215):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_get_frequency_error(input__q)
@@ -938,11 +938,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3d0d80242dbb1349).
 
-- [`audio\dsp\fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L16672)
+- [`audio\dsp\fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L15525)
 
   get energy for a particular symbol within a certain range
 
-  **Call shape [`fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L16672):**
+  **Call shape [`fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L15525):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_get_symbol_energy(input__q input__s input__range)
@@ -954,11 +954,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7a96ed6c912db063).
 
-- [`audio\dsp\fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L6931)
+- [`audio\dsp\fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L9231)
 
   print fskdem object internals
 
-  **Call shape [`fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L6931):**
+  **Call shape [`fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L9231):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_print(input__q)
@@ -970,11 +970,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3591d130bdef4276).
 
-- [`audio\dsp\fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L6937)
+- [`audio\dsp\fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9237)
 
   Reset object's internal state
 
-  **Call shape [`fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L6937):**
+  **Call shape [`fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9237):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_reset(input__q)
@@ -986,11 +986,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9df9fc4ae2551df3).
 
-- [`audio\dsp\fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16689)
+- [`audio\dsp\fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L15557)
 
   Assemble payload for FSK frame
 
-  **Call shape [`fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16689):**
+  **Call shape [`fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L15557):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_assemble(input__q input__header input__payload input__payload_len)
@@ -1012,11 +1012,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_59ff1994caa455be).
 
-- [`audio\dsp\fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6948)
+- [`audio\dsp\fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9258)
 
   Destroy FSK frame generator, freeing all internal memory
 
-  **Call shape [`fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6948):**
+  **Call shape [`fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9258):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_destroy(input__q)
@@ -1028,11 +1028,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_750b09b06ca5fc38).
 
-- [`audio\dsp\fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6970)
+- [`audio\dsp\fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L9280)
 
   Get length of assembled frame (number of samples)
 
-  **Call shape [`fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6970):**
+  **Call shape [`fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L9280):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_getframelen(input__q)
@@ -1044,11 +1044,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0401516ed6cbcebc).
 
-- [`audio\dsp\fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L6954)
+- [`audio\dsp\fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L9264)
 
   Print FSK frame generator internals to stdout
 
-  **Call shape [`fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L6954):**
+  **Call shape [`fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L9264):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_print(input__q)
@@ -1060,11 +1060,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1aacaaf67c9c1ae7).
 
-- [`audio\dsp\fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6960)
+- [`audio\dsp\fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L9270)
 
   Reset FSK frame generator
 
-  **Call shape [`fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6960):**
+  **Call shape [`fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L9270):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_reset(input__q)
@@ -1076,11 +1076,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_61940779ed1d3e6e).
 
-- [`audio\dsp\fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16704)
+- [`audio\dsp\fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L15540)
 
   Write a block of samples to an output buffer
 
-  **Call shape [`fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16704):**
+  **Call shape [`fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L15540):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_write_samples(input__q input__buf input__buf_len)
@@ -1092,11 +1092,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_38c78fbfe551f158).
 
-- [`audio\dsp\fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16568)
+- [`audio\dsp\fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15421)
 
   Create M-FSK frame synchronizer
 
-  **Call shape [`fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16568):**
+  **Call shape [`fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15421):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_create(input__callback input__userdata)
@@ -1108,11 +1108,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1058dee517dd5ef2).
 
-- [`audio\dsp\fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6981)
+- [`audio\dsp\fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L9301)
 
   Disable debugging for frame synchronizer object
 
-  **Call shape [`fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6981):**
+  **Call shape [`fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L9301):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_debug_disable(input__q)
@@ -1124,11 +1124,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9e3118e2e03fd62b).
 
-- [`audio\dsp\fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6987)
+- [`audio\dsp\fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L9307)
 
   Enable debugging for frame synchronizer object
 
-  **Call shape [`fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6987):**
+  **Call shape [`fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L9307):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_debug_enable(input__q)
@@ -1140,11 +1140,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_41ccb125be18de6b).
 
-- [`audio\dsp\fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L16730)
+- [`audio\dsp\fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L15570)
 
   Export debugging info for frame synchronizer object to file
 
-  **Call shape [`fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L16730):**
+  **Call shape [`fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L15570):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_debug_export(input__q input__filename)
@@ -1156,11 +1156,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_76b2cca2f678b4c2).
 
-- [`audio\dsp\fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6993)
+- [`audio\dsp\fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9313)
 
   Destroy frame synchronizer object, freeing all internal memory
 
-  **Call shape [`fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6993):**
+  **Call shape [`fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9313):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_destroy(input__q)
@@ -1172,11 +1172,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_33e1b24d9239cfd6).
 
-- [`audio\dsp\fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16717)
+- [`audio\dsp\fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L15583)
 
   Run frame synchronizer on single input sample
 
-  **Call shape [`fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16717):**
+  **Call shape [`fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L15583):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_execute(input__q input__x)
@@ -1188,11 +1188,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7712dd272a683a2f).
 
-- [`audio\dsp\fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16745)
+- [`audio\dsp\fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15598)
 
   Run frame synchronizer on a block of samples
 
-  **Call shape [`fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16745):**
+  **Call shape [`fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15598):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_execute_block(input__q input__buf input__buf_len)
@@ -1204,11 +1204,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bec6104d83ef0b41).
 
-- [`audio\dsp\fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6999)
+- [`audio\dsp\fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L9319)
 
   Print frame synchronizer to stdout
 
-  **Call shape [`fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6999):**
+  **Call shape [`fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L9319):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_print(input__q)
@@ -1220,11 +1220,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_43f323c882eaf471).
 
-- [`audio\dsp\fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7005)
+- [`audio\dsp\fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L9325)
 
   Reset FSK frame synchronizer
 
-  **Call shape [`fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7005):**
+  **Call shape [`fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L9325):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_reset(input__q)
@@ -1236,11 +1236,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_886c5149d9c1038b).
 
-- [`audio\dsp\fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L7016)
+- [`audio\dsp\fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L9346)
 
   Copy object recursively including all internal objects and state
 
-  **Call shape [`fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L7016):**
+  **Call shape [`fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L9346):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskmod_copy(input__q)
@@ -1252,11 +1252,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a5eda874121e240a).
 
-- [`audio\dsp\fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L28775)
+- [`audio\dsp\fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L27234)
 
   Create fskmod object (frequency modulator)
 
-  **Call shape [`fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L28775):**
+  **Call shape [`fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L27234):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskmod_create(input__m input__k input__bandwidth)
@@ -1268,11 +1268,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5e58f017237de78).
 
-- [`audio\dsp\fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7026)
+- [`audio\dsp\fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9356)
 
   Destroy fskmod object
 
-  **Call shape [`fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7026):**
+  **Call shape [`fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9356):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskmod_destroy(input__q)
@@ -1284,11 +1284,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_58821b269629ce29).
 
-- [`audio\dsp\fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16760)
+- [`audio\dsp\fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L15613)
 
   Modulate a single input sample to an output buffer
 
-  **Call shape [`fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16760):**
+  **Call shape [`fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L15613):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskmod_modulate(input__q input__s input__buf)
@@ -1300,11 +1300,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fc3d8b72a9fe1f08).
 
-- [`audio\dsp\fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L7032)
+- [`audio\dsp\fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L9362)
 
   Print fskmod object internals to stdout
 
-  **Call shape [`fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L7032):**
+  **Call shape [`fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L9362):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskmod_print(input__q)
@@ -1316,11 +1316,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ff2a5c1cdb0eb7a0).
 
-- [`audio\dsp\fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L7038)
+- [`audio\dsp\fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L9368)
 
   Reset object's internal state
 
-  **Call shape [`fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L7038):**
+  **Call shape [`fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L9368):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskmod_reset(input__q)
@@ -1343,11 +1343,11 @@ Convert symbols to signals and recover symbols from received signals.
 | `_header`, `_payload`, `_payload_len`, `_check`, `_fec0`, `_fec1` | Header, payload bytes, length, integrity check and two FEC stages. |
 | `_callback`, `_userdata` | Received-frame callback and user data. |
 
-- [`audio\dsp\gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L7072)
+- [`audio\dsp\gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L9432)
 
   Copy object recursively including all internal objects and state
 
-  **Call shape [`gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L7072):**
+  **Call shape [`gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L9432):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_copy(input__q)
@@ -1359,11 +1359,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eea7e3f1e55aa7c3).
 
-- [`audio\dsp\gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L28719)
+- [`audio\dsp\gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L27178)
 
   create gmskdem object
 
-  **Call shape [`gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L28719):**
+  **Call shape [`gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L27178):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_create(input__k input__m input__BT)
@@ -1375,11 +1375,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d846fb764d2ed775).
 
-- [`audio\dsp\gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16885)
+- [`audio\dsp\gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L15738)
 
   demodulate symbol, assuming perfect symbol timing _buf : input sample buffer, [size: _k x 1]
 
-  **Call shape [`gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16885):**
+  **Call shape [`gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L15738):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_demodulate(input__q input__y input__sym)
@@ -1391,11 +1391,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_012e177dcf62245e).
 
-- [`audio\dsp\gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7082)
+- [`audio\dsp\gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9442)
 
   Destroy demodulator, freeing all internal memory
 
-  **Call shape [`gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7082):**
+  **Call shape [`gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9442):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_destroy(input__q)
@@ -1407,11 +1407,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_065cde7b6308709d).
 
-- [`audio\dsp\gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L7088)
+- [`audio\dsp\gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L9448)
 
   Print demodulator object to stdout
 
-  **Call shape [`gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L7088):**
+  **Call shape [`gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L9448):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_print(input__q)
@@ -1423,11 +1423,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e1c836cf972355ed).
 
-- [`audio\dsp\gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L7094)
+- [`audio\dsp\gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9454)
 
   Reset demodulator object's internal state
 
-  **Call shape [`gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L7094):**
+  **Call shape [`gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9454):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_reset(input__q)
@@ -1439,11 +1439,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_526a8f895980b13b).
 
-- [`audio\dsp\gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L16870)
+- [`audio\dsp\gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L15723)
 
   Set demodulator equalization bandwidth
 
-  **Call shape [`gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L16870):**
+  **Call shape [`gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L15723):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_set_eq_bw(input__q input__bw)
@@ -1455,11 +1455,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_db4ae6cb40212a90).
 
-- [`audio\dsp\gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16908)
+- [`audio\dsp\gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L15761)
 
   assemble frame
 
-  **Call shape [`gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16908):**
+  **Call shape [`gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L15761):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_assemble(input__q input__header input__payload input__payload_len input__check input__fec0 input__fec1)
@@ -1471,11 +1471,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f0799bb3715d2fca).
 
-- [`audio\dsp\gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L16960)
+- [`audio\dsp\gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L15813)
 
   assemble default frame with a particular size payload
 
-  **Call shape [`gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L16960):**
+  **Call shape [`gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L15813):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_assemble_default(input__q input__payload_len)
@@ -1497,11 +1497,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0f3abeb49679e027).
 
-- [`audio\dsp\gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L28733)
+- [`audio\dsp\gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L27192)
 
   create GMSK frame generator with specific parameters
 
-  **Call shape [`gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L28733):**
+  **Call shape [`gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L27192):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_create_set(input__k input__m input__BT)
@@ -1513,11 +1513,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ac0aaa6ba580a1d7).
 
-- [`audio\dsp\gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7105)
+- [`audio\dsp\gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9475)
 
   destroy gmskframegen object
 
-  **Call shape [`gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7105):**
+  **Call shape [`gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9475):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_destroy(input__q)
@@ -1529,11 +1529,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_70fb6f93e7dc9835).
 
-- [`audio\dsp\gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L7133)
+- [`audio\dsp\gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L9503)
 
   get frame length (number of samples)
 
-  **Call shape [`gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L7133):**
+  **Call shape [`gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L9503):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_getframelen(input__q)
@@ -1545,11 +1545,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f204da8518f14a33).
 
-- [`audio\dsp\gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L7111)
+- [`audio\dsp\gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L9481)
 
   is frame assembled?
 
-  **Call shape [`gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L7111):**
+  **Call shape [`gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L9481):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_is_assembled(input__q)
@@ -1561,11 +1561,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0c2562a74acaf294).
 
-- [`audio\dsp\gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L7117)
+- [`audio\dsp\gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L9487)
 
   print gmskframegen object internals
 
-  **Call shape [`gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L7117):**
+  **Call shape [`gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L9487):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_print(input__q)
@@ -1577,11 +1577,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_33f7985eda517d61).
 
-- [`audio\dsp\gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L7123)
+- [`audio\dsp\gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L9493)
 
   reset frame generator object
 
-  **Call shape [`gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L7123):**
+  **Call shape [`gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L9493):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_reset(input__q)
@@ -1593,9 +1593,9 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e1b2148ec1f6818c).
 
-- [`audio\dsp\gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16948)
+- [`audio\dsp\gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15801)
 
-  **Call shape [`gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16948):**
+  **Call shape [`gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15801):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_set_header_len(input__q input__len)
@@ -1607,11 +1607,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_81512ca5844a9ef6).
 
-- [`audio\dsp\gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L16936)
+- [`audio\dsp\gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L15789)
 
   write samples of assembled frame
 
-  **Call shape [`gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L16936):**
+  **Call shape [`gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L15789):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_write(input__q input__buf input__buf_len)
@@ -1623,11 +1623,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3399d03ad817588e).
 
-- [`audio\dsp\gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16921)
+- [`audio\dsp\gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L15774)
 
   write samples of assembled frame
 
-  **Call shape [`gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16921):**
+  **Call shape [`gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L15774):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_write_samples(input__q input__buf)
@@ -1639,11 +1639,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5106bbbb897c457c).
 
-- [`audio\dsp\gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16580)
+- [`audio\dsp\gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15433)
 
   create GMSK frame synchronizer with default parameters (k=2, m=3, BT=0.5)
 
-  **Call shape [`gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16580):**
+  **Call shape [`gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15433):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_create(input__callback input__userdata)
@@ -1655,11 +1655,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7aedd216866501e8).
 
-- [`audio\dsp\gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L28794)
+- [`audio\dsp\gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L27489)
 
   create GMSK frame synchronizer
 
-  **Call shape [`gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L28794):**
+  **Call shape [`gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L27489):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_create_set(input__k input__m input__BT input__callback input__userdata)
@@ -1671,11 +1671,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_21cb6a1f4e79938e).
 
-- [`audio\dsp\gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L7154)
+- [`audio\dsp\gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L9534)
 
   DEPRECATED
 
-  **Call shape [`gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L7154):**
+  **Call shape [`gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L9534):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_debug_disable(input__q)
@@ -1687,11 +1687,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_da135845217696d8).
 
-- [`audio\dsp\gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L7160)
+- [`audio\dsp\gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L9540)
 
   debug methods
 
-  **Call shape [`gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L7160):**
+  **Call shape [`gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L9540):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_debug_enable(input__q)
@@ -1703,11 +1703,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6b6729ad14dc86ca).
 
-- [`audio\dsp\gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16973)
+- [`audio\dsp\gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L15826)
 
   DEPRECATED
 
-  **Call shape [`gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16973):**
+  **Call shape [`gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L15826):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_debug_print(input__q input__filename)
@@ -1719,11 +1719,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0f6a51d5e1e13d27).
 
-- [`audio\dsp\gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7166)
+- [`audio\dsp\gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9546)
 
   destroy frame synchronizer object, freeing all internal memory
 
-  **Call shape [`gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7166):**
+  **Call shape [`gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9546):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_destroy(input__q)
@@ -1735,9 +1735,9 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6c0f1489aba3a570).
 
-- [`audio\dsp\gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16987)
+- [`audio\dsp\gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L15840)
 
-  **Call shape [`gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16987):**
+  **Call shape [`gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L15840):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_execute(input__q input__x input__n)
@@ -1749,11 +1749,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0c956ac51f023f89).
 
-- [`audio\dsp\gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7144)
+- [`audio\dsp\gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9524)
 
   retrieve frame data statistics
 
-  **Call shape [`gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7144):**
+  **Call shape [`gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9524):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_get_framedatastats(input__q)
@@ -1765,9 +1765,9 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5eca6a9372a7e2c1).
 
-- [`audio\dsp\gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L7171)
+- [`audio\dsp\gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L9551)
 
-  **Call shape [`gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L7171):**
+  **Call shape [`gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L9551):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_is_frame_open(input__q)
@@ -1779,11 +1779,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_97647a3b7ebbd1fa).
 
-- [`audio\dsp\gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L7177)
+- [`audio\dsp\gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L9557)
 
   print frame synchronizer object internals
 
-  **Call shape [`gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L7177):**
+  **Call shape [`gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L9557):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_print(input__q)
@@ -1795,11 +1795,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6716143921496b60).
 
-- [`audio\dsp\gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7183)
+- [`audio\dsp\gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L9563)
 
   reset frame synchronizer object
 
-  **Call shape [`gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7183):**
+  **Call shape [`gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L9563):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_reset(input__q)
@@ -1811,11 +1811,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_68b1f952f3d55744).
 
-- [`audio\dsp\gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7189)
+- [`audio\dsp\gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9569)
 
   frame data statistics
 
-  **Call shape [`gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7189):**
+  **Call shape [`gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9569):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_reset_framedatastats(input__q)
@@ -1827,9 +1827,9 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_588880cf1ee096f6).
 
-- [`audio\dsp\gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16999)
+- [`audio\dsp\gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15852)
 
-  **Call shape [`gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16999):**
+  **Call shape [`gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15852):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_set_header_len(input__q input__len)
@@ -1841,11 +1841,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_01bcb10392cc6ea9).
 
-- [`audio\dsp\gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L7200)
+- [`audio\dsp\gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L9590)
 
   Copy object recursively including all internal objects and state
 
-  **Call shape [`gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L7200):**
+  **Call shape [`gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L9590):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskmod_copy(input__q)
@@ -1857,11 +1857,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e431f1d2414b08ed).
 
-- [`audio\dsp\gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L28747)
+- [`audio\dsp\gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L27206)
 
   Create gmskmod object
 
-  **Call shape [`gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L28747):**
+  **Call shape [`gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L27206):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskmod_create(input__k input__m input__BT)
@@ -1873,11 +1873,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_60a9a9951fd2476c).
 
-- [`audio\dsp\gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7210)
+- [`audio\dsp\gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9600)
 
   Destroy modulator, freeing all internal memory
 
-  **Call shape [`gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7210):**
+  **Call shape [`gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9600):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskmod_destroy(input__q)
@@ -1889,11 +1889,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8fc51da3a7ce5616).
 
-- [`audio\dsp\gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L17014)
+- [`audio\dsp\gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L15867)
 
   Modulate a single sample to an output buffer
 
-  **Call shape [`gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L17014):**
+  **Call shape [`gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L15867):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskmod_modulate(input__q input__sym input__buf)
@@ -1905,11 +1905,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_63f0a797e52cf8a2).
 
-- [`audio\dsp\gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L7216)
+- [`audio\dsp\gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L9606)
 
   Print modulator object to stdout
 
-  **Call shape [`gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L7216):**
+  **Call shape [`gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L9606):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskmod_print(input__q)
@@ -1921,11 +1921,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0e7897ee0e70e9e0).
 
-- [`audio\dsp\gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L7222)
+- [`audio\dsp\gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L9612)
 
   Reset modulator object's internal state
 
-  **Call shape [`gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L7222):**
+  **Call shape [`gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L9612):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskmod_reset(input__q)
@@ -1947,9 +1947,9 @@ Convert symbols to signals and recover symbols from received signals.
 | `_s`, `_x`, `_y` | Integer symbol index and complex sample: modulate produces the sample, demodulate recovers the index. |
 | `_soft_bits`, `_x_hat` | Soft bit decisions and the estimated nearest constellation point. |
 
-- [`audio\dsp\liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L8159)
+- [`audio\dsp\liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L28373)
 
-  **Call shape [`liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L8159):**
+  **Call shape [`liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L28373):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_modem_is_apsk(input__ms)
@@ -1961,9 +1961,9 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d24aafb8d3c6848d).
 
-- [`audio\dsp\liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L8164)
+- [`audio\dsp\liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L28378)
 
-  **Call shape [`liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L8164):**
+  **Call shape [`liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L28378):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_modem_is_ask(input__ms)
@@ -1975,9 +1975,9 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_342a8e661d3c74ff).
 
-- [`audio\dsp\liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L8169)
+- [`audio\dsp\liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L28383)
 
-  **Call shape [`liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L8169):**
+  **Call shape [`liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L28383):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_modem_is_dpsk(input__ms)
@@ -1989,11 +1989,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7cf18222d4440b7e).
 
-- [`audio\dsp\liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L8175)
+- [`audio\dsp\liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L28389)
 
   query basic modulation types
 
-  **Call shape [`liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L8175):**
+  **Call shape [`liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L28389):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_modem_is_psk(input__ms)
@@ -2005,9 +2005,9 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d52bd1f818c3b6eb).
 
-- [`audio\dsp\liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L8180)
+- [`audio\dsp\liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L28394)
 
-  **Call shape [`liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L8180):**
+  **Call shape [`liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L28394):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_modem_is_qam(input__ms)
@@ -2029,11 +2029,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_77bf02802b8b9abe).
 
-- [`audio\dsp\modem_create`](../../docs/core_catalog/bindings/audio.lm2#L8191)
+- [`audio\dsp\modem_create`](../../docs/core_catalog/bindings/audio.lm2#L28405)
 
   Linear modulator/demodulator (modem) object FIXME: need to point both modem and modemcf pointers to same struct typedef struct MODEM(_s) * MODEM(); Create digital modem object with a particular scheme
 
-  **Call shape [`modem_create`](../../docs/core_catalog/bindings/audio.lm2#L8191):**
+  **Call shape [`modem_create`](../../docs/core_catalog/bindings/audio.lm2#L28405):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_create(input__scheme)
@@ -2045,11 +2045,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_501f80ed3116228c).
 
-- [`audio\dsp\modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L24594)
+- [`audio\dsp\modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L22335)
 
   Create linear digital modem object with arbitrary constellation points defined by an external table of symbols. Sample points are provided as complex float pairs and converted internally if needed.
 
-  **Call shape [`modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L24594):**
+  **Call shape [`modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L22335):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_create_arbitrary(input__table input__M)
@@ -2061,11 +2061,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_90869a3fbfbde8db).
 
-- [`audio\dsp\modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L18711)
+- [`audio\dsp\modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17838)
 
   Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it. The output is a hard decision value on the input sample. This is performed efficiently by taking advantage of symmetry on most modulation types. For example, square and rectangular quadrature amplitude modulation with gray coding can use a bisection search independently on its in-phase and quadrature channels. Arbitrary modulation schemes are relatively slow, however, for large modulation types as the demodulator must compute the distance between the received sample and all possible symbols to derive the optimal symbol.
 
-  **Call shape [`modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L18711):**
+  **Call shape [`modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17838):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_demodulate(input__q input__x input__s)
@@ -2077,11 +2077,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_467b1f29062f8975).
 
-- [`audio\dsp\modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L18693)
+- [`audio\dsp\modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L17856)
 
   Demodulate input sample and provide (approximate) log-likelihood ratio (LLR, soft bits) as an output. Similarly to the hard-decision demodulation method, this is computed efficiently for most modulation types.
 
-  **Call shape [`modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L18693):**
+  **Call shape [`modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L17856):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_demodulate_soft(input__q input__x input__s input__soft_bits)
@@ -2093,11 +2093,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_21b7cd0b374f6266).
 
-- [`audio\dsp\modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8044)
+- [`audio\dsp\modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28228)
 
   Destroy modem object, freeing all allocated memory
 
-  **Call shape [`modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8044):**
+  **Call shape [`modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28228):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_destroy(input__q)
@@ -2109,11 +2109,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_465f79a034fa581a).
 
-- [`audio\dsp\modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L8073)
+- [`audio\dsp\modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L28267)
 
   Get number of bits per symbol (bps) of modem object
 
-  **Call shape [`modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L8073):**
+  **Call shape [`modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L28267):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_get_bps(input__q)
@@ -2125,11 +2125,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a821eb9b41dec5bd).
 
-- [`audio\dsp\modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L8028)
+- [`audio\dsp\modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L28212)
 
   Get demodulator error vector magnitude
 
-  **Call shape [`modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L8028):**
+  **Call shape [`modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L28212):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_get_demodulator_evm(input__q)
@@ -2141,11 +2141,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5090fc03d6a72edd).
 
-- [`audio\dsp\modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L8034)
+- [`audio\dsp\modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L28218)
 
   Get demodulator phase error
 
-  **Call shape [`modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L8034):**
+  **Call shape [`modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L28218):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_get_demodulator_phase_error(input__q)
@@ -2157,11 +2157,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7aa78a2832133a0d).
 
-- [`audio\dsp\modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L18737)
+- [`audio\dsp\modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L17882)
 
   Get demodulator's estimated transmit sample
 
-  **Call shape [`modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L18737):**
+  **Call shape [`modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L17882):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_get_demodulator_sample(input__q input__x_hat)
@@ -2173,11 +2173,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f4688b16d6707063).
 
-- [`audio\dsp\modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L8018)
+- [`audio\dsp\modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L28251)
 
   Get modulation scheme of modem object
 
-  **Call shape [`modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L8018):**
+  **Call shape [`modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L28251):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_get_scheme(input__q)
@@ -2189,11 +2189,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_49f5783098ffafa6).
 
-- [`audio\dsp\modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L18752)
+- [`audio\dsp\modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L17897)
 
   Modulate input symbol (bits) and generate output complex sample
 
-  **Call shape [`modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L18752):**
+  **Call shape [`modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L17897):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_modulate(input__q input__s input__y)
@@ -2205,11 +2205,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aff1eeada5c50392).
 
-- [`audio\dsp\modem_print`](../../docs/core_catalog/bindings/audio.lm2#L8050)
+- [`audio\dsp\modem_print`](../../docs/core_catalog/bindings/audio.lm2#L28234)
 
   Print modem status to stdout
 
-  **Call shape [`modem_print`](../../docs/core_catalog/bindings/audio.lm2#L8050):**
+  **Call shape [`modem_print`](../../docs/core_catalog/bindings/audio.lm2#L28234):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_print(input__q)
@@ -2221,11 +2221,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4c82f05011a439d2).
 
-- [`audio\dsp\modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18724)
+- [`audio\dsp\modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L17869)
 
   Recreate modulation scheme, re-allocating memory as necessary
 
-  **Call shape [`modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18724):**
+  **Call shape [`modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L17869):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_recreate(input__q input__scheme)
@@ -2237,11 +2237,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_641a4190453d0cf3).
 
-- [`audio\dsp\modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8057)
+- [`audio\dsp\modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L28241)
 
   Reset internal state of modem object; note that this is only relevant for modulation types that retain an internal state such as LIQUID_MODEM_DPSK4 as most linear modulation types are stateless
 
-  **Call shape [`modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8057):**
+  **Call shape [`modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L28241):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_reset(input__q)
@@ -2253,11 +2253,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9d01ab6582b620db).
 
-- [`audio\dsp\modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8084)
+- [`audio\dsp\modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28288)
 
   Copy object including all internal objects and state
 
-  **Call shape [`modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8084):**
+  **Call shape [`modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28288):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_copy(input__q)
@@ -2269,11 +2269,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_092d0f6edb0b93b9).
 
-- [`audio\dsp\modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L8202)
+- [`audio\dsp\modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28416)
 
   Linear modulator/demodulator (modem) object FIXME: need to point both modem and modemcf pointers to same struct typedef struct MODEM(_s) * MODEM(); Create digital modem object with a particular scheme
 
-  **Call shape [`modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L8202):**
+  **Call shape [`modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28416):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_create(input__scheme)
@@ -2285,11 +2285,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8081a0747d7f5a56).
 
-- [`audio\dsp\modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L24607)
+- [`audio\dsp\modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L22348)
 
   Create linear digital modem object with arbitrary constellation points defined by an external table of symbols. Sample points are provided as complex float pairs and converted internally if needed.
 
-  **Call shape [`modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L24607):**
+  **Call shape [`modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L22348):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_create_arbitrary(input__table input__M)
@@ -2301,11 +2301,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_11f98708d6cac3e8).
 
-- [`audio\dsp\modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L18788)
+- [`audio\dsp\modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17915)
 
   Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it. The output is a hard decision value on the input sample. This is performed efficiently by taking advantage of symmetry on most modulation types. For example, square and rectangular quadrature amplitude modulation with gray coding can use a bisection search independently on its in-phase and quadrature channels. Arbitrary modulation schemes are relatively slow, however, for large modulation types as the demodulator must compute the distance between the received sample and all possible symbols to derive the optimal symbol.
 
-  **Call shape [`modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L18788):**
+  **Call shape [`modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17915):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_demodulate(input__q input__x input__s)
@@ -2317,11 +2317,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_97703d564adb2b09).
 
-- [`audio\dsp\modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L18770)
+- [`audio\dsp\modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L17933)
 
   Demodulate input sample and provide (approximate) log-likelihood ratio (LLR, soft bits) as an output. Similarly to the hard-decision demodulation method, this is computed efficiently for most modulation types.
 
-  **Call shape [`modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L18770):**
+  **Call shape [`modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L17933):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_demodulate_soft(input__q input__x input__s input__soft_bits)
@@ -2333,11 +2333,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_233bfe7316b08a7f).
 
-- [`audio\dsp\modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8120)
+- [`audio\dsp\modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28314)
 
   Destroy modem object, freeing all allocated memory
 
-  **Call shape [`modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8120):**
+  **Call shape [`modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28314):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_destroy(input__q)
@@ -2349,11 +2349,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_960e8ad2d18e71e3).
 
-- [`audio\dsp\modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L8149)
+- [`audio\dsp\modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L28353)
 
   Get number of bits per symbol (bps) of modem object
 
-  **Call shape [`modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L8149):**
+  **Call shape [`modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L28353):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_get_bps(input__q)
@@ -2365,11 +2365,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e19bca473a17a08a).
 
-- [`audio\dsp\modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L8104)
+- [`audio\dsp\modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L28298)
 
   Get demodulator error vector magnitude
 
-  **Call shape [`modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L8104):**
+  **Call shape [`modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L28298):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_get_demodulator_evm(input__q)
@@ -2381,11 +2381,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_871b86e05993e54a).
 
-- [`audio\dsp\modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L8110)
+- [`audio\dsp\modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L28304)
 
   Get demodulator phase error
 
-  **Call shape [`modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L8110):**
+  **Call shape [`modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L28304):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_get_demodulator_phase_error(input__q)
@@ -2397,11 +2397,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8690fc66cd27d71e).
 
-- [`audio\dsp\modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L18814)
+- [`audio\dsp\modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L17959)
 
   Get demodulator's estimated transmit sample
 
-  **Call shape [`modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L18814):**
+  **Call shape [`modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L17959):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_get_demodulator_sample(input__q input__x_hat)
@@ -2413,11 +2413,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eab5b8ad7cecb171).
 
-- [`audio\dsp\modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L8094)
+- [`audio\dsp\modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L28337)
 
   Get modulation scheme of modem object
 
-  **Call shape [`modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L8094):**
+  **Call shape [`modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L28337):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_get_scheme(input__q)
@@ -2429,11 +2429,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d88c436978ad40d3).
 
-- [`audio\dsp\modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L18829)
+- [`audio\dsp\modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L17974)
 
   Modulate input symbol (bits) and generate output complex sample
 
-  **Call shape [`modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L18829):**
+  **Call shape [`modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L17974):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_modulate(input__q input__s input__y)
@@ -2445,11 +2445,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3b422854f6e04eff).
 
-- [`audio\dsp\modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L8126)
+- [`audio\dsp\modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28320)
 
   Print modem status to stdout
 
-  **Call shape [`modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L8126):**
+  **Call shape [`modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28320):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_print(input__q)
@@ -2461,11 +2461,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1f714d38b2542c17).
 
-- [`audio\dsp\modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18801)
+- [`audio\dsp\modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L17946)
 
   Recreate modulation scheme, re-allocating memory as necessary
 
-  **Call shape [`modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18801):**
+  **Call shape [`modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L17946):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_recreate(input__q input__scheme)
@@ -2477,11 +2477,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f3aa22456b1302e5).
 
-- [`audio\dsp\modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8133)
+- [`audio\dsp\modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28327)
 
   Reset internal state of modem object; note that this is only relevant for modulation types that retain an internal state such as LIQUID_MODEM_DPSK4 as most linear modulation types are stateless
 
-  **Call shape [`modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8133):**
+  **Call shape [`modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28327):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_reset(input__q)
@@ -2502,11 +2502,11 @@ Convert symbols to signals and recover symbols from received signals.
 | `_k`, `_m`, `_beta`, `_bps`, `_h`, `_type`, `_ftype`, `_cpfsk_type` | Reference-shaping parameters: samples per symbol, delay, roll-off, bit width and modulation type. |
 | `_callback`, `_context` | Detection callback and user data. |
 
-- [`audio\dsp\qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L18577)
+- [`audio\dsp\qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L23358)
 
   create detector from sequence of CP-FSK symbols (assuming one bit/symbol)
 
-  **Call shape [`qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L18577):**
+  **Call shape [`qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L23358):**
 
   ```lm2
   audio\dsp\liquid_dsp\qdetector_cccf_create_cpfsk(input__sequence input__sequence_len input__bps input__h input__k input__m input__beta input__type)
@@ -2518,11 +2518,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f4883924e8ef4a03).
 
-- [`audio\dsp\qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18510)
+- [`audio\dsp\qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L23400)
 
   create detector from sequence of GMSK symbols
 
-  **Call shape [`qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18510):**
+  **Call shape [`qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L23400):**
 
   ```lm2
   audio\dsp\liquid_dsp\qdetector_cccf_create_gmsk(input__sequence input__sequence_len input__k input__m input__beta)
@@ -2534,11 +2534,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dca768f913b14233).
 
-- [`audio\dsp\qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L18472)
+- [`audio\dsp\qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L23185)
 
   create detector with sequence of CP-FSK symbols
 
-  **Call shape [`qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L18472):**
+  **Call shape [`qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L23185):**
 
   ```lm2
   audio\dsp\liquid_dsp\qdsync_cccf_create_cpfsk(input__seq input__seq_len input__ftype input__bps input__h input__k input__m input__beta input__cpfsk_type input__callback input__context)
@@ -2560,11 +2560,11 @@ Convert symbols to signals and recover symbols from received signals.
 | `_frame`, `_syms`, `_bits`, `_symbol` | Encoded frame, symbol array or bits for the selected processing stage. |
 | `_check`, `_fec0`, `_fec1`, `_ms` | Integrity check, inner/outer FEC and modulation scheme. |
 
-- [`audio\dsp\qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L20149)
+- [`audio\dsp\qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L19302)
 
   Configure object with particular parameters LIQUID_FEC_GOLAY2412
 
-  **Call shape [`qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L20149):**
+  **Call shape [`qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L19302):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_configure(input__q input__payload_len input__check input__fec0 input__fec1 input__ms)
@@ -2576,11 +2576,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_59a99334ae7e0444).
 
-- [`audio\dsp\qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L9304)
+- [`audio\dsp\qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L29937)
 
   Copy object including all internal objects and state
 
-  **Call shape [`qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L9304):**
+  **Call shape [`qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L29937):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_copy(input__q)
@@ -2600,11 +2600,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e419a2780e328a3).
 
-- [`audio\dsp\qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L20119)
+- [`audio\dsp\qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L19228)
 
   decode packet from modulated frame samples, returning flag if CRC passed using hard-decision decoding _return : flag indicating if data integrity check passed
 
-  **Call shape [`qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L20119):**
+  **Call shape [`qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L19228):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_decode(input__q input__frame input__payload)
@@ -2616,11 +2616,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_064824e0a5f84d5b).
 
-- [`audio\dsp\qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L20074)
+- [`audio\dsp\qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L19266)
 
   decode packet from demodulated frame bits (soft-decision decoding)
 
-  **Call shape [`qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L20074):**
+  **Call shape [`qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L19266):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_decode_bits(input__q input__bits input__payload)
@@ -2632,11 +2632,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_185ca446fc739c06).
 
-- [`audio\dsp\qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L20128)
+- [`audio\dsp\qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L19237)
 
   decode packet from modulated frame samples, returning flag if CRC passed using soft-decision decoding _return : flag indicating if data integrity check passed
 
-  **Call shape [`qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L20128):**
+  **Call shape [`qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L19237):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_decode_soft(input__q input__frame input__payload)
@@ -2648,11 +2648,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_93729b02c5543e32).
 
-- [`audio\dsp\qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L20103)
+- [`audio\dsp\qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L19251)
 
   Decode entire packet, assuming that entire frame has been received. _return : flag indicating if data integrity check passed
 
-  **Call shape [`qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L20103):**
+  **Call shape [`qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L19251):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_decode_soft_payload(input__q input__payload)
@@ -2664,11 +2664,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_149980805048cc4a).
 
-- [`audio\dsp\qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L20029)
+- [`audio\dsp\qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L19212)
 
   decode symbol from modulated frame samples, returning flag if all symbols received _return : flag indicating if all symbols were received
 
-  **Call shape [`qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L20029):**
+  **Call shape [`qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L19212):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_decode_soft_sym(input__q input__symbol)
@@ -2680,11 +2680,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_330d51cd3e94a8ef).
 
-- [`audio\dsp\qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L20089)
+- [`audio\dsp\qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L19281)
 
   decode packet from demodulated frame symbol indices (hard-decision decoding) [size: frame_len x 1] _return : flag indicating if data integrity check passed
 
-  **Call shape [`qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L20089):**
+  **Call shape [`qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L19281):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_decode_syms(input__q input__syms input__payload)
@@ -2696,11 +2696,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1913b8cd7841c474).
 
-- [`audio\dsp\qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9330)
+- [`audio\dsp\qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29963)
 
   Destroy object, freeing all allocated memory
 
-  **Call shape [`qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9330):**
+  **Call shape [`qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29963):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_destroy(input__q)
@@ -2712,11 +2712,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3b9f2d008344dac5).
 
-- [`audio\dsp\qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L20059)
+- [`audio\dsp\qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L19183)
 
   encode and modulate packet into modulated frame samples
 
-  **Call shape [`qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L20059):**
+  **Call shape [`qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L19183):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_encode(input__q input__payload input__frame)
@@ -2728,11 +2728,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e44fc4a4e79a2198).
 
-- [`audio\dsp\qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L20044)
+- [`audio\dsp\qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L19198)
 
   encode packet into un-modulated frame symbol indices
 
-  **Call shape [`qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L20044):**
+  **Call shape [`qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L19198):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_encode_syms(input__q input__payload input__syms)
@@ -2744,11 +2744,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7110eca7463e597d).
 
-- [`audio\dsp\qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L9352)
+- [`audio\dsp\qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L29985)
 
   Get data integrity check, e.g. LIQUID_CRC_32
 
-  **Call shape [`qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L9352):**
+  **Call shape [`qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L29985):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_crc(input__q)
@@ -2760,11 +2760,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_936f57fd3d850f42).
 
-- [`audio\dsp\qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L9314)
+- [`audio\dsp\qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L29947)
 
   Get demodulator error-vector magnitude after frame was received
 
-  **Call shape [`qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L9314):**
+  **Call shape [`qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L29947):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_evm(input__q)
@@ -2776,11 +2776,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_29dd4a71316ef4bd).
 
-- [`audio\dsp\qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L9320)
+- [`audio\dsp\qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L29953)
 
   Get demodulator phase error (instantaneous) [radians]
 
-  **Call shape [`qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L9320):**
+  **Call shape [`qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L29953):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_phase_error(input__q)
@@ -2792,11 +2792,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0a3fe1ce398d90f0).
 
-- [`audio\dsp\qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L9358)
+- [`audio\dsp\qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L29991)
 
   Get inner forward error-correction scheme, e.g. LIQUID_GOLAY_2412
 
-  **Call shape [`qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L9358):**
+  **Call shape [`qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L29991):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_fec0(input__q)
@@ -2808,11 +2808,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9ddd3148624240e2).
 
-- [`audio\dsp\qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L9364)
+- [`audio\dsp\qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L29997)
 
   Get outer forward error-correction scheme, e.g. LIQUID_GOLAY_2412
 
-  **Call shape [`qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L9364):**
+  **Call shape [`qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L29997):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_fec1(input__q)
@@ -2824,11 +2824,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cc04259f49d73ab8).
 
-- [`audio\dsp\qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9370)
+- [`audio\dsp\qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30003)
 
   Get length of encoded frame in symbols
 
-  **Call shape [`qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9370):**
+  **Call shape [`qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30003):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(input__q)
@@ -2840,11 +2840,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3c8337971b91aafc).
 
-- [`audio\dsp\qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L9376)
+- [`audio\dsp\qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L30009)
 
   Get modulation scheme, e.g. LIQUID_MODEM_QPSK
 
-  **Call shape [`qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L9376):**
+  **Call shape [`qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L30009):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_modscheme(input__q)
@@ -2856,11 +2856,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3f6d27ca2f226ec2).
 
-- [`audio\dsp\qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L9382)
+- [`audio\dsp\qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L30015)
 
   Get unencoded/decoded payload length (bytes)
 
-  **Call shape [`qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L9382):**
+  **Call shape [`qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L30015):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_payload_len(input__q)
@@ -2872,11 +2872,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4ba17ea0dd795b89).
 
-- [`audio\dsp\qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L9336)
+- [`audio\dsp\qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L29969)
 
   Print modem status to stdout
 
-  **Call shape [`qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L9336):**
+  **Call shape [`qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L29969):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_print(input__q)
@@ -2888,11 +2888,11 @@ Convert symbols to signals and recover symbols from received signals.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a4e00fe735d5f5c2).
 
-- [`audio\dsp\qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9342)
+- [`audio\dsp\qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L29975)
 
   Reset internal state of modem object
 
-  **Call shape [`qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9342):**
+  **Call shape [`qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L29975):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_reset(input__q)

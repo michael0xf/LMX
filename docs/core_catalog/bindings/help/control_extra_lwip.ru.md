@@ -13,17 +13,19 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором запускается клиент acd |
-| `acd` | `c.lmx_control_extra_lwip_struct_acd_4a40634902` | модуль acd, который нужно добавить в список |
-| `acd_conflict_callback` | `c.acd_conflict_callback_t` | callback, который будет вызван, когда доступна информация о конфликте |
+| `netif` | `@struct_netif` | сетевой интерфейс, на котором запускается клиент acd |
+| `acd` | `@struct_acd` | модуль acd, который нужно добавить в список |
+| `acd_conflict_callback` | `acd_conflict_callback_t` | callback, который будет вызван, когда доступна информация о конфликте |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t acd_add ( struct netif * netif , struct acd * acd , acd_conflict_callback_t acd_conflict_callback )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`acd_add`](../net.lm2#L17722):**
+**Форма вызова [`acd_add`](../net.lm2#L21516):**
 
 ```lm2
 net\lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
@@ -41,8 +43,8 @@ net\lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс для обработки переменного тока |
-| `hdr` | `c.lmx_control_extra_lwip_struct_etharp_hdr_098fa58d91` | Входящий packet ARP |
+| `netif` | `@struct_netif` | сетевой интерфейс для обработки переменного тока |
+| `hdr` | `@struct_etharp_hdr` | Входящий packet ARP |
 
 ```c
 void acd_arp_reply ( struct netif * netif , struct etharp_hdr * hdr )
@@ -50,9 +52,9 @@ void acd_arp_reply ( struct netif * netif , struct etharp_hdr * hdr )
 
 Обрабатывает каждый входящий packet ARP, вызываемый etharp_input().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`acd_arp_reply`](../net.lm2#L18047):**
+**Форма вызова [`acd_arp_reply`](../net.lm2#L21575):**
 
 ```lm2
 net\lwip\acd_arp_reply(input_netif input_hdr)
@@ -70,17 +72,17 @@ net\lwip\acd_arp_reply(input_netif input_hdr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором меняется адрес |
-| `old_addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | старый IP-адрес |
-| `new_addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | новый IP-адрес |
+| `netif` | `@struct_netif` | сетевой интерфейс, на котором меняется адрес |
+| `old_addr` | `@const_ip_addr_t` | старый IP-адрес |
+| `new_addr` | `@const_ip_addr_t` | новый IP-адрес |
 
 ```c
 void acd_netif_ip_addr_changed ( struct netif * netif , const ip_addr_t * old_addr , const ip_addr_t * new_addr )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`acd_netif_ip_addr_changed`](../net.lm2#L17694):**
+**Форма вызова [`acd_netif_ip_addr_changed`](../net.lm2#L21473):**
 
 ```lm2
 net\lwip\acd_netif_ip_addr_changed(input_netif input_old_addr input_new_addr)
@@ -98,15 +100,15 @@ net\lwip\acd_netif_ip_addr_changed(input_netif input_old_addr input_new_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс для информирования клиентов ACD |
+| `netif` | `@struct_netif` | сетевой интерфейс для информирования клиентов ACD |
 
 ```c
 void acd_network_changed_link_down ( struct netif * netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`acd_network_changed_link_down`](../net.lm2#L15797):**
+**Форма вызова [`acd_network_changed_link_down`](../net.lm2#L24501):**
 
 ```lm2
 net\lwip\acd_network_changed_link_down(input_netif)
@@ -124,16 +126,16 @@ net\lwip\acd_network_changed_link_down(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, из которого нужно удалить клиент acd |
-| `acd` | `c.lmx_control_extra_lwip_struct_acd_4a40634902` | модуль acd нужно удалить из списка |
+| `netif` | `@struct_netif` | сетевой интерфейс, из которого нужно удалить клиент acd |
+| `acd` | `@struct_acd` | модуль acd нужно удалить из списка |
 
 ```c
 void acd_remove ( struct netif * netif , struct acd * acd )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`acd_remove`](../net.lm2#L17883):**
+**Форма вызова [`acd_remove`](../net.lm2#L21502):**
 
 ```lm2
 net\lwip\acd_remove(input_netif input_acd)
@@ -151,17 +153,19 @@ net\lwip\acd_remove(input_netif input_acd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором запускается клиент acd |
-| `acd` | `c.lmx_control_extra_lwip_struct_acd_4a40634902` | модуль acd для начала |
-| `ipaddr` | `c.ip4_addr_t` | IP-адрес для выполнения acd |
+| `netif` | `@struct_netif` | сетевой интерфейс, на котором запускается клиент acd |
+| `acd` | `@struct_acd` | модуль acd для начала |
+| `ipaddr` | `ip4_addr_t` | IP-адрес для выполнения acd |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t acd_start ( struct netif * netif , struct acd * acd , ip4_addr_t ipaddr )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`acd_start`](../net.lm2#L17708):**
+**Форма вызова [`acd_start`](../net.lm2#L21530):**
 
 ```lm2
 net\lwip\acd_start(input_netif input_acd input_ipaddr)
@@ -179,15 +183,17 @@ net\lwip\acd_start(input_netif input_acd input_ipaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acd` | `c.lmx_control_extra_lwip_struct_acd_4a40634902` | модуль acd для остановки |
+| `acd` | `@struct_acd` | модуль acd для остановки |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t acd_stop ( struct acd * acd )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`acd_stop`](../net.lm2#L15527):**
+**Форма вызова [`acd_stop`](../net.lm2#L24231):**
 
 ```lm2
 net\lwip\acd_stop(input_acd)
@@ -211,9 +217,9 @@ void acd_tmr ( void )
 
 Должен вызываться в цикле каждые ACD_TMR_INTERVAL миллисекунды.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`acd_tmr`](../net.lm2#L20716):**
+**Форма вызова [`acd_tmr`](../net.lm2#L23772):**
 
 ```lm2
 net\lwip\acd_tmr()
@@ -231,15 +237,15 @@ net\lwip\acd_tmr()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
 
 ```c
 void altcp_abort ( struct altcp_pcb * conn )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_abort`](../net.lm2#L15605):**
+**Форма вызова [`altcp_abort`](../net.lm2#L24309):**
 
 ```lm2
 net\lwip\altcp_abort(input_conn)
@@ -259,16 +265,16 @@ net\lwip\altcp_abort(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
-| `accept` | `c.altcp_accept_fn` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+| `accept` | `altcp_accept_fn` | — |
 
 ```c
 void altcp_accept ( struct altcp_pcb * conn , altcp_accept_fn accept )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_accept`](../net.lm2#L17038):**
+**Форма вызова [`altcp_accept`](../net.lm2#L20510):**
 
 ```lm2
 net\lwip\altcp_accept(input_conn input_accept)
@@ -288,16 +294,16 @@ net\lwip\altcp_accept(input_conn input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
 | `arg` | `@` | — |
 
 ```c
 void altcp_arg ( struct altcp_pcb * conn , void * arg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_arg`](../net.lm2#L17269):**
+**Форма вызова [`altcp_arg`](../net.lm2#L20636):**
 
 ```lm2
 net\lwip\altcp_arg(input_conn input_arg)
@@ -317,17 +323,19 @@ net\lwip\altcp_arg(input_conn input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
-| `port` | `c.u16_t` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+| `ipaddr` | `@const_ip_addr_t` | — |
+| `port` | `u16_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t altcp_bind ( struct altcp_pcb * conn , const ip_addr_t * ipaddr , u16_t port )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`altcp_bind`](../net.lm2#L17137):**
+**Форма вызова [`altcp_bind`](../net.lm2#L20650):**
 
 ```lm2
 net\lwip\altcp_bind(input_conn input_ipaddr input_port)
@@ -347,15 +355,17 @@ net\lwip\altcp_bind(input_conn input_ipaddr input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t altcp_close ( struct altcp_pcb * conn )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`altcp_close`](../net.lm2#L15546):**
+**Форма вызова [`altcp_close`](../net.lm2#L24259):**
 
 ```lm2
 net\lwip\altcp_close(input_conn)
@@ -375,18 +385,20 @@ net\lwip\altcp_close(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
-| `port` | `c.u16_t` | — |
-| `connected` | `c.altcp_connected_fn` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+| `ipaddr` | `@const_ip_addr_t` | — |
+| `port` | `u16_t` | — |
+| `connected` | `altcp_connected_fn` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t altcp_connect ( struct altcp_pcb * conn , const ip_addr_t * ipaddr , u16_t port , altcp_connected_fn connected )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`altcp_connect`](../net.lm2#L17123):**
+**Форма вызова [`altcp_connect`](../net.lm2#L20666):**
 
 ```lm2
 net\lwip\altcp_connect(input_conn input_ipaddr input_port input_connected)
@@ -406,15 +418,17 @@ net\lwip\altcp_connect(input_conn input_ipaddr input_port input_connected)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+
+**Тип результата LMX:** `enum_tcp_state`.
 
 ```c
 enum tcp_state altcp_dbg_get_tcp_state ( struct altcp_pcb * conn )
 ```
 
-**Native result:** `enum tcp_state`.
+**Нативный результат:** `enum tcp_state`.
 
-**Форма вызова [`altcp_dbg_get_tcp_state`](../net.lm2#L15560):**
+**Форма вызова [`altcp_dbg_get_tcp_state`](../net.lm2#L24250):**
 
 ```lm2
 net\lwip\altcp_dbg_get_tcp_state(input_conn)
@@ -434,16 +448,16 @@ net\lwip\altcp_dbg_get_tcp_state(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
-| `err` | `c.altcp_err_fn` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+| `err` | `altcp_err_fn` | — |
 
 ```c
 void altcp_err ( struct altcp_pcb * conn , altcp_err_fn err )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_err`](../net.lm2#L17049):**
+**Форма вызова [`altcp_err`](../net.lm2#L20521):**
 
 ```lm2
 net\lwip\altcp_err(input_conn input_err)
@@ -463,16 +477,18 @@ net\lwip\altcp_err(input_conn input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
 | `local` | `int` | — |
+
+**Тип результата LMX:** `@ip_addr_t`.
 
 ```c
 ip_addr_t * altcp_get_ip ( struct altcp_pcb * conn , int local )
 ```
 
-**Native result:** `ip_addr_t *`.
+**Нативный результат:** `ip_addr_t *`.
 
-**Форма вызова [`altcp_get_ip`](../net.lm2#L17228):**
+**Форма вызова [`altcp_get_ip`](../net.lm2#L20584):**
 
 ```lm2
 net\lwip\altcp_get_ip(input_conn input_local)
@@ -492,16 +508,18 @@ net\lwip\altcp_get_ip(input_conn input_local)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
 | `local` | `int` | — |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t altcp_get_port ( struct altcp_pcb * conn , int local )
 ```
 
-**Native result:** `u16_t`.
+**Нативный результат:** `u16_t`.
 
-**Форма вызова [`altcp_get_port`](../net.lm2#L17217):**
+**Форма вызова [`altcp_get_port`](../net.lm2#L20595):**
 
 ```lm2
 net\lwip\altcp_get_port(input_conn input_local)
@@ -521,18 +539,20 @@ net\lwip\altcp_get_port(input_conn input_local)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
 | `local` | `int` | — |
-| `addr` | `@c.ip_addr_t` | — |
-| `port` | `@c.u16_t` | — |
+| `addr` | `@ip_addr_t` | — |
+| `port` | `@u16_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t altcp_get_tcp_addrinfo ( struct altcp_pcb * conn , int local , ip_addr_t * addr , u16_t * port )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`altcp_get_tcp_addrinfo`](../net.lm2#L17258):**
+**Форма вызова [`altcp_get_tcp_addrinfo`](../net.lm2#L20625):**
 
 ```lm2
 net\lwip\altcp_get_tcp_addrinfo(input_conn input_local input_addr input_port)
@@ -552,15 +572,15 @@ net\lwip\altcp_get_tcp_addrinfo(input_conn input_local input_addr input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
 
 ```c
 void altcp_keepalive_disable ( struct altcp_pcb * conn )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_keepalive_disable`](../net.lm2#L15610):**
+**Форма вызова [`altcp_keepalive_disable`](../net.lm2#L24314):**
 
 ```lm2
 net\lwip\altcp_keepalive_disable(input_conn)
@@ -580,18 +600,18 @@ net\lwip\altcp_keepalive_disable(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
-| `idle` | `c.u32_t` | — |
-| `intvl` | `c.u32_t` | — |
-| `count` | `c.u32_t` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+| `idle` | `u32_t` | — |
+| `intvl` | `u32_t` | — |
+| `count` | `u32_t` | — |
 
 ```c
 void altcp_keepalive_enable ( struct altcp_pcb * conn , u32_t idle , u32_t intvl , u32_t count )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_keepalive_enable`](../net.lm2#L17179):**
+**Форма вызова [`altcp_keepalive_enable`](../net.lm2#L20715):**
 
 ```lm2
 net\lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
@@ -611,9 +631,11 @@ net\lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
-| `backlog` | `c.u8_t` | — |
-| `err` | `@c.err_t` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+| `backlog` | `u8_t` | — |
+| `err` | `@err_t` | — |
+
+**Тип результата LMX:** `@struct_altcp_pcb`.
 
 ```c
 struct altcp_pcb * altcp_listen_with_backlog_and_err ( struct altcp_pcb * conn , u8_t backlog , err_t * err )
@@ -621,9 +643,9 @@ struct altcp_pcb * altcp_listen_with_backlog_and_err ( struct altcp_pcb * conn ,
 
 вернуть conn для совместимости исходного кода только с callback tcp API
 
-**Native result:** `struct altcp_pcb *`.
+**Нативный результат:** `struct altcp_pcb *`.
 
-**Форма вызова [`altcp_listen_with_backlog_and_err`](../net.lm2#L17205):**
+**Форма вызова [`altcp_listen_with_backlog_and_err`](../net.lm2#L20741):**
 
 ```lm2
 net\lwip\altcp_listen_with_backlog_and_err(input_conn input_backlog input_err)
@@ -641,15 +663,17 @@ net\lwip\altcp_listen_with_backlog_and_err(input_conn input_backlog input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t altcp_mss ( struct altcp_pcb * conn )
 ```
 
-**Native result:** `u16_t`.
+**Нативный результат:** `u16_t`.
 
-**Форма вызова [`altcp_mss`](../net.lm2#L15569):**
+**Форма вызова [`altcp_mss`](../net.lm2#L24291):**
 
 ```lm2
 net\lwip\altcp_mss(input_conn)
@@ -669,15 +693,15 @@ net\lwip\altcp_mss(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
 
 ```c
 void altcp_nagle_disable ( struct altcp_pcb * conn )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_nagle_disable`](../net.lm2#L15615):**
+**Форма вызова [`altcp_nagle_disable`](../net.lm2#L24319):**
 
 ```lm2
 net\lwip\altcp_nagle_disable(input_conn)
@@ -697,15 +721,17 @@ net\lwip\altcp_nagle_disable(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int altcp_nagle_disabled ( struct altcp_pcb * conn )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`altcp_nagle_disabled`](../net.lm2#L15588):**
+**Форма вызова [`altcp_nagle_disabled`](../net.lm2#L24273):**
 
 ```lm2
 net\lwip\altcp_nagle_disabled(input_conn)
@@ -725,15 +751,15 @@ net\lwip\altcp_nagle_disabled(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
 
 ```c
 void altcp_nagle_enable ( struct altcp_pcb * conn )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_nagle_enable`](../net.lm2#L15620):**
+**Форма вызова [`altcp_nagle_enable`](../net.lm2#L24324):**
 
 ```lm2
 net\lwip\altcp_nagle_enable(input_conn)
@@ -753,15 +779,17 @@ net\lwip\altcp_nagle_enable(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `allocator` | `@c.altcp_allocator_t` | — |
+| `allocator` | `@altcp_allocator_t` | — |
+
+**Тип результата LMX:** `@struct_altcp_pcb`.
 
 ```c
 struct altcp_pcb * altcp_new ( altcp_allocator_t * allocator )
 ```
 
-**Native result:** `struct altcp_pcb *`.
+**Нативный результат:** `struct altcp_pcb *`.
 
-**Форма вызова [`altcp_new`](../net.lm2#L20935):**
+**Форма вызова [`altcp_new`](../net.lm2#L24021):**
 
 ```lm2
 net\lwip\altcp_new(input_allocator)
@@ -781,15 +809,17 @@ net\lwip\altcp_new(input_allocator)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `allocator` | `@c.altcp_allocator_t` | — |
+| `allocator` | `@altcp_allocator_t` | — |
+
+**Тип результата LMX:** `@struct_altcp_pcb`.
 
 ```c
 struct altcp_pcb * altcp_new_ip6 ( altcp_allocator_t * allocator )
 ```
 
-**Native result:** `struct altcp_pcb *`.
+**Нативный результат:** `struct altcp_pcb *`.
 
-**Форма вызова [`altcp_new_ip6`](../net.lm2#L20940):**
+**Форма вызова [`altcp_new_ip6`](../net.lm2#L24026):**
 
 ```lm2
 net\lwip\altcp_new_ip6(input_allocator)
@@ -809,8 +839,10 @@ net\lwip\altcp_new_ip6(input_allocator)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `allocator` | `@c.altcp_allocator_t` | function распределения и argument |
-| `ip_type` | `c.u8_t` | IP версия печатной платы (`lwip_ip_addr_type`) |
+| `allocator` | `@altcp_allocator_t` | function распределения и argument |
+| `ip_type` | `u8_t` | IP версия печатной платы (`lwip_ip_addr_type`) |
+
+**Тип результата LMX:** `@struct_altcp_pcb`.
 
 ```c
 struct altcp_pcb * altcp_new_ip_type ( altcp_allocator_t * allocator , u8_t ip_type )
@@ -818,7 +850,7 @@ struct altcp_pcb * altcp_new_ip_type ( altcp_allocator_t * allocator , u8_t ip_t
 
 **Результат:** новый altcp_pcb или NULL при ошибке
 
-**Форма вызова [`altcp_new_ip_type`](../net.lm2#L20461):**
+**Форма вызова [`altcp_new_ip_type`](../net.lm2#L20186):**
 
 ```lm2
 net\lwip\altcp_new_ip_type(input_allocator input_ip_type)
@@ -836,15 +868,17 @@ net\lwip\altcp_new_ip_type(input_allocator input_ip_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t altcp_output ( struct altcp_pcb * conn )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`altcp_output`](../net.lm2#L15551):**
+**Форма вызова [`altcp_output`](../net.lm2#L24264):**
 
 ```lm2
 net\lwip\altcp_output(input_conn)
@@ -864,17 +898,17 @@ net\lwip\altcp_output(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
-| `poll` | `c.altcp_poll_fn` | — |
-| `interval` | `c.u8_t` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+| `poll` | `altcp_poll_fn` | — |
+| `interval` | `u8_t` | — |
 
 ```c
 void altcp_poll ( struct altcp_pcb * conn , altcp_poll_fn poll , u8_t interval )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_poll`](../net.lm2#L17062):**
+**Форма вызова [`altcp_poll`](../net.lm2#L20534):**
 
 ```lm2
 net\lwip\altcp_poll(input_conn input_poll input_interval)
@@ -894,16 +928,16 @@ net\lwip\altcp_poll(input_conn input_poll input_interval)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
-| `recv` | `c.altcp_recv_fn` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+| `recv` | `altcp_recv_fn` | — |
 
 ```c
 void altcp_recv ( struct altcp_pcb * conn , altcp_recv_fn recv )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_recv`](../net.lm2#L17073):**
+**Форма вызова [`altcp_recv`](../net.lm2#L20545):**
 
 ```lm2
 net\lwip\altcp_recv(input_conn input_recv)
@@ -923,16 +957,16 @@ net\lwip\altcp_recv(input_conn input_recv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
-| `len` | `c.u16_t` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+| `len` | `u16_t` | — |
 
 ```c
 void altcp_recved ( struct altcp_pcb * conn , u16_t len )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_recved`](../net.lm2#L17164):**
+**Форма вызова [`altcp_recved`](../net.lm2#L20700):**
 
 ```lm2
 net\lwip\altcp_recved(input_conn input_len)
@@ -952,16 +986,16 @@ net\lwip\altcp_recved(input_conn input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
-| `sent` | `c.altcp_sent_fn` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+| `sent` | `altcp_sent_fn` | — |
 
 ```c
 void altcp_sent ( struct altcp_pcb * conn , altcp_sent_fn sent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_sent`](../net.lm2#L17084):**
+**Форма вызова [`altcp_sent`](../net.lm2#L20556):**
 
 ```lm2
 net\lwip\altcp_sent(input_conn input_sent)
@@ -981,16 +1015,16 @@ net\lwip\altcp_sent(input_conn input_sent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
-| `prio` | `c.u8_t` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+| `prio` | `u8_t` | — |
 
 ```c
 void altcp_setprio ( struct altcp_pcb * conn , u8_t prio )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_setprio`](../net.lm2#L17190):**
+**Форма вызова [`altcp_setprio`](../net.lm2#L20726):**
 
 ```lm2
 net\lwip\altcp_setprio(input_conn input_prio)
@@ -1010,17 +1044,19 @@ net\lwip\altcp_setprio(input_conn input_prio)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
 | `shut_rx` | `int` | — |
 | `shut_tx` | `int` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t altcp_shutdown ( struct altcp_pcb * conn , int shut_rx , int shut_tx )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`altcp_shutdown`](../net.lm2#L17242):**
+**Форма вызова [`altcp_shutdown`](../net.lm2#L20609):**
 
 ```lm2
 net\lwip\altcp_shutdown(input_conn input_shut_rx input_shut_tx)
@@ -1040,15 +1076,17 @@ net\lwip\altcp_shutdown(input_conn input_shut_rx input_shut_tx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t altcp_sndbuf ( struct altcp_pcb * conn )
 ```
 
-**Native result:** `u16_t`.
+**Нативный результат:** `u16_t`.
 
-**Форма вызова [`altcp_sndbuf`](../net.lm2#L15574):**
+**Форма вызова [`altcp_sndbuf`](../net.lm2#L24296):**
 
 ```lm2
 net\lwip\altcp_sndbuf(input_conn)
@@ -1068,15 +1106,17 @@ net\lwip\altcp_sndbuf(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t altcp_sndqueuelen ( struct altcp_pcb * conn )
 ```
 
-**Native result:** `u16_t`.
+**Нативный результат:** `u16_t`.
 
-**Форма вызова [`altcp_sndqueuelen`](../net.lm2#L15579):**
+**Форма вызова [`altcp_sndqueuelen`](../net.lm2#L24301):**
 
 ```lm2
 net\lwip\altcp_sndqueuelen(input_conn)
@@ -1097,7 +1137,9 @@ net\lwip\altcp_sndqueuelen(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg` | `@` | — |
-| `ip_type` | `c.u8_t` | — |
+| `ip_type` | `u8_t` | — |
+
+**Тип результата LMX:** `@struct_altcp_pcb`.
 
 ```c
 struct altcp_pcb * altcp_tcp_alloc ( void * arg , u8_t ip_type )
@@ -1107,9 +1149,9 @@ function allocator altcp_tcp соответствует `altcp_allocator_t` / `a
 
 pointer arg не используется для TCP.
 
-**Native result:** `struct altcp_pcb *`.
+**Нативный результат:** `struct altcp_pcb *`.
 
-**Форма вызова [`altcp_tcp_alloc`](../net.lm2#L20441):**
+**Форма вызова [`altcp_tcp_alloc`](../net.lm2#L20166):**
 
 ```lm2
 net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
@@ -1127,15 +1169,17 @@ net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip_type` | `c.u8_t` | — |
+| `ip_type` | `u8_t` | — |
+
+**Тип результата LMX:** `@struct_altcp_pcb`.
 
 ```c
 struct altcp_pcb * altcp_tcp_new_ip_type ( u8_t ip_type )
 ```
 
-**Native result:** `struct altcp_pcb *`.
+**Нативный результат:** `struct altcp_pcb *`.
 
-**Форма вызова [`altcp_tcp_new_ip_type`](../net.lm2#L16315):**
+**Форма вызова [`altcp_tcp_new_ip_type`](../net.lm2#L25620):**
 
 ```lm2
 net\lwip\altcp_tcp_new_ip_type(input_ip_type)
@@ -1155,15 +1199,17 @@ net\lwip\altcp_tcp_new_ip_type(input_ip_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tpcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | — |
+| `tpcb` | `@struct_tcp_pcb` | — |
+
+**Тип результата LMX:** `@struct_altcp_pcb`.
 
 ```c
 struct altcp_pcb * altcp_tcp_wrap ( struct tcp_pcb * tpcb )
 ```
 
-**Native result:** `struct altcp_pcb *`.
+**Нативный результат:** `struct altcp_pcb *`.
 
-**Форма вызова [`altcp_tcp_wrap`](../net.lm2#L16109):**
+**Форма вызова [`altcp_tcp_wrap`](../net.lm2#L24813):**
 
 ```lm2
 net\lwip\altcp_tcp_wrap(input_tpcb)
@@ -1184,7 +1230,9 @@ net\lwip\altcp_tcp_wrap(input_tpcb)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg` | `@` | — |
-| `ip_type` | `c.u8_t` | — |
+| `ip_type` | `u8_t` | — |
+
+**Тип результата LMX:** `@struct_altcp_pcb`.
 
 ```c
 struct altcp_pcb * altcp_tls_alloc ( void * arg , u8_t ip_type )
@@ -1194,9 +1242,9 @@ altcp_allocator_t / `altcp_new`. 'arg'  должен содержать стру
 
 Эта стандартная function allocator создает плату altcp для TLS поверх TCP.
 
-**Native result:** `struct altcp_pcb *`.
+**Нативный результат:** `struct altcp_pcb *`.
 
-**Форма вызова [`altcp_tls_alloc`](../net.lm2#L20448):**
+**Форма вызова [`altcp_tls_alloc`](../net.lm2#L20173):**
 
 ```lm2
 net\lwip\altcp_tls_alloc(input_arg input_ip_type)
@@ -1214,21 +1262,23 @@ net\lwip\altcp_tls_alloc(input_arg input_ip_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_control_extra_lwip_struct_altcp_tls_config_ac87abd3d4` | — |
-| `privkey` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `config` | `@struct_altcp_tls_config` | — |
+| `privkey` | `@const_u8_t` | — |
 | `privkey_len` | `size_t` | — |
-| `privkey_pass` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey_pass` | `@const_u8_t` | — |
 | `privkey_pass_len` | `size_t` | — |
-| `cert` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `cert` | `@const_u8_t` | — |
 | `cert_len` | `size_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t altcp_tls_config_server_add_privkey_cert ( struct altcp_tls_config * config , const u8_t * privkey , size_t privkey_len , const u8_t * privkey_pass , size_t privkey_pass_len , const u8_t * cert , size_t cert_len )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`altcp_tls_config_server_add_privkey_cert`](../net.lm2#L17315):**
+**Форма вызова [`altcp_tls_config_server_add_privkey_cert`](../net.lm2#L20775):**
 
 ```lm2
 net\lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
@@ -1248,16 +1298,18 @@ net\lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conf` | `c.lmx_control_extra_lwip_struct_altcp_tls_config_ac87abd3d4` | — |
-| `protos` | `c.lmx_control_extra_lwip_readonly_char_1ab4ebc1a5` | — |
+| `conf` | `@struct_altcp_tls_config` | — |
+| `protos` | `const_char_ptr_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int altcp_tls_configure_alpn_protocols ( struct altcp_tls_config * conf , const char * * protos )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`altcp_tls_configure_alpn_protocols`](../net.lm2#L17293):**
+**Форма вызова [`altcp_tls_configure_alpn_protocols`](../net.lm2#L20753):**
 
 ```lm2
 net\lwip\altcp_tls_configure_alpn_protocols(input_conf input_protos)
@@ -1277,15 +1329,17 @@ net\lwip\altcp_tls_configure_alpn_protocols(input_conf input_protos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * altcp_tls_context ( struct altcp_pcb * conn )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`altcp_tls_context`](../net.lm2#L15597):**
+**Форма вызова [`altcp_tls_context`](../net.lm2#L24282):**
 
 ```lm2
 net\lwip\altcp_tls_context(input_conn)
@@ -1305,16 +1359,18 @@ net\lwip\altcp_tls_context(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cert` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `cert` | `@const_u8_t` | — |
 | `cert_len` | `size_t` | — |
+
+**Тип результата LMX:** `@struct_altcp_tls_config`.
 
 ```c
 struct altcp_tls_config * altcp_tls_create_config_client ( const u8_t * cert , size_t cert_len )
 ```
 
-**Native result:** `struct altcp_tls_config *`.
+**Нативный результат:** `struct altcp_tls_config *`.
 
-**Форма вызова [`altcp_tls_create_config_client`](../net.lm2#L16951):**
+**Форма вызова [`altcp_tls_create_config_client`](../net.lm2#L20443):**
 
 ```lm2
 net\lwip\altcp_tls_create_config_client(input_cert input_cert_len)
@@ -1334,22 +1390,24 @@ net\lwip\altcp_tls_create_config_client(input_cert input_cert_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ca` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `ca` | `@const_u8_t` | — |
 | `ca_len` | `size_t` | — |
-| `privkey` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey` | `@const_u8_t` | — |
 | `privkey_len` | `size_t` | — |
-| `privkey_pass` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey_pass` | `@const_u8_t` | — |
 | `privkey_pass_len` | `size_t` | — |
-| `cert` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `cert` | `@const_u8_t` | — |
 | `cert_len` | `size_t` | — |
+
+**Тип результата LMX:** `@struct_altcp_tls_config`.
 
 ```c
 struct altcp_tls_config * altcp_tls_create_config_client_2wayauth ( const u8_t * ca , size_t ca_len , const u8_t * privkey , size_t privkey_len , const u8_t * privkey_pass , size_t privkey_pass_len , const u8_t * cert , size_t cert_len )
 ```
 
-**Native result:** `struct altcp_tls_config *`.
+**Нативный результат:** `struct altcp_tls_config *`.
 
-**Форма вызова [`altcp_tls_create_config_client_2wayauth`](../net.lm2#L16975):**
+**Форма вызова [`altcp_tls_create_config_client_2wayauth`](../net.lm2#L20467):**
 
 ```lm2
 net\lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
@@ -1369,15 +1427,17 @@ net\lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_pri
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cert_count` | `c.u8_t` | — |
+| `cert_count` | `u8_t` | — |
+
+**Тип результата LMX:** `@struct_altcp_tls_config`.
 
 ```c
 struct altcp_tls_config * altcp_tls_create_config_server ( u8_t cert_count )
 ```
 
-**Native result:** `struct altcp_tls_config *`.
+**Нативный результат:** `struct altcp_tls_config *`.
 
-**Форма вызова [`altcp_tls_create_config_server`](../net.lm2#L16286):**
+**Форма вызова [`altcp_tls_create_config_server`](../net.lm2#L25591):**
 
 ```lm2
 net\lwip\altcp_tls_create_config_server(input_cert_count)
@@ -1397,12 +1457,14 @@ net\lwip\altcp_tls_create_config_server(input_cert_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `privkey` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey` | `@const_u8_t` | — |
 | `privkey_len` | `size_t` | — |
-| `privkey_pass` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey_pass` | `@const_u8_t` | — |
 | `privkey_pass_len` | `size_t` | — |
-| `cert` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `cert` | `@const_u8_t` | — |
 | `cert_len` | `size_t` | — |
+
+**Тип результата LMX:** `@struct_altcp_tls_config`.
 
 ```c
 struct altcp_tls_config * altcp_tls_create_config_server_privkey_cert ( const u8_t * privkey , size_t privkey_len , const u8_t * privkey_pass , size_t privkey_pass_len , const u8_t * cert , size_t cert_len )
@@ -1410,9 +1472,9 @@ struct altcp_tls_config * altcp_tls_create_config_server_privkey_cert ( const u8
 
 altcp_tls_config_server_add_privkey_cert)
 
-**Native result:** `struct altcp_tls_config *`.
+**Нативный результат:** `struct altcp_tls_config *`.
 
-**Форма вызова [`altcp_tls_create_config_server_privkey_cert`](../net.lm2#L16996):**
+**Форма вызова [`altcp_tls_create_config_server_privkey_cert`](../net.lm2#L20488):**
 
 ```lm2
 net\lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
@@ -1430,15 +1492,15 @@ net\lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conf` | `c.lmx_control_extra_lwip_struct_altcp_tls_config_ac87abd3d4` | — |
+| `conf` | `@struct_altcp_tls_config` | — |
 
 ```c
 void altcp_tls_free_config ( struct altcp_tls_config * conf )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_tls_free_config`](../net.lm2#L15629):**
+**Форма вызова [`altcp_tls_free_config`](../net.lm2#L24333):**
 
 ```lm2
 net\lwip\altcp_tls_free_config(input_conf)
@@ -1462,9 +1524,9 @@ net\lwip\altcp_tls_free_config(input_conf)
 void altcp_tls_free_entropy ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_tls_free_entropy`](../net.lm2#L20721):**
+**Форма вызова [`altcp_tls_free_entropy`](../net.lm2#L23777):**
 
 ```lm2
 net\lwip\altcp_tls_free_entropy()
@@ -1484,15 +1546,15 @@ net\lwip\altcp_tls_free_entropy()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `c.lmx_control_extra_lwip_struct_altcp_tls_session_62f9c12de9` | — |
+| `dest` | `@struct_altcp_tls_session` | — |
 
 ```c
 void altcp_tls_free_session ( struct altcp_tls_session * dest )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_tls_free_session`](../net.lm2#L15638):**
+**Форма вызова [`altcp_tls_free_session`](../net.lm2#L24342):**
 
 ```lm2
 net\lwip\altcp_tls_free_session(input_dest)
@@ -1512,16 +1574,18 @@ net\lwip\altcp_tls_free_session(input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
-| `dest` | `c.lmx_control_extra_lwip_struct_altcp_tls_session_62f9c12de9` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+| `dest` | `@struct_altcp_tls_session` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t altcp_tls_get_session ( struct altcp_pcb * conn , struct altcp_tls_session * dest )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`altcp_tls_get_session`](../net.lm2#L17096):**
+**Форма вызова [`altcp_tls_get_session`](../net.lm2#L20678):**
 
 ```lm2
 net\lwip\altcp_tls_get_session(input_conn input_dest)
@@ -1541,15 +1605,15 @@ net\lwip\altcp_tls_get_session(input_conn input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `c.lmx_control_extra_lwip_struct_altcp_tls_session_62f9c12de9` | — |
+| `dest` | `@struct_altcp_tls_session` | — |
 
 ```c
 void altcp_tls_init_session ( struct altcp_tls_session * dest )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`altcp_tls_init_session`](../net.lm2#L15643):**
+**Форма вызова [`altcp_tls_init_session`](../net.lm2#L24347):**
 
 ```lm2
 net\lwip\altcp_tls_init_session(input_dest)
@@ -1569,8 +1633,10 @@ net\lwip\altcp_tls_init_session(input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_control_extra_lwip_struct_altcp_tls_config_ac87abd3d4` | — |
-| `ip_type` | `c.u8_t` | — |
+| `config` | `@struct_altcp_tls_config` | — |
+| `ip_type` | `u8_t` | — |
+
+**Тип результата LMX:** `@struct_altcp_pcb`.
 
 ```c
 struct altcp_pcb * altcp_tls_new ( struct altcp_tls_config * config , u8_t ip_type )
@@ -1578,9 +1644,9 @@ struct altcp_pcb * altcp_tls_new ( struct altcp_tls_config * config , u8_t ip_ty
 
 Эта стандартная function allocator создает плату altcp для TLS поверх TCP.
 
-**Native result:** `struct altcp_pcb *`.
+**Нативный результат:** `struct altcp_pcb *`.
 
-**Форма вызова [`altcp_tls_new`](../net.lm2#L17328):**
+**Форма вызова [`altcp_tls_new`](../net.lm2#L20800):**
 
 ```lm2
 net\lwip\altcp_tls_new(input_config input_ip_type)
@@ -1598,16 +1664,18 @@ net\lwip\altcp_tls_new(input_config input_ip_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
-| `from` | `c.lmx_control_extra_lwip_struct_altcp_tls_session_62f9c12de9` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+| `from` | `@struct_altcp_tls_session` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t altcp_tls_set_session ( struct altcp_pcb * conn , struct altcp_tls_session * from )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`altcp_tls_set_session`](../net.lm2#L17107):**
+**Форма вызова [`altcp_tls_set_session`](../net.lm2#L20689):**
 
 ```lm2
 net\lwip\altcp_tls_set_session(input_conn input_from)
@@ -1627,16 +1695,18 @@ net\lwip\altcp_tls_set_session(input_conn input_from)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_control_extra_lwip_struct_altcp_tls_config_ac87abd3d4` | — |
-| `inner_pcb` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `config` | `@struct_altcp_tls_config` | — |
+| `inner_pcb` | `@struct_altcp_pcb` | — |
+
+**Тип результата LMX:** `@struct_altcp_pcb`.
 
 ```c
 struct altcp_pcb * altcp_tls_wrap ( struct altcp_tls_config * config , struct altcp_pcb * inner_pcb )
 ```
 
-**Native result:** `struct altcp_pcb *`.
+**Нативный результат:** `struct altcp_pcb *`.
 
-**Форма вызова [`altcp_tls_wrap`](../net.lm2#L17281):**
+**Форма вызова [`altcp_tls_wrap`](../net.lm2#L20787):**
 
 ```lm2
 net\lwip\altcp_tls_wrap(input_config input_inner_pcb)
@@ -1656,18 +1726,20 @@ net\lwip\altcp_tls_wrap(input_config input_inner_pcb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
-| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
-| `len` | `c.u16_t` | — |
-| `apiflags` | `c.u8_t` | — |
+| `conn` | `@struct_altcp_pcb` | — |
+| `dataptr` | `const_void_ptr` | — |
+| `len` | `u16_t` | — |
+| `apiflags` | `u8_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t altcp_write ( struct altcp_pcb * conn , const void * dataptr , u16_t len , u8_t apiflags )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`altcp_write`](../net.lm2#L17153):**
+**Форма вызова [`altcp_write`](../net.lm2#L20572):**
 
 ```lm2
 net\lwip\altcp_write(input_conn input_dataptr input_len input_apiflags)
@@ -1687,8 +1759,10 @@ net\lwip\altcp_write(input_conn input_dataptr input_len input_apiflags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
-| `addr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `netif` | `@struct_netif` | — |
+| `addr` | `@const_ip4_addr_t` | — |
+
+**Тип результата LMX:** `u8_t`.
 
 ```c
 u8_t autoip_accept_packet ( struct netif * netif , const ip4_addr_t * addr )
@@ -1696,9 +1770,9 @@ u8_t autoip_accept_packet ( struct netif * netif , const ip4_addr_t * addr )
 
 для внутреннего использования lwIP с помощью ip4.c
 
-**Native result:** `u8_t`.
+**Нативный результат:** `u8_t`.
 
-**Форма вызова [`autoip_accept_packet`](../net.lm2#L17943):**
+**Форма вызова [`autoip_accept_packet`](../net.lm2#L21195):**
 
 ```lm2
 net\lwip\autoip_accept_packet(input_netif input_addr)
@@ -1716,7 +1790,7 @@ net\lwip\autoip_accept_packet(input_netif input_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `netif` | `@struct_netif` | — |
 
 ```c
 void autoip_network_changed_link_down ( struct netif * netif )
@@ -1726,9 +1800,9 @@ void autoip_network_changed_link_down ( struct netif * netif )
 
 Если настроен адрес AutoIP и AutoIP взаимодействует с DHCP, остановите модуль autoip. Когда ссылка поднимается, мы не хотим, чтобы модуль autoip запускался снова. DHCP при необходимости инициирует autoip.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`autoip_network_changed_link_down`](../net.lm2#L15803):**
+**Форма вызова [`autoip_network_changed_link_down`](../net.lm2#L24507):**
 
 ```lm2
 net\lwip\autoip_network_changed_link_down(input_netif)
@@ -1746,7 +1820,7 @@ net\lwip\autoip_network_changed_link_down(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `netif` | `@struct_netif` | — |
 
 ```c
 void autoip_network_changed_link_up ( struct netif * netif )
@@ -1756,9 +1830,9 @@ void autoip_network_changed_link_up ( struct netif * netif )
 
 Если настроен адрес AutoIP и AutoIP не взаимодействует с DHCP, начните поиск предыдущего адреса.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`autoip_network_changed_link_up`](../net.lm2#L15809):**
+**Форма вызова [`autoip_network_changed_link_up`](../net.lm2#L24513):**
 
 ```lm2
 net\lwip\autoip_network_changed_link_up(input_netif)
@@ -1776,15 +1850,15 @@ net\lwip\autoip_network_changed_link_up(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, для которого нужно установить структуру autoip |
+| `netif` | `@struct_netif` | netif, для которого нужно установить структуру autoip |
 
 ```c
 void autoip_remove_struct ( struct netif * netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`autoip_remove_struct`](../net.lm2#L15814):**
+**Форма вызова [`autoip_remove_struct`](../net.lm2#L24518):**
 
 ```lm2
 net\lwip\autoip_remove_struct(input_netif)
@@ -1802,16 +1876,16 @@ net\lwip\autoip_remove_struct(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, для которого нужно установить структуру autoip |
-| `autoip` | `c.lmx_control_extra_lwip_struct_autoip_ea37578df2` | (неинициализированная) структура autoip, выделенная приложением |
+| `netif` | `@struct_netif` | netif, для которого нужно установить структуру autoip |
+| `autoip` | `@struct_autoip` | (неинициализированная) структура autoip, выделенная приложением |
 
 ```c
 void autoip_set_struct ( struct netif * netif , struct autoip * autoip )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`autoip_set_struct`](../net.lm2#L17894):**
+**Форма вызова [`autoip_set_struct`](../net.lm2#L21541):**
 
 ```lm2
 net\lwip\autoip_set_struct(input_netif input_autoip)
@@ -1829,15 +1903,17 @@ net\lwip\autoip_set_struct(input_netif input_autoip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором запускается клиент AutoIP |
+| `netif` | `@struct_netif` | сетевой интерфейс, на котором запускается клиент AutoIP |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t autoip_start ( struct netif * netif )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`autoip_start`](../net.lm2#L15729):**
+**Форма вызова [`autoip_start`](../net.lm2#L24433):**
 
 ```lm2
 net\lwip\autoip_start(input_netif)
@@ -1855,15 +1931,17 @@ net\lwip\autoip_start(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором останавливается клиент AutoIP |
+| `netif` | `@struct_netif` | сетевой интерфейс, на котором останавливается клиент AutoIP |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t autoip_stop ( struct netif * netif )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`autoip_stop`](../net.lm2#L15734):**
+**Форма вызова [`autoip_stop`](../net.lm2#L24438):**
 
 ```lm2
 net\lwip\autoip_stop(input_netif)
@@ -1881,7 +1959,9 @@ net\lwip\autoip_stop(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф для проверки |
+| `netif` | `@struct_netif` | нетиф для проверки |
+
+**Тип результата LMX:** `u8_t`.
 
 ```c
 u8_t autoip_supplied_address ( struct netif * netif )
@@ -1892,7 +1972,7 @@ u8_t autoip_supplied_address ( struct netif * netif )
 **Результат:** 1, если AutoIP предоставил netif->ip_addr (в противном случае укажите BOUND),
 0
 
-**Форма вызова [`autoip_supplied_address`](../net.lm2#L15789):**
+**Форма вызова [`autoip_supplied_address`](../net.lm2#L24493):**
 
 ```lm2
 net\lwip\autoip_supplied_address(input_netif)
@@ -1910,7 +1990,7 @@ net\lwip\autoip_supplied_address(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, из которого нужно удалить структуру DHCP |
+| `netif` | `@struct_netif` | netif, из которого нужно удалить структуру DHCP |
 
 ```c
 void dhcp6_cleanup ( struct netif * netif )
@@ -1918,9 +1998,9 @@ void dhcp6_cleanup ( struct netif * netif )
 
 Удалите структуру dhcp6, ранее установленную в netif, с помощью dhcp6_set_struct().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dhcp6_cleanup`](../net.lm2#L15820):**
+**Форма вызова [`dhcp6_cleanup`](../net.lm2#L24524):**
 
 ```lm2
 net\lwip\dhcp6_cleanup(input_netif)
@@ -1938,15 +2018,15 @@ net\lwip\dhcp6_cleanup(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `netif` | `@struct_netif` | — |
 
 ```c
 void dhcp6_disable ( struct netif * netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dhcp6_disable`](../net.lm2#L15825):**
+**Форма вызова [`dhcp6_disable`](../net.lm2#L24529):**
 
 ```lm2
 net\lwip\dhcp6_disable(input_netif)
@@ -1966,15 +2046,17 @@ net\lwip\dhcp6_disable(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `netif` | `@struct_netif` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t dhcp6_enable_stateful ( struct netif * netif )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`dhcp6_enable_stateful`](../net.lm2#L15739):**
+**Форма вызова [`dhcp6_enable_stateful`](../net.lm2#L24443):**
 
 ```lm2
 net\lwip\dhcp6_enable_stateful(input_netif)
@@ -1992,15 +2074,17 @@ net\lwip\dhcp6_enable_stateful(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `netif` | `@struct_netif` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t dhcp6_enable_stateless ( struct netif * netif )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`dhcp6_enable_stateless`](../net.lm2#L15744):**
+**Форма вызова [`dhcp6_enable_stateless`](../net.lm2#L24448):**
 
 ```lm2
 net\lwip\dhcp6_enable_stateless(input_netif)
@@ -2020,9 +2104,9 @@ net\lwip\dhcp6_enable_stateless(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
-| `managed_addr_config` | `c.u8_t` | — |
-| `other_config` | `c.u8_t` | — |
+| `netif` | `@struct_netif` | — |
+| `managed_addr_config` | `u8_t` | — |
+| `other_config` | `u8_t` | — |
 
 ```c
 void dhcp6_nd6_ra_trigger ( struct netif * netif , u8_t managed_addr_config , u8_t other_config )
@@ -2030,9 +2114,9 @@ void dhcp6_nd6_ra_trigger ( struct netif * netif , u8_t managed_addr_config , u8
 
 Эта function вызывается из модуля nd6 при получении сообщения RA. Она запускает запросы DHCPv6 (если включено).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dhcp6_nd6_ra_trigger`](../net.lm2#L18224):**
+**Форма вызова [`dhcp6_nd6_ra_trigger`](../net.lm2#L21730):**
 
 ```lm2
 net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_config)
@@ -2050,8 +2134,8 @@ net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `num_ntp_servers` | `c.u8_t` | — |
-| `ntp_server_addrs` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `num_ntp_servers` | `u8_t` | — |
+| `ntp_server_addrs` | `@const_ip_addr_t` | — |
 
 ```c
 extern void dhcp6_set_ntp_servers ( u8_t num_ntp_servers , const ip_addr_t * ntp_server_addrs )
@@ -2059,9 +2143,9 @@ extern void dhcp6_set_ntp_servers ( u8_t num_ntp_servers , const ip_addr_t * ntp
 
 Эта function должна существовать, иначе говоря, для добавления предлагаемых серверов NTP в движок NTP (или SNTP). См. LWIP_DHCP6_MAX_NTP_SERVERS.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dhcp6_set_ntp_servers`](../net.lm2#L19997):**
+**Форма вызова [`dhcp6_set_ntp_servers`](../net.lm2#L23517):**
 
 ```lm2
 net\lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
@@ -2079,16 +2163,16 @@ net\lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, для которого нужно установить структуру DHCP |
-| `dhcp6` | `c.lmx_control_extra_lwip_struct_dhcp6_ba7af96b53` | (неинициализированная) структура dhcp6, выделенная приложением |
+| `netif` | `@struct_netif` | netif, для которого нужно установить структуру DHCP |
+| `dhcp6` | `@struct_dhcp6` | (неинициализированная) структура dhcp6, выделенная приложением |
 
 ```c
 void dhcp6_set_struct ( struct netif * netif , struct dhcp6 * dhcp6 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dhcp6_set_struct`](../net.lm2#L18035):**
+**Форма вызова [`dhcp6_set_struct`](../net.lm2#L21563):**
 
 ```lm2
 net\lwip\dhcp6_set_struct(input_netif input_dhcp6)
@@ -2115,9 +2199,9 @@ void dhcp6_tmr ( void )
 Ожидается, что сервер DHCPv6 ответит в течение короткого периода времени.
 Этот таймер проверяет, истекло ли время ожидания ожидания запроса DHCPv6.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dhcp6_tmr`](../net.lm2#L20727):**
+**Форма вызова [`dhcp6_tmr`](../net.lm2#L23783):**
 
 ```lm2
 net\lwip\dhcp6_tmr()
@@ -2135,7 +2219,7 @@ net\lwip\dhcp6_tmr()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, из которого нужно удалить структуру DHCP |
+| `netif` | `@struct_netif` | netif, из которого нужно удалить структуру DHCP |
 
 ```c
 void dhcp_cleanup ( struct netif * netif )
@@ -2143,9 +2227,9 @@ void dhcp_cleanup ( struct netif * netif )
 
 Удалите структуру dhcp, ранее установленную в netif, с помощью dhcp_set_struct().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dhcp_cleanup`](../net.lm2#L15831):**
+**Форма вызова [`dhcp_cleanup`](../net.lm2#L24535):**
 
 ```lm2
 net\lwip\dhcp_cleanup(input_netif)
@@ -2172,9 +2256,9 @@ void dhcp_coarse_tmr ( void )
 Таймер DHCP, который проверяет timeout продления/перепривязки аренды.
 Должен вызываться раз в минуту (см. `DHCP_COARSE_TIMER_SECS`).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dhcp_coarse_tmr`](../net.lm2#L20733):**
+**Форма вызова [`dhcp_coarse_tmr`](../net.lm2#L23789):**
 
 ```lm2
 net\lwip\dhcp_coarse_tmr()
@@ -2203,9 +2287,9 @@ void dhcp_fine_tmr ( void )
 Ожидается, что сервер DHCP ответит в течение короткого периода времени.
 Этот таймер проверяет, истекло ли timeout ожидающего запроса DHCP.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dhcp_fine_tmr`](../net.lm2#L20739):**
+**Форма вызова [`dhcp_fine_tmr`](../net.lm2#L23795):**
 
 ```lm2
 net\lwip\dhcp_fine_tmr()
@@ -2223,15 +2307,15 @@ net\lwip\dhcp_fine_tmr()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Сетевой интерфейс lwIP |
+| `netif` | `@struct_netif` | Сетевой интерфейс lwIP |
 
 ```c
 void dhcp_inform ( struct netif * netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dhcp_inform`](../net.lm2#L15836):**
+**Форма вызова [`dhcp_inform`](../net.lm2#L24540):**
 
 ```lm2
 net\lwip\dhcp_inform(input_netif)
@@ -2249,7 +2333,7 @@ net\lwip\dhcp_inform(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `netif` | `@struct_netif` | — |
 
 ```c
 void dhcp_network_changed_link_up ( struct netif * netif )
@@ -2259,9 +2343,9 @@ void dhcp_network_changed_link_up ( struct netif * netif )
 
 При этом происходит переход в состояние REBOOTING, чтобы убедиться, что текущий привязанный адрес все еще действителен.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dhcp_network_changed_link_up`](../net.lm2#L15842):**
+**Форма вызова [`dhcp_network_changed_link_up`](../net.lm2#L24546):**
 
 ```lm2
 net\lwip\dhcp_network_changed_link_up(input_netif)
@@ -2279,15 +2363,17 @@ net\lwip\dhcp_network_changed_link_up(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `netif` | `@struct_netif` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t dhcp_release ( struct netif * netif )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`dhcp_release`](../net.lm2#L15749):**
+**Форма вызова [`dhcp_release`](../net.lm2#L24453):**
 
 ```lm2
 net\lwip\dhcp_release(input_netif)
@@ -2307,15 +2393,15 @@ net\lwip\dhcp_release(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс |
+| `netif` | `@struct_netif` | сетевой интерфейс |
 
 ```c
 void dhcp_release_and_stop ( struct netif * netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dhcp_release_and_stop`](../net.lm2#L15847):**
+**Форма вызова [`dhcp_release_and_stop`](../net.lm2#L24551):**
 
 ```lm2
 net\lwip\dhcp_release_and_stop(input_netif)
@@ -2333,15 +2419,17 @@ net\lwip\dhcp_release_and_stop(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который должен продлить аренду |
+| `netif` | `@struct_netif` | сетевой интерфейс, который должен продлить аренду |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t dhcp_renew ( struct netif * netif )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`dhcp_renew`](../net.lm2#L15754):**
+**Форма вызова [`dhcp_renew`](../net.lm2#L24458):**
 
 ```lm2
 net\lwip\dhcp_renew(input_netif)
@@ -2359,8 +2447,8 @@ net\lwip\dhcp_renew(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `num_ntp_servers` | `c.u8_t` | — |
-| `ntp_server_addrs` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `num_ntp_servers` | `u8_t` | — |
+| `ntp_server_addrs` | `@const_ip4_addr_t` | — |
 
 ```c
 extern void dhcp_set_ntp_servers ( u8_t num_ntp_servers , const ip4_addr_t * ntp_server_addrs )
@@ -2368,9 +2456,9 @@ extern void dhcp_set_ntp_servers ( u8_t num_ntp_servers , const ip4_addr_t * ntp
 
 Эта function должна существовать, иначе говоря, для добавления предлагаемых серверов NTP в движок NTP (или SNTP). См. LWIP_DHCP_MAX_NTP_SERVERS.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dhcp_set_ntp_servers`](../net.lm2#L19984):**
+**Форма вызова [`dhcp_set_ntp_servers`](../net.lm2#L23504):**
 
 ```lm2
 net\lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
@@ -2388,16 +2476,16 @@ net\lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, для которого нужно установить структуру DHCP |
-| `dhcp` | `c.lmx_control_extra_lwip_struct_dhcp_c56bddcd0f` | (неинициализированная) структура DHCP, выделенная приложением |
+| `netif` | `@struct_netif` | netif, для которого нужно установить структуру DHCP |
+| `dhcp` | `@struct_dhcp` | (неинициализированная) структура DHCP, выделенная приложением |
 
 ```c
 void dhcp_set_struct ( struct netif * netif , struct dhcp * dhcp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dhcp_set_struct`](../net.lm2#L17858):**
+**Форма вызова [`dhcp_set_struct`](../net.lm2#L21552):**
 
 ```lm2
 net\lwip\dhcp_set_struct(input_netif input_dhcp)
@@ -2415,7 +2503,9 @@ net\lwip\dhcp_set_struct(input_netif input_dhcp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Сетевой интерфейс lwIP |
+| `netif` | `@struct_netif` | Сетевой интерфейс lwIP |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t dhcp_start ( struct netif * netif )
@@ -2425,7 +2515,7 @@ err_t dhcp_start ( struct netif * netif )
 - ERR_OK - Нет ошибки
 - ERR_MEM - Недостаточно memory
 
-**Форма вызова [`dhcp_start`](../net.lm2#L15760):**
+**Форма вызова [`dhcp_start`](../net.lm2#L24464):**
 
 ```lm2
 net\lwip\dhcp_start(input_netif)
@@ -2443,15 +2533,15 @@ net\lwip\dhcp_start(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс |
+| `netif` | `@struct_netif` | сетевой интерфейс |
 
 ```c
 void dhcp_stop ( struct netif * netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dhcp_stop`](../net.lm2#L15852):**
+**Форма вызова [`dhcp_stop`](../net.lm2#L24556):**
 
 ```lm2
 net\lwip\dhcp_stop(input_netif)
@@ -2469,7 +2559,9 @@ net\lwip\dhcp_stop(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_readonly_struct_netif_1ccb58d1c3` | нетиф для проверки |
+| `netif` | `@const_struct_netif` | нетиф для проверки |
+
+**Тип результата LMX:** `u8_t`.
 
 ```c
 u8_t dhcp_supplied_address ( const struct netif * netif )
@@ -2480,7 +2572,7 @@ u8_t dhcp_supplied_address ( const struct netif * netif )
 **Результат:** 1, если DHCP предоставил netif->ip_addr (в противном случае указывается BOUND или RENEWING),
 0
 
-**Форма вызова [`dhcp_supplied_address`](../net.lm2#L15505):**
+**Форма вызова [`dhcp_supplied_address`](../net.lm2#L24200):**
 
 ```lm2
 net\lwip\dhcp_supplied_address(input_netif)
@@ -2498,10 +2590,12 @@ net\lwip\dhcp_supplied_address(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hostname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | имя хоста, которое должно быть запрошено |
-| `addr` | `@c.ip_addr_t` | pointer на ip_addr_t, где хранить адрес, если он уже кэширован в dns_table (действителен только в том случае, если возвращается ERR_OK!) |
-| `found` | `c.dns_found_callback` | callback, которая будет вызываться в случае успеха, сбоя или timeout (только если возвращается ERR_INPROGRESS!) |
+| `hostname` | `const_char_ptr` | имя хоста, которое должно быть запрошено |
+| `addr` | `@ip_addr_t` | pointer на ip_addr_t, где хранить адрес, если он уже кэширован в dns_table (действителен только в том случае, если возвращается ERR_OK!) |
+| `found` | `dns_found_callback` | callback, которая будет вызываться в случае успеха, сбоя или timeout (только если возвращается ERR_INPROGRESS!) |
 | `callback_arg` | `@` | argument для передачи в callback |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t dns_gethostbyname ( const char * hostname , ip_addr_t * addr , dns_found_callback found , void * callback_arg )
@@ -2509,7 +2603,7 @@ err_t dns_gethostbyname ( const char * hostname , ip_addr_t * addr , dns_found_c
 
 **Результат:** код возврата err_t.
 
-**Форма вызова [`dns_gethostbyname`](../net.lm2#L16620):**
+**Форма вызова [`dns_gethostbyname`](../net.lm2#L19553):**
 
 ```lm2
 net\lwip\dns_gethostbyname(input_hostname input_addr input_found input_callback_arg)
@@ -2527,19 +2621,21 @@ net\lwip\dns_gethostbyname(input_hostname input_addr input_found input_callback_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hostname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | имя хоста, которое должно быть запрошено |
-| `addr` | `@c.ip_addr_t` | pointer на ip_addr_t, где хранить адрес, если он уже кэширован в dns_table (действителен только в том случае, если возвращается ERR_OK!) |
-| `found` | `c.dns_found_callback` | callback, которая будет вызываться в случае успеха, сбоя или timeout (только если возвращается ERR_INPROGRESS!) |
+| `hostname` | `const_char_ptr` | имя хоста, которое должно быть запрошено |
+| `addr` | `@ip_addr_t` | pointer на ip_addr_t, где хранить адрес, если он уже кэширован в dns_table (действителен только в том случае, если возвращается ERR_OK!) |
+| `found` | `dns_found_callback` | callback, которая будет вызываться в случае успеха, сбоя или timeout (только если возвращается ERR_INPROGRESS!) |
 | `callback_arg` | `@` | argument для передачи в callback |
-| `dns_addrtype` | `c.u8_t` | - LWIP_DNS_ADDRTYPE_IPV4_IPV6: сначала попробуйте разрешить IPv4, попробуйте IPv6, если не удается только IPv4. - LWIP_DNS_ADDRTYPE_IPV6_IPV4: сначала попробуйте разрешить IPv6, попробуйте IPv4, если не удается, только IPv6. - LWIP_DNS_ADDRTYPE_IPV4: попробуйте разрешить только IPv4. - LWIP_DNS_ADDRTYPE_IPV6: попробуйте разрешить только IPv6. |
+| `dns_addrtype` | `u8_t` | - LWIP_DNS_ADDRTYPE_IPV4_IPV6: сначала попробуйте разрешить IPv4, попробуйте IPv6, если не удается только IPv4. - LWIP_DNS_ADDRTYPE_IPV6_IPV4: сначала попробуйте разрешить IPv6, попробуйте IPv4, если не удается, только IPv6. - LWIP_DNS_ADDRTYPE_IPV4: попробуйте разрешить только IPv4. - LWIP_DNS_ADDRTYPE_IPV6: попробуйте разрешить только IPv6. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t dns_gethostbyname_addrtype ( const char * hostname , ip_addr_t * addr , dns_found_callback found , void * callback_arg , u8_t dns_addrtype )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`dns_gethostbyname_addrtype`](../net.lm2#L16642):**
+**Форма вызова [`dns_gethostbyname_addrtype`](../net.lm2#L19575):**
 
 ```lm2
 net\lwip\dns_gethostbyname_addrtype(input_hostname input_addr input_found input_callback_arg input_dns_addrtype)
@@ -2557,7 +2653,9 @@ net\lwip\dns_gethostbyname_addrtype(input_hostname input_addr input_found input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numdns` | `c.u8_t` | index сервера DNS |
+| `numdns` | `u8_t` | index сервера DNS |
+
+**Тип результата LMX:** `@const_ip_addr_t`.
 
 ```c
 const ip_addr_t * dns_getserver ( u8_t numdns )
@@ -2565,7 +2663,7 @@ const ip_addr_t * dns_getserver ( u8_t numdns )
 
 **Результат:** IP адрес индексируемого сервера DNS или "ip_addr_any", если сервер DNS не настроен.
 
-**Форма вызова [`dns_getserver`](../net.lm2#L16325):**
+**Форма вызова [`dns_getserver`](../net.lm2#L25630):**
 
 ```lm2
 net\lwip\dns_getserver(input_numdns)
@@ -2589,9 +2687,9 @@ void dns_init ( void )
 
 Инициализируйте преобразователь: настройте плату UDP и настройте сервер по умолчанию (если установлен DNS_SERVER_ADDRESS).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dns_init`](../net.lm2#L20745):**
+**Форма вызова [`dns_init`](../net.lm2#L23801):**
 
 ```lm2
 net\lwip\dns_init()
@@ -2609,8 +2707,10 @@ net\lwip\dns_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hostname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | имя хоста новой записи |
-| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP адрес новой записи |
+| `hostname` | `const_char_ptr` | имя хоста новой записи |
+| `addr` | `@const_ip_addr_t` | IP адрес новой записи |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t dns_local_addhost ( const char * hostname , const ip_addr_t * addr )
@@ -2618,7 +2718,7 @@ err_t dns_local_addhost ( const char * hostname , const ip_addr_t * addr )
 
 **Результат:** ERR_OK в случае успеха или ERR_MEM в случае ошибки memory.
 
-**Форма вызова [`dns_local_addhost`](../net.lm2#L16540):**
+**Форма вызова [`dns_local_addhost`](../net.lm2#L19467):**
 
 ```lm2
 net\lwip\dns_local_addhost(input_hostname input_addr)
@@ -2636,8 +2736,10 @@ net\lwip\dns_local_addhost(input_hostname input_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iterator_fn` | `c.dns_found_callback` | function, которая вызывается для каждой записи в локальном списке хостов |
+| `iterator_fn` | `dns_found_callback` | function, которая вызывается для каждой записи в локальном списке хостов |
 | `iterator_arg` | `@` | Третий argument передан в iterator_fn |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t dns_local_iterate ( dns_found_callback iterator_fn , void * iterator_arg )
@@ -2645,7 +2747,7 @@ size_t dns_local_iterate ( dns_found_callback iterator_fn , void * iterator_arg 
 
 **Результат:** количество записей в локальном списке хостов
 
-**Форма вызова [`dns_local_iterate`](../net.lm2#L16440):**
+**Форма вызова [`dns_local_iterate`](../net.lm2#L19681):**
 
 ```lm2
 net\lwip\dns_local_iterate(input_iterator_fn input_iterator_arg)
@@ -2663,9 +2765,11 @@ net\lwip\dns_local_iterate(input_iterator_fn input_iterator_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hostname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | Имя хоста для поиска в локальном списке хостов |
-| `addr` | `@c.ip_addr_t` | первый адрес IP для имени хоста в локальном списке хостов или IPADDR_NONE, если он не найден. |
-| `dns_addrtype` | `c.u8_t` | - LWIP_DNS_ADDRTYPE_IPV4_IPV6: попробуйте разрешить IPv4 (внимание: здесь нет резервного варианта!) - LWIP_DNS_ADDRTYPE_IPV6_IPV4: попробуйте разрешить IPv6 (внимание: здесь нет резервного варианта!) - LWIP_DNS_ADDRTYPE_IPV4: попробуйте разрешить только IPv4. - LWIP_DNS_ADDRTYPE_IPV6: попробуйте разрешить только IPv6. |
+| `hostname` | `const_char_ptr` | Имя хоста для поиска в локальном списке хостов |
+| `addr` | `@ip_addr_t` | первый адрес IP для имени хоста в локальном списке хостов или IPADDR_NONE, если он не найден. |
+| `dns_addrtype` | `u8_t` | - LWIP_DNS_ADDRTYPE_IPV4_IPV6: попробуйте разрешить IPv4 (внимание: здесь нет резервного варианта!) - LWIP_DNS_ADDRTYPE_IPV6_IPV4: попробуйте разрешить IPv6 (внимание: здесь нет резервного варианта!) - LWIP_DNS_ADDRTYPE_IPV4: попробуйте разрешить только IPv4. - LWIP_DNS_ADDRTYPE_IPV6: попробуйте разрешить только IPv6. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t dns_local_lookup ( const char * hostname , ip_addr_t * addr , u8_t dns_addrtype )
@@ -2673,7 +2777,7 @@ err_t dns_local_lookup ( const char * hostname , ip_addr_t * addr , u8_t dns_add
 
 **Результат:** ERR_OK, если найден, ERR_ARG, если не найден.
 
-**Форма вызова [`dns_local_lookup`](../net.lm2#L16683):**
+**Форма вызова [`dns_local_lookup`](../net.lm2#L19592):**
 
 ```lm2
 net\lwip\dns_local_lookup(input_hostname input_addr input_dns_addrtype)
@@ -2691,8 +2795,10 @@ net\lwip\dns_local_lookup(input_hostname input_addr input_dns_addrtype)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hostname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | имя хоста, записи которого должны быть удалены из локального списка хостов |
-| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | адрес, для которого записи должны быть удалены из локального списка хостов |
+| `hostname` | `const_char_ptr` | имя хоста, записи которого должны быть удалены из локального списка хостов |
+| `addr` | `@const_ip_addr_t` | адрес, для которого записи должны быть удалены из локального списка хостов |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int dns_local_removehost ( const char * hostname , const ip_addr_t * addr )
@@ -2700,7 +2806,7 @@ int dns_local_removehost ( const char * hostname , const ip_addr_t * addr )
 
 **Результат:** количество удаленных записей
 
-**Форма вызова [`dns_local_removehost`](../net.lm2#L16552):**
+**Форма вызова [`dns_local_removehost`](../net.lm2#L19479):**
 
 ```lm2
 net\lwip\dns_local_removehost(input_hostname input_addr)
@@ -2718,16 +2824,16 @@ net\lwip\dns_local_removehost(input_hostname input_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numdns` | `c.u8_t` | index устанавливаемого сервера DNS должен быть < DNS_MAX_SERVERS |
-| `dnsserver` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP адрес сервера DNS для установки |
+| `numdns` | `u8_t` | index устанавливаемого сервера DNS должен быть < DNS_MAX_SERVERS |
+| `dnsserver` | `@const_ip_addr_t` | IP адрес сервера DNS для установки |
 
 ```c
 void dns_setserver ( u8_t numdns , const ip_addr_t * dnsserver )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dns_setserver`](../net.lm2#L20007):**
+**Форма вызова [`dns_setserver`](../net.lm2#L23527):**
 
 ```lm2
 net\lwip\dns_setserver(input_numdns input_dnsserver)
@@ -2751,9 +2857,9 @@ void dns_tmr ( void )
 
 Таймер клиента преобразователя DNS обрабатывает повторные попытки и timeout и должен вызываться каждые миллисекунды DNS_TMR_INTERVAL (по умолчанию каждую секунду).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dns_tmr`](../net.lm2#L20752):**
+**Форма вызова [`dns_tmr`](../net.lm2#L23808):**
 
 ```lm2
 net\lwip\dns_tmr()
@@ -2771,15 +2877,17 @@ net\lwip\dns_tmr()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `c.err_t` | — |
+| `err` | `err_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int err_to_errno ( err_t err )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`err_to_errno`](../net.lm2#L15257):**
+**Форма вызова [`err_to_errno`](../net.lm2#L19221):**
 
 ```lm2
 net\lwip\err_to_errno(input_err)
@@ -2799,8 +2907,10 @@ net\lwip\err_to_errno(input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс lwip, на который следует отправить запрос |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес IP для объявления |
+| `netif` | `@struct_netif` | сетевой интерфейс lwip, на который следует отправить запрос |
+| `ipaddr` | `@const_ip4_addr_t` | адрес IP для объявления |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t etharp_acd_announce ( struct netif * netif , const ip4_addr_t * ipaddr )
@@ -2810,7 +2920,7 @@ err_t etharp_acd_announce ( struct netif * netif , const ip4_addr_t * ipaddr )
 
 **Результат:** ERR_OK, если запрос отправлен. ERR_MEM, если packet ARP не может быть выделен другим packet err_t в случае сбоя.
 
-**Форма вызова [`etharp_acd_announce`](../net.lm2#L17986):**
+**Форма вызова [`etharp_acd_announce`](../net.lm2#L21238):**
 
 ```lm2
 net\lwip\etharp_acd_announce(input_netif input_ipaddr)
@@ -2828,8 +2938,10 @@ net\lwip\etharp_acd_announce(input_netif input_ipaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс lwip, на который следует отправить запрос |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес IP для проверки |
+| `netif` | `@struct_netif` | сетевой интерфейс lwip, на который следует отправить запрос |
+| `ipaddr` | `@const_ip4_addr_t` | адрес IP для проверки |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t etharp_acd_probe ( struct netif * netif , const ip4_addr_t * ipaddr )
@@ -2839,7 +2951,7 @@ err_t etharp_acd_probe ( struct netif * netif , const ip4_addr_t * ipaddr )
 
 **Результат:** ERR_OK, если запрос отправлен. ERR_MEM, если packet ARP не может быть выделен другим packet err_t в случае сбоя.
 
-**Форма вызова [`etharp_acd_probe`](../net.lm2#L17995):**
+**Форма вызова [`etharp_acd_probe`](../net.lm2#L21247):**
 
 ```lm2
 net\lwip\etharp_acd_probe(input_netif input_ipaddr)
@@ -2857,8 +2969,10 @@ net\lwip\etharp_acd_probe(input_netif input_ipaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP адрес для новой статической записи |
-| `ethaddr` | `c.lmx_control_extra_lwip_struct_eth_addr_6a92fe8942` | сетевой адрес для новой статической записи |
+| `ipaddr` | `@const_ip4_addr_t` | IP адрес для новой статической записи |
+| `ethaddr` | `@struct_eth_addr` | сетевой адрес для новой статической записи |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t etharp_add_static_entry ( const ip4_addr_t * ipaddr , struct eth_addr * ethaddr )
@@ -2868,7 +2982,7 @@ err_t etharp_add_static_entry ( const ip4_addr_t * ipaddr , struct eth_addr * et
 
 **Результат:** См. return value etharp_add_static_entry.
 
-**Форма вызова [`etharp_add_static_entry`](../net.lm2#L16723):**
+**Форма вызова [`etharp_add_static_entry`](../net.lm2#L20243):**
 
 ```lm2
 net\lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
@@ -2886,7 +3000,7 @@ net\lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | указывает на сетевой интерфейс |
+| `netif` | `@struct_netif` | указывает на сетевой интерфейс |
 
 ```c
 void etharp_cleanup_netif ( struct netif * netif )
@@ -2896,9 +3010,9 @@ void etharp_cleanup_netif ( struct netif * netif )
 
 Удалите все записи таблицы ARP указанного netif.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`etharp_cleanup_netif`](../net.lm2#L15860):**
+**Форма вызова [`etharp_cleanup_netif`](../net.lm2#L24564):**
 
 ```lm2
 net\lwip\etharp_cleanup_netif(input_netif)
@@ -2916,10 +3030,12 @@ net\lwip\etharp_cleanup_netif(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | указывает на index интерфейса |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | указывает на index адреса (сетевой порядок) IP |
-| `eth_ret` | `c.lmx_control_extra_lwip_struct_eth_addr_cce1fe7b2c` | указывает на возврат pointer |
-| `ip_ret` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_4111a4d9d5` | указывает на возврат pointer |
+| `netif` | `@struct_netif` | указывает на index интерфейса |
+| `ipaddr` | `@const_ip4_addr_t` | указывает на index адреса (сетевой порядок) IP |
+| `eth_ret` | `@@struct_eth_addr` | указывает на возврат pointer |
+| `ip_ret` | `@@const_ip4_addr_t` | указывает на возврат pointer |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t etharp_find_addr ( struct netif * netif , const ip4_addr_t * ipaddr , struct eth_addr * * eth_ret , const ip4_addr_t * * ip_ret )
@@ -2931,7 +3047,7 @@ ssize_t etharp_find_addr ( struct netif * netif , const ip4_addr_t * ipaddr , st
 
 обратите внимание: address в таблице ARP указаны в сетевом порядке!
 
-**Форма вызова [`etharp_find_addr`](../net.lm2#L18078):**
+**Форма вызова [`etharp_find_addr`](../net.lm2#L21367):**
 
 ```lm2
 net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
@@ -2950,9 +3066,11 @@ net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `i` | `size_t` | номер записи от 0 до ARP_TABLE_SIZE |
-| `ipaddr` | `@@c.ip4_addr_t` | return value: адрес IP |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_0a48b03834` | return value: указывает на интерфейс |
-| `eth_ret` | `c.lmx_control_extra_lwip_struct_eth_addr_cce1fe7b2c` | return value: адрес ETH |
+| `ipaddr` | `@@ip4_addr_t` | return value: адрес IP |
+| `netif` | `@@struct_netif` | return value: указывает на интерфейс |
+| `eth_ret` | `@@struct_eth_addr` | return value: адрес ETH |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int etharp_get_entry ( size_t i , ip4_addr_t * * ipaddr , struct netif * * netif , struct eth_addr * * eth_ret )
@@ -2962,7 +3080,7 @@ int etharp_get_entry ( size_t i , ip4_addr_t * * ipaddr , struct netif * * netif
 
 **Результат:** 1 для действительного index, 0 в противном случае.
 
-**Форма вызова [`etharp_get_entry`](../net.lm2#L20600):**
+**Форма вызова [`etharp_get_entry`](../net.lm2#L23343):**
 
 ```lm2
 net\lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
@@ -2980,8 +3098,8 @@ net\lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet ARP, пришедший на netif. Освобождается этой function. |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Сетевой интерфейс lwIP, на который прибыл packet pbuf ARP. |
+| `p` | `@struct_pbuf` | packet ARP, пришедший на netif. Освобождается этой function. |
+| `netif` | `@struct_netif` | Сетевой интерфейс lwIP, на который прибыл packet pbuf ARP. |
 
 ```c
 void etharp_input ( struct pbuf * p , struct netif * netif )
@@ -2991,11 +3109,11 @@ void etharp_input ( struct pbuf * p , struct netif * netif )
 
 Должен вызываться для входящих packet ARP. Эта function освобождает pbuf в argument.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: pbuf_free()
 
-**Форма вызова [`etharp_input`](../net.lm2#L18808):**
+**Форма вызова [`etharp_input`](../net.lm2#L22234):**
 
 ```lm2
 net\lwip\etharp_input(input_p input_netif)
@@ -3013,9 +3131,11 @@ net\lwip\etharp_input(input_p input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Сетевой интерфейс lwIP, на который будет отправлен packet IP. |
-| `q` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | Pbuf(ы), содержащие packet IP для отправки. |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP адрес назначения packet. |
+| `netif` | `@struct_netif` | Сетевой интерфейс lwIP, на который будет отправлен packet IP. |
+| `q` | `@struct_pbuf` | Pbuf(ы), содержащие packet IP для отправки. |
+| `ipaddr` | `@const_ip4_addr_t` | IP адрес назначения packet. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t etharp_output ( struct netif * netif , struct pbuf * q , const ip4_addr_t * ipaddr )
@@ -3029,7 +3149,7 @@ err_t etharp_output ( struct netif * netif , struct pbuf * q , const ip4_addr_t 
 
 **Результат:** - ERR_RTE Нет маршрута к месту назначения (нет шлюза к внешним сетям) или type возвращаемого значения etharp_query() или ethernet_output().
 
-**Форма вызова [`etharp_output`](../net.lm2#L17681):**
+**Форма вызова [`etharp_output`](../net.lm2#L21605):**
 
 ```lm2
 net\lwip\etharp_output(input_netif input_q input_ipaddr)
@@ -3047,9 +3167,11 @@ net\lwip\etharp_output(input_netif input_q input_ipaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Сетевой интерфейс lwIP, на котором необходимо запрашивать ipaddr. |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | Адрес IP, который необходимо разрешить. |
-| `q` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | Если это не NULL, pbuf должен быть доставлен по адресу IP. q не освобождается этой function. |
+| `netif` | `@struct_netif` | Сетевой интерфейс lwIP, на котором необходимо запрашивать ipaddr. |
+| `ipaddr` | `@const_ip4_addr_t` | Адрес IP, который необходимо разрешить. |
+| `q` | `@struct_pbuf` | Если это не NULL, pbuf должен быть доставлен по адресу IP. q не освобождается этой function. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t etharp_query ( struct netif * netif , const ip4_addr_t * ipaddr , struct pbuf * q )
@@ -3073,7 +3195,7 @@ err_t etharp_query ( struct netif * netif , const ip4_addr_t * ipaddr , struct p
 
 примечание: q должен быть только packet ONE, а не queue packet!
 
-**Форма вызова [`etharp_query`](../net.lm2#L17742):**
+**Форма вызова [`etharp_query`](../net.lm2#L21387):**
 
 ```lm2
 net\lwip\etharp_query(input_netif input_ipaddr input_q)
@@ -3091,7 +3213,9 @@ net\lwip\etharp_query(input_netif input_ipaddr input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP адрес статической записи, которую нужно удалить. |
+| `ipaddr` | `@const_ip4_addr_t` | IP адрес статической записи, которую нужно удалить. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t etharp_remove_static_entry ( const ip4_addr_t * ipaddr )
@@ -3101,7 +3225,7 @@ err_t etharp_remove_static_entry ( const ip4_addr_t * ipaddr )
 
 **Результат:** ERR_OK: запись удалена ERR_MEM: запись не найдена ERR_ARG: запись была не статической, а динамической
 
-**Форма вызова [`etharp_remove_static_entry`](../net.lm2#L15386):**
+**Форма вызова [`etharp_remove_static_entry`](../net.lm2#L24081):**
 
 ```lm2
 net\lwip\etharp_remove_static_entry(input_ipaddr)
@@ -3119,8 +3243,10 @@ net\lwip\etharp_remove_static_entry(input_ipaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс lwip, на который следует отправить запрос |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес IP, по которому можно запросить |
+| `netif` | `@struct_netif` | сетевой интерфейс lwip, на который следует отправить запрос |
+| `ipaddr` | `@const_ip4_addr_t` | адрес IP, по которому можно запросить |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t etharp_request ( struct netif * netif , const ip4_addr_t * ipaddr )
@@ -3130,7 +3256,7 @@ err_t etharp_request ( struct netif * netif , const ip4_addr_t * ipaddr )
 
 **Результат:** ERR_OK, если запрос отправлен. ERR_MEM, если packet ARP не может быть выделен другим packet err_t в случае сбоя.
 
-**Форма вызова [`etharp_request`](../net.lm2#L18004):**
+**Форма вызова [`etharp_request`](../net.lm2#L21256):**
 
 ```lm2
 net\lwip\etharp_request(input_netif input_ipaddr)
@@ -3156,9 +3282,9 @@ void etharp_tmr ( void )
 
 Эту function следует вызывать каждые миллисекунды ARP_TMR_INTERVAL (секунды 1), чтобы истечь записи в таблице ARP.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`etharp_tmr`](../net.lm2#L20758):**
+**Форма вызова [`etharp_tmr`](../net.lm2#L23814):**
 
 ```lm2
 net\lwip\etharp_tmr()
@@ -3176,9 +3302,11 @@ net\lwip\etharp_tmr()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Сетевой интерфейс lwIP, на который будет отправлен packet IP. |
-| `q` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | Pbuf(ы), содержащие packet IP для отправки. |
-| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IP адрес назначения packet. |
+| `netif` | `@struct_netif` | Сетевой интерфейс lwIP, на который будет отправлен packet IP. |
+| `q` | `@struct_pbuf` | Pbuf(ы), содержащие packet IP для отправки. |
+| `ip6addr` | `@const_ip6_addr_t` | IP адрес назначения packet. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ethip6_output ( struct netif * netif , struct pbuf * q , const ip6_addr_t * ip6addr )
@@ -3194,7 +3322,7 @@ err_t ethip6_output ( struct netif * netif , struct pbuf * q , const ip6_addr_t 
 
 **Результат:** - ERR_OK или return value `nd6_get_next_hop_addr_or_queue`.
 
-**Форма вызова [`ethip6_output`](../net.lm2#L17758):**
+**Форма вызова [`ethip6_output`](../net.lm2#L21621):**
 
 ```lm2
 net\lwip\ethip6_output(input_netif input_q input_ip6addr)
@@ -3218,13 +3346,15 @@ net\lwip\ethip6_output(input_netif input_q input_ip6addr)
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
+**Тип результата LMX:** `int`.
+
 ```c
 int fcntl ( int s , int cmd , ... )
 ```
 
 Это помогает анализаторам кода/завершению кода, поскольку у него отсутствуют function COMPAT, как определено
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `fcntl`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3238,8 +3368,8 @@ int fcntl ( int s , int cmd , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной packet, для которого должен быть отправлен 'unreachable', p->payload, указывающая на заголовок IPv6 |
-| `c` | `c.lmx_control_extra_lwip_enum_icmp6_dur_code_eb66fe9298` | Код ICMPv6 для недостижимого type |
+| `p` | `@struct_pbuf` | входной packet, для которого должен быть отправлен 'unreachable', p->payload, указывающая на заголовок IPv6 |
+| `c` | `enum_icmp6_dur_code` | Код ICMPv6 для недостижимого type |
 
 ```c
 void icmp6_dest_unreach ( struct pbuf * p , enum icmp6_dur_code c )
@@ -3249,9 +3379,9 @@ void icmp6_dest_unreach ( struct pbuf * p , enum icmp6_dur_code c )
 
 Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`icmp6_dest_unreach`](../net.lm2#L18464):**
+**Форма вызова [`icmp6_dest_unreach`](../net.lm2#L21775):**
 
 ```lm2
 net\lwip\icmp6_dest_unreach(input_p input_c)
@@ -3269,8 +3399,8 @@ net\lwip\icmp6_dest_unreach(input_p input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet mld, p->payload, указывающая на заголовок icmpv6 |
-| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на котором был получен этот packet |
+| `p` | `@struct_pbuf` | packet mld, p->payload, указывающая на заголовок icmpv6 |
+| `inp` | `@struct_netif` | нетиф, на котором был получен этот packet |
 
 ```c
 void icmp6_input ( struct pbuf * p , struct netif * inp )
@@ -3280,9 +3410,9 @@ void icmp6_input ( struct pbuf * p , struct netif * inp )
 
 Будет генерировать ответ на эхо-запросы. Остальные сообщения перенаправляются на nd6_input или mld6_input.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`icmp6_input`](../net.lm2#L18768):**
+**Форма вызова [`icmp6_input`](../net.lm2#L22194):**
 
 ```lm2
 net\lwip\icmp6_input(input_p input_inp)
@@ -3300,8 +3430,8 @@ net\lwip\icmp6_input(input_p input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной packet, для которого должен быть отправлен «слишком большой packet», p->payload, указывающая на заголовок IPv6 |
-| `mtu` | `c.u32_t` | максимальное значение mtu, которое мы можем принять |
+| `p` | `@struct_pbuf` | входной packet, для которого должен быть отправлен «слишком большой packet», p->payload, указывающая на заголовок IPv6 |
+| `mtu` | `u32_t` | максимальное значение mtu, которое мы можем принять |
 
 ```c
 void icmp6_packet_too_big ( struct pbuf * p , u32_t mtu )
@@ -3311,9 +3441,9 @@ void icmp6_packet_too_big ( struct pbuf * p , u32_t mtu )
 
 Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`icmp6_packet_too_big`](../net.lm2#L18935):**
+**Форма вызова [`icmp6_packet_too_big`](../net.lm2#L22446):**
 
 ```lm2
 net\lwip\icmp6_packet_too_big(input_p input_mtu)
@@ -3331,9 +3461,9 @@ net\lwip\icmp6_packet_too_big(input_p input_mtu)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной packet, для которого должна быть отправлена «проблема с параметрами», p->payload, указывающая на заголовок IP |
-| `c` | `c.lmx_control_extra_lwip_enum_icmp6_pp_code_d501d9282a` | Код ICMPv6 для type проблемы с параметрами |
-| `pointer` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | pointer на byte, в котором находится parameter |
+| `p` | `@struct_pbuf` | входной packet, для которого должна быть отправлена «проблема с параметрами», p->payload, указывающая на заголовок IP |
+| `c` | `enum_icmp6_pp_code` | Код ICMPv6 для type проблемы с параметрами |
+| `pointer` | `const_void_ptr` | pointer на byte, в котором находится parameter |
 
 ```c
 void icmp6_param_problem ( struct pbuf * p , enum icmp6_pp_code c , const void * pointer )
@@ -3343,9 +3473,9 @@ void icmp6_param_problem ( struct pbuf * p , enum icmp6_pp_code c , const void *
 
 Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны, а вычисленное offset будет неправильным (рассчитано по ip6_current_header()).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`icmp6_param_problem`](../net.lm2#L18492):**
+**Форма вызова [`icmp6_param_problem`](../net.lm2#L21790):**
 
 ```lm2
 net\lwip\icmp6_param_problem(input_p input_c input_pointer)
@@ -3363,8 +3493,8 @@ net\lwip\icmp6_param_problem(input_p input_c input_pointer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной packet, для которого должно быть отправлено «превышение времени», p->payload, указывающая на заголовок IPv6 |
-| `c` | `c.lmx_control_extra_lwip_enum_icmp6_te_code_df86785602` | Код ICMPv6 для type превышения времени |
+| `p` | `@struct_pbuf` | входной packet, для которого должно быть отправлено «превышение времени», p->payload, указывающая на заголовок IPv6 |
+| `c` | `enum_icmp6_te_code` | Код ICMPv6 для type превышения времени |
 
 ```c
 void icmp6_time_exceeded ( struct pbuf * p , enum icmp6_te_code c )
@@ -3374,9 +3504,9 @@ void icmp6_time_exceeded ( struct pbuf * p , enum icmp6_te_code c )
 
 Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`icmp6_time_exceeded`](../net.lm2#L18477):**
+**Форма вызова [`icmp6_time_exceeded`](../net.lm2#L21803):**
 
 ```lm2
 net\lwip\icmp6_time_exceeded(input_p input_c)
@@ -3394,10 +3524,10 @@ net\lwip\icmp6_time_exceeded(input_p input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной packet, для которого должно быть отправлено «превышение времени», p->payload, указывающая на заголовок IPv6 |
-| `c` | `c.lmx_control_extra_lwip_enum_icmp6_te_code_df86785602` | Код ICMPv6 для type превышения времени |
-| `src_addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | исходный адрес исходного packet с информацией о зоне |
-| `dest_addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | адрес назначения исходного packet с информацией о зоне |
+| `p` | `@struct_pbuf` | входной packet, для которого должно быть отправлено «превышение времени», p->payload, указывающая на заголовок IPv6 |
+| `c` | `enum_icmp6_te_code` | Код ICMPv6 для type превышения времени |
+| `src_addr` | `@const_ip6_addr_t` | исходный адрес исходного packet с информацией о зоне |
+| `dest_addr` | `@const_ip6_addr_t` | адрес назначения исходного packet с информацией о зоне |
 
 ```c
 void icmp6_time_exceeded_with_addrs ( struct pbuf * p , enum icmp6_te_code c , const ip6_addr_t * src_addr , const ip6_addr_t * dest_addr )
@@ -3407,9 +3537,9 @@ void icmp6_time_exceeded_with_addrs ( struct pbuf * p , enum icmp6_te_code c , c
 
 Эту function можно использовать для отправки ответа через некоторое время после получения packet, для которого предназначен этот ответ. Предоставленные address источника и назначения используются в первую очередь для сохранения информации об их зоне.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`icmp6_time_exceeded_with_addrs`](../net.lm2#L18636):**
+**Форма вызова [`icmp6_time_exceeded_with_addrs`](../net.lm2#L21820):**
 
 ```lm2
 net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
@@ -3427,8 +3557,8 @@ net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_des
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной packet, для которого должен быть отправлен 'unreachable', p->payload, указывающая на заголовок IP |
-| `t` | `c.lmx_control_extra_lwip_enum_icmp_dur_type_9674a02ed5` | type packet 'unreachable' |
+| `p` | `@struct_pbuf` | входной packet, для которого должен быть отправлен 'unreachable', p->payload, указывающая на заголовок IP |
+| `t` | `enum_icmp_dur_type` | type packet 'unreachable' |
 
 ```c
 void icmp_dest_unreach ( struct pbuf * p , enum icmp_dur_type t )
@@ -3436,9 +3566,9 @@ void icmp_dest_unreach ( struct pbuf * p , enum icmp_dur_type t )
 
 Отправьте packet icmp «пункт назначения недоступен», вызываемый из ip_input(), если протокол транспортного уровня неизвестен, и из udp_input(), если локальный порт не привязан.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`icmp_dest_unreach`](../net.lm2#L18506):**
+**Форма вызова [`icmp_dest_unreach`](../net.lm2#L21834):**
 
 ```lm2
 net\lwip\icmp_dest_unreach(input_p input_t)
@@ -3456,8 +3586,8 @@ net\lwip\icmp_dest_unreach(input_p input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet эхо-запроса icmp, p->payload, указывающая на заголовок icmp |
-| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на котором был получен этот packet |
+| `p` | `@struct_pbuf` | packet эхо-запроса icmp, p->payload, указывающая на заголовок icmp |
+| `inp` | `@struct_netif` | нетиф, на котором был получен этот packet |
 
 ```c
 void icmp_input ( struct pbuf * p , struct netif * inp )
@@ -3467,9 +3597,9 @@ void icmp_input ( struct pbuf * p , struct netif * inp )
 
 В настоящее время обрабатывает только эхо-запросы icmp и отправляет эхо-ответ.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`icmp_input`](../net.lm2#L18775):**
+**Форма вызова [`icmp_input`](../net.lm2#L22201):**
 
 ```lm2
 net\lwip\icmp_input(input_p input_inp)
@@ -3487,8 +3617,8 @@ net\lwip\icmp_input(input_p input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной packet, для которого должно быть отправлено «превышение времени», p->payload, указывающая на заголовок IP |
-| `t` | `c.lmx_control_extra_lwip_enum_icmp_te_type_1fbd665388` | type packet «превышено время» |
+| `p` | `@struct_pbuf` | входной packet, для которого должно быть отправлено «превышение времени», p->payload, указывающая на заголовок IP |
+| `t` | `enum_icmp_te_type` | type packet «превышено время» |
 
 ```c
 void icmp_time_exceeded ( struct pbuf * p , enum icmp_te_type t )
@@ -3496,9 +3626,9 @@ void icmp_time_exceeded ( struct pbuf * p , enum icmp_te_type t )
 
 Отправьте packet «превышено время», вызываемый из ip_forward(), если TTL равен 0.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`icmp_time_exceeded`](../net.lm2#L18619):**
+**Форма вызова [`icmp_time_exceeded`](../net.lm2#L21847):**
 
 ```lm2
 net\lwip\icmp_time_exceeded(input_p input_t)
@@ -3524,9 +3654,9 @@ void igmp_init ( void )
 
 Инициализируйте модуль IGMP.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`igmp_init`](../net.lm2#L20764):**
+**Форма вызова [`igmp_init`](../net.lm2#L23820):**
 
 ```lm2
 net\lwip\igmp_init()
@@ -3544,9 +3674,9 @@ net\lwip\igmp_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | получен packet igmp, p->payload указывает на заголовок igmp |
-| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором был получен packet |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес назначения packet igmp |
+| `p` | `@struct_pbuf` | получен packet igmp, p->payload указывает на заголовок igmp |
+| `inp` | `@struct_netif` | сетевой интерфейс, на котором был получен packet |
+| `dest` | `@const_ip4_addr_t` | IP-адрес назначения packet igmp |
 
 ```c
 void igmp_input ( struct pbuf * p , struct netif * inp , const ip4_addr_t * dest )
@@ -3554,9 +3684,9 @@ void igmp_input ( struct pbuf * p , struct netif * inp , const ip4_addr_t * dest
 
 Вызывается из ip_input(), если получен новый packet IGMP.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`igmp_input`](../net.lm2#L18272):**
+**Форма вызова [`igmp_input`](../net.lm2#L22262):**
 
 ```lm2
 net\lwip\igmp_input(input_p input_inp input_dest)
@@ -3574,8 +3704,10 @@ net\lwip\igmp_input(input_p input_inp input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ifaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес сетевого интерфейса, который должен присоединиться к новой группе |
-| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес группы, к которой присоединиться |
+| `ifaddr` | `@const_ip4_addr_t` | IP-адрес сетевого интерфейса, который должен присоединиться к новой группе |
+| `groupaddr` | `@const_ip4_addr_t` | IP-адрес группы, к которой присоединиться |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t igmp_joingroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr )
@@ -3583,7 +3715,7 @@ err_t igmp_joingroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr 
 
 **Результат:** ERR_OK, если группа была присоединена к сети, err_t в противном случае.
 
-**Форма вызова [`igmp_joingroup`](../net.lm2#L15368):**
+**Форма вызова [`igmp_joingroup`](../net.lm2#L24063):**
 
 ```lm2
 net\lwip\igmp_joingroup(input_ifaddr input_groupaddr)
@@ -3601,8 +3733,10 @@ net\lwip\igmp_joingroup(input_ifaddr input_groupaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который должен присоединиться к новой группе |
-| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес группы, к которой присоединиться |
+| `netif` | `@struct_netif` | сетевой интерфейс, который должен присоединиться к новой группе |
+| `groupaddr` | `@const_ip4_addr_t` | IP-адрес группы, к которой присоединиться |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t igmp_joingroup_netif ( struct netif * netif , const ip4_addr_t * groupaddr )
@@ -3610,7 +3744,7 @@ err_t igmp_joingroup_netif ( struct netif * netif , const ip4_addr_t * groupaddr
 
 **Результат:** ERR_OK, если группа была присоединена по сети, err_t в противном случае.
 
-**Форма вызова [`igmp_joingroup_netif`](../net.lm2#L17955):**
+**Форма вызова [`igmp_joingroup_netif`](../net.lm2#L21207):**
 
 ```lm2
 net\lwip\igmp_joingroup_netif(input_netif input_groupaddr)
@@ -3628,8 +3762,10 @@ net\lwip\igmp_joingroup_netif(input_netif input_groupaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ifaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | ip адрес сетевого интерфейса, который должен выйти из группы |
-| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | ip адрес группы, которую оставить |
+| `ifaddr` | `@const_ip4_addr_t` | ip адрес сетевого интерфейса, который должен выйти из группы |
+| `groupaddr` | `@const_ip4_addr_t` | ip адрес группы, которую оставить |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t igmp_leavegroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr )
@@ -3637,7 +3773,7 @@ err_t igmp_leavegroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr
 
 **Результат:** ERR_OK, если группа осталась в сети, err_t в противном случае.
 
-**Форма вызова [`igmp_leavegroup`](../net.lm2#L15375):**
+**Форма вызова [`igmp_leavegroup`](../net.lm2#L24070):**
 
 ```lm2
 net\lwip\igmp_leavegroup(input_ifaddr input_groupaddr)
@@ -3655,8 +3791,10 @@ net\lwip\igmp_leavegroup(input_ifaddr input_groupaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который должен выйти из группы |
-| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | ip адрес группы, которую оставить |
+| `netif` | `@struct_netif` | сетевой интерфейс, который должен выйти из группы |
+| `groupaddr` | `@const_ip4_addr_t` | ip адрес группы, которую оставить |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t igmp_leavegroup_netif ( struct netif * netif , const ip4_addr_t * groupaddr )
@@ -3664,7 +3802,7 @@ err_t igmp_leavegroup_netif ( struct netif * netif , const ip4_addr_t * groupadd
 
 **Результат:** ERR_OK, если группа осталась в нетифе, err_t в противном случае.
 
-**Форма вызова [`igmp_leavegroup_netif`](../net.lm2#L17962):**
+**Форма вызова [`igmp_leavegroup_netif`](../net.lm2#L21214):**
 
 ```lm2
 net\lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
@@ -3682,8 +3820,10 @@ net\lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ifp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который нужно искать |
-| `addr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес группы для поиска |
+| `ifp` | `@struct_netif` | сетевой интерфейс, который нужно искать |
+| `addr` | `@const_ip4_addr_t` | IP-адрес группы для поиска |
+
+**Тип результата LMX:** `@struct_igmp_group`.
 
 ```c
 struct igmp_group * igmp_lookfor_group ( struct netif * ifp , const ip4_addr_t * addr )
@@ -3693,7 +3833,7 @@ struct igmp_group * igmp_lookfor_group ( struct netif * ifp , const ip4_addr_t *
 
 **Результат:** структура igmp_group*, если группа найдена, NULL, если группа не найдена.
 
-**Форма вызова [`igmp_lookfor_group`](../net.lm2#L17931):**
+**Форма вызова [`igmp_lookfor_group`](../net.lm2#L21183):**
 
 ```lm2
 net\lwip\igmp_lookfor_group(input_ifp input_addr)
@@ -3711,7 +3851,7 @@ net\lwip\igmp_lookfor_group(input_ifp input_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором сообщается о членстве в IGMP |
+| `netif` | `@struct_netif` | сетевой интерфейс, на котором сообщается о членстве в IGMP |
 
 ```c
 void igmp_report_groups ( struct netif * netif )
@@ -3719,9 +3859,9 @@ void igmp_report_groups ( struct netif * netif )
 
 Сообщить о членстве в IGMP для этого интерфейса
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`igmp_report_groups`](../net.lm2#L15866):**
+**Форма вызова [`igmp_report_groups`](../net.lm2#L24570):**
 
 ```lm2
 net\lwip\igmp_report_groups(input_netif)
@@ -3739,7 +3879,9 @@ net\lwip\igmp_report_groups(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором запускается обработка IGMP |
+| `netif` | `@struct_netif` | сетевой интерфейс, на котором запускается обработка IGMP |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t igmp_start ( struct netif * netif )
@@ -3747,9 +3889,9 @@ err_t igmp_start ( struct netif * netif )
 
 Запустить обработку IGMP на интерфейсе.
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`igmp_start`](../net.lm2#L15766):**
+**Форма вызова [`igmp_start`](../net.lm2#L24470):**
 
 ```lm2
 net\lwip\igmp_start(input_netif)
@@ -3767,7 +3909,9 @@ net\lwip\igmp_start(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором останавливается обработка IGMP |
+| `netif` | `@struct_netif` | сетевой интерфейс, на котором останавливается обработка IGMP |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t igmp_stop ( struct netif * netif )
@@ -3775,9 +3919,9 @@ err_t igmp_stop ( struct netif * netif )
 
 Остановить обработку IGMP на интерфейсе.
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`igmp_stop`](../net.lm2#L15772):**
+**Форма вызова [`igmp_stop`](../net.lm2#L24476):**
 
 ```lm2
 net\lwip\igmp_stop(input_netif)
@@ -3801,9 +3945,9 @@ void igmp_tmr ( void )
 
 function таймера igmp (как для NO_SYS=1 , так и для =0) должна вызываться каждые миллисекунды IGMP_TMR_INTERVAL (по умолчанию 100 мс).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`igmp_tmr`](../net.lm2#L20771):**
+**Форма вызова [`igmp_tmr`](../net.lm2#L23827):**
 
 ```lm2
 net\lwip\igmp_tmr()
@@ -3821,8 +3965,10 @@ net\lwip\igmp_tmr()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | начало buffer для расчета контрольной суммы (alignment не требуется) |
-| `len` | `c.u16_t` | длина buffer для вычисления контрольной суммы |
+| `dataptr` | `const_void_ptr` | начало buffer для расчета контрольной суммы (alignment не требуется) |
+| `len` | `u16_t` | длина buffer для вычисления контрольной суммы |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t inet_chksum ( const void * dataptr , u16_t len )
@@ -3834,7 +3980,7 @@ inet_chksum:
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова [`inet_chksum`](../net.lm2#L17027):**
+**Форма вызова [`inet_chksum`](../net.lm2#L19668):**
 
 ```lm2
 net\lwip\inet_chksum(input_dataptr input_len)
@@ -3852,7 +3998,9 @@ net\lwip\inet_chksum(input_dataptr input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbuf, над которой должна быть рассчитана контрольная сумма |
+| `p` | `@struct_pbuf` | цепочка pbuf, над которой должна быть рассчитана контрольная сумма |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t inet_chksum_pbuf ( struct pbuf * p )
@@ -3862,7 +4010,7 @@ u16_t inet_chksum_pbuf ( struct pbuf * p )
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова [`inet_chksum_pbuf`](../net.lm2#L16010):**
+**Форма вызова [`inet_chksum_pbuf`](../net.lm2#L24714):**
 
 ```lm2
 net\lwip\inet_chksum_pbuf(input_p)
@@ -3880,11 +4028,13 @@ net\lwip\inet_chksum_pbuf(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
-| `proto` | `c.u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
-| `proto_len` | `c.u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `p` | `@struct_pbuf` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
+| `proto` | `u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
+| `proto_len` | `u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
+| `src` | `@const_ip4_addr_t` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
+| `dest` | `@const_ip4_addr_t` | — |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t inet_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const ip4_addr_t * src , const ip4_addr_t * dest )
@@ -3897,7 +4047,7 @@ inet_chksum_pseudo:
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова [`inet_chksum_pseudo`](../net.lm2#L19018):**
+**Форма вызова [`inet_chksum_pseudo`](../net.lm2#L22466):**
 
 ```lm2
 net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
@@ -3915,12 +4065,14 @@ net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
-| `proto` | `c.u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
-| `proto_len` | `c.u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
-| `chksum_len` | `c.u16_t` | — |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `p` | `@struct_pbuf` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
+| `proto` | `u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
+| `proto_len` | `u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
+| `chksum_len` | `u16_t` | — |
+| `src` | `@const_ip4_addr_t` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
+| `dest` | `@const_ip4_addr_t` | — |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t inet_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len , u16_t chksum_len , const ip4_addr_t * src , const ip4_addr_t * dest )
@@ -3933,7 +4085,7 @@ inet_chksum_pseudo_partial:
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова [`inet_chksum_pseudo_partial`](../net.lm2#L19063):**
+**Форма вызова [`inet_chksum_pseudo_partial`](../net.lm2#L22529):**
 
 ```lm2
 net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
@@ -3951,8 +4103,10 @@ net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_ch
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `c.u32_t` | адрес для проверки |
-| `netif` | `c.lmx_control_extra_lwip_readonly_struct_netif_1ccb58d1c3` | сетевой интерфейс, по которому проверяется адрес |
+| `addr` | `u32_t` | адрес для проверки |
+| `netif` | `@const_struct_netif` | сетевой интерфейс, по которому проверяется адрес |
+
+**Тип результата LMX:** `u8_t`.
 
 ```c
 u8_t ip4_addr_isbroadcast_u32 ( u32_t addr , const struct netif * netif )
@@ -3964,7 +4118,7 @@ u8_t ip4_addr_isbroadcast_u32 ( u32_t addr , const struct netif * netif )
 
 устарел: переименован в ip4_addr_eq.
 
-**Форма вызова [`ip4_addr_isbroadcast_u32`](../net.lm2#L19930):**
+**Форма вызова [`ip4_addr_isbroadcast_u32`](../net.lm2#L23427):**
 
 ```lm2
 net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
@@ -3982,7 +4136,9 @@ net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netmask` | `c.u32_t` | проверяемая сетевая маска IPv4 (в порядке сетевых byte!) |
+| `netmask` | `u32_t` | проверяемая сетевая маска IPv4 (в порядке сетевых byte!) |
+
+**Тип результата LMX:** `u8_t`.
 
 ```c
 u8_t ip4_addr_netmask_valid ( u32_t netmask )
@@ -3992,7 +4148,7 @@ u8_t ip4_addr_netmask_valid ( u32_t netmask )
 
 **Результат:** 1, если сетевая маска действительна, 0, если нет.
 
-**Форма вызова [`ip4_addr_netmask_valid`](../net.lm2#L16265):**
+**Форма вызова [`ip4_addr_netmask_valid`](../net.lm2#L25560):**
 
 ```lm2
 net\lwip\ip4_addr_netmask_valid(input_netmask)
@@ -4010,7 +4166,7 @@ net\lwip\ip4_addr_netmask_valid(input_netmask)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet IP, p->payload, указывающая на заголовок IP |
+| `p` | `@struct_pbuf` | packet IP, p->payload, указывающая на заголовок IP |
 
 ```c
 void ip4_debug_print ( struct pbuf * p )
@@ -4018,9 +4174,9 @@ void ip4_debug_print ( struct pbuf * p )
 
 Распечатайте заголовок IP с помощью LWIP_DEBUGF.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ip4_debug_print`](../net.lm2#L16030):**
+**Форма вызова [`ip4_debug_print`](../net.lm2#L24734):**
 
 ```lm2
 net\lwip\ip4_debug_print(input_p)
@@ -4038,9 +4194,11 @@ net\lwip\ip4_debug_print(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | ip-packet для отправки |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на который отправить |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес назначения, на который отправить |
+| `p` | `@struct_pbuf` | ip-packet для отправки |
+| `netif` | `@struct_netif` | нетиф, на который отправить |
+| `dest` | `@const_ip4_addr_t` | IP-адрес назначения, на который отправить |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip4_frag ( struct pbuf * p , struct netif * netif , const ip4_addr_t * dest )
@@ -4052,7 +4210,7 @@ err_t ip4_frag ( struct pbuf * p , struct netif * netif , const ip4_addr_t * des
 
 **Результат:** ERR_OK в случае успешной отправки, err_t в противном случае.
 
-**Форма вызова [`ip4_frag`](../net.lm2#L18287):**
+**Форма вызова [`ip4_frag`](../net.lm2#L22277):**
 
 ```lm2
 net\lwip\ip4_frag(input_p input_netif input_dest)
@@ -4070,8 +4228,10 @@ net\lwip\ip4_frag(input_p input_netif input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | полученный packet IP (p->payload указывает на заголовок IP) |
-| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на котором был получен этот packet |
+| `p` | `@struct_pbuf` | полученный packet IP (p->payload указывает на заголовок IP) |
+| `inp` | `@struct_netif` | нетиф, на котором был получен этот packet |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip4_input ( struct pbuf * p , struct netif * inp )
@@ -4083,7 +4243,7 @@ err_t ip4_input ( struct pbuf * p , struct netif * inp )
 
 **Результат:** ERR_OK, если packet был обработан (может вернуть ERR_*, если он не был обработан, но в настоящее время всегда возвращает ERR_OK)
 
-**Форма вызова [`ip4_input`](../net.lm2#L18728):**
+**Форма вызова [`ip4_input`](../net.lm2#L22154):**
 
 ```lm2
 net\lwip\ip4_input(input_p input_inp)
@@ -4101,12 +4261,14 @@ net\lwip\ip4_input(input_p input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IP, а p->payload указывает на этот заголовок IP) |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес источника IP для отправки (если src == IP4_ADDR_ANY, в качестве адреса источника используется адрес IP netif, используемый для отправки) |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес назначения IP для отправки packet |
-| `ttl` | `c.u8_t` | значение TTL, которое необходимо установить в заголовке IP. |
-| `tos` | `c.u8_t` | значение TOS, которое необходимо установить в заголовке IP. |
-| `proto` | `c.u8_t` | PROTOCOL должен быть установлен в заголовке IP. |
+| `p` | `@struct_pbuf` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IP, а p->payload указывает на этот заголовок IP) |
+| `src` | `@const_ip4_addr_t` | адрес источника IP для отправки (если src == IP4_ADDR_ANY, в качестве адреса источника используется адрес IP netif, используемый для отправки) |
+| `dest` | `@const_ip4_addr_t` | адрес назначения IP для отправки packet |
+| `ttl` | `u8_t` | значение TTL, которое необходимо установить в заголовке IP. |
+| `tos` | `u8_t` | значение TOS, которое необходимо установить в заголовке IP. |
+| `proto` | `u8_t` | PROTOCOL должен быть установлен в заголовке IP. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip4_output ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto )
@@ -4116,7 +4278,7 @@ err_t ip4_output ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t *
 
 **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-**Форма вызова [`ip4_output`](../net.lm2#L18396):**
+**Форма вызова [`ip4_output`](../net.lm2#L21995):**
 
 ```lm2
 net\lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto)
@@ -4134,13 +4296,15 @@ net\lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IP, а p->payload указывает на этот заголовок IP) |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес источника IP для отправки (если src == IP4_ADDR_ANY, в качестве адреса источника используется адрес IP netif, используемый для отправки) |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес назначения IP для отправки packet |
-| `ttl` | `c.u8_t` | значение TTL, которое необходимо установить в заголовке IP. |
-| `tos` | `c.u8_t` | значение TOS, которое необходимо установить в заголовке IP. |
-| `proto` | `c.u8_t` | PROTOCOL должен быть установлен в заголовке IP. |
-| `netif_hint` | `c.lmx_control_extra_lwip_struct_netif_hint_e503d9e170` | pointer подсказки вывода netif установлен в netif->hint перед вызовом ip_output_if() |
+| `p` | `@struct_pbuf` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IP, а p->payload указывает на этот заголовок IP) |
+| `src` | `@const_ip4_addr_t` | адрес источника IP для отправки (если src == IP4_ADDR_ANY, в качестве адреса источника используется адрес IP netif, используемый для отправки) |
+| `dest` | `@const_ip4_addr_t` | адрес назначения IP для отправки packet |
+| `ttl` | `u8_t` | значение TTL, которое необходимо установить в заголовке IP. |
+| `tos` | `u8_t` | значение TOS, которое необходимо установить в заголовке IP. |
+| `proto` | `u8_t` | PROTOCOL должен быть установлен в заголовке IP. |
+| `netif_hint` | `@struct_netif_hint` | pointer подсказки вывода netif установлен в netif->hint перед вызовом ip_output_if() |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip4_output_hinted ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif_hint * netif_hint )
@@ -4150,7 +4314,7 @@ err_t ip4_output_hinted ( struct pbuf * p , const ip4_addr_t * src , const ip4_a
 
 **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-**Форма вызова [`ip4_output_hinted`](../net.lm2#L18591):**
+**Форма вызова [`ip4_output_hinted`](../net.lm2#L21970):**
 
 ```lm2
 net\lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos input_proto input_netif_hint)
@@ -4168,13 +4332,15 @@ net\lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IP, а p->payload указывает на этот заголовок IP) |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес источника IP для отправки (если src == IP4_ADDR_ANY, в качестве адреса источника используется адрес IP netif, используемый для отправки) |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес назначения IP для отправки packet |
-| `ttl` | `c.u8_t` | значение TTL, которое необходимо установить в заголовке IP. |
-| `tos` | `c.u8_t` | значение TOS, которое необходимо установить в заголовке IP. |
-| `proto` | `c.u8_t` | PROTOCOL должен быть установлен в заголовке IP. |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, на который отправить этот packet |
+| `p` | `@struct_pbuf` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IP, а p->payload указывает на этот заголовок IP) |
+| `src` | `@const_ip4_addr_t` | адрес источника IP для отправки (если src == IP4_ADDR_ANY, в качестве адреса источника используется адрес IP netif, используемый для отправки) |
+| `dest` | `@const_ip4_addr_t` | адрес назначения IP для отправки packet |
+| `ttl` | `u8_t` | значение TTL, которое необходимо установить в заголовке IP. |
+| `tos` | `u8_t` | значение TOS, которое необходимо установить в заголовке IP. |
+| `proto` | `u8_t` | PROTOCOL должен быть установлен в заголовке IP. |
+| `netif` | `@struct_netif` | netif, на который отправить этот packet |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip4_output_if ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif )
@@ -4187,7 +4353,7 @@ ERR_BUF if p недостаточно места для IP/LINK headers возв
 
 примечание: ip_id: RFC791  «некоторые хосты могут просто использовать уникальные идентификаторы независимо от места назначения»
 
-**Форма вызова [`ip4_output_if`](../net.lm2#L18552):**
+**Форма вызова [`ip4_output_if`](../net.lm2#L21890):**
 
 ```lm2
 net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
@@ -4205,15 +4371,17 @@ net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_pr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
-| `ttl` | `c.u8_t` | — |
-| `tos` | `c.u8_t` | — |
-| `proto` | `c.u8_t` | — |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `p` | `@struct_pbuf` | — |
+| `src` | `@const_ip4_addr_t` | — |
+| `dest` | `@const_ip4_addr_t` | — |
+| `ttl` | `u8_t` | — |
+| `tos` | `u8_t` | — |
+| `proto` | `u8_t` | — |
+| `netif` | `@struct_netif` | — |
 | `ip_options` | `@` | — |
-| `optlen` | `c.u16_t` | — |
+| `optlen` | `u16_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip4_output_if_opt ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif , void * ip_options , u16_t optlen )
@@ -4223,9 +4391,9 @@ err_t ip4_output_if_opt ( struct pbuf * p , const ip4_addr_t * src , const ip4_a
 
 @ param ip_options pointer на параметры IP, скопированный в заголовок IP @ param optlen длина ip_options
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`ip4_output_if_opt`](../net.lm2#L18332):**
+**Форма вызова [`ip4_output_if_opt`](../net.lm2#L21929):**
 
 ```lm2
 net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
@@ -4243,15 +4411,17 @@ net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
-| `ttl` | `c.u8_t` | — |
-| `tos` | `c.u8_t` | — |
-| `proto` | `c.u8_t` | — |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `p` | `@struct_pbuf` | — |
+| `src` | `@const_ip4_addr_t` | — |
+| `dest` | `@const_ip4_addr_t` | — |
+| `ttl` | `u8_t` | — |
+| `tos` | `u8_t` | — |
+| `proto` | `u8_t` | — |
+| `netif` | `@struct_netif` | — |
 | `ip_options` | `@` | — |
-| `optlen` | `c.u16_t` | — |
+| `optlen` | `u16_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip4_output_if_opt_src ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif , void * ip_options , u16_t optlen )
@@ -4259,9 +4429,9 @@ err_t ip4_output_if_opt_src ( struct pbuf * p , const ip4_addr_t * src , const i
 
 То же, что и ip_output_if_opt(), но адрес 'src' не заменяется адресом netif, если это 'any'.
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`ip4_output_if_opt_src`](../net.lm2#L18346):**
+**Форма вызова [`ip4_output_if_opt_src`](../net.lm2#L21943):**
 
 ```lm2
 net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
@@ -4279,13 +4449,15 @@ net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
-| `ttl` | `c.u8_t` | — |
-| `tos` | `c.u8_t` | — |
-| `proto` | `c.u8_t` | — |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `p` | `@struct_pbuf` | — |
+| `src` | `@const_ip4_addr_t` | — |
+| `dest` | `@const_ip4_addr_t` | — |
+| `ttl` | `u8_t` | — |
+| `tos` | `u8_t` | — |
+| `proto` | `u8_t` | — |
+| `netif` | `@struct_netif` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip4_output_if_src ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif )
@@ -4293,9 +4465,9 @@ err_t ip4_output_if_src ( struct pbuf * p , const ip4_addr_t * src , const ip4_a
 
 То же, что и ip_output_if(), но адрес 'src' не заменяется адресом netif, если это 'any'.
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`ip4_output_if_src`](../net.lm2#L18564):**
+**Форма вызова [`ip4_output_if_src`](../net.lm2#L21902):**
 
 ```lm2
 net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
@@ -4313,7 +4485,9 @@ net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | указывает на цепочку pbuf фрагмента |
+| `p` | `@struct_pbuf` | указывает на цепочку pbuf фрагмента |
+
+**Тип результата LMX:** `@struct_pbuf`.
 
 ```c
 struct pbuf * ip4_reass ( struct pbuf * p )
@@ -4323,7 +4497,7 @@ struct pbuf * ip4_reass ( struct pbuf * p )
 
 **Результат:** NULL, если сборка неполная, ? иначе
 
-**Форма вызова [`ip4_reass`](../net.lm2#L15985):**
+**Форма вызова [`ip4_reass`](../net.lm2#L24679):**
 
 ```lm2
 net\lwip\ip4_reass(input_p)
@@ -4341,7 +4515,9 @@ net\lwip\ip4_reass(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | адрес назначения IP, по которому найти маршрут |
+| `dest` | `@const_ip4_addr_t` | адрес назначения IP, по которому найти маршрут |
+
+**Тип результата LMX:** `@struct_netif`.
 
 ```c
 struct netif * ip4_route ( const ip4_addr_t * dest )
@@ -4351,7 +4527,7 @@ struct netif * ip4_route ( const ip4_addr_t * dest )
 
 **Результат:** нетиф, по которому отправить, чтобы достичь места назначения
 
-**Форма вызова [`ip4_route`](../net.lm2#L15356):**
+**Форма вызова [`ip4_route`](../net.lm2#L24051):**
 
 ```lm2
 net\lwip\ip4_route(input_dest)
@@ -4369,8 +4545,10 @@ net\lwip\ip4_route(input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `src` | `@const_ip4_addr_t` | — |
+| `dest` | `@const_ip4_addr_t` | — |
+
+**Тип результата LMX:** `@struct_netif`.
 
 ```c
 struct netif * ip4_route_src ( const ip4_addr_t * src , const ip4_addr_t * dest )
@@ -4378,9 +4556,9 @@ struct netif * ip4_route_src ( const ip4_addr_t * src , const ip4_addr_t * dest 
 
 Маршрутизация IPv4 на основе источника должна быть полностью реализована в LWIP_HOOK_IP4_ROUTE_SRC(). Эта function предоставляет только parameter.
 
-**Native result:** `struct netif *`.
+**Нативный результат:** `struct netif *`.
 
-**Форма вызова [`ip4_route_src`](../net.lm2#L15399):**
+**Форма вызова [`ip4_route_src`](../net.lm2#L24094):**
 
 ```lm2
 net\lwip\ip4_route_src(input_src input_dest)
@@ -4398,15 +4576,15 @@ net\lwip\ip4_route_src(input_src input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `default_multicast_netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `default_multicast_netif` | `@struct_netif` | — |
 
 ```c
 void ip4_set_default_multicast_netif ( struct netif * default_multicast_netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ip4_set_default_multicast_netif`](../net.lm2#L15720):**
+**Форма вызова [`ip4_set_default_multicast_netif`](../net.lm2#L24424):**
 
 ```lm2
 net\lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
@@ -4426,8 +4604,10 @@ net\lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | Адрес IP в представлении ascii (например, "127.0.0.1") |
-| `addr` | `@c.ip4_addr_t` | pointer, для которого следует сохранить IP-адрес в сетевом порядке |
+| `cp` | `const_char_ptr` | Адрес IP в представлении ascii (например, "127.0.0.1") |
+| `addr` | `@ip4_addr_t` | pointer, для которого следует сохранить IP-адрес в сетевом порядке |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ip4addr_aton ( const char * cp , ip4_addr_t * addr )
@@ -4437,7 +4617,7 @@ int ip4addr_aton ( const char * cp , ip4_addr_t * addr )
 
 **Результат:** 1, если cp можно преобразовать в addr, 0 в случае ошибки
 
-**Форма вызова [`ip4addr_aton`](../net.lm2#L16586):**
+**Форма вызова [`ip4addr_aton`](../net.lm2#L19495):**
 
 ```lm2
 net\lwip\ip4addr_aton(input_cp input_addr)
@@ -4455,7 +4635,9 @@ net\lwip\ip4addr_aton(input_cp input_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес в сети для конвертации |
+| `addr` | `@const_ip4_addr_t` | IP-адрес в сети для конвертации |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * ip4addr_ntoa ( const ip4_addr_t * addr )
@@ -4468,7 +4650,7 @@ char * ip4addr_ntoa ( const ip4_addr_t * addr )
 
 **Результат:** pointer на глобальный статический (!) buffer, содержащий представление ASCII адреса addr.
 
-**Форма вызова [`ip4addr_ntoa`](../net.lm2#L15343):**
+**Форма вызова [`ip4addr_ntoa`](../net.lm2#L24038):**
 
 ```lm2
 net\lwip\ip4addr_ntoa(input_addr)
@@ -4486,9 +4668,11 @@ net\lwip\ip4addr_ntoa(input_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP-адрес в сети для конвертации |
+| `addr` | `@const_ip4_addr_t` | IP-адрес в сети для конвертации |
 | `buf` | `@char` | целевой buffer, в котором хранится string |
 | `buflen` | `int` | длина буфа |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * ip4addr_ntoa_r ( const ip4_addr_t * addr , char * buf , int buflen )
@@ -4498,7 +4682,7 @@ char * ip4addr_ntoa_r ( const ip4_addr_t * addr , char * buf , int buflen )
 
 **Результат:** либо pointer на buf, который теперь содержит ASCII-представление addr, либо NULL, если buf был слишком мал.
 
-**Форма вызова [`ip4addr_ntoa_r`](../net.lm2#L16765):**
+**Форма вызова [`ip4addr_ntoa_r`](../net.lm2#L20228):**
 
 ```lm2
 net\lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
@@ -4516,11 +4700,13 @@ net\lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
-| `proto` | `c.u8_t` | протокол ipv6/следующий заголовок (используется для контрольной суммы псевдозаголовка) |
-| `proto_len` | `c.u16_t` | длина payload ipv6 (используется для контрольной суммы псевдозаголовка) |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | исходный IPv6-адрес (используется для контрольной суммы псевдозаголовка) |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения (используется для контрольной суммы псевдозаголовка) |
+| `p` | `@struct_pbuf` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
+| `proto` | `u8_t` | протокол ipv6/следующий заголовок (используется для контрольной суммы псевдозаголовка) |
+| `proto_len` | `u16_t` | длина payload ipv6 (используется для контрольной суммы псевдозаголовка) |
+| `src` | `@const_ip6_addr_t` | исходный IPv6-адрес (используется для контрольной суммы псевдозаголовка) |
+| `dest` | `@const_ip6_addr_t` | IPv6-адрес назначения (используется для контрольной суммы псевдозаголовка) |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t ip6_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const ip6_addr_t * src , const ip6_addr_t * dest )
@@ -4530,7 +4716,7 @@ u16_t ip6_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова [`ip6_chksum_pseudo`](../net.lm2#L18998):**
+**Форма вызова [`ip6_chksum_pseudo`](../net.lm2#L22487):**
 
 ```lm2
 net\lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
@@ -4548,12 +4734,14 @@ net\lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
-| `proto` | `c.u8_t` | протокол ipv6/следующий заголовок (используется для контрольной суммы псевдозаголовка) |
-| `proto_len` | `c.u16_t` | длина payload ipv6 (используется для контрольной суммы псевдозаголовка) |
-| `chksum_len` | `c.u16_t` | количество byte payload, используемых для вычисления контрольной суммы |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | исходный IPv6-адрес (используется для контрольной суммы псевдозаголовка) |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения (используется для контрольной суммы псевдозаголовка) |
+| `p` | `@struct_pbuf` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
+| `proto` | `u8_t` | протокол ipv6/следующий заголовок (используется для контрольной суммы псевдозаголовка) |
+| `proto_len` | `u16_t` | длина payload ipv6 (используется для контрольной суммы псевдозаголовка) |
+| `chksum_len` | `u16_t` | количество byte payload, используемых для вычисления контрольной суммы |
+| `src` | `@const_ip6_addr_t` | исходный IPv6-адрес (используется для контрольной суммы псевдозаголовка) |
+| `dest` | `@const_ip6_addr_t` | IPv6-адрес назначения (используется для контрольной суммы псевдозаголовка) |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t ip6_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len , u16_t chksum_len , const ip6_addr_t * src , const ip6_addr_t * dest )
@@ -4563,7 +4751,7 @@ u16_t ip6_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова [`ip6_chksum_pseudo_partial`](../net.lm2#L19041):**
+**Форма вызова [`ip6_chksum_pseudo_partial`](../net.lm2#L22552):**
 
 ```lm2
 net\lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
@@ -4581,7 +4769,7 @@ net\lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chk
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet IPv6, p->payload, указывающая на заголовок IPv6 |
+| `p` | `@struct_pbuf` | packet IPv6, p->payload, указывающая на заголовок IPv6 |
 
 ```c
 void ip6_debug_print ( struct pbuf * p )
@@ -4589,9 +4777,9 @@ void ip6_debug_print ( struct pbuf * p )
 
 Распечатайте заголовок IPv6, используя LWIP_DEBUGF.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ip6_debug_print`](../net.lm2#L16036):**
+**Форма вызова [`ip6_debug_print`](../net.lm2#L24740):**
 
 ```lm2
 net\lwip\ip6_debug_print(input_p)
@@ -4609,9 +4797,11 @@ net\lwip\ip6_debug_print(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet ipv6 для отправки |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на который отправить |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения, на который отправлять |
+| `p` | `@struct_pbuf` | packet ipv6 для отправки |
+| `netif` | `@struct_netif` | нетиф, на который отправить |
+| `dest` | `@const_ip6_addr_t` | IPv6-адрес назначения, на который отправлять |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip6_frag ( struct pbuf * p , struct netif * netif , const ip6_addr_t * dest )
@@ -4623,7 +4813,7 @@ err_t ip6_frag ( struct pbuf * p , struct netif * netif , const ip6_addr_t * des
 
 **Результат:** ERR_OK в случае успешной отправки, err_t в противном случае.
 
-**Форма вызова [`ip6_frag`](../net.lm2#L18522):**
+**Форма вызова [`ip6_frag`](../net.lm2#L22293):**
 
 ```lm2
 net\lwip\ip6_frag(input_p input_netif input_dest)
@@ -4641,8 +4831,10 @@ net\lwip\ip6_frag(input_p input_netif input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | полученный packet IPv6 (p->payload указывает на заголовок IPv6) |
-| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на котором был получен этот packet |
+| `p` | `@struct_pbuf` | полученный packet IPv6 (p->payload указывает на заголовок IPv6) |
+| `inp` | `@struct_netif` | нетиф, на котором был получен этот packet |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip6_input ( struct pbuf * p , struct netif * inp )
@@ -4654,7 +4846,7 @@ err_t ip6_input ( struct pbuf * p , struct netif * inp )
 
 **Результат:** ERR_OK, если packet был обработан (может вернуть ERR_*, если он не был обработан, но в настоящее время всегда возвращает ERR_OK)
 
-**Форма вызова [`ip6_input`](../net.lm2#L18739):**
+**Форма вызова [`ip6_input`](../net.lm2#L22165):**
 
 ```lm2
 net\lwip\ip6_input(input_p input_inp)
@@ -4672,9 +4864,11 @@ net\lwip\ip6_input(input_p input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet, к которому мы добавим заголовок опций |
-| `nexth` | `c.u8_t` | следующий номер протокола заголовка (например, IP6_NEXTH_ICMP6) |
-| `value` | `c.u8_t` | значение данных опции оповещения маршрутизатора (например, IP6_ROUTER_ALERT_VALUE_MLD) |
+| `p` | `@struct_pbuf` | packet, к которому мы добавим заголовок опций |
+| `nexth` | `u8_t` | следующий номер протокола заголовка (например, IP6_NEXTH_ICMP6) |
+| `value` | `u8_t` | значение данных опции оповещения маршрутизатора (например, IP6_ROUTER_ALERT_VALUE_MLD) |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip6_options_add_hbh_ra ( struct pbuf * p , u8_t nexth , u8_t value )
@@ -4686,7 +4880,7 @@ err_t ip6_options_add_hbh_ra ( struct pbuf * p , u8_t nexth , u8_t value )
 
 **Результат:** ERR_OK, если был добавлен пошаговый заголовок, ERR_* в противном случае.
 
-**Форма вызова [`ip6_options_add_hbh_ra`](../net.lm2#L19079):**
+**Форма вызова [`ip6_options_add_hbh_ra`](../net.lm2#L22590):**
 
 ```lm2
 net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
@@ -4704,12 +4898,14 @@ net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IPv6, а p->payload указывает на этот заголовок IPv6) |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | исходный IPv6-адрес для отправки (если src == IP6_ADDR_ANY, адрес IP netif выбирается и используется в качестве исходного адреса. если в качестве источника используется src == NULL, IP6_ADDR_ANY ) |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения для отправки packet |
-| `hl` | `c.u8_t` | значение Hop Limit, которое должно быть установлено в заголовке IPv6 |
-| `tc` | `c.u8_t` | значение class трафика, которое необходимо установить в заголовке IPv6. |
-| `nexth` | `c.u8_t` | Следующий заголовок должен быть установлен в заголовке IPv6. |
+| `p` | `@struct_pbuf` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IPv6, а p->payload указывает на этот заголовок IPv6) |
+| `src` | `@const_ip6_addr_t` | исходный IPv6-адрес для отправки (если src == IP6_ADDR_ANY, адрес IP netif выбирается и используется в качестве исходного адреса. если в качестве источника используется src == NULL, IP6_ADDR_ANY ) |
+| `dest` | `@const_ip6_addr_t` | IPv6-адрес назначения для отправки packet |
+| `hl` | `u8_t` | значение Hop Limit, которое должно быть установлено в заголовке IPv6 |
+| `tc` | `u8_t` | значение class трафика, которое необходимо установить в заголовке IPv6. |
+| `nexth` | `u8_t` | Следующий заголовок должен быть установлен в заголовке IPv6. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip6_output ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth )
@@ -4719,7 +4915,7 @@ err_t ip6_output ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t *
 
 **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-**Форма вызова [`ip6_output`](../net.lm2#L18371):**
+**Форма вызова [`ip6_output`](../net.lm2#L22090):**
 
 ```lm2
 net\lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
@@ -4737,13 +4933,15 @@ net\lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IPv6, а p->payload указывает на этот заголовок IPv6) |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | исходный IPv6-адрес для отправки (если src == IP6_ADDR_ANY, адрес IP netif выбирается и используется в качестве исходного адреса. если в качестве источника используется src == NULL, IP6_ADDR_ANY ) |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения для отправки packet |
-| `hl` | `c.u8_t` | значение Hop Limit, которое должно быть установлено в заголовке IPv6 |
-| `tc` | `c.u8_t` | значение class трафика, которое необходимо установить в заголовке IPv6. |
-| `nexth` | `c.u8_t` | Следующий заголовок должен быть установлен в заголовке IPv6. |
-| `netif_hint` | `c.lmx_control_extra_lwip_struct_netif_hint_e503d9e170` | pointer подсказки вывода netif установлен в netif->hint перед вызовом ip_output_if() |
+| `p` | `@struct_pbuf` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IPv6, а p->payload указывает на этот заголовок IPv6) |
+| `src` | `@const_ip6_addr_t` | исходный IPv6-адрес для отправки (если src == IP6_ADDR_ANY, адрес IP netif выбирается и используется в качестве исходного адреса. если в качестве источника используется src == NULL, IP6_ADDR_ANY ) |
+| `dest` | `@const_ip6_addr_t` | IPv6-адрес назначения для отправки packet |
+| `hl` | `u8_t` | значение Hop Limit, которое должно быть установлено в заголовке IPv6 |
+| `tc` | `u8_t` | значение class трафика, которое необходимо установить в заголовке IPv6. |
+| `nexth` | `u8_t` | Следующий заголовок должен быть установлен в заголовке IPv6. |
+| `netif_hint` | `@struct_netif_hint` | pointer подсказки вывода netif установлен в netif->hint перед вызовом ip_output_if() |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip6_output_hinted ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth , struct netif_hint * netif_hint )
@@ -4753,7 +4951,7 @@ err_t ip6_output_hinted ( struct pbuf * p , const ip6_addr_t * src , const ip6_a
 
 **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-**Форма вызова [`ip6_output_hinted`](../net.lm2#L18423):**
+**Форма вызова [`ip6_output_hinted`](../net.lm2#L22022):**
 
 ```lm2
 net\lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_nexth input_netif_hint)
@@ -4771,13 +4969,15 @@ net\lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IPv6, а p->payload указывает на этот заголовок IPv6) |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | исходный IPv6-адрес для отправки (если src == IP6_ADDR_ANY, адрес IP netif выбирается и используется в качестве исходного адреса. если в качестве источника используется src == NULL, IP6_ADDR_ANY ) (возможно, src неправильно зонирован) |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения для отправки packet (возможно, неправильно зонирован) |
-| `hl` | `c.u8_t` | значение Hop Limit, которое должно быть установлено в заголовке IPv6 |
-| `tc` | `c.u8_t` | значение class трафика, которое необходимо установить в заголовке IPv6. |
-| `nexth` | `c.u8_t` | Следующий заголовок должен быть установлен в заголовке IPv6. |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, на который отправить этот packet |
+| `p` | `@struct_pbuf` | packet для отправки (p->payload указывает на данные, например, заголовок следующего протокола; если dest == LWIP_IP_HDRINCL, p уже включает заголовок IPv6, а p->payload указывает на этот заголовок IPv6) |
+| `src` | `@const_ip6_addr_t` | исходный IPv6-адрес для отправки (если src == IP6_ADDR_ANY, адрес IP netif выбирается и используется в качестве исходного адреса. если в качестве источника используется src == NULL, IP6_ADDR_ANY ) (возможно, src неправильно зонирован) |
+| `dest` | `@const_ip6_addr_t` | IPv6-адрес назначения для отправки packet (возможно, неправильно зонирован) |
+| `hl` | `u8_t` | значение Hop Limit, которое должно быть установлено в заголовке IPv6 |
+| `tc` | `u8_t` | значение class трафика, которое необходимо установить в заголовке IPv6. |
+| `nexth` | `u8_t` | Следующий заголовок должен быть установлен в заголовке IPv6. |
+| `netif` | `@struct_netif` | netif, на который отправить этот packet |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip6_output_if ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth , struct netif * netif )
@@ -4788,7 +4988,7 @@ err_t ip6_output_if ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_
 **Результат:** ERR_OK, если packet был отправлен OK
 ERR_BUF if p недостаточно места для заголовков IPv6/LINK, возвращает ошибки, возвращаемые netif->output_ip6
 
-**Форма вызова [`ip6_output_if`](../net.lm2#L18682):**
+**Форма вызова [`ip6_output_if`](../net.lm2#L22053):**
 
 ```lm2
 net\lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
@@ -4806,13 +5006,15 @@ net\lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_next
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | — |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | — |
-| `hl` | `c.u8_t` | — |
-| `tc` | `c.u8_t` | — |
-| `nexth` | `c.u8_t` | — |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `p` | `@struct_pbuf` | — |
+| `src` | `@const_ip6_addr_t` | — |
+| `dest` | `@const_ip6_addr_t` | — |
+| `hl` | `u8_t` | — |
+| `tc` | `u8_t` | — |
+| `nexth` | `u8_t` | — |
+| `netif` | `@struct_netif` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip6_output_if_src ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth , struct netif * netif )
@@ -4820,9 +5022,9 @@ err_t ip6_output_if_src ( struct pbuf * p , const ip6_addr_t * src , const ip6_a
 
 То же, что и ip6_output_if(), но адрес 'src' не заменяется адресом netif, если это 'any'.
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`ip6_output_if_src`](../net.lm2#L18694):**
+**Форма вызова [`ip6_output_if_src`](../net.lm2#L22065):**
 
 ```lm2
 net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
@@ -4840,7 +5042,9 @@ net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | указывает на заголовок фрагмента IPv6. |
+| `p` | `@struct_pbuf` | указывает на заголовок фрагмента IPv6. |
+
+**Тип результата LMX:** `@struct_pbuf`.
 
 ```c
 struct pbuf * ip6_reass ( struct pbuf * p )
@@ -4850,7 +5054,7 @@ struct pbuf * ip6_reass ( struct pbuf * p )
 
 **Результат:** NULL, если сборка не завершена, pbuf указывает на заголовок IPv6, если сборка завершена.
 
-**Форма вызова [`ip6_reass`](../net.lm2#L15992):**
+**Форма вызова [`ip6_reass`](../net.lm2#L24686):**
 
 ```lm2
 net\lwip\ip6_reass(input_p)
@@ -4872,9 +5076,9 @@ net\lwip\ip6_reass(input_p)
 void ip6_reass_tmr ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ip6_reass_tmr`](../net.lm2#L20776):**
+**Форма вызова [`ip6_reass_tmr`](../net.lm2#L23832):**
 
 ```lm2
 net\lwip\ip6_reass_tmr()
@@ -4894,8 +5098,10 @@ net\lwip\ip6_reass_tmr()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | исходный IPv6-адрес, если известен |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения, для которого нужно найти маршрут |
+| `src` | `@const_ip6_addr_t` | исходный IPv6-адрес, если известен |
+| `dest` | `@const_ip6_addr_t` | IPv6-адрес назначения, для которого нужно найти маршрут |
+
+**Тип результата LMX:** `@struct_netif`.
 
 ```c
 struct netif * ip6_route ( const ip6_addr_t * src , const ip6_addr_t * dest )
@@ -4907,7 +5113,7 @@ struct netif * ip6_route ( const ip6_addr_t * src , const ip6_addr_t * dest )
 
 **Результат:** нетиф, по которому отправить, чтобы достичь места назначения
 
-**Форма вызова [`ip6_route`](../net.lm2#L15450):**
+**Форма вызова [`ip6_route`](../net.lm2#L24145):**
 
 ```lm2
 net\lwip\ip6_route(input_src input_dest)
@@ -4925,8 +5131,10 @@ net\lwip\ip6_route(input_src input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, на который отправить packet |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | пункт назначения, которого мы пытаемся достичь (возможно, он неправильно зонирован) |
+| `netif` | `@struct_netif` | netif, на который отправить packet |
+| `dest` | `@const_ip6_addr_t` | пункт назначения, которого мы пытаемся достичь (возможно, он неправильно зонирован) |
+
+**Тип результата LMX:** `@const_ip_addr_t`.
 
 ```c
 const ip_addr_t * ip6_select_source_address ( struct netif * netif , const ip6_addr_t * dest )
@@ -4934,7 +5142,7 @@ const ip_addr_t * ip6_select_source_address ( struct netif * netif , const ip6_a
 
 **Результат:** наиболее подходящий адрес источника или NULL, если подходящий адрес источника не найден.
 
-**Форма вызова [`ip6_select_source_address`](../net.lm2#L17814):**
+**Форма вызова [`ip6_select_source_address`](../net.lm2#L21413):**
 
 ```lm2
 net\lwip\ip6_select_source_address(input_netif input_dest)
@@ -4952,8 +5160,10 @@ net\lwip\ip6_select_source_address(input_netif input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | IPv6-адрес в представлении ascii (например, "FF01::1") |
-| `addr` | `@c.ip6_addr_t` | pointer, для которого следует сохранить IP-адрес в сетевом порядке |
+| `cp` | `const_char_ptr` | IPv6-адрес в представлении ascii (например, "FF01::1") |
+| `addr` | `@ip6_addr_t` | pointer, для которого следует сохранить IP-адрес в сетевом порядке |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ip6addr_aton ( const char * cp , ip6_addr_t * addr )
@@ -4963,7 +5173,7 @@ int ip6addr_aton ( const char * cp , ip6_addr_t * addr )
 
 **Результат:** 1, если cp можно преобразовать в addr, 0 в случае ошибки
 
-**Форма вызова [`ip6addr_aton`](../net.lm2#L16601):**
+**Форма вызова [`ip6addr_aton`](../net.lm2#L19510):**
 
 ```lm2
 net\lwip\ip6addr_aton(input_cp input_addr)
@@ -4981,7 +5191,9 @@ net\lwip\ip6addr_aton(input_cp input_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ip6 address в network byte order для преобразования. |
+| `addr` | `@const_ip6_addr_t` | ip6 address в network byte order для преобразования. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * ip6addr_ntoa ( const ip6_addr_t * addr )
@@ -4994,7 +5206,7 @@ char * ip6addr_ntoa ( const ip6_addr_t * addr )
 
 **Результат:** pointer на глобальный статический (!) buffer, содержащий представление ASCII адреса addr.
 
-**Форма вызова [`ip6addr_ntoa`](../net.lm2#L15411):**
+**Форма вызова [`ip6addr_ntoa`](../net.lm2#L24106):**
 
 ```lm2
 net\lwip\ip6addr_ntoa(input_addr)
@@ -5012,9 +5224,11 @@ net\lwip\ip6addr_ntoa(input_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ip6 address в network byte order для преобразования. |
+| `addr` | `@const_ip6_addr_t` | ip6 address в network byte order для преобразования. |
 | `buf` | `@char` | целевой buffer, в котором хранится string |
 | `buflen` | `int` | длина буфа |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * ip6addr_ntoa_r ( const ip6_addr_t * addr , char * buf , int buflen )
@@ -5024,7 +5238,7 @@ char * ip6addr_ntoa_r ( const ip6_addr_t * addr , char * buf , int buflen )
 
 **Результат:** либо pointer на buf, который теперь содержит ASCII-представление addr, либо NULL, если buf был слишком мал.
 
-**Форма вызова [`ip6addr_ntoa_r`](../net.lm2#L16795):**
+**Форма вызова [`ip6addr_ntoa_r`](../net.lm2#L20273):**
 
 ```lm2
 net\lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
@@ -5042,11 +5256,13 @@ net\lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
-| `proto` | `c.u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
-| `proto_len` | `c.u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `p` | `@struct_pbuf` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
+| `proto` | `u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
+| `proto_len` | `u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
+| `src` | `@const_ip_addr_t` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
+| `dest` | `@const_ip_addr_t` | — |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t ip_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const ip_addr_t * src , const ip_addr_t * dest )
@@ -5059,7 +5275,7 @@ ip_chksum_pseudo:
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова [`ip_chksum_pseudo`](../net.lm2#L18977):**
+**Форма вызова [`ip_chksum_pseudo`](../net.lm2#L22507):**
 
 ```lm2
 net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
@@ -5077,12 +5293,14 @@ net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_de
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
-| `proto` | `c.u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
-| `proto_len` | `c.u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
-| `chksum_len` | `c.u16_t` | — |
-| `src` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
-| `dest` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `p` | `@struct_pbuf` | цепочка pbufs, над которой должна быть рассчитана контрольная сумма (часть данных IP) |
+| `proto` | `u8_t` | протокол ip (используется для контрольной суммы псевдозаголовка) |
+| `proto_len` | `u16_t` | длина части данных IP (используется для контрольной суммы псевдозаголовка) |
+| `chksum_len` | `u16_t` | — |
+| `src` | `@const_ip_addr_t` | IP-адрес источника (используется для контрольной суммы псевдозаголовка) |
+| `dest` | `@const_ip_addr_t` | — |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t ip_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len , u16_t chksum_len , const ip_addr_t * src , const ip_addr_t * dest )
@@ -5094,7 +5312,7 @@ ip_chksum_pseudo_partial:
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-**Форма вызова [`ip_chksum_pseudo_partial`](../net.lm2#L18957):**
+**Форма вызова [`ip_chksum_pseudo_partial`](../net.lm2#L22574):**
 
 ```lm2
 net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
@@ -5112,16 +5330,18 @@ net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chks
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `p` | `@struct_pbuf` | — |
+| `inp` | `@struct_netif` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t ip_input ( struct pbuf * p , struct netif * inp )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`ip_input`](../net.lm2#L18745):**
+**Форма вызова [`ip_input`](../net.lm2#L22171):**
 
 ```lm2
 net\lwip\ip_input(input_p input_inp)
@@ -5145,9 +5365,9 @@ net\lwip\ip_input(input_p input_inp)
 void ip_reass_init ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ip_reass_init`](../net.lm2#L20781):**
+**Форма вызова [`ip_reass_init`](../net.lm2#L23837):**
 
 ```lm2
 net\lwip\ip_reass_init()
@@ -5175,9 +5395,9 @@ void ip_reass_tmr ( void )
 
 Должен вызываться каждую 1000 мс (определяется IP_TMR_INTERVAL).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ip_reass_tmr`](../net.lm2#L20787):**
+**Форма вызова [`ip_reass_tmr`](../net.lm2#L23843):**
 
 ```lm2
 net\lwip\ip_reass_tmr()
@@ -5195,7 +5415,9 @@ net\lwip\ip_reass_tmr()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | Адрес IP в представлении ascii (например, "127.0.0.1") |
+| `cp` | `const_char_ptr` | Адрес IP в представлении ascii (например, "127.0.0.1") |
+
+**Тип результата LMX:** `u32_t`.
 
 ```c
 u32_t ipaddr_addr ( const char * cp )
@@ -5208,7 +5430,7 @@ u32_t ipaddr_addr ( const char * cp )
 
 **Результат:** IP-адрес в порядке сети
 
-**Форма вызова [`ipaddr_addr`](../net.lm2#L15280):**
+**Форма вызова [`ipaddr_addr`](../net.lm2#L18890):**
 
 ```lm2
 net\lwip\ipaddr_addr(input_cp)
@@ -5226,8 +5448,10 @@ net\lwip\ipaddr_addr(input_cp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | string адреса IP для преобразования |
-| `addr` | `@c.ip_addr_t` | результат конвертации сохраняется здесь |
+| `cp` | `const_char_ptr` | string адреса IP для преобразования |
+| `addr` | `@ip_addr_t` | результат конвертации сохраняется здесь |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ipaddr_aton ( const char * cp , ip_addr_t * addr )
@@ -5235,7 +5459,7 @@ int ipaddr_aton ( const char * cp , ip_addr_t * addr )
 
 **Результат:** 1 в случае успеха, 0 в случае ошибки.
 
-**Форма вызова [`ipaddr_aton`](../net.lm2#L16655):**
+**Форма вызова [`ipaddr_aton`](../net.lm2#L19523):**
 
 ```lm2
 net\lwip\ipaddr_aton(input_cp input_addr)
@@ -5253,7 +5477,9 @@ net\lwip\ipaddr_aton(input_cp input_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP-адрес в сети для конвертации |
+| `addr` | `@const_ip_addr_t` | IP-адрес в сети для конвертации |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * ipaddr_ntoa ( const ip_addr_t * addr )
@@ -5261,7 +5487,7 @@ char * ipaddr_ntoa ( const ip_addr_t * addr )
 
 **Результат:** pointer на глобальный статический (!) buffer, содержащий представление ASCII адреса addr.
 
-**Форма вызова [`ipaddr_ntoa`](../net.lm2#L15482):**
+**Форма вызова [`ipaddr_ntoa`](../net.lm2#L24177):**
 
 ```lm2
 net\lwip\ipaddr_ntoa(input_addr)
@@ -5279,9 +5505,11 @@ net\lwip\ipaddr_ntoa(input_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP-адрес в сети для конвертации |
+| `addr` | `@const_ip_addr_t` | IP-адрес в сети для конвертации |
 | `buf` | `@char` | целевой buffer, в котором хранится string |
 | `buflen` | `int` | длина буфа |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * ipaddr_ntoa_r ( const ip_addr_t * addr , char * buf , int buflen )
@@ -5289,7 +5517,7 @@ char * ipaddr_ntoa_r ( const ip_addr_t * addr , char * buf , int buflen )
 
 **Результат:** либо pointer на buf, который теперь содержит ASCII-представление addr, либо NULL, если buf был слишком мал.
 
-**Форма вызова [`ipaddr_ntoa_r`](../net.lm2#L16810):**
+**Форма вызова [`ipaddr_ntoa_r`](../net.lm2#L20302):**
 
 ```lm2
 net\lwip\ipaddr_ntoa_r(input_addr input_buf input_buflen)
@@ -5308,16 +5536,18 @@ net\lwip\ipaddr_ntoa_r(input_addr input_buf input_buflen)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `int` | — |
-| `addr` | `c.lmx_control_extra_lwip_struct_sockaddr_b4fba88d2d` | — |
-| `addrlen` | `@c.socklen_t` | — |
+| `addr` | `@struct_sockaddr` | — |
+| `addrlen` | `@socklen_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_accept ( int s , struct sockaddr * addr , socklen_t * addrlen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_accept`](../net.lm2#L20223):**
+**Форма вызова [`lwip_accept`](../net.lm2#L19977):**
 
 ```lm2
 net\lwip\lwip_accept(input_s input_addr input_addrlen)
@@ -5338,16 +5568,18 @@ net\lwip\lwip_accept(input_s input_addr input_addrlen)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `int` | — |
-| `name` | `c.lmx_control_extra_lwip_readonly_struct_sockaddr_bf1bc37abd` | — |
-| `namelen` | `c.socklen_t` | — |
+| `name` | `@const_struct_sockaddr` | — |
+| `namelen` | `socklen_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_bind ( int s , const struct sockaddr * name , socklen_t namelen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_bind`](../net.lm2#L20122):**
+**Форма вызова [`lwip_bind`](../net.lm2#L19924):**
 
 ```lm2
 net\lwip\lwip_bind(input_s input_name input_namelen)
@@ -5368,8 +5600,10 @@ net\lwip\lwip_bind(input_s input_name input_namelen)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dst` | `@` | — |
-| `src` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
-| `len` | `c.u16_t` | — |
+| `src` | `const_void_ptr` | — |
+| `len` | `u16_t` | — |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t lwip_chksum_copy ( void * dst , const void * src , u16_t len )
@@ -5377,9 +5611,9 @@ u16_t lwip_chksum_copy ( void * dst , const void * src , u16_t len )
 
 Безопасно, но медленно: сначала позвоните MEMCPY, затем позвоните LWIP_CHKSUM. В архитектурах с большими cache данные могут все еще находиться в cache при формировании контрольной суммы после копирования.
 
-**Native result:** `u16_t`.
+**Нативный результат:** `u16_t`.
 
-**Форма вызова [`lwip_chksum_copy`](../net.lm2#L20377):**
+**Форма вызова [`lwip_chksum_copy`](../net.lm2#L20102):**
 
 ```lm2
 net\lwip\lwip_chksum_copy(input_dst input_src input_len)
@@ -5399,13 +5633,15 @@ net\lwip\lwip_chksum_copy(input_dst input_src input_len)
 |---|---|---|
 | `s` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lwip_close ( int s )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_close`](../net.lm2#L16392):**
+**Форма вызова [`lwip_close`](../net.lm2#L19254):**
 
 ```lm2
 net\lwip\lwip_close(input_s)
@@ -5426,16 +5662,18 @@ net\lwip\lwip_close(input_s)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `int` | — |
-| `name` | `c.lmx_control_extra_lwip_readonly_struct_sockaddr_bf1bc37abd` | — |
-| `namelen` | `c.socklen_t` | — |
+| `name` | `@const_struct_sockaddr` | — |
+| `namelen` | `socklen_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_connect ( int s , const struct sockaddr * name , socklen_t namelen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_connect`](../net.lm2#L20129):**
+**Форма вызова [`lwip_connect`](../net.lm2#L19931):**
 
 ```lm2
 net\lwip\lwip_connect(input_s input_name input_namelen)
@@ -5463,9 +5701,9 @@ void lwip_cyclic_timer ( void * arg )
 
 callback таймера, которая вызывает cycl->handler() и перепланирует себя.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lwip_cyclic_timer`](../net.lm2#L20908):**
+**Форма вызова [`lwip_cyclic_timer`](../net.lm2#L23994):**
 
 ```lm2
 net\lwip\lwip_cyclic_timer(input_arg)
@@ -5487,13 +5725,15 @@ net\lwip\lwip_cyclic_timer(input_arg)
 | `cmd` | `int` | — |
 | `val` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lwip_fcntl ( int s , int cmd , int val )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_fcntl`](../net.lm2#L16416):**
+**Форма вызова [`lwip_fcntl`](../net.lm2#L19278):**
 
 ```lm2
 net\lwip\lwip_fcntl(input_s input_cmd input_val)
@@ -5513,15 +5753,15 @@ net\lwip\lwip_fcntl(input_s input_cmd input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ai` | `c.lmx_control_extra_lwip_struct_addrinfo_e9334b949a` | — |
+| `ai` | `@struct_addrinfo` | — |
 
 ```c
 void lwip_freeaddrinfo ( struct addrinfo * ai )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lwip_freeaddrinfo`](../net.lm2#L15536):**
+**Форма вызова [`lwip_freeaddrinfo`](../net.lm2#L24240):**
 
 ```lm2
 net\lwip\lwip_freeaddrinfo(input_ai)
@@ -5541,15 +5781,17 @@ net\lwip\lwip_freeaddrinfo(input_ai)
 
 Без аргументов.
 
+**Тип результата LMX:** `u32_t`.
+
 ```c
 u32_t lwip_fuzz_rand ( void )
 ```
 
 Использовать специальную воспроизводимую версию rand() для нечетких тестов?
 
-**Native result:** `u32_t`.
+**Нативный результат:** `u32_t`.
 
-**Форма вызова [`lwip_fuzz_rand`](../net.lm2#L20675):**
+**Форма вызова [`lwip_fuzz_rand`](../net.lm2#L23739):**
 
 ```lm2
 net\lwip\lwip_fuzz_rand()
@@ -5567,18 +5809,20 @@ net\lwip\lwip_fuzz_rand()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nodename` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
-| `servname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
-| `hints` | `c.lmx_control_extra_lwip_readonly_struct_addrinfo_a5cbe893bc` | — |
-| `res` | `c.lmx_control_extra_lwip_struct_addrinfo_bde75bf4e0` | — |
+| `nodename` | `const_char_ptr` | — |
+| `servname` | `const_char_ptr` | — |
+| `hints` | `@const_struct_addrinfo` | — |
+| `res` | `@@struct_addrinfo` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_getaddrinfo ( const char * nodename , const char * servname , const struct addrinfo * hints , struct addrinfo * * res )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_getaddrinfo`](../net.lm2#L16470):**
+**Форма вызова [`lwip_getaddrinfo`](../net.lm2#L19399):**
 
 ```lm2
 net\lwip\lwip_getaddrinfo(input_nodename input_servname input_hints input_res)
@@ -5598,15 +5842,17 @@ net\lwip\lwip_getaddrinfo(input_nodename input_servname input_hints input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@struct_hostent`.
 
 ```c
 struct hostent * lwip_gethostbyname ( const char * name )
 ```
 
-**Native result:** `struct hostent *`.
+**Нативный результат:** `struct hostent *`.
 
-**Форма вызова [`lwip_gethostbyname`](../net.lm2#L15298):**
+**Форма вызова [`lwip_gethostbyname`](../net.lm2#L18908):**
 
 ```lm2
 net\lwip\lwip_gethostbyname(input_name)
@@ -5626,20 +5872,22 @@ net\lwip\lwip_gethostbyname(input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
-| `ret` | `c.lmx_control_extra_lwip_struct_hostent_76acaa2dc7` | — |
+| `name` | `const_char_ptr` | — |
+| `ret` | `@struct_hostent` | — |
 | `buf` | `@char` | — |
 | `buflen` | `size_t` | — |
-| `result` | `c.lmx_control_extra_lwip_struct_hostent_2a488b3086` | — |
+| `result` | `@@struct_hostent` | — |
 | `h_errnop` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_gethostbyname_r ( const char * name , struct hostent * ret , char * buf , size_t buflen , struct hostent * * result , int * h_errnop )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_gethostbyname_r`](../net.lm2#L16527):**
+**Форма вызова [`lwip_gethostbyname_r`](../net.lm2#L19625):**
 
 ```lm2
 net\lwip\lwip_gethostbyname_r(input_name input_ret input_buf input_buflen input_result input_h_errnop)
@@ -5660,16 +5908,18 @@ net\lwip\lwip_gethostbyname_r(input_name input_ret input_buf input_buflen input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `int` | — |
-| `name` | `c.lmx_control_extra_lwip_struct_sockaddr_b4fba88d2d` | — |
-| `namelen` | `@c.socklen_t` | — |
+| `name` | `@struct_sockaddr` | — |
+| `namelen` | `@socklen_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_getpeername ( int s , struct sockaddr * name , socklen_t * namelen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_getpeername`](../net.lm2#L20236):**
+**Форма вызова [`lwip_getpeername`](../net.lm2#L19990):**
 
 ```lm2
 net\lwip\lwip_getpeername(input_s input_name input_namelen)
@@ -5690,16 +5940,18 @@ net\lwip\lwip_getpeername(input_s input_name input_namelen)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `int` | — |
-| `name` | `c.lmx_control_extra_lwip_struct_sockaddr_b4fba88d2d` | — |
-| `namelen` | `@c.socklen_t` | — |
+| `name` | `@struct_sockaddr` | — |
+| `namelen` | `@socklen_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_getsockname ( int s , struct sockaddr * name , socklen_t * namelen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_getsockname`](../net.lm2#L20243):**
+**Форма вызова [`lwip_getsockname`](../net.lm2#L19997):**
 
 ```lm2
 net\lwip\lwip_getsockname(input_s input_name input_namelen)
@@ -5723,15 +5975,17 @@ net\lwip\lwip_getsockname(input_s input_name input_namelen)
 | `level` | `int` | — |
 | `optname` | `int` | — |
 | `optval` | `@` | — |
-| `optlen` | `@c.socklen_t` | — |
+| `optlen` | `@socklen_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_getsockopt ( int s , int level , int optname , void * optval , socklen_t * optlen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_getsockopt`](../net.lm2#L20293):**
+**Форма вызова [`lwip_getsockopt`](../net.lm2#L19811):**
 
 ```lm2
 net\lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_optlen)
@@ -5751,7 +6005,9 @@ net\lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_op
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.u32_t` | u32_t в byte order хоста |
+| `x` | `u32_t` | u32_t в byte order хоста |
+
+**Тип результата LMX:** `u32_t`.
 
 ```c
 u32_t lwip_htonl ( u32_t x )
@@ -5761,7 +6017,7 @@ u32_t lwip_htonl ( u32_t x )
 
 **Результат:** n в сетевом byte order
 
-**Форма вызова [`lwip_htonl`](../net.lm2#L16276):**
+**Форма вызова [`lwip_htonl`](../net.lm2#L25571):**
 
 ```lm2
 net\lwip\lwip_htonl(input_x)
@@ -5779,7 +6035,9 @@ net\lwip\lwip_htonl(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.u16_t` | u16_t в byte order хоста |
+| `x` | `u16_t` | u16_t в byte order хоста |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t lwip_htons ( u16_t x )
@@ -5789,7 +6047,7 @@ u16_t lwip_htons ( u16_t x )
 
 **Результат:** n в сетевом byte order
 
-**Форма вызова [`lwip_htons`](../net.lm2#L16244):**
+**Форма вызова [`lwip_htons`](../net.lm2#L25529):**
 
 ```lm2
 net\lwip\lwip_htons(input_x)
@@ -5807,16 +6065,18 @@ net\lwip\lwip_htons(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ifindex` | `unsigned` | — |
+| `ifindex` | `uint` | — |
 | `ifname` | `@char` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * lwip_if_indextoname ( unsigned int ifindex , char * ifname )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`lwip_if_indextoname`](../net.lm2#L20612):**
+**Форма вызова [`lwip_if_indextoname`](../net.lm2#L23568):**
 
 ```lm2
 net\lwip\lwip_if_indextoname(input_ifindex input_ifname)
@@ -5836,15 +6096,17 @@ net\lwip\lwip_if_indextoname(input_ifindex input_ifname)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ifname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `ifname` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned int lwip_if_nametoindex ( const char * ifname )
 ```
 
-**Native result:** `unsigned int`.
+**Нативный результат:** `unsigned int`.
 
-**Форма вызова [`lwip_if_nametoindex`](../net.lm2#L15289):**
+**Форма вызова [`lwip_if_nametoindex`](../net.lm2#L18899):**
 
 ```lm2
 net\lwip\lwip_if_nametoindex(input_ifname)
@@ -5865,17 +6127,19 @@ net\lwip\lwip_if_nametoindex(input_ifname)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `af` | `int` | — |
-| `src` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `src` | `const_void_ptr` | — |
 | `dst` | `@char` | — |
-| `size` | `c.socklen_t` | — |
+| `size` | `socklen_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * lwip_inet_ntop ( int af , const void * src , char * dst , socklen_t size )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`lwip_inet_ntop`](../net.lm2#L20145):**
+**Форма вызова [`lwip_inet_ntop`](../net.lm2#L19725):**
 
 ```lm2
 net\lwip\lwip_inet_ntop(input_af input_src input_dst input_size)
@@ -5896,16 +6160,18 @@ net\lwip\lwip_inet_ntop(input_af input_src input_dst input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `af` | `int` | — |
-| `src` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_inet_pton ( int af , const char * src , void * dst )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_inet_pton`](../net.lm2#L20073):**
+**Форма вызова [`lwip_inet_pton`](../net.lm2#L19709):**
 
 ```lm2
 net\lwip\lwip_inet_pton(input_af input_src input_dst)
@@ -5931,9 +6197,9 @@ void lwip_init ( void )
 
 Инициализация модулей
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lwip_init`](../net.lm2#L20793):**
+**Форма вызова [`lwip_init`](../net.lm2#L23849):**
 
 ```lm2
 net\lwip\lwip_init()
@@ -5952,16 +6218,18 @@ net\lwip\lwip_init()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `int` | — |
-| `cmd` | `c.long` | — |
+| `cmd` | `long` | — |
 | `argp` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_ioctl ( int s , long cmd , void * argp )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_ioctl`](../net.lm2#L20257):**
+**Форма вызова [`lwip_ioctl`](../net.lm2#L19825):**
 
 ```lm2
 net\lwip\lwip_ioctl(input_s input_cmd input_argp)
@@ -5991,9 +6259,9 @@ void lwip_itoa ( char * result , size_t bufsize , int number )
 
 Это может быть #определено для itoa() или snprintf(result, bufsize, "%d", Number) в зависимости от вашей платформы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lwip_itoa`](../net.lm2#L20582):**
+**Форма вызова [`lwip_itoa`](../net.lm2#L20200):**
 
 ```lm2
 net\lwip\lwip_itoa(input_result input_bufsize input_number)
@@ -6014,13 +6282,15 @@ net\lwip\lwip_itoa(input_result input_bufsize input_number)
 | `s` | `int` | — |
 | `backlog` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lwip_listen ( int s , int backlog )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_listen`](../net.lm2#L16403):**
+**Форма вызова [`lwip_listen`](../net.lm2#L19265):**
 
 ```lm2
 net\lwip\lwip_listen(input_s input_backlog)
@@ -6040,9 +6310,11 @@ net\lwip\lwip_listen(input_s input_backlog)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
-| `s2` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `s1` | `const_void_ptr` | — |
+| `s2` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_memcmp_consttime ( const void * s1 , const void * s2 , size_t len )
@@ -6050,9 +6322,9 @@ int lwip_memcmp_consttime ( const void * s1 , const void * s2 , size_t len )
 
 Это может быть #определено для чего-то, существующего на вашей платформе. Цель этой function — сравнить memory с постоянным временем выполнения, чтобы предотвратить атаки по времени на различные части stack. Для этого, в отличие от memcmp(), она возвращает только: 0: равно!= 0: не равно.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_memcmp_consttime`](../net.lm2#L17013):**
+**Форма вызова [`lwip_memcmp_consttime`](../net.lm2#L19654):**
 
 ```lm2
 net\lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
@@ -6070,17 +6342,19 @@ net\lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fds` | `c.lmx_control_extra_lwip_struct_pollfd_d9e14947fa` | — |
-| `nfds` | `c.nfds_t` | — |
+| `fds` | `@struct_pollfd` | — |
+| `nfds` | `nfds_t` | — |
 | `timeout` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_poll`](../net.lm2#L19132):**
+**Форма вызова [`lwip_poll`](../net.lm2#L22604):**
 
 ```lm2
 net\lwip\lwip_poll(input_fds input_nfds input_timeout)
@@ -6104,13 +6378,15 @@ net\lwip\lwip_poll(input_fds input_nfds input_timeout)
 | `mem` | `@` | — |
 | `len` | `size_t` | — |
 
+**Тип результата LMX:** `native_ssize_t`.
+
 ```c
 ssize_t lwip_read ( int s , void * mem , size_t len )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`lwip_read`](../net.lm2#L20307):**
+**Форма вызова [`lwip_read`](../net.lm2#L19839):**
 
 ```lm2
 net\lwip\lwip_read(input_s input_mem input_len)
@@ -6131,16 +6407,18 @@ net\lwip\lwip_read(input_s input_mem input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `int` | — |
-| `iov` | `c.lmx_control_extra_lwip_readonly_struct_iovec_20fbf1d5eb` | — |
+| `iov` | `@const_struct_iovec` | — |
 | `iovcnt` | `int` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t lwip_readv ( int s , const struct iovec * iov , int iovcnt )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`lwip_readv`](../net.lm2#L20087):**
+**Форма вызова [`lwip_readv`](../net.lm2#L19889):**
 
 ```lm2
 net\lwip\lwip_readv(input_s input_iov input_iovcnt)
@@ -6165,13 +6443,15 @@ net\lwip\lwip_readv(input_s input_iov input_iovcnt)
 | `len` | `size_t` | — |
 | `flags` | `int` | — |
 
+**Тип результата LMX:** `native_ssize_t`.
+
 ```c
 ssize_t lwip_recv ( int s , void * mem , size_t len , int flags )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`lwip_recv`](../net.lm2#L20323):**
+**Форма вызова [`lwip_recv`](../net.lm2#L19855):**
 
 ```lm2
 net\lwip\lwip_recv(input_s input_mem input_len input_flags)
@@ -6195,16 +6475,18 @@ net\lwip\lwip_recv(input_s input_mem input_len input_flags)
 | `mem` | `@` | — |
 | `len` | `size_t` | — |
 | `flags` | `int` | — |
-| `from` | `c.lmx_control_extra_lwip_struct_sockaddr_b4fba88d2d` | — |
-| `fromlen` | `@c.socklen_t` | — |
+| `from` | `@struct_sockaddr` | — |
+| `fromlen` | `@socklen_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t lwip_recvfrom ( int s , void * mem , size_t len , int flags , struct sockaddr * from , socklen_t * fromlen )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`lwip_recvfrom`](../net.lm2#L20343):**
+**Форма вызова [`lwip_recvfrom`](../net.lm2#L19875):**
 
 ```lm2
 net\lwip\lwip_recvfrom(input_s input_mem input_len input_flags input_from input_fromlen)
@@ -6225,16 +6507,18 @@ net\lwip\lwip_recvfrom(input_s input_mem input_len input_flags input_from input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `int` | — |
-| `message` | `c.lmx_control_extra_lwip_struct_msghdr_4427c58ced` | — |
+| `message` | `@struct_msghdr` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t lwip_recvmsg ( int s , struct msghdr * message , int flags )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`lwip_recvmsg`](../net.lm2#L20209):**
+**Форма вызова [`lwip_recvmsg`](../net.lm2#L19963):**
 
 ```lm2
 net\lwip\lwip_recvmsg(input_s input_message input_flags)
@@ -6255,18 +6539,20 @@ net\lwip\lwip_recvmsg(input_s input_message input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `maxfdp1` | `int` | — |
-| `readset` | `@c.fd_set` | — |
-| `writeset` | `@c.fd_set` | — |
-| `exceptset` | `@c.fd_set` | — |
-| `timeout` | `c.lmx_control_extra_lwip_struct_timeval_747ddeb7dd` | — |
+| `readset` | `@fd_set` | — |
+| `writeset` | `@fd_set` | — |
+| `exceptset` | `@fd_set` | — |
+| `timeout` | `@struct_timeval` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_select ( int maxfdp1 , fd_set * readset , fd_set * writeset , fd_set * exceptset , struct timeval * timeout )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_select`](../net.lm2#L20361):**
+**Форма вызова [`lwip_select`](../net.lm2#L19949):**
 
 ```lm2
 net\lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset input_timeout)
@@ -6287,17 +6573,19 @@ net\lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `int` | — |
-| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `dataptr` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t lwip_send ( int s , const void * dataptr , size_t size , int flags )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`lwip_send`](../net.lm2#L20195):**
+**Форма вызова [`lwip_send`](../net.lm2#L19755):**
 
 ```lm2
 net\lwip\lwip_send(input_s input_dataptr input_size input_flags)
@@ -6318,16 +6606,18 @@ net\lwip\lwip_send(input_s input_dataptr input_size input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `int` | — |
-| `message` | `c.lmx_control_extra_lwip_readonly_struct_msghdr_2a8606aae2` | — |
+| `message` | `@const_struct_msghdr` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t lwip_sendmsg ( int s , const struct msghdr * message , int flags )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`lwip_sendmsg`](../net.lm2#L20108):**
+**Форма вызова [`lwip_sendmsg`](../net.lm2#L19910):**
 
 ```lm2
 net\lwip\lwip_sendmsg(input_s input_message input_flags)
@@ -6348,19 +6638,21 @@ net\lwip\lwip_sendmsg(input_s input_message input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `int` | — |
-| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `dataptr` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
 | `flags` | `int` | — |
-| `to` | `c.lmx_control_extra_lwip_readonly_struct_sockaddr_bf1bc37abd` | — |
-| `tolen` | `c.socklen_t` | — |
+| `to` | `@const_struct_sockaddr` | — |
+| `tolen` | `socklen_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t lwip_sendto ( int s , const void * dataptr , size_t size , int flags , const struct sockaddr * to , socklen_t tolen )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`lwip_sendto`](../net.lm2#L20179):**
+**Форма вызова [`lwip_sendto`](../net.lm2#L19775):**
 
 ```lm2
 net\lwip\lwip_sendto(input_s input_dataptr input_size input_flags input_to input_tolen)
@@ -6383,16 +6675,18 @@ net\lwip\lwip_sendto(input_s input_dataptr input_size input_flags input_to input
 | `s` | `int` | — |
 | `level` | `int` | — |
 | `optname` | `int` | — |
-| `optval` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
-| `optlen` | `c.socklen_t` | — |
+| `optval` | `const_void_ptr` | — |
+| `optlen` | `socklen_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_setsockopt ( int s , int level , int optname , const void * optval , socklen_t optlen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_setsockopt`](../net.lm2#L20275):**
+**Форма вызова [`lwip_setsockopt`](../net.lm2#L19793):**
 
 ```lm2
 net\lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_optlen)
@@ -6415,13 +6709,15 @@ net\lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_op
 | `s` | `int` | — |
 | `how` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lwip_shutdown ( int s , int how )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_shutdown`](../net.lm2#L16427):**
+**Форма вызова [`lwip_shutdown`](../net.lm2#L19289):**
 
 ```lm2
 net\lwip\lwip_shutdown(input_s input_how)
@@ -6445,13 +6741,15 @@ net\lwip\lwip_shutdown(input_s input_how)
 | `type` | `int` | — |
 | `protocol` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lwip_socket ( int domain , int type , int protocol )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_socket`](../net.lm2#L16383):**
+**Форма вызова [`lwip_socket`](../net.lm2#L19245):**
 
 ```lm2
 net\lwip\lwip_socket(input_domain input_type input_protocol)
@@ -6477,9 +6775,9 @@ void lwip_socket_thread_cleanup ( void )
 
 LWIP_NETCONN_SEM_PER_THREAD==1: уничтожить локальный semaphore thread
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lwip_socket_thread_cleanup`](../net.lm2#L20799):**
+**Форма вызова [`lwip_socket_thread_cleanup`](../net.lm2#L23855):**
 
 ```lm2
 net\lwip\lwip_socket_thread_cleanup()
@@ -6503,9 +6801,9 @@ void lwip_socket_thread_init ( void )
 
 LWIP_NETCONN_SEM_PER_THREAD==1: Инициализация локального semaphore thread
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lwip_socket_thread_init`](../net.lm2#L20805):**
+**Форма вызова [`lwip_socket_thread_init`](../net.lm2#L23861):**
 
 ```lm2
 net\lwip\lwip_socket_thread_init()
@@ -6523,15 +6821,17 @@ net\lwip\lwip_socket_thread_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `c.err_t` | — |
+| `err` | `err_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * lwip_strerr ( err_t err )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`lwip_strerr`](../net.lm2#L15248):**
+**Форма вызова [`lwip_strerr`](../net.lm2#L19212):**
 
 ```lm2
 net\lwip\lwip_strerr(input_err)
@@ -6551,8 +6851,10 @@ net\lwip\lwip_strerr(input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
-| `str2` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `str1` | `const_char_ptr` | — |
+| `str2` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_stricmp ( const char * str1 , const char * str2 )
@@ -6560,9 +6862,9 @@ int lwip_stricmp ( const char * str1 , const char * str2 )
 
 Это может быть #определено для stricmp() или strcasecmp() в зависимости от вашей платформы.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_stricmp`](../net.lm2#L15331):**
+**Форма вызова [`lwip_stricmp`](../net.lm2#L18941):**
 
 ```lm2
 net\lwip\lwip_stricmp(input_str1 input_str2)
@@ -6580,9 +6882,11 @@ net\lwip\lwip_stricmp(input_str1 input_str2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
-| `str2` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `str1` | `const_char_ptr` | — |
+| `str2` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lwip_strnicmp ( const char * str1 , const char * str2 , size_t len )
@@ -6590,9 +6894,9 @@ int lwip_strnicmp ( const char * str1 , const char * str2 , size_t len )
 
 Это может быть #определено для strnicmp() или strncasecmp() в зависимости от вашей платформы.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lwip_strnicmp`](../net.lm2#L16507):**
+**Форма вызова [`lwip_strnicmp`](../net.lm2#L19436):**
 
 ```lm2
 net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)
@@ -6610,9 +6914,11 @@ net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
-| `token` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `buffer` | `const_char_ptr` | — |
+| `token` | `const_char_ptr` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * lwip_strnistr ( const char * buffer , const char * token , size_t n )
@@ -6620,9 +6926,9 @@ char * lwip_strnistr ( const char * buffer , const char * token , size_t n )
 
 Это может быть #определено для strnistr() в зависимости от вашей платформы.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`lwip_strnistr`](../net.lm2#L16485):**
+**Форма вызова [`lwip_strnistr`](../net.lm2#L19414):**
 
 ```lm2
 net\lwip\lwip_strnistr(input_buffer input_token input_n)
@@ -6640,9 +6946,11 @@ net\lwip\lwip_strnistr(input_buffer input_token input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
-| `token` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `buffer` | `const_char_ptr` | — |
+| `token` | `const_char_ptr` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * lwip_strnstr ( const char * buffer , const char * token , size_t n )
@@ -6650,9 +6958,9 @@ char * lwip_strnstr ( const char * buffer , const char * token , size_t n )
 
 Это может быть #определено для strnstr() в зависимости от вашей платформы.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`lwip_strnstr`](../net.lm2#L16493):**
+**Форма вызова [`lwip_strnstr`](../net.lm2#L19422):**
 
 ```lm2
 net\lwip\lwip_strnstr(input_buffer input_token input_n)
@@ -6671,19 +6979,21 @@ net\lwip\lwip_strnstr(input_buffer input_token input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg` | `@` | — |
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | — |
-| `arg3` | `c.lmx_control_extra_lwip_enum_lwip_event_7182bc260b` | — |
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `size` | `c.u16_t` | — |
-| `err` | `c.err_t` | — |
+| `pcb` | `@struct_tcp_pcb` | — |
+| `arg3` | `enum_lwip_event` | — |
+| `p` | `@struct_pbuf` | — |
+| `size` | `u16_t` | — |
+| `err` | `err_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t lwip_tcp_event ( void * arg , struct tcp_pcb * pcb , enum lwip_event , struct pbuf * p , u16_t size , err_t err )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`lwip_tcp_event`](../net.lm2#L20397):**
+**Форма вызова [`lwip_tcp_event`](../net.lm2#L20134):**
 
 ```lm2
 net\lwip\lwip_tcp_event(input_arg input_pcb input_arg3 input_p input_size input_err)
@@ -6704,16 +7014,18 @@ net\lwip\lwip_tcp_event(input_arg input_pcb input_arg3 input_p input_size input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `int` | — |
-| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `dataptr` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t lwip_write ( int s , const void * dataptr , size_t size )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`lwip_write`](../net.lm2#L20159):**
+**Форма вызова [`lwip_write`](../net.lm2#L19739):**
 
 ```lm2
 net\lwip\lwip_write(input_s input_dataptr input_size)
@@ -6734,16 +7046,18 @@ net\lwip\lwip_write(input_s input_dataptr input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `int` | — |
-| `iov` | `c.lmx_control_extra_lwip_readonly_struct_iovec_20fbf1d5eb` | — |
+| `iov` | `@const_struct_iovec` | — |
 | `iovcnt` | `int` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t lwip_writev ( int s , const struct iovec * iov , int iovcnt )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`lwip_writev`](../net.lm2#L20094):**
+**Форма вызова [`lwip_writev`](../net.lm2#L19896):**
 
 ```lm2
 net\lwip\lwip_writev(input_s input_iov input_iovcnt)
@@ -6763,8 +7077,10 @@ net\lwip\lwip_writev(input_s input_iov input_iovcnt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `c.mem_size_t` | количество object для размещения |
-| `size` | `c.mem_size_t` | размер object для выделения |
+| `count` | `mem_size_t` | количество object для размещения |
+| `size` | `mem_size_t` | размер object для выделения |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * mem_calloc ( mem_size_t count , mem_size_t size )
@@ -6776,7 +7092,7 @@ void * mem_calloc ( mem_size_t count , mem_size_t size )
 
 **Результат:** pointer на выделенную memory/pointer NULL в случае ошибки
 
-**Форма вызова [`mem_calloc`](../net.lm2#L16183):**
+**Форма вызова [`mem_calloc`](../net.lm2#L19354):**
 
 ```lm2
 net\lwip\mem_calloc(input_count input_size)
@@ -6800,9 +7116,9 @@ net\lwip\mem_calloc(input_count input_size)
 void mem_free ( void * mem )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mem_free`](../net.lm2#L20925):**
+**Форма вызова [`mem_free`](../net.lm2#L24011):**
 
 ```lm2
 net\lwip\mem_free(input_mem)
@@ -6822,13 +7138,15 @@ net\lwip\mem_free(input_mem)
 |---|---|---|
 | `m` | `@` | — |
 
+**Тип результата LMX:** `err_t`.
+
 ```c
 err_t mem_free_callback ( void * m )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`mem_free_callback`](../net.lm2#L20917):**
+**Форма вызова [`mem_free_callback`](../net.lm2#L24003):**
 
 ```lm2
 net\lwip\mem_free_callback(input_m)
@@ -6852,9 +7170,9 @@ net\lwip\mem_free_callback(input_m)
 void mem_init ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mem_init`](../net.lm2#L20810):**
+**Форма вызова [`mem_init`](../net.lm2#L23866):**
 
 ```lm2
 net\lwip\mem_init()
@@ -6874,15 +7192,17 @@ net\lwip\mem_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `c.mem_size_t` | Минимальный размер запрашиваемого block, в байтах. |
+| `size` | `mem_size_t` | Минимальный размер запрашиваемого block, в байтах. |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * mem_malloc ( mem_size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`mem_malloc`](../net.lm2#L16192):**
+**Форма вызова [`mem_malloc`](../net.lm2#L19363):**
 
 ```lm2
 net\lwip\mem_malloc(input_size)
@@ -6901,15 +7221,17 @@ net\lwip\mem_malloc(input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mem` | `@` | Pointer на memory, выделенную mem_malloc, размер которой требуется уменьшить. |
-| `size` | `c.mem_size_t` | Требуемый размер после уменьшения; не должен превышать прежний размер. |
+| `size` | `mem_size_t` | Требуемый размер после уменьшения; не должен превышать прежний размер. |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * mem_trim ( void * mem , mem_size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`mem_trim`](../net.lm2#L20409):**
+**Форма вызова [`mem_trim`](../net.lm2#L20114):**
 
 ```lm2
 net\lwip\mem_trim(input_mem input_size)
@@ -6927,7 +7249,7 @@ net\lwip\mem_trim(input_mem input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.memp_t` | бассейн, куда положить память |
+| `type` | `memp_t` | бассейн, куда положить память |
 | `mem` | `@` | элемент memp для освобождения |
 
 ```c
@@ -6936,9 +7258,9 @@ void memp_free ( memp_t type , void * mem )
 
 Поместите элемент обратно в его пул.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`memp_free`](../net.lm2#L19741):**
+**Форма вызова [`memp_free`](../net.lm2#L20023):**
 
 ```lm2
 net\lwip\memp_free(input_type input_mem)
@@ -6964,9 +7286,9 @@ void memp_init ( void )
 
 Вырезает memp_memory в связанные списки для каждого type пула.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`memp_init`](../net.lm2#L20816):**
+**Форма вызова [`memp_init`](../net.lm2#L23872):**
 
 ```lm2
 net\lwip\memp_init()
@@ -6984,15 +7306,17 @@ net\lwip\memp_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.memp_t` | — |
+| `type` | `memp_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * memp_malloc ( memp_t type )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`memp_malloc`](../net.lm2#L16202):**
+**Форма вызова [`memp_malloc`](../net.lm2#L19383):**
 
 ```lm2
 net\lwip\memp_malloc(input_type)
@@ -7012,17 +7336,19 @@ net\lwip\memp_malloc(input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.memp_t` | — |
-| `file` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
-| `line` | `c.lmx_control_extra_lwip_readonly_int_ed3c31773f` | — |
+| `type` | `memp_t` | — |
+| `file` | `const_char_ptr` | — |
+| `line` | `const_int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * memp_malloc_fn ( memp_t type , const char * file , const int line )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`memp_malloc_fn`](../net.lm2#L19729):**
+**Форма вызова [`memp_malloc_fn`](../net.lm2#L20011):**
 
 ```lm2
 net\lwip\memp_malloc_fn(input_type input_file input_line)
@@ -7042,8 +7368,8 @@ net\lwip\memp_malloc_fn(input_type input_file input_line)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
-| `ip` | `@c.ip4_addr_t` | — |
+| `ni` | `@struct_netif` | — |
+| `ip` | `@ip4_addr_t` | — |
 
 ```c
 void mib2_add_arp_entry ( struct netif * ni , ip4_addr_t * ip )
@@ -7051,9 +7377,9 @@ void mib2_add_arp_entry ( struct netif * ni , ip4_addr_t * ip )
 
 ARP (для atTable и ipNetToMediaTable)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mib2_add_arp_entry`](../net.lm2#L18252):**
+**Форма вызова [`mib2_add_arp_entry`](../net.lm2#L21485):**
 
 ```lm2
 net\lwip\mib2_add_arp_entry(input_ni input_ip)
@@ -7071,7 +7397,7 @@ net\lwip\mib2_add_arp_entry(input_ni input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ni` | `@struct_netif` | — |
 
 ```c
 void mib2_add_ip4 ( struct netif * ni )
@@ -7079,9 +7405,9 @@ void mib2_add_ip4 ( struct netif * ni )
 
 IP
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mib2_add_ip4`](../net.lm2#L15931):**
+**Форма вызова [`mib2_add_ip4`](../net.lm2#L24635):**
 
 ```lm2
 net\lwip\mib2_add_ip4(input_ni)
@@ -7099,16 +7425,16 @@ net\lwip\mib2_add_ip4(input_ni)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dflt` | `c.u8_t` | — |
-| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `dflt` | `u8_t` | — |
+| `ni` | `@struct_netif` | — |
 
 ```c
 void mib2_add_route_ip4 ( u8_t dflt , struct netif * ni )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mib2_add_route_ip4`](../net.lm2#L20018):**
+**Форма вызова [`mib2_add_route_ip4`](../net.lm2#L23538):**
 
 ```lm2
 net\lwip\mib2_add_route_ip4(input_dflt input_ni)
@@ -7128,7 +7454,7 @@ net\lwip\mib2_add_route_ip4(input_dflt input_ni)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ni` | `@struct_netif` | — |
 
 ```c
 void mib2_netif_added ( struct netif * ni )
@@ -7136,9 +7462,9 @@ void mib2_netif_added ( struct netif * ni )
 
 сетевой интерфейс
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mib2_netif_added`](../net.lm2#L15937):**
+**Форма вызова [`mib2_netif_added`](../net.lm2#L24641):**
 
 ```lm2
 net\lwip\mib2_netif_added(input_ni)
@@ -7156,15 +7482,15 @@ net\lwip\mib2_netif_added(input_ni)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ni` | `@struct_netif` | — |
 
 ```c
 void mib2_netif_removed ( struct netif * ni )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mib2_netif_removed`](../net.lm2#L15942):**
+**Форма вызова [`mib2_netif_removed`](../net.lm2#L24646):**
 
 ```lm2
 net\lwip\mib2_netif_removed(input_ni)
@@ -7184,16 +7510,16 @@ net\lwip\mib2_netif_removed(input_ni)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
-| `ip` | `@c.ip4_addr_t` | — |
+| `ni` | `@struct_netif` | — |
+| `ip` | `@ip4_addr_t` | — |
 
 ```c
 void mib2_remove_arp_entry ( struct netif * ni , ip4_addr_t * ip )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mib2_remove_arp_entry`](../net.lm2#L18258):**
+**Форма вызова [`mib2_remove_arp_entry`](../net.lm2#L21491):**
 
 ```lm2
 net\lwip\mib2_remove_arp_entry(input_ni input_ip)
@@ -7213,15 +7539,15 @@ net\lwip\mib2_remove_arp_entry(input_ni input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ni` | `@struct_netif` | — |
 
 ```c
 void mib2_remove_ip4 ( struct netif * ni )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mib2_remove_ip4`](../net.lm2#L15947):**
+**Форма вызова [`mib2_remove_ip4`](../net.lm2#L24651):**
 
 ```lm2
 net\lwip\mib2_remove_ip4(input_ni)
@@ -7241,16 +7567,16 @@ net\lwip\mib2_remove_ip4(input_ni)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dflt` | `c.u8_t` | — |
-| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `dflt` | `u8_t` | — |
+| `ni` | `@struct_netif` | — |
 
 ```c
 void mib2_remove_route_ip4 ( u8_t dflt , struct netif * ni )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mib2_remove_route_ip4`](../net.lm2#L20024):**
+**Форма вызова [`mib2_remove_route_ip4`](../net.lm2#L23544):**
 
 ```lm2
 net\lwip\mib2_remove_route_ip4(input_dflt input_ni)
@@ -7270,7 +7596,7 @@ net\lwip\mib2_remove_route_ip4(input_dflt input_ni)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
+| `pcb` | `@struct_udp_pcb` | — |
 
 ```c
 void mib2_udp_bind ( struct udp_pcb * pcb )
@@ -7278,9 +7604,9 @@ void mib2_udp_bind ( struct udp_pcb * pcb )
 
 UDP
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mib2_udp_bind`](../net.lm2#L16152):**
+**Форма вызова [`mib2_udp_bind`](../net.lm2#L24856):**
 
 ```lm2
 net\lwip\mib2_udp_bind(input_pcb)
@@ -7298,15 +7624,15 @@ net\lwip\mib2_udp_bind(input_pcb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
+| `pcb` | `@struct_udp_pcb` | — |
 
 ```c
 void mib2_udp_unbind ( struct udp_pcb * pcb )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mib2_udp_unbind`](../net.lm2#L16157):**
+**Форма вызова [`mib2_udp_unbind`](../net.lm2#L24861):**
 
 ```lm2
 net\lwip\mib2_udp_unbind(input_pcb)
@@ -7326,8 +7652,8 @@ net\lwip\mib2_udp_unbind(input_pcb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet mld, p->payload, указывающая на заголовок icmpv6 |
-| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на котором был получен этот packet |
+| `p` | `@struct_pbuf` | packet mld, p->payload, указывающая на заголовок icmpv6 |
+| `inp` | `@struct_netif` | нетиф, на котором был получен этот packet |
 
 ```c
 void mld6_input ( struct pbuf * p , struct netif * inp )
@@ -7335,9 +7661,9 @@ void mld6_input ( struct pbuf * p , struct netif * inp )
 
 Обработать входное сообщение MLD. Вызывается icmp6_input.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mld6_input`](../net.lm2#L18782):**
+**Форма вызова [`mld6_input`](../net.lm2#L22208):**
 
 ```lm2
 net\lwip\mld6_input(input_p input_inp)
@@ -7355,8 +7681,10 @@ net\lwip\mld6_input(input_p input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `srcaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ipv6-адрес (зонированный) сетевого интерфейса, который должен присоединиться к новой группе. Если IP6_ADDR_ANY6, присоединяйтесь ко всем нетифам. |
-| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес группы, к которой нужно присоединиться (возможно, но не обязательно зонированной) |
+| `srcaddr` | `@const_ip6_addr_t` | ipv6-адрес (зонированный) сетевого интерфейса, который должен присоединиться к новой группе. Если IP6_ADDR_ANY6, присоединяйтесь ко всем нетифам. |
+| `groupaddr` | `@const_ip6_addr_t` | IPv6-адрес группы, к которой нужно присоединиться (возможно, но не обязательно зонированной) |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t mld6_joingroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupaddr )
@@ -7364,7 +7692,7 @@ err_t mld6_joingroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupaddr
 
 **Результат:** ERR_OK, если группа была присоединена к сети, err_t в противном случае.
 
-**Форма вызова [`mld6_joingroup`](../net.lm2#L15463):**
+**Форма вызова [`mld6_joingroup`](../net.lm2#L24158):**
 
 ```lm2
 net\lwip\mld6_joingroup(input_srcaddr input_groupaddr)
@@ -7382,8 +7710,10 @@ net\lwip\mld6_joingroup(input_srcaddr input_groupaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который должен присоединиться к новой группе. |
-| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес группы, к которой нужно присоединиться (возможно, но не обязательно зонированной) |
+| `netif` | `@struct_netif` | сетевой интерфейс, который должен присоединиться к новой группе. |
+| `groupaddr` | `@const_ip6_addr_t` | IPv6-адрес группы, к которой нужно присоединиться (возможно, но не обязательно зонированной) |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t mld6_joingroup_netif ( struct netif * netif , const ip6_addr_t * groupaddr )
@@ -7391,7 +7721,7 @@ err_t mld6_joingroup_netif ( struct netif * netif , const ip6_addr_t * groupaddr
 
 **Результат:** ERR_OK, если группа была присоединена по сети, err_t в противном случае.
 
-**Форма вызова [`mld6_joingroup_netif`](../net.lm2#L17826):**
+**Форма вызова [`mld6_joingroup_netif`](../net.lm2#L21425):**
 
 ```lm2
 net\lwip\mld6_joingroup_netif(input_netif input_groupaddr)
@@ -7409,8 +7739,10 @@ net\lwip\mld6_joingroup_netif(input_netif input_groupaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `srcaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ipv6-адрес (зонированный) сетевого интерфейса, который должен выйти из группы. Если IP6_ADDR_ANY6, оставить на всех нетифах |
-| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ipv6-адрес группы, которую нужно покинуть (возможно, но не обязательно зонированной) |
+| `srcaddr` | `@const_ip6_addr_t` | ipv6-адрес (зонированный) сетевого интерфейса, который должен выйти из группы. Если IP6_ADDR_ANY6, оставить на всех нетифах |
+| `groupaddr` | `@const_ip6_addr_t` | ipv6-адрес группы, которую нужно покинуть (возможно, но не обязательно зонированной) |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t mld6_leavegroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupaddr )
@@ -7418,7 +7750,7 @@ err_t mld6_leavegroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupadd
 
 **Результат:** ERR_OK, если группа осталась в сети, err_t в противном случае.
 
-**Форма вызова [`mld6_leavegroup`](../net.lm2#L15471):**
+**Форма вызова [`mld6_leavegroup`](../net.lm2#L24166):**
 
 ```lm2
 net\lwip\mld6_leavegroup(input_srcaddr input_groupaddr)
@@ -7436,8 +7768,10 @@ net\lwip\mld6_leavegroup(input_srcaddr input_groupaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который должен выйти из группы. |
-| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ipv6-адрес группы, которую нужно покинуть (возможно, но не обязательно зонированной) |
+| `netif` | `@struct_netif` | сетевой интерфейс, который должен выйти из группы. |
+| `groupaddr` | `@const_ip6_addr_t` | ipv6-адрес группы, которую нужно покинуть (возможно, но не обязательно зонированной) |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t mld6_leavegroup_netif ( struct netif * netif , const ip6_addr_t * groupaddr )
@@ -7445,7 +7779,7 @@ err_t mld6_leavegroup_netif ( struct netif * netif , const ip6_addr_t * groupadd
 
 **Результат:** ERR_OK, если группа осталась в нетифе, err_t в противном случае.
 
-**Форма вызова [`mld6_leavegroup_netif`](../net.lm2#L17833):**
+**Форма вызова [`mld6_leavegroup_netif`](../net.lm2#L21432):**
 
 ```lm2
 net\lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
@@ -7463,8 +7797,10 @@ net\lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ifp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который нужно искать |
-| `addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | групповой IPv6-адрес для поиска |
+| `ifp` | `@struct_netif` | сетевой интерфейс, который нужно искать |
+| `addr` | `@const_ip6_addr_t` | групповой IPv6-адрес для поиска |
+
+**Тип результата LMX:** `@struct_mld_group`.
 
 ```c
 struct mld_group * mld6_lookfor_group ( struct netif * ifp , const ip6_addr_t * addr )
@@ -7474,7 +7810,7 @@ struct mld_group * mld6_lookfor_group ( struct netif * ifp , const ip6_addr_t * 
 
 **Результат:** структура mld_group*, если группа найдена, NULL, если группа не найдена.
 
-**Форма вызова [`mld6_lookfor_group`](../net.lm2#L17802):**
+**Форма вызова [`mld6_lookfor_group`](../net.lm2#L21401):**
 
 ```lm2
 net\lwip\mld6_lookfor_group(input_ifp input_addr)
@@ -7492,7 +7828,7 @@ net\lwip\mld6_lookfor_group(input_ifp input_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором сообщается о членстве в MLD |
+| `netif` | `@struct_netif` | сетевой интерфейс, на котором сообщается о членстве в MLD |
 
 ```c
 void mld6_report_groups ( struct netif * netif )
@@ -7500,9 +7836,9 @@ void mld6_report_groups ( struct netif * netif )
 
 Сообщить о членстве в MLD для этого интерфейса
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mld6_report_groups`](../net.lm2#L15872):**
+**Форма вызова [`mld6_report_groups`](../net.lm2#L24576):**
 
 ```lm2
 net\lwip\mld6_report_groups(input_netif)
@@ -7520,7 +7856,9 @@ net\lwip\mld6_report_groups(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором останавливается обработка MLD |
+| `netif` | `@struct_netif` | сетевой интерфейс, на котором останавливается обработка MLD |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t mld6_stop ( struct netif * netif )
@@ -7528,9 +7866,9 @@ err_t mld6_stop ( struct netif * netif )
 
 Остановить обработку MLD на интерфейсе.
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`mld6_stop`](../net.lm2#L15778):**
+**Форма вызова [`mld6_stop`](../net.lm2#L24482):**
 
 ```lm2
 net\lwip\mld6_stop(input_netif)
@@ -7556,9 +7894,9 @@ void mld6_tmr ( void )
 
 Когда срок действия member, задерживающего членство, истекает, отправляется отчет о членстве.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mld6_tmr`](../net.lm2#L20822):**
+**Форма вызова [`mld6_tmr`](../net.lm2#L23878):**
 
 ```lm2
 net\lwip\mld6_tmr()
@@ -7576,9 +7914,9 @@ net\lwip\mld6_tmr()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Нетиф, которому принадлежит адрес. |
-| `addr_idx` | `c.s8_t` | index адреса. |
-| `new_state` | `c.u8_t` | Новое состояние адреса (IP6_ADDR_). |
+| `netif` | `@struct_netif` | Нетиф, которому принадлежит адрес. |
+| `addr_idx` | `s8_t` | index адреса. |
+| `new_state` | `u8_t` | Новое состояние адреса (IP6_ADDR_). |
 
 ```c
 void nd6_adjust_mld_membership ( struct netif * netif , s8_t addr_idx , u8_t new_state )
@@ -7586,9 +7924,9 @@ void nd6_adjust_mld_membership ( struct netif * netif , s8_t addr_idx , u8_t new
 
 Состояние записи локального адреса IPv6 скоро изменится. При необходимости присоединитесь к группе многоадресной рассылки запрошенного узла для данного адреса или покиньте ее.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nd6_adjust_mld_membership`](../net.lm2#L18186):**
+**Форма вызова [`nd6_adjust_mld_membership`](../net.lm2#L21692):**
 
 ```lm2
 net\lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
@@ -7606,7 +7944,7 @@ net\lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | указывает на сетевой интерфейс |
+| `netif` | `@struct_netif` | указывает на сетевой интерфейс |
 
 ```c
 void nd6_cleanup_netif ( struct netif * netif )
@@ -7614,9 +7952,9 @@ void nd6_cleanup_netif ( struct netif * netif )
 
 Удалите все префиксы, neighbor_cache и записи маршрутизатора указанного netif.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nd6_cleanup_netif`](../net.lm2#L15878):**
+**Форма вызова [`nd6_cleanup_netif`](../net.lm2#L24582):**
 
 ```lm2
 net\lwip\nd6_cleanup_netif(input_netif)
@@ -7642,9 +7980,9 @@ void nd6_clear_destination_cache ( void )
 
 Эта операция может потребоваться для обеспечения согласованности в свете изменения локальных address и/или использования перехватчика шлюза.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nd6_clear_destination_cache`](../net.lm2#L20828):**
+**Форма вызова [`nd6_clear_destination_cache`](../net.lm2#L23884):**
 
 ```lm2
 net\lwip\nd6_clear_destination_cache()
@@ -7662,7 +8000,9 @@ net\lwip\nd6_clear_destination_cache()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения |
+| `ip6addr` | `@const_ip6_addr_t` | IPv6-адрес назначения |
+
+**Тип результата LMX:** `@struct_netif`.
 
 ```c
 struct netif * nd6_find_route ( const ip6_addr_t * ip6addr )
@@ -7674,7 +8014,7 @@ struct netif * nd6_find_route ( const ip6_addr_t * ip6addr )
 
 **Результат:** netif, который будет использоваться для назначения, или NULL, если ничего не найдено.
 
-**Форма вызова [`nd6_find_route`](../net.lm2#L15423):**
+**Форма вызова [`nd6_find_route`](../net.lm2#L24118):**
 
 ```lm2
 net\lwip\nd6_find_route(input_ip6addr)
@@ -7692,8 +8032,10 @@ net\lwip\nd6_find_route(input_ip6addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | адрес назначения |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, на который будет отправлен packet |
+| `ip6addr` | `@const_ip6_addr_t` | адрес назначения |
+| `netif` | `@struct_netif` | netif, на который будет отправлен packet |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t nd6_get_destination_mtu ( const ip6_addr_t * ip6addr , struct netif * netif )
@@ -7703,7 +8045,7 @@ u16_t nd6_get_destination_mtu ( const ip6_addr_t * ip6addr , struct netif * neti
 
 **Результат:** Путь MTU, если он известен, или MTU по умолчанию для netif.
 
-**Форма вызова [`nd6_get_destination_mtu`](../net.lm2#L16779):**
+**Форма вызова [`nd6_get_destination_mtu`](../net.lm2#L20287):**
 
 ```lm2
 net\lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
@@ -7721,10 +8063,12 @@ net\lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | Сетевой интерфейс lwIP, на который будет отправлен packet IP. |
-| `q` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | Pbuf(ы), содержащие packet IP для отправки. |
-| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес назначения packet. |
-| `hwaddrp` | `c.lmx_control_extra_lwip_readonly_u8_t_f2c9deb8cd` | В случае успеха заполняется pointer на адрес HW или NULL (это означает, что packet помещен в очередь). |
+| `netif` | `@struct_netif` | Сетевой интерфейс lwIP, на который будет отправлен packet IP. |
+| `q` | `@struct_pbuf` | Pbuf(ы), содержащие packet IP для отправки. |
+| `ip6addr` | `@const_ip6_addr_t` | IPv6-адрес назначения packet. |
+| `hwaddrp` | `@@const_u8_t` | В случае успеха заполняется pointer на адрес HW или NULL (это означает, что packet помещен в очередь). |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t nd6_get_next_hop_addr_or_queue ( struct netif * netif , struct pbuf * q , const ip6_addr_t * ip6addr , const u8_t * * hwaddrp )
@@ -7740,7 +8084,7 @@ packet должен быть передан в определенный пунк
 
 **Результат:** - ERR_OK в случае успеха, ERR_RTE, если для packet не найден маршрут, или ERR_MEM, если нехватка memory вообще запрещает отправку packet.
 
-**Форма вызова [`nd6_get_next_hop_addr_or_queue`](../net.lm2#L17917):**
+**Форма вызова [`nd6_get_next_hop_addr_or_queue`](../net.lm2#L21644):**
 
 ```lm2
 net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
@@ -7758,8 +8102,8 @@ net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | nd packet, p->payload, указывающая на заголовок icmpv6 |
-| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф, на котором был получен этот packet |
+| `p` | `@struct_pbuf` | nd packet, p->payload, указывающая на заголовок icmpv6 |
+| `inp` | `@struct_netif` | нетиф, на котором был получен этот packet |
 
 ```c
 void nd6_input ( struct pbuf * p , struct netif * inp )
@@ -7767,9 +8111,9 @@ void nd6_input ( struct pbuf * p , struct netif * inp )
 
 Обработать входящее сообщение об обнаружении соседа
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nd6_input`](../net.lm2#L18789):**
+**Форма вызова [`nd6_input`](../net.lm2#L22215):**
 
 ```lm2
 net\lwip\nd6_input(input_p input_inp)
@@ -7787,7 +8131,7 @@ net\lwip\nd6_input(input_p input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | адрес назначения, который, как известно, доступен по протоколу верхнего уровня (TCP) |
+| `ip6addr` | `@const_ip6_addr_t` | адрес назначения, который, как известно, доступен по протоколу верхнего уровня (TCP) |
 
 ```c
 void nd6_reachability_hint ( const ip6_addr_t * ip6addr )
@@ -7795,9 +8139,9 @@ void nd6_reachability_hint ( const ip6_addr_t * ip6addr )
 
 Предоставьте процессу обнаружения соседей подсказку о том, что пункт назначения доступен. Вызывается tcp_receive при получении или отправке ACK (согласно RFC). Это полезно, чтобы избежать отправки сообщений NS каждые 30 секунд.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nd6_reachability_hint`](../net.lm2#L15434):**
+**Форма вызова [`nd6_reachability_hint`](../net.lm2#L24129):**
 
 ```lm2
 net\lwip\nd6_reachability_hint(input_ip6addr)
@@ -7815,7 +8159,7 @@ net\lwip\nd6_reachability_hint(input_ip6addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `netif` | `@struct_netif` | — |
 
 ```c
 void nd6_restart_netif ( struct netif * netif )
@@ -7823,9 +8167,9 @@ void nd6_restart_netif ( struct netif * netif )
 
 Netif был добавлен, настроен или повторно подключен (подключение)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nd6_restart_netif`](../net.lm2#L15884):**
+**Форма вызова [`nd6_restart_netif`](../net.lm2#L24588):**
 
 ```lm2
 net\lwip\nd6_restart_netif(input_netif)
@@ -7856,9 +8200,9 @@ void nd6_tmr ( void )
 - Выполните обнаружение дубликатов address (DAD) для наших address.
 - Отправка запросов маршрутизатора
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nd6_tmr`](../net.lm2#L20834):**
+**Форма вызова [`nd6_tmr`](../net.lm2#L23890):**
 
 ```lm2
 net\lwip\nd6_tmr()
@@ -7876,16 +8220,18 @@ net\lwip\nd6_tmr()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
-| `size` | `c.u16_t` | — |
+| `buf` | `@struct_netbuf` | — |
+| `size` | `u16_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * netbuf_alloc ( struct netbuf * buf , u16_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`netbuf_alloc`](../net.lm2#L17354):**
+**Форма вызова [`netbuf_alloc`](../net.lm2#L20840):**
 
 ```lm2
 net\lwip\netbuf_alloc(input_buf input_size)
@@ -7905,16 +8251,16 @@ net\lwip\netbuf_alloc(input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `head` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
-| `tail` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `head` | `@struct_netbuf` | — |
+| `tail` | `@struct_netbuf` | — |
 
 ```c
 void netbuf_chain ( struct netbuf * head , struct netbuf * tail )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netbuf_chain`](../net.lm2#L15681):**
+**Форма вызова [`netbuf_chain`](../net.lm2#L24385):**
 
 ```lm2
 net\lwip\netbuf_chain(input_head input_tail)
@@ -7934,17 +8280,19 @@ net\lwip\netbuf_chain(input_head input_tail)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `buf` | `@struct_netbuf` | — |
 | `dataptr` | `@@` | — |
-| `len` | `@c.u16_t` | — |
+| `len` | `@u16_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netbuf_data ( struct netbuf * buf , void * * dataptr , u16_t * len )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netbuf_data`](../net.lm2#L17368):**
+**Форма вызова [`netbuf_data`](../net.lm2#L20828):**
 
 ```lm2
 net\lwip\netbuf_data(input_buf input_dataptr input_len)
@@ -7964,15 +8312,15 @@ net\lwip\netbuf_data(input_buf input_dataptr input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `buf` | `@struct_netbuf` | — |
 
 ```c
 void netbuf_delete ( struct netbuf * buf )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netbuf_delete`](../net.lm2#L15661):**
+**Форма вызова [`netbuf_delete`](../net.lm2#L24365):**
 
 ```lm2
 net\lwip\netbuf_delete(input_buf)
@@ -7992,15 +8340,15 @@ net\lwip\netbuf_delete(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `buf` | `@struct_netbuf` | — |
 
 ```c
 void netbuf_first ( struct netbuf * buf )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netbuf_first`](../net.lm2#L15666):**
+**Форма вызова [`netbuf_first`](../net.lm2#L24370):**
 
 ```lm2
 net\lwip\netbuf_first(input_buf)
@@ -8020,15 +8368,15 @@ net\lwip\netbuf_first(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `buf` | `@struct_netbuf` | — |
 
 ```c
 void netbuf_free ( struct netbuf * buf )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netbuf_free`](../net.lm2#L15671):**
+**Форма вызова [`netbuf_free`](../net.lm2#L24375):**
 
 ```lm2
 net\lwip\netbuf_free(input_buf)
@@ -8048,15 +8396,17 @@ net\lwip\netbuf_free(input_buf)
 
 Без аргументов.
 
+**Тип результата LMX:** `@struct_netbuf`.
+
 ```c
 struct netbuf * netbuf_new ( void )
 ```
 
 function сетевого buffer:
 
-**Native result:** `struct netbuf *`.
+**Нативный результат:** `struct netbuf *`.
 
-**Форма вызова [`netbuf_new`](../net.lm2#L20622):**
+**Форма вызова [`netbuf_new`](../net.lm2#L23694):**
 
 ```lm2
 net\lwip\netbuf_new()
@@ -8074,15 +8424,17 @@ net\lwip\netbuf_new()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `buf` | `@struct_netbuf` | — |
+
+**Тип результата LMX:** `s8_t`.
 
 ```c
 s8_t netbuf_next ( struct netbuf * buf )
 ```
 
-**Native result:** `s8_t`.
+**Нативный результат:** `s8_t`.
 
-**Форма вызова [`netbuf_next`](../net.lm2#L15653):**
+**Форма вызова [`netbuf_next`](../net.lm2#L24357):**
 
 ```lm2
 net\lwip\netbuf_next(input_buf)
@@ -8102,17 +8454,19 @@ net\lwip\netbuf_next(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
-| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
-| `size` | `c.u16_t` | — |
+| `buf` | `@struct_netbuf` | — |
+| `dataptr` | `const_void_ptr` | — |
+| `size` | `u16_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netbuf_ref ( struct netbuf * buf , const void * dataptr , u16_t size )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netbuf_ref`](../net.lm2#L17342):**
+**Форма вызова [`netbuf_ref`](../net.lm2#L20814):**
 
 ```lm2
 net\lwip\netbuf_ref(input_buf input_dataptr input_size)
@@ -8132,16 +8486,18 @@ net\lwip\netbuf_ref(input_buf input_dataptr input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `new_conn` | `c.lmx_control_extra_lwip_struct_netconn_2f1762334e` | — |
+| `conn` | `@struct_netconn` | — |
+| `new_conn` | `@@struct_netconn` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_accept ( struct netconn * conn , struct netconn * * new_conn )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_accept`](../net.lm2#L17430):**
+**Форма вызова [`netconn_accept`](../net.lm2#L20972):**
 
 ```lm2
 net\lwip\netconn_accept(input_conn input_new_conn)
@@ -8161,17 +8517,19 @@ net\lwip\netconn_accept(input_conn input_new_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
-| `port` | `c.u16_t` | — |
+| `conn` | `@struct_netconn` | — |
+| `addr` | `@const_ip_addr_t` | — |
+| `port` | `u16_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_bind ( struct netconn * conn , const ip_addr_t * addr , u16_t port )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_bind`](../net.lm2#L17490):**
+**Форма вызова [`netconn_bind`](../net.lm2#L20888):**
 
 ```lm2
 net\lwip\netconn_bind(input_conn input_addr input_port)
@@ -8191,16 +8549,18 @@ net\lwip\netconn_bind(input_conn input_addr input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `if_idx` | `c.u8_t` | — |
+| `conn` | `@struct_netconn` | — |
+| `if_idx` | `u8_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_bind_if ( struct netconn * conn , u8_t if_idx )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_bind_if`](../net.lm2#L17578):**
+**Форма вызова [`netconn_bind_if`](../net.lm2#L21079):**
 
 ```lm2
 net\lwip\netconn_bind_if(input_conn input_if_idx)
@@ -8220,15 +8580,17 @@ net\lwip\netconn_bind_if(input_conn input_if_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `conn` | `@struct_netconn` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_close ( struct netconn * conn )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_close`](../net.lm2#L15691):**
+**Форма вызова [`netconn_close`](../net.lm2#L24395):**
 
 ```lm2
 net\lwip\netconn_close(input_conn)
@@ -8248,17 +8610,19 @@ net\lwip\netconn_close(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
-| `port` | `c.u16_t` | — |
+| `conn` | `@struct_netconn` | — |
+| `addr` | `@const_ip_addr_t` | — |
+| `port` | `u16_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_connect ( struct netconn * conn , const ip_addr_t * addr , u16_t port )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_connect`](../net.lm2#L17497):**
+**Форма вызова [`netconn_connect`](../net.lm2#L20895):**
 
 ```lm2
 net\lwip\netconn_connect(input_conn input_addr input_port)
@@ -8278,15 +8642,17 @@ net\lwip\netconn_connect(input_conn input_addr input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `conn` | `@struct_netconn` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_delete ( struct netconn * conn )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_delete`](../net.lm2#L15696):**
+**Форма вызова [`netconn_delete`](../net.lm2#L24400):**
 
 ```lm2
 net\lwip\netconn_delete(input_conn)
@@ -8306,15 +8672,17 @@ net\lwip\netconn_delete(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `conn` | `@struct_netconn` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_disconnect ( struct netconn * conn )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_disconnect`](../net.lm2#L15701):**
+**Форма вызова [`netconn_disconnect`](../net.lm2#L24405):**
 
 ```lm2
 net\lwip\netconn_disconnect(input_conn)
@@ -8334,15 +8702,17 @@ net\lwip\netconn_disconnect(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `conn` | `@struct_netconn` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_err ( struct netconn * conn )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_err`](../net.lm2#L15706):**
+**Форма вызова [`netconn_err`](../net.lm2#L24410):**
 
 ```lm2
 net\lwip\netconn_err(input_conn)
@@ -8362,10 +8732,12 @@ net\lwip\netconn_err(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `addr` | `@c.ip_addr_t` | — |
-| `port` | `@c.u16_t` | — |
-| `local` | `c.u8_t` | — |
+| `conn` | `@struct_netconn` | — |
+| `addr` | `@ip_addr_t` | — |
+| `port` | `@u16_t` | — |
+| `local` | `u8_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_getaddr ( struct netconn * conn , ip_addr_t * addr , u16_t * port , u8_t local )
@@ -8373,9 +8745,9 @@ err_t netconn_getaddr ( struct netconn * conn , ip_addr_t * addr , u16_t * port 
 
 Получите type сетевого подключения (в виде перечисления netconn_type).
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_getaddr`](../net.lm2#L17609):**
+**Форма вызова [`netconn_getaddr`](../net.lm2#L20928):**
 
 ```lm2
 net\lwip\netconn_getaddr(input_conn input_addr input_port input_local)
@@ -8393,16 +8765,18 @@ net\lwip\netconn_getaddr(input_conn input_addr input_port input_local)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
-| `addr` | `@c.ip_addr_t` | — |
+| `name` | `const_char_ptr` | — |
+| `addr` | `@ip_addr_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_gethostbyname ( const char * name , ip_addr_t * addr )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_gethostbyname`](../net.lm2#L16666):**
+**Форма вызова [`netconn_gethostbyname`](../net.lm2#L19534):**
 
 ```lm2
 net\lwip\netconn_gethostbyname(input_name input_addr)
@@ -8422,17 +8796,19 @@ net\lwip\netconn_gethostbyname(input_name input_addr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
-| `addr` | `@c.ip_addr_t` | — |
-| `dns_addrtype` | `c.u8_t` | — |
+| `name` | `const_char_ptr` | — |
+| `addr` | `@ip_addr_t` | — |
+| `dns_addrtype` | `u8_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_gethostbyname_addrtype ( const char * name , ip_addr_t * addr , u8_t dns_addrtype )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_gethostbyname_addrtype`](../net.lm2#L16696):**
+**Форма вызова [`netconn_gethostbyname_addrtype`](../net.lm2#L19605):**
 
 ```lm2
 net\lwip\netconn_gethostbyname_addrtype(input_name input_addr input_dns_addrtype)
@@ -8452,18 +8828,20 @@ net\lwip\netconn_gethostbyname_addrtype(input_name input_addr input_dns_addrtype
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `multiaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
-| `netif_addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
-| `join_or_leave` | `c.lmx_control_extra_lwip_enum_netconn_igmp_f9ec4105d6` | — |
+| `conn` | `@struct_netconn` | — |
+| `multiaddr` | `@const_ip_addr_t` | — |
+| `netif_addr` | `@const_ip_addr_t` | — |
+| `join_or_leave` | `enum_netconn_igmp` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_join_leave_group ( struct netconn * conn , const ip_addr_t * multiaddr , const ip_addr_t * netif_addr , enum netconn_igmp join_or_leave )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_join_leave_group`](../net.lm2#L17460):**
+**Форма вызова [`netconn_join_leave_group`](../net.lm2#L20874):**
 
 ```lm2
 net\lwip\netconn_join_leave_group(input_conn input_multiaddr input_netif_addr input_join_or_leave)
@@ -8483,18 +8861,20 @@ net\lwip\netconn_join_leave_group(input_conn input_multiaddr input_netif_addr in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `multiaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
-| `if_idx` | `c.u8_t` | — |
-| `join_or_leave` | `c.lmx_control_extra_lwip_enum_netconn_igmp_f9ec4105d6` | — |
+| `conn` | `@struct_netconn` | — |
+| `multiaddr` | `@const_ip_addr_t` | — |
+| `if_idx` | `u8_t` | — |
+| `join_or_leave` | `enum_netconn_igmp` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_join_leave_group_netif ( struct netconn * conn , const ip_addr_t * multiaddr , u8_t if_idx , enum netconn_igmp join_or_leave )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_join_leave_group_netif`](../net.lm2#L17543):**
+**Форма вызова [`netconn_join_leave_group_netif`](../net.lm2#L20911):**
 
 ```lm2
 net\lwip\netconn_join_leave_group_netif(input_conn input_multiaddr input_if_idx input_join_or_leave)
@@ -8514,16 +8894,18 @@ net\lwip\netconn_join_leave_group_netif(input_conn input_multiaddr input_if_idx 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `backlog` | `c.u8_t` | — |
+| `conn` | `@struct_netconn` | — |
+| `backlog` | `u8_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_listen_with_backlog ( struct netconn * conn , u8_t backlog )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_listen_with_backlog`](../net.lm2#L17567):**
+**Форма вызова [`netconn_listen_with_backlog`](../net.lm2#L21068):**
 
 ```lm2
 net\lwip\netconn_listen_with_backlog(input_conn input_backlog)
@@ -8543,17 +8925,19 @@ net\lwip\netconn_listen_with_backlog(input_conn input_backlog)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `c.lmx_control_extra_lwip_enum_netconn_type_81c6f1a97c` | `netconn_type` |
-| `proto` | `c.u8_t` | — |
-| `callback` | `c.netconn_callback` | — |
+| `t` | `enum_netconn_type` | `netconn_type` |
+| `proto` | `u8_t` | — |
+| `callback` | `netconn_callback` | — |
+
+**Тип результата LMX:** `@struct_netconn`.
 
 ```c
 struct netconn * netconn_new_with_proto_and_callback ( enum netconn_type t , u8_t proto , netconn_callback callback )
 ```
 
-**Native result:** `struct netconn *`.
+**Нативный результат:** `struct netconn *`.
 
-**Форма вызова [`netconn_new_with_proto_and_callback`](../net.lm2#L16454):**
+**Форма вызова [`netconn_new_with_proto_and_callback`](../net.lm2#L19695):**
 
 ```lm2
 net\lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
@@ -8571,15 +8955,17 @@ net\lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `conn` | `@struct_netconn` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_prepare_delete ( struct netconn * conn )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_prepare_delete`](../net.lm2#L15711):**
+**Форма вызова [`netconn_prepare_delete`](../net.lm2#L24415):**
 
 ```lm2
 net\lwip\netconn_prepare_delete(input_conn)
@@ -8599,16 +8985,18 @@ net\lwip\netconn_prepare_delete(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `new_buf` | `c.lmx_control_extra_lwip_struct_netbuf_f26a702609` | — |
+| `conn` | `@struct_netconn` | — |
+| `new_buf` | `@@struct_netbuf` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_recv ( struct netconn * conn , struct netbuf * * new_buf )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_recv`](../net.lm2#L17412):**
+**Форма вызова [`netconn_recv`](../net.lm2#L20940):**
 
 ```lm2
 net\lwip\netconn_recv(input_conn input_new_buf)
@@ -8628,16 +9016,18 @@ net\lwip\netconn_recv(input_conn input_new_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `new_buf` | `c.lmx_control_extra_lwip_struct_pbuf_998ee02286` | — |
+| `conn` | `@struct_netconn` | — |
+| `new_buf` | `@@struct_pbuf` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_recv_tcp_pbuf ( struct netconn * conn , struct pbuf * * new_buf )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_recv_tcp_pbuf`](../net.lm2#L17555):**
+**Форма вызова [`netconn_recv_tcp_pbuf`](../net.lm2#L20984):**
 
 ```lm2
 net\lwip\netconn_recv_tcp_pbuf(input_conn input_new_buf)
@@ -8657,17 +9047,19 @@ net\lwip\netconn_recv_tcp_pbuf(input_conn input_new_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `new_buf` | `c.lmx_control_extra_lwip_struct_pbuf_998ee02286` | — |
-| `apiflags` | `c.u8_t` | — |
+| `conn` | `@struct_netconn` | — |
+| `new_buf` | `@@struct_pbuf` | — |
+| `apiflags` | `u8_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_recv_tcp_pbuf_flags ( struct netconn * conn , struct pbuf * * new_buf , u8_t apiflags )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_recv_tcp_pbuf_flags`](../net.lm2#L17444):**
+**Форма вызова [`netconn_recv_tcp_pbuf_flags`](../net.lm2#L20998):**
 
 ```lm2
 net\lwip\netconn_recv_tcp_pbuf_flags(input_conn input_new_buf input_apiflags)
@@ -8687,16 +9079,18 @@ net\lwip\netconn_recv_tcp_pbuf_flags(input_conn input_new_buf input_apiflags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `new_buf` | `c.lmx_control_extra_lwip_struct_netbuf_f26a702609` | — |
+| `conn` | `@struct_netconn` | — |
+| `new_buf` | `@@struct_netbuf` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_recv_udp_raw_netbuf ( struct netconn * conn , struct netbuf * * new_buf )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_recv_udp_raw_netbuf`](../net.lm2#L17418):**
+**Форма вызова [`netconn_recv_udp_raw_netbuf`](../net.lm2#L20946):**
 
 ```lm2
 net\lwip\netconn_recv_udp_raw_netbuf(input_conn input_new_buf)
@@ -8716,17 +9110,19 @@ net\lwip\netconn_recv_udp_raw_netbuf(input_conn input_new_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `new_buf` | `c.lmx_control_extra_lwip_struct_netbuf_f26a702609` | — |
-| `apiflags` | `c.u8_t` | — |
+| `conn` | `@struct_netconn` | — |
+| `new_buf` | `@@struct_netbuf` | — |
+| `apiflags` | `u8_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_recv_udp_raw_netbuf_flags ( struct netconn * conn , struct netbuf * * new_buf , u8_t apiflags )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_recv_udp_raw_netbuf_flags`](../net.lm2#L17382):**
+**Форма вызова [`netconn_recv_udp_raw_netbuf_flags`](../net.lm2#L20960):**
 
 ```lm2
 net\lwip\netconn_recv_udp_raw_netbuf_flags(input_conn input_new_buf input_apiflags)
@@ -8746,16 +9142,18 @@ net\lwip\netconn_recv_udp_raw_netbuf_flags(input_conn input_new_buf input_apifla
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `conn` | `@struct_netconn` | — |
+| `buf` | `@struct_netbuf` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_send ( struct netconn * conn , struct netbuf * buf )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_send`](../net.lm2#L17509):**
+**Форма вызова [`netconn_send`](../net.lm2#L21010):**
 
 ```lm2
 net\lwip\netconn_send(input_conn input_buf)
@@ -8775,18 +9173,20 @@ net\lwip\netconn_send(input_conn input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
-| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
-| `port` | `c.u16_t` | — |
+| `conn` | `@struct_netconn` | — |
+| `buf` | `@struct_netbuf` | — |
+| `addr` | `@const_ip_addr_t` | — |
+| `port` | `u16_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_sendto ( struct netconn * conn , struct netbuf * buf , const ip_addr_t * addr , u16_t port )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_sendto`](../net.lm2#L17476):**
+**Форма вызова [`netconn_sendto`](../net.lm2#L21026):**
 
 ```lm2
 net\lwip\netconn_sendto(input_conn input_buf input_addr input_port)
@@ -8806,17 +9206,19 @@ net\lwip\netconn_sendto(input_conn input_buf input_addr input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `shut_rx` | `c.u8_t` | — |
-| `shut_tx` | `c.u8_t` | — |
+| `conn` | `@struct_netconn` | — |
+| `shut_rx` | `u8_t` | — |
+| `shut_tx` | `u8_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_shutdown ( struct netconn * conn , u8_t shut_rx , u8_t shut_tx )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_shutdown`](../net.lm2#L17592):**
+**Форма вызова [`netconn_shutdown`](../net.lm2#L21093):**
 
 ```lm2
 net\lwip\netconn_shutdown(input_conn input_shut_rx input_shut_tx)
@@ -8836,16 +9238,18 @@ net\lwip\netconn_shutdown(input_conn input_shut_rx input_shut_tx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `conn` | `@struct_netconn` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_tcp_recvd ( struct netconn * conn , size_t len )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_tcp_recvd`](../net.lm2#L17621):**
+**Форма вызова [`netconn_tcp_recvd`](../net.lm2#L21056):**
 
 ```lm2
 net\lwip\netconn_tcp_recvd(input_conn input_len)
@@ -8869,9 +9273,9 @@ net\lwip\netconn_tcp_recvd(input_conn input_len)
 void netconn_thread_cleanup ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netconn_thread_cleanup`](../net.lm2#L20839):**
+**Форма вызова [`netconn_thread_cleanup`](../net.lm2#L23895):**
 
 ```lm2
 net\lwip\netconn_thread_cleanup()
@@ -8895,9 +9299,9 @@ net\lwip\netconn_thread_cleanup()
 void netconn_thread_init ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netconn_thread_init`](../net.lm2#L20844):**
+**Форма вызова [`netconn_thread_init`](../net.lm2#L23900):**
 
 ```lm2
 net\lwip\netconn_thread_init()
@@ -8917,19 +9321,21 @@ net\lwip\netconn_thread_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `conn` | `@struct_netconn` | — |
+| `dataptr` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
-| `apiflags` | `c.u8_t` | — |
+| `apiflags` | `u8_t` | — |
 | `bytes_written` | `@size_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_write_partly ( struct netconn * conn , const void * dataptr , size_t size , u8_t apiflags , size_t * bytes_written )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_write_partly`](../net.lm2#L17527):**
+**Форма вызова [`netconn_write_partly`](../net.lm2#L20858):**
 
 ```lm2
 net\lwip\netconn_write_partly(input_conn input_dataptr input_size input_apiflags input_bytes_written)
@@ -8949,19 +9355,21 @@ net\lwip\netconn_write_partly(input_conn input_dataptr input_size input_apiflags
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
-| `vectors` | `c.lmx_control_extra_lwip_struct_netvector_38c30637f6` | — |
-| `vectorcnt` | `c.u16_t` | — |
-| `apiflags` | `c.u8_t` | — |
+| `conn` | `@struct_netconn` | — |
+| `vectors` | `@struct_netvector` | — |
+| `vectorcnt` | `u16_t` | — |
+| `apiflags` | `u8_t` | — |
 | `bytes_written` | `@size_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netconn_write_vectors_partly ( struct netconn * conn , struct netvector * vectors , u16_t vectorcnt , u8_t apiflags , size_t * bytes_written )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netconn_write_vectors_partly`](../net.lm2#L17400):**
+**Форма вызова [`netconn_write_vectors_partly`](../net.lm2#L21044):**
 
 ```lm2
 net\lwip\netconn_write_vectors_partly(input_conn input_vectors input_vectorcnt input_apiflags input_bytes_written)
@@ -8981,21 +9389,23 @@ net\lwip\netconn_write_vectors_partly(input_conn input_vectors input_vectorcnt i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
-| `netmask` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
-| `gw` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `netif` | `@struct_netif` | — |
+| `ipaddr` | `@const_ip4_addr_t` | — |
+| `netmask` | `@const_ip4_addr_t` | — |
+| `gw` | `@const_ip4_addr_t` | — |
 | `state` | `@` | — |
-| `init` | `c.netif_init_fn` | — |
-| `input` | `c.netif_input_fn` | — |
+| `init` | `netif_init_fn` | — |
+| `input` | `netif_input_fn` | — |
+
+**Тип результата LMX:** `@struct_netif`.
 
 ```c
 struct netif * netif_add ( struct netif * netif , const ip4_addr_t * ipaddr , const ip4_addr_t * netmask , const ip4_addr_t * gw , void * state , netif_init_fn init , netif_input_fn input )
 ```
 
-**Native result:** `struct netif *`.
+**Нативный результат:** `struct netif *`.
 
-**Форма вызова [`netif_add`](../net.lm2#L17664):**
+**Форма вызова [`netif_add`](../net.lm2#L21298):**
 
 ```lm2
 net\lwip\netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
@@ -9015,16 +9425,16 @@ net\lwip\netif_add(input_netif input_ipaddr input_netmask input_gw input_state i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `callback` | `@c.netif_ext_callback_t` | pointer на structure прослушивателя |
-| `fn` | `c.netif_ext_callback_fn` | callback |
+| `callback` | `@netif_ext_callback_t` | pointer на structure прослушивателя |
+| `fn` | `netif_ext_callback_fn` | callback |
 
 ```c
 void netif_add_ext_callback ( netif_ext_callback_t * callback , netif_ext_callback_fn fn )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_add_ext_callback`](../net.lm2#L20472):**
+**Форма вызова [`netif_add_ext_callback`](../net.lm2#L20499):**
 
 ```lm2
 net\lwip\netif_add_ext_callback(input_callback input_fn)
@@ -9042,17 +9452,19 @@ net\lwip\netif_add_ext_callback(input_callback input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, чтобы добавить адрес |
-| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | адрес для добавления |
-| `chosen_idx` | `@c.s8_t` | если != NULL, здесь будет сохранен выбранный index IPv6-адреса. |
+| `netif` | `@struct_netif` | netif, чтобы добавить адрес |
+| `ip6addr` | `@const_ip6_addr_t` | адрес для добавления |
+| `chosen_idx` | `@s8_t` | если != NULL, здесь будет сохранен выбранный index IPv6-адреса. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netif_add_ip6_address ( struct netif * netif , const ip6_addr_t * ip6addr , s8_t * chosen_idx )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netif_add_ip6_address`](../net.lm2#L17872):**
+**Форма вызова [`netif_add_ip6_address`](../net.lm2#L21460):**
 
 ```lm2
 net\lwip\netif_add_ip6_address(input_netif input_ip6addr input_chosen_idx)
@@ -9070,18 +9482,20 @@ net\lwip\netif_add_ip6_address(input_netif input_ip6addr input_chosen_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `netif` | `@struct_netif` | — |
 | `state` | `@` | — |
-| `init` | `c.netif_init_fn` | — |
-| `input` | `c.netif_input_fn` | — |
+| `init` | `netif_init_fn` | — |
+| `input` | `netif_input_fn` | — |
+
+**Тип результата LMX:** `@struct_netif`.
 
 ```c
 struct netif * netif_add_noaddr ( struct netif * netif , void * state , netif_init_fn init , netif_input_fn input )
 ```
 
-**Native result:** `struct netif *`.
+**Нативный результат:** `struct netif *`.
 
-**Форма вызова [`netif_add_noaddr`](../net.lm2#L18240):**
+**Форма вызова [`netif_add_noaddr`](../net.lm2#L21169):**
 
 ```lm2
 net\lwip\netif_add_noaddr(input_netif input_state input_init input_input)
@@ -9101,13 +9515,15 @@ net\lwip\netif_add_noaddr(input_netif input_state input_init input_input)
 
 Без аргументов.
 
+**Тип результата LMX:** `u8_t`.
+
 ```c
 u8_t netif_alloc_client_data_id ( void )
 ```
 
-**Native result:** `u8_t`.
+**Нативный результат:** `u8_t`.
 
-**Форма вызова [`netif_alloc_client_data_id`](../net.lm2#L20694):**
+**Форма вызова [`netif_alloc_client_data_id`](../net.lm2#L23758):**
 
 ```lm2
 net\lwip\netif_alloc_client_data_id()
@@ -9127,16 +9543,16 @@ net\lwip\netif_alloc_client_data_id()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif для создания адреса |
-| `from_mac_48bit` | `c.u8_t` | if != 0, предположим, что hwadr представляет собой 48-битный адрес MAC (стандартное преобразование). if == 0, используйте hwaddr непосредственно как интерфейс ID. |
+| `netif` | `@struct_netif` | netif для создания адреса |
+| `from_mac_48bit` | `u8_t` | if != 0, предположим, что hwadr представляет собой 48-битный адрес MAC (стандартное преобразование). if == 0, используйте hwaddr непосредственно как интерфейс ID. |
 
 ```c
 void netif_create_ip6_linklocal_address ( struct netif * netif , u8_t from_mac_48bit )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_create_ip6_linklocal_address`](../net.lm2#L18210):**
+**Форма вызова [`netif_create_ip6_linklocal_address`](../net.lm2#L21716):**
 
 ```lm2
 net\lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
@@ -9154,7 +9570,9 @@ net\lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | имя netif (например, netif->name) плюс объединенное число в представлении ascii (например, 'en0') |
+| `name` | `const_char_ptr` | имя netif (например, netif->name) плюс объединенное число в представлении ascii (например, 'en0') |
+
+**Тип результата LMX:** `@struct_netif`.
 
 ```c
 struct netif * netif_find ( const char * name )
@@ -9162,9 +9580,9 @@ struct netif * netif_find ( const char * name )
 
 Возвращает сетевой интерфейс по его имени. Имя имеет вид "et0", где первые две буквы — это field "name" в structure netif, а цифра — в field num в той же structure.
 
-**Native result:** `struct netif *`.
+**Нативный результат:** `struct netif *`.
 
-**Форма вызова [`netif_find`](../net.lm2#L15310):**
+**Форма вызова [`netif_find`](../net.lm2#L18920):**
 
 ```lm2
 net\lwip\netif_find(input_name)
@@ -9182,15 +9600,17 @@ net\lwip\netif_find(input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idx` | `c.u8_t` | index netif, чтобы найти |
+| `idx` | `u8_t` | index netif, чтобы найти |
+
+**Тип результата LMX:** `@struct_netif`.
 
 ```c
 struct netif * netif_get_by_index ( u8_t idx )
 ```
 
-**Native result:** `struct netif *`.
+**Нативный результат:** `struct netif *`.
 
-**Форма вызова [`netif_get_by_index`](../net.lm2#L16306):**
+**Форма вызова [`netif_get_by_index`](../net.lm2#L25611):**
 
 ```lm2
 net\lwip\netif_get_by_index(input_idx)
@@ -9208,8 +9628,10 @@ net\lwip\netif_get_by_index(input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | нетиф для проверки |
-| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | IPv6-адрес, чтобы найти |
+| `netif` | `@struct_netif` | нетиф для проверки |
+| `ip6addr` | `@const_ip6_addr_t` | IPv6-адрес, чтобы найти |
+
+**Тип результата LMX:** `s8_t`.
 
 ```c
 s8_t netif_get_ip6_addr_match ( struct netif * netif , const ip6_addr_t * ip6addr )
@@ -9221,7 +9643,7 @@ s8_t netif_get_ip6_addr_match ( struct netif * netif , const ip6_addr_t * ip6add
 
 **Результат:** >= 0: адрес найден, это его index -1: адрес не найден в этом нетифе
 
-**Форма вызова [`netif_get_ip6_addr_match`](../net.lm2#L17847):**
+**Форма вызова [`netif_get_ip6_addr_match`](../net.lm2#L21446):**
 
 ```lm2
 net\lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
@@ -9239,13 +9661,15 @@ net\lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
 
 Без аргументов.
 
+**Тип результата LMX:** `@struct_netif`.
+
 ```c
 struct netif * netif_get_loopif ( void )
 ```
 
-**Native result:** `struct netif *`.
+**Нативный результат:** `struct netif *`.
 
-**Форма вызова [`netif_get_loopif`](../net.lm2#L20630):**
+**Форма вызова [`netif_get_loopif`](../net.lm2#L23702):**
 
 ```lm2
 net\lwip\netif_get_loopif()
@@ -9265,16 +9689,18 @@ net\lwip\netif_get_loopif()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idx` | `c.u8_t` | index интерфейса netif |
+| `idx` | `u8_t` | index интерфейса netif |
 | `name` | `@char` | buffer char размером не менее NETIF_NAMESIZE byte. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * netif_index_to_name ( u8_t idx , char * name )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`netif_index_to_name`](../net.lm2#L20048):**
+**Форма вызова [`netif_index_to_name`](../net.lm2#L23480):**
 
 ```lm2
 net\lwip\netif_index_to_name(input_idx input_name)
@@ -9296,9 +9722,9 @@ net\lwip\netif_index_to_name(input_idx input_name)
 void netif_init ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_init`](../net.lm2#L20849):**
+**Форма вызова [`netif_init`](../net.lm2#L23905):**
 
 ```lm2
 net\lwip\netif_init()
@@ -9318,16 +9744,18 @@ net\lwip\netif_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `p` | `@struct_pbuf` | — |
+| `inp` | `@struct_netif` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netif_input ( struct pbuf * p , struct netif * inp )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netif_input`](../net.lm2#L18751):**
+**Форма вызова [`netif_input`](../net.lm2#L22177):**
 
 ```lm2
 net\lwip\netif_input(input_p input_inp)
@@ -9347,9 +9775,9 @@ net\lwip\netif_input(input_p input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, на который влияют изменения |
-| `reason` | `c.netif_nsc_reason_t` | изменить причину |
-| `args` | `c.lmx_control_extra_lwip_readonly_netif_ext_callback_args_t_7e2e536255` | зависит от причины, см. описание причины |
+| `netif` | `@struct_netif` | netif, на который влияют изменения |
+| `reason` | `netif_nsc_reason_t` | изменить причину |
+| `args` | `@const_netif_ext_callback_args_t` | зависит от причины, см. описание причины |
 
 ```c
 void netif_invoke_ext_callback ( struct netif * netif , netif_nsc_reason_t reason , const netif_ext_callback_args_t * args )
@@ -9357,9 +9785,9 @@ void netif_invoke_ext_callback ( struct netif * netif , netif_nsc_reason_t reaso
 
 Вызвать расширенное событие состояния netif
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_invoke_ext_callback`](../net.lm2#L18092):**
+**Форма вызова [`netif_invoke_ext_callback`](../net.lm2#L21107):**
 
 ```lm2
 net\lwip\netif_invoke_ext_callback(input_netif input_reason input_args)
@@ -9377,19 +9805,19 @@ net\lwip\netif_invoke_ext_callback(input_netif input_reason input_args)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс изменить |
-| `addr_idx` | `c.s8_t` | index IPv6-адреса |
-| `addr6` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | новый IPv6-адрес |
+| `netif` | `@struct_netif` | сетевой интерфейс изменить |
+| `addr_idx` | `s8_t` | index IPv6-адреса |
+| `addr6` | `@const_ip6_addr_t` | новый IPv6-адрес |
 
 ```c
 void netif_ip6_addr_set ( struct netif * netif , s8_t addr_idx , const ip6_addr_t * addr6 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 примечание: вызовите netif_ip6_addr_set_state(), чтобы установить действительный/желательный адрес.
 
-**Форма вызова [`netif_ip6_addr_set`](../net.lm2#L18151):**
+**Форма вызова [`netif_ip6_addr_set`](../net.lm2#L21657):**
 
 ```lm2
 net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
@@ -9407,12 +9835,12 @@ net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс изменить |
-| `addr_idx` | `c.s8_t` | index IPv6-адреса |
-| `i0` | `c.u32_t` | word0 нового IPv6-адреса |
-| `i1` | `c.u32_t` | word1 нового IPv6-адреса |
-| `i2` | `c.u32_t` | word2 нового IPv6-адреса |
-| `i3` | `c.u32_t` | word3 нового IPv6-адреса |
+| `netif` | `@struct_netif` | сетевой интерфейс изменить |
+| `addr_idx` | `s8_t` | index IPv6-адреса |
+| `i0` | `u32_t` | word0 нового IPv6-адреса |
+| `i1` | `u32_t` | word1 нового IPv6-адреса |
+| `i2` | `u32_t` | word2 нового IPv6-адреса |
+| `i3` | `u32_t` | word3 нового IPv6-адреса |
 
 ```c
 void netif_ip6_addr_set_parts ( struct netif * netif , s8_t addr_idx , u32_t i0 , u32_t i1 , u32_t i2 , u32_t i3 )
@@ -9420,9 +9848,9 @@ void netif_ip6_addr_set_parts ( struct netif * netif , s8_t addr_idx , u32_t i0 
 
 Измените IPv6-адрес сетевого интерфейса (внутренняя версия 4 * u32_t)).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_ip6_addr_set_parts`](../net.lm2#L18171):**
+**Форма вызова [`netif_ip6_addr_set_parts`](../net.lm2#L21677):**
 
 ```lm2
 net\lwip\netif_ip6_addr_set_parts(input_netif input_addr_idx input_i0 input_i1 input_i2 input_i3)
@@ -9440,17 +9868,17 @@ net\lwip\netif_ip6_addr_set_parts(input_netif input_addr_idx input_i0 input_i1 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс изменить |
-| `addr_idx` | `c.s8_t` | index IPv6-адреса |
-| `state` | `c.u8_t` | новое состояние адреса IPv6 |
+| `netif` | `@struct_netif` | сетевой интерфейс изменить |
+| `addr_idx` | `s8_t` | index IPv6-адреса |
+| `state` | `u8_t` | новое состояние адреса IPv6 |
 
 ```c
 void netif_ip6_addr_set_state ( struct netif * netif , s8_t addr_idx , u8_t state )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_ip6_addr_set_state`](../net.lm2#L18198):**
+**Форма вызова [`netif_ip6_addr_set_state`](../net.lm2#L21704):**
 
 ```lm2
 net\lwip\netif_ip6_addr_set_state(input_netif input_addr_idx input_state)
@@ -9468,8 +9896,10 @@ net\lwip\netif_ip6_addr_set_state(input_netif input_addr_idx input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | structure сетевого интерфейса lwip |
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | packet (IP) на 'send' |
+| `netif` | `@struct_netif` | structure сетевого интерфейса lwip |
+| `p` | `@struct_pbuf` | packet (IP) на 'send' |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netif_loop_output ( struct netif * netif , struct pbuf * p )
@@ -9477,7 +9907,7 @@ err_t netif_loop_output ( struct netif * netif , struct pbuf * p )
 
 **Результат:** ERR_OK, если packet отправлен. ERR_MEM, если не удалось выделить pbuf, используемый для копирования packet.
 
-**Форма вызова [`netif_loop_output`](../net.lm2#L18060):**
+**Форма вызова [`netif_loop_output`](../net.lm2#L21588):**
 
 ```lm2
 net\lwip\netif_loop_output(input_netif input_p)
@@ -9495,15 +9925,17 @@ net\lwip\netif_loop_output(input_netif input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | имя нетифа |
+| `name` | `const_char_ptr` | имя нетифа |
+
+**Тип результата LMX:** `u8_t`.
 
 ```c
 u8_t netif_name_to_index ( const char * name )
 ```
 
-**Native result:** `u8_t`.
+**Нативный результат:** `u8_t`.
 
-**Форма вызова [`netif_name_to_index`](../net.lm2#L15319):**
+**Форма вызова [`netif_name_to_index`](../net.lm2#L18929):**
 
 ```lm2
 net\lwip\netif_name_to_index(input_name)
@@ -9521,7 +9953,7 @@ net\lwip\netif_name_to_index(input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `netif` | `@struct_netif` | — |
 
 ```c
 void netif_poll ( struct netif * netif )
@@ -9529,9 +9961,9 @@ void netif_poll ( struct netif * netif )
 
 Вызовите netif_poll() в основном цикле вашего приложения. Это сделано для предотвращения повторного входа в нереентерабельные function, такие как tcp_input(). packet, переданные в netif_loop_output(), помещаются в список, который передается в netif->input() с помощью netif_poll().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_poll`](../net.lm2#L15892):**
+**Форма вызова [`netif_poll`](../net.lm2#L24596):**
 
 ```lm2
 net\lwip\netif_poll(input_netif)
@@ -9555,9 +9987,9 @@ void netif_poll_all ( void )
 
 Вызывает netif_poll() для каждого нетифа в netif_list.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_poll_all`](../net.lm2#L20855):**
+**Форма вызова [`netif_poll_all`](../net.lm2#L23911):**
 
 ```lm2
 net\lwip\netif_poll_all()
@@ -9575,15 +10007,15 @@ net\lwip\netif_poll_all()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, который нужно удалить |
+| `netif` | `@struct_netif` | сетевой интерфейс, который нужно удалить |
 
 ```c
 void netif_remove ( struct netif * netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_remove`](../net.lm2#L15897):**
+**Форма вызова [`netif_remove`](../net.lm2#L24601):**
 
 ```lm2
 net\lwip\netif_remove(input_netif)
@@ -9601,15 +10033,15 @@ net\lwip\netif_remove(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `callback` | `@c.netif_ext_callback_t` | pointer на structure прослушивателя |
+| `callback` | `@netif_ext_callback_t` | pointer на structure прослушивателя |
 
 ```c
 void netif_remove_ext_callback ( netif_ext_callback_t * callback )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_remove_ext_callback`](../net.lm2#L20949):**
+**Форма вызова [`netif_remove_ext_callback`](../net.lm2#L24221):**
 
 ```lm2
 net\lwip\netif_remove_ext_callback(input_callback)
@@ -9627,18 +10059,18 @@ net\lwip\netif_remove_ext_callback(input_callback)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс изменить |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | новый адрес IP |
-| `netmask` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | новая сетевая маска |
-| `gw` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | новый шлюз по умолчанию |
+| `netif` | `@struct_netif` | сетевой интерфейс изменить |
+| `ipaddr` | `@const_ip4_addr_t` | новый адрес IP |
+| `netmask` | `@const_ip4_addr_t` | новая сетевая маска |
+| `gw` | `@const_ip4_addr_t` | новый шлюз по умолчанию |
 
 ```c
 void netif_set_addr ( struct netif * netif , const ip4_addr_t * ipaddr , const ip4_addr_t * netmask , const ip4_addr_t * gw )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_set_addr`](../net.lm2#L17788):**
+**Форма вызова [`netif_set_addr`](../net.lm2#L21349):**
 
 ```lm2
 net\lwip\netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
@@ -9656,15 +10088,15 @@ net\lwip\netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс по умолчанию |
+| `netif` | `@struct_netif` | сетевой интерфейс по умолчанию |
 
 ```c
 void netif_set_default ( struct netif * netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_set_default`](../net.lm2#L15902):**
+**Форма вызова [`netif_set_default`](../net.lm2#L24606):**
 
 ```lm2
 net\lwip\netif_set_default(input_netif)
@@ -9682,15 +10114,15 @@ net\lwip\netif_set_default(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `netif` | `@struct_netif` | — |
 
 ```c
 void netif_set_down ( struct netif * netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_set_down`](../net.lm2#L15907):**
+**Форма вызова [`netif_set_down`](../net.lm2#L24611):**
 
 ```lm2
 net\lwip\netif_set_down(input_netif)
@@ -9710,18 +10142,18 @@ net\lwip\netif_set_down(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс изменить |
-| `gw` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | новый шлюз по умолчанию |
+| `netif` | `@struct_netif` | сетевой интерфейс изменить |
+| `gw` | `@const_ip4_addr_t` | новый шлюз по умолчанию |
 
 ```c
 void netif_set_gw ( struct netif * netif , const ip4_addr_t * gw )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 примечание: вызовите netif_set_addr(), если вы также хотите изменить IP-адрес и маску сети.
 
-**Форма вызова [`netif_set_gw`](../net.lm2#L17972):**
+**Форма вызова [`netif_set_gw`](../net.lm2#L21224):**
 
 ```lm2
 net\lwip\netif_set_gw(input_netif input_gw)
@@ -9739,18 +10171,18 @@ net\lwip\netif_set_gw(input_netif input_gw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс изменить |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | новый адрес IP |
+| `netif` | `@struct_netif` | сетевой интерфейс изменить |
+| `ipaddr` | `@const_ip4_addr_t` | новый адрес IP |
 
 ```c
 void netif_set_ipaddr ( struct netif * netif , const ip4_addr_t * ipaddr )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 примечание: вызовите netif_set_addr(), если вы также хотите изменить маску сети и шлюз по умолчанию.
 
-**Форма вызова [`netif_set_ipaddr`](../net.lm2#L18014):**
+**Форма вызова [`netif_set_ipaddr`](../net.lm2#L21266):**
 
 ```lm2
 net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
@@ -9768,8 +10200,8 @@ net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
-| `link_callback` | `c.netif_status_callback_fn` | — |
+| `netif` | `@struct_netif` | — |
+| `link_callback` | `netif_status_callback_fn` | — |
 
 ```c
 void netif_set_link_callback ( struct netif * netif , netif_status_callback_fn link_callback )
@@ -9777,9 +10209,9 @@ void netif_set_link_callback ( struct netif * netif , netif_status_callback_fn l
 
 Спросить, активна ли ссылка
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_set_link_callback`](../net.lm2#L18104):**
+**Форма вызова [`netif_set_link_callback`](../net.lm2#L21119):**
 
 ```lm2
 net\lwip\netif_set_link_callback(input_netif input_link_callback)
@@ -9797,15 +10229,15 @@ net\lwip\netif_set_link_callback(input_netif input_link_callback)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `netif` | `@struct_netif` | — |
 
 ```c
 void netif_set_link_down ( struct netif * netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_set_link_down`](../net.lm2#L15912):**
+**Форма вызова [`netif_set_link_down`](../net.lm2#L24616):**
 
 ```lm2
 net\lwip\netif_set_link_down(input_netif)
@@ -9825,15 +10257,15 @@ net\lwip\netif_set_link_down(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `netif` | `@struct_netif` | — |
 
 ```c
 void netif_set_link_up ( struct netif * netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_set_link_up`](../net.lm2#L15917):**
+**Форма вызова [`netif_set_link_up`](../net.lm2#L24621):**
 
 ```lm2
 net\lwip\netif_set_link_up(input_netif)
@@ -9853,18 +10285,18 @@ net\lwip\netif_set_link_up(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс изменить |
-| `netmask` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | новая сетевая маска |
+| `netif` | `@struct_netif` | сетевой интерфейс изменить |
+| `netmask` | `@const_ip4_addr_t` | новая сетевая маска |
 
 ```c
 void netif_set_netmask ( struct netif * netif , const ip4_addr_t * netmask )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 примечание: вызовите netif_set_addr(), если вы также хотите изменить IP-адрес и шлюз по умолчанию.
 
-**Форма вызова [`netif_set_netmask`](../net.lm2#L18024):**
+**Форма вызова [`netif_set_netmask`](../net.lm2#L21276):**
 
 ```lm2
 net\lwip\netif_set_netmask(input_netif input_netmask)
@@ -9882,16 +10314,16 @@ net\lwip\netif_set_netmask(input_netif input_netmask)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
-| `remove_callback` | `c.netif_status_callback_fn` | — |
+| `netif` | `@struct_netif` | — |
+| `remove_callback` | `netif_status_callback_fn` | — |
 
 ```c
 void netif_set_remove_callback ( struct netif * netif , netif_status_callback_fn remove_callback )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_set_remove_callback`](../net.lm2#L18114):**
+**Форма вызова [`netif_set_remove_callback`](../net.lm2#L21129):**
 
 ```lm2
 net\lwip\netif_set_remove_callback(input_netif input_remove_callback)
@@ -9911,16 +10343,16 @@ net\lwip\netif_set_remove_callback(input_netif input_remove_callback)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
-| `status_callback` | `c.netif_status_callback_fn` | — |
+| `netif` | `@struct_netif` | — |
+| `status_callback` | `netif_status_callback_fn` | — |
 
 ```c
 void netif_set_status_callback ( struct netif * netif , netif_status_callback_fn status_callback )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_set_status_callback`](../net.lm2#L18124):**
+**Форма вызова [`netif_set_status_callback`](../net.lm2#L21139):**
 
 ```lm2
 net\lwip\netif_set_status_callback(input_netif input_status_callback)
@@ -9940,15 +10372,15 @@ net\lwip\netif_set_status_callback(input_netif input_status_callback)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `netif` | `@struct_netif` | — |
 
 ```c
 void netif_set_up ( struct netif * netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`netif_set_up`](../net.lm2#L15922):**
+**Форма вызова [`netif_set_up`](../net.lm2#L24626):**
 
 ```lm2
 net\lwip\netif_set_up(input_netif)
@@ -9968,17 +10400,19 @@ net\lwip\netif_set_up(input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
-| `ethaddr` | `c.lmx_control_extra_lwip_struct_eth_addr_6a92fe8942` | — |
-| `type` | `c.lmx_control_extra_lwip_enum_netifapi_arp_entry_61c46e3ea9` | — |
+| `ipaddr` | `@const_ip4_addr_t` | — |
+| `ethaddr` | `@struct_eth_addr` | — |
+| `type` | `enum_netifapi_arp_entry` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netifapi_arp_add ( const ip4_addr_t * ipaddr , struct eth_addr * ethaddr , enum netifapi_arp_entry type )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netifapi_arp_add`](../net.lm2#L16749):**
+**Форма вызова [`netifapi_arp_add`](../net.lm2#L20257):**
 
 ```lm2
 net\lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
@@ -9998,16 +10432,18 @@ net\lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
-| `type` | `c.lmx_control_extra_lwip_enum_netifapi_arp_entry_61c46e3ea9` | — |
+| `ipaddr` | `@const_ip4_addr_t` | — |
+| `type` | `enum_netifapi_arp_entry` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netifapi_arp_remove ( const ip4_addr_t * ipaddr , enum netifapi_arp_entry type )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netifapi_arp_remove`](../net.lm2#L16735):**
+**Форма вызова [`netifapi_arp_remove`](../net.lm2#L20212):**
 
 ```lm2
 net\lwip\netifapi_arp_remove(input_ipaddr input_type)
@@ -10027,21 +10463,23 @@ net\lwip\netifapi_arp_remove(input_ipaddr input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
-| `netmask` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
-| `gw` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `netif` | `@struct_netif` | — |
+| `ipaddr` | `@const_ip4_addr_t` | — |
+| `netmask` | `@const_ip4_addr_t` | — |
+| `gw` | `@const_ip4_addr_t` | — |
 | `state` | `@` | — |
-| `init` | `c.netif_init_fn` | — |
-| `input` | `c.netif_input_fn` | — |
+| `init` | `netif_init_fn` | — |
+| `input` | `netif_input_fn` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netifapi_netif_add ( struct netif * netif , const ip4_addr_t * ipaddr , const ip4_addr_t * netmask , const ip4_addr_t * gw , void * state , netif_init_fn init , netif_input_fn input )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netifapi_netif_add`](../net.lm2#L17643):**
+**Форма вызова [`netifapi_netif_add`](../net.lm2#L21319):**
 
 ```lm2
 net\lwip\netifapi_netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
@@ -10061,17 +10499,19 @@ net\lwip\netifapi_netif_add(input_netif input_ipaddr input_netmask input_gw inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
-| `voidfunc` | `c.netifapi_void_fn` | — |
-| `errtfunc` | `c.netifapi_errt_fn` | — |
+| `netif` | `@struct_netif` | — |
+| `voidfunc` | `netifapi_void_fn` | — |
+| `errtfunc` | `netifapi_errt_fn` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netifapi_netif_common ( struct netif * netif , netifapi_void_fn voidfunc , netifapi_errt_fn errtfunc )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netifapi_netif_common`](../net.lm2#L18138):**
+**Форма вызова [`netifapi_netif_common`](../net.lm2#L21153):**
 
 ```lm2
 net\lwip\netifapi_netif_common(input_netif input_voidfunc input_errtfunc)
@@ -10091,16 +10531,18 @@ net\lwip\netifapi_netif_common(input_netif input_voidfunc input_errtfunc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `index` | `c.u8_t` | — |
+| `index` | `u8_t` | — |
 | `name` | `@char` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netifapi_netif_index_to_name ( u8_t index , char * name )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netifapi_netif_index_to_name`](../net.lm2#L20059):**
+**Форма вызова [`netifapi_netif_index_to_name`](../net.lm2#L23491):**
 
 ```lm2
 net\lwip\netifapi_netif_index_to_name(input_index input_name)
@@ -10120,16 +10562,18 @@ net\lwip\netifapi_netif_index_to_name(input_index input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
-| `index` | `@c.u8_t` | — |
+| `name` | `const_char_ptr` | — |
+| `index` | `@u8_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netifapi_netif_name_to_index ( const char * name , u8_t * index )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netifapi_netif_name_to_index`](../net.lm2#L16708):**
+**Форма вызова [`netifapi_netif_name_to_index`](../net.lm2#L19637):**
 
 ```lm2
 net\lwip\netifapi_netif_name_to_index(input_name input_index)
@@ -10149,18 +10593,20 @@ net\lwip\netifapi_netif_name_to_index(input_name input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
-| `netmask` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
-| `gw` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `netif` | `@struct_netif` | — |
+| `ipaddr` | `@const_ip4_addr_t` | — |
+| `netmask` | `@const_ip4_addr_t` | — |
+| `gw` | `@const_ip4_addr_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t netifapi_netif_set_addr ( struct netif * netif , const ip4_addr_t * ipaddr , const ip4_addr_t * netmask , const ip4_addr_t * gw )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`netifapi_netif_set_addr`](../net.lm2#L17774):**
+**Форма вызова [`netifapi_netif_set_addr`](../net.lm2#L21335):**
 
 ```lm2
 net\lwip\netifapi_netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
@@ -10180,8 +10626,10 @@ net\lwip\netifapi_netif_set_addr(input_netif input_ipaddr input_netmask input_gw
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf, чтобы изменить размер заголовка. |
+| `p` | `@struct_pbuf` | pbuf, чтобы изменить размер заголовка. |
 | `header_size_increment` | `size_t` | Количество byte для увеличения размера заголовка, что увеличивает размер pbuf. Новое пространство находится спереди. Если header_size_increment равен 0, эта function ничего не делает и возвращает успешный результат.  Размер buffer type PBUF_ROM и PBUF_REF не может быть увеличен, поэтому вызов завершится неудачно. Выполняется проверка того, что увеличение размера заголовка не перемещает pointer payload перед началом buffer. |
+
+**Тип результата LMX:** `u8_t`.
 
 ```c
 u8_t pbuf_add_header ( struct pbuf * p , size_t header_size_increment )
@@ -10195,7 +10643,7 @@ field ->payload, ->tot_len и ->len настроены.
 
 **Результат:** ненулевое значение в случае неудачи, ноль в случае успеха.
 
-**Форма вызова [`pbuf_add_header`](../net.lm2#L19096):**
+**Форма вызова [`pbuf_add_header`](../net.lm2#L22336):**
 
 ```lm2
 net\lwip\pbuf_add_header(input_p input_header_size_increment)
@@ -10213,8 +10661,10 @@ net\lwip\pbuf_add_header(input_p input_header_size_increment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `p` | `@struct_pbuf` | — |
 | `header_size_increment` | `size_t` | — |
+
+**Тип результата LMX:** `u8_t`.
 
 ```c
 u8_t pbuf_add_header_force ( struct pbuf * p , size_t header_size_increment )
@@ -10222,9 +10672,9 @@ u8_t pbuf_add_header_force ( struct pbuf * p , size_t header_size_increment )
 
 То же, что `pbuf_add_header`, но не проверяет, разрешено ли «header_size > 0». Это используется только для внутреннего использования, чтобы разрешить PBUF_REF для RX.
 
-**Native result:** `u8_t`.
+**Нативный результат:** `u8_t`.
 
-**Форма вызова [`pbuf_add_header_force`](../net.lm2#L19104):**
+**Форма вызова [`pbuf_add_header_force`](../net.lm2#L22344):**
 
 ```lm2
 net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
@@ -10242,9 +10692,11 @@ net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `c.pbuf_layer` | размер заголовка |
-| `length` | `c.u16_t` | размер payload pbuf |
-| `type` | `c.pbuf_type` | этот parameter определяет, как и где должен быть выделен pbuf следующим образом:  - PBUF_RAM: буферная memory для pbuf выделяется как один большой фрагмент. Сюда также входят заголовки протоколов. - PBUF_ROM: для pbuf не выделяется буферная memory, даже для заголовков протоколов. Дополнительные заголовки должны быть добавлены путем выделения еще одного pbuf и цепочки в начале pbuf ROM. Предполагается, что используемая memory действительно аналогична ROM в том смысле, что она неизменна и не будет изменена. Динамическую memory обычно не следует подключать к pbufs PBUF_ROM. Вместо этого используйте PBUF_REF. - PBUF_REF: для pbuf не выделяется буферная memory, даже для заголовков протоколов. Предполагается, что pbuf используется только в одном thread. Если pbuf попадает в очередь, необходимо вызвать pbuf_take для копирования buffer. - PBUF_POOL: pbuf выделяется как цепочка pbuf, причем pbufs из пула pbuf выделяется во время pbuf_init(). |
+| `l` | `pbuf_layer` | размер заголовка |
+| `length` | `u16_t` | размер payload pbuf |
+| `type` | `pbuf_type` | этот parameter определяет, как и где должен быть выделен pbuf следующим образом:  - PBUF_RAM: буферная memory для pbuf выделяется как один большой фрагмент. Сюда также входят заголовки протоколов. - PBUF_ROM: для pbuf не выделяется буферная memory, даже для заголовков протоколов. Дополнительные заголовки должны быть добавлены путем выделения еще одного pbuf и цепочки в начале pbuf ROM. Предполагается, что используемая memory действительно аналогична ROM в том смысле, что она неизменна и не будет изменена. Динамическую memory обычно не следует подключать к pbufs PBUF_ROM. Вместо этого используйте PBUF_REF. - PBUF_REF: для pbuf не выделяется буферная memory, даже для заголовков протоколов. Предполагается, что pbuf используется только в одном thread. Если pbuf попадает в очередь, необходимо вызвать pbuf_take для копирования buffer. - PBUF_POOL: pbuf выделяется как цепочка pbuf, причем pbufs из пула pbuf выделяется во время pbuf_init(). |
+
+**Тип результата LMX:** `@struct_pbuf`.
 
 ```c
 struct pbuf * pbuf_alloc ( pbuf_layer l , u16_t length , pbuf_type type )
@@ -10254,7 +10706,7 @@ struct pbuf * pbuf_alloc ( pbuf_layer l , u16_t length , pbuf_type type )
 
 **Результат:** выделенный pbuf. Если выделено несколько pbuf, это первый pbuf в цепочке pbuf.
 
-**Форма вызова [`pbuf_alloc`](../net.lm2#L19780):**
+**Форма вызова [`pbuf_alloc`](../net.lm2#L20062):**
 
 ```lm2
 net\lwip\pbuf_alloc(input_l input_length input_type)
@@ -10273,8 +10725,10 @@ net\lwip\pbuf_alloc(input_l input_length input_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `payload` | `@` | упомянутая payload |
-| `length` | `c.u16_t` | размер payload pbuf |
-| `type` | `c.pbuf_type` | этот parameter определяет, как и где должен быть выделен pbuf следующим образом:  - PBUF_ROM: Предполагается, что используемая memory действительно аналогична ROM в том смысле, что она неизменна и не будет изменена. Динамическую memory обычно не следует подключать к pbufs PBUF_ROM. Вместо этого используйте PBUF_REF. - PBUF_REF: Предполагается, что pbuf используется только в одном thread. Если pbuf попадает в очередь, то следует вызвать pbuf_take для копирования buffer. |
+| `length` | `u16_t` | размер payload pbuf |
+| `type` | `pbuf_type` | этот parameter определяет, как и где должен быть выделен pbuf следующим образом:  - PBUF_ROM: Предполагается, что используемая memory действительно аналогична ROM в том смысле, что она неизменна и не будет изменена. Динамическую memory обычно не следует подключать к pbufs PBUF_ROM. Вместо этого используйте PBUF_REF. - PBUF_REF: Предполагается, что pbuf используется только в одном thread. Если pbuf попадает в очередь, то следует вызвать pbuf_take для копирования buffer. |
+
+**Тип результата LMX:** `@struct_pbuf`.
 
 ```c
 struct pbuf * pbuf_alloc_reference ( void * payload , u16_t length , pbuf_type type )
@@ -10282,7 +10736,7 @@ struct pbuf * pbuf_alloc_reference ( void * payload , u16_t length , pbuf_type t
 
 **Результат:** выделенный pbuf.
 
-**Форма вызова [`pbuf_alloc_reference`](../net.lm2#L20428):**
+**Форма вызова [`pbuf_alloc_reference`](../net.lm2#L20153):**
 
 ```lm2
 net\lwip\pbuf_alloc_reference(input_payload input_length input_type)
@@ -10300,20 +10754,22 @@ net\lwip\pbuf_alloc_reference(input_payload input_length input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `c.pbuf_layer` | размер заголовка |
-| `length` | `c.u16_t` | размер payload pbuf |
-| `type` | `c.pbuf_type` | type pbuf (используется только для соответствующей обработки pbuf, поскольку эта function не выделяет memory) |
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_custom_baaa6968bb` | pointer на пользовательский pbuf для инициализации (уже выделен) |
+| `l` | `pbuf_layer` | размер заголовка |
+| `length` | `u16_t` | размер payload pbuf |
+| `type` | `pbuf_type` | type pbuf (используется только для соответствующей обработки pbuf, поскольку эта function не выделяет memory) |
+| `p` | `@struct_pbuf_custom` | pointer на пользовательский pbuf для инициализации (уже выделен) |
 | `payload_mem` | `@` | pointer на buffer, который используется для payload и заголовков, должен быть как минимум достаточно большим, чтобы вместить 'length' плюс размер заголовка; может быть NULL, если он будет установлен позже. внимание: за правильное alignment этого buffer отвечает вызывающая сторона!! |
-| `payload_mem_len` | `c.u16_t` | размер buffer 'payload_mem' должен быть как минимум достаточно большим, чтобы вместить 'length' плюс размер заголовка |
+| `payload_mem_len` | `u16_t` | размер buffer 'payload_mem' должен быть как минимум достаточно большим, чтобы вместить 'length' плюс размер заголовка |
+
+**Тип результата LMX:** `@struct_pbuf`.
 
 ```c
 struct pbuf * pbuf_alloced_custom ( pbuf_layer l , u16_t length , pbuf_type type , struct pbuf_custom * p , void * payload_mem , u16_t payload_mem_len )
 ```
 
-**Native result:** `struct pbuf *`.
+**Нативный результат:** `struct pbuf *`.
 
-**Форма вызова [`pbuf_alloced_custom`](../net.lm2#L19804):**
+**Форма вызова [`pbuf_alloced_custom`](../net.lm2#L20086):**
 
 ```lm2
 net\lwip\pbuf_alloced_custom(input_l input_length input_type input_p input_payload_mem input_payload_mem_len)
@@ -10331,16 +10787,16 @@ net\lwip\pbuf_alloced_custom(input_l input_length input_type input_p input_paylo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `head` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `tail` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `head` | `@struct_pbuf` | — |
+| `tail` | `@struct_pbuf` | — |
 
 ```c
 void pbuf_cat ( struct pbuf * head , struct pbuf * tail )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pbuf_cat`](../net.lm2#L15958):**
+**Форма вызова [`pbuf_cat`](../net.lm2#L24662):**
 
 ```lm2
 net\lwip\pbuf_cat(input_head input_tail)
@@ -10360,14 +10816,14 @@ net\lwip\pbuf_cat(input_head input_tail)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `head` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | голова pbuf (цепочка) |
-| `tail` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | хвост pbuf (цепочка) |
+| `head` | `@struct_pbuf` | голова pbuf (цепочка) |
+| `tail` | `@struct_pbuf` | хвост pbuf (цепочка) |
 
 ```c
 void pbuf_chain ( struct pbuf * head , struct pbuf * tail )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 примечание: pbufs должны принадлежать одному и тому же packet.
 примечание: MAY не может быть вызван в queue packet.
@@ -10376,7 +10832,7 @@ field ->tot_len всех pbufs головной цепочки скоррект�
 field ->next последнего pbuf головной цепочки корректируется.
 field ->ref первого pbuf хвостовой цепочки настраивается.
 
-**Форма вызова [`pbuf_chain`](../net.lm2#L15964):**
+**Форма вызова [`pbuf_chain`](../net.lm2#L24668):**
 
 ```lm2
 net\lwip\pbuf_chain(input_head input_tail)
@@ -10394,7 +10850,9 @@ net\lwip\pbuf_chain(input_head input_tail)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | первый pbuf цепочки |
+| `p` | `@const_struct_pbuf` | первый pbuf цепочки |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t pbuf_clen ( const struct pbuf * p )
@@ -10404,7 +10862,7 @@ u16_t pbuf_clen ( const struct pbuf * p )
 
 **Результат:** количество pbuf в цепочке
 
-**Форма вызова [`pbuf_clen`](../net.lm2#L15517):**
+**Форма вызова [`pbuf_clen`](../net.lm2#L24212):**
 
 ```lm2
 net\lwip\pbuf_clen(input_p)
@@ -10422,9 +10880,11 @@ net\lwip\pbuf_clen(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `c.pbuf_layer` | pbuf_layer нового pbuf |
-| `type` | `c.pbuf_type` | этот parameter определяет, как и где должен быть выделен pbuf (@see pbuf_alloc()) |
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | исходный файл pbuf |
+| `l` | `pbuf_layer` | pbuf_layer нового pbuf |
+| `type` | `pbuf_type` | этот parameter определяет, как и где должен быть выделен pbuf (@see pbuf_alloc()) |
+| `p` | `@struct_pbuf` | исходный файл pbuf |
+
+**Тип результата LMX:** `@struct_pbuf`.
 
 ```c
 struct pbuf * pbuf_clone ( pbuf_layer l , pbuf_type type , struct pbuf * p )
@@ -10432,7 +10892,7 @@ struct pbuf * pbuf_clone ( pbuf_layer l , pbuf_type type , struct pbuf * p )
 
 **Результат:** новый pbuf или NULL, если выделение не удалось
 
-**Форма вызова [`pbuf_clone`](../net.lm2#L19756):**
+**Форма вызова [`pbuf_clone`](../net.lm2#L20038):**
 
 ```lm2
 net\lwip\pbuf_clone(input_l input_type input_p)
@@ -10450,8 +10910,10 @@ net\lwip\pbuf_clone(input_l input_type input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | исходный файл pbuf |
-| `layer` | `c.pbuf_layer` | pbuf_layer нового pbuf |
+| `p` | `@struct_pbuf` | исходный файл pbuf |
+| `layer` | `pbuf_layer` | pbuf_layer нового pbuf |
+
+**Тип результата LMX:** `@struct_pbuf`.
 
 ```c
 struct pbuf * pbuf_coalesce ( struct pbuf * p , pbuf_layer layer )
@@ -10459,7 +10921,7 @@ struct pbuf * pbuf_coalesce ( struct pbuf * p , pbuf_layer layer )
 
 **Результат:** новый одиночный pbuf (p->следующий — NULL) или старый pbuf, если выделение не удалось
 
-**Форма вызова [`pbuf_coalesce`](../net.lm2#L18821):**
+**Форма вызова [`pbuf_coalesce`](../net.lm2#L21860):**
 
 ```lm2
 net\lwip\pbuf_coalesce(input_p input_layer)
@@ -10477,8 +10939,10 @@ net\lwip\pbuf_coalesce(input_p input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_to` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf назначение копии |
-| `p_from` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf источник копии |
+| `p_to` | `@struct_pbuf` | pbuf назначение копии |
+| `p_from` | `@const_struct_pbuf` | pbuf источник копии |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t pbuf_copy ( struct pbuf * p_to , const struct pbuf * p_from )
@@ -10487,7 +10951,7 @@ err_t pbuf_copy ( struct pbuf * p_to , const struct pbuf * p_from )
 **Результат:** ERR_OK, если pbuf был скопирован. ERR_ARG, если один из pbufs — NULL или p_to недостаточно велик, чтобы вместить p_from
 ERR_VAL , если какой-либо из pbufs является частью queue.
 
-**Форма вызова [`pbuf_copy`](../net.lm2#L18437):**
+**Форма вызова [`pbuf_copy`](../net.lm2#L22104):**
 
 ```lm2
 net\lwip\pbuf_copy(input_p_to input_p_from)
@@ -10505,10 +10969,12 @@ net\lwip\pbuf_copy(input_p_to input_p_from)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf, из которого копировать данные |
+| `p` | `@const_struct_pbuf` | pbuf, из которого копировать данные |
 | `dataptr` | `@` | buffer, предоставленный приложением |
-| `len` | `c.u16_t` | длина копируемых данных (dataptr должен быть достаточно большим). Будет скопировано не более buf->tot_len, независимо от длины. |
-| `offset` | `c.u16_t` | offset в buffer packet, откуда начать копирование len byte |
+| `len` | `u16_t` | длина копируемых данных (dataptr должен быть достаточно большим). Будет скопировано не более buf->tot_len, независимо от длины. |
+| `offset` | `u16_t` | offset в buffer packet, откуда начать копирование len byte |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t pbuf_copy_partial ( const struct pbuf * p , void * dataptr , u16_t len , u16_t offset )
@@ -10516,7 +10982,7 @@ u16_t pbuf_copy_partial ( const struct pbuf * p , void * dataptr , u16_t len , u
 
 **Результат:** количество скопированных byte или 0 в случае сбоя
 
-**Форма вызова [`pbuf_copy_partial`](../net.lm2#L16926):**
+**Форма вызова [`pbuf_copy_partial`](../net.lm2#L20376):**
 
 ```lm2
 net\lwip\pbuf_copy_partial(input_p input_dataptr input_len input_offset)
@@ -10534,10 +11000,12 @@ net\lwip\pbuf_copy_partial(input_p input_dataptr input_len input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_to` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf назначение копии |
-| `p_from` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf источник копии |
-| `copy_len` | `c.u16_t` | количество byte для копирования |
-| `offset` | `c.u16_t` | offset в целевом pbuf, куда копировать |
+| `p_to` | `@struct_pbuf` | pbuf назначение копии |
+| `p_from` | `@const_struct_pbuf` | pbuf источник копии |
+| `copy_len` | `u16_t` | количество byte для копирования |
+| `offset` | `u16_t` | offset в целевом pbuf, куда копировать |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t pbuf_copy_partial_pbuf ( struct pbuf * p_to , const struct pbuf * p_from , u16_t copy_len , u16_t offset )
@@ -10545,7 +11013,7 @@ err_t pbuf_copy_partial_pbuf ( struct pbuf * p_to , const struct pbuf * p_from ,
 
 **Результат:** ERR_OK, если были скопированы byte copy_len. ERR_ARG, если один из pbufs — NULL или p_from короче, чем copy_len, или p_to недостаточно велик, чтобы хранить copy_len по offset. ERR_VAL, если какой-либо из pbufs является частью queue.
 
-**Форма вызова [`pbuf_copy_partial_pbuf`](../net.lm2#L18305):**
+**Форма вызова [`pbuf_copy_partial_pbuf`](../net.lm2#L22122):**
 
 ```lm2
 net\lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_offset)
@@ -10563,7 +11031,9 @@ net\lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_off
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для расцепления |
+| `p` | `@struct_pbuf` | pbuf для расцепления |
+
+**Тип результата LMX:** `@struct_pbuf`.
 
 ```c
 struct pbuf * pbuf_dechain ( struct pbuf * p )
@@ -10577,7 +11047,7 @@ struct pbuf * pbuf_dechain ( struct pbuf * p )
 
 Примечание. Не может быть вызван в queue packet.
 
-**Форма вызова [`pbuf_dechain`](../net.lm2#L15999):**
+**Форма вызова [`pbuf_dechain`](../net.lm2#L24693):**
 
 ```lm2
 net\lwip\pbuf_dechain(input_p)
@@ -10595,11 +11065,13 @@ net\lwip\pbuf_dechain(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для копирования данных в |
-| `start_offset` | `c.u16_t` | offset p->payload, куда копировать данные |
-| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | данные для копирования в pbuf |
-| `len` | `c.u16_t` | длина данных для копирования в pbuf |
-| `chksum` | `@c.u16_t` | pointer на контрольную сумму, которая обновляется |
+| `p` | `@struct_pbuf` | pbuf для копирования данных в |
+| `start_offset` | `u16_t` | offset p->payload, куда копировать данные |
+| `dataptr` | `const_void_ptr` | данные для копирования в pbuf |
+| `len` | `u16_t` | длина данных для копирования в pbuf |
+| `chksum` | `@u16_t` | pointer на контрольную сумму, которая обновляется |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t pbuf_fill_chksum ( struct pbuf * p , u16_t start_offset , const void * dataptr , u16_t len , u16_t * chksum )
@@ -10609,7 +11081,7 @@ err_t pbuf_fill_chksum ( struct pbuf * p , u16_t start_offset , const void * dat
 
 **Результат:** ERR_OK в случае успеха, еще одна ошибка, если данные не помещаются в (первый) pbuf (queue pbuf нет!)
 
-**Форма вызова [`pbuf_fill_chksum`](../net.lm2#L18894):**
+**Форма вызова [`pbuf_fill_chksum`](../net.lm2#L22405):**
 
 ```lm2
 net\lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len input_chksum)
@@ -10627,7 +11099,9 @@ net\lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf (цепочка), которую нужно разыменовать. |
+| `p` | `@struct_pbuf` | pbuf (цепочка), которую нужно разыменовать. |
+
+**Тип результата LMX:** `u8_t`.
 
 ```c
 u8_t pbuf_free ( struct pbuf * p )
@@ -10647,7 +11121,7 @@ u8_t pbuf_free ( struct pbuf * p )
 
 примечание: счетчик ссылок pbuf равен количеству pointer, ссылающихся на pbuf (или на pbuf).
 
-**Форма вызова [`pbuf_free`](../net.lm2#L16021):**
+**Форма вызова [`pbuf_free`](../net.lm2#L24725):**
 
 ```lm2
 net\lwip\pbuf_free(input_p)
@@ -10665,7 +11139,9 @@ net\lwip\pbuf_free(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `p` | `@struct_pbuf` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t pbuf_free_callback ( struct pbuf * p )
@@ -10673,9 +11149,9 @@ err_t pbuf_free_callback ( struct pbuf * p )
 
 освободить pbufs или memory heap из другого context без блокировки
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`pbuf_free_callback`](../net.lm2#L15974):**
+**Форма вызова [`pbuf_free_callback`](../net.lm2#L24703):**
 
 ```lm2
 net\lwip\pbuf_free_callback(input_p)
@@ -10693,8 +11169,10 @@ net\lwip\pbuf_free_callback(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbufs для работы |
-| `size` | `c.u16_t` | Количество byte, которые нужно удалить из начала списка pbuf. Пока размер >= p->len, pbufs освобождается. внимание: это противоположное направление `pbuf_header`, но принимает u16_t, а не s16_t! |
+| `q` | `@struct_pbuf` | pbufs для работы |
+| `size` | `u16_t` | Количество byte, которые нужно удалить из начала списка pbuf. Пока размер >= p->len, pbufs освобождается. внимание: это противоположное направление `pbuf_header`, но принимает u16_t, а не s16_t! |
+
+**Тип результата LMX:** `@struct_pbuf`.
 
 ```c
 struct pbuf * pbuf_free_header ( struct pbuf * q , u16_t size )
@@ -10704,7 +11182,7 @@ struct pbuf * pbuf_free_header ( struct pbuf * q , u16_t size )
 
 **Результат:** новая голова, пбуф
 
-**Форма вызова [`pbuf_free_header`](../net.lm2#L18874):**
+**Форма вызова [`pbuf_free_header`](../net.lm2#L22385):**
 
 ```lm2
 net\lwip\pbuf_free_header(input_q input_size)
@@ -10730,9 +11208,9 @@ void pbuf_free_ooseq ( void )
 
 Это должно быть сделано в правильном context thread, поэтому эту function можно использовать только с NO_SYS=0  и через tcpip_callback.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pbuf_free_ooseq`](../net.lm2#L20862):**
+**Форма вызова [`pbuf_free_ooseq`](../net.lm2#L23918):**
 
 ```lm2
 net\lwip\pbuf_free_ooseq()
@@ -10750,8 +11228,10 @@ net\lwip\pbuf_free_ooseq()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf для анализа |
-| `offset` | `c.u16_t` | offset в p byte, который нужно вернуть |
+| `p` | `@const_struct_pbuf` | pbuf для анализа |
+| `offset` | `u16_t` | offset в p byte, который нужно вернуть |
+
+**Тип результата LMX:** `u8_t`.
 
 ```c
 u8_t pbuf_get_at ( const struct pbuf * p , u16_t offset )
@@ -10759,7 +11239,7 @@ u8_t pbuf_get_at ( const struct pbuf * p , u16_t offset )
 
 **Результат:** byte по offset в p OR ZERO IF 'offset' >= p->tot_len
 
-**Форма вызова [`pbuf_get_at`](../net.lm2#L16874):**
+**Форма вызова [`pbuf_get_at`](../net.lm2#L20401):**
 
 ```lm2
 net\lwip\pbuf_get_at(input_p input_offset)
@@ -10777,11 +11257,13 @@ net\lwip\pbuf_get_at(input_p input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf, из которого копировать данные |
+| `p` | `@const_struct_pbuf` | pbuf, из которого копировать данные |
 | `buffer` | `@` | buffer, предоставленный приложением. Может быть NULL, если вызывающий абонент не хочет копировать. В этом случае offset + len должно быть проверено на соответствие p->tot_len, поскольку вызывающая сторона не может узнать, почему возвращается NULL. |
 | `bufsize` | `size_t` | размер buffer, предоставляемого приложением (когда buffer равен != NULL) |
-| `len` | `c.u16_t` | длина данных для копирования (p и buffer должны быть достаточно большими) |
-| `offset` | `c.u16_t` | offset в buffer packet, откуда начать копирование len byte |
+| `len` | `u16_t` | длина данных для копирования (p и buffer должны быть достаточно большими) |
+| `offset` | `u16_t` | offset в buffer packet, откуда начать копирование len byte |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * pbuf_get_contiguous ( const struct pbuf * p , void * buffer , size_t bufsize , u16_t len , u16_t offset )
@@ -10791,7 +11273,7 @@ void * pbuf_get_contiguous ( const struct pbuf * p , void * buffer , size_t bufs
 — pointer на 'buffer', если данные не были смежными и их нужно было скопировать
 - NULL при ошибке
 
-**Форма вызова [`pbuf_get_contiguous`](../net.lm2#L16908):**
+**Форма вызова [`pbuf_get_contiguous`](../net.lm2#L20358):**
 
 ```lm2
 net\lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_offset)
@@ -10809,8 +11291,10 @@ net\lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf, чтобы изменить размер заголовка. |
-| `header_size` | `c.s16_t` | Количество byte для увеличения размера заголовка, что увеличивает размер pbuf. Новое пространство находится спереди. (Использование отрицательного значения уменьшает размер заголовка.) Если header_size_increment равен 0, эта function ничего не делает и возвращает успешный результат.  Размер buffer type PBUF_ROM и PBUF_REF не может быть увеличен, поэтому вызов завершится неудачно. Выполняется проверка того, что увеличение размера заголовка не перемещает pointer payload перед началом buffer. |
+| `p` | `@struct_pbuf` | pbuf, чтобы изменить размер заголовка. |
+| `header_size` | `s16_t` | Количество byte для увеличения размера заголовка, что увеличивает размер pbuf. Новое пространство находится спереди. (Использование отрицательного значения уменьшает размер заголовка.) Если header_size_increment равен 0, эта function ничего не делает и возвращает успешный результат.  Размер buffer type PBUF_ROM и PBUF_REF не может быть увеличен, поэтому вызов завершится неудачно. Выполняется проверка того, что увеличение размера заголовка не перемещает pointer payload перед началом buffer. |
+
+**Тип результата LMX:** `u8_t`.
 
 ```c
 u8_t pbuf_header ( struct pbuf * p , s16_t header_size )
@@ -10824,7 +11308,7 @@ field ->payload, ->tot_len и ->len настроены.
 
 **Результат:** ненулевое значение в случае неудачи, ноль в случае успеха.
 
-**Форма вызова [`pbuf_header`](../net.lm2#L18839):**
+**Форма вызова [`pbuf_header`](../net.lm2#L22311):**
 
 ```lm2
 net\lwip\pbuf_header(input_p input_header_size)
@@ -10842,8 +11326,10 @@ net\lwip\pbuf_header(input_p input_header_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `header_size` | `c.s16_t` | — |
+| `p` | `@struct_pbuf` | — |
+| `header_size` | `s16_t` | — |
+
+**Тип результата LMX:** `u8_t`.
 
 ```c
 u8_t pbuf_header_force ( struct pbuf * p , s16_t header_size )
@@ -10851,9 +11337,9 @@ u8_t pbuf_header_force ( struct pbuf * p , s16_t header_size )
 
 То же, что pbuf_header, но не проверяет, разрешено ли «header_size > 0». Это используется только для внутреннего использования, чтобы разрешить PBUF_REF для RX.
 
-**Native result:** `u8_t`.
+**Нативный результат:** `u8_t`.
 
-**Форма вызова [`pbuf_header_force`](../net.lm2#L18847):**
+**Форма вызова [`pbuf_header_force`](../net.lm2#L22319):**
 
 ```lm2
 net\lwip\pbuf_header_force(input_p input_header_size)
@@ -10871,10 +11357,12 @@ net\lwip\pbuf_header_force(input_p input_header_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | пбуф для сравнения |
-| `offset` | `c.u16_t` | offset в p, с которого можно начать сравнение |
-| `s2` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | buffer для сравнения |
-| `n` | `c.u16_t` | длина buffer для сравнения |
+| `p` | `@const_struct_pbuf` | пбуф для сравнения |
+| `offset` | `u16_t` | offset в p, с которого можно начать сравнение |
+| `s2` | `const_void_ptr` | buffer для сравнения |
+| `n` | `u16_t` | длина buffer для сравнения |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t pbuf_memcmp ( const struct pbuf * p , u16_t offset , const void * s2 , u16_t n )
@@ -10882,7 +11370,7 @@ u16_t pbuf_memcmp ( const struct pbuf * p , u16_t offset , const void * s2 , u16
 
 **Результат:** ноль, если равно, и ненулевое в противном случае (0xffff, если p слишком короткое, diffoffset+1 в противном случае)
 
-**Форма вызова [`pbuf_memcmp`](../net.lm2#L16861):**
+**Форма вызова [`pbuf_memcmp`](../net.lm2#L20418):**
 
 ```lm2
 net\lwip\pbuf_memcmp(input_p input_offset input_s2 input_n)
@@ -10900,10 +11388,12 @@ net\lwip\pbuf_memcmp(input_p input_offset input_s2 input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf для поиска, максимальная длина — 0xFFFE, поскольку 0xFFFF используется как return value «не найдено». |
-| `mem` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | найти содержимое этого buffer |
-| `mem_len` | `c.u16_t` | длина 'mem' |
-| `start_offset` | `c.u16_t` | offset в p, с которого следует начать поиск |
+| `p` | `@const_struct_pbuf` | pbuf для поиска, максимальная длина — 0xFFFE, поскольку 0xFFFF используется как return value «не найдено». |
+| `mem` | `const_void_ptr` | найти содержимое этого buffer |
+| `mem_len` | `u16_t` | длина 'mem' |
+| `start_offset` | `u16_t` | offset в p, с которого следует начать поиск |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t pbuf_memfind ( const struct pbuf * p , const void * mem , u16_t mem_len , u16_t start_offset )
@@ -10911,7 +11401,7 @@ u16_t pbuf_memfind ( const struct pbuf * p , const void * mem , u16_t mem_len , 
 
 **Результат:** 0xFFFF, если substr не найден в p или index, где он был найден
 
-**Форма вызова [`pbuf_memfind`](../net.lm2#L16844):**
+**Форма вызова [`pbuf_memfind`](../net.lm2#L20336):**
 
 ```lm2
 net\lwip\pbuf_memfind(input_p input_mem input_mem_len input_start_offset)
@@ -10929,17 +11419,17 @@ net\lwip\pbuf_memfind(input_p input_mem input_mem_len input_start_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для заполнения |
-| `offset` | `c.u16_t` | offset в p byte для записи |
-| `data` | `c.u8_t` | byte для записи со offset в p |
+| `p` | `@struct_pbuf` | pbuf для заполнения |
+| `offset` | `u16_t` | offset в p byte для записи |
+| `data` | `u8_t` | byte для записи со offset в p |
 
 ```c
 void pbuf_put_at ( struct pbuf * p , u16_t offset , u8_t data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pbuf_put_at`](../net.lm2#L18907):**
+**Форма вызова [`pbuf_put_at`](../net.lm2#L22433):**
 
 ```lm2
 net\lwip\pbuf_put_at(input_p input_offset input_data)
@@ -10957,21 +11447,21 @@ net\lwip\pbuf_put_at(input_p input_offset input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для сжатия. |
-| `size` | `c.u16_t` | желаемая новая длина цепочки pbuf  В зависимости от желаемой длины первые несколько pbufs в цепочке могут быть пропущены и оставлены без изменений. Размер нового последнего pbuf в цепочке будет изменен, а все оставшиеся pbuf будут освобождены. |
+| `p` | `@struct_pbuf` | pbuf для сжатия. |
+| `size` | `u16_t` | желаемая новая длина цепочки pbuf  В зависимости от желаемой длины первые несколько pbufs в цепочке могут быть пропущены и оставлены без изменений. Размер нового последнего pbuf в цепочке будет изменен, а все оставшиеся pbuf будут освобождены. |
 
 ```c
 void pbuf_realloc ( struct pbuf * p , u16_t size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 Примечание. Если pbuf равен ROM/REF, , изменяются только field ->tot_len и ->len.
 Примечание. Не может быть вызван в queue packet.
 
 Примечание. Несмотря на свое название, pbuf_realloc не может увеличивать размер pbuf (цепочки).
 
-**Форма вызова [`pbuf_realloc`](../net.lm2#L18860):**
+**Форма вызова [`pbuf_realloc`](../net.lm2#L22371):**
 
 ```lm2
 net\lwip\pbuf_realloc(input_p input_size)
@@ -10989,15 +11479,15 @@ net\lwip\pbuf_realloc(input_p input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для увеличения счетчика ссылок |
+| `p` | `@struct_pbuf` | pbuf для увеличения счетчика ссылок |
 
 ```c
 void pbuf_ref ( struct pbuf * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pbuf_ref`](../net.lm2#L16041):**
+**Форма вызова [`pbuf_ref`](../net.lm2#L24745):**
 
 ```lm2
 net\lwip\pbuf_ref(input_p)
@@ -11015,8 +11505,10 @@ net\lwip\pbuf_ref(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf, чтобы изменить размер заголовка. |
+| `p` | `@struct_pbuf` | pbuf, чтобы изменить размер заголовка. |
 | `header_size` | `size_t` | Количество byte для уменьшения размера заголовка, что уменьшает размер pbuf. Если header_size_decrement равен 0, эта function ничего не делает и возвращает успешный результат. |
+
+**Тип результата LMX:** `u8_t`.
 
 ```c
 u8_t pbuf_remove_header ( struct pbuf * p , size_t header_size )
@@ -11030,7 +11522,7 @@ field ->payload, ->tot_len и ->len настроены.
 
 **Результат:** ненулевое значение в случае неудачи, ноль в случае успеха.
 
-**Форма вызова [`pbuf_remove_header`](../net.lm2#L19118):**
+**Форма вызова [`pbuf_remove_header`](../net.lm2#L22358):**
 
 ```lm2
 net\lwip\pbuf_remove_header(input_p input_header_size)
@@ -11048,9 +11540,11 @@ net\lwip\pbuf_remove_header(input_p input_header_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | входной pbuf |
-| `in_offset` | `c.u16_t` | offset для пропуска |
-| `out_offset` | `@c.u16_t` | результирующее offset в возвращенном pbuf |
+| `in` | `@struct_pbuf` | входной pbuf |
+| `in_offset` | `u16_t` | offset для пропуска |
+| `out_offset` | `@u16_t` | результирующее offset в возвращенном pbuf |
+
+**Тип результата LMX:** `@struct_pbuf`.
 
 ```c
 struct pbuf * pbuf_skip ( struct pbuf * in , u16_t in_offset , u16_t * out_offset )
@@ -11058,7 +11552,7 @@ struct pbuf * pbuf_skip ( struct pbuf * in , u16_t in_offset , u16_t * out_offse
 
 **Результат:** pbuf в queue со offset или NULL, если offset слишком велико
 
-**Форма вызова [`pbuf_skip`](../net.lm2#L18922):**
+**Форма вызова [`pbuf_skip`](../net.lm2#L22420):**
 
 ```lm2
 net\lwip\pbuf_skip(input_in input_in_offset input_out_offset)
@@ -11076,8 +11570,8 @@ net\lwip\pbuf_skip(input_in input_in_offset input_out_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | queue pbuf, которую нужно разделить |
-| `rest` | `c.lmx_control_extra_lwip_struct_pbuf_998ee02286` | pointer для хранения остатка (после первых 64 КБ) |
+| `p` | `@struct_pbuf` | queue pbuf, которую нужно разделить |
+| `rest` | `@@struct_pbuf` | pointer для хранения остатка (после первых 64 КБ) |
 
 ```c
 void pbuf_split_64k ( struct pbuf * p , struct pbuf * * rest )
@@ -11085,9 +11579,9 @@ void pbuf_split_64k ( struct pbuf * p , struct pbuf * * rest )
 
 Этот method изменяет «цепочку pbuf», так что ее общая длина становится меньше 64 КБ. Оставшаяся часть исходной цепочки pbuf хранится в *rest. Эта function никогда не создает новые pbufs, а разбивает существующую цепочку на две части. tot_len модифицированной queue packet, скорее всего, будет меньше 64 КБ. «queue packet» не поддерживаются этой function.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pbuf_split_64k`](../net.lm2#L18651):**
+**Форма вызова [`pbuf_split_64k`](../net.lm2#L22137):**
 
 ```lm2
 net\lwip\pbuf_split_64k(input_p input_rest)
@@ -11105,8 +11599,10 @@ net\lwip\pbuf_split_64k(input_p input_rest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf для поиска, максимальная длина — 0xFFFE, поскольку 0xFFFF используется как return value «не найдено». |
-| `substr` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | string для поиска в p, максимальная длина — 0xFFFE |
+| `p` | `@const_struct_pbuf` | pbuf для поиска, максимальная длина — 0xFFFE, поскольку 0xFFFF используется как return value «не найдено». |
+| `substr` | `const_char_ptr` | string для поиска в p, максимальная длина — 0xFFFE |
+
+**Тип результата LMX:** `u16_t`.
 
 ```c
 u16_t pbuf_strstr ( const struct pbuf * p , const char * substr )
@@ -11116,7 +11612,7 @@ u16_t pbuf_strstr ( const struct pbuf * p , const char * substr )
 
 **Результат:** 0xFFFF, если substr не найден в p или index, где он был найден
 
-**Форма вызова [`pbuf_strstr`](../net.lm2#L16826):**
+**Форма вызова [`pbuf_strstr`](../net.lm2#L20318):**
 
 ```lm2
 net\lwip\pbuf_strstr(input_p input_substr)
@@ -11134,9 +11630,11 @@ net\lwip\pbuf_strstr(input_p input_substr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для заполнения данными |
-| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | buffer данных, предоставляемый приложением |
-| `len` | `c.u16_t` | длина buffer данных, предоставленного приложением |
+| `buf` | `@struct_pbuf` | pbuf для заполнения данными |
+| `dataptr` | `const_void_ptr` | buffer данных, предоставляемый приложением |
+| `len` | `u16_t` | длина buffer данных, предоставленного приложением |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t pbuf_take ( struct pbuf * buf , const void * dataptr , u16_t len )
@@ -11144,7 +11642,7 @@ err_t pbuf_take ( struct pbuf * buf , const void * dataptr , u16_t len )
 
 **Результат:** ERR_OK в случае успеха, ERR_MEM, если pbuf недостаточно велик.
 
-**Форма вызова [`pbuf_take`](../net.lm2#L18606):**
+**Форма вызова [`pbuf_take`](../net.lm2#L21745):**
 
 ```lm2
 net\lwip\pbuf_take(input_buf input_dataptr input_len)
@@ -11162,10 +11660,12 @@ net\lwip\pbuf_take(input_buf input_dataptr input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для заполнения данными |
-| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | buffer данных, предоставляемый приложением |
-| `len` | `c.u16_t` | длина buffer данных, предоставленного приложением |
-| `offset` | `c.u16_t` | offset в pbuf, куда копировать dataptr |
+| `buf` | `@struct_pbuf` | pbuf для заполнения данными |
+| `dataptr` | `const_void_ptr` | buffer данных, предоставляемый приложением |
+| `len` | `u16_t` | длина buffer данных, предоставленного приложением |
+| `offset` | `u16_t` | offset в pbuf, куда копировать dataptr |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t pbuf_take_at ( struct pbuf * buf , const void * dataptr , u16_t len , u16_t offset )
@@ -11173,7 +11673,7 @@ err_t pbuf_take_at ( struct pbuf * buf , const void * dataptr , u16_t len , u16_
 
 **Результат:** ERR_OK в случае успеха, ERR_MEM, если pbuf недостаточно велик.
 
-**Форма вызова [`pbuf_take_at`](../net.lm2#L18711):**
+**Форма вызова [`pbuf_take_at`](../net.lm2#L21762):**
 
 ```lm2
 net\lwip\pbuf_take_at(input_buf input_dataptr input_len input_offset)
@@ -11191,8 +11691,10 @@ net\lwip\pbuf_take_at(input_buf input_dataptr input_len input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf для анализа |
-| `offset` | `c.u16_t` | offset в p byte, который нужно вернуть |
+| `p` | `@const_struct_pbuf` | pbuf для анализа |
+| `offset` | `u16_t` | offset в p byte, который нужно вернуть |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pbuf_try_get_at ( const struct pbuf * p , u16_t offset )
@@ -11200,7 +11702,7 @@ int pbuf_try_get_at ( const struct pbuf * p , u16_t offset )
 
 **Результат:** byte со offset в p [0..0xFF] OR отрицательный, если 'offset' >= p->tot_len
 
-**Форма вызова [`pbuf_try_get_at`](../net.lm2#L16886):**
+**Форма вызова [`pbuf_try_get_at`](../net.lm2#L20389):**
 
 ```lm2
 net\lwip\pbuf_try_get_at(input_p input_offset)
@@ -11218,8 +11720,10 @@ net\lwip\pbuf_try_get_at(input_p input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | RAW PCB  для привязки к локальному адресу ipaddr. |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | локальный адрес IP для привязки. Используйте IP4_ADDR_ANY для привязки ко всем локальным интерфейсам. |
+| `pcb` | `@struct_raw_pcb` | RAW PCB  для привязки к локальному адресу ipaddr. |
+| `ipaddr` | `@const_ip_addr_t` | локальный адрес IP для привязки. Используйте IP4_ADDR_ANY для привязки ко всем локальным интерфейсам. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t raw_bind ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
@@ -11231,7 +11735,7 @@ err_t raw_bind ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
 
 см.: raw_disconnect()
 
-**Форма вызова [`raw_bind`](../net.lm2#L19178):**
+**Форма вызова [`raw_bind`](../net.lm2#L22631):**
 
 ```lm2
 net\lwip\raw_bind(input_pcb input_ipaddr)
@@ -11249,18 +11753,18 @@ net\lwip\raw_bind(input_pcb input_ipaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | RAW PCB  для привязки к netif. |
-| `netif` | `c.lmx_control_extra_lwip_readonly_struct_netif_1ccb58d1c3` | netif для привязки. Может быть NULL. |
+| `pcb` | `@struct_raw_pcb` | RAW PCB  для привязки к netif. |
+| `netif` | `@const_struct_netif` | netif для привязки. Может быть NULL. |
 
 ```c
 void raw_bind_netif ( struct raw_pcb * pcb , const struct netif * netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: raw_disconnect()
 
-**Форма вызова [`raw_bind_netif`](../net.lm2#L19196):**
+**Форма вызова [`raw_bind_netif`](../net.lm2#L22649):**
 
 ```lm2
 net\lwip\raw_bind_netif(input_pcb input_netif)
@@ -11278,8 +11782,10 @@ net\lwip\raw_bind_netif(input_pcb input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | RAW PCB  для подключения по IP-адресу и порту удаленного доступа. |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | удаленный адрес IP для подключения. |
+| `pcb` | `@struct_raw_pcb` | RAW PCB  для подключения по IP-адресу и порту удаленного доступа. |
+| `ipaddr` | `@const_ip_addr_t` | удаленный адрес IP для подключения. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t raw_connect ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
@@ -11289,7 +11795,7 @@ err_t raw_connect ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
 
 см.: raw_disconnect() и raw_sendto().
 
-**Форма вызова [`raw_connect`](../net.lm2#L19185):**
+**Форма вызова [`raw_connect`](../net.lm2#L22638):**
 
 ```lm2
 net\lwip\raw_connect(input_pcb input_ipaddr)
@@ -11307,15 +11813,15 @@ net\lwip\raw_connect(input_pcb input_ipaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | необработанную печатную плату, которую нужно отсоединить. |
+| `pcb` | `@struct_raw_pcb` | необработанную печатную плату, которую нужно отсоединить. |
 
 ```c
 void raw_disconnect ( struct raw_pcb * pcb )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`raw_disconnect`](../net.lm2#L16050):**
+**Форма вызова [`raw_disconnect`](../net.lm2#L24754):**
 
 ```lm2
 net\lwip\raw_disconnect(input_pcb)
@@ -11333,7 +11839,9 @@ net\lwip\raw_disconnect(input_pcb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `proto` | `c.u8_t` | номер протокола payload IP-адресов (например, IP_PROTO_ICMP) |
+| `proto` | `u8_t` | номер протокола payload IP-адресов (например, IP_PROTO_ICMP) |
+
+**Тип результата LMX:** `@struct_raw_pcb`.
 
 ```c
 struct raw_pcb * raw_new ( u8_t proto )
@@ -11341,11 +11849,11 @@ struct raw_pcb * raw_new ( u8_t proto )
 
 Следующие function представляют собой интерфейс прикладного уровня для кода RAW.
 
-**Native result:** `struct raw_pcb *`.
+**Нативный результат:** `struct raw_pcb *`.
 
 см.: raw_remove()
 
-**Форма вызова [`raw_new`](../net.lm2#L16335):**
+**Форма вызова [`raw_new`](../net.lm2#L25640):**
 
 ```lm2
 net\lwip\raw_new(input_proto)
@@ -11363,18 +11871,20 @@ net\lwip\raw_new(input_proto)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.u8_t` | type адреса IP, см. определения `lwip_ip_addr_type`. Если вы хотите прослушивать packet IPv4 и IPv6 (двойной stack), укажите `IPADDR_TYPE_ANY` в качестве argument и привяжите его к `IP_ANY_TYPE`. |
-| `proto` | `c.u8_t` | номер протокола (следующий заголовок) payload packet IPv6 (например, IP6_NEXTH_ICMP6) |
+| `type` | `u8_t` | type адреса IP, см. определения `lwip_ip_addr_type`. Если вы хотите прослушивать packet IPv4 и IPv6 (двойной stack), укажите `IPADDR_TYPE_ANY` в качестве argument и привяжите его к `IP_ANY_TYPE`. |
+| `proto` | `u8_t` | номер протокола (следующий заголовок) payload packet IPv6 (например, IP6_NEXTH_ICMP6) |
+
+**Тип результата LMX:** `@struct_raw_pcb`.
 
 ```c
 struct raw_pcb * raw_new_ip_type ( u8_t type , u8_t proto )
 ```
 
-**Native result:** `struct raw_pcb *`.
+**Нативный результат:** `struct raw_pcb *`.
 
 см.: raw_remove()
 
-**Форма вызова [`raw_new_ip_type`](../net.lm2#L16347):**
+**Форма вызова [`raw_new_ip_type`](../net.lm2#L25652):**
 
 ```lm2
 net\lwip\raw_new_ip_type(input_type input_proto)
@@ -11392,17 +11902,17 @@ net\lwip\raw_new_ip_type(input_type input_proto)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | — |
-| `recv` | `c.raw_recv_fn` | — |
+| `pcb` | `@struct_raw_pcb` | — |
+| `recv` | `raw_recv_fn` | — |
 | `recv_arg` | `@` | — |
 
 ```c
 void raw_recv ( struct raw_pcb * pcb , raw_recv_fn recv , void * recv_arg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`raw_recv`](../net.lm2#L19221):**
+**Форма вызова [`raw_recv`](../net.lm2#L22617):**
 
 ```lm2
 net\lwip\raw_recv(input_pcb input_recv input_recv_arg)
@@ -11422,17 +11932,17 @@ net\lwip\raw_recv(input_pcb input_recv input_recv_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | RAW PCB  следует удалить. PCB удаляется из списка RAW PCB, а structure данных освобождается из memory. |
+| `pcb` | `@struct_raw_pcb` | RAW PCB  следует удалить. PCB удаляется из списка RAW PCB, а structure данных освобождается из memory. |
 
 ```c
 void raw_remove ( struct raw_pcb * pcb )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: raw_new()
 
-**Форма вызова [`raw_remove`](../net.lm2#L16056):**
+**Форма вызова [`raw_remove`](../net.lm2#L24760):**
 
 ```lm2
 net\lwip\raw_remove(input_pcb)
@@ -11450,16 +11960,18 @@ net\lwip\raw_remove(input_pcb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | необработанная печатная плата, которую нужно отправить |
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | payload IP для отправки |
+| `pcb` | `@struct_raw_pcb` | необработанная печатная плата, которую нужно отправить |
+| `p` | `@struct_pbuf` | payload IP для отправки |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t raw_send ( struct raw_pcb * pcb , struct pbuf * p )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`raw_send`](../net.lm2#L19208):**
+**Форма вызова [`raw_send`](../net.lm2#L22661):**
 
 ```lm2
 net\lwip\raw_send(input_pcb input_p)
@@ -11477,17 +11989,19 @@ net\lwip\raw_send(input_pcb input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | необработанная печатная плата, которую нужно отправить |
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | payload IP для отправки |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | адрес назначения packet IP |
+| `pcb` | `@struct_raw_pcb` | необработанная печатная плата, которую нужно отправить |
+| `p` | `@struct_pbuf` | payload IP для отправки |
+| `ipaddr` | `@const_ip_addr_t` | адрес назначения packet IP |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t raw_sendto ( struct raw_pcb * pcb , struct pbuf * p , const ip_addr_t * ipaddr )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`raw_sendto`](../net.lm2#L19164):**
+**Форма вызова [`raw_sendto`](../net.lm2#L22675):**
 
 ```lm2
 net\lwip\raw_sendto(input_pcb input_p input_ipaddr)
@@ -11505,19 +12019,21 @@ net\lwip\raw_sendto(input_pcb input_p input_ipaddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | RAW PCB используется для отправки данных |
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbufs для отправки |
-| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | адрес назначения IP |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, используемый для отправки |
-| `src_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | исходный адрес IP |
+| `pcb` | `@struct_raw_pcb` | RAW PCB используется для отправки данных |
+| `p` | `@struct_pbuf` | цепочка pbufs для отправки |
+| `dst_ip` | `@const_ip_addr_t` | адрес назначения IP |
+| `netif` | `@struct_netif` | netif, используемый для отправки |
+| `src_ip` | `@const_ip_addr_t` | исходный адрес IP |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t raw_sendto_if_src ( struct raw_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , struct netif * netif , const ip_addr_t * src_ip )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`raw_sendto_if_src`](../net.lm2#L19150):**
+**Форма вызова [`raw_sendto_if_src`](../net.lm2#L22693):**
 
 ```lm2
 net\lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_ip)
@@ -11535,7 +12051,9 @@ net\lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `devnum` | `c.u8_t` | номер устройства |
+| `devnum` | `u8_t` | номер устройства |
+
+**Тип результата LMX:** `sio_fd_t`.
 
 ```c
 sio_fd_t sio_open ( u8_t devnum )
@@ -11545,7 +12063,7 @@ sio_fd_t sio_open ( u8_t devnum )
 
 **Результат:** handle последовательного устройства в случае успеха, NULL в противном случае
 
-**Форма вызова [`sio_open`](../net.lm2#L16297):**
+**Форма вызова [`sio_open`](../net.lm2#L25602):**
 
 ```lm2
 net\lwip\sio_open(input_devnum)
@@ -11563,9 +12081,11 @@ net\lwip\sio_open(input_devnum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `c.sio_fd_t` | handle последовательного устройства |
-| `data` | `@c.u8_t` | pointer на buffer данных для приема |
-| `len` | `c.u32_t` | максимальная длина (в byte) данных для получения |
+| `fd` | `sio_fd_t` | handle последовательного устройства |
+| `data` | `@u8_t` | pointer на buffer данных для приема |
+| `len` | `u32_t` | максимальная длина (в byte) данных для получения |
+
+**Тип результата LMX:** `u32_t`.
 
 ```c
 u32_t sio_read ( sio_fd_t fd , u8_t * data , u32_t len )
@@ -11577,7 +12097,7 @@ u32_t sio_read ( sio_fd_t fd , u8_t * data , u32_t len )
 
 Примечание. Эта function будет заблокирована до тех пор, пока не будут получены данные. Блокировку можно отменить вызовом sio_read_abort().
 
-**Форма вызова [`sio_read`](../net.lm2#L19836):**
+**Форма вызова [`sio_read`](../net.lm2#L23315):**
 
 ```lm2
 net\lwip\sio_read(input_fd input_data input_len)
@@ -11595,7 +12115,7 @@ net\lwip\sio_read(input_fd input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `c.sio_fd_t` | handle последовательного устройства |
+| `fd` | `sio_fd_t` | handle последовательного устройства |
 
 ```c
 void sio_read_abort ( sio_fd_t fd )
@@ -11603,9 +12123,9 @@ void sio_read_abort ( sio_fd_t fd )
 
 Прерывает блокирующий вызов sio_read().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sio_read_abort`](../net.lm2#L16222):**
+**Форма вызова [`sio_read_abort`](../net.lm2#L25017):**
 
 ```lm2
 net\lwip\sio_read_abort(input_fd)
@@ -11623,7 +12143,9 @@ net\lwip\sio_read_abort(input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `c.sio_fd_t` | handle последовательного устройства |
+| `fd` | `sio_fd_t` | handle последовательного устройства |
+
+**Тип результата LMX:** `u8_t`.
 
 ```c
 u8_t sio_recv ( sio_fd_t fd )
@@ -11631,11 +12153,11 @@ u8_t sio_recv ( sio_fd_t fd )
 
 Получает один символ от последовательного устройства.
 
-**Native result:** `u8_t`.
+**Нативный результат:** `u8_t`.
 
 Примечание. Эта function будет блокироваться до тех пор, пока не будет получен символ.
 
-**Форма вызова [`sio_recv`](../net.lm2#L16213):**
+**Форма вызова [`sio_recv`](../net.lm2#L25008):**
 
 ```lm2
 net\lwip\sio_recv(input_fd)
@@ -11653,8 +12175,8 @@ net\lwip\sio_recv(input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.u8_t` | персонаж для отправки |
-| `fd` | `c.sio_fd_t` | handle последовательного устройства |
+| `c` | `u8_t` | персонаж для отправки |
+| `fd` | `sio_fd_t` | handle последовательного устройства |
 
 ```c
 void sio_send ( u8_t c , sio_fd_t fd )
@@ -11662,11 +12184,11 @@ void sio_send ( u8_t c , sio_fd_t fd )
 
 Отправляет один символ на последовательное устройство.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 Примечание. Эта function будет заблокирована до тех пор, пока персонаж не будет отправлен.
 
-**Форма вызова [`sio_send`](../net.lm2#L20036):**
+**Форма вызова [`sio_send`](../net.lm2#L23556):**
 
 ```lm2
 net\lwip\sio_send(input_c input_fd)
@@ -11684,9 +12206,11 @@ net\lwip\sio_send(input_c input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `c.sio_fd_t` | handle последовательного устройства |
-| `data` | `@c.u8_t` | pointer на buffer данных для приема |
-| `len` | `c.u32_t` | максимальная длина (в byte) данных для получения |
+| `fd` | `sio_fd_t` | handle последовательного устройства |
+| `data` | `@u8_t` | pointer на buffer данных для приема |
+| `len` | `u32_t` | максимальная длина (в byte) данных для получения |
+
+**Тип результата LMX:** `u32_t`.
 
 ```c
 u32_t sio_tryread ( sio_fd_t fd , u8_t * data , u32_t len )
@@ -11696,7 +12220,7 @@ u32_t sio_tryread ( sio_fd_t fd , u8_t * data , u32_t len )
 
 **Результат:** количество фактически полученных byte
 
-**Форма вызова [`sio_tryread`](../net.lm2#L19846):**
+**Форма вызова [`sio_tryread`](../net.lm2#L23325):**
 
 ```lm2
 net\lwip\sio_tryread(input_fd input_data input_len)
@@ -11714,9 +12238,11 @@ net\lwip\sio_tryread(input_fd input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `c.sio_fd_t` | handle последовательного устройства |
-| `data` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | pointer на данные для отправки |
-| `len` | `c.u32_t` | длина (в byte) данных для отправки |
+| `fd` | `sio_fd_t` | handle последовательного устройства |
+| `data` | `@const_u8_t` | pointer на данные для отправки |
+| `len` | `u32_t` | длина (в byte) данных для отправки |
+
+**Тип результата LMX:** `u32_t`.
 
 ```c
 u32_t sio_write ( sio_fd_t fd , const u8_t * data , u32_t len )
@@ -11728,7 +12254,7 @@ u32_t sio_write ( sio_fd_t fd , const u8_t * data , u32_t len )
 
 Примечание. Эта function будет заблокирована до тех пор, пока не будут отправлены все данные.
 
-**Форма вызова [`sio_write`](../net.lm2#L19820):**
+**Форма вызова [`sio_write`](../net.lm2#L23299):**
 
 ```lm2
 net\lwip\sio_write(input_fd input_data input_len)
@@ -11752,9 +12278,9 @@ void stats_display ( void )
 
 Отображение статистики
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stats_display`](../net.lm2#L20868):**
+**Форма вызова [`stats_display`](../net.lm2#L23924):**
 
 ```lm2
 net\lwip\stats_display()
@@ -11772,16 +12298,16 @@ net\lwip\stats_display()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `igmp` | `c.lmx_control_extra_lwip_struct_stats_igmp_95da4d77bd` | — |
-| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `igmp` | `@struct_stats_igmp` | — |
+| `name` | `const_char_ptr` | — |
 
 ```c
 void stats_display_igmp ( struct stats_igmp * igmp , const char * name )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stats_display_igmp`](../net.lm2#L19232):**
+**Форма вызова [`stats_display_igmp`](../net.lm2#L22704):**
 
 ```lm2
 net\lwip\stats_display_igmp(input_igmp input_name)
@@ -11801,16 +12327,16 @@ net\lwip\stats_display_igmp(input_igmp input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mem` | `c.lmx_control_extra_lwip_struct_stats_mem_bf7b5ee08d` | — |
-| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `mem` | `@struct_stats_mem` | — |
+| `name` | `const_char_ptr` | — |
 
 ```c
 void stats_display_mem ( struct stats_mem * mem , const char * name )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stats_display_mem`](../net.lm2#L19243):**
+**Форма вызова [`stats_display_mem`](../net.lm2#L22715):**
 
 ```lm2
 net\lwip\stats_display_mem(input_mem input_name)
@@ -11830,16 +12356,16 @@ net\lwip\stats_display_mem(input_mem input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mem` | `c.lmx_control_extra_lwip_struct_stats_mem_bf7b5ee08d` | — |
+| `mem` | `@struct_stats_mem` | — |
 | `index` | `int` | — |
 
 ```c
 void stats_display_memp ( struct stats_mem * mem , int index )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stats_display_memp`](../net.lm2#L19254):**
+**Форма вызова [`stats_display_memp`](../net.lm2#L22726):**
 
 ```lm2
 net\lwip\stats_display_memp(input_mem input_index)
@@ -11859,16 +12385,16 @@ net\lwip\stats_display_memp(input_mem input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `proto` | `c.lmx_control_extra_lwip_struct_stats_proto_373c0baddf` | — |
-| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `proto` | `@struct_stats_proto` | — |
+| `name` | `const_char_ptr` | — |
 
 ```c
 void stats_display_proto ( struct stats_proto * proto , const char * name )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stats_display_proto`](../net.lm2#L19265):**
+**Форма вызова [`stats_display_proto`](../net.lm2#L22737):**
 
 ```lm2
 net\lwip\stats_display_proto(input_proto input_name)
@@ -11888,15 +12414,15 @@ net\lwip\stats_display_proto(input_proto input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sys` | `c.lmx_control_extra_lwip_struct_stats_sys_31e1739809` | — |
+| `sys` | `@struct_stats_sys` | — |
 
 ```c
 void stats_display_sys ( struct stats_sys * sys )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stats_display_sys`](../net.lm2#L16065):**
+**Форма вызова [`stats_display_sys`](../net.lm2#L24769):**
 
 ```lm2
 net\lwip\stats_display_sys(input_sys)
@@ -11922,9 +12448,9 @@ void stats_init ( void )
 
 Статистика инициализации
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stats_init`](../net.lm2#L20874):**
+**Форма вызова [`stats_init`](../net.lm2#L23930):**
 
 ```lm2
 net\lwip\stats_init()
@@ -11942,9 +12468,11 @@ net\lwip\stats_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `@c.sys_mbox_t` | mbox, чтобы получить сообщение от |
+| `mbox` | `@sys_mbox_t` | mbox, чтобы получить сообщение от |
 | `msg` | `@@` | pointer, где хранится сообщение |
-| `timeout` | `c.u32_t` | максимальное время (в миллисекундах) ожидания сообщения (0 = ждать вечно) |
+| `timeout` | `u32_t` | максимальное время (в миллисекундах) ожидания сообщения (0 = ждать вечно) |
+
+**Тип результата LMX:** `u32_t`.
 
 ```c
 u32_t sys_arch_mbox_fetch ( sys_mbox_t * mbox , void * * msg , u32_t timeout )
@@ -11952,7 +12480,7 @@ u32_t sys_arch_mbox_fetch ( sys_mbox_t * mbox , void * * msg , u32_t timeout )
 
 **Результат:** SYS_ARCH_TIMEOUT по timeout, любое другое значение, если сообщение было получено
 
-**Форма вызова [`sys_arch_mbox_fetch`](../net.lm2#L20541):**
+**Форма вызова [`sys_arch_mbox_fetch`](../net.lm2#L23256):**
 
 ```lm2
 net\lwip\sys_arch_mbox_fetch(input_mbox input_msg input_timeout)
@@ -11970,8 +12498,10 @@ net\lwip\sys_arch_mbox_fetch(input_mbox input_msg input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `@c.sys_mbox_t` | mbox, чтобы получить сообщение от |
+| `mbox` | `@sys_mbox_t` | mbox, чтобы получить сообщение от |
 | `msg` | `@@` | pointer, где хранится сообщение |
+
+**Тип результата LMX:** `u32_t`.
 
 ```c
 u32_t sys_arch_mbox_tryfetch ( sys_mbox_t * mbox , void * * msg )
@@ -11979,7 +12509,7 @@ u32_t sys_arch_mbox_tryfetch ( sys_mbox_t * mbox , void * * msg )
 
 **Результат:** 0 (миллисекунды), если сообщение получено, или SYS_MBOX_EMPTY, если почтовый ящик пуст.
 
-**Форма вызова [`sys_arch_mbox_tryfetch`](../net.lm2#L20526):**
+**Форма вызова [`sys_arch_mbox_tryfetch`](../net.lm2#L23241):**
 
 ```lm2
 net\lwip\sys_arch_mbox_tryfetch(input_mbox input_msg)
@@ -11997,6 +12527,8 @@ net\lwip\sys_arch_mbox_tryfetch(input_mbox input_msg)
 
 Без аргументов.
 
+**Тип результата LMX:** `sys_prot_t`.
+
 ```c
 sys_prot_t sys_arch_protect ( void )
 ```
@@ -12007,9 +12539,9 @@ sys_prot_t sys_arch_protect(void)
 
 sys_arch_protect() требуется только в том случае, если ваш порт поддерживает операционную систему.
 
-**Native result:** `sys_prot_t`.
+**Нативный результат:** `sys_prot_t`.
 
-**Форма вызова [`sys_arch_protect`](../net.lm2#L20666):**
+**Форма вызова [`sys_arch_protect`](../net.lm2#L23730):**
 
 ```lm2
 net\lwip\sys_arch_protect()
@@ -12027,8 +12559,10 @@ net\lwip\sys_arch_protect()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sem` | `@c.sys_sem_t` | semaphore, которого нужно ждать |
-| `timeout` | `c.u32_t` | timeout ожидания в миллисекундах (0 = ждать вечно) |
+| `sem` | `@sys_sem_t` | semaphore, которого нужно ждать |
+| `timeout` | `u32_t` | timeout ожидания в миллисекундах (0 = ждать вечно) |
+
+**Тип результата LMX:** `u32_t`.
 
 ```c
 u32_t sys_arch_sem_wait ( sys_sem_t * sem , u32_t timeout )
@@ -12038,7 +12572,7 @@ semaphore основаны на 1, поскольку RAM инициализир
 
 **Результат:** SYS_ARCH_TIMEOUT при timeout, любое другое значение при успехе
 
-**Форма вызова [`sys_arch_sem_wait`](../net.lm2#L20555):**
+**Форма вызова [`sys_arch_sem_wait`](../net.lm2#L23270):**
 
 ```lm2
 net\lwip\sys_arch_sem_wait(input_sem input_timeout)
@@ -12056,7 +12590,7 @@ net\lwip\sys_arch_sem_wait(input_sem input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pval` | `c.sys_prot_t` | — |
+| `pval` | `sys_prot_t` | — |
 
 ```c
 void sys_arch_unprotect ( sys_prot_t pval )
@@ -12066,9 +12600,9 @@ void sys_arch_unprotect(sys_prot_t pval)
 
 Эта дополнительная function выполняет набор "fast" защиты критической области до значения, указанного в pval. Дополнительную информацию смотрите в документации по sys_arch_protect(). Эта function требуется только в том случае, если ваш порт поддерживает операционную систему.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_arch_unprotect`](../net.lm2#L16232):**
+**Форма вызова [`sys_arch_unprotect`](../net.lm2#L25397):**
 
 ```lm2
 net\lwip\sys_arch_unprotect(input_pval)
@@ -12086,13 +12620,15 @@ net\lwip\sys_arch_unprotect(input_pval)
 
 Без аргументов.
 
+**Тип результата LMX:** `u32_t`.
+
 ```c
 u32_t sys_check_timeouts ( void )
 ```
 
-**Native result:** `u32_t`.
+**Нативный результат:** `u32_t`.
 
-**Форма вызова [`sys_check_timeouts`](../net.lm2#L20680):**
+**Форма вызова [`sys_check_timeouts`](../net.lm2#L23744):**
 
 ```lm2
 net\lwip\sys_check_timeouts()
@@ -12116,9 +12652,9 @@ net\lwip\sys_check_timeouts()
 void sys_init ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_init`](../net.lm2#L20879):**
+**Форма вызова [`sys_init`](../net.lm2#L23935):**
 
 ```lm2
 net\lwip\sys_init()
@@ -12138,13 +12674,15 @@ net\lwip\sys_init()
 
 Без аргументов.
 
+**Тип результата LMX:** `u32_t`.
+
 ```c
 u32_t sys_jiffies ( void )
 ```
 
 Тики/дрожания с момента включения питания.
 
-**Native result:** `u32_t`.
+**Нативный результат:** `u32_t`.
 
 **Форма вызова `sys_jiffies`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
@@ -12158,15 +12696,15 @@ u32_t sys_jiffies ( void )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `@c.sys_mbox_t` | mbox удалить |
+| `mbox` | `@sys_mbox_t` | mbox удалить |
 
 ```c
 void sys_mbox_free ( sys_mbox_t * mbox )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_mbox_free`](../net.lm2#L20967):**
+**Форма вызова [`sys_mbox_free`](../net.lm2#L24890):**
 
 ```lm2
 net\lwip\sys_mbox_free(input_mbox)
@@ -12184,8 +12722,10 @@ net\lwip\sys_mbox_free(input_mbox)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `@c.sys_mbox_t` | pointer на mbox для создания |
+| `mbox` | `@sys_mbox_t` | pointer на mbox для создания |
 | `size` | `int` | (минимальное) количество сообщений в этом ящике |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t sys_mbox_new ( sys_mbox_t * mbox , int size )
@@ -12193,7 +12733,7 @@ err_t sys_mbox_new ( sys_mbox_t * mbox , int size )
 
 **Результат:** ERR_OK в случае успеха, в противном случае еще один err_t.
 
-**Форма вызова [`sys_mbox_new`](../net.lm2#L20485):**
+**Форма вызова [`sys_mbox_new`](../net.lm2#L23200):**
 
 ```lm2
 net\lwip\sys_mbox_new(input_mbox input_size)
@@ -12211,16 +12751,16 @@ net\lwip\sys_mbox_new(input_mbox input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `@c.sys_mbox_t` | mbox, чтобы опубликовать сообщение |
+| `mbox` | `@sys_mbox_t` | mbox, чтобы опубликовать сообщение |
 | `msg` | `@` | сообщение для публикации (внимание: может быть NULL) |
 
 ```c
 void sys_mbox_post ( sys_mbox_t * mbox , void * msg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_mbox_post`](../net.lm2#L20513):**
+**Форма вызова [`sys_mbox_post`](../net.lm2#L23228):**
 
 ```lm2
 net\lwip\sys_mbox_post(input_mbox input_msg)
@@ -12238,15 +12778,15 @@ net\lwip\sys_mbox_post(input_mbox input_msg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `@c.sys_mbox_t` | — |
+| `mbox` | `@sys_mbox_t` | — |
 
 ```c
 void sys_mbox_set_invalid ( sys_mbox_t * mbox )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_mbox_set_invalid`](../net.lm2#L20972):**
+**Форма вызова [`sys_mbox_set_invalid`](../net.lm2#L24895):**
 
 ```lm2
 net\lwip\sys_mbox_set_invalid(input_mbox)
@@ -12266,16 +12806,18 @@ net\lwip\sys_mbox_set_invalid(input_mbox)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `@c.sys_mbox_t` | mbox, чтобы опубликовать сообщение |
+| `mbox` | `@sys_mbox_t` | mbox, чтобы опубликовать сообщение |
 | `msg` | `@` | сообщение для публикации (внимание: может быть NULL) |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t sys_mbox_trypost ( sys_mbox_t * mbox , void * msg )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`sys_mbox_trypost`](../net.lm2#L20497):**
+**Форма вызова [`sys_mbox_trypost`](../net.lm2#L23212):**
 
 ```lm2
 net\lwip\sys_mbox_trypost(input_mbox input_msg)
@@ -12293,16 +12835,18 @@ net\lwip\sys_mbox_trypost(input_mbox input_msg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `@c.sys_mbox_t` | mbox, чтобы опубликовать сообщение |
+| `mbox` | `@sys_mbox_t` | mbox, чтобы опубликовать сообщение |
 | `msg` | `@` | сообщение для публикации (внимание: может быть NULL) |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t sys_mbox_trypost_fromisr ( sys_mbox_t * mbox , void * msg )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`sys_mbox_trypost_fromisr`](../net.lm2#L20503):**
+**Форма вызова [`sys_mbox_trypost_fromisr`](../net.lm2#L23218):**
 
 ```lm2
 net\lwip\sys_mbox_trypost_fromisr(input_mbox input_msg)
@@ -12320,15 +12864,17 @@ net\lwip\sys_mbox_trypost_fromisr(input_mbox input_msg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbox` | `@c.sys_mbox_t` | — |
+| `mbox` | `@sys_mbox_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int sys_mbox_valid ( sys_mbox_t * mbox )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sys_mbox_valid`](../net.lm2#L20959):**
+**Форма вызова [`sys_mbox_valid`](../net.lm2#L24882):**
 
 ```lm2
 net\lwip\sys_mbox_valid(input_mbox)
@@ -12348,7 +12894,7 @@ net\lwip\sys_mbox_valid(input_mbox)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ms` | `c.u32_t` | количество миллисекунд до сна |
+| `ms` | `u32_t` | количество миллисекунд до сна |
 
 ```c
 void sys_msleep ( u32_t ms )
@@ -12356,9 +12902,9 @@ void sys_msleep ( u32_t ms )
 
 Поспать несколько мс. timeout не обрабатываются во время сна.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_msleep`](../net.lm2#L16254):**
+**Форма вызова [`sys_msleep`](../net.lm2#L25549):**
 
 ```lm2
 net\lwip\sys_msleep(input_ms)
@@ -12376,15 +12922,15 @@ net\lwip\sys_msleep(input_ms)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@c.sys_mutex_t` | mutex, который нужно удалить |
+| `mutex` | `@sys_mutex_t` | mutex, который нужно удалить |
 
 ```c
 void sys_mutex_free ( sys_mutex_t * mutex )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_mutex_free`](../net.lm2#L21001):**
+**Форма вызова [`sys_mutex_free`](../net.lm2#L24924):**
 
 ```lm2
 net\lwip\sys_mutex_free(input_mutex)
@@ -12402,15 +12948,15 @@ net\lwip\sys_mutex_free(input_mutex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@c.sys_mutex_t` | mutex для lock |
+| `mutex` | `@sys_mutex_t` | mutex для lock |
 
 ```c
 void sys_mutex_lock ( sys_mutex_t * mutex )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_mutex_lock`](../net.lm2#L21006):**
+**Форма вызова [`sys_mutex_lock`](../net.lm2#L24929):**
 
 ```lm2
 net\lwip\sys_mutex_lock(input_mutex)
@@ -12428,7 +12974,9 @@ net\lwip\sys_mutex_lock(input_mutex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@c.sys_mutex_t` | pointer на mutex, который нужно создать |
+| `mutex` | `@sys_mutex_t` | pointer на mutex, который нужно создать |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t sys_mutex_new ( sys_mutex_t * mutex )
@@ -12438,7 +12986,7 @@ err_t sys_mutex_new ( sys_mutex_t * mutex )
 
 **Результат:** ERR_OK в случае успеха, в противном случае еще один err_t.
 
-**Форма вызова [`sys_mutex_new`](../net.lm2#L20984):**
+**Форма вызова [`sys_mutex_new`](../net.lm2#L24907):**
 
 ```lm2
 net\lwip\sys_mutex_new(input_mutex)
@@ -12456,15 +13004,15 @@ net\lwip\sys_mutex_new(input_mutex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@c.sys_mutex_t` | — |
+| `mutex` | `@sys_mutex_t` | — |
 
 ```c
 void sys_mutex_set_invalid ( sys_mutex_t * mutex )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_mutex_set_invalid`](../net.lm2#L21011):**
+**Форма вызова [`sys_mutex_set_invalid`](../net.lm2#L24934):**
 
 ```lm2
 net\lwip\sys_mutex_set_invalid(input_mutex)
@@ -12484,15 +13032,15 @@ net\lwip\sys_mutex_set_invalid(input_mutex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@c.sys_mutex_t` | mutex для разблокировки |
+| `mutex` | `@sys_mutex_t` | mutex для разблокировки |
 
 ```c
 void sys_mutex_unlock ( sys_mutex_t * mutex )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_mutex_unlock`](../net.lm2#L21016):**
+**Форма вызова [`sys_mutex_unlock`](../net.lm2#L24939):**
 
 ```lm2
 net\lwip\sys_mutex_unlock(input_mutex)
@@ -12510,15 +13058,17 @@ net\lwip\sys_mutex_unlock(input_mutex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@c.sys_mutex_t` | — |
+| `mutex` | `@sys_mutex_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int sys_mutex_valid ( sys_mutex_t * mutex )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sys_mutex_valid`](../net.lm2#L20993):**
+**Форма вызова [`sys_mutex_valid`](../net.lm2#L24916):**
 
 ```lm2
 net\lwip\sys_mutex_valid(input_mutex)
@@ -12538,13 +13088,15 @@ net\lwip\sys_mutex_valid(input_mutex)
 
 Без аргументов.
 
+**Тип результата LMX:** `u32_t`.
+
 ```c
 u32_t sys_now ( void )
 ```
 
 Время
 
-**Native result:** `u32_t`.
+**Нативный результат:** `u32_t`.
 
 **Форма вызова `sys_now`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
@@ -12564,9 +13116,9 @@ void sys_restart_timeouts ( void )
 
 Перебазируйте время timeout на текущее время. Это необходимо, если sys_check_timeouts() не вызывалась в течение длительного времени (например, в целях экономии энергии), чтобы предотвратить вызов всех таймерных function этого периода.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_restart_timeouts`](../net.lm2#L20886):**
+**Форма вызова [`sys_restart_timeouts`](../net.lm2#L23942):**
 
 ```lm2
 net\lwip\sys_restart_timeouts()
@@ -12584,15 +13136,15 @@ net\lwip\sys_restart_timeouts()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sem` | `@c.sys_sem_t` | semaphore для удаления |
+| `sem` | `@sys_sem_t` | semaphore для удаления |
 
 ```c
 void sys_sem_free ( sys_sem_t * sem )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_sem_free`](../net.lm2#L21034):**
+**Форма вызова [`sys_sem_free`](../net.lm2#L24957):**
 
 ```lm2
 net\lwip\sys_sem_free(input_sem)
@@ -12610,8 +13162,10 @@ net\lwip\sys_sem_free(input_sem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sem` | `@c.sys_sem_t` | pointer на semaphore для создания |
-| `count` | `c.u8_t` | начальный счет semaphore |
+| `sem` | `@sys_sem_t` | pointer на semaphore для создания |
+| `count` | `u8_t` | начальный счет semaphore |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t sys_sem_new ( sys_sem_t * sem , u8_t count )
@@ -12619,7 +13173,7 @@ err_t sys_sem_new ( sys_sem_t * sem , u8_t count )
 
 **Результат:** ERR_OK в случае успеха, в противном случае еще один err_t.
 
-**Форма вызова [`sys_sem_new`](../net.lm2#L20568):**
+**Форма вызова [`sys_sem_new`](../net.lm2#L23283):**
 
 ```lm2
 net\lwip\sys_sem_new(input_sem input_count)
@@ -12637,15 +13191,15 @@ net\lwip\sys_sem_new(input_sem input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sem` | `@c.sys_sem_t` | — |
+| `sem` | `@sys_sem_t` | — |
 
 ```c
 void sys_sem_set_invalid ( sys_sem_t * sem )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_sem_set_invalid`](../net.lm2#L21039):**
+**Форма вызова [`sys_sem_set_invalid`](../net.lm2#L24962):**
 
 ```lm2
 net\lwip\sys_sem_set_invalid(input_sem)
@@ -12665,15 +13219,15 @@ net\lwip\sys_sem_set_invalid(input_sem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sem` | `@c.sys_sem_t` | semaphore для подачи сигнала |
+| `sem` | `@sys_sem_t` | semaphore для подачи сигнала |
 
 ```c
 void sys_sem_signal ( sys_sem_t * sem )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_sem_signal`](../net.lm2#L21044):**
+**Форма вызова [`sys_sem_signal`](../net.lm2#L24967):**
 
 ```lm2
 net\lwip\sys_sem_signal(input_sem)
@@ -12691,15 +13245,17 @@ net\lwip\sys_sem_signal(input_sem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sem` | `@c.sys_sem_t` | — |
+| `sem` | `@sys_sem_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int sys_sem_valid ( sys_sem_t * sem )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sys_sem_valid`](../net.lm2#L21026):**
+**Форма вызова [`sys_sem_valid`](../net.lm2#L24949):**
 
 ```lm2
 net\lwip\sys_sem_valid(input_sem)
@@ -12719,19 +13275,21 @@ net\lwip\sys_sem_valid(input_sem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | удобочитаемое имя thread (используется в целях отладки) |
-| `thread` | `c.lwip_thread_fn` | function thread |
+| `name` | `const_char_ptr` | удобочитаемое имя thread (используется в целях отладки) |
+| `thread` | `lwip_thread_fn` | function thread |
 | `arg` | `@` | parameter передан в 'thread' |
 | `stacksize` | `int` | размер stack в byte для нового thread (может игнорироваться портами) |
 | `prio` | `int` | приоритет нового thread (может игнорироваться портами) |
+
+**Тип результата LMX:** `sys_thread_t`.
 
 ```c
 sys_thread_t sys_thread_new ( const char * name , lwip_thread_fn thread , void * arg , int stacksize , int prio )
 ```
 
-**Native result:** `sys_thread_t`.
+**Нативный результат:** `sys_thread_t`.
 
-**Форма вызова [`sys_thread_new`](../net.lm2#L16570):**
+**Форма вызова [`sys_thread_new`](../net.lm2#L19454):**
 
 ```lm2
 net\lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_prio)
@@ -12749,17 +13307,17 @@ net\lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msecs` | `c.u32_t` | — |
-| `handler` | `c.sys_timeout_handler` | — |
+| `msecs` | `u32_t` | — |
+| `handler` | `sys_timeout_handler` | — |
 | `arg` | `@` | — |
 
 ```c
 void sys_timeout ( u32_t msecs , sys_timeout_handler handler , void * arg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_timeout`](../net.lm2#L19956):**
+**Форма вызова [`sys_timeout`](../net.lm2#L23453):**
 
 ```lm2
 net\lwip\sys_timeout(input_msecs input_handler input_arg)
@@ -12779,18 +13337,18 @@ net\lwip\sys_timeout(input_msecs input_handler input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msecs` | `c.u32_t` | — |
-| `handler` | `c.sys_timeout_handler` | — |
+| `msecs` | `u32_t` | — |
+| `handler` | `sys_timeout_handler` | — |
 | `arg` | `@` | — |
-| `handler_name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `handler_name` | `const_char_ptr` | — |
 
 ```c
 void sys_timeout_debug ( u32_t msecs , sys_timeout_handler handler , void * arg , const char * handler_name )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_timeout_debug`](../net.lm2#L19971):**
+**Форма вызова [`sys_timeout_debug`](../net.lm2#L23468):**
 
 ```lm2
 net\lwip\sys_timeout_debug(input_msecs input_handler input_arg input_handler_name)
@@ -12810,13 +13368,15 @@ net\lwip\sys_timeout_debug(input_msecs input_handler input_arg input_handler_nam
 
 Без аргументов.
 
+**Тип результата LMX:** `@@struct_sys_timeo`.
+
 ```c
 struct sys_timeo * * sys_timeouts_get_next_timeout ( void )
 ```
 
-**Native result:** `struct sys_timeo * *`.
+**Нативный результат:** `struct sys_timeo * *`.
 
-**Форма вызова [`sys_timeouts_get_next_timeout`](../net.lm2#L20638):**
+**Форма вызова [`sys_timeouts_get_next_timeout`](../net.lm2#L23685):**
 
 ```lm2
 net\lwip\sys_timeouts_get_next_timeout()
@@ -12842,9 +13402,9 @@ void sys_timeouts_init ( void )
 
 Инициализируйте этот модуль
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_timeouts_init`](../net.lm2#L20892):**
+**Форма вызова [`sys_timeouts_init`](../net.lm2#L23948):**
 
 ```lm2
 net\lwip\sys_timeouts_init()
@@ -12862,15 +13422,17 @@ net\lwip\sys_timeouts_init()
 
 Без аргументов.
 
+**Тип результата LMX:** `u32_t`.
+
 ```c
 u32_t sys_timeouts_sleeptime ( void )
 ```
 
 Возвращает время, оставшееся до наступления следующего timeout. Если timeout не поставлены в очередь, возвращается 0xffffffff.
 
-**Native result:** `u32_t`.
+**Нативный результат:** `u32_t`.
 
-**Форма вызова [`sys_timeouts_sleeptime`](../net.lm2#L20686):**
+**Форма вызова [`sys_timeouts_sleeptime`](../net.lm2#L23750):**
 
 ```lm2
 net\lwip\sys_timeouts_sleeptime()
@@ -12888,7 +13450,7 @@ net\lwip\sys_timeouts_sleeptime()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handler` | `c.sys_timeout_handler` | callback, которая будет вызываться по timeout |
+| `handler` | `sys_timeout_handler` | callback, которая будет вызываться по timeout |
 | `arg` | `@` | argument callback, который будет передан обработчику |
 
 ```c
@@ -12897,9 +13459,9 @@ void sys_untimeout ( sys_timeout_handler handler , void * arg )
 
 Просмотрите список timeout (только для этой задачи) и удалите первую соответствующую запись (последующие записи остаются нетронутыми), даже если timeout еще не сработал.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sys_untimeout`](../net.lm2#L19870):**
+**Форма вызова [`sys_untimeout`](../net.lm2#L23367):**
 
 ```lm2
 net\lwip\sys_untimeout(input_handler input_arg)
@@ -12917,15 +13479,15 @@ net\lwip\sys_untimeout(input_handler input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | плата TCP для прерывания |
+| `pcb` | `@struct_tcp_pcb` | плата TCP для прерывания |
 
 ```c
 void tcp_abort ( struct tcp_pcb * pcb )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcp_abort`](../net.lm2#L16090):**
+**Форма вызова [`tcp_abort`](../net.lm2#L24794):**
 
 ```lm2
 net\lwip\tcp_abort(input_pcb)
@@ -12943,16 +13505,16 @@ net\lwip\tcp_abort(input_pcb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb, чтобы установить callback принятия |
-| `accept` | `c.tcp_accept_fn` | callback для вызова этой платы, когда соединение LISTENing было подключено к другому хосту |
+| `pcb` | `@struct_tcp_pcb` | tcp_pcb, чтобы установить callback принятия |
+| `accept` | `tcp_accept_fn` | callback для вызова этой платы, когда соединение LISTENing было подключено к другому хосту |
 
 ```c
 void tcp_accept ( struct tcp_pcb * pcb , tcp_accept_fn accept )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcp_accept`](../net.lm2#L19342):**
+**Форма вызова [`tcp_accept`](../net.lm2#L22856):**
 
 ```lm2
 net\lwip\tcp_accept(input_pcb input_accept)
@@ -12970,16 +13532,16 @@ net\lwip\tcp_accept(input_pcb input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb для установки argument callback |
+| `pcb` | `@struct_tcp_pcb` | tcp_pcb для установки argument callback |
 | `arg` | `@` | void argument-pointer для передачи в callback |
 
 ```c
 void tcp_arg ( struct tcp_pcb * pcb , void * arg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcp_arg`](../net.lm2#L19506):**
+**Форма вызова [`tcp_arg`](../net.lm2#L22798):**
 
 ```lm2
 net\lwip\tcp_arg(input_pcb input_arg)
@@ -12997,15 +13559,15 @@ net\lwip\tcp_arg(input_pcb input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | плата подключения, которая теперь полностью принята (или закрыта/прервана) |
+| `pcb` | `@struct_tcp_pcb` | плата подключения, которая теперь полностью принята (или закрыта/прервана) |
 
 ```c
 void tcp_backlog_accepted ( struct tcp_pcb * pcb )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcp_backlog_accepted`](../net.lm2#L16095):**
+**Форма вызова [`tcp_backlog_accepted`](../net.lm2#L24799):**
 
 ```lm2
 net\lwip\tcp_backlog_accepted(input_pcb)
@@ -13023,15 +13585,15 @@ net\lwip\tcp_backlog_accepted(input_pcb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | соединительная плата, которая еще не полностью принята |
+| `pcb` | `@struct_tcp_pcb` | соединительная плата, которая еще не полностью принята |
 
 ```c
 void tcp_backlog_delayed ( struct tcp_pcb * pcb )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcp_backlog_delayed`](../net.lm2#L16100):**
+**Форма вызова [`tcp_backlog_delayed`](../net.lm2#L24804):**
 
 ```lm2
 net\lwip\tcp_backlog_delayed(input_pcb)
@@ -13049,9 +13611,11 @@ net\lwip\tcp_backlog_delayed(input_pcb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb для привязки (проверка не выполняется, привязана ли уже эта плата!) |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | локальный IP-адрес для привязки (используйте IPx_ADDR_ANY для привязки к любому локальному адресу |
-| `port` | `c.u16_t` | локальный порт для привязки |
+| `pcb` | `@struct_tcp_pcb` | tcp_pcb для привязки (проверка не выполняется, привязана ли уже эта плата!) |
+| `ipaddr` | `@const_ip_addr_t` | локальный IP-адрес для привязки (используйте IPx_ADDR_ANY для привязки к любому локальному адресу |
+| `port` | `u16_t` | локальный порт для привязки |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcp_bind ( struct tcp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
@@ -13059,7 +13623,7 @@ err_t tcp_bind ( struct tcp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
 
 **Результат:** ERR_USE, если порт уже используется. ERR_VAL, если привязка не удалась, поскольку PCB не находится в допустимом состоянии. ERR_OK, если привязка.
 
-**Форма вызова [`tcp_bind`](../net.lm2#L19292):**
+**Форма вызова [`tcp_bind`](../net.lm2#L22814):**
 
 ```lm2
 net\lwip\tcp_bind(input_pcb input_ipaddr input_port)
@@ -13077,16 +13641,16 @@ net\lwip\tcp_bind(input_pcb input_ipaddr input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb для привязки. |
-| `netif` | `c.lmx_control_extra_lwip_readonly_struct_netif_1ccb58d1c3` | нетиф для привязки. Может быть NULL. |
+| `pcb` | `@struct_tcp_pcb` | tcp_pcb для привязки. |
+| `netif` | `@const_struct_netif` | нетиф для привязки. Может быть NULL. |
 
 ```c
 void tcp_bind_netif ( struct tcp_pcb * pcb , const struct netif * netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcp_bind_netif`](../net.lm2#L19276):**
+**Форма вызова [`tcp_bind_netif`](../net.lm2#L22844):**
 
 ```lm2
 net\lwip\tcp_bind_netif(input_pcb input_netif)
@@ -13104,7 +13668,9 @@ net\lwip\tcp_bind_netif(input_pcb input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb, чтобы закрыть |
+| `pcb` | `@struct_tcp_pcb` | tcp_pcb, чтобы закрыть |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcp_close ( struct tcp_pcb * pcb )
@@ -13112,7 +13678,7 @@ err_t tcp_close ( struct tcp_pcb * pcb )
 
 **Результат:** ERR_OK, если соединение было закрыто, другой err_t, если закрытие не удалось и плата не освобождена
 
-**Форма вызова [`tcp_close`](../net.lm2#L16076):**
+**Форма вызова [`tcp_close`](../net.lm2#L24780):**
 
 ```lm2
 net\lwip\tcp_close(input_pcb)
@@ -13130,10 +13696,12 @@ net\lwip\tcp_close(input_pcb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb, используемый для установления соединения |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | удаленный IP-адрес для подключения |
-| `port` | `c.u16_t` | удаленный TCP-порт для подключения |
-| `connected` | `c.tcp_connected_fn` | callback для вызова при подключении (в случае ошибки будет вызван callback по ошибке) |
+| `pcb` | `@struct_tcp_pcb` | tcp_pcb, используемый для установления соединения |
+| `ipaddr` | `@const_ip_addr_t` | удаленный IP-адрес для подключения |
+| `port` | `u16_t` | удаленный TCP-порт для подключения |
+| `connected` | `tcp_connected_fn` | callback для вызова при подключении (в случае ошибки будет вызван callback по ошибке) |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcp_connect ( struct tcp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port , tcp_connected_fn connected )
@@ -13141,7 +13709,7 @@ err_t tcp_connect ( struct tcp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port
 
 **Результат:** ERR_VAL, если указаны недопустимые argument. ERR_OK, если запрос на соединение отправлен. Другие значения err_t, если запрос на соединение не может быть отправлен.
 
-**Форма вызова [`tcp_connect`](../net.lm2#L19330):**
+**Форма вызова [`tcp_connect`](../net.lm2#L22833):**
 
 ```lm2
 net\lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
@@ -13159,7 +13727,9 @@ net\lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_control_extra_lwip_enum_tcp_state_51134f189a` | — |
+| `s` | `enum_tcp_state` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * tcp_debug_state_str ( enum tcp_state s )
@@ -13167,9 +13737,9 @@ const char * tcp_debug_state_str ( enum tcp_state s )
 
 flag для parameter "apiflags" в tcp_write
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`tcp_debug_state_str`](../net.lm2#L15268):**
+**Форма вызова [`tcp_debug_state_str`](../net.lm2#L19192):**
 
 ```lm2
 net\lwip\tcp_debug_state_str(input_s)
@@ -13187,16 +13757,16 @@ net\lwip\tcp_debug_state_str(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb, чтобы установить callback при ошибке |
-| `err` | `c.tcp_err_fn` | callback для вызова этой платы, когда в соединении произошла фатальная ошибка |
+| `pcb` | `@struct_tcp_pcb` | tcp_pcb, чтобы установить callback при ошибке |
+| `err` | `tcp_err_fn` | callback для вызова этой платы, когда в соединении произошла фатальная ошибка |
 
 ```c
 void tcp_err ( struct tcp_pcb * pcb , tcp_err_fn err )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcp_err`](../net.lm2#L19353):**
+**Форма вызова [`tcp_err`](../net.lm2#L22867):**
 
 ```lm2
 net\lwip\tcp_err(input_pcb input_err)
@@ -13214,15 +13784,17 @@ net\lwip\tcp_err(input_pcb input_err)
 
 Без аргументов.
 
+**Тип результата LMX:** `u8_t`.
+
 ```c
 u8_t tcp_ext_arg_alloc_id ( void )
 ```
 
 для совместимости со старой реализацией
 
-**Native result:** `u8_t`.
+**Нативный результат:** `u8_t`.
 
-**Форма вызова [`tcp_ext_arg_alloc_id`](../net.lm2#L20700):**
+**Форма вызова [`tcp_ext_arg_alloc_id`](../net.lm2#L23764):**
 
 ```lm2
 net\lwip\tcp_ext_arg_alloc_id()
@@ -13240,8 +13812,10 @@ net\lwip\tcp_ext_arg_alloc_id()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_readonly_struct_tcp_pcb_bea54ac58a` | tcp_pcb для которого задать данные |
-| `id` | `c.u8_t` | index ext_args для установки (выделен через `tcp_ext_arg_alloc_id`) |
+| `pcb` | `@const_struct_tcp_pcb` | tcp_pcb для которого задать данные |
+| `id` | `u8_t` | index ext_args для установки (выделен через `tcp_ext_arg_alloc_id`) |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * tcp_ext_arg_get ( const struct tcp_pcb * pcb , u8_t id )
@@ -13249,7 +13823,7 @@ void * tcp_ext_arg_get ( const struct tcp_pcb * pcb , u8_t id )
 
 **Результат:** pointer данных по данному index
 
-**Форма вызова [`tcp_ext_arg_get`](../net.lm2#L16939):**
+**Форма вызова [`tcp_ext_arg_get`](../net.lm2#L20431):**
 
 ```lm2
 net\lwip\tcp_ext_arg_get(input_pcb input_id)
@@ -13267,17 +13841,17 @@ net\lwip\tcp_ext_arg_get(input_pcb input_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb для которого задать данные |
-| `id` | `c.u8_t` | index ext_args для установки (выделен через `tcp_ext_arg_alloc_id`) |
+| `pcb` | `@struct_tcp_pcb` | tcp_pcb для которого задать данные |
+| `id` | `u8_t` | index ext_args для установки (выделен через `tcp_ext_arg_alloc_id`) |
 | `arg` | `@` | pointer данных для установки |
 
 ```c
 void tcp_ext_arg_set ( struct tcp_pcb * pcb , u8_t id , void * arg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcp_ext_arg_set`](../net.lm2#L19449):**
+**Форма вызова [`tcp_ext_arg_set`](../net.lm2#L22963):**
 
 ```lm2
 net\lwip\tcp_ext_arg_set(input_pcb input_id input_arg)
@@ -13295,17 +13869,17 @@ net\lwip\tcp_ext_arg_set(input_pcb input_id input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb, для которого установить callback |
-| `id` | `c.u8_t` | index ext_args для установки (выделен через `tcp_ext_arg_alloc_id`) |
-| `callbacks` | `c.lmx_control_extra_lwip_readonly_struct_tcp_ext_arg_callbacks_const_db260cd863` | таблица callback (константная, поскольку на нее ссылаются, а не копируют!) |
+| `pcb` | `@struct_tcp_pcb` | tcp_pcb, для которого установить callback |
+| `id` | `u8_t` | index ext_args для установки (выделен через `tcp_ext_arg_alloc_id`) |
+| `callbacks` | `const_struct_tcp_ext_arg_callbacks_ptr_const` | таблица callback (константная, поскольку на нее ссылаются, а не копируют!) |
 
 ```c
 void tcp_ext_arg_set_callbacks ( struct tcp_pcb * pcb , u8_t id , const struct tcp_ext_arg_callbacks * const callbacks )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcp_ext_arg_set_callbacks`](../net.lm2#L19436):**
+**Форма вызова [`tcp_ext_arg_set_callbacks`](../net.lm2#L22950):**
 
 ```lm2
 net\lwip\tcp_ext_arg_set_callbacks(input_pcb input_id input_callbacks)
@@ -13323,8 +13897,10 @@ net\lwip\tcp_ext_arg_set_callbacks(input_pcb input_id input_callbacks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | оригинальный tcp_pcb |
-| `backlog` | `c.u8_t` | лимит queue входящих соединений |
+| `pcb` | `@struct_tcp_pcb` | оригинальный tcp_pcb |
+| `backlog` | `u8_t` | лимит queue входящих соединений |
+
+**Тип результата LMX:** `@struct_tcp_pcb`.
 
 ```c
 struct tcp_pcb * tcp_listen_with_backlog ( struct tcp_pcb * pcb , u8_t backlog )
@@ -13335,7 +13911,7 @@ struct tcp_pcb * tcp_listen_with_backlog ( struct tcp_pcb * pcb , u8_t backlog )
 примечание: исходный tcp_pcb освобожден. Поэтому эту function следует вызывать следующим образом:
 tpcb = tcp_listen_with_backlog(tpcb, отставание);
 
-**Форма вызова [`tcp_listen_with_backlog`](../net.lm2#L19412):**
+**Форма вызова [`tcp_listen_with_backlog`](../net.lm2#L22926):**
 
 ```lm2
 net\lwip\tcp_listen_with_backlog(input_pcb input_backlog)
@@ -13353,9 +13929,11 @@ net\lwip\tcp_listen_with_backlog(input_pcb input_backlog)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | оригинальный tcp_pcb |
-| `backlog` | `c.u8_t` | лимит queue входящих соединений |
-| `err` | `@c.err_t` | когда возвращается NULL, он содержит причину ошибки |
+| `pcb` | `@struct_tcp_pcb` | оригинальный tcp_pcb |
+| `backlog` | `u8_t` | лимит queue входящих соединений |
+| `err` | `@err_t` | когда возвращается NULL, он содержит причину ошибки |
+
+**Тип результата LMX:** `@struct_tcp_pcb`.
 
 ```c
 struct tcp_pcb * tcp_listen_with_backlog_and_err ( struct tcp_pcb * pcb , u8_t backlog , err_t * err )
@@ -13366,7 +13944,7 @@ struct tcp_pcb * tcp_listen_with_backlog_and_err ( struct tcp_pcb * pcb , u8_t b
 примечание: исходный tcp_pcb освобожден. Поэтому эту function следует вызывать следующим образом:
 tpcb = tcp_listen_with_backlog_and_err(tpcb, отставание, &err);
 
-**Форма вызова [`tcp_listen_with_backlog_and_err`](../net.lm2#L19464):**
+**Форма вызова [`tcp_listen_with_backlog_and_err`](../net.lm2#L22978):**
 
 ```lm2
 net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
@@ -13384,6 +13962,8 @@ net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
 
 Без аргументов.
 
+**Тип результата LMX:** `@struct_tcp_pcb`.
+
 ```c
 struct tcp_pcb * tcp_new ( void )
 ```
@@ -13392,7 +13972,7 @@ struct tcp_pcb * tcp_new ( void )
 
 **Результат:** новый tcp_pcb, который изначально находится в состоянии CLOSED
 
-**Форма вызова [`tcp_new`](../net.lm2#L20648):**
+**Форма вызова [`tcp_new`](../net.lm2#L23712):**
 
 ```lm2
 net\lwip\tcp_new()
@@ -13410,7 +13990,9 @@ net\lwip\tcp_new()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.u8_t` | type адреса IP, см. определения `lwip_ip_addr_type`. Если вы хотите прослушивать соединения IPv4 и IPv6 (двойной stack), укажите `IPADDR_TYPE_ANY` в качестве argument и привяжите его к `IP_ANY_TYPE`. |
+| `type` | `u8_t` | type адреса IP, см. определения `lwip_ip_addr_type`. Если вы хотите прослушивать соединения IPv4 и IPv6 (двойной stack), укажите `IPADDR_TYPE_ANY` в качестве argument и привяжите его к `IP_ANY_TYPE`. |
+
+**Тип результата LMX:** `@struct_tcp_pcb`.
 
 ```c
 struct tcp_pcb * tcp_new_ip_type ( u8_t type )
@@ -13418,7 +14000,7 @@ struct tcp_pcb * tcp_new_ip_type ( u8_t type )
 
 **Результат:** новый tcp_pcb, который изначально находится в состоянии CLOSED
 
-**Форма вызова [`tcp_new_ip_type`](../net.lm2#L16358):**
+**Форма вызова [`tcp_new_ip_type`](../net.lm2#L25663):**
 
 ```lm2
 net\lwip\tcp_new_ip_type(input_type)
@@ -13436,7 +14018,9 @@ net\lwip\tcp_new_ip_type(input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | Блок управления протоколом для соединения TCP для отправки данных |
+| `pcb` | `@struct_tcp_pcb` | Блок управления протоколом для соединения TCP для отправки данных |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcp_output ( struct tcp_pcb * pcb )
@@ -13444,7 +14028,7 @@ err_t tcp_output ( struct tcp_pcb * pcb )
 
 **Результат:** ERR_OK, если данные были отправлены или нечего отправить другой err_t при ошибке
 
-**Форма вызова [`tcp_output`](../net.lm2#L16082):**
+**Форма вызова [`tcp_output`](../net.lm2#L24786):**
 
 ```lm2
 net\lwip\tcp_output(input_pcb)
@@ -13462,17 +14046,17 @@ net\lwip\tcp_output(input_pcb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | — |
-| `poll` | `c.tcp_poll_fn` | — |
-| `interval` | `c.u8_t` | — |
+| `pcb` | `@struct_tcp_pcb` | — |
+| `poll` | `tcp_poll_fn` | — |
+| `interval` | `u8_t` | — |
 
 ```c
 void tcp_poll ( struct tcp_pcb * pcb , tcp_poll_fn poll , u8_t interval )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcp_poll`](../net.lm2#L19366):**
+**Форма вызова [`tcp_poll`](../net.lm2#L22880):**
 
 ```lm2
 net\lwip\tcp_poll(input_pcb input_poll input_interval)
@@ -13492,16 +14076,16 @@ net\lwip\tcp_poll(input_pcb input_poll input_interval)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb для установки callback при получении |
-| `recv` | `c.tcp_recv_fn` | callback для вызова этой платы при получении данных |
+| `pcb` | `@struct_tcp_pcb` | tcp_pcb для установки callback при получении |
+| `recv` | `tcp_recv_fn` | callback для вызова этой платы при получении данных |
 
 ```c
 void tcp_recv ( struct tcp_pcb * pcb , tcp_recv_fn recv )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcp_recv`](../net.lm2#L19377):**
+**Форма вызова [`tcp_recv`](../net.lm2#L22891):**
 
 ```lm2
 net\lwip\tcp_recv(input_pcb input_recv)
@@ -13519,16 +14103,16 @@ net\lwip\tcp_recv(input_pcb input_recv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb, для которого считываются данные |
-| `len` | `c.u16_t` | количество byte, прочитанных приложением |
+| `pcb` | `@struct_tcp_pcb` | tcp_pcb, для которого считываются данные |
+| `len` | `u16_t` | количество byte, прочитанных приложением |
 
 ```c
 void tcp_recved ( struct tcp_pcb * pcb , u16_t len )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcp_recved`](../net.lm2#L19399):**
+**Форма вызова [`tcp_recved`](../net.lm2#L22913):**
 
 ```lm2
 net\lwip\tcp_recved(input_pcb input_len)
@@ -13546,16 +14130,16 @@ net\lwip\tcp_recved(input_pcb input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb для установки отправленного callback |
-| `sent` | `c.tcp_sent_fn` | callback для вызова этой платы при успешной отправке данных |
+| `pcb` | `@struct_tcp_pcb` | tcp_pcb для установки отправленного callback |
+| `sent` | `tcp_sent_fn` | callback для вызова этой платы при успешной отправке данных |
 
 ```c
 void tcp_sent ( struct tcp_pcb * pcb , tcp_sent_fn sent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcp_sent`](../net.lm2#L19388):**
+**Форма вызова [`tcp_sent`](../net.lm2#L22902):**
 
 ```lm2
 net\lwip\tcp_sent(input_pcb input_sent)
@@ -13573,16 +14157,16 @@ net\lwip\tcp_sent(input_pcb input_sent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb для манипулирования |
-| `prio` | `c.u8_t` | новый приоритет |
+| `pcb` | `@struct_tcp_pcb` | tcp_pcb для манипулирования |
+| `prio` | `u8_t` | новый приоритет |
 
 ```c
 void tcp_setprio ( struct tcp_pcb * pcb , u8_t prio )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcp_setprio`](../net.lm2#L19422):**
+**Форма вызова [`tcp_setprio`](../net.lm2#L22936):**
 
 ```lm2
 net\lwip\tcp_setprio(input_pcb input_prio)
@@ -13600,9 +14184,11 @@ net\lwip\tcp_setprio(input_pcb input_prio)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | PCB для выключения |
+| `pcb` | `@struct_tcp_pcb` | PCB для выключения |
 | `shut_rx` | `int` | выключите приемную сторону, если это != 0 |
 | `shut_tx` | `int` | выключите сторону отправки, если это != 0 |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcp_shutdown ( struct tcp_pcb * pcb , int shut_rx , int shut_tx )
@@ -13610,7 +14196,7 @@ err_t tcp_shutdown ( struct tcp_pcb * pcb , int shut_rx , int shut_tx )
 
 **Результат:** ERR_OK, если завершение работы прошло успешно (или PCB уже выключен), еще один err_t при ошибке.
 
-**Форма вызова [`tcp_shutdown`](../net.lm2#L19479):**
+**Форма вызова [`tcp_shutdown`](../net.lm2#L22771):**
 
 ```lm2
 net\lwip\tcp_shutdown(input_pcb input_shut_rx input_shut_tx)
@@ -13628,18 +14214,20 @@ net\lwip\tcp_shutdown(input_pcb input_shut_rx input_shut_tx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | — |
+| `pcb` | `@struct_tcp_pcb` | — |
 | `local` | `int` | — |
-| `addr` | `@c.ip_addr_t` | — |
-| `port` | `@c.u16_t` | — |
+| `addr` | `@ip_addr_t` | — |
+| `port` | `@u16_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcp_tcp_get_tcp_addrinfo ( struct tcp_pcb * pcb , int local , ip_addr_t * addr , u16_t * port )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`tcp_tcp_get_tcp_addrinfo`](../net.lm2#L19495):**
+**Форма вызова [`tcp_tcp_get_tcp_addrinfo`](../net.lm2#L22787):**
 
 ```lm2
 net\lwip\tcp_tcp_get_tcp_addrinfo(input_pcb input_local input_addr input_port)
@@ -13659,10 +14247,12 @@ net\lwip\tcp_tcp_get_tcp_addrinfo(input_pcb input_local input_addr input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | Блок управления протоколом для соединения TCP, для которого необходимо поставить данные в очередь. |
-| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | pointer на данные, которые необходимо поставить в очередь для отправки. |
-| `len` | `c.u16_t` | Длина данных в byte |
-| `apiflags` | `c.u8_t` | комбинация следующих flag: - Данные TCP_WRITE_FLAG_COPY (0x01) будут скопированы в memory, принадлежащую stack. - TCP_WRITE_FLAG_MORE (0x02) для соединения TCP, flag PSH не будет установлен в последнем отправленном сегменте, |
+| `pcb` | `@struct_tcp_pcb` | Блок управления протоколом для соединения TCP, для которого необходимо поставить данные в очередь. |
+| `dataptr` | `const_void_ptr` | pointer на данные, которые необходимо поставить в очередь для отправки. |
+| `len` | `u16_t` | Длина данных в byte |
+| `apiflags` | `u8_t` | комбинация следующих flag: - Данные TCP_WRITE_FLAG_COPY (0x01) будут скопированы в memory, принадлежащую stack. - TCP_WRITE_FLAG_MORE (0x02) для соединения TCP, flag PSH не будет установлен в последнем отправленном сегменте, |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcp_write ( struct tcp_pcb * pcb , const void * dataptr , u16_t len , u8_t apiflags )
@@ -13670,7 +14260,7 @@ err_t tcp_write ( struct tcp_pcb * pcb , const void * dataptr , u16_t len , u8_t
 
 **Результат:** ERR_OK, если поставлен в очередь, другой err_t при ошибке
 
-**Форма вызова [`tcp_write`](../net.lm2#L19311):**
+**Форма вызова [`tcp_write`](../net.lm2#L22756):**
 
 ```lm2
 net\lwip\tcp_write(input_pcb input_dataptr input_len input_apiflags)
@@ -13688,16 +14278,18 @@ net\lwip\tcp_write(input_pcb input_dataptr input_len input_apiflags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `function` | `c.tcpip_callback_fn` | — |
+| `function` | `tcpip_callback_fn` | — |
 | `ctx` | `@` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcpip_callback ( tcpip_callback_fn function , void * ctx )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`tcpip_callback`](../net.lm2#L19882):**
+**Форма вызова [`tcpip_callback`](../net.lm2#L23379):**
 
 ```lm2
 net\lwip\tcpip_callback(input_function input_ctx)
@@ -13717,16 +14309,18 @@ net\lwip\tcpip_callback(input_function input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `function` | `c.tcpip_callback_fn` | — |
+| `function` | `tcpip_callback_fn` | — |
 | `ctx` | `@` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcpip_callback_wait ( tcpip_callback_fn function , void * ctx )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`tcpip_callback_wait`](../net.lm2#L19888):**
+**Форма вызова [`tcpip_callback_wait`](../net.lm2#L23385):**
 
 ```lm2
 net\lwip\tcpip_callback_wait(input_function input_ctx)
@@ -13746,15 +14340,15 @@ net\lwip\tcpip_callback_wait(input_function input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msg` | `c.lmx_control_extra_lwip_struct_tcpip_callback_msg_652e3c8110` | — |
+| `msg` | `@struct_tcpip_callback_msg` | — |
 
 ```c
 void tcpip_callbackmsg_delete ( struct tcpip_callback_msg * msg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcpip_callbackmsg_delete`](../net.lm2#L16132):**
+**Форма вызова [`tcpip_callbackmsg_delete`](../net.lm2#L24836):**
 
 ```lm2
 net\lwip\tcpip_callbackmsg_delete(input_msg)
@@ -13774,16 +14368,18 @@ net\lwip\tcpip_callbackmsg_delete(input_msg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `function` | `c.tcpip_callback_fn` | — |
+| `function` | `tcpip_callback_fn` | — |
 | `ctx` | `@` | — |
+
+**Тип результата LMX:** `@struct_tcpip_callback_msg`.
 
 ```c
 struct tcpip_callback_msg * tcpip_callbackmsg_new ( tcpip_callback_fn function , void * ctx )
 ```
 
-**Native result:** `struct tcpip_callback_msg *`.
+**Нативный результат:** `struct tcpip_callback_msg *`.
 
-**Форма вызова [`tcpip_callbackmsg_new`](../net.lm2#L19905):**
+**Форма вызова [`tcpip_callbackmsg_new`](../net.lm2#L23402):**
 
 ```lm2
 net\lwip\tcpip_callbackmsg_new(input_function input_ctx)
@@ -13803,15 +14399,17 @@ net\lwip\tcpip_callbackmsg_new(input_function input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msg` | `c.lmx_control_extra_lwip_struct_tcpip_callback_msg_652e3c8110` | — |
+| `msg` | `@struct_tcpip_callback_msg` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcpip_callbackmsg_trycallback ( struct tcpip_callback_msg * msg )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`tcpip_callbackmsg_trycallback`](../net.lm2#L16119):**
+**Форма вызова [`tcpip_callbackmsg_trycallback`](../net.lm2#L24823):**
 
 ```lm2
 net\lwip\tcpip_callbackmsg_trycallback(input_msg)
@@ -13831,15 +14429,17 @@ net\lwip\tcpip_callbackmsg_trycallback(input_msg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msg` | `c.lmx_control_extra_lwip_struct_tcpip_callback_msg_652e3c8110` | — |
+| `msg` | `@struct_tcpip_callback_msg` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcpip_callbackmsg_trycallback_fromisr ( struct tcpip_callback_msg * msg )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`tcpip_callbackmsg_trycallback_fromisr`](../net.lm2#L16124):**
+**Форма вызова [`tcpip_callbackmsg_trycallback_fromisr`](../net.lm2#L24828):**
 
 ```lm2
 net\lwip\tcpip_callbackmsg_trycallback_fromisr(input_msg)
@@ -13859,16 +14459,16 @@ net\lwip\tcpip_callbackmsg_trycallback_fromisr(input_msg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tcpip_init_done` | `c.tcpip_init_done_fn` | — |
+| `tcpip_init_done` | `tcpip_init_done_fn` | — |
 | `arg` | `@` | — |
 
 ```c
 void tcpip_init ( tcpip_init_done_fn tcpip_init_done , void * arg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tcpip_init`](../net.lm2#L19916):**
+**Форма вызова [`tcpip_init`](../net.lm2#L23413):**
 
 ```lm2
 net\lwip\tcpip_init(input_tcpip_init_done input_arg)
@@ -13888,17 +14488,19 @@ net\lwip\tcpip_init(input_tcpip_init_done input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
-| `input_fn` | `c.netif_input_fn` | — |
+| `p` | `@struct_pbuf` | — |
+| `inp` | `@struct_netif` | — |
+| `input_fn` | `netif_input_fn` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcpip_inpkt ( struct pbuf * p , struct netif * inp , netif_input_fn input_fn )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`tcpip_inpkt`](../net.lm2#L18451):**
+**Форма вызова [`tcpip_inpkt`](../net.lm2#L22248):**
 
 ```lm2
 net\lwip\tcpip_inpkt(input_p input_inp input_input_fn)
@@ -13918,16 +14520,18 @@ net\lwip\tcpip_inpkt(input_p input_inp input_input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `p` | `@struct_pbuf` | — |
+| `inp` | `@struct_netif` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcpip_input ( struct pbuf * p , struct netif * inp )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`tcpip_input`](../net.lm2#L18757):**
+**Форма вызова [`tcpip_input`](../net.lm2#L22183):**
 
 ```lm2
 net\lwip\tcpip_input(input_p input_inp)
@@ -13947,13 +14551,15 @@ net\lwip\tcpip_input(input_p input_inp)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int tcpip_thread_poll_one ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`tcpip_thread_poll_one`](../net.lm2#L20708):**
+**Форма вызова [`tcpip_thread_poll_one`](../net.lm2#L23677):**
 
 ```lm2
 net\lwip\tcpip_thread_poll_one()
@@ -13973,17 +14579,19 @@ net\lwip\tcpip_thread_poll_one()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msecs` | `c.u32_t` | — |
-| `h` | `c.sys_timeout_handler` | — |
+| `msecs` | `u32_t` | — |
+| `h` | `sys_timeout_handler` | — |
 | `arg` | `@` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcpip_timeout ( u32_t msecs , sys_timeout_handler h , void * arg )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`tcpip_timeout`](../net.lm2#L19944):**
+**Форма вызова [`tcpip_timeout`](../net.lm2#L23441):**
 
 ```lm2
 net\lwip\tcpip_timeout(input_msecs input_h input_arg)
@@ -14003,16 +14611,18 @@ net\lwip\tcpip_timeout(input_msecs input_h input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `function` | `c.tcpip_callback_fn` | — |
+| `function` | `tcpip_callback_fn` | — |
 | `ctx` | `@` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcpip_try_callback ( tcpip_callback_fn function , void * ctx )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`tcpip_try_callback`](../net.lm2#L19894):**
+**Форма вызова [`tcpip_try_callback`](../net.lm2#L23391):**
 
 ```lm2
 net\lwip\tcpip_try_callback(input_function input_ctx)
@@ -14032,16 +14642,18 @@ net\lwip\tcpip_try_callback(input_function input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.sys_timeout_handler` | — |
+| `h` | `sys_timeout_handler` | — |
 | `arg` | `@` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t tcpip_untimeout ( sys_timeout_handler h , void * arg )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`tcpip_untimeout`](../net.lm2#L19858):**
+**Форма вызова [`tcpip_untimeout`](../net.lm2#L23355):**
 
 ```lm2
 net\lwip\tcpip_untimeout(input_h input_arg)
@@ -14061,9 +14673,11 @@ net\lwip\tcpip_untimeout(input_h input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB  для привязки к локальному адресу ipaddr и порту. |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | локальный адрес IP для привязки. Используйте IP_ANY_TYPE для привязки ко всем локальным интерфейсам. |
-| `port` | `c.u16_t` | локальный порт UDP для привязки. Используйте 0 для автоматической привязки к случайному порту между UDP_LOCAL_PORT_RANGE_START и UDP_LOCAL_PORT_RANGE_END.  Ожидается, что ipaddr и порт будут иметь тот же byte order, что и в печатной плате. |
+| `pcb` | `@struct_udp_pcb` | UDP PCB  для привязки к локальному адресу ipaddr и порту. |
+| `ipaddr` | `@const_ip_addr_t` | локальный адрес IP для привязки. Используйте IP_ANY_TYPE для привязки ко всем локальным интерфейсам. |
+| `port` | `u16_t` | локальный порт UDP для привязки. Используйте 0 для автоматической привязки к случайному порту между UDP_LOCAL_PORT_RANGE_START и UDP_LOCAL_PORT_RANGE_END.  Ожидается, что ipaddr и порт будут иметь тот же byte order, что и в печатной плате. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t udp_bind ( struct udp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
@@ -14075,7 +14689,7 @@ err_t udp_bind ( struct udp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
 
 см.: udp_disconnect()
 
-**Форма вызова [`udp_bind`](../net.lm2#L19524):**
+**Форма вызова [`udp_bind`](../net.lm2#L22996):**
 
 ```lm2
 net\lwip\udp_bind(input_pcb input_ipaddr input_port)
@@ -14093,18 +14707,18 @@ net\lwip\udp_bind(input_pcb input_ipaddr input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB быть связанным. |
-| `netif` | `c.lmx_control_extra_lwip_readonly_struct_netif_1ccb58d1c3` | netif для привязки платы udp. Может быть NULL. |
+| `pcb` | `@struct_udp_pcb` | UDP PCB быть связанным. |
+| `netif` | `@const_struct_netif` | netif для привязки платы udp. Может быть NULL. |
 
 ```c
 void udp_bind_netif ( struct udp_pcb * pcb , const struct netif * netif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: udp_disconnect()
 
-**Форма вызова [`udp_bind_netif`](../net.lm2#L19614):**
+**Форма вызова [`udp_bind_netif`](../net.lm2#L23016):**
 
 ```lm2
 net\lwip\udp_bind_netif(input_pcb input_netif)
@@ -14122,9 +14736,11 @@ net\lwip\udp_bind_netif(input_pcb input_netif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB  для подключения по IP-адресу и порту удаленного доступа. |
-| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | удаленный адрес IP для подключения. |
-| `port` | `c.u16_t` | удаленный порт UDP для подключения. |
+| `pcb` | `@struct_udp_pcb` | UDP PCB  для подключения по IP-адресу и порту удаленного доступа. |
+| `ipaddr` | `@const_ip_addr_t` | удаленный адрес IP для подключения. |
+| `port` | `u16_t` | удаленный порт UDP для подключения. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t udp_connect ( struct udp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
@@ -14138,7 +14754,7 @@ err_t udp_connect ( struct udp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port
 
 см.: udp_disconnect()
 
-**Форма вызова [`udp_connect`](../net.lm2#L19533):**
+**Форма вызова [`udp_connect`](../net.lm2#L23005):**
 
 ```lm2
 net\lwip\udp_connect(input_pcb input_ipaddr input_port)
@@ -14156,7 +14772,7 @@ net\lwip\udp_connect(input_pcb input_ipaddr input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `udphdr` | `c.lmx_control_extra_lwip_struct_udp_hdr_9d3e1f66b8` | pointer на заголовок udp в memory. |
+| `udphdr` | `@struct_udp_hdr` | pointer на заголовок udp в memory. |
 
 ```c
 void udp_debug_print ( struct udp_hdr * udphdr )
@@ -14164,9 +14780,9 @@ void udp_debug_print ( struct udp_hdr * udphdr )
 
 Распечатайте информацию заголовка UDP для целей отладки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`udp_debug_print`](../net.lm2#L16142):**
+**Форма вызова [`udp_debug_print`](../net.lm2#L24846):**
 
 ```lm2
 net\lwip\udp_debug_print(input_udphdr)
@@ -14184,15 +14800,15 @@ net\lwip\udp_debug_print(input_udphdr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | плату udp, которую нужно отключить. |
+| `pcb` | `@struct_udp_pcb` | плату udp, которую нужно отключить. |
 
 ```c
 void udp_disconnect ( struct udp_pcb * pcb )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`udp_disconnect`](../net.lm2#L16162):**
+**Форма вызова [`udp_disconnect`](../net.lm2#L24866):**
 
 ```lm2
 net\lwip\udp_disconnect(input_pcb)
@@ -14216,9 +14832,9 @@ void udp_init ( void )
 
 Инициализируйте этот модуль.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`udp_init`](../net.lm2#L20898):**
+**Форма вызова [`udp_init`](../net.lm2#L23954):**
 
 ```lm2
 net\lwip\udp_init()
@@ -14236,8 +14852,8 @@ net\lwip\udp_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf для демультиплексирования в payload UDP PCB (p->, указывающую на заголовок UDP) |
-| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | сетевой интерфейс, на котором была получена датаграмма. |
+| `p` | `@struct_pbuf` | pbuf для демультиплексирования в payload UDP PCB (p->, указывающую на заголовок UDP) |
+| `inp` | `@struct_netif` | сетевой интерфейс, на котором была получена датаграмма. |
 
 ```c
 void udp_input ( struct pbuf * p , struct netif * inp )
@@ -14249,9 +14865,9 @@ void udp_input ( struct pbuf * p , struct netif * inp )
 
 Учитывая входящую датаграмму UDP (как цепочку pbufs), эта function находит соответствующий UDP PCB  и передает pbuf function Recv pcbs. Если плата не найдена или датаграмма неверна, pbuf освобождается.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`udp_input`](../net.lm2#L18796):**
+**Форма вызова [`udp_input`](../net.lm2#L22222):**
 
 ```lm2
 net\lwip\udp_input(input_p input_inp)
@@ -14269,8 +14885,8 @@ net\lwip\udp_input(input_p input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `old_addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP адрес нетифа до изменения |
-| `new_addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP адрес нетифа после изменения |
+| `old_addr` | `@const_ip_addr_t` | IP адрес нетифа до изменения |
+| `new_addr` | `@const_ip_addr_t` | IP адрес нетифа после изменения |
 
 ```c
 void udp_netif_ip_addr_changed ( const ip_addr_t * old_addr , const ip_addr_t * new_addr )
@@ -14278,9 +14894,9 @@ void udp_netif_ip_addr_changed ( const ip_addr_t * old_addr , const ip_addr_t * 
 
 Эта function вызывается из netif.c при изменении адреса.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`udp_netif_ip_addr_changed`](../net.lm2#L15493):**
+**Форма вызова [`udp_netif_ip_addr_changed`](../net.lm2#L24188):**
 
 ```lm2
 net\lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
@@ -14298,15 +14914,17 @@ net\lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
 
 Без аргументов.
 
+**Тип результата LMX:** `@struct_udp_pcb`.
+
 ```c
 struct udp_pcb * udp_new ( void )
 ```
 
 Следующие function представляют собой интерфейс прикладного уровня для кода UDP.
 
-**Native result:** `struct udp_pcb *`.
+**Нативный результат:** `struct udp_pcb *`.
 
-**Форма вызова [`udp_new`](../net.lm2#L20657):**
+**Форма вызова [`udp_new`](../net.lm2#L23721):**
 
 ```lm2
 net\lwip\udp_new()
@@ -14324,7 +14942,9 @@ net\lwip\udp_new()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.u8_t` | type адреса IP, см. определения `lwip_ip_addr_type`. Если вы хотите прослушивать packet IPv4 и IPv6 (двойной stack), укажите `IPADDR_TYPE_ANY` в качестве argument и привяжите его к `IP_ANY_TYPE`. |
+| `type` | `u8_t` | type адреса IP, см. определения `lwip_ip_addr_type`. Если вы хотите прослушивать packet IPv4 и IPv6 (двойной stack), укажите `IPADDR_TYPE_ANY` в качестве argument и привяжите его к `IP_ANY_TYPE`. |
+
+**Тип результата LMX:** `@struct_udp_pcb`.
 
 ```c
 struct udp_pcb * udp_new_ip_type ( u8_t type )
@@ -14334,7 +14954,7 @@ struct udp_pcb * udp_new_ip_type ( u8_t type )
 
 см.: udp_remove()
 
-**Форма вызова [`udp_new_ip_type`](../net.lm2#L16369):**
+**Форма вызова [`udp_new_ip_type`](../net.lm2#L25674):**
 
 ```lm2
 net\lwip\udp_new_ip_type(input_type)
@@ -14352,17 +14972,17 @@ net\lwip\udp_new_ip_type(input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | плата, для которой нужно установить callback Recv |
-| `recv` | `c.udp_recv_fn` | pointer function callback |
+| `pcb` | `@struct_udp_pcb` | плата, для которой нужно установить callback Recv |
+| `recv` | `udp_recv_fn` | pointer function callback |
 | `recv_arg` | `@` | дополнительный argument для передачи в callback |
 
 ```c
 void udp_recv ( struct udp_pcb * pcb , udp_recv_fn recv , void * recv_arg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`udp_recv`](../net.lm2#L19715):**
+**Форма вызова [`udp_recv`](../net.lm2#L23187):**
 
 ```lm2
 net\lwip\udp_recv(input_pcb input_recv input_recv_arg)
@@ -14380,17 +15000,17 @@ net\lwip\udp_recv(input_pcb input_recv input_recv_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB  следует удалить. PCB удаляется из списка UDP PCB, а structure данных освобождается из memory. |
+| `pcb` | `@struct_udp_pcb` | UDP PCB  следует удалить. PCB удаляется из списка UDP PCB, а structure данных освобождается из memory. |
 
 ```c
 void udp_remove ( struct udp_pcb * pcb )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: udp_new()
 
-**Форма вызова [`udp_remove`](../net.lm2#L16168):**
+**Форма вызова [`udp_remove`](../net.lm2#L24872):**
 
 ```lm2
 net\lwip\udp_remove(input_pcb)
@@ -14408,8 +15028,10 @@ net\lwip\udp_remove(input_pcb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB  используется для отправки данных. |
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbuf для отправки.  datagram будет отправлена ​​на текущие remote_ip и remote_port, хранящиеся на плате. Если плата не привязана к порту, она автоматически будет привязана к произвольному порту. |
+| `pcb` | `@struct_udp_pcb` | UDP PCB  используется для отправки данных. |
+| `p` | `@struct_pbuf` | цепочка pbuf для отправки.  datagram будет отправлена ​​на текущие remote_ip и remote_port, хранящиеся на плате. Если плата не привязана к порту, она автоматически будет привязана к произвольному порту. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t udp_send ( struct udp_pcb * pcb , struct pbuf * p )
@@ -14424,7 +15046,7 @@ err_t udp_send ( struct udp_pcb * pcb , struct pbuf * p )
 
 см.: udp_disconnect() udp_sendto()
 
-**Форма вызова [`udp_send`](../net.lm2#L19603):**
+**Форма вызова [`udp_send`](../net.lm2#L23032):**
 
 ```lm2
 net\lwip\udp_send(input_pcb input_p)
@@ -14442,18 +15064,20 @@ net\lwip\udp_send(input_pcb input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `have_chksum` | `c.u8_t` | — |
-| `chksum` | `c.u16_t` | — |
+| `pcb` | `@struct_udp_pcb` | — |
+| `p` | `@struct_pbuf` | — |
+| `have_chksum` | `u8_t` | — |
+| `chksum` | `u16_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t udp_send_chksum ( struct udp_pcb * pcb , struct pbuf * p , u8_t have_chksum , u16_t chksum )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`udp_send_chksum`](../net.lm2#L19587):**
+**Форма вызова [`udp_send_chksum`](../net.lm2#L23174):**
 
 ```lm2
 net\lwip\udp_send_chksum(input_pcb input_p input_have_chksum input_chksum)
@@ -14473,10 +15097,12 @@ net\lwip\udp_send_chksum(input_pcb input_p input_have_chksum input_chksum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB  используется для отправки данных. |
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbuf для отправки. |
-| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | Адрес назначения IP. |
-| `dst_port` | `c.u16_t` | Порт назначения UDP.  Ожидается, что dst_ip и dst_port будут иметь тот же byte order, что и в печатной плате.  Если у PCB уже есть связь с удаленным адресом, она будет восстановлена после отправки данных. |
+| `pcb` | `@struct_udp_pcb` | UDP PCB  используется для отправки данных. |
+| `p` | `@struct_pbuf` | цепочка pbuf для отправки. |
+| `dst_ip` | `@const_ip_addr_t` | Адрес назначения IP. |
+| `dst_port` | `u16_t` | Порт назначения UDP.  Ожидается, что dst_ip и dst_port будут иметь тот же byte order, что и в печатной плате.  Если у PCB уже есть связь с удаленным адресом, она будет восстановлена после отправки данных. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t udp_sendto ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port )
@@ -14486,7 +15112,7 @@ err_t udp_sendto ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * ds
 
 см.: udp_disconnect() udp_send()
 
-**Форма вызова [`udp_sendto`](../net.lm2#L19571):**
+**Форма вызова [`udp_sendto`](../net.lm2#L23050):**
 
 ```lm2
 net\lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
@@ -14504,20 +15130,22 @@ net\lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
-| `dst_port` | `c.u16_t` | — |
-| `have_chksum` | `c.u8_t` | — |
-| `chksum` | `c.u16_t` | — |
+| `pcb` | `@struct_udp_pcb` | — |
+| `p` | `@struct_pbuf` | — |
+| `dst_ip` | `@const_ip_addr_t` | — |
+| `dst_port` | `u16_t` | — |
+| `have_chksum` | `u8_t` | — |
+| `chksum` | `u16_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t udp_sendto_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , u8_t have_chksum , u16_t chksum )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`udp_sendto_chksum`](../net.lm2#L19634):**
+**Форма вызова [`udp_sendto_chksum`](../net.lm2#L23158):**
 
 ```lm2
 net\lwip\udp_sendto_chksum(input_pcb input_p input_dst_ip input_dst_port input_have_chksum input_chksum)
@@ -14537,11 +15165,13 @@ net\lwip\udp_sendto_chksum(input_pcb input_p input_dst_ip input_dst_port input_h
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB  используется для отправки данных. |
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | цепочка pbuf для отправки. |
-| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | Адрес назначения IP. |
-| `dst_port` | `c.u16_t` | Порт назначения UDP. |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif, используемый для отправки.  Ожидается, что dst_ip и dst_port будут иметь тот же byte order, что и в печатной плате. |
+| `pcb` | `@struct_udp_pcb` | UDP PCB  используется для отправки данных. |
+| `p` | `@struct_pbuf` | цепочка pbuf для отправки. |
+| `dst_ip` | `@const_ip_addr_t` | Адрес назначения IP. |
+| `dst_port` | `u16_t` | Порт назначения UDP. |
+| `netif` | `@struct_netif` | netif, используемый для отправки.  Ожидается, что dst_ip и dst_port будут иметь тот же byte order, что и в печатной плате. |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t udp_sendto_if ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif )
@@ -14551,7 +15181,7 @@ err_t udp_sendto_if ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t *
 
 см.: udp_disconnect() udp_send()
 
-**Форма вызова [`udp_sendto_if`](../net.lm2#L19553):**
+**Форма вызова [`udp_sendto_if`](../net.lm2#L23138):**
 
 ```lm2
 net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
@@ -14569,13 +15199,15 @@ net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
-| `dst_port` | `c.u16_t` | — |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
-| `have_chksum` | `c.u8_t` | — |
-| `chksum` | `c.u16_t` | — |
+| `pcb` | `@struct_udp_pcb` | — |
+| `p` | `@struct_pbuf` | — |
+| `dst_ip` | `@const_ip_addr_t` | — |
+| `dst_port` | `u16_t` | — |
+| `netif` | `@struct_netif` | — |
+| `have_chksum` | `u8_t` | — |
+| `chksum` | `u16_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t udp_sendto_if_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif , u8_t have_chksum , u16_t chksum )
@@ -14583,9 +15215,9 @@ err_t udp_sendto_if_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_a
 
 То же, что udp_sendto_if(), но с контрольной суммой.
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`udp_sendto_if_chksum`](../net.lm2#L19657):**
+**Форма вызова [`udp_sendto_if_chksum`](../net.lm2#L23073):**
 
 ```lm2
 net\lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum)
@@ -14603,20 +15235,22 @@ net\lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
-| `dst_port` | `c.u16_t` | — |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
-| `src_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `pcb` | `@struct_udp_pcb` | — |
+| `p` | `@struct_pbuf` | — |
+| `dst_ip` | `@const_ip_addr_t` | — |
+| `dst_port` | `u16_t` | — |
+| `netif` | `@struct_netif` | — |
+| `src_ip` | `@const_ip_addr_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t udp_sendto_if_src ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif , const ip_addr_t * src_ip )
 ```
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`udp_sendto_if_src`](../net.lm2#L19677):**
+**Форма вызова [`udp_sendto_if_src`](../net.lm2#L23118):**
 
 ```lm2
 net\lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_netif input_src_ip)
@@ -14636,14 +15270,16 @@ net\lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
-| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
-| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
-| `dst_port` | `c.u16_t` | — |
-| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
-| `have_chksum` | `c.u8_t` | — |
-| `chksum` | `c.u16_t` | — |
-| `src_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `pcb` | `@struct_udp_pcb` | — |
+| `p` | `@struct_pbuf` | — |
+| `dst_ip` | `@const_ip_addr_t` | — |
+| `dst_port` | `u16_t` | — |
+| `netif` | `@struct_netif` | — |
+| `have_chksum` | `u8_t` | — |
+| `chksum` | `u16_t` | — |
+| `src_ip` | `@const_ip_addr_t` | — |
+
+**Тип результата LMX:** `err_t`.
 
 ```c
 err_t udp_sendto_if_src_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif , u8_t have_chksum , u16_t chksum , const ip_addr_t * src_ip )
@@ -14651,9 +15287,9 @@ err_t udp_sendto_if_src_chksum ( struct udp_pcb * pcb , struct pbuf * p , const 
 
 То же, что udp_sendto_if_src(), но с контрольной суммой.
 
-**Native result:** `err_t`.
+**Нативный результат:** `err_t`.
 
-**Форма вызова [`udp_sendto_if_src_chksum`](../net.lm2#L19702):**
+**Форма вызова [`udp_sendto_if_src_chksum`](../net.lm2#L23098):**
 
 ```lm2
 net\lwip\udp_sendto_if_src_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum input_src_ip)

@@ -13,11 +13,13 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.LodePNGInfo` | — |
-| `key` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
-| `langtag` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
-| `transkey` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
-| `str` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `info` | `@LodePNGInfo` | — |
+| `key` | `const_char_ptr` | — |
+| `langtag` | `const_char_ptr` | — |
+| `transkey` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_add_itext ( LodePNGInfo * info , const char * key , const char * langtag , const char * transkey , const char * str )
@@ -25,9 +27,9 @@ unsigned lodepng_add_itext ( LodePNGInfo * info , const char * key , const char 
 
 отодвинуть тексты 4 чанка 1 сразу
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_add_itext`](../image.lm2#L64229):**
+**Форма вызова [`lodepng_add_itext`](../image.lm2#L72197):**
 
 ```lm2
 image\lodepng\lodepng_add_itext(input_info input_key input_langtag input_transkey input_str)
@@ -45,9 +47,11 @@ image\lodepng\lodepng_add_itext(input_info input_key input_langtag input_transke
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.LodePNGInfo` | — |
-| `key` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
-| `str` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `info` | `@LodePNGInfo` | — |
+| `key` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_add_text ( LodePNGInfo * info , const char * key , const char * str )
@@ -55,9 +59,9 @@ unsigned lodepng_add_text ( LodePNGInfo * info , const char * key , const char *
 
 отодвинуть оба текста одновременно
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_add_text`](../image.lm2#L64244):**
+**Форма вызова [`lodepng_add_text`](../image.lm2#L72178):**
 
 ```lm2
 image\lodepng\lodepng_add_text(input_info input_key input_str)
@@ -75,7 +79,9 @@ image\lodepng\lodepng_add_text(input_info input_key input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
+| `info` | `@const_LodePNGColorMode` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_can_have_alpha ( const LodePNGColorMode * info )
@@ -83,9 +89,9 @@ unsigned lodepng_can_have_alpha ( const LodePNGColorMode * info )
 
 Проверьте, указывает ли данная информация о цвете на возможность наличия непрозрачных пикселей в изображении PNG. Возвращает true, если изображение может иметь полупрозрачные или невидимые пиксели (оно все равно будет непрозрачным, если такие пиксели не используются). Возвращает false, если изображение может иметь только непрозрачные пиксели. Более подробно, он возвращает true только в том случае, если это type цвета с альфа-каналом или палитра с непрозрачными значениями, или если "key_defined" имеет значение true.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_can_have_alpha`](../image.lm2#L63525):**
+**Форма вызова [`lodepng_can_have_alpha`](../image.lm2#L72819):**
 
 ```lm2
 image\lodepng\lodepng_can_have_alpha(input_info)
@@ -103,7 +109,9 @@ image\lodepng\lodepng_can_have_alpha(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `chunk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `uchar`.
 
 ```c
 unsigned char lodepng_chunk_ancillary ( const unsigned char * chunk )
@@ -111,9 +119,9 @@ unsigned char lodepng_chunk_ancillary ( const unsigned char * chunk )
 
 0: это один из критических type блоков, 1: это вспомогательный блок (см. стандарт PNG).
 
-**Native result:** `unsigned char`.
+**Нативный результат:** `unsigned char`.
 
-**Форма вызова [`lodepng_chunk_ancillary`](../image.lm2#L63594):**
+**Форма вызова [`lodepng_chunk_ancillary`](../image.lm2#L71952):**
 
 ```lm2
 image\lodepng\lodepng_chunk_ancillary(input_chunk)
@@ -131,9 +139,11 @@ image\lodepng\lodepng_chunk_ancillary(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `out` | `@@uchar` | — |
 | `outsize` | `@size_t` | — |
-| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `chunk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_chunk_append ( unsigned char * * out , size_t * outsize , const unsigned char * chunk )
@@ -141,9 +151,9 @@ unsigned lodepng_chunk_append ( unsigned char * * out , size_t * outsize , const
 
 Добавляет фрагмент к данным на выходе. Данный чанк уже должен иметь заголовок чанка. Переменная out и outsize обновляются, чтобы отразить новый перераспределенный buffer. Возвращает error code (0, если все прошло нормально)
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_chunk_append`](../image.lm2#L63938):**
+**Форма вызова [`lodepng_chunk_append`](../image.lm2#L72307):**
 
 ```lm2
 image\lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
@@ -161,7 +171,9 @@ image\lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `chunk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_chunk_check_crc ( const unsigned char * chunk )
@@ -169,9 +181,9 @@ unsigned lodepng_chunk_check_crc ( const unsigned char * chunk )
 
 возвращает 0, если crc правильный, 1, если он неправильный (0 для OK, как обычно!)
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_chunk_check_crc`](../image.lm2#L63616):**
+**Форма вызова [`lodepng_chunk_check_crc`](../image.lm2#L71974):**
 
 ```lm2
 image\lodepng\lodepng_chunk_check_crc(input_chunk)
@@ -189,11 +201,13 @@ image\lodepng\lodepng_chunk_check_crc(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `out` | `@@uchar` | — |
 | `outsize` | `@size_t` | — |
 | `length` | `size_t` | — |
-| `type` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
-| `data` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `type` | `const_char_ptr` | — |
+| `data` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_chunk_create ( unsigned char * * out , size_t * outsize , size_t length , const char * type , const unsigned char * data )
@@ -201,9 +215,9 @@ unsigned lodepng_chunk_create ( unsigned char * * out , size_t * outsize , size_
 
 Добавляет новый фрагмент в out. Добавляемый фрагмент задается путем отдельного указания его длины, type и данных. type представляет собой буквенную string 4. Переменная out и outsize обновляются, чтобы отразить новый перераспределенный buffer. Возвращает error code (0, если все прошло нормально)
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_chunk_create`](../image.lm2#L64019):**
+**Форма вызова [`lodepng_chunk_create`](../image.lm2#L72466):**
 
 ```lm2
 image\lodepng\lodepng_chunk_create(input_out input_outsize input_length input_type input_data)
@@ -221,7 +235,9 @@ image\lodepng\lodepng_chunk_create(input_out input_outsize input_length input_ty
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
+| `chunk` | `@uchar` | — |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 unsigned char * lodepng_chunk_data ( unsigned char * chunk )
@@ -229,9 +245,9 @@ unsigned char * lodepng_chunk_data ( unsigned char * chunk )
 
 получить pointer на данные фрагмента, где входные данные указывают на заголовок фрагмента
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_data`](../image.lm2#L63649):**
+**Форма вызова [`lodepng_chunk_data`](../image.lm2#L72868):**
 
 ```lm2
 image\lodepng\lodepng_chunk_data(input_chunk)
@@ -249,15 +265,17 @@ image\lodepng\lodepng_chunk_data(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `chunk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `const_uchar_ptr`.
 
 ```c
 const unsigned char * lodepng_chunk_data_const ( const unsigned char * chunk )
 ```
 
-**Native result:** `const unsigned char *`.
+**Нативный результат:** `const unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_data_const`](../image.lm2#L63584):**
+**Форма вызова [`lodepng_chunk_data_const`](../image.lm2#L71931):**
 
 ```lm2
 image\lodepng\lodepng_chunk_data_const(input_chunk)
@@ -277,9 +295,11 @@ image\lodepng\lodepng_chunk_data_const(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
-| `end` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
-| `type` | `c.lmx_graphics_lodepng_readonly_char_5_a00c0eb4df` | — |
+| `chunk` | `@uchar` | — |
+| `end` | `@uchar` | — |
+| `type` | `const_char_array_5_parameter` | — |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 unsigned char * lodepng_chunk_find ( unsigned char * chunk , unsigned char * end , const char type [ 5 ] )
@@ -287,9 +307,9 @@ unsigned char * lodepng_chunk_find ( unsigned char * chunk , unsigned char * end
 
 Находит первый чанк заданного type в диапазоне [chunk, end) или возвращает NULL, если не найден.
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_find`](../image.lm2#L63803):**
+**Форма вызова [`lodepng_chunk_find`](../image.lm2#L72631):**
 
 ```lm2
 image\lodepng\lodepng_chunk_find(input_chunk input_end input_type)
@@ -307,17 +327,19 @@ image\lodepng\lodepng_chunk_find(input_chunk input_end input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
-| `end` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
-| `type` | `c.lmx_graphics_lodepng_readonly_char_5_a00c0eb4df` | — |
+| `chunk` | `const_uchar_ptr` | — |
+| `end` | `const_uchar_ptr` | — |
+| `type` | `const_char_array_5_parameter` | — |
+
+**Тип результата LMX:** `const_uchar_ptr`.
 
 ```c
 const unsigned char * lodepng_chunk_find_const ( const unsigned char * chunk , const unsigned char * end , const char type [ 5 ] )
 ```
 
-**Native result:** `const unsigned char *`.
+**Нативный результат:** `const unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_find_const`](../image.lm2#L63758):**
+**Форма вызова [`lodepng_chunk_find_const`](../image.lm2#L72081):**
 
 ```lm2
 image\lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
@@ -337,7 +359,7 @@ image\lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
+| `chunk` | `@uchar` | — |
 
 ```c
 void lodepng_chunk_generate_crc ( unsigned char * chunk )
@@ -345,9 +367,9 @@ void lodepng_chunk_generate_crc ( unsigned char * chunk )
 
 генерирует правильный CRC из данных и помещает его в последние byte 4 чанка
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_chunk_generate_crc`](../image.lm2#L63658):**
+**Форма вызова [`lodepng_chunk_generate_crc`](../image.lm2#L72892):**
 
 ```lm2
 image\lodepng\lodepng_chunk_generate_crc(input_chunk)
@@ -365,7 +387,9 @@ image\lodepng\lodepng_chunk_generate_crc(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `chunk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_chunk_length ( const unsigned char * chunk )
@@ -373,9 +397,9 @@ unsigned lodepng_chunk_length ( const unsigned char * chunk )
 
 Получает длину данных фрагмента. Общая длина чанка на 12 byte больше. Для чтения должно быть не менее 4 byte. Если значение результата слишком велико, возможно, это поврежденные данные.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_chunk_length`](../image.lm2#L63623):**
+**Форма вызова [`lodepng_chunk_length`](../image.lm2#L71981):**
 
 ```lm2
 image\lodepng\lodepng_chunk_length(input_chunk)
@@ -393,8 +417,10 @@ image\lodepng\lodepng_chunk_length(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
-| `end` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
+| `chunk` | `@uchar` | — |
+| `end` | `@uchar` | — |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 unsigned char * lodepng_chunk_next ( unsigned char * chunk , unsigned char * end )
@@ -402,9 +428,9 @@ unsigned char * lodepng_chunk_next ( unsigned char * chunk , unsigned char * end
 
 Итерация к следующим фрагментам: позволяет перебирать все фрагменты файла PNG. Ввод должен находиться в начале фрагмента (результат предыдущего вызова lodepng_chunk_next или 8-го byte файла PNG, в котором всегда есть первый фрагмент) или, альтернативно, может указывать на первый byte файла PNG (который является не фрагментом, а магическим заголовком, function затем пропустит его и вернет первый реальный фрагмент). Выводит pointer на начало следующего фрагмента или на конец файла или за его пределами, если после этого фрагмента больше нет или, возможно, если фрагмент поврежден. Запустите этот процесс с 8-го byte файла PNG. В неповрежденном файле PNG последний фрагмент должен иметь имя "IEND".
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_next`](../image.lm2#L63639):**
+**Форма вызова [`lodepng_chunk_next`](../image.lm2#L72883):**
 
 ```lm2
 image\lodepng\lodepng_chunk_next(input_chunk input_end)
@@ -422,16 +448,18 @@ image\lodepng\lodepng_chunk_next(input_chunk input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
-| `end` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `chunk` | `const_uchar_ptr` | — |
+| `end` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `const_uchar_ptr`.
 
 ```c
 const unsigned char * lodepng_chunk_next_const ( const unsigned char * chunk , const unsigned char * end )
 ```
 
-**Native result:** `const unsigned char *`.
+**Нативный результат:** `const unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_next_const`](../image.lm2#L63575):**
+**Форма вызова [`lodepng_chunk_next_const`](../image.lm2#L71942):**
 
 ```lm2
 image\lodepng\lodepng_chunk_next_const(input_chunk input_end)
@@ -451,7 +479,9 @@ image\lodepng\lodepng_chunk_next_const(input_chunk input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `chunk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `uchar`.
 
 ```c
 unsigned char lodepng_chunk_private ( const unsigned char * chunk )
@@ -459,9 +489,9 @@ unsigned char lodepng_chunk_private ( const unsigned char * chunk )
 
 0: общедоступный, 1: частный (см. стандарт PNG)
 
-**Native result:** `unsigned char`.
+**Нативный результат:** `unsigned char`.
 
-**Форма вызова [`lodepng_chunk_private`](../image.lm2#L63600):**
+**Форма вызова [`lodepng_chunk_private`](../image.lm2#L71958):**
 
 ```lm2
 image\lodepng\lodepng_chunk_private(input_chunk)
@@ -479,7 +509,9 @@ image\lodepng\lodepng_chunk_private(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `chunk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `uchar`.
 
 ```c
 unsigned char lodepng_chunk_safetocopy ( const unsigned char * chunk )
@@ -487,9 +519,9 @@ unsigned char lodepng_chunk_safetocopy ( const unsigned char * chunk )
 
 0: копировать чанк небезопасно, 1: копировать чанк безопасно (см. стандарт PNG).
 
-**Native result:** `unsigned char`.
+**Нативный результат:** `unsigned char`.
 
-**Форма вызова [`lodepng_chunk_safetocopy`](../image.lm2#L63606):**
+**Форма вызова [`lodepng_chunk_safetocopy`](../image.lm2#L71964):**
 
 ```lm2
 image\lodepng\lodepng_chunk_safetocopy(input_chunk)
@@ -507,8 +539,8 @@ image\lodepng\lodepng_chunk_safetocopy(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.lmx_graphics_lodepng_char_5_772ae93192` | — |
-| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `type` | `char_array_5_parameter` | — |
+| `chunk` | `const_uchar_ptr` | — |
 
 ```c
 void lodepng_chunk_type ( char type [ 5 ] , const unsigned char * chunk )
@@ -516,9 +548,9 @@ void lodepng_chunk_type ( char type [ 5 ] , const unsigned char * chunk )
 
 помещает type byte 4 в string, завершающуюся нулем
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_chunk_type`](../image.lm2#L63683):**
+**Форма вызова [`lodepng_chunk_type`](../image.lm2#L72006):**
 
 ```lm2
 image\lodepng\lodepng_chunk_type(input_type input_chunk)
@@ -536,8 +568,10 @@ image\lodepng\lodepng_chunk_type(input_type input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
-| `type` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `chunk` | `const_uchar_ptr` | — |
+| `type` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `uchar`.
 
 ```c
 unsigned char lodepng_chunk_type_equals ( const unsigned char * chunk , const char * type )
@@ -545,9 +579,9 @@ unsigned char lodepng_chunk_type_equals ( const unsigned char * chunk , const ch
 
 проверьте, является ли type заданным type
 
-**Native result:** `unsigned char`.
+**Нативный результат:** `unsigned char`.
 
-**Форма вызова [`lodepng_chunk_type_equals`](../image.lm2#L63744):**
+**Форма вызова [`lodepng_chunk_type_equals`](../image.lm2#L72067):**
 
 ```lm2
 image\lodepng\lodepng_chunk_type_equals(input_chunk input_type)
@@ -565,7 +599,7 @@ image\lodepng\lodepng_chunk_type_equals(input_chunk input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | — |
 
 ```c
 void lodepng_clear_exif ( LodePNGInfo * info )
@@ -573,9 +607,9 @@ void lodepng_clear_exif ( LodePNGInfo * info )
 
 используйте это, чтобы снова очистить метаданные exif после того, как вы их заполнили
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_clear_exif`](../image.lm2#L64436):**
+**Форма вызова [`lodepng_clear_exif`](../image.lm2#L72759):**
 
 ```lm2
 image\lodepng\lodepng_clear_exif(input_info)
@@ -593,7 +627,7 @@ image\lodepng\lodepng_clear_exif(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | — |
 
 ```c
 void lodepng_clear_icc ( LodePNGInfo * info )
@@ -601,9 +635,9 @@ void lodepng_clear_icc ( LodePNGInfo * info )
 
 используйте это, чтобы снова очистить профиль после его заполнения
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_clear_icc`](../image.lm2#L64442):**
+**Форма вызова [`lodepng_clear_icc`](../image.lm2#L72765):**
 
 ```lm2
 image\lodepng\lodepng_clear_icc(input_info)
@@ -621,7 +655,7 @@ image\lodepng\lodepng_clear_icc(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | — |
 
 ```c
 void lodepng_clear_itext ( LodePNGInfo * info )
@@ -629,9 +663,9 @@ void lodepng_clear_itext ( LodePNGInfo * info )
 
 используйте это, чтобы снова очистить itexts после того, как вы их заполнили
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_clear_itext`](../image.lm2#L64448):**
+**Форма вызова [`lodepng_clear_itext`](../image.lm2#L72771):**
 
 ```lm2
 image\lodepng\lodepng_clear_itext(input_info)
@@ -649,7 +683,7 @@ image\lodepng\lodepng_clear_itext(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | — |
 
 ```c
 void lodepng_clear_text ( LodePNGInfo * info )
@@ -657,9 +691,9 @@ void lodepng_clear_text ( LodePNGInfo * info )
 
 используйте это, чтобы снова очистить тексты после их заполнения
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_clear_text`](../image.lm2#L64454):**
+**Форма вызова [`lodepng_clear_text`](../image.lm2#L72777):**
 
 ```lm2
 image\lodepng\lodepng_clear_text(input_info)
@@ -677,15 +711,15 @@ image\lodepng\lodepng_clear_text(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.LodePNGColorMode` | — |
+| `info` | `@LodePNGColorMode` | — |
 
 ```c
 void lodepng_color_mode_cleanup ( LodePNGColorMode * info )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_color_mode_cleanup`](../image.lm2#L64370):**
+**Форма вызова [`lodepng_color_mode_cleanup`](../image.lm2#L72693):**
 
 ```lm2
 image\lodepng\lodepng_color_mode_cleanup(input_info)
@@ -705,8 +739,10 @@ image\lodepng\lodepng_color_mode_cleanup(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.LodePNGColorMode` | — |
-| `source` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
+| `dest` | `@LodePNGColorMode` | — |
+| `source` | `@const_LodePNGColorMode` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_color_mode_copy ( LodePNGColorMode * dest , const LodePNGColorMode * source )
@@ -714,9 +750,9 @@ unsigned lodepng_color_mode_copy ( LodePNGColorMode * dest , const LodePNGColorM
 
 return value — это error code (0 означает отсутствие ошибки)
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_color_mode_copy`](../image.lm2#L64158):**
+**Форма вызова [`lodepng_color_mode_copy`](../image.lm2#L72124):**
 
 ```lm2
 image\lodepng\lodepng_color_mode_copy(input_dest input_source)
@@ -734,7 +770,7 @@ image\lodepng\lodepng_color_mode_copy(input_dest input_source)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.LodePNGColorMode` | — |
+| `info` | `@LodePNGColorMode` | — |
 
 ```c
 void lodepng_color_mode_init ( LodePNGColorMode * info )
@@ -742,9 +778,9 @@ void lodepng_color_mode_init ( LodePNGColorMode * info )
 
 function инициализации, очистки и копирования для использования с этой структурой
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_color_mode_init`](../image.lm2#L64376):**
+**Форма вызова [`lodepng_color_mode_init`](../image.lm2#L72699):**
 
 ```lm2
 image\lodepng\lodepng_color_mode_init(input_info)
@@ -762,8 +798,10 @@ image\lodepng\lodepng_color_mode_init(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `colortype` | `c.LodePNGColorType` | — |
-| `bitdepth` | `unsigned` | — |
+| `colortype` | `LodePNGColorType` | — |
+| `bitdepth` | `uint` | — |
+
+**Тип результата LMX:** `LodePNGColorMode`.
 
 ```c
 LodePNGColorMode lodepng_color_mode_make ( LodePNGColorType colortype , unsigned bitdepth )
@@ -771,9 +809,9 @@ LodePNGColorMode lodepng_color_mode_make ( LodePNGColorType colortype , unsigned
 
 Создает временный LodePNGColorMode, который не требует очистки (без палитры).
 
-**Native result:** `LodePNGColorMode`.
+**Нативный результат:** `LodePNGColorMode`.
 
-**Форма вызова [`lodepng_color_mode_make`](../image.lm2#L63671):**
+**Форма вызова [`lodepng_color_mode_make`](../image.lm2#L71994):**
 
 ```lm2
 image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
@@ -791,15 +829,15 @@ image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stats` | `@c.LodePNGColorStats` | — |
+| `stats` | `@LodePNGColorStats` | — |
 
 ```c
 void lodepng_color_stats_init ( LodePNGColorStats * stats )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_color_stats_init`](../image.lm2#L64390):**
+**Форма вызова [`lodepng_color_stats_init`](../image.lm2#L72713):**
 
 ```lm2
 image\lodepng\lodepng_color_stats_init(input_stats)
@@ -819,15 +857,15 @@ image\lodepng\lodepng_color_stats_init(input_stats)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `settings` | `@c.LodePNGCompressSettings` | — |
+| `settings` | `@LodePNGCompressSettings` | — |
 
 ```c
 void lodepng_compress_settings_init ( LodePNGCompressSettings * settings )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_compress_settings_init`](../image.lm2#L64399):**
+**Форма вызова [`lodepng_compress_settings_init`](../image.lm2#L72722):**
 
 ```lm2
 image\lodepng\lodepng_compress_settings_init(input_settings)
@@ -847,11 +885,13 @@ image\lodepng\lodepng_compress_settings_init(input_settings)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stats` | `@c.LodePNGColorStats` | — |
-| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
-| `w` | `unsigned` | — |
-| `h` | `unsigned` | — |
-| `mode_in` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
+| `stats` | `@LodePNGColorStats` | — |
+| `image` | `const_uchar_ptr` | — |
+| `w` | `uint` | — |
+| `h` | `uint` | — |
+| `mode_in` | `@const_LodePNGColorMode` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_compute_color_stats ( LodePNGColorStats * stats , const unsigned char * image , unsigned w , unsigned h , const LodePNGColorMode * mode_in )
@@ -859,9 +899,9 @@ unsigned lodepng_compute_color_stats ( LodePNGColorStats * stats , const unsigne
 
 Получите LodePNGColorStats изображения. Статистика уже должна быть запущена. Возвращает error code (например, сбой выделения) или 0, если все в порядке.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_compute_color_stats`](../image.lm2#L64197):**
+**Форма вызова [`lodepng_compute_color_stats`](../image.lm2#L72163):**
 
 ```lm2
 image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_h input_mode_in)
@@ -879,12 +919,14 @@ image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
-| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
-| `mode_out` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
-| `mode_in` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
-| `w` | `unsigned` | — |
-| `h` | `unsigned` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `mode_out` | `@const_LodePNGColorMode` | — |
+| `mode_in` | `@const_LodePNGColorMode` | — |
+| `w` | `uint` | — |
+| `h` | `uint` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_convert ( unsigned char * out , const unsigned char * in , const LodePNGColorMode * mode_out , const LodePNGColorMode * mode_in , unsigned w , unsigned h )
@@ -892,9 +934,9 @@ unsigned lodepng_convert ( unsigned char * out , const unsigned char * in , cons
 
 Преобразует необработанный buffer из одного type цвета в другой type цвета на основе структур LodePNGColorMode для описания type входного и выходного цвета. См. справочное руководство в конце этого заголовочного файла, чтобы узнать, какие преобразования цветов поддерживаются. return value = error code LodePNG (0, если все прошло нормально, ошибка, если преобразование не поддерживается). Выходной buffer должен иметь размер (w * h * bpp + 7) / 8, , где bpp — это количество bit на пиксель выходного цветового type (lodepng_get_bpp). Для изображений < 8 bpp в конце не должно быть bit заполнения. Для 16-bit на цвет канала используется format с прямым порядком байтов, как это делает PNG. return value — это error code LodePNG.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_convert`](../image.lm2#L63827):**
+**Форма вызова [`lodepng_convert`](../image.lm2#L72616):**
 
 ```lm2
 image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
@@ -912,8 +954,10 @@ image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `buf` | `const_uchar_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_crc32 ( const unsigned char * buf , size_t len )
@@ -921,9 +965,9 @@ unsigned lodepng_crc32 ( const unsigned char * buf , size_t len )
 
 Вычислить CRC32 buffer
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_crc32`](../image.lm2#L63788):**
+**Форма вызова [`lodepng_crc32`](../image.lm2#L72094):**
 
 ```lm2
 image\lodepng\lodepng_crc32(input_buf input_len)
@@ -941,12 +985,14 @@ image\lodepng\lodepng_crc32(input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
-| `w` | `@unsigned` | — |
-| `h` | `@unsigned` | — |
-| `state` | `@c.LodePNGState` | — |
-| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `out` | `@@uchar` | — |
+| `w` | `@uint` | — |
+| `h` | `@uint` | — |
+| `state` | `@LodePNGState` | — |
+| `in` | `const_uchar_ptr` | — |
 | `insize` | `size_t` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_decode ( unsigned char * * out , unsigned * w , unsigned * h , LodePNGState * state , const unsigned char * in , size_t insize )
@@ -954,7 +1000,7 @@ unsigned lodepng_decode ( unsigned char * * out , unsigned * w , unsigned * h , 
 
 То же, что lodepng_decode_memory, но использует LodePNGState, чтобы разрешить пользовательские настройки и получить гораздо больше информации об изображении PNG и цветовом режиме.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
 **Фрагмент исходного примера:**
 
@@ -976,7 +1022,7 @@ free(png);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова [`lodepng_decode`](../image.lm2#L64097):**
+**Форма вызова [`lodepng_decode`](../image.lm2#L72592):**
 
 ```lm2
 image\lodepng\lodepng_decode(input_out input_w input_h input_state input_in input_insize)
@@ -994,11 +1040,13 @@ image\lodepng\lodepng_decode(input_out input_w input_h input_state input_in inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
-| `w` | `@unsigned` | — |
-| `h` | `@unsigned` | — |
-| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `out` | `@@uchar` | — |
+| `w` | `@uint` | — |
+| `h` | `@uint` | — |
+| `in` | `const_uchar_ptr` | — |
 | `insize` | `size_t` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_decode24 ( unsigned char * * out , unsigned * w , unsigned * h , const unsigned char * in , size_t insize )
@@ -1006,9 +1054,9 @@ unsigned lodepng_decode24 ( unsigned char * * out , unsigned * w , unsigned * h 
 
 То же, что lodepng_decode_memory, но всегда декодирует в 24-битное необработанное изображение RGB.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_decode24`](../image.lm2#L64065):**
+**Форма вызова [`lodepng_decode24`](../image.lm2#L72533):**
 
 ```lm2
 image\lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
@@ -1026,10 +1074,12 @@ image\lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
-| `w` | `@unsigned` | — |
-| `h` | `@unsigned` | — |
-| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `out` | `@@uchar` | — |
+| `w` | `@uint` | — |
+| `h` | `@uint` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_decode24_file ( unsigned char * * out , unsigned * w , unsigned * h , const char * filename )
@@ -1039,9 +1089,9 @@ unsigned lodepng_decode24_file ( unsigned char * * out , unsigned * w , unsigned
 
 Примечание. Имена файлов с широкими символами не поддерживаются. Для обработки таких файлов и декодирования в memory можно использовать внешний method.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_decode24_file`](../image.lm2#L64136):**
+**Форма вызова [`lodepng_decode24_file`](../image.lm2#L72483):**
 
 ```lm2
 image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
@@ -1059,11 +1109,13 @@ image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
-| `w` | `@unsigned` | — |
-| `h` | `@unsigned` | — |
-| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `out` | `@@uchar` | — |
+| `w` | `@uint` | — |
+| `h` | `@uint` | — |
+| `in` | `const_uchar_ptr` | — |
 | `insize` | `size_t` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_decode32 ( unsigned char * * out , unsigned * w , unsigned * h , const unsigned char * in , size_t insize )
@@ -1071,7 +1123,7 @@ unsigned lodepng_decode32 ( unsigned char * * out , unsigned * w , unsigned * h 
 
 То же, что lodepng_decode_memory, но всегда декодирует в 32-битное необработанное изображение RGBA.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
 **Фрагмент исходного примера:**
 
@@ -1093,7 +1145,7 @@ free(image);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова [`lodepng_decode32`](../image.lm2#L64075):**
+**Форма вызова [`lodepng_decode32`](../image.lm2#L72543):**
 
 ```lm2
 image\lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
@@ -1111,10 +1163,12 @@ image\lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
-| `w` | `@unsigned` | — |
-| `h` | `@unsigned` | — |
-| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `out` | `@@uchar` | — |
+| `w` | `@uint` | — |
+| `h` | `@uint` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_decode32_file ( unsigned char * * out , unsigned * w , unsigned * h , const char * filename )
@@ -1124,7 +1178,7 @@ unsigned lodepng_decode32_file ( unsigned char * * out , unsigned * w , unsigned
 
 Примечание. Имена файлов с широкими символами не поддерживаются. Для обработки таких файлов и декодирования в memory можно использовать внешний method.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
 **Фрагмент исходного примера:**
 
@@ -1146,7 +1200,7 @@ void decodeOneStep(const char* filename) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова [`lodepng_decode32_file`](../image.lm2#L64145):**
+**Форма вызова [`lodepng_decode32_file`](../image.lm2#L72492):**
 
 ```lm2
 image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
@@ -1164,12 +1218,14 @@ image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
-| `w` | `@unsigned` | — |
-| `h` | `@unsigned` | — |
-| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
-| `colortype` | `c.LodePNGColorType` | — |
-| `bitdepth` | `unsigned` | — |
+| `out` | `@@uchar` | — |
+| `w` | `@uint` | — |
+| `h` | `@uint` | — |
+| `filename` | `const_char_ptr` | — |
+| `colortype` | `LodePNGColorType` | — |
+| `bitdepth` | `uint` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_decode_file ( unsigned char * * out , unsigned * w , unsigned * h , const char * filename , LodePNGColorType colortype , unsigned bitdepth )
@@ -1179,9 +1235,9 @@ unsigned lodepng_decode_file ( unsigned char * * out , unsigned * w , unsigned *
 
 Примечание. Имена файлов с широкими символами не поддерживаются. Для обработки таких файлов и декодирования в memory можно использовать внешний method.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_decode_file`](../image.lm2#L64119):**
+**Форма вызова [`lodepng_decode_file`](../image.lm2#L72514):**
 
 ```lm2
 image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input_colortype input_bitdepth)
@@ -1199,13 +1255,15 @@ image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | Выходной parameter. pointer на buffer, который будет содержать необработанные данные пикселей. |
-| `w` | `@unsigned` | Выходной parameter. pointer ширины пиксельных данных. |
-| `h` | `@unsigned` | Выходной parameter. pointer высоты пиксельных данных. |
-| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | buffer memory с файлом PNG. |
+| `out` | `@@uchar` | Выходной parameter. pointer на buffer, который будет содержать необработанные данные пикселей. |
+| `w` | `@uint` | Выходной parameter. pointer ширины пиксельных данных. |
+| `h` | `@uint` | Выходной parameter. pointer высоты пиксельных данных. |
+| `in` | `const_uchar_ptr` | buffer memory с файлом PNG. |
 | `insize` | `size_t` | размер входного buffer. |
-| `colortype` | `c.LodePNGColorType` | желаемый type цвета для выходного необработанного изображения. См. объяснение цветовых type PNG. |
-| `bitdepth` | `unsigned` | желаемую разрядность выходного необработанного изображения. См. объяснение цветовых type PNG. |
+| `colortype` | `LodePNGColorType` | желаемый type цвета для выходного необработанного изображения. См. объяснение цветовых type PNG. |
+| `bitdepth` | `uint` | желаемую разрядность выходного необработанного изображения. См. объяснение цветовых type PNG. |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_decode_memory ( unsigned char * * out , unsigned * w , unsigned * h , const unsigned char * in , size_t insize , LodePNGColorType colortype , unsigned bitdepth )
@@ -1215,7 +1273,7 @@ unsigned lodepng_decode_memory ( unsigned char * * out , unsigned * w , unsigned
 
 **Результат:** error code LodePNG (0 означает отсутствие ошибки).
 
-**Форма вызова [`lodepng_decode_memory`](../image.lm2#L64046):**
+**Форма вызова [`lodepng_decode_memory`](../image.lm2#L72570):**
 
 ```lm2
 image\lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_insize input_colortype input_bitdepth)
@@ -1233,15 +1291,15 @@ image\lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_ins
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `settings` | `@c.LodePNGDecoderSettings` | — |
+| `settings` | `@LodePNGDecoderSettings` | — |
 
 ```c
 void lodepng_decoder_settings_init ( LodePNGDecoderSettings * settings )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_decoder_settings_init`](../image.lm2#L64408):**
+**Форма вызова [`lodepng_decoder_settings_init`](../image.lm2#L72731):**
 
 ```lm2
 image\lodepng\lodepng_decoder_settings_init(input_settings)
@@ -1261,15 +1319,15 @@ image\lodepng\lodepng_decoder_settings_init(input_settings)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `settings` | `@c.LodePNGDecompressSettings` | — |
+| `settings` | `@LodePNGDecompressSettings` | — |
 
 ```c
 void lodepng_decompress_settings_init ( LodePNGDecompressSettings * settings )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_decompress_settings_init`](../image.lm2#L64417):**
+**Форма вызова [`lodepng_decompress_settings_init`](../image.lm2#L72740):**
 
 ```lm2
 image\lodepng\lodepng_decompress_settings_init(input_settings)
@@ -1289,11 +1347,13 @@ image\lodepng\lodepng_decompress_settings_init(input_settings)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `out` | `@@uchar` | — |
 | `outsize` | `@size_t` | — |
-| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `in` | `const_uchar_ptr` | — |
 | `insize` | `size_t` | — |
-| `settings` | `c.lmx_graphics_lodepng_readonly_LodePNGCompressSettings_f6880d3949` | — |
+| `settings` | `@const_LodePNGCompressSettings` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_deflate ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGCompressSettings * settings )
@@ -1301,9 +1361,9 @@ unsigned lodepng_deflate ( unsigned char * * out , size_t * outsize , const unsi
 
 Сжать buffer алгоритмом deflate. См. RFC 1951. Выходной buffer необходимо освободить после использования.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_deflate`](../image.lm2#L63957):**
+**Форма вызова [`lodepng_deflate`](../image.lm2#L72326):**
 
 ```lm2
 image\lodepng\lodepng_deflate(input_out input_outsize input_in input_insize input_settings)
@@ -1321,12 +1381,14 @@ image\lodepng\lodepng_deflate(input_out input_outsize input_in input_insize inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `out` | `@@uchar` | — |
 | `outsize` | `@size_t` | — |
-| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
-| `w` | `unsigned` | — |
-| `h` | `unsigned` | — |
-| `state` | `@c.LodePNGState` | — |
+| `image` | `const_uchar_ptr` | — |
+| `w` | `uint` | — |
+| `h` | `uint` | — |
+| `state` | `@LodePNGState` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_encode ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h , LodePNGState * state )
@@ -1334,7 +1396,7 @@ unsigned lodepng_encode ( unsigned char * * out , size_t * outsize , const unsig
 
 Эта function выделяет выходной buffer с помощью стандартного malloc и сохраняет размер в *outsize.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
 **Фрагмент исходного примера:**
 
@@ -1356,7 +1418,7 @@ free(png);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова [`lodepng_encode`](../image.lm2#L63848):**
+**Форма вызова [`lodepng_encode`](../image.lm2#L72445):**
 
 ```lm2
 image\lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h input_state)
@@ -1374,11 +1436,13 @@ image\lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `out` | `@@uchar` | — |
 | `outsize` | `@size_t` | — |
-| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
-| `w` | `unsigned` | — |
-| `h` | `unsigned` | — |
+| `image` | `const_uchar_ptr` | — |
+| `w` | `uint` | — |
+| `h` | `uint` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_encode24 ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h )
@@ -1386,9 +1450,9 @@ unsigned lodepng_encode24 ( unsigned char * * out , size_t * outsize , const uns
 
 То же, что lodepng_encode_memory, но всегда кодирует необработанное изображение 24-bit RGB.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_encode24`](../image.lm2#L63988):**
+**Форма вызова [`lodepng_encode24`](../image.lm2#L72388):**
 
 ```lm2
 image\lodepng\lodepng_encode24(input_out input_outsize input_image input_w input_h)
@@ -1406,10 +1470,12 @@ image\lodepng\lodepng_encode24(input_out input_outsize input_image input_w input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
-| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
-| `w` | `unsigned` | — |
-| `h` | `unsigned` | — |
+| `filename` | `const_char_ptr` | — |
+| `image` | `const_uchar_ptr` | — |
+| `w` | `uint` | — |
+| `h` | `uint` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_encode24_file ( const char * filename , const unsigned char * image , unsigned w , unsigned h )
@@ -1419,9 +1485,9 @@ unsigned lodepng_encode24_file ( const char * filename , const unsigned char * i
 
 Примечание. Имена файлов с широкими символами не поддерживаются. Для обработки таких файлов и кодирования в memory можно использовать внешний method.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_encode24_file`](../image.lm2#L63722):**
+**Форма вызова [`lodepng_encode24_file`](../image.lm2#L72023):**
 
 ```lm2
 image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
@@ -1439,11 +1505,13 @@ image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `out` | `@@uchar` | — |
 | `outsize` | `@size_t` | — |
-| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
-| `w` | `unsigned` | — |
-| `h` | `unsigned` | — |
+| `image` | `const_uchar_ptr` | — |
+| `w` | `uint` | — |
+| `h` | `uint` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_encode32 ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h )
@@ -1451,7 +1519,7 @@ unsigned lodepng_encode32 ( unsigned char * * out , size_t * outsize , const uns
 
 То же, что lodepng_encode_memory, но всегда кодирует необработанное изображение 32-bit RGBA.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
 **Фрагмент исходного примера:**
 
@@ -1473,7 +1541,7 @@ void encodeTwoSteps(const char* filename, const unsigned char* image, unsigned w
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова [`lodepng_encode32`](../image.lm2#L63998):**
+**Форма вызова [`lodepng_encode32`](../image.lm2#L72398):**
 
 ```lm2
 image\lodepng\lodepng_encode32(input_out input_outsize input_image input_w input_h)
@@ -1491,10 +1559,12 @@ image\lodepng\lodepng_encode32(input_out input_outsize input_image input_w input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
-| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
-| `w` | `unsigned` | — |
-| `h` | `unsigned` | — |
+| `filename` | `const_char_ptr` | — |
+| `image` | `const_uchar_ptr` | — |
+| `w` | `uint` | — |
+| `h` | `uint` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_encode32_file ( const char * filename , const unsigned char * image , unsigned w , unsigned h )
@@ -1504,7 +1574,7 @@ unsigned lodepng_encode32_file ( const char * filename , const unsigned char * i
 
 Примечание. Имена файлов с широкими символами не поддерживаются. Для обработки таких файлов и кодирования в memory можно использовать внешний method.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
 **Фрагмент исходного примера:**
 
@@ -1526,7 +1596,7 @@ Example 2
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова [`lodepng_encode32_file`](../image.lm2#L63731):**
+**Форма вызова [`lodepng_encode32_file`](../image.lm2#L72032):**
 
 ```lm2
 image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
@@ -1544,12 +1614,14 @@ image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
-| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
-| `w` | `unsigned` | — |
-| `h` | `unsigned` | — |
-| `colortype` | `c.LodePNGColorType` | — |
-| `bitdepth` | `unsigned` | — |
+| `filename` | `const_char_ptr` | — |
+| `image` | `const_uchar_ptr` | — |
+| `w` | `uint` | — |
+| `h` | `uint` | — |
+| `colortype` | `LodePNGColorType` | — |
+| `bitdepth` | `uint` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_encode_file ( const char * filename , const unsigned char * image , unsigned w , unsigned h , LodePNGColorType colortype , unsigned bitdepth )
@@ -1561,9 +1633,9 @@ unsigned lodepng_encode_file ( const char * filename , const unsigned char * ima
 
 Примечание. Имена файлов с широкими символами не поддерживаются. Для обработки таких файлов и кодирования в memory можно использовать внешний method.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_encode_file`](../image.lm2#L63705):**
+**Форма вызова [`lodepng_encode_file`](../image.lm2#L72054):**
 
 ```lm2
 image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h input_colortype input_bitdepth)
@@ -1581,13 +1653,15 @@ image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | Выходной parameter. pointer на buffer, который будет содержать данные изображения PNG. |
+| `out` | `@@uchar` | Выходной parameter. pointer на buffer, который будет содержать данные изображения PNG. |
 | `outsize` | `@size_t` | Выходной parameter. pointer на размер выходного buffer в byte. |
-| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | Необработанные данные пикселей для кодирования. Размер этого buffer должен быть |
-| `w` | `unsigned` | ширина необработанных пиксельных данных в пикселях. |
-| `h` | `unsigned` | высота необработанных данных пикселей в пикселях. |
-| `colortype` | `c.LodePNGColorType` | type цвета исходного входного изображения. См. объяснение цветовых type PNG. |
-| `bitdepth` | `unsigned` | разрядность исходного входного изображения. См. объяснение цветовых type PNG. |
+| `image` | `const_uchar_ptr` | Необработанные данные пикселей для кодирования. Размер этого buffer должен быть |
+| `w` | `uint` | ширина необработанных пиксельных данных в пикселях. |
+| `h` | `uint` | высота необработанных данных пикселей в пикселях. |
+| `colortype` | `LodePNGColorType` | type цвета исходного входного изображения. См. объяснение цветовых type PNG. |
+| `bitdepth` | `uint` | разрядность исходного входного изображения. См. объяснение цветовых type PNG. |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_encode_memory ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h , LodePNGColorType colortype , unsigned bitdepth )
@@ -1597,7 +1671,7 @@ unsigned lodepng_encode_memory ( unsigned char * * out , size_t * outsize , cons
 
 **Результат:** error code LodePNG (0 означает отсутствие ошибки).
 
-**Форма вызова [`lodepng_encode_memory`](../image.lm2#L63905):**
+**Форма вызова [`lodepng_encode_memory`](../image.lm2#L72424):**
 
 ```lm2
 image\lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w input_h input_colortype input_bitdepth)
@@ -1615,15 +1689,15 @@ image\lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `settings` | `@c.LodePNGEncoderSettings` | — |
+| `settings` | `@LodePNGEncoderSettings` | — |
 
 ```c
 void lodepng_encoder_settings_init ( LodePNGEncoderSettings * settings )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_encoder_settings_init`](../image.lm2#L64426):**
+**Форма вызова [`lodepng_encoder_settings_init`](../image.lm2#L72749):**
 
 ```lm2
 image\lodepng\lodepng_encoder_settings_init(input_settings)
@@ -1643,7 +1717,9 @@ image\lodepng\lodepng_encoder_settings_init(input_settings)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `unsigned` | — |
+| `code` | `uint` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * lodepng_error_text ( unsigned code )
@@ -1651,7 +1727,7 @@ const char * lodepng_error_text ( unsigned code )
 
 Возвращает английское описание числового error code.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
 **Фрагмент исходного примера:**
 
@@ -1673,7 +1749,7 @@ const char * lodepng_error_text ( unsigned code )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова [`lodepng_error_text`](../image.lm2#L64493):**
+**Форма вызова [`lodepng_error_text`](../image.lm2#L72903):**
 
 ```lm2
 image\lodepng\lodepng_error_text(input_code)
@@ -1691,7 +1767,9 @@ image\lodepng\lodepng_error_text(input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
+| `info` | `@const_LodePNGColorMode` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_get_bpp ( const LodePNGColorMode * info )
@@ -1699,9 +1777,9 @@ unsigned lodepng_get_bpp ( const LodePNGColorMode * info )
 
 получить общее количество bit на пиксель на основе типа цвета и глубины цвета в структуре
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_get_bpp`](../image.lm2#L63531):**
+**Форма вызова [`lodepng_get_bpp`](../image.lm2#L72825):**
 
 ```lm2
 image\lodepng\lodepng_get_bpp(input_info)
@@ -1719,7 +1797,9 @@ image\lodepng\lodepng_get_bpp(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
+| `info` | `@const_LodePNGColorMode` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_get_channels ( const LodePNGColorMode * info )
@@ -1727,9 +1807,9 @@ unsigned lodepng_get_channels ( const LodePNGColorMode * info )
 
 получить количество используемых цветовых каналов на основе типа цвета в структуре. Если используется палитра, она считается каналом 1.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_get_channels`](../image.lm2#L63538):**
+**Форма вызова [`lodepng_get_channels`](../image.lm2#L72832):**
 
 ```lm2
 image\lodepng\lodepng_get_channels(input_info)
@@ -1747,9 +1827,11 @@ image\lodepng\lodepng_get_channels(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `w` | `unsigned` | — |
-| `h` | `unsigned` | — |
-| `color` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
+| `w` | `uint` | — |
+| `h` | `uint` | — |
+| `color` | `@const_LodePNGColorMode` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t lodepng_get_raw_size ( unsigned w , unsigned h , const LodePNGColorMode * color )
@@ -1757,9 +1839,9 @@ size_t lodepng_get_raw_size ( unsigned w , unsigned h , const LodePNGColorMode *
 
 Возвращает размер в byte buffer необработанного изображения с заданной шириной, высотой и цветовым режимом.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`lodepng_get_raw_size`](../image.lm2#L64361):**
+**Форма вызова [`lodepng_get_raw_size`](../image.lm2#L72684):**
 
 ```lm2
 image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
@@ -1777,7 +1859,9 @@ image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
+| `info` | `@const_LodePNGColorMode` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_has_palette_alpha ( const LodePNGColorMode * info )
@@ -1785,9 +1869,9 @@ unsigned lodepng_has_palette_alpha ( const LodePNGColorMode * info )
 
 возвращает true только в том случае, если существует палитра и в палитре есть значение с альфа < 255. Просматривает палитру, чтобы проверить это.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_has_palette_alpha`](../image.lm2#L63545):**
+**Форма вызова [`lodepng_has_palette_alpha`](../image.lm2#L72839):**
 
 ```lm2
 image\lodepng\lodepng_has_palette_alpha(input_info)
@@ -1805,10 +1889,12 @@ image\lodepng\lodepng_has_palette_alpha(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lengths` | `@unsigned` | — |
-| `frequencies` | `c.lmx_graphics_lodepng_readonly_unsigned_ebbc2ecefa` | — |
+| `lengths` | `@uint` | — |
+| `frequencies` | `const_uint_ptr` | — |
 | `numcodes` | `size_t` | — |
-| `maxbitlen` | `unsigned` | — |
+| `maxbitlen` | `uint` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_huffman_code_lengths ( unsigned * lengths , const unsigned * frequencies , size_t numcodes , unsigned maxbitlen )
@@ -1816,9 +1902,9 @@ unsigned lodepng_huffman_code_lengths ( unsigned * lengths , const unsigned * fr
 
 Найдите ограниченный по длине код Хаффмана для заданных частот. Эта function присутствует в общедоступном интерфейсе только для тестов, она используется внутри lodepng_deflate.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_huffman_code_lengths`](../image.lm2#L64326):**
+**Форма вызова [`lodepng_huffman_code_lengths`](../image.lm2#L72649):**
 
 ```lm2
 image\lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input_numcodes input_maxbitlen)
@@ -1836,11 +1922,13 @@ image\lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `out` | `@@uchar` | — |
 | `outsize` | `@size_t` | — |
-| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `in` | `const_uchar_ptr` | — |
 | `insize` | `size_t` | — |
-| `settings` | `c.lmx_graphics_lodepng_readonly_LodePNGDecompressSettings_732d886774` | — |
+| `settings` | `@const_LodePNGDecompressSettings` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_inflate ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGDecompressSettings * settings )
@@ -1848,9 +1936,9 @@ unsigned lodepng_inflate ( unsigned char * * out , size_t * outsize , const unsi
 
 Раздуть buffer. Накачивание — это этап декомпрессии сдувания. После использования buffer должен быть освобожден.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_inflate`](../image.lm2#L63867):**
+**Форма вызова [`lodepng_inflate`](../image.lm2#L72357):**
 
 ```lm2
 image\lodepng\lodepng_inflate(input_out input_outsize input_in input_insize input_settings)
@@ -1868,7 +1956,7 @@ image\lodepng\lodepng_inflate(input_out input_outsize input_in input_insize inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | — |
 
 ```c
 void lodepng_info_cleanup ( LodePNGInfo * info )
@@ -1876,9 +1964,9 @@ void lodepng_info_cleanup ( LodePNGInfo * info )
 
 разрушает LodePNGInfo и переводит его в недопустимое состояние, снова требуя lodepng_info_init перед повторным использованием
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_info_cleanup`](../image.lm2#L64460):**
+**Форма вызова [`lodepng_info_cleanup`](../image.lm2#L72783):**
 
 ```lm2
 image\lodepng\lodepng_info_cleanup(input_info)
@@ -1896,8 +1984,10 @@ image\lodepng\lodepng_info_cleanup(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.LodePNGInfo` | — |
-| `source` | `c.lmx_graphics_lodepng_readonly_LodePNGInfo_fe27752eca` | — |
+| `dest` | `@LodePNGInfo` | — |
+| `source` | `@const_LodePNGInfo` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_info_copy ( LodePNGInfo * dest , const LodePNGInfo * source )
@@ -1905,9 +1995,9 @@ unsigned lodepng_info_copy ( LodePNGInfo * dest , const LodePNGInfo * source )
 
 return value — это error code (0 означает отсутствие ошибки)
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_info_copy`](../image.lm2#L64210):**
+**Форма вызова [`lodepng_info_copy`](../image.lm2#L72242):**
 
 ```lm2
 image\lodepng\lodepng_info_copy(input_dest input_source)
@@ -1925,7 +2015,7 @@ image\lodepng\lodepng_info_copy(input_dest input_source)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.LodePNGInfo` | — |
+| `info` | `@LodePNGInfo` | — |
 
 ```c
 void lodepng_info_init ( LodePNGInfo * info )
@@ -1933,9 +2023,9 @@ void lodepng_info_init ( LodePNGInfo * info )
 
 function инициализации, очистки и копирования для использования с этой структурой
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_info_init`](../image.lm2#L64466):**
+**Форма вызова [`lodepng_info_init`](../image.lm2#L72789):**
 
 ```lm2
 image\lodepng\lodepng_info_init(input_info)
@@ -1953,11 +2043,13 @@ image\lodepng\lodepng_info_init(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `w` | `@unsigned` | — |
-| `h` | `@unsigned` | — |
-| `state` | `@c.LodePNGState` | — |
-| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `w` | `@uint` | — |
+| `h` | `@uint` | — |
+| `state` | `@LodePNGState` | — |
+| `in` | `const_uchar_ptr` | — |
 | `insize` | `size_t` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_inspect ( unsigned * w , unsigned * h , LodePNGState * state , const unsigned char * in , size_t insize )
@@ -1965,9 +2057,9 @@ unsigned lodepng_inspect ( unsigned * w , unsigned * h , LodePNGState * state , 
 
 Прочтите заголовок PNG, но не сами данные. Это возвращает только ту информацию, которая находится в фрагменте IHDR PNG, например ширину, высоту и type цвета. Информация помещается в field info_png LodePNGState.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_inspect`](../image.lm2#L64346):**
+**Форма вызова [`lodepng_inspect`](../image.lm2#L72669):**
 
 ```lm2
 image\lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
@@ -1985,10 +2077,12 @@ image\lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.LodePNGState` | — |
+| `state` | `@LodePNGState` | — |
 | `pos` | `size_t` | — |
-| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `in` | `const_uchar_ptr` | — |
 | `insize` | `size_t` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_inspect_chunk ( LodePNGState * state , size_t pos , const unsigned char * in , size_t insize )
@@ -1996,9 +2090,9 @@ unsigned lodepng_inspect_chunk ( LodePNGState * state , size_t pos , const unsig
 
 Считывает один фрагмент метаданных (кроме IHDR, который обрабатывается lodepng_inspect) файла PNG и выводит прочитанное в состоянии. Возвращает error code в случае сбоя. Сначала используйте lodepng_inspect с новым состоянием, а затем, например. lodepng_chunk_find_const, чтобы найти нужный type фрагмента, и, если он не равен нулю, используйте lodepng_inspect_chunk (с chunk_pointer - start_of_file as pos). Поддерживает большинство фрагментов метаданных из стандарта PNG (gAMA, bKGD, tEXt, ...).  игнорирует неподдерживаемые, неизвестные, неметаданные или фрагменты IHDR (без ошибок). Требования: &in[pos] должен указывать на начало фрагмента, сначала необходимо использовать обычный lodepng_inspect, поскольку format большинства других фрагментов зависит от IHDR, и если есть чанк PLTE, его необходимо проверить перед tRNS или bKGD.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_inspect_chunk`](../image.lm2#L64308):**
+**Форма вызова [`lodepng_inspect_chunk`](../image.lm2#L72274):**
 
 ```lm2
 image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
@@ -2016,7 +2110,9 @@ image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
+| `info` | `@const_LodePNGColorMode` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_is_alpha_type ( const LodePNGColorMode * info )
@@ -2024,9 +2120,9 @@ unsigned lodepng_is_alpha_type ( const LodePNGColorMode * info )
 
 у него есть альфа-канал? (только цветотип 2 или 6)
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_is_alpha_type`](../image.lm2#L63551):**
+**Форма вызова [`lodepng_is_alpha_type`](../image.lm2#L72845):**
 
 ```lm2
 image\lodepng\lodepng_is_alpha_type(input_info)
@@ -2044,7 +2140,9 @@ image\lodepng\lodepng_is_alpha_type(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
+| `info` | `@const_LodePNGColorMode` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_is_greyscale_type ( const LodePNGColorMode * info )
@@ -2052,9 +2150,9 @@ unsigned lodepng_is_greyscale_type ( const LodePNGColorMode * info )
 
 это type оттенков серого? (только цветотип 0 или 4)
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_is_greyscale_type`](../image.lm2#L63557):**
+**Форма вызова [`lodepng_is_greyscale_type`](../image.lm2#L72851):**
 
 ```lm2
 image\lodepng\lodepng_is_greyscale_type(input_info)
@@ -2072,7 +2170,9 @@ image\lodepng\lodepng_is_greyscale_type(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
+| `info` | `@const_LodePNGColorMode` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_is_palette_type ( const LodePNGColorMode * info )
@@ -2080,9 +2180,9 @@ unsigned lodepng_is_palette_type ( const LodePNGColorMode * info )
 
 у него есть палитра? (только цветотип 3)
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_is_palette_type`](../image.lm2#L63563):**
+**Форма вызова [`lodepng_is_palette_type`](../image.lm2#L72857):**
 
 ```lm2
 image\lodepng\lodepng_is_palette_type(input_info)
@@ -2100,9 +2200,11 @@ image\lodepng\lodepng_is_palette_type(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | выходной parameter, содержит pointer на загруженный buffer. |
+| `out` | `@@uchar` | выходной parameter, содержит pointer на загруженный buffer. |
 | `outsize` | `@size_t` | выходной parameter, размер выделенного выходного buffer |
-| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | путь к файлу для загрузки |
+| `filename` | `const_char_ptr` | путь к файлу для загрузки |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_load_file ( unsigned char * * out , size_t * outsize , const char * filename )
@@ -2134,7 +2236,7 @@ free(png);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова [`lodepng_load_file`](../image.lm2#L63922):**
+**Форма вызова [`lodepng_load_file`](../image.lm2#L72291):**
 
 ```lm2
 image\lodepng\lodepng_load_file(input_out input_outsize input_filename)
@@ -2152,11 +2254,13 @@ image\lodepng\lodepng_load_file(input_out input_outsize input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.LodePNGColorMode` | — |
-| `r` | `c.lmx_graphics_lodepng_unsigned_char_66ffcc8ab7` | — |
-| `g` | `c.lmx_graphics_lodepng_unsigned_char_66ffcc8ab7` | — |
-| `b` | `c.lmx_graphics_lodepng_unsigned_char_66ffcc8ab7` | — |
-| `a` | `c.lmx_graphics_lodepng_unsigned_char_66ffcc8ab7` | — |
+| `info` | `@LodePNGColorMode` | — |
+| `r` | `uchar` | — |
+| `g` | `uchar` | — |
+| `b` | `uchar` | — |
+| `a` | `uchar` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_palette_add ( LodePNGColorMode * info , unsigned char r , unsigned char g , unsigned char b , unsigned char a )
@@ -2164,9 +2268,9 @@ unsigned lodepng_palette_add ( LodePNGColorMode * info , unsigned char r , unsig
 
 добавить цвет 1 в палитру
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_palette_add`](../image.lm2#L64177):**
+**Форма вызова [`lodepng_palette_add`](../image.lm2#L72143):**
 
 ```lm2
 image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
@@ -2184,15 +2288,15 @@ image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.LodePNGColorMode` | — |
+| `info` | `@LodePNGColorMode` | — |
 
 ```c
 void lodepng_palette_clear ( LodePNGColorMode * info )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_palette_clear`](../image.lm2#L64381):**
+**Форма вызова [`lodepng_palette_clear`](../image.lm2#L72704):**
 
 ```lm2
 image\lodepng\lodepng_palette_clear(input_info)
@@ -2212,9 +2316,11 @@ image\lodepng\lodepng_palette_clear(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | buffer для записи |
+| `buffer` | `const_uchar_ptr` | buffer для записи |
 | `buffersize` | `size_t` | размер buffer для записи |
-| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | путь к файлу для сохранения |
+| `filename` | `const_char_ptr` | путь к файлу для сохранения |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_save_file ( const unsigned char * buffer , size_t buffersize , const char * filename )
@@ -2246,7 +2352,7 @@ void encodeTwoSteps(const char* filename, const unsigned char* image, unsigned w
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова [`lodepng_save_file`](../image.lm2#L63775):**
+**Форма вызова [`lodepng_save_file`](../image.lm2#L72111):**
 
 ```lm2
 image\lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
@@ -2264,9 +2370,11 @@ image\lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.LodePNGInfo` | — |
-| `exif` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
-| `exif_size` | `unsigned` | — |
+| `info` | `@LodePNGInfo` | — |
+| `exif` | `const_uchar_ptr` | — |
+| `exif_size` | `uint` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_set_exif ( LodePNGInfo * info , const unsigned char * exif , unsigned exif_size )
@@ -2274,9 +2382,9 @@ unsigned lodepng_set_exif ( LodePNGInfo * info , const unsigned char * exif , un
 
 заменяет, если существует
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_set_exif`](../image.lm2#L64276):**
+**Форма вызова [`lodepng_set_exif`](../image.lm2#L72229):**
 
 ```lm2
 image\lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
@@ -2294,10 +2402,12 @@ image\lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.LodePNGInfo` | — |
-| `name` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
-| `profile` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
-| `profile_size` | `unsigned` | — |
+| `info` | `@LodePNGInfo` | — |
+| `name` | `const_char_ptr` | — |
+| `profile` | `const_uchar_ptr` | — |
+| `profile_size` | `uint` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_set_icc ( LodePNGInfo * info , const char * name , const unsigned char * profile , unsigned profile_size )
@@ -2305,9 +2415,9 @@ unsigned lodepng_set_icc ( LodePNGInfo * info , const char * name , const unsign
 
 заменяет, если существует
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_set_icc`](../image.lm2#L64261):**
+**Форма вызова [`lodepng_set_icc`](../image.lm2#L72214):**
 
 ```lm2
 image\lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_size)
@@ -2325,7 +2435,7 @@ image\lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.LodePNGState` | — |
+| `state` | `@LodePNGState` | — |
 
 ```c
 void lodepng_state_cleanup ( LodePNGState * state )
@@ -2333,7 +2443,7 @@ void lodepng_state_cleanup ( LodePNGState * state )
 
 разрушает LodePNGState и переводит его в недопустимое состояние, снова требуя lodepng_info_init перед повторным использованием
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -2355,7 +2465,7 @@ int main(int argc, char *argv[]) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова [`lodepng_state_cleanup`](../image.lm2#L64476):**
+**Форма вызова [`lodepng_state_cleanup`](../image.lm2#L72799):**
 
 ```lm2
 image\lodepng\lodepng_state_cleanup(input_state)
@@ -2373,8 +2483,10 @@ image\lodepng\lodepng_state_cleanup(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.LodePNGState` | — |
-| `source` | `c.lmx_graphics_lodepng_readonly_LodePNGState_d5d6807cbc` | — |
+| `dest` | `@LodePNGState` | — |
+| `source` | `@const_LodePNGState` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_state_copy ( LodePNGState * dest , const LodePNGState * source )
@@ -2382,9 +2494,9 @@ unsigned lodepng_state_copy ( LodePNGState * dest , const LodePNGState * source 
 
 return value — это error code (0 означает отсутствие ошибки)
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_state_copy`](../image.lm2#L64289):**
+**Форма вызова [`lodepng_state_copy`](../image.lm2#L72255):**
 
 ```lm2
 image\lodepng\lodepng_state_copy(input_dest input_source)
@@ -2402,7 +2514,7 @@ image\lodepng\lodepng_state_copy(input_dest input_source)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.LodePNGState` | — |
+| `state` | `@LodePNGState` | — |
 
 ```c
 void lodepng_state_init ( LodePNGState * state )
@@ -2410,7 +2522,7 @@ void lodepng_state_init ( LodePNGState * state )
 
 function инициализации, очистки и копирования для использования с этой структурой
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -2432,7 +2544,7 @@ free(png);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова [`lodepng_state_init`](../image.lm2#L64482):**
+**Форма вызова [`lodepng_state_init`](../image.lm2#L72805):**
 
 ```lm2
 image\lodepng\lodepng_state_init(input_state)
@@ -2450,11 +2562,13 @@ image\lodepng\lodepng_state_init(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `out` | `@@uchar` | — |
 | `outsize` | `@size_t` | — |
-| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `in` | `const_uchar_ptr` | — |
 | `insize` | `size_t` | — |
-| `settings` | `c.lmx_graphics_lodepng_readonly_LodePNGCompressSettings_f6880d3949` | — |
+| `settings` | `@const_LodePNGCompressSettings` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_zlib_compress ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGCompressSettings * settings )
@@ -2462,9 +2576,9 @@ unsigned lodepng_zlib_compress ( unsigned char * * out , size_t * outsize , cons
 
 Сжимает данные с помощью Zlib. Перераспределяет выходной buffer и добавляет данные. Zlib добавляет небольшой заголовок и трейлер вокруг данных выкачивания. Данные выводятся в format спецификации zlib. Либо *out должен быть NULL, а *outsize должен быть 0, либо *out должен быть допустимым buffer и *outsize его размера в byte. out должен быть освобожден пользователем после использования.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_zlib_compress`](../image.lm2#L63969):**
+**Форма вызова [`lodepng_zlib_compress`](../image.lm2#L72338):**
 
 ```lm2
 image\lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insize input_settings)
@@ -2482,11 +2596,13 @@ image\lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insiz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `out` | `@@uchar` | — |
 | `outsize` | `@size_t` | — |
-| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `in` | `const_uchar_ptr` | — |
 | `insize` | `size_t` | — |
-| `settings` | `c.lmx_graphics_lodepng_readonly_LodePNGDecompressSettings_732d886774` | — |
+| `settings` | `@const_LodePNGDecompressSettings` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned lodepng_zlib_decompress ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGDecompressSettings * settings )
@@ -2494,9 +2610,9 @@ unsigned lodepng_zlib_decompress ( unsigned char * * out , size_t * outsize , co
 
 Распаковывает данные Zlib. Перераспределяет выходной buffer и добавляет данные. Данные должны соответствовать спецификации zlib. Либо *out должен быть NULL, а *outsize должен быть 0, либо *out должен быть допустимым buffer и *outsize его размера в byte. out должен быть освобожден пользователем после использования.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_zlib_decompress`](../image.lm2#L63879):**
+**Форма вызова [`lodepng_zlib_decompress`](../image.lm2#L72369):**
 
 ```lm2
 image\lodepng\lodepng_zlib_decompress(input_out input_outsize input_in input_insize input_settings)

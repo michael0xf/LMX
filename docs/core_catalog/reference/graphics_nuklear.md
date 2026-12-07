@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/graphics_nuklear.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ui](../bindings/ui.lm2#L816).
+Адаптеры: [ui](../bindings/ui.lm2#L916).
 
 Версия: `v4.13.4`.
 Записей: **1036**; кандидатов вызова: **567**; scalar prototypes: **0**.

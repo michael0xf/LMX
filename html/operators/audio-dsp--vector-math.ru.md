@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L3835) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
+| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L4616) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
 
 <a id="adapter-examples"></a>
 ## Примеры адаптеров на LMX
@@ -43,7 +43,7 @@ MatrixProduct:
 
 Шаблон передаёт указатели и размеры непосредственно в DATA адаптера и возвращает его нативный `int`; буферы здесь не выделяются. Статус исполнения: `NOT_RUN`.
 
-[`audio\dsp\liquid_dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L27108) · [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87521c170ed40a54).
+[`audio\dsp\liquid_dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21330) · [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87521c170ed40a54).
 
 <a id="purpose-vector-math"></a>
 ## Векторные и матричные вычисления
@@ -59,11 +59,11 @@ MatrixProduct:
 | `_y` | Место для одного скалярного или комплексного результата произведения. |
 | `_select` | Выбор реализации вычисления скалярного произведения. |
 
-- [`audio\dsp\dotprod_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5024)
+- [`audio\dsp\dotprod_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6203)
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова [`dotprod_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5024):**
+  **Форма вызова [`dotprod_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6203):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_cccf_copy(input__q)
@@ -75,11 +75,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_16df1114383b8a79).
 
-- [`audio\dsp\dotprod_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24619)
+- [`audio\dsp\dotprod_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L22360)
 
   Создать object векторного скалярного произведения
 
-  **Форма вызова [`dotprod_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24619):**
+  **Форма вызова [`dotprod_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L22360):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_cccf_create(input__v input__n)
@@ -91,11 +91,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1840aa0da0d828df).
 
-- [`audio\dsp\dotprod_cccf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L24626)
+- [`audio\dsp\dotprod_cccf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L22367)
 
   Создайте векторный object скалярного произведения с коэффициентами, обращенными во времени
 
-  **Форма вызова [`dotprod_cccf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L24626):**
+  **Форма вызова [`dotprod_cccf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L22367):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_cccf_create_rev(input__v input__n)
@@ -107,11 +107,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4b5e517f46d0f72e).
 
-- [`audio\dsp\dotprod_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5034)
+- [`audio\dsp\dotprod_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6213)
 
   Уничтожить object dotprod, освободив всю внутреннюю memory.
 
-  **Форма вызова [`dotprod_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5034):**
+  **Форма вызова [`dotprod_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6213):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_cccf_destroy(input__q)
@@ -123,11 +123,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b6e015e7c706ab4b).
 
-- [`audio\dsp\dotprod_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13374)
+- [`audio\dsp\dotprod_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12057)
 
   Выполнить скалярное произведение во входном array
 
-  **Форма вызова [`dotprod_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13374):**
+  **Форма вызова [`dotprod_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12057):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_cccf_execute(input__q input__x input__y)
@@ -139,11 +139,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8361ba040c1555a4).
 
-- [`audio\dsp\dotprod_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5040)
+- [`audio\dsp\dotprod_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6219)
 
   Распечатать внутренние данные object dotprod на стандартный вывод
 
-  **Форма вызова [`dotprod_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5040):**
+  **Форма вызова [`dotprod_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6219):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_cccf_print(input__q)
@@ -155,11 +155,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_eb5999d1b628cdac).
 
-- [`audio\dsp\dotprod_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13390)
+- [`audio\dsp\dotprod_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12073)
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается.
 
-  **Форма вызова [`dotprod_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13390):**
+  **Форма вызова [`dotprod_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12073):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_cccf_recreate(input__q input__v input__n)
@@ -171,11 +171,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9eb97515cfbed8f0).
 
-- [`audio\dsp\dotprod_cccf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L13400)
+- [`audio\dsp\dotprod_cccf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L12083)
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается. Коэффициенты фильтра сохраняются в обратном порядке.
 
-  **Форма вызова [`dotprod_cccf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L13400):**
+  **Форма вызова [`dotprod_cccf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L12083):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_cccf_recreate_rev(input__q input__v input__n)
@@ -187,11 +187,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_33073f3205bfebe1).
 
-- [`audio\dsp\dotprod_cccf_run`](../../docs/core_catalog/bindings/audio.lm2#L24445)
+- [`audio\dsp\dotprod_cccf_run`](../../docs/core_catalog/bindings/audio.lm2#L22222)
 
   Запустите скалярное произведение без создания object. Это менее эффективно, чем создание object, поскольку это неоптимизированная переносимая реализация, которая не использует преимущества расширений процессора. Он предназначен для обеспечения основы для сравнения производительности и удобного способа вызова операции скалярного произведения, когда быстрая операция не требуется.
 
-  **Форма вызова [`dotprod_cccf_run`](../../docs/core_catalog/bindings/audio.lm2#L24445):**
+  **Форма вызова [`dotprod_cccf_run`](../../docs/core_catalog/bindings/audio.lm2#L22222):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_cccf_run(input__v input__x input__n input__y)
@@ -203,11 +203,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_979b227a12150fa8).
 
-- [`audio\dsp\dotprod_cccf_run4`](../../docs/core_catalog/bindings/audio.lm2#L24455)
+- [`audio\dsp\dotprod_cccf_run4`](../../docs/core_catalog/bindings/audio.lm2#L22232)
 
   Это обеспечивает ту же неоптимизированную операцию, что и описанный выше method run(), но с развертыванием цикла в 4. Это немного быстрее, чем «run()», без развертывания цикла.
 
-  **Форма вызова [`dotprod_cccf_run4`](../../docs/core_catalog/bindings/audio.lm2#L24455):**
+  **Форма вызова [`dotprod_cccf_run4`](../../docs/core_catalog/bindings/audio.lm2#L22232):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_cccf_run4(input__v input__x input__n input__y)
@@ -219,11 +219,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_40a580315d5c6e74).
 
-- [`audio\dsp\dotprod_cccf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L13359)
+- [`audio\dsp\dotprod_cccf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L12042)
 
   Выберите method выполнения во время выполнения. Это устанавливается автоматически во время создания object; однако перенос этого method в общедоступный позволяет пользователю отменить автоматический выбор и упрощает внутреннее тестирование.
 
-  **Форма вызова [`dotprod_cccf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L13359):**
+  **Форма вызова [`dotprod_cccf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L12042):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_cccf_runtime_select(input__q input__select)
@@ -235,11 +235,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b616cdacc792dcba).
 
-- [`audio\dsp\dotprod_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5051)
+- [`audio\dsp\dotprod_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6240)
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова [`dotprod_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5051):**
+  **Форма вызова [`dotprod_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6240):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_crcf_copy(input__q)
@@ -251,11 +251,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0032745630d27d54).
 
-- [`audio\dsp\dotprod_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26349)
+- [`audio\dsp\dotprod_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L20571)
 
   Создать object векторного скалярного произведения
 
-  **Форма вызова [`dotprod_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26349):**
+  **Форма вызова [`dotprod_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L20571):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_crcf_create(input__v input__n)
@@ -267,11 +267,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ef6d869a62afc307).
 
-- [`audio\dsp\dotprod_crcf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L26356)
+- [`audio\dsp\dotprod_crcf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L20578)
 
   Создайте векторный object скалярного произведения с коэффициентами, обращенными во времени
 
-  **Форма вызова [`dotprod_crcf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L26356):**
+  **Форма вызова [`dotprod_crcf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L20578):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_crcf_create_rev(input__v input__n)
@@ -283,11 +283,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f0b5ef877b6b0997).
 
-- [`audio\dsp\dotprod_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5061)
+- [`audio\dsp\dotprod_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6250)
 
   Уничтожить object dotprod, освободив всю внутреннюю memory.
 
-  **Форма вызова [`dotprod_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5061):**
+  **Форма вызова [`dotprod_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6250):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_crcf_destroy(input__q)
@@ -299,11 +299,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4e8e6bc4b05a633b).
 
-- [`audio\dsp\dotprod_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13429)
+- [`audio\dsp\dotprod_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12138)
 
   Выполнить скалярное произведение во входном array
 
-  **Форма вызова [`dotprod_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13429):**
+  **Форма вызова [`dotprod_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12138):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_crcf_execute(input__q input__x input__y)
@@ -315,11 +315,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f8e2fee70fa7e729).
 
-- [`audio\dsp\dotprod_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5067)
+- [`audio\dsp\dotprod_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6256)
 
   Распечатать внутренние данные object dotprod на стандартный вывод
 
-  **Форма вызова [`dotprod_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5067):**
+  **Форма вызова [`dotprod_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6256):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_crcf_print(input__q)
@@ -331,11 +331,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9233f959dd955eaf).
 
-- [`audio\dsp\dotprod_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13445)
+- [`audio\dsp\dotprod_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12113)
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается.
 
-  **Форма вызова [`dotprod_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13445):**
+  **Форма вызова [`dotprod_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12113):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_crcf_recreate(input__q input__v input__n)
@@ -347,11 +347,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3f8915aa98a9e6c6).
 
-- [`audio\dsp\dotprod_crcf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L13455)
+- [`audio\dsp\dotprod_crcf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L12123)
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается. Коэффициенты фильтра сохраняются в обратном порядке.
 
-  **Форма вызова [`dotprod_crcf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L13455):**
+  **Форма вызова [`dotprod_crcf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L12123):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_crcf_recreate_rev(input__q input__v input__n)
@@ -363,11 +363,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9d97e342ae911170).
 
-- [`audio\dsp\dotprod_crcf_run`](../../docs/core_catalog/bindings/audio.lm2#L26000)
+- [`audio\dsp\dotprod_crcf_run`](../../docs/core_catalog/bindings/audio.lm2#L20464)
 
   Запустите скалярное произведение без создания object. Это менее эффективно, чем создание object, поскольку это неоптимизированная переносимая реализация, которая не использует преимущества расширений процессора. Он предназначен для обеспечения основы для сравнения производительности и удобного способа вызова операции скалярного произведения, когда быстрая операция не требуется.
 
-  **Форма вызова [`dotprod_crcf_run`](../../docs/core_catalog/bindings/audio.lm2#L26000):**
+  **Форма вызова [`dotprod_crcf_run`](../../docs/core_catalog/bindings/audio.lm2#L20464):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_crcf_run(input__v input__x input__n input__y)
@@ -379,11 +379,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1e960950f551d829).
 
-- [`audio\dsp\dotprod_crcf_run4`](../../docs/core_catalog/bindings/audio.lm2#L26010)
+- [`audio\dsp\dotprod_crcf_run4`](../../docs/core_catalog/bindings/audio.lm2#L20474)
 
   Это обеспечивает ту же неоптимизированную операцию, что и описанный выше method run(), но с развертыванием цикла в 4. Это немного быстрее, чем «run()», без развертывания цикла.
 
-  **Форма вызова [`dotprod_crcf_run4`](../../docs/core_catalog/bindings/audio.lm2#L26010):**
+  **Форма вызова [`dotprod_crcf_run4`](../../docs/core_catalog/bindings/audio.lm2#L20474):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_crcf_run4(input__v input__x input__n input__y)
@@ -395,11 +395,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2ef32b98218276df).
 
-- [`audio\dsp\dotprod_crcf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L13414)
+- [`audio\dsp\dotprod_crcf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L12097)
 
   Выберите method выполнения во время выполнения. Это устанавливается автоматически во время создания object; однако перенос этого method в общедоступный позволяет пользователю отменить автоматический выбор и упрощает внутреннее тестирование.
 
-  **Форма вызова [`dotprod_crcf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L13414):**
+  **Форма вызова [`dotprod_crcf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L12097):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_crcf_runtime_select(input__q input__select)
@@ -411,11 +411,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_eba4b0b00f45d77b).
 
-- [`audio\dsp\dotprod_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5078)
+- [`audio\dsp\dotprod_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6277)
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова [`dotprod_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5078):**
+  **Форма вызова [`dotprod_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6277):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_copy(input__q)
@@ -427,11 +427,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9e4e75e441f82f02).
 
-- [`audio\dsp\dotprod_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26368)
+- [`audio\dsp\dotprod_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L20590)
 
   Создать object векторного скалярного произведения
 
-  **Форма вызова [`dotprod_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26368):**
+  **Форма вызова [`dotprod_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L20590):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_create(input__v input__n)
@@ -443,11 +443,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d295cb8a00e0ea5a).
 
-- [`audio\dsp\dotprod_rrrf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L26375)
+- [`audio\dsp\dotprod_rrrf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L20597)
 
   Создайте векторный object скалярного произведения с коэффициентами, обращенными во времени
 
-  **Форма вызова [`dotprod_rrrf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L26375):**
+  **Форма вызова [`dotprod_rrrf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L20597):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_create_rev(input__v input__n)
@@ -459,11 +459,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e705c36ff6dbbef6).
 
-- [`audio\dsp\dotprod_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5088)
+- [`audio\dsp\dotprod_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6287)
 
   Уничтожить object dotprod, освободив всю внутреннюю memory.
 
-  **Форма вызова [`dotprod_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5088):**
+  **Форма вызова [`dotprod_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6287):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_destroy(input__q)
@@ -475,11 +475,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9bff66a4df54e604).
 
-- [`audio\dsp\dotprod_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13484)
+- [`audio\dsp\dotprod_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12167)
 
   Выполнить скалярное произведение во входном array
 
-  **Форма вызова [`dotprod_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13484):**
+  **Форма вызова [`dotprod_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12167):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_execute(input__q input__x input__y)
@@ -491,11 +491,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_87056c5558d16768).
 
-- [`audio\dsp\dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5094)
+- [`audio\dsp\dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6293)
 
   Распечатать внутренние данные object dotprod на стандартный вывод
 
-  **Форма вызова [`dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5094):**
+  **Форма вызова [`dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6293):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_print(input__q)
@@ -507,11 +507,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f28f782731669b4d).
 
-- [`audio\dsp\dotprod_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13500)
+- [`audio\dsp\dotprod_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12183)
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается.
 
-  **Форма вызова [`dotprod_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13500):**
+  **Форма вызова [`dotprod_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12183):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_recreate(input__q input__v input__n)
@@ -523,11 +523,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6859450607f3560e).
 
-- [`audio\dsp\dotprod_rrrf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L13510)
+- [`audio\dsp\dotprod_rrrf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L12193)
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается. Коэффициенты фильтра сохраняются в обратном порядке.
 
-  **Форма вызова [`dotprod_rrrf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L13510):**
+  **Форма вызова [`dotprod_rrrf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L12193):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_recreate_rev(input__q input__v input__n)
@@ -539,11 +539,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a5c9352b7995f355).
 
-- [`audio\dsp\dotprod_rrrf_run`](../../docs/core_catalog/bindings/audio.lm2#L26199)
+- [`audio\dsp\dotprod_rrrf_run`](../../docs/core_catalog/bindings/audio.lm2#L20376)
 
   Запустите скалярное произведение без создания object. Это менее эффективно, чем создание object, поскольку это неоптимизированная переносимая реализация, которая не использует преимущества расширений процессора. Он предназначен для обеспечения основы для сравнения производительности и удобного способа вызова операции скалярного произведения, когда быстрая операция не требуется.
 
-  **Форма вызова [`dotprod_rrrf_run`](../../docs/core_catalog/bindings/audio.lm2#L26199):**
+  **Форма вызова [`dotprod_rrrf_run`](../../docs/core_catalog/bindings/audio.lm2#L20376):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_run(input__v input__x input__n input__y)
@@ -555,11 +555,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_17e2ef6d4be10e1c).
 
-- [`audio\dsp\dotprod_rrrf_run4`](../../docs/core_catalog/bindings/audio.lm2#L26209)
+- [`audio\dsp\dotprod_rrrf_run4`](../../docs/core_catalog/bindings/audio.lm2#L20386)
 
   Это обеспечивает ту же неоптимизированную операцию, что и описанный выше method run(), но с развертыванием цикла в 4. Это немного быстрее, чем «run()», без развертывания цикла.
 
-  **Форма вызова [`dotprod_rrrf_run4`](../../docs/core_catalog/bindings/audio.lm2#L26209):**
+  **Форма вызова [`dotprod_rrrf_run4`](../../docs/core_catalog/bindings/audio.lm2#L20386):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_run4(input__v input__x input__n input__y)
@@ -571,11 +571,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9ff2a63206b27bc4).
 
-- [`audio\dsp\dotprod_rrrf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L13469)
+- [`audio\dsp\dotprod_rrrf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L12152)
 
   Выберите method выполнения во время выполнения. Это устанавливается автоматически во время создания object; однако перенос этого method в общедоступный позволяет пользователю отменить автоматический выбор и упрощает внутреннее тестирование.
 
-  **Форма вызова [`dotprod_rrrf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L13469):**
+  **Форма вызова [`dotprod_rrrf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L12152):**
 
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_runtime_select(input__q input__select)
@@ -587,11 +587,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_78d09da735df6c4f).
 
-- [`audio\dsp\liquid_bdotprod`](../../docs/core_catalog/bindings/audio.lm2#L30803)
+- [`audio\dsp\liquid_bdotprod`](../../docs/core_catalog/bindings/audio.lm2#L33466)
 
   вычислить двоичное скалярное произведение двух целых чисел
 
-  **Форма вызова [`liquid_bdotprod`](../../docs/core_catalog/bindings/audio.lm2#L30803):**
+  **Форма вызова [`liquid_bdotprod`](../../docs/core_catalog/bindings/audio.lm2#L33466):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_bdotprod(input__x input__y)
@@ -603,11 +603,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_09a6e609b2a7237b).
 
-- [`audio\dsp\liquid_bdotprod_uint16`](../../docs/core_catalog/bindings/audio.lm2#L11217)
+- [`audio\dsp\liquid_bdotprod_uint16`](../../docs/core_catalog/bindings/audio.lm2#L33505)
 
   вычислить двоичные скалярные произведения на битовых словах 16
 
-  **Форма вызова [`liquid_bdotprod_uint16`](../../docs/core_catalog/bindings/audio.lm2#L11217):**
+  **Форма вызова [`liquid_bdotprod_uint16`](../../docs/core_catalog/bindings/audio.lm2#L33505):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_bdotprod_uint16(input__x input__y)
@@ -619,11 +619,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_18630e5c9d395cf2).
 
-- [`audio\dsp\liquid_bdotprod_uint32`](../../docs/core_catalog/bindings/audio.lm2#L11246)
+- [`audio\dsp\liquid_bdotprod_uint32`](../../docs/core_catalog/bindings/audio.lm2#L33534)
 
   вычислить двоичные скалярные произведения на битовых словах 32
 
-  **Форма вызова [`liquid_bdotprod_uint32`](../../docs/core_catalog/bindings/audio.lm2#L11246):**
+  **Форма вызова [`liquid_bdotprod_uint32`](../../docs/core_catalog/bindings/audio.lm2#L33534):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_bdotprod_uint32(input__x input__y)
@@ -635,11 +635,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e52df5fd3a811ba8).
 
-- [`audio\dsp\liquid_bdotprod_uint8`](../../docs/core_catalog/bindings/audio.lm2#L11275)
+- [`audio\dsp\liquid_bdotprod_uint8`](../../docs/core_catalog/bindings/audio.lm2#L33563)
 
   вычислить двоичные скалярные произведения на битовых словах 8
 
-  **Форма вызова [`liquid_bdotprod_uint8`](../../docs/core_catalog/bindings/audio.lm2#L11275):**
+  **Форма вызова [`liquid_bdotprod_uint8`](../../docs/core_catalog/bindings/audio.lm2#L33563):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_bdotprod_uint8(input__x input__y)
@@ -651,9 +651,9 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_865ac4845101a6c2).
 
-- [`audio\dsp\liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L24637)
+- [`audio\dsp\liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L22378)
 
-  **Форма вызова [`liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L24637):**
+  **Форма вызова [`liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L22378):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_sumsqcf(input__v input__n)
@@ -665,11 +665,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_87b9825e8babf609).
 
-- [`audio\dsp\liquid_sumsqf`](../../docs/core_catalog/bindings/audio.lm2#L26387)
+- [`audio\dsp\liquid_sumsqf`](../../docs/core_catalog/bindings/audio.lm2#L20609)
 
   method суммы квадратов
 
-  **Форма вызова [`liquid_sumsqf`](../../docs/core_catalog/bindings/audio.lm2#L26387):**
+  **Форма вызова [`liquid_sumsqf`](../../docs/core_catalog/bindings/audio.lm2#L20609):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_sumsqf(input__v input__n)
@@ -691,11 +691,11 @@ MatrixProduct:
 | `_c`, `_a`, `_b` | Скалярный множитель, добавка или ограничивающие значения. |
 | `_theta` | Угол поворота комплексных отсчётов в радианах. |
 
-- [`audio\dsp\liquid_compare_float`](../../docs/core_catalog/bindings/audio.lm2#L7983)
+- [`audio\dsp\liquid_compare_float`](../../docs/core_catalog/bindings/audio.lm2#L5853)
 
   сравнить два значения (например, qsort), float single precision
 
-  **Форма вызова [`liquid_compare_float`](../../docs/core_catalog/bindings/audio.lm2#L7983):**
+  **Форма вызова [`liquid_compare_float`](../../docs/core_catalog/bindings/audio.lm2#L5853):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_compare_float(input__a input__b)
@@ -707,11 +707,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9121422902cac25e).
 
-- [`audio\dsp\liquid_vectorcf_abs`](../../docs/core_catalog/bindings/audio.lm2#L25041)
+- [`audio\dsp\liquid_vectorcf_abs`](../../docs/core_catalog/bindings/audio.lm2#L22589)
 
   Вычислите абсолютное значение каждого элемента: y[i] = |x[i]|
 
-  **Форма вызова [`liquid_vectorcf_abs`](../../docs/core_catalog/bindings/audio.lm2#L25041):**
+  **Форма вызова [`liquid_vectorcf_abs`](../../docs/core_catalog/bindings/audio.lm2#L22589):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorcf_abs(input__x input__n input__y)
@@ -723,11 +723,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bd5653cc988c683b).
 
-- [`audio\dsp\liquid_vectorcf_add`](../../docs/core_catalog/bindings/audio.lm2#L24486)
+- [`audio\dsp\liquid_vectorcf_add`](../../docs/core_catalog/bindings/audio.lm2#L22263)
 
   Добавляем каждый элемент поточечно: z[i] = x[i] + y[i]
 
-  **Форма вызова [`liquid_vectorcf_add`](../../docs/core_catalog/bindings/audio.lm2#L24486):**
+  **Форма вызова [`liquid_vectorcf_add`](../../docs/core_catalog/bindings/audio.lm2#L22263):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorcf_add(input__x input__y input__n input__z)
@@ -739,11 +739,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8b6341e8910f27c1).
 
-- [`audio\dsp\liquid_vectorcf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L24699)
+- [`audio\dsp\liquid_vectorcf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L22553)
 
   Добавьте скаляр к каждому элементу: y[i] = x[i] + c
 
-  **Форма вызова [`liquid_vectorcf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L24699):**
+  **Форма вызова [`liquid_vectorcf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L22553):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorcf_addscalar(input__x input__n input__c input__y)
@@ -755,11 +755,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_781d34dbc0d3cb06).
 
-- [`audio\dsp\liquid_vectorcf_carg`](../../docs/core_catalog/bindings/audio.lm2#L25028)
+- [`audio\dsp\liquid_vectorcf_carg`](../../docs/core_catalog/bindings/audio.lm2#L22576)
 
   Вычислите угол каждого элемента: theta[i] = arg{ x[i] }
 
-  **Форма вызова [`liquid_vectorcf_carg`](../../docs/core_catalog/bindings/audio.lm2#L25028):**
+  **Форма вызова [`liquid_vectorcf_carg`](../../docs/core_catalog/bindings/audio.lm2#L22576):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorcf_carg(input__x input__n input__theta)
@@ -771,11 +771,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_94d4002bc95c88d1).
 
-- [`audio\dsp\liquid_vectorcf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L26542)
+- [`audio\dsp\liquid_vectorcf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L21000)
 
   Вычислите комплексное вращение фаз: x[i] = exp{j theta[i]}
 
-  **Форма вызова [`liquid_vectorcf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L26542):**
+  **Форма вызова [`liquid_vectorcf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L21000):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorcf_cexpj(input__theta input__n input__x)
@@ -797,11 +797,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b0bb096e16acb95b).
 
-- [`audio\dsp\liquid_vectorcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L24495)
+- [`audio\dsp\liquid_vectorcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L22272)
 
   Умножьте каждый элемент поточечно: z[i] = x[i] * y[i]
 
-  **Форма вызова [`liquid_vectorcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L24495):**
+  **Форма вызова [`liquid_vectorcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L22272):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorcf_mul(input__x input__y input__n input__z)
@@ -813,11 +813,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ed74104fefa79e68).
 
-- [`audio\dsp\liquid_vectorcf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L24708)
+- [`audio\dsp\liquid_vectorcf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L22562)
 
   Умножьте каждый элемент на скаляр: y[i] = x[i] * c
 
-  **Форма вызова [`liquid_vectorcf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L24708):**
+  **Форма вызова [`liquid_vectorcf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L22562):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorcf_mulscalar(input__x input__n input__c input__y)
@@ -829,11 +829,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5a3570462ca467e6).
 
-- [`audio\dsp\liquid_vectorcf_norm`](../../docs/core_catalog/bindings/audio.lm2#L24649)
+- [`audio\dsp\liquid_vectorcf_norm`](../../docs/core_catalog/bindings/audio.lm2#L22390)
 
   Вычислите норму l-2: sqrt{ sum{ |x|^2 } }
 
-  **Форма вызова [`liquid_vectorcf_norm`](../../docs/core_catalog/bindings/audio.lm2#L24649):**
+  **Форма вызова [`liquid_vectorcf_norm`](../../docs/core_catalog/bindings/audio.lm2#L22390):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorcf_norm(input__x input__n)
@@ -845,11 +845,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d1cf4ca3c91befaf).
 
-- [`audio\dsp\liquid_vectorcf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L24894)
+- [`audio\dsp\liquid_vectorcf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L22662)
 
   Масштабируйте элементы вектора по норме l-2: y[i] = x[i]/norm(x)
 
-  **Форма вызова [`liquid_vectorcf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L24894):**
+  **Форма вызова [`liquid_vectorcf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L22662):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorcf_normalize(input__x input__n input__y)
@@ -881,11 +881,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4a4efd7a166ac5e4).
 
-- [`audio\dsp\liquid_vectorf_abs`](../../docs/core_catalog/bindings/audio.lm2#L26627)
+- [`audio\dsp\liquid_vectorf_abs`](../../docs/core_catalog/bindings/audio.lm2#L20821)
 
   Вычислите абсолютное значение каждого элемента: y[i] = |x[i]|
 
-  **Форма вызова [`liquid_vectorf_abs`](../../docs/core_catalog/bindings/audio.lm2#L26627):**
+  **Форма вызова [`liquid_vectorf_abs`](../../docs/core_catalog/bindings/audio.lm2#L20821):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorf_abs(input__x input__n input__y)
@@ -897,11 +897,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ebeec61c07fb2ebf).
 
-- [`audio\dsp\liquid_vectorf_add`](../../docs/core_catalog/bindings/audio.lm2#L26240)
+- [`audio\dsp\liquid_vectorf_add`](../../docs/core_catalog/bindings/audio.lm2#L20417)
 
   Добавляем каждый элемент поточечно: z[i] = x[i] + y[i]
 
-  **Форма вызова [`liquid_vectorf_add`](../../docs/core_catalog/bindings/audio.lm2#L26240):**
+  **Форма вызова [`liquid_vectorf_add`](../../docs/core_catalog/bindings/audio.lm2#L20417):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorf_add(input__x input__y input__n input__z)
@@ -913,11 +913,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_48270a75d9ad3854).
 
-- [`audio\dsp\liquid_vectorf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L26473)
+- [`audio\dsp\liquid_vectorf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L20678)
 
   Добавьте скаляр к каждому элементу: y[i] = x[i] + c
 
-  **Форма вызова [`liquid_vectorf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L26473):**
+  **Форма вызова [`liquid_vectorf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L20678):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorf_addscalar(input__x input__n input__c input__y)
@@ -929,11 +929,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5a72f24db67ad1bb).
 
-- [`audio\dsp\liquid_vectorf_carg`](../../docs/core_catalog/bindings/audio.lm2#L26600)
+- [`audio\dsp\liquid_vectorf_carg`](../../docs/core_catalog/bindings/audio.lm2#L20794)
 
   Вычислите угол каждого элемента: theta[i] = arg{ x[i] }
 
-  **Форма вызова [`liquid_vectorf_carg`](../../docs/core_catalog/bindings/audio.lm2#L26600):**
+  **Форма вызова [`liquid_vectorf_carg`](../../docs/core_catalog/bindings/audio.lm2#L20794):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorf_carg(input__x input__n input__theta)
@@ -945,11 +945,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fcc577c7b14c1103).
 
-- [`audio\dsp\liquid_vectorf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L26587)
+- [`audio\dsp\liquid_vectorf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L20781)
 
   Вычислите комплексное вращение фаз: x[i] = exp{j theta[i]}
 
-  **Форма вызова [`liquid_vectorf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L26587):**
+  **Форма вызова [`liquid_vectorf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L20781):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorf_cexpj(input__theta input__n input__x)
@@ -971,11 +971,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a8644c103975aab8).
 
-- [`audio\dsp\liquid_vectorf_mul`](../../docs/core_catalog/bindings/audio.lm2#L26249)
+- [`audio\dsp\liquid_vectorf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20426)
 
   Умножьте каждый элемент поточечно: z[i] = x[i] * y[i]
 
-  **Форма вызова [`liquid_vectorf_mul`](../../docs/core_catalog/bindings/audio.lm2#L26249):**
+  **Форма вызова [`liquid_vectorf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20426):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorf_mul(input__x input__y input__n input__z)
@@ -987,11 +987,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a3ea0357c334a08d).
 
-- [`audio\dsp\liquid_vectorf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L26482)
+- [`audio\dsp\liquid_vectorf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L20687)
 
   Умножьте каждый элемент на скаляр: y[i] = x[i] * c
 
-  **Форма вызова [`liquid_vectorf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L26482):**
+  **Форма вызова [`liquid_vectorf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L20687):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorf_mulscalar(input__x input__n input__c input__y)
@@ -1003,11 +1003,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5dfa8bdf4f503c6f).
 
-- [`audio\dsp\liquid_vectorf_norm`](../../docs/core_catalog/bindings/audio.lm2#L26399)
+- [`audio\dsp\liquid_vectorf_norm`](../../docs/core_catalog/bindings/audio.lm2#L20621)
 
   Вычислите норму l-2: sqrt{ sum{ |x|^2 } }
 
-  **Форма вызова [`liquid_vectorf_norm`](../../docs/core_catalog/bindings/audio.lm2#L26399):**
+  **Форма вызова [`liquid_vectorf_norm`](../../docs/core_catalog/bindings/audio.lm2#L20621):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorf_norm(input__x input__n)
@@ -1019,11 +1019,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4678e89c9d02f646).
 
-- [`audio\dsp\liquid_vectorf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L26635)
+- [`audio\dsp\liquid_vectorf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L20829)
 
   Масштабируйте элементы вектора по норме l-2: y[i] = x[i]/norm(x)
 
-  **Форма вызова [`liquid_vectorf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L26635):**
+  **Форма вызова [`liquid_vectorf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L20829):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorf_normalize(input__x input__n input__y)
@@ -1063,11 +1063,11 @@ MatrixProduct:
 | `_q` | Объект обработки с текущими настройками и историей; `copy` получает исходный объект, `reset` сбрасывает его состояние. |
 | `_level`, `_file`, `_line`, `_format`, `_ap` | Уровень, исходная позиция, формат и подготовленный список аргументов сообщения. |
 
-- [`audio\dsp\liquid_vlog`](../../docs/core_catalog/bindings/audio.lm2#L18239)
+- [`audio\dsp\liquid_vlog`](../../docs/core_catalog/bindings/audio.lm2#L17728)
 
   добавить сообщение журнала в регистратор с переменными argument
 
-  **Форма вызова [`liquid_vlog`](../../docs/core_catalog/bindings/audio.lm2#L18239):**
+  **Форма вызова [`liquid_vlog`](../../docs/core_catalog/bindings/audio.lm2#L17728):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_vlog(input__q input__level input__file input__line input__format input__ap)
@@ -1089,11 +1089,11 @@ MatrixProduct:
 | `_A`, `_b`, `_n`, `_opts` | Коэффициенты квадратной системы размера `_n`, правая часть и настройки решателя. |
 | `_l`, `_u`, `_p` | Выходные нижний/верхний треугольные множители и перестановка для разложения. |
 
-- [`audio\dsp\matrix_add`](../../docs/core_catalog/bindings/audio.lm2#L25418)
+- [`audio\dsp\matrix_add`](../../docs/core_catalog/bindings/audio.lm2#L19640)
 
   Выполните поточечное сложение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохраняя результат в выходной матрице \(\vec{Z}\). То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrix_add`](../../docs/core_catalog/bindings/audio.lm2#L25418):**
+  **Форма вызова [`matrix_add`](../../docs/core_catalog/bindings/audio.lm2#L19640):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_add(input__x input__y input__z input__r input__c)
@@ -1105,11 +1105,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_54464142d746be0b).
 
-- [`audio\dsp\matrix_aug`](../../docs/core_catalog/bindings/audio.lm2#L25902)
+- [`audio\dsp\matrix_aug`](../../docs/core_catalog/bindings/audio.lm2#L20124)
 
   Дополните две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\) примечание: _rz = _rx = _ry, _rx = _ry и _cz = _cx + _cy
 
-  **Форма вызова [`matrix_aug`](../../docs/core_catalog/bindings/audio.lm2#L25902):**
+  **Форма вызова [`matrix_aug`](../../docs/core_catalog/bindings/audio.lm2#L20124):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
@@ -1121,11 +1121,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7d686bf44992b7d6).
 
-- [`audio\dsp\matrix_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L25632)
+- [`audio\dsp\matrix_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L19839)
 
   Решите линейную систему уравнений method сопряженных градиентов.
 
-  **Форма вызова [`matrix_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L25632):**
+  **Форма вызова [`matrix_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L19839):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_cgsolve(input__A input__n input__b input__x input__opts)
@@ -1137,11 +1137,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cee4b1914f291825).
 
-- [`audio\dsp\matrix_chol`](../../docs/core_catalog/bindings/audio.lm2#L25583)
+- [`audio\dsp\matrix_chol`](../../docs/core_catalog/bindings/audio.lm2#L19790)
 
   Вычислите разложение Холецкого симметричной/эрмитовой положительно определенной матрицы как \( \vec{A} = \vec{L}\vec{L}^T \)
 
-  **Форма вызова [`matrix_chol`](../../docs/core_catalog/bindings/audio.lm2#L25583):**
+  **Форма вызова [`matrix_chol`](../../docs/core_catalog/bindings/audio.lm2#L19790):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_chol(input__a input__n input__l)
@@ -1153,11 +1153,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b25736fd29780de7).
 
-- [`audio\dsp\matrix_det`](../../docs/core_catalog/bindings/audio.lm2#L25678)
+- [`audio\dsp\matrix_det`](../../docs/core_catalog/bindings/audio.lm2#L19900)
 
   Вычислить определитель квадратной матрицы \(\vec{X}\)
 
-  **Форма вызова [`matrix_det`](../../docs/core_catalog/bindings/audio.lm2#L25678):**
+  **Форма вызова [`matrix_det`](../../docs/core_catalog/bindings/audio.lm2#L19900):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_det(input__x input__r input__c)
@@ -1169,11 +1169,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_275e59b6d458e644).
 
-- [`audio\dsp\matrix_div`](../../docs/core_catalog/bindings/audio.lm2#L25397)
+- [`audio\dsp\matrix_div`](../../docs/core_catalog/bindings/audio.lm2#L19619)
 
   Решите \(\vec{X} = \vec{Y} \vec{Z}\) для \(\vec{Z}\) для квадратных матриц размера \(n\)
 
-  **Форма вызова [`matrix_div`](../../docs/core_catalog/bindings/audio.lm2#L25397):**
+  **Форма вызова [`matrix_div`](../../docs/core_catalog/bindings/audio.lm2#L19619):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_div(input__x input__y input__z input__n)
@@ -1185,11 +1185,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_77c553f7b090b5b3).
 
-- [`audio\dsp\matrix_eye`](../../docs/core_catalog/bindings/audio.lm2#L25537)
+- [`audio\dsp\matrix_eye`](../../docs/core_catalog/bindings/audio.lm2#L19759)
 
   Сгенерируйте единичную квадратную матрицу размера \(n\)
 
-  **Форма вызова [`matrix_eye`](../../docs/core_catalog/bindings/audio.lm2#L25537):**
+  **Форма вызова [`matrix_eye`](../../docs/core_catalog/bindings/audio.lm2#L19759):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_eye(input__x input__n)
@@ -1201,11 +1201,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_83a9d221ea2e64ab).
 
-- [`audio\dsp\matrix_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L25692)
+- [`audio\dsp\matrix_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L19914)
 
   Выполните исключение Гаусса-Жордана на матрице \(\vec{X}\)
 
-  **Форма вызова [`matrix_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L25692):**
+  **Форма вызова [`matrix_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L19914):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_gjelim(input__x input__r input__c)
@@ -1217,11 +1217,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0d49e4b65a8a5891).
 
-- [`audio\dsp\matrix_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25757)
+- [`audio\dsp\matrix_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L19979)
 
   Выполните ортонормировку с помощью алгоритма Грама-Шмидта.
 
-  **Форма вызова [`matrix_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25757):**
+  **Форма вызова [`matrix_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L19979):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_gramschmidt(input__A input__r input__c input__v)
@@ -1233,11 +1233,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e110ba7761635e8c).
 
-- [`audio\dsp\matrix_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25700)
+- [`audio\dsp\matrix_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L19922)
 
   Вычислите эрмитово транспонирование на месте матрицы \(\vec{X}\)
 
-  **Форма вызова [`matrix_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25700):**
+  **Форма вызова [`matrix_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L19922):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_hermitian(input__x input__r input__c)
@@ -1249,11 +1249,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6ba7f0c2c5023831).
 
-- [`audio\dsp\matrix_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L25773)
+- [`audio\dsp\matrix_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L19995)
 
   Вычислите \(\vec{X}^H\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова [`matrix_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L25773):**
+  **Форма вызова [`matrix_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L19995):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_hermitian_mul(input__x input__m input__n input__xHx)
@@ -1265,11 +1265,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f09900be6d119dfc).
 
-- [`audio\dsp\matrix_inv`](../../docs/core_catalog/bindings/audio.lm2#L25708)
+- [`audio\dsp\matrix_inv`](../../docs/core_catalog/bindings/audio.lm2#L19930)
 
   Вычислить обратную квадратную матрицу \(\vec{X}\)
 
-  **Форма вызова [`matrix_inv`](../../docs/core_catalog/bindings/audio.lm2#L25708):**
+  **Форма вызова [`matrix_inv`](../../docs/core_catalog/bindings/audio.lm2#L19930):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_inv(input__x input__r input__c)
@@ -1281,11 +1281,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f4b4e2baf0467e1b).
 
-- [`audio\dsp\matrix_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L25642)
+- [`audio\dsp\matrix_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L19849)
 
   Решите линейную систему \(n\) уравнений: \(\vec{A}\vec{x} = \vec{b}\)
 
-  **Форма вызова [`matrix_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L25642):**
+  **Форма вызова [`matrix_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L19849):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_linsolve(input__A input__n input__b input__x input__opts)
@@ -1297,11 +1297,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6e7b679af76fcbe8).
 
-- [`audio\dsp\matrix_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L25863)
+- [`audio\dsp\matrix_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L20085)
 
   Выполните разложение L/U/P, используя method Краута.
 
-  **Форма вызова [`matrix_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L25863):**
+  **Форма вызова [`matrix_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L20085):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
@@ -1313,11 +1313,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_40f3cf52a5e1fbd3).
 
-- [`audio\dsp\matrix_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L25874)
+- [`audio\dsp\matrix_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L20096)
 
   Выполните разложение L/U/P, method Дулитла.
 
-  **Форма вызова [`matrix_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L25874):**
+  **Форма вызова [`matrix_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L20096):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
@@ -1329,11 +1329,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f892a67023096289).
 
-- [`audio\dsp\matrix_mul`](../../docs/core_catalog/bindings/audio.lm2#L25917)
+- [`audio\dsp\matrix_mul`](../../docs/core_catalog/bindings/audio.lm2#L20139)
 
   Умножьте две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\). примечание: _rz = _rx, _cz = _cy и _cx = _ry
 
-  **Форма вызова [`matrix_mul`](../../docs/core_catalog/bindings/audio.lm2#L25917):**
+  **Форма вызова [`matrix_mul`](../../docs/core_catalog/bindings/audio.lm2#L20139):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
@@ -1345,11 +1345,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f7da86d9a23845db).
 
-- [`audio\dsp\matrix_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25805)
+- [`audio\dsp\matrix_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L20027)
 
   Вычислите \(\vec{X}\vec{X}^H\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова [`matrix_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25805):**
+  **Форма вызова [`matrix_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L20027):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_mul_hermitian(input__x input__m input__n input__xxH)
@@ -1361,11 +1361,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5ae939da9a9bada6).
 
-- [`audio\dsp\matrix_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L25821)
+- [`audio\dsp\matrix_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L20043)
 
   Вычислите \(\vec{X}\vec{X}^T\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова [`matrix_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L25821):**
+  **Форма вызова [`matrix_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L20043):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_mul_transpose(input__x input__m input__n input__xxT)
@@ -1377,11 +1377,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ffec1aca72e6e39e).
 
-- [`audio\dsp\matrix_ones`](../../docs/core_catalog/bindings/audio.lm2#L25716)
+- [`audio\dsp\matrix_ones`](../../docs/core_catalog/bindings/audio.lm2#L19938)
 
   Сгенерируйте матрицу размера \(n\)
 
-  **Форма вызова [`matrix_ones`](../../docs/core_catalog/bindings/audio.lm2#L25716):**
+  **Форма вызова [`matrix_ones`](../../docs/core_catalog/bindings/audio.lm2#L19938):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_ones(input__x input__r input__c)
@@ -1393,11 +1393,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3b82b7fbbed7fe41).
 
-- [`audio\dsp\matrix_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L25430)
+- [`audio\dsp\matrix_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L19652)
 
   Выполнить поточечное деление между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrix_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L25430):**
+  **Форма вызова [`matrix_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L19652):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_pdiv(input__x input__y input__z input__r input__c)
@@ -1409,11 +1409,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9303a2a0bd25df00).
 
-- [`audio\dsp\matrix_pivot`](../../docs/core_catalog/bindings/audio.lm2#L25936)
+- [`audio\dsp\matrix_pivot`](../../docs/core_catalog/bindings/audio.lm2#L20158)
 
   Поворот на элементе \(\vec{X}_{i,j}\)
 
-  **Форма вызова [`matrix_pivot`](../../docs/core_catalog/bindings/audio.lm2#L25936):**
+  **Форма вызова [`matrix_pivot`](../../docs/core_catalog/bindings/audio.lm2#L20158):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_pivot(input__x input__r input__c input__i input__j)
@@ -1425,11 +1425,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fedd017d9e428bec).
 
-- [`audio\dsp\matrix_pmul`](../../docs/core_catalog/bindings/audio.lm2#L25442)
+- [`audio\dsp\matrix_pmul`](../../docs/core_catalog/bindings/audio.lm2#L19664)
 
   Выполните поточечное умножение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrix_pmul`](../../docs/core_catalog/bindings/audio.lm2#L25442):**
+  **Форма вызова [`matrix_pmul`](../../docs/core_catalog/bindings/audio.lm2#L19664):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_pmul(input__x input__y input__z input__r input__c)
@@ -1441,11 +1441,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_372cdcc67fb59b91).
 
-- [`audio\dsp\matrix_print`](../../docs/core_catalog/bindings/audio.lm2#L25724)
+- [`audio\dsp\matrix_print`](../../docs/core_catalog/bindings/audio.lm2#L19946)
 
   Распечатать array как матрицу на стандартный вывод
 
-  **Форма вызова [`matrix_print`](../../docs/core_catalog/bindings/audio.lm2#L25724):**
+  **Форма вызова [`matrix_print`](../../docs/core_catalog/bindings/audio.lm2#L19946):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_print(input__x input__r input__c)
@@ -1457,11 +1457,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_456525146de2a45a).
 
-- [`audio\dsp\matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25842)
+- [`audio\dsp\matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20064)
 
   Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей. Примечание: все матрицы квадратные.
 
-  **Форма вызова [`matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25842):**
+  **Форма вызова [`matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20064):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
@@ -1473,11 +1473,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f66d44f000861fa8).
 
-- [`audio\dsp\matrix_sub`](../../docs/core_catalog/bindings/audio.lm2#L25454)
+- [`audio\dsp\matrix_sub`](../../docs/core_catalog/bindings/audio.lm2#L19676)
 
   Выполнить поточечное вычитание между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrix_sub`](../../docs/core_catalog/bindings/audio.lm2#L25454):**
+  **Форма вызова [`matrix_sub`](../../docs/core_catalog/bindings/audio.lm2#L19676):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_sub(input__x input__y input__z input__r input__c)
@@ -1489,11 +1489,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ee78711518f7084a).
 
-- [`audio\dsp\matrix_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L25954)
+- [`audio\dsp\matrix_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L20176)
 
   Поменять местами строки _r1 и _r2 матрицы \(\vec{X}\)
 
-  **Форма вызова [`matrix_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L25954):**
+  **Форма вызова [`matrix_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L20176):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_swaprows(input__x input__r input__c input__r1 input__r2)
@@ -1505,11 +1505,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_893e6947463f6256).
 
-- [`audio\dsp\matrix_trans`](../../docs/core_catalog/bindings/audio.lm2#L25732)
+- [`audio\dsp\matrix_trans`](../../docs/core_catalog/bindings/audio.lm2#L19954)
 
   Вычислить транспонирование матрицы \(\vec{X}\) на месте
 
-  **Форма вызова [`matrix_trans`](../../docs/core_catalog/bindings/audio.lm2#L25732):**
+  **Форма вызова [`matrix_trans`](../../docs/core_catalog/bindings/audio.lm2#L19954):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_trans(input__x input__r input__c)
@@ -1521,11 +1521,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5a467724517213f7).
 
-- [`audio\dsp\matrix_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L25789)
+- [`audio\dsp\matrix_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L20011)
 
   Вычислите \(\vec{X}^T\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова [`matrix_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L25789):**
+  **Форма вызова [`matrix_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L20011):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_transpose_mul(input__x input__m input__n input__xTx)
@@ -1537,11 +1537,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_be8756c1f5f64743).
 
-- [`audio\dsp\matrix_zeros`](../../docs/core_catalog/bindings/audio.lm2#L25740)
+- [`audio\dsp\matrix_zeros`](../../docs/core_catalog/bindings/audio.lm2#L19962)
 
   Сгенерируйте матрицу, состоящую из всех нулей, размером \(n\)
 
-  **Форма вызова [`matrix_zeros`](../../docs/core_catalog/bindings/audio.lm2#L25740):**
+  **Форма вызова [`matrix_zeros`](../../docs/core_catalog/bindings/audio.lm2#L19962):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_zeros(input__x input__r input__c)
@@ -1553,11 +1553,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d1fcf848f8f1174d).
 
-- [`audio\dsp\matrixc_add`](../../docs/core_catalog/bindings/audio.lm2#L23666)
+- [`audio\dsp\matrixc_add`](../../docs/core_catalog/bindings/audio.lm2#L21407)
 
   Выполните поточечное сложение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохраняя результат в выходной матрице \(\vec{Z}\). То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrixc_add`](../../docs/core_catalog/bindings/audio.lm2#L23666):**
+  **Форма вызова [`matrixc_add`](../../docs/core_catalog/bindings/audio.lm2#L21407):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_add(input__x input__y input__z input__r input__c)
@@ -1569,11 +1569,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8270dab30131d625).
 
-- [`audio\dsp\matrixc_aug`](../../docs/core_catalog/bindings/audio.lm2#L24032)
+- [`audio\dsp\matrixc_aug`](../../docs/core_catalog/bindings/audio.lm2#L21854)
 
   Дополните две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\) примечание: _rz = _rx = _ry, _rx = _ry и _cz = _cx + _cy
 
-  **Форма вызова [`matrixc_aug`](../../docs/core_catalog/bindings/audio.lm2#L24032):**
+  **Форма вызова [`matrixc_aug`](../../docs/core_catalog/bindings/audio.lm2#L21854):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
@@ -1585,11 +1585,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ae79ab88286b53f2).
 
-- [`audio\dsp\matrixc_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L23857)
+- [`audio\dsp\matrixc_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L21637)
 
   Решите линейную систему уравнений method сопряженных градиентов.
 
-  **Форма вызова [`matrixc_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L23857):**
+  **Форма вызова [`matrixc_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L21637):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_cgsolve(input__A input__n input__b input__x input__opts)
@@ -1601,11 +1601,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1facc4a600332ddb).
 
-- [`audio\dsp\matrixc_chol`](../../docs/core_catalog/bindings/audio.lm2#L23883)
+- [`audio\dsp\matrixc_chol`](../../docs/core_catalog/bindings/audio.lm2#L21574)
 
   Вычислите разложение Холецкого симметричной/эрмитовой положительно определенной матрицы как \( \vec{A} = \vec{L}\vec{L}^T \)
 
-  **Форма вызова [`matrixc_chol`](../../docs/core_catalog/bindings/audio.lm2#L23883):**
+  **Форма вызова [`matrixc_chol`](../../docs/core_catalog/bindings/audio.lm2#L21574):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_chol(input__a input__n input__l)
@@ -1617,11 +1617,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_af6e525a65c118dc).
 
-- [`audio\dsp\matrixc_det`](../../docs/core_catalog/bindings/audio.lm2#L23942)
+- [`audio\dsp\matrixc_det`](../../docs/core_catalog/bindings/audio.lm2#L21745)
 
   Вычислить определитель квадратной матрицы \(\vec{X}\)
 
-  **Форма вызова [`matrixc_det`](../../docs/core_catalog/bindings/audio.lm2#L23942):**
+  **Форма вызова [`matrixc_det`](../../docs/core_catalog/bindings/audio.lm2#L21745):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_det(input__x input__r input__c)
@@ -1633,11 +1633,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_dab45e2cb5c36bc8).
 
-- [`audio\dsp\matrixc_div`](../../docs/core_catalog/bindings/audio.lm2#L23719)
+- [`audio\dsp\matrixc_div`](../../docs/core_catalog/bindings/audio.lm2#L21460)
 
   Решите \(\vec{X} = \vec{Y} \vec{Z}\) для \(\vec{Z}\) для квадратных матриц размера \(n\)
 
-  **Форма вызова [`matrixc_div`](../../docs/core_catalog/bindings/audio.lm2#L23719):**
+  **Форма вызова [`matrixc_div`](../../docs/core_catalog/bindings/audio.lm2#L21460):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_div(input__x input__y input__z input__n)
@@ -1649,11 +1649,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f4087956fb5a971f).
 
-- [`audio\dsp\matrixc_eye`](../../docs/core_catalog/bindings/audio.lm2#L23802)
+- [`audio\dsp\matrixc_eye`](../../docs/core_catalog/bindings/audio.lm2#L21543)
 
   Сгенерируйте единичную квадратную матрицу размера \(n\)
 
-  **Форма вызова [`matrixc_eye`](../../docs/core_catalog/bindings/audio.lm2#L23802):**
+  **Форма вызова [`matrixc_eye`](../../docs/core_catalog/bindings/audio.lm2#L21543):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_eye(input__x input__n)
@@ -1665,11 +1665,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7cd63aa22e6d1d68).
 
-- [`audio\dsp\matrixc_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L23956)
+- [`audio\dsp\matrixc_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L21683)
 
   Выполните исключение Гаусса-Жордана на матрице \(\vec{X}\)
 
-  **Форма вызова [`matrixc_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L23956):**
+  **Форма вызова [`matrixc_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L21683):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_gjelim(input__x input__r input__c)
@@ -1681,11 +1681,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_474603aeeb9be99e).
 
-- [`audio\dsp\matrixc_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L24117)
+- [`audio\dsp\matrixc_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21762)
 
   Выполните ортонормировку с помощью алгоритма Грама-Шмидта.
 
-  **Форма вызова [`matrixc_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L24117):**
+  **Форма вызова [`matrixc_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21762):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_gramschmidt(input__A input__r input__c input__v)
@@ -1697,11 +1697,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_424e5a062f7b1320).
 
-- [`audio\dsp\matrixc_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L23964)
+- [`audio\dsp\matrixc_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21691)
 
   Вычислите эрмитово транспонирование на месте матрицы \(\vec{X}\)
 
-  **Форма вызова [`matrixc_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L23964):**
+  **Форма вызова [`matrixc_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21691):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_hermitian(input__x input__r input__c)
@@ -1713,11 +1713,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_83f1b9dc71e6c2b8).
 
-- [`audio\dsp\matrixc_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L24133)
+- [`audio\dsp\matrixc_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L21778)
 
   Вычислите \(\vec{X}^H\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова [`matrixc_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L24133):**
+  **Форма вызова [`matrixc_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L21778):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_hermitian_mul(input__x input__m input__n input__xHx)
@@ -1729,11 +1729,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_93bb39d6ceba58a6).
 
-- [`audio\dsp\matrixc_inv`](../../docs/core_catalog/bindings/audio.lm2#L23972)
+- [`audio\dsp\matrixc_inv`](../../docs/core_catalog/bindings/audio.lm2#L21699)
 
   Вычислить обратную квадратную матрицу \(\vec{X}\)
 
-  **Форма вызова [`matrixc_inv`](../../docs/core_catalog/bindings/audio.lm2#L23972):**
+  **Форма вызова [`matrixc_inv`](../../docs/core_catalog/bindings/audio.lm2#L21699):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_inv(input__x input__r input__c)
@@ -1745,11 +1745,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_55953d0dadbe7c13).
 
-- [`audio\dsp\matrixc_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L23867)
+- [`audio\dsp\matrixc_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L21647)
 
   Решите линейную систему \(n\) уравнений: \(\vec{A}\vec{x} = \vec{b}\)
 
-  **Форма вызова [`matrixc_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L23867):**
+  **Форма вызова [`matrixc_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L21647):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_linsolve(input__A input__n input__b input__x input__opts)
@@ -1761,11 +1761,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c1351b8ce2e39422).
 
-- [`audio\dsp\matrixc_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L24068)
+- [`audio\dsp\matrixc_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L21911)
 
   Выполните разложение L/U/P, используя method Краута.
 
-  **Форма вызова [`matrixc_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L24068):**
+  **Форма вызова [`matrixc_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L21911):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
@@ -1777,11 +1777,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0b4ce95a194257b8).
 
-- [`audio\dsp\matrixc_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L24079)
+- [`audio\dsp\matrixc_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L21922)
 
   Выполните разложение L/U/P, method Дулитла.
 
-  **Форма вызова [`matrixc_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L24079):**
+  **Форма вызова [`matrixc_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L21922):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
@@ -1793,11 +1793,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f31c1a8b1dc3284c).
 
-- [`audio\dsp\matrixc_mul`](../../docs/core_catalog/bindings/audio.lm2#L24047)
+- [`audio\dsp\matrixc_mul`](../../docs/core_catalog/bindings/audio.lm2#L21869)
 
   Умножьте две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\). примечание: _rz = _rx, _cz = _cy и _cx = _ry
 
-  **Форма вызова [`matrixc_mul`](../../docs/core_catalog/bindings/audio.lm2#L24047):**
+  **Форма вызова [`matrixc_mul`](../../docs/core_catalog/bindings/audio.lm2#L21869):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
@@ -1809,11 +1809,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_67d2368662684c08).
 
-- [`audio\dsp\matrixc_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L24165)
+- [`audio\dsp\matrixc_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21810)
 
   Вычислите \(\vec{X}\vec{X}^H\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова [`matrixc_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L24165):**
+  **Форма вызова [`matrixc_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21810):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_mul_hermitian(input__x input__m input__n input__xxH)
@@ -1825,11 +1825,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e0787d116d6e2627).
 
-- [`audio\dsp\matrixc_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L24181)
+- [`audio\dsp\matrixc_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L21826)
 
   Вычислите \(\vec{X}\vec{X}^T\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова [`matrixc_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L24181):**
+  **Форма вызова [`matrixc_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L21826):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_mul_transpose(input__x input__m input__n input__xxT)
@@ -1841,11 +1841,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a1414a4be3666664).
 
-- [`audio\dsp\matrixc_ones`](../../docs/core_catalog/bindings/audio.lm2#L23980)
+- [`audio\dsp\matrixc_ones`](../../docs/core_catalog/bindings/audio.lm2#L21707)
 
   Сгенерируйте матрицу размера \(n\)
 
-  **Форма вызова [`matrixc_ones`](../../docs/core_catalog/bindings/audio.lm2#L23980):**
+  **Форма вызова [`matrixc_ones`](../../docs/core_catalog/bindings/audio.lm2#L21707):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_ones(input__x input__r input__c)
@@ -1857,11 +1857,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c44fc2c07111a00f).
 
-- [`audio\dsp\matrixc_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L23678)
+- [`audio\dsp\matrixc_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L21419)
 
   Выполнить поточечное деление между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrixc_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L23678):**
+  **Форма вызова [`matrixc_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L21419):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_pdiv(input__x input__y input__z input__r input__c)
@@ -1873,11 +1873,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ae9144f525a37f44).
 
-- [`audio\dsp\matrixc_pivot`](../../docs/core_catalog/bindings/audio.lm2#L24200)
+- [`audio\dsp\matrixc_pivot`](../../docs/core_catalog/bindings/audio.lm2#L21941)
 
   Поворот на элементе \(\vec{X}_{i,j}\)
 
-  **Форма вызова [`matrixc_pivot`](../../docs/core_catalog/bindings/audio.lm2#L24200):**
+  **Форма вызова [`matrixc_pivot`](../../docs/core_catalog/bindings/audio.lm2#L21941):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_pivot(input__x input__r input__c input__i input__j)
@@ -1889,11 +1889,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3271e53fa21c7d70).
 
-- [`audio\dsp\matrixc_pmul`](../../docs/core_catalog/bindings/audio.lm2#L23690)
+- [`audio\dsp\matrixc_pmul`](../../docs/core_catalog/bindings/audio.lm2#L21431)
 
   Выполните поточечное умножение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrixc_pmul`](../../docs/core_catalog/bindings/audio.lm2#L23690):**
+  **Форма вызова [`matrixc_pmul`](../../docs/core_catalog/bindings/audio.lm2#L21431):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_pmul(input__x input__y input__z input__r input__c)
@@ -1905,11 +1905,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_714ba7c1d778672a).
 
-- [`audio\dsp\matrixc_print`](../../docs/core_catalog/bindings/audio.lm2#L23988)
+- [`audio\dsp\matrixc_print`](../../docs/core_catalog/bindings/audio.lm2#L21715)
 
   Распечатать array как матрицу на стандартный вывод
 
-  **Форма вызова [`matrixc_print`](../../docs/core_catalog/bindings/audio.lm2#L23988):**
+  **Форма вызова [`matrixc_print`](../../docs/core_catalog/bindings/audio.lm2#L21715):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_print(input__x input__r input__c)
@@ -1921,11 +1921,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_74030588e78fb5a5).
 
-- [`audio\dsp\matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L24100)
+- [`audio\dsp\matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21890)
 
   Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей. Примечание: все матрицы квадратные.
 
-  **Форма вызова [`matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L24100):**
+  **Форма вызова [`matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21890):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
@@ -1937,11 +1937,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4f85826402a8461a).
 
-- [`audio\dsp\matrixc_sub`](../../docs/core_catalog/bindings/audio.lm2#L23702)
+- [`audio\dsp\matrixc_sub`](../../docs/core_catalog/bindings/audio.lm2#L21443)
 
   Выполнить поточечное вычитание между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrixc_sub`](../../docs/core_catalog/bindings/audio.lm2#L23702):**
+  **Форма вызова [`matrixc_sub`](../../docs/core_catalog/bindings/audio.lm2#L21443):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_sub(input__x input__y input__z input__r input__c)
@@ -1953,11 +1953,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_225ac6c4f8f00655).
 
-- [`audio\dsp\matrixc_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L24218)
+- [`audio\dsp\matrixc_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L21959)
 
   Поменять местами строки _r1 и _r2 матрицы \(\vec{X}\)
 
-  **Форма вызова [`matrixc_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L24218):**
+  **Форма вызова [`matrixc_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L21959):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_swaprows(input__x input__r input__c input__r1 input__r2)
@@ -1969,11 +1969,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9c5c6ccaecb10701).
 
-- [`audio\dsp\matrixc_trans`](../../docs/core_catalog/bindings/audio.lm2#L23996)
+- [`audio\dsp\matrixc_trans`](../../docs/core_catalog/bindings/audio.lm2#L21723)
 
   Вычислить транспонирование матрицы \(\vec{X}\) на месте
 
-  **Форма вызова [`matrixc_trans`](../../docs/core_catalog/bindings/audio.lm2#L23996):**
+  **Форма вызова [`matrixc_trans`](../../docs/core_catalog/bindings/audio.lm2#L21723):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_trans(input__x input__r input__c)
@@ -1985,11 +1985,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c698c194561361db).
 
-- [`audio\dsp\matrixc_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L24149)
+- [`audio\dsp\matrixc_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L21794)
 
   Вычислите \(\vec{X}^T\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова [`matrixc_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L24149):**
+  **Форма вызова [`matrixc_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L21794):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_transpose_mul(input__x input__m input__n input__xTx)
@@ -2001,11 +2001,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_57d6965e56c78b3d).
 
-- [`audio\dsp\matrixc_zeros`](../../docs/core_catalog/bindings/audio.lm2#L24004)
+- [`audio\dsp\matrixc_zeros`](../../docs/core_catalog/bindings/audio.lm2#L21731)
 
   Сгенерируйте матрицу, состоящую из всех нулей, размером \(n\)
 
-  **Форма вызова [`matrixc_zeros`](../../docs/core_catalog/bindings/audio.lm2#L24004):**
+  **Форма вызова [`matrixc_zeros`](../../docs/core_catalog/bindings/audio.lm2#L21731):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_zeros(input__x input__r input__c)
@@ -2017,11 +2017,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ffe3ed2062a8e7ad).
 
-- [`audio\dsp\matrixf_add`](../../docs/core_catalog/bindings/audio.lm2#L26067)
+- [`audio\dsp\matrixf_add`](../../docs/core_catalog/bindings/audio.lm2#L20244)
 
   Выполните поточечное сложение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохраняя результат в выходной матрице \(\vec{Z}\). То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrixf_add`](../../docs/core_catalog/bindings/audio.lm2#L26067):**
+  **Форма вызова [`matrixf_add`](../../docs/core_catalog/bindings/audio.lm2#L20244):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_add(input__x input__y input__z input__r input__c)
@@ -2033,11 +2033,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0ac2d74b0dcc123b).
 
-- [`audio\dsp\matrixf_aug`](../../docs/core_catalog/bindings/audio.lm2#L27093)
+- [`audio\dsp\matrixf_aug`](../../docs/core_catalog/bindings/audio.lm2#L21315)
 
   Дополните две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\) примечание: _rz = _rx = _ry, _rx = _ry и _cz = _cx + _cy
 
-  **Форма вызова [`matrixf_aug`](../../docs/core_catalog/bindings/audio.lm2#L27093):**
+  **Форма вызова [`matrixf_aug`](../../docs/core_catalog/bindings/audio.lm2#L21315):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
@@ -2049,11 +2049,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_faebb9dba3ac5ba4).
 
-- [`audio\dsp\matrixf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L26670)
+- [`audio\dsp\matrixf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L20864)
 
   Решите линейную систему уравнений method сопряженных градиентов.
 
-  **Форма вызова [`matrixf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L26670):**
+  **Форма вызова [`matrixf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L20864):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_cgsolve(input__A input__n input__b input__x input__opts)
@@ -2065,11 +2065,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b2cb4660495fa62c).
 
-- [`audio\dsp\matrixf_chol`](../../docs/core_catalog/bindings/audio.lm2#L26558)
+- [`audio\dsp\matrixf_chol`](../../docs/core_catalog/bindings/audio.lm2#L20752)
 
   Вычислите разложение Холецкого симметричной/эрмитовой положительно определенной матрицы как \( \vec{A} = \vec{L}\vec{L}^T \)
 
-  **Форма вызова [`matrixf_chol`](../../docs/core_catalog/bindings/audio.lm2#L26558):**
+  **Форма вызова [`matrixf_chol`](../../docs/core_catalog/bindings/audio.lm2#L20752):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_chol(input__a input__n input__l)
@@ -2081,11 +2081,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_161f9ed06a5a5dc2).
 
-- [`audio\dsp\matrixf_det`](../../docs/core_catalog/bindings/audio.lm2#L26835)
+- [`audio\dsp\matrixf_det`](../../docs/core_catalog/bindings/audio.lm2#L21057)
 
   Вычислить определитель квадратной матрицы \(\vec{X}\)
 
-  **Форма вызова [`matrixf_det`](../../docs/core_catalog/bindings/audio.lm2#L26835):**
+  **Форма вызова [`matrixf_det`](../../docs/core_catalog/bindings/audio.lm2#L21057):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_det(input__x input__r input__c)
@@ -2097,11 +2097,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a19c979deb90f7fb).
 
-- [`audio\dsp\matrixf_div`](../../docs/core_catalog/bindings/audio.lm2#L26046)
+- [`audio\dsp\matrixf_div`](../../docs/core_catalog/bindings/audio.lm2#L20223)
 
   Решите \(\vec{X} = \vec{Y} \vec{Z}\) для \(\vec{Z}\) для квадратных матриц размера \(n\)
 
-  **Форма вызова [`matrixf_div`](../../docs/core_catalog/bindings/audio.lm2#L26046):**
+  **Форма вызова [`matrixf_div`](../../docs/core_catalog/bindings/audio.lm2#L20223):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_div(input__x input__y input__z input__n)
@@ -2113,11 +2113,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_37a11dd1133c2953).
 
-- [`audio\dsp\matrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L26411)
+- [`audio\dsp\matrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L20633)
 
   Сгенерируйте единичную квадратную матрицу размера \(n\)
 
-  **Форма вызова [`matrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L26411):**
+  **Форма вызова [`matrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L20633):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_eye(input__x input__n)
@@ -2129,11 +2129,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8bee327f37a5bc6e).
 
-- [`audio\dsp\matrixf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L26849)
+- [`audio\dsp\matrixf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L21071)
 
   Выполните исключение Гаусса-Жордана на матрице \(\vec{X}\)
 
-  **Форма вызова [`matrixf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L26849):**
+  **Форма вызова [`matrixf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L21071):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_gjelim(input__x input__r input__c)
@@ -2145,11 +2145,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_010b11ef36d54aa6).
 
-- [`audio\dsp\matrixf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L26914)
+- [`audio\dsp\matrixf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21136)
 
   Выполните ортонормировку с помощью алгоритма Грама-Шмидта.
 
-  **Форма вызова [`matrixf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L26914):**
+  **Форма вызова [`matrixf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21136):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_gramschmidt(input__A input__r input__c input__v)
@@ -2161,11 +2161,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cb1ae5451a6c93ad).
 
-- [`audio\dsp\matrixf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L26857)
+- [`audio\dsp\matrixf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21079)
 
   Вычислите эрмитово транспонирование на месте матрицы \(\vec{X}\)
 
-  **Форма вызова [`matrixf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L26857):**
+  **Форма вызова [`matrixf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21079):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_hermitian(input__x input__r input__c)
@@ -2177,11 +2177,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_112a18910136784b).
 
-- [`audio\dsp\matrixf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L26930)
+- [`audio\dsp\matrixf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L21152)
 
   Вычислите \(\vec{X}^H\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова [`matrixf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L26930):**
+  **Форма вызова [`matrixf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L21152):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_hermitian_mul(input__x input__m input__n input__xHx)
@@ -2193,11 +2193,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b884ae9613635a05).
 
-- [`audio\dsp\matrixf_inv`](../../docs/core_catalog/bindings/audio.lm2#L26865)
+- [`audio\dsp\matrixf_inv`](../../docs/core_catalog/bindings/audio.lm2#L21087)
 
   Вычислить обратную квадратную матрицу \(\vec{X}\)
 
-  **Форма вызова [`matrixf_inv`](../../docs/core_catalog/bindings/audio.lm2#L26865):**
+  **Форма вызова [`matrixf_inv`](../../docs/core_catalog/bindings/audio.lm2#L21087):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_inv(input__x input__r input__c)
@@ -2209,11 +2209,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4ade29b8d2f82910).
 
-- [`audio\dsp\matrixf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L26680)
+- [`audio\dsp\matrixf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L20874)
 
   Решите линейную систему \(n\) уравнений: \(\vec{A}\vec{x} = \vec{b}\)
 
-  **Форма вызова [`matrixf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L26680):**
+  **Форма вызова [`matrixf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L20874):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_linsolve(input__A input__n input__b input__x input__opts)
@@ -2225,11 +2225,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c104110be70d6fe6).
 
-- [`audio\dsp\matrixf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L27054)
+- [`audio\dsp\matrixf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L21276)
 
   Выполните разложение L/U/P, используя method Краута.
 
-  **Форма вызова [`matrixf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L27054):**
+  **Форма вызова [`matrixf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L21276):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
@@ -2241,11 +2241,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_603a45281c305d22).
 
-- [`audio\dsp\matrixf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L27065)
+- [`audio\dsp\matrixf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L21287)
 
   Выполните разложение L/U/P, method Дулитла.
 
-  **Форма вызова [`matrixf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L27065):**
+  **Форма вызова [`matrixf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L21287):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
@@ -2257,11 +2257,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_64a8c78ebfcd1e99).
 
-- [`audio\dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L27108)
+- [`audio\dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21330)
 
   Умножьте две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\). примечание: _rz = _rx, _cz = _cy и _cx = _ry
 
-  **Форма вызова [`matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L27108):**
+  **Форма вызова [`matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21330):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
@@ -2273,11 +2273,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_87521c170ed40a54).
 
-- [`audio\dsp\matrixf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L26962)
+- [`audio\dsp\matrixf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21184)
 
   Вычислите \(\vec{X}\vec{X}^H\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова [`matrixf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L26962):**
+  **Форма вызова [`matrixf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21184):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_mul_hermitian(input__x input__m input__n input__xxH)
@@ -2289,11 +2289,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_617222a9ff42f4af).
 
-- [`audio\dsp\matrixf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L26978)
+- [`audio\dsp\matrixf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L21200)
 
   Вычислите \(\vec{X}\vec{X}^T\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова [`matrixf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L26978):**
+  **Форма вызова [`matrixf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L21200):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_mul_transpose(input__x input__m input__n input__xxT)
@@ -2305,11 +2305,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4b1728a238459221).
 
-- [`audio\dsp\matrixf_ones`](../../docs/core_catalog/bindings/audio.lm2#L26873)
+- [`audio\dsp\matrixf_ones`](../../docs/core_catalog/bindings/audio.lm2#L21095)
 
   Сгенерируйте матрицу размера \(n\)
 
-  **Форма вызова [`matrixf_ones`](../../docs/core_catalog/bindings/audio.lm2#L26873):**
+  **Форма вызова [`matrixf_ones`](../../docs/core_catalog/bindings/audio.lm2#L21095):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_ones(input__x input__r input__c)
@@ -2321,11 +2321,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f45ab0a56e206cc1).
 
-- [`audio\dsp\matrixf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L26079)
+- [`audio\dsp\matrixf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L20256)
 
   Выполнить поточечное деление между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrixf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L26079):**
+  **Форма вызова [`matrixf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L20256):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_pdiv(input__x input__y input__z input__r input__c)
@@ -2337,11 +2337,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4da8c59793c4bc37).
 
-- [`audio\dsp\matrixf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L27127)
+- [`audio\dsp\matrixf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L21349)
 
   Поворот на элементе \(\vec{X}_{i,j}\)
 
-  **Форма вызова [`matrixf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L27127):**
+  **Форма вызова [`matrixf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L21349):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_pivot(input__x input__r input__c input__i input__j)
@@ -2353,11 +2353,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4b4dbf5084ae2dbc).
 
-- [`audio\dsp\matrixf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L26091)
+- [`audio\dsp\matrixf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L20268)
 
   Выполните поточечное умножение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrixf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L26091):**
+  **Форма вызова [`matrixf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L20268):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_pmul(input__x input__y input__z input__r input__c)
@@ -2369,11 +2369,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_04ad95e0ce082cd5).
 
-- [`audio\dsp\matrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L26881)
+- [`audio\dsp\matrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L21103)
 
   Распечатать array как матрицу на стандартный вывод
 
-  **Форма вызова [`matrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L26881):**
+  **Форма вызова [`matrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L21103):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_print(input__x input__r input__c)
@@ -2385,11 +2385,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1fb5f6b05255f0fe).
 
-- [`audio\dsp\matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L26999)
+- [`audio\dsp\matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21221)
 
   Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей. Примечание: все матрицы квадратные.
 
-  **Форма вызова [`matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L26999):**
+  **Форма вызова [`matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21221):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
@@ -2401,11 +2401,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2b4789db6bcda72a).
 
-- [`audio\dsp\matrixf_sub`](../../docs/core_catalog/bindings/audio.lm2#L26103)
+- [`audio\dsp\matrixf_sub`](../../docs/core_catalog/bindings/audio.lm2#L20280)
 
   Выполнить поточечное вычитание между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrixf_sub`](../../docs/core_catalog/bindings/audio.lm2#L26103):**
+  **Форма вызова [`matrixf_sub`](../../docs/core_catalog/bindings/audio.lm2#L20280):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_sub(input__x input__y input__z input__r input__c)
@@ -2417,11 +2417,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5d78966d4c41bec8).
 
-- [`audio\dsp\matrixf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L27145)
+- [`audio\dsp\matrixf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L21367)
 
   Поменять местами строки _r1 и _r2 матрицы \(\vec{X}\)
 
-  **Форма вызова [`matrixf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L27145):**
+  **Форма вызова [`matrixf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L21367):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_swaprows(input__x input__r input__c input__r1 input__r2)
@@ -2433,11 +2433,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_03a24f038e1182a9).
 
-- [`audio\dsp\matrixf_trans`](../../docs/core_catalog/bindings/audio.lm2#L26889)
+- [`audio\dsp\matrixf_trans`](../../docs/core_catalog/bindings/audio.lm2#L21111)
 
   Вычислить транспонирование матрицы \(\vec{X}\) на месте
 
-  **Форма вызова [`matrixf_trans`](../../docs/core_catalog/bindings/audio.lm2#L26889):**
+  **Форма вызова [`matrixf_trans`](../../docs/core_catalog/bindings/audio.lm2#L21111):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_trans(input__x input__r input__c)
@@ -2449,11 +2449,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_81b40cd27a01b698).
 
-- [`audio\dsp\matrixf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L26946)
+- [`audio\dsp\matrixf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L21168)
 
   Вычислите \(\vec{X}^T\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова [`matrixf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L26946):**
+  **Форма вызова [`matrixf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L21168):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_transpose_mul(input__x input__m input__n input__xTx)
@@ -2465,11 +2465,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7680d6edef7e79f7).
 
-- [`audio\dsp\matrixf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L26897)
+- [`audio\dsp\matrixf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L21119)
 
   Сгенерируйте матрицу, состоящую из всех нулей, размером \(n\)
 
-  **Форма вызова [`matrixf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L26897):**
+  **Форма вызова [`matrixf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L21119):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_zeros(input__x input__r input__c)
@@ -2491,11 +2491,11 @@ MatrixProduct:
 | `_A`, `_b`, `_n`, `_opts` | Коэффициенты квадратной системы размера `_n`, правая часть и настройки решателя. |
 | `_l`, `_u`, `_p` | Выходные нижний/верхний треугольные множители и перестановка для разложения. |
 
-- [`audio\dsp\matrixcf_add`](../../docs/core_catalog/bindings/audio.lm2#L24286)
+- [`audio\dsp\matrixcf_add`](../../docs/core_catalog/bindings/audio.lm2#L22010)
 
   Выполните поточечное сложение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохраняя результат в выходной матрице \(\vec{Z}\). То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrixcf_add`](../../docs/core_catalog/bindings/audio.lm2#L24286):**
+  **Форма вызова [`matrixcf_add`](../../docs/core_catalog/bindings/audio.lm2#L22010):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_add(input__x input__y input__z input__r input__c)
@@ -2507,11 +2507,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1199e78b589a246d).
 
-- [`audio\dsp\matrixcf_aug`](../../docs/core_catalog/bindings/audio.lm2#L25160)
+- [`audio\dsp\matrixcf_aug`](../../docs/core_catalog/bindings/audio.lm2#L23035)
 
   Дополните две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\) примечание: _rz = _rx = _ry, _rx = _ry и _cz = _cx + _cy
 
-  **Форма вызова [`matrixcf_aug`](../../docs/core_catalog/bindings/audio.lm2#L25160):**
+  **Форма вызова [`matrixcf_aug`](../../docs/core_catalog/bindings/audio.lm2#L23035):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
@@ -2523,11 +2523,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_344705fa8146be57).
 
-- [`audio\dsp\matrixcf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L24913)
+- [`audio\dsp\matrixcf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L22681)
 
   Решите линейную систему уравнений method сопряженных градиентов.
 
-  **Форма вызова [`matrixcf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L24913):**
+  **Форма вызова [`matrixcf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L22681):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_cgsolve(input__A input__n input__b input__x input__opts)
@@ -2539,11 +2539,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_48f337d506b2d836).
 
-- [`audio\dsp\matrixcf_chol`](../../docs/core_catalog/bindings/audio.lm2#L24837)
+- [`audio\dsp\matrixcf_chol`](../../docs/core_catalog/bindings/audio.lm2#L22605)
 
   Вычислите разложение Холецкого симметричной/эрмитовой положительно определенной матрицы как \( \vec{A} = \vec{L}\vec{L}^T \)
 
-  **Форма вызова [`matrixcf_chol`](../../docs/core_catalog/bindings/audio.lm2#L24837):**
+  **Форма вызова [`matrixcf_chol`](../../docs/core_catalog/bindings/audio.lm2#L22605):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_chol(input__a input__n input__l)
@@ -2555,11 +2555,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4d98902c7b94b546).
 
-- [`audio\dsp\matrixcf_det`](../../docs/core_catalog/bindings/audio.lm2#L25070)
+- [`audio\dsp\matrixcf_det`](../../docs/core_catalog/bindings/audio.lm2#L22873)
 
   Вычислить определитель квадратной матрицы \(\vec{X}\)
 
-  **Форма вызова [`matrixcf_det`](../../docs/core_catalog/bindings/audio.lm2#L25070):**
+  **Форма вызова [`matrixcf_det`](../../docs/core_catalog/bindings/audio.lm2#L22873):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_det(input__x input__r input__c)
@@ -2571,11 +2571,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_48612305da25cd1b).
 
-- [`audio\dsp\matrixcf_div`](../../docs/core_catalog/bindings/audio.lm2#L24246)
+- [`audio\dsp\matrixcf_div`](../../docs/core_catalog/bindings/audio.lm2#L22063)
 
   Решите \(\vec{X} = \vec{Y} \vec{Z}\) для \(\vec{Z}\) для квадратных матриц размера \(n\)
 
-  **Форма вызова [`matrixcf_div`](../../docs/core_catalog/bindings/audio.lm2#L24246):**
+  **Форма вызова [`matrixcf_div`](../../docs/core_catalog/bindings/audio.lm2#L22063):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_div(input__x input__y input__z input__n)
@@ -2587,11 +2587,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c5f6a6a0e5ec27ae).
 
-- [`audio\dsp\matrixcf_eye`](../../docs/core_catalog/bindings/audio.lm2#L24668)
+- [`audio\dsp\matrixcf_eye`](../../docs/core_catalog/bindings/audio.lm2#L22409)
 
   Сгенерируйте единичную квадратную матрицу размера \(n\)
 
-  **Форма вызова [`matrixcf_eye`](../../docs/core_catalog/bindings/audio.lm2#L24668):**
+  **Форма вызова [`matrixcf_eye`](../../docs/core_catalog/bindings/audio.lm2#L22409):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_eye(input__x input__n)
@@ -2603,11 +2603,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bd014f0618f5aa3c).
 
-- [`audio\dsp\matrixcf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L25084)
+- [`audio\dsp\matrixcf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L22811)
 
   Выполните исключение Гаусса-Жордана на матрице \(\vec{X}\)
 
-  **Форма вызова [`matrixcf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L25084):**
+  **Форма вызова [`matrixcf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L22811):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_gjelim(input__x input__r input__c)
@@ -2619,11 +2619,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_be75e8908ae65210).
 
-- [`audio\dsp\matrixcf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25245)
+- [`audio\dsp\matrixcf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L22890)
 
   Выполните ортонормировку с помощью алгоритма Грама-Шмидта.
 
-  **Форма вызова [`matrixcf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25245):**
+  **Форма вызова [`matrixcf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L22890):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_gramschmidt(input__A input__r input__c input__v)
@@ -2635,11 +2635,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8b24dfdda1a86bc8).
 
-- [`audio\dsp\matrixcf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25092)
+- [`audio\dsp\matrixcf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L22819)
 
   Вычислите эрмитово транспонирование на месте матрицы \(\vec{X}\)
 
-  **Форма вызова [`matrixcf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25092):**
+  **Форма вызова [`matrixcf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L22819):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_hermitian(input__x input__r input__c)
@@ -2651,11 +2651,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d8dd7fe3c46e2d91).
 
-- [`audio\dsp\matrixcf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L25261)
+- [`audio\dsp\matrixcf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L22906)
 
   Вычислите \(\vec{X}^H\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова [`matrixcf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L25261):**
+  **Форма вызова [`matrixcf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L22906):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_hermitian_mul(input__x input__m input__n input__xHx)
@@ -2667,11 +2667,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5c570e7fe646f459).
 
-- [`audio\dsp\matrixcf_inv`](../../docs/core_catalog/bindings/audio.lm2#L25100)
+- [`audio\dsp\matrixcf_inv`](../../docs/core_catalog/bindings/audio.lm2#L22827)
 
   Вычислить обратную квадратную матрицу \(\vec{X}\)
 
-  **Форма вызова [`matrixcf_inv`](../../docs/core_catalog/bindings/audio.lm2#L25100):**
+  **Форма вызова [`matrixcf_inv`](../../docs/core_catalog/bindings/audio.lm2#L22827):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_inv(input__x input__r input__c)
@@ -2683,11 +2683,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_99134ada36a24ae0).
 
-- [`audio\dsp\matrixcf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L24923)
+- [`audio\dsp\matrixcf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L22691)
 
   Решите линейную систему \(n\) уравнений: \(\vec{A}\vec{x} = \vec{b}\)
 
-  **Форма вызова [`matrixcf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L24923):**
+  **Форма вызова [`matrixcf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L22691):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_linsolve(input__A input__n input__b input__x input__opts)
@@ -2699,11 +2699,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_37f0b004b0488dc1).
 
-- [`audio\dsp\matrixcf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L25217)
+- [`audio\dsp\matrixcf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L22996)
 
   Выполните разложение L/U/P, используя method Краута.
 
-  **Форма вызова [`matrixcf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L25217):**
+  **Форма вызова [`matrixcf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L22996):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
@@ -2715,11 +2715,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2f110efaed94e8a5).
 
-- [`audio\dsp\matrixcf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L25228)
+- [`audio\dsp\matrixcf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L23007)
 
   Выполните разложение L/U/P, method Дулитла.
 
-  **Форма вызова [`matrixcf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L25228):**
+  **Форма вызова [`matrixcf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L23007):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
@@ -2731,11 +2731,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f62811ee96a05f14).
 
-- [`audio\dsp\matrixcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L25175)
+- [`audio\dsp\matrixcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L23050)
 
   Умножьте две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\). примечание: _rz = _rx, _cz = _cy и _cx = _ry
 
-  **Форма вызова [`matrixcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L25175):**
+  **Форма вызова [`matrixcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L23050):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
@@ -2747,11 +2747,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_edcdcde08c9ff7da).
 
-- [`audio\dsp\matrixcf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25293)
+- [`audio\dsp\matrixcf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L22938)
 
   Вычислите \(\vec{X}\vec{X}^H\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова [`matrixcf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25293):**
+  **Форма вызова [`matrixcf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L22938):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_mul_hermitian(input__x input__m input__n input__xxH)
@@ -2763,11 +2763,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c95c0465f3731922).
 
-- [`audio\dsp\matrixcf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L25309)
+- [`audio\dsp\matrixcf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L22954)
 
   Вычислите \(\vec{X}\vec{X}^T\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
-  **Форма вызова [`matrixcf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L25309):**
+  **Форма вызова [`matrixcf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L22954):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_mul_transpose(input__x input__m input__n input__xxT)
@@ -2779,11 +2779,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_63aec61ead08fb3a).
 
-- [`audio\dsp\matrixcf_ones`](../../docs/core_catalog/bindings/audio.lm2#L25108)
+- [`audio\dsp\matrixcf_ones`](../../docs/core_catalog/bindings/audio.lm2#L22835)
 
   Сгенерируйте матрицу размера \(n\)
 
-  **Форма вызова [`matrixcf_ones`](../../docs/core_catalog/bindings/audio.lm2#L25108):**
+  **Форма вызова [`matrixcf_ones`](../../docs/core_catalog/bindings/audio.lm2#L22835):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_ones(input__x input__r input__c)
@@ -2795,11 +2795,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ec45c1b49c5ce163).
 
-- [`audio\dsp\matrixcf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L24298)
+- [`audio\dsp\matrixcf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L22022)
 
   Выполнить поточечное деление между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrixcf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L24298):**
+  **Форма вызова [`matrixcf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L22022):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_pdiv(input__x input__y input__z input__r input__c)
@@ -2811,11 +2811,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_631b3cdbae9dbe3b).
 
-- [`audio\dsp\matrixcf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L25328)
+- [`audio\dsp\matrixcf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L23069)
 
   Поворот на элементе \(\vec{X}_{i,j}\)
 
-  **Форма вызова [`matrixcf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L25328):**
+  **Форма вызова [`matrixcf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L23069):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_pivot(input__x input__r input__c input__i input__j)
@@ -2827,11 +2827,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a53148b2c6fbf85d).
 
-- [`audio\dsp\matrixcf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L24310)
+- [`audio\dsp\matrixcf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L22034)
 
   Выполните поточечное умножение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrixcf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L24310):**
+  **Форма вызова [`matrixcf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L22034):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_pmul(input__x input__y input__z input__r input__c)
@@ -2843,11 +2843,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f8161fb55ae580d2).
 
-- [`audio\dsp\matrixcf_print`](../../docs/core_catalog/bindings/audio.lm2#L25116)
+- [`audio\dsp\matrixcf_print`](../../docs/core_catalog/bindings/audio.lm2#L22843)
 
   Распечатать array как матрицу на стандартный вывод
 
-  **Форма вызова [`matrixcf_print`](../../docs/core_catalog/bindings/audio.lm2#L25116):**
+  **Форма вызова [`matrixcf_print`](../../docs/core_catalog/bindings/audio.lm2#L22843):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_print(input__x input__r input__c)
@@ -2859,11 +2859,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6095a1968d7cf7f9).
 
-- [`audio\dsp\matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25196)
+- [`audio\dsp\matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L22975)
 
   Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей. Примечание: все матрицы квадратные.
 
-  **Форма вызова [`matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25196):**
+  **Форма вызова [`matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L22975):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
@@ -2875,11 +2875,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3d3c14d7615305f8).
 
-- [`audio\dsp\matrixcf_sub`](../../docs/core_catalog/bindings/audio.lm2#L24322)
+- [`audio\dsp\matrixcf_sub`](../../docs/core_catalog/bindings/audio.lm2#L22046)
 
   Выполнить поточечное вычитание между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
-  **Форма вызова [`matrixcf_sub`](../../docs/core_catalog/bindings/audio.lm2#L24322):**
+  **Форма вызова [`matrixcf_sub`](../../docs/core_catalog/bindings/audio.lm2#L22046):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_sub(input__x input__y input__z input__r input__c)
@@ -2891,11 +2891,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_82481dbcbbf53fed).
 
-- [`audio\dsp\matrixcf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L25346)
+- [`audio\dsp\matrixcf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L23087)
 
   Поменять местами строки _r1 и _r2 матрицы \(\vec{X}\)
 
-  **Форма вызова [`matrixcf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L25346):**
+  **Форма вызова [`matrixcf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L23087):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_swaprows(input__x input__r input__c input__r1 input__r2)
@@ -2907,11 +2907,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_285a09891566887a).
 
-- [`audio\dsp\matrixcf_trans`](../../docs/core_catalog/bindings/audio.lm2#L25124)
+- [`audio\dsp\matrixcf_trans`](../../docs/core_catalog/bindings/audio.lm2#L22851)
 
   Вычислить транспонирование матрицы \(\vec{X}\) на месте
 
-  **Форма вызова [`matrixcf_trans`](../../docs/core_catalog/bindings/audio.lm2#L25124):**
+  **Форма вызова [`matrixcf_trans`](../../docs/core_catalog/bindings/audio.lm2#L22851):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_trans(input__x input__r input__c)
@@ -2923,11 +2923,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e7fb3578f2bf1f43).
 
-- [`audio\dsp\matrixcf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L25277)
+- [`audio\dsp\matrixcf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L22922)
 
   Вычислите \(\vec{X}^T\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
-  **Форма вызова [`matrixcf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L25277):**
+  **Форма вызова [`matrixcf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L22922):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_transpose_mul(input__x input__m input__n input__xTx)
@@ -2939,11 +2939,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_72fb0d8a790e98cd).
 
-- [`audio\dsp\matrixcf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L25132)
+- [`audio\dsp\matrixcf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L22859)
 
   Сгенерируйте матрицу, состоящую из всех нулей, размером \(n\)
 
-  **Форма вызова [`matrixcf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L25132):**
+  **Форма вызова [`matrixcf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L22859):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_zeros(input__x input__r input__c)
@@ -2965,11 +2965,11 @@ MatrixProduct:
 | `_w`, `_roots` | Барицентрические веса либо выходной массив `_k−1` корней. |
 | `_a`, `_b`, `_c`, `_order_a`, `_order_b` | Множимые полиномы с указанными порядками и массив коэффициентов результата. |
 
-- [`audio\dsp\poly_findroots`](../../docs/core_catalog/bindings/audio.lm2#L25567)
+- [`audio\dsp\poly_findroots`](../../docs/core_catalog/bindings/audio.lm2#L19885)
 
   Найдите комплексные корни многочлена. _p : полиномиальные коэффициенты, [размер: _n x 1] _k : полиномиальная длина
 
-  **Форма вызова [`poly_findroots`](../../docs/core_catalog/bindings/audio.lm2#L25567):**
+  **Форма вызова [`poly_findroots`](../../docs/core_catalog/bindings/audio.lm2#L19885):**
 
   ```lm2
   audio\dsp\liquid_dsp\poly_findroots(input__poly input__n input__roots)
@@ -2991,11 +2991,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_809342120ac699ce).
 
-- [`audio\dsp\poly_fit`](../../docs/core_catalog/bindings/audio.lm2#L25524)
+- [`audio\dsp\poly_fit`](../../docs/core_catalog/bindings/audio.lm2#L19746)
 
   Выполните аппроксимацию полиномом по методу наименьших квадратов для dataset
 
-  **Форма вызова [`poly_fit`](../../docs/core_catalog/bindings/audio.lm2#L25524):**
+  **Форма вызова [`poly_fit`](../../docs/core_catalog/bindings/audio.lm2#L19746):**
 
   ```lm2
   audio\dsp\liquid_dsp\poly_fit(input__x input__y input__n input__p input__k)
@@ -3007,11 +3007,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fd5b1d45060f4a21).
 
-- [`audio\dsp\poly_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L25505)
+- [`audio\dsp\poly_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L19727)
 
   Выполните точную подгонку полинома Лагранжа к dataset
 
-  **Форма вызова [`poly_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L25505):**
+  **Форма вызова [`poly_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L19727):**
 
   ```lm2
   audio\dsp\liquid_dsp\poly_fit_lagrange(input__x input__y input__n input__p)
@@ -3023,11 +3023,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_036f868b93a35203).
 
-- [`audio\dsp\poly_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L25613)
+- [`audio\dsp\poly_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19820)
 
   Вычислите подгонку полинома Лагранжа в барицентрической форме.
 
-  **Форма вызова [`poly_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L25613):**
+  **Форма вызова [`poly_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19820):**
 
   ```lm2
   audio\dsp\liquid_dsp\poly_fit_lagrange_barycentric(input__x input__n input__w)
@@ -3039,11 +3039,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1650ad6935fb1bf0).
 
-- [`audio\dsp\poly_mul`](../../docs/core_catalog/bindings/audio.lm2#L25663)
+- [`audio\dsp\poly_mul`](../../docs/core_catalog/bindings/audio.lm2#L19870)
 
   Разложите умножение двух многочленов \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) где order(c) = order(a) + порядок(b) + 1 и, следовательно, длина(c) = длина(a) + длина(b) - 1
 
-  **Форма вызова [`poly_mul`](../../docs/core_catalog/bindings/audio.lm2#L25663):**
+  **Форма вызова [`poly_mul`](../../docs/core_catalog/bindings/audio.lm2#L19870):**
 
   ```lm2
   audio\dsp\liquid_dsp\poly_mul(input__a input__order_a input__b input__order_b input__c)
@@ -3055,11 +3055,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ac1fed1f493bb0fc).
 
-- [`audio\dsp\poly_val`](../../docs/core_catalog/bindings/audio.lm2#L25552)
+- [`audio\dsp\poly_val`](../../docs/core_catalog/bindings/audio.lm2#L19774)
 
   Оценить полином _p по значению _x
 
-  **Форма вызова [`poly_val`](../../docs/core_catalog/bindings/audio.lm2#L25552):**
+  **Форма вызова [`poly_val`](../../docs/core_catalog/bindings/audio.lm2#L19774):**
 
   ```lm2
   audio\dsp\liquid_dsp\poly_val(input__p input__k input__x)
@@ -3071,11 +3071,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_43017aeaa47925be).
 
-- [`audio\dsp\poly_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L25380)
+- [`audio\dsp\poly_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19602)
 
   Выполните интерполяцию полинома Лагранжа с помощью барицентрической формы весов.
 
-  **Форма вызова [`poly_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L25380):**
+  **Форма вызова [`poly_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19602):**
 
   ```lm2
   audio\dsp\liquid_dsp\poly_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
@@ -3087,11 +3087,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ff0ae96918722192).
 
-- [`audio\dsp\polyc_findroots`](../../docs/core_catalog/bindings/audio.lm2#L23897)
+- [`audio\dsp\polyc_findroots`](../../docs/core_catalog/bindings/audio.lm2#L21588)
 
   Найдите комплексные корни многочлена. _p : полиномиальные коэффициенты, [размер: _n x 1] _k : полиномиальная длина
 
-  **Форма вызова [`polyc_findroots`](../../docs/core_catalog/bindings/audio.lm2#L23897):**
+  **Форма вызова [`polyc_findroots`](../../docs/core_catalog/bindings/audio.lm2#L21588):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyc_findroots(input__poly input__n input__roots)
@@ -3113,11 +3113,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9dc111f7a461d871).
 
-- [`audio\dsp\polyc_fit`](../../docs/core_catalog/bindings/audio.lm2#L23789)
+- [`audio\dsp\polyc_fit`](../../docs/core_catalog/bindings/audio.lm2#L21496)
 
   Выполните аппроксимацию полиномом по методу наименьших квадратов для dataset
 
-  **Форма вызова [`polyc_fit`](../../docs/core_catalog/bindings/audio.lm2#L23789):**
+  **Форма вызова [`polyc_fit`](../../docs/core_catalog/bindings/audio.lm2#L21496):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyc_fit(input__x input__y input__n input__p input__k)
@@ -3129,11 +3129,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d885bda9c32de807).
 
-- [`audio\dsp\polyc_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L23753)
+- [`audio\dsp\polyc_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L21530)
 
   Выполните точную подгонку полинома Лагранжа к dataset
 
-  **Форма вызова [`polyc_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L23753):**
+  **Форма вызова [`polyc_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L21530):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyc_fit_lagrange(input__x input__y input__n input__p)
@@ -3145,11 +3145,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_37030a40ee66ec68).
 
-- [`audio\dsp\polyc_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L23927)
+- [`audio\dsp\polyc_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L21618)
 
   Вычислите подгонку полинома Лагранжа в барицентрической форме.
 
-  **Форма вызова [`polyc_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L23927):**
+  **Форма вызова [`polyc_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L21618):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyc_fit_lagrange_barycentric(input__x input__n input__w)
@@ -3161,11 +3161,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0ae61c8b1fd9b617).
 
-- [`audio\dsp\polyc_mul`](../../docs/core_catalog/bindings/audio.lm2#L23838)
+- [`audio\dsp\polyc_mul`](../../docs/core_catalog/bindings/audio.lm2#L21668)
 
   Разложите умножение двух многочленов \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) где order(c) = order(a) + порядок(b) + 1 и, следовательно, длина(c) = длина(a) + длина(b) - 1
 
-  **Форма вызова [`polyc_mul`](../../docs/core_catalog/bindings/audio.lm2#L23838):**
+  **Форма вызова [`polyc_mul`](../../docs/core_catalog/bindings/audio.lm2#L21668):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyc_mul(input__a input__order_a input__b input__order_b input__c)
@@ -3177,11 +3177,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_59e6d02b775be6b9).
 
-- [`audio\dsp\polyc_val`](../../docs/core_catalog/bindings/audio.lm2#L23817)
+- [`audio\dsp\polyc_val`](../../docs/core_catalog/bindings/audio.lm2#L21558)
 
   Оценить полином _p по значению _x
 
-  **Форма вызова [`polyc_val`](../../docs/core_catalog/bindings/audio.lm2#L23817):**
+  **Форма вызова [`polyc_val`](../../docs/core_catalog/bindings/audio.lm2#L21558):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyc_val(input__p input__k input__x)
@@ -3193,11 +3193,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_10cd2ea244a3f13d).
 
-- [`audio\dsp\polyc_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L23645)
+- [`audio\dsp\polyc_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L21386)
 
   Выполните интерполяцию полинома Лагранжа с помощью барицентрической формы весов.
 
-  **Форма вызова [`polyc_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L23645):**
+  **Форма вызова [`polyc_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L21386):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyc_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
@@ -3209,11 +3209,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d3b9eee1387ed3a3).
 
-- [`audio\dsp\polycf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L24851)
+- [`audio\dsp\polycf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L22619)
 
   Найдите комплексные корни многочлена. _p : полиномиальные коэффициенты, [размер: _n x 1] _k : полиномиальная длина
 
-  **Форма вызова [`polycf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L24851):**
+  **Форма вызова [`polycf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L22619):**
 
   ```lm2
   audio\dsp\liquid_dsp\polycf_findroots(input__poly input__n input__roots)
@@ -3235,11 +3235,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_117a5fcd194c62d6).
 
-- [`audio\dsp\polycf_fit`](../../docs/core_catalog/bindings/audio.lm2#L24388)
+- [`audio\dsp\polycf_fit`](../../docs/core_catalog/bindings/audio.lm2#L22186)
 
   Выполните аппроксимацию полиномом по методу наименьших квадратов для dataset
 
-  **Форма вызова [`polycf_fit`](../../docs/core_catalog/bindings/audio.lm2#L24388):**
+  **Форма вызова [`polycf_fit`](../../docs/core_catalog/bindings/audio.lm2#L22186):**
 
   ```lm2
   audio\dsp\liquid_dsp\polycf_fit(input__x input__y input__n input__p input__k)
@@ -3251,11 +3251,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8d9223843401eeb1).
 
-- [`audio\dsp\polycf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L24471)
+- [`audio\dsp\polycf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L22248)
 
   Выполните точную подгонку полинома Лагранжа к dataset
 
-  **Форма вызова [`polycf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L24471):**
+  **Форма вызова [`polycf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L22248):**
 
   ```lm2
   audio\dsp\liquid_dsp\polycf_fit_lagrange(input__x input__y input__n input__p)
@@ -3267,11 +3267,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9f1c4cf1e7a0cc04).
 
-- [`audio\dsp\polycf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L24881)
+- [`audio\dsp\polycf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L22649)
 
   Вычислите подгонку полинома Лагранжа в барицентрической форме.
 
-  **Форма вызова [`polycf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L24881):**
+  **Форма вызова [`polycf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L22649):**
 
   ```lm2
   audio\dsp\liquid_dsp\polycf_fit_lagrange_barycentric(input__x input__n input__w)
@@ -3283,11 +3283,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b9444b83676434cc).
 
-- [`audio\dsp\polycf_mul`](../../docs/core_catalog/bindings/audio.lm2#L24944)
+- [`audio\dsp\polycf_mul`](../../docs/core_catalog/bindings/audio.lm2#L22782)
 
   Разложите умножение двух многочленов \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) где order(c) = order(a) + порядок(b) + 1 и, следовательно, длина(c) = длина(a) + длина(b) - 1
 
-  **Форма вызова [`polycf_mul`](../../docs/core_catalog/bindings/audio.lm2#L24944):**
+  **Форма вызова [`polycf_mul`](../../docs/core_catalog/bindings/audio.lm2#L22782):**
 
   ```lm2
   audio\dsp\liquid_dsp\polycf_mul(input__a input__order_a input__b input__order_b input__c)
@@ -3299,11 +3299,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cabf675dd9b10c5b).
 
-- [`audio\dsp\polycf_val`](../../docs/core_catalog/bindings/audio.lm2#L24683)
+- [`audio\dsp\polycf_val`](../../docs/core_catalog/bindings/audio.lm2#L22537)
 
   Оценить полином _p по значению _x
 
-  **Форма вызова [`polycf_val`](../../docs/core_catalog/bindings/audio.lm2#L24683):**
+  **Форма вызова [`polycf_val`](../../docs/core_catalog/bindings/audio.lm2#L22537):**
 
   ```lm2
   audio\dsp\liquid_dsp\polycf_val(input__p input__k input__x)
@@ -3315,11 +3315,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a7d2644cf478e213).
 
-- [`audio\dsp\polycf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L24265)
+- [`audio\dsp\polycf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L21989)
 
   Выполните интерполяцию полинома Лагранжа с помощью барицентрической формы весов.
 
-  **Форма вызова [`polycf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L24265):**
+  **Форма вызова [`polycf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L21989):**
 
   ```lm2
   audio\dsp\liquid_dsp\polycf_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
@@ -3331,11 +3331,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1837eb1b7c4a8a16).
 
-- [`audio\dsp\polyf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L26529)
+- [`audio\dsp\polyf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L20987)
 
   Найдите комплексные корни многочлена. _p : полиномиальные коэффициенты, [размер: _n x 1] _k : полиномиальная длина
 
-  **Форма вызова [`polyf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L26529):**
+  **Форма вызова [`polyf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L20987):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyf_findroots(input__poly input__n input__roots)
@@ -3357,11 +3357,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1fa607c128c66e8e).
 
-- [`audio\dsp\polyf_fit`](../../docs/core_catalog/bindings/audio.lm2#L26268)
+- [`audio\dsp\polyf_fit`](../../docs/core_catalog/bindings/audio.lm2#L20445)
 
   Выполните аппроксимацию полиномом по методу наименьших квадратов для dataset
 
-  **Форма вызова [`polyf_fit`](../../docs/core_catalog/bindings/audio.lm2#L26268):**
+  **Форма вызова [`polyf_fit`](../../docs/core_catalog/bindings/audio.lm2#L20445):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyf_fit(input__x input__y input__n input__p input__k)
@@ -3373,11 +3373,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e8e11cb4effe24f2).
 
-- [`audio\dsp\polyf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L26225)
+- [`audio\dsp\polyf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20402)
 
   Выполните точную подгонку полинома Лагранжа к dataset
 
-  **Форма вызова [`polyf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L26225):**
+  **Форма вызова [`polyf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20402):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyf_fit_lagrange(input__x input__y input__n input__p)
@@ -3389,11 +3389,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_923019241c376bac).
 
-- [`audio\dsp\polyf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L26614)
+- [`audio\dsp\polyf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20808)
 
   Вычислите подгонку полинома Лагранжа в барицентрической форме.
 
-  **Форма вызова [`polyf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L26614):**
+  **Форма вызова [`polyf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20808):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyf_fit_lagrange_barycentric(input__x input__n input__w)
@@ -3405,11 +3405,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fd502b9c925a006c).
 
-- [`audio\dsp\polyf_mul`](../../docs/core_catalog/bindings/audio.lm2#L26778)
+- [`audio\dsp\polyf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20972)
 
   Разложите умножение двух многочленов \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) где order(c) = order(a) + порядок(b) + 1 и, следовательно, длина(c) = длина(a) + длина(b) - 1
 
-  **Форма вызова [`polyf_mul`](../../docs/core_catalog/bindings/audio.lm2#L26778):**
+  **Форма вызова [`polyf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20972):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyf_mul(input__a input__order_a input__b input__order_b input__c)
@@ -3421,11 +3421,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7d4d77a5214ed0fc).
 
-- [`audio\dsp\polyf_val`](../../docs/core_catalog/bindings/audio.lm2#L26440)
+- [`audio\dsp\polyf_val`](../../docs/core_catalog/bindings/audio.lm2#L20662)
 
   Оценить полином _p по значению _x
 
-  **Форма вызова [`polyf_val`](../../docs/core_catalog/bindings/audio.lm2#L26440):**
+  **Форма вызова [`polyf_val`](../../docs/core_catalog/bindings/audio.lm2#L20662):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyf_val(input__p input__k input__x)
@@ -3437,11 +3437,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e9dcec2ee6af086c).
 
-- [`audio\dsp\polyf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L26029)
+- [`audio\dsp\polyf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20206)
 
   Выполните интерполяцию полинома Лагранжа с помощью барицентрической формы весов.
 
-  **Форма вызова [`polyf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L26029):**
+  **Форма вызова [`polyf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20206):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyf_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
@@ -3463,11 +3463,11 @@ MatrixProduct:
 | `_v` | Значение записываемого элемента разреженной матрицы. |
 | `_x`, `_y`, `_z`, `_A` | Матрицы или векторы выбранной операции: `_z` — результат бинарных матричных операций, `_y` — выход произведения с вектором. |
 
-- [`audio\dsp\smatrixb_clear`](../../docs/core_catalog/bindings/audio.lm2#L10143)
+- [`audio\dsp\smatrixb_clear`](../../docs/core_catalog/bindings/audio.lm2#L31156)
 
   Обнулить все элементы и сохранить выделенную memory
 
-  **Форма вызова [`smatrixb_clear`](../../docs/core_catalog/bindings/audio.lm2#L10143):**
+  **Форма вызова [`smatrixb_clear`](../../docs/core_catalog/bindings/audio.lm2#L31156):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_clear(input__q)
@@ -3479,11 +3479,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e7c5a778653cc24c).
 
-- [`audio\dsp\smatrixb_create`](../../docs/core_catalog/bindings/audio.lm2#L30216)
+- [`audio\dsp\smatrixb_create`](../../docs/core_catalog/bindings/audio.lm2#L32879)
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную нулями.
 
-  **Форма вызова [`smatrixb_create`](../../docs/core_catalog/bindings/audio.lm2#L30216):**
+  **Форма вызова [`smatrixb_create`](../../docs/core_catalog/bindings/audio.lm2#L32879):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_create(input__m input__n)
@@ -3495,11 +3495,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0182e72f5048510c).
 
-- [`audio\dsp\smatrixb_create_array`](../../docs/core_catalog/bindings/audio.lm2#L18662)
+- [`audio\dsp\smatrixb_create_array`](../../docs/core_catalog/bindings/audio.lm2#L23333)
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную в array.
 
-  **Форма вызова [`smatrixb_create_array`](../../docs/core_catalog/bindings/audio.lm2#L18662):**
+  **Форма вызова [`smatrixb_create_array`](../../docs/core_catalog/bindings/audio.lm2#L23333):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_create_array(input__x input__m input__n)
@@ -3511,11 +3511,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b3c588ae3cb6d786).
 
-- [`audio\dsp\smatrixb_delete`](../../docs/core_catalog/bindings/audio.lm2#L21341)
+- [`audio\dsp\smatrixb_delete`](../../docs/core_catalog/bindings/audio.lm2#L24466)
 
   Удалить элемент по index, освободив memory
 
-  **Форма вызова [`smatrixb_delete`](../../docs/core_catalog/bindings/audio.lm2#L21341):**
+  **Форма вызова [`smatrixb_delete`](../../docs/core_catalog/bindings/audio.lm2#L24466):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_delete(input__q input__m input__n)
@@ -3527,11 +3527,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a7daf54773f282a7).
 
-- [`audio\dsp\smatrixb_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10149)
+- [`audio\dsp\smatrixb_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31162)
 
   Уничтожить object, освободив всю внутреннюю memory
 
-  **Форма вызова [`smatrixb_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10149):**
+  **Форма вызова [`smatrixb_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31162):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_destroy(input__q)
@@ -3543,11 +3543,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ab26e166cb604331).
 
-- [`audio\dsp\smatrixb_eye`](../../docs/core_catalog/bindings/audio.lm2#L10156)
+- [`audio\dsp\smatrixb_eye`](../../docs/core_catalog/bindings/audio.lm2#L31169)
 
   Инициализировать единичную матрицу; установите для всех диагональных элементов значение 1, для всех остальных — 0. Это делается как с квадратными, так и с неквадратными матрицами.
 
-  **Форма вызова [`smatrixb_eye`](../../docs/core_catalog/bindings/audio.lm2#L10156):**
+  **Форма вызова [`smatrixb_eye`](../../docs/core_catalog/bindings/audio.lm2#L31169):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_eye(input__q)
@@ -3559,11 +3559,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4b12f6bc836f4773).
 
-- [`audio\dsp\smatrixb_get`](../../docs/core_catalog/bindings/audio.lm2#L21327)
+- [`audio\dsp\smatrixb_get`](../../docs/core_catalog/bindings/audio.lm2#L24488)
 
   Получить значение из матрицы в указанной строке и столбце
 
-  **Форма вызова [`smatrixb_get`](../../docs/core_catalog/bindings/audio.lm2#L21327):**
+  **Форма вызова [`smatrixb_get`](../../docs/core_catalog/bindings/audio.lm2#L24488):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_get(input__q input__m input__n)
@@ -3575,11 +3575,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_82124228f6ad1c45).
 
-- [`audio\dsp\smatrixb_insert`](../../docs/core_catalog/bindings/audio.lm2#L21366)
+- [`audio\dsp\smatrixb_insert`](../../docs/core_catalog/bindings/audio.lm2#L24505)
 
   Вставьте элемент по index, выделив memory по мере необходимости.
 
-  **Форма вызова [`smatrixb_insert`](../../docs/core_catalog/bindings/audio.lm2#L21366):**
+  **Форма вызова [`smatrixb_insert`](../../docs/core_catalog/bindings/audio.lm2#L24505):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_insert(input__q input__m input__n input__v)
@@ -3591,11 +3591,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_510fd53c524602a4).
 
-- [`audio\dsp\smatrixb_isset`](../../docs/core_catalog/bindings/audio.lm2#L21349)
+- [`audio\dsp\smatrixb_isset`](../../docs/core_catalog/bindings/audio.lm2#L24474)
 
   Определите, установлено ли значение (выделенная memory)
 
-  **Форма вызова [`smatrixb_isset`](../../docs/core_catalog/bindings/audio.lm2#L21349):**
+  **Форма вызова [`smatrixb_isset`](../../docs/core_catalog/bindings/audio.lm2#L24474):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_isset(input__q input__m input__n)
@@ -3607,11 +3607,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ba5a95e1b2e6b514).
 
-- [`audio\dsp\smatrixb_mul`](../../docs/core_catalog/bindings/audio.lm2#L10188)
+- [`audio\dsp\smatrixb_mul`](../../docs/core_catalog/bindings/audio.lm2#L31201)
 
   Умножьте две разреженные матрицы, \( \vec{Z} = \vec{X} \vec{Y} \)
 
-  **Форма вызова [`smatrixb_mul`](../../docs/core_catalog/bindings/audio.lm2#L10188):**
+  **Форма вызова [`smatrixb_mul`](../../docs/core_catalog/bindings/audio.lm2#L31201):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_mul(input__x input__y input__z)
@@ -3623,11 +3623,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e319bc16af95a957).
 
-- [`audio\dsp\smatrixb_mulf`](../../docs/core_catalog/bindings/audio.lm2#L21312)
+- [`audio\dsp\smatrixb_mulf`](../../docs/core_catalog/bindings/audio.lm2#L24421)
 
   матричные перекрестные method
 
-  **Форма вызова [`smatrixb_mulf`](../../docs/core_catalog/bindings/audio.lm2#L21312):**
+  **Форма вызова [`smatrixb_mulf`](../../docs/core_catalog/bindings/audio.lm2#L24421):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_mulf(input__A input__x input__mx input__nx input__y input__my input__ny)
@@ -3639,11 +3639,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e83531e0e63cdff3).
 
-- [`audio\dsp\smatrixb_print`](../../docs/core_catalog/bindings/audio.lm2#L10162)
+- [`audio\dsp\smatrixb_print`](../../docs/core_catalog/bindings/audio.lm2#L31175)
 
   Распечатать разреженную матрицу в компактной форме на стандартный вывод
 
-  **Форма вызова [`smatrixb_print`](../../docs/core_catalog/bindings/audio.lm2#L10162):**
+  **Форма вызова [`smatrixb_print`](../../docs/core_catalog/bindings/audio.lm2#L31175):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_print(input__q)
@@ -3655,11 +3655,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bb6bcc2ab788476a).
 
-- [`audio\dsp\smatrixb_reset`](../../docs/core_catalog/bindings/audio.lm2#L10174)
+- [`audio\dsp\smatrixb_reset`](../../docs/core_catalog/bindings/audio.lm2#L31187)
 
   Обнулить все элементы и очистить memory
 
-  **Форма вызова [`smatrixb_reset`](../../docs/core_catalog/bindings/audio.lm2#L10174):**
+  **Форма вызова [`smatrixb_reset`](../../docs/core_catalog/bindings/audio.lm2#L31187):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_reset(input__q)
@@ -3671,11 +3671,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e426dfb98f9d626d).
 
-- [`audio\dsp\smatrixb_set`](../../docs/core_catalog/bindings/audio.lm2#L21375)
+- [`audio\dsp\smatrixb_set`](../../docs/core_catalog/bindings/audio.lm2#L24514)
 
   Установите значение в матрице в указанной строке и столбце, при необходимости выделив memory.
 
-  **Форма вызова [`smatrixb_set`](../../docs/core_catalog/bindings/audio.lm2#L21375):**
+  **Форма вызова [`smatrixb_set`](../../docs/core_catalog/bindings/audio.lm2#L24514):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_set(input__q input__m input__n input__v)
@@ -3687,11 +3687,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_80f1fb90bff5e4e6).
 
-- [`audio\dsp\smatrixb_size`](../../docs/core_catalog/bindings/audio.lm2#L21274)
+- [`audio\dsp\smatrixb_size`](../../docs/core_catalog/bindings/audio.lm2#L24451)
 
   Получить размер разреженной матрицы (количество строк и столбцов)
 
-  **Форма вызова [`smatrixb_size`](../../docs/core_catalog/bindings/audio.lm2#L21274):**
+  **Форма вызова [`smatrixb_size`](../../docs/core_catalog/bindings/audio.lm2#L24451):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_size(input__q input__m input__n)
@@ -3703,11 +3703,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a2a8b7d1bfef5641).
 
-- [`audio\dsp\smatrixb_vmul`](../../docs/core_catalog/bindings/audio.lm2#L21259)
+- [`audio\dsp\smatrixb_vmul`](../../docs/core_catalog/bindings/audio.lm2#L24436)
 
   Умножьте разреженную матрицу на вектор
 
-  **Форма вызова [`smatrixb_vmul`](../../docs/core_catalog/bindings/audio.lm2#L21259):**
+  **Форма вызова [`smatrixb_vmul`](../../docs/core_catalog/bindings/audio.lm2#L24436):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_vmul(input__q input__x input__y)
@@ -3719,11 +3719,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ca61a76027ce187a).
 
-- [`audio\dsp\smatrixb_vmulf`](../../docs/core_catalog/bindings/audio.lm2#L21289)
+- [`audio\dsp\smatrixb_vmulf`](../../docs/core_catalog/bindings/audio.lm2#L24398)
 
   умножить разреженную двоичную матрицу на вектор с плавающей запятой
 
-  **Форма вызова [`smatrixb_vmulf`](../../docs/core_catalog/bindings/audio.lm2#L21289):**
+  **Форма вызова [`smatrixb_vmulf`](../../docs/core_catalog/bindings/audio.lm2#L24398):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_vmulf(input__q input__x input__y)
@@ -3735,11 +3735,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_753999ae9ac5ecaf).
 
-- [`audio\dsp\smatrixf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10199)
+- [`audio\dsp\smatrixf_clear`](../../docs/core_catalog/bindings/audio.lm2#L31222)
 
   Обнулить все элементы и сохранить выделенную memory
 
-  **Форма вызова [`smatrixf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10199):**
+  **Форма вызова [`smatrixf_clear`](../../docs/core_catalog/bindings/audio.lm2#L31222):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_clear(input__q)
@@ -3751,11 +3751,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_dcb1cc4f78a4782c).
 
-- [`audio\dsp\smatrixf_create`](../../docs/core_catalog/bindings/audio.lm2#L30228)
+- [`audio\dsp\smatrixf_create`](../../docs/core_catalog/bindings/audio.lm2#L32891)
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную нулями.
 
-  **Форма вызова [`smatrixf_create`](../../docs/core_catalog/bindings/audio.lm2#L30228):**
+  **Форма вызова [`smatrixf_create`](../../docs/core_catalog/bindings/audio.lm2#L32891):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_create(input__m input__n)
@@ -3767,11 +3767,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f0761970ee4e2413).
 
-- [`audio\dsp\smatrixf_create_array`](../../docs/core_catalog/bindings/audio.lm2#L26821)
+- [`audio\dsp\smatrixf_create_array`](../../docs/core_catalog/bindings/audio.lm2#L21043)
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную в array.
 
-  **Форма вызова [`smatrixf_create_array`](../../docs/core_catalog/bindings/audio.lm2#L26821):**
+  **Форма вызова [`smatrixf_create_array`](../../docs/core_catalog/bindings/audio.lm2#L21043):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_create_array(input__x input__m input__n)
@@ -3783,11 +3783,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e16a7d29b2a01ee4).
 
-- [`audio\dsp\smatrixf_delete`](../../docs/core_catalog/bindings/audio.lm2#L21434)
+- [`audio\dsp\smatrixf_delete`](../../docs/core_catalog/bindings/audio.lm2#L24573)
 
   Удалить элемент по index, освободив memory
 
-  **Форма вызова [`smatrixf_delete`](../../docs/core_catalog/bindings/audio.lm2#L21434):**
+  **Форма вызова [`smatrixf_delete`](../../docs/core_catalog/bindings/audio.lm2#L24573):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_delete(input__q input__m input__n)
@@ -3799,11 +3799,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6c5ecd1e6d156e0b).
 
-- [`audio\dsp\smatrixf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10205)
+- [`audio\dsp\smatrixf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31228)
 
   Уничтожить object, освободив всю внутреннюю memory
 
-  **Форма вызова [`smatrixf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10205):**
+  **Форма вызова [`smatrixf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31228):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_destroy(input__q)
@@ -3815,11 +3815,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_86ad3355cc3c36e6).
 
-- [`audio\dsp\smatrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L10212)
+- [`audio\dsp\smatrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L31235)
 
   Инициализировать единичную матрицу; установите для всех диагональных элементов значение 1, для всех остальных — 0. Это делается как с квадратными, так и с неквадратными матрицами.
 
-  **Форма вызова [`smatrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L10212):**
+  **Форма вызова [`smatrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L31235):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_eye(input__q)
@@ -3831,11 +3831,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_644190645869b92f).
 
-- [`audio\dsp\smatrixf_get`](../../docs/core_catalog/bindings/audio.lm2#L21420)
+- [`audio\dsp\smatrixf_get`](../../docs/core_catalog/bindings/audio.lm2#L24559)
 
   Получить значение из матрицы в указанной строке и столбце
 
-  **Форма вызова [`smatrixf_get`](../../docs/core_catalog/bindings/audio.lm2#L21420):**
+  **Форма вызова [`smatrixf_get`](../../docs/core_catalog/bindings/audio.lm2#L24559):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_get(input__q input__m input__n)
@@ -3847,11 +3847,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a4ef8b11d5030aca).
 
-- [`audio\dsp\smatrixf_insert`](../../docs/core_catalog/bindings/audio.lm2#L21459)
+- [`audio\dsp\smatrixf_insert`](../../docs/core_catalog/bindings/audio.lm2#L24598)
 
   Вставьте элемент по index, выделив memory по мере необходимости.
 
-  **Форма вызова [`smatrixf_insert`](../../docs/core_catalog/bindings/audio.lm2#L21459):**
+  **Форма вызова [`smatrixf_insert`](../../docs/core_catalog/bindings/audio.lm2#L24598):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_insert(input__q input__m input__n input__v)
@@ -3863,11 +3863,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cff0817c1690102e).
 
-- [`audio\dsp\smatrixf_isset`](../../docs/core_catalog/bindings/audio.lm2#L21442)
+- [`audio\dsp\smatrixf_isset`](../../docs/core_catalog/bindings/audio.lm2#L24581)
 
   Определите, установлено ли значение (выделенная memory)
 
-  **Форма вызова [`smatrixf_isset`](../../docs/core_catalog/bindings/audio.lm2#L21442):**
+  **Форма вызова [`smatrixf_isset`](../../docs/core_catalog/bindings/audio.lm2#L24581):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_isset(input__q input__m input__n)
@@ -3879,11 +3879,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_da91c52dcc479ff2).
 
-- [`audio\dsp\smatrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L10244)
+- [`audio\dsp\smatrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L31267)
 
   Умножьте две разреженные матрицы, \( \vec{Z} = \vec{X} \vec{Y} \)
 
-  **Форма вызова [`smatrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L10244):**
+  **Форма вызова [`smatrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L31267):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_mul(input__x input__y input__z)
@@ -3895,11 +3895,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5beb434ac33243f9).
 
-- [`audio\dsp\smatrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L10218)
+- [`audio\dsp\smatrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L31241)
 
   Распечатать разреженную матрицу в компактной форме на стандартный вывод
 
-  **Форма вызова [`smatrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L10218):**
+  **Форма вызова [`smatrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L31241):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_print(input__q)
@@ -3911,11 +3911,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6eb3f640b5efda54).
 
-- [`audio\dsp\smatrixf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10230)
+- [`audio\dsp\smatrixf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31253)
 
   Обнулить все элементы и очистить memory
 
-  **Форма вызова [`smatrixf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10230):**
+  **Форма вызова [`smatrixf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31253):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_reset(input__q)
@@ -3927,11 +3927,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_eb0a4772bd381253).
 
-- [`audio\dsp\smatrixf_set`](../../docs/core_catalog/bindings/audio.lm2#L21468)
+- [`audio\dsp\smatrixf_set`](../../docs/core_catalog/bindings/audio.lm2#L24607)
 
   Установите значение в матрице в указанной строке и столбце, при необходимости выделив memory.
 
-  **Форма вызова [`smatrixf_set`](../../docs/core_catalog/bindings/audio.lm2#L21468):**
+  **Форма вызова [`smatrixf_set`](../../docs/core_catalog/bindings/audio.lm2#L24607):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_set(input__q input__m input__n input__v)
@@ -3943,11 +3943,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3251d28d68f9f2a6).
 
-- [`audio\dsp\smatrixf_size`](../../docs/core_catalog/bindings/audio.lm2#L21390)
+- [`audio\dsp\smatrixf_size`](../../docs/core_catalog/bindings/audio.lm2#L24544)
 
   Получить размер разреженной матрицы (количество строк и столбцов)
 
-  **Форма вызова [`smatrixf_size`](../../docs/core_catalog/bindings/audio.lm2#L21390):**
+  **Форма вызова [`smatrixf_size`](../../docs/core_catalog/bindings/audio.lm2#L24544):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_size(input__q input__m input__n)
@@ -3959,11 +3959,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_59834059c01a684d).
 
-- [`audio\dsp\smatrixf_vmul`](../../docs/core_catalog/bindings/audio.lm2#L21405)
+- [`audio\dsp\smatrixf_vmul`](../../docs/core_catalog/bindings/audio.lm2#L24529)
 
   Умножьте разреженную матрицу на вектор
 
-  **Форма вызова [`smatrixf_vmul`](../../docs/core_catalog/bindings/audio.lm2#L21405):**
+  **Форма вызова [`smatrixf_vmul`](../../docs/core_catalog/bindings/audio.lm2#L24529):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_vmul(input__q input__x input__y)
@@ -3975,11 +3975,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4e5f89fc45fc3e7f).
 
-- [`audio\dsp\smatrixi_clear`](../../docs/core_catalog/bindings/audio.lm2#L10255)
+- [`audio\dsp\smatrixi_clear`](../../docs/core_catalog/bindings/audio.lm2#L31288)
 
   Обнулить все элементы и сохранить выделенную memory
 
-  **Форма вызова [`smatrixi_clear`](../../docs/core_catalog/bindings/audio.lm2#L10255):**
+  **Форма вызова [`smatrixi_clear`](../../docs/core_catalog/bindings/audio.lm2#L31288):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_clear(input__q)
@@ -3991,11 +3991,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e69ba1d94ab516d7).
 
-- [`audio\dsp\smatrixi_create`](../../docs/core_catalog/bindings/audio.lm2#L30240)
+- [`audio\dsp\smatrixi_create`](../../docs/core_catalog/bindings/audio.lm2#L32903)
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную нулями.
 
-  **Форма вызова [`smatrixi_create`](../../docs/core_catalog/bindings/audio.lm2#L30240):**
+  **Форма вызова [`smatrixi_create`](../../docs/core_catalog/bindings/audio.lm2#L32903):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_create(input__m input__n)
@@ -4007,11 +4007,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fd0cd7c49521cf0e).
 
-- [`audio\dsp\smatrixi_create_array`](../../docs/core_catalog/bindings/audio.lm2#L18326)
+- [`audio\dsp\smatrixi_create_array`](../../docs/core_catalog/bindings/audio.lm2#L23102)
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную в array.
 
-  **Форма вызова [`smatrixi_create_array`](../../docs/core_catalog/bindings/audio.lm2#L18326):**
+  **Форма вызова [`smatrixi_create_array`](../../docs/core_catalog/bindings/audio.lm2#L23102):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_create_array(input__x input__m input__n)
@@ -4023,11 +4023,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3ca74b94f7684e58).
 
-- [`audio\dsp\smatrixi_delete`](../../docs/core_catalog/bindings/audio.lm2#L21527)
+- [`audio\dsp\smatrixi_delete`](../../docs/core_catalog/bindings/audio.lm2#L24652)
 
   Удалить элемент по index, освободив memory
 
-  **Форма вызова [`smatrixi_delete`](../../docs/core_catalog/bindings/audio.lm2#L21527):**
+  **Форма вызова [`smatrixi_delete`](../../docs/core_catalog/bindings/audio.lm2#L24652):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_delete(input__q input__m input__n)
@@ -4039,11 +4039,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6b3d96e2feae023c).
 
-- [`audio\dsp\smatrixi_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10261)
+- [`audio\dsp\smatrixi_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31294)
 
   Уничтожить object, освободив всю внутреннюю memory
 
-  **Форма вызова [`smatrixi_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10261):**
+  **Форма вызова [`smatrixi_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31294):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_destroy(input__q)
@@ -4055,11 +4055,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7d67baeb7ff6b684).
 
-- [`audio\dsp\smatrixi_eye`](../../docs/core_catalog/bindings/audio.lm2#L10268)
+- [`audio\dsp\smatrixi_eye`](../../docs/core_catalog/bindings/audio.lm2#L31301)
 
   Инициализировать единичную матрицу; установите для всех диагональных элементов значение 1, для всех остальных — 0. Это делается как с квадратными, так и с неквадратными матрицами.
 
-  **Форма вызова [`smatrixi_eye`](../../docs/core_catalog/bindings/audio.lm2#L10268):**
+  **Форма вызова [`smatrixi_eye`](../../docs/core_catalog/bindings/audio.lm2#L31301):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_eye(input__q)
@@ -4071,11 +4071,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4082ed9d59270220).
 
-- [`audio\dsp\smatrixi_get`](../../docs/core_catalog/bindings/audio.lm2#L21513)
+- [`audio\dsp\smatrixi_get`](../../docs/core_catalog/bindings/audio.lm2#L24674)
 
   Получить значение из матрицы в указанной строке и столбце
 
-  **Форма вызова [`smatrixi_get`](../../docs/core_catalog/bindings/audio.lm2#L21513):**
+  **Форма вызова [`smatrixi_get`](../../docs/core_catalog/bindings/audio.lm2#L24674):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_get(input__q input__m input__n)
@@ -4087,11 +4087,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_99ceefbb75ec262c).
 
-- [`audio\dsp\smatrixi_insert`](../../docs/core_catalog/bindings/audio.lm2#L21552)
+- [`audio\dsp\smatrixi_insert`](../../docs/core_catalog/bindings/audio.lm2#L24691)
 
   Вставьте элемент по index, выделив memory по мере необходимости.
 
-  **Форма вызова [`smatrixi_insert`](../../docs/core_catalog/bindings/audio.lm2#L21552):**
+  **Форма вызова [`smatrixi_insert`](../../docs/core_catalog/bindings/audio.lm2#L24691):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_insert(input__q input__m input__n input__v)
@@ -4103,11 +4103,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_30f725042406ed90).
 
-- [`audio\dsp\smatrixi_isset`](../../docs/core_catalog/bindings/audio.lm2#L21535)
+- [`audio\dsp\smatrixi_isset`](../../docs/core_catalog/bindings/audio.lm2#L24660)
 
   Определите, установлено ли значение (выделенная memory)
 
-  **Форма вызова [`smatrixi_isset`](../../docs/core_catalog/bindings/audio.lm2#L21535):**
+  **Форма вызова [`smatrixi_isset`](../../docs/core_catalog/bindings/audio.lm2#L24660):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_isset(input__q input__m input__n)
@@ -4119,11 +4119,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_12334db9bca0662f).
 
-- [`audio\dsp\smatrixi_mul`](../../docs/core_catalog/bindings/audio.lm2#L10300)
+- [`audio\dsp\smatrixi_mul`](../../docs/core_catalog/bindings/audio.lm2#L31333)
 
   Умножьте две разреженные матрицы, \( \vec{Z} = \vec{X} \vec{Y} \)
 
-  **Форма вызова [`smatrixi_mul`](../../docs/core_catalog/bindings/audio.lm2#L10300):**
+  **Форма вызова [`smatrixi_mul`](../../docs/core_catalog/bindings/audio.lm2#L31333):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_mul(input__x input__y input__z)
@@ -4135,11 +4135,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3e742b0a9a313458).
 
-- [`audio\dsp\smatrixi_print`](../../docs/core_catalog/bindings/audio.lm2#L10274)
+- [`audio\dsp\smatrixi_print`](../../docs/core_catalog/bindings/audio.lm2#L31307)
 
   Распечатать разреженную матрицу в компактной форме на стандартный вывод
 
-  **Форма вызова [`smatrixi_print`](../../docs/core_catalog/bindings/audio.lm2#L10274):**
+  **Форма вызова [`smatrixi_print`](../../docs/core_catalog/bindings/audio.lm2#L31307):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_print(input__q)
@@ -4151,11 +4151,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ad96efa4344e1347).
 
-- [`audio\dsp\smatrixi_reset`](../../docs/core_catalog/bindings/audio.lm2#L10286)
+- [`audio\dsp\smatrixi_reset`](../../docs/core_catalog/bindings/audio.lm2#L31319)
 
   Обнулить все элементы и очистить memory
 
-  **Форма вызова [`smatrixi_reset`](../../docs/core_catalog/bindings/audio.lm2#L10286):**
+  **Форма вызова [`smatrixi_reset`](../../docs/core_catalog/bindings/audio.lm2#L31319):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_reset(input__q)
@@ -4167,11 +4167,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2d152273abea0dc6).
 
-- [`audio\dsp\smatrixi_set`](../../docs/core_catalog/bindings/audio.lm2#L21561)
+- [`audio\dsp\smatrixi_set`](../../docs/core_catalog/bindings/audio.lm2#L24700)
 
   Установите значение в матрице в указанной строке и столбце, при необходимости выделив memory.
 
-  **Форма вызова [`smatrixi_set`](../../docs/core_catalog/bindings/audio.lm2#L21561):**
+  **Форма вызова [`smatrixi_set`](../../docs/core_catalog/bindings/audio.lm2#L24700):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_set(input__q input__m input__n input__v)
@@ -4183,11 +4183,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_54814f358358cd53).
 
-- [`audio\dsp\smatrixi_size`](../../docs/core_catalog/bindings/audio.lm2#L21498)
+- [`audio\dsp\smatrixi_size`](../../docs/core_catalog/bindings/audio.lm2#L24637)
 
   Получить размер разреженной матрицы (количество строк и столбцов)
 
-  **Форма вызова [`smatrixi_size`](../../docs/core_catalog/bindings/audio.lm2#L21498):**
+  **Форма вызова [`smatrixi_size`](../../docs/core_catalog/bindings/audio.lm2#L24637):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_size(input__q input__m input__n)
@@ -4199,11 +4199,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a9a939ce779f6445).
 
-- [`audio\dsp\smatrixi_vmul`](../../docs/core_catalog/bindings/audio.lm2#L21483)
+- [`audio\dsp\smatrixi_vmul`](../../docs/core_catalog/bindings/audio.lm2#L24622)
 
   Умножьте разреженную матрицу на вектор
 
-  **Форма вызова [`smatrixi_vmul`](../../docs/core_catalog/bindings/audio.lm2#L21483):**
+  **Форма вызова [`smatrixi_vmul`](../../docs/core_catalog/bindings/audio.lm2#L24622):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_vmul(input__q input__x input__y)

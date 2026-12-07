@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `c.hubbub_error` | error code для преобразования |
+| `error` | `hubbub_error` | error code для преобразования |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * hubbub_error_to_string ( hubbub_error error )
@@ -25,7 +27,7 @@ const char * hubbub_error_to_string ( hubbub_error error )
 
 **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
-**Форма вызова [`hubbub_error_to_string`](../document.lm2#L56757):**
+**Форма вызова [`hubbub_error_to_string`](../document.lm2#L62168):**
 
 ```lm2
 document\html\libhubbub\hubbub_error_to_string(input_error)
@@ -43,7 +45,9 @@ document\html\libhubbub\hubbub_error_to_string(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.hubbub_parser` | parser для информирования |
+| `parser` | `@hubbub_parser` | parser для информирования |
+
+**Тип результата LMX:** `hubbub_error`.
 
 ```c
 hubbub_error hubbub_parser_completed ( hubbub_parser * parser )
@@ -53,7 +57,7 @@ hubbub_error hubbub_parser_completed ( hubbub_parser * parser )
 
 **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`hubbub_parser_completed`](../document.lm2#L56841):**
+**Форма вызова [`hubbub_parser_completed`](../document.lm2#L62282):**
 
 ```lm2
 document\html\libhubbub\hubbub_parser_completed(input_parser)
@@ -71,9 +75,11 @@ document\html\libhubbub\hubbub_parser_completed(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `c.lmx_netsurf_extra_libhubbub_readonly_char_57dec632ee` | Кодировка исходного документа или NULL для автоматического определения. |
-| `fix_enc` | `c.bool` | Разрешить исправление кодировки, если ею часто злоупотребляют. |
-| `parser` | `@@c.hubbub_parser` | pointer на местоположение для получения instance parser |
+| `enc` | `const_char_ptr` | Кодировка исходного документа или NULL для автоматического определения. |
+| `fix_enc` | `native_bool` | Разрешить исправление кодировки, если ею часто злоупотребляют. |
+| `parser` | `@@hubbub_parser` | pointer на местоположение для получения instance parser |
+
+**Тип результата LMX:** `hubbub_error`.
 
 ```c
 hubbub_error hubbub_parser_create ( const char * enc , bool fix_enc , hubbub_parser * * parser )
@@ -83,7 +89,7 @@ hubbub_error hubbub_parser_create ( const char * enc , bool fix_enc , hubbub_par
 
 **Результат:** HUBBUB_OK в случае успеха, HUBBUB_BADPARM в случае неверных parameter, HUBBUB_NOMEM в случае нехватки memory, HUBBUB_BADENCODING, если `enc` не поддерживается.
 
-**Форма вызова [`hubbub_parser_create`](../document.lm2#L56774):**
+**Форма вызова [`hubbub_parser_create`](../document.lm2#L62215):**
 
 ```lm2
 document\html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parser)
@@ -101,7 +107,9 @@ document\html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parse
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.hubbub_parser` | instance parser для уничтожения |
+| `parser` | `@hubbub_parser` | instance parser для уничтожения |
+
+**Тип результата LMX:** `hubbub_error`.
 
 ```c
 hubbub_error hubbub_parser_destroy ( hubbub_parser * parser )
@@ -111,7 +119,7 @@ hubbub_error hubbub_parser_destroy ( hubbub_parser * parser )
 
 **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`hubbub_parser_destroy`](../document.lm2#L56848):**
+**Форма вызова [`hubbub_parser_destroy`](../document.lm2#L62289):**
 
 ```lm2
 document\html\libhubbub\hubbub_parser_destroy(input_parser)
@@ -129,9 +137,11 @@ document\html\libhubbub\hubbub_parser_destroy(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.hubbub_parser` | instance parser для использования |
-| `data` | `c.lmx_netsurf_extra_libhubbub_readonly_uint8_t_10ada6dc6a` | Данные для анализа (закодированные во входной кодировке) |
+| `parser` | `@hubbub_parser` | instance parser для использования |
+| `data` | `const_uint8_t_ptr` | Данные для анализа (закодированные во входной кодировке) |
 | `len` | `size_t` | Длина данных в byte |
+
+**Тип результата LMX:** `hubbub_error`.
 
 ```c
 hubbub_error hubbub_parser_insert_chunk ( hubbub_parser * parser , const uint8_t * data , size_t len )
@@ -149,7 +159,7 @@ hubbub_error hubbub_parser_insert_chunk ( hubbub_parser * parser , const uint8_t
 
 **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`hubbub_parser_insert_chunk`](../document.lm2#L56806):**
+**Форма вызова [`hubbub_parser_insert_chunk`](../document.lm2#L62231):**
 
 ```lm2
 document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
@@ -167,9 +177,11 @@ document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.hubbub_parser` | instance parser для использования |
-| `data` | `c.lmx_netsurf_extra_libhubbub_readonly_uint8_t_10ada6dc6a` | Данные для анализа (закодированные во входной кодировке) |
+| `parser` | `@hubbub_parser` | instance parser для использования |
+| `data` | `const_uint8_t_ptr` | Данные для анализа (закодированные во входной кодировке) |
 | `len` | `size_t` | Длина данных в byte |
+
+**Тип результата LMX:** `hubbub_error`.
 
 ```c
 hubbub_error hubbub_parser_parse_chunk ( hubbub_parser * parser , const uint8_t * data , size_t len )
@@ -181,7 +193,7 @@ hubbub_error hubbub_parser_parse_chunk ( hubbub_parser * parser , const uint8_t 
 
 **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`hubbub_parser_parse_chunk`](../document.lm2#L56815):**
+**Форма вызова [`hubbub_parser_parse_chunk`](../document.lm2#L62240):**
 
 ```lm2
 document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
@@ -199,8 +211,10 @@ document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.hubbub_parser` | instance parser для запроса |
-| `source` | `@c.hubbub_charset_source` | pointer на местоположение для получения источника кодировки |
+| `parser` | `@hubbub_parser` | instance parser для запроса |
+| `source` | `@hubbub_charset_source` | pointer на местоположение для получения источника кодировки |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * hubbub_parser_read_charset ( hubbub_parser * parser , hubbub_charset_source * source )
@@ -210,7 +224,7 @@ const char * hubbub_parser_read_charset ( hubbub_parser * parser , hubbub_charse
 
 **Результат:** pointer на имя набора символов (постоянный; не освобождать) или NULL, если неизвестно.
 
-**Форма вызова [`hubbub_parser_read_charset`](../document.lm2#L56829):**
+**Форма вызова [`hubbub_parser_read_charset`](../document.lm2#L62270):**
 
 ```lm2
 document\html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
@@ -228,9 +242,11 @@ document\html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.hubbub_parser` | instance parser для настройки |
-| `type` | `c.hubbub_parser_opttype` | Возможность установки |
-| `params` | `@c.hubbub_parser_optparams` | parameter, специфичные для опции |
+| `parser` | `@hubbub_parser` | instance parser для настройки |
+| `type` | `hubbub_parser_opttype` | Возможность установки |
+| `params` | `@hubbub_parser_optparams` | parameter, специфичные для опции |
+
+**Тип результата LMX:** `hubbub_error`.
 
 ```c
 hubbub_error hubbub_parser_setopt ( hubbub_parser * parser , hubbub_parser_opttype type , hubbub_parser_optparams * params )
@@ -240,7 +256,7 @@ hubbub_error hubbub_parser_setopt ( hubbub_parser * parser , hubbub_parser_optty
 
 **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`hubbub_parser_setopt`](../document.lm2#L56790):**
+**Форма вызова [`hubbub_parser_setopt`](../document.lm2#L62256):**
 
 ```lm2
 document\html\libhubbub\hubbub_parser_setopt(input_parser input_type input_params)

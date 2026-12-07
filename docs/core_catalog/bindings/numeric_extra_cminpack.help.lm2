@@ -4,6 +4,7 @@ C99Help_numeric_extra_cminpack:
     []char: component "numeric_extra:cminpack"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/numeric_extra_cminpack.lmx"
     []char: methodGuide "help/numeric_extra_cminpack.md#method-capi_a3b86c2a6774e584"
     Brief:
@@ -47,7 +48,7 @@ C99Help_numeric_extra_cminpack:
     Examples:
         usage:
             int: n
-            c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b: x
+            const_double_ptr: x
             return: double
             run:
                 return: math\fit\enorm(n x)
@@ -61,11 +62,11 @@ C99Help_numeric_extra_cminpack:
         []char: oracle "Measure the Euclidean norm of the double-precision residual vector [3,4]."
         behavior:
             int: n
-            c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b: x
+            const_double_ptr: x
             return: int
             check:
                 int: input00_00 n
-                c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b: input00_01 x
+                const_double_ptr: input00_01 x
                 double: actual00 C99Help_numeric_extra_cminpack\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (5.0)
                     return: 0

@@ -12,8 +12,8 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L7752) | Vectors, matrices, quaternions and graphics transforms. |
-| libfixmatrix | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L30890) | Small matrices, vectors and quaternions built on libfixmath Q16.16 values. |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L8980) | Vectors, matrices, quaternions and graphics transforms. |
+| libfixmatrix | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L33366) | Small matrices, vectors and quaternions built on libfixmath Q16.16 values. |
 
 <a id="purpose-bounds"></a>
 ## Bounds, intersections and visibility
@@ -28,11 +28,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 | `a_stride`, `b_stride` | Distance between elements, measured in `fix16_t` elements. |
 | `dest`, `tmp`, `size` | For `fa16_unalias`: destination, temporary buffer and region size in bytes. |
 
-- [`math\linear\fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L30976)
+- [`math\linear\fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L33532)
 
   Calculates the dotproduct of two vectors of size n. If overflow happens, returns fix16_overflow.
 
-  **Call shape [`fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L30976):**
+  **Call shape [`fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L33532):**
 
   ```lm2
   math\linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride input_n)
@@ -44,11 +44,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_b300240bbb38e718).
 
-- [`math\linear\fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L30991)
+- [`math\linear\fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L33547)
 
   Calculates the norm of a vector of size n.
 
-  **Call shape [`fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L30991):**
+  **Call shape [`fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L33547):**
 
   ```lm2
   math\linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
@@ -60,11 +60,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_c894517d45a4f507).
 
-- [`math\linear\fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L31010)
+- [`math\linear\fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L33513)
 
   Unalias function arguments using a temporary storage if necessary (not really related to arrays, but common to fixquat/fixvector/fixmatrix)
 
-  **Call shape [`fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L31010):**
+  **Call shape [`fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L33513):**
 
   ```lm2
   math\linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input_size)
@@ -86,11 +86,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 | `point`, `m` | Point to test, or the bounds transformation matrix. |
 | `dest` | Storage for the two resulting corners; `glms_*` returns a structure by value. |
 
-- [`math\linear\aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L9751)
+- [`math\linear\aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L25254)
 
   check if two AABB intersects
 
-  **Call shape [`glm_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L9751):**
+  **Call shape [`glm_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L25254):**
 
   ```lm2
   math\linear\cglm\aabb2d_aabb(input_aabb input_other)
@@ -102,11 +102,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6ce50acf2815dffb).
 
-- [`math\linear\aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L18312)
+- [`math\linear\aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L20325)
 
   computes center point of AABB
 
-  **Call shape [`glm_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L18312):**
+  **Call shape [`glm_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L20325):**
 
   ```lm2
   math\linear\cglm\aabb2d_center(input_aabb input_dest)
@@ -118,11 +118,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e64e049e0b8ec2ac).
 
-- [`math\linear\aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L18367)
+- [`math\linear\aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L20380)
 
   check if AABB intersects with a circle
 
-  **Call shape [`glm_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L18367):**
+  **Call shape [`glm_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L20380):**
 
   ```lm2
   math\linear\cglm\aabb2d_circle(input_aabb input_c)
@@ -134,11 +134,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_34995e756c6c080b).
 
-- [`math\linear\aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L9758)
+- [`math\linear\aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L25261)
 
   check if AABB contains other AABB
 
-  **Call shape [`glm_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L9758):**
+  **Call shape [`glm_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L25261):**
 
   ```lm2
   math\linear\cglm\aabb2d_contains(input_aabb input_other)
@@ -150,11 +150,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6f20727aa6b2a2f8).
 
-- [`math\linear\aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L9733)
+- [`math\linear\aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L25236)
 
   copy all members of [aabb] to [dest]
 
-  **Call shape [`glm_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L9733):**
+  **Call shape [`glm_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L25236):**
 
   ```lm2
   math\linear\cglm\aabb2d_copy(input_aabb input_dest)
@@ -166,11 +166,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0add44387619f4c9).
 
-- [`math\linear\aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L9715)
+- [`math\linear\aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L25218)
 
   crops a bounding aabb with another one.
 
-  **Call shape [`glm_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L9715):**
+  **Call shape [`glm_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L25218):**
 
   ```lm2
   math\linear\cglm\aabb2d_crop(input_aabb input_cropAabb input_dest)
@@ -182,11 +182,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fc7e439f92baee43).
 
-- [`math\linear\aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9694)
+- [`math\linear\aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25197)
 
   crops a bounding aabb with another one.
 
-  **Call shape [`glm_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9694):**
+  **Call shape [`glm_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25197):**
 
   ```lm2
   math\linear\cglm\aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
@@ -198,11 +198,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cff46a17191757e3).
 
-- [`math\linear\aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L9804)
+- [`math\linear\aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L25298)
 
   distance between of min and max
 
-  **Call shape [`glm_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L9804):**
+  **Call shape [`glm_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L25298):**
 
   ```lm2
   math\linear\cglm\aabb2d_diag(input_aabb)
@@ -214,11 +214,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d17d15fc291b7f13).
 
-- [`math\linear\aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L9829)
+- [`math\linear\aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25332)
 
   invalidate AABB min and max values
 
-  **Call shape [`glm_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L9829):**
+  **Call shape [`glm_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25332):**
 
   ```lm2
   math\linear\cglm\aabb2d_invalidate(input_aabb)
@@ -230,11 +230,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1790d63a15ce56cd).
 
-- [`math\linear\aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9785)
+- [`math\linear\aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25288)
 
   check if AABB is valid or not
 
-  **Call shape [`glm_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9785):**
+  **Call shape [`glm_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25288):**
 
   ```lm2
   math\linear\cglm\aabb2d_isvalid(input_aabb)
@@ -246,11 +246,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0059f91b7a1d57b8).
 
-- [`math\linear\aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L9672)
+- [`math\linear\aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L25175)
 
   merges two AABB bounding aabb and creates new one
 
-  **Call shape [`glm_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L9672):**
+  **Call shape [`glm_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L25175):**
 
   ```lm2
   math\linear\cglm\aabb2d_merge(input_aabb1 input_aabb2 input_dest)
@@ -262,11 +262,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_366cbd151b20ae34).
 
-- [`math\linear\aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L18343)
+- [`math\linear\aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L20356)
 
   check if point is inside of AABB
 
-  **Call shape [`glm_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L18343):**
+  **Call shape [`glm_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L20356):**
 
   ```lm2
   math\linear\cglm\aabb2d_point(input_aabb input_point)
@@ -278,11 +278,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c41524256d026b3c).
 
-- [`math\linear\aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L9810)
+- [`math\linear\aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L25304)
 
   radius of sphere which surrounds AABB
 
-  **Call shape [`glm_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L9810):**
+  **Call shape [`glm_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L25304):**
 
   ```lm2
   math\linear\cglm\aabb2d_radius(input_aabb)
@@ -294,11 +294,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_70c7cdf81efebe28).
 
-- [`math\linear\aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L18319)
+- [`math\linear\aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L20332)
 
   size of aabb
 
-  **Call shape [`glm_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L18319):**
+  **Call shape [`glm_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L20332):**
 
   ```lm2
   math\linear\cglm\aabb2d_sizev(input_aabb input_dest)
@@ -310,11 +310,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4fbb723693997f13).
 
-- [`math\linear\aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L18293)
+- [`math\linear\aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L20306)
 
   apply transform to Axis-Aligned Bounding aabb
 
-  **Call shape [`glm_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L18293):**
+  **Call shape [`glm_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L20306):**
 
   ```lm2
   math\linear\cglm\aabb2d_transform(input_aabb input_m input_dest)
@@ -326,11 +326,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5dc151aaf118ea24).
 
-- [`math\linear\aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L9835)
+- [`math\linear\aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L25338)
 
   make [aabb] zero
 
-  **Call shape [`glm_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L9835):**
+  **Call shape [`glm_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L25338):**
 
   ```lm2
   math\linear\cglm\aabb2d_zero(input_aabb)
@@ -342,11 +342,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_04a567549c3a0f39).
 
-- [`math\linear\aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L9922)
+- [`math\linear\aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L26534)
 
   check if two AABB intersects
 
-  **Call shape [`glm_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L9922):**
+  **Call shape [`glm_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L26534):**
 
   ```lm2
   math\linear\cglm\aabb_aabb(input_box input_other)
@@ -358,11 +358,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_164da08c98386c28).
 
-- [`math\linear\aabb_center`](../../docs/core_catalog/bindings/math.lm2#L18548)
+- [`math\linear\aabb_center`](../../docs/core_catalog/bindings/math.lm2#L21298)
 
   computes center point of AABB
 
-  **Call shape [`glm_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L18548):**
+  **Call shape [`glm_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L21298):**
 
   ```lm2
   math\linear\cglm\aabb_center(input_box input_dest)
@@ -374,11 +374,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c5e656cb24232502).
 
-- [`math\linear\aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L9929)
+- [`math\linear\aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L26541)
 
   check if AABB contains other AABB
 
-  **Call shape [`glm_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L9929):**
+  **Call shape [`glm_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L26541):**
 
   ```lm2
   math\linear\cglm\aabb_contains(input_box input_other)
@@ -390,11 +390,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cc7b4afeb969b474).
 
-- [`math\linear\aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L9903)
+- [`math\linear\aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L26515)
 
   crops a bounding box with another one.
 
-  **Call shape [`glm_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L9903):**
+  **Call shape [`glm_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L26515):**
 
   ```lm2
   math\linear\cglm\aabb_crop(input_box input_cropBox input_dest)
@@ -406,11 +406,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d993c328a052268e).
 
-- [`math\linear\aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9882)
+- [`math\linear\aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L26494)
 
   crops a bounding box with another one.
 
-  **Call shape [`glm_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9882):**
+  **Call shape [`glm_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L26494):**
 
   ```lm2
   math\linear\cglm\aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
@@ -422,11 +422,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ce29ef2b6e5b059c).
 
-- [`math\linear\aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10000)
+- [`math\linear\aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L26612)
 
   invalidate AABB min and max values
 
-  **Call shape [`glm_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10000):**
+  **Call shape [`glm_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L26612):**
 
   ```lm2
   math\linear\cglm\aabb_invalidate(input_box)
@@ -438,11 +438,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d05e7563fd47c378).
 
-- [`math\linear\aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9956)
+- [`math\linear\aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26568)
 
   check if AABB is valid or not
 
-  **Call shape [`glm_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9956):**
+  **Call shape [`glm_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26568):**
 
   ```lm2
   math\linear\cglm\aabb_isvalid(input_box)
@@ -454,11 +454,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6b6ab7c5a02440f9).
 
-- [`math\linear\aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L9860)
+- [`math\linear\aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L26472)
 
   merges two AABB bounding box and creates new one
 
-  **Call shape [`glm_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L9860):**
+  **Call shape [`glm_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L26472):**
 
   ```lm2
   math\linear\cglm\aabb_merge(input_box1 input_box2 input_dest)
@@ -470,11 +470,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cda4552b32831709).
 
-- [`math\linear\aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18566)
+- [`math\linear\aabb_point`](../../docs/core_catalog/bindings/math.lm2#L21316)
 
   check if point is inside of AABB
 
-  **Call shape [`glm_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18566):**
+  **Call shape [`glm_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L21316):**
 
   ```lm2
   math\linear\cglm\aabb_point(input_box input_point)
@@ -486,9 +486,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6f755a9cae58c27c).
 
-- [`math\linear\aabb_print`](../../docs/core_catalog/bindings/math.lm2#L18417)
+- [`math\linear\aabb_print`](../../docs/core_catalog/bindings/math.lm2#L21027)
 
-  **Call shape [`glm_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L18417):**
+  **Call shape [`glm_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L21027):**
 
   ```lm2
   math\linear\cglm\aabb_print(input_bbox input_tag input_ostream)
@@ -500,11 +500,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c724aec6bd95f2d7).
 
-- [`math\linear\aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L9975)
+- [`math\linear\aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L26578)
 
   radius of sphere which surrounds AABB
 
-  **Call shape [`glm_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L9975):**
+  **Call shape [`glm_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L26578):**
 
   ```lm2
   math\linear\cglm\aabb_radius(input_box)
@@ -516,11 +516,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f72151c2cab619a4).
 
-- [`math\linear\aabb_size`](../../docs/core_catalog/bindings/math.lm2#L9981)
+- [`math\linear\aabb_size`](../../docs/core_catalog/bindings/math.lm2#L26584)
 
   distance between of min and max
 
-  **Call shape [`glm_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L9981):**
+  **Call shape [`glm_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L26584):**
 
   ```lm2
   math\linear\cglm\aabb_size(input_box)
@@ -532,11 +532,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2991a9ea85b46c5e).
 
-- [`math\linear\aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18590)
+- [`math\linear\aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L21364)
 
   check if AABB intersects with sphere
 
-  **Call shape [`glm_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18590):**
+  **Call shape [`glm_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L21364):**
 
   ```lm2
   math\linear\cglm\aabb_sphere(input_box input_s)
@@ -548,11 +548,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_497a394f59373836).
 
-- [`math\linear\aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18529)
+- [`math\linear\aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L21279)
 
   apply transform to Axis-Aligned Bounding Box
 
-  **Call shape [`glm_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18529):**
+  **Call shape [`glm_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L21279):**
 
   ```lm2
   math\linear\cglm\aabb_transform(input_box input_m input_dest)
@@ -564,9 +564,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_221f0e7d2821e3ea).
 
-- [`math\linear\glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L9769)
+- [`math\linear\glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L25272)
 
-  **Call shape [`glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L9769):**
+  **Call shape [`glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L25272):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_aabb(input_aabb input_other)
@@ -578,9 +578,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_69a995d926fbb135).
 
-- [`math\linear\glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L18325)
+- [`math\linear\glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L20338)
 
-  **Call shape [`glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L18325):**
+  **Call shape [`glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L20338):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_center(input_aabb input_dest)
@@ -592,9 +592,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d22106a823580d46).
 
-- [`math\linear\glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L18378)
+- [`math\linear\glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L20391)
 
-  **Call shape [`glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L18378):**
+  **Call shape [`glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L20391):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_circle(input_aabb input_s)
@@ -606,9 +606,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e1fced1a645b8278).
 
-- [`math\linear\glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L9775)
+- [`math\linear\glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L25278)
 
-  **Call shape [`glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L9775):**
+  **Call shape [`glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L25278):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_contains(input_aabb input_other)
@@ -620,9 +620,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_71c1c5a79016cd4b).
 
-- [`math\linear\glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L9739)
+- [`math\linear\glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L25242)
 
-  **Call shape [`glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L9739):**
+  **Call shape [`glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L25242):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_copy(input_aabb input_dest)
@@ -634,9 +634,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3092f31a0c6382f7).
 
-- [`math\linear\glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L9722)
+- [`math\linear\glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L25225)
 
-  **Call shape [`glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L9722):**
+  **Call shape [`glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L25225):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_crop(input_aabb input_cropAabb input_dest)
@@ -648,9 +648,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0ab4772e9b5274e8).
 
-- [`math\linear\glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9702)
+- [`math\linear\glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25205)
 
-  **Call shape [`glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9702):**
+  **Call shape [`glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25205):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
@@ -662,9 +662,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7929d382702227cd).
 
-- [`math\linear\glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L9815)
+- [`math\linear\glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L25309)
 
-  **Call shape [`glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L9815):**
+  **Call shape [`glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L25309):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_diag(input_aabb)
@@ -676,9 +676,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8910433192d20747).
 
-- [`math\linear\glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L9840)
+- [`math\linear\glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25343)
 
-  **Call shape [`glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L9840):**
+  **Call shape [`glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25343):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_invalidate(input_aabb)
@@ -690,9 +690,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c88db1c999ba7b2a).
 
-- [`math\linear\glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9794)
+- [`math\linear\glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25323)
 
-  **Call shape [`glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9794):**
+  **Call shape [`glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25323):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_isvalid(input_aabb)
@@ -704,9 +704,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3037a517dbcfddb1).
 
-- [`math\linear\glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L9679)
+- [`math\linear\glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L25182)
 
-  **Call shape [`glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L9679):**
+  **Call shape [`glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L25182):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_merge(input_aabb1 input_aabb2 input_dest)
@@ -718,9 +718,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_efd88be539aafa85).
 
-- [`math\linear\glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L18354)
+- [`math\linear\glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L20367)
 
-  **Call shape [`glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L18354):**
+  **Call shape [`glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L20367):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_point(input_aabb input_point)
@@ -732,9 +732,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e8cef601fd8cb849).
 
-- [`math\linear\glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L9820)
+- [`math\linear\glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L25314)
 
-  **Call shape [`glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L9820):**
+  **Call shape [`glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L25314):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_radius(input_aabb)
@@ -746,9 +746,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f32ee43e2dde2b08).
 
-- [`math\linear\glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L18331)
+- [`math\linear\glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L20344)
 
-  **Call shape [`glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L18331):**
+  **Call shape [`glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L20344):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_sizev(input_aabb input_dest)
@@ -760,9 +760,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9d7a566c2adcad47).
 
-- [`math\linear\glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L18300)
+- [`math\linear\glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L20313)
 
-  **Call shape [`glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L18300):**
+  **Call shape [`glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L20313):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_transform(input_aabb input_m input_dest)
@@ -774,11 +774,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_701a98564c199162).
 
-- [`math\linear\glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L9846)
+- [`math\linear\glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L25349)
 
   DEPRECATED! use _diag
 
-  **Call shape [`glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L9846):**
+  **Call shape [`glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L25349):**
 
   ```lm2
   math\linear\cglm\glmc_aabb2d_zero(input_aabb)
@@ -790,9 +790,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8752de98eceda354).
 
-- [`math\linear\glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L9940)
+- [`math\linear\glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L26552)
 
-  **Call shape [`glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L9940):**
+  **Call shape [`glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L26552):**
 
   ```lm2
   math\linear\cglm\glmc_aabb_aabb(input_box input_other)
@@ -804,9 +804,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_701275b47c4f527e).
 
-- [`math\linear\glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L18554)
+- [`math\linear\glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L21304)
 
-  **Call shape [`glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L18554):**
+  **Call shape [`glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L21304):**
 
   ```lm2
   math\linear\cglm\glmc_aabb_center(input_box input_dest)
@@ -818,9 +818,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_afd745a2f1ba8ca3).
 
-- [`math\linear\glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L9946)
+- [`math\linear\glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L26558)
 
-  **Call shape [`glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L9946):**
+  **Call shape [`glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L26558):**
 
   ```lm2
   math\linear\cglm\glmc_aabb_contains(input_box input_other)
@@ -832,9 +832,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b3739c87a6bf21f0).
 
-- [`math\linear\glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L9910)
+- [`math\linear\glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L26522)
 
-  **Call shape [`glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L9910):**
+  **Call shape [`glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L26522):**
 
   ```lm2
   math\linear\cglm\glmc_aabb_crop(input_box input_cropBox input_dest)
@@ -846,9 +846,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1bb2dd3cc444f10f).
 
-- [`math\linear\glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9890)
+- [`math\linear\glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L26502)
 
-  **Call shape [`glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9890):**
+  **Call shape [`glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L26502):**
 
   ```lm2
   math\linear\cglm\glmc_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
@@ -860,9 +860,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6d1232b70b8d96aa).
 
-- [`math\linear\glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10005)
+- [`math\linear\glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L26617)
 
-  **Call shape [`glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10005):**
+  **Call shape [`glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L26617):**
 
   ```lm2
   math\linear\cglm\glmc_aabb_invalidate(input_box)
@@ -874,9 +874,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_48a6d45004febaf5).
 
-- [`math\linear\glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9965)
+- [`math\linear\glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26603)
 
-  **Call shape [`glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9965):**
+  **Call shape [`glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26603):**
 
   ```lm2
   math\linear\cglm\glmc_aabb_isvalid(input_box)
@@ -888,9 +888,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1e6e2f1b49b2ec0f).
 
-- [`math\linear\glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L9867)
+- [`math\linear\glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L26479)
 
-  **Call shape [`glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L9867):**
+  **Call shape [`glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L26479):**
 
   ```lm2
   math\linear\cglm\glmc_aabb_merge(input_box1 input_box2 input_dest)
@@ -902,9 +902,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8bab67cf938fd728).
 
-- [`math\linear\glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18577)
+- [`math\linear\glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L21327)
 
-  **Call shape [`glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18577):**
+  **Call shape [`glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L21327):**
 
   ```lm2
   math\linear\cglm\glmc_aabb_point(input_box input_point)
@@ -916,9 +916,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_23a3dc4c534e98f5).
 
-- [`math\linear\glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L9986)
+- [`math\linear\glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L26589)
 
-  **Call shape [`glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L9986):**
+  **Call shape [`glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L26589):**
 
   ```lm2
   math\linear\cglm\glmc_aabb_radius(input_box)
@@ -930,9 +930,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2a45d861b958b5e5).
 
-- [`math\linear\glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L9991)
+- [`math\linear\glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L26594)
 
-  **Call shape [`glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L9991):**
+  **Call shape [`glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L26594):**
 
   ```lm2
   math\linear\cglm\glmc_aabb_size(input_box)
@@ -944,9 +944,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2e4a6a4288f13c1b).
 
-- [`math\linear\glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18601)
+- [`math\linear\glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L21375)
 
-  **Call shape [`glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18601):**
+  **Call shape [`glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L21375):**
 
   ```lm2
   math\linear\cglm\glmc_aabb_sphere(input_box input_s)
@@ -958,9 +958,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fa45c4ecfd0e6fb9).
 
-- [`math\linear\glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18536)
+- [`math\linear\glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L21286)
 
-  **Call shape [`glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18536):**
+  **Call shape [`glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L21286):**
 
   ```lm2
   math\linear\cglm\glmc_aabb_transform(input_box input_m input_dest)
@@ -972,11 +972,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5dbc9cccb13019cc).
 
-- [`math\linear\glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L11418)
+- [`math\linear\glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L25113)
 
   apply transform to Axis-Aligned Bounding Box
 
-  **Call shape [`glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L11418):**
+  **Call shape [`glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L25113):**
 
   ```lm2
   math\linear\cglm\glms_aabb2d_(input_arg1)
@@ -988,11 +988,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee2178e4b03b390c).
 
-- [`math\linear\glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L11424)
+- [`math\linear\glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L25119)
 
   apply transform to Axis-Aligned Bounding Box
 
-  **Call shape [`glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L11424):**
+  **Call shape [`glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L25119):**
 
   ```lm2
   math\linear\cglm\glms_aabb_(input_arg1)
@@ -1004,9 +1004,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c91e74e3cadc005f).
 
-- [`math\linear\glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L10055)
+- [`math\linear\glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L28407)
 
-  **Call shape [`glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L10055):**
+  **Call shape [`glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L28407):**
 
   ```lm2
   math\linear\cglm\glms_aabb_aabb(input_box input_other)
@@ -1014,13 +1014,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:200](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L200)
+  Source: [box.h:200](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L200) · [box.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/box.h#L195)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d99fe93337d30443).
 
-- [`math\linear\glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L10122)
+- [`math\linear\glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L28492)
 
-  **Call shape [`glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L10122):**
+  **Call shape [`glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L28492):**
 
   ```lm2
   math\linear\cglm\glms_aabb_center(input_box)
@@ -1028,13 +1028,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:188](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L188)
+  Source: [box.h:188](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L188) · [box.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/box.h#L183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9b3819837b5ed58c).
 
-- [`math\linear\glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L10061)
+- [`math\linear\glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L28414)
 
-  **Call shape [`glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L10061):**
+  **Call shape [`glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L28414):**
 
   ```lm2
   math\linear\cglm\glms_aabb_contains(input_box input_other)
@@ -1042,13 +1042,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:250](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L250)
+  Source: [box.h:250](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L250) · [box.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/box.h#L245)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6989d7677ab5cab0).
 
-- [`math\linear\glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L10044)
+- [`math\linear\glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L28396)
 
-  **Call shape [`glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L10044):**
+  **Call shape [`glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L28396):**
 
   ```lm2
   math\linear\cglm\glms_aabb_crop(input_box input_cropBox input_dest)
@@ -1056,13 +1056,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L75)
+  Source: [box.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L75) · [box.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/box.h#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_02c4c4575e82c4b4).
 
-- [`math\linear\glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L10032)
+- [`math\linear\glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L28383)
 
-  **Call shape [`glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L10032):**
+  **Call shape [`glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L28383):**
 
   ```lm2
   math\linear\cglm\glms_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
@@ -1070,13 +1070,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:100](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L100)
+  Source: [box.h:100](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L100) · [box.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/box.h#L93)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c97a3fe6c00265b4).
 
-- [`math\linear\glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10144)
+- [`math\linear\glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L28501)
 
-  **Call shape [`glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10144):**
+  **Call shape [`glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L28501):**
 
   ```lm2
   math\linear\cglm\glms_aabb_invalidate(input_box)
@@ -1084,13 +1084,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:140](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L140)
+  Source: [box.h:140](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L140) · [box.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/box.h#L136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e198c112459b7baf).
 
-- [`math\linear\glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L10070)
+- [`math\linear\glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L28423)
 
-  **Call shape [`glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L10070):**
+  **Call shape [`glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L28423):**
 
   ```lm2
   math\linear\cglm\glms_aabb_isvalid(input_box)
@@ -1098,13 +1098,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:152](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L152)
+  Source: [box.h:152](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L152) · [box.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/box.h#L148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2a5c334c8dd33eed).
 
-- [`math\linear\glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L10018)
+- [`math\linear\glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L28368)
 
-  **Call shape [`glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L10018):**
+  **Call shape [`glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L28368):**
 
   ```lm2
   math\linear\cglm\glms_aabb_merge(input_box1 input_box2 input_dest)
@@ -1112,13 +1112,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:51](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L51)
+  Source: [box.h:51](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L51) · [box.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/box.h#L45)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ad2bcb2ff621b0bf).
 
-- [`math\linear\glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18828)
+- [`math\linear\glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L22983)
 
-  **Call shape [`glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18828):**
+  **Call shape [`glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L22983):**
 
   ```lm2
   math\linear\cglm\glms_aabb_point(input_box input_point)
@@ -1126,13 +1126,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:235](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L235)
+  Source: [box.h:235](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L235) · [box.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/box.h#L230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b830bd1a1a9433d9).
 
-- [`math\linear\glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L18791)
+- [`math\linear\glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L22861)
 
-  **Call shape [`glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L18791):**
+  **Call shape [`glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L22861):**
 
   ```lm2
   math\linear\cglm\glms_aabb_print(input_bbox input_tag input_ostream)
@@ -1144,9 +1144,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9ee63e0e35bd067f).
 
-- [`math\linear\glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L10131)
+- [`math\linear\glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L28433)
 
-  **Call shape [`glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L10131):**
+  **Call shape [`glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L28433):**
 
   ```lm2
   math\linear\cglm\glms_aabb_radius(input_box)
@@ -1154,13 +1154,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:176](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L176)
+  Source: [box.h:176](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L176) · [box.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/box.h#L172)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_83c7a23529a12a5c).
 
-- [`math\linear\glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L10136)
+- [`math\linear\glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L28439)
 
-  **Call shape [`glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L10136):**
+  **Call shape [`glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L28439):**
 
   ```lm2
   math\linear\cglm\glms_aabb_size(input_box)
@@ -1168,13 +1168,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:165](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L165)
+  Source: [box.h:165](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L165) · [box.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/box.h#L161)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_68fc20b29964a443).
 
-- [`math\linear\glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18840)
+- [`math\linear\glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L22995)
 
-  **Call shape [`glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18840):**
+  **Call shape [`glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L22995):**
 
   ```lm2
   math\linear\cglm\glms_aabb_sphere(input_box input_s)
@@ -1182,13 +1182,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:220](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L220)
+  Source: [box.h:220](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L220) · [box.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/box.h#L215)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_702b0b463b24f238).
 
-- [`math\linear\glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18816)
+- [`math\linear\glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L22971)
 
-  **Call shape [`glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18816):**
+  **Call shape [`glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L22971):**
 
   ```lm2
   math\linear\cglm\glms_aabb_transform(input_box input_m input_dest)
@@ -1196,7 +1196,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [box.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L30)
+  Source: [box.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L30) · [box.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/box.h#L24)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2e5731df520eee5b).
 
@@ -1210,11 +1210,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 | `t`, `point` | `ray_at` computes `point = orig + t × dir`; `t` is the ray parameter. |
 | `d` | Output ray–triangle intersection parameter. With a unit direction, it equals distance. |
 
-- [`math\linear\ray_at`](../../docs/core_catalog/bindings/math.lm2#L24460)
+- [`math\linear\ray_at`](../../docs/core_catalog/bindings/math.lm2#L22158)
 
   point using t by 𝐏(𝑡)=𝐀+𝑡𝐛
 
-  **Call shape [`glm_ray_at`](../../docs/core_catalog/bindings/math.lm2#L24460):**
+  **Call shape [`glm_ray_at`](../../docs/core_catalog/bindings/math.lm2#L22158):**
 
   ```lm2
   math\linear\cglm\ray_at(input_orig input_dir input_t input_point)
@@ -1226,13 +1226,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3a438c598ed24fcb).
 
-- [`math\linear\ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L24207)
+- [`math\linear\ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22528)
 
   Möller–Trumbore ray-triangle intersection algorithm
 
   **Result:** whether there is intersection
 
-  **Call shape [`glm_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L24207):**
+  **Call shape [`glm_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22528):**
 
   ```lm2
   math\linear\cglm\ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
@@ -1244,9 +1244,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d61be7030c99e806).
 
-- [`math\linear\glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L24451)
+- [`math\linear\glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L22149)
 
-  **Call shape [`glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L24451):**
+  **Call shape [`glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L22149):**
 
   ```lm2
   math\linear\cglm\glmc_ray_at(input_orig input_dir input_t input_point)
@@ -1258,9 +1258,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a9d1be2722ee1fbd).
 
-- [`math\linear\glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L24226)
+- [`math\linear\glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22547)
 
-  **Call shape [`glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L24226):**
+  **Call shape [`glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22547):**
 
   ```lm2
   math\linear\cglm\glmc_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
@@ -1272,13 +1272,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa6b57a94c99d110).
 
-- [`math\linear\glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L11436)
+- [`math\linear\glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L25141)
 
   Möller–Trumbore ray-triangle intersection algorithm
 
   **Result:** whether there is intersection
 
-  **Call shape [`glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L11436):**
+  **Call shape [`glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L25141):**
 
   ```lm2
   math\linear\cglm\glms_ray_(input_arg1)
@@ -1290,9 +1290,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a7e6b3d48f352a9b).
 
-- [`math\linear\glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L25214)
+- [`math\linear\glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L23411)
 
-  **Call shape [`glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L25214):**
+  **Call shape [`glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L23411):**
 
   ```lm2
   math\linear\cglm\glms_ray_at(input_orig input_dir input_t)
@@ -1300,13 +1300,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ray.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ray.h#L80)
+  Source: [ray.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ray.h#L80) · [ray.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ray.h#L74)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e360991de0403c9d).
 
-- [`math\linear\glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L25134)
+- [`math\linear\glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L23457)
 
-  **Call shape [`glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L25134):**
+  **Call shape [`glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L23457):**
 
   ```lm2
   math\linear\cglm\glms_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
@@ -1314,7 +1314,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ray.h:31](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ray.h#L31)
+  Source: [ray.h:31](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ray.h#L31) · [ray.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ray.h#L26)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0ea4c7d7c0482a54).
 
@@ -1328,13 +1328,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 | `t1`, `t2` | Output parameters for the nearer and farther ray–sphere intersections. |
 | `m`, `dest` | Transformation matrix and destination for the resulting sphere. |
 
-- [`math\linear\ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L24270)
+- [`math\linear\ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22591)
 
   ray sphere intersection
 
   **Result:** whether there is intersection
 
-  **Call shape [`glm_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L24270):**
+  **Call shape [`glm_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22591):**
 
   ```lm2
   math\linear\cglm\ray_sphere(input_origin input_dir input_s input_t1 input_t2)
@@ -1346,11 +1346,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ef4c41f693a242ad).
 
-- [`math\linear\sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L14575)
+- [`math\linear\sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L29013)
 
   merges two spheres and creates a new one
 
-  **Call shape [`glm_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L14575):**
+  **Call shape [`glm_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L29013):**
 
   ```lm2
   math\linear\cglm\sphere_merge(input_s1 input_s2 input_dest)
@@ -1362,11 +1362,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7fadeea9b2968fd6).
 
-- [`math\linear\sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25489)
+- [`math\linear\sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23903)
 
   check if sphere intersects with point
 
-  **Call shape [`glm_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25489):**
+  **Call shape [`glm_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23903):**
 
   ```lm2
   math\linear\cglm\sphere_point(input_s input_point)
@@ -1378,13 +1378,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8ce141ff67e4c26b).
 
-- [`math\linear\sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L14614)
+- [`math\linear\sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L29052)
 
   helper for getting sphere radius
 
   **Result:** returns radii
 
-  **Call shape [`glm_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L14614):**
+  **Call shape [`glm_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L29052):**
 
   ```lm2
   math\linear\cglm\sphere_radii(input_s)
@@ -1396,11 +1396,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7c20d9e0798da726).
 
-- [`math\linear\sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L14587)
+- [`math\linear\sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L29025)
 
   check if two sphere intersects
 
-  **Call shape [`glm_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L14587):**
+  **Call shape [`glm_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L29025):**
 
   ```lm2
   math\linear\cglm\sphere_sphere(input_s1 input_s2)
@@ -1412,11 +1412,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e2ad1aeca575a8dc).
 
-- [`math\linear\sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25465)
+- [`math\linear\sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23879)
 
   apply transform to sphere, it is just wrapper for glm_mat4_mulv3
 
-  **Call shape [`glm_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25465):**
+  **Call shape [`glm_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23879):**
 
   ```lm2
   math\linear\cglm\sphere_transform(input_s input_m input_dest)
@@ -1428,9 +1428,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5c7b560c2dc5cc25).
 
-- [`math\linear\glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L24287)
+- [`math\linear\glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22608)
 
-  **Call shape [`glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L24287):**
+  **Call shape [`glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22608):**
 
   ```lm2
   math\linear\cglm\glmc_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
@@ -1442,9 +1442,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_28493b2c09dad03b).
 
-- [`math\linear\glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L14567)
+- [`math\linear\glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L29005)
 
-  **Call shape [`glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L14567):**
+  **Call shape [`glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L29005):**
 
   ```lm2
   math\linear\cglm\glmc_sphere_merge(input_s1 input_s2 input_dest)
@@ -1456,9 +1456,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b76fd02cf9369839).
 
-- [`math\linear\glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25500)
+- [`math\linear\glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23914)
 
-  **Call shape [`glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25500):**
+  **Call shape [`glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23914):**
 
   ```lm2
   math\linear\cglm\glmc_sphere_point(input_s input_point)
@@ -1470,9 +1470,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5be135cb6187089f).
 
-- [`math\linear\glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L14607)
+- [`math\linear\glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L29045)
 
-  **Call shape [`glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L14607):**
+  **Call shape [`glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L29045):**
 
   ```lm2
   math\linear\cglm\glmc_sphere_radii(input_s)
@@ -1484,9 +1484,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_77b5287c87616db1).
 
-- [`math\linear\glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L14598)
+- [`math\linear\glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L29036)
 
-  **Call shape [`glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L14598):**
+  **Call shape [`glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L29036):**
 
   ```lm2
   math\linear\cglm\glmc_sphere_sphere(input_s1 input_s2)
@@ -1498,9 +1498,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d83aa1e10050efb5).
 
-- [`math\linear\glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25457)
+- [`math\linear\glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23871)
 
-  **Call shape [`glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25457):**
+  **Call shape [`glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23871):**
 
   ```lm2
   math\linear\cglm\glmc_sphere_transform(input_s input_m input_dest)
@@ -1512,9 +1512,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9df210a308d27562).
 
-- [`math\linear\glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L25152)
+- [`math\linear\glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L23480)
 
-  **Call shape [`glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L25152):**
+  **Call shape [`glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L23480):**
 
   ```lm2
   math\linear\cglm\glms_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
@@ -1522,15 +1522,15 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ray.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ray.h#L62)
+  Source: [ray.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ray.h#L62) · [ray.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ray.h#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7e2a38b6fdbc0109).
 
-- [`math\linear\glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L15170)
+- [`math\linear\glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L29632)
 
   merges two spheres and creates a new one
 
-  **Call shape [`glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L15170):**
+  **Call shape [`glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L29632):**
 
   ```lm2
   math\linear\cglm\glms_sphere_merge(input_s1 input_s2)
@@ -1542,11 +1542,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0846154801d91465).
 
-- [`math\linear\glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25968)
+- [`math\linear\glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L24315)
 
   check if sphere intersects with point
 
-  **Call shape [`glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25968):**
+  **Call shape [`glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L24315):**
 
   ```lm2
   math\linear\cglm\glms_sphere_point(input_s input_point)
@@ -1558,13 +1558,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9d21bd586d1c6392).
 
-- [`math\linear\glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L15193)
+- [`math\linear\glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L29655)
 
   helper for getting sphere radius
 
   **Result:** returns radii
 
-  **Call shape [`glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L15193):**
+  **Call shape [`glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L29655):**
 
   ```lm2
   math\linear\cglm\glms_sphere_radii(input_s)
@@ -1576,11 +1576,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0145ba8cc1e796ec).
 
-- [`math\linear\glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L15182)
+- [`math\linear\glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L29644)
 
   check if two sphere intersects
 
-  **Call shape [`glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L15182):**
+  **Call shape [`glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L29644):**
 
   ```lm2
   math\linear\cglm\glms_sphere_sphere(input_s1 input_s2)
@@ -1592,13 +1592,13 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9ce15f706395ac37).
 
-- [`math\linear\glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25941)
+- [`math\linear\glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L24288)
 
   apply transform to sphere, it is just wrapper for glm_mat4_mulv3
 
   **Result:** transformed sphere
 
-  **Call shape [`glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25941):**
+  **Call shape [`glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L24288):**
 
   ```lm2
   math\linear\cglm\glms_sphere_transform(input_s input_m)

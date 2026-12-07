@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/geospatial_minmea.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [geo](../bindings/geo.lm2#L3300).
+Адаптеры: [geo](../bindings/geo.lm2#L3750).
 
 Версия: `1.0.0`.
 Записей: **21**; кандидатов вызова: **21**; scalar prototypes: **0**.

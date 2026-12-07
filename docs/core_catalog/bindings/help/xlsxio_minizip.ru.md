@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pfilefunc` | `c.lmx_xlsxio_minizip_readonly_zlib_filefunc64_32_def_e418c96a4c` | — |
-| `filename` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `pfilefunc` | `@const_zlib_filefunc64_32_def` | — |
+| `filename` | `const_void_ptr` | — |
 | `mode` | `int` | — |
+
+**Тип результата LMX:** `voidpf`.
 
 ```c
 voidpf call_zopen64 ( const zlib_filefunc64_32_def * pfilefunc , const void * filename , int mode )
@@ -25,9 +27,9 @@ voidpf call_zopen64 ( const zlib_filefunc64_32_def * pfilefunc , const void * fi
 
 В Дарвине и, возможно, в других вариантах BSD off_t представляет собой битовое значение 64, поэтому нет необходимости в специальных битовых function 64.
 
-**Native result:** `voidpf`.
+**Нативный результат:** `voidpf`.
 
-**Форма вызова [`call_zopen64`](../archive.lm2#L9078):**
+**Форма вызова [`call_zopen64`](../archive.lm2#L10940):**
 
 ```lm2
 archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
@@ -45,18 +47,20 @@ archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pfilefunc` | `c.lmx_xlsxio_minizip_readonly_zlib_filefunc64_32_def_e418c96a4c` | — |
-| `filestream` | `c.voidpf` | — |
-| `offset` | `c.ZPOS64_T` | — |
+| `pfilefunc` | `@const_zlib_filefunc64_32_def` | — |
+| `filestream` | `voidpf` | — |
+| `offset` | `ZPOS64_T` | — |
 | `origin` | `int` | — |
+
+**Тип результата LMX:** `long`.
 
 ```c
 long call_zseek64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filestream , ZPOS64_T offset , int origin )
 ```
 
-**Native result:** `long`.
+**Нативный результат:** `long`.
 
-**Форма вызова [`call_zseek64`](../archive.lm2#L9062):**
+**Форма вызова [`call_zseek64`](../archive.lm2#L10968):**
 
 ```lm2
 archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input_origin)
@@ -76,16 +80,18 @@ archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pfilefunc` | `c.lmx_xlsxio_minizip_readonly_zlib_filefunc64_32_def_e418c96a4c` | — |
-| `filestream` | `c.voidpf` | — |
+| `pfilefunc` | `@const_zlib_filefunc64_32_def` | — |
+| `filestream` | `voidpf` | — |
+
+**Тип результата LMX:** `ZPOS64_T`.
 
 ```c
 ZPOS64_T call_ztell64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filestream )
 ```
 
-**Native result:** `ZPOS64_T`.
+**Нативный результат:** `ZPOS64_T`.
 
-**Форма вызова [`call_ztell64`](../archive.lm2#L9090):**
+**Форма вызова [`call_ztell64`](../archive.lm2#L10952):**
 
 ```lm2
 archive\minizip\call_ztell64(input_pfilefunc input_filestream)
@@ -105,15 +111,15 @@ archive\minizip\call_ztell64(input_pfilefunc input_filestream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pzlib_filefunc_def` | `@c.zlib_filefunc64_def` | — |
+| `pzlib_filefunc_def` | `@zlib_filefunc64_def` | — |
 
 ```c
 void fill_fopen64_filefunc ( zlib_filefunc64_def * pzlib_filefunc_def )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`fill_fopen64_filefunc`](../archive.lm2#L9755):**
+**Форма вызова [`fill_fopen64_filefunc`](../archive.lm2#L11617):**
 
 ```lm2
 archive\minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
@@ -133,15 +139,15 @@ archive\minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pzlib_filefunc_def` | `@c.zlib_filefunc_def` | — |
+| `pzlib_filefunc_def` | `@zlib_filefunc_def` | — |
 
 ```c
 void fill_fopen_filefunc ( zlib_filefunc_def * pzlib_filefunc_def )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`fill_fopen_filefunc`](../archive.lm2#L9764):**
+**Форма вызова [`fill_fopen_filefunc`](../archive.lm2#L11626):**
 
 ```lm2
 archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
@@ -161,16 +167,16 @@ archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_filefunc64_32` | `@c.zlib_filefunc64_32_def` | — |
-| `p_filefunc32` | `c.lmx_xlsxio_minizip_readonly_zlib_filefunc_def_308eb6309e` | — |
+| `p_filefunc64_32` | `@zlib_filefunc64_32_def` | — |
+| `p_filefunc32` | `@const_zlib_filefunc_def` | — |
 
 ```c
 void fill_zlib_filefunc64_32_def_from_filefunc32 ( zlib_filefunc64_32_def * p_filefunc64_32 , const zlib_filefunc_def * p_filefunc32 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`fill_zlib_filefunc64_32_def_from_filefunc32`](../archive.lm2#L9731):**
+**Форма вызова [`fill_zlib_filefunc64_32_def_from_filefunc32`](../archive.lm2#L10979):**
 
 ```lm2
 archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_32 input_p_filefunc32)
@@ -190,7 +196,9 @@ archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_3
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
+| `file` | `unzFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzClose ( unzFile file )
@@ -202,9 +210,9 @@ extern int ZEXPORT unzClose ( unzFile file )
 Если внутри .Zip есть файлы, открытые с помощью unzOpenCurrentFile (см. ниже), эти файлы необходимо закрыть с помощью unzCloseCurrentFile перед вызовом unzClose.
 верните UNZ_OK, если проблем нет.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzClose`](../archive.lm2#L8863):**
+**Форма вызова [`unzClose`](../archive.lm2#L11699):**
 
 ```lm2
 archive\minizip\unzClose(input_file)
@@ -222,7 +230,9 @@ archive\minizip\unzClose(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
+| `file` | `unzFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzCloseCurrentFile ( unzFile file )
@@ -232,9 +242,9 @@ extern int ZEXPORT unzCloseCurrentFile ( unzFile file )
 
 Закройте файл в zip-архиве, открытый с помощью unzOpenCurrentFile. Верните UNZ_CRCERROR, если весь файл был прочитан, но CRC не подходит.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzCloseCurrentFile`](../archive.lm2#L8871):**
+**Форма вызова [`unzCloseCurrentFile`](../archive.lm2#L11707):**
 
 ```lm2
 archive\minizip\unzCloseCurrentFile(input_file)
@@ -252,22 +262,24 @@ archive\minizip\unzCloseCurrentFile(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
-| `pfile_info` | `@c.unz_file_info` | — |
+| `file` | `unzFile` | — |
+| `pfile_info` | `@unz_file_info` | — |
 | `szFileName` | `@char` | — |
-| `fileNameBufferSize` | `c.uLong` | — |
+| `fileNameBufferSize` | `uLong` | — |
 | `extraField` | `@` | — |
-| `extraFieldBufferSize` | `c.uLong` | — |
+| `extraFieldBufferSize` | `uLong` | — |
 | `szComment` | `@char` | — |
-| `commentBufferSize` | `c.uLong` | — |
+| `commentBufferSize` | `uLong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzGetCurrentFileInfo ( unzFile file , unz_file_info * pfile_info , char * szFileName , uLong fileNameBufferSize , void * extraField , uLong extraFieldBufferSize , char * szComment , uLong commentBufferSize )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzGetCurrentFileInfo`](../archive.lm2#L9246):**
+**Форма вызова [`unzGetCurrentFileInfo`](../archive.lm2#L11154):**
 
 ```lm2
 archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
@@ -287,14 +299,16 @@ archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileNa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
-| `pfile_info` | `@c.unz_file_info64` | — |
+| `file` | `unzFile` | — |
+| `pfile_info` | `@unz_file_info64` | — |
 | `szFileName` | `@char` | — |
-| `fileNameBufferSize` | `c.uLong` | — |
+| `fileNameBufferSize` | `uLong` | — |
 | `extraField` | `@` | — |
-| `extraFieldBufferSize` | `c.uLong` | — |
+| `extraFieldBufferSize` | `uLong` | — |
 | `szComment` | `@char` | — |
-| `commentBufferSize` | `c.uLong` | — |
+| `commentBufferSize` | `uLong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzGetCurrentFileInfo64 ( unzFile file , unz_file_info64 * pfile_info , char * szFileName , uLong fileNameBufferSize , void * extraField , uLong extraFieldBufferSize , char * szComment , uLong commentBufferSize )
@@ -302,9 +316,9 @@ extern int ZEXPORT unzGetCurrentFileInfo64 ( unzFile file , unz_file_info64 * pf
 
 Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzGetCurrentFileInfo64`](../archive.lm2#L9222):**
+**Форма вызова [`unzGetCurrentFileInfo64`](../archive.lm2#L11130):**
 
 ```lm2
 archive\minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
@@ -322,7 +336,9 @@ archive\minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFile
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
+| `file` | `unzFile` | — |
+
+**Тип результата LMX:** `ZPOS64_T`.
 
 ```c
 extern ZPOS64_T ZEXPORT unzGetCurrentFileZStreamPos64 ( unzFile file )
@@ -330,9 +346,9 @@ extern ZPOS64_T ZEXPORT unzGetCurrentFileZStreamPos64 ( unzFile file )
 
 Дополнение для GDAL : START
 
-**Native result:** `ZPOS64_T`.
+**Нативный результат:** `ZPOS64_T`.
 
-**Форма вызова [`unzGetCurrentFileZStreamPos64`](../archive.lm2#L8821):**
+**Форма вызова [`unzGetCurrentFileZStreamPos64`](../archive.lm2#L11677):**
 
 ```lm2
 archive\minizip\unzGetCurrentFileZStreamPos64(input_file)
@@ -350,16 +366,18 @@ archive\minizip\unzGetCurrentFileZStreamPos64(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
-| `file_pos` | `@c.unz_file_pos` | — |
+| `file` | `unzFile` | — |
+| `file_pos` | `@unz_file_pos` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzGetFilePos ( unzFile file , unz_file_pos * file_pos )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzGetFilePos`](../archive.lm2#L9258):**
+**Форма вызова [`unzGetFilePos`](../archive.lm2#L11166):**
 
 ```lm2
 archive\minizip\unzGetFilePos(input_file input_file_pos)
@@ -379,8 +397,10 @@ archive\minizip\unzGetFilePos(input_file input_file_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
-| `file_pos` | `@c.unz64_file_pos` | — |
+| `file` | `unzFile` | — |
+| `file_pos` | `@unz64_file_pos` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzGetFilePos64 ( unzFile file , unz64_file_pos * file_pos )
@@ -388,9 +408,9 @@ extern int ZEXPORT unzGetFilePos64 ( unzFile file , unz64_file_pos * file_pos )
 
 typedef struct unz_file_pos_s { ZPOS64_T pos_in_zip_directory; // offset в файле ZPOS64_T num_of_file; // # файла } unz_file_pos;
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzGetFilePos64`](../archive.lm2#L9196):**
+**Форма вызова [`unzGetFilePos64`](../archive.lm2#L11104):**
 
 ```lm2
 archive\minizip\unzGetFilePos64(input_file input_file_pos)
@@ -408,9 +428,11 @@ archive\minizip\unzGetFilePos64(input_file input_file_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
+| `file` | `unzFile` | — |
 | `szComment` | `@char` | — |
-| `uSizeBuf` | `c.uLong` | — |
+| `uSizeBuf` | `uLong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzGetGlobalComment ( unzFile file , char * szComment , uLong uSizeBuf )
@@ -422,9 +444,9 @@ extern int ZEXPORT unzGetGlobalComment ( unzFile file , char * szComment , uLong
 uSizeBuf — размер buffer szComment.
 вернуть количество скопированных byte или error code <0
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzGetGlobalComment`](../archive.lm2#L9309):**
+**Форма вызова [`unzGetGlobalComment`](../archive.lm2#L11039):**
 
 ```lm2
 archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
@@ -442,8 +464,10 @@ archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
-| `pglobal_info` | `@c.unz_global_info` | — |
+| `file` | `unzFile` | — |
+| `pglobal_info` | `@unz_global_info` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzGetGlobalInfo ( unzFile file , unz_global_info * pglobal_info )
@@ -451,9 +475,9 @@ extern int ZEXPORT unzGetGlobalInfo ( unzFile file , unz_global_info * pglobal_i
 
 Закройте ZipFile, открытый с помощью unzOpen. Если внутри .Zip есть файлы, открытые с помощью unzOpenCurrentFile (см. ниже), эти файлы необходимо закрыть с помощью unzCloseCurrentFile перед вызовом unzClose. верните UNZ_OK, если проблем нет.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzGetGlobalInfo`](../archive.lm2#L9279):**
+**Форма вызова [`unzGetGlobalInfo`](../archive.lm2#L11187):**
 
 ```lm2
 archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
@@ -471,8 +495,10 @@ archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
-| `pglobal_info` | `@c.unz_global_info64` | — |
+| `file` | `unzFile` | — |
+| `pglobal_info` | `@unz_global_info64` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzGetGlobalInfo64 ( unzFile file , unz_global_info64 * pglobal_info )
@@ -480,9 +506,9 @@ extern int ZEXPORT unzGetGlobalInfo64 ( unzFile file , unz_global_info64 * pglob
 
 Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzGetGlobalInfo64`](../archive.lm2#L9293):**
+**Форма вызова [`unzGetGlobalInfo64`](../archive.lm2#L11201):**
 
 ```lm2
 archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
@@ -500,9 +526,11 @@ archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
-| `buf` | `c.voidp` | — |
-| `len` | `unsigned` | — |
+| `file` | `unzFile` | — |
+| `buf` | `voidp` | — |
+| `len` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzGetLocalExtrafield ( unzFile file , voidp buf , unsigned len )
@@ -517,9 +545,9 @@ extern int ZEXPORT unzGetLocalExtrafield ( unzFile file , voidp buf , unsigned l
 если buf!=NULL, len — размер buffer, дополнительный заголовок копируется в buf.
 return value — это количество byte, скопированных в buf, или (если <0) error code.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzGetLocalExtrafield`](../archive.lm2#L9173):**
+**Форма вызова [`unzGetLocalExtrafield`](../archive.lm2#L11228):**
 
 ```lm2
 archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
@@ -537,15 +565,17 @@ archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
+| `file` | `unzFile` | — |
+
+**Тип результата LMX:** `uLong`.
 
 ```c
 extern uLong ZEXPORT unzGetOffset ( unzFile file )
 ```
 
-**Native result:** `uLong`.
+**Нативный результат:** `uLong`.
 
-**Форма вызова [`unzGetOffset`](../archive.lm2#L8841):**
+**Форма вызова [`unzGetOffset`](../archive.lm2#L11741):**
 
 ```lm2
 archive\minizip\unzGetOffset(input_file)
@@ -565,7 +595,9 @@ archive\minizip\unzGetOffset(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
+| `file` | `unzFile` | — |
+
+**Тип результата LMX:** `ZPOS64_T`.
 
 ```c
 extern ZPOS64_T ZEXPORT unzGetOffset64 ( unzFile file )
@@ -575,9 +607,9 @@ extern ZPOS64_T ZEXPORT unzGetOffset64 ( unzFile file )
 
 Дополнения RX '2004
 
-**Native result:** `ZPOS64_T`.
+**Нативный результат:** `ZPOS64_T`.
 
-**Форма вызова [`unzGetOffset64`](../archive.lm2#L8827):**
+**Форма вызова [`unzGetOffset64`](../archive.lm2#L11683):**
 
 ```lm2
 archive\minizip\unzGetOffset64(input_file)
@@ -595,16 +627,18 @@ archive\minizip\unzGetOffset64(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
-| `file_pos` | `@c.unz_file_pos` | — |
+| `file` | `unzFile` | — |
+| `file_pos` | `@unz_file_pos` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzGoToFilePos ( unzFile file , unz_file_pos * file_pos )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzGoToFilePos`](../archive.lm2#L9264):**
+**Форма вызова [`unzGoToFilePos`](../archive.lm2#L11172):**
 
 ```lm2
 archive\minizip\unzGoToFilePos(input_file input_file_pos)
@@ -624,16 +658,18 @@ archive\minizip\unzGoToFilePos(input_file input_file_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
-| `file_pos` | `c.lmx_xlsxio_minizip_readonly_unz64_file_pos_9503562f16` | — |
+| `file` | `unzFile` | — |
+| `file_pos` | `@const_unz64_file_pos` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzGoToFilePos64 ( unzFile file , const unz64_file_pos * file_pos )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzGoToFilePos64`](../archive.lm2#L9146):**
+**Форма вызова [`unzGoToFilePos64`](../archive.lm2#L11051):**
 
 ```lm2
 archive\minizip\unzGoToFilePos64(input_file input_file_pos)
@@ -653,7 +689,9 @@ archive\minizip\unzGoToFilePos64(input_file input_file_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
+| `file` | `unzFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzGoToFirstFile ( unzFile file )
@@ -664,9 +702,9 @@ extern int ZEXPORT unzGoToFirstFile ( unzFile file )
 Установите текущий файл zip-файла в качестве первого файла.
 верните UNZ_OK, если проблем нет.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzGoToFirstFile`](../archive.lm2#L8877):**
+**Форма вызова [`unzGoToFirstFile`](../archive.lm2#L11713):**
 
 ```lm2
 archive\minizip\unzGoToFirstFile(input_file)
@@ -684,7 +722,9 @@ archive\minizip\unzGoToFirstFile(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
+| `file` | `unzFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzGoToNextFile ( unzFile file )
@@ -695,9 +735,9 @@ extern int ZEXPORT unzGoToNextFile ( unzFile file )
 Установите текущий файл zip-файла на следующий файл.
 верните UNZ_OK, если проблем нет, верните UNZ_END_OF_LIST_OF_FILE, если фактический файл был самым последним.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzGoToNextFile`](../archive.lm2#L8883):**
+**Форма вызова [`unzGoToNextFile`](../archive.lm2#L11719):**
 
 ```lm2
 archive\minizip\unzGoToNextFile(input_file)
@@ -715,9 +755,11 @@ archive\minizip\unzGoToNextFile(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
-| `szFileName` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `file` | `unzFile` | — |
+| `szFileName` | `const_char_ptr` | — |
 | `iCaseSensitivity` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzLocateFile ( unzFile file , const char * szFileName , int iCaseSensitivity )
@@ -731,7 +773,7 @@ extern int ZEXPORT unzLocateFile ( unzFile file , const char * szFileName , int 
 **Результат:** UNZ_OK, если файл найден. Он становится текущим файлом.
 UNZ_END_OF_LIST_OF_FILE, если файл не найден
 
-**Форма вызова [`unzLocateFile`](../archive.lm2#L9134):**
+**Форма вызова [`unzLocateFile`](../archive.lm2#L11023):**
 
 ```lm2
 archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
@@ -749,7 +791,9 @@ archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `unzFile`.
 
 ```c
 extern unzFile ZEXPORT unzOpen ( const char * path )
@@ -757,9 +801,9 @@ extern unzFile ZEXPORT unzOpen ( const char * path )
 
 Сравните два имени файла (fileName1,fileName2). Если iCaseSensitivity = 1, comparison чувствителен к регистру (например, strcmp) Если iCaseSensitivity = 2, comparison не чувствителен к регистру (например, strcmpi или strcasecmp) Если iCaseSensitivity = 0, чувствительность к регистру используется по умолчанию в вашей операционной системе (например, 1 в Unix, 2 в Windows)
 
-**Native result:** `unzFile`.
+**Нативный результат:** `unzFile`.
 
-**Форма вызова [`unzOpen`](../archive.lm2#L8800):**
+**Форма вызова [`unzOpen`](../archive.lm2#L10720):**
 
 ```lm2
 archive\minizip\unzOpen(input_path)
@@ -777,8 +821,10 @@ archive\minizip\unzOpen(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
-| `pzlib_filefunc_def` | `@c.zlib_filefunc_def` | — |
+| `path` | `const_char_ptr` | — |
+| `pzlib_filefunc_def` | `@zlib_filefunc_def` | — |
+
+**Тип результата LMX:** `unzFile`.
 
 ```c
 extern unzFile ZEXPORT unzOpen2 ( const char * path , zlib_filefunc_def * pzlib_filefunc_def )
@@ -786,9 +832,9 @@ extern unzFile ZEXPORT unzOpen2 ( const char * path , zlib_filefunc_def * pzlib_
 
 Откройте ZIP-файл. путь содержит полное имя пути (например, на компьютере Windows XP "c:\\zlib\\zlib113.zip" или на компьютере Unix "zlib/zlib113.zip". Если zip-файл не может быть открыт (файл не существует или недействителен), return value является NULL. В противном случае return value является handle unzFile, который можно использовать с другой function этот пакет распаковки "64" принимает константный pointer void*, поскольку путь — это просто значение, передаваемое callback open64_file_func. В Windows, если UNICODE определен с использованием fill_fopen64_filefunc, путь представляет собой pointer на широкую string в Юникоде (LPCTSTR). LPCWSTR), поэтому const char* не описывает реальность
 
-**Native result:** `unzFile`.
+**Нативный результат:** `unzFile`.
 
-**Форма вызова [`unzOpen2`](../archive.lm2#L8989):**
+**Форма вызова [`unzOpen2`](../archive.lm2#L10852):**
 
 ```lm2
 archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
@@ -806,8 +852,10 @@ archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `pzlib_filefunc_def` | `@c.zlib_filefunc64_def` | — |
+| `path` | `const_void_ptr` | — |
+| `pzlib_filefunc_def` | `@zlib_filefunc64_def` | — |
+
+**Тип результата LMX:** `unzFile`.
 
 ```c
 extern unzFile ZEXPORT unzOpen2_64 ( const void * path , zlib_filefunc64_def * pzlib_filefunc_def )
@@ -815,9 +863,9 @@ extern unzFile ZEXPORT unzOpen2_64 ( const void * path , zlib_filefunc64_def * p
 
 Откройте zip-файл, например unzOpen, но предоставьте набор файлов низкого уровня API для чтения/записи zip-файла (см. ioapi.h).
 
-**Native result:** `unzFile`.
+**Нативный результат:** `unzFile`.
 
-**Форма вызова [`unzOpen2_64`](../archive.lm2#L9046):**
+**Форма вызова [`unzOpen2_64`](../archive.lm2#L10909):**
 
 ```lm2
 archive\minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
@@ -835,15 +883,17 @@ archive\minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `path` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `unzFile`.
 
 ```c
 extern unzFile ZEXPORT unzOpen64 ( const void * path )
 ```
 
-**Native result:** `unzFile`.
+**Нативный результат:** `unzFile`.
 
-**Форма вызова [`unzOpen64`](../archive.lm2#L8810):**
+**Форма вызова [`unzOpen64`](../archive.lm2#L10740):**
 
 ```lm2
 archive\minizip\unzOpen64(input_path)
@@ -863,7 +913,9 @@ archive\minizip\unzOpen64(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
+| `file` | `unzFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzOpenCurrentFile ( unzFile file )
@@ -871,9 +923,9 @@ extern int ZEXPORT unzOpenCurrentFile ( unzFile file )
 
 для чтения содержимого текущего zip-файла вы можете открыть его, прочитать из него данные и закрыть (вы можете закрыть его перед чтением всего файла)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzOpenCurrentFile`](../archive.lm2#L8890):**
+**Форма вызова [`unzOpenCurrentFile`](../archive.lm2#L11726):**
 
 ```lm2
 archive\minizip\unzOpenCurrentFile(input_file)
@@ -891,10 +943,12 @@ archive\minizip\unzOpenCurrentFile(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
+| `file` | `unzFile` | — |
 | `method` | `@int` | — |
 | `level` | `@int` | — |
 | `raw` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzOpenCurrentFile2 ( unzFile file , int * method , int * level , int raw )
@@ -902,9 +956,9 @@ extern int ZEXPORT unzOpenCurrentFile2 ( unzFile file , int * method , int * lev
 
 Открыть для чтения данных текущий файл в zip-архиве. пароль — это зашифрованный пароль. Если ошибок нет, return value — UNZ_OK.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzOpenCurrentFile2`](../archive.lm2#L9327):**
+**Форма вызова [`unzOpenCurrentFile2`](../archive.lm2#L11069):**
 
 ```lm2
 archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_raw)
@@ -922,11 +976,13 @@ archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_ra
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
+| `file` | `unzFile` | — |
 | `method` | `@int` | — |
 | `level` | `@int` | — |
 | `raw` | `int` | — |
-| `password` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `password` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzOpenCurrentFile3 ( unzFile file , int * method , int * level , int raw , const char * password )
@@ -937,9 +993,9 @@ extern int ZEXPORT unzOpenCurrentFile3 ( unzFile file , int * method , int * lev
 Открыть для чтения данных текущий файл в zip-архиве.
 Если ошибок нет и файл открыт, return value — UNZ_OK.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzOpenCurrentFile3`](../archive.lm2#L9348):**
+**Форма вызова [`unzOpenCurrentFile3`](../archive.lm2#L11090):**
 
 ```lm2
 archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
@@ -957,8 +1013,10 @@ archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_ra
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
-| `password` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `file` | `unzFile` | — |
+| `password` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzOpenCurrentFilePassword ( unzFile file , const char * password )
@@ -966,9 +1024,9 @@ extern int ZEXPORT unzOpenCurrentFilePassword ( unzFile file , const char * pass
 
 Открыть для чтения данных текущий файл в zip-архиве. Если ошибок нет, return value — UNZ_OK.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzOpenCurrentFilePassword`](../archive.lm2#L9116):**
+**Форма вызова [`unzOpenCurrentFilePassword`](../archive.lm2#L11005):**
 
 ```lm2
 archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
@@ -986,9 +1044,11 @@ archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
-| `buf` | `c.voidp` | — |
-| `len` | `unsigned` | — |
+| `file` | `unzFile` | — |
+| `buf` | `voidp` | — |
+| `len` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzReadCurrentFile ( unzFile file , voidp buf , unsigned len )
@@ -1001,9 +1061,9 @@ buf содержит buffer, в который должны быть скопи�
 
 вернуть количество скопированных byte, если скопированы некоторые byte, вернуть 0, если был достигнут конец файла, вернуть <0 с error code, если есть ошибка (UNZ_ERRNO для ошибки IO или ошибка zLib для ошибки распаковки)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzReadCurrentFile`](../archive.lm2#L9182):**
+**Форма вызова [`unzReadCurrentFile`](../archive.lm2#L11237):**
 
 ```lm2
 archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
@@ -1021,11 +1081,13 @@ archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | файл для восстановления |
-| `fileOut` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | выходной файл после восстановления |
-| `fileOutTmp` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | имя временного файла, используемое для восстановления |
-| `nRecovered` | `@c.uLong` | — |
-| `bytesRecovered` | `@c.uLong` | — |
+| `file` | `const_char_ptr` | файл для восстановления |
+| `fileOut` | `const_char_ptr` | выходной файл после восстановления |
+| `fileOutTmp` | `const_char_ptr` | имя временного файла, используемое для восстановления |
+| `nRecovered` | `@uLong` | — |
+| `bytesRecovered` | `@uLong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzRepair ( const char * file , const char * fileOut , const char * fileOutTmp , uLong * nRecovered , uLong * bytesRecovered )
@@ -1033,9 +1095,9 @@ extern int ZEXPORT unzRepair ( const char * file , const char * fileOut , const 
 
 Восстановить файл ZIP (отсутствует центральный каталог)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzRepair`](../archive.lm2#L8926):**
+**Форма вызова [`unzRepair`](../archive.lm2#L10789):**
 
 ```lm2
 archive\minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecovered input_bytesRecovered)
@@ -1053,16 +1115,18 @@ archive\minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecov
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
-| `pos` | `c.uLong` | — |
+| `file` | `unzFile` | — |
+| `pos` | `uLong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzSetOffset ( unzFile file , uLong pos )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzSetOffset`](../archive.lm2#L9158):**
+**Форма вызова [`unzSetOffset`](../archive.lm2#L11213):**
 
 ```lm2
 archive\minizip\unzSetOffset(input_file input_pos)
@@ -1082,8 +1146,10 @@ archive\minizip\unzSetOffset(input_file input_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
-| `pos` | `c.ZPOS64_T` | — |
+| `file` | `unzFile` | — |
+| `pos` | `ZPOS64_T` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzSetOffset64 ( unzFile file , ZPOS64_T pos )
@@ -1091,9 +1157,9 @@ extern int ZEXPORT unzSetOffset64 ( unzFile file , ZPOS64_T pos )
 
 Установить текущее offset файла
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzSetOffset64`](../archive.lm2#L9103):**
+**Форма вызова [`unzSetOffset64`](../archive.lm2#L10992):**
 
 ```lm2
 archive\minizip\unzSetOffset64(input_file input_pos)
@@ -1111,9 +1177,11 @@ archive\minizip\unzSetOffset64(input_file input_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fileName1` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
-| `fileName2` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `fileName1` | `const_char_ptr` | — |
+| `fileName2` | `const_char_ptr` | — |
 | `iCaseSensitivity` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzStringFileNameCompare ( const char * fileName1 , const char * fileName2 , int iCaseSensitivity )
@@ -1121,9 +1189,9 @@ extern int ZEXPORT unzStringFileNameCompare ( const char * fileName1 , const cha
 
 Сравните два имени файла (fileName1,fileName2). Если iCaseSensitivity = 1, comparison чувствителен к регистру (например, strcmp) Если iCaseSensitivity = 2, comparison не чувствителен к регистру (например, strcmpi или strcasecmp) Если iCaseSensitivity = 0, чувствительность к регистру используется по умолчанию в вашей операционной системе (например, 1 в Unix, 2 в Windows)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzStringFileNameCompare`](../archive.lm2#L8943):**
+**Форма вызова [`unzStringFileNameCompare`](../archive.lm2#L10806):**
 
 ```lm2
 archive\minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_iCaseSensitivity)
@@ -1141,7 +1209,9 @@ archive\minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
+| `file` | `unzFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT unzeof ( unzFile file )
@@ -1151,9 +1221,9 @@ extern int ZEXPORT unzeof ( unzFile file )
 
 вернуть 1, если был достигнут конец файла, 0 в другом месте
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unzeof`](../archive.lm2#L8896):**
+**Форма вызова [`unzeof`](../archive.lm2#L11732):**
 
 ```lm2
 archive\minizip\unzeof(input_file)
@@ -1171,7 +1241,9 @@ archive\minizip\unzeof(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
+| `file` | `unzFile` | — |
+
+**Тип результата LMX:** `z_off_t`.
 
 ```c
 extern z_off_t ZEXPORT unztell ( unzFile file )
@@ -1183,9 +1255,9 @@ extern z_off_t ZEXPORT unztell ( unzFile file )
 
 Укажите текущую позицию в несжатых данных
 
-**Native result:** `z_off_t`.
+**Нативный результат:** `z_off_t`.
 
-**Форма вызова [`unztell`](../archive.lm2#L8852):**
+**Форма вызова [`unztell`](../archive.lm2#L11752):**
 
 ```lm2
 archive\minizip\unztell(input_file)
@@ -1203,15 +1275,17 @@ archive\minizip\unztell(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.unzFile` | — |
+| `file` | `unzFile` | — |
+
+**Тип результата LMX:** `ZPOS64_T`.
 
 ```c
 extern ZPOS64_T ZEXPORT unztell64 ( unzFile file )
 ```
 
-**Native result:** `ZPOS64_T`.
+**Нативный результат:** `ZPOS64_T`.
 
-**Форма вызова [`unztell64`](../archive.lm2#L8832):**
+**Форма вызова [`unztell64`](../archive.lm2#L11688):**
 
 ```lm2
 archive\minizip\unztell64(input_file)
@@ -1231,8 +1305,10 @@ archive\minizip\unztell64(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.zipFile` | — |
-| `name` | `c.lmx_xlsxio_minizip_char_const_6cbbdd3c19` | — |
+| `file` | `zipFile` | — |
+| `name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT zipAlreadyThere ( zipFile file , char const * name )
@@ -1240,9 +1316,9 @@ extern int ZEXPORT zipAlreadyThere ( zipFile file , char const * name )
 
 Верните 0, если имя еще не находится в центральном каталоге, 1, если оно есть, -1, если центральный каталог недействителен, -2, если недостаточно memory, или ZIP_PARAMERROR, если файл NULL.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`zipAlreadyThere`](../archive.lm2#L9376):**
+**Форма вызова [`zipAlreadyThere`](../archive.lm2#L11278):**
 
 ```lm2
 archive\minizip\zipAlreadyThere(input_file input_name)
@@ -1260,8 +1336,10 @@ archive\minizip\zipAlreadyThere(input_file input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.zipFile` | — |
-| `global_comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `file` | `zipFile` | — |
+| `global_comment` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT zipClose ( zipFile file , const char * global_comment )
@@ -1269,9 +1347,9 @@ extern int ZEXPORT zipClose ( zipFile file , const char * global_comment )
 
 Закройте текущий файл в zip-файле, для файла, открытого с parameter raw=1 в zipOpenNewFileInZip2 uncompressed_size  и crc32 являются значениями для несжатого размера.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`zipClose`](../archive.lm2#L9390):**
+**Форма вызова [`zipClose`](../archive.lm2#L11265):**
 
 ```lm2
 archive\minizip\zipClose(input_file input_global_comment)
@@ -1289,7 +1367,9 @@ archive\minizip\zipClose(input_file input_global_comment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.zipFile` | — |
+| `file` | `zipFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT zipCloseFileInZip ( zipFile file )
@@ -1297,9 +1377,9 @@ extern int ZEXPORT zipCloseFileInZip ( zipFile file )
 
 Записать данные в zip-файл
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`zipCloseFileInZip`](../archive.lm2#L8907):**
+**Форма вызова [`zipCloseFileInZip`](../archive.lm2#L11853):**
 
 ```lm2
 archive\minizip\zipCloseFileInZip(input_file)
@@ -1317,9 +1397,11 @@ archive\minizip\zipCloseFileInZip(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.zipFile` | — |
-| `uncompressed_size` | `c.uLong` | — |
-| `crc32` | `c.uLong` | — |
+| `file` | `zipFile` | — |
+| `uncompressed_size` | `uLong` | — |
+| `crc32` | `uLong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT zipCloseFileInZipRaw ( zipFile file , uLong uncompressed_size , uLong crc32 )
@@ -1327,9 +1409,9 @@ extern int ZEXPORT zipCloseFileInZipRaw ( zipFile file , uLong uncompressed_size
 
 Закройте текущий файл в zip-файле
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`zipCloseFileInZipRaw`](../archive.lm2#L9720):**
+**Форма вызова [`zipCloseFileInZipRaw`](../archive.lm2#L11608):**
 
 ```lm2
 archive\minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_crc32)
@@ -1347,17 +1429,19 @@ archive\minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_cr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.zipFile` | — |
-| `uncompressed_size` | `c.ZPOS64_T` | — |
-| `crc32` | `c.uLong` | — |
+| `file` | `zipFile` | — |
+| `uncompressed_size` | `ZPOS64_T` | — |
+| `crc32` | `uLong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT zipCloseFileInZipRaw64 ( zipFile file , ZPOS64_T uncompressed_size , uLong crc32 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`zipCloseFileInZipRaw64`](../archive.lm2#L9362):**
+**Форма вызова [`zipCloseFileInZipRaw64`](../archive.lm2#L11251):**
 
 ```lm2
 archive\minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_crc32)
@@ -1377,16 +1461,18 @@ archive\minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pathname` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `pathname` | `const_char_ptr` | — |
 | `append` | `int` | — |
+
+**Тип результата LMX:** `zipFile`.
 
 ```c
 extern zipFile ZEXPORT zipOpen ( const char * pathname , int append )
 ```
 
-**Native result:** `zipFile`.
+**Нативный результат:** `zipFile`.
 
-**Форма вызова [`zipOpen`](../archive.lm2#L8955):**
+**Форма вызова [`zipOpen`](../archive.lm2#L10818):**
 
 ```lm2
 archive\minizip\zipOpen(input_pathname input_append)
@@ -1406,10 +1492,12 @@ archive\minizip\zipOpen(input_pathname input_append)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pathname` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `pathname` | `const_char_ptr` | — |
 | `append` | `int` | — |
-| `globalcomment` | `@c.zipcharpc` | — |
-| `pzlib_filefunc_def` | `@c.zlib_filefunc_def` | — |
+| `globalcomment` | `@zipcharpc` | — |
+| `pzlib_filefunc_def` | `@zlib_filefunc_def` | — |
+
+**Тип результата LMX:** `zipFile`.
 
 ```c
 extern zipFile ZEXPORT zipOpen2 ( const char * pathname , int append , zipcharpc * globalcomment , zlib_filefunc_def * pzlib_filefunc_def )
@@ -1417,9 +1505,9 @@ extern zipFile ZEXPORT zipOpen2 ( const char * pathname , int append , zipcharpc
 
 Примечание. В zip-файле нет function удаления. Если вы хотите удалить файл в zip-файл, вы должны открыть zip-файл и создать другой. Конечно, вы можете использовать чтение и запись RAW, чтобы скопировать файл, который вы не хотели удалять.
 
-**Native result:** `zipFile`.
+**Нативный результат:** `zipFile`.
 
-**Форма вызова [`zipOpen2`](../archive.lm2#L8974):**
+**Форма вызова [`zipOpen2`](../archive.lm2#L10837):**
 
 ```lm2
 archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
@@ -1437,18 +1525,20 @@ archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pathname` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `pathname` | `const_void_ptr` | — |
 | `append` | `int` | — |
-| `globalcomment` | `@c.zipcharpc` | — |
-| `pzlib_filefunc_def` | `@c.zlib_filefunc64_def` | — |
+| `globalcomment` | `@zipcharpc` | — |
+| `pzlib_filefunc_def` | `@zlib_filefunc64_def` | — |
+
+**Тип результата LMX:** `zipFile`.
 
 ```c
 extern zipFile ZEXPORT zipOpen2_64 ( const void * pathname , int append , zipcharpc * globalcomment , zlib_filefunc64_def * pzlib_filefunc_def )
 ```
 
-**Native result:** `zipFile`.
+**Нативный результат:** `zipFile`.
 
-**Форма вызова [`zipOpen2_64`](../archive.lm2#L9033):**
+**Форма вызова [`zipOpen2_64`](../archive.lm2#L10896):**
 
 ```lm2
 archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
@@ -1468,18 +1558,20 @@ archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pathname` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `pathname` | `const_void_ptr` | — |
 | `append` | `int` | — |
-| `globalcomment` | `@c.zipcharpc` | — |
-| `pzlib_filefunc64_32_def` | `@c.zlib_filefunc64_32_def` | — |
+| `globalcomment` | `@zipcharpc` | — |
+| `pzlib_filefunc64_32_def` | `@zlib_filefunc64_32_def` | — |
+
+**Тип результата LMX:** `zipFile`.
 
 ```c
 extern zipFile ZEXPORT zipOpen3 ( const void * pathname , int append , zipcharpc * globalcomment , zlib_filefunc64_32_def * pzlib_filefunc64_32_def )
 ```
 
-**Native result:** `zipFile`.
+**Нативный результат:** `zipFile`.
 
-**Форма вызова [`zipOpen3`](../archive.lm2#L9017):**
+**Форма вызова [`zipOpen3`](../archive.lm2#L10880):**
 
 ```lm2
 archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_pzlib_filefunc64_32_def)
@@ -1499,16 +1591,18 @@ archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pathname` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `pathname` | `const_void_ptr` | — |
 | `append` | `int` | — |
+
+**Тип результата LMX:** `zipFile`.
 
 ```c
 extern zipFile ZEXPORT zipOpen64 ( const void * pathname , int append )
 ```
 
-**Native result:** `zipFile`.
+**Нативный результат:** `zipFile`.
 
-**Форма вызова [`zipOpen64`](../archive.lm2#L9001):**
+**Форма вызова [`zipOpen64`](../archive.lm2#L10864):**
 
 ```lm2
 archive\minizip\zipOpen64(input_pathname input_append)
@@ -1528,24 +1622,26 @@ archive\minizip\zipOpen64(input_pathname input_append)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.zipFile` | — |
-| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
-| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
-| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_local` | `c.uInt` | — |
-| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_global` | `c.uInt` | — |
-| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `file` | `zipFile` | — |
+| `filename` | `const_char_ptr` | — |
+| `zipfi` | `@const_zip_fileinfo` | — |
+| `extrafield_local` | `const_void_ptr` | — |
+| `size_extrafield_local` | `uInt` | — |
+| `extrafield_global` | `const_void_ptr` | — |
+| `size_extrafield_global` | `uInt` | — |
+| `comment` | `const_char_ptr` | — |
 | `method` | `int` | — |
 | `level` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT zipOpenNewFileInZip ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip`](../archive.lm2#L9501):**
+**Форма вызова [`zipOpenNewFileInZip`](../archive.lm2#L11535):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level)
@@ -1565,17 +1661,19 @@ archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.zipFile` | — |
-| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | имя файла в zip (если будет использоваться NULL, '-'  без кавычек) |
-| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
-| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_local` | `c.uInt` | — |
-| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_global` | `c.uInt` | — |
-| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `file` | `zipFile` | — |
+| `filename` | `const_char_ptr` | имя файла в zip (если будет использоваться NULL, '-'  без кавычек) |
+| `zipfi` | `@const_zip_fileinfo` | — |
+| `extrafield_local` | `const_void_ptr` | — |
+| `size_extrafield_local` | `uInt` | — |
+| `extrafield_global` | `const_void_ptr` | — |
+| `size_extrafield_global` | `uInt` | — |
+| `comment` | `const_char_ptr` | — |
 | `method` | `int` | — |
 | `level` | `int` | — |
 | `raw` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT zipOpenNewFileInZip2 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw )
@@ -1583,9 +1681,9 @@ extern int ZEXPORT zipOpenNewFileInZip2 ( zipFile file , const char * filename ,
 
 Откройте файл в ZIP для записи. zipfi содержат дополнительную информацию, если extrafield_local!=NULL и size_extrafield_local>0, extrafield_local содержит данные дополнительных полей для локального заголовка, если extrafield_global!=NULL и size_extrafield_global>0, extrafield_global содержит данные дополнительных полей для глобального заголовка size_extrafield_local и size_extrafield_global ограничены 65535 по format или меньше, в зависимости от наличия подполей Zip64 - size_extrafield_local необходимо оставить место для 20-байтового подполя Zip64, если zip64 истинно, и size_extrafield_global необходимо оставить место для байтового подполя 12 - 28 Zip64 на случай, если offset или длина превышает 2^32-1 if comment != NULL, комментарий содержит method string комментария, содержащий method сжатия (0 для хранилища, Уровень Z_DEFLATED для дефляции) содержит уровень сжатия (может быть Z_DEFAULT_COMPRESSION). Для zip64 устанавливается значение 1, если в заголовок локального файла необходимо добавить блок расширенной информации zip64. это должен быть '1', если несжатый размер >= 0xffffffff.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip2`](../archive.lm2#L9660):**
+**Форма вызова [`zipOpenNewFileInZip2`](../archive.lm2#L11430):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
@@ -1603,26 +1701,28 @@ archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.zipFile` | — |
-| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
-| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
-| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_local` | `c.uInt` | — |
-| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_global` | `c.uInt` | — |
-| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `file` | `zipFile` | — |
+| `filename` | `const_char_ptr` | — |
+| `zipfi` | `@const_zip_fileinfo` | — |
+| `extrafield_local` | `const_void_ptr` | — |
+| `size_extrafield_local` | `uInt` | — |
+| `extrafield_global` | `const_void_ptr` | — |
+| `size_extrafield_global` | `uInt` | — |
+| `comment` | `const_char_ptr` | — |
 | `method` | `int` | — |
 | `level` | `int` | — |
 | `raw` | `int` | — |
 | `zip64` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int ZEXPORT zipOpenNewFileInZip2_64 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int zip64 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip2_64`](../archive.lm2#L9533):**
+**Форма вызова [`zipOpenNewFileInZip2_64`](../archive.lm2#L11396):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_zip64)
@@ -1642,22 +1742,24 @@ archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.zipFile` | — |
-| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
-| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
-| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_local` | `c.uInt` | — |
-| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_global` | `c.uInt` | — |
-| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `file` | `zipFile` | — |
+| `filename` | `const_char_ptr` | — |
+| `zipfi` | `@const_zip_fileinfo` | — |
+| `extrafield_local` | `const_void_ptr` | — |
+| `size_extrafield_local` | `uInt` | — |
+| `extrafield_global` | `const_void_ptr` | — |
+| `size_extrafield_global` | `uInt` | — |
+| `comment` | `const_char_ptr` | — |
 | `method` | `int` | — |
 | `level` | `int` | — |
 | `raw` | `int` | — |
 | `windowBits` | `int` | — |
 | `memLevel` | `int` | — |
 | `strategy` | `int` | — |
-| `password` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
-| `crcForCrypting` | `c.uLong` | — |
+| `password` | `const_char_ptr` | — |
+| `crcForCrypting` | `uLong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT zipOpenNewFileInZip3 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting )
@@ -1665,9 +1767,9 @@ extern int ZEXPORT zipOpenNewFileInZip3 ( zipFile file , const char * filename ,
 
 То же, что и zipOpenNewFileInZip, за исключением того, что если raw=1, мы записываем необработанный файл.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip3`](../archive.lm2#L9431):**
+**Форма вызова [`zipOpenNewFileInZip3`](../archive.lm2#L11319):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting)
@@ -1685,31 +1787,33 @@ archive\minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.zipFile` | — |
-| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
-| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
-| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_local` | `c.uInt` | — |
-| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_global` | `c.uInt` | — |
-| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `file` | `zipFile` | — |
+| `filename` | `const_char_ptr` | — |
+| `zipfi` | `@const_zip_fileinfo` | — |
+| `extrafield_local` | `const_void_ptr` | — |
+| `size_extrafield_local` | `uInt` | — |
+| `extrafield_global` | `const_void_ptr` | — |
+| `size_extrafield_global` | `uInt` | — |
+| `comment` | `const_char_ptr` | — |
 | `method` | `int` | — |
 | `level` | `int` | — |
 | `raw` | `int` | — |
 | `windowBits` | `int` | — |
 | `memLevel` | `int` | — |
 | `strategy` | `int` | — |
-| `password` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
-| `crcForCrypting` | `c.uLong` | — |
+| `password` | `const_char_ptr` | — |
+| `crcForCrypting` | `uLong` | — |
 | `zip64` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT zipOpenNewFileInZip3_64 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting , int zip64 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip3_64`](../archive.lm2#L9473):**
+**Форма вызова [`zipOpenNewFileInZip3_64`](../archive.lm2#L11577):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_zip64)
@@ -1729,24 +1833,26 @@ archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.zipFile` | — |
-| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
-| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
-| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_local` | `c.uInt` | — |
-| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_global` | `c.uInt` | — |
-| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `file` | `zipFile` | — |
+| `filename` | `const_char_ptr` | — |
+| `zipfi` | `@const_zip_fileinfo` | — |
+| `extrafield_local` | `const_void_ptr` | — |
+| `size_extrafield_local` | `uInt` | — |
+| `extrafield_global` | `const_void_ptr` | — |
+| `size_extrafield_global` | `uInt` | — |
+| `comment` | `const_char_ptr` | — |
 | `method` | `int` | — |
 | `level` | `int` | — |
 | `raw` | `int` | — |
 | `windowBits` | `int` | — |
 | `memLevel` | `int` | — |
 | `strategy` | `int` | — |
-| `password` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | пароль шифрования (NULL для отсутствия шифрования) |
-| `crcForCrypting` | `c.uLong` | crc файла для сжатия (необходим для шифрования) |
-| `versionMadeBy` | `c.uLong` | — |
-| `flagBase` | `c.uLong` | — |
+| `password` | `const_char_ptr` | пароль шифрования (NULL для отсутствия шифрования) |
+| `crcForCrypting` | `uLong` | crc файла для сжатия (необходим для шифрования) |
+| `versionMadeBy` | `uLong` | — |
+| `flagBase` | `uLong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT zipOpenNewFileInZip4 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting , uLong versionMadeBy , uLong flagBase )
@@ -1754,9 +1860,9 @@ extern int ZEXPORT zipOpenNewFileInZip4 ( zipFile file , const char * filename ,
 
 То же, что zipOpenNewFileInZip2, за исключением windowBits,memLevel,,strategy: см. стратегию parameter в deflateInit2.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip4`](../archive.lm2#L9578):**
+**Форма вызова [`zipOpenNewFileInZip4`](../archive.lm2#L11364):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase)
@@ -1774,25 +1880,27 @@ archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.zipFile` | — |
-| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
-| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
-| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_local` | `c.uInt` | — |
-| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_global` | `c.uInt` | — |
-| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `file` | `zipFile` | — |
+| `filename` | `const_char_ptr` | — |
+| `zipfi` | `@const_zip_fileinfo` | — |
+| `extrafield_local` | `const_void_ptr` | — |
+| `size_extrafield_local` | `uInt` | — |
+| `extrafield_global` | `const_void_ptr` | — |
+| `size_extrafield_global` | `uInt` | — |
+| `comment` | `const_char_ptr` | — |
 | `method` | `int` | — |
 | `level` | `int` | — |
 | `raw` | `int` | — |
 | `windowBits` | `int` | — |
 | `memLevel` | `int` | — |
 | `strategy` | `int` | — |
-| `password` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
-| `crcForCrypting` | `c.uLong` | — |
-| `versionMadeBy` | `c.uLong` | — |
-| `flagBase` | `c.uLong` | — |
+| `password` | `const_char_ptr` | — |
+| `crcForCrypting` | `uLong` | — |
+| `versionMadeBy` | `uLong` | — |
+| `flagBase` | `uLong` | — |
 | `zip64` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT zipOpenNewFileInZip4_64 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting , uLong versionMadeBy , uLong flagBase , int zip64 )
@@ -1802,9 +1910,9 @@ extern int ZEXPORT zipOpenNewFileInZip4_64 ( zipFile file , const char * filenam
 
 Здесь это не делается, потому что тогда нам нужно перераспределить новый buffer, поскольку parameter являются 'const', и я хочу свести к минимуму ненужные выделения.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip4_64`](../archive.lm2#L9626):**
+**Форма вызова [`zipOpenNewFileInZip4_64`](../archive.lm2#L11507):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
@@ -1822,25 +1930,27 @@ archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.zipFile` | — |
-| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
-| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
-| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_local` | `c.uInt` | — |
-| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `size_extrafield_global` | `c.uInt` | — |
-| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `file` | `zipFile` | — |
+| `filename` | `const_char_ptr` | — |
+| `zipfi` | `@const_zip_fileinfo` | — |
+| `extrafield_local` | `const_void_ptr` | — |
+| `size_extrafield_local` | `uInt` | — |
+| `extrafield_global` | `const_void_ptr` | — |
+| `size_extrafield_global` | `uInt` | — |
+| `comment` | `const_char_ptr` | — |
 | `method` | `int` | — |
 | `level` | `int` | — |
 | `zip64` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT zipOpenNewFileInZip64 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int zip64 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip64`](../archive.lm2#L9689):**
+**Форма вызова [`zipOpenNewFileInZip64`](../archive.lm2#L11459):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_zip64)
@@ -1862,7 +1972,9 @@ archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi inpu
 |---|---|---|
 | `pData` | `@char` | — |
 | `dataLen` | `@int` | — |
-| `sHeader` | `c.short` | — |
+| `sHeader` | `short` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT zipRemoveExtraInfoBlock ( char * pData , int * dataLen , short sHeader )
@@ -1870,9 +1982,9 @@ extern int ZEXPORT zipRemoveExtraInfoBlock ( char * pData , int * dataLen , shor
 
 Закройте zip-файл
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`zipRemoveExtraInfoBlock`](../archive.lm2#L9746):**
+**Форма вызова [`zipRemoveExtraInfoBlock`](../archive.lm2#L10924):**
 
 ```lm2
 archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
@@ -1890,9 +2002,11 @@ archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.zipFile` | — |
-| `buf` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
-| `len` | `unsigned` | — |
+| `file` | `zipFile` | — |
+| `buf` | `const_void_ptr` | — |
+| `len` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int ZEXPORT zipWriteInFileInZip ( zipFile file , const void * buf , unsigned len )
@@ -1900,9 +2014,9 @@ extern int ZEXPORT zipWriteInFileInZip ( zipFile file , const void * buf , unsig
 
 То же, что zipOpenNewFileInZip4, за исключением versionMadeBy: значение для версии, созданной по field flag: значение для field flag (будет добавлена информация об уровне сжатия)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`zipWriteInFileInZip`](../archive.lm2#L9705):**
+**Форма вызова [`zipWriteInFileInZip`](../archive.lm2#L11593):**
 
 ```lm2
 archive\minizip\zipWriteInFileInZip(input_file input_buf input_len)

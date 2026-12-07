@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decContext` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decContext` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `@decContext`.
 
 ```c
 extern decContext * decContextClearStatus ( decContext * , uint32_t )
@@ -24,7 +26,7 @@ decContext routines
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextClearStatus`](../number.lm2#L4243):**
+**Call shape [`decContextClearStatus`](../number.lm2#L4308):**
 
 ```lm2
 number\decimal\decnumber\decContextClearStatus(input_arg1 input_arg2)
@@ -42,8 +44,10 @@ Source: [decContext.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decContext` | — |
-| `arg2` | `c.int32_t` | — |
+| `arg1` | `@decContext` | — |
+| `arg2` | `int32_t` | — |
+
+**LMX result type:** `@decContext`.
 
 ```c
 extern decContext * decContextDefault ( decContext * , int32_t )
@@ -51,7 +55,7 @@ extern decContext * decContextDefault ( decContext * , int32_t )
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextDefault`](../number.lm2#L4200):**
+**Call shape [`decContextDefault`](../number.lm2#L4295):**
 
 ```lm2
 number\decimal\decnumber\decContextDefault(input_arg1 input_arg2)
@@ -71,7 +75,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decContext` | is the context structure to be queried |
+| `arg1` | `@decContext` | is the context structure to be queried |
+
+**LMX result type:** `enum_rounding`.
 
 ```c
 extern enum rounding decContextGetRounding ( decContext * )
@@ -79,7 +85,7 @@ extern enum rounding decContextGetRounding ( decContext * )
 
 **Native result:** `enum rounding`.
 
-**Call shape [`decContextGetRounding`](../number.lm2#L5909):**
+**Call shape [`decContextGetRounding`](../number.lm2#L6357):**
 
 ```lm2
 number\decimal\decnumber\decContextGetRounding(input_arg1)
@@ -97,7 +103,9 @@ Source: [decContext.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decContext` | is the context structure to be queried |
+| `arg1` | `@decContext` | is the context structure to be queried |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decContextGetStatus ( decContext * )
@@ -105,7 +113,7 @@ extern uint32_t decContextGetStatus ( decContext * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decContextGetStatus`](../number.lm2#L5918):**
+**Call shape [`decContextGetStatus`](../number.lm2#L6366):**
 
 ```lm2
 number\decimal\decnumber\decContextGetStatus(input_arg1)
@@ -123,9 +131,11 @@ Source: [decContext.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decContext` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.uint32_t` | — |
+| `arg1` | `@decContext` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `uint32_t` | — |
+
+**LMX result type:** `@decContext`.
 
 ```c
 extern decContext * decContextRestoreStatus ( decContext * , uint32_t , uint32_t )
@@ -133,7 +143,7 @@ extern decContext * decContextRestoreStatus ( decContext * , uint32_t , uint32_t
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextRestoreStatus`](../number.lm2#L4286):**
+**Call shape [`decContextRestoreStatus`](../number.lm2#L4351):**
 
 ```lm2
 number\decimal\decnumber\decContextRestoreStatus(input_arg1 input_arg2 input_arg3)
@@ -153,8 +163,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decContext` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decContext` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decContextSaveStatus ( decContext * , uint32_t )
@@ -162,7 +174,7 @@ extern uint32_t decContextSaveStatus ( decContext * , uint32_t )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decContextSaveStatus`](../number.lm2#L4266):**
+**Call shape [`decContextSaveStatus`](../number.lm2#L4331):**
 
 ```lm2
 number\decimal\decnumber\decContextSaveStatus(input_arg1 input_arg2)
@@ -182,8 +194,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decContext` | is the context structure to be updated |
-| `arg2` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | is the value which will replace the current mode |
+| `arg1` | `@decContext` | is the context structure to be updated |
+| `arg2` | `enum_rounding` | is the value which will replace the current mode |
+
+**LMX result type:** `@decContext`.
 
 ```c
 extern decContext * decContextSetRounding ( decContext * , enum rounding )
@@ -191,7 +205,7 @@ extern decContext * decContextSetRounding ( decContext * , enum rounding )
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextSetRounding`](../number.lm2#L4212):**
+**Call shape [`decContextSetRounding`](../number.lm2#L4283):**
 
 ```lm2
 number\decimal\decnumber\decContextSetRounding(input_arg1 input_arg2)
@@ -209,8 +223,10 @@ Source: [decContext.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decContext` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decContext` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `@decContext`.
 
 ```c
 extern decContext * decContextSetStatus ( decContext * , uint32_t )
@@ -218,7 +234,7 @@ extern decContext * decContextSetStatus ( decContext * , uint32_t )
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextSetStatus`](../number.lm2#L4249):**
+**Call shape [`decContextSetStatus`](../number.lm2#L4314):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
@@ -238,8 +254,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decContext` | is the context structure to be updated |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is a string exactly equal to one that might be returned by decContextStatusToString |
+| `arg1` | `@decContext` | is the context structure to be updated |
+| `arg2` | `const_char_ptr` | is a string exactly equal to one that might be returned by decContextStatusToString |
+
+**LMX result type:** `@decContext`.
 
 ```c
 extern decContext * decContextSetStatusFromString ( decContext * , const char * )
@@ -247,7 +265,7 @@ extern decContext * decContextSetStatusFromString ( decContext * , const char * 
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextSetStatusFromString`](../number.lm2#L4224):**
+**Call shape [`decContextSetStatusFromString`](../number.lm2#L4265):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
@@ -265,8 +283,10 @@ Source: [decContext.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decContext` | is the context structure to be updated |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is a string exactly equal to one that might be returned by decContextStatusToString |
+| `arg1` | `@decContext` | is the context structure to be updated |
+| `arg2` | `const_char_ptr` | is a string exactly equal to one that might be returned by decContextStatusToString |
+
+**LMX result type:** `@decContext`.
 
 ```c
 extern decContext * decContextSetStatusFromStringQuiet ( decContext * , const char * )
@@ -274,7 +294,7 @@ extern decContext * decContextSetStatusFromStringQuiet ( decContext * , const ch
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextSetStatusFromStringQuiet`](../number.lm2#L4230):**
+**Call shape [`decContextSetStatusFromStringQuiet`](../number.lm2#L4271):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatusFromStringQuiet(input_arg1 input_arg2)
@@ -292,8 +312,10 @@ Source: [decContext.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decContext` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decContext` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `@decContext`.
 
 ```c
 extern decContext * decContextSetStatusQuiet ( decContext * , uint32_t )
@@ -301,7 +323,7 @@ extern decContext * decContextSetStatusQuiet ( decContext * , uint32_t )
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextSetStatusQuiet`](../number.lm2#L4255):**
+**Call shape [`decContextSetStatusQuiet`](../number.lm2#L4320):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
@@ -321,7 +343,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decContext_3c8c941b53` | is a context with valid status field |
+| `arg1` | `@const_decContext` | is a context with valid status field |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * decContextStatusToString ( const decContext * )
@@ -329,7 +353,7 @@ extern const char * decContextStatusToString ( const decContext * )
 
 **Native result:** `const char *`.
 
-**Call shape [`decContextStatusToString`](../number.lm2#L3377):**
+**Call shape [`decContextStatusToString`](../number.lm2#L6037):**
 
 ```lm2
 number\decimal\decnumber\decContextStatusToString(input_arg1)
@@ -347,7 +371,9 @@ Source: [decContext.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uint8_t` | — |
+| `arg1` | `uint8_t` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decContextTestEndian ( uint8_t )
@@ -355,7 +381,7 @@ extern int32_t decContextTestEndian ( uint8_t )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decContextTestEndian`](../number.lm2#L3700):**
+**Call shape [`decContextTestEndian`](../number.lm2#L6434):**
 
 ```lm2
 number\decimal\decnumber\decContextTestEndian(input_arg1)
@@ -375,8 +401,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `uint32_t` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decContextTestSavedStatus ( uint32_t , uint32_t )
@@ -384,7 +412,7 @@ extern uint32_t decContextTestSavedStatus ( uint32_t , uint32_t )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decContextTestSavedStatus`](../number.lm2#L3690):**
+**Call shape [`decContextTestSavedStatus`](../number.lm2#L6424):**
 
 ```lm2
 number\decimal\decnumber\decContextTestSavedStatus(input_arg1 input_arg2)
@@ -404,8 +432,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decContext` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decContext` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decContextTestStatus ( decContext * , uint32_t )
@@ -413,7 +443,7 @@ extern uint32_t decContextTestStatus ( decContext * , uint32_t )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decContextTestStatus`](../number.lm2#L4272):**
+**Call shape [`decContextTestStatus`](../number.lm2#L4337):**
 
 ```lm2
 number\decimal\decnumber\decContextTestStatus(input_arg1 input_arg2)
@@ -433,7 +463,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decContext` | is the context structure to be updated |
+| `arg1` | `@decContext` | is the context structure to be updated |
+
+**LMX result type:** `@decContext`.
 
 ```c
 extern decContext * decContextZeroStatus ( decContext * )
@@ -441,7 +473,7 @@ extern decContext * decContextZeroStatus ( decContext * )
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextZeroStatus`](../number.lm2#L5900):**
+**Call shape [`decContextZeroStatus`](../number.lm2#L6348):**
 
 ```lm2
 number\decimal\decnumber\decContextZeroStatus(input_arg1)
@@ -459,9 +491,11 @@ Source: [decContext.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the canonicalized df with sign 0 |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to abs |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the canonicalized df with sign 0 |
+| `arg2` | `@const_decDouble` | is the decFloat to abs |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleAbs ( decDouble * , const decDouble * , decContext * )
@@ -471,7 +505,7 @@ Computational (result is a decDouble)
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleAbs`](../number.lm2#L4604):**
+**Call shape [`decDoubleAbs`](../number.lm2#L4710):**
 
 ```lm2
 number\decimal\decnumber\decDoubleAbs(input_arg1 input_arg2 input_arg3)
@@ -489,10 +523,12 @@ Source: [decDouble.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg4` | `@c.decContext` | — |
+| `arg1` | `@decDouble` | — |
+| `arg2` | `@const_decDouble` | — |
+| `arg3` | `@const_decDouble` | — |
+| `arg4` | `@decContext` | — |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleAdd ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -500,7 +536,7 @@ extern decDouble * decDoubleAdd ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleAdd`](../number.lm2#L4412):**
+**Call shape [`decDoubleAdd`](../number.lm2#L4534):**
 
 ```lm2
 number\decimal\decnumber\decDoubleAdd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -520,10 +556,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of ANDing dfl and dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the result of ANDing dfl and dfr |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleAnd ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -531,7 +569,7 @@ extern decDouble * decDoubleAnd ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleAnd`](../number.lm2#L4420):**
+**Call shape [`decDoubleAnd`](../number.lm2#L4542):**
 
 ```lm2
 number\decimal\decnumber\decDoubleAnd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -549,8 +587,10 @@ Source: [decDouble.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the canonicalized df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to copy and make canonical |
+| `arg1` | `@decDouble` | gets the canonicalized df |
+| `arg2` | `@const_decDouble` | is the decFloat to copy and make canonical |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCanonical ( decDouble * , const decDouble * )
@@ -560,7 +600,7 @@ Copies
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCanonical`](../number.lm2#L4673):**
+**Call shape [`decDoubleCanonical`](../number.lm2#L4454):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCanonical(input_arg1 input_arg2)
@@ -578,7 +618,9 @@ Source: [decDouble.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to test |
+| `arg1` | `@const_decDouble` | is the decFloat to test |
+
+**LMX result type:** `enum_decClass`.
 
 ```c
 extern enum decClass decDoubleClass ( const decDouble * )
@@ -588,7 +630,7 @@ Non-computational
 
 **Native result:** `enum decClass`.
 
-**Call shape [`decDoubleClass`](../number.lm2#L3408):**
+**Call shape [`decDoubleClass`](../number.lm2#L6068):**
 
 ```lm2
 number\decimal\decnumber\decDoubleClass(input_arg1)
@@ -606,7 +648,9 @@ Source: [decDouble.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to test |
+| `arg1` | `@const_decDouble` | is the decFloat to test |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * decDoubleClassString ( const decDouble * )
@@ -614,7 +658,7 @@ extern const char * decDoubleClassString ( const decDouble * )
 
 **Native result:** `const char *`.
 
-**Call shape [`decDoubleClassString`](../number.lm2#L3417):**
+**Call shape [`decDoubleClassString`](../number.lm2#L6058):**
 
 ```lm2
 number\decimal\decnumber\decDoubleClassString(input_arg1)
@@ -632,10 +676,12 @@ Source: [decDouble.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of comparing dfl and dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the result of comparing dfl and dfr |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCompare ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -645,7 +691,7 @@ Comparisons
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCompare`](../number.lm2#L4429):**
+**Call shape [`decDoubleCompare`](../number.lm2#L4551):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompare(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -663,10 +709,12 @@ Source: [decDouble.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of comparing dfl and dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the result of comparing dfl and dfr |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCompareSignal ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -674,7 +722,7 @@ extern decDouble * decDoubleCompareSignal ( decDouble * , const decDouble * , co
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCompareSignal`](../number.lm2#L4437):**
+**Call shape [`decDoubleCompareSignal`](../number.lm2#L4559):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -692,9 +740,11 @@ Source: [decDouble.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of comparing dfl and dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg1` | `@decDouble` | gets the result of comparing dfl and dfr |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCompareTotal ( decDouble * , const decDouble * , const decDouble * )
@@ -702,7 +752,7 @@ extern decDouble * decDoubleCompareTotal ( decDouble * , const decDouble * , con
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCompareTotal`](../number.lm2#L4364):**
+**Call shape [`decDoubleCompareTotal`](../number.lm2#L4486):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompareTotal(input_arg1 input_arg2 input_arg3)
@@ -720,9 +770,11 @@ Source: [decDouble.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of comparing abs(dfl) and abs(dfr) |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg1` | `@decDouble` | gets the result of comparing abs(dfl) and abs(dfr) |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCompareTotalMag ( decDouble * , const decDouble * , const decDouble * )
@@ -730,7 +782,7 @@ extern decDouble * decDoubleCompareTotalMag ( decDouble * , const decDouble * , 
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCompareTotalMag`](../number.lm2#L4371):**
+**Call shape [`decDoubleCompareTotalMag`](../number.lm2#L4493):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompareTotalMag(input_arg1 input_arg2 input_arg3)
@@ -748,8 +800,10 @@ Source: [decDouble.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the copy of dfl |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to copy |
+| `arg1` | `@decDouble` | gets the copy of dfl |
+| `arg2` | `@const_decDouble` | is the decFloat to copy |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCopy ( decDouble * , const decDouble * )
@@ -757,7 +811,7 @@ extern decDouble * decDoubleCopy ( decDouble * , const decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCopy`](../number.lm2#L4679):**
+**Call shape [`decDoubleCopy`](../number.lm2#L4460):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopy(input_arg1 input_arg2)
@@ -775,8 +829,10 @@ Source: [decDouble.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the copy of dfl with sign bit 0 |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to copy |
+| `arg1` | `@decDouble` | gets the copy of dfl with sign bit 0 |
+| `arg2` | `@const_decDouble` | is the decFloat to copy |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCopyAbs ( decDouble * , const decDouble * )
@@ -784,7 +840,7 @@ extern decDouble * decDoubleCopyAbs ( decDouble * , const decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCopyAbs`](../number.lm2#L4685):**
+**Call shape [`decDoubleCopyAbs`](../number.lm2#L4466):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopyAbs(input_arg1 input_arg2)
@@ -802,8 +858,10 @@ Source: [decDouble.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the copy of dfl with sign bit inverted |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to copy |
+| `arg1` | `@decDouble` | gets the copy of dfl with sign bit inverted |
+| `arg2` | `@const_decDouble` | is the decFloat to copy |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCopyNegate ( decDouble * , const decDouble * )
@@ -811,7 +869,7 @@ extern decDouble * decDoubleCopyNegate ( decDouble * , const decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCopyNegate`](../number.lm2#L4691):**
+**Call shape [`decDoubleCopyNegate`](../number.lm2#L4472):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopyNegate(input_arg1 input_arg2)
@@ -829,9 +887,11 @@ Source: [decDouble.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of copying dfl with the sign of dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg1` | `@decDouble` | gets the result of copying dfl with the sign of dfr |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCopySign ( decDouble * , const decDouble * , const decDouble * )
@@ -839,7 +899,7 @@ extern decDouble * decDoubleCopySign ( decDouble * , const decDouble * , const d
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCopySign`](../number.lm2#L4378):**
+**Call shape [`decDoubleCopySign`](../number.lm2#L4500):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopySign(input_arg1 input_arg2 input_arg3)
@@ -857,7 +917,9 @@ Source: [decDouble.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleDigits ( const decDouble * )
@@ -865,7 +927,7 @@ extern uint32_t decDoubleDigits ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleDigits`](../number.lm2#L3426):**
+**Call shape [`decDoubleDigits`](../number.lm2#L6086):**
 
 ```lm2
 number\decimal\decnumber\decDoubleDigits(input_arg1)
@@ -885,10 +947,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of dividing dfl by dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the result of dividing dfl by dfr: |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleDivide ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -896,7 +960,7 @@ extern decDouble * decDoubleDivide ( decDouble * , const decDouble * , const dec
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleDivide`](../number.lm2#L4445):**
+**Call shape [`decDoubleDivide`](../number.lm2#L4567):**
 
 ```lm2
 number\decimal\decnumber\decDoubleDivide(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -914,10 +978,12 @@ Source: [decDouble.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of dividing dfl by dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the result of dividing dfl by dfr: |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleDivideInteger ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -925,7 +991,7 @@ extern decDouble * decDoubleDivideInteger ( decDouble * , const decDouble * , co
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleDivideInteger`](../number.lm2#L4453):**
+**Call shape [`decDoubleDivideInteger`](../number.lm2#L4575):**
 
 ```lm2
 number\decimal\decnumber\decDoubleDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -943,11 +1009,13 @@ Source: [decDouble.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of (dfl*dfr)+dff with a single rounding |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the final decFloat (fhs) |
-| `arg5` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the result of (dfl*dfr)+dff with a single rounding |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@const_decDouble` | is the final decFloat (fhs) |
+| `arg5` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFMA ( decDouble * , const decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -955,7 +1023,7 @@ extern decDouble * decDoubleFMA ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFMA`](../number.lm2#L4396):**
+**Call shape [`decDoubleFMA`](../number.lm2#L4518):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -973,10 +1041,12 @@ Source: [decDouble.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | is the target decFloat |
-| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. All bytes must be in 0-9; results are undefined otherwise. |
-| `arg4` | `c.int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
+| `arg1` | `@decDouble` | is the target decFloat |
+| `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. All bytes must be in 0-9; results are undefined otherwise. |
+| `arg4` | `int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFromBCD ( decDouble * , int32_t , const uint8_t * , int32_t )
@@ -986,7 +1056,7 @@ Utilities and conversions, extractors, etc.)
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFromBCD`](../number.lm2#L4315):**
+**Call shape [`decDoubleFromBCD`](../number.lm2#L4441):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1004,8 +1074,10 @@ Source: [decDouble.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | — |
-| `arg2` | `c.int32_t` | — |
+| `arg1` | `@decDouble` | — |
+| `arg2` | `int32_t` | — |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFromInt32 ( decDouble * , int32_t )
@@ -1013,7 +1085,7 @@ extern decDouble * decDoubleFromInt32 ( decDouble * , int32_t )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFromInt32`](../number.lm2#L4298):**
+**Call shape [`decDoubleFromInt32`](../number.lm2#L4393):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
@@ -1033,9 +1105,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | is the target decFloat |
-| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) is ignored if df is a NaN and all except sign are ignored if df is infinite. For DOUBLE and QUAD the first (pad) nibble is also ignored in all cases. All coefficient nibbles must be in 0-9 and sign in A-F; results are undefined otherwise. |
+| `arg1` | `@decDouble` | is the target decFloat |
+| `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) is ignored if df is a NaN and all except sign are ignored if df is infinite. For DOUBLE and QUAD the first (pad) nibble is also ignored in all cases. All coefficient nibbles must be in 0-9 and sign in A-F; results are undefined otherwise. |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFromPacked ( decDouble * , int32_t , const uint8_t * )
@@ -1043,7 +1117,7 @@ extern decDouble * decDoubleFromPacked ( decDouble * , int32_t , const uint8_t *
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFromPacked`](../number.lm2#L4329):**
+**Call shape [`decDoubleFromPacked`](../number.lm2#L4411):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
@@ -1061,9 +1135,11 @@ Source: [decDouble.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | is the target decFloat |
-| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) must be 0 if df is a NaN and all digits must be 0 if df is infinite. For DOUBLE and QUAD the first (pad) nibble must be 0. All coefficient nibbles must be in 0-9 and sign in A-F. |
+| `arg1` | `@decDouble` | is the target decFloat |
+| `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) must be 0 if df is a NaN and all digits must be 0 if df is infinite. For DOUBLE and QUAD the first (pad) nibble must be 0. All coefficient nibbles must be in 0-9 and sign in A-F. |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFromPackedChecked ( decDouble * , int32_t , const uint8_t * )
@@ -1071,7 +1147,7 @@ extern decDouble * decDoubleFromPackedChecked ( decDouble * , int32_t , const ui
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFromPackedChecked`](../number.lm2#L4336):**
+**Call shape [`decDoubleFromPackedChecked`](../number.lm2#L4421):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_arg3)
@@ -1089,9 +1165,11 @@ Source: [decDouble.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | is the decFloat format number which gets the result of the conversion |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is the character string which should contain a valid number (which may be a special value), \0-terminated If there are too many significant digits in the coefficient it will be rounded. |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | is the decFloat format number which gets the result of the conversion |
+| `arg2` | `const_char_ptr` | is the character string which should contain a valid number (which may be a special value), \0-terminated If there are too many significant digits in the coefficient it will be rounded. |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFromString ( decDouble * , const char * , decContext * )
@@ -1099,7 +1177,7 @@ extern decDouble * decDoubleFromString ( decDouble * , const char * , decContext
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFromString`](../number.lm2#L4350):**
+**Call shape [`decDoubleFromString`](../number.lm2#L4366):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromString(input_arg1 input_arg2 input_arg3)
@@ -1117,8 +1195,10 @@ Source: [decDouble.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decDouble` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFromUInt32 ( decDouble * , uint32_t )
@@ -1126,7 +1206,7 @@ extern decDouble * decDoubleFromUInt32 ( decDouble * , uint32_t )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFromUInt32`](../number.lm2#L4731):**
+**Call shape [`decDoubleFromUInt32`](../number.lm2#L4822):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
@@ -1146,9 +1226,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | is the decFloat format number which gets the result of the conversion |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloatWider format number which will be narrowed |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | is the decFloat format number which gets the result of the conversion |
+| `arg2` | `@const_decQuad` | is the decFloatWider format number which will be narrowed |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFromWider ( decDouble * , const decQuad * , decContext * )
@@ -1156,7 +1238,7 @@ extern decDouble * decDoubleFromWider ( decDouble * , const decQuad * , decConte
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFromWider`](../number.lm2#L4705):**
+**Call shape [`decDoubleFromWider`](../number.lm2#L4796):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
@@ -1174,8 +1256,10 @@ Source: [decDouble.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat from which to extract the coefficient |
-| `arg2` | `@c.uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
+| `arg1` | `@const_decDouble` | is the decFloat from which to extract the coefficient |
+| `arg2` | `@uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decDoubleGetCoefficient ( const decDouble * , uint8_t * )
@@ -1183,7 +1267,7 @@ extern int32_t decDoubleGetCoefficient ( const decDouble * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decDoubleGetCoefficient`](../number.lm2#L3809):**
+**Call shape [`decDoubleGetCoefficient`](../number.lm2#L3896):**
 
 ```lm2
 number\decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
@@ -1201,7 +1285,9 @@ Source: [decDouble.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat from which to extract the exponent |
+| `arg1` | `@const_decDouble` | is the decFloat from which to extract the exponent |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decDoubleGetExponent ( const decDouble * )
@@ -1209,7 +1295,7 @@ extern int32_t decDoubleGetExponent ( const decDouble * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decDoubleGetExponent`](../number.lm2#L3398):**
+**Call shape [`decDoubleGetExponent`](../number.lm2#L6077):**
 
 ```lm2
 number\decimal\decnumber\decDoubleGetExponent(input_arg1)
@@ -1227,9 +1313,11 @@ Source: [decDouble.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of INVERTing df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to invert |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the result of INVERTing df |
+| `arg2` | `@const_decDouble` | is the decFloat to invert |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleInvert ( decDouble * , const decDouble * , decContext * )
@@ -1237,7 +1325,7 @@ extern decDouble * decDoubleInvert ( decDouble * , const decDouble * , decContex
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleInvert`](../number.lm2#L4611):**
+**Call shape [`decDoubleInvert`](../number.lm2#L4717):**
 
 ```lm2
 number\decimal\decnumber\decDoubleInvert(input_arg1 input_arg2 input_arg3)
@@ -1255,7 +1343,9 @@ Source: [decDouble.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsCanonical ( const decDouble * )
@@ -1263,7 +1353,7 @@ extern uint32_t decDoubleIsCanonical ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsCanonical`](../number.lm2#L3431):**
+**Call shape [`decDoubleIsCanonical`](../number.lm2#L6091):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsCanonical(input_arg1)
@@ -1283,7 +1373,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsFinite ( const decDouble * )
@@ -1291,7 +1383,7 @@ extern uint32_t decDoubleIsFinite ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsFinite`](../number.lm2#L3436):**
+**Call shape [`decDoubleIsFinite`](../number.lm2#L6096):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsFinite(input_arg1)
@@ -1311,7 +1403,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsInfinite ( const decDouble * )
@@ -1319,7 +1413,7 @@ extern uint32_t decDoubleIsInfinite ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsInfinite`](../number.lm2#L3441):**
+**Call shape [`decDoubleIsInfinite`](../number.lm2#L6101):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsInfinite(input_arg1)
@@ -1339,7 +1433,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsInteger ( const decDouble * )
@@ -1347,7 +1443,7 @@ extern uint32_t decDoubleIsInteger ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsInteger`](../number.lm2#L3446):**
+**Call shape [`decDoubleIsInteger`](../number.lm2#L6106):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsInteger(input_arg1)
@@ -1367,7 +1463,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsLogical ( const decDouble * )
@@ -1375,7 +1473,7 @@ extern uint32_t decDoubleIsLogical ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsLogical`](../number.lm2#L3451):**
+**Call shape [`decDoubleIsLogical`](../number.lm2#L6111):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsLogical(input_arg1)
@@ -1395,7 +1493,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsNaN ( const decDouble * )
@@ -1403,7 +1503,7 @@ extern uint32_t decDoubleIsNaN ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsNaN`](../number.lm2#L3456):**
+**Call shape [`decDoubleIsNaN`](../number.lm2#L6116):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsNaN(input_arg1)
@@ -1423,7 +1523,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsNegative ( const decDouble * )
@@ -1431,7 +1533,7 @@ extern uint32_t decDoubleIsNegative ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsNegative`](../number.lm2#L3461):**
+**Call shape [`decDoubleIsNegative`](../number.lm2#L6121):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsNegative(input_arg1)
@@ -1451,7 +1553,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsNormal ( const decDouble * )
@@ -1459,7 +1563,7 @@ extern uint32_t decDoubleIsNormal ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsNormal`](../number.lm2#L3466):**
+**Call shape [`decDoubleIsNormal`](../number.lm2#L6126):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsNormal(input_arg1)
@@ -1479,7 +1583,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsPositive ( const decDouble * )
@@ -1487,7 +1593,7 @@ extern uint32_t decDoubleIsPositive ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsPositive`](../number.lm2#L3471):**
+**Call shape [`decDoubleIsPositive`](../number.lm2#L6131):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsPositive(input_arg1)
@@ -1507,7 +1613,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsSignaling ( const decDouble * )
@@ -1515,7 +1623,7 @@ extern uint32_t decDoubleIsSignaling ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsSignaling`](../number.lm2#L3476):**
+**Call shape [`decDoubleIsSignaling`](../number.lm2#L6136):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSignaling(input_arg1)
@@ -1535,7 +1643,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsSignalling ( const decDouble * )
@@ -1543,7 +1653,7 @@ extern uint32_t decDoubleIsSignalling ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsSignalling`](../number.lm2#L3481):**
+**Call shape [`decDoubleIsSignalling`](../number.lm2#L6141):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSignalling(input_arg1)
@@ -1563,7 +1673,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsSigned ( const decDouble * )
@@ -1571,7 +1683,7 @@ extern uint32_t decDoubleIsSigned ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsSigned`](../number.lm2#L3486):**
+**Call shape [`decDoubleIsSigned`](../number.lm2#L6146):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSigned(input_arg1)
@@ -1591,7 +1703,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsSubnormal ( const decDouble * )
@@ -1599,7 +1713,7 @@ extern uint32_t decDoubleIsSubnormal ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsSubnormal`](../number.lm2#L3491):**
+**Call shape [`decDoubleIsSubnormal`](../number.lm2#L6151):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSubnormal(input_arg1)
@@ -1619,7 +1733,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsZero ( const decDouble * )
@@ -1627,7 +1743,7 @@ extern uint32_t decDoubleIsZero ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsZero`](../number.lm2#L3496):**
+**Call shape [`decDoubleIsZero`](../number.lm2#L6156):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsZero(input_arg1)
@@ -1647,9 +1763,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the adjusted exponent as an integer, or a NaN etc. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to be examined |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the adjusted exponent as an integer, or a NaN etc. |
+| `arg2` | `@const_decDouble` | is the decFloat to be examined |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleLogB ( decDouble * , const decDouble * , decContext * )
@@ -1657,7 +1775,7 @@ extern decDouble * decDoubleLogB ( decDouble * , const decDouble * , decContext 
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleLogB`](../number.lm2#L4618):**
+**Call shape [`decDoubleLogB`](../number.lm2#L4724):**
 
 ```lm2
 number\decimal\decnumber\decDoubleLogB(input_arg1 input_arg2 input_arg3)
@@ -1675,10 +1793,12 @@ Source: [decDouble.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the chosen decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the chosen decFloat |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleMax ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -1686,7 +1806,7 @@ extern decDouble * decDoubleMax ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleMax`](../number.lm2#L4461):**
+**Call shape [`decDoubleMax`](../number.lm2#L4583):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMax(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1704,10 +1824,12 @@ Source: [decDouble.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the chosen decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the chosen decFloat |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleMaxMag ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -1715,7 +1837,7 @@ extern decDouble * decDoubleMaxMag ( decDouble * , const decDouble * , const dec
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleMaxMag`](../number.lm2#L4469):**
+**Call shape [`decDoubleMaxMag`](../number.lm2#L4591):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1733,10 +1855,12 @@ Source: [decDouble.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the chosen decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the chosen decFloat |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleMin ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -1744,7 +1868,7 @@ extern decDouble * decDoubleMin ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleMin`](../number.lm2#L4477):**
+**Call shape [`decDoubleMin`](../number.lm2#L4599):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1762,10 +1886,12 @@ Source: [decDouble.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the chosen decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the chosen decFloat |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleMinMag ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -1773,7 +1899,7 @@ extern decDouble * decDoubleMinMag ( decDouble * , const decDouble * , const dec
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleMinMag`](../number.lm2#L4485):**
+**Call shape [`decDoubleMinMag`](../number.lm2#L4607):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1791,9 +1917,11 @@ Source: [decDouble.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the canonicalized 0-df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to minus |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the canonicalized 0-df |
+| `arg2` | `@const_decDouble` | is the decFloat to minus |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleMinus ( decDouble * , const decDouble * , decContext * )
@@ -1801,7 +1929,7 @@ extern decDouble * decDoubleMinus ( decDouble * , const decDouble * , decContext
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleMinus`](../number.lm2#L4625):**
+**Call shape [`decDoubleMinus`](../number.lm2#L4731):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMinus(input_arg1 input_arg2 input_arg3)
@@ -1819,10 +1947,12 @@ Source: [decDouble.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of multiplying dfl and dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the result of multiplying dfl and dfr: |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleMultiply ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -1830,7 +1960,7 @@ extern decDouble * decDoubleMultiply ( decDouble * , const decDouble * , const d
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleMultiply`](../number.lm2#L4493):**
+**Call shape [`decDoubleMultiply`](../number.lm2#L4615):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1848,9 +1978,11 @@ Source: [decDouble.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the next lesser decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to start with |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the next lesser decFloat |
+| `arg2` | `@const_decDouble` | is the decFloat to start with |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleNextMinus ( decDouble * , const decDouble * , decContext * )
@@ -1858,7 +1990,7 @@ extern decDouble * decDoubleNextMinus ( decDouble * , const decDouble * , decCon
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleNextMinus`](../number.lm2#L4632):**
+**Call shape [`decDoubleNextMinus`](../number.lm2#L4738):**
 
 ```lm2
 number\decimal\decnumber\decDoubleNextMinus(input_arg1 input_arg2 input_arg3)
@@ -1876,9 +2008,11 @@ Source: [decDouble.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the next larger decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to start with |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the next larger decFloat |
+| `arg2` | `@const_decDouble` | is the decFloat to start with |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleNextPlus ( decDouble * , const decDouble * , decContext * )
@@ -1886,7 +2020,7 @@ extern decDouble * decDoubleNextPlus ( decDouble * , const decDouble * , decCont
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleNextPlus`](../number.lm2#L4639):**
+**Call shape [`decDoubleNextPlus`](../number.lm2#L4745):**
 
 ```lm2
 number\decimal\decnumber\decDoubleNextPlus(input_arg1 input_arg2 input_arg3)
@@ -1904,10 +2038,12 @@ Source: [decDouble.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the next decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to start with |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to move toward |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the next decFloat |
+| `arg2` | `@const_decDouble` | is the decFloat to start with |
+| `arg3` | `@const_decDouble` | is the decFloat to move toward |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleNextToward ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -1915,7 +2051,7 @@ extern decDouble * decDoubleNextToward ( decDouble * , const decDouble * , const
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleNextToward`](../number.lm2#L4501):**
+**Call shape [`decDoubleNextToward`](../number.lm2#L4623):**
 
 ```lm2
 number\decimal\decnumber\decDoubleNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1933,10 +2069,12 @@ Source: [decDouble.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of ORing dfl and dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the result of ORing dfl and dfr |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleOr ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -1944,7 +2082,7 @@ extern decDouble * decDoubleOr ( decDouble * , const decDouble * , const decDoub
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleOr`](../number.lm2#L4509):**
+**Call shape [`decDoubleOr`](../number.lm2#L4631):**
 
 ```lm2
 number\decimal\decnumber\decDoubleOr(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1962,9 +2100,11 @@ Source: [decDouble.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the canonicalized 0+df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to plus |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the canonicalized 0+df |
+| `arg2` | `@const_decDouble` | is the decFloat to plus |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoublePlus ( decDouble * , const decDouble * , decContext * )
@@ -1972,7 +2112,7 @@ extern decDouble * decDoublePlus ( decDouble * , const decDouble * , decContext 
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoublePlus`](../number.lm2#L4646):**
+**Call shape [`decDoublePlus`](../number.lm2#L4752):**
 
 ```lm2
 number\decimal\decnumber\decDoublePlus(input_arg1 input_arg2 input_arg3)
@@ -1990,10 +2130,12 @@ Source: [decDouble.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of quantizing dfl to match dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs), which sets the exponent |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the result of quantizing dfl to match dfr |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs), which sets the exponent |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleQuantize ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2001,7 +2143,7 @@ extern decDouble * decDoubleQuantize ( decDouble * , const decDouble * , const d
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleQuantize`](../number.lm2#L4517):**
+**Call shape [`decDoubleQuantize`](../number.lm2#L4639):**
 
 ```lm2
 number\decimal\decnumber\decDoubleQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2019,7 +2161,9 @@ Source: [decDouble.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is any decFloat of this format |
+| `arg1` | `@const_decDouble` | is any decFloat of this format |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleRadix ( const decDouble * )
@@ -2027,7 +2171,7 @@ extern uint32_t decDoubleRadix ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleRadix`](../number.lm2#L3501):**
+**Call shape [`decDoubleRadix`](../number.lm2#L6161):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRadix(input_arg1)
@@ -2045,9 +2189,11 @@ Source: [decDouble.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the reduced decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the source decFloat |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the reduced decFloat |
+| `arg2` | `@const_decDouble` | is the source decFloat |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleReduce ( decDouble * , const decDouble * , decContext * )
@@ -2055,7 +2201,7 @@ extern decDouble * decDoubleReduce ( decDouble * , const decDouble * , decContex
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleReduce`](../number.lm2#L4653):**
+**Call shape [`decDoubleReduce`](../number.lm2#L4759):**
 
 ```lm2
 number\decimal\decnumber\decDoubleReduce(input_arg1 input_arg2 input_arg3)
@@ -2073,10 +2219,12 @@ Source: [decDouble.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the remainder of dividing dfl by dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the remainder of dividing dfl by dfr: |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleRemainder ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2084,7 +2232,7 @@ extern decDouble * decDoubleRemainder ( decDouble * , const decDouble * , const 
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleRemainder`](../number.lm2#L4525):**
+**Call shape [`decDoubleRemainder`](../number.lm2#L4647):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2102,10 +2250,12 @@ Source: [decDouble.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the remainder of dividing dfl by dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the remainder of dividing dfl by dfr: |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleRemainderNear ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2113,7 +2263,7 @@ extern decDouble * decDoubleRemainderNear ( decDouble * , const decDouble * , co
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleRemainderNear`](../number.lm2#L4533):**
+**Call shape [`decDoubleRemainderNear`](../number.lm2#L4655):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2131,10 +2281,12 @@ Source: [decDouble.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg4` | `@c.decContext` | — |
+| `arg1` | `@decDouble` | — |
+| `arg2` | `@const_decDouble` | — |
+| `arg3` | `@const_decDouble` | — |
+| `arg4` | `@decContext` | — |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleRotate ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2142,7 +2294,7 @@ extern decDouble * decDoubleRotate ( decDouble * , const decDouble * , const dec
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleRotate`](../number.lm2#L4541):**
+**Call shape [`decDoubleRotate`](../number.lm2#L4663):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRotate(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2162,8 +2314,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg1` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg2` | `@const_decDouble` | is the second decFloat (rhs) |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleSameQuantum ( const decDouble * , const decDouble * )
@@ -2171,7 +2325,7 @@ extern uint32_t decDoubleSameQuantum ( const decDouble * , const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleSameQuantum`](../number.lm2#L3389):**
+**Call shape [`decDoubleSameQuantum`](../number.lm2#L6049):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSameQuantum(input_arg1 input_arg2)
@@ -2189,10 +2343,12 @@ Source: [decDouble.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg4` | `@c.decContext` | — |
+| `arg1` | `@decDouble` | — |
+| `arg2` | `@const_decDouble` | — |
+| `arg3` | `@const_decDouble` | — |
+| `arg4` | `@decContext` | — |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleScaleB ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2200,7 +2356,7 @@ extern decDouble * decDoubleScaleB ( decDouble * , const decDouble * , const dec
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleScaleB`](../number.lm2#L4549):**
+**Call shape [`decDoubleScaleB`](../number.lm2#L4671):**
 
 ```lm2
 number\decimal\decnumber\decDoubleScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2220,9 +2376,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | is the target decFloat (and source of exponent/special value) |
-| `arg2` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. |
-| `arg3` | `c.int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
+| `arg1` | `@decDouble` | is the target decFloat (and source of exponent/special value) |
+| `arg2` | `const_uint8_t_ptr` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. |
+| `arg3` | `int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleSetCoefficient ( decDouble * , const uint8_t * , int32_t )
@@ -2230,7 +2388,7 @@ extern decDouble * decDoubleSetCoefficient ( decDouble * , const uint8_t * , int
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleSetCoefficient`](../number.lm2#L4719):**
+**Call shape [`decDoubleSetCoefficient`](../number.lm2#L4381):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSetCoefficient(input_arg1 input_arg2 input_arg3)
@@ -2248,9 +2406,11 @@ Source: [decDouble.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | is the target decFloat (and source of coefficient/payload) |
-| `arg2` | `@c.decContext` | is the context for reporting status |
-| `arg3` | `c.int32_t` | is the unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg1` | `@decDouble` | is the target decFloat (and source of coefficient/payload) |
+| `arg2` | `@decContext` | is the context for reporting status |
+| `arg3` | `int32_t` | is the unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleSetExponent ( decDouble * , decContext * , int32_t )
@@ -2258,7 +2418,7 @@ extern decDouble * decDoubleSetExponent ( decDouble * , decContext * , int32_t )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleSetExponent`](../number.lm2#L4745):**
+**Call shape [`decDoubleSetExponent`](../number.lm2#L4810):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
@@ -2276,10 +2436,12 @@ Source: [decDouble.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of shifting dfl |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the source decFloat to shift |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the count of digits to shift, an integer (with q=0) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the result of shifting dfl |
+| `arg2` | `@const_decDouble` | is the source decFloat to shift |
+| `arg3` | `@const_decDouble` | is the count of digits to shift, an integer (with q=0) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleShift ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2287,7 +2449,7 @@ extern decDouble * decDoubleShift ( decDouble * , const decDouble * , const decD
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleShift`](../number.lm2#L4557):**
+**Call shape [`decDoubleShift`](../number.lm2#L4679):**
 
 ```lm2
 number\decimal\decnumber\decDoubleShift(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2305,8 +2467,8 @@ Source: [decDouble.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to show |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is a tag string displayed with the number |
+| `arg1` | `@const_decDouble` | is the decFloat to show |
+| `arg2` | `const_char_ptr` | is a tag string displayed with the number |
 
 ```c
 extern void decDoubleShow ( const decDouble * , const char * )
@@ -2314,7 +2476,7 @@ extern void decDoubleShow ( const decDouble * , const char * )
 
 **Native result:** `void`.
 
-**Call shape [`decDoubleShow`](../number.lm2#L3723):**
+**Call shape [`decDoubleShow`](../number.lm2#L3786):**
 
 ```lm2
 number\decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
@@ -2332,10 +2494,12 @@ Source: [decDouble.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of subtracting dfr from dfl: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the result of subtracting dfr from dfl: |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleSubtract ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2343,7 +2507,7 @@ extern decDouble * decDoubleSubtract ( decDouble * , const decDouble * , const d
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleSubtract`](../number.lm2#L4565):**
+**Call shape [`decDoubleSubtract`](../number.lm2#L4687):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2361,9 +2525,11 @@ Source: [decDouble.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the source decFloat |
-| `arg2` | `@c.int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
-| `arg3` | `@c.uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
+| `arg1` | `@const_decDouble` | is the source decFloat |
+| `arg2` | `@int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
+| `arg3` | `@uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decDoubleToBCD ( const decDouble * , int32_t * , uint8_t * )
@@ -2371,7 +2537,7 @@ extern int32_t decDoubleToBCD ( const decDouble * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decDoubleToBCD`](../number.lm2#L3790):**
+**Call shape [`decDoubleToBCD`](../number.lm2#L3873):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
@@ -2389,8 +2555,10 @@ Source: [decDouble.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat format number to convert |
+| `arg1` | `@const_decDouble` | is the decFloat format number to convert |
 | `arg2` | `@char` | is the string where the result will be laid out |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * decDoubleToEngString ( const decDouble * , char * )
@@ -2398,7 +2566,7 @@ extern char * decDoubleToEngString ( const decDouble * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decDoubleToEngString`](../number.lm2#L3821):**
+**Call shape [`decDoubleToEngString`](../number.lm2#L3798):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
@@ -2416,9 +2584,11 @@ Source: [decDouble.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decDouble` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decDoubleToInt32 ( const decDouble * , decContext * , enum rounding )
@@ -2426,7 +2596,7 @@ extern int32_t decDoubleToInt32 ( const decDouble * , decContext * , enum roundi
 
 **Native result:** `int32_t`.
 
-**Call shape [`decDoubleToInt32`](../number.lm2#L3737):**
+**Call shape [`decDoubleToInt32`](../number.lm2#L3818):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
@@ -2446,9 +2616,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decDouble` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decDoubleToInt32Exact ( const decDouble * , decContext * , enum rounding )
@@ -2456,7 +2628,7 @@ extern int32_t decDoubleToInt32Exact ( const decDouble * , decContext * , enum r
 
 **Native result:** `int32_t`.
 
-**Call shape [`decDoubleToInt32Exact`](../number.lm2#L3744):**
+**Call shape [`decDoubleToInt32Exact`](../number.lm2#L3825):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -2476,9 +2648,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decDouble` | — |
+| `arg2` | `@const_decDouble` | — |
+| `arg3` | `@decContext` | — |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleToIntegralExact ( decDouble * , const decDouble * , decContext * )
@@ -2486,7 +2660,7 @@ extern decDouble * decDoubleToIntegralExact ( decDouble * , const decDouble * , 
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleToIntegralExact`](../number.lm2#L4660):**
+**Call shape [`decDoubleToIntegralExact`](../number.lm2#L4766):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_arg3)
@@ -2506,10 +2680,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg3` | `@c.decContext` | — |
-| `arg4` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@decDouble` | — |
+| `arg2` | `@const_decDouble` | — |
+| `arg3` | `@decContext` | — |
+| `arg4` | `enum_rounding` | — |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleToIntegralValue ( decDouble * , const decDouble * , decContext * , enum rounding )
@@ -2517,7 +2693,7 @@ extern decDouble * decDoubleToIntegralValue ( decDouble * , const decDouble * , 
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleToIntegralValue`](../number.lm2#L4589):**
+**Call shape [`decDoubleToIntegralValue`](../number.lm2#L4782):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2537,9 +2713,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the source decFloat |
-| `arg2` | `@c.int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
-| `arg3` | `@c.uint8_t` | is where DECPMAX nibbles will be written with the sign as final nibble (0x0c for +, 0x0d for -); a NaN has a first nibble of zero, and an infinity is all zeros. decDouble and decQuad have a additional leading zero nibble, leading to result lengths of 4, 9, and 18 bytes. |
+| `arg1` | `@const_decDouble` | is the source decFloat |
+| `arg2` | `@int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
+| `arg3` | `@uint8_t` | is where DECPMAX nibbles will be written with the sign as final nibble (0x0c for +, 0x0d for -); a NaN has a first nibble of zero, and an infinity is all zeros. decDouble and decQuad have a additional leading zero nibble, leading to result lengths of 4, 9, and 18 bytes. |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decDoubleToPacked ( const decDouble * , int32_t * , uint8_t * )
@@ -2547,7 +2725,7 @@ extern int32_t decDoubleToPacked ( const decDouble * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decDoubleToPacked`](../number.lm2#L3797):**
+**Call shape [`decDoubleToPacked`](../number.lm2#L3883):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
@@ -2565,8 +2743,10 @@ Source: [decDouble.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat format number to convert |
+| `arg1` | `@const_decDouble` | is the decFloat format number to convert |
 | `arg2` | `@char` | is the string where the result will be laid out |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * decDoubleToString ( const decDouble * , char * )
@@ -2574,7 +2754,7 @@ extern char * decDoubleToString ( const decDouble * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decDoubleToString`](../number.lm2#L3827):**
+**Call shape [`decDoubleToString`](../number.lm2#L3804):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
@@ -2592,9 +2772,11 @@ Source: [decDouble.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decDouble` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleToUInt32 ( const decDouble * , decContext * , enum rounding )
@@ -2602,7 +2784,7 @@ extern uint32_t decDoubleToUInt32 ( const decDouble * , decContext * , enum roun
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleToUInt32`](../number.lm2#L3757):**
+**Call shape [`decDoubleToUInt32`](../number.lm2#L3838):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
@@ -2622,9 +2804,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decDouble` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleToUInt32Exact ( const decDouble * , decContext * , enum rounding )
@@ -2632,7 +2816,7 @@ extern uint32_t decDoubleToUInt32Exact ( const decDouble * , decContext * , enum
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleToUInt32Exact`](../number.lm2#L3764):**
+**Call shape [`decDoubleToUInt32Exact`](../number.lm2#L3845):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -2652,8 +2836,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat format number which gets the result of the conversion |
-| `arg2` | `@c.decQuad` | is the decFloatWider format number which will be narrowed |
+| `arg1` | `@const_decDouble` | is the decFloat format number which gets the result of the conversion |
+| `arg2` | `@decQuad` | is the decFloatWider format number which will be narrowed |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decDoubleToWider ( const decDouble * , decQuad * )
@@ -2661,7 +2847,7 @@ extern decQuad * decDoubleToWider ( const decDouble * , decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decDoubleToWider`](../number.lm2#L3776):**
+**Call shape [`decDoubleToWider`](../number.lm2#L3857):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
@@ -2679,13 +2865,15 @@ Source: [decDouble.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 extern const char * decDoubleVersion ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`decDoubleVersion`](../number.lm2#L5875):**
+**Call shape [`decDoubleVersion`](../number.lm2#L6012):**
 
 ```lm2
 number\decimal\decnumber\decDoubleVersion()
@@ -2705,10 +2893,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | gets the result of XORing dfl and dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decDouble` | gets the result of XORing dfl and dfr |
+| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
+| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleXor ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2716,7 +2906,7 @@ extern decDouble * decDoubleXor ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleXor`](../number.lm2#L4573):**
+**Call shape [`decDoubleXor`](../number.lm2#L4695):**
 
 ```lm2
 number\decimal\decnumber\decDoubleXor(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2734,7 +2924,9 @@ Source: [decDouble.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decDouble` | is the decFloat format number to integer +0 (q=0, c=+0) |
+| `arg1` | `@decDouble` | is the decFloat format number to integer +0 (q=0, c=+0) |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleZero ( decDouble * )
@@ -2742,7 +2934,7 @@ extern decDouble * decDoubleZero ( decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleZero`](../number.lm2#L5928):**
+**Call shape [`decDoubleZero`](../number.lm2#L6376):**
 
 ```lm2
 number\decimal\decnumber\decDoubleZero(input_arg1)
@@ -2760,9 +2952,11 @@ Source: [decDouble.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = abs(A). |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = abs(A). |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = abs(A). |
+| `arg2` | `@const_decNumber` | is A. This computes C = abs(A). |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberAbs ( decNumber * , const decNumber * , decContext * )
@@ -2772,7 +2966,7 @@ Operators and elementary functions
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberAbs`](../number.lm2#L4829):**
+**Call shape [`decNumberAbs`](../number.lm2#L5184):**
 
 ```lm2
 number\decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
@@ -2790,10 +2984,12 @@ Source: [decNumber.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X+X). This computes C = A + B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A + B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A + B. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X+X). This computes C = A + B. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A + B. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A + B. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberAdd ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -2803,7 +2999,7 @@ This just calls the routine shared with Subtract
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberAdd`](../number.lm2#L4966):**
+**Call shape [`decNumberAdd`](../number.lm2#L4946):**
 
 ```lm2
 number\decimal\decnumber\decNumberAdd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2821,10 +3017,12 @@ Source: [decNumber.c:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X&X). This computes C = A & B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A & B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A & B. |
-| `arg4` | `@c.decContext` | is the context (used for result length and error report) |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X&X). This computes C = A & B. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A & B. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A & B. |
+| `arg4` | `@decContext` | is the context (used for result length and error report) |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberAnd ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -2832,7 +3030,7 @@ decNumber * decNumberAnd ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberAnd`](../number.lm2#L4974):**
+**Call shape [`decNumberAnd`](../number.lm2#L4954):**
 
 ```lm2
 number\decimal\decnumber\decNumberAnd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2850,8 +3048,10 @@ Source: [decNumber.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | the decNumber to test |
-| `arg2` | `@c.decContext` | the context to use for Emin |
+| `arg1` | `@const_decNumber` | the decNumber to test |
+| `arg2` | `@decContext` | the context to use for Emin |
+
+**LMX result type:** `enum_decClass`.
 
 ```c
 enum decClass decNumberClass ( const decNumber * , decContext * )
@@ -2861,7 +3061,7 @@ Utilities
 
 **Native result:** `enum decClass`.
 
-**Call shape [`decNumberClass`](../number.lm2#L3864):**
+**Call shape [`decNumberClass`](../number.lm2#L3927):**
 
 ```lm2
 number\decimal\decnumber\decNumberClass(input_arg1 input_arg2)
@@ -2879,7 +3079,9 @@ Source: [decNumber.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_enum_decClass_305568ce0e` | is a valid decClass |
+| `arg1` | `enum_decClass` | is a valid decClass |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * decNumberClassToString ( enum decClass )
@@ -2887,7 +3089,7 @@ const char * decNumberClassToString ( enum decClass )
 
 **Native result:** `const char *`.
 
-**Call shape [`decNumberClassToString`](../number.lm2#L3367):**
+**Call shape [`decNumberClassToString`](../number.lm2#L3737):**
 
 ```lm2
 number\decimal\decnumber\decNumberClassToString(input_arg1)
@@ -2905,10 +3107,12 @@ Source: [decNumber.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ? B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ? B. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A ? B. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A ? B. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberCompare ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -2916,7 +3120,7 @@ decNumber * decNumberCompare ( decNumber * , const decNumber * , const decNumber
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCompare`](../number.lm2#L4982):**
+**Call shape [`decNumberCompare`](../number.lm2#L4962):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompare(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2934,10 +3138,12 @@ Source: [decNumber.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ? B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ? B. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A ? B. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A ? B. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberCompareSignal ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -2945,7 +3151,7 @@ decNumber * decNumberCompareSignal ( decNumber * , const decNumber * , const dec
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCompareSignal`](../number.lm2#L4990):**
+**Call shape [`decNumberCompareSignal`](../number.lm2#L4970):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2963,10 +3169,12 @@ Source: [decNumber.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, under total ordering. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ? B, under total ordering. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ? B, under total ordering. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, under total ordering. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A ? B, under total ordering. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A ? B, under total ordering. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberCompareTotal ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -2974,7 +3182,7 @@ decNumber * decNumberCompareTotal ( decNumber * , const decNumber * , const decN
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCompareTotal`](../number.lm2#L4998):**
+**Call shape [`decNumberCompareTotal`](../number.lm2#L4979):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompareTotal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2992,10 +3200,12 @@ Source: [decNumber.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = \|A\| ? \|B\|, under total ordering. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = \|A\| ? \|B\|, under total ordering. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = \|A\| ? \|B\|, under total ordering. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = \|A\| ? \|B\|, under total ordering. |
+| `arg2` | `@const_decNumber` | is A. This computes C = \|A\| ? \|B\|, under total ordering. |
+| `arg3` | `@const_decNumber` | is B. This computes C = \|A\| ? \|B\|, under total ordering. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberCompareTotalMag ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3003,7 +3213,7 @@ decNumber * decNumberCompareTotalMag ( decNumber * , const decNumber * , const d
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCompareTotalMag`](../number.lm2#L5006):**
+**Call shape [`decNumberCompareTotalMag`](../number.lm2#L4988):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompareTotalMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3021,8 +3231,10 @@ Source: [decNumber.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is the target decNumber |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is the source decNumber |
+| `arg1` | `@decNumber` | is the target decNumber |
+| `arg2` | `@const_decNumber` | is the source decNumber |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberCopy ( decNumber * , const decNumber * )
@@ -3030,7 +3242,7 @@ decNumber * decNumberCopy ( decNumber * , const decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCopy`](../number.lm2#L4784):**
+**Call shape [`decNumberCopy`](../number.lm2#L4877):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopy(input_arg1 input_arg2)
@@ -3048,8 +3260,10 @@ Source: [decNumber.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A |
+| `arg1` | `@decNumber` | is C, the result. C may be A |
+| `arg2` | `@const_decNumber` | is A |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberCopyAbs ( decNumber * , const decNumber * )
@@ -3057,7 +3271,7 @@ decNumber * decNumberCopyAbs ( decNumber * , const decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCopyAbs`](../number.lm2#L4790):**
+**Call shape [`decNumberCopyAbs`](../number.lm2#L4883):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopyAbs(input_arg1 input_arg2)
@@ -3075,8 +3289,10 @@ Source: [decNumber.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A |
+| `arg1` | `@decNumber` | is C, the result. C may be A |
+| `arg2` | `@const_decNumber` | is A |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberCopyNegate ( decNumber * , const decNumber * )
@@ -3084,7 +3300,7 @@ decNumber * decNumberCopyNegate ( decNumber * , const decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCopyNegate`](../number.lm2#L4796):**
+**Call shape [`decNumberCopyNegate`](../number.lm2#L4889):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopyNegate(input_arg1 input_arg2)
@@ -3102,9 +3318,11 @@ Source: [decNumber.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B |
+| `arg1` | `@decNumber` | is C, the result. C may be A |
+| `arg2` | `@const_decNumber` | is A |
+| `arg3` | `@const_decNumber` | is B |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberCopySign ( decNumber * , const decNumber * , const decNumber * )
@@ -3112,7 +3330,7 @@ decNumber * decNumberCopySign ( decNumber * , const decNumber * , const decNumbe
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCopySign`](../number.lm2#L4942):**
+**Call shape [`decNumberCopySign`](../number.lm2#L4903):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopySign(input_arg1 input_arg2 input_arg3)
@@ -3130,10 +3348,12 @@ Source: [decNumber.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X/X). This computes C = A / B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A / B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A / B. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X/X). This computes C = A / B. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A / B. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A / B. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberDivide ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3141,7 +3361,7 @@ decNumber * decNumberDivide ( decNumber * , const decNumber * , const decNumber 
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberDivide`](../number.lm2#L5014):**
+**Call shape [`decNumberDivide`](../number.lm2#L4996):**
 
 ```lm2
 number\decimal\decnumber\decNumberDivide(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3159,10 +3379,12 @@ Source: [decNumber.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X#X). This computes C = A # B, where # is the integer divide operator. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A # B, where # is the integer divide operator. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A # B, where # is the integer divide operator. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X#X). This computes C = A # B, where # is the integer divide operator. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A # B, where # is the integer divide operator. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A # B, where # is the integer divide operator. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberDivideInteger ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3170,7 +3392,7 @@ decNumber * decNumberDivideInteger ( decNumber * , const decNumber * , const dec
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberDivideInteger`](../number.lm2#L5022):**
+**Call shape [`decNumberDivideInteger`](../number.lm2#L5005):**
 
 ```lm2
 number\decimal\decnumber\decNumberDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3188,9 +3410,11 @@ Source: [decNumber.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = exp(A). |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = exp(A). |
-| `arg3` | `@c.decContext` | is the context; note that rounding mode has no effect |
+| `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = exp(A). |
+| `arg2` | `@const_decNumber` | is A. This computes C = exp(A). |
+| `arg3` | `@decContext` | is the context; note that rounding mode has no effect |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberExp ( decNumber * , const decNumber * , decContext * )
@@ -3198,7 +3422,7 @@ decNumber * decNumberExp ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberExp`](../number.lm2#L4836):**
+**Call shape [`decNumberExp`](../number.lm2#L5191):**
 
 ```lm2
 number\decimal\decnumber\decNumberExp(input_arg1 input_arg2 input_arg3)
@@ -3216,11 +3440,13 @@ Source: [decNumber.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is D, the result. D may be A or B or C (e.g., X=FMA(X,X,X)). This computes D = (A * B) + C with only one rounding. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes D = (A * B) + C with only one rounding. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes D = (A * B) + C with only one rounding. |
-| `arg4` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is C [far hand side]. This computes D = (A * B) + C with only one rounding. |
-| `arg5` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is D, the result. D may be A or B or C (e.g., X=FMA(X,X,X)). This computes D = (A * B) + C with only one rounding. |
+| `arg2` | `@const_decNumber` | is A. This computes D = (A * B) + C with only one rounding. |
+| `arg3` | `@const_decNumber` | is B. This computes D = (A * B) + C with only one rounding. |
+| `arg4` | `@const_decNumber` | is C [far hand side]. This computes D = (A * B) + C with only one rounding. |
+| `arg5` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberFMA ( decNumber * , const decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3228,7 +3454,7 @@ decNumber * decNumberFMA ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberFMA`](../number.lm2#L4814):**
+**Call shape [`decNumberFMA`](../number.lm2#L4929):**
 
 ```lm2
 number\decimal\decnumber\decNumberFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -3246,8 +3472,10 @@ Source: [decNumber.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | — |
-| `arg2` | `c.int32_t` | — |
+| `arg1` | `@decNumber` | — |
+| `arg2` | `int32_t` | — |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberFromInt32 ( decNumber * , int32_t )
@@ -3257,7 +3485,7 @@ Conversions
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberFromInt32`](../number.lm2#L4758):**
+**Call shape [`decNumberFromInt32`](../number.lm2#L4865):**
 
 ```lm2
 number\decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
@@ -3275,9 +3503,11 @@ Source: [decNumber.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | the number structure to fill |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | the string to convert ('\0' terminated) |
-| `arg3` | `@c.decContext` | the context used for processing any error, determining the maximum precision available (set.digits), determining the maximum and minimum exponent (set.emax and set.emin), determining if extended values are allowed, and checking the rounding mode if overflow occurs or rounding is needed. |
+| `arg1` | `@decNumber` | the number structure to fill |
+| `arg2` | `const_char_ptr` | the string to convert ('\0' terminated) |
+| `arg3` | `@decContext` | the context used for processing any error, determining the maximum precision available (set.digits), determining the maximum and minimum exponent (set.emax and set.emin), determining if extended values are allowed, and checking the rounding mode if overflow occurs or rounding is needed. |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberFromString ( decNumber * , const char * , decContext * )
@@ -3285,7 +3515,7 @@ decNumber * decNumberFromString ( decNumber * , const char * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberFromString`](../number.lm2#L4772):**
+**Call shape [`decNumberFromString`](../number.lm2#L4838):**
 
 ```lm2
 number\decimal\decnumber\decNumberFromString(input_arg1 input_arg2 input_arg3)
@@ -3303,8 +3533,10 @@ Source: [decNumber.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decNumber` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberFromUInt32 ( decNumber * , uint32_t )
@@ -3312,7 +3544,7 @@ decNumber * decNumberFromUInt32 ( decNumber * , uint32_t )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberFromUInt32`](../number.lm2#L5184):**
+**Call shape [`decNumberFromUInt32`](../number.lm2#L5297):**
 
 ```lm2
 number\decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
@@ -3332,8 +3564,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
-| `arg2` | `@c.uint8_t` | — |
+| `arg1` | `@const_decNumber` | — |
+| `arg2` | `@uint8_t` | — |
+
+**LMX result type:** `@uint8_t`.
 
 ```c
 uint8_t * decNumberGetBCD ( const decNumber * , uint8_t * )
@@ -3341,7 +3575,7 @@ uint8_t * decNumberGetBCD ( const decNumber * , uint8_t * )
 
 **Native result:** `uint8_t *`.
 
-**Call shape [`decNumberGetBCD`](../number.lm2#L3887):**
+**Call shape [`decNumberGetBCD`](../number.lm2#L3974):**
 
 ```lm2
 number\decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
@@ -3361,9 +3595,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A (e.g., X=~X). This computes C = ~A. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = ~A. |
-| `arg3` | `@c.decContext` | is the context (used for result length and error report) |
+| `arg1` | `@decNumber` | is C, the result. C may be A (e.g., X=~X). This computes C = ~A. |
+| `arg2` | `@const_decNumber` | is A. This computes C = ~A. |
+| `arg3` | `@decContext` | is the context (used for result length and error report) |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberInvert ( decNumber * , const decNumber * , decContext * )
@@ -3371,7 +3607,7 @@ decNumber * decNumberInvert ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberInvert`](../number.lm2#L4843):**
+**Call shape [`decNumberInvert`](../number.lm2#L5198):**
 
 ```lm2
 number\decimal\decnumber\decNumberInvert(input_arg1 input_arg2 input_arg3)
@@ -3389,8 +3625,10 @@ Source: [decNumber.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is the decNumber to test |
-| `arg2` | `@c.decContext` | is the context to use for Emin |
+| `arg1` | `@const_decNumber` | is the decNumber to test |
+| `arg2` | `@decContext` | is the context to use for Emin |
+
+**LMX result type:** `int32_t`.
 
 ```c
 int32_t decNumberIsNormal ( const decNumber * , decContext * )
@@ -3400,7 +3638,7 @@ Functions for testing decNumbers (normality depends on context)
 
 **Native result:** `int32_t`.
 
-**Call shape [`decNumberIsNormal`](../number.lm2#L3840):**
+**Call shape [`decNumberIsNormal`](../number.lm2#L3939):**
 
 ```lm2
 number\decimal\decnumber\decNumberIsNormal(input_arg1 input_arg2)
@@ -3418,8 +3656,10 @@ Source: [decNumber.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is the decNumber to test |
-| `arg2` | `@c.decContext` | is the context to use for Emin |
+| `arg1` | `@const_decNumber` | is the decNumber to test |
+| `arg2` | `@decContext` | is the context to use for Emin |
+
+**LMX result type:** `int32_t`.
 
 ```c
 int32_t decNumberIsSubnormal ( const decNumber * , decContext * )
@@ -3427,7 +3667,7 @@ int32_t decNumberIsSubnormal ( const decNumber * , decContext * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decNumberIsSubnormal`](../number.lm2#L3846):**
+**Call shape [`decNumberIsSubnormal`](../number.lm2#L3945):**
 
 ```lm2
 number\decimal\decnumber\decNumberIsSubnormal(input_arg1 input_arg2)
@@ -3445,9 +3685,11 @@ Source: [decNumber.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = ln(A). |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = ln(A). |
-| `arg3` | `@c.decContext` | is the context; note that rounding mode has no effect |
+| `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = ln(A). |
+| `arg2` | `@const_decNumber` | is A. This computes C = ln(A). |
+| `arg3` | `@decContext` | is the context; note that rounding mode has no effect |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberLn ( decNumber * , const decNumber * , decContext * )
@@ -3455,7 +3697,7 @@ decNumber * decNumberLn ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberLn`](../number.lm2#L4850):**
+**Call shape [`decNumberLn`](../number.lm2#L5205):**
 
 ```lm2
 number\decimal\decnumber\decNumberLn(input_arg1 input_arg2 input_arg3)
@@ -3473,9 +3715,11 @@ Source: [decNumber.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = log10(A). |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = log10(A). |
-| `arg3` | `@c.decContext` | is the context; note that rounding mode has no effect |
+| `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = log10(A). |
+| `arg2` | `@const_decNumber` | is A. This computes C = log10(A). |
+| `arg3` | `@decContext` | is the context; note that rounding mode has no effect |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberLog10 ( decNumber * , const decNumber * , decContext * )
@@ -3483,7 +3727,7 @@ decNumber * decNumberLog10 ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberLog10`](../number.lm2#L4857):**
+**Call shape [`decNumberLog10`](../number.lm2#L5212):**
 
 ```lm2
 number\decimal\decnumber\decNumberLog10(input_arg1 input_arg2 input_arg3)
@@ -3501,9 +3745,11 @@ Source: [decNumber.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decNumber` | — |
+| `arg2` | `@const_decNumber` | — |
+| `arg3` | `@decContext` | — |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberLogB ( decNumber * , const decNumber * , decContext * )
@@ -3511,7 +3757,7 @@ decNumber * decNumberLogB ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberLogB`](../number.lm2#L4864):**
+**Call shape [`decNumberLogB`](../number.lm2#L5219):**
 
 ```lm2
 number\decimal\decnumber\decNumberLogB(input_arg1 input_arg2 input_arg3)
@@ -3531,10 +3777,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the maximum by 754 rules. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ? B, returning the maximum by 754 rules. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ? B, returning the maximum by 754 rules. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberMax ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3542,7 +3790,7 @@ decNumber * decNumberMax ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberMax`](../number.lm2#L5030):**
+**Call shape [`decNumberMax`](../number.lm2#L5014):**
 
 ```lm2
 number\decimal\decnumber\decNumberMax(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3560,10 +3808,12 @@ Source: [decNumber.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the maximum by 754 rules. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ? B, returning the maximum by 754 rules. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ? B, returning the maximum by 754 rules. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberMaxMag ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3571,7 +3821,7 @@ decNumber * decNumberMaxMag ( decNumber * , const decNumber * , const decNumber 
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberMaxMag`](../number.lm2#L5038):**
+**Call shape [`decNumberMaxMag`](../number.lm2#L5023):**
 
 ```lm2
 number\decimal\decnumber\decNumberMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3589,10 +3839,12 @@ Source: [decNumber.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the minimum by 754 rules. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ? B, returning the minimum by 754 rules. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ? B, returning the minimum by 754 rules. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberMin ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3600,7 +3852,7 @@ decNumber * decNumberMin ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberMin`](../number.lm2#L5046):**
+**Call shape [`decNumberMin`](../number.lm2#L5032):**
 
 ```lm2
 number\decimal\decnumber\decNumberMin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3618,10 +3870,12 @@ Source: [decNumber.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the minimum by 754 rules. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ? B, returning the minimum by 754 rules. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ? B, returning the minimum by 754 rules. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberMinMag ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3629,7 +3883,7 @@ decNumber * decNumberMinMag ( decNumber * , const decNumber * , const decNumber 
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberMinMag`](../number.lm2#L5054):**
+**Call shape [`decNumberMinMag`](../number.lm2#L5041):**
 
 ```lm2
 number\decimal\decnumber\decNumberMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3647,9 +3901,11 @@ Source: [decNumber.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = 0 - A. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = 0 - A. |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = 0 - A. |
+| `arg2` | `@const_decNumber` | is A. This computes C = 0 - A. |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberMinus ( decNumber * , const decNumber * , decContext * )
@@ -3657,7 +3913,7 @@ decNumber * decNumberMinus ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberMinus`](../number.lm2#L4871):**
+**Call shape [`decNumberMinus`](../number.lm2#L5226):**
 
 ```lm2
 number\decimal\decnumber\decNumberMinus(input_arg1 input_arg2 input_arg3)
@@ -3675,10 +3931,12 @@ Source: [decNumber.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X+X). This computes C = A x B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A x B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A x B. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X+X). This computes C = A x B. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A x B. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A x B. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberMultiply ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3686,7 +3944,7 @@ decNumber * decNumberMultiply ( decNumber * , const decNumber * , const decNumbe
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberMultiply`](../number.lm2#L5062):**
+**Call shape [`decNumberMultiply`](../number.lm2#L5049):**
 
 ```lm2
 number\decimal\decnumber\decNumberMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3704,9 +3962,11 @@ Source: [decNumber.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = A - infinitesimal, rounded towards -Infinity. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A - infinitesimal, rounded towards -Infinity. |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = A - infinitesimal, rounded towards -Infinity. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A - infinitesimal, rounded towards -Infinity. |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberNextMinus ( decNumber * , const decNumber * , decContext * )
@@ -3714,7 +3974,7 @@ decNumber * decNumberNextMinus ( decNumber * , const decNumber * , decContext * 
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberNextMinus`](../number.lm2#L4878):**
+**Call shape [`decNumberNextMinus`](../number.lm2#L5234):**
 
 ```lm2
 number\decimal\decnumber\decNumberNextMinus(input_arg1 input_arg2 input_arg3)
@@ -3732,9 +3992,11 @@ Source: [decNumber.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = A + infinitesimal, rounded towards +Infinity. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A + infinitesimal, rounded towards +Infinity. |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = A + infinitesimal, rounded towards +Infinity. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A + infinitesimal, rounded towards +Infinity. |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberNextPlus ( decNumber * , const decNumber * , decContext * )
@@ -3742,7 +4004,7 @@ decNumber * decNumberNextPlus ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberNextPlus`](../number.lm2#L4885):**
+**Call shape [`decNumberNextPlus`](../number.lm2#L5242):**
 
 ```lm2
 number\decimal\decnumber\decNumberNextPlus(input_arg1 input_arg2 input_arg3)
@@ -3760,10 +4022,12 @@ Source: [decNumber.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A or B.. This computes C = A +/- infinitesimal, rounded towards +/-Infinity in the direction of B, as per 754-1985 nextafter modified during revision but dropped from 754-2008. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A +/- infinitesimal, rounded towards +/-Infinity in the direction of B, as per 754-1985 nextafter modified during revision but dropped from 754-2008. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A +/- infinitesimal, rounded towards +/-Infinity in the direction of B, as per 754-1985 nextafter modified during revision but dropped from 754-2008. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A or B.. This computes C = A +/- infinitesimal, rounded towards +/-Infinity in the direction of B, as per 754-1985 nextafter modified during revision but dropped from 754-2008. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A +/- infinitesimal, rounded towards +/-Infinity in the direction of B, as per 754-1985 nextafter modified during revision but dropped from 754-2008. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A +/- infinitesimal, rounded towards +/-Infinity in the direction of B, as per 754-1985 nextafter modified during revision but dropped from 754-2008. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberNextToward ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3771,7 +4035,7 @@ decNumber * decNumberNextToward ( decNumber * , const decNumber * , const decNum
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberNextToward`](../number.lm2#L5070):**
+**Call shape [`decNumberNextToward`](../number.lm2#L5061):**
 
 ```lm2
 number\decimal\decnumber\decNumberNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3789,9 +4053,11 @@ Source: [decNumber.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decNumber` | — |
+| `arg2` | `@const_decNumber` | — |
+| `arg3` | `@decContext` | — |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberNormalize ( decNumber * , const decNumber * , decContext * )
@@ -3801,7 +4067,7 @@ Previously known as Normalize
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberNormalize`](../number.lm2#L4893):**
+**Call shape [`decNumberNormalize`](../number.lm2#L5250):**
 
 ```lm2
 number\decimal\decnumber\decNumberNormalize(input_arg1 input_arg2 input_arg3)
@@ -3819,10 +4085,12 @@ Source: [decNumber.c:2301](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X\|X). This computes C = A \| B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A \| B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A \| B. |
-| `arg4` | `@c.decContext` | is the context (used for result length and error report) |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X\|X). This computes C = A \| B. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A \| B. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A \| B. |
+| `arg4` | `@decContext` | is the context (used for result length and error report) |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberOr ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3830,7 +4098,7 @@ decNumber * decNumberOr ( decNumber * , const decNumber * , const decNumber * , 
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberOr`](../number.lm2#L5078):**
+**Call shape [`decNumberOr`](../number.lm2#L5069):**
 
 ```lm2
 number\decimal\decnumber\decNumberOr(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3848,9 +4116,11 @@ Source: [decNumber.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = 0 + A. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = 0 + A. |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = 0 + A. |
+| `arg2` | `@const_decNumber` | is A. This computes C = 0 + A. |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberPlus ( decNumber * , const decNumber * , decContext * )
@@ -3858,7 +4128,7 @@ decNumber * decNumberPlus ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberPlus`](../number.lm2#L4900):**
+**Call shape [`decNumberPlus`](../number.lm2#L5257):**
 
 ```lm2
 number\decimal\decnumber\decNumberPlus(input_arg1 input_arg2 input_arg3)
@@ -3876,10 +4146,12 @@ Source: [decNumber.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X**X). This computes C = A ** B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ** B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ** B. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X**X). This computes C = A ** B. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A ** B. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A ** B. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberPower ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3887,7 +4159,7 @@ decNumber * decNumberPower ( decNumber * , const decNumber * , const decNumber *
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberPower`](../number.lm2#L5086):**
+**Call shape [`decNumberPower`](../number.lm2#L5077):**
 
 ```lm2
 number\decimal\decnumber\decNumberPower(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3905,10 +4177,12 @@ Source: [decNumber.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A or B. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has exponent of B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A, the number to adjust. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has exponent of B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B, the number with exponent to match. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has exponent of B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A or B. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has exponent of B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg2` | `@const_decNumber` | is A, the number to adjust. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has exponent of B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg3` | `@const_decNumber` | is B, the number with exponent to match. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has exponent of B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberQuantize ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3916,7 +4190,7 @@ decNumber * decNumberQuantize ( decNumber * , const decNumber * , const decNumbe
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberQuantize`](../number.lm2#L5094):**
+**Call shape [`decNumberQuantize`](../number.lm2#L5091):**
 
 ```lm2
 number\decimal\decnumber\decNumberQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3934,9 +4208,11 @@ Source: [decNumber.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decNumber` | — |
+| `arg2` | `@const_decNumber` | — |
+| `arg3` | `@decContext` | — |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberReduce ( decNumber * , const decNumber * , decContext * )
@@ -3944,7 +4220,7 @@ decNumber * decNumberReduce ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberReduce`](../number.lm2#L4907):**
+**Call shape [`decNumberReduce`](../number.lm2#L5264):**
 
 ```lm2
 number\decimal\decnumber\decNumberReduce(input_arg1 input_arg2 input_arg3)
@@ -3964,10 +4240,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X%X). This computes C = A % B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A % B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A % B. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X%X). This computes C = A % B. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A % B. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A % B. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberRemainder ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3975,7 +4253,7 @@ decNumber * decNumberRemainder ( decNumber * , const decNumber * , const decNumb
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberRemainder`](../number.lm2#L5102):**
+**Call shape [`decNumberRemainder`](../number.lm2#L5099):**
 
 ```lm2
 number\decimal\decnumber\decNumberRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3993,10 +4271,12 @@ Source: [decNumber.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X%X). This computes C = A % B, where % is the IEEE remainder operator. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A % B, where % is the IEEE remainder operator. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A % B, where % is the IEEE remainder operator. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X%X). This computes C = A % B, where % is the IEEE remainder operator. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A % B, where % is the IEEE remainder operator. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A % B, where % is the IEEE remainder operator. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberRemainderNear ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4004,7 +4284,7 @@ decNumber * decNumberRemainderNear ( decNumber * , const decNumber * , const dec
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberRemainderNear`](../number.lm2#L5110):**
+**Call shape [`decNumberRemainderNear`](../number.lm2#L5108):**
 
 ```lm2
 number\decimal\decnumber\decNumberRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4022,10 +4302,12 @@ Source: [decNumber.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A or B. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has the value B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A, the number to adjust. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has the value B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B, the requested exponent. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has the value B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A or B. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has the value B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg2` | `@const_decNumber` | is A, the number to adjust. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has the value B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg3` | `@const_decNumber` | is B, the requested exponent. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has the value B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberRescale ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4033,7 +4315,7 @@ decNumber * decNumberRescale ( decNumber * , const decNumber * , const decNumber
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberRescale`](../number.lm2#L5118):**
+**Call shape [`decNumberRescale`](../number.lm2#L5122):**
 
 ```lm2
 number\decimal\decnumber\decNumberRescale(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4051,10 +4333,12 @@ Source: [decNumber.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=XrotX). This computes C = A rot B (in base ten and rotating set->digits digits). |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A rot B (in base ten and rotating set->digits digits). |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B, the number of digits to rotate (-ve to right). This computes C = A rot B (in base ten and rotating set->digits digits). |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=XrotX). This computes C = A rot B (in base ten and rotating set->digits digits). |
+| `arg2` | `@const_decNumber` | is A. This computes C = A rot B (in base ten and rotating set->digits digits). |
+| `arg3` | `@const_decNumber` | is B, the number of digits to rotate (-ve to right). This computes C = A rot B (in base ten and rotating set->digits digits). |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberRotate ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4062,7 +4346,7 @@ decNumber * decNumberRotate ( decNumber * , const decNumber * , const decNumber 
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberRotate`](../number.lm2#L5126):**
+**Call shape [`decNumberRotate`](../number.lm2#L5132):**
 
 ```lm2
 number\decimal\decnumber\decNumberRotate(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4080,9 +4364,11 @@ Source: [decNumber.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is the result number, which will contain either 0 or 1 |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is a number to test |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is the second (usually a pattern) |
+| `arg1` | `@decNumber` | is the result number, which will contain either 0 or 1 |
+| `arg2` | `@const_decNumber` | is a number to test |
+| `arg3` | `@const_decNumber` | is the second (usually a pattern) |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberSameQuantum ( decNumber * , const decNumber * , const decNumber * )
@@ -4090,7 +4376,7 @@ decNumber * decNumberSameQuantum ( decNumber * , const decNumber * , const decNu
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberSameQuantum`](../number.lm2#L4949):**
+**Call shape [`decNumberSameQuantum`](../number.lm2#L4910):**
 
 ```lm2
 number\decimal\decnumber\decNumberSameQuantum(input_arg1 input_arg2 input_arg3)
@@ -4108,10 +4394,12 @@ Source: [decNumber.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A or B. This computes C = A x 10**B where B is an integer (q=0) with maximum magnitude 2*(emax+digits). |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A, the number to adjust. This computes C = A x 10**B where B is an integer (q=0) with maximum magnitude 2*(emax+digits). |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B, the requested power of ten to use. This computes C = A x 10**B where B is an integer (q=0) with maximum magnitude 2*(emax+digits). |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A or B. This computes C = A x 10**B where B is an integer (q=0) with maximum magnitude 2*(emax+digits). |
+| `arg2` | `@const_decNumber` | is A, the number to adjust. This computes C = A x 10**B where B is an integer (q=0) with maximum magnitude 2*(emax+digits). |
+| `arg3` | `@const_decNumber` | is B, the requested power of ten to use. This computes C = A x 10**B where B is an integer (q=0) with maximum magnitude 2*(emax+digits). |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberScaleB ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4119,7 +4407,7 @@ decNumber * decNumberScaleB ( decNumber * , const decNumber * , const decNumber 
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberScaleB`](../number.lm2#L5134):**
+**Call shape [`decNumberScaleB`](../number.lm2#L5143):**
 
 ```lm2
 number\decimal\decnumber\decNumberScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4137,9 +4425,11 @@ Source: [decNumber.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | — |
-| `arg3` | `c.uint32_t` | — |
+| `arg1` | `@decNumber` | — |
+| `arg2` | `const_uint8_t_ptr` | — |
+| `arg3` | `uint32_t` | — |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberSetBCD ( decNumber * , const uint8_t * , uint32_t )
@@ -4147,7 +4437,7 @@ decNumber * decNumberSetBCD ( decNumber * , const uint8_t * , uint32_t )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberSetBCD`](../number.lm2#L5172):**
+**Call shape [`decNumberSetBCD`](../number.lm2#L4852):**
 
 ```lm2
 number\decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
@@ -4167,10 +4457,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X<<X). This computes C = A << B or C = A >> -B (in base ten). |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A << B or C = A >> -B (in base ten). |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B, the number of digits to shift (-ve to right). This computes C = A << B or C = A >> -B (in base ten). |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X<<X). This computes C = A << B or C = A >> -B (in base ten). |
+| `arg2` | `@const_decNumber` | is A. This computes C = A << B or C = A >> -B (in base ten). |
+| `arg3` | `@const_decNumber` | is B, the number of digits to shift (-ve to right). This computes C = A << B or C = A >> -B (in base ten). |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberShift ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4178,7 +4470,7 @@ decNumber * decNumberShift ( decNumber * , const decNumber * , const decNumber *
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberShift`](../number.lm2#L5142):**
+**Call shape [`decNumberShift`](../number.lm2#L5153):**
 
 ```lm2
 number\decimal\decnumber\decNumberShift(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4196,9 +4488,11 @@ Source: [decNumber.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = squareroot(A). |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = squareroot(A). |
-| `arg3` | `@c.decContext` | is the context; note that rounding mode has no effect |
+| `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = squareroot(A). |
+| `arg2` | `@const_decNumber` | is A. This computes C = squareroot(A). |
+| `arg3` | `@decContext` | is the context; note that rounding mode has no effect |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberSquareRoot ( decNumber * , const decNumber * , decContext * )
@@ -4206,7 +4500,7 @@ decNumber * decNumberSquareRoot ( decNumber * , const decNumber * , decContext *
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberSquareRoot`](../number.lm2#L4914):**
+**Call shape [`decNumberSquareRoot`](../number.lm2#L5271):**
 
 ```lm2
 number\decimal\decnumber\decNumberSquareRoot(input_arg1 input_arg2 input_arg3)
@@ -4224,10 +4518,12 @@ Source: [decNumber.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X-X). This computes C = A - B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A - B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A - B. |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X-X). This computes C = A - B. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A - B. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A - B. |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberSubtract ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4235,7 +4531,7 @@ decNumber * decNumberSubtract ( decNumber * , const decNumber * , const decNumbe
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberSubtract`](../number.lm2#L5150):**
+**Call shape [`decNumberSubtract`](../number.lm2#L5161):**
 
 ```lm2
 number\decimal\decnumber\decNumberSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4253,8 +4549,10 @@ Source: [decNumber.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
+| `arg1` | `@const_decNumber` | — |
 | `arg2` | `@char` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * decNumberToEngString ( const decNumber * , char * )
@@ -4262,7 +4560,7 @@ char * decNumberToEngString ( const decNumber * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decNumberToEngString`](../number.lm2#L3899):**
+**Call shape [`decNumberToEngString`](../number.lm2#L3908):**
 
 ```lm2
 number\decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
@@ -4282,8 +4580,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
-| `arg2` | `@c.decContext` | — |
+| `arg1` | `@const_decNumber` | — |
+| `arg2` | `@decContext` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 int32_t decNumberToInt32 ( const decNumber * , decContext * )
@@ -4291,7 +4591,7 @@ int32_t decNumberToInt32 ( const decNumber * , decContext * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decNumberToInt32`](../number.lm2#L3852):**
+**Call shape [`decNumberToInt32`](../number.lm2#L3951):**
 
 ```lm2
 number\decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
@@ -4311,9 +4611,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is the result |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is input number |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decNumber` | is the result |
+| `arg2` | `@const_decNumber` | is input number |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberToIntegralExact ( decNumber * , const decNumber * , decContext * )
@@ -4321,7 +4623,7 @@ decNumber * decNumberToIntegralExact ( decNumber * , const decNumber * , decCont
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberToIntegralExact`](../number.lm2#L4921):**
+**Call shape [`decNumberToIntegralExact`](../number.lm2#L5278):**
 
 ```lm2
 number\decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_arg3)
@@ -4339,9 +4641,11 @@ Source: [decNumber.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decNumber` | — |
+| `arg2` | `@const_decNumber` | — |
+| `arg3` | `@decContext` | — |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberToIntegralValue ( decNumber * , const decNumber * , decContext * )
@@ -4349,7 +4653,7 @@ decNumber * decNumberToIntegralValue ( decNumber * , const decNumber * , decCont
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberToIntegralValue`](../number.lm2#L4928):**
+**Call shape [`decNumberToIntegralValue`](../number.lm2#L5285):**
 
 ```lm2
 number\decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_arg3)
@@ -4369,8 +4673,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
+| `arg1` | `@const_decNumber` | — |
 | `arg2` | `@char` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * decNumberToString ( const decNumber * , char * )
@@ -4378,7 +4684,7 @@ char * decNumberToString ( const decNumber * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decNumberToString`](../number.lm2#L3905):**
+**Call shape [`decNumberToString`](../number.lm2#L3914):**
 
 ```lm2
 number\decimal\decnumber\decNumberToString(input_arg1 input_arg2)
@@ -4398,8 +4704,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
-| `arg2` | `@c.decContext` | — |
+| `arg1` | `@const_decNumber` | — |
+| `arg2` | `@decContext` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t decNumberToUInt32 ( const decNumber * , decContext * )
@@ -4407,7 +4715,7 @@ uint32_t decNumberToUInt32 ( const decNumber * , decContext * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decNumberToUInt32`](../number.lm2#L3875):**
+**Call shape [`decNumberToUInt32`](../number.lm2#L3962):**
 
 ```lm2
 number\decimal\decnumber\decNumberToUInt32(input_arg1 input_arg2)
@@ -4427,7 +4735,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is the number to trim |
+| `arg1` | `@decNumber` | is the number to trim |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberTrim ( decNumber * )
@@ -4435,7 +4745,7 @@ decNumber * decNumberTrim ( decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberTrim`](../number.lm2#L5938):**
+**Call shape [`decNumberTrim`](../number.lm2#L6386):**
 
 ```lm2
 number\decimal\decnumber\decNumberTrim(input_arg1)
@@ -4453,13 +4763,15 @@ Source: [decNumber.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 const char * decNumberVersion ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`decNumberVersion`](../number.lm2#L5880):**
+**Call shape [`decNumberVersion`](../number.lm2#L6017):**
 
 ```lm2
 number\decimal\decnumber\decNumberVersion()
@@ -4479,10 +4791,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X^X). This computes C = A ^ B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ^ B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ^ B. |
-| `arg4` | `@c.decContext` | is the context (used for result length and error report) |
+| `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X^X). This computes C = A ^ B. |
+| `arg2` | `@const_decNumber` | is A. This computes C = A ^ B. |
+| `arg3` | `@const_decNumber` | is B. This computes C = A ^ B. |
+| `arg4` | `@decContext` | is the context (used for result length and error report) |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberXor ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4490,7 +4804,7 @@ decNumber * decNumberXor ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberXor`](../number.lm2#L5158):**
+**Call shape [`decNumberXor`](../number.lm2#L5169):**
 
 ```lm2
 number\decimal\decnumber\decNumberXor(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4508,7 +4822,9 @@ Source: [decNumber.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decNumber` | is the number to set, with space for one digit |
+| `arg1` | `@decNumber` | is the number to set, with space for one digit |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decNumberZero ( decNumber * )
@@ -4518,7 +4834,7 @@ Memset is not used as it is much slower in some environments.
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberZero`](../number.lm2#L5944):**
+**Call shape [`decNumberZero`](../number.lm2#L6392):**
 
 ```lm2
 number\decimal\decnumber\decNumberZero(input_arg1)
@@ -4536,10 +4852,12 @@ Source: [decNumber.c:3585](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.uint8_t` | — |
-| `arg2` | `c.int32_t` | — |
-| `arg3` | `@c.int32_t` | — |
-| `arg4` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
+| `arg1` | `@uint8_t` | — |
+| `arg2` | `int32_t` | — |
+| `arg3` | `@int32_t` | — |
+| `arg4` | `@const_decNumber` | — |
+
+**LMX result type:** `@uint8_t`.
 
 ```c
 uint8_t * decPackedFromNumber ( uint8_t * , int32_t , int32_t * , const decNumber * )
@@ -4549,7 +4867,7 @@ Conversions
 
 **Native result:** `uint8_t *`.
 
-**Call shape [`decPackedFromNumber`](../number.lm2#L5866):**
+**Call shape [`decPackedFromNumber`](../number.lm2#L6003):**
 
 ```lm2
 number\decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4567,10 +4885,12 @@ Source: [decPacked.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | — |
-| `arg2` | `c.int32_t` | — |
-| `arg3` | `c.lmx_base_decnumber_readonly_int32_t_5c57769f29` | — |
-| `arg4` | `@c.decNumber` | — |
+| `arg1` | `const_uint8_t_ptr` | — |
+| `arg2` | `int32_t` | — |
+| `arg3` | `const_int32_t_ptr` | — |
+| `arg4` | `@decNumber` | — |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decPackedToNumber ( const uint8_t * , int32_t , const int32_t * , decNumber * )
@@ -4578,7 +4898,7 @@ decNumber * decPackedToNumber ( const uint8_t * , int32_t , const int32_t * , de
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decPackedToNumber`](../number.lm2#L4188):**
+**Call shape [`decPackedToNumber`](../number.lm2#L3763):**
 
 ```lm2
 number\decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4598,9 +4918,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the canonicalized df with sign 0 |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to abs |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the canonicalized df with sign 0 |
+| `arg2` | `@const_decQuad` | is the decFloat to abs |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadAbs ( decQuad * , const decQuad * , decContext * )
@@ -4610,7 +4932,7 @@ Computational (result is a decQuad)
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadAbs`](../number.lm2#L5533):**
+**Call shape [`decQuadAbs`](../number.lm2#L5656):**
 
 ```lm2
 number\decimal\decnumber\decQuadAbs(input_arg1 input_arg2 input_arg3)
@@ -4628,10 +4950,12 @@ Source: [decQuad.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg4` | `@c.decContext` | — |
+| `arg1` | `@decQuad` | — |
+| `arg2` | `@const_decQuad` | — |
+| `arg3` | `@const_decQuad` | — |
+| `arg4` | `@decContext` | — |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadAdd ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -4639,7 +4963,7 @@ extern decQuad * decQuadAdd ( decQuad * , const decQuad * , const decQuad * , de
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadAdd`](../number.lm2#L5295):**
+**Call shape [`decQuadAdd`](../number.lm2#L5480):**
 
 ```lm2
 number\decimal\decnumber\decQuadAdd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4659,10 +4983,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of ANDing dfl and dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the result of ANDing dfl and dfr |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadAnd ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -4670,7 +4996,7 @@ extern decQuad * decQuadAnd ( decQuad * , const decQuad * , const decQuad * , de
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadAnd`](../number.lm2#L5303):**
+**Call shape [`decQuadAnd`](../number.lm2#L5488):**
 
 ```lm2
 number\decimal\decnumber\decQuadAnd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4688,8 +5014,10 @@ Source: [decQuad.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the canonicalized df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to copy and make canonical |
+| `arg1` | `@decQuad` | gets the canonicalized df |
+| `arg2` | `@const_decQuad` | is the decFloat to copy and make canonical |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCanonical ( decQuad * , const decQuad * )
@@ -4699,7 +5027,7 @@ Copies
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCanonical`](../number.lm2#L5261):**
+**Call shape [`decQuadCanonical`](../number.lm2#L5400):**
 
 ```lm2
 number\decimal\decnumber\decQuadCanonical(input_arg1 input_arg2)
@@ -4717,7 +5045,9 @@ Source: [decQuad.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to test |
+| `arg1` | `@const_decQuad` | is the decFloat to test |
+
+**LMX result type:** `enum_decClass`.
 
 ```c
 extern enum decClass decQuadClass ( const decQuad * )
@@ -4727,7 +5057,7 @@ Non-computational
 
 **Native result:** `enum decClass`.
 
-**Call shape [`decQuadClass`](../number.lm2#L3532):**
+**Call shape [`decQuadClass`](../number.lm2#L6192):**
 
 ```lm2
 number\decimal\decnumber\decQuadClass(input_arg1)
@@ -4745,7 +5075,9 @@ Source: [decQuad.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to test |
+| `arg1` | `@const_decQuad` | is the decFloat to test |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * decQuadClassString ( const decQuad * )
@@ -4753,7 +5085,7 @@ extern const char * decQuadClassString ( const decQuad * )
 
 **Native result:** `const char *`.
 
-**Call shape [`decQuadClassString`](../number.lm2#L3541):**
+**Call shape [`decQuadClassString`](../number.lm2#L6182):**
 
 ```lm2
 number\decimal\decnumber\decQuadClassString(input_arg1)
@@ -4771,10 +5103,12 @@ Source: [decQuad.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of comparing dfl and dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the result of comparing dfl and dfr |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCompare ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -4784,7 +5118,7 @@ Comparisons
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCompare`](../number.lm2#L5312):**
+**Call shape [`decQuadCompare`](../number.lm2#L5497):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompare(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4802,10 +5136,12 @@ Source: [decQuad.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of comparing dfl and dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the result of comparing dfl and dfr |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCompareSignal ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -4813,7 +5149,7 @@ extern decQuad * decQuadCompareSignal ( decQuad * , const decQuad * , const decQ
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCompareSignal`](../number.lm2#L5320):**
+**Call shape [`decQuadCompareSignal`](../number.lm2#L5505):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4831,9 +5167,11 @@ Source: [decQuad.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of comparing dfl and dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg1` | `@decQuad` | gets the result of comparing dfl and dfr |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCompareTotal ( decQuad * , const decQuad * , const decQuad * )
@@ -4841,7 +5179,7 @@ extern decQuad * decQuadCompareTotal ( decQuad * , const decQuad * , const decQu
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCompareTotal`](../number.lm2#L5486):**
+**Call shape [`decQuadCompareTotal`](../number.lm2#L5432):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompareTotal(input_arg1 input_arg2 input_arg3)
@@ -4859,9 +5197,11 @@ Source: [decQuad.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of comparing abs(dfl) and abs(dfr) |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg1` | `@decQuad` | gets the result of comparing abs(dfl) and abs(dfr) |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCompareTotalMag ( decQuad * , const decQuad * , const decQuad * )
@@ -4869,7 +5209,7 @@ extern decQuad * decQuadCompareTotalMag ( decQuad * , const decQuad * , const de
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCompareTotalMag`](../number.lm2#L5493):**
+**Call shape [`decQuadCompareTotalMag`](../number.lm2#L5439):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompareTotalMag(input_arg1 input_arg2 input_arg3)
@@ -4887,8 +5227,10 @@ Source: [decQuad.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the copy of dfl |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to copy |
+| `arg1` | `@decQuad` | gets the copy of dfl |
+| `arg2` | `@const_decQuad` | is the decFloat to copy |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCopy ( decQuad * , const decQuad * )
@@ -4896,7 +5238,7 @@ extern decQuad * decQuadCopy ( decQuad * , const decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCopy`](../number.lm2#L5267):**
+**Call shape [`decQuadCopy`](../number.lm2#L5406):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopy(input_arg1 input_arg2)
@@ -4914,8 +5256,10 @@ Source: [decQuad.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the copy of dfl with sign bit 0 |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to copy |
+| `arg1` | `@decQuad` | gets the copy of dfl with sign bit 0 |
+| `arg2` | `@const_decQuad` | is the decFloat to copy |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCopyAbs ( decQuad * , const decQuad * )
@@ -4923,7 +5267,7 @@ extern decQuad * decQuadCopyAbs ( decQuad * , const decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCopyAbs`](../number.lm2#L5273):**
+**Call shape [`decQuadCopyAbs`](../number.lm2#L5412):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopyAbs(input_arg1 input_arg2)
@@ -4941,8 +5285,10 @@ Source: [decQuad.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the copy of dfl with sign bit inverted |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to copy |
+| `arg1` | `@decQuad` | gets the copy of dfl with sign bit inverted |
+| `arg2` | `@const_decQuad` | is the decFloat to copy |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCopyNegate ( decQuad * , const decQuad * )
@@ -4950,7 +5296,7 @@ extern decQuad * decQuadCopyNegate ( decQuad * , const decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCopyNegate`](../number.lm2#L5279):**
+**Call shape [`decQuadCopyNegate`](../number.lm2#L5418):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopyNegate(input_arg1 input_arg2)
@@ -4968,9 +5314,11 @@ Source: [decQuad.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of copying dfl with the sign of dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg1` | `@decQuad` | gets the result of copying dfl with the sign of dfr |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCopySign ( decQuad * , const decQuad * , const decQuad * )
@@ -4978,7 +5326,7 @@ extern decQuad * decQuadCopySign ( decQuad * , const decQuad * , const decQuad *
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCopySign`](../number.lm2#L5500):**
+**Call shape [`decQuadCopySign`](../number.lm2#L5446):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopySign(input_arg1 input_arg2 input_arg3)
@@ -4996,7 +5344,9 @@ Source: [decQuad.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadDigits ( const decQuad * )
@@ -5004,7 +5354,7 @@ extern uint32_t decQuadDigits ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadDigits`](../number.lm2#L3550):**
+**Call shape [`decQuadDigits`](../number.lm2#L6210):**
 
 ```lm2
 number\decimal\decnumber\decQuadDigits(input_arg1)
@@ -5024,10 +5374,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of dividing dfl by dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the result of dividing dfl by dfr: |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadDivide ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -5035,7 +5387,7 @@ extern decQuad * decQuadDivide ( decQuad * , const decQuad * , const decQuad * ,
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadDivide`](../number.lm2#L5328):**
+**Call shape [`decQuadDivide`](../number.lm2#L5513):**
 
 ```lm2
 number\decimal\decnumber\decQuadDivide(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5053,10 +5405,12 @@ Source: [decQuad.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of dividing dfl by dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the result of dividing dfl by dfr: |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadDivideInteger ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -5064,7 +5418,7 @@ extern decQuad * decQuadDivideInteger ( decQuad * , const decQuad * , const decQ
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadDivideInteger`](../number.lm2#L5336):**
+**Call shape [`decQuadDivideInteger`](../number.lm2#L5521):**
 
 ```lm2
 number\decimal\decnumber\decQuadDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5082,11 +5436,13 @@ Source: [decQuad.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of (dfl*dfr)+dff with a single rounding |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the final decFloat (fhs) |
-| `arg5` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the result of (dfl*dfr)+dff with a single rounding |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@const_decQuad` | is the final decFloat (fhs) |
+| `arg5` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadFMA ( decQuad * , const decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -5094,7 +5450,7 @@ extern decQuad * decQuadFMA ( decQuad * , const decQuad * , const decQuad * , co
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadFMA`](../number.lm2#L5518):**
+**Call shape [`decQuadFMA`](../number.lm2#L5464):**
 
 ```lm2
 number\decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -5112,10 +5468,12 @@ Source: [decQuad.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | is the target decFloat |
-| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. All bytes must be in 0-9; results are undefined otherwise. |
-| `arg4` | `c.int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
+| `arg1` | `@decQuad` | is the target decFloat |
+| `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. All bytes must be in 0-9; results are undefined otherwise. |
+| `arg4` | `int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadFromBCD ( decQuad * , int32_t , const uint8_t * , int32_t )
@@ -5125,7 +5483,7 @@ Utilities and conversions, extractors, etc.)
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadFromBCD`](../number.lm2#L5234):**
+**Call shape [`decQuadFromBCD`](../number.lm2#L5387):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5143,8 +5501,10 @@ Source: [decQuad.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | — |
-| `arg2` | `c.int32_t` | — |
+| `arg1` | `@decQuad` | — |
+| `arg2` | `int32_t` | — |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadFromInt32 ( decQuad * , int32_t )
@@ -5152,7 +5512,7 @@ extern decQuad * decQuadFromInt32 ( decQuad * , int32_t )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadFromInt32`](../number.lm2#L5196):**
+**Call shape [`decQuadFromInt32`](../number.lm2#L5339):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
@@ -5172,9 +5532,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | is the target decFloat |
-| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) is ignored if df is a NaN and all except sign are ignored if df is infinite. For DOUBLE and QUAD the first (pad) nibble is also ignored in all cases. All coefficient nibbles must be in 0-9 and sign in A-F; results are undefined otherwise. |
+| `arg1` | `@decQuad` | is the target decFloat |
+| `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) is ignored if df is a NaN and all except sign are ignored if df is infinite. For DOUBLE and QUAD the first (pad) nibble is also ignored in all cases. All coefficient nibbles must be in 0-9 and sign in A-F; results are undefined otherwise. |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadFromPacked ( decQuad * , int32_t , const uint8_t * )
@@ -5182,7 +5544,7 @@ extern decQuad * decQuadFromPacked ( decQuad * , int32_t , const uint8_t * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadFromPacked`](../number.lm2#L5210):**
+**Call shape [`decQuadFromPacked`](../number.lm2#L5357):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
@@ -5200,9 +5562,11 @@ Source: [decQuad.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | is the target decFloat |
-| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) must be 0 if df is a NaN and all digits must be 0 if df is infinite. For DOUBLE and QUAD the first (pad) nibble must be 0. All coefficient nibbles must be in 0-9 and sign in A-F. |
+| `arg1` | `@decQuad` | is the target decFloat |
+| `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) must be 0 if df is a NaN and all digits must be 0 if df is infinite. For DOUBLE and QUAD the first (pad) nibble must be 0. All coefficient nibbles must be in 0-9 and sign in A-F. |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadFromPackedChecked ( decQuad * , int32_t , const uint8_t * )
@@ -5210,7 +5574,7 @@ extern decQuad * decQuadFromPackedChecked ( decQuad * , int32_t , const uint8_t 
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadFromPackedChecked`](../number.lm2#L5217):**
+**Call shape [`decQuadFromPackedChecked`](../number.lm2#L5367):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_arg3)
@@ -5228,9 +5592,11 @@ Source: [decQuad.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | is the decFloat format number which gets the result of the conversion |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is the character string which should contain a valid number (which may be a special value), \0-terminated If there are too many significant digits in the coefficient it will be rounded. |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | is the decFloat format number which gets the result of the conversion |
+| `arg2` | `const_char_ptr` | is the character string which should contain a valid number (which may be a special value), \0-terminated If there are too many significant digits in the coefficient it will be rounded. |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadFromString ( decQuad * , const char * , decContext * )
@@ -5238,7 +5604,7 @@ extern decQuad * decQuadFromString ( decQuad * , const char * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadFromString`](../number.lm2#L5248):**
+**Call shape [`decQuadFromString`](../number.lm2#L5312):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromString(input_arg1 input_arg2 input_arg3)
@@ -5256,8 +5622,10 @@ Source: [decQuad.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decQuad` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadFromUInt32 ( decQuad * , uint32_t )
@@ -5265,7 +5633,7 @@ extern decQuad * decQuadFromUInt32 ( decQuad * , uint32_t )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadFromUInt32`](../number.lm2#L5615):**
+**Call shape [`decQuadFromUInt32`](../number.lm2#L5754):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
@@ -5285,8 +5653,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat from which to extract the coefficient |
-| `arg2` | `@c.uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
+| `arg1` | `@const_decQuad` | is the decFloat from which to extract the coefficient |
+| `arg2` | `@uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decQuadGetCoefficient ( const decQuad * , uint8_t * )
@@ -5294,7 +5664,7 @@ extern int32_t decQuadGetCoefficient ( const decQuad * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decQuadGetCoefficient`](../number.lm2#L3990):**
+**Call shape [`decQuadGetCoefficient`](../number.lm2#L4083):**
 
 ```lm2
 number\decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
@@ -5312,7 +5682,9 @@ Source: [decQuad.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat from which to extract the exponent |
+| `arg1` | `@const_decQuad` | is the decFloat from which to extract the exponent |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decQuadGetExponent ( const decQuad * )
@@ -5320,7 +5692,7 @@ extern int32_t decQuadGetExponent ( const decQuad * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decQuadGetExponent`](../number.lm2#L3522):**
+**Call shape [`decQuadGetExponent`](../number.lm2#L6201):**
 
 ```lm2
 number\decimal\decnumber\decQuadGetExponent(input_arg1)
@@ -5338,9 +5710,11 @@ Source: [decQuad.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of INVERTing df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to invert |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the result of INVERTing df |
+| `arg2` | `@const_decQuad` | is the decFloat to invert |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadInvert ( decQuad * , const decQuad * , decContext * )
@@ -5348,7 +5722,7 @@ extern decQuad * decQuadInvert ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadInvert`](../number.lm2#L5540):**
+**Call shape [`decQuadInvert`](../number.lm2#L5663):**
 
 ```lm2
 number\decimal\decnumber\decQuadInvert(input_arg1 input_arg2 input_arg3)
@@ -5366,7 +5740,9 @@ Source: [decQuad.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsCanonical ( const decQuad * )
@@ -5374,7 +5750,7 @@ extern uint32_t decQuadIsCanonical ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsCanonical`](../number.lm2#L3555):**
+**Call shape [`decQuadIsCanonical`](../number.lm2#L6215):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsCanonical(input_arg1)
@@ -5394,7 +5770,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsFinite ( const decQuad * )
@@ -5402,7 +5780,7 @@ extern uint32_t decQuadIsFinite ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsFinite`](../number.lm2#L3560):**
+**Call shape [`decQuadIsFinite`](../number.lm2#L6220):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsFinite(input_arg1)
@@ -5422,7 +5800,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsInfinite ( const decQuad * )
@@ -5430,7 +5810,7 @@ extern uint32_t decQuadIsInfinite ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsInfinite`](../number.lm2#L3565):**
+**Call shape [`decQuadIsInfinite`](../number.lm2#L6225):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsInfinite(input_arg1)
@@ -5450,7 +5830,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsInteger ( const decQuad * )
@@ -5458,7 +5840,7 @@ extern uint32_t decQuadIsInteger ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsInteger`](../number.lm2#L3570):**
+**Call shape [`decQuadIsInteger`](../number.lm2#L6230):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsInteger(input_arg1)
@@ -5478,7 +5860,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsLogical ( const decQuad * )
@@ -5486,7 +5870,7 @@ extern uint32_t decQuadIsLogical ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsLogical`](../number.lm2#L3575):**
+**Call shape [`decQuadIsLogical`](../number.lm2#L6235):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsLogical(input_arg1)
@@ -5506,7 +5890,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsNaN ( const decQuad * )
@@ -5514,7 +5900,7 @@ extern uint32_t decQuadIsNaN ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsNaN`](../number.lm2#L3580):**
+**Call shape [`decQuadIsNaN`](../number.lm2#L6240):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsNaN(input_arg1)
@@ -5534,7 +5920,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsNegative ( const decQuad * )
@@ -5542,7 +5930,7 @@ extern uint32_t decQuadIsNegative ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsNegative`](../number.lm2#L3585):**
+**Call shape [`decQuadIsNegative`](../number.lm2#L6245):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsNegative(input_arg1)
@@ -5562,7 +5950,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsNormal ( const decQuad * )
@@ -5570,7 +5960,7 @@ extern uint32_t decQuadIsNormal ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsNormal`](../number.lm2#L3590):**
+**Call shape [`decQuadIsNormal`](../number.lm2#L6250):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsNormal(input_arg1)
@@ -5590,7 +5980,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsPositive ( const decQuad * )
@@ -5598,7 +5990,7 @@ extern uint32_t decQuadIsPositive ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsPositive`](../number.lm2#L3595):**
+**Call shape [`decQuadIsPositive`](../number.lm2#L6255):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsPositive(input_arg1)
@@ -5618,7 +6010,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsSignaling ( const decQuad * )
@@ -5626,7 +6020,7 @@ extern uint32_t decQuadIsSignaling ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsSignaling`](../number.lm2#L3600):**
+**Call shape [`decQuadIsSignaling`](../number.lm2#L6260):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSignaling(input_arg1)
@@ -5646,7 +6040,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsSignalling ( const decQuad * )
@@ -5654,7 +6050,7 @@ extern uint32_t decQuadIsSignalling ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsSignalling`](../number.lm2#L3605):**
+**Call shape [`decQuadIsSignalling`](../number.lm2#L6265):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSignalling(input_arg1)
@@ -5674,7 +6070,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsSigned ( const decQuad * )
@@ -5682,7 +6080,7 @@ extern uint32_t decQuadIsSigned ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsSigned`](../number.lm2#L3610):**
+**Call shape [`decQuadIsSigned`](../number.lm2#L6270):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSigned(input_arg1)
@@ -5702,7 +6100,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsSubnormal ( const decQuad * )
@@ -5710,7 +6110,7 @@ extern uint32_t decQuadIsSubnormal ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsSubnormal`](../number.lm2#L3615):**
+**Call shape [`decQuadIsSubnormal`](../number.lm2#L6275):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSubnormal(input_arg1)
@@ -5730,7 +6130,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsZero ( const decQuad * )
@@ -5738,7 +6140,7 @@ extern uint32_t decQuadIsZero ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsZero`](../number.lm2#L3620):**
+**Call shape [`decQuadIsZero`](../number.lm2#L6280):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsZero(input_arg1)
@@ -5758,9 +6160,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the adjusted exponent as an integer, or a NaN etc. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to be examined |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the adjusted exponent as an integer, or a NaN etc. |
+| `arg2` | `@const_decQuad` | is the decFloat to be examined |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadLogB ( decQuad * , const decQuad * , decContext * )
@@ -5768,7 +6172,7 @@ extern decQuad * decQuadLogB ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadLogB`](../number.lm2#L5547):**
+**Call shape [`decQuadLogB`](../number.lm2#L5670):**
 
 ```lm2
 number\decimal\decnumber\decQuadLogB(input_arg1 input_arg2 input_arg3)
@@ -5786,10 +6190,12 @@ Source: [decQuad.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the chosen decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the chosen decFloat |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadMax ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -5797,7 +6203,7 @@ extern decQuad * decQuadMax ( decQuad * , const decQuad * , const decQuad * , de
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadMax`](../number.lm2#L5344):**
+**Call shape [`decQuadMax`](../number.lm2#L5529):**
 
 ```lm2
 number\decimal\decnumber\decQuadMax(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5815,10 +6221,12 @@ Source: [decQuad.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the chosen decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the chosen decFloat |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadMaxMag ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -5826,7 +6234,7 @@ extern decQuad * decQuadMaxMag ( decQuad * , const decQuad * , const decQuad * ,
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadMaxMag`](../number.lm2#L5352):**
+**Call shape [`decQuadMaxMag`](../number.lm2#L5537):**
 
 ```lm2
 number\decimal\decnumber\decQuadMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5844,10 +6252,12 @@ Source: [decQuad.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the chosen decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the chosen decFloat |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadMin ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -5855,7 +6265,7 @@ extern decQuad * decQuadMin ( decQuad * , const decQuad * , const decQuad * , de
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadMin`](../number.lm2#L5360):**
+**Call shape [`decQuadMin`](../number.lm2#L5545):**
 
 ```lm2
 number\decimal\decnumber\decQuadMin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5873,10 +6283,12 @@ Source: [decQuad.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the chosen decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the chosen decFloat |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadMinMag ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -5884,7 +6296,7 @@ extern decQuad * decQuadMinMag ( decQuad * , const decQuad * , const decQuad * ,
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadMinMag`](../number.lm2#L5368):**
+**Call shape [`decQuadMinMag`](../number.lm2#L5553):**
 
 ```lm2
 number\decimal\decnumber\decQuadMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5902,9 +6314,11 @@ Source: [decQuad.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the canonicalized 0-df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to minus |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the canonicalized 0-df |
+| `arg2` | `@const_decQuad` | is the decFloat to minus |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadMinus ( decQuad * , const decQuad * , decContext * )
@@ -5912,7 +6326,7 @@ extern decQuad * decQuadMinus ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadMinus`](../number.lm2#L5554):**
+**Call shape [`decQuadMinus`](../number.lm2#L5677):**
 
 ```lm2
 number\decimal\decnumber\decQuadMinus(input_arg1 input_arg2 input_arg3)
@@ -5930,10 +6344,12 @@ Source: [decQuad.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of multiplying dfl and dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the result of multiplying dfl and dfr: |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadMultiply ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -5941,7 +6357,7 @@ extern decQuad * decQuadMultiply ( decQuad * , const decQuad * , const decQuad *
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadMultiply`](../number.lm2#L5376):**
+**Call shape [`decQuadMultiply`](../number.lm2#L5561):**
 
 ```lm2
 number\decimal\decnumber\decQuadMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5959,9 +6375,11 @@ Source: [decQuad.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the next lesser decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to start with |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the next lesser decFloat |
+| `arg2` | `@const_decQuad` | is the decFloat to start with |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadNextMinus ( decQuad * , const decQuad * , decContext * )
@@ -5969,7 +6387,7 @@ extern decQuad * decQuadNextMinus ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadNextMinus`](../number.lm2#L5561):**
+**Call shape [`decQuadNextMinus`](../number.lm2#L5684):**
 
 ```lm2
 number\decimal\decnumber\decQuadNextMinus(input_arg1 input_arg2 input_arg3)
@@ -5987,9 +6405,11 @@ Source: [decQuad.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the next larger decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to start with |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the next larger decFloat |
+| `arg2` | `@const_decQuad` | is the decFloat to start with |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadNextPlus ( decQuad * , const decQuad * , decContext * )
@@ -5997,7 +6417,7 @@ extern decQuad * decQuadNextPlus ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadNextPlus`](../number.lm2#L5568):**
+**Call shape [`decQuadNextPlus`](../number.lm2#L5691):**
 
 ```lm2
 number\decimal\decnumber\decQuadNextPlus(input_arg1 input_arg2 input_arg3)
@@ -6015,10 +6435,12 @@ Source: [decQuad.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the next decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to start with |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to move toward |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the next decFloat |
+| `arg2` | `@const_decQuad` | is the decFloat to start with |
+| `arg3` | `@const_decQuad` | is the decFloat to move toward |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadNextToward ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6026,7 +6448,7 @@ extern decQuad * decQuadNextToward ( decQuad * , const decQuad * , const decQuad
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadNextToward`](../number.lm2#L5384):**
+**Call shape [`decQuadNextToward`](../number.lm2#L5569):**
 
 ```lm2
 number\decimal\decnumber\decQuadNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6044,10 +6466,12 @@ Source: [decQuad.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of ORing dfl and dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the result of ORing dfl and dfr |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadOr ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6055,7 +6479,7 @@ extern decQuad * decQuadOr ( decQuad * , const decQuad * , const decQuad * , dec
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadOr`](../number.lm2#L5392):**
+**Call shape [`decQuadOr`](../number.lm2#L5577):**
 
 ```lm2
 number\decimal\decnumber\decQuadOr(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6073,9 +6497,11 @@ Source: [decQuad.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the canonicalized 0+df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to plus |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the canonicalized 0+df |
+| `arg2` | `@const_decQuad` | is the decFloat to plus |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadPlus ( decQuad * , const decQuad * , decContext * )
@@ -6083,7 +6509,7 @@ extern decQuad * decQuadPlus ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadPlus`](../number.lm2#L5575):**
+**Call shape [`decQuadPlus`](../number.lm2#L5698):**
 
 ```lm2
 number\decimal\decnumber\decQuadPlus(input_arg1 input_arg2 input_arg3)
@@ -6101,10 +6527,12 @@ Source: [decQuad.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of quantizing dfl to match dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs), which sets the exponent |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the result of quantizing dfl to match dfr |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs), which sets the exponent |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadQuantize ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6112,7 +6540,7 @@ extern decQuad * decQuadQuantize ( decQuad * , const decQuad * , const decQuad *
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadQuantize`](../number.lm2#L5400):**
+**Call shape [`decQuadQuantize`](../number.lm2#L5585):**
 
 ```lm2
 number\decimal\decnumber\decQuadQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6130,7 +6558,9 @@ Source: [decQuad.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is any decFloat of this format |
+| `arg1` | `@const_decQuad` | is any decFloat of this format |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadRadix ( const decQuad * )
@@ -6138,7 +6568,7 @@ extern uint32_t decQuadRadix ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadRadix`](../number.lm2#L3625):**
+**Call shape [`decQuadRadix`](../number.lm2#L6285):**
 
 ```lm2
 number\decimal\decnumber\decQuadRadix(input_arg1)
@@ -6156,9 +6586,11 @@ Source: [decQuad.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the reduced decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the source decFloat |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the reduced decFloat |
+| `arg2` | `@const_decQuad` | is the source decFloat |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadReduce ( decQuad * , const decQuad * , decContext * )
@@ -6166,7 +6598,7 @@ extern decQuad * decQuadReduce ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadReduce`](../number.lm2#L5582):**
+**Call shape [`decQuadReduce`](../number.lm2#L5705):**
 
 ```lm2
 number\decimal\decnumber\decQuadReduce(input_arg1 input_arg2 input_arg3)
@@ -6184,10 +6616,12 @@ Source: [decQuad.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the remainder of dividing dfl by dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the remainder of dividing dfl by dfr: |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadRemainder ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6195,7 +6629,7 @@ extern decQuad * decQuadRemainder ( decQuad * , const decQuad * , const decQuad 
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadRemainder`](../number.lm2#L5408):**
+**Call shape [`decQuadRemainder`](../number.lm2#L5593):**
 
 ```lm2
 number\decimal\decnumber\decQuadRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6213,10 +6647,12 @@ Source: [decQuad.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the remainder of dividing dfl by dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the remainder of dividing dfl by dfr: |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadRemainderNear ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6224,7 +6660,7 @@ extern decQuad * decQuadRemainderNear ( decQuad * , const decQuad * , const decQ
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadRemainderNear`](../number.lm2#L5416):**
+**Call shape [`decQuadRemainderNear`](../number.lm2#L5601):**
 
 ```lm2
 number\decimal\decnumber\decQuadRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6242,10 +6678,12 @@ Source: [decQuad.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg4` | `@c.decContext` | — |
+| `arg1` | `@decQuad` | — |
+| `arg2` | `@const_decQuad` | — |
+| `arg3` | `@const_decQuad` | — |
+| `arg4` | `@decContext` | — |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadRotate ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6253,7 +6691,7 @@ extern decQuad * decQuadRotate ( decQuad * , const decQuad * , const decQuad * ,
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadRotate`](../number.lm2#L5424):**
+**Call shape [`decQuadRotate`](../number.lm2#L5609):**
 
 ```lm2
 number\decimal\decnumber\decQuadRotate(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6273,8 +6711,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg1` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg2` | `@const_decQuad` | is the second decFloat (rhs) |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadSameQuantum ( const decQuad * , const decQuad * )
@@ -6282,7 +6722,7 @@ extern uint32_t decQuadSameQuantum ( const decQuad * , const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadSameQuantum`](../number.lm2#L3513):**
+**Call shape [`decQuadSameQuantum`](../number.lm2#L6173):**
 
 ```lm2
 number\decimal\decnumber\decQuadSameQuantum(input_arg1 input_arg2)
@@ -6300,10 +6740,12 @@ Source: [decQuad.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg4` | `@c.decContext` | — |
+| `arg1` | `@decQuad` | — |
+| `arg2` | `@const_decQuad` | — |
+| `arg3` | `@const_decQuad` | — |
+| `arg4` | `@decContext` | — |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadScaleB ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6311,7 +6753,7 @@ extern decQuad * decQuadScaleB ( decQuad * , const decQuad * , const decQuad * ,
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadScaleB`](../number.lm2#L5432):**
+**Call shape [`decQuadScaleB`](../number.lm2#L5617):**
 
 ```lm2
 number\decimal\decnumber\decQuadScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6331,9 +6773,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | is the target decFloat (and source of exponent/special value) |
-| `arg2` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. |
-| `arg3` | `c.int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
+| `arg1` | `@decQuad` | is the target decFloat (and source of exponent/special value) |
+| `arg2` | `const_uint8_t_ptr` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. |
+| `arg3` | `int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadSetCoefficient ( decQuad * , const uint8_t * , int32_t )
@@ -6341,7 +6785,7 @@ extern decQuad * decQuadSetCoefficient ( decQuad * , const uint8_t * , int32_t )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadSetCoefficient`](../number.lm2#L5603):**
+**Call shape [`decQuadSetCoefficient`](../number.lm2#L5327):**
 
 ```lm2
 number\decimal\decnumber\decQuadSetCoefficient(input_arg1 input_arg2 input_arg3)
@@ -6359,9 +6803,11 @@ Source: [decQuad.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | is the target decFloat (and source of coefficient/payload) |
-| `arg2` | `@c.decContext` | is the context for reporting status |
-| `arg3` | `c.int32_t` | is the unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg1` | `@decQuad` | is the target decFloat (and source of coefficient/payload) |
+| `arg2` | `@decContext` | is the context for reporting status |
+| `arg3` | `int32_t` | is the unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadSetExponent ( decQuad * , decContext * , int32_t )
@@ -6369,7 +6815,7 @@ extern decQuad * decQuadSetExponent ( decQuad * , decContext * , int32_t )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadSetExponent`](../number.lm2#L5629):**
+**Call shape [`decQuadSetExponent`](../number.lm2#L5742):**
 
 ```lm2
 number\decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
@@ -6387,10 +6833,12 @@ Source: [decQuad.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of shifting dfl |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the source decFloat to shift |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the count of digits to shift, an integer (with q=0) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the result of shifting dfl |
+| `arg2` | `@const_decQuad` | is the source decFloat to shift |
+| `arg3` | `@const_decQuad` | is the count of digits to shift, an integer (with q=0) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadShift ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6398,7 +6846,7 @@ extern decQuad * decQuadShift ( decQuad * , const decQuad * , const decQuad * , 
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadShift`](../number.lm2#L5440):**
+**Call shape [`decQuadShift`](../number.lm2#L5625):**
 
 ```lm2
 number\decimal\decnumber\decQuadShift(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6416,8 +6864,8 @@ Source: [decQuad.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to show |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is a tag string displayed with the number |
+| `arg1` | `@const_decQuad` | is the decFloat to show |
+| `arg2` | `const_char_ptr` | is a tag string displayed with the number |
 
 ```c
 extern void decQuadShow ( const decQuad * , const char * )
@@ -6425,7 +6873,7 @@ extern void decQuadShow ( const decQuad * , const char * )
 
 **Native result:** `void`.
 
-**Call shape [`decQuadShow`](../number.lm2#L3916):**
+**Call shape [`decQuadShow`](../number.lm2#L3985):**
 
 ```lm2
 number\decimal\decnumber\decQuadShow(input_arg1 input_arg2)
@@ -6443,10 +6891,12 @@ Source: [decQuad.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of subtracting dfr from dfl: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the result of subtracting dfr from dfl: |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadSubtract ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6454,7 +6904,7 @@ extern decQuad * decQuadSubtract ( decQuad * , const decQuad * , const decQuad *
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadSubtract`](../number.lm2#L5448):**
+**Call shape [`decQuadSubtract`](../number.lm2#L5633):**
 
 ```lm2
 number\decimal\decnumber\decQuadSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6472,9 +6922,11 @@ Source: [decQuad.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the source decFloat |
-| `arg2` | `@c.int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
-| `arg3` | `@c.uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
+| `arg1` | `@const_decQuad` | is the source decFloat |
+| `arg2` | `@int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
+| `arg3` | `@uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decQuadToBCD ( const decQuad * , int32_t * , uint8_t * )
@@ -6482,7 +6934,7 @@ extern int32_t decQuadToBCD ( const decQuad * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decQuadToBCD`](../number.lm2#L3971):**
+**Call shape [`decQuadToBCD`](../number.lm2#L4060):**
 
 ```lm2
 number\decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
@@ -6500,8 +6952,10 @@ Source: [decQuad.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat format number to convert |
+| `arg1` | `@const_decQuad` | is the decFloat format number to convert |
 | `arg2` | `@char` | is the string where the result will be laid out |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * decQuadToEngString ( const decQuad * , char * )
@@ -6509,7 +6963,7 @@ extern char * decQuadToEngString ( const decQuad * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decQuadToEngString`](../number.lm2#L4002):**
+**Call shape [`decQuadToEngString`](../number.lm2#L3997):**
 
 ```lm2
 number\decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
@@ -6527,9 +6981,11 @@ Source: [decQuad.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decQuad` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decQuadToInt32 ( const decQuad * , decContext * , enum rounding )
@@ -6537,7 +6993,7 @@ extern int32_t decQuadToInt32 ( const decQuad * , decContext * , enum rounding )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decQuadToInt32`](../number.lm2#L3930):**
+**Call shape [`decQuadToInt32`](../number.lm2#L4017):**
 
 ```lm2
 number\decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
@@ -6557,9 +7013,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decQuad` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decQuadToInt32Exact ( const decQuad * , decContext * , enum rounding )
@@ -6567,7 +7025,7 @@ extern int32_t decQuadToInt32Exact ( const decQuad * , decContext * , enum round
 
 **Native result:** `int32_t`.
 
-**Call shape [`decQuadToInt32Exact`](../number.lm2#L3937):**
+**Call shape [`decQuadToInt32Exact`](../number.lm2#L4024):**
 
 ```lm2
 number\decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -6587,9 +7045,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decQuad` | — |
+| `arg2` | `@const_decQuad` | — |
+| `arg3` | `@decContext` | — |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadToIntegralExact ( decQuad * , const decQuad * , decContext * )
@@ -6597,7 +7057,7 @@ extern decQuad * decQuadToIntegralExact ( decQuad * , const decQuad * , decConte
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadToIntegralExact`](../number.lm2#L5589):**
+**Call shape [`decQuadToIntegralExact`](../number.lm2#L5712):**
 
 ```lm2
 number\decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3)
@@ -6617,10 +7077,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg3` | `@c.decContext` | — |
-| `arg4` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@decQuad` | — |
+| `arg2` | `@const_decQuad` | — |
+| `arg3` | `@decContext` | — |
+| `arg4` | `enum_rounding` | — |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadToIntegralValue ( decQuad * , const decQuad * , decContext * , enum rounding )
@@ -6628,7 +7090,7 @@ extern decQuad * decQuadToIntegralValue ( decQuad * , const decQuad * , decConte
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadToIntegralValue`](../number.lm2#L5472):**
+**Call shape [`decQuadToIntegralValue`](../number.lm2#L5728):**
 
 ```lm2
 number\decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6648,9 +7110,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the source decFloat |
-| `arg2` | `@c.int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
-| `arg3` | `@c.uint8_t` | is where DECPMAX nibbles will be written with the sign as final nibble (0x0c for +, 0x0d for -); a NaN has a first nibble of zero, and an infinity is all zeros. decDouble and decQuad have a additional leading zero nibble, leading to result lengths of 4, 9, and 18 bytes. |
+| `arg1` | `@const_decQuad` | is the source decFloat |
+| `arg2` | `@int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
+| `arg3` | `@uint8_t` | is where DECPMAX nibbles will be written with the sign as final nibble (0x0c for +, 0x0d for -); a NaN has a first nibble of zero, and an infinity is all zeros. decDouble and decQuad have a additional leading zero nibble, leading to result lengths of 4, 9, and 18 bytes. |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decQuadToPacked ( const decQuad * , int32_t * , uint8_t * )
@@ -6658,7 +7122,7 @@ extern int32_t decQuadToPacked ( const decQuad * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decQuadToPacked`](../number.lm2#L3978):**
+**Call shape [`decQuadToPacked`](../number.lm2#L4070):**
 
 ```lm2
 number\decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
@@ -6676,8 +7140,10 @@ Source: [decQuad.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat format number to convert |
+| `arg1` | `@const_decQuad` | is the decFloat format number to convert |
 | `arg2` | `@char` | is the string where the result will be laid out |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * decQuadToString ( const decQuad * , char * )
@@ -6685,7 +7151,7 @@ extern char * decQuadToString ( const decQuad * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decQuadToString`](../number.lm2#L4008):**
+**Call shape [`decQuadToString`](../number.lm2#L4003):**
 
 ```lm2
 number\decimal\decnumber\decQuadToString(input_arg1 input_arg2)
@@ -6703,9 +7169,11 @@ Source: [decQuad.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decQuad` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadToUInt32 ( const decQuad * , decContext * , enum rounding )
@@ -6713,7 +7181,7 @@ extern uint32_t decQuadToUInt32 ( const decQuad * , decContext * , enum rounding
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadToUInt32`](../number.lm2#L3950):**
+**Call shape [`decQuadToUInt32`](../number.lm2#L4037):**
 
 ```lm2
 number\decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
@@ -6733,9 +7201,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decQuad` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadToUInt32Exact ( const decQuad * , decContext * , enum rounding )
@@ -6743,7 +7213,7 @@ extern uint32_t decQuadToUInt32Exact ( const decQuad * , decContext * , enum rou
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadToUInt32Exact`](../number.lm2#L3957):**
+**Call shape [`decQuadToUInt32Exact`](../number.lm2#L4044):**
 
 ```lm2
 number\decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -6763,13 +7233,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 extern const char * decQuadVersion ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`decQuadVersion`](../number.lm2#L5885):**
+**Call shape [`decQuadVersion`](../number.lm2#L6022):**
 
 ```lm2
 number\decimal\decnumber\decQuadVersion()
@@ -6789,10 +7261,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | gets the result of XORing dfl and dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
-| `arg4` | `@c.decContext` | is the context |
+| `arg1` | `@decQuad` | gets the result of XORing dfl and dfr |
+| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
+| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg4` | `@decContext` | is the context |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadXor ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6800,7 +7274,7 @@ extern decQuad * decQuadXor ( decQuad * , const decQuad * , const decQuad * , de
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadXor`](../number.lm2#L5456):**
+**Call shape [`decQuadXor`](../number.lm2#L5641):**
 
 ```lm2
 number\decimal\decnumber\decQuadXor(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6818,7 +7292,9 @@ Source: [decQuad.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decQuad` | is the decFloat format number to integer +0 (q=0, c=+0) |
+| `arg1` | `@decQuad` | is the decFloat format number to integer +0 (q=0, c=+0) |
+
+**LMX result type:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadZero ( decQuad * )
@@ -6826,7 +7302,7 @@ extern decQuad * decQuadZero ( decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadZero`](../number.lm2#L5954):**
+**Call shape [`decQuadZero`](../number.lm2#L6402):**
 
 ```lm2
 number\decimal\decnumber\decQuadZero(input_arg1)
@@ -6844,8 +7320,8 @@ Source: [decQuad.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_bcdnum_24527cadb5` | is the bcdnum to display |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is a string to label the display |
+| `arg1` | `@const_bcdnum` | is the bcdnum to display |
+| `arg2` | `const_char_ptr` | is a string to label the display |
 
 ```c
 extern void decShowNum ( const bcdnum * , const char * )
@@ -6855,7 +7331,7 @@ Private generic (utility) routine
 
 **Native result:** `void`.
 
-**Call shape [`decShowNum`](../number.lm2#L3712):**
+**Call shape [`decShowNum`](../number.lm2#L3775):**
 
 ```lm2
 number\decimal\decnumber\decShowNum(input_arg1 input_arg2)
@@ -6873,10 +7349,12 @@ Source: [decNumberLocal.h:352](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decSingle` | is the target decFloat |
-| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. All bytes must be in 0-9; results are undefined otherwise. |
-| `arg4` | `c.int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
+| `arg1` | `@decSingle` | is the target decFloat |
+| `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. All bytes must be in 0-9; results are undefined otherwise. |
+| `arg4` | `int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
+
+**LMX result type:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleFromBCD ( decSingle * , int32_t , const uint8_t * , int32_t )
@@ -6886,7 +7364,7 @@ Utilities (binary argument(s) or result, extractors, etc.)
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleFromBCD`](../number.lm2#L5646):**
+**Call shape [`decSingleFromBCD`](../number.lm2#L5832):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6904,9 +7382,11 @@ Source: [decSingle.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decSingle` | is the target decFloat |
-| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) is ignored if df is a NaN and all except sign are ignored if df is infinite. For DOUBLE and QUAD the first (pad) nibble is also ignored in all cases. All coefficient nibbles must be in 0-9 and sign in A-F; results are undefined otherwise. |
+| `arg1` | `@decSingle` | is the target decFloat |
+| `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) is ignored if df is a NaN and all except sign are ignored if df is infinite. For DOUBLE and QUAD the first (pad) nibble is also ignored in all cases. All coefficient nibbles must be in 0-9 and sign in A-F; results are undefined otherwise. |
+
+**LMX result type:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleFromPacked ( decSingle * , int32_t , const uint8_t * )
@@ -6914,7 +7394,7 @@ extern decSingle * decSingleFromPacked ( decSingle * , int32_t , const uint8_t *
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleFromPacked`](../number.lm2#L5660):**
+**Call shape [`decSingleFromPacked`](../number.lm2#L5802):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
@@ -6932,9 +7412,11 @@ Source: [decSingle.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decSingle` | is the target decFloat |
-| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) must be 0 if df is a NaN and all digits must be 0 if df is infinite. For DOUBLE and QUAD the first (pad) nibble must be 0. All coefficient nibbles must be in 0-9 and sign in A-F. |
+| `arg1` | `@decSingle` | is the target decFloat |
+| `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) must be 0 if df is a NaN and all digits must be 0 if df is infinite. For DOUBLE and QUAD the first (pad) nibble must be 0. All coefficient nibbles must be in 0-9 and sign in A-F. |
+
+**LMX result type:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleFromPackedChecked ( decSingle * , int32_t , const uint8_t * )
@@ -6942,7 +7424,7 @@ extern decSingle * decSingleFromPackedChecked ( decSingle * , int32_t , const ui
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleFromPackedChecked`](../number.lm2#L5667):**
+**Call shape [`decSingleFromPackedChecked`](../number.lm2#L5812):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_arg3)
@@ -6960,9 +7442,11 @@ Source: [decSingle.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decSingle` | is the decFloat format number which gets the result of the conversion |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is the character string which should contain a valid number (which may be a special value), \0-terminated If there are too many significant digits in the coefficient it will be rounded. |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decSingle` | is the decFloat format number which gets the result of the conversion |
+| `arg2` | `const_char_ptr` | is the character string which should contain a valid number (which may be a special value), \0-terminated If there are too many significant digits in the coefficient it will be rounded. |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleFromString ( decSingle * , const char * , decContext * )
@@ -6970,7 +7454,7 @@ extern decSingle * decSingleFromString ( decSingle * , const char * , decContext
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleFromString`](../number.lm2#L5681):**
+**Call shape [`decSingleFromString`](../number.lm2#L5769):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
@@ -6988,9 +7472,11 @@ Source: [decSingle.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decSingle` | is the decFloat format number which gets the result of the conversion |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloatWider format number which will be narrowed |
-| `arg3` | `@c.decContext` | is the context |
+| `arg1` | `@decSingle` | is the decFloat format number which gets the result of the conversion |
+| `arg2` | `@const_decDouble` | is the decFloatWider format number which will be narrowed |
+| `arg3` | `@decContext` | is the context |
+
+**LMX result type:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleFromWider ( decSingle * , const decDouble * , decContext * )
@@ -6998,7 +7484,7 @@ extern decSingle * decSingleFromWider ( decSingle * , const decDouble * , decCon
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleFromWider`](../number.lm2#L5695):**
+**Call shape [`decSingleFromWider`](../number.lm2#L5846):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
@@ -7016,8 +7502,10 @@ Source: [decSingle.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the decFloat from which to extract the coefficient |
-| `arg2` | `@c.uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
+| `arg1` | `@const_decSingle` | is the decFloat from which to extract the coefficient |
+| `arg2` | `@uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decSingleGetCoefficient ( const decSingle * , uint8_t * )
@@ -7025,7 +7513,7 @@ extern int32_t decSingleGetCoefficient ( const decSingle * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decSingleGetCoefficient`](../number.lm2#L4064):**
+**Call shape [`decSingleGetCoefficient`](../number.lm2#L4163):**
 
 ```lm2
 number\decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
@@ -7043,7 +7531,9 @@ Source: [decSingle.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the decFloat from which to extract the exponent |
+| `arg1` | `@const_decSingle` | is the decFloat from which to extract the exponent |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decSingleGetExponent ( const decSingle * )
@@ -7051,7 +7541,7 @@ extern int32_t decSingleGetExponent ( const decSingle * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decSingleGetExponent`](../number.lm2#L3635):**
+**Call shape [`decSingleGetExponent`](../number.lm2#L6295):**
 
 ```lm2
 number\decimal\decnumber\decSingleGetExponent(input_arg1)
@@ -7069,7 +7559,9 @@ Source: [decSingle.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is any decFloat of this format |
+| `arg1` | `@const_decSingle` | is any decFloat of this format |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t decSingleRadix ( const decSingle * )
@@ -7079,7 +7571,7 @@ Non-computational
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decSingleRadix`](../number.lm2#L3645):**
+**Call shape [`decSingleRadix`](../number.lm2#L6305):**
 
 ```lm2
 number\decimal\decnumber\decSingleRadix(input_arg1)
@@ -7097,9 +7589,11 @@ Source: [decSingle.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decSingle` | is the target decFloat (and source of exponent/special value) |
-| `arg2` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. |
-| `arg3` | `c.int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
+| `arg1` | `@decSingle` | is the target decFloat (and source of exponent/special value) |
+| `arg2` | `const_uint8_t_ptr` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. |
+| `arg3` | `int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
+
+**LMX result type:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleSetCoefficient ( decSingle * , const uint8_t * , int32_t )
@@ -7107,7 +7601,7 @@ extern decSingle * decSingleSetCoefficient ( decSingle * , const uint8_t * , int
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleSetCoefficient`](../number.lm2#L5709):**
+**Call shape [`decSingleSetCoefficient`](../number.lm2#L5784):**
 
 ```lm2
 number\decimal\decnumber\decSingleSetCoefficient(input_arg1 input_arg2 input_arg3)
@@ -7125,9 +7619,11 @@ Source: [decSingle.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decSingle` | is the target decFloat (and source of coefficient/payload) |
-| `arg2` | `@c.decContext` | is the context for reporting status |
-| `arg3` | `c.int32_t` | is the unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg1` | `@decSingle` | is the target decFloat (and source of coefficient/payload) |
+| `arg2` | `@decContext` | is the context for reporting status |
+| `arg3` | `int32_t` | is the unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+
+**LMX result type:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleSetExponent ( decSingle * , decContext * , int32_t )
@@ -7135,7 +7631,7 @@ extern decSingle * decSingleSetExponent ( decSingle * , decContext * , int32_t )
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleSetExponent`](../number.lm2#L5723):**
+**Call shape [`decSingleSetExponent`](../number.lm2#L5860):**
 
 ```lm2
 number\decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
@@ -7153,8 +7649,8 @@ Source: [decSingle.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the decFloat to show |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is a tag string displayed with the number |
+| `arg1` | `@const_decSingle` | is the decFloat to show |
+| `arg2` | `const_char_ptr` | is a tag string displayed with the number |
 
 ```c
 extern void decSingleShow ( const decSingle * , const char * )
@@ -7162,7 +7658,7 @@ extern void decSingleShow ( const decSingle * , const char * )
 
 **Native result:** `void`.
 
-**Call shape [`decSingleShow`](../number.lm2#L4019):**
+**Call shape [`decSingleShow`](../number.lm2#L4094):**
 
 ```lm2
 number\decimal\decnumber\decSingleShow(input_arg1 input_arg2)
@@ -7180,9 +7676,11 @@ Source: [decSingle.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the source decFloat |
-| `arg2` | `@c.int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
-| `arg3` | `@c.uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
+| `arg1` | `@const_decSingle` | is the source decFloat |
+| `arg2` | `@int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
+| `arg3` | `@uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decSingleToBCD ( const decSingle * , int32_t * , uint8_t * )
@@ -7190,7 +7688,7 @@ extern int32_t decSingleToBCD ( const decSingle * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decSingleToBCD`](../number.lm2#L4045):**
+**Call shape [`decSingleToBCD`](../number.lm2#L4140):**
 
 ```lm2
 number\decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
@@ -7208,8 +7706,10 @@ Source: [decSingle.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the decFloat format number to convert |
+| `arg1` | `@const_decSingle` | is the decFloat format number to convert |
 | `arg2` | `@char` | is the string where the result will be laid out |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * decSingleToEngString ( const decSingle * , char * )
@@ -7217,7 +7717,7 @@ extern char * decSingleToEngString ( const decSingle * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decSingleToEngString`](../number.lm2#L4076):**
+**Call shape [`decSingleToEngString`](../number.lm2#L4106):**
 
 ```lm2
 number\decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
@@ -7235,9 +7735,11 @@ Source: [decSingle.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the source decFloat |
-| `arg2` | `@c.int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
-| `arg3` | `@c.uint8_t` | is where DECPMAX nibbles will be written with the sign as final nibble (0x0c for +, 0x0d for -); a NaN has a first nibble of zero, and an infinity is all zeros. decDouble and decQuad have a additional leading zero nibble, leading to result lengths of 4, 9, and 18 bytes. |
+| `arg1` | `@const_decSingle` | is the source decFloat |
+| `arg2` | `@int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
+| `arg3` | `@uint8_t` | is where DECPMAX nibbles will be written with the sign as final nibble (0x0c for +, 0x0d for -); a NaN has a first nibble of zero, and an infinity is all zeros. decDouble and decQuad have a additional leading zero nibble, leading to result lengths of 4, 9, and 18 bytes. |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t decSingleToPacked ( const decSingle * , int32_t * , uint8_t * )
@@ -7245,7 +7747,7 @@ extern int32_t decSingleToPacked ( const decSingle * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decSingleToPacked`](../number.lm2#L4052):**
+**Call shape [`decSingleToPacked`](../number.lm2#L4150):**
 
 ```lm2
 number\decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
@@ -7263,8 +7765,10 @@ Source: [decSingle.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the decFloat format number to convert |
+| `arg1` | `@const_decSingle` | is the decFloat format number to convert |
 | `arg2` | `@char` | is the string where the result will be laid out |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * decSingleToString ( const decSingle * , char * )
@@ -7272,7 +7776,7 @@ extern char * decSingleToString ( const decSingle * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decSingleToString`](../number.lm2#L4082):**
+**Call shape [`decSingleToString`](../number.lm2#L4112):**
 
 ```lm2
 number\decimal\decnumber\decSingleToString(input_arg1 input_arg2)
@@ -7290,8 +7794,10 @@ Source: [decSingle.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the decFloat format number which gets the result of the conversion |
-| `arg2` | `@c.decDouble` | is the decFloatWider format number which will be narrowed |
+| `arg1` | `@const_decSingle` | is the decFloat format number which gets the result of the conversion |
+| `arg2` | `@decDouble` | is the decFloatWider format number which will be narrowed |
+
+**LMX result type:** `@decDouble`.
 
 ```c
 extern decDouble * decSingleToWider ( const decSingle * , decDouble * )
@@ -7299,7 +7805,7 @@ extern decDouble * decSingleToWider ( const decSingle * , decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decSingleToWider`](../number.lm2#L4031):**
+**Call shape [`decSingleToWider`](../number.lm2#L4124):**
 
 ```lm2
 number\decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
@@ -7317,13 +7823,15 @@ Source: [decSingle.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 extern const char * decSingleVersion ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`decSingleVersion`](../number.lm2#L5890):**
+**Call shape [`decSingleVersion`](../number.lm2#L6027):**
 
 ```lm2
 number\decimal\decnumber\decSingleVersion()
@@ -7343,7 +7851,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decSingle` | is the decFloat format number to integer +0 (q=0, c=+0) |
+| `arg1` | `@decSingle` | is the decFloat format number to integer +0 (q=0, c=+0) |
+
+**LMX result type:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleZero ( decSingle * )
@@ -7351,7 +7861,7 @@ extern decSingle * decSingleZero ( decSingle * )
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleZero`](../number.lm2#L5964):**
+**Call shape [`decSingleZero`](../number.lm2#L6412):**
 
 ```lm2
 number\decimal\decnumber\decSingleZero(input_arg1)
@@ -7369,8 +7879,10 @@ Source: [decSingle.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decimal128` | is the target (may be the same decimal128) |
-| `arg2` | `c.lmx_base_decnumber_readonly_decimal128_9ab579d79c` | is the source decimal128 |
+| `arg1` | `@decimal128` | is the target (may be the same decimal128) |
+| `arg2` | `@const_decimal128` | is the source decimal128 |
+
+**LMX result type:** `@decimal128`.
 
 ```c
 decimal128 * decimal128Canonical ( decimal128 * , const decimal128 * )
@@ -7378,7 +7890,7 @@ decimal128 * decimal128Canonical ( decimal128 * , const decimal128 * )
 
 **Native result:** `decimal128 *`.
 
-**Call shape [`decimal128Canonical`](../number.lm2#L5765):**
+**Call shape [`decimal128Canonical`](../number.lm2#L5902):**
 
 ```lm2
 number\decimal\decnumber\decimal128Canonical(input_arg1 input_arg2)
@@ -7396,9 +7908,11 @@ Source: [decimal128.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decimal128` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is the source number (assumed valid) |
-| `arg3` | `@c.decContext` | is the context, used only for reporting errors |
+| `arg1` | `@decimal128` | — |
+| `arg2` | `@const_decNumber` | is the source number (assumed valid) |
+| `arg3` | `@decContext` | is the context, used only for reporting errors |
+
+**LMX result type:** `@decimal128`.
 
 ```c
 decimal128 * decimal128FromNumber ( decimal128 * , const decNumber * , decContext * )
@@ -7408,7 +7922,7 @@ decNumber conversions
 
 **Native result:** `decimal128 *`.
 
-**Call shape [`decimal128FromNumber`](../number.lm2#L5753):**
+**Call shape [`decimal128FromNumber`](../number.lm2#L5890):**
 
 ```lm2
 number\decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
@@ -7426,9 +7940,11 @@ Source: [decimal128.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decimal128` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decimal128` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `@decContext` | — |
+
+**LMX result type:** `@decimal128`.
 
 ```c
 decimal128 * decimal128FromString ( decimal128 * , const char * , decContext * )
@@ -7438,7 +7954,7 @@ String conversions
 
 **Native result:** `decimal128 *`.
 
-**Call shape [`decimal128FromString`](../number.lm2#L5738):**
+**Call shape [`decimal128FromString`](../number.lm2#L5875):**
 
 ```lm2
 number\decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
@@ -7456,7 +7972,9 @@ Source: [decimal128.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal128_9ab579d79c` | is the source decimal128 |
+| `arg1` | `@const_decimal128` | is the source decimal128 |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t decimal128IsCanonical ( const decimal128 * )
@@ -7466,7 +7984,7 @@ Format-dependent utilities
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decimal128IsCanonical`](../number.lm2#L3656):**
+**Call shape [`decimal128IsCanonical`](../number.lm2#L6316):**
 
 ```lm2
 number\decimal\decnumber\decimal128IsCanonical(input_arg1)
@@ -7484,8 +8002,10 @@ Source: [decimal128.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal128_9ab579d79c` | — |
+| `arg1` | `@const_decimal128` | — |
 | `arg2` | `@char` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * decimal128ToEngString ( const decimal128 * , char * )
@@ -7493,7 +8013,7 @@ char * decimal128ToEngString ( const decimal128 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decimal128ToEngString`](../number.lm2#L4106):**
+**Call shape [`decimal128ToEngString`](../number.lm2#L4175):**
 
 ```lm2
 number\decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
@@ -7513,8 +8033,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal128_9ab579d79c` | is the source decimal128 |
-| `arg2` | `@c.decNumber` | is the target number, with appropriate space No error is possible. |
+| `arg1` | `@const_decimal128` | is the source decimal128 |
+| `arg2` | `@decNumber` | is the target number, with appropriate space No error is possible. |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decimal128ToNumber ( const decimal128 * , decNumber * )
@@ -7522,7 +8044,7 @@ decNumber * decimal128ToNumber ( const decimal128 * , decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decimal128ToNumber`](../number.lm2#L4094):**
+**Call shape [`decimal128ToNumber`](../number.lm2#L4193):**
 
 ```lm2
 number\decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
@@ -7540,8 +8062,10 @@ Source: [decimal128.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal128_9ab579d79c` | — |
+| `arg1` | `@const_decimal128` | — |
 | `arg2` | `@char` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * decimal128ToString ( const decimal128 * , char * )
@@ -7549,7 +8073,7 @@ char * decimal128ToString ( const decimal128 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decimal128ToString`](../number.lm2#L4112):**
+**Call shape [`decimal128ToString`](../number.lm2#L4181):**
 
 ```lm2
 number\decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
@@ -7569,8 +8093,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decimal32` | is the target (may be the same decimal32) |
-| `arg2` | `c.lmx_base_decnumber_readonly_decimal32_c8ff87bca4` | is the source decimal32 |
+| `arg1` | `@decimal32` | is the target (may be the same decimal32) |
+| `arg2` | `@const_decimal32` | is the source decimal32 |
+
+**LMX result type:** `@decimal32`.
 
 ```c
 decimal32 * decimal32Canonical ( decimal32 * , const decimal32 * )
@@ -7578,7 +8104,7 @@ decimal32 * decimal32Canonical ( decimal32 * , const decimal32 * )
 
 **Native result:** `decimal32 *`.
 
-**Call shape [`decimal32Canonical`](../number.lm2#L5807):**
+**Call shape [`decimal32Canonical`](../number.lm2#L5944):**
 
 ```lm2
 number\decimal\decnumber\decimal32Canonical(input_arg1 input_arg2)
@@ -7596,9 +8122,11 @@ Source: [decimal32.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decimal32` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is the source number (assumed valid) |
-| `arg3` | `@c.decContext` | is the context, used only for reporting errors |
+| `arg1` | `@decimal32` | — |
+| `arg2` | `@const_decNumber` | is the source number (assumed valid) |
+| `arg3` | `@decContext` | is the context, used only for reporting errors |
+
+**LMX result type:** `@decimal32`.
 
 ```c
 decimal32 * decimal32FromNumber ( decimal32 * , const decNumber * , decContext * )
@@ -7608,7 +8136,7 @@ decNumber conversions
 
 **Native result:** `decimal32 *`.
 
-**Call shape [`decimal32FromNumber`](../number.lm2#L5795):**
+**Call shape [`decimal32FromNumber`](../number.lm2#L5932):**
 
 ```lm2
 number\decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
@@ -7626,9 +8154,11 @@ Source: [decimal32.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decimal32` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decimal32` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `@decContext` | — |
+
+**LMX result type:** `@decimal32`.
 
 ```c
 decimal32 * decimal32FromString ( decimal32 * , const char * , decContext * )
@@ -7638,7 +8168,7 @@ String conversions
 
 **Native result:** `decimal32 *`.
 
-**Call shape [`decimal32FromString`](../number.lm2#L5780):**
+**Call shape [`decimal32FromString`](../number.lm2#L5917):**
 
 ```lm2
 number\decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
@@ -7656,7 +8186,9 @@ Source: [decimal32.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal32_c8ff87bca4` | is the source decimal32 |
+| `arg1` | `@const_decimal32` | is the source decimal32 |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t decimal32IsCanonical ( const decimal32 * )
@@ -7666,7 +8198,7 @@ Format-dependent utilities
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decimal32IsCanonical`](../number.lm2#L3667):**
+**Call shape [`decimal32IsCanonical`](../number.lm2#L6327):**
 
 ```lm2
 number\decimal\decnumber\decimal32IsCanonical(input_arg1)
@@ -7684,8 +8216,10 @@ Source: [decimal32.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal32_c8ff87bca4` | — |
+| `arg1` | `@const_decimal32` | — |
 | `arg2` | `@char` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * decimal32ToEngString ( const decimal32 * , char * )
@@ -7693,7 +8227,7 @@ char * decimal32ToEngString ( const decimal32 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decimal32ToEngString`](../number.lm2#L4136):**
+**Call shape [`decimal32ToEngString`](../number.lm2#L4205):**
 
 ```lm2
 number\decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
@@ -7713,8 +8247,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal32_c8ff87bca4` | is the source decimal32 |
-| `arg2` | `@c.decNumber` | is the target number, with appropriate space No error is possible. |
+| `arg1` | `@const_decimal32` | is the source decimal32 |
+| `arg2` | `@decNumber` | is the target number, with appropriate space No error is possible. |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decimal32ToNumber ( const decimal32 * , decNumber * )
@@ -7722,7 +8258,7 @@ decNumber * decimal32ToNumber ( const decimal32 * , decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decimal32ToNumber`](../number.lm2#L4124):**
+**Call shape [`decimal32ToNumber`](../number.lm2#L4223):**
 
 ```lm2
 number\decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
@@ -7740,8 +8276,10 @@ Source: [decimal32.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal32_c8ff87bca4` | — |
+| `arg1` | `@const_decimal32` | — |
 | `arg2` | `@char` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * decimal32ToString ( const decimal32 * , char * )
@@ -7749,7 +8287,7 @@ char * decimal32ToString ( const decimal32 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decimal32ToString`](../number.lm2#L4142):**
+**Call shape [`decimal32ToString`](../number.lm2#L4211):**
 
 ```lm2
 number\decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
@@ -7769,8 +8307,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decimal64` | is the target (may be the same decimal64) |
-| `arg2` | `c.lmx_base_decnumber_readonly_decimal64_18e9bf8a43` | is the source decimal64 |
+| `arg1` | `@decimal64` | is the target (may be the same decimal64) |
+| `arg2` | `@const_decimal64` | is the source decimal64 |
+
+**LMX result type:** `@decimal64`.
 
 ```c
 decimal64 * decimal64Canonical ( decimal64 * , const decimal64 * )
@@ -7778,7 +8318,7 @@ decimal64 * decimal64Canonical ( decimal64 * , const decimal64 * )
 
 **Native result:** `decimal64 *`.
 
-**Call shape [`decimal64Canonical`](../number.lm2#L5849):**
+**Call shape [`decimal64Canonical`](../number.lm2#L5986):**
 
 ```lm2
 number\decimal\decnumber\decimal64Canonical(input_arg1 input_arg2)
@@ -7796,9 +8336,11 @@ Source: [decimal64.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decimal64` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is the source number (assumed valid) |
-| `arg3` | `@c.decContext` | is the context, used only for reporting errors |
+| `arg1` | `@decimal64` | — |
+| `arg2` | `@const_decNumber` | is the source number (assumed valid) |
+| `arg3` | `@decContext` | is the context, used only for reporting errors |
+
+**LMX result type:** `@decimal64`.
 
 ```c
 decimal64 * decimal64FromNumber ( decimal64 * , const decNumber * , decContext * )
@@ -7808,7 +8350,7 @@ decNumber conversions
 
 **Native result:** `decimal64 *`.
 
-**Call shape [`decimal64FromNumber`](../number.lm2#L5837):**
+**Call shape [`decimal64FromNumber`](../number.lm2#L5974):**
 
 ```lm2
 number\decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
@@ -7826,9 +8368,11 @@ Source: [decimal64.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.decimal64` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decimal64` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `@decContext` | — |
+
+**LMX result type:** `@decimal64`.
 
 ```c
 decimal64 * decimal64FromString ( decimal64 * , const char * , decContext * )
@@ -7838,7 +8382,7 @@ String conversions
 
 **Native result:** `decimal64 *`.
 
-**Call shape [`decimal64FromString`](../number.lm2#L5822):**
+**Call shape [`decimal64FromString`](../number.lm2#L5959):**
 
 ```lm2
 number\decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
@@ -7856,7 +8400,9 @@ Source: [decimal64.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal64_18e9bf8a43` | is the source decimal64 |
+| `arg1` | `@const_decimal64` | is the source decimal64 |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t decimal64IsCanonical ( const decimal64 * )
@@ -7866,7 +8412,7 @@ Format-dependent utilities
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decimal64IsCanonical`](../number.lm2#L3678):**
+**Call shape [`decimal64IsCanonical`](../number.lm2#L6338):**
 
 ```lm2
 number\decimal\decnumber\decimal64IsCanonical(input_arg1)
@@ -7884,8 +8430,10 @@ Source: [decimal64.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal64_18e9bf8a43` | — |
+| `arg1` | `@const_decimal64` | — |
 | `arg2` | `@char` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * decimal64ToEngString ( const decimal64 * , char * )
@@ -7893,7 +8441,7 @@ char * decimal64ToEngString ( const decimal64 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decimal64ToEngString`](../number.lm2#L4166):**
+**Call shape [`decimal64ToEngString`](../number.lm2#L4235):**
 
 ```lm2
 number\decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
@@ -7913,8 +8461,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal64_18e9bf8a43` | is the source decimal64 |
-| `arg2` | `@c.decNumber` | is the target number, with appropriate space No error is possible. |
+| `arg1` | `@const_decimal64` | is the source decimal64 |
+| `arg2` | `@decNumber` | is the target number, with appropriate space No error is possible. |
+
+**LMX result type:** `@decNumber`.
 
 ```c
 decNumber * decimal64ToNumber ( const decimal64 * , decNumber * )
@@ -7922,7 +8472,7 @@ decNumber * decimal64ToNumber ( const decimal64 * , decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decimal64ToNumber`](../number.lm2#L4154):**
+**Call shape [`decimal64ToNumber`](../number.lm2#L4253):**
 
 ```lm2
 number\decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
@@ -7940,8 +8490,10 @@ Source: [decimal64.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal64_18e9bf8a43` | — |
+| `arg1` | `@const_decimal64` | — |
 | `arg2` | `@char` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * decimal64ToString ( const decimal64 * , char * )
@@ -7949,7 +8501,7 @@ char * decimal64ToString ( const decimal64 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decimal64ToString`](../number.lm2#L4172):**
+**Call shape [`decimal64ToString`](../number.lm2#L4241):**
 
 ```lm2
 number\decimal\decnumber\decimal64ToString(input_arg1 input_arg2)

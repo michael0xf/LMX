@@ -12,7 +12,7 @@ L-BFGS минимизирует функцию нескольких переме
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libLBFGS | [Справка](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L34963) | Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. |
+| libLBFGS | [Справка](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L37659) | Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. |
 
 <a id="purpose-operations"></a>
 ## Минимизация и поиск оптимума
@@ -25,13 +25,13 @@ L-BFGS минимизирует функцию нескольких переме
 | `param`, `ptr_fx` | Параметры остановки/поиска шага и место для итогового значения функции. |
 | `err` | Код завершения для получения текстового описания. |
 
-- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L35019)
+- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L37755)
 
   Запустите оптимизацию L-BFGS.
 
   **Результат:** int status code. Эта function возвращает ноль, если процесс минимизации завершается без ошибки. Ненулевое значение указывает на ошибку.
 
-  **Форма вызова [`lbfgs`](../../docs/core_catalog/bindings/math.lm2#L35019):**
+  **Форма вызова [`lbfgs`](../../docs/core_catalog/bindings/math.lm2#L37755):**
 
   ```lm2
   math\optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
@@ -43,11 +43,11 @@ L-BFGS минимизирует функцию нескольких переме
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_3269b6dba5e31cab).
 
-- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L35039)
+- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L37775)
 
   Освободите array переменных.
 
-  **Форма вызова [`lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L35039):**
+  **Форма вызова [`lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L37775):**
 
   ```lm2
   math\optimize\liblbfgs\lbfgs_free(input_x)
@@ -59,11 +59,11 @@ L-BFGS минимизирует функцию нескольких переме
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_1dc3cc24d811870c).
 
-- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L34982)
+- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L37678)
 
   Выделите array для переменных.
 
-  **Форма вызова [`lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L34982):**
+  **Форма вызова [`lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L37678):**
 
   ```lm2
   math\optimize\liblbfgs\lbfgs_malloc(input_n)
@@ -75,11 +75,11 @@ L-BFGS минимизирует функцию нескольких переме
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_8e3faacc08ad183c).
 
-- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L35029)
+- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L37765)
 
   Инициализируйте parameter L-BFGS значениями по умолчанию.
 
-  **Форма вызова [`lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L35029):**
+  **Форма вызова [`lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L37765):**
 
   ```lm2
   math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
@@ -91,11 +91,11 @@ L-BFGS минимизирует функцию нескольких переме
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_e3835af35a545eca).
 
-- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L34972)
+- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L37668)
 
   Получите строковое описание кода возврата lbfgs().
 
-  **Форма вызова [`lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L34972):**
+  **Форма вызова [`lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L37668):**
 
   ```lm2
   math\optimize\liblbfgs\lbfgs_strerror(input_err)
@@ -118,12 +118,12 @@ L-BFGS минимизирует функцию нескольких переме
 Examples:
     usage:
         int: n
-        @c.lbfgsfloatval_t: x
-        @c.lbfgsfloatval_t: ptr_fx
-        c.lbfgs_evaluate_t: proc_evaluate
-        c.lbfgs_progress_t: proc_progress
+        @math\optimize\liblbfgs\lbfgsfloatval_t: x
+        @math\optimize\liblbfgs\lbfgsfloatval_t: ptr_fx
+        math\optimize\liblbfgs\lbfgs_evaluate_t: proc_evaluate
+        math\optimize\liblbfgs\lbfgs_progress_t: proc_progress
         @: instance
-        @c.lbfgs_parameter_t: param
+        @math\optimize\liblbfgs\lbfgs_parameter_t: param
         return: int
         run:
             return: math\optimize\lbfgs(n x ptr_fx proc_evaluate proc_progress instance param)
@@ -153,6 +153,6 @@ Examples:
 | --- | --- |
 | Observe ptr_fx through a projection for configured lbfgsfloatval_t; the retained default is double. | `0.0` |
 
-[Пример LMX](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2#L76) · [Проверка LMX](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2#L101)
+[Пример LMX](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2#L77) · [Проверка LMX](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2#L102)
 
 Статус исполнения проверок: `NOT_RUN`.

@@ -13,12 +13,14 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_media_jo_mp1_readonly_void_076ce333ff` | — |
+| `input` | `const_void_ptr` | — |
 | `inputSize` | `int` | — |
-| `output` | `@@c.short` | — |
+| `output` | `@@short` | — |
 | `outputSize` | `@int` | — |
 | `hz` | `@int` | — |
 | `channels` | `@int` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool jo_read_mp1 ( const void * input , int inputSize , short ** output , int * outputSize , int * hz , int * channels )
@@ -38,7 +40,7 @@ free(output);
 
 **Native result:** `bool`.
 
-**Call shape [`jo_read_mp1`](../audio.lm2#L37144):**
+**Call shape [`jo_read_mp1`](../audio.lm2#L40072):**
 
 ```lm2
 audio\jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)

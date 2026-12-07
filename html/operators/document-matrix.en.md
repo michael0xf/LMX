@@ -10,7 +10,7 @@ Group: `document\matrix`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Matio | [Help](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L62522) | Read and write MATLAB MAT arrays with explicit dimension and element-type information. |
+| Matio | [Help](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68943) | Read and write MATLAB MAT arrays with explicit dimension and element-type information. |
 
 ## Contents
 
@@ -27,13 +27,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 | `matvar`, `mat`, `index`, `name`, `fields`, `field_name`, `field_index`, `fieldname` | A MAT file, variable or selected cell/struct element. Select a field by name/index and a cell by index. |
 | `start`, `stride`, `edge`, `data`, `rank`, `dims`, `opt`, `compress` | Array shape and selection: start/stride/edge specifies per-axis origin, stride and element count. Class_type/data_type describes value class/representation; compress selects write compression. |
 
-- [`document\matrix\Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L63241)
+- [`document\matrix\Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L69796)
 
   Adds a field to a structure
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L63241):**
+  **Call shape [`Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L69796):**
 
   ```lm2
   document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
@@ -45,11 +45,11 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_62bdea1956fd1b3b).
 
-- [`document\matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L63312)
+- [`document\matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L69867)
 
   MAT variable functions
 
-  **Call shape [`Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L63312):**
+  **Call shape [`Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L69867):**
 
   ```lm2
   document\matrix\matio\Mat_VarCalloc()
@@ -61,7 +61,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_23f1404b2baccebe).
 
-- [`document\matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L62704)
+- [`document\matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L69290)
 
   Creates a MAT Variable with the given name and (optionally) data
 
@@ -82,7 +82,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L62704):**
+  **Call shape [`Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L69290):**
 
   ```lm2
   document\matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
@@ -94,13 +94,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_0bc89ff60791ba18).
 
-- [`document\matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L62788)
+- [`document\matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L69343)
 
   Creates a structure MATLAB variable with the given name and fields
 
   **Result:** Pointer to the new structure MATLAB variable on success, NULL on error
 
-  **Call shape [`Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L62788):**
+  **Call shape [`Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L69343):**
 
   ```lm2
   document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input_fields input_nfields)
@@ -112,13 +112,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_c3526c350f5e7f2a).
 
-- [`document\matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L62768)
+- [`document\matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L69323)
 
   Creates a structure MATLAB variable with the given name and fields
 
   **Result:** Pointer to the new structure MATLAB variable on success, NULL on error
 
-  **Call shape [`Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L62768):**
+  **Call shape [`Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L69323):**
 
   ```lm2
   document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims input_fields)
@@ -130,13 +130,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73592af256724ed5).
 
-- [`document\matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L63073)
+- [`document\matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L69628)
 
   Deletes a variable from a file
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L63073):**
+  **Call shape [`Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L69628):**
 
   ```lm2
   document\matrix\matio\Mat_VarDelete(input_mat input_name)
@@ -148,13 +148,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_237f5b0c5033445d).
 
-- [`document\matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L62895)
+- [`document\matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L69516)
 
   Duplicates a matvar_t structure
 
   **Result:** Pointer to the duplicated matvar_t structure.
 
-  **Call shape [`Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L62895):**
+  **Call shape [`Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L69516):**
 
   ```lm2
   document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
@@ -166,11 +166,11 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_7208cb418400d258).
 
-- [`document\matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L63360)
+- [`document\matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L70016)
 
   Frees all the allocated memory associated with the structure
 
-  **Call shape [`Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L63360):**
+  **Call shape [`Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L70016):**
 
   ```lm2
   document\matrix\matio\Mat_VarFree(input_matvar)
@@ -182,13 +182,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_d28005bff9ff7151).
 
-- [`document\matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L62908)
+- [`document\matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L69529)
 
   Returns a pointer to the Cell array at a specific index
 
   **Result:** Pointer to the Cell Array Field on success, NULL on error
 
-  **Call shape [`Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L62908):**
+  **Call shape [`Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L69529):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
@@ -200,13 +200,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_791506cf277c7a8a).
 
-- [`document\matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L62842)
+- [`document\matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L69479)
 
   Indexes a cell array
 
   **Result:** an array of pointers to the cells
 
-  **Call shape [`Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L62842):**
+  **Call shape [`Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L69479):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
@@ -218,13 +218,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_239ec5a73ac5ce57).
 
-- [`document\matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L62938)
+- [`document\matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L69559)
 
   Indexes a cell array
 
   **Result:** an array of pointers to the cells
 
-  **Call shape [`Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L62938):**
+  **Call shape [`Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L69559):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
@@ -236,13 +236,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_cd8ffccbfb291340).
 
-- [`document\matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L62619)
+- [`document\matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L69953)
 
   Returns the MCOS class name for an opaque/object variable
 
   **Result:** Class name string, or NULL if not an MCOS variable
 
-  **Call shape [`Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L62619):**
+  **Call shape [`Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L69953):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetClassName(input_matvar)
@@ -254,13 +254,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_04da0cb78b52aa8b).
 
-- [`document\matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L62641)
+- [`document\matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L69931)
 
   Returns the number of fields in a structure variable
 
   **Result:** Number of fields
 
-  **Call shape [`Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L62641):**
+  **Call shape [`Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L69931):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
@@ -272,13 +272,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_9c415487db8ccc25).
 
-- [`document\matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L62630)
+- [`document\matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L69920)
 
   Calculates the size of a matlab variable in bytes
 
   **Result:** size of the variable in bytes, or 0 on error
 
-  **Call shape [`Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L62630):**
+  **Call shape [`Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L69920):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetSize(input_matvar)
@@ -290,13 +290,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_566426dd470ad09a).
 
-- [`document\matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L62977)
+- [`document\matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L69598)
 
   Finds a field of a structure
 
   **Result:** Pointer to the Structure Field on success, NULL on error
 
-  **Call shape [`Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L62977):**
+  **Call shape [`Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L69598):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
@@ -308,13 +308,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_7a91f8e86d57b5b4).
 
-- [`document\matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L62993)
+- [`document\matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69614)
 
   Finds a field of a structure by the field's index
 
   **Result:** Pointer to the structure field on success, NULL on error
 
-  **Call shape [`Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L62993):**
+  **Call shape [`Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69614):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
@@ -326,13 +326,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_1d71c3566bddee65).
 
-- [`document\matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L62878)
+- [`document\matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69461)
 
   Finds a field of a structure by the field's name
 
   **Result:** Pointer to the structure field on success, NULL on error
 
-  **Call shape [`Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L62878):**
+  **Call shape [`Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69461):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
@@ -344,13 +344,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_f2d2e7cebbf0bc28).
 
-- [`document\matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L62608)
+- [`document\matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L69942)
 
   Returns the fieldnames of a structure variable
 
   **Result:** Array of fieldnames
 
-  **Call shape [`Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L62608):**
+  **Call shape [`Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L69942):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
@@ -362,13 +362,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_3f3a7e3d35995321).
 
-- [`document\matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L62862)
+- [`document\matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L69499)
 
   Indexes a structure
 
   **Result:** A new structure array with fields indexed from `matvar.`
 
-  **Call shape [`Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L62862):**
+  **Call shape [`Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L69499):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
@@ -380,13 +380,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_33d85b3493421b06).
 
-- [`document\matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L62958)
+- [`document\matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L69579)
 
   Indexes a structure
 
   **Result:** A new structure with fields indexed from matvar
 
-  **Call shape [`Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L62958):**
+  **Call shape [`Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L69579):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
@@ -398,11 +398,11 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_177def12c9bebcc3).
 
-- [`document\matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L62920)
+- [`document\matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L69541)
 
   Prints the variable information
 
-  **Call shape [`Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L62920):**
+  **Call shape [`Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L69541):**
 
   ```lm2
   document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
@@ -414,14 +414,14 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_e2d36f969794f612).
 
-- [`document\matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L63086)
+- [`document\matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L69641)
 
   Reads the variable with the given name from a MAT file
 
   **Result:** Pointer to the `matvar_t` structure containing the MAT
   variable information
 
-  **Call shape [`Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L63086):**
+  **Call shape [`Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L69641):**
 
   ```lm2
   document\matrix\matio\Mat_VarRead(input_mat input_name)
@@ -433,13 +433,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_bf36a80a4343004e).
 
-- [`document\matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L63191)
+- [`document\matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L69746)
 
   Reads MAT variable data from a file
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L63191):**
+  **Call shape [`Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L69746):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -451,13 +451,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_31f6e2ce10ae92fc).
 
-- [`document\matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L63133)
+- [`document\matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L69688)
 
   Reads all the data for a matlab variable
 
   **Result:** non-zero on error
 
-  **Call shape [`Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L63133):**
+  **Call shape [`Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L69688):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
@@ -469,13 +469,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_f90828da1c2361cb).
 
-- [`document\matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L63213)
+- [`document\matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L69768)
 
   Reads a subset of a MAT variable using a 1-D indexing
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L63213):**
+  **Call shape [`Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L69768):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -487,14 +487,14 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_9873043966bb4106).
 
-- [`document\matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L63094)
+- [`document\matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L69649)
 
   Reads the information of a variable with the given name from a MAT file
 
   **Result:** Pointer to the `matvar_t` structure containing the MAT
   variable information
 
-  **Call shape [`Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L63094):**
+  **Call shape [`Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L69649):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
@@ -506,14 +506,14 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_b00ed6a7aa741087).
 
-- [`document\matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L63342)
+- [`document\matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L69998)
 
   Reads the next variable in a MAT file
 
   **Result:** Pointer to the `matvar_t` structure containing the MAT
   variable information
 
-  **Call shape [`Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L63342):**
+  **Call shape [`Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L69998):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadNext(input_mat)
@@ -525,14 +525,14 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_220bffe162dc5319).
 
-- [`document\matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L63349)
+- [`document\matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L70005)
 
   Reads the information of the next variable in a MAT file
 
   **Result:** Pointer to the `matvar_t` structure containing the MAT
   variable information
 
-  **Call shape [`Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L63349):**
+  **Call shape [`Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L70005):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadNextInfo(input_mat)
@@ -544,14 +544,14 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a07a016d3b1b45d7).
 
-- [`document\matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L63110)
+- [`document\matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L69665)
 
   Reads the information of the next variable in a filtered MAT file
 
   **Result:** Pointer to the `matvar_t` structure containing the MAT
   variable information
 
-  **Call shape [`Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L63110):**
+  **Call shape [`Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L69665):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
@@ -563,14 +563,14 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_ffb737e24610a0ad).
 
-- [`document\matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L63119)
+- [`document\matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L69674)
 
   Reads the next variable in a filtered MAT file
 
   **Result:** Pointer to the `matvar_t` structure containing the MAT
   variable information
 
-  **Call shape [`Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L63119):**
+  **Call shape [`Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L69674):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
@@ -582,14 +582,14 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_66feeedd1079788b).
 
-- [`document\matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L63275)
+- [`document\matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L69830)
 
   Sets the element of the cell array at the specific index
 
   **Result:** Pointer to the previous cell element, or NULL if there was no
   previous cell element or error.
 
-  **Call shape [`Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L63275):**
+  **Call shape [`Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L69830):**
 
   ```lm2
   document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
@@ -601,13 +601,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_0af762344c187dc4).
 
-- [`document\matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L63293)
+- [`document\matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69848)
 
   Sets the structure field to the given variable
 
   **Result:** Pointer to the previous field (NULL if no previous field)
 
-  **Call shape [`Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L63293):**
+  **Call shape [`Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69848):**
 
   ```lm2
   document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
@@ -619,13 +619,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_2316a516b93fd30b).
 
-- [`document\matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L63259)
+- [`document\matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69814)
 
   Sets the structure field to the given variable
 
   **Result:** Pointer to the previous field (NULL if no previous field)
 
-  **Call shape [`Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L63259):**
+  **Call shape [`Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69814):**
 
   ```lm2
   document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
@@ -637,13 +637,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_910c71733fbca6f6).
 
-- [`document\matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L63150)
+- [`document\matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L69705)
 
   Writes the given MAT variable to a MAT file
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L63150):**
+  **Call shape [`Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L69705):**
 
   ```lm2
   document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
@@ -655,13 +655,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a687c0f2eaeb2bc7).
 
-- [`document\matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L63169)
+- [`document\matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L69724)
 
   Writes/appends the given MAT variable to a version 7.3 MAT file
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L63169):**
+  **Call shape [`Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L69724):**
 
   ```lm2
   document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
@@ -673,13 +673,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_f8f3ed7c2c0ac8c4).
 
-- [`document\matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L62810)
+- [`document\matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L69445)
 
   Writes the given data to the MAT variable
 
   **Result:** 1
 
-  **Call shape [`Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L62810):**
+  **Call shape [`Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L69445):**
 
   ```lm2
   document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -691,13 +691,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_dc8135c294f75046).
 
-- [`document\matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L62824)
+- [`document\matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L69423)
 
   Writes the given MAT variable to a MAT file
 
   **Result:** 1
 
-  **Call shape [`Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L62824):**
+  **Call shape [`Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L69423):**
 
   ```lm2
   document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
@@ -721,13 +721,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 | `rank`, `dims`, `index`, `matname`, `subs`, `mode`, `hdr_str`, `mat_file_ver` | File path/mode, header and MAT version. Rank/dims/index/subs converts linear and multidimensional indices; major/minor/release receives the library version. |
 | `format`, `varargs`, `level`, `prog_name`, `helpstr`, `log_func`, `verb`, `s` | A diagnostic-message format and values, output level and program name. Log_func supplies a custom MATIO message handler. |
 
-- [`document\matrix\Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L63009)
+- [`document\matrix\Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L69359)
 
   Other functions
 
   **Result:** Single (linear) subscript
 
-  **Call shape [`Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L63009):**
+  **Call shape [`Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L69359):**
 
   ```lm2
   document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
@@ -739,13 +739,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_4b7870784a51d670).
 
-- [`document\matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L63043)
+- [`document\matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L69393)
 
   Calculate a single subscript from a set of subscript values
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L63043):**
+  **Call shape [`Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L69393):**
 
   ```lm2
   document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
@@ -757,13 +757,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_1bb3065c6ee5943c).
 
-- [`document\matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L63025)
+- [`document\matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L69375)
 
   Calculate a set of subscript values from a single(linear) subscript
 
   **Result:** Array of dimension subscripts
 
-  **Call shape [`Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L63025):**
+  **Call shape [`Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L69375):**
 
   ```lm2
   document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
@@ -775,13 +775,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_8495062b4e612b53).
 
-- [`document\matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L63059)
+- [`document\matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L69409)
 
   Calculate a set of subscript values from a single(linear) subscript
 
   **Result:** Array of dimension subscripts
 
-  **Call shape [`Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L63059):**
+  **Call shape [`Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L69409):**
 
   ```lm2
   document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
@@ -793,13 +793,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_08e99f1257bce819).
 
-- [`document\matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L63324)
+- [`document\matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L69980)
 
   Closes an open Matlab MAT file
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L63324):**
+  **Call shape [`Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L69980):**
 
   ```lm2
   document\matrix\matio\Mat_Close(input_mat)
@@ -811,14 +811,14 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_970060d7a2afaa63).
 
-- [`document\matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L62721)
+- [`document\matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L69261)
 
   Create new Matlab MAT file
 
   **Result:** A pointer to the MAT file or NULL if it failed.  This is not a
   simple FILE * and should not be used as one.
 
-  **Call shape [`Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L62721):**
+  **Call shape [`Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L69261):**
 
   ```lm2
   document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
@@ -854,13 +854,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_726c9349a840d28c).
 
-- [`document\matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L63227)
+- [`document\matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L69782)
 
   Gets a list of the variables of a MAT file
 
   **Result:** Array of variable names
 
-  **Call shape [`Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L63227):**
+  **Call shape [`Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L69782):**
 
   ```lm2
   document\matrix\matio\Mat_GetDir(input_mat input_n)
@@ -872,13 +872,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_7aace6b0c4141e69).
 
-- [`document\matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L62567)
+- [`document\matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L69879)
 
   Gets the file access mode of the given MAT file
 
   **Result:** MAT file access mode
 
-  **Call shape [`Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L62567):**
+  **Call shape [`Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L69879):**
 
   ```lm2
   document\matrix\matio\Mat_GetFileAccessMode(input_mat)
@@ -890,13 +890,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_628668d4fc2e7f43).
 
-- [`document\matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L62589)
+- [`document\matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L69901)
 
   Gets the filename for the given MAT file
 
   **Result:** MAT filename
 
-  **Call shape [`Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L62589):**
+  **Call shape [`Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L69901):**
 
   ```lm2
   document\matrix\matio\Mat_GetFilename(input_mat)
@@ -908,13 +908,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_c40510c58bb2f1c4).
 
-- [`document\matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L62596)
+- [`document\matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L69908)
 
   Gets the header for the given MAT file
 
   **Result:** MAT header
 
-  **Call shape [`Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L62596):**
+  **Call shape [`Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L69908):**
 
   ```lm2
   document\matrix\matio\Mat_GetHeader(input_mat)
@@ -926,11 +926,11 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_5e27162d17a3dbe7).
 
-- [`document\matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L63375)
+- [`document\matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L69968)
 
   Library function
 
-  **Call shape [`Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L63375):**
+  **Call shape [`Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L69968):**
 
   ```lm2
   document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
@@ -942,13 +942,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_6e2028f0726b0831).
 
-- [`document\matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L62578)
+- [`document\matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L69890)
 
   Gets the version of the given MAT file
 
   **Result:** MAT file version
 
-  **Call shape [`Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L62578):**
+  **Call shape [`Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L69890):**
 
   ```lm2
   document\matrix\matio\Mat_GetVersion(input_mat)
@@ -960,7 +960,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_dac68f6e93d5db8a).
 
-- [`document\matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L62555)
+- [`document\matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L69094)
 
   Prints a helpstring to stdout and exits with status EXIT_SUCCESS (typically 0)
 
@@ -973,7 +973,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L62555):**
+  **Call shape [`Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L69094):**
 
   ```lm2
   document\matrix\matio\Mat_Help(input_helpstr)
@@ -985,11 +985,11 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_14a09d69a1866858).
 
-- [`document\matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L63303)
+- [`document\matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L69858)
 
   Closes the logging system
 
-  **Call shape [`Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L63303):**
+  **Call shape [`Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L69858):**
 
   ```lm2
   document\matrix\matio\Mat_LogClose()
@@ -1001,13 +1001,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_145845907154d34d).
 
-- [`document\matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L62544)
+- [`document\matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L69083)
 
   Initializes the logging system
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L62544):**
+  **Call shape [`Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L69083):**
 
   ```lm2
   document\matrix\matio\Mat_LogInit(input_prog_name)
@@ -1019,13 +1019,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_d8c13f6aae912530).
 
-- [`document\matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L62735)
+- [`document\matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L69244)
 
   Initializes the logging system
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L62735):**
+  **Call shape [`Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L69244):**
 
   ```lm2
   document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
@@ -1045,14 +1045,14 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_34106572540ce0cb).
 
-- [`document\matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L62750)
+- [`document\matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L69305)
 
   Opens an existing Matlab MAT file
 
   **Result:** A pointer to the MAT file or NULL if it failed.  This is not a
   simple FILE * and should not be used as one.
 
-  **Call shape [`Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L62750):**
+  **Call shape [`Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L69305):**
 
   ```lm2
   document\matrix\matio\Mat_Open(input_matname input_mode)
@@ -1064,13 +1064,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a87a9710926dc74f).
 
-- [`document\matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L63331)
+- [`document\matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L69987)
 
   Rewinds a Matlab MAT file to the first variable
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L63331):**
+  **Call shape [`Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L69987):**
 
   ```lm2
   document\matrix\matio\Mat_Rewind(input_mat)
@@ -1082,11 +1082,11 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_e4a0fd5db1f648b0).
 
-- [`document\matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L62663)
+- [`document\matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L69188)
 
   Set debug parameter
 
-  **Call shape [`Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L62663):**
+  **Call shape [`Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L69188):**
 
   ```lm2
   document\matrix\matio\Mat_SetDebug(input_d)
@@ -1098,11 +1098,11 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_455163f1ae540e99).
 
-- [`document\matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L62675)
+- [`document\matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L69200)
 
   io.c
 
-  **Call shape [`Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L62675):**
+  **Call shape [`Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L69200):**
 
   ```lm2
   document\matrix\matio\Mat_SetVerbose(input_verb input_s)
@@ -1114,13 +1114,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a48212b0db5c35bb).
 
-- [`document\matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L62532)
+- [`document\matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L69166)
 
   Calculate the size of MAT data types
 
   **Result:** size of the data type in bytes
 
-  **Call shape [`Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L62532):**
+  **Call shape [`Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L69166):**
 
   ```lm2
   document\matrix\matio\Mat_SizeOf(input_data_type)
@@ -1132,13 +1132,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_3ded817195ca9354).
 
-- [`document\matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L62653)
+- [`document\matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L69178)
 
   Returns the size of a Matlab Class
 
   **Result:** Size of the class
 
-  **Call shape [`Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L62653):**
+  **Call shape [`Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L69178):**
 
   ```lm2
   document\matrix\matio\Mat_SizeOfClass(input_class_type)
@@ -1177,9 +1177,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 Examples:
     usage:
         int: rank
-        c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: dims
-        c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: subs
-        return: c.lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc
+        const_int_ptr: dims
+        const_int_ptr: subs
+        return: document\matrix\matio\EXTERN_int
         run:
             return: document\matrix\Mat_CalcSingleSubscript(rank dims subs)
 ```
@@ -1194,6 +1194,6 @@ Native inputs of this example:
 
 The check expects the native result: `5`.
 
-[LMX example](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L54) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L69)
+[LMX example](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L55) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L70)
 
 Test execution status: `NOT_RUN`.

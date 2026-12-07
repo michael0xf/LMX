@@ -7,20 +7,24 @@
 
 | C-договор | Нативный тип в L2 | Что передаётся |
 |---|---|---|
-| `json_malloc_t` — typedef function pointer | `c.json_malloc_t` | Значение указателя на функцию |
-| `json_malloc_t *` | `@c.json_malloc_t` | Адрес ячейки с таким значением |
-| `json_malloc_t **` | `@@c.json_malloc_t` | Дополнительный уровень косвенности |
+| `json_malloc_t` — typedef function pointer | `document\json\jansson\json_malloc_t` | Значение указателя на функцию |
+| `json_malloc_t *` | `@document\json\jansson\json_malloc_t` | Адрес ячейки с таким значением |
+| `json_malloc_t **` | `@@document\json\jansson\json_malloc_t` | Дополнительный уровень косвенности |
 | Массив ячеек function pointer в параметре | Точный нативный тип с обычным C parameter adjustment | Адрес соответствующего элемента/массива с сохранёнными внутренними размерностями |
-| `typedef void F(int);` и параметр `F *` | `@c.F` | Указатель на функцию, поскольку `F` обозначает функцию |
+| `typedef void F(int);` и параметр `F *` | `@library\F`, где `library` — область описания `F` | Указатель на функцию, поскольку `F` обозначает функцию |
 
-Для сложных qualifiers и declarators именованный typedef выдаётся из
-[bindings/native/](../bindings/native/). Его исходный C-тип хранится в обычных
-LMX-данных. Выбор размера, выравнивания и calling convention остаётся за
-нативным заголовком и C-компилятором выбранного профиля.
+Библиотечный тип описывается обычными LMX-данными рядом с адаптерами;
+поле `cType` сохраняет исходный C-тип. За пределами области библиотеки
+используется полный путь описания, а каждый `@` сохраняет дополнительный
+уровень указателя. Общие типы берутся из [таблицы типов](../types/type_table.lmx).
+Для сложных квалификаторов и объявлений нативный typedef выдаётся из
+[bindings/native/](../bindings/native/). Выбор размера, выравнивания и
+соглашения вызова остаётся за нативным заголовком и C-компилятором
+выбранного профиля.
 
 ## Пример Jansson
 
-[Исходный getter](../../../third_party/lmx_c99_compact/vendor/jansson/src/memory.c)
+[Исходный getter](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/jansson/src/memory.c)
 записывает сохранённые function pointers по двум переданным адресам:
 
 ```c

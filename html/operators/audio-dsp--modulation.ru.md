@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L3835) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
+| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L4616) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
 
 <a id="purpose-modulation"></a>
 ## Модуляция и демодуляция
@@ -29,11 +29,11 @@
 | `_mod_index`, `_type`, `_suppressed_carrier` | Глубина и вид AM, признак подавленной несущей. |
 | `_x`, `_y`, `_m`, `_r`, `_s`, `_n` | Вещественное сообщение и комплексный радиосигнал; modulate преобразует сообщение в сигнал, demodulate — обратно. Блочная форма обрабатывает `_n` отсчётов. |
 
-- [`audio\dsp\ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L22716)
+- [`audio\dsp\ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L15144)
 
   создать object ampmodem _m: index модуляции
 
-  **Форма вызова [`ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L22716):**
+  **Форма вызова [`ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L15144):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_create(input__mod_index input__type input__suppressed_carrier)
@@ -45,11 +45,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_139486954512c78d).
 
-- [`audio\dsp\ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L12290)
+- [`audio\dsp\ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L10985)
 
   демодулировать один образец
 
-  **Форма вызова [`ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L12290):**
+  **Форма вызова [`ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L10985):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_demodulate(input__q input__y input__x)
@@ -61,11 +61,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4c13b5ccedf90001).
 
-- [`audio\dsp\ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L12322)
+- [`audio\dsp\ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L11019)
 
   демодулировать блок семплов
 
-  **Форма вызова [`ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L12322):**
+  **Форма вызова [`ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L11019):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_demodulate_block(input__q input__r input__n input__m)
@@ -77,11 +77,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_09ca18d94be0d631).
 
-- [`audio\dsp\ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4106)
+- [`audio\dsp\ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4953)
 
   уничтожить object ampmodem
 
-  **Форма вызова [`ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4106):**
+  **Форма вызова [`ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4953):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_destroy(input__q)
@@ -93,11 +93,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_281e4a0ccf8fd766).
 
-- [`audio\dsp\ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L4128)
+- [`audio\dsp\ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L4975)
 
   получить задержку от операции демодуляции
 
-  **Форма вызова [`ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L4128):**
+  **Форма вызова [`ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L4975):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_get_delay_demod(input__q)
@@ -109,11 +109,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b37a6f396596c8e9).
 
-- [`audio\dsp\ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L4134)
+- [`audio\dsp\ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L4981)
 
   получить задержку от операции модуляции
 
-  **Форма вызова [`ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L4134):**
+  **Форма вызова [`ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L4981):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_get_delay_mod(input__q)
@@ -125,11 +125,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_abf1ece6d24e7bbf).
 
-- [`audio\dsp\ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L12305)
+- [`audio\dsp\ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L10970)
 
   модулировать один сэмпл
 
-  **Форма вызова [`ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L12305):**
+  **Форма вызова [`ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L10970):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_modulate(input__q input__x input__y)
@@ -141,11 +141,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1b6ff0e259a0e182).
 
-- [`audio\dsp\ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L12339)
+- [`audio\dsp\ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L11002)
 
   модулировать блок сэмплов
 
-  **Форма вызова [`ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L12339):**
+  **Форма вызова [`ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L11002):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_modulate_block(input__q input__m input__n input__s)
@@ -157,11 +157,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_80a5fd5507f6e4c2).
 
-- [`audio\dsp\ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L4112)
+- [`audio\dsp\ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L4959)
 
   Распечатать внутренности object ampmodem
 
-  **Форма вызова [`ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L4112):**
+  **Форма вызова [`ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L4959):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_print(input__q)
@@ -173,11 +173,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fe0f4a891fe3bcbd).
 
-- [`audio\dsp\ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4118)
+- [`audio\dsp\ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4965)
 
   сбросить состояние object ampmodem
 
-  **Форма вызова [`ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4118):**
+  **Форма вызова [`ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4965):**
 
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_reset(input__q)
@@ -198,11 +198,11 @@
 | `_bps`, `_h`, `_k`, `_m`, `_beta`, `_type`, `_BT` | Битов на символ, индекс CPFSK, отсчётов на символ, задержка фильтра в символах, roll-off/форма импульса; `_BT` — bandwidth–time для MSK. |
 | `_s`, `_y` | Номер символа и буфер из `_k` отсчётов: модулятор записывает буфер, демодулятор читает его. |
 
-- [`audio\dsp\cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L4755)
+- [`audio\dsp\cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L5874)
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова [`cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L4755):**
+  **Форма вызова [`cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L5874):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_copy(input__q)
@@ -214,11 +214,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4f4902a0d0dc6b41).
 
-- [`audio\dsp\cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L27900)
+- [`audio\dsp\cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L26181)
 
   создать object демодулятора
 
-  **Форма вызова [`cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L27900):**
+  **Форма вызова [`cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L26181):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_create(input__bps input__h input__k input__m input__beta input__type)
@@ -230,11 +230,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_27c9c80170c06d99).
 
-- [`audio\dsp\cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L28691)
+- [`audio\dsp\cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L27150)
 
   создать object демодулятора для гауссовой манипуляции с минимальным сдвигом
 
-  **Форма вызова [`cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L28691):**
+  **Форма вызова [`cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L27150):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_create_gmsk(input__k input__m input__BT)
@@ -246,11 +246,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c935f9cfcfe21f53).
 
-- [`audio\dsp\cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30180)
+- [`audio\dsp\cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L32843)
 
   создать object демодулятора для манипуляции с минимальным сдвигом
 
-  **Форма вызова [`cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30180):**
+  **Форма вызова [`cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L32843):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_create_msk(input__k)
@@ -262,11 +262,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d33be1a9f9b12491).
 
-- [`audio\dsp\cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L13144)
+- [`audio\dsp\cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L11827)
 
   демодулировать array выборок, предполагая идеальное время
 
-  **Форма вызова [`cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L13144):**
+  **Форма вызова [`cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L11827):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_demodulate(input__q input__y)
@@ -278,11 +278,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9f3e3a499f10e5b9).
 
-- [`audio\dsp\cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4781)
+- [`audio\dsp\cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5900)
 
   Уничтожить object демодулятора, освободив всю внутреннюю memory
 
-  **Форма вызова [`cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4781):**
+  **Форма вызова [`cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5900):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_destroy(input__q)
@@ -294,11 +294,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_38e41cd66df0446c).
 
-- [`audio\dsp\cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L4765)
+- [`audio\dsp\cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5884)
 
   Получить parameter полосы пропускания демодулятора
 
-  **Форма вызова [`cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L4765):**
+  **Форма вызова [`cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5884):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_get_beta(input__q)
@@ -310,11 +310,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2d9b4ceed7cbc221).
 
-- [`audio\dsp\cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4809)
+- [`audio\dsp\cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5928)
 
   Получить количество bit демодулятора на символ
 
-  **Форма вызова [`cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4809):**
+  **Форма вызова [`cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5928):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_get_bits_per_symbol(input__q)
@@ -326,11 +326,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e668fef98039cb73).
 
-- [`audio\dsp\cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L4815)
+- [`audio\dsp\cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L5934)
 
   Получить задержку передачи демодулятора [символы]
 
-  **Форма вызова [`cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L4815):**
+  **Форма вызова [`cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L5934):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_get_delay(input__q)
@@ -342,11 +342,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_67782624d714f2ed).
 
-- [`audio\dsp\cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L4771)
+- [`audio\dsp\cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L5890)
 
   Получить index модуляции демодулятора
 
-  **Форма вызова [`cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L4771):**
+  **Форма вызова [`cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L5890):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_get_modulation_index(input__q)
@@ -358,11 +358,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_969ae99e8f8c75fd).
 
-- [`audio\dsp\cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4821)
+- [`audio\dsp\cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5940)
 
   Получить количество выборок демодулятора на символ
 
-  **Форма вызова [`cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4821):**
+  **Форма вызова [`cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5940):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_get_samples_per_symbol(input__q)
@@ -374,11 +374,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7784b651f64e4b30).
 
-- [`audio\dsp\cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L4787)
+- [`audio\dsp\cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L5906)
 
   Получить type фильтра демодулятора
 
-  **Форма вызова [`cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L4787):**
+  **Форма вызова [`cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L5906):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_get_type(input__q)
@@ -390,11 +390,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fd2d8ec9df8a8d54).
 
-- [`audio\dsp\cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L4793)
+- [`audio\dsp\cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L5912)
 
   Распечатать внутренние данные object демодулятора
 
-  **Форма вызова [`cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L4793):**
+  **Форма вызова [`cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L5912):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_print(input__q)
@@ -406,11 +406,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b768c5e332278db0).
 
-- [`audio\dsp\cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4799)
+- [`audio\dsp\cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5918)
 
   Сбросить внутреннее состояние object
 
-  **Форма вызова [`cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4799):**
+  **Форма вызова [`cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5918):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskdem_reset(input__q)
@@ -422,11 +422,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6958935199a92321).
 
-- [`audio\dsp\cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L4832)
+- [`audio\dsp\cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L5961)
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова [`cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L4832):**
+  **Форма вызова [`cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L5961):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_copy(input__q)
@@ -438,11 +438,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_58fd78e19f5716fc).
 
-- [`audio\dsp\cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L27920)
+- [`audio\dsp\cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L26201)
 
   создать object cpfskmod (частотный модулятор)
 
-  **Форма вызова [`cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L27920):**
+  **Форма вызова [`cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L26201):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_create(input__bps input__h input__k input__m input__beta input__type)
@@ -454,11 +454,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_dae47f687923641e).
 
-- [`audio\dsp\cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L28705)
+- [`audio\dsp\cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L27164)
 
   создать object модулятора для манипуляции с минимальным сдвигом Гаусса
 
-  **Форма вызова [`cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L28705):**
+  **Форма вызова [`cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L27164):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_create_gmsk(input__k input__m input__BT)
@@ -470,11 +470,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_87cb9075ffeac966).
 
-- [`audio\dsp\cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30190)
+- [`audio\dsp\cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L32853)
 
   создать object модулятора для манипуляции с минимальным сдвигом
 
-  **Форма вызова [`cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30190):**
+  **Форма вызова [`cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L32853):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_create_msk(input__k)
@@ -486,11 +486,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_05f47a21751bba6d).
 
-- [`audio\dsp\cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4858)
+- [`audio\dsp\cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5987)
 
   Уничтожить object модулятора, освободив всю выделенную memory.
 
-  **Форма вызова [`cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4858):**
+  **Форма вызова [`cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5987):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_destroy(input__q)
@@ -502,11 +502,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8e76e97f54fafde2).
 
-- [`audio\dsp\cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L4842)
+- [`audio\dsp\cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5971)
 
   Получить parameter полосы пропускания модулятора
 
-  **Форма вызова [`cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L4842):**
+  **Форма вызова [`cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5971):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_get_beta(input__q)
@@ -518,11 +518,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e70dc2693cbdbb81).
 
-- [`audio\dsp\cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4886)
+- [`audio\dsp\cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6015)
 
   Получить количество bit модулятора на символ
 
-  **Форма вызова [`cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4886):**
+  **Форма вызова [`cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6015):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_get_bits_per_symbol(input__q)
@@ -534,11 +534,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f4bf516c31305359).
 
-- [`audio\dsp\cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L4892)
+- [`audio\dsp\cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6021)
 
   Получить задержку фильтра модулятора [символы]
 
-  **Форма вызова [`cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L4892):**
+  **Форма вызова [`cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6021):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_get_delay(input__q)
@@ -550,11 +550,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d178a413be2620e2).
 
-- [`audio\dsp\cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L4848)
+- [`audio\dsp\cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L5977)
 
   Получить index модуляции модулятора
 
-  **Форма вызова [`cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L4848):**
+  **Форма вызова [`cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L5977):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_get_modulation_index(input__q)
@@ -566,11 +566,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9011bd0452021895).
 
-- [`audio\dsp\cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4898)
+- [`audio\dsp\cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6027)
 
   Получить количество выборок модулятора на символ
 
-  **Форма вызова [`cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4898):**
+  **Форма вызова [`cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6027):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_get_samples_per_symbol(input__q)
@@ -582,11 +582,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e5b4fdbf0442c6af).
 
-- [`audio\dsp\cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L4864)
+- [`audio\dsp\cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L5993)
 
   Получить type фильтра модулятора
 
-  **Форма вызова [`cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L4864):**
+  **Форма вызова [`cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L5993):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_get_type(input__q)
@@ -598,11 +598,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5c2f8d9054ee36e6).
 
-- [`audio\dsp\cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L13160)
+- [`audio\dsp\cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L11843)
 
   Модулируйте входной символ в серию выходных выборок, принимая во внимание текущее состояние внутреннего фильтра модулятора.
 
-  **Форма вызова [`cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L13160):**
+  **Форма вызова [`cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L11843):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_modulate(input__q input__s input__y)
@@ -614,11 +614,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f73ec413fdfb17cc).
 
-- [`audio\dsp\cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L4870)
+- [`audio\dsp\cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L5999)
 
   Распечатать статус модулятора на стандартный вывод
 
-  **Форма вызова [`cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L4870):**
+  **Форма вызова [`cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L5999):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_print(input__q)
@@ -630,11 +630,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_40c82a3188734eea).
 
-- [`audio\dsp\cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L4876)
+- [`audio\dsp\cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6005)
 
   Сброс внутреннего состояния object модулятора
 
-  **Форма вызова [`cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L4876):**
+  **Форма вызова [`cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6005):**
 
   ```lm2
   audio\dsp\liquid_dsp\cpfskmod_reset(input__q)
@@ -655,11 +655,11 @@
 | `_kf` | Коэффициент частотной девиации FM. |
 | `_m`, `_s`, `_r`, `_n` | Вещественное сообщение и комплексный сигнал; направление зависит от modulate/demodulate, блок содержит `_n` отсчётов. |
 
-- [`audio\dsp\freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L11546)
+- [`audio\dsp\freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L8494)
 
   Создайте object freqdem (демодулятор частоты)
 
-  **Форма вызова [`freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L11546):**
+  **Форма вызова [`freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L8494):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqdem_create(input__kf)
@@ -671,11 +671,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0dffa157386e035c).
 
-- [`audio\dsp\freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16595)
+- [`audio\dsp\freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L15448)
 
   Демодулируйте сложную входную выборку и получайте в результате действительное значение
 
-  **Форма вызова [`freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16595):**
+  **Форма вызова [`freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L15448):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqdem_demodulate(input__q input__r input__m)
@@ -687,11 +687,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a5d9f7726bb978e4).
 
-- [`audio\dsp\freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L16612)
+- [`audio\dsp\freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L15465)
 
   Демодулировать блок сэмплов
 
-  **Форма вызова [`freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L16612):**
+  **Форма вызова [`freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L15465):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqdem_demodulate_block(input__q input__r input__n input__m)
@@ -703,11 +703,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bac74f668d6cd215).
 
-- [`audio\dsp\freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6859)
+- [`audio\dsp\freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9134)
 
   Уничтожить частотный object
 
-  **Форма вызова [`freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6859):**
+  **Форма вызова [`freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9134):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqdem_destroy(input__q)
@@ -719,11 +719,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1eaf7090f3e0cf7a).
 
-- [`audio\dsp\freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L6865)
+- [`audio\dsp\freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L9141)
 
   Распечатать внутренние данные object freqdem
 
-  **Форма вызова [`freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L6865):**
+  **Форма вызова [`freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L9141):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqdem_print(input__q)
@@ -735,11 +735,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8e4d6576c3f7fbd8).
 
-- [`audio\dsp\freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L6871)
+- [`audio\dsp\freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9148)
 
   Сбросить внутреннее состояние object
 
-  **Форма вызова [`freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L6871):**
+  **Форма вызова [`freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9148):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqdem_reset(input__q)
@@ -751,11 +751,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c74bdcb6b15d7c08).
 
-- [`audio\dsp\freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L11556)
+- [`audio\dsp\freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L8504)
 
   Создайте object freqmod с определенным коэффициентом модуляции.
 
-  **Форма вызова [`freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L11556):**
+  **Форма вызова [`freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L8504):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqmod_create(input__kf)
@@ -767,11 +767,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_00122604a0e08ced).
 
-- [`audio\dsp\freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6882)
+- [`audio\dsp\freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9170)
 
   Уничтожить object freqmod, освободив всю внутреннюю memory.
 
-  **Форма вызова [`freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6882):**
+  **Форма вызова [`freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9170):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqmod_destroy(input__q)
@@ -783,11 +783,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0c24d46afce472de).
 
-- [`audio\dsp\freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16627)
+- [`audio\dsp\freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L15480)
 
   Модулируйте одиночную выборку, создавая одну выходную выборку в сложной основной полосе частот.
 
-  **Форма вызова [`freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16627):**
+  **Форма вызова [`freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L15480):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqmod_modulate(input__q input__m input__s)
@@ -799,11 +799,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3b5a012c76de1576).
 
-- [`audio\dsp\freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L16644)
+- [`audio\dsp\freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L15497)
 
   Модулировать блок семплов
 
-  **Форма вызова [`freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L16644):**
+  **Форма вызова [`freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L15497):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqmod_modulate_block(input__q input__m input__n input__s)
@@ -815,11 +815,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bf09c1ed929e972e).
 
-- [`audio\dsp\freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L6888)
+- [`audio\dsp\freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L9177)
 
   Распечатать внутренние данные object freqmod на стандартный вывод
 
-  **Форма вызова [`freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L6888):**
+  **Форма вызова [`freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L9177):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqmod_print(input__q)
@@ -831,11 +831,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_80620b9cf57ebf31).
 
-- [`audio\dsp\freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6894)
+- [`audio\dsp\freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L9184)
 
   Сбросить внутреннее состояние object
 
-  **Форма вызова [`freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6894):**
+  **Форма вызова [`freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L9184):**
 
   ```lm2
   audio\dsp\liquid_dsp\freqmod_reset(input__q)
@@ -858,11 +858,11 @@
 | `_header`, `_payload`, `_payload_len` | Байты заголовка, полезные данные и их длина в байтах для кадра. |
 | `_callback`, `_userdata` | Callback приёма кадра и пользовательские данные. |
 
-- [`audio\dsp\fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L6905)
+- [`audio\dsp\fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L9205)
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
-  **Форма вызова [`fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L6905):**
+  **Форма вызова [`fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L9205):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_copy(input__q)
@@ -874,11 +874,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_622cd088c85a8e05).
 
-- [`audio\dsp\fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L28761)
+- [`audio\dsp\fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L27220)
 
   создать object fskdem (демодулятор частоты)
 
-  **Форма вызова [`fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L28761):**
+  **Форма вызова [`fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L27220):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_create(input__m input__k input__bandwidth)
@@ -890,11 +890,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7925969c9f48e6d5).
 
-- [`audio\dsp\fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16657)
+- [`audio\dsp\fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L15510)
 
   демодулировать символ, предполагая идеальную синхронизацию символа
 
-  **Форма вызова [`fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16657):**
+  **Форма вызова [`fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L15510):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_demodulate(input__q input__buf)
@@ -906,11 +906,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_706f63ffdd3943c5).
 
-- [`audio\dsp\fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6925)
+- [`audio\dsp\fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9225)
 
   уничтожить object fskdem
 
-  **Форма вызова [`fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6925):**
+  **Форма вызова [`fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9225):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_destroy(input__q)
@@ -922,11 +922,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3dde1a1e7eea2bfd).
 
-- [`audio\dsp\fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L6915)
+- [`audio\dsp\fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L9215)
 
   получить ошибку частоты демодулятора
 
-  **Форма вызова [`fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L6915):**
+  **Форма вызова [`fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L9215):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_get_frequency_error(input__q)
@@ -938,11 +938,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3d0d80242dbb1349).
 
-- [`audio\dsp\fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L16672)
+- [`audio\dsp\fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L15525)
 
   получить энергию для определенного символа в определенном диапазоне
 
-  **Форма вызова [`fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L16672):**
+  **Форма вызова [`fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L15525):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_get_symbol_energy(input__q input__s input__range)
@@ -954,11 +954,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7a96ed6c912db063).
 
-- [`audio\dsp\fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L6931)
+- [`audio\dsp\fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L9231)
 
   распечатать внутренние данные object fskdem
 
-  **Форма вызова [`fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L6931):**
+  **Форма вызова [`fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L9231):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_print(input__q)
@@ -970,11 +970,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3591d130bdef4276).
 
-- [`audio\dsp\fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L6937)
+- [`audio\dsp\fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9237)
 
   Сбросить внутреннее состояние object
 
-  **Форма вызова [`fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L6937):**
+  **Форма вызова [`fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9237):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskdem_reset(input__q)
@@ -986,11 +986,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9df9fc4ae2551df3).
 
-- [`audio\dsp\fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16689)
+- [`audio\dsp\fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L15557)
 
   Сборка payload для рамы FSK
 
-  **Форма вызова [`fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16689):**
+  **Форма вызова [`fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L15557):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_assemble(input__q input__header input__payload input__payload_len)
@@ -1012,11 +1012,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_59ff1994caa455be).
 
-- [`audio\dsp\fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6948)
+- [`audio\dsp\fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9258)
 
   Уничтожить генератор frame FSK, освободив всю внутреннюю memory.
 
-  **Форма вызова [`fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6948):**
+  **Форма вызова [`fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9258):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_destroy(input__q)
@@ -1028,11 +1028,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_750b09b06ca5fc38).
 
-- [`audio\dsp\fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6970)
+- [`audio\dsp\fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L9280)
 
   Получить длину собранной рамы (количество образцов)
 
-  **Форма вызова [`fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6970):**
+  **Форма вызова [`fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L9280):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_getframelen(input__q)
@@ -1044,11 +1044,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0401516ed6cbcebc).
 
-- [`audio\dsp\fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L6954)
+- [`audio\dsp\fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L9264)
 
   Распечатайте внутренние данные генератора frame FSK на стандартный вывод
 
-  **Форма вызова [`fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L6954):**
+  **Форма вызова [`fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L9264):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_print(input__q)
@@ -1060,11 +1060,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1aacaaf67c9c1ae7).
 
-- [`audio\dsp\fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6960)
+- [`audio\dsp\fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L9270)
 
   Сброс генератора frame FSK
 
-  **Форма вызова [`fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6960):**
+  **Форма вызова [`fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L9270):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_reset(input__q)
@@ -1076,11 +1076,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_61940779ed1d3e6e).
 
-- [`audio\dsp\fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16704)
+- [`audio\dsp\fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L15540)
 
   Записать блок выборок в output buffer
 
-  **Форма вызова [`fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16704):**
+  **Форма вызова [`fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L15540):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_write_samples(input__q input__buf input__buf_len)
@@ -1092,11 +1092,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_38c78fbfe551f158).
 
-- [`audio\dsp\fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16568)
+- [`audio\dsp\fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15421)
 
   Создать синхронизатор frame M-FSK.
 
-  **Форма вызова [`fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16568):**
+  **Форма вызова [`fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15421):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_create(input__callback input__userdata)
@@ -1108,11 +1108,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1058dee517dd5ef2).
 
-- [`audio\dsp\fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6981)
+- [`audio\dsp\fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L9301)
 
   Отключить отладку для object синхронизатора frame.
 
-  **Форма вызова [`fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6981):**
+  **Форма вызова [`fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L9301):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_debug_disable(input__q)
@@ -1124,11 +1124,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9e3118e2e03fd62b).
 
-- [`audio\dsp\fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6987)
+- [`audio\dsp\fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L9307)
 
   Включить отладку для object синхронизатора frame
 
-  **Форма вызова [`fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6987):**
+  **Форма вызова [`fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L9307):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_debug_enable(input__q)
@@ -1140,11 +1140,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_41ccb125be18de6b).
 
-- [`audio\dsp\fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L16730)
+- [`audio\dsp\fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L15570)
 
   Экспортировать отладочную информацию для object синхронизатора frame в файл.
 
-  **Форма вызова [`fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L16730):**
+  **Форма вызова [`fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L15570):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_debug_export(input__q input__filename)
@@ -1156,11 +1156,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_76b2cca2f678b4c2).
 
-- [`audio\dsp\fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6993)
+- [`audio\dsp\fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9313)
 
   Уничтожить object синхронизатора frame, освободив всю внутреннюю memory.
 
-  **Форма вызова [`fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6993):**
+  **Форма вызова [`fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9313):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_destroy(input__q)
@@ -1172,11 +1172,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_33e1b24d9239cfd6).
 
-- [`audio\dsp\fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16717)
+- [`audio\dsp\fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L15583)
 
   Запустите синхронизатор frame на одной входной выборке
 
-  **Форма вызова [`fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16717):**
+  **Форма вызова [`fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L15583):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_execute(input__q input__x)
@@ -1188,11 +1188,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7712dd272a683a2f).
 
-- [`audio\dsp\fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16745)
+- [`audio\dsp\fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15598)
 
   Запустите синхронизатор frame на блоке выборок
 
-  **Форма вызова [`fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16745):**
+  **Форма вызова [`fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15598):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_execute_block(input__q input__buf input__buf_len)
@@ -1204,11 +1204,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bec6104d83ef0b41).
 
-- [`audio\dsp\fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6999)
+- [`audio\dsp\fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L9319)
 
   Распечатать синхронизатор frame на стандартный вывод
 
-  **Форма вызова [`fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6999):**
+  **Форма вызова [`fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L9319):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_print(input__q)
@@ -1220,11 +1220,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_43f323c882eaf471).
 
-- [`audio\dsp\fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7005)
+- [`audio\dsp\fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L9325)
 
   Сброс кадрового синхронизатора FSK
 
-  **Форма вызова [`fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7005):**
+  **Форма вызова [`fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L9325):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_reset(input__q)
@@ -1236,11 +1236,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_886c5149d9c1038b).
 
-- [`audio\dsp\fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L7016)
+- [`audio\dsp\fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L9346)
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
-  **Форма вызова [`fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L7016):**
+  **Форма вызова [`fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L9346):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskmod_copy(input__q)
@@ -1252,11 +1252,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a5eda874121e240a).
 
-- [`audio\dsp\fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L28775)
+- [`audio\dsp\fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L27234)
 
   Создать object fskmod (частотный модулятор)
 
-  **Форма вызова [`fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L28775):**
+  **Форма вызова [`fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L27234):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskmod_create(input__m input__k input__bandwidth)
@@ -1268,11 +1268,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f5e58f017237de78).
 
-- [`audio\dsp\fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7026)
+- [`audio\dsp\fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9356)
 
   Уничтожить object fskmod
 
-  **Форма вызова [`fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7026):**
+  **Форма вызова [`fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9356):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskmod_destroy(input__q)
@@ -1284,11 +1284,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_58821b269629ce29).
 
-- [`audio\dsp\fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16760)
+- [`audio\dsp\fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L15613)
 
   Модулируйте один входной образец в output buffer
 
-  **Форма вызова [`fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16760):**
+  **Форма вызова [`fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L15613):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskmod_modulate(input__q input__s input__buf)
@@ -1300,11 +1300,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fc3d8b72a9fe1f08).
 
-- [`audio\dsp\fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L7032)
+- [`audio\dsp\fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L9362)
 
   Распечатать внутренние данные object fskmod на стандартный вывод
 
-  **Форма вызова [`fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L7032):**
+  **Форма вызова [`fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L9362):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskmod_print(input__q)
@@ -1316,11 +1316,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ff2a5c1cdb0eb7a0).
 
-- [`audio\dsp\fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L7038)
+- [`audio\dsp\fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L9368)
 
   Сбросить внутреннее состояние object
 
-  **Форма вызова [`fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L7038):**
+  **Форма вызова [`fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L9368):**
 
   ```lm2
   audio\dsp\liquid_dsp\fskmod_reset(input__q)
@@ -1343,11 +1343,11 @@
 | `_header`, `_payload`, `_payload_len`, `_check`, `_fec0`, `_fec1` | Заголовок, полезные байты, их длина, проверка целостности и два уровня FEC. |
 | `_callback`, `_userdata` | Callback принятого кадра и пользовательские данные. |
 
-- [`audio\dsp\gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L7072)
+- [`audio\dsp\gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L9432)
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
-  **Форма вызова [`gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L7072):**
+  **Форма вызова [`gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L9432):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_copy(input__q)
@@ -1359,11 +1359,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_eea7e3f1e55aa7c3).
 
-- [`audio\dsp\gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L28719)
+- [`audio\dsp\gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L27178)
 
   создать object gmskdem
 
-  **Форма вызова [`gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L28719):**
+  **Форма вызова [`gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L27178):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_create(input__k input__m input__BT)
@@ -1375,11 +1375,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d846fb764d2ed775).
 
-- [`audio\dsp\gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16885)
+- [`audio\dsp\gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L15738)
 
   демодулировать символ, предполагая идеальную синхронизацию символа. _buf : buffer входной выборки, [размер: _k x 1]
 
-  **Форма вызова [`gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16885):**
+  **Форма вызова [`gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L15738):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_demodulate(input__q input__y input__sym)
@@ -1391,11 +1391,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_012e177dcf62245e).
 
-- [`audio\dsp\gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7082)
+- [`audio\dsp\gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9442)
 
   Уничтожить демодулятор, освободив всю внутреннюю memory.
 
-  **Форма вызова [`gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7082):**
+  **Форма вызова [`gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9442):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_destroy(input__q)
@@ -1407,11 +1407,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_065cde7b6308709d).
 
-- [`audio\dsp\gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L7088)
+- [`audio\dsp\gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L9448)
 
   Распечатать object демодулятора на стандартный вывод
 
-  **Форма вызова [`gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L7088):**
+  **Форма вызова [`gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L9448):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_print(input__q)
@@ -1423,11 +1423,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e1c836cf972355ed).
 
-- [`audio\dsp\gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L7094)
+- [`audio\dsp\gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9454)
 
   Сброс внутреннего состояния object демодулятора
 
-  **Форма вызова [`gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L7094):**
+  **Форма вызова [`gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9454):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_reset(input__q)
@@ -1439,11 +1439,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_526a8f895980b13b).
 
-- [`audio\dsp\gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L16870)
+- [`audio\dsp\gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L15723)
 
   Установите полосу частот выравнивания демодулятора
 
-  **Форма вызова [`gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L16870):**
+  **Форма вызова [`gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L15723):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_set_eq_bw(input__q input__bw)
@@ -1455,11 +1455,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_db4ae6cb40212a90).
 
-- [`audio\dsp\gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16908)
+- [`audio\dsp\gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L15761)
 
   собрать раму
 
-  **Форма вызова [`gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16908):**
+  **Форма вызова [`gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L15761):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_assemble(input__q input__header input__payload input__payload_len input__check input__fec0 input__fec1)
@@ -1471,11 +1471,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f0799bb3715d2fca).
 
-- [`audio\dsp\gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L16960)
+- [`audio\dsp\gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L15813)
 
   собрать frame по умолчанию с payload определенного размера
 
-  **Форма вызова [`gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L16960):**
+  **Форма вызова [`gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L15813):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_assemble_default(input__q input__payload_len)
@@ -1497,11 +1497,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0f3abeb49679e027).
 
-- [`audio\dsp\gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L28733)
+- [`audio\dsp\gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L27192)
 
   создать генератор frame GMSK с определенными parameter
 
-  **Форма вызова [`gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L28733):**
+  **Форма вызова [`gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L27192):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_create_set(input__k input__m input__BT)
@@ -1513,11 +1513,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ac0aaa6ba580a1d7).
 
-- [`audio\dsp\gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7105)
+- [`audio\dsp\gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9475)
 
   уничтожить object gmskframegen
 
-  **Форма вызова [`gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7105):**
+  **Форма вызова [`gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9475):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_destroy(input__q)
@@ -1529,11 +1529,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_70fb6f93e7dc9835).
 
-- [`audio\dsp\gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L7133)
+- [`audio\dsp\gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L9503)
 
   получить длину frame (количество выборок)
 
-  **Форма вызова [`gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L7133):**
+  **Форма вызова [`gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L9503):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_getframelen(input__q)
@@ -1545,11 +1545,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f204da8518f14a33).
 
-- [`audio\dsp\gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L7111)
+- [`audio\dsp\gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L9481)
 
   рама собрана?
 
-  **Форма вызова [`gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L7111):**
+  **Форма вызова [`gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L9481):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_is_assembled(input__q)
@@ -1561,11 +1561,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0c2562a74acaf294).
 
-- [`audio\dsp\gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L7117)
+- [`audio\dsp\gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L9487)
 
   Распечатать внутренние данные object gmskframegen
 
-  **Форма вызова [`gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L7117):**
+  **Форма вызова [`gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L9487):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_print(input__q)
@@ -1577,11 +1577,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_33f7985eda517d61).
 
-- [`audio\dsp\gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L7123)
+- [`audio\dsp\gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L9493)
 
   сбросить object генератора frame
 
-  **Форма вызова [`gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L7123):**
+  **Форма вызова [`gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L9493):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_reset(input__q)
@@ -1593,9 +1593,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e1b2148ec1f6818c).
 
-- [`audio\dsp\gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16948)
+- [`audio\dsp\gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15801)
 
-  **Форма вызова [`gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16948):**
+  **Форма вызова [`gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15801):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_set_header_len(input__q input__len)
@@ -1607,11 +1607,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_81512ca5844a9ef6).
 
-- [`audio\dsp\gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L16936)
+- [`audio\dsp\gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L15789)
 
   напишите образцы собранного каркаса
 
-  **Форма вызова [`gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L16936):**
+  **Форма вызова [`gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L15789):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_write(input__q input__buf input__buf_len)
@@ -1623,11 +1623,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3399d03ad817588e).
 
-- [`audio\dsp\gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16921)
+- [`audio\dsp\gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L15774)
 
   напишите образцы собранного каркаса
 
-  **Форма вызова [`gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16921):**
+  **Форма вызова [`gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L15774):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_write_samples(input__q input__buf)
@@ -1639,11 +1639,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5106bbbb897c457c).
 
-- [`audio\dsp\gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16580)
+- [`audio\dsp\gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15433)
 
   создать синхронизатор frame GMSK с parameter по умолчанию (k=2, m=3, BT=0.5)
 
-  **Форма вызова [`gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16580):**
+  **Форма вызова [`gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15433):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_create(input__callback input__userdata)
@@ -1655,11 +1655,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7aedd216866501e8).
 
-- [`audio\dsp\gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L28794)
+- [`audio\dsp\gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L27489)
 
   создать синхронизатор frame GMSK
 
-  **Форма вызова [`gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L28794):**
+  **Форма вызова [`gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L27489):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_create_set(input__k input__m input__BT input__callback input__userdata)
@@ -1671,11 +1671,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_21cb6a1f4e79938e).
 
-- [`audio\dsp\gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L7154)
+- [`audio\dsp\gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L9534)
 
   устарел
 
-  **Форма вызова [`gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L7154):**
+  **Форма вызова [`gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L9534):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_debug_disable(input__q)
@@ -1687,11 +1687,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_da135845217696d8).
 
-- [`audio\dsp\gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L7160)
+- [`audio\dsp\gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L9540)
 
   method отладки
 
-  **Форма вызова [`gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L7160):**
+  **Форма вызова [`gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L9540):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_debug_enable(input__q)
@@ -1703,11 +1703,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6b6729ad14dc86ca).
 
-- [`audio\dsp\gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16973)
+- [`audio\dsp\gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L15826)
 
   устарел
 
-  **Форма вызова [`gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16973):**
+  **Форма вызова [`gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L15826):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_debug_print(input__q input__filename)
@@ -1719,11 +1719,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0f6a51d5e1e13d27).
 
-- [`audio\dsp\gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7166)
+- [`audio\dsp\gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9546)
 
   уничтожить object синхронизатора frame, освободив всю внутреннюю memory
 
-  **Форма вызова [`gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7166):**
+  **Форма вызова [`gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9546):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_destroy(input__q)
@@ -1735,9 +1735,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6c0f1489aba3a570).
 
-- [`audio\dsp\gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16987)
+- [`audio\dsp\gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L15840)
 
-  **Форма вызова [`gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16987):**
+  **Форма вызова [`gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L15840):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_execute(input__q input__x input__n)
@@ -1749,11 +1749,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0c956ac51f023f89).
 
-- [`audio\dsp\gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7144)
+- [`audio\dsp\gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9524)
 
   получить статистику данных frame
 
-  **Форма вызова [`gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7144):**
+  **Форма вызова [`gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9524):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_get_framedatastats(input__q)
@@ -1765,9 +1765,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5eca6a9372a7e2c1).
 
-- [`audio\dsp\gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L7171)
+- [`audio\dsp\gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L9551)
 
-  **Форма вызова [`gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L7171):**
+  **Форма вызова [`gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L9551):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_is_frame_open(input__q)
@@ -1779,11 +1779,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_97647a3b7ebbd1fa).
 
-- [`audio\dsp\gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L7177)
+- [`audio\dsp\gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L9557)
 
   распечатать внутренности object синхронизатора frame
 
-  **Форма вызова [`gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L7177):**
+  **Форма вызова [`gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L9557):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_print(input__q)
@@ -1795,11 +1795,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6716143921496b60).
 
-- [`audio\dsp\gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7183)
+- [`audio\dsp\gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L9563)
 
   сбросить object синхронизатора frame
 
-  **Форма вызова [`gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7183):**
+  **Форма вызова [`gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L9563):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_reset(input__q)
@@ -1811,11 +1811,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_68b1f952f3d55744).
 
-- [`audio\dsp\gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7189)
+- [`audio\dsp\gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9569)
 
   статистика данных frame
 
-  **Форма вызова [`gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7189):**
+  **Форма вызова [`gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9569):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_reset_framedatastats(input__q)
@@ -1827,9 +1827,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_588880cf1ee096f6).
 
-- [`audio\dsp\gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16999)
+- [`audio\dsp\gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15852)
 
-  **Форма вызова [`gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16999):**
+  **Форма вызова [`gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15852):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_set_header_len(input__q input__len)
@@ -1841,11 +1841,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_01bcb10392cc6ea9).
 
-- [`audio\dsp\gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L7200)
+- [`audio\dsp\gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L9590)
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
-  **Форма вызова [`gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L7200):**
+  **Форма вызова [`gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L9590):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskmod_copy(input__q)
@@ -1857,11 +1857,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e431f1d2414b08ed).
 
-- [`audio\dsp\gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L28747)
+- [`audio\dsp\gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L27206)
 
   Создать object gmskmod
 
-  **Форма вызова [`gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L28747):**
+  **Форма вызова [`gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L27206):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskmod_create(input__k input__m input__BT)
@@ -1873,11 +1873,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_60a9a9951fd2476c).
 
-- [`audio\dsp\gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7210)
+- [`audio\dsp\gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9600)
 
   Уничтожить модулятор, освободив всю внутреннюю memory.
 
-  **Форма вызова [`gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7210):**
+  **Форма вызова [`gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9600):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskmod_destroy(input__q)
@@ -1889,11 +1889,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8fc51da3a7ce5616).
 
-- [`audio\dsp\gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L17014)
+- [`audio\dsp\gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L15867)
 
   Модулируйте один семпл в output buffer
 
-  **Форма вызова [`gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L17014):**
+  **Форма вызова [`gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L15867):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskmod_modulate(input__q input__sym input__buf)
@@ -1905,11 +1905,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_63f0a797e52cf8a2).
 
-- [`audio\dsp\gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L7216)
+- [`audio\dsp\gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L9606)
 
   Распечатать object модулятора на стандартный вывод
 
-  **Форма вызова [`gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L7216):**
+  **Форма вызова [`gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L9606):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskmod_print(input__q)
@@ -1921,11 +1921,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0e7897ee0e70e9e0).
 
-- [`audio\dsp\gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L7222)
+- [`audio\dsp\gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L9612)
 
   Сбросить внутреннее состояние object модулятора
 
-  **Форма вызова [`gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L7222):**
+  **Форма вызова [`gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L9612):**
 
   ```lm2
   audio\dsp\liquid_dsp\gmskmod_reset(input__q)
@@ -1947,9 +1947,9 @@
 | `_s`, `_x`, `_y` | Целочисленный номер символа и комплексный отсчёт: modulate создаёт отсчёт, demodulate восстанавливает номер. |
 | `_soft_bits`, `_x_hat` | Мягкие решения по битам и оценка ближайшей точки созвездия. |
 
-- [`audio\dsp\liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L8159)
+- [`audio\dsp\liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L28373)
 
-  **Форма вызова [`liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L8159):**
+  **Форма вызова [`liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L28373):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_modem_is_apsk(input__ms)
@@ -1961,9 +1961,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d24aafb8d3c6848d).
 
-- [`audio\dsp\liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L8164)
+- [`audio\dsp\liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L28378)
 
-  **Форма вызова [`liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L8164):**
+  **Форма вызова [`liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L28378):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_modem_is_ask(input__ms)
@@ -1975,9 +1975,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_342a8e661d3c74ff).
 
-- [`audio\dsp\liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L8169)
+- [`audio\dsp\liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L28383)
 
-  **Форма вызова [`liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L8169):**
+  **Форма вызова [`liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L28383):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_modem_is_dpsk(input__ms)
@@ -1989,11 +1989,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7cf18222d4440b7e).
 
-- [`audio\dsp\liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L8175)
+- [`audio\dsp\liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L28389)
 
   запросить основные type модуляции
 
-  **Форма вызова [`liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L8175):**
+  **Форма вызова [`liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L28389):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_modem_is_psk(input__ms)
@@ -2005,9 +2005,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d52bd1f818c3b6eb).
 
-- [`audio\dsp\liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L8180)
+- [`audio\dsp\liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L28394)
 
-  **Форма вызова [`liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L8180):**
+  **Форма вызова [`liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L28394):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_modem_is_qam(input__ms)
@@ -2029,11 +2029,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_77bf02802b8b9abe).
 
-- [`audio\dsp\modem_create`](../../docs/core_catalog/bindings/audio.lm2#L8191)
+- [`audio\dsp\modem_create`](../../docs/core_catalog/bindings/audio.lm2#L28405)
 
   object линейного модулятора/демодулятора (модема) FIXME: необходимо указать pointer модема и modemcf на одну и ту же структуру typedef struct MODEM(_s) * MODEM(); Создайте object цифрового модема с определенной схемой.
 
-  **Форма вызова [`modem_create`](../../docs/core_catalog/bindings/audio.lm2#L8191):**
+  **Форма вызова [`modem_create`](../../docs/core_catalog/bindings/audio.lm2#L28405):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_create(input__scheme)
@@ -2045,11 +2045,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_501f80ed3116228c).
 
-- [`audio\dsp\modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L24594)
+- [`audio\dsp\modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L22335)
 
   Создайте object линейного цифрового модема с произвольными точками созвездия, заданными внешней таблицей символов. Точки выборки предоставляются в виде сложных пар float и при необходимости преобразуются внутри страны.
 
-  **Форма вызова [`modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L24594):**
+  **Форма вызова [`modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L22335):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_create_arbitrary(input__table input__M)
@@ -2061,11 +2061,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_90869a3fbfbde8db).
 
-- [`audio\dsp\modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L18711)
+- [`audio\dsp\modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17838)
 
   Демодулируйте входную выборку и обеспечьте оценку максимального правдоподобия символа, который бы ее сгенерировал. Выходные данные представляют собой значение жесткого решения для входной выборки. Это эффективно достигается за счет использования преимуществ симметрии большинства type модуляции. Например, квадратурная и прямоугольная квадратурная амплитудная модуляция с кодированием Грея может использовать поиск пополам независимо от синфазного и квадратурного каналов. Однако схемы произвольной модуляции относительно медленны для больших type модуляции, поскольку демодулятор должен вычислить расстояние между полученной выборкой и всеми возможными символами, чтобы получить оптимальный символ.
 
-  **Форма вызова [`modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L18711):**
+  **Форма вызова [`modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17838):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_demodulate(input__q input__x input__s)
@@ -2077,11 +2077,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_467b1f29062f8975).
 
-- [`audio\dsp\modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L18693)
+- [`audio\dsp\modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L17856)
 
   Демодулируйте входную выборку и предоставьте (приблизительный) логарифмический коэффициент правдоподобия (LLR, мягкие bit) в качестве выходных данных. Подобно method демодуляции с жестким решением, он эффективно вычисляется для большинства type модуляции.
 
-  **Форма вызова [`modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L18693):**
+  **Форма вызова [`modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L17856):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_demodulate_soft(input__q input__x input__s input__soft_bits)
@@ -2093,11 +2093,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_21b7cd0b374f6266).
 
-- [`audio\dsp\modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8044)
+- [`audio\dsp\modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28228)
 
   Уничтожить object модема, освободив всю выделенную memory.
 
-  **Форма вызова [`modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8044):**
+  **Форма вызова [`modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28228):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_destroy(input__q)
@@ -2109,11 +2109,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_465f79a034fa581a).
 
-- [`audio\dsp\modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L8073)
+- [`audio\dsp\modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L28267)
 
   Получить количество bit на символ (bit/с) object модема
 
-  **Форма вызова [`modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L8073):**
+  **Форма вызова [`modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L28267):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_get_bps(input__q)
@@ -2125,11 +2125,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a821eb9b41dec5bd).
 
-- [`audio\dsp\modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L8028)
+- [`audio\dsp\modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L28212)
 
   Получите величину вектора ошибок демодулятора
 
-  **Форма вызова [`modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L8028):**
+  **Форма вызова [`modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L28212):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_get_demodulator_evm(input__q)
@@ -2141,11 +2141,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5090fc03d6a72edd).
 
-- [`audio\dsp\modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L8034)
+- [`audio\dsp\modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L28218)
 
   Получить фазовую ошибку демодулятора
 
-  **Форма вызова [`modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L8034):**
+  **Форма вызова [`modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L28218):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_get_demodulator_phase_error(input__q)
@@ -2157,11 +2157,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7aa78a2832133a0d).
 
-- [`audio\dsp\modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L18737)
+- [`audio\dsp\modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L17882)
 
   Получите предполагаемую выборку передачи демодулятора
 
-  **Форма вызова [`modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L18737):**
+  **Форма вызова [`modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L17882):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_get_demodulator_sample(input__q input__x_hat)
@@ -2173,11 +2173,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f4688b16d6707063).
 
-- [`audio\dsp\modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L8018)
+- [`audio\dsp\modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L28251)
 
   Получить схему модуляции модемного object
 
-  **Форма вызова [`modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L8018):**
+  **Форма вызова [`modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L28251):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_get_scheme(input__q)
@@ -2189,11 +2189,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_49f5783098ffafa6).
 
-- [`audio\dsp\modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L18752)
+- [`audio\dsp\modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L17897)
 
   Модулируйте входной символ (bit) и генерируйте выходную комплексную выборку
 
-  **Форма вызова [`modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L18752):**
+  **Форма вызова [`modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L17897):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_modulate(input__q input__s input__y)
@@ -2205,11 +2205,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_aff1eeada5c50392).
 
-- [`audio\dsp\modem_print`](../../docs/core_catalog/bindings/audio.lm2#L8050)
+- [`audio\dsp\modem_print`](../../docs/core_catalog/bindings/audio.lm2#L28234)
 
   Распечатать статус модема на стандартный вывод
 
-  **Форма вызова [`modem_print`](../../docs/core_catalog/bindings/audio.lm2#L8050):**
+  **Форма вызова [`modem_print`](../../docs/core_catalog/bindings/audio.lm2#L28234):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_print(input__q)
@@ -2221,11 +2221,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4c82f05011a439d2).
 
-- [`audio\dsp\modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18724)
+- [`audio\dsp\modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L17869)
 
   Воссоздать схему модуляции, перераспределяя memory по мере необходимости.
 
-  **Форма вызова [`modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18724):**
+  **Форма вызова [`modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L17869):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_recreate(input__q input__scheme)
@@ -2237,11 +2237,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_641a4190453d0cf3).
 
-- [`audio\dsp\modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8057)
+- [`audio\dsp\modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L28241)
 
   Сброс внутреннего состояния модемного object; обратите внимание, что это актуально только для type модуляции, которые сохраняют внутреннее состояние, таких как LIQUID_MODEM_DPSK4, поскольку большинство type линейной модуляции не имеют состояния.
 
-  **Форма вызова [`modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8057):**
+  **Форма вызова [`modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L28241):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_reset(input__q)
@@ -2253,11 +2253,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9d01ab6582b620db).
 
-- [`audio\dsp\modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8084)
+- [`audio\dsp\modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28288)
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова [`modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8084):**
+  **Форма вызова [`modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28288):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_copy(input__q)
@@ -2269,11 +2269,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_092d0f6edb0b93b9).
 
-- [`audio\dsp\modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L8202)
+- [`audio\dsp\modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28416)
 
   object линейного модулятора/демодулятора (модема) FIXME: необходимо указать pointer модема и modemcf на одну и ту же структуру typedef struct MODEM(_s) * MODEM(); Создайте object цифрового модема с определенной схемой.
 
-  **Форма вызова [`modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L8202):**
+  **Форма вызова [`modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28416):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_create(input__scheme)
@@ -2285,11 +2285,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8081a0747d7f5a56).
 
-- [`audio\dsp\modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L24607)
+- [`audio\dsp\modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L22348)
 
   Создайте object линейного цифрового модема с произвольными точками созвездия, заданными внешней таблицей символов. Точки выборки предоставляются в виде сложных пар float и при необходимости преобразуются внутри страны.
 
-  **Форма вызова [`modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L24607):**
+  **Форма вызова [`modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L22348):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_create_arbitrary(input__table input__M)
@@ -2301,11 +2301,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_11f98708d6cac3e8).
 
-- [`audio\dsp\modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L18788)
+- [`audio\dsp\modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17915)
 
   Демодулируйте входную выборку и обеспечьте оценку максимального правдоподобия символа, который бы ее сгенерировал. Выходные данные представляют собой значение жесткого решения для входной выборки. Это эффективно достигается за счет использования преимуществ симметрии большинства type модуляции. Например, квадратурная и прямоугольная квадратурная амплитудная модуляция с кодированием Грея может использовать поиск пополам независимо от синфазного и квадратурного каналов. Однако схемы произвольной модуляции относительно медленны для больших type модуляции, поскольку демодулятор должен вычислить расстояние между полученной выборкой и всеми возможными символами, чтобы получить оптимальный символ.
 
-  **Форма вызова [`modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L18788):**
+  **Форма вызова [`modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17915):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_demodulate(input__q input__x input__s)
@@ -2317,11 +2317,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_97703d564adb2b09).
 
-- [`audio\dsp\modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L18770)
+- [`audio\dsp\modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L17933)
 
   Демодулируйте входную выборку и предоставьте (приблизительный) логарифмический коэффициент правдоподобия (LLR, мягкие bit) в качестве выходных данных. Подобно method демодуляции с жестким решением, он эффективно вычисляется для большинства type модуляции.
 
-  **Форма вызова [`modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L18770):**
+  **Форма вызова [`modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L17933):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_demodulate_soft(input__q input__x input__s input__soft_bits)
@@ -2333,11 +2333,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_233bfe7316b08a7f).
 
-- [`audio\dsp\modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8120)
+- [`audio\dsp\modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28314)
 
   Уничтожить object модема, освободив всю выделенную memory.
 
-  **Форма вызова [`modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8120):**
+  **Форма вызова [`modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28314):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_destroy(input__q)
@@ -2349,11 +2349,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_960e8ad2d18e71e3).
 
-- [`audio\dsp\modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L8149)
+- [`audio\dsp\modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L28353)
 
   Получить количество bit на символ (bit/с) object модема
 
-  **Форма вызова [`modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L8149):**
+  **Форма вызова [`modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L28353):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_get_bps(input__q)
@@ -2365,11 +2365,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e19bca473a17a08a).
 
-- [`audio\dsp\modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L8104)
+- [`audio\dsp\modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L28298)
 
   Получите величину вектора ошибок демодулятора
 
-  **Форма вызова [`modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L8104):**
+  **Форма вызова [`modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L28298):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_get_demodulator_evm(input__q)
@@ -2381,11 +2381,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_871b86e05993e54a).
 
-- [`audio\dsp\modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L8110)
+- [`audio\dsp\modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L28304)
 
   Получить фазовую ошибку демодулятора
 
-  **Форма вызова [`modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L8110):**
+  **Форма вызова [`modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L28304):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_get_demodulator_phase_error(input__q)
@@ -2397,11 +2397,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8690fc66cd27d71e).
 
-- [`audio\dsp\modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L18814)
+- [`audio\dsp\modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L17959)
 
   Получите предполагаемую выборку передачи демодулятора
 
-  **Форма вызова [`modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L18814):**
+  **Форма вызова [`modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L17959):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_get_demodulator_sample(input__q input__x_hat)
@@ -2413,11 +2413,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_eab5b8ad7cecb171).
 
-- [`audio\dsp\modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L8094)
+- [`audio\dsp\modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L28337)
 
   Получить схему модуляции модемного object
 
-  **Форма вызова [`modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L8094):**
+  **Форма вызова [`modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L28337):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_get_scheme(input__q)
@@ -2429,11 +2429,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d88c436978ad40d3).
 
-- [`audio\dsp\modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L18829)
+- [`audio\dsp\modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L17974)
 
   Модулируйте входной символ (bit) и генерируйте выходную комплексную выборку
 
-  **Форма вызова [`modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L18829):**
+  **Форма вызова [`modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L17974):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_modulate(input__q input__s input__y)
@@ -2445,11 +2445,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3b422854f6e04eff).
 
-- [`audio\dsp\modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L8126)
+- [`audio\dsp\modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28320)
 
   Распечатать статус модема на стандартный вывод
 
-  **Форма вызова [`modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L8126):**
+  **Форма вызова [`modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28320):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_print(input__q)
@@ -2461,11 +2461,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1f714d38b2542c17).
 
-- [`audio\dsp\modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18801)
+- [`audio\dsp\modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L17946)
 
   Воссоздать схему модуляции, перераспределяя memory по мере необходимости.
 
-  **Форма вызова [`modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18801):**
+  **Форма вызова [`modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L17946):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_recreate(input__q input__scheme)
@@ -2477,11 +2477,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f3aa22456b1302e5).
 
-- [`audio\dsp\modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8133)
+- [`audio\dsp\modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28327)
 
   Сброс внутреннего состояния модемного object; обратите внимание, что это актуально только для type модуляции, которые сохраняют внутреннее состояние, таких как LIQUID_MODEM_DPSK4, поскольку большинство type линейной модуляции не имеют состояния.
 
-  **Форма вызова [`modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8133):**
+  **Форма вызова [`modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28327):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_reset(input__q)
@@ -2502,11 +2502,11 @@
 | `_k`, `_m`, `_beta`, `_bps`, `_h`, `_type`, `_ftype`, `_cpfsk_type` | Параметры формирования эталона: отсчёты на символ, задержка, roll-off, разрядность и тип модуляции. |
 | `_callback`, `_context` | Callback обнаружения и пользовательские данные. |
 
-- [`audio\dsp\qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L18577)
+- [`audio\dsp\qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L23358)
 
   создать детектор из последовательности символов CP-FSK  (при условии, что один bit/символ)
 
-  **Форма вызова [`qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L18577):**
+  **Форма вызова [`qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L23358):**
 
   ```lm2
   audio\dsp\liquid_dsp\qdetector_cccf_create_cpfsk(input__sequence input__sequence_len input__bps input__h input__k input__m input__beta input__type)
@@ -2518,11 +2518,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f4883924e8ef4a03).
 
-- [`audio\dsp\qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18510)
+- [`audio\dsp\qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L23400)
 
   создать детектор из последовательности символов GMSK
 
-  **Форма вызова [`qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18510):**
+  **Форма вызова [`qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L23400):**
 
   ```lm2
   audio\dsp\liquid_dsp\qdetector_cccf_create_gmsk(input__sequence input__sequence_len input__k input__m input__beta)
@@ -2534,11 +2534,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_dca768f913b14233).
 
-- [`audio\dsp\qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L18472)
+- [`audio\dsp\qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L23185)
 
   создать детектор с последовательностью символов CP-FSK
 
-  **Форма вызова [`qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L18472):**
+  **Форма вызова [`qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L23185):**
 
   ```lm2
   audio\dsp\liquid_dsp\qdsync_cccf_create_cpfsk(input__seq input__seq_len input__ftype input__bps input__h input__k input__m input__beta input__cpfsk_type input__callback input__context)
@@ -2560,11 +2560,11 @@
 | `_frame`, `_syms`, `_bits`, `_symbol` | Кодированный кадр, массив символов или биты для выбранного этапа обработки. |
 | `_check`, `_fec0`, `_fec1`, `_ms` | Проверка целостности, внутреннее/внешнее FEC и схема модуляции. |
 
-- [`audio\dsp\qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L20149)
+- [`audio\dsp\qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L19302)
 
   Настроить object с определенными parameter LIQUID_FEC_GOLAY2412
 
-  **Форма вызова [`qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L20149):**
+  **Форма вызова [`qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L19302):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_configure(input__q input__payload_len input__check input__fec0 input__fec1 input__ms)
@@ -2576,11 +2576,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_59a99334ae7e0444).
 
-- [`audio\dsp\qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L9304)
+- [`audio\dsp\qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L29937)
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова [`qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L9304):**
+  **Форма вызова [`qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L29937):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_copy(input__q)
@@ -2600,11 +2600,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2e419a2780e328a3).
 
-- [`audio\dsp\qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L20119)
+- [`audio\dsp\qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L19228)
 
   декодировать packet из модулированных выборок frame, возвращая flag, если CRC прошел, используя декодирование с жестким решением. _return: flag, указывающий, прошла ли проверка целостности данных
 
-  **Форма вызова [`qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L20119):**
+  **Форма вызова [`qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L19228):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_decode(input__q input__frame input__payload)
@@ -2616,11 +2616,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_064824e0a5f84d5b).
 
-- [`audio\dsp\qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L20074)
+- [`audio\dsp\qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L19266)
 
   декодировать packet из демодулированных bit frame (декодирование с мягким решением)
 
-  **Форма вызова [`qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L20074):**
+  **Форма вызова [`qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L19266):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_decode_bits(input__q input__bits input__payload)
@@ -2632,11 +2632,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_185ca446fc739c06).
 
-- [`audio\dsp\qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L20128)
+- [`audio\dsp\qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L19237)
 
   декодировать packet из модулированных выборок frame, возвращая flag, если CRC прошел с использованием декодирования с мягким решением. _return: flag, указывающий, прошла ли проверка целостности данных
 
-  **Форма вызова [`qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L20128):**
+  **Форма вызова [`qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L19237):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_decode_soft(input__q input__frame input__payload)
@@ -2648,11 +2648,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_93729b02c5543e32).
 
-- [`audio\dsp\qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L20103)
+- [`audio\dsp\qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L19251)
 
   Декодируйте весь packet, предполагая, что весь frame был получен. _return: flag, указывающий, прошла ли проверка целостности данных.
 
-  **Форма вызова [`qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L20103):**
+  **Форма вызова [`qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L19251):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_decode_soft_payload(input__q input__payload)
@@ -2664,11 +2664,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_149980805048cc4a).
 
-- [`audio\dsp\qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L20029)
+- [`audio\dsp\qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L19212)
 
   декодировать символ из модулированных выборок frame, возвращая flag, если все символы получены. _return: flag, указывающий, были ли получены все символы.
 
-  **Форма вызова [`qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L20029):**
+  **Форма вызова [`qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L19212):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_decode_soft_sym(input__q input__symbol)
@@ -2680,11 +2680,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_330d51cd3e94a8ef).
 
-- [`audio\dsp\qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L20089)
+- [`audio\dsp\qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L19281)
 
   декодировать packet из index демодулированных символов frame (декодирование с жестким решением) [размер: frame_len x 1] _return : flag, указывающий, прошла ли проверка целостности данных
 
-  **Форма вызова [`qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L20089):**
+  **Форма вызова [`qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L19281):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_decode_syms(input__q input__syms input__payload)
@@ -2696,11 +2696,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1913b8cd7841c474).
 
-- [`audio\dsp\qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9330)
+- [`audio\dsp\qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29963)
 
   Уничтожить object, освободив всю выделенную memory
 
-  **Форма вызова [`qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9330):**
+  **Форма вызова [`qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29963):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_destroy(input__q)
@@ -2712,11 +2712,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3b9f2d008344dac5).
 
-- [`audio\dsp\qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L20059)
+- [`audio\dsp\qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L19183)
 
   кодировать и модулировать packet в модулированные образцы frame
 
-  **Форма вызова [`qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L20059):**
+  **Форма вызова [`qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L19183):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_encode(input__q input__payload input__frame)
@@ -2728,11 +2728,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e44fc4a4e79a2198).
 
-- [`audio\dsp\qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L20044)
+- [`audio\dsp\qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L19198)
 
   кодировать packet в немодулированные index символов frame
 
-  **Форма вызова [`qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L20044):**
+  **Форма вызова [`qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L19198):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_encode_syms(input__q input__payload input__syms)
@@ -2744,11 +2744,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7110eca7463e597d).
 
-- [`audio\dsp\qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L9352)
+- [`audio\dsp\qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L29985)
 
   Получите проверку целостности данных, например. LIQUID_CRC_32
 
-  **Форма вызова [`qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L9352):**
+  **Форма вызова [`qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L29985):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_crc(input__q)
@@ -2760,11 +2760,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_936f57fd3d850f42).
 
-- [`audio\dsp\qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L9314)
+- [`audio\dsp\qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L29947)
 
   Получите величину вектора ошибок демодулятора после получения frame
 
-  **Форма вызова [`qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L9314):**
+  **Форма вызова [`qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L29947):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_evm(input__q)
@@ -2776,11 +2776,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_29dd4a71316ef4bd).
 
-- [`audio\dsp\qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L9320)
+- [`audio\dsp\qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L29953)
 
   Получить фазовую ошибку демодулятора (мгновенную) [радианы]
 
-  **Форма вызова [`qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L9320):**
+  **Форма вызова [`qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L29953):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_phase_error(input__q)
@@ -2792,11 +2792,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0a3fe1ce398d90f0).
 
-- [`audio\dsp\qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L9358)
+- [`audio\dsp\qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L29991)
 
   Получите внутреннюю схему прямого исправления ошибок, например. LIQUID_GOLAY_2412
 
-  **Форма вызова [`qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L9358):**
+  **Форма вызова [`qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L29991):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_fec0(input__q)
@@ -2808,11 +2808,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9ddd3148624240e2).
 
-- [`audio\dsp\qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L9364)
+- [`audio\dsp\qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L29997)
 
   Получите внешнюю схему прямого исправления ошибок, например. LIQUID_GOLAY_2412
 
-  **Форма вызова [`qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L9364):**
+  **Форма вызова [`qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L29997):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_fec1(input__q)
@@ -2824,11 +2824,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cc04259f49d73ab8).
 
-- [`audio\dsp\qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9370)
+- [`audio\dsp\qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30003)
 
   Получить длину закодированного frame в символах
 
-  **Форма вызова [`qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9370):**
+  **Форма вызова [`qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30003):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(input__q)
@@ -2840,11 +2840,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3c8337971b91aafc).
 
-- [`audio\dsp\qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L9376)
+- [`audio\dsp\qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L30009)
 
   Получите схему модуляции, например. LIQUID_MODEM_QPSK
 
-  **Форма вызова [`qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L9376):**
+  **Форма вызова [`qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L30009):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_modscheme(input__q)
@@ -2856,11 +2856,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3f6d27ca2f226ec2).
 
-- [`audio\dsp\qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L9382)
+- [`audio\dsp\qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L30015)
 
   Получить длину незакодированной/декодированной payload (в byte)
 
-  **Форма вызова [`qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L9382):**
+  **Форма вызова [`qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L30015):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_get_payload_len(input__q)
@@ -2872,11 +2872,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4ba17ea0dd795b89).
 
-- [`audio\dsp\qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L9336)
+- [`audio\dsp\qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L29969)
 
   Распечатать статус модема на стандартный вывод
 
-  **Форма вызова [`qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L9336):**
+  **Форма вызова [`qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L29969):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_print(input__q)
@@ -2888,11 +2888,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a4e00fe735d5f5c2).
 
-- [`audio\dsp\qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9342)
+- [`audio\dsp\qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L29975)
 
   Сброс внутреннего состояния модемного object
 
-  **Форма вызова [`qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9342):**
+  **Форма вызова [`qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L29975):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpacketmodem_reset(input__q)

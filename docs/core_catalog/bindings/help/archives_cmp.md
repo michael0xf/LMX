@@ -13,11 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `buf` | `@` | — |
-| `read` | `c.cmp_reader` | — |
-| `skip` | `c.cmp_skipper` | — |
-| `write` | `c.cmp_writer` | — |
+| `read` | `cmp_reader` | — |
+| `skip` | `cmp_skipper` | — |
+| `write` | `cmp_writer` | — |
 
 ```c
 void cmp_init ( cmp_ctx_t * ctx , void * buf , cmp_reader read , cmp_skipper skip , cmp_writer write )
@@ -35,7 +35,7 @@ functions will crash; there is no check.
 
 **Native result:** `void`.
 
-**Call shape [`cmp_init`](../document.lm2#L1602):**
+**Call shape [`cmp_init`](../document.lm2#L1139):**
 
 ```lm2
 document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
@@ -53,6 +53,8 @@ Source: [cmp.h:126](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 No arguments.
 
+**LMX result type:** `uint32_t`.
+
 ```c
 uint32_t cmp_mp_version ( void )
 ```
@@ -61,7 +63,7 @@ Returns the MessagePack version employed by CMP
 
 **Native result:** `uint32_t`.
 
-**Call shape [`cmp_mp_version`](../document.lm2#L2163):**
+**Call shape [`cmp_mp_version`](../document.lm2#L2157):**
 
 ```lm2
 document\binary\cmp\cmp_mp_version()
@@ -79,8 +81,10 @@ Source: [cmp.h:144](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `size` | `@c.uint32_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `size` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_array ( const cmp_object_t * obj , uint32_t * size )
@@ -88,7 +92,7 @@ bool cmp_object_as_array ( const cmp_object_t * obj , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_array`](../document.lm2#L823):**
+**Call shape [`cmp_object_as_array`](../document.lm2#L2099):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_array(input_obj input_size)
@@ -108,8 +112,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `size` | `@c.uint32_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `size` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_bin ( const cmp_object_t * obj , uint32_t * size )
@@ -117,7 +123,7 @@ bool cmp_object_as_bin ( const cmp_object_t * obj , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_bin`](../document.lm2#L829):**
+**Call shape [`cmp_object_as_bin`](../document.lm2#L2105):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_bin(input_obj input_size)
@@ -137,8 +143,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `b` | `@c.bool` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `b` | `@native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_bool ( const cmp_object_t * obj , bool * b )
@@ -146,7 +154,7 @@ bool cmp_object_as_bool ( const cmp_object_t * obj , bool * b )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_bool`](../document.lm2#L720):**
+**Call shape [`cmp_object_as_bool`](../document.lm2#L2064):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_bool(input_obj input_b)
@@ -166,8 +174,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `c` | `@c.int8_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `c` | `@int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_char ( const cmp_object_t * obj , int8_t * c )
@@ -175,7 +185,7 @@ bool cmp_object_as_char ( const cmp_object_t * obj , int8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_char`](../document.lm2#L774):**
+**Call shape [`cmp_object_as_char`](../document.lm2#L2038):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_char(input_obj input_c)
@@ -195,8 +205,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
 | `d` | `@double` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_double ( const cmp_object_t * obj , double * d )
@@ -204,7 +216,7 @@ bool cmp_object_as_double ( const cmp_object_t * obj , double * d )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_double`](../document.lm2#L883):**
+**Call shape [`cmp_object_as_double`](../document.lm2#L1972):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_double(input_obj input_d)
@@ -224,9 +236,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_ext ( const cmp_object_t * obj , int8_t * type , uint32_t * size )
@@ -234,7 +248,7 @@ bool cmp_object_as_ext ( const cmp_object_t * obj , int8_t * type , uint32_t * s
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_ext`](../document.lm2#L788):**
+**Call shape [`cmp_object_as_ext`](../document.lm2#L2052):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
@@ -254,8 +268,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
 | `f` | `@float` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_float ( const cmp_object_t * obj , float * f )
@@ -263,7 +279,7 @@ bool cmp_object_as_float ( const cmp_object_t * obj , float * f )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_float`](../document.lm2#L895):**
+**Call shape [`cmp_object_as_float`](../document.lm2#L1984):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_float(input_obj input_f)
@@ -283,8 +299,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `i` | `@c.int32_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `i` | `@int32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_int ( const cmp_object_t * obj , int32_t * i )
@@ -292,7 +310,7 @@ bool cmp_object_as_int ( const cmp_object_t * obj , int32_t * i )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_int`](../document.lm2#L744):**
+**Call shape [`cmp_object_as_int`](../document.lm2#L2008):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_int(input_obj input_i)
@@ -312,8 +330,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `d` | `@c.int64_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `d` | `@int64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_long ( const cmp_object_t * obj , int64_t * d )
@@ -321,7 +341,7 @@ bool cmp_object_as_long ( const cmp_object_t * obj , int64_t * d )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_long`](../document.lm2#L756):**
+**Call shape [`cmp_object_as_long`](../document.lm2#L2020):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_long(input_obj input_d)
@@ -341,8 +361,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `size` | `@c.uint32_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `size` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_map ( const cmp_object_t * obj , uint32_t * size )
@@ -350,7 +372,7 @@ bool cmp_object_as_map ( const cmp_object_t * obj , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_map`](../document.lm2#L835):**
+**Call shape [`cmp_object_as_map`](../document.lm2#L2111):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_map(input_obj input_size)
@@ -370,8 +392,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `s` | `@c.int16_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `s` | `@int16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_short ( const cmp_object_t * obj , int16_t * s )
@@ -379,7 +403,7 @@ bool cmp_object_as_short ( const cmp_object_t * obj , int16_t * s )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_short`](../document.lm2#L732):**
+**Call shape [`cmp_object_as_short`](../document.lm2#L1996):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_short(input_obj input_s)
@@ -399,8 +423,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `d` | `@c.int64_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `d` | `@int64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_sinteger ( const cmp_object_t * obj , int64_t * d )
@@ -408,7 +434,7 @@ bool cmp_object_as_sinteger ( const cmp_object_t * obj , int64_t * d )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_sinteger`](../document.lm2#L762):**
+**Call shape [`cmp_object_as_sinteger`](../document.lm2#L2026):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_sinteger(input_obj input_d)
@@ -428,8 +454,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `size` | `@c.uint32_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `size` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_str ( const cmp_object_t * obj , uint32_t * size )
@@ -437,7 +465,7 @@ bool cmp_object_as_str ( const cmp_object_t * obj , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_str`](../document.lm2#L841):**
+**Call shape [`cmp_object_as_str`](../document.lm2#L2117):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_str(input_obj input_size)
@@ -457,8 +485,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `c` | `@c.uint8_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `c` | `@uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_uchar ( const cmp_object_t * obj , uint8_t * c )
@@ -466,7 +496,7 @@ bool cmp_object_as_uchar ( const cmp_object_t * obj , uint8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_uchar`](../document.lm2#L871):**
+**Call shape [`cmp_object_as_uchar`](../document.lm2#L2147):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_uchar(input_obj input_c)
@@ -486,8 +516,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `i` | `@c.uint32_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `i` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_uint ( const cmp_object_t * obj , uint32_t * i )
@@ -495,7 +527,7 @@ bool cmp_object_as_uint ( const cmp_object_t * obj , uint32_t * i )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_uint`](../document.lm2#L812):**
+**Call shape [`cmp_object_as_uint`](../document.lm2#L2088):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_uint(input_obj input_i)
@@ -515,8 +547,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `u` | `@c.uint64_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `u` | `@uint64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_uinteger ( const cmp_object_t * obj , uint64_t * u )
@@ -524,7 +558,7 @@ bool cmp_object_as_uinteger ( const cmp_object_t * obj , uint64_t * u )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_uinteger`](../document.lm2#L853):**
+**Call shape [`cmp_object_as_uinteger`](../document.lm2#L2129):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_uinteger(input_obj input_u)
@@ -544,8 +578,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `u` | `@c.uint64_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `u` | `@uint64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_ulong ( const cmp_object_t * obj , uint64_t * u )
@@ -553,7 +589,7 @@ bool cmp_object_as_ulong ( const cmp_object_t * obj , uint64_t * u )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_ulong`](../document.lm2#L859):**
+**Call shape [`cmp_object_as_ulong`](../document.lm2#L2135):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_ulong(input_obj input_u)
@@ -573,8 +609,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `s` | `@c.uint16_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `s` | `@uint16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_as_ushort ( const cmp_object_t * obj , uint16_t * s )
@@ -582,7 +620,7 @@ bool cmp_object_as_ushort ( const cmp_object_t * obj , uint16_t * s )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_ushort`](../document.lm2#L800):**
+**Call shape [`cmp_object_as_ushort`](../document.lm2#L2076):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_ushort(input_obj input_s)
@@ -602,7 +640,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_array ( const cmp_object_t * obj )
@@ -610,7 +650,7 @@ bool cmp_object_is_array ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_array`](../document.lm2#L612):**
+**Call shape [`cmp_object_is_array`](../document.lm2#L2218):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_array(input_obj)
@@ -630,7 +670,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_bin ( const cmp_object_t * obj )
@@ -638,7 +680,7 @@ bool cmp_object_is_bin ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_bin`](../document.lm2#L617):**
+**Call shape [`cmp_object_is_bin`](../document.lm2#L2223):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_bin(input_obj)
@@ -658,7 +700,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_bool ( const cmp_object_t * obj )
@@ -666,7 +710,7 @@ bool cmp_object_is_bool ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_bool`](../document.lm2#L622):**
+**Call shape [`cmp_object_is_bool`](../document.lm2#L2228):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_bool(input_obj)
@@ -686,7 +730,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_char ( const cmp_object_t * obj )
@@ -694,7 +740,7 @@ bool cmp_object_is_char ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_char`](../document.lm2#L627):**
+**Call shape [`cmp_object_is_char`](../document.lm2#L2233):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_char(input_obj)
@@ -714,7 +760,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_double ( const cmp_object_t * obj )
@@ -722,7 +770,7 @@ bool cmp_object_is_double ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_double`](../document.lm2#L632):**
+**Call shape [`cmp_object_is_double`](../document.lm2#L2238):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_double(input_obj)
@@ -742,7 +790,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_ext ( const cmp_object_t * obj )
@@ -750,7 +800,7 @@ bool cmp_object_is_ext ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_ext`](../document.lm2#L637):**
+**Call shape [`cmp_object_is_ext`](../document.lm2#L2243):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_ext(input_obj)
@@ -770,7 +820,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_float ( const cmp_object_t * obj )
@@ -778,7 +830,7 @@ bool cmp_object_is_float ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_float`](../document.lm2#L642):**
+**Call shape [`cmp_object_is_float`](../document.lm2#L2248):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_float(input_obj)
@@ -798,7 +850,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_int ( const cmp_object_t * obj )
@@ -806,7 +860,7 @@ bool cmp_object_is_int ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_int`](../document.lm2#L647):**
+**Call shape [`cmp_object_is_int`](../document.lm2#L2253):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_int(input_obj)
@@ -826,7 +880,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | Pointer to an initialized cmp_object_t whose type tag is inspected. The object is not changed. |
+| `obj` | `@const_cmp_object_t` | Pointer to an initialized cmp_object_t whose type tag is inspected. The object is not changed. |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_long ( const cmp_object_t * obj )
@@ -847,7 +903,7 @@ bool is_signed = cmp_object_is_long(&object); /* true */
 
 Written usage example based on the pinned implementation and public object layout. All read fields are initialized. It has not been executed as part of the LMX adapter checks.
 
-**Call shape [`cmp_object_is_long`](../document.lm2#L658):**
+**Call shape [`cmp_object_is_long`](../document.lm2#L2264):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_long(input_obj)
@@ -865,7 +921,9 @@ Source: [cmp.c:3066](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62eb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_map ( const cmp_object_t * obj )
@@ -873,7 +931,7 @@ bool cmp_object_is_map ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_map`](../document.lm2#L663):**
+**Call shape [`cmp_object_is_map`](../document.lm2#L2269):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_map(input_obj)
@@ -893,7 +951,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_nil ( const cmp_object_t * obj )
@@ -901,7 +961,7 @@ bool cmp_object_is_nil ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_nil`](../document.lm2#L668):**
+**Call shape [`cmp_object_is_nil`](../document.lm2#L2274):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_nil(input_obj)
@@ -921,7 +981,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_short ( const cmp_object_t * obj )
@@ -929,7 +991,7 @@ bool cmp_object_is_short ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_short`](../document.lm2#L673):**
+**Call shape [`cmp_object_is_short`](../document.lm2#L2279):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_short(input_obj)
@@ -949,7 +1011,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_sinteger ( const cmp_object_t * obj )
@@ -957,7 +1021,7 @@ bool cmp_object_is_sinteger ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_sinteger`](../document.lm2#L678):**
+**Call shape [`cmp_object_is_sinteger`](../document.lm2#L2284):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_sinteger(input_obj)
@@ -977,7 +1041,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_str ( const cmp_object_t * obj )
@@ -985,7 +1051,7 @@ bool cmp_object_is_str ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_str`](../document.lm2#L683):**
+**Call shape [`cmp_object_is_str`](../document.lm2#L2289):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_str(input_obj)
@@ -1005,7 +1071,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_uchar ( const cmp_object_t * obj )
@@ -1013,7 +1081,7 @@ bool cmp_object_is_uchar ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_uchar`](../document.lm2#L688):**
+**Call shape [`cmp_object_is_uchar`](../document.lm2#L2294):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_uchar(input_obj)
@@ -1033,7 +1101,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_uint ( const cmp_object_t * obj )
@@ -1041,7 +1111,7 @@ bool cmp_object_is_uint ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_uint`](../document.lm2#L693):**
+**Call shape [`cmp_object_is_uint`](../document.lm2#L2299):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_uint(input_obj)
@@ -1061,7 +1131,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_uinteger ( const cmp_object_t * obj )
@@ -1069,7 +1141,7 @@ bool cmp_object_is_uinteger ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_uinteger`](../document.lm2#L698):**
+**Call shape [`cmp_object_is_uinteger`](../document.lm2#L2304):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_uinteger(input_obj)
@@ -1089,7 +1161,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_ulong ( const cmp_object_t * obj )
@@ -1097,7 +1171,7 @@ bool cmp_object_is_ulong ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_ulong`](../document.lm2#L703):**
+**Call shape [`cmp_object_is_ulong`](../document.lm2#L2309):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_ulong(input_obj)
@@ -1117,7 +1191,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_is_ushort ( const cmp_object_t * obj )
@@ -1125,7 +1201,7 @@ bool cmp_object_is_ushort ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_ushort`](../document.lm2#L708):**
+**Call shape [`cmp_object_is_ushort`](../document.lm2#L2314):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_ushort(input_obj)
@@ -1145,10 +1221,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
 | `data` | `@` | — |
-| `buf_size` | `c.uint32_t` | — |
+| `buf_size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_to_bin ( cmp_ctx_t * ctx , const cmp_object_t * obj , void * data , uint32_t buf_size )
@@ -1156,7 +1234,7 @@ bool cmp_object_to_bin ( cmp_ctx_t * ctx , const cmp_object_t * obj , void * dat
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_to_bin`](../document.lm2#L1270):**
+**Call shape [`cmp_object_to_bin`](../document.lm2#L1253):**
 
 ```lm2
 document\binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_size)
@@ -1176,10 +1254,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
 | `data` | `@char` | — |
-| `buf_size` | `c.uint32_t` | — |
+| `buf_size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_object_to_str ( cmp_ctx_t * ctx , const cmp_object_t * obj , char * data , uint32_t buf_size )
@@ -1187,7 +1267,7 @@ bool cmp_object_to_str ( cmp_ctx_t * ctx , const cmp_object_t * obj , char * dat
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_to_str`](../document.lm2#L1286):**
+**Call shape [`cmp_object_to_str`](../document.lm2#L1269):**
 
 ```lm2
 document\binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_size)
@@ -1207,8 +1287,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_array ( cmp_ctx_t * ctx , uint32_t * size )
@@ -1218,7 +1300,7 @@ Reads an array from the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_array`](../document.lm2#L2011):**
+**Call shape [`cmp_read_array`](../document.lm2#L1647):**
 
 ```lm2
 document\binary\cmp\cmp_read_array(input_ctx input_size)
@@ -1236,9 +1318,11 @@ Source: [cmp.h:311](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `data` | `@` | — |
-| `size` | `@c.uint32_t` | — |
+| `size` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_bin ( cmp_ctx_t * ctx , void * data , uint32_t * size )
@@ -1248,7 +1332,7 @@ Reads packed binary data from the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_bin`](../document.lm2#L1617):**
+**Call shape [`cmp_read_bin`](../document.lm2#L1154):**
 
 ```lm2
 document\binary\cmp\cmp_read_bin(input_ctx input_data input_size)
@@ -1266,8 +1350,10 @@ Source: [cmp.h:308](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_bin_size ( cmp_ctx_t * ctx , uint32_t * size )
@@ -1277,7 +1363,7 @@ Reads the size of packed binary data from the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_bin_size`](../document.lm2#L2018):**
+**Call shape [`cmp_read_bin_size`](../document.lm2#L1654):**
 
 ```lm2
 document\binary\cmp\cmp_read_bin_size(input_ctx input_size)
@@ -1295,8 +1381,10 @@ Source: [cmp.h:305](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `b` | `@c.bool` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `b` | `@native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_bool ( cmp_ctx_t * ctx , bool * b )
@@ -1306,7 +1394,7 @@ Reads a boolean from the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_bool`](../document.lm2#L1630):**
+**Call shape [`cmp_read_bool`](../document.lm2#L1597):**
 
 ```lm2
 document\binary\cmp\cmp_read_bool(input_ctx input_b)
@@ -1324,8 +1412,10 @@ Source: [cmp.h:287](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `b` | `@c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `b` | `@uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_bool_as_u8 ( cmp_ctx_t * ctx , uint8_t * b )
@@ -1335,7 +1425,7 @@ Reads a boolean as an unsigned char from the backend; this is useful if your app
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_bool_as_u8`](../document.lm2#L2077):**
+**Call shape [`cmp_read_bool_as_u8`](../document.lm2#L1713):**
 
 ```lm2
 document\binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
@@ -1353,8 +1443,10 @@ Source: [cmp.h:290](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_char ( cmp_ctx_t * ctx , int8_t * c )
@@ -1364,7 +1456,7 @@ Reads a signed integer that fits inside a signed char
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_char`](../document.lm2#L1759):**
+**Call shape [`cmp_read_char`](../document.lm2#L1382):**
 
 ```lm2
 document\binary\cmp\cmp_read_char(input_ctx input_c)
@@ -1382,8 +1474,10 @@ Source: [cmp.h:246](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `d` | `@double` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_decimal ( cmp_ctx_t * ctx , double * d )
@@ -1393,7 +1487,7 @@ Reads a floating point value (either single or double-precision) from the backen
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_decimal`](../document.lm2#L2135):**
+**Call shape [`cmp_read_decimal`](../document.lm2#L1282):**
 
 ```lm2
 document\binary\cmp\cmp_read_decimal(input_ctx input_d)
@@ -1411,8 +1505,10 @@ Source: [cmp.h:276](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `d` | `@double` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_double ( cmp_ctx_t * ctx , double * d )
@@ -1420,7 +1516,7 @@ bool cmp_read_double ( cmp_ctx_t * ctx , double * d )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_double`](../document.lm2#L2141):**
+**Call shape [`cmp_read_double`](../document.lm2#L1288):**
 
 ```lm2
 document\binary\cmp\cmp_read_double(input_ctx input_d)
@@ -1440,10 +1536,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint32_t` | — |
 | `data` | `@` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_ext ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void * data )
@@ -1453,7 +1551,7 @@ Reads an extended type from the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext`](../document.lm2#L1923):**
+**Call shape [`cmp_read_ext`](../document.lm2#L1546):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext(input_ctx input_type input_size input_data)
@@ -1471,10 +1569,12 @@ Source: [cmp.h:320](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint16_t` | — |
 | `data` | `@` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_ext16 ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size , void * data )
@@ -1482,7 +1582,7 @@ bool cmp_read_ext16 ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size , void *
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext16`](../document.lm2#L1884):**
+**Call shape [`cmp_read_ext16`](../document.lm2#L1507):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext16(input_ctx input_type input_size input_data)
@@ -1502,9 +1602,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_ext16_marker ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size )
@@ -1512,7 +1614,7 @@ bool cmp_read_ext16_marker ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext16_marker`](../document.lm2#L1868):**
+**Call shape [`cmp_read_ext16_marker`](../document.lm2#L1491):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext16_marker(input_ctx input_type input_size)
@@ -1532,10 +1634,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint32_t` | — |
 | `data` | `@` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_ext32 ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void * data )
@@ -1543,7 +1647,7 @@ bool cmp_read_ext32 ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void *
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext32`](../document.lm2#L1931):**
+**Call shape [`cmp_read_ext32`](../document.lm2#L1554):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext32(input_ctx input_type input_size input_data)
@@ -1563,9 +1667,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_ext32_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
@@ -1573,7 +1679,7 @@ bool cmp_read_ext32_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext32_marker`](../document.lm2#L1898):**
+**Call shape [`cmp_read_ext32_marker`](../document.lm2#L1521):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext32_marker(input_ctx input_type input_size)
@@ -1593,10 +1699,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint8_t` | — |
 | `data` | `@` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_ext8 ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size , void * data )
@@ -1604,7 +1712,7 @@ bool cmp_read_ext8 ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size , void * d
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext8`](../document.lm2#L1961):**
+**Call shape [`cmp_read_ext8`](../document.lm2#L1584):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext8(input_ctx input_type input_size input_data)
@@ -1624,9 +1732,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_ext8_marker ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size )
@@ -1634,7 +1744,7 @@ bool cmp_read_ext8_marker ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext8_marker`](../document.lm2#L1945):**
+**Call shape [`cmp_read_ext8_marker`](../document.lm2#L1568):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
@@ -1654,9 +1764,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_ext_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
@@ -1666,7 +1778,7 @@ Reads the extended type's marker from the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext_marker`](../document.lm2#L1906):**
+**Call shape [`cmp_read_ext_marker`](../document.lm2#L1529):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext_marker(input_ctx input_type input_size)
@@ -1684,9 +1796,11 @@ Source: [cmp.h:317](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
 | `data` | `@` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_fixext1 ( cmp_ctx_t * ctx , int8_t * type , void * data )
@@ -1694,7 +1808,7 @@ bool cmp_read_fixext1 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext1`](../document.lm2#L1826):**
+**Call shape [`cmp_read_fixext1`](../document.lm2#L1449):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext1(input_ctx input_type input_data)
@@ -1714,9 +1828,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
 | `data` | `@` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_fixext16 ( cmp_ctx_t * ctx , int8_t * type , void * data )
@@ -1724,7 +1840,7 @@ bool cmp_read_fixext16 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext16`](../document.lm2#L1833):**
+**Call shape [`cmp_read_fixext16`](../document.lm2#L1456):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext16(input_ctx input_type input_data)
@@ -1744,8 +1860,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_fixext16_marker ( cmp_ctx_t * ctx , int8_t * type )
@@ -1753,7 +1871,7 @@ bool cmp_read_fixext16_marker ( cmp_ctx_t * ctx , int8_t * type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext16_marker`](../document.lm2#L1788):**
+**Call shape [`cmp_read_fixext16_marker`](../document.lm2#L1411):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext16_marker(input_ctx input_type)
@@ -1773,8 +1891,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_fixext1_marker ( cmp_ctx_t * ctx , int8_t * type )
@@ -1782,7 +1902,7 @@ bool cmp_read_fixext1_marker ( cmp_ctx_t * ctx , int8_t * type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext1_marker`](../document.lm2#L1794):**
+**Call shape [`cmp_read_fixext1_marker`](../document.lm2#L1417):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext1_marker(input_ctx input_type)
@@ -1802,9 +1922,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
 | `data` | `@` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_fixext2 ( cmp_ctx_t * ctx , int8_t * type , void * data )
@@ -1812,7 +1934,7 @@ bool cmp_read_fixext2 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext2`](../document.lm2#L1840):**
+**Call shape [`cmp_read_fixext2`](../document.lm2#L1463):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext2(input_ctx input_type input_data)
@@ -1832,8 +1954,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_fixext2_marker ( cmp_ctx_t * ctx , int8_t * type )
@@ -1841,7 +1965,7 @@ bool cmp_read_fixext2_marker ( cmp_ctx_t * ctx , int8_t * type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext2_marker`](../document.lm2#L1800):**
+**Call shape [`cmp_read_fixext2_marker`](../document.lm2#L1423):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext2_marker(input_ctx input_type)
@@ -1861,9 +1985,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
 | `data` | `@` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_fixext4 ( cmp_ctx_t * ctx , int8_t * type , void * data )
@@ -1871,7 +1997,7 @@ bool cmp_read_fixext4 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext4`](../document.lm2#L1847):**
+**Call shape [`cmp_read_fixext4`](../document.lm2#L1470):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext4(input_ctx input_type input_data)
@@ -1891,8 +2017,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_fixext4_marker ( cmp_ctx_t * ctx , int8_t * type )
@@ -1900,7 +2028,7 @@ bool cmp_read_fixext4_marker ( cmp_ctx_t * ctx , int8_t * type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext4_marker`](../document.lm2#L1806):**
+**Call shape [`cmp_read_fixext4_marker`](../document.lm2#L1429):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext4_marker(input_ctx input_type)
@@ -1920,9 +2048,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
 | `data` | `@` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_fixext8 ( cmp_ctx_t * ctx , int8_t * type , void * data )
@@ -1930,7 +2060,7 @@ bool cmp_read_fixext8 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext8`](../document.lm2#L1854):**
+**Call shape [`cmp_read_fixext8`](../document.lm2#L1477):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext8(input_ctx input_type input_data)
@@ -1950,8 +2080,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_fixext8_marker ( cmp_ctx_t * ctx , int8_t * type )
@@ -1959,7 +2091,7 @@ bool cmp_read_fixext8_marker ( cmp_ctx_t * ctx , int8_t * type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext8_marker`](../document.lm2#L1812):**
+**Call shape [`cmp_read_fixext8_marker`](../document.lm2#L1435):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext8_marker(input_ctx input_type)
@@ -1979,8 +2111,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `f` | `@float` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_float ( cmp_ctx_t * ctx , float * f )
@@ -1988,7 +2122,7 @@ bool cmp_read_float ( cmp_ctx_t * ctx , float * f )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_float`](../document.lm2#L2153):**
+**Call shape [`cmp_read_float`](../document.lm2#L1300):**
 
 ```lm2
 document\binary\cmp\cmp_read_float(input_ctx input_f)
@@ -2008,8 +2142,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `i` | `@c.int32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `i` | `@int32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_int ( cmp_ctx_t * ctx , int32_t * i )
@@ -2019,7 +2155,7 @@ Reads a signed integer that fits inside a signed int
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_int`](../document.lm2#L1709):**
+**Call shape [`cmp_read_int`](../document.lm2#L1332):**
 
 ```lm2
 document\binary\cmp\cmp_read_int(input_ctx input_i)
@@ -2037,8 +2173,10 @@ Source: [cmp.h:252](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `d` | `@c.int64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `d` | `@int64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_integer ( cmp_ctx_t * ctx , int64_t * d )
@@ -2048,7 +2186,7 @@ Reads a signed integer
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_integer`](../document.lm2#L1728):**
+**Call shape [`cmp_read_integer`](../document.lm2#L1351):**
 
 ```lm2
 document\binary\cmp\cmp_read_integer(input_ctx input_d)
@@ -2066,8 +2204,10 @@ Source: [cmp.h:258](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `d` | `@c.int64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `d` | `@int64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_long ( cmp_ctx_t * ctx , int64_t * d )
@@ -2077,7 +2217,7 @@ Reads a signed integer that fits inside a signed long
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_long`](../document.lm2#L1735):**
+**Call shape [`cmp_read_long`](../document.lm2#L1358):**
 
 ```lm2
 document\binary\cmp\cmp_read_long(input_ctx input_d)
@@ -2095,8 +2235,10 @@ Source: [cmp.h:255](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_map ( cmp_ctx_t * ctx , uint32_t * size )
@@ -2106,7 +2248,7 @@ Reads a map from the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_map`](../document.lm2#L2025):**
+**Call shape [`cmp_read_map`](../document.lm2#L1661):**
 
 ```lm2
 document\binary\cmp\cmp_read_map(input_ctx input_size)
@@ -2124,8 +2266,10 @@ Source: [cmp.h:314](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_nfix ( cmp_ctx_t * ctx , int8_t * c )
@@ -2133,7 +2277,7 @@ bool cmp_read_nfix ( cmp_ctx_t * ctx , int8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_nfix`](../document.lm2#L1765):**
+**Call shape [`cmp_read_nfix`](../document.lm2#L1388):**
 
 ```lm2
 document\binary\cmp\cmp_read_nfix(input_ctx input_c)
@@ -2153,7 +2297,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_nil ( cmp_ctx_t * ctx )
@@ -2163,7 +2309,7 @@ bool cmp_read_nil ( cmp_ctx_t * ctx )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_nil`](../document.lm2#L2180):**
+**Call shape [`cmp_read_nil`](../document.lm2#L2184):**
 
 ```lm2
 document\binary\cmp\cmp_read_nil(input_ctx)
@@ -2181,8 +2327,10 @@ Source: [cmp.h:284](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `@c.cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
@@ -2192,7 +2340,7 @@ Reads an object from the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_object`](../document.lm2#L1643):**
+**Call shape [`cmp_read_object`](../document.lm2#L1182):**
 
 ```lm2
 document\binary\cmp\cmp_read_object(input_ctx input_obj)
@@ -2210,8 +2358,10 @@ Source: [cmp.h:323](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_pfix ( cmp_ctx_t * ctx , uint8_t * c )
@@ -2219,7 +2369,7 @@ bool cmp_read_pfix ( cmp_ctx_t * ctx , uint8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_pfix`](../document.lm2#L2088):**
+**Call shape [`cmp_read_pfix`](../document.lm2#L1724):**
 
 ```lm2
 document\binary\cmp\cmp_read_pfix(input_ctx input_c)
@@ -2239,8 +2389,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `s` | `@c.int16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `s` | `@int16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_s16 ( cmp_ctx_t * ctx , int16_t * s )
@@ -2248,7 +2400,7 @@ bool cmp_read_s16 ( cmp_ctx_t * ctx , int16_t * s )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_s16`](../document.lm2#L1689):**
+**Call shape [`cmp_read_s16`](../document.lm2#L1312):**
 
 ```lm2
 document\binary\cmp\cmp_read_s16(input_ctx input_s)
@@ -2268,8 +2420,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `i` | `@c.int32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `i` | `@int32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_s32 ( cmp_ctx_t * ctx , int32_t * i )
@@ -2277,7 +2431,7 @@ bool cmp_read_s32 ( cmp_ctx_t * ctx , int32_t * i )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_s32`](../document.lm2#L1715):**
+**Call shape [`cmp_read_s32`](../document.lm2#L1338):**
 
 ```lm2
 document\binary\cmp\cmp_read_s32(input_ctx input_i)
@@ -2297,8 +2451,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `l` | `@c.int64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `l` | `@int64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_s64 ( cmp_ctx_t * ctx , int64_t * l )
@@ -2306,7 +2462,7 @@ bool cmp_read_s64 ( cmp_ctx_t * ctx , int64_t * l )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_s64`](../document.lm2#L1746):**
+**Call shape [`cmp_read_s64`](../document.lm2#L1369):**
 
 ```lm2
 document\binary\cmp\cmp_read_s64(input_ctx input_l)
@@ -2326,8 +2482,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_s8 ( cmp_ctx_t * ctx , int8_t * c )
@@ -2335,7 +2493,7 @@ bool cmp_read_s8 ( cmp_ctx_t * ctx , int8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_s8`](../document.lm2#L1771):**
+**Call shape [`cmp_read_s8`](../document.lm2#L1394):**
 
 ```lm2
 document\binary\cmp\cmp_read_s8(input_ctx input_c)
@@ -2355,8 +2513,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_sfix ( cmp_ctx_t * ctx , int8_t * c )
@@ -2364,7 +2524,7 @@ bool cmp_read_sfix ( cmp_ctx_t * ctx , int8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_sfix`](../document.lm2#L1777):**
+**Call shape [`cmp_read_sfix`](../document.lm2#L1400):**
 
 ```lm2
 document\binary\cmp\cmp_read_sfix(input_ctx input_c)
@@ -2384,8 +2544,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `s` | `@c.int16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `s` | `@int16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_short ( cmp_ctx_t * ctx , int16_t * s )
@@ -2395,7 +2557,7 @@ Reads a signed integer that fits inside a signed short
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_short`](../document.lm2#L1696):**
+**Call shape [`cmp_read_short`](../document.lm2#L1319):**
 
 ```lm2
 document\binary\cmp\cmp_read_short(input_ctx input_s)
@@ -2413,9 +2575,11 @@ Source: [cmp.h:249](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `data` | `@char` | — |
-| `size` | `@c.uint32_t` | — |
+| `size` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_str ( cmp_ctx_t * ctx , char * data , uint32_t * size )
@@ -2425,7 +2589,7 @@ Reads a string from the backend; according to the spec, the string's data ought 
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_str`](../document.lm2#L2122):**
+**Call shape [`cmp_read_str`](../document.lm2#L1169):**
 
 ```lm2
 document\binary\cmp\cmp_read_str(input_ctx input_data input_size)
@@ -2443,8 +2607,10 @@ Source: [cmp.h:299](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_str_size ( cmp_ctx_t * ctx , uint32_t * size )
@@ -2454,7 +2620,7 @@ Reads a string's size from the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_str_size`](../document.lm2#L2032):**
+**Call shape [`cmp_read_str_size`](../document.lm2#L1668):**
 
 ```lm2
 document\binary\cmp\cmp_read_str_size(input_ctx input_size)
@@ -2472,8 +2638,10 @@ Source: [cmp.h:296](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `s` | `@c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `s` | `@uint16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_u16 ( cmp_ctx_t * ctx , uint16_t * s )
@@ -2481,7 +2649,7 @@ bool cmp_read_u16 ( cmp_ctx_t * ctx , uint16_t * s )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_u16`](../document.lm2#L1973):**
+**Call shape [`cmp_read_u16`](../document.lm2#L1609):**
 
 ```lm2
 document\binary\cmp\cmp_read_u16(input_ctx input_s)
@@ -2501,8 +2669,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `i` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `i` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_u32 ( cmp_ctx_t * ctx , uint32_t * i )
@@ -2510,7 +2680,7 @@ bool cmp_read_u32 ( cmp_ctx_t * ctx , uint32_t * i )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_u32`](../document.lm2#L1992):**
+**Call shape [`cmp_read_u32`](../document.lm2#L1628):**
 
 ```lm2
 document\binary\cmp\cmp_read_u32(input_ctx input_i)
@@ -2530,8 +2700,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `l` | `@c.uint64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `l` | `@uint64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_u64 ( cmp_ctx_t * ctx , uint64_t * l )
@@ -2539,7 +2711,7 @@ bool cmp_read_u64 ( cmp_ctx_t * ctx , uint64_t * l )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_u64`](../document.lm2#L2044):**
+**Call shape [`cmp_read_u64`](../document.lm2#L1680):**
 
 ```lm2
 document\binary\cmp\cmp_read_u64(input_ctx input_l)
@@ -2559,8 +2731,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_u8 ( cmp_ctx_t * ctx , uint8_t * c )
@@ -2568,7 +2742,7 @@ bool cmp_read_u8 ( cmp_ctx_t * ctx , uint8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_u8`](../document.lm2#L2094):**
+**Call shape [`cmp_read_u8`](../document.lm2#L1730):**
 
 ```lm2
 document\binary\cmp\cmp_read_u8(input_ctx input_c)
@@ -2588,8 +2762,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_uchar ( cmp_ctx_t * ctx , uint8_t * c )
@@ -2599,7 +2775,7 @@ Reads an unsigned integer that fits inside an unsigned char
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_uchar`](../document.lm2#L2101):**
+**Call shape [`cmp_read_uchar`](../document.lm2#L1737):**
 
 ```lm2
 document\binary\cmp\cmp_read_uchar(input_ctx input_c)
@@ -2617,8 +2793,10 @@ Source: [cmp.h:261](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_ufix ( cmp_ctx_t * ctx , uint8_t * c )
@@ -2626,7 +2804,7 @@ bool cmp_read_ufix ( cmp_ctx_t * ctx , uint8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ufix`](../document.lm2#L2107):**
+**Call shape [`cmp_read_ufix`](../document.lm2#L1743):**
 
 ```lm2
 document\binary\cmp\cmp_read_ufix(input_ctx input_c)
@@ -2646,8 +2824,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `i` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `i` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_uint ( cmp_ctx_t * ctx , uint32_t * i )
@@ -2657,7 +2837,7 @@ Reads an unsigned integer that fits inside an unsigned int
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_uint`](../document.lm2#L1999):**
+**Call shape [`cmp_read_uint`](../document.lm2#L1635):**
 
 ```lm2
 document\binary\cmp\cmp_read_uint(input_ctx input_i)
@@ -2675,8 +2855,10 @@ Source: [cmp.h:267](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `u` | `@c.uint64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `u` | `@uint64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_uinteger ( cmp_ctx_t * ctx , uint64_t * u )
@@ -2686,7 +2868,7 @@ Reads an unsigned integer
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_uinteger`](../document.lm2#L2056):**
+**Call shape [`cmp_read_uinteger`](../document.lm2#L1692):**
 
 ```lm2
 document\binary\cmp\cmp_read_uinteger(input_ctx input_u)
@@ -2704,8 +2886,10 @@ Source: [cmp.h:273](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `u` | `@c.uint64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `u` | `@uint64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_ulong ( cmp_ctx_t * ctx , uint64_t * u )
@@ -2715,7 +2899,7 @@ Reads an unsigned integer that fits inside an unsigned long
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ulong`](../document.lm2#L2063):**
+**Call shape [`cmp_read_ulong`](../document.lm2#L1699):**
 
 ```lm2
 document\binary\cmp\cmp_read_ulong(input_ctx input_u)
@@ -2733,8 +2917,10 @@ Source: [cmp.h:270](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `s` | `@c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `s` | `@uint16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_read_ushort ( cmp_ctx_t * ctx , uint16_t * s )
@@ -2744,7 +2930,7 @@ Reads an unsigned integer that fits inside an unsigned short
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ushort`](../document.lm2#L1980):**
+**Call shape [`cmp_read_ushort`](../document.lm2#L1616):**
 
 ```lm2
 document\binary\cmp\cmp_read_ushort(input_ctx input_s)
@@ -2762,8 +2948,10 @@ Source: [cmp.h:264](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `@c.cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_skip_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
@@ -2773,7 +2961,7 @@ Skips the next object from the backend. If that object is an array or map, this 
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_skip_object`](../document.lm2#L1652):**
+**Call shape [`cmp_skip_object`](../document.lm2#L1191):**
 
 ```lm2
 document\binary\cmp\cmp_skip_object(input_ctx input_obj)
@@ -2791,8 +2979,10 @@ Source: [cmp.h:326](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `@c.cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_skip_object_flat ( cmp_ctx_t * ctx , cmp_object_t * obj )
@@ -2806,7 +2996,7 @@ the data source, you should use `cmp_skip_object`.
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_skip_object_flat`](../document.lm2#L1662):**
+**Call shape [`cmp_skip_object_flat`](../document.lm2#L1201):**
 
 ```lm2
 document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
@@ -2824,9 +3014,11 @@ Source: [cmp.h:338](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `@c.cmp_object_t` | — |
-| `limit` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@cmp_object_t` | — |
+| `limit` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_skip_object_limit ( cmp_ctx_t * ctx , cmp_object_t * obj , uint32_t limit ) __attribute__ ( ( deprecated ) )
@@ -2854,7 +3046,7 @@ contains 4 arrays that each contain 1 string, you would still call
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_skip_object_limit`](../document.lm2#L1677):**
+**Call shape [`cmp_skip_object_limit`](../document.lm2#L1216):**
 
 ```lm2
 document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
@@ -2872,7 +3064,9 @@ Source: [cmp.h:365](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_skip_object_no_limit ( cmp_ctx_t * ctx )
@@ -2886,7 +3080,7 @@ the data source, you should use `cmp_skip_object`.
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_skip_object_no_limit`](../document.lm2#L2186):**
+**Call shape [`cmp_skip_object_no_limit`](../document.lm2#L2190):**
 
 ```lm2
 document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
@@ -2904,7 +3098,9 @@ Source: [cmp.h:355](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * cmp_strerror ( cmp_ctx_t * ctx )
@@ -2914,7 +3110,7 @@ Returns a string description of a CMP context's error
 
 **Native result:** `const char *`.
 
-**Call shape [`cmp_strerror`](../document.lm2#L2214):**
+**Call shape [`cmp_strerror`](../document.lm2#L2174):**
 
 ```lm2
 document\binary\cmp\cmp_strerror(input_ctx)
@@ -2932,6 +3128,8 @@ Source: [cmp.h:147](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 No arguments.
 
+**LMX result type:** `uint32_t`.
+
 ```c
 uint32_t cmp_version ( void )
 ```
@@ -2940,7 +3138,7 @@ Returns CMP's version
 
 **Native result:** `uint32_t`.
 
-**Call shape [`cmp_version`](../document.lm2#L2169):**
+**Call shape [`cmp_version`](../document.lm2#L2163):**
 
 ```lm2
 document\binary\cmp\cmp_version()
@@ -2958,8 +3156,10 @@ Source: [cmp.h:141](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_array ( cmp_ctx_t * ctx , uint32_t size )
@@ -2969,7 +3169,7 @@ Writes an array to the backend.
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_array`](../document.lm2#L1401):**
+**Call shape [`cmp_write_array`](../document.lm2#L1808):**
 
 ```lm2
 document\binary\cmp\cmp_write_array(input_ctx input_size)
@@ -2987,8 +3187,10 @@ Source: [cmp.h:220](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_array16 ( cmp_ctx_t * ctx , uint16_t size )
@@ -2996,7 +3198,7 @@ bool cmp_write_array16 ( cmp_ctx_t * ctx , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_array16`](../document.lm2#L1359):**
+**Call shape [`cmp_write_array16`](../document.lm2#L1766):**
 
 ```lm2
 document\binary\cmp\cmp_write_array16(input_ctx input_size)
@@ -3016,8 +3218,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_array32 ( cmp_ctx_t * ctx , uint32_t size )
@@ -3025,7 +3229,7 @@ bool cmp_write_array32 ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_array32`](../document.lm2#L1407):**
+**Call shape [`cmp_write_array32`](../document.lm2#L1814):**
 
 ```lm2
 document\binary\cmp\cmp_write_array32(input_ctx input_size)
@@ -3045,9 +3249,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_void_ptr` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_bin ( cmp_ctx_t * ctx , const void * data , uint32_t size )
@@ -3057,7 +3263,7 @@ Writes binary data to the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin`](../document.lm2#L1315):**
+**Call shape [`cmp_write_bin`](../document.lm2#L799):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin(input_ctx input_data input_size)
@@ -3075,9 +3281,11 @@ Source: [cmp.h:211](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
-| `size` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_void_ptr` | — |
+| `size` | `uint16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_bin16 ( cmp_ctx_t * ctx , const void * data , uint16_t size )
@@ -3085,7 +3293,7 @@ bool cmp_write_bin16 ( cmp_ctx_t * ctx , const void * data , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin16`](../document.lm2#L1300):**
+**Call shape [`cmp_write_bin16`](../document.lm2#L784):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
@@ -3105,8 +3313,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_bin16_marker ( cmp_ctx_t * ctx , uint16_t size )
@@ -3114,7 +3324,7 @@ bool cmp_write_bin16_marker ( cmp_ctx_t * ctx , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin16_marker`](../document.lm2#L1365):**
+**Call shape [`cmp_write_bin16_marker`](../document.lm2#L1772):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
@@ -3134,9 +3344,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_void_ptr` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_bin32 ( cmp_ctx_t * ctx , const void * data , uint32_t size )
@@ -3144,7 +3356,7 @@ bool cmp_write_bin32 ( cmp_ctx_t * ctx , const void * data , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin32`](../document.lm2#L1322):**
+**Call shape [`cmp_write_bin32`](../document.lm2#L806):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
@@ -3164,8 +3376,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_bin32_marker ( cmp_ctx_t * ctx , uint32_t size )
@@ -3173,7 +3387,7 @@ bool cmp_write_bin32_marker ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin32_marker`](../document.lm2#L1413):**
+**Call shape [`cmp_write_bin32_marker`](../document.lm2#L1820):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
@@ -3193,9 +3407,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_void_ptr` | — |
+| `size` | `uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_bin8 ( cmp_ctx_t * ctx , const void * data , uint8_t size )
@@ -3203,7 +3419,7 @@ bool cmp_write_bin8 ( cmp_ctx_t * ctx , const void * data , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin8`](../document.lm2#L1336):**
+**Call shape [`cmp_write_bin8`](../document.lm2#L820):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
@@ -3223,8 +3439,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_bin8_marker ( cmp_ctx_t * ctx , uint8_t size )
@@ -3232,7 +3450,7 @@ bool cmp_write_bin8_marker ( cmp_ctx_t * ctx , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin8_marker`](../document.lm2#L1529):**
+**Call shape [`cmp_write_bin8_marker`](../document.lm2#L1936):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
@@ -3252,8 +3470,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_bin_marker ( cmp_ctx_t * ctx , uint32_t size )
@@ -3263,7 +3483,7 @@ Writes the binary data marker to the backend. This is useful if you are writing 
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin_marker`](../document.lm2#L1421):**
+**Call shape [`cmp_write_bin_marker`](../document.lm2#L1828):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin_marker(input_ctx input_size)
@@ -3281,8 +3501,10 @@ Source: [cmp.h:214](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `b` | `c.bool` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `b` | `native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_bool ( cmp_ctx_t * ctx , bool b )
@@ -3292,7 +3514,7 @@ Writes a boolean value to the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bool`](../document.lm2#L908):**
+**Call shape [`cmp_write_bool`](../document.lm2#L1121):**
 
 ```lm2
 document\binary\cmp\cmp_write_bool(input_ctx input_b)
@@ -3310,8 +3532,10 @@ Source: [cmp.h:173](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `d` | `double` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_decimal ( cmp_ctx_t * ctx , double d )
@@ -3321,7 +3545,7 @@ Writes a floating-point value (either single or double-precision) to the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_decimal`](../document.lm2#L1566):**
+**Call shape [`cmp_write_decimal`](../document.lm2#L833):**
 
 ```lm2
 document\binary\cmp\cmp_write_decimal(input_ctx input_d)
@@ -3339,8 +3563,10 @@ Source: [cmp.h:156](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `d` | `double` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_double ( cmp_ctx_t * ctx , double d )
@@ -3348,7 +3574,7 @@ bool cmp_write_double ( cmp_ctx_t * ctx , double d )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_double`](../document.lm2#L1572):**
+**Call shape [`cmp_write_double`](../document.lm2#L839):**
 
 ```lm2
 document\binary\cmp\cmp_write_double(input_ctx input_d)
@@ -3368,10 +3594,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint32_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint32_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_ext ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const void * data )
@@ -3381,7 +3609,7 @@ Writes an extended type to the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext`](../document.lm2#L1127):**
+**Call shape [`cmp_write_ext`](../document.lm2#L1070):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
@@ -3399,10 +3627,12 @@ Source: [cmp.h:226](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint16_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint16_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_ext16 ( cmp_ctx_t * ctx , int8_t type , uint16_t size , const void * data )
@@ -3410,7 +3640,7 @@ bool cmp_write_ext16 ( cmp_ctx_t * ctx , int8_t type , uint16_t size , const voi
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext16`](../document.lm2#L1087):**
+**Call shape [`cmp_write_ext16`](../document.lm2#L1030):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
@@ -3430,9 +3660,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_ext16_marker ( cmp_ctx_t * ctx , int8_t type , uint16_t size )
@@ -3440,7 +3672,7 @@ bool cmp_write_ext16_marker ( cmp_ctx_t * ctx , int8_t type , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext16_marker`](../document.lm2#L1071):**
+**Call shape [`cmp_write_ext16_marker`](../document.lm2#L1014):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
@@ -3460,10 +3692,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint32_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint32_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_ext32 ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const void * data )
@@ -3471,7 +3705,7 @@ bool cmp_write_ext32 ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const voi
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext32`](../document.lm2#L1135):**
+**Call shape [`cmp_write_ext32`](../document.lm2#L1078):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
@@ -3491,9 +3725,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_ext32_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
@@ -3501,7 +3737,7 @@ bool cmp_write_ext32_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext32_marker`](../document.lm2#L1101):**
+**Call shape [`cmp_write_ext32_marker`](../document.lm2#L1044):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
@@ -3521,10 +3757,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint8_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint8_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_ext8 ( cmp_ctx_t * ctx , int8_t type , uint8_t size , const void * data )
@@ -3532,7 +3770,7 @@ bool cmp_write_ext8 ( cmp_ctx_t * ctx , int8_t type , uint8_t size , const void 
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext8`](../document.lm2#L1165):**
+**Call shape [`cmp_write_ext8`](../document.lm2#L1108):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
@@ -3552,9 +3790,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_ext8_marker ( cmp_ctx_t * ctx , int8_t type , uint8_t size )
@@ -3562,7 +3802,7 @@ bool cmp_write_ext8_marker ( cmp_ctx_t * ctx , int8_t type , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext8_marker`](../document.lm2#L1149):**
+**Call shape [`cmp_write_ext8_marker`](../document.lm2#L1092):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
@@ -3582,9 +3822,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_ext_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
@@ -3594,7 +3836,7 @@ Writes the extended type marker to the backend. This is useful if you want to wr
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext_marker`](../document.lm2#L1110):**
+**Call shape [`cmp_write_ext_marker`](../document.lm2#L1053):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
@@ -3612,7 +3854,9 @@ Source: [cmp.h:230](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_false ( cmp_ctx_t * ctx )
@@ -3622,7 +3866,7 @@ Writes false to the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_false`](../document.lm2#L2192):**
+**Call shape [`cmp_write_false`](../document.lm2#L2196):**
 
 ```lm2
 document\binary\cmp\cmp_write_false(input_ctx)
@@ -3640,8 +3884,10 @@ Source: [cmp.h:170](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_fixarray ( cmp_ctx_t * ctx , uint8_t size )
@@ -3649,7 +3895,7 @@ bool cmp_write_fixarray ( cmp_ctx_t * ctx , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixarray`](../document.lm2#L1535):**
+**Call shape [`cmp_write_fixarray`](../document.lm2#L1942):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixarray(input_ctx input_size)
@@ -3669,9 +3915,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_fixext1 ( cmp_ctx_t * ctx , int8_t type , const void * data )
@@ -3679,7 +3927,7 @@ bool cmp_write_fixext1 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext1`](../document.lm2#L1029):**
+**Call shape [`cmp_write_fixext1`](../document.lm2#L972):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
@@ -3699,9 +3947,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_fixext16 ( cmp_ctx_t * ctx , int8_t type , const void * data )
@@ -3709,7 +3959,7 @@ bool cmp_write_fixext16 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext16`](../document.lm2#L1036):**
+**Call shape [`cmp_write_fixext16`](../document.lm2#L979):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
@@ -3729,8 +3979,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_fixext16_marker ( cmp_ctx_t * ctx , int8_t type )
@@ -3738,7 +3990,7 @@ bool cmp_write_fixext16_marker ( cmp_ctx_t * ctx , int8_t type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext16_marker`](../document.lm2#L991):**
+**Call shape [`cmp_write_fixext16_marker`](../document.lm2#L934):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
@@ -3758,8 +4010,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_fixext1_marker ( cmp_ctx_t * ctx , int8_t type )
@@ -3767,7 +4021,7 @@ bool cmp_write_fixext1_marker ( cmp_ctx_t * ctx , int8_t type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext1_marker`](../document.lm2#L997):**
+**Call shape [`cmp_write_fixext1_marker`](../document.lm2#L940):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
@@ -3787,9 +4041,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_fixext2 ( cmp_ctx_t * ctx , int8_t type , const void * data )
@@ -3797,7 +4053,7 @@ bool cmp_write_fixext2 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext2`](../document.lm2#L1043):**
+**Call shape [`cmp_write_fixext2`](../document.lm2#L986):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
@@ -3817,8 +4073,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_fixext2_marker ( cmp_ctx_t * ctx , int8_t type )
@@ -3826,7 +4084,7 @@ bool cmp_write_fixext2_marker ( cmp_ctx_t * ctx , int8_t type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext2_marker`](../document.lm2#L1003):**
+**Call shape [`cmp_write_fixext2_marker`](../document.lm2#L946):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
@@ -3846,9 +4104,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_fixext4 ( cmp_ctx_t * ctx , int8_t type , const void * data )
@@ -3856,7 +4116,7 @@ bool cmp_write_fixext4 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext4`](../document.lm2#L1050):**
+**Call shape [`cmp_write_fixext4`](../document.lm2#L993):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
@@ -3876,8 +4136,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_fixext4_marker ( cmp_ctx_t * ctx , int8_t type )
@@ -3885,7 +4147,7 @@ bool cmp_write_fixext4_marker ( cmp_ctx_t * ctx , int8_t type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext4_marker`](../document.lm2#L1009):**
+**Call shape [`cmp_write_fixext4_marker`](../document.lm2#L952):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
@@ -3905,9 +4167,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_fixext8 ( cmp_ctx_t * ctx , int8_t type , const void * data )
@@ -3915,7 +4179,7 @@ bool cmp_write_fixext8 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext8`](../document.lm2#L1057):**
+**Call shape [`cmp_write_fixext8`](../document.lm2#L1000):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
@@ -3935,8 +4199,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_fixext8_marker ( cmp_ctx_t * ctx , int8_t type )
@@ -3944,7 +4210,7 @@ bool cmp_write_fixext8_marker ( cmp_ctx_t * ctx , int8_t type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext8_marker`](../document.lm2#L1015):**
+**Call shape [`cmp_write_fixext8_marker`](../document.lm2#L958):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
@@ -3964,8 +4230,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_fixmap ( cmp_ctx_t * ctx , uint8_t size )
@@ -3973,7 +4241,7 @@ bool cmp_write_fixmap ( cmp_ctx_t * ctx , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixmap`](../document.lm2#L1541):**
+**Call shape [`cmp_write_fixmap`](../document.lm2#L1948):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixmap(input_ctx input_size)
@@ -3993,9 +4261,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_char_ptr` | — |
+| `size` | `uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_fixstr ( cmp_ctx_t * ctx , const char * data , uint8_t size )
@@ -4003,7 +4273,7 @@ bool cmp_write_fixstr ( cmp_ctx_t * ctx , const char * data , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixstr`](../document.lm2#L1226):**
+**Call shape [`cmp_write_fixstr`](../document.lm2#L763):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
@@ -4023,8 +4293,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_fixstr_marker ( cmp_ctx_t * ctx , uint8_t size )
@@ -4032,7 +4304,7 @@ bool cmp_write_fixstr_marker ( cmp_ctx_t * ctx , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixstr_marker`](../document.lm2#L1547):**
+**Call shape [`cmp_write_fixstr_marker`](../document.lm2#L1954):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
@@ -4052,8 +4324,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `f` | `float` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_float ( cmp_ctx_t * ctx , float f )
@@ -4061,7 +4335,7 @@ bool cmp_write_float ( cmp_ctx_t * ctx , float f )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_float`](../document.lm2#L1584):**
+**Call shape [`cmp_write_float`](../document.lm2#L851):**
 
 ```lm2
 document\binary\cmp\cmp_write_float(input_ctx input_f)
@@ -4081,8 +4355,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `d` | `c.int64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `d` | `int64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_integer ( cmp_ctx_t * ctx , int64_t d )
@@ -4092,7 +4368,7 @@ Writes a signed integer to the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_integer`](../document.lm2#L945):**
+**Call shape [`cmp_write_integer`](../document.lm2#L888):**
 
 ```lm2
 document\binary\cmp\cmp_write_integer(input_ctx input_d)
@@ -4110,8 +4386,10 @@ Source: [cmp.h:150](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_map ( cmp_ctx_t * ctx , uint32_t size )
@@ -4121,7 +4399,7 @@ Writes a map to the backend.
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_map`](../document.lm2#L1428):**
+**Call shape [`cmp_write_map`](../document.lm2#L1835):**
 
 ```lm2
 document\binary\cmp\cmp_write_map(input_ctx input_size)
@@ -4139,8 +4417,10 @@ Source: [cmp.h:223](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_map16 ( cmp_ctx_t * ctx , uint16_t size )
@@ -4148,7 +4428,7 @@ bool cmp_write_map16 ( cmp_ctx_t * ctx , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_map16`](../document.lm2#L1371):**
+**Call shape [`cmp_write_map16`](../document.lm2#L1778):**
 
 ```lm2
 document\binary\cmp\cmp_write_map16(input_ctx input_size)
@@ -4168,8 +4448,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_map32 ( cmp_ctx_t * ctx , uint32_t size )
@@ -4177,7 +4459,7 @@ bool cmp_write_map32 ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_map32`](../document.lm2#L1434):**
+**Call shape [`cmp_write_map32`](../document.lm2#L1841):**
 
 ```lm2
 document\binary\cmp\cmp_write_map32(input_ctx input_size)
@@ -4197,8 +4479,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_nfix ( cmp_ctx_t * ctx , int8_t c )
@@ -4206,7 +4490,7 @@ bool cmp_write_nfix ( cmp_ctx_t * ctx , int8_t c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_nfix`](../document.lm2#L968):**
+**Call shape [`cmp_write_nfix`](../document.lm2#L911):**
 
 ```lm2
 document\binary\cmp\cmp_write_nfix(input_ctx input_c)
@@ -4226,7 +4510,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_nil ( cmp_ctx_t * ctx )
@@ -4236,7 +4522,7 @@ Writes NULL to the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_nil`](../document.lm2#L2198):**
+**Call shape [`cmp_write_nil`](../document.lm2#L2202):**
 
 ```lm2
 document\binary\cmp\cmp_write_nil(input_ctx)
@@ -4254,8 +4540,10 @@ Source: [cmp.h:164](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_object ( cmp_ctx_t * ctx , const cmp_object_t * obj )
@@ -4265,7 +4553,7 @@ Writes an object to the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_object`](../document.lm2#L1246):**
+**Call shape [`cmp_write_object`](../document.lm2#L1229):**
 
 ```lm2
 document\binary\cmp\cmp_write_object(input_ctx input_obj)
@@ -4283,8 +4571,10 @@ Source: [cmp.h:236](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_object_v4 ( cmp_ctx_t * ctx , const cmp_object_t * obj )
@@ -4294,7 +4584,7 @@ Writes an object to the backend. This avoids using the STR8 marker, which is uns
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_object_v4`](../document.lm2#L1254):**
+**Call shape [`cmp_write_object_v4`](../document.lm2#L1237):**
 
 ```lm2
 document\binary\cmp\cmp_write_object_v4(input_ctx input_obj)
@@ -4312,8 +4602,10 @@ Source: [cmp.h:239](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_pfix ( cmp_ctx_t * ctx , uint8_t c )
@@ -4321,7 +4613,7 @@ bool cmp_write_pfix ( cmp_ctx_t * ctx , uint8_t c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_pfix`](../document.lm2#L1506):**
+**Call shape [`cmp_write_pfix`](../document.lm2#L1913):**
 
 ```lm2
 document\binary\cmp\cmp_write_pfix(input_ctx input_c)
@@ -4341,8 +4633,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `s` | `c.int16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `s` | `int16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_s16 ( cmp_ctx_t * ctx , int16_t s )
@@ -4350,7 +4644,7 @@ bool cmp_write_s16 ( cmp_ctx_t * ctx , int16_t s )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_s16`](../document.lm2#L920):**
+**Call shape [`cmp_write_s16`](../document.lm2#L863):**
 
 ```lm2
 document\binary\cmp\cmp_write_s16(input_ctx input_s)
@@ -4370,8 +4664,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `i` | `c.int32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `i` | `int32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_s32 ( cmp_ctx_t * ctx , int32_t i )
@@ -4379,7 +4675,7 @@ bool cmp_write_s32 ( cmp_ctx_t * ctx , int32_t i )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_s32`](../document.lm2#L932):**
+**Call shape [`cmp_write_s32`](../document.lm2#L875):**
 
 ```lm2
 document\binary\cmp\cmp_write_s32(input_ctx input_i)
@@ -4399,8 +4695,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `l` | `c.int64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `l` | `int64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_s64 ( cmp_ctx_t * ctx , int64_t l )
@@ -4408,7 +4706,7 @@ bool cmp_write_s64 ( cmp_ctx_t * ctx , int64_t l )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_s64`](../document.lm2#L956):**
+**Call shape [`cmp_write_s64`](../document.lm2#L899):**
 
 ```lm2
 document\binary\cmp\cmp_write_s64(input_ctx input_l)
@@ -4428,8 +4726,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_s8 ( cmp_ctx_t * ctx , int8_t c )
@@ -4437,7 +4737,7 @@ bool cmp_write_s8 ( cmp_ctx_t * ctx , int8_t c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_s8`](../document.lm2#L974):**
+**Call shape [`cmp_write_s8`](../document.lm2#L917):**
 
 ```lm2
 document\binary\cmp\cmp_write_s8(input_ctx input_c)
@@ -4457,8 +4757,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `int8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_sfix ( cmp_ctx_t * ctx , int8_t c )
@@ -4466,7 +4768,7 @@ bool cmp_write_sfix ( cmp_ctx_t * ctx , int8_t c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_sfix`](../document.lm2#L980):**
+**Call shape [`cmp_write_sfix`](../document.lm2#L923):**
 
 ```lm2
 document\binary\cmp\cmp_write_sfix(input_ctx input_c)
@@ -4486,9 +4788,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_char_ptr` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_str ( cmp_ctx_t * ctx , const char * data , uint32_t size )
@@ -4498,7 +4802,7 @@ Writes a string to the backend; according to the MessagePack spec, this must be 
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str`](../document.lm2#L1195):**
+**Call shape [`cmp_write_str`](../document.lm2#L732):**
 
 ```lm2
 document\binary\cmp\cmp_write_str(input_ctx input_data input_size)
@@ -4516,9 +4820,11 @@ Source: [cmp.h:182](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
-| `size` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_char_ptr` | — |
+| `size` | `uint16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_str16 ( cmp_ctx_t * ctx , const char * data , uint16_t size )
@@ -4526,7 +4832,7 @@ bool cmp_write_str16 ( cmp_ctx_t * ctx , const char * data , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str16`](../document.lm2#L1179):**
+**Call shape [`cmp_write_str16`](../document.lm2#L716):**
 
 ```lm2
 document\binary\cmp\cmp_write_str16(input_ctx input_data input_size)
@@ -4546,8 +4852,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_str16_marker ( cmp_ctx_t * ctx , uint16_t size )
@@ -4555,7 +4863,7 @@ bool cmp_write_str16_marker ( cmp_ctx_t * ctx , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str16_marker`](../document.lm2#L1377):**
+**Call shape [`cmp_write_str16_marker`](../document.lm2#L1784):**
 
 ```lm2
 document\binary\cmp\cmp_write_str16_marker(input_ctx input_size)
@@ -4575,9 +4883,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_char_ptr` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_str32 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
@@ -4585,7 +4895,7 @@ bool cmp_write_str32 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str32`](../document.lm2#L1202):**
+**Call shape [`cmp_write_str32`](../document.lm2#L739):**
 
 ```lm2
 document\binary\cmp\cmp_write_str32(input_ctx input_data input_size)
@@ -4605,8 +4915,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_str32_marker ( cmp_ctx_t * ctx , uint32_t size )
@@ -4614,7 +4926,7 @@ bool cmp_write_str32_marker ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str32_marker`](../document.lm2#L1440):**
+**Call shape [`cmp_write_str32_marker`](../document.lm2#L1847):**
 
 ```lm2
 document\binary\cmp\cmp_write_str32_marker(input_ctx input_size)
@@ -4634,9 +4946,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_char_ptr` | — |
+| `size` | `uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_str8 ( cmp_ctx_t * ctx , const char * data , uint8_t size )
@@ -4644,7 +4958,7 @@ bool cmp_write_str8 ( cmp_ctx_t * ctx , const char * data , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str8`](../document.lm2#L1233):**
+**Call shape [`cmp_write_str8`](../document.lm2#L770):**
 
 ```lm2
 document\binary\cmp\cmp_write_str8(input_ctx input_data input_size)
@@ -4664,8 +4978,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_str8_marker ( cmp_ctx_t * ctx , uint8_t size )
@@ -4673,7 +4989,7 @@ bool cmp_write_str8_marker ( cmp_ctx_t * ctx , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str8_marker`](../document.lm2#L1553):**
+**Call shape [`cmp_write_str8_marker`](../document.lm2#L1960):**
 
 ```lm2
 document\binary\cmp\cmp_write_str8_marker(input_ctx input_size)
@@ -4693,8 +5009,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_str_marker ( cmp_ctx_t * ctx , uint32_t size )
@@ -4704,7 +5022,7 @@ Writes the string marker to the backend. This is useful if you are writing data 
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str_marker`](../document.lm2#L1448):**
+**Call shape [`cmp_write_str_marker`](../document.lm2#L1855):**
 
 ```lm2
 document\binary\cmp\cmp_write_str_marker(input_ctx input_size)
@@ -4722,8 +5040,10 @@ Source: [cmp.h:196](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_str_marker_v4 ( cmp_ctx_t * ctx , uint32_t size )
@@ -4733,7 +5053,7 @@ Writes the string marker to the backend. This is useful if you are writing data 
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str_marker_v4`](../document.lm2#L1457):**
+**Call shape [`cmp_write_str_marker_v4`](../document.lm2#L1864):**
 
 ```lm2
 document\binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
@@ -4751,9 +5071,11 @@ Source: [cmp.h:202](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_char_ptr` | — |
+| `size` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_str_v4 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
@@ -4763,7 +5085,7 @@ Writes a string to the backend. This avoids using the STR8 marker, which is unsu
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str_v4`](../document.lm2#L1212):**
+**Call shape [`cmp_write_str_v4`](../document.lm2#L749):**
 
 ```lm2
 document\binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
@@ -4781,7 +5103,9 @@ Source: [cmp.h:188](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_true ( cmp_ctx_t * ctx )
@@ -4791,7 +5115,7 @@ Writes true to the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_true`](../document.lm2#L2204):**
+**Call shape [`cmp_write_true`](../document.lm2#L2208):**
 
 ```lm2
 document\binary\cmp\cmp_write_true(input_ctx)
@@ -4809,8 +5133,10 @@ Source: [cmp.h:167](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `s` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `s` | `uint16_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_u16 ( cmp_ctx_t * ctx , uint16_t s )
@@ -4818,7 +5144,7 @@ bool cmp_write_u16 ( cmp_ctx_t * ctx , uint16_t s )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_u16`](../document.lm2#L1348):**
+**Call shape [`cmp_write_u16`](../document.lm2#L1755):**
 
 ```lm2
 document\binary\cmp\cmp_write_u16(input_ctx input_s)
@@ -4838,8 +5164,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `i` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `i` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_u32 ( cmp_ctx_t * ctx , uint32_t i )
@@ -4847,7 +5175,7 @@ bool cmp_write_u32 ( cmp_ctx_t * ctx , uint32_t i )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_u32`](../document.lm2#L1389):**
+**Call shape [`cmp_write_u32`](../document.lm2#L1796):**
 
 ```lm2
 document\binary\cmp\cmp_write_u32(input_ctx input_i)
@@ -4867,8 +5195,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `l` | `c.uint64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `l` | `uint64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_u64 ( cmp_ctx_t * ctx , uint64_t l )
@@ -4876,7 +5206,7 @@ bool cmp_write_u64 ( cmp_ctx_t * ctx , uint64_t l )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_u64`](../document.lm2#L1469):**
+**Call shape [`cmp_write_u64`](../document.lm2#L1876):**
 
 ```lm2
 document\binary\cmp\cmp_write_u64(input_ctx input_l)
@@ -4896,8 +5226,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_u8 ( cmp_ctx_t * ctx , uint8_t c )
@@ -4905,7 +5237,7 @@ bool cmp_write_u8 ( cmp_ctx_t * ctx , uint8_t c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_u8`](../document.lm2#L1512):**
+**Call shape [`cmp_write_u8`](../document.lm2#L1919):**
 
 ```lm2
 document\binary\cmp\cmp_write_u8(input_ctx input_c)
@@ -4925,8 +5257,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `b` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `b` | `uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_u8_as_bool ( cmp_ctx_t * ctx , uint8_t b )
@@ -4936,7 +5270,7 @@ Writes an unsigned char's value to the backend as a boolean. This is useful if y
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_u8_as_bool`](../document.lm2#L1495):**
+**Call shape [`cmp_write_u8_as_bool`](../document.lm2#L1902):**
 
 ```lm2
 document\binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
@@ -4954,8 +5288,10 @@ Source: [cmp.h:176](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `uint8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_ufix ( cmp_ctx_t * ctx , uint8_t c )
@@ -4963,7 +5299,7 @@ bool cmp_write_ufix ( cmp_ctx_t * ctx , uint8_t c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ufix`](../document.lm2#L1518):**
+**Call shape [`cmp_write_ufix`](../document.lm2#L1925):**
 
 ```lm2
 document\binary\cmp\cmp_write_ufix(input_ctx input_c)
@@ -4983,8 +5319,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `u` | `c.uint64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `u` | `uint64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cmp_write_uinteger ( cmp_ctx_t * ctx , uint64_t u )
@@ -4994,7 +5332,7 @@ Writes an unsigned integer to the backend
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_uinteger`](../document.lm2#L1481):**
+**Call shape [`cmp_write_uinteger`](../document.lm2#L1888):**
 
 ```lm2
 document\binary\cmp\cmp_write_uinteger(input_ctx input_u)

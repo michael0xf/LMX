@@ -4,6 +4,7 @@ C99Help_netsurf_extra_libwapcaplet:
     []char: component "netsurf_extra:libwapcaplet"
     []char: revision "2026-12-06"
     []char: adapterFile "text.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/netsurf_extra_libwapcaplet.lmx"
     []char: methodGuide "help/netsurf_extra_libwapcaplet.md#method-capi_6ed903f5d6d05d4f"
     Brief:
@@ -13,8 +14,8 @@ C99Help_netsurf_extra_libwapcaplet:
         []char: nativeSymbol "lwc_intern_string"
         []char: cDeclaration "extern lwc_error lwc_intern_string ( const char * s , size_t slen , lwc_string * * ret )"
         []char: nativeResult "lwc_error"
-        []char: resultModel "c.lwc_error"
-        []char: adapterResult "c.lwc_error"
+        []char: resultModel "lwc_error"
+        []char: adapterResult "lwc_error"
         []char: version "0.4.3"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -50,15 +51,15 @@ C99Help_netsurf_extra_libwapcaplet:
             []char: meaning "Writable native lwc_string pointer slot initialized to null; retain the returned reference until checks finish."
     ---
     Contracts:
-        ObserveByteLength :: (c.lmx_netsurf_extra_libwapcaplet_readonly_char_891b802b3e: input0; size_t: input1; @@c.lwc_string: input2; c.lwc_error: nativeResult; return: size_t)
-        ObserveBytesAreLmx :: (c.lmx_netsurf_extra_libwapcaplet_readonly_char_891b802b3e: input0; size_t: input1; @@c.lwc_string: input2; c.lwc_error: nativeResult; return: []u8)
+        ObserveByteLength :: (const_char_ptr: input0; size_t: input1; @@text\libwapcaplet\lwc_string: input2; text\libwapcaplet\lwc_error: nativeResult; return: size_t)
+        ObserveBytesAreLmx :: (const_char_ptr: input0; size_t: input1; @@text\libwapcaplet\lwc_string: input2; text\libwapcaplet\lwc_error: nativeResult; return: []uint8_t)
     ---
     Examples:
         usage:
-            c.lmx_netsurf_extra_libwapcaplet_readonly_char_891b802b3e: s
+            const_char_ptr: s
             size_t: slen
-            @@c.lwc_string: ret
-            return: c.lwc_error
+            @@text\libwapcaplet\lwc_string: ret
+            return: text\libwapcaplet\lwc_error
             run:
                 return: text\lwc_intern_string(s slen ret)
     ---
@@ -77,12 +78,12 @@ C99Help_netsurf_extra_libwapcaplet:
         observationBytesAreLmx:
             []char: argument "observeBytesAreLmx"
             []char: meaning "Compare the interned string data to exactly the three bytes LMX. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-            []char: resultType "[]u8"
+            []char: resultType "[]uint8_t"
             []char: expected "[76, 77, 88]"
         behavior:
-            c.lmx_netsurf_extra_libwapcaplet_readonly_char_891b802b3e: s
+            const_char_ptr: s
             size_t: slen
-            @@c.lwc_string: ret
+            @@text\libwapcaplet\lwc_string: ret
             @C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveByteLength: observeByteLength
             @C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveBytesAreLmx: observeBytesAreLmx
             return: int
@@ -90,16 +91,16 @@ C99Help_netsurf_extra_libwapcaplet:
                 throws: copy(@observeByteLength\throws) copy(@observeBytesAreLmx\throws)
                 @C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveByteLength: savedByteLength observeByteLength
                 @C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveBytesAreLmx: savedBytesAreLmx observeBytesAreLmx
-                c.lmx_netsurf_extra_libwapcaplet_readonly_char_891b802b3e: input00_00 s
+                const_char_ptr: input00_00 s
                 size_t: input00_01 slen
-                @@c.lwc_string: input00_02 ret
-                c.lwc_error: actual00 C99Help_netsurf_extra_libwapcaplet\Examples\usage\run(input00_00 input00_01 input00_02)
+                @@text\libwapcaplet\lwc_string: input00_02 ret
+                text\libwapcaplet\lwc_error: actual00 C99Help_netsurf_extra_libwapcaplet\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (0)
                     return: 0
                 size_t: observed0ByteLength savedByteLength(input00_00 input00_01 input00_02 actual00)
                 if: observed0ByteLength != (3)
                     return: 0
-                []u8: observed0BytesAreLmx savedBytesAreLmx(input00_00 input00_01 input00_02 actual00)
+                []uint8_t: observed0BytesAreLmx savedBytesAreLmx(input00_00 input00_01 input00_02 actual00)
                 if: length(observed0BytesAreLmx) != 3
                     return: 0
                 if: observed0BytesAreLmx[0] != 76

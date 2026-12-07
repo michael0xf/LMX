@@ -277,29 +277,29 @@ C99SignatureData_media_minimp3:
 
 C99Signatures_media_minimp3:
     Facades:
-        mp3dec_decode_frame :: audio\minimp3\mixed_ref_c_mp3dec_t_c_lmx_media_minimp3_readonly_uint8_t_1a2725103c_5d3003785246\dec_mp3_mp3_bytes_pcm_info_to_int
-        mp3dec_detect :: audio\minimp3\c_lmx_media_minimp3_readonly_char_b18aa9be8f\file_name_to_int
-        mp3dec_detect_buf :: audio\minimp3\mixed_c_lmx_media_minimp3_readonly_uint8_t_1a2725103c_size_t\buf_buf_size_to_int
-        mp3dec_detect_cb :: audio\minimp3\mixed_ref_c_mp3dec_io_t_ref_c_uint8_t_size_t\io_buf_buf_size_to_int
-        mp3dec_detect_w :: audio\minimp3\c_lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a\file_name_to_int
-        mp3dec_ex_close :: audio\minimp3\ref_c_mp3dec_ex_t\dec_to_void
-        mp3dec_ex_open :: audio\minimp3\mixed_ref_c_mp3dec_ex_t_c_lmx_media_minimp3_readonly_char_b18aa9be8f_int\dec_file_name_flags_to_int
-        mp3dec_ex_open_buf :: audio\minimp3\mixed_ref_c_mp3dec_ex_t_c_lmx_media_minimp3_readonly_uint8_t_1a2725103c_size_t_int\dec_buf_buf_size_flags_to_int
-        mp3dec_ex_open_cb :: audio\minimp3\mixed_ref_c_mp3dec_ex_t_ref_c_mp3dec_io_t_int\dec_io_flags_to_int
-        mp3dec_ex_open_w :: audio\minimp3\mixed_ref_c_mp3dec_ex_t_c_lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a_int\dec_file_name_flags_to_int
-        mp3dec_ex_read :: audio\minimp3\mixed_ref_c_mp3dec_ex_t_ref_c_mp3d_sample_t_size_t\dec_buf_samples_to_size_t
-        mp3dec_ex_read_frame :: audio\minimp3\mixed_ref_c_mp3dec_ex_t_ref_ref_c_mp3d_sample_t_ref_c_mp3dec_frame_info_t_size_t\dec_buf_frame_info_max_samples_to_size_t
-        mp3dec_ex_seek :: audio\minimp3\mixed_ref_c_mp3dec_ex_t_c_uint64_t\dec_position_to_int
-        mp3dec_f32_to_s16 :: audio\minimp3\mixed_c_lmx_media_minimp3_readonly_float_437e0ff7a9_ref_c_int16_t_int\in_out_num_samples_to_void
-        mp3dec_init :: audio\minimp3\ref_c_mp3dec_t\dec_to_void
-        mp3dec_iterate :: audio\minimp3\mixed_c_lmx_media_minimp3_readonly_char_b18aa9be8f_c_MP3D_ITERATE_CB_ref_\file_name_callback_user_data_to_int
-        mp3dec_iterate_buf :: audio\minimp3\mixed_c_lmx_media_minimp3_readonly_uint8_t_1a2725103c_size_t_c_MP3D_ITERATE_CB_ref_\buf_buf_size_callback_user_data_to_int
-        mp3dec_iterate_cb :: audio\minimp3\mixed_ref_c_mp3dec_io_t_ref_c_uint8_t_size_t_c_MP3D_ITERATE_CB_ref_\io_buf_buf_size_callback_user_data_to_int
-        mp3dec_iterate_w :: audio\minimp3\mixed_c_lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a_c_MP3D_ITERATE_CB_ref_\file_name_callback_user_data_to_int
-        mp3dec_load :: audio\minimp3\mixed_ref_c_mp3dec_t_c_lmx_media_minimp3_readonly_char_b18aa9be8f_re_d831b84e099e\dec_file_name_info_progress_cb_user_data_to_int
-        mp3dec_load_buf :: audio\minimp3\mixed_ref_c_mp3dec_t_c_lmx_media_minimp3_readonly_uint8_t_1a2725103c_535a9fbb3bee\dec_buf_buf_size_info_progress_cb_user_data_to_int
-        mp3dec_load_cb :: audio\minimp3\mixed_ref_c_mp3dec_t_ref_c_mp3dec_io_t_ref_c_uint8_t_size_t_ref_c_mp_a7b48db6ee7f\dec_io_buf_buf_size_info_progress_cb_user_data_to_int
-        mp3dec_load_w :: audio\minimp3\mixed_ref_c_mp3dec_t_c_lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a_0a982e29eb6c\dec_file_name_info_progress_cb_user_data_to_int
+        mp3dec_decode_frame :: audio\minimp3\mixed_ref_mp3dec_t_const_uint8_t_ptr_int_ref_mp3d_sample_t_ref_mp3dec_frame_info_t\dec_mp3_mp3_bytes_pcm_info_to_int
+        mp3dec_detect :: audio\minimp3\const_char_ptr\file_name_to_int
+        mp3dec_detect_buf :: audio\minimp3\mixed_const_uint8_t_ptr_size_t\buf_buf_size_to_int
+        mp3dec_detect_cb :: audio\minimp3\mixed_ref_mp3dec_io_t_ref_uint8_t_size_t\io_buf_buf_size_to_int
+        mp3dec_detect_w :: audio\minimp3\const_wchar_t_ptr\file_name_to_int
+        mp3dec_ex_close :: audio\minimp3\ref_mp3dec_ex_t\dec_to_void
+        mp3dec_ex_open :: audio\minimp3\mixed_ref_mp3dec_ex_t_const_char_ptr_int\dec_file_name_flags_to_int
+        mp3dec_ex_open_buf :: audio\minimp3\mixed_ref_mp3dec_ex_t_const_uint8_t_ptr_size_t_int\dec_buf_buf_size_flags_to_int
+        mp3dec_ex_open_cb :: audio\minimp3\mixed_ref_mp3dec_ex_t_ref_mp3dec_io_t_int\dec_io_flags_to_int
+        mp3dec_ex_open_w :: audio\minimp3\mixed_ref_mp3dec_ex_t_const_wchar_t_ptr_int\dec_file_name_flags_to_int
+        mp3dec_ex_read :: audio\minimp3\mixed_ref_mp3dec_ex_t_ref_mp3d_sample_t_size_t\dec_buf_samples_to_size_t
+        mp3dec_ex_read_frame :: audio\minimp3\mixed_ref_mp3dec_ex_t_ref_ref_mp3d_sample_t_ref_mp3dec_frame_info_t_size_t\dec_buf_frame_info_max_samples_to_size_t
+        mp3dec_ex_seek :: audio\minimp3\mixed_ref_mp3dec_ex_t_uint64_t\dec_position_to_int
+        mp3dec_f32_to_s16 :: audio\minimp3\mixed_const_float_ptr_ref_int16_t_int\in_out_num_samples_to_void
+        mp3dec_init :: audio\minimp3\ref_mp3dec_t\dec_to_void
+        mp3dec_iterate :: audio\minimp3\mixed_const_char_ptr_MP3D_ITERATE_CB_ref_\file_name_callback_user_data_to_int
+        mp3dec_iterate_buf :: audio\minimp3\mixed_const_uint8_t_ptr_size_t_MP3D_ITERATE_CB_ref_\buf_buf_size_callback_user_data_to_int
+        mp3dec_iterate_cb :: audio\minimp3\mixed_ref_mp3dec_io_t_ref_uint8_t_size_t_MP3D_ITERATE_CB_ref_\io_buf_buf_size_callback_user_data_to_int
+        mp3dec_iterate_w :: audio\minimp3\mixed_const_wchar_t_ptr_MP3D_ITERATE_CB_ref_\file_name_callback_user_data_to_int
+        mp3dec_load :: audio\minimp3\mixed_ref_mp3dec_t_const_char_ptr_ref_mp3dec_file_info_t_MP3D_PROGRESS_CB_ref_\dec_file_name_info_progress_cb_user_data_to_int
+        mp3dec_load_buf :: audio\minimp3\mixed_ref_mp3dec_t_const_uint8_t_ptr_size_t_ref_mp3dec_file_info_t_MP3D_PROGRESS_CB_ref_\dec_buf_buf_size_info_progress_cb_user_data_to_int
+        mp3dec_load_cb :: audio\minimp3\mixed_ref_mp3dec_t_ref_mp3dec_io_t_ref_uint8_t_size_t_ref_mp3dec_fil_d80392d33f73\dec_io_buf_buf_size_info_progress_cb_user_data_to_int
+        mp3dec_load_w :: audio\minimp3\mixed_ref_mp3dec_t_const_wchar_t_ptr_ref_mp3dec_file_info_t_MP3D_PROGRESS_CB_ref_\dec_file_name_info_progress_cb_user_data_to_int
     Native:
         L12_apply_scf_384 :: C99SignatureData_media_minimp3\d_d0b6b036b8e7026aa894
         L12_dequantize_granule :: C99SignatureData_media_minimp3\d_95f825e274b867be7ff5
@@ -351,35 +351,35 @@ C99Signatures_media_minimp3:
         mp3d_synth_pair :: C99SignatureData_media_minimp3\d_6835753b590c4ade9c71
         mp3dec_check_vbrtag :: C99SignatureData_media_minimp3\d_afe2fce524a78ecabda3
         mp3dec_close_ring :: C99SignatureData_media_minimp3\d_bc0355938e5560938000
-        mp3dec_decode_frame :: audio\minimp3\mixed_ref_c_mp3dec_t_c_lmx_media_minimp3_readonly_uint8_t_1a2725103c_5d3003785246\dec_mp3_mp3_bytes_pcm_info_to_int
-        mp3dec_detect :: audio\minimp3\c_lmx_media_minimp3_readonly_char_b18aa9be8f\file_name_to_int
-        mp3dec_detect_buf :: audio\minimp3\mixed_c_lmx_media_minimp3_readonly_uint8_t_1a2725103c_size_t\buf_buf_size_to_int
-        mp3dec_detect_cb :: audio\minimp3\mixed_ref_c_mp3dec_io_t_ref_c_uint8_t_size_t\io_buf_buf_size_to_int
+        mp3dec_decode_frame :: audio\minimp3\mixed_ref_mp3dec_t_const_uint8_t_ptr_int_ref_mp3d_sample_t_ref_mp3dec_frame_info_t\dec_mp3_mp3_bytes_pcm_info_to_int
+        mp3dec_detect :: audio\minimp3\const_char_ptr\file_name_to_int
+        mp3dec_detect_buf :: audio\minimp3\mixed_const_uint8_t_ptr_size_t\buf_buf_size_to_int
+        mp3dec_detect_cb :: audio\minimp3\mixed_ref_mp3dec_io_t_ref_uint8_t_size_t\io_buf_buf_size_to_int
         mp3dec_detect_mapinfo :: C99SignatureData_media_minimp3\d_9785f8cb9e2c46a21db5
-        mp3dec_detect_w :: audio\minimp3\c_lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a\file_name_to_int
-        mp3dec_ex_close :: audio\minimp3\ref_c_mp3dec_ex_t\dec_to_void
-        mp3dec_ex_open :: audio\minimp3\mixed_ref_c_mp3dec_ex_t_c_lmx_media_minimp3_readonly_char_b18aa9be8f_int\dec_file_name_flags_to_int
-        mp3dec_ex_open_buf :: audio\minimp3\mixed_ref_c_mp3dec_ex_t_c_lmx_media_minimp3_readonly_uint8_t_1a2725103c_size_t_int\dec_buf_buf_size_flags_to_int
-        mp3dec_ex_open_cb :: audio\minimp3\mixed_ref_c_mp3dec_ex_t_ref_c_mp3dec_io_t_int\dec_io_flags_to_int
+        mp3dec_detect_w :: audio\minimp3\const_wchar_t_ptr\file_name_to_int
+        mp3dec_ex_close :: audio\minimp3\ref_mp3dec_ex_t\dec_to_void
+        mp3dec_ex_open :: audio\minimp3\mixed_ref_mp3dec_ex_t_const_char_ptr_int\dec_file_name_flags_to_int
+        mp3dec_ex_open_buf :: audio\minimp3\mixed_ref_mp3dec_ex_t_const_uint8_t_ptr_size_t_int\dec_buf_buf_size_flags_to_int
+        mp3dec_ex_open_cb :: audio\minimp3\mixed_ref_mp3dec_ex_t_ref_mp3dec_io_t_int\dec_io_flags_to_int
         mp3dec_ex_open_mapinfo :: C99SignatureData_media_minimp3\d_9594a82f933a5b754148
-        mp3dec_ex_open_w :: audio\minimp3\mixed_ref_c_mp3dec_ex_t_c_lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a_int\dec_file_name_flags_to_int
-        mp3dec_ex_read :: audio\minimp3\mixed_ref_c_mp3dec_ex_t_ref_c_mp3d_sample_t_size_t\dec_buf_samples_to_size_t
-        mp3dec_ex_read_frame :: audio\minimp3\mixed_ref_c_mp3dec_ex_t_ref_ref_c_mp3d_sample_t_ref_c_mp3dec_frame_info_t_size_t\dec_buf_frame_info_max_samples_to_size_t
-        mp3dec_ex_seek :: audio\minimp3\mixed_ref_c_mp3dec_ex_t_c_uint64_t\dec_position_to_int
-        mp3dec_f32_to_s16 :: audio\minimp3\mixed_c_lmx_media_minimp3_readonly_float_437e0ff7a9_ref_c_int16_t_int\in_out_num_samples_to_void
+        mp3dec_ex_open_w :: audio\minimp3\mixed_ref_mp3dec_ex_t_const_wchar_t_ptr_int\dec_file_name_flags_to_int
+        mp3dec_ex_read :: audio\minimp3\mixed_ref_mp3dec_ex_t_ref_mp3d_sample_t_size_t\dec_buf_samples_to_size_t
+        mp3dec_ex_read_frame :: audio\minimp3\mixed_ref_mp3dec_ex_t_ref_ref_mp3d_sample_t_ref_mp3dec_frame_info_t_size_t\dec_buf_frame_info_max_samples_to_size_t
+        mp3dec_ex_seek :: audio\minimp3\mixed_ref_mp3dec_ex_t_uint64_t\dec_position_to_int
+        mp3dec_f32_to_s16 :: audio\minimp3\mixed_const_float_ptr_ref_int16_t_int\in_out_num_samples_to_void
         mp3dec_idx_binary_search :: C99SignatureData_media_minimp3\d_584e4157c3d1967d8286
-        mp3dec_init :: audio\minimp3\ref_c_mp3dec_t\dec_to_void
-        mp3dec_iterate :: audio\minimp3\mixed_c_lmx_media_minimp3_readonly_char_b18aa9be8f_c_MP3D_ITERATE_CB_ref_\file_name_callback_user_data_to_int
-        mp3dec_iterate_buf :: audio\minimp3\mixed_c_lmx_media_minimp3_readonly_uint8_t_1a2725103c_size_t_c_MP3D_ITERATE_CB_ref_\buf_buf_size_callback_user_data_to_int
-        mp3dec_iterate_cb :: audio\minimp3\mixed_ref_c_mp3dec_io_t_ref_c_uint8_t_size_t_c_MP3D_ITERATE_CB_ref_\io_buf_buf_size_callback_user_data_to_int
+        mp3dec_init :: audio\minimp3\ref_mp3dec_t\dec_to_void
+        mp3dec_iterate :: audio\minimp3\mixed_const_char_ptr_MP3D_ITERATE_CB_ref_\file_name_callback_user_data_to_int
+        mp3dec_iterate_buf :: audio\minimp3\mixed_const_uint8_t_ptr_size_t_MP3D_ITERATE_CB_ref_\buf_buf_size_callback_user_data_to_int
+        mp3dec_iterate_cb :: audio\minimp3\mixed_ref_mp3dec_io_t_ref_uint8_t_size_t_MP3D_ITERATE_CB_ref_\io_buf_buf_size_callback_user_data_to_int
         mp3dec_iterate_mapinfo :: C99SignatureData_media_minimp3\d_3996ccadf0c098b1e0fc
-        mp3dec_iterate_w :: audio\minimp3\mixed_c_lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a_c_MP3D_ITERATE_CB_ref_\file_name_callback_user_data_to_int
-        mp3dec_load :: audio\minimp3\mixed_ref_c_mp3dec_t_c_lmx_media_minimp3_readonly_char_b18aa9be8f_re_d831b84e099e\dec_file_name_info_progress_cb_user_data_to_int
-        mp3dec_load_buf :: audio\minimp3\mixed_ref_c_mp3dec_t_c_lmx_media_minimp3_readonly_uint8_t_1a2725103c_535a9fbb3bee\dec_buf_buf_size_info_progress_cb_user_data_to_int
-        mp3dec_load_cb :: audio\minimp3\mixed_ref_c_mp3dec_t_ref_c_mp3dec_io_t_ref_c_uint8_t_size_t_ref_c_mp_a7b48db6ee7f\dec_io_buf_buf_size_info_progress_cb_user_data_to_int
+        mp3dec_iterate_w :: audio\minimp3\mixed_const_wchar_t_ptr_MP3D_ITERATE_CB_ref_\file_name_callback_user_data_to_int
+        mp3dec_load :: audio\minimp3\mixed_ref_mp3dec_t_const_char_ptr_ref_mp3dec_file_info_t_MP3D_PROGRESS_CB_ref_\dec_file_name_info_progress_cb_user_data_to_int
+        mp3dec_load_buf :: audio\minimp3\mixed_ref_mp3dec_t_const_uint8_t_ptr_size_t_ref_mp3dec_file_info_t_MP3D_PROGRESS_CB_ref_\dec_buf_buf_size_info_progress_cb_user_data_to_int
+        mp3dec_load_cb :: audio\minimp3\mixed_ref_mp3dec_t_ref_mp3dec_io_t_ref_uint8_t_size_t_ref_mp3dec_fil_d80392d33f73\dec_io_buf_buf_size_info_progress_cb_user_data_to_int
         mp3dec_load_index :: C99SignatureData_media_minimp3\d_04ce87fc3f8d3e638d63
         mp3dec_load_mapinfo :: C99SignatureData_media_minimp3\d_d728cf643c04ef356c60
-        mp3dec_load_w :: audio\minimp3\mixed_ref_c_mp3dec_t_c_lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a_0a982e29eb6c\dec_file_name_info_progress_cb_user_data_to_int
+        mp3dec_load_w :: audio\minimp3\mixed_ref_mp3dec_t_const_wchar_t_ptr_ref_mp3dec_file_info_t_MP3D_PROGRESS_CB_ref_\dec_file_name_info_progress_cb_user_data_to_int
         mp3dec_open_file_h :: C99SignatureData_media_minimp3\d_0264ebd57de0f55c4d03
         mp3dec_open_file_w :: C99SignatureData_media_minimp3\d_5219b40e99afd8280633
         mp3dec_open_ring :: C99SignatureData_media_minimp3\d_5e379eacac3cd6ed705e

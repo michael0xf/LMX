@@ -4,6 +4,7 @@ C99Help_numeric_extra_libfixmatrix:
     []char: component "numeric_extra:libfixmatrix"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/numeric_extra_libfixmatrix.lmx"
     []char: methodGuide "help/numeric_extra_libfixmatrix.md#method-capi_0200870c1a405c7c"
     Brief:
@@ -13,8 +14,8 @@ C99Help_numeric_extra_libfixmatrix:
         []char: nativeSymbol "v2d_dot"
         []char: cDeclaration "fix16_t v2d_dot ( const v2d * a , const v2d * b )"
         []char: nativeResult "fix16_t"
-        []char: resultModel "c.fix16_t"
-        []char: adapterResult "c.fix16_t"
+        []char: resultModel "fix16_t"
+        []char: adapterResult "fix16_t"
         []char: version "snapshot a8d583e4fe1f"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -44,9 +45,9 @@ C99Help_numeric_extra_libfixmatrix:
     ---
     Examples:
         usage:
-            c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11: a
-            c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11: b
-            return: c.fix16_t
+            @math\linear\libfixmatrix\const_v2d: a
+            @math\linear\libfixmatrix\const_v2d: b
+            return: math\linear\libfixmatrix\fix16_t
             run:
                 return: math\linear\v2d_dot(a b)
     ---
@@ -58,13 +59,13 @@ C99Help_numeric_extra_libfixmatrix:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Take the dot product of vectors (1,2) and (3,4), obtaining 11 in Q16.16 encoding."
         behavior:
-            c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11: a
-            c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11: b
+            @math\linear\libfixmatrix\const_v2d: a
+            @math\linear\libfixmatrix\const_v2d: b
             return: int
             check:
-                c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11: input00_00 a
-                c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11: input00_01 b
-                c.fix16_t: actual00 C99Help_numeric_extra_libfixmatrix\Examples\usage\run(input00_00 input00_01)
+                @math\linear\libfixmatrix\const_v2d: input00_00 a
+                @math\linear\libfixmatrix\const_v2d: input00_01 b
+                math\linear\libfixmatrix\fix16_t: actual00 C99Help_numeric_extra_libfixmatrix\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (720896)
                     return: 0
                 return: 1

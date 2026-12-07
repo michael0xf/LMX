@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `builder` | `c.lmx_systems_libvterm_readonly_struct_VTermBuilder_a300f84264` | — |
+| `builder` | `@const_struct_VTermBuilder` | — |
+
+**LMX result type:** `@VTerm`.
 
 ```c
 VTerm * vterm_build ( const struct VTermBuilder * builder )
@@ -23,7 +25,7 @@ A handy macro for defaulting values out of builder fields
 
 **Native result:** `VTerm *`.
 
-**Call shape [`vterm_build`](../ui.lm2#L10775):**
+**Call shape [`vterm_build`](../ui.lm2#L13521):**
 
 ```lm2
 ui\terminal\libvterm\vterm_build(input_builder)
@@ -50,7 +52,7 @@ void vterm_check_version ( int major , int minor )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_check_version`](../ui.lm2#L10786):**
+**Call shape [`vterm_check_version`](../ui.lm2#L12725):**
 
 ```lm2
 ui\terminal\libvterm\vterm_check_version(input_major input_minor)
@@ -70,8 +72,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `@c.VTermColor` | — |
-| `idx` | `c.uint8_t` | — |
+| `col` | `@VTermColor` | — |
+| `idx` | `uint8_t` | — |
 
 ```c
 static inline void vterm_color_indexed ( VTermColor * col , uint8_t idx )
@@ -81,7 +83,7 @@ Construct a new VTermColor instance representing an indexed color with the given
 
 **Native result:** `void`.
 
-**Call shape [`vterm_color_indexed`](../ui.lm2#L11051):**
+**Call shape [`vterm_color_indexed`](../ui.lm2#L12813):**
 
 ```lm2
 ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
@@ -99,8 +101,10 @@ Source: [vterm.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
-| `b` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
+| `a` | `@const_VTermColor` | — |
+| `b` | `@const_VTermColor` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int vterm_color_is_equal ( const VTermColor * a , const VTermColor * b )
@@ -110,7 +114,7 @@ Compares two colours. Returns true if the colors are equal, false otherwise.
 
 **Native result:** `int`.
 
-**Call shape [`vterm_color_is_equal`](../ui.lm2#L10733):**
+**Call shape [`vterm_color_is_equal`](../ui.lm2#L13510):**
 
 ```lm2
 ui\terminal\libvterm\vterm_color_is_equal(input_a input_b)
@@ -128,10 +132,10 @@ Source: [vterm.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `@c.VTermColor` | — |
-| `red` | `c.uint8_t` | — |
-| `green` | `c.uint8_t` | — |
-| `blue` | `c.uint8_t` | — |
+| `col` | `@VTermColor` | — |
+| `red` | `uint8_t` | — |
+| `green` | `uint8_t` | — |
+| `blue` | `uint8_t` | — |
 
 ```c
 static inline void vterm_color_rgb ( VTermColor * col , uint8_t red , uint8_t green , uint8_t blue )
@@ -141,7 +145,7 @@ Constructs a new VTermColor instance representing the given RGB values.
 
 **Native result:** `void`.
 
-**Call shape [`vterm_color_rgb`](../ui.lm2#L11067):**
+**Call shape [`vterm_color_rgb`](../ui.lm2#L12829):**
 
 ```lm2
 ui\terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
@@ -159,9 +163,9 @@ Source: [vterm.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `c.VTermRect` | — |
-| `src` | `c.VTermRect` | — |
-| `copycell` | `c.lmx_systems_libvterm_void_VTermPos_dest_VTermPos_src_void_user_7ad30b8e87` | — |
+| `dest` | `VTermRect` | — |
+| `src` | `VTermRect` | — |
+| `copycell` | `vterm_copy_cells_copycell_callback` | — |
 | `user` | `@` | — |
 
 ```c
@@ -170,7 +174,7 @@ void vterm_copy_cells ( VTermRect dest , VTermRect src , void ( * copycell ) ( V
 
 **Native result:** `void`.
 
-**Call shape [`vterm_copy_cells`](../ui.lm2#L10826):**
+**Call shape [`vterm_copy_cells`](../ui.lm2#L12765):**
 
 ```lm2
 ui\terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
@@ -190,7 +194,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 
 ```c
 void vterm_free ( VTerm * vt )
@@ -214,7 +218,7 @@ void vterm_free ( VTerm * vt )
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
-**Call shape [`vterm_free`](../ui.lm2#L11466):**
+**Call shape [`vterm_free`](../ui.lm2#L13405):**
 
 ```lm2
 ui\terminal\libvterm\vterm_free(input_vt)
@@ -234,7 +238,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `c.VTermAttr` | — |
+| `attr` | `VTermAttr` | — |
+
+**LMX result type:** `VTermValueType`.
 
 ```c
 VTermValueType vterm_get_attr_type ( VTermAttr attr )
@@ -242,7 +248,7 @@ VTermValueType vterm_get_attr_type ( VTermAttr attr )
 
 **Native result:** `VTermValueType`.
 
-**Call shape [`vterm_get_attr_type`](../ui.lm2#L10697):**
+**Call shape [`vterm_get_attr_type`](../ui.lm2#L12421):**
 
 ```lm2
 ui\terminal\libvterm\vterm_get_attr_type(input_attr)
@@ -262,7 +268,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prop` | `c.VTermProp` | — |
+| `prop` | `VTermProp` | — |
+
+**LMX result type:** `VTermValueType`.
 
 ```c
 VTermValueType vterm_get_prop_type ( VTermProp prop )
@@ -270,7 +278,7 @@ VTermValueType vterm_get_prop_type ( VTermProp prop )
 
 **Native result:** `VTermValueType`.
 
-**Call shape [`vterm_get_prop_type`](../ui.lm2#L10720):**
+**Call shape [`vterm_get_prop_type`](../ui.lm2#L12514):**
 
 ```lm2
 ui\terminal\libvterm\vterm_get_prop_type(input_prop)
@@ -290,7 +298,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
+| `vt` | `@const_VTerm` | — |
 | `rowsp` | `@int` | — |
 | `colsp` | `@int` | — |
 
@@ -300,7 +308,7 @@ void vterm_get_size ( const VTerm * vt , int * rowsp , int * colsp )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_get_size`](../ui.lm2#L11022):**
+**Call shape [`vterm_get_size`](../ui.lm2#L13369):**
 
 ```lm2
 ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
@@ -320,7 +328,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
+| `vt` | `@const_VTerm` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int vterm_get_utf8 ( const VTerm * vt )
@@ -328,7 +338,7 @@ int vterm_get_utf8 ( const VTerm * vt )
 
 **Native result:** `int`.
 
-**Call shape [`vterm_get_utf8`](../ui.lm2#L10743):**
+**Call shape [`vterm_get_utf8`](../ui.lm2#L13476):**
 
 ```lm2
 ui\terminal\libvterm\vterm_get_utf8(input_vt)
@@ -348,9 +358,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
-| `bytes` | `c.lmx_systems_libvterm_readonly_char_397309c12c` | — |
+| `vt` | `@VTerm` | — |
+| `bytes` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t vterm_input_write ( VTerm * vt , const char * bytes , size_t len )
@@ -378,7 +390,7 @@ vterm_free(vt);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
-**Call shape [`vterm_input_write`](../ui.lm2#L11335):**
+**Call shape [`vterm_input_write`](../ui.lm2#L13071):**
 
 ```lm2
 ui\terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
@@ -398,7 +410,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 
 ```c
 void vterm_keyboard_end_paste ( VTerm * vt )
@@ -406,7 +418,7 @@ void vterm_keyboard_end_paste ( VTerm * vt )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_keyboard_end_paste`](../ui.lm2#L11471):**
+**Call shape [`vterm_keyboard_end_paste`](../ui.lm2#L13410):**
 
 ```lm2
 ui\terminal\libvterm\vterm_keyboard_end_paste(input_vt)
@@ -426,9 +438,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
-| `key` | `c.VTermKey` | — |
-| `mod` | `c.VTermModifier` | — |
+| `vt` | `@VTerm` | — |
+| `key` | `VTermKey` | — |
+| `mod` | `VTermModifier` | — |
 
 ```c
 void vterm_keyboard_key ( VTerm * vt , VTermKey key , VTermModifier mod )
@@ -436,7 +448,7 @@ void vterm_keyboard_key ( VTerm * vt , VTermKey key , VTermModifier mod )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_keyboard_key`](../ui.lm2#L11295):**
+**Call shape [`vterm_keyboard_key`](../ui.lm2#L13057):**
 
 ```lm2
 ui\terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
@@ -456,7 +468,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 
 ```c
 void vterm_keyboard_start_paste ( VTerm * vt )
@@ -464,7 +476,7 @@ void vterm_keyboard_start_paste ( VTerm * vt )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_keyboard_start_paste`](../ui.lm2#L11476):**
+**Call shape [`vterm_keyboard_start_paste`](../ui.lm2#L13415):**
 
 ```lm2
 ui\terminal\libvterm\vterm_keyboard_start_paste(input_vt)
@@ -484,9 +496,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
-| `c` | `c.uint32_t` | — |
-| `mod` | `c.VTermModifier` | — |
+| `vt` | `@VTerm` | — |
+| `c` | `uint32_t` | — |
+| `mod` | `VTermModifier` | — |
 
 ```c
 void vterm_keyboard_unichar ( VTerm * vt , uint32_t c , VTermModifier mod )
@@ -494,7 +506,7 @@ void vterm_keyboard_unichar ( VTerm * vt , uint32_t c , VTermModifier mod )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_keyboard_unichar`](../ui.lm2#L11348):**
+**Call shape [`vterm_keyboard_unichar`](../ui.lm2#L13192):**
 
 ```lm2
 ui\terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
@@ -514,10 +526,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 | `button` | `int` | — |
-| `pressed` | `c.bool` | — |
-| `mod` | `c.VTermModifier` | — |
+| `pressed` | `native_bool` | — |
+| `mod` | `VTermModifier` | — |
 
 ```c
 void vterm_mouse_button ( VTerm * vt , int button , bool pressed , VTermModifier mod )
@@ -525,7 +537,7 @@ void vterm_mouse_button ( VTerm * vt , int button , bool pressed , VTermModifier
 
 **Native result:** `void`.
 
-**Call shape [`vterm_mouse_button`](../ui.lm2#L11374):**
+**Call shape [`vterm_mouse_button`](../ui.lm2#L13125):**
 
 ```lm2
 ui\terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
@@ -545,10 +557,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 | `row` | `int` | — |
 | `col` | `int` | — |
-| `mod` | `c.VTermModifier` | — |
+| `mod` | `VTermModifier` | — |
 
 ```c
 void vterm_mouse_move ( VTerm * vt , int row , int col , VTermModifier mod )
@@ -556,7 +568,7 @@ void vterm_mouse_move ( VTerm * vt , int row , int col , VTermModifier mod )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_mouse_move`](../ui.lm2#L11402):**
+**Call shape [`vterm_mouse_move`](../ui.lm2#L13110):**
 
 ```lm2
 ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
@@ -578,6 +590,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `rows` | `int` | — |
 | `cols` | `int` | — |
+
+**LMX result type:** `@VTerm`.
 
 ```c
 VTerm * vterm_new ( int rows , int cols )
@@ -607,7 +621,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
-**Call shape [`vterm_new`](../ui.lm2#L10798):**
+**Call shape [`vterm_new`](../ui.lm2#L12737):**
 
 ```lm2
 ui\terminal\libvterm\vterm_new(input_rows input_cols)
@@ -627,8 +641,10 @@ Source: [vterm.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `rows` | `int` | — |
 | `cols` | `int` | — |
-| `funcs` | `@c.VTermAllocatorFunctions` | — |
+| `funcs` | `@VTermAllocatorFunctions` | — |
 | `allocdata` | `@` | — |
+
+**LMX result type:** `@VTerm`.
 
 ```c
 VTerm * vterm_new_with_allocator ( int rows , int cols , VTermAllocatorFunctions * funcs , void * allocdata )
@@ -638,7 +654,7 @@ This shortcuts are generally discouraged in favour of just using vterm_build()
 
 **Native result:** `VTerm *`.
 
-**Call shape [`vterm_new_with_allocator`](../ui.lm2#L11039):**
+**Call shape [`vterm_new_with_allocator`](../ui.lm2#L12801):**
 
 ```lm2
 ui\terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
@@ -656,7 +672,9 @@ Source: [vterm.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
+
+**LMX result type:** `@VTermScreen`.
 
 ```c
 VTermScreen * vterm_obtain_screen ( VTerm * vt )
@@ -664,7 +682,7 @@ VTermScreen * vterm_obtain_screen ( VTerm * vt )
 
 **Native result:** `VTermScreen *`.
 
-**Call shape [`vterm_obtain_screen`](../ui.lm2#L11449):**
+**Call shape [`vterm_obtain_screen`](../ui.lm2#L13388):**
 
 ```lm2
 ui\terminal\libvterm\vterm_obtain_screen(input_vt)
@@ -684,7 +702,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
+
+**LMX result type:** `@VTermState`.
 
 ```c
 VTermState * vterm_obtain_state ( VTerm * vt )
@@ -692,7 +712,7 @@ VTermState * vterm_obtain_state ( VTerm * vt )
 
 **Native result:** `VTermState *`.
 
-**Call shape [`vterm_obtain_state`](../ui.lm2#L11458):**
+**Call shape [`vterm_obtain_state`](../ui.lm2#L13397):**
 
 ```lm2
 ui\terminal\libvterm\vterm_obtain_state(input_vt)
@@ -712,7 +732,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
+| `vt` | `@const_VTerm` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t vterm_output_get_buffer_current ( const VTerm * vt )
@@ -720,7 +742,7 @@ size_t vterm_output_get_buffer_current ( const VTerm * vt )
 
 **Native result:** `size_t`.
 
-**Call shape [`vterm_output_get_buffer_current`](../ui.lm2#L10752):**
+**Call shape [`vterm_output_get_buffer_current`](../ui.lm2#L13485):**
 
 ```lm2
 ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
@@ -740,7 +762,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
+| `vt` | `@const_VTerm` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t vterm_output_get_buffer_remaining ( const VTerm * vt )
@@ -748,7 +772,7 @@ size_t vterm_output_get_buffer_remaining ( const VTerm * vt )
 
 **Native result:** `size_t`.
 
-**Call shape [`vterm_output_get_buffer_remaining`](../ui.lm2#L10757):**
+**Call shape [`vterm_output_get_buffer_remaining`](../ui.lm2#L13490):**
 
 ```lm2
 ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
@@ -768,7 +792,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
+| `vt` | `@const_VTerm` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t vterm_output_get_buffer_size ( const VTerm * vt )
@@ -778,7 +804,7 @@ These buffer functions only work if output callback is NOT set These are depreca
 
 **Native result:** `size_t`.
 
-**Call shape [`vterm_output_get_buffer_size`](../ui.lm2#L10764):**
+**Call shape [`vterm_output_get_buffer_size`](../ui.lm2#L13497):**
 
 ```lm2
 ui\terminal\libvterm\vterm_output_get_buffer_size(input_vt)
@@ -796,9 +822,11 @@ Source: [vterm.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 | `buffer` | `@char` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t vterm_output_read ( VTerm * vt , char * buffer , size_t len )
@@ -808,7 +836,7 @@ This too
 
 **Native result:** `size_t`.
 
-**Call shape [`vterm_output_read`](../ui.lm2#L11430):**
+**Call shape [`vterm_output_read`](../ui.lm2#L13166):**
 
 ```lm2
 ui\terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
@@ -826,8 +854,8 @@ Source: [vterm.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
-| `func` | `@c.VTermOutputCallback` | — |
+| `vt` | `@VTerm` | — |
+| `func` | `@VTermOutputCallback` | — |
 | `user` | `@` | — |
 
 ```c
@@ -836,7 +864,7 @@ void vterm_output_set_callback ( VTerm * vt , VTermOutputCallback * func , void 
 
 **Native result:** `void`.
 
-**Call shape [`vterm_output_set_callback`](../ui.lm2#L11415):**
+**Call shape [`vterm_output_set_callback`](../ui.lm2#L13151):**
 
 ```lm2
 ui\terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
@@ -856,7 +884,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * vterm_parser_get_cbdata ( VTerm * vt )
@@ -864,7 +894,7 @@ void * vterm_parser_get_cbdata ( VTerm * vt )
 
 **Native result:** `void *`.
 
-**Call shape [`vterm_parser_get_cbdata`](../ui.lm2#L11440):**
+**Call shape [`vterm_parser_get_cbdata`](../ui.lm2#L13379):**
 
 ```lm2
 ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
@@ -884,8 +914,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
-| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermParserCallbacks_2bd0a4d1b5` | — |
+| `vt` | `@VTerm` | — |
+| `callbacks` | `@const_VTermParserCallbacks` | — |
 | `user` | `@` | — |
 
 ```c
@@ -914,7 +944,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
-**Call shape [`vterm_parser_set_callbacks`](../ui.lm2#L11321):**
+**Call shape [`vterm_parser_set_callbacks`](../ui.lm2#L13179):**
 
 ```lm2
 ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
@@ -934,8 +964,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
-| `emit` | `c.bool` | — |
+| `vt` | `@VTerm` | — |
+| `emit` | `native_bool` | — |
 
 ```c
 void vterm_parser_set_emit_nul ( VTerm * vt , bool emit )
@@ -965,7 +995,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
-**Call shape [`vterm_parser_set_emit_nul`](../ui.lm2#L11308):**
+**Call shape [`vterm_parser_set_emit_nul`](../ui.lm2#L13138):**
 
 ```lm2
 ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
@@ -983,8 +1013,10 @@ Source: [vterm.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.VTermPos` | — |
-| `b` | `c.VTermPos` | — |
+| `a` | `VTermPos` | — |
+| `b` | `VTermPos` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int vterm_pos_cmp ( VTermPos a , VTermPos b )
@@ -994,7 +1026,7 @@ order points by on-screen flow order
 
 **Native result:** `int`.
 
-**Call shape [`vterm_pos_cmp`](../ui.lm2#L10710):**
+**Call shape [`vterm_pos_cmp`](../ui.lm2#L12494):**
 
 ```lm2
 ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
@@ -1012,8 +1044,10 @@ Source: [vterm.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.VTermRect` | — |
-| `p` | `c.VTermPos` | — |
+| `r` | `VTermRect` | — |
+| `p` | `VTermPos` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int vterm_rect_contains ( VTermRect r , VTermPos p )
@@ -1023,7 +1057,7 @@ true if the rect contains the point
 
 **Native result:** `int`.
 
-**Call shape [`vterm_rect_contains`](../ui.lm2#L10811):**
+**Call shape [`vterm_rect_contains`](../ui.lm2#L12750):**
 
 ```lm2
 ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
@@ -1041,7 +1075,7 @@ Source: [vterm.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rect` | `@c.VTermRect` | — |
+| `rect` | `@VTermRect` | — |
 | `row_delta` | `int` | — |
 | `col_delta` | `int` | — |
 
@@ -1053,7 +1087,7 @@ move a rect
 
 **Native result:** `void`.
 
-**Call shape [`vterm_rect_move`](../ui.lm2#L11081):**
+**Call shape [`vterm_rect_move`](../ui.lm2#L12843):**
 
 ```lm2
 ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
@@ -1071,8 +1105,8 @@ Source: [vterm.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
-| `col` | `@c.VTermColor` | — |
+| `screen` | `@const_VTermScreen` | — |
+| `col` | `@VTermColor` | — |
 
 ```c
 void vterm_screen_convert_color_to_rgb ( const VTermScreen * screen , VTermColor * col )
@@ -1082,7 +1116,7 @@ Same as vterm_state_convert_color_to_rgb(), but takes a `screen` instead of a `s
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_convert_color_to_rgb`](../ui.lm2#L10884):**
+**Call shape [`vterm_screen_convert_color_to_rgb`](../ui.lm2#L13231):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
@@ -1100,7 +1134,7 @@ Source: [vterm.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
+| `screen` | `@VTermScreen` | — |
 | `altscreen` | `int` | — |
 
 ```c
@@ -1111,7 +1145,7 @@ Back-compat alias for the brief time it was in 0.3-RC1
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_enable_altscreen`](../ui.lm2#L11155):**
+**Call shape [`vterm_screen_enable_altscreen`](../ui.lm2#L12866):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
@@ -1129,8 +1163,8 @@ Source: [vterm.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
-| `reflow` | `c.bool` | — |
+| `screen` | `@VTermScreen` | — |
+| `reflow` | `native_bool` | — |
 
 ```c
 void vterm_screen_enable_reflow ( VTermScreen * screen , bool reflow )
@@ -1138,7 +1172,7 @@ void vterm_screen_enable_reflow ( VTermScreen * screen , bool reflow )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_enable_reflow`](../ui.lm2#L11103):**
+**Call shape [`vterm_screen_enable_reflow`](../ui.lm2#L12887):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
@@ -1158,7 +1192,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
+| `screen` | `@VTermScreen` | — |
 
 ```c
 void vterm_screen_flush_damage ( VTermScreen * screen )
@@ -1166,7 +1200,7 @@ void vterm_screen_flush_damage ( VTermScreen * screen )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_flush_damage`](../ui.lm2#L11499):**
+**Call shape [`vterm_screen_flush_damage`](../ui.lm2#L13438):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
@@ -1186,10 +1220,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
-| `extent` | `@c.VTermRect` | — |
-| `pos` | `c.VTermPos` | — |
-| `attrs` | `c.VTermAttrMask` | — |
+| `screen` | `@const_VTermScreen` | — |
+| `extent` | `@VTermRect` | — |
+| `pos` | `VTermPos` | — |
+| `attrs` | `VTermAttrMask` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int vterm_screen_get_attrs_extent ( const VTermScreen * screen , VTermRect * extent , VTermPos pos , VTermAttrMask attrs )
@@ -1197,7 +1233,7 @@ int vterm_screen_get_attrs_extent ( const VTermScreen * screen , VTermRect * ext
 
 **Native result:** `int`.
 
-**Call shape [`vterm_screen_get_attrs_extent`](../ui.lm2#L10900):**
+**Call shape [`vterm_screen_get_attrs_extent`](../ui.lm2#L13247):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
@@ -1217,7 +1253,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
+| `screen` | `@VTermScreen` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * vterm_screen_get_cbdata ( VTermScreen * screen )
@@ -1225,7 +1263,7 @@ void * vterm_screen_get_cbdata ( VTermScreen * screen )
 
 **Native result:** `void *`.
 
-**Call shape [`vterm_screen_get_cbdata`](../ui.lm2#L11486):**
+**Call shape [`vterm_screen_get_cbdata`](../ui.lm2#L13425):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
@@ -1245,9 +1283,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
-| `pos` | `c.VTermPos` | — |
-| `cell` | `@c.VTermScreenCell` | — |
+| `screen` | `@const_VTermScreen` | — |
+| `pos` | `VTermPos` | — |
+| `cell` | `@VTermScreenCell` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int vterm_screen_get_cell ( const VTermScreen * screen , VTermPos pos , VTermScreenCell * cell )
@@ -1257,7 +1297,7 @@ Copy internal to external representation of a screen cell
 
 **Native result:** `int`.
 
-**Call shape [`vterm_screen_get_cell`](../ui.lm2#L10872):**
+**Call shape [`vterm_screen_get_cell`](../ui.lm2#L13219):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
@@ -1275,10 +1315,12 @@ Source: [screen.c:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
-| `chars` | `@c.uint32_t` | — |
+| `screen` | `@const_VTermScreen` | — |
+| `chars` | `@uint32_t` | — |
 | `len` | `size_t` | — |
-| `rect` | `c.lmx_systems_libvterm_readonly_VTermRect_8b72588425` | — |
+| `rect` | `const_VTermRect` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t vterm_screen_get_chars ( const VTermScreen * screen , uint32_t * chars , size_t len , const VTermRect rect )
@@ -1288,7 +1330,7 @@ Neither of these functions NUL-terminate the buffer
 
 **Native result:** `size_t`.
 
-**Call shape [`vterm_screen_get_chars`](../ui.lm2#L10917):**
+**Call shape [`vterm_screen_get_chars`](../ui.lm2#L13280):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
@@ -1306,10 +1348,12 @@ Source: [vterm.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
+| `screen` | `@const_VTermScreen` | — |
 | `str` | `@char` | — |
 | `len` | `size_t` | — |
-| `rect` | `c.lmx_systems_libvterm_readonly_VTermRect_8b72588425` | — |
+| `rect` | `const_VTermRect` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t vterm_screen_get_text ( const VTermScreen * screen , char * str , size_t len , const VTermRect rect )
@@ -1317,7 +1361,7 @@ size_t vterm_screen_get_text ( const VTermScreen * screen , char * str , size_t 
 
 **Native result:** `size_t`.
 
-**Call shape [`vterm_screen_get_text`](../ui.lm2#L10933):**
+**Call shape [`vterm_screen_get_text`](../ui.lm2#L13263):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
@@ -1337,7 +1381,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
+| `screen` | `@VTermScreen` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * vterm_screen_get_unrecognised_fbdata ( VTermScreen * screen )
@@ -1345,7 +1391,7 @@ void * vterm_screen_get_unrecognised_fbdata ( VTermScreen * screen )
 
 **Native result:** `void *`.
 
-**Call shape [`vterm_screen_get_unrecognised_fbdata`](../ui.lm2#L11491):**
+**Call shape [`vterm_screen_get_unrecognised_fbdata`](../ui.lm2#L13430):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
@@ -1365,8 +1411,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
-| `pos` | `c.VTermPos` | — |
+| `screen` | `@const_VTermScreen` | — |
+| `pos` | `VTermPos` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int vterm_screen_is_eol ( const VTermScreen * screen , VTermPos pos )
@@ -1374,7 +1422,7 @@ int vterm_screen_is_eol ( const VTermScreen * screen , VTermPos pos )
 
 **Native result:** `int`.
 
-**Call shape [`vterm_screen_is_eol`](../ui.lm2#L10857):**
+**Call shape [`vterm_screen_is_eol`](../ui.lm2#L13204):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
@@ -1394,7 +1442,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
+| `screen` | `@VTermScreen` | — |
 | `hard` | `int` | — |
 
 ```c
@@ -1403,7 +1451,7 @@ void vterm_screen_reset ( VTermScreen * screen , int hard )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_reset`](../ui.lm2#L11165):**
+**Call shape [`vterm_screen_reset`](../ui.lm2#L12876):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
@@ -1423,8 +1471,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
-| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermScreenCallbacks_3ac22c13c6` | — |
+| `screen` | `@VTermScreen` | — |
+| `callbacks` | `@const_VTermScreenCallbacks` | — |
 | `user` | `@` | — |
 
 ```c
@@ -1433,7 +1481,7 @@ void vterm_screen_set_callbacks ( VTermScreen * screen , const VTermScreenCallba
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_set_callbacks`](../ui.lm2#L11130):**
+**Call shape [`vterm_screen_set_callbacks`](../ui.lm2#L12914):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
@@ -1453,8 +1501,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
-| `size` | `c.VTermDamageSize` | — |
+| `screen` | `@VTermScreen` | — |
+| `size` | `VTermDamageSize` | — |
 
 ```c
 void vterm_screen_set_damage_merge ( VTermScreen * screen , VTermDamageSize size )
@@ -1462,7 +1510,7 @@ void vterm_screen_set_damage_merge ( VTermScreen * screen , VTermDamageSize size
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_set_damage_merge`](../ui.lm2#L11092):**
+**Call shape [`vterm_screen_set_damage_merge`](../ui.lm2#L12854):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
@@ -1482,9 +1530,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
-| `default_fg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
-| `default_bg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
+| `screen` | `@VTermScreen` | — |
+| `default_fg` | `@const_VTermColor` | — |
+| `default_bg` | `@const_VTermColor` | — |
 
 ```c
 void vterm_screen_set_default_colors ( VTermScreen * screen , const VTermColor * default_fg , const VTermColor * default_bg )
@@ -1494,7 +1542,7 @@ Similar to vterm_state_set_default_colors(), but also resets colours in the scre
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_set_default_colors`](../ui.lm2#L11117):**
+**Call shape [`vterm_screen_set_default_colors`](../ui.lm2#L12901):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
@@ -1512,8 +1560,8 @@ Source: [vterm.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
-| `fallbacks` | `c.lmx_systems_libvterm_readonly_VTermStateFallbacks_cd2049faaa` | — |
+| `screen` | `@VTermScreen` | — |
+| `fallbacks` | `@const_VTermStateFallbacks` | — |
 | `user` | `@` | — |
 
 ```c
@@ -1522,7 +1570,7 @@ void vterm_screen_set_unrecognised_fallbacks ( VTermScreen * screen , const VTer
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_set_unrecognised_fallbacks`](../ui.lm2#L11143):**
+**Call shape [`vterm_screen_set_unrecognised_fallbacks`](../ui.lm2#L12927):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
@@ -1542,11 +1590,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rect` | `c.VTermRect` | — |
+| `rect` | `VTermRect` | — |
 | `downward` | `int` | — |
 | `rightward` | `int` | — |
-| `moverect` | `c.lmx_systems_libvterm_int_VTermRect_src_VTermRect_dest_void_user_c0d333cc58` | — |
-| `eraserect` | `c.lmx_systems_libvterm_int_VTermRect_rect_int_selective_void_user_fa025860b8` | — |
+| `moverect` | `vterm_scroll_rect_moverect_callback` | — |
+| `eraserect` | `vterm_scroll_rect_eraserect_callback` | — |
 | `user` | `@` | — |
 
 ```c
@@ -1555,7 +1603,7 @@ void vterm_scroll_rect ( VTermRect rect , int downward , int rightward , int ( *
 
 **Native result:** `void`.
 
-**Call shape [`vterm_scroll_rect`](../ui.lm2#L10845):**
+**Call shape [`vterm_scroll_rect`](../ui.lm2#L12784):**
 
 ```lm2
 ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
@@ -1575,7 +1623,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 | `rows` | `int` | — |
 | `cols` | `int` | — |
 
@@ -1585,7 +1633,7 @@ void vterm_set_size ( VTerm * vt , int rows , int cols )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_set_size`](../ui.lm2#L11387):**
+**Call shape [`vterm_set_size`](../ui.lm2#L13095):**
 
 ```lm2
 ui\terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
@@ -1605,7 +1653,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 | `is_utf8` | `int` | — |
 
 ```c
@@ -1634,7 +1682,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
-**Call shape [`vterm_set_utf8`](../ui.lm2#L11359):**
+**Call shape [`vterm_set_utf8`](../ui.lm2#L13082):**
 
 ```lm2
 ui\terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
@@ -1654,8 +1702,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | is the VTermState instance from which the colour palette should be extracted. |
-| `col` | `@c.VTermColor` | is a pointer at the VTermColor instance that should be converted to an RGB colour. |
+| `state` | `@const_VTermState` | is the VTermState instance from which the colour palette should be extracted. |
+| `col` | `@VTermColor` | is a pointer at the VTermColor instance that should be converted to an RGB colour. |
 
 ```c
 void vterm_state_convert_color_to_rgb ( const VTermState * state , VTermColor * col )
@@ -1665,7 +1713,7 @@ Makes sure that the given color `col` is indeed an RGB colour. After this functi
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_convert_color_to_rgb`](../ui.lm2#L10998):**
+**Call shape [`vterm_state_convert_color_to_rgb`](../ui.lm2#L13332):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
@@ -1683,7 +1731,7 @@ Source: [vterm.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
+| `state` | `@VTermState` | — |
 
 ```c
 void vterm_state_focus_in ( VTermState * state )
@@ -1691,7 +1739,7 @@ void vterm_state_focus_in ( VTermState * state )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_focus_in`](../ui.lm2#L11522):**
+**Call shape [`vterm_state_focus_in`](../ui.lm2#L13461):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_focus_in(input_state)
@@ -1711,7 +1759,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
+| `state` | `@VTermState` | — |
 
 ```c
 void vterm_state_focus_out ( VTermState * state )
@@ -1719,7 +1767,7 @@ void vterm_state_focus_out ( VTermState * state )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_focus_out`](../ui.lm2#L11527):**
+**Call shape [`vterm_state_focus_out`](../ui.lm2#L13466):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_focus_out(input_state)
@@ -1739,7 +1787,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
+| `state` | `@VTermState` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * vterm_state_get_cbdata ( VTermState * state )
@@ -1747,7 +1797,7 @@ void * vterm_state_get_cbdata ( VTermState * state )
 
 **Native result:** `void *`.
 
-**Call shape [`vterm_state_get_cbdata`](../ui.lm2#L11509):**
+**Call shape [`vterm_state_get_cbdata`](../ui.lm2#L13448):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
@@ -1767,8 +1817,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
-| `cursorpos` | `@c.VTermPos` | — |
+| `state` | `@const_VTermState` | — |
+| `cursorpos` | `@VTermPos` | — |
 
 ```c
 void vterm_state_get_cursorpos ( const VTermState * state , VTermPos * cursorpos )
@@ -1776,7 +1826,7 @@ void vterm_state_get_cursorpos ( const VTermState * state , VTermPos * cursorpos
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_get_cursorpos`](../ui.lm2#L11009):**
+**Call shape [`vterm_state_get_cursorpos`](../ui.lm2#L13356):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
@@ -1796,9 +1846,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
-| `default_fg` | `@c.VTermColor` | — |
-| `default_bg` | `@c.VTermColor` | — |
+| `state` | `@const_VTermState` | — |
+| `default_fg` | `@VTermColor` | — |
+| `default_bg` | `@VTermColor` | — |
 
 ```c
 void vterm_state_get_default_colors ( const VTermState * state , VTermColor * default_fg , VTermColor * default_bg )
@@ -1806,7 +1856,7 @@ void vterm_state_get_default_colors ( const VTermState * state , VTermColor * de
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_get_default_colors`](../ui.lm2#L10985):**
+**Call shape [`vterm_state_get_default_colors`](../ui.lm2#L13345):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
@@ -1826,8 +1876,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
+| `state` | `@const_VTermState` | — |
 | `row` | `int` | — |
+
+**LMX result type:** `@const_VTermLineInfo`.
 
 ```c
 const VTermLineInfo * vterm_state_get_lineinfo ( const VTermState * state , int row )
@@ -1835,7 +1887,7 @@ const VTermLineInfo * vterm_state_get_lineinfo ( const VTermState * state , int 
 
 **Native result:** `const VTermLineInfo *`.
 
-**Call shape [`vterm_state_get_lineinfo`](../ui.lm2#L10959):**
+**Call shape [`vterm_state_get_lineinfo`](../ui.lm2#L13306):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
@@ -1855,9 +1907,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
+| `state` | `@const_VTermState` | — |
 | `index` | `int` | — |
-| `col` | `@c.VTermColor` | — |
+| `col` | `@VTermColor` | — |
 
 ```c
 void vterm_state_get_palette_color ( const VTermState * state , int index , VTermColor * col )
@@ -1865,7 +1917,7 @@ void vterm_state_get_palette_color ( const VTermState * state , int index , VTer
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_get_palette_color`](../ui.lm2#L10972):**
+**Call shape [`vterm_state_get_palette_color`](../ui.lm2#L13319):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
@@ -1885,9 +1937,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
-| `attr` | `c.VTermAttr` | — |
-| `val` | `@c.VTermValue` | — |
+| `state` | `@const_VTermState` | — |
+| `attr` | `VTermAttr` | — |
+| `val` | `@VTermValue` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int vterm_state_get_penattr ( const VTermState * state , VTermAttr attr , VTermValue * val )
@@ -1895,7 +1949,7 @@ int vterm_state_get_penattr ( const VTermState * state , VTermAttr attr , VTermV
 
 **Native result:** `int`.
 
-**Call shape [`vterm_state_get_penattr`](../ui.lm2#L10947):**
+**Call shape [`vterm_state_get_penattr`](../ui.lm2#L13294):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
@@ -1915,7 +1969,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
+| `state` | `@VTermState` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * vterm_state_get_unrecognised_fbdata ( VTermState * state )
@@ -1923,7 +1979,7 @@ void * vterm_state_get_unrecognised_fbdata ( VTermState * state )
 
 **Native result:** `void *`.
 
-**Call shape [`vterm_state_get_unrecognised_fbdata`](../ui.lm2#L11514):**
+**Call shape [`vterm_state_get_unrecognised_fbdata`](../ui.lm2#L13453):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
@@ -1943,7 +1999,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
+| `state` | `@VTermState` | — |
 | `hard` | `int` | — |
 
 ```c
@@ -1952,7 +2008,7 @@ void vterm_state_reset ( VTermState * state , int hard )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_reset`](../ui.lm2#L11269):**
+**Call shape [`vterm_state_reset`](../ui.lm2#L12975):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_reset(input_state input_hard)
@@ -1972,9 +2028,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
-| `mask` | `c.VTermSelectionMask` | — |
-| `frag` | `c.VTermStringFragment` | — |
+| `state` | `@VTermState` | — |
+| `mask` | `VTermSelectionMask` | — |
+| `frag` | `VTermStringFragment` | — |
 
 ```c
 void vterm_state_send_selection ( VTermState * state , VTermSelectionMask mask , VTermStringFragment frag )
@@ -1982,7 +2038,7 @@ void vterm_state_send_selection ( VTermState * state , VTermSelectionMask mask ,
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_send_selection`](../ui.lm2#L11192):**
+**Call shape [`vterm_state_send_selection`](../ui.lm2#L12954):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
@@ -2002,7 +2058,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
+| `state` | `@VTermState` | — |
 | `bold_is_highbright` | `int` | — |
 
 ```c
@@ -2011,7 +2067,7 @@ void vterm_state_set_bold_highbright ( VTermState * state , int bold_is_highbrig
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_set_bold_highbright`](../ui.lm2#L11259):**
+**Call shape [`vterm_state_set_bold_highbright`](../ui.lm2#L12965):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
@@ -2031,8 +2087,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
-| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermStateCallbacks_e8732e562f` | — |
+| `state` | `@VTermState` | — |
+| `callbacks` | `@const_VTermStateCallbacks` | — |
 | `user` | `@` | — |
 
 ```c
@@ -2041,7 +2097,7 @@ void vterm_state_set_callbacks ( VTermState * state , const VTermStateCallbacks 
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_set_callbacks`](../ui.lm2#L11235):**
+**Call shape [`vterm_state_set_callbacks`](../ui.lm2#L13031):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
@@ -2061,9 +2117,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
-| `default_fg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
-| `default_bg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
+| `state` | `@VTermState` | — |
+| `default_fg` | `@const_VTermColor` | — |
+| `default_bg` | `@const_VTermColor` | — |
 
 ```c
 void vterm_state_set_default_colors ( VTermState * state , const VTermColor * default_fg , const VTermColor * default_bg )
@@ -2071,7 +2127,7 @@ void vterm_state_set_default_colors ( VTermState * state , const VTermColor * de
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_set_default_colors`](../ui.lm2#L11205):**
+**Call shape [`vterm_state_set_default_colors`](../ui.lm2#L13001):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
@@ -2091,9 +2147,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
+| `state` | `@VTermState` | — |
 | `index` | `int` | — |
-| `col` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
+| `col` | `@const_VTermColor` | — |
 
 ```c
 void vterm_state_set_palette_color ( VTermState * state , int index , const VTermColor * col )
@@ -2101,7 +2157,7 @@ void vterm_state_set_palette_color ( VTermState * state , int index , const VTer
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_set_palette_color`](../ui.lm2#L11282):**
+**Call shape [`vterm_state_set_palette_color`](../ui.lm2#L12988):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
@@ -2121,8 +2177,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
-| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermSelectionCallbacks_210dcf155b` | — |
+| `state` | `@VTermState` | — |
+| `callbacks` | `@const_VTermSelectionCallbacks` | — |
 | `user` | `@` | — |
 | `buffer` | `@char` | — |
 | `buflen` | `size_t` | — |
@@ -2133,7 +2189,7 @@ void vterm_state_set_selection_callbacks ( VTermState * state , const VTermSelec
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_set_selection_callbacks`](../ui.lm2#L11222):**
+**Call shape [`vterm_state_set_selection_callbacks`](../ui.lm2#L13018):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
@@ -2153,9 +2209,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
-| `prop` | `c.VTermProp` | — |
-| `val` | `@c.VTermValue` | — |
+| `state` | `@VTermState` | — |
+| `prop` | `VTermProp` | — |
+| `val` | `@VTermValue` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int vterm_state_set_termprop ( VTermState * state , VTermProp prop , VTermValue * val )
@@ -2163,7 +2221,7 @@ int vterm_state_set_termprop ( VTermState * state , VTermProp prop , VTermValue 
 
 **Native result:** `int`.
 
-**Call shape [`vterm_state_set_termprop`](../ui.lm2#L11179):**
+**Call shape [`vterm_state_set_termprop`](../ui.lm2#L12941):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
@@ -2183,8 +2241,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
-| `fallbacks` | `c.lmx_systems_libvterm_readonly_VTermStateFallbacks_cd2049faaa` | — |
+| `state` | `@VTermState` | — |
+| `fallbacks` | `@const_VTermStateFallbacks` | — |
 | `user` | `@` | — |
 
 ```c
@@ -2193,7 +2251,7 @@ void vterm_state_set_unrecognised_fallbacks ( VTermState * state , const VTermSt
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_set_unrecognised_fallbacks`](../ui.lm2#L11248):**
+**Call shape [`vterm_state_set_unrecognised_fallbacks`](../ui.lm2#L13044):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)

@@ -13,10 +13,12 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_acos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -24,7 +26,7 @@ int bf_acos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`bf_acos`](../number.lm2#L15200):**
+**Call shape [`bf_acos`](../number.lm2#L16439):**
 
 ```lm2
 number\real\libbf\acos(input_r input_a input_prec input_flags)
@@ -44,11 +46,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_add ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )
@@ -56,7 +60,7 @@ int bf_add ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 
 **Native result:** `int`.
 
-**Call shape [`bf_add`](../number.lm2#L15282):**
+**Call shape [`bf_add`](../number.lm2#L16573):**
 
 ```lm2
 number\real\libbf\add(input_r input_a input_b input_prec input_flags)
@@ -76,11 +80,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b1` | `c.int64_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b1` | `int64_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_add_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )
@@ -88,7 +94,7 @@ int bf_add_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_
 
 **Native result:** `int`.
 
-**Call shape [`bf_add_si`](../number.lm2#L15362):**
+**Call shape [`bf_add_si`](../number.lm2#L16414):**
 
 ```lm2
 number\real\libbf\add_si(input_r input_a input_b1 input_prec input_flags)
@@ -108,10 +114,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_asin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -119,7 +127,7 @@ int bf_asin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`bf_asin`](../number.lm2#L15208):**
+**Call shape [`bf_asin`](../number.lm2#L16447):**
 
 ```lm2
 number\real\libbf\asin(input_r input_a input_prec input_flags)
@@ -139,10 +147,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_atan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -150,7 +160,7 @@ int bf_atan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`bf_atan`](../number.lm2#L15216):**
+**Call shape [`bf_atan`](../number.lm2#L16455):**
 
 ```lm2
 number\real\libbf\atan(input_r input_a input_prec input_flags)
@@ -170,11 +180,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `y` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `x` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `y` | `@const_bf_t` | — |
+| `x` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_atan2 ( bf_t * r , const bf_t * y , const bf_t * x , limb_t prec , bf_flags_t flags )
@@ -182,7 +194,7 @@ int bf_atan2 ( bf_t * r , const bf_t * y , const bf_t * x , limb_t prec , bf_fla
 
 **Native result:** `int`.
 
-**Call shape [`bf_atan2`](../number.lm2#L15344):**
+**Call shape [`bf_atan2`](../number.lm2#L16635):**
 
 ```lm2
 number\real\libbf\atan2(input_r input_y input_x input_prec input_flags)
@@ -202,12 +214,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.bf_t` | — |
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `pnext` | `c.lmx_numeric_extra_libbf_readonly_char_7200dac8ec` | — |
+| `a` | `@bf_t` | — |
+| `str` | `const_char_ptr` | — |
+| `pnext` | `const_char_ptr_ptr` | — |
 | `radix` | `int` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_atof ( bf_t * a , const char * str , const char * * pnext , int radix , limb_t prec , bf_flags_t flags )
@@ -217,7 +231,7 @@ return the exponent separately
 
 **Native result:** `int`.
 
-**Call shape [`bf_atof`](../number.lm2#L15427):**
+**Call shape [`bf_atof`](../number.lm2#L16217):**
 
 ```lm2
 number\real\libbf\atof(input_a input_str input_pnext input_radix input_prec input_flags)
@@ -235,13 +249,15 @@ Source: [libbf.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `pexponent` | `@c.slimb_t` | — |
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `pnext` | `c.lmx_numeric_extra_libbf_readonly_char_7200dac8ec` | — |
+| `r` | `@bf_t` | — |
+| `pexponent` | `@slimb_t` | — |
+| `str` | `const_char_ptr` | — |
+| `pnext` | `const_char_ptr_ptr` | — |
 | `radix` | `int` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_atof2 ( bf_t * r , slimb_t * pexponent , const char * str , const char * * pnext , int radix , limb_t prec , bf_flags_t flags )
@@ -258,7 +274,7 @@ two, the parsed number is equal to r *
 
 **Native result:** `int`.
 
-**Call shape [`bf_atof2`](../number.lm2#L15560):**
+**Call shape [`bf_atof2`](../number.lm2#L16713):**
 
 ```lm2
 number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
@@ -276,10 +292,12 @@ Source: [libbf.c:3148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.slimb_t` | — |
-| `rnd_mode` | `c.bf_rnd_t` | — |
-| `k` | `c.slimb_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `slimb_t` | — |
+| `rnd_mode` | `bf_rnd_t` | — |
+| `k` | `slimb_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_can_round ( const bf_t * a , slimb_t prec , bf_rnd_t rnd_mode , slimb_t k )
@@ -289,7 +307,7 @@ XXX: check the case where the exponent would be incremented by the rounding
 
 **Native result:** `int`.
 
-**Call shape [`bf_can_round`](../number.lm2#L14680):**
+**Call shape [`bf_can_round`](../number.lm2#L17098):**
 
 ```lm2
 number\real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
@@ -307,7 +325,7 @@ Source: [libbf.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
+| `s` | `@bf_context_t` | — |
 
 ```c
 void bf_clear_cache ( bf_context_t * s )
@@ -317,7 +335,7 @@ free memory allocated for the bf cache data
 
 **Native result:** `void`.
 
-**Call shape [`bf_clear_cache`](../number.lm2#L16112):**
+**Call shape [`bf_clear_cache`](../number.lm2#L17344):**
 
 ```lm2
 number\real\libbf\clear_cache(input_s)
@@ -335,8 +353,10 @@ Source: [libbf.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_cmp ( const bf_t * a , const bf_t * b )
@@ -346,7 +366,7 @@ Standard floating point comparison: return 2 if one of the operands is NaN (unor
 
 **Native result:** `int`.
 
-**Call shape [`bf_cmp`](../number.lm2#L14480):**
+**Call shape [`bf_cmp`](../number.lm2#L17451):**
 
 ```lm2
 number\real\libbf\cmp(input_a input_b)
@@ -364,8 +384,10 @@ Source: [libbf.c:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bf_cmp_eq ( const bf_t * a , const bf_t * b )
@@ -373,7 +395,7 @@ static inline int bf_cmp_eq ( const bf_t * a , const bf_t * b )
 
 **Native result:** `int`.
 
-**Call shape [`bf_cmp_eq`](../number.lm2#L14486):**
+**Call shape [`bf_cmp_eq`](../number.lm2#L17457):**
 
 ```lm2
 number\real\libbf\cmp_eq(input_a input_b)
@@ -393,8 +415,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_cmp_full ( const bf_t * a , const bf_t * b )
@@ -404,7 +428,7 @@ Full order: -0 < 0, NaN == NaN and NaN is larger than all other numbers
 
 **Native result:** `int`.
 
-**Call shape [`bf_cmp_full`](../number.lm2#L14493):**
+**Call shape [`bf_cmp_full`](../number.lm2#L17464):**
 
 ```lm2
 number\real\libbf\cmp_full(input_a input_b)
@@ -422,8 +446,10 @@ Source: [libbf.c:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bf_cmp_le ( const bf_t * a , const bf_t * b )
@@ -431,7 +457,7 @@ static inline int bf_cmp_le ( const bf_t * a , const bf_t * b )
 
 **Native result:** `int`.
 
-**Call shape [`bf_cmp_le`](../number.lm2#L14499):**
+**Call shape [`bf_cmp_le`](../number.lm2#L17470):**
 
 ```lm2
 number\real\libbf\cmp_le(input_a input_b)
@@ -451,8 +477,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bf_cmp_lt ( const bf_t * a , const bf_t * b )
@@ -460,7 +488,7 @@ static inline int bf_cmp_lt ( const bf_t * a , const bf_t * b )
 
 **Native result:** `int`.
 
-**Call shape [`bf_cmp_lt`](../number.lm2#L14505):**
+**Call shape [`bf_cmp_lt`](../number.lm2#L17476):**
 
 ```lm2
 number\real\libbf\cmp_lt(input_a input_b)
@@ -480,8 +508,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_cmpu ( const bf_t * a , const bf_t * b )
@@ -491,7 +521,7 @@ compare the absolute value of 'a' and 'b'. Return < 0 if a < b, 0 if a = b and >
 
 **Native result:** `int`.
 
-**Call shape [`bf_cmpu`](../number.lm2#L14512):**
+**Call shape [`bf_cmpu`](../number.lm2#L17483):**
 
 ```lm2
 number\real\libbf\cmpu(input_a input_b)
@@ -509,9 +539,11 @@ Source: [libbf.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `@c.bf_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `T` | `@bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_const_log2 ( bf_t * T , limb_t prec , bf_flags_t flags )
@@ -521,7 +553,7 @@ transcendental functions
 
 **Native result:** `int`.
 
-**Call shape [`bf_const_log2`](../number.lm2#L15054):**
+**Call shape [`bf_const_log2`](../number.lm2#L16299):**
 
 ```lm2
 number\real\libbf\const_log2(input_T input_prec input_flags)
@@ -539,9 +571,11 @@ Source: [libbf.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `@c.bf_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `T` | `@bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_const_pi ( bf_t * T , limb_t prec , bf_flags_t flags )
@@ -549,7 +583,7 @@ int bf_const_pi ( bf_t * T , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`bf_const_pi`](../number.lm2#L15061):**
+**Call shape [`bf_const_pi`](../number.lm2#L16306):**
 
 ```lm2
 number\real\libbf\const_pi(input_T input_prec input_flags)
@@ -569,7 +603,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
+| `s` | `@bf_context_t` | — |
 
 ```c
 void bf_context_end ( bf_context_t * s )
@@ -577,7 +611,7 @@ void bf_context_end ( bf_context_t * s )
 
 **Native result:** `void`.
 
-**Call shape [`bf_context_end`](../number.lm2#L16117):**
+**Call shape [`bf_context_end`](../number.lm2#L17349):**
 
 ```lm2
 number\real\libbf\context_end(input_s)
@@ -597,8 +631,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
-| `realloc_func` | `@c.bf_realloc_func_t` | — |
+| `s` | `@bf_context_t` | — |
+| `realloc_func` | `@bf_realloc_func_t` | — |
 | `realloc_opaque` | `@` | — |
 
 ```c
@@ -607,7 +641,7 @@ void bf_context_init ( bf_context_t * s , bf_realloc_func_t * realloc_func , voi
 
 **Native result:** `void`.
 
-**Call shape [`bf_context_init`](../number.lm2#L14921):**
+**Call shape [`bf_context_init`](../number.lm2#L16104):**
 
 ```lm2
 number\real\libbf\context_init(input_s input_realloc_func input_realloc_opaque)
@@ -627,10 +661,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_cos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -638,7 +674,7 @@ int bf_cos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`bf_cos`](../number.lm2#L15224):**
+**Call shape [`bf_cos`](../number.lm2#L16463):**
 
 ```lm2
 number\real\libbf\cos(input_r input_a input_prec input_flags)
@@ -658,7 +694,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
+| `r` | `@bf_t` | — |
 
 ```c
 static inline void bf_delete ( bf_t * r )
@@ -666,7 +702,7 @@ static inline void bf_delete ( bf_t * r )
 
 **Native result:** `void`.
 
-**Call shape [`bf_delete`](../number.lm2#L16126):**
+**Call shape [`bf_delete`](../number.lm2#L17358):**
 
 ```lm2
 number\real\libbf\delete(input_r)
@@ -686,11 +722,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_div ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )
@@ -698,7 +736,7 @@ int bf_div ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 
 **Native result:** `int`.
 
-**Call shape [`bf_div`](../number.lm2#L15291):**
+**Call shape [`bf_div`](../number.lm2#L16582):**
 
 ```lm2
 number\real\libbf\div(input_r input_a input_b input_prec input_flags)
@@ -718,13 +756,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@c.bf_t` | — |
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `q` | `@bf_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
 | `rnd_mode` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_divrem ( bf_t * q , bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
@@ -740,7 +780,7 @@ BF_PREC_INF).
 
 **Native result:** `int`.
 
-**Call shape [`bf_divrem`](../number.lm2#L15537):**
+**Call shape [`bf_divrem`](../number.lm2#L16373):**
 
 ```lm2
 number\real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -758,10 +798,12 @@ Source: [libbf.c:1743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_exp ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -769,7 +811,7 @@ int bf_exp ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`bf_exp`](../number.lm2#L15232):**
+**Call shape [`bf_exp`](../number.lm2#L16471):**
 
 ```lm2
 number\real\libbf\exp(input_r input_a input_prec input_flags)
@@ -789,7 +831,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
+| `s` | `@bf_context_t` | — |
 | `ptr` | `@` | — |
 
 ```c
@@ -798,7 +840,7 @@ static inline void bf_free ( bf_context_t * s , void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`bf_free`](../number.lm2#L14894):**
+**Call shape [`bf_free`](../number.lm2#L16077):**
 
 ```lm2
 number\real\libbf\free(input_s input_ptr)
@@ -819,10 +861,12 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `plen` | `@size_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
 | `radix` | `int` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * bf_ftoa ( size_t * plen , const bf_t * a , int radix , limb_t prec , bf_flags_t flags )
@@ -832,7 +876,7 @@ return "Infinity" instead of "Inf" and add a "+" for positive exponents
 
 **Native result:** `char *`.
 
-**Call shape [`bf_ftoa`](../number.lm2#L16063):**
+**Call shape [`bf_ftoa`](../number.lm2#L17207):**
 
 ```lm2
 number\real\libbf\ftoa(input_plen input_a input_radix input_prec input_flags)
@@ -850,7 +894,9 @@ Source: [libbf.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flags` | `c.bf_flags_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bf_get_exp_bits ( bf_flags_t flags )
@@ -858,7 +904,7 @@ static inline int bf_get_exp_bits ( bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`bf_get_exp_bits`](../number.lm2#L14426):**
+**Call shape [`bf_get_exp_bits`](../number.lm2#L15749):**
 
 ```lm2
 number\real\libbf\get_exp_bits(input_flags)
@@ -878,7 +924,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+
+**LMX result type:** `slimb_t`.
 
 ```c
 slimb_t bf_get_exp_min ( const bf_t * a )
@@ -888,7 +936,7 @@ Return e such as a=m*2^e with m odd integer. return 0 if a is zero, Infinite or 
 
 **Native result:** `slimb_t`.
 
-**Call shape [`bf_get_exp_min`](../number.lm2#L14448):**
+**Call shape [`bf_get_exp_min`](../number.lm2#L17438):**
 
 ```lm2
 number\real\libbf\get_exp_min(input_a)
@@ -908,7 +956,9 @@ Source: [libbf.c:1637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `pdpl` | `@int` | — |
 | `pnb_mods` | `@int` | — |
-| `len` | `c.limb_t` | — |
+| `len` | `limb_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_get_fft_size ( int * pdpl , int * pnb_mods , limb_t len )
@@ -916,7 +966,7 @@ int bf_get_fft_size ( int * pdpl , int * pnb_mods , limb_t len )
 
 **Native result:** `int`.
 
-**Call shape [`bf_get_fft_size`](../number.lm2#L16044):**
+**Call shape [`bf_get_fft_size`](../number.lm2#L17156):**
 
 ```lm2
 number\real\libbf\get_fft_size(input_pdpl input_pnb_mods input_len)
@@ -936,9 +986,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
 | `pres` | `@double` | — |
-| `rnd_mode` | `c.bf_rnd_t` | — |
+| `rnd_mode` | `bf_rnd_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_get_float64 ( const bf_t * a , double * pres , bf_rnd_t rnd_mode )
@@ -946,7 +998,7 @@ int bf_get_float64 ( const bf_t * a , double * pres , bf_rnd_t rnd_mode )
 
 **Native result:** `int`.
 
-**Call shape [`bf_get_float64`](../number.lm2#L14694):**
+**Call shape [`bf_get_float64`](../number.lm2#L17081):**
 
 ```lm2
 number\real\libbf\get_float64(input_a input_pres input_rnd_mode)
@@ -967,8 +1019,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pres` | `@int` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_get_int32 ( int * pres , const bf_t * a , int flags )
@@ -981,7 +1035,7 @@ is an overflow and 0 otherwise.
 
 **Native result:** `int`.
 
-**Call shape [`bf_get_int32`](../number.lm2#L16016):**
+**Call shape [`bf_get_int32`](../number.lm2#L17128):**
 
 ```lm2
 number\real\libbf\get_int32(input_pres input_a input_flags)
@@ -999,9 +1053,11 @@ Source: [libbf.c:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pres` | `@c.int64_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `pres` | `@int64_t` | — |
+| `a` | `@const_bf_t` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_get_int64 ( int64_t * pres , const bf_t * a , int flags )
@@ -1011,7 +1067,7 @@ The rounding mode is always BF_RNDZ. Return BF_ST_OVERFLOW if there is an overfl
 
 **Native result:** `int`.
 
-**Call shape [`bf_get_int64`](../number.lm2#L15872):**
+**Call shape [`bf_get_int64`](../number.lm2#L17113):**
 
 ```lm2
 number\real\libbf\get_int64(input_pres input_a input_flags)
@@ -1029,8 +1085,10 @@ Source: [libbf.c:2594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pres` | `@c.uint64_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `pres` | `@uint64_t` | — |
+| `a` | `@const_bf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_get_uint64 ( uint64_t * pres , const bf_t * a )
@@ -1040,7 +1098,7 @@ The rounding mode is always BF_RNDZ. Return BF_ST_INVALID_OP if there is an over
 
 **Native result:** `int`.
 
-**Call shape [`bf_get_uint64`](../number.lm2#L15939):**
+**Call shape [`bf_get_uint64`](../number.lm2#L17258):**
 
 ```lm2
 number\real\libbf\get_uint64(input_pres input_a)
@@ -1058,8 +1116,8 @@ Source: [libbf.c:2655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
-| `r` | `@c.bf_t` | — |
+| `s` | `@bf_context_t` | — |
+| `r` | `@bf_t` | — |
 
 ```c
 void bf_init ( bf_context_t * s , bf_t * r )
@@ -1067,7 +1125,7 @@ void bf_init ( bf_context_t * s , bf_t * r )
 
 **Native result:** `void`.
 
-**Call shape [`bf_init`](../number.lm2#L14932):**
+**Call shape [`bf_init`](../number.lm2#L16115):**
 
 ```lm2
 number\real\libbf\init(input_s input_r)
@@ -1087,7 +1145,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bf_is_finite ( const bf_t * a )
@@ -1095,7 +1155,7 @@ static inline int bf_is_finite ( const bf_t * a )
 
 **Native result:** `int`.
 
-**Call shape [`bf_is_finite`](../number.lm2#L14457):**
+**Call shape [`bf_is_finite`](../number.lm2#L17418):**
 
 ```lm2
 number\real\libbf\is_finite(input_a)
@@ -1115,7 +1175,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bf_is_nan ( const bf_t * a )
@@ -1123,7 +1185,7 @@ static inline int bf_is_nan ( const bf_t * a )
 
 **Native result:** `int`.
 
-**Call shape [`bf_is_nan`](../number.lm2#L14462):**
+**Call shape [`bf_is_nan`](../number.lm2#L17423):**
 
 ```lm2
 number\real\libbf\is_nan(input_a)
@@ -1143,7 +1205,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bf_is_zero ( const bf_t * a )
@@ -1151,7 +1215,7 @@ static inline int bf_is_zero ( const bf_t * a )
 
 **Native result:** `int`.
 
-**Call shape [`bf_is_zero`](../number.lm2#L14467):**
+**Call shape [`bf_is_zero`](../number.lm2#L17428):**
 
 ```lm2
 number\real\libbf\is_zero(input_a)
@@ -1171,7 +1235,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.limb_t` | — |
+| `a` | `limb_t` | — |
+
+**LMX result type:** `limb_t`.
 
 ```c
 limb_t bf_isqrt ( limb_t a )
@@ -1181,7 +1247,7 @@ return floor(sqrt(a))
 
 **Native result:** `limb_t`.
 
-**Call shape [`bf_isqrt`](../number.lm2#L14437):**
+**Call shape [`bf_isqrt`](../number.lm2#L15895):**
 
 ```lm2
 number\real\libbf\isqrt(input_a)
@@ -1199,10 +1265,12 @@ Source: [libbf.c:1949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_log ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -1210,7 +1278,7 @@ int bf_log ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`bf_log`](../number.lm2#L15240):**
+**Call shape [`bf_log`](../number.lm2#L16479):**
 
 ```lm2
 number\real\libbf\log(input_r input_a input_prec input_flags)
@@ -1230,9 +1298,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_logic_and ( bf_t * r , const bf_t * a , const bf_t * b )
@@ -1242,7 +1312,7 @@ int bf_logic_and ( bf_t * r , const bf_t * a , const bf_t * b )
 
 **Native result:** `int`.
 
-**Call shape [`bf_logic_and`](../number.lm2#L15168):**
+**Call shape [`bf_logic_and`](../number.lm2#L16539):**
 
 ```lm2
 number\real\libbf\logic_and(input_r input_a input_b)
@@ -1260,9 +1330,11 @@ Source: [libbf.c:2439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_logic_or ( bf_t * r , const bf_t * a , const bf_t * b )
@@ -1272,7 +1344,7 @@ int bf_logic_or ( bf_t * r , const bf_t * a , const bf_t * b )
 
 **Native result:** `int`.
 
-**Call shape [`bf_logic_or`](../number.lm2#L15176):**
+**Call shape [`bf_logic_or`](../number.lm2#L16547):**
 
 ```lm2
 number\real\libbf\logic_or(input_r input_a input_b)
@@ -1290,9 +1362,11 @@ Source: [libbf.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_logic_xor ( bf_t * r , const bf_t * a , const bf_t * b )
@@ -1302,7 +1376,7 @@ int bf_logic_xor ( bf_t * r , const bf_t * a , const bf_t * b )
 
 **Native result:** `int`.
 
-**Call shape [`bf_logic_xor`](../number.lm2#L15184):**
+**Call shape [`bf_logic_xor`](../number.lm2#L16555):**
 
 ```lm2
 number\real\libbf\logic_xor(input_r input_a input_b)
@@ -1320,8 +1394,10 @@ Source: [libbf.c:2433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
+| `s` | `@bf_context_t` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 static inline void * bf_malloc ( bf_context_t * s , size_t size )
@@ -1331,7 +1407,7 @@ static inline void * bf_malloc ( bf_context_t * s , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`bf_malloc`](../number.lm2#L15013):**
+**Call shape [`bf_malloc`](../number.lm2#L16196):**
 
 ```lm2
 number\real\libbf\malloc(input_s input_size)
@@ -1349,8 +1425,10 @@ Source: [libbf.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.slimb_t` | — |
-| `b` | `c.slimb_t` | — |
+| `a` | `slimb_t` | — |
+| `b` | `slimb_t` | — |
+
+**LMX result type:** `slimb_t`.
 
 ```c
 static inline slimb_t bf_max ( slimb_t a , slimb_t b )
@@ -1358,7 +1436,7 @@ static inline slimb_t bf_max ( slimb_t a , slimb_t b )
 
 **Native result:** `slimb_t`.
 
-**Call shape [`bf_max`](../number.lm2#L14600):**
+**Call shape [`bf_max`](../number.lm2#L17566):**
 
 ```lm2
 number\real\libbf\max(input_a input_b)
@@ -1378,8 +1456,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
 
 ```c
 static inline void bf_memcpy ( bf_t * r , const bf_t * a )
@@ -1387,7 +1465,7 @@ static inline void bf_memcpy ( bf_t * r , const bf_t * a )
 
 **Native result:** `void`.
 
-**Call shape [`bf_memcpy`](../number.lm2#L15112):**
+**Call shape [`bf_memcpy`](../number.lm2#L16396):**
 
 ```lm2
 number\real\libbf\memcpy(input_r input_a)
@@ -1407,8 +1485,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.slimb_t` | — |
-| `b` | `c.slimb_t` | — |
+| `a` | `slimb_t` | — |
+| `b` | `slimb_t` | — |
+
+**LMX result type:** `slimb_t`.
 
 ```c
 static inline slimb_t bf_min ( slimb_t a , slimb_t b )
@@ -1416,7 +1496,7 @@ static inline slimb_t bf_min ( slimb_t a , slimb_t b )
 
 **Native result:** `slimb_t`.
 
-**Call shape [`bf_min`](../number.lm2#L14606):**
+**Call shape [`bf_min`](../number.lm2#L17572):**
 
 ```lm2
 number\real\libbf\min(input_a input_b)
@@ -1436,8 +1516,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `@c.bf_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@bf_t` | — |
 
 ```c
 void bf_move ( bf_t * r , bf_t * a )
@@ -1447,7 +1527,7 @@ equivalent to bf_set(r, a); bf_delete(a)
 
 **Native result:** `void`.
 
-**Call shape [`bf_move`](../number.lm2#L16147):**
+**Call shape [`bf_move`](../number.lm2#L17379):**
 
 ```lm2
 number\real\libbf\move(input_r input_a)
@@ -1465,11 +1545,13 @@ Source: [libbf.c:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_mul ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )
@@ -1477,7 +1559,7 @@ int bf_mul ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 
 **Native result:** `int`.
 
-**Call shape [`bf_mul`](../number.lm2#L15300):**
+**Call shape [`bf_mul`](../number.lm2#L16591):**
 
 ```lm2
 number\real\libbf\mul(input_r input_a input_b input_prec input_flags)
@@ -1497,10 +1579,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `e` | `c.slimb_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `e` | `slimb_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_mul_2exp ( bf_t * r , slimb_t e , limb_t prec , bf_flags_t flags )
@@ -1510,7 +1594,7 @@ multiply 'r' by 2^e
 
 **Native result:** `int`.
 
-**Call shape [`bf_mul_2exp`](../number.lm2#L15444):**
+**Call shape [`bf_mul_2exp`](../number.lm2#L16730):**
 
 ```lm2
 number\real\libbf\mul_2exp(input_r input_e input_prec input_flags)
@@ -1528,10 +1612,12 @@ Source: [libbf.c:1624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a1` | `c.slimb_t` | — |
-| `radix` | `unsigned` | — |
+| `a1` | `slimb_t` | — |
+| `radix` | `uint` | — |
 | `is_inv` | `int` | — |
 | `is_ceil1` | `int` | — |
+
+**LMX result type:** `slimb_t`.
 
 ```c
 slimb_t bf_mul_log2_radix ( slimb_t a1 , unsigned int radix , int is_inv , int is_ceil1 )
@@ -1541,7 +1627,7 @@ compute floor(a*b) or ceil(a*b) with b = log2(radix) or b=1/log2(radix). For is_
 
 **Native result:** `slimb_t`.
 
-**Call shape [`bf_mul_log2_radix`](../number.lm2#L14779):**
+**Call shape [`bf_mul_log2_radix`](../number.lm2#L17311):**
 
 ```lm2
 number\real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil1)
@@ -1559,12 +1645,14 @@ Source: [libbf.c:3331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `T` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `radix` | `c.limb_t` | — |
-| `expn` | `c.slimb_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `T` | `@const_bf_t` | — |
+| `radix` | `limb_t` | — |
+| `expn` | `slimb_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_mul_pow_radix ( bf_t * r , const bf_t * T , limb_t radix , slimb_t expn , limb_t prec , bf_flags_t flags )
@@ -1574,7 +1662,7 @@ compute and round T * radix^expn.
 
 **Native result:** `int`.
 
-**Call shape [`bf_mul_pow_radix`](../number.lm2#L15153):**
+**Call shape [`bf_mul_pow_radix`](../number.lm2#L16524):**
 
 ```lm2
 number\real\libbf\mul_pow_radix(input_r input_T input_radix input_expn input_prec input_flags)
@@ -1592,11 +1680,13 @@ Source: [libbf.c:2774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b1` | `c.int64_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b1` | `int64_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_mul_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )
@@ -1604,7 +1694,7 @@ int bf_mul_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_
 
 **Native result:** `int`.
 
-**Call shape [`bf_mul_si`](../number.lm2#L15371):**
+**Call shape [`bf_mul_si`](../number.lm2#L16423):**
 
 ```lm2
 number\real\libbf\mul_si(input_r input_a input_b1 input_prec input_flags)
@@ -1624,11 +1714,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b1` | `c.uint64_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b1` | `uint64_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_mul_ui ( bf_t * r , const bf_t * a , uint64_t b1 , limb_t prec , bf_flags_t flags )
@@ -1636,7 +1728,7 @@ int bf_mul_ui ( bf_t * r , const bf_t * a , uint64_t b1 , limb_t prec , bf_flags
 
 **Native result:** `int`.
 
-**Call shape [`bf_mul_ui`](../number.lm2#L15389):**
+**Call shape [`bf_mul_ui`](../number.lm2#L16673):**
 
 ```lm2
 number\real\libbf\mul_ui(input_r input_a input_b1 input_prec input_flags)
@@ -1656,7 +1748,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
+| `r` | `@bf_t` | — |
 
 ```c
 static inline void bf_neg ( bf_t * r )
@@ -1664,7 +1756,7 @@ static inline void bf_neg ( bf_t * r )
 
 **Native result:** `void`.
 
-**Call shape [`bf_neg`](../number.lm2#L16131):**
+**Call shape [`bf_neg`](../number.lm2#L17363):**
 
 ```lm2
 number\real\libbf\neg(input_r)
@@ -1684,9 +1776,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `prec1` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `prec1` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_normalize_and_round ( bf_t * r , limb_t prec1 , bf_flags_t flags )
@@ -1696,7 +1790,7 @@ int bf_normalize_and_round ( bf_t * r , limb_t prec1 , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`bf_normalize_and_round`](../number.lm2#L15075):**
+**Call shape [`bf_normalize_and_round`](../number.lm2#L16320):**
 
 ```lm2
 number\real\libbf\normalize_and_round(input_r input_prec1 input_flags)
@@ -1714,11 +1808,13 @@ Source: [libbf.c:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `x` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `y` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `x` | `@const_bf_t` | — |
+| `y` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_pow ( bf_t * r , const bf_t * x , const bf_t * y , limb_t prec , bf_flags_t flags )
@@ -1728,7 +1824,7 @@ prec = BF_PREC_INF is accepted for x and y integers and y >= 0
 
 **Native result:** `int`.
 
-**Call shape [`bf_pow`](../number.lm2#L15327):**
+**Call shape [`bf_pow`](../number.lm2#L16618):**
 
 ```lm2
 number\real\libbf\pow(input_r input_x input_y input_prec input_flags)
@@ -1746,8 +1842,8 @@ Source: [libbf.c:4652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `str` | `const_char_ptr` | — |
+| `a` | `@const_bf_t` | — |
 
 ```c
 void bf_print_str ( const char * str , const bf_t * a )
@@ -1757,7 +1853,7 @@ for debugging
 
 **Native result:** `void`.
 
-**Call shape [`bf_print_str`](../number.lm2#L14706):**
+**Call shape [`bf_print_str`](../number.lm2#L15921):**
 
 ```lm2
 number\real\libbf\print_str(input_str input_a)
@@ -1775,9 +1871,11 @@ Source: [libbf.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
+| `s` | `@bf_context_t` | — |
 | `ptr` | `@` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 static inline void * bf_realloc ( bf_context_t * s , void * ptr , size_t size )
@@ -1785,7 +1883,7 @@ static inline void * bf_realloc ( bf_context_t * s , void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`bf_realloc`](../number.lm2#L14908):**
+**Call shape [`bf_realloc`](../number.lm2#L16091):**
 
 ```lm2
 number\real\libbf\realloc(input_s input_ptr input_size)
@@ -1805,12 +1903,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
 | `rnd_mode` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_rem ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
@@ -1818,7 +1918,7 @@ int bf_rem ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 
 **Native result:** `int`.
 
-**Call shape [`bf_rem`](../number.lm2#L15132):**
+**Call shape [`bf_rem`](../number.lm2#L16655):**
 
 ```lm2
 number\real\libbf\rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -1838,13 +1938,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pq` | `@c.slimb_t` | — |
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `pq` | `@slimb_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
 | `rnd_mode` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_remquo ( slimb_t * pq , bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
@@ -1852,7 +1954,7 @@ int bf_remquo ( slimb_t * pq , bf_t * r , const bf_t * a , const bf_t * b , limb
 
 **Native result:** `int`.
 
-**Call shape [`bf_remquo`](../number.lm2#L15926):**
+**Call shape [`bf_remquo`](../number.lm2#L17245):**
 
 ```lm2
 number\real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -1872,8 +1974,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `len` | `c.limb_t` | — |
+| `r` | `@bf_t` | — |
+| `len` | `limb_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_resize ( bf_t * r , limb_t len )
@@ -1883,7 +1987,7 @@ return 0 if OK, -1 if alloc error
 
 **Native result:** `int`.
 
-**Call shape [`bf_resize`](../number.lm2#L15039):**
+**Call shape [`bf_resize`](../number.lm2#L16284):**
 
 ```lm2
 number\real\libbf\resize(input_r input_len)
@@ -1901,8 +2005,10 @@ Source: [libbf.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
+| `r` | `@bf_t` | — |
 | `rnd_mode` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_rint ( bf_t * r , int rnd_mode )
@@ -1914,7 +2020,7 @@ convert to integer (infinite precision)
 
 **Native result:** `int`.
 
-**Call shape [`bf_rint`](../number.lm2#L15498):**
+**Call shape [`bf_rint`](../number.lm2#L16258):**
 
 ```lm2
 number\real\libbf\rint(input_r input_rnd_mode)
@@ -1932,9 +2038,11 @@ Source: [libbf.c:2317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_round ( bf_t * r , limb_t prec , bf_flags_t flags )
@@ -1944,7 +2052,7 @@ Cannot fail with BF_ST_MEM_ERROR.
 
 **Native result:** `int`.
 
-**Call shape [`bf_round`](../number.lm2#L15089):**
+**Call shape [`bf_round`](../number.lm2#L16334):**
 
 ```lm2
 number\real\libbf\round(input_r input_prec input_flags)
@@ -1962,8 +2070,10 @@ Source: [libbf.c:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_set ( bf_t * r , const bf_t * a )
@@ -1973,7 +2083,7 @@ return 0 or BF_ST_MEM_ERROR
 
 **Native result:** `int`.
 
-**Call shape [`bf_set`](../number.lm2#L15102):**
+**Call shape [`bf_set`](../number.lm2#L16386):**
 
 ```lm2
 number\real\libbf\set(input_r input_a)
@@ -1993,13 +2103,15 @@ Source: [libbf.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `n` | `int` | — |
 
+**LMX result type:** `bf_flags_t`.
+
 ```c
 static inline bf_flags_t bf_set_exp_bits ( int n )
 ```
 
 **Native result:** `bf_flags_t`.
 
-**Call shape [`bf_set_exp_bits`](../number.lm2#L14650):**
+**Call shape [`bf_set_exp_bits`](../number.lm2#L15861):**
 
 ```lm2
 number\real\libbf\set_exp_bits(input_n)
@@ -2019,8 +2131,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.bf_t` | — |
+| `a` | `@bf_t` | — |
 | `d` | `double` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_set_float64 ( bf_t * a , double d )
@@ -2028,7 +2142,7 @@ int bf_set_float64 ( bf_t * a , double d )
 
 **Native result:** `int`.
 
-**Call shape [`bf_set_float64`](../number.lm2#L15469):**
+**Call shape [`bf_set_float64`](../number.lm2#L16229):**
 
 ```lm2
 number\real\libbf\set_float64(input_a input_d)
@@ -2048,7 +2162,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
+| `r` | `@bf_t` | — |
 | `is_neg` | `int` | — |
 
 ```c
@@ -2057,7 +2171,7 @@ void bf_set_inf ( bf_t * r , int is_neg )
 
 **Native result:** `void`.
 
-**Call shape [`bf_set_inf`](../number.lm2#L15480):**
+**Call shape [`bf_set_inf`](../number.lm2#L16240):**
 
 ```lm2
 number\real\libbf\set_inf(input_r input_is_neg)
@@ -2077,7 +2191,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
+| `r` | `@bf_t` | — |
 
 ```c
 void bf_set_nan ( bf_t * r )
@@ -2085,7 +2199,7 @@ void bf_set_nan ( bf_t * r )
 
 **Native result:** `void`.
 
-**Call shape [`bf_set_nan`](../number.lm2#L16136):**
+**Call shape [`bf_set_nan`](../number.lm2#L17368):**
 
 ```lm2
 number\real\libbf\set_nan(input_r)
@@ -2105,8 +2219,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.int64_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `int64_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_set_si ( bf_t * r , int64_t a )
@@ -2116,7 +2232,7 @@ return 0 or BF_ST_MEM_ERROR
 
 **Native result:** `int`.
 
-**Call shape [`bf_set_si`](../number.lm2#L15026):**
+**Call shape [`bf_set_si`](../number.lm2#L16271):**
 
 ```lm2
 number\real\libbf\set_si(input_r input_a)
@@ -2134,8 +2250,10 @@ Source: [libbf.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.uint64_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `uint64_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_set_ui ( bf_t * r , uint64_t a )
@@ -2145,7 +2263,7 @@ return 0 or BF_ST_MEM_ERROR
 
 **Native result:** `int`.
 
-**Call shape [`bf_set_ui`](../number.lm2#L15457):**
+**Call shape [`bf_set_ui`](../number.lm2#L16743):**
 
 ```lm2
 number\real\libbf\set_ui(input_r input_a)
@@ -2163,7 +2281,7 @@ Source: [libbf.c:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
+| `r` | `@bf_t` | — |
 | `is_neg` | `int` | — |
 
 ```c
@@ -2172,7 +2290,7 @@ void bf_set_zero ( bf_t * r , int is_neg )
 
 **Native result:** `void`.
 
-**Call shape [`bf_set_zero`](../number.lm2#L15486):**
+**Call shape [`bf_set_zero`](../number.lm2#L16246):**
 
 ```lm2
 number\real\libbf\set_zero(input_r input_is_neg)
@@ -2192,10 +2310,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_sin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -2203,7 +2323,7 @@ int bf_sin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`bf_sin`](../number.lm2#L15248):**
+**Call shape [`bf_sin`](../number.lm2#L16487):**
 
 ```lm2
 number\real\libbf\sin(input_r input_a input_prec input_flags)
@@ -2223,10 +2343,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_sqrt ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -2234,7 +2356,7 @@ int bf_sqrt ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`bf_sqrt`](../number.lm2#L15256):**
+**Call shape [`bf_sqrt`](../number.lm2#L16495):**
 
 ```lm2
 number\real\libbf\sqrt(input_r input_a input_prec input_flags)
@@ -2254,9 +2376,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `rem1` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `r` | `@bf_t` | — |
+| `rem1` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_sqrtrem ( bf_t * r , bf_t * rem1 , const bf_t * a )
@@ -2266,7 +2390,7 @@ Integer square root with remainder. 'a' must be an integer. r = floor(sqrt(a)) a
 
 **Native result:** `int`.
 
-**Call shape [`bf_sqrtrem`](../number.lm2#L15514):**
+**Call shape [`bf_sqrtrem`](../number.lm2#L16350):**
 
 ```lm2
 number\real\libbf\sqrtrem(input_r input_rem1 input_a)
@@ -2284,11 +2408,13 @@ Source: [libbf.c:2089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_sub ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )
@@ -2296,7 +2422,7 @@ int bf_sub ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 
 **Native result:** `int`.
 
-**Call shape [`bf_sub`](../number.lm2#L15309):**
+**Call shape [`bf_sub`](../number.lm2#L16600):**
 
 ```lm2
 number\real\libbf\sub(input_r input_a input_b input_prec input_flags)
@@ -2316,10 +2442,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bf_tan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -2327,7 +2455,7 @@ int bf_tan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`bf_tan`](../number.lm2#L15264):**
+**Call shape [`bf_tan`](../number.lm2#L16503):**
 
 ```lm2
 number\real\libbf\tan(input_r input_a input_prec input_flags)
@@ -2347,11 +2475,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_add ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )
@@ -2359,7 +2489,7 @@ int bfdec_add ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_add`](../number.lm2#L15701):**
+**Call shape [`bfdec_add`](../number.lm2#L16981):**
 
 ```lm2
 number\real\libbf\bfdec_add(input_r input_a input_b input_prec input_flags)
@@ -2379,11 +2509,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b1` | `c.int64_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b1` | `int64_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_add_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )
@@ -2391,7 +2523,7 @@ int bfdec_add_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , 
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_add_si`](../number.lm2#L15766):**
+**Call shape [`bfdec_add_si`](../number.lm2#L16923):**
 
 ```lm2
 number\real\libbf\bfdec_add_si(input_r input_a input_b1 input_prec input_flags)
@@ -2411,11 +2543,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `pnext` | `c.lmx_numeric_extra_libbf_readonly_char_7200dac8ec` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `str` | `const_char_ptr` | — |
+| `pnext` | `const_char_ptr_ptr` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_atof ( bfdec_t * r , const char * str , const char * * pnext , limb_t prec , bf_flags_t flags )
@@ -2423,7 +2557,7 @@ int bfdec_atof ( bfdec_t * r , const char * str , const char * * pnext , limb_t 
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_atof`](../number.lm2#L15793):**
+**Call shape [`bfdec_atof`](../number.lm2#L16761):**
 
 ```lm2
 number\real\libbf\bfdec_atof(input_r input_str input_pnext input_prec input_flags)
@@ -2443,8 +2577,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bfdec_cmp ( const bfdec_t * a , const bfdec_t * b )
@@ -2452,7 +2588,7 @@ static inline int bfdec_cmp ( const bfdec_t * a , const bfdec_t * b )
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_cmp`](../number.lm2#L14543):**
+**Call shape [`bfdec_cmp`](../number.lm2#L17514):**
 
 ```lm2
 number\real\libbf\bfdec_cmp(input_a input_b)
@@ -2472,8 +2608,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bfdec_cmp_eq ( const bfdec_t * a , const bfdec_t * b )
@@ -2481,7 +2619,7 @@ static inline int bfdec_cmp_eq ( const bfdec_t * a , const bfdec_t * b )
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_cmp_eq`](../number.lm2#L14549):**
+**Call shape [`bfdec_cmp_eq`](../number.lm2#L17520):**
 
 ```lm2
 number\real\libbf\bfdec_cmp_eq(input_a input_b)
@@ -2501,8 +2639,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bfdec_cmp_full ( const bfdec_t * a , const bfdec_t * b )
@@ -2510,7 +2650,7 @@ static inline int bfdec_cmp_full ( const bfdec_t * a , const bfdec_t * b )
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_cmp_full`](../number.lm2#L14555):**
+**Call shape [`bfdec_cmp_full`](../number.lm2#L17526):**
 
 ```lm2
 number\real\libbf\bfdec_cmp_full(input_a input_b)
@@ -2530,8 +2670,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bfdec_cmp_le ( const bfdec_t * a , const bfdec_t * b )
@@ -2539,7 +2681,7 @@ static inline int bfdec_cmp_le ( const bfdec_t * a , const bfdec_t * b )
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_cmp_le`](../number.lm2#L14561):**
+**Call shape [`bfdec_cmp_le`](../number.lm2#L17532):**
 
 ```lm2
 number\real\libbf\bfdec_cmp_le(input_a input_b)
@@ -2559,8 +2701,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bfdec_cmp_lt ( const bfdec_t * a , const bfdec_t * b )
@@ -2568,7 +2712,7 @@ static inline int bfdec_cmp_lt ( const bfdec_t * a , const bfdec_t * b )
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_cmp_lt`](../number.lm2#L14567):**
+**Call shape [`bfdec_cmp_lt`](../number.lm2#L17538):**
 
 ```lm2
 number\real\libbf\bfdec_cmp_lt(input_a input_b)
@@ -2588,8 +2732,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bfdec_cmpu ( const bfdec_t * a , const bfdec_t * b )
@@ -2597,7 +2743,7 @@ static inline int bfdec_cmpu ( const bfdec_t * a , const bfdec_t * b )
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_cmpu`](../number.lm2#L14573):**
+**Call shape [`bfdec_cmpu`](../number.lm2#L17544):**
 
 ```lm2
 number\real\libbf\bfdec_cmpu(input_a input_b)
@@ -2617,7 +2763,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
 
 ```c
 static inline void bfdec_delete ( bfdec_t * r )
@@ -2625,7 +2771,7 @@ static inline void bfdec_delete ( bfdec_t * r )
 
 **Native result:** `void`.
 
-**Call shape [`bfdec_delete`](../number.lm2#L16156):**
+**Call shape [`bfdec_delete`](../number.lm2#L17388):**
 
 ```lm2
 number\real\libbf\bfdec_delete(input_r)
@@ -2645,11 +2791,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_div ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )
@@ -2657,7 +2805,7 @@ int bfdec_div ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_div`](../number.lm2#L15710):**
+**Call shape [`bfdec_div`](../number.lm2#L16990):**
 
 ```lm2
 number\real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
@@ -2677,13 +2825,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@c.bfdec_t` | — |
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `q` | `@bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
 | `rnd_mode` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_divrem ( bfdec_t * q , bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
@@ -2699,7 +2849,7 @@ BF_PREC_INF).
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_divrem`](../number.lm2#L15857):**
+**Call shape [`bfdec_divrem`](../number.lm2#L16866):**
 
 ```lm2
 number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -2717,10 +2867,12 @@ Source: [libbf.c:6923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_from_f ( bfdec_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -2730,7 +2882,7 @@ convert a binary float to decimal float.
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_from_f`](../number.lm2#L15630):**
+**Call shape [`bfdec_from_f`](../number.lm2#L16883):**
 
 ```lm2
 number\real\libbf\bfdec_from_f(input_r input_a input_prec input_flags)
@@ -2749,9 +2901,11 @@ Source: [libbf.c:7242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `plen` | `@size_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * bfdec_ftoa ( size_t * plen , const bfdec_t * a , limb_t prec , bf_flags_t flags )
@@ -2759,7 +2913,7 @@ char * bfdec_ftoa ( size_t * plen , const bfdec_t * a , limb_t prec , bf_flags_t
 
 **Native result:** `char *`.
 
-**Call shape [`bfdec_ftoa`](../number.lm2#L16079):**
+**Call shape [`bfdec_ftoa`](../number.lm2#L17223):**
 
 ```lm2
 number\real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
@@ -2780,7 +2934,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pres` | `@int` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_get_int32 ( int * pres , const bfdec_t * a )
@@ -2790,7 +2946,7 @@ The rounding mode is always BF_RNDZ. Return BF_ST_OVERFLOW if there is an overfl
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_get_int32`](../number.lm2#L16030):**
+**Call shape [`bfdec_get_int32`](../number.lm2#L17142):**
 
 ```lm2
 number\real\libbf\bfdec_get_int32(input_pres input_a)
@@ -2808,8 +2964,8 @@ Source: [libbf.c:7136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
-| `r` | `@c.bfdec_t` | — |
+| `s` | `@bf_context_t` | — |
+| `r` | `@bfdec_t` | — |
 
 ```c
 static inline void bfdec_init ( bf_context_t * s , bfdec_t * r )
@@ -2819,7 +2975,7 @@ decimal floating point
 
 **Native result:** `void`.
 
-**Call shape [`bfdec_init`](../number.lm2#L14944):**
+**Call shape [`bfdec_init`](../number.lm2#L16127):**
 
 ```lm2
 number\real\libbf\bfdec_init(input_s input_r)
@@ -2837,7 +2993,9 @@ Source: [libbf.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bfdec_is_finite ( const bfdec_t * a )
@@ -2845,7 +3003,7 @@ static inline int bfdec_is_finite ( const bfdec_t * a )
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_is_finite`](../number.lm2#L14522):**
+**Call shape [`bfdec_is_finite`](../number.lm2#L17493):**
 
 ```lm2
 number\real\libbf\bfdec_is_finite(input_a)
@@ -2865,7 +3023,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bfdec_is_nan ( const bfdec_t * a )
@@ -2873,7 +3033,7 @@ static inline int bfdec_is_nan ( const bfdec_t * a )
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_is_nan`](../number.lm2#L14527):**
+**Call shape [`bfdec_is_nan`](../number.lm2#L17498):**
 
 ```lm2
 number\real\libbf\bfdec_is_nan(input_a)
@@ -2893,7 +3053,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bfdec_is_zero ( const bfdec_t * a )
@@ -2901,7 +3063,7 @@ static inline int bfdec_is_zero ( const bfdec_t * a )
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_is_zero`](../number.lm2#L14532):**
+**Call shape [`bfdec_is_zero`](../number.lm2#L17503):**
 
 ```lm2
 number\real\libbf\bfdec_is_zero(input_a)
@@ -2921,8 +3083,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
 
 ```c
 static inline void bfdec_memcpy ( bfdec_t * r , const bfdec_t * a )
@@ -2930,7 +3092,7 @@ static inline void bfdec_memcpy ( bfdec_t * r , const bfdec_t * a )
 
 **Native result:** `void`.
 
-**Call shape [`bfdec_memcpy`](../number.lm2#L15652):**
+**Call shape [`bfdec_memcpy`](../number.lm2#L16905):**
 
 ```lm2
 number\real\libbf\bfdec_memcpy(input_r input_a)
@@ -2950,8 +3112,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `@c.bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@bfdec_t` | — |
 
 ```c
 static inline void bfdec_move ( bfdec_t * r , bfdec_t * a )
@@ -2959,7 +3121,7 @@ static inline void bfdec_move ( bfdec_t * r , bfdec_t * a )
 
 **Native result:** `void`.
 
-**Call shape [`bfdec_move`](../number.lm2#L16176):**
+**Call shape [`bfdec_move`](../number.lm2#L17408):**
 
 ```lm2
 number\real\libbf\bfdec_move(input_r input_a)
@@ -2979,11 +3141,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_mul ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )
@@ -2991,7 +3155,7 @@ int bfdec_mul ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_mul`](../number.lm2#L15719):**
+**Call shape [`bfdec_mul`](../number.lm2#L16999):**
 
 ```lm2
 number\real\libbf\bfdec_mul(input_r input_a input_b input_prec input_flags)
@@ -3011,11 +3175,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b1` | `c.int64_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b1` | `int64_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_mul_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )
@@ -3023,7 +3189,7 @@ int bfdec_mul_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , 
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_mul_si`](../number.lm2#L15775):**
+**Call shape [`bfdec_mul_si`](../number.lm2#L16932):**
 
 ```lm2
 number\real\libbf\bfdec_mul_si(input_r input_a input_b1 input_prec input_flags)
@@ -3043,7 +3209,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
 
 ```c
 static inline void bfdec_neg ( bfdec_t * r )
@@ -3051,7 +3217,7 @@ static inline void bfdec_neg ( bfdec_t * r )
 
 **Native result:** `void`.
 
-**Call shape [`bfdec_neg`](../number.lm2#L16161):**
+**Call shape [`bfdec_neg`](../number.lm2#L17393):**
 
 ```lm2
 number\real\libbf\bfdec_neg(input_r)
@@ -3071,9 +3237,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `prec1` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `prec1` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_normalize_and_round ( bfdec_t * r , limb_t prec1 , bf_flags_t flags )
@@ -3083,7 +3251,7 @@ int bfdec_normalize_and_round ( bfdec_t * r , limb_t prec1 , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_normalize_and_round`](../number.lm2#L15599):**
+**Call shape [`bfdec_normalize_and_round`](../number.lm2#L16829):**
 
 ```lm2
 number\real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
@@ -3101,9 +3269,11 @@ Source: [libbf.c:6508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.limb_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `limb_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_pow_ui ( bfdec_t * r , const bfdec_t * a , limb_t b )
@@ -3113,7 +3283,7 @@ power to an integer with infinite precision
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_pow_ui`](../number.lm2#L15667):**
+**Call shape [`bfdec_pow_ui`](../number.lm2#L16947):**
 
 ```lm2
 number\real\libbf\bfdec_pow_ui(input_r input_a input_b)
@@ -3131,8 +3301,8 @@ Source: [libbf.c:7185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `str` | `const_char_ptr` | — |
+| `a` | `@const_bfdec_t` | — |
 
 ```c
 void bfdec_print_str ( const char * str , const bfdec_t * a )
@@ -3142,7 +3312,7 @@ for debugging
 
 **Native result:** `void`.
 
-**Call shape [`bfdec_print_str`](../number.lm2#L14718):**
+**Call shape [`bfdec_print_str`](../number.lm2#L15933):**
 
 ```lm2
 number\real\libbf\bfdec_print_str(input_str input_a)
@@ -3160,12 +3330,14 @@ Source: [libbf.c:6251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
 | `rnd_mode` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_rem ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
@@ -3173,7 +3345,7 @@ int bfdec_rem ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_rem`](../number.lm2#L15748):**
+**Call shape [`bfdec_rem`](../number.lm2#L17028):**
 
 ```lm2
 number\real\libbf\bfdec_rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -3193,8 +3365,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `len` | `c.limb_t` | — |
+| `r` | `@bfdec_t` | — |
+| `len` | `limb_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bfdec_resize ( bfdec_t * r , limb_t len )
@@ -3202,7 +3376,7 @@ static inline int bfdec_resize ( bfdec_t * r , limb_t len )
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_resize`](../number.lm2#L15584):**
+**Call shape [`bfdec_resize`](../number.lm2#L16814):**
 
 ```lm2
 number\real\libbf\bfdec_resize(input_r input_len)
@@ -3222,8 +3396,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
 | `rnd_mode` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_rint ( bfdec_t * r , int rnd_mode )
@@ -3233,7 +3409,7 @@ convert to integer (infinite precision)
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_rint`](../number.lm2#L15834):**
+**Call shape [`bfdec_rint`](../number.lm2#L16790):**
 
 ```lm2
 number\real\libbf\bfdec_rint(input_r input_rnd_mode)
@@ -3251,9 +3427,11 @@ Source: [libbf.c:7048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_round ( bfdec_t * r , limb_t prec , bf_flags_t flags )
@@ -3263,7 +3441,7 @@ Cannot fail with BF_ST_MEM_ERROR.
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_round`](../number.lm2#L15613):**
+**Call shape [`bfdec_round`](../number.lm2#L16843):**
 
 ```lm2
 number\real\libbf\bfdec_round(input_r input_prec input_flags)
@@ -3281,8 +3459,10 @@ Source: [libbf.c:6500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int bfdec_set ( bfdec_t * r , const bfdec_t * a )
@@ -3290,7 +3470,7 @@ static inline int bfdec_set ( bfdec_t * r , const bfdec_t * a )
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_set`](../number.lm2#L15642):**
+**Call shape [`bfdec_set`](../number.lm2#L16895):**
 
 ```lm2
 number\real\libbf\bfdec_set(input_r input_a)
@@ -3310,7 +3490,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
 | `is_neg` | `int` | — |
 
 ```c
@@ -3319,7 +3499,7 @@ static inline void bfdec_set_inf ( bfdec_t * r , int is_neg )
 
 **Native result:** `void`.
 
-**Call shape [`bfdec_set_inf`](../number.lm2#L15816):**
+**Call shape [`bfdec_set_inf`](../number.lm2#L16772):**
 
 ```lm2
 number\real\libbf\bfdec_set_inf(input_r input_is_neg)
@@ -3339,7 +3519,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
 
 ```c
 static inline void bfdec_set_nan ( bfdec_t * r )
@@ -3347,7 +3527,7 @@ static inline void bfdec_set_nan ( bfdec_t * r )
 
 **Native result:** `void`.
 
-**Call shape [`bfdec_set_nan`](../number.lm2#L16166):**
+**Call shape [`bfdec_set_nan`](../number.lm2#L17398):**
 
 ```lm2
 number\real\libbf\bfdec_set_nan(input_r)
@@ -3367,8 +3547,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.int64_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `int64_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_set_si ( bfdec_t * r , int64_t a )
@@ -3376,7 +3558,7 @@ int bfdec_set_si ( bfdec_t * r , int64_t a )
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_set_si`](../number.lm2#L15572):**
+**Call shape [`bfdec_set_si`](../number.lm2#L16802):**
 
 ```lm2
 number\real\libbf\bfdec_set_si(input_r input_a)
@@ -3396,8 +3578,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.uint64_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `uint64_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_set_ui ( bfdec_t * r , uint64_t a )
@@ -3405,7 +3589,7 @@ int bfdec_set_ui ( bfdec_t * r , uint64_t a )
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_set_ui`](../number.lm2#L15805):**
+**Call shape [`bfdec_set_ui`](../number.lm2#L17040):**
 
 ```lm2
 number\real\libbf\bfdec_set_ui(input_r input_a)
@@ -3425,7 +3609,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
 | `is_neg` | `int` | — |
 
 ```c
@@ -3434,7 +3618,7 @@ static inline void bfdec_set_zero ( bfdec_t * r , int is_neg )
 
 **Native result:** `void`.
 
-**Call shape [`bfdec_set_zero`](../number.lm2#L15822):**
+**Call shape [`bfdec_set_zero`](../number.lm2#L16778):**
 
 ```lm2
 number\real\libbf\bfdec_set_zero(input_r input_is_neg)
@@ -3454,10 +3638,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_sqrt ( bfdec_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flags )
@@ -3465,7 +3651,7 @@ int bfdec_sqrt ( bfdec_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flag
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_sqrt`](../number.lm2#L15683):**
+**Call shape [`bfdec_sqrt`](../number.lm2#L16963):**
 
 ```lm2
 number\real\libbf\bfdec_sqrt(input_r input_a input_prec input_flags)
@@ -3485,11 +3671,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_sub ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )
@@ -3497,7 +3685,7 @@ int bfdec_sub ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_sub`](../number.lm2#L15728):**
+**Call shape [`bfdec_sub`](../number.lm2#L17008):**
 
 ```lm2
 number\real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
@@ -3517,10 +3705,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int bfdec_to_f ( bf_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flags )
@@ -3530,7 +3720,7 @@ convert a decimal float to binary float.
 
 **Native result:** `int`.
 
-**Call shape [`bfdec_to_f`](../number.lm2#L15406):**
+**Call shape [`bfdec_to_f`](../number.lm2#L16690):**
 
 ```lm2
 number\real\libbf\bfdec_to_f(input_r input_a input_prec input_flags)
@@ -3552,13 +3742,15 @@ Source: [libbf.c:7216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `min_val` | `int` | — |
 | `max_val` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 static inline int clamp_int ( int val , int min_val , int max_val )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`clamp_int`](../number.lm2#L14663):**
+**Call shape [`clamp_int`](../number.lm2#L15874):**
 
 ```lm2
 number\real\libbf\clamp_int(input_val input_min_val input_max_val)
@@ -3578,7 +3770,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `unsigned` | — |
+| `a` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int clz32 ( unsigned int a )
@@ -3588,7 +3782,7 @@ WARNING: undefined if a = 0
 
 **Native result:** `int`.
 
-**Call shape [`clz32`](../number.lm2#L16187):**
+**Call shape [`clz32`](../number.lm2#L17583):**
 
 ```lm2
 number\real\libbf\clz32(input_a)
@@ -3606,7 +3800,9 @@ Source: [cutils.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.uint64_t` | — |
+| `a` | `uint64_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int clz64 ( uint64_t a )
@@ -3616,7 +3812,7 @@ WARNING: undefined if a = 0
 
 **Native result:** `int`.
 
-**Call shape [`clz64`](../number.lm2#L14617):**
+**Call shape [`clz64`](../number.lm2#L17600):**
 
 ```lm2
 number\real\libbf\clz64(input_a)
@@ -3634,7 +3830,9 @@ Source: [cutils.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `unsigned` | — |
+| `a` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int ctz32 ( unsigned int a )
@@ -3644,7 +3842,7 @@ WARNING: undefined if a = 0
 
 **Native result:** `int`.
 
-**Call shape [`ctz32`](../number.lm2#L16193):**
+**Call shape [`ctz32`](../number.lm2#L17589):**
 
 ```lm2
 number\real\libbf\ctz32(input_a)
@@ -3662,7 +3860,9 @@ Source: [cutils.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.uint64_t` | — |
+| `a` | `uint64_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int ctz64 ( uint64_t a )
@@ -3672,7 +3872,7 @@ WARNING: undefined if a = 0
 
 **Native result:** `int`.
 
-**Call shape [`ctz64`](../number.lm2#L14623):**
+**Call shape [`ctz64`](../number.lm2#L17606):**
 
 ```lm2
 number\real\libbf\ctz64(input_a)
@@ -3690,7 +3890,9 @@ Source: [cutils.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
+| `s` | `@DynBuf` | — |
+
+**LMX result type:** `BOOL`.
 
 ```c
 static inline BOOL dbuf_error ( DynBuf * s )
@@ -3698,7 +3900,7 @@ static inline BOOL dbuf_error ( DynBuf * s )
 
 **Native result:** `BOOL`.
 
-**Call shape [`dbuf_error`](../number.lm2#L16089):**
+**Call shape [`dbuf_error`](../number.lm2#L17321):**
 
 ```lm2
 number\real\libbf\dbuf_error(input_s)
@@ -3718,7 +3920,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
+| `s` | `@DynBuf` | — |
 
 ```c
 void dbuf_free ( DynBuf * s )
@@ -3726,7 +3928,7 @@ void dbuf_free ( DynBuf * s )
 
 **Native result:** `void`.
 
-**Call shape [`dbuf_free`](../number.lm2#L16097):**
+**Call shape [`dbuf_free`](../number.lm2#L17329):**
 
 ```lm2
 number\real\libbf\dbuf_free(input_s)
@@ -3746,7 +3948,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
+| `s` | `@DynBuf` | — |
 
 ```c
 void dbuf_init ( DynBuf * s )
@@ -3754,7 +3956,7 @@ void dbuf_init ( DynBuf * s )
 
 **Native result:** `void`.
 
-**Call shape [`dbuf_init`](../number.lm2#L16102):**
+**Call shape [`dbuf_init`](../number.lm2#L17334):**
 
 ```lm2
 number\real\libbf\dbuf_init(input_s)
@@ -3774,9 +3976,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
+| `s` | `@DynBuf` | — |
 | `opaque` | `@` | — |
-| `realloc_func` | `@c.DynBufReallocFunc` | — |
+| `realloc_func` | `@DynBufReallocFunc` | — |
 
 ```c
 void dbuf_init2 ( DynBuf * s , void * opaque , DynBufReallocFunc * realloc_func )
@@ -3784,7 +3986,7 @@ void dbuf_init2 ( DynBuf * s , void * opaque , DynBufReallocFunc * realloc_func 
 
 **Native result:** `void`.
 
-**Call shape [`dbuf_init2`](../number.lm2#L14854):**
+**Call shape [`dbuf_init2`](../number.lm2#L16001):**
 
 ```lm2
 number\real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
@@ -3804,8 +4006,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
-| `fmt` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `s` | `@DynBuf` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -3830,9 +4032,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
-| `data` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db` | — |
+| `s` | `@DynBuf` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int dbuf_put ( DynBuf * s , const uint8_t * data , size_t len )
@@ -3840,7 +4044,7 @@ int dbuf_put ( DynBuf * s , const uint8_t * data , size_t len )
 
 **Native result:** `int`.
 
-**Call shape [`dbuf_put`](../number.lm2#L14805):**
+**Call shape [`dbuf_put`](../number.lm2#L15988):**
 
 ```lm2
 number\real\libbf\dbuf_put(input_s input_data input_len)
@@ -3860,8 +4064,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
-| `val` | `c.uint16_t` | — |
+| `s` | `@DynBuf` | — |
+| `val` | `uint16_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int dbuf_put_u16 ( DynBuf * s , uint16_t val )
@@ -3869,7 +4075,7 @@ static inline int dbuf_put_u16 ( DynBuf * s , uint16_t val )
 
 **Native result:** `int`.
 
-**Call shape [`dbuf_put_u16`](../number.lm2#L14817):**
+**Call shape [`dbuf_put_u16`](../number.lm2#L16042):**
 
 ```lm2
 number\real\libbf\dbuf_put_u16(input_s input_val)
@@ -3889,8 +4095,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
-| `val` | `c.uint32_t` | — |
+| `s` | `@DynBuf` | — |
+| `val` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int dbuf_put_u32 ( DynBuf * s , uint32_t val )
@@ -3898,7 +4106,7 @@ static inline int dbuf_put_u32 ( DynBuf * s , uint32_t val )
 
 **Native result:** `int`.
 
-**Call shape [`dbuf_put_u32`](../number.lm2#L14829):**
+**Call shape [`dbuf_put_u32`](../number.lm2#L16054):**
 
 ```lm2
 number\real\libbf\dbuf_put_u32(input_s input_val)
@@ -3918,8 +4126,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
-| `c` | `c.uint8_t` | — |
+| `s` | `@DynBuf` | — |
+| `c` | `uint8_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int dbuf_putc ( DynBuf * s , uint8_t c )
@@ -3927,7 +4137,7 @@ int dbuf_putc ( DynBuf * s , uint8_t c )
 
 **Native result:** `int`.
 
-**Call shape [`dbuf_putc`](../number.lm2#L14841):**
+**Call shape [`dbuf_putc`](../number.lm2#L16066):**
 
 ```lm2
 number\real\libbf\dbuf_putc(input_s input_c)
@@ -3947,8 +4157,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `s` | `@DynBuf` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int dbuf_putstr ( DynBuf * s , const char * str )
@@ -3956,7 +4168,7 @@ int dbuf_putstr ( DynBuf * s , const char * str )
 
 **Native result:** `int`.
 
-**Call shape [`dbuf_putstr`](../number.lm2#L14791):**
+**Call shape [`dbuf_putstr`](../number.lm2#L15974):**
 
 ```lm2
 number\real\libbf\dbuf_putstr(input_s input_str)
@@ -3976,8 +4188,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
+| `s` | `@DynBuf` | — |
 | `new_size` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int dbuf_realloc ( DynBuf * s , size_t new_size )
@@ -3987,7 +4201,7 @@ return < 0 if error
 
 **Native result:** `int`.
 
-**Call shape [`dbuf_realloc`](../number.lm2#L14867):**
+**Call shape [`dbuf_realloc`](../number.lm2#L16014):**
 
 ```lm2
 number\real\libbf\dbuf_realloc(input_s input_new_size)
@@ -4005,10 +4219,12 @@ Source: [cutils.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
+| `s` | `@DynBuf` | — |
 | `offset` | `size_t` | — |
-| `data` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int dbuf_write ( DynBuf * s , size_t offset , const uint8_t * data , size_t len )
@@ -4016,7 +4232,7 @@ int dbuf_write ( DynBuf * s , size_t offset , const uint8_t * data , size_t len 
 
 **Native result:** `int`.
 
-**Call shape [`dbuf_write`](../number.lm2#L14883):**
+**Call shape [`dbuf_write`](../number.lm2#L16030):**
 
 ```lm2
 number\real\libbf\dbuf_write(input_s input_offset input_data input_len)
@@ -4036,7 +4252,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db` | — |
+| `tab` | `const_uint8_t_ptr` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 static inline uint32_t get_u16 ( const uint8_t * tab )
@@ -4044,7 +4262,7 @@ static inline uint32_t get_u16 ( const uint8_t * tab )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`get_u16`](../number.lm2#L14583):**
+**Call shape [`get_u16`](../number.lm2#L15829):**
 
 ```lm2
 number\real\libbf\get_u16(input_tab)
@@ -4064,7 +4282,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db` | — |
+| `tab` | `const_uint8_t_ptr` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 static inline uint32_t get_u32 ( const uint8_t * tab )
@@ -4072,7 +4292,7 @@ static inline uint32_t get_u32 ( const uint8_t * tab )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`get_u32`](../number.lm2#L14588):**
+**Call shape [`get_u32`](../number.lm2#L15834):**
 
 ```lm2
 number\real\libbf\get_u32(input_tab)
@@ -4095,13 +4315,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `a` | `int` | — |
 | `b` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 static inline int max_int ( int a , int b )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`max_int`](../number.lm2#L14635):**
+**Call shape [`max_int`](../number.lm2#L15846):**
 
 ```lm2
 number\real\libbf\max_int(input_a input_b)
@@ -4124,13 +4346,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `a` | `int` | — |
 | `b` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 static inline int min_int ( int a , int b )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`min_int`](../number.lm2#L14641):**
+**Call shape [`min_int`](../number.lm2#L15852):**
 
 ```lm2
 number\real\libbf\min_int(input_a input_b)
@@ -4150,11 +4374,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `@c.limb_t` | — |
-| `op1` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
-| `op2` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
-| `n` | `c.limb_t` | — |
-| `carry` | `c.limb_t` | — |
+| `res` | `@limb_t` | — |
+| `op1` | `@const_limb_t` | — |
+| `op2` | `@const_limb_t` | — |
+| `n` | `limb_t` | — |
+| `carry` | `limb_t` | — |
+
+**LMX result type:** `limb_t`.
 
 ```c
 limb_t mp_add ( limb_t * res , const limb_t * op1 , const limb_t * op2 , limb_t n , limb_t carry )
@@ -4162,7 +4388,7 @@ limb_t mp_add ( limb_t * res , const limb_t * op1 , const limb_t * op2 , limb_t 
 
 **Native result:** `limb_t`.
 
-**Call shape [`mp_add`](../number.lm2#L15904):**
+**Call shape [`mp_add`](../number.lm2#L17188):**
 
 ```lm2
 number\real\libbf\mp_add(input_res input_op1 input_op2 input_n input_carry)
@@ -4182,9 +4408,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@c.limb_t` | — |
-| `b` | `c.limb_t` | — |
+| `tab` | `@limb_t` | — |
+| `b` | `limb_t` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `limb_t`.
 
 ```c
 limb_t mp_add_ui ( limb_t * tab , limb_t b , size_t n )
@@ -4192,7 +4420,7 @@ limb_t mp_add_ui ( limb_t * tab , limb_t b , size_t n )
 
 **Native result:** `limb_t`.
 
-**Call shape [`mp_add_ui`](../number.lm2#L15886):**
+**Call shape [`mp_add_ui`](../number.lm2#L17170):**
 
 ```lm2
 number\real\libbf\mp_add_ui(input_tab input_b input_n)
@@ -4212,12 +4440,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
-| `result` | `@c.limb_t` | — |
-| `op1` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
-| `op1_size` | `c.limb_t` | — |
-| `op2` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
-| `op2_size` | `c.limb_t` | — |
+| `s` | `@bf_context_t` | — |
+| `result` | `@limb_t` | — |
+| `op1` | `@const_limb_t` | — |
+| `op1_size` | `limb_t` | — |
+| `op2` | `@const_limb_t` | — |
+| `op2_size` | `limb_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp_mul ( bf_context_t * s , limb_t * result , const limb_t * op1 , limb_t op1_size , const limb_t * op2 , limb_t op2_size )
@@ -4227,7 +4457,7 @@ XXX: change API so that result can be allocated
 
 **Native result:** `int`.
 
-**Call shape [`mp_mul`](../number.lm2#L14983):**
+**Call shape [`mp_mul`](../number.lm2#L16166):**
 
 ```lm2
 number\real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2 input_op2_size)
@@ -4245,9 +4475,9 @@ Source: [libbf.c:1193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `tab` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
-| `n` | `c.limb_t` | — |
+| `str` | `const_char_ptr` | — |
+| `tab` | `@const_limb_t` | — |
+| `n` | `limb_t` | — |
 
 ```c
 void mp_print_str ( const char * str , const limb_t * tab , limb_t n )
@@ -4257,7 +4487,7 @@ the following functions are exported for testing only.
 
 **Native result:** `void`.
 
-**Call shape [`mp_print_str`](../number.lm2#L14746):**
+**Call shape [`mp_print_str`](../number.lm2#L15947):**
 
 ```lm2
 number\real\libbf\mp_print_str(input_str input_tab input_n)
@@ -4275,10 +4505,12 @@ Source: [libbf.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
-| `tabr` | `@c.limb_t` | — |
-| `taba` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
-| `n` | `c.limb_t` | — |
+| `s` | `@bf_context_t` | — |
+| `tabr` | `@limb_t` | — |
+| `taba` | `@const_limb_t` | — |
+| `n` | `limb_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp_recip ( bf_context_t * s , limb_t * tabr , const limb_t * taba , limb_t n )
@@ -4291,7 +4523,7 @@ Zimmermann, algorithm 3.5
 
 **Native result:** `int`.
 
-**Call shape [`mp_recip`](../number.lm2#L14962):**
+**Call shape [`mp_recip`](../number.lm2#L16145):**
 
 ```lm2
 number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
@@ -4309,10 +4541,12 @@ Source: [libbf.c:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
-| `tabs` | `@c.limb_t` | — |
-| `taba` | `@c.limb_t` | — |
-| `n` | `c.limb_t` | — |
+| `s` | `@bf_context_t` | — |
+| `tabs` | `@limb_t` | — |
+| `taba` | `@limb_t` | — |
+| `n` | `limb_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp_sqrtrem ( bf_context_t * s , limb_t * tabs , limb_t * taba , limb_t n )
@@ -4322,7 +4556,7 @@ Algorithm from the article "Karatsuba Square Root" by Paul Zimmermann and inspir
 
 **Native result:** `int`.
 
-**Call shape [`mp_sqrtrem`](../number.lm2#L15000):**
+**Call shape [`mp_sqrtrem`](../number.lm2#L16183):**
 
 ```lm2
 number\real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
@@ -4342,7 +4576,9 @@ Source: [libbf.c:2067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `buf` | `@char` | — |
 | `buf_size` | `int` | — |
-| `s` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `s` | `const_char_ptr` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * pstrcat ( char * buf , int buf_size , const char * s )
@@ -4352,7 +4588,7 @@ strcat and truncate.
 
 **Native result:** `char *`.
 
-**Call shape [`pstrcat`](../number.lm2#L15989):**
+**Call shape [`pstrcat`](../number.lm2#L17055):**
 
 ```lm2
 number\real\libbf\pstrcat(input_buf input_buf_size input_s)
@@ -4372,7 +4608,7 @@ Source: [cutils.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `buf` | `@char` | — |
 | `buf_size` | `int` | — |
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `str` | `const_char_ptr` | — |
 
 ```c
 void pstrcpy ( char * buf , int buf_size , const char * str )
@@ -4380,7 +4616,7 @@ void pstrcpy ( char * buf , int buf_size , const char * str )
 
 **Native result:** `void`.
 
-**Call shape [`pstrcpy`](../number.lm2#L16001):**
+**Call shape [`pstrcpy`](../number.lm2#L17067):**
 
 ```lm2
 number\real\libbf\pstrcpy(input_buf input_buf_size input_str)
@@ -4400,8 +4636,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@c.uint8_t` | — |
-| `val` | `c.uint16_t` | — |
+| `tab` | `@uint8_t` | — |
+| `val` | `uint16_t` | — |
 
 ```c
 static inline void put_u16 ( uint8_t * tab , uint16_t val )
@@ -4409,7 +4645,7 @@ static inline void put_u16 ( uint8_t * tab , uint16_t val )
 
 **Native result:** `void`.
 
-**Call shape [`put_u16`](../number.lm2#L15950):**
+**Call shape [`put_u16`](../number.lm2#L17282):**
 
 ```lm2
 number\real\libbf\put_u16(input_tab input_val)
@@ -4429,8 +4665,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@c.uint8_t` | — |
-| `val` | `c.uint32_t` | — |
+| `tab` | `@uint8_t` | — |
+| `val` | `uint32_t` | — |
 
 ```c
 static inline void put_u32 ( uint8_t * tab , uint32_t val )
@@ -4438,7 +4674,7 @@ static inline void put_u32 ( uint8_t * tab , uint32_t val )
 
 **Native result:** `void`.
 
-**Call shape [`put_u32`](../number.lm2#L15961):**
+**Call shape [`put_u32`](../number.lm2#L17293):**
 
 ```lm2
 number\real\libbf\put_u32(input_tab input_val)
@@ -4458,9 +4694,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `val` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `ptr` | `c.lmx_numeric_extra_libbf_readonly_char_7200dac8ec` | — |
+| `str` | `const_char_ptr` | — |
+| `val` | `const_char_ptr` | — |
+| `ptr` | `const_char_ptr_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int strstart ( const char * str , const char * val , const char * * ptr )
@@ -4468,7 +4706,7 @@ int strstart ( const char * str , const char * val , const char * * ptr )
 
 **Native result:** `int`.
 
-**Call shape [`strstart`](../number.lm2#L14732):**
+**Call shape [`strstart`](../number.lm2#L15909):**
 
 ```lm2
 number\real\libbf\strstart(input_str input_val input_ptr)
@@ -4488,9 +4726,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db` | — |
+| `p` | `const_uint8_t_ptr` | — |
 | `max_len` | `int` | — |
-| `pp` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_a1f291f149` | — |
+| `pp` | `const_uint8_t_ptr_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int unicode_from_utf8 ( const uint8_t * p , int max_len , const uint8_t * * pp )
@@ -4500,7 +4740,7 @@ return -1 if error. *pp is not updated in this case. max_len must be >= 1.
 
 **Native result:** `int`.
 
-**Call shape [`unicode_from_utf8`](../number.lm2#L14761):**
+**Call shape [`unicode_from_utf8`](../number.lm2#L15962):**
 
 ```lm2
 number\real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
@@ -4518,8 +4758,10 @@ Source: [cutils.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@c.uint8_t` | — |
-| `c` | `unsigned` | — |
+| `buf` | `@uint8_t` | — |
+| `c` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int unicode_to_utf8 ( uint8_t * buf , unsigned int c )
@@ -4529,7 +4771,7 @@ Note: at most 21 bits are encoded. At most UTF8_CHAR_LEN_MAX bytes are output.
 
 **Native result:** `int`.
 
-**Call shape [`unicode_to_utf8`](../number.lm2#L15974):**
+**Call shape [`unicode_to_utf8`](../number.lm2#L17271):**
 
 ```lm2
 number\real\libbf\unicode_to_utf8(input_buf input_c)

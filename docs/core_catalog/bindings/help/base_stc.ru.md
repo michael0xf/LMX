@@ -13,15 +13,17 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_stc_struct__FILETIME_e21fa1bd2e` | — |
+| `arg1` | `@struct__FILETIME` | — |
+
+**Тип результата LMX:** `c_LINKC_void`.
 
 ```c
 _c_LINKC void GetSystemTimeAsFileTime ( struct _FILETIME * )
 ```
 
-**Native result:** `_c_LINKC void`.
+**Нативный результат:** `_c_LINKC void`.
 
-**Форма вызова [`GetSystemTimeAsFileTime`](../seq.lm2#L5232):**
+**Форма вызова [`GetSystemTimeAsFileTime`](../seq.lm2#L7336):**
 
 ```lm2
 seq\stc\GetSystemTimeAsFileTime(input_arg1)
@@ -41,15 +43,17 @@ seq\stc\GetSystemTimeAsFileTime(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_stc_unsigned_long_c80fe07128` | — |
+| `arg1` | `ulong` | — |
+
+**Тип результата LMX:** `c_LINKC_void`.
 
 ```c
 _c_LINKC void Sleep ( unsigned long )
 ```
 
-**Native result:** `_c_LINKC void`.
+**Нативный результат:** `_c_LINKC void`.
 
-**Форма вызова [`Sleep`](../seq.lm2#L5252):**
+**Форма вызова [`Sleep`](../seq.lm2#L7441):**
 
 ```lm2
 seq\stc\Sleep(input_arg1)
@@ -69,8 +73,10 @@ seq\stc\Sleep(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `c.lmx_base_stc_readonly_void_b723c06951` | — |
-| `len` | `c.isize` | — |
+| `key` | `const_void_ptr` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 STC_INLINE size_t c_basehash_n ( const void * key , isize len )
@@ -78,9 +84,9 @@ STC_INLINE size_t c_basehash_n ( const void * key , isize len )
 
 Общие function
 
-**Native result:** `STC_INLINE size_t`.
+**Нативный результат:** `STC_INLINE size_t`.
 
-**Форма вызова [`c_basehash_n`](../seq.lm2#L5778):**
+**Форма вызова [`c_basehash_n`](../seq.lm2#L6363):**
 
 ```lm2
 seq\stc\c_basehash_n(input_key input_len)
@@ -98,16 +104,18 @@ seq\stc\c_basehash_n(input_key input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `c.lmx_base_stc_readonly_void_b723c06951` | — |
-| `len` | `c.isize` | — |
+| `key` | `const_void_ptr` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 STC_INLINE size_t c_hash_n ( const void * key , isize len )
 ```
 
-**Native result:** `STC_INLINE size_t`.
+**Нативный результат:** `STC_INLINE size_t`.
 
-**Форма вызова [`c_hash_n`](../seq.lm2#L5784):**
+**Форма вызова [`c_hash_n`](../seq.lm2#L6369):**
 
 ```lm2
 seq\stc\c_hash_n(input_key input_len)
@@ -127,15 +135,17 @@ seq\stc\c_hash_n(input_key input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 STC_INLINE size_t c_hash_str ( const char * str )
 ```
 
-**Native result:** `STC_INLINE size_t`.
+**Нативный результат:** `STC_INLINE size_t`.
 
-**Форма вызова [`c_hash_str`](../seq.lm2#L5091):**
+**Форма вызова [`c_hash_str`](../seq.lm2#L5890):**
 
 ```lm2
 seq\stc\c_hash_str(input_str)
@@ -155,7 +165,9 @@ seq\stc\c_hash_str(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `c.isize` | — |
+| `n` | `isize` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 STC_INLINE isize c_next_pow2 ( isize n )
@@ -163,9 +175,9 @@ STC_INLINE isize c_next_pow2 ( isize n )
 
 получить следующую степень двойки
 
-**Native result:** `STC_INLINE isize`.
+**Нативный результат:** `STC_INLINE isize`.
 
-**Форма вызова [`c_next_pow2`](../seq.lm2#L5030):**
+**Форма вызова [`c_next_pow2`](../seq.lm2#L6220):**
 
 ```lm2
 seq\stc\c_next_pow2(input_n)
@@ -183,7 +195,9 @@ seq\stc\c_next_pow2(input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.uintptr_t` | — |
+| `x` | `uintptr_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STC_INLINE int c_popcount ( uintptr_t x )
@@ -205,9 +219,9 @@ printf("%4d: ", (int)cbits_size(&bset)); c_forrange (i, cbits_size(&bset)) print
 
 cbits_drop(&bset); }
 
-**Native result:** `STC_INLINE int`.
+**Нативный результат:** `STC_INLINE int`.
 
-**Форма вызова [`c_popcount`](../seq.lm2#L5299):**
+**Форма вызова [`c_popcount`](../seq.lm2#L7431):**
 
 ```lm2
 seq\stc\c_popcount(input_x)
@@ -225,18 +239,20 @@ seq\stc\c_popcount(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `slen` | `c.isize` | — |
-| `needle` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `nlen` | `c.isize` | — |
+| `str` | `const_char_ptr` | — |
+| `slen` | `isize` | — |
+| `needle` | `const_char_ptr` | — |
+| `nlen` | `isize` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 STC_INLINE char * c_strnstrn ( const char * str , isize slen , const char * needle , isize nlen )
 ```
 
-**Native result:** `STC_INLINE char *`.
+**Нативный результат:** `STC_INLINE char *`.
 
-**Форма вызова [`c_strnstrn`](../seq.lm2#L5606):**
+**Форма вызова [`c_strnstrn`](../seq.lm2#L6311):**
 
 ```lm2
 seq\stc\c_strnstrn(input_str input_slen input_needle input_nlen)
@@ -256,15 +272,17 @@ seq\stc\c_strnstrn(input_str input_slen input_needle input_nlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `other` | `c.cbits` | — |
+| `other` | `cbits` | — |
+
+**Тип результата LMX:** `cbits`.
 
 ```c
 STC_INLINE cbits cbits_clone ( cbits other )
 ```
 
-**Native result:** `STC_INLINE cbits`.
+**Нативный результат:** `STC_INLINE cbits`.
 
-**Форма вызова [`cbits_clone`](../seq.lm2#L4918):**
+**Форма вызова [`cbits_clone`](../seq.lm2#L5829):**
 
 ```lm2
 seq\stc\cbits_clone(input_other)
@@ -284,16 +302,18 @@ seq\stc\cbits_clone(input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.cbits` | — |
-| `other` | `c.lmx_base_stc_readonly_cbits_1d1dbd428b` | — |
+| `self` | `@cbits` | — |
+| `other` | `@const_cbits` | — |
+
+**Тип результата LMX:** `@cbits`.
 
 ```c
 STC_INLINE cbits * cbits_copy ( cbits * self , const cbits * other )
 ```
 
-**Native result:** `STC_INLINE cbits *`.
+**Нативный результат:** `STC_INLINE cbits *`.
 
-**Форма вызова [`cbits_copy`](../seq.lm2#L5975):**
+**Форма вызова [`cbits_copy`](../seq.lm2#L6602):**
 
 ```lm2
 seq\stc\cbits_copy(input_self input_other)
@@ -313,15 +333,15 @@ seq\stc\cbits_copy(input_self input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.cbits` | — |
+| `self` | `@cbits` | — |
 
 ```c
 STC_INLINE void cbits_drop ( cbits * self )
 ```
 
-**Native result:** `STC_INLINE void`.
+**Нативный результат:** `STC_INLINE void`.
 
-**Форма вызова [`cbits_drop`](../seq.lm2#L6230):**
+**Форма вызова [`cbits_drop`](../seq.lm2#L7095):**
 
 ```lm2
 seq\stc\cbits_drop(input_self)
@@ -341,15 +361,17 @@ seq\stc\cbits_drop(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.cbits` | — |
+| `self` | `@cbits` | — |
+
+**Тип результата LMX:** `cbits`.
 
 ```c
 STC_INLINE cbits cbits_move ( cbits * self )
 ```
 
-**Native result:** `STC_INLINE cbits`.
+**Нативный результат:** `STC_INLINE cbits`.
 
-**Форма вызова [`cbits_move`](../seq.lm2#L6222):**
+**Форма вызова [`cbits_move`](../seq.lm2#L7087):**
 
 ```lm2
 seq\stc\cbits_move(input_self)
@@ -369,17 +391,19 @@ seq\stc\cbits_move(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.cbits` | — |
-| `size` | `c.lmx_base_stc_readonly_isize_d1416f9f96` | — |
-| `value` | `c.lmx_base_stc_readonly_bool_427790f5ef` | — |
+| `self` | `@cbits` | — |
+| `size` | `const_isize` | — |
+| `value` | `const_native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool cbits_resize ( cbits * self , const isize size , const bool value )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`cbits_resize`](../seq.lm2#L5989):**
+**Форма вызова [`cbits_resize`](../seq.lm2#L6568):**
 
 ```lm2
 seq\stc\cbits_resize(input_self input_size input_value)
@@ -399,16 +423,16 @@ seq\stc\cbits_resize(input_self input_size input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.cbits` | — |
-| `value` | `c.lmx_base_stc_readonly_bool_427790f5ef` | — |
+| `self` | `@cbits` | — |
+| `value` | `const_native_bool` | — |
 
 ```c
 STC_INLINE void cbits_set_all ( cbits * self , const bool value )
 ```
 
-**Native result:** `STC_INLINE void`.
+**Нативный результат:** `STC_INLINE void`.
 
-**Форма вызова [`cbits_set_all`](../seq.lm2#L5963):**
+**Форма вызова [`cbits_set_all`](../seq.lm2#L6579):**
 
 ```lm2
 seq\stc\cbits_set_all(input_self input_value)
@@ -428,16 +452,16 @@ seq\stc\cbits_set_all(input_self input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.cbits` | — |
-| `pattern` | `c.lmx_base_stc_readonly_uintptr_t_aeadeec9f8` | — |
+| `self` | `@cbits` | — |
+| `pattern` | `const_uintptr_t` | — |
 
 ```c
 STC_INLINE void cbits_set_pattern ( cbits * self , const uintptr_t pattern )
 ```
 
-**Native result:** `STC_INLINE void`.
+**Нативный результат:** `STC_INLINE void`.
 
-**Форма вызова [`cbits_set_pattern`](../seq.lm2#L6000):**
+**Форма вызова [`cbits_set_pattern`](../seq.lm2#L6590):**
 
 ```lm2
 seq\stc\cbits_set_pattern(input_self input_pattern)
@@ -457,15 +481,17 @@ seq\stc\cbits_set_pattern(input_self input_pattern)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_base_stc_readonly_cbits_1d1dbd428b` | — |
+| `self` | `@const_cbits` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 STC_INLINE isize cbits_size ( const cbits * self )
 ```
 
-**Native result:** `STC_INLINE isize`.
+**Нативный результат:** `STC_INLINE isize`.
 
-**Форма вызова [`cbits_size`](../seq.lm2#L5040):**
+**Форма вызова [`cbits_size`](../seq.lm2#L7137):**
 
 ```lm2
 seq\stc\cbits_size(input_self)
@@ -485,16 +511,18 @@ seq\stc\cbits_size(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.cbits` | — |
-| `other` | `c.cbits` | — |
+| `self` | `@cbits` | — |
+| `other` | `cbits` | — |
+
+**Тип результата LMX:** `@cbits`.
 
 ```c
 STC_INLINE cbits * cbits_take ( cbits * self , cbits other )
 ```
 
-**Native result:** `STC_INLINE cbits *`.
+**Нативный результат:** `STC_INLINE cbits *`.
 
-**Форма вызова [`cbits_take`](../seq.lm2#L5952):**
+**Форма вызова [`cbits_take`](../seq.lm2#L6554):**
 
 ```lm2
 seq\stc\cbits_take(input_self input_other)
@@ -514,16 +542,18 @@ seq\stc\cbits_take(input_self input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `c.lmx_base_stc_readonly_isize_d1416f9f96` | — |
-| `pattern` | `c.lmx_base_stc_readonly_uintptr_t_aeadeec9f8` | — |
+| `size` | `const_isize` | — |
+| `pattern` | `const_uintptr_t` | — |
+
+**Тип результата LMX:** `cbits`.
 
 ```c
 STC_INLINE cbits cbits_with_pattern ( const isize size , const uintptr_t pattern )
 ```
 
-**Native result:** `STC_INLINE cbits`.
+**Нативный результат:** `STC_INLINE cbits`.
 
-**Форма вызова [`cbits_with_pattern`](../seq.lm2#L5753):**
+**Форма вызова [`cbits_with_pattern`](../seq.lm2#L6350):**
 
 ```lm2
 seq\stc\cbits_with_pattern(input_size input_pattern)
@@ -543,16 +573,18 @@ seq\stc\cbits_with_pattern(input_size input_pattern)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `c.lmx_base_stc_readonly_isize_d1416f9f96` | — |
-| `value` | `c.lmx_base_stc_readonly_bool_427790f5ef` | — |
+| `size` | `const_isize` | — |
+| `value` | `const_native_bool` | — |
+
+**Тип результата LMX:** `cbits`.
 
 ```c
 STC_INLINE cbits cbits_with_size ( const isize size , const bool value )
 ```
 
-**Native result:** `STC_INLINE cbits`.
+**Нативный результат:** `STC_INLINE cbits`.
 
-**Форма вызова [`cbits_with_size`](../seq.lm2#L5765):**
+**Форма вызова [`cbits_with_size`](../seq.lm2#L6338):**
 
 ```lm2
 seq\stc\cbits_with_size(input_size input_value)
@@ -574,13 +606,15 @@ seq\stc\cbits_with_size(input_size input_value)
 |---|---|---|
 | `sec` | `double` | — |
 
+**Тип результата LMX:** `cco_timer`.
+
 ```c
 static inline cco_timer cco_make_timer_sec ( double sec )
 ```
 
-**Native result:** `cco_timer`.
+**Нативный результат:** `cco_timer`.
 
-**Форма вызова [`cco_make_timer_sec`](../seq.lm2#L5347):**
+**Форма вызова [`cco_make_timer_sec`](../seq.lm2#L6167):**
 
 ```lm2
 seq\stc\cco_make_timer_sec(input_sec)
@@ -600,15 +634,15 @@ seq\stc\cco_make_timer_sec(input_sec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.cco_timer` | — |
+| `tm` | `@cco_timer` | — |
 
 ```c
 static inline void cco_restart_timer ( cco_timer * tm )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cco_restart_timer`](../seq.lm2#L6262):**
+**Форма вызова [`cco_restart_timer`](../seq.lm2#L7127):**
 
 ```lm2
 seq\stc\cco_restart_timer(input_tm)
@@ -634,9 +668,9 @@ seq\stc\cco_restart_timer(input_tm)
 static inline void cco_sleep_sec ( double sec )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cco_sleep_sec`](../seq.lm2#L5355):**
+**Форма вызова [`cco_sleep_sec`](../seq.lm2#L6175):**
 
 ```lm2
 seq\stc\cco_sleep_sec(input_sec)
@@ -656,16 +690,16 @@ seq\stc\cco_sleep_sec(input_sec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.cco_timer` | — |
+| `tm` | `@cco_timer` | — |
 | `sec` | `double` | — |
 
 ```c
 static inline void cco_start_timer_sec ( cco_timer * tm , double sec )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cco_start_timer_sec`](../seq.lm2#L6011):**
+**Форма вызова [`cco_start_timer_sec`](../seq.lm2#L6613):**
 
 ```lm2
 seq\stc\cco_start_timer_sec(input_tm input_sec)
@@ -685,15 +719,17 @@ seq\stc\cco_start_timer_sec(input_tm input_sec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `co` | `c.lmx_base_stc_struct_cco_taskrunner_4c48348ea3` | — |
+| `co` | `@struct_cco_taskrunner` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int cco_taskrunner ( struct cco_taskrunner * co )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cco_taskrunner`](../seq.lm2#L5242):**
+**Форма вызова [`cco_taskrunner`](../seq.lm2#L7346):**
 
 ```lm2
 seq\stc\cco_taskrunner(input_co)
@@ -713,15 +749,17 @@ seq\stc\cco_taskrunner(input_co)
 
 Без аргументов.
 
+**Тип результата LMX:** `double`.
+
 ```c
 static inline double cco_time ( void )
 ```
 
 64-битовое значение, представляющее 1/10-е использование с января 1 1601, 00:00 UTC
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`cco_time`](../seq.lm2#L6202):**
+**Форма вызова [`cco_time`](../seq.lm2#L7051):**
 
 ```lm2
 seq\stc\cco_time()
@@ -739,15 +777,17 @@ seq\stc\cco_time()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.cco_timer` | — |
+| `tm` | `@cco_timer` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 static inline double cco_timer_elapsed_sec ( cco_timer * tm )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`cco_timer_elapsed_sec`](../seq.lm2#L6249):**
+**Форма вызова [`cco_timer_elapsed_sec`](../seq.lm2#L7105):**
 
 ```lm2
 seq\stc\cco_timer_elapsed_sec(input_tm)
@@ -767,15 +807,17 @@ seq\stc\cco_timer_elapsed_sec(input_tm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.cco_timer` | — |
+| `tm` | `@cco_timer` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 static inline bool cco_timer_expired ( cco_timer * tm )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cco_timer_expired`](../seq.lm2#L6240):**
+**Форма вызова [`cco_timer_expired`](../seq.lm2#L7119):**
 
 ```lm2
 seq\stc\cco_timer_expired(input_tm)
@@ -795,15 +837,17 @@ seq\stc\cco_timer_expired(input_tm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.cco_timer` | — |
+| `tm` | `@cco_timer` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 static inline double cco_timer_remaining_sec ( cco_timer * tm )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`cco_timer_remaining_sec`](../seq.lm2#L6254):**
+**Форма вызова [`cco_timer_remaining_sec`](../seq.lm2#L7110):**
 
 ```lm2
 seq\stc\cco_timer_remaining_sec(input_tm)
@@ -823,11 +867,13 @@ seq\stc\cco_timer_remaining_sec(input_tm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `@c.coption` | выход; должен быть инициализирован coption_init() при первом вызове |
+| `opt` | `@coption` | выход; должен быть инициализирован coption_init() при первом вызове |
 | `argc` | `int` | — |
-| `argv` | `c.lmx_base_stc_char_eb4b1a70be` | — |
-| `shortopts` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `longopts` | `c.lmx_base_stc_readonly_coption_long_4add846c90` | — |
+| `argv` | `char_ptr_array_parameter` | — |
+| `shortopts` | `const_char_ptr` | — |
+| `longopts` | `@const_coption_long` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int coption_get ( coption * opt , int argc , char * argv [ ] , const char * shortopts , const coption_long * longopts )
@@ -835,7 +881,7 @@ static int coption_get ( coption * opt , int argc , char * argv [ ] , const char
 
 **Результат:** ASCII val для короткого опциона; longopt.val для длинного опциона; -1, если argv[] полностью обработан; '?' для неизвестной опции или неоднозначной длинной опции; ':', если argument опции отсутствует
 
-**Форма вызова [`coption_get`](../seq.lm2#L6031):**
+**Форма вызова [`coption_get`](../seq.lm2#L6740):**
 
 ```lm2
 seq\stc\coption_get(input_opt input_argc input_argv input_shortopts input_longopts)
@@ -853,13 +899,15 @@ seq\stc\coption_get(input_opt input_argc input_argv input_shortopts input_longop
 
 Без аргументов.
 
+**Тип результата LMX:** `coption`.
+
 ```c
 static inline coption coption_init ( void )
 ```
 
-**Native result:** `coption`.
+**Нативный результат:** `coption`.
 
-**Форма вызова [`coption_init`](../seq.lm2#L6177):**
+**Форма вызова [`coption_init`](../seq.lm2#L7042):**
 
 ```lm2
 seq\stc\coption_init()
@@ -879,7 +927,7 @@ seq\stc\coption_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `argv` | `c.lmx_base_stc_char_eb4b1a70be` | — |
+| `argv` | `char_ptr_array_parameter` | — |
 | `j` | `int` | — |
 | `n` | `int` | — |
 
@@ -889,9 +937,9 @@ static void coption_permute_ ( char * argv [ ] , int j , int n )
 
 переместить argv[j] на n элементов влево
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`coption_permute_`](../seq.lm2#L5542):**
+**Форма вызова [`coption_permute_`](../seq.lm2#L6234):**
 
 ```lm2
 seq\stc\coption_permute_(input_argv input_j input_n)
@@ -909,15 +957,17 @@ seq\stc\coption_permute_(input_argv input_j input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `c.uint32_t` | — |
+| `seed` | `uint32_t` | — |
+
+**Тип результата LMX:** `crand32`.
 
 ```c
 STC_INLINE crand32 crand32_from ( uint32_t seed )
 ```
 
-**Native result:** `STC_INLINE crand32`.
+**Нативный результат:** `STC_INLINE crand32`.
 
-**Форма вызова [`crand32_from`](../seq.lm2#L5262):**
+**Форма вызова [`crand32_from`](../seq.lm2#L7394):**
 
 ```lm2
 seq\stc\crand32_from(input_seed)
@@ -937,16 +987,18 @@ seq\stc\crand32_from(input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `low` | `c.int32_t` | — |
-| `high` | `c.int32_t` | — |
+| `low` | `int32_t` | — |
+| `high` | `int32_t` | — |
+
+**Тип результата LMX:** `crand32_uniform_dist`.
 
 ```c
 STC_INLINE crand32_uniform_dist crand32_make_uniform ( int32_t low , int32_t high )
 ```
 
-**Native result:** `STC_INLINE crand32_uniform_dist`.
+**Нативный результат:** `STC_INLINE crand32_uniform_dist`.
 
-**Форма вызова [`crand32_make_uniform`](../seq.lm2#L5007):**
+**Форма вызова [`crand32_make_uniform`](../seq.lm2#L6187):**
 
 ```lm2
 seq\stc\crand32_make_uniform(input_low input_high)
@@ -966,13 +1018,15 @@ seq\stc\crand32_make_uniform(input_low input_high)
 
 Без аргументов.
 
+**Тип результата LMX:** `double`.
+
 ```c
 STC_INLINE double crand32_real ( void )
 ```
 
-**Native result:** `STC_INLINE double`.
+**Нативный результат:** `STC_INLINE double`.
 
-**Форма вызова [`crand32_real`](../seq.lm2#L6207):**
+**Форма вызова [`crand32_real`](../seq.lm2#L7056):**
 
 ```lm2
 seq\stc\crand32_real()
@@ -992,16 +1046,18 @@ seq\stc\crand32_real()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.crand32` | — |
-| `stream` | `c.uint32_t` | — |
+| `rng` | `@crand32` | — |
+| `stream` | `uint32_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 STC_INLINE double crand32_real_r ( crand32 * rng , uint32_t stream )
 ```
 
-**Native result:** `STC_INLINE double`.
+**Нативный результат:** `STC_INLINE double`.
 
-**Форма вызова [`crand32_real_r`](../seq.lm2#L6065):**
+**Форма вызова [`crand32_real_r`](../seq.lm2#L6762):**
 
 ```lm2
 seq\stc\crand32_real_r(input_rng input_stream)
@@ -1021,15 +1077,15 @@ seq\stc\crand32_real_r(input_rng input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `c.uint32_t` | — |
+| `seed` | `uint32_t` | — |
 
 ```c
 STC_INLINE void crand32_seed ( uint32_t seed )
 ```
 
-**Native result:** `STC_INLINE void`.
+**Нативный результат:** `STC_INLINE void`.
 
-**Форма вызова [`crand32_seed`](../seq.lm2#L5270):**
+**Форма вызова [`crand32_seed`](../seq.lm2#L7402):**
 
 ```lm2
 seq\stc\crand32_seed(input_seed)
@@ -1049,16 +1105,16 @@ seq\stc\crand32_seed(input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.crand32` | — |
-| `seed` | `c.uint32_t` | — |
+| `rng` | `@crand32` | — |
+| `seed` | `uint32_t` | — |
 
 ```c
 STC_INLINE void crand32_seed_r ( crand32 * rng , uint32_t seed )
 ```
 
-**Native result:** `STC_INLINE void`.
+**Нативный результат:** `STC_INLINE void`.
 
-**Форма вызова [`crand32_seed_r`](../seq.lm2#L6042):**
+**Форма вызова [`crand32_seed_r`](../seq.lm2#L6751):**
 
 ```lm2
 seq\stc\crand32_seed_r(input_rng input_seed)
@@ -1078,13 +1134,15 @@ seq\stc\crand32_seed_r(input_rng input_seed)
 
 Без аргументов.
 
+**Тип результата LMX:** `uint32_t`.
+
 ```c
 STC_INLINE uint32_t crand32_uint ( void )
 ```
 
-**Native result:** `STC_INLINE uint32_t`.
+**Нативный результат:** `STC_INLINE uint32_t`.
 
-**Форма вызова [`crand32_uint`](../seq.lm2#L6185):**
+**Форма вызова [`crand32_uint`](../seq.lm2#L7069):**
 
 ```lm2
 seq\stc\crand32_uint()
@@ -1104,8 +1162,10 @@ seq\stc\crand32_uint()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.crand32` | — |
-| `stream` | `c.uint32_t` | — |
+| `rng` | `@crand32` | — |
+| `stream` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 STC_INLINE uint32_t crand32_uint_r ( crand32 * rng , uint32_t stream )
@@ -1113,9 +1173,9 @@ STC_INLINE uint32_t crand32_uint_r ( crand32 * rng , uint32_t stream )
 
 Минимальная длина периода 2^32 для каждого stream. 2^31 stream (только нечетные числа)
 
-**Native result:** `STC_INLINE uint32_t`.
+**Нативный результат:** `STC_INLINE uint32_t`.
 
-**Форма вызова [`crand32_uint_r`](../seq.lm2#L6054):**
+**Форма вызова [`crand32_uint_r`](../seq.lm2#L6774):**
 
 ```lm2
 seq\stc\crand32_uint_r(input_rng input_stream)
@@ -1133,15 +1193,17 @@ seq\stc\crand32_uint_r(input_rng input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.crand32_uniform_dist` | — |
+| `d` | `@crand32_uniform_dist` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 STC_INLINE int64_t crand32_uniform ( crand32_uniform_dist * d )
 ```
 
-**Native result:** `STC_INLINE int64_t`.
+**Нативный результат:** `STC_INLINE int64_t`.
 
-**Форма вызова [`crand32_uniform`](../seq.lm2#L6272):**
+**Форма вызова [`crand32_uniform`](../seq.lm2#L7278):**
 
 ```lm2
 seq\stc\crand32_uniform(input_d)
@@ -1161,17 +1223,19 @@ seq\stc\crand32_uniform(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.crand32` | — |
-| `stream` | `c.uint32_t` | — |
-| `d` | `@c.crand32_uniform_dist` | — |
+| `rng` | `@crand32` | — |
+| `stream` | `uint32_t` | — |
+| `d` | `@crand32_uniform_dist` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 STC_INLINE int32_t crand32_uniform_r ( crand32 * rng , uint32_t stream , crand32_uniform_dist * d )
 ```
 
-**Native result:** `STC_INLINE int32_t`.
+**Нативный результат:** `STC_INLINE int32_t`.
 
-**Форма вызова [`crand32_uniform_r`](../seq.lm2#L6079):**
+**Форма вызова [`crand32_uniform_r`](../seq.lm2#L6788):**
 
 ```lm2
 seq\stc\crand32_uniform_r(input_rng input_stream input_d)
@@ -1191,15 +1255,17 @@ seq\stc\crand32_uniform_r(input_rng input_stream input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `c.uint64_t` | — |
+| `seed` | `uint64_t` | — |
+
+**Тип результата LMX:** `crand64`.
 
 ```c
 STC_INLINE crand64 crand64_from ( uint64_t seed )
 ```
 
-**Native result:** `STC_INLINE crand64`.
+**Нативный результат:** `STC_INLINE crand64`.
 
-**Форма вызова [`crand64_from`](../seq.lm2#L5280):**
+**Форма вызова [`crand64_from`](../seq.lm2#L7412):**
 
 ```lm2
 seq\stc\crand64_from(input_seed)
@@ -1219,16 +1285,18 @@ seq\stc\crand64_from(input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `low` | `c.int64_t` | — |
-| `high` | `c.int64_t` | — |
+| `low` | `int64_t` | — |
+| `high` | `int64_t` | — |
+
+**Тип результата LMX:** `crand64_uniform_dist`.
 
 ```c
 STC_INLINE crand64_uniform_dist crand64_make_uniform ( int64_t low , int64_t high )
 ```
 
-**Native result:** `STC_INLINE crand64_uniform_dist`.
+**Нативный результат:** `STC_INLINE crand64_uniform_dist`.
 
-**Форма вызова [`crand64_make_uniform`](../seq.lm2#L5019):**
+**Форма вызова [`crand64_make_uniform`](../seq.lm2#L6199):**
 
 ```lm2
 seq\stc\crand64_make_uniform(input_low input_high)
@@ -1248,15 +1316,17 @@ seq\stc\crand64_make_uniform(input_low input_high)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.crand64_normal_dist` | — |
+| `d` | `@crand64_normal_dist` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 STC_API double crand64_normal ( crand64_normal_dist * d )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`crand64_normal`](../seq.lm2#L6282):**
+**Форма вызова [`crand64_normal`](../seq.lm2#L7288):**
 
 ```lm2
 seq\stc\crand64_normal(input_d)
@@ -1276,17 +1346,19 @@ seq\stc\crand64_normal(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.crand64` | — |
-| `stream` | `c.uint64_t` | — |
-| `d` | `@c.crand64_normal_dist` | — |
+| `rng` | `@crand64` | — |
+| `stream` | `uint64_t` | — |
+| `d` | `@crand64_normal_dist` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 STC_API double crand64_normal_r ( crand64 * rng , uint64_t stream , crand64_normal_dist * d )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`crand64_normal_r`](../seq.lm2#L6127):**
+**Форма вызова [`crand64_normal_r`](../seq.lm2#L6836):**
 
 ```lm2
 seq\stc\crand64_normal_r(input_rng input_stream input_d)
@@ -1306,13 +1378,15 @@ seq\stc\crand64_normal_r(input_rng input_stream input_d)
 
 Без аргументов.
 
+**Тип результата LMX:** `double`.
+
 ```c
 STC_INLINE double crand64_real ( void )
 ```
 
-**Native result:** `STC_INLINE double`.
+**Нативный результат:** `STC_INLINE double`.
 
-**Форма вызова [`crand64_real`](../seq.lm2#L6212):**
+**Форма вызова [`crand64_real`](../seq.lm2#L7061):**
 
 ```lm2
 seq\stc\crand64_real()
@@ -1332,16 +1406,18 @@ seq\stc\crand64_real()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.crand64` | — |
-| `stream` | `c.uint64_t` | — |
+| `rng` | `@crand64` | — |
+| `stream` | `uint64_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 STC_INLINE double crand64_real_r ( crand64 * rng , uint64_t stream )
 ```
 
-**Native result:** `STC_INLINE double`.
+**Нативный результат:** `STC_INLINE double`.
 
-**Форма вызова [`crand64_real_r`](../seq.lm2#L6113):**
+**Форма вызова [`crand64_real_r`](../seq.lm2#L6810):**
 
 ```lm2
 seq\stc\crand64_real_r(input_rng input_stream)
@@ -1361,15 +1437,15 @@ seq\stc\crand64_real_r(input_rng input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `c.uint64_t` | — |
+| `seed` | `uint64_t` | — |
 
 ```c
 STC_INLINE void crand64_seed ( uint64_t seed )
 ```
 
-**Native result:** `STC_INLINE void`.
+**Нативный результат:** `STC_INLINE void`.
 
-**Форма вызова [`crand64_seed`](../seq.lm2#L5288):**
+**Форма вызова [`crand64_seed`](../seq.lm2#L7420):**
 
 ```lm2
 seq\stc\crand64_seed(input_seed)
@@ -1389,16 +1465,16 @@ seq\stc\crand64_seed(input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.crand64` | — |
-| `seed` | `c.uint64_t` | — |
+| `rng` | `@crand64` | — |
+| `seed` | `uint64_t` | — |
 
 ```c
 STC_INLINE void crand64_seed_r ( crand64 * rng , uint64_t seed )
 ```
 
-**Native result:** `STC_INLINE void`.
+**Нативный результат:** `STC_INLINE void`.
 
-**Форма вызова [`crand64_seed_r`](../seq.lm2#L6090):**
+**Форма вызова [`crand64_seed_r`](../seq.lm2#L6799):**
 
 ```lm2
 seq\stc\crand64_seed_r(input_rng input_seed)
@@ -1418,13 +1494,15 @@ seq\stc\crand64_seed_r(input_rng input_seed)
 
 Без аргументов.
 
+**Тип результата LMX:** `uint64_t`.
+
 ```c
 STC_INLINE uint64_t crand64_uint ( void )
 ```
 
-**Native result:** `STC_INLINE uint64_t`.
+**Нативный результат:** `STC_INLINE uint64_t`.
 
-**Форма вызова [`crand64_uint`](../seq.lm2#L6193):**
+**Форма вызова [`crand64_uint`](../seq.lm2#L7077):**
 
 ```lm2
 seq\stc\crand64_uint()
@@ -1444,8 +1522,10 @@ seq\stc\crand64_uint()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.crand64` | — |
-| `stream` | `c.uint64_t` | — |
+| `rng` | `@crand64` | — |
+| `stream` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 STC_INLINE uint64_t crand64_uint_r ( crand64 * rng , uint64_t stream )
@@ -1453,9 +1533,9 @@ STC_INLINE uint64_t crand64_uint_r ( crand64 * rng , uint64_t stream )
 
 Минимальная длина периода 2^64 для каждого stream. 2^63 stream (только нечетные числа)
 
-**Native result:** `STC_INLINE uint64_t`.
+**Нативный результат:** `STC_INLINE uint64_t`.
 
-**Форма вызова [`crand64_uint_r`](../seq.lm2#L6102):**
+**Форма вызова [`crand64_uint_r`](../seq.lm2#L6822):**
 
 ```lm2
 seq\stc\crand64_uint_r(input_rng input_stream)
@@ -1473,15 +1553,17 @@ seq\stc\crand64_uint_r(input_rng input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.crand64_uniform_dist` | — |
+| `d` | `@crand64_uniform_dist` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 STC_INLINE int64_t crand64_uniform ( crand64_uniform_dist * d )
 ```
 
-**Native result:** `STC_INLINE int64_t`.
+**Нативный результат:** `STC_INLINE int64_t`.
 
-**Форма вызова [`crand64_uniform`](../seq.lm2#L6292):**
+**Форма вызова [`crand64_uniform`](../seq.lm2#L7298):**
 
 ```lm2
 seq\stc\crand64_uniform(input_d)
@@ -1501,17 +1583,19 @@ seq\stc\crand64_uniform(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.crand64` | — |
-| `stream` | `c.uint64_t` | — |
-| `d` | `@c.crand64_uniform_dist` | — |
+| `rng` | `@crand64` | — |
+| `stream` | `uint64_t` | — |
+| `d` | `@crand64_uniform_dist` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 STC_INLINE int64_t crand64_uniform_r ( crand64 * rng , uint64_t stream , crand64_uniform_dist * d )
 ```
 
-**Native result:** `STC_INLINE int64_t`.
+**Нативный результат:** `STC_INLINE int64_t`.
 
-**Форма вызова [`crand64_uniform_r`](../seq.lm2#L6141):**
+**Форма вызова [`crand64_uniform_r`](../seq.lm2#L6850):**
 
 ```lm2
 seq\stc\crand64_uniform_r(input_rng input_stream input_d)
@@ -1531,7 +1615,9 @@ seq\stc\crand64_uniform_r(input_rng input_stream input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
+| `re` | `@const_cregex` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cregex_captures ( const cregex * re )
@@ -1539,9 +1625,9 @@ int cregex_captures ( const cregex * re )
 
 количество групп захвата в шаблоне регулярного выражения, исключая захват полного совпадения (0)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cregex_captures`](../seq.lm2#L5102):**
+**Форма вызова [`cregex_captures`](../seq.lm2#L7148):**
 
 ```lm2
 seq\stc\cregex_captures(input_re)
@@ -1559,16 +1645,18 @@ seq\stc\cregex_captures(input_re)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `@c.cregex` | — |
-| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `re` | `@cregex` | — |
+| `pattern` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STC_INLINE int cregex_compile ( cregex * re , const char * pattern )
 ```
 
-**Native result:** `STC_INLINE int`.
+**Нативный результат:** `STC_INLINE int`.
 
-**Форма вызова [`cregex_compile`](../seq.lm2#L6153):**
+**Форма вызова [`cregex_compile`](../seq.lm2#L6862):**
 
 ```lm2
 seq\stc\cregex_compile(input_re input_pattern)
@@ -1588,9 +1676,11 @@ seq\stc\cregex_compile(input_re input_pattern)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `@c.cregex` | — |
-| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `re` | `@cregex` | — |
+| `pattern` | `const_char_ptr` | — |
 | `cflags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cregex_compile_pro ( cregex * re , const char * pattern , int cflags )
@@ -1600,9 +1690,9 @@ int cregex_compile_pro ( cregex * re , const char * pattern , int cflags )
 
 -------------------------------------------------------------- API function
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cregex_compile_pro`](../seq.lm2#L6168):**
+**Форма вызова [`cregex_compile_pro`](../seq.lm2#L6877):**
 
 ```lm2
 seq\stc\cregex_compile_pro(input_re input_pattern input_cflags)
@@ -1620,7 +1710,7 @@ seq\stc\cregex_compile_pro(input_re input_pattern input_cflags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `@c.cregex` | — |
+| `re` | `@cregex` | — |
 
 ```c
 void cregex_drop ( cregex * re )
@@ -1628,9 +1718,9 @@ void cregex_drop ( cregex * re )
 
 уничтожить регулярное выражение
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cregex_drop`](../seq.lm2#L6302):**
+**Форма вызова [`cregex_drop`](../seq.lm2#L7308):**
 
 ```lm2
 seq\stc\cregex_drop(input_re)
@@ -1648,15 +1738,17 @@ seq\stc\cregex_drop(input_re)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `pattern` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `cregex`.
 
 ```c
 STC_INLINE cregex cregex_from ( const char * pattern )
 ```
 
-**Native result:** `STC_INLINE cregex`.
+**Нативный результат:** `STC_INLINE cregex`.
 
-**Форма вызова [`cregex_from`](../seq.lm2#L5063):**
+**Форма вызова [`cregex_from`](../seq.lm2#L5872):**
 
 ```lm2
 seq\stc\cregex_from(input_pattern)
@@ -1676,16 +1768,18 @@ seq\stc\cregex_from(input_pattern)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool cregex_is_match ( const cregex * re , const char * input )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`cregex_is_match`](../seq.lm2#L5741):**
+**Форма вызова [`cregex_is_match`](../seq.lm2#L6625):**
 
 ```lm2
 seq\stc\cregex_is_match(input_re input_input)
@@ -1705,8 +1799,10 @@ seq\stc\cregex_is_match(input_re input_input)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `pattern` | `const_char_ptr` | — |
 | `cflags` | `int` | — |
+
+**Тип результата LMX:** `cregex`.
 
 ```c
 STC_INLINE cregex cregex_make ( const char * pattern , int cflags )
@@ -1714,9 +1810,9 @@ STC_INLINE cregex cregex_make ( const char * pattern , int cflags )
 
 построить и вернуть регулярное выражение из шаблона. в случае сбоя верните CREG_OK или отрицательный error code.
 
-**Native result:** `STC_INLINE cregex`.
+**Нативный результат:** `STC_INLINE cregex`.
 
-**Форма вызова [`cregex_make`](../seq.lm2#L5634):**
+**Форма вызова [`cregex_make`](../seq.lm2#L6283):**
 
 ```lm2
 seq\stc\cregex_make(input_pattern input_cflags)
@@ -1734,17 +1830,19 @@ seq\stc\cregex_make(input_pattern input_cflags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `const_char_ptr` | — |
+| `match` | `csview_array` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STC_INLINE int cregex_match ( const cregex * re , const char * input , csview match [ ] )
 ```
 
-**Native result:** `STC_INLINE int`.
+**Нативный результат:** `STC_INLINE int`.
 
-**Форма вызова [`cregex_match`](../seq.lm2#L5705):**
+**Форма вызова [`cregex_match`](../seq.lm2#L6654):**
 
 ```lm2
 seq\stc\cregex_match(input_re input_input input_match)
@@ -1764,9 +1862,11 @@ seq\stc\cregex_match(input_re input_input input_match)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
+| `pattern` | `const_char_ptr` | — |
+| `input` | `const_char_ptr` | — |
+| `match` | `csview_array` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cregex_match_aio ( const char * pattern , const char * input , csview match [ ] )
@@ -1774,9 +1874,9 @@ int cregex_match_aio ( const char * pattern , const char * input , csview match 
 
 сопоставить + скомпилировать шаблон RE
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cregex_match_aio`](../seq.lm2#L5621):**
+**Форма вызова [`cregex_match_aio`](../seq.lm2#L6249):**
 
 ```lm2
 seq\stc\cregex_match_aio(input_pattern input_input input_match)
@@ -1794,17 +1894,19 @@ seq\stc\cregex_match_aio(input_pattern input_input input_match)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `const_char_ptr` | — |
+| `match` | `csview_array` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STC_INLINE int cregex_match_next ( const cregex * re , const char * input , csview match [ ] )
 ```
 
-**Native result:** `STC_INLINE int`.
+**Нативный результат:** `STC_INLINE int`.
 
-**Форма вызова [`cregex_match_next`](../seq.lm2#L5712):**
+**Форма вызова [`cregex_match_next`](../seq.lm2#L6661):**
 
 ```lm2
 seq\stc\cregex_match_next(input_re input_input input_match)
@@ -1824,17 +1926,19 @@ seq\stc\cregex_match_next(input_re input_input input_match)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.csview` | — |
-| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `csview` | — |
+| `match` | `csview_array` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STC_INLINE int cregex_match_next_sv ( const cregex * re , csview input , csview match [ ] )
 ```
 
-**Native result:** `STC_INLINE int`.
+**Нативный результат:** `STC_INLINE int`.
 
-**Форма вызова [`cregex_match_next_sv`](../seq.lm2#L5648):**
+**Форма вызова [`cregex_match_next_sv`](../seq.lm2#L6713):**
 
 ```lm2
 seq\stc\cregex_match_next_sv(input_re input_input input_match)
@@ -1854,10 +1958,12 @@ seq\stc\cregex_match_next_sv(input_re input_input input_match)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `const_char_ptr` | — |
+| `match` | `csview_array` | — |
 | `mflags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cregex_match_pro ( const cregex * re , const char * input , csview match [ ] , int mflags )
@@ -1865,9 +1971,9 @@ int cregex_match_pro ( const cregex * re , const char * input , csview match [ ]
 
 верните CREG_OK, CREG_NOMATCH  или CREG_MATCHERROR.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cregex_match_pro`](../seq.lm2#L5729):**
+**Форма вызова [`cregex_match_pro`](../seq.lm2#L6678):**
 
 ```lm2
 seq\stc\cregex_match_pro(input_re input_input input_match input_mflags)
@@ -1885,17 +1991,19 @@ seq\stc\cregex_match_pro(input_re input_input input_match input_mflags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.csview` | — |
-| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `csview` | — |
+| `match` | `csview_array` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STC_INLINE int cregex_match_sv ( const cregex * re , csview input , csview match [ ] )
 ```
 
-**Native result:** `STC_INLINE int`.
+**Нативный результат:** `STC_INLINE int`.
 
-**Форма вызова [`cregex_match_sv`](../seq.lm2#L5655):**
+**Форма вызова [`cregex_match_sv`](../seq.lm2#L6720):**
 
 ```lm2
 seq\stc\cregex_match_sv(input_re input_input input_match)
@@ -1915,9 +2023,11 @@ seq\stc\cregex_match_sv(input_re input_input input_match)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `replace` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `const_char_ptr` | — |
+| `replace` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `cstr`.
 
 ```c
 STC_INLINE cstr cregex_replace ( const cregex * re , const char * input , const char * replace )
@@ -1925,9 +2035,9 @@ STC_INLINE cstr cregex_replace ( const cregex * re , const char * input , const 
 
 замените ввод const char* на замену, используя шаблон регулярного выражения
 
-**Native result:** `STC_INLINE cstr`.
+**Нативный результат:** `STC_INLINE cstr`.
 
-**Форма вызова [`cregex_replace`](../seq.lm2#L5691):**
+**Форма вызова [`cregex_replace`](../seq.lm2#L6640):**
 
 ```lm2
 seq\stc\cregex_replace(input_re input_input input_replace)
@@ -1945,17 +2055,19 @@ seq\stc\cregex_replace(input_re input_input input_replace)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `replace` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `pattern` | `const_char_ptr` | — |
+| `input` | `const_char_ptr` | — |
+| `replace` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `cstr`.
 
 ```c
 STC_INLINE cstr cregex_replace_aio ( const char * pattern , const char * input , const char * replace )
 ```
 
-**Native result:** `STC_INLINE cstr`.
+**Нативный результат:** `STC_INLINE cstr`.
 
-**Форма вызова [`cregex_replace_aio`](../seq.lm2#L5054):**
+**Форма вызова [`cregex_replace_aio`](../seq.lm2#L5863):**
 
 ```lm2
 seq\stc\cregex_replace_aio(input_pattern input_input input_replace)
@@ -1975,12 +2087,14 @@ seq\stc\cregex_replace_aio(input_pattern input_input input_replace)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `input` | `c.csview` | — |
-| `replace` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `pattern` | `const_char_ptr` | — |
+| `input` | `csview` | — |
+| `replace` | `const_char_ptr` | — |
 | `count` | `int` | — |
-| `transform` | `c.lmx_base_stc_bool_int_group_csview_match_cstr_result_7c7b81e2b9` | — |
+| `transform` | `cregex_replace_aio_pro_transform_callback` | — |
 | `crflags` | `int` | — |
+
+**Тип результата LMX:** `cstr`.
 
 ```c
 cstr cregex_replace_aio_pro ( const char * pattern , csview input , const char * replace , int count , bool ( * transform ) ( int group , csview match , cstr * result ) , int crflags )
@@ -1988,9 +2102,9 @@ cstr cregex_replace_aio_pro ( const char * pattern , csview input , const char *
 
 заменить + скомпилировать шаблон RE и дополнительные argument
 
-**Native result:** `cstr`.
+**Нативный результат:** `cstr`.
 
-**Форма вызова [`cregex_replace_aio_pro`](../seq.lm2#L5563):**
+**Форма вызова [`cregex_replace_aio_pro`](../seq.lm2#L6270):**
 
 ```lm2
 seq\stc\cregex_replace_aio_pro(input_pattern input_input input_replace input_count input_transform input_crflags)
@@ -2008,12 +2122,14 @@ seq\stc\cregex_replace_aio_pro(input_pattern input_input input_replace input_cou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.csview` | — |
-| `replace` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `csview` | — |
+| `replace` | `const_char_ptr` | — |
 | `count` | `int` | — |
-| `transform` | `c.lmx_base_stc_bool_int_group_csview_match_cstr_result_7c7b81e2b9` | — |
+| `transform` | `cregex_replace_pro_transform_callback` | — |
 | `rflags` | `int` | — |
+
+**Тип результата LMX:** `cstr`.
 
 ```c
 cstr cregex_replace_pro ( const cregex * re , csview input , const char * replace , int count , bool ( * transform ) ( int group , csview match , cstr * result ) , int rflags )
@@ -2021,9 +2137,9 @@ cstr cregex_replace_pro ( const cregex * re , csview input , const char * replac
 
 заменить ввод csview на замену, используя шаблон регулярного выражения
 
-**Native result:** `cstr`.
+**Нативный результат:** `cstr`.
 
-**Форма вызова [`cregex_replace_pro`](../seq.lm2#L5676):**
+**Форма вызова [`cregex_replace_pro`](../seq.lm2#L6699):**
 
 ```lm2
 seq\stc\cregex_replace_pro(input_re input_input input_replace input_count input_transform input_rflags)
@@ -2041,8 +2157,10 @@ seq\stc\cregex_replace_pro(input_re input_input input_replace input_count input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `c.csview_iter` | — |
-| `u8pos` | `c.isize` | — |
+| `it` | `csview_iter` | — |
+| `u8pos` | `isize` | — |
+
+**Тип результата LMX:** `csview_iter`.
 
 ```c
 csview_iter csview_advance ( csview_iter it , isize u8pos )
@@ -2050,9 +2168,9 @@ csview_iter csview_advance ( csview_iter it , isize u8pos )
 
 csview — это строковое представление, не заканчивающееся нулем.
 
-**Native result:** `csview_iter`.
+**Нативный результат:** `csview_iter`.
 
-**Форма вызова [`csview_advance`](../seq.lm2#L5528):**
+**Форма вызова [`csview_advance`](../seq.lm2#L6542):**
 
 ```lm2
 seq\stc\csview_advance(input_it input_u8pos)
@@ -2070,7 +2188,9 @@ seq\stc\csview_advance(input_it input_u8pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `self` | `@const_csview` | — |
+
+**Тип результата LMX:** `csview_iter`.
 
 ```c
 STC_INLINE csview_iter csview_begin ( const csview * self )
@@ -2078,9 +2198,9 @@ STC_INLINE csview_iter csview_begin ( const csview * self )
 
 iterator utf8
 
-**Native result:** `STC_INLINE csview_iter`.
+**Нативный результат:** `STC_INLINE csview_iter`.
 
-**Форма вызова [`csview_begin`](../seq.lm2#L5113):**
+**Форма вызова [`csview_begin`](../seq.lm2#L7159):**
 
 ```lm2
 seq\stc\csview_begin(input_self)
@@ -2098,15 +2218,15 @@ seq\stc\csview_begin(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.csview` | — |
+| `self` | `@csview` | — |
 
 ```c
 STC_INLINE void csview_clear ( csview * self )
 ```
 
-**Native result:** `STC_INLINE void`.
+**Нативный результат:** `STC_INLINE void`.
 
-**Форма вызова [`csview_clear`](../seq.lm2#L6311):**
+**Форма вызова [`csview_clear`](../seq.lm2#L7317):**
 
 ```lm2
 seq\stc\csview_clear(input_self)
@@ -2126,8 +2246,10 @@ seq\stc\csview_clear(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
-| `y` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `x` | `@const_csview` | — |
+| `y` | `@const_csview` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STC_INLINE int csview_cmp ( const csview * x , const csview * y )
@@ -2135,9 +2257,9 @@ STC_INLINE int csview_cmp ( const csview * x , const csview * y )
 
 ---- Вспомогательные function контейнера ----
 
-**Native result:** `STC_INLINE int`.
+**Нативный результат:** `STC_INLINE int`.
 
-**Форма вызова [`csview_cmp`](../seq.lm2#L5156):**
+**Форма вызова [`csview_cmp`](../seq.lm2#L7185):**
 
 ```lm2
 seq\stc\csview_cmp(input_x input_y)
@@ -2155,16 +2277,18 @@ seq\stc\csview_cmp(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_contains ( csview sv , const char * str )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`csview_contains`](../seq.lm2#L5454):**
+**Форма вызова [`csview_contains`](../seq.lm2#L6392):**
 
 ```lm2
 seq\stc\csview_contains(input_sv input_str)
@@ -2184,15 +2308,17 @@ seq\stc\csview_contains(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `self` | `@const_csview` | — |
+
+**Тип результата LMX:** `csview_iter`.
 
 ```c
 STC_INLINE csview_iter csview_end ( const csview * self )
 ```
 
-**Native result:** `STC_INLINE csview_iter`.
+**Нативный результат:** `STC_INLINE csview_iter`.
 
-**Форма вызова [`csview_end`](../seq.lm2#L5118):**
+**Форма вызова [`csview_end`](../seq.lm2#L7164):**
 
 ```lm2
 seq\stc\csview_end(input_self)
@@ -2212,16 +2338,18 @@ seq\stc\csview_end(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_ends_with ( csview sv , const char * str )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`csview_ends_with`](../seq.lm2#L5460):**
+**Форма вызова [`csview_ends_with`](../seq.lm2#L6398):**
 
 ```lm2
 seq\stc\csview_ends_with(input_sv input_str)
@@ -2241,16 +2369,18 @@ seq\stc\csview_ends_with(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
-| `y` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `x` | `@const_csview` | — |
+| `y` | `@const_csview` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_eq ( const csview * x , const csview * y )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`csview_eq`](../seq.lm2#L5138):**
+**Форма вызова [`csview_eq`](../seq.lm2#L7202):**
 
 ```lm2
 seq\stc\csview_eq(input_x input_y)
@@ -2270,16 +2400,18 @@ seq\stc\csview_eq(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_equals ( csview sv , const char * str )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`csview_equals`](../seq.lm2#L5466):**
+**Форма вызова [`csview_equals`](../seq.lm2#L6404):**
 
 ```lm2
 seq\stc\csview_equals(input_sv input_str)
@@ -2299,16 +2431,18 @@ seq\stc\csview_equals(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv1` | `c.csview` | — |
-| `sv2` | `c.csview` | — |
+| `sv1` | `csview` | — |
+| `sv2` | `csview` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_equals_sv ( csview sv1 , csview sv2 )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`csview_equals_sv`](../seq.lm2#L4949):**
+**Форма вызова [`csview_equals_sv`](../seq.lm2#L6091):**
 
 ```lm2
 seq\stc\csview_equals_sv(input_sv1 input_sv2)
@@ -2328,16 +2462,18 @@ seq\stc\csview_equals_sv(input_sv1 input_sv2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 STC_INLINE isize csview_find ( csview sv , const char * str )
 ```
 
-**Native result:** `STC_INLINE isize`.
+**Нативный результат:** `STC_INLINE isize`.
 
-**Форма вызова [`csview_find`](../seq.lm2#L5501):**
+**Форма вызова [`csview_find`](../seq.lm2#L6381):**
 
 ```lm2
 seq\stc\csview_find(input_sv input_str)
@@ -2357,16 +2493,18 @@ seq\stc\csview_find(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `search` | `c.csview` | — |
+| `sv` | `csview` | — |
+| `search` | `csview` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 STC_INLINE isize csview_find_sv ( csview sv , csview search )
 ```
 
-**Native result:** `STC_INLINE isize`.
+**Нативный результат:** `STC_INLINE isize`.
 
-**Форма вызова [`csview_find_sv`](../seq.lm2#L4967):**
+**Форма вызова [`csview_find_sv`](../seq.lm2#L6109):**
 
 ```lm2
 seq\stc\csview_find_sv(input_sv input_search)
@@ -2386,15 +2524,17 @@ seq\stc\csview_find_sv(input_sv input_search)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 STC_INLINE csview csview_from ( const char * str )
 ```
 
-**Native result:** `STC_INLINE csview`.
+**Нативный результат:** `STC_INLINE csview`.
 
-**Форма вызова [`csview_from`](../seq.lm2#L5072):**
+**Форма вызова [`csview_from`](../seq.lm2#L5881):**
 
 ```lm2
 seq\stc\csview_from(input_str)
@@ -2414,15 +2554,17 @@ seq\stc\csview_from(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `self` | `@const_csview` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 STC_INLINE size_t csview_hash ( const csview * self )
 ```
 
-**Native result:** `STC_INLINE size_t`.
+**Нативный результат:** `STC_INLINE size_t`.
 
-**Форма вызова [`csview_hash`](../seq.lm2#L5127):**
+**Форма вызова [`csview_hash`](../seq.lm2#L7173):**
 
 ```lm2
 seq\stc\csview_hash(input_self)
@@ -2442,16 +2584,18 @@ seq\stc\csview_hash(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
-| `y` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `x` | `@const_csview` | — |
+| `y` | `@const_csview` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STC_INLINE int csview_icmp ( const csview * x , const csview * y )
 ```
 
-**Native result:** `STC_INLINE int`.
+**Нативный результат:** `STC_INLINE int`.
 
-**Форма вызова [`csview_icmp`](../seq.lm2#L5162):**
+**Форма вызова [`csview_icmp`](../seq.lm2#L7191):**
 
 ```lm2
 seq\stc\csview_icmp(input_x input_y)
@@ -2471,16 +2615,18 @@ seq\stc\csview_icmp(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_iends_with ( csview sv , const char * str )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`csview_iends_with`](../seq.lm2#L5472):**
+**Форма вызова [`csview_iends_with`](../seq.lm2#L6410):**
 
 ```lm2
 seq\stc\csview_iends_with(input_sv input_str)
@@ -2500,16 +2646,18 @@ seq\stc\csview_iends_with(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
-| `y` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `x` | `@const_csview` | — |
+| `y` | `@const_csview` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_ieq ( const csview * x , const csview * y )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`csview_ieq`](../seq.lm2#L5144):**
+**Форма вызова [`csview_ieq`](../seq.lm2#L7208):**
 
 ```lm2
 seq\stc\csview_ieq(input_x input_y)
@@ -2529,16 +2677,18 @@ seq\stc\csview_ieq(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_iequals ( csview sv , const char * str )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`csview_iequals`](../seq.lm2#L5478):**
+**Форма вызова [`csview_iequals`](../seq.lm2#L6416):**
 
 ```lm2
 seq\stc\csview_iequals(input_sv input_str)
@@ -2558,8 +2708,10 @@ seq\stc\csview_iequals(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv1` | `c.csview` | — |
-| `sv2` | `c.csview` | — |
+| `sv1` | `csview` | — |
+| `sv2` | `csview` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_iequals_sv ( csview sv1 , csview sv2 )
@@ -2567,9 +2719,9 @@ STC_INLINE bool csview_iequals_sv ( csview sv1 , csview sv2 )
 
 ---- регистронезависимо ----
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`csview_iequals_sv`](../seq.lm2#L4956):**
+**Форма вызова [`csview_iequals_sv`](../seq.lm2#L6098):**
 
 ```lm2
 seq\stc\csview_iequals_sv(input_sv1 input_sv2)
@@ -2587,15 +2739,17 @@ seq\stc\csview_iequals_sv(input_sv1 input_sv2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
+| `sv` | `csview` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_is_empty ( csview sv )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`csview_is_empty`](../seq.lm2#L4976):**
+**Форма вызова [`csview_is_empty`](../seq.lm2#L6132):**
 
 ```lm2
 seq\stc\csview_is_empty(input_sv)
@@ -2615,16 +2769,18 @@ seq\stc\csview_is_empty(input_sv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_istarts_with ( csview sv , const char * str )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`csview_istarts_with`](../seq.lm2#L5484):**
+**Форма вызова [`csview_istarts_with`](../seq.lm2#L6422):**
 
 ```lm2
 seq\stc\csview_istarts_with(input_sv input_str)
@@ -2644,15 +2800,15 @@ seq\stc\csview_istarts_with(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `@c.csview_iter` | — |
+| `it` | `@csview_iter` | — |
 
 ```c
 STC_INLINE void csview_next ( csview_iter * it )
 ```
 
-**Native result:** `STC_INLINE void`.
+**Нативный результат:** `STC_INLINE void`.
 
-**Форма вызова [`csview_next`](../seq.lm2#L6320):**
+**Форма вызова [`csview_next`](../seq.lm2#L7326):**
 
 ```lm2
 seq\stc\csview_next(input_it)
@@ -2672,15 +2828,17 @@ seq\stc\csview_next(input_it)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
+| `sv` | `csview` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 STC_INLINE isize csview_size ( csview sv )
 ```
 
-**Native result:** `STC_INLINE isize`.
+**Нативный результат:** `STC_INLINE isize`.
 
-**Форма вызова [`csview_size`](../seq.lm2#L4990):**
+**Форма вызова [`csview_size`](../seq.lm2#L6118):**
 
 ```lm2
 seq\stc\csview_size(input_sv)
@@ -2700,17 +2858,19 @@ seq\stc\csview_size(input_sv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `p1` | `c.isize` | — |
-| `p2` | `c.isize` | — |
+| `sv` | `csview` | — |
+| `p1` | `isize` | — |
+| `p2` | `isize` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 STC_INLINE csview csview_slice ( csview sv , isize p1 , isize p2 )
 ```
 
-**Native result:** `STC_INLINE csview`.
+**Нативный результат:** `STC_INLINE csview`.
 
-**Форма вызова [`csview_slice`](../seq.lm2#L5403):**
+**Форма вызова [`csview_slice`](../seq.lm2#L6490):**
 
 ```lm2
 seq\stc\csview_slice(input_sv input_p1 input_p2)
@@ -2730,16 +2890,18 @@ seq\stc\csview_slice(input_sv input_p1 input_p2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_starts_with ( csview sv , const char * str )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`csview_starts_with`](../seq.lm2#L5490):**
+**Форма вызова [`csview_starts_with`](../seq.lm2#L6428):**
 
 ```lm2
 seq\stc\csview_starts_with(input_sv input_str)
@@ -2759,17 +2921,19 @@ seq\stc\csview_starts_with(input_sv input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `pos` | `c.isize` | — |
-| `len` | `c.isize` | — |
+| `sv` | `csview` | — |
+| `pos` | `isize` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 STC_INLINE csview csview_subview ( csview sv , isize pos , isize len )
 ```
 
-**Native result:** `STC_INLINE csview`.
+**Нативный результат:** `STC_INLINE csview`.
 
-**Форма вызова [`csview_subview`](../seq.lm2#L5416):**
+**Форма вызова [`csview_subview`](../seq.lm2#L6503):**
 
 ```lm2
 seq\stc\csview_subview(input_sv input_pos input_len)
@@ -2789,17 +2953,19 @@ seq\stc\csview_subview(input_sv input_pos input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `pos` | `c.isize` | — |
-| `n` | `c.isize` | — |
+| `sv` | `csview` | — |
+| `pos` | `isize` | — |
+| `n` | `isize` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 csview csview_subview_pro ( csview sv , isize pos , isize n )
 ```
 
-**Native result:** `csview`.
+**Нативный результат:** `csview`.
 
-**Форма вызова [`csview_subview_pro`](../seq.lm2#L5429):**
+**Форма вызова [`csview_subview_pro`](../seq.lm2#L6516):**
 
 ```lm2
 seq\stc\csview_subview_pro(input_sv input_pos input_n)
@@ -2819,16 +2985,18 @@ seq\stc\csview_subview_pro(input_sv input_pos input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `len` | `c.isize` | — |
+| `sv` | `csview` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 STC_INLINE csview csview_tail ( csview sv , isize len )
 ```
 
-**Native result:** `STC_INLINE csview`.
+**Нативный результат:** `STC_INLINE csview`.
 
-**Форма вызова [`csview_tail`](../seq.lm2#L5367):**
+**Форма вызова [`csview_tail`](../seq.lm2#L6454):**
 
 ```lm2
 seq\stc\csview_tail(input_sv input_len)
@@ -2848,17 +3016,19 @@ seq\stc\csview_tail(input_sv input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `sep` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `pos` | `@c.isize` | — |
+| `sv` | `csview` | — |
+| `sep` | `const_char_ptr` | — |
+| `pos` | `@isize` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 csview csview_token ( csview sv , const char * sep , isize * pos )
 ```
 
-**Native result:** `csview`.
+**Нативный результат:** `csview`.
 
-**Форма вызова [`csview_token`](../seq.lm2#L5515):**
+**Форма вызова [`csview_token`](../seq.lm2#L6442):**
 
 ```lm2
 seq\stc\csview_token(input_sv input_sep input_pos)
@@ -2878,15 +3048,17 @@ seq\stc\csview_token(input_sv input_sep input_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
+| `sv` | `csview` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 STC_INLINE csview csview_trim ( csview sv )
 ```
 
-**Native result:** `STC_INLINE csview`.
+**Нативный результат:** `STC_INLINE csview`.
 
-**Форма вызова [`csview_trim`](../seq.lm2#L4928):**
+**Форма вызова [`csview_trim`](../seq.lm2#L6070):**
 
 ```lm2
 seq\stc\csview_trim(input_sv)
@@ -2906,15 +3078,17 @@ seq\stc\csview_trim(input_sv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
+| `sv` | `csview` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 STC_INLINE csview csview_trim_end ( csview sv )
 ```
 
-**Native result:** `STC_INLINE csview`.
+**Нативный результат:** `STC_INLINE csview`.
 
-**Форма вызова [`csview_trim_end`](../seq.lm2#L4933):**
+**Форма вызова [`csview_trim_end`](../seq.lm2#L6075):**
 
 ```lm2
 seq\stc\csview_trim_end(input_sv)
@@ -2934,15 +3108,17 @@ seq\stc\csview_trim_end(input_sv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
+| `sv` | `csview` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 STC_INLINE csview csview_trim_start ( csview sv )
 ```
 
-**Native result:** `STC_INLINE csview`.
+**Нативный результат:** `STC_INLINE csview`.
 
-**Форма вызова [`csview_trim_start`](../seq.lm2#L4938):**
+**Форма вызова [`csview_trim_start`](../seq.lm2#L6080):**
 
 ```lm2
 seq\stc\csview_trim_start(input_sv)
@@ -2962,16 +3138,18 @@ seq\stc\csview_trim_start(input_sv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `u8pos` | `c.isize` | — |
+| `sv` | `csview` | — |
+| `u8pos` | `isize` | — |
+
+**Тип результата LMX:** `csview_iter`.
 
 ```c
 csview_iter csview_u8_at ( csview sv , isize u8pos )
 ```
 
-**Native result:** `csview_iter`.
+**Нативный результат:** `csview_iter`.
 
-**Форма вызова [`csview_u8_at`](../seq.lm2#L5389):**
+**Форма вызова [`csview_u8_at`](../seq.lm2#L6476):**
 
 ```lm2
 seq\stc\csview_u8_at(input_sv input_u8pos)
@@ -2991,9 +3169,11 @@ seq\stc\csview_u8_at(input_sv input_u8pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `u8pos` | `c.isize` | — |
-| `u8len` | `c.isize` | — |
+| `str` | `const_char_ptr` | — |
+| `u8pos` | `isize` | — |
+| `u8len` | `isize` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 STC_INLINE csview csview_u8_from ( const char * str , isize u8pos , isize u8len )
@@ -3001,9 +3181,9 @@ STC_INLINE csview csview_u8_from ( const char * str , isize u8pos , isize u8len 
 
 utf8
 
-**Native result:** `STC_INLINE csview`.
+**Нативный результат:** `STC_INLINE csview`.
 
-**Форма вызова [`csview_u8_from`](../seq.lm2#L5590):**
+**Форма вызова [`csview_u8_from`](../seq.lm2#L6326):**
 
 ```lm2
 seq\stc\csview_u8_from(input_str input_u8pos input_u8len)
@@ -3021,15 +3201,17 @@ seq\stc\csview_u8_from(input_str input_u8pos input_u8len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
+| `sv` | `csview` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 STC_INLINE isize csview_u8_size ( csview sv )
 ```
 
-**Native result:** `STC_INLINE isize`.
+**Нативный результат:** `STC_INLINE isize`.
 
-**Форма вызова [`csview_u8_size`](../seq.lm2#L4995):**
+**Форма вызова [`csview_u8_size`](../seq.lm2#L6123):**
 
 ```lm2
 seq\stc\csview_u8_size(input_sv)
@@ -3049,17 +3231,19 @@ seq\stc\csview_u8_size(input_sv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `u8pos` | `c.isize` | — |
-| `u8len` | `c.isize` | — |
+| `sv` | `csview` | — |
+| `u8pos` | `isize` | — |
+| `u8len` | `isize` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 csview csview_u8_subview ( csview sv , isize u8pos , isize u8len )
 ```
 
-**Native result:** `csview`.
+**Нативный результат:** `csview`.
 
-**Форма вызова [`csview_u8_subview`](../seq.lm2#L5442):**
+**Форма вызова [`csview_u8_subview`](../seq.lm2#L6529):**
 
 ```lm2
 seq\stc\csview_u8_subview(input_sv input_u8pos input_u8len)
@@ -3079,16 +3263,18 @@ seq\stc\csview_u8_subview(input_sv input_u8pos input_u8len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `u8len` | `c.isize` | — |
+| `sv` | `csview` | — |
+| `u8len` | `isize` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 csview csview_u8_tail ( csview sv , isize u8len )
 ```
 
-**Native result:** `csview`.
+**Нативный результат:** `csview`.
 
-**Форма вызова [`csview_u8_tail`](../seq.lm2#L5378):**
+**Форма вызова [`csview_u8_tail`](../seq.lm2#L6465):**
 
 ```lm2
 seq\stc\csview_u8_tail(input_sv input_u8len)
@@ -3108,15 +3294,17 @@ seq\stc\csview_u8_tail(input_sv input_u8len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.csview` | — |
+| `sv` | `csview` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_u8_valid ( csview sv )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`csview_u8_valid`](../seq.lm2#L4981):**
+**Форма вызова [`csview_u8_valid`](../seq.lm2#L6137):**
 
 ```lm2
 seq\stc\csview_u8_valid(input_sv)
@@ -3136,16 +3324,18 @@ seq\stc\csview_u8_valid(input_sv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `n` | `c.isize` | — |
+| `str` | `const_char_ptr` | — |
+| `n` | `isize` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 STC_INLINE csview csview_with_n ( const char * str , isize n )
 ```
 
-**Native result:** `STC_INLINE csview`.
+**Нативный результат:** `STC_INLINE csview`.
 
-**Форма вызова [`csview_with_n`](../seq.lm2#L5575):**
+**Форма вызова [`csview_with_n`](../seq.lm2#L6295):**
 
 ```lm2
 seq\stc\csview_with_n(input_str input_n)
@@ -3165,16 +3355,18 @@ seq\stc\csview_with_n(input_str input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `c.zsview_iter` | — |
-| `u8pos` | `c.isize` | — |
+| `it` | `zsview_iter` | — |
+| `u8pos` | `isize` | — |
+
+**Тип результата LMX:** `zsview_iter`.
 
 ```c
 STC_INLINE zsview_iter zsview_advance ( zsview_iter it , isize u8pos )
 ```
 
-**Native result:** `STC_INLINE zsview_iter`.
+**Нативный результат:** `STC_INLINE zsview_iter`.
 
-**Форма вызова [`zsview_advance`](../seq.lm2#L5940):**
+**Форма вызова [`zsview_advance`](../seq.lm2#L7033):**
 
 ```lm2
 seq\stc\zsview_advance(input_it input_u8pos)
@@ -3194,7 +3386,9 @@ seq\stc\zsview_advance(input_it input_u8pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `self` | `@const_zsview` | — |
+
+**Тип результата LMX:** `zsview_iter`.
 
 ```c
 STC_INLINE zsview_iter zsview_begin ( const zsview * self )
@@ -3202,9 +3396,9 @@ STC_INLINE zsview_iter zsview_begin ( const zsview * self )
 
 iterator utf8
 
-**Native result:** `STC_INLINE zsview_iter`.
+**Нативный результат:** `STC_INLINE zsview_iter`.
 
-**Форма вызова [`zsview_begin`](../seq.lm2#L5173):**
+**Форма вызова [`zsview_begin`](../seq.lm2#L7229):**
 
 ```lm2
 seq\stc\zsview_begin(input_self)
@@ -3222,15 +3416,15 @@ seq\stc\zsview_begin(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.zsview` | — |
+| `self` | `@zsview` | — |
 
 ```c
 STC_INLINE void zsview_clear ( zsview * self )
 ```
 
-**Native result:** `STC_INLINE void`.
+**Нативный результат:** `STC_INLINE void`.
 
-**Форма вызова [`zsview_clear`](../seq.lm2#L6329):**
+**Форма вызова [`zsview_clear`](../seq.lm2#L7355):**
 
 ```lm2
 seq\stc\zsview_clear(input_self)
@@ -3250,16 +3444,18 @@ seq\stc\zsview_clear(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
-| `y` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `x` | `@const_zsview` | — |
+| `y` | `@const_zsview` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STC_INLINE int zsview_cmp ( const zsview * x , const zsview * y )
 ```
 
-**Native result:** `STC_INLINE int`.
+**Нативный результат:** `STC_INLINE int`.
 
-**Форма вызова [`zsview_cmp`](../seq.lm2#L5216):**
+**Форма вызова [`zsview_cmp`](../seq.lm2#L7245):**
 
 ```lm2
 seq\stc\zsview_cmp(input_x input_y)
@@ -3279,16 +3475,18 @@ seq\stc\zsview_cmp(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_contains ( zsview zs , const char * str )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`zsview_contains`](../seq.lm2#L5891):**
+**Форма вызова [`zsview_contains`](../seq.lm2#L6900):**
 
 ```lm2
 seq\stc\zsview_contains(input_zs input_str)
@@ -3308,15 +3506,17 @@ seq\stc\zsview_contains(input_zs input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `self` | `@const_zsview` | — |
+
+**Тип результата LMX:** `zsview_iter`.
 
 ```c
 STC_INLINE zsview_iter zsview_end ( const zsview * self )
 ```
 
-**Native result:** `STC_INLINE zsview_iter`.
+**Нативный результат:** `STC_INLINE zsview_iter`.
 
-**Форма вызова [`zsview_end`](../seq.lm2#L5178):**
+**Форма вызова [`zsview_end`](../seq.lm2#L7234):**
 
 ```lm2
 seq\stc\zsview_end(input_self)
@@ -3336,16 +3536,18 @@ seq\stc\zsview_end(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_ends_with ( zsview zs , const char * str )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`zsview_ends_with`](../seq.lm2#L5897):**
+**Форма вызова [`zsview_ends_with`](../seq.lm2#L6906):**
 
 ```lm2
 seq\stc\zsview_ends_with(input_zs input_str)
@@ -3365,16 +3567,18 @@ seq\stc\zsview_ends_with(input_zs input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
-| `y` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `x` | `@const_zsview` | — |
+| `y` | `@const_zsview` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_eq ( const zsview * x , const zsview * y )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`zsview_eq`](../seq.lm2#L5199):**
+**Форма вызова [`zsview_eq`](../seq.lm2#L7262):**
 
 ```lm2
 seq\stc\zsview_eq(input_x input_y)
@@ -3394,16 +3598,18 @@ seq\stc\zsview_eq(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_equals ( zsview zs , const char * str )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`zsview_equals`](../seq.lm2#L5903):**
+**Форма вызова [`zsview_equals`](../seq.lm2#L6912):**
 
 ```lm2
 seq\stc\zsview_equals(input_zs input_str)
@@ -3423,16 +3629,18 @@ seq\stc\zsview_equals(input_zs input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `search` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `search` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 STC_INLINE isize zsview_find ( zsview zs , const char * search )
 ```
 
-**Native result:** `STC_INLINE isize`.
+**Нативный результат:** `STC_INLINE isize`.
 
-**Форма вызова [`zsview_find`](../seq.lm2#L5880):**
+**Форма вызова [`zsview_find`](../seq.lm2#L6889):**
 
 ```lm2
 seq\stc\zsview_find(input_zs input_search)
@@ -3452,7 +3660,9 @@ seq\stc\zsview_find(input_zs input_search)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `zsview`.
 
 ```c
 STC_INLINE zsview zsview_from ( const char * str )
@@ -3460,9 +3670,9 @@ STC_INLINE zsview zsview_from ( const char * str )
 
 zsview — это строковое представление с нулевым завершением.
 
-**Native result:** `STC_INLINE zsview`.
+**Нативный результат:** `STC_INLINE zsview`.
 
-**Форма вызова [`zsview_from`](../seq.lm2#L5082):**
+**Форма вызова [`zsview_from`](../seq.lm2#L5900):**
 
 ```lm2
 seq\stc\zsview_from(input_str)
@@ -3480,16 +3690,18 @@ seq\stc\zsview_from(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `pos` | `c.isize` | — |
+| `zs` | `zsview` | — |
+| `pos` | `isize` | — |
+
+**Тип результата LMX:** `zsview`.
 
 ```c
 STC_INLINE zsview zsview_from_pos ( zsview zs , isize pos )
 ```
 
-**Native result:** `STC_INLINE zsview`.
+**Нативный результат:** `STC_INLINE zsview`.
 
-**Форма вызова [`zsview_from_pos`](../seq.lm2#L5807):**
+**Форма вызова [`zsview_from_pos`](../seq.lm2#L6960):**
 
 ```lm2
 seq\stc\zsview_from_pos(input_zs input_pos)
@@ -3509,7 +3721,9 @@ seq\stc\zsview_from_pos(input_zs input_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `self` | `@const_zsview` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 STC_INLINE size_t zsview_hash ( const zsview * self )
@@ -3517,9 +3731,9 @@ STC_INLINE size_t zsview_hash ( const zsview * self )
 
 ---- Вспомогательные function контейнера ----
 
-**Native result:** `STC_INLINE size_t`.
+**Нативный результат:** `STC_INLINE size_t`.
 
-**Форма вызова [`zsview_hash`](../seq.lm2#L5188):**
+**Форма вызова [`zsview_hash`](../seq.lm2#L7219):**
 
 ```lm2
 seq\stc\zsview_hash(input_self)
@@ -3537,16 +3751,18 @@ seq\stc\zsview_hash(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
-| `y` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `x` | `@const_zsview` | — |
+| `y` | `@const_zsview` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STC_INLINE int zsview_icmp ( const zsview * x , const zsview * y )
 ```
 
-**Native result:** `STC_INLINE int`.
+**Нативный результат:** `STC_INLINE int`.
 
-**Форма вызова [`zsview_icmp`](../seq.lm2#L5222):**
+**Форма вызова [`zsview_icmp`](../seq.lm2#L7251):**
 
 ```lm2
 seq\stc\zsview_icmp(input_x input_y)
@@ -3566,16 +3782,18 @@ seq\stc\zsview_icmp(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_iends_with ( zsview zs , const char * str )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`zsview_iends_with`](../seq.lm2#L5909):**
+**Форма вызова [`zsview_iends_with`](../seq.lm2#L6918):**
 
 ```lm2
 seq\stc\zsview_iends_with(input_zs input_str)
@@ -3595,16 +3813,18 @@ seq\stc\zsview_iends_with(input_zs input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
-| `y` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `x` | `@const_zsview` | — |
+| `y` | `@const_zsview` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_ieq ( const zsview * x , const zsview * y )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`zsview_ieq`](../seq.lm2#L5205):**
+**Форма вызова [`zsview_ieq`](../seq.lm2#L7268):**
 
 ```lm2
 seq\stc\zsview_ieq(input_x input_y)
@@ -3624,8 +3844,10 @@ seq\stc\zsview_ieq(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_iequals ( zsview zs , const char * str )
@@ -3633,9 +3855,9 @@ STC_INLINE bool zsview_iequals ( zsview zs , const char * str )
 
 ---- регистронезависимо ----
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`zsview_iequals`](../seq.lm2#L5916):**
+**Форма вызова [`zsview_iequals`](../seq.lm2#L6925):**
 
 ```lm2
 seq\stc\zsview_iequals(input_zs input_str)
@@ -3653,15 +3875,17 @@ seq\stc\zsview_iequals(input_zs input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
+| `zs` | `zsview` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_is_empty ( zsview zs )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`zsview_is_empty`](../seq.lm2#L5309):**
+**Форма вызова [`zsview_is_empty`](../seq.lm2#L7484):**
 
 ```lm2
 seq\stc\zsview_is_empty(input_zs)
@@ -3681,16 +3905,18 @@ seq\stc\zsview_is_empty(input_zs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_istarts_with ( zsview zs , const char * str )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`zsview_istarts_with`](../seq.lm2#L5922):**
+**Форма вызова [`zsview_istarts_with`](../seq.lm2#L6931):**
 
 ```lm2
 seq\stc\zsview_istarts_with(input_zs input_str)
@@ -3710,15 +3936,15 @@ seq\stc\zsview_istarts_with(input_zs input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `@c.zsview_iter` | — |
+| `it` | `@zsview_iter` | — |
 
 ```c
 STC_INLINE void zsview_next ( zsview_iter * it )
 ```
 
-**Native result:** `STC_INLINE void`.
+**Нативный результат:** `STC_INLINE void`.
 
-**Форма вызова [`zsview_next`](../seq.lm2#L6338):**
+**Форма вызова [`zsview_next`](../seq.lm2#L7364):**
 
 ```lm2
 seq\stc\zsview_next(input_it)
@@ -3738,15 +3964,17 @@ seq\stc\zsview_next(input_it)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
+| `zs` | `zsview` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 STC_INLINE isize zsview_size ( zsview zs )
 ```
 
-**Native result:** `STC_INLINE isize`.
+**Нативный результат:** `STC_INLINE isize`.
 
-**Форма вызова [`zsview_size`](../seq.lm2#L5332):**
+**Форма вызова [`zsview_size`](../seq.lm2#L7470):**
 
 ```lm2
 seq\stc\zsview_size(input_zs)
@@ -3766,16 +3994,18 @@ seq\stc\zsview_size(input_zs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_starts_with ( zsview zs , const char * str )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`zsview_starts_with`](../seq.lm2#L5928):**
+**Форма вызова [`zsview_starts_with`](../seq.lm2#L6937):**
 
 ```lm2
 seq\stc\zsview_starts_with(input_zs input_str)
@@ -3795,17 +4025,19 @@ seq\stc\zsview_starts_with(input_zs input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `pos` | `c.isize` | — |
-| `len` | `c.isize` | — |
+| `zs` | `zsview` | — |
+| `pos` | `isize` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 STC_INLINE csview zsview_subview ( zsview zs , isize pos , isize len )
 ```
 
-**Native result:** `STC_INLINE csview`.
+**Нативный результат:** `STC_INLINE csview`.
 
-**Форма вызова [`zsview_subview`](../seq.lm2#L5855):**
+**Форма вызова [`zsview_subview`](../seq.lm2#L7008):**
 
 ```lm2
 seq\stc\zsview_subview(input_zs input_pos input_len)
@@ -3825,15 +4057,17 @@ seq\stc\zsview_subview(input_zs input_pos input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
+| `zs` | `zsview` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 STC_INLINE csview zsview_sv ( zsview zs )
 ```
 
-**Native result:** `STC_INLINE csview`.
+**Нативный результат:** `STC_INLINE csview`.
 
-**Форма вызова [`zsview_sv`](../seq.lm2#L5323):**
+**Форма вызова [`zsview_sv`](../seq.lm2#L7461):**
 
 ```lm2
 seq\stc\zsview_sv(input_zs)
@@ -3853,16 +4087,18 @@ seq\stc\zsview_sv(input_zs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `len` | `c.isize` | — |
+| `zs` | `zsview` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `zsview`.
 
 ```c
 STC_INLINE zsview zsview_tail ( zsview zs , isize len )
 ```
 
-**Native result:** `STC_INLINE zsview`.
+**Нативный результат:** `STC_INLINE zsview`.
 
-**Форма вызова [`zsview_tail`](../seq.lm2#L5796):**
+**Форма вызова [`zsview_tail`](../seq.lm2#L6949):**
 
 ```lm2
 seq\stc\zsview_tail(input_zs input_len)
@@ -3882,16 +4118,18 @@ seq\stc\zsview_tail(input_zs input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `u8pos` | `c.isize` | — |
+| `zs` | `zsview` | — |
+| `u8pos` | `isize` | — |
+
+**Тип результата LMX:** `zsview_iter`.
 
 ```c
 STC_INLINE zsview_iter zsview_u8_at ( zsview zs , isize u8pos )
 ```
 
-**Native result:** `STC_INLINE zsview_iter`.
+**Нативный результат:** `STC_INLINE zsview_iter`.
 
-**Форма вызова [`zsview_u8_at`](../seq.lm2#L5841):**
+**Форма вызова [`zsview_u8_at`](../seq.lm2#L6994):**
 
 ```lm2
 seq\stc\zsview_u8_at(input_zs input_u8pos)
@@ -3911,8 +4149,10 @@ seq\stc\zsview_u8_at(input_zs input_u8pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `u8pos` | `c.isize` | — |
+| `zs` | `zsview` | — |
+| `u8pos` | `isize` | — |
+
+**Тип результата LMX:** `zsview`.
 
 ```c
 STC_INLINE zsview zsview_u8_from_pos ( zsview zs , isize u8pos )
@@ -3920,9 +4160,9 @@ STC_INLINE zsview zsview_u8_from_pos ( zsview zs , isize u8pos )
 
 utf8
 
-**Native result:** `STC_INLINE zsview`.
+**Нативный результат:** `STC_INLINE zsview`.
 
-**Форма вызова [`zsview_u8_from_pos`](../seq.lm2#L5830):**
+**Форма вызова [`zsview_u8_from_pos`](../seq.lm2#L6983):**
 
 ```lm2
 seq\stc\zsview_u8_from_pos(input_zs input_u8pos)
@@ -3940,15 +4180,17 @@ seq\stc\zsview_u8_from_pos(input_zs input_u8pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
+| `zs` | `zsview` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 STC_INLINE isize zsview_u8_size ( zsview zs )
 ```
 
-**Native result:** `STC_INLINE isize`.
+**Нативный результат:** `STC_INLINE isize`.
 
-**Форма вызова [`zsview_u8_size`](../seq.lm2#L5337):**
+**Форма вызова [`zsview_u8_size`](../seq.lm2#L7475):**
 
 ```lm2
 seq\stc\zsview_u8_size(input_zs)
@@ -3968,17 +4210,19 @@ seq\stc\zsview_u8_size(input_zs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `u8pos` | `c.isize` | — |
-| `u8len` | `c.isize` | — |
+| `zs` | `zsview` | — |
+| `u8pos` | `isize` | — |
+| `u8len` | `isize` | — |
+
+**Тип результата LMX:** `csview`.
 
 ```c
 STC_INLINE csview zsview_u8_subview ( zsview zs , isize u8pos , isize u8len )
 ```
 
-**Native result:** `STC_INLINE csview`.
+**Нативный результат:** `STC_INLINE csview`.
 
-**Форма вызова [`zsview_u8_subview`](../seq.lm2#L5868):**
+**Форма вызова [`zsview_u8_subview`](../seq.lm2#L7021):**
 
 ```lm2
 seq\stc\zsview_u8_subview(input_zs input_u8pos input_u8len)
@@ -3998,16 +4242,18 @@ seq\stc\zsview_u8_subview(input_zs input_u8pos input_u8len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `u8len` | `c.isize` | — |
+| `zs` | `zsview` | — |
+| `u8len` | `isize` | — |
+
+**Тип результата LMX:** `zsview`.
 
 ```c
 STC_INLINE zsview zsview_u8_tail ( zsview zs , isize u8len )
 ```
 
-**Native result:** `STC_INLINE zsview`.
+**Нативный результат:** `STC_INLINE zsview`.
 
-**Форма вызова [`zsview_u8_tail`](../seq.lm2#L5818):**
+**Форма вызова [`zsview_u8_tail`](../seq.lm2#L6971):**
 
 ```lm2
 seq\stc\zsview_u8_tail(input_zs input_u8len)
@@ -4027,15 +4273,17 @@ seq\stc\zsview_u8_tail(input_zs input_u8len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zs` | `c.zsview` | — |
+| `zs` | `zsview` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_u8_valid ( zsview zs )
 ```
 
-**Native result:** `STC_INLINE bool`.
+**Нативный результат:** `STC_INLINE bool`.
 
-**Форма вызова [`zsview_u8_valid`](../seq.lm2#L5314):**
+**Форма вызова [`zsview_u8_valid`](../seq.lm2#L7489):**
 
 ```lm2
 seq\stc\zsview_u8_valid(input_zs)

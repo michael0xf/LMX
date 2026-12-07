@@ -4,6 +4,7 @@ C99Help_systems_microtar:
     []char: component "systems:microtar"
     []char: revision "2026-12-06"
     []char: adapterFile "archive.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/systems_microtar.lmx"
     []char: methodGuide "help/systems_microtar.md#method-capi_77ed8f2eca2347c3"
     Brief:
@@ -45,8 +46,8 @@ C99Help_systems_microtar:
     ---
     Examples:
         usage:
-            @c.mtar_t: tar
-            @c.mtar_header_t: h
+            @archive\microtar\mtar_t: tar
+            @archive\microtar\mtar_header_t: h
             return: int
             run:
                 return: archive\mtar_read_header(tar h)
@@ -59,12 +60,12 @@ C99Help_systems_microtar:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Read an all-zero TAR header block and distinguish normal end-of-archive from a data header."
         behavior:
-            @c.mtar_t: tar
-            @c.mtar_header_t: h
+            @archive\microtar\mtar_t: tar
+            @archive\microtar\mtar_header_t: h
             return: int
             check:
-                @c.mtar_t: input00_00 tar
-                @c.mtar_header_t: input00_01 h
+                @archive\microtar\mtar_t: input00_00 tar
+                @archive\microtar\mtar_header_t: input00_01 h
                 int: actual00 C99Help_systems_microtar\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-7)
                     return: 0

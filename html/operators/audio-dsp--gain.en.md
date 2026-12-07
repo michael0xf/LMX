@@ -12,7 +12,7 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L3835) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4616) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 <a id="purpose-gain"></a>
 ## Gain and automatic gain control
@@ -30,11 +30,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 | `_rssi`, `_thresh` | RSSI and squelch threshold in dB. |
 | `_timeout` | Sample count before the squelch timeout. |
 
-- [`audio\dsp\agc_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L3844)
+- [`audio\dsp\agc_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4636)
 
   Copy object including all internal objects and state
 
-  **Call shape [`agc_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L3844):**
+  **Call shape [`agc_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4636):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_copy(input__q)
@@ -46,11 +46,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9ca5f54760385aab).
 
-- [`audio\dsp\agc_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29489)
+- [`audio\dsp\agc_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29064)
 
   Create automatic gain control object.
 
-  **Call shape [`agc_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29489):**
+  **Call shape [`agc_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29064):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_create()
@@ -62,11 +62,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_40b8c998b630a923).
 
-- [`audio\dsp\agc_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L3895)
+- [`audio\dsp\agc_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4694)
 
   Destroy object, freeing all internally-allocated memory.
 
-  **Call shape [`agc_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L3895):**
+  **Call shape [`agc_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4694):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_destroy(input__q)
@@ -78,11 +78,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_11e6ab65d53b29ff).
 
-- [`audio\dsp\agc_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12016)
+- [`audio\dsp\agc_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10772)
 
   Execute automatic gain control on an single input sample
 
-  **Call shape [`agc_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12016):**
+  **Call shape [`agc_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10772):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_execute(input__q input__x input__y)
@@ -94,11 +94,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_85e6fd8b2f54beaf).
 
-- [`audio\dsp\agc_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12125)
+- [`audio\dsp\agc_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10805)
 
   Execute automatic gain control on block of samples pointed to by _x and store the result in the array of the same length _y.
 
-  **Call shape [`agc_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12125):**
+  **Call shape [`agc_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10805):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_execute_block(input__q input__x input__n input__y)
@@ -110,11 +110,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9a05cad31cc69bc2).
 
-- [`audio\dsp\agc_crcf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L3854)
+- [`audio\dsp\agc_crcf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L4647)
 
   Get the agc object's loop filter bandwidth.
 
-  **Call shape [`agc_crcf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L3854):**
+  **Call shape [`agc_crcf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L4647):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_get_bandwidth(input__q)
@@ -126,11 +126,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_df1fb95fb188e1e6).
 
-- [`audio\dsp\agc_crcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L3860)
+- [`audio\dsp\agc_crcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L4654)
 
   Get the gain value currently being applied to the input signal (linear).
 
-  **Call shape [`agc_crcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L3860):**
+  **Call shape [`agc_crcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L4654):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_get_gain(input__q)
@@ -142,11 +142,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5f768fc4ff0ebaec).
 
-- [`audio\dsp\agc_crcf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L3867)
+- [`audio\dsp\agc_crcf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L4662)
 
   Get the agc object's estimated received signal strength indication (RSSI) on the input signal. This is similar to getting the signal level (above), but returns the result in dB rather than on a linear scale.
 
-  **Call shape [`agc_crcf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L3867):**
+  **Call shape [`agc_crcf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L4662):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_get_rssi(input__q)
@@ -158,11 +158,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f8997eba977e187f).
 
-- [`audio\dsp\agc_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L3873)
+- [`audio\dsp\agc_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L4669)
 
   Get the output scaling applied to each sample (linear).
 
-  **Call shape [`agc_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L3873):**
+  **Call shape [`agc_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L4669):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_get_scale(input__q)
@@ -174,11 +174,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c1f9906791e0610c).
 
-- [`audio\dsp\agc_crcf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L3879)
+- [`audio\dsp\agc_crcf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L4676)
 
   Get the input signal's estimated energy level, relative to unity. The result is a linear value.
 
-  **Call shape [`agc_crcf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L3879):**
+  **Call shape [`agc_crcf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L4676):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_get_signal_level(input__q)
@@ -190,11 +190,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_27f309d936d2560d).
 
-- [`audio\dsp\agc_crcf_init`](../../docs/core_catalog/bindings/audio.lm2#L12107)
+- [`audio\dsp\agc_crcf_init`](../../docs/core_catalog/bindings/audio.lm2#L10787)
 
   Estimate signal level and initialize internal gain on an input array.
 
-  **Call shape [`agc_crcf_init`](../../docs/core_catalog/bindings/audio.lm2#L12107):**
+  **Call shape [`agc_crcf_init`](../../docs/core_catalog/bindings/audio.lm2#L10787):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_init(input__q input__x input__n)
@@ -206,11 +206,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2c15cd95a849daef).
 
-- [`audio\dsp\agc_crcf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L3901)
+- [`audio\dsp\agc_crcf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L4701)
 
   Get lock state of agc object
 
-  **Call shape [`agc_crcf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L3901):**
+  **Call shape [`agc_crcf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L4701):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_is_locked(input__q)
@@ -222,11 +222,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bb1c2ddb97c57bc3).
 
-- [`audio\dsp\agc_crcf_lock`](../../docs/core_catalog/bindings/audio.lm2#L3909)
+- [`audio\dsp\agc_crcf_lock`](../../docs/core_catalog/bindings/audio.lm2#L4710)
 
   Lock agc object. When locked, the agc object still makes an estimate of the signal level, but the gain setting is fixed and does not change. This is useful for providing coarse input signal level correction and quickly detecting a packet burst but not distorting signals with amplitude variation due to modulation.
 
-  **Call shape [`agc_crcf_lock`](../../docs/core_catalog/bindings/audio.lm2#L3909):**
+  **Call shape [`agc_crcf_lock`](../../docs/core_catalog/bindings/audio.lm2#L4710):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_lock(input__q)
@@ -238,11 +238,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5f2124a74db8a01).
 
-- [`audio\dsp\agc_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L3916)
+- [`audio\dsp\agc_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L4718)
 
   Print object properties to stdout, including received signal strength indication (RSSI), loop bandwidth, lock status, and squelch status.
 
-  **Call shape [`agc_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L3916):**
+  **Call shape [`agc_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L4718):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_print(input__q)
@@ -254,11 +254,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_86bdfebf23e2c25c).
 
-- [`audio\dsp\agc_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L3924)
+- [`audio\dsp\agc_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4727)
 
   Reset internal state of agc object, including gain estimate, input signal level estimate, lock status, and squelch mode If the squelch mode is disabled, it stays disabled, but all enabled modes (e.g. LIQUID_AGC_SQUELCH_TIMEOUT) resets to just LIQUID_AGC_SQUELCH_ENABLED.
 
-  **Call shape [`agc_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L3924):**
+  **Call shape [`agc_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4727):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_reset(input__q)
@@ -270,11 +270,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5ec3c20db2188275).
 
-- [`audio\dsp\agc_crcf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L12029)
+- [`audio\dsp\agc_crcf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L10694)
 
   Set loop filter bandwidth: attack/release time.
 
-  **Call shape [`agc_crcf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L12029):**
+  **Call shape [`agc_crcf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L10694):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_set_bandwidth(input__q input__bt)
@@ -286,11 +286,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_01ebd02dde14d98b).
 
-- [`audio\dsp\agc_crcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L12041)
+- [`audio\dsp\agc_crcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L10706)
 
   Set the agc object's internal gain by specifying an explicit linear value.
 
-  **Call shape [`agc_crcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L12041):**
+  **Call shape [`agc_crcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L10706):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_set_gain(input__q input__gain)
@@ -302,11 +302,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8e3603bfc0069e58).
 
-- [`audio\dsp\agc_crcf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L12054)
+- [`audio\dsp\agc_crcf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L10719)
 
   Set the agc object's estimated received signal strength indication (RSSI) on the input signal by specifying an explicit value in dB.
 
-  **Call shape [`agc_crcf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L12054):**
+  **Call shape [`agc_crcf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L10719):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_set_rssi(input__q input__rssi)
@@ -318,11 +318,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_20f7f6ede1f05376).
 
-- [`audio\dsp\agc_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12067)
+- [`audio\dsp\agc_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10732)
 
   Set the agc object's output scaling (linear). Note that this does affect the response of the AGC. _gain : gain to apply to input signal, _gain > 0
 
-  **Call shape [`agc_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12067):**
+  **Call shape [`agc_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10732):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_set_scale(input__q input__scale)
@@ -334,11 +334,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5adbf072f03bc616).
 
-- [`audio\dsp\agc_crcf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L12092)
+- [`audio\dsp\agc_crcf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L10757)
 
   Set the agc object's estimate of the input signal by specifying an explicit linear value. This is useful for initializing the agc object with a preliminary estimate of the signal level to help gain convergence.
 
-  **Call shape [`agc_crcf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L12092):**
+  **Call shape [`agc_crcf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L10757):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_set_signal_level(input__q input__x2)
@@ -350,11 +350,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c43d94fced8c2486).
 
-- [`audio\dsp\agc_crcf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L3930)
+- [`audio\dsp\agc_crcf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L4734)
 
   Disable squelch mode.
 
-  **Call shape [`agc_crcf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L3930):**
+  **Call shape [`agc_crcf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L4734):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_squelch_disable(input__q)
@@ -366,11 +366,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_063c2255aa873812).
 
-- [`audio\dsp\agc_crcf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L3936)
+- [`audio\dsp\agc_crcf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L4741)
 
   Enable squelch mode.
 
-  **Call shape [`agc_crcf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L3936):**
+  **Call shape [`agc_crcf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L4741):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_squelch_enable(input__q)
@@ -382,11 +382,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3e0ef05e99043dfe).
 
-- [`audio\dsp\agc_crcf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L3942)
+- [`audio\dsp\agc_crcf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L4748)
 
   Get squelch status (e.g. LIQUID_AGC_SQUELCH_TIMEOUT)
 
-  **Call shape [`agc_crcf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L3942):**
+  **Call shape [`agc_crcf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L4748):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_squelch_get_status(input__q)
@@ -398,11 +398,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_96a39eb96a164f91).
 
-- [`audio\dsp\agc_crcf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L3885)
+- [`audio\dsp\agc_crcf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L4683)
 
   Get squelch threshold (value in dB)
 
-  **Call shape [`agc_crcf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L3885):**
+  **Call shape [`agc_crcf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L4683):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_squelch_get_threshold(input__q)
@@ -414,11 +414,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a3b9d64fe31821b9).
 
-- [`audio\dsp\agc_crcf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L3964)
+- [`audio\dsp\agc_crcf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L4773)
 
   Get squelch timeout (number of samples)
 
-  **Call shape [`agc_crcf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L3964):**
+  **Call shape [`agc_crcf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L4773):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_squelch_get_timeout(input__q)
@@ -430,11 +430,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ef1fd705c3d6ff35).
 
-- [`audio\dsp\agc_crcf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L3948)
+- [`audio\dsp\agc_crcf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L4755)
 
   Return flag indicating if squelch is enabled or not.
 
-  **Call shape [`agc_crcf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L3948):**
+  **Call shape [`agc_crcf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L4755):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_squelch_is_enabled(input__q)
@@ -446,11 +446,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ee2544981259552e).
 
-- [`audio\dsp\agc_crcf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L12079)
+- [`audio\dsp\agc_crcf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L10744)
 
   Set threshold for enabling/disabling squelch.
 
-  **Call shape [`agc_crcf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L12079):**
+  **Call shape [`agc_crcf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L10744):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_squelch_set_threshold(input__q input__thresh)
@@ -462,11 +462,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1e5ba5ce25e252e0).
 
-- [`audio\dsp\agc_crcf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L12138)
+- [`audio\dsp\agc_crcf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L10818)
 
   Set timeout before enabling squelch.
 
-  **Call shape [`agc_crcf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L12138):**
+  **Call shape [`agc_crcf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L10818):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_squelch_set_timeout(input__q input__timeout)
@@ -478,11 +478,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_20bd48464f866837).
 
-- [`audio\dsp\agc_crcf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L3954)
+- [`audio\dsp\agc_crcf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L4762)
 
   Unlock agc object, and allow amplitude correction to resume.
 
-  **Call shape [`agc_crcf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L3954):**
+  **Call shape [`agc_crcf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L4762):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_crcf_unlock(input__q)
@@ -494,11 +494,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ac92c8c2b6c8b15a).
 
-- [`audio\dsp\agc_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L3975)
+- [`audio\dsp\agc_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4795)
 
   Copy object including all internal objects and state
 
-  **Call shape [`agc_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L3975):**
+  **Call shape [`agc_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4795):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_copy(input__q)
@@ -510,11 +510,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_392c44362f3118b2).
 
-- [`audio\dsp\agc_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L29498)
+- [`audio\dsp\agc_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L29073)
 
   Create automatic gain control object.
 
-  **Call shape [`agc_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L29498):**
+  **Call shape [`agc_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L29073):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_create()
@@ -526,11 +526,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_67b76d002ef4dc5b).
 
-- [`audio\dsp\agc_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4026)
+- [`audio\dsp\agc_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4853)
 
   Destroy object, freeing all internally-allocated memory.
 
-  **Call shape [`agc_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4026):**
+  **Call shape [`agc_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4853):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_destroy(input__q)
@@ -542,11 +542,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9bd657efed8f0b6b).
 
-- [`audio\dsp\agc_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12229)
+- [`audio\dsp\agc_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10909)
 
   Execute automatic gain control on an single input sample
 
-  **Call shape [`agc_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12229):**
+  **Call shape [`agc_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10909):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_execute(input__q input__x input__y)
@@ -558,11 +558,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_777e1a4b14159a51).
 
-- [`audio\dsp\agc_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12262)
+- [`audio\dsp\agc_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10942)
 
   Execute automatic gain control on block of samples pointed to by _x and store the result in the array of the same length _y.
 
-  **Call shape [`agc_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12262):**
+  **Call shape [`agc_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10942):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_execute_block(input__q input__x input__n input__y)
@@ -574,11 +574,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9fa00595c4b82095).
 
-- [`audio\dsp\agc_rrrf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L3985)
+- [`audio\dsp\agc_rrrf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L4806)
 
   Get the agc object's loop filter bandwidth.
 
-  **Call shape [`agc_rrrf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L3985):**
+  **Call shape [`agc_rrrf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L4806):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_get_bandwidth(input__q)
@@ -590,11 +590,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a9973611e945840e).
 
-- [`audio\dsp\agc_rrrf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L3991)
+- [`audio\dsp\agc_rrrf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L4813)
 
   Get the gain value currently being applied to the input signal (linear).
 
-  **Call shape [`agc_rrrf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L3991):**
+  **Call shape [`agc_rrrf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L4813):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_get_gain(input__q)
@@ -606,11 +606,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f8b2a7b291e4d852).
 
-- [`audio\dsp\agc_rrrf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L3998)
+- [`audio\dsp\agc_rrrf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L4821)
 
   Get the agc object's estimated received signal strength indication (RSSI) on the input signal. This is similar to getting the signal level (above), but returns the result in dB rather than on a linear scale.
 
-  **Call shape [`agc_rrrf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L3998):**
+  **Call shape [`agc_rrrf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L4821):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_get_rssi(input__q)
@@ -622,11 +622,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e0e9f57da12e033).
 
-- [`audio\dsp\agc_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L4004)
+- [`audio\dsp\agc_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L4828)
 
   Get the output scaling applied to each sample (linear).
 
-  **Call shape [`agc_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L4004):**
+  **Call shape [`agc_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L4828):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_get_scale(input__q)
@@ -638,11 +638,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2d45d3234ec90860).
 
-- [`audio\dsp\agc_rrrf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L4010)
+- [`audio\dsp\agc_rrrf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L4835)
 
   Get the input signal's estimated energy level, relative to unity. The result is a linear value.
 
-  **Call shape [`agc_rrrf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L4010):**
+  **Call shape [`agc_rrrf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L4835):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_get_signal_level(input__q)
@@ -654,11 +654,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a423c9fdfcdffed8).
 
-- [`audio\dsp\agc_rrrf_init`](../../docs/core_catalog/bindings/audio.lm2#L12244)
+- [`audio\dsp\agc_rrrf_init`](../../docs/core_catalog/bindings/audio.lm2#L10924)
 
   Estimate signal level and initialize internal gain on an input array.
 
-  **Call shape [`agc_rrrf_init`](../../docs/core_catalog/bindings/audio.lm2#L12244):**
+  **Call shape [`agc_rrrf_init`](../../docs/core_catalog/bindings/audio.lm2#L10924):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_init(input__q input__x input__n)
@@ -670,11 +670,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9af7e08852c96a5a).
 
-- [`audio\dsp\agc_rrrf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L4032)
+- [`audio\dsp\agc_rrrf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L4860)
 
   Get lock state of agc object
 
-  **Call shape [`agc_rrrf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L4032):**
+  **Call shape [`agc_rrrf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L4860):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_is_locked(input__q)
@@ -686,11 +686,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_14695f2f068ee4ad).
 
-- [`audio\dsp\agc_rrrf_lock`](../../docs/core_catalog/bindings/audio.lm2#L4040)
+- [`audio\dsp\agc_rrrf_lock`](../../docs/core_catalog/bindings/audio.lm2#L4869)
 
   Lock agc object. When locked, the agc object still makes an estimate of the signal level, but the gain setting is fixed and does not change. This is useful for providing coarse input signal level correction and quickly detecting a packet burst but not distorting signals with amplitude variation due to modulation.
 
-  **Call shape [`agc_rrrf_lock`](../../docs/core_catalog/bindings/audio.lm2#L4040):**
+  **Call shape [`agc_rrrf_lock`](../../docs/core_catalog/bindings/audio.lm2#L4869):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_lock(input__q)
@@ -702,11 +702,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dc10dcd24e93941d).
 
-- [`audio\dsp\agc_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L4047)
+- [`audio\dsp\agc_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L4877)
 
   Print object properties to stdout, including received signal strength indication (RSSI), loop bandwidth, lock status, and squelch status.
 
-  **Call shape [`agc_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L4047):**
+  **Call shape [`agc_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L4877):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_print(input__q)
@@ -718,11 +718,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e3dd8ec60d301727).
 
-- [`audio\dsp\agc_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4055)
+- [`audio\dsp\agc_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4886)
 
   Reset internal state of agc object, including gain estimate, input signal level estimate, lock status, and squelch mode If the squelch mode is disabled, it stays disabled, but all enabled modes (e.g. LIQUID_AGC_SQUELCH_TIMEOUT) resets to just LIQUID_AGC_SQUELCH_ENABLED.
 
-  **Call shape [`agc_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4055):**
+  **Call shape [`agc_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4886):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_reset(input__q)
@@ -734,11 +734,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ccf1e930300b6bb8).
 
-- [`audio\dsp\agc_rrrf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L12151)
+- [`audio\dsp\agc_rrrf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L10831)
 
   Set loop filter bandwidth: attack/release time.
 
-  **Call shape [`agc_rrrf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L12151):**
+  **Call shape [`agc_rrrf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L10831):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_set_bandwidth(input__q input__bt)
@@ -750,11 +750,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0fe37082d49eda7f).
 
-- [`audio\dsp\agc_rrrf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L12163)
+- [`audio\dsp\agc_rrrf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L10843)
 
   Set the agc object's internal gain by specifying an explicit linear value.
 
-  **Call shape [`agc_rrrf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L12163):**
+  **Call shape [`agc_rrrf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L10843):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_set_gain(input__q input__gain)
@@ -766,11 +766,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b484c644064579ab).
 
-- [`audio\dsp\agc_rrrf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L12176)
+- [`audio\dsp\agc_rrrf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L10856)
 
   Set the agc object's estimated received signal strength indication (RSSI) on the input signal by specifying an explicit value in dB.
 
-  **Call shape [`agc_rrrf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L12176):**
+  **Call shape [`agc_rrrf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L10856):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_set_rssi(input__q input__rssi)
@@ -782,11 +782,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_32ba7fe768e33f7c).
 
-- [`audio\dsp\agc_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12189)
+- [`audio\dsp\agc_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10869)
 
   Set the agc object's output scaling (linear). Note that this does affect the response of the AGC. _gain : gain to apply to input signal, _gain > 0
 
-  **Call shape [`agc_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12189):**
+  **Call shape [`agc_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10869):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_set_scale(input__q input__scale)
@@ -798,11 +798,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f1e84fd68142d9a0).
 
-- [`audio\dsp\agc_rrrf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L12214)
+- [`audio\dsp\agc_rrrf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L10894)
 
   Set the agc object's estimate of the input signal by specifying an explicit linear value. This is useful for initializing the agc object with a preliminary estimate of the signal level to help gain convergence.
 
-  **Call shape [`agc_rrrf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L12214):**
+  **Call shape [`agc_rrrf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L10894):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_set_signal_level(input__q input__x2)
@@ -814,11 +814,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e997616d6cbb8a4f).
 
-- [`audio\dsp\agc_rrrf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L4061)
+- [`audio\dsp\agc_rrrf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L4893)
 
   Disable squelch mode.
 
-  **Call shape [`agc_rrrf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L4061):**
+  **Call shape [`agc_rrrf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L4893):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_squelch_disable(input__q)
@@ -830,11 +830,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_74970463b67504b9).
 
-- [`audio\dsp\agc_rrrf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L4067)
+- [`audio\dsp\agc_rrrf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L4900)
 
   Enable squelch mode.
 
-  **Call shape [`agc_rrrf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L4067):**
+  **Call shape [`agc_rrrf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L4900):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_squelch_enable(input__q)
@@ -846,11 +846,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d2e18ec32ee035df).
 
-- [`audio\dsp\agc_rrrf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L4073)
+- [`audio\dsp\agc_rrrf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L4907)
 
   Get squelch status (e.g. LIQUID_AGC_SQUELCH_TIMEOUT)
 
-  **Call shape [`agc_rrrf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L4073):**
+  **Call shape [`agc_rrrf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L4907):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_squelch_get_status(input__q)
@@ -862,11 +862,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ad0d7a66bf21d06a).
 
-- [`audio\dsp\agc_rrrf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L4016)
+- [`audio\dsp\agc_rrrf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L4842)
 
   Get squelch threshold (value in dB)
 
-  **Call shape [`agc_rrrf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L4016):**
+  **Call shape [`agc_rrrf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L4842):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_squelch_get_threshold(input__q)
@@ -878,11 +878,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_11bac9c61c2d598e).
 
-- [`audio\dsp\agc_rrrf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L4095)
+- [`audio\dsp\agc_rrrf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L4932)
 
   Get squelch timeout (number of samples)
 
-  **Call shape [`agc_rrrf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L4095):**
+  **Call shape [`agc_rrrf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L4932):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_squelch_get_timeout(input__q)
@@ -894,11 +894,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1a6bc5958137d657).
 
-- [`audio\dsp\agc_rrrf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L4079)
+- [`audio\dsp\agc_rrrf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L4914)
 
   Return flag indicating if squelch is enabled or not.
 
-  **Call shape [`agc_rrrf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L4079):**
+  **Call shape [`agc_rrrf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L4914):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_squelch_is_enabled(input__q)
@@ -910,11 +910,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c14ddc5668e61563).
 
-- [`audio\dsp\agc_rrrf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L12201)
+- [`audio\dsp\agc_rrrf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L10881)
 
   Set threshold for enabling/disabling squelch.
 
-  **Call shape [`agc_rrrf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L12201):**
+  **Call shape [`agc_rrrf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L10881):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_squelch_set_threshold(input__q input__thresh)
@@ -926,11 +926,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_50ad8a0705f6f857).
 
-- [`audio\dsp\agc_rrrf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L12275)
+- [`audio\dsp\agc_rrrf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L10955)
 
   Set timeout before enabling squelch.
 
-  **Call shape [`agc_rrrf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L12275):**
+  **Call shape [`agc_rrrf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L10955):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_squelch_set_timeout(input__q input__timeout)
@@ -942,11 +942,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1634f84769b59f14).
 
-- [`audio\dsp\agc_rrrf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L4085)
+- [`audio\dsp\agc_rrrf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L4921)
 
   Unlock agc object, and allow amplitude correction to resume.
 
-  **Call shape [`agc_rrrf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L4085):**
+  **Call shape [`agc_rrrf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L4921):**
 
   ```lm2
   audio\dsp\liquid_dsp\agc_rrrf_unlock(input__q)
@@ -966,9 +966,9 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 | `_x`, `_y` | Input value and complex-result destination; real-valued forms return the result by value. |
 | `_mu` | Compander parameter μ controlling compression/expansion nonlinearity. |
 
-- [`audio\dsp\compress_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L17983)
+- [`audio\dsp\compress_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L17504)
 
-  **Call shape [`compress_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L17983):**
+  **Call shape [`compress_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L17504):**
 
   ```lm2
   audio\dsp\liquid_dsp\compress_cf_mulaw(input__x input__mu input__y)
@@ -980,11 +980,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2410bc30ed192fc0).
 
-- [`audio\dsp\compress_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L11917)
+- [`audio\dsp\compress_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L8865)
 
   MODULE : quantization
 
-  **Call shape [`compress_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L11917):**
+  **Call shape [`compress_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L8865):**
 
   ```lm2
   audio\dsp\liquid_dsp\compress_mulaw(input__x input__mu)
@@ -996,9 +996,9 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bf76420926511032).
 
-- [`audio\dsp\expand_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L17996)
+- [`audio\dsp\expand_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L17517)
 
-  **Call shape [`expand_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L17996):**
+  **Call shape [`expand_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L17517):**
 
   ```lm2
   audio\dsp\liquid_dsp\expand_cf_mulaw(input__y input__mu input__x)
@@ -1010,9 +1010,9 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6142dbba148af47c).
 
-- [`audio\dsp\expand_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L11923)
+- [`audio\dsp\expand_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L8871)
 
-  **Call shape [`expand_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L11923):**
+  **Call shape [`expand_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L8871):**
 
   ```lm2
   audio\dsp\liquid_dsp\expand_mulaw(input__x input__mu)
@@ -1033,11 +1033,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 | `_r`, `_a`, `_b` | Roots or coefficients of factors `x×_b[i]−_a[i]`. |
 | `_p` | Output coefficients in ascending powers; their count is one greater than the polynomial degree. |
 
-- [`audio\dsp\poly_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L28267)
+- [`audio\dsp\poly_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L26491)
 
   Perform binomial expansion on the polynomial \( P_n(x) = (1+x)^n \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n (coefficients has length n+1)
 
-  **Call shape [`poly_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L28267):**
+  **Call shape [`poly_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L26491):**
 
   ```lm2
   audio\dsp\liquid_dsp\poly_expandbinomial(input__n input__p)
@@ -1049,11 +1049,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_65c9d73b858c37f4).
 
-- [`audio\dsp\poly_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L29132)
+- [`audio\dsp\poly_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L27559)
 
   Perform positive/negative binomial expansion on the polynomial \( P_n(x) = (1+x)^m (1-x)^k \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n=m+k (array is length n+1)
 
-  **Call shape [`poly_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L29132):**
+  **Call shape [`poly_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L27559):**
 
   ```lm2
   audio\dsp\liquid_dsp\poly_expandbinomial_pm(input__m input__k input__p)
@@ -1065,11 +1065,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cf31fcc409ae8deb).
 
-- [`audio\dsp\poly_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L25599)
+- [`audio\dsp\poly_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L19806)
 
   Perform root expansion on the polynomial \( P_n(x) = (x-r[0]) (x-r[1]) ... (x-r[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) where \( r[0],r[1],...,r[n-1]\) are the roots of \( P_n(x) \). NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape [`poly_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L25599):**
+  **Call shape [`poly_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L19806):**
 
   ```lm2
   audio\dsp\liquid_dsp\poly_expandroots(input__r input__n input__p)
@@ -1081,11 +1081,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2912f5c7a38aea1d).
 
-- [`audio\dsp\poly_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L25489)
+- [`audio\dsp\poly_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L19711)
 
   Perform root expansion on the polynomial \( P_n(x) = (xb[0]-a[0]) (xb[1]-a[1])...(xb[n-1]-a[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape [`poly_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L25489):**
+  **Call shape [`poly_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L19711):**
 
   ```lm2
   audio\dsp\liquid_dsp\poly_expandroots2(input__a input__b input__n input__p)
@@ -1097,11 +1097,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9aeb8e442ba028e8).
 
-- [`audio\dsp\polyc_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L28053)
+- [`audio\dsp\polyc_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L26772)
 
   Perform binomial expansion on the polynomial \( P_n(x) = (1+x)^n \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n (coefficients has length n+1)
 
-  **Call shape [`polyc_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L28053):**
+  **Call shape [`polyc_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L26772):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyc_expandbinomial(input__n input__p)
@@ -1113,11 +1113,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8c49fca7860a932c).
 
-- [`audio\dsp\polyc_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L29100)
+- [`audio\dsp\polyc_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L27693)
 
   Perform positive/negative binomial expansion on the polynomial \( P_n(x) = (1+x)^m (1-x)^k \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n=m+k (array is length n+1)
 
-  **Call shape [`polyc_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L29100):**
+  **Call shape [`polyc_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L27693):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyc_expandbinomial_pm(input__m input__k input__p)
@@ -1129,11 +1129,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3b74d266d1865e67).
 
-- [`audio\dsp\polyc_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L23913)
+- [`audio\dsp\polyc_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L21604)
 
   Perform root expansion on the polynomial \( P_n(x) = (x-r[0]) (x-r[1]) ... (x-r[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) where \( r[0],r[1],...,r[n-1]\) are the roots of \( P_n(x) \). NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape [`polyc_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L23913):**
+  **Call shape [`polyc_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L21604):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyc_expandroots(input__r input__n input__p)
@@ -1145,11 +1145,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3202440e92879b4c).
 
-- [`audio\dsp\polyc_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L23737)
+- [`audio\dsp\polyc_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L21514)
 
   Perform root expansion on the polynomial \( P_n(x) = (xb[0]-a[0]) (xb[1]-a[1])...(xb[n-1]-a[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape [`polyc_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L23737):**
+  **Call shape [`polyc_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L21514):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyc_expandroots2(input__a input__b input__n input__p)
@@ -1161,11 +1161,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_46f522c4d41695c9).
 
-- [`audio\dsp\polycf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L28067)
+- [`audio\dsp\polycf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L26786)
 
   Perform binomial expansion on the polynomial \( P_n(x) = (1+x)^n \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n (coefficients has length n+1)
 
-  **Call shape [`polycf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L28067):**
+  **Call shape [`polycf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L26786):**
 
   ```lm2
   audio\dsp\liquid_dsp\polycf_expandbinomial(input__n input__p)
@@ -1177,11 +1177,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3833e64c650c9ba2).
 
-- [`audio\dsp\polycf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L29116)
+- [`audio\dsp\polycf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L27709)
 
   Perform positive/negative binomial expansion on the polynomial \( P_n(x) = (1+x)^m (1-x)^k \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n=m+k (array is length n+1)
 
-  **Call shape [`polycf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L29116):**
+  **Call shape [`polycf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L27709):**
 
   ```lm2
   audio\dsp\liquid_dsp\polycf_expandbinomial_pm(input__m input__k input__p)
@@ -1193,11 +1193,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d9cf475e4b6015cb).
 
-- [`audio\dsp\polycf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L24867)
+- [`audio\dsp\polycf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L22635)
 
   Perform root expansion on the polynomial \( P_n(x) = (x-r[0]) (x-r[1]) ... (x-r[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) where \( r[0],r[1],...,r[n-1]\) are the roots of \( P_n(x) \). NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape [`polycf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L24867):**
+  **Call shape [`polycf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L22635):**
 
   ```lm2
   audio\dsp\liquid_dsp\polycf_expandroots(input__r input__n input__p)
@@ -1209,11 +1209,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c0d20a0fecb7d73b).
 
-- [`audio\dsp\polycf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L24427)
+- [`audio\dsp\polycf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L22204)
 
   Perform root expansion on the polynomial \( P_n(x) = (xb[0]-a[0]) (xb[1]-a[1])...(xb[n-1]-a[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape [`polycf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L24427):**
+  **Call shape [`polycf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L22204):**
 
   ```lm2
   audio\dsp\liquid_dsp\polycf_expandroots2(input__a input__b input__n input__p)
@@ -1225,11 +1225,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_59d942ac2f4f6003).
 
-- [`audio\dsp\polyf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L28281)
+- [`audio\dsp\polyf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L26505)
 
   Perform binomial expansion on the polynomial \( P_n(x) = (1+x)^n \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n (coefficients has length n+1)
 
-  **Call shape [`polyf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L28281):**
+  **Call shape [`polyf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L26505):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyf_expandbinomial(input__n input__p)
@@ -1241,11 +1241,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d1d5b5ac77b5e85c).
 
-- [`audio\dsp\polyf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L29148)
+- [`audio\dsp\polyf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L27575)
 
   Perform positive/negative binomial expansion on the polynomial \( P_n(x) = (1+x)^m (1-x)^k \) as \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) NOTE: _p has order n=m+k (array is length n+1)
 
-  **Call shape [`polyf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L29148):**
+  **Call shape [`polyf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L27575):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyf_expandbinomial_pm(input__m input__k input__p)
@@ -1257,11 +1257,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b889dc0fa3eae69a).
 
-- [`audio\dsp\polyf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L26574)
+- [`audio\dsp\polyf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L20768)
 
   Perform root expansion on the polynomial \( P_n(x) = (x-r[0]) (x-r[1]) ... (x-r[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) where \( r[0],r[1],...,r[n-1]\) are the roots of \( P_n(x) \). NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape [`polyf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L26574):**
+  **Call shape [`polyf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L20768):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyf_expandroots(input__r input__n input__p)
@@ -1273,11 +1273,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5dd83397f7fa8c02).
 
-- [`audio\dsp\polyf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L26181)
+- [`audio\dsp\polyf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L20358)
 
   Perform root expansion on the polynomial \( P_n(x) = (xb[0]-a[0]) (xb[1]-a[1])...(xb[n-1]-a[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) NOTE: _p has order _n (array is length _n+1)
 
-  **Call shape [`polyf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L26181):**
+  **Call shape [`polyf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L20358):**
 
   ```lm2
   audio\dsp\liquid_dsp\polyf_expandroots2(input__a input__b input__n input__p)
@@ -1294,11 +1294,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
 **Arguments:** `_q` — Processing object with current settings and history; `copy` takes the original object, `reset` resets its state.
 
-- [`audio\dsp\smatrixb_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L10168)
+- [`audio\dsp\smatrixb_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L31181)
 
   Print sparse matrix in expanded form to stdout
 
-  **Call shape [`smatrixb_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L10168):**
+  **Call shape [`smatrixb_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L31181):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_print_expanded(input__q)
@@ -1310,11 +1310,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6196b710f0dd35ce).
 
-- [`audio\dsp\smatrixf_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L10224)
+- [`audio\dsp\smatrixf_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L31247)
 
   Print sparse matrix in expanded form to stdout
 
-  **Call shape [`smatrixf_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L10224):**
+  **Call shape [`smatrixf_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L31247):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixf_print_expanded(input__q)
@@ -1326,11 +1326,11 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cd854f18266a9ebf).
 
-- [`audio\dsp\smatrixi_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L10280)
+- [`audio\dsp\smatrixi_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L31313)
 
   Print sparse matrix in expanded form to stdout
 
-  **Call shape [`smatrixi_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L10280):**
+  **Call shape [`smatrixi_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L31313):**
 
   ```lm2
   audio\dsp\liquid_dsp\smatrixi_print_expanded(input__q)

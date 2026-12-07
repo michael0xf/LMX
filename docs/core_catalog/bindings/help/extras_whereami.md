@@ -17,6 +17,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | `capacity` | `int` | — |
 | `dirname_length` | `@int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int wai_getExecutablePath ( char * out , int capacity , int * dirname_length )
 ```
@@ -43,7 +45,7 @@ if (length > 0)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`wai_getExecutablePath`](../os.lm2#L5375):**
+**Call shape [`wai_getExecutablePath`](../os.lm2#L6644):**
 
 ```lm2
 os\path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
@@ -66,6 +68,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `out` | `@char` | — |
 | `capacity` | `int` | — |
 | `dirname_length` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int wai_getModulePath ( char * out , int capacity , int * dirname_length )
@@ -93,7 +97,7 @@ if (length > 0)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`wai_getModulePath`](../os.lm2#L5382):**
+**Call shape [`wai_getModulePath`](../os.lm2#L6651):**
 
 ```lm2
 os\path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)

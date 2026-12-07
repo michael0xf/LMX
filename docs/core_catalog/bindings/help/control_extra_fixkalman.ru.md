@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] Исправляемая structure фильтра Калмана. |
-| `kfm` | `@c.kalman16_observation_t` | — |
+| `kf` | `@kalman16_t` | [in] Исправляемая structure фильтра Калмана. |
+| `kfm` | `@kalman16_observation_t` | — |
+
+**Тип результата LMX:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_correct ( kalman16_t * kf , kalman16_observation_t * kfm )
@@ -22,9 +24,9 @@ HOT NONNULL void kalman_correct ( kalman16_t * kf , kalman16_observation_t * kfm
 
 Выполняет этап обновления измерений.
 
-**Native result:** `HOT NONNULL void`.
+**Нативный результат:** `HOT NONNULL void`.
 
-**Форма вызова [`kalman_correct`](../math.lm2#L1570):**
+**Форма вызова [`kalman_correct`](../math.lm2#L1750):**
 
 ```lm2
 math\filter\fixkalman\kalman_correct(input_kf input_kfm)
@@ -42,8 +44,10 @@ math\filter\fixkalman\kalman_correct(input_kf input_kfm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] Исправляемая structure фильтра Калмана. |
-| `kfm` | `@c.kalman16_observation_t` | — |
+| `kf` | `@kalman16_uc_t` | [in] Исправляемая structure фильтра Калмана. |
+| `kfm` | `@kalman16_observation_t` | — |
+
+**Тип результата LMX:** `HOT_NONNULL_STATIC_INLINE_void`.
 
 ```c
 HOT NONNULL STATIC_INLINE void kalman_correct_uc ( kalman16_uc_t * kf , kalman16_observation_t * kfm )
@@ -51,9 +55,9 @@ HOT NONNULL STATIC_INLINE void kalman_correct_uc ( kalman16_uc_t * kf , kalman16
 
 Выполняет этап обновления измерений.
 
-**Native result:** `HOT NONNULL STATIC_INLINE void`.
+**Нативный результат:** `HOT NONNULL STATIC_INLINE void`.
 
-**Форма вызова [`kalman_correct_uc`](../math.lm2#L1611):**
+**Форма вызова [`kalman_correct_uc`](../math.lm2#L1791):**
 
 ```lm2
 math\filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
@@ -71,8 +75,10 @@ math\filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] structure фильтра Калмана для прогнозирования. |
-| `deltaT` | `c.fix16_t` | [in] Разница во времени (секунды) |
+| `kf` | `kalman16_uc_t_ptr_const` | [in] structure фильтра Калмана для прогнозирования. |
+| `deltaT` | `fix16_t` | [in] Разница во времени (секунды) |
+
+**Тип результата LMX:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_cpredict_P_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )
@@ -82,12 +88,12 @@ HOT NONNULL void kalman_cpredict_P_uc ( register kalman16_uc_t * const kf , regi
 
 Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
-**Native result:** `HOT NONNULL void`.
+**Нативный результат:** `HOT NONNULL void`.
 
 см.: kalman_predict_uc
 см.: kalman_predict_P_tuned_uc
 
-**Форма вызова [`kalman_cpredict_P_uc`](../math.lm2#L1510):**
+**Форма вызова [`kalman_cpredict_P_uc`](../math.lm2#L1690):**
 
 ```lm2
 math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
@@ -105,8 +111,10 @@ math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] structure фильтра Калмана для прогнозирования. |
-| `deltaT` | `c.fix16_t` | [in] Разница во времени (секунды)  Этот вызов предполагает, что входная ковариация и переменные уже установлены в structure фильтра. |
+| `kf` | `@kalman16_uc_t` | [in] structure фильтра Калмана для прогнозирования. |
+| `deltaT` | `fix16_t` | [in] Разница во времени (секунды)  Этот вызов предполагает, что входная ковариация и переменные уже установлены в structure фильтра. |
+
+**Тип результата LMX:** `NONNULL_EXTERN_INLINE_KALMAN_void`.
 
 ```c
 NONNULL EXTERN_INLINE_KALMAN void kalman_cpredict_uc ( kalman16_uc_t * kf , register fix16_t deltaT )
@@ -114,12 +122,12 @@ NONNULL EXTERN_INLINE_KALMAN void kalman_cpredict_uc ( kalman16_uc_t * kf , regi
 
 Выполняет этап обновления/прогнозирования времени непрерывного фильтра с интеграцией.
 
-**Native result:** `NONNULL EXTERN_INLINE_KALMAN void`.
+**Нативный результат:** `NONNULL EXTERN_INLINE_KALMAN void`.
 
 см.: kalman_predict_x
 см.: kalman_predict_P
 
-**Форма вызова [`kalman_cpredict_uc`](../math.lm2#L1584):**
+**Форма вызова [`kalman_cpredict_uc`](../math.lm2#L1764):**
 
 ```lm2
 math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
@@ -137,8 +145,10 @@ math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] structure фильтра Калмана для прогнозирования. |
-| `deltaT` | `c.fix16_t` | [in] Разница во времени (секунды) |
+| `kf` | `kalman16_uc_t_ptr_const` | [in] structure фильтра Калмана для прогнозирования. |
+| `deltaT` | `fix16_t` | [in] Разница во времени (секунды) |
+
+**Тип результата LMX:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_cpredict_x_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )
@@ -148,12 +158,12 @@ HOT NONNULL void kalman_cpredict_x_uc ( register kalman16_uc_t * const kf , regi
 
 Выполняет шаг обновления/прогнозирования времени только вектора состояния.
 
-**Native result:** `HOT NONNULL void`.
+**Нативный результат:** `HOT NONNULL void`.
 
 см.: kalman_predict_uc
 см.: kalman_predict_tuned_uc
 
-**Форма вызова [`kalman_cpredict_x_uc`](../math.lm2#L1517):**
+**Форма вызова [`kalman_cpredict_x_uc`](../math.lm2#L1697):**
 
 ```lm2
 math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
@@ -171,9 +181,11 @@ math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] structure фильтра Калмана для инициализации. |
-| `num_states` | `c.uint_fast8_t` | [in] Количество переменных состояния |
-| `num_inputs` | `c.uint_fast8_t` | [in] Количество входных переменных |
+| `kf` | `kalman16_t_ptr_const` | [in] structure фильтра Калмана для инициализации. |
+| `num_states` | `uint_fast8_t` | [in] Количество переменных состояния |
+| `num_inputs` | `uint_fast8_t` | [in] Количество входных переменных |
+
+**Тип результата LMX:** `COLD_NONNULL_void`.
 
 ```c
 COLD NONNULL void kalman_filter_initialize ( kalman16_t * const kf , uint_fast8_t num_states , uint_fast8_t num_inputs )
@@ -181,9 +193,9 @@ COLD NONNULL void kalman_filter_initialize ( kalman16_t * const kf , uint_fast8_
 
 Инициализирует фильтр Калмана
 
-**Native result:** `COLD NONNULL void`.
+**Нативный результат:** `COLD NONNULL void`.
 
-**Форма вызова [`kalman_filter_initialize`](../math.lm2#L1497):**
+**Форма вызова [`kalman_filter_initialize`](../math.lm2#L1677):**
 
 ```lm2
 math\filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
@@ -201,8 +213,10 @@ math\filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] structure фильтра Калмана для инициализации. |
-| `num_states` | `c.uint_fast8_t` | [in] Количество переменных состояния |
+| `kf` | `kalman16_uc_t_ptr_const` | [in] structure фильтра Калмана для инициализации. |
+| `num_states` | `uint_fast8_t` | [in] Количество переменных состояния |
+
+**Тип результата LMX:** `COLD_NONNULL_void`.
 
 ```c
 COLD NONNULL void kalman_filter_initialize_uc ( kalman16_uc_t * const kf , uint_fast8_t num_states )
@@ -210,9 +224,9 @@ COLD NONNULL void kalman_filter_initialize_uc ( kalman16_uc_t * const kf , uint_
 
 Инициализирует фильтр Калмана
 
-**Native result:** `COLD NONNULL void`.
+**Нативный результат:** `COLD NONNULL void`.
 
-**Форма вызова [`kalman_filter_initialize_uc`](../math.lm2#L1542):**
+**Форма вызова [`kalman_filter_initialize_uc`](../math.lm2#L1722):**
 
 ```lm2
 math\filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
@@ -230,7 +244,9 @@ math\filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана |
+| `kf` | `@kalman16_t` | [in] structure фильтра Калмана |
+
+**Тип результата LMX:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_covariance ( kalman16_t * kf )
@@ -240,7 +256,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 
 **Результат:** Входная ковариационная матрица.
 
-**Форма вызова [`kalman_get_input_covariance`](../math.lm2#L1663):**
+**Форма вызова [`kalman_get_input_covariance`](../math.lm2#L1843):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_input_covariance(input_kf)
@@ -258,7 +274,9 @@ math\filter\fixkalman\kalman_get_input_covariance(input_kf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана |
+| `kf` | `@kalman16_t` | [in] structure фильтра Калмана |
+
+**Тип результата LMX:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_transition ( kalman16_t * kf )
@@ -268,7 +286,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 
 **Результат:** Входная матрица перехода B.
 
-**Форма вызова [`kalman_get_input_transition`](../math.lm2#L1670):**
+**Форма вызова [`kalman_get_input_transition`](../math.lm2#L1850):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_input_transition(input_kf)
@@ -286,7 +304,9 @@ math\filter\fixkalman\kalman_get_input_transition(input_kf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана |
+| `kf` | `@kalman16_t` | [in] structure фильтра Калмана |
+
+**Тип результата LMX:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_vector ( kalman16_t * kf )
@@ -296,7 +316,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 
 **Результат:** Входной вектор u.
 
-**Форма вызова [`kalman_get_input_vector`](../math.lm2#L1677):**
+**Форма вызова [`kalman_get_input_vector`](../math.lm2#L1857):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_input_vector(input_kf)
@@ -314,7 +334,9 @@ math\filter\fixkalman\kalman_get_input_vector(input_kf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kfm` | `@c.kalman16_observation_t` | [in] Измерительная structure фильтра Калмана. |
+| `kfm` | `@kalman16_observation_t` | [in] Измерительная structure фильтра Калмана. |
+
+**Тип результата LMX:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_process_noise ( kalman16_observation_t * kfm )
@@ -324,7 +346,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_obs
 
 **Результат:** Матрица шума процесса R.
 
-**Форма вызова [`kalman_get_observation_process_noise`](../math.lm2#L1623):**
+**Форма вызова [`kalman_get_observation_process_noise`](../math.lm2#L1803):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
@@ -342,7 +364,9 @@ math\filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kfm` | `@c.kalman16_observation_t` | [in] Измерительная structure фильтра Калмана. |
+| `kfm` | `@kalman16_observation_t` | [in] Измерительная structure фильтра Калмана. |
+
+**Тип результата LMX:** `@RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_transformation ( kalman16_observation_t * kfm )
@@ -352,7 +376,7 @@ RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observat
 
 **Результат:** Матрица преобразования измерений H.
 
-**Форма вызова [`kalman_get_observation_transformation`](../math.lm2#L1641):**
+**Форма вызова [`kalman_get_observation_transformation`](../math.lm2#L1821):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_observation_transformation(input_kfm)
@@ -370,7 +394,9 @@ math\filter\fixkalman\kalman_get_observation_transformation(input_kfm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kfm` | `@c.kalman16_observation_t` | [in] Измерительная structure фильтра Калмана. |
+| `kfm` | `@kalman16_observation_t` | [in] Измерительная structure фильтра Калмана. |
+
+**Тип результата LMX:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_vector ( kalman16_observation_t * kfm )
@@ -380,7 +406,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_obs
 
 **Результат:** Вектор измерения z.
 
-**Форма вызова [`kalman_get_observation_vector`](../math.lm2#L1630):**
+**Форма вызова [`kalman_get_observation_vector`](../math.lm2#L1810):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_observation_vector(input_kfm)
@@ -398,7 +424,9 @@ math\filter\fixkalman\kalman_get_observation_vector(input_kfm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана |
+| `kf` | `@kalman16_t` | [in] structure фильтра Калмана |
+
+**Тип результата LMX:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition ( kalman16_t * kf )
@@ -408,7 +436,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Результат:** Матрица перехода состояний А.
 
-**Форма вызова [`kalman_get_state_transition`](../math.lm2#L1684):**
+**Форма вызова [`kalman_get_state_transition`](../math.lm2#L1864):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_state_transition(input_kf)
@@ -426,7 +454,9 @@ math\filter\fixkalman\kalman_get_state_transition(input_kf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] structure фильтра Калмана |
+| `kf` | `@kalman16_uc_t` | [in] structure фильтра Калмана |
+
+**Тип результата LMX:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition_uc ( kalman16_uc_t * kf )
@@ -436,7 +466,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Результат:** Матрица перехода состояний А.
 
-**Форма вызова [`kalman_get_state_transition_uc`](../math.lm2#L1714):**
+**Форма вызова [`kalman_get_state_transition_uc`](../math.lm2#L1904):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_state_transition_uc(input_kf)
@@ -454,7 +484,9 @@ math\filter\fixkalman\kalman_get_state_transition_uc(input_kf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана |
+| `kf` | `@kalman16_t` | [in] structure фильтра Калмана |
+
+**Тип результата LMX:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector ( kalman16_t * kf )
@@ -464,7 +496,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Результат:** Вектор состояния x.
 
-**Форма вызова [`kalman_get_state_vector`](../math.lm2#L1691):**
+**Форма вызова [`kalman_get_state_vector`](../math.lm2#L1871):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_state_vector(input_kf)
@@ -482,7 +514,9 @@ math\filter\fixkalman\kalman_get_state_vector(input_kf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] structure фильтра Калмана |
+| `kf` | `@kalman16_uc_t` | [in] structure фильтра Калмана |
+
+**Тип результата LMX:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector_uc ( kalman16_uc_t * kf )
@@ -492,7 +526,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Результат:** Вектор состояния x.
 
-**Форма вызова [`kalman_get_state_vector_uc`](../math.lm2#L1721):**
+**Форма вызова [`kalman_get_state_vector_uc`](../math.lm2#L1911):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_state_vector_uc(input_kf)
@@ -510,7 +544,9 @@ math\filter\fixkalman\kalman_get_state_vector_uc(input_kf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана |
+| `kf` | `@kalman16_t` | [in] structure фильтра Калмана |
+
+**Тип результата LMX:** `@LEAF_RETURNS_NONNULL_NONNULL_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance ( kalman16_t * kf )
@@ -520,7 +556,7 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 
 **Результат:** Ковариационная матрица системы.
 
-**Форма вызова [`kalman_get_system_covariance`](../math.lm2#L1702):**
+**Форма вызова [`kalman_get_system_covariance`](../math.lm2#L1882):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_system_covariance(input_kf)
@@ -538,7 +574,9 @@ math\filter\fixkalman\kalman_get_system_covariance(input_kf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] structure фильтра Калмана |
+| `kf` | `@kalman16_uc_t` | [in] structure фильтра Калмана |
+
+**Тип результата LMX:** `@LEAF_RETURNS_NONNULL_NONNULL_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance_uc ( kalman16_uc_t * kf )
@@ -548,7 +586,7 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 
 **Результат:** Ковариационная матрица системы.
 
-**Форма вызова [`kalman_get_system_covariance_uc`](../math.lm2#L1732):**
+**Форма вызова [`kalman_get_system_covariance_uc`](../math.lm2#L1922):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
@@ -566,7 +604,9 @@ math\filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] structure фильтра Калмана |
+| `kf` | `@kalman16_uc_t` | [in] structure фильтра Калмана |
+
+**Тип результата LMX:** `@LEAF_RETURNS_NONNULL_NONNULL_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_process_noise_uc ( kalman16_uc_t * kf )
@@ -576,7 +616,7 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 
 **Результат:** Вектор шума процесса.
 
-**Форма вызова [`kalman_get_system_process_noise_uc`](../math.lm2#L1739):**
+**Форма вызова [`kalman_get_system_process_noise_uc`](../math.lm2#L1929):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
@@ -594,9 +634,11 @@ math\filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kfm` | `c.lmx_control_extra_fixkalman_kalman16_observation_t_const_f4857787b4` | [in] structure измерения фильтра Калмана для инициализации |
-| `num_states` | `c.uint_fast8_t` | [in] Количество состояний |
-| `num_observations` | `c.uint_fast8_t` | [in] Количество наблюдений |
+| `kfm` | `kalman16_observation_t_ptr_const` | [in] structure измерения фильтра Калмана для инициализации |
+| `num_states` | `uint_fast8_t` | [in] Количество состояний |
+| `num_observations` | `uint_fast8_t` | [in] Количество наблюдений |
+
+**Тип результата LMX:** `COLD_LEAF_NONNULL_void`.
 
 ```c
 COLD LEAF NONNULL void kalman_observation_initialize ( kalman16_observation_t * const kfm , uint_fast8_t num_states , uint_fast8_t num_observations )
@@ -604,9 +646,9 @@ COLD LEAF NONNULL void kalman_observation_initialize ( kalman16_observation_t * 
 
 Устанавливает вектор измерения
 
-**Native result:** `COLD LEAF NONNULL void`.
+**Нативный результат:** `COLD LEAF NONNULL void`.
 
-**Форма вызова [`kalman_observation_initialize`](../math.lm2#L1469):**
+**Форма вызова [`kalman_observation_initialize`](../math.lm2#L1649):**
 
 ```lm2
 math\filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
@@ -624,7 +666,9 @@ math\filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана для прогнозирования. |
+| `kf` | `@kalman16_t` | [in] structure фильтра Калмана для прогнозирования. |
+
+**Тип результата LMX:** `HOT_NONNULL_EXTERN_INLINE_KALMAN_void`.
 
 ```c
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict ( kalman16_t * kf )
@@ -632,12 +676,12 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict ( kalman16_t * kf )
 
 Выполняет этап обновления/прогноза времени.
 
-**Native result:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
+**Нативный результат:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
 
 см.: kalman_predict_x
 см.: kalman_predict_P
 
-**Форма вызова [`kalman_predict`](../math.lm2#L1652):**
+**Форма вызова [`kalman_predict`](../math.lm2#L1832):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict(input_kf)
@@ -655,7 +699,9 @@ math\filter\fixkalman\kalman_predict(input_kf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] structure фильтра Калмана для прогнозирования. |
+| `kf` | `kalman16_t_ptr_const` | [in] structure фильтра Калмана для прогнозирования. |
+
+**Тип результата LMX:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_predict_P ( register kalman16_t * const kf )
@@ -663,12 +709,12 @@ HOT NONNULL void kalman_predict_P ( register kalman16_t * const kf )
 
 Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
-**Native result:** `HOT NONNULL void`.
+**Нативный результат:** `HOT NONNULL void`.
 
 см.: kalman_predict
 см.: kalman_predict_P_tuned
 
-**Форма вызова [`kalman_predict_P`](../math.lm2#L1431):**
+**Форма вызова [`kalman_predict_P`](../math.lm2#L1591):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P(input_kf)
@@ -686,8 +732,10 @@ math\filter\fixkalman\kalman_predict_P(input_kf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] structure фильтра Калмана для прогнозирования. |
-| `lambda` | `c.fix16_t` | — |
+| `kf` | `kalman16_t_ptr_const` | [in] structure фильтра Калмана для прогнозирования. |
+| `lambda` | `fix16_t` | — |
+
+**Тип результата LMX:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_predict_P_tuned ( register kalman16_t * const kf , fix16_t lambda )
@@ -695,12 +743,12 @@ HOT NONNULL void kalman_predict_P_tuned ( register kalman16_t * const kf , fix16
 
 Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
-**Native result:** `HOT NONNULL void`.
+**Нативный результат:** `HOT NONNULL void`.
 
 см.: kalman_predict_tuned
 см.: kalman_predict_P
 
-**Форма вызова [`kalman_predict_P_tuned`](../math.lm2#L1482):**
+**Форма вызова [`kalman_predict_P_tuned`](../math.lm2#L1662):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
@@ -718,8 +766,10 @@ math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] structure фильтра Калмана для прогнозирования. |
-| `lambda` | `c.fix16_t` | — |
+| `kf` | `kalman16_uc_t_ptr_const` | [in] structure фильтра Калмана для прогнозирования. |
+| `lambda` | `fix16_t` | — |
+
+**Тип результата LMX:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_predict_P_tuned_uc ( register kalman16_uc_t * const kf , fix16_t lambda )
@@ -727,12 +777,12 @@ HOT NONNULL void kalman_predict_P_tuned_uc ( register kalman16_uc_t * const kf ,
 
 Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
-**Native result:** `HOT NONNULL void`.
+**Нативный результат:** `HOT NONNULL void`.
 
 см.: kalman_predict_tuned_uc
 см.: kalman_predict_P_uc
 
-**Форма вызова [`kalman_predict_P_tuned_uc`](../math.lm2#L1529):**
+**Форма вызова [`kalman_predict_P_tuned_uc`](../math.lm2#L1709):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
@@ -750,7 +800,9 @@ math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] structure фильтра Калмана для прогнозирования. |
+| `kf` | `kalman16_uc_t_ptr_const` | [in] structure фильтра Калмана для прогнозирования. |
+
+**Тип результата LMX:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_predict_P_uc ( register kalman16_uc_t * const kf )
@@ -758,12 +810,12 @@ HOT NONNULL void kalman_predict_P_uc ( register kalman16_uc_t * const kf )
 
 Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
-**Native result:** `HOT NONNULL void`.
+**Нативный результат:** `HOT NONNULL void`.
 
 см.: kalman_predict_uc
 см.: kalman_predict_P_tuned_uc
 
-**Форма вызова [`kalman_predict_P_uc`](../math.lm2#L1448):**
+**Форма вызова [`kalman_predict_P_uc`](../math.lm2#L1628):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P_uc(input_kf)
@@ -781,8 +833,10 @@ math\filter\fixkalman\kalman_predict_P_uc(input_kf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана для прогнозирования. |
-| `lambda` | `c.fix16_t` | [in] Лямбда-фактор (`0` < {`lambda`} <= `1`) для принудительного снижения достоверности прогноза. Меньшие значения означают большую неопределенность.  Этот вызов предполагает, что входная ковариация и переменные уже установлены в structure фильтра. |
+| `kf` | `@kalman16_t` | [in] structure фильтра Калмана для прогнозирования. |
+| `lambda` | `fix16_t` | [in] Лямбда-фактор (`0` < {`lambda`} <= `1`) для принудительного снижения достоверности прогноза. Меньшие значения означают большую неопределенность.  Этот вызов предполагает, что входная ковариация и переменные уже установлены в structure фильтра. |
+
+**Тип результата LMX:** `HOT_NONNULL_EXTERN_INLINE_KALMAN_void`.
 
 ```c
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned ( kalman16_t * kf , fix16_t lambda )
@@ -790,12 +844,12 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned ( kalman16_t * kf , f
 
 Выполняет этап обновления/прогноза времени.
 
-**Native result:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
+**Нативный результат:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
 
 см.: kalman_predict_x
 см.: kalman_predict_P_tuned
 
-**Форма вызова [`kalman_predict_tuned`](../math.lm2#L1557):**
+**Форма вызова [`kalman_predict_tuned`](../math.lm2#L1737):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
@@ -813,8 +867,10 @@ math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] structure фильтра Калмана для прогнозирования. |
-| `lambda` | `c.fix16_t` | [in] Лямбда-фактор (`0` < {`lambda`} <= `1`) для принудительного снижения достоверности прогноза. Меньшие значения означают большую неопределенность.  Этот вызов предполагает, что входная ковариация и переменные уже установлены в structure фильтра. |
+| `kf` | `@kalman16_uc_t` | [in] structure фильтра Калмана для прогнозирования. |
+| `lambda` | `fix16_t` | [in] Лямбда-фактор (`0` < {`lambda`} <= `1`) для принудительного снижения достоверности прогноза. Меньшие значения означают большую неопределенность.  Этот вызов предполагает, что входная ковариация и переменные уже установлены в structure фильтра. |
+
+**Тип результата LMX:** `HOT_NONNULL_EXTERN_INLINE_KALMAN_void`.
 
 ```c
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned_uc ( kalman16_uc_t * kf , fix16_t lambda )
@@ -822,12 +878,12 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned_uc ( kalman16_uc_t * 
 
 Выполняет этап обновления/прогноза времени.
 
-**Native result:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
+**Нативный результат:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
 
 см.: kalman_predict_x
 см.: kalman_predict_P_tuned
 
-**Форма вызова [`kalman_predict_tuned_uc`](../math.lm2#L1598):**
+**Форма вызова [`kalman_predict_tuned_uc`](../math.lm2#L1778):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
@@ -845,7 +901,9 @@ math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] structure фильтра Калмана для прогнозирования. |
+| `kf` | `@kalman16_uc_t` | [in] structure фильтра Калмана для прогнозирования. |
+
+**Тип результата LMX:** `NONNULL_EXTERN_INLINE_KALMAN_void`.
 
 ```c
 NONNULL EXTERN_INLINE_KALMAN void kalman_predict_uc ( kalman16_uc_t * kf )
@@ -853,12 +911,12 @@ NONNULL EXTERN_INLINE_KALMAN void kalman_predict_uc ( kalman16_uc_t * kf )
 
 Выполняет этап обновления/прогноза времени.
 
-**Native result:** `NONNULL EXTERN_INLINE_KALMAN void`.
+**Нативный результат:** `NONNULL EXTERN_INLINE_KALMAN void`.
 
 см.: kalman_predict_x
 см.: kalman_predict_P
 
-**Форма вызова [`kalman_predict_uc`](../math.lm2#L1749):**
+**Форма вызова [`kalman_predict_uc`](../math.lm2#L1893):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_uc(input_kf)
@@ -876,7 +934,9 @@ math\filter\fixkalman\kalman_predict_uc(input_kf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] structure фильтра Калмана для прогнозирования. |
+| `kf` | `kalman16_t_ptr_const` | [in] structure фильтра Калмана для прогнозирования. |
+
+**Тип результата LMX:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_predict_x ( register kalman16_t * const kf )
@@ -884,12 +944,12 @@ HOT NONNULL void kalman_predict_x ( register kalman16_t * const kf )
 
 Выполняет шаг обновления/прогнозирования времени только вектора состояния.
 
-**Native result:** `HOT NONNULL void`.
+**Нативный результат:** `HOT NONNULL void`.
 
 см.: kalman_predict
 см.: kalman_predict_tuned
 
-**Форма вызова [`kalman_predict_x`](../math.lm2#L1437):**
+**Форма вызова [`kalman_predict_x`](../math.lm2#L1597):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_x(input_kf)
@@ -907,7 +967,9 @@ math\filter\fixkalman\kalman_predict_x(input_kf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] structure фильтра Калмана для прогнозирования. |
+| `kf` | `kalman16_uc_t_ptr_const` | [in] structure фильтра Калмана для прогнозирования. |
+
+**Тип результата LMX:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_predict_x_uc ( register kalman16_uc_t * const kf )
@@ -915,12 +977,12 @@ HOT NONNULL void kalman_predict_x_uc ( register kalman16_uc_t * const kf )
 
 Выполняет шаг обновления/прогнозирования времени только вектора состояния.
 
-**Native result:** `HOT NONNULL void`.
+**Нативный результат:** `HOT NONNULL void`.
 
 см.: kalman_predict_uc
 см.: kalman_predict_tuned_uc
 
-**Форма вызова [`kalman_predict_x_uc`](../math.lm2#L1454):**
+**Форма вызова [`kalman_predict_x_uc`](../math.lm2#L1634):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_x_uc(input_kf)

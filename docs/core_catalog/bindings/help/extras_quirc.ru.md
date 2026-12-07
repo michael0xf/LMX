@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_extras_quirc_struct_quirc_4700b9a224` | — |
+| `q` | `@struct_quirc` | — |
 | `w` | `@int` | — |
 | `h` | `@int` | — |
+
+**Тип результата LMX:** `@uint8_t`.
 
 ```c
 uint8_t * quirc_begin ( struct quirc * q , int * w , int * h )
@@ -25,9 +27,9 @@ uint8_t * quirc_begin ( struct quirc * q , int * w , int * h )
 
 После заполнения buffer должна быть вызвана function quirc_end() для обработки изображения для распознавания QR-кода. Местоположение и содержимое каждого кода можно получить с помощью function доступа, описанных ниже.
 
-**Native result:** `uint8_t *`.
+**Нативный результат:** `uint8_t *`.
 
-**Форма вызова [`quirc_begin`](../image.lm2#L1910):**
+**Форма вызова [`quirc_begin`](../image.lm2#L2183):**
 
 ```lm2
 image\code\quirc\quirc_begin(input_q input_w input_h)
@@ -45,7 +47,9 @@ image\code\quirc\quirc_begin(input_q input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_extras_quirc_readonly_struct_quirc_155019fb75` | — |
+| `q` | `@const_struct_quirc` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int quirc_count ( const struct quirc * q )
@@ -53,9 +57,9 @@ int quirc_count ( const struct quirc * q )
 
 Возвращает количество QR-кодов, идентифицированных в последнем обработанном изображении.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`quirc_count`](../image.lm2#L1815):**
+**Форма вызова [`quirc_count`](../image.lm2#L2234):**
 
 ```lm2
 image\code\quirc\quirc_count(input_q)
@@ -73,8 +77,10 @@ image\code\quirc\quirc_count(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `c.lmx_extras_quirc_readonly_struct_quirc_code_1a3baf9a62` | — |
-| `data` | `c.lmx_extras_quirc_struct_quirc_data_d1935a26ee` | — |
+| `code` | `@const_struct_quirc_code` | — |
+| `data` | `@struct_quirc_data` | — |
+
+**Тип результата LMX:** `quirc_decode_error_t`.
 
 ```c
 quirc_decode_error_t quirc_decode ( const struct quirc_code * code , struct quirc_data * data )
@@ -82,9 +88,9 @@ quirc_decode_error_t quirc_decode ( const struct quirc_code * code , struct quir
 
 Декодируйте код QR, возвращая payload.
 
-**Native result:** `quirc_decode_error_t`.
+**Нативный результат:** `quirc_decode_error_t`.
 
-**Форма вызова [`quirc_decode`](../image.lm2#L1878):**
+**Форма вызова [`quirc_decode`](../image.lm2#L2137):**
 
 ```lm2
 image\code\quirc\quirc_decode(input_code input_data)
@@ -102,7 +108,7 @@ image\code\quirc\quirc_decode(input_code input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_extras_quirc_struct_quirc_4700b9a224` | — |
+| `q` | `@struct_quirc` | — |
 
 ```c
 void quirc_destroy ( struct quirc * q )
@@ -110,9 +116,9 @@ void quirc_destroy ( struct quirc * q )
 
 Уничтожьте распознаватель кода QR.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quirc_destroy`](../image.lm2#L1825):**
+**Форма вызова [`quirc_destroy`](../image.lm2#L2244):**
 
 ```lm2
 image\code\quirc\quirc_destroy(input_q)
@@ -130,15 +136,15 @@ image\code\quirc\quirc_destroy(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_extras_quirc_struct_quirc_4700b9a224` | — |
+| `q` | `@struct_quirc` | — |
 
 ```c
 void quirc_end ( struct quirc * q )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quirc_end`](../image.lm2#L1830):**
+**Форма вызова [`quirc_end`](../image.lm2#L2249):**
 
 ```lm2
 image\code\quirc\quirc_end(input_q)
@@ -158,9 +164,9 @@ image\code\quirc\quirc_end(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_extras_quirc_readonly_struct_quirc_155019fb75` | — |
+| `q` | `@const_struct_quirc` | — |
 | `index` | `int` | — |
-| `code` | `c.lmx_extras_quirc_struct_quirc_code_ef84a9df83` | — |
+| `code` | `@struct_quirc_code` | — |
 
 ```c
 void quirc_extract ( const struct quirc * q , int index , struct quirc_code * code )
@@ -168,9 +174,9 @@ void quirc_extract ( const struct quirc * q , int index , struct quirc_code * co
 
 Извлеките код QR, указанный по данному index.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quirc_extract`](../image.lm2#L1865):**
+**Форма вызова [`quirc_extract`](../image.lm2#L2151):**
 
 ```lm2
 image\code\quirc\quirc_extract(input_q input_index input_code)
@@ -188,7 +194,7 @@ image\code\quirc\quirc_extract(input_q input_index input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `c.lmx_extras_quirc_struct_quirc_code_ef84a9df83` | — |
+| `code` | `@struct_quirc_code` | — |
 
 ```c
 void quirc_flip ( struct quirc_code * code )
@@ -196,9 +202,9 @@ void quirc_flip ( struct quirc_code * code )
 
 Переверните код QR в соответствии с дополнительной функцией зеркала ISO 18004:2015.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quirc_flip`](../image.lm2#L1840):**
+**Форма вызова [`quirc_flip`](../image.lm2#L2259):**
 
 ```lm2
 image\code\quirc\quirc_flip(input_code)
@@ -216,15 +222,17 @@ image\code\quirc\quirc_flip(input_code)
 
 Без аргументов.
 
+**Тип результата LMX:** `@struct_quirc`.
+
 ```c
 struct quirc * quirc_new ( void )
 ```
 
 Создайте новый распознаватель кода QR. Эта function вернет NULL, если не удалось выделить достаточно memory.
 
-**Native result:** `struct quirc *`.
+**Нативный результат:** `struct quirc *`.
 
-**Форма вызова [`quirc_new`](../image.lm2#L1929):**
+**Форма вызова [`quirc_new`](../image.lm2#L2202):**
 
 ```lm2
 image\code\quirc\quirc_new()
@@ -242,9 +250,11 @@ image\code\quirc\quirc_new()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_extras_quirc_struct_quirc_4700b9a224` | — |
+| `q` | `@struct_quirc` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int quirc_resize ( struct quirc * q , int w , int h )
@@ -254,9 +264,9 @@ int quirc_resize ( struct quirc * q , int w , int h )
 
 Эта function возвращает 0 в случае успеха или -1, если не удалось выделить достаточно memory.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`quirc_resize`](../image.lm2#L1893):**
+**Форма вызова [`quirc_resize`](../image.lm2#L2166):**
 
 ```lm2
 image\code\quirc\quirc_resize(input_q input_w input_h)
@@ -274,7 +284,9 @@ image\code\quirc\quirc_resize(input_q input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `c.quirc_decode_error_t` | — |
+| `err` | `quirc_decode_error_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * quirc_strerror ( quirc_decode_error_t err )
@@ -282,9 +294,9 @@ const char * quirc_strerror ( quirc_decode_error_t err )
 
 Возвращает строковое сообщение об ошибке для error code.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`quirc_strerror`](../image.lm2#L1851):**
+**Форма вызова [`quirc_strerror`](../image.lm2#L2223):**
 
 ```lm2
 image\code\quirc\quirc_strerror(input_err)
@@ -302,15 +314,17 @@ image\code\quirc\quirc_strerror(input_err)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 const char * quirc_version ( void )
 ```
 
 Получите string версии библиотеки.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`quirc_version`](../image.lm2#L1920):**
+**Форма вызова [`quirc_version`](../image.lm2#L2193):**
 
 ```lm2
 image\code\quirc\quirc_version()

@@ -13,7 +13,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `self` | `canard_t_ptr_const` | — |
 
 ```c
 void canard_destroy ( canard_t * const self )
@@ -21,9 +21,9 @@ void canard_destroy ( canard_t * const self )
 
 Приложение должно уничтожить все подписки, прежде чем вызывать это (это утверждается). Приложение также должно освободить все сохраненные представления frame TX, прежде чем вызывать это. queue TX будет очищена автоматически, если она не пуста.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`canard_destroy`](../net.lm2#L887):**
+**Форма вызова [`canard_destroy`](../net.lm2#L1157):**
 
 ```lm2
 net\can\libcanard\canard_destroy(input_self)
@@ -41,9 +41,11 @@ net\can\libcanard\canard_destroy(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_readonly_canard_t_const_0d396a06e1` | — |
-| `kind` | `c.lmx_control_extra_libcanard_readonly_canard_kind_t_db54b4b7a1` | — |
-| `port_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `self` | `const_canard_t_ptr_const` | — |
+| `kind` | `const_canard_kind_t` | — |
+| `port_id` | `const_uint16_t` | — |
+
+**Тип результата LMX:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_find_subscription ( const canard_t * const self , const canard_kind_t kind , const uint16_t port_id )
@@ -51,9 +53,9 @@ canard_subscription_t * canard_find_subscription ( const canard_t * const self ,
 
 Возвращает установленную подписку, если она найдена, в противном случае NULL. Недопустимые значения типа также возвращают NULL. Сложность — это время регистрации в наборе подписок запрошенного типа.
 
-**Native result:** `canard_subscription_t *`.
+**Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_find_subscription`](../net.lm2#L1372):**
+**Форма вызова [`canard_find_subscription`](../net.lm2#L1742):**
 
 ```lm2
 net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
@@ -71,11 +73,13 @@ net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `timestamp` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `iface_index` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `extended_can_id` | `c.lmx_control_extra_libcanard_readonly_uint32_t_1bf8506097` | — |
-| `can_data` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_t_41ae134ab4` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `timestamp` | `const_canard_us_t` | — |
+| `iface_index` | `const_uint_least8_t` | — |
+| `extended_can_id` | `const_uint32_t` | — |
+| `can_data` | `const_canard_bytes_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool canard_ingest_frame ( canard_t * const self , const canard_us_t timestamp , const uint_least8_t iface_index , const uint32_t extended_can_id , const canard_bytes_t can_data )
@@ -83,9 +87,9 @@ bool canard_ingest_frame ( canard_t * const self , const canard_us_t timestamp ,
 
 True, если обработка прошла успешно, и false, если какой-либо из argument недействителен. О других сбоях сообщают счетчики. Эту function не следует вызывать из callback. callback подписки могут выполняться синхронно до возврата этой function. lifetime can_data может закончиться после возврата этой function. Доминирующими затратами в устойчивом состоянии являются поиск по подписке/сеансу во время регистрации; memory RX выделяется только тогда, когда требуется новое состояние, а владение payload нескольких frame передается через источник.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`canard_ingest_frame`](../net.lm2#L1159):**
+**Форма вызова [`canard_ingest_frame`](../net.lm2#L1605):**
 
 ```lm2
 net\can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_index input_extended_can_id input_can_data)
@@ -103,15 +107,17 @@ net\can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_ind
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kind` | `c.lmx_control_extra_libcanard_readonly_canard_kind_t_db54b4b7a1` | — |
+| `kind` | `const_canard_kind_t` | — |
+
+**Тип результата LMX:** `uint_least8_t`.
 
 ```c
 static inline uint_least8_t canard_kind_version ( const canard_kind_t kind )
 ```
 
-**Native result:** `uint_least8_t`.
+**Нативный результат:** `uint_least8_t`.
 
-**Форма вызова [`canard_kind_version`](../net.lm2#L909):**
+**Форма вызова [`canard_kind_version`](../net.lm2#L1209):**
 
 ```lm2
 net\can\libcanard\canard_kind_version(input_kind)
@@ -131,13 +137,15 @@ net\can\libcanard\canard_kind_version(input_kind)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_vtable_t_const_ec5f78cca5` | — |
-| `memory` | `c.lmx_control_extra_libcanard_readonly_canard_mem_set_t_f0af50971f` | — |
-| `iface_bitmap` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `tx_queue_capacity` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `prng_seed` | `c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315` | — |
-| `filter_count` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `vtable` | `const_canard_vtable_t_ptr_const` | — |
+| `memory` | `const_canard_mem_set_t` | — |
+| `iface_bitmap` | `const_uint_least8_t` | — |
+| `tx_queue_capacity` | `const_size_t` | — |
+| `prng_seed` | `const_uint64_t` | — |
+| `filter_count` | `const_size_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool canard_new ( canard_t * const self , const canard_vtable_t * const vtable , const canard_mem_set_t memory , const uint_least8_t iface_bitmap , const size_t tx_queue_capacity , const uint64_t prng_seed , const size_t filter_count )
@@ -166,9 +174,9 @@ iface_bitmap — набор интерфейсов, доступных на эт
 
 Возвращает true в случае успеха и false, если какой-либо из parameter недействителен.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`canard_new`](../net.lm2#L1109):**
+**Форма вызова [`canard_new`](../net.lm2#L1697):**
 
 ```lm2
 net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bitmap input_tx_queue_capacity input_prng_seed input_filter_count)
@@ -186,7 +194,9 @@ net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_readonly_canard_t_const_0d396a06e1` | — |
+| `self` | `const_canard_t_ptr_const` | — |
+
+**Тип результата LMX:** `uint_least8_t`.
 
 ```c
 uint_least8_t canard_pending_ifaces ( const canard_t * const self )
@@ -194,9 +204,9 @@ uint_least8_t canard_pending_ifaces ( const canard_t * const self )
 
 Возвращает растровое изображение интерфейсов, ожидающих передачи. Это полезно для мультиплексирования IO.
 
-**Native result:** `uint_least8_t`.
+**Нативный результат:** `uint_least8_t`.
 
-**Форма вызова [`canard_pending_ifaces`](../net.lm2#L920):**
+**Форма вызова [`canard_pending_ifaces`](../net.lm2#L1260):**
 
 ```lm2
 net\can\libcanard\canard_pending_ifaces(input_self)
@@ -214,8 +224,8 @@ net\can\libcanard\canard_pending_ifaces(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `tx_ready_iface_bitmap` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `tx_ready_iface_bitmap` | `const_uint_least8_t` | — |
 
 ```c
 void canard_poll ( canard_t * const self , const uint_least8_t tx_ready_iface_bitmap )
@@ -223,9 +233,9 @@ void canard_poll ( canard_t * const self , const uint_least8_t tx_ready_iface_bi
 
 Это необходимо периодически вызывать, чтобы обеспечить живость. function должна вызываться как можно скорее, как только любой из интерфейсов, для которых имеются ожидающие исходящие передачи, станет доступным для записи, и не реже, чем раз в несколько миллисекунд. Частота вызовов определяет разрешение обработки крайнего срока. Работа пропорциональна истекшей/ожидающей работе TX; грязные фильтры RX могут привести к увеличению единовременной платы в зависимости от подписки. Здесь также предпринимаются попытки отложенной реконфигурации аппаратного фильтра.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`canard_poll`](../net.lm2#L1307):**
+**Форма вызова [`canard_poll`](../net.lm2#L1726):**
 
 ```lm2
 net\can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
@@ -243,22 +253,24 @@ net\can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `iface_bitmap` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
-| `subject_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
-| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `deadline` | `const_canard_us_t` | — |
+| `iface_bitmap` | `const_uint_least8_t` | — |
+| `priority` | `const_canard_prio_t` | — |
+| `subject_id` | `const_uint16_t` | — |
+| `transfer_id` | `const_uint_least8_t` | — |
+| `payload` | `const_canard_bytes_chain_t` | — |
+| `user_context` | `void_ptr_const` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool canard_publish_13b ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t subject_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`canard_publish_13b`](../net.lm2#L1206):**
+**Форма вызова [`canard_publish_13b`](../net.lm2#L1629):**
 
 ```lm2
 net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
@@ -278,14 +290,16 @@ net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitma
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `iface_bitmap` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
-| `subject_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
-| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `deadline` | `const_canard_us_t` | — |
+| `iface_bitmap` | `const_uint_least8_t` | — |
+| `priority` | `const_canard_prio_t` | — |
+| `subject_id` | `const_uint16_t` | — |
+| `transfer_id` | `const_uint_least8_t` | — |
+| `payload` | `const_canard_bytes_chain_t` | — |
+| `user_context` | `void_ptr_const` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool canard_publish_16b ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t subject_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -299,9 +313,9 @@ bool canard_publish_16b ( canard_t * const self , const canard_us_t deadline , c
 Возвращает true в случае успеха; false при недопустимых argument, исчерпании queue OOM, TX  или отсутствии доступного интерфейса.
 См. err.oom и err.tx_capacity для OOM/сбоев емкости; падение, поскольку ни один запрошенный интерфейс не доступен, не увеличивает счетчик.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`canard_publish_16b`](../net.lm2#L1222):**
+**Форма вызова [`canard_publish_16b`](../net.lm2#L1645):**
 
 ```lm2
 net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
@@ -319,8 +333,8 @@ net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitma
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `obj` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_t_41ae134ab4` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `obj` | `const_canard_bytes_t` | — |
 
 ```c
 void canard_refcount_dec ( canard_t * const self , const canard_bytes_t obj )
@@ -328,9 +342,9 @@ void canard_refcount_dec ( canard_t * const self , const canard_bytes_t obj )
 
 Выпустите frame TX, сохраненный ранее. self должен владеть базовым ресурсом tx_frame. Это не применимо к представлениям payload RX.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`canard_refcount_dec`](../net.lm2#L1017):**
+**Форма вызова [`canard_refcount_dec`](../net.lm2#L1477):**
 
 ```lm2
 net\can\libcanard\canard_refcount_dec(input_self input_obj)
@@ -348,7 +362,7 @@ net\can\libcanard\canard_refcount_dec(input_self input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_t_41ae134ab4` | — |
+| `obj` | `const_canard_bytes_t` | — |
 
 ```c
 void canard_refcount_inc ( const canard_bytes_t obj )
@@ -356,9 +370,9 @@ void canard_refcount_inc ( const canard_bytes_t obj )
 
 Сохраните представление frame TX, полученное из tx(), чтобы оно могло пережить callback и запись в queue TX. Сохраненное представление должно быть освобождено до вызова canard_destroy() на instance-владельце. Это не применимо к представлениям payload RX.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`canard_refcount_inc`](../net.lm2#L899):**
+**Форма вызова [`canard_refcount_inc`](../net.lm2#L1189):**
 
 ```lm2
 net\can\libcanard\canard_refcount_inc(input_obj)
@@ -376,14 +390,16 @@ net\can\libcanard\canard_refcount_inc(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
-| `service_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `server_node_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
-| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `deadline` | `const_canard_us_t` | — |
+| `priority` | `const_canard_prio_t` | — |
+| `service_id` | `const_uint16_t` | — |
+| `server_node_id` | `const_uint_least8_t` | — |
+| `transfer_id` | `const_uint_least8_t` | — |
+| `payload` | `const_canard_bytes_chain_t` | — |
+| `user_context` | `void_ptr_const` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool canard_request ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint16_t service_id , const uint_least8_t server_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -391,9 +407,9 @@ bool canard_request ( canard_t * const self , const canard_us_t deadline , const
 
 Поставить запрос на обслуживание на всех ifaces; другая семантика, режимы сбоя и модель memory соответствуют canard_publish().
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`canard_request`](../net.lm2#L1004):**
+**Форма вызова [`canard_request`](../net.lm2#L1528):**
 
 ```lm2
 net\can\libcanard\canard_request(input_self input_deadline input_priority input_service_id input_server_node_id input_transfer_id input_payload input_user_context)
@@ -411,14 +427,16 @@ net\can\libcanard\canard_request(input_self input_deadline input_priority input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
-| `service_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `client_node_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
-| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `deadline` | `const_canard_us_t` | — |
+| `priority` | `const_canard_prio_t` | — |
+| `service_id` | `const_uint16_t` | — |
+| `client_node_id` | `const_uint_least8_t` | — |
+| `transfer_id` | `const_uint_least8_t` | — |
+| `payload` | `const_canard_bytes_chain_t` | — |
+| `user_context` | `void_ptr_const` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool canard_respond ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint16_t service_id , const uint_least8_t client_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -426,9 +444,9 @@ bool canard_respond ( canard_t * const self , const canard_us_t deadline , const
 
 Поставить в очередь ответ службы на всех ifaces; другая семантика, режимы сбоя и модель memory соответствуют canard_publish().
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`canard_respond`](../net.lm2#L979):**
+**Форма вызова [`canard_respond`](../net.lm2#L1503):**
 
 ```lm2
 net\can\libcanard\canard_respond(input_self input_deadline input_priority input_service_id input_client_node_id input_transfer_id input_payload input_user_context)
@@ -446,8 +464,10 @@ net\can\libcanard\canard_respond(input_self input_deadline input_priority input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `node_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `node_id` | `const_uint_least8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool canard_set_node_id ( canard_t * const self , const uint_least8_t node_id )
@@ -455,9 +475,9 @@ bool canard_set_node_id ( canard_t * const self , const uint_least8_t node_id )
 
 Его можно вызвать после инициализации, чтобы вручную назначить нужный узел — ID. Это не отключает мониторинг занятости/столкновений; назначенный ID будет изменен, если будет обнаружено столкновение. Начатые многокадровые продолжения TX отменяются, а реконфигурация фильтра запланирована на следующий canard_poll(). Анонимный узел ID не разрешен. Ноль подходит только в том случае, если не требуется совместимость с устаревшим протоколом. Возвращает false, если какой-либо из argument недействителен.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`canard_set_node_id`](../net.lm2#L1294):**
+**Форма вызова [`canard_set_node_id`](../net.lm2#L1713):**
 
 ```lm2
 net\can\libcanard\canard_set_node_id(input_self input_node_id)
@@ -475,20 +495,22 @@ net\can\libcanard\canard_set_node_id(input_self input_node_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
-| `subject_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `transfer_id_timeout` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
+| `subject_id` | `const_uint16_t` | — |
+| `extent` | `const_size_t` | — |
+| `transfer_id_timeout` | `const_canard_us_t` | — |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+
+**Тип результата LMX:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_subscribe_13b ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t subject_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
 ```
 
-**Native result:** `canard_subscription_t *`.
+**Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_subscribe_13b`](../net.lm2#L1265):**
+**Форма вызова [`canard_subscribe_13b`](../net.lm2#L1358):**
 
 ```lm2
 net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
@@ -508,12 +530,14 @@ net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subje
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
-| `subject_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `transfer_id_timeout` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
+| `subject_id` | `const_uint16_t` | — |
+| `extent` | `const_size_t` | — |
+| `transfer_id_timeout` | `const_canard_us_t` | — |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+
+**Тип результата LMX:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_subscribe_16b ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t subject_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
@@ -526,9 +550,9 @@ canard_subscription_t * canard_subscribe_16b ( canard_t * const self , canard_su
 
 Возвращает переданную подписку в случае успеха, действующую подписку, если уже существует подписка на тот же предмет, или NULL, если какой-либо из argument недействителен. Забивает пройденную подписку при сбое.
 
-**Native result:** `canard_subscription_t *`.
+**Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_subscribe_16b`](../net.lm2#L1278):**
+**Форма вызова [`canard_subscribe_16b`](../net.lm2#L1371):**
 
 ```lm2
 net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
@@ -546,12 +570,14 @@ net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subje
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
-| `service_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `transfer_id_timeout` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
+| `service_id` | `const_uint16_t` | — |
+| `extent` | `const_size_t` | — |
+| `transfer_id_timeout` | `const_canard_us_t` | — |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+
+**Тип результата LMX:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_subscribe_request ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t service_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
@@ -559,9 +585,9 @@ canard_subscription_t * canard_subscribe_request ( canard_t * const self , canar
 
 Одноадресные передачи в Cyphal/can v1.1 должны моделироваться как запросы к сервису-ID 511,  с array элементов 128 счетчиков передачи-ID, по одному на каждый удаленный компьютер. Для удовлетворения требований дедупликации требуется некоторый большой ненулевой timeout передачи-ID. Это выходит за рамки данной библиотеки, поэтому здесь не реализовано. Для каждой услуги может быть не более одной подписки по запросу — ID. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-**Native result:** `canard_subscription_t *`.
+**Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_subscribe_request`](../net.lm2#L1246):**
+**Форма вызова [`canard_subscribe_request`](../net.lm2#L1339):**
 
 ```lm2
 net\can\libcanard\canard_subscribe_request(input_self input_subscription input_service_id input_extent input_transfer_id_timeout input_vtable)
@@ -579,11 +605,13 @@ net\can\libcanard\canard_subscribe_request(input_self input_subscription input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
-| `service_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
+| `service_id` | `const_uint16_t` | — |
+| `extent` | `const_size_t` | — |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+
+**Тип результата LMX:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_subscribe_response ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t service_id , const size_t extent , const canard_subscription_vtable_t * const vtable )
@@ -591,9 +619,9 @@ canard_subscription_t * canard_subscribe_response ( canard_t * const self , cana
 
 На каждую услугу может быть не более одной подписки на ответ — ID. Передачи ответов обязательно имеют нулевое timeout передачи — ID: https://github.com/OpenCyphal/libcanard/issues/247. Обновления подписки записываются во время журнала; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-**Native result:** `canard_subscription_t *`.
+**Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_subscribe_response`](../net.lm2#L953):**
+**Форма вызова [`canard_subscribe_response`](../net.lm2#L1417):**
 
 ```lm2
 net\can\libcanard\canard_subscribe_response(input_self input_subscription input_service_id input_extent input_vtable)
@@ -611,8 +639,8 @@ net\can\libcanard\canard_subscribe_response(input_self input_subscription input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
 
 ```c
 void canard_unsubscribe ( canard_t * const self , canard_subscription_t * const subscription )
@@ -620,9 +648,9 @@ void canard_unsubscribe ( canard_t * const self , canard_subscription_t * const 
 
 Это можно использовать для отмены всех видов подписок, в т.ч. v0. Сложность зависит от времени регистрации в наборе подписок плюс линейно от количества принадлежащих ему удаленных сеансов.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`canard_unsubscribe`](../net.lm2#L1085):**
+**Форма вызова [`canard_unsubscribe`](../net.lm2#L1315):**
 
 ```lm2
 net\can\libcanard\canard_unsubscribe(input_self input_subscription)
@@ -640,7 +668,9 @@ net\can\libcanard\canard_unsubscribe(input_self input_subscription)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data_type_signature` | `c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315` | — |
+| `data_type_signature` | `const_uint64_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 uint16_t canard_v0_crc_seed_from_data_type_signature ( const uint64_t data_type_signature )
@@ -648,9 +678,9 @@ uint16_t canard_v0_crc_seed_from_data_type_signature ( const uint64_t data_type_
 
 Вычисляет контрольную сумму CRC-16/CCITT-FALSE  signature datatype в byte order с прямым byte order. Это значение затем используется для заполнения передачи CRC для передач UAVCAN v0 и DroneCAN.
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`canard_v0_crc_seed_from_data_type_signature`](../net.lm2#L932):**
+**Форма вызова [`canard_v0_crc_seed_from_data_type_signature`](../net.lm2#L1292):**
 
 ```lm2
 net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_signature)
@@ -668,15 +698,17 @@ net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_si
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `iface_bitmap` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
-| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
-| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `deadline` | `const_canard_us_t` | — |
+| `iface_bitmap` | `const_uint_least8_t` | — |
+| `priority` | `const_canard_prio_t` | — |
+| `data_type_id` | `const_uint16_t` | — |
+| `crc_seed` | `const_uint16_t` | — |
+| `transfer_id` | `const_uint_least8_t` | — |
+| `payload` | `const_canard_bytes_chain_t` | — |
+| `user_context` | `void_ptr_const` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool canard_v0_publish ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t data_type_id , const uint16_t crc_seed , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -709,9 +741,9 @@ Interface bitmap объединяется побитовой операцией 
 Возвращает true в случае успеха; false при недопустимых argument, исчерпании queue OOM, TX  или отсутствии доступного интерфейса.
 Требуется ненулевой локальный узел ID.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`canard_v0_publish`](../net.lm2#L1137):**
+**Форма вызова [`canard_v0_publish`](../net.lm2#L1673):**
 
 ```lm2
 net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
@@ -729,15 +761,17 @@ net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
-| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `server_node_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
-| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `deadline` | `const_canard_us_t` | — |
+| `priority` | `const_canard_prio_t` | — |
+| `data_type_id` | `const_uint_least8_t` | — |
+| `crc_seed` | `const_uint16_t` | — |
+| `server_node_id` | `const_uint_least8_t` | — |
+| `transfer_id` | `const_uint_least8_t` | — |
+| `payload` | `const_canard_bytes_chain_t` | — |
+| `user_context` | `void_ptr_const` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool canard_v0_request ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint_least8_t data_type_id , const uint16_t crc_seed , const uint_least8_t server_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -745,9 +779,9 @@ bool canard_v0_request ( canard_t * const self , const canard_us_t deadline , co
 
 Поставьте в очередь запрос на обслуживание устаревшей версии 0 на всех интерфейсах. Требуются ненулевой локальный узел ID и ненулевой целевой узел ID; другая семантика TX соответствует canard_v0_publish().
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`canard_v0_request`](../net.lm2#L1072):**
+**Форма вызова [`canard_v0_request`](../net.lm2#L1583):**
 
 ```lm2
 net\can\libcanard\canard_v0_request(input_self input_deadline input_priority input_data_type_id input_crc_seed input_server_node_id input_transfer_id input_payload input_user_context)
@@ -765,15 +799,17 @@ net\can\libcanard\canard_v0_request(input_self input_deadline input_priority inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
-| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `client_node_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
-| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `deadline` | `const_canard_us_t` | — |
+| `priority` | `const_canard_prio_t` | — |
+| `data_type_id` | `const_uint_least8_t` | — |
+| `crc_seed` | `const_uint16_t` | — |
+| `client_node_id` | `const_uint_least8_t` | — |
+| `transfer_id` | `const_uint_least8_t` | — |
+| `payload` | `const_canard_bytes_chain_t` | — |
+| `user_context` | `void_ptr_const` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool canard_v0_respond ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint_least8_t data_type_id , const uint16_t crc_seed , const uint_least8_t client_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -781,9 +817,9 @@ bool canard_v0_respond ( canard_t * const self , const canard_us_t deadline , co
 
 Поставьте в очередь ответ службы устаревшей версии 0 на всех интерфейсах. Требуются ненулевой локальный узел ID и ненулевой целевой узел ID; другая семантика TX соответствует canard_v0_publish().
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`canard_v0_respond`](../net.lm2#L1045):**
+**Форма вызова [`canard_v0_respond`](../net.lm2#L1556):**
 
 ```lm2
 net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority input_data_type_id input_crc_seed input_client_node_id input_transfer_id input_payload input_user_context)
@@ -801,13 +837,15 @@ net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
-| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `transfer_id_timeout` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
+| `data_type_id` | `const_uint16_t` | — |
+| `crc_seed` | `const_uint16_t` | — |
+| `extent` | `const_size_t` | — |
+| `transfer_id_timeout` | `const_canard_us_t` | — |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+
+**Тип результата LMX:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_v0_subscribe ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
@@ -815,9 +853,9 @@ canard_subscription_t * canard_v0_subscribe ( canard_t * const self , canard_sub
 
 Зарегистрируйте подписку на сообщения устаревшей версии 0. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b(). Анонимные сообщения v0 содержат только младшие bit datatype 2 ID, поэтому их может принимать только data_type_id в [0,3] .
 
-**Native result:** `canard_subscription_t *`.
+**Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_v0_subscribe`](../net.lm2#L1332):**
+**Форма вызова [`canard_v0_subscribe`](../net.lm2#L1396):**
 
 ```lm2
 net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
@@ -835,13 +873,15 @@ net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_t
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
-| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `transfer_id_timeout` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
+| `data_type_id` | `const_uint_least8_t` | — |
+| `crc_seed` | `const_uint16_t` | — |
+| `extent` | `const_size_t` | — |
+| `transfer_id_timeout` | `const_canard_us_t` | — |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+
+**Тип результата LMX:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_v0_subscribe_request ( canard_t * const self , canard_subscription_t * const subscription , const uint_least8_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
@@ -849,9 +889,9 @@ canard_subscription_t * canard_v0_subscribe_request ( canard_t * const self , ca
 
 Зарегистрируйте подписку на запрос устаревшей версии 0. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-**Native result:** `canard_subscription_t *`.
+**Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_v0_subscribe_request`](../net.lm2#L1356):**
+**Форма вызова [`canard_v0_subscribe_request`](../net.lm2#L1441):**
 
 ```lm2
 net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
@@ -869,12 +909,14 @@ net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
-| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
+| `data_type_id` | `const_uint_least8_t` | — |
+| `crc_seed` | `const_uint16_t` | — |
+| `extent` | `const_size_t` | — |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+
+**Тип результата LMX:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_v0_subscribe_response ( canard_t * const self , canard_subscription_t * const subscription , const uint_least8_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_subscription_vtable_t * const vtable )
@@ -882,9 +924,9 @@ canard_subscription_t * canard_v0_subscribe_response ( canard_t * const self , c
 
 Зарегистрируйте подписку на ответ устаревшей версии 0. Передачи ответов обязательно имеют нулевой timeout передачи — ID. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-**Native result:** `canard_subscription_t *`.
+**Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_v0_subscribe_response`](../net.lm2#L1182):**
+**Форма вызова [`canard_v0_subscribe_response`](../net.lm2#L1464):**
 
 ```lm2
 net\can\libcanard\canard_v0_subscribe_response(input_self input_subscription input_data_type_id input_crc_seed input_extent input_vtable)

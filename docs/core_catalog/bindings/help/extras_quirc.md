@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_extras_quirc_struct_quirc_4700b9a224` | — |
+| `q` | `@struct_quirc` | — |
 | `w` | `@int` | — |
 | `h` | `@int` | — |
+
+**LMX result type:** `@uint8_t`.
 
 ```c
 uint8_t * quirc_begin ( struct quirc * q , int * w , int * h )
@@ -29,7 +31,7 @@ code may be obtained using accessor functions described below.
 
 **Native result:** `uint8_t *`.
 
-**Call shape [`quirc_begin`](../image.lm2#L1910):**
+**Call shape [`quirc_begin`](../image.lm2#L2183):**
 
 ```lm2
 image\code\quirc\quirc_begin(input_q input_w input_h)
@@ -47,7 +49,9 @@ Source: [quirc.h:47](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_extras_quirc_readonly_struct_quirc_155019fb75` | — |
+| `q` | `@const_struct_quirc` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int quirc_count ( const struct quirc * q )
@@ -57,7 +61,7 @@ Return the number of QR-codes identified in the last processed image.
 
 **Native result:** `int`.
 
-**Call shape [`quirc_count`](../image.lm2#L1815):**
+**Call shape [`quirc_count`](../image.lm2#L2234):**
 
 ```lm2
 image\code\quirc\quirc_count(input_q)
@@ -75,8 +79,10 @@ Source: [quirc.h:158](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `c.lmx_extras_quirc_readonly_struct_quirc_code_1a3baf9a62` | — |
-| `data` | `c.lmx_extras_quirc_struct_quirc_data_d1935a26ee` | — |
+| `code` | `@const_struct_quirc_code` | — |
+| `data` | `@struct_quirc_data` | — |
+
+**LMX result type:** `quirc_decode_error_t`.
 
 ```c
 quirc_decode_error_t quirc_decode ( const struct quirc_code * code , struct quirc_data * data )
@@ -86,7 +92,7 @@ Decode a QR-code, returning the payload data.
 
 **Native result:** `quirc_decode_error_t`.
 
-**Call shape [`quirc_decode`](../image.lm2#L1878):**
+**Call shape [`quirc_decode`](../image.lm2#L2137):**
 
 ```lm2
 image\code\quirc\quirc_decode(input_code input_data)
@@ -104,7 +110,7 @@ Source: [quirc.h:167](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_extras_quirc_struct_quirc_4700b9a224` | — |
+| `q` | `@struct_quirc` | — |
 
 ```c
 void quirc_destroy ( struct quirc * q )
@@ -114,7 +120,7 @@ Destroy a QR-code recognizer.
 
 **Native result:** `void`.
 
-**Call shape [`quirc_destroy`](../image.lm2#L1825):**
+**Call shape [`quirc_destroy`](../image.lm2#L2244):**
 
 ```lm2
 image\code\quirc\quirc_destroy(input_q)
@@ -132,7 +138,7 @@ Source: [quirc.h:36](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_extras_quirc_struct_quirc_4700b9a224` | — |
+| `q` | `@struct_quirc` | — |
 
 ```c
 void quirc_end ( struct quirc * q )
@@ -140,7 +146,7 @@ void quirc_end ( struct quirc * q )
 
 **Native result:** `void`.
 
-**Call shape [`quirc_end`](../image.lm2#L1830):**
+**Call shape [`quirc_end`](../image.lm2#L2249):**
 
 ```lm2
 image\code\quirc\quirc_end(input_q)
@@ -160,9 +166,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_extras_quirc_readonly_struct_quirc_155019fb75` | — |
+| `q` | `@const_struct_quirc` | — |
 | `index` | `int` | — |
-| `code` | `c.lmx_extras_quirc_struct_quirc_code_ef84a9df83` | — |
+| `code` | `@struct_quirc_code` | — |
 
 ```c
 void quirc_extract ( const struct quirc * q , int index , struct quirc_code * code )
@@ -172,7 +178,7 @@ Extract the QR-code specified by the given index.
 
 **Native result:** `void`.
 
-**Call shape [`quirc_extract`](../image.lm2#L1865):**
+**Call shape [`quirc_extract`](../image.lm2#L2151):**
 
 ```lm2
 image\code\quirc\quirc_extract(input_q input_index input_code)
@@ -190,7 +196,7 @@ Source: [quirc.h:163](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `c.lmx_extras_quirc_struct_quirc_code_ef84a9df83` | — |
+| `code` | `@struct_quirc_code` | — |
 
 ```c
 void quirc_flip ( struct quirc_code * code )
@@ -200,7 +206,7 @@ Flip a QR-code according to optional mirror feature of ISO 18004:2015
 
 **Native result:** `void`.
 
-**Call shape [`quirc_flip`](../image.lm2#L1840):**
+**Call shape [`quirc_flip`](../image.lm2#L2259):**
 
 ```lm2
 image\code\quirc\quirc_flip(input_code)
@@ -218,6 +224,8 @@ Source: [quirc.h:171](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587b
 
 No arguments.
 
+**LMX result type:** `@struct_quirc`.
+
 ```c
 struct quirc * quirc_new ( void )
 ```
@@ -226,7 +234,7 @@ Construct a new QR-code recognizer. This function will return NULL if sufficient
 
 **Native result:** `struct quirc *`.
 
-**Call shape [`quirc_new`](../image.lm2#L1929):**
+**Call shape [`quirc_new`](../image.lm2#L2202):**
 
 ```lm2
 image\code\quirc\quirc_new()
@@ -244,9 +252,11 @@ Source: [quirc.h:31](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_extras_quirc_struct_quirc_4700b9a224` | — |
+| `q` | `@struct_quirc` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int quirc_resize ( struct quirc * q , int w , int h )
@@ -259,7 +269,7 @@ not be allocated.
 
 **Native result:** `int`.
 
-**Call shape [`quirc_resize`](../image.lm2#L1893):**
+**Call shape [`quirc_resize`](../image.lm2#L2166):**
 
 ```lm2
 image\code\quirc\quirc_resize(input_q input_w input_h)
@@ -277,7 +287,9 @@ Source: [quirc.h:39](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `c.quirc_decode_error_t` | — |
+| `err` | `quirc_decode_error_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * quirc_strerror ( quirc_decode_error_t err )
@@ -287,7 +299,7 @@ Return a string error message for an error code.
 
 **Native result:** `const char *`.
 
-**Call shape [`quirc_strerror`](../image.lm2#L1851):**
+**Call shape [`quirc_strerror`](../image.lm2#L2223):**
 
 ```lm2
 image\code\quirc\quirc_strerror(input_err)
@@ -305,6 +317,8 @@ Source: [quirc.h:77](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bb
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 const char * quirc_version ( void )
 ```
@@ -313,7 +327,7 @@ Obtain the library version string.
 
 **Native result:** `const char *`.
 
-**Call shape [`quirc_version`](../image.lm2#L1920):**
+**Call shape [`quirc_version`](../image.lm2#L2193):**
 
 ```lm2
 image\code\quirc\quirc_version()

@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.ccd_real_t` | — |
-| `b` | `c.ccd_real_t` | — |
+| `a` | `ccd_real_t` | — |
+| `b` | `ccd_real_t` | — |
+
+**LMX result type:** `ccd_inline_int`.
 
 ```c
 _ccd_inline int ccdEq ( ccd_real_t a , ccd_real_t b )
@@ -24,7 +26,7 @@ Returns true if a and b equal. *
 
 **Native result:** `_ccd_inline int`.
 
-**Call shape [`ccdEq`](../geo.lm2#L1109):**
+**Call shape [`ccdEq`](../geo.lm2#L1329):**
 
 ```lm2
 geo\collision\libccd\ccdEq(input_a input_b)
@@ -42,9 +44,9 @@ Source: [vec3.h:109](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `o1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
-| `o2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
-| `dir` | `@c.ccd_vec3_t` | — |
+| `o1` | `const_void_ptr` | — |
+| `o2` | `const_void_ptr` | — |
+| `dir` | `@ccd_vec3_t` | — |
 
 ```c
 CCD_EXPORT void ccdFirstDirDefault ( const void * o1 , const void * o2 , ccd_vec3_t * dir )
@@ -54,7 +56,7 @@ Default first direction.
 
 **Native result:** `void`.
 
-**Call shape [`ccdFirstDirDefault`](../geo.lm2#L1250):**
+**Call shape [`ccdFirstDirDefault`](../geo.lm2#L1399):**
 
 ```lm2
 geo\collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
@@ -72,9 +74,11 @@ Source: [ccd.h:72](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b44337
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
-| `obj2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
-| `ccd` | `c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d` | — |
+| `obj1` | `const_void_ptr` | — |
+| `obj2` | `const_void_ptr` | — |
+| `ccd` | `@const_ccd_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CCD_EXPORT int ccdGJKIntersect ( const void * obj1 , const void * obj2 , const ccd_t * ccd )
@@ -84,7 +88,7 @@ Returns true if two given objects interest.
 
 **Native result:** `int`.
 
-**Call shape [`ccdGJKIntersect`](../geo.lm2#L1265):**
+**Call shape [`ccdGJKIntersect`](../geo.lm2#L1414):**
 
 ```lm2
 geo\collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
@@ -102,12 +106,14 @@ Source: [ccd.h:93](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b44337
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
-| `obj2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
-| `ccd` | `c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d` | — |
-| `depth` | `@c.ccd_real_t` | — |
-| `dir` | `@c.ccd_vec3_t` | — |
-| `pos` | `@c.ccd_vec3_t` | — |
+| `obj1` | `const_void_ptr` | — |
+| `obj2` | `const_void_ptr` | — |
+| `ccd` | `@const_ccd_t` | — |
+| `depth` | `@ccd_real_t` | — |
+| `dir` | `@ccd_vec3_t` | — |
+| `pos` | `@ccd_vec3_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CCD_EXPORT int ccdGJKPenetration ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_real_t * depth , ccd_vec3_t * dir , ccd_vec3_t * pos )
@@ -124,7 +130,7 @@ If memory allocation fails -2 is returned.
 
 **Native result:** `int`.
 
-**Call shape [`ccdGJKPenetration`](../geo.lm2#L1315):**
+**Call shape [`ccdGJKPenetration`](../geo.lm2#L1445):**
 
 ```lm2
 geo\collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
@@ -142,10 +148,12 @@ Source: [ccd.h:110](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
-| `obj2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
-| `ccd` | `c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d` | — |
-| `sep` | `@c.ccd_vec3_t` | — |
+| `obj1` | `const_void_ptr` | — |
+| `obj2` | `const_void_ptr` | — |
+| `ccd` | `@const_ccd_t` | — |
+| `sep` | `@ccd_vec3_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CCD_EXPORT int ccdGJKSeparate ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_vec3_t * sep )
@@ -155,7 +163,7 @@ This function computes separation vector of two objects. Separation vector is mi
 
 **Native result:** `int`.
 
-**Call shape [`ccdGJKSeparate`](../geo.lm2#L1292):**
+**Call shape [`ccdGJKSeparate`](../geo.lm2#L1477):**
 
 ```lm2
 geo\collision\libccd\ccdGJKSeparate(input_obj1 input_obj2 input_ccd input_sep)
@@ -173,7 +181,9 @@ Source: [ccd.h:99](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b44337
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `val` | `c.ccd_real_t` | — |
+| `val` | `ccd_real_t` | — |
+
+**LMX result type:** `ccd_inline_int`.
 
 ```c
 _ccd_inline int ccdIsZero ( ccd_real_t val )
@@ -183,7 +193,7 @@ Returns true if val is zero. *
 
 **Native result:** `_ccd_inline int`.
 
-**Call shape [`ccdIsZero`](../geo.lm2#L1119):**
+**Call shape [`ccdIsZero`](../geo.lm2#L1339):**
 
 ```lm2
 geo\collision\libccd\ccdIsZero(input_val)
@@ -201,9 +211,11 @@ Source: [vec3.h:107](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
-| `obj2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
-| `ccd` | `c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d` | — |
+| `obj1` | `const_void_ptr` | — |
+| `obj2` | `const_void_ptr` | — |
+| `ccd` | `@const_ccd_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CCD_EXPORT int ccdMPRIntersect ( const void * obj1 , const void * obj2 , const ccd_t * ccd )
@@ -213,7 +225,7 @@ Returns true if two given objects intersect - MPR algorithm is used.
 
 **Native result:** `int`.
 
-**Call shape [`ccdMPRIntersect`](../geo.lm2#L1273):**
+**Call shape [`ccdMPRIntersect`](../geo.lm2#L1422):**
 
 ```lm2
 geo\collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
@@ -231,12 +243,14 @@ Source: [ccd.h:128](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
-| `obj2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
-| `ccd` | `c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d` | — |
-| `depth` | `@c.ccd_real_t` | — |
-| `dir` | `@c.ccd_vec3_t` | — |
-| `pos` | `@c.ccd_vec3_t` | — |
+| `obj1` | `const_void_ptr` | — |
+| `obj2` | `const_void_ptr` | — |
+| `ccd` | `@const_ccd_t` | — |
+| `depth` | `@ccd_real_t` | — |
+| `dir` | `@ccd_vec3_t` | — |
+| `pos` | `@ccd_vec3_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CCD_EXPORT int ccdMPRPenetration ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_real_t * depth , ccd_vec3_t * dir , ccd_vec3_t * pos )
@@ -251,7 +265,7 @@ Returns 0 if obj1 and obj2 intersect, otherwise -1 is returned.
 
 **Native result:** `int`.
 
-**Call shape [`ccdMPRPenetration`](../geo.lm2#L1328):**
+**Call shape [`ccdMPRPenetration`](../geo.lm2#L1458):**
 
 ```lm2
 geo\collision\libccd\ccdMPRPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
@@ -269,8 +283,10 @@ Source: [ccd.h:134](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@c.ccd_quat_t` | — |
-| `src` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
+| `dest` | `@ccd_quat_t` | — |
+| `src` | `@const_ccd_quat_t` | — |
+
+**LMX result type:** `ccd_inline_void`.
 
 ```c
 _ccd_inline void ccdQuatCopy ( ccd_quat_t * dest , const ccd_quat_t * src )
@@ -278,7 +294,7 @@ _ccd_inline void ccdQuatCopy ( ccd_quat_t * dest , const ccd_quat_t * src )
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape [`ccdQuatCopy`](../geo.lm2#L1410):**
+**Call shape [`ccdQuatCopy`](../geo.lm2#L1544):**
 
 ```lm2
 geo\collision\libccd\ccdQuatCopy(input_dest input_src)
@@ -298,7 +314,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@c.ccd_quat_t` | — |
+| `q` | `@ccd_quat_t` | — |
+
+**LMX result type:** `ccd_inline_int`.
 
 ```c
 _ccd_inline int ccdQuatInvert ( ccd_quat_t * q )
@@ -308,7 +326,7 @@ Inverts quaternion. Returns 0 on success.
 
 **Native result:** `_ccd_inline int`.
 
-**Call shape [`ccdQuatInvert`](../geo.lm2#L1531):**
+**Call shape [`ccdQuatInvert`](../geo.lm2#L1718):**
 
 ```lm2
 geo\collision\libccd\ccdQuatInvert(input_q)
@@ -326,8 +344,10 @@ Source: [quat.h:60](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@c.ccd_quat_t` | — |
-| `src` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
+| `dest` | `@ccd_quat_t` | — |
+| `src` | `@const_ccd_quat_t` | — |
+
+**LMX result type:** `ccd_inline_int`.
 
 ```c
 _ccd_inline int ccdQuatInvert2 ( ccd_quat_t * dest , const ccd_quat_t * src )
@@ -335,7 +355,7 @@ _ccd_inline int ccdQuatInvert2 ( ccd_quat_t * dest , const ccd_quat_t * src )
 
 **Native result:** `_ccd_inline int`.
 
-**Call shape [`ccdQuatInvert2`](../geo.lm2#L1399):**
+**Call shape [`ccdQuatInvert2`](../geo.lm2#L1533):**
 
 ```lm2
 geo\collision\libccd\ccdQuatInvert2(input_dest input_src)
@@ -355,7 +375,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
+| `q` | `@const_ccd_quat_t` | — |
+
+**LMX result type:** `ccd_inline_ccd_real_t`.
 
 ```c
 _ccd_inline ccd_real_t ccdQuatLen ( const ccd_quat_t * q )
@@ -363,7 +385,7 @@ _ccd_inline ccd_real_t ccdQuatLen ( const ccd_quat_t * q )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape [`ccdQuatLen`](../geo.lm2#L1135):**
+**Call shape [`ccdQuatLen`](../geo.lm2#L1744):**
 
 ```lm2
 geo\collision\libccd\ccdQuatLen(input_q)
@@ -383,7 +405,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
+| `q` | `@const_ccd_quat_t` | — |
+
+**LMX result type:** `ccd_inline_ccd_real_t`.
 
 ```c
 _ccd_inline ccd_real_t ccdQuatLen2 ( const ccd_quat_t * q )
@@ -393,7 +417,7 @@ _ccd_inline ccd_real_t ccdQuatLen2 ( const ccd_quat_t * q )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape [`ccdQuatLen2`](../geo.lm2#L1141):**
+**Call shape [`ccdQuatLen2`](../geo.lm2#L1750):**
 
 ```lm2
 geo\collision\libccd\ccdQuatLen2(input_q)
@@ -411,8 +435,10 @@ Source: [quat.h:74](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@c.ccd_quat_t` | — |
-| `q2` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
+| `q` | `@ccd_quat_t` | — |
+| `q2` | `@const_ccd_quat_t` | — |
+
+**LMX result type:** `ccd_inline_void`.
 
 ```c
 _ccd_inline void ccdQuatMul ( ccd_quat_t * q , const ccd_quat_t * q2 )
@@ -422,7 +448,7 @@ q = q * q2
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape [`ccdQuatMul`](../geo.lm2#L1422):**
+**Call shape [`ccdQuatMul`](../geo.lm2#L1556):**
 
 ```lm2
 geo\collision\libccd\ccdQuatMul(input_q input_q2)
@@ -440,9 +466,11 @@ Source: [quat.h:49](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@c.ccd_quat_t` | — |
-| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
-| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
+| `q` | `@ccd_quat_t` | — |
+| `a` | `@const_ccd_quat_t` | — |
+| `b` | `@const_ccd_quat_t` | — |
+
+**LMX result type:** `ccd_inline_void`.
 
 ```c
 _ccd_inline void ccdQuatMul2 ( ccd_quat_t * q , const ccd_quat_t * a , const ccd_quat_t * b )
@@ -452,7 +480,7 @@ q = a * b
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape [`ccdQuatMul2`](../geo.lm2#L1387):**
+**Call shape [`ccdQuatMul2`](../geo.lm2#L1571):**
 
 ```lm2
 geo\collision\libccd\ccdQuatMul2(input_q input_a input_b)
@@ -470,7 +498,9 @@ Source: [quat.h:54](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@c.ccd_quat_t` | — |
+| `q` | `@ccd_quat_t` | — |
+
+**LMX result type:** `ccd_inline_int`.
 
 ```c
 _ccd_inline int ccdQuatNormalize ( ccd_quat_t * q )
@@ -478,7 +508,7 @@ _ccd_inline int ccdQuatNormalize ( ccd_quat_t * q )
 
 **Native result:** `_ccd_inline int`.
 
-**Call shape [`ccdQuatNormalize`](../geo.lm2#L1536):**
+**Call shape [`ccdQuatNormalize`](../geo.lm2#L1723):**
 
 ```lm2
 geo\collision\libccd\ccdQuatNormalize(input_q)
@@ -498,8 +528,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@c.ccd_vec3_t` | — |
-| `q` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
+| `v` | `@ccd_vec3_t` | — |
+| `q` | `@const_ccd_quat_t` | — |
+
+**LMX result type:** `ccd_inline_void`.
 
 ```c
 _ccd_inline void ccdQuatRotVec ( ccd_vec3_t * v , const ccd_quat_t * q )
@@ -509,7 +541,7 @@ Rotate vector v by quaternion q.
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape [`ccdQuatRotVec`](../geo.lm2#L1464):**
+**Call shape [`ccdQuatRotVec`](../geo.lm2#L1613):**
 
 ```lm2
 geo\collision\libccd\ccdQuatRotVec(input_v input_q)
@@ -527,8 +559,10 @@ Source: [quat.h:68](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@c.ccd_quat_t` | — |
-| `k` | `c.ccd_real_t` | — |
+| `q` | `@ccd_quat_t` | — |
+| `k` | `ccd_real_t` | — |
+
+**LMX result type:** `ccd_inline_void`.
 
 ```c
 _ccd_inline void ccdQuatScale ( ccd_quat_t * q , ccd_real_t k )
@@ -536,7 +570,7 @@ _ccd_inline void ccdQuatScale ( ccd_quat_t * q , ccd_real_t k )
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape [`ccdQuatScale`](../geo.lm2#L1340):**
+**Call shape [`ccdQuatScale`](../geo.lm2#L1489):**
 
 ```lm2
 geo\collision\libccd\ccdQuatScale(input_q input_k)
@@ -556,11 +590,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@c.ccd_quat_t` | — |
-| `x` | `c.ccd_real_t` | — |
-| `y` | `c.ccd_real_t` | — |
-| `z` | `c.ccd_real_t` | — |
-| `w` | `c.ccd_real_t` | — |
+| `q` | `@ccd_quat_t` | — |
+| `x` | `ccd_real_t` | — |
+| `y` | `ccd_real_t` | — |
+| `z` | `ccd_real_t` | — |
+| `w` | `ccd_real_t` | — |
+
+**LMX result type:** `ccd_inline_void`.
 
 ```c
 _ccd_inline void ccdQuatSet ( ccd_quat_t * q , ccd_real_t x , ccd_real_t y , ccd_real_t z , ccd_real_t w )
@@ -568,7 +604,7 @@ _ccd_inline void ccdQuatSet ( ccd_quat_t * q , ccd_real_t x , ccd_real_t y , ccd
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape [`ccdQuatSet`](../geo.lm2#L1358):**
+**Call shape [`ccdQuatSet`](../geo.lm2#L1507):**
 
 ```lm2
 geo\collision\libccd\ccdQuatSet(input_q input_x input_y input_z input_w)
@@ -588,9 +624,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@c.ccd_quat_t` | — |
-| `angle` | `c.ccd_real_t` | — |
-| `axis` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `q` | `@ccd_quat_t` | — |
+| `angle` | `ccd_real_t` | — |
+| `axis` | `@const_ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_inline_void`.
 
 ```c
 _ccd_inline void ccdQuatSetAngleAxis ( ccd_quat_t * q , ccd_real_t angle , const ccd_vec3_t * axis )
@@ -598,7 +636,7 @@ _ccd_inline void ccdQuatSetAngleAxis ( ccd_quat_t * q , ccd_real_t angle , const
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape [`ccdQuatSetAngleAxis`](../geo.lm2#L1372):**
+**Call shape [`ccdQuatSetAngleAxis`](../geo.lm2#L1521):**
 
 ```lm2
 geo\collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
@@ -618,7 +656,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `val` | `c.ccd_real_t` | — |
+| `val` | `ccd_real_t` | — |
+
+**LMX result type:** `ccd_inline_int`.
 
 ```c
 _ccd_inline int ccdSign ( ccd_real_t val )
@@ -628,7 +668,7 @@ Returns sign of value.
 
 **Native result:** `_ccd_inline int`.
 
-**Call shape [`ccdSign`](../geo.lm2#L1125):**
+**Call shape [`ccdSign`](../geo.lm2#L1345):**
 
 ```lm2
 geo\collision\libccd\ccdSign(input_val)
@@ -646,8 +686,10 @@ Source: [vec3.h:105](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@c.ccd_vec3_t` | — |
-| `w` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `v` | `@ccd_vec3_t` | — |
+| `w` | `@const_ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_inline_void`.
 
 ```c
 _ccd_inline void ccdVec3Add ( ccd_vec3_t * v , const ccd_vec3_t * w )
@@ -657,7 +699,7 @@ Adds coordinates of vector w to vector v. v = v + w
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape [`ccdVec3Add`](../geo.lm2#L1477):**
+**Call shape [`ccdVec3Add`](../geo.lm2#L1626):**
 
 ```lm2
 geo\collision\libccd\ccdVec3Add(input_v input_w)
@@ -675,8 +717,10 @@ Source: [vec3.h:151](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@c.ccd_vec3_t` | — |
-| `w` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `v` | `@ccd_vec3_t` | — |
+| `w` | `@const_ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_inline_void`.
 
 ```c
 _ccd_inline void ccdVec3Copy ( ccd_vec3_t * v , const ccd_vec3_t * w )
@@ -686,7 +730,7 @@ v = w
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape [`ccdVec3Copy`](../geo.lm2#L1484):**
+**Call shape [`ccdVec3Copy`](../geo.lm2#L1633):**
 
 ```lm2
 geo\collision\libccd\ccdVec3Copy(input_v input_w)
@@ -704,9 +748,11 @@ Source: [vec3.h:141](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.ccd_vec3_t` | — |
-| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
-| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `d` | `@ccd_vec3_t` | — |
+| `a` | `@const_ccd_vec3_t` | — |
+| `b` | `@const_ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_inline_void`.
 
 ```c
 _ccd_inline void ccdVec3Cross ( ccd_vec3_t * d , const ccd_vec3_t * a , const ccd_vec3_t * b )
@@ -716,7 +762,7 @@ Cross product: d = a x b.
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape [`ccdVec3Cross`](../geo.lm2#L1506):**
+**Call shape [`ccdVec3Cross`](../geo.lm2#L1655):**
 
 ```lm2
 geo\collision\libccd\ccdVec3Cross(input_d input_a input_b)
@@ -734,8 +780,10 @@ Source: [vec3.h:177](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
-| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `a` | `@const_ccd_vec3_t` | — |
+| `b` | `@const_ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_inline_ccd_real_t`.
 
 ```c
 _ccd_inline ccd_real_t ccdVec3Dist2 ( const ccd_vec3_t * a , const ccd_vec3_t * b )
@@ -745,7 +793,7 @@ Returns distance between a and b.
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape [`ccdVec3Dist2`](../geo.lm2#L1154):**
+**Call shape [`ccdVec3Dist2`](../geo.lm2#L1763):**
 
 ```lm2
 geo\collision\libccd\ccdVec3Dist2(input_a input_b)
@@ -763,8 +811,10 @@ Source: [vec3.h:133](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
-| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `a` | `@const_ccd_vec3_t` | — |
+| `b` | `@const_ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_inline_ccd_real_t`.
 
 ```c
 _ccd_inline ccd_real_t ccdVec3Dot ( const ccd_vec3_t * a , const ccd_vec3_t * b )
@@ -774,7 +824,7 @@ Dot product of two vectors.
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape [`ccdVec3Dot`](../geo.lm2#L1161):**
+**Call shape [`ccdVec3Dot`](../geo.lm2#L1770):**
 
 ```lm2
 geo\collision\libccd\ccdVec3Dot(input_a input_b)
@@ -792,8 +842,10 @@ Source: [vec3.h:172](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
-| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `a` | `@const_ccd_vec3_t` | — |
+| `b` | `@const_ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_inline_int`.
 
 ```c
 _ccd_inline int ccdVec3Eq ( const ccd_vec3_t * a , const ccd_vec3_t * b )
@@ -803,7 +855,7 @@ Returns true if a and b equal.
 
 **Native result:** `_ccd_inline int`.
 
-**Call shape [`ccdVec3Eq`](../geo.lm2#L1173):**
+**Call shape [`ccdVec3Eq`](../geo.lm2#L1782):**
 
 ```lm2
 geo\collision\libccd\ccdVec3Eq(input_a input_b)
@@ -821,7 +873,9 @@ Source: [vec3.h:123](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `v` | `@const_ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_inline_ccd_real_t`.
 
 ```c
 _ccd_inline ccd_real_t ccdVec3Len2 ( const ccd_vec3_t * v )
@@ -831,7 +885,7 @@ Returns squared length of vector.
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape [`ccdVec3Len2`](../geo.lm2#L1183):**
+**Call shape [`ccdVec3Len2`](../geo.lm2#L1792):**
 
 ```lm2
 geo\collision\libccd\ccdVec3Len2(input_v)
@@ -849,7 +903,9 @@ Source: [vec3.h:128](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.ccd_vec3_t` | — |
+| `d` | `@ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_inline_void`.
 
 ```c
 _ccd_inline void ccdVec3Normalize ( ccd_vec3_t * d )
@@ -859,7 +915,7 @@ Normalizes given vector to unit length.
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape [`ccdVec3Normalize`](../geo.lm2#L1547):**
+**Call shape [`ccdVec3Normalize`](../geo.lm2#L1734):**
 
 ```lm2
 geo\collision\libccd\ccdVec3Normalize(input_d)
@@ -877,10 +933,12 @@ Source: [vec3.h:166](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `P` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
-| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
-| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
-| `witness` | `@c.ccd_vec3_t` | — |
+| `P` | `@const_ccd_vec3_t` | — |
+| `a` | `@const_ccd_vec3_t` | — |
+| `b` | `@const_ccd_vec3_t` | — |
+| `witness` | `@ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_real_t`.
 
 ```c
 CCD_EXPORT ccd_real_t ccdVec3PointSegmentDist2 ( const ccd_vec3_t * P , const ccd_vec3_t * a , const ccd_vec3_t * b , ccd_vec3_t * witness )
@@ -890,7 +948,7 @@ Returns distance^2 of point P to segment ab. If witness is non-NULL it is filled
 
 **Native result:** `ccd_real_t`.
 
-**Call shape [`ccdVec3PointSegmentDist2`](../geo.lm2#L1216):**
+**Call shape [`ccdVec3PointSegmentDist2`](../geo.lm2#L1707):**
 
 ```lm2
 geo\collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witness)
@@ -908,11 +966,13 @@ Source: [vec3.h:183](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `P` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
-| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
-| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
-| `c` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
-| `witness` | `@c.ccd_vec3_t` | — |
+| `P` | `@const_ccd_vec3_t` | — |
+| `a` | `@const_ccd_vec3_t` | — |
+| `b` | `@const_ccd_vec3_t` | — |
+| `c` | `@const_ccd_vec3_t` | — |
+| `witness` | `@ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_real_t`.
 
 ```c
 CCD_EXPORT ccd_real_t ccdVec3PointTriDist2 ( const ccd_vec3_t * P , const ccd_vec3_t * a , const ccd_vec3_t * b , const ccd_vec3_t * c , ccd_vec3_t * witness )
@@ -922,7 +982,7 @@ Returns distance^2 of point P from triangle formed by triplet a, b, c. If witnes
 
 **Native result:** `ccd_real_t`.
 
-**Call shape [`ccdVec3PointTriDist2`](../geo.lm2#L1236):**
+**Call shape [`ccdVec3PointTriDist2`](../geo.lm2#L1689):**
 
 ```lm2
 geo\collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_witness)
@@ -940,8 +1000,10 @@ Source: [vec3.h:193](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.ccd_vec3_t` | — |
-| `k` | `c.ccd_real_t` | — |
+| `d` | `@ccd_vec3_t` | — |
+| `k` | `ccd_real_t` | — |
+
+**LMX result type:** `ccd_inline_void`.
 
 ```c
 _ccd_inline void ccdVec3Scale ( ccd_vec3_t * d , ccd_real_t k )
@@ -951,7 +1013,7 @@ d = d * k;
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape [`ccdVec3Scale`](../geo.lm2#L1435):**
+**Call shape [`ccdVec3Scale`](../geo.lm2#L1584):**
 
 ```lm2
 geo\collision\libccd\ccdVec3Scale(input_d input_k)
@@ -969,10 +1031,12 @@ Source: [vec3.h:161](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@c.ccd_vec3_t` | — |
-| `x` | `c.ccd_real_t` | — |
-| `y` | `c.ccd_real_t` | — |
-| `z` | `c.ccd_real_t` | — |
+| `v` | `@ccd_vec3_t` | — |
+| `x` | `ccd_real_t` | — |
+| `y` | `ccd_real_t` | — |
+| `z` | `ccd_real_t` | — |
+
+**LMX result type:** `ccd_inline_void`.
 
 ```c
 _ccd_inline void ccdVec3Set ( ccd_vec3_t * v , ccd_real_t x , ccd_real_t y , ccd_real_t z )
@@ -980,7 +1044,7 @@ _ccd_inline void ccdVec3Set ( ccd_vec3_t * v , ccd_real_t x , ccd_real_t y , ccd
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape [`ccdVec3Set`](../geo.lm2#L1451):**
+**Call shape [`ccdVec3Set`](../geo.lm2#L1600):**
 
 ```lm2
 geo\collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
@@ -1000,8 +1064,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@c.ccd_vec3_t` | — |
-| `w` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `v` | `@ccd_vec3_t` | — |
+| `w` | `@const_ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_inline_void`.
 
 ```c
 _ccd_inline void ccdVec3Sub ( ccd_vec3_t * v , const ccd_vec3_t * w )
@@ -1011,7 +1077,7 @@ Substracts coordinates of vector w from vector v. v = v - w
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape [`ccdVec3Sub`](../geo.lm2#L1491):**
+**Call shape [`ccdVec3Sub`](../geo.lm2#L1640):**
 
 ```lm2
 geo\collision\libccd\ccdVec3Sub(input_v input_w)
@@ -1029,9 +1095,11 @@ Source: [vec3.h:146](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.ccd_vec3_t` | — |
-| `v` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
-| `w` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `d` | `@ccd_vec3_t` | — |
+| `v` | `@const_ccd_vec3_t` | — |
+| `w` | `@const_ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_inline_void`.
 
 ```c
 _ccd_inline void ccdVec3Sub2 ( ccd_vec3_t * d , const ccd_vec3_t * v , const ccd_vec3_t * w )
@@ -1041,7 +1109,7 @@ d = v - w
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape [`ccdVec3Sub2`](../geo.lm2#L1520):**
+**Call shape [`ccdVec3Sub2`](../geo.lm2#L1669):**
 
 ```lm2
 geo\collision\libccd\ccdVec3Sub2(input_d input_v input_w)
@@ -1059,7 +1127,9 @@ Source: [vec3.h:156](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `v` | `@const_ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_inline_ccd_real_t`.
 
 ```c
 _ccd_inline ccd_real_t ccdVec3X ( const ccd_vec3_t * v )
@@ -1067,7 +1137,7 @@ _ccd_inline ccd_real_t ccdVec3X ( const ccd_vec3_t * v )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape [`ccdVec3X`](../geo.lm2#L1188):**
+**Call shape [`ccdVec3X`](../geo.lm2#L1797):**
 
 ```lm2
 geo\collision\libccd\ccdVec3X(input_v)
@@ -1087,7 +1157,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `v` | `@const_ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_inline_ccd_real_t`.
 
 ```c
 _ccd_inline ccd_real_t ccdVec3Y ( const ccd_vec3_t * v )
@@ -1095,7 +1167,7 @@ _ccd_inline ccd_real_t ccdVec3Y ( const ccd_vec3_t * v )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape [`ccdVec3Y`](../geo.lm2#L1193):**
+**Call shape [`ccdVec3Y`](../geo.lm2#L1802):**
 
 ```lm2
 geo\collision\libccd\ccdVec3Y(input_v)
@@ -1115,7 +1187,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `v` | `@const_ccd_vec3_t` | — |
+
+**LMX result type:** `ccd_inline_ccd_real_t`.
 
 ```c
 _ccd_inline ccd_real_t ccdVec3Z ( const ccd_vec3_t * v )
@@ -1123,7 +1197,7 @@ _ccd_inline ccd_real_t ccdVec3Z ( const ccd_vec3_t * v )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape [`ccdVec3Z`](../geo.lm2#L1198):**
+**Call shape [`ccdVec3Z`](../geo.lm2#L1807):**
 
 ```lm2
 geo\collision\libccd\ccdVec3Z(input_v)

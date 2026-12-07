@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/core_helpers_tlsf.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [os\memory](../bindings/os.lm2#L4427).
+Адаптеры: [os\memory](../bindings/os.lm2#L5576).
 
 Версия: `3.1 header API; pinned snapshot 2020-03-29`.
 Записей: **21**; кандидатов вызова: **20**; scalar prototypes: **6**.

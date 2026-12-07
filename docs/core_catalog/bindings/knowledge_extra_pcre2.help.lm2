@@ -4,6 +4,7 @@ C99Help_knowledge_extra_pcre2:
     []char: component "knowledge_extra:pcre2"
     []char: revision "2026-12-06"
     []char: adapterFile "text.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/knowledge_extra_pcre2.lmx"
     []char: methodGuide "help/knowledge_extra_pcre2.md#method-capi_0000e6895c02782f"
     Brief:
@@ -13,8 +14,8 @@ C99Help_knowledge_extra_pcre2:
         []char: nativeSymbol "pcre2_get_ovector_count_8"
         []char: cDeclaration "extern uint32_t pcre2_get_ovector_count_8 ( pcre2_match_data_8 * )"
         []char: nativeResult "uint32_t"
-        []char: resultModel "c.uint32_t"
-        []char: adapterResult "c.uint32_t"
+        []char: resultModel "uint32_t"
+        []char: adapterResult "uint32_t"
         []char: version "10.49"
         []char: license "BSD-3-Clause WITH PCRE2-exception; retained JIT source notices BSD-2-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -41,8 +42,8 @@ C99Help_knowledge_extra_pcre2:
     ---
     Examples:
         usage:
-            @c.pcre2_match_data_8: arg1
-            return: c.uint32_t
+            @text\regex\pcre2\pcre2_match_data_8: arg1
+            return: uint32_t
             run:
                 return: text\regex\pcre2_get_ovector_count_8(arg1)
     ---
@@ -54,11 +55,11 @@ C99Help_knowledge_extra_pcre2:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Inspect match data with room for three capture-offset pairs."
         behavior:
-            @c.pcre2_match_data_8: arg1
+            @text\regex\pcre2\pcre2_match_data_8: arg1
             return: int
             check:
-                @c.pcre2_match_data_8: input00_00 arg1
-                c.uint32_t: actual00 C99Help_knowledge_extra_pcre2\Examples\usage\run(input00_00)
+                @text\regex\pcre2\pcre2_match_data_8: input00_00 arg1
+                uint32_t: actual00 C99Help_knowledge_extra_pcre2\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

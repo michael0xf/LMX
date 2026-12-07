@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L15240) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L18800) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
 
 <a id="purpose-interfaces"></a>
 ## Сетевые интерфейсы и маршруты
@@ -27,9 +27,9 @@
 | `ipaddr`, `addr`, `acd_conflict_callback` | Ipaddr/addr — проверяемый IPv4-адрес. Acd_conflict_callback получает уведомления об обнаруженном конфликте адреса. |
 | `num_ntp_servers`, `ntp_server_addrs` | Массив адресов NTP-серверов, полученных через DHCP, и число адресов. |
 
-- [`net\acd_add`](../../docs/core_catalog/bindings/net.lm2#L17722)
+- [`net\acd_add`](../../docs/core_catalog/bindings/net.lm2#L21516)
 
-  **Форма вызова [`acd_add`](../../docs/core_catalog/bindings/net.lm2#L17722):**
+  **Форма вызова [`acd_add`](../../docs/core_catalog/bindings/net.lm2#L21516):**
 
   ```lm2
   net\lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
@@ -41,9 +41,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_907798970a2bc82c).
 
-- [`net\acd_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L15797)
+- [`net\acd_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L24501)
 
-  **Форма вызова [`acd_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L15797):**
+  **Форма вызова [`acd_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L24501):**
 
   ```lm2
   net\lwip\acd_network_changed_link_down(input_netif)
@@ -55,9 +55,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_395fb0360b2dee01).
 
-- [`net\acd_remove`](../../docs/core_catalog/bindings/net.lm2#L17883)
+- [`net\acd_remove`](../../docs/core_catalog/bindings/net.lm2#L21502)
 
-  **Форма вызова [`acd_remove`](../../docs/core_catalog/bindings/net.lm2#L17883):**
+  **Форма вызова [`acd_remove`](../../docs/core_catalog/bindings/net.lm2#L21502):**
 
   ```lm2
   net\lwip\acd_remove(input_netif input_acd)
@@ -69,9 +69,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2299749bf298ca43).
 
-- [`net\acd_start`](../../docs/core_catalog/bindings/net.lm2#L17708)
+- [`net\acd_start`](../../docs/core_catalog/bindings/net.lm2#L21530)
 
-  **Форма вызова [`acd_start`](../../docs/core_catalog/bindings/net.lm2#L17708):**
+  **Форма вызова [`acd_start`](../../docs/core_catalog/bindings/net.lm2#L21530):**
 
   ```lm2
   net\lwip\acd_start(input_netif input_acd input_ipaddr)
@@ -83,9 +83,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d3f90e1c08523466).
 
-- [`net\acd_stop`](../../docs/core_catalog/bindings/net.lm2#L15527)
+- [`net\acd_stop`](../../docs/core_catalog/bindings/net.lm2#L24231)
 
-  **Форма вызова [`acd_stop`](../../docs/core_catalog/bindings/net.lm2#L15527):**
+  **Форма вызова [`acd_stop`](../../docs/core_catalog/bindings/net.lm2#L24231):**
 
   ```lm2
   net\lwip\acd_stop(input_acd)
@@ -97,11 +97,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2eb24ef827204025).
 
-- [`net\acd_tmr`](../../docs/core_catalog/bindings/net.lm2#L20716)
+- [`net\acd_tmr`](../../docs/core_catalog/bindings/net.lm2#L23772)
 
   Должен вызываться в цикле каждые ACD_TMR_INTERVAL миллисекунды.
 
-  **Форма вызова [`acd_tmr`](../../docs/core_catalog/bindings/net.lm2#L20716):**
+  **Форма вызова [`acd_tmr`](../../docs/core_catalog/bindings/net.lm2#L23772):**
 
   ```lm2
   net\lwip\acd_tmr()
@@ -113,11 +113,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e1a2e1ecd5a902fc).
 
-- [`net\autoip_accept_packet`](../../docs/core_catalog/bindings/net.lm2#L17943)
+- [`net\autoip_accept_packet`](../../docs/core_catalog/bindings/net.lm2#L21195)
 
   для внутреннего использования lwIP с помощью ip4.c
 
-  **Форма вызова [`autoip_accept_packet`](../../docs/core_catalog/bindings/net.lm2#L17943):**
+  **Форма вызова [`autoip_accept_packet`](../../docs/core_catalog/bindings/net.lm2#L21195):**
 
   ```lm2
   net\lwip\autoip_accept_packet(input_netif input_addr)
@@ -129,11 +129,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f1e41b6874cf469f).
 
-- [`net\autoip_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L15803)
+- [`net\autoip_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L24507)
 
   Обработать возможное изменение конфигурации сети: соединение отключено.
 
-  **Форма вызова [`autoip_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L15803):**
+  **Форма вызова [`autoip_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L24507):**
 
   ```lm2
   net\lwip\autoip_network_changed_link_down(input_netif)
@@ -145,11 +145,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f66c684f6afeff86).
 
-- [`net\autoip_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L15809)
+- [`net\autoip_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L24513)
 
   Обработать возможное изменение конфигурации сети: подключиться
 
-  **Форма вызова [`autoip_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L15809):**
+  **Форма вызова [`autoip_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L24513):**
 
   ```lm2
   net\lwip\autoip_network_changed_link_up(input_netif)
@@ -161,9 +161,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ab92322c56f6b8b1).
 
-- [`net\autoip_remove_struct`](../../docs/core_catalog/bindings/net.lm2#L15814)
+- [`net\autoip_remove_struct`](../../docs/core_catalog/bindings/net.lm2#L24518)
 
-  **Форма вызова [`autoip_remove_struct`](../../docs/core_catalog/bindings/net.lm2#L15814):**
+  **Форма вызова [`autoip_remove_struct`](../../docs/core_catalog/bindings/net.lm2#L24518):**
 
   ```lm2
   net\lwip\autoip_remove_struct(input_netif)
@@ -175,9 +175,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9f86d64a069be10a).
 
-- [`net\autoip_set_struct`](../../docs/core_catalog/bindings/net.lm2#L17894)
+- [`net\autoip_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21541)
 
-  **Форма вызова [`autoip_set_struct`](../../docs/core_catalog/bindings/net.lm2#L17894):**
+  **Форма вызова [`autoip_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21541):**
 
   ```lm2
   net\lwip\autoip_set_struct(input_netif input_autoip)
@@ -189,9 +189,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2a52ae5f6d71607f).
 
-- [`net\autoip_start`](../../docs/core_catalog/bindings/net.lm2#L15729)
+- [`net\autoip_start`](../../docs/core_catalog/bindings/net.lm2#L24433)
 
-  **Форма вызова [`autoip_start`](../../docs/core_catalog/bindings/net.lm2#L15729):**
+  **Форма вызова [`autoip_start`](../../docs/core_catalog/bindings/net.lm2#L24433):**
 
   ```lm2
   net\lwip\autoip_start(input_netif)
@@ -203,9 +203,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_118617fdabd5d75e).
 
-- [`net\autoip_stop`](../../docs/core_catalog/bindings/net.lm2#L15734)
+- [`net\autoip_stop`](../../docs/core_catalog/bindings/net.lm2#L24438)
 
-  **Форма вызова [`autoip_stop`](../../docs/core_catalog/bindings/net.lm2#L15734):**
+  **Форма вызова [`autoip_stop`](../../docs/core_catalog/bindings/net.lm2#L24438):**
 
   ```lm2
   net\lwip\autoip_stop(input_netif)
@@ -217,11 +217,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4ef8ea9ffeb8a5cb).
 
-- [`net\dhcp6_cleanup`](../../docs/core_catalog/bindings/net.lm2#L15820)
+- [`net\dhcp6_cleanup`](../../docs/core_catalog/bindings/net.lm2#L24524)
 
   Удалите структуру dhcp6, ранее установленную в netif, с помощью dhcp6_set_struct().
 
-  **Форма вызова [`dhcp6_cleanup`](../../docs/core_catalog/bindings/net.lm2#L15820):**
+  **Форма вызова [`dhcp6_cleanup`](../../docs/core_catalog/bindings/net.lm2#L24524):**
 
   ```lm2
   net\lwip\dhcp6_cleanup(input_netif)
@@ -233,9 +233,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e2da781a28557e8b).
 
-- [`net\dhcp6_disable`](../../docs/core_catalog/bindings/net.lm2#L15825)
+- [`net\dhcp6_disable`](../../docs/core_catalog/bindings/net.lm2#L24529)
 
-  **Форма вызова [`dhcp6_disable`](../../docs/core_catalog/bindings/net.lm2#L15825):**
+  **Форма вызова [`dhcp6_disable`](../../docs/core_catalog/bindings/net.lm2#L24529):**
 
   ```lm2
   net\lwip\dhcp6_disable(input_netif)
@@ -247,9 +247,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f613129591c2b502).
 
-- [`net\dhcp6_enable_stateful`](../../docs/core_catalog/bindings/net.lm2#L15739)
+- [`net\dhcp6_enable_stateful`](../../docs/core_catalog/bindings/net.lm2#L24443)
 
-  **Форма вызова [`dhcp6_enable_stateful`](../../docs/core_catalog/bindings/net.lm2#L15739):**
+  **Форма вызова [`dhcp6_enable_stateful`](../../docs/core_catalog/bindings/net.lm2#L24443):**
 
   ```lm2
   net\lwip\dhcp6_enable_stateful(input_netif)
@@ -261,9 +261,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0a74f7ca5b43eb03).
 
-- [`net\dhcp6_enable_stateless`](../../docs/core_catalog/bindings/net.lm2#L15744)
+- [`net\dhcp6_enable_stateless`](../../docs/core_catalog/bindings/net.lm2#L24448)
 
-  **Форма вызова [`dhcp6_enable_stateless`](../../docs/core_catalog/bindings/net.lm2#L15744):**
+  **Форма вызова [`dhcp6_enable_stateless`](../../docs/core_catalog/bindings/net.lm2#L24448):**
 
   ```lm2
   net\lwip\dhcp6_enable_stateless(input_netif)
@@ -275,11 +275,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a796aa71c1db6222).
 
-- [`net\dhcp6_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L19997)
+- [`net\dhcp6_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L23517)
 
   Эта function должна существовать, иначе говоря, для добавления предлагаемых серверов NTP в движок NTP (или SNTP). См. LWIP_DHCP6_MAX_NTP_SERVERS.
 
-  **Форма вызова [`dhcp6_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L19997):**
+  **Форма вызова [`dhcp6_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L23517):**
 
   ```lm2
   net\lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
@@ -291,9 +291,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c68fb5f378c3c7a5).
 
-- [`net\dhcp6_set_struct`](../../docs/core_catalog/bindings/net.lm2#L18035)
+- [`net\dhcp6_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21563)
 
-  **Форма вызова [`dhcp6_set_struct`](../../docs/core_catalog/bindings/net.lm2#L18035):**
+  **Форма вызова [`dhcp6_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21563):**
 
   ```lm2
   net\lwip\dhcp6_set_struct(input_netif input_dhcp6)
@@ -305,11 +305,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6a6878cced9053f1).
 
-- [`net\dhcp6_tmr`](../../docs/core_catalog/bindings/net.lm2#L20727)
+- [`net\dhcp6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23783)
 
   Обработка timeout DHCPv6 (эта function должна вызываться каждые 500 мс, см. `DHCP6_TIMER_MSECS`).
 
-  **Форма вызова [`dhcp6_tmr`](../../docs/core_catalog/bindings/net.lm2#L20727):**
+  **Форма вызова [`dhcp6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23783):**
 
   ```lm2
   net\lwip\dhcp6_tmr()
@@ -321,11 +321,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e3c73f8aa70b0479).
 
-- [`net\dhcp_cleanup`](../../docs/core_catalog/bindings/net.lm2#L15831)
+- [`net\dhcp_cleanup`](../../docs/core_catalog/bindings/net.lm2#L24535)
 
   Удалите структуру dhcp, ранее установленную в netif, с помощью dhcp_set_struct().
 
-  **Форма вызова [`dhcp_cleanup`](../../docs/core_catalog/bindings/net.lm2#L15831):**
+  **Форма вызова [`dhcp_cleanup`](../../docs/core_catalog/bindings/net.lm2#L24535):**
 
   ```lm2
   net\lwip\dhcp_cleanup(input_netif)
@@ -337,11 +337,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ed5e0240268671df).
 
-- [`net\dhcp_coarse_tmr`](../../docs/core_catalog/bindings/net.lm2#L20733)
+- [`net\dhcp_coarse_tmr`](../../docs/core_catalog/bindings/net.lm2#L23789)
 
   звонить каждую минуту
 
-  **Форма вызова [`dhcp_coarse_tmr`](../../docs/core_catalog/bindings/net.lm2#L20733):**
+  **Форма вызова [`dhcp_coarse_tmr`](../../docs/core_catalog/bindings/net.lm2#L23789):**
 
   ```lm2
   net\lwip\dhcp_coarse_tmr()
@@ -353,11 +353,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a53b589669814bf8).
 
-- [`net\dhcp_fine_tmr`](../../docs/core_catalog/bindings/net.lm2#L20739)
+- [`net\dhcp_fine_tmr`](../../docs/core_catalog/bindings/net.lm2#L23795)
 
   звонить каждые полсекунды
 
-  **Форма вызова [`dhcp_fine_tmr`](../../docs/core_catalog/bindings/net.lm2#L20739):**
+  **Форма вызова [`dhcp_fine_tmr`](../../docs/core_catalog/bindings/net.lm2#L23795):**
 
   ```lm2
   net\lwip\dhcp_fine_tmr()
@@ -369,9 +369,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_eacd092dbb91bfee).
 
-- [`net\dhcp_inform`](../../docs/core_catalog/bindings/net.lm2#L15836)
+- [`net\dhcp_inform`](../../docs/core_catalog/bindings/net.lm2#L24540)
 
-  **Форма вызова [`dhcp_inform`](../../docs/core_catalog/bindings/net.lm2#L15836):**
+  **Форма вызова [`dhcp_inform`](../../docs/core_catalog/bindings/net.lm2#L24540):**
 
   ```lm2
   net\lwip\dhcp_inform(input_netif)
@@ -383,11 +383,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fe9b04d40546e076).
 
-- [`net\dhcp_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L15842)
+- [`net\dhcp_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L24546)
 
   Обработайте возможные изменения в конфигурации сети.
 
-  **Форма вызова [`dhcp_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L15842):**
+  **Форма вызова [`dhcp_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L24546):**
 
   ```lm2
   net\lwip\dhcp_network_changed_link_up(input_netif)
@@ -399,9 +399,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f2e1406464ca804f).
 
-- [`net\dhcp_release`](../../docs/core_catalog/bindings/net.lm2#L15749)
+- [`net\dhcp_release`](../../docs/core_catalog/bindings/net.lm2#L24453)
 
-  **Форма вызова [`dhcp_release`](../../docs/core_catalog/bindings/net.lm2#L15749):**
+  **Форма вызова [`dhcp_release`](../../docs/core_catalog/bindings/net.lm2#L24453):**
 
   ```lm2
   net\lwip\dhcp_release(input_netif)
@@ -413,9 +413,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3e14345f8bf765d1).
 
-- [`net\dhcp_release_and_stop`](../../docs/core_catalog/bindings/net.lm2#L15847)
+- [`net\dhcp_release_and_stop`](../../docs/core_catalog/bindings/net.lm2#L24551)
 
-  **Форма вызова [`dhcp_release_and_stop`](../../docs/core_catalog/bindings/net.lm2#L15847):**
+  **Форма вызова [`dhcp_release_and_stop`](../../docs/core_catalog/bindings/net.lm2#L24551):**
 
   ```lm2
   net\lwip\dhcp_release_and_stop(input_netif)
@@ -427,9 +427,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_cd411715f7345edd).
 
-- [`net\dhcp_renew`](../../docs/core_catalog/bindings/net.lm2#L15754)
+- [`net\dhcp_renew`](../../docs/core_catalog/bindings/net.lm2#L24458)
 
-  **Форма вызова [`dhcp_renew`](../../docs/core_catalog/bindings/net.lm2#L15754):**
+  **Форма вызова [`dhcp_renew`](../../docs/core_catalog/bindings/net.lm2#L24458):**
 
   ```lm2
   net\lwip\dhcp_renew(input_netif)
@@ -441,11 +441,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2fb3ee10a85a5f64).
 
-- [`net\dhcp_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L19984)
+- [`net\dhcp_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L23504)
 
   Эта function должна существовать, иначе говоря, для добавления предлагаемых серверов NTP в движок NTP (или SNTP). См. LWIP_DHCP_MAX_NTP_SERVERS.
 
-  **Форма вызова [`dhcp_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L19984):**
+  **Форма вызова [`dhcp_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L23504):**
 
   ```lm2
   net\lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
@@ -457,9 +457,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_07d1c8f1ff2654e2).
 
-- [`net\dhcp_set_struct`](../../docs/core_catalog/bindings/net.lm2#L17858)
+- [`net\dhcp_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21552)
 
-  **Форма вызова [`dhcp_set_struct`](../../docs/core_catalog/bindings/net.lm2#L17858):**
+  **Форма вызова [`dhcp_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21552):**
 
   ```lm2
   net\lwip\dhcp_set_struct(input_netif input_dhcp)
@@ -471,13 +471,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_60c2f2e62bf4f5a9).
 
-- [`net\dhcp_start`](../../docs/core_catalog/bindings/net.lm2#L15760)
+- [`net\dhcp_start`](../../docs/core_catalog/bindings/net.lm2#L24464)
 
   **Результат:** error code lwIP
   - ERR_OK - Нет ошибки
   - ERR_MEM - Недостаточно memory
 
-  **Форма вызова [`dhcp_start`](../../docs/core_catalog/bindings/net.lm2#L15760):**
+  **Форма вызова [`dhcp_start`](../../docs/core_catalog/bindings/net.lm2#L24464):**
 
   ```lm2
   net\lwip\dhcp_start(input_netif)
@@ -489,9 +489,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6894b861e4d9b024).
 
-- [`net\dhcp_stop`](../../docs/core_catalog/bindings/net.lm2#L15852)
+- [`net\dhcp_stop`](../../docs/core_catalog/bindings/net.lm2#L24556)
 
-  **Форма вызова [`dhcp_stop`](../../docs/core_catalog/bindings/net.lm2#L15852):**
+  **Форма вызова [`dhcp_stop`](../../docs/core_catalog/bindings/net.lm2#L24556):**
 
   ```lm2
   net\lwip\dhcp_stop(input_netif)
@@ -514,11 +514,11 @@
 | `hdr`, `p`, `q` | Hdr — полученный ARP-заголовок; p — входной пакет. Q — исходящий пакет, передаваемый после определения адреса соседа. |
 | `managed_addr_config`, `other_config`, `addr_idx`, `new_state`, `type` | Флаги IPv6 RA выбирают настройку DHCPv6. Addr_idx/new_state сообщают изменение адресного слота для MLD. Type задаёт вид записи ARP в netifapi. |
 
-- [`net\acd_arp_reply`](../../docs/core_catalog/bindings/net.lm2#L18047)
+- [`net\acd_arp_reply`](../../docs/core_catalog/bindings/net.lm2#L21575)
 
   Обрабатывает каждый входящий packet ARP, вызываемый etharp_input().
 
-  **Форма вызова [`acd_arp_reply`](../../docs/core_catalog/bindings/net.lm2#L18047):**
+  **Форма вызова [`acd_arp_reply`](../../docs/core_catalog/bindings/net.lm2#L21575):**
 
   ```lm2
   net\lwip\acd_arp_reply(input_netif input_hdr)
@@ -530,11 +530,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_42f66d3a4f6f2ddd).
 
-- [`net\dhcp6_nd6_ra_trigger`](../../docs/core_catalog/bindings/net.lm2#L18224)
+- [`net\dhcp6_nd6_ra_trigger`](../../docs/core_catalog/bindings/net.lm2#L21730)
 
   Эта function вызывается из модуля nd6 при получении сообщения RA. Она запускает запросы DHCPv6 (если включено).
 
-  **Форма вызова [`dhcp6_nd6_ra_trigger`](../../docs/core_catalog/bindings/net.lm2#L18224):**
+  **Форма вызова [`dhcp6_nd6_ra_trigger`](../../docs/core_catalog/bindings/net.lm2#L21730):**
 
   ```lm2
   net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_config)
@@ -546,13 +546,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_46104737c1e4af67).
 
-- [`net\etharp_acd_announce`](../../docs/core_catalog/bindings/net.lm2#L17986)
+- [`net\etharp_acd_announce`](../../docs/core_catalog/bindings/net.lm2#L21238)
 
   Отправьте packet запроса ARP, объявляющий ipaddr. Используется для отправки сообщений объявлений для обнаружения конфликта адресов.
 
   **Результат:** ERR_OK, если запрос отправлен. ERR_MEM, если packet ARP не может быть выделен другим packet err_t в случае сбоя.
 
-  **Форма вызова [`etharp_acd_announce`](../../docs/core_catalog/bindings/net.lm2#L17986):**
+  **Форма вызова [`etharp_acd_announce`](../../docs/core_catalog/bindings/net.lm2#L21238):**
 
   ```lm2
   net\lwip\etharp_acd_announce(input_netif input_ipaddr)
@@ -564,13 +564,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_312aaa78ceaf49e7).
 
-- [`net\etharp_acd_probe`](../../docs/core_catalog/bindings/net.lm2#L17995)
+- [`net\etharp_acd_probe`](../../docs/core_catalog/bindings/net.lm2#L21247)
 
   Отправьте packet запроса ARP для проверки ipaddr. Используется для отправки тестовых сообщений для обнаружения конфликта адресов.
 
   **Результат:** ERR_OK, если запрос отправлен. ERR_MEM, если packet ARP не может быть выделен другим packet err_t в случае сбоя.
 
-  **Форма вызова [`etharp_acd_probe`](../../docs/core_catalog/bindings/net.lm2#L17995):**
+  **Форма вызова [`etharp_acd_probe`](../../docs/core_catalog/bindings/net.lm2#L21247):**
 
   ```lm2
   net\lwip\etharp_acd_probe(input_netif input_ipaddr)
@@ -582,13 +582,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c351bfc9cf71538d).
 
-- [`net\etharp_add_static_entry`](../../docs/core_catalog/bindings/net.lm2#L16723)
+- [`net\etharp_add_static_entry`](../../docs/core_catalog/bindings/net.lm2#L20243)
 
   Добавьте новую статическую запись в таблицу ARP. Если запись для указанного адреса IP существует, эта запись перезаписывается. Если packet поставлены в очередь по указанному адресу IP, они отправляются.
 
   **Результат:** См. return value etharp_add_static_entry.
 
-  **Форма вызова [`etharp_add_static_entry`](../../docs/core_catalog/bindings/net.lm2#L16723):**
+  **Форма вызова [`etharp_add_static_entry`](../../docs/core_catalog/bindings/net.lm2#L20243):**
 
   ```lm2
   net\lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
@@ -600,11 +600,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_8f2d4eb2ab8a59ca).
 
-- [`net\etharp_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L15860)
+- [`net\etharp_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L24564)
 
   Для сетевых интерфейсов Ethernet мы можем захотеть отправить "gratuitous ARP"; это packet ARP, отправленный узлом для того, чтобы заставить другие узлы спонтанно обновить запись в своем cache ARP. Из RFC 3220 "IP Mobility Support for IPv4"  раздела 4.6.
 
-  **Форма вызова [`etharp_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L15860):**
+  **Форма вызова [`etharp_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L24564):**
 
   ```lm2
   net\lwip\etharp_cleanup_netif(input_netif)
@@ -616,13 +616,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0ef08da96bd50972).
 
-- [`net\etharp_get_entry`](../../docs/core_catalog/bindings/net.lm2#L20600)
+- [`net\etharp_get_entry`](../../docs/core_catalog/bindings/net.lm2#L23343)
 
   Возможность перебора стабильных записей таблицы ARP.
 
   **Результат:** 1 для действительного index, 0 в противном случае.
 
-  **Форма вызова [`etharp_get_entry`](../../docs/core_catalog/bindings/net.lm2#L20600):**
+  **Форма вызова [`etharp_get_entry`](../../docs/core_catalog/bindings/net.lm2#L23343):**
 
   ```lm2
   net\lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
@@ -634,11 +634,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_40aea94f9effbf16).
 
-- [`net\etharp_input`](../../docs/core_catalog/bindings/net.lm2#L18808)
+- [`net\etharp_input`](../../docs/core_catalog/bindings/net.lm2#L22234)
 
   Отвечает на запросы ARP к нам. После того как ARP ответит нам, добавьте запись в cache для отправки packet IP, находящихся в очереди. Обновляет cache с помощью отслеживаемых пар адресов.
 
-  **Форма вызова [`etharp_input`](../../docs/core_catalog/bindings/net.lm2#L18808):**
+  **Форма вызова [`etharp_input`](../../docs/core_catalog/bindings/net.lm2#L22234):**
 
   ```lm2
   net\lwip\etharp_input(input_p input_netif)
@@ -650,13 +650,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4e88d873d0be72e8).
 
-- [`net\etharp_output`](../../docs/core_catalog/bindings/net.lm2#L17681)
+- [`net\etharp_output`](../../docs/core_catalog/bindings/net.lm2#L21605)
 
   Определите и заполните заголовок адреса Ethernet для исходящего packet IP.
 
   **Результат:** - ERR_RTE Нет маршрута к месту назначения (нет шлюза к внешним сетям) или type возвращаемого значения etharp_query() или ethernet_output().
 
-  **Форма вызова [`etharp_output`](../../docs/core_catalog/bindings/net.lm2#L17681):**
+  **Форма вызова [`etharp_output`](../../docs/core_catalog/bindings/net.lm2#L21605):**
 
   ```lm2
   net\lwip\etharp_output(input_netif input_q input_ipaddr)
@@ -668,7 +668,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9899343a133ddb9c).
 
-- [`net\etharp_query`](../../docs/core_catalog/bindings/net.lm2#L17742)
+- [`net\etharp_query`](../../docs/core_catalog/bindings/net.lm2#L21387)
 
   Отправьте запрос ARP для данного адреса IP и/или поставьте packet в queue.
 
@@ -678,7 +678,7 @@
   - ERR_RTE Нет маршрута до пункта назначения (нет шлюза во внешние сети).
   - ERR_ARG Указан неодноадресный адрес, он не появится в cache ARP.
 
-  **Форма вызова [`etharp_query`](../../docs/core_catalog/bindings/net.lm2#L17742):**
+  **Форма вызова [`etharp_query`](../../docs/core_catalog/bindings/net.lm2#L21387):**
 
   ```lm2
   net\lwip\etharp_query(input_netif input_ipaddr input_q)
@@ -690,13 +690,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_cc883c437a424632).
 
-- [`net\etharp_remove_static_entry`](../../docs/core_catalog/bindings/net.lm2#L15386)
+- [`net\etharp_remove_static_entry`](../../docs/core_catalog/bindings/net.lm2#L24081)
 
   Удалите статическую запись из таблицы ARP, добавленную ранее с помощью вызова etharp_add_static_entry.
 
   **Результат:** ERR_OK: запись удалена ERR_MEM: запись не найдена ERR_ARG: запись была не статической, а динамической
 
-  **Форма вызова [`etharp_remove_static_entry`](../../docs/core_catalog/bindings/net.lm2#L15386):**
+  **Форма вызова [`etharp_remove_static_entry`](../../docs/core_catalog/bindings/net.lm2#L24081):**
 
   ```lm2
   net\lwip\etharp_remove_static_entry(input_ipaddr)
@@ -708,13 +708,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e50fe97fdd682966).
 
-- [`net\etharp_request`](../../docs/core_catalog/bindings/net.lm2#L18004)
+- [`net\etharp_request`](../../docs/core_catalog/bindings/net.lm2#L21256)
 
   Отправьте packet запроса ARP с запросом ipaddr.
 
   **Результат:** ERR_OK, если запрос отправлен. ERR_MEM, если packet ARP не может быть выделен другим packet err_t в случае сбоя.
 
-  **Форма вызова [`etharp_request`](../../docs/core_catalog/bindings/net.lm2#L18004):**
+  **Форма вызова [`etharp_request`](../../docs/core_catalog/bindings/net.lm2#L21256):**
 
   ```lm2
   net\lwip\etharp_request(input_netif input_ipaddr)
@@ -726,11 +726,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_70f8b298ed8e449f).
 
-- [`net\etharp_tmr`](../../docs/core_catalog/bindings/net.lm2#L20758)
+- [`net\etharp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23814)
 
   Очищает просроченные записи в таблице ARP.
 
-  **Форма вызова [`etharp_tmr`](../../docs/core_catalog/bindings/net.lm2#L20758):**
+  **Форма вызова [`etharp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23814):**
 
   ```lm2
   net\lwip\etharp_tmr()
@@ -742,11 +742,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4f239176f94d27ee).
 
-- [`net\mib2_add_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L18252)
+- [`net\mib2_add_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L21485)
 
   ARP (для atTable и ipNetToMediaTable)
 
-  **Форма вызова [`mib2_add_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L18252):**
+  **Форма вызова [`mib2_add_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L21485):**
 
   ```lm2
   net\lwip\mib2_add_arp_entry(input_ni input_ip)
@@ -758,9 +758,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_aa863d246e086e7f).
 
-- [`net\mib2_remove_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L18258)
+- [`net\mib2_remove_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L21491)
 
-  **Форма вызова [`mib2_remove_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L18258):**
+  **Форма вызова [`mib2_remove_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L21491):**
 
   ```lm2
   net\lwip\mib2_remove_arp_entry(input_ni input_ip)
@@ -772,11 +772,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c3224574f1cf001d).
 
-- [`net\nd6_adjust_mld_membership`](../../docs/core_catalog/bindings/net.lm2#L18186)
+- [`net\nd6_adjust_mld_membership`](../../docs/core_catalog/bindings/net.lm2#L21692)
 
   Состояние записи локального адреса IPv6 скоро изменится. При необходимости присоединитесь к группе многоадресной рассылки запрошенного узла для данного адреса или покиньте ее.
 
-  **Форма вызова [`nd6_adjust_mld_membership`](../../docs/core_catalog/bindings/net.lm2#L18186):**
+  **Форма вызова [`nd6_adjust_mld_membership`](../../docs/core_catalog/bindings/net.lm2#L21692):**
 
   ```lm2
   net\lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
@@ -788,11 +788,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0077a721975b5bef).
 
-- [`net\nd6_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L15878)
+- [`net\nd6_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L24582)
 
   Удалите все префиксы, neighbor_cache и записи маршрутизатора указанного netif.
 
-  **Форма вызова [`nd6_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L15878):**
+  **Форма вызова [`nd6_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L24582):**
 
   ```lm2
   net\lwip\nd6_cleanup_netif(input_netif)
@@ -804,11 +804,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_de31049dae22e6e2).
 
-- [`net\nd6_clear_destination_cache`](../../docs/core_catalog/bindings/net.lm2#L20828)
+- [`net\nd6_clear_destination_cache`](../../docs/core_catalog/bindings/net.lm2#L23884)
 
   Очистите cache назначения.
 
-  **Форма вызова [`nd6_clear_destination_cache`](../../docs/core_catalog/bindings/net.lm2#L20828):**
+  **Форма вызова [`nd6_clear_destination_cache`](../../docs/core_catalog/bindings/net.lm2#L23884):**
 
   ```lm2
   net\lwip\nd6_clear_destination_cache()
@@ -820,13 +820,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b4a0d16f3bf0ad06).
 
-- [`net\nd6_find_route`](../../docs/core_catalog/bindings/net.lm2#L15423)
+- [`net\nd6_find_route`](../../docs/core_catalog/bindings/net.lm2#L24118)
 
   Найдите объявленный маршрутизатором маршрут до заданного пункта назначения. Этот маршрут может основываться на префиксе on-link или маршрутизаторе по умолчанию.
 
   **Результат:** netif, который будет использоваться для назначения, или NULL, если ничего не найдено.
 
-  **Форма вызова [`nd6_find_route`](../../docs/core_catalog/bindings/net.lm2#L15423):**
+  **Форма вызова [`nd6_find_route`](../../docs/core_catalog/bindings/net.lm2#L24118):**
 
   ```lm2
   net\lwip\nd6_find_route(input_ip6addr)
@@ -838,13 +838,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b1a9f029ea1ca89b).
 
-- [`net\nd6_get_destination_mtu`](../../docs/core_catalog/bindings/net.lm2#L16779)
+- [`net\nd6_get_destination_mtu`](../../docs/core_catalog/bindings/net.lm2#L20287)
 
   Получите путь MTU для пункта назначения.
 
   **Результат:** Путь MTU, если он известен, или MTU по умолчанию для netif.
 
-  **Форма вызова [`nd6_get_destination_mtu`](../../docs/core_catalog/bindings/net.lm2#L16779):**
+  **Форма вызова [`nd6_get_destination_mtu`](../../docs/core_catalog/bindings/net.lm2#L20287):**
 
   ```lm2
   net\lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
@@ -856,11 +856,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_dfdea0c0b621b850).
 
-- [`net\nd6_input`](../../docs/core_catalog/bindings/net.lm2#L18789)
+- [`net\nd6_input`](../../docs/core_catalog/bindings/net.lm2#L22215)
 
   Обработать входящее сообщение об обнаружении соседа
 
-  **Форма вызова [`nd6_input`](../../docs/core_catalog/bindings/net.lm2#L18789):**
+  **Форма вызова [`nd6_input`](../../docs/core_catalog/bindings/net.lm2#L22215):**
 
   ```lm2
   net\lwip\nd6_input(input_p input_inp)
@@ -872,11 +872,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c243659f5a6a242d).
 
-- [`net\nd6_reachability_hint`](../../docs/core_catalog/bindings/net.lm2#L15434)
+- [`net\nd6_reachability_hint`](../../docs/core_catalog/bindings/net.lm2#L24129)
 
   Предоставьте процессу обнаружения соседей подсказку о том, что пункт назначения доступен. Вызывается tcp_receive при получении или отправке ACK (согласно RFC). Это полезно, чтобы избежать отправки сообщений NS каждые 30 секунд.
 
-  **Форма вызова [`nd6_reachability_hint`](../../docs/core_catalog/bindings/net.lm2#L15434):**
+  **Форма вызова [`nd6_reachability_hint`](../../docs/core_catalog/bindings/net.lm2#L24129):**
 
   ```lm2
   net\lwip\nd6_reachability_hint(input_ip6addr)
@@ -888,11 +888,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c9410607e4a10e11).
 
-- [`net\nd6_restart_netif`](../../docs/core_catalog/bindings/net.lm2#L15884)
+- [`net\nd6_restart_netif`](../../docs/core_catalog/bindings/net.lm2#L24588)
 
   Netif был добавлен, настроен или повторно подключен (подключение)
 
-  **Форма вызова [`nd6_restart_netif`](../../docs/core_catalog/bindings/net.lm2#L15884):**
+  **Форма вызова [`nd6_restart_netif`](../../docs/core_catalog/bindings/net.lm2#L24588):**
 
   ```lm2
   net\lwip\nd6_restart_netif(input_netif)
@@ -904,11 +904,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_42ce915fb24ba7f1).
 
-- [`net\nd6_tmr`](../../docs/core_catalog/bindings/net.lm2#L20834)
+- [`net\nd6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23890)
 
   Периодический таймер для function обнаружения соседей:
 
-  **Форма вызова [`nd6_tmr`](../../docs/core_catalog/bindings/net.lm2#L20834):**
+  **Форма вызова [`nd6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23890):**
 
   ```lm2
   net\lwip\nd6_tmr()
@@ -920,9 +920,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_db79dd845028272f).
 
-- [`net\netifapi_arp_add`](../../docs/core_catalog/bindings/net.lm2#L16749)
+- [`net\netifapi_arp_add`](../../docs/core_catalog/bindings/net.lm2#L20257)
 
-  **Форма вызова [`netifapi_arp_add`](../../docs/core_catalog/bindings/net.lm2#L16749):**
+  **Форма вызова [`netifapi_arp_add`](../../docs/core_catalog/bindings/net.lm2#L20257):**
 
   ```lm2
   net\lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
@@ -934,9 +934,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_df342eb4b91db5a3).
 
-- [`net\netifapi_arp_remove`](../../docs/core_catalog/bindings/net.lm2#L16735)
+- [`net\netifapi_arp_remove`](../../docs/core_catalog/bindings/net.lm2#L20212)
 
-  **Форма вызова [`netifapi_arp_remove`](../../docs/core_catalog/bindings/net.lm2#L16735):**
+  **Форма вызова [`netifapi_arp_remove`](../../docs/core_catalog/bindings/net.lm2#L20212):**
 
   ```lm2
   net\lwip\netifapi_arp_remove(input_ipaddr input_type)
@@ -960,13 +960,13 @@
 | `callback`, `fn`, `link_callback`, `remove_callback`, `status_callback`, `voidfunc`, `errtfunc`, `reason`, `args` | Callbacks обрабатывают изменения интерфейса; reason/args описывают конкретное событие. Netifapi_common вызывает voidfunc или errtfunc в сетевом контексте. |
 | `idx`, `index`, `name` | Idx/index выбирает интерфейс. Index_to_name записывает имя в name; name_to_index читает name и возвращает индекс результатом либо через index у netifapi. |
 
-- [`net\ethip6_output`](../../docs/core_catalog/bindings/net.lm2#L17758)
+- [`net\ethip6_output`](../../docs/core_catalog/bindings/net.lm2#L21621)
 
   Определите и заполните заголовок адреса Ethernet для исходящего packet IPv6.
 
   **Результат:** - ERR_OK или return value `nd6_get_next_hop_addr_or_queue`.
 
-  **Форма вызова [`ethip6_output`](../../docs/core_catalog/bindings/net.lm2#L17758):**
+  **Форма вызова [`ethip6_output`](../../docs/core_catalog/bindings/net.lm2#L21621):**
 
   ```lm2
   net\lwip\ethip6_output(input_netif input_q input_ip6addr)
@@ -978,13 +978,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_29bf98ae91968c32).
 
-- [`net\ip4_route`](../../docs/core_catalog/bindings/net.lm2#L15356)
+- [`net\ip4_route`](../../docs/core_catalog/bindings/net.lm2#L24051)
 
   Находит соответствующий сетевой интерфейс для данного адреса IP. Он ищет список сетевых интерфейсов линейно. Соответствие обнаруживается, если замаскированный адрес IP сетевого интерфейса равен замаскированному адресу IP, указанному function.
 
   **Результат:** нетиф, по которому отправить, чтобы достичь места назначения
 
-  **Форма вызова [`ip4_route`](../../docs/core_catalog/bindings/net.lm2#L15356):**
+  **Форма вызова [`ip4_route`](../../docs/core_catalog/bindings/net.lm2#L24051):**
 
   ```lm2
   net\lwip\ip4_route(input_dest)
@@ -996,11 +996,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_16d7d9553fafaa51).
 
-- [`net\ip4_route_src`](../../docs/core_catalog/bindings/net.lm2#L15399)
+- [`net\ip4_route_src`](../../docs/core_catalog/bindings/net.lm2#L24094)
 
   Маршрутизация IPv4 на основе источника должна быть полностью реализована в LWIP_HOOK_IP4_ROUTE_SRC(). Эта function предоставляет только parameter.
 
-  **Форма вызова [`ip4_route_src`](../../docs/core_catalog/bindings/net.lm2#L15399):**
+  **Форма вызова [`ip4_route_src`](../../docs/core_catalog/bindings/net.lm2#L24094):**
 
   ```lm2
   net\lwip\ip4_route_src(input_src input_dest)
@@ -1012,9 +1012,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1a66d6533ad6d85b).
 
-- [`net\ip4_set_default_multicast_netif`](../../docs/core_catalog/bindings/net.lm2#L15720)
+- [`net\ip4_set_default_multicast_netif`](../../docs/core_catalog/bindings/net.lm2#L24424)
 
-  **Форма вызова [`ip4_set_default_multicast_netif`](../../docs/core_catalog/bindings/net.lm2#L15720):**
+  **Форма вызова [`ip4_set_default_multicast_netif`](../../docs/core_catalog/bindings/net.lm2#L24424):**
 
   ```lm2
   net\lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
@@ -1026,13 +1026,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_69cefb56b8280869).
 
-- [`net\ip6_route`](../../docs/core_catalog/bindings/net.lm2#L15450)
+- [`net\ip6_route`](../../docs/core_catalog/bindings/net.lm2#L24145)
 
   Находит соответствующий сетевой интерфейс для данного адреса IPv6. Он пытается выбрать netif, следуя последовательности эвристик: 1) если есть только netif 1, вернуть его 2) если пункт назначения является зональным адресом, сопоставить его зону с netif 3), если адрес источника или назначения является адресом с ограниченной областью, сопоставить зону адреса источника (если установлен) или адрес (если нет) в netif 4) пытается сопоставить подсеть назначения с настроенным адресом 5) пытается найти маршрут, объявленный маршрутизатором 6) пытается сопоставить (незаданный) адрес источника с netif 7) возвращает netif по умолчанию, если настроено
 
   **Результат:** нетиф, по которому отправить, чтобы достичь места назначения
 
-  **Форма вызова [`ip6_route`](../../docs/core_catalog/bindings/net.lm2#L15450):**
+  **Форма вызова [`ip6_route`](../../docs/core_catalog/bindings/net.lm2#L24145):**
 
   ```lm2
   net\lwip\ip6_route(input_src input_dest)
@@ -1044,11 +1044,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ad155e1d9b9d3264).
 
-- [`net\mib2_add_ip4`](../../docs/core_catalog/bindings/net.lm2#L15931)
+- [`net\mib2_add_ip4`](../../docs/core_catalog/bindings/net.lm2#L24635)
 
   IP
 
-  **Форма вызова [`mib2_add_ip4`](../../docs/core_catalog/bindings/net.lm2#L15931):**
+  **Форма вызова [`mib2_add_ip4`](../../docs/core_catalog/bindings/net.lm2#L24635):**
 
   ```lm2
   net\lwip\mib2_add_ip4(input_ni)
@@ -1060,9 +1060,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5203b0521c95e3d5).
 
-- [`net\mib2_add_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L20018)
+- [`net\mib2_add_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L23538)
 
-  **Форма вызова [`mib2_add_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L20018):**
+  **Форма вызова [`mib2_add_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L23538):**
 
   ```lm2
   net\lwip\mib2_add_route_ip4(input_dflt input_ni)
@@ -1074,11 +1074,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e6d254a3a5081903).
 
-- [`net\mib2_netif_added`](../../docs/core_catalog/bindings/net.lm2#L15937)
+- [`net\mib2_netif_added`](../../docs/core_catalog/bindings/net.lm2#L24641)
 
   сетевой интерфейс
 
-  **Форма вызова [`mib2_netif_added`](../../docs/core_catalog/bindings/net.lm2#L15937):**
+  **Форма вызова [`mib2_netif_added`](../../docs/core_catalog/bindings/net.lm2#L24641):**
 
   ```lm2
   net\lwip\mib2_netif_added(input_ni)
@@ -1090,9 +1090,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_90ed24bc31f6ab2f).
 
-- [`net\mib2_netif_removed`](../../docs/core_catalog/bindings/net.lm2#L15942)
+- [`net\mib2_netif_removed`](../../docs/core_catalog/bindings/net.lm2#L24646)
 
-  **Форма вызова [`mib2_netif_removed`](../../docs/core_catalog/bindings/net.lm2#L15942):**
+  **Форма вызова [`mib2_netif_removed`](../../docs/core_catalog/bindings/net.lm2#L24646):**
 
   ```lm2
   net\lwip\mib2_netif_removed(input_ni)
@@ -1104,9 +1104,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fc288ed8a8dcc284).
 
-- [`net\mib2_remove_ip4`](../../docs/core_catalog/bindings/net.lm2#L15947)
+- [`net\mib2_remove_ip4`](../../docs/core_catalog/bindings/net.lm2#L24651)
 
-  **Форма вызова [`mib2_remove_ip4`](../../docs/core_catalog/bindings/net.lm2#L15947):**
+  **Форма вызова [`mib2_remove_ip4`](../../docs/core_catalog/bindings/net.lm2#L24651):**
 
   ```lm2
   net\lwip\mib2_remove_ip4(input_ni)
@@ -1118,9 +1118,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5933a92fa3dff48f).
 
-- [`net\mib2_remove_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L20024)
+- [`net\mib2_remove_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L23544)
 
-  **Форма вызова [`mib2_remove_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L20024):**
+  **Форма вызова [`mib2_remove_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L23544):**
 
   ```lm2
   net\lwip\mib2_remove_route_ip4(input_dflt input_ni)
@@ -1132,11 +1132,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5d64d18566764310).
 
-- [`net\mib2_udp_bind`](../../docs/core_catalog/bindings/net.lm2#L16152)
+- [`net\mib2_udp_bind`](../../docs/core_catalog/bindings/net.lm2#L24856)
 
   UDP
 
-  **Форма вызова [`mib2_udp_bind`](../../docs/core_catalog/bindings/net.lm2#L16152):**
+  **Форма вызова [`mib2_udp_bind`](../../docs/core_catalog/bindings/net.lm2#L24856):**
 
   ```lm2
   net\lwip\mib2_udp_bind(input_pcb)
@@ -1148,9 +1148,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f3cb358d030f7da6).
 
-- [`net\mib2_udp_unbind`](../../docs/core_catalog/bindings/net.lm2#L16157)
+- [`net\mib2_udp_unbind`](../../docs/core_catalog/bindings/net.lm2#L24861)
 
-  **Форма вызова [`mib2_udp_unbind`](../../docs/core_catalog/bindings/net.lm2#L16157):**
+  **Форма вызова [`mib2_udp_unbind`](../../docs/core_catalog/bindings/net.lm2#L24861):**
 
   ```lm2
   net\lwip\mib2_udp_unbind(input_pcb)
@@ -1162,9 +1162,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_28ae781bea111340).
 
-- [`net\netif_add`](../../docs/core_catalog/bindings/net.lm2#L17664)
+- [`net\netif_add`](../../docs/core_catalog/bindings/net.lm2#L21298)
 
-  **Форма вызова [`netif_add`](../../docs/core_catalog/bindings/net.lm2#L17664):**
+  **Форма вызова [`netif_add`](../../docs/core_catalog/bindings/net.lm2#L21298):**
 
   ```lm2
   net\lwip\netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
@@ -1176,9 +1176,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_35529b994836cf07).
 
-- [`net\netif_add_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20472)
+- [`net\netif_add_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20499)
 
-  **Форма вызова [`netif_add_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20472):**
+  **Форма вызова [`netif_add_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20499):**
 
   ```lm2
   net\lwip\netif_add_ext_callback(input_callback input_fn)
@@ -1190,9 +1190,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a204c6682593bc24).
 
-- [`net\netif_alloc_client_data_id`](../../docs/core_catalog/bindings/net.lm2#L20694)
+- [`net\netif_alloc_client_data_id`](../../docs/core_catalog/bindings/net.lm2#L23758)
 
-  **Форма вызова [`netif_alloc_client_data_id`](../../docs/core_catalog/bindings/net.lm2#L20694):**
+  **Форма вызова [`netif_alloc_client_data_id`](../../docs/core_catalog/bindings/net.lm2#L23758):**
 
   ```lm2
   net\lwip\netif_alloc_client_data_id()
@@ -1204,11 +1204,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_03593eb47009e65d).
 
-- [`net\netif_find`](../../docs/core_catalog/bindings/net.lm2#L15310)
+- [`net\netif_find`](../../docs/core_catalog/bindings/net.lm2#L18920)
 
   Возвращает сетевой интерфейс по его имени. Имя имеет вид "et0", где первые две буквы — это field "name" в structure netif, а цифра — в field num в той же structure.
 
-  **Форма вызова [`netif_find`](../../docs/core_catalog/bindings/net.lm2#L15310):**
+  **Форма вызова [`netif_find`](../../docs/core_catalog/bindings/net.lm2#L18920):**
 
   ```lm2
   net\lwip\netif_find(input_name)
@@ -1220,9 +1220,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f4b723c11549279b).
 
-- [`net\netif_get_by_index`](../../docs/core_catalog/bindings/net.lm2#L16306)
+- [`net\netif_get_by_index`](../../docs/core_catalog/bindings/net.lm2#L25611)
 
-  **Форма вызова [`netif_get_by_index`](../../docs/core_catalog/bindings/net.lm2#L16306):**
+  **Форма вызова [`netif_get_by_index`](../../docs/core_catalog/bindings/net.lm2#L25611):**
 
   ```lm2
   net\lwip\netif_get_by_index(input_idx)
@@ -1234,9 +1234,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a0295b7154379415).
 
-- [`net\netif_get_loopif`](../../docs/core_catalog/bindings/net.lm2#L20630)
+- [`net\netif_get_loopif`](../../docs/core_catalog/bindings/net.lm2#L23702)
 
-  **Форма вызова [`netif_get_loopif`](../../docs/core_catalog/bindings/net.lm2#L20630):**
+  **Форма вызова [`netif_get_loopif`](../../docs/core_catalog/bindings/net.lm2#L23702):**
 
   ```lm2
   net\lwip\netif_get_loopif()
@@ -1248,9 +1248,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_feefafc097b56ff4).
 
-- [`net\netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L20048)
+- [`net\netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L23480)
 
-  **Форма вызова [`netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L20048):**
+  **Форма вызова [`netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L23480):**
 
   ```lm2
   net\lwip\netif_index_to_name(input_idx input_name)
@@ -1262,9 +1262,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4c979b25e57cf4bb).
 
-- [`net\netif_init`](../../docs/core_catalog/bindings/net.lm2#L20849)
+- [`net\netif_init`](../../docs/core_catalog/bindings/net.lm2#L23905)
 
-  **Форма вызова [`netif_init`](../../docs/core_catalog/bindings/net.lm2#L20849):**
+  **Форма вызова [`netif_init`](../../docs/core_catalog/bindings/net.lm2#L23905):**
 
   ```lm2
   net\lwip\netif_init()
@@ -1276,9 +1276,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5d18722e49727f89).
 
-- [`net\netif_input`](../../docs/core_catalog/bindings/net.lm2#L18751)
+- [`net\netif_input`](../../docs/core_catalog/bindings/net.lm2#L22177)
 
-  **Форма вызова [`netif_input`](../../docs/core_catalog/bindings/net.lm2#L18751):**
+  **Форма вызова [`netif_input`](../../docs/core_catalog/bindings/net.lm2#L22177):**
 
   ```lm2
   net\lwip\netif_input(input_p input_inp)
@@ -1290,11 +1290,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_abd89e473fe62380).
 
-- [`net\netif_invoke_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L18092)
+- [`net\netif_invoke_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L21107)
 
   Вызвать расширенное событие состояния netif
 
-  **Форма вызова [`netif_invoke_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L18092):**
+  **Форма вызова [`netif_invoke_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L21107):**
 
   ```lm2
   net\lwip\netif_invoke_ext_callback(input_netif input_reason input_args)
@@ -1306,11 +1306,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c8642f30d3661118).
 
-- [`net\netif_loop_output`](../../docs/core_catalog/bindings/net.lm2#L18060)
+- [`net\netif_loop_output`](../../docs/core_catalog/bindings/net.lm2#L21588)
 
   **Результат:** ERR_OK, если packet отправлен. ERR_MEM, если не удалось выделить pbuf, используемый для копирования packet.
 
-  **Форма вызова [`netif_loop_output`](../../docs/core_catalog/bindings/net.lm2#L18060):**
+  **Форма вызова [`netif_loop_output`](../../docs/core_catalog/bindings/net.lm2#L21588):**
 
   ```lm2
   net\lwip\netif_loop_output(input_netif input_p)
@@ -1322,9 +1322,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ffc15dab90e065ea).
 
-- [`net\netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L15319)
+- [`net\netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L18929)
 
-  **Форма вызова [`netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L15319):**
+  **Форма вызова [`netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L18929):**
 
   ```lm2
   net\lwip\netif_name_to_index(input_name)
@@ -1336,11 +1336,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1d0923af3de69e40).
 
-- [`net\netif_poll`](../../docs/core_catalog/bindings/net.lm2#L15892)
+- [`net\netif_poll`](../../docs/core_catalog/bindings/net.lm2#L24596)
 
   Вызовите netif_poll() в основном цикле вашего приложения. Это сделано для предотвращения повторного входа в нереентерабельные function, такие как tcp_input(). packet, переданные в netif_loop_output(), помещаются в список, который передается в netif->input() с помощью netif_poll().
 
-  **Форма вызова [`netif_poll`](../../docs/core_catalog/bindings/net.lm2#L15892):**
+  **Форма вызова [`netif_poll`](../../docs/core_catalog/bindings/net.lm2#L24596):**
 
   ```lm2
   net\lwip\netif_poll(input_netif)
@@ -1352,11 +1352,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f575f96bfec1aa93).
 
-- [`net\netif_poll_all`](../../docs/core_catalog/bindings/net.lm2#L20855)
+- [`net\netif_poll_all`](../../docs/core_catalog/bindings/net.lm2#L23911)
 
   Вызывает netif_poll() для каждого нетифа в netif_list.
 
-  **Форма вызова [`netif_poll_all`](../../docs/core_catalog/bindings/net.lm2#L20855):**
+  **Форма вызова [`netif_poll_all`](../../docs/core_catalog/bindings/net.lm2#L23911):**
 
   ```lm2
   net\lwip\netif_poll_all()
@@ -1368,9 +1368,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_522e0a31b7c9120b).
 
-- [`net\netif_remove`](../../docs/core_catalog/bindings/net.lm2#L15897)
+- [`net\netif_remove`](../../docs/core_catalog/bindings/net.lm2#L24601)
 
-  **Форма вызова [`netif_remove`](../../docs/core_catalog/bindings/net.lm2#L15897):**
+  **Форма вызова [`netif_remove`](../../docs/core_catalog/bindings/net.lm2#L24601):**
 
   ```lm2
   net\lwip\netif_remove(input_netif)
@@ -1382,9 +1382,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_04871a337bcf44d4).
 
-- [`net\netif_remove_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20949)
+- [`net\netif_remove_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L24221)
 
-  **Форма вызова [`netif_remove_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20949):**
+  **Форма вызова [`netif_remove_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L24221):**
 
   ```lm2
   net\lwip\netif_remove_ext_callback(input_callback)
@@ -1396,9 +1396,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e8d72d0d47d1d530).
 
-- [`net\netif_set_default`](../../docs/core_catalog/bindings/net.lm2#L15902)
+- [`net\netif_set_default`](../../docs/core_catalog/bindings/net.lm2#L24606)
 
-  **Форма вызова [`netif_set_default`](../../docs/core_catalog/bindings/net.lm2#L15902):**
+  **Форма вызова [`netif_set_default`](../../docs/core_catalog/bindings/net.lm2#L24606):**
 
   ```lm2
   net\lwip\netif_set_default(input_netif)
@@ -1410,9 +1410,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b269b28cb5e4ff12).
 
-- [`net\netif_set_down`](../../docs/core_catalog/bindings/net.lm2#L15907)
+- [`net\netif_set_down`](../../docs/core_catalog/bindings/net.lm2#L24611)
 
-  **Форма вызова [`netif_set_down`](../../docs/core_catalog/bindings/net.lm2#L15907):**
+  **Форма вызова [`netif_set_down`](../../docs/core_catalog/bindings/net.lm2#L24611):**
 
   ```lm2
   net\lwip\netif_set_down(input_netif)
@@ -1424,9 +1424,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_16635fd59f351bde).
 
-- [`net\netif_set_gw`](../../docs/core_catalog/bindings/net.lm2#L17972)
+- [`net\netif_set_gw`](../../docs/core_catalog/bindings/net.lm2#L21224)
 
-  **Форма вызова [`netif_set_gw`](../../docs/core_catalog/bindings/net.lm2#L17972):**
+  **Форма вызова [`netif_set_gw`](../../docs/core_catalog/bindings/net.lm2#L21224):**
 
   ```lm2
   net\lwip\netif_set_gw(input_netif input_gw)
@@ -1438,11 +1438,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0cebaa745abd6dc5).
 
-- [`net\netif_set_link_callback`](../../docs/core_catalog/bindings/net.lm2#L18104)
+- [`net\netif_set_link_callback`](../../docs/core_catalog/bindings/net.lm2#L21119)
 
   Спросить, активна ли ссылка
 
-  **Форма вызова [`netif_set_link_callback`](../../docs/core_catalog/bindings/net.lm2#L18104):**
+  **Форма вызова [`netif_set_link_callback`](../../docs/core_catalog/bindings/net.lm2#L21119):**
 
   ```lm2
   net\lwip\netif_set_link_callback(input_netif input_link_callback)
@@ -1454,9 +1454,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fe218f40c8657c6c).
 
-- [`net\netif_set_link_down`](../../docs/core_catalog/bindings/net.lm2#L15912)
+- [`net\netif_set_link_down`](../../docs/core_catalog/bindings/net.lm2#L24616)
 
-  **Форма вызова [`netif_set_link_down`](../../docs/core_catalog/bindings/net.lm2#L15912):**
+  **Форма вызова [`netif_set_link_down`](../../docs/core_catalog/bindings/net.lm2#L24616):**
 
   ```lm2
   net\lwip\netif_set_link_down(input_netif)
@@ -1468,9 +1468,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4a43a6c6f8c6acc2).
 
-- [`net\netif_set_link_up`](../../docs/core_catalog/bindings/net.lm2#L15917)
+- [`net\netif_set_link_up`](../../docs/core_catalog/bindings/net.lm2#L24621)
 
-  **Форма вызова [`netif_set_link_up`](../../docs/core_catalog/bindings/net.lm2#L15917):**
+  **Форма вызова [`netif_set_link_up`](../../docs/core_catalog/bindings/net.lm2#L24621):**
 
   ```lm2
   net\lwip\netif_set_link_up(input_netif)
@@ -1482,9 +1482,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_00d2eb4c22c1f45a).
 
-- [`net\netif_set_netmask`](../../docs/core_catalog/bindings/net.lm2#L18024)
+- [`net\netif_set_netmask`](../../docs/core_catalog/bindings/net.lm2#L21276)
 
-  **Форма вызова [`netif_set_netmask`](../../docs/core_catalog/bindings/net.lm2#L18024):**
+  **Форма вызова [`netif_set_netmask`](../../docs/core_catalog/bindings/net.lm2#L21276):**
 
   ```lm2
   net\lwip\netif_set_netmask(input_netif input_netmask)
@@ -1496,9 +1496,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_44ce142747b79a91).
 
-- [`net\netif_set_remove_callback`](../../docs/core_catalog/bindings/net.lm2#L18114)
+- [`net\netif_set_remove_callback`](../../docs/core_catalog/bindings/net.lm2#L21129)
 
-  **Форма вызова [`netif_set_remove_callback`](../../docs/core_catalog/bindings/net.lm2#L18114):**
+  **Форма вызова [`netif_set_remove_callback`](../../docs/core_catalog/bindings/net.lm2#L21129):**
 
   ```lm2
   net\lwip\netif_set_remove_callback(input_netif input_remove_callback)
@@ -1510,9 +1510,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7673b90c0527cf01).
 
-- [`net\netif_set_status_callback`](../../docs/core_catalog/bindings/net.lm2#L18124)
+- [`net\netif_set_status_callback`](../../docs/core_catalog/bindings/net.lm2#L21139)
 
-  **Форма вызова [`netif_set_status_callback`](../../docs/core_catalog/bindings/net.lm2#L18124):**
+  **Форма вызова [`netif_set_status_callback`](../../docs/core_catalog/bindings/net.lm2#L21139):**
 
   ```lm2
   net\lwip\netif_set_status_callback(input_netif input_status_callback)
@@ -1524,9 +1524,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_83f5b2991594798d).
 
-- [`net\netif_set_up`](../../docs/core_catalog/bindings/net.lm2#L15922)
+- [`net\netif_set_up`](../../docs/core_catalog/bindings/net.lm2#L24626)
 
-  **Форма вызова [`netif_set_up`](../../docs/core_catalog/bindings/net.lm2#L15922):**
+  **Форма вызова [`netif_set_up`](../../docs/core_catalog/bindings/net.lm2#L24626):**
 
   ```lm2
   net\lwip\netif_set_up(input_netif)
@@ -1538,9 +1538,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_21727c4f53e30489).
 
-- [`net\netifapi_netif_add`](../../docs/core_catalog/bindings/net.lm2#L17643)
+- [`net\netifapi_netif_add`](../../docs/core_catalog/bindings/net.lm2#L21319)
 
-  **Форма вызова [`netifapi_netif_add`](../../docs/core_catalog/bindings/net.lm2#L17643):**
+  **Форма вызова [`netifapi_netif_add`](../../docs/core_catalog/bindings/net.lm2#L21319):**
 
   ```lm2
   net\lwip\netifapi_netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
@@ -1552,9 +1552,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_edd96b6887cb2dd3).
 
-- [`net\netifapi_netif_common`](../../docs/core_catalog/bindings/net.lm2#L18138)
+- [`net\netifapi_netif_common`](../../docs/core_catalog/bindings/net.lm2#L21153)
 
-  **Форма вызова [`netifapi_netif_common`](../../docs/core_catalog/bindings/net.lm2#L18138):**
+  **Форма вызова [`netifapi_netif_common`](../../docs/core_catalog/bindings/net.lm2#L21153):**
 
   ```lm2
   net\lwip\netifapi_netif_common(input_netif input_voidfunc input_errtfunc)
@@ -1566,9 +1566,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_613a2e0e994f9dfb).
 
-- [`net\netifapi_netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L20059)
+- [`net\netifapi_netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L23491)
 
-  **Форма вызова [`netifapi_netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L20059):**
+  **Форма вызова [`netifapi_netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L23491):**
 
   ```lm2
   net\lwip\netifapi_netif_index_to_name(input_index input_name)
@@ -1580,9 +1580,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_cd9b1fd312e9f766).
 
-- [`net\netifapi_netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L16708)
+- [`net\netifapi_netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L19637)
 
-  **Форма вызова [`netifapi_netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L16708):**
+  **Форма вызова [`netifapi_netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L19637):**
 
   ```lm2
   net\lwip\netifapi_netif_name_to_index(input_name input_index)
@@ -1594,9 +1594,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d0a145bd2ffb61d9).
 
-- [`net\raw_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19196)
+- [`net\raw_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22649)
 
-  **Форма вызова [`raw_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19196):**
+  **Форма вызова [`raw_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22649):**
 
   ```lm2
   net\lwip\raw_bind_netif(input_pcb input_netif)
@@ -1608,9 +1608,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_829cc4a62fcccfc0).
 
-- [`net\tcp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19276)
+- [`net\tcp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22844)
 
-  **Форма вызова [`tcp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19276):**
+  **Форма вызова [`tcp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22844):**
 
   ```lm2
   net\lwip\tcp_bind_netif(input_pcb input_netif)
@@ -1622,9 +1622,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9542d41d1d963855).
 
-- [`net\udp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19614)
+- [`net\udp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L23016)
 
-  **Форма вызова [`udp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19614):**
+  **Форма вызова [`udp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L23016):**
 
   ```lm2
   net\lwip\udp_bind_netif(input_pcb input_netif)
@@ -1646,11 +1646,11 @@
 | `groupaddr`, `addr`, `dest`, `p` | Groupaddr/addr — multicast-группа. Input получает пакет p с интерфейсом inp; dest — адрес назначения IGMP-пакета. |
 | `igmp`, `name` | Stats_display_igmp печатает счётчики igmp с заданной подписью name. |
 
-- [`net\igmp_init`](../../docs/core_catalog/bindings/net.lm2#L20764)
+- [`net\igmp_init`](../../docs/core_catalog/bindings/net.lm2#L23820)
 
   Прототипы
 
-  **Форма вызова [`igmp_init`](../../docs/core_catalog/bindings/net.lm2#L20764):**
+  **Форма вызова [`igmp_init`](../../docs/core_catalog/bindings/net.lm2#L23820):**
 
   ```lm2
   net\lwip\igmp_init()
@@ -1662,11 +1662,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_28edd3dfacc9e0c6).
 
-- [`net\igmp_input`](../../docs/core_catalog/bindings/net.lm2#L18272)
+- [`net\igmp_input`](../../docs/core_catalog/bindings/net.lm2#L22262)
 
   Вызывается из ip_input(), если получен новый packet IGMP.
 
-  **Форма вызова [`igmp_input`](../../docs/core_catalog/bindings/net.lm2#L18272):**
+  **Форма вызова [`igmp_input`](../../docs/core_catalog/bindings/net.lm2#L22262):**
 
   ```lm2
   net\lwip\igmp_input(input_p input_inp input_dest)
@@ -1678,11 +1678,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b2ae3fa1da364186).
 
-- [`net\igmp_joingroup`](../../docs/core_catalog/bindings/net.lm2#L15368)
+- [`net\igmp_joingroup`](../../docs/core_catalog/bindings/net.lm2#L24063)
 
   **Результат:** ERR_OK, если группа была присоединена к сети, err_t в противном случае.
 
-  **Форма вызова [`igmp_joingroup`](../../docs/core_catalog/bindings/net.lm2#L15368):**
+  **Форма вызова [`igmp_joingroup`](../../docs/core_catalog/bindings/net.lm2#L24063):**
 
   ```lm2
   net\lwip\igmp_joingroup(input_ifaddr input_groupaddr)
@@ -1694,11 +1694,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_68f997ba96dc24b0).
 
-- [`net\igmp_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17955)
+- [`net\igmp_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L21207)
 
   **Результат:** ERR_OK, если группа была присоединена по сети, err_t в противном случае.
 
-  **Форма вызова [`igmp_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17955):**
+  **Форма вызова [`igmp_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L21207):**
 
   ```lm2
   net\lwip\igmp_joingroup_netif(input_netif input_groupaddr)
@@ -1710,11 +1710,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_063946f401726412).
 
-- [`net\igmp_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L15375)
+- [`net\igmp_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L24070)
 
   **Результат:** ERR_OK, если группа осталась в сети, err_t в противном случае.
 
-  **Форма вызова [`igmp_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L15375):**
+  **Форма вызова [`igmp_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L24070):**
 
   ```lm2
   net\lwip\igmp_leavegroup(input_ifaddr input_groupaddr)
@@ -1726,11 +1726,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1c5b0b76a00cc19a).
 
-- [`net\igmp_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17962)
+- [`net\igmp_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L21214)
 
   **Результат:** ERR_OK, если группа осталась в нетифе, err_t в противном случае.
 
-  **Форма вызова [`igmp_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17962):**
+  **Форма вызова [`igmp_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L21214):**
 
   ```lm2
   net\lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
@@ -1742,13 +1742,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_8ad03bc7770b955a).
 
-- [`net\igmp_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L17931)
+- [`net\igmp_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L21183)
 
   Найдите группу в списке групп igmp netif.
 
   **Результат:** структура igmp_group*, если группа найдена, NULL, если группа не найдена.
 
-  **Форма вызова [`igmp_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L17931):**
+  **Форма вызова [`igmp_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L21183):**
 
   ```lm2
   net\lwip\igmp_lookfor_group(input_ifp input_addr)
@@ -1760,11 +1760,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_54f1c6edf2a1cf79).
 
-- [`net\igmp_report_groups`](../../docs/core_catalog/bindings/net.lm2#L15866)
+- [`net\igmp_report_groups`](../../docs/core_catalog/bindings/net.lm2#L24570)
 
   Сообщить о членстве в IGMP для этого интерфейса
 
-  **Форма вызова [`igmp_report_groups`](../../docs/core_catalog/bindings/net.lm2#L15866):**
+  **Форма вызова [`igmp_report_groups`](../../docs/core_catalog/bindings/net.lm2#L24570):**
 
   ```lm2
   net\lwip\igmp_report_groups(input_netif)
@@ -1776,11 +1776,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_089bfc5f1e0f49b2).
 
-- [`net\igmp_start`](../../docs/core_catalog/bindings/net.lm2#L15766)
+- [`net\igmp_start`](../../docs/core_catalog/bindings/net.lm2#L24470)
 
   Запустить обработку IGMP на интерфейсе.
 
-  **Форма вызова [`igmp_start`](../../docs/core_catalog/bindings/net.lm2#L15766):**
+  **Форма вызова [`igmp_start`](../../docs/core_catalog/bindings/net.lm2#L24470):**
 
   ```lm2
   net\lwip\igmp_start(input_netif)
@@ -1792,11 +1792,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_bc87f0e253f3b8aa).
 
-- [`net\igmp_stop`](../../docs/core_catalog/bindings/net.lm2#L15772)
+- [`net\igmp_stop`](../../docs/core_catalog/bindings/net.lm2#L24476)
 
   Остановить обработку IGMP на интерфейсе.
 
-  **Форма вызова [`igmp_stop`](../../docs/core_catalog/bindings/net.lm2#L15772):**
+  **Форма вызова [`igmp_stop`](../../docs/core_catalog/bindings/net.lm2#L24476):**
 
   ```lm2
   net\lwip\igmp_stop(input_netif)
@@ -1808,11 +1808,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f602e99b05a8741b).
 
-- [`net\igmp_tmr`](../../docs/core_catalog/bindings/net.lm2#L20771)
+- [`net\igmp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23827)
 
   function таймера igmp (как для NO_SYS=1 , так и для =0) должна вызываться каждые миллисекунды IGMP_TMR_INTERVAL (по умолчанию 100 мс).
 
-  **Форма вызова [`igmp_tmr`](../../docs/core_catalog/bindings/net.lm2#L20771):**
+  **Форма вызова [`igmp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23827):**
 
   ```lm2
   net\lwip\igmp_tmr()
@@ -1824,11 +1824,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d92ef356058a4a25).
 
-- [`net\mld6_input`](../../docs/core_catalog/bindings/net.lm2#L18782)
+- [`net\mld6_input`](../../docs/core_catalog/bindings/net.lm2#L22208)
 
   Обработать входное сообщение MLD. Вызывается icmp6_input.
 
-  **Форма вызова [`mld6_input`](../../docs/core_catalog/bindings/net.lm2#L18782):**
+  **Форма вызова [`mld6_input`](../../docs/core_catalog/bindings/net.lm2#L22208):**
 
   ```lm2
   net\lwip\mld6_input(input_p input_inp)
@@ -1840,11 +1840,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_33f510e43b8bd59b).
 
-- [`net\mld6_joingroup`](../../docs/core_catalog/bindings/net.lm2#L15463)
+- [`net\mld6_joingroup`](../../docs/core_catalog/bindings/net.lm2#L24158)
 
   **Результат:** ERR_OK, если группа была присоединена к сети, err_t в противном случае.
 
-  **Форма вызова [`mld6_joingroup`](../../docs/core_catalog/bindings/net.lm2#L15463):**
+  **Форма вызова [`mld6_joingroup`](../../docs/core_catalog/bindings/net.lm2#L24158):**
 
   ```lm2
   net\lwip\mld6_joingroup(input_srcaddr input_groupaddr)
@@ -1856,11 +1856,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_25a4cb7da8e8634f).
 
-- [`net\mld6_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17826)
+- [`net\mld6_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L21425)
 
   **Результат:** ERR_OK, если группа была присоединена по сети, err_t в противном случае.
 
-  **Форма вызова [`mld6_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17826):**
+  **Форма вызова [`mld6_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L21425):**
 
   ```lm2
   net\lwip\mld6_joingroup_netif(input_netif input_groupaddr)
@@ -1872,11 +1872,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3f07cbc5eea1ae07).
 
-- [`net\mld6_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L15471)
+- [`net\mld6_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L24166)
 
   **Результат:** ERR_OK, если группа осталась в сети, err_t в противном случае.
 
-  **Форма вызова [`mld6_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L15471):**
+  **Форма вызова [`mld6_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L24166):**
 
   ```lm2
   net\lwip\mld6_leavegroup(input_srcaddr input_groupaddr)
@@ -1888,11 +1888,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2e7a79f70ca23a16).
 
-- [`net\mld6_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17833)
+- [`net\mld6_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L21432)
 
   **Результат:** ERR_OK, если группа осталась в нетифе, err_t в противном случае.
 
-  **Форма вызова [`mld6_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17833):**
+  **Форма вызова [`mld6_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L21432):**
 
   ```lm2
   net\lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
@@ -1904,13 +1904,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d8fc0866c21dde92).
 
-- [`net\mld6_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L17802)
+- [`net\mld6_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L21401)
 
   Найдите группу, к которой присоединились в нетифе.
 
   **Результат:** структура mld_group*, если группа найдена, NULL, если группа не найдена.
 
-  **Форма вызова [`mld6_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L17802):**
+  **Форма вызова [`mld6_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L21401):**
 
   ```lm2
   net\lwip\mld6_lookfor_group(input_ifp input_addr)
@@ -1922,11 +1922,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_cae7d0d9a52cc2b7).
 
-- [`net\mld6_report_groups`](../../docs/core_catalog/bindings/net.lm2#L15872)
+- [`net\mld6_report_groups`](../../docs/core_catalog/bindings/net.lm2#L24576)
 
   Сообщить о членстве в MLD для этого интерфейса
 
-  **Форма вызова [`mld6_report_groups`](../../docs/core_catalog/bindings/net.lm2#L15872):**
+  **Форма вызова [`mld6_report_groups`](../../docs/core_catalog/bindings/net.lm2#L24576):**
 
   ```lm2
   net\lwip\mld6_report_groups(input_netif)
@@ -1938,11 +1938,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ba9da664485343fd).
 
-- [`net\mld6_stop`](../../docs/core_catalog/bindings/net.lm2#L15778)
+- [`net\mld6_stop`](../../docs/core_catalog/bindings/net.lm2#L24482)
 
   Остановить обработку MLD на интерфейсе.
 
-  **Форма вызова [`mld6_stop`](../../docs/core_catalog/bindings/net.lm2#L15778):**
+  **Форма вызова [`mld6_stop`](../../docs/core_catalog/bindings/net.lm2#L24482):**
 
   ```lm2
   net\lwip\mld6_stop(input_netif)
@@ -1954,11 +1954,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f7fe6660942bc19f).
 
-- [`net\mld6_tmr`](../../docs/core_catalog/bindings/net.lm2#L20822)
+- [`net\mld6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23878)
 
   Периодический таймер для обработки MLD. Должен вызываться каждые MLD6_TMR_INTERVAL миллисекунды (100).
 
-  **Форма вызова [`mld6_tmr`](../../docs/core_catalog/bindings/net.lm2#L20822):**
+  **Форма вызова [`mld6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23878):**
 
   ```lm2
   net\lwip\mld6_tmr()
@@ -1970,9 +1970,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_960fc2472e5436cd).
 
-- [`net\stats_display_igmp`](../../docs/core_catalog/bindings/net.lm2#L19232)
+- [`net\stats_display_igmp`](../../docs/core_catalog/bindings/net.lm2#L22704)
 
-  **Форма вызова [`stats_display_igmp`](../../docs/core_catalog/bindings/net.lm2#L19232):**
+  **Форма вызова [`stats_display_igmp`](../../docs/core_catalog/bindings/net.lm2#L22704):**
 
   ```lm2
   net\lwip\stats_display_igmp(input_igmp input_name)

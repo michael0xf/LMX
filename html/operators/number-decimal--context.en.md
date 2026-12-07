@@ -12,8 +12,8 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| decNumber | [Help](../../docs/core_catalog/bindings/base_decnumber.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L3359) | Decimal arithmetic with explicit precision, rounding and status contexts. |
-| mpdecimal | [Help](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L6363) | Arbitrary-precision decimal arithmetic controlled by explicit rounding and status contexts. |
+| decNumber | [Help](../../docs/core_catalog/bindings/base_decnumber.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L3549) | Decimal arithmetic with explicit precision, rounding and status contexts. |
+| mpdecimal | [Help](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L6833) | Arbitrary-precision decimal arithmetic controlled by explicit rounding and status contexts. |
 
 <a id="purpose-context"></a>
 ## Contexts, memory and diagnostics
@@ -27,9 +27,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 | `arg1` | For `decContext*`, the context being modified/read. In `TestSavedStatus`, previously saved flags. |
 | `arg2`, `arg3` | Mask/saved flags; `RestoreStatus` takes the value in `arg2` and mask in `arg3`. For `Default`, `arg2` selects a standard settings set. |
 
-- [`number\decimal\decContextZeroStatus`](../../docs/core_catalog/bindings/number.lm2#L5900)
+- [`number\decimal\decContextZeroStatus`](../../docs/core_catalog/bindings/number.lm2#L6348)
 
-  **Call shape [`decContextZeroStatus`](../../docs/core_catalog/bindings/number.lm2#L5900):**
+  **Call shape [`decContextZeroStatus`](../../docs/core_catalog/bindings/number.lm2#L6348):**
 
   ```lm2
   number\decimal\decnumber\decContextZeroStatus(input_arg1)
@@ -41,11 +41,11 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_8f521121c6d065f1).
 
-- [`number\decimal\decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L4243)
+- [`number\decimal\decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L4308)
 
   decContext routines
 
-  **Call shape [`decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L4243):**
+  **Call shape [`decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L4308):**
 
   ```lm2
   number\decimal\decnumber\decContextClearStatus(input_arg1 input_arg2)
@@ -57,9 +57,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e168a2c7676bcdcf).
 
-- [`number\decimal\decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L4200)
+- [`number\decimal\decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L4295)
 
-  **Call shape [`decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L4200):**
+  **Call shape [`decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L4295):**
 
   ```lm2
   number\decimal\decnumber\decContextDefault(input_arg1 input_arg2)
@@ -71,9 +71,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b25d302a4f4d2d32).
 
-- [`number\decimal\decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L4286)
+- [`number\decimal\decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L4351)
 
-  **Call shape [`decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L4286):**
+  **Call shape [`decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L4351):**
 
   ```lm2
   number\decimal\decnumber\decContextRestoreStatus(input_arg1 input_arg2 input_arg3)
@@ -85,9 +85,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_59fc33ed9502cdf6).
 
-- [`number\decimal\decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L4266)
+- [`number\decimal\decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L4331)
 
-  **Call shape [`decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L4266):**
+  **Call shape [`decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L4331):**
 
   ```lm2
   number\decimal\decnumber\decContextSaveStatus(input_arg1 input_arg2)
@@ -99,9 +99,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_064ff5fc33edb5ac).
 
-- [`number\decimal\decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L3690)
+- [`number\decimal\decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L6424)
 
-  **Call shape [`decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L3690):**
+  **Call shape [`decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L6424):**
 
   ```lm2
   number\decimal\decnumber\decContextTestSavedStatus(input_arg1 input_arg2)
@@ -113,9 +113,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_29b390a260c00729).
 
-- [`number\decimal\decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L4272)
+- [`number\decimal\decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L4337)
 
-  **Call shape [`decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L4272):**
+  **Call shape [`decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L4337):**
 
   ```lm2
   number\decimal\decnumber\decContextTestStatus(input_arg1 input_arg2)
@@ -137,9 +137,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.uint32_t: arg1
-        c.uint32_t: arg2
-        return: c.uint32_t
+        uint32_t: arg1
+        uint32_t: arg2
+        return: uint32_t
         run:
             return: number\decimal\decContextTestSavedStatus(arg1 arg2)
 ```
@@ -153,7 +153,7 @@ Native inputs of this example:
 
 The check expects the native result: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/base_decnumber.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/base_decnumber.help.lm2#L65)
+[LMX example](../../docs/core_catalog/bindings/base_decnumber.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/base_decnumber.help.lm2#L66)
 
 Test execution status: `NOT_RUN`.
 
@@ -162,9 +162,9 @@ Test execution status: `NOT_RUN`.
 
 **Arguments:** `arg1`, `arg2` — In `Copy*`, `arg1` is destination and `arg2` source. `Digits`/`Radix` inspect `arg1`; `Version` takes no arguments and returns a version string.
 
-- [`number\decimal\decDoubleCopy`](../../docs/core_catalog/bindings/number.lm2#L4679)
+- [`number\decimal\decDoubleCopy`](../../docs/core_catalog/bindings/number.lm2#L4460)
 
-  **Call shape [`decDoubleCopy`](../../docs/core_catalog/bindings/number.lm2#L4679):**
+  **Call shape [`decDoubleCopy`](../../docs/core_catalog/bindings/number.lm2#L4460):**
 
   ```lm2
   number\decimal\decnumber\decDoubleCopy(input_arg1 input_arg2)
@@ -176,9 +176,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_62b186fcc3abcae4).
 
-- [`number\decimal\decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4685)
+- [`number\decimal\decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4466)
 
-  **Call shape [`decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4685):**
+  **Call shape [`decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4466):**
 
   ```lm2
   number\decimal\decnumber\decDoubleCopyAbs(input_arg1 input_arg2)
@@ -190,9 +190,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_29bc7fb87f8142ad).
 
-- [`number\decimal\decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4691)
+- [`number\decimal\decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4472)
 
-  **Call shape [`decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4691):**
+  **Call shape [`decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4472):**
 
   ```lm2
   number\decimal\decnumber\decDoubleCopyNegate(input_arg1 input_arg2)
@@ -204,9 +204,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7bf8ed02a46de527).
 
-- [`number\decimal\decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L3426)
+- [`number\decimal\decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L6086)
 
-  **Call shape [`decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L3426):**
+  **Call shape [`decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L6086):**
 
   ```lm2
   number\decimal\decnumber\decDoubleDigits(input_arg1)
@@ -218,9 +218,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7d69e9d849e87b9c).
 
-- [`number\decimal\decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L3501)
+- [`number\decimal\decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L6161)
 
-  **Call shape [`decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L3501):**
+  **Call shape [`decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L6161):**
 
   ```lm2
   number\decimal\decnumber\decDoubleRadix(input_arg1)
@@ -232,9 +232,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_20fbfc867f74baea).
 
-- [`number\decimal\decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L5875)
+- [`number\decimal\decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L6012)
 
-  **Call shape [`decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L5875):**
+  **Call shape [`decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L6012):**
 
   ```lm2
   number\decimal\decnumber\decDoubleVersion()
@@ -257,9 +257,9 @@ Test execution status: `NOT_RUN`.
 | `prec`, `ctx` | Precision in decimal digits and context holding rounding, exponent limits and status flags. |
 | `status` | Result-status flags for quiet `mpd_q*` forms; ordinary forms update the context status. |
 
-- [`number\decimal\decNumberCopy`](../../docs/core_catalog/bindings/number.lm2#L4784)
+- [`number\decimal\decNumberCopy`](../../docs/core_catalog/bindings/number.lm2#L4877)
 
-  **Call shape [`decNumberCopy`](../../docs/core_catalog/bindings/number.lm2#L4784):**
+  **Call shape [`decNumberCopy`](../../docs/core_catalog/bindings/number.lm2#L4877):**
 
   ```lm2
   number\decimal\decnumber\decNumberCopy(input_arg1 input_arg2)
@@ -271,9 +271,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_567ad1de010d57de).
 
-- [`number\decimal\decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4790)
+- [`number\decimal\decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4883)
 
-  **Call shape [`decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4790):**
+  **Call shape [`decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4883):**
 
   ```lm2
   number\decimal\decnumber\decNumberCopyAbs(input_arg1 input_arg2)
@@ -285,9 +285,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_5a86896751c0e88c).
 
-- [`number\decimal\decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4796)
+- [`number\decimal\decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4889)
 
-  **Call shape [`decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4796):**
+  **Call shape [`decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4889):**
 
   ```lm2
   number\decimal\decnumber\decNumberCopyNegate(input_arg1 input_arg2)
@@ -299,9 +299,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3b45f7cde7459643).
 
-- [`number\decimal\decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L5880)
+- [`number\decimal\decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L6017)
 
-  **Call shape [`decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L5880):**
+  **Call shape [`decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L6017):**
 
   ```lm2
   number\decimal\decnumber\decNumberVersion()
@@ -313,11 +313,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3ce24317240c3f25).
 
-- [`number\decimal\alloc`](../../docs/core_catalog/bindings/number.lm2#L6671)
+- [`number\decimal\alloc`](../../docs/core_catalog/bindings/number.lm2#L10425)
 
   malloc with overflow checking
 
-  **Call shape [`mpd_alloc`](../../docs/core_catalog/bindings/number.lm2#L6671):**
+  **Call shape [`mpd_alloc`](../../docs/core_catalog/bindings/number.lm2#L10425):**
 
   ```lm2
   number\decimal\mpdecimal\alloc(input_nmemb input_size)
@@ -329,9 +329,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_5b44749eaae8e04f).
 
-- [`number\decimal\basiccontext`](../../docs/core_catalog/bindings/number.lm2#L9755)
+- [`number\decimal\basiccontext`](../../docs/core_catalog/bindings/number.lm2#L10935)
 
-  **Call shape [`mpd_basiccontext`](../../docs/core_catalog/bindings/number.lm2#L9755):**
+  **Call shape [`mpd_basiccontext`](../../docs/core_catalog/bindings/number.lm2#L10935):**
 
   ```lm2
   number\decimal\mpdecimal\basiccontext(input_ctx)
@@ -339,15 +339,15 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L273)
+  Source: [mpdecimal.h.in:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L273) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_1fa56f95eb64471d).
 
-- [`number\decimal\calloc`](../../docs/core_catalog/bindings/number.lm2#L6678)
+- [`number\decimal\calloc`](../../docs/core_catalog/bindings/number.lm2#L10432)
 
   calloc with overflow checking
 
-  **Call shape [`mpd_calloc`](../../docs/core_catalog/bindings/number.lm2#L6678):**
+  **Call shape [`mpd_calloc`](../../docs/core_catalog/bindings/number.lm2#L10432):**
 
   ```lm2
   number\decimal\mpdecimal\calloc(input_nmemb input_size)
@@ -359,11 +359,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c6b7d5595383d43f).
 
-- [`number\decimal\callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L9893)
+- [`number\decimal\callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L11076)
 
   emulate calloc if it is not available
 
-  **Call shape [`mpd_callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L9893):**
+  **Call shape [`mpd_callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L11076):**
 
   ```lm2
   number\decimal\mpdecimal\callocfunc_em(input_nmemb input_size)
@@ -375,11 +375,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_bedc06eac1fdc8ca).
 
-- [`number\decimal\clear_flags`](../../docs/core_catalog/bindings/number.lm2#L9794)
+- [`number\decimal\clear_flags`](../../docs/core_catalog/bindings/number.lm2#L10977)
 
   Clear flags, preserving memory attributes.
 
-  **Call shape [`mpd_clear_flags`](../../docs/core_catalog/bindings/number.lm2#L9794):**
+  **Call shape [`mpd_clear_flags`](../../docs/core_catalog/bindings/number.lm2#L10977):**
 
   ```lm2
   number\decimal\mpdecimal\clear_flags(input_result)
@@ -391,9 +391,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3ab4989bee4c367e).
 
-- [`number\decimal\copy`](../../docs/core_catalog/bindings/number.lm2#L8913)
+- [`number\decimal\copy`](../../docs/core_catalog/bindings/number.lm2#L9595)
 
-  **Call shape [`mpd_copy`](../../docs/core_catalog/bindings/number.lm2#L8913):**
+  **Call shape [`mpd_copy`](../../docs/core_catalog/bindings/number.lm2#L9595):**
 
   ```lm2
   number\decimal\mpdecimal\copy(input_result input_a input_ctx)
@@ -401,13 +401,13 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L582)
+  Source: [mpdecimal.h.in:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L582) · [mpsignal.c:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L332)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b98bc7f7cfa2925c).
 
-- [`number\decimal\copy_abs`](../../docs/core_catalog/bindings/number.lm2#L8920)
+- [`number\decimal\copy_abs`](../../docs/core_catalog/bindings/number.lm2#L9604)
 
-  **Call shape [`mpd_copy_abs`](../../docs/core_catalog/bindings/number.lm2#L8920):**
+  **Call shape [`mpd_copy_abs`](../../docs/core_catalog/bindings/number.lm2#L9604):**
 
   ```lm2
   number\decimal\mpdecimal\copy_abs(input_result input_a input_ctx)
@@ -415,15 +415,15 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L584)
+  Source: [mpdecimal.h.in:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L584) · [mpsignal.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L347)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c9321b91f625da4d).
 
-- [`number\decimal\copy_flags`](../../docs/core_catalog/bindings/number.lm2#L7411)
+- [`number\decimal\copy_flags`](../../docs/core_catalog/bindings/number.lm2#L7915)
 
   Copy flags, preserving memory attributes of result.
 
-  **Call shape [`mpd_copy_flags`](../../docs/core_catalog/bindings/number.lm2#L7411):**
+  **Call shape [`mpd_copy_flags`](../../docs/core_catalog/bindings/number.lm2#L7915):**
 
   ```lm2
   number\decimal\mpdecimal\copy_flags(input_result input_a)
@@ -435,9 +435,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3e9e565af4d31c34).
 
-- [`number\decimal\copy_negate`](../../docs/core_catalog/bindings/number.lm2#L8927)
+- [`number\decimal\copy_negate`](../../docs/core_catalog/bindings/number.lm2#L9613)
 
-  **Call shape [`mpd_copy_negate`](../../docs/core_catalog/bindings/number.lm2#L8927):**
+  **Call shape [`mpd_copy_negate`](../../docs/core_catalog/bindings/number.lm2#L9613):**
 
   ```lm2
   number\decimal\mpdecimal\copy_negate(input_result input_a input_ctx)
@@ -445,13 +445,13 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L585)
+  Source: [mpdecimal.h.in:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L585) · [mpsignal.c:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L356)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_547d9548bddad85a).
 
-- [`number\decimal\defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L9760)
+- [`number\decimal\defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L10941)
 
-  **Call shape [`mpd_defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L9760):**
+  **Call shape [`mpd_defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L10941):**
 
   ```lm2
   number\decimal\mpdecimal\defaultcontext(input_ctx)
@@ -459,15 +459,15 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L272)
+  Source: [mpdecimal.h.in:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L272) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_65243e90af971d6b).
 
-- [`number\decimal\del`](../../docs/core_catalog/bindings/number.lm2#L9785)
+- [`number\decimal\del`](../../docs/core_catalog/bindings/number.lm2#L10968)
 
   Free a decimal
 
-  **Call shape [`mpd_del`](../../docs/core_catalog/bindings/number.lm2#L9785):**
+  **Call shape [`mpd_del`](../../docs/core_catalog/bindings/number.lm2#L10968):**
 
   ```lm2
   number\decimal\mpdecimal\del(input_dec)
@@ -479,9 +479,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_61aef8140fda7f80).
 
-- [`number\decimal\dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L9737)
+- [`number\decimal\dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L10915)
 
-  **Call shape [`mpd_dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L9737):**
+  **Call shape [`mpd_dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L10915):**
 
   ```lm2
   number\decimal\mpdecimal\dflt_traphandler(input_arg1)
@@ -489,15 +489,15 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L266)
+  Source: [mpdecimal.h.in:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L266) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_89dbb5502f148d02).
 
-- [`number\decimal\etiny`](../../docs/core_catalog/bindings/number.lm2#L6372)
+- [`number\decimal\etiny`](../../docs/core_catalog/bindings/number.lm2#L10632)
 
   Etiny
 
-  **Call shape [`mpd_etiny`](../../docs/core_catalog/bindings/number.lm2#L6372):**
+  **Call shape [`mpd_etiny`](../../docs/core_catalog/bindings/number.lm2#L10632):**
 
   ```lm2
   number\decimal\mpdecimal\etiny(input_ctx)
@@ -509,11 +509,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_4d622cdac52ff6a9).
 
-- [`number\decimal\etop`](../../docs/core_catalog/bindings/number.lm2#L6378)
+- [`number\decimal\etop`](../../docs/core_catalog/bindings/number.lm2#L10639)
 
   Etop: used for folding down in IEEE clamping
 
-  **Call shape [`mpd_etop`](../../docs/core_catalog/bindings/number.lm2#L6378):**
+  **Call shape [`mpd_etop`](../../docs/core_catalog/bindings/number.lm2#L10639):**
 
   ```lm2
   number\decimal\mpdecimal\etop(input_ctx)
@@ -525,9 +525,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9af891476ec58b63).
 
-- [`number\decimal\init`](../../docs/core_catalog/bindings/number.lm2#L7136)
+- [`number\decimal\init`](../../docs/core_catalog/bindings/number.lm2#L7359)
 
-  **Call shape [`mpd_init`](../../docs/core_catalog/bindings/number.lm2#L7136):**
+  **Call shape [`mpd_init`](../../docs/core_catalog/bindings/number.lm2#L7359):**
 
   ```lm2
   number\decimal\mpdecimal\init(input_ctx input_prec)
@@ -535,15 +535,15 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L269)
+  Source: [mpdecimal.h.in:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L269) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a6f52e7342ecca20).
 
-- [`number\decimal\lsd`](../../docs/core_catalog/bindings/number.lm2#L6745)
+- [`number\decimal\lsd`](../../docs/core_catalog/bindings/number.lm2#L10549)
 
   least significant digit of a word
 
-  **Call shape [`mpd_lsd`](../../docs/core_catalog/bindings/number.lm2#L6745):**
+  **Call shape [`mpd_lsd`](../../docs/core_catalog/bindings/number.lm2#L10549):**
 
   ```lm2
   number\decimal\mpdecimal\lsd(input_word)
@@ -555,11 +555,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_acb9bf6efca24a86).
 
-- [`number\decimal\msd`](../../docs/core_catalog/bindings/number.lm2#L6751)
+- [`number\decimal\msd`](../../docs/core_catalog/bindings/number.lm2#L10555)
 
   most significant digit of a word
 
-  **Call shape [`mpd_msd`](../../docs/core_catalog/bindings/number.lm2#L6751):**
+  **Call shape [`mpd_msd`](../../docs/core_catalog/bindings/number.lm2#L10555):**
 
   ```lm2
   number\decimal\mpdecimal\msd(input_word)
@@ -571,11 +571,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_751febe7d1019078).
 
-- [`number\decimal\msword`](../../docs/core_catalog/bindings/number.lm2#L6498)
+- [`number\decimal\msword`](../../docs/core_catalog/bindings/number.lm2#L10887)
 
   Most significant word
 
-  **Call shape [`mpd_msword`](../../docs/core_catalog/bindings/number.lm2#L6498):**
+  **Call shape [`mpd_msword`](../../docs/core_catalog/bindings/number.lm2#L10887):**
 
   ```lm2
   number\decimal\mpdecimal\msword(input_dec)
@@ -587,11 +587,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e04b279200f89c9e).
 
-- [`number\decimal\new`](../../docs/core_catalog/bindings/number.lm2#L9747)
+- [`number\decimal\new`](../../docs/core_catalog/bindings/number.lm2#L10926)
 
   Allocate new decimal. Caller can check for NULL or MPD_Malloc_error. Raises on error.
 
-  **Call shape [`mpd_new`](../../docs/core_catalog/bindings/number.lm2#L9747):**
+  **Call shape [`mpd_new`](../../docs/core_catalog/bindings/number.lm2#L10926):**
 
   ```lm2
   number\decimal\mpdecimal\new(input_ctx)
@@ -603,11 +603,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a5ecc508be7676bd).
 
-- [`number\decimal\qcopy`](../../docs/core_catalog/bindings/number.lm2#L9054)
+- [`number\decimal\qcopy`](../../docs/core_catalog/bindings/number.lm2#L9777)
 
   Copy a decimal. In case of an error, status is set to MPD_Malloc_error.
 
-  **Call shape [`mpd_qcopy`](../../docs/core_catalog/bindings/number.lm2#L9054):**
+  **Call shape [`mpd_qcopy`](../../docs/core_catalog/bindings/number.lm2#L9777):**
 
   ```lm2
   number\decimal\mpdecimal\qcopy(input_result input_a input_status)
@@ -619,11 +619,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9b320d3db0ab648d).
 
-- [`number\decimal\qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L9062)
+- [`number\decimal\qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L9787)
 
   Copy a decimal and set the sign to positive. In case of an error, the status is set to MPD_Malloc_error.
 
-  **Call shape [`mpd_qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L9062):**
+  **Call shape [`mpd_qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L9787):**
 
   ```lm2
   number\decimal\mpdecimal\qcopy_abs(input_result input_a input_status)
@@ -635,11 +635,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c5a62eca2e305b12).
 
-- [`number\decimal\qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L7400)
+- [`number\decimal\qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L7904)
 
   Same as mpd_qcopy, but do not set the result to NaN on failure.
 
-  **Call shape [`mpd_qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L7400):**
+  **Call shape [`mpd_qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L7904):**
 
   ```lm2
   number\decimal\mpdecimal\qcopy_cxx(input_result input_a)
@@ -651,11 +651,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_8659fee3d7ef72f3).
 
-- [`number\decimal\qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L9070)
+- [`number\decimal\qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L9797)
 
   Copy a decimal and negate the sign. In case of an error, the status is set to MPD_Malloc_error.
 
-  **Call shape [`mpd_qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L9070):**
+  **Call shape [`mpd_qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L9797):**
 
   ```lm2
   number\decimal\mpdecimal\qcopy_negate(input_result input_a input_status)
@@ -667,11 +667,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_75203af1e97af0bd).
 
-- [`number\decimal\qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L7634)
+- [`number\decimal\qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L9540)
 
   Copy a decimal, setting the sign of the first operand to the sign of the second operand. In case of an error, the status is set to MPD_Malloc_error.
 
-  **Call shape [`mpd_qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L7634):**
+  **Call shape [`mpd_qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L9540):**
 
   ```lm2
   number\decimal\mpdecimal\qcopy_sign(input_result input_a input_b input_status)
@@ -683,11 +683,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_149f4d77a49a1627).
 
-- [`number\decimal\qncopy`](../../docs/core_catalog/bindings/number.lm2#L6447)
+- [`number\decimal\qncopy`](../../docs/core_catalog/bindings/number.lm2#L10694)
 
   Return a newly allocated copy of the operand. In case of an error, status is set to MPD_Malloc_error and the return value is NULL.
 
-  **Call shape [`mpd_qncopy`](../../docs/core_catalog/bindings/number.lm2#L6447):**
+  **Call shape [`mpd_qncopy`](../../docs/core_catalog/bindings/number.lm2#L10694):**
 
   ```lm2
   number\decimal\mpdecimal\qncopy(input_a)
@@ -699,11 +699,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_19c3ecc32242fd28).
 
-- [`number\decimal\qnew`](../../docs/core_catalog/bindings/number.lm2#L9728)
+- [`number\decimal\qnew`](../../docs/core_catalog/bindings/number.lm2#L10598)
 
   Allocate a new decimal with a coefficient of length MPD_MINALLOC. In case of an error the return value is NULL.
 
-  **Call shape [`mpd_qnew`](../../docs/core_catalog/bindings/number.lm2#L9728):**
+  **Call shape [`mpd_qnew`](../../docs/core_catalog/bindings/number.lm2#L10598):**
 
   ```lm2
   number\decimal\mpdecimal\qnew()
@@ -715,11 +715,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b31e30c78061e850).
 
-- [`number\decimal\qnew_size`](../../docs/core_catalog/bindings/number.lm2#L6734)
+- [`number\decimal\qnew_size`](../../docs/core_catalog/bindings/number.lm2#L10508)
 
   Allocate a new decimal with a coefficient of length 'nwords'. In case of an error the return value is NULL.
 
-  **Call shape [`mpd_qnew_size`](../../docs/core_catalog/bindings/number.lm2#L6734):**
+  **Call shape [`mpd_qnew_size`](../../docs/core_catalog/bindings/number.lm2#L10508):**
 
   ```lm2
   number\decimal\mpdecimal\qnew_size(input_nwords)
@@ -731,11 +731,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_745e861197f94930).
 
-- [`number\decimal\qresize`](../../docs/core_catalog/bindings/number.lm2#L9264)
+- [`number\decimal\qresize`](../../docs/core_catalog/bindings/number.lm2#L7784)
 
   Resize the coefficient. Existing data up to 'nwords' is left untouched. Return 1 on success, 0 otherwise.
 
-  **Call shape [`mpd_qresize`](../../docs/core_catalog/bindings/number.lm2#L9264):**
+  **Call shape [`mpd_qresize`](../../docs/core_catalog/bindings/number.lm2#L7784):**
 
   ```lm2
   number\decimal\mpdecimal\qresize(input_result input_nwords input_status)
@@ -747,11 +747,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_920e4c6e112d2fa5).
 
-- [`number\decimal\qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L9272)
+- [`number\decimal\qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L7792)
 
   Same as mpd_qresize, but the complete coefficient (including the old memory area!) is initialized to zero.
 
-  **Call shape [`mpd_qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L9272):**
+  **Call shape [`mpd_qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L7792):**
 
   ```lm2
   number\decimal\mpdecimal\qresize_zero(input_result input_nwords input_status)
@@ -763,11 +763,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3a751992f1d4af59).
 
-- [`number\decimal\radix`](../../docs/core_catalog/bindings/number.lm2#L9719)
+- [`number\decimal\radix`](../../docs/core_catalog/bindings/number.lm2#L10589)
 
   Radix
 
-  **Call shape [`mpd_radix`](../../docs/core_catalog/bindings/number.lm2#L9719):**
+  **Call shape [`mpd_radix`](../../docs/core_catalog/bindings/number.lm2#L10589):**
 
   ```lm2
   number\decimal\mpdecimal\radix()
@@ -779,11 +779,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_f065b1982630f0cd).
 
-- [`number\decimal\realloc`](../../docs/core_catalog/bindings/number.lm2#L7080)
+- [`number\decimal\realloc`](../../docs/core_catalog/bindings/number.lm2#L6900)
 
   realloc with overflow checking
 
-  **Call shape [`mpd_realloc`](../../docs/core_catalog/bindings/number.lm2#L7080):**
+  **Call shape [`mpd_realloc`](../../docs/core_catalog/bindings/number.lm2#L6900):**
 
   ```lm2
   number\decimal\mpdecimal\realloc(input_ptr input_nmemb input_size input_err)
@@ -795,9 +795,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_7432ef6918014c08).
 
-- [`number\decimal\resize`](../../docs/core_catalog/bindings/number.lm2#L9242)
+- [`number\decimal\resize`](../../docs/core_catalog/bindings/number.lm2#L7761)
 
-  **Call shape [`mpd_resize`](../../docs/core_catalog/bindings/number.lm2#L9242):**
+  **Call shape [`mpd_resize`](../../docs/core_catalog/bindings/number.lm2#L7761):**
 
   ```lm2
   number\decimal\mpdecimal\resize(input_result input_nwords input_ctx)
@@ -805,13 +805,13 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L795)
+  Source: [mpdecimal.h.in:795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L795) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_01ef105f22ef7c50).
 
-- [`number\decimal\resize_zero`](../../docs/core_catalog/bindings/number.lm2#L9249)
+- [`number\decimal\resize_zero`](../../docs/core_catalog/bindings/number.lm2#L7769)
 
-  **Call shape [`mpd_resize_zero`](../../docs/core_catalog/bindings/number.lm2#L9249):**
+  **Call shape [`mpd_resize_zero`](../../docs/core_catalog/bindings/number.lm2#L7769):**
 
   ```lm2
   number\decimal\mpdecimal\resize_zero(input_result input_nwords input_ctx)
@@ -819,15 +819,15 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L796)
+  Source: [mpdecimal.h.in:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L796) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_887ddb8c87d29948).
 
-- [`number\decimal\sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L6692)
+- [`number\decimal\sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L10446)
 
   struct hack malloc with overflow checking
 
-  **Call shape [`mpd_sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L6692):**
+  **Call shape [`mpd_sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L10446):**
 
   ```lm2
   number\decimal\mpdecimal\sh_alloc(input_struct_size input_nmemb input_size)
@@ -839,11 +839,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ff500135bebfbb6d).
 
-- [`number\decimal\sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L6890)
+- [`number\decimal\sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L7267)
 
   Space needed to represent an integer mpd_t in base 'base'.
 
-  **Call shape [`mpd_sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L6890):**
+  **Call shape [`mpd_sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L7267):**
 
   ```lm2
   number\decimal\mpdecimal\sizeinbase(input_a input_base)
@@ -855,11 +855,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ec944a3a3d0217e0).
 
-- [`number\decimal\trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L6488)
+- [`number\decimal\trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L10877)
 
   Return number of trailing zeros. No errors are possible.
 
-  **Call shape [`mpd_trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L6488):**
+  **Call shape [`mpd_trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L10877):**
 
   ```lm2
   number\decimal\mpdecimal\trail_zeros(input_dec)
@@ -871,9 +871,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d473c0bb2cc674ce).
 
-- [`number\decimal\validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L9775)
+- [`number\decimal\validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L10958)
 
-  **Call shape [`mpd_validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L9775):**
+  **Call shape [`mpd_validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L10958):**
 
   ```lm2
   number\decimal\mpdecimal\validate_lconv(input_spec)
@@ -881,13 +881,13 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L372)
+  Source: [mpdecimal.h.in:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L372) · [mpdecimal.h.in:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L354)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3f01da1f9709f10c).
 
-- [`number\decimal\version`](../../docs/core_catalog/bindings/number.lm2#L9710)
+- [`number\decimal\version`](../../docs/core_catalog/bindings/number.lm2#L10580)
 
-  **Call shape [`mpd_version`](../../docs/core_catalog/bindings/number.lm2#L9710):**
+  **Call shape [`mpd_version`](../../docs/core_catalog/bindings/number.lm2#L10580):**
 
   ```lm2
   number\decimal\mpdecimal\version()
@@ -899,11 +899,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e8ef50354fd09630).
 
-- [`number\decimal\word_digits`](../../docs/core_catalog/bindings/number.lm2#L6767)
+- [`number\decimal\word_digits`](../../docs/core_catalog/bindings/number.lm2#L10571)
 
   Digits in a word, primarily useful for the most significant word.
 
-  **Call shape [`mpd_word_digits`](../../docs/core_catalog/bindings/number.lm2#L6767):**
+  **Call shape [`mpd_word_digits`](../../docs/core_catalog/bindings/number.lm2#L10571):**
 
   ```lm2
   number\decimal\mpdecimal\word_digits(input_word)
@@ -923,7 +923,7 @@ Query the arithmetic radix.
 ```lm2
 Examples:
     usage:
-        return: c.long
+        return: long
         run:
             return: number\decimal\radix()
 ```
@@ -936,7 +936,7 @@ C99Help_base_mpdecimal\Examples\usage\run()
 
 The check expects the native result: `10`.
 
-[LMX example](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2#L44) · [LMX test](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2#L56)
+[LMX example](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2#L45) · [LMX test](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2#L57)
 
 Test execution status: `NOT_RUN`.
 
@@ -945,9 +945,9 @@ Test execution status: `NOT_RUN`.
 
 **Arguments:** `arg1`, `arg2` — In `Copy*`, `arg1` is destination and `arg2` source. `Digits`/`Radix` inspect `arg1`; `Version` takes no arguments and returns a version string.
 
-- [`number\decimal\decQuadCopy`](../../docs/core_catalog/bindings/number.lm2#L5267)
+- [`number\decimal\decQuadCopy`](../../docs/core_catalog/bindings/number.lm2#L5406)
 
-  **Call shape [`decQuadCopy`](../../docs/core_catalog/bindings/number.lm2#L5267):**
+  **Call shape [`decQuadCopy`](../../docs/core_catalog/bindings/number.lm2#L5406):**
 
   ```lm2
   number\decimal\decnumber\decQuadCopy(input_arg1 input_arg2)
@@ -959,9 +959,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_311a1f9e2d2060e7).
 
-- [`number\decimal\decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L5273)
+- [`number\decimal\decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L5412)
 
-  **Call shape [`decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L5273):**
+  **Call shape [`decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L5412):**
 
   ```lm2
   number\decimal\decnumber\decQuadCopyAbs(input_arg1 input_arg2)
@@ -973,9 +973,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_43990465891fc55e).
 
-- [`number\decimal\decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L5279)
+- [`number\decimal\decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L5418)
 
-  **Call shape [`decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L5279):**
+  **Call shape [`decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L5418):**
 
   ```lm2
   number\decimal\decnumber\decQuadCopyNegate(input_arg1 input_arg2)
@@ -987,9 +987,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_c4d90fb21ebffe82).
 
-- [`number\decimal\decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L3550)
+- [`number\decimal\decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L6210)
 
-  **Call shape [`decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L3550):**
+  **Call shape [`decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L6210):**
 
   ```lm2
   number\decimal\decnumber\decQuadDigits(input_arg1)
@@ -1001,9 +1001,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_1614b84cbfc18272).
 
-- [`number\decimal\decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L3625)
+- [`number\decimal\decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L6285)
 
-  **Call shape [`decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L3625):**
+  **Call shape [`decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L6285):**
 
   ```lm2
   number\decimal\decnumber\decQuadRadix(input_arg1)
@@ -1015,9 +1015,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_588137a24a5c4945).
 
-- [`number\decimal\decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L5885)
+- [`number\decimal\decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L6022)
 
-  **Call shape [`decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L5885):**
+  **Call shape [`decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L6022):**
 
   ```lm2
   number\decimal\decnumber\decQuadVersion()
@@ -1034,11 +1034,11 @@ Test execution status: `NOT_RUN`.
 
 **Arguments:** `arg1` — In `Copy*`, `arg1` is destination and `arg2` source. `Digits`/`Radix` inspect `arg1`; `Version` takes no arguments and returns a version string.
 
-- [`number\decimal\decSingleRadix`](../../docs/core_catalog/bindings/number.lm2#L3645)
+- [`number\decimal\decSingleRadix`](../../docs/core_catalog/bindings/number.lm2#L6305)
 
   Non-computational
 
-  **Call shape [`decSingleRadix`](../../docs/core_catalog/bindings/number.lm2#L3645):**
+  **Call shape [`decSingleRadix`](../../docs/core_catalog/bindings/number.lm2#L6305):**
 
   ```lm2
   number\decimal\decnumber\decSingleRadix(input_arg1)
@@ -1050,9 +1050,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_795af580c465a8b8).
 
-- [`number\decimal\decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L5890)
+- [`number\decimal\decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L6027)
 
-  **Call shape [`decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L5890):**
+  **Call shape [`decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L6027):**
 
   ```lm2
   number\decimal\decnumber\decSingleVersion()

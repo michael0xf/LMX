@@ -12,7 +12,7 @@ CAN carries short frames identified by numeric IDs. Configure transport and addr
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libcanard | [Help](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L877) | Cyphal/CAN transport and versioned data-type helpers with explicit subscriptions, transfer lifetimes and allocator hooks. |
+| libcanard | [Help](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L1117) | Cyphal/CAN transport and versioned data-type helpers with explicit subscriptions, transfer lifetimes and allocator hooks. |
 
 ## Contents
 
@@ -27,11 +27,11 @@ Frames enter a transmit queue or receive processing with an identifier and paylo
 
 `self` is the Canard instance. `timestamp` is monotonic reception time in microseconds; `iface_index` selects the interface. `extended_can_id` holds the 29-bit CAN ID, and `can_data` holds the frame payload.
 
-- [`net\can\canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1159)
+- [`net\can\canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1605)
 
   True if successfully processed, false if any of the arguments are invalid. Other failures are reported via the counters. This function should not be invoked from the callbacks. Subscription callbacks may run synchronously before this function returns. The lifetime of can_data can end after this function returns. Dominant steady-state cost is log-time subscription/session lookup; RX memory is allocated only when new state is needed, and multi-frame payload ownership is transferred via origin.
 
-  **Call shape [`canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1159):**
+  **Call shape [`canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1605):**
 
   ```lm2
   net\can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_index input_extended_can_id input_can_data)
@@ -50,11 +50,11 @@ A filter selects accepted identifiers; addressing associates frames with nodes a
 
 `self` selects a Canard instance; `node_id` sets its local node ID under the selected protocol version’s rules.
 
-- [`net\can\canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1294)
+- [`net\can\canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1713)
 
   This can be invoked after initialization to manually assign the desired node-ID. This does not disable the occupancy/collision monitoring; the assigned ID will be changed if a collision is found. Started multi-frame TX continuations are canceled and filter reconfiguration is scheduled at next canard_poll(). Anonymous node-ID is not allowed. Zero is fine only if compatibility with legacy protocol is not needed. Returns false if any of the arguments are invalid.
 
-  **Call shape [`canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1294):**
+  **Call shape [`canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1713):**
 
   ```lm2
   net\can\libcanard\canard_set_node_id(input_self input_node_id)
@@ -77,11 +77,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `self` is the Canard instance whose resources are released through its configured memory interface.
 
-- [`net\can\canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L887)
+- [`net\can\canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L1157)
 
   The application MUST destroy all subscriptions before invoking this (this is asserted). The application MUST also release all retained TX frame views before invoking this. The TX queue will be purged automatically if not empty.
 
-  **Call shape [`canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L887):**
+  **Call shape [`canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L1157):**
 
   ```lm2
   net\can\libcanard\canard_destroy(input_self)
@@ -106,11 +106,11 @@ The following methods operate on the selected family’s state and data.
 | `payload`, `extent` | Payload is the outgoing byte chain. Extent limits the received payload retained in memory, in bytes. |
 | `data_type_signature`, `data_type_id`, `crc_seed` | For UAVCAN v0, data_type_id selects a message/service type; data_type_signature is converted into crc_seed for transfer validation. |
 
-- [`net\can\canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1372)
+- [`net\can\canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1742)
 
   Returns the installed subscription if found, otherwise NULL. Invalid kind values also return NULL. Complexity is log-time in the subscription set of the requested kind.
 
-  **Call shape [`canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1372):**
+  **Call shape [`canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1742):**
 
   ```lm2
   net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
@@ -122,11 +122,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_73fbbec55f05cc4f).
 
-- [`net\can\canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L920)
+- [`net\can\canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L1260)
 
   Returns a bitmap of interfaces that have pending transmissions. This is useful for IO multiplexing.
 
-  **Call shape [`canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L920):**
+  **Call shape [`canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L1260):**
 
   ```lm2
   net\can\libcanard\canard_pending_ifaces(input_self)
@@ -138,11 +138,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_f2b5fba630c4bf1f).
 
-- [`net\can\canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1307)
+- [`net\can\canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1726)
 
   This must be invoked periodically to ensure liveliness. The function must be called asap once any of the interfaces for which there are pending outgoing transfers become writable, and not less frequently than once in a few milliseconds. The invocation rate defines the resolution of deadline handling. Work is proportional to expired/pending TX work; dirty RX filters may add subscription-dependent one-time cost. This is also where deferred hardware filter reconfiguration is attempted.
 
-  **Call shape [`canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1307):**
+  **Call shape [`canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1726):**
 
   ```lm2
   net\can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
@@ -154,9 +154,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_0fa886432a59bebe).
 
-- [`net\can\canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1206)
+- [`net\can\canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1629)
 
-  **Call shape [`canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1206):**
+  **Call shape [`canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1629):**
 
   ```lm2
   net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
@@ -168,11 +168,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_8a00fee45bf17b3d).
 
-- [`net\can\canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1222)
+- [`net\can\canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1645)
 
   Enqueue a message transfer on the specified interfaces. Use CANARD_IFACE_BITMAP_ALL to send on all interfaces. The bitmap is ANDed with the node's available interfaces set at init; a transfer targeting no available interface is enqueued nowhere and false is returned. Message ordering observed on the bus is guaranteed per subject as long as the priority of later messages is not higher (numerically not lower) than that of earlier messages. The context is passed into the tx() vtable function.
 
-  **Call shape [`canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1222):**
+  **Call shape [`canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1645):**
 
   ```lm2
   net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
@@ -184,11 +184,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_e58831eb81f471a7).
 
-- [`net\can\canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1017)
+- [`net\can\canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1477)
 
   Release a TX frame retained earlier. self shall own the underlying tx_frame resource. This is not applicable to RX payload views.
 
-  **Call shape [`canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1017):**
+  **Call shape [`canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1477):**
 
   ```lm2
   net\can\libcanard\canard_refcount_dec(input_self input_obj)
@@ -200,11 +200,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_e3ddba7cf40ddc84).
 
-- [`net\can\canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L899)
+- [`net\can\canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L1189)
 
   Retain a TX frame view obtained from tx() so it may outlive the callback and the TX queue entry. The retained view must be released before canard_destroy() is invoked on the owning instance. This is not applicable to RX payload views.
 
-  **Call shape [`canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L899):**
+  **Call shape [`canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L1189):**
 
   ```lm2
   net\can\libcanard\canard_refcount_inc(input_obj)
@@ -216,11 +216,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_e575c723ba17d47c).
 
-- [`net\can\canard_request`](../../docs/core_catalog/bindings/net.lm2#L1004)
+- [`net\can\canard_request`](../../docs/core_catalog/bindings/net.lm2#L1528)
 
   Enqueue a service request on all ifaces; other semantics, failure modes, and memory model match canard_publish().
 
-  **Call shape [`canard_request`](../../docs/core_catalog/bindings/net.lm2#L1004):**
+  **Call shape [`canard_request`](../../docs/core_catalog/bindings/net.lm2#L1528):**
 
   ```lm2
   net\can\libcanard\canard_request(input_self input_deadline input_priority input_service_id input_server_node_id input_transfer_id input_payload input_user_context)
@@ -232,11 +232,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_f80451e2c334d396).
 
-- [`net\can\canard_respond`](../../docs/core_catalog/bindings/net.lm2#L979)
+- [`net\can\canard_respond`](../../docs/core_catalog/bindings/net.lm2#L1503)
 
   Enqueue a service response on all ifaces; other semantics, failure modes, and memory model match canard_publish().
 
-  **Call shape [`canard_respond`](../../docs/core_catalog/bindings/net.lm2#L979):**
+  **Call shape [`canard_respond`](../../docs/core_catalog/bindings/net.lm2#L1503):**
 
   ```lm2
   net\can\libcanard\canard_respond(input_self input_deadline input_priority input_service_id input_client_node_id input_transfer_id input_payload input_user_context)
@@ -248,9 +248,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_ad6fb6be0c2e7b5c).
 
-- [`net\can\canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1265)
+- [`net\can\canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1358)
 
-  **Call shape [`canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1265):**
+  **Call shape [`canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1358):**
 
   ```lm2
   net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
@@ -262,11 +262,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_429562ab10d6ee24).
 
-- [`net\can\canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1278)
+- [`net\can\canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1371)
 
   Register a new subscription on a subject with 13-bit or 16-bit ID. There may be at most one subscription per subject-ID under each ID size; IDs of different sizes do not collide. The subscription instance must not be moved while in use.
 
-  **Call shape [`canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1278):**
+  **Call shape [`canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1371):**
 
   ```lm2
   net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
@@ -278,11 +278,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_9818ddd012a577a6).
 
-- [`net\can\canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1246)
+- [`net\can\canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1339)
 
   Unicast transfers in Cyphal/CAN v1.1 are supposed to be modeled as requests to service-ID 511, with a 128-element array of transfer-ID counters, one per remote. Some large nonzero transfer-ID timeout is required to satisfy the deduplication requirement. This is outside of the scope of this library so it's not implemented here. There may be at most one request subscription per service-ID. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
 
-  **Call shape [`canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1246):**
+  **Call shape [`canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1339):**
 
   ```lm2
   net\can\libcanard\canard_subscribe_request(input_self input_subscription input_service_id input_extent input_transfer_id_timeout input_vtable)
@@ -294,11 +294,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_33b0b9606b7943bd).
 
-- [`net\can\canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L953)
+- [`net\can\canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1417)
 
   There may be at most one response subscription per service-ID. Response transfers necessarily have a zero transfer-ID timeout: https://github.com/OpenCyphal/libcanard/issues/247. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
 
-  **Call shape [`canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L953):**
+  **Call shape [`canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1417):**
 
   ```lm2
   net\can\libcanard\canard_subscribe_response(input_self input_subscription input_service_id input_extent input_vtable)
@@ -310,11 +310,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_9b821bbc59d88c26).
 
-- [`net\can\canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1085)
+- [`net\can\canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1315)
 
   This can be used to undo all kinds of subscriptions, incl. v0. Complexity is log-time in the subscription set plus linear in the number of remote sessions owned by it.
 
-  **Call shape [`canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1085):**
+  **Call shape [`canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1315):**
 
   ```lm2
   net\can\libcanard\canard_unsubscribe(input_self input_subscription)
@@ -326,11 +326,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_273567bd55378b53).
 
-- [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L932)
+- [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L1292)
 
   Computes the CRC-16/CCITT-FALSE checksum of the data type signature in the little-endian byte order. This value is then used to seed the transfer CRC for UAVCAN v0 and DroneCAN transfers.
 
-  **Call shape [`canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L932):**
+  **Call shape [`canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L1292):**
 
   ```lm2
   net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_signature)
@@ -342,11 +342,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_15f79afcd27ddaef).
 
-- [`net\can\canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1137)
+- [`net\can\canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1673)
 
   --------------------------------- UAVCAN v0 & DroneCAN legacy compatibility API ---------------------------------
 
-  **Call shape [`canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1137):**
+  **Call shape [`canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1673):**
 
   ```lm2
   net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
@@ -358,11 +358,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_27e9f985243c6dff).
 
-- [`net\can\canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1072)
+- [`net\can\canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1583)
 
   Enqueue a legacy v0 service request on all interfaces. A nonzero local node-ID and a nonzero destination node-ID are required; other TX semantics match canard_v0_publish().
 
-  **Call shape [`canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1072):**
+  **Call shape [`canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1583):**
 
   ```lm2
   net\can\libcanard\canard_v0_request(input_self input_deadline input_priority input_data_type_id input_crc_seed input_server_node_id input_transfer_id input_payload input_user_context)
@@ -374,11 +374,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_83b69a62541fde90).
 
-- [`net\can\canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1045)
+- [`net\can\canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1556)
 
   Enqueue a legacy v0 service response on all interfaces. A nonzero local node-ID and a nonzero destination node-ID are required; other TX semantics match canard_v0_publish().
 
-  **Call shape [`canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1045):**
+  **Call shape [`canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1556):**
 
   ```lm2
   net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority input_data_type_id input_crc_seed input_client_node_id input_transfer_id input_payload input_user_context)
@@ -390,11 +390,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_c407748969543ebf).
 
-- [`net\can\canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1332)
+- [`net\can\canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1396)
 
   Register a legacy v0 message subscription. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b(). Anonymous v0 messages carry only the 2 low data-type-ID bits, so only data_type_id in [0,3] can receive them.
 
-  **Call shape [`canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1332):**
+  **Call shape [`canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1396):**
 
   ```lm2
   net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
@@ -406,11 +406,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_e5d59546f2ec7acf).
 
-- [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1356)
+- [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1441)
 
   Register a legacy v0 request subscription. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
 
-  **Call shape [`canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1356):**
+  **Call shape [`canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1441):**
 
   ```lm2
   net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
@@ -422,11 +422,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_73faa8fb783953bc).
 
-- [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1182)
+- [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1464)
 
   Register a legacy v0 response subscription. Response transfers necessarily have a zero transfer-ID timeout. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
 
-  **Call shape [`canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1182):**
+  **Call shape [`canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1464):**
 
   ```lm2
   net\can\libcanard\canard_v0_subscribe_response(input_self input_subscription input_data_type_id input_crc_seed input_extent input_vtable)
@@ -448,8 +448,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315: data_type_signature
-        return: c.uint16_t
+        const_uint64_t: data_type_signature
+        return: uint16_t
         run:
             return: net\can\canard_v0_crc_seed_from_data_type_signature(data_type_signature)
 ```
@@ -462,7 +462,7 @@ Native inputs of this example:
 
 The check expects the native result: `12606`.
 
-[LMX example](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -472,9 +472,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `kind` is a Canard transfer kind; the result identifies its protocol version.
 
-- [`net\can\canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L909)
+- [`net\can\canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L1209)
 
-  **Call shape [`canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L909):**
+  **Call shape [`canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L1209):**
 
   ```lm2
   net\can\libcanard\canard_kind_version(input_kind)
@@ -496,11 +496,11 @@ Creation and initialization prepare working state; reset returns it to the start
 | `iface_bitmap`, `tx_queue_capacity`, `filter_count` | Iface_bitmap selects interfaces; tx_queue_capacity sets transmit-queue capacity, and filter_count is the number of hardware filters available for configuration. |
 | `prng_seed` | The internal pseudorandom generator seed. |
 
-- [`net\can\canard_new`](../../docs/core_catalog/bindings/net.lm2#L1109)
+- [`net\can\canard_new`](../../docs/core_catalog/bindings/net.lm2#L1697)
 
   The TX queue is shared between all redundant interfaces with deduplication (each frame is enqueued only once). The capacity set here is therefore the total capacity across all interfaces.
 
-  **Call shape [`canard_new`](../../docs/core_catalog/bindings/net.lm2#L1109):**
+  **Call shape [`canard_new`](../../docs/core_catalog/bindings/net.lm2#L1697):**
 
   ```lm2
   net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bitmap input_tx_queue_capacity input_prng_seed input_filter_count)

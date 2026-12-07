@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_stc_struct__FILETIME_e21fa1bd2e` | — |
+| `arg1` | `@struct__FILETIME` | — |
+
+**LMX result type:** `c_LINKC_void`.
 
 ```c
 _c_LINKC void GetSystemTimeAsFileTime ( struct _FILETIME * )
@@ -21,7 +23,7 @@ _c_LINKC void GetSystemTimeAsFileTime ( struct _FILETIME * )
 
 **Native result:** `_c_LINKC void`.
 
-**Call shape [`GetSystemTimeAsFileTime`](../seq.lm2#L5232):**
+**Call shape [`GetSystemTimeAsFileTime`](../seq.lm2#L7336):**
 
 ```lm2
 seq\stc\GetSystemTimeAsFileTime(input_arg1)
@@ -41,7 +43,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_stc_unsigned_long_c80fe07128` | — |
+| `arg1` | `ulong` | — |
+
+**LMX result type:** `c_LINKC_void`.
 
 ```c
 _c_LINKC void Sleep ( unsigned long )
@@ -49,7 +53,7 @@ _c_LINKC void Sleep ( unsigned long )
 
 **Native result:** `_c_LINKC void`.
 
-**Call shape [`Sleep`](../seq.lm2#L5252):**
+**Call shape [`Sleep`](../seq.lm2#L7441):**
 
 ```lm2
 seq\stc\Sleep(input_arg1)
@@ -69,8 +73,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `c.lmx_base_stc_readonly_void_b723c06951` | — |
-| `len` | `c.isize` | — |
+| `key` | `const_void_ptr` | — |
+| `len` | `isize` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 STC_INLINE size_t c_basehash_n ( const void * key , isize len )
@@ -80,7 +86,7 @@ General functions
 
 **Native result:** `STC_INLINE size_t`.
 
-**Call shape [`c_basehash_n`](../seq.lm2#L5778):**
+**Call shape [`c_basehash_n`](../seq.lm2#L6363):**
 
 ```lm2
 seq\stc\c_basehash_n(input_key input_len)
@@ -98,8 +104,10 @@ Source: [common.h:238](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `c.lmx_base_stc_readonly_void_b723c06951` | — |
-| `len` | `c.isize` | — |
+| `key` | `const_void_ptr` | — |
+| `len` | `isize` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 STC_INLINE size_t c_hash_n ( const void * key , isize len )
@@ -107,7 +115,7 @@ STC_INLINE size_t c_hash_n ( const void * key , isize len )
 
 **Native result:** `STC_INLINE size_t`.
 
-**Call shape [`c_hash_n`](../seq.lm2#L5784):**
+**Call shape [`c_hash_n`](../seq.lm2#L6369):**
 
 ```lm2
 seq\stc\c_hash_n(input_key input_len)
@@ -127,7 +135,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 STC_INLINE size_t c_hash_str ( const char * str )
@@ -135,7 +145,7 @@ STC_INLINE size_t c_hash_str ( const char * str )
 
 **Native result:** `STC_INLINE size_t`.
 
-**Call shape [`c_hash_str`](../seq.lm2#L5091):**
+**Call shape [`c_hash_str`](../seq.lm2#L5890):**
 
 ```lm2
 seq\stc\c_hash_str(input_str)
@@ -155,7 +165,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `c.isize` | — |
+| `n` | `isize` | — |
+
+**LMX result type:** `isize`.
 
 ```c
 STC_INLINE isize c_next_pow2 ( isize n )
@@ -165,7 +177,7 @@ get next power of two
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape [`c_next_pow2`](../seq.lm2#L5030):**
+**Call shape [`c_next_pow2`](../seq.lm2#L6220):**
 
 ```lm2
 seq\stc\c_next_pow2(input_n)
@@ -183,7 +195,9 @@ Source: [common.h:284](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.uintptr_t` | — |
+| `x` | `uintptr_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STC_INLINE int c_popcount ( uintptr_t x )
@@ -219,7 +233,7 @@ cbits_drop(&bset);
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape [`c_popcount`](../seq.lm2#L5299):**
+**Call shape [`c_popcount`](../seq.lm2#L7431):**
 
 ```lm2
 seq\stc\c_popcount(input_x)
@@ -237,10 +251,12 @@ Source: [cbits.h:23](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a02
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `slen` | `c.isize` | — |
-| `needle` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `nlen` | `c.isize` | — |
+| `str` | `const_char_ptr` | — |
+| `slen` | `isize` | — |
+| `needle` | `const_char_ptr` | — |
+| `nlen` | `isize` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 STC_INLINE char * c_strnstrn ( const char * str , isize slen , const char * needle , isize nlen )
@@ -248,7 +264,7 @@ STC_INLINE char * c_strnstrn ( const char * str , isize slen , const char * need
 
 **Native result:** `STC_INLINE char *`.
 
-**Call shape [`c_strnstrn`](../seq.lm2#L5606):**
+**Call shape [`c_strnstrn`](../seq.lm2#L6311):**
 
 ```lm2
 seq\stc\c_strnstrn(input_str input_slen input_needle input_nlen)
@@ -268,7 +284,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `other` | `c.cbits` | — |
+| `other` | `cbits` | — |
+
+**LMX result type:** `cbits`.
 
 ```c
 STC_INLINE cbits cbits_clone ( cbits other )
@@ -276,7 +294,7 @@ STC_INLINE cbits cbits_clone ( cbits other )
 
 **Native result:** `STC_INLINE cbits`.
 
-**Call shape [`cbits_clone`](../seq.lm2#L4918):**
+**Call shape [`cbits_clone`](../seq.lm2#L5829):**
 
 ```lm2
 seq\stc\cbits_clone(input_other)
@@ -296,8 +314,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.cbits` | — |
-| `other` | `c.lmx_base_stc_readonly_cbits_1d1dbd428b` | — |
+| `self` | `@cbits` | — |
+| `other` | `@const_cbits` | — |
+
+**LMX result type:** `@cbits`.
 
 ```c
 STC_INLINE cbits * cbits_copy ( cbits * self , const cbits * other )
@@ -305,7 +325,7 @@ STC_INLINE cbits * cbits_copy ( cbits * self , const cbits * other )
 
 **Native result:** `STC_INLINE cbits *`.
 
-**Call shape [`cbits_copy`](../seq.lm2#L5975):**
+**Call shape [`cbits_copy`](../seq.lm2#L6602):**
 
 ```lm2
 seq\stc\cbits_copy(input_self input_other)
@@ -325,7 +345,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.cbits` | — |
+| `self` | `@cbits` | — |
 
 ```c
 STC_INLINE void cbits_drop ( cbits * self )
@@ -333,7 +353,7 @@ STC_INLINE void cbits_drop ( cbits * self )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape [`cbits_drop`](../seq.lm2#L6230):**
+**Call shape [`cbits_drop`](../seq.lm2#L7095):**
 
 ```lm2
 seq\stc\cbits_drop(input_self)
@@ -353,7 +373,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.cbits` | — |
+| `self` | `@cbits` | — |
+
+**LMX result type:** `cbits`.
 
 ```c
 STC_INLINE cbits cbits_move ( cbits * self )
@@ -361,7 +383,7 @@ STC_INLINE cbits cbits_move ( cbits * self )
 
 **Native result:** `STC_INLINE cbits`.
 
-**Call shape [`cbits_move`](../seq.lm2#L6222):**
+**Call shape [`cbits_move`](../seq.lm2#L7087):**
 
 ```lm2
 seq\stc\cbits_move(input_self)
@@ -381,9 +403,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.cbits` | — |
-| `size` | `c.lmx_base_stc_readonly_isize_d1416f9f96` | — |
-| `value` | `c.lmx_base_stc_readonly_bool_427790f5ef` | — |
+| `self` | `@cbits` | — |
+| `size` | `const_isize` | — |
+| `value` | `const_native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool cbits_resize ( cbits * self , const isize size , const bool value )
@@ -391,7 +415,7 @@ STC_INLINE bool cbits_resize ( cbits * self , const isize size , const bool valu
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`cbits_resize`](../seq.lm2#L5989):**
+**Call shape [`cbits_resize`](../seq.lm2#L6568):**
 
 ```lm2
 seq\stc\cbits_resize(input_self input_size input_value)
@@ -411,8 +435,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.cbits` | — |
-| `value` | `c.lmx_base_stc_readonly_bool_427790f5ef` | — |
+| `self` | `@cbits` | — |
+| `value` | `const_native_bool` | — |
 
 ```c
 STC_INLINE void cbits_set_all ( cbits * self , const bool value )
@@ -420,7 +444,7 @@ STC_INLINE void cbits_set_all ( cbits * self , const bool value )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape [`cbits_set_all`](../seq.lm2#L5963):**
+**Call shape [`cbits_set_all`](../seq.lm2#L6579):**
 
 ```lm2
 seq\stc\cbits_set_all(input_self input_value)
@@ -440,8 +464,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.cbits` | — |
-| `pattern` | `c.lmx_base_stc_readonly_uintptr_t_aeadeec9f8` | — |
+| `self` | `@cbits` | — |
+| `pattern` | `const_uintptr_t` | — |
 
 ```c
 STC_INLINE void cbits_set_pattern ( cbits * self , const uintptr_t pattern )
@@ -449,7 +473,7 @@ STC_INLINE void cbits_set_pattern ( cbits * self , const uintptr_t pattern )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape [`cbits_set_pattern`](../seq.lm2#L6000):**
+**Call shape [`cbits_set_pattern`](../seq.lm2#L6590):**
 
 ```lm2
 seq\stc\cbits_set_pattern(input_self input_pattern)
@@ -469,7 +493,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_base_stc_readonly_cbits_1d1dbd428b` | — |
+| `self` | `@const_cbits` | — |
+
+**LMX result type:** `isize`.
 
 ```c
 STC_INLINE isize cbits_size ( const cbits * self )
@@ -477,7 +503,7 @@ STC_INLINE isize cbits_size ( const cbits * self )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape [`cbits_size`](../seq.lm2#L5040):**
+**Call shape [`cbits_size`](../seq.lm2#L7137):**
 
 ```lm2
 seq\stc\cbits_size(input_self)
@@ -497,8 +523,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.cbits` | — |
-| `other` | `c.cbits` | — |
+| `self` | `@cbits` | — |
+| `other` | `cbits` | — |
+
+**LMX result type:** `@cbits`.
 
 ```c
 STC_INLINE cbits * cbits_take ( cbits * self , cbits other )
@@ -506,7 +534,7 @@ STC_INLINE cbits * cbits_take ( cbits * self , cbits other )
 
 **Native result:** `STC_INLINE cbits *`.
 
-**Call shape [`cbits_take`](../seq.lm2#L5952):**
+**Call shape [`cbits_take`](../seq.lm2#L6554):**
 
 ```lm2
 seq\stc\cbits_take(input_self input_other)
@@ -526,8 +554,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `c.lmx_base_stc_readonly_isize_d1416f9f96` | — |
-| `pattern` | `c.lmx_base_stc_readonly_uintptr_t_aeadeec9f8` | — |
+| `size` | `const_isize` | — |
+| `pattern` | `const_uintptr_t` | — |
+
+**LMX result type:** `cbits`.
 
 ```c
 STC_INLINE cbits cbits_with_pattern ( const isize size , const uintptr_t pattern )
@@ -535,7 +565,7 @@ STC_INLINE cbits cbits_with_pattern ( const isize size , const uintptr_t pattern
 
 **Native result:** `STC_INLINE cbits`.
 
-**Call shape [`cbits_with_pattern`](../seq.lm2#L5753):**
+**Call shape [`cbits_with_pattern`](../seq.lm2#L6350):**
 
 ```lm2
 seq\stc\cbits_with_pattern(input_size input_pattern)
@@ -555,8 +585,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `c.lmx_base_stc_readonly_isize_d1416f9f96` | — |
-| `value` | `c.lmx_base_stc_readonly_bool_427790f5ef` | — |
+| `size` | `const_isize` | — |
+| `value` | `const_native_bool` | — |
+
+**LMX result type:** `cbits`.
 
 ```c
 STC_INLINE cbits cbits_with_size ( const isize size , const bool value )
@@ -564,7 +596,7 @@ STC_INLINE cbits cbits_with_size ( const isize size , const bool value )
 
 **Native result:** `STC_INLINE cbits`.
 
-**Call shape [`cbits_with_size`](../seq.lm2#L5765):**
+**Call shape [`cbits_with_size`](../seq.lm2#L6338):**
 
 ```lm2
 seq\stc\cbits_with_size(input_size input_value)
@@ -586,13 +618,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `sec` | `double` | — |
 
+**LMX result type:** `cco_timer`.
+
 ```c
 static inline cco_timer cco_make_timer_sec ( double sec )
 ```
 
 **Native result:** `cco_timer`.
 
-**Call shape [`cco_make_timer_sec`](../seq.lm2#L5347):**
+**Call shape [`cco_make_timer_sec`](../seq.lm2#L6167):**
 
 ```lm2
 seq\stc\cco_make_timer_sec(input_sec)
@@ -612,7 +646,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.cco_timer` | — |
+| `tm` | `@cco_timer` | — |
 
 ```c
 static inline void cco_restart_timer ( cco_timer * tm )
@@ -620,7 +654,7 @@ static inline void cco_restart_timer ( cco_timer * tm )
 
 **Native result:** `void`.
 
-**Call shape [`cco_restart_timer`](../seq.lm2#L6262):**
+**Call shape [`cco_restart_timer`](../seq.lm2#L7127):**
 
 ```lm2
 seq\stc\cco_restart_timer(input_tm)
@@ -648,7 +682,7 @@ static inline void cco_sleep_sec ( double sec )
 
 **Native result:** `void`.
 
-**Call shape [`cco_sleep_sec`](../seq.lm2#L5355):**
+**Call shape [`cco_sleep_sec`](../seq.lm2#L6175):**
 
 ```lm2
 seq\stc\cco_sleep_sec(input_sec)
@@ -668,7 +702,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.cco_timer` | — |
+| `tm` | `@cco_timer` | — |
 | `sec` | `double` | — |
 
 ```c
@@ -677,7 +711,7 @@ static inline void cco_start_timer_sec ( cco_timer * tm , double sec )
 
 **Native result:** `void`.
 
-**Call shape [`cco_start_timer_sec`](../seq.lm2#L6011):**
+**Call shape [`cco_start_timer_sec`](../seq.lm2#L6613):**
 
 ```lm2
 seq\stc\cco_start_timer_sec(input_tm input_sec)
@@ -697,7 +731,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `co` | `c.lmx_base_stc_struct_cco_taskrunner_4c48348ea3` | — |
+| `co` | `@struct_cco_taskrunner` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int cco_taskrunner ( struct cco_taskrunner * co )
@@ -705,7 +741,7 @@ extern int cco_taskrunner ( struct cco_taskrunner * co )
 
 **Native result:** `int`.
 
-**Call shape [`cco_taskrunner`](../seq.lm2#L5242):**
+**Call shape [`cco_taskrunner`](../seq.lm2#L7346):**
 
 ```lm2
 seq\stc\cco_taskrunner(input_co)
@@ -725,6 +761,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `double`.
+
 ```c
 static inline double cco_time ( void )
 ```
@@ -733,7 +771,7 @@ static inline double cco_time ( void )
 
 **Native result:** `double`.
 
-**Call shape [`cco_time`](../seq.lm2#L6202):**
+**Call shape [`cco_time`](../seq.lm2#L7051):**
 
 ```lm2
 seq\stc\cco_time()
@@ -751,7 +789,9 @@ Source: [coroutine.h:378](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.cco_timer` | — |
+| `tm` | `@cco_timer` | — |
+
+**LMX result type:** `double`.
 
 ```c
 static inline double cco_timer_elapsed_sec ( cco_timer * tm )
@@ -759,7 +799,7 @@ static inline double cco_timer_elapsed_sec ( cco_timer * tm )
 
 **Native result:** `double`.
 
-**Call shape [`cco_timer_elapsed_sec`](../seq.lm2#L6249):**
+**Call shape [`cco_timer_elapsed_sec`](../seq.lm2#L7105):**
 
 ```lm2
 seq\stc\cco_timer_elapsed_sec(input_tm)
@@ -779,7 +819,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.cco_timer` | — |
+| `tm` | `@cco_timer` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 static inline bool cco_timer_expired ( cco_timer * tm )
@@ -787,7 +829,7 @@ static inline bool cco_timer_expired ( cco_timer * tm )
 
 **Native result:** `bool`.
 
-**Call shape [`cco_timer_expired`](../seq.lm2#L6240):**
+**Call shape [`cco_timer_expired`](../seq.lm2#L7119):**
 
 ```lm2
 seq\stc\cco_timer_expired(input_tm)
@@ -807,7 +849,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.cco_timer` | — |
+| `tm` | `@cco_timer` | — |
+
+**LMX result type:** `double`.
 
 ```c
 static inline double cco_timer_remaining_sec ( cco_timer * tm )
@@ -815,7 +859,7 @@ static inline double cco_timer_remaining_sec ( cco_timer * tm )
 
 **Native result:** `double`.
 
-**Call shape [`cco_timer_remaining_sec`](../seq.lm2#L6254):**
+**Call shape [`cco_timer_remaining_sec`](../seq.lm2#L7110):**
 
 ```lm2
 seq\stc\cco_timer_remaining_sec(input_tm)
@@ -835,11 +879,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@c.coption` | output; must be initialized to coption_init() on first call |
+| `opt` | `@coption` | output; must be initialized to coption_init() on first call |
 | `argc` | `int` | — |
-| `argv` | `c.lmx_base_stc_char_eb4b1a70be` | — |
-| `shortopts` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `longopts` | `c.lmx_base_stc_readonly_coption_long_4add846c90` | — |
+| `argv` | `char_ptr_array_parameter` | — |
+| `shortopts` | `const_char_ptr` | — |
+| `longopts` | `@const_coption_long` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int coption_get ( coption * opt , int argc , char * argv [ ] , const char * shortopts , const coption_long * longopts )
@@ -849,7 +895,7 @@ static int coption_get ( coption * opt , int argc , char * argv [ ] , const char
 -1 if argv[] is fully processed; '?' for an unknown option or
 an ambiguous long option; ':' if an option argument is missing
 
-**Call shape [`coption_get`](../seq.lm2#L6031):**
+**Call shape [`coption_get`](../seq.lm2#L6740):**
 
 ```lm2
 seq\stc\coption_get(input_opt input_argc input_argv input_shortopts input_longopts)
@@ -867,13 +913,15 @@ Source: [coption.h:103](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698
 
 No arguments.
 
+**LMX result type:** `coption`.
+
 ```c
 static inline coption coption_init ( void )
 ```
 
 **Native result:** `coption`.
 
-**Call shape [`coption_init`](../seq.lm2#L6177):**
+**Call shape [`coption_init`](../seq.lm2#L7042):**
 
 ```lm2
 seq\stc\coption_init()
@@ -893,7 +941,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `argv` | `c.lmx_base_stc_char_eb4b1a70be` | — |
+| `argv` | `char_ptr_array_parameter` | — |
 | `j` | `int` | — |
 | `n` | `int` | — |
 
@@ -905,7 +953,7 @@ move argv[j] over n elements to the left
 
 **Native result:** `void`.
 
-**Call shape [`coption_permute_`](../seq.lm2#L5542):**
+**Call shape [`coption_permute_`](../seq.lm2#L6234):**
 
 ```lm2
 seq\stc\coption_permute_(input_argv input_j input_n)
@@ -923,7 +971,9 @@ Source: [coption.h:94](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `c.uint32_t` | — |
+| `seed` | `uint32_t` | — |
+
+**LMX result type:** `crand32`.
 
 ```c
 STC_INLINE crand32 crand32_from ( uint32_t seed )
@@ -931,7 +981,7 @@ STC_INLINE crand32 crand32_from ( uint32_t seed )
 
 **Native result:** `STC_INLINE crand32`.
 
-**Call shape [`crand32_from`](../seq.lm2#L5262):**
+**Call shape [`crand32_from`](../seq.lm2#L7394):**
 
 ```lm2
 seq\stc\crand32_from(input_seed)
@@ -951,8 +1001,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `low` | `c.int32_t` | — |
-| `high` | `c.int32_t` | — |
+| `low` | `int32_t` | — |
+| `high` | `int32_t` | — |
+
+**LMX result type:** `crand32_uniform_dist`.
 
 ```c
 STC_INLINE crand32_uniform_dist crand32_make_uniform ( int32_t low , int32_t high )
@@ -960,7 +1012,7 @@ STC_INLINE crand32_uniform_dist crand32_make_uniform ( int32_t low , int32_t hig
 
 **Native result:** `STC_INLINE crand32_uniform_dist`.
 
-**Call shape [`crand32_make_uniform`](../seq.lm2#L5007):**
+**Call shape [`crand32_make_uniform`](../seq.lm2#L6187):**
 
 ```lm2
 seq\stc\crand32_make_uniform(input_low input_high)
@@ -980,13 +1032,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `double`.
+
 ```c
 STC_INLINE double crand32_real ( void )
 ```
 
 **Native result:** `STC_INLINE double`.
 
-**Call shape [`crand32_real`](../seq.lm2#L6207):**
+**Call shape [`crand32_real`](../seq.lm2#L7056):**
 
 ```lm2
 seq\stc\crand32_real()
@@ -1006,8 +1060,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@c.crand32` | — |
-| `stream` | `c.uint32_t` | — |
+| `rng` | `@crand32` | — |
+| `stream` | `uint32_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 STC_INLINE double crand32_real_r ( crand32 * rng , uint32_t stream )
@@ -1015,7 +1071,7 @@ STC_INLINE double crand32_real_r ( crand32 * rng , uint32_t stream )
 
 **Native result:** `STC_INLINE double`.
 
-**Call shape [`crand32_real_r`](../seq.lm2#L6065):**
+**Call shape [`crand32_real_r`](../seq.lm2#L6762):**
 
 ```lm2
 seq\stc\crand32_real_r(input_rng input_stream)
@@ -1035,7 +1091,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `c.uint32_t` | — |
+| `seed` | `uint32_t` | — |
 
 ```c
 STC_INLINE void crand32_seed ( uint32_t seed )
@@ -1043,7 +1099,7 @@ STC_INLINE void crand32_seed ( uint32_t seed )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape [`crand32_seed`](../seq.lm2#L5270):**
+**Call shape [`crand32_seed`](../seq.lm2#L7402):**
 
 ```lm2
 seq\stc\crand32_seed(input_seed)
@@ -1063,8 +1119,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@c.crand32` | — |
-| `seed` | `c.uint32_t` | — |
+| `rng` | `@crand32` | — |
+| `seed` | `uint32_t` | — |
 
 ```c
 STC_INLINE void crand32_seed_r ( crand32 * rng , uint32_t seed )
@@ -1072,7 +1128,7 @@ STC_INLINE void crand32_seed_r ( crand32 * rng , uint32_t seed )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape [`crand32_seed_r`](../seq.lm2#L6042):**
+**Call shape [`crand32_seed_r`](../seq.lm2#L6751):**
 
 ```lm2
 seq\stc\crand32_seed_r(input_rng input_seed)
@@ -1092,13 +1148,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `uint32_t`.
+
 ```c
 STC_INLINE uint32_t crand32_uint ( void )
 ```
 
 **Native result:** `STC_INLINE uint32_t`.
 
-**Call shape [`crand32_uint`](../seq.lm2#L6185):**
+**Call shape [`crand32_uint`](../seq.lm2#L7069):**
 
 ```lm2
 seq\stc\crand32_uint()
@@ -1118,8 +1176,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@c.crand32` | — |
-| `stream` | `c.uint32_t` | — |
+| `rng` | `@crand32` | — |
+| `stream` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 STC_INLINE uint32_t crand32_uint_r ( crand32 * rng , uint32_t stream )
@@ -1129,7 +1189,7 @@ Minimum period length 2^32 per stream. 2^31 streams (odd numbers only)
 
 **Native result:** `STC_INLINE uint32_t`.
 
-**Call shape [`crand32_uint_r`](../seq.lm2#L6054):**
+**Call shape [`crand32_uint_r`](../seq.lm2#L6774):**
 
 ```lm2
 seq\stc\crand32_uint_r(input_rng input_stream)
@@ -1147,7 +1207,9 @@ Source: [random.h:164](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.crand32_uniform_dist` | — |
+| `d` | `@crand32_uniform_dist` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 STC_INLINE int64_t crand32_uniform ( crand32_uniform_dist * d )
@@ -1155,7 +1217,7 @@ STC_INLINE int64_t crand32_uniform ( crand32_uniform_dist * d )
 
 **Native result:** `STC_INLINE int64_t`.
 
-**Call shape [`crand32_uniform`](../seq.lm2#L6272):**
+**Call shape [`crand32_uniform`](../seq.lm2#L7278):**
 
 ```lm2
 seq\stc\crand32_uniform(input_d)
@@ -1175,9 +1237,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@c.crand32` | — |
-| `stream` | `c.uint32_t` | — |
-| `d` | `@c.crand32_uniform_dist` | — |
+| `rng` | `@crand32` | — |
+| `stream` | `uint32_t` | — |
+| `d` | `@crand32_uniform_dist` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 STC_INLINE int32_t crand32_uniform_r ( crand32 * rng , uint32_t stream , crand32_uniform_dist * d )
@@ -1185,7 +1249,7 @@ STC_INLINE int32_t crand32_uniform_r ( crand32 * rng , uint32_t stream , crand32
 
 **Native result:** `STC_INLINE int32_t`.
 
-**Call shape [`crand32_uniform_r`](../seq.lm2#L6079):**
+**Call shape [`crand32_uniform_r`](../seq.lm2#L6788):**
 
 ```lm2
 seq\stc\crand32_uniform_r(input_rng input_stream input_d)
@@ -1205,7 +1269,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `c.uint64_t` | — |
+| `seed` | `uint64_t` | — |
+
+**LMX result type:** `crand64`.
 
 ```c
 STC_INLINE crand64 crand64_from ( uint64_t seed )
@@ -1213,7 +1279,7 @@ STC_INLINE crand64 crand64_from ( uint64_t seed )
 
 **Native result:** `STC_INLINE crand64`.
 
-**Call shape [`crand64_from`](../seq.lm2#L5280):**
+**Call shape [`crand64_from`](../seq.lm2#L7412):**
 
 ```lm2
 seq\stc\crand64_from(input_seed)
@@ -1233,8 +1299,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `low` | `c.int64_t` | — |
-| `high` | `c.int64_t` | — |
+| `low` | `int64_t` | — |
+| `high` | `int64_t` | — |
+
+**LMX result type:** `crand64_uniform_dist`.
 
 ```c
 STC_INLINE crand64_uniform_dist crand64_make_uniform ( int64_t low , int64_t high )
@@ -1242,7 +1310,7 @@ STC_INLINE crand64_uniform_dist crand64_make_uniform ( int64_t low , int64_t hig
 
 **Native result:** `STC_INLINE crand64_uniform_dist`.
 
-**Call shape [`crand64_make_uniform`](../seq.lm2#L5019):**
+**Call shape [`crand64_make_uniform`](../seq.lm2#L6199):**
 
 ```lm2
 seq\stc\crand64_make_uniform(input_low input_high)
@@ -1262,7 +1330,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.crand64_normal_dist` | — |
+| `d` | `@crand64_normal_dist` | — |
+
+**LMX result type:** `double`.
 
 ```c
 STC_API double crand64_normal ( crand64_normal_dist * d )
@@ -1270,7 +1340,7 @@ STC_API double crand64_normal ( crand64_normal_dist * d )
 
 **Native result:** `double`.
 
-**Call shape [`crand64_normal`](../seq.lm2#L6282):**
+**Call shape [`crand64_normal`](../seq.lm2#L7288):**
 
 ```lm2
 seq\stc\crand64_normal(input_d)
@@ -1290,9 +1360,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@c.crand64` | — |
-| `stream` | `c.uint64_t` | — |
-| `d` | `@c.crand64_normal_dist` | — |
+| `rng` | `@crand64` | — |
+| `stream` | `uint64_t` | — |
+| `d` | `@crand64_normal_dist` | — |
+
+**LMX result type:** `double`.
 
 ```c
 STC_API double crand64_normal_r ( crand64 * rng , uint64_t stream , crand64_normal_dist * d )
@@ -1300,7 +1372,7 @@ STC_API double crand64_normal_r ( crand64 * rng , uint64_t stream , crand64_norm
 
 **Native result:** `double`.
 
-**Call shape [`crand64_normal_r`](../seq.lm2#L6127):**
+**Call shape [`crand64_normal_r`](../seq.lm2#L6836):**
 
 ```lm2
 seq\stc\crand64_normal_r(input_rng input_stream input_d)
@@ -1320,13 +1392,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `double`.
+
 ```c
 STC_INLINE double crand64_real ( void )
 ```
 
 **Native result:** `STC_INLINE double`.
 
-**Call shape [`crand64_real`](../seq.lm2#L6212):**
+**Call shape [`crand64_real`](../seq.lm2#L7061):**
 
 ```lm2
 seq\stc\crand64_real()
@@ -1346,8 +1420,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@c.crand64` | — |
-| `stream` | `c.uint64_t` | — |
+| `rng` | `@crand64` | — |
+| `stream` | `uint64_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 STC_INLINE double crand64_real_r ( crand64 * rng , uint64_t stream )
@@ -1355,7 +1431,7 @@ STC_INLINE double crand64_real_r ( crand64 * rng , uint64_t stream )
 
 **Native result:** `STC_INLINE double`.
 
-**Call shape [`crand64_real_r`](../seq.lm2#L6113):**
+**Call shape [`crand64_real_r`](../seq.lm2#L6810):**
 
 ```lm2
 seq\stc\crand64_real_r(input_rng input_stream)
@@ -1375,7 +1451,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `c.uint64_t` | — |
+| `seed` | `uint64_t` | — |
 
 ```c
 STC_INLINE void crand64_seed ( uint64_t seed )
@@ -1383,7 +1459,7 @@ STC_INLINE void crand64_seed ( uint64_t seed )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape [`crand64_seed`](../seq.lm2#L5288):**
+**Call shape [`crand64_seed`](../seq.lm2#L7420):**
 
 ```lm2
 seq\stc\crand64_seed(input_seed)
@@ -1403,8 +1479,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@c.crand64` | — |
-| `seed` | `c.uint64_t` | — |
+| `rng` | `@crand64` | — |
+| `seed` | `uint64_t` | — |
 
 ```c
 STC_INLINE void crand64_seed_r ( crand64 * rng , uint64_t seed )
@@ -1412,7 +1488,7 @@ STC_INLINE void crand64_seed_r ( crand64 * rng , uint64_t seed )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape [`crand64_seed_r`](../seq.lm2#L6090):**
+**Call shape [`crand64_seed_r`](../seq.lm2#L6799):**
 
 ```lm2
 seq\stc\crand64_seed_r(input_rng input_seed)
@@ -1432,13 +1508,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `uint64_t`.
+
 ```c
 STC_INLINE uint64_t crand64_uint ( void )
 ```
 
 **Native result:** `STC_INLINE uint64_t`.
 
-**Call shape [`crand64_uint`](../seq.lm2#L6193):**
+**Call shape [`crand64_uint`](../seq.lm2#L7077):**
 
 ```lm2
 seq\stc\crand64_uint()
@@ -1458,8 +1536,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@c.crand64` | — |
-| `stream` | `c.uint64_t` | — |
+| `rng` | `@crand64` | — |
+| `stream` | `uint64_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 STC_INLINE uint64_t crand64_uint_r ( crand64 * rng , uint64_t stream )
@@ -1469,7 +1549,7 @@ Minimum period length 2^64 per stream. 2^63 streams (odd numbers only)
 
 **Native result:** `STC_INLINE uint64_t`.
 
-**Call shape [`crand64_uint_r`](../seq.lm2#L6102):**
+**Call shape [`crand64_uint_r`](../seq.lm2#L6822):**
 
 ```lm2
 seq\stc\crand64_uint_r(input_rng input_stream)
@@ -1487,7 +1567,9 @@ Source: [random.h:81](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.crand64_uniform_dist` | — |
+| `d` | `@crand64_uniform_dist` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 STC_INLINE int64_t crand64_uniform ( crand64_uniform_dist * d )
@@ -1495,7 +1577,7 @@ STC_INLINE int64_t crand64_uniform ( crand64_uniform_dist * d )
 
 **Native result:** `STC_INLINE int64_t`.
 
-**Call shape [`crand64_uniform`](../seq.lm2#L6292):**
+**Call shape [`crand64_uniform`](../seq.lm2#L7298):**
 
 ```lm2
 seq\stc\crand64_uniform(input_d)
@@ -1515,9 +1597,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `@c.crand64` | — |
-| `stream` | `c.uint64_t` | — |
-| `d` | `@c.crand64_uniform_dist` | — |
+| `rng` | `@crand64` | — |
+| `stream` | `uint64_t` | — |
+| `d` | `@crand64_uniform_dist` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 STC_INLINE int64_t crand64_uniform_r ( crand64 * rng , uint64_t stream , crand64_uniform_dist * d )
@@ -1525,7 +1609,7 @@ STC_INLINE int64_t crand64_uniform_r ( crand64 * rng , uint64_t stream , crand64
 
 **Native result:** `STC_INLINE int64_t`.
 
-**Call shape [`crand64_uniform_r`](../seq.lm2#L6141):**
+**Call shape [`crand64_uniform_r`](../seq.lm2#L6850):**
 
 ```lm2
 seq\stc\crand64_uniform_r(input_rng input_stream input_d)
@@ -1545,7 +1629,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
+| `re` | `@const_cregex` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cregex_captures ( const cregex * re )
@@ -1555,7 +1641,7 @@ number of capture groups in a regex pattern, excluding the full match capture (0
 
 **Native result:** `int`.
 
-**Call shape [`cregex_captures`](../seq.lm2#L5102):**
+**Call shape [`cregex_captures`](../seq.lm2#L7148):**
 
 ```lm2
 seq\stc\cregex_captures(input_re)
@@ -1573,8 +1659,10 @@ Source: [cregex.h:108](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `@c.cregex` | — |
-| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `re` | `@cregex` | — |
+| `pattern` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STC_INLINE int cregex_compile ( cregex * re , const char * pattern )
@@ -1582,7 +1670,7 @@ STC_INLINE int cregex_compile ( cregex * re , const char * pattern )
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape [`cregex_compile`](../seq.lm2#L6153):**
+**Call shape [`cregex_compile`](../seq.lm2#L6862):**
 
 ```lm2
 seq\stc\cregex_compile(input_re input_pattern)
@@ -1602,9 +1690,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `@c.cregex` | — |
-| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `re` | `@cregex` | — |
+| `pattern` | `const_char_ptr` | — |
 | `cflags` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cregex_compile_pro ( cregex * re , const char * pattern , int cflags )
@@ -1617,7 +1707,7 @@ API functions
 
 **Native result:** `int`.
 
-**Call shape [`cregex_compile_pro`](../seq.lm2#L6168):**
+**Call shape [`cregex_compile_pro`](../seq.lm2#L6877):**
 
 ```lm2
 seq\stc\cregex_compile_pro(input_re input_pattern input_cflags)
@@ -1635,7 +1725,7 @@ Source: [cregex_prv.c:1271](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `@c.cregex` | — |
+| `re` | `@cregex` | — |
 
 ```c
 void cregex_drop ( cregex * re )
@@ -1645,7 +1735,7 @@ destroy regex
 
 **Native result:** `void`.
 
-**Call shape [`cregex_drop`](../seq.lm2#L6302):**
+**Call shape [`cregex_drop`](../seq.lm2#L7308):**
 
 ```lm2
 seq\stc\cregex_drop(input_re)
@@ -1663,7 +1753,9 @@ Source: [cregex.h:162](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `pattern` | `const_char_ptr` | — |
+
+**LMX result type:** `cregex`.
 
 ```c
 STC_INLINE cregex cregex_from ( const char * pattern )
@@ -1671,7 +1763,7 @@ STC_INLINE cregex cregex_from ( const char * pattern )
 
 **Native result:** `STC_INLINE cregex`.
 
-**Call shape [`cregex_from`](../seq.lm2#L5063):**
+**Call shape [`cregex_from`](../seq.lm2#L5872):**
 
 ```lm2
 seq\stc\cregex_from(input_pattern)
@@ -1691,8 +1783,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool cregex_is_match ( const cregex * re , const char * input )
@@ -1700,7 +1794,7 @@ STC_INLINE bool cregex_is_match ( const cregex * re , const char * input )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`cregex_is_match`](../seq.lm2#L5741):**
+**Call shape [`cregex_is_match`](../seq.lm2#L6625):**
 
 ```lm2
 seq\stc\cregex_is_match(input_re input_input)
@@ -1720,8 +1814,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `pattern` | `const_char_ptr` | — |
 | `cflags` | `int` | — |
+
+**LMX result type:** `cregex`.
 
 ```c
 STC_INLINE cregex cregex_make ( const char * pattern , int cflags )
@@ -1731,7 +1827,7 @@ construct and return a regex from a pattern. return CREG_OK, or negative error c
 
 **Native result:** `STC_INLINE cregex`.
 
-**Call shape [`cregex_make`](../seq.lm2#L5634):**
+**Call shape [`cregex_make`](../seq.lm2#L6283):**
 
 ```lm2
 seq\stc\cregex_make(input_pattern input_cflags)
@@ -1749,9 +1845,11 @@ Source: [cregex.h:98](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `const_char_ptr` | — |
+| `match` | `csview_array` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STC_INLINE int cregex_match ( const cregex * re , const char * input , csview match [ ] )
@@ -1759,7 +1857,7 @@ STC_INLINE int cregex_match ( const cregex * re , const char * input , csview ma
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape [`cregex_match`](../seq.lm2#L5705):**
+**Call shape [`cregex_match`](../seq.lm2#L6654):**
 
 ```lm2
 seq\stc\cregex_match(input_re input_input input_match)
@@ -1779,9 +1877,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
+| `pattern` | `const_char_ptr` | — |
+| `input` | `const_char_ptr` | — |
+| `match` | `csview_array` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cregex_match_aio ( const char * pattern , const char * input , csview match [ ] )
@@ -1791,7 +1891,7 @@ match + compile RE pattern
 
 **Native result:** `int`.
 
-**Call shape [`cregex_match_aio`](../seq.lm2#L5621):**
+**Call shape [`cregex_match_aio`](../seq.lm2#L6249):**
 
 ```lm2
 seq\stc\cregex_match_aio(input_pattern input_input input_match)
@@ -1809,9 +1909,11 @@ Source: [cregex.h:138](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `const_char_ptr` | — |
+| `match` | `csview_array` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STC_INLINE int cregex_match_next ( const cregex * re , const char * input , csview match [ ] )
@@ -1819,7 +1921,7 @@ STC_INLINE int cregex_match_next ( const cregex * re , const char * input , csvi
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape [`cregex_match_next`](../seq.lm2#L5712):**
+**Call shape [`cregex_match_next`](../seq.lm2#L6661):**
 
 ```lm2
 seq\stc\cregex_match_next(input_re input_input input_match)
@@ -1839,9 +1941,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.csview` | — |
-| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `csview` | — |
+| `match` | `csview_array` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STC_INLINE int cregex_match_next_sv ( const cregex * re , csview input , csview match [ ] )
@@ -1849,7 +1953,7 @@ STC_INLINE int cregex_match_next_sv ( const cregex * re , csview input , csview 
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape [`cregex_match_next_sv`](../seq.lm2#L5648):**
+**Call shape [`cregex_match_next_sv`](../seq.lm2#L6713):**
 
 ```lm2
 seq\stc\cregex_match_next_sv(input_re input_input input_match)
@@ -1869,10 +1973,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `const_char_ptr` | — |
+| `match` | `csview_array` | — |
 | `mflags` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cregex_match_pro ( const cregex * re , const char * input , csview match [ ] , int mflags )
@@ -1882,7 +1988,7 @@ return CREG_OK, CREG_NOMATCH or CREG_MATCHERROR.
 
 **Native result:** `int`.
 
-**Call shape [`cregex_match_pro`](../seq.lm2#L5729):**
+**Call shape [`cregex_match_pro`](../seq.lm2#L6678):**
 
 ```lm2
 seq\stc\cregex_match_pro(input_re input_input input_match input_mflags)
@@ -1900,9 +2006,11 @@ Source: [cregex.h:112](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.csview` | — |
-| `match` | `c.lmx_base_stc_csview_a6facdaed8` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `csview` | — |
+| `match` | `csview_array` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STC_INLINE int cregex_match_sv ( const cregex * re , csview input , csview match [ ] )
@@ -1910,7 +2018,7 @@ STC_INLINE int cregex_match_sv ( const cregex * re , csview input , csview match
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape [`cregex_match_sv`](../seq.lm2#L5655):**
+**Call shape [`cregex_match_sv`](../seq.lm2#L6720):**
 
 ```lm2
 seq\stc\cregex_match_sv(input_re input_input input_match)
@@ -1930,9 +2038,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `replace` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `const_char_ptr` | — |
+| `replace` | `const_char_ptr` | — |
+
+**LMX result type:** `cstr`.
 
 ```c
 STC_INLINE cstr cregex_replace ( const cregex * re , const char * input , const char * replace )
@@ -1942,7 +2052,7 @@ replace const char* input with replace using regular expression pattern
 
 **Native result:** `STC_INLINE cstr`.
 
-**Call shape [`cregex_replace`](../seq.lm2#L5691):**
+**Call shape [`cregex_replace`](../seq.lm2#L6640):**
 
 ```lm2
 seq\stc\cregex_replace(input_re input_input input_replace)
@@ -1960,9 +2070,11 @@ Source: [cregex.h:146](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `input` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `replace` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `pattern` | `const_char_ptr` | — |
+| `input` | `const_char_ptr` | — |
+| `replace` | `const_char_ptr` | — |
+
+**LMX result type:** `cstr`.
 
 ```c
 STC_INLINE cstr cregex_replace_aio ( const char * pattern , const char * input , const char * replace )
@@ -1970,7 +2082,7 @@ STC_INLINE cstr cregex_replace_aio ( const char * pattern , const char * input ,
 
 **Native result:** `STC_INLINE cstr`.
 
-**Call shape [`cregex_replace_aio`](../seq.lm2#L5054):**
+**Call shape [`cregex_replace_aio`](../seq.lm2#L5863):**
 
 ```lm2
 seq\stc\cregex_replace_aio(input_pattern input_input input_replace)
@@ -1990,12 +2102,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `input` | `c.csview` | — |
-| `replace` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `pattern` | `const_char_ptr` | — |
+| `input` | `csview` | — |
+| `replace` | `const_char_ptr` | — |
 | `count` | `int` | — |
-| `transform` | `c.lmx_base_stc_bool_int_group_csview_match_cstr_result_7c7b81e2b9` | — |
+| `transform` | `cregex_replace_aio_pro_transform_callback` | — |
 | `crflags` | `int` | — |
+
+**LMX result type:** `cstr`.
 
 ```c
 cstr cregex_replace_aio_pro ( const char * pattern , csview input , const char * replace , int count , bool ( * transform ) ( int group , csview match , cstr * result ) , int crflags )
@@ -2005,7 +2119,7 @@ replace + compile RE pattern, and extra arguments
 
 **Native result:** `cstr`.
 
-**Call shape [`cregex_replace_aio_pro`](../seq.lm2#L5563):**
+**Call shape [`cregex_replace_aio_pro`](../seq.lm2#L6270):**
 
 ```lm2
 seq\stc\cregex_replace_aio_pro(input_pattern input_input input_replace input_count input_transform input_crflags)
@@ -2023,12 +2137,14 @@ Source: [cregex.h:153](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `re` | `c.lmx_base_stc_readonly_cregex_ffa9f507e9` | — |
-| `input` | `c.csview` | — |
-| `replace` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `re` | `@const_cregex` | — |
+| `input` | `csview` | — |
+| `replace` | `const_char_ptr` | — |
 | `count` | `int` | — |
-| `transform` | `c.lmx_base_stc_bool_int_group_csview_match_cstr_result_7c7b81e2b9` | — |
+| `transform` | `cregex_replace_pro_transform_callback` | — |
 | `rflags` | `int` | — |
+
+**LMX result type:** `cstr`.
 
 ```c
 cstr cregex_replace_pro ( const cregex * re , csview input , const char * replace , int count , bool ( * transform ) ( int group , csview match , cstr * result ) , int rflags )
@@ -2038,7 +2154,7 @@ replace csview input with replace using regular expression pattern
 
 **Native result:** `cstr`.
 
-**Call shape [`cregex_replace_pro`](../seq.lm2#L5676):**
+**Call shape [`cregex_replace_pro`](../seq.lm2#L6699):**
 
 ```lm2
 seq\stc\cregex_replace_pro(input_re input_input input_replace input_count input_transform input_rflags)
@@ -2056,8 +2172,10 @@ Source: [cregex.h:142](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `c.csview_iter` | — |
-| `u8pos` | `c.isize` | — |
+| `it` | `csview_iter` | — |
+| `u8pos` | `isize` | — |
+
+**LMX result type:** `csview_iter`.
 
 ```c
 csview_iter csview_advance ( csview_iter it , isize u8pos )
@@ -2067,7 +2185,7 @@ csview is a non-zero-terminated string view.
 
 **Native result:** `csview_iter`.
 
-**Call shape [`csview_advance`](../seq.lm2#L5528):**
+**Call shape [`csview_advance`](../seq.lm2#L6542):**
 
 ```lm2
 seq\stc\csview_advance(input_it input_u8pos)
@@ -2085,7 +2203,9 @@ Source: [csview.h:23](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `self` | `@const_csview` | — |
+
+**LMX result type:** `csview_iter`.
 
 ```c
 STC_INLINE csview_iter csview_begin ( const csview * self )
@@ -2095,7 +2215,7 @@ utf8 iterator
 
 **Native result:** `STC_INLINE csview_iter`.
 
-**Call shape [`csview_begin`](../seq.lm2#L5113):**
+**Call shape [`csview_begin`](../seq.lm2#L7159):**
 
 ```lm2
 seq\stc\csview_begin(input_self)
@@ -2113,7 +2233,7 @@ Source: [csview.h:108](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.csview` | — |
+| `self` | `@csview` | — |
 
 ```c
 STC_INLINE void csview_clear ( csview * self )
@@ -2121,7 +2241,7 @@ STC_INLINE void csview_clear ( csview * self )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape [`csview_clear`](../seq.lm2#L6311):**
+**Call shape [`csview_clear`](../seq.lm2#L7317):**
 
 ```lm2
 seq\stc\csview_clear(input_self)
@@ -2141,8 +2261,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
-| `y` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `x` | `@const_csview` | — |
+| `y` | `@const_csview` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STC_INLINE int csview_cmp ( const csview * x , const csview * y )
@@ -2152,7 +2274,7 @@ STC_INLINE int csview_cmp ( const csview * x , const csview * y )
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape [`csview_cmp`](../seq.lm2#L5156):**
+**Call shape [`csview_cmp`](../seq.lm2#L7185):**
 
 ```lm2
 seq\stc\csview_cmp(input_x input_y)
@@ -2170,8 +2292,10 @@ Source: [csview.h:141](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_contains ( csview sv , const char * str )
@@ -2179,7 +2303,7 @@ STC_INLINE bool csview_contains ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`csview_contains`](../seq.lm2#L5454):**
+**Call shape [`csview_contains`](../seq.lm2#L6392):**
 
 ```lm2
 seq\stc\csview_contains(input_sv input_str)
@@ -2199,7 +2323,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `self` | `@const_csview` | — |
+
+**LMX result type:** `csview_iter`.
 
 ```c
 STC_INLINE csview_iter csview_end ( const csview * self )
@@ -2207,7 +2333,7 @@ STC_INLINE csview_iter csview_end ( const csview * self )
 
 **Native result:** `STC_INLINE csview_iter`.
 
-**Call shape [`csview_end`](../seq.lm2#L5118):**
+**Call shape [`csview_end`](../seq.lm2#L7164):**
 
 ```lm2
 seq\stc\csview_end(input_self)
@@ -2227,8 +2353,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_ends_with ( csview sv , const char * str )
@@ -2236,7 +2364,7 @@ STC_INLINE bool csview_ends_with ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`csview_ends_with`](../seq.lm2#L5460):**
+**Call shape [`csview_ends_with`](../seq.lm2#L6398):**
 
 ```lm2
 seq\stc\csview_ends_with(input_sv input_str)
@@ -2256,8 +2384,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
-| `y` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `x` | `@const_csview` | — |
+| `y` | `@const_csview` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_eq ( const csview * x , const csview * y )
@@ -2265,7 +2395,7 @@ STC_INLINE bool csview_eq ( const csview * x , const csview * y )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`csview_eq`](../seq.lm2#L5138):**
+**Call shape [`csview_eq`](../seq.lm2#L7202):**
 
 ```lm2
 seq\stc\csview_eq(input_x input_y)
@@ -2285,8 +2415,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_equals ( csview sv , const char * str )
@@ -2294,7 +2426,7 @@ STC_INLINE bool csview_equals ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`csview_equals`](../seq.lm2#L5466):**
+**Call shape [`csview_equals`](../seq.lm2#L6404):**
 
 ```lm2
 seq\stc\csview_equals(input_sv input_str)
@@ -2314,8 +2446,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv1` | `c.csview` | — |
-| `sv2` | `c.csview` | — |
+| `sv1` | `csview` | — |
+| `sv2` | `csview` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_equals_sv ( csview sv1 , csview sv2 )
@@ -2323,7 +2457,7 @@ STC_INLINE bool csview_equals_sv ( csview sv1 , csview sv2 )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`csview_equals_sv`](../seq.lm2#L4949):**
+**Call shape [`csview_equals_sv`](../seq.lm2#L6091):**
 
 ```lm2
 seq\stc\csview_equals_sv(input_sv1 input_sv2)
@@ -2343,8 +2477,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `isize`.
 
 ```c
 STC_INLINE isize csview_find ( csview sv , const char * str )
@@ -2352,7 +2488,7 @@ STC_INLINE isize csview_find ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape [`csview_find`](../seq.lm2#L5501):**
+**Call shape [`csview_find`](../seq.lm2#L6381):**
 
 ```lm2
 seq\stc\csview_find(input_sv input_str)
@@ -2372,8 +2508,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `search` | `c.csview` | — |
+| `sv` | `csview` | — |
+| `search` | `csview` | — |
+
+**LMX result type:** `isize`.
 
 ```c
 STC_INLINE isize csview_find_sv ( csview sv , csview search )
@@ -2381,7 +2519,7 @@ STC_INLINE isize csview_find_sv ( csview sv , csview search )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape [`csview_find_sv`](../seq.lm2#L4967):**
+**Call shape [`csview_find_sv`](../seq.lm2#L6109):**
 
 ```lm2
 seq\stc\csview_find_sv(input_sv input_search)
@@ -2401,7 +2539,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 STC_INLINE csview csview_from ( const char * str )
@@ -2409,7 +2549,7 @@ STC_INLINE csview csview_from ( const char * str )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape [`csview_from`](../seq.lm2#L5072):**
+**Call shape [`csview_from`](../seq.lm2#L5881):**
 
 ```lm2
 seq\stc\csview_from(input_str)
@@ -2429,7 +2569,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `self` | `@const_csview` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 STC_INLINE size_t csview_hash ( const csview * self )
@@ -2437,7 +2579,7 @@ STC_INLINE size_t csview_hash ( const csview * self )
 
 **Native result:** `STC_INLINE size_t`.
 
-**Call shape [`csview_hash`](../seq.lm2#L5127):**
+**Call shape [`csview_hash`](../seq.lm2#L7173):**
 
 ```lm2
 seq\stc\csview_hash(input_self)
@@ -2457,8 +2599,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
-| `y` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `x` | `@const_csview` | — |
+| `y` | `@const_csview` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STC_INLINE int csview_icmp ( const csview * x , const csview * y )
@@ -2466,7 +2610,7 @@ STC_INLINE int csview_icmp ( const csview * x , const csview * y )
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape [`csview_icmp`](../seq.lm2#L5162):**
+**Call shape [`csview_icmp`](../seq.lm2#L7191):**
 
 ```lm2
 seq\stc\csview_icmp(input_x input_y)
@@ -2486,8 +2630,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_iends_with ( csview sv , const char * str )
@@ -2495,7 +2641,7 @@ STC_INLINE bool csview_iends_with ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`csview_iends_with`](../seq.lm2#L5472):**
+**Call shape [`csview_iends_with`](../seq.lm2#L6410):**
 
 ```lm2
 seq\stc\csview_iends_with(input_sv input_str)
@@ -2515,8 +2661,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
-| `y` | `c.lmx_base_stc_readonly_csview_31848a0567` | — |
+| `x` | `@const_csview` | — |
+| `y` | `@const_csview` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_ieq ( const csview * x , const csview * y )
@@ -2524,7 +2672,7 @@ STC_INLINE bool csview_ieq ( const csview * x , const csview * y )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`csview_ieq`](../seq.lm2#L5144):**
+**Call shape [`csview_ieq`](../seq.lm2#L7208):**
 
 ```lm2
 seq\stc\csview_ieq(input_x input_y)
@@ -2544,8 +2692,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_iequals ( csview sv , const char * str )
@@ -2553,7 +2703,7 @@ STC_INLINE bool csview_iequals ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`csview_iequals`](../seq.lm2#L5478):**
+**Call shape [`csview_iequals`](../seq.lm2#L6416):**
 
 ```lm2
 seq\stc\csview_iequals(input_sv input_str)
@@ -2573,8 +2723,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv1` | `c.csview` | — |
-| `sv2` | `c.csview` | — |
+| `sv1` | `csview` | — |
+| `sv2` | `csview` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_iequals_sv ( csview sv1 , csview sv2 )
@@ -2584,7 +2736,7 @@ STC_INLINE bool csview_iequals_sv ( csview sv1 , csview sv2 )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`csview_iequals_sv`](../seq.lm2#L4956):**
+**Call shape [`csview_iequals_sv`](../seq.lm2#L6098):**
 
 ```lm2
 seq\stc\csview_iequals_sv(input_sv1 input_sv2)
@@ -2602,7 +2754,9 @@ Source: [csview.h:152](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
+| `sv` | `csview` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_is_empty ( csview sv )
@@ -2610,7 +2764,7 @@ STC_INLINE bool csview_is_empty ( csview sv )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`csview_is_empty`](../seq.lm2#L4976):**
+**Call shape [`csview_is_empty`](../seq.lm2#L6132):**
 
 ```lm2
 seq\stc\csview_is_empty(input_sv)
@@ -2630,8 +2784,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_istarts_with ( csview sv , const char * str )
@@ -2639,7 +2795,7 @@ STC_INLINE bool csview_istarts_with ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`csview_istarts_with`](../seq.lm2#L5484):**
+**Call shape [`csview_istarts_with`](../seq.lm2#L6422):**
 
 ```lm2
 seq\stc\csview_istarts_with(input_sv input_str)
@@ -2659,7 +2815,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@c.csview_iter` | — |
+| `it` | `@csview_iter` | — |
 
 ```c
 STC_INLINE void csview_next ( csview_iter * it )
@@ -2667,7 +2823,7 @@ STC_INLINE void csview_next ( csview_iter * it )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape [`csview_next`](../seq.lm2#L6320):**
+**Call shape [`csview_next`](../seq.lm2#L7326):**
 
 ```lm2
 seq\stc\csview_next(input_it)
@@ -2687,7 +2843,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
+| `sv` | `csview` | — |
+
+**LMX result type:** `isize`.
 
 ```c
 STC_INLINE isize csview_size ( csview sv )
@@ -2695,7 +2853,7 @@ STC_INLINE isize csview_size ( csview sv )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape [`csview_size`](../seq.lm2#L4990):**
+**Call shape [`csview_size`](../seq.lm2#L6118):**
 
 ```lm2
 seq\stc\csview_size(input_sv)
@@ -2715,9 +2873,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `p1` | `c.isize` | — |
-| `p2` | `c.isize` | — |
+| `sv` | `csview` | — |
+| `p1` | `isize` | — |
+| `p2` | `isize` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 STC_INLINE csview csview_slice ( csview sv , isize p1 , isize p2 )
@@ -2725,7 +2885,7 @@ STC_INLINE csview csview_slice ( csview sv , isize p1 , isize p2 )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape [`csview_slice`](../seq.lm2#L5403):**
+**Call shape [`csview_slice`](../seq.lm2#L6490):**
 
 ```lm2
 seq\stc\csview_slice(input_sv input_p1 input_p2)
@@ -2745,8 +2905,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `sv` | `csview` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_starts_with ( csview sv , const char * str )
@@ -2754,7 +2916,7 @@ STC_INLINE bool csview_starts_with ( csview sv , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`csview_starts_with`](../seq.lm2#L5490):**
+**Call shape [`csview_starts_with`](../seq.lm2#L6428):**
 
 ```lm2
 seq\stc\csview_starts_with(input_sv input_str)
@@ -2774,9 +2936,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `pos` | `c.isize` | — |
-| `len` | `c.isize` | — |
+| `sv` | `csview` | — |
+| `pos` | `isize` | — |
+| `len` | `isize` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 STC_INLINE csview csview_subview ( csview sv , isize pos , isize len )
@@ -2784,7 +2948,7 @@ STC_INLINE csview csview_subview ( csview sv , isize pos , isize len )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape [`csview_subview`](../seq.lm2#L5416):**
+**Call shape [`csview_subview`](../seq.lm2#L6503):**
 
 ```lm2
 seq\stc\csview_subview(input_sv input_pos input_len)
@@ -2804,9 +2968,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `pos` | `c.isize` | — |
-| `n` | `c.isize` | — |
+| `sv` | `csview` | — |
+| `pos` | `isize` | — |
+| `n` | `isize` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 csview csview_subview_pro ( csview sv , isize pos , isize n )
@@ -2814,7 +2980,7 @@ csview csview_subview_pro ( csview sv , isize pos , isize n )
 
 **Native result:** `csview`.
 
-**Call shape [`csview_subview_pro`](../seq.lm2#L5429):**
+**Call shape [`csview_subview_pro`](../seq.lm2#L6516):**
 
 ```lm2
 seq\stc\csview_subview_pro(input_sv input_pos input_n)
@@ -2834,8 +3000,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `len` | `c.isize` | — |
+| `sv` | `csview` | — |
+| `len` | `isize` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 STC_INLINE csview csview_tail ( csview sv , isize len )
@@ -2843,7 +3011,7 @@ STC_INLINE csview csview_tail ( csview sv , isize len )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape [`csview_tail`](../seq.lm2#L5367):**
+**Call shape [`csview_tail`](../seq.lm2#L6454):**
 
 ```lm2
 seq\stc\csview_tail(input_sv input_len)
@@ -2863,9 +3031,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `sep` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `pos` | `@c.isize` | — |
+| `sv` | `csview` | — |
+| `sep` | `const_char_ptr` | — |
+| `pos` | `@isize` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 csview csview_token ( csview sv , const char * sep , isize * pos )
@@ -2873,7 +3043,7 @@ csview csview_token ( csview sv , const char * sep , isize * pos )
 
 **Native result:** `csview`.
 
-**Call shape [`csview_token`](../seq.lm2#L5515):**
+**Call shape [`csview_token`](../seq.lm2#L6442):**
 
 ```lm2
 seq\stc\csview_token(input_sv input_sep input_pos)
@@ -2893,7 +3063,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
+| `sv` | `csview` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 STC_INLINE csview csview_trim ( csview sv )
@@ -2901,7 +3073,7 @@ STC_INLINE csview csview_trim ( csview sv )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape [`csview_trim`](../seq.lm2#L4928):**
+**Call shape [`csview_trim`](../seq.lm2#L6070):**
 
 ```lm2
 seq\stc\csview_trim(input_sv)
@@ -2921,7 +3093,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
+| `sv` | `csview` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 STC_INLINE csview csview_trim_end ( csview sv )
@@ -2929,7 +3103,7 @@ STC_INLINE csview csview_trim_end ( csview sv )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape [`csview_trim_end`](../seq.lm2#L4933):**
+**Call shape [`csview_trim_end`](../seq.lm2#L6075):**
 
 ```lm2
 seq\stc\csview_trim_end(input_sv)
@@ -2949,7 +3123,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
+| `sv` | `csview` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 STC_INLINE csview csview_trim_start ( csview sv )
@@ -2957,7 +3133,7 @@ STC_INLINE csview csview_trim_start ( csview sv )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape [`csview_trim_start`](../seq.lm2#L4938):**
+**Call shape [`csview_trim_start`](../seq.lm2#L6080):**
 
 ```lm2
 seq\stc\csview_trim_start(input_sv)
@@ -2977,8 +3153,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `u8pos` | `c.isize` | — |
+| `sv` | `csview` | — |
+| `u8pos` | `isize` | — |
+
+**LMX result type:** `csview_iter`.
 
 ```c
 csview_iter csview_u8_at ( csview sv , isize u8pos )
@@ -2986,7 +3164,7 @@ csview_iter csview_u8_at ( csview sv , isize u8pos )
 
 **Native result:** `csview_iter`.
 
-**Call shape [`csview_u8_at`](../seq.lm2#L5389):**
+**Call shape [`csview_u8_at`](../seq.lm2#L6476):**
 
 ```lm2
 seq\stc\csview_u8_at(input_sv input_u8pos)
@@ -3006,9 +3184,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `u8pos` | `c.isize` | — |
-| `u8len` | `c.isize` | — |
+| `str` | `const_char_ptr` | — |
+| `u8pos` | `isize` | — |
+| `u8len` | `isize` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 STC_INLINE csview csview_u8_from ( const char * str , isize u8pos , isize u8len )
@@ -3018,7 +3198,7 @@ utf8
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape [`csview_u8_from`](../seq.lm2#L5590):**
+**Call shape [`csview_u8_from`](../seq.lm2#L6326):**
 
 ```lm2
 seq\stc\csview_u8_from(input_str input_u8pos input_u8len)
@@ -3036,7 +3216,9 @@ Source: [csview.h:123](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
+| `sv` | `csview` | — |
+
+**LMX result type:** `isize`.
 
 ```c
 STC_INLINE isize csview_u8_size ( csview sv )
@@ -3044,7 +3226,7 @@ STC_INLINE isize csview_u8_size ( csview sv )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape [`csview_u8_size`](../seq.lm2#L4995):**
+**Call shape [`csview_u8_size`](../seq.lm2#L6123):**
 
 ```lm2
 seq\stc\csview_u8_size(input_sv)
@@ -3064,9 +3246,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `u8pos` | `c.isize` | — |
-| `u8len` | `c.isize` | — |
+| `sv` | `csview` | — |
+| `u8pos` | `isize` | — |
+| `u8len` | `isize` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 csview csview_u8_subview ( csview sv , isize u8pos , isize u8len )
@@ -3074,7 +3258,7 @@ csview csview_u8_subview ( csview sv , isize u8pos , isize u8len )
 
 **Native result:** `csview`.
 
-**Call shape [`csview_u8_subview`](../seq.lm2#L5442):**
+**Call shape [`csview_u8_subview`](../seq.lm2#L6529):**
 
 ```lm2
 seq\stc\csview_u8_subview(input_sv input_u8pos input_u8len)
@@ -3094,8 +3278,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
-| `u8len` | `c.isize` | — |
+| `sv` | `csview` | — |
+| `u8len` | `isize` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 csview csview_u8_tail ( csview sv , isize u8len )
@@ -3103,7 +3289,7 @@ csview csview_u8_tail ( csview sv , isize u8len )
 
 **Native result:** `csview`.
 
-**Call shape [`csview_u8_tail`](../seq.lm2#L5378):**
+**Call shape [`csview_u8_tail`](../seq.lm2#L6465):**
 
 ```lm2
 seq\stc\csview_u8_tail(input_sv input_u8len)
@@ -3123,7 +3309,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sv` | `c.csview` | — |
+| `sv` | `csview` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool csview_u8_valid ( csview sv )
@@ -3131,7 +3319,7 @@ STC_INLINE bool csview_u8_valid ( csview sv )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`csview_u8_valid`](../seq.lm2#L4981):**
+**Call shape [`csview_u8_valid`](../seq.lm2#L6137):**
 
 ```lm2
 seq\stc\csview_u8_valid(input_sv)
@@ -3151,8 +3339,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
-| `n` | `c.isize` | — |
+| `str` | `const_char_ptr` | — |
+| `n` | `isize` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 STC_INLINE csview csview_with_n ( const char * str , isize n )
@@ -3160,7 +3350,7 @@ STC_INLINE csview csview_with_n ( const char * str , isize n )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape [`csview_with_n`](../seq.lm2#L5575):**
+**Call shape [`csview_with_n`](../seq.lm2#L6295):**
 
 ```lm2
 seq\stc\csview_with_n(input_str input_n)
@@ -3180,8 +3370,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `c.zsview_iter` | — |
-| `u8pos` | `c.isize` | — |
+| `it` | `zsview_iter` | — |
+| `u8pos` | `isize` | — |
+
+**LMX result type:** `zsview_iter`.
 
 ```c
 STC_INLINE zsview_iter zsview_advance ( zsview_iter it , isize u8pos )
@@ -3189,7 +3381,7 @@ STC_INLINE zsview_iter zsview_advance ( zsview_iter it , isize u8pos )
 
 **Native result:** `STC_INLINE zsview_iter`.
 
-**Call shape [`zsview_advance`](../seq.lm2#L5940):**
+**Call shape [`zsview_advance`](../seq.lm2#L7033):**
 
 ```lm2
 seq\stc\zsview_advance(input_it input_u8pos)
@@ -3209,7 +3401,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `self` | `@const_zsview` | — |
+
+**LMX result type:** `zsview_iter`.
 
 ```c
 STC_INLINE zsview_iter zsview_begin ( const zsview * self )
@@ -3219,7 +3413,7 @@ utf8 iterator
 
 **Native result:** `STC_INLINE zsview_iter`.
 
-**Call shape [`zsview_begin`](../seq.lm2#L5173):**
+**Call shape [`zsview_begin`](../seq.lm2#L7229):**
 
 ```lm2
 seq\stc\zsview_begin(input_self)
@@ -3237,7 +3431,7 @@ Source: [zsview.h:116](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.zsview` | — |
+| `self` | `@zsview` | — |
 
 ```c
 STC_INLINE void zsview_clear ( zsview * self )
@@ -3245,7 +3439,7 @@ STC_INLINE void zsview_clear ( zsview * self )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape [`zsview_clear`](../seq.lm2#L6329):**
+**Call shape [`zsview_clear`](../seq.lm2#L7355):**
 
 ```lm2
 seq\stc\zsview_clear(input_self)
@@ -3265,8 +3459,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
-| `y` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `x` | `@const_zsview` | — |
+| `y` | `@const_zsview` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STC_INLINE int zsview_cmp ( const zsview * x , const zsview * y )
@@ -3274,7 +3470,7 @@ STC_INLINE int zsview_cmp ( const zsview * x , const zsview * y )
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape [`zsview_cmp`](../seq.lm2#L5216):**
+**Call shape [`zsview_cmp`](../seq.lm2#L7245):**
 
 ```lm2
 seq\stc\zsview_cmp(input_x input_y)
@@ -3294,8 +3490,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_contains ( zsview zs , const char * str )
@@ -3303,7 +3501,7 @@ STC_INLINE bool zsview_contains ( zsview zs , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`zsview_contains`](../seq.lm2#L5891):**
+**Call shape [`zsview_contains`](../seq.lm2#L6900):**
 
 ```lm2
 seq\stc\zsview_contains(input_zs input_str)
@@ -3323,7 +3521,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `self` | `@const_zsview` | — |
+
+**LMX result type:** `zsview_iter`.
 
 ```c
 STC_INLINE zsview_iter zsview_end ( const zsview * self )
@@ -3331,7 +3531,7 @@ STC_INLINE zsview_iter zsview_end ( const zsview * self )
 
 **Native result:** `STC_INLINE zsview_iter`.
 
-**Call shape [`zsview_end`](../seq.lm2#L5178):**
+**Call shape [`zsview_end`](../seq.lm2#L7234):**
 
 ```lm2
 seq\stc\zsview_end(input_self)
@@ -3351,8 +3551,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_ends_with ( zsview zs , const char * str )
@@ -3360,7 +3562,7 @@ STC_INLINE bool zsview_ends_with ( zsview zs , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`zsview_ends_with`](../seq.lm2#L5897):**
+**Call shape [`zsview_ends_with`](../seq.lm2#L6906):**
 
 ```lm2
 seq\stc\zsview_ends_with(input_zs input_str)
@@ -3380,8 +3582,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
-| `y` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `x` | `@const_zsview` | — |
+| `y` | `@const_zsview` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_eq ( const zsview * x , const zsview * y )
@@ -3389,7 +3593,7 @@ STC_INLINE bool zsview_eq ( const zsview * x , const zsview * y )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`zsview_eq`](../seq.lm2#L5199):**
+**Call shape [`zsview_eq`](../seq.lm2#L7262):**
 
 ```lm2
 seq\stc\zsview_eq(input_x input_y)
@@ -3409,8 +3613,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_equals ( zsview zs , const char * str )
@@ -3418,7 +3624,7 @@ STC_INLINE bool zsview_equals ( zsview zs , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`zsview_equals`](../seq.lm2#L5903):**
+**Call shape [`zsview_equals`](../seq.lm2#L6912):**
 
 ```lm2
 seq\stc\zsview_equals(input_zs input_str)
@@ -3438,8 +3644,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `search` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `search` | `const_char_ptr` | — |
+
+**LMX result type:** `isize`.
 
 ```c
 STC_INLINE isize zsview_find ( zsview zs , const char * search )
@@ -3447,7 +3655,7 @@ STC_INLINE isize zsview_find ( zsview zs , const char * search )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape [`zsview_find`](../seq.lm2#L5880):**
+**Call shape [`zsview_find`](../seq.lm2#L6889):**
 
 ```lm2
 seq\stc\zsview_find(input_zs input_search)
@@ -3467,7 +3675,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `zsview`.
 
 ```c
 STC_INLINE zsview zsview_from ( const char * str )
@@ -3477,7 +3687,7 @@ zsview is a zero-terminated string view.
 
 **Native result:** `STC_INLINE zsview`.
 
-**Call shape [`zsview_from`](../seq.lm2#L5082):**
+**Call shape [`zsview_from`](../seq.lm2#L5900):**
 
 ```lm2
 seq\stc\zsview_from(input_str)
@@ -3495,8 +3705,10 @@ Source: [zsview.h:24](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `pos` | `c.isize` | — |
+| `zs` | `zsview` | — |
+| `pos` | `isize` | — |
+
+**LMX result type:** `zsview`.
 
 ```c
 STC_INLINE zsview zsview_from_pos ( zsview zs , isize pos )
@@ -3504,7 +3716,7 @@ STC_INLINE zsview zsview_from_pos ( zsview zs , isize pos )
 
 **Native result:** `STC_INLINE zsview`.
 
-**Call shape [`zsview_from_pos`](../seq.lm2#L5807):**
+**Call shape [`zsview_from_pos`](../seq.lm2#L6960):**
 
 ```lm2
 seq\stc\zsview_from_pos(input_zs input_pos)
@@ -3524,7 +3736,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `self` | `@const_zsview` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 STC_INLINE size_t zsview_hash ( const zsview * self )
@@ -3534,7 +3748,7 @@ STC_INLINE size_t zsview_hash ( const zsview * self )
 
 **Native result:** `STC_INLINE size_t`.
 
-**Call shape [`zsview_hash`](../seq.lm2#L5188):**
+**Call shape [`zsview_hash`](../seq.lm2#L7219):**
 
 ```lm2
 seq\stc\zsview_hash(input_self)
@@ -3552,8 +3766,10 @@ Source: [zsview.h:139](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
-| `y` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `x` | `@const_zsview` | — |
+| `y` | `@const_zsview` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STC_INLINE int zsview_icmp ( const zsview * x , const zsview * y )
@@ -3561,7 +3777,7 @@ STC_INLINE int zsview_icmp ( const zsview * x , const zsview * y )
 
 **Native result:** `STC_INLINE int`.
 
-**Call shape [`zsview_icmp`](../seq.lm2#L5222):**
+**Call shape [`zsview_icmp`](../seq.lm2#L7251):**
 
 ```lm2
 seq\stc\zsview_icmp(input_x input_y)
@@ -3581,8 +3797,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_iends_with ( zsview zs , const char * str )
@@ -3590,7 +3808,7 @@ STC_INLINE bool zsview_iends_with ( zsview zs , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`zsview_iends_with`](../seq.lm2#L5909):**
+**Call shape [`zsview_iends_with`](../seq.lm2#L6918):**
 
 ```lm2
 seq\stc\zsview_iends_with(input_zs input_str)
@@ -3610,8 +3828,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
-| `y` | `c.lmx_base_stc_readonly_zsview_d799bee34d` | — |
+| `x` | `@const_zsview` | — |
+| `y` | `@const_zsview` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_ieq ( const zsview * x , const zsview * y )
@@ -3619,7 +3839,7 @@ STC_INLINE bool zsview_ieq ( const zsview * x , const zsview * y )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`zsview_ieq`](../seq.lm2#L5205):**
+**Call shape [`zsview_ieq`](../seq.lm2#L7268):**
 
 ```lm2
 seq\stc\zsview_ieq(input_x input_y)
@@ -3639,8 +3859,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_iequals ( zsview zs , const char * str )
@@ -3650,7 +3872,7 @@ STC_INLINE bool zsview_iequals ( zsview zs , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`zsview_iequals`](../seq.lm2#L5916):**
+**Call shape [`zsview_iequals`](../seq.lm2#L6925):**
 
 ```lm2
 seq\stc\zsview_iequals(input_zs input_str)
@@ -3668,7 +3890,9 @@ Source: [zsview.h:156](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
+| `zs` | `zsview` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_is_empty ( zsview zs )
@@ -3676,7 +3900,7 @@ STC_INLINE bool zsview_is_empty ( zsview zs )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`zsview_is_empty`](../seq.lm2#L5309):**
+**Call shape [`zsview_is_empty`](../seq.lm2#L7484):**
 
 ```lm2
 seq\stc\zsview_is_empty(input_zs)
@@ -3696,8 +3920,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_istarts_with ( zsview zs , const char * str )
@@ -3705,7 +3931,7 @@ STC_INLINE bool zsview_istarts_with ( zsview zs , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`zsview_istarts_with`](../seq.lm2#L5922):**
+**Call shape [`zsview_istarts_with`](../seq.lm2#L6931):**
 
 ```lm2
 seq\stc\zsview_istarts_with(input_zs input_str)
@@ -3725,7 +3951,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@c.zsview_iter` | — |
+| `it` | `@zsview_iter` | — |
 
 ```c
 STC_INLINE void zsview_next ( zsview_iter * it )
@@ -3733,7 +3959,7 @@ STC_INLINE void zsview_next ( zsview_iter * it )
 
 **Native result:** `STC_INLINE void`.
 
-**Call shape [`zsview_next`](../seq.lm2#L6338):**
+**Call shape [`zsview_next`](../seq.lm2#L7364):**
 
 ```lm2
 seq\stc\zsview_next(input_it)
@@ -3753,7 +3979,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
+| `zs` | `zsview` | — |
+
+**LMX result type:** `isize`.
 
 ```c
 STC_INLINE isize zsview_size ( zsview zs )
@@ -3761,7 +3989,7 @@ STC_INLINE isize zsview_size ( zsview zs )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape [`zsview_size`](../seq.lm2#L5332):**
+**Call shape [`zsview_size`](../seq.lm2#L7470):**
 
 ```lm2
 seq\stc\zsview_size(input_zs)
@@ -3781,8 +4009,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `str` | `c.lmx_base_stc_readonly_char_a2568a1f1d` | — |
+| `zs` | `zsview` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_starts_with ( zsview zs , const char * str )
@@ -3790,7 +4020,7 @@ STC_INLINE bool zsview_starts_with ( zsview zs , const char * str )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`zsview_starts_with`](../seq.lm2#L5928):**
+**Call shape [`zsview_starts_with`](../seq.lm2#L6937):**
 
 ```lm2
 seq\stc\zsview_starts_with(input_zs input_str)
@@ -3810,9 +4040,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `pos` | `c.isize` | — |
-| `len` | `c.isize` | — |
+| `zs` | `zsview` | — |
+| `pos` | `isize` | — |
+| `len` | `isize` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 STC_INLINE csview zsview_subview ( zsview zs , isize pos , isize len )
@@ -3820,7 +4052,7 @@ STC_INLINE csview zsview_subview ( zsview zs , isize pos , isize len )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape [`zsview_subview`](../seq.lm2#L5855):**
+**Call shape [`zsview_subview`](../seq.lm2#L7008):**
 
 ```lm2
 seq\stc\zsview_subview(input_zs input_pos input_len)
@@ -3840,7 +4072,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
+| `zs` | `zsview` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 STC_INLINE csview zsview_sv ( zsview zs )
@@ -3848,7 +4082,7 @@ STC_INLINE csview zsview_sv ( zsview zs )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape [`zsview_sv`](../seq.lm2#L5323):**
+**Call shape [`zsview_sv`](../seq.lm2#L7461):**
 
 ```lm2
 seq\stc\zsview_sv(input_zs)
@@ -3868,8 +4102,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `len` | `c.isize` | — |
+| `zs` | `zsview` | — |
+| `len` | `isize` | — |
+
+**LMX result type:** `zsview`.
 
 ```c
 STC_INLINE zsview zsview_tail ( zsview zs , isize len )
@@ -3877,7 +4113,7 @@ STC_INLINE zsview zsview_tail ( zsview zs , isize len )
 
 **Native result:** `STC_INLINE zsview`.
 
-**Call shape [`zsview_tail`](../seq.lm2#L5796):**
+**Call shape [`zsview_tail`](../seq.lm2#L6949):**
 
 ```lm2
 seq\stc\zsview_tail(input_zs input_len)
@@ -3897,8 +4133,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `u8pos` | `c.isize` | — |
+| `zs` | `zsview` | — |
+| `u8pos` | `isize` | — |
+
+**LMX result type:** `zsview_iter`.
 
 ```c
 STC_INLINE zsview_iter zsview_u8_at ( zsview zs , isize u8pos )
@@ -3906,7 +4144,7 @@ STC_INLINE zsview_iter zsview_u8_at ( zsview zs , isize u8pos )
 
 **Native result:** `STC_INLINE zsview_iter`.
 
-**Call shape [`zsview_u8_at`](../seq.lm2#L5841):**
+**Call shape [`zsview_u8_at`](../seq.lm2#L6994):**
 
 ```lm2
 seq\stc\zsview_u8_at(input_zs input_u8pos)
@@ -3926,8 +4164,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `u8pos` | `c.isize` | — |
+| `zs` | `zsview` | — |
+| `u8pos` | `isize` | — |
+
+**LMX result type:** `zsview`.
 
 ```c
 STC_INLINE zsview zsview_u8_from_pos ( zsview zs , isize u8pos )
@@ -3937,7 +4177,7 @@ utf8
 
 **Native result:** `STC_INLINE zsview`.
 
-**Call shape [`zsview_u8_from_pos`](../seq.lm2#L5830):**
+**Call shape [`zsview_u8_from_pos`](../seq.lm2#L6983):**
 
 ```lm2
 seq\stc\zsview_u8_from_pos(input_zs input_u8pos)
@@ -3955,7 +4195,9 @@ Source: [zsview.h:87](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
+| `zs` | `zsview` | — |
+
+**LMX result type:** `isize`.
 
 ```c
 STC_INLINE isize zsview_u8_size ( zsview zs )
@@ -3963,7 +4205,7 @@ STC_INLINE isize zsview_u8_size ( zsview zs )
 
 **Native result:** `STC_INLINE isize`.
 
-**Call shape [`zsview_u8_size`](../seq.lm2#L5337):**
+**Call shape [`zsview_u8_size`](../seq.lm2#L7475):**
 
 ```lm2
 seq\stc\zsview_u8_size(input_zs)
@@ -3983,9 +4225,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `u8pos` | `c.isize` | — |
-| `u8len` | `c.isize` | — |
+| `zs` | `zsview` | — |
+| `u8pos` | `isize` | — |
+| `u8len` | `isize` | — |
+
+**LMX result type:** `csview`.
 
 ```c
 STC_INLINE csview zsview_u8_subview ( zsview zs , isize u8pos , isize u8len )
@@ -3993,7 +4237,7 @@ STC_INLINE csview zsview_u8_subview ( zsview zs , isize u8pos , isize u8len )
 
 **Native result:** `STC_INLINE csview`.
 
-**Call shape [`zsview_u8_subview`](../seq.lm2#L5868):**
+**Call shape [`zsview_u8_subview`](../seq.lm2#L7021):**
 
 ```lm2
 seq\stc\zsview_u8_subview(input_zs input_u8pos input_u8len)
@@ -4013,8 +4257,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
-| `u8len` | `c.isize` | — |
+| `zs` | `zsview` | — |
+| `u8len` | `isize` | — |
+
+**LMX result type:** `zsview`.
 
 ```c
 STC_INLINE zsview zsview_u8_tail ( zsview zs , isize u8len )
@@ -4022,7 +4268,7 @@ STC_INLINE zsview zsview_u8_tail ( zsview zs , isize u8len )
 
 **Native result:** `STC_INLINE zsview`.
 
-**Call shape [`zsview_u8_tail`](../seq.lm2#L5818):**
+**Call shape [`zsview_u8_tail`](../seq.lm2#L6971):**
 
 ```lm2
 seq\stc\zsview_u8_tail(input_zs input_u8len)
@@ -4042,7 +4288,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zs` | `c.zsview` | — |
+| `zs` | `zsview` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 STC_INLINE bool zsview_u8_valid ( zsview zs )
@@ -4050,7 +4298,7 @@ STC_INLINE bool zsview_u8_valid ( zsview zs )
 
 **Native result:** `STC_INLINE bool`.
 
-**Call shape [`zsview_u8_valid`](../seq.lm2#L5314):**
+**Call shape [`zsview_u8_valid`](../seq.lm2#L7489):**
 
 ```lm2
 seq\stc\zsview_u8_valid(input_zs)

@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/text_hash_extra_libtess2.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [geo\tessellation](../bindings/geo.lm2#L4644).
+Адаптеры: [geo\tessellation](../bindings/geo.lm2#L5474).
 
 Версия: `1.0.3; pinned upstream commit`.
 Записей: **15**; кандидатов вызова: **11**; scalar prototypes: **0**.

@@ -13,10 +13,12 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `authData` | `c.lmx_control_extra_coremqtt_readonly_char_15bedc8856` | [in] Pointer to the authentication data. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `authData` | `const_char_ptr` | [in] Pointer to the authentication data. |
 | `authDataLength` | `size_t` | [in] Length of the authentication data (must be less than 65536). |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_AuthData ( MQTTPropBuilder_t * pPropertyBuilder , const char * authData , size_t authDataLength , const uint8_t * pOptionalMqttPacketType )
@@ -26,7 +28,7 @@ MQTTStatus_t MQTTPropAdd_AuthData ( MQTTPropBuilder_t * pPropertyBuilder , const
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_AuthData`](../net.lm2#L24005):**
+**Call shape [`MQTTPropAdd_AuthData`](../net.lm2#L28033):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_AuthData(input_pPropertyBuilder input_authData input_authDataLength input_pOptionalMqttPacketType)
@@ -44,10 +46,12 @@ Source: [core_mqtt_serializer.h:2274](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `authMethod` | `c.lmx_control_extra_coremqtt_readonly_char_15bedc8856` | [in] Pointer to the authentication method string. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `authMethod` | `const_char_ptr` | [in] Pointer to the authentication method string. |
 | `authMethodLength` | `size_t` | [in] Length of the authentication method string (must be less than 65536). |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_AuthMethod ( MQTTPropBuilder_t * pPropertyBuilder , const char * authMethod , size_t authMethodLength , const uint8_t * pOptionalMqttPacketType )
@@ -57,7 +61,7 @@ MQTTStatus_t MQTTPropAdd_AuthMethod ( MQTTPropBuilder_t * pPropertyBuilder , con
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_AuthMethod`](../net.lm2#L24021):**
+**Call shape [`MQTTPropAdd_AuthMethod`](../net.lm2#L28050):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_AuthMethod(input_pPropertyBuilder input_authMethod input_authMethodLength input_pOptionalMqttPacketType)
@@ -75,10 +79,12 @@ Source: [core_mqtt_serializer.h:2250](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `contentType` | `c.lmx_control_extra_coremqtt_readonly_char_15bedc8856` | [in] Pointer to the content type string. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `contentType` | `const_char_ptr` | [in] Pointer to the content type string. |
 | `contentTypeLength` | `size_t` | [in] Length of the content type string (must be less than 65536). |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_ContentType ( MQTTPropBuilder_t * pPropertyBuilder , const char * contentType , size_t contentTypeLength , const uint8_t * pOptionalMqttPacketType )
@@ -88,7 +94,7 @@ MQTTStatus_t MQTTPropAdd_ContentType ( MQTTPropBuilder_t * pPropertyBuilder , co
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_ContentType`](../net.lm2#L24037):**
+**Call shape [`MQTTPropAdd_ContentType`](../net.lm2#L28067):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_ContentType(input_pPropertyBuilder input_contentType input_contentTypeLength input_pOptionalMqttPacketType)
@@ -106,10 +112,12 @@ Source: [core_mqtt_serializer.h:2433](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `pCorrelationData` | `c.lmx_control_extra_coremqtt_readonly_void_0a8e576b33` | [in] Pointer to the correlation data. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `pCorrelationData` | `const_void_ptr` | [in] Pointer to the correlation data. |
 | `correlationLength` | `size_t` | [in] Length of the correlation data (must be less than 65536). |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_CorrelationData ( MQTTPropBuilder_t * pPropertyBuilder , const void * pCorrelationData , size_t correlationLength , const uint8_t * pOptionalMqttPacketType )
@@ -119,7 +127,7 @@ MQTTStatus_t MQTTPropAdd_CorrelationData ( MQTTPropBuilder_t * pPropertyBuilder 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_CorrelationData`](../net.lm2#L24101):**
+**Call shape [`MQTTPropAdd_CorrelationData`](../net.lm2#L28119):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_CorrelationData(input_pPropertyBuilder input_pCorrelationData input_correlationLength input_pOptionalMqttPacketType)
@@ -137,9 +145,11 @@ Source: [core_mqtt_serializer.h:2409](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `maxPacketSize` | `c.uint32_t` | [in] The maximum packet size the client is willing to accept. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `maxPacketSize` | `uint32_t` | [in] The maximum packet size the client is willing to accept. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_MaxPacketSize ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t maxPacketSize , const uint8_t * pOptionalMqttPacketType )
@@ -149,7 +159,7 @@ MQTTStatus_t MQTTPropAdd_MaxPacketSize ( MQTTPropBuilder_t * pPropertyBuilder , 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_MaxPacketSize`](../net.lm2#L24159):**
+**Call shape [`MQTTPropAdd_MaxPacketSize`](../net.lm2#L28260):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(input_pPropertyBuilder input_maxPacketSize input_pOptionalMqttPacketType)
@@ -167,9 +177,11 @@ Source: [core_mqtt_serializer.h:2161](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `messageExpiry` | `c.uint32_t` | [in] The message expiry interval in seconds. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `messageExpiry` | `uint32_t` | [in] The message expiry interval in seconds. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_MessageExpiry ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t messageExpiry , const uint8_t * pOptionalMqttPacketType )
@@ -179,7 +191,7 @@ MQTTStatus_t MQTTPropAdd_MessageExpiry ( MQTTPropBuilder_t * pPropertyBuilder , 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_MessageExpiry`](../net.lm2#L24173):**
+**Call shape [`MQTTPropAdd_MessageExpiry`](../net.lm2#L28275):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_MessageExpiry(input_pPropertyBuilder input_messageExpiry input_pOptionalMqttPacketType)
@@ -197,9 +209,11 @@ Source: [core_mqtt_serializer.h:2319](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `payloadFormat` | `c.bool` | [in] Boolean indicating the payload format (true for UTF-8, false for unspecified bytes). |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `payloadFormat` | `native_bool` | [in] Boolean indicating the payload format (true for UTF-8, false for unspecified bytes). |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_PayloadFormat ( MQTTPropBuilder_t * pPropertyBuilder , bool payloadFormat , const uint8_t * pOptionalMqttPacketType )
@@ -209,7 +223,7 @@ MQTTStatus_t MQTTPropAdd_PayloadFormat ( MQTTPropBuilder_t * pPropertyBuilder , 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_PayloadFormat`](../net.lm2#L23960):**
+**Call shape [`MQTTPropAdd_PayloadFormat`](../net.lm2#L28136):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_PayloadFormat(input_pPropertyBuilder input_payloadFormat input_pOptionalMqttPacketType)
@@ -227,10 +241,12 @@ Source: [core_mqtt_serializer.h:2297](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `pReasonString` | `c.lmx_control_extra_coremqtt_readonly_char_15bedc8856` | [in] Pointer to the reason string. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `pReasonString` | `const_char_ptr` | [in] Pointer to the reason string. |
 | `reasonStringLength` | `size_t` | [in] Length of the reason string (must be less than 65536). |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_ReasonString ( MQTTPropBuilder_t * pPropertyBuilder , const char * pReasonString , size_t reasonStringLength , const uint8_t * pOptionalMqttPacketType )
@@ -240,7 +256,7 @@ MQTTStatus_t MQTTPropAdd_ReasonString ( MQTTPropBuilder_t * pPropertyBuilder , c
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_ReasonString`](../net.lm2#L24053):**
+**Call shape [`MQTTPropAdd_ReasonString`](../net.lm2#L28084):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_ReasonString(input_pPropertyBuilder input_pReasonString input_reasonStringLength input_pOptionalMqttPacketType)
@@ -258,9 +274,11 @@ Source: [core_mqtt_serializer.h:2457](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `receiveMax` | `c.uint16_t` | [in] The maximum number of QoS 1 and QoS 2 messages allowed to be received simultaneously. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `receiveMax` | `uint16_t` | [in] The maximum number of QoS 1 and QoS 2 messages allowed to be received simultaneously. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_ReceiveMax ( MQTTPropBuilder_t * pPropertyBuilder , uint16_t receiveMax , const uint8_t * pOptionalMqttPacketType )
@@ -270,7 +288,7 @@ MQTTStatus_t MQTTPropAdd_ReceiveMax ( MQTTPropBuilder_t * pPropertyBuilder , uin
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_ReceiveMax`](../net.lm2#L24116):**
+**Call shape [`MQTTPropAdd_ReceiveMax`](../net.lm2#L28214):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_ReceiveMax(input_pPropertyBuilder input_receiveMax input_pOptionalMqttPacketType)
@@ -288,9 +306,11 @@ Source: [core_mqtt_serializer.h:2139](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `requestProblemInfo` | `c.bool` | [in] Boolean indicating whether problem information is requested. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `requestProblemInfo` | `native_bool` | [in] Boolean indicating whether problem information is requested. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_RequestProbInfo ( MQTTPropBuilder_t * pPropertyBuilder , bool requestProblemInfo , const uint8_t * pOptionalMqttPacketType )
@@ -300,7 +320,7 @@ MQTTStatus_t MQTTPropAdd_RequestProbInfo ( MQTTPropBuilder_t * pPropertyBuilder 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_RequestProbInfo`](../net.lm2#L23974):**
+**Call shape [`MQTTPropAdd_RequestProbInfo`](../net.lm2#L28151):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_RequestProbInfo(input_pPropertyBuilder input_requestProblemInfo input_pOptionalMqttPacketType)
@@ -318,9 +338,11 @@ Source: [core_mqtt_serializer.h:2227](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `requestResponseInfo` | `c.bool` | [in] Boolean indicating whether response information is requested. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `requestResponseInfo` | `native_bool` | [in] Boolean indicating whether response information is requested. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_RequestRespInfo ( MQTTPropBuilder_t * pPropertyBuilder , bool requestResponseInfo , const uint8_t * pOptionalMqttPacketType )
@@ -330,7 +352,7 @@ MQTTStatus_t MQTTPropAdd_RequestRespInfo ( MQTTPropBuilder_t * pPropertyBuilder 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_RequestRespInfo`](../net.lm2#L23988):**
+**Call shape [`MQTTPropAdd_RequestRespInfo`](../net.lm2#L28166):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_RequestRespInfo(input_pPropertyBuilder input_requestResponseInfo input_pOptionalMqttPacketType)
@@ -348,10 +370,12 @@ Source: [core_mqtt_serializer.h:2205](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `responseTopic` | `c.lmx_control_extra_coremqtt_readonly_char_15bedc8856` | [in] Pointer to the response topic string. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `responseTopic` | `const_char_ptr` | [in] Pointer to the response topic string. |
 | `responseTopicLength` | `size_t` | [in] Length of the response topic string (must be less than 65536). |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_ResponseTopic ( MQTTPropBuilder_t * pPropertyBuilder , const char * responseTopic , size_t responseTopicLength , const uint8_t * pOptionalMqttPacketType )
@@ -361,7 +385,7 @@ MQTTStatus_t MQTTPropAdd_ResponseTopic ( MQTTPropBuilder_t * pPropertyBuilder , 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_ResponseTopic`](../net.lm2#L24069):**
+**Call shape [`MQTTPropAdd_ResponseTopic`](../net.lm2#L28101):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_ResponseTopic(input_pPropertyBuilder input_responseTopic input_responseTopicLength input_pOptionalMqttPacketType)
@@ -379,9 +403,11 @@ Source: [core_mqtt_serializer.h:2386](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `sessionExpiry` | `c.uint32_t` | [in] The Session Expiry Interval in seconds. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for validation. Can be NULL to skip packet type validation. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `sessionExpiry` | `uint32_t` | [in] The Session Expiry Interval in seconds. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for validation. Can be NULL to skip packet type validation. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_SessionExpiry ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t sessionExpiry , const uint8_t * pOptionalMqttPacketType )
@@ -391,7 +417,7 @@ MQTTStatus_t MQTTPropAdd_SessionExpiry ( MQTTPropBuilder_t * pPropertyBuilder , 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_SessionExpiry`](../net.lm2#L24187):**
+**Call shape [`MQTTPropAdd_SessionExpiry`](../net.lm2#L28290):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_SessionExpiry(input_pPropertyBuilder input_sessionExpiry input_pOptionalMqttPacketType)
@@ -409,9 +435,11 @@ Source: [core_mqtt_serializer.h:2116](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure where the Subscription Identifier will be added. Must not be NULL. |
-| `subscriptionId` | `c.uint32_t` | [in] The Subscription Identifier value to be added. Must be greater than 0. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure where the Subscription Identifier will be added. Must not be NULL. |
+| `subscriptionId` | `uint32_t` | [in] The Subscription Identifier value to be added. Must be greater than 0. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_SubscriptionId ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t subscriptionId , const uint8_t * pOptionalMqttPacketType )
@@ -421,7 +449,7 @@ MQTTStatus_t MQTTPropAdd_SubscriptionId ( MQTTPropBuilder_t * pPropertyBuilder ,
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_SubscriptionId`](../net.lm2#L24201):**
+**Call shape [`MQTTPropAdd_SubscriptionId`](../net.lm2#L28306):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_SubscriptionId(input_pPropertyBuilder input_subscriptionId input_pOptionalMqttPacketType)
@@ -439,9 +467,11 @@ Source: [core_mqtt_serializer.h:2073](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `topicAlias` | `c.uint16_t` | [in] The topic alias value. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `topicAlias` | `uint16_t` | [in] The topic alias value. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_TopicAlias ( MQTTPropBuilder_t * pPropertyBuilder , uint16_t topicAlias , const uint8_t * pOptionalMqttPacketType )
@@ -451,7 +481,7 @@ MQTTStatus_t MQTTPropAdd_TopicAlias ( MQTTPropBuilder_t * pPropertyBuilder , uin
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_TopicAlias`](../net.lm2#L24144):**
+**Call shape [`MQTTPropAdd_TopicAlias`](../net.lm2#L28244):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_TopicAlias(input_pPropertyBuilder input_topicAlias input_pOptionalMqttPacketType)
@@ -469,9 +499,11 @@ Source: [core_mqtt_serializer.h:2363](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `topicAliasMax` | `c.uint16_t` | [in] The maximum value of topic alias accepted by the client. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `topicAliasMax` | `uint16_t` | [in] The maximum value of topic alias accepted by the client. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_TopicAliasMax ( MQTTPropBuilder_t * pPropertyBuilder , uint16_t topicAliasMax , const uint8_t * pOptionalMqttPacketType )
@@ -481,7 +513,7 @@ MQTTStatus_t MQTTPropAdd_TopicAliasMax ( MQTTPropBuilder_t * pPropertyBuilder , 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_TopicAliasMax`](../net.lm2#L24130):**
+**Call shape [`MQTTPropAdd_TopicAliasMax`](../net.lm2#L28229):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_TopicAliasMax(input_pPropertyBuilder input_topicAliasMax input_pOptionalMqttPacketType)
@@ -499,9 +531,11 @@ Source: [core_mqtt_serializer.h:2183](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `userProperty` | `c.lmx_control_extra_coremqtt_readonly_MQTTUserProperty_t_5cfa93a117` | [in] The User Property to be added. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `userProperty` | `@const_MQTTUserProperty_t` | [in] The User Property to be added. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_UserProp ( MQTTPropBuilder_t * pPropertyBuilder , const MQTTUserProperty_t * userProperty , const uint8_t * pOptionalMqttPacketType )
@@ -511,7 +545,7 @@ MQTTStatus_t MQTTPropAdd_UserProp ( MQTTPropBuilder_t * pPropertyBuilder , const
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_UserProp`](../net.lm2#L24084):**
+**Call shape [`MQTTPropAdd_UserProp`](../net.lm2#L28182):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_UserProp(input_pPropertyBuilder input_userProperty input_pOptionalMqttPacketType)
@@ -529,9 +563,11 @@ Source: [core_mqtt_serializer.h:2095](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
-| `willDelayInterval` | `c.uint32_t` | [in] Will Delay Interval in seconds. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer to the property builder structure. |
+| `willDelayInterval` | `uint32_t` | [in] Will Delay Interval in seconds. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Optional MQTT packet type for which the property is being added. The function will check whether the given property can be added to the packet type if it is provided. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_WillDelayInterval ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t willDelayInterval , const uint8_t * pOptionalMqttPacketType )
@@ -541,7 +577,7 @@ MQTTStatus_t MQTTPropAdd_WillDelayInterval ( MQTTPropBuilder_t * pPropertyBuilde
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropAdd_WillDelayInterval`](../net.lm2#L24215):**
+**Call shape [`MQTTPropAdd_WillDelayInterval`](../net.lm2#L28321):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_WillDelayInterval(input_pPropertyBuilder input_willDelayInterval input_pOptionalMqttPacketType)
@@ -559,10 +595,12 @@ Source: [core_mqtt_serializer.h:2341](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pClientId` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Pointer to store the assigned client identifier string. |
+| `pClientId` | `const_char_ptr_ptr` | [out] Pointer to store the assigned client identifier string. |
 | `pClientIdLength` | `@size_t` | [out] Pointer to store the client identifier length. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_AssignedClientId ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pClientId , size_t * pClientIdLength )
@@ -572,7 +610,7 @@ MQTTStatus_t MQTTPropGet_AssignedClientId ( const MQTTPropBuilder_t * pPropertyB
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_AssignedClientId`](../net.lm2#L23240):**
+**Call shape [`MQTTPropGet_AssignedClientId`](../net.lm2#L28740):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_AssignedClientId(input_pPropertyBuilder input_currentIndex input_pClientId input_pClientIdLength)
@@ -590,10 +628,12 @@ Source: [core_mqtt_serializer.h:2721](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pAuthData` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Pointer to store the authentication data. |
+| `pAuthData` | `const_char_ptr_ptr` | [out] Pointer to store the authentication data. |
 | `pAuthDataLen` | `@size_t` | [out] Pointer to store the authentication data length. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_AuthData ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pAuthData , size_t * pAuthDataLen )
@@ -603,7 +643,7 @@ MQTTStatus_t MQTTPropGet_AuthData ( const MQTTPropBuilder_t * pPropertyBuilder ,
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_AuthData`](../net.lm2#L23208):**
+**Call shape [`MQTTPropGet_AuthData`](../net.lm2#L28706):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_AuthData(input_pPropertyBuilder input_currentIndex input_pAuthData input_pAuthDataLen)
@@ -621,10 +661,12 @@ Source: [core_mqtt_serializer.h:2891](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pAuthMethod` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Pointer to store the authentication method string. |
+| `pAuthMethod` | `const_char_ptr_ptr` | [out] Pointer to store the authentication method string. |
 | `pAuthMethodLen` | `@size_t` | [out] Pointer to store the authentication method length. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_AuthMethod ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pAuthMethod , size_t * pAuthMethodLen )
@@ -634,7 +676,7 @@ MQTTStatus_t MQTTPropGet_AuthMethod ( const MQTTPropBuilder_t * pPropertyBuilder
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_AuthMethod`](../net.lm2#L23224):**
+**Call shape [`MQTTPropGet_AuthMethod`](../net.lm2#L28723):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_AuthMethod(input_pPropertyBuilder input_currentIndex input_pAuthMethod input_pAuthMethodLen)
@@ -652,10 +694,12 @@ Source: [core_mqtt_serializer.h:2873](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer to the property builder containing the properties. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer to the property builder containing the properties. |
 | `currentIndex` | `@size_t` | [in,out] Pointer to the current index in the property buffer. Updated to point past the property on success. |
-| `pContentType` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Pointer to store the extracted Content Type string. |
+| `pContentType` | `const_char_ptr_ptr` | [out] Pointer to store the extracted Content Type string. |
 | `pContentTypeLength` | `@size_t` | [out] Pointer to store the length of the Content Type string. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_ContentType ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pContentType , size_t * pContentTypeLength )
@@ -665,7 +709,7 @@ MQTTStatus_t MQTTPropGet_ContentType ( const MQTTPropBuilder_t * pPropertyBuilde
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_ContentType`](../net.lm2#L23256):**
+**Call shape [`MQTTPropGet_ContentType`](../net.lm2#L28757):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_ContentType(input_pPropertyBuilder input_currentIndex input_pContentType input_pContentTypeLength)
@@ -683,10 +727,12 @@ Source: [core_mqtt_serializer.h:3014](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pCorrelationData` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Pointer to store the correlation data. |
+| `pCorrelationData` | `const_char_ptr_ptr` | [out] Pointer to store the correlation data. |
 | `pCorrelationDataLength` | `@size_t` | [out] Pointer to store the correlation data length. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_CorrelationData ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pCorrelationData , size_t * pCorrelationDataLength )
@@ -696,7 +742,7 @@ MQTTStatus_t MQTTPropGet_CorrelationData ( const MQTTPropBuilder_t * pPropertyBu
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_CorrelationData`](../net.lm2#L23272):**
+**Call shape [`MQTTPropGet_CorrelationData`](../net.lm2#L28774):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_CorrelationData(input_pPropertyBuilder input_currentIndex input_pCorrelationData input_pCorrelationDataLength)
@@ -714,9 +760,11 @@ Source: [core_mqtt_serializer.h:2975](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pMaxPacketSize` | `@c.uint32_t` | [out] Pointer to store the maximum packet size in bytes. |
+| `pMaxPacketSize` | `@uint32_t` | [out] Pointer to store the maximum packet size in bytes. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_MaxPacketSize ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pMaxPacketSize )
@@ -726,7 +774,7 @@ MQTTStatus_t MQTTPropGet_MaxPacketSize ( const MQTTPropBuilder_t * pPropertyBuil
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_MaxPacketSize`](../net.lm2#L23115):**
+**Call shape [`MQTTPropGet_MaxPacketSize`](../net.lm2#L28935):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_MaxPacketSize(input_pPropertyBuilder input_currentIndex input_pMaxPacketSize)
@@ -744,9 +792,11 @@ Source: [core_mqtt_serializer.h:2704](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pMaxQos` | `@c.uint8_t` | [out] Pointer to store the maximum QoS level (0, 1, or 2). |
+| `pMaxQos` | `@uint8_t` | [out] Pointer to store the maximum QoS level (0, 1, or 2). |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_MaxQos ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pMaxQos )
@@ -756,7 +806,7 @@ MQTTStatus_t MQTTPropGet_MaxQos ( const MQTTPropBuilder_t * pPropertyBuilder , s
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_MaxQos`](../net.lm2#L23425):**
+**Call shape [`MQTTPropGet_MaxQos`](../net.lm2#L28996):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_MaxQos(input_pPropertyBuilder input_currentIndex input_pMaxQos)
@@ -774,9 +824,11 @@ Source: [core_mqtt_serializer.h:2672](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pMessageExpiry` | `@c.uint32_t` | [out] Pointer to store the message expiry interval in seconds. |
+| `pMessageExpiry` | `@uint32_t` | [out] Pointer to store the message expiry interval in seconds. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_MessageExpiryInterval ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pMessageExpiry )
@@ -786,7 +838,7 @@ MQTTStatus_t MQTTPropGet_MessageExpiryInterval ( const MQTTPropBuilder_t * pProp
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_MessageExpiryInterval`](../net.lm2#L23129):**
+**Call shape [`MQTTPropGet_MessageExpiryInterval`](../net.lm2#L28950):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_MessageExpiryInterval(input_pPropertyBuilder input_currentIndex input_pMessageExpiry)
@@ -804,9 +856,11 @@ Source: [core_mqtt_serializer.h:2924](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pPayloadFormat` | `@c.uint8_t` | [out] Pointer to store the payload format indicator (0=unspecified, 1=UTF-8). |
+| `pPayloadFormat` | `@uint8_t` | [out] Pointer to store the payload format indicator (0=unspecified, 1=UTF-8). |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_PayloadFormatIndicator ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pPayloadFormat )
@@ -816,7 +870,7 @@ MQTTStatus_t MQTTPropGet_PayloadFormatIndicator ( const MQTTPropBuilder_t * pPro
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_PayloadFormatIndicator`](../net.lm2#L23439):**
+**Call shape [`MQTTPropGet_PayloadFormatIndicator`](../net.lm2#L29011):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_PayloadFormatIndicator(input_pPropertyBuilder input_currentIndex input_pPayloadFormat)
@@ -834,10 +888,12 @@ Source: [core_mqtt_serializer.h:2908](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pReasonString` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Pointer to store the reason string. |
+| `pReasonString` | `const_char_ptr_ptr` | [out] Pointer to store the reason string. |
 | `pReasonStringLength` | `@size_t` | [out] Pointer to store the reason string length. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_ReasonString ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pReasonString , size_t * pReasonStringLength )
@@ -847,7 +903,7 @@ MQTTStatus_t MQTTPropGet_ReasonString ( const MQTTPropBuilder_t * pPropertyBuild
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_ReasonString`](../net.lm2#L23288):**
+**Call shape [`MQTTPropGet_ReasonString`](../net.lm2#L28791):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_ReasonString(input_pPropertyBuilder input_currentIndex input_pReasonString input_pReasonStringLength)
@@ -865,9 +921,11 @@ Source: [core_mqtt_serializer.h:2755](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pReceiveMax` | `@c.uint16_t` | [out] Pointer to store the receive maximum value. |
+| `pReceiveMax` | `@uint16_t` | [out] Pointer to store the receive maximum value. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_ReceiveMax ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pReceiveMax )
@@ -877,7 +935,7 @@ MQTTStatus_t MQTTPropGet_ReceiveMax ( const MQTTPropBuilder_t * pPropertyBuilder
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_ReceiveMax`](../net.lm2#L23368):**
+**Call shape [`MQTTPropGet_ReceiveMax`](../net.lm2#L28874):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_ReceiveMax(input_pPropertyBuilder input_currentIndex input_pReceiveMax)
@@ -895,10 +953,12 @@ Source: [core_mqtt_serializer.h:2656](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pResponseInfo` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Pointer to store the response information string. |
+| `pResponseInfo` | `const_char_ptr_ptr` | [out] Pointer to store the response information string. |
 | `pResponseInfoLength` | `@size_t` | [out] Pointer to store the response information length. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_ResponseInfo ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pResponseInfo , size_t * pResponseInfoLength )
@@ -908,7 +968,7 @@ MQTTStatus_t MQTTPropGet_ResponseInfo ( const MQTTPropBuilder_t * pPropertyBuild
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_ResponseInfo`](../net.lm2#L23304):**
+**Call shape [`MQTTPropGet_ResponseInfo`](../net.lm2#L28808):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_ResponseInfo(input_pPropertyBuilder input_currentIndex input_pResponseInfo input_pResponseInfoLength)
@@ -926,10 +986,12 @@ Source: [core_mqtt_serializer.h:2837](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pResponseTopic` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Pointer to store the response topic string. |
+| `pResponseTopic` | `const_char_ptr_ptr` | [out] Pointer to store the response topic string. |
 | `pResponseTopicLength` | `@size_t` | [out] Pointer to store the response topic length. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_ResponseTopic ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pResponseTopic , size_t * pResponseTopicLength )
@@ -939,7 +1001,7 @@ MQTTStatus_t MQTTPropGet_ResponseTopic ( const MQTTPropBuilder_t * pPropertyBuil
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_ResponseTopic`](../net.lm2#L23320):**
+**Call shape [`MQTTPropGet_ResponseTopic`](../net.lm2#L28825):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_ResponseTopic(input_pPropertyBuilder input_currentIndex input_pResponseTopic input_pResponseTopicLength)
@@ -957,9 +1019,11 @@ Source: [core_mqtt_serializer.h:2957](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pRetainAvailable` | `@c.uint8_t` | [out] Pointer to store the retain available flag (0 or 1). |
+| `pRetainAvailable` | `@uint8_t` | [out] Pointer to store the retain available flag (0 or 1). |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_RetainAvailable ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pRetainAvailable )
@@ -969,7 +1033,7 @@ MQTTStatus_t MQTTPropGet_RetainAvailable ( const MQTTPropBuilder_t * pPropertyBu
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_RetainAvailable`](../net.lm2#L23453):**
+**Call shape [`MQTTPropGet_RetainAvailable`](../net.lm2#L29026):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_RetainAvailable(input_pPropertyBuilder input_currentIndex input_pRetainAvailable)
@@ -987,9 +1051,11 @@ Source: [core_mqtt_serializer.h:2688](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pServerKeepAlive` | `@c.uint16_t` | [out] Pointer to store the server keep alive interval in seconds. |
+| `pServerKeepAlive` | `@uint16_t` | [out] Pointer to store the server keep alive interval in seconds. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_ServerKeepAlive ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pServerKeepAlive )
@@ -999,7 +1065,7 @@ MQTTStatus_t MQTTPropGet_ServerKeepAlive ( const MQTTPropBuilder_t * pPropertyBu
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_ServerKeepAlive`](../net.lm2#L23382):**
+**Call shape [`MQTTPropGet_ServerKeepAlive`](../net.lm2#L28889):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_ServerKeepAlive(input_pPropertyBuilder input_currentIndex input_pServerKeepAlive)
@@ -1017,10 +1083,12 @@ Source: [core_mqtt_serializer.h:2820](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pServerRef` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Pointer to store the server reference string. |
+| `pServerRef` | `const_char_ptr_ptr` | [out] Pointer to store the server reference string. |
 | `pServerRefLength` | `@size_t` | [out] Pointer to store the server reference length. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_ServerRef ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pServerRef , size_t * pServerRefLength )
@@ -1030,7 +1098,7 @@ MQTTStatus_t MQTTPropGet_ServerRef ( const MQTTPropBuilder_t * pPropertyBuilder 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_ServerRef`](../net.lm2#L23336):**
+**Call shape [`MQTTPropGet_ServerRef`](../net.lm2#L28842):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_ServerRef(input_pPropertyBuilder input_currentIndex input_pServerRef input_pServerRefLength)
@@ -1048,9 +1116,11 @@ Source: [core_mqtt_serializer.h:2855](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pSessionExpiry` | `@c.uint32_t` | [out] Pointer to store the session expiry interval in seconds. |
+| `pSessionExpiry` | `@uint32_t` | [out] Pointer to store the session expiry interval in seconds. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_SessionExpiry ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pSessionExpiry )
@@ -1060,7 +1130,7 @@ MQTTStatus_t MQTTPropGet_SessionExpiry ( const MQTTPropBuilder_t * pPropertyBuil
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_SessionExpiry`](../net.lm2#L23143):**
+**Call shape [`MQTTPropGet_SessionExpiry`](../net.lm2#L28965):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_SessionExpiry(input_pPropertyBuilder input_currentIndex input_pSessionExpiry)
@@ -1078,9 +1148,11 @@ Source: [core_mqtt_serializer.h:2640](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pSharedSubAvailable` | `@c.uint8_t` | [out] Pointer to store the shared subscription available flag (0 or 1). |
+| `pSharedSubAvailable` | `@uint8_t` | [out] Pointer to store the shared subscription available flag (0 or 1). |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_SharedSubAvailable ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pSharedSubAvailable )
@@ -1090,7 +1162,7 @@ MQTTStatus_t MQTTPropGet_SharedSubAvailable ( const MQTTPropBuilder_t * pPropert
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_SharedSubAvailable`](../net.lm2#L23467):**
+**Call shape [`MQTTPropGet_SharedSubAvailable`](../net.lm2#L29041):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_SharedSubAvailable(input_pPropertyBuilder input_currentIndex input_pSharedSubAvailable)
@@ -1108,9 +1180,11 @@ Source: [core_mqtt_serializer.h:2804](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pSubsIdAvailable` | `@c.uint8_t` | [out] Pointer to store the subscription identifier available flag (0 or 1). |
+| `pSubsIdAvailable` | `@uint8_t` | [out] Pointer to store the subscription identifier available flag (0 or 1). |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_SubsIdAvailable ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pSubsIdAvailable )
@@ -1120,7 +1194,7 @@ MQTTStatus_t MQTTPropGet_SubsIdAvailable ( const MQTTPropBuilder_t * pPropertyBu
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_SubsIdAvailable`](../net.lm2#L23481):**
+**Call shape [`MQTTPropGet_SubsIdAvailable`](../net.lm2#L29056):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_SubsIdAvailable(input_pPropertyBuilder input_currentIndex input_pSubsIdAvailable)
@@ -1138,9 +1212,11 @@ Source: [core_mqtt_serializer.h:2788](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pSubscriptionId` | `@c.uint32_t` | [out] Pointer to store the subscription identifier (variable byte integer). |
+| `pSubscriptionId` | `@uint32_t` | [out] Pointer to store the subscription identifier (variable byte integer). |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_SubscriptionId ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pSubscriptionId )
@@ -1150,7 +1226,7 @@ MQTTStatus_t MQTTPropGet_SubscriptionId ( const MQTTPropBuilder_t * pPropertyBui
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_SubscriptionId`](../net.lm2#L23157):**
+**Call shape [`MQTTPropGet_SubscriptionId`](../net.lm2#L28980):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_SubscriptionId(input_pPropertyBuilder input_currentIndex input_pSubscriptionId)
@@ -1168,9 +1244,11 @@ Source: [core_mqtt_serializer.h:2992](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pTopicAlias` | `@c.uint16_t` | [out] Pointer to store the topic alias value. |
+| `pTopicAlias` | `@uint16_t` | [out] Pointer to store the topic alias value. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_TopicAlias ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pTopicAlias )
@@ -1180,7 +1258,7 @@ MQTTStatus_t MQTTPropGet_TopicAlias ( const MQTTPropBuilder_t * pPropertyBuilder
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_TopicAlias`](../net.lm2#L23410):**
+**Call shape [`MQTTPropGet_TopicAlias`](../net.lm2#L28919):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_TopicAlias(input_pPropertyBuilder input_currentIndex input_pTopicAlias)
@@ -1198,9 +1276,11 @@ Source: [core_mqtt_serializer.h:2940](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pTopicAliasMax` | `@c.uint16_t` | [out] Pointer to store the topic alias maximum value. |
+| `pTopicAliasMax` | `@uint16_t` | [out] Pointer to store the topic alias maximum value. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_TopicAliasMax ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pTopicAliasMax )
@@ -1210,7 +1290,7 @@ MQTTStatus_t MQTTPropGet_TopicAliasMax ( const MQTTPropBuilder_t * pPropertyBuil
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_TopicAliasMax`](../net.lm2#L23396):**
+**Call shape [`MQTTPropGet_TopicAliasMax`](../net.lm2#L28904):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_TopicAliasMax(input_pPropertyBuilder input_currentIndex input_pTopicAliasMax)
@@ -1228,9 +1308,11 @@ Source: [core_mqtt_serializer.h:2738](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pUserProperty` | `@c.MQTTUserProperty_t` | [out] Pointer to store the user property key-value pair. |
+| `pUserProperty` | `@MQTTUserProperty_t` | [out] Pointer to store the user property key-value pair. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_UserProp ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , MQTTUserProperty_t * pUserProperty )
@@ -1240,7 +1322,7 @@ MQTTStatus_t MQTTPropGet_UserProp ( const MQTTPropBuilder_t * pPropertyBuilder ,
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_UserProp`](../net.lm2#L23172):**
+**Call shape [`MQTTPropGet_UserProp`](../net.lm2#L28858):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_UserProp(input_pPropertyBuilder input_currentIndex input_pUserProperty)
@@ -1258,9 +1340,11 @@ Source: [core_mqtt_serializer.h:2624](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder to get property from. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder to get property from. |
 | `currentIndex` | `@size_t` | [in,out] Current index in the property builder buffer. Updated to next property on success. |
-| `pWildcardAvailable` | `@c.uint8_t` | [out] Pointer to store the wildcard subscription available flag (0 or 1). |
+| `pWildcardAvailable` | `@uint8_t` | [out] Pointer to store the wildcard subscription available flag (0 or 1). |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_WildcardId ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pWildcardAvailable )
@@ -1270,7 +1354,7 @@ MQTTStatus_t MQTTPropGet_WildcardId ( const MQTTPropBuilder_t * pPropertyBuilder
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropGet_WildcardId`](../net.lm2#L23495):**
+**Call shape [`MQTTPropGet_WildcardId`](../net.lm2#L29071):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_WildcardId(input_pPropertyBuilder input_currentIndex input_pWildcardAvailable)
@@ -1288,9 +1372,11 @@ Source: [core_mqtt_serializer.h:2772](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Property builder to initialize. |
-| `buffer` | `@c.uint8_t` | [in] Buffer to store the properties. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Property builder to initialize. |
+| `buffer` | `@uint8_t` | [in] Buffer to store the properties. |
 | `length` | `size_t` | [in] Length of the buffer. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropertyBuilder_Init ( MQTTPropBuilder_t * pPropertyBuilder , uint8_t * buffer , size_t length )
@@ -1300,7 +1386,7 @@ MQTTStatus_t MQTTPropertyBuilder_Init ( MQTTPropBuilder_t * pPropertyBuilder , u
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTTPropertyBuilder_Init`](../net.lm2#L24230):**
+**Call shape [`MQTTPropertyBuilder_Init`](../net.lm2#L28197):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropertyBuilder_Init(input_pPropertyBuilder input_buffer input_length)
@@ -1318,9 +1404,11 @@ Source: [core_mqtt_serializer.h:1996](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packetType` | `c.MQTTPubAckType_t` | [in] PUBACK, PUBREC, PUBREL, or PUBCOMP. |
-| `opType` | `c.MQTTStateOperation_t` | [in] Send or Receive. |
-| `qos` | `c.MQTTQoS_t` | [in] 1 or 2. |
+| `packetType` | `MQTTPubAckType_t` | [in] PUBACK, PUBREC, PUBREL, or PUBCOMP. |
+| `opType` | `MQTTStateOperation_t` | [in] Send or Receive. |
+| `qos` | `MQTTQoS_t` | [in] 1 or 2. |
+
+**LMX result type:** `MQTTPublishState_t`.
 
 ```c
 MQTTPublishState_t MQTT_CalculateStateAck ( MQTTPubAckType_t packetType , MQTTStateOperation_t opType , MQTTQoS_t qos )
@@ -1330,7 +1418,7 @@ DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `MQTTPublishState_t`.
 
-**Call shape [`MQTT_CalculateStateAck`](../net.lm2#L22772):**
+**Call shape [`MQTT_CalculateStateAck`](../net.lm2#L27774):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_CalculateStateAck(input_packetType input_opType input_qos)
@@ -1348,8 +1436,10 @@ Source: [core_mqtt_state.h:158](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opType` | `c.MQTTStateOperation_t` | [in] Send or Receive. |
-| `qos` | `c.MQTTQoS_t` | [in] 0, 1, or 2. |
+| `opType` | `MQTTStateOperation_t` | [in] Send or Receive. |
+| `qos` | `MQTTQoS_t` | [in] 0, 1, or 2. |
+
+**LMX result type:** `MQTTPublishState_t`.
 
 ```c
 MQTTPublishState_t MQTT_CalculateStatePublish ( MQTTStateOperation_t opType , MQTTQoS_t qos )
@@ -1359,7 +1449,7 @@ DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `MQTTPublishState_t`.
 
-**Call shape [`MQTT_CalculateStatePublish`](../net.lm2#L22785):**
+**Call shape [`MQTT_CalculateStatePublish`](../net.lm2#L27787):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_CalculateStatePublish(input_opType input_qos)
@@ -1377,8 +1467,10 @@ Source: [core_mqtt_state.h:96](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3ea
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Initialized MQTT context. |
-| `packetId` | `c.uint16_t` | [in] packet ID corresponding to the outstanding publish. |
+| `pContext` | `@const_MQTTContext_t` | [in] Initialized MQTT context. |
+| `packetId` | `uint16_t` | [in] packet ID corresponding to the outstanding publish. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_CancelCallback ( const MQTTContext_t * pContext , uint16_t packetId )
@@ -1388,7 +1480,7 @@ MQTTStatus_t MQTT_CancelCallback ( const MQTTContext_t * pContext , uint16_t pac
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_CancelCallback`](../net.lm2#L22934):**
+**Call shape [`MQTT_CancelCallback`](../net.lm2#L28404):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_CancelCallback(input_pContext input_packetId)
@@ -1406,7 +1498,9 @@ Source: [core_mqtt.h:1076](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Initialized MQTT context. |
+| `pContext` | `@const_MQTTContext_t` | [in] Initialized MQTT context. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_CheckConnectStatus ( const MQTTContext_t * pContext )
@@ -1416,7 +1510,7 @@ MQTTStatus_t MQTT_CheckConnectStatus ( const MQTTContext_t * pContext )
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_CheckConnectStatus`](../net.lm2#L22710):**
+**Call shape [`MQTT_CheckConnectStatus`](../net.lm2#L29420):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_CheckConnectStatus(input_pContext)
@@ -1434,13 +1528,15 @@ Source: [core_mqtt.h:735](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Initialized MQTT context. |
-| `pConnectInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTConnectInfo_t_dcccc6f2ec` | [in] MQTT CONNECT packet information. |
-| `pWillInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] Last Will and Testament. Pass NULL if Last Will and Testament is not used. |
-| `timeoutMs` | `c.uint32_t` | [in] Maximum time in milliseconds to wait for a CONNACK packet. A zero timeout makes use of the retries for receiving CONNACK as configured with #MQTT_MAX_CONNACK_RECEIVE_RETRY_COUNT. |
-| `pSessionPresent` | `@c.bool` | [out] This value will be set to true if a previous session was present; otherwise it will be set to false. It is only relevant if not establishing a clean session. |
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [in] Properties to be sent in the outgoing packet. |
-| `pWillPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Will Properties to be sent in the outgoing packet. |
+| `pContext` | `@MQTTContext_t` | [in] Initialized MQTT context. |
+| `pConnectInfo` | `@const_MQTTConnectInfo_t` | [in] MQTT CONNECT packet information. |
+| `pWillInfo` | `@const_MQTTPublishInfo_t` | [in] Last Will and Testament. Pass NULL if Last Will and Testament is not used. |
+| `timeoutMs` | `uint32_t` | [in] Maximum time in milliseconds to wait for a CONNACK packet. A zero timeout makes use of the retries for receiving CONNACK as configured with #MQTT_MAX_CONNACK_RECEIVE_RETRY_COUNT. |
+| `pSessionPresent` | `@native_bool` | [out] This value will be set to true if a previous session was present; otherwise it will be set to false. It is only relevant if not establishing a clean session. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [in] Properties to be sent in the outgoing packet. |
+| `pWillPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Will Properties to be sent in the outgoing packet. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_Connect ( MQTTContext_t * pContext , const MQTTConnectInfo_t * pConnectInfo , const MQTTPublishInfo_t * pWillInfo , uint32_t timeoutMs , bool * pSessionPresent , MQTTPropBuilder_t * pPropertyBuilder , const MQTTPropBuilder_t * pWillPropertyBuilder )
@@ -1450,7 +1546,7 @@ MQTTStatus_t MQTT_Connect ( MQTTContext_t * pContext , const MQTTConnectInfo_t *
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_Connect`](../net.lm2#L23842):**
+**Call shape [`MQTT_Connect`](../net.lm2#L27929):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Connect(input_pContext input_pConnectInfo input_pWillInfo input_timeoutMs input_pSessionPresent input_pPropertyBuilder input_pWillPropertyBuilder)
@@ -1468,11 +1564,13 @@ Source: [core_mqtt.h:897](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pIncomingPacket` | `c.lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311` | [in] #MQTTPacketInfo_t containing the buffer. |
-| `pPacketId` | `@c.uint16_t` | [out] The packet ID obtained from the buffer. |
-| `pReasonCode` | `@c.MQTTReasonCodeInfo_t` | [out] Struct to store reason code(s) from the acknowledgment packet. Contains the success/failure status of the corresponding request. |
-| `pPropBuffer` | `@c.MQTTPropBuilder_t` | [out] Struct to store the deserialized acknowledgment properties. Will contain any MQTT v5.0 properties included in the ack packet. |
-| `pConnectProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTConnectionProperties_t_3b69f39fed` | [in] Struct to store the deserialized connect/connack properties. |
+| `pIncomingPacket` | `@const_MQTTPacketInfo_t` | [in] #MQTTPacketInfo_t containing the buffer. |
+| `pPacketId` | `@uint16_t` | [out] The packet ID obtained from the buffer. |
+| `pReasonCode` | `@MQTTReasonCodeInfo_t` | [out] Struct to store reason code(s) from the acknowledgment packet. Contains the success/failure status of the corresponding request. |
+| `pPropBuffer` | `@MQTTPropBuilder_t` | [out] Struct to store the deserialized acknowledgment properties. Will contain any MQTT v5.0 properties included in the ack packet. |
+| `pConnectProperties` | `@const_MQTTConnectionProperties_t` | [in] Struct to store the deserialized connect/connack properties. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_DeserializeAck ( const MQTTPacketInfo_t * pIncomingPacket , uint16_t * pPacketId , MQTTReasonCodeInfo_t * pReasonCode , MQTTPropBuilder_t * pPropBuffer , const MQTTConnectionProperties_t * pConnectProperties )
@@ -1482,7 +1580,7 @@ MQTTStatus_t MQTT_DeserializeAck ( const MQTTPacketInfo_t * pIncomingPacket , ui
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_DeserializeAck`](../net.lm2#L23066):**
+**Call shape [`MQTT_DeserializeAck`](../net.lm2#L28583):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_DeserializeAck(input_pIncomingPacket input_pPacketId input_pReasonCode input_pPropBuffer input_pConnectProperties)
@@ -1500,10 +1598,12 @@ Source: [core_mqtt_serializer.h:1837](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pIncomingPacket` | `c.lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311` | [in] #MQTTPacketInfo_t containing the buffer. |
-| `pSessionPresent` | `@c.bool` | [out] Boolean flag from a CONNACK indicating present session. |
-| `pPropBuffer` | `@c.MQTTPropBuilder_t` | [out] Struct to store the deserialized acknowledgment properties. Will contain any MQTT v5.0 properties included in the ack packet. |
-| `pConnectProperties` | `@c.MQTTConnectionProperties_t` | [in,out] Struct to store the deserialized connect/connack properties. This parameter cannot be NULL. |
+| `pIncomingPacket` | `@const_MQTTPacketInfo_t` | [in] #MQTTPacketInfo_t containing the buffer. |
+| `pSessionPresent` | `@native_bool` | [out] Boolean flag from a CONNACK indicating present session. |
+| `pPropBuffer` | `@MQTTPropBuilder_t` | [out] Struct to store the deserialized acknowledgment properties. Will contain any MQTT v5.0 properties included in the ack packet. |
+| `pConnectProperties` | `@MQTTConnectionProperties_t` | [in,out] Struct to store the deserialized connect/connack properties. This parameter cannot be NULL. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_DeserializeConnAck ( const MQTTPacketInfo_t * pIncomingPacket , bool * pSessionPresent , MQTTPropBuilder_t * pPropBuffer , MQTTConnectionProperties_t * pConnectProperties )
@@ -1513,7 +1613,7 @@ MQTTStatus_t MQTT_DeserializeConnAck ( const MQTTPacketInfo_t * pIncomingPacket 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_DeserializeConnAck`](../net.lm2#L23083):**
+**Call shape [`MQTT_DeserializeConnAck`](../net.lm2#L28507):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_DeserializeConnAck(input_pIncomingPacket input_pSessionPresent input_pPropBuffer input_pConnectProperties)
@@ -1531,10 +1631,12 @@ Source: [core_mqtt_serializer.h:1857](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPacket` | `c.lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311` | [in] #MQTTPacketInfo_t containing the buffer. |
-| `maxPacketSize` | `c.uint32_t` | [in] Maximum packet size allowed by the client. |
-| `pDisconnectInfo` | `@c.MQTTReasonCodeInfo_t` | [out] Struct containing disconnect reason code |
-| `pPropBuffer` | `@c.MQTTPropBuilder_t` | [out] MQTTPropBuilder_t to store the deserialized properties. |
+| `pPacket` | `@const_MQTTPacketInfo_t` | [in] #MQTTPacketInfo_t containing the buffer. |
+| `maxPacketSize` | `uint32_t` | [in] Maximum packet size allowed by the client. |
+| `pDisconnectInfo` | `@MQTTReasonCodeInfo_t` | [out] Struct containing disconnect reason code |
+| `pPropBuffer` | `@MQTTPropBuilder_t` | [out] MQTTPropBuilder_t to store the deserialized properties. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_DeserializeDisconnect ( const MQTTPacketInfo_t * pPacket , uint32_t maxPacketSize , MQTTReasonCodeInfo_t * pDisconnectInfo , MQTTPropBuilder_t * pPropBuffer )
@@ -1544,7 +1646,7 @@ MQTTStatus_t MQTT_DeserializeDisconnect ( const MQTTPacketInfo_t * pPacket , uin
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_DeserializeDisconnect`](../net.lm2#L23018):**
+**Call shape [`MQTT_DeserializeDisconnect`](../net.lm2#L28600):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_DeserializeDisconnect(input_pPacket input_maxPacketSize input_pDisconnectInfo input_pPropBuffer)
@@ -1562,12 +1664,14 @@ Source: [core_mqtt_serializer.h:3208](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pIncomingPacket` | `c.lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311` | [in] #MQTTPacketInfo_t containing the buffer. |
-| `pPacketId` | `@c.uint16_t` | [out] The packet ID obtained from the buffer. |
-| `pPublishInfo` | `@c.MQTTPublishInfo_t` | [out] Struct containing information about the publish. |
-| `propBuffer` | `@c.MQTTPropBuilder_t` | [in] Buffer to hold the properties. |
-| `maxPacketSize` | `c.uint32_t` | [in] Maximum packet size. |
-| `topicAliasMax` | `c.uint16_t` | [in] Maximum topic alias specified in the CONNECT packet. |
+| `pIncomingPacket` | `@const_MQTTPacketInfo_t` | [in] #MQTTPacketInfo_t containing the buffer. |
+| `pPacketId` | `@uint16_t` | [out] The packet ID obtained from the buffer. |
+| `pPublishInfo` | `@MQTTPublishInfo_t` | [out] Struct containing information about the publish. |
+| `propBuffer` | `@MQTTPropBuilder_t` | [in] Buffer to hold the properties. |
+| `maxPacketSize` | `uint32_t` | [in] Maximum packet size. |
+| `topicAliasMax` | `uint16_t` | [in] Maximum topic alias specified in the CONNECT packet. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_DeserializePublish ( const MQTTPacketInfo_t * pIncomingPacket , uint16_t * pPacketId , MQTTPublishInfo_t * pPublishInfo , MQTTPropBuilder_t * propBuffer , uint32_t maxPacketSize , uint16_t topicAliasMax )
@@ -1577,7 +1681,7 @@ MQTTStatus_t MQTT_DeserializePublish ( const MQTTPacketInfo_t * pIncomingPacket 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_DeserializePublish`](../net.lm2#L23001):**
+**Call shape [`MQTT_DeserializePublish`](../net.lm2#L28561):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_DeserializePublish(input_pIncomingPacket input_pPacketId input_pPublishInfo input_propBuffer input_maxPacketSize input_topicAliasMax)
@@ -1595,9 +1699,11 @@ Source: [core_mqtt_serializer.h:1785](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Initialized and connected MQTT context. |
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Properties to be sent in the outgoing packet. |
-| `pReasonCode` | `c.lmx_control_extra_coremqtt_readonly_MQTTSuccessFailReasonCode_t_c3e6c76be9` | [in] Optional reason code to be sent in the DISCONNECT packet. If NULL, then no reason code is sent. |
+| `pContext` | `@MQTTContext_t` | [in] Initialized and connected MQTT context. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Properties to be sent in the outgoing packet. |
+| `pReasonCode` | `@const_MQTTSuccessFailReasonCode_t` | [in] Optional reason code to be sent in the DISCONNECT packet. If NULL, then no reason code is sent. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_Disconnect ( MQTTContext_t * pContext , const MQTTPropBuilder_t * pPropertyBuilder , const MQTTSuccessFailReasonCode_t * pReasonCode )
@@ -1607,7 +1713,7 @@ MQTTStatus_t MQTT_Disconnect ( MQTTContext_t * pContext , const MQTTPropBuilder_
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_Disconnect`](../net.lm2#L23857):**
+**Call shape [`MQTT_Disconnect`](../net.lm2#L27945):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Disconnect(input_pContext input_pPropertyBuilder input_pReasonCode)
@@ -1625,10 +1731,12 @@ Source: [core_mqtt.h:1222](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pRemainingLength` | `@c.uint32_t` | [out] The remaining length of the packet to be serialized. |
-| `pPacketSize` | `@c.uint32_t` | [out] The size of the packet to be serialized. |
-| `maxPacketSize` | `c.uint32_t` | [in] Maximum packet size allowed by the server. |
+| `pRemainingLength` | `@uint32_t` | [out] The remaining length of the packet to be serialized. |
+| `pPacketSize` | `@uint32_t` | [out] The size of the packet to be serialized. |
+| `maxPacketSize` | `uint32_t` | [in] Maximum packet size allowed by the server. |
 | `ackPropertyLength` | `size_t` | [in] The length of the properties. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetAckPacketSize ( uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize , size_t ackPropertyLength )
@@ -1638,7 +1746,7 @@ MQTTStatus_t MQTT_GetAckPacketSize ( uint32_t * pRemainingLength , uint32_t * pP
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_GetAckPacketSize`](../net.lm2#L24247):**
+**Call shape [`MQTT_GetAckPacketSize`](../net.lm2#L29308):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetAckPacketSize(input_pRemainingLength input_pPacketSize input_maxPacketSize input_ackPropertyLength)
@@ -1656,8 +1764,10 @@ Source: [core_mqtt_serializer.h:3147](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pVec` | `c.lmx_control_extra_coremqtt_readonly_MQTTVec_t_7589f3f9c8` | [in] The #MQTTVec pointer given as input to the user defined #MQTTStorePacketForRetransmit callback function. Must not be NULL. |
+| `pVec` | `@const_MQTTVec_t` | [in] The #MQTTVec pointer given as input to the user defined #MQTTStorePacketForRetransmit callback function. Must not be NULL. |
 | `pOutput` | `@size_t` | [out] The number of bytes in the vector. This value is invalid if the status is not #MQTTSuccess. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetBytesInMQTTVec ( const MQTTVec_t * pVec , size_t * pOutput )
@@ -1667,7 +1777,7 @@ MQTTStatus_t MQTT_GetBytesInMQTTVec ( const MQTTVec_t * pVec , size_t * pOutput 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_GetBytesInMQTTVec`](../net.lm2#L23734):**
+**Call shape [`MQTT_GetBytesInMQTTVec`](../net.lm2#L29291):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetBytesInMQTTVec(input_pVec input_pOutput)
@@ -1685,12 +1795,14 @@ Source: [core_mqtt.h:1650](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pConnectInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTConnectInfo_t_dcccc6f2ec` | [in] MQTT CONNECT packet parameters. |
-| `pWillInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] Last Will and Testament. Pass NULL if not used. |
-| `pConnectProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT CONNECT properties builder. Pass NULL if not used. |
-| `pWillProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT Will properties builder. Pass NULL if not used. |
-| `pRemainingLength` | `@c.uint32_t` | [out] The Remaining Length of the MQTT CONNECT packet. |
-| `pPacketSize` | `@c.uint32_t` | [out] The total size of the MQTT CONNECT packet. |
+| `pConnectInfo` | `@const_MQTTConnectInfo_t` | [in] MQTT CONNECT packet parameters. |
+| `pWillInfo` | `@const_MQTTPublishInfo_t` | [in] Last Will and Testament. Pass NULL if not used. |
+| `pConnectProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT CONNECT properties builder. Pass NULL if not used. |
+| `pWillProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT Will properties builder. Pass NULL if not used. |
+| `pRemainingLength` | `@uint32_t` | [out] The Remaining Length of the MQTT CONNECT packet. |
+| `pPacketSize` | `@uint32_t` | [out] The total size of the MQTT CONNECT packet. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetConnectPacketSize ( const MQTTConnectInfo_t * pConnectInfo , const MQTTPublishInfo_t * pWillInfo , const MQTTPropBuilder_t * pConnectProperties , const MQTTPropBuilder_t * pWillProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize )
@@ -1700,7 +1812,7 @@ MQTTStatus_t MQTT_GetConnectPacketSize ( const MQTTConnectInfo_t * pConnectInfo 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_GetConnectPacketSize`](../net.lm2#L22855):**
+**Call shape [`MQTT_GetConnectPacketSize`](../net.lm2#L28342):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetConnectPacketSize(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_pRemainingLength input_pPacketSize)
@@ -1718,11 +1830,13 @@ Source: [core_mqtt_serializer.h:860](https://github.com/FreeRTOS/coreMQTT/blob/1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDisconnectProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT DISCONNECT properties builder. Pass NULL if not used. |
-| `pRemainingLength` | `@c.uint32_t` | [out] The Remaining Length of the MQTT DISCONNECT packet. |
-| `pPacketSize` | `@c.uint32_t` | [out] The size of the MQTT DISCONNECT packet. |
-| `maxPacketSize` | `c.uint32_t` | [in] Maximum packet size allowed by the server. |
-| `pReasonCode` | `c.lmx_control_extra_coremqtt_readonly_MQTTSuccessFailReasonCode_t_c3e6c76be9` | [in] The reason code for the disconnect. Pass NULL if not used - only valid if the properties are NULL too. |
+| `pDisconnectProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT DISCONNECT properties builder. Pass NULL if not used. |
+| `pRemainingLength` | `@uint32_t` | [out] The Remaining Length of the MQTT DISCONNECT packet. |
+| `pPacketSize` | `@uint32_t` | [out] The size of the MQTT DISCONNECT packet. |
+| `maxPacketSize` | `uint32_t` | [in] Maximum packet size allowed by the server. |
+| `pReasonCode` | `@const_MQTTSuccessFailReasonCode_t` | [in] The reason code for the disconnect. Pass NULL if not used - only valid if the properties are NULL too. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetDisconnectPacketSize ( const MQTTPropBuilder_t * pDisconnectProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize , const MQTTSuccessFailReasonCode_t * pReasonCode )
@@ -1732,7 +1846,7 @@ MQTTStatus_t MQTT_GetDisconnectPacketSize ( const MQTTPropBuilder_t * pDisconnec
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_GetDisconnectPacketSize`](../net.lm2#L23191):**
+**Call shape [`MQTT_GetDisconnectPacketSize`](../net.lm2#L29092):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(input_pDisconnectProperties input_pRemainingLength input_pPacketSize input_maxPacketSize input_pReasonCode)
@@ -1750,9 +1864,11 @@ Source: [core_mqtt_serializer.h:1579](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `readFunc` | `c.TransportRecv_t` | [in] Transport layer read function pointer. |
-| `pNetworkContext` | `@c.NetworkContext_t` | [in] The network context pointer provided by the application. |
-| `pIncomingPacket` | `@c.MQTTPacketInfo_t` | [out] Pointer to MQTTPacketInfo_t structure. This is where type, remaining length and packet identifier are stored. |
+| `readFunc` | `TransportRecv_t` | [in] Transport layer read function pointer. |
+| `pNetworkContext` | `@NetworkContext_t` | [in] The network context pointer provided by the application. |
+| `pIncomingPacket` | `@MQTTPacketInfo_t` | [out] Pointer to MQTTPacketInfo_t structure. This is where type, remaining length and packet identifier are stored. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetIncomingPacketTypeAndLength ( TransportRecv_t readFunc , NetworkContext_t * pNetworkContext , MQTTPacketInfo_t * pIncomingPacket )
@@ -1762,7 +1878,7 @@ MQTTStatus_t MQTT_GetIncomingPacketTypeAndLength ( TransportRecv_t readFunc , Ne
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_GetIncomingPacketTypeAndLength`](../net.lm2#L22800):**
+**Call shape [`MQTT_GetIncomingPacketTypeAndLength`](../net.lm2#L27803):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetIncomingPacketTypeAndLength(input_readFunc input_pNetworkContext input_pIncomingPacket)
@@ -1780,9 +1896,11 @@ Source: [core_mqtt_serializer.h:1924](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder containing the properties. |
-| `currentIndex` | `c.lmx_control_extra_coremqtt_readonly_size_t_e460cdf448` | [in] Current index in the property builder buffer. |
-| `property` | `@c.uint8_t` | [out] Pointer to store the property type identifier. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder containing the properties. |
+| `currentIndex` | `const_size_t_ptr` | [in] Current index in the property builder buffer. |
+| `property` | `@uint8_t` | [out] Pointer to store the property type identifier. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetNextPropertyType ( const MQTTPropBuilder_t * pPropertyBuilder , const size_t * currentIndex , uint8_t * property )
@@ -1804,7 +1922,7 @@ by this function MUST be consumed by either calling the corresponding
 MQTTPropGet_* function or #MQTT_SkipNextProperty. Failing to do so will leave
 the index unchanged, causing an infinite loop.
 
-**Call shape [`MQTT_GetNextPropertyType`](../net.lm2#L23544):**
+**Call shape [`MQTT_GetNextPropertyType`](../net.lm2#L28617):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetNextPropertyType(input_pPropertyBuilder input_currentIndex input_property)
@@ -1822,7 +1940,9 @@ Source: [core_mqtt_serializer.h:2520](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Initialized MQTT context. |
+| `pContext` | `@MQTTContext_t` | [in] Initialized MQTT context. |
+
+**LMX result type:** `uint16_t`.
 
 ```c
 uint16_t MQTT_GetPacketId ( MQTTContext_t * pContext )
@@ -1832,7 +1952,7 @@ uint16_t MQTT_GetPacketId ( MQTTContext_t * pContext )
 
 **Native result:** `uint16_t`.
 
-**Call shape [`MQTT_GetPacketId`](../net.lm2#L24316):**
+**Call shape [`MQTT_GetPacketId`](../net.lm2#L29409):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetPacketId(input_pContext)
@@ -1850,7 +1970,9 @@ Source: [core_mqtt.h:1379](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packetType` | `c.uint8_t` | [in] The MQTT packet type byte to convert. |
+| `packetType` | `uint8_t` | [in] The MQTT packet type byte to convert. |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * MQTT_GetPacketTypeString ( uint8_t packetType )
@@ -1880,7 +2002,7 @@ printf( "Received packet: %s\n", packetName ); // Prints "Received packet: PUBLI
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`MQTT_GetPacketTypeString`](../net.lm2#L22757):**
+**Call shape [`MQTT_GetPacketTypeString`](../net.lm2#L29481):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetPacketTypeString(input_packetType)
@@ -1898,7 +2020,9 @@ Source: [core_mqtt.h:1669](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPacketSize` | `@c.uint32_t` | [out] The size of the MQTT PINGREQ packet. |
+| `pPacketSize` | `@uint32_t` | [out] The size of the MQTT PINGREQ packet. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetPingreqPacketSize ( uint32_t * pPacketSize )
@@ -1908,7 +2032,7 @@ MQTTStatus_t MQTT_GetPingreqPacketSize ( uint32_t * pPacketSize )
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_GetPingreqPacketSize`](../net.lm2#L24327):**
+**Call shape [`MQTT_GetPingreqPacketSize`](../net.lm2#L29468):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(input_pPacketSize)
@@ -1926,11 +2050,13 @@ Source: [core_mqtt_serializer.h:1672](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPublishInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] MQTT PUBLISH packet parameters. |
-| `pPublishProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT PUBLISH properties builder. Pass NULL if not used. |
-| `pRemainingLength` | `@c.uint32_t` | [out] The Remaining Length of the MQTT PUBLISH packet. |
-| `pPacketSize` | `@c.uint32_t` | [out] The total size of the MQTT PUBLISH packet. |
-| `maxPacketSize` | `c.uint32_t` | [in] Maximum packet size allowed by the server. |
+| `pPublishInfo` | `@const_MQTTPublishInfo_t` | [in] MQTT PUBLISH packet parameters. |
+| `pPublishProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT PUBLISH properties builder. Pass NULL if not used. |
+| `pRemainingLength` | `@uint32_t` | [out] The Remaining Length of the MQTT PUBLISH packet. |
+| `pPacketSize` | `@uint32_t` | [out] The total size of the MQTT PUBLISH packet. |
+| `maxPacketSize` | `uint32_t` | [in] Maximum packet size allowed by the server. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetPublishPacketSize ( const MQTTPublishInfo_t * pPublishInfo , const MQTTPropBuilder_t * pPublishProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize )
@@ -1940,7 +2066,7 @@ MQTTStatus_t MQTT_GetPublishPacketSize ( const MQTTPublishInfo_t * pPublishInfo 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_GetPublishPacketSize`](../net.lm2#L23563):**
+**Call shape [`MQTT_GetPublishPacketSize`](../net.lm2#L29111):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetPublishPacketSize(input_pPublishInfo input_pPublishProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
@@ -1958,9 +2084,11 @@ Source: [core_mqtt_serializer.h:1299](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSubackPacket` | `c.lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311` | [in] The SUBACK packet whose payload is to be parsed. |
-| `pPayloadStart` | `@@c.uint8_t` | [out] This is populated with the starting address of the payload (or return codes for topic filters) in the SUBACK packet. |
+| `pSubackPacket` | `@const_MQTTPacketInfo_t` | [in] The SUBACK packet whose payload is to be parsed. |
+| `pPayloadStart` | `@@uint8_t` | [out] This is populated with the starting address of the payload (or return codes for topic filters) in the SUBACK packet. |
 | `pPayloadSize` | `@size_t` | [out] This is populated with the size of the payload in the SUBACK packet. It represents the number of topic filters whose SUBACK status is present in the packet. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetSubAckStatusCodes ( const MQTTPacketInfo_t * pSubackPacket , uint8_t * * pPayloadStart , size_t * pPayloadSize )
@@ -1970,7 +2098,7 @@ MQTTStatus_t MQTT_GetSubAckStatusCodes ( const MQTTPacketInfo_t * pSubackPacket 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_GetSubAckStatusCodes`](../net.lm2#L23033):**
+**Call shape [`MQTT_GetSubAckStatusCodes`](../net.lm2#L28524):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetSubAckStatusCodes(input_pSubackPacket input_pPayloadStart input_pPayloadSize)
@@ -1988,12 +2116,14 @@ Source: [core_mqtt.h:1544](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSubscriptionList` | `c.lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7` | [in] List of MQTT subscription info. |
+| `pSubscriptionList` | `@const_MQTTSubscribeInfo_t` | [in] List of MQTT subscription info. |
 | `subscriptionCount` | `size_t` | [in] The number of elements in pSubscriptionList. |
-| `pSubscribeProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT SUBSCRIBE properties builder. Pass NULL if not used. |
-| `pRemainingLength` | `@c.uint32_t` | [out] The Remaining Length of the MQTT SUBSCRIBE packet. |
-| `pPacketSize` | `@c.uint32_t` | [out] The total size of the MQTT SUBSCRIBE packet. |
-| `maxPacketSize` | `c.uint32_t` | [in] Maximum packet size. |
+| `pSubscribeProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT SUBSCRIBE properties builder. Pass NULL if not used. |
+| `pRemainingLength` | `@uint32_t` | [out] The Remaining Length of the MQTT SUBSCRIBE packet. |
+| `pPacketSize` | `@uint32_t` | [out] The total size of the MQTT SUBSCRIBE packet. |
+| `maxPacketSize` | `uint32_t` | [in] Maximum packet size. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetSubscribePacketSize ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pSubscribeProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize )
@@ -2003,7 +2133,7 @@ MQTTStatus_t MQTT_GetSubscribePacketSize ( const MQTTSubscribeInfo_t * pSubscrip
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_GetSubscribePacketSize`](../net.lm2#L23701):**
+**Call shape [`MQTT_GetSubscribePacketSize`](../net.lm2#L29255):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetSubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
@@ -2021,9 +2151,11 @@ Source: [core_mqtt_serializer.h:1006](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pUnsubackPacket` | `c.lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311` | [in] The UNSUBACK packet whose payload is to be parsed. |
-| `pPayloadStart` | `@@c.uint8_t` | [out] This is populated with the starting address of the payload (reason codes for topic filters) in the UNSUBACK packet. |
+| `pUnsubackPacket` | `@const_MQTTPacketInfo_t` | [in] The UNSUBACK packet whose payload is to be parsed. |
+| `pPayloadStart` | `@@uint8_t` | [out] This is populated with the starting address of the payload (reason codes for topic filters) in the UNSUBACK packet. |
 | `pPayloadSize` | `@size_t` | [out] This is populated with the size of the payload in the UNSUBACK packet. It represents the number of topic filters whose UNSUBACK status is present in the packet. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetUnsubAckStatusCodes ( const MQTTPacketInfo_t * pUnsubackPacket , uint8_t * * pPayloadStart , size_t * pPayloadSize )
@@ -2033,7 +2165,7 @@ MQTTStatus_t MQTT_GetUnsubAckStatusCodes ( const MQTTPacketInfo_t * pUnsubackPac
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_GetUnsubAckStatusCodes`](../net.lm2#L23047):**
+**Call shape [`MQTT_GetUnsubAckStatusCodes`](../net.lm2#L28540):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetUnsubAckStatusCodes(input_pUnsubackPacket input_pPayloadStart input_pPayloadSize)
@@ -2051,12 +2183,14 @@ Source: [core_mqtt.h:1620](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSubscriptionList` | `c.lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7` | [in] List of MQTT subscription info. |
+| `pSubscriptionList` | `@const_MQTTSubscribeInfo_t` | [in] List of MQTT subscription info. |
 | `subscriptionCount` | `size_t` | [in] The number of elements in pSubscriptionList. |
-| `pUnsubscribeProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT UNSUBSCRIBE properties builder. Pass NULL if not used. |
-| `pRemainingLength` | `@c.uint32_t` | [out] The Remaining Length of the MQTT UNSUBSCRIBE packet. |
-| `pPacketSize` | `@c.uint32_t` | [out] The total size of the MQTT UNSUBSCRIBE packet. |
-| `maxPacketSize` | `c.uint32_t` | [in] Maximum packet size. |
+| `pUnsubscribeProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT UNSUBSCRIBE properties builder. Pass NULL if not used. |
+| `pRemainingLength` | `@uint32_t` | [out] The Remaining Length of the MQTT UNSUBSCRIBE packet. |
+| `pPacketSize` | `@uint32_t` | [out] The total size of the MQTT UNSUBSCRIBE packet. |
+| `maxPacketSize` | `uint32_t` | [in] Maximum packet size. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetUnsubscribePacketSize ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pUnsubscribeProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize )
@@ -2066,7 +2200,7 @@ MQTTStatus_t MQTT_GetUnsubscribePacketSize ( const MQTTSubscribeInfo_t * pSubscr
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_GetUnsubscribePacketSize`](../net.lm2#L23721):**
+**Call shape [`MQTT_GetUnsubscribePacketSize`](../net.lm2#L29276):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetUnsubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
@@ -2084,11 +2218,13 @@ Source: [core_mqtt_serializer.h:1146](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] The context to initialize. |
-| `pTransportInterface` | `c.lmx_control_extra_coremqtt_readonly_TransportInterface_t_4b3cd073b9` | [in] The transport interface to use with the context. |
-| `getTimeFunction` | `c.MQTTGetCurrentTimeFunc_t` | [in] The time utility function which can return the amount of time (in milliseconds) elapsed since a given epoch. This function will be used to ensure that timeouts in the API calls are met and keep-alive messages are sent on time. |
-| `userCallback` | `c.MQTTEventCallback_t` | [in] The user callback to use with the context to notify about incoming packet events. |
-| `pNetworkBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [in] Network buffer provided for the context. This buffer will be used to receive incoming messages from the broker. This buffer must remain valid and in scope for the entire lifetime of the `pContext` and must not be used by another context and/or application. |
+| `pContext` | `@MQTTContext_t` | [in] The context to initialize. |
+| `pTransportInterface` | `@const_TransportInterface_t` | [in] The transport interface to use with the context. |
+| `getTimeFunction` | `MQTTGetCurrentTimeFunc_t` | [in] The time utility function which can return the amount of time (in milliseconds) elapsed since a given epoch. This function will be used to ensure that timeouts in the API calls are met and keep-alive messages are sent on time. |
+| `userCallback` | `MQTTEventCallback_t` | [in] The user callback to use with the context to notify about incoming packet events. |
+| `pNetworkBuffer` | `@const_MQTTFixedBuffer_t` | [in] Network buffer provided for the context. This buffer will be used to receive incoming messages from the broker. This buffer must remain valid and in scope for the entire lifetime of the `pContext` and must not be used by another context and/or application. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_Init ( MQTTContext_t * pContext , const TransportInterface_t * pTransportInterface , MQTTGetCurrentTimeFunc_t getTimeFunction , MQTTEventCallback_t userCallback , const MQTTFixedBuffer_t * pNetworkBuffer )
@@ -2098,7 +2234,7 @@ MQTTStatus_t MQTT_Init ( MQTTContext_t * pContext , const TransportInterface_t *
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_Init`](../net.lm2#L23922):**
+**Call shape [`MQTT_Init`](../net.lm2#L28015):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Init(input_pContext input_pTransportInterface input_getTimeFunction input_userCallback input_pNetworkBuffer)
@@ -2116,7 +2252,9 @@ Source: [core_mqtt.h:532](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pConnectProperties` | `@c.MQTTConnectionProperties_t` | [in] The connect properties to initialize. |
+| `pConnectProperties` | `@MQTTConnectionProperties_t` | [in] The connect properties to initialize. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_InitConnect ( MQTTConnectionProperties_t * pConnectProperties )
@@ -2126,7 +2264,7 @@ MQTTStatus_t MQTT_InitConnect ( MQTTConnectionProperties_t * pConnectProperties 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_InitConnect`](../net.lm2#L24283):**
+**Call shape [`MQTT_InitConnect`](../net.lm2#L29376):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_InitConnect(input_pConnectProperties)
@@ -2144,10 +2282,12 @@ Source: [core_mqtt_serializer.h:1981](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] The context to initialize. |
-| `storeFunction` | `c.MQTTStorePacketForRetransmit` | [in] User defined API used to store outgoing publishes. |
-| `retrieveFunction` | `c.MQTTRetrievePacketForRetransmit` | [in] User defined API used to retreive a copied publish for resend operation. |
-| `clearFunction` | `c.MQTTClearPacketForRetransmit` | [in] User defined API used to clear a particular copied publish packet. |
+| `pContext` | `@MQTTContext_t` | [in] The context to initialize. |
+| `storeFunction` | `MQTTStorePacketForRetransmit` | [in] User defined API used to store outgoing publishes. |
+| `retrieveFunction` | `MQTTRetrievePacketForRetransmit` | [in] User defined API used to retreive a copied publish for resend operation. |
+| `clearFunction` | `MQTTClearPacketForRetransmit` | [in] User defined API used to clear a particular copied publish packet. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_InitRetransmits ( MQTTContext_t * pContext , MQTTStorePacketForRetransmit storeFunction , MQTTRetrievePacketForRetransmit retrieveFunction , MQTTClearPacketForRetransmit clearFunction )
@@ -2157,7 +2297,7 @@ MQTTStatus_t MQTT_InitRetransmits ( MQTTContext_t * pContext , MQTTStorePacketFo
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_InitRetransmits`](../net.lm2#L23819):**
+**Call shape [`MQTT_InitRetransmits`](../net.lm2#L27875):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_InitRetransmits(input_pContext input_storeFunction input_retrieveFunction input_clearFunction)
@@ -2175,13 +2315,15 @@ Source: [core_mqtt.h:718](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] The context to initialize. |
-| `pOutgoingPublishRecords` | `@c.MQTTPubAckInfo_t` | [in] Pointer to memory which will be used to store state of outgoing publishes. |
+| `pContext` | `@MQTTContext_t` | [in] The context to initialize. |
+| `pOutgoingPublishRecords` | `@MQTTPubAckInfo_t` | [in] Pointer to memory which will be used to store state of outgoing publishes. |
 | `outgoingPublishCount` | `size_t` | [in] Maximum number of records which can be kept in the memory pointed to by `pOutgoingPublishRecords.` |
-| `pIncomingPublishRecords` | `@c.MQTTPubAckInfo_t` | [in] Pointer to memory which will be used to store state of incoming publishes. |
+| `pIncomingPublishRecords` | `@MQTTPubAckInfo_t` | [in] Pointer to memory which will be used to store state of incoming publishes. |
 | `incomingPublishCount` | `size_t` | [in] Maximum number of records which can be kept in the memory pointed to by `pIncomingPublishRecords.` |
-| `pAckPropsBuf` | `@c.uint8_t` | [in] Pointer to memory which will be used to store properties of outgoing publish-ACKS. |
+| `pAckPropsBuf` | `@uint8_t` | [in] Pointer to memory which will be used to store properties of outgoing publish-ACKS. |
 | `ackPropsBufLength` | `size_t` | [in] Length of the buffer pointed to by `pAckPropsBuf.` |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_InitStatefulQoS ( MQTTContext_t * pContext , MQTTPubAckInfo_t * pOutgoingPublishRecords , size_t outgoingPublishCount , MQTTPubAckInfo_t * pIncomingPublishRecords , size_t incomingPublishCount , uint8_t * pAckPropsBuf , size_t ackPropsBufLength )
@@ -2191,7 +2333,7 @@ MQTTStatus_t MQTT_InitStatefulQoS ( MQTTContext_t * pContext , MQTTPubAckInfo_t 
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_InitStatefulQoS`](../net.lm2#L23945):**
+**Call shape [`MQTT_InitStatefulQoS`](../net.lm2#L27903):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_InitStatefulQoS(input_pContext input_pOutgoingPublishRecords input_outgoingPublishCount input_pIncomingPublishRecords input_incomingPublishCount input_pAckPropsBuf input_ackPropsBufLength)
@@ -2209,11 +2351,13 @@ Source: [core_mqtt.h:619](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pTopicName` | `c.lmx_control_extra_coremqtt_readonly_char_15bedc8856` | [in] The topic name to check. |
-| `topicNameLength` | `c.lmx_control_extra_coremqtt_readonly_size_t_26f77bcf2a` | [in] Length of the topic name. |
-| `pTopicFilter` | `c.lmx_control_extra_coremqtt_readonly_char_15bedc8856` | [in] The topic filter to check. |
-| `topicFilterLength` | `c.lmx_control_extra_coremqtt_readonly_size_t_26f77bcf2a` | [in] Length of topic filter. |
-| `pIsMatch` | `@c.bool` | [out] If the match is performed without any error, that is if the return value is MQTTSuccess, then and only then the value in this parameter is valid and updated. In such a case, if the topic filter and the topic name match, then this value is set to true; otherwise if there is no match then it is set to false. |
+| `pTopicName` | `const_char_ptr` | [in] The topic name to check. |
+| `topicNameLength` | `const_size_t` | [in] Length of the topic name. |
+| `pTopicFilter` | `const_char_ptr` | [in] The topic filter to check. |
+| `topicFilterLength` | `const_size_t` | [in] Length of topic filter. |
+| `pIsMatch` | `@native_bool` | [out] If the match is performed without any error, that is if the return value is MQTTSuccess, then and only then the value in this parameter is valid and updated. In such a case, if the topic filter and the topic name match, then this value is set to true; otherwise if there is no match then it is set to false. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_MatchTopic ( const char * pTopicName , const size_t topicNameLength , const char * pTopicFilter , const size_t topicFilterLength , bool * pIsMatch )
@@ -2261,7 +2405,7 @@ if( match )
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`MQTT_MatchTopic`](../net.lm2#L23759):**
+**Call shape [`MQTT_MatchTopic`](../net.lm2#L27828):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_MatchTopic(input_pTopicName input_topicNameLength input_pTopicFilter input_topicFilterLength input_pIsMatch)
@@ -2279,7 +2423,9 @@ Source: [core_mqtt.h:1383](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Initialized and connected MQTT context. |
+| `pContext` | `@MQTTContext_t` | [in] Initialized and connected MQTT context. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_Ping ( MQTTContext_t * pContext )
@@ -2289,7 +2435,7 @@ MQTTStatus_t MQTT_Ping ( MQTTContext_t * pContext )
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_Ping`](../net.lm2#L24294):**
+**Call shape [`MQTT_Ping`](../net.lm2#L29387):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Ping(input_pContext)
@@ -2307,9 +2453,11 @@ Source: [core_mqtt.h:1094](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pBuffer` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] The buffer holding the raw data to be processed |
-| `pIndex` | `c.lmx_control_extra_coremqtt_readonly_size_t_e460cdf448` | [in] Pointer to the index within the buffer to marking the end of raw data available. |
-| `pIncomingPacket` | `@c.MQTTPacketInfo_t` | [out] Structure used to hold the fields of the incoming packet. |
+| `pBuffer` | `const_uint8_t_ptr` | [in] The buffer holding the raw data to be processed |
+| `pIndex` | `const_size_t_ptr` | [in] Pointer to the index within the buffer to marking the end of raw data available. |
+| `pIncomingPacket` | `@MQTTPacketInfo_t` | [out] Structure used to hold the fields of the incoming packet. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ProcessIncomingPacketTypeAndLength ( const uint8_t * pBuffer , const size_t * pIndex , MQTTPacketInfo_t * pIncomingPacket )
@@ -2319,7 +2467,7 @@ MQTTStatus_t MQTT_ProcessIncomingPacketTypeAndLength ( const uint8_t * pBuffer ,
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_ProcessIncomingPacketTypeAndLength`](../net.lm2#L23774):**
+**Call shape [`MQTT_ProcessIncomingPacketTypeAndLength`](../net.lm2#L27843):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ProcessIncomingPacketTypeAndLength(input_pBuffer input_pIndex input_pIncomingPacket)
@@ -2337,7 +2485,9 @@ Source: [core_mqtt_serializer.h:1948](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Initialized and connected MQTT context. |
+| `pContext` | `@MQTTContext_t` | [in] Initialized and connected MQTT context. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ProcessLoop ( MQTTContext_t * pContext )
@@ -2347,7 +2497,7 @@ MQTTStatus_t MQTT_ProcessLoop ( MQTTContext_t * pContext )
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_ProcessLoop`](../net.lm2#L24300):**
+**Call shape [`MQTT_ProcessLoop`](../net.lm2#L29393):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ProcessLoop(input_pContext)
@@ -2365,10 +2515,12 @@ Source: [core_mqtt.h:1293](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Initialized MQTT context. |
-| `pPublishInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] MQTT PUBLISH packet parameters. |
-| `packetId` | `c.uint16_t` | [in] packet ID generated by #MQTT_GetPacketId. |
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Properties to be sent in the outgoing packet. |
+| `pContext` | `@MQTTContext_t` | [in] Initialized MQTT context. |
+| `pPublishInfo` | `@const_MQTTPublishInfo_t` | [in] MQTT PUBLISH packet parameters. |
+| `packetId` | `uint16_t` | [in] packet ID generated by #MQTT_GetPacketId. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Properties to be sent in the outgoing packet. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_Publish ( MQTTContext_t * pContext , const MQTTPublishInfo_t * pPublishInfo , uint16_t packetId , const MQTTPropBuilder_t * pPropertyBuilder )
@@ -2378,7 +2530,7 @@ MQTTStatus_t MQTT_Publish ( MQTTContext_t * pContext , const MQTTPublishInfo_t *
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_Publish`](../net.lm2#L23874):**
+**Call shape [`MQTT_Publish`](../net.lm2#L27962):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Publish(input_pContext input_pPublishInfo input_packetId input_pPropertyBuilder)
@@ -2396,8 +2548,10 @@ Source: [core_mqtt.h:1052](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMqttContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Initialized MQTT context. |
-| `pCursor` | `@c.MQTTStateCursor_t` | [in,out] Index at which to start searching. |
+| `pMqttContext` | `@const_MQTTContext_t` | [in] Initialized MQTT context. |
+| `pCursor` | `@MQTTStateCursor_t` | [in,out] Index at which to start searching. |
+
+**LMX result type:** `uint16_t`.
 
 ```c
 uint16_t MQTT_PublishToResend ( const MQTTContext_t * pMqttContext , MQTTStateCursor_t * pCursor )
@@ -2407,7 +2561,7 @@ uint16_t MQTT_PublishToResend ( const MQTTContext_t * pMqttContext , MQTTStateCu
 
 **Native result:** `uint16_t`.
 
-**Call shape [`MQTT_PublishToResend`](../net.lm2#L22902):**
+**Call shape [`MQTT_PublishToResend`](../net.lm2#L28376):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_PublishToResend(input_pMqttContext input_pCursor)
@@ -2425,9 +2579,11 @@ Source: [core_mqtt_state.h:283](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMqttContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Initialized MQTT context. |
-| `pCursor` | `@c.MQTTStateCursor_t` | [in,out] Index at which to start searching. |
-| `pState` | `@c.MQTTPublishState_t` | [out] State indicating that PUBREL packet need to be sent. |
+| `pMqttContext` | `@const_MQTTContext_t` | [in] Initialized MQTT context. |
+| `pCursor` | `@MQTTStateCursor_t` | [in,out] Index at which to start searching. |
+| `pState` | `@MQTTPublishState_t` | [out] State indicating that PUBREL packet need to be sent. |
+
+**LMX result type:** `uint16_t`.
 
 ```c
 uint16_t MQTT_PubrelToResend ( const MQTTContext_t * pMqttContext , MQTTStateCursor_t * pCursor , MQTTPublishState_t * pState )
@@ -2437,7 +2593,7 @@ DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `uint16_t`.
 
-**Call shape [`MQTT_PubrelToResend`](../net.lm2#L22961):**
+**Call shape [`MQTT_PubrelToResend`](../net.lm2#L28391):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_PubrelToResend(input_pMqttContext input_pCursor input_pState)
@@ -2455,7 +2611,9 @@ Source: [core_mqtt_state.h:208](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Initialized and connected MQTT context. |
+| `pContext` | `@MQTTContext_t` | [in] Initialized and connected MQTT context. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ReceiveLoop ( MQTTContext_t * pContext )
@@ -2465,7 +2623,7 @@ MQTTStatus_t MQTT_ReceiveLoop ( MQTTContext_t * pContext )
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_ReceiveLoop`](../net.lm2#L24306):**
+**Call shape [`MQTT_ReceiveLoop`](../net.lm2#L29399):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ReceiveLoop(input_pContext)
@@ -2483,8 +2641,10 @@ Source: [core_mqtt.h:1368](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMqttContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Initialized MQTT context. |
-| `packetId` | `c.uint16_t` | [in] ID of the PUBLISH packet. |
+| `pMqttContext` | `@const_MQTTContext_t` | [in] Initialized MQTT context. |
+| `packetId` | `uint16_t` | [in] ID of the PUBLISH packet. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_RemoveStateRecord ( const MQTTContext_t * pMqttContext , uint16_t packetId )
@@ -2494,7 +2654,7 @@ DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_RemoveStateRecord`](../net.lm2#L22946):**
+**Call shape [`MQTT_RemoveStateRecord`](../net.lm2#L28416):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_RemoveStateRecord(input_pMqttContext input_packetId)
@@ -2512,9 +2672,11 @@ Source: [core_mqtt_state.h:139](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMqttContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Initialized MQTT context. |
-| `packetId` | `c.uint16_t` | [in] The ID of the publish packet. |
-| `qos` | `c.MQTTQoS_t` | [in] 1 or 2. |
+| `pMqttContext` | `@const_MQTTContext_t` | [in] Initialized MQTT context. |
+| `packetId` | `uint16_t` | [in] The ID of the publish packet. |
+| `qos` | `MQTTQoS_t` | [in] 1 or 2. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ReserveState ( const MQTTContext_t * pMqttContext , uint16_t packetId , MQTTQoS_t qos )
@@ -2524,7 +2686,7 @@ DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_ReserveState`](../net.lm2#L22870):**
+**Call shape [`MQTT_ReserveState`](../net.lm2#L28450):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ReserveState(input_pMqttContext input_packetId input_qos)
@@ -2542,11 +2704,13 @@ Source: [core_mqtt_state.h:77](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3ea
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer for packet serialization. |
-| `packetType` | `c.uint8_t` | [in] Byte of the corresponding packet fixed header per the MQTT spec. |
-| `packetId` | `c.uint16_t` | [in] Packet ID of the publish. |
-| `pAckProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Optional properties to be added to the ACK packet. |
-| `pReasonCode` | `c.lmx_control_extra_coremqtt_readonly_MQTTSuccessFailReasonCode_t_c3e6c76be9` | [in] Optional reason code to be added to the ACK packet. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer for packet serialization. |
+| `packetType` | `uint8_t` | [in] Byte of the corresponding packet fixed header per the MQTT spec. |
+| `packetId` | `uint16_t` | [in] Packet ID of the publish. |
+| `pAckProperties` | `@const_MQTTPropBuilder_t` | [in] Optional properties to be added to the ACK packet. |
+| `pReasonCode` | `@const_MQTTSuccessFailReasonCode_t` | [in] Optional reason code to be added to the ACK packet. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializeAck ( const MQTTFixedBuffer_t * pFixedBuffer , uint8_t packetType , uint16_t packetId , const MQTTPropBuilder_t * pAckProperties , const MQTTSuccessFailReasonCode_t * pReasonCode )
@@ -2556,7 +2720,7 @@ MQTTStatus_t MQTT_SerializeAck ( const MQTTFixedBuffer_t * pFixedBuffer , uint8_
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_SerializeAck`](../net.lm2#L22980):**
+**Call shape [`MQTT_SerializeAck`](../net.lm2#L28488):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializeAck(input_pFixedBuffer input_packetType input_packetId input_pAckProperties input_pReasonCode)
@@ -2574,12 +2738,14 @@ Source: [core_mqtt_serializer.h:1534](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pConnectInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTConnectInfo_t_dcccc6f2ec` | [in] MQTT CONNECT packet parameters. |
-| `pWillInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] Last Will and Testament. Pass NULL if not used. |
-| `pConnectProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT CONNECT properties builder. Pass NULL if not used. |
-| `pWillProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT Will properties builder. Pass NULL if not used. |
-| `remainingLength` | `c.uint32_t` | [in] Remaining Length provided by #MQTT_GetConnectPacketSize. |
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer for packet serialization. |
+| `pConnectInfo` | `@const_MQTTConnectInfo_t` | [in] MQTT CONNECT packet parameters. |
+| `pWillInfo` | `@const_MQTTPublishInfo_t` | [in] Last Will and Testament. Pass NULL if not used. |
+| `pConnectProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT CONNECT properties builder. Pass NULL if not used. |
+| `pWillProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT Will properties builder. Pass NULL if not used. |
+| `remainingLength` | `uint32_t` | [in] Remaining Length provided by #MQTT_GetConnectPacketSize. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer for packet serialization. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializeConnect ( const MQTTConnectInfo_t * pConnectInfo , const MQTTPublishInfo_t * pWillInfo , const MQTTPropBuilder_t * pConnectProperties , const MQTTPropBuilder_t * pWillProperties , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )
@@ -2589,7 +2755,7 @@ MQTTStatus_t MQTT_SerializeConnect ( const MQTTConnectInfo_t * pConnectInfo , co
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_SerializeConnect`](../net.lm2#L22834):**
+**Call shape [`MQTT_SerializeConnect`](../net.lm2#L28363):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializeConnect(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_remainingLength input_pFixedBuffer)
@@ -2607,10 +2773,12 @@ Source: [core_mqtt_serializer.h:931](https://github.com/FreeRTOS/coreMQTT/blob/1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDisconnectProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT v5.0 properties for the DISCONNECT packet. Can be NULL if no properties are needed. |
-| `pReasonCode` | `c.lmx_control_extra_coremqtt_readonly_MQTTSuccessFailReasonCode_t_c3e6c76be9` | [in] The reason code for the disconnect. For MQTT v5.0, this indicates why the connection is being terminated. If this is NULL, then the pDisconnectProperties must be NULL as well. |
-| `remainingLength` | `c.uint32_t` | [in] Remaining Length provided by #MQTT_GetDisconnectPacketSize. |
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer for packet serialization. |
+| `pDisconnectProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT v5.0 properties for the DISCONNECT packet. Can be NULL if no properties are needed. |
+| `pReasonCode` | `@const_MQTTSuccessFailReasonCode_t` | [in] The reason code for the disconnect. For MQTT v5.0, this indicates why the connection is being terminated. If this is NULL, then the pDisconnectProperties must be NULL as well. |
+| `remainingLength` | `uint32_t` | [in] Remaining Length provided by #MQTT_GetDisconnectPacketSize. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer for packet serialization. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializeDisconnect ( const MQTTPropBuilder_t * pDisconnectProperties , const MQTTSuccessFailReasonCode_t * pReasonCode , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )
@@ -2620,7 +2788,7 @@ MQTTStatus_t MQTT_SerializeDisconnect ( const MQTTPropBuilder_t * pDisconnectPro
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_SerializeDisconnect`](../net.lm2#L23527):**
+**Call shape [`MQTT_SerializeDisconnect`](../net.lm2#L28654):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializeDisconnect(input_pDisconnectProperties input_pReasonCode input_remainingLength input_pFixedBuffer)
@@ -2638,8 +2806,8 @@ Source: [core_mqtt_serializer.h:1641](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pAllocatedMem` | `@c.uint8_t` | [in] Memory in which to serialize the data in the #MQTTVec array. It must be of size provided by MQTT_GetBytesInMQTTVec( const MQTTVec_t * pVec, size_t * pOutput ). Must not be NULL. |
-| `pVec` | `c.lmx_control_extra_coremqtt_readonly_MQTTVec_t_7589f3f9c8` | [in] The #MQTTVec pointer given as input to the user defined #MQTTStorePacketForRetransmit callback function. Must not be NULL. |
+| `pAllocatedMem` | `@uint8_t` | [in] Memory in which to serialize the data in the #MQTTVec array. It must be of size provided by MQTT_GetBytesInMQTTVec( const MQTTVec_t * pVec, size_t * pOutput ). Must not be NULL. |
+| `pVec` | `@const_MQTTVec_t` | [in] The #MQTTVec pointer given as input to the user defined #MQTTStorePacketForRetransmit callback function. Must not be NULL. |
 
 ```c
 void MQTT_SerializeMQTTVec ( uint8_t * pAllocatedMem , const MQTTVec_t * pVec )
@@ -2649,7 +2817,7 @@ void MQTT_SerializeMQTTVec ( uint8_t * pAllocatedMem , const MQTTVec_t * pVec )
 
 **Native result:** `void`.
 
-**Call shape [`MQTT_SerializeMQTTVec`](../net.lm2#L24272):**
+**Call shape [`MQTT_SerializeMQTTVec`](../net.lm2#L29335):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializeMQTTVec(input_pAllocatedMem input_pVec)
@@ -2667,7 +2835,9 @@ Source: [core_mqtt.h:1664](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer for packet serialization. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer for packet serialization. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializePingreq ( const MQTTFixedBuffer_t * pFixedBuffer )
@@ -2677,7 +2847,7 @@ MQTTStatus_t MQTT_SerializePingreq ( const MQTTFixedBuffer_t * pFixedBuffer )
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_SerializePingreq`](../net.lm2#L22721):**
+**Call shape [`MQTT_SerializePingreq`](../net.lm2#L29431):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializePingreq(input_pFixedBuffer)
@@ -2695,11 +2865,13 @@ Source: [core_mqtt_serializer.h:1714](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPublishInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] MQTT PUBLISH packet parameters. |
-| `pPublishProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT v5.0 properties for the PUBLISH packet. Can be NULL if no properties are needed. |
-| `packetId` | `c.uint16_t` | [in] packet ID generated by #MQTT_GetPacketId. |
-| `remainingLength` | `c.uint32_t` | [in] Remaining Length provided by #MQTT_GetPublishPacketSize. |
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer for packet serialization. |
+| `pPublishInfo` | `@const_MQTTPublishInfo_t` | [in] MQTT PUBLISH packet parameters. |
+| `pPublishProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT v5.0 properties for the PUBLISH packet. Can be NULL if no properties are needed. |
+| `packetId` | `uint16_t` | [in] packet ID generated by #MQTT_GetPacketId. |
+| `remainingLength` | `uint32_t` | [in] Remaining Length provided by #MQTT_GetPublishPacketSize. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer for packet serialization. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializePublish ( const MQTTPublishInfo_t * pPublishInfo , const MQTTPropBuilder_t * pPublishProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )
@@ -2709,7 +2881,7 @@ MQTTStatus_t MQTT_SerializePublish ( const MQTTPublishInfo_t * pPublishInfo , co
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_SerializePublish`](../net.lm2#L23599):**
+**Call shape [`MQTT_SerializePublish`](../net.lm2#L29153):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializePublish(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer)
@@ -2727,12 +2899,14 @@ Source: [core_mqtt_serializer.h:1374](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPublishInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] MQTT PUBLISH packet parameters. |
-| `pPublishProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT v5.0 properties for the PUBLISH packet. Can be NULL if no properties are needed. |
-| `packetId` | `c.uint16_t` | [in] packet ID generated by #MQTT_GetPacketId. |
-| `remainingLength` | `c.uint32_t` | [in] Remaining Length provided by #MQTT_GetPublishPacketSize. |
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer for packet serialization. |
+| `pPublishInfo` | `@const_MQTTPublishInfo_t` | [in] MQTT PUBLISH packet parameters. |
+| `pPublishProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT v5.0 properties for the PUBLISH packet. Can be NULL if no properties are needed. |
+| `packetId` | `uint16_t` | [in] packet ID generated by #MQTT_GetPacketId. |
+| `remainingLength` | `uint32_t` | [in] Remaining Length provided by #MQTT_GetPublishPacketSize. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer for packet serialization. |
 | `pHeaderSize` | `@size_t` | [out] Size of the serialized MQTT PUBLISH header. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializePublishHeader ( const MQTTPublishInfo_t * pPublishInfo , const MQTTPropBuilder_t * pPublishProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer , size_t * pHeaderSize )
@@ -2742,7 +2916,7 @@ MQTTStatus_t MQTT_SerializePublishHeader ( const MQTTPublishInfo_t * pPublishInf
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_SerializePublishHeader`](../net.lm2#L23639):**
+**Call shape [`MQTT_SerializePublishHeader`](../net.lm2#L29133):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializePublishHeader(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer input_pHeaderSize)
@@ -2760,10 +2934,12 @@ Source: [core_mqtt_serializer.h:1479](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPublishInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] MQTT PUBLISH packet parameters. |
-| `remainingLength` | `c.uint32_t` | [in] Remaining Length provided by #MQTT_GetPublishPacketSize. |
-| `pBuffer` | `@c.uint8_t` | [out] Buffer for packet serialization. |
+| `pPublishInfo` | `@const_MQTTPublishInfo_t` | [in] MQTT PUBLISH packet parameters. |
+| `remainingLength` | `uint32_t` | [in] Remaining Length provided by #MQTT_GetPublishPacketSize. |
+| `pBuffer` | `@uint8_t` | [out] Buffer for packet serialization. |
 | `headerSize` | `@size_t` | [out] Size of the serialized MQTT PUBLISH header. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializePublishHeaderWithoutTopic ( const MQTTPublishInfo_t * pPublishInfo , uint32_t remainingLength , uint8_t * pBuffer , size_t * headerSize )
@@ -2773,7 +2949,7 @@ MQTTStatus_t MQTT_SerializePublishHeaderWithoutTopic ( const MQTTPublishInfo_t *
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_SerializePublishHeaderWithoutTopic`](../net.lm2#L23580):**
+**Call shape [`MQTT_SerializePublishHeaderWithoutTopic`](../net.lm2#L29170):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializePublishHeaderWithoutTopic(input_pPublishInfo input_remainingLength input_pBuffer input_headerSize)
@@ -2791,12 +2967,14 @@ Source: [core_mqtt_serializer.h:1395](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSubscriptionList` | `c.lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7` | [in] List of MQTT subscription info. |
+| `pSubscriptionList` | `@const_MQTTSubscribeInfo_t` | [in] List of MQTT subscription info. |
 | `subscriptionCount` | `size_t` | [in] The number of elements in pSubscriptionList. |
-| `pSubscribeProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT v5.0 properties for the SUBSCRIBE packet. Can be NULL if no properties are needed. |
-| `packetId` | `c.uint16_t` | [in] packet ID generated by #MQTT_GetPacketId. |
-| `remainingLength` | `c.uint32_t` | [in] Remaining Length provided by #MQTT_GetSubscribePacketSize. |
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer for packet serialization. |
+| `pSubscribeProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT v5.0 properties for the SUBSCRIBE packet. Can be NULL if no properties are needed. |
+| `packetId` | `uint16_t` | [in] packet ID generated by #MQTT_GetPacketId. |
+| `remainingLength` | `uint32_t` | [in] Remaining Length provided by #MQTT_GetSubscribePacketSize. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer for packet serialization. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializeSubscribe ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pSubscribeProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )
@@ -2806,7 +2984,7 @@ MQTTStatus_t MQTT_SerializeSubscribe ( const MQTTSubscribeInfo_t * pSubscription
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_SerializeSubscribe`](../net.lm2#L23660):**
+**Call shape [`MQTT_SerializeSubscribe`](../net.lm2#L29211):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializeSubscribe(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
@@ -2824,12 +3002,14 @@ Source: [core_mqtt_serializer.h:1081](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSubscriptionList` | `c.lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7` | [in] List of MQTT subscription info to unsubscribe from. |
+| `pSubscriptionList` | `@const_MQTTSubscribeInfo_t` | [in] List of MQTT subscription info to unsubscribe from. |
 | `subscriptionCount` | `size_t` | [in] The number of elements in pSubscriptionList. |
-| `pUnsubscribeProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT 5.0 properties for the UNSUBSCRIBE packet. Can be NULL if no properties are needed. |
-| `packetId` | `c.uint16_t` | [in] Packet identifier used for the UNSUBSCRIBE packet. |
-| `remainingLength` | `c.uint32_t` | [in] Remaining Length provided by #MQTT_GetUnsubscribePacketSize. |
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer where the serialized UNSUBSCRIBE packet will be written. |
+| `pUnsubscribeProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT 5.0 properties for the UNSUBSCRIBE packet. Can be NULL if no properties are needed. |
+| `packetId` | `uint16_t` | [in] Packet identifier used for the UNSUBSCRIBE packet. |
+| `remainingLength` | `uint32_t` | [in] Remaining Length provided by #MQTT_GetUnsubscribePacketSize. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer where the serialized UNSUBSCRIBE packet will be written. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializeUnsubscribe ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pUnsubscribeProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )
@@ -2839,7 +3019,7 @@ MQTTStatus_t MQTT_SerializeUnsubscribe ( const MQTTSubscribeInfo_t * pSubscripti
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_SerializeUnsubscribe`](../net.lm2#L23680):**
+**Call shape [`MQTT_SerializeUnsubscribe`](../net.lm2#L29233):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializeUnsubscribe(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
@@ -2857,8 +3037,10 @@ Source: [core_mqtt_serializer.h:1231](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer to the property builder containing the properties. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer to the property builder containing the properties. |
 | `currentIndex` | `@size_t` | [in,out] Pointer to the current index in the property buffer. On success, updated to point to the next property. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SkipNextProperty ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex )
@@ -2930,7 +3112,7 @@ while( currentIndex < propertyBuilder.currentIndex )
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`MQTT_SkipNextProperty`](../net.lm2#L23100):**
+**Call shape [`MQTT_SkipNextProperty`](../net.lm2#L28688):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SkipNextProperty(input_pPropertyBuilder input_currentIndex)
@@ -2948,7 +3130,9 @@ Source: [core_mqtt_serializer.h:2545](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.MQTTPublishState_t` | [in] The state to convert to a string. |
+| `state` | `MQTTPublishState_t` | [in] The state to convert to a string. |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * MQTT_State_strerror ( MQTTPublishState_t state )
@@ -2958,7 +3142,7 @@ DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `const char *`.
 
-**Call shape [`MQTT_State_strerror`](../net.lm2#L22688):**
+**Call shape [`MQTT_State_strerror`](../net.lm2#L27528):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_State_strerror(input_state)
@@ -2976,7 +3160,9 @@ Source: [core_mqtt_state.h:297](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `status` | `c.MQTTStatus_t` | [in] The status to convert to a string. |
+| `status` | `MQTTStatus_t` | [in] The status to convert to a string. |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * MQTT_Status_strerror ( MQTTStatus_t status )
@@ -2986,7 +3172,7 @@ const char * MQTT_Status_strerror ( MQTTStatus_t status )
 
 **Native result:** `const char *`.
 
-**Call shape [`MQTT_Status_strerror`](../net.lm2#L22699):**
+**Call shape [`MQTT_Status_strerror`](../net.lm2#L27599):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Status_strerror(input_status)
@@ -3004,11 +3190,13 @@ Source: [core_mqtt.h:1633](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Initialized MQTT context. |
-| `pSubscriptionList` | `c.lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7` | [in] Array of MQTT subscription info. |
+| `pContext` | `@MQTTContext_t` | [in] Initialized MQTT context. |
+| `pSubscriptionList` | `@const_MQTTSubscribeInfo_t` | [in] Array of MQTT subscription info. |
 | `subscriptionCount` | `size_t` | [in] The number of elements in @ pSubscriptionList array. |
-| `packetId` | `c.uint16_t` | [in] Packet ID generated by #MQTT_GetPacketId. |
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Properties to be sent in the outgoing packet. |
+| `packetId` | `uint16_t` | [in] Packet ID generated by #MQTT_GetPacketId. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Properties to be sent in the outgoing packet. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_Subscribe ( MQTTContext_t * pContext , const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , uint16_t packetId , const MQTTPropBuilder_t * pPropertyBuilder )
@@ -3018,7 +3206,7 @@ MQTTStatus_t MQTT_Subscribe ( MQTTContext_t * pContext , const MQTTSubscribeInfo
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_Subscribe`](../net.lm2#L23893):**
+**Call shape [`MQTT_Subscribe`](../net.lm2#L27981):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Subscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
@@ -3036,11 +3224,13 @@ Source: [core_mqtt.h:972](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Initialized MQTT context. |
-| `pSubscriptionList` | `c.lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7` | [in] List of MQTT subscription info. |
+| `pContext` | `@MQTTContext_t` | [in] Initialized MQTT context. |
+| `pSubscriptionList` | `@const_MQTTSubscribeInfo_t` | [in] List of MQTT subscription info. |
 | `subscriptionCount` | `size_t` | [in] The number of elements in pSubscriptionList. |
-| `packetId` | `c.uint16_t` | [in] packet ID generated by #MQTT_GetPacketId. |
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Properties to be sent in the outgoing packet. |
+| `packetId` | `uint16_t` | [in] packet ID generated by #MQTT_GetPacketId. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Properties to be sent in the outgoing packet. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_Unsubscribe ( MQTTContext_t * pContext , const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , uint16_t packetId , const MQTTPropBuilder_t * pPropertyBuilder )
@@ -3050,7 +3240,7 @@ MQTTStatus_t MQTT_Unsubscribe ( MQTTContext_t * pContext , const MQTTSubscribeIn
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_Unsubscribe`](../net.lm2#L23903):**
+**Call shape [`MQTT_Unsubscribe`](../net.lm2#L27991):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Unsubscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
@@ -3068,8 +3258,10 @@ Source: [core_mqtt.h:1168](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pHeader` | `@c.uint8_t` | [in] The buffer holding the header content |
-| `set` | `c.bool` | [in] If true then the flag will be set else cleared |
+| `pHeader` | `@uint8_t` | [in] The buffer holding the header content |
+| `set` | `native_bool` | [in] If true then the flag will be set else cleared |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_UpdateDuplicatePublishFlag ( uint8_t * pHeader , bool set )
@@ -3079,7 +3271,7 @@ MQTTStatus_t MQTT_UpdateDuplicatePublishFlag ( uint8_t * pHeader , bool set )
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_UpdateDuplicatePublishFlag`](../net.lm2#L24260):**
+**Call shape [`MQTT_UpdateDuplicatePublishFlag`](../net.lm2#L29321):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_UpdateDuplicatePublishFlag(input_pHeader input_set)
@@ -3097,11 +3289,13 @@ Source: [core_mqtt_serializer.h:1963](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMqttContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Initialized MQTT context. |
-| `packetId` | `c.uint16_t` | [in] ID of the ack packet. |
-| `packetType` | `c.MQTTPubAckType_t` | [in] PUBACK, PUBREC, PUBREL, or PUBCOMP. |
-| `opType` | `c.MQTTStateOperation_t` | [in] Send or Receive. |
-| `pNewState` | `@c.MQTTPublishState_t` | [out] Updated state of the publish. |
+| `pMqttContext` | `@const_MQTTContext_t` | [in] Initialized MQTT context. |
+| `packetId` | `uint16_t` | [in] ID of the ack packet. |
+| `packetType` | `MQTTPubAckType_t` | [in] PUBACK, PUBREC, PUBREL, or PUBCOMP. |
+| `opType` | `MQTTStateOperation_t` | [in] Send or Receive. |
+| `pNewState` | `@MQTTPublishState_t` | [out] Updated state of the publish. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_UpdateStateAck ( const MQTTContext_t * pMqttContext , uint16_t packetId , MQTTPubAckType_t packetType , MQTTStateOperation_t opType , MQTTPublishState_t * pNewState )
@@ -3111,7 +3305,7 @@ DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_UpdateStateAck`](../net.lm2#L22921):**
+**Call shape [`MQTT_UpdateStateAck`](../net.lm2#L28435):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_UpdateStateAck(input_pMqttContext input_packetId input_packetType input_opType input_pNewState)
@@ -3129,11 +3323,13 @@ Source: [core_mqtt_state.h:183](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMqttContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Initialized MQTT context. |
-| `packetId` | `c.uint16_t` | [in] ID of the PUBLISH packet. |
-| `opType` | `c.MQTTStateOperation_t` | [in] Send or Receive. |
-| `qos` | `c.MQTTQoS_t` | [in] 0, 1, or 2. |
-| `pNewState` | `@c.MQTTPublishState_t` | [out] Updated state of the publish. |
+| `pMqttContext` | `@const_MQTTContext_t` | [in] Initialized MQTT context. |
+| `packetId` | `uint16_t` | [in] ID of the PUBLISH packet. |
+| `opType` | `MQTTStateOperation_t` | [in] Send or Receive. |
+| `qos` | `MQTTQoS_t` | [in] 0, 1, or 2. |
+| `pNewState` | `@MQTTPublishState_t` | [out] Updated state of the publish. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_UpdateStatePublish ( const MQTTContext_t * pMqttContext , uint16_t packetId , MQTTStateOperation_t opType , MQTTQoS_t qos , MQTTPublishState_t * pNewState )
@@ -3143,7 +3339,7 @@ DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_UpdateStatePublish`](../net.lm2#L22889):**
+**Call shape [`MQTT_UpdateStatePublish`](../net.lm2#L28469):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_UpdateStatePublish(input_pMqttContext input_packetId input_opType input_qos input_pNewState)
@@ -3161,9 +3357,11 @@ Source: [core_mqtt_state.h:118](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer to the property builder structure containing connect packet properties. |
-| `isRequestProblemInfoSet` | `@c.bool` | [out] Whether the request problem info field is set in the properties. |
-| `pPacketMaxSizeValue` | `@c.uint32_t` | [out] Optional pointer to get the Maximum Packet Size from the properties. If not required, NULL can be passed. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer to the property builder structure containing connect packet properties. |
+| `isRequestProblemInfoSet` | `@native_bool` | [out] Whether the request problem info field is set in the properties. |
+| `pPacketMaxSizeValue` | `@uint32_t` | [out] Optional pointer to get the Maximum Packet Size from the properties. If not required, NULL can be passed. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidateConnectProperties ( const MQTTPropBuilder_t * pPropertyBuilder , bool * isRequestProblemInfoSet , uint32_t * pPacketMaxSizeValue )
@@ -3173,7 +3371,7 @@ MQTTStatus_t MQTT_ValidateConnectProperties ( const MQTTPropBuilder_t * pPropert
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_ValidateConnectProperties`](../net.lm2#L23510):**
+**Call shape [`MQTT_ValidateConnectProperties`](../net.lm2#L28671):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidateConnectProperties(input_pPropertyBuilder input_isRequestProblemInfoSet input_pPacketMaxSizeValue)
@@ -3191,8 +3389,10 @@ Source: [core_mqtt_serializer.h:2027](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `connectSessionExpiry` | `c.uint32_t` | [in] The session expiry interval that was specified in the CONNECT packet. Used to validate that the DISCONNECT session expiry is not non-zero while connectSessionExpiry is zero. |
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer to the property builder structure containing subscribe properties. |
+| `connectSessionExpiry` | `uint32_t` | [in] The session expiry interval that was specified in the CONNECT packet. Used to validate that the DISCONNECT session expiry is not non-zero while connectSessionExpiry is zero. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer to the property builder structure containing subscribe properties. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidateDisconnectProperties ( uint32_t connectSessionExpiry , const MQTTPropBuilder_t * pPropertyBuilder )
@@ -3202,7 +3402,7 @@ MQTTStatus_t MQTT_ValidateDisconnectProperties ( uint32_t connectSessionExpiry ,
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_ValidateDisconnectProperties`](../net.lm2#L23802):**
+**Call shape [`MQTT_ValidateDisconnectProperties`](../net.lm2#L29365):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidateDisconnectProperties(input_connectSessionExpiry input_pPropertyBuilder)
@@ -3220,7 +3420,9 @@ Source: [core_mqtt_serializer.h:3166](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer to the property builder structure containing unsubscribe properties. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer to the property builder structure containing unsubscribe properties. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidatePublishAckProperties ( const MQTTPropBuilder_t * pPropertyBuilder )
@@ -3230,7 +3432,7 @@ MQTTStatus_t MQTT_ValidatePublishAckProperties ( const MQTTPropBuilder_t * pProp
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_ValidatePublishAckProperties`](../net.lm2#L22732):**
+**Call shape [`MQTT_ValidatePublishAckProperties`](../net.lm2#L29443):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(input_pPropertyBuilder)
@@ -3248,11 +3450,13 @@ Source: [core_mqtt_serializer.h:3094](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPublishInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] MQTT publish packet parameters. |
-| `retainAvailable` | `c.uint8_t` | [in] Whether server allows retain or not. |
-| `maxQos` | `c.uint8_t` | [in] Maximum QoS supported by the server. |
-| `topicAlias` | `c.uint16_t` | [in] Topic alias in the PUBLISH packet. |
-| `maxPacketSize` | `c.uint32_t` | [in] Maximum packet size allowed by the server. |
+| `pPublishInfo` | `@const_MQTTPublishInfo_t` | [in] MQTT publish packet parameters. |
+| `retainAvailable` | `uint8_t` | [in] Whether server allows retain or not. |
+| `maxQos` | `uint8_t` | [in] Maximum QoS supported by the server. |
+| `topicAlias` | `uint16_t` | [in] Topic alias in the PUBLISH packet. |
+| `maxPacketSize` | `uint32_t` | [in] Maximum packet size allowed by the server. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidatePublishParams ( const MQTTPublishInfo_t * pPublishInfo , uint8_t retainAvailable , uint8_t maxQos , uint16_t topicAlias , uint32_t maxPacketSize )
@@ -3262,7 +3466,7 @@ MQTTStatus_t MQTT_ValidatePublishParams ( const MQTTPublishInfo_t * pPublishInfo
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_ValidatePublishParams`](../net.lm2#L23618):**
+**Call shape [`MQTT_ValidatePublishParams`](../net.lm2#L29189):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidatePublishParams(input_pPublishInfo input_retainAvailable input_maxQos input_topicAlias input_maxPacketSize)
@@ -3280,9 +3484,11 @@ Source: [core_mqtt_serializer.h:3078](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `serverTopicAliasMax` | `c.uint16_t` | [in] Maximum topic alias value allowed by the server. |
-| `propBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer to the property builder structure. |
-| `topicAlias` | `@c.uint16_t` | [out] Pointer to store the topic alias value if present. |
+| `serverTopicAliasMax` | `uint16_t` | [in] Maximum topic alias value allowed by the server. |
+| `propBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer to the property builder structure. |
+| `topicAlias` | `@uint16_t` | [out] Pointer to store the topic alias value if present. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidatePublishProperties ( uint16_t serverTopicAliasMax , const MQTTPropBuilder_t * propBuilder , uint16_t * topicAlias )
@@ -3292,7 +3498,7 @@ MQTTStatus_t MQTT_ValidatePublishProperties ( uint16_t serverTopicAliasMax , con
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_ValidatePublishProperties`](../net.lm2#L23789):**
+**Call shape [`MQTT_ValidatePublishProperties`](../net.lm2#L29350):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidatePublishProperties(input_serverTopicAliasMax input_propBuilder input_topicAlias)
@@ -3310,8 +3516,10 @@ Source: [core_mqtt_serializer.h:3035](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `isSubscriptionIdAvailable` | `c.bool` | [in] Boolean indicating if subscription identifiers are supported. |
-| `propBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer to the property builder structure. |
+| `isSubscriptionIdAvailable` | `native_bool` | [in] Boolean indicating if subscription identifiers are supported. |
+| `propBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer to the property builder structure. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidateSubscribeProperties ( bool isSubscriptionIdAvailable , const MQTTPropBuilder_t * propBuilder )
@@ -3321,7 +3529,7 @@ MQTTStatus_t MQTT_ValidateSubscribeProperties ( bool isSubscriptionIdAvailable ,
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_ValidateSubscribeProperties`](../net.lm2#L22813):**
+**Call shape [`MQTT_ValidateSubscribeProperties`](../net.lm2#L27856):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidateSubscribeProperties(input_isSubscriptionIdAvailable input_propBuilder)
@@ -3339,7 +3547,9 @@ Source: [core_mqtt_serializer.h:2476](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer to the property builder structure containing unsubscribe properties. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer to the property builder structure containing unsubscribe properties. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidateUnsubscribeProperties ( const MQTTPropBuilder_t * pPropertyBuilder )
@@ -3349,7 +3559,7 @@ MQTTStatus_t MQTT_ValidateUnsubscribeProperties ( const MQTTPropBuilder_t * pPro
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_ValidateUnsubscribeProperties`](../net.lm2#L22738):**
+**Call shape [`MQTT_ValidateUnsubscribeProperties`](../net.lm2#L29450):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(input_pPropertyBuilder)
@@ -3367,7 +3577,9 @@ Source: [core_mqtt_serializer.h:3106](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer to the property builder structure containing will properties. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer to the property builder structure containing will properties. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidateWillProperties ( const MQTTPropBuilder_t * pPropertyBuilder )
@@ -3377,7 +3589,7 @@ MQTTStatus_t MQTT_ValidateWillProperties ( const MQTTPropBuilder_t * pPropertyBu
 
 **Native result:** `MQTTStatus_t`.
 
-**Call shape [`MQTT_ValidateWillProperties`](../net.lm2#L22744):**
+**Call shape [`MQTT_ValidateWillProperties`](../net.lm2#L29457):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidateWillProperties(input_pPropertyBuilder)
@@ -3395,8 +3607,10 @@ Source: [core_mqtt_serializer.h:2010](https://github.com/FreeRTOS/coreMQTT/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pPropBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer to the property builder containing MQTT properties. Must not be NULL. |
-| `pConnectProperties` | `@c.MQTTConnectionProperties_t` | [out] Pointer to the connection properties structure to be updated. Must not be NULL. |
+| `pPropBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer to the property builder containing MQTT properties. Must not be NULL. |
+| `pConnectProperties` | `@MQTTConnectionProperties_t` | [out] Pointer to the connection properties structure to be updated. Must not be NULL. |
+
+**LMX result type:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t updateContextWithConnectProps ( const MQTTPropBuilder_t * pPropBuilder , MQTTConnectionProperties_t * pConnectProperties )
@@ -3436,7 +3650,7 @@ if(status == MQTTSuccess)
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`updateContextWithConnectProps`](../net.lm2#L23353):**
+**Call shape [`updateContextWithConnectProps`](../net.lm2#L28634):**
 
 ```lm2
 net\mqtt\coremqtt\updateContextWithConnectProps(input_pPropBuilder input_pConnectProperties)

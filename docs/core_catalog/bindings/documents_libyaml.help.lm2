@@ -4,6 +4,7 @@ C99Help_documents_libyaml:
     []char: component "documents:libyaml"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/documents_libyaml.lmx"
     []char: methodGuide "help/documents_libyaml.md#method-capi_1a91736824a0826b"
     Brief:

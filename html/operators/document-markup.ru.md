@@ -10,11 +10,11 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| ezXML | [Справка](../../docs/core_catalog/bindings/documents_ezxml.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L61867) | Разбор XML в деревья с заимствованными строками атрибутов и текста. |
-| Gumbo | [Справка](../../docs/core_catalog/bindings/documents_gumbo.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L62127) | Разбор HTML5 и операции над ограниченными строками и векторами. |
-| MD4C | [Справка](../../docs/core_catalog/bindings/documents_md4c.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L62299) | Разбор Markdown через синхронные обработчики блоков, фрагментов и текста. |
-| yxml | [Справка](../../docs/core_catalog/bindings/documents_yxml.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L62344) | Побайтовый разбор XML с парсером и стеком в памяти вызывающего. |
-| Expat | [Справка](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L60870) | Потоковый разбор XML: обработчики получают элементы с атрибутами и текст. |
+| ezXML | [Справка](../../docs/core_catalog/bindings/documents_ezxml.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L68138) | Разбор XML в деревья с заимствованными строками атрибутов и текста. |
+| Gumbo | [Справка](../../docs/core_catalog/bindings/documents_gumbo.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L68408) | Разбор HTML5 и операции над ограниченными строками и векторами. |
+| MD4C | [Справка](../../docs/core_catalog/bindings/documents_md4c.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L68660) | Разбор Markdown через синхронные обработчики блоков, фрагментов и текста. |
+| yxml | [Справка](../../docs/core_catalog/bindings/documents_yxml.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L68745) | Побайтовый разбор XML с парсером и стеком в памяти вызывающего. |
+| Expat | [Справка](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L66771) | Потоковый разбор XML: обработчики получают элементы с атрибутами и текст. |
 
 ## Содержание
 
@@ -34,9 +34,9 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 | `len`, `isFinal`, `s`, `buffer`, `text`, `size`, `buffer_length`, `userdata` | Порция исходного текста и её длина в байтах; isFinal завершает поток Expat. MD4C передаёт готовые порции HTML в process_output с userdata. |
 | `encoding`, `namespaceSeparator`, `handler`, `memsuite` | Callbacks событий и передаваемое им состояние, кодировка и разделитель namespace-имён Expat. Memsuite задаёт согласованные аллокаторы парсера. |
 
-- [`document\markup\XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L61456)
+- [`document\markup\XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67868)
 
-  **Форма вызова [`XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L61456):**
+  **Форма вызова [`XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67868):**
 
   ```lm2
   document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
@@ -48,9 +48,9 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_c0746902cd2ae0dd).
 
-- [`document\markup\XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L61472)
+- [`document\markup\XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L67589)
 
-  **Форма вызова [`XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L61472):**
+  **Форма вызова [`XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L67589):**
 
   ```lm2
   document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
@@ -62,9 +62,9 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_05824a9ffe42e3ee).
 
-- [`document\markup\XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L61488)
+- [`document\markup\XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L67605)
 
-  **Форма вызова [`XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L61488):**
+  **Форма вызова [`XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L67605):**
 
   ```lm2
   document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
@@ -76,9 +76,9 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_5e8706ef1c7c4a01).
 
-- [`document\markup\XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L61572)
+- [`document\markup\XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L67767)
 
-  **Форма вызова [`XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L61572):**
+  **Форма вызова [`XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L67767):**
 
   ```lm2
   document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
@@ -90,7 +90,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_0b4f821583baddb2).
 
-- [`document\markup\XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61665)
+- [`document\markup\XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67908)
 
   **Фрагмент исходного примера:**
 
@@ -112,7 +112,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-  **Форма вызова [`XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61665):**
+  **Форма вызова [`XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67908):**
 
   ```lm2
   document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
@@ -124,7 +124,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_49d7a904d935c5d9).
 
-- [`document\markup\XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L60976)
+- [`document\markup\XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67987)
 
   **Фрагмент исходного примера:**
 
@@ -146,7 +146,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-  **Форма вызова [`XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L60976):**
+  **Форма вызова [`XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67987):**
 
   ```lm2
   document\markup\expat\XML_ParserCreate(input_encoding)
@@ -158,9 +158,9 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_4ee9f74c4d42665e).
 
-- [`document\markup\XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L61677)
+- [`document\markup\XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L67938)
 
-  **Форма вызова [`XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L61677):**
+  **Форма вызова [`XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L67938):**
 
   ```lm2
   document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
@@ -172,9 +172,9 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_86661bd30cfac284).
 
-- [`document\markup\XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L61691)
+- [`document\markup\XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L67952)
 
-  **Форма вызова [`XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L61691):**
+  **Форма вызова [`XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L67952):**
 
   ```lm2
   document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
@@ -186,7 +186,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_62bc54b9f78c93c4).
 
-- [`document\markup\XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L60951)
+- [`document\markup\XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L67032)
 
   **Фрагмент исходного примера:**
 
@@ -208,7 +208,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-  **Форма вызова [`XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L60951):**
+  **Форма вызова [`XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L67032):**
 
   ```lm2
   document\markup\expat\XML_ParserFree(input_parser)
@@ -220,9 +220,9 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_f0c0f3421de2450d).
 
-- [`document\markup\XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L61431)
+- [`document\markup\XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L67843)
 
-  **Форма вызова [`XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L61431):**
+  **Форма вызова [`XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L67843):**
 
   ```lm2
   document\markup\expat\XML_ParserReset(input_parser input_encoding)
@@ -234,9 +234,9 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_4d8855cb3ef63ed4).
 
-- [`document\markup\XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L60896)
+- [`document\markup\XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L66968)
 
-  **Форма вызова [`XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L60896):**
+  **Форма вызова [`XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L66968):**
 
   ```lm2
   document\markup\expat\XML_ResumeParser(input_parser)
@@ -248,9 +248,9 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_fb0a37ff6a66a134).
 
-- [`document\markup\XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L60999)
+- [`document\markup\XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L67260)
 
-  **Форма вызова [`XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L60999):**
+  **Форма вызова [`XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L67260):**
 
   ```lm2
   document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
@@ -262,9 +262,9 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_8bf773e1af9d9c4d).
 
-- [`document\markup\XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61301)
+- [`document\markup\XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67562)
 
-  **Форма вызова [`XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61301):**
+  **Форма вызова [`XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67562):**
 
   ```lm2
   document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
@@ -276,7 +276,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_5ea75af69220e706).
 
-- [`document\markup\XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L61010)
+- [`document\markup\XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L67271)
 
   **Фрагмент исходного примера:**
 
@@ -298,7 +298,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-  **Форма вызова [`XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L61010):**
+  **Форма вызова [`XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L67271):**
 
   ```lm2
   document\markup\expat\XML_StopParser(input_parser input_resumable)
@@ -310,9 +310,9 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_0295af201fc02376).
 
-- [`document\markup\XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L60956)
+- [`document\markup\XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67037)
 
-  **Форма вызова [`XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L60956):**
+  **Форма вызова [`XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67037):**
 
   ```lm2
   document\markup\expat\XML_UseParserAsHandlerArg(input_parser)
@@ -324,11 +324,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_e8720628062353ae).
 
-- [`document\markup\ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L61938)
+- [`document\markup\ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L68219)
 
   Обертка для ezxml_parse_str(), принимающая file descriptor. Первые попытки сопоставить файл с memory. В противном случае файл считывается в memory. Возвращает NULL в случае сбоя.
 
-  **Форма вызова [`ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L61938):**
+  **Форма вызова [`ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L68219):**
 
   ```lm2
   document\markup\ezxml\ezxml_parse_fd(input_fd)
@@ -340,11 +340,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_e05c0ef009c8dde9).
 
-- [`document\markup\ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L61916)
+- [`document\markup\ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L68147)
 
   оболочка для ezxml_parse_fd(), которая принимает имя файла
 
-  **Форма вызова [`ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L61916):**
+  **Форма вызова [`ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L68147):**
 
   ```lm2
   document\markup\ezxml\ezxml_parse_file(input_file)
@@ -356,11 +356,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_465a455d60beba97).
 
-- [`document\markup\ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L62088)
+- [`document\markup\ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L68369)
 
   Обертка для ezxml_parse_str(), принимающая файловый stream. Считывает весь stream в memory, а затем анализирует его. Для файлов XML используйте ezxml_parse_file() или ezxml_parse_fd().
 
-  **Форма вызова [`ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L62088):**
+  **Форма вызова [`ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L68369):**
 
   ```lm2
   document\markup\ezxml\ezxml_parse_fp(input_fp)
@@ -372,11 +372,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_1db9d26b8a0fa878).
 
-- [`document\markup\ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L62076)
+- [`document\markup\ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L68357)
 
   Учитывая string данных XML и ее длину, анализирует ее и создает structure ezxml. Для повышения эффективности изменяет данные, добавляя нулевые терминаторы и декодируя последовательности амперсандов. Если вы этого не хотите, скопируйте данные и передайте копию. Возвращает NULL в случае ошибки.
 
-  **Форма вызова [`ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L62076):**
+  **Форма вызова [`ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L68357):**
 
   ```lm2
   document\markup\ezxml\ezxml_parse_str(input_s input_len)
@@ -388,11 +388,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_fda3a8e750816438).
 
-- [`document\markup\gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L62182)
+- [`document\markup\gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L68510)
 
   Анализирует buffer текста UTF8 в дерево разбора GumboNode. buffer должен существовать по крайней мере столько же, сколько дерево синтаксического анализа, поскольку некоторые field (например, original_text) указывают непосредственно на исходный buffer.
 
-  **Форма вызова [`gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L62182):**
+  **Форма вызова [`gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L68510):**
 
   ```lm2
   document\markup\gumbo\gumbo_parse(input_buffer)
@@ -404,7 +404,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_c9ebbb232ddc24bc).
 
-- [`document\markup\gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L62208)
+- [`document\markup\gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L68562)
 
   Расширенная версия gumbo_parse, которая принимает явную structure параметров, buffer и длину.
 
@@ -427,7 +427,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: HTML-файл пользователя.
 
-  **Форма вызова [`gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L62208):**
+  **Форма вызова [`gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L68562):**
 
   ```lm2
   document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
@@ -439,11 +439,11 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_53d532c4109be566).
 
-- [`document\markup\md_parse`](../../docs/core_catalog/bindings/document.lm2#L62337)
+- [`document\markup\md_parse`](../../docs/core_catalog/bindings/document.lm2#L68738)
 
   Проанализируйте документ Markdown, хранящийся в string 'text' размера 'size'. Синтаксический анализатор предоставляет callback, которые необходимо вызывать во время анализа, чтобы вызывающая сторона могла отобразить документ на экране или преобразовать Markdown в другой format.
 
-  **Форма вызова [`md_parse`](../../docs/core_catalog/bindings/document.lm2#L62337):**
+  **Форма вызова [`md_parse`](../../docs/core_catalog/bindings/document.lm2#L68738):**
 
   ```lm2
   document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
@@ -455,9 +455,9 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_md4c.ru.md#method-capi_30bf1b1fd3228f1f).
 
-- [`document\markup\yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L62369)
+- [`document\markup\yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L68770)
 
-  **Форма вызова [`yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L62369):**
+  **Форма вызова [`yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L68770):**
 
   ```lm2
   document\markup\yxml\yxml_parse(input_arg1 input_arg2)
@@ -479,9 +479,9 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 ```lm2
 Examples:
     usage:
-        c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: text
-        c.MD_SIZE: size
-        c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: parser
+        @document\markup\md4c\const_MD_CHAR: text
+        document\markup\md4c\MD_SIZE: size
+        @document\markup\md4c\const_MD_PARSER: parser
         @: userdata
         return: int
         run:
@@ -512,7 +512,7 @@ Examples:
 | Read the concatenated MD_TEXT_NORMAL bytes inside the heading. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[72]` |
 | Return 1 only for this recorded order: enter DOC, enter H, text NORMAL, leave H, leave DOC. Observe the callback log, not a prefilled success flag. | `1` |
 
-[Пример LMX](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L68) · [Проверка LMX](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L108)
+[Пример LMX](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L69) · [Проверка LMX](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L109)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -526,9 +526,9 @@ Examples:
 | `xml`, `parser` | Парсер или разобранный документ выбранной библиотеки. Options задаёт конфигурацию Gumbo; её же используют при освобождении output. |
 | `name`, `off` | Имя/значение элемента или атрибута ezXML, индекс одноимённого ребёнка и место вставки; off задаёт позицию текста при вставке. |
 
-- [`document\markup\XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L61708)
+- [`document\markup\XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L67969)
 
-  **Форма вызова [`XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L61708):**
+  **Форма вызова [`XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L67969):**
 
   ```lm2
   document\markup\expat\XML_GetFeatureList()
@@ -540,9 +540,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_11b025eec4a97283).
 
-- [`document\markup\XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L60987)
+- [`document\markup\XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67248)
 
-  **Форма вызова [`XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L60987):**
+  **Форма вызова [`XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67248):**
 
   ```lm2
   document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
@@ -554,11 +554,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_e8787e17092ed803).
 
-- [`document\markup\ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L62034)
+- [`document\markup\ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L68300)
 
   Добавляет дочерний тег. off — это offset дочернего тега относительно начала символьного содержимого родительского тега. Возвращает дочерний тег.
 
-  **Форма вызова [`ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L62034):**
+  **Форма вызова [`ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L68300):**
 
   ```lm2
   document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
@@ -570,11 +570,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_5e5993d402406093).
 
-- [`document\markup\ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L61978)
+- [`document\markup\ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L68244)
 
   возвращает первый дочерний тег (на один уровень глубже) с заданным именем или NULL, если не найден
 
-  **Форма вызова [`ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L61978):**
+  **Форма вызова [`ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L68244):**
 
   ```lm2
   document\markup\ezxml\ezxml_child(input_xml input_name)
@@ -599,9 +599,9 @@ Examples:
 | `handler`, `start`, `end`, `userData`, `encodingHandlerData`, `arg`, `encoding` | Callbacks событий и передаваемое им состояние, кодировка и разделитель namespace-имён Expat. Memsuite задаёт согласованные аллокаторы парсера. |
 | `property`, `value`, `activationThresholdBytes`, `maximumAmplificationFactor`, `hash_salt`, `entropy`, `parsing`, `do_nst` | Свойство парсера и его значение, предел усиления данных, hash salt и настройки DTD/пространств имён. ThresholdBytes измеряется в байтах входа. |
 
-- [`document\markup\XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L60946)
+- [`document\markup\XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L67027)
 
-  **Форма вызова [`XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L60946):**
+  **Форма вызова [`XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L67027):**
 
   ```lm2
   document\markup\expat\XML_DefaultCurrent(input_parser)
@@ -613,9 +613,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_5e236de9a4cbdf48).
 
-- [`document\markup\XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61512)
+- [`document\markup\XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67920)
 
-  **Форма вызова [`XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61512):**
+  **Форма вызова [`XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67920):**
 
   ```lm2
   document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
@@ -627,9 +627,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_a767b61602670e98).
 
-- [`document\markup\XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61530)
+- [`document\markup\XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67725)
 
-  **Форма вызова [`XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61530):**
+  **Форма вызова [`XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67725):**
 
   ```lm2
   document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
@@ -641,9 +641,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_2592bf059f378030).
 
-- [`document\markup\XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L61420)
+- [`document\markup\XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L67832)
 
-  **Форма вызова [`XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L61420):**
+  **Форма вызова [`XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L67832):**
 
   ```lm2
   document\markup\expat\XML_SetBase(input_parser input_base)
@@ -655,9 +655,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_aaffce21d516dc3e).
 
-- [`document\markup\XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61518)
+- [`document\markup\XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67926)
 
-  **Форма вызова [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61518):**
+  **Форма вызова [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67926):**
 
   ```lm2
   document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
@@ -669,9 +669,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_48901735b112caa2).
 
-- [`document\markup\XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61536)
+- [`document\markup\XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67731)
 
-  **Форма вызова [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61536):**
+  **Форма вызова [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67731):**
 
   ```lm2
   document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
@@ -683,9 +683,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_40989275a185221d).
 
-- [`document\markup\XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61205)
+- [`document\markup\XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67466)
 
-  **Форма вызова [`XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61205):**
+  **Форма вызова [`XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67466):**
 
   ```lm2
   document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
@@ -697,9 +697,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_728d60d2550eb950).
 
-- [`document\markup\XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L61032)
+- [`document\markup\XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L67293)
 
-  **Форма вызова [`XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L61032):**
+  **Форма вызова [`XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L67293):**
 
   ```lm2
   document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
@@ -711,9 +711,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_c6799fae3f8c5fa1).
 
-- [`document\markup\XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L61043)
+- [`document\markup\XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L67304)
 
-  **Форма вызова [`XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L61043):**
+  **Форма вызова [`XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L67304):**
 
   ```lm2
   document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
@@ -725,9 +725,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_be0afb9d2301c46f).
 
-- [`document\markup\XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L61054)
+- [`document\markup\XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L67315)
 
-  **Форма вызова [`XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L61054):**
+  **Форма вызова [`XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L67315):**
 
   ```lm2
   document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
@@ -739,9 +739,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_dd25818782d71bf5).
 
-- [`document\markup\XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L61060)
+- [`document\markup\XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L67321)
 
-  **Форма вызова [`XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L61060):**
+  **Форма вызова [`XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L67321):**
 
   ```lm2
   document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
@@ -753,9 +753,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_1336f1937a8971c3).
 
-- [`document\markup\XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61229)
+- [`document\markup\XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67490)
 
-  **Форма вызова [`XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61229):**
+  **Форма вызова [`XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67490):**
 
   ```lm2
   document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
@@ -767,7 +767,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_7ebb3ba4a5a246bc).
 
-- [`document\markup\XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61071)
+- [`document\markup\XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67332)
 
   **Фрагмент исходного примера:**
 
@@ -789,7 +789,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-  **Форма вызова [`XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61071):**
+  **Форма вызова [`XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67332):**
 
   ```lm2
   document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
@@ -801,7 +801,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_3bfa2aea74fd02d2).
 
-- [`document\markup\XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61253)
+- [`document\markup\XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67514)
 
   **Фрагмент исходного примера:**
 
@@ -823,7 +823,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-  **Форма вызова [`XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61253):**
+  **Форма вызова [`XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67514):**
 
   ```lm2
   document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
@@ -835,9 +835,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_2e2aa41854eb3787).
 
-- [`document\markup\XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L61442)
+- [`document\markup\XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L67854)
 
-  **Форма вызова [`XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L61442):**
+  **Форма вызова [`XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L67854):**
 
   ```lm2
   document\markup\expat\XML_SetEncoding(input_parser input_encoding)
@@ -849,9 +849,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_f6690b77df546973).
 
-- [`document\markup\XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61082)
+- [`document\markup\XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67343)
 
-  **Форма вызова [`XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61082):**
+  **Форма вызова [`XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67343):**
 
   ```lm2
   document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
@@ -863,9 +863,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_dee98d1c89ec874d).
 
-- [`document\markup\XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61093)
+- [`document\markup\XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67354)
 
-  **Форма вызова [`XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61093):**
+  **Форма вызова [`XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67354):**
 
   ```lm2
   document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
@@ -877,9 +877,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_a6c38536e31815c5).
 
-- [`document\markup\XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61104)
+- [`document\markup\XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67365)
 
-  **Форма вызова [`XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61104):**
+  **Форма вызова [`XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67365):**
 
   ```lm2
   document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
@@ -891,9 +891,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_0d0ec409060bdff5).
 
-- [`document\markup\XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61115)
+- [`document\markup\XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67376)
 
-  **Форма вызова [`XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61115):**
+  **Форма вызова [`XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67376):**
 
   ```lm2
   document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
@@ -905,9 +905,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_484ddf04e0aaf05d).
 
-- [`document\markup\XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61126)
+- [`document\markup\XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67387)
 
-  **Форма вызова [`XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61126):**
+  **Форма вызова [`XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67387):**
 
   ```lm2
   document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
@@ -919,9 +919,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_965075ee6f9785fd).
 
-- [`document\markup\XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L61137)
+- [`document\markup\XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L67398)
 
-  **Форма вызова [`XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L61137):**
+  **Форма вызова [`XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L67398):**
 
   ```lm2
   document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
@@ -933,9 +933,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b25eff3919e44acf).
 
-- [`document\markup\XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L61583)
+- [`document\markup\XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67778)
 
-  **Форма вызова [`XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L61583):**
+  **Форма вызова [`XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67778):**
 
   ```lm2
   document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
@@ -957,9 +957,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_e3adcb4782dc1a7e).
 
-- [`document\markup\XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L61500)
+- [`document\markup\XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L67617)
 
-  **Форма вызова [`XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L61500):**
+  **Форма вызова [`XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L67617):**
 
   ```lm2
   document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
@@ -971,9 +971,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b6cc821d0286eb16).
 
-- [`document\markup\XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61277)
+- [`document\markup\XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67538)
 
-  **Форма вызова [`XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61277):**
+  **Форма вызова [`XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67538):**
 
   ```lm2
   document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
@@ -985,9 +985,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b250b4e07ab4975a).
 
-- [`document\markup\XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L61148)
+- [`document\markup\XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L67409)
 
-  **Форма вызова [`XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L61148):**
+  **Форма вызова [`XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L67409):**
 
   ```lm2
   document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
@@ -999,9 +999,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_efdc3dc869b1a84d).
 
-- [`document\markup\XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61159)
+- [`document\markup\XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67420)
 
-  **Форма вызова [`XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61159):**
+  **Форма вызова [`XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67420):**
 
   ```lm2
   document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
@@ -1013,9 +1013,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ce7de13d8d9cda3a).
 
-- [`document\markup\XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L61324)
+- [`document\markup\XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L67629)
 
-  **Форма вызова [`XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L61324):**
+  **Форма вызова [`XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L67629):**
 
   ```lm2
   document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
@@ -1027,9 +1027,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_62c9b326f1331e78).
 
-- [`document\markup\XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L61170)
+- [`document\markup\XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L67431)
 
-  **Форма вызова [`XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L61170):**
+  **Форма вызова [`XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L67431):**
 
   ```lm2
   document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
@@ -1041,9 +1041,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_eabd178e02e3e11f).
 
-- [`document\markup\XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61338)
+- [`document\markup\XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67643)
 
-  **Форма вызова [`XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61338):**
+  **Форма вызова [`XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67643):**
 
   ```lm2
   document\markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
@@ -1055,9 +1055,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_f7993c84d3164ab8).
 
-- [`document\markup\XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61366)
+- [`document\markup\XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67657)
 
-  **Форма вызова [`XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61366):**
+  **Форма вызова [`XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67657):**
 
   ```lm2
   document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
@@ -1069,9 +1069,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_47372c1b3b48b66b).
 
-- [`document\markup\XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61352)
+- [`document\markup\XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67713)
 
-  **Форма вызова [`XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61352):**
+  **Форма вызова [`XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67713):**
 
   ```lm2
   document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
@@ -1083,9 +1083,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b64ff9a5959b8413).
 
-- [`document\markup\XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L61547)
+- [`document\markup\XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L67742)
 
-  **Форма вызова [`XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L61547):**
+  **Форма вызова [`XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L67742):**
 
   ```lm2
   document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
@@ -1097,9 +1097,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_1eeb86dc0a90d0ba).
 
-- [`document\markup\XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L61181)
+- [`document\markup\XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L67442)
 
-  **Форма вызова [`XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L61181):**
+  **Форма вызова [`XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L67442):**
 
   ```lm2
   document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
@@ -1111,9 +1111,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ffeabc04a4a77d5b).
 
-- [`document\markup\XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61192)
+- [`document\markup\XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67453)
 
-  **Форма вызова [`XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61192):**
+  **Форма вызова [`XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67453):**
 
   ```lm2
   document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
@@ -1125,9 +1125,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_08500afb4606471b).
 
-- [`document\markup\XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61216)
+- [`document\markup\XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67477)
 
-  **Форма вызова [`XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61216):**
+  **Форма вызова [`XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67477):**
 
   ```lm2
   document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
@@ -1139,9 +1139,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_854408799efbcc16).
 
-- [`document\markup\XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61240)
+- [`document\markup\XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67501)
 
-  **Форма вызова [`XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61240):**
+  **Форма вызова [`XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67501):**
 
   ```lm2
   document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
@@ -1153,9 +1153,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_28d1d33903a48ba3).
 
-- [`document\markup\XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61264)
+- [`document\markup\XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67525)
 
-  **Форма вызова [`XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61264):**
+  **Форма вызова [`XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67525):**
 
   ```lm2
   document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
@@ -1167,9 +1167,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_a8d752857e97365f).
 
-- [`document\markup\XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L61290)
+- [`document\markup\XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L67551)
 
-  **Форма вызова [`XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L61290):**
+  **Форма вызова [`XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L67551):**
 
   ```lm2
   document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
@@ -1181,7 +1181,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ffa691af2a3a42cc).
 
-- [`document\markup\XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L61603)
+- [`document\markup\XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L67798)
 
   **Фрагмент исходного примера:**
 
@@ -1203,7 +1203,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-  **Форма вызова [`XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L61603):**
+  **Форма вызова [`XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L67798):**
 
   ```lm2
   document\markup\expat\XML_SetUserData(input_parser input_userData)
@@ -1215,9 +1215,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_80fe0daacd35fea2).
 
-- [`document\markup\XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61312)
+- [`document\markup\XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67573)
 
-  **Форма вызова [`XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61312):**
+  **Форма вызова [`XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67573):**
 
   ```lm2
   document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
@@ -1229,9 +1229,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ef0ebe7d44df20aa).
 
-- [`document\markup\XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L61021)
+- [`document\markup\XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L67282)
 
-  **Форма вызова [`XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L61021):**
+  **Форма вызова [`XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L67282):**
 
   ```lm2
   document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
@@ -1250,7 +1250,7 @@ Examples:
 | `parser` | Парсер или разобранный документ выбранной библиотеки. Options задаёт конфигурацию Gumbo; её же используют при освобождении output. |
 | `code`, `status` | Код ошибки для текстового описания либо место для текущего XML_ParsingStatus. |
 
-- [`document\markup\XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L60966)
+- [`document\markup\XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L67197)
 
   **Фрагмент исходного примера:**
 
@@ -1272,7 +1272,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-  **Форма вызова [`XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L60966):**
+  **Форма вызова [`XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L67197):**
 
   ```lm2
   document\markup\expat\XML_ErrorString(input_code)
@@ -1284,9 +1284,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_47aa5b7890ac2eb4).
 
-- [`document\markup\XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L61716)
+- [`document\markup\XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L67977)
 
-  **Форма вызова [`XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L61716):**
+  **Форма вызова [`XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L67977):**
 
   ```lm2
   document\markup\expat\XML_ExpatVersion()
@@ -1298,9 +1298,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_580f9c57f65d092f).
 
-- [`document\markup\XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L61700)
+- [`document\markup\XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L67961)
 
-  **Форма вызова [`XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L61700):**
+  **Форма вызова [`XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L67961):**
 
   ```lm2
   document\markup\expat\XML_ExpatVersionInfo()
@@ -1322,9 +1322,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_3c8b73831a16ce0a).
 
-- [`document\markup\XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L60914)
+- [`document\markup\XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L67009)
 
-  **Форма вызова [`XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L60914):**
+  **Форма вызова [`XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L67009):**
 
   ```lm2
   document\markup\expat\XML_GetCurrentByteCount64(input_parser)
@@ -1346,9 +1346,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_2e5126f02e2cb4ea).
 
-- [`document\markup\XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L60878)
+- [`document\markup\XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L66991)
 
-  **Форма вызова [`XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L60878):**
+  **Форма вызова [`XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L66991):**
 
   ```lm2
   document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
@@ -1370,9 +1370,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_8f61b7318e3fdeca).
 
-- [`document\markup\XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L60919)
+- [`document\markup\XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L67014)
 
-  **Форма вызова [`XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L60919):**
+  **Форма вызова [`XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L67014):**
 
   ```lm2
   document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
@@ -1394,7 +1394,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_1ad544854b5b006b).
 
-- [`document\markup\XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L60924)
+- [`document\markup\XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L67019)
 
   **Фрагмент исходного примера:**
 
@@ -1416,7 +1416,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-  **Форма вызова [`XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L60924):**
+  **Форма вызова [`XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L67019):**
 
   ```lm2
   document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
@@ -1428,7 +1428,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_34b7ef32abb4b031).
 
-- [`document\markup\XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L60887)
+- [`document\markup\XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L66959)
 
   **Фрагмент исходного примера:**
 
@@ -1450,7 +1450,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-  **Форма вызова [`XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L60887):**
+  **Форма вызова [`XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L66959):**
 
   ```lm2
   document\markup\expat\XML_GetErrorCode(input_parser)
@@ -1462,9 +1462,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_73a8f7b613882994).
 
-- [`document\markup\XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L61625)
+- [`document\markup\XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L67820)
 
-  **Форма вызова [`XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L61625):**
+  **Форма вызова [`XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L67820):**
 
   ```lm2
   document\markup\expat\XML_GetParsingStatus(input_parser input_status)
@@ -1486,8 +1486,8 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.XML_Parser: parser
-        return: c.uint64_t
+        document\markup\expat\XML_Parser: parser
+        return: uint64_t
         run:
             return: document\markup\XML_GetCurrentLineNumber64(parser)
 ```
@@ -1505,7 +1505,7 @@ Examples:
 
 Проверка ожидает нативный результат: `3`.
 
-[Пример LMX](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L60)
+[Пример LMX](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L61)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1517,7 +1517,7 @@ Examples:
 | `size`, `len` | Порция исходного текста и её длина в байтах; isFinal завершает поток Expat. MD4C передаёт готовые порции HTML в process_output с userdata. |
 | `property`, `value`, `ptr`, `offset`, `model` | Память/модель содержимого, выделенная парсером, либо запрашиваемое свойство. Offset получает смещение текущего участка входного контекста. |
 
-- [`document\markup\XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L61614)
+- [`document\markup\XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L67809)
 
   **Фрагмент исходного примера:**
 
@@ -1539,7 +1539,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-  **Форма вызова [`XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L61614):**
+  **Форма вызова [`XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L67809):**
 
   ```lm2
   document\markup\expat\XML_FreeContentModel(input_parser input_model)
@@ -1551,9 +1551,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_87474315b2bf15c3).
 
-- [`document\markup\XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L60905)
+- [`document\markup\XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L67000)
 
-  **Форма вызова [`XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L60905):**
+  **Форма вызова [`XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L67000):**
 
   ```lm2
   document\markup\expat\XML_GetBase(input_parser)
@@ -1565,7 +1565,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_373d980f444c88ae).
 
-- [`document\markup\XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L61558)
+- [`document\markup\XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L67753)
 
   **Фрагмент исходного примера:**
 
@@ -1587,7 +1587,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-  **Форма вызова [`XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L61558):**
+  **Форма вызова [`XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L67753):**
 
   ```lm2
   document\markup\expat\XML_GetBuffer(input_parser input_len)
@@ -1599,9 +1599,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_bb3ecd4e78be4eec).
 
-- [`document\markup\XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61651)
+- [`document\markup\XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67894)
 
-  **Форма вызова [`XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61651):**
+  **Форма вызова [`XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67894):**
 
   ```lm2
   document\markup\expat\XML_GetBuffer64(input_parser input_len)
@@ -1613,9 +1613,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_98c2d91e795620fc).
 
-- [`document\markup\XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L60933)
+- [`document\markup\XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L66977)
 
-  **Форма вызова [`XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L60933):**
+  **Форма вызова [`XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L66977):**
 
   ```lm2
   document\markup\expat\XML_GetIdAttributeIndex(input_parser)
@@ -1637,9 +1637,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_bac70aff323f748c).
 
-- [`document\markup\XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L61639)
+- [`document\markup\XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L67882)
 
-  **Форма вызова [`XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L61639):**
+  **Форма вызова [`XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L67882):**
 
   ```lm2
   document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
@@ -1651,9 +1651,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_dd8288bf54fed455).
 
-- [`document\markup\XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61380)
+- [`document\markup\XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67671)
 
-  **Форма вызова [`XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61380):**
+  **Форма вызова [`XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67671):**
 
   ```lm2
   document\markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
@@ -1665,9 +1665,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_714bed509313ae45).
 
-- [`document\markup\XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61408)
+- [`document\markup\XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67685)
 
-  **Форма вызова [`XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61408):**
+  **Форма вызова [`XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67685):**
 
   ```lm2
   document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
@@ -1679,9 +1679,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_10a19c4c3251c35f).
 
-- [`document\markup\XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61394)
+- [`document\markup\XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67699)
 
-  **Форма вызова [`XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61394):**
+  **Форма вызова [`XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67699):**
 
   ```lm2
   document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
@@ -1693,9 +1693,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_165a7bd9809470a1).
 
-- [`document\markup\XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L60938)
+- [`document\markup\XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L66982)
 
-  **Форма вызова [`XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L60938):**
+  **Форма вызова [`XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L66982):**
 
   ```lm2
   document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
@@ -1707,9 +1707,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_7ecae66ef4559ba7).
 
-- [`document\markup\XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L61593)
+- [`document\markup\XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L67788)
 
-  **Форма вызова [`XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L61593):**
+  **Форма вызова [`XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L67788):**
 
   ```lm2
   document\markup\expat\XML_MemFree(input_parser input_ptr)
@@ -1745,11 +1745,11 @@ Examples:
 | `s`, `input`, `input_size`, `userdata`, `process_output` | Порция исходного текста и её длина в байтах; isFinal завершает поток Expat. MD4C передаёт готовые порции HTML в process_output с userdata. |
 | `name`, `attr`, `value`, `txt`, `idx`, `off`, `dest`, `target` | Имя/значение элемента или атрибута ezXML, индекс одноимённого ребёнка и место вставки; off задаёт позицию текста при вставке. |
 
-- [`document\markup\ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L61966)
+- [`document\markup\ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L68232)
 
   возвращает значение запрошенного атрибута тега или NULL, если не найдено
 
-  **Форма вызова [`ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L61966):**
+  **Форма вызова [`ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L68232):**
 
   ```lm2
   document\markup\ezxml\ezxml_attr(input_xml input_attr)
@@ -1761,11 +1761,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_d40db43917262b03).
 
-- [`document\markup\ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L61876)
+- [`document\markup\ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L68178)
 
   удаляет тег вместе с его подтегами, не освобождая его memory
 
-  **Форма вызова [`ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L61876):**
+  **Форма вызова [`ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L68178):**
 
   ```lm2
   document\markup\ezxml\ezxml_cut(input_xml)
@@ -1777,11 +1777,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_23e3cb58bf89e52b).
 
-- [`document\markup\ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L61886)
+- [`document\markup\ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L68188)
 
   возвращает сообщение об ошибке parser или пустую string, если ее нет
 
-  **Форма вызова [`ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L61886):**
+  **Форма вызова [`ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L68188):**
 
   ```lm2
   document\markup\ezxml\ezxml_error(input_xml)
@@ -1793,11 +1793,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_faee904cba24c597).
 
-- [`document\markup\ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L61905)
+- [`document\markup\ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L68207)
 
   освобождает memory, выделенную для structure ezxml
 
-  **Форма вызова [`ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L61905):**
+  **Форма вызова [`ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L68207):**
 
   ```lm2
   document\markup\ezxml\ezxml_free(input_xml)
@@ -1819,11 +1819,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_e15635c914c8e95e).
 
-- [`document\markup\ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L62061)
+- [`document\markup\ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L68329)
 
   Возвращает N-й тег с тем же именем в том же разделе на той же глубине или NULL, если он не найден. index 0 возвращает указанный тег.
 
-  **Форма вызова [`ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L62061):**
+  **Форма вызова [`ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L68329):**
 
   ```lm2
   document\markup\ezxml\ezxml_idx(input_xml input_idx)
@@ -1835,11 +1835,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_e808c9fb7010b0a3).
 
-- [`document\markup\ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L61953)
+- [`document\markup\ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L68315)
 
   вставляет существующий тег в structure ezxml
 
-  **Форма вызова [`ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L61953):**
+  **Форма вызова [`ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L68315):**
 
   ```lm2
   document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
@@ -1851,11 +1851,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_6f2046823b043242).
 
-- [`document\markup\ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L61926)
+- [`document\markup\ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L68157)
 
   возвращает новую пустую structure ezxml с заданным именем корневого тега
 
-  **Форма вызова [`ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L61926):**
+  **Форма вызова [`ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L68157):**
 
   ```lm2
   document\markup\ezxml\ezxml_new(input_name)
@@ -1867,11 +1867,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_9bc2d779acaa09fb).
 
-- [`document\markup\ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L61990)
+- [`document\markup\ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L68256)
 
   возвращает завершенный array инструкций обработки NULL для заданной цели
 
-  **Форма вызова [`ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L61990):**
+  **Форма вызова [`ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L68256):**
 
   ```lm2
   document\markup\ezxml\ezxml_pi(input_xml input_target)
@@ -1883,11 +1883,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_98090be0e798bf9f).
 
-- [`document\markup\ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L62018)
+- [`document\markup\ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L68284)
 
   Устанавливает данный атрибут тега или добавляет новый атрибут, если он не найден. Значение NULL удалит указанный атрибут. Возвращает указанный тег.
 
-  **Форма вызова [`ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L62018):**
+  **Форма вызова [`ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L68284):**
 
   ```lm2
   document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
@@ -1899,11 +1899,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_de5b4a1fa60dd301).
 
-- [`document\markup\ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L62047)
+- [`document\markup\ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L68342)
 
   устанавливает flag для данного тега и возвращает тег
 
-  **Форма вызова [`ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L62047):**
+  **Форма вызова [`ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L68342):**
 
   ```lm2
   document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
@@ -1915,11 +1915,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_bbe2b58e6c125af7).
 
-- [`document\markup\ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L62002)
+- [`document\markup\ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L68268)
 
   устанавливает символьное содержимое для данного тега и возвращает тег
 
-  **Форма вызова [`ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L62002):**
+  **Форма вызова [`ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L68268):**
 
   ```lm2
   document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
@@ -1931,11 +1931,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_d1e703225cac16c7).
 
-- [`document\markup\ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L61896)
+- [`document\markup\ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L68198)
 
   Преобразует structure ezxml обратно в xml. Возвращает string данных XML, которую необходимо освободить.
 
-  **Форма вызова [`ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L61896):**
+  **Форма вызова [`ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L68198):**
 
   ```lm2
   document\markup\ezxml\ezxml_toxml(input_xml)
@@ -1947,7 +1947,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_3f78ca0b18a71760).
 
-- [`document\markup\md_html`](../../docs/core_catalog/bindings/document.lm2#L62318)
+- [`document\markup\md_html`](../../docs/core_catalog/bindings/document.lm2#L68719)
 
   Преобразуйте Markdown в HTML.
 
@@ -1971,7 +1971,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Markdown из stdin или указанного файла.
 
-  **Форма вызова [`md_html`](../../docs/core_catalog/bindings/document.lm2#L62318):**
+  **Форма вызова [`md_html`](../../docs/core_catalog/bindings/document.lm2#L68719):**
 
   ```lm2
   document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
@@ -1983,11 +1983,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_md4c.ru.md#method-capi_cc00007eea7cd145).
 
-- [`document\markup\yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L62396)
+- [`document\markup\yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L68797)
 
   Может вызываться после того, как в yxml_parse() был передан последний символ. Возвращает YXML_OK, если документ XML действителен, и YXML_EEOF в противном случае. Использование этой function на самом деле не обязательно, но ее можно использовать для обнаружения документов, которые заканчиваются неправильно. В частности, возвращается ошибка, когда документ XML не содержит (полный) корневой элемент или когда документ заканчивается в комментарии или инструкции обработки.
 
-  **Форма вызова [`yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L62396):**
+  **Форма вызова [`yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L68797):**
 
   ```lm2
   document\markup\yxml\yxml_eof(input_arg1)
@@ -1999,9 +1999,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#method-capi_23a6863cfadd7c26).
 
-- [`document\markup\yxml_init`](../../docs/core_catalog/bindings/document.lm2#L62382)
+- [`document\markup\yxml_init`](../../docs/core_catalog/bindings/document.lm2#L68783)
 
-  **Форма вызова [`yxml_init`](../../docs/core_catalog/bindings/document.lm2#L62382):**
+  **Форма вызова [`yxml_init`](../../docs/core_catalog/bindings/document.lm2#L68783):**
 
   ```lm2
   document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
@@ -2013,11 +2013,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#method-capi_9ebfdf3b6695c6fa).
 
-- [`document\markup\yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L62357)
+- [`document\markup\yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L68758)
 
   Возвращает длину имени элемента (x->elem), имени атрибута (x->attr) или имени PI (x->pi). Эту function следует использовать только непосредственно после того, как token YXML_ELEMSTART, YXML_ATTRSTART  или YXML_PISTART (соответственно) были возвращены function yxml_parse(), вызов ее в любое другое время может не дать правильных результатов. Эту function также не следует использовать для string, отличных от x->elem, x->attr или x->pi.
 
-  **Форма вызова [`yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L62357):**
+  **Форма вызова [`yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L68758):**
 
   ```lm2
   document\markup\yxml\yxml_symlen(input_x input_s)
@@ -2039,9 +2039,9 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.ezxml_t: xml
-        c.lmx_documents_ezxml_readonly_char_5a2ccfaee5: attr
-        return: c.lmx_documents_ezxml_readonly_char_8c60f8b37f
+        document\markup\ezxml\ezxml_t: xml
+        const_char_ptr: attr
+        return: const_char_ptr
         run:
             return: document\markup\ezxml_attr(xml attr)
 ```
@@ -2055,7 +2055,7 @@ Examples:
 
 Проверка ожидает нативный результат: `NULL`.
 
-[Пример LMX](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L50) · [Проверка LMX](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L64)
+[Пример LMX](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L65)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -2069,8 +2069,8 @@ Examples:
 ```lm2
 Examples:
     usage:
-        @c.yxml_t: x
-        c.lmx_documents_yxml_readonly_char_ab82662916: s
+        @document\markup\yxml\yxml_t: x
+        const_char_ptr: s
         return: size_t
         run:
             return: document\markup\yxml_symlen(x s)
@@ -2089,7 +2089,7 @@ Examples:
 
 Проверка ожидает нативный результат: `4`.
 
-[Пример LMX](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L50) · [Проверка LMX](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L64)
+[Пример LMX](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L65)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -2103,7 +2103,7 @@ Gumbo различает исходное написание тега и нор�
 | `options`, `output` | Парсер или разобранный документ выбранной библиотеки. Options задаёт конфигурацию Gumbo; её же используют при освобождении output. |
 | `tagname`, `str1`, `str2`, `tag`, `name`, `attrs`, `text`, `length` | Имя тега/атрибута или строковый диапазон Gumbo. Вектор содержит элементы разобранного дерева; element выбирает искомое вхождение. |
 
-- [`document\markup\gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L62220)
+- [`document\markup\gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L68574)
 
   Освободите memory, используемую для дерева разбора и ошибок синтаксического анализа.
 
@@ -2122,7 +2122,7 @@ Gumbo различает исходное написание тега и нор�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: HTML-файл пользователя.
 
-  **Форма вызова [`gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L62220):**
+  **Форма вызова [`gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L68574):**
 
   ```lm2
   document\markup\gumbo\gumbo_destroy_output(input_options input_output)
@@ -2134,11 +2134,11 @@ Gumbo различает исходное написание тега и нор�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_be734616003b04fd).
 
-- [`document\markup\gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L62234)
+- [`document\markup\gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L68588)
 
   Учитывая вектор GumboAttributes, найдите тот, который имеет указанное имя, и верните его или NULL, если такого атрибута не существует. При этом используется совпадение без учета регистра, поскольку HTML не учитывает регистр.
 
-  **Форма вызова [`gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L62234):**
+  **Форма вызова [`gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L68588):**
 
   ```lm2
   document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
@@ -2150,11 +2150,11 @@ Gumbo различает исходное написание тега и нор�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_ae6679635bb5e163).
 
-- [`document\markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L62170)
+- [`document\markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68634)
 
   Исправляет регистр элементов SVG, которые не все написаны строчными буквами. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign Это не делается во время анализа, поскольку нет места для хранения измененного имени тега. tag_name — это перечисление (которое будет TAG_UNKNOWN для большинства тегов SVG без специальной обработки), а original_tag_name — pointer на исходный buffer. Вместо этого мы предоставляем эту вспомогательную function, которую клиенты могут использовать для переименования тегов SVG по мере необходимости. Возвращает тэг SVG с нормализацией регистра, если найдена замена, или NULL, если нормализация не требуется. return value — это статические данные, принадлежащие библиотеке.
 
-  **Форма вызова [`gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L62170):**
+  **Форма вызова [`gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68634):**
 
   ```lm2
   document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
@@ -2166,11 +2166,11 @@ Gumbo различает исходное написание тега и нор�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_dd70a688154d68a9).
 
-- [`document\markup\gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L62137)
+- [`document\markup\gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L68458)
 
   Возвращает нормализованное имя тега (обычно в нижнем регистре, за исключением внешнего контента) для перечисления GumboTag. return value — это статические данные, принадлежащие библиотеке.
 
-  **Форма вызова [`gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L62137):**
+  **Форма вызова [`gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L68458):**
 
   ```lm2
   document\markup\gumbo\gumbo_normalized_tagname(input_tag)
@@ -2182,11 +2182,11 @@ Gumbo различает исходное написание тега и нор�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_0e1e4b31c44256f7).
 
-- [`document\markup\gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L62150)
+- [`document\markup\gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L68614)
 
   Сравнивает два GumboStringPieces и возвращает true, если они равны, или false в противном случае.
 
-  **Форма вызова [`gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L62150):**
+  **Форма вызова [`gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L68614):**
 
   ```lm2
   document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
@@ -2198,11 +2198,11 @@ Gumbo различает исходное написание тега и нор�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_cafcbfab56552dae).
 
-- [`document\markup\gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L62157)
+- [`document\markup\gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L68621)
 
   Сравнивает два GumboStringPieces, игнорируя регистр, и возвращает true, если они равны, или false в противном случае.
 
-  **Форма вызова [`gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L62157):**
+  **Форма вызова [`gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L68621):**
 
   ```lm2
   document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
@@ -2214,11 +2214,11 @@ Gumbo различает исходное написание тега и нор�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_b28737df7f011191).
 
-- [`document\markup\gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L62193)
+- [`document\markup\gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L68521)
 
   Преобразует string имени тега (которая может быть в верхнем или смешанном регистре) в перечисление тегов. Версия `tag` предполагает, что `tagname` будет завершаться NULL.
 
-  **Форма вызова [`gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L62193):**
+  **Форма вызова [`gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L68521):**
 
   ```lm2
   document\markup\gumbo\gumbo_tag_enum(input_tagname)
@@ -2230,11 +2230,11 @@ Gumbo различает исходное написание тега и нор�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_1e16ec3fea535930).
 
-- [`document\markup\gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L62273)
+- [`document\markup\gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L68601)
 
   Извлекает имя тега из field original_text элемента или token, удаляя символы </> и атрибуты и соответствующим образом корректируя переданный GumboStringPiece. Имя тега указано в исходном регистре и использует общий buffer с исходным текстом, чтобы упростить управление memory. Поведение не определено, если передается фрагмент string, который не представляет тег HTML (<tagname> или </tagname>). Если фрагмент string полностью пуст (pointer данных NULL), то эта function успешно завершится как недействующая.
 
-  **Форма вызова [`gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L62273):**
+  **Форма вызова [`gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L68601):**
 
   ```lm2
   document\markup\gumbo\gumbo_tag_from_original_text(input_text)
@@ -2246,9 +2246,9 @@ Gumbo различает исходное написание тега и нор�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_7888b70b8f37675f).
 
-- [`document\markup\gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L62246)
+- [`document\markup\gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L68533)
 
-  **Форма вызова [`gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L62246):**
+  **Форма вызова [`gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L68533):**
 
   ```lm2
   document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
@@ -2260,11 +2260,11 @@ Gumbo различает исходное написание тега и нор�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_b63b50c074d02711).
 
-- [`document\markup\gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L62260)
+- [`document\markup\gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L68547)
 
   Возвращает первый index, по которому элемент появляется в этом векторе (проверка на равенство pointer), или -1, если он никогда не появляется.
 
-  **Форма вызова [`gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L62260):**
+  **Форма вызова [`gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L68547):**
 
   ```lm2
   document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)
@@ -2286,9 +2286,9 @@ Gumbo различает исходное написание тега и нор�
 ```lm2
 Examples:
     usage:
-        c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408: str1
-        c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408: str2
-        return: c.bool
+        @document\markup\gumbo\const_GumboStringPiece: str1
+        @document\markup\gumbo\const_GumboStringPiece: str2
+        return: native_bool
         run:
             return: document\markup\gumbo_string_equals(str1 str2)
 ```
@@ -2302,6 +2302,6 @@ Examples:
 
 Проверка ожидает нативный результат: `1`.
 
-[Пример LMX](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L49) · [Проверка LMX](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L63)
+[Пример LMX](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L50) · [Проверка LMX](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L64)
 
 Статус исполнения проверок: `NOT_RUN`.

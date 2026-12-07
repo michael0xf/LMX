@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `substream` | `@c.pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | — |
+| `substream` | `@pb_istream_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_close_string_substream ( pb_istream_t * stream , pb_istream_t * substream )
@@ -22,7 +24,7 @@ bool pb_close_string_substream ( pb_istream_t * stream , pb_istream_t * substrea
 
 **Native result:** `bool`.
 
-**Call shape [`pb_close_string_substream`](../document.lm2#L7734):**
+**Call shape [`pb_close_string_substream`](../document.lm2#L8214):**
 
 ```lm2
 document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
@@ -42,9 +44,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `stream` | `@pb_istream_t` | — |
+| `fields` | `@const_pb_msgdesc_t` | — |
 | `dest_struct` | `@` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_decode ( pb_istream_t * stream , const pb_msgdesc_t * fields , void * dest_struct )
@@ -64,7 +68,7 @@ pb_decode(&stream, MyMessage_fields, &msg);
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode`](../document.lm2#L7380):**
+**Call shape [`pb_decode`](../document.lm2#L7816):**
 
 ```lm2
 document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
@@ -82,8 +86,10 @@ Source: [pb_decode.h:81](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `dest` | `@c.bool` | — |
+| `stream` | `@pb_istream_t` | — |
+| `dest` | `@native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_decode_bool ( pb_istream_t * stream , bool * dest )
@@ -95,7 +101,7 @@ Field decoders
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_bool`](../document.lm2#L7426):**
+**Call shape [`pb_decode_bool`](../document.lm2#L7872):**
 
 ```lm2
 document\binary\nanopb\pb_decode_bool(input_stream input_dest)
@@ -113,8 +119,10 @@ Source: [pb_decode.c:1448](https://github.com/nanopb/nanopb/blob/93550bb52a6216a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | — |
 | `dest` | `@float` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_decode_double_as_float ( pb_istream_t * stream , float * dest )
@@ -124,7 +132,7 @@ Decode a double value into float variable.
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_double_as_float`](../document.lm2#L7526):**
+**Call shape [`pb_decode_double_as_float`](../document.lm2#L7846):**
 
 ```lm2
 document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
@@ -142,10 +150,12 @@ Source: [pb_decode.h:204](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `stream` | `@pb_istream_t` | — |
+| `fields` | `@const_pb_msgdesc_t` | — |
 | `dest_struct` | `@` | — |
-| `flags` | `unsigned` | — |
+| `flags` | `uint` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_decode_ex ( pb_istream_t * stream , const pb_msgdesc_t * fields , void * dest_struct , unsigned int flags )
@@ -175,7 +185,7 @@ Multiple flags can be combined with bitwise or (| operator)
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_ex`](../document.lm2#L7363):**
+**Call shape [`pb_decode_ex`](../document.lm2#L7833):**
 
 ```lm2
 document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
@@ -193,8 +203,10 @@ Source: [pb_decode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | — |
 | `dest` | `@` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_decode_fixed32 ( pb_istream_t * stream , void * dest )
@@ -204,7 +216,7 @@ Decode a fixed32, sfixed32 or float value. You need to pass a pointer to a 4-byt
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_fixed32`](../document.lm2#L7406):**
+**Call shape [`pb_decode_fixed32`](../document.lm2#L7792):**
 
 ```lm2
 document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
@@ -222,8 +234,10 @@ Source: [pb_decode.h:193](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | — |
 | `dest` | `@` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_decode_fixed64 ( pb_istream_t * stream , void * dest )
@@ -233,7 +247,7 @@ Decode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-by
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_fixed64`](../document.lm2#L7413):**
+**Call shape [`pb_decode_fixed64`](../document.lm2#L7799):**
 
 ```lm2
 document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
@@ -251,8 +265,10 @@ Source: [pb_decode.h:198](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `dest` | `@c.int64_t` | — |
+| `stream` | `@pb_istream_t` | — |
+| `dest` | `@int64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_decode_svarint ( pb_istream_t * stream , int64_t * dest )
@@ -262,7 +278,7 @@ Decode an integer in the zig-zagged svarint format. This works for sint32 and si
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_svarint`](../document.lm2#L7439):**
+**Call shape [`pb_decode_svarint`](../document.lm2#L7859):**
 
 ```lm2
 document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
@@ -280,10 +296,12 @@ Source: [pb_decode.h:185](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `wire_type` | `@c.pb_wire_type_t` | — |
-| `tag` | `@c.uint32_t` | — |
-| `eof` | `@c.bool` | — |
+| `stream` | `@pb_istream_t` | — |
+| `wire_type` | `@pb_wire_type_t` | — |
+| `tag` | `@uint32_t` | — |
+| `eof` | `@native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_decode_tag ( pb_istream_t * stream , pb_wire_type_t * wire_type , uint32_t * tag , bool * eof )
@@ -293,7 +311,7 @@ Decode the tag for the next field in the stream. Gives the wire type and field t
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_tag`](../document.lm2#L7487):**
+**Call shape [`pb_decode_tag`](../document.lm2#L7920):**
 
 ```lm2
 document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
@@ -311,8 +329,10 @@ Source: [pb_decode.h:163](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `dest` | `@c.uint64_t` | — |
+| `stream` | `@pb_istream_t` | — |
+| `dest` | `@uint64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_decode_varint ( pb_istream_t * stream , uint64_t * dest )
@@ -322,7 +342,7 @@ Decode an integer in the varint format. This works for enum, int32, int64, uint3
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_varint`](../document.lm2#L7513):**
+**Call shape [`pb_decode_varint`](../document.lm2#L7946):**
 
 ```lm2
 document\binary\nanopb\pb_decode_varint(input_stream input_dest)
@@ -340,8 +360,10 @@ Source: [pb_decode.h:170](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `dest` | `@c.uint32_t` | — |
+| `stream` | `@pb_istream_t` | — |
+| `dest` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_decode_varint32 ( pb_istream_t * stream , uint32_t * dest )
@@ -351,7 +373,7 @@ Decode an integer in the varint format. This works for enum, int32, and uint32 f
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_varint32`](../document.lm2#L7500):**
+**Call shape [`pb_decode_varint32`](../document.lm2#L7933):**
 
 ```lm2
 document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
@@ -369,9 +391,11 @@ Source: [pb_decode.h:178](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `istream` | `@c.pb_istream_t` | — |
-| `ostream` | `@c.pb_ostream_t` | — |
-| `field` | `c.lmx_archives_nanopb_readonly_pb_field_t_b470c05074` | — |
+| `istream` | `@pb_istream_t` | — |
+| `ostream` | `@pb_ostream_t` | — |
+| `field` | `@const_pb_field_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pb_default_field_callback ( pb_istream_t * istream , pb_ostream_t * ostream , const pb_field_t * field )
@@ -379,7 +403,7 @@ extern bool pb_default_field_callback ( pb_istream_t * istream , pb_ostream_t * 
 
 **Native result:** `bool`.
 
-**Call shape [`pb_default_field_callback`](../document.lm2#L7469):**
+**Call shape [`pb_default_field_callback`](../document.lm2#L7902):**
 
 ```lm2
 document\binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
@@ -399,9 +423,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
-| `src_struct` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `fields` | `@const_pb_msgdesc_t` | — |
+| `src_struct` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_encode ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const void * src_struct )
@@ -424,7 +450,7 @@ Encode all fields *
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode`](../document.lm2#L7617):**
+**Call shape [`pb_encode`](../document.lm2#L8069):**
 
 ```lm2
 document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
@@ -442,10 +468,12 @@ Source: [pb_encode.c:517](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
-| `src_struct` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
-| `flags` | `unsigned` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `fields` | `@const_pb_msgdesc_t` | — |
+| `src_struct` | `const_void_ptr` | — |
+| `flags` | `uint` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_encode_ex ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const void * src_struct , unsigned int flags )
@@ -464,7 +492,7 @@ is a better option for compatibility.
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_ex`](../document.lm2#L7600):**
+**Call shape [`pb_encode_ex`](../document.lm2#L8096):**
 
 ```lm2
 document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
@@ -482,8 +510,10 @@ Source: [pb_encode.h:79](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `value` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `value` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_encode_fixed32 ( pb_ostream_t * stream , const void * value )
@@ -493,7 +523,7 @@ Encode a fixed32, sfixed32 or float value. You need to pass a pointer to a 4-byt
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_fixed32`](../document.lm2#L7640):**
+**Call shape [`pb_encode_fixed32`](../document.lm2#L7959):**
 
 ```lm2
 document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
@@ -511,8 +541,10 @@ Source: [pb_encode.h:168](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `value` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `value` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_encode_fixed64 ( pb_ostream_t * stream , const void * value )
@@ -522,7 +554,7 @@ Encode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-by
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_fixed64`](../document.lm2#L7647):**
+**Call shape [`pb_encode_fixed64`](../document.lm2#L7966):**
 
 ```lm2
 document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
@@ -540,8 +572,10 @@ Source: [pb_encode.h:173](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
+| `stream` | `@pb_ostream_t` | — |
 | `value` | `float` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_encode_float_as_double ( pb_ostream_t * stream , float value )
@@ -551,7 +585,7 @@ Encode a float value so that it appears like a double in the encoded message.
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_float_as_double`](../document.lm2#L7689):**
+**Call shape [`pb_encode_float_as_double`](../document.lm2#L7979):**
 
 ```lm2
 document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
@@ -569,9 +603,11 @@ Source: [pb_encode.h:179](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `buffer` | `c.lmx_archives_nanopb_readonly_pb_byte_t_b84d97abda` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `buffer` | `@const_pb_byte_t` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_encode_string ( pb_ostream_t * stream , const pb_byte_t * buffer , size_t size )
@@ -581,7 +617,7 @@ Encode a string or bytes type field. For strings, pass strlen(s) as size.
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_string`](../document.lm2#L7569):**
+**Call shape [`pb_encode_string`](../document.lm2#L8038):**
 
 ```lm2
 document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
@@ -599,9 +635,11 @@ Source: [pb_encode.h:165](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
-| `src_struct` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `fields` | `@const_pb_msgdesc_t` | — |
+| `src_struct` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_encode_submessage ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const void * src_struct )
@@ -611,7 +649,7 @@ Encode a submessage field. You need to pass the pb_field_t array and pointer to 
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_submessage`](../document.lm2#L7627):**
+**Call shape [`pb_encode_submessage`](../document.lm2#L8079):**
 
 ```lm2
 document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
@@ -629,8 +667,10 @@ Source: [pb_encode.h:184](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `value` | `c.int64_t` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `value` | `int64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_encode_svarint ( pb_ostream_t * stream , int64_t value )
@@ -640,7 +680,7 @@ Encode an integer in the zig-zagged svarint format. This works for sint32 and si
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_svarint`](../document.lm2#L7539):**
+**Call shape [`pb_encode_svarint`](../document.lm2#L7992):**
 
 ```lm2
 document\binary\nanopb\pb_encode_svarint(input_stream input_value)
@@ -658,9 +698,11 @@ Source: [pb_encode.h:157](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `wiretype` | `c.pb_wire_type_t` | — |
-| `field_number` | `c.uint32_t` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `wiretype` | `pb_wire_type_t` | — |
+| `field_number` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_encode_tag ( pb_ostream_t * stream , pb_wire_type_t wiretype , uint32_t field_number )
@@ -670,7 +712,7 @@ Encode field header by manually specifying wire type. You need to use this if yo
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_tag`](../document.lm2#L7663):**
+**Call shape [`pb_encode_tag`](../document.lm2#L8008):**
 
 ```lm2
 document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
@@ -688,8 +730,10 @@ Source: [pb_encode.h:145](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `field` | `c.lmx_archives_nanopb_readonly_pb_field_iter_t_5774aac5e7` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `field` | `@const_pb_field_iter_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_encode_tag_for_field ( pb_ostream_t * stream , const pb_field_iter_t * field )
@@ -699,7 +743,7 @@ Encode field header based on type and field number defined in the field structur
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_tag_for_field`](../document.lm2#L7583):**
+**Call shape [`pb_encode_tag_for_field`](../document.lm2#L8052):**
 
 ```lm2
 document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
@@ -717,8 +761,10 @@ Source: [pb_encode.h:141](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `value` | `c.uint64_t` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `value` | `uint64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_encode_varint ( pb_ostream_t * stream , uint64_t value )
@@ -728,7 +774,7 @@ Encode an integer in the varint format. This works for bool, enum, int32, int64,
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_varint`](../document.lm2#L7676):**
+**Call shape [`pb_encode_varint`](../document.lm2#L8109):**
 
 ```lm2
 document\binary\nanopb\pb_encode_varint(input_stream input_value)
@@ -746,9 +792,11 @@ Source: [pb_encode.h:149](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@c.pb_field_iter_t` | — |
-| `desc` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `iter` | `@pb_field_iter_t` | — |
+| `desc` | `@const_pb_msgdesc_t` | — |
 | `message` | `@` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_field_iter_begin ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , void * message )
@@ -758,7 +806,7 @@ Initialize the field iterator structure to beginning. Returns false if the messa
 
 **Native result:** `bool`.
 
-**Call shape [`pb_field_iter_begin`](../document.lm2#L7320):**
+**Call shape [`pb_field_iter_begin`](../document.lm2#L7740):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
@@ -776,9 +824,11 @@ Source: [pb_common.h:14](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@c.pb_field_iter_t` | — |
-| `desc` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
-| `message` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
+| `iter` | `@pb_field_iter_t` | — |
+| `desc` | `@const_pb_msgdesc_t` | — |
+| `message` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_field_iter_begin_const ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , const void * message )
@@ -788,7 +838,7 @@ Same as pb_field_iter_begin(), but for const message pointer. Note that the poin
 
 **Native result:** `bool`.
 
-**Call shape [`pb_field_iter_begin_const`](../document.lm2#L7305):**
+**Call shape [`pb_field_iter_begin_const`](../document.lm2#L7725):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
@@ -806,8 +856,10 @@ Source: [pb_common.h:21](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@c.pb_field_iter_t` | — |
-| `extension` | `@c.pb_extension_t` | — |
+| `iter` | `@pb_field_iter_t` | — |
+| `extension` | `@pb_extension_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_field_iter_begin_extension ( pb_field_iter_t * iter , pb_extension_t * extension )
@@ -817,7 +869,7 @@ Get a field iterator for extension field.
 
 **Native result:** `bool`.
 
-**Call shape [`pb_field_iter_begin_extension`](../document.lm2#L7346):**
+**Call shape [`pb_field_iter_begin_extension`](../document.lm2#L7753):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
@@ -835,8 +887,10 @@ Source: [pb_common.h:18](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@c.pb_field_iter_t` | — |
-| `extension` | `c.lmx_archives_nanopb_readonly_pb_extension_t_375e4a3fc1` | — |
+| `iter` | `@pb_field_iter_t` | — |
+| `extension` | `@const_pb_extension_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_field_iter_begin_extension_const ( pb_field_iter_t * iter , const pb_extension_t * extension )
@@ -844,7 +898,7 @@ bool pb_field_iter_begin_extension_const ( pb_field_iter_t * iter , const pb_ext
 
 **Native result:** `bool`.
 
-**Call shape [`pb_field_iter_begin_extension_const`](../document.lm2#L7289):**
+**Call shape [`pb_field_iter_begin_extension_const`](../document.lm2#L7709):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
@@ -864,8 +918,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@c.pb_field_iter_t` | — |
-| `tag` | `c.uint32_t` | — |
+| `iter` | `@pb_field_iter_t` | — |
+| `tag` | `uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_field_iter_find ( pb_field_iter_t * iter , uint32_t tag )
@@ -875,7 +931,7 @@ Advance the iterator until it points at a field with the given tag. Returns fals
 
 **Native result:** `bool`.
 
-**Call shape [`pb_field_iter_find`](../document.lm2#L7333):**
+**Call shape [`pb_field_iter_find`](../document.lm2#L7766):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
@@ -893,7 +949,9 @@ Source: [pb_common.h:31](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@c.pb_field_iter_t` | — |
+| `iter` | `@pb_field_iter_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_field_iter_find_extension ( pb_field_iter_t * iter )
@@ -903,7 +961,7 @@ Find a field with type PB_LTYPE_EXTENSION, or return false if not found. There c
 
 **Native result:** `bool`.
 
-**Call shape [`pb_field_iter_find_extension`](../document.lm2#L7716):**
+**Call shape [`pb_field_iter_find_extension`](../document.lm2#L8196):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_find_extension(input_iter)
@@ -921,7 +979,9 @@ Source: [pb_common.h:35](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@c.pb_field_iter_t` | — |
+| `iter` | `@pb_field_iter_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_field_iter_next ( pb_field_iter_t * iter )
@@ -931,7 +991,7 @@ Advance the iterator to the next field. Returns false when the iterator wraps ba
 
 **Native result:** `bool`.
 
-**Call shape [`pb_field_iter_next`](../document.lm2#L7722):**
+**Call shape [`pb_field_iter_next`](../document.lm2#L8202):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_next(input_iter)
@@ -950,8 +1010,10 @@ Source: [pb_common.h:27](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 | Name | LMX type | Meaning |
 |---|---|---|
 | `size` | `@size_t` | — |
-| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
-| `src_struct` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
+| `fields` | `@const_pb_msgdesc_t` | — |
+| `src_struct` | `const_void_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_get_encoded_size ( size_t * size , const pb_msgdesc_t * fields , const void * src_struct )
@@ -961,7 +1023,7 @@ Encode the message to get the size of the encoded data, but do not store the dat
 
 **Native result:** `bool`.
 
-**Call shape [`pb_get_encoded_size`](../document.lm2#L7704):**
+**Call shape [`pb_get_encoded_size`](../document.lm2#L8124):**
 
 ```lm2
 document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
@@ -979,8 +1041,10 @@ Source: [pb_encode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.lmx_archives_nanopb_readonly_pb_byte_t_b84d97abda` | — |
+| `buf` | `@const_pb_byte_t` | — |
 | `msglen` | `size_t` | — |
+
+**LMX result type:** `pb_istream_t`.
 
 ```c
 pb_istream_t pb_istream_from_buffer ( const pb_byte_t * buf , size_t msglen )
@@ -996,7 +1060,7 @@ a file or a network socket.
 
 **Native result:** `pb_istream_t`.
 
-**Call shape [`pb_istream_from_buffer`](../document.lm2#L7249):**
+**Call shape [`pb_istream_from_buffer`](../document.lm2#L7669):**
 
 ```lm2
 document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
@@ -1014,8 +1078,10 @@ Source: [pb_decode.h:143](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `substream` | `@c.pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | — |
+| `substream` | `@pb_istream_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_make_string_substream ( pb_istream_t * stream , pb_istream_t * substream )
@@ -1028,7 +1094,7 @@ Remember to close the substream using pb_close_string_substream().
 
 **Native result:** `bool`.
 
-**Call shape [`pb_make_string_substream`](../document.lm2#L7741):**
+**Call shape [`pb_make_string_substream`](../document.lm2#L8221):**
 
 ```lm2
 document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
@@ -1046,8 +1112,10 @@ Source: [pb_decode.c:362](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@c.pb_byte_t` | — |
+| `buf` | `@pb_byte_t` | — |
 | `bufsize` | `size_t` | — |
+
+**LMX result type:** `pb_ostream_t`.
 
 ```c
 pb_ostream_t pb_ostream_from_buffer ( pb_byte_t * buf , size_t bufsize )
@@ -1060,7 +1128,7 @@ a file or a network socket.
 
 **Native result:** `pb_ostream_t`.
 
-**Call shape [`pb_ostream_from_buffer`](../document.lm2#L7277):**
+**Call shape [`pb_ostream_from_buffer`](../document.lm2#L7697):**
 
 ```lm2
 document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
@@ -1078,9 +1146,11 @@ Source: [pb_encode.h:107](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `buf` | `@c.pb_byte_t` | — |
+| `stream` | `@pb_istream_t` | — |
+| `buf` | `@pb_byte_t` | — |
 | `count` | `size_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_read ( pb_istream_t * stream , pb_byte_t * buf , size_t count )
@@ -1090,7 +1160,7 @@ Function to read from a pb_istream_t. You can use this if you need to read some 
 
 **Native result:** `bool`.
 
-**Call shape [`pb_read`](../document.lm2#L7455):**
+**Call shape [`pb_read`](../document.lm2#L7888):**
 
 ```lm2
 document\binary\nanopb\pb_read(input_stream input_buf input_count)
@@ -1108,7 +1178,7 @@ Source: [pb_decode.h:153](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `fields` | `@const_pb_msgdesc_t` | — |
 | `dest_struct` | `@` | — |
 
 ```c
@@ -1119,7 +1189,7 @@ Release any allocated pointer fields. If you use dynamic allocation, you should 
 
 **Native result:** `void`.
 
-**Call shape [`pb_release`](../document.lm2#L7263):**
+**Call shape [`pb_release`](../document.lm2#L7683):**
 
 ```lm2
 document\binary\nanopb\pb_release(input_fields input_dest_struct)
@@ -1137,8 +1207,10 @@ Source: [pb_decode.h:133](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `wire_type` | `c.pb_wire_type_t` | — |
+| `stream` | `@pb_istream_t` | — |
+| `wire_type` | `pb_wire_type_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_skip_field ( pb_istream_t * stream , pb_wire_type_t wire_type )
@@ -1148,7 +1220,7 @@ Skip the field payload data, given the wire type.
 
 **Native result:** `bool`.
 
-**Call shape [`pb_skip_field`](../document.lm2#L7393):**
+**Call shape [`pb_skip_field`](../document.lm2#L7779):**
 
 ```lm2
 document\binary\nanopb\pb_skip_field(input_stream input_wire_type)
@@ -1166,7 +1238,9 @@ Source: [pb_decode.h:167](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_archives_nanopb_readonly_char_bbac1b6a05` | — |
+| `s` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_validate_utf8 ( const char * s )
@@ -1176,7 +1250,7 @@ Validate UTF-8 text string
 
 **Native result:** `bool`.
 
-**Call shape [`pb_validate_utf8`](../document.lm2#L7236):**
+**Call shape [`pb_validate_utf8`](../document.lm2#L7606):**
 
 ```lm2
 document\binary\nanopb\pb_validate_utf8(input_s)
@@ -1194,9 +1268,11 @@ Source: [pb_common.h:40](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `buf` | `c.lmx_archives_nanopb_readonly_pb_byte_t_b84d97abda` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `buf` | `@const_pb_byte_t` | — |
 | `count` | `size_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool pb_write ( pb_ostream_t * stream , const pb_byte_t * buf , size_t count )
@@ -1206,7 +1282,7 @@ Function to write into a pb_ostream_t stream. You can use this if you need to ap
 
 **Native result:** `bool`.
 
-**Call shape [`pb_write`](../document.lm2#L7555):**
+**Call shape [`pb_write`](../document.lm2#L8024):**
 
 ```lm2
 document\binary\nanopb\pb_write(input_stream input_buf input_count)

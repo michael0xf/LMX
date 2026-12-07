@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libcurl | [Справка](../../docs/core_catalog/bindings/base_curl.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L1451) | Передача по URL, вспомогательные операции протоколов и дескрипторы easy/multi. |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L15240) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L802) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| libcurl | [Справка](../../docs/core_catalog/bindings/base_curl.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L1821) | Передача по URL, вспомогательные операции протоколов и дескрипторы easy/multi. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L18800) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L992) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
 
 <a id="purpose-http-transfer"></a>
 ## Передача данных и запросы
@@ -458,13 +458,13 @@
 | `s1`, `s2`, `n`, `variable`, `unused` | S1/s2 — сравниваемые строки; n ограничивает длину сравнения. Variable — имя переменной окружения. Unused у getdate зарезервирован и передаётся как NULL. |
 | `arg1`, `arg2`, `arg3`, `arg4` | У fread/fwrite arg1 — буфер (выход/вход), arg2 — размер элемента в байтах, arg3 — число элементов, arg4 — поток. У strcasecmp/strncasecmp arg1/arg2 — строки, arg3 — предел сравнения. |
 
-- [`net\uri_parse`](../../docs/core_catalog/bindings/net.lm2#L865)
+- [`net\uri_parse`](../../docs/core_catalog/bindings/net.lm2#L1085)
 
   Разберите заданный URI, заполните все предоставленные field structure apr_uri_t. Это устраняет необходимость многократного извлечения информации о хосте, порте, пути и запросе в модулях.
 
   **Результат:** APR_SUCCESS для кода успеха или ошибки.
 
-  **Форма вызова [`apr_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L865):**
+  **Форма вызова [`apr_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L1085):**
 
   ```lm2
   net\apr_util\uri_parse(input_p input_uri input_uptr)
@@ -476,13 +476,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_3e5d83a8f4dbb99d).
 
-- [`net\uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L849)
+- [`net\uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L1069)
 
   Особый случай для анализа CONNECT: он поставляется только с частью информации о хосте.
 
   **Результат:** APR_SUCCESS для кода успеха или ошибки.
 
-  **Форма вызова [`apr_uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L849):**
+  **Форма вызова [`apr_uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L1069):**
 
   ```lm2
   net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
@@ -494,13 +494,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_91c7f4fd77a10eaf).
 
-- [`net\uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L813)
+- [`net\uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L1053)
 
   Возвращает порт по умолчанию для данной схемы. Распознаваемые схемы: http, ftp, https, gopher, wais, nntp, snews и prospero.
 
   **Результат:** Порт по умолчанию для этой схемы
 
-  **Форма вызова [`apr_uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L813):**
+  **Форма вызова [`apr_uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L1053):**
 
   ```lm2
   net\apr_util\uri_port_of_scheme(input_scheme_str)
@@ -512,13 +512,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_83d297b6a90ebddd).
 
-- [`net\uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L833)
+- [`net\uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L1105)
 
   Разобрать structure apr_uri_t на string URI. При необходимости отключите пароль из соображений безопасности.
 
   **Результат:** URI как string
 
-  **Форма вызова [`apr_uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L833):**
+  **Форма вызова [`apr_uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L1105):**
 
   ```lm2
   net\apr_util\uri_unparse(input_p input_uptr input_flags)
@@ -530,11 +530,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_264d6a2fe0d67480).
 
-- [`net\curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L1687)
+- [`net\curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L2401)
 
   NAME curl_getdate()
 
-  **Форма вызова [`curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L1687):**
+  **Форма вызова [`curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L2401):**
 
   ```lm2
   net\curl\curl_getdate(input_p input_unused)
@@ -546,11 +546,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_025e62202beef778).
 
-- [`net\curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L1581)
+- [`net\curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L2129)
 
   NAME curl_getenv()
 
-  **Форма вызова [`curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L1581):**
+  **Форма вызова [`curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L2129):**
 
   ```lm2
   net\curl\curl_getenv(input_variable)
@@ -602,9 +602,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_33c81082a283eab3).
 
-- [`net\curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L1710)
+- [`net\curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L2424)
 
-  **Форма вызова [`curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L1710):**
+  **Форма вызова [`curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L2424):**
 
   ```lm2
   net\curl\curl_mvaprintf(input_format input_args)
@@ -616,9 +616,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b6cb9c4558a62f17).
 
-- [`net\curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2261)
+- [`net\curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2916)
 
-  **Форма вызова [`curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2261):**
+  **Форма вызова [`curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2916):**
 
   ```lm2
   net\curl\curl_mvfprintf(input_fd input_format input_args)
@@ -630,9 +630,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2c55277186ea4d38).
 
-- [`net\curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L1699)
+- [`net\curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L2413)
 
-  **Форма вызова [`curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L1699):**
+  **Форма вызова [`curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L2413):**
 
   ```lm2
   net\curl\curl_mvprintf(input_format input_args)
@@ -644,9 +644,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b47b652328fdee2b).
 
-- [`net\curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2411)
+- [`net\curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2962)
 
-  **Форма вызова [`curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2411):**
+  **Форма вызова [`curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2962):**
 
   ```lm2
   net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
@@ -658,9 +658,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d2cc9e88a0d69e8e).
 
-- [`net\curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2395)
+- [`net\curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2946)
 
-  **Форма вызова [`curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2395):**
+  **Форма вызова [`curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2946):**
 
   ```lm2
   net\curl\curl_mvsprintf(input_buffer input_format input_args)
@@ -672,11 +672,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_57feed99c313c3b5).
 
-- [`net\curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L1571)
+- [`net\curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L2119)
 
   curl_strequal() и curl_strnequal() подлежат удалению в будущем выпуске.
 
-  **Форма вызова [`curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L1571):**
+  **Форма вызова [`curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L2119):**
 
   ```lm2
   net\curl\curl_strequal(input_s1 input_s2)
@@ -688,11 +688,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_24a6fc47304e058f).
 
-- [`net\curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L1674)
+- [`net\curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L2368)
 
   --- общественная function ---
 
-  **Форма вызова [`curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L1674):**
+  **Форма вызова [`curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L2368):**
 
   ```lm2
   net\curl\curl_strnequal(input_s1 input_s2 input_n)
@@ -704,9 +704,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_fbbdc53a0aa06eeb).
 
-- [`net\fread`](../../docs/core_catalog/bindings/net.lm2#L1821)
+- [`net\fread`](../../docs/core_catalog/bindings/net.lm2#L2932)
 
-  **Форма вызова [`fread`](../../docs/core_catalog/bindings/net.lm2#L1821):**
+  **Форма вызова [`fread`](../../docs/core_catalog/bindings/net.lm2#L2932):**
 
   ```lm2
   net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -718,7 +718,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_0163eb10f6af60f4).
 
-- [`net\fwrite`](../../docs/core_catalog/bindings/net.lm2#L1746)
+- [`net\fwrite`](../../docs/core_catalog/bindings/net.lm2#L2440)
 
   **Фрагмент исходного примера:**
 
@@ -740,7 +740,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный SSH/SFTP-сервер, учётная запись и SSH-agent с ключом, поддерживаемым libssh2.
 
-  **Форма вызова [`fwrite`](../../docs/core_catalog/bindings/net.lm2#L1746):**
+  **Форма вызова [`fwrite`](../../docs/core_catalog/bindings/net.lm2#L2440):**
 
   ```lm2
   net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -752,9 +752,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_91398fd9669fc0ef).
 
-- [`net\strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L1540)
+- [`net\strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L2088)
 
-  **Форма вызова [`strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L1540):**
+  **Форма вызова [`strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L2088):**
 
   ```lm2
   net\curl\strcasecmp(input_arg1 input_arg2)
@@ -766,9 +766,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_1899621977d001ce).
 
-- [`net\strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L1660)
+- [`net\strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L2354)
 
-  **Форма вызова [`strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L1660):**
+  **Форма вызова [`strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L2354):**
 
   ```lm2
   net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)
@@ -790,8 +790,8 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_base_curl_readonly_char_2eaabb6ce7: s1
-        c.lmx_base_curl_readonly_char_2eaabb6ce7: s2
+        const_char_ptr: s1
+        const_char_ptr: s2
         return: int
         run:
             return: net\curl_strequal(s1 s2)
@@ -810,7 +810,7 @@ Examples:
 
 Проверка ожидает нативный результат: `1`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_curl.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/base_curl.help.lm2#L70)
+[Пример LMX](../../docs/core_catalog/bindings/base_curl.help.lm2#L57) · [Проверка LMX](../../docs/core_catalog/bindings/base_curl.help.lm2#L71)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -825,7 +825,7 @@ Examples:
 | `buffer`, `buflen`, `n` | Send читает buffer, recv заполняет его; buflen — число доступных байтов. N получает фактическое число переданных байтов. |
 | `export_fn`, `userptr`, `session_key`, `shmac`, `shmac_len`, `sdata`, `sdata_len` | Export_fn получает сохранённые TLS sessions вместе с userptr. Import принимает ранее экспортированные session_key, shmac и sdata; две длины измеряются в байтах. |
 
-- [`net\curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2522)
+- [`net\curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3249)
 
   curl_easy_cleanup() — это внешний интерфейс для очистки/освобождения данного простого handle.
 
@@ -846,7 +846,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-  **Форма вызова [`curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2522):**
+  **Форма вызова [`curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3249):**
 
   ```lm2
   net\curl\curl_easy_cleanup(input_curl)
@@ -858,11 +858,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_225046a52fbf3ea1).
 
-- [`net\curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L2487)
+- [`net\curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L3214)
 
   NAME curl_easy_duphandle()
 
-  **Форма вызова [`curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L2487):**
+  **Форма вызова [`curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L3214):**
 
   ```lm2
   net\curl\curl_easy_duphandle(input_curl)
@@ -904,7 +904,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_64e04b4d26bae66b).
 
-- [`net\curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L2422)
+- [`net\curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L3149)
 
   curl_easy_init() — это внешний интерфейс для выделения, настройки и инициализации возвращаемого простого handle. Если что-то пойдет не так, возвращается NULL.
 
@@ -928,7 +928,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-  **Форма вызова [`curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L2422):**
+  **Форма вызова [`curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L3149):**
 
   ```lm2
   net\curl\curl_easy_init()
@@ -940,9 +940,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_bb3a1e7def17c747).
 
-- [`net\curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L1505)
+- [`net\curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L2035)
 
-  **Форма вызова [`curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L1505):**
+  **Форма вызова [`curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L2035):**
 
   ```lm2
   net\curl\curl_easy_option_by_id(input_id)
@@ -954,9 +954,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d83f346608fa9c1c).
 
-- [`net\curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L1559)
+- [`net\curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L2107)
 
-  **Форма вызова [`curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L1559):**
+  **Форма вызова [`curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L2107):**
 
   ```lm2
   net\curl\curl_easy_option_by_name(input_name)
@@ -968,11 +968,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_aaf3d553857445ad).
 
-- [`net\curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L1592)
+- [`net\curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L3339)
 
   Перебирает доступные параметры
 
-  **Форма вызова [`curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L1592):**
+  **Форма вызова [`curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L3339):**
 
   ```lm2
   net\curl\curl_easy_option_next(input_prev)
@@ -984,11 +984,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_3631c6d89d8fbb87).
 
-- [`net\curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2164)
+- [`net\curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2819)
 
   NAME curl_easy_pause()
 
-  **Форма вызова [`curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2164):**
+  **Форма вызова [`curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2819):**
 
   ```lm2
   net\curl\curl_easy_pause(input_curl input_action)
@@ -1000,11 +1000,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ab559074f9c3151d).
 
-- [`net\curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2181)
+- [`net\curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2836)
 
   NAME curl_easy_recv()
 
-  **Форма вызова [`curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2181):**
+  **Форма вызова [`curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2836):**
 
   ```lm2
   net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
@@ -1016,11 +1016,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_92223f22e4fb4985).
 
-- [`net\curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L2528)
+- [`net\curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L3255)
 
   NAME curl_easy_reset()
 
-  **Форма вызова [`curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L2528):**
+  **Форма вызова [`curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L3255):**
 
   ```lm2
   net\curl\curl_easy_reset(input_curl)
@@ -1032,11 +1032,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_3a658951007c2916).
 
-- [`net\curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2151)
+- [`net\curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2785)
 
   NAME curl_easy_send()
 
-  **Форма вызова [`curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2151):**
+  **Форма вызова [`curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2785):**
 
   ```lm2
   net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
@@ -1076,11 +1076,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_0aa67a0801ca23dc).
 
-- [`net\curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2215)
+- [`net\curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2870)
 
   NAME curl_easy_ssls_export()
 
-  **Форма вызова [`curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2215):**
+  **Форма вызова [`curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2870):**
 
   ```lm2
   net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
@@ -1092,11 +1092,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_fbe67489847645ac).
 
-- [`net\curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2060)
+- [`net\curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2715)
 
   NAME curl_easy_ssls_import()
 
-  **Форма вызова [`curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2060):**
+  **Форма вызова [`curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2715):**
 
   ```lm2
   net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
@@ -1108,7 +1108,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b214fdcd95bfb5d9).
 
-- [`net\curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L1495)
+- [`net\curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L2015)
 
   NAME curl_easy_strerror()
 
@@ -1132,7 +1132,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-  **Форма вызова [`curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L1495):**
+  **Форма вызова [`curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L2015):**
 
   ```lm2
   net\curl\curl_easy_strerror(input_error)
@@ -1144,11 +1144,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2f7fae68b63fb233).
 
-- [`net\curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L2503)
+- [`net\curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L3230)
 
   NAME curl_easy_upkeep()
 
-  **Форма вызова [`curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L2503):**
+  **Форма вызова [`curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L3230):**
 
   ```lm2
   net\curl\curl_easy_upkeep(input_curl)
@@ -1171,11 +1171,11 @@ Examples:
 | `list`, `data`, `u`, `in`, `what`, `part`, `flags`, `error` | Slist_append добавляет строку data к list. U/in — URL object; what выбирает часть URL. Set читает part, get возвращает выделенную строку через part; flags задаёт режим. Error выбирает текст ошибки. |
 | `p`, `q`, `header_size_increment`, `header_size`, `size` | P/q — pbuf. Add_header резервирует header_size_increment байтов перед payload; remove/free_header убирает указанное число байтов. У pbuf_header положительный header_size добавляет место, отрицательный убирает. |
 
-- [`net\curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2075)
+- [`net\curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2730)
 
   NAME curl_easy_escape()
 
-  **Форма вызова [`curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2075):**
+  **Форма вызова [`curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2730):**
 
   ```lm2
   net\curl\curl_easy_escape(input_curl input_string input_length)
@@ -1187,7 +1187,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d906f296f48c763b).
 
-- [`net\curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2113)
+- [`net\curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2768)
 
   общедоступный API
 
@@ -1211,7 +1211,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-  **Форма вызова [`curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2113):**
+  **Форма вызова [`curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2768):**
 
   ```lm2
   net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
@@ -1223,7 +1223,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d0c2ec1b38c6544e).
 
-- [`net\curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2247)
+- [`net\curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2902)
 
   общедоступный API
 
@@ -1247,7 +1247,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-  **Форма вызова [`curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2247):**
+  **Форма вызова [`curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2902):**
 
   ```lm2
   net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
@@ -1259,11 +1259,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2a234657cd441322).
 
-- [`net\curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2092)
+- [`net\curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2747)
 
   NAME curl_easy_unescape()
 
-  **Форма вызова [`curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2092):**
+  **Форма вызова [`curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2747):**
 
   ```lm2
   net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
@@ -1275,11 +1275,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_31b6df92ceabde26).
 
-- [`net\curl_escape`](../../docs/core_catalog/bindings/net.lm2#L1723)
+- [`net\curl_escape`](../../docs/core_catalog/bindings/net.lm2#L2381)
 
   предыдущая версия:
 
-  **Форма вызова [`curl_escape`](../../docs/core_catalog/bindings/net.lm2#L1723):**
+  **Форма вызова [`curl_escape`](../../docs/core_catalog/bindings/net.lm2#L2381):**
 
   ```lm2
   net\curl\curl_escape(input_string input_length)
@@ -1291,11 +1291,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_da64c0f3926c796e).
 
-- [`net\curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L1759)
+- [`net\curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L3113)
 
   function доступа к заголовку push. Используется только из callback push
 
-  **Форма вызова [`curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L1759):**
+  **Форма вызова [`curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L3113):**
 
   ```lm2
   net\curl\curl_pushheader_byname(input_h input_name)
@@ -1307,9 +1307,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_3f88402d7ade763e).
 
-- [`net\curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L1771)
+- [`net\curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L3125)
 
-  **Форма вызова [`curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L1771):**
+  **Форма вызова [`curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L3125):**
 
   ```lm2
   net\curl\curl_pushheader_bynum(input_h input_num)
@@ -1321,7 +1321,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_51bbd504ea7aa380).
 
-- [`net\curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L1784)
+- [`net\curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L3138)
 
   NAME curl_slist_append()
 
@@ -1345,7 +1345,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Локальный HTTP-сервер либо заменённый адрес localhost.
 
-  **Форма вызова [`curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L1784):**
+  **Форма вызова [`curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L3138):**
 
   ```lm2
   net\curl\curl_slist_append(input_list input_data)
@@ -1357,7 +1357,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_77ed6ee7f7815598).
 
-- [`net\curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L1602)
+- [`net\curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L3369)
 
   NAME curl_slist_free_all()
 
@@ -1378,7 +1378,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Локальный HTTP-сервер либо заменённый адрес localhost.
 
-  **Форма вызова [`curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L1602):**
+  **Форма вызова [`curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L3369):**
 
   ```lm2
   net\curl\curl_slist_free_all(input_list)
@@ -1390,11 +1390,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_92dbb5fb8e17cde2).
 
-- [`net\curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L1730)
+- [`net\curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L2388)
 
   предыдущая версия
 
-  **Форма вызова [`curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L1730):**
+  **Форма вызова [`curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L2388):**
 
   ```lm2
   net\curl\curl_unescape(input_string input_length)
@@ -1406,7 +1406,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_9c8f34182d0750e1).
 
-- [`net\curl_url`](../../docs/core_catalog/bindings/net.lm2#L2449)
+- [`net\curl_url`](../../docs/core_catalog/bindings/net.lm2#L3176)
 
   curl_url() создает новый handle CURLU и возвращает pointer на него. Должен быть освобожден с помощью curl_url_cleanup().
 
@@ -1430,7 +1430,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-  **Форма вызова [`curl_url`](../../docs/core_catalog/bindings/net.lm2#L2449):**
+  **Форма вызова [`curl_url`](../../docs/core_catalog/bindings/net.lm2#L3176):**
 
   ```lm2
   net\curl\curl_url()
@@ -1442,7 +1442,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c6d8a63c6aafabe5).
 
-- [`net\curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2589)
+- [`net\curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3316)
 
   curl_url_cleanup() освобождает handle CURLU и связанные с ним ресурсы, используемые для анализа URL. Он не освобождает string, ранее возвращенные с помощью URL API..
 
@@ -1463,7 +1463,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-  **Форма вызова [`curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2589):**
+  **Форма вызова [`curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3316):**
 
   ```lm2
   net\curl\curl_url_cleanup(input_u)
@@ -1475,11 +1475,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_4c6a748e9b425ef1).
 
-- [`net\curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L1528)
+- [`net\curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L3328)
 
   curl_url_dup() дублирует handle CURLU и возвращает новую копию. Новый handle также необходимо освободить с помощью curl_url_cleanup().
 
-  **Форма вызова [`curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L1528):**
+  **Форма вызова [`curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L3328):**
 
   ```lm2
   net\curl\curl_url_dup(input_in)
@@ -1491,11 +1491,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d77164632747734a).
 
-- [`net\curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L1646)
+- [`net\curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L2980)
 
   curl_url_get() извлекает определенную часть URL из handle CURLU. Возвращает error code. Возвращенный pointer впоследствии необходимо освободить с помощью curl_free().
 
-  **Форма вызова [`curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L1646):**
+  **Форма вызова [`curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L2980):**
 
   ```lm2
   net\curl\curl_url_get(input_u input_what input_part input_flags)
@@ -1507,7 +1507,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_9361f87c1683fde4).
 
-- [`net\curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2039)
+- [`net\curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2694)
 
   curl_url_set() устанавливает определенную часть URL в handle CURLU. Возвращает error code. Переданная string копируется. Передача NULL вместо string части очищает эту часть.
 
@@ -1531,7 +1531,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-  **Форма вызова [`curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2039):**
+  **Форма вызова [`curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2694):**
 
   ```lm2
   net\curl\curl_url_set(input_u input_what input_part input_flags)
@@ -1543,7 +1543,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_f5e5d0ca05df4fe6).
 
-- [`net\curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L1484)
+- [`net\curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L1994)
 
   curl_url_strerror() превращает значение CURLUcode в эквивалентную удобочитаемую string ошибки. Это полезно для печати значимых сообщений об ошибках.
 
@@ -1567,7 +1567,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-  **Форма вызова [`curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L1484):**
+  **Форма вызова [`curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L1994):**
 
   ```lm2
   net\curl\curl_url_strerror(input_error)
@@ -1579,13 +1579,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_f8fddac1b197a527).
 
-- [`net\pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L19096)
+- [`net\pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L22336)
 
   Корректирует pointer payload для отображения заголовков в payload.
 
   **Результат:** ненулевое значение в случае неудачи, ноль в случае успеха.
 
-  **Форма вызова [`pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L19096):**
+  **Форма вызова [`pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L22336):**
 
   ```lm2
   net\lwip\pbuf_add_header(input_p input_header_size_increment)
@@ -1597,11 +1597,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3673f12eb7816299).
 
-- [`net\pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L19104)
+- [`net\pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L22344)
 
   То же, что `pbuf_add_header`, но не проверяет, разрешено ли «header_size > 0». Это используется только для внутреннего использования, чтобы разрешить PBUF_REF для RX.
 
-  **Форма вызова [`pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L19104):**
+  **Форма вызова [`pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L22344):**
 
   ```lm2
   net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
@@ -1613,13 +1613,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f8a1dfc1fd2cd4bb).
 
-- [`net\pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L18874)
+- [`net\pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L22385)
 
   Аналогично pbuf_header(-size), но удаляет ссылку на заголовок pbufs для (размер >= p->len)
 
   **Результат:** новая голова, пбуф
 
-  **Форма вызова [`pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L18874):**
+  **Форма вызова [`pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L22385):**
 
   ```lm2
   net\lwip\pbuf_free_header(input_q input_size)
@@ -1631,13 +1631,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fa7f683291442755).
 
-- [`net\pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L18839)
+- [`net\pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L22311)
 
   Настраивает pointer payload, чтобы скрыть или показать заголовки в payload.
 
   **Результат:** ненулевое значение в случае неудачи, ноль в случае успеха.
 
-  **Форма вызова [`pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L18839):**
+  **Форма вызова [`pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L22311):**
 
   ```lm2
   net\lwip\pbuf_header(input_p input_header_size)
@@ -1649,11 +1649,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_893076b6f59346b4).
 
-- [`net\pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L18847)
+- [`net\pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L22319)
 
   То же, что pbuf_header, но не проверяет, разрешено ли «header_size > 0». Это используется только для внутреннего использования, чтобы разрешить PBUF_REF для RX.
 
-  **Форма вызова [`pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L18847):**
+  **Форма вызова [`pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L22319):**
 
   ```lm2
   net\lwip\pbuf_header_force(input_p input_header_size)
@@ -1665,13 +1665,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5c1d7fd536950af0).
 
-- [`net\pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L19118)
+- [`net\pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L22358)
 
   Настраивает pointer payload, чтобы скрыть заголовки в payload.
 
   **Результат:** ненулевое значение в случае неудачи, ноль в случае успеха.
 
-  **Форма вызова [`pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L19118):**
+  **Форма вызова [`pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L22358):**
 
   ```lm2
   net\lwip\pbuf_remove_header(input_p input_header_size)
@@ -1694,7 +1694,7 @@ Examples:
 | `readfunc`, `seekfunc`, `freefunc`, `append`, `arg`, `varargs` | Data_cb получает callbacks чтения, перемещения и освобождения с общим arg. Formget передаёт сериализованные части callback append с arg. Varargs у formadd задаёт свойства добавляемой части. |
 | `headers`, `take_ownership` | Headers — список заголовков части; take_ownership определяет, освобождает ли его MIME object. |
 
-- [`net\curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L2497)
+- [`net\curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L3224)
 
   curl_easy_perform() — это внешний интерфейс, который выполняет блокирующую передачу, как было настроено ранее.
 
@@ -1718,7 +1718,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-  **Форма вызова [`curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L2497):**
+  **Форма вызова [`curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L3224):**
 
   ```lm2
   net\curl\curl_easy_perform(input_curl)
@@ -1758,11 +1758,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_5d96da4dee86cf7b).
 
-- [`net\curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L2600)
+- [`net\curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L3350)
 
   NAME curl_mime_addpart()
 
-  **Форма вызова [`curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L2600):**
+  **Форма вызова [`curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L3350):**
 
   ```lm2
   net\curl\curl_mime_addpart(input_mime)
@@ -1774,11 +1774,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_9b1e48e1140819a7).
 
-- [`net\curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L2353)
+- [`net\curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L3051)
 
   NAME curl_mime_data()
 
-  **Форма вызова [`curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L2353):**
+  **Форма вызова [`curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L3051):**
 
   ```lm2
   net\curl\curl_mime_data(input_part input_data input_datasize)
@@ -1790,11 +1790,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_6cc3058b3d13ee35).
 
-- [`net\curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L2282)
+- [`net\curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L3072)
 
   NAME curl_mime_data_cb()
 
-  **Форма вызова [`curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L2282):**
+  **Форма вызова [`curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L3072):**
 
   ```lm2
   net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
@@ -1806,11 +1806,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_91ae41d0baab0760).
 
-- [`net\curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L2295)
+- [`net\curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L2993)
 
   NAME curl_mime_encoder()
 
-  **Форма вызова [`curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L2295):**
+  **Форма вызова [`curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L2993):**
 
   ```lm2
   net\curl\curl_mime_encoder(input_part input_encoding)
@@ -1822,11 +1822,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_930fa55d6f440a7f).
 
-- [`net\curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L2307)
+- [`net\curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L3005)
 
   NAME curl_mime_filedata()
 
-  **Форма вызова [`curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L2307):**
+  **Форма вызова [`curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L3005):**
 
   ```lm2
   net\curl\curl_mime_filedata(input_part input_filename)
@@ -1838,11 +1838,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_09ee675dbb504652).
 
-- [`net\curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L2314)
+- [`net\curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L3012)
 
   NAME curl_mime_filename()
 
-  **Форма вызова [`curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L2314):**
+  **Форма вызова [`curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L3012):**
 
   ```lm2
   net\curl\curl_mime_filename(input_part input_filename)
@@ -1854,11 +1854,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_702a710aae35a2f4).
 
-- [`net\curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L2609)
+- [`net\curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L3359)
 
   NAME curl_mime_free()
 
-  **Форма вызова [`curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L2609):**
+  **Форма вызова [`curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L3359):**
 
   ```lm2
   net\curl\curl_mime_free(input_mime)
@@ -1870,11 +1870,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b481787d032f339a).
 
-- [`net\curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L2368)
+- [`net\curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L3100)
 
   NAME curl_mime_headers()
 
-  **Форма вызова [`curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L2368):**
+  **Форма вызова [`curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L3100):**
 
   ```lm2
   net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
@@ -1886,11 +1886,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_830f31febd312f8f).
 
-- [`net\curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L2538)
+- [`net\curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L3265)
 
   NAME curl_mime_init()
 
-  **Форма вызова [`curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L2538):**
+  **Форма вызова [`curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L3265):**
 
   ```lm2
   net\curl\curl_mime_init(input_easy)
@@ -1902,11 +1902,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_3632f1ce8af6a479).
 
-- [`net\curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L2338)
+- [`net\curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L3036)
 
   NAME curl_mime_name()
 
-  **Форма вызова [`curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L2338):**
+  **Форма вызова [`curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L3036):**
 
   ```lm2
   net\curl\curl_mime_name(input_part input_name)
@@ -1918,11 +1918,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_e64a5792f2125256).
 
-- [`net\curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L2381)
+- [`net\curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L3085)
 
   NAME curl_mime_subparts()
 
-  **Форма вызова [`curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L2381):**
+  **Форма вызова [`curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L3085):**
 
   ```lm2
   net\curl\curl_mime_subparts(input_part input_subparts)
@@ -1934,11 +1934,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_af47510b16345f1c).
 
-- [`net\curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L2326)
+- [`net\curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L3024)
 
   NAME curl_mime_type()
 
-  **Форма вызова [`curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L2326):**
+  **Форма вызова [`curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L3024):**
 
   ```lm2
   net\curl\curl_mime_type(input_part input_mimetype)
@@ -1956,11 +1956,11 @@ Examples:
 
 `p` — адрес памяти, которую вернула выделяющая память функция libcurl; curl_free освобождает этот участок.
 
-- [`net\curl_free`](../../docs/core_catalog/bindings/net.lm2#L2476)
+- [`net\curl_free`](../../docs/core_catalog/bindings/net.lm2#L3203)
 
   NAME curl_free()
 
-  **Форма вызова [`curl_free`](../../docs/core_catalog/bindings/net.lm2#L2476):**
+  **Форма вызова [`curl_free`](../../docs/core_catalog/bindings/net.lm2#L3203):**
 
   ```lm2
   net\curl\curl_free(input_p)
@@ -1982,7 +1982,7 @@ Examples:
 | `id`, `name`, `avail` | Sslset выбирает TLS backend по id или name; avail возвращает список доступных backends. |
 | `config`, `stamp` | Config задаёт категории трассировки. Stamp указывает версию структуры сведений, запрашиваемой через version_info. |
 
-- [`net\curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2466)
+- [`net\curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3193)
 
   NAME curl_global_cleanup()
 
@@ -2001,7 +2001,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-  **Форма вызова [`curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2466):**
+  **Форма вызова [`curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3193):**
 
   ```lm2
   net\curl\curl_global_cleanup()
@@ -2013,7 +2013,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_393d7668044fb391).
 
-- [`net\curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L1613)
+- [`net\curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L2340)
 
   NAME curl_global_init()
 
@@ -2037,7 +2037,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-  **Форма вызова [`curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L1613):**
+  **Форма вызова [`curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L2340):**
 
   ```lm2
   net\curl\curl_global_init(input_flags)
@@ -2049,11 +2049,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_0f3b55fc07f96b64).
 
-- [`net\curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L1805)
+- [`net\curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L2476)
 
   NAME curl_global_init_mem()
 
-  **Форма вызова [`curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L1805):**
+  **Форма вызова [`curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L2476):**
 
   ```lm2
   net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
@@ -2065,11 +2065,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_963668ef3b257294).
 
-- [`net\curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L1628)
+- [`net\curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L2455)
 
   curl_global_sslset() глобально инициализирует используемый бэкэнд SSL.
 
-  **Форма вызова [`curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L1628):**
+  **Форма вызова [`curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L2455):**
 
   ```lm2
   net\curl\curl_global_sslset(input_id input_name input_avail)
@@ -2081,11 +2081,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_a4f0df4269109bcd).
 
-- [`net\curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L1550)
+- [`net\curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L2098)
 
   NAME curl_global_trace()
 
-  **Форма вызова [`curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L1550):**
+  **Форма вызова [`curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L2098):**
 
   ```lm2
   net\curl\curl_global_trace(input_config)
@@ -2097,11 +2097,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_9b1e58ae188d4e29).
 
-- [`net\curl_version`](../../docs/core_catalog/bindings/net.lm2#L2458)
+- [`net\curl_version`](../../docs/core_catalog/bindings/net.lm2#L3185)
 
   NAME curl_version()
 
-  **Форма вызова [`curl_version`](../../docs/core_catalog/bindings/net.lm2#L2458):**
+  **Форма вызова [`curl_version`](../../docs/core_catalog/bindings/net.lm2#L3185):**
 
   ```lm2
   net\curl\curl_version()
@@ -2113,11 +2113,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_73b66e32017748d9).
 
-- [`net\curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L1516)
+- [`net\curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L2066)
 
   NAME curl_version_info()
 
-  **Форма вызова [`curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L1516):**
+  **Форма вызова [`curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L2066):**
 
   ```lm2
   net\curl\curl_version_info(input_stamp)
@@ -2141,7 +2141,7 @@ Multi объединяет передачи и сообщает, когда им
 | `extra_fds`, `extra_nfds`, `timeout_ms`, `ret` | Poll/wait учитывает extra_nfds дополнительных дескрипторов extra_fds, ждёт до timeout_ms миллисекунд и возвращает число готовых через ret. Multi_timeout записывает рекомендованное ожидание в timeout_ms. |
 | `ufds`, `size`, `fd_count` | Waitfds заполняет массив ufds ёмкостью size элементов; fd_count сообщает число требуемых дескрипторов. |
 
-- [`net\curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L1932)
+- [`net\curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L2538)
 
   Имя: curl_multi_add_handle()
 
@@ -2167,7 +2167,7 @@ Multi объединяет передачи и сообщает, когда им
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-  **Форма вызова [`curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L1932):**
+  **Форма вызова [`curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L2538):**
 
   ```lm2
   net\curl\curl_multi_add_handle(input_m input_curl)
@@ -2179,13 +2179,13 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_6221abd410beecac).
 
-- [`net\curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L1869)
+- [`net\curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L2524)
 
   Имя: curl_multi_assign()
 
   **Результат:** error code CURLM.
 
-  **Форма вызова [`curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L1869):**
+  **Форма вызова [`curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L2524):**
 
   ```lm2
   net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
@@ -2197,7 +2197,7 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cb05bf14aa944f2f).
 
-- [`net\curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2550)
+- [`net\curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3277)
 
   Имя: curl_multi_cleanup()
 
@@ -2223,7 +2223,7 @@ Multi объединяет передачи и сообщает, когда им
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-  **Форма вызова [`curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2550):**
+  **Форма вызова [`curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3277):**
 
   ```lm2
   net\curl\curl_multi_cleanup(input_m)
@@ -2235,13 +2235,13 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2b628589caaae459).
 
-- [`net\curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L1960)
+- [`net\curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L2566)
 
   Имя: curl_multi_fdset()
 
   **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-  **Форма вызова [`curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L1960):**
+  **Форма вызова [`curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L2566):**
 
   ```lm2
   net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
@@ -2253,13 +2253,13 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_6894d80b99b9bf51).
 
-- [`net\curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L2568)
+- [`net\curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L3295)
 
   Имя: curl_multi_get_handles()
 
   **Результат:** NULL при ошибке; иначе — pointer типа CURL ** на array.
 
-  **Форма вызова [`curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L2568):**
+  **Форма вызова [`curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L3295):**
 
   ```lm2
   net\curl\curl_multi_get_handles(input_m)
@@ -2271,13 +2271,13 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_8a04cab82b5f6cf5).
 
-- [`net\curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L1837)
+- [`net\curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L2492)
 
   Имя: curl_multi_get_offt()
 
   **Результат:** CULRM_OK или ошибка, когда значение невозможно получить.
 
-  **Форма вызова [`curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L1837):**
+  **Форма вызова [`curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L2492):**
 
   ```lm2
   net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
@@ -2289,13 +2289,13 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_76cacf19caab702f).
 
-- [`net\curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L1989)
+- [`net\curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L2581)
 
   Имя: curl_multi_info_read()
 
   **Результат:** pointer на заполненную структуру или NULL, если она не удалась или структуры закончились. Он также записывает количество сообщений, оставшихся в queue (после этого чтения) в виде integer, на которое указывает второй argument.
 
-  **Форма вызова [`curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L1989):**
+  **Форма вызова [`curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L2581):**
 
   ```lm2
   net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
@@ -2307,7 +2307,7 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_4f4cb555673f7a53).
 
-- [`net\curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L2432)
+- [`net\curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L3159)
 
   Имя: curl_multi_init()
 
@@ -2333,7 +2333,7 @@ Multi объединяет передачи и сообщает, когда им
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-  **Форма вызова [`curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L2432):**
+  **Форма вызова [`curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L3159):**
 
   ```lm2
   net\curl\curl_multi_init()
@@ -2345,9 +2345,9 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_75f95689eb694736).
 
-- [`net\curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2015)
+- [`net\curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2670)
 
-  **Форма вызова [`curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2015):**
+  **Форма вызова [`curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2670):**
 
   ```lm2
   net\curl\curl_multi_notify_disable(input_m input_notification)
@@ -2359,9 +2359,9 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cbe9e8522921dcf7).
 
-- [`net\curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2021)
+- [`net\curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2676)
 
-  **Форма вызова [`curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2021):**
+  **Форма вызова [`curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2676):**
 
   ```lm2
   net\curl\curl_multi_notify_enable(input_m input_notification)
@@ -2373,7 +2373,7 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c0f53e28574d6bb9).
 
-- [`net\curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2003)
+- [`net\curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2595)
 
   Имя: curl_multi_perform()
 
@@ -2399,7 +2399,7 @@ Multi объединяет передачи и сообщает, когда им
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-  **Форма вызова [`curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2003):**
+  **Форма вызова [`curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2595):**
 
   ```lm2
   net\curl\curl_multi_perform(input_m input_running_handles)
@@ -2411,7 +2411,7 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_eaefb387b512de84).
 
-- [`net\curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L1889)
+- [`net\curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L2647)
 
   Имя: curl_multi_poll()
 
@@ -2437,7 +2437,7 @@ Multi объединяет передачи и сообщает, когда им
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-  **Форма вызова [`curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L1889):**
+  **Форма вызова [`curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L2647):**
 
   ```lm2
   net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -2449,7 +2449,7 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d0627e579b718477).
 
-- [`net\curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L1940)
+- [`net\curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L2546)
 
   Имя: curl_multi_remove_handle()
 
@@ -2475,7 +2475,7 @@ Multi объединяет передачи и сообщает, когда им
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-  **Форма вызова [`curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L1940):**
+  **Форма вызова [`curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L2546):**
 
   ```lm2
   net\curl\curl_multi_remove_handle(input_m input_curl)
@@ -2509,9 +2509,9 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_dcd9e803d8780000).
 
-- [`net\curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L1853)
+- [`net\curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L2508)
 
-  **Форма вызова [`curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L1853):**
+  **Форма вызова [`curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L2508):**
 
   ```lm2
   net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
@@ -2531,13 +2531,13 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2f751f4889c267db).
 
-- [`net\curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L1461)
+- [`net\curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L1881)
 
   Имя: curl_multi_strerror()
 
   **Результат:** pointer на сообщение об ошибке, завершающееся нулем.
 
-  **Форма вызова [`curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L1461):**
+  **Форма вызова [`curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L1881):**
 
   ```lm2
   net\curl\curl_multi_strerror(input_error)
@@ -2549,13 +2549,13 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_27f1032fcae3c447).
 
-- [`net\curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L1974)
+- [`net\curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L2609)
 
   Имя: curl_multi_timeout()
 
   **Результат:** error code CURLM.
 
-  **Форма вызова [`curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L1974):**
+  **Форма вызова [`curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L2609):**
 
   ```lm2
   net\curl\curl_multi_timeout(input_m input_timeout_ms)
@@ -2567,13 +2567,13 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_5ce1f93c1fee37d8).
 
-- [`net\curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L1900)
+- [`net\curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L2658)
 
   Имя: curl_multi_wait()
 
   **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-  **Форма вызова [`curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L1900):**
+  **Форма вызова [`curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L2658):**
 
   ```lm2
   net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -2585,13 +2585,13 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ba9e42482d3e61cd).
 
-- [`net\curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L1918)
+- [`net\curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L2627)
 
   Имя: curl_multi_waitfds()
 
   **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-  **Форма вызова [`curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L1918):**
+  **Форма вызова [`curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L2627):**
 
   ```lm2
   net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
@@ -2603,13 +2603,13 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b5834e5ab3ef66e6).
 
-- [`net\curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L2557)
+- [`net\curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L3284)
 
   Имя: curl_multi_wakeup()
 
   **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-  **Форма вызова [`curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L2557):**
+  **Форма вызова [`curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L3284):**
 
   ```lm2
   net\curl\curl_multi_wakeup(input_m)
@@ -2627,9 +2627,9 @@ Multi объединяет передачи и сообщает, когда им
 
 `sh`, `option`, `varargs`, `error` — Sh хранит общие данные передач. Option выбирает вид общих данных либо callback синхронизации и определяет дополнительный аргумент. Error задаёт код для текстового описания.
 
-- [`net\curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2578)
+- [`net\curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3305)
 
-  **Форма вызова [`curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2578):**
+  **Форма вызова [`curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3305):**
 
   ```lm2
   net\curl\curl_share_cleanup(input_sh)
@@ -2641,9 +2641,9 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_688125b227f6fc79).
 
-- [`net\curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L2440)
+- [`net\curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L3167)
 
-  **Форма вызова [`curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L2440):**
+  **Форма вызова [`curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L3167):**
 
   ```lm2
   net\curl\curl_share_init()
@@ -2663,11 +2663,11 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_81698f100422a8a8).
 
-- [`net\curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L1472)
+- [`net\curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L1942)
 
   NAME curl_share_strerror()
 
-  **Форма вызова [`curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L1472):**
+  **Форма вызова [`curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L1942):**
 
   ```lm2
   net\curl\curl_share_strerror(input_error)
@@ -2688,11 +2688,11 @@ Multi объединяет передачи и сообщает, когда им
 | `curl`, `buffer`, `buffer_arg`, `buflen`, `recv`, `sent`, `metap` | Curl — соединение WebSocket. Recv заполняет buffer и возвращает число байтов через recv, метаданные frame — через metap. Send читает buflen байтов buffer_arg и возвращает sent. |
 | `flags`, `fragsize`, `frame_len` | Flags задаёт тип frame и режим отправки. При CURLWS_OFFSET fragsize объявляет полный размер frame, передаваемого частями; frame_len задаёт размер payload для start_frame. Размеры измеряются в байтах. |
 
-- [`net\curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L2513)
+- [`net\curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L3240)
 
   bit для bitmask CURLOPT_WS_OPTIONS:
 
-  **Форма вызова [`curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L2513):**
+  **Форма вызова [`curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L3240):**
 
   ```lm2
   net\curl\curl_ws_meta(input_curl)
@@ -2704,11 +2704,11 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c968663621a573d8).
 
-- [`net\curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2200)
+- [`net\curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2855)
 
   NAME curl_ws_recv()
 
-  **Форма вызова [`curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2200):**
+  **Форма вызова [`curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2855):**
 
   ```lm2
   net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
@@ -2720,11 +2720,11 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_7269e28ba48a2bf5).
 
-- [`net\curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2134)
+- [`net\curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2806)
 
   NAME curl_ws_send()
 
-  **Форма вызова [`curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2134):**
+  **Форма вызова [`curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2806):**
 
   ```lm2
   net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
@@ -2736,11 +2736,11 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_bf206ba5de51853b).
 
-- [`net\curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2230)
+- [`net\curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2885)
 
   NAME curl_ws_start_frame()
 
-  **Форма вызова [`curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2230):**
+  **Форма вызова [`curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2885):**
 
   ```lm2
   net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)

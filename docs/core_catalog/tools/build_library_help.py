@@ -15,12 +15,11 @@ import re
 import sys
 
 from call_syntax import format_actuals
+from library_help_types import companion_header, observation_type
+from native_type_table import load_table
 
 MAX_HELP_BYTES = 48 * 1024
 REVISION = '2026-12-06'
-PRIMITIVES = {'int', 'unsigned', 'long', 'ulong', 'llong', 'ullong', 'size_t',
-              'i8', 'u8', 'i16', 'u16', 'i32', 'u32', 'i64', 'u64',
-              'float', 'double', 'short', 'ushort', 'char', 'uchar', 'bool', '_Bool', 'ptrdiff_t'}
 LANGUAGE_TAG = re.compile(r'[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*')
 BRIEF_TEXT_FIELDS = (('title', 'title'), ('summary', 'brief'), ('operation', 'operation'))
 
@@ -92,10 +91,6 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def primitive(typ):
-    return typ in PRIMITIVES
-
-
 def lines_text(lines):
     return '\n'.join(lines) + '\n'
 
@@ -151,7 +146,7 @@ def call_expression(path, formals, values):
     return path + '(' + actuals + ')'
 
 
-def observations(topic):
+def observations(topic, *, table=None):
     """Ordinary LMX observation callbacks are explicit fixture dependencies."""
     result = []
     if topic.get('needs_typed_oracle'):
@@ -169,7 +164,8 @@ def observations(topic):
         entry.setdefault('kind', 'equal')
         result.append(entry)
     for entry in result:
-        if not primitive(entry['result_type']) and not (entry.get('kind') == 'bytes' and entry['result_type'] == '[]u8'):
+        entry['result_type'] = observation_type(entry['result_type'], table=table)
+        if entry['result_type'].startswith('[]') and entry.get('kind') != 'bytes':
             raise ValueError(f'Observation must have an explicit scalar result: {topic["component"]}: {entry}')
         entry['token'] = symbol_name(entry['name'])
         entry['formal'] = 'observe' + entry['token']
@@ -212,21 +208,23 @@ def observer_formals(formals, result):
     return fields
 
 
-def help_source(topic, language='en'):
+def help_source(topic, language='en', *, binding, table=None):
     """A native example uses the adapter's actual DATA and native result."""
     component, selected = topic['component'], topic['selected_candidate']
     key, root = slug(component), 'C99Help_' + slug(component)
-    formals = selected['actual_data_header']['formals']
-    result = selected['actual_data_header']['return_type'] or 'void'
+    external = companion_header(binding, table=table)
+    formals = external['formals']
+    result = external['return_type'] or selected['actual_data_header']['return_type'] or 'void'
     examples_path = root + '\\Examples\\usage\\run'
     test_path = root + '\\Tests\\behavior\\check'
-    observer_entries = observations(topic)
+    observer_entries = observations(topic, table=table)
     cases = native_cases(topic, formals)
     fixture_expected = topic.get('fixture_expected')
     available = selected.get('available', True)
     lines = [root + ':', '    int: formatVersion 2']
     for name, value in [('language', language), ('component', component), ('revision', REVISION),
                         ('adapterFile', relative(selected['binding_source']['path'])),
+                        ('typeSettings', '../types/type_table.lmx'),
                         ('nativeFile', 'native/' + key + '.lmx'),
                         ('methodGuide', 'help/' + key + '.md#method-' + selected['id'])]:
         text_field(lines, 1, name, value)
@@ -234,7 +232,8 @@ def help_source(topic, language='en'):
     for name, value in [('title', topic['title']), ('summary', topic['brief']),
                         ('operation', topic['operation']), ('nativeSymbol', selected['symbol']),
                         ('cDeclaration', selected['signature']), ('nativeResult', selected['native_return_c']),
-                        ('resultModel', selected['native_return_lmx']), ('adapterResult', result),
+                        ('resultModel', selected['native_return_lmx']),
+                        ('adapterResult', selected['exposed_return_lmx']),
                         ('version', topic.get('version') or 'Recorded source snapshot'),
                         ('license', topic.get('license') or 'See the retained license notices'),
                         ('nativeAvailability', selected['availability'])]:
@@ -463,6 +462,7 @@ def refresh_binding_sources(catalog_root):
     input_path = catalog_root / 'help/library_topics.json'
     document = json.loads(input_path.read_text(encoding='utf-8'))
     index = binding_index(catalog_root)
+    table = load_table(catalog_root / 'types/type_table.lmx')
     if index.get('format') != 'lmx.native-bindings.v2':
         raise ValueError('Generate the direct native binding index before refreshing library help')
     entries = {**index['entries'], **index.get('unavailable', {})}
@@ -472,6 +472,8 @@ def refresh_binding_sources(catalog_root):
         selected = topic['selected_candidate']
         before = json.dumps(topic, sort_keys=True)
         migrate_native_scenario(topic)
+        for observation in ([topic['observation']] if topic.get('needs_typed_oracle') else []) + topic.get('postconditions', []):
+            observation['result_type'] = observation_type(observation['result_type'], table=table)
         entry = entries[selected['id']]
         if selected['component'] != entry['component'] or selected['symbol'] != entry['symbol']:
             raise ValueError('Selected native symbol changed: ' + topic['component'])
@@ -544,10 +546,15 @@ def refresh_binding_sources(catalog_root):
 
 
 def expected_files(catalog_root):
+    from build_adapter_drafts import binding_index
+
     input_path = catalog_root / 'help/library_topics.json'
     document = json.loads(input_path.read_text(encoding='utf-8'))
     validate_brief_languages(document)
     topics = document['topics']
+    native_index = binding_index(catalog_root)
+    table = load_table(catalog_root / 'types/type_table.lmx')
+    bindings = {**native_index['entries'], **native_index.get('unavailable', {})}
     project = catalog_root.parents[1]
     sources = json.loads((project / 'third_party/lmx_c99_compact/SOURCES.json').read_text())
     expected_components = sorted(c['id'] for c in sources['components'])
@@ -561,10 +568,14 @@ def expected_files(catalog_root):
             if not path.is_file() or sha(path.read_bytes()) != evidence['sha256']:
                 raise ValueError(f'Pinned source evidence changed: {evidence["path"]}')
         selected = topic['selected_candidate']
+        record = bindings[selected['id']]
+        result = record['return'] or ('void' if selected.get('available', True) or selected['native_return_c'] == 'void' else 'unknown')
+        if selected['actual_data_header'] != {'formals': record['data'], 'required': [], 'return_type': result}:
+            raise ValueError('Retained companion DATA needs refresh: ' + topic['component'])
         binding = project / selected['binding_source']['path']
         if sha(binding.read_bytes()) != selected['binding_source']['sha256']:
             raise ValueError(f'Adapter changed; review help call before regeneration: {binding}')
-        for name, text in help_source(topic, document['language']).items():
+        for name, text in help_source(topic, document['language'], binding=record, table=table).items():
             outputs[catalog_root / 'bindings' / name] = text
     outputs[catalog_root / 'bindings/_help_index.lmx'] = index_source(topics, document['language'])
     return outputs, topics

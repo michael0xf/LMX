@@ -12,11 +12,11 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L21916) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
-| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L2784) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L15240) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L26556) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L3604) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L18800) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
 | Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L19) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L6434) | Надёжная передача пакетов по UDP и управление соединениями. |
+| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L8214) | Надёжная передача пакетов по UDP и управление соединениями. |
 
 ## Связанные группы
 
@@ -67,9 +67,9 @@
 | `recv`, `recv_arg`, `apiflags` | Recv устанавливает callback и передаваемые ему данные recv_arg. Apiflags управляет получением netbuf, например ожиданием данных. |
 | `have_chksum`, `chksum` | Have_chksum сообщает, что контрольная сумма payload уже вычислена; chksum передаёт её значение. |
 
-- [`net\netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L17418)
+- [`net\netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L20946)
 
-  **Форма вызова [`netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L17418):**
+  **Форма вызова [`netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L20946):**
 
   ```lm2
   net\lwip\netconn_recv_udp_raw_netbuf(input_conn input_new_buf)
@@ -81,9 +81,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6728fa767630c70f).
 
-- [`net\netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17382)
+- [`net\netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20960)
 
-  **Форма вызова [`netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17382):**
+  **Форма вызова [`netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20960):**
 
   ```lm2
   net\lwip\netconn_recv_udp_raw_netbuf_flags(input_conn input_new_buf input_apiflags)
@@ -95,13 +95,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_39fa1bc4a67904cf).
 
-- [`net\udp_bind`](../../docs/core_catalog/bindings/net.lm2#L19524)
+- [`net\udp_bind`](../../docs/core_catalog/bindings/net.lm2#L22996)
 
   **Результат:** error code lwIP.
   - ERR_OK. Успешный. Никакой ошибки не произошло.
   - ERR_USE. Указанный ipaddr и порт уже привязаны к другому UDP PCB..
 
-  **Форма вызова [`udp_bind`](../../docs/core_catalog/bindings/net.lm2#L19524):**
+  **Форма вызова [`udp_bind`](../../docs/core_catalog/bindings/net.lm2#L22996):**
 
   ```lm2
   net\lwip\udp_bind(input_pcb input_ipaddr input_port)
@@ -113,7 +113,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e96c949063a35562).
 
-- [`net\udp_connect`](../../docs/core_catalog/bindings/net.lm2#L19533)
+- [`net\udp_connect`](../../docs/core_catalog/bindings/net.lm2#L23005)
 
   **Результат:** error code lwIP
 
@@ -121,7 +121,7 @@
 
   Плата udp привязана к случайному локальному порту, если она еще не привязана.
 
-  **Форма вызова [`udp_connect`](../../docs/core_catalog/bindings/net.lm2#L19533):**
+  **Форма вызова [`udp_connect`](../../docs/core_catalog/bindings/net.lm2#L23005):**
 
   ```lm2
   net\lwip\udp_connect(input_pcb input_ipaddr input_port)
@@ -133,11 +133,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f09cdadf09fb4ec6).
 
-- [`net\udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16142)
+- [`net\udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24846)
 
   Распечатайте информацию заголовка UDP для целей отладки.
 
-  **Форма вызова [`udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16142):**
+  **Форма вызова [`udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24846):**
 
   ```lm2
   net\lwip\udp_debug_print(input_udphdr)
@@ -149,9 +149,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2bf2071efba9a608).
 
-- [`net\udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L16162)
+- [`net\udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24866)
 
-  **Форма вызова [`udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L16162):**
+  **Форма вызова [`udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24866):**
 
   ```lm2
   net\lwip\udp_disconnect(input_pcb)
@@ -163,11 +163,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6c50bb06dc7e4bbf).
 
-- [`net\udp_input`](../../docs/core_catalog/bindings/net.lm2#L18796)
+- [`net\udp_input`](../../docs/core_catalog/bindings/net.lm2#L22222)
 
   Следующие function представляют собой интерфейс нижнего уровня для UDP.
 
-  **Форма вызова [`udp_input`](../../docs/core_catalog/bindings/net.lm2#L18796):**
+  **Форма вызова [`udp_input`](../../docs/core_catalog/bindings/net.lm2#L22222):**
 
   ```lm2
   net\lwip\udp_input(input_p input_inp)
@@ -179,9 +179,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f0d4ff27fdfa45a1).
 
-- [`net\udp_recv`](../../docs/core_catalog/bindings/net.lm2#L19715)
+- [`net\udp_recv`](../../docs/core_catalog/bindings/net.lm2#L23187)
 
-  **Форма вызова [`udp_recv`](../../docs/core_catalog/bindings/net.lm2#L19715):**
+  **Форма вызова [`udp_recv`](../../docs/core_catalog/bindings/net.lm2#L23187):**
 
   ```lm2
   net\lwip\udp_recv(input_pcb input_recv input_recv_arg)
@@ -193,9 +193,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e558485fcdcbeccc).
 
-- [`net\udp_remove`](../../docs/core_catalog/bindings/net.lm2#L16168)
+- [`net\udp_remove`](../../docs/core_catalog/bindings/net.lm2#L24872)
 
-  **Форма вызова [`udp_remove`](../../docs/core_catalog/bindings/net.lm2#L16168):**
+  **Форма вызова [`udp_remove`](../../docs/core_catalog/bindings/net.lm2#L24872):**
 
   ```lm2
   net\lwip\udp_remove(input_pcb)
@@ -207,7 +207,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e8ab36ff27849b98).
 
-- [`net\udp_send`](../../docs/core_catalog/bindings/net.lm2#L19603)
+- [`net\udp_send`](../../docs/core_catalog/bindings/net.lm2#L23032)
 
   **Результат:** error code lwIP.
   - ERR_OK. Успешный. Никакой ошибки не произошло.
@@ -216,7 +216,7 @@
   - ERR_VAL. Никакие PCB или PCB не являются двухстековыми.
   - Больше ошибок может быть возвращено нижними уровнями протокола.
 
-  **Форма вызова [`udp_send`](../../docs/core_catalog/bindings/net.lm2#L19603):**
+  **Форма вызова [`udp_send`](../../docs/core_catalog/bindings/net.lm2#L23032):**
 
   ```lm2
   net\lwip\udp_send(input_pcb input_p)
@@ -228,9 +228,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fba1e764bd9b8982).
 
-- [`net\udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L19587)
+- [`net\udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L23174)
 
-  **Форма вызова [`udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L19587):**
+  **Форма вызова [`udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L23174):**
 
   ```lm2
   net\lwip\udp_send_chksum(input_pcb input_p input_have_chksum input_chksum)
@@ -242,11 +242,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e8cdb8831a351295).
 
-- [`net\udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L19571)
+- [`net\udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L23050)
 
   **Результат:** error code lwIP (@возможные error code см. в udp_send)
 
-  **Форма вызова [`udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L19571):**
+  **Форма вызова [`udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L23050):**
 
   ```lm2
   net\lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
@@ -258,9 +258,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_12c93c42cc5730e9).
 
-- [`net\udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L19634)
+- [`net\udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L23158)
 
-  **Форма вызова [`udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L19634):**
+  **Форма вызова [`udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L23158):**
 
   ```lm2
   net\lwip\udp_sendto_chksum(input_pcb input_p input_dst_ip input_dst_port input_have_chksum input_chksum)
@@ -272,11 +272,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d5b6ee42e005a972).
 
-- [`net\udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L19553)
+- [`net\udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L23138)
 
   **Результат:** error code lwIP (@возможные error code см. в udp_send)
 
-  **Форма вызова [`udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L19553):**
+  **Форма вызова [`udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L23138):**
 
   ```lm2
   net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
@@ -288,11 +288,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_705dcf3a60ad77b5).
 
-- [`net\udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L19657)
+- [`net\udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L23073)
 
   То же, что udp_sendto_if(), но с контрольной суммой.
 
-  **Форма вызова [`udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L19657):**
+  **Форма вызова [`udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L23073):**
 
   ```lm2
   net\lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum)
@@ -304,9 +304,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2d2902bc5ddf8dad).
 
-- [`net\udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L19677)
+- [`net\udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L23118)
 
-  **Форма вызова [`udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L19677):**
+  **Форма вызова [`udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L23118):**
 
   ```lm2
   net\lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_netif input_src_ip)
@@ -318,11 +318,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_114f3e69e2b9cf65).
 
-- [`net\udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L19702)
+- [`net\udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L23098)
 
   То же, что udp_sendto_if_src(), но с контрольной суммой.
 
-  **Форма вызова [`udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L19702):**
+  **Форма вызова [`udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L23098):**
 
   ```lm2
   net\lwip\udp_sendto_if_src_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum input_src_ip)
@@ -340,11 +340,11 @@
 
 Аргументов нет: udp_init подготавливает подсистему UDP, udp_new возвращает новый UDP PCB.
 
-- [`net\udp_init`](../../docs/core_catalog/bindings/net.lm2#L20898)
+- [`net\udp_init`](../../docs/core_catalog/bindings/net.lm2#L23954)
 
   Инициализируйте этот модуль.
 
-  **Форма вызова [`udp_init`](../../docs/core_catalog/bindings/net.lm2#L20898):**
+  **Форма вызова [`udp_init`](../../docs/core_catalog/bindings/net.lm2#L23954):**
 
   ```lm2
   net\lwip\udp_init()
@@ -356,11 +356,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_01a3a4a6f191116d).
 
-- [`net\udp_new`](../../docs/core_catalog/bindings/net.lm2#L20657)
+- [`net\udp_new`](../../docs/core_catalog/bindings/net.lm2#L23721)
 
   Следующие function представляют собой интерфейс прикладного уровня для кода UDP.
 
-  **Форма вызова [`udp_new`](../../docs/core_catalog/bindings/net.lm2#L20657):**
+  **Форма вызова [`udp_new`](../../docs/core_catalog/bindings/net.lm2#L23721):**
 
   ```lm2
   net\lwip\udp_new()
@@ -384,11 +384,11 @@
 | `iface`, `netif_addr`, `if_idx` | Интерфейс участия в группе: адрес интерфейса либо его индекс. |
 | `ttl`, `opt`, `join_or_leave` | Ttl ограничивает число переходов пакета; opt включает loopback multicast. Join_or_leave выбирает вступление в группу или выход. |
 
-- [`net\mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L148)
+- [`net\mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L293)
 
   Установите время жизни многоадресной рассылки (ttl) для многоадресной передачи. Если TTL равен 0, packet будут видны только socket на локальном компьютере и только тогда, когда включена многоадресная обратная связь.
 
-  **Форма вызова [`apr_mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L148):**
+  **Форма вызова [`apr_mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L293):**
 
   ```lm2
   net\apr\mcast_hops(input_sock input_ttl)
@@ -400,11 +400,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_48b2b3ca93f52e41).
 
-- [`net\mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L334)
+- [`net\mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L462)
 
   Установите интерфейс, который будет использоваться для исходящих многоадресных передач.
 
-  **Форма вызова [`apr_mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L334):**
+  **Форма вызова [`apr_mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L462):**
 
   ```lm2
   net\apr\mcast_interface(input_sock input_iface)
@@ -416,11 +416,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_dae6b0fe645c8d5b).
 
-- [`net\mcast_join`](../../docs/core_catalog/bindings/net.lm2#L409)
+- [`net\mcast_join`](../../docs/core_catalog/bindings/net.lm2#L537)
 
   Присоединяйтесь к группе многоадресной рассылки
 
-  **Форма вызова [`apr_mcast_join`](../../docs/core_catalog/bindings/net.lm2#L409):**
+  **Форма вызова [`apr_mcast_join`](../../docs/core_catalog/bindings/net.lm2#L537):**
 
   ```lm2
   net\apr\mcast_join(input_sock input_join input_iface input_source)
@@ -432,11 +432,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8c5fc94e10bc8139).
 
-- [`net\mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L391)
+- [`net\mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L519)
 
   Выйдите из многоадресной группы. Все argument должны быть такими же, как apr_mcast_join.
 
-  **Форма вызова [`apr_mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L391):**
+  **Форма вызова [`apr_mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L519):**
 
   ```lm2
   net\apr\mcast_leave(input_sock input_addr input_iface input_source)
@@ -448,11 +448,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_98b532e76cbbeb59).
 
-- [`net\mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L135)
+- [`net\mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L280)
 
   Toggle IP Многоадресная петля
 
-  **Форма вызова [`apr_mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L135):**
+  **Форма вызова [`apr_mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L280):**
 
   ```lm2
   net\apr\mcast_loopback(input_sock input_opt)
@@ -464,9 +464,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ba2ca022e9b87077).
 
-- [`net\netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L17460)
+- [`net\netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L20874)
 
-  **Форма вызова [`netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L17460):**
+  **Форма вызова [`netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L20874):**
 
   ```lm2
   net\lwip\netconn_join_leave_group(input_conn input_multiaddr input_netif_addr input_join_or_leave)
@@ -478,9 +478,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_077b6ee95632a86f).
 
-- [`net\netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L17543)
+- [`net\netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L20911)
 
-  **Форма вызова [`netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L17543):**
+  **Форма вызова [`netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L20911):**
 
   ```lm2
   net\lwip\netconn_join_leave_group_netif(input_conn input_multiaddr input_if_idx input_join_or_leave)
@@ -508,11 +508,11 @@
 | `privkey`, `privkey_len`, `privkey_pass`, `privkey_pass_len` | Закрытый ключ и его длина; пароль зашифрованного ключа передаётся отдельным массивом байтов с длиной. |
 | `cert_count`, `dest`, `ctx` | Cert_count задаёт число пар ключ/сертификат в серверной конфигурации. Dest — инициализируемая TLS session; ctx — инициализируемый сетевой контекст Mbed TLS. |
 
-- [`net\altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L20448)
+- [`net\altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L20173)
 
   altcp_allocator_t / `altcp_new`. 'arg'  должен содержать структуру altcp_tls_config *.
 
-  **Форма вызова [`altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L20448):**
+  **Форма вызова [`altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L20173):**
 
   ```lm2
   net\lwip\altcp_tls_alloc(input_arg input_ip_type)
@@ -524,9 +524,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ccbf318900e82b72).
 
-- [`net\altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L16951)
+- [`net\altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L20443)
 
-  **Форма вызова [`altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L16951):**
+  **Форма вызова [`altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L20443):**
 
   ```lm2
   net\lwip\altcp_tls_create_config_client(input_cert input_cert_len)
@@ -538,9 +538,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fcefb326e4b4cf56).
 
-- [`net\altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L16975)
+- [`net\altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L20467)
 
-  **Форма вызова [`altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L16975):**
+  **Форма вызова [`altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L20467):**
 
   ```lm2
   net\lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
@@ -552,9 +552,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0829e8439f9b638c).
 
-- [`net\altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L16286)
+- [`net\altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L25591)
 
-  **Форма вызова [`altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L16286):**
+  **Форма вызова [`altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L25591):**
 
   ```lm2
   net\lwip\altcp_tls_create_config_server(input_cert_count)
@@ -566,11 +566,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b6bf686c183d2aad).
 
-- [`net\altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L16996)
+- [`net\altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L20488)
 
   altcp_tls_config_server_add_privkey_cert)
 
-  **Форма вызова [`altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L16996):**
+  **Форма вызова [`altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L20488):**
 
   ```lm2
   net\lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
@@ -582,9 +582,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_39413472d0a59ea1).
 
-- [`net\altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L15643)
+- [`net\altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L24347)
 
-  **Форма вызова [`altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L15643):**
+  **Форма вызова [`altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L24347):**
 
   ```lm2
   net\lwip\altcp_tls_init_session(input_dest)
@@ -596,11 +596,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0881a614d35461ad).
 
-- [`net\altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L17328)
+- [`net\altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L20800)
 
   Эта стандартная function allocator создает плату altcp для TLS поверх TCP.
 
-  **Форма вызова [`altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L17328):**
+  **Форма вызова [`altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L20800):**
 
   ```lm2
   net\lwip\altcp_tls_new(input_config input_ip_type)
@@ -612,11 +612,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f6dab84e2a4e7cda).
 
-- [`net\mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L22099)
+- [`net\mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L26739)
 
   Инициализировать context. Просто подготавливает context к безопасному использованию или освобождению.
 
-  **Форма вызова [`mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L22099):**
+  **Форма вызова [`mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L26739):**
 
   ```lm2
   net\mbedtls\mbedtls_net_init(input_ctx)
@@ -639,9 +639,9 @@
 | `conn`, `from` | Conn — TLS-соединение ALTCP; from содержит сохранённую session для возобновления. |
 | `ctx` | Сетевой контекст Mbed TLS, переводимый в блокирующий или неблокирующий режим. |
 
-- [`net\altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L17315)
+- [`net\altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L20775)
 
-  **Форма вызова [`altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L17315):**
+  **Форма вызова [`altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L20775):**
 
   ```lm2
   net\lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
@@ -653,9 +653,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d6f4dec4153c00cf).
 
-- [`net\altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L17293)
+- [`net\altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L20753)
 
-  **Форма вызова [`altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L17293):**
+  **Форма вызова [`altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L20753):**
 
   ```lm2
   net\lwip\altcp_tls_configure_alpn_protocols(input_conf input_protos)
@@ -667,9 +667,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1eda2fe7a4e9d468).
 
-- [`net\altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L17107)
+- [`net\altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L20689)
 
-  **Форма вызова [`altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L17107):**
+  **Форма вызова [`altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L20689):**
 
   ```lm2
   net\lwip\altcp_tls_set_session(input_conn input_from)
@@ -681,13 +681,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_bd7fe033d1045c6b).
 
-- [`net\mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L22071)
+- [`net\mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L26711)
 
   Установить блокировку socket
 
   **Результат:** 0 в случае успеха или ненулевой error code.
 
-  **Форма вызова [`mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L22071):**
+  **Форма вызова [`mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L26711):**
 
   ```lm2
   net\mbedtls\mbedtls_net_set_block(input_ctx)
@@ -699,13 +699,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8d04b65ac68cfe7e).
 
-- [`net\mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L22078)
+- [`net\mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L26718)
 
   Установить socket неблокирующим
 
   **Результат:** 0 в случае успеха или ненулевой error code.
 
-  **Форма вызова [`mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L22078):**
+  **Форма вызова [`mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L26718):**
 
   ```lm2
   net\mbedtls\mbedtls_net_set_nonblock(input_ctx)
@@ -730,9 +730,9 @@
 | `rw`, `timeout`, `usec` | Rw выбирает ожидание чтения/записи. Timeout у poll и recv_timeout измеряется в миллисекундах; usec у net_usleep — в микросекундах. |
 | `public_key`, `secret_key` | Выходные объекты пары ключей подписи Cute Net; sign_keygen заполняет оба. |
 
-- [`net\altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L15597)
+- [`net\altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L24282)
 
-  **Форма вызова [`altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L15597):**
+  **Форма вызова [`altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L24282):**
 
   ```lm2
   net\lwip\altcp_tls_context(input_conn)
@@ -744,9 +744,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d84052a48628292d).
 
-- [`net\altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L17281)
+- [`net\altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L20787)
 
-  **Форма вызова [`altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L17281):**
+  **Форма вызова [`altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L20787):**
 
   ```lm2
   net\lwip\altcp_tls_wrap(input_config input_inner_pcb)
@@ -768,11 +768,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_fcfea6b32cc1ad85).
 
-- [`net\cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3025)
+- [`net\cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3915)
 
   Создает криптографически безопасную пару ключей, используемую для облегчения использования token подключения.
 
-  **Форма вызова [`cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3025):**
+  **Форма вызова [`cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3915):**
 
   ```lm2
   net\cute_net\cn_crypto_sign_keygen(input_public_key input_secret_key)
@@ -784,7 +784,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_5fd95a1d11d639ca).
 
-- [`net\mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L22059)
+- [`net\mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L26678)
 
   Принять соединение от удаленного клиента
 
@@ -792,7 +792,7 @@
   MBEDTLS_ERR_NET_BIND_FAILED,
   MBEDTLS_ERR_NET_ACCEPT_FAILED, или MBEDTLS_ERR_NET_BUFFER_TOO_SMALL, если buf_size слишком мал, MBEDTLS_ERR_SSL_WANT_READ, если для bind_fd установлено значение неблокировки, и метод Accept() будет блокироваться.
 
-  **Форма вызова [`mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L22059):**
+  **Форма вызова [`mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L26678):**
 
   ```lm2
   net\mbedtls\mbedtls_net_accept(input_bind_ctx input_client_ctx input_client_ip input_buf_size input_cip_len)
@@ -804,7 +804,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a973079749e50d31).
 
-- [`net\mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L21998)
+- [`net\mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L26638)
 
   Создайте принимающий socket на порту bind_ip:port в выбранном протоколе. Если bind_ip == NULL, all связаны интерфейсы.
 
@@ -814,7 +814,7 @@
   MBEDTLS_ERR_NET_BIND_FAILED,
   MBEDTLS_ERR_NET_LISTEN_FAILED
 
-  **Форма вызова [`mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L21998):**
+  **Форма вызова [`mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L26638):**
 
   ```lm2
   net\mbedtls\mbedtls_net_bind(input_ctx input_bind_ip input_port input_proto)
@@ -826,7 +826,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_debfc513d1a2f0f0).
 
-- [`net\mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L22016)
+- [`net\mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L26656)
 
   Инициировать соединение с хостом: портом в данном протоколе.
 
@@ -835,7 +835,7 @@
   MBEDTLS_ERR_NET_UNKNOWN_HOST,
   MBEDTLS_ERR_NET_CONNECT_FAILED
 
-  **Форма вызова [`mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L22016):**
+  **Форма вызова [`mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L26656):**
 
   ```lm2
   net\mbedtls\mbedtls_net_connect(input_ctx input_host input_port input_proto)
@@ -847,14 +847,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_42573b1194730912).
 
-- [`net\mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L22037)
+- [`net\mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L26699)
 
   Проверьте и подождите, пока context будет готов для чтения/записи.
 
   **Результат:** bitmask, состоящая из MBEDTLS_NET_POLL_READ/WRITE
   on, успеха или timeout, или отрицательного кода возврата в противном случае.
 
-  **Форма вызова [`mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L22037):**
+  **Форма вызова [`mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L26699):**
 
   ```lm2
   net\mbedtls\mbedtls_net_poll(input_ctx input_rw input_timeout)
@@ -866,13 +866,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_413f233c225db932).
 
-- [`net\mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L21958)
+- [`net\mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L26598)
 
   Прочитайте не более символов 'len'. Если ошибок не возникает, возвращается фактическая прочитанная сумма.
 
   **Результат:** количество полученных byte или ненулевой error code; с неблокирующим socket MBEDTLS_ERR_SSL_WANT_READ указывает, что read() будет блокироваться.
 
-  **Форма вызова [`mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L21958):**
+  **Форма вызова [`mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L26598):**
 
   ```lm2
   net\mbedtls\mbedtls_net_recv(input_ctx input_buf input_len)
@@ -884,7 +884,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d512b3e29e5dd99b).
 
-- [`net\mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L21979)
+- [`net\mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L26619)
 
   Прочитайте не более символов 'len', блокируя не более 'timeout' секунд. Если ошибок не возникает, возвращается фактическая прочитанная сумма.
 
@@ -893,7 +893,7 @@
   MBEDTLS_ERR_SSL_WANT_READ, если прерывается сигналом.
   Еще один отрицательный error code (MBEDTLS_ERR_NET_xxx) для других сбоев.
 
-  **Форма вызова [`mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L21979):**
+  **Форма вызова [`mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L26619):**
 
   ```lm2
   net\mbedtls\mbedtls_net_recv_timeout(input_ctx input_buf input_len input_timeout)
@@ -905,13 +905,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_70a01f87cb518a1c).
 
-- [`net\mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L21941)
+- [`net\mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L26581)
 
   Введите не более символов 'len'. Если ошибок не возникает, возвращается фактическая записанная сумма.
 
   **Результат:** количество отправленных byte или ненулевой error code; с неблокирующим socket MBEDTLS_ERR_SSL_WANT_WRITE указывает, что write() будет блокироваться.
 
-  **Форма вызова [`mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L21941):**
+  **Форма вызова [`mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L26581):**
 
   ```lm2
   net\mbedtls\mbedtls_net_send(input_ctx input_buf input_len)
@@ -923,11 +923,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5fbedf1fd49f124c).
 
-- [`net\mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L21924)
+- [`net\mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L26749)
 
   Портативный помощник для сна
 
-  **Форма вызова [`mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L21924):**
+  **Форма вызова [`mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L26749):**
 
   ```lm2
   net\mbedtls\mbedtls_net_usleep(input_usec)
@@ -945,9 +945,9 @@
 
 `conf` — ALT TCP TLS config, `dest` — сохранённая TLS session, `ctx` — Mbed TLS network context. Соответствующая free/close-функция завершает работу выбранного объекта.
 
-- [`net\altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L15629)
+- [`net\altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L24333)
 
-  **Форма вызова [`altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L15629):**
+  **Форма вызова [`altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L24333):**
 
   ```lm2
   net\lwip\altcp_tls_free_config(input_conf)
@@ -959,9 +959,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d2c8dc56eaa9a276).
 
-- [`net\altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L20721)
+- [`net\altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L23777)
 
-  **Форма вызова [`altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L20721):**
+  **Форма вызова [`altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L23777):**
 
   ```lm2
   net\lwip\altcp_tls_free_entropy()
@@ -973,9 +973,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_761a3fc95ad5e325).
 
-- [`net\altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L15638)
+- [`net\altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L24342)
 
-  **Форма вызова [`altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L15638):**
+  **Форма вызова [`altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L24342):**
 
   ```lm2
   net\lwip\altcp_tls_free_session(input_dest)
@@ -987,11 +987,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f87be717a1d614d2).
 
-- [`net\mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L22087)
+- [`net\mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L26727)
 
   Закрывает соединение и освобождает связанные данные
 
-  **Форма вызова [`mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L22087):**
+  **Форма вызова [`mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L26727):**
 
   ```lm2
   net\mbedtls\mbedtls_net_close(input_ctx)
@@ -1003,11 +1003,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ad7d4e7f6446a0bb).
 
-- [`net\mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L22093)
+- [`net\mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L26733)
 
   Грамотно закройте соединение и освободите связанные данные.
 
-  **Форма вызова [`mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L22093):**
+  **Форма вызова [`mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L26733):**
 
   ```lm2
   net\mbedtls\mbedtls_net_free(input_ctx)
@@ -1028,9 +1028,9 @@
 | `conn`, `dest` | Conn — действующее TLS-соединение ALTCP; get_session записывает его session в dest. |
 | `data`, `byte_count` | Random_bytes заполняет data указанным числом случайных байтов. |
 
-- [`net\altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L17096)
+- [`net\altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L20678)
 
-  **Форма вызова [`altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L17096):**
+  **Форма вызова [`altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L20678):**
 
   ```lm2
   net\lwip\altcp_tls_get_session(input_conn input_dest)
@@ -1042,11 +1042,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b1ba81215c310ac0).
 
-- [`net\cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L2919)
+- [`net\cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L3809)
 
   Заполняет buffer криптографически безопасным способом (т. е. медленным способом).
 
-  **Форма вызова [`cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L2919):**
+  **Форма вызова [`cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L3809):**
 
   ```lm2
   net\cute_net\cn_crypto_random_bytes(input_data input_byte_count)
@@ -1071,9 +1071,9 @@
 | `outData`, `outLimit` | Выходная память и её ёмкость в байтах. Результат compress/decompress сообщает записанную длину. |
 | `commandNumber` | Код команды ENet, размер протокольного представления которой запрашивается. |
 
-- [`net\enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L6740)
+- [`net\enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L9174)
 
-  **Форма вызова [`enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L6740):**
+  **Форма вызова [`enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L9174):**
 
   ```lm2
   net\enet\enet_crc32(input_arg1 input_arg2)
@@ -1085,9 +1085,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_b3a8b3aa63ccd350).
 
-- [`net\enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L6481)
+- [`net\enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L8531)
 
-  **Форма вызова [`enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L6481):**
+  **Форма вызова [`enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L8531):**
 
   ```lm2
   net\enet\enet_protocol_command_size(input_arg1)
@@ -1099,9 +1099,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_b5516530af5164eb).
 
-- [`net\enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L6777)
+- [`net\enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L9095)
 
-  **Форма вызова [`enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L6777):**
+  **Форма вызова [`enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L9095):**
 
   ```lm2
   net\enet\enet_range_coder_compress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -1113,9 +1113,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_b2897c3dec76974c).
 
-- [`net\enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L7167)
+- [`net\enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L9217)
 
-  **Форма вызова [`enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L7167):**
+  **Форма вызова [`enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L9217):**
 
   ```lm2
   net\enet\enet_range_coder_create()
@@ -1127,9 +1127,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_dec1cb83e989efbe).
 
-- [`net\enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L6795)
+- [`net\enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L9113)
 
-  **Форма вызова [`enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L6795):**
+  **Форма вызова [`enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L9113):**
 
   ```lm2
   net\enet\enet_range_coder_decompress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1141,9 +1141,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_4d9398543313e134).
 
-- [`net\enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L7189)
+- [`net\enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L9239)
 
-  **Форма вызова [`enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L7189):**
+  **Форма вызова [`enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L9239):**
 
   ```lm2
   net\enet\enet_range_coder_destroy(input_arg1)

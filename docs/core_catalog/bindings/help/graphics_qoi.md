@@ -13,10 +13,12 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_graphics_qoi_readonly_void_6c3fac0109` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `int` | — |
-| `desc` | `@c.qoi_desc` | — |
+| `desc` | `@qoi_desc` | — |
 | `channels` | `int` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * qoi_decode ( const void * data , int size , qoi_desc * desc , int channels )
@@ -32,7 +34,7 @@ The returned pixel data should be free()d after use.
 
 **Native result:** `void *`.
 
-**Call shape [`qoi_decode`](../image.lm2#L65408):**
+**Call shape [`qoi_decode`](../image.lm2#L73883):**
 
 ```lm2
 image\qoi\qoi_decode(input_data input_size input_desc input_channels)
@@ -50,9 +52,11 @@ Source: [qoi.h:281](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_graphics_qoi_readonly_void_6c3fac0109` | — |
-| `desc` | `c.lmx_graphics_qoi_readonly_qoi_desc_32e89d4622` | — |
+| `data` | `const_void_ptr` | — |
+| `desc` | `@const_qoi_desc` | — |
 | `out_len` | `@int` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * qoi_encode ( const void * data , const qoi_desc * desc , int * out_len )
@@ -68,7 +72,7 @@ The returned qoi data should be free()d after use.
 
 **Native result:** `void *`.
 
-**Call shape [`qoi_encode`](../image.lm2#L65391):**
+**Call shape [`qoi_encode`](../image.lm2#L73898):**
 
 ```lm2
 image\qoi\qoi_encode(input_data input_desc input_out_len)
@@ -86,9 +90,11 @@ Source: [qoi.h:270](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_graphics_qoi_readonly_char_cb6b0f6e1b` | — |
-| `desc` | `@c.qoi_desc` | — |
+| `filename` | `const_char_ptr` | — |
+| `desc` | `@qoi_desc` | — |
 | `channels` | `int` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * qoi_read ( const char * filename , qoi_desc * desc , int channels )
@@ -124,7 +130,7 @@ if (pixels == NULL) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Входной PNG/QOI и выходное имя с расширением .png либо .qoi.
 
-**Call shape [`qoi_read`](../image.lm2#L65376):**
+**Call shape [`qoi_read`](../image.lm2#L73866):**
 
 ```lm2
 image\qoi\qoi_read(input_filename input_desc input_channels)
@@ -142,9 +148,11 @@ Source: [qoi.h:255](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_graphics_qoi_readonly_char_cb6b0f6e1b` | — |
-| `data` | `c.lmx_graphics_qoi_readonly_void_6c3fac0109` | — |
-| `desc` | `c.lmx_graphics_qoi_readonly_qoi_desc_32e89d4622` | — |
+| `filename` | `const_char_ptr` | — |
+| `data` | `const_void_ptr` | — |
+| `desc` | `@const_qoi_desc` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int qoi_write ( const char * filename , const void * data , const qoi_desc * desc )
@@ -177,7 +185,7 @@ else if (STR_ENDS_WITH(argv[2], ".qoi")) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Входной PNG/QOI и выходное имя с расширением .png либо .qoi.
 
-**Call shape [`qoi_write`](../image.lm2#L65360):**
+**Call shape [`qoi_write`](../image.lm2#L73850):**
 
 ```lm2
 image\qoi\qoi_write(input_filename input_data input_desc)

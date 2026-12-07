@@ -12,31 +12,31 @@ C99SignatureData_documents_gumbo:
 
 C99Signatures_documents_gumbo:
     Facades:
-        gumbo_destroy_output :: document\markup\gumbo\mixed_c_lmx_documents_gumbo_readonly_GumboOptions_95e5be4ac0_ref_c_GumboOutput\options_output_to_void
-        gumbo_get_attribute :: document\markup\gumbo\mixed_c_lmx_documents_gumbo_readonly_GumboVector_8e434446de_c_lmx_do_849238caea18\attrs_name_to_ref_c_GumboAttribute
-        gumbo_normalize_svg_tagname :: document\markup\gumbo\c_lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408\tagname_to_c_lmx_documents_gumbo_readonly_char_7819ec8617
-        gumbo_normalized_tagname :: document\markup\gumbo\c_GumboTag\tag_to_c_lmx_documents_gumbo_readonly_char_7819ec8617
-        gumbo_parse :: document\markup\gumbo\c_lmx_documents_gumbo_readonly_char_c9efee4f16\buffer_to_ref_c_GumboOutput
-        gumbo_parse_with_options :: document\markup\gumbo\mixed_c_lmx_documents_gumbo_readonly_GumboOptions_95e5be4ac0_c_lmx_d_2fd95283c7f9\options_buffer_buffer_length_to_ref_c_GumboOutput
-        gumbo_string_equals :: document\markup\gumbo\c_lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408\str1_str2_to_c_bool
-        gumbo_string_equals_ignore_case :: document\markup\gumbo\c_lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408\str1_str2_to_c_bool
-        gumbo_tag_enum :: document\markup\gumbo\c_lmx_documents_gumbo_readonly_char_c9efee4f16\tagname_to_c_GumboTag
-        gumbo_tag_from_original_text :: document\markup\gumbo\ref_c_GumboStringPiece\text_to_void
-        gumbo_tagn_enum :: document\markup\gumbo\mixed_c_lmx_documents_gumbo_readonly_char_c9efee4f16_unsigned\tagname_length_to_c_GumboTag
-        gumbo_vector_index_of :: document\markup\gumbo\mixed_ref_c_GumboVector_c_lmx_documents_gumbo_readonly_void_5b3434fd67\vector_element_to_int
+        gumbo_destroy_output :: document\markup\gumbo\mixed_ref_const_GumboOptions_ref_GumboOutput\options_output_to_void
+        gumbo_get_attribute :: document\markup\gumbo\mixed_ref_const_GumboVector_const_char_ptr\attrs_name_to_ref_GumboAttribute
+        gumbo_normalize_svg_tagname :: document\markup\gumbo\ref_const_GumboStringPiece\tagname_to_const_char_ptr
+        gumbo_normalized_tagname :: document\markup\gumbo\GumboTag_arguments\tag_to_const_char_ptr
+        gumbo_parse :: document\markup\gumbo\const_char_ptr\buffer_to_ref_GumboOutput
+        gumbo_parse_with_options :: document\markup\gumbo\mixed_ref_const_GumboOptions_const_char_ptr_size_t\options_buffer_buffer_length_to_ref_GumboOutput
+        gumbo_string_equals :: document\markup\gumbo\ref_const_GumboStringPiece\str1_str2_to_native_bool
+        gumbo_string_equals_ignore_case :: document\markup\gumbo\ref_const_GumboStringPiece\str1_str2_to_native_bool
+        gumbo_tag_enum :: document\markup\gumbo\const_char_ptr\tagname_to_GumboTag
+        gumbo_tag_from_original_text :: document\markup\gumbo\ref_GumboStringPiece\text_to_void
+        gumbo_tagn_enum :: document\markup\gumbo\mixed_const_char_ptr_uint\tagname_length_to_GumboTag
+        gumbo_vector_index_of :: document\markup\gumbo\mixed_ref_GumboVector_const_void_ptr\vector_element_to_int
     Native:
-        gumbo_destroy_output :: document\markup\gumbo\mixed_c_lmx_documents_gumbo_readonly_GumboOptions_95e5be4ac0_ref_c_GumboOutput\options_output_to_void
-        gumbo_get_attribute :: document\markup\gumbo\mixed_c_lmx_documents_gumbo_readonly_GumboVector_8e434446de_c_lmx_do_849238caea18\attrs_name_to_ref_c_GumboAttribute
-        gumbo_normalize_svg_tagname :: document\markup\gumbo\c_lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408\tagname_to_c_lmx_documents_gumbo_readonly_char_7819ec8617
-        gumbo_normalized_tagname :: document\markup\gumbo\c_GumboTag\tag_to_c_lmx_documents_gumbo_readonly_char_7819ec8617
-        gumbo_parse :: document\markup\gumbo\c_lmx_documents_gumbo_readonly_char_c9efee4f16\buffer_to_ref_c_GumboOutput
-        gumbo_parse_with_options :: document\markup\gumbo\mixed_c_lmx_documents_gumbo_readonly_GumboOptions_95e5be4ac0_c_lmx_d_2fd95283c7f9\options_buffer_buffer_length_to_ref_c_GumboOutput
-        gumbo_string_equals :: document\markup\gumbo\c_lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408\str1_str2_to_c_bool
-        gumbo_string_equals_ignore_case :: document\markup\gumbo\c_lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408\str1_str2_to_c_bool
-        gumbo_tag_enum :: document\markup\gumbo\c_lmx_documents_gumbo_readonly_char_c9efee4f16\tagname_to_c_GumboTag
-        gumbo_tag_from_original_text :: document\markup\gumbo\ref_c_GumboStringPiece\text_to_void
-        gumbo_tagn_enum :: document\markup\gumbo\mixed_c_lmx_documents_gumbo_readonly_char_c9efee4f16_unsigned\tagname_length_to_c_GumboTag
-        gumbo_vector_index_of :: document\markup\gumbo\mixed_ref_c_GumboVector_c_lmx_documents_gumbo_readonly_void_5b3434fd67\vector_element_to_int
+        gumbo_destroy_output :: document\markup\gumbo\mixed_ref_const_GumboOptions_ref_GumboOutput\options_output_to_void
+        gumbo_get_attribute :: document\markup\gumbo\mixed_ref_const_GumboVector_const_char_ptr\attrs_name_to_ref_GumboAttribute
+        gumbo_normalize_svg_tagname :: document\markup\gumbo\ref_const_GumboStringPiece\tagname_to_const_char_ptr
+        gumbo_normalized_tagname :: document\markup\gumbo\GumboTag_arguments\tag_to_const_char_ptr
+        gumbo_parse :: document\markup\gumbo\const_char_ptr\buffer_to_ref_GumboOutput
+        gumbo_parse_with_options :: document\markup\gumbo\mixed_ref_const_GumboOptions_const_char_ptr_size_t\options_buffer_buffer_length_to_ref_GumboOutput
+        gumbo_string_equals :: document\markup\gumbo\ref_const_GumboStringPiece\str1_str2_to_native_bool
+        gumbo_string_equals_ignore_case :: document\markup\gumbo\ref_const_GumboStringPiece\str1_str2_to_native_bool
+        gumbo_tag_enum :: document\markup\gumbo\const_char_ptr\tagname_to_GumboTag
+        gumbo_tag_from_original_text :: document\markup\gumbo\ref_GumboStringPiece\text_to_void
+        gumbo_tagn_enum :: document\markup\gumbo\mixed_const_char_ptr_uint\tagname_length_to_GumboTag
+        gumbo_vector_index_of :: document\markup\gumbo\mixed_ref_GumboVector_const_void_ptr\vector_element_to_int
     Callbacks:
         GumboAllocatorFunction :: C99SignatureData_documents_gumbo\d_a3a3ac3f2b426bea21ea
         GumboDeallocatorFunction :: C99SignatureData_documents_gumbo\d_4fd37537ba1bc033721d

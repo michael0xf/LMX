@@ -10,12 +10,12 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2207) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
-| msf_gif | [Help](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L64625) | Encode animated GIF frames into owned memory buffers, with explicit encoder and result cleanup. |
-| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L64831) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
-| jo_gif | [Help](../../docs/core_catalog/bindings/media_jo_gif.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L59766) | Writing images and animations to GIF. |
-| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L61013) | WebP encoding and decoding, color conversion and animation containers. |
-| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L59960) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
+| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2627) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
+| msf_gif | [Help](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73035) | Encode animated GIF frames into owned memory buffers, with explicit encoder and result cleanup. |
+| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73281) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
+| jo_gif | [Help](../../docs/core_catalog/bindings/media_jo_gif.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67016) | Writing images and animations to GIF. |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68633) | WebP encoding and decoding, color conversion and animation containers. |
+| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67260) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
 
 <a id="purpose-animation"></a>
 ## Frames and animation
@@ -37,11 +37,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 | `table`, `entries`, `color`, `bitmap_fmt`, `bitmap_vt`, `feature` | Palette, pixel format, quality/container options and ownership of copied data. |
 | `gif_out`, `area`, `err` | Output sink or storage for the result, changed region and error code. |
 
-- [`image\WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L61090)
+- [`image\WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L71458)
 
   Parses the full WebP file given by 'data'. For single images the WebP file header alone or the file header and the chunk header may be absent. Returns a WebPDemuxer object on successful parse, NULL otherwise.
 
-  **Call shape [`WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L61090):**
+  **Call shape [`WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L71458):**
 
   ```lm2
   image\libwebp\WebPDemux(input_data)
@@ -53,11 +53,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_3204c87f4198c840).
 
-- [`image\WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L63099)
+- [`image\WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L71283)
 
   Frees memory associated with 'dmux'.
 
-  **Call shape [`WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L63099):**
+  **Call shape [`WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L71283):**
 
   ```lm2
   image\libwebp\WebPDemuxDelete(input_dmux)
@@ -69,11 +69,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_fdd599e080b05f82).
 
-- [`image\WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61385)
+- [`image\WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70694)
 
   Retrieves the 'chunk_number' instance of the chunk with id 'fourcc' from 'dmux'. 'fourcc' is a character array containing the fourcc of the chunk to return, e.g., "ICCP", "XMP ", "EXIF", etc. Setting 'chunk_number' equal to 0 will return the last chunk in a set. Returns true if the chunk is found, false otherwise. Image related chunk payloads are accessed through WebPDemuxGetFrame() and related functions. Call WebPDemuxReleaseChunkIterator() when use of the iterator is complete. NOTE: 'dmux' must persist for the lifetime of the iterator.
 
-  **Call shape [`WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61385):**
+  **Call shape [`WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70694):**
 
   ```lm2
   image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input_iter)
@@ -85,11 +85,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b6c544d4c0221619).
 
-- [`image\WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L61403)
+- [`image\WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70712)
 
   Retrieves frame 'frame_number' from 'dmux'. 'iter->fragment' points to the frame on return from this function. Setting 'frame_number' equal to 0 will return the last frame of the image. Returns false if 'dmux' is NULL or frame 'frame_number' is not present. Call WebPDemuxReleaseIterator() when use of the iterator is complete. NOTE: 'dmux' must persist for the lifetime of 'iter'.
 
-  **Call shape [`WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L61403):**
+  **Call shape [`WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70712):**
 
   ```lm2
   image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
@@ -101,11 +101,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_91749a3286fe859c).
 
-- [`image\WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L61365)
+- [`image\WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L70674)
 
   Get the 'feature' value from the 'dmux'. NOTE: values are only valid if WebPDemux() was used or WebPDemuxPartial() returned a state > WEBP_DEMUX_PARSING_HEADER. If 'feature' is WEBP_FF_FORMAT_FLAGS, the returned value is a bit-wise combination of WebPFeatureFlags values. If 'feature' is WEBP_FF_LOOP_COUNT, WEBP_FF_BACKGROUND_COLOR, the returned value is only meaningful if the bitstream is animated.
 
-  **Call shape [`WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L61365):**
+  **Call shape [`WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L70674):**
 
   ```lm2
   image\libwebp\WebPDemuxGetI(input_dmux input_feature)
@@ -117,11 +117,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_299a4f1be02a42b0).
 
-- [`image\WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L61320)
+- [`image\WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L70595)
 
   Internal, version-checked, entry point
 
-  **Call shape [`WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L61320):**
+  **Call shape [`WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L70595):**
 
   ```lm2
   image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -133,11 +133,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7d7641b573db065d).
 
-- [`image\WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L62998)
+- [`image\WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L71182)
 
   Sets 'iter->chunk' to point to the next ('iter->chunk_num' + 1) or previous ('iter->chunk_num' - 1) chunk. These functions do not loop. Returns true on success, false otherwise.
 
-  **Call shape [`WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L62998):**
+  **Call shape [`WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L71182):**
 
   ```lm2
   image\libwebp\WebPDemuxNextChunk(input_iter)
@@ -149,11 +149,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_10a1fda2e3ec0ba4).
 
-- [`image\WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L63122)
+- [`image\WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L71306)
 
   Sets 'iter->fragment' to point to the next ('iter->frame_num' + 1) or previous ('iter->frame_num' - 1) frame. These functions do not loop. Returns true on success, false otherwise.
 
-  **Call shape [`WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L63122):**
+  **Call shape [`WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L71306):**
 
   ```lm2
   image\libwebp\WebPDemuxNextFrame(input_iter)
@@ -165,11 +165,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_5524db8ae23c92ae).
 
-- [`image\WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L61349)
+- [`image\WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L70624)
 
   Parses the possibly incomplete WebP file given by 'data'. If 'state' is non-NULL it will be set to indicate the status of the demuxer. Returns NULL in case of error or if there isn't enough data to start parsing; and a WebPDemuxer object on successful parse. Note that WebPDemuxer keeps internal pointers to 'data' memory segment. If this data is volatile, the demuxer object should be deleted (by calling WebPDemuxDelete()) and WebPDemuxPartial() called again on the new data. This is usually an inexpensive operation.
 
-  **Call shape [`WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L61349):**
+  **Call shape [`WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L70624):**
 
   ```lm2
   image\libwebp\WebPDemuxPartial(input_data input_state)
@@ -181,9 +181,9 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_8fd0075f38566ecf).
 
-- [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L63003)
+- [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L71187)
 
-  **Call shape [`WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L63003):**
+  **Call shape [`WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L71187):**
 
   ```lm2
   image\libwebp\WebPDemuxPrevChunk(input_iter)
@@ -195,9 +195,9 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_698356ffdf68dc4a).
 
-- [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L63127)
+- [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L71311)
 
-  **Call shape [`WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L63127):**
+  **Call shape [`WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L71311):**
 
   ```lm2
   image\libwebp\WebPDemuxPrevFrame(input_iter)
@@ -209,11 +209,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_76f0738567f8ad79).
 
-- [`image\WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L63013)
+- [`image\WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L71197)
 
   Releases any memory associated with 'iter'. Must be called before destroying the associated WebPDemuxer with WebPDemuxDelete().
 
-  **Call shape [`WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L63013):**
+  **Call shape [`WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L71197):**
 
   ```lm2
   image\libwebp\WebPDemuxReleaseChunkIterator(input_iter)
@@ -225,11 +225,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_20a1b105fc736cfa).
 
-- [`image\WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L63137)
+- [`image\WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L71321)
 
   Releases any memory associated with 'iter'. Must be called before any subsequent calls to WebPDemuxGetChunk() on the same iter. Also, must be called before destroying the associated WebPDemuxer with WebPDemuxDelete().
 
-  **Call shape [`WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L63137):**
+  **Call shape [`WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L71321):**
 
   ```lm2
   image\libwebp\WebPDemuxReleaseIterator(input_iter)
@@ -241,11 +241,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_ad8121c5f1924fc7).
 
-- [`image\WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L62895)
+- [`image\WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L71069)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L62895):**
+  **Call shape [`WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L71069):**
 
   ```lm2
   image\libwebp\WebPGetDemuxVersion()
@@ -257,9 +257,9 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_63dd141c89e87558).
 
-- [`image\gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2257)
+- [`image\gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2687)
 
-  **Call shape [`gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2257):**
+  **Call shape [`gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2687):**
 
   ```lm2
   image\gifdec\gd_close_gif(input_gif)
@@ -271,11 +271,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_4de055fe79192dc9).
 
-- [`image\gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2249)
+- [`image\gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2679)
 
   Return 1 if got a frame; 0 if got GIF trailer; -1 if error.
 
-  **Call shape [`gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2249):**
+  **Call shape [`gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2679):**
 
   ```lm2
   image\gifdec\gd_get_frame(input_gif)
@@ -287,9 +287,9 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_d4936fc32c91ea9e).
 
-- [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2227)
+- [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2668)
 
-  **Call shape [`gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2227):**
+  **Call shape [`gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2668):**
 
   ```lm2
   image\gifdec\gd_is_bgcolor(input_gif input_color)
@@ -301,9 +301,9 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_f3edcc8f2606fd75).
 
-- [`image\gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2238)
+- [`image\gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2656)
 
-  **Call shape [`gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2238):**
+  **Call shape [`gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2656):**
 
   ```lm2
   image\gifdec\gd_render_frame(input_gif input_buffer)
@@ -315,9 +315,9 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_7201a249ce2ea2f3).
 
-- [`image\gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2262)
+- [`image\gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2692)
 
-  **Call shape [`gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2262):**
+  **Call shape [`gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2692):**
 
   ```lm2
   image\gifdec\gd_rewind(input_gif)
@@ -329,13 +329,13 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_873df9178571cf2c).
 
-- [`image\nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L60010)
+- [`image\nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L67336)
 
   Create the NSGIF object.
 
   **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-  **Call shape [`nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L60010):**
+  **Call shape [`nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L67336):**
 
   ```lm2
   image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
@@ -347,11 +347,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_98e336c155c20086).
 
-- [`image\nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L60142)
+- [`image\nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L67542)
 
   Tell libnsgif that all the gif data has been provided.
 
-  **Call shape [`nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L60142):**
+  **Call shape [`nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L67542):**
 
   ```lm2
   image\libnsgif\nsgif_data_complete(input_gif)
@@ -363,13 +363,13 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_246cd58d9ad18755).
 
-- [`image\nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L60121)
+- [`image\nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L67416)
 
   Scan the source image data.
 
   **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-  **Call shape [`nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L60121):**
+  **Call shape [`nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L67416):**
 
   ```lm2
   image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
@@ -381,11 +381,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_2c56dfa10ef8b568).
 
-- [`image\nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L60148)
+- [`image\nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L67548)
 
   Free a NSGIF object.
 
-  **Call shape [`nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L60148):**
+  **Call shape [`nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L67548):**
 
   ```lm2
   image\libnsgif\nsgif_destroy(input_gif)
@@ -397,13 +397,13 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_f91738f806f53732).
 
-- [`image\nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L60105)
+- [`image\nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L67400)
 
   Prepare to show a frame.
 
   **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-  **Call shape [`nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L60105):**
+  **Call shape [`nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L67400):**
 
   ```lm2
   image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
@@ -415,13 +415,13 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_f79d51bb6df6f93e).
 
-- [`image\nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L60056)
+- [`image\nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L67350)
 
   Get information about a GIF from an `nsgif_t` object.
 
   **Result:** The gif frame info, or NULL on error.
 
-  **Call shape [`nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L60056):**
+  **Call shape [`nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L67350):**
 
   ```lm2
   image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
@@ -433,13 +433,13 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_033b2f8e2b6ab4f6).
 
-- [`image\nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L59982)
+- [`image\nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L67521)
 
   Get information about a GIF from an `nsgif_t` object.
 
   **Result:** The gif info, or NULL on error.
 
-  **Call shape [`nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L59982):**
+  **Call shape [`nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L67521):**
 
   ```lm2
   image\libnsgif\nsgif_get_info(input_gif)
@@ -451,11 +451,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_ee651b4a8b37800a).
 
-- [`image\nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L60024)
+- [`image\nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L67364)
 
   Get the global colour palette.
 
-  **Call shape [`nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L60024):**
+  **Call shape [`nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L67364):**
 
   ```lm2
   image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
@@ -467,13 +467,13 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_7ced7007f6340456).
 
-- [`image\nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L60042)
+- [`image\nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L67382)
 
   Get the local colour palette for a frame.
 
   **Result:** true if a palette is returned, false otherwise.
 
-  **Call shape [`nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L60042):**
+  **Call shape [`nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L67382):**
 
   ```lm2
   image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
@@ -485,13 +485,13 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_7824027916fd19fc).
 
-- [`image\nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L60133)
+- [`image\nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L67533)
 
   Reset a GIF animation.
 
   **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-  **Call shape [`nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L60133):**
+  **Call shape [`nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L67533):**
 
   ```lm2
   image\libnsgif\nsgif_reset(input_gif)
@@ -503,11 +503,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_5acdbee38771f57c).
 
-- [`image\nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L60070)
+- [`image\nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L67430)
 
   Configure handling of small frame delays.
 
-  **Call shape [`nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L60070):**
+  **Call shape [`nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L67430):**
 
   ```lm2
   image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
@@ -519,13 +519,13 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_d009b30a7b436657).
 
-- [`image\nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L59970)
+- [`image\nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L67320)
 
   Convert a disposal method to a string.
 
   **Result:** String representation of given disposal method.
 
-  **Call shape [`nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L59970):**
+  **Call shape [`nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L67320):**
 
   ```lm2
   image\libnsgif\nsgif_str_disposal(input_disposal)
@@ -537,13 +537,13 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_2c8edb29c9478e34).
 
-- [`image\nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L59994)
+- [`image\nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L67489)
 
   Convert an error code to a string.
 
   **Result:** String representation of given error code.
 
-  **Call shape [`nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L59994):**
+  **Call shape [`nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L67489):**
 
   ```lm2
   image\libnsgif\nsgif_strerror(input_err)
@@ -565,8 +565,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.gd_GIF: gif
-        c.lmx_graphics_gifdec_uint8_t_3_e57197659a: color
+        @image\gifdec\gd_GIF: gif
+        uint8_t_array_3_parameter: color
         return: int
         run:
             return: image\gd_is_bgcolor(gif color)
@@ -585,7 +585,7 @@ Conditions of this example:
 
 The check expects the native result: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L50) · [LMX test](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L64)
+[LMX example](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L65)
 
 Test execution status: `NOT_RUN`.
 
@@ -599,11 +599,11 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850: gif
-        c.uint32_t: frame
-        c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0: table
+        @image\libnsgif\const_nsgif_t: gif
+        uint32_t: frame
+        image\libnsgif\uint32_t_array_NSGIF_MAX_COLOURS: table
         @size_t: entries
-        return: c.bool
+        return: native_bool
         run:
             return: image\nsgif_local_palette(gif frame table entries)
 ```
@@ -629,7 +629,7 @@ The check observes the result and output data:
 | --- | --- |
 | Observe that the entries sentinel is unchanged when no local palette exists. | `123` |
 
-[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L64) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L86)
+[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L65) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L87)
 
 Test execution status: `NOT_RUN`.
 
@@ -647,11 +647,11 @@ Test execution status: `NOT_RUN`.
 | `quality`, `localPalette`, `palSize` | Palette, pixel format, quality/container options and ownership of copied data. |
 | `filePointer`, `filename`, `func`, `result` | Output sink or storage for the result, changed region and error code. |
 
-- [`image\jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L59812)
+- [`image\jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L67072)
 
   gif | the state (returned from jo_gif_start)
 
-  **Call shape [`jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L59812):**
+  **Call shape [`jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L67072):**
 
   ```lm2
   image\jo_gif\jo_gif_end(input_gif)
@@ -663,11 +663,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_jo_gif.md#method-capi_b51b879aeb0dccae).
 
-- [`image\jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L59802)
+- [`image\jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L67062)
 
   gif | the state (returned from jo_gif_start) rgba | the pixels delayCsec | amount of time in between frames (in centiseconds) localPalette | true if you want a unique palette generated for this frame (does not effect future frames)
 
-  **Call shape [`jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L59802):**
+  **Call shape [`jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L67062):**
 
   ```lm2
   image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
@@ -679,11 +679,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_jo_gif.md#method-capi_d0152a072505d0ae).
 
-- [`image\jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L59784)
+- [`image\jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L67044)
 
   width/height | the same for every frame repeat | 0 = loop forever, 1 = loop once, etc... palSize | must be power of 2 - 1. so, 255 not 256.
 
-  **Call shape [`jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L59784):**
+  **Call shape [`jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L67044):**
 
   ```lm2
   image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
@@ -695,11 +695,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_jo_gif.md#method-capi_004a3b6330597532).
 
-- [`image\msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L64647)
+- [`image\msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L73087)
 
   **Result:** Non-zero on success, 0 on error.
 
-  **Call shape [`msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L64647):**
+  **Call shape [`msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L73087):**
 
   ```lm2
   image\msf_gif\msf_gif_begin(input_handle input_width input_height)
@@ -711,11 +711,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_a98b7ab22c3a203c).
 
-- [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L64669)
+- [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L73109)
 
   TO-FILE FUNCTIONS These functions are equivalent to the ones above, but they write results to a file incrementally, instead of building a buffer in memory. This can result in lower memory usage when saving large gifs, because memory usage is bounded by only the size of a single frame, and is not dependent on the number of frames. There is currently no reason to use these unless you are on a memory-constrained platform. If in doubt about which API to use, for now you should use the normal (non-file) functions above. The signature of MsfGifFileWriteFunc matches fwrite for convenience, so that you can use the C file API like so: FILE * fp = fopen("MyGif.gif", "wb"); msf_gif_begin_to_file(&handle, width, height, (MsfGifFileWriteFunc) fwrite, (void *) fp); msf_gif_frame_to_file(...) msf_gif_end_to_file(&handle); fclose(fp); If you use a custom file write function, you must take care to return the same values that fwrite() would return. Note that all three functions will potentially write to the file.
 
-  **Call shape [`msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L64669):**
+  **Call shape [`msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L73109):**
 
   ```lm2
   image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
@@ -727,12 +727,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_e2465970a924a42c).
 
-- [`image\msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L64718)
+- [`image\msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L73158)
 
   **Result:** A block of memory containing the gif file data, or NULL on error.
   You are responsible for freeing this via `msf_gif_free()`.
 
-  **Call shape [`msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L64718):**
+  **Call shape [`msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L73158):**
 
   ```lm2
   image\msf_gif\msf_gif_end(input_handle)
@@ -744,9 +744,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_e362bf5394bf3291).
 
-- [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L64727)
+- [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L73167)
 
-  **Call shape [`msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L64727):**
+  **Call shape [`msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L73167):**
 
   ```lm2
   image\msf_gif\msf_gif_end_to_file(input_handle)
@@ -758,11 +758,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_bfd93ef75c1c7915).
 
-- [`image\msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L64697)
+- [`image\msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L73137)
 
   **Result:** Non-zero on success, 0 on error.
 
-  **Call shape [`msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L64697):**
+  **Call shape [`msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L73137):**
 
   ```lm2
   image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
@@ -774,9 +774,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_3ceab790ef2a7849).
 
-- [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L64706)
+- [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L73146)
 
-  **Call shape [`msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L64706):**
+  **Call shape [`msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L73146):**
 
   ```lm2
   image\msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
@@ -788,9 +788,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_9736a133ad7c4c13).
 
-- [`image\msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L64632)
+- [`image\msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L73062)
 
-  **Call shape [`msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L64632):**
+  **Call shape [`msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L73062):**
 
   ```lm2
   image\msf_gif\msf_gif_free(input_result)
@@ -812,12 +812,12 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_media_jo_gif_readonly_char_ba6cb8fedb: filename
-        c.short: width
-        c.short: height
-        c.short: repeat
+        const_char_ptr: filename
+        short: width
+        short: height
+        short: repeat
         int: palSize
-        return: c.jo_gif_t
+        return: image\jo_gif\jo_gif_t
         run:
             return: image\jo_gif_start(filename width height repeat palSize)
 ```
@@ -848,7 +848,7 @@ The check observes the result and output data:
 | Decode file header bytes 8..9 as little-endian height. | `16` |
 | The last output byte after jo_gif_end is GIF trailer 0x3b. | `59` |
 
-[LMX example](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L77) · [LMX test](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L118)
+[LMX example](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L78) · [LMX test](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L119)
 
 Test execution status: `NOT_RUN`.
 
@@ -862,7 +862,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.MsfGifState: handle
+        @image\msf_gif\MsfGifState: handle
         int: width
         int: height
         return: int
@@ -893,7 +893,7 @@ The check observes the result and output data:
 | Decode header bytes 6..7 as little-endian unsigned width. | `16` |
 | Decode header bytes 8..9 as little-endian unsigned height. | `16` |
 
-[LMX example](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L64) · [LMX test](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L97)
+[LMX example](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L65) · [LMX test](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L98)
 
 Test execution status: `NOT_RUN`.
 
@@ -906,7 +906,7 @@ Test execution status: `NOT_RUN`.
 | --- | --- |
 | `webp_data`, `src`, `dst` | WebP byte-array description; copying reads src and gives dst its own copy. Clear releases the selected description’s data. |
 
-- [`image\WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L63036)
+- [`image\WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L71220)
 
   Clears the contents of the 'webp_data' object by calling WebPFree(). Does not deallocate the object itself.
 
@@ -930,7 +930,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
 
-  **Call shape [`WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L63036):**
+  **Call shape [`WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L71220):**
 
   ```lm2
   image\libwebp\WebPDataClear(input_webp_data)
@@ -942,11 +942,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_33279b1754e93e04).
 
-- [`image\WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L61333)
+- [`image\WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L70608)
 
   Allocates necessary storage for 'dst' and copies the contents of 'src'. Returns true on success.
 
-  **Call shape [`WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L61333):**
+  **Call shape [`WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L70608):**
 
   ```lm2
   image\libwebp\WebPDataCopy(input_src input_dst)
@@ -958,7 +958,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7144bfcf73b1bf73).
 
-- [`image\WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L63042)
+- [`image\WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L71226)
 
   Initializes the contents of the 'webp_data' object with default values.
 
@@ -982,7 +982,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
 
-  **Call shape [`WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L63042):**
+  **Call shape [`WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L71226):**
 
   ```lm2
   image\libwebp\WebPDataInit(input_webp_data)
@@ -1008,7 +1008,7 @@ Test execution status: `NOT_RUN`.
 | `frame`, `nth`, `fourcc`, `id`, `num_elements` | Frame/chunk index, chunk identifier and storage for its description or count. |
 | `params`, `flags`, `copy_data` | Palette, pixel format, quality/container options and ownership of copied data. |
 
-- [`image\WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L62908)
+- [`image\WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L71082)
 
   ------------------------------------------------------------------------------
 
@@ -1032,7 +1032,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L62908):**
+  **Call shape [`WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L71082):**
 
   ```lm2
   image\libwebp\WebPGetMuxVersion()
@@ -1044,7 +1044,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_876e6ad063c417b6).
 
-- [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L62618)
+- [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L70198)
 
   Assembles all chunks in WebP RIFF format and returns in 'assembled_data'. This function also validates the mux object. Note: The content of 'assembled_data' will be ignored and overwritten. Also, the content of 'assembled_data' is allocated using WebPMalloc(), and NOT owned by the 'mux' object. It MUST be deallocated by the caller by calling WebPDataClear(). It's always safe to call WebPDataClear() upon return, even in case of error. Parameters: mux - (in/out) object whose chunks are to be assembled assembled_data - (out) assembled WebP data
 
@@ -1073,7 +1073,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L62618):**
+  **Call shape [`WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L70198):**
 
   ```lm2
   image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
@@ -1085,7 +1085,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_92cd8b0256c94397).
 
-- [`image\WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L61287)
+- [`image\WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L70562)
 
   Creates a mux object from raw data given in WebP RIFF format. Parameters: bitstream - (in) the bitstream data in WebP RIFF format copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist for the lifetime of the mux object.
 
@@ -1112,7 +1112,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L61287):**
+  **Call shape [`WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L70562):**
 
   ```lm2
   image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
@@ -1124,11 +1124,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_4e495e7a65bdb14b).
 
-- [`image\WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L61303)
+- [`image\WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L70578)
 
   ------------------------------------------------------------------------------ Create a mux object from WebP-RIFF data.
 
-  **Call shape [`WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L61303):**
+  **Call shape [`WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L70578):**
 
   ```lm2
   image\libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
@@ -1140,7 +1140,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c67f2c99f5ae8dc2).
 
-- [`image\WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L63163)
+- [`image\WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L71347)
 
   Deletes the mux object. Parameters: mux - (in/out) object to be deleted
 
@@ -1164,7 +1164,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L63163):**
+  **Call shape [`WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L71347):**
 
   ```lm2
   image\libwebp\WebPMuxDelete(input_mux)
@@ -1176,7 +1176,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_4ae08005508cae8b).
 
-- [`image\WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L62548)
+- [`image\WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L70142)
 
   Deletes the chunk with the given 'fourcc' from the mux object. Parameters: mux - (in/out) object from which the chunk is to be deleted fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF" etc.
 
@@ -1205,7 +1205,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L62548):**
+  **Call shape [`WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L70142):**
 
   ```lm2
   image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
@@ -1217,7 +1217,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7b617a39a3d0712a).
 
-- [`image\WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L62583)
+- [`image\WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L70272)
 
   Deletes a frame from the mux object. nth=0 has a special meaning - last position. Parameters: mux - (in/out) object from which a frame is to be deleted nth - (in) The position from which the frame is to be deleted
 
@@ -1226,7 +1226,7 @@ Test execution status: `NOT_RUN`.
   before deletion.
   WEBP_MUX_OK - on success.
 
-  **Call shape [`WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L62583):**
+  **Call shape [`WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L70272):**
 
   ```lm2
   image\libwebp\WebPMuxDeleteFrame(input_mux input_nth)
@@ -1238,7 +1238,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b1f340c9d7d08b34).
 
-- [`image\WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L61577)
+- [`image\WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70866)
 
   Gets the animation parameters from the mux object. Parameters: mux - (in) object from which the animation parameters to be fetched params - (out) animation parameters extracted from the ANIM chunk
 
@@ -1266,7 +1266,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L61577):**
+  **Call shape [`WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70866):**
 
   ```lm2
   image\libwebp\WebPMuxGetAnimationParams(input_mux input_params)
@@ -1278,7 +1278,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_0d295b5817b0c8a5).
 
-- [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L61614)
+- [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70885)
 
   Gets the canvas size from the mux object. Note: This method assumes that the VP8X chunk, if present, is up-to-date. That is, the mux object hasn't been modified since the last call to WebPMuxAssemble() or WebPMuxCreate(). Parameters: mux - (in) object from which the canvas size is to be fetched width - (out) canvas width height - (out) canvas height
 
@@ -1306,7 +1306,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L61614):**
+  **Call shape [`WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70885):**
 
   ```lm2
   image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
@@ -1318,7 +1318,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_2e8cb8d63b3f2d90).
 
-- [`image\WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61540)
+- [`image\WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70850)
 
   Gets a reference to the data of the chunk with id 'fourcc' in the mux object. The caller should NOT free the returned data. Parameters: mux - (in) object from which the chunk data is to be fetched fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF" etc. chunk_data - (out) returned chunk data
 
@@ -1347,7 +1347,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61540):**
+  **Call shape [`WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70850):**
 
   ```lm2
   image\libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
@@ -1359,7 +1359,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_52e3cd93051553c8).
 
-- [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L61595)
+- [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L70904)
 
   Gets the feature flags from the mux object. Note: This method assumes that the VP8X chunk, if present, is up-to-date. That is, the mux object hasn't been modified since the last call to WebPMuxAssemble() or WebPMuxCreate(). Parameters: mux - (in) object from which the features are to be fetched flags - (out) the flags specifying which features are present in the mux object. This will be an OR of various flag values. Enum 'WebPFeatureFlags' can be used to test individual flag values.
 
@@ -1387,7 +1387,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L61595):**
+  **Call shape [`WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L70904):**
 
   ```lm2
   image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
@@ -1399,7 +1399,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_8f8c59b620975263).
 
-- [`image\WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L61561)
+- [`image\WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70925)
 
   Gets the nth frame from the mux object. The content of 'frame->bitstream' is allocated using WebPMalloc(), and NOT owned by the 'mux' object. It MUST be deallocated by the caller by calling WebPDataClear(). nth=0 has a special meaning - last position. Parameters: mux - (in) object from which the info is to be fetched nth - (in) index of the frame in the mux object frame - (out) data of the returned frame
 
@@ -1429,7 +1429,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L61561):**
+  **Call shape [`WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70925):**
 
   ```lm2
   image\libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
@@ -1441,7 +1441,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_546caf516e3a1cb7).
 
-- [`image\WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L62873)
+- [`image\WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L71092)
 
   Creates an empty mux object.
 
@@ -1468,7 +1468,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L62873):**
+  **Call shape [`WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L71092):**
 
   ```lm2
   image\libwebp\WebPMuxNew()
@@ -1480,7 +1480,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_98e2050dd796478f).
 
-- [`image\WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L61520)
+- [`image\WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L70829)
 
   Gets number of chunks with the given 'id' in the mux object. Parameters: mux - (in) object from which the info is to be fetched id - (in) chunk id specifying the type of chunk num_elements - (out) number of chunks with the given chunk id
 
@@ -1507,7 +1507,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L61520):**
+  **Call shape [`WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L70829):**
 
   ```lm2
   image\libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
@@ -1519,7 +1519,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_553417cff9b70485).
 
-- [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L62531)
+- [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L70256)
 
   Adds a frame at the end of the mux object. Notes: (1) frame.id should be WEBP_CHUNK_ANMF (2) For setting a non-animated image, use WebPMuxSetImage() instead. (3) Type of frame being pushed must be same as the frames in mux. (4) As WebP only supports even offsets, any odd offset will be snapped to an even location using: offset &= ~1 Parameters: mux - (in/out) object to which the frame is to be added frame - (in) frame data. copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPMuxAssemble() is made.
 
@@ -1548,7 +1548,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L62531):**
+  **Call shape [`WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L70256):**
 
   ```lm2
   image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
@@ -1560,7 +1560,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b86c576fa2d14c62).
 
-- [`image\WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L62511)
+- [`image\WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70235)
 
   Sets the animation parameters in the mux object. Any existing ANIM chunks will be removed. Parameters: mux - (in/out) object in which ANIM chunk is to be set/added params - (in) animation parameters.
 
@@ -1588,7 +1588,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L62511):**
+  **Call shape [`WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70235):**
 
   ```lm2
   image\libwebp\WebPMuxSetAnimationParams(input_mux input_params)
@@ -1600,7 +1600,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_e2f8107d9aa69ed5).
 
-- [`image\WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L62600)
+- [`image\WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70180)
 
   ------------------------------------------------------------------------------ Misc Utilities.
 
@@ -1608,7 +1608,7 @@ Test execution status: `NOT_RUN`.
   width or height are invalid or out of bounds
   WEBP_MUX_OK - on success.
 
-  **Call shape [`WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L62600):**
+  **Call shape [`WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70180):**
 
   ```lm2
   image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
@@ -1620,7 +1620,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_71108fe4dc023c97).
 
-- [`image\WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L62567)
+- [`image\WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L70163)
 
   ------------------------------------------------------------------------------ Non-image chunks.
 
@@ -1649,7 +1649,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L62567):**
+  **Call shape [`WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L70163):**
 
   ```lm2
   image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
@@ -1661,7 +1661,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_55e09cd02e043d3a).
 
-- [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L62495)
+- [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L70219)
 
   Sets the (non-animated) image in the mux object. Note: Any existing images (including frames) will be removed. Parameters: mux - (in/out) object in which the image is to be set bitstream - (in) can be a raw VP8/VP8L bitstream or a single-image WebP file (non-animated) copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPMuxAssemble() is made.
 
@@ -1689,7 +1689,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L62495):**
+  **Call shape [`WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L70219):**
 
   ```lm2
   image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
@@ -1701,9 +1701,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7d7fc335f32bad84).
 
-- [`image\WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L61129)
+- [`image\WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L69283)
 
-  **Call shape [`WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L61129):**
+  **Call shape [`WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L69283):**
 
   ```lm2
   image\libwebp\WebPNewInternal(input_arg1)
@@ -1727,9 +1727,9 @@ Test execution status: `NOT_RUN`.
 | `color` | Packed outline color. |
 | `thiccness` | Outline thickness in pixels. |
 
-- [`image\olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L65185)
+- [`image\olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L73581)
 
-  **Call shape [`olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L65185):**
+  **Call shape [`olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L73581):**
 
   ```lm2
   image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccness input_color)

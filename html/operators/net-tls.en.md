@@ -12,7 +12,7 @@ TLS protects an underlying transport connection. Prepare settings and trusted ce
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L26793) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L32247) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
 
 ## Contents
 
@@ -41,9 +41,9 @@ The following methods operate on the selected family’s state and data.
 | `buf`, `buf_len`, `olen` | Context_save writes state into buf of capacity buf_len and reports required/written length through olen; success resets ssl, which no longer represents the saved connection. Context_load reads len bytes from buf. |
 | `prf`, `secret`, `slen`, `label`, `random`, `rlen`, `dstbuf`, `dlen` | PRF reads secret of length slen, label, and random data of length rlen; prf selects the algorithm and dstbuf receives dlen bytes. |
 
-- [`net\tls\mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L27057)
+- [`net\tls\mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L32378)
 
-  **Call shape [`mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L27057):**
+  **Call shape [`mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L32378):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(input_ciphersuite_id)
@@ -55,9 +55,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3338ccb25d7041a2).
 
-- [`net\tls\mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L26801)
+- [`net\tls\mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L32266)
 
-  **Call shape [`mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L26801):**
+  **Call shape [`mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L32266):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(input_ciphersuite_name)
@@ -69,13 +69,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_935e8501d1dce361).
 
-- [`net\tls\mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L27299)
+- [`net\tls\mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L33020)
 
   Set the supported Application Layer Protocols.
 
   **Result:** 0 on success, or MBEDTLS_ERR_SSL_BAD_INPUT_DATA.
 
-  **Call shape [`mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L27299):**
+  **Call shape [`mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L33020):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_alpn_protocols(input_conf input_protos)
@@ -87,11 +87,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_83efa9ea40a5edff).
 
-- [`net\tls\mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L27963)
+- [`net\tls\mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L33604)
 
   Configure asynchronous private key operation callbacks.
 
-  **Call shape [`mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L27963):**
+  **Call shape [`mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L33604):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_async_private_cb(input_conf input_f_async_sign input_f_async_decrypt input_f_async_resume input_f_async_cancel input_config_data)
@@ -103,11 +103,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9edee5b021cad9a7).
 
-- [`net\tls\mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L27582)
+- [`net\tls\mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L33463)
 
   Set the trusted certificate callback.
 
-  **Call shape [`mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L27582):**
+  **Call shape [`mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L33463):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_ca_cb(input_conf input_f_ca_cb input_p_ca_cb)
@@ -119,11 +119,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_636168f3d6784d04).
 
-- [`net\tls\mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L28025)
+- [`net\tls\mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33666)
 
   Set the data required to verify peer certificate
 
-  **Call shape [`mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L28025):**
+  **Call shape [`mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33666):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_ca_chain(input_conf input_ca_chain input_ca_crl)
@@ -135,7 +135,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_99e0bffd0e9bad2c).
 
-- [`net\tls\mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L28046)
+- [`net\tls\mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L33687)
 
   Specify the length of Connection IDs for incoming encrypted DTLS records, as well as the behaviour on unexpected CIDs.
 
@@ -143,7 +143,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA if `len`
   is too large.
 
-  **Call shape [`mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L28046):**
+  **Call shape [`mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L33687):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cid(input_conf input_len input_ignore_other_cids)
@@ -155,11 +155,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_beea4094105e208d).
 
-- [`net\tls\mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L27332)
+- [`net\tls\mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33053)
 
   Set the list of allowed ciphersuites and the preference order. First in the list has the highest preference.
 
-  **Call shape [`mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L27332):**
+  **Call shape [`mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33053):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_ciphersuites(input_conf input_ciphersuites)
@@ -171,11 +171,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_575a324f28f19b2b).
 
-- [`net\tls\mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L27357)
+- [`net\tls\mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L33505)
 
   Set the allowed curves in order of preference.
 
-  **Call shape [`mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L27357):**
+  **Call shape [`mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L33505):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_curves(input_conf input_curves)
@@ -187,11 +187,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_28875745a6781058).
 
-- [`net\tls\mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L27512)
+- [`net\tls\mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L33349)
 
   Set the debug callback
 
-  **Call shape [`mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L27512):**
+  **Call shape [`mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L33349):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dbg(input_conf input_f_dbg input_p_dbg)
@@ -203,13 +203,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f251fdbbd8f9ebf1).
 
-- [`net\tls\mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L27448)
+- [`net\tls\mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L33098)
 
   Set the Diffie-Hellman public P and G values from big-endian binary presentations. (Default values: MBEDTLS_DHM_RFC3526_MODP_2048_[PG]_BIN)
 
   **Result:** 0 if successful
 
-  **Call shape [`mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L27448):**
+  **Call shape [`mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L33098):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dh_param_bin(input_conf input_dhm_P input_P_len input_dhm_G input_G_len)
@@ -221,13 +221,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_456cdf4bbaeb4793).
 
-- [`net\tls\mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L27921)
+- [`net\tls\mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L33562)
 
   Set the Diffie-Hellman public P and G values, read from existing context (server-side only)
 
   **Result:** 0 if successful
 
-  **Call shape [`mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L27921):**
+  **Call shape [`mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L33562):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dh_param_ctx(input_conf input_dhm_ctx)
@@ -239,11 +239,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d8d62ef6d03e5580).
 
-- [`net\tls\mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L28058)
+- [`net\tls\mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33717)
 
   Set the minimum length for Diffie-Hellman parameters. (Client-side only.) (Default: 1024 bits.)
 
-  **Call shape [`mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L28058):**
+  **Call shape [`mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33717):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(input_conf input_bitlen)
@@ -255,11 +255,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fc09e4af65bfeac0).
 
-- [`net\tls\mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L27388)
+- [`net\tls\mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33536)
 
   Set DN hints sent to client in CertificateRequest message
 
-  **Call shape [`mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L27388):**
+  **Call shape [`mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33536):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
@@ -271,11 +271,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_95ffe9d92893b6e1).
 
-- [`net\tls\mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L27688)
+- [`net\tls\mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L33004)
 
   Enable or disable anti-replay protection for DTLS. (DTLS only, no effect on TLS.) Default: enabled.
 
-  **Call shape [`mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L27688):**
+  **Call shape [`mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L33004):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(input_conf input_mode)
@@ -287,11 +287,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0e91d0d2ca784c53).
 
-- [`net\tls\mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L28070)
+- [`net\tls\mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L33729)
 
   Set a limit on the number of records with a bad MAC before terminating the connection. (DTLS only, no effect on TLS.) Default: 0 (disabled).
 
-  **Call shape [`mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L28070):**
+  **Call shape [`mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L33729):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(input_conf input_limit)
@@ -303,11 +303,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8d244d84ae50caae).
 
-- [`net\tls\mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L27979)
+- [`net\tls\mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L33620)
 
   Register callbacks for DTLS cookies (Server only. DTLS only.)
 
-  **Call shape [`mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L27979):**
+  **Call shape [`mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L33620):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(input_conf input_f_cookie_write input_f_cookie_check input_p_cookie)
@@ -319,7 +319,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_035ba72b033d8629).
 
-- [`net\tls\mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L27375)
+- [`net\tls\mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L33523)
 
   Set the supported DTLS-SRTP protection profiles.
 
@@ -327,7 +327,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA when the list of
   protection profiles is incorrect.
 
-  **Call shape [`mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L27375):**
+  **Call shape [`mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L33523):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_srtp_protection_profiles(input_conf input_profiles)
@@ -339,11 +339,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_236598e8b073a198).
 
-- [`net\tls\mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L27736)
+- [`net\tls\mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L33193)
 
   Set the early data mode Default: disabled on server and client
 
-  **Call shape [`mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L27736):**
+  **Call shape [`mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L33193):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_early_data(input_conf input_early_data_enabled)
@@ -355,11 +355,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d4b3d70f72276dfa).
 
-- [`net\tls\mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L27747)
+- [`net\tls\mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33204)
 
   Set the current endpoint type
 
-  **Call shape [`mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L27747):**
+  **Call shape [`mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33204):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_endpoint(input_conf input_endpoint)
@@ -371,11 +371,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b70d269742e02fdc).
 
-- [`net\tls\mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L27666)
+- [`net\tls\mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32982)
 
   Enable or disable Extended Master Secret negotiation. (Default: MBEDTLS_SSL_EXTENDED_MS_ENABLED)
 
-  **Call shape [`mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L27666):**
+  **Call shape [`mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32982):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(input_conf input_ems)
@@ -387,11 +387,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5686907876a2099b).
 
-- [`net\tls\mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L27413)
+- [`net\tls\mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L33131)
 
   Set the allowed groups in order of preference.
 
-  **Call shape [`mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L27413):**
+  **Call shape [`mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L33131):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_groups(input_conf input_groups)
@@ -403,13 +403,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_76a7427e60b16453).
 
-- [`net\tls\mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L27498)
+- [`net\tls\mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L33705)
 
   Set the maximum fragment length to emit and/or negotiate. (Typical: the smaller of #MBEDTLS_SSL_IN_CONTENT_LEN and #MBEDTLS_SSL_OUT_CONTENT_LEN, usually `2^14` bytes) (Server: set maximum fragment length to emit, usually negotiated by the client during handshake) (Client: set maximum fragment length to emit *and* negotiate with the server during handshake) (Default: #MBEDTLS_SSL_MAX_FRAG_LEN_NONE)
 
   **Result:** 0 if successful or MBEDTLS_ERR_SSL_BAD_INPUT_DATA
 
-  **Call shape [`mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L27498):**
+  **Call shape [`mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L33705):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
@@ -421,11 +421,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_045f75a2976a6e08).
 
-- [`net\tls\mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L27772)
+- [`net\tls\mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L33229)
 
   Pick the ciphersuites order according to the second parameter in the SSL Server module (MBEDTLS_SSL_SRV_C). (Default, if never called: MBEDTLS_SSL_SRV_CIPHERSUITE_ORDER_SERVER)
 
-  **Call shape [`mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L27772):**
+  **Call shape [`mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L33229):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_preference_order(input_conf input_order)
@@ -437,11 +437,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b4dcd35d4717429d).
 
-- [`net\tls\mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L27935)
+- [`net\tls\mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L33576)
 
   Set the random number generator callback
 
-  **Call shape [`mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L27935):**
+  **Call shape [`mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L33576):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_rng(input_conf input_f_rng input_p_rng)
@@ -453,11 +453,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c4441e224880d7ce).
 
-- [`net\tls\mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L27427)
+- [`net\tls\mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L33145)
 
   Configure allowed signature algorithms for use in TLS key exchange.
 
-  **Call shape [`mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L27427):**
+  **Call shape [`mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L33145):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_sig_algs(input_conf input_sig_algs)
@@ -469,11 +469,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_56116e47fd87ab04).
 
-- [`net\tls\mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L27344)
+- [`net\tls\mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L33065)
 
   Set the allowed hashes for signatures during the handshake.
 
-  **Call shape [`mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L27344):**
+  **Call shape [`mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L33065):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_sig_hashes(input_conf input_hashes)
@@ -485,11 +485,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dc2280a87ea9452a).
 
-- [`net\tls\mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L27823)
+- [`net\tls\mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L33280)
 
   Set the transport type (TLS or DTLS). Default: TLS
 
-  **Call shape [`mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L27823):**
+  **Call shape [`mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L33280):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_transport(input_conf input_transport)
@@ -501,7 +501,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a9686cb055999dbb).
 
-- [`net\tls\mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L28170)
+- [`net\tls\mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L33850)
 
   Load serialized connection data to an SSL context.
 
@@ -511,7 +511,7 @@ The following methods operate on the selected family’s state and data.
   comes from a different Mbed TLS version or build.
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA if input data is invalid.
 
-  **Call shape [`mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L28170):**
+  **Call shape [`mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L33850):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_context_load(input_ssl input_buf input_len)
@@ -523,7 +523,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b740677474e23180).
 
-- [`net\tls\mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L28275)
+- [`net\tls\mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L34300)
 
   Save an active connection as serialized data in a buffer. This allows the freeing or re-using of the SSL context while still picking up the connection later in a way that it entirely transparent to the peer.
 
@@ -536,7 +536,7 @@ The following methods operate on the selected family’s state and data.
   or the connection does not use DTLS 1.2 with an AEAD
   ciphersuite, or renegotiation is enabled.
 
-  **Call shape [`mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L28275):**
+  **Call shape [`mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L34300):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input_olen)
@@ -548,9 +548,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d355874ce8776f86).
 
-- [`net\tls\mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L28781)
+- [`net\tls\mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L34523)
 
-  **Call shape [`mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L28781):**
+  **Call shape [`mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L34523):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_list_ciphersuites()
@@ -562,13 +562,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cf03703c910fc4c0).
 
-- [`net\tls\mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L27162)
+- [`net\tls\mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L32824)
 
   TLS-PRF function for key derivation.
 
   **Result:** 0 on success. An SSL specific error on failure.
 
-  **Call shape [`mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L27162):**
+  **Call shape [`mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L32824):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_tls_prf(input_prf input_secret input_slen input_label input_random input_rlen input_dstbuf input_dlen)
@@ -591,9 +591,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `support_mki_value`, `mki_value`, `mki_len` | support_mki_value enables SRTP MKI; mki_value holds a key identifier of mki_len bytes. |
 | `enabled`, `own_cid`, `own_cid_len` | get_own_cid outputs receive the CID-enabled flag, bytes, and length. own_cid has MBEDTLS_SSL_CID_IN_LEN_MAX capacity. |
 
-- [`net\tls\mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L26843)
+- [`net\tls\mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L34542)
 
-  **Call shape [`mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L26843):**
+  **Call shape [`mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L34542):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(input_info)
@@ -605,9 +605,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1c862de0c6bdf45a).
 
-- [`net\tls\mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L26834)
+- [`net\tls\mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L34533)
 
-  **Call shape [`mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L26834):**
+  **Call shape [`mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L34533):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(input_info)
@@ -619,14 +619,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9f976055b824ec16).
 
-- [`net\tls\mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L26875)
+- [`net\tls\mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L34574)
 
   Retrieve the configuration data set by mbedtls_ssl_conf_async_private_cb().
 
   **Result:** The configuration data set by
   mbedtls_ssl_conf_async_private_cb().
 
-  **Call shape [`mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L26875):**
+  **Call shape [`mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L34574):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_get_async_config_data(input_conf)
@@ -638,14 +638,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fef002cc15ab010a).
 
-- [`net\tls\mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L26864)
+- [`net\tls\mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L34563)
 
   Get the current endpoint type
 
   **Result:** Endpoint type, either MBEDTLS_SSL_IS_CLIENT
   or MBEDTLS_SSL_IS_SERVER
 
-  **Call shape [`mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L26864):**
+  **Call shape [`mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L34563):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_get_endpoint(input_conf)
@@ -657,13 +657,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6b9ebe2a57d44dcc).
 
-- [`net\tls\mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28820)
+- [`net\tls\mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L34786)
 
   Retrieve the user data in an SSL configuration as an integer.
 
   **Result:** The current value of the user data.
 
-  **Call shape [`mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28820):**
+  **Call shape [`mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L34786):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
@@ -675,13 +675,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6978dad60671b81e).
 
-- [`net\tls\mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28831)
+- [`net\tls\mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34775)
 
   Retrieve the user data in an SSL configuration as a pointer.
 
   **Result:** The current value of the user data.
 
-  **Call shape [`mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28831):**
+  **Call shape [`mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34775):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
@@ -693,11 +693,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8b056455ebcbac4f).
 
-- [`net\tls\mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L27606)
+- [`net\tls\mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L33753)
 
   Set the maximum amount of 0-RTT data in bytes Default: #MBEDTLS_SSL_MAX_EARLY_DATA_SIZE
 
-  **Call shape [`mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L27606):**
+  **Call shape [`mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L33753):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(input_conf input_max_early_data_size)
@@ -709,11 +709,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7d1ac4a11c210731).
 
-- [`net\tls\mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L27538)
+- [`net\tls\mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L33419)
 
   Set the maximum supported version sent from the client side and/or accepted at the server side.
 
-  **Call shape [`mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L27538):**
+  **Call shape [`mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L33419):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
@@ -725,11 +725,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5ad3b61b879d62d9).
 
-- [`net\tls\mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L27851)
+- [`net\tls\mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L33308)
 
   Set the maximum supported version sent from the client side and/or accepted at the server side.
 
-  **Call shape [`mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L27851):**
+  **Call shape [`mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L33308):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_version(input_conf input_major input_minor)
@@ -741,11 +741,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2bf02a9c1d512f2e).
 
-- [`net\tls\mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L27546)
+- [`net\tls\mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L33427)
 
   Set the minimum supported version sent from the client side and/or accepted at the server side.
 
-  **Call shape [`mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L27546):**
+  **Call shape [`mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L33427):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
@@ -757,11 +757,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_850a5aa1e4685be1).
 
-- [`net\tls\mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L27860)
+- [`net\tls\mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L33317)
 
   Set the minimum accepted SSL/TLS protocol version
 
-  **Call shape [`mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L27860):**
+  **Call shape [`mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L33317):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_min_version(input_conf input_major input_minor)
@@ -773,11 +773,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0718942e0dc46e19).
 
-- [`net\tls\mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L27811)
+- [`net\tls\mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L33268)
 
   Manage support for mki(master key id) value in use_srtp extension. MKI is an optional part of SRTP used for key management and re-keying. See RFC3711 section 3.1 for details. The default value is #MBEDTLS_SSL_DTLS_SRTP_MKI_UNSUPPORTED.
 
-  **Call shape [`mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L27811):**
+  **Call shape [`mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L33268):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_srtp_mki_value_supported(input_conf input_support_mki_value)
@@ -789,13 +789,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_74e5bd03726241c8).
 
-- [`net\tls\mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L26913)
+- [`net\tls\mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L34675)
 
   Return the SSL configuration structure associated with the given SSL context.
 
   **Result:** Pointer to the SSL configuration associated with `ssl.`
 
-  **Call shape [`mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L26913):**
+  **Call shape [`mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L34675):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
@@ -807,7 +807,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a383c763e28b1a0b).
 
-- [`net\tls\mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L28291)
+- [`net\tls\mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L34316)
 
   Set the mki_value for the current DTLS-SRTP session.
 
@@ -815,7 +815,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA
   #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE
 
-  **Call shape [`mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L28291):**
+  **Call shape [`mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L34316):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(input_ssl input_mki_value input_mki_len)
@@ -827,13 +827,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_746d5dc7eeae7f45).
 
-- [`net\tls\mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L26888)
+- [`net\tls\mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L34587)
 
   Get the name of the negotiated Application Layer Protocol. This function should be called after the handshake is completed.
 
   **Result:** Protocol name, or NULL if no protocol was negotiated.
 
-  **Call shape [`mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L26888):**
+  **Call shape [`mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L34587):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_alpn_protocol(input_ssl)
@@ -845,7 +845,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_50148febf4a6ceb3).
 
-- [`net\tls\mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L27003)
+- [`net\tls\mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L34664)
 
   Retrieve the asynchronous operation user context.
 
@@ -854,7 +854,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   mbedtls_ssl_set_async_operation_data() has not yet been
   called during the current handshake, this function returns
 
-  **Call shape [`mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L27003):**
+  **Call shape [`mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L34664):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_async_operation_data(input_ssl)
@@ -866,14 +866,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_23eb3b692f81f948).
 
-- [`net\tls\mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L27014)
+- [`net\tls\mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L34700)
 
   Return the number of application data bytes remaining to be read from the current record.
 
   **Result:** How many bytes are available in the application
   data record read buffer.
 
-  **Call shape [`mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L27014):**
+  **Call shape [`mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L34700):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_bytes_avail(input_ssl)
@@ -885,13 +885,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6172b6075fb989a5).
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L26895)
+- [`net\tls\mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L34594)
 
   Return the name of the current ciphersuite
 
   **Result:** a string containing the ciphersuite name
 
-  **Call shape [`mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L26895):**
+  **Call shape [`mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L34594):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite(input_ssl)
@@ -903,13 +903,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2d5fd9f597860cbd).
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L26812)
+- [`net\tls\mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L32257)
 
   Return the ID of the ciphersuite associated with the given name
 
   **Result:** the ID with the ciphersuite or 0 if not found
 
-  **Call shape [`mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L26812):**
+  **Call shape [`mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L32257):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id(input_ciphersuite_name)
@@ -921,13 +921,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_91a400a77cbc5c84).
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L26969)
+- [`net\tls\mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L34619)
 
   Return the id of the current ciphersuite
 
   **Result:** a ciphersuite id
 
-  **Call shape [`mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L26969):**
+  **Call shape [`mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L34619):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id_from_ssl(input_ssl)
@@ -939,13 +939,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d35309cea96c41a1).
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L26824)
+- [`net\tls\mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L32278)
 
   Return the name of the ciphersuite associated with the given ID
 
   **Result:** a string containing the ciphersuite name
 
-  **Call shape [`mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L26824):**
+  **Call shape [`mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L32278):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_name(input_ciphersuite_id)
@@ -957,7 +957,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4ffa4f0e043501b9).
 
-- [`net\tls\mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L28896)
+- [`net\tls\mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L34840)
 
   Get the status of the negotiation of the use of early data.
 
@@ -981,7 +981,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   mbedtls_ssl_write_early_data() as ordinary post-handshake
   application data by calling mbedtls_ssl_write().
 
-  **Call shape [`mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L28896):**
+  **Call shape [`mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L34840):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_early_data_status(input_ssl)
@@ -993,14 +993,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0100501611ea13cf).
 
-- [`net\tls\mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L28627)
+- [`net\tls\mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L34161)
 
   Get information about our request for usage of the CID extension in the current connection.
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L28627):**
+  **Call shape [`mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L34161):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_own_cid(input_ssl input_enabled input_own_cid input_own_cid_len)
@@ -1012,9 +1012,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d765d7283e12cfd7).
 
-- [`net\tls\mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L27047)
+- [`net\tls\mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L32728)
 
-  **Call shape [`mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L27047):**
+  **Call shape [`mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L32728):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(input_profile)
@@ -1026,13 +1026,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4dee9d12cbe5c8c2).
 
-- [`net\tls\mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28871)
+- [`net\tls\mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L34917)
 
   Retrieve the user data in an SSL context as an integer.
 
   **Result:** The current value of the user data.
 
-  **Call shape [`mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28871):**
+  **Call shape [`mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L34917):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
@@ -1044,13 +1044,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5a1425638fdc2ff2).
 
-- [`net\tls\mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28962)
+- [`net\tls\mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34906)
 
   Retrieve the user data in an SSL context as a pointer.
 
   **Result:** The current value of the user data.
 
-  **Call shape [`mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28962):**
+  **Call shape [`mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34906):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
@@ -1062,13 +1062,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3da6c841da593ff3).
 
-- [`net\tls\mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L26902)
+- [`net\tls\mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L34601)
 
   Return the current TLS version
 
   **Result:** a string containing the TLS version
 
-  **Call shape [`mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L26902):**
+  **Call shape [`mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L34601):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
@@ -1080,13 +1080,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_02859286543d80c9).
 
-- [`net\tls\mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L26938)
+- [`net\tls\mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L34651)
 
   Return the (D)TLS protocol version negotiated in the given connection.
 
   **Result:** The negotiated protocol version.
 
-  **Call shape [`mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L26938):**
+  **Call shape [`mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L34651):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
@@ -1111,11 +1111,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `enable`, `own_cid`, `own_cid_len`, `info`, `ilen`, `allow_packing`, `mtu` | enable and own_cid configure the local CID. info/ilen supplies the client transport ID for DTLS cookies. allow_packing permits record packing; mtu limits datagram byte size. |
 | `ca_chain`, `ca_crl`, `crt`, `pw`, `pw_len`, `pwd` | The current handshake receives a trust chain/CRL and CA hints. EC-JPAKE takes password pw of pw_len bytes or opaque key ID pwd. |
 
-- [`net\tls\mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L27643)
+- [`net\tls\mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33790)
 
   Set the user data in an SSL configuration to an integer.
 
-  **Call shape [`mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L27643):**
+  **Call shape [`mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33790):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
@@ -1127,11 +1127,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ab04621720bcbf2c).
 
-- [`net\tls\mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L27890)
+- [`net\tls\mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33475)
 
   Set the user data in an SSL configuration to a pointer.
 
-  **Call shape [`mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L27890):**
+  **Call shape [`mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33475):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
@@ -1143,14 +1143,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_27e770f665a69aae).
 
-- [`net\tls\mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L27878)
+- [`net\tls\mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L33335)
 
   Load reasonable default SSL configuration values. (You need to call mbedtls_ssl_config_init() first.)
 
   **Result:** 0 if successful, or
   MBEDTLS_ERR_XXX_ALLOC_FAILED on memory allocation error.
 
-  **Call shape [`mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L27878):**
+  **Call shape [`mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L33335):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_config_defaults(input_conf input_endpoint input_transport input_preset)
@@ -1162,11 +1162,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c557f7a29541c419).
 
-- [`net\tls\mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L28673)
+- [`net\tls\mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L34430)
 
   Set expiration delay for cookies (Default MBEDTLS_SSL_COOKIE_TIMEOUT)
 
-  **Call shape [`mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L28673):**
+  **Call shape [`mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L34430):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_set_timeout(input_ctx input_delay)
@@ -1178,11 +1178,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ff3bc3e9556d562f).
 
-- [`net\tls\mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L28688)
+- [`net\tls\mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L34417)
 
   Setup cookie context (generate keys)
 
-  **Call shape [`mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L28688):**
+  **Call shape [`mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L34417):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_setup(input_ctx input_f_rng input_p_rng)
@@ -1194,11 +1194,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_52882d721535dfaa).
 
-- [`net\tls\mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L28464)
+- [`net\tls\mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L34023)
 
   Retrieve the asynchronous operation user context.
 
-  **Call shape [`mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L28464):**
+  **Call shape [`mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L34023):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_async_operation_data(input_ssl input_ctx)
@@ -1210,11 +1210,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_edfb86301c55ae30).
 
-- [`net\tls\mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L28493)
+- [`net\tls\mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L34052)
 
   Set the underlying BIO callbacks for write, read and read-with-timeout.
 
-  **Call shape [`mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L28493):**
+  **Call shape [`mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L34052):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_bio(input_ssl input_p_bio input_f_send input_f_recv input_f_recv_timeout)
@@ -1226,7 +1226,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1d272ce0b9947dce).
 
-- [`net\tls\mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L28451)
+- [`net\tls\mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33966)
 
   Configure the use of the Connection ID (CID) extension in subsequent handshakes.
 
@@ -1234,7 +1234,7 @@ Settings control subsequent work; a callback connects an event to an application
   applies to subsequent handshakes.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L28451):**
+  **Call shape [`mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33966):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_cid(input_ssl input_enable input_own_cid input_own_cid_len)
@@ -1246,7 +1246,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_14165147fe78d4fd).
 
-- [`net\tls\mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L28220)
+- [`net\tls\mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L33900)
 
   Set client's transport-level identification info. (Server only. DTLS only.)
 
@@ -1254,7 +1254,7 @@ Settings control subsequent work; a callback connects an event to an application
   MBEDTLS_ERR_SSL_BAD_INPUT_DATA if used on client,
   MBEDTLS_ERR_SSL_ALLOC_FAILED if out of memory.
 
-  **Call shape [`mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L28220):**
+  **Call shape [`mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L33900):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_client_transport_id(input_ssl input_info input_ilen)
@@ -1266,11 +1266,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f7a52eaa387f3e70).
 
-- [`net\tls\mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L28660)
+- [`net\tls\mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L34375)
 
   Allow or disallow packing of multiple handshake records within a single datagram.
 
-  **Call shape [`mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L28660):**
+  **Call shape [`mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L34375):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_datagram_packing(input_ssl input_allow_packing)
@@ -1282,11 +1282,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6d2a68c5d8606f29).
 
-- [`net\tls\mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L28553)
+- [`net\tls\mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L34205)
 
   Set the data required to verify peer certificate for the current handshake
 
-  **Call shape [`mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L28553):**
+  **Call shape [`mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L34205):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(input_ssl input_ca_chain input_ca_crl)
@@ -1298,11 +1298,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a0da4bfe23e3516c).
 
-- [`net\tls\mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L28150)
+- [`net\tls\mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L34115)
 
   Set DN hints sent to client in CertificateRequest message
 
-  **Call shape [`mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L28150):**
+  **Call shape [`mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L34115):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(input_ssl input_crt)
@@ -1314,13 +1314,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_66000048fce30246).
 
-- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L28250)
+- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L33930)
 
   Set the EC J-PAKE password for current handshake.
 
   **Result:** 0 on success, or a negative error code.
 
-  **Call shape [`mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L28250):**
+  **Call shape [`mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L33930):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(input_ssl input_pw input_pw_len)
@@ -1332,13 +1332,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7123b2f4605509cb).
 
-- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L28388)
+- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L34010)
 
   Set the EC J-PAKE opaque password for current handshake.
 
   **Result:** 0 on success, or a negative error code.
 
-  **Call shape [`mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L28388):**
+  **Call shape [`mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L34010):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
@@ -1350,11 +1350,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_696d0506754a164e).
 
-- [`net\tls\mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L28403)
+- [`net\tls\mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L34390)
 
   Set the Maximum Transport Unit (MTU). Special value: 0 means unset (no limit). This represents the maximum size of a datagram payload handled by the transport layer (usually UDP) as determined by the network link and stack. In practice, this controls the maximum size datagram the DTLS layer will pass to the f_send() callback set using `mbedtls_ssl_set_bio`().
 
-  **Call shape [`mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L28403):**
+  **Call shape [`mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L34390):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_mtu(input_ssl input_mtu)
@@ -1366,11 +1366,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f06cf9086c412951).
 
-- [`net\tls\mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L28509)
+- [`net\tls\mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L34068)
 
   Set the timer callbacks (Mandatory for DTLS.)
 
-  **Call shape [`mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L28509):**
+  **Call shape [`mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L34068):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_timer_cb(input_ssl input_p_timer input_f_set_timer input_f_get_timer)
@@ -1382,11 +1382,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5190f7ba22d80092).
 
-- [`net\tls\mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28415)
+- [`net\tls\mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L34402)
 
   Set the user data in an SSL context to an integer.
 
-  **Call shape [`mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28415):**
+  **Call shape [`mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L34402):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
@@ -1398,11 +1398,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ce7b1bebd0defa8d).
 
-- [`net\tls\mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28475)
+- [`net\tls\mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34034)
 
   Set the user data in an SSL context to a pointer.
 
-  **Call shape [`mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28475):**
+  **Call shape [`mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34034):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
@@ -1414,14 +1414,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_69508b38a00b7247).
 
-- [`net\tls\mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L28117)
+- [`net\tls\mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L34082)
 
   Set up an SSL context for use
 
   **Result:** 0 if successful, or MBEDTLS_ERR_SSL_ALLOC_FAILED if
   memory allocation failed
 
-  **Call shape [`mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L28117):**
+  **Call shape [`mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L34082):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_setup(input_ssl input_conf)
@@ -1439,11 +1439,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `conf`, `ctx`, and `ssl` are respectively TLS configuration, cookie context, and connection. The corresponding free function releases their owned resources.
 
-- [`net\tls\mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L28840)
+- [`net\tls\mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L34795)
 
   Free an SSL configuration context
 
-  **Call shape [`mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L28840):**
+  **Call shape [`mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L34795):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_config_free(input_conf)
@@ -1455,11 +1455,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_322be2c7778cc2f9).
 
-- [`net\tls\mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L28987)
+- [`net\tls\mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L34942)
 
   Free cookie context
 
-  **Call shape [`mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L28987):**
+  **Call shape [`mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L34942):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_free(input_ctx)
@@ -1471,11 +1471,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_46d14b012a9b2b06).
 
-- [`net\tls\mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L28971)
+- [`net\tls\mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L34926)
 
   Free referenced items in an SSL context and clear memory
 
-  **Call shape [`mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L28971):**
+  **Call shape [`mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L34926):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_free(input_ssl)
@@ -1493,11 +1493,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `conf`, `ctx`, and `ssl` are caller-allocated configuration, cookie, and connection structures. Init prepares them for subsequent setup and use.
 
-- [`net\tls\mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L28847)
+- [`net\tls\mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L34802)
 
   Initialize an SSL configuration context Just makes the context ready for mbedtls_ssl_config_defaults() or mbedtls_ssl_config_free().
 
-  **Call shape [`mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L28847):**
+  **Call shape [`mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L34802):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_config_init(input_conf)
@@ -1509,11 +1509,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_35bc1a3d2b1a0f1a).
 
-- [`net\tls\mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L28993)
+- [`net\tls\mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34948)
 
   Initialize cookie context
 
-  **Call shape [`mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L28993):**
+  **Call shape [`mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34948):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_init(input_ctx)
@@ -1525,11 +1525,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1320d2d257c02851).
 
-- [`net\tls\mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L28977)
+- [`net\tls\mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L34932)
 
   Initialize an SSL context Just makes the context ready for mbedtls_ssl_setup() or mbedtls_ssl_free()
 
-  **Call shape [`mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L28977):**
+  **Call shape [`mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L34932):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_init(input_ssl)
@@ -1555,9 +1555,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `ssl`, `info` | ssl is the connection to query; queries return its hostname, peer certificate, or verification flags. info selects a cipher suite whose key length is returned in bits. |
 | `name_len`, `enabled`, `peer_cid`, `peer_cid_len` | Get_hs_sni returns SNI-name bytes and writes their length to name_len. Get_peer_cid fills enabled, peer_cid, and its length; buffer capacity is MBEDTLS_SSL_CID_OUT_LEN_MAX. |
 
-- [`net\tls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L26852)
+- [`net\tls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L34551)
 
-  **Call shape [`mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L26852):**
+  **Call shape [`mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L34551):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
@@ -1569,13 +1569,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c2247abdfd7ddbcf).
 
-- [`net\tls\mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L28860)
+- [`net\tls\mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L34815)
 
   Get the hostname that checked against the received server certificate. It is used to set the ServerName TLS extension, too, if that extension is enabled. (client-side only)
 
   **Result:** const pointer to the hostname value
 
-  **Call shape [`mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L28860):**
+  **Call shape [`mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L34815):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_hostname(input_ssl)
@@ -1587,7 +1587,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_614fe4d72c306c5e).
 
-- [`net\tls\mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L28646)
+- [`net\tls\mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L34224)
 
   Retrieve SNI extension value for the current handshake. Available in `f_cert_cb` of `mbedtls_ssl_conf_cert_cb`(), this is the same value passed to `f_sni` callback of mbedtls_ssl_conf_sni() and may be used instead of mbedtls_ssl_conf_sni().
 
@@ -1598,7 +1598,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   - value is not '\0'-terminated. Use `name_len` for len.
   - value must not be freed.
 
-  **Call shape [`mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L28646):**
+  **Call shape [`mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L34224):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_hs_sni(input_ssl input_name_len)
@@ -1610,7 +1610,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7db9d97f32407e0e).
 
-- [`net\tls\mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L26927)
+- [`net\tls\mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L34689)
 
   Return the peer certificate from the current connection.
 
@@ -1623,7 +1623,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   #MBEDTLS_SSL_KEEP_PEER_CERTIFICATE has been disabled,
   allowing the stack to free the peer's CRT to save memory.
 
-  **Call shape [`mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L26927):**
+  **Call shape [`mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L34689):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_peer_cert(input_ssl)
@@ -1635,14 +1635,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_759374ca3404d3ea).
 
-- [`net\tls\mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L28604)
+- [`net\tls\mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L34138)
 
   Get information about the use of the CID extension in the current connection.
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L28604):**
+  **Call shape [`mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L34138):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_peer_cid(input_ssl input_enabled input_peer_cid input_peer_cid_len)
@@ -1654,7 +1654,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d25abd9b26373505).
 
-- [`net\tls\mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L26951)
+- [`net\tls\mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L34713)
 
   Return the result of the certificate verification
 
@@ -1665,7 +1665,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   A bitwise combination of `MBEDTLS_X509_BADCERT_XXX`
   and `MBEDTLS_X509_BADCRL_XXX` failure flags; see x509.h.
 
-  **Call shape [`mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L26951):**
+  **Call shape [`mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L34713):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_verify_result(input_ssl)
@@ -1688,11 +1688,11 @@ The following methods operate on the selected family’s state and data.
 | `f_cert_cb`, `f_psk`, `p_psk`, `f_sni`, `p_sni`, `f_vrfy`, `p_vrfy` | Callbacks select a certificate, PSK by identity, SNI-specific settings, and verification result; p_psk/p_sni/p_vrfy holds user state. |
 | `out`, `key_len`, `label`, `label_len`, `context`, `context_len`, `use_context` | Export_keying_material writes key_len bytes to out. label and its length distinguish the key purpose; use_context enables additional context/context_len. |
 
-- [`net\tls\mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L27716)
+- [`net\tls\mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L33173)
 
   Set the certificate verification mode Default: NONE on server, REQUIRED on client
 
-  **Call shape [`mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L27716):**
+  **Call shape [`mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L33173):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_authmode(input_conf input_authmode)
@@ -1704,11 +1704,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3b6825a8d9244aae).
 
-- [`net\tls\mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L27525)
+- [`net\tls\mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L33406)
 
   Set the certificate selection callback (server-side only).
 
-  **Call shape [`mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L27525):**
+  **Call shape [`mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L33406):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
@@ -1720,11 +1720,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8770af14e4ebc429).
 
-- [`net\tls\mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L27400)
+- [`net\tls\mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L33548)
 
   Set the X.509 security profile used for verification
 
-  **Call shape [`mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L27400):**
+  **Call shape [`mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L33548):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cert_profile(input_conf input_profile)
@@ -1736,11 +1736,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2a830d4dc1a740bb).
 
-- [`net\tls\mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L27655)
+- [`net\tls\mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32971)
 
   Whether to send a list of acceptable CAs in CertificateRequest messages. (Default: do send)
 
-  **Call shape [`mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L27655):**
+  **Call shape [`mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32971):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cert_req_ca_list(input_conf input_cert_req_ca_list)
@@ -1752,13 +1752,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cc996aa48e9e86b8).
 
-- [`net\tls\mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L28011)
+- [`net\tls\mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33652)
 
   Set own certificate chain and private key
 
   **Result:** 0 on success or MBEDTLS_ERR_SSL_ALLOC_FAILED
 
-  **Call shape [`mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L28011):**
+  **Call shape [`mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33652):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_own_cert(input_conf input_own_cert input_pk_key)
@@ -1770,7 +1770,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d7a6fe34ea72de88).
 
-- [`net\tls\mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L27468)
+- [`net\tls\mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L33118)
 
   Configure pre-shared keys (PSKs) and their identities to be used in PSK-based ciphersuites.
 
@@ -1779,7 +1779,7 @@ The following methods operate on the selected family’s state and data.
   can be configured. In this case, the old PSK(s) remain intact.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L27468):**
+  **Call shape [`mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L33118):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_psk(input_conf input_psk input_psk_len input_psk_identity input_psk_identity_len)
@@ -1791,11 +1791,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_22dd9c17076d8f0b).
 
-- [`net\tls\mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L27255)
+- [`net\tls\mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L33364)
 
   Set the PSK callback (server-side only).
 
-  **Call shape [`mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L27255):**
+  **Call shape [`mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L33364):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_psk_cb(input_conf input_f_psk input_p_psk)
@@ -1807,7 +1807,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cf25b9a938aa3ce6).
 
-- [`net\tls\mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L27568)
+- [`net\tls\mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33449)
 
   Configure one or more opaque pre-shared keys (PSKs) and their identities to be used in PSK-based ciphersuites.
 
@@ -1816,7 +1816,7 @@ The following methods operate on the selected family’s state and data.
   can be configured. In this case, the old PSK(s) remain intact.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L27568):**
+  **Call shape [`mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33449):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_identity input_psk_identity_len)
@@ -1828,11 +1828,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_86cda8e0f50add2e).
 
-- [`net\tls\mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L27268)
+- [`net\tls\mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L33378)
 
   Set server side ServerName TLS extension callback (optional, server-side only).
 
-  **Call shape [`mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L27268):**
+  **Call shape [`mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L33378):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_sni(input_conf input_f_sni input_p_sni)
@@ -1844,11 +1844,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_191de635002098c2).
 
-- [`net\tls\mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L27319)
+- [`net\tls\mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L33040)
 
   Set the supported key exchange modes for TLS 1.3 connections.
 
-  **Call shape [`mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L27319):**
+  **Call shape [`mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L33040):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(input_conf input_kex_modes)
@@ -1860,11 +1860,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_521d96346ac7d9fd).
 
-- [`net\tls\mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L27283)
+- [`net\tls\mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L33393)
 
   Set the verification callback (Optional).
 
-  **Call shape [`mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L27283):**
+  **Call shape [`mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L33393):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_verify(input_conf input_f_vrfy input_p_vrfy)
@@ -1876,7 +1876,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4b40080bc0605811).
 
-- [`net\tls\mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L28581)
+- [`net\tls\mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L34344)
 
   TLS-Exporter to derive shared symmetric keys between server and client.
 
@@ -1884,7 +1884,7 @@ The following methods operate on the selected family’s state and data.
   MBEDTLS_ERR_SSL_BAD_INPUT_DATA if the handshake is not yet completed.
   An SSL-specific error on failure.
 
-  **Call shape [`mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L28581):**
+  **Call shape [`mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L34344):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_export_keying_material(input_ssl input_out input_key_len input_label input_label_len input_context input_context_len input_use_context)
@@ -1906,11 +1906,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `psk`, `psk_len` | Set_hs_psk takes psk_len secret bytes; set_hs_psk_opaque takes a PSA key ID as psk. |
 | `f_export_keys`, `p_export_keys`, `f_vrfy`, `p_vrfy` | Key-export and verification callbacks receive their respective user-state pointers. |
 
-- [`net\tls\mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L28523)
+- [`net\tls\mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L34175)
 
   Configure a key export callback. (Default: none.)
 
-  **Call shape [`mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L28523):**
+  **Call shape [`mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L34175):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_export_keys_cb(input_ssl input_f_export_keys input_p_export_keys)
@@ -1922,7 +1922,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bb1d0c75f781b9a2).
 
-- [`net\tls\mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L28103)
+- [`net\tls\mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L33808)
 
   Set or reset the hostname to check against the received peer certificate. On a client, this also sets the ServerName TLS extension, if that extension is enabled. On a TLS 1.3 client, this also sets the server name in the session resumption ticket, if that feature is enabled.
 
@@ -1934,7 +1934,7 @@ Settings control subsequent work; a callback connects an event to an application
   when NULL). On allocation failure hostname is cleared.
   On too long input failure, old hostname is unchanged.
 
-  **Call shape [`mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L28103):**
+  **Call shape [`mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L33808):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hostname(input_ssl input_hostname)
@@ -1946,11 +1946,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ef3fc7f8e0868f6a).
 
-- [`net\tls\mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L28427)
+- [`net\tls\mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L33942)
 
   Set authmode for the current handshake.
 
-  **Call shape [`mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L28427):**
+  **Call shape [`mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L33942):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_authmode(input_ssl input_authmode)
@@ -1962,13 +1962,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d4dce6d4da36ff3e).
 
-- [`net\tls\mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L28539)
+- [`net\tls\mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L34191)
 
   Set own certificate and key for the current handshake
 
   **Result:** 0 on success or MBEDTLS_ERR_SSL_ALLOC_FAILED
 
-  **Call shape [`mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L28539):**
+  **Call shape [`mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L34191):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_own_cert(input_ssl input_own_cert input_pk_key)
@@ -1980,14 +1980,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_07c08b398ed5ed70).
 
-- [`net\tls\mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L28235)
+- [`net\tls\mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L33915)
 
   Set the pre-shared Key (PSK) for the current handshake.
 
   **Result:** `0` if successful.
   An `MBEDTLS_ERR_SSL_XXX` error code on failure.
 
-  **Call shape [`mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L28235):**
+  **Call shape [`mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L33915):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_psk(input_ssl input_psk input_psk_len)
@@ -1999,14 +1999,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7c703521245ac206).
 
-- [`net\tls\mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L28375)
+- [`net\tls\mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33997)
 
   Set an opaque pre-shared Key (PSK) for the current handshake.
 
   **Result:** `0` if successful.
   An `MBEDTLS_ERR_SSL_XXX` error code on failure.
 
-  **Call shape [`mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L28375):**
+  **Call shape [`mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33997):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
@@ -2018,11 +2018,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fd684eab918b6822).
 
-- [`net\tls\mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L28085)
+- [`net\tls\mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33981)
 
   Set a connection-specific verification callback (optional).
 
-  **Call shape [`mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L28085):**
+  **Call shape [`mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33981):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_verify(input_ssl input_f_vrfy input_p_vrfy)
@@ -2045,11 +2045,11 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 | `min`, `max`, `allow_legacy`, `renegotiation`, `max_records`, `period` | min/max are DTLS timeout bounds in milliseconds. Flags control renegotiation; max_records limits waiting for the peer response. period is a record-counter threshold encoded as a big-endian 64-bit integer, not a time interval. |
 | `dtls_srtp_info` | Output structure receiving the negotiated DTLS-SRTP profile and related parameters. |
 
-- [`net\tls\mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L27631)
+- [`net\tls\mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L33778)
 
   Set retransmit timeout values for the DTLS handshake. (DTLS only, no effect on TLS.)
 
-  **Call shape [`mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L27631):**
+  **Call shape [`mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L33778):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(input_conf input_min input_max)
@@ -2061,11 +2061,11 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5cce765a69ec5b16).
 
-- [`net\tls\mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L27701)
+- [`net\tls\mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L33158)
 
   Prevent or allow legacy renegotiation. (Default: MBEDTLS_SSL_LEGACY_NO_RENEGOTIATION)
 
-  **Call shape [`mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L27701):**
+  **Call shape [`mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L33158):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(input_conf input_allow_legacy)
@@ -2077,11 +2077,11 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_557c9f02c85d8a28).
 
-- [`net\tls\mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L27785)
+- [`net\tls\mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L33242)
 
   Enable / Disable renegotiation support for connection when initiated by peer (Default: MBEDTLS_SSL_RENEGOTIATION_DISABLED)
 
-  **Call shape [`mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L27785):**
+  **Call shape [`mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L33242):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation(input_conf input_renegotiation)
@@ -2093,11 +2093,11 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_46fe76af87eaed95).
 
-- [`net\tls\mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L27759)
+- [`net\tls\mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L33216)
 
   Enforce renegotiation requests. (Default: enforced, max_records = 16)
 
-  **Call shape [`mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L27759):**
+  **Call shape [`mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L33216):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(input_conf input_max_records)
@@ -2109,11 +2109,11 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_45c988ea5d84160b).
 
-- [`net\tls\mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L27480)
+- [`net\tls\mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L33077)
 
   Set record counter threshold for periodic renegotiation. (Default: 2^48 - 1)
 
-  **Call shape [`mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L27480):**
+  **Call shape [`mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L33077):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(input_conf input_period)
@@ -2125,11 +2125,11 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4e0fca0091589b19).
 
-- [`net\tls\mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L27112)
+- [`net\tls\mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L32894)
 
   Get the negotiated DTLS-SRTP information: Protection profile and MKI value.
 
-  **Call shape [`mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L27112):**
+  **Call shape [`mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L32894):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(input_ssl input_dtls_srtp_info)
@@ -2141,7 +2141,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9ccc437a7b7e35df).
 
-- [`net\tls\mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L28918)
+- [`net\tls\mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L34862)
 
   Perform the SSL handshake
 
@@ -2176,7 +2176,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   Another SSL error code - in this case you must stop using
   the context (see below).
 
-  **Call shape [`mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L28918):**
+  **Call shape [`mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L34862):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_handshake(input_ssl)
@@ -2188,13 +2188,13 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f26d693f39a2ab5d).
 
-- [`net\tls\mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L28925)
+- [`net\tls\mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L34869)
 
   Perform a single step of the SSL handshake
 
   **Result:** See mbedtls_ssl_handshake().
 
-  **Call shape [`mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L28925):**
+  **Call shape [`mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L34869):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_handshake_step(input_ssl)
@@ -2206,13 +2206,13 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e9b59fe02771060d).
 
-- [`net\tls\mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L28934)
+- [`net\tls\mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L34878)
 
   After calling mbedtls_ssl_handshake() to start the SSL handshake you can call this function to check whether the handshake is over for a given SSL context. This function should be also used to determine when to stop calling mbedtls_handshake_step() for that context.
 
   **Result:** `1` if handshake is over, `0` if it is still ongoing.
 
-  **Call shape [`mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L28934):**
+  **Call shape [`mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L34878):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
@@ -2224,7 +2224,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5287956b5db49442).
 
-- [`net\tls\mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L28943)
+- [`net\tls\mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L34887)
 
   Initiate an SSL renegotiation on the running connection. Client: perform the renegotiation right now. Server: request renegotiation, which will be performed during the next call to mbedtls_ssl_read() if honored by client.
 
@@ -2232,7 +2232,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   value except #MBEDTLS_ERR_SSL_CLIENT_RECONNECT that can't
   happen during a renegotiation.
 
-  **Call shape [`mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L28943):**
+  **Call shape [`mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L34887):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_renegotiate(input_ssl)
@@ -2255,11 +2255,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `cache`, `ctx`, and `session` are the session cache, ticket context, and saved session to release, respectively.
 
-- [`net\tls\mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L28802)
+- [`net\tls\mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L34757)
 
   Free referenced items in a cache context and clear memory
 
-  **Call shape [`mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L28802):**
+  **Call shape [`mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L34757):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_free(input_cache)
@@ -2271,11 +2271,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_795ffe3e44f5d086).
 
-- [`net\tls\mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L29003)
+- [`net\tls\mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34958)
 
   Free referenced items in an SSL session including the peer certificate and clear memory
 
-  **Call shape [`mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L29003):**
+  **Call shape [`mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34958):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_free(input_session)
@@ -2287,11 +2287,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_51219455e6be4ce9).
 
-- [`net\tls\mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L29019)
+- [`net\tls\mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34974)
 
   Free a context's content and zeroize it.
 
-  **Call shape [`mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L29019):**
+  **Call shape [`mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34974):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_free(input_ctx)
@@ -2312,7 +2312,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `cache`, `data`, `session_id`, `session_id_len` | cache/data selects the cache; cache_get looks up session_id of session_id_len bytes. Get_timeout returns cache lifetime in seconds. |
 | `ssl`, `session`, `ticket_creation_time` | Get_session copies connection ssl’s session into session; cache_get also fills session. Other queries read it; ticket_creation_time receives ticket creation time in milliseconds. |
 
-- [`net\tls\mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L27217)
+- [`net\tls\mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L32879)
 
   Cache get callback implementation (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
@@ -2321,7 +2321,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   no cache entry with specified session ID found, or
   any other negative error code for other failures.
 
-  **Call shape [`mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L27217):**
+  **Call shape [`mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L32879):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_get(input_data input_session_id input_session_id_len input_session)
@@ -2333,13 +2333,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3b801434d69547ce).
 
-- [`net\tls\mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L28793)
+- [`net\tls\mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L34748)
 
   Get the cache timeout
 
   **Result:** cache entry timeout in seconds
 
-  **Call shape [`mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L28793):**
+  **Call shape [`mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L34748):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_get_timeout(input_cache)
@@ -2351,7 +2351,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ed315a64c0c37275).
 
-- [`net\tls\mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L27097)
+- [`net\tls\mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L32912)
 
   Export a session in order to resume it later.
 
@@ -2360,7 +2360,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   and serialized for storage via mbedtls_ssl_session_save().
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L27097):**
+  **Call shape [`mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L32912):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
@@ -2372,13 +2372,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_16a88148c20e61af).
 
-- [`net\tls\mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L27026)
+- [`net\tls\mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L34725)
 
   Get the ciphersuite-id.
 
   **Result:** int represetation for ciphersuite.
 
-  **Call shape [`mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L27026):**
+  **Call shape [`mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L34725):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_get_ciphersuite_id(input_session)
@@ -2390,13 +2390,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_621c7744588a72c0).
 
-- [`net\tls\mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L27037)
+- [`net\tls\mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L34736)
 
   Get the size of the session-id.
 
   **Result:** size_t size of session-id buffer.
 
-  **Call shape [`mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L27037):**
+  **Call shape [`mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L34736):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
@@ -2408,14 +2408,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ef1f92a96f78ef03).
 
-- [`net\tls\mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L28725)
+- [`net\tls\mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L34467)
 
   Get the creation time of a session ticket.
 
   **Result:** 0 on success,
   MBEDTLS_ERR_SSL_BAD_INPUT_DATA if an input is not valid.
 
-  **Call shape [`mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L28725):**
+  **Call shape [`mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L34467):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input_ticket_creation_time)
@@ -2436,11 +2436,11 @@ Creation and initialization prepare working state; reset returns it to the start
 | `cache`, `ctx`, `session`, `ssl` | Init prepares cache, ticket, or session structures. Session_reset clears connection ssl for reuse while retaining application-set variables and callbacks. |
 | `conf`, `num_tickets`, `signal_new_session_tickets` | In the configuration, num_tickets sets the number of new TLS 1.3 tickets; signal_new_session_tickets enables notifying the application when they arrive. |
 
-- [`net\tls\mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L28808)
+- [`net\tls\mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L34763)
 
   Initialize an SSL cache context
 
-  **Call shape [`mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L28808):**
+  **Call shape [`mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L34763):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_init(input_cache)
@@ -2452,11 +2452,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3774247418e53f58).
 
-- [`net\tls\mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27594)
+- [`net\tls\mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33741)
 
   Number of NewSessionTicket messages for the server to send after handshake completion.
 
-  **Call shape [`mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27594):**
+  **Call shape [`mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33741):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(input_conf input_num_tickets)
@@ -2468,11 +2468,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_25e68b32fc89861d).
 
-- [`net\tls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27797)
+- [`net\tls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33254)
 
   Enable / Disable handling of TLS 1.3 NewSessionTicket messages (client only, TLS 1.3 only).
 
-  **Call shape [`mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27797):**
+  **Call shape [`mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33254):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(input_conf input_signal_new_session_tickets)
@@ -2484,11 +2484,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_97edd31bdd160c62).
 
-- [`net\tls\mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L29009)
+- [`net\tls\mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34964)
 
   Initialize SSL session structure
 
-  **Call shape [`mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L29009):**
+  **Call shape [`mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34964):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_init(input_session)
@@ -2500,14 +2500,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f99d2d402dc93103).
 
-- [`net\tls\mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L28951)
+- [`net\tls\mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L34895)
 
   Reset an already initialized SSL context for re-use while retaining application-set variables, function pointers and data.
 
   **Result:** 0 if successful, or MBEDTLS_ERR_SSL_ALLOC_FAILED or
   MBEDTLS_ERR_SSL_HW_ACCEL_FAILED
 
-  **Call shape [`mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L28951):**
+  **Call shape [`mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L34895):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
@@ -2519,11 +2519,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_947631777c9cecc2).
 
-- [`net\tls\mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L29025)
+- [`net\tls\mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34980)
 
   Initialize a ticket context. (Just make it ready for mbedtls_ssl_ticket_setup() or mbedtls_ssl_ticket_free().)
 
-  **Call shape [`mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L29025):**
+  **Call shape [`mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34980):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_init(input_ctx)
@@ -2546,7 +2546,7 @@ The following methods operate on the selected family’s state and data.
 | `session`, `buf`, `len`, `buf_len`, `olen` | Session_load reads len bytes from buf into session; save writes it to buf of capacity buf_len and reports required/written length through olen. |
 | `ctx`, `name`, `nlength`, `k`, `klength`, `lifetime` | Ticket_rotate changes context ctx’s key: name/nlength is the key name and k/klength its bytes. lifetime is ticket lifetime in seconds. |
 
-- [`net\tls\mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L27179)
+- [`net\tls\mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L32841)
 
   Remove the cache entry by the session ID (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
@@ -2555,7 +2555,7 @@ The following methods operate on the selected family’s state and data.
   exist.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L27179):**
+  **Call shape [`mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L32841):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_session_id_len)
@@ -2567,11 +2567,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_162ac2f2b9b4b41d).
 
-- [`net\tls\mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L27907)
+- [`net\tls\mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L33492)
 
   Set the session cache callbacks (server-side only) If not set, no session resuming is done (except if session tickets are enabled too).
 
-  **Call shape [`mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L27907):**
+  **Call shape [`mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L33492):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_session_cache(input_conf input_p_cache input_f_get_cache input_f_set_cache)
@@ -2583,11 +2583,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_239c49c960ed4308).
 
-- [`net\tls\mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27835)
+- [`net\tls\mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33292)
 
   Enable / Disable TLS 1.2 session tickets (client only, TLS 1.2 only). Enabled by default.
 
-  **Call shape [`mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27835):**
+  **Call shape [`mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33292):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_session_tickets(input_conf input_use_tickets)
@@ -2599,11 +2599,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3bcb30552182a80f).
 
-- [`net\tls\mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L27995)
+- [`net\tls\mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L33636)
 
   Configure SSL session ticket callbacks (server only). (Default: none.)
 
-  **Call shape [`mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L27995):**
+  **Call shape [`mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L33636):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(input_conf input_f_ticket_write input_f_ticket_parse input_p_ticket)
@@ -2615,7 +2615,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_90356865043fcfd7).
 
-- [`net\tls\mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L28711)
+- [`net\tls\mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L34453)
 
   Load serialized session data into a session structure. On client, this can be used for loading saved sessions before resuming them with mbedtls_ssl_set_session(). On server, this can be used for alternative implementations of session cache or session tickets.
 
@@ -2628,7 +2628,7 @@ The following methods operate on the selected family’s state and data.
   Another negative value for other kinds of errors (for
   example, unsupported features in the embedded certificate).
 
-  **Call shape [`mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L28711):**
+  **Call shape [`mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L34453):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_load(input_session input_buf input_len)
@@ -2640,7 +2640,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_682fff43be86772f).
 
-- [`net\tls\mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L27136)
+- [`net\tls\mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L32936)
 
   Save session structure as serialized data in a buffer. On client, this can be used for saving session data, potentially in non-volatile storage, for resuming later. On server, this can be used for alternative implementations of session cache or session tickets.
 
@@ -2650,7 +2650,7 @@ The following methods operate on the selected family’s state and data.
   MBEDTLS_SSL_SESSION_TICKETS configuration option is disabled
   and the session is a TLS 1.3 session.
 
-  **Call shape [`mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L27136):**
+  **Call shape [`mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L32936):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_save(input_session input_buf input_buf_len input_olen)
@@ -2662,14 +2662,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0645b3c25608b8d4).
 
-- [`net\tls\mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L28750)
+- [`net\tls\mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L34492)
 
   Rotate session ticket encryption key to new specified key. Provides for external control of session ticket encryption key rotation, e.g. for synchronization between different machines. If this function is not used, or if not called before ticket lifetime expires, then a new session ticket encryption key is generated internally in order to avoid unbounded session ticket encryption key lifetimes.
 
   **Result:** 0 if successful,
   or a specific MBEDTLS_ERR_XXX error code
 
-  **Call shape [`mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L28750):**
+  **Call shape [`mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L34492):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_rotate(input_ctx input_name input_nlength input_k input_klength input_lifetime)
@@ -2691,14 +2691,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `cache`, `max`, `timeout` | max limits cache entries; timeout supplies cache lifetime in seconds. |
 | `ctx`, `f_rng`, `p_rng`, `cipher`, `lifetime` | Ticket_setup takes a random-byte generator and its state, ticket-protection cipher, and lifetime in seconds. |
 
-- [`net\tls\mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L27197)
+- [`net\tls\mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L32859)
 
   Cache set callback implementation (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L27197):**
+  **Call shape [`mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L32859):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_set(input_data input_session_id input_session_id_len input_session)
@@ -2710,11 +2710,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_84d2646f16f8e5af).
 
-- [`net\tls\mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L27229)
+- [`net\tls\mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L32948)
 
   Set the maximum number of cache entries (Default: MBEDTLS_SSL_CACHE_DEFAULT_MAX_ENTRIES (50))
 
-  **Call shape [`mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L27229):**
+  **Call shape [`mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L32948):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_set_max_entries(input_cache input_max)
@@ -2726,11 +2726,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_da91bcd33e2bf95e).
 
-- [`net\tls\mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L27240)
+- [`net\tls\mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32959)
 
   Set the cache timeout (Default: MBEDTLS_SSL_CACHE_DEFAULT_TIMEOUT (1 day))
 
-  **Call shape [`mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L27240):**
+  **Call shape [`mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32959):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_set_timeout(input_cache input_timeout)
@@ -2742,7 +2742,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dfa84f879f80a18e).
 
-- [`net\tls\mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L28137)
+- [`net\tls\mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L34102)
 
   Load a session for session resumption.
 
@@ -2754,7 +2754,7 @@ Settings control subsequent work; a callback connects an event to an application
   to be loaded.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L28137):**
+  **Call shape [`mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L34102):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
@@ -2766,14 +2766,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b5c6e7cc0487f26a).
 
-- [`net\tls\mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L28772)
+- [`net\tls\mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L34514)
 
   Prepare context to be actually used
 
   **Result:** 0 if successful,
   or a specific MBEDTLS_ERR_XXX error code
 
-  **Call shape [`mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L28772):**
+  **Call shape [`mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L34514):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_setup(input_ctx input_f_rng input_p_rng input_cipher input_lifetime)
@@ -2796,13 +2796,13 @@ Read and write process application bytes through an established TLS session.
 | `buf`, `len`, `buflen` | Read fills buf of capacity len; write reads len bytes; a successful result reports the actual byte count. Check_record checks the first DTLS record in a buflen-byte buffer and modifies that buffer. |
 | `level`, `message` | Level and code of the TLS alert to send to the peer; close_notify sends the connection-close notification. |
 
-- [`net\tls\mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L26962)
+- [`net\tls\mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L34612)
 
   Check if there is data already read from the underlying transport but not yet processed.
 
   **Result:** 0 if nothing's pending, 1 otherwise.
 
-  **Call shape [`mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L26962):**
+  **Call shape [`mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L34612):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
@@ -2814,7 +2814,7 @@ Read and write process application bytes through an established TLS session.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8fa7b1f1b08677fa).
 
-- [`net\tls\mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L27079)
+- [`net\tls\mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L33830)
 
   Check whether a buffer contains a valid and authentic record that has not been seen before. (DTLS only).
 
@@ -2832,7 +2832,7 @@ Read and write process application bytes through an established TLS session.
   In this case, the SSL context becomes unusable and needs
   to be freed or reset before reuse.
 
-  **Call shape [`mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L27079):**
+  **Call shape [`mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L33830):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
@@ -2844,13 +2844,13 @@ Read and write process application bytes through an established TLS session.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_23c458326d72f4b2).
 
-- [`net\tls\mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L28882)
+- [`net\tls\mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L34826)
 
   Notify the peer that the connection is being closed
 
   **Result:** 0 if successful, or a specific SSL error code.
 
-  **Call shape [`mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L28882):**
+  **Call shape [`mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L34826):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_close_notify(input_ssl)
@@ -2862,11 +2862,11 @@ Read and write process application bytes through an established TLS session.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_52e3d2c9f9f76d64).
 
-- [`net\tls\mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L27677)
+- [`net\tls\mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32993)
 
   Enable or disable Encrypt-then-MAC (Default: MBEDTLS_SSL_ETM_ENABLED)
 
-  **Call shape [`mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L27677):**
+  **Call shape [`mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32993):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(input_conf input_etm)
@@ -2878,11 +2878,11 @@ Read and write process application bytes through an established TLS session.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5a501fe645e0815c).
 
-- [`net\tls\mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L27617)
+- [`net\tls\mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L33764)
 
   Set the timeout period for mbedtls_ssl_read() (Default: no timeout.)
 
-  **Call shape [`mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L27617):**
+  **Call shape [`mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L33764):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_read_timeout(input_conf input_timeout)
@@ -2894,14 +2894,14 @@ Read and write process application bytes through an established TLS session.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b4a957069c7ee4e1).
 
-- [`net\tls\mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L26976)
+- [`net\tls\mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L34626)
 
   Return the current maximum incoming record payload in bytes.
 
   **Result:** Current maximum payload for an incoming record,
   or a negative error code.
 
-  **Call shape [`mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L26976):**
+  **Call shape [`mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L34626):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(input_ssl)
@@ -2913,14 +2913,14 @@ Read and write process application bytes through an established TLS session.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e33f031aa69524f7).
 
-- [`net\tls\mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L26983)
+- [`net\tls\mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L34633)
 
   Return the current maximum outgoing record payload in bytes.
 
   **Result:** Current maximum payload for an outgoing record,
   or a negative error code.
 
-  **Call shape [`mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L26983):**
+  **Call shape [`mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L34633):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(input_ssl)
@@ -2932,13 +2932,13 @@ Read and write process application bytes through an established TLS session.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2fbdc3f591a2ed36).
 
-- [`net\tls\mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L26990)
+- [`net\tls\mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L34640)
 
   Return the (maximum) number of bytes added by the record layer: header + encryption/MAC overhead (inc. padding)
 
   **Result:** Current maximum record expansion in bytes
 
-  **Call shape [`mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L26990):**
+  **Call shape [`mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L34640):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_record_expansion(input_ssl)
@@ -2950,7 +2950,7 @@ Read and write process application bytes through an established TLS session.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f9b59591795aeb7c).
 
-- [`net\tls\mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L28329)
+- [`net\tls\mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L34262)
 
   Read at most 'len' application data bytes
 
@@ -3001,7 +3001,7 @@ Read and write process application bytes through an established TLS session.
   Another SSL error code - in this case you must stop using
   the context (see below).
 
-  **Call shape [`mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L28329):**
+  **Call shape [`mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L34262):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_read(input_ssl input_buf input_len)
@@ -3013,7 +3013,7 @@ Read and write process application bytes through an established TLS session.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b9e14ce70bc29964).
 
-- [`net\tls\mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L28342)
+- [`net\tls\mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L34275)
 
   Read at most 'len' bytes of early data
 
@@ -3027,7 +3027,7 @@ Read and write process application bytes through an established TLS session.
   mbedtls_ssl_write() for `ssl` that has returned
   #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA.
 
-  **Call shape [`mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L28342):**
+  **Call shape [`mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L34275):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_read_early_data(input_ssl input_buf input_len)
@@ -3039,13 +3039,13 @@ Read and write process application bytes through an established TLS session.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_89b2578404f024d7).
 
-- [`net\tls\mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L28359)
+- [`net\tls\mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L34361)
 
   Send an alert message
 
   **Result:** 0 if successful, or a specific SSL error code.
 
-  **Call shape [`mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L28359):**
+  **Call shape [`mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L34361):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_send_alert_message(input_ssl input_level input_message)
@@ -3057,7 +3057,7 @@ Read and write process application bytes through an established TLS session.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_23c0f54abfb64c04).
 
-- [`net\tls\mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L28192)
+- [`net\tls\mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L33872)
 
   Try to write exactly 'len' application data bytes
 
@@ -3090,7 +3090,7 @@ Read and write process application bytes through an established TLS session.
   Another SSL error code - in this case you must stop using
   the context (see below).
 
-  **Call shape [`mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L28192):**
+  **Call shape [`mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L33872):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_write(input_ssl input_buf input_len)
@@ -3102,7 +3102,7 @@ Read and write process application bytes through an established TLS session.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_da5046946eac0683).
 
-- [`net\tls\mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L28204)
+- [`net\tls\mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L33884)
 
   Try to write exactly 'len' application data bytes while performing the handshake (early data).
 
@@ -3116,7 +3116,7 @@ Read and write process application bytes through an established TLS session.
   #MBEDTLS_ERR_SSL_CANNOT_WRITE_EARLY_DATA is returned when it
   is not possible to write early data for the SSL context
 
-  **Call shape [`mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L28204):**
+  **Call shape [`mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L33884):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_write_early_data(input_ssl input_buf input_len)

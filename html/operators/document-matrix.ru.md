@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Matio | [Справка](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L62522) | Чтение и запись массивов MATLAB MAT с явными размерностями и типом элементов. |
+| Matio | [Справка](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L68943) | Чтение и запись массивов MATLAB MAT с явными размерностями и типом элементов. |
 
 ## Содержание
 
@@ -27,13 +27,13 @@
 | `matvar`, `mat`, `index`, `name`, `fields`, `field_name`, `field_index`, `fieldname` | MAT-файл, его переменная или выбранный cell/struct-элемент. Поле выбирают по имени/индексу, ячейку — по индексу. |
 | `start`, `stride`, `edge`, `data`, `rank`, `dims`, `opt`, `compress` | Форма массива и выборка: start/stride/edge задают начало, шаг и число элементов по осям. Class_type/data_type описывают класс и представление значения, compress — режим записи. |
 
-- [`document\matrix\Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L63241)
+- [`document\matrix\Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L69796)
 
   Добавляет field в structure
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L63241):**
+  **Форма вызова [`Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L69796):**
 
   ```lm2
   document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
@@ -45,11 +45,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_62bdea1956fd1b3b).
 
-- [`document\matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L63312)
+- [`document\matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L69867)
 
   MAT переменные function
 
-  **Форма вызова [`Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L63312):**
+  **Форма вызова [`Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L69867):**
 
   ```lm2
   document\matrix\matio\Mat_VarCalloc()
@@ -61,7 +61,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_23f1404b2baccebe).
 
-- [`document\matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L62704)
+- [`document\matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L69290)
 
   Создает переменную MAT с заданным именем и (необязательно) данными.
 
@@ -82,7 +82,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L62704):**
+  **Форма вызова [`Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L69290):**
 
   ```lm2
   document\matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
@@ -94,13 +94,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_0bc89ff60791ba18).
 
-- [`document\matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L62788)
+- [`document\matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L69343)
 
   Создает переменную structure MATLAB с заданным именем и field.
 
   **Результат:** pointer на переменную новой structure MATLAB в случае успеха, NULL в случае ошибки.
 
-  **Форма вызова [`Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L62788):**
+  **Форма вызова [`Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L69343):**
 
   ```lm2
   document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input_fields input_nfields)
@@ -112,13 +112,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_c3526c350f5e7f2a).
 
-- [`document\matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L62768)
+- [`document\matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L69323)
 
   Создает переменную structure MATLAB с заданным именем и field.
 
   **Результат:** pointer на переменную новой structure MATLAB в случае успеха, NULL в случае ошибки.
 
-  **Форма вызова [`Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L62768):**
+  **Форма вызова [`Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L69323):**
 
   ```lm2
   document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims input_fields)
@@ -130,13 +130,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_73592af256724ed5).
 
-- [`document\matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L63073)
+- [`document\matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L69628)
 
   Удаляет переменную из файла
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L63073):**
+  **Форма вызова [`Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L69628):**
 
   ```lm2
   document\matrix\matio\Mat_VarDelete(input_mat input_name)
@@ -148,13 +148,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_237f5b0c5033445d).
 
-- [`document\matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L62895)
+- [`document\matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L69516)
 
   Дублирует structure matvar_t.
 
   **Результат:** pointer на дублированную structure matvar_t.
 
-  **Форма вызова [`Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L62895):**
+  **Форма вызова [`Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L69516):**
 
   ```lm2
   document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
@@ -166,11 +166,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_7208cb418400d258).
 
-- [`document\matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L63360)
+- [`document\matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L70016)
 
   Освобождает всю выделенную memory, связанную со structure.
 
-  **Форма вызова [`Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L63360):**
+  **Форма вызова [`Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L70016):**
 
   ```lm2
   document\matrix\matio\Mat_VarFree(input_matvar)
@@ -182,13 +182,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_d28005bff9ff7151).
 
-- [`document\matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L62908)
+- [`document\matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L69529)
 
   Возвращает pointer на array ячеек по определенному index.
 
   **Результат:** pointer на field array ячеек в случае успеха, NULL в случае ошибки.
 
-  **Форма вызова [`Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L62908):**
+  **Форма вызова [`Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L69529):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
@@ -200,13 +200,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_791506cf277c7a8a).
 
-- [`document\matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L62842)
+- [`document\matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L69479)
 
   Индексирует array ячеек
 
   **Результат:** array pointer на ячейки
 
-  **Форма вызова [`Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L62842):**
+  **Форма вызова [`Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L69479):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
@@ -218,13 +218,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_239ec5a73ac5ce57).
 
-- [`document\matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L62938)
+- [`document\matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L69559)
 
   Индексирует array ячеек
 
   **Результат:** array pointer на ячейки
 
-  **Форма вызова [`Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L62938):**
+  **Форма вызова [`Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L69559):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
@@ -236,13 +236,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_cd8ffccbfb291340).
 
-- [`document\matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L62619)
+- [`document\matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L69953)
 
   Возвращает имя class MCOS для непрозрачной/объектной переменной.
 
   **Результат:** string имени class или NULL, если это не переменная MCOS.
 
-  **Форма вызова [`Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L62619):**
+  **Форма вызова [`Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L69953):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetClassName(input_matvar)
@@ -254,13 +254,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_04da0cb78b52aa8b).
 
-- [`document\matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L62641)
+- [`document\matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L69931)
 
   Возвращает количество field в структурной переменной
 
   **Результат:** Количество field
 
-  **Форма вызова [`Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L62641):**
+  **Форма вызова [`Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L69931):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
@@ -272,13 +272,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_9c415487db8ccc25).
 
-- [`document\matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L62630)
+- [`document\matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L69920)
 
   Вычисляет размер переменной Matlab в byte
 
   **Результат:** размер переменной в byte или 0 в случае ошибки
 
-  **Форма вызова [`Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L62630):**
+  **Форма вызова [`Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L69920):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetSize(input_matvar)
@@ -290,13 +290,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_566426dd470ad09a).
 
-- [`document\matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L62977)
+- [`document\matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L69598)
 
   Находит field structure
 
   **Результат:** pointer на field structure в случае успеха, NULL в случае ошибки.
 
-  **Форма вызова [`Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L62977):**
+  **Форма вызова [`Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L69598):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
@@ -308,13 +308,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_7a91f8e86d57b5b4).
 
-- [`document\matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L62993)
+- [`document\matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69614)
 
   Находит field structure по index field
 
   **Результат:** pointer на field structure в случае успеха, NULL в случае ошибки.
 
-  **Форма вызова [`Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L62993):**
+  **Форма вызова [`Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69614):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
@@ -326,13 +326,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_1d71c3566bddee65).
 
-- [`document\matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L62878)
+- [`document\matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69461)
 
   Находит field structure по имени field
 
   **Результат:** pointer на field structure в случае успеха, NULL в случае ошибки.
 
-  **Форма вызова [`Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L62878):**
+  **Форма вызова [`Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69461):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
@@ -344,13 +344,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_f2d2e7cebbf0bc28).
 
-- [`document\matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L62608)
+- [`document\matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L69942)
 
   Возвращает имена полей структурной переменной
 
   **Результат:** array имен полей
 
-  **Форма вызова [`Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L62608):**
+  **Форма вызова [`Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L69942):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
@@ -362,13 +362,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_3f3a7e3d35995321).
 
-- [`document\matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L62862)
+- [`document\matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L69499)
 
   Индексирует structure
 
   **Результат:** Новый array structure с field, индексированными от `matvar.`.
 
-  **Форма вызова [`Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L62862):**
+  **Форма вызова [`Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L69499):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
@@ -380,13 +380,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_33d85b3493421b06).
 
-- [`document\matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L62958)
+- [`document\matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L69579)
 
   Индексирует structure
 
   **Результат:** Новая structure с field, проиндексированными из matvar.
 
-  **Форма вызова [`Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L62958):**
+  **Форма вызова [`Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L69579):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
@@ -398,11 +398,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_177def12c9bebcc3).
 
-- [`document\matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L62920)
+- [`document\matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L69541)
 
   Печатает переменную информацию
 
-  **Форма вызова [`Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L62920):**
+  **Форма вызова [`Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L69541):**
 
   ```lm2
   document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
@@ -414,13 +414,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_e2d36f969794f612).
 
-- [`document\matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L63086)
+- [`document\matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L69641)
 
   Считывает переменную с заданным именем из файла MAT.
 
   **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-  **Форма вызова [`Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L63086):**
+  **Форма вызова [`Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L69641):**
 
   ```lm2
   document\matrix\matio\Mat_VarRead(input_mat input_name)
@@ -432,13 +432,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_bf36a80a4343004e).
 
-- [`document\matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L63191)
+- [`document\matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L69746)
 
   Считывает переменные данные MAT из файла.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L63191):**
+  **Форма вызова [`Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L69746):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -450,13 +450,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_31f6e2ce10ae92fc).
 
-- [`document\matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L63133)
+- [`document\matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L69688)
 
   Считывает все данные для переменной Matlab.
 
   **Результат:** ненулевое значение в случае ошибки
 
-  **Форма вызова [`Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L63133):**
+  **Форма вызова [`Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L69688):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
@@ -468,13 +468,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_f90828da1c2361cb).
 
-- [`document\matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L63213)
+- [`document\matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L69768)
 
   Считывает подмножество переменной MAT, используя индексацию 1-D.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L63213):**
+  **Форма вызова [`Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L69768):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -486,13 +486,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_9873043966bb4106).
 
-- [`document\matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L63094)
+- [`document\matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L69649)
 
   Считывает информацию о переменной с заданным именем из файла MAT.
 
   **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-  **Форма вызова [`Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L63094):**
+  **Форма вызова [`Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L69649):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
@@ -504,13 +504,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_b00ed6a7aa741087).
 
-- [`document\matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L63342)
+- [`document\matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L69998)
 
   Считывает следующую переменную в файле MAT.
 
   **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-  **Форма вызова [`Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L63342):**
+  **Форма вызова [`Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L69998):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadNext(input_mat)
@@ -522,13 +522,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_220bffe162dc5319).
 
-- [`document\matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L63349)
+- [`document\matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L70005)
 
   Считывает информацию о следующей переменной в файле MAT.
 
   **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-  **Форма вызова [`Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L63349):**
+  **Форма вызова [`Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L70005):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadNextInfo(input_mat)
@@ -540,13 +540,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_a07a016d3b1b45d7).
 
-- [`document\matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L63110)
+- [`document\matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L69665)
 
   Считывает информацию следующей переменной в отфильтрованном файле MAT.
 
   **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-  **Форма вызова [`Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L63110):**
+  **Форма вызова [`Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L69665):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
@@ -558,13 +558,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_ffb737e24610a0ad).
 
-- [`document\matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L63119)
+- [`document\matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L69674)
 
   Считывает следующую переменную в отфильтрованном файле MAT.
 
   **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-  **Форма вызова [`Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L63119):**
+  **Форма вызова [`Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L69674):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
@@ -576,13 +576,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_66feeedd1079788b).
 
-- [`document\matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L63275)
+- [`document\matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L69830)
 
   Устанавливает элемент array ячеек по определенному index
 
   **Результат:** pointer на предыдущий элемент ячейки или NULL, если предыдущего элемента ячейки не было или произошла ошибка.
 
-  **Форма вызова [`Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L63275):**
+  **Форма вызова [`Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L69830):**
 
   ```lm2
   document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
@@ -594,13 +594,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_0af762344c187dc4).
 
-- [`document\matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L63293)
+- [`document\matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69848)
 
   Устанавливает field structure в заданную переменную
 
   **Результат:** pointer на предыдущее field (NULL, если предыдущего field нет)
 
-  **Форма вызова [`Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L63293):**
+  **Форма вызова [`Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69848):**
 
   ```lm2
   document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
@@ -612,13 +612,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_2316a516b93fd30b).
 
-- [`document\matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L63259)
+- [`document\matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69814)
 
   Устанавливает field structure в заданную переменную
 
   **Результат:** pointer на предыдущее field (NULL, если предыдущего field нет)
 
-  **Форма вызова [`Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L63259):**
+  **Форма вызова [`Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69814):**
 
   ```lm2
   document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
@@ -630,13 +630,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_910c71733fbca6f6).
 
-- [`document\matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L63150)
+- [`document\matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L69705)
 
   Записывает заданную переменную MAT в файл MAT.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L63150):**
+  **Форма вызова [`Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L69705):**
 
   ```lm2
   document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
@@ -648,13 +648,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_a687c0f2eaeb2bc7).
 
-- [`document\matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L63169)
+- [`document\matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L69724)
 
   Записывает/добавляет данную переменную MAT в файл версии 7.3 MAT .
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L63169):**
+  **Форма вызова [`Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L69724):**
 
   ```lm2
   document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
@@ -666,13 +666,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_f8f3ed7c2c0ac8c4).
 
-- [`document\matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L62810)
+- [`document\matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L69445)
 
   Записывает данные в переменную MAT.
 
   **Результат:** 1
 
-  **Форма вызова [`Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L62810):**
+  **Форма вызова [`Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L69445):**
 
   ```lm2
   document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -684,13 +684,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_dc8135c294f75046).
 
-- [`document\matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L62824)
+- [`document\matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L69423)
 
   Записывает заданную переменную MAT в файл MAT.
 
   **Результат:** 1
 
-  **Форма вызова [`Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L62824):**
+  **Форма вызова [`Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L69423):**
 
   ```lm2
   document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
@@ -714,13 +714,13 @@ MAT-файл открывают, читают или записывают пер
 | `rank`, `dims`, `index`, `matname`, `subs`, `mode`, `hdr_str`, `mat_file_ver` | Путь и режим файла, заголовок и версия MAT. Rank/dims/index/subs преобразуют линейную и многомерную индексацию; major/minor/release получают версию библиотеки. |
 | `format`, `varargs`, `level`, `prog_name`, `helpstr`, `log_func`, `verb`, `s` | Формат и значения диагностического сообщения, уровень вывода и имя программы. Log_func задаёт пользовательский обработчик сообщений MATIO. |
 
-- [`document\matrix\Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L63009)
+- [`document\matrix\Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L69359)
 
   Другие function
 
   **Результат:** Одиночный (линейный) индекс
 
-  **Форма вызова [`Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L63009):**
+  **Форма вызова [`Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L69359):**
 
   ```lm2
   document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
@@ -732,13 +732,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_4b7870784a51d670).
 
-- [`document\matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L63043)
+- [`document\matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L69393)
 
   Вычислить один индекс из набора значений индекса
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L63043):**
+  **Форма вызова [`Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L69393):**
 
   ```lm2
   document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
@@ -750,13 +750,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_1bb3065c6ee5943c).
 
-- [`document\matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L63025)
+- [`document\matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L69375)
 
   Вычислить набор значений индекса из одного (линейного) индекса
 
   **Результат:** array индексов измерений
 
-  **Форма вызова [`Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L63025):**
+  **Форма вызова [`Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L69375):**
 
   ```lm2
   document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
@@ -768,13 +768,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_8495062b4e612b53).
 
-- [`document\matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L63059)
+- [`document\matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L69409)
 
   Вычислить набор значений индекса из одного (линейного) индекса
 
   **Результат:** array индексов измерений
 
-  **Форма вызова [`Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L63059):**
+  **Форма вызова [`Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L69409):**
 
   ```lm2
   document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
@@ -786,13 +786,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_08e99f1257bce819).
 
-- [`document\matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L63324)
+- [`document\matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L69980)
 
   Закрывает открытый файл Matlab MAT.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L63324):**
+  **Форма вызова [`Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L69980):**
 
   ```lm2
   document\matrix\matio\Mat_Close(input_mat)
@@ -804,13 +804,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_970060d7a2afaa63).
 
-- [`document\matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L62721)
+- [`document\matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L69261)
 
   Создайте новый файл Matlab MAT.
 
   **Результат:** pointer на файл MAT или NULL, если это не удалось.  Это не простой FILE* и его не следует использовать как таковой.
 
-  **Форма вызова [`Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L62721):**
+  **Форма вызова [`Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L69261):**
 
   ```lm2
   document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
@@ -846,13 +846,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_726c9349a840d28c).
 
-- [`document\matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L63227)
+- [`document\matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L69782)
 
   Получает список переменных файла MAT.
 
   **Результат:** array имен переменных
 
-  **Форма вызова [`Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L63227):**
+  **Форма вызова [`Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L69782):**
 
   ```lm2
   document\matrix\matio\Mat_GetDir(input_mat input_n)
@@ -864,13 +864,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_7aace6b0c4141e69).
 
-- [`document\matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L62567)
+- [`document\matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L69879)
 
   Получает режим доступа к файлу данного файла MAT.
 
   **Результат:** Режим доступа к файлу MAT
 
-  **Форма вызова [`Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L62567):**
+  **Форма вызова [`Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L69879):**
 
   ```lm2
   document\matrix\matio\Mat_GetFileAccessMode(input_mat)
@@ -882,13 +882,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_628668d4fc2e7f43).
 
-- [`document\matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L62589)
+- [`document\matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L69901)
 
   Получает имя для данного файла MAT.
 
   **Результат:** MAT имя файла
 
-  **Форма вызова [`Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L62589):**
+  **Форма вызова [`Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L69901):**
 
   ```lm2
   document\matrix\matio\Mat_GetFilename(input_mat)
@@ -900,13 +900,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_c40510c58bb2f1c4).
 
-- [`document\matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L62596)
+- [`document\matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L69908)
 
   Получает заголовок для данного файла MAT.
 
   **Результат:** Заголовок MAT
 
-  **Форма вызова [`Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L62596):**
+  **Форма вызова [`Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L69908):**
 
   ```lm2
   document\matrix\matio\Mat_GetHeader(input_mat)
@@ -918,11 +918,11 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_5e27162d17a3dbe7).
 
-- [`document\matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L63375)
+- [`document\matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L69968)
 
   Библиотечная function
 
-  **Форма вызова [`Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L63375):**
+  **Форма вызова [`Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L69968):**
 
   ```lm2
   document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
@@ -934,13 +934,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_6e2028f0726b0831).
 
-- [`document\matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L62578)
+- [`document\matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L69890)
 
   Получает версию данного файла MAT.
 
   **Результат:** Версия файла MAT
 
-  **Форма вызова [`Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L62578):**
+  **Форма вызова [`Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L69890):**
 
   ```lm2
   document\matrix\matio\Mat_GetVersion(input_mat)
@@ -952,7 +952,7 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_dac68f6e93d5db8a).
 
-- [`document\matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L62555)
+- [`document\matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L69094)
 
   Выводит вспомогательную строку на стандартный вывод и завершает работу со статусом EXIT_SUCCESS (обычно 0).
 
@@ -965,7 +965,7 @@ MAT-файл открывают, читают или записывают пер
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L62555):**
+  **Форма вызова [`Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L69094):**
 
   ```lm2
   document\matrix\matio\Mat_Help(input_helpstr)
@@ -977,11 +977,11 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_14a09d69a1866858).
 
-- [`document\matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L63303)
+- [`document\matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L69858)
 
   Закрывает систему журналирования
 
-  **Форма вызова [`Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L63303):**
+  **Форма вызова [`Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L69858):**
 
   ```lm2
   document\matrix\matio\Mat_LogClose()
@@ -993,13 +993,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_145845907154d34d).
 
-- [`document\matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L62544)
+- [`document\matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L69083)
 
   Инициализирует систему журналирования
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L62544):**
+  **Форма вызова [`Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L69083):**
 
   ```lm2
   document\matrix\matio\Mat_LogInit(input_prog_name)
@@ -1011,13 +1011,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_d8c13f6aae912530).
 
-- [`document\matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L62735)
+- [`document\matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L69244)
 
   Инициализирует систему журналирования
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L62735):**
+  **Форма вызова [`Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L69244):**
 
   ```lm2
   document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
@@ -1037,13 +1037,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_34106572540ce0cb).
 
-- [`document\matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L62750)
+- [`document\matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L69305)
 
   Открывает существующий файл Matlab MAT.
 
   **Результат:** pointer на файл MAT или NULL, если это не удалось.  Это не простой FILE* и его не следует использовать как таковой.
 
-  **Форма вызова [`Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L62750):**
+  **Форма вызова [`Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L69305):**
 
   ```lm2
   document\matrix\matio\Mat_Open(input_matname input_mode)
@@ -1055,13 +1055,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_a87a9710926dc74f).
 
-- [`document\matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L63331)
+- [`document\matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L69987)
 
   Перематывает файл Matlab MAT к первой переменной.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L63331):**
+  **Форма вызова [`Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L69987):**
 
   ```lm2
   document\matrix\matio\Mat_Rewind(input_mat)
@@ -1073,11 +1073,11 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_e4a0fd5db1f648b0).
 
-- [`document\matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L62663)
+- [`document\matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L69188)
 
   Установить parameter отладки
 
-  **Форма вызова [`Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L62663):**
+  **Форма вызова [`Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L69188):**
 
   ```lm2
   document\matrix\matio\Mat_SetDebug(input_d)
@@ -1089,11 +1089,11 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_455163f1ae540e99).
 
-- [`document\matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L62675)
+- [`document\matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L69200)
 
   io.c
 
-  **Форма вызова [`Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L62675):**
+  **Форма вызова [`Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L69200):**
 
   ```lm2
   document\matrix\matio\Mat_SetVerbose(input_verb input_s)
@@ -1105,13 +1105,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_a48212b0db5c35bb).
 
-- [`document\matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L62532)
+- [`document\matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L69166)
 
   Вычислить размер datatype MAT
 
   **Результат:** размер datatype в byte
 
-  **Форма вызова [`Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L62532):**
+  **Форма вызова [`Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L69166):**
 
   ```lm2
   document\matrix\matio\Mat_SizeOf(input_data_type)
@@ -1123,13 +1123,13 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_3ded817195ca9354).
 
-- [`document\matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L62653)
+- [`document\matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L69178)
 
   Возвращает размер class Matlab.
 
   **Результат:** Размер class
 
-  **Форма вызова [`Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L62653):**
+  **Форма вызова [`Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L69178):**
 
   ```lm2
   document\matrix\matio\Mat_SizeOfClass(input_class_type)
@@ -1168,9 +1168,9 @@ MAT-файл открывают, читают или записывают пер
 Examples:
     usage:
         int: rank
-        c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: dims
-        c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: subs
-        return: c.lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc
+        const_int_ptr: dims
+        const_int_ptr: subs
+        return: document\matrix\matio\EXTERN_int
         run:
             return: document\matrix\Mat_CalcSingleSubscript(rank dims subs)
 ```
@@ -1185,6 +1185,6 @@ Examples:
 
 Проверка ожидает нативный результат: `5`.
 
-[Пример LMX](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L54) · [Проверка LMX](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L69)
+[Пример LMX](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L55) · [Проверка LMX](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L70)
 
 Статус исполнения проверок: `NOT_RUN`.

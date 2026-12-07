@@ -4,6 +4,7 @@ C99Help_media_minimp3:
     []char: component "media:minimp3"
     []char: revision "2026-12-06"
     []char: adapterFile "audio.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/media_minimp3.lmx"
     []char: methodGuide "help/media_minimp3.md#method-capi_7e39e65659d399ff"
     Brief:
@@ -44,7 +45,7 @@ C99Help_media_minimp3:
     ---
     Examples:
         usage:
-            c.lmx_media_minimp3_readonly_uint8_t_1a2725103c: buf
+            const_uint8_t_ptr: buf
             size_t: buf_size
             return: int
             run:
@@ -58,11 +59,11 @@ C99Help_media_minimp3:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Sixteen zero bytes contain neither an ID3 tag nor a valid MPEG audio frame."
         behavior:
-            c.lmx_media_minimp3_readonly_uint8_t_1a2725103c: buf
+            const_uint8_t_ptr: buf
             size_t: buf_size
             return: int
             check:
-                c.lmx_media_minimp3_readonly_uint8_t_1a2725103c: input00_00 buf
+                const_uint8_t_ptr: input00_00 buf
                 size_t: input00_01 buf_size
                 int: actual00 C99Help_media_minimp3\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-4)

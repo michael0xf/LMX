@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/documents_libyaml.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\config](../bindings/document.lm2#L21327).
+Адаптеры: [document\config](../bindings/document.lm2#L22809).
 
 Версия: `0.2.7`.
 Записей: **53**; кандидатов вызова: **50**; scalar prototypes: **0**.

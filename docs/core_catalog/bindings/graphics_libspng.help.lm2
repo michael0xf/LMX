@@ -4,6 +4,7 @@ C99Help_graphics_libspng:
     []char: component "graphics:libspng"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/graphics_libspng.lmx"
     []char: methodGuide "help/graphics_libspng.md#method-capi_990f3d70ee3bd816"
     Brief:
@@ -49,11 +50,11 @@ C99Help_graphics_libspng:
             []char: meaning "Writable native size_t initialized to a sentinel."
     ---
     Contracts:
-        ObserveDecodedBytes :: (@c.spng_ctx: input0; int: input1; @size_t: input2; int: nativeResult; return: size_t)
+        ObserveDecodedBytes :: (@image\libspng\spng_ctx: input0; int: input1; @size_t: input2; int: nativeResult; return: size_t)
     ---
     Examples:
         usage:
-            @c.spng_ctx: ctx
+            @image\libspng\spng_ctx: ctx
             int: fmt
             @size_t: len
             return: int
@@ -73,7 +74,7 @@ C99Help_graphics_libspng:
             []char: resultType "size_t"
             []char: expected "4"
         behavior:
-            @c.spng_ctx: ctx
+            @image\libspng\spng_ctx: ctx
             int: fmt
             @size_t: len
             @C99Help_graphics_libspng\Contracts\ObserveDecodedBytes: observeDecodedBytes
@@ -81,7 +82,7 @@ C99Help_graphics_libspng:
             check:
                 throws: copy(@observeDecodedBytes\throws)
                 @C99Help_graphics_libspng\Contracts\ObserveDecodedBytes: savedDecodedBytes observeDecodedBytes
-                @c.spng_ctx: input00_00 ctx
+                @image\libspng\spng_ctx: input00_00 ctx
                 int: input00_01 fmt
                 @size_t: input00_02 len
                 int: actual00 C99Help_graphics_libspng\Examples\usage\run(input00_00 input00_01 input00_02)

@@ -2,20 +2,20 @@ include: "abi_value_bridge.h"
 include: "<stdlib.h>"
 BridgeAbiWcharRead:
     @BridgeAbi\Integer: source
-    return: c.wchar_t
+    return: wchar_t
     read:
         throws: BridgeAbiError
         []char: text source\decimal
         @: fields sys\descriptor(text)
         @char: bytes (cast: (@char) \(fields\storage))
-        c.wchar_t: value 0
+        wchar_t: value 0
         int: status c.lmx_abi_read_wchar(bytes, length(text), (@value))
         if: status != 0
             throw: BridgeAbiError(status "Integer does not fit wchar_t")
         return: value
 ---
 BridgeAbiWcharWrite:
-    c.wchar_t: value
+    wchar_t: value
     return: @BridgeAbi\Integer
     write:
         throws: BridgeAbiError

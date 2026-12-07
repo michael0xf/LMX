@@ -4,6 +4,7 @@ C99Help_science_extra_erfa:
     []char: component "science_extra:erfa"
     []char: revision "2026-12-06"
     []char: adapterFile "astro.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/science_extra_erfa.lmx"
     []char: methodGuide "help/science_extra_erfa.md#method-capi_d75e5c4f7bf302fb"
     Brief:

@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | — |
-| `num_pages` | `c.u32_t` | — |
+| `fs` | `@spiffs` | — |
+| `num_pages` | `u32_t` | — |
+
+**LMX result type:** `u32_t`.
 
 ```c
 u32_t SPIFFS_buffer_bytes_for_cache ( spiffs * fs , u32_t num_pages )
@@ -24,7 +26,7 @@ Returns number of bytes needed for the cache buffer given amount of cache pages.
 
 **Native result:** `u32_t`.
 
-**Call shape [`SPIFFS_buffer_bytes_for_cache`](../fs.lm2#L3553):**
+**Call shape [`SPIFFS_buffer_bytes_for_cache`](../fs.lm2#L4299):**
 
 ```lm2
 fs\spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
@@ -42,8 +44,10 @@ Source: [spiffs.h:811](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | — |
-| `num_descs` | `c.u32_t` | — |
+| `fs` | `@spiffs` | — |
+| `num_descs` | `u32_t` | — |
+
+**LMX result type:** `u32_t`.
 
 ```c
 u32_t SPIFFS_buffer_bytes_for_filedescs ( spiffs * fs , u32_t num_descs )
@@ -53,7 +57,7 @@ Returns number of bytes needed for the filedescriptor buffer given amount of fil
 
 **Native result:** `u32_t`.
 
-**Call shape [`SPIFFS_buffer_bytes_for_filedescs`](../fs.lm2#L3541):**
+**Call shape [`SPIFFS_buffer_bytes_for_filedescs`](../fs.lm2#L4287):**
 
 ```lm2
 fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
@@ -71,8 +75,10 @@ Source: [spiffs.h:804](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `bytes` | `c.u32_t` | number of file data bytes to map |
+| `fs` | `@spiffs` | the file system struct |
+| `bytes` | `u32_t` | number of file data bytes to map |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_bytes_to_ix_map_entries ( spiffs * fs , u32_t bytes )
@@ -83,7 +89,7 @@ Utility function to get number of spiffs_page_ix entries a map buffer must conta
 **Result:** needed number of elements in a spiffs_page_ix array needed to
 map given amount of bytes in a file
 
-**Call shape [`SPIFFS_bytes_to_ix_map_entries`](../fs.lm2#L3514):**
+**Call shape [`SPIFFS_bytes_to_ix_map_entries`](../fs.lm2#L4260):**
 
 ```lm2
 fs\spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
@@ -101,7 +107,9 @@ Source: [spiffs.h:770](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
+| `fs` | `@spiffs` | the file system struct |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_check ( spiffs * fs )
@@ -111,7 +119,7 @@ Runs a consistency check on given filesystem.
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_check`](../fs.lm2#L3625):**
+**Call shape [`SPIFFS_check`](../fs.lm2#L4325):**
 
 ```lm2
 fs\spiffs\SPIFFS_check(input_fs)
@@ -129,7 +137,7 @@ Source: [spiffs.h:601](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
+| `fs` | `@spiffs` | the file system struct |
 
 ```c
 void SPIFFS_clearerr ( spiffs * fs )
@@ -139,7 +147,7 @@ Clears last error.
 
 **Native result:** `void`.
 
-**Call shape [`SPIFFS_clearerr`](../fs.lm2#L3662):**
+**Call shape [`SPIFFS_clearerr`](../fs.lm2#L4362):**
 
 ```lm2
 fs\spiffs\SPIFFS_clearerr(input_fs)
@@ -157,8 +165,10 @@ Source: [spiffs.h:570](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `fh` | `c.spiffs_file` | the filehandle of the file to close |
+| `fs` | `@spiffs` | the file system struct |
+| `fh` | `spiffs_file` | the filehandle of the file to close |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_close ( spiffs * fs , spiffs_file fh )
@@ -168,7 +178,7 @@ Closes a filehandle. If there are pending write operations, these are finalized 
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_close`](../fs.lm2#L3276):**
+**Call shape [`SPIFFS_close`](../fs.lm2#L4022):**
 
 ```lm2
 fs\spiffs\SPIFFS_close(input_fs input_fh)
@@ -186,7 +196,9 @@ Source: [spiffs.h:531](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.spiffs_DIR` | the directory stream to close |
+| `d` | `@spiffs_DIR` | the directory stream to close |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_closedir ( spiffs_DIR * d )
@@ -196,7 +208,7 @@ Closes a directory stream
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_closedir`](../fs.lm2#L3679):**
+**Call shape [`SPIFFS_closedir`](../fs.lm2#L4379):**
 
 ```lm2
 fs\spiffs\SPIFFS_closedir(input_d)
@@ -214,9 +226,11 @@ Source: [spiffs.h:587](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | the path of the new file |
-| `mode` | `c.spiffs_mode` | ignored, for posix compliance |
+| `fs` | `@spiffs` | the file system struct |
+| `path` | `const_char_ptr` | the path of the new file |
+| `mode` | `spiffs_mode` | ignored, for posix compliance |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_creat ( spiffs * fs , const char * path , spiffs_mode mode )
@@ -226,7 +240,7 @@ Creates a new file.
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_creat`](../fs.lm2#L3162):**
+**Call shape [`SPIFFS_creat`](../fs.lm2#L3942):**
 
 ```lm2
 fs\spiffs\SPIFFS_creat(input_fs input_path input_mode)
@@ -244,8 +258,10 @@ Source: [spiffs.h:403](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `fh` | `c.spiffs_file` | the filehandle of the file to check |
+| `fs` | `@spiffs` | the file system struct |
+| `fh` | `spiffs_file` | the filehandle of the file to check |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_eof ( spiffs * fs , spiffs_file fh )
@@ -255,7 +271,7 @@ Check if EOF reached.
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_eof`](../fs.lm2#L3283):**
+**Call shape [`SPIFFS_eof`](../fs.lm2#L4029):**
 
 ```lm2
 fs\spiffs\SPIFFS_eof(input_fs input_fh)
@@ -273,7 +289,9 @@ Source: [spiffs.h:686](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
+| `fs` | `@spiffs` | the file system struct |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_errno ( spiffs * fs )
@@ -283,7 +301,7 @@ Returns last error of last file operation.
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_errno`](../fs.lm2#L3631):**
+**Call shape [`SPIFFS_errno`](../fs.lm2#L4331):**
 
 ```lm2
 fs\spiffs\SPIFFS_errno(input_fs)
@@ -301,8 +319,10 @@ Source: [spiffs.h:564](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `fh` | `c.spiffs_file` | the filehandle of the file to flush |
+| `fs` | `@spiffs` | the file system struct |
+| `fh` | `spiffs_file` | the filehandle of the file to flush |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_fflush ( spiffs * fs , spiffs_file fh )
@@ -312,7 +332,7 @@ Flushes all pending write operations from cache for given file
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_fflush`](../fs.lm2#L3290):**
+**Call shape [`SPIFFS_fflush`](../fs.lm2#L4036):**
 
 ```lm2
 fs\spiffs\SPIFFS_fflush(input_fs input_fh)
@@ -330,7 +350,9 @@ Source: [spiffs.h:524](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
+| `fs` | `@spiffs` | the file system struct |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_format ( spiffs * fs )
@@ -347,7 +369,7 @@ SPIFFS_unmount first.
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_format`](../fs.lm2#L3637):**
+**Call shape [`SPIFFS_format`](../fs.lm2#L4337):**
 
 ```lm2
 fs\spiffs\SPIFFS_format(input_fs)
@@ -365,8 +387,10 @@ Source: [spiffs.h:621](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `fh` | `c.spiffs_file` | the filehandle of the file to remove |
+| `fs` | `@spiffs` | the file system struct |
+| `fh` | `spiffs_file` | the filehandle of the file to remove |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_fremove ( spiffs * fs , spiffs_file fh )
@@ -376,7 +400,7 @@ Removes a file by filehandle
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_fremove`](../fs.lm2#L3297):**
+**Call shape [`SPIFFS_fremove`](../fs.lm2#L4043):**
 
 ```lm2
 fs\spiffs\SPIFFS_fremove(input_fs input_fh)
@@ -394,9 +418,11 @@ Source: [spiffs.h:492](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `fh` | `c.spiffs_file` | the filehandle of the file to stat |
-| `s` | `@c.spiffs_stat` | the stat struct to populate |
+| `fs` | `@spiffs` | the file system struct |
+| `fh` | `spiffs_file` | the filehandle of the file to stat |
+| `s` | `@spiffs_stat` | the stat struct to populate |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_fstat ( spiffs * fs , spiffs_file fh , spiffs_stat * s )
@@ -406,7 +432,7 @@ Gets file status by filehandle
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_fstat`](../fs.lm2#L3464):**
+**Call shape [`SPIFFS_fstat`](../fs.lm2#L4159):**
 
 ```lm2
 fs\spiffs\SPIFFS_fstat(input_fs input_fh input_s)
@@ -424,9 +450,11 @@ Source: [spiffs.h:516](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `fh` | `c.spiffs_file` | the filehandle of the file to truncate |
-| `new_size` | `c.u32_t` | the new size, must be less than existing file size |
+| `fs` | `@spiffs` | the file system struct |
+| `fh` | `spiffs_file` | the filehandle of the file to truncate |
+| `new_size` | `u32_t` | the new size, must be less than existing file size |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_ftruncate ( spiffs * fs , spiffs_file fh , u32_t new_size )
@@ -436,7 +464,7 @@ Truncates a file at given size
 
 **Result:** 0 on success, error code otherwise
 
-**Call shape [`SPIFFS_ftruncate`](../fs.lm2#L3365):**
+**Call shape [`SPIFFS_ftruncate`](../fs.lm2#L4195):**
 
 ```lm2
 fs\spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
@@ -454,9 +482,11 @@ Source: [spiffs.h:499](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `fh` | `c.spiffs_file` | file handle of the file |
-| `meta` | `c.lmx_storage_extra_spiffs_readonly_void_4ea8a15844` | new metadata. must be SPIFFS_OBJ_META_LEN bytes long. |
+| `fs` | `@spiffs` | the file system struct |
+| `fh` | `spiffs_file` | file handle of the file |
+| `meta` | `const_void_ptr` | new metadata. must be SPIFFS_OBJ_META_LEN bytes long. |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_fupdate_meta ( spiffs * fs , spiffs_file fh , const void * meta )
@@ -466,7 +496,7 @@ Updates file's metadata
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_fupdate_meta`](../fs.lm2#L3329):**
+**Call shape [`SPIFFS_fupdate_meta`](../fs.lm2#L4091):**
 
 ```lm2
 fs\spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
@@ -484,8 +514,10 @@ Source: [spiffs.h:555](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `size` | `c.u32_t` | amount of bytes that should be freed |
+| `fs` | `@spiffs` | the file system struct |
+| `size` | `u32_t` | amount of bytes that should be freed |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_gc ( spiffs * fs , u32_t size )
@@ -501,7 +533,7 @@ Use with care.
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_gc`](../fs.lm2#L3568):**
+**Call shape [`SPIFFS_gc`](../fs.lm2#L4314):**
 
 ```lm2
 fs\spiffs\SPIFFS_gc(input_fs input_size)
@@ -519,8 +551,10 @@ Source: [spiffs.h:667](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `max_free_pages` | `c.u16_t` | maximum number allowed free pages in block |
+| `fs` | `@spiffs` | the file system struct |
+| `max_free_pages` | `u16_t` | maximum number allowed free pages in block |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_gc_quick ( spiffs * fs , u16_t max_free_pages )
@@ -543,7 +577,7 @@ or other error.
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_gc_quick`](../fs.lm2#L3499):**
+**Call shape [`SPIFFS_gc_quick`](../fs.lm2#L4245):**
 
 ```lm2
 fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
@@ -561,9 +595,11 @@ Source: [spiffs.h:642](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `total` | `@c.u32_t` | total number of bytes in filesystem |
-| `used` | `@c.u32_t` | used number of bytes in filesystem |
+| `fs` | `@spiffs` | the file system struct |
+| `total` | `@u32_t` | total number of bytes in filesystem |
+| `used` | `@u32_t` | used number of bytes in filesystem |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_info ( spiffs * fs , u32_t * total , u32_t * used )
@@ -573,7 +609,7 @@ Returns number of total bytes available and number of used bytes. This is an est
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_info`](../fs.lm2#L3614):**
+**Call shape [`SPIFFS_info`](../fs.lm2#L4009):**
 
 ```lm2
 fs\spiffs\SPIFFS_info(input_fs input_total input_used)
@@ -591,12 +627,14 @@ Source: [spiffs.h:607](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `fh` | `c.spiffs_file` | the file handle of the file to map |
-| `map` | `@c.spiffs_ix_map` | a spiffs_ix_map struct, describing the index map |
-| `offset` | `c.u32_t` | absolute file offset where to start the index map |
-| `len` | `c.u32_t` | length of the mapping in actual file bytes |
-| `map_buf` | `@c.spiffs_page_ix` | the array buffer for the look up data - number of required elements in the array can be derived from function SPIFFS_bytes_to_ix_map_entries given the length |
+| `fs` | `@spiffs` | the file system struct |
+| `fh` | `spiffs_file` | the file handle of the file to map |
+| `map` | `@spiffs_ix_map` | a spiffs_ix_map struct, describing the index map |
+| `offset` | `u32_t` | absolute file offset where to start the index map |
+| `len` | `u32_t` | length of the mapping in actual file bytes |
+| `map_buf` | `@spiffs_page_ix` | the array buffer for the look up data - number of required elements in the array can be derived from function SPIFFS_bytes_to_ix_map_entries given the length |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_ix_map ( spiffs * fs , spiffs_file fh , spiffs_ix_map * map , u32_t offset , u32_t len , spiffs_page_ix * map_buf )
@@ -606,7 +644,7 @@ Maps the first level index lookup to a given memory map. This will make reading 
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_ix_map`](../fs.lm2#L3449):**
+**Call shape [`SPIFFS_ix_map`](../fs.lm2#L4144):**
 
 ```lm2
 fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
@@ -624,8 +662,10 @@ Source: [spiffs.h:718](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `map_page_ix_entries` | `c.u32_t` | number of entries in a spiffs_page_ix array |
+| `fs` | `@spiffs` | the file system struct |
+| `map_page_ix_entries` | `u32_t` | number of entries in a spiffs_page_ix array |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_ix_map_entries_to_bytes ( spiffs * fs , u32_t map_page_ix_entries )
@@ -636,7 +676,7 @@ Utility function to amount of file data bytes that can be mapped when mapping a 
 **Result:** amount of file data in bytes that can be mapped given a map
 buffer having given amount of spiffs_page_ix entries
 
-**Call shape [`SPIFFS_ix_map_entries_to_bytes`](../fs.lm2#L3529):**
+**Call shape [`SPIFFS_ix_map_entries_to_bytes`](../fs.lm2#L4275):**
 
 ```lm2
 fs\spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
@@ -654,9 +694,11 @@ Source: [spiffs.h:781](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `fh` | `c.spiffs_file` | the mapped file handle of the file to remap |
-| `offs` | `c.u32_t` | — |
+| `fs` | `@spiffs` | the file system struct |
+| `fh` | `spiffs_file` | the mapped file handle of the file to remap |
+| `offs` | `u32_t` | — |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_ix_remap ( spiffs * fs , spiffs_file fh , u32_t offs )
@@ -666,7 +708,7 @@ Moves the offset for the index map given in function SPIFFS_ix_map. Parts or all
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_ix_remap`](../fs.lm2#L3380):**
+**Call shape [`SPIFFS_ix_remap`](../fs.lm2#L4210):**
 
 ```lm2
 fs\spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
@@ -684,8 +726,10 @@ Source: [spiffs.h:761](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `fh` | `c.spiffs_file` | the file handle of the file to unmap |
+| `fs` | `@spiffs` | the file system struct |
+| `fh` | `spiffs_file` | the file handle of the file to unmap |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_ix_unmap ( spiffs * fs , spiffs_file fh )
@@ -695,7 +739,7 @@ Unmaps the index lookup from this filehandle. All future readings will proceed a
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_ix_unmap`](../fs.lm2#L3307):**
+**Call shape [`SPIFFS_ix_unmap`](../fs.lm2#L4053):**
 
 ```lm2
 fs\spiffs\SPIFFS_ix_unmap(input_fs input_fh)
@@ -713,10 +757,12 @@ Source: [spiffs.h:748](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `fh` | `c.spiffs_file` | the filehandle |
-| `offs` | `c.s32_t` | how much/where to move the offset |
+| `fs` | `@spiffs` | the file system struct |
+| `fh` | `spiffs_file` | the filehandle |
+| `offs` | `s32_t` | how much/where to move the offset |
 | `whence` | `int` | if SPIFFS_SEEK_SET, the file offset shall be set to offset bytes if SPIFFS_SEEK_CUR, the file offset shall be set to its current location plus offset if SPIFFS_SEEK_END, the file offset shall be set to the size of the file plus offse, which should be negative |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_lseek ( spiffs * fs , spiffs_file fh , s32_t offs , int whence )
@@ -726,7 +772,7 @@ Moves the read/write file offset. Resulting offset is returned or negative if er
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_lseek`](../fs.lm2#L3349):**
+**Call shape [`SPIFFS_lseek`](../fs.lm2#L4179):**
 
 ```lm2
 fs\spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
@@ -744,14 +790,16 @@ Source: [spiffs.h:473](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `config` | `@c.spiffs_config` | the physical and logical configuration of the file system |
-| `work` | `@c.u8_t` | a memory work buffer comprising 2*config->log_page_size bytes used throughout all file system operations |
-| `fd_space` | `@c.u8_t` | memory for file descriptors |
-| `fd_space_size` | `c.u32_t` | memory size of file descriptors |
+| `fs` | `@spiffs` | the file system struct |
+| `config` | `@spiffs_config` | the physical and logical configuration of the file system |
+| `work` | `@u8_t` | a memory work buffer comprising 2*config->log_page_size bytes used throughout all file system operations |
+| `fd_space` | `@u8_t` | memory for file descriptors |
+| `fd_space_size` | `u32_t` | memory size of file descriptors |
 | `cache` | `@` | memory for cache, may be null |
-| `cache_size` | `c.u32_t` | memory size of cache |
-| `check_cb_f` | `c.spiffs_check_callback` | callback function for reporting during consistency checks |
+| `cache_size` | `u32_t` | memory size of cache |
+| `check_cb_f` | `spiffs_check_callback` | callback function for reporting during consistency checks |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_mount ( spiffs * fs , spiffs_config * config , u8_t * work , u8_t * fd_space , u32_t fd_space_size , void * cache , u32_t cache_size , spiffs_check_callback check_cb_f )
@@ -761,7 +809,7 @@ Initializes the file system dynamic parameters and mounts the filesystem. If SPI
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_mount`](../fs.lm2#L3596):**
+**Call shape [`SPIFFS_mount`](../fs.lm2#L3970):**
 
 ```lm2
 fs\spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_space_size input_cache input_cache_size input_check_cb_f)
@@ -779,7 +827,9 @@ Source: [spiffs.h:376](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
+| `fs` | `@spiffs` | the file system struct |
+
+**LMX result type:** `u8_t`.
 
 ```c
 u8_t SPIFFS_mounted ( spiffs * fs )
@@ -789,7 +839,7 @@ Returns nonzero if spiffs is mounted, or zero if unmounted.
 
 **Native result:** `u8_t`.
 
-**Call shape [`SPIFFS_mounted`](../fs.lm2#L3653):**
+**Call shape [`SPIFFS_mounted`](../fs.lm2#L4353):**
 
 ```lm2
 fs\spiffs\SPIFFS_mounted(input_fs)
@@ -807,10 +857,12 @@ Source: [spiffs.h:636](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | the path of the new file |
-| `flags` | `c.spiffs_flags` | the flags for the open command, can be combinations of SPIFFS_O_APPEND, SPIFFS_O_TRUNC, SPIFFS_O_CREAT, SPIFFS_O_RDONLY, SPIFFS_O_WRONLY, SPIFFS_O_RDWR, SPIFFS_O_DIRECT, SPIFFS_O_EXCL |
-| `mode` | `c.spiffs_mode` | ignored, for posix compliance |
+| `fs` | `@spiffs` | the file system struct |
+| `path` | `const_char_ptr` | the path of the new file |
+| `flags` | `spiffs_flags` | the flags for the open command, can be combinations of SPIFFS_O_APPEND, SPIFFS_O_TRUNC, SPIFFS_O_CREAT, SPIFFS_O_RDONLY, SPIFFS_O_WRONLY, SPIFFS_O_RDWR, SPIFFS_O_DIRECT, SPIFFS_O_EXCL |
+| `mode` | `spiffs_mode` | ignored, for posix compliance |
+
+**LMX result type:** `spiffs_file`.
 
 ```c
 spiffs_file SPIFFS_open ( spiffs * fs , const char * path , spiffs_flags flags , spiffs_mode mode )
@@ -820,7 +872,7 @@ Opens/creates a file.
 
 **Native result:** `spiffs_file`.
 
-**Call shape [`SPIFFS_open`](../fs.lm2#L3227):**
+**Call shape [`SPIFFS_open`](../fs.lm2#L3927):**
 
 ```lm2
 fs\spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
@@ -838,10 +890,12 @@ Source: [spiffs.h:411](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `e` | `c.lmx_storage_extra_spiffs_struct_spiffs_dirent_c962c16e26` | the dir entry to the file |
-| `flags` | `c.spiffs_flags` | the flags for the open command, can be combinations of SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT will have no effect in this case. |
-| `mode` | `c.spiffs_mode` | ignored, for posix compliance |
+| `fs` | `@spiffs` | the file system struct |
+| `e` | `@struct_spiffs_dirent` | the dir entry to the file |
+| `flags` | `spiffs_flags` | the flags for the open command, can be combinations of SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT will have no effect in this case. |
+| `mode` | `spiffs_mode` | ignored, for posix compliance |
+
+**LMX result type:** `spiffs_file`.
 
 ```c
 spiffs_file SPIFFS_open_by_dirent ( spiffs * fs , struct spiffs_dirent * e , spiffs_flags flags , spiffs_mode mode )
@@ -851,7 +905,7 @@ Opens a file by given dir entry. Optimization purposes, when traversing a file s
 
 **Native result:** `spiffs_file`.
 
-**Call shape [`SPIFFS_open_by_dirent`](../fs.lm2#L3263):**
+**Call shape [`SPIFFS_open_by_dirent`](../fs.lm2#L3991):**
 
 ```lm2
 fs\spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
@@ -869,10 +923,12 @@ Source: [spiffs.h:422](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `page_ix` | `c.spiffs_page_ix` | the page index |
-| `flags` | `c.spiffs_flags` | the flags for the open command, can be combinations of SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT will have no effect in this case. |
-| `mode` | `c.spiffs_mode` | ignored, for posix compliance |
+| `fs` | `@spiffs` | the file system struct |
+| `page_ix` | `spiffs_page_ix` | the page index |
+| `flags` | `spiffs_flags` | the flags for the open command, can be combinations of SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT will have no effect in this case. |
+| `mode` | `spiffs_mode` | ignored, for posix compliance |
+
+**LMX result type:** `spiffs_file`.
 
 ```c
 spiffs_file SPIFFS_open_by_page ( spiffs * fs , spiffs_page_ix page_ix , spiffs_flags flags , spiffs_mode mode )
@@ -882,7 +938,7 @@ Opens a file by given page index. Optimization purposes, opens a file by directl
 
 **Native result:** `spiffs_file`.
 
-**Call shape [`SPIFFS_open_by_page`](../fs.lm2#L3484):**
+**Call shape [`SPIFFS_open_by_page`](../fs.lm2#L4230):**
 
 ```lm2
 fs\spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
@@ -900,9 +956,11 @@ Source: [spiffs.h:437](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `name` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | the name of the directory |
-| `d` | `@c.spiffs_DIR` | pointer the directory stream to be populated |
+| `fs` | `@spiffs` | the file system struct |
+| `name` | `const_char_ptr` | the name of the directory |
+| `d` | `@spiffs_DIR` | pointer the directory stream to be populated |
+
+**LMX result type:** `@spiffs_DIR`.
 
 ```c
 spiffs_DIR * SPIFFS_opendir ( spiffs * fs , const char * name , spiffs_DIR * d )
@@ -912,7 +970,7 @@ Opens a directory stream corresponding to the given name. The stream is position
 
 **Native result:** `spiffs_DIR *`.
 
-**Call shape [`SPIFFS_opendir`](../fs.lm2#L3179):**
+**Call shape [`SPIFFS_opendir`](../fs.lm2#L3894):**
 
 ```lm2
 fs\spiffs\SPIFFS_opendir(input_fs input_name input_d)
@@ -930,7 +988,9 @@ Source: [spiffs.h:576](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@c.spiffs_config` | essential parts of the physical and logical configuration of the file system. |
+| `config` | `@spiffs_config` | essential parts of the physical and logical configuration of the file system. |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_probe_fs ( spiffs_config * config )
@@ -962,7 +1022,7 @@ SPIFFS_errno.
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_probe_fs`](../fs.lm2#L3691):**
+**Call shape [`SPIFFS_probe_fs`](../fs.lm2#L4391):**
 
 ```lm2
 fs\spiffs\SPIFFS_probe_fs(input_config)
@@ -980,10 +1040,12 @@ Source: [spiffs.h:343](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `fh` | `c.spiffs_file` | the filehandle |
+| `fs` | `@spiffs` | the file system struct |
+| `fh` | `spiffs_file` | the filehandle |
 | `buf` | `@` | where to put read data |
-| `len` | `c.s32_t` | how much to read |
+| `len` | `s32_t` | how much to read |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_read ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
@@ -993,7 +1055,7 @@ Reads from given filehandle.
 
 **Result:** number of bytes read, or -1 if error
 
-**Call shape [`SPIFFS_read`](../fs.lm2#L3414):**
+**Call shape [`SPIFFS_read`](../fs.lm2#L4109):**
 
 ```lm2
 fs\spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
@@ -1011,8 +1073,10 @@ Source: [spiffs.h:453](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.spiffs_DIR` | pointer to the directory stream |
-| `e` | `c.lmx_storage_extra_spiffs_struct_spiffs_dirent_c962c16e26` | the dirent struct to be populated |
+| `d` | `@spiffs_DIR` | pointer to the directory stream |
+| `e` | `@struct_spiffs_dirent` | the dirent struct to be populated |
+
+**LMX result type:** `@struct_spiffs_dirent`.
 
 ```c
 struct spiffs_dirent * SPIFFS_readdir ( spiffs_DIR * d , struct spiffs_dirent * e )
@@ -1022,7 +1086,7 @@ Reads a directory into given spifs_dirent struct.
 
 **Result:** null if error or end of stream, else given dirent is returned
 
-**Call shape [`SPIFFS_readdir`](../fs.lm2#L3134):**
+**Call shape [`SPIFFS_readdir`](../fs.lm2#L3834):**
 
 ```lm2
 fs\spiffs\SPIFFS_readdir(input_d input_e)
@@ -1040,8 +1104,10 @@ Source: [spiffs.h:593](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | the path of the file to remove |
+| `fs` | `@spiffs` | the file system struct |
+| `path` | `const_char_ptr` | the path of the file to remove |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_remove ( spiffs * fs , const char * path )
@@ -1051,7 +1117,7 @@ Removes a file by path
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_remove`](../fs.lm2#L3147):**
+**Call shape [`SPIFFS_remove`](../fs.lm2#L3847):**
 
 ```lm2
 fs\spiffs\SPIFFS_remove(input_fs input_path)
@@ -1069,9 +1135,11 @@ Source: [spiffs.h:485](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `old` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | path of file to rename |
-| `newPath` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | new path of file |
+| `fs` | `@spiffs` | the file system struct |
+| `old` | `const_char_ptr` | path of file to rename |
+| `newPath` | `const_char_ptr` | new path of file |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_rename ( spiffs * fs , const char * old , const char * newPath )
@@ -1081,7 +1149,7 @@ Renames a file
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_rename`](../fs.lm2#L3242):**
+**Call shape [`SPIFFS_rename`](../fs.lm2#L3862):**
 
 ```lm2
 fs\spiffs\SPIFFS_rename(input_fs input_old input_newPath)
@@ -1099,8 +1167,10 @@ Source: [spiffs.h:538](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `cb_func` | `c.spiffs_file_callback` | the callback on file operations |
+| `fs` | `@spiffs` | the file system struct |
+| `cb_func` | `spiffs_file_callback` | the callback on file operations |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_set_file_callback_func ( spiffs * fs , spiffs_file_callback cb_func )
@@ -1110,7 +1180,7 @@ Registers a callback function that keeps track on operations on file headers. Do
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_set_file_callback_func`](../fs.lm2#L3396):**
+**Call shape [`SPIFFS_set_file_callback_func`](../fs.lm2#L4076):**
 
 ```lm2
 fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
@@ -1128,9 +1198,11 @@ Source: [spiffs.h:700](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | the path of the file to stat |
-| `s` | `@c.spiffs_stat` | the stat struct to populate |
+| `fs` | `@spiffs` | the file system struct |
+| `path` | `const_char_ptr` | the path of the file to stat |
+| `s` | `@spiffs_stat` | the stat struct to populate |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_stat ( spiffs * fs , const char * path , spiffs_stat * s )
@@ -1140,7 +1212,7 @@ Gets file status by path
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_stat`](../fs.lm2#L3194):**
+**Call shape [`SPIFFS_stat`](../fs.lm2#L3909):**
 
 ```lm2
 fs\spiffs\SPIFFS_stat(input_fs input_path input_s)
@@ -1158,8 +1230,10 @@ Source: [spiffs.h:508](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `fh` | `c.spiffs_file` | the filehandle of the file to check |
+| `fs` | `@spiffs` | the file system struct |
+| `fh` | `spiffs_file` | the filehandle of the file to check |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_tell ( spiffs * fs , spiffs_file fh )
@@ -1169,7 +1243,7 @@ Get position in file.
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_tell`](../fs.lm2#L3314):**
+**Call shape [`SPIFFS_tell`](../fs.lm2#L4060):**
 
 ```lm2
 fs\spiffs\SPIFFS_tell(input_fs input_fh)
@@ -1187,7 +1261,7 @@ Source: [spiffs.h:693](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
+| `fs` | `@spiffs` | the file system struct |
 
 ```c
 void SPIFFS_unmount ( spiffs * fs )
@@ -1197,7 +1271,7 @@ Unmounts the file system. All file handles will be flushed of any cached writes 
 
 **Native result:** `void`.
 
-**Call shape [`SPIFFS_unmount`](../fs.lm2#L3668):**
+**Call shape [`SPIFFS_unmount`](../fs.lm2#L4368):**
 
 ```lm2
 fs\spiffs\SPIFFS_unmount(input_fs)
@@ -1215,9 +1289,11 @@ Source: [spiffs.h:396](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `name` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | — |
-| `meta` | `c.lmx_storage_extra_spiffs_readonly_void_4ea8a15844` | new metadata. must be SPIFFS_OBJ_META_LEN bytes long. |
+| `fs` | `@spiffs` | the file system struct |
+| `name` | `const_char_ptr` | — |
+| `meta` | `const_void_ptr` | new metadata. must be SPIFFS_OBJ_META_LEN bytes long. |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_update_meta ( spiffs * fs , const char * name , const void * meta )
@@ -1227,7 +1303,7 @@ Updates file's metadata
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_update_meta`](../fs.lm2#L3209):**
+**Call shape [`SPIFFS_update_meta`](../fs.lm2#L3877):**
 
 ```lm2
 fs\spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
@@ -1245,7 +1321,9 @@ Source: [spiffs.h:547](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
+| `fs` | `@spiffs` | the file system struct |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_vis ( spiffs * fs )
@@ -1255,7 +1333,7 @@ Prints out a visualization of the filesystem.
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_vis`](../fs.lm2#L3643):**
+**Call shape [`SPIFFS_vis`](../fs.lm2#L4343):**
 
 ```lm2
 fs\spiffs\SPIFFS_vis(input_fs)
@@ -1273,10 +1351,12 @@ Source: [spiffs.h:796](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `@c.spiffs` | the file system struct |
-| `fh` | `c.spiffs_file` | the filehandle |
+| `fs` | `@spiffs` | the file system struct |
+| `fh` | `spiffs_file` | the filehandle |
 | `buf` | `@` | the data to write |
-| `len` | `c.s32_t` | how much to write |
+| `len` | `s32_t` | how much to write |
+
+**LMX result type:** `s32_t`.
 
 ```c
 s32_t SPIFFS_write ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
@@ -1286,7 +1366,7 @@ Writes to given filehandle.
 
 **Result:** number of bytes written, or -1 if error
 
-**Call shape [`SPIFFS_write`](../fs.lm2#L3424):**
+**Call shape [`SPIFFS_write`](../fs.lm2#L4119):**
 
 ```lm2
 fs\spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)

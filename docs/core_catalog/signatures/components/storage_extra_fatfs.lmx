@@ -23,98 +23,98 @@ C99SignatureData_storage_extra_fatfs:
 
 C99Signatures_storage_extra_fatfs:
     Facades:
-        f_chdir :: fs\fatfs\c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f\path_to_c_FRESULT
-        f_chdrive :: fs\fatfs\c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f\path_to_c_FRESULT
-        f_chmod :: fs\fatfs\mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_c_BYTE_c_BYTE\path_attr_mask_to_c_FRESULT
-        f_close :: fs\fatfs\ref_c_FIL\fp_to_c_FRESULT
-        f_closedir :: fs\fatfs\ref_c_DIR\dp_to_c_FRESULT
-        f_expand :: fs\fatfs\mixed_ref_c_FIL_c_FSIZE_t_c_BYTE\fp_fsz_opt_to_c_FRESULT
-        f_fdisk :: fs\fatfs\mixed_c_BYTE_c_lmx_storage_extra_fatfs_readonly_LBA_t_25fcf6a087_ref_\pdrv_ptbl_work_to_c_FRESULT
-        f_findfirst :: fs\fatfs\mixed_ref_c_DIR_ref_c_FILINFO_c_lmx_storage_extra_fatfs_readonly_TCH_ef702c37b448\dp_fno_path_pattern_to_c_FRESULT
-        f_findnext :: fs\fatfs\mixed_ref_c_DIR_ref_c_FILINFO\dp_fno_to_c_FRESULT
-        f_forward :: fs\fatfs\mixed_ref_c_FIL_c_lmx_storage_extra_fatfs_UINT_readonly_BYTE_UINT_28_d6cb6157de01\fp_func_btf_bf_to_c_FRESULT
-        f_getcwd :: fs\fatfs\mixed_ref_c_TCHAR_c_UINT\buff_len_to_c_FRESULT
-        f_getfree :: fs\fatfs\mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_ref_c_DWORD_ref_ref_c_FATFS\path_nclst_fatfs_to_c_FRESULT
-        f_getlabel :: fs\fatfs\mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_ref_c_TCHAR_ref_c_DWORD\path_label_vsn_to_c_FRESULT
-        f_gets :: fs\fatfs\mixed_ref_c_TCHAR_int_ref_c_FIL\buff_len_fp
-        f_lseek :: fs\fatfs\mixed_ref_c_FIL_c_FSIZE_t\fp_ofs_to_c_FRESULT
-        f_mkdir :: fs\fatfs\c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f\path_to_c_FRESULT
-        f_mkfs :: fs\fatfs\mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_c_lmx_stor_505cdc75a587\path_opt_work_len_to_c_FRESULT
-        f_mount :: fs\fatfs\mixed_ref_c_FATFS_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_c_BYTE\fs_path_opt_to_c_FRESULT
-        f_open :: fs\fatfs\mixed_ref_c_FIL_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_c_BYTE\fp_path_mode_to_c_FRESULT
-        f_opendir :: fs\fatfs\mixed_ref_c_DIR_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f\dp_path_to_c_FRESULT
-        f_putc :: fs\fatfs\mixed_c_TCHAR_ref_c_FIL\c_fp_to_int
-        f_puts :: fs\fatfs\mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_ref_c_FIL\str_cp_to_int
-        f_read :: fs\fatfs\mixed_ref_c_FIL_ref__c_UINT_ref_c_UINT\fp_buff_btr_br_to_c_FRESULT
-        f_readdir :: fs\fatfs\mixed_ref_c_DIR_ref_c_FILINFO\dp_fno_to_c_FRESULT
-        f_rename :: fs\fatfs\c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f\path_old_path_new_to_c_FRESULT
-        f_setcp :: fs\fatfs\c_WORD\cp_to_c_FRESULT
-        f_setlabel :: fs\fatfs\c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f\label_to_c_FRESULT
-        f_stat :: fs\fatfs\mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_ref_c_FILINFO\path_fno_to_c_FRESULT
-        f_sync :: fs\fatfs\ref_c_FIL\fp_to_c_FRESULT
-        f_truncate :: fs\fatfs\ref_c_FIL\fp_to_c_FRESULT
-        f_unlink :: fs\fatfs\c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f\path_to_c_FRESULT
-        f_utime :: fs\fatfs\mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_c_lmx_stor_5e2d752a591f\path_fno_to_c_FRESULT
-        f_write :: fs\fatfs\mixed_ref_c_FIL_c_lmx_storage_extra_fatfs_readonly_void_e41798ccbd_c_UINT_ref_c_UINT\fp_buff_btw_bw_to_c_FRESULT
-        ff_memalloc :: fs\fatfs\c_UINT\msize_to_ref_
+        f_chdir :: fs\fatfs\ref_const_TCHAR\path_to_FRESULT
+        f_chdrive :: fs\fatfs\ref_const_TCHAR\path_to_FRESULT
+        f_chmod :: fs\fatfs\mixed_ref_const_TCHAR_BYTE_BYTE\path_attr_mask_to_FRESULT
+        f_close :: fs\fatfs\ref_FIL\fp_to_FRESULT
+        f_closedir :: fs\fatfs\ref_DIR\dp_to_FRESULT
+        f_expand :: fs\fatfs\mixed_ref_FIL_FSIZE_t_BYTE\fp_fsz_opt_to_FRESULT
+        f_fdisk :: fs\fatfs\mixed_BYTE_const_LBA_t_array_ref_\pdrv_ptbl_work_to_FRESULT
+        f_findfirst :: fs\fatfs\mixed_ref_DIR_ref_FILINFO_ref_const_TCHAR_ref_const_TCHAR\dp_fno_path_pattern_to_FRESULT
+        f_findnext :: fs\fatfs\mixed_ref_DIR_ref_FILINFO\dp_fno_to_FRESULT
+        f_forward :: fs\fatfs\mixed_ref_FIL_f_forward_func_callback_UINT_ref_UINT\fp_func_btf_bf_to_FRESULT
+        f_getcwd :: fs\fatfs\mixed_ref_TCHAR_UINT\buff_len_to_FRESULT
+        f_getfree :: fs\fatfs\mixed_ref_const_TCHAR_ref_DWORD_ref_ref_FATFS\path_nclst_fatfs_to_FRESULT
+        f_getlabel :: fs\fatfs\mixed_ref_const_TCHAR_ref_TCHAR_ref_DWORD\path_label_vsn_to_FRESULT
+        f_gets :: fs\fatfs\mixed_ref_TCHAR_int_ref_FIL\buff_len_fp
+        f_lseek :: fs\fatfs\mixed_ref_FIL_FSIZE_t\fp_ofs_to_FRESULT
+        f_mkdir :: fs\fatfs\ref_const_TCHAR\path_to_FRESULT
+        f_mkfs :: fs\fatfs\mixed_ref_const_TCHAR_ref_const_MKFS_PARM_ref__UINT\path_opt_work_len_to_FRESULT
+        f_mount :: fs\fatfs\mixed_ref_FATFS_ref_const_TCHAR_BYTE\fs_path_opt_to_FRESULT
+        f_open :: fs\fatfs\mixed_ref_FIL_ref_const_TCHAR_BYTE\fp_path_mode_to_FRESULT
+        f_opendir :: fs\fatfs\mixed_ref_DIR_ref_const_TCHAR\dp_path_to_FRESULT
+        f_putc :: fs\fatfs\mixed_TCHAR_ref_FIL\c_fp_to_int
+        f_puts :: fs\fatfs\mixed_ref_const_TCHAR_ref_FIL\str_cp_to_int
+        f_read :: fs\fatfs\mixed_ref_FIL_ref__UINT_ref_UINT\fp_buff_btr_br_to_FRESULT
+        f_readdir :: fs\fatfs\mixed_ref_DIR_ref_FILINFO\dp_fno_to_FRESULT
+        f_rename :: fs\fatfs\ref_const_TCHAR\path_old_path_new_to_FRESULT
+        f_setcp :: fs\fatfs\WORD_arguments\cp_to_FRESULT
+        f_setlabel :: fs\fatfs\ref_const_TCHAR\label_to_FRESULT
+        f_stat :: fs\fatfs\mixed_ref_const_TCHAR_ref_FILINFO\path_fno_to_FRESULT
+        f_sync :: fs\fatfs\ref_FIL\fp_to_FRESULT
+        f_truncate :: fs\fatfs\ref_FIL\fp_to_FRESULT
+        f_unlink :: fs\fatfs\ref_const_TCHAR\path_to_FRESULT
+        f_utime :: fs\fatfs\mixed_ref_const_TCHAR_ref_const_FILINFO\path_fno_to_FRESULT
+        f_write :: fs\fatfs\mixed_ref_FIL_const_void_ptr_UINT_ref_UINT\fp_buff_btw_bw_to_FRESULT
+        ff_memalloc :: fs\fatfs\UINT_arguments\msize_to_ref_
         ff_memfree :: fs\fatfs\ref_\mblock_to_void
         ff_mutex_create :: fs\fatfs\int\vol
         ff_mutex_delete :: fs\fatfs\int\vol_to_void
         ff_mutex_give :: fs\fatfs\int\vol_to_void
         ff_mutex_take :: fs\fatfs\int\vol
-        ff_oem2uni :: fs\fatfs\mixed_c_WCHAR_c_WORD\oem_cp
-        ff_uni2oem :: fs\fatfs\mixed_c_DWORD_c_WORD\uni_cp_to_c_WCHAR
-        ff_wtoupper :: fs\fatfs\c_DWORD\uni
-        get_fattime :: fs\fatfs\none\empty_to_c_DWORD
+        ff_oem2uni :: fs\fatfs\mixed_WCHAR_WORD\oem_cp
+        ff_uni2oem :: fs\fatfs\mixed_DWORD_WORD\uni_cp_to_WCHAR
+        ff_wtoupper :: fs\fatfs\DWORD_arguments\uni
+        get_fattime :: fs\fatfs\none\empty_to_DWORD
     Native:
         disk_initialize :: C99SignatureData_storage_extra_fatfs\d_6ba5f17ea5d4bb9fefcc
         disk_ioctl :: C99SignatureData_storage_extra_fatfs\d_9955bea2f527b9829673
         disk_read :: C99SignatureData_storage_extra_fatfs\d_c895fc7cb61600680c88
         disk_status :: C99SignatureData_storage_extra_fatfs\d_6ba5f17ea5d4bb9fefcc
         disk_write :: C99SignatureData_storage_extra_fatfs\d_c895fc7cb61600680c88
-        f_chdir :: fs\fatfs\c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f\path_to_c_FRESULT
-        f_chdrive :: fs\fatfs\c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f\path_to_c_FRESULT
-        f_chmod :: fs\fatfs\mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_c_BYTE_c_BYTE\path_attr_mask_to_c_FRESULT
-        f_close :: fs\fatfs\ref_c_FIL\fp_to_c_FRESULT
-        f_closedir :: fs\fatfs\ref_c_DIR\dp_to_c_FRESULT
-        f_expand :: fs\fatfs\mixed_ref_c_FIL_c_FSIZE_t_c_BYTE\fp_fsz_opt_to_c_FRESULT
-        f_fdisk :: fs\fatfs\mixed_c_BYTE_c_lmx_storage_extra_fatfs_readonly_LBA_t_25fcf6a087_ref_\pdrv_ptbl_work_to_c_FRESULT
-        f_findfirst :: fs\fatfs\mixed_ref_c_DIR_ref_c_FILINFO_c_lmx_storage_extra_fatfs_readonly_TCH_ef702c37b448\dp_fno_path_pattern_to_c_FRESULT
-        f_findnext :: fs\fatfs\mixed_ref_c_DIR_ref_c_FILINFO\dp_fno_to_c_FRESULT
-        f_forward :: fs\fatfs\mixed_ref_c_FIL_c_lmx_storage_extra_fatfs_UINT_readonly_BYTE_UINT_28_d6cb6157de01\fp_func_btf_bf_to_c_FRESULT
-        f_getcwd :: fs\fatfs\mixed_ref_c_TCHAR_c_UINT\buff_len_to_c_FRESULT
-        f_getfree :: fs\fatfs\mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_ref_c_DWORD_ref_ref_c_FATFS\path_nclst_fatfs_to_c_FRESULT
-        f_getlabel :: fs\fatfs\mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_ref_c_TCHAR_ref_c_DWORD\path_label_vsn_to_c_FRESULT
-        f_gets :: fs\fatfs\mixed_ref_c_TCHAR_int_ref_c_FIL\buff_len_fp
-        f_lseek :: fs\fatfs\mixed_ref_c_FIL_c_FSIZE_t\fp_ofs_to_c_FRESULT
-        f_mkdir :: fs\fatfs\c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f\path_to_c_FRESULT
-        f_mkfs :: fs\fatfs\mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_c_lmx_stor_505cdc75a587\path_opt_work_len_to_c_FRESULT
-        f_mount :: fs\fatfs\mixed_ref_c_FATFS_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_c_BYTE\fs_path_opt_to_c_FRESULT
-        f_open :: fs\fatfs\mixed_ref_c_FIL_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_c_BYTE\fp_path_mode_to_c_FRESULT
-        f_opendir :: fs\fatfs\mixed_ref_c_DIR_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f\dp_path_to_c_FRESULT
-        f_putc :: fs\fatfs\mixed_c_TCHAR_ref_c_FIL\c_fp_to_int
-        f_puts :: fs\fatfs\mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_ref_c_FIL\str_cp_to_int
-        f_read :: fs\fatfs\mixed_ref_c_FIL_ref__c_UINT_ref_c_UINT\fp_buff_btr_br_to_c_FRESULT
-        f_readdir :: fs\fatfs\mixed_ref_c_DIR_ref_c_FILINFO\dp_fno_to_c_FRESULT
-        f_rename :: fs\fatfs\c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f\path_old_path_new_to_c_FRESULT
-        f_setcp :: fs\fatfs\c_WORD\cp_to_c_FRESULT
-        f_setlabel :: fs\fatfs\c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f\label_to_c_FRESULT
-        f_stat :: fs\fatfs\mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_ref_c_FILINFO\path_fno_to_c_FRESULT
-        f_sync :: fs\fatfs\ref_c_FIL\fp_to_c_FRESULT
-        f_truncate :: fs\fatfs\ref_c_FIL\fp_to_c_FRESULT
-        f_unlink :: fs\fatfs\c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f\path_to_c_FRESULT
-        f_utime :: fs\fatfs\mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_c_lmx_stor_5e2d752a591f\path_fno_to_c_FRESULT
-        f_write :: fs\fatfs\mixed_ref_c_FIL_c_lmx_storage_extra_fatfs_readonly_void_e41798ccbd_c_UINT_ref_c_UINT\fp_buff_btw_bw_to_c_FRESULT
-        ff_memalloc :: fs\fatfs\c_UINT\msize_to_ref_
+        f_chdir :: fs\fatfs\ref_const_TCHAR\path_to_FRESULT
+        f_chdrive :: fs\fatfs\ref_const_TCHAR\path_to_FRESULT
+        f_chmod :: fs\fatfs\mixed_ref_const_TCHAR_BYTE_BYTE\path_attr_mask_to_FRESULT
+        f_close :: fs\fatfs\ref_FIL\fp_to_FRESULT
+        f_closedir :: fs\fatfs\ref_DIR\dp_to_FRESULT
+        f_expand :: fs\fatfs\mixed_ref_FIL_FSIZE_t_BYTE\fp_fsz_opt_to_FRESULT
+        f_fdisk :: fs\fatfs\mixed_BYTE_const_LBA_t_array_ref_\pdrv_ptbl_work_to_FRESULT
+        f_findfirst :: fs\fatfs\mixed_ref_DIR_ref_FILINFO_ref_const_TCHAR_ref_const_TCHAR\dp_fno_path_pattern_to_FRESULT
+        f_findnext :: fs\fatfs\mixed_ref_DIR_ref_FILINFO\dp_fno_to_FRESULT
+        f_forward :: fs\fatfs\mixed_ref_FIL_f_forward_func_callback_UINT_ref_UINT\fp_func_btf_bf_to_FRESULT
+        f_getcwd :: fs\fatfs\mixed_ref_TCHAR_UINT\buff_len_to_FRESULT
+        f_getfree :: fs\fatfs\mixed_ref_const_TCHAR_ref_DWORD_ref_ref_FATFS\path_nclst_fatfs_to_FRESULT
+        f_getlabel :: fs\fatfs\mixed_ref_const_TCHAR_ref_TCHAR_ref_DWORD\path_label_vsn_to_FRESULT
+        f_gets :: fs\fatfs\mixed_ref_TCHAR_int_ref_FIL\buff_len_fp
+        f_lseek :: fs\fatfs\mixed_ref_FIL_FSIZE_t\fp_ofs_to_FRESULT
+        f_mkdir :: fs\fatfs\ref_const_TCHAR\path_to_FRESULT
+        f_mkfs :: fs\fatfs\mixed_ref_const_TCHAR_ref_const_MKFS_PARM_ref__UINT\path_opt_work_len_to_FRESULT
+        f_mount :: fs\fatfs\mixed_ref_FATFS_ref_const_TCHAR_BYTE\fs_path_opt_to_FRESULT
+        f_open :: fs\fatfs\mixed_ref_FIL_ref_const_TCHAR_BYTE\fp_path_mode_to_FRESULT
+        f_opendir :: fs\fatfs\mixed_ref_DIR_ref_const_TCHAR\dp_path_to_FRESULT
+        f_putc :: fs\fatfs\mixed_TCHAR_ref_FIL\c_fp_to_int
+        f_puts :: fs\fatfs\mixed_ref_const_TCHAR_ref_FIL\str_cp_to_int
+        f_read :: fs\fatfs\mixed_ref_FIL_ref__UINT_ref_UINT\fp_buff_btr_br_to_FRESULT
+        f_readdir :: fs\fatfs\mixed_ref_DIR_ref_FILINFO\dp_fno_to_FRESULT
+        f_rename :: fs\fatfs\ref_const_TCHAR\path_old_path_new_to_FRESULT
+        f_setcp :: fs\fatfs\WORD_arguments\cp_to_FRESULT
+        f_setlabel :: fs\fatfs\ref_const_TCHAR\label_to_FRESULT
+        f_stat :: fs\fatfs\mixed_ref_const_TCHAR_ref_FILINFO\path_fno_to_FRESULT
+        f_sync :: fs\fatfs\ref_FIL\fp_to_FRESULT
+        f_truncate :: fs\fatfs\ref_FIL\fp_to_FRESULT
+        f_unlink :: fs\fatfs\ref_const_TCHAR\path_to_FRESULT
+        f_utime :: fs\fatfs\mixed_ref_const_TCHAR_ref_const_FILINFO\path_fno_to_FRESULT
+        f_write :: fs\fatfs\mixed_ref_FIL_const_void_ptr_UINT_ref_UINT\fp_buff_btw_bw_to_FRESULT
+        ff_memalloc :: fs\fatfs\UINT_arguments\msize_to_ref_
         ff_memfree :: fs\fatfs\ref_\mblock_to_void
         ff_mutex_create :: fs\fatfs\int\vol
         ff_mutex_delete :: fs\fatfs\int\vol_to_void
         ff_mutex_give :: fs\fatfs\int\vol_to_void
         ff_mutex_take :: fs\fatfs\int\vol
-        ff_oem2uni :: fs\fatfs\mixed_c_WCHAR_c_WORD\oem_cp
-        ff_uni2oem :: fs\fatfs\mixed_c_DWORD_c_WORD\uni_cp_to_c_WCHAR
-        ff_wtoupper :: fs\fatfs\c_DWORD\uni
-        get_fattime :: fs\fatfs\none\empty_to_c_DWORD
+        ff_oem2uni :: fs\fatfs\mixed_WCHAR_WORD\oem_cp
+        ff_uni2oem :: fs\fatfs\mixed_DWORD_WORD\uni_cp_to_WCHAR
+        ff_wtoupper :: fs\fatfs\DWORD_arguments\uni
+        get_fattime :: fs\fatfs\none\empty_to_DWORD
     Callbacks:
         f_forward__arg_func :: C99SignatureData_storage_extra_fatfs\d_681d569d19724c2b9b8b
 

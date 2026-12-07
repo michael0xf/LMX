@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `c.lmx_systems_lz4_readonly_LZ4F_cctx_fc696979a0` | — |
+| `cctx` | `@const_LZ4F_cctx` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_cctx_size ( const LZ4F_cctx * cctx )
@@ -21,9 +23,9 @@ LZ4FLIB_STATIC_API size_t LZ4F_cctx_size ( const LZ4F_cctx * cctx )
 
 Проверка размера context: v1.11.0+ Эти function возвращают общий объем memory, занимаемый предоставленным context.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`LZ4F_cctx_size`](../archive.lm2#L880):**
+**Форма вызова [`LZ4F_cctx_size`](../archive.lm2#L2926):**
 
 ```lm2
 archive\lz4\LZ4F_cctx_size(input_cctx)
@@ -41,10 +43,12 @@ archive\lz4\LZ4F_cctx_size(input_cctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBegin ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_preferences_t * prefsPtr )
@@ -54,7 +58,7 @@ LZ4FLIB_API size_t LZ4F_compressBegin ( LZ4F_cctx * cctx , void * dstBuffer , si
 
 **Результат:** : количество byte, записанных в dstBuffer для заголовка или error code (который можно проверить с помощью LZ4F_isError())
 
-**Форма вызова [`LZ4F_compressBegin`](../archive.lm2#L1526):**
+**Форма вызова [`LZ4F_compressBegin`](../archive.lm2#L1837):**
 
 ```lm2
 archive\lz4\LZ4F_compressBegin(input_cctx input_dstBuffer input_dstCapacity input_prefsPtr)
@@ -72,11 +76,13 @@ archive\lz4\LZ4F_compressBegin(input_cctx input_dstBuffer input_dstCapacity inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `cdict` | `c.lmx_systems_lz4_readonly_LZ4F_CDict_97cae1542b` | — |
-| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `cdict` | `@const_LZ4F_CDict` | — |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBegin_usingCDict ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_CDict * cdict , const LZ4F_preferences_t * prefsPtr )
@@ -86,7 +92,7 @@ LZ4FLIB_API size_t LZ4F_compressBegin_usingCDict ( LZ4F_cctx * cctx , void * dst
 
 **Результат:** : количество byte, записанных в dstBuffer для заголовка или error code, который можно проверить с помощью LZ4F_isError().
 
-**Форма вызова [`LZ4F_compressBegin_usingCDict`](../archive.lm2#L1466):**
+**Форма вызова [`LZ4F_compressBegin_usingCDict`](../archive.lm2#L1777):**
 
 ```lm2
 archive\lz4\LZ4F_compressBegin_usingCDict(input_cctx input_dstBuffer input_dstCapacity input_cdict input_prefsPtr)
@@ -104,12 +110,14 @@ archive\lz4\LZ4F_compressBegin_usingCDict(input_cctx input_dstBuffer input_dstCa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `dictBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBegin_usingDict ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * dictBuffer , size_t dictSize , const LZ4F_preferences_t * prefsPtr )
@@ -122,7 +130,7 @@ LZ4FLIB_API size_t LZ4F_compressBegin_usingDict ( LZ4F_cctx * cctx , void * dstB
 Словарь переваривается при каждом запуске frame для его уровня сжатия: быстрее, чем LZ4F_createCDict(), но менее тщательно на быстрых уровнях (frame могут быть немного больше, чем при использовании CDict, или меньше на уровне 2).
 Чтобы сжать несколько frame, выберите CDict.
 
-**Форма вызова [`LZ4F_compressBegin_usingDict`](../archive.lm2#L1614):**
+**Форма вызова [`LZ4F_compressBegin_usingDict`](../archive.lm2#L1754):**
 
 ```lm2
 archive\lz4\LZ4F_compressBegin_usingDict(input_cctx input_dstBuffer input_dstCapacity input_dictBuffer input_dictSize input_prefsPtr)
@@ -141,7 +149,9 @@ archive\lz4\LZ4F_compressBegin_usingDict(input_cctx input_dstBuffer input_dstCap
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `srcSize` | `size_t` | — |
-| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBound ( size_t srcSize , const LZ4F_preferences_t * prefsPtr )
@@ -165,7 +175,7 @@ prefsPtr . Это необязательно: если указан NULL, пре
 structure LZ4F_preferences_t не является обязательной: если NULL, настройки будут установлены для покрытия наихудшего сценария.
 Эта function не может дать сбой.
 
-**Форма вызова [`LZ4F_compressBound`](../archive.lm2#L2293):**
+**Форма вызова [`LZ4F_compressBound`](../archive.lm2#L2680):**
 
 ```lm2
 archive\lz4\LZ4F_compressBound(input_srcSize input_prefsPtr)
@@ -183,10 +193,12 @@ archive\lz4\LZ4F_compressBound(input_srcSize input_prefsPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressEnd ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_compressOptions_t * cOptPtr )
@@ -206,7 +218,7 @@ structure LZ4F_compressOptions_t необязательна: в качестве
 dstCapacity == 0  отклонен (LZ4F_ERROR_dstCapacity_tooSmall), без изменения frame.
 После завершения или после ошибки `cctx` снова доступен для другой задачи сжатия.
 
-**Форма вызова [`LZ4F_compressEnd`](../archive.lm2#L1488):**
+**Форма вызова [`LZ4F_compressEnd`](../archive.lm2#L1799):**
 
 ```lm2
 archive\lz4\LZ4F_compressEnd(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
@@ -226,9 +238,11 @@ archive\lz4\LZ4F_compressEnd(input_cctx input_dstBuffer input_dstCapacity input_
 |---|---|---|
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcBuffer` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `preferencesPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `preferencesPtr` | `@const_LZ4F_preferences_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressFrame ( void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_preferences_t * preferencesPtr )
@@ -256,7 +270,7 @@ structure LZ4F_preferences_t не является обязательной: в�
 **Результат:** : количество byte, записанных в dstBuffer.
 или error code в случае сбоя (можно проверить с помощью LZ4F_isError())
 
-**Форма вызова [`LZ4F_compressFrame`](../archive.lm2#L1443):**
+**Форма вызова [`LZ4F_compressFrame`](../archive.lm2#L2540):**
 
 ```lm2
 archive\lz4\LZ4F_compressFrame(input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_preferencesPtr)
@@ -275,7 +289,9 @@ archive\lz4\LZ4F_compressFrame(input_dstBuffer input_dstCapacity input_srcBuffer
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `srcSize` | `size_t` | — |
-| `preferencesPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `preferencesPtr` | `@const_LZ4F_preferences_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressFrameBound ( size_t srcSize , const LZ4F_preferences_t * preferencesPtr )
@@ -283,9 +299,9 @@ LZ4FLIB_API size_t LZ4F_compressFrameBound ( size_t srcSize , const LZ4F_prefere
 
 Возвращает максимально возможный сжатый размер с помощью LZ4F_compressFrame() с учетом srcSize и предпочтений. `preferencesPtr` является необязательным. Его можно заменить на NULL, и в этом случае function примет настройки по умолчанию. Примечание: этот результат можно использовать только с LZ4F_compressFrame(). Это также может относиться к LZ4F_compressUpdate() _only if_ никакая операция сброса() никогда не выполняется.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`LZ4F_compressFrameBound`](../archive.lm2#L2269):**
+**Форма вызова [`LZ4F_compressFrameBound`](../archive.lm2#L2656):**
 
 ```lm2
 archive\lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
@@ -303,13 +319,15 @@ archive\lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `cdict` | `c.lmx_systems_lz4_readonly_LZ4F_CDict_97cae1542b` | — |
-| `preferencesPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `cdict` | `@const_LZ4F_CDict` | — |
+| `preferencesPtr` | `@const_LZ4F_preferences_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressFrame_usingCDict ( LZ4F_cctx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const LZ4F_CDict * cdict , const LZ4F_preferences_t * preferencesPtr )
@@ -331,7 +349,7 @@ Structure LZ4F_preferences_t необязательна: в качестве arg
 
 : количество byte, записанных в dstBuffer, или error code в случае сбоя (можно проверить с помощью LZ4F_isError())
 
-**Форма вызова [`LZ4F_compressFrame_usingCDict`](../archive.lm2#L1556):**
+**Форма вызова [`LZ4F_compressFrame_usingCDict`](../archive.lm2#L1696):**
 
 ```lm2
 archive\lz4\LZ4F_compressFrame_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict input_preferencesPtr)
@@ -349,12 +367,14 @@ archive\lz4\LZ4F_compressFrame_usingCDict(input_cctx input_dst input_dstCapacity
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcBuffer` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressUpdate ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_compressOptions_t * cOptPtr )
@@ -379,7 +399,7 @@ LZ4F_compressUpdate()  можно вызывать повторно, чтобы 
 : количество byte, записанных в dstBuffer. Оно может быть нулевым, что означает, что входные данные были только что буферизованы.
 или error code в случае сбоя (который можно проверить с помощью LZ4F_isError()). После ошибки frame становится недействительным и его необходимо перезапустить с помощью LZ4F_compressBegin().
 
-**Форма вызова [`LZ4F_compressUpdate`](../archive.lm2#L1584):**
+**Форма вызова [`LZ4F_compressUpdate`](../archive.lm2#L1724):**
 
 ```lm2
 archive\lz4\LZ4F_compressUpdate(input_cctx input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_cOptPtr)
@@ -397,13 +417,15 @@ archive\lz4\LZ4F_compressUpdate(input_cctx input_dstBuffer input_dstCapacity inp
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 LZ4FLIB_API int LZ4F_compressionLevel_max ( void )
 ```
 
 **Результат:** максимально допустимый уровень сжатия (на данный момент: 12)
 
-**Форма вызова [`LZ4F_compressionLevel_max`](../archive.lm2#L2312):**
+**Форма вызова [`LZ4F_compressionLevel_max`](../archive.lm2#L2699):**
 
 ```lm2
 archive\lz4\LZ4F_compressionLevel_max()
@@ -421,8 +443,10 @@ archive\lz4\LZ4F_compressionLevel_max()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `@LZ4F_CDict`.
 
 ```c
 LZ4FLIB_API LZ4F_CDict * LZ4F_createCDict ( const void * dictBuffer , size_t dictSize )
@@ -438,7 +462,7 @@ LZ4F_CDict можно создать один раз и одновременно
 
 **Результат:** : обработанный словарь для сжатия или NULL в случае неудачи.
 
-**Форма вызова [`LZ4F_createCDict`](../archive.lm2#L1229):**
+**Форма вызова [`LZ4F_createCDict`](../archive.lm2#L1616):**
 
 ```lm2
 archive\lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
@@ -456,9 +480,11 @@ archive\lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `c.LZ4F_CustomMem` | — |
-| `dictBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `customMem` | `LZ4F_CustomMem` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `@LZ4F_CDict`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_CDict * LZ4F_createCDict_advanced ( LZ4F_CustomMem customMem , const void * dictBuffer , size_t dictSize )
@@ -466,9 +492,9 @@ LZ4FLIB_STATIC_API LZ4F_CDict * LZ4F_createCDict_advanced ( LZ4F_CustomMem custo
 
 -*************************************************** Сжатие словаря ***************************************************
 
-**Native result:** `LZ4F_CDict *`.
+**Нативный результат:** `LZ4F_CDict *`.
 
-**Форма вызова [`LZ4F_createCDict_advanced`](../archive.lm2#L987):**
+**Форма вызова [`LZ4F_createCDict_advanced`](../archive.lm2#L1374):**
 
 ```lm2
 archive\lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dictSize)
@@ -486,8 +512,10 @@ archive\lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dic
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctxPtr` | `@@c.LZ4F_cctx` | — |
-| `version` | `unsigned` | — |
+| `cctxPtr` | `@@LZ4F_cctx` | — |
+| `version` | `uint` | — |
+
+**Тип результата LMX:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_createCompressionContext ( LZ4F_cctx * * cctxPtr , unsigned version )
@@ -503,9 +531,9 @@ function предоставит pointer на выделенный object LZ4F_co
 Если результат LZ4F_errorCode_t не OK_NoError, при создании context произошла ошибка.
 object может освободить свою memory с помощью LZ4F_freeCompressionContext();
 
-**Native result:** `LZ4F_errorCode_t`.
+**Нативный результат:** `LZ4F_errorCode_t`.
 
-**Форма вызова [`LZ4F_createCompressionContext`](../archive.lm2#L2169):**
+**Форма вызова [`LZ4F_createCompressionContext`](../archive.lm2#L2556):**
 
 ```lm2
 archive\lz4\LZ4F_createCompressionContext(input_cctxPtr input_version)
@@ -523,8 +551,10 @@ archive\lz4\LZ4F_createCompressionContext(input_cctxPtr input_version)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `c.LZ4F_CustomMem` | — |
-| `version` | `unsigned` | — |
+| `customMem` | `LZ4F_CustomMem` | — |
+| `version` | `uint` | — |
+
+**Тип результата LMX:** `@LZ4F_cctx`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_cctx * LZ4F_createCompressionContext_advanced ( LZ4F_CustomMem customMem , unsigned version )
@@ -532,9 +562,9 @@ LZ4FLIB_STATIC_API LZ4F_cctx * LZ4F_createCompressionContext_advanced ( LZ4F_Cus
 
 -********************************* Расширенные function сжатия *********************************
 
-**Native result:** `LZ4F_cctx *`.
+**Нативный результат:** `LZ4F_cctx *`.
 
-**Форма вызова [`LZ4F_createCompressionContext_advanced`](../archive.lm2#L1000):**
+**Форма вызова [`LZ4F_createCompressionContext_advanced`](../archive.lm2#L1387):**
 
 ```lm2
 archive\lz4\LZ4F_createCompressionContext_advanced(input_customMem input_version)
@@ -552,8 +582,10 @@ archive\lz4\LZ4F_createCompressionContext_advanced(input_customMem input_version
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctxPtr` | `@@c.LZ4F_dctx` | — |
-| `version` | `unsigned` | — |
+| `dctxPtr` | `@@LZ4F_dctx` | — |
+| `version` | `uint` | — |
+
+**Тип результата LMX:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_createDecompressionContext ( LZ4F_dctx * * dctxPtr , unsigned version )
@@ -568,7 +600,7 @@ LZ4F_createDecompressionContext() :
 
 **Результат:** : если != 0, при создании context произошла ошибка.
 
-**Форма вызова [`LZ4F_createDecompressionContext`](../archive.lm2#L2185):**
+**Форма вызова [`LZ4F_createDecompressionContext`](../archive.lm2#L2572):**
 
 ```lm2
 archive\lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
@@ -586,16 +618,18 @@ archive\lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `c.LZ4F_CustomMem` | — |
-| `version` | `unsigned` | — |
+| `customMem` | `LZ4F_CustomMem` | — |
+| `version` | `uint` | — |
+
+**Тип результата LMX:** `@LZ4F_dctx`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_dctx * LZ4F_createDecompressionContext_advanced ( LZ4F_CustomMem customMem , unsigned version )
 ```
 
-**Native result:** `LZ4F_dctx *`.
+**Нативный результат:** `LZ4F_dctx *`.
 
-**Форма вызова [`LZ4F_createDecompressionContext_advanced`](../archive.lm2#L1011):**
+**Форма вызова [`LZ4F_createDecompressionContext_advanced`](../archive.lm2#L1398):**
 
 ```lm2
 archive\lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_version)
@@ -615,15 +649,17 @@ archive\lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_versi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `c.lmx_systems_lz4_readonly_LZ4F_dctx_f8cadd6325` | — |
+| `dctx` | `@const_LZ4F_dctx` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_dctx_size ( const LZ4F_dctx * dctx )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`LZ4F_dctx_size`](../archive.lm2#L890):**
+**Форма вызова [`LZ4F_dctx_size`](../archive.lm2#L2936):**
 
 ```lm2
 archive\lz4\LZ4F_dctx_size(input_dctx)
@@ -643,12 +679,14 @@ archive\lz4\LZ4F_dctx_size(input_dctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.LZ4F_dctx` | [in] Действительный context распаковки, созданный LZ4F_createDecompressionContext(). |
+| `dctx` | `@LZ4F_dctx` | [in] Действительный context распаковки, созданный LZ4F_createDecompressionContext(). |
 | `dstBuffer` | `@` | [out] buffer назначения для распакованных byte. Может меняться между звонками. |
 | `dstSizePtr` | `@size_t` | [in,out] In: емкость `dstBuffer` в byte. Out: количество записанных byte (<= входное значение). |
-| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | [in] Исходный buffer, содержащий (больше) сжатых данных. Может указывать на середину большего buffer. |
+| `srcBuffer` | `const_void_ptr` | [in] Исходный buffer, содержащий (больше) сжатых данных. Может указывать на середину большего buffer. |
 | `srcSizePtr` | `@size_t` | [in,out] In: количество доступных byte в `srcBuffer.` Out: количество использованных byte (<= входное значение). |
-| `dOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_decompressOptions_t_07a8bd894d` | — |
+| `dOptPtr` | `@const_LZ4F_decompressOptions_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_decompress ( LZ4F_dctx * dctx , void * dstBuffer , size_t * dstSizePtr , const void * srcBuffer , size_t * srcSizePtr , const LZ4F_decompressOptions_t * dOptPtr )
@@ -705,7 +743,7 @@ pre: `dctx` — допустимое состояние, созданное LZ4F
 см.: LZ4F_getFrameInfo(), LZ4F_isError(), LZ4F_resetDecompressionContext(),
 LZ4F_createDecompressionContext(), LZ4F_freeDecompressionContext()
 
-**Форма вызова [`LZ4F_decompress`](../archive.lm2#L1697):**
+**Форма вызова [`LZ4F_decompress`](../archive.lm2#L1922):**
 
 ```lm2
 archive\lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dOptPtr)
@@ -723,14 +761,16 @@ archive\lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_sr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctxPtr` | `@c.LZ4F_dctx` | — |
+| `dctxPtr` | `@LZ4F_dctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstSizePtr` | `@size_t` | — |
-| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcBuffer` | `const_void_ptr` | — |
 | `srcSizePtr` | `@size_t` | — |
-| `dict` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `decompressOptionsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_decompressOptions_t_07a8bd894d` | — |
+| `decompressOptionsPtr` | `@const_LZ4F_decompressOptions_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_decompress_usingDict ( LZ4F_dctx * dctxPtr , void * dstBuffer , size_t * dstSizePtr , const void * srcBuffer , size_t * srcSizePtr , const void * dict , size_t dictSize , const LZ4F_decompressOptions_t * decompressOptionsPtr )
@@ -743,9 +783,9 @@ LZ4F_decompress_usingDict() :
 Dictionary используется "in place", без предварительной обработки.
 Он должен оставаться доступным на протяжении всего декодирования frame.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`LZ4F_decompress_usingDict`](../archive.lm2#L1663):**
+**Форма вызова [`LZ4F_decompress_usingDict`](../archive.lm2#L1888):**
 
 ```lm2
 archive\lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dict input_dictSize input_decompressOptionsPtr)
@@ -763,10 +803,12 @@ archive\lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSiz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_flush ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_compressOptions_t * cOptPtr )
@@ -790,7 +832,7 @@ LZ4F_compressOptions_t* не является обязательным: NULL я�
 dstCapacity == 0  отклонено (LZ4F_ERROR_dstCapacity_tooSmall), когда вывод остается без изменения frame.
 LZ4F_flush() требует наличия текущего frame.
 
-**Форма вызова [`LZ4F_flush`](../archive.lm2#L1504):**
+**Форма вызова [`LZ4F_flush`](../archive.lm2#L1815):**
 
 ```lm2
 archive\lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
@@ -808,15 +850,15 @@ archive\lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `CDict` | `@c.LZ4F_CDict` | — |
+| `CDict` | `@LZ4F_CDict` | — |
 
 ```c
 LZ4FLIB_API void LZ4F_freeCDict ( LZ4F_CDict * CDict )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LZ4F_freeCDict`](../archive.lm2#L2413):**
+**Форма вызова [`LZ4F_freeCDict`](../archive.lm2#L2800):**
 
 ```lm2
 archive\lz4\LZ4F_freeCDict(input_CDict)
@@ -836,15 +878,17 @@ archive\lz4\LZ4F_freeCDict(input_CDict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
+
+**Тип результата LMX:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeCompressionContext ( LZ4F_cctx * cctx )
 ```
 
-**Native result:** `LZ4F_errorCode_t`.
+**Нативный результат:** `LZ4F_errorCode_t`.
 
-**Форма вызова [`LZ4F_freeCompressionContext`](../archive.lm2#L2423):**
+**Форма вызова [`LZ4F_freeCompressionContext`](../archive.lm2#L2810):**
 
 ```lm2
 archive\lz4\LZ4F_freeCompressionContext(input_cctx)
@@ -864,15 +908,17 @@ archive\lz4\LZ4F_freeCompressionContext(input_cctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.LZ4F_dctx` | — |
+| `dctx` | `@LZ4F_dctx` | — |
+
+**Тип результата LMX:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeDecompressionContext ( LZ4F_dctx * dctx )
 ```
 
-**Native result:** `LZ4F_errorCode_t`.
+**Нативный результат:** `LZ4F_errorCode_t`.
 
-**Форма вызова [`LZ4F_freeDecompressionContext`](../archive.lm2#L2433):**
+**Форма вызова [`LZ4F_freeDecompressionContext`](../archive.lm2#L2820):**
 
 ```lm2
 archive\lz4\LZ4F_freeDecompressionContext(input_dctx)
@@ -892,7 +938,9 @@ archive\lz4\LZ4F_freeDecompressionContext(input_dctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blockSizeID` | `c.LZ4F_blockSizeID_t` | — |
+| `blockSizeID` | `LZ4F_blockSizeID_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_getBlockSize ( LZ4F_blockSizeID_t blockSizeID )
@@ -900,7 +948,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_getBlockSize ( LZ4F_blockSizeID_t blockSizeID )
 
 **Результат:** , в скалярном format (size_t), максимальный размер блока, связанный с @blockSizeID, или error code (можно проверить с помощью LZ4F_isError()), если @blockSizeID недействителен.
 
-**Форма вызова [`LZ4F_getBlockSize`](../archive.lm2#L848):**
+**Форма вызова [`LZ4F_getBlockSize`](../archive.lm2#L998):**
 
 ```lm2
 archive\lz4\LZ4F_getBlockSize(input_blockSizeID)
@@ -920,15 +968,17 @@ archive\lz4\LZ4F_getBlockSize(input_blockSizeID)
 |---|---|---|
 | `functionResult` | `size_t` | — |
 
+**Тип результата LMX:** `LZ4F_errorCodes`.
+
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCodes LZ4F_getErrorCode ( size_t functionResult )
 ```
 
 прежнее имя, сохранено для совместимости
 
-**Native result:** `LZ4F_errorCodes`.
+**Нативный результат:** `LZ4F_errorCodes`.
 
-**Форма вызова [`LZ4F_getErrorCode`](../archive.lm2#L2539):**
+**Форма вызова [`LZ4F_getErrorCode`](../archive.lm2#L2999):**
 
 ```lm2
 archive\lz4\LZ4F_getErrorCode(input_functionResult)
@@ -946,7 +996,9 @@ archive\lz4\LZ4F_getErrorCode(input_functionResult)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `c.LZ4F_errorCode_t` | — |
+| `code` | `LZ4F_errorCode_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 LZ4FLIB_API const char * LZ4F_getErrorName ( LZ4F_errorCode_t code )
@@ -954,9 +1006,9 @@ LZ4FLIB_API const char * LZ4F_getErrorName ( LZ4F_errorCode_t code )
 
 < возвращаемая string error code; для отладки
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`LZ4F_getErrorName`](../archive.lm2#L859):**
+**Форма вызова [`LZ4F_getErrorName`](../archive.lm2#L1039):**
 
 ```lm2
 archive\lz4\LZ4F_getErrorName(input_code)
@@ -974,10 +1026,12 @@ archive\lz4\LZ4F_getErrorName(input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.LZ4F_dctx` | — |
-| `frameInfoPtr` | `@c.LZ4F_frameInfo_t` | — |
-| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dctx` | `@LZ4F_dctx` | — |
+| `frameInfoPtr` | `@LZ4F_frameInfo_t` | — |
+| `srcBuffer` | `const_void_ptr` | — |
 | `srcSizePtr` | `@size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_getFrameInfo ( LZ4F_dctx * dctx , LZ4F_frameInfo_t * frameInfoPtr , const void * srcBuffer , size_t * srcSizePtr )
@@ -1027,7 +1081,7 @@ LZ4F_getFrameInfo() :
 : подсказка о том, сколько byte srcSize ожидает LZ4F_decompress() для следующего вызова, или error code, который можно проверить с помощью LZ4F_isError(). Примечание 1 : в случае ошибки dctx не изменяется. Операции декодирования могут возобновиться с того места, где они были остановлены.
 Примечание 2: parameter frame *копируются* в уже выделенную structure LZ4F_frameInfo_t.
 
-**Форма вызова [`LZ4F_getFrameInfo`](../archive.lm2#L1722):**
+**Форма вызова [`LZ4F_getFrameInfo`](../archive.lm2#L1862):**
 
 ```lm2
 archive\lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer input_srcSizePtr)
@@ -1045,6 +1099,8 @@ archive\lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer inpu
 
 Без аргументов.
 
+**Тип результата LMX:** `uint`.
+
 ```c
 LZ4FLIB_STATIC_API unsigned LZ4F_getMaxNbWorkers ( void )
 ```
@@ -1054,7 +1110,7 @@ v1.11.0+ (экспериментальная, см. LZ4F_preferences_t.nbWorkers
 **Результат:** : максимальное количество worker thread, которые может использовать context сжатия:
 0, когда эта библиотека скомпилирована без поддержки многопоточности (LZ4F_MULTITHREAD), в противном случае ограничение применяется к LZ4F_preferences_t.nbWorkers (1024,  или 128 в битовых системах 32).
 
-**Форма вызова [`LZ4F_getMaxNbWorkers`](../archive.lm2#L2393):**
+**Форма вызова [`LZ4F_getMaxNbWorkers`](../archive.lm2#L2780):**
 
 ```lm2
 archive\lz4\LZ4F_getMaxNbWorkers()
@@ -1072,13 +1128,15 @@ archive\lz4\LZ4F_getMaxNbWorkers()
 
 Без аргументов.
 
+**Тип результата LMX:** `uint`.
+
 ```c
 LZ4FLIB_API unsigned LZ4F_getVersion ( void )
 ```
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`LZ4F_getVersion`](../archive.lm2#L2398):**
+**Форма вызова [`LZ4F_getVersion`](../archive.lm2#L2785):**
 
 ```lm2
 archive\lz4\LZ4F_getVersion()
@@ -1098,8 +1156,10 @@ archive\lz4\LZ4F_getVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_headerSize ( const void * src , size_t srcSize )
@@ -1114,7 +1174,7 @@ LZ4F_headerSize() :
 
 : размер заголовка frame или error code, который можно проверить с помощью LZ4F_isError().
 
-**Форма вызова [`LZ4F_headerSize`](../archive.lm2#L1245):**
+**Форма вызова [`LZ4F_headerSize`](../archive.lm2#L1632):**
 
 ```lm2
 archive\lz4\LZ4F_headerSize(input_src input_srcSize)
@@ -1132,7 +1192,9 @@ archive\lz4\LZ4F_headerSize(input_src input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `c.LZ4F_errorCode_t` | — |
+| `code` | `LZ4F_errorCode_t` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 LZ4FLIB_API unsigned LZ4F_isError ( LZ4F_errorCode_t code )
@@ -1140,9 +1202,9 @@ LZ4FLIB_API unsigned LZ4F_isError ( LZ4F_errorCode_t code )
 
 < сообщает, когда результатом function является error code
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`LZ4F_isError`](../archive.lm2#L869):**
+**Форма вызова [`LZ4F_isError`](../archive.lm2#L1049):**
 
 ```lm2
 archive\lz4\LZ4F_isError(input_code)
@@ -1160,9 +1222,11 @@ archive\lz4\LZ4F_isError(input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `@c.LZ4_readFile_t` | — |
+| `lz4fRead` | `@LZ4_readFile_t` | — |
 | `buf` | `@` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_read ( LZ4_readFile_t * lz4fRead , void * buf , size_t size )
@@ -1174,7 +1238,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_read ( LZ4_readFile_t * lz4fRead , void * buf , s
 Файл, заканчивающийся внутри фрейма (усеченный), считается ошибкой (ERROR_io_read).
 После ошибки декодирования (поврежденные данные) он продолжает возвращать эту ошибку до тех пор, пока не будет выполнен обратный вызов LZ4F_seek().
 
-**Форма вызова [`LZ4F_read`](../archive.lm2#L1761):**
+**Форма вызова [`LZ4F_read`](../archive.lm2#L1984):**
 
 ```lm2
 archive\lz4\LZ4F_read(input_lz4fRead input_buf input_size)
@@ -1192,7 +1256,9 @@ archive\lz4\LZ4F_read(input_lz4fRead input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `@c.LZ4_readFile_t` | — |
+| `lz4fRead` | `@LZ4_readFile_t` | — |
+
+**Тип результата LMX:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readClose ( LZ4_readFile_t * lz4fRead )
@@ -1200,9 +1266,9 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readClose ( LZ4_readFile_t * lz4fRead )
 
 Закройте handle lz4file. `lz4f` должен использовать LZ4_readOpen для установки первым.
 
-**Native result:** `LZ4F_errorCode_t`.
+**Нативный результат:** `LZ4F_errorCode_t`.
 
-**Форма вызова [`LZ4F_readClose`](../archive.lm2#L2455):**
+**Форма вызова [`LZ4F_readClose`](../archive.lm2#L2842):**
 
 ```lm2
 archive\lz4\LZ4F_readClose(input_lz4fRead)
@@ -1220,8 +1286,10 @@ archive\lz4\LZ4F_readClose(input_lz4fRead)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `@@c.LZ4_readFile_t` | pointer для получения handle прочитанного файла. Это parameter OUT, поэтому его начальное значение игнорируется и будет перезаписано. Его значение при выходе допустимо только в том случае, если function возвращает LZ4F_OK_NoError. В случае сбоя ему присваивается значение NULL. |
-| `fp` | `@c.FILE` | FILE* расположен в начале файла LZ4 (двоичный режим). |
+| `lz4fRead` | `@@LZ4_readFile_t` | pointer для получения handle прочитанного файла. Это parameter OUT, поэтому его начальное значение игнорируется и будет перезаписано. Его значение при выходе допустимо только в том случае, если function возвращает LZ4F_OK_NoError. В случае сбоя ему присваивается значение NULL. |
+| `fp` | `@FILE` | FILE* расположен в начале файла LZ4 (двоичный режим). |
+
+**Тип результата LMX:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen ( LZ4_readFile_t * * lz4fRead , FILE * fp )
@@ -1234,7 +1302,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen ( LZ4_readFile_t * * lz4fRead 
 
 примечание: после завершения необходимо закрыть с помощью LZ4F_readClose().
 
-**Форма вызова [`LZ4F_readOpen`](../archive.lm2#L2201):**
+**Форма вызова [`LZ4F_readOpen`](../archive.lm2#L2588):**
 
 ```lm2
 archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
@@ -1252,9 +1320,11 @@ archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `@@c.LZ4_readFile_t` | — |
-| `fp` | `@c.FILE` | — |
-| `customMem` | `c.LZ4F_CustomMem` | — |
+| `lz4fRead` | `@@LZ4_readFile_t` | — |
+| `fp` | `@FILE` | — |
+| `customMem` | `LZ4F_CustomMem` | — |
+
+**Тип результата LMX:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen_advanced ( LZ4_readFile_t * * lz4fRead , FILE * fp , LZ4F_CustomMem customMem )
@@ -1262,9 +1332,9 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen_advanced ( LZ4_readFile_t * * 
 
 v1.11.0+ То же, что и LZ4F_readOpen(), со всеми выделениями, выполняемыми @customMem : handle, его buffer и context распаковки, вплоть до LZ4F_readClose().
 
-**Native result:** `LZ4F_errorCode_t`.
+**Нативный результат:** `LZ4F_errorCode_t`.
 
-**Форма вызова [`LZ4F_readOpen_advanced`](../archive.lm2#L2217):**
+**Форма вызова [`LZ4F_readOpen_advanced`](../archive.lm2#L2604):**
 
 ```lm2
 archive\lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
@@ -1282,7 +1352,7 @@ archive\lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.LZ4F_dctx` | — |
+| `dctx` | `@LZ4F_dctx` | — |
 
 ```c
 LZ4FLIB_API void LZ4F_resetDecompressionContext ( LZ4F_dctx * dctx )
@@ -1292,9 +1362,9 @@ LZ4FLIB_API void LZ4F_resetDecompressionContext ( LZ4F_dctx * dctx )
 
 ==--- Операции потоковой декомпрессии ---==
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LZ4F_resetDecompressionContext`](../archive.lm2#L2444):**
+**Форма вызова [`LZ4F_resetDecompressionContext`](../archive.lm2#L2831):**
 
 ```lm2
 archive\lz4\LZ4F_resetDecompressionContext(input_dctx)
@@ -1312,11 +1382,13 @@ archive\lz4\LZ4F_resetDecompressionContext(input_dctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.LZ4F_dctx` | — |
-| `frameInfo` | `c.lmx_systems_lz4_readonly_LZ4F_frameInfo_t_cf9edede7c` | — |
-| `decodedPos` | `c.lmx_systems_lz4_unsigned_long_long_11da1ec8e9` | — |
-| `dict` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dctx` | `@LZ4F_dctx` | — |
+| `frameInfo` | `@const_LZ4F_frameInfo_t` | — |
+| `decodedPos` | `ulonglong` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_resumeFrame ( LZ4F_dctx * dctx , const LZ4F_frameInfo_t * frameInfo , unsigned long long decodedPos , const void * dict , size_t dictSize )
@@ -1329,7 +1401,7 @@ LZ4F_resumeFrame() :
 
 **Результат:** : 0 или error code (можно проверить с помощью LZ4F_isError())
 
-**Форма вызова [`LZ4F_resumeFrame`](../archive.lm2#L1637):**
+**Форма вызова [`LZ4F_resumeFrame`](../archive.lm2#L1945):**
 
 ```lm2
 archive\lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_dict input_dictSize)
@@ -1347,9 +1419,11 @@ archive\lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `@c.LZ4_readFile_t` | — |
-| `offset` | `c.lmx_systems_lz4_long_long_e9bc290f7d` | — |
+| `lz4fRead` | `@LZ4_readFile_t` | — |
+| `offset` | `longlong` | — |
 | `origin` | `int` | — |
+
+**Тип результата LMX:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_seek ( LZ4_readFile_t * lz4fRead , long long offset , int origin )
@@ -1360,7 +1434,7 @@ v1.11.0+ Перемещает позицию чтения в декодиров�
 **Результат:** : 0 в случае успеха или error code (можно проверить с помощью LZ4F_isError()).
 Поиск за пределами декодированных данных останавливается в конце и возвращает ошибку.
 
-**Форма вызова [`LZ4F_seek`](../archive.lm2#L1742):**
+**Форма вызова [`LZ4F_seek`](../archive.lm2#L1965):**
 
 ```lm2
 archive\lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
@@ -1378,7 +1452,9 @@ archive\lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `c.lmx_systems_lz4_readonly_LZ4_readFile_t_54def92650` | — |
+| `lz4fRead` | `@const_LZ4_readFile_t` | — |
+
+**Тип результата LMX:** `ulonglong`.
 
 ```c
 LZ4FLIB_STATIC_API unsigned long long LZ4F_tell ( const LZ4_readFile_t * lz4fRead )
@@ -1388,7 +1464,7 @@ v1.11.0+
 
 **Результат:** : текущая позиция чтения в декодированных данных.
 
-**Форма вызова [`LZ4F_tell`](../archive.lm2#L902):**
+**Форма вызова [`LZ4F_tell`](../archive.lm2#L2948):**
 
 ```lm2
 archive\lz4\LZ4F_tell(input_lz4fRead)
@@ -1406,12 +1482,12 @@ archive\lz4\LZ4F_tell(input_lz4fRead)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcBuffer` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
 
 ```c
 LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompressed instead" ) LZ4FLIB_STATIC_API size_t LZ4F_uncompressedUpdate ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_compressOptions_t * cOptPtr )
@@ -1419,7 +1495,7 @@ LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompr
 
 устаревший LZ4F_compressUpdate() с опцией несжатия.
 
-**Native result:** `LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompressed instead" ) size_t`.
+**Нативный результат:** `LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompressed instead" ) size_t`.
 
 **Форма вызова `LZ4F_uncompressedUpdate`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1433,9 +1509,11 @@ LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fWrite` | `@c.LZ4_writeFile_t` | — |
-| `buf` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `lz4fWrite` | `@LZ4_writeFile_t` | — |
+| `buf` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_write ( LZ4_writeFile_t * lz4fWrite , const void * buf , size_t size )
@@ -1443,9 +1521,9 @@ LZ4FLIB_STATIC_API size_t LZ4F_write ( LZ4_writeFile_t * lz4fWrite , const void 
 
 buffer записи в lz4file. `lz4f` должен использовать LZ4F_writeOpen для установки первым. `buf` buffer записи данных. `size` Размер buffer данных записи.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`LZ4F_write`](../archive.lm2#L2052):**
+**Форма вызова [`LZ4F_write`](../archive.lm2#L2275):**
 
 ```lm2
 archive\lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
@@ -1463,7 +1541,9 @@ archive\lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fWrite` | `@c.LZ4_writeFile_t` | — |
+| `lz4fWrite` | `@LZ4_writeFile_t` | — |
+
+**Тип результата LMX:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeClose ( LZ4_writeFile_t * lz4fWrite )
@@ -1474,7 +1554,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeClose ( LZ4_writeFile_t * lz4fWrit
 **Результат:** LZ4F_OK_NoError в случае успеха или error code в случае сбоя, включая код из предыдущего LZ4F_write() : тогда frame будет неполным.
 Ресурсы освобождаются во всех случаях.
 
-**Форма вызова [`LZ4F_writeClose`](../archive.lm2#L2508):**
+**Форма вызова [`LZ4F_writeClose`](../archive.lm2#L2895):**
 
 ```lm2
 archive\lz4\LZ4F_writeClose(input_lz4fWrite)
@@ -1492,9 +1572,11 @@ archive\lz4\LZ4F_writeClose(input_lz4fWrite)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fWrite` | `@@c.LZ4_writeFile_t` | pointer для получения file handle записи. Это parameter OUT, поэтому его начальное значение игнорируется и будет перезаписано. Его значение при выходе допустимо только в том случае, если function возвращает LZ4F_OK_NoError. В случае сбоя ему присваивается значение NULL. |
-| `fp` | `@c.FILE` | FILE* расположен в начале файла LZ4 (двоичный режим). |
-| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `lz4fWrite` | `@@LZ4_writeFile_t` | pointer для получения file handle записи. Это parameter OUT, поэтому его начальное значение игнорируется и будет перезаписано. Его значение при выходе допустимо только в том случае, если function возвращает LZ4F_OK_NoError. В случае сбоя ему присваивается значение NULL. |
+| `fp` | `@FILE` | FILE* расположен в начале файла LZ4 (двоичный режим). |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+
+**Тип результата LMX:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen ( LZ4_writeFile_t * * lz4fWrite , FILE * fp , const LZ4F_preferences_t * prefsPtr )
@@ -1507,7 +1589,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen ( LZ4_writeFile_t * * lz4fWri
 
 примечание: после завершения необходимо закрыть с помощью LZ4F_writeClose().
 
-**Форма вызова [`LZ4F_writeOpen`](../archive.lm2#L2235):**
+**Форма вызова [`LZ4F_writeOpen`](../archive.lm2#L2622):**
 
 ```lm2
 archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
@@ -1525,10 +1607,12 @@ archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fWrite` | `@@c.LZ4_writeFile_t` | — |
-| `fp` | `@c.FILE` | — |
-| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
-| `customMem` | `c.LZ4F_CustomMem` | — |
+| `lz4fWrite` | `@@LZ4_writeFile_t` | — |
+| `fp` | `@FILE` | — |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+| `customMem` | `LZ4F_CustomMem` | — |
+
+**Тип результата LMX:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen_advanced ( LZ4_writeFile_t * * lz4fWrite , FILE * fp , const LZ4F_preferences_t * prefsPtr , LZ4F_CustomMem customMem )
@@ -1536,9 +1620,9 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen_advanced ( LZ4_writeFile_t * 
 
 v1.11.0+ То же, что и LZ4F_writeOpen(), со всеми выделениями, выполняемыми @customMem : handle, его buffer и context сжатия, вплоть до LZ4F_writeClose().
 
-**Native result:** `LZ4F_errorCode_t`.
+**Нативный результат:** `LZ4F_errorCode_t`.
 
-**Форма вызова [`LZ4F_writeOpen_advanced`](../archive.lm2#L2253):**
+**Форма вызова [`LZ4F_writeOpen_advanced`](../archive.lm2#L2640):**
 
 ```lm2
 archive\lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr input_customMem)
@@ -1556,8 +1640,8 @@ archive\lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `working_stream` | `@c.LZ4_streamHC_t` | — |
-| `dictionary_stream` | `c.lmx_systems_lz4_readonly_LZ4_streamHC_t_ff50910668` | — |
+| `working_stream` | `@LZ4_streamHC_t` | — |
+| `dictionary_stream` | `@const_LZ4_streamHC_t` | — |
 
 ```c
 LZ4LIB_API void LZ4_attach_HC_dictionary ( LZ4_streamHC_t * working_stream , const LZ4_streamHC_t * dictionary_stream )
@@ -1576,9 +1660,9 @@ LZ4LIB_API void LZ4_attach_HC_dictionary ( LZ4_streamHC_t * working_stream , con
 
 Словарь останется прикрепленным к рабочему stream только для текущего сеанса stream. Вызовы LZ4_resetStreamHC_fast() или LZ4_initStreamHC() удалят ассоциацию context словаря из рабочего stream. stream словаря (и исходный buffer) должен оставаться на месте/доступным/неизменным в течение всего времени существования сеанса stream.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LZ4_attach_HC_dictionary`](../archive.lm2#L1829):**
+**Форма вызова [`LZ4_attach_HC_dictionary`](../archive.lm2#L2166):**
 
 ```lm2
 archive\lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
@@ -1596,8 +1680,8 @@ archive\lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `workingStream` | `@c.LZ4_stream_t` | — |
-| `dictionaryStream` | `c.lmx_systems_lz4_readonly_LZ4_stream_t_1cb33a9f19` | — |
+| `workingStream` | `@LZ4_stream_t` | — |
+| `dictionaryStream` | `@const_LZ4_stream_t` | — |
 
 ```c
 LZ4LIB_API void LZ4_attach_dictionary ( LZ4_stream_t * workingStream , const LZ4_stream_t * dictionaryStream )
@@ -1623,9 +1707,9 @@ stream (и исходный buffer) должен оставаться на ме�
 Примечание. На стороне декомпрессии не существует эквивалентного method LZ4_attach_*(), поскольку нет затрат на инициализацию, а значит, нет необходимости распределять затраты между несколькими сеансами.
 Чтобы распаковать блоки LZ4 с использованием словаря, прикрепленного или нет, просто используйте обычный LZ4_setStreamDecode() для потоковой передачи или LZ4_decompress_safe_usingDict() без сохранения состояния для однократной декомпрессии.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LZ4_attach_dictionary`](../archive.lm2#L1955):**
+**Форма вызова [`LZ4_attach_dictionary`](../archive.lm2#L2259):**
 
 ```lm2
 archive\lz4\attach_dictionary(input_workingStream input_dictionaryStream)
@@ -1645,6 +1729,8 @@ archive\lz4\attach_dictionary(input_workingStream input_dictionaryStream)
 |---|---|---|
 | `inputSize` | `int` | максимальное поддерживаемое значение — LZ4_MAX_INPUT_SIZE. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 LZ4LIB_API int LZ4_compressBound ( int inputSize )
 ```
@@ -1661,7 +1747,7 @@ archive\lz4\compressBound(0)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 16. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`LZ4_compressBound`](../archive.lm2#L957):**
+**Форма вызова [`LZ4_compressBound`](../archive.lm2#L1344):**
 
 ```lm2
 archive\lz4\compressBound(input_inputSize)
@@ -1679,11 +1765,13 @@ archive\lz4\compressBound(input_inputSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
 | `compressionLevel` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_HC ( const char * src , char * dst , int srcSize , int dstCapacity , int compressionLevel )
@@ -1693,7 +1781,7 @@ LZ4LIB_API int LZ4_compress_HC ( const char * src , char * dst , int srcSize , i
 
 **Результат:** : количество byte, записанных в 'dst' или 0 в случае сбоя сжатия.
 
-**Форма вызова [`LZ4_compress_HC`](../archive.lm2#L1153):**
+**Форма вызова [`LZ4_compress_HC`](../archive.lm2#L1516):**
 
 ```lm2
 archive\lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
@@ -1711,19 +1799,21 @@ archive\lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `maxDstSize` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_HC_continue ( LZ4_streamHC_t * streamHCPtr , const char * src , char * dst , int srcSize , int maxDstSize )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_compress_HC_continue`](../archive.lm2#L1862):**
+**Форма вызова [`LZ4_compress_HC_continue`](../archive.lm2#L2073):**
 
 ```lm2
 archive\lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_srcSize input_maxDstSize)
@@ -1743,11 +1833,13 @@ archive\lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_src
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamHCPtr` | `@c.LZ4_streamHC_t` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSizePtr` | `@int` | — |
 | `targetDstSize` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_HC_continue_destSize ( LZ4_streamHC_t * LZ4_streamHCPtr , const char * src , char * dst , int * srcSizePtr , int targetDstSize )
@@ -1759,7 +1851,7 @@ v1.9.0+ Аналогичен LZ4_compress_HC_continue(), но будет счи�
 `srcSizePtr` : в случае успеха *srcSizePtr будет обновлено, чтобы указать, сколько byte было прочитано из `src`.
 Обратите внимание, что эта function может не использовать весь ввод.
 
-**Форма вызова [`LZ4_compress_HC_continue_destSize`](../archive.lm2#L1885):**
+**Форма вызова [`LZ4_compress_HC_continue_destSize`](../archive.lm2#L2096):**
 
 ```lm2
 archive\lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_dst input_srcSizePtr input_targetDstSize)
@@ -1778,11 +1870,13 @@ archive\lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stateHC` | `@` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSizePtr` | `@int` | — |
 | `targetDstSize` | `int` | — |
 | `compressionLevel` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_HC_destSize ( void * stateHC , const char * src , char * dst , int * srcSizePtr , int targetDstSize , int compressionLevel )
@@ -1795,7 +1889,7 @@ v1.9.0+ Будет сжимать как можно больше данных и
 **Результат:** : количество byte, записанных в 'dst' (обязательно <= targetDstSize) или 0, если сжатие не удалось.
 `srcSizePtr` : в случае успеха *srcSizePtr обновляется, чтобы указать, сколько byte было прочитано из `src`.
 
-**Форма вызова [`LZ4_compress_HC_destSize`](../archive.lm2#L1373):**
+**Форма вызова [`LZ4_compress_HC_destSize`](../archive.lm2#L2470):**
 
 ```lm2
 archive\lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSizePtr input_targetDstSize input_compressionLevel)
@@ -1814,19 +1908,21 @@ archive\lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSize
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stateHC` | `@` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `maxDstSize` | `int` | — |
 | `compressionLevel` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 LZ4LIB_API int LZ4_compress_HC_extStateHC ( void * stateHC , const char * src , char * dst , int srcSize , int maxDstSize , int compressionLevel )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_compress_HC_extStateHC`](../archive.lm2#L1299):**
+**Форма вызова [`LZ4_compress_HC_extStateHC`](../archive.lm2#L2396):**
 
 ```lm2
 archive\lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSize input_maxDstSize input_compressionLevel)
@@ -1847,11 +1943,13 @@ archive\lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSi
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
 | `compressionLevel` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_STATIC_API int LZ4_compress_HC_extStateHC_fastReset ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int compressionLevel )
@@ -1863,9 +1961,9 @@ LZ4LIB_STATIC_API int LZ4_compress_HC_extStateHC_fastReset ( void * state , cons
 
 предполагается, что состояние правильно инициализировано, и в этом случае его размер и alignment уже проверены.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_compress_HC_extStateHC_fastReset`](../archive.lm2#L1349):**
+**Форма вызова [`LZ4_compress_HC_extStateHC_fastReset`](../archive.lm2#L2446):**
 
 ```lm2
 archive\lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
@@ -1883,10 +1981,12 @@ archive\lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | максимальное поддерживаемое значение — LZ4_MAX_INPUT_SIZE. |
 | `dstCapacity` | `int` | размер buffer 'dst' (который должен быть уже выделен) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_default ( const char * src , char * dst , int srcSize , int dstCapacity )
@@ -1896,7 +1996,7 @@ LZ4LIB_API int LZ4_compress_default ( const char * src , char * dst , int srcSiz
 
 **Результат:** : количество byte, записанных в buffer 'dst' (обязательно <= dstCapacity) или 0 в случае сбоя сжатия. Примечание. Эта function защищена от сценариев переполнения buffer (никогда не записывает за пределы buffer 'dst' и не читает вне buffer 'source').
 
-**Форма вызова [`LZ4_compress_default`](../archive.lm2#L1062):**
+**Форма вызова [`LZ4_compress_default`](../archive.lm2#L1449):**
 
 ```lm2
 archive\lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity)
@@ -1914,10 +2014,12 @@ archive\lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSizePtr` | `@int` | — |
 | `targetDstSize` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_destSize ( const char * src , char * dst , int * srcSizePtr , int targetDstSize )
@@ -1939,7 +2041,7 @@ LZ4LIB_API int LZ4_compress_destSize ( const char * src , char * dst , int * src
 Если это невозможно сделать или гарантировать, принимающая function декомпрессии должна предоставить dstCapacity, который > decompressedSize, по крайней мере, на 1 byte.
 Подробности см. в https://github.com/lz4/lz4/issues/859.
 
-**Форма вызова [`LZ4_compress_destSize`](../archive.lm2#L1212):**
+**Форма вызова [`LZ4_compress_destSize`](../archive.lm2#L1599):**
 
 ```lm2
 archive\lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetDstSize)
@@ -1958,11 +2060,13 @@ archive\lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetD
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSizePtr` | `@int` | — |
 | `targetDstSize` | `int` | — |
 | `acceleration` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int LZ4_compress_destSize_extState ( void * state , const char * src , char * dst , int * srcSizePtr , int targetDstSize , int acceleration )
@@ -1970,9 +2074,9 @@ int LZ4_compress_destSize_extState ( void * state , const char * src , char * ds
 
 представлено в версии 1.10.0 То же, что и LZ4_compress_destSize(), но с использованием внешнего выделенного состояния. Также: раскрывает @acceleration
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_compress_destSize_extState`](../archive.lm2#L1394):**
+**Форма вызова [`LZ4_compress_destSize_extState`](../archive.lm2#L2491):**
 
 ```lm2
 archive\lz4\compress_destSize_extState(input_state input_src input_dst input_srcSizePtr input_targetDstSize input_acceleration)
@@ -1990,11 +2094,13 @@ archive\lz4\compress_destSize_extState(input_state input_src input_dst input_src
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
 | `acceleration` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_fast ( const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
@@ -2002,9 +2108,9 @@ LZ4LIB_API int LZ4_compress_fast ( const char * src , char * dst , int srcSize ,
 
 То же, что LZ4_compress_default(), но позволяет выбрать коэффициент "acceleration". Чем больше значение ускорения, тем быстрее алгоритм, но и меньше сжатие. Это компромисс. Его можно точно настроить, при этом каждое последующее значение обеспечивает примерно +~3% к скорости. Значение ускорения "1" такое же, как и у обычного LZ4_compress_default(). Значения <= 0 будут заменены на LZ4_ACCELERATION_DEFAULT (в настоящее время == 1, см. раздел LZ4_STATIC_LINKING_ONLY). Значения > LZ4_ACCELERATION_MAX будут заменены на LZ4_ACCELERATION_MAX (в настоящее время == 65537, см. раздел LZ4_STATIC_LINKING_ONLY).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_compress_fast`](../archive.lm2#L1132):**
+**Форма вызова [`LZ4_compress_fast`](../archive.lm2#L1495):**
 
 ```lm2
 archive\lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2022,12 +2128,14 @@ archive\lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `@c.LZ4_stream_t` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `streamPtr` | `@LZ4_stream_t` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
 | `acceleration` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_fast_continue ( LZ4_stream_t * streamPtr , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
@@ -2056,7 +2164,7 @@ LZ4LIB_API int LZ4_compress_fast_continue ( LZ4_stream_t * streamPtr , const cha
 
 . Примечание 5: После ошибки статус stream не определен (недействителен), его можно только сбросить или освободить.
 
-**Форма вызова [`LZ4_compress_fast_continue`](../archive.lm2#L2017):**
+**Форма вызова [`LZ4_compress_fast_continue`](../archive.lm2#L2228):**
 
 ```lm2
 archive\lz4\compress_fast_continue(input_streamPtr input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2075,19 +2183,21 @@ archive\lz4\compress_fast_continue(input_streamPtr input_src input_dst input_src
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
 | `acceleration` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 LZ4LIB_API int LZ4_compress_fast_extState ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_compress_fast_extState`](../archive.lm2#L1318):**
+**Форма вызова [`LZ4_compress_fast_extState`](../archive.lm2#L2415):**
 
 ```lm2
 archive\lz4\compress_fast_extState(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2108,11 +2218,13 @@ archive\lz4\compress_fast_extState(input_state input_src input_dst input_srcSize
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
 | `acceleration` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_STATIC_API int LZ4_compress_fast_extState_fastReset ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
@@ -2129,9 +2241,9 @@ A варианта LZ4_compress_fast_extState().
 
 Использование этого варианта позволяет избежать дорогостоящего этапа инициализации. Вызов безопасен только в том случае, если известно, что buffer состояния уже правильно инициализирован (см. комментарий в lz4.h к LZ4_resetStream_fast() для определения "correctly initialized").
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_compress_fast_extState_fastReset`](../archive.lm2#L1329):**
+**Форма вызова [`LZ4_compress_fast_extState_fastReset`](../archive.lm2#L2426):**
 
 ```lm2
 archive\lz4\compress_fast_extState_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2149,15 +2261,17 @@ archive\lz4\compress_fast_extState_fastReset(input_state input_src input_dst inp
 
 Без аргументов.
 
+**Тип результата LMX:** `@LZ4_stream_t`.
+
 ```c
 LZ4LIB_API LZ4_stream_t * LZ4_createStream ( void )
 ```
 
 -****************************** function потоковой передачи ******************************
 
-**Native result:** `LZ4_stream_t *`.
+**Нативный результат:** `LZ4_stream_t *`.
 
-**Форма вызова [`LZ4_createStream`](../archive.lm2#L2363):**
+**Форма вызова [`LZ4_createStream`](../archive.lm2#L2750):**
 
 ```lm2
 archive\lz4\createStream()
@@ -2175,15 +2289,17 @@ archive\lz4\createStream()
 
 Без аргументов.
 
+**Тип результата LMX:** `@LZ4_streamDecode_t`.
+
 ```c
 LZ4LIB_API LZ4_streamDecode_t * LZ4_createStreamDecode ( void )
 ```
 
 ===== function потоковой декомпрессии =====
 
-**Native result:** `LZ4_streamDecode_t *`.
+**Нативный результат:** `LZ4_streamDecode_t *`.
 
-**Форма вызова [`LZ4_createStreamDecode`](../archive.lm2#L2343):**
+**Форма вызова [`LZ4_createStreamDecode`](../archive.lm2#L2730):**
 
 ```lm2
 archive\lz4\createStreamDecode()
@@ -2201,6 +2317,8 @@ archive\lz4\createStreamDecode()
 
 Без аргументов.
 
+**Тип результата LMX:** `@LZ4_streamHC_t`.
+
 ```c
 LZ4LIB_API LZ4_streamHC_t * LZ4_createStreamHC ( void )
 ```
@@ -2209,9 +2327,9 @@ LZ4LIB_API LZ4_streamHC_t * LZ4_createStreamHC ( void )
 
 распределение
 
-**Native result:** `LZ4_streamHC_t *`.
+**Нативный результат:** `LZ4_streamHC_t *`.
 
-**Форма вызова [`LZ4_createStreamHC`](../archive.lm2#L2354):**
+**Форма вызова [`LZ4_createStreamHC`](../archive.lm2#L2741):**
 
 ```lm2
 archive\lz4\createStreamHC()
@@ -2231,6 +2349,8 @@ archive\lz4\createStreamHC()
 |---|---|---|
 | `maxBlockSize` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 LZ4LIB_API int LZ4_decoderRingBufferSize ( int maxBlockSize )
 ```
@@ -2248,7 +2368,7 @@ decoding продолжается с начала ring buffer.
 
 **Результат:** : минимальный размер ring buffer или 0 в случае ошибки (недопустимый maxBlockSize).
 
-**Форма вызова [`LZ4_decoderRingBufferSize`](../archive.lm2#L971):**
+**Форма вызова [`LZ4_decoderRingBufferSize`](../archive.lm2#L1358):**
 
 ```lm2
 archive\lz4\decoderRingBufferSize(input_maxBlockSize)
@@ -2266,7 +2386,7 @@ archive\lz4\decoderRingBufferSize(input_maxBlockSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `originalSize` | `int` | Размер восстанавливаемых несжатых данных. `dst` должен быть заранее выделен и иметь размер >= 'originalSize' bytes. |
 
@@ -2274,7 +2394,7 @@ archive\lz4\decoderRingBufferSize(input_maxBlockSize)
 LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial() instead" ) LZ4LIB_API int LZ4_decompress_fast ( const char * src , char * dst , int originalSize )
 ```
 
-**Native result:** `LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial() instead" ) int`.
+**Нативный результат:** `LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial() instead" ) int`.
 
 **Форма вызова `LZ4_decompress_fast`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -2288,8 +2408,8 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamDecode` | `@c.LZ4_streamDecode_t` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `originalSize` | `int` | — |
 
@@ -2297,7 +2417,7 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating towards LZ4_decompress_safe_continue() instead. " "Note that the contract will change (requires block's compressed size, instead of decompressed size)" ) LZ4LIB_API int LZ4_decompress_fast_continue ( LZ4_streamDecode_t * LZ4_streamDecode , const char * src , char * dst , int originalSize )
 ```
 
-**Native result:** `LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating towards LZ4_decompress_safe_continue() instead. " "Note that the contract will change (requires block's compressed size, instead of decompressed size)" ) int`.
+**Нативный результат:** `LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating towards LZ4_decompress_safe_continue() instead. " "Note that the contract will change (requires block's compressed size, instead of decompressed size)" ) int`.
 
 **Форма вызова `LZ4_decompress_fast_continue`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -2313,17 +2433,17 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating tow
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `originalSize` | `int` | — |
-| `dictStart` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictStart` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
 
 ```c
 LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial_usingDict() instead" ) LZ4LIB_API int LZ4_decompress_fast_usingDict ( const char * src , char * dst , int originalSize , const char * dictStart , int dictSize )
 ```
 
-**Native result:** `LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial_usingDict() instead" ) int`.
+**Нативный результат:** `LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial_usingDict() instead" ) int`.
 
 **Форма вызова `LZ4_decompress_fast_usingDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -2339,10 +2459,12 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `compressedSize` | `int` | — |
 | `dstCapacity` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe ( const char * src , char * dst , int compressedSize , int dstCapacity )
@@ -2361,7 +2483,7 @@ LZ4LIB_API int LZ4_decompress_safe ( const char * src , char * dst , int compres
 Реализация может свободно отправлять/хранить/извлекать эту информацию любым наиболее выгодным способом.
 Если вам нужен другой format, объединяющий как сжатые данные, так и их метаданные, рассмотрите возможность использования lz4frame.h.
 
-**Форма вызова [`LZ4_decompress_safe`](../archive.lm2#L1040):**
+**Форма вызова [`LZ4_decompress_safe`](../archive.lm2#L1427):**
 
 ```lm2
 archive\lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCapacity)
@@ -2379,11 +2501,13 @@ archive\lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamDecode` | `@c.LZ4_streamDecode_t` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_continue ( LZ4_streamDecode_t * LZ4_streamDecode , const char * src , char * dst , int srcSize , int dstCapacity )
@@ -2416,7 +2540,7 @@ maxBlockSize  — это максимальный размер любого от
 
 ). Если эти условия невозможны, сохраните последние 64 КБ декодированных данных в безопасный buffer, где они не могут быть изменены во время распаковки, а затем укажите, где эти данные сохраняются с помощью LZ4_setStreamDecode(), перед распаковкой следующего блока.
 
-**Форма вызова [`LZ4_decompress_safe_continue`](../archive.lm2#L1817):**
+**Форма вызова [`LZ4_decompress_safe_continue`](../archive.lm2#L2040):**
 
 ```lm2
 archive\lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst input_srcSize input_dstCapacity)
@@ -2434,11 +2558,13 @@ archive\lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `targetOutputSize` | `int` | — |
 | `dstCapacity` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_partial ( const char * src , char * dst , int srcSize , int targetOutputSize , int dstCapacity )
@@ -2467,7 +2593,7 @@ function в лучшем случае сгенерирует распакова�
 Примечание 5: если srcSize равен _larger_, чем сжатый размер блока, то targetOutputSize **должен** быть <= распакованный размер блока.
 В противном случае *произойдет тихое повреждение*.
 
-**Форма вызова [`LZ4_decompress_safe_partial`](../archive.lm2#L1185):**
+**Форма вызова [`LZ4_decompress_safe_partial`](../archive.lm2#L1548):**
 
 ```lm2
 archive\lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targetOutputSize input_dstCapacity)
@@ -2485,13 +2611,15 @@ archive\lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targ
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `compressedSize` | `int` | — |
 | `targetOutputSize` | `int` | — |
 | `maxOutputSize` | `int` | — |
-| `dictStart` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictStart` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_partial_usingDict ( const char * src , char * dst , int compressedSize , int targetOutputSize , int maxOutputSize , const char * dictStart , int dictSize )
@@ -2499,9 +2627,9 @@ LZ4LIB_API int LZ4_decompress_safe_partial_usingDict ( const char * src , char *
 
 Ведет себя так же, как LZ4_decompress_safe_partial(), с добавленной возможностью указать сегмент memory для прошлых данных. Совет по повышению производительности: скорость декомпрессии можно существенно увеличить, если dst == dictStart + dictSize..
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_decompress_safe_partial_usingDict`](../archive.lm2#L1110):**
+**Форма вызова [`LZ4_decompress_safe_partial_usingDict`](../archive.lm2#L1572):**
 
 ```lm2
 archive\lz4\decompress_safe_partial_usingDict(input_src input_dst input_compressedSize input_targetOutputSize input_maxOutputSize input_dictStart input_dictSize)
@@ -2519,12 +2647,14 @@ archive\lz4\decompress_safe_partial_usingDict(input_src input_dst input_compress
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
-| `dictStart` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictStart` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_usingDict ( const char * src , char * dst , int srcSize , int dstCapacity , const char * dictStart , int dictSize )
@@ -2536,9 +2666,9 @@ LZ4LIB_API int LZ4_decompress_safe_usingDict ( const char * src , char * dst , i
 _usingDict():
 Эти function декодирования работают так же, как и "_continue", словарь должен быть явно указан в parameter.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_decompress_safe_usingDict`](../archive.lm2#L1086):**
+**Форма вызова [`LZ4_decompress_safe_usingDict`](../archive.lm2#L1473):**
 
 ```lm2
 archive\lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_dstCapacity input_dictStart input_dictSize)
@@ -2556,7 +2686,7 @@ archive\lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_ds
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | — |
 | `favor` | `int` | — |
 
 ```c
@@ -2565,9 +2695,9 @@ LZ4LIB_STATIC_API void LZ4_favorDecompressionSpeed ( LZ4_streamHC_t * LZ4_stream
 
 v1.8.2+ (экспериментальная) Опц. parser отдает предпочтение скорости распаковки над степенью сжатия. Применимо только к уровням >= LZ4HC_CLEVEL_OPT_MIN. Настройка сохраняется с помощью LZ4_resetStreamHC_fast() и LZ4_loadDictHC(), а сбрасывается с помощью LZ4_initStreamHC().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LZ4_favorDecompressionSpeed`](../archive.lm2#L1911):**
+**Форма вызова [`LZ4_favorDecompressionSpeed`](../archive.lm2#L2122):**
 
 ```lm2
 archive\lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
@@ -2585,15 +2715,17 @@ archive\lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_freeStream ( LZ4_stream_t * streamPtr )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_freeStream`](../archive.lm2#L2485):**
+**Форма вызова [`LZ4_freeStream`](../archive.lm2#L2872):**
 
 ```lm2
 archive\lz4\freeStream(input_streamPtr)
@@ -2613,15 +2745,17 @@ archive\lz4\freeStream(input_streamPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_stream` | `@c.LZ4_streamDecode_t` | — |
+| `LZ4_stream` | `@LZ4_streamDecode_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_freeStreamDecode ( LZ4_streamDecode_t * LZ4_stream )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_freeStreamDecode`](../archive.lm2#L2465):**
+**Форма вызова [`LZ4_freeStreamDecode`](../archive.lm2#L2852):**
 
 ```lm2
 archive\lz4\freeStreamDecode(input_LZ4_stream)
@@ -2641,15 +2775,17 @@ archive\lz4\freeStreamDecode(input_LZ4_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_freeStreamHC ( LZ4_streamHC_t * streamHCPtr )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_freeStreamHC`](../archive.lm2#L2475):**
+**Форма вызова [`LZ4_freeStreamHC`](../archive.lm2#L2862):**
 
 ```lm2
 archive\lz4\freeStreamHC(input_streamHCPtr)
@@ -2672,6 +2808,8 @@ archive\lz4\freeStreamHC(input_streamHCPtr)
 | `stateBuffer` | `@` | — |
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@LZ4_stream_t`.
+
 ```c
 LZ4LIB_API LZ4_stream_t * LZ4_initStream ( void * stateBuffer , size_t size )
 ```
@@ -2686,9 +2824,9 @@ v1.9.0+ structure LZ4_stream_t должна быть инициализиров�
 Примечание 2. structure LZ4_stream_t гарантирует правильное alignment и размер.
 Примечание 3. До версии 1.9.0 вместо этого используйте LZ4_resetStream().
 
-**Native result:** `LZ4_stream_t *`.
+**Нативный результат:** `LZ4_stream_t *`.
 
-**Форма вызова [`LZ4_initStream`](../archive.lm2#L1421):**
+**Форма вызова [`LZ4_initStream`](../archive.lm2#L2518):**
 
 ```lm2
 archive\lz4\initStream(input_stateBuffer input_size)
@@ -2709,15 +2847,17 @@ archive\lz4\initStream(input_stateBuffer input_size)
 | `buffer` | `@` | — |
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@LZ4_streamHC_t`.
+
 ```c
 LZ4LIB_API LZ4_streamHC_t * LZ4_initStreamHC ( void * buffer , size_t size )
 ```
 
 v1.9.0+ Требуется перед первым использованием статически выделенного LZ4_streamHC_t. До версии 1.9.0: вместо этого используйте LZ4_resetStreamHC().
 
-**Native result:** `LZ4_streamHC_t *`.
+**Нативный результат:** `LZ4_streamHC_t *`.
 
-**Форма вызова [`LZ4_initStreamHC`](../archive.lm2#L1408):**
+**Форма вызова [`LZ4_initStreamHC`](../archive.lm2#L2505):**
 
 ```lm2
 archive\lz4\initStreamHC(input_buffer input_size)
@@ -2735,9 +2875,11 @@ archive\lz4\initStreamHC(input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `@c.LZ4_stream_t` | — |
-| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `streamPtr` | `@LZ4_stream_t` | — |
+| `dictionary` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_loadDict ( LZ4_stream_t * streamPtr , const char * dictionary , int dictSize )
@@ -2747,7 +2889,7 @@ LZ4LIB_API int LZ4_loadDict ( LZ4_stream_t * streamPtr , const char * dictionary
 
 **Результат:** : размер загруженного словаря в byte (примечание: загружается только последний 64 KB a)
 
-**Форма вызова [`LZ4_loadDict`](../archive.lm2#L1974):**
+**Форма вызова [`LZ4_loadDict`](../archive.lm2#L2185):**
 
 ```lm2
 archive\lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
@@ -2765,9 +2907,11 @@ archive\lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
-| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `dictionary` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_loadDictHC ( LZ4_streamHC_t * streamHCPtr , const char * dictionary , int dictSize )
@@ -2775,9 +2919,9 @@ LZ4LIB_API int LZ4_loadDictHC ( LZ4_streamHC_t * streamHCPtr , const char * dict
 
 Предполагается, что LZ4_streamHCPtr инициализирован правильно.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_loadDictHC`](../archive.lm2#L1844):**
+**Форма вызова [`LZ4_loadDictHC`](../archive.lm2#L2055):**
 
 ```lm2
 archive\lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
@@ -2795,9 +2939,11 @@ archive\lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `@c.LZ4_stream_t` | — |
-| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `streamPtr` | `@LZ4_stream_t` | — |
+| `dictionary` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_loadDictSlow ( LZ4_stream_t * streamPtr , const char * dictionary , int dictSize )
@@ -2807,7 +2953,7 @@ v1.10.0+ То же, что LZ4_loadDict(), но использует немно�
 
 **Результат:** : размер загруженного словаря в byte (примечание: загружается только последний 64 KB a)
 
-**Форма вызова [`LZ4_loadDictSlow`](../archive.lm2#L1985):**
+**Форма вызова [`LZ4_loadDictSlow`](../archive.lm2#L2196):**
 
 ```lm2
 archive\lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
@@ -2825,7 +2971,7 @@ archive\lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | — |
 
 ```c
 LZ4_DEPRECATED ( "use LZ4_initStream(s, sizeof(*s)) instead" ) LZ4LIB_API void LZ4_resetStream ( LZ4_stream_t * streamPtr )
@@ -2835,7 +2981,7 @@ LZ4_DEPRECATED ( "use LZ4_initStream(s, sizeof(*s)) instead" ) LZ4LIB_API void L
 
 resetStream устарел, используйте initStream(), который является более общим.
 
-**Native result:** `LZ4_DEPRECATED ( "use LZ4_initStream(s, sizeof(*s)) instead" ) void`.
+**Нативный результат:** `LZ4_DEPRECATED ( "use LZ4_initStream(s, sizeof(*s)) instead" ) void`.
 
 **Форма вызова `LZ4_resetStream`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -2849,7 +2995,7 @@ resetStream устарел, используйте initStream(), который 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | — |
 | `compressionLevel` | `int` | — |
 
 ```c
@@ -2860,7 +3006,7 @@ LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fas
 
 инициализирует произвольные данные, например LZ4_initStreamHC() : его маркеру расширения нельзя доверять
 
-**Native result:** `LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fast(s, level) instead" ) void`.
+**Нативный результат:** `LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fast(s, level) instead" ) void`.
 
 **Форма вызова `LZ4_resetStreamHC`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -2874,7 +3020,7 @@ LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fas
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | — |
 | `compressionLevel` | `int` | — |
 
 ```c
@@ -2907,9 +3053,9 @@ return value LZ4_saveDictHC() — это размер словаря, факти
 
 . После завершения потокового сжатия можно запустить новый stream блоков, используя то же состояние LZ4_streamHC_t, просто сбросив его с помощью LZ4_resetStreamHC_fast().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LZ4_resetStreamHC_fast`](../archive.lm2#L1925):**
+**Форма вызова [`LZ4_resetStreamHC_fast`](../archive.lm2#L2136):**
 
 ```lm2
 archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
@@ -2927,7 +3073,7 @@ archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | — |
 
 ```c
 LZ4LIB_API void LZ4_resetStream_fast ( LZ4_stream_t * streamPtr )
@@ -2948,9 +3094,9 @@ LZ4_resetStream_fast() , что намного быстрее, чем LZ4_initSt
 function *extState* выполняют собственный сброс.
 Вызов LZ4_resetStream_fast() ранее является излишним и даже контрпродуктивным.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LZ4_resetStream_fast`](../archive.lm2#L2495):**
+**Форма вызова [`LZ4_resetStream_fast`](../archive.lm2#L2882):**
 
 ```lm2
 archive\lz4\resetStream_fast(input_streamPtr)
@@ -2968,9 +3114,11 @@ archive\lz4\resetStream_fast(input_streamPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | — |
 | `safeBuffer` | `@char` | — |
 | `maxDictSize` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_saveDict ( LZ4_stream_t * streamPtr , char * safeBuffer , int maxDictSize )
@@ -2988,7 +3136,7 @@ LZ4_saveDict() :
 
 : размер сохраненного словаря в byte (обязательно <= dictSize) или 0 в случае ошибки.
 
-**Форма вызова [`LZ4_saveDict`](../archive.lm2#L2036):**
+**Форма вызова [`LZ4_saveDict`](../archive.lm2#L2247):**
 
 ```lm2
 archive\lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
@@ -3006,9 +3154,11 @@ archive\lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | — |
 | `safeBuffer` | `@char` | — |
 | `maxDictSize` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_saveDictHC ( LZ4_streamHC_t * streamHCPtr , char * safeBuffer , int maxDictSize )
@@ -3025,7 +3175,7 @@ LZ4_saveDictHC :
 Эта function всегда успешна и ожидает, что ее argument будут действительными.
 С этой целью напомним, что (NULL,0)  допустим, а (NULL,!0) нет, и это приведет к сбою сегмента (или Assert() в зависимости от режима компиляции).
 
-**Форма вызова [`LZ4_saveDictHC`](../archive.lm2#L1943):**
+**Форма вызова [`LZ4_saveDictHC`](../archive.lm2#L2154):**
 
 ```lm2
 archive\lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
@@ -3043,7 +3193,7 @@ archive\lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | — |
 | `compressionLevel` | `int` | — |
 
 ```c
@@ -3052,9 +3202,9 @@ LZ4LIB_STATIC_API void LZ4_setCompressionLevel ( LZ4_streamHC_t * LZ4_streamHCPt
 
 v1.8.0+ (экспериментальная) Можно изменить уровень сжатия между последовательными вызовами LZ4_compress_HC_continue*() для динамической адаптации.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LZ4_setCompressionLevel`](../archive.lm2#L1898):**
+**Форма вызова [`LZ4_setCompressionLevel`](../archive.lm2#L2109):**
 
 ```lm2
 archive\lz4\setCompressionLevel(input_LZ4_streamHCPtr input_compressionLevel)
@@ -3072,9 +3222,11 @@ archive\lz4\setCompressionLevel(input_LZ4_streamHCPtr input_compressionLevel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamDecode` | `@c.LZ4_streamDecode_t` | — |
-| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | — |
+| `dictionary` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_setStreamDecode ( LZ4_streamDecode_t * LZ4_streamDecode , const char * dictionary , int dictSize )
@@ -3089,7 +3241,7 @@ LZ4_setStreamDecode() :
 
 **Результат:** : 1, если ошибка OK, 0 .
 
-**Форма вызова [`LZ4_setStreamDecode`](../archive.lm2#L1779):**
+**Форма вызова [`LZ4_setStreamDecode`](../archive.lm2#L2002):**
 
 ```lm2
 archive\lz4\setStreamDecode(input_LZ4_streamDecode input_dictionary input_dictSize)
@@ -3107,15 +3259,17 @@ archive\lz4\setStreamDecode(input_LZ4_streamDecode input_dictionary input_dictSi
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 LZ4LIB_API int LZ4_sizeofState ( void )
 ```
 
 То же, что и LZ4_compress_fast(), использует для своего состояния внешне выделенное пространство memory. Используйте LZ4_sizeofState(), чтобы узнать, сколько memory необходимо выделить, и выделяйте ее на границах 8-byte (обычно используя `malloc()`). Затем предоставьте этот buffer как `void* state` для function сжатия.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_sizeofState`](../archive.lm2#L2320):**
+**Форма вызова [`LZ4_sizeofState`](../archive.lm2#L2707):**
 
 ```lm2
 archive\lz4\sizeofState()
@@ -3133,15 +3287,17 @@ archive\lz4\sizeofState()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 LZ4LIB_API int LZ4_sizeofStateHC ( void )
 ```
 
 То же, что и LZ4_compress_HC(), но использование выделенного извне сегмента memory для `state`. `state` size обеспечивается LZ4_sizeofStateHC(). Сегмент memory должен быть выровнен по границам byte 8 (что обычный malloc() должен делать правильно).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_sizeofStateHC`](../archive.lm2#L2328):**
+**Форма вызова [`LZ4_sizeofStateHC`](../archive.lm2#L2715):**
 
 ```lm2
 archive\lz4\sizeofStateHC()
@@ -3159,6 +3315,8 @@ archive\lz4\sizeofStateHC()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 LZ4LIB_API int LZ4_versionNumber ( void )
 ```
@@ -3168,9 +3326,9 @@ LZ4LIB_API int LZ4_versionNumber ( void )
 -************************************ Локальные утилиты
 ************************************
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_versionNumber`](../archive.lm2#L2334):**
+**Форма вызова [`LZ4_versionNumber`](../archive.lm2#L2721):**
 
 ```lm2
 archive\lz4\versionNumber()
@@ -3188,15 +3346,17 @@ archive\lz4\versionNumber()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 LZ4LIB_API const char * LZ4_versionString ( void )
 ```
 
 < string версии библиотеки; полезно проверить версию dll; требуется версия 1.7.5+
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`LZ4_versionString`](../archive.lm2#L2303):**
+**Форма вызова [`LZ4_versionString`](../archive.lm2#L2690):**
 
 ```lm2
 archive\lz4\versionString()
@@ -3214,9 +3374,11 @@ archive\lz4\versionString()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `input` | `const_void_ptr` | — |
 | `length` | `size_t` | — |
-| `seed` | `unsigned` | — |
+| `seed` | `uint` | — |
+
+**Тип результата LMX:** `XXH32_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH32_hash_t XXH32 ( const void * input , size_t length , unsigned int seed )
@@ -3224,9 +3386,9 @@ XXH_PUBLIC_API XXH32_hash_t XXH32 ( const void * input , size_t length , unsigne
 
 Вычислите 32-битовый хеш последовательности "length" byte, хранящихся по адресу memory "input". Memory между input и input+length должна быть допустимой (выделенной и доступной для чтения). "seed" можно использовать для предсказуемого изменения результата. Скорость на Core 2 Duo @ 3 GHz (один thread, тест SMHasher): 5.4 GB/s
 
-**Native result:** `XXH32_hash_t`.
+**Нативный результат:** `XXH32_hash_t`.
 
-**Форма вызова [`XXH32`](../archive.lm2#L1279):**
+**Форма вызова [`XXH32`](../archive.lm2#L1649):**
 
 ```lm2
 archive\lz4\XXH32(input_input input_length input_seed)
@@ -3244,8 +3406,8 @@ archive\lz4\XXH32(input_input input_length input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `@c.XXH32_canonical_t` | — |
-| `hash` | `c.XXH32_hash_t` | — |
+| `dst` | `@XXH32_canonical_t` | — |
+| `hash` | `XXH32_hash_t` | — |
 
 ```c
 XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_hash_t hash )
@@ -3253,9 +3415,9 @@ XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_ha
 
 type результатов XXH по умолчанию — это базовые unsigned bit 32 и 64. Каноническое представление соответствует удобочитаемому соглашению о записи, известному как big-endian (сначала большие цифры). Эти function позволяют преобразовывать результат хеширования в канонический format и обратно. Таким образом, хеш-значения могут быть записаны в файл или buffer, оставаясь сопоставимыми в разных системах.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XXH32_canonicalFromHash`](../archive.lm2#L2067):**
+**Форма вызова [`XXH32_canonicalFromHash`](../archive.lm2#L2290):**
 
 ```lm2
 archive\lz4\XXH32_canonicalFromHash(input_dst input_hash)
@@ -3273,16 +3435,16 @@ archive\lz4\XXH32_canonicalFromHash(input_dst input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst_state` | `@c.XXH32_state_t` | — |
-| `src_state` | `c.lmx_systems_lz4_readonly_XXH32_state_t_2031e1bb90` | — |
+| `dst_state` | `@XXH32_state_t` | — |
+| `src_state` | `@const_XXH32_state_t` | — |
 
 ```c
 XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_state_t * src_state )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XXH32_copyState`](../archive.lm2#L2078):**
+**Форма вызова [`XXH32_copyState`](../archive.lm2#L2315):**
 
 ```lm2
 archive\lz4\XXH32_copyState(input_dst_state input_src_state)
@@ -3302,15 +3464,17 @@ archive\lz4\XXH32_copyState(input_dst_state input_src_state)
 
 Без аргументов.
 
+**Тип результата LMX:** `@XXH32_state_t`.
+
 ```c
 XXH_PUBLIC_API XXH32_state_t * XXH32_createState ( void )
 ```
 
 ====== Потоковая передача хеша ======
 
-**Native result:** `XXH32_state_t *`.
+**Нативный результат:** `XXH32_state_t *`.
 
-**Форма вызова [`XXH32_createState`](../archive.lm2#L2372):**
+**Форма вызова [`XXH32_createState`](../archive.lm2#L2759):**
 
 ```lm2
 archive\lz4\XXH32_createState()
@@ -3328,15 +3492,17 @@ archive\lz4\XXH32_createState()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_systems_lz4_readonly_XXH32_state_t_2031e1bb90` | — |
+| `statePtr` | `@const_XXH32_state_t` | — |
+
+**Тип результата LMX:** `XXH32_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )
 ```
 
-**Native result:** `XXH32_hash_t`.
+**Нативный результат:** `XXH32_hash_t`.
 
-**Форма вызова [`XXH32_digest`](../archive.lm2#L922):**
+**Форма вызова [`XXH32_digest`](../archive.lm2#L2968):**
 
 ```lm2
 archive\lz4\XXH32_digest(input_statePtr)
@@ -3356,15 +3522,17 @@ archive\lz4\XXH32_digest(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@c.XXH32_state_t` | — |
+| `statePtr` | `@XXH32_state_t` | — |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
 ```
 
-**Native result:** `XXH_errorcode`.
+**Нативный результат:** `XXH_errorcode`.
 
-**Форма вызова [`XXH32_freeState`](../archive.lm2#L2518):**
+**Форма вызова [`XXH32_freeState`](../archive.lm2#L2905):**
 
 ```lm2
 archive\lz4\XXH32_freeState(input_statePtr)
@@ -3384,15 +3552,17 @@ archive\lz4\XXH32_freeState(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_XXH32_canonical_t_60f849018d` | — |
+| `src` | `@const_XXH32_canonical_t` | — |
+
+**Тип результата LMX:** `XXH32_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * src )
 ```
 
-**Native result:** `XXH32_hash_t`.
+**Нативный результат:** `XXH32_hash_t`.
 
-**Форма вызова [`XXH32_hashFromCanonical`](../archive.lm2#L912):**
+**Форма вызова [`XXH32_hashFromCanonical`](../archive.lm2#L2958):**
 
 ```lm2
 archive\lz4\XXH32_hashFromCanonical(input_src)
@@ -3412,16 +3582,18 @@ archive\lz4\XXH32_hashFromCanonical(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@c.XXH32_state_t` | — |
-| `seed` | `unsigned` | — |
+| `statePtr` | `@XXH32_state_t` | — |
+| `seed` | `uint` | — |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , unsigned int seed )
 ```
 
-**Native result:** `XXH_errorcode`.
+**Нативный результат:** `XXH_errorcode`.
 
-**Форма вызова [`XXH32_reset`](../archive.lm2#L2104):**
+**Форма вызова [`XXH32_reset`](../archive.lm2#L2327):**
 
 ```lm2
 archive\lz4\XXH32_reset(input_statePtr input_seed)
@@ -3441,17 +3613,19 @@ archive\lz4\XXH32_reset(input_statePtr input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@c.XXH32_state_t` | — |
-| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `statePtr` | `@XXH32_state_t` | — |
+| `input` | `const_void_ptr` | — |
 | `length` | `size_t` | — |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_update ( XXH32_state_t * statePtr , const void * input , size_t length )
 ```
 
-**Native result:** `XXH_errorcode`.
+**Нативный результат:** `XXH_errorcode`.
 
-**Форма вызова [`XXH32_update`](../archive.lm2#L2092):**
+**Форма вызова [`XXH32_update`](../archive.lm2#L2304):**
 
 ```lm2
 archive\lz4\XXH32_update(input_statePtr input_input input_length)
@@ -3471,9 +3645,11 @@ archive\lz4\XXH32_update(input_statePtr input_input input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `input` | `const_void_ptr` | — |
 | `length` | `size_t` | — |
-| `seed` | `c.lmx_systems_lz4_unsigned_long_long_11da1ec8e9` | — |
+| `seed` | `ulonglong` | — |
+
+**Тип результата LMX:** `XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH64_hash_t XXH64 ( const void * input , size_t length , unsigned long long seed )
@@ -3481,9 +3657,9 @@ XXH_PUBLIC_API XXH64_hash_t XXH64 ( const void * input , size_t length , unsigne
 
 Вычислив 64-битный хэш последовательности длиной "len", хранящейся по адресу memory "input". "seed" , можно использовать для предсказуемого изменения результата. Эта function работает быстрее в системах с разрядностью 64, но медленнее в системах с разрядностью 32 (см. тест).
 
-**Native result:** `XXH64_hash_t`.
+**Нативный результат:** `XXH64_hash_t`.
 
-**Форма вызова [`XXH64`](../archive.lm2#L1262):**
+**Форма вызова [`XXH64`](../archive.lm2#L1666):**
 
 ```lm2
 archive\lz4\XXH64(input_input input_length input_seed)
@@ -3501,8 +3677,8 @@ archive\lz4\XXH64(input_input input_length input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `@c.XXH64_canonical_t` | — |
-| `hash` | `c.XXH64_hash_t` | — |
+| `dst` | `@XXH64_canonical_t` | — |
+| `hash` | `XXH64_hash_t` | — |
 
 ```c
 XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH64_canonical_t * dst , XXH64_hash_t hash )
@@ -3510,9 +3686,9 @@ XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH64_canonical_t * dst , XXH64_ha
 
 ====== Каноническое представление ======
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XXH64_canonicalFromHash`](../archive.lm2#L2116):**
+**Форма вызова [`XXH64_canonicalFromHash`](../archive.lm2#L2339):**
 
 ```lm2
 archive\lz4\XXH64_canonicalFromHash(input_dst input_hash)
@@ -3530,16 +3706,16 @@ archive\lz4\XXH64_canonicalFromHash(input_dst input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst_state` | `@c.XXH64_state_t` | — |
-| `src_state` | `c.lmx_systems_lz4_readonly_XXH64_state_t_6a8f7deb85` | — |
+| `dst_state` | `@XXH64_state_t` | — |
+| `src_state` | `@const_XXH64_state_t` | — |
 
 ```c
 XXH_PUBLIC_API void XXH64_copyState ( XXH64_state_t * dst_state , const XXH64_state_t * src_state )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XXH64_copyState`](../archive.lm2#L2127):**
+**Форма вызова [`XXH64_copyState`](../archive.lm2#L2364):**
 
 ```lm2
 archive\lz4\XXH64_copyState(input_dst_state input_src_state)
@@ -3559,15 +3735,17 @@ archive\lz4\XXH64_copyState(input_dst_state input_src_state)
 
 Без аргументов.
 
+**Тип результата LMX:** `@XXH64_state_t`.
+
 ```c
 XXH_PUBLIC_API XXH64_state_t * XXH64_createState ( void )
 ```
 
 ====== Потоковая передача хеша ======
 
-**Native result:** `XXH64_state_t *`.
+**Нативный результат:** `XXH64_state_t *`.
 
-**Форма вызова [`XXH64_createState`](../archive.lm2#L2381):**
+**Форма вызова [`XXH64_createState`](../archive.lm2#L2768):**
 
 ```lm2
 archive\lz4\XXH64_createState()
@@ -3585,15 +3763,17 @@ archive\lz4\XXH64_createState()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_systems_lz4_readonly_XXH64_state_t_6a8f7deb85` | — |
+| `statePtr` | `@const_XXH64_state_t` | — |
+
+**Тип результата LMX:** `XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH64_hash_t XXH64_digest ( const XXH64_state_t * statePtr )
 ```
 
-**Native result:** `XXH64_hash_t`.
+**Нативный результат:** `XXH64_hash_t`.
 
-**Форма вызова [`XXH64_digest`](../archive.lm2#L942):**
+**Форма вызова [`XXH64_digest`](../archive.lm2#L2988):**
 
 ```lm2
 archive\lz4\XXH64_digest(input_statePtr)
@@ -3613,15 +3793,17 @@ archive\lz4\XXH64_digest(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@c.XXH64_state_t` | — |
+| `statePtr` | `@XXH64_state_t` | — |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
 ```
 
-**Native result:** `XXH_errorcode`.
+**Нативный результат:** `XXH_errorcode`.
 
-**Форма вызова [`XXH64_freeState`](../archive.lm2#L2528):**
+**Форма вызова [`XXH64_freeState`](../archive.lm2#L2915):**
 
 ```lm2
 archive\lz4\XXH64_freeState(input_statePtr)
@@ -3641,15 +3823,17 @@ archive\lz4\XXH64_freeState(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_XXH64_canonical_t_70ede369da` | — |
+| `src` | `@const_XXH64_canonical_t` | — |
+
+**Тип результата LMX:** `XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH64_hash_t XXH64_hashFromCanonical ( const XXH64_canonical_t * src )
 ```
 
-**Native result:** `XXH64_hash_t`.
+**Нативный результат:** `XXH64_hash_t`.
 
-**Форма вызова [`XXH64_hashFromCanonical`](../archive.lm2#L932):**
+**Форма вызова [`XXH64_hashFromCanonical`](../archive.lm2#L2978):**
 
 ```lm2
 archive\lz4\XXH64_hashFromCanonical(input_src)
@@ -3669,16 +3853,18 @@ archive\lz4\XXH64_hashFromCanonical(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@c.XXH64_state_t` | — |
-| `seed` | `c.lmx_systems_lz4_unsigned_long_long_11da1ec8e9` | — |
+| `statePtr` | `@XXH64_state_t` | — |
+| `seed` | `ulonglong` | — |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH64_state_t * statePtr , unsigned long long seed )
 ```
 
-**Native result:** `XXH_errorcode`.
+**Нативный результат:** `XXH_errorcode`.
 
-**Форма вызова [`XXH64_reset`](../archive.lm2#L2153):**
+**Форма вызова [`XXH64_reset`](../archive.lm2#L2376):**
 
 ```lm2
 archive\lz4\XXH64_reset(input_statePtr input_seed)
@@ -3698,17 +3884,19 @@ archive\lz4\XXH64_reset(input_statePtr input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@c.XXH64_state_t` | — |
-| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `statePtr` | `@XXH64_state_t` | — |
+| `input` | `const_void_ptr` | — |
 | `length` | `size_t` | — |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_update ( XXH64_state_t * statePtr , const void * input , size_t length )
 ```
 
-**Native result:** `XXH_errorcode`.
+**Нативный результат:** `XXH_errorcode`.
 
-**Форма вызова [`XXH64_update`](../archive.lm2#L2141):**
+**Форма вызова [`XXH64_update`](../archive.lm2#L2353):**
 
 ```lm2
 archive\lz4\XXH64_update(input_statePtr input_input input_length)
@@ -3728,15 +3916,17 @@ archive\lz4\XXH64_update(input_statePtr input_input input_length)
 
 Без аргументов.
 
+**Тип результата LMX:** `uint`.
+
 ```c
 XXH_PUBLIC_API unsigned XXH_versionNumber ( void )
 ```
 
 ************************************ Версия *************************************
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`XXH_versionNumber`](../archive.lm2#L2404):**
+**Форма вызова [`XXH_versionNumber`](../archive.lm2#L2791):**
 
 ```lm2
 archive\lz4\XXH_versionNumber()

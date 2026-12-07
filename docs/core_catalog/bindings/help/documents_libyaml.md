@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] An empty event object. |
-| `anchor` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] The anchor value. |
+| `event` | `@yaml_event_t` | [out] An empty event object. |
+| `anchor` | `@const_yaml_char_t` | [in] The anchor value. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_alias_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor )
@@ -22,7 +24,7 @@ YAML_DECLARE ( int ) yaml_alias_event_initialize ( yaml_event_t * event , const 
 
 **Native result:** `int`.
 
-**Call shape [`yaml_alias_event_initialize`](../document.lm2#L21640):**
+**Call shape [`yaml_alias_event_initialize`](../document.lm2#L23084):**
 
 ```lm2
 document\config\libyaml\yaml_alias_event_initialize(input_event input_anchor)
@@ -40,9 +42,11 @@ Source: [yaml.h:555](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in,out] A document object. |
-| `tag` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] The sequence tag. |
-| `style` | `c.yaml_mapping_style_t` | [in] The sequence style. |
+| `document` | `@yaml_document_t` | [in,out] A document object. |
+| `tag` | `@const_yaml_char_t` | [in] The sequence tag. |
+| `style` | `yaml_mapping_style_t` | [in] The sequence style. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_add_mapping ( yaml_document_t * document , const yaml_char_t * tag , yaml_mapping_style_t style )
@@ -50,7 +54,7 @@ YAML_DECLARE ( int ) yaml_document_add_mapping ( yaml_document_t * document , co
 
 **Native result:** `int`.
 
-**Call shape [`yaml_document_add_mapping`](../document.lm2#L21348):**
+**Call shape [`yaml_document_add_mapping`](../document.lm2#L22900):**
 
 ```lm2
 document\config\libyaml\yaml_document_add_mapping(input_document input_tag input_style)
@@ -68,11 +72,13 @@ Source: [yaml.h:931](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in,out] A document object. |
-| `tag` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] The scalar tag. |
-| `value` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] The scalar value. |
+| `document` | `@yaml_document_t` | [in,out] A document object. |
+| `tag` | `@const_yaml_char_t` | [in] The scalar tag. |
+| `value` | `@const_yaml_char_t` | [in] The scalar value. |
 | `length` | `int` | [in] The length of the scalar value. |
-| `style` | `c.yaml_scalar_style_t` | [in] The scalar style. |
+| `style` | `yaml_scalar_style_t` | [in] The scalar style. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_add_scalar ( yaml_document_t * document , const yaml_char_t * tag , const yaml_char_t * value , int length , yaml_scalar_style_t style )
@@ -80,7 +86,7 @@ YAML_DECLARE ( int ) yaml_document_add_scalar ( yaml_document_t * document , con
 
 **Native result:** `int`.
 
-**Call shape [`yaml_document_add_scalar`](../document.lm2#L21366):**
+**Call shape [`yaml_document_add_scalar`](../document.lm2#L22886):**
 
 ```lm2
 document\config\libyaml\yaml_document_add_scalar(input_document input_tag input_value input_length input_style)
@@ -98,9 +104,11 @@ Source: [yaml.h:898](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in,out] A document object. |
-| `tag` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] The sequence tag. |
-| `style` | `c.yaml_sequence_style_t` | [in] The sequence style. |
+| `document` | `@yaml_document_t` | [in,out] A document object. |
+| `tag` | `@const_yaml_char_t` | [in] The sequence tag. |
+| `style` | `yaml_sequence_style_t` | [in] The sequence style. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_add_sequence ( yaml_document_t * document , const yaml_char_t * tag , yaml_sequence_style_t style )
@@ -108,7 +116,7 @@ YAML_DECLARE ( int ) yaml_document_add_sequence ( yaml_document_t * document , c
 
 **Native result:** `int`.
 
-**Call shape [`yaml_document_add_sequence`](../document.lm2#L21380):**
+**Call shape [`yaml_document_add_sequence`](../document.lm2#L22914):**
 
 ```lm2
 document\config\libyaml\yaml_document_add_sequence(input_document input_tag input_style)
@@ -126,10 +134,12 @@ Source: [yaml.h:915](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in,out] A document object. |
+| `document` | `@yaml_document_t` | [in,out] A document object. |
 | `mapping` | `int` | [in] The mapping node id. |
 | `key` | `int` | [in] The key node id. |
 | `value` | `int` | [in] The value node id. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_append_mapping_pair ( yaml_document_t * document , int mapping , int key , int value )
@@ -137,7 +147,7 @@ YAML_DECLARE ( int ) yaml_document_append_mapping_pair ( yaml_document_t * docum
 
 **Native result:** `int`.
 
-**Call shape [`yaml_document_append_mapping_pair`](../document.lm2#L21422):**
+**Call shape [`yaml_document_append_mapping_pair`](../document.lm2#L22868):**
 
 ```lm2
 document\config\libyaml\yaml_document_append_mapping_pair(input_document input_mapping input_key input_value)
@@ -155,9 +165,11 @@ Source: [yaml.h:960](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in,out] A document object. |
+| `document` | `@yaml_document_t` | [in,out] A document object. |
 | `sequence` | `int` | [in] The sequence node id. |
 | `item` | `int` | [in] The item node id. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_append_sequence_item ( yaml_document_t * document , int sequence , int item )
@@ -165,7 +177,7 @@ YAML_DECLARE ( int ) yaml_document_append_sequence_item ( yaml_document_t * docu
 
 **Native result:** `int`.
 
-**Call shape [`yaml_document_append_sequence_item`](../document.lm2#L21406):**
+**Call shape [`yaml_document_append_sequence_item`](../document.lm2#L22852):**
 
 ```lm2
 document\config\libyaml\yaml_document_append_sequence_item(input_document input_sequence input_item)
@@ -183,7 +195,7 @@ Source: [yaml.h:945](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in,out] A document object. |
+| `document` | `@yaml_document_t` | [in,out] A document object. |
 
 ```c
 YAML_DECLARE ( void ) yaml_document_delete ( yaml_document_t * document )
@@ -191,7 +203,7 @@ YAML_DECLARE ( void ) yaml_document_delete ( yaml_document_t * document )
 
 **Native result:** `void`.
 
-**Call shape [`yaml_document_delete`](../document.lm2#L21801):**
+**Call shape [`yaml_document_delete`](../document.lm2#L23306):**
 
 ```lm2
 document\config\libyaml\yaml_document_delete(input_document)
@@ -209,8 +221,10 @@ Source: [yaml.h:847](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] An empty event object. |
+| `event` | `@yaml_event_t` | [out] An empty event object. |
 | `implicit` | `int` | [in] If the document end indicator is implicit. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_end_event_initialize ( yaml_event_t * event , int implicit )
@@ -218,7 +232,7 @@ YAML_DECLARE ( int ) yaml_document_end_event_initialize ( yaml_event_t * event ,
 
 **Native result:** `int`.
 
-**Call shape [`yaml_document_end_event_initialize`](../document.lm2#L21664):**
+**Call shape [`yaml_document_end_event_initialize`](../document.lm2#L23072):**
 
 ```lm2
 document\config\libyaml\yaml_document_end_event_initialize(input_event input_implicit)
@@ -236,8 +250,10 @@ Source: [yaml.h:543](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in] A document object. |
+| `document` | `@yaml_document_t` | [in] A document object. |
 | `index` | `int` | [in] The node id. |
+
+**LMX result type:** `@yaml_node_t`.
 
 ```c
 YAML_DECLARE ( yaml_node_t * ) yaml_document_get_node ( yaml_document_t * document , int index )
@@ -245,7 +261,7 @@ YAML_DECLARE ( yaml_node_t * ) yaml_document_get_node ( yaml_document_t * docume
 
 **Native result:** `yaml_node_t *`.
 
-**Call shape [`yaml_document_get_node`](../document.lm2#L21392):**
+**Call shape [`yaml_document_get_node`](../document.lm2#L22838):**
 
 ```lm2
 document\config\libyaml\yaml_document_get_node(input_document input_index)
@@ -263,7 +279,9 @@ Source: [yaml.h:862](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in] A document object. |
+| `document` | `@yaml_document_t` | [in] A document object. |
+
+**LMX result type:** `@yaml_node_t`.
 
 ```c
 YAML_DECLARE ( yaml_node_t * ) yaml_document_get_root_node ( yaml_document_t * document )
@@ -271,7 +289,7 @@ YAML_DECLARE ( yaml_node_t * ) yaml_document_get_root_node ( yaml_document_t * d
 
 **Native result:** `yaml_node_t *`.
 
-**Call shape [`yaml_document_get_root_node`](../document.lm2#L21793):**
+**Call shape [`yaml_document_get_root_node`](../document.lm2#L23298):**
 
 ```lm2
 document\config\libyaml\yaml_document_get_root_node(input_document)
@@ -289,12 +307,14 @@ Source: [yaml.h:881](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [out] An empty document object. |
-| `version_directive` | `@c.yaml_version_directive_t` | [in] The %YAML directive value or `NULL.` |
-| `tag_directives_start` | `@c.yaml_tag_directive_t` | [in] The beginning of the %TAG directives list. |
-| `tag_directives_end` | `@c.yaml_tag_directive_t` | [in] The end of the %TAG directives list. |
+| `document` | `@yaml_document_t` | [out] An empty document object. |
+| `version_directive` | `@yaml_version_directive_t` | [in] The %YAML directive value or `NULL.` |
+| `tag_directives_start` | `@yaml_tag_directive_t` | [in] The beginning of the %TAG directives list. |
+| `tag_directives_end` | `@yaml_tag_directive_t` | [in] The end of the %TAG directives list. |
 | `start_implicit` | `int` | [in] If the document start indicator is implicit. |
 | `end_implicit` | `int` | [in] If the document end indicator is implicit. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_initialize ( yaml_document_t * document , yaml_version_directive_t * version_directive , yaml_tag_directive_t * tag_directives_start , yaml_tag_directive_t * tag_directives_end , int start_implicit , int end_implicit )
@@ -302,7 +322,7 @@ YAML_DECLARE ( int ) yaml_document_initialize ( yaml_document_t * document , yam
 
 **Native result:** `int`.
 
-**Call shape [`yaml_document_initialize`](../document.lm2#L21442):**
+**Call shape [`yaml_document_initialize`](../document.lm2#L22934):**
 
 ```lm2
 document\config\libyaml\yaml_document_initialize(input_document input_version_directive input_tag_directives_start input_tag_directives_end input_start_implicit input_end_implicit)
@@ -320,11 +340,13 @@ Source: [yaml.h:834](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] An empty event object. |
-| `version_directive` | `@c.yaml_version_directive_t` | [in] The %YAML directive value or `NULL.` |
-| `tag_directives_start` | `@c.yaml_tag_directive_t` | [in] The beginning of the %TAG directives list. |
-| `tag_directives_end` | `@c.yaml_tag_directive_t` | [in] The end of the %TAG directives list. |
+| `event` | `@yaml_event_t` | [out] An empty event object. |
+| `version_directive` | `@yaml_version_directive_t` | [in] The %YAML directive value or `NULL.` |
+| `tag_directives_start` | `@yaml_tag_directive_t` | [in] The beginning of the %TAG directives list. |
+| `tag_directives_end` | `@yaml_tag_directive_t` | [in] The end of the %TAG directives list. |
 | `implicit` | `int` | [in] If the document start indicator is implicit. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_start_event_initialize ( yaml_event_t * event , yaml_version_directive_t * version_directive , yaml_tag_directive_t * tag_directives_start , yaml_tag_directive_t * tag_directives_end , int implicit )
@@ -332,7 +354,7 @@ YAML_DECLARE ( int ) yaml_document_start_event_initialize ( yaml_event_t * event
 
 **Native result:** `int`.
 
-**Call shape [`yaml_document_start_event_initialize`](../document.lm2#L21682):**
+**Call shape [`yaml_document_start_event_initialize`](../document.lm2#L23162):**
 
 ```lm2
 document\config\libyaml\yaml_document_start_event_initialize(input_event input_version_directive input_tag_directives_start input_tag_directives_end input_implicit)
@@ -350,7 +372,9 @@ Source: [yaml.h:524](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] An emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] An emitter object. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_emitter_close ( yaml_emitter_t * emitter )
@@ -358,7 +382,7 @@ YAML_DECLARE ( int ) yaml_emitter_close ( yaml_emitter_t * emitter )
 
 **Native result:** `int`.
 
-**Call shape [`yaml_emitter_close`](../document.lm2#L21811):**
+**Call shape [`yaml_emitter_close`](../document.lm2#L23316):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_close(input_emitter)
@@ -376,7 +400,7 @@ Source: [yaml.h:1982](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] An emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] An emitter object. |
 
 ```c
 YAML_DECLARE ( void ) yaml_emitter_delete ( yaml_emitter_t * emitter )
@@ -404,7 +428,7 @@ parser_error:
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
 
-**Call shape [`yaml_emitter_delete`](../document.lm2#L21834):**
+**Call shape [`yaml_emitter_delete`](../document.lm2#L23339):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_delete(input_emitter)
@@ -422,8 +446,10 @@ Source: [yaml.h:1833](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] An emitter object. |
-| `document` | `@c.yaml_document_t` | [in,out] A document object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] An emitter object. |
+| `document` | `@yaml_document_t` | [in,out] A document object. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_emitter_dump ( yaml_emitter_t * emitter , yaml_document_t * document )
@@ -431,7 +457,7 @@ YAML_DECLARE ( int ) yaml_emitter_dump ( yaml_emitter_t * emitter , yaml_documen
 
 **Native result:** `int`.
 
-**Call shape [`yaml_emitter_dump`](../document.lm2#L21543):**
+**Call shape [`yaml_emitter_dump`](../document.lm2#L23013):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_dump(input_emitter input_document)
@@ -449,8 +475,10 @@ Source: [yaml.h:1999](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] An emitter object. |
-| `event` | `@c.yaml_event_t` | [in,out] An event object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] An emitter object. |
+| `event` | `@yaml_event_t` | [in,out] An event object. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_emitter_emit ( yaml_emitter_t * emitter , yaml_event_t * event )
@@ -478,7 +506,7 @@ return 0;
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
 
-**Call shape [`yaml_emitter_emit`](../document.lm2#L21555):**
+**Call shape [`yaml_emitter_emit`](../document.lm2#L23025):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_emit(input_emitter input_event)
@@ -496,7 +524,9 @@ Source: [yaml.h:1956](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] An emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] An emitter object. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_emitter_flush ( yaml_emitter_t * emitter )
@@ -504,7 +534,7 @@ YAML_DECLARE ( int ) yaml_emitter_flush ( yaml_emitter_t * emitter )
 
 **Native result:** `int`.
 
-**Call shape [`yaml_emitter_flush`](../document.lm2#L21816):**
+**Call shape [`yaml_emitter_flush`](../document.lm2#L23321):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_flush(input_emitter)
@@ -522,7 +552,9 @@ Source: [yaml.h:2010](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [out] An empty parser object. |
+| `emitter` | `@yaml_emitter_t` | [out] An empty parser object. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_emitter_initialize ( yaml_emitter_t * emitter )
@@ -550,7 +582,7 @@ yaml_parser_set_input_file(&parser, stdin);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
 
-**Call shape [`yaml_emitter_initialize`](../document.lm2#L21821):**
+**Call shape [`yaml_emitter_initialize`](../document.lm2#L23326):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_initialize(input_emitter)
@@ -568,7 +600,9 @@ Source: [yaml.h:1824](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] An emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] An emitter object. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_emitter_open ( yaml_emitter_t * emitter )
@@ -576,7 +610,7 @@ YAML_DECLARE ( int ) yaml_emitter_open ( yaml_emitter_t * emitter )
 
 **Native result:** `int`.
 
-**Call shape [`yaml_emitter_open`](../document.lm2#L21826):**
+**Call shape [`yaml_emitter_open`](../document.lm2#L23331):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_open(input_emitter)
@@ -594,8 +628,8 @@ Source: [yaml.h:1969](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] An emitter object. |
-| `line_break` | `c.yaml_break_t` | [in] The preferred line break. |
+| `emitter` | `@yaml_emitter_t` | [in,out] An emitter object. |
+| `line_break` | `yaml_break_t` | [in] The preferred line break. |
 
 ```c
 YAML_DECLARE ( void ) yaml_emitter_set_break ( yaml_emitter_t * emitter , yaml_break_t line_break )
@@ -603,7 +637,7 @@ YAML_DECLARE ( void ) yaml_emitter_set_break ( yaml_emitter_t * emitter , yaml_b
 
 **Native result:** `void`.
 
-**Call shape [`yaml_emitter_set_break`](../document.lm2#L21468):**
+**Call shape [`yaml_emitter_set_break`](../document.lm2#L23049):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_break(input_emitter input_line_break)
@@ -621,7 +655,7 @@ Source: [yaml.h:1939](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] An emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] An emitter object. |
 | `canonical` | `int` | [in] If the output is canonical. |
 
 ```c
@@ -650,7 +684,7 @@ while (!done)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
 
-**Call shape [`yaml_emitter_set_canonical`](../document.lm2#L21490):**
+**Call shape [`yaml_emitter_set_canonical`](../document.lm2#L22945):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_canonical(input_emitter input_canonical)
@@ -668,8 +702,8 @@ Source: [yaml.h:1899](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] An emitter object. |
-| `encoding` | `c.yaml_encoding_t` | [in] The output encoding. |
+| `emitter` | `@yaml_emitter_t` | [in,out] An emitter object. |
+| `encoding` | `yaml_encoding_t` | [in] The output encoding. |
 
 ```c
 YAML_DECLARE ( void ) yaml_emitter_set_encoding ( yaml_emitter_t * emitter , yaml_encoding_t encoding )
@@ -677,7 +711,7 @@ YAML_DECLARE ( void ) yaml_emitter_set_encoding ( yaml_emitter_t * emitter , yam
 
 **Native result:** `void`.
 
-**Call shape [`yaml_emitter_set_encoding`](../document.lm2#L21479):**
+**Call shape [`yaml_emitter_set_encoding`](../document.lm2#L23060):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_encoding(input_emitter input_encoding)
@@ -695,7 +729,7 @@ Source: [yaml.h:1888](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] An emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] An emitter object. |
 | `indent` | `int` | [in] The indentation increment (1 < . < 10). |
 
 ```c
@@ -704,7 +738,7 @@ YAML_DECLARE ( void ) yaml_emitter_set_indent ( yaml_emitter_t * emitter , int i
 
 **Native result:** `void`.
 
-**Call shape [`yaml_emitter_set_indent`](../document.lm2#L21500):**
+**Call shape [`yaml_emitter_set_indent`](../document.lm2#L22955):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_indent(input_emitter input_indent)
@@ -722,8 +756,8 @@ Source: [yaml.h:1909](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] An emitter object. |
-| `handler` | `@c.yaml_write_handler_t` | [in] A write handler. |
+| `emitter` | `@yaml_emitter_t` | [in,out] An emitter object. |
+| `handler` | `@yaml_write_handler_t` | [in] A write handler. |
 | `data` | `@` | [in] Any application data for passing to the write handler. |
 
 ```c
@@ -732,7 +766,7 @@ YAML_DECLARE ( void ) yaml_emitter_set_output ( yaml_emitter_t * emitter , yaml_
 
 **Native result:** `void`.
 
-**Call shape [`yaml_emitter_set_output`](../document.lm2#L21568):**
+**Call shape [`yaml_emitter_set_output`](../document.lm2#L23038):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_output(input_emitter input_handler input_data)
@@ -750,8 +784,8 @@ Source: [yaml.h:1877](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] An emitter object. |
-| `file` | `@c.FILE` | [in] An open file. |
+| `emitter` | `@yaml_emitter_t` | [in,out] An emitter object. |
+| `file` | `@FILE` | [in] An open file. |
 
 ```c
 YAML_DECLARE ( void ) yaml_emitter_set_output_file ( yaml_emitter_t * emitter , FILE * file )
@@ -779,7 +813,7 @@ while (!done)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
 
-**Call shape [`yaml_emitter_set_output_file`](../document.lm2#L21531):**
+**Call shape [`yaml_emitter_set_output_file`](../document.lm2#L22986):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_output_file(input_emitter input_file)
@@ -797,8 +831,8 @@ Source: [yaml.h:1865](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] An emitter object. |
-| `output` | `c.lmx_documents_libyaml_unsigned_char_b55692427b` | [in] An output buffer. |
+| `emitter` | `@yaml_emitter_t` | [in,out] An emitter object. |
+| `output` | `@uchar` | [in] An output buffer. |
 | `size` | `size_t` | [in] The buffer size. |
 | `size_written` | `@size_t` | [in] The pointer to save the number of written bytes. |
 
@@ -808,7 +842,7 @@ YAML_DECLARE ( void ) yaml_emitter_set_output_string ( yaml_emitter_t * emitter 
 
 **Native result:** `void`.
 
-**Call shape [`yaml_emitter_set_output_string`](../document.lm2#L21457):**
+**Call shape [`yaml_emitter_set_output_string`](../document.lm2#L23001):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_output_string(input_emitter input_output input_size input_size_written)
@@ -826,7 +860,7 @@ Source: [yaml.h:1851](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] An emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] An emitter object. |
 | `unicode` | `int` | [in] If unescaped Unicode characters are allowed. |
 
 ```c
@@ -855,7 +889,7 @@ while (!done)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
 
-**Call shape [`yaml_emitter_set_unicode`](../document.lm2#L21510):**
+**Call shape [`yaml_emitter_set_unicode`](../document.lm2#L22965):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_unicode(input_emitter input_unicode)
@@ -873,7 +907,7 @@ Source: [yaml.h:1929](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] An emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] An emitter object. |
 | `width` | `int` | [in] The preferred line width. |
 
 ```c
@@ -882,7 +916,7 @@ YAML_DECLARE ( void ) yaml_emitter_set_width ( yaml_emitter_t * emitter , int wi
 
 **Native result:** `void`.
 
-**Call shape [`yaml_emitter_set_width`](../document.lm2#L21520):**
+**Call shape [`yaml_emitter_set_width`](../document.lm2#L22975):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_width(input_emitter input_width)
@@ -900,7 +934,7 @@ Source: [yaml.h:1919](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [in,out] An event object. |
+| `event` | `@yaml_event_t` | [in,out] An event object. |
 
 ```c
 YAML_DECLARE ( void ) yaml_event_delete ( yaml_event_t * event )
@@ -908,7 +942,7 @@ YAML_DECLARE ( void ) yaml_event_delete ( yaml_event_t * event )
 
 **Native result:** `void`.
 
-**Call shape [`yaml_event_delete`](../document.lm2#L21862):**
+**Call shape [`yaml_event_delete`](../document.lm2#L23367):**
 
 ```lm2
 document\config\libyaml\yaml_event_delete(input_event)
@@ -926,13 +960,15 @@ Source: [yaml.h:657](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 YAML_DECLARE ( int ) yaml_get_max_nest_level ( void )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`yaml_get_max_nest_level`](../document.lm2#L21783):**
+**Call shape [`yaml_get_max_nest_level`](../document.lm2#L23275):**
 
 ```lm2
 document\config\libyaml\yaml_get_max_nest_level()
@@ -962,7 +998,7 @@ YAML_DECLARE ( void ) yaml_get_version ( int * major , int * minor , int * patch
 
 **Native result:** `void`.
 
-**Call shape [`yaml_get_version`](../document.lm2#L21902):**
+**Call shape [`yaml_get_version`](../document.lm2#L23288):**
 
 ```lm2
 document\config\libyaml\yaml_get_version(input_major input_minor input_patch)
@@ -980,13 +1016,15 @@ Source: [yaml.h:70](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 YAML_DECLARE ( const char * ) yaml_get_version_string ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`yaml_get_version_string`](../document.lm2#L21775):**
+**Call shape [`yaml_get_version_string`](../document.lm2#L23267):**
 
 ```lm2
 document\config\libyaml\yaml_get_version_string()
@@ -1006,7 +1044,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] An empty event object. |
+| `event` | `@yaml_event_t` | [out] An empty event object. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_mapping_end_event_initialize ( yaml_event_t * event )
@@ -1014,7 +1054,7 @@ YAML_DECLARE ( int ) yaml_mapping_end_event_initialize ( yaml_event_t * event )
 
 **Native result:** `int`.
 
-**Call shape [`yaml_mapping_end_event_initialize`](../document.lm2#L21844):**
+**Call shape [`yaml_mapping_end_event_initialize`](../document.lm2#L23349):**
 
 ```lm2
 document\config\libyaml\yaml_mapping_end_event_initialize(input_event)
@@ -1032,11 +1072,13 @@ Source: [yaml.h:648](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] An empty event object. |
-| `anchor` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] The mapping anchor or `NULL.` |
-| `tag` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] The mapping tag or `NULL.` |
+| `event` | `@yaml_event_t` | [out] An empty event object. |
+| `anchor` | `@const_yaml_char_t` | [in] The mapping anchor or `NULL.` |
+| `tag` | `@const_yaml_char_t` | [in] The mapping tag or `NULL.` |
 | `implicit` | `int` | [in] If the tag may be omitted. |
-| `style` | `c.yaml_mapping_style_t` | [in] The mapping style. |
+| `style` | `yaml_mapping_style_t` | [in] The mapping style. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_mapping_start_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor , const yaml_char_t * tag , int implicit , yaml_mapping_style_t style )
@@ -1044,7 +1086,7 @@ YAML_DECLARE ( int ) yaml_mapping_start_event_initialize ( yaml_event_t * event 
 
 **Native result:** `int`.
 
-**Call shape [`yaml_mapping_start_event_initialize`](../document.lm2#L21586):**
+**Call shape [`yaml_mapping_start_event_initialize`](../document.lm2#L23120):**
 
 ```lm2
 document\config\libyaml\yaml_mapping_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
@@ -1062,7 +1104,7 @@ Source: [yaml.h:635](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] A parser object. |
+| `parser` | `@yaml_parser_t` | [in,out] A parser object. |
 
 ```c
 YAML_DECLARE ( void ) yaml_parser_delete ( yaml_parser_t * parser )
@@ -1090,7 +1132,7 @@ parser_error:
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
 
-**Call shape [`yaml_parser_delete`](../document.lm2#L21880):**
+**Call shape [`yaml_parser_delete`](../document.lm2#L23385):**
 
 ```lm2
 document\config\libyaml\yaml_parser_delete(input_parser)
@@ -1108,7 +1150,9 @@ Source: [yaml.h:1332](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [out] An empty parser object. |
+| `parser` | `@yaml_parser_t` | [out] An empty parser object. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_parser_initialize ( yaml_parser_t * parser )
@@ -1136,7 +1180,7 @@ if (!yaml_emitter_initialize(&emitter))
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
 
-**Call shape [`yaml_parser_initialize`](../document.lm2#L21872):**
+**Call shape [`yaml_parser_initialize`](../document.lm2#L23377):**
 
 ```lm2
 document\config\libyaml\yaml_parser_initialize(input_parser)
@@ -1154,8 +1198,10 @@ Source: [yaml.h:1323](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] A parser object. |
-| `document` | `@c.yaml_document_t` | [out] An empty document object. |
+| `parser` | `@yaml_parser_t` | [in,out] A parser object. |
+| `document` | `@yaml_document_t` | [out] An empty document object. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_parser_load ( yaml_parser_t * parser , yaml_document_t * document )
@@ -1163,7 +1209,7 @@ YAML_DECLARE ( int ) yaml_parser_load ( yaml_parser_t * parser , yaml_document_t
 
 **Native result:** `int`.
 
-**Call shape [`yaml_parser_load`](../document.lm2#L21729):**
+**Call shape [`yaml_parser_load`](../document.lm2#L23210):**
 
 ```lm2
 document\config\libyaml\yaml_parser_load(input_parser input_document)
@@ -1181,8 +1227,10 @@ Source: [yaml.h:1457](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] A parser object. |
-| `event` | `@c.yaml_event_t` | [out] An empty event object. |
+| `parser` | `@yaml_parser_t` | [in,out] A parser object. |
+| `event` | `@yaml_event_t` | [out] An empty event object. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_parser_parse ( yaml_parser_t * parser , yaml_event_t * event )
@@ -1210,7 +1258,7 @@ while (!done)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
 
-**Call shape [`yaml_parser_parse`](../document.lm2#L21741):**
+**Call shape [`yaml_parser_parse`](../document.lm2#L23222):**
 
 ```lm2
 document\config\libyaml\yaml_parser_parse(input_parser input_event)
@@ -1228,8 +1276,10 @@ Source: [yaml.h:1432](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] A parser object. |
-| `token` | `@c.yaml_token_t` | [out] An empty token object. |
+| `parser` | `@yaml_parser_t` | [in,out] A parser object. |
+| `token` | `@yaml_token_t` | [out] An empty token object. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_parser_scan ( yaml_parser_t * parser , yaml_token_t * token )
@@ -1237,7 +1287,7 @@ YAML_DECLARE ( int ) yaml_parser_scan ( yaml_parser_t * parser , yaml_token_t * 
 
 **Native result:** `int`.
 
-**Call shape [`yaml_parser_scan`](../document.lm2#L21766):**
+**Call shape [`yaml_parser_scan`](../document.lm2#L23247):**
 
 ```lm2
 document\config\libyaml\yaml_parser_scan(input_parser input_token)
@@ -1255,8 +1305,8 @@ Source: [yaml.h:1408](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] A parser object. |
-| `encoding` | `c.yaml_encoding_t` | [in] The source encoding. |
+| `parser` | `@yaml_parser_t` | [in,out] A parser object. |
+| `encoding` | `yaml_encoding_t` | [in] The source encoding. |
 
 ```c
 YAML_DECLARE ( void ) yaml_parser_set_encoding ( yaml_parser_t * parser , yaml_encoding_t encoding )
@@ -1264,7 +1314,7 @@ YAML_DECLARE ( void ) yaml_parser_set_encoding ( yaml_parser_t * parser , yaml_e
 
 **Native result:** `void`.
 
-**Call shape [`yaml_parser_set_encoding`](../document.lm2#L21706):**
+**Call shape [`yaml_parser_set_encoding`](../document.lm2#L23258):**
 
 ```lm2
 document\config\libyaml\yaml_parser_set_encoding(input_parser input_encoding)
@@ -1282,8 +1332,8 @@ Source: [yaml.h:1384](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] A parser object. |
-| `handler` | `@c.yaml_read_handler_t` | [in] A read handler. |
+| `parser` | `@yaml_parser_t` | [in,out] A parser object. |
+| `handler` | `@yaml_read_handler_t` | [in] A read handler. |
 | `data` | `@` | [in] Any application data for passing to the read handler. |
 
 ```c
@@ -1292,7 +1342,7 @@ YAML_DECLARE ( void ) yaml_parser_set_input ( yaml_parser_t * parser , yaml_read
 
 **Native result:** `void`.
 
-**Call shape [`yaml_parser_set_input`](../document.lm2#L21754):**
+**Call shape [`yaml_parser_set_input`](../document.lm2#L23235):**
 
 ```lm2
 document\config\libyaml\yaml_parser_set_input(input_parser input_handler input_data)
@@ -1310,8 +1360,8 @@ Source: [yaml.h:1373](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] A parser object. |
-| `file` | `@c.FILE` | [in] An open file. |
+| `parser` | `@yaml_parser_t` | [in,out] A parser object. |
+| `file` | `@FILE` | [in] An open file. |
 
 ```c
 YAML_DECLARE ( void ) yaml_parser_set_input_file ( yaml_parser_t * parser , FILE * file )
@@ -1339,7 +1389,7 @@ yaml_emitter_set_unicode(&emitter, unicode);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
 
-**Call shape [`yaml_parser_set_input_file`](../document.lm2#L21717):**
+**Call shape [`yaml_parser_set_input_file`](../document.lm2#L23198):**
 
 ```lm2
 document\config\libyaml\yaml_parser_set_input_file(input_parser input_file)
@@ -1357,8 +1407,8 @@ Source: [yaml.h:1361](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] A parser object. |
-| `input` | `c.lmx_documents_libyaml_readonly_unsigned_char_cd5376addc` | [in] A source data. |
+| `parser` | `@yaml_parser_t` | [in,out] A parser object. |
+| `input` | `const_uchar_ptr` | [in] A source data. |
 | `size` | `size_t` | [in] The length of the source data in bytes. |
 
 ```c
@@ -1367,7 +1417,7 @@ YAML_DECLARE ( void ) yaml_parser_set_input_string ( yaml_parser_t * parser , co
 
 **Native result:** `void`.
 
-**Call shape [`yaml_parser_set_input_string`](../document.lm2#L21695):**
+**Call shape [`yaml_parser_set_input_string`](../document.lm2#L23187):**
 
 ```lm2
 document\config\libyaml\yaml_parser_set_input_string(input_parser input_input input_size)
@@ -1385,14 +1435,16 @@ Source: [yaml.h:1347](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] An empty event object. |
-| `anchor` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] The scalar anchor or `NULL.` |
-| `tag` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] The scalar tag or `NULL.` |
-| `value` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] The scalar value. |
+| `event` | `@yaml_event_t` | [out] An empty event object. |
+| `anchor` | `@const_yaml_char_t` | [in] The scalar anchor or `NULL.` |
+| `tag` | `@const_yaml_char_t` | [in] The scalar tag or `NULL.` |
+| `value` | `@const_yaml_char_t` | [in] The scalar value. |
 | `length` | `int` | [in] The length of the scalar value. |
 | `plain_implicit` | `int` | [in] If the tag may be omitted for the plain style. |
 | `quoted_implicit` | `int` | [in] If the tag may be omitted for any non-plain style. |
-| `style` | `c.yaml_scalar_style_t` | [in] The scalar style. |
+| `style` | `yaml_scalar_style_t` | [in] The scalar style. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_scalar_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor , const yaml_char_t * tag , const yaml_char_t * value , int length , int plain_implicit , int quoted_implicit , yaml_scalar_style_t style )
@@ -1400,7 +1452,7 @@ YAML_DECLARE ( int ) yaml_scalar_event_initialize ( yaml_event_t * event , const
 
 **Native result:** `int`.
 
-**Call shape [`yaml_scalar_event_initialize`](../document.lm2#L21628):**
+**Call shape [`yaml_scalar_event_initialize`](../document.lm2#L23144):**
 
 ```lm2
 document\config\libyaml\yaml_scalar_event_initialize(input_event input_anchor input_tag input_value input_length input_plain_implicit input_quoted_implicit input_style)
@@ -1418,7 +1470,9 @@ Source: [yaml.h:580](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] An empty event object. |
+| `event` | `@yaml_event_t` | [out] An empty event object. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_sequence_end_event_initialize ( yaml_event_t * event )
@@ -1426,7 +1480,7 @@ YAML_DECLARE ( int ) yaml_sequence_end_event_initialize ( yaml_event_t * event )
 
 **Native result:** `int`.
 
-**Call shape [`yaml_sequence_end_event_initialize`](../document.lm2#L21849):**
+**Call shape [`yaml_sequence_end_event_initialize`](../document.lm2#L23354):**
 
 ```lm2
 document\config\libyaml\yaml_sequence_end_event_initialize(input_event)
@@ -1444,11 +1498,13 @@ Source: [yaml.h:616](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] An empty event object. |
-| `anchor` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] The sequence anchor or `NULL.` |
-| `tag` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] The sequence tag or `NULL.` |
+| `event` | `@yaml_event_t` | [out] An empty event object. |
+| `anchor` | `@const_yaml_char_t` | [in] The sequence anchor or `NULL.` |
+| `tag` | `@const_yaml_char_t` | [in] The sequence tag or `NULL.` |
 | `implicit` | `int` | [in] If the tag may be omitted. |
-| `style` | `c.yaml_sequence_style_t` | [in] The sequence style. |
+| `style` | `yaml_sequence_style_t` | [in] The sequence style. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_sequence_start_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor , const yaml_char_t * tag , int implicit , yaml_sequence_style_t style )
@@ -1456,7 +1512,7 @@ YAML_DECLARE ( int ) yaml_sequence_start_event_initialize ( yaml_event_t * event
 
 **Native result:** `int`.
 
-**Call shape [`yaml_sequence_start_event_initialize`](../document.lm2#L21604):**
+**Call shape [`yaml_sequence_start_event_initialize`](../document.lm2#L23102):**
 
 ```lm2
 document\config\libyaml\yaml_sequence_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
@@ -1482,7 +1538,7 @@ YAML_DECLARE ( void ) yaml_set_max_nest_level ( int max )
 
 **Native result:** `void`.
 
-**Call shape [`yaml_set_max_nest_level`](../document.lm2#L21334):**
+**Call shape [`yaml_set_max_nest_level`](../document.lm2#L22826):**
 
 ```lm2
 document\config\libyaml\yaml_set_max_nest_level(input_max)
@@ -1500,7 +1556,9 @@ Source: [yaml.h:1491](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a239
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] An empty event object. |
+| `event` | `@yaml_event_t` | [out] An empty event object. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_stream_end_event_initialize ( yaml_event_t * event )
@@ -1508,7 +1566,7 @@ YAML_DECLARE ( int ) yaml_stream_end_event_initialize ( yaml_event_t * event )
 
 **Native result:** `int`.
 
-**Call shape [`yaml_stream_end_event_initialize`](../document.lm2#L21854):**
+**Call shape [`yaml_stream_end_event_initialize`](../document.lm2#L23359):**
 
 ```lm2
 document\config\libyaml\yaml_stream_end_event_initialize(input_event)
@@ -1526,8 +1584,10 @@ Source: [yaml.h:502](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] An empty event object. |
-| `encoding` | `c.yaml_encoding_t` | [in] The stream encoding. |
+| `event` | `@yaml_event_t` | [out] An empty event object. |
+| `encoding` | `yaml_encoding_t` | [in] The stream encoding. |
+
+**LMX result type:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_stream_start_event_initialize ( yaml_event_t * event , yaml_encoding_t encoding )
@@ -1535,7 +1595,7 @@ YAML_DECLARE ( int ) yaml_stream_start_event_initialize ( yaml_event_t * event ,
 
 **Native result:** `int`.
 
-**Call shape [`yaml_stream_start_event_initialize`](../document.lm2#L21652):**
+**Call shape [`yaml_stream_start_event_initialize`](../document.lm2#L23174):**
 
 ```lm2
 document\config\libyaml\yaml_stream_start_event_initialize(input_event input_encoding)
@@ -1553,7 +1613,7 @@ Source: [yaml.h:490](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a2397
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `token` | `@c.yaml_token_t` | [in,out] A token object. |
+| `token` | `@yaml_token_t` | [in,out] A token object. |
 
 ```c
 YAML_DECLARE ( void ) yaml_token_delete ( yaml_token_t * token )
@@ -1561,7 +1621,7 @@ YAML_DECLARE ( void ) yaml_token_delete ( yaml_token_t * token )
 
 **Native result:** `void`.
 
-**Call shape [`yaml_token_delete`](../document.lm2#L21889):**
+**Call shape [`yaml_token_delete`](../document.lm2#L23394):**
 
 ```lm2
 document\config\libyaml\yaml_token_delete(input_token)

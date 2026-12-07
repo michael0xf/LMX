@@ -32,13 +32,13 @@
 | `buf`, `buf_size` | Буфер для двоичного дескриптора отчёта и его ёмкость в байтах. |
 | `milliseconds` | Предел ожидания read_timeout в миллисекундах; -1 означает блокирующее ожидание. |
 
-- [`io\device\hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L132)
+- [`io\device\hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L161)
 
   Получите отчет о входных данных с устройства HID.
 
   **Результат:** количество прочитанных byte плюс один для отчета ID (который все еще находится в первом byte) или -1 при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L132):**
+  **Форма вызова [`SDL_hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L161):**
 
   ```lm2
   io\device\sdl\hid_get_input_report(input_dev input_data input_length)
@@ -50,13 +50,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_52c8bc95baeec7cc).
 
-- [`io\device\hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L100)
+- [`io\device\hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L129)
 
   Получите descriptor отчета с устройства HID.
 
   **Результат:** количество фактически скопированных byte или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L100):**
+  **Форма вызова [`SDL_hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L129):**
 
   ```lm2
   io\device\sdl\hid_get_report_descriptor(input_dev input_buf input_buf_size)
@@ -68,13 +68,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_02e93c1250e57912).
 
-- [`io\device\hid_read`](../../docs/core_catalog/bindings/io.lm2#L143)
+- [`io\device\hid_read`](../../docs/core_catalog/bindings/io.lm2#L172)
 
   Прочтите отчет о вводе с устройства HID.
 
   **Результат:** фактическое количество прочитанных byte и -1 при сбое; позвоните SDL_GetError() для получения дополнительной информации. Если ни один packet не был доступен для чтения и handle находится в неблокирующем режиме, эта function возвращает 0.
 
-  **Форма вызова [`SDL_hid_read`](../../docs/core_catalog/bindings/io.lm2#L143):**
+  **Форма вызова [`SDL_hid_read`](../../docs/core_catalog/bindings/io.lm2#L172):**
 
   ```lm2
   io\device\sdl\hid_read(input_dev input_data input_length)
@@ -86,13 +86,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f0c71d80cac7b5db).
 
-- [`io\device\hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L163)
+- [`io\device\hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L192)
 
   Прочтите отчет о вводе с устройства HID с timeout.
 
   **Результат:** фактическое количество прочитанных byte и включение -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Если ни один packet не был доступен для чтения в течение периода ожидания, эта function возвращает 0.
 
-  **Форма вызова [`SDL_hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L163):**
+  **Форма вызова [`SDL_hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L192):**
 
   ```lm2
   io\device\sdl\hid_read_timeout(input_dev input_data input_length input_milliseconds)
@@ -114,13 +114,13 @@
 | `dev` | Открытое HID-устройство назначения. |
 | `data`, `length` | Входной отчёт и его размер в байтах, включая идентификатор отчёта в data[0]. Для отчёта без номера первым байтом передают 0. |
 
-- [`io\device\hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L75)
+- [`io\device\hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L72)
 
   Отправьте отчет о функции на устройство.
 
   **Результат:** фактическое количество записанных byte и -1 при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L75):**
+  **Форма вызова [`SDL_hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L72):**
 
   ```lm2
   io\device\sdl\hid_send_feature_report(input_dev input_data input_length)
@@ -132,13 +132,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_03559425693b43f5).
 
-- [`io\device\hid_write`](../../docs/core_catalog/bindings/io.lm2#L84)
+- [`io\device\hid_write`](../../docs/core_catalog/bindings/io.lm2#L81)
 
   Напишите отчет о выводе на устройство HID.
 
   **Результат:** фактическое количество записанных byte и включение -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_write`](../../docs/core_catalog/bindings/io.lm2#L84):**
+  **Форма вызова [`SDL_hid_write`](../../docs/core_catalog/bindings/io.lm2#L81):**
 
   ```lm2
   io\device\sdl\hid_write(input_dev input_data input_length)
@@ -166,11 +166,11 @@
 
 Init/exit управляют подсистемой HID без аргументов; device_change_count возвращает счётчик изменений списка устройств.
 
-- [`io\device\hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L13)
+- [`io\device\hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L253)
 
   Запустите или остановите сканирование BLE на iOS и tvOS для сопряжения контроллеров Steam.
 
-  **Форма вызова [`SDL_hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L13):**
+  **Форма вызова [`SDL_hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L253):**
 
   ```lm2
   io\device\sdl\hid_ble_scan(input_active)
@@ -182,13 +182,13 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fb18ed571759d8b6).
 
-- [`io\device\hid_close`](../../docs/core_catalog/bindings/io.lm2#L281)
+- [`io\device\hid_close`](../../docs/core_catalog/bindings/io.lm2#L305)
 
   Закройте устройство HID.
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_close`](../../docs/core_catalog/bindings/io.lm2#L281):**
+  **Форма вызова [`SDL_hid_close`](../../docs/core_catalog/bindings/io.lm2#L305):**
 
   ```lm2
   io\device\sdl\hid_close(input_dev)
@@ -200,13 +200,13 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b4d54f4f91eefd37).
 
-- [`io\device\hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L241)
+- [`io\device\hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L265)
 
   Проверьте, были ли добавлены или удалены устройства.
 
   **Результат:** счетчик изменений, который увеличивается при каждом потенциальном изменении устройства, или 0, если обнаружение изменения устройства недоступно.
 
-  **Форма вызова [`SDL_hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L241):**
+  **Форма вызова [`SDL_hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L265):**
 
   ```lm2
   io\device\sdl\hid_device_change_count()
@@ -218,13 +218,13 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7dc3ac42d9858536).
 
-- [`io\device\hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L42)
+- [`io\device\hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L343)
 
   Перечислите устройства HID.
 
   **Результат:** pointer на связанный список type SDL_hid_device_info, содержащий информацию о подключенных к системе устройствах HID, или NULL в случае сбоя. Освободите этот связанный список, вызвав SDL_hid_free_enumeration().
 
-  **Форма вызова [`SDL_hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L42):**
+  **Форма вызова [`SDL_hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L343):**
 
   ```lm2
   io\device\sdl\hid_enumerate(input_vendor_id input_product_id)
@@ -236,13 +236,13 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1951b67f3cebbbd8).
 
-- [`io\device\hid_exit`](../../docs/core_catalog/bindings/io.lm2#L251)
+- [`io\device\hid_exit`](../../docs/core_catalog/bindings/io.lm2#L275)
 
   Завершите работу над библиотекой HIDAPI.
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_exit`](../../docs/core_catalog/bindings/io.lm2#L251):**
+  **Форма вызова [`SDL_hid_exit`](../../docs/core_catalog/bindings/io.lm2#L275):**
 
   ```lm2
   io\device\sdl\hid_exit()
@@ -254,11 +254,11 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3946230861bc0584).
 
-- [`io\device\hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L303)
+- [`io\device\hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L327)
 
   Освободите связанный список перечисления.
 
-  **Форма вызова [`SDL_hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L303):**
+  **Форма вызова [`SDL_hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L327):**
 
   ```lm2
   io\device\sdl\hid_free_enumeration(input_devs)
@@ -270,13 +270,13 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bf5a74159897a17).
 
-- [`io\device\hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L293)
+- [`io\device\hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L317)
 
   Получите информацию об устройстве с устройства HID.
 
   **Результат:** pointer на SDL_hid_device_info для этого hid_device или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Эта структура действительна до тех пор, пока устройство не будет закрыто с помощью SDL_hid_close().
 
-  **Форма вызова [`SDL_hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L293):**
+  **Форма вызова [`SDL_hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L317):**
 
   ```lm2
   io\device\sdl\hid_get_device_info(input_dev)
@@ -288,13 +288,13 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c51ea612764c4e66).
 
-- [`io\device\hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L119)
+- [`io\device\hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L148)
 
   Получите отчет о функциях устройства HID.
 
   **Результат:** количество прочитанных byte плюс один для отчета ID (который все еще находится в первом byte) или -1 при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L119):**
+  **Форма вызова [`SDL_hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L148):**
 
   ```lm2
   io\device\sdl\hid_get_feature_report(input_dev input_data input_length)
@@ -306,13 +306,13 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_efc010c3e4ba20dc).
 
-- [`io\device\hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L195)
+- [`io\device\hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L113)
 
   Получите string от устройства HID на основе его строкового index.
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L195):**
+  **Форма вызова [`SDL_hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L113):**
 
   ```lm2
   io\device\sdl\hid_get_indexed_string(input_dev input_string_index input_string input_maxlen)
@@ -324,13 +324,13 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_97adcbe6ce69b39b).
 
-- [`io\device\hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L211)
+- [`io\device\hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L208)
 
   Получите string производителя с устройства HID.
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L211):**
+  **Форма вызова [`SDL_hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L208):**
 
   ```lm2
   io\device\sdl\hid_get_manufacturer_string(input_dev input_string input_maxlen)
@@ -342,13 +342,13 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9b67b2a31ff5a56a).
 
-- [`io\device\hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L220)
+- [`io\device\hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L217)
 
   Получите string продукта с устройства HID.
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L220):**
+  **Форма вызова [`SDL_hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L217):**
 
   ```lm2
   io\device\sdl\hid_get_product_string(input_dev input_string input_maxlen)
@@ -360,13 +360,13 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_57f8d82559a34ec9).
 
-- [`io\device\hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L270)
+- [`io\device\hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L294)
 
   Получите свойства, связанные с SDL_hid_device.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L270):**
+  **Форма вызова [`SDL_hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L294):**
 
   ```lm2
   io\device\sdl\hid_get_properties(input_dev)
@@ -378,13 +378,13 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_290fb28b0b8e66cf).
 
-- [`io\device\hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L229)
+- [`io\device\hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L226)
 
   Получите string серийного номера с устройства HID.
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L229):**
+  **Форма вызова [`SDL_hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L226):**
 
   ```lm2
   io\device\sdl\hid_get_serial_number_string(input_dev input_string input_maxlen)
@@ -396,13 +396,13 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2a2aded1b6ed32a8).
 
-- [`io\device\hid_init`](../../docs/core_catalog/bindings/io.lm2#L258)
+- [`io\device\hid_init`](../../docs/core_catalog/bindings/io.lm2#L282)
 
   Инициализируйте библиотеку HIDAPI.
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_init`](../../docs/core_catalog/bindings/io.lm2#L258):**
+  **Форма вызова [`SDL_hid_init`](../../docs/core_catalog/bindings/io.lm2#L282):**
 
   ```lm2
   io\device\sdl\hid_init()
@@ -414,13 +414,13 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58d415123058211b).
 
-- [`io\device\hid_open`](../../docs/core_catalog/bindings/io.lm2#L59)
+- [`io\device\hid_open`](../../docs/core_catalog/bindings/io.lm2#L243)
 
   Откройте устройство HID, используя продукт ID (VID),  от производителя ID (PID)  и, при необходимости, серийный номер.
 
   **Результат:** pointer на object SDL_hid_device в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_open`](../../docs/core_catalog/bindings/io.lm2#L59):**
+  **Форма вызова [`SDL_hid_open`](../../docs/core_catalog/bindings/io.lm2#L243):**
 
   ```lm2
   io\device\sdl\hid_open(input_vendor_id input_product_id input_serial_number)
@@ -432,13 +432,13 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_66a104d18d2902a3).
 
-- [`io\device\hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L26)
+- [`io\device\hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L56)
 
   Откройте устройство HID по его пути.
 
   **Результат:** pointer на object SDL_hid_device в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L26):**
+  **Форма вызова [`SDL_hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L56):**
 
   ```lm2
   io\device\sdl\hid_open_path(input_path)
@@ -450,13 +450,13 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_08eac81d3fb4233d).
 
-- [`io\device\hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L177)
+- [`io\device\hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L95)
 
   Установите неблокирующий handle устройства.
 
   **Результат:** 0 в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L177):**
+  **Форма вызова [`SDL_hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L95):**
 
   ```lm2
   io\device\sdl\hid_set_nonblocking(input_dev input_nonblock)

@@ -4,6 +4,7 @@ C99Help_text_paths_cwalk:
     []char: component "text_paths:cwalk"
     []char: revision "2026-12-06"
     []char: adapterFile "os.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/text_paths_cwalk.lmx"
     []char: methodGuide "help/text_paths_cwalk.md#method-capi_1470bbef0221734d"
     Brief:
@@ -55,11 +56,11 @@ C99Help_text_paths_cwalk:
             []char: valueNotation "8"
     ---
     Contracts:
-        ObserveBuffer :: (c.lmx_text_paths_cwalk_readonly_char_32b77d4d53: input0; @char: input1; size_t: input2; size_t: nativeResult; return: []u8)
+        ObserveBuffer :: (const_char_ptr: input0; @char: input1; size_t: input2; size_t: nativeResult; return: []uint8_t)
     ---
     Examples:
         usage:
-            c.lmx_text_paths_cwalk_readonly_char_32b77d4d53: path
+            const_char_ptr: path
             @char: buffer
             size_t: buffer_size
             return: size_t
@@ -76,10 +77,10 @@ C99Help_text_paths_cwalk:
         observationBuffer:
             []char: argument "observeBuffer"
             []char: meaning "The normalized NUL-terminated path /a/c. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-            []char: resultType "[]u8"
+            []char: resultType "[]uint8_t"
             []char: expected "[47, 97, 47, 99, 0]"
         behavior:
-            c.lmx_text_paths_cwalk_readonly_char_32b77d4d53: path
+            const_char_ptr: path
             @char: buffer
             size_t: buffer_size
             @C99Help_text_paths_cwalk\Contracts\ObserveBuffer: observeBuffer
@@ -87,13 +88,13 @@ C99Help_text_paths_cwalk:
             check:
                 throws: copy(@observeBuffer\throws)
                 @C99Help_text_paths_cwalk\Contracts\ObserveBuffer: savedBuffer observeBuffer
-                c.lmx_text_paths_cwalk_readonly_char_32b77d4d53: input00_00 path
+                const_char_ptr: input00_00 path
                 @char: input00_01 buffer
                 size_t: input00_02 buffer_size
                 size_t: actual00 C99Help_text_paths_cwalk\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (4)
                     return: 0
-                []u8: observed0Buffer savedBuffer(input00_00 input00_01 input00_02 actual00)
+                []uint8_t: observed0Buffer savedBuffer(input00_00 input00_01 input00_02 actual00)
                 if: length(observed0Buffer) != 5
                     return: 0
                 if: observed0Buffer[0] != 47

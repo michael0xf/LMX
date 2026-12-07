@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tml_message` | — |
+| `f` | `@tml_message` | — |
+
+**LMX result type:** `TMLDEF_void`.
 
 ```c
 TMLDEF void tml_free ( tml_message * f )
@@ -23,7 +25,7 @@ Free all the memory of the linked message list (can also call free() manually)
 
 **Native result:** `TMLDEF void`.
 
-**Call shape [`tml_free`](../audio.lm2#L584):**
+**Call shape [`tml_free`](../audio.lm2#L714):**
 
 ```lm2
 audio\TinySoundFont\tml_free(input_f)
@@ -41,12 +43,14 @@ Source: [tml.h:140](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `first_message` | `@c.tml_message` | — |
+| `first_message` | `@tml_message` | — |
 | `used_channels` | `@int` | Will be set to how many channels play notes |
 | `used_programs` | `@int` | Will be set to how many different programs are used |
 | `total_notes` | `@int` | Will be set to the total number of note on messages |
-| `time_first_note` | `c.lmx_media_TinySoundFont_unsigned_int_ec4353e6cf` | Will be set to the time of the first note on message |
-| `time_length` | `c.lmx_media_TinySoundFont_unsigned_int_ec4353e6cf` | Will be set to the total time in milliseconds |
+| `time_first_note` | `@uint` | Will be set to the time of the first note on message |
+| `time_length` | `@uint` | Will be set to the total time in milliseconds |
+
+**LMX result type:** `TMLDEF_int`.
 
 ```c
 TMLDEF int tml_get_info ( tml_message * first_message , int * used_channels , int * used_programs , int * total_notes , unsigned int * time_first_note , unsigned int * time_length )
@@ -56,7 +60,7 @@ Get infos about this loaded MIDI file, returns the note count NULL can be passed
 
 **Native result:** `TMLDEF int`.
 
-**Call shape [`tml_get_info`](../audio.lm2#L164):**
+**Call shape [`tml_get_info`](../audio.lm2#L252):**
 
 ```lm2
 audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_used_programs input_total_notes input_time_first_note input_time_length)
@@ -74,7 +78,9 @@ Source: [tml.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `set_tempo_message` | `@c.tml_message` | — |
+| `set_tempo_message` | `@tml_message` | — |
+
+**LMX result type:** `TMLDEF_int`.
 
 ```c
 TMLDEF int tml_get_tempo_value ( tml_message * set_tempo_message )
@@ -84,7 +90,7 @@ Read the tempo (microseconds per quarter note) value from a message with the typ
 
 **Native result:** `TMLDEF int`.
 
-**Call shape [`tml_get_tempo_value`](../audio.lm2#L594):**
+**Call shape [`tml_get_tempo_value`](../audio.lm2#L724):**
 
 ```lm2
 audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
@@ -102,7 +108,9 @@ Source: [tml.h:137](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `c.lmx_media_TinySoundFont_struct_tml_stream_28ccfc756f` | — |
+| `stream` | `@struct_tml_stream` | — |
+
+**LMX result type:** `@TMLDEF_tml_message`.
 
 ```c
 TMLDEF tml_message * tml_load ( struct tml_stream * stream )
@@ -112,7 +120,7 @@ Generic Midi loading method using the stream structure above
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Call shape [`tml_load`](../audio.lm2#L55):**
+**Call shape [`tml_load`](../audio.lm2#L683):**
 
 ```lm2
 audio\TinySoundFont\tml_load(input_stream)
@@ -130,7 +138,9 @@ Source: [tml.h:153](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_media_TinySoundFont_readonly_char_2f58266bc3` | — |
+| `filename` | `const_char_ptr` | — |
+
+**LMX result type:** `@TMLDEF_tml_message`.
 
 ```c
 TMLDEF tml_message * tml_load_filename ( const char * filename )
@@ -140,7 +150,7 @@ Directly load a MIDI file from a .mid file path
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Call shape [`tml_load_filename`](../audio.lm2#L23):**
+**Call shape [`tml_load_filename`](../audio.lm2#L103):**
 
 ```lm2
 audio\TinySoundFont\tml_load_filename(input_filename)
@@ -158,8 +168,10 @@ Source: [tml.h:120](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `int` | — |
+
+**LMX result type:** `@TMLDEF_tml_message`.
 
 ```c
 TMLDEF tml_message * tml_load_memory ( const void * buffer , int size )
@@ -169,7 +181,7 @@ Load a MIDI file from a block of memory
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Call shape [`tml_load_memory`](../audio.lm2#L130):**
+**Call shape [`tml_load_memory`](../audio.lm2#L176):**
 
 ```lm2
 audio\TinySoundFont\tml_load_memory(input_buffer input_size)
@@ -187,7 +199,9 @@ Source: [tml.h:124](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `c.lmx_media_TinySoundFont_struct_tsf_stream_618f15c657` | — |
+| `stream` | `@struct_tsf_stream` | — |
+
+**LMX result type:** `@TMLDEF_tml_message`.
 
 ```c
 TMLDEF tml_message * tml_load_tsf_stream ( struct tsf_stream * stream )
@@ -195,7 +209,7 @@ TMLDEF tml_message * tml_load_tsf_stream ( struct tsf_stream * stream )
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Call shape [`tml_load_tsf_stream`](../audio.lm2#L65):**
+**Call shape [`tml_load_tsf_stream`](../audio.lm2#L693):**
 
 ```lm2
 audio\TinySoundFont\tml_load_tsf_stream(input_stream)
@@ -215,7 +229,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_active_voice_count ( tsf * f )
@@ -225,7 +241,7 @@ Returns the number of active voices
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_active_voice_count`](../audio.lm2#L605):**
+**Call shape [`tsf_active_voice_count`](../audio.lm2#L735):**
 
 ```lm2
 audio\TinySoundFont\tsf_active_voice_count(input_f)
@@ -243,9 +259,11 @@ Source: [tsf.h:186](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
+| `f` | `@const_tsf` | — |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
+
+**LMX result type:** `@TSFDEF_const_char`.
 
 ```c
 TSFDEF const char * tsf_bank_get_presetname ( const tsf * f , int bank , int preset_number )
@@ -255,7 +273,7 @@ Returns the name of a preset by bank and preset number
 
 **Native result:** `TSFDEF const char *`.
 
-**Call shape [`tsf_bank_get_presetname`](../audio.lm2#L117):**
+**Call shape [`tsf_bank_get_presetname`](../audio.lm2#L230):**
 
 ```lm2
 audio\TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_number)
@@ -273,10 +291,12 @@ Source: [tsf.h:113](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
 | `key` | `int` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_bank_note_off ( tsf * f , int bank , int preset_number , int key )
@@ -284,7 +304,7 @@ TSFDEF int tsf_bank_note_off ( tsf * f , int bank , int preset_number , int key 
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_bank_note_off`](../audio.lm2#L490):**
+**Call shape [`tsf_bank_note_off`](../audio.lm2#L562):**
 
 ```lm2
 audio\TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number input_key)
@@ -304,11 +324,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
 | `key` | `int` | — |
 | `vel` | `float` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_bank_note_on ( tsf * f , int bank , int preset_number , int key , float vel )
@@ -316,7 +338,7 @@ TSFDEF int tsf_bank_note_on ( tsf * f , int bank , int preset_number , int key ,
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_bank_note_on`](../audio.lm2#L538):**
+**Call shape [`tsf_bank_note_on`](../audio.lm2#L626):**
 
 ```lm2
 audio\TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number input_key input_vel)
@@ -336,8 +358,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**LMX result type:** `TSFDEF_float`.
 
 ```c
 TSFDEF float tsf_channel_get_pan ( tsf * f , int channel )
@@ -345,7 +369,7 @@ TSFDEF float tsf_channel_get_pan ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Call shape [`tsf_channel_get_pan`](../audio.lm2#L206):**
+**Call shape [`tsf_channel_get_pan`](../audio.lm2#L294):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_pan(input_f input_channel)
@@ -365,8 +389,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**LMX result type:** `TSFDEF_float`.
 
 ```c
 TSFDEF float tsf_channel_get_pitchrange ( tsf * f , int channel )
@@ -374,7 +400,7 @@ TSFDEF float tsf_channel_get_pitchrange ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Call shape [`tsf_channel_get_pitchrange`](../audio.lm2#L212):**
+**Call shape [`tsf_channel_get_pitchrange`](../audio.lm2#L300):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
@@ -394,8 +420,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_get_pitchwheel ( tsf * f , int channel )
@@ -403,7 +431,7 @@ TSFDEF int tsf_channel_get_pitchwheel ( tsf * f , int channel )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_get_pitchwheel`](../audio.lm2#L235):**
+**Call shape [`tsf_channel_get_pitchwheel`](../audio.lm2#L323):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
@@ -423,8 +451,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_get_preset_bank ( tsf * f , int channel )
@@ -432,7 +462,7 @@ TSFDEF int tsf_channel_get_preset_bank ( tsf * f , int channel )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_get_preset_bank`](../audio.lm2#L241):**
+**Call shape [`tsf_channel_get_preset_bank`](../audio.lm2#L329):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
@@ -452,8 +482,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_get_preset_index ( tsf * f , int channel )
@@ -463,7 +495,7 @@ Get current values set on the channels
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_get_preset_index`](../audio.lm2#L248):**
+**Call shape [`tsf_channel_get_preset_index`](../audio.lm2#L336):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
@@ -481,8 +513,10 @@ Source: [tsf.h:237](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_get_preset_number ( tsf * f , int channel )
@@ -490,7 +524,7 @@ TSFDEF int tsf_channel_get_preset_number ( tsf * f , int channel )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_get_preset_number`](../audio.lm2#L254):**
+**Call shape [`tsf_channel_get_preset_number`](../audio.lm2#L342):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
@@ -510,8 +544,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**LMX result type:** `TSFDEF_float`.
 
 ```c
 TSFDEF float tsf_channel_get_tuning ( tsf * f , int channel )
@@ -519,7 +555,7 @@ TSFDEF float tsf_channel_get_tuning ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Call shape [`tsf_channel_get_tuning`](../audio.lm2#L218):**
+**Call shape [`tsf_channel_get_tuning`](../audio.lm2#L306):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
@@ -539,8 +575,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**LMX result type:** `TSFDEF_float`.
 
 ```c
 TSFDEF float tsf_channel_get_volume ( tsf * f , int channel )
@@ -548,7 +586,7 @@ TSFDEF float tsf_channel_get_volume ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Call shape [`tsf_channel_get_volume`](../audio.lm2#L224):**
+**Call shape [`tsf_channel_get_volume`](../audio.lm2#L312):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_volume(input_f input_channel)
@@ -568,10 +606,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `controller` | `int` | — |
 | `control_value` | `int` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_midi_control ( tsf * f , int channel , int controller , int control_value )
@@ -579,7 +619,7 @@ TSFDEF int tsf_channel_midi_control ( tsf * f , int channel , int controller , i
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_midi_control`](../audio.lm2#L520):**
+**Call shape [`tsf_channel_midi_control`](../audio.lm2#L592):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_midi_control(input_f input_channel input_controller input_control_value)
@@ -599,9 +639,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `key` | `int` | — |
+
+**LMX result type:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_channel_note_off ( tsf * f , int channel , int key )
@@ -609,7 +651,7 @@ TSFDEF void tsf_channel_note_off ( tsf * f , int channel , int key )
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_channel_note_off`](../audio.lm2#L378):**
+**Call shape [`tsf_channel_note_off`](../audio.lm2#L466):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
@@ -629,8 +671,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**LMX result type:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_channel_note_off_all ( tsf * f , int channel )
@@ -638,7 +682,7 @@ TSFDEF void tsf_channel_note_off_all ( tsf * f , int channel )
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_channel_note_off_all`](../audio.lm2#L265):**
+**Call shape [`tsf_channel_note_off_all`](../audio.lm2#L353):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
@@ -658,10 +702,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | channel number |
 | `key` | `int` | note value between 0 and 127 (60 being middle C) |
 | `vel` | `float` | velocity as a float between 0.0 (equal to note off) and 1.0 (full) |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_note_on ( tsf * f , int channel , int key , float vel )
@@ -671,7 +717,7 @@ Start or stop playing notes on a channel (needs channel preset to be set) (tsf_c
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_note_on`](../audio.lm2#L456):**
+**Call shape [`tsf_channel_note_on`](../audio.lm2#L528):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_vel)
@@ -689,9 +735,11 @@ Source: [tsf.h:223](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `bank` | `int` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_bank ( tsf * f , int channel , int bank )
@@ -699,7 +747,7 @@ TSFDEF int tsf_channel_set_bank ( tsf * f , int channel , int bank )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_bank`](../audio.lm2#L352):**
+**Call shape [`tsf_channel_set_bank`](../audio.lm2#L440):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
@@ -719,10 +767,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_bank_preset ( tsf * f , int channel , int bank , int preset_number )
@@ -730,7 +780,7 @@ TSFDEF int tsf_channel_set_bank_preset ( tsf * f , int channel , int bank , int 
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_bank_preset`](../audio.lm2#L505):**
+**Call shape [`tsf_channel_set_bank_preset`](../audio.lm2#L577):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank input_preset_number)
@@ -750,9 +800,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `pan` | `float` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_pan ( tsf * f , int channel , float pan )
@@ -760,7 +812,7 @@ TSFDEF int tsf_channel_set_pan ( tsf * f , int channel , float pan )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_pan`](../audio.lm2#L299):**
+**Call shape [`tsf_channel_set_pan`](../audio.lm2#L387):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
@@ -780,9 +832,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `pitch_range` | `float` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_pitchrange ( tsf * f , int channel , float pitch_range )
@@ -790,7 +844,7 @@ TSFDEF int tsf_channel_set_pitchrange ( tsf * f , int channel , float pitch_rang
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_pitchrange`](../audio.lm2#L312):**
+**Call shape [`tsf_channel_set_pitchrange`](../audio.lm2#L400):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch_range)
@@ -810,9 +864,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `pitch_wheel` | `int` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_pitchwheel ( tsf * f , int channel , int pitch_wheel )
@@ -820,7 +876,7 @@ TSFDEF int tsf_channel_set_pitchwheel ( tsf * f , int channel , int pitch_wheel 
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_pitchwheel`](../audio.lm2#L391):**
+**Call shape [`tsf_channel_set_pitchwheel`](../audio.lm2#L479):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch_wheel)
@@ -840,9 +896,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | channel number |
 | `preset_index` | `int` | preset index >= 0 and < tsf_get_presetcount() |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_presetindex ( tsf * f , int channel , int preset_index )
@@ -852,7 +910,7 @@ Higher level channel based functions, set up channel parameters preset_number: p
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_presetindex`](../audio.lm2#L408):**
+**Call shape [`tsf_channel_set_presetindex`](../audio.lm2#L496):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
@@ -870,10 +928,12 @@ Source: [tsf.h:198](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `preset_number` | `int` | — |
-| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_int_flag_mididrums_d967a8c1f2` | — |
+| `CPP_DEFAULT0` | `int_flag_mididrums` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_presetnumber ( tsf * f , int channel , int preset_number , int flag_mididrums CPP_DEFAULT0 )
@@ -881,7 +941,7 @@ TSFDEF int tsf_channel_set_presetnumber ( tsf * f , int channel , int preset_num
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_presetnumber`](../audio.lm2#L438):**
+**Call shape [`tsf_channel_set_presetnumber`](../audio.lm2#L608):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_preset_number input_CPP_DEFAULT0)
@@ -901,9 +961,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `flag_sustain` | `int` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_sustain ( tsf * f , int channel , int flag_sustain )
@@ -911,7 +973,7 @@ TSFDEF int tsf_channel_set_sustain ( tsf * f , int channel , int flag_sustain )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_sustain`](../audio.lm2#L365):**
+**Call shape [`tsf_channel_set_sustain`](../audio.lm2#L453):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sustain)
@@ -931,9 +993,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `tuning` | `float` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_tuning ( tsf * f , int channel , float tuning )
@@ -941,7 +1005,7 @@ TSFDEF int tsf_channel_set_tuning ( tsf * f , int channel , float tuning )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_tuning`](../audio.lm2#L325):**
+**Call shape [`tsf_channel_set_tuning`](../audio.lm2#L413):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
@@ -961,9 +1025,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `volume` | `float` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_volume ( tsf * f , int channel , float volume )
@@ -971,7 +1037,7 @@ TSFDEF int tsf_channel_set_volume ( tsf * f , int channel , float volume )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_channel_set_volume`](../audio.lm2#L338):**
+**Call shape [`tsf_channel_set_volume`](../audio.lm2#L426):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
@@ -991,8 +1057,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**LMX result type:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_channel_sounds_off_all ( tsf * f , int channel )
@@ -1000,7 +1068,7 @@ TSFDEF void tsf_channel_sounds_off_all ( tsf * f , int channel )
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_channel_sounds_off_all`](../audio.lm2#L271):**
+**Call shape [`tsf_channel_sounds_off_all`](../audio.lm2#L359):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
@@ -1020,7 +1088,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
+
+**LMX result type:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_close ( tsf * f )
@@ -1030,7 +1100,7 @@ Free the memory related to this tsf instance
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_close`](../audio.lm2#L627):**
+**Call shape [`tsf_close`](../audio.lm2#L745):**
 
 ```lm2
 audio\TinySoundFont\tsf_close(input_f)
@@ -1048,7 +1118,9 @@ Source: [tsf.h:98](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
+
+**LMX result type:** `@TSFDEF_tsf`.
 
 ```c
 TSFDEF tsf * tsf_copy ( tsf * f )
@@ -1058,7 +1130,7 @@ Copy a tsf instance from an existing one, use tsf_close to close it as well. All
 
 **Native result:** `TSFDEF tsf *`.
 
-**Call shape [`tsf_copy`](../audio.lm2#L617):**
+**Call shape [`tsf_copy`](../audio.lm2#L769):**
 
 ```lm2
 audio\TinySoundFont\tsf_copy(input_f)
@@ -1076,7 +1148,9 @@ Source: [tsf.h:92](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
+| `f` | `@const_tsf` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_get_presetcount ( const tsf * f )
@@ -1086,7 +1160,7 @@ Returns the number of presets in the loaded SoundFont
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_get_presetcount`](../audio.lm2#L44):**
+**Call shape [`tsf_get_presetcount`](../audio.lm2#L672):**
 
 ```lm2
 audio\TinySoundFont\tsf_get_presetcount(input_f)
@@ -1104,9 +1178,11 @@ Source: [tsf.h:107](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
+| `f` | `@const_tsf` | — |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_get_presetindex ( const tsf * f , int bank , int preset_number )
@@ -1116,7 +1192,7 @@ Returns the preset index from a bank and preset number, or -1 if it does not exi
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_get_presetindex`](../audio.lm2#L103):**
+**Call shape [`tsf_get_presetindex`](../audio.lm2#L216):**
 
 ```lm2
 audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
@@ -1134,8 +1210,10 @@ Source: [tsf.h:104](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
+| `f` | `@const_tsf` | — |
 | `preset_index` | `int` | — |
+
+**LMX result type:** `@TSFDEF_const_char`.
 
 ```c
 TSFDEF const char * tsf_get_presetname ( const tsf * f , int preset_index )
@@ -1145,7 +1223,7 @@ Returns the name of a preset index >= 0 and < tsf_get_presetcount()
 
 **Native result:** `TSFDEF const char *`.
 
-**Call shape [`tsf_get_presetname`](../audio.lm2#L88):**
+**Call shape [`tsf_get_presetname`](../audio.lm2#L201):**
 
 ```lm2
 audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
@@ -1163,7 +1241,9 @@ Source: [tsf.h:110](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `c.lmx_media_TinySoundFont_struct_tsf_stream_618f15c657` | — |
+| `stream` | `@struct_tsf_stream` | — |
+
+**LMX result type:** `@TSFDEF_tsf`.
 
 ```c
 TSFDEF tsf * tsf_load ( struct tsf_stream * stream )
@@ -1173,7 +1253,7 @@ Generic SoundFont loading method using the stream structure above
 
 **Native result:** `TSFDEF tsf *`.
 
-**Call shape [`tsf_load`](../audio.lm2#L75):**
+**Call shape [`tsf_load`](../audio.lm2#L703):**
 
 ```lm2
 audio\TinySoundFont\tsf_load(input_stream)
@@ -1191,7 +1271,9 @@ Source: [tsf.h:89](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_media_TinySoundFont_readonly_char_2f58266bc3` | — |
+| `filename` | `const_char_ptr` | — |
+
+**LMX result type:** `@TSFDEF_tsf`.
 
 ```c
 TSFDEF tsf * tsf_load_filename ( const char * filename )
@@ -1201,7 +1283,7 @@ Directly load a SoundFont from a .sf2 file path
 
 **Native result:** `TSFDEF tsf *`.
 
-**Call shape [`tsf_load_filename`](../audio.lm2#L33):**
+**Call shape [`tsf_load_filename`](../audio.lm2#L113):**
 
 ```lm2
 audio\TinySoundFont\tsf_load_filename(input_filename)
@@ -1219,8 +1301,10 @@ Source: [tsf.h:69](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `int` | — |
+
+**LMX result type:** `@TSFDEF_tsf`.
 
 ```c
 TSFDEF tsf * tsf_load_memory ( const void * buffer , int size )
@@ -1230,7 +1314,7 @@ Load a SoundFont from a block of memory
 
 **Native result:** `TSFDEF tsf *`.
 
-**Call shape [`tsf_load_memory`](../audio.lm2#L142):**
+**Call shape [`tsf_load_memory`](../audio.lm2#L188):**
 
 ```lm2
 audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
@@ -1248,9 +1332,11 @@ Source: [tsf.h:73](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `preset_index` | `int` | — |
 | `key` | `int` | — |
+
+**LMX result type:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_note_off ( tsf * f , int preset_index , int key )
@@ -1260,7 +1346,7 @@ Stop playing a note (bank_note_off returns 0 if preset does not exist, otherwise
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_note_off`](../audio.lm2#L422):**
+**Call shape [`tsf_note_off`](../audio.lm2#L510):**
 
 ```lm2
 audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
@@ -1278,7 +1364,9 @@ Source: [tsf.h:178](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
+
+**LMX result type:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_note_off_all ( tsf * f )
@@ -1288,7 +1376,7 @@ Stop playing all notes (end with sustain and release)
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_note_off_all`](../audio.lm2#L633):**
+**Call shape [`tsf_note_off_all`](../audio.lm2#L751):**
 
 ```lm2
 audio\TinySoundFont\tsf_note_off_all(input_f)
@@ -1306,10 +1394,12 @@ Source: [tsf.h:183](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `preset_index` | `int` | preset index >= 0 and < tsf_get_presetcount() |
 | `key` | `int` | note value between 0 and 127 (60 being middle C) |
 | `vel` | `float` | velocity as a float between 0.0 (equal to note off) and 1.0 (full) |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_note_on ( tsf * f , int preset_index , int key , float vel )
@@ -1319,7 +1409,7 @@ Start playing a note bank: instrument bank number (alternative to preset_index) 
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_note_on`](../audio.lm2#L474):**
+**Call shape [`tsf_note_on`](../audio.lm2#L546):**
 
 ```lm2
 audio\TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
@@ -1337,10 +1427,12 @@ Source: [tsf.h:167](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `buffer` | `@float` | — |
 | `samples` | `int` | — |
-| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_int_flag_mixing_f8d8997570` | — |
+| `CPP_DEFAULT0` | `int_flag_mixing` | — |
+
+**LMX result type:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_render_float ( tsf * f , float * buffer , int samples , int flag_mixing CPP_DEFAULT0 )
@@ -1348,7 +1440,7 @@ TSFDEF void tsf_render_float ( tsf * f , float * buffer , int samples , int flag
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_render_float`](../audio.lm2#L573):**
+**Call shape [`tsf_render_float`](../audio.lm2#L642):**
 
 ```lm2
 audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CPP_DEFAULT0)
@@ -1368,10 +1460,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
-| `buffer` | `@c.short` | target buffer of size samples * output_channels * sizeof(type) |
+| `f` | `@tsf` | — |
+| `buffer` | `@short` | target buffer of size samples * output_channels * sizeof(type) |
 | `samples` | `int` | number of samples to render |
-| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_int_flag_mixing_f8d8997570` | — |
+| `CPP_DEFAULT0` | `int_flag_mixing` | — |
+
+**LMX result type:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_render_short ( tsf * f , short * buffer , int samples , int flag_mixing CPP_DEFAULT0 )
@@ -1381,7 +1475,7 @@ Render output samples into a buffer You can either render as signed 16-bit value
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_render_short`](../audio.lm2#L557):**
+**Call shape [`tsf_render_short`](../audio.lm2#L661):**
 
 ```lm2
 audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CPP_DEFAULT0)
@@ -1399,7 +1493,9 @@ Source: [tsf.h:189](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
+
+**LMX result type:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_reset ( tsf * f )
@@ -1409,7 +1505,7 @@ Stop all playing notes immediately and reset all channel parameters
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_reset`](../audio.lm2#L639):**
+**Call shape [`tsf_reset`](../audio.lm2#L757):**
 
 ```lm2
 audio\TinySoundFont\tsf_reset(input_f)
@@ -1427,8 +1523,10 @@ Source: [tsf.h:101](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `max_voices` | `int` | maximum number to pre-allocate and set the limit to |
+
+**LMX result type:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_set_max_voices ( tsf * f , int max_voices )
@@ -1438,7 +1536,7 @@ Set the maximum number of voices to play simultaneously Depending on the soundfo
 
 **Native result:** `TSFDEF int`.
 
-**Call shape [`tsf_set_max_voices`](../audio.lm2#L285):**
+**Call shape [`tsf_set_max_voices`](../audio.lm2#L373):**
 
 ```lm2
 audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
@@ -1456,10 +1554,12 @@ Source: [tsf.h:160](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
-| `outputmode` | `c.lmx_media_TinySoundFont_enum_TSFOutputMode_cac129003d` | if mono or stereo and how stereo channel data is ordered |
+| `f` | `@tsf` | — |
+| `outputmode` | `enum_TSFOutputMode` | if mono or stereo and how stereo channel data is ordered |
 | `samplerate` | `int` | the number of samples per second (output frequency) |
-| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_float_global_gain_db_6f0d0ad842` | — |
+| `CPP_DEFAULT0` | `float_global_gain_db` | — |
+
+**LMX result type:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_set_output ( tsf * f , enum TSFOutputMode outputmode , int samplerate , float global_gain_db CPP_DEFAULT0 )
@@ -1493,7 +1593,7 @@ global_gain_db: volume gain in decibels (>0 means higher, <0 means lower)
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_set_output`](../audio.lm2#L181):**
+**Call shape [`tsf_set_output`](../audio.lm2#L269):**
 
 ```lm2
 audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
@@ -1511,8 +1611,10 @@ Source: [tsf.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `global_gain` | `float` | the desired volume where 1.0 is 100% |
+
+**LMX result type:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_set_volume ( tsf * f , float global_gain )
@@ -1522,7 +1624,7 @@ Set the global gain as a volume factor
 
 **Native result:** `TSFDEF void`.
 
-**Call shape [`tsf_set_volume`](../audio.lm2#L194):**
+**Call shape [`tsf_set_volume`](../audio.lm2#L282):**
 
 ```lm2
 audio\TinySoundFont\tsf_set_volume(input_f input_global_gain)

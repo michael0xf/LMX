@@ -4,6 +4,7 @@ C99Help_documents_yxml:
     []char: component "documents:yxml"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/documents_yxml.lmx"
     []char: methodGuide "help/documents_yxml.md#method-capi_0a12629201f8dfec"
     Brief:
@@ -44,8 +45,8 @@ C99Help_documents_yxml:
     ---
     Examples:
         usage:
-            @c.yxml_t: x
-            c.lmx_documents_yxml_readonly_char_ab82662916: s
+            @document\markup\yxml\yxml_t: x
+            const_char_ptr: s
             return: size_t
             run:
                 return: document\markup\yxml_symlen(x s)
@@ -58,12 +59,12 @@ C99Help_documents_yxml:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Measure the root element name immediately after parsing <root>."
         behavior:
-            @c.yxml_t: x
-            c.lmx_documents_yxml_readonly_char_ab82662916: s
+            @document\markup\yxml\yxml_t: x
+            const_char_ptr: s
             return: int
             check:
-                @c.yxml_t: input00_00 x
-                c.lmx_documents_yxml_readonly_char_ab82662916: input00_01 s
+                @document\markup\yxml\yxml_t: input00_00 x
+                const_char_ptr: input00_01 s
                 size_t: actual00 C99Help_documents_yxml\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (4)
                     return: 0

@@ -10,7 +10,7 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63551) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L70192) | Reading and writing scientific arrays, dimensions, variables and metadata. |
 
 <a id="purpose-types"></a>
 ## Types and compound values
@@ -26,13 +26,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `xtypeid`, `typeidp` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `fieldid`, `sizep`, `nfieldsp`, `field_typeid`, `field_typeidp`, `offset`, `offsetp`, `dim_sizes` | Compound size, member index/type, byte offset and array-member shape. Def/insert receives this description; inq returns it through the corresponding result locations. |
 
-- [`document\netcdf\NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71123)
+- [`document\netcdf\NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78152)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71123):**
+  **Call shape [`NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78152):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -44,13 +44,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c0529f17f8dc8680).
 
-- [`document\netcdf\NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65475)
+- [`document\netcdf\NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77214)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65475):**
+  **Call shape [`NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77214):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8)
@@ -62,13 +62,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3ec35f1c12418fed).
 
-- [`document\netcdf\NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65290)
+- [`document\netcdf\NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76918)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65290):**
+  **Call shape [`NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76918):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -80,9 +80,9 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ea5393407a92a016).
 
-- [`document\netcdf\NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65245)
+- [`document\netcdf\NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77039)
 
-  **Call shape [`NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65245):**
+  **Call shape [`NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77039):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -94,13 +94,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_09aedf363e5a516b).
 
-- [`document\netcdf\NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65162)
+- [`document\netcdf\NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L76995)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65162):**
+  **Call shape [`NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L76995):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -112,7 +112,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1f5fa5bd082cc381).
 
-- [`document\netcdf\nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71155)
+- [`document\netcdf\nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78184)
 
   Create a compound type.
 
@@ -152,7 +152,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71155):**
+  **Call shape [`nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78184):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
@@ -164,7 +164,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fb1b34b00856f485).
 
-- [`document\netcdf\nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L65805)
+- [`document\netcdf\nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L77599)
 
   Get the name, size, and number of fields in a compound type.
 
@@ -174,7 +174,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L65805):**
+  **Call shape [`nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L77599):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_sizep input_nfieldsp)
@@ -186,7 +186,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_02bd18884575dc28).
 
-- [`document\netcdf\nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65501)
+- [`document\netcdf\nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77240)
 
   Given the xtype and the fieldid, get all info about it.
 
@@ -196,7 +196,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65501):**
+  **Call shape [`nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77240):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldid input_name input_offsetp input_field_typeidp input_ndimsp input_dim_sizesp)
@@ -208,7 +208,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2c0a321b6a32f2cb).
 
-- [`document\netcdf\nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L65521)
+- [`document\netcdf\nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L77260)
 
   Given the xtype and the fieldid, get the sizes of dimensions for that field. User must have allocated storage for the dim_sizes.
 
@@ -218,7 +218,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L65521):**
+  **Call shape [`nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L77260):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype input_fieldid input_dim_sizes)
@@ -230,7 +230,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_dbb5c725bbf61d55).
 
-- [`document\netcdf\nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65308)
+- [`document\netcdf\nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76936)
 
   Given the xtype and the name, get the fieldid.
 
@@ -240,7 +240,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65308):**
+  **Call shape [`nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76936):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_name input_fieldidp)
@@ -252,7 +252,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1932aab50827f7b0).
 
-- [`document\netcdf\nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L65409)
+- [`document\netcdf\nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L77148)
 
   Given the typeid and the fieldid, get the name.
 
@@ -262,7 +262,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L65409):**
+  **Call shape [`nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L77148):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fieldid input_name)
@@ -274,7 +274,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_284a4a419836baf3).
 
-- [`document\netcdf\nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L65539)
+- [`document\netcdf\nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L77278)
 
   Given the xtype and the fieldid, get the number of dimensions for that field (scalars are 0).
 
@@ -284,7 +284,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L65539):**
+  **Call shape [`nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L77278):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_fieldid input_ndimsp)
@@ -296,7 +296,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5dd4fa198932f6e2).
 
-- [`document\netcdf\nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L65558)
+- [`document\netcdf\nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L77316)
 
   Given the xtype and fieldid, get the offset.
 
@@ -306,7 +306,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L65558):**
+  **Call shape [`nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L77316):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_fieldid input_offsetp)
@@ -318,7 +318,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_84f872b9aab055e9).
 
-- [`document\netcdf\nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L65390)
+- [`document\netcdf\nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L77297)
 
   Given the xtype and the fieldid, get the type of that field.
 
@@ -328,7 +328,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L65390):**
+  **Call shape [`nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L77297):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fieldid input_field_typeidp)
@@ -340,7 +340,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_93b2711016c43f97).
 
-- [`document\netcdf\nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L65622)
+- [`document\netcdf\nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L77416)
 
   Get the name of a compound type.
 
@@ -350,7 +350,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L65622):**
+  **Call shape [`nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L77416):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
@@ -362,7 +362,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8d039cb798dfd153).
 
-- [`document\netcdf\nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L65822)
+- [`document\netcdf\nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L77616)
 
   Get the number of fields in this compound type.
 
@@ -372,7 +372,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L65822):**
+  **Call shape [`nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L77616):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfieldsp)
@@ -384,7 +384,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_450c277f1ebd0c3f).
 
-- [`document\netcdf\nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L65838)
+- [`document\netcdf\nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L77632)
 
   Get the size of a compound type.
 
@@ -394,7 +394,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L65838):**
+  **Call shape [`nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L77632):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
@@ -406,7 +406,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0ca9c5eb5fd63b37).
 
-- [`document\netcdf\nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65272)
+- [`document\netcdf\nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77066)
 
   Insert a named array into a compound type.
 
@@ -422,7 +422,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape [`nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65272):**
+  **Call shape [`nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77066):**
 
   ```lm2
   document\netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_name input_offset input_field_typeid input_ndims input_dim_sizes)
@@ -434,7 +434,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ddb5678aa282b3be).
 
-- [`document\netcdf\nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65184)
+- [`document\netcdf\nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L77017)
 
   Insert a named field into a compound type.
 
@@ -449,7 +449,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape [`nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65184):**
+  **Call shape [`nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L77017):**
 
   ```lm2
   document\netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name input_offset input_field_typeid)
@@ -461,9 +461,9 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b55ba291b249d9c0).
 
-- [`document\netcdf\ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L71570)
+- [`document\netcdf\ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L78700)
 
-  **Call shape [`ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L71570):**
+  **Call shape [`ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L78700):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_abort_compound(input_tag)
@@ -475,11 +475,11 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3f018a55c4a7a61b).
 
-- [`document\netcdf\ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L64841)
+- [`document\netcdf\ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L71353)
 
   This code is a variant of the H5detect.c code from HDF5. Author: D. Heimbigner 10/7/2008
 
-  **Call shape [`ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L64841):**
+  **Call shape [`ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L71353):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmode input_tag)
@@ -491,9 +491,9 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6f1f0a9d2b089e33).
 
-- [`document\netcdf\ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L71260)
+- [`document\netcdf\ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L78433)
 
-  **Call shape [`ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L71260):**
+  **Call shape [`ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L78433):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
@@ -514,13 +514,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `typeidp`, `base_typeid`, `base_nc_typep` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `value`, `base_typeid`, `base_nc_typep`, `base_sizep`, `num_membersp`, `identifier`, `idx` | An enum’s base integer type, member name/value or index. Queries separately return base-type size and member count. |
 
-- [`document\netcdf\NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65121)
+- [`document\netcdf\NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76954)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65121):**
+  **Call shape [`NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76954):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -532,13 +532,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e38cdd833fbfd494).
 
-- [`document\netcdf\NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65085)
+- [`document\netcdf\NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77334)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65085):**
+  **Call shape [`NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77334):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -550,13 +550,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_297595b3a5ff39cf).
 
-- [`document\netcdf\NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65429)
+- [`document\netcdf\NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77168)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65429):**
+  **Call shape [`NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77168):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -568,13 +568,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b856df72b2e345ec).
 
-- [`document\netcdf\NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65202)
+- [`document\netcdf\NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76879)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65202):**
+  **Call shape [`NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76879):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -586,7 +586,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_904759afdb0b14f5).
 
-- [`document\netcdf\nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65142)
+- [`document\netcdf\nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76975)
 
   Create an enum type. Provide a base type and a name. At the moment only ints are accepted as base types.
 
@@ -601,7 +601,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape [`nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65142):**
+  **Call shape [`nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76975):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input_typeidp)
@@ -613,7 +613,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7fb5e3d705f4c8e8).
 
-- [`document\netcdf\nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L65646)
+- [`document\netcdf\nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L77440)
 
   Get information about an enum type: its name, base type and the number of members defined.
 
@@ -623,7 +623,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L65646):**
+  **Call shape [`nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L77440):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_nc_typep input_base_sizep input_num_membersp)
@@ -635,7 +635,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a7eb2eaed65a7fdd).
 
-- [`document\netcdf\nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65103)
+- [`document\netcdf\nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77352)
 
   If value is zero and there is no matching ident, then return _UNDEFINED
 
@@ -645,7 +645,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65103):**
+  **Call shape [`nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77352):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value input_identifier)
@@ -657,7 +657,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_cfa299fabc452bd3).
 
-- [`document\netcdf\nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65449)
+- [`document\netcdf\nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77188)
 
   Get information about an enum member: a name and value. Name size will be <= NC_MAX_NAME.
 
@@ -667,7 +667,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65449):**
+  **Call shape [`nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77188):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input_name input_value)
@@ -679,7 +679,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_49a95f21947059f5).
 
-- [`document\netcdf\nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65223)
+- [`document\netcdf\nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76900)
 
   Insert a named value into an enum type. The value must fit within the size of the enum type, the name size must be <= NC_MAX_NAME.
 
@@ -694,7 +694,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape [`nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65223):**
+  **Call shape [`nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76900):**
 
   ```lm2
   document\netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_value)
@@ -715,13 +715,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `xtypep`, `base_typeid`, `base_nc_typep` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `size`, `sizep`, `vl`, `vlens`, `nelems`, `datum_sizep` | An opaque datatype size or variable-length values. Vl/vlens supplies one value or an array; nelems is the array’s element count. |
 
-- [`document\netcdf\NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71133)
+- [`document\netcdf\NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78162)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71133):**
+  **Call shape [`NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78162):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -733,13 +733,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_cbdfc65f3d5e527c).
 
-- [`document\netcdf\NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64788)
+- [`document\netcdf\NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71449)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64788):**
+  **Call shape [`NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71449):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typeid input_arg4)
@@ -751,7 +751,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_52277822afabf028).
 
-- [`document\netcdf\nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71175)
+- [`document\netcdf\nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78204)
 
   Create an opaque type. Provide a size and a name.
 
@@ -766,7 +766,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape [`nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71175):**
+  **Call shape [`nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78204):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtypep)
@@ -778,7 +778,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_69e2a39e28bf605e).
 
-- [`document\netcdf\nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64809)
+- [`document\netcdf\nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71470)
 
   Create a variable length type.
 
@@ -793,7 +793,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape [`nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64809):**
+  **Call shape [`nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71470):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input_xtypep)
@@ -805,13 +805,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ed142449a1d2aa02).
 
-- [`document\netcdf\nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L71662)
+- [`document\netcdf\nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L78806)
 
   This function is a special case of "nc_free_vlens" where nelem == 1
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L71662):**
+  **Call shape [`nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L78806):**
 
   ```lm2
   document\netcdf\netcdf\nc_free_vlen(input_vl)
@@ -823,13 +823,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_74a7071b00924fa1).
 
-- [`document\netcdf\nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L71437)
+- [`document\netcdf\nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L78546)
 
   When you read an array of VLEN typed instances, the library will allocate the storage space for the data in each VLEN in the array (but not the array itself). That VLEN data must be freed eventually, so pass the pointer to the array plus the number of elements in the array to this function when you're done with the data, and it will free the all the VLEN instances. The caller is still responsible for free'ing the array itself, if it was dynamically allocated.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L71437):**
+  **Call shape [`nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L78546):**
 
   ```lm2
   document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
@@ -841,7 +841,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8a7bd71771cf02ac).
 
-- [`document\netcdf\nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L65690)
+- [`document\netcdf\nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L77484)
 
   Get information about an opaque type.
 
@@ -851,7 +851,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L65690):**
+  **Call shape [`nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L77484):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_sizep)
@@ -863,7 +863,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_523bfb96cafe9a3d).
 
-- [`document\netcdf\nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L65712)
+- [`document\netcdf\nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L77506)
 
   Find out about a vlen.
 
@@ -873,7 +873,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L65712):**
+  **Call shape [`nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L77506):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum_sizep input_base_nc_typep)
@@ -893,13 +893,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `xtypeid` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `memory`, `count`, `nelems`, `copy`, `copyp`, `data` | An array and element count for deep copying/reclamation. Copyp receives a new buffer; the datatype identifies nested strings and variable-length values. |
 
-- [`document\netcdf\nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L65329)
+- [`document\netcdf\nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L77087)
 
   Copy vector of arbitrary type instances. This recursively walks the top-level instances to copy any nested data such as vlen or strings or such.
 
   **Result:** error code
 
-  **Call shape [`nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L65329):**
+  **Call shape [`nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L77087):**
 
   ```lm2
   document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
@@ -911,11 +911,11 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_478c57de784adbac).
 
-- [`document\netcdf\nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L65348)
+- [`document\netcdf\nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L77106)
 
   **Result:** error code
 
-  **Call shape [`nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L65348):**
+  **Call shape [`nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L77106):**
 
   ```lm2
   document\netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory input_count input_copyp)
@@ -927,13 +927,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_80febe0712c8e96a).
 
-- [`document\netcdf\nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L71475)
+- [`document\netcdf\nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L78563)
 
   When you read an array of string typed instances, the library will allocate the storage space for the strings in the array (but not the array itself). The strings must be freed eventually, so pass the pointer to the array plus the number of elements in the array to this function when you're done with the data, and it will free the all the string instances. The caller is still responsible for free'ing the array itself, if it was dynamically allocated.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L71475):**
+  **Call shape [`nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L78563):**
 
   ```lm2
   document\netcdf\netcdf\nc_free_string(input_nelems input_data)
@@ -945,13 +945,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_955e3e5d165f1f62).
 
-- [`document\netcdf\nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L65578)
+- [`document\netcdf\nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L77372)
 
   Reclaim an array of instances of an arbitrary type. This function is intended for use with e.g. nc_get_vara or the input to e.g. nc_put_vara. This function recursively walks the top-level instances to reclaim any nested data such as vlen or strings or such.
 
   **Result:** error code
 
-  **Call shape [`nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L65578):**
+  **Call shape [`nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L77372):**
 
   ```lm2
   document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
@@ -963,11 +963,11 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_bfa47070e49547bd).
 
-- [`document\netcdf\nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L65587)
+- [`document\netcdf\nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L77381)
 
   **Result:** error code
 
-  **Call shape [`nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L65587):**
+  **Call shape [`nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L77381):**
 
   ```lm2
   document\netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory input_nelems)
@@ -995,13 +995,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fddf07b7e34051e8).
 
-- [`document\netcdf\ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L69763)
+- [`document\netcdf\ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L75862)
 
   Reclaim a vector of instances of arbitrary type. Intended for use with e.g. nc_get_vara or the input to e.g. nc_put_vara. This recursively walks the top-level instances to reclaim any nested data such as vlen or strings or such.
 
   **Result:** error code
 
-  **Call shape [`ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L69763):**
+  **Call shape [`ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L75862):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
@@ -1013,13 +1013,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a0bd1a559e17595b).
 
-- [`document\netcdf\ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L69773)
+- [`document\netcdf\ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L75872)
 
   This function is just a wrapper around nc_reclaim_data_all.
 
   **Result:** error code
 
-  **Call shape [`ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L69773):**
+  **Call shape [`ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L75872):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memory input_count)
@@ -1040,13 +1040,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `typeidp`, `base_nc_typep`, `datatype` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `size`, `nfieldsp`, `classp`, `ntypes`, `typeids`, `basetypep`, `alignp`, `datatype` | Outputs for size, class, base type and alignment; typeids/ntypes returns the user-defined type list. |
 
-- [`document\netcdf\NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64857)
+- [`document\netcdf\NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71617)
 
   Get the id of a type from the name.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64857):**
+  **Call shape [`NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71617):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
@@ -1058,13 +1058,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5c41036cbd5a3589).
 
-- [`document\netcdf\NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70826)
+- [`document\netcdf\NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77855)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70826):**
+  **Call shape [`NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77855):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
@@ -1076,13 +1076,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_70f063beb029a845).
 
-- [`document\netcdf\NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65736)
+- [`document\netcdf\NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77530)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65736):**
+  **Call shape [`NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77530):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -1094,7 +1094,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_014567aa24d74df8).
 
-- [`document\netcdf\nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L65672)
+- [`document\netcdf\nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L77466)
 
   Get the name and size of a type.
 
@@ -1142,7 +1142,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L65672):**
+  **Call shape [`nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L77466):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
@@ -1154,7 +1154,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6c2680747e67b709).
 
-- [`document\netcdf\nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64873)
+- [`document\netcdf\nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71633)
 
   Get the id of a type from the name, which might be a fully qualified name
 
@@ -1164,7 +1164,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64873):**
+  **Call shape [`nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71633):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
@@ -1176,14 +1176,14 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e24ec1da8e63afe6).
 
-- [`document\netcdf\nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70866)
+- [`document\netcdf\nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77895)
 
   Find all user-defined types for a location. This finds all user-defined types in a group.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape [`nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70866):**
+  **Call shape [`nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77895):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
@@ -1195,7 +1195,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fa6751c816e4ec04).
 
-- [`document\netcdf\nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65784)
+- [`document\netcdf\nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77578)
 
   Find out about a user defined type.
 
@@ -1205,7 +1205,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65784):**
+  **Call shape [`nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77578):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_size input_base_nc_typep input_nfieldsp input_classp)
@@ -1217,9 +1217,9 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_14dea96e40318c1c).
 
-- [`document\netcdf\ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L65757)
+- [`document\netcdf\ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L77551)
 
-  **Call shape [`ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L65757):**
+  **Call shape [`ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L77551):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name input_size input_basetypep input_nfieldsp input_classp)
@@ -1231,11 +1231,11 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9c44967fa4688704).
 
-- [`document\netcdf\ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L70367)
+- [`document\netcdf\ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L76503)
 
   Takes any type
 
-  **Call shape [`ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L70367):**
+  **Call shape [`ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L76503):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
@@ -1247,13 +1247,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fc506059e074e545).
 
-- [`document\netcdf\nctypelen`](../../docs/core_catalog/bindings/document.lm2#L63627)
+- [`document\netcdf\nctypelen`](../../docs/core_catalog/bindings/document.lm2#L78611)
 
   This v2 function is used in the nc_test program.
 
   **Result:** Length of the type in bytes, or -1 if type not found.
 
-  **Call shape [`nctypelen`](../../docs/core_catalog/bindings/document.lm2#L63627):**
+  **Call shape [`nctypelen`](../../docs/core_catalog/bindings/document.lm2#L78611):**
 
   ```lm2
   document\netcdf\netcdf\nctypelen(input_datatype)

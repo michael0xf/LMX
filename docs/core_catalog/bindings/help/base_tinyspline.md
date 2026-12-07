@@ -13,9 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@c.tsReal` | [in] The array to be filled. |
+| `arr` | `@tsReal` | [in] The array to be filled. |
 | `num` | `size_t` | [in] Fill length. |
-| `val` | `c.tsReal` | [in] The value to fill into `arr.` |
+| `val` | `tsReal` | [in] The value to fill into `arr.` |
 
 ```c
 void TINYSPLINE_API ts_arr_fill ( tsReal * arr , size_t num , tsReal val )
@@ -25,7 +25,7 @@ Fills the given array `arr` with `val.`
 
 **Native result:** `void`.
 
-**Call shape [`ts_arr_fill`](../math.lm2#L36913):**
+**Call shape [`ts_arr_fill`](../math.lm2#L39426):**
 
 ```lm2
 math\spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
@@ -43,12 +43,14 @@ Source: [tinyspline.h:3075](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline which is to be aligned with `s2.` |
-| `s2` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline which is to be aligned with `s1.` |
-| `epsilon` | `c.tsReal` | [in] Spline alignment relies on degree elevation. This parameter is used in ::ts_bspline_elevate_degree to check whether two control points, `p1` and `p2`, are "equal", that is, the distance between `p1` and `p2` is less than or equal to `epsilon.` A viable default value is ::TS_POINT_EPSILON. |
-| `s1_out` | `@c.tsBSpline` | [out] The aligned version of `s1.` |
-| `s2_out` | `@c.tsBSpline` | [out] The aligned version of `s2.` |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `s1` | `@const_tsBSpline` | [in] The spline which is to be aligned with `s2.` |
+| `s2` | `@const_tsBSpline` | [in] The spline which is to be aligned with `s1.` |
+| `epsilon` | `tsReal` | [in] Spline alignment relies on degree elevation. This parameter is used in ::ts_bspline_elevate_degree to check whether two control points, `p1` and `p2`, are "equal", that is, the distance between `p1` and `p2` is less than or equal to `epsilon.` A viable default value is ::TS_POINT_EPSILON. |
+| `s1_out` | `@tsBSpline` | [out] The aligned version of `s1.` |
+| `s2_out` | `@tsBSpline` | [out] The aligned version of `s2.` |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_align ( const tsBSpline * s1 , const tsBSpline * s2 , tsReal epsilon , tsBSpline * s1_out , tsBSpline * s2_out , tsStatus * status )
@@ -61,7 +63,7 @@ On success.
 TS_MALLOC
 If memory allocation failed.
 
-**Call shape [`ts_bspline_align`](../math.lm2#L36030):**
+**Call shape [`ts_bspline_align`](../math.lm2#L38490):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
@@ -79,15 +81,17 @@ Source: [tinyspline.h:2424](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to evaluate |
-| `value` | `c.tsReal` | [in] The value (point at component `index`) to find. |
-| `epsilon` | `c.tsReal` | [in] The maximum distance (inclusive). |
+| `spline` | `@const_tsBSpline` | [in] The spline to evaluate |
+| `value` | `tsReal` | [in] The value (point at component `index`) to find. |
+| `epsilon` | `tsReal` | [in] The maximum distance (inclusive). |
 | `persnickety` | `int` | [in] Indicates whether TS_NO_RESULT should be returned if there is no point P satisfying the distance condition (!= 0 to enable, == 0 to disable). If disabled, the best fitting point is returned. |
 | `index` | `size_t` | [in] The point's component. |
 | `ascending` | `int` | [in] Indicates whether the control points of `spline` are sorted in ascending (!= 0) or in descending (== 0) order at component `index.` |
 | `max_iter` | `size_t` | [in] The maximum number of iterations (30 is a sane default value). |
-| `net` | `@c.tsDeBoorNet` | [out] The output parameter. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `net` | `@tsDeBoorNet` | [out] The output parameter. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_bisect ( const tsBSpline * spline , tsReal value , tsReal epsilon , int persnickety , size_t index , int ascending , size_t max_iter , tsDeBoorNet * net , tsStatus * status )
@@ -126,7 +130,7 @@ the distance condition.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_bisect`](../math.lm2#L36062):**
+**Call shape [`ts_bspline_bisect`](../math.lm2#L38971):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
@@ -144,11 +148,13 @@ Source: [tinyspline.h:1817](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to query. |
-| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] The knots to evaluate `spline` at. |
+| `spline` | `@const_tsBSpline` | [in] The spline to query. |
+| `knots` | `@const_tsReal` | [in] The knots to evaluate `spline` at. |
 | `num` | `size_t` | [in] Number of knots in `knots.` |
-| `lengths` | `@c.tsReal` | [out] The cumulative chord lengths. <tt>lengths[i]</tt> is the length of \p spline at knot <tt>i</tt> (<tt>knots[i]</tt>). |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `lengths` | `@tsReal` | [out] The cumulative chord lengths. <tt>lengths[i]</tt> is the length of \p spline at knot <tt>i</tt> (<tt>knots[i]</tt>). |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_chord_lengths ( const tsBSpline * spline , const tsReal * knots , size_t num , tsReal * lengths , tsStatus * status )
@@ -167,7 +173,7 @@ If memory allocation failed.
 
 pre: `knots` and `lengths` have length `num.`
 
-**Call shape [`ts_bspline_chord_lengths`](../math.lm2#L36002):**
+**Call shape [`ts_bspline_chord_lengths`](../math.lm2#L38591):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
@@ -185,12 +191,14 @@ Source: [tinyspline.h:2005](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to query. |
-| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] The knots to query `spline` at. |
+| `spline` | `@const_tsBSpline` | [in] The spline to query. |
+| `knots` | `@const_tsReal` | [in] The knots to query `spline` at. |
 | `num` | `size_t` | [in] Number of elements in `knots` and `frames.` Can be `0.` |
 | `has_first_normal` | `int` | [in] Indicates whether the normal of the first element of `frames` should be taken as starting value for the algorithm. If `0`, the starting normal is determined based on the tangent of `spline` at `knots`[0]. Note that, if the argument value is not `0`, it is up to the caller of this function to ensure that the supplied normal is valid. The function only normalizes the supplied value. |
-| `frames` | `@c.tsFrame` | [in, out] Stores the computed frames. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `frames` | `@tsFrame` | [in, out] Stores the computed frames. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_compute_rmf ( const tsBSpline * spline , const tsReal * knots , size_t num , int has_first_normal , tsFrame * frames , tsStatus * status )
@@ -252,7 +260,7 @@ If memory allocation failed.
 
 pre: `knots` and `frames` have `num` entries.
 
-**Call shape [`ts_bspline_compute_rmf`](../math.lm2#L35937):**
+**Call shape [`ts_bspline_compute_rmf`](../math.lm2#L38543):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
@@ -270,10 +278,12 @@ Source: [tinyspline.h:1922](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline whose pointer to the control point at `index` is returned. |
+| `spline` | `@const_tsBSpline` | [in] The spline whose pointer to the control point at `index` is returned. |
 | `index` | `size_t` | [in] Zero-based index of the control point to be returned. |
-| `ctrlp` | `c.lmx_base_tinyspline_readonly_tsReal_cca051a663` | [out] Pointer to the control point of `spline` at `index.` |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `ctrlp` | `@@const_tsReal` | [out] Pointer to the control point of `spline` at `index.` |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_control_point_at_ptr ( const tsBSpline * spline , size_t index , const tsReal * * ctrlp , tsStatus * status )
@@ -286,7 +296,7 @@ On success.
 TS_INDEX_ERROR
 If `index` is out of range.
 
-**Call shape [`ts_bspline_control_point_at_ptr`](../math.lm2#L36310):**
+**Call shape [`ts_bspline_control_point_at_ptr`](../math.lm2#L38707):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
@@ -304,9 +314,11 @@ Source: [tinyspline.h:827](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline whose control points are read. |
-| `ctrlp` | `@@c.tsReal` | [out] The output array. `Note`: It is the responsibility of the client to release the allocated memory after use. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `spline` | `@const_tsBSpline` | [in] The spline whose control points are read. |
+| `ctrlp` | `@@tsReal` | [out] The output array. `Note`: It is the responsibility of the client to release the allocated memory after use. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_control_points ( const tsBSpline * spline , tsReal * * ctrlp , tsStatus * status )
@@ -319,7 +331,7 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_control_points`](../math.lm2#L36258):**
+**Call shape [`ts_bspline_control_points`](../math.lm2#L38624):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
@@ -337,7 +349,9 @@ Source: [tinyspline.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline whose pointer to the control point array is returned. |
+| `spline` | `@const_tsBSpline` | [in] The spline whose pointer to the control point array is returned. |
+
+**LMX result type:** `@const_tsReal`.
 
 ```c
 const tsReal TINYSPLINE_API * ts_bspline_control_points_ptr ( const tsBSpline * spline )
@@ -347,7 +361,7 @@ Returns the pointer to the control point array of `spline.` Note that the return
 
 **Result:** Pointer to the control point array of `spline.`
 
-**Call shape [`ts_bspline_control_points_ptr`](../math.lm2#L35643):**
+**Call shape [`ts_bspline_control_points_ptr`](../math.lm2#L39534):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
@@ -365,9 +379,11 @@ Source: [tinyspline.h:789](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to be deep copied. |
-| `dest` | `@c.tsBSpline` | [out] The output spline. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `src` | `@const_tsBSpline` | [in] The spline to be deep copied. |
+| `dest` | `@tsBSpline` | [out] The output spline. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_copy ( const tsBSpline * src , tsBSpline * dest , tsStatus * status )
@@ -383,7 +399,7 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_copy`](../math.lm2#L36227):**
+**Call shape [`ts_bspline_copy`](../math.lm2#L38673):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
@@ -401,7 +417,9 @@ Source: [tinyspline.h:1179](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline whose degree is read. |
+| `spline` | `@const_tsBSpline` | [in] The spline whose degree is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_degree ( const tsBSpline * spline )
@@ -411,7 +429,7 @@ Returns the degree of `spline.`
 
 **Result:** The degree of `spline.`
 
-**Call shape [`ts_bspline_degree`](../math.lm2#L35663):**
+**Call shape [`ts_bspline_degree`](../math.lm2#L39554):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_degree(input_spline)
@@ -429,11 +447,13 @@ Source: [tinyspline.h:720](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to be derived. |
+| `spline` | `@const_tsBSpline` | [in] The spline to be derived. |
 | `n` | `size_t` | [in] Number of derivations. |
-| `epsilon` | `c.tsReal` | [in] The maximum distance of discontinuous points. If negative, discontinuity is ignored and the derivative is computed based on the first result of the corresponding ::tsDeBoorNet. |
-| `deriv` | `@c.tsBSpline` | [out] The derivative of `spline.` |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `epsilon` | `tsReal` | [in] The maximum distance of discontinuous points. If negative, discontinuity is ignored and the derivative is computed based on the first result of the corresponding ::tsDeBoorNet. |
+| `deriv` | `@tsBSpline` | [out] The derivative of `spline.` |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_derive ( const tsBSpline * spline , size_t n , tsReal epsilon , tsBSpline * deriv , tsStatus * status )
@@ -475,7 +495,7 @@ between the corresponding points is greater than `epsilon.`
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_derive`](../math.lm2#L36358):**
+**Call shape [`ts_bspline_derive`](../math.lm2#L38832):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
@@ -493,7 +513,9 @@ Source: [tinyspline.h:2175](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline whose dimension is read. |
+| `spline` | `@const_tsBSpline` | [in] The spline whose dimension is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_dimension ( const tsBSpline * spline )
@@ -503,7 +525,7 @@ Returns the dimensionality of `spline`, that is, the number of components of its
 
 **Result:** The dimension of `spline` (>= 1).
 
-**Call shape [`ts_bspline_dimension`](../math.lm2#L35671):**
+**Call shape [`ts_bspline_dimension`](../math.lm2#L39562):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_dimension(input_spline)
@@ -521,9 +543,9 @@ Source: [tinyspline.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to query. |
-| `min` | `@c.tsReal` | [out] The lower bound of the domain of `spline.` |
-| `max` | `@c.tsReal` | [out] The upper bound of the domain of `spline.` |
+| `spline` | `@const_tsBSpline` | [in] The spline to query. |
+| `min` | `@tsReal` | [out] The lower bound of the domain of `spline.` |
+| `max` | `@tsReal` | [out] The upper bound of the domain of `spline.` |
 
 ```c
 void TINYSPLINE_API ts_bspline_domain ( const tsBSpline * spline , tsReal * min , tsReal * max )
@@ -533,7 +555,7 @@ Returns the domain of `spline.`
 
 **Native result:** `void`.
 
-**Call shape [`ts_bspline_domain`](../math.lm2#L36241):**
+**Call shape [`ts_bspline_domain`](../math.lm2#L38687):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
@@ -551,11 +573,13 @@ Source: [tinyspline.h:1883](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to be elevated. |
+| `spline` | `@const_tsBSpline` | [in] The spline to be elevated. |
 | `amount` | `size_t` | [in] How often to elevate the degree of `spline.` |
-| `epsilon` | `c.tsReal` | [in] In order to elevate the degree of a spline, it must be decomposed into a sequence of bezier curves (see ::ts_bspline_to_beziers). After degree elevation, the split points of the bezier curves are merged again. This parameter is used to distinguish between the split points of the decomposition process and discontinuity points that should be retained. A viable default value is ::TS_POINT_EPSILON. If negative, the resulting spline, `elevated`, forms a sequence of bezier curves. |
-| `elevated` | `@c.tsBSpline` | [out] The elevated spline. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `epsilon` | `tsReal` | [in] In order to elevate the degree of a spline, it must be decomposed into a sequence of bezier curves (see ::ts_bspline_to_beziers). After degree elevation, the split points of the bezier curves are merged again. This parameter is used to distinguish between the split points of the decomposition process and discontinuity points that should be retained. A viable default value is ::TS_POINT_EPSILON. If negative, the resulting spline, `elevated`, forms a sequence of bezier curves. |
+| `elevated` | `@tsBSpline` | [out] The elevated spline. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_elevate_degree ( const tsBSpline * spline , size_t amount , tsReal epsilon , tsBSpline * elevated , tsStatus * status )
@@ -568,7 +592,7 @@ On success.
 TS_MALLOC
 If memory allocation failed.
 
-**Call shape [`ts_bspline_elevate_degree`](../math.lm2#L36335):**
+**Call shape [`ts_bspline_elevate_degree`](../math.lm2#L38809):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
@@ -586,11 +610,13 @@ Source: [tinyspline.h:2390](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to query. |
+| `spline` | `@const_tsBSpline` | [in] The spline to query. |
 | `num` | `size_t` | [in] Number of knots in `knots.` |
-| `knots` | `@c.tsReal` | [out] Stores the generated knot sequence. |
+| `knots` | `@tsReal` | [out] Stores the generated knot sequence. |
 | `num_samples` | `size_t` | [in] Number of knots to be sampled for the 'reparametrization by arc length'. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_equidistant_knot_seq ( const tsBSpline * spline , size_t num , tsReal * knots , size_t num_samples , tsStatus * status )
@@ -607,7 +633,7 @@ On success.
 TS_MALLOC
 If memory allocation failed.
 
-**Call shape [`ts_bspline_equidistant_knot_seq`](../math.lm2#L36435):**
+**Call shape [`ts_bspline_equidistant_knot_seq`](../math.lm2#L38784):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
@@ -625,10 +651,12 @@ Source: [tinyspline.h:2094](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to evaluate. |
-| `knot` | `c.tsReal` | [in] The knot to evaluate `spline` at. |
-| `net` | `@c.tsDeBoorNet` | [out] Stores the evaluation result. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `spline` | `@const_tsBSpline` | [in] The spline to evaluate. |
+| `knot` | `tsReal` | [in] The knot to evaluate `spline` at. |
+| `net` | `@tsDeBoorNet` | [out] Stores the evaluation result. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_eval ( const tsBSpline * spline , tsReal knot , tsDeBoorNet * net , tsStatus * status )
@@ -643,7 +671,7 @@ If `spline` is not defined at `knot.`
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_eval`](../math.lm2#L36126):**
+**Call shape [`ts_bspline_eval`](../math.lm2#L38913):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
@@ -661,11 +689,13 @@ Source: [tinyspline.h:1721](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to evaluate. |
-| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] The knot values to evaluate. |
+| `spline` | `@const_tsBSpline` | [in] The spline to evaluate. |
+| `knots` | `@const_tsReal` | [in] The knot values to evaluate. |
 | `num` | `size_t` | [in] The number of knots in `us.` |
-| `points` | `@@c.tsReal` | [out] The output parameter. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `points` | `@@tsReal` | [out] The output parameter. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_eval_all ( const tsBSpline * spline , const tsReal * knots , size_t num , tsReal * * points , tsStatus * status )
@@ -685,7 +715,7 @@ If `spline` is not defined at one of the knot values in `us.`
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_eval_all`](../math.lm2#L35960):**
+**Call shape [`ts_bspline_eval_all`](../math.lm2#L38566):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
@@ -703,7 +733,7 @@ Source: [tinyspline.h:1746](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `@c.tsBSpline` | [out] The spline to be released. |
+| `spline` | `@tsBSpline` | [out] The spline to be released. |
 
 ```c
 void TINYSPLINE_API ts_bspline_free ( tsBSpline * spline )
@@ -713,7 +743,7 @@ Releases the data of `spline.` After calling this function, the data of \p splin
 
 **Native result:** `void`.
 
-**Call shape [`ts_bspline_free`](../math.lm2#L36968):**
+**Call shape [`ts_bspline_free`](../math.lm2#L39729):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_free(input_spline)
@@ -731,6 +761,8 @@ Source: [tinyspline.h:1217](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 No arguments.
 
+**LMX result type:** `tsBSpline`.
+
 ```c
 tsBSpline TINYSPLINE_API ts_bspline_init ( void )
 ```
@@ -739,7 +771,7 @@ Creates a new spline whose data points to NULL.
 
 **Result:** A new spline whose data points to NULL.
 
-**Call shape [`ts_bspline_init`](../math.lm2#L36948):**
+**Call shape [`ts_bspline_init`](../math.lm2#L39509):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_init()
@@ -757,12 +789,14 @@ Source: [tinyspline.h:1089](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline into which `knot` is inserted `num` times. |
-| `knot` | `c.tsReal` | [in] The knot to be inserted. |
+| `spline` | `@const_tsBSpline` | [in] The spline into which `knot` is inserted `num` times. |
+| `knot` | `tsReal` | [in] The knot to be inserted. |
 | `num` | `size_t` | [in] Number of insertions. |
-| `result` | `@c.tsBSpline` | [out] The output spline. |
+| `result` | `@tsBSpline` | [out] The output spline. |
 | `k` | `@size_t` | [out] Stores the last index of `knot` in `result.` |
-| `status` | `@c.tsStatus` | The status of this function. May be NULL. |
+| `status` | `@tsStatus` | The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_insert_knot ( const tsBSpline * spline , tsReal knot , size_t num , tsBSpline * result , size_t * k , tsStatus * status )
@@ -780,7 +814,7 @@ the order of `spline.`
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_insert_knot`](../math.lm2#L36194):**
+**Call shape [`ts_bspline_insert_knot`](../math.lm2#L38939):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
@@ -798,15 +832,17 @@ Source: [tinyspline.h:2234](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `points` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] The points to be interpolated. |
+| `points` | `@const_tsReal` | [in] The points to be interpolated. |
 | `num_points` | `size_t` | [in] The number of points in `points.` If `1`, a cubic point (i.e., a spline with four times the same control point) is created. |
 | `dimension` | `size_t` | [in] The dimensionality of the points. |
-| `alpha` | `c.tsReal` | [in] Knot parameterization: 0 => uniform, 0.5 => centripetal, 1 => chordal. The input value is clamped to the domain [0, 1]. |
-| `first` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] The first control point of the catmull-rom sequence. If NULL, an appropriate point is generated based on the first two points in |
-| `last` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] The last control point of the catmull-rom sequence. If NULL, an appropriate point is generated based on the last two points in |
-| `epsilon` | `c.tsReal` | [in] The maximum distance between points with "same" coordinates. That is, if the distance between neighboring points is less than or equal to |
-| `spline` | `@c.tsBSpline` | [out] The interpolated spline. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `alpha` | `tsReal` | [in] Knot parameterization: 0 => uniform, 0.5 => centripetal, 1 => chordal. The input value is clamped to the domain [0, 1]. |
+| `first` | `@const_tsReal` | [in] The first control point of the catmull-rom sequence. If NULL, an appropriate point is generated based on the first two points in |
+| `last` | `@const_tsReal` | [in] The last control point of the catmull-rom sequence. If NULL, an appropriate point is generated based on the last two points in |
+| `epsilon` | `tsReal` | [in] The maximum distance between points with "same" coordinates. That is, if the distance between neighboring points is less than or equal to |
+| `spline` | `@tsBSpline` | [out] The interpolated spline. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_interpolate_catmull_rom ( const tsReal * points , size_t num_points , size_t dimension , tsReal alpha , const tsReal * first , const tsReal * last , tsReal epsilon , tsBSpline * spline , tsStatus * status )
@@ -833,7 +869,7 @@ If `num_points` is 0.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_interpolate_catmull_rom`](../math.lm2#L36723):**
+**Call shape [`ts_bspline_interpolate_catmull_rom`](../math.lm2#L39290):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
@@ -851,11 +887,13 @@ Source: [tinyspline.h:1651](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `points` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] The points to be interpolated. |
+| `points` | `@const_tsReal` | [in] The points to be interpolated. |
 | `num_points` | `size_t` | [in] The number of points in `points.` If `1`, a cubic point (i.e., a spline with four times the same control point) is created. |
 | `dimension` | `size_t` | [in] The dimensionality of the points. |
-| `spline` | `@c.tsBSpline` | [out] The interpolated spline. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `spline` | `@tsBSpline` | [out] The interpolated spline. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_interpolate_cubic_natural ( const tsReal * points , size_t num_points , size_t dimension , tsBSpline * spline , tsStatus * status )
@@ -888,7 +926,7 @@ If `num_points` is 0.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_interpolate_cubic_natural`](../math.lm2#L36745):**
+**Call shape [`ts_bspline_interpolate_cubic_natural`](../math.lm2#L39253):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
@@ -906,10 +944,12 @@ Source: [tinyspline.h:1604](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to query. |
-| `epsilon` | `c.tsReal` | [in] The maximum distance. |
+| `spline` | `@const_tsBSpline` | [in] The spline to query. |
+| `epsilon` | `tsReal` | [in] The maximum distance. |
 | `closed` | `@int` | [out] The output parameter. 1 if true, 0 otherwise. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_is_closed ( const tsBSpline * spline , tsReal epsilon , int * closed , tsStatus * status )
@@ -922,7 +962,7 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_is_closed`](../math.lm2#L36168):**
+**Call shape [`ts_bspline_is_closed`](../math.lm2#L38851):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
@@ -940,10 +980,12 @@ Source: [tinyspline.h:1898](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline whose knot is read at `index.` |
+| `spline` | `@const_tsBSpline` | [in] The spline whose knot is read at `index.` |
 | `index` | `size_t` | [in] Zero-based index of the knot to be read. |
-| `knot` | `@c.tsReal` | [out] The output value. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `knot` | `@tsReal` | [out] The output value. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_knot_at ( const tsBSpline * spline , size_t index , tsReal * knot , tsStatus * status )
@@ -956,7 +998,7 @@ On success.
 TS_INDEX_ERROR
 If `index` is out of range.
 
-**Call shape [`ts_bspline_knot_at`](../math.lm2#L36413):**
+**Call shape [`ts_bspline_knot_at`](../math.lm2#L38762):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
@@ -974,9 +1016,11 @@ Source: [tinyspline.h:960](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline whose knots are read. |
-| `knots` | `@@c.tsReal` | [out] The output array. `Note`: It is the responsibility of the client to release the allocated memory after use. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `spline` | `@const_tsBSpline` | [in] The spline whose knots are read. |
+| `knots` | `@@tsReal` | [out] The output array. `Note`: It is the responsibility of the client to release the allocated memory after use. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_knots ( const tsBSpline * spline , tsReal * * knots , tsStatus * status )
@@ -989,7 +1033,7 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_knots`](../math.lm2#L36274):**
+**Call shape [`ts_bspline_knots`](../math.lm2#L38640):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
@@ -1007,7 +1051,9 @@ Source: [tinyspline.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline whose pointer to the knot vector is returned. |
+| `spline` | `@const_tsBSpline` | [in] The spline whose pointer to the knot vector is returned. |
+
+**LMX result type:** `@const_tsReal`.
 
 ```c
 const tsReal TINYSPLINE_API * ts_bspline_knots_ptr ( const tsBSpline * spline )
@@ -1017,7 +1063,7 @@ Returns the pointer to the knot vector of `spline.` Note that the return type of
 
 **Result:** Pointer to the knot vector of `spline.`
 
-**Call shape [`ts_bspline_knots_ptr`](../math.lm2#L35652):**
+**Call shape [`ts_bspline_knots_ptr`](../math.lm2#L39543):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_knots_ptr(input_spline)
@@ -1035,7 +1081,9 @@ Source: [tinyspline.h:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline whose length of the control point array is read. |
+| `spline` | `@const_tsBSpline` | [in] The spline whose length of the control point array is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_len_control_points ( const tsBSpline * spline )
@@ -1045,7 +1093,7 @@ Returns the length of the control point array of `spline.`
 
 **Result:** The length of the control point array of `spline.`
 
-**Call shape [`ts_bspline_len_control_points`](../math.lm2#L35678):**
+**Call shape [`ts_bspline_len_control_points`](../math.lm2#L39569):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_len_control_points(input_spline)
@@ -1063,9 +1111,11 @@ Source: [tinyspline.h:755](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_base_tinyspline_readonly_char_dc91cf4635` | [in] Path of the JSON file to be loaded. |
-| `spline` | `@c.tsBSpline` | [out] The output spline. |
-| `status` | `@c.tsStatus` | [ou] The status of this function. May be NULL. |
+| `path` | `const_char_ptr` | [in] Path of the JSON file to be loaded. |
+| `spline` | `@tsBSpline` | [out] The output spline. |
+| `status` | `@tsStatus` | [ou] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_load ( const char * path , tsBSpline * spline , tsStatus * status )
@@ -1095,7 +1145,7 @@ If there is a knot with multiplicity greater than order.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_load`](../math.lm2#L35884):**
+**Call shape [`ts_bspline_load`](../math.lm2#L38445):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
@@ -1113,12 +1163,14 @@ Source: [tinyspline.h:2597](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Origin spline. |
-| `target` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Target spline. |
-| `t` | `c.tsReal` | [in] The time parameter. If 0, `out` becomes `origin.` If 1, `out` becomes |
-| `epsilon` | `c.tsReal` | [in] If `origin` and `target` must be aligned, this parameter is passed ::ts_bspline_elevate_degree to check whether two control points, `p1` and `p2`, are "equal", that is, the distance between `p1` and `p2` is less than or equal to `epsilon.` A viable default value is ::TS_POINT_EPSILON. |
-| `out` | `@c.tsBSpline` | [out] The resulting spline. |
-| `status` | `@c.tsStatus` | — |
+| `origin` | `@const_tsBSpline` | [in] Origin spline. |
+| `target` | `@const_tsBSpline` | [in] Target spline. |
+| `t` | `tsReal` | [in] The time parameter. If 0, `out` becomes `origin.` If 1, `out` becomes |
+| `epsilon` | `tsReal` | [in] If `origin` and `target` must be aligned, this parameter is passed ::ts_bspline_elevate_degree to check whether two control points, `p1` and `p2`, are "equal", that is, the distance between `p1` and `p2` is less than or equal to `epsilon.` A viable default value is ::TS_POINT_EPSILON. |
+| `out` | `@tsBSpline` | [out] The resulting spline. |
+| `status` | `@tsStatus` | — |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_morph ( const tsBSpline * origin , const tsBSpline * target , tsReal t , tsReal epsilon , tsBSpline * out , tsStatus * status )
@@ -1145,7 +1197,7 @@ On success.
 TS_MALLOC
 If memory allocation failed.
 
-**Call shape [`ts_bspline_morph`](../math.lm2#L35911):**
+**Call shape [`ts_bspline_morph`](../math.lm2#L38517):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
@@ -1163,8 +1215,8 @@ Source: [tinyspline.h:2461](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@c.tsBSpline` | [in, out] The spline whose data is moved to `dest.` |
-| `dest` | `@c.tsBSpline` | [out] The spline that receives the data of `src.` |
+| `src` | `@tsBSpline` | [in, out] The spline whose data is moved to `dest.` |
+| `dest` | `@tsBSpline` | [out] The spline that receives the data of `src.` |
 
 ```c
 void TINYSPLINE_API ts_bspline_move ( tsBSpline * src , tsBSpline * dest )
@@ -1174,7 +1226,7 @@ Moves the ownership of the data of `src` to `dest.` After calling this function,
 
 **Native result:** `void`.
 
-**Call shape [`ts_bspline_move`](../math.lm2#L36981):**
+**Call shape [`ts_bspline_move`](../math.lm2#L39742):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_move(input_src input_dest)
@@ -1195,9 +1247,11 @@ Source: [tinyspline.h:1202](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `num_control_points` | `size_t` | [in] The number of control points of `spline.` |
 | `dimension` | `size_t` | [in] The dimension of the control points of `spline.` |
 | `degree` | `size_t` | [in] The degree of `spline.` |
-| `type` | `c.tsBSplineType` | [in] How to setup the knot vector of `spline.` |
-| `spline` | `@c.tsBSpline` | [out] The output spline. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `type` | `tsBSplineType` | [in] How to setup the knot vector of `spline.` |
+| `spline` | `@tsBSpline` | [out] The output spline. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_new ( size_t num_control_points , size_t dimension , size_t degree , tsBSplineType type , tsBSpline * spline , tsStatus * status )
@@ -1217,7 +1271,7 @@ If `type` is ::TS_BEZIERS and
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_new`](../math.lm2#L36937):**
+**Call shape [`ts_bspline_new`](../math.lm2#L39498):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
@@ -1238,13 +1292,15 @@ Source: [tinyspline.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `num_control_points` | `size_t` | [in] The number of control points of `spline.` |
 | `dimension` | `size_t` | [in] The dimension of the control points of `spline.` |
 | `degree` | `size_t` | [in] The degree of `spline.` |
-| `type` | `c.tsBSplineType` | [in] How to setup the knot vector of `spline.` |
-| `spline` | `@c.tsBSpline` | [out] The output spline. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `type` | `tsBSplineType` | [in] How to setup the knot vector of `spline.` |
+| `spline` | `@tsBSpline` | [out] The output spline. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
 | `first` | `double` | [in] The first component of the first control point. |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_new_with_control_points ( size_t num_control_points , size_t dimension , size_t degree , tsBSplineType type , tsBSpline * spline , tsStatus * status , double first , ... )
@@ -1279,7 +1335,9 @@ Source: [tinyspline.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline whose number of control points is read. |
+| `spline` | `@const_tsBSpline` | [in] The spline whose number of control points is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_num_control_points ( const tsBSpline * spline )
@@ -1289,7 +1347,7 @@ Returns the number of control points of `spline.`
 
 **Result:** The number of control points of `spline.`
 
-**Call shape [`ts_bspline_num_control_points`](../math.lm2#L35685):**
+**Call shape [`ts_bspline_num_control_points`](../math.lm2#L39576):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_num_control_points(input_spline)
@@ -1307,7 +1365,9 @@ Source: [tinyspline.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline whose number of knots is read. |
+| `spline` | `@const_tsBSpline` | [in] The spline whose number of knots is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_num_knots ( const tsBSpline * spline )
@@ -1317,7 +1377,7 @@ Returns the number of knots of `spline.`
 
 **Result:** The number of knots of `spline.`
 
-**Call shape [`ts_bspline_num_knots`](../math.lm2#L35692):**
+**Call shape [`ts_bspline_num_knots`](../math.lm2#L39583):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_num_knots(input_spline)
@@ -1335,7 +1395,9 @@ Source: [tinyspline.h:899](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline whose order is read. |
+| `spline` | `@const_tsBSpline` | [in] The spline whose order is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_order ( const tsBSpline * spline )
@@ -1345,7 +1407,7 @@ Returns the order (degree + 1) of `spline.`
 
 **Result:** The order of `spline.`
 
-**Call shape [`ts_bspline_order`](../math.lm2#L35699):**
+**Call shape [`ts_bspline_order`](../math.lm2#L39590):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_order(input_spline)
@@ -1363,9 +1425,11 @@ Source: [tinyspline.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `c.lmx_base_tinyspline_readonly_char_dc91cf4635` | [in] The JSON string to be parsed. |
-| `spline` | `@c.tsBSpline` | [out] The output spline. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `json` | `const_char_ptr` | [in] The JSON string to be parsed. |
+| `spline` | `@tsBSpline` | [out] The output spline. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_parse_json ( const char * json , tsBSpline * spline , tsStatus * status )
@@ -1393,7 +1457,7 @@ If there is a knot with multiplicity greater than order.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_parse_json`](../math.lm2#L35864):**
+**Call shape [`ts_bspline_parse_json`](../math.lm2#L38425):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
@@ -1411,11 +1475,13 @@ Source: [tinyspline.h:2542](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to be evaluate. |
+| `spline` | `@const_tsBSpline` | [in] The spline to be evaluate. |
 | `num` | `size_t` | [in] The number of knots to be generate. |
-| `points` | `@@c.tsReal` | [out] The output parameter. |
+| `points` | `@@tsReal` | [out] The output parameter. |
 | `actual_num` | `@size_t` | [out] The actual number of generated knots. Differs from `num` only if |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_sample ( const tsBSpline * spline , size_t num , tsReal * * points , size_t * actual_num , tsStatus * status )
@@ -1435,7 +1501,7 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_sample`](../math.lm2#L36380):**
+**Call shape [`ts_bspline_sample`](../math.lm2#L38729):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
@@ -1453,9 +1519,11 @@ Source: [tinyspline.h:1783](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to be saved. |
-| `path` | `c.lmx_base_tinyspline_readonly_char_dc91cf4635` | [in] Path of the JSON file. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `spline` | `@const_tsBSpline` | [in] The spline to be saved. |
+| `path` | `const_char_ptr` | [in] Path of the JSON file. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_save ( const tsBSpline * spline , const char * path , tsStatus * status )
@@ -1470,7 +1538,7 @@ If an error occurred while saving `spline.`
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_save`](../math.lm2#L35977):**
+**Call shape [`ts_bspline_save`](../math.lm2#L38462):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
@@ -1488,10 +1556,12 @@ Source: [tinyspline.h:2576](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `@c.tsBSpline` | [out] The spline whose control point is set at `index.` |
+| `spline` | `@tsBSpline` | [out] The spline whose control point is set at `index.` |
 | `index` | `size_t` | [in] Zero-based index of the control point to be set. |
-| `ctrlp` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] The value. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `ctrlp` | `@const_tsReal` | [in] The value. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_set_control_point_at ( tsBSpline * spline , size_t index , const tsReal * ctrlp , tsStatus * status )
@@ -1508,7 +1578,7 @@ If `index` is out of range.
 
 pre:
 
-**Call shape [`ts_bspline_set_control_point_at`](../math.lm2#L36795):**
+**Call shape [`ts_bspline_set_control_point_at`](../math.lm2#L39356):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
@@ -1526,9 +1596,11 @@ Source: [tinyspline.h:874](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `@c.tsBSpline` | [out] The spline whose control points are set. |
-| `ctrlp` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] The value. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `spline` | `@tsBSpline` | [out] The spline whose control points are set. |
+| `ctrlp` | `@const_tsReal` | [in] The value. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_set_control_points ( tsBSpline * spline , const tsReal * ctrlp , tsStatus * status )
@@ -1543,7 +1615,7 @@ On success.
 
 pre:
 
-**Call shape [`ts_bspline_set_control_points`](../math.lm2#L36761):**
+**Call shape [`ts_bspline_set_control_points`](../math.lm2#L39322):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
@@ -1561,10 +1633,12 @@ Source: [tinyspline.h:855](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `@c.tsBSpline` | [in] The spline whose knot is set at `index.` |
+| `spline` | `@tsBSpline` | [in] The spline whose knot is set at `index.` |
 | `index` | `size_t` | [in] Zero-based index of the knot to be set. |
-| `knot` | `c.tsReal` | [in] The value. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `knot` | `tsReal` | [in] The value. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_set_knot_at ( tsBSpline * spline , size_t index , tsReal knot , tsStatus * status )
@@ -1583,7 +1657,7 @@ If setting the knot at `index` results in a decreasing knot vector.
 TS_MULTIPLICITY
 If setting the knot at `index` results in a knot vector containing
 
-**Call shape [`ts_bspline_set_knot_at`](../math.lm2#L36815):**
+**Call shape [`ts_bspline_set_knot_at`](../math.lm2#L39376):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
@@ -1601,9 +1675,11 @@ Source: [tinyspline.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `@c.tsBSpline` | [out] The spline whose knots are set. |
-| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] The value. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `spline` | `@tsBSpline` | [out] The spline whose knots are set. |
+| `knots` | `@const_tsReal` | [in] The value. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_set_knots ( tsBSpline * spline , const tsReal * knots , tsStatus * status )
@@ -1622,7 +1698,7 @@ If there is a knot with multiplicity > order
 
 pre:
 
-**Call shape [`ts_bspline_set_knots`](../math.lm2#L36777):**
+**Call shape [`ts_bspline_set_knots`](../math.lm2#L39338):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
@@ -1640,13 +1716,15 @@ Source: [tinyspline.h:982](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `@c.tsBSpline` | [out] The spline whose knots are set. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
-| `knot0` | `c.tsReal` | [in] The first knot. |
+| `spline` | `@tsBSpline` | [out] The spline whose knots are set. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+| `knot0` | `tsReal` | [in] The first knot. |
 | `knot1` | `double` | [in] the second knot. |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_set_knots_varargs ( tsBSpline * spline , tsStatus * status , tsReal knot0 , double knot1 , ... )
@@ -1681,7 +1759,9 @@ Source: [tinyspline.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline whose size of the control point array is read. |
+| `spline` | `@const_tsBSpline` | [in] The spline whose size of the control point array is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_sof_control_points ( const tsBSpline * spline )
@@ -1691,7 +1771,7 @@ Returns the size of the control point array of `spline.` This function may be us
 
 **Result:** The size of the control point array of `spline.`
 
-**Call shape [`ts_bspline_sof_control_points`](../math.lm2#L35707):**
+**Call shape [`ts_bspline_sof_control_points`](../math.lm2#L39598):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_sof_control_points(input_spline)
@@ -1709,7 +1789,9 @@ Source: [tinyspline.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline whose size of the knot array is read. |
+| `spline` | `@const_tsBSpline` | [in] The spline whose size of the knot array is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_sof_knots ( const tsBSpline * spline )
@@ -1720,7 +1802,7 @@ Returns the size of the knot array of `spline.` This function may be useful when
 **Result:** TS_SUCCESS
 The size of the knot array of `spline.`
 
-**Call shape [`ts_bspline_sof_knots`](../math.lm2#L35715):**
+**Call shape [`ts_bspline_sof_knots`](../math.lm2#L39606):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_sof_knots(input_spline)
@@ -1738,11 +1820,13 @@ Source: [tinyspline.h:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to be split. |
-| `knot` | `c.tsReal` | [in] The split point (knot). |
-| `split` | `@c.tsBSpline` | [out] The split spline. |
+| `spline` | `@const_tsBSpline` | [in] The spline to be split. |
+| `knot` | `tsReal` | [in] The split point (knot). |
+| `split` | `@tsBSpline` | [out] The split spline. |
 | `k` | `@size_t` | [out] Stores the last index of `knot` in `split.` |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_split ( const tsBSpline * spline , tsReal knot , tsBSpline * split , size_t * k , tsStatus * status )
@@ -1757,7 +1841,7 @@ If `spline` is not defined at `knot.`
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_split`](../math.lm2#L36149):**
+**Call shape [`ts_bspline_split`](../math.lm2#L38874):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
@@ -1775,11 +1859,13 @@ Source: [tinyspline.h:2270](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to query. |
-| `knot0` | `c.tsReal` | [in] Lower bound of the domain of the queried sub-spline if `knot0` is less than `knot1.` Upper bound otherwise. |
-| `knot1` | `c.tsReal` | [in] Upper bound of the domain of the queried sub-spline if `knot1` is greater than `knot0.` Lower bound otherwise. |
-| `sub` | `@c.tsBSpline` | [out] The queried sub-spline. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `spline` | `@const_tsBSpline` | [in] The spline to query. |
+| `knot0` | `tsReal` | [in] Lower bound of the domain of the queried sub-spline if `knot0` is less than `knot1.` Upper bound otherwise. |
+| `knot1` | `tsReal` | [in] Upper bound of the domain of the queried sub-spline if `knot1` is greater than `knot0.` Lower bound otherwise. |
+| `sub` | `@tsBSpline` | [out] The queried sub-spline. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_sub_spline ( const tsBSpline * spline , tsReal knot0 , tsReal knot1 , tsBSpline * sub , tsStatus * status )
@@ -1796,7 +1882,7 @@ If `knot0` and `knot1` are equal according to ::ts_knots_equal.
 TS_MALLOC
 If memory allocation failed.
 
-**Call shape [`ts_bspline_sub_spline`](../math.lm2#L36087):**
+**Call shape [`ts_bspline_sub_spline`](../math.lm2#L38996):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
@@ -1814,10 +1900,12 @@ Source: [tinyspline.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to be straightened. |
-| `beta` | `c.tsReal` | [in] The straightening factor. The value is clamped to the domain [0, 1]. |
-| `out` | `@c.tsBSpline` | [out] The straightened spline. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `spline` | `@const_tsBSpline` | [in] The spline to be straightened. |
+| `beta` | `tsReal` | [in] The straightening factor. The value is clamped to the domain [0, 1]. |
+| `out` | `@tsBSpline` | [out] The straightened spline. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_tension ( const tsBSpline * spline , tsReal beta , tsBSpline * out , tsStatus * status )
@@ -1872,7 +1960,7 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_tension`](../math.lm2#L36107):**
+**Call shape [`ts_bspline_tension`](../math.lm2#L38894):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
@@ -1890,9 +1978,11 @@ Source: [tinyspline.h:2300](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to be decomposed. |
-| `beziers` | `@c.tsBSpline` | [out] The bezier decomposition of `spline.` |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `spline` | `@const_tsBSpline` | [in] The spline to be decomposed. |
+| `beziers` | `@tsBSpline` | [out] The bezier decomposition of `spline.` |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_to_beziers ( const tsBSpline * spline , tsBSpline * beziers , tsStatus * status )
@@ -1905,7 +1995,7 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_to_beziers`](../math.lm2#L36212):**
+**Call shape [`ts_bspline_to_beziers`](../math.lm2#L38658):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
@@ -1923,9 +2013,11 @@ Source: [tinyspline.h:2368](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to be serialized. |
+| `spline` | `@const_tsBSpline` | [in] The spline to be serialized. |
 | `json` | `@@char` | [out] The serialized JSON string. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_to_json ( const tsBSpline * spline , char * * json , tsStatus * status )
@@ -1938,7 +2030,7 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_to_json`](../math.lm2#L36290):**
+**Call shape [`ts_bspline_to_json`](../math.lm2#L38607):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
@@ -1956,9 +2048,9 @@ Source: [tinyspline.h:2522](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] The spline to query. |
+| `spline` | `@const_tsBSpline` | [in] The spline to query. |
 | `num` | `size_t` | [in] Number of knots in `knots.` |
-| `knots` | `@c.tsReal` | [out] Stores the generated knot sequence. |
+| `knots` | `@tsReal` | [out] Stores the generated knot sequence. |
 
 ```c
 void TINYSPLINE_API ts_bspline_uniform_knot_seq ( const tsBSpline * spline , size_t num , tsReal * knots )
@@ -1968,7 +2060,7 @@ Generates a sequence of `num` knots with uniform distribution. `Uniform` means t
 
 **Native result:** `void`.
 
-**Call shape [`ts_bspline_uniform_knot_seq`](../math.lm2#L36395):**
+**Call shape [`ts_bspline_uniform_knot_seq`](../math.lm2#L38744):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
@@ -1986,12 +2078,14 @@ Source: [tinyspline.h:2078](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Knots that were passed to ::ts_bspline_chord_lengths. |
-| `lengths` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Cumulative chord lengths as computed by ::ts_bspline_chord_lengths. |
+| `knots` | `@const_tsReal` | [in] Knots that were passed to ::ts_bspline_chord_lengths. |
+| `lengths` | `@const_tsReal` | [in] Cumulative chord lengths as computed by ::ts_bspline_chord_lengths. |
 | `num` | `size_t` | [in] Number of values in `knots` and `lengths.` |
 | `num_knot_seq` | `size_t` | [in] Number of knots in `knot_seq.` |
-| `knot_seq` | `@c.tsReal` | [out] Stores the generated knot sequence. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `knot_seq` | `@tsReal` | [out] Stores the generated knot sequence. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_chord_lengths_equidistant_knot_seq ( const tsReal * knots , const tsReal * lengths , size_t num , size_t num_knot_seq , tsReal * knot_seq , tsStatus * status )
@@ -2009,7 +2103,7 @@ If `num` is `0.`
 
 pre:
 
-**Call shape [`ts_chord_lengths_equidistant_knot_seq`](../math.lm2#L36543):**
+**Call shape [`ts_chord_lengths_equidistant_knot_seq`](../math.lm2#L39154):**
 
 ```lm2
 math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
@@ -2027,12 +2121,14 @@ Source: [tinyspline.h:3016](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Knots that were passed to ::ts_bspline_chord_lengths. |
-| `lengths` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Cumulative chord lengths as computed by ::ts_bspline_chord_lengths. |
+| `knots` | `@const_tsReal` | [in] Knots that were passed to ::ts_bspline_chord_lengths. |
+| `lengths` | `@const_tsReal` | [in] Cumulative chord lengths as computed by ::ts_bspline_chord_lengths. |
 | `num` | `size_t` | [in] Number of values in `knots` and `lengths.` |
-| `len` | `c.tsReal` | [in] Length to be mapped. Clamped to the domain of `lengths.` |
-| `knot` | `@c.tsReal` | [out] A knot, such that <tt>ts_bspline_eval(..., knot ...)</tt> yields a point whose length, with respect to <tt>knots[0]</tt>, is close to \p len. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `len` | `tsReal` | [in] Length to be mapped. Clamped to the domain of `lengths.` |
+| `knot` | `@tsReal` | [out] A knot, such that <tt>ts_bspline_eval(..., knot ...)</tt> yields a point whose length, with respect to <tt>knots[0]</tt>, is close to \p len. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError ts_chord_lengths_length_to_knot ( const tsReal * knots , const tsReal * lengths , size_t num , tsReal len , tsReal * knot , tsStatus * status )
@@ -2058,7 +2154,7 @@ If `num` is `0.`
 
 pre:
 
-**Call shape [`ts_chord_lengths_length_to_knot`](../math.lm2#L36618):**
+**Call shape [`ts_chord_lengths_length_to_knot`](../math.lm2#L39179):**
 
 ```lm2
 math\spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
@@ -2076,12 +2172,14 @@ Source: [tinyspline.h:2935](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Knots that were passed to ::ts_bspline_chord_lengths. |
-| `lengths` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Cumulative chord lengths as computed by ::ts_bspline_chord_lengths. |
+| `knots` | `@const_tsReal` | [in] Knots that were passed to ::ts_bspline_chord_lengths. |
+| `lengths` | `@const_tsReal` | [in] Cumulative chord lengths as computed by ::ts_bspline_chord_lengths. |
 | `num` | `size_t` | [in] Number of values in `knots` and `lengths.` |
-| `t` | `c.tsReal` | [in] Chord length parameter (relative proportion of the total length). Clamped to the domain [0, 1]. |
-| `knot` | `@c.tsReal` | [out] A knot, such that <tt>ts_bspline_eval(..., knot ...)</tt> yields a point whose length, with respect to <tt>knots[0]</tt>, is close to <tt>t * lengths[num-1]<tt> |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `t` | `tsReal` | [in] Chord length parameter (relative proportion of the total length). Clamped to the domain [0, 1]. |
+| `knot` | `@tsReal` | [out] A knot, such that <tt>ts_bspline_eval(..., knot ...)</tt> yields a point whose length, with respect to <tt>knots[0]</tt>, is close to <tt>t * lengths[num-1]<tt> |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_chord_lengths_t_to_knot ( const tsReal * knots , const tsReal * lengths , size_t num , tsReal t , tsReal * knot , tsStatus * status )
@@ -2099,7 +2197,7 @@ If `num` is `0.`
 
 pre:
 
-**Call shape [`ts_chord_lengths_t_to_knot`](../math.lm2#L36643):**
+**Call shape [`ts_chord_lengths_t_to_knot`](../math.lm2#L39204):**
 
 ```lm2
 math\spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
@@ -2117,9 +2215,11 @@ Source: [tinyspline.h:2979](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net to be deep copied. |
-| `dest` | `@c.tsDeBoorNet` | [out] The output net. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `src` | `@const_tsDeBoorNet` | [in] The net to be deep copied. |
+| `dest` | `@tsDeBoorNet` | [out] The output net. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_deboornet_copy ( const tsDeBoorNet * src , tsDeBoorNet * dest , tsStatus * status )
@@ -2135,7 +2235,7 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_deboornet_copy`](../math.lm2#L36451):**
+**Call shape [`ts_deboornet_copy`](../math.lm2#L39045):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
@@ -2153,7 +2253,9 @@ Source: [tinyspline.h:1543](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net whose dimension is read. |
+| `net` | `@const_tsDeBoorNet` | [in] The net whose dimension is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_dimension ( const tsDeBoorNet * net )
@@ -2163,7 +2265,7 @@ Returns the dimensionality of `net`, that is, the number of components of its po
 
 **Result:** The dimensionality of `net` (>= 1).
 
-**Call shape [`ts_deboornet_dimension`](../math.lm2#L35763):**
+**Call shape [`ts_deboornet_dimension`](../math.lm2#L39643):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_dimension(input_net)
@@ -2181,7 +2283,7 @@ Source: [tinyspline.h:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `@c.tsDeBoorNet` | [out] The net to be released. |
+| `net` | `@tsDeBoorNet` | [out] The net to be released. |
 
 ```c
 void TINYSPLINE_API ts_deboornet_free ( tsDeBoorNet * net )
@@ -2191,7 +2293,7 @@ Releases the data of `net.` After calling this function, the data of `net` point
 
 **Native result:** `void`.
 
-**Call shape [`ts_deboornet_free`](../math.lm2#L36991):**
+**Call shape [`ts_deboornet_free`](../math.lm2#L39752):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_free(input_net)
@@ -2209,7 +2311,9 @@ Source: [tinyspline.h:1581](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net whose index is read. |
+| `net` | `@const_tsDeBoorNet` | [in] The net whose index is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_index ( const tsDeBoorNet * net )
@@ -2219,7 +2323,7 @@ Returns the index of the knot of `net.`
 
 **Result:** The index [u_k, u_k+1) with `u` being the knot of `net.`
 
-**Call shape [`ts_deboornet_index`](../math.lm2#L35770):**
+**Call shape [`ts_deboornet_index`](../math.lm2#L39650):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_index(input_net)
@@ -2237,6 +2341,8 @@ Source: [tinyspline.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 No arguments.
 
+**LMX result type:** `tsDeBoorNet`.
+
 ```c
 tsDeBoorNet TINYSPLINE_API ts_deboornet_init ( void )
 ```
@@ -2245,7 +2351,7 @@ Creates a new net whose data points to NULL.
 
 **Result:** A new net whose data points to NULL.
 
-**Call shape [`ts_deboornet_init`](../math.lm2#L36958):**
+**Call shape [`ts_deboornet_init`](../math.lm2#L39519):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_init()
@@ -2263,7 +2369,9 @@ Source: [tinyspline.h:1534](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net whose knot is read. |
+| `net` | `@const_tsDeBoorNet` | [in] The net whose knot is read. |
+
+**LMX result type:** `tsReal`.
 
 ```c
 tsReal TINYSPLINE_API ts_deboornet_knot ( const tsDeBoorNet * net )
@@ -2273,7 +2381,7 @@ Returns the knot (sometimes also referred to as `u` or `t`) of `net.`
 
 **Result:** The knot of `net.`
 
-**Call shape [`ts_deboornet_knot`](../math.lm2#L35751):**
+**Call shape [`ts_deboornet_knot`](../math.lm2#L39719):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_knot(input_net)
@@ -2291,7 +2399,9 @@ Source: [tinyspline.h:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net whose length of the point array is read. |
+| `net` | `@const_tsDeBoorNet` | [in] The net whose length of the point array is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_len_points ( const tsDeBoorNet * net )
@@ -2301,7 +2411,7 @@ Returns the length of the point array of `net.`
 
 **Result:** The length of the point array of `net.`
 
-**Call shape [`ts_deboornet_len_points`](../math.lm2#L35777):**
+**Call shape [`ts_deboornet_len_points`](../math.lm2#L39657):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_len_points(input_net)
@@ -2319,7 +2429,9 @@ Source: [tinyspline.h:1370](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net whose length of the result array is read. |
+| `net` | `@const_tsDeBoorNet` | [in] The net whose length of the result array is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_len_result ( const tsDeBoorNet * net )
@@ -2329,7 +2441,7 @@ Returns the length of the result array of `net.`
 
 **Result:** The length of the result array of `net.`
 
-**Call shape [`ts_deboornet_len_result`](../math.lm2#L35784):**
+**Call shape [`ts_deboornet_len_result`](../math.lm2#L39664):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_len_result(input_net)
@@ -2347,8 +2459,8 @@ Source: [tinyspline.h:1440](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@c.tsDeBoorNet` | [out] The net whose data is moved to `dest.` |
-| `dest` | `@c.tsDeBoorNet` | [out] The net that receives the data of `src.` |
+| `src` | `@tsDeBoorNet` | [out] The net whose data is moved to `dest.` |
+| `dest` | `@tsDeBoorNet` | [out] The net that receives the data of `src.` |
 
 ```c
 void TINYSPLINE_API ts_deboornet_move ( tsDeBoorNet * src , tsDeBoorNet * dest )
@@ -2358,7 +2470,7 @@ Moves the ownership of the data of `src` to `dest.` After calling this function,
 
 **Native result:** `void`.
 
-**Call shape [`ts_deboornet_move`](../math.lm2#L37004):**
+**Call shape [`ts_deboornet_move`](../math.lm2#L39765):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_move(input_src input_dest)
@@ -2376,7 +2488,9 @@ Source: [tinyspline.h:1566](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net whose multiplicity is read. |
+| `net` | `@const_tsDeBoorNet` | [in] The net whose multiplicity is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_multiplicity ( const tsDeBoorNet * net )
@@ -2386,7 +2500,7 @@ Returns the multiplicity of the knot of `net.`
 
 **Result:** The multiplicity of the knot of `net.`
 
-**Call shape [`ts_deboornet_multiplicity`](../math.lm2#L35791):**
+**Call shape [`ts_deboornet_multiplicity`](../math.lm2#L39671):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_multiplicity(input_net)
@@ -2404,7 +2518,9 @@ Source: [tinyspline.h:1332](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net whose number of insertions of its knot is read. |
+| `net` | `@const_tsDeBoorNet` | [in] The net whose number of insertions of its knot is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_num_insertions ( const tsDeBoorNet * net )
@@ -2415,7 +2531,7 @@ Returns the number of insertion that were necessary to evaluate the knot of net.
 **Result:** The number of insertions that were necessary to evaluate the knot of \p
 net.
 
-**Call shape [`ts_deboornet_num_insertions`](../math.lm2#L35798):**
+**Call shape [`ts_deboornet_num_insertions`](../math.lm2#L39678):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_num_insertions(input_net)
@@ -2433,7 +2549,9 @@ Source: [tinyspline.h:1343](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net whose number of points is read. |
+| `net` | `@const_tsDeBoorNet` | [in] The net whose number of points is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_num_points ( const tsDeBoorNet * net )
@@ -2443,7 +2561,7 @@ Returns the number of points of `net.`
 
 **Result:** The number of points of `net.`
 
-**Call shape [`ts_deboornet_num_points`](../math.lm2#L35805):**
+**Call shape [`ts_deboornet_num_points`](../math.lm2#L39685):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_num_points(input_net)
@@ -2461,7 +2579,9 @@ Source: [tinyspline.h:1381](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net whose number of points in the result array is read. |
+| `net` | `@const_tsDeBoorNet` | [in] The net whose number of points in the result array is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_num_result ( const tsDeBoorNet * net )
@@ -2471,7 +2591,7 @@ Returns the number of points in the result array of `net` (1 <= num_result <= 2)
 
 **Result:** The number of points in the result array of `net.`
 
-**Call shape [`ts_deboornet_num_result`](../math.lm2#L35812):**
+**Call shape [`ts_deboornet_num_result`](../math.lm2#L39692):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_num_result(input_net)
@@ -2489,9 +2609,11 @@ Source: [tinyspline.h:1451](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net whose points are read. |
-| `points` | `@@c.tsReal` | [out] The output array. `Note`: It is the responsibility of the client to release the allocated memory after use. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `net` | `@const_tsDeBoorNet` | [in] The net whose points are read. |
+| `points` | `@@tsReal` | [out] The output array. `Note`: It is the responsibility of the client to release the allocated memory after use. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_deboornet_points ( const tsDeBoorNet * net , tsReal * * points , tsStatus * status )
@@ -2504,7 +2626,7 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_deboornet_points`](../math.lm2#L36468):**
+**Call shape [`ts_deboornet_points`](../math.lm2#L39013):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
@@ -2522,7 +2644,9 @@ Source: [tinyspline.h:1420](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net whose pointer to the point array is returned. |
+| `net` | `@const_tsDeBoorNet` | [in] The net whose pointer to the point array is returned. |
+
+**LMX result type:** `@const_tsReal`.
 
 ```c
 const tsReal TINYSPLINE_API * ts_deboornet_points_ptr ( const tsDeBoorNet * net )
@@ -2532,7 +2656,7 @@ Returns the pointer to the point array of `net.` Note that the return type of th
 
 **Result:** Pointer to the point array of `net.`
 
-**Call shape [`ts_deboornet_points_ptr`](../math.lm2#L35730):**
+**Call shape [`ts_deboornet_points_ptr`](../math.lm2#L39621):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_points_ptr(input_net)
@@ -2550,9 +2674,11 @@ Source: [tinyspline.h:1404](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net whose result is read. |
-| `result` | `@@c.tsReal` | [out] The output array. `Note`: It is the responsibility of the client to release the allocated memory after use. |
-| `status` | `@c.tsStatus` | [out] The status of this function. May be NULL. |
+| `net` | `@const_tsDeBoorNet` | [in] The net whose result is read. |
+| `result` | `@@tsReal` | [out] The output array. `Note`: It is the responsibility of the client to release the allocated memory after use. |
+| `status` | `@tsStatus` | [out] The status of this function. May be NULL. |
+
+**LMX result type:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_deboornet_result ( const tsDeBoorNet * net , tsReal * * result , tsStatus * status )
@@ -2565,7 +2691,7 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_deboornet_result`](../math.lm2#L36484):**
+**Call shape [`ts_deboornet_result`](../math.lm2#L39029):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
@@ -2583,7 +2709,9 @@ Source: [tinyspline.h:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net whose pointer to the result array is returned. |
+| `net` | `@const_tsDeBoorNet` | [in] The net whose pointer to the result array is returned. |
+
+**LMX result type:** `@const_tsReal`.
 
 ```c
 const tsReal TINYSPLINE_API * ts_deboornet_result_ptr ( const tsDeBoorNet * net )
@@ -2593,7 +2721,7 @@ Returns the pointer to the result array of `net.` Note that the return type of t
 
 **Result:** Pointer to the result array of `net.`
 
-**Call shape [`ts_deboornet_result_ptr`](../math.lm2#L35740):**
+**Call shape [`ts_deboornet_result_ptr`](../math.lm2#L39631):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_result_ptr(input_net)
@@ -2611,7 +2739,9 @@ Source: [tinyspline.h:1475](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net whose size of the point array is read. |
+| `net` | `@const_tsDeBoorNet` | [in] The net whose size of the point array is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_sof_points ( const tsDeBoorNet * net )
@@ -2621,7 +2751,7 @@ Returns the size of the point array of `net.` This function may be useful when c
 
 **Result:** The size of the point array of `net.`
 
-**Call shape [`ts_deboornet_sof_points`](../math.lm2#L35820):**
+**Call shape [`ts_deboornet_sof_points`](../math.lm2#L39700):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_sof_points(input_net)
@@ -2639,7 +2769,9 @@ Source: [tinyspline.h:1392](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] The net whose size of the result array is read. |
+| `net` | `@const_tsDeBoorNet` | [in] The net whose size of the result array is read. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_sof_result ( const tsDeBoorNet * net )
@@ -2650,7 +2782,7 @@ Returns the size of the result array of `net.` This function may be useful when 
 **Result:** TS_SUCCESS
 The size of the result array of `net.`
 
-**Call shape [`ts_deboornet_sof_result`](../math.lm2#L35828):**
+**Call shape [`ts_deboornet_sof_result`](../math.lm2#L39708):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_sof_result(input_net)
@@ -2668,9 +2800,11 @@ Source: [tinyspline.h:1463](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] First point. |
-| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Second point. |
+| `x` | `@const_tsReal` | [in] First point. |
+| `y` | `@const_tsReal` | [in] Second point. |
 | `dim` | `size_t` | [in] Dimensionality of `x` and `y.` |
+
+**LMX result type:** `tsReal`.
 
 ```c
 tsReal TINYSPLINE_API ts_distance ( const tsReal * x , const tsReal * y , size_t dim )
@@ -2680,7 +2814,7 @@ Returns the euclidean distance of the points `x` and `y.`
 
 **Result:** The euclidean distance of the points `x` and `y.`
 
-**Call shape [`ts_distance`](../math.lm2#L36559):**
+**Call shape [`ts_distance`](../math.lm2#L39096):**
 
 ```lm2
 math\spline\tinyspline\ts_distance(input_x input_y input_dim)
@@ -2698,8 +2832,10 @@ Source: [tinyspline.h:3090](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.tsReal` | [in] First knot. |
-| `y` | `c.tsReal` | [in] Second knot. |
+| `x` | `tsReal` | [in] First knot. |
+| `y` | `tsReal` | [in] Second knot. |
+
+**LMX result type:** `int`.
 
 ```c
 int TINYSPLINE_API ts_knots_equal ( tsReal x , tsReal y )
@@ -2712,7 +2848,7 @@ If `x` and `y` are equal.
 0
 If `x` and `y` are not equal.
 
-**Call shape [`ts_knots_equal`](../math.lm2#L35843):**
+**Call shape [`ts_knots_equal`](../math.lm2#L39840):**
 
 ```lm2
 math\spline\tinyspline\ts_knots_equal(input_x input_y)
@@ -2730,9 +2866,9 @@ Source: [tinyspline.h:3057](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@c.tsReal` | [out] Target vector. |
-| `x` | `c.tsReal` | [in] The x value. |
-| `y` | `c.tsReal` | [in] The y value. |
+| `out` | `@tsReal` | [out] Target vector. |
+| `x` | `tsReal` | [in] The x value. |
+| `y` | `tsReal` | [in] The y value. |
 
 ```c
 void TINYSPLINE_API ts_vec2_init ( tsReal * out , tsReal x , tsReal y )
@@ -2746,7 +2882,7 @@ out has dimensionality `2.`
 
 pre:
 
-**Call shape [`ts_vec2_init`](../math.lm2#L36865):**
+**Call shape [`ts_vec2_init`](../math.lm2#L39440):**
 
 ```lm2
 math\spline\tinyspline\ts_vec2_init(input_out input_x input_y)
@@ -2764,8 +2900,8 @@ Source: [tinyspline.h:2646](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@c.tsReal` | [out] Target vector. |
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Vector to read the values from. |
+| `out` | `@tsReal` | [out] Target vector. |
+| `x` | `@const_tsReal` | [in] Vector to read the values from. |
 | `dim` | `size_t` | [in] Dimensionality of `x.` |
 
 ```c
@@ -2780,7 +2916,7 @@ out has dimensionality `2.`
 
 pre:
 
-**Call shape [`ts_vec2_set`](../math.lm2#L36831):**
+**Call shape [`ts_vec2_set`](../math.lm2#L39392):**
 
 ```lm2
 math\spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
@@ -2798,9 +2934,9 @@ Source: [tinyspline.h:2706](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] First vector. |
-| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Second vector. |
-| `out` | `@c.tsReal` | [out] Result vector. Can be same as `x` or `y`, i.e., the result can be stored in-place. |
+| `x` | `@const_tsReal` | [in] First vector. |
+| `y` | `@const_tsReal` | [in] Second vector. |
+| `out` | `@tsReal` | [out] Result vector. Can be same as `x` or `y`, i.e., the result can be stored in-place. |
 
 ```c
 void TINYSPLINE_API ts_vec3_cross ( const tsReal * x , const tsReal * y , tsReal * out )
@@ -2812,7 +2948,7 @@ Computes the cross product (also known as vector product or directed area produc
 
 pre: `x` and `y` have dimensionality `3.`
 
-**Call shape [`ts_vec3_cross`](../math.lm2#L36498):**
+**Call shape [`ts_vec3_cross`](../math.lm2#L39059):**
 
 ```lm2
 math\spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
@@ -2830,10 +2966,10 @@ Source: [tinyspline.h:2854](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@c.tsReal` | [out] Target vector. |
-| `x` | `c.tsReal` | [in] The x value. |
-| `y` | `c.tsReal` | [in] The y value. |
-| `z` | `c.tsReal` | [in] The z value. |
+| `out` | `@tsReal` | [out] Target vector. |
+| `x` | `tsReal` | [in] The x value. |
+| `y` | `tsReal` | [in] The y value. |
+| `z` | `tsReal` | [in] The z value. |
 
 ```c
 void TINYSPLINE_API ts_vec3_init ( tsReal * out , tsReal x , tsReal y , tsReal z )
@@ -2847,7 +2983,7 @@ out has dimensionality `3.`
 
 pre:
 
-**Call shape [`ts_vec3_init`](../math.lm2#L36881):**
+**Call shape [`ts_vec3_init`](../math.lm2#L39456):**
 
 ```lm2
 math\spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
@@ -2865,8 +3001,8 @@ Source: [tinyspline.h:2663](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@c.tsReal` | [out] Target vector. |
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Vector to read the values from. |
+| `out` | `@tsReal` | [out] Target vector. |
+| `x` | `@const_tsReal` | [in] Vector to read the values from. |
 | `dim` | `size_t` | [in] Dimensionality of `x.` |
 
 ```c
@@ -2881,7 +3017,7 @@ out has dimensionality `3.`
 
 pre:
 
-**Call shape [`ts_vec3_set`](../math.lm2#L36841):**
+**Call shape [`ts_vec3_set`](../math.lm2#L39402):**
 
 ```lm2
 math\spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
@@ -2899,11 +3035,11 @@ Source: [tinyspline.h:2726](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@c.tsReal` | [out] Target vector. |
-| `x` | `c.tsReal` | [in] The x value. |
-| `y` | `c.tsReal` | [in] The y value. |
-| `z` | `c.tsReal` | [in] The z value. |
-| `w` | `c.tsReal` | [in] The w value. |
+| `out` | `@tsReal` | [out] Target vector. |
+| `x` | `tsReal` | [in] The x value. |
+| `y` | `tsReal` | [in] The y value. |
+| `z` | `tsReal` | [in] The z value. |
+| `w` | `tsReal` | [in] The w value. |
 
 ```c
 void TINYSPLINE_API ts_vec4_init ( tsReal * out , tsReal x , tsReal y , tsReal z , tsReal w )
@@ -2917,7 +3053,7 @@ out has dimensionality `4.`
 
 pre:
 
-**Call shape [`ts_vec4_init`](../math.lm2#L36899):**
+**Call shape [`ts_vec4_init`](../math.lm2#L39474):**
 
 ```lm2
 math\spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
@@ -2935,8 +3071,8 @@ Source: [tinyspline.h:2683](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@c.tsReal` | [out] Target vector. |
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Vector to read the values from. |
+| `out` | `@tsReal` | [out] Target vector. |
+| `x` | `@const_tsReal` | [in] Vector to read the values from. |
 | `dim` | `size_t` | [in] Dimensionality of `x.` |
 
 ```c
@@ -2951,7 +3087,7 @@ out has dimensionality `4.`
 
 pre:
 
-**Call shape [`ts_vec4_set`](../math.lm2#L36851):**
+**Call shape [`ts_vec4_set`](../math.lm2#L39412):**
 
 ```lm2
 math\spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
@@ -2969,10 +3105,10 @@ Source: [tinyspline.h:2746](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] First vector. |
-| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Second vector. |
+| `x` | `@const_tsReal` | [in] First vector. |
+| `y` | `@const_tsReal` | [in] Second vector. |
 | `dim` | `size_t` | [in] Dimensionality of `x`, `y`, and `out.` |
-| `out` | `@c.tsReal` | [out] Result vector. Can be same as `x` or `y`, i.e., the result can be stored in-place. |
+| `out` | `@tsReal` | [out] Result vector. Can be same as `x` or `y`, i.e., the result can be stored in-place. |
 
 ```c
 void TINYSPLINE_API ts_vec_add ( const tsReal * x , const tsReal * y , size_t dim , tsReal * out )
@@ -2982,7 +3118,7 @@ Adds vector `y` to vector `x` and stores the result in vector `out.`
 
 **Native result:** `void`.
 
-**Call shape [`ts_vec_add`](../math.lm2#L36584):**
+**Call shape [`ts_vec_add`](../math.lm2#L39121):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
@@ -3000,10 +3136,12 @@ Source: [tinyspline.h:2766](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] First vector. |
-| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Second vector. |
-| `buf` | `@c.tsReal` | [out] A buffer in which the normalized vectors of `x` and \y are stored. If |
+| `x` | `@const_tsReal` | [in] First vector. |
+| `y` | `@const_tsReal` | [in] Second vector. |
+| `buf` | `@tsReal` | [out] A buffer in which the normalized vectors of `x` and \y are stored. If |
 | `dim` | `size_t` | [in] Dimensionality of `x` and `y.` |
+
+**LMX result type:** `tsReal`.
 
 ```c
 tsReal TINYSPLINE_API ts_vec_angle ( const tsReal * x , const tsReal * y , tsReal * buf , size_t dim )
@@ -3018,7 +3156,7 @@ NULL, it is expected that `x` and `y` are already normalized.
 
 pre:
 
-**Call shape [`ts_vec_angle`](../math.lm2#L36519):**
+**Call shape [`ts_vec_angle`](../math.lm2#L39080):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
@@ -3036,9 +3174,11 @@ Source: [tinyspline.h:2825](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] First vector. |
-| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Second vector. |
+| `x` | `@const_tsReal` | [in] First vector. |
+| `y` | `@const_tsReal` | [in] Second vector. |
 | `dim` | `size_t` | [in] Dimensionality of `x` and `y.` |
+
+**LMX result type:** `tsReal`.
 
 ```c
 tsReal TINYSPLINE_API ts_vec_dot ( const tsReal * x , const tsReal * y , size_t dim )
@@ -3052,7 +3192,7 @@ Computes the dot product (also known as scalar product) of the vectors `x` and `
 
 post:
 
-**Call shape [`ts_vec_dot`](../math.lm2#L36568):**
+**Call shape [`ts_vec_dot`](../math.lm2#L39105):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
@@ -3070,8 +3210,10 @@ Source: [tinyspline.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] A vector. |
+| `x` | `@const_tsReal` | [in] A vector. |
 | `dim` | `size_t` | [in] Dimensionality of `x.` |
+
+**LMX result type:** `tsReal`.
 
 ```c
 tsReal TINYSPLINE_API ts_vec_mag ( const tsReal * x , size_t dim )
@@ -3085,7 +3227,7 @@ Determines the length of vector `x.`
 
 post:
 
-**Call shape [`ts_vec_mag`](../math.lm2#L36656):**
+**Call shape [`ts_vec_mag`](../math.lm2#L39217):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_mag(input_x input_dim)
@@ -3103,10 +3245,10 @@ Source: [tinyspline.h:2891](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] A vector. |
+| `x` | `@const_tsReal` | [in] A vector. |
 | `dim` | `size_t` | [in] Dimensionality of `x.` |
-| `val` | `c.tsReal` | [in] Scalar value. |
-| `out` | `@c.tsReal` | [out] Result vector. Can be same as `x`, i.e., the result can be stored in-place. |
+| `val` | `tsReal` | [in] Scalar value. |
+| `out` | `@tsReal` | [out] Result vector. Can be same as `x`, i.e., the result can be stored in-place. |
 
 ```c
 void TINYSPLINE_API ts_vec_mul ( const tsReal * x , size_t dim , tsReal val , tsReal * out )
@@ -3116,7 +3258,7 @@ Multiplies vector `x` with scalar `val` and stores the result in vector \p out.
 
 **Native result:** `void`.
 
-**Call shape [`ts_vec_mul`](../math.lm2#L36672):**
+**Call shape [`ts_vec_mul`](../math.lm2#L39306):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
@@ -3134,9 +3276,9 @@ Source: [tinyspline.h:2905](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] A vector. |
+| `x` | `@const_tsReal` | [in] A vector. |
 | `dim` | `size_t` | [in] Dimensionality of `x.` |
-| `out` | `@c.tsReal` | [out] Result vector. Can be same as `x`, i.e., the result can be stored in-place. |
+| `out` | `@tsReal` | [out] Result vector. Can be same as `x`, i.e., the result can be stored in-place. |
 
 ```c
 void TINYSPLINE_API ts_vec_norm ( const tsReal * x , size_t dim , tsReal * out )
@@ -3151,7 +3293,7 @@ Normalizes vector `x.`
 
 post:
 
-**Call shape [`ts_vec_norm`](../math.lm2#L36686):**
+**Call shape [`ts_vec_norm`](../math.lm2#L39231):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
@@ -3169,10 +3311,10 @@ Source: [tinyspline.h:2872](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] First vector. |
-| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Second vector. |
+| `x` | `@const_tsReal` | [in] First vector. |
+| `y` | `@const_tsReal` | [in] Second vector. |
 | `dim` | `size_t` | [in] Dimensionality of `x`, `y`, and `out.` |
-| `out` | `@c.tsReal` | [out] Result vector. Can be same as `x` or `y`, i.e., the result can be stored in-place. |
+| `out` | `@tsReal` | [out] Result vector. Can be same as `x` or `y`, i.e., the result can be stored in-place. |
 
 ```c
 void TINYSPLINE_API ts_vec_sub ( const tsReal * x , const tsReal * y , size_t dim , tsReal * out )
@@ -3182,7 +3324,7 @@ Subtracts vector `y` from vector `x` and stores the result in vector \p out.
 
 **Native result:** `void`.
 
-**Call shape [`ts_vec_sub`](../math.lm2#L36593):**
+**Call shape [`ts_vec_sub`](../math.lm2#L39130):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)

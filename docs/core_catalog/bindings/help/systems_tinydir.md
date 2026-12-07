@@ -13,7 +13,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `@c.tinydir_dir` | — |
+| `dir` | `@tinydir_dir` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static void tinydir_close ( tinydir_dir * dir )
@@ -36,7 +36,7 @@ bail:
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-**Call shape [`tinydir_close`](../os.lm2#L5345):**
+**Call shape [`tinydir_close`](../os.lm2#L6594):**
 
 ```lm2
 os\path\tinydir\tinydir_close(input_dir)
@@ -56,8 +56,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@c.tinydir_file` | — |
-| `path` | `c.lmx_systems_tinydir_readonly_char_aecdf12d32` | — |
+| `file` | `@tinydir_file` | — |
+| `path` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_file_open ( tinydir_file * file , const char * path )
@@ -85,7 +87,7 @@ printf("Path: %s\nName: %s\nExtension: %s\nIs dir? %s\nIs regular file? %s\n",
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-**Call shape [`tinydir_file_open`](../os.lm2#L5327):**
+**Call shape [`tinydir_file_open`](../os.lm2#L6576):**
 
 ```lm2
 os\path\tinydir\tinydir_file_open(input_file input_path)
@@ -105,7 +107,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `@c.tinydir_dir` | — |
+| `dir` | `@tinydir_dir` | — |
+
+**LMX result type:** `int`.
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_next ( tinydir_dir * dir )
@@ -133,7 +137,7 @@ bail:
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-**Call shape [`tinydir_next`](../os.lm2#L5337):**
+**Call shape [`tinydir_next`](../os.lm2#L6586):**
 
 ```lm2
 os\path\tinydir\tinydir_next(input_dir)
@@ -153,8 +157,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `@c.tinydir_dir` | — |
-| `path` | `c.lmx_systems_tinydir_readonly_char_aecdf12d32` | — |
+| `dir` | `@tinydir_dir` | — |
+| `path` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_open ( tinydir_dir * dir , const char * path )
@@ -184,7 +190,7 @@ int main(void)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-**Call shape [`tinydir_open`](../os.lm2#L5297):**
+**Call shape [`tinydir_open`](../os.lm2#L6546):**
 
 ```lm2
 os\path\tinydir\tinydir_open(input_dir input_path)
@@ -202,8 +208,10 @@ Source: [tinydir.h:235](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea0153
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `@c.tinydir_dir` | — |
-| `path` | `c.lmx_systems_tinydir_readonly_char_aecdf12d32` | — |
+| `dir` | `@tinydir_dir` | — |
+| `path` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_open_sorted ( tinydir_dir * dir , const char * path )
@@ -231,7 +239,7 @@ int main(int argc, char *argv[])
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-**Call shape [`tinydir_open_sorted`](../os.lm2#L5303):**
+**Call shape [`tinydir_open_sorted`](../os.lm2#L6552):**
 
 ```lm2
 os\path\tinydir\tinydir_open_sorted(input_dir input_path)
@@ -251,8 +259,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `@c.tinydir_dir` | — |
+| `dir` | `@tinydir_dir` | — |
 | `i` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_open_subdir_n ( tinydir_dir * dir , size_t i )
@@ -260,7 +270,7 @@ __attribute__ ( ( unused ) ) static int tinydir_open_subdir_n ( tinydir_dir * di
 
 **Native result:** `int`.
 
-**Call shape [`tinydir_open_subdir_n`](../os.lm2#L5315):**
+**Call shape [`tinydir_open_subdir_n`](../os.lm2#L6564):**
 
 ```lm2
 os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
@@ -280,8 +290,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `c.lmx_systems_tinydir_readonly_tinydir_dir_8e13e257ed` | — |
-| `file` | `@c.tinydir_file` | — |
+| `dir` | `@const_tinydir_dir` | — |
+| `file` | `@tinydir_file` | — |
+
+**LMX result type:** `int`.
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_readfile ( const tinydir_dir * dir , tinydir_file * file )
@@ -309,7 +321,7 @@ while (dir.has_next)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-**Call shape [`tinydir_readfile`](../os.lm2#L5270):**
+**Call shape [`tinydir_readfile`](../os.lm2#L6519):**
 
 ```lm2
 os\path\tinydir\tinydir_readfile(input_dir input_file)
@@ -329,9 +341,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `c.lmx_systems_tinydir_readonly_tinydir_dir_8e13e257ed` | — |
-| `file` | `@c.tinydir_file` | — |
+| `dir` | `@const_tinydir_dir` | — |
+| `file` | `@tinydir_file` | — |
 | `i` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_readfile_n ( const tinydir_dir * dir , tinydir_file * file , size_t i )
@@ -359,7 +373,7 @@ for (i = 0; i < dir.n_files; i++)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-**Call shape [`tinydir_readfile_n`](../os.lm2#L5284):**
+**Call shape [`tinydir_readfile_n`](../os.lm2#L6533):**
 
 ```lm2
 os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)

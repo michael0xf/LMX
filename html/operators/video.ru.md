@@ -13,10 +13,10 @@
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
 | h264bsd | [Справка](../../docs/core_catalog/bindings/media_h264bsd.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/video.lm2#L8) | Декодирование H.264 и скалярные операции кодовых слов в профиле без NEON. |
-| jo_mpeg | [Справка](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/video.lm2#L2009) | Запись видеокадров в поток MPEG. |
-| minih264 | [Справка](../../docs/core_catalog/bindings/media_minih264.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/video.lm2#L2031) | Кодирование H.264 с постоянной и временной памятью вызывающего после проверки параметров кадра. |
-| nestegg | [Справка](../../docs/core_catalog/bindings/media_nestegg.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/video.lm2#L2111) | Демультиплексирование WebM/Matroska и проверка заголовков контейнера без сетевого соединения. |
-| pl_mpeg | [Справка](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/video.lm2#L2734) | Демультиплексирование и декодирование потоков MPEG через явно заданные буферы и обработчики. |
+| jo_mpeg | [Справка](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/video.lm2#L2319) | Запись видеокадров в поток MPEG. |
+| minih264 | [Справка](../../docs/core_catalog/bindings/media_minih264.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/video.lm2#L2341) | Кодирование H.264 с постоянной и временной памятью вызывающего после проверки параметров кадра. |
+| nestegg | [Справка](../../docs/core_catalog/bindings/media_nestegg.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/video.lm2#L2471) | Демультиплексирование WebM/Matroska и проверка заголовков контейнера без сетевого соединения. |
+| pl_mpeg | [Справка](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/video.lm2#L3154) | Демультиплексирование и декодирование потоков MPEG через явно заданные буферы и обработчики. |
 
 ## Содержание
 
@@ -45,7 +45,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_5951aef988d939ad).
 
-- [`video\h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1596)
+- [`video\h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1734)
 
   ------------------------------------------------------------------------------
 
@@ -53,7 +53,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1596):**
+  **Форма вызова [`h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1734):**
 
   ```lm2
   video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
@@ -65,7 +65,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c493a317820c48d2).
 
-- [`video\h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L867)
+- [`video\h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1232)
 
   ------------------------------------------------------------------------------
 
@@ -73,7 +73,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L867):**
+  **Форма вызова [`h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1232):**
 
   ```lm2
   video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
@@ -85,7 +85,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_81591d8beefe24c3).
 
-- [`video\h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L200)
+- [`video\h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L277)
 
   ------------------------------------------------------------------------------
 
@@ -93,7 +93,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L200):**
+  **Форма вызова [`h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L277):**
 
   ```lm2
   video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
@@ -105,7 +105,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_854002bebf34e96e).
 
-- [`video\h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1659)
+- [`video\h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1797)
 
   ------------------------------------------------------------------------------
 
@@ -113,7 +113,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1659):**
+  **Форма вызова [`h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1797):**
 
   ```lm2
   video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
@@ -125,7 +125,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_90e7a9011b0c9f94).
 
-- [`video\h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L145)
+- [`video\h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1619)
 
   ------------------------------------------------------------------------------
 
@@ -133,7 +133,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L145):**
+  **Форма вызова [`h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1619):**
 
   ```lm2
   video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
@@ -145,7 +145,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_98a5337727438e35).
 
-- [`video\h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L155)
+- [`video\h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1629)
 
   ------------------------------------------------------------------------------
 
@@ -153,7 +153,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L155):**
+  **Форма вызова [`h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1629):**
 
   ```lm2
   video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
@@ -165,7 +165,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_264231cb63c00539).
 
-- [`video\h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L165)
+- [`video\h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1639)
 
   ------------------------------------------------------------------------------
 
@@ -173,7 +173,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L165):**
+  **Форма вызова [`h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1639):**
 
   ```lm2
   video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
@@ -185,7 +185,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_29584b41e7b9e2a0).
 
-- [`video\h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L784)
+- [`video\h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L759)
 
   ------------------------------------------------------------------------------
 
@@ -193,7 +193,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L784):**
+  **Форма вызова [`h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L759):**
 
   ```lm2
   video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
@@ -205,7 +205,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_439d7a02394763d4).
 
-- [`video\h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L807)
+- [`video\h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L782)
 
   ------------------------------------------------------------------------------
 
@@ -213,7 +213,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L807):**
+  **Форма вызова [`h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L782):**
 
   ```lm2
   video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
@@ -225,7 +225,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c1b625c2f0adf553).
 
-- [`video\h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1186)
+- [`video\h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1157)
 
   ------------------------------------------------------------------------------
 
@@ -233,7 +233,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1186):**
+  **Форма вызова [`h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1157):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
@@ -245,7 +245,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_178837f759e78f26).
 
-- [`video\h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L882)
+- [`video\h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L853)
 
   ------------------------------------------------------------------------------
 
@@ -253,7 +253,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L882):**
+  **Форма вызова [`h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L853):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
@@ -265,7 +265,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_a0d615548b14b32e).
 
-- [`video\h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L1170)
+- [`video\h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L1141)
 
   ------------------------------------------------------------------------------
 
@@ -273,7 +273,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L1170):**
+  **Форма вызова [`h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L1141):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
@@ -285,7 +285,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_79617c18407b9545).
 
-- [`video\h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L1153)
+- [`video\h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L1124)
 
   ------------------------------------------------------------------------------
 
@@ -293,7 +293,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L1153):**
+  **Форма вызова [`h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L1124):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
@@ -305,7 +305,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_a886825cfffaf152).
 
-- [`video\h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L505)
+- [`video\h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L498)
 
   ------------------------------------------------------------------------------
 
@@ -313,7 +313,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L505):**
+  **Форма вызова [`h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L498):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
@@ -325,7 +325,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_f127c7289ff61b3f).
 
-- [`video\h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L923)
+- [`video\h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L894)
 
   ------------------------------------------------------------------------------
 
@@ -333,7 +333,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L923):**
+  **Форма вызова [`h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L894):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
@@ -345,7 +345,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_1d8d36d391e6dd1d).
 
-- [`video\h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L938)
+- [`video\h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L909)
 
   ------------------------------------------------------------------------------
 
@@ -353,7 +353,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L938):**
+  **Форма вызова [`h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L909):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
@@ -365,7 +365,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_6f60c16618fc31a5).
 
-- [`video\h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L588)
+- [`video\h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L619)
 
   ------------------------------------------------------------------------------
 
@@ -373,7 +373,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L588):**
+  **Форма вызова [`h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L619):**
 
   ```lm2
   video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
@@ -385,7 +385,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_f39c65f309ebcf44).
 
-- [`video\h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L972)
+- [`video\h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L943)
 
   ------------------------------------------------------------------------------
 
@@ -393,7 +393,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L972):**
+  **Форма вызова [`h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L943):**
 
   ```lm2
   video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
@@ -405,7 +405,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_be94eaeff1db64dd).
 
-- [`video\h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L902)
+- [`video\h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L873)
 
   ------------------------------------------------------------------------------
 
@@ -414,7 +414,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L902):**
+  **Форма вызова [`h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L873):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
@@ -426,11 +426,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_020e9d6074e0b5d6).
 
-- [`video\h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L1084)
+- [`video\h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L1055)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L1084):**
+  **Форма вызова [`h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L1055):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
@@ -442,7 +442,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_797ef26fa893361f).
 
-- [`video\h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L987)
+- [`video\h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L958)
 
   ------------------------------------------------------------------------------
 
@@ -450,7 +450,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L987):**
+  **Форма вызова [`h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L958):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
@@ -462,7 +462,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_e90b532a937a7790).
 
-- [`video\h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L1124)
+- [`video\h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L1095)
 
   ------------------------------------------------------------------------------
 
@@ -470,7 +470,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L1124):**
+  **Форма вызова [`h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L1095):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
@@ -482,7 +482,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_9ba2b212d6e708d9).
 
-- [`video\h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1256)
+- [`video\h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1270)
 
   ------------------------------------------------------------------------------
 
@@ -490,7 +490,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1256):**
+  **Форма вызова [`h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1270):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
@@ -502,7 +502,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_b543ee9a4291dc61).
 
-- [`video\h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L1105)
+- [`video\h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L1076)
 
   ------------------------------------------------------------------------------
 
@@ -510,7 +510,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L1105):**
+  **Форма вызова [`h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L1076):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
@@ -522,7 +522,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c50b0b5fcf92f1b4).
 
-- [`video\h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1201)
+- [`video\h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1172)
 
   ------------------------------------------------------------------------------
 
@@ -530,7 +530,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1201):**
+  **Форма вызова [`h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1172):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
@@ -542,7 +542,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_1617ef3ec9108f8f).
 
-- [`video\h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1584)
+- [`video\h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1722)
 
   ------------------------------------------------------------------------------
 
@@ -550,7 +550,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1584):**
+  **Форма вызова [`h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1722):**
 
   ```lm2
   video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
@@ -562,9 +562,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_56edf3d82b3b6999).
 
-- [`video\h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L361)
+- [`video\h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L362)
 
-  **Форма вызова [`h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L361):**
+  **Форма вызова [`h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L362):**
 
   ```lm2
   video\h264bsd\h264bsdFilterPicture(input_image input_mb)
@@ -576,11 +576,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_dc57902dcaabb57f).
 
-- [`video\h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1726)
+- [`video\h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1864)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1726):**
+  **Форма вызова [`h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1864):**
 
   ```lm2
   video\h264bsd\h264bsdFlushBuffer(input_pStorage)
@@ -592,7 +592,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_3f1b68bc2b3b62eb).
 
-- [`video\h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1733)
+- [`video\h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1871)
 
   ------------------------------------------------------------------------------
 
@@ -600,7 +600,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1733):**
+  **Форма вызова [`h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1871):**
 
   ```lm2
   video\h264bsd\h264bsdFree(input_pStorage)
@@ -612,7 +612,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c7c21b60f0282daa).
 
-- [`video\h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L614)
+- [`video\h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L808)
 
   ------------------------------------------------------------------------------
 
@@ -620,7 +620,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L614):**
+  **Форма вызова [`h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L808):**
 
   ```lm2
   video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
@@ -632,7 +632,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_e999410b22010c2b).
 
-- [`video\h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1667)
+- [`video\h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1805)
 
   ------------------------------------------------------------------------------
 
@@ -640,7 +640,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1667):**
+  **Форма вызова [`h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1805):**
 
   ```lm2
   video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
@@ -652,7 +652,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_244dbf9ddb9f073f).
 
-- [`video\h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1675)
+- [`video\h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1813)
 
   ------------------------------------------------------------------------------
 
@@ -660,7 +660,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1675):**
+  **Форма вызова [`h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1813):**
 
   ```lm2
   video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
@@ -672,11 +672,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_4f267c23a1fa8cd7).
 
-- [`video\h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1681)
+- [`video\h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1819)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1681):**
+  **Форма вызова [`h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1819):**
 
   ```lm2
   video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
@@ -688,7 +688,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_18db15f107ca08ac).
 
-- [`video\h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L763)
+- [`video\h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L738)
 
   ------------------------------------------------------------------------------
 
@@ -696,7 +696,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L763):**
+  **Форма вызова [`h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L738):**
 
   ```lm2
   video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -708,7 +708,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c063a63c80af8cae).
 
-- [`video\h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L723)
+- [`video\h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L698)
 
   ------------------------------------------------------------------------------
 
@@ -716,7 +716,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L723):**
+  **Форма вызова [`h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L698):**
 
   ```lm2
   video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -728,7 +728,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_bf0a65bd2bc1c67e).
 
-- [`video\h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L734)
+- [`video\h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L709)
 
   ------------------------------------------------------------------------------
 
@@ -736,7 +736,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L734):**
+  **Форма вызова [`h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L709):**
 
   ```lm2
   video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -748,7 +748,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_f7978bacba2f298c).
 
-- [`video\h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L745)
+- [`video\h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L720)
 
   ------------------------------------------------------------------------------
 
@@ -756,7 +756,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L745):**
+  **Форма вызова [`h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L720):**
 
   ```lm2
   video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -768,7 +768,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_15de9c4d105ffd52).
 
-- [`video\h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1689)
+- [`video\h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1827)
 
   ------------------------------------------------------------------------------
 
@@ -776,7 +776,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1689):**
+  **Форма вызова [`h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1827):**
 
   ```lm2
   video\h264bsd\h264bsdPicHeight(input_pStorage)
@@ -788,7 +788,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_286216f5492e4d39).
 
-- [`video\h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1697)
+- [`video\h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1835)
 
   ------------------------------------------------------------------------------
 
@@ -796,7 +796,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1697):**
+  **Форма вызова [`h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1835):**
 
   ```lm2
   video\h264bsd\h264bsdPicWidth(input_pStorage)
@@ -808,11 +808,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_6d5be7998ad2af01).
 
-- [`video\h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1703)
+- [`video\h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1841)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1703):**
+  **Форма вызова [`h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1841):**
 
   ```lm2
   video\h264bsd\h264bsdProfile(input_pStorage)
@@ -824,11 +824,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_615725e872c3fa2a).
 
-- [`video\h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L704)
+- [`video\h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L679)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L704):**
+  **Форма вызова [`h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L679):**
 
   ```lm2
   video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
@@ -840,14 +840,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_183b82f896aae20d).
 
-- [`video\h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L333)
+- [`video\h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L404)
 
   ------------------------------------------------------------------------------
 
   **Результат:** нет
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L333):**
+  **Форма вызова [`h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L404):**
 
   ```lm2
   video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
@@ -859,7 +859,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_01bb584f85f220df).
 
-- [`video\h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1754)
+- [`video\h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1892)
 
   ------------------------------------------------------------------------------
 
@@ -867,7 +867,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1754):**
+  **Форма вызова [`h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1892):**
 
   ```lm2
   video\h264bsd\h264bsdShutdown(input_pStorage)
@@ -879,7 +879,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_f9ff8ff378b7025d).
 
-- [`video\h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1717)
+- [`video\h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1855)
 
   ------------------------------------------------------------------------------
 
@@ -888,7 +888,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1717):**
+  **Форма вызова [`h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1855):**
 
   ```lm2
   video\h264bsd\h264bsdVideoRange(input_pStorage)
@@ -900,7 +900,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_2dfffe7cd461e528).
 
-- [`video\h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L374)
+- [`video\h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L375)
 
   ------------------------------------------------------------------------------
 
@@ -908,7 +908,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L374):**
+  **Форма вызова [`h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L375):**
 
   ```lm2
   video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
@@ -920,7 +920,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_d31a2e527fceba26).
 
-- [`video\h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L350)
+- [`video\h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L421)
 
   ------------------------------------------------------------------------------
 
@@ -928,7 +928,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L350):**
+  **Форма вызова [`h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L421):**
 
   ```lm2
   video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
@@ -940,14 +940,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_15865c2a605ca3ba).
 
-- [`video\nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2160)
+- [`video\nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2780)
 
   Seek to `offset.` Stream будет искать прямое offset. Должен использоваться для поиска начала кластера; синтаксический анализатор не сможет понять другие offset.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2160):**
+  **Форма вызова [`nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2780):**
 
   ```lm2
   video\nestegg\nestegg_offset_seek(input_context input_offset)
@@ -959,7 +959,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_b8c46b23489e6e1d).
 
-- [`video\nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L2651)
+- [`video\nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L3071)
 
   Запросить статус ключевого кадра для данного packet.
 
@@ -968,7 +968,7 @@
   #NESTEGG_PACKET_HAS_KEYFRAME_UNKNOWN Неизвестное содержимое ключевого кадра packet.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L2651):**
+  **Форма вызова [`nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L3071):**
 
   ```lm2
   video\nestegg\nestegg_packet_has_keyframe(input_packet)
@@ -980,14 +980,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_f1fc0486dabc6791).
 
-- [`video\nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2357)
+- [`video\nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2718)
 
   Считайте общее количество frame для дорожки, не затрагивая текущее состояние анализатора.\ Это необходимо вызывать перед любым вызовом nestegg_read_packet!
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2357):**
+  **Форма вызова [`nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2718):**
 
   ```lm2
   video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
@@ -999,14 +999,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_2aefd2c70e0dc63b).
 
-- [`video\nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2495)
+- [`video\nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2920)
 
   Поиск от `track` до `tstamp.` Поиск в stream завершится в самой ранней ключевой точке stream, в момент `tstamp.` или раньше. Другие дорожки в stream будут выводить packet с неуказанными, но близкими timestamp.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2495):**
+  **Форма вызова [`nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2920):**
 
   ```lm2
   video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
@@ -1018,11 +1018,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_3e7869317e00aff3).
 
-- [`video\plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3243)
+- [`video\plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3793)
 
   Декодируйте и верните один "frame" аудио и увеличьте внутреннее время на (PLM_AUDIO_SAMPLES_PER_FRAME/частота выборки) секунд. Возвращенный samples_t действителен до следующего вызова plm_audio_decode() или до уничтожения аудиодекодера.
 
-  **Форма вызова [`plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3243):**
+  **Форма вызова [`plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3793):**
 
   ```lm2
   video\pl_mpeg\plm_audio_decode(input_self)
@@ -1034,11 +1034,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_95a5e52f740a3bf3).
 
-- [`video\plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3056)
+- [`video\plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3446)
 
   Переведите внутренний таймер на несколько секунд и декодируйте видео/аудио до этого времени. Это вызовет video_decode_callback и audio_decode_callback любое количество раз. Пропуск frame не реализован, т.е. будет декодировано все до текущего момента.
 
-  **Форма вызова [`plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3056):**
+  **Форма вызова [`plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3446):**
 
   ```lm2
   video\pl_mpeg\plm_decode(input_self input_seconds)
@@ -1050,11 +1050,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_aa7d79717a64849e).
 
-- [`video\plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L3493)
+- [`video\plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L4043)
 
   Декодируйте и возвращайте один аудиокадр. Возвращает NULL, если ни один frame не может быть декодирован (либо из-за того, что источник закончился, либо из-за повреждения данных). Если вы хотите декодировать только аудио, вам следует отключить видео с помощью plm_set_video_enabled(). Возвращенный plm_samples_t действителен до следующего вызова plm_decode_audio() или до вызова plm_destroy().
 
-  **Форма вызова [`plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L3493):**
+  **Форма вызова [`plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L4043):**
 
   ```lm2
   video\pl_mpeg\plm_decode_audio(input_self)
@@ -1066,11 +1066,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_1c6c3518f9407bc7).
 
-- [`video\plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L3481)
+- [`video\plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L4031)
 
   Декодируйте и возвращайте один видеокадр. Возвращает NULL, если ни один frame не может быть декодирован (либо из-за того, что источник закончился, либо из-за повреждения данных). Если вы хотите декодировать только видео, вам следует отключить звук с помощью plm_set_audio_enabled(). Возвращенный plm_frame_t действителен до следующего вызова plm_decode_video() или до вызова plm_destroy().
 
-  **Форма вызова [`plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L3481):**
+  **Форма вызова [`plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L4031):**
 
   ```lm2
   video\pl_mpeg\plm_decode_video(input_self)
@@ -1082,11 +1082,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f4c6954f369e424b).
 
-- [`video\plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3353)
+- [`video\plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3903)
 
   Декодируйте и верните следующий packet. Возвращенный packet_t действителен до следующего вызова plm_demux_decode() или до уничтожения демультиплексора.
 
-  **Форма вызова [`plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3353):**
+  **Форма вызова [`plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3903):**
 
   ```lm2
   video\pl_mpeg\plm_demux_decode(input_self)
@@ -1098,11 +1098,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_220995e7c0276685).
 
-- [`video\plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L2915)
+- [`video\plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3335)
 
   Найдите packet указанного type с номером PTS незадолго до указанного времени. Если force_intra — это TRUE, будут учитываться только packet, содержащие внутренний frame — это имеет смысл только в том случае, если type PLM_DEMUX_PACKET_VIDEO_1. Обратите внимание, что указанное время считается основанным на 0, независимо от первого PTS в источнике данных.
 
-  **Форма вызова [`plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L2915):**
+  **Форма вызова [`plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3335):**
 
   ```lm2
   video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
@@ -1114,9 +1114,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_90e1f437cf511582).
 
-- [`video\plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L2963)
+- [`video\plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3383)
 
-  **Форма вызова [`plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L2963):**
+  **Форма вызова [`plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3383):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
@@ -1128,9 +1128,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_b1002f651a6d421f).
 
-- [`video\plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L2970)
+- [`video\plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3390)
 
-  **Форма вызова [`plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L2970):**
+  **Форма вызова [`plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3390):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
@@ -1142,9 +1142,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_2855ef61a6a164ea).
 
-- [`video\plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L2977)
+- [`video\plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3397)
 
-  **Форма вызова [`plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L2977):**
+  **Форма вызова [`plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3397):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
@@ -1156,9 +1156,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_69a55a427504b5d9).
 
-- [`video\plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L2984)
+- [`video\plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3404)
 
-  **Форма вызова [`plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L2984):**
+  **Форма вызова [`plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3404):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
@@ -1170,11 +1170,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_5008a17da6722f8b).
 
-- [`video\plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L2995)
+- [`video\plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3415)
 
   Преобразуйте данные YCrCb frame в чередующиеся данные RGB. stride определяет ширину buffer назначения в byte. Т.е. количество byte от одной строки к другой. stride должен быть не менее (frame->width * bytes_per_pixel). buffer, на который указывает *dest, должен иметь размер не менее (stride * frame->высота). Обратите внимание, что альфа-компонент buffer назначения всегда остается нетронутым.
 
-  **Форма вызова [`plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L2995):**
+  **Форма вызова [`plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3415):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
@@ -1186,9 +1186,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_28c98a79871b5fe4).
 
-- [`video\plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3002)
+- [`video\plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3422)
 
-  **Форма вызова [`plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3002):**
+  **Форма вызова [`plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3422):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
@@ -1200,11 +1200,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_1da46370362eaf4c).
 
-- [`video\plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3393)
+- [`video\plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3943)
 
   Получите частоту frame видеопотока в frame в секунду.
 
-  **Форма вызова [`plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3393):**
+  **Форма вызова [`plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3943):**
 
   ```lm2
   video\pl_mpeg\plm_get_framerate(input_self)
@@ -1216,11 +1216,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_e102b3d5fc5245b0).
 
-- [`video\plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3074)
+- [`video\plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3464)
 
   Ищите указанное время, зажатое между 0 -- длительность. Это можно использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. Если seek_exact равен TRUE, будет выполнен поиск точного времени, в противном случае будет выполнен поиск последнего внутреннего frame непосредственно перед желаемым временем. Точный поиск может быть медленным, поскольку все frame до искомого должны быть декодированы поверх предыдущего внутреннего frame. Если поиск увенчается успехом, эта function вызовет video_decode_callback ровно один раз с целевым frame. Если звук включен, он также будет вызывать audio_decode_callback любое количество раз, пока audio_lead_time не будет удовлетворен. Возвращает TRUE, если поиск удался, или FALSE, если frame не найден.
 
-  **Форма вызова [`plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3074):**
+  **Форма вызова [`plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3464):**
 
   ```lm2
   video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
@@ -1232,11 +1232,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f2ba0036b618aae1).
 
-- [`video\plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3089)
+- [`video\plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3479)
 
   Аналогично plm_seek(), но не вызывает video_decode_callback, audio_decode_callback  и не предпринимает никаких попыток синхронизации звука. Возвращает найденный frame или NULL, если frame не найден.
 
-  **Форма вызова [`plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3089):**
+  **Форма вызова [`plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3479):**
 
   ```lm2
   video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
@@ -1248,11 +1248,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_14d9f1531c40c96c).
 
-- [`video\plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3017)
+- [`video\plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3532)
 
   Установите callback для декодированных аудиосэмплов, используемых с plm_decode(). Если callback не установлен, аудиоданные будут игнорироваться и не декодироваться. parameter *user будет передан в ваш callback.
 
-  **Форма вызова [`plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3017):**
+  **Форма вызова [`plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3532):**
 
   ```lm2
   video\pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
@@ -1264,11 +1264,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_977bdad319c83b6b).
 
-- [`video\plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3032)
+- [`video\plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3547)
 
   Установите callback для декодированных видеокадров, используемых с помощью plm_decode(). Если callback не установлен, видеоданные будут игнорироваться и не декодироваться. parameter *user будет передан в ваш callback.
 
-  **Форма вызова [`plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3032):**
+  **Форма вызова [`plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3547):**
 
   ```lm2
   video\pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
@@ -1280,11 +1280,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f3f3fd7d4a3f17e4).
 
-- [`video\plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L3568)
+- [`video\plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L4118)
 
   Декодируйте и верните один frame видео и увеличьте внутреннее время на 1/частоту frame в секундах. Возвращенный frame_t действителен до следующего вызова plm_video_decode() или до уничтожения видеодекодера.
 
-  **Форма вызова [`plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L3568):**
+  **Форма вызова [`plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L4118):**
 
   ```lm2
   video\pl_mpeg\plm_video_decode(input_self)
@@ -1296,11 +1296,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_290974573333634c).
 
-- [`video\plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3519)
+- [`video\plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L4069)
 
   Получите частоту frame в frame в секунду.
 
-  **Форма вызова [`plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3519):**
+  **Форма вызова [`plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L4069):**
 
   ```lm2
   video\pl_mpeg\plm_video_get_framerate(input_self)
@@ -1323,14 +1323,14 @@
 | `frame` | Входной кадр с указателями на YUV-плоскости и их шагами строк. |
 | `coded_data`, `sizeof_coded_data` | Место для адреса закодированных данных и их размера в байтах. |
 
-- [`video\H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2100)
+- [`video\H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2427)
 
   Кодирование одного видеокадра
 
   **Результат:** -ноль в случае успеха
   -error code (H264E_STATUS_*), в случае неудачи
 
-  **Форма вызова [`H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2100):**
+  **Форма вызова [`H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2427):**
 
   ```lm2
   video\minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
@@ -1354,7 +1354,7 @@
 | `fp`, `fh`, `close_when_done`, `destroy_when_done` | Открытый файл/буфер и флаги передачи его освобождения объекту потока. |
 | `numBits`, `pStrmData` | Битовый поток H.264 и число читаемых/пропускаемых битов. |
 
-- [`video\h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1275)
+- [`video\h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1602)
 
   ------------------------------------------------------------------------------
 
@@ -1362,7 +1362,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1275):**
+  **Форма вызова [`h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1602):**
 
   ```lm2
   video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
@@ -1374,7 +1374,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_425f413b59555bf9).
 
-- [`video\h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L822)
+- [`video\h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1187)
 
   ------------------------------------------------------------------------------
 
@@ -1382,7 +1382,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L822):**
+  **Форма вызова [`h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1187):**
 
   ```lm2
   video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
@@ -1394,7 +1394,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_8868a3288054e45a).
 
-- [`video\h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L831)
+- [`video\h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1196)
 
   ------------------------------------------------------------------------------
 
@@ -1402,7 +1402,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L831):**
+  **Форма вызова [`h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1196):**
 
   ```lm2
   video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
@@ -1414,7 +1414,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_d9def4e63af4b46b).
 
-- [`video\h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1767)
+- [`video\h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1905)
 
   ------------------------------------------------------------------------------
 
@@ -1422,7 +1422,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1767):**
+  **Форма вызова [`h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1905):**
 
   ```lm2
   video\h264bsd\h264bsdIsByteAligned(input_arg1)
@@ -1434,11 +1434,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_9d64f73680fc2cfa).
 
-- [`video\h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1301)
+- [`video\h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1313)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1301):**
+  **Форма вызова [`h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1313):**
 
   ```lm2
   video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
@@ -1450,7 +1450,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_e25035e4e205a74f).
 
-- [`video\h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1778)
+- [`video\h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1916)
 
   ------------------------------------------------------------------------------
 
@@ -1458,7 +1458,7 @@
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1778):**
+  **Форма вызова [`h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1916):**
 
   ```lm2
   video\h264bsd\h264bsdShowBits32(input_pStrmData)
@@ -1470,11 +1470,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_8e743eec98933d86).
 
-- [`video\jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2026)
+- [`video\jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2336)
 
   Чтобы получить для этого файл заголовка, либо вырежьте и вставьте заголовок, либо создайте jo_mpeg.h, #define JO_MPEG_HEADER_FILE_ONLY, а затем включите в него jo_mpeg.c.
 
-  **Форма вызова [`jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2026):**
+  **Форма вызова [`jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2336):**
 
   ```lm2
   video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
@@ -1486,11 +1486,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_jo_mpeg.ru.md#method-capi_4b1df25f0240a045).
 
-- [`video\nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L2660)
+- [`video\nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L3080)
 
   Уничтожьте nestegg_packet и освободите связанную memory.
 
-  **Форма вызова [`nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L2660):**
+  **Форма вызова [`nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L3080):**
 
   ```lm2
   video\nestegg\nestegg_free_packet(input_packet)
@@ -1502,14 +1502,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_143237ad0fb250a4).
 
-- [`video\nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2311)
+- [`video\nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2642)
 
   Получите pointer на дополнительные данные с идентификатором `id` дополнительных пакетных данных. Если `id` отсутствует в packet, возвращается -1.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2311):**
+  **Форма вызова [`nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2642):**
 
   ```lm2
   video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data input_length)
@@ -1521,14 +1521,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_9def6d9d2205e8dc).
 
-- [`video\nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2208)
+- [`video\nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2581)
 
   Запрос количества фрагментов данных, содержащихся в `packet.`.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2208):**
+  **Форма вызова [`nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2581):**
 
   ```lm2
   video\nestegg\nestegg_packet_count(input_packet input_count)
@@ -1540,14 +1540,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_4c74fcf8cb812ce7).
 
-- [`video\nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2329)
+- [`video\nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2660)
 
   Получите pointer на номер фрагмента `item` пакетных данных.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2329):**
+  **Форма вызова [`nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2660):**
 
   ```lm2
   video\nestegg\nestegg_packet_data(input_packet input_item input_data input_length)
@@ -1559,14 +1559,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_737b85f7fb38af76).
 
-- [`video\nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2235)
+- [`video\nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2539)
 
   Возвращает discard_padding для данного packet.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2235):**
+  **Форма вызова [`nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2539):**
 
   ```lm2
   video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
@@ -1578,14 +1578,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_d49d119ea0ff5c8e).
 
-- [`video\nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2277)
+- [`video\nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2608)
 
   Запрос продолжительности в наносекундах `packet.`
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2277):**
+  **Форма вызова [`nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2608):**
 
   ```lm2
   video\nestegg\nestegg_packet_duration(input_packet input_duration)
@@ -1597,7 +1597,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_78230c810cfe533b).
 
-- [`video\nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L2643)
+- [`video\nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L3063)
 
   Запрос, зашифрован ли packet.
 
@@ -1607,7 +1607,7 @@
   #NESTEGG_PACKET_HAS_SIGNAL_BYTE_PARTITIONED Набор разбитых bit, информация о шифровании и разделении считывается из packet.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L2643):**
+  **Форма вызова [`nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L3063):**
 
   ```lm2
   video\nestegg\nestegg_packet_encryption(input_packet)
@@ -1619,14 +1619,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_fb7e74564808676f).
 
-- [`video\nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2250)
+- [`video\nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2554)
 
   Запросите позицию логического stream после того, как packet будет полностью прочитан. Для packet SimpleBlock это конец блока; для packet BlockGroup это конец всей группы, включая любые элементы BlockDuration, ReferenceBlock и BlockAdditions.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2250):**
+  **Форма вызова [`nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2554):**
 
   ```lm2
   video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
@@ -1638,14 +1638,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_2a6d5f4302b3a832).
 
-- [`video\nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2194)
+- [`video\nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2508)
 
   Запросите IV для получения зашифрованного packet. Ожидает packet от зашифрованной дорожки и возвращает ошибку, если получен packet, не имеющий сигнала.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2194):**
+  **Форма вызова [`nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2508):**
 
   ```lm2
   video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
@@ -1657,14 +1657,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_c4695af0858ffc8b).
 
-- [`video\nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2177)
+- [`video\nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2525)
 
   Запросите packet на наличие offset.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2177):**
+  **Форма вызова [`nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2525):**
 
   ```lm2
   video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_num_offsets)
@@ -1676,14 +1676,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_8d69ba33acb9ce16).
 
-- [`video\nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2263)
+- [`video\nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2567)
 
   Возвращает reference_block заданный packet.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2263):**
+  **Форма вызова [`nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2567):**
 
   ```lm2
   video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
@@ -1695,14 +1695,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_423ff4390deb92b0).
 
-- [`video\nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2221)
+- [`video\nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2594)
 
   Запросить трек-номер `packet.`
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2221):**
+  **Форма вызова [`nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2594):**
 
   ```lm2
   video\nestegg\nestegg_packet_track(input_packet input_track)
@@ -1714,14 +1714,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_e53b4d7e411647eb).
 
-- [`video\nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2290)
+- [`video\nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2621)
 
   Запросите метку времени в наносекундах для `packet.`.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2290):**
+  **Форма вызова [`nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2621):**
 
   ```lm2
   video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
@@ -1733,14 +1733,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_7340c45ae49c9152).
 
-- [`video\nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2560)
+- [`video\nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2869)
 
   Прочитайте последний packet трека, не затрагивая текущее состояние parser.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2560):**
+  **Форма вызова [`nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2869):**
 
   ```lm2
   video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
@@ -1752,7 +1752,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_84009f994768b882).
 
-- [`video\nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2386)
+- [`video\nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2676)
 
   Прочитайте packet медиаданных. packet состоит из одного или нескольких фрагментов данных, связанных с одной дорожкой. nestegg_read_packet следует вызывать в цикле, пока return value — 1, чтобы запустить анализатор stream вперед. @см. nestegg_free_packet
 
@@ -1760,7 +1760,7 @@
   0 Конец stream.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2386):**
+  **Форма вызова [`nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2676):**
 
   ```lm2
   video\nestegg\nestegg_read_packet(input_context input_packet)
@@ -1772,14 +1772,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_18b563ab2e1eae7f).
 
-- [`video\nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2511)
+- [`video\nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2837)
 
   Запросите parameter звука, указанные в `track.`.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2511):**
+  **Форма вызова [`nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2837):**
 
   ```lm2
   video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
@@ -1791,14 +1791,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_0d9c77ab854a72e4).
 
-- [`video\nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2580)
+- [`video\nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2940)
 
   Получите pointer на номер фрагмента `item` данных инициализации кодека для дорожки.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2580):**
+  **Форма вызова [`nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2940):**
 
   ```lm2
   video\nestegg\nestegg_track_codec_data(input_context input_track input_item input_data input_length)
@@ -1810,14 +1810,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_0026c79e2638eb9e).
 
-- [`video\nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2478)
+- [`video\nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2886)
 
   Запросите количество фрагментов инициализации кодека для `track.`. Каждый фрагмент данных должен быть передан function инициализации кодека в возвращенном порядке.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2478):**
+  **Форма вызова [`nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2886):**
 
   ```lm2
   video\nestegg\nestegg_track_codec_data_count(input_context input_track input_count)
@@ -1829,7 +1829,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_671b2b4e6b37e393).
 
-- [`video\nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2402)
+- [`video\nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2747)
 
   Запросите кодек ID, указанный в `track.`.
 
@@ -1841,7 +1841,7 @@
   #NESTEGG_CODEC_UNKNOWN Кодек дорожки неизвестен.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2402):**
+  **Форма вызова [`nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2747):**
 
   ```lm2
   video\nestegg\nestegg_track_codec_id(input_context input_track)
@@ -1853,14 +1853,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_78dc994acee1cd41).
 
-- [`video\nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2461)
+- [`video\nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2799)
 
   Запрос ContentEncKeyId для `track.`. Возвращает ошибку, если трек не зашифрован или не распознан.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2461):**
+  **Форма вызова [`nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2799):**
 
   ```lm2
   video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_content_enc_key_id input_content_enc_key_id_length)
@@ -1872,14 +1872,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_539a23147bacaa97).
 
-- [`video\nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2145)
+- [`video\nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2690)
 
   Запросите количество дорожек в медиапотоке.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2145):**
+  **Форма вызова [`nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2690):**
 
   ```lm2
   video\nestegg\nestegg_track_count(input_context input_tracks)
@@ -1891,14 +1891,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_733291c55bf38748).
 
-- [`video\nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2544)
+- [`video\nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2903)
 
   Запросите длительность frame по умолчанию для `track.`. Для видеодорожки это обычно обратная частота frame видео.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2544):**
+  **Форма вызова [`nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2903):**
 
   ```lm2
   video\nestegg\nestegg_track_default_duration(input_context input_track input_duration)
@@ -1910,7 +1910,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_7822adac378c2a23).
 
-- [`video\nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2411)
+- [`video\nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2756)
 
   Запросить статус кодировки для `track.`. Если трек имеет несколько кодировок, будет возвращена первая.
 
@@ -1918,7 +1918,7 @@
   #NESTEGG_ENCODING_ENCRYPTION Трек зашифрован и сжат.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2411):**
+  **Форма вызова [`nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2756):**
 
   ```lm2
   video\nestegg\nestegg_track_encoding(input_context input_track)
@@ -1930,7 +1930,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_2841089fd82ca616).
 
-- [`video\nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2420)
+- [`video\nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2765)
 
   Запросите type, указанный в `track.`.
 
@@ -1939,7 +1939,7 @@
   #NESTEGG_TRACK_UNKNOWN type трека неизвестен.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2420):**
+  **Форма вызова [`nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2765):**
 
   ```lm2
   video\nestegg\nestegg_track_type(input_context input_track)
@@ -1951,14 +1951,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_8c60cd4a03dcbfe9).
 
-- [`video\nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2527)
+- [`video\nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2853)
 
   Запросите parameter видео, указанные `track.`.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2527):**
+  **Форма вызова [`nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2853):**
 
   ```lm2
   video\nestegg\nestegg_track_video_params(input_context input_track input_params)
@@ -1970,11 +1970,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_086d87a73a2b1579).
 
-- [`video\plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2839)
+- [`video\plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3245)
 
   ---------------------------------------------------------------------------- plm_audio public API Декодирование MPEG-1 Audio Layer II ("mp2") данных в необработанные образцы
 
-  **Форма вызова [`plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2839):**
+  **Форма вызова [`plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3245):**
 
   ```lm2
   video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
@@ -1986,11 +1986,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_069b75a031c88c74).
 
-- [`video\plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3252)
+- [`video\plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3802)
 
   Уничтожьте аудиодекодер и освободите все данные.
 
-  **Форма вызова [`plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3252):**
+  **Форма вызова [`plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3802):**
 
   ```lm2
   video\pl_mpeg\plm_audio_destroy(input_self)
@@ -2002,11 +2002,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_053deaeba3faa106).
 
-- [`video\plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3219)
+- [`video\plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3769)
 
   Получите частоту дискретизации в выборках в секунду.
 
-  **Форма вызова [`plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3219):**
+  **Форма вызова [`plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3769):**
 
   ```lm2
   video\pl_mpeg\plm_audio_get_samplerate(input_self)
@@ -2018,11 +2018,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_11ef164780a01045).
 
-- [`video\plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3209)
+- [`video\plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3759)
 
   Получите текущее внутреннее время в секундах.
 
-  **Форма вызова [`plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3209):**
+  **Форма вызова [`plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3759):**
 
   ```lm2
   video\pl_mpeg\plm_audio_get_time(input_self)
@@ -2034,11 +2034,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_cb99f7a37620782f).
 
-- [`video\plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3225)
+- [`video\plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3775)
 
   Узнайте, закончился ли файл. Это будет очищено при перемотке назад.
 
-  **Форма вызова [`plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3225):**
+  **Форма вызова [`plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3775):**
 
   ```lm2
   video\pl_mpeg\plm_audio_has_ended(input_self)
@@ -2050,11 +2050,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_a3e0510b7b0e4cde).
 
-- [`video\plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3231)
+- [`video\plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3781)
 
   Узнайте, был ли найден заголовок frame, и мы сможем точно сообщить о частоте дискретизации.
 
-  **Форма вызова [`plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3231):**
+  **Форма вызова [`plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3781):**
 
   ```lm2
   video\pl_mpeg\plm_audio_has_header(input_self)
@@ -2066,11 +2066,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_a3277ed03bad6044).
 
-- [`video\plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3258)
+- [`video\plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3808)
 
   Перемотка внутреннего buffer. См. plm_buffer_rewind().
 
-  **Форма вызова [`plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3258):**
+  **Форма вызова [`plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3808):**
 
   ```lm2
   video\pl_mpeg\plm_audio_rewind(input_self)
@@ -2082,11 +2082,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_10533d82417182c9).
 
-- [`video\plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L2811)
+- [`video\plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3231)
 
   Установите текущее внутреннее время в секундах. Это полезно только в том случае, если вы манипулируете базовым видеобуфером и хотите установить правильные timestamp.
 
-  **Форма вызова [`plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L2811):**
+  **Форма вызова [`plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3231):**
 
   ```lm2
   video\pl_mpeg\plm_audio_set_time(input_self input_time)
@@ -2098,11 +2098,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_0fa71fd8d5709c4d).
 
-- [`video\plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L3607)
+- [`video\plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L4157)
 
   Создайте пустой buffer с начальной емкостью. buffer будет расти по мере необходимости. Декодированные данные *не* будут отброшены. Это можно использовать при загрузке файла по сети без необходимости регулирования загрузки. Это также позволяет осуществлять поиск по уже загруженным данным.
 
-  **Форма вызова [`plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L3607):**
+  **Форма вызова [`plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L4157):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
@@ -2114,9 +2114,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_a447e25b0efec4e4).
 
-- [`video\plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L2771)
+- [`video\plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3191)
 
-  **Форма вызова [`plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L2771):**
+  **Форма вызова [`plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3191):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_callback input_tell_callback input_length input_user)
@@ -2128,11 +2128,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_1976bae8d7aa807b).
 
-- [`video\plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L3595)
+- [`video\plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L4145)
 
   Создайте пустой buffer с начальной емкостью. buffer будет расти по мере необходимости. Данные, которые уже были прочитаны, будут удалены.
 
-  **Форма вызова [`plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L3595):**
+  **Форма вызова [`plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L4145):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
@@ -2144,11 +2144,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_dd657ffc66c42088).
 
-- [`video\plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L2785)
+- [`video\plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3205)
 
   Создайте instance buffer с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
 
-  **Форма вызова [`plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L2785):**
+  **Форма вызова [`plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3205):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
@@ -2160,11 +2160,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_b246fecd1b92d4d0).
 
-- [`video\plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L2743)
+- [`video\plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3163)
 
   Создайте instance buffer с именем файла. Возвращает NULL, если файл не удалось открыть.
 
-  **Форма вызова [`plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L2743):**
+  **Форма вызова [`plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3163):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
@@ -2176,11 +2176,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_ad3db3ce5a92323d).
 
-- [`video\plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3185)
+- [`video\plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3605)
 
   Создайте instance buffer с pointer на memory в качестве источника. Предполагается, что весь файл находится в memory. byte не копируются. Передайте 1 в free_when_done, чтобы позволить plmpeg вызывать free() по pointer при вызове plm_destroy().
 
-  **Форма вызова [`plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3185):**
+  **Форма вызова [`plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3605):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_when_done)
@@ -2192,11 +2192,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_d6c4353762a6f289).
 
-- [`video\plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3295)
+- [`video\plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3845)
 
   Уничтожить instance buffer и освободить все данные
 
-  **Форма вызова [`plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3295):**
+  **Форма вызова [`plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3845):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_destroy(input_self)
@@ -2208,11 +2208,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_50787de5dbd19a09).
 
-- [`video\plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3279)
+- [`video\plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3829)
 
   Получите количество оставшихся (пока непрочитанных) byte в buffer. Это может быть полезно для ограничения записи.
 
-  **Форма вызова [`plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3279):**
+  **Форма вызова [`plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3829):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_get_remaining(input_self)
@@ -2224,11 +2224,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_c159a44fbad96ea6).
 
-- [`video\plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3286)
+- [`video\plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3836)
 
   Получите общий размер. Для файлов возвращается размер файла. Для всех остальных type он возвращает количество byte, находящихся в данный момент в buffer.
 
-  **Форма вызова [`plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3286):**
+  **Форма вызова [`plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3836):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_get_size(input_self)
@@ -2240,11 +2240,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_01d9d42dce989a2a).
 
-- [`video\plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3269)
+- [`video\plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3819)
 
   Узнайте, находится ли позиция чтения buffer в конце и больше не ожидается данных.
 
-  **Форма вызова [`plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3269):**
+  **Форма вызова [`plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3819):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_has_ended(input_self)
@@ -2256,11 +2256,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_bdce68cb95f8b864).
 
-- [`video\plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3302)
+- [`video\plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3852)
 
   Перемотка buffer обратно в начало. При загрузке из file handle также осуществляется переход к началу файла.
 
-  **Форма вызова [`plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3302):**
+  **Форма вызова [`plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3852):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_rewind(input_self)
@@ -2272,11 +2272,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_7979f7ce9b96548a).
 
-- [`video\plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L2825)
+- [`video\plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3298)
 
   Установите callback, который вызывается всякий раз, когда buffer требуется больше данных.
 
-  **Форма вызова [`plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L2825):**
+  **Форма вызова [`plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3298):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
@@ -2288,11 +2288,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f09a8dfede7ffa01).
 
-- [`video\plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3310)
+- [`video\plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3860)
 
   Отметьте текущую длину в byte как конец этого buffer и сообщите, что в него больше не будет записываться данных. Эту function следует вызывать сразу после последнего plm_buffer_write(). Для buffer _with_capacity это очищается с помощью plm_buffer_rewind().
 
-  **Форма вызова [`plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3310):**
+  **Форма вызова [`plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3860):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_signal_end(input_self)
@@ -2304,11 +2304,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_2c9400114d09370b).
 
-- [`video\plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L2895)
+- [`video\plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3315)
 
   Скопируйте данные в buffer. Если записываемые данные превышают доступное пространство, buffer будет realloc() с большей емкостью. Возвращает количество записанных byte. Длина всегда будет такой же, как переданная, за исключением случаев, когда был создан buffer _with_memory(), для которого _write() запрещен.
 
-  **Форма вызова [`plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L2895):**
+  **Форма вызова [`plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3315):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
@@ -2320,11 +2320,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_a488ad56c0c1531f).
 
-- [`video\plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2865)
+- [`video\plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3271)
 
   Создайте instance plmpeg с plm_buffer в качестве источника. Передайте TRUE в destroy_when_done, чтобы позволить plmpeg вызывать plm_buffer_destroy() в buffer при вызове plm_destroy().
 
-  **Форма вызова [`plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2865):**
+  **Форма вызова [`plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3271):**
 
   ```lm2
   video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
@@ -2336,11 +2336,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_2c17d8d8fba73a68).
 
-- [`video\plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L2798)
+- [`video\plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3218)
 
   Создайте instance plmpeg с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
 
-  **Форма вызова [`plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L2798):**
+  **Форма вызова [`plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3218):**
 
   ```lm2
   video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
@@ -2352,11 +2352,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_4040ce82df5de804).
 
-- [`video\plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L2753)
+- [`video\plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3173)
 
   Создайте instance plmpeg с именем файла. Возвращает NULL, если файл не удалось открыть.
 
-  **Форма вызова [`plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L2753):**
+  **Форма вызова [`plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3173):**
 
   ```lm2
   video\pl_mpeg\plm_create_with_filename(input_filename)
@@ -2368,9 +2368,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_182ac8f25fea5e32).
 
-- [`video\plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3198)
+- [`video\plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3618)
 
-  **Форма вызова [`plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3198):**
+  **Форма вызова [`plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3618):**
 
   ```lm2
   video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_done)
@@ -2382,11 +2382,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f42e08836ef9cf52).
 
-- [`video\plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L2852)
+- [`video\plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3258)
 
   Создайте демультиплексор с plm_buffer в качестве источника. При этом также будет предпринята попытка прочитать заголовки пакета и системы из buffer.
 
-  **Форма вызова [`plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L2852):**
+  **Форма вызова [`plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3258):**
 
   ```lm2
   video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
@@ -2398,11 +2398,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f5a8a67966f42592).
 
-- [`video\plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3362)
+- [`video\plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3912)
 
   Уничтожьте демультиплексор и освободите все данные.
 
-  **Форма вызова [`plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3362):**
+  **Форма вызова [`plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3912):**
 
   ```lm2
   video\pl_mpeg\plm_demux_destroy(input_self)
@@ -2414,11 +2414,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_d008ad1c504102dc).
 
-- [`video\plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L2929)
+- [`video\plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3349)
 
   Получите продолжительность для указанного type packet, то есть интервал между первым PTS и последним PTS в источнике данных. Это имеет смысл только в том случае, если базовым источником данных является файл или фиксированная memory.
 
-  **Форма вызова [`plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L2929):**
+  **Форма вызова [`plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3349):**
 
   ```lm2
   video\pl_mpeg\plm_demux_get_duration(input_self input_type)
@@ -2430,11 +2430,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_31e779aa19ca91b9).
 
-- [`video\plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3322)
+- [`video\plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3872)
 
   Возвращает количество audio stream, найденных в системном заголовке. Будет предпринята попытка прочитать системный заголовок, если он еще не присутствует.
 
-  **Форма вызова [`plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3322):**
+  **Форма вызова [`plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3872):**
 
   ```lm2
   video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
@@ -2446,11 +2446,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_7c60ca4ad735e4e9).
 
-- [`video\plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3329)
+- [`video\plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3879)
 
   Возвращает количество видеопотоков, найденных в системном заголовке. Будет предпринята попытка прочитать системный заголовок, если он еще не присутствует.
 
-  **Форма вызова [`plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3329):**
+  **Форма вызова [`plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3879):**
 
   ```lm2
   video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
@@ -2462,11 +2462,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_1a5a933363b88348).
 
-- [`video\plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L2937)
+- [`video\plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3357)
 
   Получите PTS первого packet этого type. Возвращает PLM_PACKET_INVALID_TS, если packet этого type не найден.
 
-  **Форма вызова [`plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L2937):**
+  **Форма вызова [`plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3357):**
 
   ```lm2
   video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
@@ -2478,11 +2478,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_0daf4d70df4f7909).
 
-- [`video\plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3335)
+- [`video\plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3885)
 
   Узнайте, закончился ли файл. Это будет очищено при поиске или перемотке назад.
 
-  **Форма вызова [`plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3335):**
+  **Форма вызова [`plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3885):**
 
   ```lm2
   video\pl_mpeg\plm_demux_has_ended(input_self)
@@ -2494,11 +2494,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_9c16ce7d8175f533).
 
-- [`video\plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3342)
+- [`video\plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3892)
 
   Возвращает TRUE/FALSE , были ли найдены заголовки пакета и системы. Будет предпринята попытка прочитать заголовки, если их еще нет.
 
-  **Форма вызова [`plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3342):**
+  **Форма вызова [`plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3892):**
 
   ```lm2
   video\pl_mpeg\plm_demux_has_headers(input_self)
@@ -2510,11 +2510,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_0532dca61ee4c304).
 
-- [`video\plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L2950)
+- [`video\plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3370)
 
   Проверьте файл на предмет фактического количества видео/audio stream. Подробности смотрите в plm_probe().
 
-  **Форма вызова [`plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L2950):**
+  **Форма вызова [`plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3370):**
 
   ```lm2
   video\pl_mpeg\plm_demux_probe(input_self input_probesize)
@@ -2526,11 +2526,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_967b052762243906).
 
-- [`video\plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3368)
+- [`video\plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3918)
 
   Перемотка внутреннего buffer. См. plm_buffer_rewind().
 
-  **Форма вызова [`plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3368):**
+  **Форма вызова [`plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3918):**
 
   ```lm2
   video\pl_mpeg\plm_demux_rewind(input_self)
@@ -2542,11 +2542,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_0aa69290c982a0b9).
 
-- [`video\plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L3502)
+- [`video\plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L4052)
 
   Уничтожьте instance plmpeg и освободите все данные.
 
-  **Форма вызова [`plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L3502):**
+  **Форма вызова [`plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L4052):**
 
   ```lm2
   video\pl_mpeg\plm_destroy(input_self)
@@ -2558,11 +2558,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_6922b3d0e9e7665f).
 
-- [`video\plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3414)
+- [`video\plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3964)
 
   Получите или установите, включено ли декодирование звука. По умолчанию TRUE.
 
-  **Форма вызова [`plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3414):**
+  **Форма вызова [`plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3964):**
 
   ```lm2
   video\pl_mpeg\plm_get_audio_enabled(input_self)
@@ -2574,11 +2574,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_86e01681d18ff23f).
 
-- [`video\plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3381)
+- [`video\plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3931)
 
   Получите или установите время ожидания звука в секундах — время, в течение которого аудиосэмплы декодируются раньше (или позже) времени декодирования видео. Обычно это значение должно быть установлено на продолжительность buffer аудио API, который вы используете для вывода. Например. для SDL2: (SDL_AudioSpec. семплы/частота сэмплирования)
 
-  **Форма вызова [`plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3381):**
+  **Форма вызова [`plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3931):**
 
   ```lm2
   video\pl_mpeg\plm_get_audio_lead_time(input_self)
@@ -2590,11 +2590,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_d1cacc8d060b0758).
 
-- [`video\plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3387)
+- [`video\plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3937)
 
   Получите продолжительность видео основного источника в секундах.
 
-  **Форма вызова [`plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3387):**
+  **Форма вызова [`plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3937):**
 
   ```lm2
   video\pl_mpeg\plm_get_duration(input_self)
@@ -2606,9 +2606,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_aee552ab05c45083).
 
-- [`video\plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3419)
+- [`video\plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3969)
 
-  **Форма вызова [`plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3419):**
+  **Форма вызова [`plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3969):**
 
   ```lm2
   video\pl_mpeg\plm_get_height(input_self)
@@ -2620,11 +2620,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_28bb0608cd62b4c5).
 
-- [`video\plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3425)
+- [`video\plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3975)
 
   Получить или установить цикл. По умолчанию FALSE.
 
-  **Форма вызова [`plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3425):**
+  **Форма вызова [`plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3975):**
 
   ```lm2
   video\pl_mpeg\plm_get_loop(input_self)
@@ -2636,11 +2636,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_86da7d4d60042602).
 
-- [`video\plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3431)
+- [`video\plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3981)
 
   Получите количество audio stream (0--4)  указано в шапке системы.
 
-  **Форма вызова [`plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3431):**
+  **Форма вызова [`plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3981):**
 
   ```lm2
   video\pl_mpeg\plm_get_num_audio_streams(input_self)
@@ -2652,11 +2652,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_860b1a429f673c19).
 
-- [`video\plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3437)
+- [`video\plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3987)
 
   Получите количество видеопотоков (0--1)  указано в шапке системы.
 
-  **Форма вызова [`plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3437):**
+  **Форма вызова [`plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3987):**
 
   ```lm2
   video\pl_mpeg\plm_get_num_video_streams(input_self)
@@ -2668,9 +2668,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_ffb63fc99d8ef8fa).
 
-- [`video\plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3398)
+- [`video\plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3948)
 
-  **Форма вызова [`plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3398):**
+  **Форма вызова [`plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3948):**
 
   ```lm2
   video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
@@ -2682,11 +2682,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_90f78347d7f64958).
 
-- [`video\plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3443)
+- [`video\plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3993)
 
   Получите частоту дискретизации audio stream в сэмплах в секунду.
 
-  **Форма вызова [`plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3443):**
+  **Форма вызова [`plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3993):**
 
   ```lm2
   video\pl_mpeg\plm_get_samplerate(input_self)
@@ -2698,11 +2698,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_785bb36ad875df54).
 
-- [`video\plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3404)
+- [`video\plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3954)
 
   Получите текущее внутреннее время в секундах.
 
-  **Форма вызова [`plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3404):**
+  **Форма вызова [`plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3954):**
 
   ```lm2
   video\pl_mpeg\plm_get_time(input_self)
@@ -2714,11 +2714,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_872744fe18a24380).
 
-- [`video\plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3449)
+- [`video\plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3999)
 
   Получите или установите, включено ли декодирование видео. По умолчанию TRUE.
 
-  **Форма вызова [`plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3449):**
+  **Форма вызова [`plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3999):**
 
   ```lm2
   video\pl_mpeg\plm_get_video_enabled(input_self)
@@ -2730,11 +2730,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f52200e7db50ceb2).
 
-- [`video\plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L3455)
+- [`video\plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L4005)
 
   Получите ширину/высоту отображения видеопотока.
 
-  **Форма вызова [`plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L3455):**
+  **Форма вызова [`plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L4005):**
 
   ```lm2
   video\pl_mpeg\plm_get_width(input_self)
@@ -2746,11 +2746,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_8f743c3fad5bb492).
 
-- [`video\plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3461)
+- [`video\plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4011)
 
   Узнайте, закончился ли файл. Если цикл включен, он всегда будет возвращать FALSE.
 
-  **Форма вызова [`plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3461):**
+  **Форма вызова [`plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4011):**
 
   ```lm2
   video\pl_mpeg\plm_has_ended(input_self)
@@ -2762,11 +2762,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_e77be6bab6615cb1).
 
-- [`video\plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3469)
+- [`video\plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L4019)
 
   Узнайте, есть ли у нас заголовки для всех доступных stream, и мы можем сообщить количество видео/audio stream, размеры видео, частоту кадров и частоту дискретизации звука. Это возвращает FALSE, если файл не является файлом MPEG-PS  или — если файл не используется в качестве источника — когда доступно недостаточно данных.
 
-  **Форма вызова [`plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3469):**
+  **Форма вызова [`plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L4019):**
 
   ```lm2
   video\pl_mpeg\plm_has_headers(input_self)
@@ -2778,11 +2778,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_c1b3a46a4f36eec3).
 
-- [`video\plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3143)
+- [`video\plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3563)
 
   Проверьте данные MPEG-PS , чтобы найти фактическое количество видео- и audio stream в buffer. Для некоторых файлов (например, VideoCD) это может быть более точным, чем просто чтение количества stream из заголовков. Это следует использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. При использовании с buffer динамической memory декодирование размера зонда будет пропущено! Необходимый размер зонда зависит от файлов, которые вы собираетесь читать. Обычно нескольких сотен KB должно быть достаточно, чтобы найти все stream. После этого используйте plm_get_num_{audio|video}_streams(), чтобы получить количество stream в файле. Возвращает TRUE, если в пределах размера зонда обнаружены какие-либо stream.
 
-  **Форма вызова [`plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3143):**
+  **Форма вызова [`plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3563):**
 
   ```lm2
   video\pl_mpeg\plm_probe(input_self input_probesize)
@@ -2794,11 +2794,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_7bc68a7c90d49306).
 
-- [`video\plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L3508)
+- [`video\plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L4058)
 
   Перемотать все buffer обратно в начало.
 
-  **Форма вызова [`plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L3508):**
+  **Форма вызова [`plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L4058):**
 
   ```lm2
   video\pl_mpeg\plm_rewind(input_self)
@@ -2810,9 +2810,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f1c5281c45eeb337).
 
-- [`video\plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3100)
+- [`video\plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3490)
 
-  **Форма вызова [`plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3100):**
+  **Форма вызова [`plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3490):**
 
   ```lm2
   video\pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
@@ -2824,9 +2824,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_1c202554890cedfe).
 
-- [`video\plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3043)
+- [`video\plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3433)
 
-  **Форма вызова [`plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3043):**
+  **Форма вызова [`plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3433):**
 
   ```lm2
   video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
@@ -2838,11 +2838,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_e2adb93da36f5a9c).
 
-- [`video\plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3127)
+- [`video\plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3517)
 
   Установите желаемый audio stream (0--3). Default 0.
 
-  **Форма вызова [`plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3127):**
+  **Форма вызова [`plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3517):**
 
   ```lm2
   video\pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
@@ -2854,9 +2854,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_863a59573d2ce816).
 
-- [`video\plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3116)
+- [`video\plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3506)
 
-  **Форма вызова [`plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3116):**
+  **Форма вызова [`plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3506):**
 
   ```lm2
   video\pl_mpeg\plm_set_loop(input_self input_loop)
@@ -2868,9 +2868,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_6244fb58bb4df129).
 
-- [`video\plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3106)
+- [`video\plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3496)
 
-  **Форма вызова [`plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3106):**
+  **Форма вызова [`plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3496):**
 
   ```lm2
   video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
@@ -2882,11 +2882,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_ae210cf1c115cc84).
 
-- [`video\plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2878)
+- [`video\plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3284)
 
   ---------------------------------------------------------------------------- plm_video public API Декодирование видеоданных MPEG1 ("mpeg1") в необработанные frame YCrCb
 
-  **Форма вызова [`plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2878):**
+  **Форма вызова [`plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3284):**
 
   ```lm2
   video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
@@ -2898,11 +2898,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f49d2556caf8a110).
 
-- [`video\plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L3577)
+- [`video\plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L4127)
 
   Уничтожьте видеодекодер и освободите все данные.
 
-  **Форма вызова [`plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L3577):**
+  **Форма вызова [`plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L4127):**
 
   ```lm2
   video\pl_mpeg\plm_video_destroy(input_self)
@@ -2914,9 +2914,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_82a6cf1cf026f9fe).
 
-- [`video\plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3539)
+- [`video\plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L4089)
 
-  **Форма вызова [`plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3539):**
+  **Форма вызова [`plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L4089):**
 
   ```lm2
   video\pl_mpeg\plm_video_get_height(input_self)
@@ -2928,9 +2928,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_5b181c63126b1116).
 
-- [`video\plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3524)
+- [`video\plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L4074)
 
-  **Форма вызова [`plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3524):**
+  **Форма вызова [`plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L4074):**
 
   ```lm2
   video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
@@ -2942,11 +2942,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_11c894d27c3636c3).
 
-- [`video\plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L3530)
+- [`video\plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L4080)
 
   Получите текущее внутреннее время в секундах.
 
-  **Форма вызова [`plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L3530):**
+  **Форма вызова [`plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L4080):**
 
   ```lm2
   video\pl_mpeg\plm_video_get_time(input_self)
@@ -2958,11 +2958,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_c368a65c09b02a93).
 
-- [`video\plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L3545)
+- [`video\plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L4095)
 
   Получите ширину/высоту дисплея.
 
-  **Форма вызова [`plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L3545):**
+  **Форма вызова [`plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L4095):**
 
   ```lm2
   video\pl_mpeg\plm_video_get_width(input_self)
@@ -2974,11 +2974,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_5e7281fc5dd157e1).
 
-- [`video\plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3551)
+- [`video\plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4101)
 
   Узнайте, закончился ли файл. Это будет очищено при перемотке назад.
 
-  **Форма вызова [`plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3551):**
+  **Форма вызова [`plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4101):**
 
   ```lm2
   video\pl_mpeg\plm_video_has_ended(input_self)
@@ -2990,11 +2990,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_dd869313f41fc605).
 
-- [`video\plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L3557)
+- [`video\plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L4107)
 
   Узнайте, был ли найден заголовок последовательности, и мы сможем точно сообщить о размерах и частоте кадров.
 
-  **Форма вызова [`plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L3557):**
+  **Форма вызова [`plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L4107):**
 
   ```lm2
   video\pl_mpeg\plm_video_has_header(input_self)
@@ -3006,11 +3006,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_2ce0c28e8a03479c).
 
-- [`video\plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L3583)
+- [`video\plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L4133)
 
   Перемотка внутреннего buffer. См. plm_buffer_rewind().
 
-  **Форма вызова [`plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L3583):**
+  **Форма вызова [`plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L4133):**
 
   ```lm2
   video\pl_mpeg\plm_video_rewind(input_self)
@@ -3022,11 +3022,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_42fd88dd5c232240).
 
-- [`video\plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3169)
+- [`video\plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3589)
 
   Установите режим "no delay". Если этот параметр включен, декодер предполагает, что видео *не* содержит B-frame. Это полезно для уменьшения задержки при потоковой передаче. По умолчанию — FALSE.
 
-  **Форма вызова [`plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3169):**
+  **Форма вызова [`plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3589):**
 
   ```lm2
   video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
@@ -3038,11 +3038,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_ef8a04937f5a9069).
 
-- [`video\plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3156)
+- [`video\plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3576)
 
   Установите текущее внутреннее время в секундах. Это полезно только в том случае, если вы манипулируете базовым видеобуфером и хотите установить правильные timestamp.
 
-  **Форма вызова [`plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3156):**
+  **Форма вызова [`plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3576):**
 
   ```lm2
   video\pl_mpeg\plm_video_set_time(input_self input_time)
@@ -3064,8 +3064,8 @@
 ```lm2
 Examples:
     usage:
-        @c.FILE: fp
-        c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: rgbx
+        @FILE: fp
+        const_uchar_ptr: rgbx
         int: width
         int: height
         int: fps
@@ -3098,7 +3098,7 @@ Examples:
 | Decode height from (byte5&15)<<8 \| byte6. | `16` |
 | For fps=30 the implementation writes 0x15 at byte7. | `21` |
 
-[Пример LMX](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2#L74) · [Проверка LMX](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2#L115)
+[Пример LMX](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2#L75) · [Проверка LMX](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2#L116)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -3112,7 +3112,7 @@ Examples:
 ```lm2
 Examples:
     usage:
-        @c.plm_buffer_t: self
+        @video\pl_mpeg\plm_buffer_t: self
         return: size_t
         run:
             return: video\plm_buffer_get_remaining(self)
@@ -3130,7 +3130,7 @@ Examples:
 
 Проверка ожидает нативный результат: `4`.
 
-[Пример LMX](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -3141,14 +3141,14 @@ Examples:
 
 **Аргументы:** `context` — Контекст nestegg: `read_reset` возвращает парсер к последнему корректному состоянию перед ошибкой `read_packet`.
 
-- [`video\nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L2618)
+- [`video\nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L3038)
 
   Сбросьте состояние синтаксического анализатора до последнего допустимого состояния перед сбоем nestegg_read_packet.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L2618):**
+  **Форма вызова [`nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L3038):**
 
   ```lm2
   video\nestegg\nestegg_read_reset(input_context)
@@ -3174,14 +3174,14 @@ Examples:
 | `context`, `io`, `callback`, `max_offset`, `duration`, `scale` | Контейнер nestegg, callback ввода/журнала, граница чтения в байтах и места для длительности/временного масштаба в наносекундах. |
 | `buffer`, `length`, `start_pos`, `end_pos`, `tstamp` | Байты для определения контейнера и выходные позиции cue в байтах/временная метка в наносекундах. |
 
-- [`video\H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2062)
+- [`video\H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2441)
 
   Инициализировать сеанс кодирования
 
   **Результат:** -ноль в случае успеха
   -error code (H264E_STATUS_*), в случае неудачи
 
-  **Форма вызова [`H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2062):**
+  **Форма вызова [`H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2441):**
 
   ```lm2
   video\minih264\H264E_init(input_enc input_param)
@@ -3193,11 +3193,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minih264.ru.md#method-capi_2f2d699135e1cf63).
 
-- [`video\H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2078)
+- [`video\H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2405)
 
   Это function "hack" для установки внутреннего состояния управления скоростью. Обратите внимание, что кодер позволяет приложению полностью игнорировать управление скоростью, поэтому эту function следует использовать только ленивым программистам, которые просто хотят изменить размер VBV, не реализуя пользовательское управление скоростью.
 
-  **Форма вызова [`H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2078):**
+  **Форма вызова [`H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2405):**
 
   ```lm2
   video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
@@ -3209,7 +3209,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minih264.ru.md#method-capi_27a199f78f570bbc).
 
-- [`video\H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2048)
+- [`video\H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2460)
 
   Возвращает требования к постоянной и рабочей memory для заданных параметров кодирования.
 
@@ -3230,7 +3230,7 @@ Examples:
   error = H264E_init(enc, param);
   }
 
-  **Форма вызова [`H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2048):**
+  **Форма вызова [`H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2460):**
 
   ```lm2
   video\minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)
@@ -3242,9 +3242,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minih264.ru.md#method-capi_456860c95259f83f).
 
-- [`video\abs`](../../docs/core_catalog/bindings/video.lm2#L16)
+- [`video\abs`](../../docs/core_catalog/bindings/video.lm2#L96)
 
-  **Форма вызова [`abs`](../../docs/core_catalog/bindings/video.lm2#L16):**
+  **Форма вызова [`abs`](../../docs/core_catalog/bindings/video.lm2#L96):**
 
   ```lm2
   video\h264bsd\abs(input_a)
@@ -3256,9 +3256,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_964cfbb9c1c94a4c).
 
-- [`video\clip`](../../docs/core_catalog/bindings/video.lm2#L29)
+- [`video\clip`](../../docs/core_catalog/bindings/video.lm2#L109)
 
-  **Форма вызова [`clip`](../../docs/core_catalog/bindings/video.lm2#L29):**
+  **Форма вызова [`clip`](../../docs/core_catalog/bindings/video.lm2#L109):**
 
   ```lm2
   video\h264bsd\clip(input_x input_y input_z)
@@ -3270,7 +3270,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_cd69c1cba3d2e1c3).
 
-- [`video\h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L644)
+- [`video\h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L838)
 
   ------------------------------------------------------------------------------
 
@@ -3278,7 +3278,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L644):**
+  **Форма вызова [`h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L838):**
 
   ```lm2
   video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
@@ -3290,7 +3290,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_30389ad9f77b4304).
 
-- [`video\h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L957)
+- [`video\h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L928)
 
   ------------------------------------------------------------------------------
 
@@ -3298,7 +3298,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L957):**
+  **Форма вызова [`h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L928):**
 
   ```lm2
   video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
@@ -3310,7 +3310,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_579f9a88f15a1e05).
 
-- [`video\h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L1008)
+- [`video\h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L1017)
 
   ------------------------------------------------------------------------------
 
@@ -3318,7 +3318,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L1008):**
+  **Форма вызова [`h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L1017):**
 
   ```lm2
   video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
@@ -3330,7 +3330,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_0db8ed298694531d).
 
-- [`video\h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L1027)
+- [`video\h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L977)
 
   ------------------------------------------------------------------------------
 
@@ -3338,7 +3338,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L1027):**
+  **Форма вызова [`h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L977):**
 
   ```lm2
   video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
@@ -3350,7 +3350,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_1174148e5fbc6891).
 
-- [`video\h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L850)
+- [`video\h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1215)
 
   ------------------------------------------------------------------------------
 
@@ -3358,7 +3358,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L850):**
+  **Форма вызова [`h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1215):**
 
   ```lm2
   video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
@@ -3370,7 +3370,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_6db9ea50442da3cf).
 
-- [`video\h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L1046)
+- [`video\h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L996)
 
   ------------------------------------------------------------------------------
 
@@ -3378,7 +3378,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L1046):**
+  **Форма вызова [`h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L996):**
 
   ```lm2
   video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
@@ -3390,7 +3390,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_e9dd66b725dd4ab7).
 
-- [`video\h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L1139)
+- [`video\h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L1110)
 
   ------------------------------------------------------------------------------
 
@@ -3398,7 +3398,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L1139):**
+  **Форма вызова [`h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L1110):**
 
   ```lm2
   video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
@@ -3410,11 +3410,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_cf139f0a061b16fd).
 
-- [`video\h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1220)
+- [`video\h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1251)
 
   lint -e715 отключить информацию о lint nalUnitType не упоминается
 
-  **Форма вызова [`h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1220):**
+  **Форма вызова [`h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1251):**
 
   ```lm2
   video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
@@ -3426,7 +3426,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_fefd7a42662d0e33).
 
-- [`video\h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L1067)
+- [`video\h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L1038)
 
   ------------------------------------------------------------------------------
 
@@ -3434,7 +3434,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L1067):**
+  **Форма вызова [`h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L1038):**
 
   ```lm2
   video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
@@ -3446,9 +3446,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_7b562c93a5e8138e).
 
-- [`video\h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L402)
+- [`video\h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L433)
 
-  **Форма вызова [`h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L402):**
+  **Форма вызова [`h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L433):**
 
   ```lm2
   video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
@@ -3460,11 +3460,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_6088d056e53aaeea).
 
-- [`video\h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1646)
+- [`video\h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1784)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1646):**
+  **Форма вызова [`h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1784):**
 
   ```lm2
   video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
@@ -3476,7 +3476,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_6bc174804c2ab2a4).
 
-- [`video\h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L626)
+- [`video\h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L820)
 
   ------------------------------------------------------------------------------
 
@@ -3484,7 +3484,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L626):**
+  **Форма вызова [`h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L820):**
 
   ```lm2
   video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
@@ -3496,7 +3496,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c7d4a661db36e98d).
 
-- [`video\h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L660)
+- [`video\h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L635)
 
   ------------------------------------------------------------------------------
 
@@ -3504,7 +3504,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L660):**
+  **Форма вызова [`h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L635):**
 
   ```lm2
   video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
@@ -3516,7 +3516,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_01075c0dd3ed3069).
 
-- [`video\h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L128)
+- [`video\h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L2088)
 
   ------------------------------------------------------------------------------
 
@@ -3524,7 +3524,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L128):**
+  **Форма вызова [`h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L2088):**
 
   ```lm2
   video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
@@ -3536,11 +3536,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_d95083c99fbd0633).
 
-- [`video\h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1445)
+- [`video\h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1457)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1445):**
+  **Форма вызова [`h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1457):**
 
   ```lm2
   video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
@@ -3552,11 +3552,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_7a04e6c7054e3e58).
 
-- [`video\h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1319)
+- [`video\h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1331)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1319):**
+  **Форма вызова [`h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1331):**
 
   ```lm2
   video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
@@ -3568,11 +3568,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_69a14b56f2011420).
 
-- [`video\h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1605)
+- [`video\h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1743)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1605):**
+  **Форма вызова [`h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1743):**
 
   ```lm2
   video\h264bsd\h264bsdFlushDpb(input_dpb)
@@ -3584,11 +3584,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_acc63da2101fb572).
 
-- [`video\h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1611)
+- [`video\h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1749)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1611):**
+  **Форма вызова [`h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1749):**
 
   ```lm2
   video\h264bsd\h264bsdFreeDpb(input_dpb)
@@ -3600,7 +3600,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_6c972a1f804afe88).
 
-- [`video\h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L417)
+- [`video\h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L448)
 
   ------------------------------------------------------------------------------
 
@@ -3608,7 +3608,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L417):**
+  **Форма вызова [`h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L448):**
 
   ```lm2
   video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
@@ -3620,11 +3620,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_fdbe85514e459fad).
 
-- [`video\h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L390)
+- [`video\h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L391)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L390):**
+  **Форма вызова [`h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L391):**
 
   ```lm2
   video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
@@ -3636,7 +3636,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_687c36def289e346).
 
-- [`video\h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L180)
+- [`video\h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L257)
 
   ------------------------------------------------------------------------------
 
@@ -3644,7 +3644,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L180):**
+  **Форма вызова [`h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L257):**
 
   ```lm2
   video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
@@ -3656,7 +3656,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_dfcb44ba833de815).
 
-- [`video\h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L223)
+- [`video\h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L300)
 
   ------------------------------------------------------------------------------
 
@@ -3664,7 +3664,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L223):**
+  **Форма вызова [`h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L300):**
 
   ```lm2
   video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
@@ -3676,7 +3676,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_ad7b814ea506c5d5).
 
-- [`video\h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L432)
+- [`video\h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L601)
 
   ------------------------------------------------------------------------------
 
@@ -3684,7 +3684,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L432):**
+  **Форма вызова [`h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L601):**
 
   ```lm2
   video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
@@ -3696,7 +3696,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_22238c7504f53c6d).
 
-- [`video\h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1618)
+- [`video\h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1756)
 
   ------------------------------------------------------------------------------
 
@@ -3704,7 +3704,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1618):**
+  **Форма вызова [`h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1756):**
 
   ```lm2
   video\h264bsd\h264bsdInitRefPicList(input_dpb)
@@ -3716,7 +3716,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_72a3187b4728ae36).
 
-- [`video\h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1740)
+- [`video\h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1878)
 
   ------------------------------------------------------------------------------
 
@@ -3724,7 +3724,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1740):**
+  **Форма вызова [`h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1878):**
 
   ```lm2
   video\h264bsd\h264bsdInitStorage(input_pStorage)
@@ -3736,7 +3736,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_43ea02b036cd194e).
 
-- [`video\h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L455)
+- [`video\h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L471)
 
   ------------------------------------------------------------------------------
 
@@ -3744,7 +3744,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L455):**
+  **Форма вызова [`h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L471):**
 
   ```lm2
   video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
@@ -3756,11 +3756,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_28e37bd1f0987b97).
 
-- [`video\h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1395)
+- [`video\h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1407)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1395):**
+  **Форма вызова [`h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1407):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
@@ -3772,11 +3772,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_292820b9aef5ab22).
 
-- [`video\h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1571)
+- [`video\h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1583)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1571):**
+  **Форма вызова [`h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1583):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
@@ -3788,11 +3788,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_8a07b90eb85010f2).
 
-- [`video\h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1420)
+- [`video\h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1432)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1420):**
+  **Форма вызова [`h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1432):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
@@ -3804,11 +3804,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_abc96977cdd27008).
 
-- [`video\h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1343)
+- [`video\h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1355)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1343):**
+  **Форма вызова [`h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1355):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3820,9 +3820,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_329ffed4f5c73b8b).
 
-- [`video\h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1469)
+- [`video\h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1481)
 
-  **Форма вызова [`h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1469):**
+  **Форма вызова [`h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1481):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
@@ -3834,9 +3834,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_df782ee064db3416).
 
-- [`video\h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1506)
+- [`video\h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1518)
 
-  **Форма вызова [`h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1506):**
+  **Форма вызова [`h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1518):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
@@ -3848,11 +3848,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c8d1cabd6db659b9).
 
-- [`video\h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1356)
+- [`video\h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1368)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1356):**
+  **Форма вызова [`h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1368):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3864,9 +3864,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_20e234fad4438fd9).
 
-- [`video\h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1482)
+- [`video\h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1494)
 
-  **Форма вызова [`h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1482):**
+  **Форма вызова [`h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1494):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
@@ -3878,9 +3878,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_cfa505135aa089d3).
 
-- [`video\h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1530)
+- [`video\h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1542)
 
-  **Форма вызова [`h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1530):**
+  **Форма вызова [`h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1542):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
@@ -3892,11 +3892,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_17d2cec8eb918880).
 
-- [`video\h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1369)
+- [`video\h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1381)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1369):**
+  **Форма вызова [`h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1381):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3908,9 +3908,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_b712f13b26b16e2b).
 
-- [`video\h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1543)
+- [`video\h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1555)
 
-  **Форма вызова [`h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1543):**
+  **Форма вызова [`h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1555):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
@@ -3922,11 +3922,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_ef7fc9fd00a72f6b).
 
-- [`video\h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L549)
+- [`video\h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L542)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L549):**
+  **Форма вызова [`h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L542):**
 
   ```lm2
   video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
@@ -3938,11 +3938,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_446275260a8f3a01).
 
-- [`video\h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L570)
+- [`video\h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L586)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L570):**
+  **Форма вызова [`h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L586):**
 
   ```lm2
   video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
@@ -3954,11 +3954,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_3ba0fd1fdcdb8fbf).
 
-- [`video\h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L528)
+- [`video\h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L565)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L528):**
+  **Форма вызова [`h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L565):**
 
   ```lm2
   video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
@@ -3970,7 +3970,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_4b894d0350c67b9c).
 
-- [`video\h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L478)
+- [`video\h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L521)
 
   ------------------------------------------------------------------------------
 
@@ -3978,7 +3978,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L478):**
+  **Форма вызова [`h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L521):**
 
   ```lm2
   video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
@@ -3990,7 +3990,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_d905bc8433842a0e).
 
-- [`video\h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1633)
+- [`video\h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1771)
 
   ------------------------------------------------------------------------------
 
@@ -3998,7 +3998,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1633):**
+  **Форма вызова [`h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1771):**
 
   ```lm2
   video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
@@ -4010,7 +4010,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_4ca6aeee957e07bd).
 
-- [`video\h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L261)
+- [`video\h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L223)
 
   ------------------------------------------------------------------------------
 
@@ -4018,7 +4018,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L261):**
+  **Форма вызова [`h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L223):**
 
   ```lm2
   video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
@@ -4030,7 +4030,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_d0a5348bd356ca82).
 
-- [`video\h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L601)
+- [`video\h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L795)
 
   ------------------------------------------------------------------------------
 
@@ -4038,7 +4038,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L601):**
+  **Форма вызова [`h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L795):**
 
   ```lm2
   video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
@@ -4050,11 +4050,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_4def623b1bb73491).
 
-- [`video\h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L40)
+- [`video\h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L180)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L40):**
+  **Форма вызова [`h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L180):**
 
   ```lm2
   video\h264bsd\h264bsdMbPartPredMode(input_mbType)
@@ -4066,7 +4066,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_a460881b55ccd7a0).
 
-- [`video\h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1790)
+- [`video\h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1928)
 
   ------------------------------------------------------------------------------
 
@@ -4074,7 +4074,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1790):**
+  **Форма вызова [`h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1928):**
 
   ```lm2
   video\h264bsd\h264bsdMoreRbspData(input_strmData)
@@ -4086,7 +4086,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_2e010c3bc7e85ca7).
 
-- [`video\h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L90)
+- [`video\h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L2050)
 
   ------------------------------------------------------------------------------
 
@@ -4094,7 +4094,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L90):**
+  **Форма вызова [`h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L2050):**
 
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
@@ -4106,7 +4106,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_7077fa7d821a036d).
 
-- [`video\h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L98)
+- [`video\h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L2058)
 
   ------------------------------------------------------------------------------
 
@@ -4114,7 +4114,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L98):**
+  **Форма вызова [`h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L2058):**
 
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
@@ -4126,7 +4126,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_441e5a3b61c0859f).
 
-- [`video\h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L106)
+- [`video\h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L2066)
 
   ------------------------------------------------------------------------------
 
@@ -4134,7 +4134,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L106):**
+  **Форма вызова [`h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L2066):**
 
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
@@ -4146,7 +4146,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_da7708e07403da08).
 
-- [`video\h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L114)
+- [`video\h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L2074)
 
   ------------------------------------------------------------------------------
 
@@ -4154,7 +4154,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L114):**
+  **Форма вызова [`h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L2074):**
 
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
@@ -4166,7 +4166,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_7d5e1c50547e4214).
 
-- [`video\h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1237)
+- [`video\h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1287)
 
   ------------------------------------------------------------------------------
 
@@ -4174,7 +4174,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1237):**
+  **Форма вызова [`h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1287):**
 
   ```lm2
   video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
@@ -4186,11 +4186,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_5126d8296006af97).
 
-- [`video\h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L50)
+- [`video\h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L190)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L50):**
+  **Форма вызова [`h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L190):**
 
   ```lm2
   video\h264bsd\h264bsdNumMbPart(input_mbType)
@@ -4202,11 +4202,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_8c122af9a1d95035).
 
-- [`video\h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L77)
+- [`video\h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L2027)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L77):**
+  **Форма вызова [`h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L2027):**
 
   ```lm2
   video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
@@ -4218,11 +4218,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_4d9d9dcc53e87aab).
 
-- [`video\h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L56)
+- [`video\h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L196)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L56):**
+  **Форма вызова [`h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L196):**
 
   ```lm2
   video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
@@ -4234,7 +4234,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_dc0ed52d2cdfae7c).
 
-- [`video\h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L320)
+- [`video\h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L351)
 
   ------------------------------------------------------------------------------
 
@@ -4242,7 +4242,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L320):**
+  **Форма вызова [`h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L351):**
 
   ```lm2
   video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
@@ -4254,7 +4254,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_7601d609de7ec625).
 
-- [`video\h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L293)
+- [`video\h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L324)
 
   ------------------------------------------------------------------------------
 
@@ -4262,7 +4262,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L293):**
+  **Форма вызова [`h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L324):**
 
   ```lm2
   video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
@@ -4274,7 +4274,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_3d41c472e7d9f2f5).
 
-- [`video\h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L301)
+- [`video\h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L332)
 
   ------------------------------------------------------------------------------
 
@@ -4282,7 +4282,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L301):**
+  **Форма вызова [`h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L332):**
 
   ```lm2
   video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
@@ -4294,7 +4294,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c41a555846e8967f).
 
-- [`video\h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1798)
+- [`video\h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1936)
 
   ------------------------------------------------------------------------------
 
@@ -4302,7 +4302,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1798):**
+  **Форма вызова [`h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1936):**
 
   ```lm2
   video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
@@ -4314,7 +4314,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_caa7d5da9a81d948).
 
-- [`video\h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L280)
+- [`video\h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L242)
 
   ------------------------------------------------------------------------------
 
@@ -4322,7 +4322,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L280):**
+  **Форма вызова [`h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L242):**
 
   ```lm2
   video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
@@ -4334,11 +4334,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_72f3c6d65475bb8e).
 
-- [`video\h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L234)
+- [`video\h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L311)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L234):**
+  **Форма вызова [`h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L311):**
 
   ```lm2
   video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
@@ -4350,7 +4350,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c1d16e32da79d3d5).
 
-- [`video\h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1747)
+- [`video\h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1885)
 
   ------------------------------------------------------------------------------
 
@@ -4358,7 +4358,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1747):**
+  **Форма вызова [`h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1885):**
 
   ```lm2
   video\h264bsd\h264bsdResetStorage(input_pStorage)
@@ -4370,7 +4370,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_6045a21513f85652).
 
-- [`video\h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L675)
+- [`video\h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L650)
 
   ------------------------------------------------------------------------------
 
@@ -4378,7 +4378,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L675):**
+  **Форма вызова [`h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L650):**
 
   ```lm2
   video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
@@ -4390,7 +4390,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_4c539e78770fd624).
 
-- [`video\h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L690)
+- [`video\h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L665)
 
   ------------------------------------------------------------------------------
 
@@ -4398,7 +4398,7 @@ Examples:
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L690):**
+  **Форма вызова [`h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L665):**
 
   ```lm2
   video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
@@ -4410,11 +4410,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_09fdf163378b50fa).
 
-- [`video\h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L67)
+- [`video\h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L2017)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L67):**
+  **Форма вызова [`h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L2017):**
 
   ```lm2
   video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
@@ -4426,11 +4426,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_e48290d94100ed56).
 
-- [`video\h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1709)
+- [`video\h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1847)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1709):**
+  **Форма вызова [`h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1847):**
 
   ```lm2
   video\h264bsd\h264bsdValidParamSets(input_pStorage)
@@ -4442,11 +4442,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_88a711d626c8030a).
 
-- [`video\nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L2627)
+- [`video\nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L3047)
 
   Уничтожьте context гнезда и освободите связанную memory.
 
-  **Форма вызова [`nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L2627):**
+  **Форма вызова [`nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L3047):**
 
   ```lm2
   video\nestegg\nestegg_destroy(input_context)
@@ -4458,14 +4458,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_bf627c39be5dfc64).
 
-- [`video\nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2343)
+- [`video\nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2704)
 
   Запросите продолжительность медиапотока в наносекундах.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2343):**
+  **Форма вызова [`nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2704):**
 
   ```lm2
   video\nestegg\nestegg_duration(input_context input_duration)
@@ -4477,14 +4477,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_bf4e76c6c116bd73).
 
-- [`video\nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2442)
+- [`video\nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2821)
 
   Запросите начальное и конечное offset для определенного кластера.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2442):**
+  **Форма вызова [`nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2821):**
 
   ```lm2
   video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_offset input_start_pos input_end_pos input_tstamp)
@@ -4496,14 +4496,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_9d7e3bfa6b458193).
 
-- [`video\nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L2611)
+- [`video\nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L3031)
 
   Запросите наличие подсказок.
 
   **Результат:** 0 В СМИ нет никаких намеков.
   1 В СМИ есть подсказки.
 
-  **Форма вызова [`nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L2611):**
+  **Форма вызова [`nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L3031):**
 
   ```lm2
   video\nestegg\nestegg_has_cues(input_context)
@@ -4515,14 +4515,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_17acc50677033048).
 
-- [`video\nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2599)
+- [`video\nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2959)
 
   Инициализируйте context Nesteg. Во время инициализации анализатор будет считывать в stream обработки все элементы до тех пор, пока не будет достигнут первый блок мультимедиа. На этом этапе все метаданные трека обработаны.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2599):**
+  **Форма вызова [`nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2959):**
 
   ```lm2
   video\nestegg\nestegg_init(input_context input_io input_callback input_max_offset)
@@ -4534,14 +4534,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_e5ab1d9446f52ebb).
 
-- [`video\nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2123)
+- [`video\nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2483)
 
   Попробуйте определить, похож ли buffer на начало файла Mkv.
 
   **Результат:** 0 Этот файл не является файлом MKV.
   1 Файл имеет формат Mkv Mkv.
 
-  **Форма вызова [`nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2123):**
+  **Форма вызова [`nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2483):**
 
   ```lm2
   video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
@@ -4553,14 +4553,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_66f52b7e9b1664f1).
 
-- [`video\nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2131)
+- [`video\nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2491)
 
   Попробуйте определить, похож ли buffer на начало файла WebM.
 
   **Результат:** 0 Этот файл не является файлом WebM.
   1 Это файл WebM.
 
-  **Форма вызова [`nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2131):**
+  **Форма вызова [`nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2491):**
 
   ```lm2
   video\nestegg\nestegg_sniff_webm(input_buffer input_length)
@@ -4572,14 +4572,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_10edd758cdb5fa82).
 
-- [`video\nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2370)
+- [`video\nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2731)
 
   Запросите масштаб tstamp медиапотока в наносекундах.
 
   **Результат:** 0 Успех.
   Ошибка -1.
 
-  **Форма вызова [`nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2370):**
+  **Форма вызова [`nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2731):**
 
   ```lm2
   video\nestegg\nestegg_tstamp_scale(input_context input_scale)
@@ -4601,7 +4601,7 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_media_minih264_readonly_H264E_create_param_t_b7702f6ef8: param
+        @video\minih264\const_H264E_create_param_t: param
         @int: sizeof_persist
         @int: sizeof_scratch
         return: int
@@ -4626,7 +4626,7 @@ Examples:
 | Observe the persistent-size sentinel after early validation failure. | `77` |
 | Observe the scratch-size sentinel after early validation failure. | `88` |
 
-[Пример LMX](../../docs/core_catalog/bindings/media_minih264.help.lm2#L59) · [Проверка LMX](../../docs/core_catalog/bindings/media_minih264.help.lm2#L86)
+[Пример LMX](../../docs/core_catalog/bindings/media_minih264.help.lm2#L60) · [Проверка LMX](../../docs/core_catalog/bindings/media_minih264.help.lm2#L87)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -4640,9 +4640,9 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.u32: value
-        c.u32: length
-        return: c.u32
+        video\h264bsd\u32: value
+        video\h264bsd\u32: length
+        return: video\h264bsd\u32
         run:
             return: video\h264bsdCountLeadingZeros(value length)
 ```
@@ -4660,7 +4660,7 @@ Examples:
 
 Проверка ожидает нативный результат: `7`.
 
-[Пример LMX](../../docs/core_catalog/bindings/media_h264bsd.help.lm2#L52) · [Проверка LMX](../../docs/core_catalog/bindings/media_h264bsd.help.lm2#L66)
+[Пример LMX](../../docs/core_catalog/bindings/media_h264bsd.help.lm2#L53) · [Проверка LMX](../../docs/core_catalog/bindings/media_h264bsd.help.lm2#L67)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -4674,7 +4674,7 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_media_nestegg_unsigned_char_const_8f1b2a25b8: buffer
+        const_uchar_ptr: buffer
         size_t: length
         return: int
         run:
@@ -4690,6 +4690,6 @@ Examples:
 
 Проверка ожидает нативный результат: `0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/media_nestegg.help.lm2#L50) · [Проверка LMX](../../docs/core_catalog/bindings/media_nestegg.help.lm2#L64)
+[Пример LMX](../../docs/core_catalog/bindings/media_nestegg.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/media_nestegg.help.lm2#L65)
 
 Статус исполнения проверок: `NOT_RUN`.

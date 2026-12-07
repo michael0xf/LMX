@@ -4,6 +4,7 @@ C99Help_orbits_sgp4:
     []char: component "orbits:sgp4"
     []char: revision "2026-12-06"
     []char: adapterFile "orbit.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/orbits_sgp4.lmx"
     []char: methodGuide "help/orbits_sgp4.md#method-capi_321d925afa0ec545"
     Brief:

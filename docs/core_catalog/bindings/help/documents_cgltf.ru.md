@@ -13,16 +13,18 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42` | — |
+| `data` | `@const_cgltf_data` | — |
+| `object` | `@const_cgltf_accessor` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_accessor_index ( const cgltf_data * data , const cgltf_accessor * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_accessor_index`](../image.lm2#L65731):**
+**Форма вызова [`cgltf_accessor_index`](../image.lm2#L74360):**
 
 ```lm2
 image\scene\cgltf\cgltf_accessor_index(input_data input_object)
@@ -42,18 +44,20 @@ image\scene\cgltf\cgltf_accessor_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accessor` | `c.lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42` | — |
-| `index` | `c.cgltf_size` | — |
-| `out` | `@c.cgltf_float` | — |
-| `element_size` | `c.cgltf_size` | — |
+| `accessor` | `@const_cgltf_accessor` | — |
+| `index` | `cgltf_size` | — |
+| `out` | `@cgltf_float` | — |
+| `element_size` | `cgltf_size` | — |
+
+**Тип результата LMX:** `cgltf_bool`.
 
 ```c
 cgltf_bool cgltf_accessor_read_float ( const cgltf_accessor * accessor , cgltf_size index , cgltf_float * out , cgltf_size element_size )
 ```
 
-**Native result:** `cgltf_bool`.
+**Нативный результат:** `cgltf_bool`.
 
-**Форма вызова [`cgltf_accessor_read_float`](../image.lm2#L65492):**
+**Форма вызова [`cgltf_accessor_read_float`](../image.lm2#L74278):**
 
 ```lm2
 image\scene\cgltf\cgltf_accessor_read_float(input_accessor input_index input_out input_element_size)
@@ -73,16 +77,18 @@ image\scene\cgltf\cgltf_accessor_read_float(input_accessor input_index input_out
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accessor` | `c.lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42` | — |
-| `index` | `c.cgltf_size` | — |
+| `accessor` | `@const_cgltf_accessor` | — |
+| `index` | `cgltf_size` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_accessor_read_index ( const cgltf_accessor * accessor , cgltf_size index )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_accessor_read_index`](../image.lm2#L65504):**
+**Форма вызова [`cgltf_accessor_read_index`](../image.lm2#L74262):**
 
 ```lm2
 image\scene\cgltf\cgltf_accessor_read_index(input_accessor input_index)
@@ -102,18 +108,20 @@ image\scene\cgltf\cgltf_accessor_read_index(input_accessor input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accessor` | `c.lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42` | — |
-| `index` | `c.cgltf_size` | — |
-| `out` | `@c.cgltf_uint` | — |
-| `element_size` | `c.cgltf_size` | — |
+| `accessor` | `@const_cgltf_accessor` | — |
+| `index` | `cgltf_size` | — |
+| `out` | `@cgltf_uint` | — |
+| `element_size` | `cgltf_size` | — |
+
+**Тип результата LMX:** `cgltf_bool`.
 
 ```c
 cgltf_bool cgltf_accessor_read_uint ( const cgltf_accessor * accessor , cgltf_size index , cgltf_uint * out , cgltf_size element_size )
 ```
 
-**Native result:** `cgltf_bool`.
+**Нативный результат:** `cgltf_bool`.
 
-**Форма вызова [`cgltf_accessor_read_uint`](../image.lm2#L65476):**
+**Форма вызова [`cgltf_accessor_read_uint`](../image.lm2#L74294):**
 
 ```lm2
 image\scene\cgltf\cgltf_accessor_read_uint(input_accessor input_index input_out input_element_size)
@@ -133,17 +141,19 @@ image\scene\cgltf\cgltf_accessor_read_uint(input_accessor input_index input_out 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accessor` | `c.lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42` | — |
-| `out` | `@c.cgltf_float` | — |
-| `float_count` | `c.cgltf_size` | — |
+| `accessor` | `@const_cgltf_accessor` | — |
+| `out` | `@cgltf_float` | — |
+| `float_count` | `cgltf_size` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_accessor_unpack_floats ( const cgltf_accessor * accessor , cgltf_float * out , cgltf_size float_count )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_accessor_unpack_floats`](../image.lm2#L65534):**
+**Форма вызова [`cgltf_accessor_unpack_floats`](../image.lm2#L74324):**
 
 ```lm2
 image\scene\cgltf\cgltf_accessor_unpack_floats(input_accessor input_out input_float_count)
@@ -163,18 +173,20 @@ image\scene\cgltf\cgltf_accessor_unpack_floats(input_accessor input_out input_fl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accessor` | `c.lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42` | — |
+| `accessor` | `@const_cgltf_accessor` | — |
 | `out` | `@` | — |
-| `out_component_size` | `c.cgltf_size` | — |
-| `index_count` | `c.cgltf_size` | — |
+| `out_component_size` | `cgltf_size` | — |
+| `index_count` | `cgltf_size` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_accessor_unpack_indices ( const cgltf_accessor * accessor , void * out , cgltf_size out_component_size , cgltf_size index_count )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_accessor_unpack_indices`](../image.lm2#L65520):**
+**Форма вызова [`cgltf_accessor_unpack_indices`](../image.lm2#L74310):**
 
 ```lm2
 image\scene\cgltf\cgltf_accessor_unpack_indices(input_accessor input_out input_out_component_size input_index_count)
@@ -194,16 +206,18 @@ image\scene\cgltf\cgltf_accessor_unpack_indices(input_accessor input_out input_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `animation` | `c.lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_animation_channel_f1a9adde69` | — |
+| `animation` | `@const_cgltf_animation` | — |
+| `object` | `@const_cgltf_animation_channel` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_animation_channel_index ( const cgltf_animation * animation , const cgltf_animation_channel * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_animation_channel_index`](../image.lm2#L65546):**
+**Форма вызова [`cgltf_animation_channel_index`](../image.lm2#L74336):**
 
 ```lm2
 image\scene\cgltf\cgltf_animation_channel_index(input_animation input_object)
@@ -223,16 +237,18 @@ image\scene\cgltf\cgltf_animation_channel_index(input_animation input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba` | — |
+| `data` | `@const_cgltf_data` | — |
+| `object` | `@const_cgltf_animation` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_animation_index ( const cgltf_data * data , const cgltf_animation * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_animation_index`](../image.lm2#L65719):**
+**Форма вызова [`cgltf_animation_index`](../image.lm2#L74372):**
 
 ```lm2
 image\scene\cgltf\cgltf_animation_index(input_data input_object)
@@ -252,16 +268,18 @@ image\scene\cgltf\cgltf_animation_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `animation` | `c.lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_animation_sampler_c724c71477` | — |
+| `animation` | `@const_cgltf_animation` | — |
+| `object` | `@const_cgltf_animation_sampler` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_animation_sampler_index ( const cgltf_animation * animation , const cgltf_animation_sampler * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_animation_sampler_index`](../image.lm2#L65558):**
+**Форма вызова [`cgltf_animation_sampler_index`](../image.lm2#L74348):**
 
 ```lm2
 image\scene\cgltf\cgltf_animation_sampler_index(input_animation input_object)
@@ -281,16 +299,18 @@ image\scene\cgltf\cgltf_animation_sampler_index(input_animation input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_buffer_dfae081829` | — |
+| `data` | `@const_cgltf_data` | — |
+| `object` | `@const_cgltf_buffer` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_buffer_index ( const cgltf_data * data , const cgltf_buffer * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_buffer_index`](../image.lm2#L65683):**
+**Форма вызова [`cgltf_buffer_index`](../image.lm2#L74384):**
 
 ```lm2
 image\scene\cgltf\cgltf_buffer_index(input_data input_object)
@@ -310,15 +330,17 @@ image\scene\cgltf\cgltf_buffer_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `c.lmx_documents_cgltf_readonly_cgltf_buffer_view_2ac8d75065` | — |
+| `view` | `@const_cgltf_buffer_view` | — |
+
+**Тип результата LMX:** `const_uint8_t_ptr`.
 
 ```c
 const uint8_t * cgltf_buffer_view_data ( const cgltf_buffer_view * view )
 ```
 
-**Native result:** `const uint8_t *`.
+**Нативный результат:** `const uint8_t *`.
 
-**Форма вызова [`cgltf_buffer_view_data`](../image.lm2#L65448):**
+**Форма вызова [`cgltf_buffer_view_data`](../image.lm2#L74701):**
 
 ```lm2
 image\scene\cgltf\cgltf_buffer_view_data(input_view)
@@ -338,16 +360,18 @@ image\scene\cgltf\cgltf_buffer_view_data(input_view)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_buffer_view_2ac8d75065` | — |
+| `data` | `@const_cgltf_data` | — |
+| `object` | `@const_cgltf_buffer_view` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_buffer_view_index ( const cgltf_data * data , const cgltf_buffer_view * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_buffer_view_index`](../image.lm2#L65659):**
+**Форма вызова [`cgltf_buffer_view_index`](../image.lm2#L74396):**
 
 ```lm2
 image\scene\cgltf\cgltf_buffer_view_index(input_data input_object)
@@ -367,16 +391,18 @@ image\scene\cgltf\cgltf_buffer_view_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.cgltf_type` | — |
-| `component_type` | `c.cgltf_component_type` | — |
+| `type` | `cgltf_type` | — |
+| `component_type` | `cgltf_component_type` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_calc_size ( cgltf_type type , cgltf_component_type component_type )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_calc_size`](../image.lm2#L65460):**
+**Форма вызова [`cgltf_calc_size`](../image.lm2#L74250):**
 
 ```lm2
 image\scene\cgltf\cgltf_calc_size(input_type input_component_type)
@@ -396,16 +422,18 @@ image\scene\cgltf\cgltf_calc_size(input_type input_component_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_camera_39bc243d07` | — |
+| `data` | `@const_cgltf_data` | — |
+| `object` | `@const_cgltf_camera` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_camera_index ( const cgltf_data * data , const cgltf_camera * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_camera_index`](../image.lm2#L65695):**
+**Форма вызова [`cgltf_camera_index`](../image.lm2#L74408):**
 
 ```lm2
 image\scene\cgltf\cgltf_camera_index(input_data input_object)
@@ -425,15 +453,17 @@ image\scene\cgltf\cgltf_camera_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `component_type` | `c.cgltf_component_type` | — |
+| `component_type` | `cgltf_component_type` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_component_size ( cgltf_component_type component_type )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_component_size`](../image.lm2#L65428):**
+**Форма вызова [`cgltf_component_size`](../image.lm2#L73958):**
 
 ```lm2
 image\scene\cgltf\cgltf_component_size(input_component_type)
@@ -453,10 +483,12 @@ image\scene\cgltf\cgltf_component_size(input_component_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
-| `extras` | `c.lmx_documents_cgltf_readonly_cgltf_extras_7a3447b305` | — |
+| `data` | `@const_cgltf_data` | — |
+| `extras` | `@const_cgltf_extras` | — |
 | `dest` | `@char` | — |
-| `dest_size` | `@c.cgltf_size` | — |
+| `dest_size` | `@cgltf_size` | — |
+
+**Тип результата LMX:** `cgltf_result`.
 
 ```c
 cgltf_result cgltf_copy_extras_json ( const cgltf_data * data , const cgltf_extras * extras , char * dest , cgltf_size * dest_size )
@@ -464,9 +496,9 @@ cgltf_result cgltf_copy_extras_json ( const cgltf_data * data , const cgltf_extr
 
 эта function устарела и будет удалена в будущем; вместо этого используйте cgltf_extras::data
 
-**Native result:** `cgltf_result`.
+**Нативный результат:** `cgltf_result`.
 
-**Форма вызова [`cgltf_copy_extras_json`](../image.lm2#L65599):**
+**Форма вызова [`cgltf_copy_extras_json`](../image.lm2#L74425):**
 
 ```lm2
 image\scene\cgltf\cgltf_copy_extras_json(input_data input_extras input_dest input_dest_size)
@@ -486,13 +518,15 @@ image\scene\cgltf\cgltf_copy_extras_json(input_data input_extras input_dest inpu
 |---|---|---|
 | `string` | `@char` | — |
 
+**Тип результата LMX:** `cgltf_size`.
+
 ```c
 cgltf_size cgltf_decode_string ( char * string )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_decode_string`](../image.lm2#L65892):**
+**Форма вызова [`cgltf_decode_string`](../image.lm2#L74682):**
 
 ```lm2
 image\scene\cgltf\cgltf_decode_string(input_string)
@@ -514,13 +548,15 @@ image\scene\cgltf\cgltf_decode_string(input_string)
 |---|---|---|
 | `uri` | `@char` | — |
 
+**Тип результата LMX:** `cgltf_size`.
+
 ```c
 cgltf_size cgltf_decode_uri ( char * uri )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_decode_uri`](../image.lm2#L65901):**
+**Форма вызова [`cgltf_decode_uri`](../image.lm2#L74691):**
 
 ```lm2
 image\scene\cgltf\cgltf_decode_uri(input_uri)
@@ -540,17 +576,19 @@ image\scene\cgltf\cgltf_decode_uri(input_uri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prim` | `c.lmx_documents_cgltf_readonly_cgltf_primitive_6f80614091` | — |
-| `type` | `c.cgltf_attribute_type` | — |
-| `index` | `c.cgltf_int` | — |
+| `prim` | `@const_cgltf_primitive` | — |
+| `type` | `cgltf_attribute_type` | — |
+| `index` | `cgltf_int` | — |
+
+**Тип результата LMX:** `@const_cgltf_accessor`.
 
 ```c
 const cgltf_accessor * cgltf_find_accessor ( const cgltf_primitive * prim , cgltf_attribute_type type , cgltf_int index )
 ```
 
-**Native result:** `const cgltf_accessor *`.
+**Нативный результат:** `const cgltf_accessor *`.
 
-**Форма вызова [`cgltf_find_accessor`](../image.lm2#L65864):**
+**Форма вызова [`cgltf_find_accessor`](../image.lm2#L74654):**
 
 ```lm2
 image\scene\cgltf\cgltf_find_accessor(input_prim input_type input_index)
@@ -570,15 +608,15 @@ image\scene\cgltf\cgltf_find_accessor(input_prim input_type input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.cgltf_data` | — |
+| `data` | `@cgltf_data` | — |
 
 ```c
 void cgltf_free ( cgltf_data * data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cgltf_free`](../image.lm2#L65882):**
+**Форма вызова [`cgltf_free`](../image.lm2#L74672):**
 
 ```lm2
 image\scene\cgltf\cgltf_free(input_data)
@@ -598,16 +636,18 @@ image\scene\cgltf\cgltf_free(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_image_045ff9e694` | — |
+| `data` | `@const_cgltf_data` | — |
+| `object` | `@const_cgltf_image` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_image_index ( const cgltf_data * data , const cgltf_image * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_image_index`](../image.lm2#L65635):**
+**Форма вызова [`cgltf_image_index`](../image.lm2#L74437):**
 
 ```lm2
 image\scene\cgltf\cgltf_image_index(input_data input_object)
@@ -627,16 +667,18 @@ image\scene\cgltf\cgltf_image_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_light_fd1038aa19` | — |
+| `data` | `@const_cgltf_data` | — |
+| `object` | `@const_cgltf_light` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_light_index ( const cgltf_data * data , const cgltf_light * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_light_index`](../image.lm2#L65707):**
+**Форма вызова [`cgltf_light_index`](../image.lm2#L74449):**
 
 ```lm2
 image\scene\cgltf\cgltf_light_index(input_data input_object)
@@ -656,18 +698,20 @@ image\scene\cgltf\cgltf_light_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `c.lmx_documents_cgltf_readonly_cgltf_options_1a79f93886` | — |
-| `size` | `c.cgltf_size` | — |
-| `base64` | `c.lmx_documents_cgltf_readonly_char_7f4ccf108b` | — |
+| `options` | `@const_cgltf_options` | — |
+| `size` | `cgltf_size` | — |
+| `base64` | `const_char_ptr` | — |
 | `out_data` | `@@` | — |
+
+**Тип результата LMX:** `cgltf_result`.
 
 ```c
 cgltf_result cgltf_load_buffer_base64 ( const cgltf_options * options , cgltf_size size , const char * base64 , void * * out_data )
 ```
 
-**Native result:** `cgltf_result`.
+**Нативный результат:** `cgltf_result`.
 
-**Форма вызова [`cgltf_load_buffer_base64`](../image.lm2#L65776):**
+**Форма вызова [`cgltf_load_buffer_base64`](../image.lm2#L74566):**
 
 ```lm2
 image\scene\cgltf\cgltf_load_buffer_base64(input_options input_size input_base64 input_out_data)
@@ -687,17 +731,19 @@ image\scene\cgltf\cgltf_load_buffer_base64(input_options input_size input_base64
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `c.lmx_documents_cgltf_readonly_cgltf_options_1a79f93886` | — |
-| `data` | `@c.cgltf_data` | — |
-| `gltf_path` | `c.lmx_documents_cgltf_readonly_char_7f4ccf108b` | — |
+| `options` | `@const_cgltf_options` | — |
+| `data` | `@cgltf_data` | — |
+| `gltf_path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `cgltf_result`.
 
 ```c
 cgltf_result cgltf_load_buffers ( const cgltf_options * options , cgltf_data * data , const char * gltf_path )
 ```
 
-**Native result:** `cgltf_result`.
+**Нативный результат:** `cgltf_result`.
 
-**Форма вызова [`cgltf_load_buffers`](../image.lm2#L65834):**
+**Форма вызова [`cgltf_load_buffers`](../image.lm2#L74624):**
 
 ```lm2
 image\scene\cgltf\cgltf_load_buffers(input_options input_data input_gltf_path)
@@ -717,16 +763,18 @@ image\scene\cgltf\cgltf_load_buffers(input_options input_data input_gltf_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_material_627716442e` | — |
+| `data` | `@const_cgltf_data` | — |
+| `object` | `@const_cgltf_material` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_material_index ( const cgltf_data * data , const cgltf_material * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_material_index`](../image.lm2#L65671):**
+**Форма вызова [`cgltf_material_index`](../image.lm2#L74461):**
 
 ```lm2
 image\scene\cgltf\cgltf_material_index(input_data input_object)
@@ -746,16 +794,18 @@ image\scene\cgltf\cgltf_material_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_mesh_3ce60b4296` | — |
+| `data` | `@const_cgltf_data` | — |
+| `object` | `@const_cgltf_mesh` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_mesh_index ( const cgltf_data * data , const cgltf_mesh * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_mesh_index`](../image.lm2#L65582):**
+**Форма вызова [`cgltf_mesh_index`](../image.lm2#L74473):**
 
 ```lm2
 image\scene\cgltf\cgltf_mesh_index(input_data input_object)
@@ -775,16 +825,18 @@ image\scene\cgltf\cgltf_mesh_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_node_21a1443267` | — |
+| `data` | `@const_cgltf_data` | — |
+| `object` | `@const_cgltf_node` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_node_index ( const cgltf_data * data , const cgltf_node * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_node_index`](../image.lm2#L65623):**
+**Форма вызова [`cgltf_node_index`](../image.lm2#L74485):**
 
 ```lm2
 image\scene\cgltf\cgltf_node_index(input_data input_object)
@@ -804,16 +856,16 @@ image\scene\cgltf\cgltf_node_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_documents_cgltf_readonly_cgltf_node_21a1443267` | — |
-| `out_matrix` | `@c.cgltf_float` | — |
+| `node` | `@const_cgltf_node` | — |
+| `out_matrix` | `@cgltf_float` | — |
 
 ```c
 void cgltf_node_transform_local ( const cgltf_node * node , cgltf_float * out_matrix )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cgltf_node_transform_local`](../image.lm2#L65754):**
+**Форма вызова [`cgltf_node_transform_local`](../image.lm2#L74544):**
 
 ```lm2
 image\scene\cgltf\cgltf_node_transform_local(input_node input_out_matrix)
@@ -833,16 +885,16 @@ image\scene\cgltf\cgltf_node_transform_local(input_node input_out_matrix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_documents_cgltf_readonly_cgltf_node_21a1443267` | — |
-| `out_matrix` | `@c.cgltf_float` | — |
+| `node` | `@const_cgltf_node` | — |
+| `out_matrix` | `@cgltf_float` | — |
 
 ```c
 void cgltf_node_transform_world ( const cgltf_node * node , cgltf_float * out_matrix )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cgltf_node_transform_world`](../image.lm2#L65760):**
+**Форма вызова [`cgltf_node_transform_world`](../image.lm2#L74550):**
 
 ```lm2
 image\scene\cgltf\cgltf_node_transform_world(input_node input_out_matrix)
@@ -862,15 +914,17 @@ image\scene\cgltf\cgltf_node_transform_world(input_node input_out_matrix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.cgltf_type` | — |
+| `type` | `cgltf_type` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_num_components ( cgltf_type type )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_num_components`](../image.lm2#L65438):**
+**Форма вызова [`cgltf_num_components`](../image.lm2#L74028):**
 
 ```lm2
 image\scene\cgltf\cgltf_num_components(input_type)
@@ -890,18 +944,20 @@ image\scene\cgltf\cgltf_num_components(input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `c.lmx_documents_cgltf_readonly_cgltf_options_1a79f93886` | — |
-| `data` | `c.lmx_documents_cgltf_readonly_void_1a5545e8fd` | — |
-| `size` | `c.cgltf_size` | — |
-| `out_data` | `@@c.cgltf_data` | — |
+| `options` | `@const_cgltf_options` | — |
+| `data` | `const_void_ptr` | — |
+| `size` | `cgltf_size` | — |
+| `out_data` | `@@cgltf_data` | — |
+
+**Тип результата LMX:** `cgltf_result`.
 
 ```c
 cgltf_result cgltf_parse ( const cgltf_options * options , const void * data , cgltf_size size , cgltf_data * * out_data )
 ```
 
-**Native result:** `cgltf_result`.
+**Нативный результат:** `cgltf_result`.
 
-**Форма вызова [`cgltf_parse`](../image.lm2#L65792):**
+**Форма вызова [`cgltf_parse`](../image.lm2#L74610):**
 
 ```lm2
 image\scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data)
@@ -921,17 +977,19 @@ image\scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `c.lmx_documents_cgltf_readonly_cgltf_options_1a79f93886` | — |
-| `path` | `c.lmx_documents_cgltf_readonly_char_7f4ccf108b` | — |
-| `out_data` | `@@c.cgltf_data` | — |
+| `options` | `@const_cgltf_options` | — |
+| `path` | `const_char_ptr` | — |
+| `out_data` | `@@cgltf_data` | — |
+
+**Тип результата LMX:** `cgltf_result`.
 
 ```c
 cgltf_result cgltf_parse_file ( const cgltf_options * options , const char * path , cgltf_data * * out_data )
 ```
 
-**Native result:** `cgltf_result`.
+**Нативный результат:** `cgltf_result`.
 
-**Форма вызова [`cgltf_parse_file`](../image.lm2#L65806):**
+**Форма вызова [`cgltf_parse_file`](../image.lm2#L74594):**
 
 ```lm2
 image\scene\cgltf\cgltf_parse_file(input_options input_path input_out_data)
@@ -951,16 +1009,18 @@ image\scene\cgltf\cgltf_parse_file(input_options input_path input_out_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_sampler_c34a9a2aa9` | — |
+| `data` | `@const_cgltf_data` | — |
+| `object` | `@const_cgltf_sampler` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_sampler_index ( const cgltf_data * data , const cgltf_sampler * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_sampler_index`](../image.lm2#L65570):**
+**Форма вызова [`cgltf_sampler_index`](../image.lm2#L74497):**
 
 ```lm2
 image\scene\cgltf\cgltf_sampler_index(input_data input_object)
@@ -980,16 +1040,18 @@ image\scene\cgltf\cgltf_sampler_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_scene_d9593fc15a` | — |
+| `data` | `@const_cgltf_data` | — |
+| `object` | `@const_cgltf_scene` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_scene_index ( const cgltf_data * data , const cgltf_scene * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_scene_index`](../image.lm2#L65743):**
+**Форма вызова [`cgltf_scene_index`](../image.lm2#L74509):**
 
 ```lm2
 image\scene\cgltf\cgltf_scene_index(input_data input_object)
@@ -1009,16 +1071,18 @@ image\scene\cgltf\cgltf_scene_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_skin_5d399cedaa` | — |
+| `data` | `@const_cgltf_data` | — |
+| `object` | `@const_cgltf_skin` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_skin_index ( const cgltf_data * data , const cgltf_skin * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_skin_index`](../image.lm2#L65647):**
+**Форма вызова [`cgltf_skin_index`](../image.lm2#L74521):**
 
 ```lm2
 image\scene\cgltf\cgltf_skin_index(input_data input_object)
@@ -1038,16 +1102,18 @@ image\scene\cgltf\cgltf_skin_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
-| `object` | `c.lmx_documents_cgltf_readonly_cgltf_texture_126a6d3999` | — |
+| `data` | `@const_cgltf_data` | — |
+| `object` | `@const_cgltf_texture` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_texture_index ( const cgltf_data * data , const cgltf_texture * object )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_texture_index`](../image.lm2#L65611):**
+**Форма вызова [`cgltf_texture_index`](../image.lm2#L74533):**
 
 ```lm2
 image\scene\cgltf\cgltf_texture_index(input_data input_object)
@@ -1067,15 +1133,17 @@ image\scene\cgltf\cgltf_texture_index(input_data input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.cgltf_data` | — |
+| `data` | `@cgltf_data` | — |
+
+**Тип результата LMX:** `cgltf_result`.
 
 ```c
 cgltf_result cgltf_validate ( cgltf_data * data )
 ```
 
-**Native result:** `cgltf_result`.
+**Нативный результат:** `cgltf_result`.
 
-**Форма вызова [`cgltf_validate`](../image.lm2#L65874):**
+**Форма вызова [`cgltf_validate`](../image.lm2#L74664):**
 
 ```lm2
 image\scene\cgltf\cgltf_validate(input_data)
@@ -1095,18 +1163,20 @@ image\scene\cgltf\cgltf_validate(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `c.lmx_documents_cgltf_readonly_cgltf_options_1a79f93886` | — |
+| `options` | `@const_cgltf_options` | — |
 | `buffer` | `@char` | — |
-| `size` | `c.cgltf_size` | — |
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `size` | `cgltf_size` | — |
+| `data` | `@const_cgltf_data` | — |
+
+**Тип результата LMX:** `cgltf_size`.
 
 ```c
 cgltf_size cgltf_write ( const cgltf_options * options , char * buffer , cgltf_size size , const cgltf_data * data )
 ```
 
-**Native result:** `cgltf_size`.
+**Нативный результат:** `cgltf_size`.
 
-**Форма вызова [`cgltf_write`](../image.lm2#L65850):**
+**Форма вызова [`cgltf_write`](../image.lm2#L74640):**
 
 ```lm2
 image\scene\cgltf\cgltf_write(input_options input_buffer input_size input_data)
@@ -1126,17 +1196,19 @@ image\scene\cgltf\cgltf_write(input_options input_buffer input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `c.lmx_documents_cgltf_readonly_cgltf_options_1a79f93886` | — |
-| `path` | `c.lmx_documents_cgltf_readonly_char_7f4ccf108b` | — |
-| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `options` | `@const_cgltf_options` | — |
+| `path` | `const_char_ptr` | — |
+| `data` | `@const_cgltf_data` | — |
+
+**Тип результата LMX:** `cgltf_result`.
 
 ```c
 cgltf_result cgltf_write_file ( const cgltf_options * options , const char * path , const cgltf_data * data )
 ```
 
-**Native result:** `cgltf_result`.
+**Нативный результат:** `cgltf_result`.
 
-**Форма вызова [`cgltf_write_file`](../image.lm2#L65820):**
+**Форма вызова [`cgltf_write_file`](../image.lm2#L74580):**
 
 ```lm2
 image\scene\cgltf\cgltf_write_file(input_options input_path input_data)

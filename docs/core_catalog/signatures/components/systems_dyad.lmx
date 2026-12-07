@@ -7,63 +7,63 @@ C99SignatureData_systems_dyad:
 
 C99Signatures_systems_dyad:
     Facades:
-        dyad_addListener :: net\dyad\mixed_ref_c_dyad_Stream_int_c_dyad_Callback_ref_\stream_event_callback_udata_to_void
-        dyad_atPanic :: net\dyad\c_dyad_PanicCallback\func
-        dyad_close :: net\dyad\ref_c_dyad_Stream\stream_to_void
-        dyad_connect :: net\dyad\mixed_ref_c_dyad_Stream_c_lmx_systems_dyad_readonly_char_78e439935d_int\stream_host_port_to_int
-        dyad_end :: net\dyad\ref_c_dyad_Stream\stream_to_void
-        dyad_getAddress :: net\dyad\ref_c_dyad_Stream\stream_to_c_lmx_systems_dyad_readonly_char_716ec40706
-        dyad_getBytesReceived :: net\dyad\ref_c_dyad_Stream\stream_to_int
-        dyad_getBytesSent :: net\dyad\ref_c_dyad_Stream\stream_to_int
-        dyad_getPort :: net\dyad\ref_c_dyad_Stream\stream_to_int
-        dyad_getSocket :: net\dyad\ref_c_dyad_Stream\stream_to_c_dyad_Socket
-        dyad_getState :: net\dyad\ref_c_dyad_Stream\stream_to_int
+        dyad_addListener :: net\dyad\mixed_ref_dyad_Stream_int_dyad_Callback_ref_\stream_event_callback_udata_to_void
+        dyad_atPanic :: net\dyad\dyad_PanicCallback_arguments\func
+        dyad_close :: net\dyad\ref_dyad_Stream\stream_to_void
+        dyad_connect :: net\dyad\mixed_ref_dyad_Stream_const_char_ptr_int\stream_host_port_to_int
+        dyad_end :: net\dyad\ref_dyad_Stream\stream_to_void
+        dyad_getAddress :: net\dyad\ref_dyad_Stream\stream_to_const_char_ptr
+        dyad_getBytesReceived :: net\dyad\ref_dyad_Stream\stream_to_int
+        dyad_getBytesSent :: net\dyad\ref_dyad_Stream\stream_to_int
+        dyad_getPort :: net\dyad\ref_dyad_Stream\stream_to_int
+        dyad_getSocket :: net\dyad\ref_dyad_Stream\stream_to_dyad_Socket
+        dyad_getState :: net\dyad\ref_dyad_Stream\stream_to_int
         dyad_getStreamCount :: net\dyad\none\empty_to_int
         dyad_getTime :: net\dyad\none\empty_to_double
-        dyad_getVersion :: net\dyad\none\empty_to_c_lmx_systems_dyad_readonly_char_716ec40706
+        dyad_getVersion :: net\dyad\none\empty_to_const_char_ptr
         dyad_init :: net\dyad\none\empty_to_void
-        dyad_listen :: net\dyad\mixed_ref_c_dyad_Stream_int\stream_port_to_int
-        dyad_listenEx :: net\dyad\mixed_ref_c_dyad_Stream_c_lmx_systems_dyad_readonly_char_78e439935d_int_int\stream_host_port_backlog_to_int
-        dyad_newStream :: net\dyad\none\empty_to_ref_c_dyad_Stream
-        dyad_removeAllListeners :: net\dyad\mixed_ref_c_dyad_Stream_int\stream_event_to_void
-        dyad_removeListener :: net\dyad\mixed_ref_c_dyad_Stream_int_c_dyad_Callback_ref_\stream_event_callback_udata_to_void
-        dyad_setNoDelay :: net\dyad\mixed_ref_c_dyad_Stream_int\stream_opt_to_void
+        dyad_listen :: net\dyad\mixed_ref_dyad_Stream_int\stream_port_to_int
+        dyad_listenEx :: net\dyad\mixed_ref_dyad_Stream_const_char_ptr_int_int\stream_host_port_backlog_to_int
+        dyad_newStream :: net\dyad\none\empty_to_ref_dyad_Stream
+        dyad_removeAllListeners :: net\dyad\mixed_ref_dyad_Stream_int\stream_event_to_void
+        dyad_removeListener :: net\dyad\mixed_ref_dyad_Stream_int_dyad_Callback_ref_\stream_event_callback_udata_to_void
+        dyad_setNoDelay :: net\dyad\mixed_ref_dyad_Stream_int\stream_opt_to_void
         dyad_setTickInterval :: net\dyad\double\seconds_to_void
-        dyad_setTimeout :: net\dyad\mixed_ref_c_dyad_Stream_double\stream_seconds_to_void
+        dyad_setTimeout :: net\dyad\mixed_ref_dyad_Stream_double\stream_seconds_to_void
         dyad_setUpdateTimeout :: net\dyad\double\seconds_to_void
         dyad_shutdown :: net\dyad\none\empty_to_void
         dyad_update :: net\dyad\none\empty_to_void
-        dyad_vwritef :: net\dyad\mixed_ref_c_dyad_Stream_c_lmx_systems_dyad_readonly_char_78e439935d_c_va_list\stream_fmt_args_to_void
-        dyad_write :: net\dyad\mixed_ref_c_dyad_Stream_c_lmx_systems_dyad_readonly_void_eb8a416c28_int\stream_data_size_to_void
+        dyad_vwritef :: net\dyad\mixed_ref_dyad_Stream_const_char_ptr_va_list\stream_fmt_args_to_void
+        dyad_write :: net\dyad\mixed_ref_dyad_Stream_const_void_ptr_int\stream_data_size_to_void
     Native:
-        dyad_addListener :: net\dyad\mixed_ref_c_dyad_Stream_int_c_dyad_Callback_ref_\stream_event_callback_udata_to_void
-        dyad_atPanic :: net\dyad\c_dyad_PanicCallback\func
-        dyad_close :: net\dyad\ref_c_dyad_Stream\stream_to_void
-        dyad_connect :: net\dyad\mixed_ref_c_dyad_Stream_c_lmx_systems_dyad_readonly_char_78e439935d_int\stream_host_port_to_int
-        dyad_end :: net\dyad\ref_c_dyad_Stream\stream_to_void
-        dyad_getAddress :: net\dyad\ref_c_dyad_Stream\stream_to_c_lmx_systems_dyad_readonly_char_716ec40706
-        dyad_getBytesReceived :: net\dyad\ref_c_dyad_Stream\stream_to_int
-        dyad_getBytesSent :: net\dyad\ref_c_dyad_Stream\stream_to_int
-        dyad_getPort :: net\dyad\ref_c_dyad_Stream\stream_to_int
-        dyad_getSocket :: net\dyad\ref_c_dyad_Stream\stream_to_c_dyad_Socket
-        dyad_getState :: net\dyad\ref_c_dyad_Stream\stream_to_int
+        dyad_addListener :: net\dyad\mixed_ref_dyad_Stream_int_dyad_Callback_ref_\stream_event_callback_udata_to_void
+        dyad_atPanic :: net\dyad\dyad_PanicCallback_arguments\func
+        dyad_close :: net\dyad\ref_dyad_Stream\stream_to_void
+        dyad_connect :: net\dyad\mixed_ref_dyad_Stream_const_char_ptr_int\stream_host_port_to_int
+        dyad_end :: net\dyad\ref_dyad_Stream\stream_to_void
+        dyad_getAddress :: net\dyad\ref_dyad_Stream\stream_to_const_char_ptr
+        dyad_getBytesReceived :: net\dyad\ref_dyad_Stream\stream_to_int
+        dyad_getBytesSent :: net\dyad\ref_dyad_Stream\stream_to_int
+        dyad_getPort :: net\dyad\ref_dyad_Stream\stream_to_int
+        dyad_getSocket :: net\dyad\ref_dyad_Stream\stream_to_dyad_Socket
+        dyad_getState :: net\dyad\ref_dyad_Stream\stream_to_int
         dyad_getStreamCount :: net\dyad\none\empty_to_int
         dyad_getTime :: net\dyad\none\empty_to_double
-        dyad_getVersion :: net\dyad\none\empty_to_c_lmx_systems_dyad_readonly_char_716ec40706
+        dyad_getVersion :: net\dyad\none\empty_to_const_char_ptr
         dyad_init :: net\dyad\none\empty_to_void
-        dyad_listen :: net\dyad\mixed_ref_c_dyad_Stream_int\stream_port_to_int
-        dyad_listenEx :: net\dyad\mixed_ref_c_dyad_Stream_c_lmx_systems_dyad_readonly_char_78e439935d_int_int\stream_host_port_backlog_to_int
-        dyad_newStream :: net\dyad\none\empty_to_ref_c_dyad_Stream
-        dyad_removeAllListeners :: net\dyad\mixed_ref_c_dyad_Stream_int\stream_event_to_void
-        dyad_removeListener :: net\dyad\mixed_ref_c_dyad_Stream_int_c_dyad_Callback_ref_\stream_event_callback_udata_to_void
-        dyad_setNoDelay :: net\dyad\mixed_ref_c_dyad_Stream_int\stream_opt_to_void
+        dyad_listen :: net\dyad\mixed_ref_dyad_Stream_int\stream_port_to_int
+        dyad_listenEx :: net\dyad\mixed_ref_dyad_Stream_const_char_ptr_int_int\stream_host_port_backlog_to_int
+        dyad_newStream :: net\dyad\none\empty_to_ref_dyad_Stream
+        dyad_removeAllListeners :: net\dyad\mixed_ref_dyad_Stream_int\stream_event_to_void
+        dyad_removeListener :: net\dyad\mixed_ref_dyad_Stream_int_dyad_Callback_ref_\stream_event_callback_udata_to_void
+        dyad_setNoDelay :: net\dyad\mixed_ref_dyad_Stream_int\stream_opt_to_void
         dyad_setTickInterval :: net\dyad\double\seconds_to_void
-        dyad_setTimeout :: net\dyad\mixed_ref_c_dyad_Stream_double\stream_seconds_to_void
+        dyad_setTimeout :: net\dyad\mixed_ref_dyad_Stream_double\stream_seconds_to_void
         dyad_setUpdateTimeout :: net\dyad\double\seconds_to_void
         dyad_shutdown :: net\dyad\none\empty_to_void
         dyad_update :: net\dyad\none\empty_to_void
-        dyad_vwritef :: net\dyad\mixed_ref_c_dyad_Stream_c_lmx_systems_dyad_readonly_char_78e439935d_c_va_list\stream_fmt_args_to_void
-        dyad_write :: net\dyad\mixed_ref_c_dyad_Stream_c_lmx_systems_dyad_readonly_void_eb8a416c28_int\stream_data_size_to_void
+        dyad_vwritef :: net\dyad\mixed_ref_dyad_Stream_const_char_ptr_va_list\stream_fmt_args_to_void
+        dyad_write :: net\dyad\mixed_ref_dyad_Stream_const_void_ptr_int\stream_data_size_to_void
     Callbacks:
         dyad_Callback :: C99SignatureData_systems_dyad\d_fbf8a8ad40905a24570e
         dyad_PanicCallback :: C99SignatureData_systems_dyad\d_fbf8a8ad40905a24570e

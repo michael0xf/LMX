@@ -3,33 +3,33 @@
 
 C99Signatures_extras_qrcodegen:
     Facades:
-        qrcodegen_calcSegmentBufferSize :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_enum_qrcodegen_Mode_6770e514b1_size_t\mode_numChars_to_size_t
-        qrcodegen_encodeBinary :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_uint8_t_a0e94da88c_size_t_c_lmx_extras_16943cb93c99\dataAndTemp_dataLen_qrcode_ecl_minVersion_maxVersion_mask_boostEcl_to_c_bool
-        qrcodegen_encodeSegments :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_readonly_struct_qrcodegen_Segment_a547d_cedf5d85c4f7\segs_len_ecl_tempBuffer_qrcode_to_c_bool
-        qrcodegen_encodeSegmentsAdvanced :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_readonly_struct_qrcodegen_Segment_a547d_8783efeed60a\segs_len_ecl_minVersion_maxVersion_mask_boostEcl_tempBuffer_qrcode_to_c_bool
-        qrcodegen_encodeText :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_readonly_char_e2ed270516_c_lmx_extras_q_38f6b3b0215b\text_tempBuffer_qrcode_ecl_minVersion_maxVersion_mask_boostEcl_to_c_bool
-        qrcodegen_getModule :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57_int_int\qrcode_x_y_to_c_bool
-        qrcodegen_getSize :: image\code\qrcodegen\c_lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57\qrcode_to_int
-        qrcodegen_isAlphanumeric :: image\code\qrcodegen\c_lmx_extras_qrcodegen_readonly_char_e2ed270516\text_to_c_bool
-        qrcodegen_isNumeric :: image\code\qrcodegen\c_lmx_extras_qrcodegen_readonly_char_e2ed270516\text_to_c_bool
-        qrcodegen_makeAlphanumeric :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_readonly_char_e2ed270516_c_lmx_extras_q_d3e3959ab1c8\text_buf_to_c_lmx_extras_qrcodegen_struct_qrcodegen_Segment_637ddfd799
-        qrcodegen_makeBytes :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57_size_t_c_lm_4af61468aa21\data_len_buf_to_c_lmx_extras_qrcodegen_struct_qrcodegen_Segment_637ddfd799
-        qrcodegen_makeEci :: image\code\qrcodegen\mixed_c_long_c_lmx_extras_qrcodegen_uint8_t_a0e94da88c\assignVal_buf_to_c_lmx_extras_qrcodegen_struct_qrcodegen_Segment_637ddfd799
-        qrcodegen_makeNumeric :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_readonly_char_e2ed270516_c_lmx_extras_q_d3e3959ab1c8\digits_buf_to_c_lmx_extras_qrcodegen_struct_qrcodegen_Segment_637ddfd799
+        qrcodegen_calcSegmentBufferSize :: image\code\qrcodegen\mixed_enum_qrcodegen_Mode_size_t\mode_numChars_to_size_t
+        qrcodegen_encodeBinary :: image\code\qrcodegen\mixed_uint8_t_array_parameter_size_t_uint8_t_array_parameter_enum_qr_839ec4271c89\dataAndTemp_dataLen_qrcode_ecl_minVersion_maxVersion_mask_boostEcl_to_native_bool
+        qrcodegen_encodeSegments :: image\code\qrcodegen\mixed_const_struct_qrcodegen_Segment_array_size_t_enum_qrcodegen_Ecc_3185fc3dfae9\segs_len_ecl_tempBuffer_qrcode_to_native_bool
+        qrcodegen_encodeSegmentsAdvanced :: image\code\qrcodegen\mixed_const_struct_qrcodegen_Segment_array_size_t_enum_qrcodegen_Ecc_06f30f4318e8\segs_len_ecl_minVersion_maxVersion_mask_boostEcl_tempBuffer_qrcode_to_native_bool
+        qrcodegen_encodeText :: image\code\qrcodegen\mixed_const_char_ptr_uint8_t_array_parameter_uint8_t_array_parameter_f4c49e2af847\text_tempBuffer_qrcode_ecl_minVersion_maxVersion_mask_boostEcl_to_native_bool
+        qrcodegen_getModule :: image\code\qrcodegen\mixed_const_uint8_t_array_parameter_int_int\qrcode_x_y_to_native_bool
+        qrcodegen_getSize :: image\code\qrcodegen\const_uint8_t_array_parameter\qrcode_to_int
+        qrcodegen_isAlphanumeric :: image\code\qrcodegen\const_char_ptr\text_to_native_bool
+        qrcodegen_isNumeric :: image\code\qrcodegen\const_char_ptr\text_to_native_bool
+        qrcodegen_makeAlphanumeric :: image\code\qrcodegen\mixed_const_char_ptr_uint8_t_array_parameter\text_buf_to_struct_qrcodegen_Segment
+        qrcodegen_makeBytes :: image\code\qrcodegen\mixed_const_uint8_t_array_parameter_size_t_uint8_t_array_parameter\data_len_buf_to_struct_qrcodegen_Segment
+        qrcodegen_makeEci :: image\code\qrcodegen\mixed_long_uint8_t_array_parameter\assignVal_buf_to_struct_qrcodegen_Segment
+        qrcodegen_makeNumeric :: image\code\qrcodegen\mixed_const_char_ptr_uint8_t_array_parameter\digits_buf_to_struct_qrcodegen_Segment
     Native:
-        qrcodegen_calcSegmentBufferSize :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_enum_qrcodegen_Mode_6770e514b1_size_t\mode_numChars_to_size_t
-        qrcodegen_encodeBinary :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_uint8_t_a0e94da88c_size_t_c_lmx_extras_16943cb93c99\dataAndTemp_dataLen_qrcode_ecl_minVersion_maxVersion_mask_boostEcl_to_c_bool
-        qrcodegen_encodeSegments :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_readonly_struct_qrcodegen_Segment_a547d_cedf5d85c4f7\segs_len_ecl_tempBuffer_qrcode_to_c_bool
-        qrcodegen_encodeSegmentsAdvanced :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_readonly_struct_qrcodegen_Segment_a547d_8783efeed60a\segs_len_ecl_minVersion_maxVersion_mask_boostEcl_tempBuffer_qrcode_to_c_bool
-        qrcodegen_encodeText :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_readonly_char_e2ed270516_c_lmx_extras_q_38f6b3b0215b\text_tempBuffer_qrcode_ecl_minVersion_maxVersion_mask_boostEcl_to_c_bool
-        qrcodegen_getModule :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57_int_int\qrcode_x_y_to_c_bool
-        qrcodegen_getSize :: image\code\qrcodegen\c_lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57\qrcode_to_int
-        qrcodegen_isAlphanumeric :: image\code\qrcodegen\c_lmx_extras_qrcodegen_readonly_char_e2ed270516\text_to_c_bool
-        qrcodegen_isNumeric :: image\code\qrcodegen\c_lmx_extras_qrcodegen_readonly_char_e2ed270516\text_to_c_bool
-        qrcodegen_makeAlphanumeric :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_readonly_char_e2ed270516_c_lmx_extras_q_d3e3959ab1c8\text_buf_to_c_lmx_extras_qrcodegen_struct_qrcodegen_Segment_637ddfd799
-        qrcodegen_makeBytes :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57_size_t_c_lm_4af61468aa21\data_len_buf_to_c_lmx_extras_qrcodegen_struct_qrcodegen_Segment_637ddfd799
-        qrcodegen_makeEci :: image\code\qrcodegen\mixed_c_long_c_lmx_extras_qrcodegen_uint8_t_a0e94da88c\assignVal_buf_to_c_lmx_extras_qrcodegen_struct_qrcodegen_Segment_637ddfd799
-        qrcodegen_makeNumeric :: image\code\qrcodegen\mixed_c_lmx_extras_qrcodegen_readonly_char_e2ed270516_c_lmx_extras_q_d3e3959ab1c8\digits_buf_to_c_lmx_extras_qrcodegen_struct_qrcodegen_Segment_637ddfd799
+        qrcodegen_calcSegmentBufferSize :: image\code\qrcodegen\mixed_enum_qrcodegen_Mode_size_t\mode_numChars_to_size_t
+        qrcodegen_encodeBinary :: image\code\qrcodegen\mixed_uint8_t_array_parameter_size_t_uint8_t_array_parameter_enum_qr_839ec4271c89\dataAndTemp_dataLen_qrcode_ecl_minVersion_maxVersion_mask_boostEcl_to_native_bool
+        qrcodegen_encodeSegments :: image\code\qrcodegen\mixed_const_struct_qrcodegen_Segment_array_size_t_enum_qrcodegen_Ecc_3185fc3dfae9\segs_len_ecl_tempBuffer_qrcode_to_native_bool
+        qrcodegen_encodeSegmentsAdvanced :: image\code\qrcodegen\mixed_const_struct_qrcodegen_Segment_array_size_t_enum_qrcodegen_Ecc_06f30f4318e8\segs_len_ecl_minVersion_maxVersion_mask_boostEcl_tempBuffer_qrcode_to_native_bool
+        qrcodegen_encodeText :: image\code\qrcodegen\mixed_const_char_ptr_uint8_t_array_parameter_uint8_t_array_parameter_f4c49e2af847\text_tempBuffer_qrcode_ecl_minVersion_maxVersion_mask_boostEcl_to_native_bool
+        qrcodegen_getModule :: image\code\qrcodegen\mixed_const_uint8_t_array_parameter_int_int\qrcode_x_y_to_native_bool
+        qrcodegen_getSize :: image\code\qrcodegen\const_uint8_t_array_parameter\qrcode_to_int
+        qrcodegen_isAlphanumeric :: image\code\qrcodegen\const_char_ptr\text_to_native_bool
+        qrcodegen_isNumeric :: image\code\qrcodegen\const_char_ptr\text_to_native_bool
+        qrcodegen_makeAlphanumeric :: image\code\qrcodegen\mixed_const_char_ptr_uint8_t_array_parameter\text_buf_to_struct_qrcodegen_Segment
+        qrcodegen_makeBytes :: image\code\qrcodegen\mixed_const_uint8_t_array_parameter_size_t_uint8_t_array_parameter\data_len_buf_to_struct_qrcodegen_Segment
+        qrcodegen_makeEci :: image\code\qrcodegen\mixed_long_uint8_t_array_parameter\assignVal_buf_to_struct_qrcodegen_Segment
+        qrcodegen_makeNumeric :: image\code\qrcodegen\mixed_const_char_ptr_uint8_t_array_parameter\digits_buf_to_struct_qrcodegen_Segment
 
 C99SignatureIndex_extras_qrcodegen:
     []char: format "lmx.named-c-contracts.v1"

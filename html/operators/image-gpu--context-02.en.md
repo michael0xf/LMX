@@ -10,7 +10,7 @@ Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L50695) | Application windows, input, graphics and resource loading. |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L56595) | Application windows, input, graphics and resource loading. |
 
 <a id="purpose-context"></a>
 ## Devices, contexts and surfaces
@@ -28,11 +28,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 | --- | --- |
 | `str` | Text to place on the application clipboard. |
 
-- [`image\gpu\sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L50811)
+- [`image\gpu\sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L56687)
 
   set the window title (only on desktop platforms)
 
-  **Call shape [`sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L50811):**
+  **Call shape [`sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L56687):**
 
   ```lm2
   image\gpu\sokol\sapp_set_window_title(input_str)
@@ -44,11 +44,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a16182cb1264fa3c).
 
-- [`image\gpu\sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L54535)
+- [`image\gpu\sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L59380)
 
   toggle fullscreen mode
 
-  **Call shape [`sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L54535):**
+  **Call shape [`sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L59380):**
 
   ```lm2
   image\gpu\sokol\sapp_toggle_fullscreen()
@@ -60,11 +60,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5cad4510bc023e6b).
 
-- [`image\gpu\sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L54044)
+- [`image\gpu\sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L58822)
 
   X11: get Window
 
-  **Call shape [`sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L54044):**
+  **Call shape [`sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L58822):**
 
   ```lm2
   image\gpu\sokol\sapp_x11_get_window()
@@ -76,9 +76,9 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e2b0c3a3732168e4).
 
-- [`image\gpu\sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L54339)
+- [`image\gpu\sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L59297)
 
-  **Call shape [`sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L54339):**
+  **Call shape [`sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L59297):**
 
   ```lm2
   image\gpu\sokol\sglue_swapchain()
@@ -99,11 +99,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 | --- | --- |
 | `cursor` | Cursor, native function/object name or path; property queries take a selector and output storage, and lists include capacity/count. |
 
-- [`image\gpu\sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L51306)
+- [`image\gpu\sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L60085)
 
   restore the sapp_mouse_cursor enum entry to it's default system appearance
 
-  **Call shape [`sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L51306):**
+  **Call shape [`sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L60085):**
 
   ```lm2
   image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
@@ -115,11 +115,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f22c39375ce23287).
 
-- [`image\gpu\sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L54032)
+- [`image\gpu\sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L58810)
 
   Win32: get the HWND window handle
 
-  **Call shape [`sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L54032):**
+  **Call shape [`sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L58810):**
 
   ```lm2
   image\gpu\sokol\sapp_win32_get_hwnd()
@@ -131,11 +131,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_25d842952495a37f).
 
-- [`image\gpu\sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L54038)
+- [`image\gpu\sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L58816)
 
   X11: get Display
 
-  **Call shape [`sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L54038):**
+  **Call shape [`sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L58816):**
 
   ```lm2
   image\gpu\sokol\sapp_x11_get_display()
@@ -147,11 +147,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d19225752bc91e1d).
 
-- [`image\gpu\sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L54050)
+- [`image\gpu\sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L58828)
 
   D3D11: return ID3D11Device
 
-  **Call shape [`sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L54050):**
+  **Call shape [`sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L58828):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_device()
@@ -163,11 +163,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6327a15c0ca548e6).
 
-- [`image\gpu\sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L54056)
+- [`image\gpu\sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L58834)
 
   D3D11: return ID3D11DeviceContext
 
-  **Call shape [`sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L54056):**
+  **Call shape [`sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L58834):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_device_context()
@@ -179,11 +179,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ff2fbfe62da9a483).
 
-- [`image\gpu\sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L54098)
+- [`image\gpu\sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L58876)
 
   WebGPU: return WGPUDevice object
 
-  **Call shape [`sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L54098):**
+  **Call shape [`sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L58876):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_device()
@@ -204,11 +204,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 | --- | --- |
 | `show`, `cursor` | Cursor lock, visibility and selected shape. |
 
-- [`image\gpu\sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L51300)
+- [`image\gpu\sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L60079)
 
   set mouse cursor type
 
-  **Call shape [`sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L51300):**
+  **Call shape [`sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L60079):**
 
   ```lm2
   image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
@@ -220,11 +220,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4f9a788a55e2a66d).
 
-- [`image\gpu\sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L50721)
+- [`image\gpu\sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L58743)
 
   show or hide the mobile device onscreen keyboard
 
-  **Call shape [`sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L50721):**
+  **Call shape [`sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L58743):**
 
   ```lm2
   image\gpu\sokol\sapp_show_keyboard(input_show)
@@ -236,11 +236,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_466f09151d4ab72e).
 
-- [`image\gpu\sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L50727)
+- [`image\gpu\sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L58749)
 
   show or hide the mouse cursor
 
-  **Call shape [`sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L50727):**
+  **Call shape [`sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L58749):**
 
   ```lm2
   image\gpu\sokol\sapp_show_mouse(input_show)
@@ -261,11 +261,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 | --- | --- |
 | `icon_desc` | Application/window settings, property object and window-icon description. |
 
-- [`image\gpu\sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L50885)
+- [`image\gpu\sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L59624)
 
   set the window icon (only on Windows and Linux)
 
-  **Call shape [`sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L50885):**
+  **Call shape [`sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L59624):**
 
   ```lm2
   image\gpu\sokol\sapp_set_icon(input_icon_desc)
@@ -277,11 +277,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_64fc134a29f79b1f).
 
-- [`image\gpu\sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L54503)
+- [`image\gpu\sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L59068)
 
   return the userdata pointer optionally provided in sapp_desc
 
-  **Call shape [`sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L54503):**
+  **Call shape [`sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L59068):**
 
   ```lm2
   image\gpu\sokol\sapp_userdata()
@@ -293,11 +293,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_57f4d59185203e75).
 
-- [`image\gpu\sapp_width`](../../docs/core_catalog/bindings/image.lm2#L54465)
+- [`image\gpu\sapp_width`](../../docs/core_catalog/bindings/image.lm2#L58963)
 
   returns the current framebuffer width in pixels
 
-  **Call shape [`sapp_width`](../../docs/core_catalog/bindings/image.lm2#L54465):**
+  **Call shape [`sapp_width`](../../docs/core_catalog/bindings/image.lm2#L58963):**
 
   ```lm2
   image\gpu\sokol\sapp_width()
@@ -309,11 +309,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_02bac28d5695febe).
 
-- [`image\gpu\sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L54426)
+- [`image\gpu\sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L58924)
 
   same as sapp_width(), but returns float
 
-  **Call shape [`sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L54426):**
+  **Call shape [`sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L58924):**
 
   ```lm2
   image\gpu\sokol\sapp_widthf()
@@ -334,11 +334,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 | --- | --- |
 | `argc`, `argv` | Command-line argument count and string array used to initialize application arguments. |
 
-- [`image\gpu\sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L54074)
+- [`image\gpu\sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L58852)
 
   Metal: return __bridge-casted MTLDevice
 
-  **Call shape [`sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L54074):**
+  **Call shape [`sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L58852):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_device()
@@ -350,9 +350,9 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e6ce67faa7eef5dc).
 
-- [`image\gpu\sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L54267)
+- [`image\gpu\sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L59225)
 
-  **Call shape [`sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L54267):**
+  **Call shape [`sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L59225):**
 
   ```lm2
   image\gpu\sokol\sglue_environment()
@@ -364,11 +364,11 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9220661c6864dfa0).
 
-- [`image\gpu\sokol_main`](../../docs/core_catalog/bindings/image.lm2#L53759)
+- [`image\gpu\sokol_main`](../../docs/core_catalog/bindings/image.lm2#L58090)
 
   this is just a stub so the linker doesn't complain
 
-  **Call shape [`sokol_main`](../../docs/core_catalog/bindings/image.lm2#L53759):**
+  **Call shape [`sokol_main`](../../docs/core_catalog/bindings/image.lm2#L58090):**
 
   ```lm2
   image\gpu\sokol\sokol_main(input_argc input_argv)

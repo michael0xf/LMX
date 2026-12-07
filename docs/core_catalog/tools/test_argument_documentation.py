@@ -85,6 +85,15 @@ class ArgumentDocumentationTest(unittest.TestCase):
         source = "/* @param n unrelated */\nvoid neighbour(int n);\nvoid target(int n);\nvoid caller(void) { /* @param n wrong */ target(1); }\n"
         self.assertEqual(self.collect(source, [record("target", [("n", "int")])]), {})
 
+    def test_long_documented_contract_does_not_hide_declaration(self):
+        source = ("void neighbour(int n);\n/*\n" + "Device configuration details.\n" * 600
+                  + "Parameters\n----------\nn (in)\n    Number of device channels.\n*/\n"
+                  + "void target(int n);\nvoid unrelated(int n);\n")
+        docs = self.collect(source, [record("target", [("n", "int")]),
+                                     record("unrelated", [("n", "int")])])
+        self.assertEqual(docs["target"]["n"]["description"], "Number of device channels.")
+        self.assertNotIn("unrelated", docs)
+
     def test_pdfio_inline_formal_comments(self):
         source = """int append(
     void *a, // I - Array to extend
@@ -137,6 +146,24 @@ void create(void *, int);
         docs = self.collect(source, [record("create", [("arg1", "void *"), ("arg2", "int")])])["create"]
         self.assertEqual(docs["arg1"]["description"], "Context to initialize.")
         self.assertEqual(docs["arg2"]["description"], "Number of rows.")
+
+    def test_named_definition_supplies_names_for_unnamed_public_contract(self):
+        source = ("/** @param ctx Context whose command list is inspected.\n"
+                  " * @param count Number of commands to inspect. */\n"
+                  "void inspect(void *, int);\n"
+                  "void inspect(void *ctx, int count) {}\n")
+        docs = self.collect(source, [record("inspect", [("arg1", "void *"), ("arg2", "int")])])["inspect"]
+        self.assertEqual(docs["arg1"]["description"], "Context whose command list is inspected.")
+        self.assertEqual(docs["arg2"]["description"], "Number of commands to inspect.")
+        self.assertEqual(docs["arg1"]["related_sources"][0]["role"], "verified_named_definition")
+
+    def test_conflicting_or_different_typed_definition_cannot_name_formals(self):
+        declaration = "/** @param count Number of commands. */\nvoid inspect(int);\n"
+        target = record("inspect", [("arg1", "int")])
+        self.assertEqual(self.collect(declaration + "void inspect(float count) {}\n", [target]), {})
+        conflicting = ("#if ONE\nvoid inspect(int count) {}\n"
+                       "#else\nvoid inspect(int other) {}\n#endif\n")
+        self.assertEqual(self.collect(declaration + conflicting, [target]), {})
 
     def test_miniaudio_and_hdf5_rows_keep_exact_parameter_scope(self):
         docs = subject.parse_argument_comment([(1, "Parameters"), (2, "----------"),

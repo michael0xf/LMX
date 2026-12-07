@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/documents_gumbo.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\markup](../bindings/document.lm2#L62127).
+Адаптеры: [document\markup](../bindings/document.lm2#L68408).
 
 Версия: `v0.10.1`.
 Записей: **14**; кандидатов вызова: **12**; scalar prototypes: **0**.

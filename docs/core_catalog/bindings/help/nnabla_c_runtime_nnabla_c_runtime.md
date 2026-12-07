@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_abs_local_context ( rt_function_t * f )
@@ -25,7 +27,7 @@ Abs
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_abs_local_context`](../ml.lm2#L2150):**
+**Call shape [`allocate_abs_local_context`](../ml.lm2#L2358):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
@@ -43,7 +45,9 @@ Source: [abs.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_add2_local_context ( rt_function_t * f )
@@ -55,7 +59,7 @@ Add2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_add2_local_context`](../ml.lm2#L2156):**
+**Call shape [`allocate_add2_local_context`](../ml.lm2#L2364):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
@@ -73,7 +77,9 @@ Source: [add2.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_add_scalar_local_context ( rt_function_t * f )
@@ -85,7 +91,7 @@ AddScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_add_scalar_local_context`](../ml.lm2#L2162):**
+**Call shape [`allocate_add_scalar_local_context`](../ml.lm2#L2370):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
@@ -103,7 +109,9 @@ Source: [add_scalar.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_affine_local_context ( rt_function_t * f )
@@ -115,7 +123,7 @@ Affine
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_affine_local_context`](../ml.lm2#L2168):**
+**Call shape [`allocate_affine_local_context`](../ml.lm2#L2376):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
@@ -133,7 +141,9 @@ Source: [affine.c:26](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_average_pooling_local_context ( rt_function_t * f )
@@ -143,7 +153,7 @@ Allocate AveragePooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_average_pooling_local_context`](../ml.lm2#L2174):**
+**Call shape [`allocate_average_pooling_local_context`](../ml.lm2#L2382):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
@@ -161,7 +171,9 @@ Source: [functions.h:416](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_batch_matmul_local_context ( rt_function_t * f )
@@ -173,7 +185,7 @@ BatchMatmul
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_batch_matmul_local_context`](../ml.lm2#L2180):**
+**Call shape [`allocate_batch_matmul_local_context`](../ml.lm2#L2388):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
@@ -191,7 +203,9 @@ Source: [batch_matmul.c:47](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_batch_normalization_local_context ( rt_function_t * f )
@@ -203,7 +217,7 @@ BatchNormalization
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_batch_normalization_local_context`](../ml.lm2#L2186):**
+**Call shape [`allocate_batch_normalization_local_context`](../ml.lm2#L2394):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
@@ -221,7 +235,9 @@ Source: [batch_normalization.c:36](https://github.com/sony/nnabla-c-runtime/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_binary_connect_affine_local_context ( rt_function_t * f )
@@ -233,7 +249,7 @@ BinaryConnectAffine
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_binary_connect_affine_local_context`](../ml.lm2#L2192):**
+**Call shape [`allocate_binary_connect_affine_local_context`](../ml.lm2#L2400):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
@@ -251,7 +267,9 @@ Source: [binary_connect_affine.c:24](https://github.com/sony/nnabla-c-runtime/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_binary_connect_convolution_local_context ( rt_function_t * f )
@@ -261,7 +279,7 @@ Allocate BinaryConnectConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_binary_connect_convolution_local_context`](../ml.lm2#L2198):**
+**Call shape [`allocate_binary_connect_convolution_local_context`](../ml.lm2#L2406):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(input_f)
@@ -279,7 +297,9 @@ Source: [functions.h:3991](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_binary_sigmoid_local_context ( rt_function_t * f )
@@ -295,7 +315,7 @@ BinarySigmoid
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_binary_sigmoid_local_context`](../ml.lm2#L2204):**
+**Call shape [`allocate_binary_sigmoid_local_context`](../ml.lm2#L2412):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
@@ -313,7 +333,9 @@ Source: [binary_sigmoid.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_binary_tanh_local_context ( rt_function_t * f )
@@ -325,7 +347,7 @@ BinaryTanh
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_binary_tanh_local_context`](../ml.lm2#L2210):**
+**Call shape [`allocate_binary_tanh_local_context`](../ml.lm2#L2418):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
@@ -343,7 +365,9 @@ Source: [binary_tanh.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_binary_weight_affine_local_context ( rt_function_t * f )
@@ -355,7 +379,7 @@ BinaryWeightAffine
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_binary_weight_affine_local_context`](../ml.lm2#L2216):**
+**Call shape [`allocate_binary_weight_affine_local_context`](../ml.lm2#L2424):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
@@ -373,7 +397,9 @@ Source: [binary_weight_affine.c:25](https://github.com/sony/nnabla-c-runtime/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_binary_weight_convolution_local_context ( rt_function_t * f )
@@ -383,7 +409,7 @@ Allocate BinaryWeightConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_binary_weight_convolution_local_context`](../ml.lm2#L2222):**
+**Call shape [`allocate_binary_weight_convolution_local_context`](../ml.lm2#L2430):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(input_f)
@@ -401,7 +427,9 @@ Source: [functions.h:4038](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_celu_local_context ( rt_function_t * f )
@@ -413,7 +441,7 @@ CELU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_celu_local_context`](../ml.lm2#L2228):**
+**Call shape [`allocate_celu_local_context`](../ml.lm2#L2436):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
@@ -431,7 +459,9 @@ Source: [celu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_concatenate_local_context ( rt_function_t * f )
@@ -443,7 +473,7 @@ Concatenate
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_concatenate_local_context`](../ml.lm2#L2234):**
+**Call shape [`allocate_concatenate_local_context`](../ml.lm2#L2442):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
@@ -461,7 +491,9 @@ Source: [concatenate.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_convolution_local_context ( rt_function_t * f )
@@ -471,7 +503,7 @@ Allocate Convolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_convolution_local_context`](../ml.lm2#L2240):**
+**Call shape [`allocate_convolution_local_context`](../ml.lm2#L2448):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
@@ -489,7 +521,9 @@ Source: [functions.h:204](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_crelu_local_context ( rt_function_t * f )
@@ -501,7 +535,7 @@ CReLU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_crelu_local_context`](../ml.lm2#L2246):**
+**Call shape [`allocate_crelu_local_context`](../ml.lm2#L2454):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
@@ -519,7 +553,9 @@ Source: [crelu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_deconvolution_local_context ( rt_function_t * f )
@@ -531,7 +567,7 @@ Deconvolution
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_deconvolution_local_context`](../ml.lm2#L2252):**
+**Call shape [`allocate_deconvolution_local_context`](../ml.lm2#L2460):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
@@ -549,7 +585,9 @@ Source: [deconvolution.c:51](https://github.com/sony/nnabla-c-runtime/blob/8ca09
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_depthwise_convolution_local_context ( rt_function_t * f )
@@ -559,7 +597,7 @@ Allocate DepthwiseConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_depthwise_convolution_local_context`](../ml.lm2#L2258):**
+**Call shape [`allocate_depthwise_convolution_local_context`](../ml.lm2#L2466):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
@@ -577,7 +615,9 @@ Source: [functions.h:277](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_div2_local_context ( rt_function_t * f )
@@ -589,7 +629,7 @@ Div2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_div2_local_context`](../ml.lm2#L2264):**
+**Call shape [`allocate_div2_local_context`](../ml.lm2#L2472):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
@@ -607,7 +647,9 @@ Source: [div2.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_dropout_local_context ( rt_function_t * f )
@@ -619,7 +661,7 @@ Dropout
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_dropout_local_context`](../ml.lm2#L2270):**
+**Call shape [`allocate_dropout_local_context`](../ml.lm2#L2478):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
@@ -637,7 +679,9 @@ Source: [dropout.c:33](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_elu_local_context ( rt_function_t * f )
@@ -647,7 +691,7 @@ Allocate ELU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_elu_local_context`](../ml.lm2#L2276):**
+**Call shape [`allocate_elu_local_context`](../ml.lm2#L2484):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
@@ -665,7 +709,9 @@ Source: [functions.h:649](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_exp_local_context ( rt_function_t * f )
@@ -677,7 +723,7 @@ Exp
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_exp_local_context`](../ml.lm2#L2282):**
+**Call shape [`allocate_exp_local_context`](../ml.lm2#L2490):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
@@ -695,7 +741,9 @@ Source: [exp.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_flip_local_context ( rt_function_t * f )
@@ -707,7 +755,7 @@ Flip
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_flip_local_context`](../ml.lm2#L2288):**
+**Call shape [`allocate_flip_local_context`](../ml.lm2#L2496):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
@@ -725,7 +773,9 @@ Source: [flip.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_identity_local_context ( rt_function_t * f )
@@ -737,7 +787,7 @@ Identity
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_identity_local_context`](../ml.lm2#L2294):**
+**Call shape [`allocate_identity_local_context`](../ml.lm2#L2502):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
@@ -755,7 +805,9 @@ Source: [identity.c:34](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_leaky_relu_local_context ( rt_function_t * f )
@@ -767,7 +819,7 @@ LeakyReLU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_leaky_relu_local_context`](../ml.lm2#L2300):**
+**Call shape [`allocate_leaky_relu_local_context`](../ml.lm2#L2508):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
@@ -785,7 +837,9 @@ Source: [leakyrelu.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_log_local_context ( rt_function_t * f )
@@ -797,7 +851,7 @@ Log
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_log_local_context`](../ml.lm2#L2306):**
+**Call shape [`allocate_log_local_context`](../ml.lm2#L2514):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
@@ -815,7 +869,9 @@ Source: [log.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_matrix_diag_local_context ( rt_function_t * f )
@@ -827,7 +883,7 @@ MatrixDiag
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_matrix_diag_local_context`](../ml.lm2#L2312):**
+**Call shape [`allocate_matrix_diag_local_context`](../ml.lm2#L2520):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
@@ -845,7 +901,9 @@ Source: [matrix_diag.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_matrix_diag_part_local_context ( rt_function_t * f )
@@ -857,7 +915,7 @@ MatrixDiag
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_matrix_diag_part_local_context`](../ml.lm2#L2318):**
+**Call shape [`allocate_matrix_diag_part_local_context`](../ml.lm2#L2526):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
@@ -875,7 +933,9 @@ Source: [matrix_diag_part.c:35](https://github.com/sony/nnabla-c-runtime/blob/8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_max_pooling_local_context ( rt_function_t * f )
@@ -885,7 +945,7 @@ Allocate MaxPooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_max_pooling_local_context`](../ml.lm2#L2324):**
+**Call shape [`allocate_max_pooling_local_context`](../ml.lm2#L2532):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
@@ -903,7 +963,9 @@ Source: [functions.h:392](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_maximum2_local_context ( rt_function_t * f )
@@ -915,7 +977,7 @@ Maximum2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_maximum2_local_context`](../ml.lm2#L2330):**
+**Call shape [`allocate_maximum2_local_context`](../ml.lm2#L2538):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
@@ -933,7 +995,9 @@ Source: [maximum2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_maximum_scalar_local_context ( rt_function_t * f )
@@ -945,7 +1009,7 @@ MaximumScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_maximum_scalar_local_context`](../ml.lm2#L2336):**
+**Call shape [`allocate_maximum_scalar_local_context`](../ml.lm2#L2544):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
@@ -963,7 +1027,9 @@ Source: [maximum_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_mean_subtraction_local_context ( rt_function_t * f )
@@ -975,7 +1041,7 @@ MeanSubtraction
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_mean_subtraction_local_context`](../ml.lm2#L2342):**
+**Call shape [`allocate_mean_subtraction_local_context`](../ml.lm2#L2550):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
@@ -993,7 +1059,9 @@ Source: [mean_subtraction.c:27](https://github.com/sony/nnabla-c-runtime/blob/8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_minimum2_local_context ( rt_function_t * f )
@@ -1005,7 +1073,7 @@ Minimum2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_minimum2_local_context`](../ml.lm2#L2348):**
+**Call shape [`allocate_minimum2_local_context`](../ml.lm2#L2556):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
@@ -1023,7 +1091,9 @@ Source: [minimum2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_minimum_scalar_local_context ( rt_function_t * f )
@@ -1035,7 +1105,7 @@ MinimumScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_minimum_scalar_local_context`](../ml.lm2#L2354):**
+**Call shape [`allocate_minimum_scalar_local_context`](../ml.lm2#L2562):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
@@ -1053,7 +1123,9 @@ Source: [minimum_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_mul2_local_context ( rt_function_t * f )
@@ -1065,7 +1137,7 @@ Mul2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_mul2_local_context`](../ml.lm2#L2360):**
+**Call shape [`allocate_mul2_local_context`](../ml.lm2#L2568):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
@@ -1083,7 +1155,9 @@ Source: [mul2.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_mul_scalar_local_context ( rt_function_t * f )
@@ -1095,7 +1169,7 @@ MulScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_mul_scalar_local_context`](../ml.lm2#L2366):**
+**Call shape [`allocate_mul_scalar_local_context`](../ml.lm2#L2574):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
@@ -1113,7 +1187,9 @@ Source: [mul_scalar.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_pad_local_context ( rt_function_t * f )
@@ -1125,7 +1201,7 @@ Pad
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_pad_local_context`](../ml.lm2#L2372):**
+**Call shape [`allocate_pad_local_context`](../ml.lm2#L2580):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
@@ -1143,7 +1219,9 @@ Source: [pad.c:39](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_pow2_local_context ( rt_function_t * f )
@@ -1155,7 +1233,7 @@ Pow2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_pow2_local_context`](../ml.lm2#L2378):**
+**Call shape [`allocate_pow2_local_context`](../ml.lm2#L2586):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
@@ -1173,7 +1251,9 @@ Source: [pow2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_pow_scalar_local_context ( rt_function_t * f )
@@ -1185,7 +1265,7 @@ PowScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_pow_scalar_local_context`](../ml.lm2#L2384):**
+**Call shape [`allocate_pow_scalar_local_context`](../ml.lm2#L2592):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
@@ -1203,7 +1283,9 @@ Source: [pow_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_prelu_local_context ( rt_function_t * f )
@@ -1215,7 +1297,7 @@ PRelu
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_prelu_local_context`](../ml.lm2#L2390):**
+**Call shape [`allocate_prelu_local_context`](../ml.lm2#L2598):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
@@ -1233,7 +1315,9 @@ Source: [prelu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_r_div_scalar_local_context ( rt_function_t * f )
@@ -1245,7 +1329,7 @@ RDivScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_r_div_scalar_local_context`](../ml.lm2#L2396):**
+**Call shape [`allocate_r_div_scalar_local_context`](../ml.lm2#L2604):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
@@ -1263,7 +1347,9 @@ Source: [r_div_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_r_pow_scalar_local_context ( rt_function_t * f )
@@ -1275,7 +1361,7 @@ RPowScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_r_pow_scalar_local_context`](../ml.lm2#L2402):**
+**Call shape [`allocate_r_pow_scalar_local_context`](../ml.lm2#L2610):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
@@ -1293,7 +1379,9 @@ Source: [r_pow_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_r_sub_scalar_local_context ( rt_function_t * f )
@@ -1305,7 +1393,7 @@ RSubScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_r_sub_scalar_local_context`](../ml.lm2#L2408):**
+**Call shape [`allocate_r_sub_scalar_local_context`](../ml.lm2#L2616):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
@@ -1323,7 +1411,9 @@ Source: [r_sub_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_relu_local_context ( rt_function_t * f )
@@ -1335,7 +1425,7 @@ Relu
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_relu_local_context`](../ml.lm2#L2414):**
+**Call shape [`allocate_relu_local_context`](../ml.lm2#L2622):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
@@ -1353,7 +1443,9 @@ Source: [relu.c:40](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_reshape_local_context ( rt_function_t * f )
@@ -1365,7 +1457,7 @@ Reshape
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_reshape_local_context`](../ml.lm2#L2420):**
+**Call shape [`allocate_reshape_local_context`](../ml.lm2#L2628):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
@@ -1383,7 +1475,9 @@ Source: [reshape.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_round_local_context ( rt_function_t * f )
@@ -1395,7 +1489,7 @@ Round
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_round_local_context`](../ml.lm2#L2426):**
+**Call shape [`allocate_round_local_context`](../ml.lm2#L2634):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
@@ -1413,7 +1507,9 @@ Source: [round.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_selu_local_context ( rt_function_t * f )
@@ -1423,7 +1519,7 @@ Allocate SELU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_selu_local_context`](../ml.lm2#L2432):**
+**Call shape [`allocate_selu_local_context`](../ml.lm2#L2640):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
@@ -1441,7 +1537,9 @@ Source: [functions.h:669](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_shift_local_context ( rt_function_t * f )
@@ -1453,7 +1551,7 @@ Shift
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_shift_local_context`](../ml.lm2#L2438):**
+**Call shape [`allocate_shift_local_context`](../ml.lm2#L2646):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
@@ -1471,7 +1569,9 @@ Source: [shift.c:44](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_sigmoid_local_context ( rt_function_t * f )
@@ -1487,7 +1587,7 @@ Sigmoid
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_sigmoid_local_context`](../ml.lm2#L2444):**
+**Call shape [`allocate_sigmoid_local_context`](../ml.lm2#L2652):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
@@ -1505,7 +1605,9 @@ Source: [sigmoid.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_sign_local_context ( rt_function_t * f )
@@ -1517,7 +1619,7 @@ Sign
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_sign_local_context`](../ml.lm2#L2450):**
+**Call shape [`allocate_sign_local_context`](../ml.lm2#L2658):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
@@ -1535,7 +1637,9 @@ Source: [sign.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_slice_local_context ( rt_function_t * f )
@@ -1547,7 +1651,7 @@ Slice
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_slice_local_context`](../ml.lm2#L2456):**
+**Call shape [`allocate_slice_local_context`](../ml.lm2#L2664):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
@@ -1565,7 +1669,9 @@ Source: [slice.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_softmax_local_context ( rt_function_t * f )
@@ -1575,7 +1681,7 @@ Allocate Softmax local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_softmax_local_context`](../ml.lm2#L2462):**
+**Call shape [`allocate_softmax_local_context`](../ml.lm2#L2670):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
@@ -1593,7 +1699,9 @@ Source: [functions.h:611](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_split_local_context ( rt_function_t * f )
@@ -1605,7 +1713,7 @@ Split
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_split_local_context`](../ml.lm2#L2468):**
+**Call shape [`allocate_split_local_context`](../ml.lm2#L2676):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
@@ -1623,7 +1731,9 @@ Source: [split.c:39](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_stack_local_context ( rt_function_t * f )
@@ -1635,7 +1745,7 @@ Stack
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_stack_local_context`](../ml.lm2#L2474):**
+**Call shape [`allocate_stack_local_context`](../ml.lm2#L2682):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
@@ -1653,7 +1763,9 @@ Source: [stack.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_sub2_local_context ( rt_function_t * f )
@@ -1665,7 +1777,7 @@ Sub2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_sub2_local_context`](../ml.lm2#L2480):**
+**Call shape [`allocate_sub2_local_context`](../ml.lm2#L2688):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
@@ -1683,7 +1795,9 @@ Source: [sub2.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_sum_local_context ( rt_function_t * f )
@@ -1695,7 +1809,7 @@ Sum
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_sum_local_context`](../ml.lm2#L2486):**
+**Call shape [`allocate_sum_local_context`](../ml.lm2#L2694):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
@@ -1713,7 +1827,9 @@ Source: [sum.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_sum_pooling_local_context ( rt_function_t * f )
@@ -1723,7 +1839,7 @@ Allocate SumPooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_sum_pooling_local_context`](../ml.lm2#L2492):**
+**Call shape [`allocate_sum_pooling_local_context`](../ml.lm2#L2700):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
@@ -1741,7 +1857,9 @@ Source: [functions.h:453](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_swish_local_context ( rt_function_t * f )
@@ -1753,7 +1871,7 @@ Swish
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_swish_local_context`](../ml.lm2#L2498):**
+**Call shape [`allocate_swish_local_context`](../ml.lm2#L2706):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
@@ -1771,7 +1889,9 @@ Source: [swish.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_tanh_local_context ( rt_function_t * f )
@@ -1783,7 +1903,7 @@ Tanh
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_tanh_local_context`](../ml.lm2#L2504):**
+**Call shape [`allocate_tanh_local_context`](../ml.lm2#L2712):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
@@ -1801,7 +1921,9 @@ Source: [tanh.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_transpose_local_context ( rt_function_t * f )
@@ -1813,7 +1935,7 @@ Transpose
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_transpose_local_context`](../ml.lm2#L2510):**
+**Call shape [`allocate_transpose_local_context`](../ml.lm2#L2718):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
@@ -1831,7 +1953,9 @@ Source: [transpose.c:40](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_unpooling_local_context ( rt_function_t * f )
@@ -1841,7 +1965,7 @@ Allocate Unpooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`allocate_unpooling_local_context`](../ml.lm2#L2516):**
+**Call shape [`allocate_unpooling_local_context`](../ml.lm2#L2724):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
@@ -1859,7 +1983,9 @@ Source: [functions.h:473](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_abs ( rt_function_t * f )
@@ -1869,7 +1995,7 @@ Exec Abs
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_abs`](../ml.lm2#L2522):**
+**Call shape [`exec_abs`](../ml.lm2#L2730):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_abs(input_f)
@@ -1887,7 +2013,9 @@ Source: [functions.h:2226](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_add2 ( rt_function_t * f )
@@ -1897,7 +2025,7 @@ Exec Add2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_add2`](../ml.lm2#L2528):**
+**Call shape [`exec_add2`](../ml.lm2#L2736):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_add2(input_f)
@@ -1915,7 +2043,9 @@ Source: [functions.h:1420](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_add_scalar ( rt_function_t * f )
@@ -1925,7 +2055,7 @@ Exec AddScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_add_scalar`](../ml.lm2#L2534):**
+**Call shape [`exec_add_scalar`](../ml.lm2#L2742):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
@@ -1943,7 +2073,9 @@ Source: [functions.h:1561](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_affine ( rt_function_t * f )
@@ -1953,7 +2085,7 @@ Exec Affine
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_affine`](../ml.lm2#L2540):**
+**Call shape [`exec_affine`](../ml.lm2#L2748):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_affine(input_f)
@@ -1971,7 +2103,9 @@ Source: [functions.h:112](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_average_pooling ( rt_function_t * f )
@@ -1981,7 +2115,7 @@ Exec AveragePooling
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_average_pooling`](../ml.lm2#L2546):**
+**Call shape [`exec_average_pooling`](../ml.lm2#L2754):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
@@ -1999,7 +2133,9 @@ Source: [functions.h:422](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_batch_matmul ( rt_function_t * f )
@@ -2009,7 +2145,7 @@ Exec BatchMatmul
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_batch_matmul`](../ml.lm2#L2552):**
+**Call shape [`exec_batch_matmul`](../ml.lm2#L2760):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
@@ -2027,7 +2163,9 @@ Source: [functions.h:2285](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_batch_normalization ( rt_function_t * f )
@@ -2037,7 +2175,7 @@ Exec BatchNormalization
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_batch_normalization`](../ml.lm2#L2558):**
+**Call shape [`exec_batch_normalization`](../ml.lm2#L2766):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
@@ -2055,7 +2193,9 @@ Source: [functions.h:931](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_binary_connect_affine ( rt_function_t * f )
@@ -2065,7 +2205,7 @@ Exec BinaryConnectAffine
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_binary_connect_affine`](../ml.lm2#L2564):**
+**Call shape [`exec_binary_connect_affine`](../ml.lm2#L2772):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
@@ -2083,7 +2223,9 @@ Source: [functions.h:3973](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_binary_connect_convolution ( rt_function_t * f )
@@ -2093,7 +2235,7 @@ Exec BinaryConnectConvolution
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_binary_connect_convolution`](../ml.lm2#L2570):**
+**Call shape [`exec_binary_connect_convolution`](../ml.lm2#L2778):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
@@ -2111,7 +2253,9 @@ Source: [functions.h:3999](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_binary_sigmoid ( rt_function_t * f )
@@ -2121,7 +2265,7 @@ Exec BinarySigmoid
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_binary_sigmoid`](../ml.lm2#L2576):**
+**Call shape [`exec_binary_sigmoid`](../ml.lm2#L2784):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
@@ -2139,7 +2283,9 @@ Source: [functions.h:3939](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_binary_tanh ( rt_function_t * f )
@@ -2149,7 +2295,7 @@ Exec BinaryTanh
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_binary_tanh`](../ml.lm2#L2582):**
+**Call shape [`exec_binary_tanh`](../ml.lm2#L2790):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
@@ -2167,7 +2313,9 @@ Source: [functions.h:3952](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_binary_weight_affine ( rt_function_t * f )
@@ -2177,7 +2325,7 @@ Exec BinaryWeightAffine
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_binary_weight_affine`](../ml.lm2#L2588):**
+**Call shape [`exec_binary_weight_affine`](../ml.lm2#L2796):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
@@ -2195,7 +2343,9 @@ Source: [functions.h:4020](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_binary_weight_convolution ( rt_function_t * f )
@@ -2205,7 +2355,7 @@ Exec BinaryWeightConvolution
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_binary_weight_convolution`](../ml.lm2#L2594):**
+**Call shape [`exec_binary_weight_convolution`](../ml.lm2#L2802):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
@@ -2223,7 +2373,9 @@ Source: [functions.h:4046](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_celu ( rt_function_t * f )
@@ -2237,7 +2389,7 @@ Definition 2.1. CReLU activation, denoted by ρc : R →R2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_celu`](../ml.lm2#L2600):**
+**Call shape [`exec_celu`](../ml.lm2#L2808):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
@@ -2255,7 +2407,9 @@ Source: [celu.c:88](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_concatenate ( rt_function_t * f )
@@ -2265,7 +2419,7 @@ Exec Concatenate
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_concatenate`](../ml.lm2#L2606):**
+**Call shape [`exec_concatenate`](../ml.lm2#L2814):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_concatenate(input_f)
@@ -2283,7 +2437,9 @@ Source: [functions.h:2518](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_convolution ( rt_function_t * f )
@@ -2293,7 +2449,7 @@ Exec Convolution
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_convolution`](../ml.lm2#L2612):**
+**Call shape [`exec_convolution`](../ml.lm2#L2820):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_convolution(input_f)
@@ -2311,7 +2467,9 @@ Source: [functions.h:210](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_crelu ( rt_function_t * f )
@@ -2325,7 +2483,7 @@ Definition 2.1. CReLU activation, denoted by ρc : R →R2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_crelu`](../ml.lm2#L2618):**
+**Call shape [`exec_crelu`](../ml.lm2#L2826):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
@@ -2343,7 +2501,9 @@ Source: [crelu.c:89](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_deconvolution ( rt_function_t * f )
@@ -2353,7 +2513,7 @@ Exec Deconvolution
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_deconvolution`](../ml.lm2#L2624):**
+**Call shape [`exec_deconvolution`](../ml.lm2#L2832):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
@@ -2371,7 +2531,9 @@ Source: [functions.h:309](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_depthwise_convolution ( rt_function_t * f )
@@ -2381,7 +2543,7 @@ Exec DepthwiseConvolution
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_depthwise_convolution`](../ml.lm2#L2630):**
+**Call shape [`exec_depthwise_convolution`](../ml.lm2#L2838):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
@@ -2399,7 +2561,9 @@ Source: [functions.h:284](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_div2 ( rt_function_t * f )
@@ -2409,7 +2573,7 @@ Exec Div2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_div2`](../ml.lm2#L2636):**
+**Call shape [`exec_div2`](../ml.lm2#L2844):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_div2(input_f)
@@ -2427,7 +2591,9 @@ Source: [functions.h:1522](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_dropout ( rt_function_t * f )
@@ -2437,7 +2603,7 @@ Exec Dropout
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_dropout`](../ml.lm2#L2642):**
+**Call shape [`exec_dropout`](../ml.lm2#L2850):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_dropout(input_f)
@@ -2455,7 +2621,9 @@ Source: [functions.h:3353](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_elu ( rt_function_t * f )
@@ -2465,7 +2633,7 @@ Exec ELU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_elu`](../ml.lm2#L2648):**
+**Call shape [`exec_elu`](../ml.lm2#L2856):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_elu(input_f)
@@ -2483,7 +2651,9 @@ Source: [functions.h:655](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_exp ( rt_function_t * f )
@@ -2493,7 +2663,7 @@ Exec Exp
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_exp`](../ml.lm2#L2654):**
+**Call shape [`exec_exp`](../ml.lm2#L2862):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_exp(input_f)
@@ -2511,7 +2681,9 @@ Source: [functions.h:2239](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_flip ( rt_function_t * f )
@@ -2521,7 +2693,7 @@ Exec Flip
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_flip`](../ml.lm2#L2660):**
+**Call shape [`exec_flip`](../ml.lm2#L2868):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_flip(input_f)
@@ -2539,7 +2711,9 @@ Source: [functions.h:2720](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_identity ( rt_function_t * f )
@@ -2549,7 +2723,7 @@ Exec Identity
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_identity`](../ml.lm2#L2666):**
+**Call shape [`exec_identity`](../ml.lm2#L2874):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_identity(input_f)
@@ -2567,7 +2741,9 @@ Source: [functions.h:2265](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_leaky_relu ( rt_function_t * f )
@@ -2577,7 +2753,7 @@ Exec LeakyReLU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_leaky_relu`](../ml.lm2#L2672):**
+**Call shape [`exec_leaky_relu`](../ml.lm2#L2880):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
@@ -2595,7 +2771,9 @@ Source: [functions.h:598](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_log ( rt_function_t * f )
@@ -2605,7 +2783,7 @@ Exec Log
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_log`](../ml.lm2#L2678):**
+**Call shape [`exec_log`](../ml.lm2#L2886):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_log(input_f)
@@ -2623,7 +2801,9 @@ Source: [functions.h:2252](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_matrix_diag ( rt_function_t * f )
@@ -2633,7 +2813,7 @@ Exec MatrixDiag
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_matrix_diag`](../ml.lm2#L2684):**
+**Call shape [`exec_matrix_diag`](../ml.lm2#L2892):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
@@ -2651,7 +2831,9 @@ Source: [functions.h:2822](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_matrix_diag_part ( rt_function_t * f )
@@ -2661,7 +2843,7 @@ Exec MatrixDiagPart
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_matrix_diag_part`](../ml.lm2#L2690):**
+**Call shape [`exec_matrix_diag_part`](../ml.lm2#L2898):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
@@ -2679,7 +2861,9 @@ Source: [functions.h:2835](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_max_pooling ( rt_function_t * f )
@@ -2689,7 +2873,7 @@ Exec MaxPooling
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_max_pooling`](../ml.lm2#L2696):**
+**Call shape [`exec_max_pooling`](../ml.lm2#L2904):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
@@ -2707,7 +2891,9 @@ Source: [functions.h:398](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_maximum2 ( rt_function_t * f )
@@ -2717,7 +2903,7 @@ Exec Maximum2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_maximum2`](../ml.lm2#L2702):**
+**Call shape [`exec_maximum2`](../ml.lm2#L2910):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_maximum2(input_f)
@@ -2735,7 +2921,9 @@ Source: [functions.h:1709](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_maximum_scalar ( rt_function_t * f )
@@ -2745,7 +2933,7 @@ Exec MaximumScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_maximum_scalar`](../ml.lm2#L2708):**
+**Call shape [`exec_maximum_scalar`](../ml.lm2#L2916):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
@@ -2763,7 +2951,9 @@ Source: [functions.h:1747](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_mean_subtraction ( rt_function_t * f )
@@ -2776,7 +2966,7 @@ we do not update running mean any more.
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_mean_subtraction`](../ml.lm2#L2714):**
+**Call shape [`exec_mean_subtraction`](../ml.lm2#L2922):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
@@ -2794,7 +2984,9 @@ Source: [mean_subtraction.c:58](https://github.com/sony/nnabla-c-runtime/blob/8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_minimum2 ( rt_function_t * f )
@@ -2804,7 +2996,7 @@ Exec Minimum2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_minimum2`](../ml.lm2#L2720):**
+**Call shape [`exec_minimum2`](../ml.lm2#L2928):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_minimum2(input_f)
@@ -2822,7 +3014,9 @@ Source: [functions.h:1696](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_minimum_scalar ( rt_function_t * f )
@@ -2832,7 +3026,7 @@ Exec MinimumScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_minimum_scalar`](../ml.lm2#L2726):**
+**Call shape [`exec_minimum_scalar`](../ml.lm2#L2934):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
@@ -2850,7 +3044,9 @@ Source: [functions.h:1728](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_mul2 ( rt_function_t * f )
@@ -2860,7 +3056,7 @@ Exec Mul2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_mul2`](../ml.lm2#L2732):**
+**Call shape [`exec_mul2`](../ml.lm2#L2940):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_mul2(input_f)
@@ -2878,7 +3074,9 @@ Source: [functions.h:1490](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_mul_scalar ( rt_function_t * f )
@@ -2888,7 +3086,7 @@ Exec MulScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_mul_scalar`](../ml.lm2#L2738):**
+**Call shape [`exec_mul_scalar`](../ml.lm2#L2946):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
@@ -2906,7 +3104,9 @@ Source: [functions.h:1581](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_pad ( rt_function_t * f )
@@ -2916,7 +3116,7 @@ Exec Pad
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_pad`](../ml.lm2#L2744):**
+**Call shape [`exec_pad`](../ml.lm2#L2952):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_pad(input_f)
@@ -2934,7 +3134,9 @@ Source: [functions.h:2606](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_pow2 ( rt_function_t * f )
@@ -2944,7 +3146,7 @@ Exec Pow2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_pow2`](../ml.lm2#L2750):**
+**Call shape [`exec_pow2`](../ml.lm2#L2958):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_pow2(input_f)
@@ -2962,7 +3164,9 @@ Source: [functions.h:1541](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_pow_scalar ( rt_function_t * f )
@@ -2972,7 +3176,7 @@ Exec PowScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_pow_scalar`](../ml.lm2#L2756):**
+**Call shape [`exec_pow_scalar`](../ml.lm2#L2964):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
@@ -2990,7 +3194,9 @@ Source: [functions.h:1601](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_prelu ( rt_function_t * f )
@@ -3000,7 +3206,7 @@ Exec PReLU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_prelu`](../ml.lm2#L2762):**
+**Call shape [`exec_prelu`](../ml.lm2#L2970):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_prelu(input_f)
@@ -3018,7 +3224,9 @@ Source: [functions.h:733](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_r_div_scalar ( rt_function_t * f )
@@ -3028,7 +3236,7 @@ Exec RDivScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_r_div_scalar`](../ml.lm2#L2768):**
+**Call shape [`exec_r_div_scalar`](../ml.lm2#L2976):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
@@ -3046,7 +3254,9 @@ Source: [functions.h:1639](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_r_pow_scalar ( rt_function_t * f )
@@ -3056,7 +3266,7 @@ Exec RPowScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_r_pow_scalar`](../ml.lm2#L2774):**
+**Call shape [`exec_r_pow_scalar`](../ml.lm2#L2982):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
@@ -3074,7 +3284,9 @@ Source: [functions.h:1658](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_r_sub_scalar ( rt_function_t * f )
@@ -3084,7 +3296,7 @@ Exec RSubScalar
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_r_sub_scalar`](../ml.lm2#L2780):**
+**Call shape [`exec_r_sub_scalar`](../ml.lm2#L2988):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
@@ -3102,7 +3314,9 @@ Source: [functions.h:1620](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_relu ( rt_function_t * f )
@@ -3112,7 +3326,7 @@ Exec ReLU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_relu`](../ml.lm2#L2786):**
+**Call shape [`exec_relu`](../ml.lm2#L2994):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_relu(input_f)
@@ -3130,7 +3344,9 @@ Source: [functions.h:578](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_reshape ( rt_function_t * f )
@@ -3140,7 +3356,7 @@ Exec Reshape
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_reshape`](../ml.lm2#L2792):**
+**Call shape [`exec_reshape`](../ml.lm2#L3000):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_reshape(input_f)
@@ -3158,7 +3374,9 @@ Source: [functions.h:2789](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_round ( rt_function_t * f )
@@ -3168,7 +3386,7 @@ Exec Round
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_round`](../ml.lm2#L2798):**
+**Call shape [`exec_round`](../ml.lm2#L3006):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_round(input_f)
@@ -3186,7 +3404,9 @@ Source: [functions.h:2298](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_selu ( rt_function_t * f )
@@ -3196,7 +3416,7 @@ Exec SELU
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_selu`](../ml.lm2#L2804):**
+**Call shape [`exec_selu`](../ml.lm2#L3012):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_selu(input_f)
@@ -3214,7 +3434,9 @@ Source: [functions.h:675](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_shift ( rt_function_t * f )
@@ -3224,7 +3446,7 @@ Exec Shift
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_shift`](../ml.lm2#L2810):**
+**Call shape [`exec_shift`](../ml.lm2#L3018):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_shift(input_f)
@@ -3242,7 +3464,9 @@ Source: [functions.h:2747](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_sigmoid ( rt_function_t * f )
@@ -3252,7 +3476,7 @@ Exec Sigmoid
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_sigmoid`](../ml.lm2#L2816):**
+**Call shape [`exec_sigmoid`](../ml.lm2#L3024):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
@@ -3270,7 +3494,9 @@ Source: [functions.h:533](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_sign ( rt_function_t * f )
@@ -3280,7 +3506,7 @@ Exec Sign
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_sign`](../ml.lm2#L2822):**
+**Call shape [`exec_sign`](../ml.lm2#L3030):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_sign(input_f)
@@ -3298,7 +3524,9 @@ Source: [functions.h:1683](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_slice ( rt_function_t * f )
@@ -3308,7 +3536,7 @@ Exec Slice
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_slice`](../ml.lm2#L2828):**
+**Call shape [`exec_slice`](../ml.lm2#L3036):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_slice(input_f)
@@ -3326,7 +3554,9 @@ Source: [functions.h:2577](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_softmax ( rt_function_t * f )
@@ -3336,7 +3566,7 @@ Exec Softmax
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_softmax`](../ml.lm2#L2834):**
+**Call shape [`exec_softmax`](../ml.lm2#L3042):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_softmax(input_f)
@@ -3354,7 +3584,9 @@ Source: [functions.h:617](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_split ( rt_function_t * f )
@@ -3364,7 +3596,7 @@ Exec Split
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_split`](../ml.lm2#L2840):**
+**Call shape [`exec_split`](../ml.lm2#L3048):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_split(input_f)
@@ -3382,7 +3614,9 @@ Source: [functions.h:2537](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_stack ( rt_function_t * f )
@@ -3392,7 +3626,7 @@ Exec Stack
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_stack`](../ml.lm2#L2846):**
+**Call shape [`exec_stack`](../ml.lm2#L3054):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_stack(input_f)
@@ -3410,7 +3644,9 @@ Source: [functions.h:2556](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_sub2 ( rt_function_t * f )
@@ -3420,7 +3656,7 @@ Exec Sub2
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_sub2`](../ml.lm2#L2852):**
+**Call shape [`exec_sub2`](../ml.lm2#L3060):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_sub2(input_f)
@@ -3438,7 +3674,9 @@ Source: [functions.h:1471](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_sum ( rt_function_t * f )
@@ -3448,7 +3686,7 @@ Exec Sum
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_sum`](../ml.lm2#L2858):**
+**Call shape [`exec_sum`](../ml.lm2#L3066):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_sum(input_f)
@@ -3466,7 +3704,9 @@ Source: [functions.h:1222](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_sum_pooling ( rt_function_t * f )
@@ -3476,7 +3716,7 @@ Exec SumPooling
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_sum_pooling`](../ml.lm2#L2864):**
+**Call shape [`exec_sum_pooling`](../ml.lm2#L3072):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
@@ -3494,7 +3734,9 @@ Source: [functions.h:459](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_swish ( rt_function_t * f )
@@ -3504,7 +3746,7 @@ Exec Swish
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_swish`](../ml.lm2#L2870):**
+**Call shape [`exec_swish`](../ml.lm2#L3078):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_swish(input_f)
@@ -3522,7 +3764,9 @@ Source: [functions.h:546](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_tanh ( rt_function_t * f )
@@ -3532,7 +3776,7 @@ Exec Tanh
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_tanh`](../ml.lm2#L2876):**
+**Call shape [`exec_tanh`](../ml.lm2#L3084):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_tanh(input_f)
@@ -3550,7 +3794,9 @@ Source: [functions.h:559](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_transpose ( rt_function_t * f )
@@ -3560,7 +3806,7 @@ Exec Transpose
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_transpose`](../ml.lm2#L2882):**
+**Call shape [`exec_transpose`](../ml.lm2#L3090):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_transpose(input_f)
@@ -3578,7 +3824,9 @@ Source: [functions.h:2625](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_unpooling ( rt_function_t * f )
@@ -3588,7 +3836,7 @@ Exec Unpooling
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`exec_unpooling`](../ml.lm2#L2888):**
+**Call shape [`exec_unpooling`](../ml.lm2#L3096):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_unpooling(input_f)
@@ -3606,7 +3854,9 @@ Source: [functions.h:479](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_abs_local_context ( rt_function_t * f )
@@ -3616,7 +3866,7 @@ Free Abs local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_abs_local_context`](../ml.lm2#L2894):**
+**Call shape [`free_abs_local_context`](../ml.lm2#L3102):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
@@ -3634,7 +3884,9 @@ Source: [functions.h:2223](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_add2_local_context ( rt_function_t * f )
@@ -3644,7 +3896,7 @@ Free Add2 local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_add2_local_context`](../ml.lm2#L2900):**
+**Call shape [`free_add2_local_context`](../ml.lm2#L3108):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
@@ -3662,7 +3914,9 @@ Source: [functions.h:1417](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_add_scalar_local_context ( rt_function_t * f )
@@ -3672,7 +3926,7 @@ Free AddScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_add_scalar_local_context`](../ml.lm2#L2906):**
+**Call shape [`free_add_scalar_local_context`](../ml.lm2#L3114):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
@@ -3690,7 +3944,9 @@ Source: [functions.h:1558](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_affine_local_context ( rt_function_t * f )
@@ -3700,7 +3956,7 @@ Free Affine local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_affine_local_context`](../ml.lm2#L2912):**
+**Call shape [`free_affine_local_context`](../ml.lm2#L3120):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
@@ -3718,7 +3974,9 @@ Source: [functions.h:109](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_average_pooling_local_context ( rt_function_t * f )
@@ -3728,7 +3986,7 @@ Free AveragePooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_average_pooling_local_context`](../ml.lm2#L2918):**
+**Call shape [`free_average_pooling_local_context`](../ml.lm2#L3126):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
@@ -3746,7 +4004,9 @@ Source: [functions.h:419](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_batch_matmul_local_context ( rt_function_t * f )
@@ -3756,7 +4016,7 @@ Free BatchMatmul local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_batch_matmul_local_context`](../ml.lm2#L2924):**
+**Call shape [`free_batch_matmul_local_context`](../ml.lm2#L3132):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
@@ -3774,7 +4034,9 @@ Source: [functions.h:2282](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_batch_normalization_local_context ( rt_function_t * f )
@@ -3784,7 +4046,7 @@ Free BatchNormalization local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_batch_normalization_local_context`](../ml.lm2#L2930):**
+**Call shape [`free_batch_normalization_local_context`](../ml.lm2#L3138):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
@@ -3802,7 +4064,9 @@ Source: [functions.h:928](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_binary_connect_affine_local_context ( rt_function_t * f )
@@ -3812,7 +4076,7 @@ Free BinaryConnectAffine local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_binary_connect_affine_local_context`](../ml.lm2#L2936):**
+**Call shape [`free_binary_connect_affine_local_context`](../ml.lm2#L3144):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
@@ -3830,7 +4094,9 @@ Source: [functions.h:3970](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_binary_connect_convolution_local_context ( rt_function_t * f )
@@ -3840,7 +4106,7 @@ Free BinaryConnectConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_binary_connect_convolution_local_context`](../ml.lm2#L2942):**
+**Call shape [`free_binary_connect_convolution_local_context`](../ml.lm2#L3150):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f)
@@ -3858,7 +4124,9 @@ Source: [functions.h:3995](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_binary_sigmoid_local_context ( rt_function_t * f )
@@ -3868,7 +4136,7 @@ Free BinarySigmoid local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_binary_sigmoid_local_context`](../ml.lm2#L2948):**
+**Call shape [`free_binary_sigmoid_local_context`](../ml.lm2#L3156):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
@@ -3886,7 +4154,9 @@ Source: [functions.h:3936](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_binary_tanh_local_context ( rt_function_t * f )
@@ -3896,7 +4166,7 @@ Free BinaryTanh local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_binary_tanh_local_context`](../ml.lm2#L2954):**
+**Call shape [`free_binary_tanh_local_context`](../ml.lm2#L3162):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
@@ -3914,7 +4184,9 @@ Source: [functions.h:3949](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_binary_weight_affine_local_context ( rt_function_t * f )
@@ -3924,7 +4196,7 @@ Free BinaryWeightAffine local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_binary_weight_affine_local_context`](../ml.lm2#L2960):**
+**Call shape [`free_binary_weight_affine_local_context`](../ml.lm2#L3168):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
@@ -3942,7 +4214,9 @@ Source: [functions.h:4017](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_binary_weight_convolution_local_context ( rt_function_t * f )
@@ -3952,7 +4226,7 @@ Free BinaryWeightConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_binary_weight_convolution_local_context`](../ml.lm2#L2966):**
+**Call shape [`free_binary_weight_convolution_local_context`](../ml.lm2#L3174):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
@@ -3970,7 +4244,9 @@ Source: [functions.h:4042](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_celu_local_context ( rt_function_t * f )
@@ -3980,7 +4256,7 @@ Free CELU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_celu_local_context`](../ml.lm2#L2972):**
+**Call shape [`free_celu_local_context`](../ml.lm2#L3180):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
@@ -3998,7 +4274,9 @@ Source: [functions.h:711](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_concatenate_local_context ( rt_function_t * f )
@@ -4008,7 +4286,7 @@ Free Concatenate local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_concatenate_local_context`](../ml.lm2#L2978):**
+**Call shape [`free_concatenate_local_context`](../ml.lm2#L3186):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
@@ -4026,7 +4304,9 @@ Source: [functions.h:2515](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_convolution_local_context ( rt_function_t * f )
@@ -4036,7 +4316,7 @@ Free Convolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_convolution_local_context`](../ml.lm2#L2984):**
+**Call shape [`free_convolution_local_context`](../ml.lm2#L3192):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
@@ -4054,7 +4334,9 @@ Source: [functions.h:207](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_crelu_local_context ( rt_function_t * f )
@@ -4064,7 +4346,7 @@ Free CReLU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_crelu_local_context`](../ml.lm2#L2990):**
+**Call shape [`free_crelu_local_context`](../ml.lm2#L3198):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
@@ -4082,7 +4364,9 @@ Source: [functions.h:691](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_deconvolution_local_context ( rt_function_t * f )
@@ -4092,7 +4376,7 @@ Free Deconvolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_deconvolution_local_context`](../ml.lm2#L2996):**
+**Call shape [`free_deconvolution_local_context`](../ml.lm2#L3204):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
@@ -4110,7 +4394,9 @@ Source: [functions.h:306](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_depthwise_convolution_local_context ( rt_function_t * f )
@@ -4120,7 +4406,7 @@ Free DepthwiseConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_depthwise_convolution_local_context`](../ml.lm2#L3002):**
+**Call shape [`free_depthwise_convolution_local_context`](../ml.lm2#L3210):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
@@ -4138,7 +4424,9 @@ Source: [functions.h:281](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_div2_local_context ( rt_function_t * f )
@@ -4148,7 +4436,7 @@ Free Div2 local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_div2_local_context`](../ml.lm2#L3008):**
+**Call shape [`free_div2_local_context`](../ml.lm2#L3216):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
@@ -4166,7 +4454,9 @@ Source: [functions.h:1519](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_dropout_local_context ( rt_function_t * f )
@@ -4176,7 +4466,7 @@ Free Dropout local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_dropout_local_context`](../ml.lm2#L3014):**
+**Call shape [`free_dropout_local_context`](../ml.lm2#L3222):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
@@ -4194,7 +4484,9 @@ Source: [functions.h:3350](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_elu_local_context ( rt_function_t * f )
@@ -4204,7 +4496,7 @@ Free ELU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_elu_local_context`](../ml.lm2#L3020):**
+**Call shape [`free_elu_local_context`](../ml.lm2#L3228):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
@@ -4222,7 +4514,9 @@ Source: [functions.h:652](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_exp_local_context ( rt_function_t * f )
@@ -4232,7 +4526,7 @@ Free Exp local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_exp_local_context`](../ml.lm2#L3026):**
+**Call shape [`free_exp_local_context`](../ml.lm2#L3234):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
@@ -4250,7 +4544,9 @@ Source: [functions.h:2236](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_flip_local_context ( rt_function_t * f )
@@ -4260,7 +4556,7 @@ Free Flip local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_flip_local_context`](../ml.lm2#L3032):**
+**Call shape [`free_flip_local_context`](../ml.lm2#L3240):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
@@ -4278,7 +4574,9 @@ Source: [functions.h:2717](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_identity_local_context ( rt_function_t * f )
@@ -4288,7 +4586,7 @@ Free Identity local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_identity_local_context`](../ml.lm2#L3038):**
+**Call shape [`free_identity_local_context`](../ml.lm2#L3246):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
@@ -4306,7 +4604,9 @@ Source: [functions.h:2262](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_leaky_relu_local_context ( rt_function_t * f )
@@ -4316,7 +4616,7 @@ Free LeakyReLU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_leaky_relu_local_context`](../ml.lm2#L3044):**
+**Call shape [`free_leaky_relu_local_context`](../ml.lm2#L3252):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
@@ -4334,7 +4634,9 @@ Source: [functions.h:595](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_log_local_context ( rt_function_t * f )
@@ -4344,7 +4646,7 @@ Free Log local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_log_local_context`](../ml.lm2#L3050):**
+**Call shape [`free_log_local_context`](../ml.lm2#L3258):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_log_local_context(input_f)
@@ -4362,7 +4664,9 @@ Source: [functions.h:2249](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_matrix_diag_local_context ( rt_function_t * f )
@@ -4372,7 +4676,7 @@ Free MatrixDiag local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_matrix_diag_local_context`](../ml.lm2#L3056):**
+**Call shape [`free_matrix_diag_local_context`](../ml.lm2#L3264):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
@@ -4390,7 +4694,9 @@ Source: [functions.h:2819](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_matrix_diag_part_local_context ( rt_function_t * f )
@@ -4400,7 +4706,7 @@ Free MatrixDiagPart local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_matrix_diag_part_local_context`](../ml.lm2#L3062):**
+**Call shape [`free_matrix_diag_part_local_context`](../ml.lm2#L3270):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
@@ -4418,7 +4724,9 @@ Source: [functions.h:2832](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_max_pooling_local_context ( rt_function_t * f )
@@ -4428,7 +4736,7 @@ Free MaxPooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_max_pooling_local_context`](../ml.lm2#L3068):**
+**Call shape [`free_max_pooling_local_context`](../ml.lm2#L3276):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
@@ -4446,7 +4754,9 @@ Source: [functions.h:395](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_maximum2_local_context ( rt_function_t * f )
@@ -4456,7 +4766,7 @@ Free Maximum2 local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_maximum2_local_context`](../ml.lm2#L3074):**
+**Call shape [`free_maximum2_local_context`](../ml.lm2#L3282):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
@@ -4474,7 +4784,9 @@ Source: [functions.h:1706](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_maximum_scalar_local_context ( rt_function_t * f )
@@ -4484,7 +4796,7 @@ Free MaximumScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_maximum_scalar_local_context`](../ml.lm2#L3080):**
+**Call shape [`free_maximum_scalar_local_context`](../ml.lm2#L3288):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
@@ -4502,7 +4814,9 @@ Source: [functions.h:1744](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_mean_subtraction_local_context ( rt_function_t * f )
@@ -4512,7 +4826,7 @@ Free MeanSubtraction local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_mean_subtraction_local_context`](../ml.lm2#L3086):**
+**Call shape [`free_mean_subtraction_local_context`](../ml.lm2#L3294):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
@@ -4530,7 +4844,9 @@ Source: [functions.h:1160](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_minimum2_local_context ( rt_function_t * f )
@@ -4540,7 +4856,7 @@ Free Minimum2 local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_minimum2_local_context`](../ml.lm2#L3092):**
+**Call shape [`free_minimum2_local_context`](../ml.lm2#L3300):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
@@ -4558,7 +4874,9 @@ Source: [functions.h:1693](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_minimum_scalar_local_context ( rt_function_t * f )
@@ -4568,7 +4886,7 @@ Free MinimumScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_minimum_scalar_local_context`](../ml.lm2#L3098):**
+**Call shape [`free_minimum_scalar_local_context`](../ml.lm2#L3306):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
@@ -4586,7 +4904,9 @@ Source: [functions.h:1725](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_mul2_local_context ( rt_function_t * f )
@@ -4596,7 +4916,7 @@ Free Mul2 local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_mul2_local_context`](../ml.lm2#L3104):**
+**Call shape [`free_mul2_local_context`](../ml.lm2#L3312):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
@@ -4614,7 +4934,9 @@ Source: [functions.h:1487](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_mul_scalar_local_context ( rt_function_t * f )
@@ -4624,7 +4946,7 @@ Free MulScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_mul_scalar_local_context`](../ml.lm2#L3110):**
+**Call shape [`free_mul_scalar_local_context`](../ml.lm2#L3318):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
@@ -4642,7 +4964,9 @@ Source: [functions.h:1578](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_pad_local_context ( rt_function_t * f )
@@ -4652,7 +4976,7 @@ Free Pad local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_pad_local_context`](../ml.lm2#L3116):**
+**Call shape [`free_pad_local_context`](../ml.lm2#L3324):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
@@ -4670,7 +4994,9 @@ Source: [functions.h:2603](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_pow2_local_context ( rt_function_t * f )
@@ -4680,7 +5006,7 @@ Free Pow2 local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_pow2_local_context`](../ml.lm2#L3122):**
+**Call shape [`free_pow2_local_context`](../ml.lm2#L3330):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
@@ -4698,7 +5024,9 @@ Source: [functions.h:1538](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_pow_scalar_local_context ( rt_function_t * f )
@@ -4708,7 +5036,7 @@ Free PowScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_pow_scalar_local_context`](../ml.lm2#L3128):**
+**Call shape [`free_pow_scalar_local_context`](../ml.lm2#L3336):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
@@ -4726,7 +5054,9 @@ Source: [functions.h:1598](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_prelu_local_context ( rt_function_t * f )
@@ -4736,7 +5066,7 @@ Free PReLU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_prelu_local_context`](../ml.lm2#L3134):**
+**Call shape [`free_prelu_local_context`](../ml.lm2#L3342):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
@@ -4754,7 +5084,9 @@ Source: [functions.h:730](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_r_div_scalar_local_context ( rt_function_t * f )
@@ -4764,7 +5096,7 @@ Free RDivScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_r_div_scalar_local_context`](../ml.lm2#L3140):**
+**Call shape [`free_r_div_scalar_local_context`](../ml.lm2#L3348):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
@@ -4782,7 +5114,9 @@ Source: [functions.h:1636](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_r_pow_scalar_local_context ( rt_function_t * f )
@@ -4792,7 +5126,7 @@ Free RPowScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_r_pow_scalar_local_context`](../ml.lm2#L3146):**
+**Call shape [`free_r_pow_scalar_local_context`](../ml.lm2#L3354):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
@@ -4810,7 +5144,9 @@ Source: [functions.h:1655](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_r_sub_scalar_local_context ( rt_function_t * f )
@@ -4820,7 +5156,7 @@ Free RSubScalar local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_r_sub_scalar_local_context`](../ml.lm2#L3152):**
+**Call shape [`free_r_sub_scalar_local_context`](../ml.lm2#L3360):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
@@ -4838,7 +5174,9 @@ Source: [functions.h:1617](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_relu_local_context ( rt_function_t * f )
@@ -4848,7 +5186,7 @@ Free ReLU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_relu_local_context`](../ml.lm2#L3158):**
+**Call shape [`free_relu_local_context`](../ml.lm2#L3366):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
@@ -4866,7 +5204,9 @@ Source: [functions.h:575](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_reshape_local_context ( rt_function_t * f )
@@ -4876,7 +5216,7 @@ Free Reshape local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_reshape_local_context`](../ml.lm2#L3164):**
+**Call shape [`free_reshape_local_context`](../ml.lm2#L3372):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
@@ -4894,7 +5234,9 @@ Source: [functions.h:2786](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_round_local_context ( rt_function_t * f )
@@ -4904,7 +5246,7 @@ Free Round local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_round_local_context`](../ml.lm2#L3170):**
+**Call shape [`free_round_local_context`](../ml.lm2#L3378):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_round_local_context(input_f)
@@ -4922,7 +5264,9 @@ Source: [functions.h:2295](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_selu_local_context ( rt_function_t * f )
@@ -4932,7 +5276,7 @@ Free SELU local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_selu_local_context`](../ml.lm2#L3176):**
+**Call shape [`free_selu_local_context`](../ml.lm2#L3384):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
@@ -4950,7 +5294,9 @@ Source: [functions.h:672](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_shift_local_context ( rt_function_t * f )
@@ -4960,7 +5306,7 @@ Free Shift local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_shift_local_context`](../ml.lm2#L3182):**
+**Call shape [`free_shift_local_context`](../ml.lm2#L3390):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
@@ -4978,7 +5324,9 @@ Source: [functions.h:2744](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_sigmoid_local_context ( rt_function_t * f )
@@ -4988,7 +5336,7 @@ Free Sigmoid local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_sigmoid_local_context`](../ml.lm2#L3188):**
+**Call shape [`free_sigmoid_local_context`](../ml.lm2#L3396):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
@@ -5006,7 +5354,9 @@ Source: [functions.h:530](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_sign_local_context ( rt_function_t * f )
@@ -5016,7 +5366,7 @@ Free Sign local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_sign_local_context`](../ml.lm2#L3194):**
+**Call shape [`free_sign_local_context`](../ml.lm2#L3402):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
@@ -5034,7 +5384,9 @@ Source: [functions.h:1680](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_slice_local_context ( rt_function_t * f )
@@ -5044,7 +5396,7 @@ Free Slice local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_slice_local_context`](../ml.lm2#L3200):**
+**Call shape [`free_slice_local_context`](../ml.lm2#L3408):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
@@ -5062,7 +5414,9 @@ Source: [functions.h:2574](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_softmax_local_context ( rt_function_t * f )
@@ -5072,7 +5426,7 @@ Free Softmax local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_softmax_local_context`](../ml.lm2#L3206):**
+**Call shape [`free_softmax_local_context`](../ml.lm2#L3414):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
@@ -5090,7 +5444,9 @@ Source: [functions.h:614](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_split_local_context ( rt_function_t * f )
@@ -5100,7 +5456,7 @@ Free Split local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_split_local_context`](../ml.lm2#L3212):**
+**Call shape [`free_split_local_context`](../ml.lm2#L3420):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_split_local_context(input_f)
@@ -5118,7 +5474,9 @@ Source: [functions.h:2534](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_stack_local_context ( rt_function_t * f )
@@ -5128,7 +5486,7 @@ Free Stack local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_stack_local_context`](../ml.lm2#L3218):**
+**Call shape [`free_stack_local_context`](../ml.lm2#L3426):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
@@ -5146,7 +5504,9 @@ Source: [functions.h:2553](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_sub2_local_context ( rt_function_t * f )
@@ -5156,7 +5516,7 @@ Free Sub2 local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_sub2_local_context`](../ml.lm2#L3224):**
+**Call shape [`free_sub2_local_context`](../ml.lm2#L3432):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
@@ -5174,7 +5534,9 @@ Source: [functions.h:1468](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_sum_local_context ( rt_function_t * f )
@@ -5184,7 +5546,7 @@ Free Sum local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_sum_local_context`](../ml.lm2#L3230):**
+**Call shape [`free_sum_local_context`](../ml.lm2#L3438):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
@@ -5202,7 +5564,9 @@ Source: [functions.h:1219](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_sum_pooling_local_context ( rt_function_t * f )
@@ -5212,7 +5576,7 @@ Free SumPooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_sum_pooling_local_context`](../ml.lm2#L3236):**
+**Call shape [`free_sum_pooling_local_context`](../ml.lm2#L3444):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
@@ -5230,7 +5594,9 @@ Source: [functions.h:456](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_swish_local_context ( rt_function_t * f )
@@ -5240,7 +5606,7 @@ Free Swish local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_swish_local_context`](../ml.lm2#L3242):**
+**Call shape [`free_swish_local_context`](../ml.lm2#L3450):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
@@ -5258,7 +5624,9 @@ Source: [functions.h:543](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_tanh_local_context ( rt_function_t * f )
@@ -5268,7 +5636,7 @@ Free Tanh local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_tanh_local_context`](../ml.lm2#L3248):**
+**Call shape [`free_tanh_local_context`](../ml.lm2#L3456):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
@@ -5286,7 +5654,9 @@ Source: [functions.h:556](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_transpose_local_context ( rt_function_t * f )
@@ -5296,7 +5666,7 @@ Free Transpose local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_transpose_local_context`](../ml.lm2#L3254):**
+**Call shape [`free_transpose_local_context`](../ml.lm2#L3462):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
@@ -5314,7 +5684,9 @@ Source: [functions.h:2622](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**LMX result type:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_unpooling_local_context ( rt_function_t * f )
@@ -5324,7 +5696,7 @@ Free Unpooling local context
 
 **Native result:** `rt_function_error_t`.
 
-**Call shape [`free_unpooling_local_context`](../ml.lm2#L3260):**
+**Call shape [`free_unpooling_local_context`](../ml.lm2#L3468):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
@@ -5342,9 +5714,11 @@ Source: [functions.h:476](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | — |
+| `context` | `rt_context_pointer` | — |
 | `data` | `@` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_nnabla_initialize_nnb ( rt_context_pointer context , void * data , size_t size )
@@ -5352,7 +5726,7 @@ int lmx_nnabla_initialize_nnb ( rt_context_pointer context , void * data , size_
 
 **Native result:** `int`.
 
-**Call shape [`lmx_nnabla_initialize_nnb`](../ml.lm2#L1966):**
+**Call shape [`lmx_nnabla_initialize_nnb`](../ml.lm2#L2144):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data input_size)
@@ -5372,8 +5746,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_void_8f837bc70a` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_nnabla_validate_nnb ( const void * data , size_t size )
@@ -5381,7 +5757,7 @@ int lmx_nnabla_validate_nnb ( const void * data , size_t size )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_nnabla_validate_nnb`](../ml.lm2#L1936):**
+**Call shape [`lmx_nnabla_validate_nnb`](../ml.lm2#L2114):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
@@ -5401,9 +5777,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
-| `type` | `c.nn_function_type_t` | [in] |
-| `allocate_local_context` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_rt_return_value_t_nn_network_t_net_void_function_d01f2028ae` | [in] |
+| `context` | `rt_context_pointer` | [in] |
+| `type` | `nn_function_type_t` | [in] |
+| `allocate_local_context` | `lmx_nnabla_rt_add_callback_allocate_local_context_callback` | [in] |
+
+**LMX result type:** `rt_return_value_t`.
 
 ```c
 rt_return_value_t rt_add_callback ( rt_context_pointer context , nn_function_type_t type , rt_return_value_t ( * allocate_local_context ) ( nn_network_t * net , void * function_context ) )
@@ -5413,7 +5791,7 @@ Add callback function to runtime context.
 
 **Result:** `rt_return_value_t`
 
-**Call shape [`rt_add_callback`](../ml.lm2#L1952):**
+**Call shape [`rt_add_callback`](../ml.lm2#L2130):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_allocate_local_context)
@@ -5431,7 +5809,9 @@ Source: [runtime.h:159](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.rt_context_pointer` | [out] Pointer to created context. It must be freed by @ref rt_free_context() |
+| `context` | `@rt_context_pointer` | [out] Pointer to created context. It must be freed by @ref rt_free_context() |
+
+**LMX result type:** `rt_return_value_t`.
 
 ```c
 rt_return_value_t rt_allocate_context ( rt_context_pointer * context )
@@ -5441,7 +5821,7 @@ Create runtime context. In this function only allocates runtime context. You mus
 
 **Result:** `rt_return_value_t`
 
-**Call shape [`rt_allocate_context`](../ml.lm2#L2132):**
+**Call shape [`rt_allocate_context`](../ml.lm2#L2340):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
@@ -5459,6 +5839,8 @@ Source: [runtime.h:151](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 No arguments.
 
+**LMX result type:** `const_char_ptr_const`.
+
 ```c
 const char * const rt_c_runtime_version ( void )
 ```
@@ -5467,7 +5849,7 @@ return c runtime version string
 
 **Native result:** `const char * const`.
 
-**Call shape [`rt_c_runtime_version`](../ml.lm2#L2098):**
+**Call shape [`rt_c_runtime_version`](../ml.lm2#L2306):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_c_runtime_version()
@@ -5485,7 +5867,9 @@ Source: [runtime.h:316](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
+
+**LMX result type:** `rt_return_value_t`.
 
 ```c
 rt_return_value_t rt_forward ( rt_context_pointer context )
@@ -5495,7 +5879,7 @@ Execute feed forward calculation.
 
 **Result:** `rt_return_value_t`
 
-**Call shape [`rt_forward`](../ml.lm2#L1906):**
+**Call shape [`rt_forward`](../ml.lm2#L3508):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_forward(input_context)
@@ -5513,7 +5897,9 @@ Source: [runtime.h:292](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.rt_context_pointer` | [in] |
+| `context` | `@rt_context_pointer` | [in] |
+
+**LMX result type:** `rt_return_value_t`.
 
 ```c
 rt_return_value_t rt_free_context ( rt_context_pointer * context )
@@ -5523,7 +5909,7 @@ Free context.
 
 **Result:** `rt_return_value_t`
 
-**Call shape [`rt_free_context`](../ml.lm2#L2139):**
+**Call shape [`rt_free_context`](../ml.lm2#L2347):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_free_context(input_context)
@@ -5541,8 +5927,10 @@ Source: [runtime.h:205](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [out] Pointer to created context. It must be freed by @ref rt_free_context() |
-| `network` | `@c.nn_network_t` | [in] |
+| `context` | `rt_context_pointer` | [out] Pointer to created context. It must be freed by @ref rt_free_context() |
+| `network` | `@nn_network_t` | [in] |
+
+**LMX result type:** `rt_return_value_t`.
 
 ```c
 rt_return_value_t rt_initialize_context ( rt_context_pointer context , nn_network_t * network )
@@ -5575,7 +5963,7 @@ endif
 
 **Result:** `rt_return_value_t`
 
-**Call shape [`rt_initialize_context`](../ml.lm2#L1981):**
+**Call shape [`rt_initialize_context`](../ml.lm2#L2159):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
@@ -5593,8 +5981,10 @@ Source: [runtime.h:169](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**LMX result type:** `@`.
 
 ```c
 void * rt_input_buffer ( rt_context_pointer context , size_t index )
@@ -5604,7 +5994,7 @@ Get input buffer at index NOTE: This function may use for debug purpose.
 
 **Result:** pointer
 
-**Call shape [`rt_input_buffer`](../ml.lm2#L2032):**
+**Call shape [`rt_input_buffer`](../ml.lm2#L2210):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
@@ -5622,8 +6012,10 @@ Source: [runtime.h:235](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**LMX result type:** `int`.
 
 ```c
 int rt_input_dimension ( rt_context_pointer context , size_t index )
@@ -5633,7 +6025,7 @@ Get dimension of input data at index
 
 **Result:** Dimension size
 
-**Call shape [`rt_input_dimension`](../ml.lm2#L1995):**
+**Call shape [`rt_input_dimension`](../ml.lm2#L2173):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
@@ -5651,9 +6043,11 @@ Source: [runtime.h:221](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
 | `shape_index` | `size_t` | [in] |
+
+**LMX result type:** `int`.
 
 ```c
 int rt_input_shape ( rt_context_pointer context , size_t index , size_t shape_index )
@@ -5663,7 +6057,7 @@ Shape size at shape_index.
 
 **Result:** Size
 
-**Call shape [`rt_input_shape`](../ml.lm2#L2079):**
+**Call shape [`rt_input_shape`](../ml.lm2#L2257):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_index)
@@ -5681,8 +6075,10 @@ Source: [runtime.h:227](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**LMX result type:** `int`.
 
 ```c
 int rt_input_size ( rt_context_pointer context , size_t index )
@@ -5692,7 +6088,7 @@ Size of input data at index
 
 **Result:** Size of data
 
-**Call shape [`rt_input_size`](../ml.lm2#L2003):**
+**Call shape [`rt_input_size`](../ml.lm2#L2181):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
@@ -5710,8 +6106,10 @@ Source: [runtime.h:215](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**LMX result type:** `@nn_variable_t`.
 
 ```c
 nn_variable_t * rt_input_variable ( rt_context_pointer context , size_t index )
@@ -5721,7 +6119,7 @@ Get input variable description at index This function obtains variable descripti
 
 **Result:** pointer to variable description.
 
-**Call shape [`rt_input_variable`](../ml.lm2#L2054):**
+**Call shape [`rt_input_variable`](../ml.lm2#L2232):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
@@ -5739,6 +6137,8 @@ Source: [runtime.h:274](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 No arguments.
 
+**LMX result type:** `const_char_ptr_const`.
+
 ```c
 const char * const rt_nnabla_version ( void )
 ```
@@ -5747,7 +6147,7 @@ return nnabla version string
 
 **Native result:** `const char * const`.
 
-**Call shape [`rt_nnabla_version`](../ml.lm2#L2104):**
+**Call shape [`rt_nnabla_version`](../ml.lm2#L2312):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_nnabla_version()
@@ -5765,6 +6165,8 @@ Source: [runtime.h:313](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 No arguments.
 
+**LMX result type:** `const_char_ptr_const`.
+
 ```c
 const char * const rt_nnb_revision ( void )
 ```
@@ -5773,7 +6175,7 @@ return nnb revision
 
 **Native result:** `const char * const`.
 
-**Call shape [`rt_nnb_revision`](../ml.lm2#L2110):**
+**Call shape [`rt_nnb_revision`](../ml.lm2#L2318):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_nnb_revision()
@@ -5791,6 +6193,8 @@ Source: [runtime.h:322](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 No arguments.
 
+**LMX result type:** `const_int`.
+
 ```c
 const int rt_nnb_version ( void )
 ```
@@ -5807,7 +6211,7 @@ ml\nnabla\nnabla_c_runtime\rt_nnb_version()
 
 Source-grounded example from the component help. Expected result: 3. Execution: NOT_RUN.
 
-**Call shape [`rt_nnb_version`](../ml.lm2#L2119):**
+**Call shape [`rt_nnb_version`](../ml.lm2#L2327):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_nnb_version()
@@ -5825,7 +6229,9 @@ Source: [runtime.h:319](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
+
+**LMX result type:** `int`.
 
 ```c
 int rt_num_of_input ( rt_context_pointer context )
@@ -5835,7 +6241,7 @@ Get number of network inputs.
 
 **Result:** Number of inputs
 
-**Call shape [`rt_num_of_input`](../ml.lm2#L1917):**
+**Call shape [`rt_num_of_input`](../ml.lm2#L3490):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
@@ -5853,7 +6259,9 @@ Source: [runtime.h:210](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
+
+**LMX result type:** `int`.
 
 ```c
 int rt_num_of_output ( rt_context_pointer context )
@@ -5863,7 +6271,7 @@ Get number of network outputs.
 
 **Result:** Number of outputs
 
-**Call shape [`rt_num_of_output`](../ml.lm2#L1924):**
+**Call shape [`rt_num_of_output`](../ml.lm2#L3497):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
@@ -5881,8 +6289,10 @@ Source: [runtime.h:242](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**LMX result type:** `@`.
 
 ```c
 void * rt_output_buffer ( rt_context_pointer context , size_t index )
@@ -5892,7 +6302,7 @@ Get output buffer at index NOTE: This function may use for debug purpose.
 
 **Result:** pointer
 
-**Call shape [`rt_output_buffer`](../ml.lm2#L2040):**
+**Call shape [`rt_output_buffer`](../ml.lm2#L2218):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
@@ -5910,8 +6320,10 @@ Source: [runtime.h:267](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**LMX result type:** `int`.
 
 ```c
 int rt_output_dimension ( rt_context_pointer context , size_t index )
@@ -5921,7 +6333,7 @@ Get dimension of output data at index
 
 **Result:** Dimension size
 
-**Call shape [`rt_output_dimension`](../ml.lm2#L2011):**
+**Call shape [`rt_output_dimension`](../ml.lm2#L2189):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
@@ -5939,9 +6351,11 @@ Source: [runtime.h:253](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
 | `shape_index` | `size_t` | [in] |
+
+**LMX result type:** `int`.
 
 ```c
 int rt_output_shape ( rt_context_pointer context , size_t index , size_t shape_index )
@@ -5951,7 +6365,7 @@ Shape size at shape_index.
 
 **Result:** Size
 
-**Call shape [`rt_output_shape`](../ml.lm2#L2088):**
+**Call shape [`rt_output_shape`](../ml.lm2#L2266):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape_index)
@@ -5969,8 +6383,10 @@ Source: [runtime.h:259](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**LMX result type:** `int`.
 
 ```c
 int rt_output_size ( rt_context_pointer context , size_t index )
@@ -5980,7 +6396,7 @@ Size of output data at index
 
 **Result:** Size of data
 
-**Call shape [`rt_output_size`](../ml.lm2#L2019):**
+**Call shape [`rt_output_size`](../ml.lm2#L2197):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
@@ -5998,8 +6414,10 @@ Source: [runtime.h:247](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**LMX result type:** `@nn_variable_t`.
 
 ```c
 nn_variable_t * rt_output_variable ( rt_context_pointer context , size_t index )
@@ -6009,7 +6427,7 @@ Get output variable description at index This function obtains variable descript
 
 **Result:** pointer to variable description.
 
-**Call shape [`rt_output_variable`](../ml.lm2#L2063):**
+**Call shape [`rt_output_variable`](../ml.lm2#L2241):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
@@ -6027,7 +6445,7 @@ Source: [runtime.h:283](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `user_free` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_void_void_ptr_1fb56710c4` | [in] |
+| `user_free` | `lmx_nnabla_rt_set_free_user_free_callback` | [in] |
 
 ```c
 void rt_set_free ( void ( * user_free ) ( void * ptr ) )
@@ -6037,7 +6455,7 @@ user set free func.
 
 **Native result:** `void`.
 
-**Call shape [`rt_set_free`](../ml.lm2#L1888):**
+**Call shape [`rt_set_free`](../ml.lm2#L2042):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
@@ -6055,7 +6473,7 @@ Source: [runtime.h:309](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `user_malloc` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_void_size_t_size_a4aad7ab94` | [in] |
+| `user_malloc` | `lmx_nnabla_rt_set_malloc_user_malloc_callback` | [in] |
 
 ```c
 void rt_set_malloc ( void * ( * user_malloc ) ( size_t size ) )
@@ -6065,7 +6483,7 @@ user set malloc func.
 
 **Native result:** `void`.
 
-**Call shape [`rt_set_malloc`](../ml.lm2#L1872):**
+**Call shape [`rt_set_malloc`](../ml.lm2#L2062):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
@@ -6083,7 +6501,7 @@ Source: [runtime.h:305](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `user_free` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_void_void_ptr_1fb56710c4` | [in] |
+| `user_free` | `lmx_nnabla_rt_set_variable_free_user_free_callback` | [in] |
 
 ```c
 void rt_set_variable_free ( void ( * user_free ) ( void * ptr ) )
@@ -6093,7 +6511,7 @@ user set variable free func.
 
 **Native result:** `void`.
 
-**Call shape [`rt_set_variable_free`](../ml.lm2#L1894):**
+**Call shape [`rt_set_variable_free`](../ml.lm2#L2082):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
@@ -6111,7 +6529,7 @@ Source: [runtime.h:301](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `user_malloc` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_void_size_t_size_a4aad7ab94` | [in] |
+| `user_malloc` | `lmx_nnabla_rt_set_variable_malloc_user_malloc_callback` | [in] |
 
 ```c
 void rt_set_variable_malloc ( void * ( * user_malloc ) ( size_t size ) )
@@ -6121,7 +6539,7 @@ user set variable malloc func.
 
 **Native result:** `void`.
 
-**Call shape [`rt_set_variable_malloc`](../ml.lm2#L1878):**
+**Call shape [`rt_set_variable_malloc`](../ml.lm2#L2102):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_set_variable_malloc(input_user_malloc)

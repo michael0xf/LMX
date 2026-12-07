@@ -34,13 +34,13 @@
 | `x`, `y`, `channel` | Координаты пикселя и выбираемый цветовой канал. |
 | `prop`, `value`, `scale`, `sizeIdx`, `symbolFormat`, `bReaderProgramming`, `headerBytes`, `style` | Выбранное свойство и значение, поля/масштаб кода, формат символа и настройки декодирования. sizeIdx выбирает размер символа из таблицы библиотеки. |
 
-- [`image\barcode\dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L712)
+- [`image\barcode\dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L809)
 
   dmtxdecode.c
 
   **Результат:** Инициализированная структура DmtxDecode
 
-  **Форма вызова [`dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L712):**
+  **Форма вызова [`dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L809):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
@@ -52,9 +52,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_a7225e271e8875c8).
 
-- [`image\barcode\dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L607)
+- [`image\barcode\dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L704)
 
-  **Форма вызова [`dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L607):**
+  **Форма вызова [`dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L704):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes input_headerBytes input_style)
@@ -66,13 +66,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_237c9a7a3cd8cfe4).
 
-- [`image\barcode\dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L455)
+- [`image\barcode\dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L552)
 
   Установить свойство поведения декодирования
 
   **Результат:** DmtxPass | DmtxFail
 
-  **Форма вызова [`dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L455):**
+  **Форма вызова [`dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L552):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
@@ -84,13 +84,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_4f66f7892ad1395e).
 
-- [`image\barcode\dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L979)
+- [`image\barcode\dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L1112)
 
   dmtxencode.c
 
   **Результат:** Инициализированная структура DmtxEncode
 
-  **Форма вызова [`dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L979):**
+  **Форма вызова [`dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L1112):**
 
   ```lm2
   image\barcode\libdmtx\dmtxEncodeCreate()
@@ -102,9 +102,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_45263ec6cfa2e18e).
 
-- [`image\barcode\dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L637)
+- [`image\barcode\dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L766)
 
-  **Форма вызова [`dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L637):**
+  **Форма вызова [`dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L766):**
 
   ```lm2
   image\barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bReaderProgramming)
@@ -116,13 +116,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_15a8f4fbedf8fb5c).
 
-- [`image\barcode\dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L653)
+- [`image\barcode\dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L750)
 
   Преобразование сообщения в изображение мозаики данных
 
   **Результат:** DmtxPass | DmtxFail
 
-  **Форма вызова [`dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L653):**
+  **Форма вызова [`dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L750):**
 
   ```lm2
   image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
@@ -134,13 +134,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_01b5a759f523a2c6).
 
-- [`image\barcode\dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1055)
+- [`image\barcode\dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1215)
 
   Деинициализация структуры кодирования
 
   **Результат:** void
 
-  **Форма вызова [`dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1055):**
+  **Форма вызова [`dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1215):**
 
   ```lm2
   image\barcode\libdmtx\dmtxEncodeDestroy(input_enc)
@@ -152,13 +152,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_4aa440bacc989740).
 
-- [`image\barcode\dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L621)
+- [`image\barcode\dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L718)
 
   Получить свойство поведения кодирования
 
   **Результат:** ценность
 
-  **Форма вызова [`dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L621):**
+  **Форма вызова [`dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L718):**
 
   ```lm2
   image\barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
@@ -170,13 +170,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_95e595b61076b3d5).
 
-- [`image\barcode\dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L669)
+- [`image\barcode\dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L734)
 
   Установить свойство поведения кодирования
 
   **Результат:** DmtxPass | DmtxFail
 
-  **Форма вызова [`dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L669):**
+  **Форма вызова [`dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L734):**
 
   ```lm2
   image\barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
@@ -188,13 +188,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_488b76f6bd9ac52d).
 
-- [`image\barcode\dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L332)
+- [`image\barcode\dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L1084)
 
   dmtximage.c
 
   **Результат:** XXX
 
-  **Форма вызова [`dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L332):**
+  **Форма вызова [`dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L1084):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
@@ -206,13 +206,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_947bfe090bc035c0).
 
-- [`image\barcode\dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L756)
+- [`image\barcode\dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L853)
 
   Возвращает offset пикселей для изображения
 
   **Результат:** offset пикселей в byte
 
-  **Форма вызова [`dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L756):**
+  **Форма вызова [`dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L853):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
@@ -224,9 +224,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_a5d2a99909236144).
 
-- [`image\barcode\dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L726)
+- [`image\barcode\dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L823)
 
-  **Форма вызова [`dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L726):**
+  **Форма вызова [`dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L823):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bitsPerChannel)
@@ -238,9 +238,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_9bc446ebcad97666).
 
-- [`image\barcode\dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L792)
+- [`image\barcode\dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L889)
 
-  **Форма вызова [`dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L792):**
+  **Форма вызова [`dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L889):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_channel input_value)
@@ -252,13 +252,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_f573d7f515c0e254).
 
-- [`image\barcode\dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L741)
+- [`image\barcode\dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L838)
 
   Установить свойство изображения
 
   **Результат:** ширина изображения
 
-  **Форма вызова [`dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L741):**
+  **Форма вызова [`dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L838):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
@@ -270,13 +270,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_4ca0dafc5897e3fe).
 
-- [`image\barcode\dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L174)
+- [`image\barcode\dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L307)
 
   dmtxmessage.c
 
   **Результат:** Адрес выделенной memory
 
-  **Форма вызова [`dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L174):**
+  **Форма вызова [`dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L307):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
@@ -288,13 +288,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_c93e7f2e99869a44).
 
-- [`image\barcode\dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1021)
+- [`image\barcode\dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1154)
 
   dmtxregion.c
 
   **Результат:** Инициализированная структура DmtxRegion
 
-  **Форма вызова [`dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1021):**
+  **Форма вызова [`dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1154):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRegionCreate(input_reg)
@@ -319,13 +319,13 @@
 | `x`, `y`, `channel` | Координаты пикселя и выбираемый цветовой канал. |
 | `prop`, `value`, `sizeIdx`, `fix` | Выбранное свойство и значение, поля/масштаб кода, формат символа и настройки декодирования. sizeIdx выбирает размер символа из таблицы библиотеки. |
 
-- [`image\barcode\dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1043)
+- [`image\barcode\dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1203)
 
   Деинициализация структуры декодирования
 
   **Результат:** void
 
-  **Форма вызова [`dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1043):**
+  **Форма вызова [`dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1203):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeDestroy(input_dec)
@@ -337,13 +337,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_d1c1dbd849b3b6ff).
 
-- [`image\barcode\dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L470)
+- [`image\barcode\dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L582)
 
   Возвращает ххх
 
   **Результат:** Масштабированное offset пикселей
 
-  **Форма вызова [`dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L470):**
+  **Форма вызова [`dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L582):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
@@ -355,9 +355,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_34ad71dea0863802).
 
-- [`image\barcode\dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L503)
+- [`image\barcode\dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L600)
 
-  **Форма вызова [`dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L503):**
+  **Форма вызова [`dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L600):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_channel input_value)
@@ -369,13 +369,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_68c8e11bf2195c81).
 
-- [`image\barcode\dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L439)
+- [`image\barcode\dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L536)
 
   Получить свойство поведения декодирования
 
   **Результат:** ценность
 
-  **Форма вызова [`dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L439):**
+  **Форма вызова [`dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L536):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
@@ -387,13 +387,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_13f85e5700306751).
 
-- [`image\barcode\dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L551)
+- [`image\barcode\dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L648)
 
   Преобразование подходящей области Data Matrix в декодированное сообщение.
 
   **Результат:** Раскодированное сообщение
 
-  **Форма вызова [`dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L551):**
+  **Форма вызова [`dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L648):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
@@ -405,13 +405,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_eda68b000bd64755).
 
-- [`image\barcode\dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L560)
+- [`image\barcode\dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L657)
 
   Преобразование подходящей области мозаики данных в декодированное сообщение.
 
   **Результат:** Раскодированное сообщение
 
-  **Форма вызова [`dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L560):**
+  **Форма вызова [`dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L657):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
@@ -423,13 +423,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_1773d0f0bb1828b5).
 
-- [`image\barcode\dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L348)
+- [`image\barcode\dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L445)
 
   Удалена часть function dmtxDecodeMatrixRegion для анализа собственного array.
 
   **Результат:** Декодированное сообщение (pointer msg) или NULL в случае сбоя.
 
-  **Форма вызова [`dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L348):**
+  **Форма вызова [`dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L445):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
@@ -441,13 +441,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_50075891edf00b90).
 
-- [`image\barcode\dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L485)
+- [`image\barcode\dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L567)
 
   Сканируйте отдельный пиксель на наличие края штрих-кода
 
   **Результат:** Обнаруженный регион (если есть)
 
-  **Форма вызова [`dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L485):**
+  **Форма вызова [`dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L567):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
@@ -471,13 +471,13 @@
 | `sizeIdx`, `attribute`, `blockIdx` | Размер символа, запрашиваемый атрибут и номер блока данных. |
 | `mapping`, `row`, `col`, `rows`, `cols` | Карта модулей символа, координаты модуля и размеры карты. |
 
-- [`image\barcode\dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L161)
+- [`image\barcode\dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L294)
 
   Получить размер данных для определенного размера символа и номера блока
 
   **Результат:** Значение атрибута
 
-  **Форма вызова [`dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L161):**
+  **Форма вызова [`dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L294):**
 
   ```lm2
   image\barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
@@ -489,13 +489,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_1ae0e69ff7a5d2c0).
 
-- [`image\barcode\dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L135)
+- [`image\barcode\dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L268)
 
   Получить свойство на основе размера символа
 
   **Результат:** Значение атрибута
 
-  **Форма вызова [`dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L135):**
+  **Форма вызова [`dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L268):**
 
   ```lm2
   image\barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
@@ -507,11 +507,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_331e3a548b20198f).
 
-- [`image\barcode\dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L827)
+- [`image\barcode\dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L924)
 
   dmtxsymbol.c
 
-  **Форма вызова [`dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L827):**
+  **Форма вызова [`dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L924):**
 
   ```lm2
   image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
@@ -523,13 +523,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_c04bec1efa55465d).
 
-- [`image\barcode\getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L148)
+- [`image\barcode\getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L281)
 
   Получить index символа из строк и столбцов
 
   **Результат:** Значение sizeIdx
 
-  **Форма вызова [`getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L148):**
+  **Форма вызова [`getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L281):**
 
   ```lm2
   image\barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
@@ -557,9 +557,9 @@
 | `vOut` | Вектор назначения для арифметического результата. |
 | `s` | Скалярный множитель вектора. |
 
-- [`image\barcode\dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L883)
+- [`image\barcode\dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L1041)
 
-  **Форма вызова [`dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L883):**
+  **Форма вызова [`dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L1041):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
@@ -571,11 +571,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_452f2bfc5acdc409).
 
-- [`image\barcode\dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L917)
+- [`image\barcode\dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L1007)
 
   dmtxvector2.c
 
-  **Форма вызова [`dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L917):**
+  **Форма вызова [`dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L1007):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
@@ -587,9 +587,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_91c7ef2a7ef6cfcf).
 
-- [`image\barcode\dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L106)
+- [`image\barcode\dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L1176)
 
-  **Форма вызова [`dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L106):**
+  **Форма вызова [`dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L1176):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
@@ -601,9 +601,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_c7c79190f6c24956).
 
-- [`image\barcode\dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L112)
+- [`image\barcode\dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L1182)
 
-  **Форма вызова [`dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L112):**
+  **Форма вызова [`dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L1182):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
@@ -615,9 +615,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_0bf5c967c78049b2).
 
-- [`image\barcode\dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L121)
+- [`image\barcode\dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L1191)
 
-  **Форма вызова [`dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L121):**
+  **Форма вызова [`dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L1191):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2Mag(input_v)
@@ -629,9 +629,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_8ce0865f63ab68ef).
 
-- [`image\barcode\dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1031)
+- [`image\barcode\dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1164)
 
-  **Форма вызова [`dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1031):**
+  **Форма вызова [`dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1164):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2Norm(input_v)
@@ -643,9 +643,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_9dba7c51be2d0216).
 
-- [`image\barcode\dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L904)
+- [`image\barcode\dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L1027)
 
-  **Форма вызова [`dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L904):**
+  **Форма вызова [`dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L1027):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
@@ -657,9 +657,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_665ebd17ac428e67).
 
-- [`image\barcode\dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L935)
+- [`image\barcode\dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L950)
 
-  **Форма вызова [`dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L935):**
+  **Форма вызова [`dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L950):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
@@ -671,9 +671,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_11042d47fc00b341).
 
-- [`image\barcode\dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L890)
+- [`image\barcode\dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L1048)
 
-  **Форма вызова [`dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L890):**
+  **Форма вызова [`dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L1048):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
@@ -685,9 +685,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_695b6186a4d543bb).
 
-- [`image\barcode\dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L923)
+- [`image\barcode\dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L1013)
 
-  **Форма вызова [`dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L923):**
+  **Форма вызова [`dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L1013):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
@@ -709,7 +709,7 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d: v
+        @image\barcode\libdmtx\const_DmtxVector2: v
         return: double
         run:
             return: image\barcode\dmtxVector2Mag(v)
@@ -723,7 +723,7 @@ Examples:
 
 Проверка ожидает нативный результат: `5.0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2#L45) · [Проверка LMX](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2#L58)
+[Пример LMX](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2#L59)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -739,13 +739,13 @@ Examples:
 | `angle` | Угол поворота в радианах. |
 | `tx`, `ty`, `sx`, `sy`, `shx`, `shy`, `b0`, `b1`, `sz` | Перенос, масштаб, сдвиг и коэффициенты перспективного преобразования. |
 
-- [`image\barcode\dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L42)
+- [`image\barcode\dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L112)
 
   dmtxmatrix3.c
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L42):**
+  **Форма вызова [`dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L112):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
@@ -757,7 +757,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_c03cec2705390606).
 
-- [`image\barcode\dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L75)
+- [`image\barcode\dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L145)
 
   Сгенерируйте матрицу преобразования идентичности
 
@@ -773,7 +773,7 @@ Examples:
   |    |     |     / |    |
   +----* +--+ / +----* (0,0)     (1,0)      |/     (0,0)     (1,0)
 
-  **Форма вызова [`dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L75):**
+  **Форма вызова [`dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L145):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Identity(input_m)
@@ -785,13 +785,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_63649bda649e8012).
 
-- [`image\barcode\dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L250)
+- [`image\barcode\dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L383)
 
   Создать преобразование перекоса боковой линии
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L250):**
+  **Форма вызова [`dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L383):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz)
@@ -803,13 +803,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_15ca52e08d9342b7).
 
-- [`image\barcode\dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L260)
+- [`image\barcode\dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L393)
 
   Создать преобразование перекоса боковой линии (обратное)
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L260):**
+  **Форма вызова [`dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L393):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input_sz)
@@ -821,7 +821,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_f0facdc64d9636b2).
 
-- [`image\barcode\dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L272)
+- [`image\barcode\dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L405)
 
   Создать преобразование перекоса верхней линии
 
@@ -841,7 +841,7 @@ Examples:
   |    |         \/ |    |
   +----+ +----+ (0,0)    (sz,0)                (0,0)    (sz,0)
 
-  **Форма вызова [`dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L272):**
+  **Форма вызова [`dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L405):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
@@ -853,13 +853,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_d513c255d4a820c9).
 
-- [`image\barcode\dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L282)
+- [`image\barcode\dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L415)
 
   Создать преобразование перекоса верхней строки (обратное)
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L282):**
+  **Форма вызова [`dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L415):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_sz)
@@ -871,13 +871,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_dfe68026b2ed4295).
 
-- [`image\barcode\dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L64)
+- [`image\barcode\dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L134)
 
   Умножьте две матрицы, чтобы создать третью
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L64):**
+  **Форма вызова [`dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L134):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
@@ -889,13 +889,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_3af9503dcb229e93).
 
-- [`image\barcode\dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L50)
+- [`image\barcode\dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L120)
 
   Умножьте две матрицы на месте
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L50):**
+  **Форма вызова [`dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L120):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
@@ -907,13 +907,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_ee11bca1f4f5cc1b).
 
-- [`image\barcode\dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L82)
+- [`image\barcode\dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L152)
 
   Распечатать содержимое матрицы в STDOUT
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L82):**
+  **Форма вызова [`dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L152):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Print(input_m)
@@ -925,7 +925,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_a127f70923637aac).
 
-- [`image\barcode\dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L188)
+- [`image\barcode\dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L321)
 
   Создать преобразование поворота
 
@@ -938,7 +938,7 @@ Examples:
   |    |      '-- |       ` /
   |    |        ___/ ` / a +----* `+ - - - - - - (0,0)     (1,0)                     (0,0)
 
-  **Форма вызова [`dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L188):**
+  **Форма вызова [`dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L321):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
@@ -950,7 +950,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_75bcf077e25771d9).
 
-- [`image\barcode\dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L218)
+- [`image\barcode\dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L351)
 
   Сгенерируйте матрицу преобразования масштаба
 
@@ -967,7 +967,7 @@ Examples:
   |    |      \ / |    |  |
   +----* ` +----+--* (0,0)     (1,0)                (0,0)            (sx,0)
 
-  **Форма вызова [`dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L218):**
+  **Форма вызова [`dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L351):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
@@ -979,7 +979,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_43c2b81dd4cc312e).
 
-- [`image\barcode\dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L203)
+- [`image\barcode\dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L336)
 
   Сгенерируйте матрицу преобразования сдвига
 
@@ -989,7 +989,7 @@ Examples:
   м = | шх 0    0 |
   | 0    0    1 |
 
-  **Форма вызова [`dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L203):**
+  **Форма вызова [`dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L336):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
@@ -1001,7 +1001,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_68ed74521f21ea13).
 
-- [`image\barcode\dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L233)
+- [`image\barcode\dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L366)
 
   Сгенерируйте матрицу преобразования перевода
 
@@ -1018,7 +1018,7 @@ Examples:
   |    |      \ / |    |
   +----* ` +----+ (0,0)     (1,0)                (0,0)     (1,0)
 
-  **Форма вызова [`dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L233):**
+  **Форма вызова [`dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L366):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
@@ -1030,13 +1030,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_36d1c3c63166b090).
 
-- [`image\barcode\dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L951)
+- [`image\barcode\dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L966)
 
   Умножьте вектор и матрицу
 
   **Результат:** DmtxPass | DmtxFail
 
-  **Форма вызова [`dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L951):**
+  **Форма вызова [`dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L966):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
@@ -1048,13 +1048,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_74bde690f89d3b5b).
 
-- [`image\barcode\dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L841)
+- [`image\barcode\dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L938)
 
   Умножьте вектор и матрицу на месте
 
   **Результат:** DmtxPass | DmtxFail
 
-  **Форма вызова [`dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L841):**
+  **Форма вызова [`dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L938):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
@@ -1076,13 +1076,13 @@ Examples:
 | `t`, `msec` | Исходный момент и добавляемое число миллисекунд. |
 | `timeout` | Предельный момент завершения поиска. |
 
-- [`image\barcode\dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L296)
+- [`image\barcode\dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L429)
 
   Добавьте миллисекунды ко времени t
 
   **Результат:** Скорректированное время
 
-  **Форма вызова [`dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L296):**
+  **Форма вызова [`dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L429):**
 
   ```lm2
   image\barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
@@ -1094,13 +1094,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_47222952ff8675e3).
 
-- [`image\barcode\dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L94)
+- [`image\barcode\dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L214)
 
   Определить, превышен ли полученный timeout
 
   **Результат:** 1 (правда) | 0 (ложь)
 
-  **Форма вызова [`dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L94):**
+  **Форма вызова [`dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L214):**
 
   ```lm2
   image\barcode\libdmtx\dmtxTimeExceeded(input_timeout)
@@ -1112,11 +1112,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_349fde8f40c73756).
 
-- [`image\barcode\dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L969)
+- [`image\barcode\dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L1102)
 
   dmtxtime.c
 
-  **Форма вызова [`dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L969):**
+  **Форма вызова [`dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L1102):**
 
   ```lm2
   image\barcode\libdmtx\dmtxTimeNow()
@@ -1139,13 +1139,13 @@ Examples:
 | `x`, `y`, `channel` | Координаты пикселя и выбираемый цветовой канал. |
 | `prop`, `value`, `margin` | Выбранное свойство и значение, поля/масштаб кода, формат символа и настройки декодирования. sizeIdx выбирает размер символа из таблицы библиотеки. |
 
-- [`image\barcode\dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L685)
+- [`image\barcode\dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L782)
 
   Проверьте, содержит ли изображение координату, выраженную в числах с плавающей запятой.
 
   **Результат:** DmtxTrue | DmtxFalse
 
-  **Форма вызова [`dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L685):**
+  **Форма вызова [`dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L782):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
@@ -1157,13 +1157,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_c4f56e7c95ae3a32).
 
-- [`image\barcode\dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L774)
+- [`image\barcode\dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L871)
 
   Проверьте, содержит ли изображение координату, выраженную в integer.
 
   **Результат:** DmtxTrue | DmtxFalse
 
-  **Форма вызова [`dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L774):**
+  **Форма вызова [`dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L871):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_y)
@@ -1175,13 +1175,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_d4821525b82c4228).
 
-- [`image\barcode\dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1067)
+- [`image\barcode\dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1227)
 
   Бесплатная memory изображений libdmtx
 
   **Результат:** DmtxFail | DmtxPass
 
-  **Форма вызова [`dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1067):**
+  **Форма вызова [`dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1227):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageDestroy(input_img)
@@ -1193,9 +1193,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_b4b66f24e900201d).
 
-- [`image\barcode\dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L810)
+- [`image\barcode\dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L907)
 
-  **Форма вызова [`dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L810):**
+  **Форма вызова [`dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L907):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_channel input_value)
@@ -1207,13 +1207,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_d9b8083b7747732c).
 
-- [`image\barcode\dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L699)
+- [`image\barcode\dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L796)
 
   Получить ширину изображения
 
   **Результат:** ширина изображения
 
-  **Форма вызова [`dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L699):**
+  **Форма вызова [`dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L796):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
@@ -1236,11 +1236,11 @@ Examples:
 | `length`, `value` | Число используемых байтов и добавляемый байт. |
 | `passFail`, `prefix` | Место для признака успеха и префикс диагностической печати. |
 
-- [`image\barcode\dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L425)
+- [`image\barcode\dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L522)
 
   dmtxbytelist.c
 
-  **Форма вызова [`dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L425):**
+  **Форма вызова [`dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L522):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
@@ -1252,9 +1252,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_b9ab17455496c1f0).
 
-- [`image\barcode\dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1009)
+- [`image\barcode\dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1142)
 
-  **Форма вызова [`dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1009):**
+  **Форма вызова [`dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1142):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListClear(input_list)
@@ -1266,9 +1266,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_3e15c70ff2d76e68).
 
-- [`image\barcode\dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L374)
+- [`image\barcode\dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L509)
 
-  **Форма вызова [`dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L374):**
+  **Форма вызова [`dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L509):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
@@ -1280,9 +1280,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_1ed4ffd5c707fce5).
 
-- [`image\barcode\dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1001)
+- [`image\barcode\dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1134)
 
-  **Форма вызова [`dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1001):**
+  **Форма вызова [`dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1134):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListHasCapacity(input_list)
@@ -1294,9 +1294,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_be0ed761f58da80f).
 
-- [`image\barcode\dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L389)
+- [`image\barcode\dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L473)
 
-  **Форма вызова [`dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L389):**
+  **Форма вызова [`dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L473):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input_passFail)
@@ -1308,9 +1308,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_3e7ebe8bdf05fd6e).
 
-- [`image\barcode\dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L401)
+- [`image\barcode\dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L485)
 
-  **Форма вызова [`dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L401):**
+  **Форма вызова [`dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L485):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
@@ -1322,9 +1322,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_a6566c49f31763b6).
 
-- [`image\barcode\dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L412)
+- [`image\barcode\dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L496)
 
-  **Форма вызова [`dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L412):**
+  **Форма вызова [`dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L496):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
@@ -1336,9 +1336,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_ae9ccc1d5c893b30).
 
-- [`image\barcode\dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L361)
+- [`image\barcode\dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L458)
 
-  **Форма вызова [`dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L361):**
+  **Форма вызова [`dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L458):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
@@ -1361,9 +1361,9 @@ Examples:
 | `q`, `point` | Точка, относительно которой измеряется расстояние, или выходная точка на луче. |
 | `t` | Параметр положения вдоль луча. |
 
-- [`image\barcode\dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L308)
+- [`image\barcode\dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L1060)
 
-  **Форма вызова [`dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L308):**
+  **Форма вызова [`dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L1060):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
@@ -1375,9 +1375,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_61cb6c7fffd4bddf).
 
-- [`image\barcode\dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L314)
+- [`image\barcode\dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L1066)
 
-  **Форма вызова [`dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L314):**
+  **Форма вызова [`dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L1066):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
@@ -1389,9 +1389,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_9bf6be919f125d2d).
 
-- [`image\barcode\dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L869)
+- [`image\barcode\dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L980)
 
-  **Форма вызова [`dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L869):**
+  **Форма вызова [`dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L980):**
 
   ```lm2
   image\barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
@@ -1403,9 +1403,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_9606d7e6aba6cb83).
 
-- [`image\barcode\dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L855)
+- [`image\barcode\dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L994)
 
-  **Форма вызова [`dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L855):**
+  **Форма вызова [`dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L994):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
@@ -1428,13 +1428,13 @@ Examples:
 | `p00`, `p01`, `p10`, `p11` | Четыре угла области для обновления её геометрии. |
 | `timeout`, `constraint` | Ограничение времени либо детерминированное ограничение объёма поиска. |
 
-- [`image\barcode\dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1091)
+- [`image\barcode\dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1251)
 
   Уничтожить структуру региона
 
   **Результат:** void
 
-  **Форма вызова [`dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1091):**
+  **Форма вызова [`dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1251):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRegionDestroy(input_reg)
@@ -1446,13 +1446,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_447baded7695bb22).
 
-- [`image\barcode\dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L591)
+- [`image\barcode\dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L688)
 
   Найти следующий регион штрих-кода
 
   **Результат:** Обнаруженный регион (если найден)
 
-  **Форма вызова [`dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L591):**
+  **Форма вызова [`dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L688):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
@@ -1464,13 +1464,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_ef01c140b85f1eb8).
 
-- [`image\barcode\dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L577)
+- [`image\barcode\dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L674)
 
   Найти следующий регион штрих-кода
 
   **Результат:** Обнаруженный регион (если найден)
 
-  **Форма вызова [`dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L577):**
+  **Форма вызова [`dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L674):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint)
@@ -1482,9 +1482,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_259cd10453e5291b).
 
-- [`image\barcode\dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L535)
+- [`image\barcode\dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L632)
 
-  **Форма вызова [`dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L535):**
+  **Форма вызова [`dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L632):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 input_p10 input_p11 input_p01)
@@ -1496,9 +1496,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_a703e3047da0d579).
 
-- [`image\barcode\dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L515)
+- [`image\barcode\dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L612)
 
-  **Форма вызова [`dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L515):**
+  **Форма вызова [`dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L612):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
@@ -1519,9 +1519,9 @@ Examples:
 | --- | --- |
 | `msg` | Сообщение Data Matrix для освобождения или проверки признака программирования считывателя. Запрос версии не принимает аргументов. |
 
-- [`image\barcode\dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L960)
+- [`image\barcode\dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L1093)
 
-  **Форма вызова [`dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L960):**
+  **Форма вызова [`dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L1093):**
 
   ```lm2
   image\barcode\libdmtx\dmtxHasReaderProgramming()
@@ -1533,13 +1533,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_42365e4ea50f203a).
 
-- [`image\barcode\dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1079)
+- [`image\barcode\dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1239)
 
   Свободная memory, ранее выделенная для сообщения
 
   **Результат:** void
 
-  **Форма вызова [`dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1079):**
+  **Форма вызова [`dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1239):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMessageDestroy(input_msg)
@@ -1551,11 +1551,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_927a26ee470651e3).
 
-- [`image\barcode\dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L991)
+- [`image\barcode\dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L1124)
 
   Используйте #include, чтобы объединить отдельные исходные файлы .c в один объединенный файл во время предварительной обработки. Это позволяет организовать проект в файлах с одинаковой функциональностью, сохраняя при этом чистое namespace. В частности, внутренние function могут быть статическими без потери возможности доступа к ним "externally" из других исходных файлов в этом списке.
 
-  **Форма вызова [`dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L991):**
+  **Форма вызова [`dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L1124):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVersion()

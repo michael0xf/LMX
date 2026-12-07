@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libtess2 | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L4644) | Тесселяция многоугольников формирует вершины и индексы элементов по выбранному правилу заполнения контуров (winding rule). |
+| libtess2 | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L5474) | Тесселяция многоугольников формирует вершины и индексы элементов по выбранному правилу заполнения контуров (winding rule). |
 
 <a id="purpose-projection"></a>
 ## Контуры и результат тесселяции
@@ -27,11 +27,11 @@
 | `vertexSize`, `normal` | Число координат выходной вершины (2/3) и нормаль плоскости; нулевой указатель позволяет вычислить нормаль. |
 | `option`, `value` | Параметр алгоритма и 0/1 для его выключения/включения. |
 
-- [`geo\tessellation\tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L4663)
+- [`geo\tessellation\tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L5543)
 
   tessAddContour() — добавляет контур для мозаики. type координат vertex предполагается TESSreal. parameter: tess — pointer на object тесселятора. размер - количество координат на vertex. Должен быть 2 или 3. pointer - pointer на первую координату первой vertex array. stride — определяет offset в byte между последовательными vertex. count - количество vertex в контуре.
 
-  **Форма вызова [`tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L4663):**
+  **Форма вызова [`tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L5543):**
 
   ```lm2
   geo\tessellation\libtess2\tessAddContour(input_tess input_size input_pointer input_stride input_count)
@@ -43,11 +43,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_978eb2430789b8f5).
 
-- [`geo\tessellation\tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L4780)
+- [`geo\tessellation\tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L5661)
 
   tessDeleteTess() — удаляет тесселятор. parameter: tess - pointer на удаляемый object тесселятора.
 
-  **Форма вызова [`tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L4780):**
+  **Форма вызова [`tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L5661):**
 
   ```lm2
   geo\tessellation\libtess2\tessDeleteTess(input_tess)
@@ -59,11 +59,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_5e43d201f0e80eea).
 
-- [`geo\tessellation\tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L4765)
+- [`geo\tessellation\tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L5618)
 
   tessGetElementCount() — возвращает количество элементов в мозаичном выводе.
 
-  **Форма вызова [`tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L4765):**
+  **Форма вызова [`tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L5618):**
 
   ```lm2
   geo\tessellation\libtess2\tessGetElementCount(input_tess)
@@ -75,11 +75,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_91d3e09bf582cb8b).
 
-- [`geo\tessellation\tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L4737)
+- [`geo\tessellation\tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L5634)
 
   tessGetElements() — возвращает pointer на первый элемент.
 
-  **Форма вызова [`tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L4737):**
+  **Форма вызова [`tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L5634):**
 
   ```lm2
   geo\tessellation\libtess2\tessGetElements(input_tess)
@@ -91,11 +91,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_79947d17440aa25a).
 
-- [`geo\tessellation\tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L4727)
+- [`geo\tessellation\tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L5608)
 
   Верните статус успеха или неудачи. Если tessTesselate дает сбой (или произойдет сбой, например, после передачи неверных данных в tessAddContour), это может более конкретно указать причину. Его также можно проверить после tessAddContour, чтобы узнать, нужно ли выходить из системы досрочно.
 
-  **Форма вызова [`tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L4727):**
+  **Форма вызова [`tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L5608):**
 
   ```lm2
   geo\tessellation\libtess2\tessGetStatus(input_tess)
@@ -107,11 +107,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_491fe1e976dbd214).
 
-- [`geo\tessellation\tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L4771)
+- [`geo\tessellation\tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L5624)
 
   tessGetVertexCount() — возвращает количество vertex в мозаичном выводе.
 
-  **Форма вызова [`tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L4771):**
+  **Форма вызова [`tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L5624):**
 
   ```lm2
   geo\tessellation\libtess2\tessGetVertexCount(input_tess)
@@ -123,11 +123,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_26428dc780dcabde).
 
-- [`geo\tessellation\tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L4745)
+- [`geo\tessellation\tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L5642)
 
   tessGetVertexIndices() — возвращает pointer на index первой vertex. index vertex можно использовать для сопоставления сгенерированных vertex с исходными vertex. Каждая точка, добавленная с помощью tessAddContour(), получит новый index, начинающийся с 0. Новым vertex, сгенерированным на пересечениях отрезков, присваивается значение TESS_UNDEF.
 
-  **Форма вызова [`tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L4745):**
+  **Форма вызова [`tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L5642):**
 
   ```lm2
   geo\tessellation\libtess2\tessGetVertexIndices(input_tess)
@@ -139,11 +139,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_23b1ed6ae05fe9de).
 
-- [`geo\tessellation\tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L4755)
+- [`geo\tessellation\tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L5652)
 
   tessGetVertices() — Возвращает pointer на первую координату первой vertex.
 
-  **Форма вызова [`tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L4755):**
+  **Форма вызова [`tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L5652):**
 
   ```lm2
   geo\tessellation\libtess2\tessGetVertices(input_tess)
@@ -155,13 +155,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_837d0492d29616a5).
 
-- [`geo\tessellation\tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L4714)
+- [`geo\tessellation\tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L5595)
 
   Пример использования:
 
   **Результат:** новый object тесселятора.
 
-  **Форма вызова [`tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L4714):**
+  **Форма вызова [`tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L5595):**
 
   ```lm2
   geo\tessellation\libtess2\tessNewTess(input_alloc)
@@ -173,11 +173,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_0523c7767eee8e2b).
 
-- [`geo\tessellation\tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L4678)
+- [`geo\tessellation\tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L5558)
 
   tessSetOption() — переключает дополнительные parameter тесселяции. parameter: option — одно из значений TessOption — 1, если включено, 0, если отключено.
 
-  **Форма вызова [`tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L4678):**
+  **Форма вызова [`tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L5558):**
 
   ```lm2
   geo\tessellation\libtess2\tessSetOption(input_tess input_option input_value)
@@ -189,13 +189,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_62ed488404da0ee2).
 
-- [`geo\tessellation\tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L4702)
+- [`geo\tessellation\tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L5583)
 
   tessTesselate() — мозаичные контуры. parameter: tess — pointer на object тесселятора. windingRule — правила намотки, используемые для тесселяции, должны быть одним из TessWindingRule. elementType — определяет type элемента результата тесселяции, должен быть одним из TessElementType. polySize — определяет максимальное количество vertex на полигоны, если выходные данные представляют собой полигоны. vertexSize - определяет количество координат в vertex результата тесселяции, должно быть 2 или 3. нормальный - определяет нормаль входных контуров, при нулевом значении нормаль рассчитывается автоматически.
 
   **Результат:** 1 в случае успеха, 0 в случае неудачи (tessGetStatus можно использовать после, чтобы получить более конкретный статус ошибки)
 
-  **Форма вызова [`tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L4702):**
+  **Форма вызова [`tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L5583):**
 
   ```lm2
   geo\tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)
@@ -217,7 +217,7 @@
 ```lm2
 Examples:
     usage:
-        @c.TESStesselator: tess
+        @geo\tessellation\libtess2\TESStesselator: tess
         return: int
         run:
             return: geo\tessellation\tessGetElementCount(tess)
@@ -236,6 +236,6 @@ Examples:
 
 Проверка ожидает нативный результат: `1`.
 
-[Пример LMX](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2#L60)
+[Пример LMX](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2#L61)
 
 Статус исполнения проверок: `NOT_RUN`.

@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| NNabla C Runtime | [Справка](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L1864) | Исполнение сетей NNabla с явными тензорами и контекстами функций. |
+| NNabla C Runtime | [Справка](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L2014) | Исполнение сетей NNabla с явными тензорами и контекстами функций. |
 
 ## Содержание
 
@@ -33,11 +33,11 @@
 | `data`, `size` | Буфер сериализованной сети и его размер в байтах для чтения/проверки NNB. |
 | `context` | Контекст выполнения, который связывается с прочитанной сетью NNB. |
 
-- [`ml\nnabla\allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2288)
+- [`ml\nnabla\allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2496)
 
   Выделить локальный context Flip
 
-  **Форма вызова [`allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2288):**
+  **Форма вызова [`allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2496):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
@@ -49,11 +49,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_36991db850eabe56).
 
-- [`ml\nnabla\allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2294)
+- [`ml\nnabla\allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2502)
 
   @}
 
-  **Форма вызова [`allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2294):**
+  **Форма вызова [`allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2502):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
@@ -65,11 +65,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_392539d46c2ad35a).
 
-- [`ml\nnabla\allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2312)
+- [`ml\nnabla\allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2520)
 
   @}
 
-  **Форма вызова [`allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2312):**
+  **Форма вызова [`allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2520):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
@@ -81,11 +81,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_acefa5d7f14cdfc5).
 
-- [`ml\nnabla\allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2318)
+- [`ml\nnabla\allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2526)
 
   @}
 
-  **Форма вызова [`allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2318):**
+  **Форма вызова [`allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2526):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
@@ -97,11 +97,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_52265642c0302fbe).
 
-- [`ml\nnabla\allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2438)
+- [`ml\nnabla\allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2646)
 
   Выделить локальный context Shift
 
-  **Форма вызова [`allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2438):**
+  **Форма вызова [`allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2646):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
@@ -113,11 +113,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_65b0fe3483d46ad5).
 
-- [`ml\nnabla\free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3032)
+- [`ml\nnabla\free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3240)
 
   Локальный context Free Flip
 
-  **Форма вызова [`free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3032):**
+  **Форма вызова [`free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3240):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
@@ -129,11 +129,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_b4aaf2256969bab9).
 
-- [`ml\nnabla\free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3038)
+- [`ml\nnabla\free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3246)
 
   Локальный context Free Identity
 
-  **Форма вызова [`free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3038):**
+  **Форма вызова [`free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3246):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
@@ -145,11 +145,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_60ed00a04facc59f).
 
-- [`ml\nnabla\free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3056)
+- [`ml\nnabla\free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3264)
 
   Бесплатный локальный context MatrixDiag
 
-  **Форма вызова [`free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3056):**
+  **Форма вызова [`free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3264):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
@@ -161,11 +161,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_8b337257f9077ac3).
 
-- [`ml\nnabla\free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3062)
+- [`ml\nnabla\free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3270)
 
   Бесплатный локальный context MatrixDiagPart
 
-  **Форма вызова [`free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3062):**
+  **Форма вызова [`free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3270):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
@@ -177,11 +177,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_ce4854e8aef1266e).
 
-- [`ml\nnabla\free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3182)
+- [`ml\nnabla\free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3390)
 
   Местный context Free Shift
 
-  **Форма вызова [`free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3182):**
+  **Форма вызова [`free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3390):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
@@ -193,9 +193,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_2c523d04c5c03512).
 
-- [`ml\nnabla\lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1966)
+- [`ml\nnabla\lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L2144)
 
-  **Форма вызова [`lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1966):**
+  **Форма вызова [`lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L2144):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data input_size)
@@ -215,11 +215,11 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3200)
+- [`ml\nnabla\free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3408)
 
   Локальный context Free Slice
 
-  **Форма вызова [`free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3200):**
+  **Форма вызова [`free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3408):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
@@ -231,11 +231,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_2d48eaa9a8a26d7b).
 
-- [`ml\nnabla\allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2456)
+- [`ml\nnabla\allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2664)
 
   Выделить локальный context Slice
 
-  **Форма вызова [`allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2456):**
+  **Форма вызова [`allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2664):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
@@ -247,11 +247,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_6ed5d0d6d85158e6).
 
-- [`ml\nnabla\allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2234)
+- [`ml\nnabla\allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2442)
 
   Выделить объединение локального context
 
-  **Форма вызова [`allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2234):**
+  **Форма вызова [`allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2442):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
@@ -263,11 +263,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_93d71af56bc1c8e4).
 
-- [`ml\nnabla\allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2372)
+- [`ml\nnabla\allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2580)
 
   Выделить локальный context Pad
 
-  **Форма вызова [`allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2372):**
+  **Форма вызова [`allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2580):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
@@ -279,11 +279,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_5494789656642022).
 
-- [`ml\nnabla\allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2420)
+- [`ml\nnabla\allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2628)
 
   Выделить локальный context Reshape
 
-  **Форма вызова [`allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2420):**
+  **Форма вызова [`allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2628):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
@@ -295,11 +295,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_7a936bd22f3e9ffe).
 
-- [`ml\nnabla\allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2468)
+- [`ml\nnabla\allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2676)
 
   Выделить локальный context разделения
 
-  **Форма вызова [`allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2468):**
+  **Форма вызова [`allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2676):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
@@ -311,11 +311,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_8d512ac152f0adff).
 
-- [`ml\nnabla\allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2474)
+- [`ml\nnabla\allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2682)
 
   Выделить локальный context stack
 
-  **Форма вызова [`allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2474):**
+  **Форма вызова [`allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2682):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
@@ -327,11 +327,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_161513a1a42f5ec1).
 
-- [`ml\nnabla\allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2510)
+- [`ml\nnabla\allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2718)
 
   Выделить Транспонировать локальный context
 
-  **Форма вызова [`allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2510):**
+  **Форма вызова [`allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2718):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
@@ -343,11 +343,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_840f13c0dc093370).
 
-- [`ml\nnabla\exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2606)
+- [`ml\nnabla\exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2814)
 
   Объединение руководителей
 
-  **Форма вызова [`exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2606):**
+  **Форма вызова [`exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2814):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_concatenate(input_f)
@@ -359,11 +359,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_7cc570286eb08c33).
 
-- [`ml\nnabla\exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L2792)
+- [`ml\nnabla\exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L3000)
 
   Исполнительное изменение формы
 
-  **Форма вызова [`exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L2792):**
+  **Форма вызова [`exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L3000):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_reshape(input_f)
@@ -375,11 +375,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_8c37f9962ab6d4f4).
 
-- [`ml\nnabla\exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L2828)
+- [`ml\nnabla\exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L3036)
 
   Исполнительный срез
 
-  **Форма вызова [`exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L2828):**
+  **Форма вызова [`exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L3036):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_slice(input_f)
@@ -391,11 +391,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_8b99bffc782babe6).
 
-- [`ml\nnabla\exec_split`](../../docs/core_catalog/bindings/ml.lm2#L2840)
+- [`ml\nnabla\exec_split`](../../docs/core_catalog/bindings/ml.lm2#L3048)
 
   Исполнительный Сплит
 
-  **Форма вызова [`exec_split`](../../docs/core_catalog/bindings/ml.lm2#L2840):**
+  **Форма вызова [`exec_split`](../../docs/core_catalog/bindings/ml.lm2#L3048):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_split(input_f)
@@ -407,11 +407,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_24f46ad650854baa).
 
-- [`ml\nnabla\exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L2846)
+- [`ml\nnabla\exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L3054)
 
   Исполнительный stack
 
-  **Форма вызова [`exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L2846):**
+  **Форма вызова [`exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L3054):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_stack(input_f)
@@ -423,11 +423,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_a684a1779518f0ae).
 
-- [`ml\nnabla\exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L2882)
+- [`ml\nnabla\exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L3090)
 
   Исполнительное транспонирование
 
-  **Форма вызова [`exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L2882):**
+  **Форма вызова [`exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L3090):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_transpose(input_f)
@@ -439,11 +439,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_0af84a6406c702bd).
 
-- [`ml\nnabla\free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2978)
+- [`ml\nnabla\free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3186)
 
   Свободное объединение локального context
 
-  **Форма вызова [`free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2978):**
+  **Форма вызова [`free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3186):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
@@ -455,11 +455,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_540975d1520f0e66).
 
-- [`ml\nnabla\free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3116)
+- [`ml\nnabla\free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3324)
 
   Локальный context Free Pad
 
-  **Форма вызова [`free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3116):**
+  **Форма вызова [`free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3324):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
@@ -471,11 +471,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_94f3c3a568f8127f).
 
-- [`ml\nnabla\free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3164)
+- [`ml\nnabla\free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3372)
 
   Бесплатное изменение локального context
 
-  **Форма вызова [`free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3164):**
+  **Форма вызова [`free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3372):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
@@ -487,11 +487,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_a23c07afc8727176).
 
-- [`ml\nnabla\free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3212)
+- [`ml\nnabla\free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3420)
 
   Свободный локальный context Сплита
 
-  **Форма вызова [`free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3212):**
+  **Форма вызова [`free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3420):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_split_local_context(input_f)
@@ -503,11 +503,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_894a4b745a7b23c4).
 
-- [`ml\nnabla\free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3218)
+- [`ml\nnabla\free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3426)
 
   Локальный context бесплатного stack
 
-  **Форма вызова [`free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3218):**
+  **Форма вызова [`free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3426):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
@@ -519,11 +519,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_b8f18d0f0f8e3606).
 
-- [`ml\nnabla\free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3254)
+- [`ml\nnabla\free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3462)
 
   Свободное транспонирование локального context
 
-  **Форма вызова [`free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3254):**
+  **Форма вызова [`free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3462):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
@@ -546,11 +546,11 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2150)
+- [`ml\nnabla\allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2358)
 
   @}
 
-  **Форма вызова [`allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2150):**
+  **Форма вызова [`allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2358):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
@@ -562,11 +562,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_5053ff09decb8782).
 
-- [`ml\nnabla\allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2156)
+- [`ml\nnabla\allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2364)
 
   Выделить локальный context Add2
 
-  **Форма вызова [`allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2156):**
+  **Форма вызова [`allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2364):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
@@ -578,11 +578,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_9ec1a82c1083b50d).
 
-- [`ml\nnabla\allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2162)
+- [`ml\nnabla\allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2370)
 
   Выделить локальный context AddScalar
 
-  **Форма вызова [`allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2162):**
+  **Форма вызова [`allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2370):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
@@ -594,11 +594,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_3d0e2bc3ff24ae3e).
 
-- [`ml\nnabla\allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2264)
+- [`ml\nnabla\allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2472)
 
   Выделить локальный context Div2
 
-  **Форма вызова [`allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2264):**
+  **Форма вызова [`allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2472):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
@@ -610,11 +610,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_dd05833c327893a0).
 
-- [`ml\nnabla\allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2282)
+- [`ml\nnabla\allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2490)
 
   @}
 
-  **Форма вызова [`allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2282):**
+  **Форма вызова [`allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2490):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
@@ -626,11 +626,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_435073533d505420).
 
-- [`ml\nnabla\allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2306)
+- [`ml\nnabla\allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2514)
 
   @}
 
-  **Форма вызова [`allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2306):**
+  **Форма вызова [`allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2514):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
@@ -642,11 +642,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_fc0494b0ecfa5eb2).
 
-- [`ml\nnabla\allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2330)
+- [`ml\nnabla\allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2538)
 
   @}
 
-  **Форма вызова [`allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2330):**
+  **Форма вызова [`allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2538):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
@@ -658,11 +658,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_8b02b6363d60098f).
 
-- [`ml\nnabla\allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2336)
+- [`ml\nnabla\allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2544)
 
   Выделить локальный context MaximumScalar
 
-  **Форма вызова [`allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2336):**
+  **Форма вызова [`allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2544):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
@@ -674,11 +674,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_5518bb03eb4b9013).
 
-- [`ml\nnabla\allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2348)
+- [`ml\nnabla\allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2556)
 
   @}
 
-  **Форма вызова [`allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2348):**
+  **Форма вызова [`allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2556):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
@@ -690,11 +690,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_09ed25762606e064).
 
-- [`ml\nnabla\allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2354)
+- [`ml\nnabla\allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2562)
 
   Выделить локальный context MinimumScalar
 
-  **Форма вызова [`allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2354):**
+  **Форма вызова [`allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2562):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
@@ -706,11 +706,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_d6f7942b84dfb584).
 
-- [`ml\nnabla\allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2360)
+- [`ml\nnabla\allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2568)
 
   Выделить локальный context Mul2
 
-  **Форма вызова [`allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2360):**
+  **Форма вызова [`allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2568):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
@@ -722,11 +722,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_a07566dda4c12aa2).
 
-- [`ml\nnabla\allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2366)
+- [`ml\nnabla\allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2574)
 
   Выделить локальный context MulScalar
 
-  **Форма вызова [`allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2366):**
+  **Форма вызова [`allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2574):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
@@ -738,11 +738,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_123240844b994c0c).
 
-- [`ml\nnabla\allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2378)
+- [`ml\nnabla\allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2586)
 
   Выделить локальный context Pow2
 
-  **Форма вызова [`allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2378):**
+  **Форма вызова [`allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2586):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
@@ -754,11 +754,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_1023a08d5cc1ee44).
 
-- [`ml\nnabla\allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2384)
+- [`ml\nnabla\allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2592)
 
   Выделить локальный context PowScalar
 
-  **Форма вызова [`allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2384):**
+  **Форма вызова [`allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2592):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
@@ -770,11 +770,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_3198bc7f2fe9668a).
 
-- [`ml\nnabla\allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2396)
+- [`ml\nnabla\allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2604)
 
   Выделить локальный context RDivScalar
 
-  **Форма вызова [`allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2396):**
+  **Форма вызова [`allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2604):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
@@ -786,11 +786,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_d98103235d3fe925).
 
-- [`ml\nnabla\allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2402)
+- [`ml\nnabla\allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2610)
 
   Выделить локальный context RPowScalar
 
-  **Форма вызова [`allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2402):**
+  **Форма вызова [`allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2610):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
@@ -802,11 +802,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_00f287e4c6a37d88).
 
-- [`ml\nnabla\allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2408)
+- [`ml\nnabla\allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2616)
 
   Выделить локальный context RSubScalar
 
-  **Форма вызова [`allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2408):**
+  **Форма вызова [`allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2616):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
@@ -818,11 +818,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_f6199dd4e96cd374).
 
-- [`ml\nnabla\allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2426)
+- [`ml\nnabla\allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2634)
 
   @}
 
-  **Форма вызова [`allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2426):**
+  **Форма вызова [`allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2634):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
@@ -834,11 +834,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_d0aaf1cdda55847f).
 
-- [`ml\nnabla\allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2450)
+- [`ml\nnabla\allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2658)
 
   Выделить локальный context Sign
 
-  **Форма вызова [`allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2450):**
+  **Форма вызова [`allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2658):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
@@ -850,11 +850,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_b54a518fb8afdbd1).
 
-- [`ml\nnabla\allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2480)
+- [`ml\nnabla\allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2688)
 
   Выделить локальный context Sub2
 
-  **Форма вызова [`allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2480):**
+  **Форма вызова [`allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2688):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
@@ -866,11 +866,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_99b20dbb724da28a).
 
-- [`ml\nnabla\exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2522)
+- [`ml\nnabla\exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2730)
 
   Исполнительный пресс
 
-  **Форма вызова [`exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2522):**
+  **Форма вызова [`exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2730):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_abs(input_f)
@@ -882,11 +882,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_7086e769364ea4bd).
 
-- [`ml\nnabla\exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2528)
+- [`ml\nnabla\exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2736)
 
   Руководитель Add2
 
-  **Форма вызова [`exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2528):**
+  **Форма вызова [`exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2736):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_add2(input_f)
@@ -898,11 +898,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_282e273706882684).
 
-- [`ml\nnabla\exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2534)
+- [`ml\nnabla\exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2742)
 
   Выполнить AddScalar.
 
-  **Форма вызова [`exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2534):**
+  **Форма вызова [`exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2742):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
@@ -914,11 +914,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_1def07b87fadd859).
 
-- [`ml\nnabla\exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2636)
+- [`ml\nnabla\exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2844)
 
   Выполнить Div2.
 
-  **Форма вызова [`exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2636):**
+  **Форма вызова [`exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2844):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_div2(input_f)
@@ -930,11 +930,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_449b35d5af6a5bfa).
 
-- [`ml\nnabla\exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2654)
+- [`ml\nnabla\exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2862)
 
   Опыт руководителя
 
-  **Форма вызова [`exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2654):**
+  **Форма вызова [`exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2862):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_exp(input_f)
@@ -946,11 +946,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_ced020ad915caba8).
 
-- [`ml\nnabla\exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2678)
+- [`ml\nnabla\exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2886)
 
   Журнал руководителей
 
-  **Форма вызова [`exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2678):**
+  **Форма вызова [`exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2886):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_log(input_f)
@@ -962,11 +962,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_23fbc208d4c2274d).
 
-- [`ml\nnabla\exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2702)
+- [`ml\nnabla\exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2910)
 
   Выполнить Maximum2.
 
-  **Форма вызова [`exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2702):**
+  **Форма вызова [`exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2910):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_maximum2(input_f)
@@ -978,11 +978,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_83ed4eaf01ca6c88).
 
-- [`ml\nnabla\exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2708)
+- [`ml\nnabla\exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2916)
 
   Выполнить MaximumScalar
 
-  **Форма вызова [`exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2708):**
+  **Форма вызова [`exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2916):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
@@ -994,11 +994,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_734d8e4cf305d6a9).
 
-- [`ml\nnabla\exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2720)
+- [`ml\nnabla\exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2928)
 
   Выполнить Minimum2.
 
-  **Форма вызова [`exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2720):**
+  **Форма вызова [`exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2928):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_minimum2(input_f)
@@ -1010,11 +1010,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_9bd220bceeb570ba).
 
-- [`ml\nnabla\exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2726)
+- [`ml\nnabla\exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2934)
 
   Выполнить MinimumScalar.
 
-  **Форма вызова [`exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2726):**
+  **Форма вызова [`exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2934):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
@@ -1026,11 +1026,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_eb5e6aa8b44ec3c5).
 
-- [`ml\nnabla\exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2732)
+- [`ml\nnabla\exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2940)
 
   Выполнить Mul2.
 
-  **Форма вызова [`exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2732):**
+  **Форма вызова [`exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2940):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_mul2(input_f)
@@ -1042,11 +1042,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_1d897cd503289f85).
 
-- [`ml\nnabla\exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2738)
+- [`ml\nnabla\exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2946)
 
   Исполнительный директор MulScalar
 
-  **Форма вызова [`exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2738):**
+  **Форма вызова [`exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2946):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
@@ -1058,11 +1058,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_bdc2e9efd03a3ebf).
 
-- [`ml\nnabla\exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2750)
+- [`ml\nnabla\exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2958)
 
   Исполнительный Pow2
 
-  **Форма вызова [`exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2750):**
+  **Форма вызова [`exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2958):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_pow2(input_f)
@@ -1074,11 +1074,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_698f22ad4c64d7a4).
 
-- [`ml\nnabla\exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2756)
+- [`ml\nnabla\exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2964)
 
   Исполнительный PowScalar
 
-  **Форма вызова [`exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2756):**
+  **Форма вызова [`exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2964):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
@@ -1090,11 +1090,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_9f37e5d84d429d91).
 
-- [`ml\nnabla\exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2768)
+- [`ml\nnabla\exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2976)
 
   Исполнительный RDivScalar
 
-  **Форма вызова [`exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2768):**
+  **Форма вызова [`exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2976):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
@@ -1106,11 +1106,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_63a0453383b93ed3).
 
-- [`ml\nnabla\exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2774)
+- [`ml\nnabla\exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2982)
 
   Исполнительный RPowScalar
 
-  **Форма вызова [`exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2774):**
+  **Форма вызова [`exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2982):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
@@ -1122,11 +1122,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_6f7712bdf7003dea).
 
-- [`ml\nnabla\exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2780)
+- [`ml\nnabla\exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2988)
 
   Исполнительный RSubScalar
 
-  **Форма вызова [`exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2780):**
+  **Форма вызова [`exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2988):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
@@ -1138,11 +1138,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_f4ec30306c760845).
 
-- [`ml\nnabla\exec_round`](../../docs/core_catalog/bindings/ml.lm2#L2798)
+- [`ml\nnabla\exec_round`](../../docs/core_catalog/bindings/ml.lm2#L3006)
 
   Исполнительный раунд
 
-  **Форма вызова [`exec_round`](../../docs/core_catalog/bindings/ml.lm2#L2798):**
+  **Форма вызова [`exec_round`](../../docs/core_catalog/bindings/ml.lm2#L3006):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_round(input_f)
@@ -1154,11 +1154,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_cddc7b815cbc124f).
 
-- [`ml\nnabla\exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L2822)
+- [`ml\nnabla\exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L3030)
 
   Знак руководителя
 
-  **Форма вызова [`exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L2822):**
+  **Форма вызова [`exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L3030):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_sign(input_f)
@@ -1170,11 +1170,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_6c991cfae0edf4e1).
 
-- [`ml\nnabla\exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L2852)
+- [`ml\nnabla\exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L3060)
 
   Выполнить Sub2
 
-  **Форма вызова [`exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L2852):**
+  **Форма вызова [`exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L3060):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_sub2(input_f)
@@ -1186,11 +1186,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_9feffe6a98ea6562).
 
-- [`ml\nnabla\free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2894)
+- [`ml\nnabla\free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3102)
 
   Свободный пресс в местном context
 
-  **Форма вызова [`free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2894):**
+  **Форма вызова [`free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3102):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
@@ -1202,11 +1202,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_be7be342afc396bc).
 
-- [`ml\nnabla\free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2900)
+- [`ml\nnabla\free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3108)
 
   Бесплатный локальный context Add2
 
-  **Форма вызова [`free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2900):**
+  **Форма вызова [`free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3108):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
@@ -1218,11 +1218,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_ba21cadd59e5b13f).
 
-- [`ml\nnabla\free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2906)
+- [`ml\nnabla\free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3114)
 
   Бесплатный локальный context AddScalar
 
-  **Форма вызова [`free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2906):**
+  **Форма вызова [`free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3114):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
@@ -1234,11 +1234,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_87fc70b9849dbe57).
 
-- [`ml\nnabla\free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3008)
+- [`ml\nnabla\free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3216)
 
   Бесплатный локальный context Div2
 
-  **Форма вызова [`free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3008):**
+  **Форма вызова [`free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3216):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
@@ -1250,11 +1250,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_5623847fdf52f4e7).
 
-- [`ml\nnabla\free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3026)
+- [`ml\nnabla\free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3234)
 
   Местный context свободного опыта
 
-  **Форма вызова [`free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3026):**
+  **Форма вызова [`free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3234):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
@@ -1266,11 +1266,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_d7291963c5aba664).
 
-- [`ml\nnabla\free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3050)
+- [`ml\nnabla\free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3258)
 
   Локальный context свободного журнала
 
-  **Форма вызова [`free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3050):**
+  **Форма вызова [`free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3258):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_log_local_context(input_f)
@@ -1282,11 +1282,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_1a15935e408397e4).
 
-- [`ml\nnabla\free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3074)
+- [`ml\nnabla\free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3282)
 
   Бесплатный локальный context Maximum2
 
-  **Форма вызова [`free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3074):**
+  **Форма вызова [`free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3282):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
@@ -1298,11 +1298,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_cf18be5fa3d7e2b9).
 
-- [`ml\nnabla\free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3080)
+- [`ml\nnabla\free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3288)
 
   Свободный локальный context MaximumScalar
 
-  **Форма вызова [`free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3080):**
+  **Форма вызова [`free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3288):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
@@ -1314,11 +1314,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_be41390369c3d5c2).
 
-- [`ml\nnabla\free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3092)
+- [`ml\nnabla\free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3300)
 
   Освободить local context Minimum2.
 
-  **Форма вызова [`free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3092):**
+  **Форма вызова [`free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3300):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
@@ -1330,11 +1330,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_1237832555f3b29c).
 
-- [`ml\nnabla\free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3098)
+- [`ml\nnabla\free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3306)
 
   Освободить локальный context MinimumScalar.
 
-  **Форма вызова [`free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3098):**
+  **Форма вызова [`free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3306):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
@@ -1346,11 +1346,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_839e38b1f7bf17a5).
 
-- [`ml\nnabla\free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3104)
+- [`ml\nnabla\free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3312)
 
   Бесплатный локальный context Mul2
 
-  **Форма вызова [`free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3104):**
+  **Форма вызова [`free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3312):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
@@ -1362,11 +1362,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_dd356a151a973a06).
 
-- [`ml\nnabla\free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3110)
+- [`ml\nnabla\free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3318)
 
   Свободный локальный context MulScalar
 
-  **Форма вызова [`free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3110):**
+  **Форма вызова [`free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3318):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
@@ -1378,11 +1378,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_880b35d49d99e501).
 
-- [`ml\nnabla\free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3122)
+- [`ml\nnabla\free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3330)
 
   Бесплатный локальный context Pow2
 
-  **Форма вызова [`free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3122):**
+  **Форма вызова [`free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3330):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
@@ -1394,11 +1394,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_319ff3bef1fe7167).
 
-- [`ml\nnabla\free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3128)
+- [`ml\nnabla\free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3336)
 
   Бесплатный локальный context PowScalar
 
-  **Форма вызова [`free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3128):**
+  **Форма вызова [`free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3336):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
@@ -1410,11 +1410,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_b216e78234a5273e).
 
-- [`ml\nnabla\free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3140)
+- [`ml\nnabla\free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3348)
 
   Бесплатный локальный context RDivScalar
 
-  **Форма вызова [`free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3140):**
+  **Форма вызова [`free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3348):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
@@ -1426,11 +1426,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_50a3385bcb5319c5).
 
-- [`ml\nnabla\free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3146)
+- [`ml\nnabla\free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3354)
 
   Бесплатный локальный context RPowScalar
 
-  **Форма вызова [`free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3146):**
+  **Форма вызова [`free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3354):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
@@ -1442,11 +1442,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_a859cc9c441bafff).
 
-- [`ml\nnabla\free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3152)
+- [`ml\nnabla\free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3360)
 
   Свободный локальный context RSubScalar
 
-  **Форма вызова [`free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3152):**
+  **Форма вызова [`free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3360):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
@@ -1458,11 +1458,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_08fad4a89d68eb14).
 
-- [`ml\nnabla\free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3170)
+- [`ml\nnabla\free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3378)
 
   Бесплатный раунд в местном context
 
-  **Форма вызова [`free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3170):**
+  **Форма вызова [`free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3378):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_round_local_context(input_f)
@@ -1474,11 +1474,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_bc59c96fa6b796dc).
 
-- [`ml\nnabla\free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3194)
+- [`ml\nnabla\free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3402)
 
   Бесплатный знак в местном context
 
-  **Форма вызова [`free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3194):**
+  **Форма вызова [`free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3402):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
@@ -1490,11 +1490,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_bda6fc2c0b3374dd).
 
-- [`ml\nnabla\free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3224)
+- [`ml\nnabla\free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3432)
 
   Бесплатный локальный context Sub2
 
-  **Форма вызова [`free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3224):**
+  **Форма вызова [`free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3432):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
@@ -1511,11 +1511,11 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2180)
+- [`ml\nnabla\allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2388)
 
   Выделить локальный context BatchMatmul
 
-  **Форма вызова [`allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2180):**
+  **Форма вызова [`allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2388):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
@@ -1527,11 +1527,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_2e6de29dee3316fc).
 
-- [`ml\nnabla\exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2552)
+- [`ml\nnabla\exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2760)
 
   Exec BatchMatmul
 
-  **Форма вызова [`exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2552):**
+  **Форма вызова [`exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2760):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
@@ -1543,11 +1543,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_1af3c3f7fbccb42f).
 
-- [`ml\nnabla\free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2924)
+- [`ml\nnabla\free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3132)
 
   Бесплатный локальный context BatchMatmul
 
-  **Форма вызова [`free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2924):**
+  **Форма вызова [`free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3132):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
@@ -1564,11 +1564,11 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2186)
+- [`ml\nnabla\allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2394)
 
   Выделить локальный context BatchNormalization
 
-  **Форма вызова [`allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2186):**
+  **Форма вызова [`allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2394):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
@@ -1580,11 +1580,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_fa6fb2d6c48d434e).
 
-- [`ml\nnabla\exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2558)
+- [`ml\nnabla\exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2766)
 
   Выполнить BatchNormalization.
 
-  **Форма вызова [`exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2558):**
+  **Форма вызова [`exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2766):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
@@ -1596,11 +1596,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_1c38ae42c07e6d5a).
 
-- [`ml\nnabla\free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2930)
+- [`ml\nnabla\free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3138)
 
   Локальный context Free BatchNormalization
 
-  **Форма вызова [`free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2930):**
+  **Форма вызова [`free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3138):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
@@ -1617,11 +1617,11 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2342)
+- [`ml\nnabla\allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2550)
 
   Выделить локальный context MeanSubtraction
 
-  **Форма вызова [`allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2342):**
+  **Форма вызова [`allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2550):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
@@ -1633,11 +1633,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_83381025bcfbee43).
 
-- [`ml\nnabla\exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2714)
+- [`ml\nnabla\exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2922)
 
   Выполнить MeanSubtraction.
 
-  **Форма вызова [`exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2714):**
+  **Форма вызова [`exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2922):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
@@ -1649,11 +1649,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_b63a70e5b2148838).
 
-- [`ml\nnabla\free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3086)
+- [`ml\nnabla\free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3294)
 
   Свободный локальный context MeanSubtraction
 
-  **Форма вызова [`free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3086):**
+  **Форма вызова [`free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3294):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
@@ -1670,11 +1670,11 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2486)
+- [`ml\nnabla\allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2694)
 
   Выделить сумму в локальном context
 
-  **Форма вызова [`allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2486):**
+  **Форма вызова [`allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2694):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
@@ -1686,11 +1686,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_bafb130cca2e6e0b).
 
-- [`ml\nnabla\exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L2858)
+- [`ml\nnabla\exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L3066)
 
   Исполнительная сумма
 
-  **Форма вызова [`exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L2858):**
+  **Форма вызова [`exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L3066):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_sum(input_f)
@@ -1702,11 +1702,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_a05a946e247687a2).
 
-- [`ml\nnabla\free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3230)
+- [`ml\nnabla\free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3438)
 
   Свободная сумма в местном context
 
-  **Форма вызова [`free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3230):**
+  **Форма вызова [`free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3438):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
@@ -1729,11 +1729,11 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2204)
+- [`ml\nnabla\allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2412)
 
   @}
 
-  **Форма вызова [`allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2204):**
+  **Форма вызова [`allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2412):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
@@ -1745,11 +1745,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_19fb4dcc0e3a0dda).
 
-- [`ml\nnabla\allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2210)
+- [`ml\nnabla\allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2418)
 
   @}
 
-  **Форма вызова [`allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2210):**
+  **Форма вызова [`allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2418):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
@@ -1761,11 +1761,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_c84735183e4303a9).
 
-- [`ml\nnabla\allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2246)
+- [`ml\nnabla\allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2454)
 
   Выделить локальный context CReLU
 
-  **Форма вызова [`allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2246):**
+  **Форма вызова [`allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2454):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
@@ -1777,11 +1777,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_776cd883c107ccb1).
 
-- [`ml\nnabla\allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2300)
+- [`ml\nnabla\allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2508)
 
   Выделить локальный context LeakyReLU
 
-  **Форма вызова [`allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2300):**
+  **Форма вызова [`allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2508):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
@@ -1793,11 +1793,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_9c57e20451a117c5).
 
-- [`ml\nnabla\allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2390)
+- [`ml\nnabla\allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2598)
 
   Выделить локальный context PReLU
 
-  **Форма вызова [`allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2390):**
+  **Форма вызова [`allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2598):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
@@ -1809,11 +1809,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_ffb17441094d1876).
 
-- [`ml\nnabla\allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2414)
+- [`ml\nnabla\allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2622)
 
   Выделить локальный context ReLU
 
-  **Форма вызова [`allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2414):**
+  **Форма вызова [`allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2622):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
@@ -1825,11 +1825,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_59c8d73901f148d4).
 
-- [`ml\nnabla\allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2444)
+- [`ml\nnabla\allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2652)
 
   @}
 
-  **Форма вызова [`allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2444):**
+  **Форма вызова [`allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2652):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
@@ -1841,11 +1841,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_c73ba4d6c315c569).
 
-- [`ml\nnabla\allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2504)
+- [`ml\nnabla\allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2712)
 
   @}
 
-  **Форма вызова [`allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2504):**
+  **Форма вызова [`allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2712):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
@@ -1857,11 +1857,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_43c5d4ac7645850c).
 
-- [`ml\nnabla\exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2576)
+- [`ml\nnabla\exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2784)
 
   Выполнить BinarySigmoid.
 
-  **Форма вызова [`exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2576):**
+  **Форма вызова [`exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2784):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
@@ -1873,11 +1873,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_c87603918a2192b3).
 
-- [`ml\nnabla\exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2582)
+- [`ml\nnabla\exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2790)
 
   Выполнить BinaryTanh.
 
-  **Форма вызова [`exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2582):**
+  **Форма вызова [`exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2790):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
@@ -1889,11 +1889,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_80ac6c33a35b36e1).
 
-- [`ml\nnabla\exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2618)
+- [`ml\nnabla\exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2826)
 
   Исполнительный директор CReLU
 
-  **Форма вызова [`exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2618):**
+  **Форма вызова [`exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2826):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
@@ -1905,11 +1905,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_aeb08e320766394f).
 
-- [`ml\nnabla\exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2672)
+- [`ml\nnabla\exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2880)
 
   Исполнительный директор LeakyReLU
 
-  **Форма вызова [`exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2672):**
+  **Форма вызова [`exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2880):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
@@ -1921,11 +1921,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_1f267960f1fa1ea8).
 
-- [`ml\nnabla\exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2762)
+- [`ml\nnabla\exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2970)
 
   Выполнить PReLU
 
-  **Форма вызова [`exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2762):**
+  **Форма вызова [`exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2970):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_prelu(input_f)
@@ -1937,11 +1937,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_e270ea391425ce7e).
 
-- [`ml\nnabla\exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2786)
+- [`ml\nnabla\exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2994)
 
   Выполнить ReLU.
 
-  **Форма вызова [`exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2786):**
+  **Форма вызова [`exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2994):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_relu(input_f)
@@ -1953,11 +1953,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_042a9c4f38cc5ef9).
 
-- [`ml\nnabla\exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2816)
+- [`ml\nnabla\exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3024)
 
   Исполнительный сигмовидный
 
-  **Форма вызова [`exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2816):**
+  **Форма вызова [`exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3024):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
@@ -1969,11 +1969,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_6930e6513f04ad28).
 
-- [`ml\nnabla\exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2876)
+- [`ml\nnabla\exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3084)
 
   Исполнительный Тан
 
-  **Форма вызова [`exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2876):**
+  **Форма вызова [`exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3084):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_tanh(input_f)
@@ -1985,11 +1985,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_e39505f7d633c434).
 
-- [`ml\nnabla\free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2948)
+- [`ml\nnabla\free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3156)
 
   Бесплатный локальный context BinarySigmoid
 
-  **Форма вызова [`free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2948):**
+  **Форма вызова [`free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3156):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
@@ -2001,11 +2001,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_1f2865b968cc3bee).
 
-- [`ml\nnabla\free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2954)
+- [`ml\nnabla\free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3162)
 
   Бесплатный локальный context BinaryTanh
 
-  **Форма вызова [`free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2954):**
+  **Форма вызова [`free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3162):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
@@ -2017,11 +2017,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_5ecad27a81a689f9).
 
-- [`ml\nnabla\free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2990)
+- [`ml\nnabla\free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3198)
 
   Бесплатный локальный context CReLU
 
-  **Форма вызова [`free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2990):**
+  **Форма вызова [`free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3198):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
@@ -2033,11 +2033,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_0aea2e13a9fc07a1).
 
-- [`ml\nnabla\free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3044)
+- [`ml\nnabla\free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3252)
 
   Бесплатный локальный context LeakyReLU
 
-  **Форма вызова [`free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3044):**
+  **Форма вызова [`free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3252):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
@@ -2049,11 +2049,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_5fdf4b1547ba3f2c).
 
-- [`ml\nnabla\free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3134)
+- [`ml\nnabla\free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3342)
 
   Бесплатный локальный context PReLU
 
-  **Форма вызова [`free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3134):**
+  **Форма вызова [`free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3342):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
@@ -2065,11 +2065,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_af0b10a3866a2e3e).
 
-- [`ml\nnabla\free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3158)
+- [`ml\nnabla\free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3366)
 
   Бесплатный локальный context ReLU
 
-  **Форма вызова [`free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3158):**
+  **Форма вызова [`free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3366):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
@@ -2081,11 +2081,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_4bfb250ef919b4d7).
 
-- [`ml\nnabla\free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3188)
+- [`ml\nnabla\free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3396)
 
   Свободный локальный context сигмовидной кишки
 
-  **Форма вызова [`free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3188):**
+  **Форма вызова [`free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3396):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
@@ -2097,11 +2097,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_d02eb93e3da8ffd8).
 
-- [`ml\nnabla\free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3248)
+- [`ml\nnabla\free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3456)
 
   Свободный местный context Таня
 
-  **Форма вызова [`free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3248):**
+  **Форма вызова [`free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3456):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
@@ -2118,11 +2118,11 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2228)
+- [`ml\nnabla\allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2436)
 
   Выделить локальный context CELU
 
-  **Форма вызова [`allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2228):**
+  **Форма вызова [`allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2436):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
@@ -2134,11 +2134,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_27736f5621e9abb5).
 
-- [`ml\nnabla\allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2276)
+- [`ml\nnabla\allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2484)
 
   Выделить локальный context ELU
 
-  **Форма вызова [`allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2276):**
+  **Форма вызова [`allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2484):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
@@ -2150,11 +2150,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_6931f941e795126e).
 
-- [`ml\nnabla\allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2432)
+- [`ml\nnabla\allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2640)
 
   Выделить локальный context SELU
 
-  **Форма вызова [`allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2432):**
+  **Форма вызова [`allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2640):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
@@ -2166,11 +2166,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_cf88b6116eb48b2e).
 
-- [`ml\nnabla\allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2498)
+- [`ml\nnabla\allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2706)
 
   @}
 
-  **Форма вызова [`allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2498):**
+  **Форма вызова [`allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2706):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
@@ -2182,11 +2182,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_aaae92efb48a9079).
 
-- [`ml\nnabla\exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2600)
+- [`ml\nnabla\exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2808)
 
   Исполнительный CELU
 
-  **Форма вызова [`exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2600):**
+  **Форма вызова [`exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2808):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
@@ -2198,11 +2198,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_b3f07a8d2e83b1a3).
 
-- [`ml\nnabla\exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2648)
+- [`ml\nnabla\exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2856)
 
   Исполнительный ELU
 
-  **Форма вызова [`exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2648):**
+  **Форма вызова [`exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2856):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_elu(input_f)
@@ -2214,11 +2214,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_553420b88ae17257).
 
-- [`ml\nnabla\exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L2804)
+- [`ml\nnabla\exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L3012)
 
   Исполнительный SELU
 
-  **Форма вызова [`exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L2804):**
+  **Форма вызова [`exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L3012):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_selu(input_f)
@@ -2230,11 +2230,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_6ed9bef827618b00).
 
-- [`ml\nnabla\exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L2870)
+- [`ml\nnabla\exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L3078)
 
   Исполнительный Свиш
 
-  **Форма вызова [`exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L2870):**
+  **Форма вызова [`exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L3078):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_swish(input_f)
@@ -2246,11 +2246,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_1604ca3d7fa0b3d0).
 
-- [`ml\nnabla\free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2972)
+- [`ml\nnabla\free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3180)
 
   Бесплатный локальный context CELU
 
-  **Форма вызова [`free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2972):**
+  **Форма вызова [`free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3180):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
@@ -2262,11 +2262,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_aa7c9fe455e88bd6).
 
-- [`ml\nnabla\free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3020)
+- [`ml\nnabla\free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3228)
 
   Бесплатный локальный context ELU
 
-  **Форма вызова [`free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3020):**
+  **Форма вызова [`free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3228):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
@@ -2278,11 +2278,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_870ffe1ed0e4599d).
 
-- [`ml\nnabla\free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3176)
+- [`ml\nnabla\free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3384)
 
   Бесплатный локальный context SELU
 
-  **Форма вызова [`free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3176):**
+  **Форма вызова [`free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3384):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
@@ -2294,11 +2294,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_28ed0a7a4c290114).
 
-- [`ml\nnabla\free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3242)
+- [`ml\nnabla\free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3450)
 
   Бесплатный местный context Swish
 
-  **Форма вызова [`free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3242):**
+  **Форма вызова [`free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3450):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
@@ -2315,11 +2315,11 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2462)
+- [`ml\nnabla\allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2670)
 
   Выделить локальный context Softmax
 
-  **Форма вызова [`allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2462):**
+  **Форма вызова [`allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2670):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
@@ -2331,11 +2331,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_dd58b140fae6efa8).
 
-- [`ml\nnabla\exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L2834)
+- [`ml\nnabla\exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L3042)
 
   Исполнительный директор Softmax
 
-  **Форма вызова [`exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L2834):**
+  **Форма вызова [`exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L3042):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_softmax(input_f)
@@ -2347,11 +2347,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_37a9350ce8f5a4e4).
 
-- [`ml\nnabla\free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3206)
+- [`ml\nnabla\free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3414)
 
   Бесплатный локальный context Softmax
 
-  **Форма вызова [`free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3206):**
+  **Форма вызова [`free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3414):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
@@ -2370,11 +2370,11 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2174)
+- [`ml\nnabla\allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2382)
 
   Выделить локальный context AveragePooling
 
-  **Форма вызова [`allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2174):**
+  **Форма вызова [`allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2382):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
@@ -2386,11 +2386,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_94cb100905f18b80).
 
-- [`ml\nnabla\allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2198)
+- [`ml\nnabla\allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2406)
 
   Выделить локальный context BinaryConnectConvolution
 
-  **Форма вызова [`allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2198):**
+  **Форма вызова [`allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2406):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(input_f)
@@ -2402,11 +2402,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_e2e3bb43d74776db).
 
-- [`ml\nnabla\allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2222)
+- [`ml\nnabla\allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2430)
 
   Выделить локальный context BinaryWeightConvolution
 
-  **Форма вызова [`allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2222):**
+  **Форма вызова [`allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2430):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(input_f)
@@ -2418,11 +2418,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_da2acd6ad9615584).
 
-- [`ml\nnabla\allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2240)
+- [`ml\nnabla\allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2448)
 
   Выделить локальный context свертки
 
-  **Форма вызова [`allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2240):**
+  **Форма вызова [`allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2448):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
@@ -2434,11 +2434,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_c801c84e1c7dd0a9).
 
-- [`ml\nnabla\allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2252)
+- [`ml\nnabla\allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2460)
 
   Выделить локальный context деконволюции
 
-  **Форма вызова [`allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2252):**
+  **Форма вызова [`allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2460):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
@@ -2450,11 +2450,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_d3a6651e9f76a17c).
 
-- [`ml\nnabla\allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2258)
+- [`ml\nnabla\allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2466)
 
   Выделить локальный context DepthwiseConvolution
 
-  **Форма вызова [`allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2258):**
+  **Форма вызова [`allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2466):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
@@ -2466,11 +2466,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_b6599fcf28bc6a07).
 
-- [`ml\nnabla\allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2324)
+- [`ml\nnabla\allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2532)
 
   Выделить локальный context MaxPooling
 
-  **Форма вызова [`allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2324):**
+  **Форма вызова [`allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2532):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
@@ -2482,11 +2482,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_6219b501b40f60ee).
 
-- [`ml\nnabla\allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2492)
+- [`ml\nnabla\allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2700)
 
   Выделить локальный context SumPooling
 
-  **Форма вызова [`allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2492):**
+  **Форма вызова [`allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2700):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
@@ -2498,11 +2498,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_70a43997e00a24a6).
 
-- [`ml\nnabla\allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2516)
+- [`ml\nnabla\allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2724)
 
   Выделение локального context отмены пула
 
-  **Форма вызова [`allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2516):**
+  **Форма вызова [`allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2724):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
@@ -2514,11 +2514,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_1fd3b66a0b72e0d0).
 
-- [`ml\nnabla\exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2546)
+- [`ml\nnabla\exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2754)
 
   Exec AveragePooling
 
-  **Форма вызова [`exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2546):**
+  **Форма вызова [`exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2754):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
@@ -2530,11 +2530,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_1c74c741a4cf3ecb).
 
-- [`ml\nnabla\exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2570)
+- [`ml\nnabla\exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2778)
 
   Exec BinaryConnectConvolution
 
-  **Форма вызова [`exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2570):**
+  **Форма вызова [`exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2778):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
@@ -2546,11 +2546,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_db6daca4fa240ad8).
 
-- [`ml\nnabla\exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2594)
+- [`ml\nnabla\exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2802)
 
   Exec BinaryWeightConvolution
 
-  **Форма вызова [`exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2594):**
+  **Форма вызова [`exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2802):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
@@ -2562,11 +2562,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_e9f270b5743180a7).
 
-- [`ml\nnabla\exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2612)
+- [`ml\nnabla\exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2820)
 
   Исполнительная свертка
 
-  **Форма вызова [`exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2612):**
+  **Форма вызова [`exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2820):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_convolution(input_f)
@@ -2578,11 +2578,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_02ccca4aec0d4641).
 
-- [`ml\nnabla\exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2624)
+- [`ml\nnabla\exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2832)
 
   Исполнительная деконволюция
 
-  **Форма вызова [`exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2624):**
+  **Форма вызова [`exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2832):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
@@ -2594,11 +2594,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_22428a19631acee5).
 
-- [`ml\nnabla\exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2630)
+- [`ml\nnabla\exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2838)
 
   Exec DepthwiseConvolution
 
-  **Форма вызова [`exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2630):**
+  **Форма вызова [`exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2838):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
@@ -2610,11 +2610,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_f4615defc46f9b8a).
 
-- [`ml\nnabla\exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2696)
+- [`ml\nnabla\exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2904)
 
   Выполнить MaxPooling.
 
-  **Форма вызова [`exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2696):**
+  **Форма вызова [`exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2904):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
@@ -2626,11 +2626,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_b530a8ad3d9cbf62).
 
-- [`ml\nnabla\exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2864)
+- [`ml\nnabla\exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L3072)
 
   Выполнить SumPooling
 
-  **Форма вызова [`exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2864):**
+  **Форма вызова [`exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L3072):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
@@ -2642,11 +2642,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_db7231f3c9d87072).
 
-- [`ml\nnabla\exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L2888)
+- [`ml\nnabla\exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L3096)
 
   Эксплуатация
 
-  **Форма вызова [`exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L2888):**
+  **Форма вызова [`exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L3096):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_unpooling(input_f)
@@ -2658,11 +2658,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_d9343089e08687dd).
 
-- [`ml\nnabla\free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2918)
+- [`ml\nnabla\free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3126)
 
   Бесплатный локальный context AveragePooling
 
-  **Форма вызова [`free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2918):**
+  **Форма вызова [`free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3126):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
@@ -2674,11 +2674,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_2353530d2f62e9c9).
 
-- [`ml\nnabla\free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2942)
+- [`ml\nnabla\free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3150)
 
   Бесплатный локальный context BinaryConnectConvolution
 
-  **Форма вызова [`free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2942):**
+  **Форма вызова [`free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3150):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f)
@@ -2690,11 +2690,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_f026de18208aed2d).
 
-- [`ml\nnabla\free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2966)
+- [`ml\nnabla\free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3174)
 
   Бесплатный локальный context BinaryWeightConvolution
 
-  **Форма вызова [`free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2966):**
+  **Форма вызова [`free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3174):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
@@ -2706,11 +2706,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_4b3d2f16b774a84b).
 
-- [`ml\nnabla\free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2984)
+- [`ml\nnabla\free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3192)
 
   Локальный context Free Convolution
 
-  **Форма вызова [`free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2984):**
+  **Форма вызова [`free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3192):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
@@ -2722,11 +2722,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_9d2e1539bfc71796).
 
-- [`ml\nnabla\free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2996)
+- [`ml\nnabla\free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3204)
 
   Локальный context свободной деконволюции
 
-  **Форма вызова [`free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2996):**
+  **Форма вызова [`free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3204):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
@@ -2738,11 +2738,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_82f07069f2a35148).
 
-- [`ml\nnabla\free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3002)
+- [`ml\nnabla\free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3210)
 
   Бесплатный локальный context DepthwiseConvolution
 
-  **Форма вызова [`free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3002):**
+  **Форма вызова [`free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3210):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
@@ -2754,11 +2754,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_d8cd9e12b8403932).
 
-- [`ml\nnabla\free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3068)
+- [`ml\nnabla\free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3276)
 
   Бесплатный локальный context MaxPooling
 
-  **Форма вызова [`free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3068):**
+  **Форма вызова [`free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3276):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
@@ -2770,11 +2770,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_7a0cb2c764214d2d).
 
-- [`ml\nnabla\free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3236)
+- [`ml\nnabla\free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3444)
 
   Бесплатный локальный context SumPooling
 
-  **Форма вызова [`free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3236):**
+  **Форма вызова [`free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3444):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
@@ -2786,11 +2786,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_7742a0cef16ba174).
 
-- [`ml\nnabla\free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3260)
+- [`ml\nnabla\free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3468)
 
   Бесплатное удаление локального context
 
-  **Форма вызова [`free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3260):**
+  **Форма вызова [`free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3468):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
@@ -2812,13 +2812,13 @@
 | `f`, `type`, `allocate_local_context` | Объект функции, её тип и callback создания локального состояния для регистрации операции. |
 | `user_malloc`, `user_free` | Callback выделения и освобождения памяти переменных runtime. |
 
-- [`ml\nnabla\rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L1952)
+- [`ml\nnabla\rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L2130)
 
   Добавьте callback в context времени выполнения.
 
   **Результат:** `rt_return_value_t`
 
-  **Форма вызова [`rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L1952):**
+  **Форма вызова [`rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L2130):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_allocate_local_context)
@@ -2830,11 +2830,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_0cbb6064365e6d3c).
 
-- [`ml\nnabla\allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2168)
+- [`ml\nnabla\allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2376)
 
   Выделить аффинный локальный context
 
-  **Форма вызова [`allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2168):**
+  **Форма вызова [`allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2376):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
@@ -2846,11 +2846,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_2c27f6f45e1ca536).
 
-- [`ml\nnabla\allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2192)
+- [`ml\nnabla\allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2400)
 
   Выделить локальный context BinaryConnectAffine
 
-  **Форма вызова [`allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2192):**
+  **Форма вызова [`allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2400):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
@@ -2862,11 +2862,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_1ee0eaf67601c714).
 
-- [`ml\nnabla\allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2216)
+- [`ml\nnabla\allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2424)
 
   Выделить локальный context BinaryWeightAffine
 
-  **Форма вызова [`allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2216):**
+  **Форма вызова [`allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2424):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
@@ -2878,11 +2878,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_9b1aee2d1821ef7f).
 
-- [`ml\nnabla\allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2270)
+- [`ml\nnabla\allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2478)
 
   Выделить локальный context Dropout
 
-  **Форма вызова [`allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2270):**
+  **Форма вызова [`allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2478):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
@@ -2894,11 +2894,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_aa03fb2f4583d043).
 
-- [`ml\nnabla\exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2540)
+- [`ml\nnabla\exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2748)
 
   Исполнительный Аффин
 
-  **Форма вызова [`exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2540):**
+  **Форма вызова [`exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2748):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_affine(input_f)
@@ -2910,11 +2910,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_0a5ae4b46a0a9063).
 
-- [`ml\nnabla\exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2564)
+- [`ml\nnabla\exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2772)
 
   Exec BinaryConnectAffine
 
-  **Форма вызова [`exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2564):**
+  **Форма вызова [`exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2772):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
@@ -2926,11 +2926,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_c7ea6674a7229b3b).
 
-- [`ml\nnabla\exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2588)
+- [`ml\nnabla\exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2796)
 
   Выполнить BinaryWeightAffine
 
-  **Форма вызова [`exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2588):**
+  **Форма вызова [`exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2796):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
@@ -2942,11 +2942,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_e7e3a6fbbb715b27).
 
-- [`ml\nnabla\exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2642)
+- [`ml\nnabla\exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2850)
 
   Отсев руководителя
 
-  **Форма вызова [`exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2642):**
+  **Форма вызова [`exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2850):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_dropout(input_f)
@@ -2958,11 +2958,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_f861907d1a7d3a43).
 
-- [`ml\nnabla\free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2912)
+- [`ml\nnabla\free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3120)
 
   Бесплатный аффинный локальный context
 
-  **Форма вызова [`free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2912):**
+  **Форма вызова [`free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3120):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
@@ -2974,11 +2974,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_e08d11b10c30164e).
 
-- [`ml\nnabla\free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2936)
+- [`ml\nnabla\free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3144)
 
   Бесплатный локальный context BinaryConnectAffine
 
-  **Форма вызова [`free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2936):**
+  **Форма вызова [`free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3144):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
@@ -2990,11 +2990,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_ab8a604b82a2efcc).
 
-- [`ml\nnabla\free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2960)
+- [`ml\nnabla\free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3168)
 
   Бесплатный локальный context BinaryWeightAffine
 
-  **Форма вызова [`free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2960):**
+  **Форма вызова [`free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3168):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
@@ -3006,11 +3006,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_ed052ea6117ec483).
 
-- [`ml\nnabla\free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3014)
+- [`ml\nnabla\free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3222)
 
   Локальный context Free Dropout
 
-  **Форма вызова [`free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3014):**
+  **Форма вызова [`free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3222):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
@@ -3022,13 +3022,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_68eb6829d1eec359).
 
-- [`ml\nnabla\rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2132)
+- [`ml\nnabla\rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2340)
 
   Создайте context времени выполнения. В этой function выделяется только context времени выполнения. Вы должны инициализировать context с помощью `rt_initialize_context`.
 
   **Результат:** `rt_return_value_t`
 
-  **Форма вызова [`rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2132):**
+  **Форма вызова [`rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2340):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
@@ -3040,11 +3040,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_a053ee6d3dfef8cb).
 
-- [`ml\nnabla\rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2098)
+- [`ml\nnabla\rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2306)
 
   вернуть string версии среды выполнения c
 
-  **Форма вызова [`rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2098):**
+  **Форма вызова [`rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2306):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_c_runtime_version()
@@ -3056,13 +3056,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_32da5c15bfc12106).
 
-- [`ml\nnabla\rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L1906)
+- [`ml\nnabla\rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L3508)
 
   Выполнить упреждающий расчет.
 
   **Результат:** `rt_return_value_t`
 
-  **Форма вызова [`rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L1906):**
+  **Форма вызова [`rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L3508):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_forward(input_context)
@@ -3074,13 +3074,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_6fd75676788467ad).
 
-- [`ml\nnabla\rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2139)
+- [`ml\nnabla\rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2347)
 
   Свободный context.
 
   **Результат:** `rt_return_value_t`
 
-  **Форма вызова [`rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2139):**
+  **Форма вызова [`rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2347):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_free_context(input_context)
@@ -3092,13 +3092,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_abc7864c9fbe511f).
 
-- [`ml\nnabla\rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L1981)
+- [`ml\nnabla\rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L2159)
 
   Инициализируйте context времени выполнения с помощью анализа `nn_network_t`. Инициализируйте все function в context и подготовьте прямой расчет.
 
   **Результат:** `rt_return_value_t`
 
-  **Форма вызова [`rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L1981):**
+  **Форма вызова [`rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L2159):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
@@ -3110,13 +3110,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_995b1cfa76d1d63b).
 
-- [`ml\nnabla\rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2032)
+- [`ml\nnabla\rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2210)
 
   Получить input buffer по индексному примечанию: эту function можно использовать в целях отладки.
 
   **Результат:** pointer
 
-  **Форма вызова [`rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2032):**
+  **Форма вызова [`rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2210):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
@@ -3128,13 +3128,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_2808dfbd7aa994bd).
 
-- [`ml\nnabla\rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L1995)
+- [`ml\nnabla\rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2173)
 
   Получить измерение входных данных по index
 
   **Результат:** Размер размера
 
-  **Форма вызова [`rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L1995):**
+  **Форма вызова [`rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2173):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
@@ -3146,13 +3146,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_04972c92424587f8).
 
-- [`ml\nnabla\rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2079)
+- [`ml\nnabla\rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2257)
 
   Размер формы shape_index.
 
   **Результат:** Размер
 
-  **Форма вызова [`rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2079):**
+  **Форма вызова [`rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2257):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_index)
@@ -3164,13 +3164,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_f458dc82f69b2b94).
 
-- [`ml\nnabla\rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2003)
+- [`ml\nnabla\rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2181)
 
   Размер входных данных по index
 
   **Результат:** Размер данных
 
-  **Форма вызова [`rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2003):**
+  **Форма вызова [`rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2181):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
@@ -3182,13 +3182,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_8687f6f531099ef7).
 
-- [`ml\nnabla\rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2054)
+- [`ml\nnabla\rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2232)
 
   Получить описание входной переменной по index. Эта function получает описание переменной, такое как datatype, положение с плавающей запятой (например, 0.5 означает fp = 1) и т. д. Примечание. Эту function можно использовать в целях отладки.
 
   **Результат:** pointer на описание переменной.
 
-  **Форма вызова [`rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2054):**
+  **Форма вызова [`rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2232):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
@@ -3200,11 +3200,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_b5bcd6010ee364d7).
 
-- [`ml\nnabla\rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2104)
+- [`ml\nnabla\rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2312)
 
   вернуть string версии nnabla
 
-  **Форма вызова [`rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2104):**
+  **Форма вызова [`rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2312):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_nnabla_version()
@@ -3216,11 +3216,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_13c3614275336dfe).
 
-- [`ml\nnabla\rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2110)
+- [`ml\nnabla\rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2318)
 
   вернуть редакцию nnb
 
-  **Форма вызова [`rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2110):**
+  **Форма вызова [`rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2318):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_nnb_revision()
@@ -3232,7 +3232,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_bc04d706a56fdb1a).
 
-- [`ml\nnabla\rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2119)
+- [`ml\nnabla\rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2327)
 
   вернуть номер версии nnb
 
@@ -3244,7 +3244,7 @@
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 3. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2119):**
+  **Форма вызова [`rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2327):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_nnb_version()
@@ -3256,13 +3256,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_ba13fbc7a4db6d45).
 
-- [`ml\nnabla\rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L1917)
+- [`ml\nnabla\rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L3490)
 
   Получить количество сетевых входов.
 
   **Результат:** Количество входов
 
-  **Форма вызова [`rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L1917):**
+  **Форма вызова [`rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L3490):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
@@ -3274,13 +3274,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_94f0e8bd75b127bf).
 
-- [`ml\nnabla\rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L1924)
+- [`ml\nnabla\rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L3497)
 
   Получить количество сетевых выходов.
 
   **Результат:** Количество выходов
 
-  **Форма вызова [`rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L1924):**
+  **Форма вызова [`rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L3497):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
@@ -3292,13 +3292,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_26cec71d738841ee).
 
-- [`ml\nnabla\rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2040)
+- [`ml\nnabla\rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2218)
 
   Получить output buffer в индексном примечании: эту function можно использовать в целях отладки.
 
   **Результат:** pointer
 
-  **Форма вызова [`rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2040):**
+  **Форма вызова [`rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2218):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
@@ -3310,13 +3310,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_971e85d3d56dbe3c).
 
-- [`ml\nnabla\rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2011)
+- [`ml\nnabla\rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2189)
 
   Получить измерение выходных данных по index
 
   **Результат:** Размер размера
 
-  **Форма вызова [`rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2011):**
+  **Форма вызова [`rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2189):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
@@ -3328,13 +3328,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_a987b954dca43e9b).
 
-- [`ml\nnabla\rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2088)
+- [`ml\nnabla\rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2266)
 
   Размер формы shape_index.
 
   **Результат:** Размер
 
-  **Форма вызова [`rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2088):**
+  **Форма вызова [`rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2266):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape_index)
@@ -3346,13 +3346,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_833c153b1de6df78).
 
-- [`ml\nnabla\rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2019)
+- [`ml\nnabla\rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2197)
 
   Размер выходных данных по index
 
   **Результат:** Размер данных
 
-  **Форма вызова [`rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2019):**
+  **Форма вызова [`rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2197):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
@@ -3364,13 +3364,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_28f5bf46de8a0dfb).
 
-- [`ml\nnabla\rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2063)
+- [`ml\nnabla\rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2241)
 
   Получить описание выходной переменной по index. Эта function получает описание переменной, такое как datatype, положение с плавающей запятой (например, 0.5 означает fp=1) и т. д. Примечание. Эту function можно использовать в целях отладки.
 
   **Результат:** pointer на описание переменной.
 
-  **Форма вызова [`rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2063):**
+  **Форма вызова [`rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2241):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
@@ -3382,11 +3382,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_ca20214b674c778e).
 
-- [`ml\nnabla\rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L1888)
+- [`ml\nnabla\rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L2042)
 
   Пользователь устанавливает свободную функцию.
 
-  **Форма вызова [`rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L1888):**
+  **Форма вызова [`rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L2042):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
@@ -3398,11 +3398,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_8553347ed4ad0f7f).
 
-- [`ml\nnabla\rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1872)
+- [`ml\nnabla\rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L2062)
 
   пользователь установил функцию malloc.
 
-  **Форма вызова [`rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1872):**
+  **Форма вызова [`rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L2062):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
@@ -3414,11 +3414,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_c43222506a7d1d2f).
 
-- [`ml\nnabla\rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L1894)
+- [`ml\nnabla\rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L2082)
 
   пользовательская переменная, свободная функция.
 
-  **Форма вызова [`rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L1894):**
+  **Форма вызова [`rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L2082):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
@@ -3430,11 +3430,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_d6bb4ddce729a7a3).
 
-- [`ml\nnabla\rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1878)
+- [`ml\nnabla\rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L2102)
 
   Пользователь устанавливает переменную malloc func.
 
-  **Форма вызова [`rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1878):**
+  **Форма вызова [`rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L2102):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_set_variable_malloc(input_user_malloc)
@@ -3454,7 +3454,7 @@
 ```lm2
 Examples:
     usage:
-        return: c.lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_int_dc717f0d8f
+        return: const_int
         run:
             return: ml\nnabla\rt_nnb_version()
 ```
@@ -3471,7 +3471,7 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
 
 Проверка ожидает нативный результат: `3`.
 
-[Пример LMX](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -3483,11 +3483,11 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
 | `f` | `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память. |
 | `data`, `size` | Буфер сериализованной сети и его размер в байтах для чтения/проверки NNB. |
 
-- [`ml\nnabla\exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2660)
+- [`ml\nnabla\exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2868)
 
   Исполнительный флип
 
-  **Форма вызова [`exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2660):**
+  **Форма вызова [`exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2868):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_flip(input_f)
@@ -3499,11 +3499,11 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_aef941bbf596908e).
 
-- [`ml\nnabla\exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2666)
+- [`ml\nnabla\exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2874)
 
   Личность руководителя
 
-  **Форма вызова [`exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2666):**
+  **Форма вызова [`exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2874):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_identity(input_f)
@@ -3515,11 +3515,11 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_3028934063a2c1c5).
 
-- [`ml\nnabla\exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2684)
+- [`ml\nnabla\exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2892)
 
   Exec MatrixDiag
 
-  **Форма вызова [`exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2684):**
+  **Форма вызова [`exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2892):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
@@ -3531,11 +3531,11 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_5e1738fc705217f3).
 
-- [`ml\nnabla\exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2690)
+- [`ml\nnabla\exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2898)
 
   Exec MatrixDiagPart
 
-  **Форма вызова [`exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2690):**
+  **Форма вызова [`exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2898):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
@@ -3547,11 +3547,11 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_426f22462c2d059c).
 
-- [`ml\nnabla\exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2744)
+- [`ml\nnabla\exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2952)
 
   Исполнительный блокнот
 
-  **Форма вызова [`exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2744):**
+  **Форма вызова [`exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2952):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_pad(input_f)
@@ -3563,11 +3563,11 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_4d1bf3072e26bec3).
 
-- [`ml\nnabla\exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L2810)
+- [`ml\nnabla\exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L3018)
 
   Исполнительная смена
 
-  **Форма вызова [`exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L2810):**
+  **Форма вызова [`exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L3018):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_shift(input_f)
@@ -3579,9 +3579,9 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_04792bd241baacfe).
 
-- [`ml\nnabla\lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1936)
+- [`ml\nnabla\lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L2114)
 
-  **Форма вызова [`lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1936):**
+  **Форма вызова [`lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L2114):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)

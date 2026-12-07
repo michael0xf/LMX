@@ -4,6 +4,7 @@ C99Help_pdf_extra_pdfio:
     []char: component "pdf_extra:pdfio"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/pdf_extra_pdfio.lmx"
     []char: methodGuide "help/pdf_extra_pdfio.md#method-capi_98004f45defe6c26"
     Brief:
@@ -42,7 +43,7 @@ C99Help_pdf_extra_pdfio:
     ---
     Examples:
         usage:
-            @c.pdfio_array_t: a
+            @document\pdf\pdfio\pdfio_array_t: a
             return: size_t
             run:
                 return: document\pdf\pdfioArrayGetSize(a)
@@ -55,10 +56,10 @@ C99Help_pdf_extra_pdfio:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Count two numeric values in a PDF array."
         behavior:
-            @c.pdfio_array_t: a
+            @document\pdf\pdfio\pdfio_array_t: a
             return: int
             check:
-                @c.pdfio_array_t: input00_00 a
+                @document\pdf\pdfio\pdfio_array_t: input00_00 a
                 size_t: actual00 C99Help_pdf_extra_pdfio\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0

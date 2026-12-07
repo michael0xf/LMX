@@ -4,6 +4,7 @@ C99Help_http_parser_llhttp:
     []char: component "http_parser:llhttp"
     []char: revision "2026-12-06"
     []char: adapterFile "net.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/http_parser_llhttp.lmx"
     []char: methodGuide "help/http_parser_llhttp.md#method-capi_1a66d89f3f5099e5"
     Brief:
@@ -13,8 +14,8 @@ C99Help_http_parser_llhttp:
         []char: nativeSymbol "llhttp_get_http_major"
         []char: cDeclaration "LLHTTP_EXPORT uint8_t llhttp_get_http_major ( llhttp_t * parser )"
         []char: nativeResult "uint8_t"
-        []char: resultModel "c.uint8_t"
-        []char: adapterResult "c.uint8_t"
+        []char: resultModel "uint8_t"
+        []char: adapterResult "uint8_t"
         []char: version "9.4.4"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -41,8 +42,8 @@ C99Help_http_parser_llhttp:
     ---
     Examples:
         usage:
-            @c.llhttp_t: parser
-            return: c.uint8_t
+            @net\http\llhttp\llhttp_t: parser
+            return: uint8_t
             run:
                 return: net\http\llhttp_get_http_major(parser)
     ---
@@ -54,11 +55,11 @@ C99Help_http_parser_llhttp:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Read HTTP major version 1 after parsing a complete HTTP/1.1 GET request."
         behavior:
-            @c.llhttp_t: parser
+            @net\http\llhttp\llhttp_t: parser
             return: int
             check:
-                @c.llhttp_t: input00_00 parser
-                c.uint8_t: actual00 C99Help_http_parser_llhttp\Examples\usage\run(input00_00)
+                @net\http\llhttp\llhttp_t: input00_00 parser
+                uint8_t: actual00 C99Help_http_parser_llhttp\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0
                 return: 1

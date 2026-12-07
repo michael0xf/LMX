@@ -13,17 +13,19 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
-| `pszFieldName` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `eType` | `c.DBFFieldType` | — |
+| `hDBF` | `DBFHandle` | — |
+| `pszFieldName` | `const_char_ptr` | — |
+| `eType` | `DBFFieldType` | — |
 | `nWidth` | `int` | — |
 | `nDecimals` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFAddField ( DBFHandle hDBF , const char * pszFieldName , DBFFieldType eType , int nWidth , int nDecimals )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -45,7 +47,7 @@ if (i < argc - 2 && strcmp(argv[i], "-s") == 0)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFAddField`](../geo.lm2#L3911):**
+**Форма вызова [`DBFAddField`](../geo.lm2#L4741):**
 
 ```lm2
 geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth input_nDecimals)
@@ -65,19 +67,21 @@ geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
-| `pszFieldName` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `hDBF` | `DBFHandle` | — |
+| `pszFieldName` | `const_char_ptr` | — |
 | `chType` | `char` | — |
 | `nWidth` | `int` | — |
 | `nDecimals` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFAddNativeFieldType ( DBFHandle hDBF , const char * pszFieldName , char chType , int nWidth , int nDecimals )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`DBFAddNativeFieldType`](../geo.lm2#L3929):**
+**Форма вызова [`DBFAddNativeFieldType`](../geo.lm2#L4759):**
 
 ```lm2
 geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType input_nWidth input_nDecimals)
@@ -97,20 +101,22 @@ geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
+| `psDBF` | `DBFHandle` | — |
 | `iField` | `int` | — |
-| `pszFieldName` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszFieldName` | `const_char_ptr` | — |
 | `chType` | `char` | — |
 | `nWidth` | `int` | — |
 | `nDecimals` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFAlterFieldDefn ( DBFHandle psDBF , int iField , const char * pszFieldName , char chType , int nWidth , int nDecimals )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`DBFAlterFieldDefn`](../geo.lm2#L3983):**
+**Форма вызова [`DBFAlterFieldDefn`](../geo.lm2#L4813):**
 
 ```lm2
 geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input_chType input_nWidth input_nDecimals)
@@ -130,16 +136,18 @@ geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
-| `pszFilename` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `psDBF` | `const_DBFHandle` | — |
+| `pszFilename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `DBFHandle`.
 
 ```c
 DBFHandle SHPAPI_CALL DBFCloneEmpty ( const DBFHandle psDBF , const char * pszFilename )
 ```
 
-**Native result:** `DBFHandle`.
+**Нативный результат:** `DBFHandle`.
 
-**Форма вызова [`DBFCloneEmpty`](../geo.lm2#L4216):**
+**Форма вызова [`DBFCloneEmpty`](../geo.lm2#L5046):**
 
 ```lm2
 geo\shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
@@ -159,13 +167,13 @@ geo\shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 
 ```c
 void SHPAPI_CALL DBFClose ( DBFHandle hDBF )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -187,7 +195,7 @@ char boolean;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFClose`](../geo.lm2#L3796):**
+**Форма вызова [`DBFClose`](../geo.lm2#L4476):**
 
 ```lm2
 geo\shapelib\DBFClose(input_hDBF)
@@ -207,13 +215,15 @@ geo\shapelib\DBFClose(input_hDBF)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszDBFFile` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `DBFHandle`.
 
 ```c
 DBFHandle SHPAPI_CALL DBFCreate ( const char * pszDBFFile )
 ```
 
-**Native result:** `DBFHandle`.
+**Нативный результат:** `DBFHandle`.
 
 **Фрагмент исходного примера:**
 
@@ -235,7 +245,7 @@ if (hDBF == NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFCreate`](../geo.lm2#L3881):**
+**Форма вызова [`DBFCreate`](../geo.lm2#L4711):**
 
 ```lm2
 geo\shapelib\DBFCreate(input_pszDBFFile)
@@ -255,16 +265,18 @@ geo\shapelib\DBFCreate(input_pszDBFFile)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszCodePage` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszDBFFile` | `const_char_ptr` | — |
+| `pszCodePage` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `DBFHandle`.
 
 ```c
 DBFHandle SHPAPI_CALL DBFCreateEx ( const char * pszDBFFile , const char * pszCodePage )
 ```
 
-**Native result:** `DBFHandle`.
+**Нативный результат:** `DBFHandle`.
 
-**Форма вызова [`DBFCreateEx`](../geo.lm2#L3872):**
+**Форма вызова [`DBFCreateEx`](../geo.lm2#L4702):**
 
 ```lm2
 geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
@@ -284,17 +296,19 @@ geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszCodePage` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `pszDBFFile` | `const_char_ptr` | — |
+| `pszCodePage` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**Тип результата LMX:** `DBFHandle`.
 
 ```c
 DBFHandle SHPAPI_CALL DBFCreateLL ( const char * pszDBFFile , const char * pszCodePage , const SAHooks * psHooks )
 ```
 
-**Native result:** `DBFHandle`.
+**Нативный результат:** `DBFHandle`.
 
-**Форма вызова [`DBFCreateLL`](../geo.lm2#L4366):**
+**Форма вызова [`DBFCreateLL`](../geo.lm2#L5157):**
 
 ```lm2
 geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
@@ -314,16 +328,18 @@ geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iField` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFDeleteField ( DBFHandle hDBF , int iField )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`DBFDeleteField`](../geo.lm2#L3953):**
+**Форма вызова [`DBFDeleteField`](../geo.lm2#L4783):**
 
 ```lm2
 geo\shapelib\DBFDeleteField(input_hDBF input_iField)
@@ -343,13 +359,13 @@ geo\shapelib\DBFDeleteField(input_hDBF input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `psDBF` | `const_DBFHandle` | — |
 
 ```c
 const char SHPAPI_CALL1 ( * ) DBFGetCodePage ( const DBFHandle psDBF )
 ```
 
-**Native result:** `const char SHPAPI_CALL1 ( * )`.
+**Нативный результат:** `const char SHPAPI_CALL1 ( * )`.
 
 **Форма вызова `DBFGetCodePage`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -365,13 +381,15 @@ const char SHPAPI_CALL1 ( * ) DBFGetCodePage ( const DBFHandle psDBF )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `psDBF` | `const_DBFHandle` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFGetFieldCount ( const DBFHandle psDBF )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -393,7 +411,7 @@ if (DBFGetFieldCount(hDBF) != argc - 2)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFGetFieldCount`](../geo.lm2#L3843):**
+**Форма вызова [`DBFGetFieldCount`](../geo.lm2#L4603):**
 
 ```lm2
 geo\shapelib\DBFGetFieldCount(input_psDBF)
@@ -413,16 +431,18 @@ geo\shapelib\DBFGetFieldCount(input_psDBF)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
-| `pszFieldName` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `psDBF` | `const_DBFHandle` | — |
+| `pszFieldName` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFGetFieldIndex ( const DBFHandle psDBF , const char * pszFieldName )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`DBFGetFieldIndex`](../geo.lm2#L4205):**
+**Форма вызова [`DBFGetFieldIndex`](../geo.lm2#L5035):**
 
 ```lm2
 geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
@@ -442,17 +462,19 @@ geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `psDBF` | `const_DBFHandle` | — |
 | `iField` | `int` | — |
 | `pszFieldName` | `@char` | — |
 | `pnWidth` | `@int` | — |
 | `pnDecimals` | `@int` | — |
 
+**Тип результата LMX:** `DBFFieldType`.
+
 ```c
 DBFFieldType SHPAPI_CALL DBFGetFieldInfo ( const DBFHandle psDBF , int iField , char * pszFieldName , int * pnWidth , int * pnDecimals )
 ```
 
-**Native result:** `DBFFieldType`.
+**Нативный результат:** `DBFFieldType`.
 
 **Фрагмент исходного примера:**
 
@@ -474,7 +496,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFGetFieldInfo`](../geo.lm2#L4271):**
+**Форма вызова [`DBFGetFieldInfo`](../geo.lm2#L5101):**
 
 ```lm2
 geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_pnWidth input_pnDecimals)
@@ -494,14 +516,16 @@ geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `hDBF` | `const_DBFHandle` | — |
 | `iField` | `int` | — |
+
+**Тип результата LMX:** `char`.
 
 ```c
 char SHPAPI_CALL DBFGetNativeFieldType ( const DBFHandle hDBF , int iField )
 ```
 
-**Native result:** `char`.
+**Нативный результат:** `char`.
 
 **Фрагмент исходного примера:**
 
@@ -523,7 +547,7 @@ if (bHeader)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFGetNativeFieldType`](../geo.lm2#L4228):**
+**Форма вызова [`DBFGetNativeFieldType`](../geo.lm2#L5058):**
 
 ```lm2
 geo\shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
@@ -543,13 +567,15 @@ geo\shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `psDBF` | `const_DBFHandle` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFGetRecordCount ( const DBFHandle psDBF )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -571,7 +597,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFGetRecordCount`](../geo.lm2#L3848):**
+**Форма вызова [`DBFGetRecordCount`](../geo.lm2#L4608):**
 
 ```lm2
 geo\shapelib\DBFGetRecordCount(input_psDBF)
@@ -591,15 +617,17 @@ geo\shapelib\DBFGetRecordCount(input_psDBF)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `hDBF` | `const_DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFIsAttributeNULL ( const DBFHandle hDBF , int iShape , int iField )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -621,7 +649,7 @@ if (!bRaw)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFIsAttributeNULL`](../geo.lm2#L4253):**
+**Форма вызова [`DBFIsAttributeNULL`](../geo.lm2#L5083):**
 
 ```lm2
 geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
@@ -641,14 +669,16 @@ geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `psDBF` | `const_DBFHandle` | — |
 | `iShape` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFIsRecordDeleted ( const DBFHandle psDBF , int iShape )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -670,7 +700,7 @@ free(panWidth);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFIsRecordDeleted`](../geo.lm2#L4239):**
+**Форма вызова [`DBFIsRecordDeleted`](../geo.lm2#L5069):**
 
 ```lm2
 geo\shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
@@ -690,17 +720,19 @@ geo\shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
+| `psDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `bIsDeleted` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFMarkRecordDeleted ( DBFHandle psDBF , int iShape , int bIsDeleted )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`DBFMarkRecordDeleted`](../geo.lm2#L4057):**
+**Форма вызова [`DBFMarkRecordDeleted`](../geo.lm2#L4887):**
 
 ```lm2
 geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
@@ -720,8 +752,10 @@ geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszDBFFile` | `const_char_ptr` | — |
+| `pszAccess` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `DBFHandle`.
 
 ```c
 DBFHandle SHPAPI_CALL DBFOpen ( const char * pszDBFFile , const char * pszAccess )
@@ -729,7 +763,7 @@ DBFHandle SHPAPI_CALL DBFOpen ( const char * pszDBFFile , const char * pszAccess
 
 Обычно следует использовать только символы 254. Мы терпим 255 исторически.
 
-**Native result:** `DBFHandle`.
+**Нативный результат:** `DBFHandle`.
 
 **Фрагмент исходного примера:**
 
@@ -751,7 +785,7 @@ if (hDBF == NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFOpen`](../geo.lm2#L3861):**
+**Форма вызова [`DBFOpen`](../geo.lm2#L4691):**
 
 ```lm2
 geo\shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
@@ -769,17 +803,19 @@ geo\shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `pszDBFFile` | `const_char_ptr` | — |
+| `pszAccess` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**Тип результата LMX:** `DBFHandle`.
 
 ```c
 DBFHandle SHPAPI_CALL DBFOpenLL ( const char * pszDBFFile , const char * pszAccess , const SAHooks * psHooks )
 ```
 
-**Native result:** `DBFHandle`.
+**Нативный результат:** `DBFHandle`.
 
-**Форма вызова [`DBFOpenLL`](../geo.lm2#L4353):**
+**Форма вызова [`DBFOpenLL`](../geo.lm2#L5144):**
 
 ```lm2
 geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
@@ -799,17 +835,19 @@ geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
+
+**Тип результата LMX:** `SHPDate`.
 
 ```c
 SHPDate SHPAPI_CALL DBFReadDateAttribute ( DBFHandle hDBF , int iShape , int iField )
 ```
 
-**Native result:** `SHPDate`.
+**Нативный результат:** `SHPDate`.
 
-**Форма вызова [`DBFReadDateAttribute`](../geo.lm2#L4011):**
+**Форма вызова [`DBFReadDateAttribute`](../geo.lm2#L4841):**
 
 ```lm2
 geo\shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
@@ -829,15 +867,17 @@ geo\shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double SHPAPI_CALL DBFReadDoubleAttribute ( DBFHandle hDBF , int iShape , int iField )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Фрагмент исходного примера:**
 
@@ -859,7 +899,7 @@ case FTLogical:
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFReadDoubleAttribute`](../geo.lm2#L4024):**
+**Форма вызова [`DBFReadDoubleAttribute`](../geo.lm2#L4854):**
 
 ```lm2
 geo\shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
@@ -879,15 +919,17 @@ geo\shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFReadIntegerAttribute ( DBFHandle hDBF , int iShape , int iField )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -909,7 +951,7 @@ case FTDouble:
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFReadIntegerAttribute`](../geo.lm2#L4037):**
+**Форма вызова [`DBFReadIntegerAttribute`](../geo.lm2#L4867):**
 
 ```lm2
 geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
@@ -929,7 +971,7 @@ geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 
@@ -937,7 +979,7 @@ geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
 const char SHPAPI_CALL1 ( * ) DBFReadLogicalAttribute ( DBFHandle hDBF , int iShape , int iField )
 ```
 
-**Native result:** `const char SHPAPI_CALL1 ( * )`.
+**Нативный результат:** `const char SHPAPI_CALL1 ( * )`.
 
 **Форма вызова `DBFReadLogicalAttribute`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -973,7 +1015,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadLogicalAttribute ( DBFHandle hDBF , int iSh
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 
@@ -981,7 +1023,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadLogicalAttribute ( DBFHandle hDBF , int iSh
 const char SHPAPI_CALL1 ( * ) DBFReadStringAttribute ( DBFHandle hDBF , int iShape , int iField )
 ```
 
-**Native result:** `const char SHPAPI_CALL1 ( * )`.
+**Нативный результат:** `const char SHPAPI_CALL1 ( * )`.
 
 **Форма вызова `DBFReadStringAttribute`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -1017,14 +1059,14 @@ const char SHPAPI_CALL1 ( * ) DBFReadStringAttribute ( DBFHandle hDBF , int iSha
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
+| `psDBF` | `DBFHandle` | — |
 | `hEntity` | `int` | — |
 
 ```c
 const char SHPAPI_CALL1 ( * ) DBFReadTuple ( DBFHandle psDBF , int hEntity )
 ```
 
-**Native result:** `const char SHPAPI_CALL1 ( * )`.
+**Нативный результат:** `const char SHPAPI_CALL1 ( * )`.
 
 **Форма вызова `DBFReadTuple`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -1040,16 +1082,18 @@ const char SHPAPI_CALL1 ( * ) DBFReadTuple ( DBFHandle psDBF , int hEntity )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
-| `panMap` | `c.lmx_geospatial_shapelib_readonly_int_bbae6aa69e` | — |
+| `psDBF` | `DBFHandle` | — |
+| `panMap` | `const_int_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFReorderFields ( DBFHandle psDBF , const int * panMap )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`DBFReorderFields`](../geo.lm2#L3941):**
+**Форма вызова [`DBFReorderFields`](../geo.lm2#L4771):**
 
 ```lm2
 geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
@@ -1069,7 +1113,7 @@ geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
+| `psDBF` | `DBFHandle` | — |
 | `nYYSince1900` | `int` | — |
 | `nMM` | `int` | — |
 | `nDD` | `int` | — |
@@ -1078,9 +1122,9 @@ geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
 void SHPAPI_CALL DBFSetLastModifiedDate ( DBFHandle psDBF , int nYYSince1900 , int nMM , int nDD )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`DBFSetLastModifiedDate`](../geo.lm2#L4167):**
+**Форма вызова [`DBFSetLastModifiedDate`](../geo.lm2#L4981):**
 
 ```lm2
 geo\shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM input_nDD)
@@ -1100,16 +1144,16 @@ geo\shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
+| `psDBF` | `DBFHandle` | — |
 | `bWriteFlag` | `int` | — |
 
 ```c
 void SHPAPI_CALL DBFSetWriteEndOfFileChar ( DBFHandle psDBF , int bWriteFlag )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`DBFSetWriteEndOfFileChar`](../geo.lm2#L3963):**
+**Форма вызова [`DBFSetWriteEndOfFileChar`](../geo.lm2#L4793):**
 
 ```lm2
 geo\shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
@@ -1129,15 +1173,15 @@ geo\shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 
 ```c
 void SHPAPI_CALL DBFUpdateHeader ( DBFHandle hDBF )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`DBFUpdateHeader`](../geo.lm2#L3801):**
+**Форма вызова [`DBFUpdateHeader`](../geo.lm2#L4481):**
 
 ```lm2
 geo\shapelib\DBFUpdateHeader(input_hDBF)
@@ -1157,18 +1201,20 @@ geo\shapelib\DBFUpdateHeader(input_hDBF)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
+| `psDBF` | `DBFHandle` | — |
 | `hEntity` | `int` | — |
 | `iField` | `int` | — |
-| `pValue` | `c.lmx_geospatial_shapelib_readonly_void_19b16d13fa` | — |
+| `pValue` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteAttributeDirectly ( DBFHandle psDBF , int hEntity , int iField , const void * pValue )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`DBFWriteAttributeDirectly`](../geo.lm2#L4121):**
+**Форма вызова [`DBFWriteAttributeDirectly`](../geo.lm2#L4935):**
 
 ```lm2
 geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField input_pValue)
@@ -1188,16 +1234,18 @@ geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
-| `dateFieldValue` | `c.lmx_geospatial_shapelib_readonly_SHPDate_a5755aae2d` | — |
+| `dateFieldValue` | `@const_SHPDate` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteDateAttribute ( DBFHandle hDBF , int iShape , int iField , const SHPDate * dateFieldValue )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1219,7 +1267,7 @@ else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTLogical)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFWriteDateAttribute`](../geo.lm2#L4073):**
+**Форма вызова [`DBFWriteDateAttribute`](../geo.lm2#L4997):**
 
 ```lm2
 geo\shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_dateFieldValue)
@@ -1239,16 +1287,18 @@ geo\shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_da
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 | `dFieldValue` | `double` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteDoubleAttribute ( DBFHandle hDBF , int iShape , int iField , double dFieldValue )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1269,7 +1319,7 @@ int SHPAPI_CALL DBFWriteDoubleAttribute ( DBFHandle hDBF , int iShape , int iFie
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFWriteDoubleAttribute`](../geo.lm2#L4137):**
+**Форма вызова [`DBFWriteDoubleAttribute`](../geo.lm2#L4951):**
 
 ```lm2
 geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_dFieldValue)
@@ -1289,18 +1339,20 @@ geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 | `nFieldValue` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteIntegerAttribute ( DBFHandle hDBF , int iShape , int iField , int nFieldValue )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`DBFWriteIntegerAttribute`](../geo.lm2#L4153):**
+**Форма вызова [`DBFWriteIntegerAttribute`](../geo.lm2#L4967):**
 
 ```lm2
 geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input_nFieldValue)
@@ -1320,16 +1372,18 @@ geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
-| `lFieldValue` | `c.lmx_geospatial_shapelib_readonly_char_10779af63e` | — |
+| `lFieldValue` | `const_char` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteLogicalAttribute ( DBFHandle hDBF , int iShape , int iField , const char lFieldValue )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1351,7 +1405,7 @@ int SHPAPI_CALL DBFWriteLogicalAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFWriteLogicalAttribute`](../geo.lm2#L4089):**
+**Форма вызова [`DBFWriteLogicalAttribute`](../geo.lm2#L4903):**
 
 ```lm2
 geo\shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input_lFieldValue)
@@ -1371,15 +1425,17 @@ geo\shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteNULLAttribute ( DBFHandle hDBF , int iShape , int iField )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1401,7 +1457,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFWriteNULLAttribute`](../geo.lm2#L4044):**
+**Форма вызова [`DBFWriteNULLAttribute`](../geo.lm2#L4874):**
 
 ```lm2
 geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
@@ -1421,16 +1477,18 @@ geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
-| `pszFieldValue` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszFieldValue` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteStringAttribute ( DBFHandle hDBF , int iShape , int iField , const char * pszFieldValue )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1452,7 +1510,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`DBFWriteStringAttribute`](../geo.lm2#L4105):**
+**Форма вызова [`DBFWriteStringAttribute`](../geo.lm2#L4919):**
 
 ```lm2
 geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_pszFieldValue)
@@ -1472,17 +1530,19 @@ geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
+| `psDBF` | `DBFHandle` | — |
 | `hEntity` | `int` | — |
-| `pRawTuple` | `c.lmx_geospatial_shapelib_readonly_void_19b16d13fa` | — |
+| `pRawTuple` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteTuple ( DBFHandle psDBF , int hEntity , const void * pRawTuple )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`DBFWriteTuple`](../geo.lm2#L3997):**
+**Форма вызова [`DBFWriteTuple`](../geo.lm2#L4827):**
 
 ```lm2
 geo\shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
@@ -1502,15 +1562,15 @@ geo\shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psHooks` | `@c.SAHooks` | — |
+| `psHooks` | `@SAHooks` | — |
 
 ```c
 void SHPAPI_CALL SASetupDefaultHooks ( SAHooks * psHooks )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SASetupDefaultHooks`](../geo.lm2#L4483):**
+**Форма вызова [`SASetupDefaultHooks`](../geo.lm2#L5313):**
 
 ```lm2
 geo\shapelib\SASetupDefaultHooks(input_psHooks)
@@ -1530,15 +1590,15 @@ geo\shapelib\SASetupDefaultHooks(input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psHooks` | `@c.SAHooks` | — |
+| `psHooks` | `@SAHooks` | — |
 
 ```c
 void SHPAPI_CALL SASetupUtf8Hooks ( SAHooks * psHooks )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SASetupUtf8Hooks`](../geo.lm2#L4488):**
+**Форма вызова [`SASetupUtf8Hooks`](../geo.lm2#L5318):**
 
 ```lm2
 geo\shapelib\SASetupUtf8Hooks(input_psHooks)
@@ -1558,15 +1618,15 @@ geo\shapelib\SASetupUtf8Hooks(input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSBN` | `c.SBNSearchHandle` | — |
+| `hSBN` | `SBNSearchHandle` | — |
 
 ```c
 void SHPAPI_CALL SBNCloseDiskTree ( SBNSearchHandle hSBN )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SBNCloseDiskTree`](../geo.lm2#L3810):**
+**Форма вызова [`SBNCloseDiskTree`](../geo.lm2#L4510):**
 
 ```lm2
 geo\shapelib\SBNCloseDiskTree(input_hSBN)
@@ -1586,16 +1646,18 @@ geo\shapelib\SBNCloseDiskTree(input_hSBN)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszSBNFilename` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `pszSBNFilename` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**Тип результата LMX:** `SBNSearchHandle`.
 
 ```c
 SBNSearchHandle SHPAPI_CALL SBNOpenDiskTree ( const char * pszSBNFilename , const SAHooks * psHooks )
 ```
 
-**Native result:** `SBNSearchHandle`.
+**Нативный результат:** `SBNSearchHandle`.
 
-**Форма вызова [`SBNOpenDiskTree`](../geo.lm2#L4339):**
+**Форма вызова [`SBNOpenDiskTree`](../geo.lm2#L5248):**
 
 ```lm2
 geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
@@ -1615,16 +1677,16 @@ geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSBN` | `c.lmx_geospatial_shapelib_readonly_SBNSearchHandle_630e6071fa` | — |
-| `padfBoundsMin` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `padfBoundsMax` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `hSBN` | `const_SBNSearchHandle` | — |
+| `padfBoundsMin` | `const_double_ptr` | — |
+| `padfBoundsMax` | `const_double_ptr` | — |
 | `pnShapeCount` | `@int` | — |
 
 ```c
 int SHPAPI_CALL1 ( * ) SBNSearchDiskTree ( const SBNSearchHandle hSBN , const double * padfBoundsMin , const double * padfBoundsMax , int * pnShapeCount )
 ```
 
-**Native result:** `int SHPAPI_CALL1 ( * )`.
+**Нативный результат:** `int SHPAPI_CALL1 ( * )`.
 
 **Форма вызова `SBNSearchDiskTree`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -1640,7 +1702,7 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTree ( const SBNSearchHandle hSBN , const do
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSBN` | `c.lmx_geospatial_shapelib_readonly_SBNSearchHandle_630e6071fa` | — |
+| `hSBN` | `const_SBNSearchHandle` | — |
 | `bMinX` | `int` | — |
 | `bMinY` | `int` | — |
 | `bMaxX` | `int` | — |
@@ -1651,7 +1713,7 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTree ( const SBNSearchHandle hSBN , const do
 int SHPAPI_CALL1 ( * ) SBNSearchDiskTreeInteger ( const SBNSearchHandle hSBN , int bMinX , int bMinY , int bMaxX , int bMaxY , int * pnShapeCount )
 ```
 
-**Native result:** `int SHPAPI_CALL1 ( * )`.
+**Нативный результат:** `int SHPAPI_CALL1 ( * )`.
 
 **Форма вызова `SBNSearchDiskTreeInteger`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -1673,9 +1735,9 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTreeInteger ( const SBNSearchHandle hSBN , i
 void SHPAPI_CALL SBNSearchFreeIds ( int * panShapeId )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SBNSearchFreeIds`](../geo.lm2#L4525):**
+**Форма вызова [`SBNSearchFreeIds`](../geo.lm2#L5355):**
 
 ```lm2
 geo\shapelib\SBNSearchFreeIds(input_panShapeId)
@@ -1695,19 +1757,21 @@ geo\shapelib\SBNSearchFreeIds(input_panShapeId)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `arg2` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `arg3` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `arg4` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `arg1` | `const_double_ptr` | — |
+| `arg2` | `const_double_ptr` | — |
+| `arg3` | `const_double_ptr` | — |
+| `arg4` | `const_double_ptr` | — |
 | `arg5` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL SHPCheckBoundsOverlap ( const double * , const double * , const double * , const double * , int )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`SHPCheckBoundsOverlap`](../geo.lm2#L4436):**
+**Форма вызова [`SHPCheckBoundsOverlap`](../geo.lm2#L5266):**
 
 ```lm2
 geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1727,13 +1791,13 @@ geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `c.SHPHandle` | — |
+| `hSHP` | `SHPHandle` | — |
 
 ```c
 void SHPAPI_CALL SHPClose ( SHPHandle hSHP )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -1755,7 +1819,7 @@ if (hSHPOut == NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`SHPClose`](../geo.lm2#L3819):**
+**Форма вызова [`SHPClose`](../geo.lm2#L4539):**
 
 ```lm2
 geo\shapelib\SHPClose(input_hSHP)
@@ -1775,15 +1839,15 @@ geo\shapelib\SHPClose(input_hSHP)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDiskTree` | `c.SHPTreeDiskHandle` | — |
+| `hDiskTree` | `SHPTreeDiskHandle` | — |
 
 ```c
 void SHPAPI_CALL SHPCloseDiskTree ( SHPTreeDiskHandle hDiskTree )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SHPCloseDiskTree`](../geo.lm2#L3833):**
+**Форма вызова [`SHPCloseDiskTree`](../geo.lm2#L4583):**
 
 ```lm2
 geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
@@ -1803,15 +1867,15 @@ geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psObject` | `@c.SHPObject` | — |
+| `psObject` | `@SHPObject` | — |
 
 ```c
 void SHPAPI_CALL SHPComputeExtents ( SHPObject * psObject )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SHPComputeExtents`](../geo.lm2#L4497):**
+**Форма вызова [`SHPComputeExtents`](../geo.lm2#L5327):**
 
 ```lm2
 geo\shapelib\SHPComputeExtents(input_psObject)
@@ -1831,14 +1895,16 @@ geo\shapelib\SHPComputeExtents(input_psObject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszShapeFile` | `const_char_ptr` | — |
 | `nShapeType` | `int` | — |
+
+**Тип результата LMX:** `SHPHandle`.
 
 ```c
 SHPHandle SHPAPI_CALL SHPCreate ( const char * pszShapeFile , int nShapeType )
 ```
 
-**Native result:** `SHPHandle`.
+**Нативный результат:** `SHPHandle`.
 
 **Фрагмент исходного примера:**
 
@@ -1860,7 +1926,7 @@ if (hSHPOut == NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`SHPCreate`](../geo.lm2#L4404):**
+**Форма вызова [`SHPCreate`](../geo.lm2#L5211):**
 
 ```lm2
 geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
@@ -1880,17 +1946,19 @@ geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszShapeFile` | `const_char_ptr` | — |
 | `nShapeType` | `int` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**Тип результата LMX:** `SHPHandle`.
 
 ```c
 SHPHandle SHPAPI_CALL SHPCreateLL ( const char * pszShapeFile , int nShapeType , const SAHooks * psHooks )
 ```
 
-**Native result:** `SHPHandle`.
+**Нативный результат:** `SHPHandle`.
 
-**Форма вызова [`SHPCreateLL`](../geo.lm2#L4418):**
+**Форма вызова [`SHPCreateLL`](../geo.lm2#L5225):**
 
 ```lm2
 geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
@@ -1913,19 +1981,19 @@ geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
 | `nSHPType` | `int` | — |
 | `nShapeId` | `int` | — |
 | `nParts` | `int` | — |
-| `panPartStart` | `c.lmx_geospatial_shapelib_readonly_int_bbae6aa69e` | — |
-| `panPartType` | `c.lmx_geospatial_shapelib_readonly_int_bbae6aa69e` | — |
+| `panPartStart` | `const_int_ptr` | — |
+| `panPartType` | `const_int_ptr` | — |
 | `nVertices` | `int` | — |
-| `padfX` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `padfY` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `padfZ` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `padfM` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `padfX` | `const_double_ptr` | — |
+| `padfY` | `const_double_ptr` | — |
+| `padfZ` | `const_double_ptr` | — |
+| `padfM` | `const_double_ptr` | — |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPCreateObject ( int nSHPType , int nShapeId , int nParts , const int * panPartStart , const int * panPartType , int nVertices , const double * padfX , const double * padfY , const double * padfZ , const double * padfM )
 ```
 
-**Native result:** `SHPObject SHPAPI_CALL1 ( * )`.
+**Нативный результат:** `SHPObject SHPAPI_CALL1 ( * )`.
 
 **Форма вызова `SHPCreateObject`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -1963,15 +2031,15 @@ free(panParts);
 |---|---|---|
 | `nSHPType` | `int` | — |
 | `nVertices` | `int` | — |
-| `padfX` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `padfY` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `padfZ` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `padfX` | `const_double_ptr` | — |
+| `padfY` | `const_double_ptr` | — |
+| `padfZ` | `const_double_ptr` | — |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertices , const double * padfX , const double * padfY , const double * padfZ )
 ```
 
-**Native result:** `SHPObject SHPAPI_CALL1 ( * )`.
+**Нативный результат:** `SHPObject SHPAPI_CALL1 ( * )`.
 
 **Форма вызова `SHPCreateSimpleObject`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -1987,17 +2055,17 @@ SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertice
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `c.SHPHandle` | — |
+| `hSHP` | `SHPHandle` | — |
 | `nDimension` | `int` | — |
 | `nMaxDepth` | `int` | — |
-| `padfBoundsMin` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `padfBoundsMax` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `padfBoundsMin` | `const_double_ptr` | — |
+| `padfBoundsMax` | `const_double_ptr` | — |
 
 ```c
 SHPTree SHPAPI_CALL1 ( * ) SHPCreateTree ( SHPHandle hSHP , int nDimension , int nMaxDepth , const double * padfBoundsMin , const double * padfBoundsMax )
 ```
 
-**Native result:** `SHPTree SHPAPI_CALL1 ( * )`.
+**Нативный результат:** `SHPTree SHPAPI_CALL1 ( * )`.
 
 **Форма вызова `SHPCreateTree`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -2013,13 +2081,13 @@ SHPTree SHPAPI_CALL1 ( * ) SHPCreateTree ( SHPHandle hSHP , int nDimension , int
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psObject` | `@c.SHPObject` | — |
+| `psObject` | `@SHPObject` | — |
 
 ```c
 void SHPAPI_CALL SHPDestroyObject ( SHPObject * psObject )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -2041,7 +2109,7 @@ printf("%d objects rewound.\n", nInvalidCount);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`SHPDestroyObject`](../geo.lm2#L4502):**
+**Форма вызова [`SHPDestroyObject`](../geo.lm2#L5332):**
 
 ```lm2
 geo\shapelib\SHPDestroyObject(input_psObject)
@@ -2061,15 +2129,15 @@ geo\shapelib\SHPDestroyObject(input_psObject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `@c.SHPTree` | — |
+| `hTree` | `@SHPTree` | — |
 
 ```c
 void SHPAPI_CALL SHPDestroyTree ( SHPTree * hTree )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SHPDestroyTree`](../geo.lm2#L4511):**
+**Форма вызова [`SHPDestroyTree`](../geo.lm2#L5341):**
 
 ```lm2
 geo\shapelib\SHPDestroyTree(input_hTree)
@@ -2089,7 +2157,7 @@ geo\shapelib\SHPDestroyTree(input_hTree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `c.lmx_geospatial_shapelib_readonly_SHPHandle_506253a62a` | — |
+| `hSHP` | `const_SHPHandle` | — |
 | `pnEntities` | `@int` | — |
 | `pnShapeType` | `@int` | — |
 | `padfMinBound` | `@double` | — |
@@ -2099,7 +2167,7 @@ geo\shapelib\SHPDestroyTree(input_hTree)
 void SHPAPI_CALL SHPGetInfo ( const SHPHandle hSHP , int * pnEntities , int * pnShapeType , double * padfMinBound , double * padfMaxBound )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -2121,7 +2189,7 @@ if (hSHPOut == NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`SHPGetInfo`](../geo.lm2#L4300):**
+**Форма вызова [`SHPGetInfo`](../geo.lm2#L5130):**
 
 ```lm2
 geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padfMinBound input_padfMaxBound)
@@ -2141,8 +2209,10 @@ geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszShapeFile` | `const_char_ptr` | — |
+| `pszAccess` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `SHPHandle`.
 
 ```c
 SHPHandle SHPAPI_CALL SHPOpen ( const char * pszShapeFile , const char * pszAccess )
@@ -2150,7 +2220,7 @@ SHPHandle SHPAPI_CALL SHPOpen ( const char * pszShapeFile , const char * pszAcce
 
 будет NULL, так как нет необходимости держать файл SHX открытым.
 
-**Native result:** `SHPHandle`.
+**Нативный результат:** `SHPHandle`.
 
 **Фрагмент исходного примера:**
 
@@ -2172,7 +2242,7 @@ if (hSHP == NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`SHPOpen`](../geo.lm2#L3893):**
+**Форма вызова [`SHPOpen`](../geo.lm2#L4723):**
 
 ```lm2
 geo\shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
@@ -2190,16 +2260,18 @@ geo\shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszQIXFilename` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `pszQIXFilename` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**Тип результата LMX:** `SHPTreeDiskHandle`.
 
 ```c
 SHPTreeDiskHandle SHPAPI_CALL SHPOpenDiskTree ( const char * pszQIXFilename , const SAHooks * psHooks )
 ```
 
-**Native result:** `SHPTreeDiskHandle`.
+**Нативный результат:** `SHPTreeDiskHandle`.
 
-**Форма вызова [`SHPOpenDiskTree`](../geo.lm2#L4328):**
+**Форма вызова [`SHPOpenDiskTree`](../geo.lm2#L5237):**
 
 ```lm2
 geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
@@ -2219,17 +2291,19 @@ geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `pszShapeFile` | `const_char_ptr` | — |
+| `pszAccess` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**Тип результата LMX:** `SHPHandle`.
 
 ```c
 SHPHandle SHPAPI_CALL SHPOpenLL ( const char * pszShapeFile , const char * pszAccess , const SAHooks * psHooks )
 ```
 
-**Native result:** `SHPHandle`.
+**Нативный результат:** `SHPHandle`.
 
-**Форма вызова [`SHPOpenLL`](../geo.lm2#L4379):**
+**Форма вызова [`SHPOpenLL`](../geo.lm2#L5170):**
 
 ```lm2
 geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
@@ -2249,18 +2323,20 @@ geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `pszShapeFile` | `const_char_ptr` | — |
+| `pszAccess` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
 | `bRestoreSHX` | `int` | — |
+
+**Тип результата LMX:** `SHPHandle`.
 
 ```c
 SHPHandle SHPAPI_CALL SHPOpenLLEx ( const char * pszShapeFile , const char * pszAccess , const SAHooks * psHooks , int bRestoreSHX )
 ```
 
-**Native result:** `SHPHandle`.
+**Нативный результат:** `SHPHandle`.
 
-**Форма вызова [`SHPOpenLLEx`](../geo.lm2#L4316):**
+**Форма вызова [`SHPOpenLLEx`](../geo.lm2#L5199):**
 
 ```lm2
 geo\shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_bRestoreSHX)
@@ -2286,7 +2362,7 @@ geo\shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_
 const char SHPAPI_CALL1 ( * ) SHPPartTypeName ( int nPartType )
 ```
 
-**Native result:** `const char SHPAPI_CALL1 ( * )`.
+**Нативный результат:** `const char SHPAPI_CALL1 ( * )`.
 
 **Форма вызова `SHPPartTypeName`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -2322,14 +2398,14 @@ for (int j = 0, iPart = 1; j < psShape->nVertices; j++)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `c.lmx_geospatial_shapelib_readonly_SHPHandle_506253a62a` | — |
+| `hSHP` | `const_SHPHandle` | — |
 | `iShape` | `int` | — |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPReadObject ( const SHPHandle hSHP , int iShape )
 ```
 
-**Native result:** `SHPObject SHPAPI_CALL1 ( * )`.
+**Нативный результат:** `SHPObject SHPAPI_CALL1 ( * )`.
 
 **Форма вызова `SHPReadObject`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -2365,17 +2441,19 @@ SHPClose(hSHP);
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `pszShapeFile` | `const_char_ptr` | — |
+| `pszAccess` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL SHPRestoreSHX ( const char * pszShapeFile , const char * pszAccess , const SAHooks * psHooks )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`SHPRestoreSHX`](../geo.lm2#L4392):**
+**Форма вызова [`SHPRestoreSHX`](../geo.lm2#L5183):**
 
 ```lm2
 geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
@@ -2395,14 +2473,16 @@ geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `c.lmx_geospatial_shapelib_readonly_SHPHandle_506253a62a` | — |
-| `psObject` | `@c.SHPObject` | — |
+| `hSHP` | `const_SHPHandle` | — |
+| `psObject` | `@SHPObject` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL SHPRewindObject ( const SHPHandle hSHP , SHPObject * psObject )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -2424,7 +2504,7 @@ SHPClose(hSHPOut);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`SHPRewindObject`](../geo.lm2#L4283):**
+**Форма вызова [`SHPRewindObject`](../geo.lm2#L5113):**
 
 ```lm2
 geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
@@ -2444,7 +2524,7 @@ geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
+| `fp` | `@FILE` | — |
 | `padfBoundsMin` | `@double` | — |
 | `padfBoundsMax` | `@double` | — |
 | `pnShapeCount` | `@int` | — |
@@ -2453,7 +2533,7 @@ geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
 int SHPAPI_CALL1 ( * ) SHPSearchDiskTree ( FILE * fp , double * padfBoundsMin , double * padfBoundsMax , int * pnShapeCount )
 ```
 
-**Native result:** `int SHPAPI_CALL1 ( * )`.
+**Нативный результат:** `int SHPAPI_CALL1 ( * )`.
 
 **Форма вызова `SHPSearchDiskTree`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -2469,7 +2549,7 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTree ( FILE * fp , double * padfBoundsMin , 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDiskTree` | `c.lmx_geospatial_shapelib_readonly_SHPTreeDiskHandle_7c4a8c83f2` | — |
+| `hDiskTree` | `const_SHPTreeDiskHandle` | — |
 | `padfBoundsMin` | `@double` | — |
 | `padfBoundsMax` | `@double` | — |
 | `pnShapeCount` | `@int` | — |
@@ -2478,7 +2558,7 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTree ( FILE * fp , double * padfBoundsMin , 
 int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree , double * padfBoundsMin , double * padfBoundsMax , int * pnShapeCount )
 ```
 
-**Native result:** `int SHPAPI_CALL1 ( * )`.
+**Нативный результат:** `int SHPAPI_CALL1 ( * )`.
 
 **Форма вызова `SHPSearchDiskTreeEx`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -2494,7 +2574,7 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree ,
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `c.SHPHandle` | — |
+| `hSHP` | `SHPHandle` | — |
 | `bFastMode` | `int` | — |
 
 ```c
@@ -2503,9 +2583,9 @@ void SHPAPI_CALL SHPSetFastModeReadObject ( SHPHandle hSHP , int bFastMode )
 
 type. Запрещено освобождать под рукой любой из member-pointer structure SHPObject.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SHPSetFastModeReadObject`](../geo.lm2#L4179):**
+**Форма вызова [`SHPSetFastModeReadObject`](../geo.lm2#L5009):**
 
 ```lm2
 geo\shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
@@ -2523,16 +2603,18 @@ geo\shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `@c.SHPTree` | — |
-| `psObject` | `@c.SHPObject` | — |
+| `hTree` | `@SHPTree` | — |
+| `psObject` | `@SHPObject` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL SHPTreeAddShapeId ( SHPTree * hTree , SHPObject * psObject )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`SHPTreeAddShapeId`](../geo.lm2#L4474):**
+**Форма вызова [`SHPTreeAddShapeId`](../geo.lm2#L5304):**
 
 ```lm2
 geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
@@ -2552,7 +2634,7 @@ geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `c.lmx_geospatial_shapelib_readonly_SHPTree_5dfa90e91e` | — |
+| `hTree` | `@const_SHPTree` | — |
 | `padfBoundsMin` | `@double` | — |
 | `padfBoundsMax` | `@double` | — |
 | `arg4` | `@int` | — |
@@ -2561,7 +2643,7 @@ geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
 int SHPAPI_CALL1 ( * ) SHPTreeFindLikelyShapes ( const SHPTree * hTree , double * padfBoundsMin , double * padfBoundsMax , int * )
 ```
 
-**Native result:** `int SHPAPI_CALL1 ( * )`.
+**Нативный результат:** `int SHPAPI_CALL1 ( * )`.
 
 **Форма вызова `SHPTreeFindLikelyShapes`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -2577,15 +2659,15 @@ int SHPAPI_CALL1 ( * ) SHPTreeFindLikelyShapes ( const SHPTree * hTree , double 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `@c.SHPTree` | — |
+| `hTree` | `@SHPTree` | — |
 
 ```c
 void SHPAPI_CALL SHPTreeTrimExtraNodes ( SHPTree * hTree )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SHPTreeTrimExtraNodes`](../geo.lm2#L4516):**
+**Форма вызова [`SHPTreeTrimExtraNodes`](../geo.lm2#L5346):**
 
 ```lm2
 geo\shapelib\SHPTreeTrimExtraNodes(input_hTree)
@@ -2611,7 +2693,7 @@ geo\shapelib\SHPTreeTrimExtraNodes(input_hTree)
 const char SHPAPI_CALL1 ( * ) SHPTypeName ( int nSHPType )
 ```
 
-**Native result:** `const char SHPAPI_CALL1 ( * )`.
+**Нативный результат:** `const char SHPAPI_CALL1 ( * )`.
 
 **Форма вызова `SHPTypeName`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -2647,15 +2729,15 @@ printf("File Bounds: (%.*g,%.*g,%.*g,%.*g)\n"
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `c.SHPHandle` | — |
+| `hSHP` | `SHPHandle` | — |
 
 ```c
 void SHPAPI_CALL SHPWriteHeader ( SHPHandle hSHP )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SHPWriteHeader`](../geo.lm2#L3824):**
+**Форма вызова [`SHPWriteHeader`](../geo.lm2#L4544):**
 
 ```lm2
 geo\shapelib\SHPWriteHeader(input_hSHP)
@@ -2675,15 +2757,17 @@ geo\shapelib\SHPWriteHeader(input_hSHP)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `c.SHPHandle` | — |
+| `hSHP` | `SHPHandle` | — |
 | `iShape` | `int` | — |
-| `psObject` | `c.lmx_geospatial_shapelib_readonly_SHPObject_fed7a7eaff` | — |
+| `psObject` | `@const_SHPObject` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL SHPWriteObject ( SHPHandle hSHP , int iShape , const SHPObject * psObject )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -2705,7 +2789,7 @@ printf("%d objects rewound.\n", nInvalidCount);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова [`SHPWriteObject`](../geo.lm2#L4193):**
+**Форма вызова [`SHPWriteObject`](../geo.lm2#L5023):**
 
 ```lm2
 geo\shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
@@ -2725,16 +2809,18 @@ geo\shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `@c.SHPTree` | — |
-| `pszFilename` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `hTree` | `@SHPTree` | — |
+| `pszFilename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL SHPWriteTree ( SHPTree * hTree , const char * pszFilename )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`SHPWriteTree`](../geo.lm2#L4448):**
+**Форма вызова [`SHPWriteTree`](../geo.lm2#L5278):**
 
 ```lm2
 geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
@@ -2754,17 +2840,19 @@ geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `@c.SHPTree` | — |
-| `pszFilename` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `hTree` | `@SHPTree` | — |
+| `pszFilename` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SHPAPI_CALL SHPWriteTreeLL ( SHPTree * hTree , const char * pszFilename , const SAHooks * psHooks )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`SHPWriteTreeLL`](../geo.lm2#L4462):**
+**Форма вызова [`SHPWriteTreeLL`](../geo.lm2#L5292):**
 
 ```lm2
 geo\shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)

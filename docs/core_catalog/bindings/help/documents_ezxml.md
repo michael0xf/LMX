@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `xml` | `ezxml_t` | — |
+| `name` | `const_char_ptr` | — |
 | `off` | `size_t` | — |
+
+**LMX result type:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_add_child ( ezxml_t xml , const char * name , size_t off )
@@ -25,7 +27,7 @@ Adds a child tag. off is the offset of the child tag relative to the start of th
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_add_child`](../document.lm2#L62034):**
+**Call shape [`ezxml_add_child`](../document.lm2#L68300):**
 
 ```lm2
 document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
@@ -43,8 +45,10 @@ Source: [ezxml.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `attr` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `xml` | `ezxml_t` | — |
+| `attr` | `const_char_ptr` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * ezxml_attr ( ezxml_t xml , const char * attr )
@@ -56,7 +60,7 @@ returns the value of the requested tag attribute or NULL if not found
 
 **Native result:** `const char *`.
 
-**Call shape [`ezxml_attr`](../document.lm2#L61966):**
+**Call shape [`ezxml_attr`](../document.lm2#L68232):**
 
 ```lm2
 document\markup\ezxml\ezxml_attr(input_xml input_attr)
@@ -74,8 +78,10 @@ Source: [ezxml.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `xml` | `ezxml_t` | — |
+| `name` | `const_char_ptr` | — |
+
+**LMX result type:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_child ( ezxml_t xml , const char * name )
@@ -85,7 +91,7 @@ returns the first child tag (one level deeper) with the given name or NULL if no
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_child`](../document.lm2#L61978):**
+**Call shape [`ezxml_child`](../document.lm2#L68244):**
 
 ```lm2
 document\markup\ezxml\ezxml_child(input_xml input_name)
@@ -103,7 +109,9 @@ Source: [ezxml.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
+| `xml` | `ezxml_t` | — |
+
+**LMX result type:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_cut ( ezxml_t xml )
@@ -113,7 +121,7 @@ removes a tag along with its subtags without freeing its memory
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_cut`](../document.lm2#L61876):**
+**Call shape [`ezxml_cut`](../document.lm2#L68178):**
 
 ```lm2
 document\markup\ezxml\ezxml_cut(input_xml)
@@ -131,7 +139,9 @@ Source: [ezxml.c:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
+| `xml` | `ezxml_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * ezxml_error ( ezxml_t xml )
@@ -143,7 +153,7 @@ return parser error message or empty string if none
 
 **Native result:** `const char *`.
 
-**Call shape [`ezxml_error`](../document.lm2#L61886):**
+**Call shape [`ezxml_error`](../document.lm2#L68188):**
 
 ```lm2
 document\markup\ezxml\ezxml_error(input_xml)
@@ -161,7 +171,7 @@ Source: [ezxml.c:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
+| `xml` | `ezxml_t` | — |
 
 ```c
 void ezxml_free ( ezxml_t xml )
@@ -173,7 +183,7 @@ free the memory allocated for the ezxml structure
 
 **Native result:** `void`.
 
-**Call shape [`ezxml_free`](../document.lm2#L61905):**
+**Call shape [`ezxml_free`](../document.lm2#L68207):**
 
 ```lm2
 document\markup\ezxml\ezxml_free(input_xml)
@@ -191,10 +201,12 @@ Source: [ezxml.c:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
+| `xml` | `ezxml_t` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_get ( ezxml_t xml , ... )
@@ -216,8 +228,10 @@ Source: [ezxml.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
+| `xml` | `ezxml_t` | — |
 | `idx` | `int` | — |
+
+**LMX result type:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_idx ( ezxml_t xml , int idx )
@@ -230,7 +244,7 @@ found
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_idx`](../document.lm2#L62061):**
+**Call shape [`ezxml_idx`](../document.lm2#L68329):**
 
 ```lm2
 document\markup\ezxml\ezxml_idx(input_xml input_idx)
@@ -248,9 +262,11 @@ Source: [ezxml.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `dest` | `c.ezxml_t` | — |
+| `xml` | `ezxml_t` | — |
+| `dest` | `ezxml_t` | — |
 | `off` | `size_t` | — |
+
+**LMX result type:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_insert ( ezxml_t xml , ezxml_t dest , size_t off )
@@ -260,7 +276,7 @@ inserts an existing tag into an ezxml structure
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_insert`](../document.lm2#L61953):**
+**Call shape [`ezxml_insert`](../document.lm2#L68315):**
 
 ```lm2
 document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
@@ -278,7 +294,9 @@ Source: [ezxml.c:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `name` | `const_char_ptr` | — |
+
+**LMX result type:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_new ( const char * name )
@@ -288,7 +306,7 @@ returns a new empty ezxml structure with the given root tag name
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_new`](../document.lm2#L61926):**
+**Call shape [`ezxml_new`](../document.lm2#L68157):**
 
 ```lm2
 document\markup\ezxml\ezxml_new(input_name)
@@ -308,6 +326,8 @@ Source: [ezxml.c:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `fd` | `int` | — |
 
+**LMX result type:** `ezxml_t`.
+
 ```c
 ezxml_t ezxml_parse_fd ( int fd )
 ```
@@ -316,7 +336,7 @@ A wrapper for ezxml_parse_str() that accepts a file descriptor. First attempts t
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_parse_fd`](../document.lm2#L61938):**
+**Call shape [`ezxml_parse_fd`](../document.lm2#L68219):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_fd(input_fd)
@@ -334,7 +354,9 @@ Source: [ezxml.c:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `file` | `const_char_ptr` | — |
+
+**LMX result type:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_parse_file ( const char * file )
@@ -346,7 +368,7 @@ a wrapper for ezxml_parse_fd that accepts a file name
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_parse_file`](../document.lm2#L61916):**
+**Call shape [`ezxml_parse_file`](../document.lm2#L68147):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_file(input_file)
@@ -364,7 +386,9 @@ Source: [ezxml.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
+| `fp` | `@FILE` | — |
+
+**LMX result type:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_parse_fp ( FILE * fp )
@@ -374,7 +398,7 @@ Wrapper for ezxml_parse_str() that accepts a file stream. Reads the entire strea
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_parse_fp`](../document.lm2#L62088):**
+**Call shape [`ezxml_parse_fp`](../document.lm2#L68369):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_fp(input_fp)
@@ -395,6 +419,8 @@ Source: [ezxml.c:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `s` | `@char` | — |
 | `len` | `size_t` | — |
 
+**LMX result type:** `ezxml_t`.
+
 ```c
 ezxml_t ezxml_parse_str ( char * s , size_t len )
 ```
@@ -405,7 +431,7 @@ parse the given xml string and return an ezxml structure
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_parse_str`](../document.lm2#L62076):**
+**Call shape [`ezxml_parse_str`](../document.lm2#L68357):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_str(input_s input_len)
@@ -423,8 +449,10 @@ Source: [ezxml.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `target` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `xml` | `ezxml_t` | — |
+| `target` | `const_char_ptr` | — |
+
+**LMX result type:** `const_char_ptr_ptr`.
 
 ```c
 const char * * ezxml_pi ( ezxml_t xml , const char * target )
@@ -437,7 +465,7 @@ target
 
 **Native result:** `const char * *`.
 
-**Call shape [`ezxml_pi`](../document.lm2#L61990):**
+**Call shape [`ezxml_pi`](../document.lm2#L68256):**
 
 ```lm2
 document\markup\ezxml\ezxml_pi(input_xml input_target)
@@ -455,9 +483,11 @@ Source: [ezxml.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
-| `value` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `xml` | `ezxml_t` | — |
+| `name` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | — |
+
+**LMX result type:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_set_attr ( ezxml_t xml , const char * name , const char * value )
@@ -467,7 +497,7 @@ Sets the given tag attribute or adds a new attribute if not found. A value of NU
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_set_attr`](../document.lm2#L62018):**
+**Call shape [`ezxml_set_attr`](../document.lm2#L68284):**
 
 ```lm2
 document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
@@ -485,8 +515,10 @@ Source: [ezxml.c:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `flag` | `c.short` | — |
+| `xml` | `ezxml_t` | — |
+| `flag` | `short` | — |
+
+**LMX result type:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_set_flag ( ezxml_t xml , short flag )
@@ -496,7 +528,7 @@ sets a flag for the given tag and returns the tag
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_set_flag`](../document.lm2#L62047):**
+**Call shape [`ezxml_set_flag`](../document.lm2#L68342):**
 
 ```lm2
 document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
@@ -514,8 +546,10 @@ Source: [ezxml.c:958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `txt` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `xml` | `ezxml_t` | — |
+| `txt` | `const_char_ptr` | — |
+
+**LMX result type:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_set_txt ( ezxml_t xml , const char * txt )
@@ -525,7 +559,7 @@ sets the character content for the given tag and returns the tag
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_set_txt`](../document.lm2#L62002):**
+**Call shape [`ezxml_set_txt`](../document.lm2#L68268):**
 
 ```lm2
 document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
@@ -543,7 +577,9 @@ Source: [ezxml.c:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
+| `xml` | `ezxml_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * ezxml_toxml ( ezxml_t xml )
@@ -553,7 +589,7 @@ Converts an ezxml structure back to xml. Returns a string of xml data that must 
 
 **Native result:** `char *`.
 
-**Call shape [`ezxml_toxml`](../document.lm2#L61896):**
+**Call shape [`ezxml_toxml`](../document.lm2#L68198):**
 
 ```lm2
 document\markup\ezxml\ezxml_toxml(input_xml)

@@ -13,7 +13,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
 | TinySoundFont | [Help](../../docs/core_catalog/bindings/media_TinySoundFont.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L14) | TinySoundFont synthesizes SoundFont audio and its companion TinyMidiLoader parses MIDI messages from memory or streams. |
-| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L37149) | Create audio devices and process PCM with explicit ownership; scalar gain conversion needs no audio device. |
+| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L40077) | Create audio devices and process PCM with explicit ownership; scalar gain conversion needs no audio device. |
 
 <a id="purpose-synthesis"></a>
 ## Synthesis and instruments
@@ -29,9 +29,9 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 | `type`, `frequency`, `amplitude`, `dutyCycle`, `seed` | Waveform/noise type, frequency in Hz, amplitude, pulse duty cycle and noise seed. |
 | `pFramesOut`, `frameCount`, `pFramesRead`, `frameIndex` | Output PCM buffer, requested/returned frame counts and frame position. |
 
-- [`audio\ma_noise_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40754)
+- [`audio\ma_noise_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43478)
 
-  **Call shape [`ma_noise_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40754):**
+  **Call shape [`ma_noise_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43478):**
 
   ```lm2
   audio\miniaudio\ma_noise_config_init(input_format input_channels input_type input_seed input_amplitude)
@@ -43,9 +43,9 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_39f3a812761e4cfe).
 
-- [`audio\ma_noise_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39980)
+- [`audio\ma_noise_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L46252)
 
-  **Call shape [`ma_noise_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39980):**
+  **Call shape [`ma_noise_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L46252):**
 
   ```lm2
   audio\miniaudio\ma_noise_get_heap_size(input_pConfig input_pHeapSizeInBytes)
@@ -53,13 +53,13 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10299)
+  Source: [miniaudio.h:10299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10299) · [miniaudio.h:10271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10271)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_4d1b4a52fac46de4).
 
-- [`audio\ma_noise_init`](../../docs/core_catalog/bindings/audio.lm2#L39954)
+- [`audio\ma_noise_init`](../../docs/core_catalog/bindings/audio.lm2#L46239)
 
-  **Call shape [`ma_noise_init`](../../docs/core_catalog/bindings/audio.lm2#L39954):**
+  **Call shape [`ma_noise_init`](../../docs/core_catalog/bindings/audio.lm2#L46239):**
 
   ```lm2
   audio\miniaudio\ma_noise_init(input_pConfig input_pAllocationCallbacks input_pNoise)
@@ -67,13 +67,13 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10301)
+  Source: [miniaudio.h:10301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10301) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b63af06c97c87273).
 
-- [`audio\ma_noise_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39968)
+- [`audio\ma_noise_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L46222)
 
-  **Call shape [`ma_noise_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39968):**
+  **Call shape [`ma_noise_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L46222):**
 
   ```lm2
   audio\miniaudio\ma_noise_init_preallocated(input_pConfig input_pHeap input_pNoise)
@@ -81,13 +81,13 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10300)
+  Source: [miniaudio.h:10300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10300) · [miniaudio.h:10271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10271)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_d75ae6c6e28e6147).
 
-- [`audio\ma_noise_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44344)
+- [`audio\ma_noise_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L49571)
 
-  **Call shape [`ma_noise_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44344):**
+  **Call shape [`ma_noise_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L49571):**
 
   ```lm2
   audio\miniaudio\ma_noise_read_pcm_frames(input_pNoise input_pFramesOut input_frameCount input_pFramesRead)
@@ -95,13 +95,13 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10303)
+  Source: [miniaudio.h:10303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10303) · [miniaudio.h:10297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_2043e1b98b3b57b2).
 
-- [`audio\ma_noise_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L44328)
+- [`audio\ma_noise_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L49528)
 
-  **Call shape [`ma_noise_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L44328):**
+  **Call shape [`ma_noise_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L49528):**
 
   ```lm2
   audio\miniaudio\ma_noise_set_amplitude(input_pNoise input_amplitude)
@@ -109,13 +109,13 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10304)
+  Source: [miniaudio.h:10304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10304) · [miniaudio.h:10297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_5061d543b941e1bf).
 
-- [`audio\ma_noise_set_seed`](../../docs/core_catalog/bindings/audio.lm2#L44304)
+- [`audio\ma_noise_set_seed`](../../docs/core_catalog/bindings/audio.lm2#L49541)
 
-  **Call shape [`ma_noise_set_seed`](../../docs/core_catalog/bindings/audio.lm2#L44304):**
+  **Call shape [`ma_noise_set_seed`](../../docs/core_catalog/bindings/audio.lm2#L49541):**
 
   ```lm2
   audio\miniaudio\ma_noise_set_seed(input_pNoise input_seed)
@@ -123,13 +123,13 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10305)
+  Source: [miniaudio.h:10305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10305) · [miniaudio.h:10297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f24c13d834a3ae71).
 
-- [`audio\ma_noise_set_type`](../../docs/core_catalog/bindings/audio.lm2#L44316)
+- [`audio\ma_noise_set_type`](../../docs/core_catalog/bindings/audio.lm2#L49554)
 
-  **Call shape [`ma_noise_set_type`](../../docs/core_catalog/bindings/audio.lm2#L44316):**
+  **Call shape [`ma_noise_set_type`](../../docs/core_catalog/bindings/audio.lm2#L49554):**
 
   ```lm2
   audio\miniaudio\ma_noise_set_type(input_pNoise input_type)
@@ -137,13 +137,13 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10306)
+  Source: [miniaudio.h:10306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10306) · [miniaudio.h:10297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f914d289859ad340).
 
-- [`audio\ma_noise_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44292)
+- [`audio\ma_noise_uninit`](../../docs/core_catalog/bindings/audio.lm2#L49584)
 
-  **Call shape [`ma_noise_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44292):**
+  **Call shape [`ma_noise_uninit`](../../docs/core_catalog/bindings/audio.lm2#L49584):**
 
   ```lm2
   audio\miniaudio\ma_noise_uninit(input_pNoise input_pAllocationCallbacks)
@@ -151,13 +151,13 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10302)
+  Source: [miniaudio.h:10302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10302) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_bc5fc8bb98bba6dd).
 
-- [`audio\ma_pulsewave_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41053)
+- [`audio\ma_pulsewave_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43625)
 
-  **Call shape [`ma_pulsewave_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41053):**
+  **Call shape [`ma_pulsewave_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43625):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_config_init(input_format input_channels input_sampleRate input_dutyCycle input_amplitude input_frequency)
@@ -169,9 +169,9 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_5e3dd68d78d68e24).
 
-- [`audio\ma_pulsewave_init`](../../docs/core_catalog/bindings/audio.lm2#L40144)
+- [`audio\ma_pulsewave_init`](../../docs/core_catalog/bindings/audio.lm2#L46420)
 
-  **Call shape [`ma_pulsewave_init`](../../docs/core_catalog/bindings/audio.lm2#L40144):**
+  **Call shape [`ma_pulsewave_init`](../../docs/core_catalog/bindings/audio.lm2#L46420):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_init(input_pConfig input_pWaveform)
@@ -183,9 +183,9 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_c88d38cc4dd9d0e9).
 
-- [`audio\ma_pulsewave_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44758)
+- [`audio\ma_pulsewave_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50018)
 
-  **Call shape [`ma_pulsewave_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44758):**
+  **Call shape [`ma_pulsewave_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50018):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
@@ -197,9 +197,9 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_d95b41a6c83e81c1).
 
-- [`audio\ma_pulsewave_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L44708)
+- [`audio\ma_pulsewave_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L50002)
 
-  **Call shape [`ma_pulsewave_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L44708):**
+  **Call shape [`ma_pulsewave_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L50002):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_seek_to_pcm_frame(input_pWaveform input_frameIndex)
@@ -211,9 +211,9 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f490689842db5ed9).
 
-- [`audio\ma_pulsewave_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L44720)
+- [`audio\ma_pulsewave_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L49956)
 
-  **Call shape [`ma_pulsewave_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L44720):**
+  **Call shape [`ma_pulsewave_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L49956):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_set_amplitude(input_pWaveform input_amplitude)
@@ -225,9 +225,9 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_bea1be8423bd48ba).
 
-- [`audio\ma_pulsewave_set_duty_cycle`](../../docs/core_catalog/bindings/audio.lm2#L44731)
+- [`audio\ma_pulsewave_set_duty_cycle`](../../docs/core_catalog/bindings/audio.lm2#L49967)
 
-  **Call shape [`ma_pulsewave_set_duty_cycle`](../../docs/core_catalog/bindings/audio.lm2#L44731):**
+  **Call shape [`ma_pulsewave_set_duty_cycle`](../../docs/core_catalog/bindings/audio.lm2#L49967):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_set_duty_cycle(input_pWaveform input_dutyCycle)
@@ -239,9 +239,9 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_fea31f121856cbb0).
 
-- [`audio\ma_pulsewave_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L44742)
+- [`audio\ma_pulsewave_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L49978)
 
-  **Call shape [`ma_pulsewave_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L44742):**
+  **Call shape [`ma_pulsewave_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L49978):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_set_frequency(input_pWaveform input_frequency)
@@ -253,9 +253,9 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_a96626e101492f65).
 
-- [`audio\ma_pulsewave_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L44696)
+- [`audio\ma_pulsewave_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L49990)
 
-  **Call shape [`ma_pulsewave_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L44696):**
+  **Call shape [`ma_pulsewave_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L49990):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_set_sample_rate(input_pWaveform input_sampleRate)
@@ -267,9 +267,9 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_8201a5286eb08bfe).
 
-- [`audio\ma_pulsewave_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47887)
+- [`audio\ma_pulsewave_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54345)
 
-  **Call shape [`ma_pulsewave_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47887):**
+  **Call shape [`ma_pulsewave_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54345):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_uninit(input_pWaveform)
@@ -281,7 +281,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_d2f944f150cf1b45).
 
-- [`audio\ma_waveform_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40881)
+- [`audio\ma_waveform_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43837)
 
   **Upstream usage excerpt:**
 
@@ -303,7 +303,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Аудиоустройство воспроизведения; входного файла нет.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
-  **Call shape [`ma_waveform_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40881):**
+  **Call shape [`ma_waveform_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43837):**
 
   ```lm2
   audio\miniaudio\ma_waveform_config_init(input_format input_channels input_sampleRate input_type input_amplitude input_frequency)
@@ -315,7 +315,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_30a2834eef0f36b1).
 
-- [`audio\ma_waveform_init`](../../docs/core_catalog/bindings/audio.lm2#L40514)
+- [`audio\ma_waveform_init`](../../docs/core_catalog/bindings/audio.lm2#L46829)
 
   **Upstream usage excerpt:**
 
@@ -337,7 +337,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Аудиоустройство воспроизведения; входного файла нет.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
-  **Call shape [`ma_waveform_init`](../../docs/core_catalog/bindings/audio.lm2#L40514):**
+  **Call shape [`ma_waveform_init`](../../docs/core_catalog/bindings/audio.lm2#L46829):**
 
   ```lm2
   audio\miniaudio\ma_waveform_init(input_pConfig input_pWaveform)
@@ -349,7 +349,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_bfdcb24fd0614b79).
 
-- [`audio\ma_waveform_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46928)
+- [`audio\ma_waveform_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L52389)
 
   **Upstream usage excerpt:**
 
@@ -371,7 +371,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Аудиоустройство воспроизведения; входного файла нет.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
-  **Call shape [`ma_waveform_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46928):**
+  **Call shape [`ma_waveform_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L52389):**
 
   ```lm2
   audio\miniaudio\ma_waveform_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
@@ -383,9 +383,9 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_84ccfad02287a219).
 
-- [`audio\ma_waveform_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L46877)
+- [`audio\ma_waveform_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L52359)
 
-  **Call shape [`ma_waveform_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L46877):**
+  **Call shape [`ma_waveform_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L52359):**
 
   ```lm2
   audio\miniaudio\ma_waveform_seek_to_pcm_frame(input_pWaveform input_frameIndex)
@@ -393,13 +393,13 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10222)
+  Source: [miniaudio.h:10222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10222) · [miniaudio.h:10217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_72fdfbde4ca0887d).
 
-- [`audio\ma_waveform_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L46901)
+- [`audio\ma_waveform_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L52321)
 
-  **Call shape [`ma_waveform_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L46901):**
+  **Call shape [`ma_waveform_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L52321):**
 
   ```lm2
   audio\miniaudio\ma_waveform_set_amplitude(input_pWaveform input_amplitude)
@@ -407,13 +407,13 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10223)
+  Source: [miniaudio.h:10223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10223) · [miniaudio.h:10217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_ad84aa0fa174d073).
 
-- [`audio\ma_waveform_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L46912)
+- [`audio\ma_waveform_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L52333)
 
-  **Call shape [`ma_waveform_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L46912):**
+  **Call shape [`ma_waveform_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L52333):**
 
   ```lm2
   audio\miniaudio\ma_waveform_set_frequency(input_pWaveform input_frequency)
@@ -421,13 +421,13 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10224)
+  Source: [miniaudio.h:10224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10224) · [miniaudio.h:10217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b21cdb4b57877e97).
 
-- [`audio\ma_waveform_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L46865)
+- [`audio\ma_waveform_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L52346)
 
-  **Call shape [`ma_waveform_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L46865):**
+  **Call shape [`ma_waveform_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L52346):**
 
   ```lm2
   audio\miniaudio\ma_waveform_set_sample_rate(input_pWaveform input_sampleRate)
@@ -435,13 +435,13 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10226)
+  Source: [miniaudio.h:10226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10226) · [miniaudio.h:10217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9e94555a637e9a31).
 
-- [`audio\ma_waveform_set_type`](../../docs/core_catalog/bindings/audio.lm2#L46889)
+- [`audio\ma_waveform_set_type`](../../docs/core_catalog/bindings/audio.lm2#L52372)
 
-  **Call shape [`ma_waveform_set_type`](../../docs/core_catalog/bindings/audio.lm2#L46889):**
+  **Call shape [`ma_waveform_set_type`](../../docs/core_catalog/bindings/audio.lm2#L52372):**
 
   ```lm2
   audio\miniaudio\ma_waveform_set_type(input_pWaveform input_type)
@@ -449,11 +449,11 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10225)
+  Source: [miniaudio.h:10225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10225) · [miniaudio.h:10217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_6c351ae7be280c68).
 
-- [`audio\ma_waveform_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48148)
+- [`audio\ma_waveform_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54638)
 
   **Upstream usage excerpt:**
 
@@ -473,7 +473,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Аудиоустройство воспроизведения; входного файла нет.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
-  **Call shape [`ma_waveform_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48148):**
+  **Call shape [`ma_waveform_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54638):**
 
   ```lm2
   audio\miniaudio\ma_waveform_uninit(input_pWaveform)
@@ -495,11 +495,11 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 | `used_channels`, `used_programs`, `total_notes`, `time_first_note`, `time_length` | Output statistics: channels, programs and notes; times are in milliseconds. |
 | `set_tempo_message` | MIDI tempo message; the result is microseconds per quarter note. |
 
-- [`audio\tml_free`](../../docs/core_catalog/bindings/audio.lm2#L584)
+- [`audio\tml_free`](../../docs/core_catalog/bindings/audio.lm2#L714)
 
   Free all the memory of the linked message list (can also call free() manually)
 
-  **Call shape [`tml_free`](../../docs/core_catalog/bindings/audio.lm2#L584):**
+  **Call shape [`tml_free`](../../docs/core_catalog/bindings/audio.lm2#L714):**
 
   ```lm2
   audio\TinySoundFont\tml_free(input_f)
@@ -511,11 +511,11 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_5afbbd2e0744d75a).
 
-- [`audio\tml_get_info`](../../docs/core_catalog/bindings/audio.lm2#L164)
+- [`audio\tml_get_info`](../../docs/core_catalog/bindings/audio.lm2#L252)
 
   Get infos about this loaded MIDI file, returns the note count NULL can be passed for any output value pointer if not needed. (i.e. 1 if channel 15 is used but no other)
 
-  **Call shape [`tml_get_info`](../../docs/core_catalog/bindings/audio.lm2#L164):**
+  **Call shape [`tml_get_info`](../../docs/core_catalog/bindings/audio.lm2#L252):**
 
   ```lm2
   audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_used_programs input_total_notes input_time_first_note input_time_length)
@@ -527,11 +527,11 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_4ad8a8d6d2152512).
 
-- [`audio\tml_get_tempo_value`](../../docs/core_catalog/bindings/audio.lm2#L594)
+- [`audio\tml_get_tempo_value`](../../docs/core_catalog/bindings/audio.lm2#L724)
 
   Read the tempo (microseconds per quarter note) value from a message with the type TML_SET_TEMPO
 
-  **Call shape [`tml_get_tempo_value`](../../docs/core_catalog/bindings/audio.lm2#L594):**
+  **Call shape [`tml_get_tempo_value`](../../docs/core_catalog/bindings/audio.lm2#L724):**
 
   ```lm2
   audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
@@ -543,11 +543,11 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_7a84557756d9192b).
 
-- [`audio\tml_load`](../../docs/core_catalog/bindings/audio.lm2#L55)
+- [`audio\tml_load`](../../docs/core_catalog/bindings/audio.lm2#L683)
 
   Generic Midi loading method using the stream structure above
 
-  **Call shape [`tml_load`](../../docs/core_catalog/bindings/audio.lm2#L55):**
+  **Call shape [`tml_load`](../../docs/core_catalog/bindings/audio.lm2#L683):**
 
   ```lm2
   audio\TinySoundFont\tml_load(input_stream)
@@ -559,11 +559,11 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_ddc63b9a40b06947).
 
-- [`audio\tml_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L23)
+- [`audio\tml_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L103)
 
   Directly load a MIDI file from a .mid file path
 
-  **Call shape [`tml_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L23):**
+  **Call shape [`tml_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L103):**
 
   ```lm2
   audio\TinySoundFont\tml_load_filename(input_filename)
@@ -575,11 +575,11 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_c493c7a42dd2b68f).
 
-- [`audio\tml_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L130)
+- [`audio\tml_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L176)
 
   Load a MIDI file from a block of memory
 
-  **Call shape [`tml_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L130):**
+  **Call shape [`tml_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L176):**
 
   ```lm2
   audio\TinySoundFont\tml_load_memory(input_buffer input_size)
@@ -591,9 +591,9 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_8f224458342e90f4).
 
-- [`audio\tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L65)
+- [`audio\tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L693)
 
-  **Call shape [`tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L65):**
+  **Call shape [`tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L693):**
 
   ```lm2
   audio\TinySoundFont\tml_load_tsf_stream(input_stream)
@@ -615,9 +615,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f: buffer
+        const_void_ptr: buffer
         int: size
-        return: c.lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5
+        return: @audio\TinySoundFont\TMLDEF_tml_message
         run:
             return: audio\tml_load_memory(buffer size)
 ```
@@ -635,7 +635,7 @@ Conditions of this example:
 
 The check expects the native result: `NULL`.
 
-[LMX example](../../docs/core_catalog/bindings/media_TinySoundFont.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/media_TinySoundFont.help.lm2#L65)
+[LMX example](../../docs/core_catalog/bindings/media_TinySoundFont.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/media_TinySoundFont.help.lm2#L66)
 
 Test execution status: `NOT_RUN`.
 
@@ -650,11 +650,11 @@ Test execution status: `NOT_RUN`.
 | `buffer`, `samples` | Output PCM buffer and frame count; buffer size must account for mono/stereo mode. |
 | `pan`, `pitch_range`, `pitch_wheel`, `tuning`, `volume` | Pan (0–1), pitch-bend range in semitones, pitch-wheel value, tuning and linear channel volume. |
 
-- [`audio\tsf_active_voice_count`](../../docs/core_catalog/bindings/audio.lm2#L605)
+- [`audio\tsf_active_voice_count`](../../docs/core_catalog/bindings/audio.lm2#L735)
 
   Returns the number of active voices
 
-  **Call shape [`tsf_active_voice_count`](../../docs/core_catalog/bindings/audio.lm2#L605):**
+  **Call shape [`tsf_active_voice_count`](../../docs/core_catalog/bindings/audio.lm2#L735):**
 
   ```lm2
   audio\TinySoundFont\tsf_active_voice_count(input_f)
@@ -666,11 +666,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_f2e9ece13cafbdf3).
 
-- [`audio\tsf_bank_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L117)
+- [`audio\tsf_bank_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L230)
 
   Returns the name of a preset by bank and preset number
 
-  **Call shape [`tsf_bank_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L117):**
+  **Call shape [`tsf_bank_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L230):**
 
   ```lm2
   audio\TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_number)
@@ -682,9 +682,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_85175a4c92ab2315).
 
-- [`audio\tsf_bank_note_off`](../../docs/core_catalog/bindings/audio.lm2#L490)
+- [`audio\tsf_bank_note_off`](../../docs/core_catalog/bindings/audio.lm2#L562)
 
-  **Call shape [`tsf_bank_note_off`](../../docs/core_catalog/bindings/audio.lm2#L490):**
+  **Call shape [`tsf_bank_note_off`](../../docs/core_catalog/bindings/audio.lm2#L562):**
 
   ```lm2
   audio\TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number input_key)
@@ -696,9 +696,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_ffac70403c7a305e).
 
-- [`audio\tsf_bank_note_on`](../../docs/core_catalog/bindings/audio.lm2#L538)
+- [`audio\tsf_bank_note_on`](../../docs/core_catalog/bindings/audio.lm2#L626)
 
-  **Call shape [`tsf_bank_note_on`](../../docs/core_catalog/bindings/audio.lm2#L538):**
+  **Call shape [`tsf_bank_note_on`](../../docs/core_catalog/bindings/audio.lm2#L626):**
 
   ```lm2
   audio\TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number input_key input_vel)
@@ -710,9 +710,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_ca5d802ff3da1cf9).
 
-- [`audio\tsf_channel_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L206)
+- [`audio\tsf_channel_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L294)
 
-  **Call shape [`tsf_channel_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L206):**
+  **Call shape [`tsf_channel_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L294):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_pan(input_f input_channel)
@@ -724,9 +724,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_b8797dd94873af92).
 
-- [`audio\tsf_channel_get_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L212)
+- [`audio\tsf_channel_get_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L300)
 
-  **Call shape [`tsf_channel_get_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L212):**
+  **Call shape [`tsf_channel_get_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L300):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
@@ -738,9 +738,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_0b936e162d73bae2).
 
-- [`audio\tsf_channel_get_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L235)
+- [`audio\tsf_channel_get_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L323)
 
-  **Call shape [`tsf_channel_get_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L235):**
+  **Call shape [`tsf_channel_get_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L323):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
@@ -752,9 +752,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_7177723fd49006ad).
 
-- [`audio\tsf_channel_get_preset_bank`](../../docs/core_catalog/bindings/audio.lm2#L241)
+- [`audio\tsf_channel_get_preset_bank`](../../docs/core_catalog/bindings/audio.lm2#L329)
 
-  **Call shape [`tsf_channel_get_preset_bank`](../../docs/core_catalog/bindings/audio.lm2#L241):**
+  **Call shape [`tsf_channel_get_preset_bank`](../../docs/core_catalog/bindings/audio.lm2#L329):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
@@ -766,11 +766,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_c05fcbbcaabccced).
 
-- [`audio\tsf_channel_get_preset_index`](../../docs/core_catalog/bindings/audio.lm2#L248)
+- [`audio\tsf_channel_get_preset_index`](../../docs/core_catalog/bindings/audio.lm2#L336)
 
   Get current values set on the channels
 
-  **Call shape [`tsf_channel_get_preset_index`](../../docs/core_catalog/bindings/audio.lm2#L248):**
+  **Call shape [`tsf_channel_get_preset_index`](../../docs/core_catalog/bindings/audio.lm2#L336):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
@@ -782,9 +782,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_e497da609bd35e47).
 
-- [`audio\tsf_channel_get_preset_number`](../../docs/core_catalog/bindings/audio.lm2#L254)
+- [`audio\tsf_channel_get_preset_number`](../../docs/core_catalog/bindings/audio.lm2#L342)
 
-  **Call shape [`tsf_channel_get_preset_number`](../../docs/core_catalog/bindings/audio.lm2#L254):**
+  **Call shape [`tsf_channel_get_preset_number`](../../docs/core_catalog/bindings/audio.lm2#L342):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
@@ -796,9 +796,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_054e2cf4591ee664).
 
-- [`audio\tsf_channel_get_tuning`](../../docs/core_catalog/bindings/audio.lm2#L218)
+- [`audio\tsf_channel_get_tuning`](../../docs/core_catalog/bindings/audio.lm2#L306)
 
-  **Call shape [`tsf_channel_get_tuning`](../../docs/core_catalog/bindings/audio.lm2#L218):**
+  **Call shape [`tsf_channel_get_tuning`](../../docs/core_catalog/bindings/audio.lm2#L306):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
@@ -810,9 +810,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_a22cdae3eeaf4418).
 
-- [`audio\tsf_channel_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L224)
+- [`audio\tsf_channel_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L312)
 
-  **Call shape [`tsf_channel_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L224):**
+  **Call shape [`tsf_channel_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L312):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_volume(input_f input_channel)
@@ -824,9 +824,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_4be8b14810c9ad54).
 
-- [`audio\tsf_channel_midi_control`](../../docs/core_catalog/bindings/audio.lm2#L520)
+- [`audio\tsf_channel_midi_control`](../../docs/core_catalog/bindings/audio.lm2#L592)
 
-  **Call shape [`tsf_channel_midi_control`](../../docs/core_catalog/bindings/audio.lm2#L520):**
+  **Call shape [`tsf_channel_midi_control`](../../docs/core_catalog/bindings/audio.lm2#L592):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_midi_control(input_f input_channel input_controller input_control_value)
@@ -838,9 +838,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_c6546233be2c9254).
 
-- [`audio\tsf_channel_note_off`](../../docs/core_catalog/bindings/audio.lm2#L378)
+- [`audio\tsf_channel_note_off`](../../docs/core_catalog/bindings/audio.lm2#L466)
 
-  **Call shape [`tsf_channel_note_off`](../../docs/core_catalog/bindings/audio.lm2#L378):**
+  **Call shape [`tsf_channel_note_off`](../../docs/core_catalog/bindings/audio.lm2#L466):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
@@ -852,9 +852,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_194ec59560ebb39f).
 
-- [`audio\tsf_channel_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L265)
+- [`audio\tsf_channel_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L353)
 
-  **Call shape [`tsf_channel_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L265):**
+  **Call shape [`tsf_channel_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L353):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
@@ -866,11 +866,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_3c0f79d2ff75cf11).
 
-- [`audio\tsf_channel_note_on`](../../docs/core_catalog/bindings/audio.lm2#L456)
+- [`audio\tsf_channel_note_on`](../../docs/core_catalog/bindings/audio.lm2#L528)
 
   Start or stop playing notes on a channel (needs channel preset to be set) (tsf_channel_note_on returns 0 on allocation failure of new voice, otherwise 1)
 
-  **Call shape [`tsf_channel_note_on`](../../docs/core_catalog/bindings/audio.lm2#L456):**
+  **Call shape [`tsf_channel_note_on`](../../docs/core_catalog/bindings/audio.lm2#L528):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_vel)
@@ -882,9 +882,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_b32accd926dcfba4).
 
-- [`audio\tsf_channel_set_bank`](../../docs/core_catalog/bindings/audio.lm2#L352)
+- [`audio\tsf_channel_set_bank`](../../docs/core_catalog/bindings/audio.lm2#L440)
 
-  **Call shape [`tsf_channel_set_bank`](../../docs/core_catalog/bindings/audio.lm2#L352):**
+  **Call shape [`tsf_channel_set_bank`](../../docs/core_catalog/bindings/audio.lm2#L440):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
@@ -896,9 +896,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_4e5ebb1de501f411).
 
-- [`audio\tsf_channel_set_bank_preset`](../../docs/core_catalog/bindings/audio.lm2#L505)
+- [`audio\tsf_channel_set_bank_preset`](../../docs/core_catalog/bindings/audio.lm2#L577)
 
-  **Call shape [`tsf_channel_set_bank_preset`](../../docs/core_catalog/bindings/audio.lm2#L505):**
+  **Call shape [`tsf_channel_set_bank_preset`](../../docs/core_catalog/bindings/audio.lm2#L577):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank input_preset_number)
@@ -910,9 +910,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_a524fcfe5fcab86e).
 
-- [`audio\tsf_channel_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L299)
+- [`audio\tsf_channel_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L387)
 
-  **Call shape [`tsf_channel_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L299):**
+  **Call shape [`tsf_channel_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L387):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
@@ -924,9 +924,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_04728fc46dade23e).
 
-- [`audio\tsf_channel_set_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L312)
+- [`audio\tsf_channel_set_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L400)
 
-  **Call shape [`tsf_channel_set_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L312):**
+  **Call shape [`tsf_channel_set_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L400):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch_range)
@@ -938,9 +938,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_85d6991570e2b95d).
 
-- [`audio\tsf_channel_set_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L391)
+- [`audio\tsf_channel_set_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L479)
 
-  **Call shape [`tsf_channel_set_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L391):**
+  **Call shape [`tsf_channel_set_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L479):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch_wheel)
@@ -952,11 +952,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_146b47c5e1f98ed6).
 
-- [`audio\tsf_channel_set_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L408)
+- [`audio\tsf_channel_set_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L496)
 
   Higher level channel based functions, set up channel parameters preset_number: preset number (alternative to preset_index) flag_mididrums: 0 for normal channels, otherwise apply MIDI drum channel rules bank: instrument bank number (alternative to preset_index) pan: stereo panning value from 0.0 (left) to 1.0 (right) (default 0.5 center) volume: linear volume scale factor (default 1.0 full) pitch_wheel: pitch wheel position 0 to 16383 (default 8192 unpitched) pitch_range: range of the pitch wheel in semitones (default 2.0, total +/- 2 semitones) tuning: tuning of all playing voices in semitones (default 0.0, standard (A440) tuning) flag_sustain: 0 to end notes that were held sustained and disable holding sustain otherwise enable it (tsf_set_preset_number and set_bank_preset return 0 if preset does not exist, otherwise 1) (tsf_channel_set_... return 0 if a new channel needed allocation and that failed, otherwise 1)
 
-  **Call shape [`tsf_channel_set_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L408):**
+  **Call shape [`tsf_channel_set_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L496):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
@@ -968,9 +968,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_3516db733864dbaa).
 
-- [`audio\tsf_channel_set_presetnumber`](../../docs/core_catalog/bindings/audio.lm2#L438)
+- [`audio\tsf_channel_set_presetnumber`](../../docs/core_catalog/bindings/audio.lm2#L608)
 
-  **Call shape [`tsf_channel_set_presetnumber`](../../docs/core_catalog/bindings/audio.lm2#L438):**
+  **Call shape [`tsf_channel_set_presetnumber`](../../docs/core_catalog/bindings/audio.lm2#L608):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_preset_number input_CPP_DEFAULT0)
@@ -982,9 +982,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_d6e4eae2c1006f2f).
 
-- [`audio\tsf_channel_set_sustain`](../../docs/core_catalog/bindings/audio.lm2#L365)
+- [`audio\tsf_channel_set_sustain`](../../docs/core_catalog/bindings/audio.lm2#L453)
 
-  **Call shape [`tsf_channel_set_sustain`](../../docs/core_catalog/bindings/audio.lm2#L365):**
+  **Call shape [`tsf_channel_set_sustain`](../../docs/core_catalog/bindings/audio.lm2#L453):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sustain)
@@ -996,9 +996,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_1bde72d49baceb0f).
 
-- [`audio\tsf_channel_set_tuning`](../../docs/core_catalog/bindings/audio.lm2#L325)
+- [`audio\tsf_channel_set_tuning`](../../docs/core_catalog/bindings/audio.lm2#L413)
 
-  **Call shape [`tsf_channel_set_tuning`](../../docs/core_catalog/bindings/audio.lm2#L325):**
+  **Call shape [`tsf_channel_set_tuning`](../../docs/core_catalog/bindings/audio.lm2#L413):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
@@ -1010,9 +1010,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_881b6b9fbdd9bf25).
 
-- [`audio\tsf_channel_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L338)
+- [`audio\tsf_channel_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L426)
 
-  **Call shape [`tsf_channel_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L338):**
+  **Call shape [`tsf_channel_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L426):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
@@ -1024,9 +1024,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_e0247e4e8de2c29a).
 
-- [`audio\tsf_channel_sounds_off_all`](../../docs/core_catalog/bindings/audio.lm2#L271)
+- [`audio\tsf_channel_sounds_off_all`](../../docs/core_catalog/bindings/audio.lm2#L359)
 
-  **Call shape [`tsf_channel_sounds_off_all`](../../docs/core_catalog/bindings/audio.lm2#L271):**
+  **Call shape [`tsf_channel_sounds_off_all`](../../docs/core_catalog/bindings/audio.lm2#L359):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
@@ -1038,11 +1038,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_de912829bc4d2845).
 
-- [`audio\tsf_close`](../../docs/core_catalog/bindings/audio.lm2#L627)
+- [`audio\tsf_close`](../../docs/core_catalog/bindings/audio.lm2#L745)
 
   Free the memory related to this tsf instance
 
-  **Call shape [`tsf_close`](../../docs/core_catalog/bindings/audio.lm2#L627):**
+  **Call shape [`tsf_close`](../../docs/core_catalog/bindings/audio.lm2#L745):**
 
   ```lm2
   audio\TinySoundFont\tsf_close(input_f)
@@ -1054,11 +1054,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_25392c31f14654c5).
 
-- [`audio\tsf_copy`](../../docs/core_catalog/bindings/audio.lm2#L617)
+- [`audio\tsf_copy`](../../docs/core_catalog/bindings/audio.lm2#L769)
 
   Copy a tsf instance from an existing one, use tsf_close to close it as well. All copied tsf instances and their original instance are linked, and share the underlying soundfont. This allows loading a soundfont only once, but using it for multiple independent playbacks. (This function isn't thread-safe without locking.)
 
-  **Call shape [`tsf_copy`](../../docs/core_catalog/bindings/audio.lm2#L617):**
+  **Call shape [`tsf_copy`](../../docs/core_catalog/bindings/audio.lm2#L769):**
 
   ```lm2
   audio\TinySoundFont\tsf_copy(input_f)
@@ -1070,11 +1070,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_df9a966c4510b295).
 
-- [`audio\tsf_get_presetcount`](../../docs/core_catalog/bindings/audio.lm2#L44)
+- [`audio\tsf_get_presetcount`](../../docs/core_catalog/bindings/audio.lm2#L672)
 
   Returns the number of presets in the loaded SoundFont
 
-  **Call shape [`tsf_get_presetcount`](../../docs/core_catalog/bindings/audio.lm2#L44):**
+  **Call shape [`tsf_get_presetcount`](../../docs/core_catalog/bindings/audio.lm2#L672):**
 
   ```lm2
   audio\TinySoundFont\tsf_get_presetcount(input_f)
@@ -1086,11 +1086,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_1c8aa7870cef8a56).
 
-- [`audio\tsf_get_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L103)
+- [`audio\tsf_get_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L216)
 
   Returns the preset index from a bank and preset number, or -1 if it does not exist in the loaded SoundFont
 
-  **Call shape [`tsf_get_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L103):**
+  **Call shape [`tsf_get_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L216):**
 
   ```lm2
   audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
@@ -1102,11 +1102,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_486b056f147d2cf9).
 
-- [`audio\tsf_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L88)
+- [`audio\tsf_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L201)
 
   Returns the name of a preset index >= 0 and < tsf_get_presetcount()
 
-  **Call shape [`tsf_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L88):**
+  **Call shape [`tsf_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L201):**
 
   ```lm2
   audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
@@ -1118,11 +1118,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_8a4eb5f102dd917f).
 
-- [`audio\tsf_load`](../../docs/core_catalog/bindings/audio.lm2#L75)
+- [`audio\tsf_load`](../../docs/core_catalog/bindings/audio.lm2#L703)
 
   Generic SoundFont loading method using the stream structure above
 
-  **Call shape [`tsf_load`](../../docs/core_catalog/bindings/audio.lm2#L75):**
+  **Call shape [`tsf_load`](../../docs/core_catalog/bindings/audio.lm2#L703):**
 
   ```lm2
   audio\TinySoundFont\tsf_load(input_stream)
@@ -1134,11 +1134,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_2d1cec361388f64c).
 
-- [`audio\tsf_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L33)
+- [`audio\tsf_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L113)
 
   Directly load a SoundFont from a .sf2 file path
 
-  **Call shape [`tsf_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L33):**
+  **Call shape [`tsf_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L113):**
 
   ```lm2
   audio\TinySoundFont\tsf_load_filename(input_filename)
@@ -1150,11 +1150,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_eff01f1da4cf7ae6).
 
-- [`audio\tsf_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L142)
+- [`audio\tsf_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L188)
 
   Load a SoundFont from a block of memory
 
-  **Call shape [`tsf_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L142):**
+  **Call shape [`tsf_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L188):**
 
   ```lm2
   audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
@@ -1166,11 +1166,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_bc1551804c844b00).
 
-- [`audio\tsf_note_off`](../../docs/core_catalog/bindings/audio.lm2#L422)
+- [`audio\tsf_note_off`](../../docs/core_catalog/bindings/audio.lm2#L510)
 
   Stop playing a note (bank_note_off returns 0 if preset does not exist, otherwise 1)
 
-  **Call shape [`tsf_note_off`](../../docs/core_catalog/bindings/audio.lm2#L422):**
+  **Call shape [`tsf_note_off`](../../docs/core_catalog/bindings/audio.lm2#L510):**
 
   ```lm2
   audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
@@ -1182,11 +1182,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_e7488aa46dd5910f).
 
-- [`audio\tsf_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L633)
+- [`audio\tsf_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L751)
 
   Stop playing all notes (end with sustain and release)
 
-  **Call shape [`tsf_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L633):**
+  **Call shape [`tsf_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L751):**
 
   ```lm2
   audio\TinySoundFont\tsf_note_off_all(input_f)
@@ -1198,11 +1198,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_7b29f6374cd9f265).
 
-- [`audio\tsf_note_on`](../../docs/core_catalog/bindings/audio.lm2#L474)
+- [`audio\tsf_note_on`](../../docs/core_catalog/bindings/audio.lm2#L546)
 
   Start playing a note bank: instrument bank number (alternative to preset_index) preset_number: preset number (alternative to preset_index) (tsf_note_on returns 0 if the allocation of a new voice failed, otherwise 1) (tsf_bank_note_on returns 0 if preset does not exist or allocation failed, otherwise 1)
 
-  **Call shape [`tsf_note_on`](../../docs/core_catalog/bindings/audio.lm2#L474):**
+  **Call shape [`tsf_note_on`](../../docs/core_catalog/bindings/audio.lm2#L546):**
 
   ```lm2
   audio\TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
@@ -1214,9 +1214,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_ed4d04c2447d0540).
 
-- [`audio\tsf_render_float`](../../docs/core_catalog/bindings/audio.lm2#L573)
+- [`audio\tsf_render_float`](../../docs/core_catalog/bindings/audio.lm2#L642)
 
-  **Call shape [`tsf_render_float`](../../docs/core_catalog/bindings/audio.lm2#L573):**
+  **Call shape [`tsf_render_float`](../../docs/core_catalog/bindings/audio.lm2#L642):**
 
   ```lm2
   audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CPP_DEFAULT0)
@@ -1228,11 +1228,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_eb73428d6a125c45).
 
-- [`audio\tsf_render_short`](../../docs/core_catalog/bindings/audio.lm2#L557)
+- [`audio\tsf_render_short`](../../docs/core_catalog/bindings/audio.lm2#L661)
 
   Render output samples into a buffer You can either render as signed 16-bit values (tsf_render_short) or as 32-bit float values (tsf_render_float) flag_mixing: if 0 clear the buffer first, otherwise mix into existing data
 
-  **Call shape [`tsf_render_short`](../../docs/core_catalog/bindings/audio.lm2#L557):**
+  **Call shape [`tsf_render_short`](../../docs/core_catalog/bindings/audio.lm2#L661):**
 
   ```lm2
   audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CPP_DEFAULT0)
@@ -1244,11 +1244,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_35a64b7fc0b0dff8).
 
-- [`audio\tsf_reset`](../../docs/core_catalog/bindings/audio.lm2#L639)
+- [`audio\tsf_reset`](../../docs/core_catalog/bindings/audio.lm2#L757)
 
   Stop all playing notes immediately and reset all channel parameters
 
-  **Call shape [`tsf_reset`](../../docs/core_catalog/bindings/audio.lm2#L639):**
+  **Call shape [`tsf_reset`](../../docs/core_catalog/bindings/audio.lm2#L757):**
 
   ```lm2
   audio\TinySoundFont\tsf_reset(input_f)
@@ -1260,11 +1260,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_67ce18d22980401c).
 
-- [`audio\tsf_set_max_voices`](../../docs/core_catalog/bindings/audio.lm2#L285)
+- [`audio\tsf_set_max_voices`](../../docs/core_catalog/bindings/audio.lm2#L373)
 
   Set the maximum number of voices to play simultaneously Depending on the soundfond, one note can cause many new voices to be started, so don't keep this number too low or otherwise sounds may not play. (tsf_set_max_voices returns 0 if allocation failed, otherwise 1)
 
-  **Call shape [`tsf_set_max_voices`](../../docs/core_catalog/bindings/audio.lm2#L285):**
+  **Call shape [`tsf_set_max_voices`](../../docs/core_catalog/bindings/audio.lm2#L373):**
 
   ```lm2
   audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
@@ -1276,11 +1276,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_bcd2e06d1ba68838).
 
-- [`audio\tsf_set_output`](../../docs/core_catalog/bindings/audio.lm2#L181)
+- [`audio\tsf_set_output`](../../docs/core_catalog/bindings/audio.lm2#L269)
 
   Thread safety:
 
-  **Call shape [`tsf_set_output`](../../docs/core_catalog/bindings/audio.lm2#L181):**
+  **Call shape [`tsf_set_output`](../../docs/core_catalog/bindings/audio.lm2#L269):**
 
   ```lm2
   audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
@@ -1292,11 +1292,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_7119b990a0e5d12c).
 
-- [`audio\tsf_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L194)
+- [`audio\tsf_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L282)
 
   Set the global gain as a volume factor
 
-  **Call shape [`tsf_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L194):**
+  **Call shape [`tsf_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L282):**
 
   ```lm2
   audio\TinySoundFont\tsf_set_volume(input_f input_global_gain)

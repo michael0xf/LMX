@@ -12,10 +12,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
 | Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L7) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L23393) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
+| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L27024) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
 
 <a id="purpose-passwords"></a>
 ## Пароли и получение ключей
@@ -50,11 +50,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_67da53c606587b9c).
 
-- [`crypto\crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L4667)
+- [`crypto\crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L6541)
 
   С помощью этой function не забудьте сохранить все parameter, включая идентификатор алгоритма, чтобы получить детерминированный результат. Определения crypto_pwhash_*, включая crypto_pwhash_ALG_DEFAULT, могут измениться.
 
-  **Форма вызова [`crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L4667):**
+  **Форма вызова [`crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L6541):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
@@ -66,9 +66,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3e0d22a24ca60e8b).
 
-- [`crypto\crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L6211)
+- [`crypto\crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L7107)
 
-  **Форма вызова [`crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L6211):**
+  **Форма вызова [`crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L7107):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_alg_default()
@@ -80,9 +80,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_462ebf0d292edb79).
 
-- [`crypto\crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7285)
+- [`crypto\crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8181)
 
-  **Форма вызова [`crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7285):**
+  **Форма вызова [`crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8181):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_bytes_max()
@@ -94,9 +94,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_641ab7449bbc48b6).
 
-- [`crypto\crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7290)
+- [`crypto\crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8186)
 
-  **Форма вызова [`crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7290):**
+  **Форма вызова [`crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8186):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_bytes_min()
@@ -108,9 +108,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e47bc0e0fd235559).
 
-- [`crypto\crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7295)
+- [`crypto\crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8191)
 
-  **Форма вызова [`crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7295):**
+  **Форма вызова [`crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8191):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_interactive()
@@ -122,9 +122,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b47549ead5916342).
 
-- [`crypto\crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7300)
+- [`crypto\crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8196)
 
-  **Форма вызова [`crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7300):**
+  **Форма вызова [`crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8196):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_max()
@@ -136,9 +136,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3edc9818b711d4cb).
 
-- [`crypto\crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7305)
+- [`crypto\crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8201)
 
-  **Форма вызова [`crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7305):**
+  **Форма вызова [`crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8201):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_min()
@@ -150,9 +150,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6b3683bb6ef66d78).
 
-- [`crypto\crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7310)
+- [`crypto\crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8206)
 
-  **Форма вызова [`crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7310):**
+  **Форма вызова [`crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8206):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_moderate()
@@ -164,9 +164,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_01ab61afd90aaba5).
 
-- [`crypto\crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7315)
+- [`crypto\crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8211)
 
-  **Форма вызова [`crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7315):**
+  **Форма вызова [`crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8211):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_sensitive()
@@ -178,9 +178,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b8aa12e6db681b50).
 
-- [`crypto\crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7320)
+- [`crypto\crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8216)
 
-  **Форма вызова [`crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7320):**
+  **Форма вызова [`crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8216):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_interactive()
@@ -192,9 +192,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_488a42e56b223b3c).
 
-- [`crypto\crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7325)
+- [`crypto\crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8221)
 
-  **Форма вызова [`crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7325):**
+  **Форма вызова [`crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8221):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_max()
@@ -206,9 +206,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7fdbd2235227aa1c).
 
-- [`crypto\crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7330)
+- [`crypto\crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8226)
 
-  **Форма вызова [`crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7330):**
+  **Форма вызова [`crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8226):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_min()
@@ -220,9 +220,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_54aad7121a08a62f).
 
-- [`crypto\crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7335)
+- [`crypto\crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8231)
 
-  **Форма вызова [`crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7335):**
+  **Форма вызова [`crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8231):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_moderate()
@@ -234,9 +234,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_48238ae2fec5fc08).
 
-- [`crypto\crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7340)
+- [`crypto\crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8236)
 
-  **Форма вызова [`crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7340):**
+  **Форма вызова [`crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8236):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_sensitive()
@@ -248,9 +248,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a71ed2656325badf).
 
-- [`crypto\crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7345)
+- [`crypto\crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8241)
 
-  **Форма вызова [`crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7345):**
+  **Форма вызова [`crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8241):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_passwd_max()
@@ -262,9 +262,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0b7f91844ec94b70).
 
-- [`crypto\crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7350)
+- [`crypto\crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8246)
 
-  **Форма вызова [`crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7350):**
+  **Форма вызова [`crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8246):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_passwd_min()
@@ -276,9 +276,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ed350b5cba3a1a2a).
 
-- [`crypto\crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6110)
+- [`crypto\crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7049)
 
-  **Форма вызова [`crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6110):**
+  **Форма вызова [`crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7049):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_primitive()
@@ -290,9 +290,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_71608ed385645ed9).
 
-- [`crypto\crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7355)
+- [`crypto\crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8251)
 
-  **Форма вызова [`crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7355):**
+  **Форма вызова [`crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8251):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_saltbytes()
@@ -304,11 +304,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3b0f4f2b473dc68f).
 
-- [`crypto\crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2258)
+- [`crypto\crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2899)
 
   Выходная string уже содержит все необходимые parameter, включая идентификатор алгоритма. string — это все, что необходимо сохранить для проверки пароля.
 
-  **Форма вызова [`crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2258):**
+  **Форма вызова [`crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2899):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -320,9 +320,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_fa4a2d7eb34af807).
 
-- [`crypto\crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2238)
+- [`crypto\crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2879)
 
-  **Форма вызова [`crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2238):**
+  **Форма вызова [`crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2879):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_str_alg(input_out input_passwd input_passwdlen input_opslimit input_memlimit input_alg)
@@ -334,9 +334,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c3d97821a6b58b39).
 
-- [`crypto\crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2347)
+- [`crypto\crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3058)
 
-  **Форма вызова [`crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2347):**
+  **Форма вызова [`crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3058):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -348,9 +348,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5450c06c674d3172).
 
-- [`crypto\crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2382)
+- [`crypto\crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3023)
 
-  **Форма вызова [`crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2382):**
+  **Форма вызова [`crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3023):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_str_verify(input_str input_passwd input_passwdlen)
@@ -362,9 +362,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6ecd6e766b26d4b4).
 
-- [`crypto\crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7430)
+- [`crypto\crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8326)
 
-  **Форма вызова [`crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7430):**
+  **Форма вызова [`crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8326):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_strbytes()
@@ -376,9 +376,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_efefb980a5ccbc1a).
 
-- [`crypto\crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6120)
+- [`crypto\crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7059)
 
-  **Форма вызова [`crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6120):**
+  **Форма вызова [`crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7059):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_strprefix()
@@ -401,9 +401,9 @@
 | Libsodium: `passwd`, `passwdlen`, `salt`, `opslimit`, `memlimit`, `alg` | Пароль передаётся с длиной в байтах; `opslimit` и `memlimit` задают вычислительную стоимость и память в байтах. `alg` выбирает вариант Argon2. |
 | `hash`, `hash_size`, `out`, `outlen`, `str` | `hash`/`out` принимает двоичный результат заданной длины; `str` используется для кодированного хеш пароля и его проверки. |
 
-- [`crypto\crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L24146)
+- [`crypto\crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L27627)
 
-  **Форма вызова [`crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L24146):**
+  **Форма вызова [`crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L27627):**
 
   ```lm2
   crypto\monocypher\crypto_argon2(input_hash input_hash_size input_work_area input_config input_inputs input_extras)
@@ -415,9 +415,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_008a874a61beec3d).
 
-- [`crypto\crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6201)
+- [`crypto\crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L7097)
 
-  **Форма вызова [`crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6201):**
+  **Форма вызова [`crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L7097):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_alg_argon2i13()
@@ -429,9 +429,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_dcc24781dac94f5d).
 
-- [`crypto\crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6206)
+- [`crypto\crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L7102)
 
-  **Форма вызова [`crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6206):**
+  **Форма вызова [`crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L7102):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_alg_argon2id13()
@@ -443,9 +443,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c60a76e3863a31bc).
 
-- [`crypto\crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L4679)
+- [`crypto\crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L6553)
 
-  **Форма вызова [`crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L4679):**
+  **Форма вызова [`crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L6553):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
@@ -457,9 +457,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_1b3b04342955c580).
 
-- [`crypto\crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6216)
+- [`crypto\crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L7112)
 
-  **Форма вызова [`crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6216):**
+  **Форма вызова [`crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L7112):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_alg_argon2i13()
@@ -471,9 +471,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_395acf7fa0fb036a).
 
-- [`crypto\crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7125)
+- [`crypto\crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8021)
 
-  **Форма вызова [`crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7125):**
+  **Форма вызова [`crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8021):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_bytes_max()
@@ -485,9 +485,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8598a375b1ee9722).
 
-- [`crypto\crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7130)
+- [`crypto\crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8026)
 
-  **Форма вызова [`crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7130):**
+  **Форма вызова [`crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8026):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_bytes_min()
@@ -499,9 +499,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7227bc505a5cf7ad).
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7135)
+- [`crypto\crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8031)
 
-  **Форма вызова [`crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7135):**
+  **Форма вызова [`crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8031):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_interactive()
@@ -513,9 +513,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_583a4c9aae5d55e5).
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7140)
+- [`crypto\crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8036)
 
-  **Форма вызова [`crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7140):**
+  **Форма вызова [`crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8036):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_max()
@@ -527,9 +527,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_07be4f3a23c0f9c4).
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7145)
+- [`crypto\crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8041)
 
-  **Форма вызова [`crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7145):**
+  **Форма вызова [`crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8041):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_min()
@@ -541,9 +541,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4a746d5b651c5a43).
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7150)
+- [`crypto\crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8046)
 
-  **Форма вызова [`crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7150):**
+  **Форма вызова [`crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8046):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_moderate()
@@ -555,9 +555,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f155883aac27aa83).
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7155)
+- [`crypto\crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8051)
 
-  **Форма вызова [`crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7155):**
+  **Форма вызова [`crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8051):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_sensitive()
@@ -569,9 +569,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_911838eb5a2a225c).
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7160)
+- [`crypto\crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8056)
 
-  **Форма вызова [`crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7160):**
+  **Форма вызова [`crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8056):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_interactive()
@@ -583,9 +583,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3ad31b8bd742c2dd).
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7165)
+- [`crypto\crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8061)
 
-  **Форма вызова [`crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7165):**
+  **Форма вызова [`crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8061):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_max()
@@ -597,9 +597,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_697526603beb562f).
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7170)
+- [`crypto\crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8066)
 
-  **Форма вызова [`crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7170):**
+  **Форма вызова [`crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8066):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_min()
@@ -611,9 +611,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3150234ac34f0b9e).
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7175)
+- [`crypto\crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8071)
 
-  **Форма вызова [`crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7175):**
+  **Форма вызова [`crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8071):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_moderate()
@@ -625,9 +625,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8745c2ce5ff3be4c).
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7180)
+- [`crypto\crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8076)
 
-  **Форма вызова [`crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7180):**
+  **Форма вызова [`crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8076):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_sensitive()
@@ -639,9 +639,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_da3e16fdd06cc600).
 
-- [`crypto\crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7185)
+- [`crypto\crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8081)
 
-  **Форма вызова [`crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7185):**
+  **Форма вызова [`crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8081):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_passwd_max()
@@ -653,9 +653,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3253e273c3409d40).
 
-- [`crypto\crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7190)
+- [`crypto\crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8086)
 
-  **Форма вызова [`crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7190):**
+  **Форма вызова [`crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8086):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_passwd_min()
@@ -667,9 +667,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_9defaa42f57fe75b).
 
-- [`crypto\crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7195)
+- [`crypto\crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8091)
 
-  **Форма вызова [`crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7195):**
+  **Форма вызова [`crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8091):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_saltbytes()
@@ -681,9 +681,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_21ea4b56c1dff81d).
 
-- [`crypto\crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2276)
+- [`crypto\crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2917)
 
-  **Форма вызова [`crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2276):**
+  **Форма вызова [`crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2917):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -695,9 +695,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e45c94511910ca69).
 
-- [`crypto\crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2326)
+- [`crypto\crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3037)
 
-  **Форма вызова [`crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2326):**
+  **Форма вызова [`crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3037):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -709,9 +709,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_554bb3b02d59ee3e).
 
-- [`crypto\crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2361)
+- [`crypto\crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3002)
 
-  **Форма вызова [`crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2361):**
+  **Форма вызова [`crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3002):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_str_verify(input_str input_passwd input_passwdlen)
@@ -723,9 +723,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_da1133c3298e42ef).
 
-- [`crypto\crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7200)
+- [`crypto\crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8096)
 
-  **Форма вызова [`crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7200):**
+  **Форма вызова [`crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8096):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_strbytes()
@@ -737,9 +737,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_df799ca12c52ef72).
 
-- [`crypto\crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6100)
+- [`crypto\crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7039)
 
-  **Форма вызова [`crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6100):**
+  **Форма вызова [`crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7039):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_strprefix()
@@ -751,9 +751,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_9767667f50beb2e5).
 
-- [`crypto\crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L4691)
+- [`crypto\crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L6565)
 
-  **Форма вызова [`crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L4691):**
+  **Форма вызова [`crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L6565):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
@@ -765,9 +765,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5fee9e0711941ec0).
 
-- [`crypto\crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6221)
+- [`crypto\crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L7117)
 
-  **Форма вызова [`crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6221):**
+  **Форма вызова [`crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L7117):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_alg_argon2id13()
@@ -779,9 +779,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0c22c1891d171433).
 
-- [`crypto\crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7205)
+- [`crypto\crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8101)
 
-  **Форма вызова [`crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7205):**
+  **Форма вызова [`crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8101):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_bytes_max()
@@ -793,9 +793,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_13bb9553631dec1c).
 
-- [`crypto\crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7210)
+- [`crypto\crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8106)
 
-  **Форма вызова [`crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7210):**
+  **Форма вызова [`crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8106):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_bytes_min()
@@ -807,9 +807,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_16c40e0591b4c8f0).
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7215)
+- [`crypto\crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8111)
 
-  **Форма вызова [`crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7215):**
+  **Форма вызова [`crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8111):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_interactive()
@@ -821,9 +821,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8fead4cac59e58d0).
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7220)
+- [`crypto\crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8116)
 
-  **Форма вызова [`crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7220):**
+  **Форма вызова [`crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8116):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_max()
@@ -835,9 +835,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d4704c7f96beb590).
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7225)
+- [`crypto\crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8121)
 
-  **Форма вызова [`crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7225):**
+  **Форма вызова [`crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8121):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_min()
@@ -849,9 +849,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d973cb2baad79e98).
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7230)
+- [`crypto\crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8126)
 
-  **Форма вызова [`crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7230):**
+  **Форма вызова [`crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8126):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_moderate()
@@ -863,9 +863,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ae8031a172111465).
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7235)
+- [`crypto\crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8131)
 
-  **Форма вызова [`crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7235):**
+  **Форма вызова [`crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8131):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_sensitive()
@@ -877,9 +877,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8de48d923bf20e18).
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7240)
+- [`crypto\crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8136)
 
-  **Форма вызова [`crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7240):**
+  **Форма вызова [`crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8136):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_interactive()
@@ -891,9 +891,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_2f87dd5bab364025).
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7245)
+- [`crypto\crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8141)
 
-  **Форма вызова [`crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7245):**
+  **Форма вызова [`crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8141):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_max()
@@ -905,9 +905,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0e338a175c96c300).
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7250)
+- [`crypto\crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8146)
 
-  **Форма вызова [`crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7250):**
+  **Форма вызова [`crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8146):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_min()
@@ -919,9 +919,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d57359cd2e9417ec).
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7255)
+- [`crypto\crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8151)
 
-  **Форма вызова [`crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7255):**
+  **Форма вызова [`crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8151):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_moderate()
@@ -933,9 +933,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_803061d855ed43a2).
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7260)
+- [`crypto\crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8156)
 
-  **Форма вызова [`crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7260):**
+  **Форма вызова [`crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8156):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_sensitive()
@@ -947,9 +947,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5152039162c9f07d).
 
-- [`crypto\crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7265)
+- [`crypto\crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8161)
 
-  **Форма вызова [`crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7265):**
+  **Форма вызова [`crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8161):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_passwd_max()
@@ -961,9 +961,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_dce9e92f2fa3e92a).
 
-- [`crypto\crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7270)
+- [`crypto\crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8166)
 
-  **Форма вызова [`crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7270):**
+  **Форма вызова [`crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8166):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_passwd_min()
@@ -975,9 +975,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_dc958171ca833fb1).
 
-- [`crypto\crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7275)
+- [`crypto\crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8171)
 
-  **Форма вызова [`crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7275):**
+  **Форма вызова [`crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8171):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_saltbytes()
@@ -989,9 +989,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_01e7a85deb6823f6).
 
-- [`crypto\crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2294)
+- [`crypto\crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2935)
 
-  **Форма вызова [`crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2294):**
+  **Форма вызова [`crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2935):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -1003,9 +1003,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_092e8b9e2219a0a2).
 
-- [`crypto\crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2333)
+- [`crypto\crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3044)
 
-  **Форма вызова [`crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2333):**
+  **Форма вызова [`crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3044):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -1017,9 +1017,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_823c81712694244a).
 
-- [`crypto\crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2368)
+- [`crypto\crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3009)
 
-  **Форма вызова [`crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2368):**
+  **Форма вызова [`crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3009):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_str_verify(input_str input_passwd input_passwdlen)
@@ -1031,9 +1031,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e429f4ff4397af81).
 
-- [`crypto\crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7280)
+- [`crypto\crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8176)
 
-  **Форма вызова [`crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7280):**
+  **Форма вызова [`crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8176):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_strbytes()
@@ -1045,9 +1045,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_38876971f833cb8a).
 
-- [`crypto\crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6105)
+- [`crypto\crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7044)
 
-  **Форма вызова [`crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6105):**
+  **Форма вызова [`crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7044):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_strprefix()
@@ -1071,9 +1071,9 @@
 | `output`, `output_length`, `attributes`, `expected`, `expected_length` | `output` получает производные байты; output_key создаёт `key` по `attributes`. Verify сравнивает derivation с `expected` заданной длины. |
 | `custom`, `custom_data`, `custom_data_length`, `params`, `params_data_length` | Дополнительные параметры создания производного ключа. Форма custom читает описание `custom` и отдельные байты `custom_data`; форма ext читает `params`, а `params_data_length` задаёт длину `params->data` в байтах. |
 
-- [`crypto\crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6920)
+- [`crypto\crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7816)
 
-  **Форма вызова [`crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6920):**
+  **Форма вызова [`crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7816):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_bytes_max()
@@ -1085,9 +1085,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_1619d7b83e6d8931).
 
-- [`crypto\crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6925)
+- [`crypto\crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7821)
 
-  **Форма вызова [`crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6925):**
+  **Форма вызова [`crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7821):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_bytes_min()
@@ -1099,9 +1099,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d3fd4687f2599436).
 
-- [`crypto\crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6930)
+- [`crypto\crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7826)
 
-  **Форма вызова [`crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6930):**
+  **Форма вызова [`crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7826):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_contextbytes()
@@ -1113,9 +1113,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_2c071fd297575f50).
 
-- [`crypto\crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4619)
+- [`crypto\crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L6344)
 
-  **Форма вызова [`crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4619):**
+  **Форма вызова [`crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L6344):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
@@ -1127,9 +1127,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d7718089b83fb59d).
 
-- [`crypto\crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6935)
+- [`crypto\crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7831)
 
-  **Форма вызова [`crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6935):**
+  **Форма вызова [`crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7831):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_keybytes()
@@ -1141,9 +1141,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c029dd1a84038832).
 
-- [`crypto\crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6940)
+- [`crypto\crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7836)
 
-  **Форма вызова [`crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6940):**
+  **Форма вызова [`crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7836):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_bytes_max()
@@ -1155,9 +1155,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c9e7d3cc37df892f).
 
-- [`crypto\crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6945)
+- [`crypto\crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7841)
 
-  **Форма вызова [`crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6945):**
+  **Форма вызова [`crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7841):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_bytes_min()
@@ -1169,9 +1169,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b1025be23f553c8a).
 
-- [`crypto\crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6950)
+- [`crypto\crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7846)
 
-  **Форма вызова [`crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6950):**
+  **Форма вызова [`crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7846):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_contextbytes()
@@ -1183,9 +1183,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_85567a7eda122d4e).
 
-- [`crypto\crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4601)
+- [`crypto\crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L6326)
 
-  **Форма вызова [`crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4601):**
+  **Форма вызова [`crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L6326):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
@@ -1197,9 +1197,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c1263ef774ba3c78).
 
-- [`crypto\crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6995)
+- [`crypto\crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7891)
 
-  **Форма вызова [`crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6995):**
+  **Форма вызова [`crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7891):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_keybytes()
@@ -1211,9 +1211,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b66efed617127f94).
 
-- [`crypto\crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2028)
+- [`crypto\crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9459)
 
-  **Форма вызова [`crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2028):**
+  **Форма вызова [`crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9459):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_keygen(input_k)
@@ -1225,9 +1225,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d93ab2862c3b5409).
 
-- [`crypto\crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6080)
+- [`crypto\crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7019)
 
-  **Форма вызова [`crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6080):**
+  **Форма вызова [`crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7019):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_primitive()
@@ -1239,7 +1239,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_bedff9519fb84c08).
 
-- [`crypto\psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21788)
+- [`crypto\psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25333)
 
   Прервать операцию получения ключа.
 
@@ -1250,7 +1250,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21788):**
+  **Форма вызова [`psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25333):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_abort(input_operation)
@@ -1262,7 +1262,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dbb04053485ce555).
 
-- [`crypto\psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L11918)
+- [`crypto\psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L15899)
 
   Получите текущую мощность операции получения ключа.
 
@@ -1273,7 +1273,7 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L11918):**
+  **Форма вызова [`psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L15899):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_get_capacity(input_operation input_capacity)
@@ -1285,7 +1285,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_bac40cc3f1cab66d).
 
-- [`crypto\psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19893)
+- [`crypto\psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L21784)
 
   Предоставьте входные данные для получения ключа или соглашения о ключах.
 
@@ -1299,7 +1299,7 @@
   #PSA_ERROR_BAD_STATE Состояние операции недопустимо для этого входа `step`, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19893):**
+  **Форма вызова [`psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L21784):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_input_bytes(input_operation input_step input_data input_data_length)
@@ -1311,7 +1311,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a9d7d109f6208d89).
 
-- [`crypto\psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L19940)
+- [`crypto\psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L21864)
 
   Введите числовой ввод для получения ключа или соглашения о ключах.
 
@@ -1325,7 +1325,7 @@
   #PSA_ERROR_BAD_STATE Состояние операции недопустимо для этого входа `step`, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L19940):**
+  **Форма вызова [`psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L21864):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_input_integer(input_operation input_step input_value)
@@ -1337,7 +1337,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_272ab15948d727d7).
 
-- [`crypto\psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L19918)
+- [`crypto\psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L21842)
 
   Предоставьте входные данные для получения ключа в виде ключа.
 
@@ -1354,7 +1354,7 @@
   #PSA_ERROR_BAD_STATE Состояние операции недопустимо для этого входа `step`, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L19918):**
+  **Форма вызова [`psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L21842):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_input_key(input_operation input_step input_key)
@@ -1366,7 +1366,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_88d03291682cb896).
 
-- [`crypto\psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L19869)
+- [`crypto\psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L21817)
 
   Выполните соглашение о ключах и используйте общий секрет в качестве входных данных для получения ключа.
 
@@ -1383,7 +1383,7 @@
   #PSA_ERROR_BAD_STATE Состояние операции недопустимо для этого соглашения о ключах `step`, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L19869):**
+  **Форма вызова [`psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L21817):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_key_agreement(input_operation input_step input_private_key input_peer_key input_peer_key_length)
@@ -1395,11 +1395,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_bc63c1a5421d6f8d).
 
-- [`crypto\psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20719)
+- [`crypto\psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23258)
 
   Возвращает начальное значение для object операции получения ключа.
 
-  **Форма вызова [`psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20719):**
+  **Форма вызова [`psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23258):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_operation_init()
@@ -1411,7 +1411,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_df5f005509b37845).
 
-- [`crypto\psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19990)
+- [`crypto\psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L21914)
 
   Считайте некоторые данные из операции получения ключа.
 
@@ -1427,7 +1427,7 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19990):**
+  **Форма вызова [`psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L21914):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_output_bytes(input_operation input_output input_output_length)
@@ -1439,7 +1439,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_74efe395d72e9c0b).
 
-- [`crypto\psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L11842)
+- [`crypto\psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L15847)
 
   Получите ключ на основе текущей операции получения ключа.
 
@@ -1465,7 +1465,7 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L11842):**
+  **Форма вызова [`psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L15847):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_output_key(input_attributes input_operation input_key)
@@ -1477,7 +1477,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_550ea21bd2f54098).
 
-- [`crypto\psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L11769)
+- [`crypto\psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L15774)
 
   Получите ключ на основе текущей операции по созданию ключа с настраиваемыми производственными parameter.
 
@@ -1503,7 +1503,7 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L11769):**
+  **Форма вызова [`psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L15774):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_output_key_custom(input_attributes input_operation input_custom input_custom_data input_custom_data_length input_key)
@@ -1515,7 +1515,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4218d945646c7309).
 
-- [`crypto\psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11809)
+- [`crypto\psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15814)
 
   Получите ключ на основе текущей операции по созданию ключа с настраиваемыми производственными parameter.
 
@@ -1541,7 +1541,7 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11809):**
+  **Форма вызова [`psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15814):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_output_key_ext(input_attributes input_operation input_params input_params_data_length input_key)
@@ -1553,7 +1553,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b75b215a962195f7).
 
-- [`crypto\psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L20009)
+- [`crypto\psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L21933)
 
   Установите максимальную мощность операции получения ключа.
 
@@ -1565,7 +1565,7 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L20009):**
+  **Форма вызова [`psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L21933):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_set_capacity(input_operation input_capacity)
@@ -1577,7 +1577,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_218d14f95f1fd715).
 
-- [`crypto\psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19836)
+- [`crypto\psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21760)
 
   Настройте операцию key derivation.
 
@@ -1592,7 +1592,7 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть неактивным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19836):**
+  **Форма вызова [`psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21760):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_setup(input_operation input_alg)
@@ -1604,7 +1604,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_91404c1c50875221).
 
-- [`crypto\psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19815)
+- [`crypto\psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L21739)
 
   Сравните выходные данные операции получения ключа с ожидаемым значением.
 
@@ -1631,7 +1631,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19815):**
+  **Форма вызова [`psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L21739):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_verify_bytes(input_operation input_expected input_expected_length)
@@ -1643,7 +1643,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5dc65b22fecd9d95).
 
-- [`crypto\psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L19968)
+- [`crypto\psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L21892)
 
   Сравните выходные данные операции получения ключа с ожидаемым значением, хранящимся в ключевом object.
 
@@ -1661,7 +1661,7 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L19968):**
+  **Форма вызова [`psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L21892):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_verify_key(input_operation input_expected)
@@ -1685,9 +1685,9 @@ Extract получает промежуточный ключ, expand строи�
 | `okm`, `okm_len`, `okm_size`, `out`, `out_len` | Выходной материал ключа и требуемая длина. Для Mbed TLS HKDF длина не превышает 255 × размер hash. |
 | `md`, `state` | `md` выбирает hash в Mbed TLS; `state` хранит промежуточный extract в пошаговом API. |
 
-- [`crypto\crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6955)
+- [`crypto\crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7851)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6955):**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7851):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_max()
@@ -1699,9 +1699,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_38d75f164add473a).
 
-- [`crypto\crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6960)
+- [`crypto\crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7856)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6960):**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7856):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_min()
@@ -1713,9 +1713,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b8397e7828a74e6b).
 
-- [`crypto\crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4522)
+- [`crypto\crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L6193)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4522):**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L6193):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
@@ -1727,9 +1727,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_56e834be3ed0327a).
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4851)
+- [`crypto\crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L6679)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4851):**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L6679):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
@@ -1741,9 +1741,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5b94c12038119255).
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5498)
+- [`crypto\crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3671)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5498):**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3671):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_extract_final(input_state input_prk)
@@ -1755,9 +1755,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7f65557ae95be84a).
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5486)
+- [`crypto\crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3659)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5486):**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3659):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt input_salt_len)
@@ -1769,9 +1769,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7b0a63c22483cabc).
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5473)
+- [`crypto\crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3646)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5473):**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3646):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_extract_update(input_state input_ikm input_ikm_len)
@@ -1783,9 +1783,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_eafab61bc37c5fac).
 
-- [`crypto\crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6965)
+- [`crypto\crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7861)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6965):**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7861):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
@@ -1797,9 +1797,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_9a9c67a15c857a86).
 
-- [`crypto\crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2037)
+- [`crypto\crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9478)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2037):**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9478):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
@@ -1811,9 +1811,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_431bfc436726991f).
 
-- [`crypto\crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6970)
+- [`crypto\crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7866)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6970):**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7866):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_statebytes()
@@ -1825,9 +1825,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f1ff2d5696381dc2).
 
-- [`crypto\crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6975)
+- [`crypto\crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7871)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6975):**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7871):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_max()
@@ -1839,9 +1839,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_060e4e9b4ef52ee0).
 
-- [`crypto\crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6980)
+- [`crypto\crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7876)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6980):**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7876):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_min()
@@ -1853,9 +1853,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5f1675d3b5b6b682).
 
-- [`crypto\crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4583)
+- [`crypto\crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L6211)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4583):**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L6211):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
@@ -1867,9 +1867,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_81291d6bfcce8a79).
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4869)
+- [`crypto\crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L6697)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4869):**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L6697):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
@@ -1881,9 +1881,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f291b5b86eade9f6).
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5537)
+- [`crypto\crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3710)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5537):**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3710):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_extract_final(input_state input_prk)
@@ -1895,9 +1895,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_9a1a650d1b46a55c).
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5525)
+- [`crypto\crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3698)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5525):**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3698):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt input_salt_len)
@@ -1909,9 +1909,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_47fa46365d384b3f).
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5512)
+- [`crypto\crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3685)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5512):**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3685):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_extract_update(input_state input_ikm input_ikm_len)
@@ -1923,9 +1923,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_1c17e54670902303).
 
-- [`crypto\crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6985)
+- [`crypto\crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7881)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6985):**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7881):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_keybytes()
@@ -1937,9 +1937,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e177a372776592ca).
 
-- [`crypto\crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2046)
+- [`crypto\crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9497)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2046):**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9497):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
@@ -1951,9 +1951,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d44998fee53d5486).
 
-- [`crypto\crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6990)
+- [`crypto\crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7886)
 
-  **Форма вызова [`crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6990):**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7886):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_statebytes()
@@ -1965,9 +1965,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_06e37249b61f094d).
 
-- [`crypto\crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L24169)
+- [`crypto\crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L27571)
 
-  **Форма вызова [`crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L24169):**
+  **Форма вызова [`crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L27571):**
 
   ```lm2
   crypto\monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ikm_size input_salt input_salt_size input_info input_info_size)
@@ -1979,9 +1979,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_878bb623edff5862).
 
-- [`crypto\crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L24221)
+- [`crypto\crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L27608)
 
-  **Форма вызова [`crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L24221):**
+  **Форма вызова [`crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L27608):**
 
   ```lm2
   crypto\monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk input_prk_size input_info input_info_size)
@@ -1993,7 +1993,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_69de428f899daf0e).
 
-- [`crypto\mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L11038)
+- [`crypto\mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L15007)
 
   Это function извлечения и расширения ключа на основе HMAC (HKDF).
 
@@ -2001,7 +2001,7 @@ Extract получает промежуточный ключ, expand строи�
   #MBEDTLS_ERR_HKDF_BAD_INPUT_DATA, если parameter недействительны.
   Ошибка MBEDTLS_ERR_MD_* для ошибок, возвращаемых базовым слоем MD.
 
-  **Форма вызова [`mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L11038):**
+  **Форма вызова [`mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L15007):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hkdf(input_md input_salt input_salt_len input_ikm input_ikm_len input_info input_info_len input_okm input_okm_len)
@@ -2013,7 +2013,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9a4c3be5bc28245e).
 
-- [`crypto\mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L11005)
+- [`crypto\mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L15082)
 
   Расширьте предоставленный `prk` на несколько дополнительных псевдослучайных ключей, что является результатом HKDF.
 
@@ -2021,7 +2021,7 @@ Extract получает промежуточный ключ, expand строи�
   #MBEDTLS_ERR_HKDF_BAD_INPUT_DATA, если parameter недействительны.
   Ошибка MBEDTLS_ERR_MD_* для ошибок, возвращаемых базовым слоем MD.
 
-  **Форма вызова [`mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L11005):**
+  **Форма вызова [`mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L15082):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hkdf_expand(input_md input_prk input_prk_len input_info input_info_len input_okm input_okm_len)
@@ -2033,7 +2033,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_77ca5e4580fcf940).
 
-- [`crypto\mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L11084)
+- [`crypto\mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L15053)
 
   Возьмите входной ключевой материал `ikm` и извлеките из него псевдослучайный ключ фиксированной длины `prk.`.
 
@@ -2041,7 +2041,7 @@ Extract получает промежуточный ключ, expand строи�
   #MBEDTLS_ERR_HKDF_BAD_INPUT_DATA, если parameter недействительны.
   Ошибка MBEDTLS_ERR_MD_* для ошибок, возвращаемых базовым слоем MD.
 
-  **Форма вызова [`mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L11084):**
+  **Форма вызова [`mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L15053):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hkdf_extract(input_md input_salt input_salt_len input_ikm input_ikm_len input_prk)
@@ -2063,9 +2063,9 @@ Extract получает промежуточный ключ, expand строи�
 | `N`, `r`, `p`, `opslimit`, `memlimit` | В scrypt `N` задаёт вычислительную стоимость, `r` — размер блока, `p` — степень параллелизма. В высокоуровневом API `opslimit` ограничивает вычислительную работу, `memlimit` — память в байтах. |
 | `out`, `outlen`, `buf`, `buflen`, `str` | `out`/`buf` принимает производные байты; `str` хранит кодированный хеш пароля для verify/needs_rehash. |
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L4713)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L6515)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L4713):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L6515):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit)
@@ -2077,9 +2077,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_09add31a8de09e8d).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7360)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8256)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7360):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8256):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_max()
@@ -2091,9 +2091,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7139a1267eef2e0c).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7365)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8261)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7365):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8261):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
@@ -2105,9 +2105,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f350bb8da6bfa8c4).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L2435)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L3215)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L2435):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L3215):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_ll(input_passwd input_passwdlen input_salt input_saltlen input_N input_r input_p input_buf input_buflen)
@@ -2119,9 +2119,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_63fb6d1ef35a9559).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7370)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8266)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7370):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8266):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive()
@@ -2133,9 +2133,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ac61a7386161c6df).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7375)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8271)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7375):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8271):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_max()
@@ -2147,9 +2147,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c99ca2a6d79b330d).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7380)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8276)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7380):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8276):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_min()
@@ -2161,9 +2161,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a4343603bd190822).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7385)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8281)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7385):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8281):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive()
@@ -2175,9 +2175,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_860812f33189d01b).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7390)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8286)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7390):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8286):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive()
@@ -2189,9 +2189,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c4c554f10bc4b504).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7395)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8291)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7395):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8291):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_max()
@@ -2203,9 +2203,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_63275bc51d8461e6).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7400)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8296)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7400):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8296):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_min()
@@ -2217,9 +2217,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7aaf81cc09a39f20).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7405)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8301)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7405):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8301):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive()
@@ -2231,9 +2231,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_84fa5403bda99924).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7410)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8306)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7410):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8306):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_max()
@@ -2245,9 +2245,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4faf2549121cccfa).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7415)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8311)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7415):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8311):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_min()
@@ -2259,9 +2259,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d3c090d0eafce45a).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7420)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8316)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7420):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8316):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
@@ -2273,9 +2273,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f8cdd2e63dbd01d8).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2312)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2953)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2312):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2953):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -2287,9 +2287,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_59713471c680310c).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2340)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3051)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2340):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3051):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -2301,9 +2301,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_cf0c4b208d0812ef).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2375)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3016)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2375):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3016):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(input_str input_passwd input_passwdlen)
@@ -2315,9 +2315,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5563b58084b3cc2a).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7425)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8321)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7425):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8321):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
@@ -2329,9 +2329,9 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d24a59b115457b86).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6115)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7054)
 
-  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6115):**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7054):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
@@ -2356,14 +2356,14 @@ Extract получает промежуточный ключ, expand строи�
 | `password`, `peer_id_length`, `peer_len`, `user_len`, `input_length`, `output_size`, `output_length` | `password` в `set_password_key` — ID ключа с паролем. `peer_len`/`user_len` и `peer_id_length` получают длины идентификаторов. `input_length` — число входных байтов шага, `output_size` — ёмкость его выходного буфера, `output_length` — записанное число байтов. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L9319)
+- [`crypto\mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L23965)
 
   Проверьте, готов ли context ECJPAKE к использованию.
 
   **Результат:** `0`, если context готов к использованию.
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA в противном случае.
 
-  **Форма вызова [`mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L9319):**
+  **Форма вызова [`mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L23965):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_check(input_ctx)
@@ -2375,14 +2375,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cce65f7b5042fa27).
 
-- [`crypto\mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L16166)
+- [`crypto\mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L18130)
 
   Получите общий секрет (TLS: Pre-Master Secret).
 
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L16166):**
+  **Форма вызова [`mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L18130):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_derive_secret(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
@@ -2394,11 +2394,11 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ad51ba928285282e).
 
-- [`crypto\mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L21198)
+- [`crypto\mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L24743)
 
   Это очищает context ECJPAKE и освобождает любую встроенную structure данных.
 
-  **Форма вызова [`mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L21198):**
+  **Форма вызова [`mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L24743):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_free(input_ctx)
@@ -2410,11 +2410,11 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1315a0a4fe99f3b5).
 
-- [`crypto\mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L21204)
+- [`crypto\mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L24749)
 
   Инициализируйте context ECJPAKE.
 
-  **Форма вызова [`mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L21204):**
+  **Форма вызова [`mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L24749):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_init(input_ctx)
@@ -2426,14 +2426,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_40be432d910d6286).
 
-- [`crypto\mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L16129)
+- [`crypto\mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L18053)
 
   Прочитайте и обработайте первое сообщение (TLS: содержимое расширения Client/ServerHello, исключая type расширения и длину в byte).
 
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L16129):**
+  **Форма вызова [`mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L18053):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_read_round_one(input_ctx input_buf input_len)
@@ -2445,14 +2445,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_60f7bcf8a97a18cc).
 
-- [`crypto\mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L16140)
+- [`crypto\mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L18064)
 
   Прочитайте и обработайте сообщение второго раунда (TLS: содержимое Client/ServerKeyExchange).
 
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L16140):**
+  **Форма вызова [`mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L18064):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_read_round_two(input_ctx input_buf input_len)
@@ -2464,13 +2464,13 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1d5c1fe616842e7a).
 
-- [`crypto\mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10175)
+- [`crypto\mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11569)
 
   План осмотра
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова [`mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10175):**
+  **Форма вызова [`mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11569):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_self_test(input_verbose)
@@ -2482,14 +2482,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2402bc260724de9b).
 
-- [`crypto\mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L16254)
+- [`crypto\mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L18079)
 
   Установите format точек для будущих операций чтения и записи.
 
   **Результат:** `0` в случае успеха.
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если `point_format` недействителен.
 
-  **Форма вызова [`mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L16254):**
+  **Форма вызова [`mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L18079):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_set_point_format(input_ctx input_point_format)
@@ -2501,14 +2501,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8d94633d6a1e7ae8).
 
-- [`crypto\mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L16239)
+- [`crypto\mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18104)
 
   Настройте context ECJPAKE для использования.
 
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L16239):**
+  **Форма вызова [`mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18104):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_setup(input_ctx input_role input_hash input_curve input_secret input_len)
@@ -2520,14 +2520,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_321a9859a2ea9f37).
 
-- [`crypto\mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L16182)
+- [`crypto\mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L18146)
 
   Сгенерируйте и запишите первое сообщение (TLS: содержимое расширения Client/ServerHello, исключая type расширения и длину в byte).
 
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L16182):**
+  **Форма вызова [`mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L18146):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_write_round_one(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
@@ -2539,14 +2539,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_56be17fd6a70e102).
 
-- [`crypto\mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L16198)
+- [`crypto\mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L18162)
 
   Сгенерируйте и напишите сообщение второго раунда (TLS: содержимое Client/ServerKeyExchange).
 
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L16198):**
+  **Форма вызова [`mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L18162):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_write_round_two(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
@@ -2558,14 +2558,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3e2122ea8d9dcd5b).
 
-- [`crypto\mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L16214)
+- [`crypto\mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L18178)
 
   Запишите материал общего ключа, который будет передан в function key derivation, как описано в RFC8236.
 
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L16214):**
+  **Форма вызова [`mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L18178):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_write_shared_key(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
@@ -2577,7 +2577,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cdbea3bce1c7cafb).
 
-- [`crypto\psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L11611)
+- [`crypto\psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L15498)
 
   Получите набор шифров из заданных входных данных.
 
@@ -2585,7 +2585,7 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE
   Cipher_suite  еще не установлен.
 
-  **Форма вызова [`psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L11611):**
+  **Форма вызова [`psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L15498):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_driver_pake_get_cipher_suite(input_inputs input_cipher_suite)
@@ -2597,14 +2597,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_250e4a16cb3a61cd).
 
-- [`crypto\psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L11561)
+- [`crypto\psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L15556)
 
   Получите пароль из заданных входов.
 
   **Результат:** #PSA_SUCCESS Успех.
   #PSA_ERROR_BAD_STATE Пароль еще не установлен.
 
-  **Форма вызова [`psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L11561):**
+  **Форма вызова [`psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L15556):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_driver_pake_get_password(input_inputs input_buffer input_buffer_size input_buffer_length)
@@ -2616,14 +2616,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6c5bccd53e95bf1e).
 
-- [`crypto\psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L11517)
+- [`crypto\psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L15512)
 
   Получите длину пароля в byte из заданных входных данных.
 
   **Результат:** #PSA_SUCCESS Успех.
   #PSA_ERROR_BAD_STATE Пароль еще не установлен.
 
-  **Форма вызова [`psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L11517):**
+  **Форма вызова [`psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L15512):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_driver_pake_get_password_len(input_inputs input_password_len)
@@ -2635,7 +2635,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b02202dc32d0e513).
 
-- [`crypto\psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L11579)
+- [`crypto\psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L15574)
 
   Получите идентификатор узла из заданных входных данных.
 
@@ -2643,7 +2643,7 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Идентификатор узла еще не установлен.
   #PSA_ERROR_BUFFER_TOO_SMALL Размер `peer_id` слишком мал.
 
-  **Форма вызова [`psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L11579):**
+  **Форма вызова [`psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L15574):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_driver_pake_get_peer(input_inputs input_peer_id input_peer_id_size input_peer_id_length)
@@ -2655,14 +2655,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2ce6bf81a75b545a).
 
-- [`crypto\psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L11530)
+- [`crypto\psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L15525)
 
   Получите длину идентификатора узла в byte из заданных входных данных.
 
   **Результат:** #PSA_SUCCESS Успех.
   #PSA_ERROR_BAD_STATE Идентификатор узла еще не установлен.
 
-  **Форма вызова [`psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L11530):**
+  **Форма вызова [`psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L15525):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(input_inputs input_peer_len)
@@ -2674,7 +2674,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5a1d0cfd383b2367).
 
-- [`crypto\psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L11597)
+- [`crypto\psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L15592)
 
   Получите идентификатор пользователя из заданных входных данных.
 
@@ -2682,7 +2682,7 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Идентификатор пользователя еще не установлен.
   #PSA_ERROR_BUFFER_TOO_SMALL Размер `user_id` слишком мал.
 
-  **Форма вызова [`psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L11597):**
+  **Форма вызова [`psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L15592):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_driver_pake_get_user(input_inputs input_user_id input_user_id_size input_user_id_len)
@@ -2694,14 +2694,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b8a6c1e5f38f601b).
 
-- [`crypto\psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L11543)
+- [`crypto\psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L15538)
 
   Получите длину идентификатора пользователя в byte из заданных входных данных.
 
   **Результат:** #PSA_SUCCESS Успех.
   #PSA_ERROR_BAD_STATE Идентификатор пользователя еще не установлен.
 
-  **Форма вызова [`psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L11543):**
+  **Форма вызова [`psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L15538):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_driver_pake_get_user_len(input_inputs input_user_len)
@@ -2713,7 +2713,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_913a88eb8a229daf).
 
-- [`crypto\psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21826)
+- [`crypto\psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25371)
 
   Прервите операцию PAKE.
 
@@ -2723,7 +2723,7 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21826):**
+  **Форма вызова [`psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25371):**
 
   ```lm2
   crypto\mbedtls\psa_pake_abort(input_operation)
@@ -2735,11 +2735,11 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5e4129c2824ff0fd).
 
-- [`crypto\psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L20737)
+- [`crypto\psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L23276)
 
   Возвращает начальное значение для object набора шифров PAKE.
 
-  **Форма вызова [`psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L20737):**
+  **Форма вызова [`psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L23276):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cipher_suite_init()
@@ -2751,13 +2751,13 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_970423fe5d685bb7).
 
-- [`crypto\psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9715)
+- [`crypto\psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L24338)
 
   Получите алгоритм PAKE из набора шифров PAKE.
 
   **Результат:** Алгоритм PAKE хранится в structure набора шифров.
 
-  **Форма вызова [`psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9715):**
+  **Форма вызова [`psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L24338):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_get_algorithm(input_cipher_suite)
@@ -2769,13 +2769,13 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e5e8537444b41d8a).
 
-- [`crypto\psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L9756)
+- [`crypto\psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L24379)
 
   Получите примитивный битовый размер PAKE из набора шифров PAKE.
 
   **Результат:** Примитивный битовый размер PAKE хранится в structure набора шифров.
 
-  **Форма вызова [`psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L9756):**
+  **Форма вызова [`psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L24379):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_get_bits(input_cipher_suite)
@@ -2787,13 +2787,13 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_46dffea4aaef01ae).
 
-- [`crypto\psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L9734)
+- [`crypto\psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L24357)
 
   Получите семейство PAKE из набора шифров PAKE.
 
   **Результат:** Семейство PAKE хранится в structure набора шифров.
 
-  **Форма вызова [`psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L9734):**
+  **Форма вызова [`psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L24357):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_get_family(input_cipher_suite)
@@ -2805,13 +2805,13 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5364548c3e6cf9b2).
 
-- [`crypto\psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L9723)
+- [`crypto\psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L24346)
 
   Получите алгоритм хеширования из набора шифров PAKE.
 
   **Результат:** Алгоритм хеширования хранится в structure набора шифров. return value — 0, если PAKE не параметризован алгоритмом хеширования или если алгоритм хеширования не установлен.
 
-  **Форма вызова [`psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L9723):**
+  **Форма вызова [`psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L24346):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_get_hash(input_cipher_suite)
@@ -2823,13 +2823,13 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a81fdd8ed59c55ff).
 
-- [`crypto\psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L9745)
+- [`crypto\psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L24368)
 
   Получите примитив из набора шифров PAKE.
 
   **Результат:** Примитив, хранящийся в structure набора шифров.
 
-  **Форма вызова [`psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L9745):**
+  **Форма вызова [`psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L24368):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_get_primitive(input_cipher_suite)
@@ -2841,11 +2841,11 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_79f6013f45111d2a).
 
-- [`crypto\psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20132)
+- [`crypto\psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L22056)
 
   Объявите алгоритм PAKE для набора шифров.
 
-  **Форма вызова [`psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20132):**
+  **Форма вызова [`psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L22056):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_set_algorithm(input_cipher_suite input_algorithm)
@@ -2857,11 +2857,11 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4e1f00fb039c7264).
 
-- [`crypto\psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L20144)
+- [`crypto\psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L22068)
 
   Объявите алгоритм хеширования для набора шифров PAKE.
 
-  **Форма вызова [`psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L20144):**
+  **Форма вызова [`psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L22068):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_set_hash(input_cipher_suite input_hash)
@@ -2873,11 +2873,11 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_53064cbcb9371cc3).
 
-- [`crypto\psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L20157)
+- [`crypto\psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L22081)
 
   Объявите примитив для набора шифров PAKE.
 
-  **Форма вызова [`psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L20157):**
+  **Форма вызова [`psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L22081):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_set_primitive(input_cipher_suite input_primitive)
@@ -2889,7 +2889,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d0a2fe01464bafbb).
 
-- [`crypto\psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L20354)
+- [`crypto\psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L22278)
 
   Получите неявно подтвержденный общий секрет от PAKE.
 
@@ -2906,7 +2906,7 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Состояние операции PAKE недопустимо (оно должно быть активным, но помимо этого допустимость зависит от алгоритма), или библиотека не была ранее инициализирована с помощью psa_crypto_init(), или состояние `output` недопустимо для шага #PSA_KEY_DERIVATION_INPUT_SECRET. Это может произойти, если шаг не по порядку или приложение уже выполнило этот шаг и его нельзя повторить.
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L20354):**
+  **Форма вызова [`psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L22278):**
 
   ```lm2
   crypto\mbedtls\psa_pake_get_implicit_key(input_operation input_output)
@@ -2918,7 +2918,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_159d563db859670a).
 
-- [`crypto\psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L20301)
+- [`crypto\psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L22202)
 
   Предоставьте входные данные для этапа key exchange с аутентификацией по паролю.
 
@@ -2935,7 +2935,7 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и полностью настроенным, и этот вызов должен соответствовать требованиям алгоритма для порядка шагов ввода и вывода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L20301):**
+  **Форма вызова [`psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L22202):**
 
   ```lm2
   crypto\mbedtls\psa_pake_input(input_operation input_step input_input input_input_length)
@@ -2947,11 +2947,11 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_55489862d4d2ab4b).
 
-- [`crypto\psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20746)
+- [`crypto\psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23285)
 
   Возвращает начальное значение для object операции PAKE.
 
-  **Форма вызова [`psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20746):**
+  **Форма вызова [`psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23285):**
 
   ```lm2
   crypto\mbedtls\psa_pake_operation_init()
@@ -2963,7 +2963,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4e09e97178e52f6a).
 
-- [`crypto\psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L20330)
+- [`crypto\psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L22231)
 
   Получите выходные данные для шага key exchange с аутентификацией паролем.
 
@@ -2981,7 +2981,7 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и полностью настроенным, и этот вызов должен соответствовать требованиям алгоритма для порядка шагов ввода и вывода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L20330):**
+  **Форма вызова [`psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L22231):**
 
   ```lm2
   crypto\mbedtls\psa_pake_output(input_operation input_step input_output input_output_size input_output_length)
@@ -2993,7 +2993,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_02507c020488d140).
 
-- [`crypto\psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L20253)
+- [`crypto\psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L22154)
 
   Установите пароль для key exchange с аутентификацией по паролю из ключа ID.
 
@@ -3011,7 +3011,7 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть установлено), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L20253):**
+  **Форма вызова [`psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L22154):**
 
   ```lm2
   crypto\mbedtls\psa_pake_set_password_key(input_operation input_password)
@@ -3023,7 +3023,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4b3f07897239a1ac).
 
-- [`crypto\psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L20204)
+- [`crypto\psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L22105)
 
   Установите узел ID для key exchange с аутентификацией по паролю.
 
@@ -3036,7 +3036,7 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Вызов psa_pake_set_peer() недопустим для алгоритма `operation`, состояние операции недопустимо или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L20204):**
+  **Форма вызова [`psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L22105):**
 
   ```lm2
   crypto\mbedtls\psa_pake_set_peer(input_operation input_peer_id input_peer_id_len)
@@ -3048,7 +3048,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_12daeb2ce6ccc148).
 
-- [`crypto\psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L20275)
+- [`crypto\psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L22176)
 
   Установите роль приложения для key exchange с аутентификацией по паролю.
 
@@ -3060,7 +3060,7 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L20275):**
+  **Форма вызова [`psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L22176):**
 
   ```lm2
   crypto\mbedtls\psa_pake_set_role(input_operation input_role)
@@ -3072,7 +3072,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c2e0d0a12fa5c4b3).
 
-- [`crypto\psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L20226)
+- [`crypto\psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L22127)
 
   Настройте пользователя ID для key exchange с аутентификацией по паролю.
 
@@ -3085,7 +3085,7 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L20226):**
+  **Форма вызова [`psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L22127):**
 
   ```lm2
   crypto\mbedtls\psa_pake_set_user(input_operation input_user_id input_user_id_len)
@@ -3097,7 +3097,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_07474e6eaa736fb0).
 
-- [`crypto\psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L20180)
+- [`crypto\psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L22254)
 
   Установите информацию о сеансе для key exchange с аутентификацией по паролю.
 
@@ -3109,7 +3109,7 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L20180):**
+  **Форма вызова [`psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L22254):**
 
   ```lm2
   crypto\mbedtls\psa_pake_setup(input_operation input_cipher_suite)
@@ -3133,13 +3133,13 @@ Extract получает промежуточный ключ, expand строи�
 | `oid`, `pbe_params`, `data`, `datalen`, `len`, `output`, `output_size`, `output_len` | PBE получает параметры алгоритма и входные байты; `output` имеет заданную ёмкость, `output_len` принимает записанную длину. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10499)
+- [`crypto\mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L14562)
 
   Перевести PKCS#12 PBE алгоритм OID в md_type и cipher_type
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10499):**
+  **Форма вызова [`mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L14562):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_pkcs12_pbe_alg(input_oid input_md_alg input_cipher_alg)
@@ -3151,13 +3151,13 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5ae643aac34f909e).
 
-- [`crypto\mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L12210)
+- [`crypto\mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L23034)
 
   function деривации PKCS#12 использует пароль и соль для создания псевдослучайных bit для конкретного "purpose".
 
   **Результат:** 0 в случае успеха или ошибка type MD, BIGNUM .
 
-  **Форма вызова [`mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L12210):**
+  **Форма вызова [`mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L23034):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs12_derivation(input_data input_datalen input_pwd input_pwdlen input_salt input_saltlen input_mbedtls_md input_id input_iterations)
@@ -3169,13 +3169,13 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ac5eef8187b9d5a4).
 
-- [`crypto\mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L14409)
+- [`crypto\mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L16368)
 
   PKCS12 function на основе пароля (шифрование/дешифрование) для PBE на основе шифрования и mbedtls_md.
 
   **Результат:** 0 в случае успеха или код MBEDTLS_ERR_XXX.
 
-  **Форма вызова [`mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L14409):**
+  **Форма вызова [`mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L16368):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs12_pbe(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output)
@@ -3187,13 +3187,13 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_056a5db5b155f26b).
 
-- [`crypto\mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14444)
+- [`crypto\mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L16338)
 
   PKCS12 function на основе пароля (шифрование/дешифрование) для PBE на основе шифрования и mbedtls_md.
 
   **Результат:** 0 в случае успеха или код MBEDTLS_ERR_XXX.
 
-  **Форма вызова [`mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14444):**
+  **Форма вызова [`mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L16338):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs12_pbe_ext(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output input_output_size input_output_len)
@@ -3205,13 +3205,13 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_97cea0fe14aa1a62).
 
-- [`crypto\mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L10469)
+- [`crypto\mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L14437)
 
   PKCS#5 PBES2 function
 
   **Результат:** 0 в случае успеха или код MBEDTLS_ERR_XXX в случае неудачной проверки.
 
-  **Форма вызова [`mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L10469):**
+  **Форма вызова [`mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L14437):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs5_pbes2(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output)
@@ -3223,13 +3223,13 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_bd2377128106d3ce).
 
-- [`crypto\mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10443)
+- [`crypto\mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14468)
 
   PKCS#5 PBES2 function
 
   **Результат:** 0 в случае успеха или код MBEDTLS_ERR_XXX в случае сбоя анализа или расшифровки.
 
-  **Форма вызова [`mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10443):**
+  **Форма вызова [`mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14468):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs5_pbes2_ext(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output input_output_size input_output_len)
@@ -3241,13 +3241,13 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cfa6c3900830c5d0).
 
-- [`crypto\mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L17351)
+- [`crypto\mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L19241)
 
   PKCS#5 PBKDF2 с использованием HMAC
 
   **Результат:** 0 в случае успеха или код MBEDTLS_ERR_XXX в случае неудачной проверки.
 
-  **Форма вызова [`mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L17351):**
+  **Форма вызова [`mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L19241):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac(input_ctx input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
@@ -3259,13 +3259,13 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_836d1228004f2c9f).
 
-- [`crypto\mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12981)
+- [`crypto\mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13315)
 
   PKCS#5 PBKDF2 с использованием HMAC без использования context HMAC
 
   **Результат:** 0 в случае успеха или код MBEDTLS_ERR_XXX в случае неудачной проверки.
 
-  **Форма вызова [`mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12981):**
+  **Форма вызова [`mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13315):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac_ext(input_md_type input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
@@ -3277,13 +3277,13 @@ Extract получает промежуточный ключ, expand строи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ec42a76d411adce3).
 
-- [`crypto\mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10231)
+- [`crypto\mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11625)
 
   План осмотра
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова [`mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10231):**
+  **Форма вызова [`mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11625):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs5_self_test(input_verbose)

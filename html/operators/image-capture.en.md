@@ -10,7 +10,7 @@ Group: `image\capture`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1328) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1488) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Contents
 
@@ -32,14 +32,14 @@ For one frame, acquire it with SDL_AcquireCameraFrame, inspect the pixels and re
 | `timestampNS` | Output frame timestamp in nanoseconds. |
 | `frame` | Frame surface obtained through AcquireCameraFrame. |
 
-- [`image\capture\AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1430)
+- [`image\capture\AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1680)
 
   Acquire a frame.
 
   **Result:** a new frame of video on success, NULL if none is currently
   available.
 
-  **Call shape [`SDL_AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1430):**
+  **Call shape [`SDL_AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1680):**
 
   ```lm2
   image\capture\sdl\AcquireCameraFrame(input_camera input_timestampNS)
@@ -51,11 +51,11 @@ For one frame, acquire it with SDL_AcquireCameraFrame, inspect the pixels and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9bcd0b3f8791c65b).
 
-- [`image\capture\ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1416)
+- [`image\capture\ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1666)
 
   Release a frame of video acquired from a camera.
 
-  **Call shape [`SDL_ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1416):**
+  **Call shape [`SDL_ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1666):**
 
   ```lm2
   image\capture\sdl\ReleaseCameraFrame(input_camera input_frame)
@@ -81,11 +81,11 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 | `count` | Storage for the number of discovered devices or modes. |
 | `index` | Driver index in the enumerated list. |
 
-- [`image\capture\CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1496)
+- [`image\capture\CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1746)
 
   Use this function to shut down camera processing and close the camera device.
 
-  **Call shape [`SDL_CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1496):**
+  **Call shape [`SDL_CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1746):**
 
   ```lm2
   image\capture\sdl\CloseCamera(input_camera)
@@ -97,14 +97,14 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_30b61ed041e7f448).
 
-- [`image\capture\GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1361)
+- [`image\capture\GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1611)
 
   Use this function to get the name of a built in camera driver.
 
   **Result:** the name of the camera driver at the requested index, or NULL if
   an invalid index was specified.
 
-  **Call shape [`SDL_GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1361):**
+  **Call shape [`SDL_GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1611):**
 
   ```lm2
   image\capture\sdl\GetCameraDriver(input_index)
@@ -116,14 +116,14 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8bfea0071e53dcef).
 
-- [`image\capture\GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1404)
+- [`image\capture\GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1654)
 
   Get the spec that a camera is using when generating images.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1404):**
+  **Call shape [`SDL_GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1654):**
 
   ```lm2
   image\capture\sdl\GetCameraFormat(input_camera input_spec)
@@ -135,14 +135,14 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_34a04da49b26cb75).
 
-- [`image\capture\GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1464)
+- [`image\capture\GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1714)
 
   Get the instance ID of an opened camera.
 
   **Result:** the instance ID of the specified camera on success or 0 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1464):**
+  **Call shape [`SDL_GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1714):**
 
   ```lm2
   image\capture\sdl\GetCameraID(input_camera)
@@ -154,14 +154,14 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5342cdf96d03741).
 
-- [`image\capture\GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1349)
+- [`image\capture\GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1529)
 
   Get the human-readable device name for a camera.
 
   **Result:** a human-readable device name or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1349):**
+  **Call shape [`SDL_GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1529):**
 
   ```lm2
   image\capture\sdl\GetCameraName(input_instance_id)
@@ -173,7 +173,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d69a0dd7bddd2857).
 
-- [`image\capture\GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1476)
+- [`image\capture\GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1726)
 
   Query if camera access has been approved by the user.
 
@@ -181,7 +181,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   granted, or `SDL_CAMERA_PERMISSION_STATE_PENDING` if the decision
   is still pending.
 
-  **Call shape [`SDL_GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1476):**
+  **Call shape [`SDL_GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1726):**
 
   ```lm2
   image\capture\sdl\GetCameraPermissionState(input_camera)
@@ -193,13 +193,13 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f384d518dfc1d80f).
 
-- [`image\capture\GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1338)
+- [`image\capture\GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1518)
 
   Get the position of the camera in relation to the system.
 
   **Result:** the position of the camera on the system hardware.
 
-  **Call shape [`SDL_GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1338):**
+  **Call shape [`SDL_GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1518):**
 
   ```lm2
   image\capture\sdl\GetCameraPosition(input_instance_id)
@@ -211,14 +211,14 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_31594885ba8bebe8).
 
-- [`image\capture\GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1487)
+- [`image\capture\GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1737)
 
   Get the properties associated with an opened camera.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1487):**
+  **Call shape [`SDL_GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1737):**
 
   ```lm2
   image\capture\sdl\GetCameraProperties(input_camera)
@@ -230,7 +230,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c36804611d811084).
 
-- [`image\capture\GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1390)
+- [`image\capture\GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1640)
 
   Get the list of native formats/sizes a camera supports.
 
@@ -239,7 +239,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   single allocation that should be freed with SDL_free() when it is
   no longer needed.
 
-  **Call shape [`SDL_GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1390):**
+  **Call shape [`SDL_GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1640):**
 
   ```lm2
   image\capture\sdl\GetCameraSupportedFormats(input_instance_id input_count)
@@ -251,7 +251,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8978671d92507780).
 
-- [`image\capture\GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1509)
+- [`image\capture\GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1759)
 
   Get a list of currently connected camera devices.
 
@@ -259,7 +259,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1509):**
+  **Call shape [`SDL_GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1759):**
 
   ```lm2
   image\capture\sdl\GetCameras(input_count)
@@ -271,14 +271,14 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee89de84fe64548e).
 
-- [`image\capture\GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1441)
+- [`image\capture\GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1691)
 
   Get the name of the current camera driver.
 
   **Result:** the name of the current camera driver or NULL if no driver has
   been initialized.
 
-  **Call shape [`SDL_GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1441):**
+  **Call shape [`SDL_GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1691):**
 
   ```lm2
   image\capture\sdl\GetCurrentCameraDriver()
@@ -290,13 +290,13 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4f96e13cd3f95bdc).
 
-- [`image\capture\GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1451)
+- [`image\capture\GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1701)
 
   Use this function to get the number of built-in camera drivers.
 
   **Result:** the number of built-in camera drivers.
 
-  **Call shape [`SDL_GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1451):**
+  **Call shape [`SDL_GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1701):**
 
   ```lm2
   image\capture\sdl\GetNumCameraDrivers()
@@ -308,14 +308,14 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0f15ddd576f7c122).
 
-- [`image\capture\OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1375)
+- [`image\capture\OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1625)
 
   Open a video recording device (a "camera").
 
   **Result:** an SDL_Camera object or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1375):**
+  **Call shape [`SDL_OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1625):**
 
   ```lm2
   image\capture\sdl\OpenCamera(input_instance_id input_spec)

@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `address` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | address used for reverse lookup |
+| `address` | `@const_ENetAddress` | address used for reverse lookup |
 | `hostName` | `@char` | destination for name, must not be NULL |
 | `nameLength` | `size_t` | maximum length of hostName. |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_address_get_host ( const ENetAddress * address , char * hostName , size_t nameLength )
@@ -27,7 +29,7 @@ Attempts to do a reverse lookup of the host field in the address parameter.
 0 on success
 < 0 on failure
 
-**Call shape [`enet_address_get_host`](../net.lm2#L6695):**
+**Call shape [`enet_address_get_host`](../net.lm2#L9129):**
 
 ```lm2
 net\enet\enet_address_get_host(input_address input_hostName input_nameLength)
@@ -45,9 +47,11 @@ Source: [enet.h:550](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `address` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | address printed |
+| `address` | `@const_ENetAddress` | address printed |
 | `hostName` | `@char` | destination for name, must not be NULL |
 | `nameLength` | `size_t` | maximum length of hostName. |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_address_get_host_ip ( const ENetAddress * address , char * hostName , size_t nameLength )
@@ -59,7 +63,7 @@ Gives the printable form of the IP address specified in the address parameter.
 0 on success
 < 0 on failure
 
-**Call shape [`enet_address_get_host_ip`](../net.lm2#L6704):**
+**Call shape [`enet_address_get_host_ip`](../net.lm2#L9138):**
 
 ```lm2
 net\enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
@@ -77,8 +81,10 @@ Source: [enet.h:540](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `address` | `@c.ENetAddress` | destination to store resolved address |
-| `hostName` | `c.lmx_systems_enet_readonly_char_e3289c5034` | host name to lookup |
+| `address` | `@ENetAddress` | destination to store resolved address |
+| `hostName` | `const_char_ptr` | host name to lookup |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_address_set_host ( ENetAddress * address , const char * hostName )
@@ -90,7 +96,7 @@ Attempts to resolve the host named by the parameter hostName and sets the host f
 < 0 on failure
 the address of the given hostName in address on success
 
-**Call shape [`enet_address_set_host`](../net.lm2#L6810):**
+**Call shape [`enet_address_set_host`](../net.lm2#L8761):**
 
 ```lm2
 net\enet\enet_address_set_host(input_address input_hostName)
@@ -108,8 +114,10 @@ Source: [enet.h:530](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `address` | `@c.ENetAddress` | destination to store the parsed IP address |
-| `hostName` | `c.lmx_systems_enet_readonly_char_e3289c5034` | IP address to parse |
+| `address` | `@ENetAddress` | destination to store the parsed IP address |
+| `hostName` | `const_char_ptr` | IP address to parse |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_address_set_host_ip ( ENetAddress * address , const char * hostName )
@@ -121,7 +129,7 @@ Attempts to parse the printable form of the IP address in the parameter hostName
 < 0 on failure
 the address of the given hostName in address on success
 
-**Call shape [`enet_address_set_host_ip`](../net.lm2#L6819):**
+**Call shape [`enet_address_set_host_ip`](../net.lm2#L8770):**
 
 ```lm2
 net\enet\enet_address_set_host_ip(input_address input_hostName)
@@ -139,8 +147,10 @@ Source: [enet.h:520](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e` | — |
+| `arg1` | `@const_ENetBuffer` | — |
 | `arg2` | `size_t` | — |
+
+**LMX result type:** `enet_uint32`.
 
 ```c
 ENET_API enet_uint32 enet_crc32 ( const ENetBuffer * , size_t )
@@ -148,7 +158,7 @@ ENET_API enet_uint32 enet_crc32 ( const ENetBuffer * , size_t )
 
 **Native result:** `enet_uint32`.
 
-**Call shape [`enet_crc32`](../net.lm2#L6740):**
+**Call shape [`enet_crc32`](../net.lm2#L9174):**
 
 ```lm2
 net\enet\enet_crc32(input_arg1 input_arg2)
@@ -176,7 +186,7 @@ Shuts down ENet globally. Should be called when a program that has initialized E
 
 **Native result:** `void`.
 
-**Call shape [`enet_deinitialize`](../net.lm2#L7175):**
+**Call shape [`enet_deinitialize`](../net.lm2#L9225):**
 
 ```lm2
 net\enet\enet_deinitialize()
@@ -202,7 +212,7 @@ extern void enet_free ( void * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_free`](../net.lm2#L7184):**
+**Call shape [`enet_free`](../net.lm2#L9234):**
 
 ```lm2
 net\enet\enet_free(input_arg1)
@@ -222,9 +232,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | host to adjust |
-| `arg2` | `c.enet_uint32` | new incoming bandwidth |
-| `arg3` | `c.enet_uint32` | new outgoing bandwidth |
+| `arg1` | `@ENetHost` | host to adjust |
+| `arg2` | `enet_uint32` | new incoming bandwidth |
+| `arg3` | `enet_uint32` | new outgoing bandwidth |
 
 ```c
 ENET_API void enet_host_bandwidth_limit ( ENetHost * , enet_uint32 , enet_uint32 )
@@ -234,7 +244,7 @@ Adjusts the bandwidth limits of a host. the incoming and outgoing bandwidth para
 
 **Native result:** `void`.
 
-**Call shape [`enet_host_bandwidth_limit`](../net.lm2#L6834):**
+**Call shape [`enet_host_bandwidth_limit`](../net.lm2#L8785):**
 
 ```lm2
 net\enet\enet_host_bandwidth_limit(input_arg1 input_arg2 input_arg3)
@@ -252,7 +262,7 @@ Source: [host.c:323](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | — |
+| `arg1` | `@ENetHost` | — |
 
 ```c
 extern void enet_host_bandwidth_throttle ( ENetHost * )
@@ -260,7 +270,7 @@ extern void enet_host_bandwidth_throttle ( ENetHost * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_host_bandwidth_throttle`](../net.lm2#L7207):**
+**Call shape [`enet_host_bandwidth_throttle`](../net.lm2#L9257):**
 
 ```lm2
 net\enet\enet_host_bandwidth_throttle(input_arg1)
@@ -280,9 +290,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | host on which to broadcast the packet |
-| `arg2` | `c.enet_uint8` | channel on which to broadcast |
-| `arg3` | `@c.ENetPacket` | packet to broadcast |
+| `arg1` | `@ENetHost` | host on which to broadcast the packet |
+| `arg2` | `enet_uint8` | channel on which to broadcast |
+| `arg3` | `@ENetPacket` | packet to broadcast |
 
 ```c
 ENET_API void enet_host_broadcast ( ENetHost * , enet_uint8 , ENetPacket * )
@@ -292,7 +302,7 @@ Queues a packet to be sent to all peers associated with the host.
 
 **Native result:** `void`.
 
-**Call shape [`enet_host_broadcast`](../net.lm2#L6848):**
+**Call shape [`enet_host_broadcast`](../net.lm2#L8799):**
 
 ```lm2
 net\enet\enet_host_broadcast(input_arg1 input_arg2 input_arg3)
@@ -310,7 +320,7 @@ Source: [host.c:266](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | host to limit |
+| `arg1` | `@ENetHost` | host to limit |
 | `arg2` | `size_t` | the maximum number of channels allowed; if 0, then this is equivalent to ENET_PROTOCOL_MAXIMUM_CHANNEL_COUNT |
 
 ```c
@@ -321,7 +331,7 @@ Limits the maximum allowed channels of future incoming connections.
 
 **Native result:** `void`.
 
-**Call shape [`enet_host_channel_limit`](../net.lm2#L6923):**
+**Call shape [`enet_host_channel_limit`](../net.lm2#L8874):**
 
 ```lm2
 net\enet\enet_host_channel_limit(input_arg1 input_arg2)
@@ -339,8 +349,10 @@ Source: [host.c:306](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | host to check for events |
-| `arg2` | `@c.ENetEvent` | an event structure where event details will be placed if available |
+| `arg1` | `@ENetHost` | host to check for events |
+| `arg2` | `@ENetEvent` | an event structure where event details will be placed if available |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_host_check_events ( ENetHost * , ENetEvent * )
@@ -352,7 +364,7 @@ Checks for any queued events on the host and dispatches one if available.
 0 if no events are available
 < 0 on failure
 
-**Call shape [`enet_host_check_events`](../net.lm2#L6893):**
+**Call shape [`enet_host_check_events`](../net.lm2#L8813):**
 
 ```lm2
 net\enet\enet_host_check_events(input_arg1 input_arg2)
@@ -370,8 +382,8 @@ Source: [protocol.c:1759](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | host to enable or disable compression for |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetCompressor_eb59873d95` | callbacks for for the packet compressor; if NULL, then compression is disabled |
+| `arg1` | `@ENetHost` | host to enable or disable compression for |
+| `arg2` | `@const_ENetCompressor` | callbacks for for the packet compressor; if NULL, then compression is disabled |
 
 ```c
 ENET_API void enet_host_compress ( ENetHost * , const ENetCompressor * )
@@ -381,7 +393,7 @@ Sets the packet compressor the host should use to compress and decompress packet
 
 **Native result:** `void`.
 
-**Call shape [`enet_host_compress`](../net.lm2#L6879):**
+**Call shape [`enet_host_compress`](../net.lm2#L8861):**
 
 ```lm2
 net\enet\enet_host_compress(input_arg1 input_arg2)
@@ -399,7 +411,9 @@ Source: [host.c:290](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `host` | `@c.ENetHost` | host to enable the range coder for |
+| `host` | `@ENetHost` | host to enable the range coder for |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_host_compress_with_range_coder ( ENetHost * host )
@@ -409,7 +423,7 @@ Sets the packet compressor the host should use to the default range coder.
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`enet_host_compress_with_range_coder`](../net.lm2#L7230):**
+**Call shape [`enet_host_compress_with_range_coder`](../net.lm2#L9280):**
 
 ```lm2
 net\enet\enet_host_compress_with_range_coder(input_host)
@@ -427,10 +441,12 @@ Source: [compress.c:633](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | host seeking the connection |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | destination for the connection |
+| `arg1` | `@ENetHost` | host seeking the connection |
+| `arg2` | `@const_ENetAddress` | destination for the connection |
 | `arg3` | `size_t` | number of channels to allocate |
-| `arg4` | `c.enet_uint32` | user data supplied to the receiving host |
+| `arg4` | `enet_uint32` | user data supplied to the receiving host |
+
+**LMX result type:** `@ENetPeer`.
 
 ```c
 ENET_API ENetPeer * enet_host_connect ( ENetHost * , const ENetAddress * , size_t , enet_uint32 )
@@ -440,7 +456,7 @@ Initiates a connection to a foreign host. The peer returned will have not comple
 
 **Result:** a peer representing the foreign host on success, NULL on failure
 
-**Call shape [`enet_host_connect`](../net.lm2#L6867):**
+**Call shape [`enet_host_connect`](../net.lm2#L8849):**
 
 ```lm2
 net\enet\enet_host_connect(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -458,11 +474,13 @@ Source: [host.c:174](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | the address at which other peers may connect to this host.  If NULL, then no peers may connect to the host. |
+| `arg1` | `@const_ENetAddress` | the address at which other peers may connect to this host.  If NULL, then no peers may connect to the host. |
 | `arg2` | `size_t` | the maximum number of peers that should be allocated for the host. |
 | `arg3` | `size_t` | the maximum number of channels allowed; if 0, then this is equivalent to ENET_PROTOCOL_MAXIMUM_CHANNEL_COUNT |
-| `arg4` | `c.enet_uint32` | downstream bandwidth of the host in bytes/second; if 0, ENet will assume unlimited bandwidth. |
-| `arg5` | `c.enet_uint32` | upstream bandwidth of the host in bytes/second; if 0, ENet will assume unlimited bandwidth. |
+| `arg4` | `enet_uint32` | downstream bandwidth of the host in bytes/second; if 0, ENet will assume unlimited bandwidth. |
+| `arg5` | `enet_uint32` | upstream bandwidth of the host in bytes/second; if 0, ENet will assume unlimited bandwidth. |
+
+**LMX result type:** `@ENetHost`.
 
 ```c
 ENET_API ENetHost * enet_host_create ( const ENetAddress * , size_t , size_t , enet_uint32 , enet_uint32 )
@@ -477,7 +495,7 @@ at any given time.
 
 **Result:** the host on success and NULL on failure
 
-**Call shape [`enet_host_create`](../net.lm2#L6728):**
+**Call shape [`enet_host_create`](../net.lm2#L9162):**
 
 ```lm2
 net\enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -495,7 +513,7 @@ Source: [host.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030cc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | pointer to the host to destroy |
+| `arg1` | `@ENetHost` | pointer to the host to destroy |
 
 ```c
 ENET_API void enet_host_destroy ( ENetHost * )
@@ -505,7 +523,7 @@ Destroys the host and all resources associated with it.
 
 **Native result:** `void`.
 
-**Call shape [`enet_host_destroy`](../net.lm2#L7213):**
+**Call shape [`enet_host_destroy`](../net.lm2#L9263):**
 
 ```lm2
 net\enet\enet_host_destroy(input_arg1)
@@ -523,7 +541,7 @@ Source: [host.c:137](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | host to flush |
+| `arg1` | `@ENetHost` | host to flush |
 
 ```c
 ENET_API void enet_host_flush ( ENetHost * )
@@ -535,7 +553,7 @@ this function need only be used in circumstances where one wishes to send queued
 
 **Native result:** `void`.
 
-**Call shape [`enet_host_flush`](../net.lm2#L7219):**
+**Call shape [`enet_host_flush`](../net.lm2#L9269):**
 
 ```lm2
 net\enet\enet_host_flush(input_arg1)
@@ -553,7 +571,9 @@ Source: [protocol.c:1745](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | — |
+| `arg1` | `@ENetHost` | — |
+
+**LMX result type:** `enet_uint32`.
 
 ```c
 extern enet_uint32 enet_host_random ( ENetHost * )
@@ -561,7 +581,7 @@ extern enet_uint32 enet_host_random ( ENetHost * )
 
 **Native result:** `enet_uint32`.
 
-**Call shape [`enet_host_random`](../net.lm2#L7199):**
+**Call shape [`enet_host_random`](../net.lm2#L9249):**
 
 ```lm2
 net\enet\enet_host_random(input_arg1)
@@ -581,13 +601,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `enet_uint32`.
+
 ```c
 extern enet_uint32 enet_host_random_seed ( void )
 ```
 
 **Native result:** `enet_uint32`.
 
-**Call shape [`enet_host_random_seed`](../net.lm2#L7143):**
+**Call shape [`enet_host_random_seed`](../net.lm2#L9193):**
 
 ```lm2
 net\enet\enet_host_random_seed()
@@ -607,9 +629,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | host to service |
-| `arg2` | `@c.ENetEvent` | an event structure where event details will be placed if one occurs if event == NULL then no events will be delivered |
-| `arg3` | `c.enet_uint32` | number of milliseconds that ENet should wait for events |
+| `arg1` | `@ENetHost` | host to service |
+| `arg2` | `@ENetEvent` | an event structure where event details will be placed if one occurs if event == NULL then no events will be delivered |
+| `arg3` | `enet_uint32` | number of milliseconds that ENet should wait for events |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_host_service ( ENetHost * , ENetEvent * , enet_uint32 )
@@ -623,7 +647,7 @@ enet_host_service should be called fairly regularly for adequate performance
 0 if no event occurred
 < 0 on failure
 
-**Call shape [`enet_host_service`](../net.lm2#L6910):**
+**Call shape [`enet_host_service`](../net.lm2#L8830):**
 
 ```lm2
 net\enet\enet_host_service(input_arg1 input_arg2 input_arg3)
@@ -641,6 +665,8 @@ Source: [protocol.c:1780](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 ENET_API int enet_initialize ( void )
 ```
@@ -649,7 +675,7 @@ Initializes ENet globally. Must be called prior to using any functions in ENet.
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`enet_initialize`](../net.lm2#L7159):**
+**Call shape [`enet_initialize`](../net.lm2#L9209):**
 
 ```lm2
 net\enet\enet_initialize()
@@ -667,8 +693,10 @@ Source: [enet.h:454](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `version` | `c.ENetVersion` | the constant ENET_VERSION should be supplied so ENet knows which version of ENetCallbacks struct to use |
-| `inits` | `c.lmx_systems_enet_readonly_ENetCallbacks_f54725b6d1` | user-overridden callbacks where any NULL callbacks will use ENet's defaults |
+| `version` | `ENetVersion` | the constant ENET_VERSION should be supplied so ENet knows which version of ENetCallbacks struct to use |
+| `inits` | `@const_ENetCallbacks` | user-overridden callbacks where any NULL callbacks will use ENet's defaults |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_initialize_with_callbacks ( ENetVersion version , const ENetCallbacks * inits )
@@ -678,7 +706,7 @@ Initializes ENet globally and supplies user-overridden callbacks. Must be called
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`enet_initialize_with_callbacks`](../net.lm2#L6679):**
+**Call shape [`enet_initialize_with_callbacks`](../net.lm2#L8729):**
 
 ```lm2
 net\enet\enet_initialize_with_callbacks(input_version input_inits)
@@ -696,6 +724,8 @@ Source: [enet.h:461](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 No arguments.
 
+**LMX result type:** `ENetVersion`.
+
 ```c
 ENET_API ENetVersion enet_linked_version ( void )
 ```
@@ -704,7 +734,7 @@ Gives the linked version of the ENet library.
 
 **Result:** the version number
 
-**Call shape [`enet_linked_version`](../net.lm2#L7135):**
+**Call shape [`enet_linked_version`](../net.lm2#L9185):**
 
 ```lm2
 net\enet\enet_linked_version()
@@ -722,7 +752,7 @@ Source: [enet.h:476](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetList` | — |
+| `arg1` | `@ENetList` | — |
 
 ```c
 extern void enet_list_clear ( ENetList * )
@@ -730,7 +760,7 @@ extern void enet_list_clear ( ENetList * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_list_clear`](../net.lm2#L7248):**
+**Call shape [`enet_list_clear`](../net.lm2#L9298):**
 
 ```lm2
 net\enet\enet_list_clear(input_arg1)
@@ -750,8 +780,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetListIterator` | — |
+| `arg1` | `ENetListIterator` | — |
 | `arg2` | `@` | — |
+
+**LMX result type:** `ENetListIterator`.
 
 ```c
 extern ENetListIterator enet_list_insert ( ENetListIterator , void * )
@@ -759,7 +791,7 @@ extern ENetListIterator enet_list_insert ( ENetListIterator , void * )
 
 **Native result:** `ENetListIterator`.
 
-**Call shape [`enet_list_insert`](../net.lm2#L6493):**
+**Call shape [`enet_list_insert`](../net.lm2#L8543):**
 
 ```lm2
 net\enet\enet_list_insert(input_arg1 input_arg2)
@@ -779,9 +811,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetListIterator` | — |
+| `arg1` | `ENetListIterator` | — |
 | `arg2` | `@` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `ENetListIterator`.
 
 ```c
 extern ENetListIterator enet_list_move ( ENetListIterator , void * , void * )
@@ -789,7 +823,7 @@ extern ENetListIterator enet_list_move ( ENetListIterator , void * , void * )
 
 **Native result:** `ENetListIterator`.
 
-**Call shape [`enet_list_move`](../net.lm2#L6507):**
+**Call shape [`enet_list_move`](../net.lm2#L8557):**
 
 ```lm2
 net\enet\enet_list_move(input_arg1 input_arg2 input_arg3)
@@ -809,7 +843,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetListIterator` | — |
+| `arg1` | `ENetListIterator` | — |
+
+**LMX result type:** `@`.
 
 ```c
 extern void * enet_list_remove ( ENetListIterator )
@@ -817,7 +853,7 @@ extern void * enet_list_remove ( ENetListIterator )
 
 **Native result:** `void *`.
 
-**Call shape [`enet_list_remove`](../net.lm2#L6442):**
+**Call shape [`enet_list_remove`](../net.lm2#L8312):**
 
 ```lm2
 net\enet\enet_list_remove(input_arg1)
@@ -837,7 +873,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetList` | — |
+| `arg1` | `@ENetList` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t enet_list_size ( ENetList * )
@@ -845,7 +883,7 @@ extern size_t enet_list_size ( ENetList * )
 
 **Native result:** `size_t`.
 
-**Call shape [`enet_list_size`](../net.lm2#L7240):**
+**Call shape [`enet_list_size`](../net.lm2#L9290):**
 
 ```lm2
 net\enet\enet_list_size(input_arg1)
@@ -867,13 +905,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `arg1` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 extern void * enet_malloc ( size_t )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`enet_malloc`](../net.lm2#L7311):**
+**Call shape [`enet_malloc`](../net.lm2#L9361):**
 
 ```lm2
 net\enet\enet_malloc(input_arg1)
@@ -893,9 +933,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_systems_enet_readonly_void_e93a2fbaaf` | initial contents of the packet's data; the packet's data will remain uninitialized if data is NULL. |
+| `arg1` | `const_void_ptr` | initial contents of the packet's data; the packet's data will remain uninitialized if data is NULL. |
 | `arg2` | `size_t` | size of the data allocated for this packet |
-| `arg3` | `c.enet_uint32` | flags for this packet as described for the ENetPacket structure. |
+| `arg3` | `enet_uint32` | flags for this packet as described for the ENetPacket structure. |
+
+**LMX result type:** `@ENetPacket`.
 
 ```c
 ENET_API ENetPacket * enet_packet_create ( const void * , size_t , enet_uint32 )
@@ -905,7 +947,7 @@ Creates a packet that may be sent to a peer.
 
 **Result:** the packet on success, NULL on failure
 
-**Call shape [`enet_packet_create`](../net.lm2#L6757):**
+**Call shape [`enet_packet_create`](../net.lm2#L8746):**
 
 ```lm2
 net\enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
@@ -923,7 +965,7 @@ Source: [packet.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPacket` | packet to be destroyed |
+| `arg1` | `@ENetPacket` | packet to be destroyed |
 
 ```c
 ENET_API void enet_packet_destroy ( ENetPacket * )
@@ -933,7 +975,7 @@ Destroys the packet and deallocates its data.
 
 **Native result:** `void`.
 
-**Call shape [`enet_packet_destroy`](../net.lm2#L7258):**
+**Call shape [`enet_packet_destroy`](../net.lm2#L9308):**
 
 ```lm2
 net\enet\enet_packet_destroy(input_arg1)
@@ -951,8 +993,10 @@ Source: [packet.c:53](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPacket` | packet to resize |
+| `arg1` | `@ENetPacket` | packet to resize |
 | `arg2` | `size_t` | new size for the packet data |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_packet_resize ( ENetPacket * , size_t )
@@ -962,7 +1006,7 @@ Attempts to resize the data in the packet to length specified in the dataLength 
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`enet_packet_resize`](../net.lm2#L6937):**
+**Call shape [`enet_packet_resize`](../net.lm2#L8888):**
 
 ```lm2
 net\enet\enet_packet_resize(input_arg1 input_arg2)
@@ -980,8 +1024,8 @@ Source: [packet.c:70](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | peer to request a disconnection |
-| `arg2` | `c.enet_uint32` | data describing the disconnection |
+| `arg1` | `@ENetPeer` | peer to request a disconnection |
+| `arg2` | `enet_uint32` | data describing the disconnection |
 
 ```c
 ENET_API void enet_peer_disconnect ( ENetPeer * , enet_uint32 )
@@ -991,7 +1035,7 @@ Request a disconnection from a peer. An ENET_EVENT_DISCONNECT event will be gene
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_disconnect`](../net.lm2#L6961):**
+**Call shape [`enet_peer_disconnect`](../net.lm2#L8912):**
 
 ```lm2
 net\enet\enet_peer_disconnect(input_arg1 input_arg2)
@@ -1009,8 +1053,8 @@ Source: [peer.c:531](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | peer to request a disconnection |
-| `arg2` | `c.enet_uint32` | data describing the disconnection |
+| `arg1` | `@ENetPeer` | peer to request a disconnection |
+| `arg2` | `enet_uint32` | data describing the disconnection |
 
 ```c
 ENET_API void enet_peer_disconnect_later ( ENetPeer * , enet_uint32 )
@@ -1020,7 +1064,7 @@ Request a disconnection from a peer, but only after all queued outgoing packets 
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_disconnect_later`](../net.lm2#L6969):**
+**Call shape [`enet_peer_disconnect_later`](../net.lm2#L8920):**
 
 ```lm2
 net\enet\enet_peer_disconnect_later(input_arg1 input_arg2)
@@ -1038,8 +1082,8 @@ Source: [peer.c:585](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | peer to disconnect |
-| `arg2` | `c.enet_uint32` | data describing the disconnection |
+| `arg1` | `@ENetPeer` | peer to disconnect |
+| `arg2` | `enet_uint32` | data describing the disconnection |
 
 ```c
 ENET_API void enet_peer_disconnect_now ( ENetPeer * , enet_uint32 )
@@ -1049,7 +1093,7 @@ Force an immediate disconnection from a peer. No ENET_EVENT_DISCONNECT event wil
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_disconnect_now`](../net.lm2#L6978):**
+**Call shape [`enet_peer_disconnect_now`](../net.lm2#L8929):**
 
 ```lm2
 net\enet\enet_peer_disconnect_now(input_arg1 input_arg2)
@@ -1067,9 +1111,9 @@ Source: [peer.c:499](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
-| `arg2` | `@c.ENetChannel` | — |
-| `arg3` | `@c.ENetIncomingCommand` | — |
+| `arg1` | `@ENetPeer` | — |
+| `arg2` | `@ENetChannel` | — |
+| `arg3` | `@ENetIncomingCommand` | — |
 
 ```c
 extern void enet_peer_dispatch_incoming_reliable_commands ( ENetPeer * , ENetChannel * , ENetIncomingCommand * )
@@ -1077,7 +1121,7 @@ extern void enet_peer_dispatch_incoming_reliable_commands ( ENetPeer * , ENetCha
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_dispatch_incoming_reliable_commands`](../net.lm2#L7092):**
+**Call shape [`enet_peer_dispatch_incoming_reliable_commands`](../net.lm2#L8991):**
 
 ```lm2
 net\enet\enet_peer_dispatch_incoming_reliable_commands(input_arg1 input_arg2 input_arg3)
@@ -1097,9 +1141,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
-| `arg2` | `@c.ENetChannel` | — |
-| `arg3` | `@c.ENetIncomingCommand` | — |
+| `arg1` | `@ENetPeer` | — |
+| `arg2` | `@ENetChannel` | — |
+| `arg3` | `@ENetIncomingCommand` | — |
 
 ```c
 extern void enet_peer_dispatch_incoming_unreliable_commands ( ENetPeer * , ENetChannel * , ENetIncomingCommand * )
@@ -1107,7 +1151,7 @@ extern void enet_peer_dispatch_incoming_unreliable_commands ( ENetPeer * , ENetC
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_dispatch_incoming_unreliable_commands`](../net.lm2#L7099):**
+**Call shape [`enet_peer_dispatch_incoming_unreliable_commands`](../net.lm2#L8998):**
 
 ```lm2
 net\enet\enet_peer_dispatch_incoming_unreliable_commands(input_arg1 input_arg2 input_arg3)
@@ -1127,7 +1171,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
+| `arg1` | `@ENetPeer` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int enet_peer_has_outgoing_commands ( ENetPeer * )
@@ -1135,7 +1181,7 @@ extern int enet_peer_has_outgoing_commands ( ENetPeer * )
 
 **Native result:** `int`.
 
-**Call shape [`enet_peer_has_outgoing_commands`](../net.lm2#L7268):**
+**Call shape [`enet_peer_has_outgoing_commands`](../net.lm2#L9318):**
 
 ```lm2
 net\enet\enet_peer_has_outgoing_commands(input_arg1)
@@ -1155,7 +1201,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
+| `arg1` | `@ENetPeer` | — |
 
 ```c
 extern void enet_peer_on_connect ( ENetPeer * )
@@ -1163,7 +1209,7 @@ extern void enet_peer_on_connect ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_on_connect`](../net.lm2#L7276):**
+**Call shape [`enet_peer_on_connect`](../net.lm2#L9326):**
 
 ```lm2
 net\enet\enet_peer_on_connect(input_arg1)
@@ -1183,7 +1229,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
+| `arg1` | `@ENetPeer` | — |
 
 ```c
 extern void enet_peer_on_disconnect ( ENetPeer * )
@@ -1191,7 +1237,7 @@ extern void enet_peer_on_disconnect ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_on_disconnect`](../net.lm2#L7281):**
+**Call shape [`enet_peer_on_disconnect`](../net.lm2#L9331):**
 
 ```lm2
 net\enet\enet_peer_on_disconnect(input_arg1)
@@ -1211,7 +1257,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | destination for the ping request |
+| `arg1` | `@ENetPeer` | destination for the ping request |
 
 ```c
 ENET_API void enet_peer_ping ( ENetPeer * )
@@ -1221,7 +1267,7 @@ Sends a ping request to a peer. ping requests factor into the mean round trip ti
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_ping`](../net.lm2#L7289):**
+**Call shape [`enet_peer_ping`](../net.lm2#L9339):**
 
 ```lm2
 net\enet\enet_peer_ping(input_arg1)
@@ -1239,8 +1285,8 @@ Source: [peer.c:438](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | the peer to adjust |
-| `arg2` | `c.enet_uint32` | the interval at which to send pings; defaults to ENET_PEER_PING_INTERVAL if 0 |
+| `arg1` | `@ENetPeer` | the peer to adjust |
+| `arg2` | `enet_uint32` | the interval at which to send pings; defaults to ENET_PEER_PING_INTERVAL if 0 |
 
 ```c
 ENET_API void enet_peer_ping_interval ( ENetPeer * , enet_uint32 )
@@ -1254,7 +1300,7 @@ responsiveness during traffic spikes.
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_ping_interval`](../net.lm2#L6985):**
+**Call shape [`enet_peer_ping_interval`](../net.lm2#L8936):**
 
 ```lm2
 net\enet\enet_peer_ping_interval(input_arg1 input_arg2)
@@ -1272,9 +1318,11 @@ Source: [peer.c:459](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetProtocol_7eb833921d` | — |
-| `arg3` | `c.enet_uint16` | — |
+| `arg1` | `@ENetPeer` | — |
+| `arg2` | `@const_ENetProtocol` | — |
+| `arg3` | `enet_uint16` | — |
+
+**LMX result type:** `@ENetAcknowledgement`.
 
 ```c
 extern ENetAcknowledgement * enet_peer_queue_acknowledgement ( ENetPeer * , const ENetProtocol * , enet_uint16 )
@@ -1282,7 +1330,7 @@ extern ENetAcknowledgement * enet_peer_queue_acknowledgement ( ENetPeer * , cons
 
 **Native result:** `ENetAcknowledgement *`.
 
-**Call shape [`enet_peer_queue_acknowledgement`](../net.lm2#L7041):**
+**Call shape [`enet_peer_queue_acknowledgement`](../net.lm2#L9043):**
 
 ```lm2
 net\enet\enet_peer_queue_acknowledgement(input_arg1 input_arg2 input_arg3)
@@ -1302,12 +1350,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetProtocol_7eb833921d` | — |
-| `arg3` | `c.lmx_systems_enet_readonly_void_e93a2fbaaf` | — |
+| `arg1` | `@ENetPeer` | — |
+| `arg2` | `@const_ENetProtocol` | — |
+| `arg3` | `const_void_ptr` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.enet_uint32` | — |
-| `arg6` | `c.enet_uint32` | — |
+| `arg5` | `enet_uint32` | — |
+| `arg6` | `enet_uint32` | — |
+
+**LMX result type:** `@ENetIncomingCommand`.
 
 ```c
 extern ENetIncomingCommand * enet_peer_queue_incoming_command ( ENetPeer * , const ENetProtocol * , const void * , size_t , enet_uint32 , enet_uint32 )
@@ -1315,7 +1365,7 @@ extern ENetIncomingCommand * enet_peer_queue_incoming_command ( ENetPeer * , con
 
 **Native result:** `ENetIncomingCommand *`.
 
-**Call shape [`enet_peer_queue_incoming_command`](../net.lm2#L7079):**
+**Call shape [`enet_peer_queue_incoming_command`](../net.lm2#L9029):**
 
 ```lm2
 net\enet\enet_peer_queue_incoming_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -1335,11 +1385,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetProtocol_7eb833921d` | — |
-| `arg3` | `@c.ENetPacket` | — |
-| `arg4` | `c.enet_uint32` | — |
-| `arg5` | `c.enet_uint16` | — |
+| `arg1` | `@ENetPeer` | — |
+| `arg2` | `@const_ENetProtocol` | — |
+| `arg3` | `@ENetPacket` | — |
+| `arg4` | `enet_uint32` | — |
+| `arg5` | `enet_uint16` | — |
+
+**LMX result type:** `@ENetOutgoingCommand`.
 
 ```c
 extern ENetOutgoingCommand * enet_peer_queue_outgoing_command ( ENetPeer * , const ENetProtocol * , ENetPacket * , enet_uint32 , enet_uint16 )
@@ -1347,7 +1399,7 @@ extern ENetOutgoingCommand * enet_peer_queue_outgoing_command ( ENetPeer * , con
 
 **Native result:** `ENetOutgoingCommand *`.
 
-**Call shape [`enet_peer_queue_outgoing_command`](../net.lm2#L7059):**
+**Call shape [`enet_peer_queue_outgoing_command`](../net.lm2#L9061):**
 
 ```lm2
 net\enet\enet_peer_queue_outgoing_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1367,8 +1419,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | peer to dequeue packets from |
-| `channelID` | `@c.enet_uint8` | holds the channel ID of the channel the packet was received on success |
+| `arg1` | `@ENetPeer` | peer to dequeue packets from |
+| `channelID` | `@enet_uint8` | holds the channel ID of the channel the packet was received on success |
+
+**LMX result type:** `@ENetPacket`.
 
 ```c
 ENET_API ENetPacket * enet_peer_receive ( ENetPeer * , enet_uint8 * channelID )
@@ -1378,7 +1432,7 @@ Attempts to dequeue any incoming queued packet.
 
 **Result:** a pointer to the packet, or NULL if there are no available incoming queued packets
 
-**Call shape [`enet_peer_receive`](../net.lm2#L7124):**
+**Call shape [`enet_peer_receive`](../net.lm2#L9075):**
 
 ```lm2
 net\enet\enet_peer_receive(input_arg1 input_channelID)
@@ -1396,7 +1450,7 @@ Source: [peer.c:224](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | peer to forcefully disconnect |
+| `arg1` | `@ENetPeer` | peer to forcefully disconnect |
 
 ```c
 ENET_API void enet_peer_reset ( ENetPeer * )
@@ -1406,7 +1460,7 @@ Forcefully disconnects a peer. The foreign host represented by the peer is not n
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_reset`](../net.lm2#L7296):**
+**Call shape [`enet_peer_reset`](../net.lm2#L9346):**
 
 ```lm2
 net\enet\enet_peer_reset(input_arg1)
@@ -1424,7 +1478,7 @@ Source: [peer.c:376](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
+| `arg1` | `@ENetPeer` | — |
 
 ```c
 extern void enet_peer_reset_queues ( ENetPeer * )
@@ -1432,7 +1486,7 @@ extern void enet_peer_reset_queues ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_reset_queues`](../net.lm2#L7301):**
+**Call shape [`enet_peer_reset_queues`](../net.lm2#L9351):**
 
 ```lm2
 net\enet\enet_peer_reset_queues(input_arg1)
@@ -1452,9 +1506,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | destination for the packet |
-| `arg2` | `c.enet_uint8` | channel on which to send |
-| `arg3` | `@c.ENetPacket` | packet to send |
+| `arg1` | `@ENetPeer` | destination for the packet |
+| `arg2` | `enet_uint8` | channel on which to send |
+| `arg3` | `@ENetPacket` | packet to send |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_peer_send ( ENetPeer * , enet_uint8 , ENetPacket * )
@@ -1471,7 +1527,7 @@ the packet and thus incremented the referenceCount.
 **Result:** 0 on success
 < 0 on failure
 
-**Call shape [`enet_peer_send`](../net.lm2#L7027):**
+**Call shape [`enet_peer_send`](../net.lm2#L8978):**
 
 ```lm2
 net\enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
@@ -1489,8 +1545,8 @@ Source: [peer.c:92](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030cc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
-| `arg2` | `@c.ENetOutgoingCommand` | — |
+| `arg1` | `@ENetPeer` | — |
+| `arg2` | `@ENetOutgoingCommand` | — |
 
 ```c
 extern void enet_peer_setup_outgoing_command ( ENetPeer * , ENetOutgoingCommand * )
@@ -1498,7 +1554,7 @@ extern void enet_peer_setup_outgoing_command ( ENetPeer * , ENetOutgoingCommand 
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_setup_outgoing_command`](../net.lm2#L7110):**
+**Call shape [`enet_peer_setup_outgoing_command`](../net.lm2#L9009):**
 
 ```lm2
 net\enet\enet_peer_setup_outgoing_command(input_arg1 input_arg2)
@@ -1518,8 +1574,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
-| `arg2` | `c.enet_uint32` | — |
+| `arg1` | `@ENetPeer` | — |
+| `arg2` | `enet_uint32` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int enet_peer_throttle ( ENetPeer * , enet_uint32 )
@@ -1527,7 +1585,7 @@ extern int enet_peer_throttle ( ENetPeer * , enet_uint32 )
 
 **Native result:** `int`.
 
-**Call shape [`enet_peer_throttle`](../net.lm2#L6949):**
+**Call shape [`enet_peer_throttle`](../net.lm2#L8900):**
 
 ```lm2
 net\enet\enet_peer_throttle(input_arg1 input_arg2)
@@ -1547,10 +1605,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | peer to configure |
-| `arg2` | `c.enet_uint32` | interval, in milliseconds, over which to measure lowest mean RTT; the default value is ENET_PEER_PACKET_THROTTLE_INTERVAL. |
-| `arg3` | `c.enet_uint32` | rate at which to increase the throttle probability as mean RTT declines |
-| `arg4` | `c.enet_uint32` | rate at which to decrease the throttle probability as mean RTT increases |
+| `arg1` | `@ENetPeer` | peer to configure |
+| `arg2` | `enet_uint32` | interval, in milliseconds, over which to measure lowest mean RTT; the default value is ENET_PEER_PACKET_THROTTLE_INTERVAL. |
+| `arg3` | `enet_uint32` | rate at which to increase the throttle probability as mean RTT declines |
+| `arg4` | `enet_uint32` | rate at which to decrease the throttle probability as mean RTT increases |
 
 ```c
 ENET_API void enet_peer_throttle_configure ( ENetPeer * , enet_uint32 , enet_uint32 , enet_uint32 )
@@ -1582,7 +1640,7 @@ the best of conditions.
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_throttle_configure`](../net.lm2#L7002):**
+**Call shape [`enet_peer_throttle_configure`](../net.lm2#L8953):**
 
 ```lm2
 net\enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1600,10 +1658,10 @@ Source: [peer.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030cc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | the peer to adjust |
-| `arg2` | `c.enet_uint32` | the timeout limit; defaults to ENET_PEER_TIMEOUT_LIMIT if 0 |
-| `arg3` | `c.enet_uint32` | the timeout minimum; defaults to ENET_PEER_TIMEOUT_MINIMUM if 0 |
-| `arg4` | `c.enet_uint32` | the timeout maximum; defaults to ENET_PEER_TIMEOUT_MAXIMUM if 0 |
+| `arg1` | `@ENetPeer` | the peer to adjust |
+| `arg2` | `enet_uint32` | the timeout limit; defaults to ENET_PEER_TIMEOUT_LIMIT if 0 |
+| `arg3` | `enet_uint32` | the timeout minimum; defaults to ENET_PEER_TIMEOUT_MINIMUM if 0 |
+| `arg4` | `enet_uint32` | the timeout maximum; defaults to ENET_PEER_TIMEOUT_MAXIMUM if 0 |
 
 ```c
 ENET_API void enet_peer_timeout ( ENetPeer * , enet_uint32 , enet_uint32 , enet_uint32 )
@@ -1622,7 +1680,7 @@ of the current timeout limit value.
 
 **Native result:** `void`.
 
-**Call shape [`enet_peer_timeout`](../net.lm2#L7011):**
+**Call shape [`enet_peer_timeout`](../net.lm2#L8962):**
 
 ```lm2
 net\enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1640,7 +1698,9 @@ Source: [peer.c:474](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.enet_uint8` | — |
+| `arg1` | `enet_uint8` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t enet_protocol_command_size ( enet_uint8 )
@@ -1648,7 +1708,7 @@ extern size_t enet_protocol_command_size ( enet_uint8 )
 
 **Native result:** `size_t`.
 
-**Call shape [`enet_protocol_command_size`](../net.lm2#L6481):**
+**Call shape [`enet_protocol_command_size`](../net.lm2#L8531):**
 
 ```lm2
 net\enet\enet_protocol_command_size(input_arg1)
@@ -1669,11 +1729,13 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e` | — |
+| `arg2` | `@const_ENetBuffer` | — |
 | `arg3` | `size_t` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `@c.enet_uint8` | — |
+| `arg5` | `@enet_uint8` | — |
 | `arg6` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ENET_API size_t enet_range_coder_compress ( void * , const ENetBuffer * , size_t , size_t , enet_uint8 * , size_t )
@@ -1681,7 +1743,7 @@ ENET_API size_t enet_range_coder_compress ( void * , const ENetBuffer * , size_t
 
 **Native result:** `size_t`.
 
-**Call shape [`enet_range_coder_compress`](../net.lm2#L6777):**
+**Call shape [`enet_range_coder_compress`](../net.lm2#L9095):**
 
 ```lm2
 net\enet\enet_range_coder_compress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -1701,13 +1763,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@`.
+
 ```c
 ENET_API void * enet_range_coder_create ( void )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`enet_range_coder_create`](../net.lm2#L7167):**
+**Call shape [`enet_range_coder_create`](../net.lm2#L9217):**
 
 ```lm2
 net\enet\enet_range_coder_create()
@@ -1728,10 +1792,12 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_enet_uint8_5ef4140f8f` | — |
+| `arg2` | `@const_enet_uint8` | — |
 | `arg3` | `size_t` | — |
-| `arg4` | `@c.enet_uint8` | — |
+| `arg4` | `@enet_uint8` | — |
 | `arg5` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ENET_API size_t enet_range_coder_decompress ( void * , const enet_uint8 * , size_t , enet_uint8 * , size_t )
@@ -1739,7 +1805,7 @@ ENET_API size_t enet_range_coder_decompress ( void * , const enet_uint8 * , size
 
 **Native result:** `size_t`.
 
-**Call shape [`enet_range_coder_decompress`](../net.lm2#L6795):**
+**Call shape [`enet_range_coder_decompress`](../net.lm2#L9113):**
 
 ```lm2
 net\enet\enet_range_coder_decompress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1767,7 +1833,7 @@ ENET_API void enet_range_coder_destroy ( void * )
 
 **Native result:** `void`.
 
-**Call shape [`enet_range_coder_destroy`](../net.lm2#L7189):**
+**Call shape [`enet_range_coder_destroy`](../net.lm2#L9239):**
 
 ```lm2
 net\enet\enet_range_coder_destroy(input_arg1)
@@ -1787,8 +1853,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `@c.ENetAddress` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@ENetAddress` | — |
+
+**LMX result type:** `ENetSocket`.
 
 ```c
 ENET_API ENetSocket enet_socket_accept ( ENetSocket , ENetAddress * )
@@ -1796,7 +1864,7 @@ ENET_API ENetSocket enet_socket_accept ( ENetSocket , ENetAddress * )
 
 **Native result:** `ENetSocket`.
 
-**Call shape [`enet_socket_accept`](../net.lm2#L6605):**
+**Call shape [`enet_socket_accept`](../net.lm2#L8621):**
 
 ```lm2
 net\enet\enet_socket_accept(input_arg1 input_arg2)
@@ -1816,8 +1884,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@const_ENetAddress` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_socket_bind ( ENetSocket , const ENetAddress * )
@@ -1825,7 +1895,7 @@ ENET_API int enet_socket_bind ( ENetSocket , const ENetAddress * )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_bind`](../net.lm2#L6559):**
+**Call shape [`enet_socket_bind`](../net.lm2#L8676):**
 
 ```lm2
 net\enet\enet_socket_bind(input_arg1 input_arg2)
@@ -1845,8 +1915,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@const_ENetAddress` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_socket_connect ( ENetSocket , const ENetAddress * )
@@ -1854,7 +1926,7 @@ ENET_API int enet_socket_connect ( ENetSocket , const ENetAddress * )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_connect`](../net.lm2#L6565):**
+**Call shape [`enet_socket_connect`](../net.lm2#L8682):**
 
 ```lm2
 net\enet\enet_socket_connect(input_arg1 input_arg2)
@@ -1874,7 +1946,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetSocketType` | — |
+| `arg1` | `ENetSocketType` | — |
+
+**LMX result type:** `ENetSocket`.
 
 ```c
 ENET_API ENetSocket enet_socket_create ( ENetSocketType )
@@ -1882,7 +1956,7 @@ ENET_API ENetSocket enet_socket_create ( ENetSocketType )
 
 **Native result:** `ENetSocket`.
 
-**Call shape [`enet_socket_create`](../net.lm2#L6461):**
+**Call shape [`enet_socket_create`](../net.lm2#L8402):**
 
 ```lm2
 net\enet\enet_socket_create(input_arg1)
@@ -1902,7 +1976,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
+| `arg1` | `ENetSocket` | — |
 
 ```c
 ENET_API void enet_socket_destroy ( ENetSocket )
@@ -1910,7 +1984,7 @@ ENET_API void enet_socket_destroy ( ENetSocket )
 
 **Native result:** `void`.
 
-**Call shape [`enet_socket_destroy`](../net.lm2#L6451):**
+**Call shape [`enet_socket_destroy`](../net.lm2#L8411):**
 
 ```lm2
 net\enet\enet_socket_destroy(input_arg1)
@@ -1930,8 +2004,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `@c.ENetAddress` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@ENetAddress` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_socket_get_address ( ENetSocket , ENetAddress * )
@@ -1939,7 +2015,7 @@ ENET_API int enet_socket_get_address ( ENetSocket , ENetAddress * )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_get_address`](../net.lm2#L6616):**
+**Call shape [`enet_socket_get_address`](../net.lm2#L8632):**
 
 ```lm2
 net\enet\enet_socket_get_address(input_arg1 input_arg2)
@@ -1959,9 +2035,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `c.ENetSocketOption` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `ENetSocketOption` | — |
 | `arg3` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_socket_get_option ( ENetSocket , ENetSocketOption , int * )
@@ -1969,7 +2047,7 @@ ENET_API int enet_socket_get_option ( ENetSocket , ENetSocketOption , int * )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_get_option`](../net.lm2#L6535):**
+**Call shape [`enet_socket_get_option`](../net.lm2#L8585):**
 
 ```lm2
 net\enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
@@ -1989,8 +2067,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
+| `arg1` | `ENetSocket` | — |
 | `arg2` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_socket_listen ( ENetSocket , int )
@@ -1998,7 +2078,7 @@ ENET_API int enet_socket_listen ( ENetSocket , int )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_listen`](../net.lm2#L6593):**
+**Call shape [`enet_socket_listen`](../net.lm2#L8609):**
 
 ```lm2
 net\enet\enet_socket_listen(input_arg1 input_arg2)
@@ -2018,10 +2098,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `@c.ENetAddress` | — |
-| `arg3` | `@c.ENetBuffer` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@ENetAddress` | — |
+| `arg3` | `@ENetBuffer` | — |
 | `arg4` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_socket_receive ( ENetSocket , ENetAddress * , ENetBuffer * , size_t )
@@ -2029,7 +2111,7 @@ ENET_API int enet_socket_receive ( ENetSocket , ENetAddress * , ENetBuffer * , s
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_receive`](../net.lm2#L6632):**
+**Call shape [`enet_socket_receive`](../net.lm2#L8648):**
 
 ```lm2
 net\enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2049,10 +2131,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | — |
-| `arg3` | `c.lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@const_ENetAddress` | — |
+| `arg3` | `@const_ENetBuffer` | — |
 | `arg4` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_socket_send ( ENetSocket , const ENetAddress * , const ENetBuffer * , size_t )
@@ -2060,7 +2144,7 @@ ENET_API int enet_socket_send ( ENetSocket , const ENetAddress * , const ENetBuf
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_send`](../net.lm2#L6581):**
+**Call shape [`enet_socket_send`](../net.lm2#L8698):**
 
 ```lm2
 net\enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2080,9 +2164,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `c.ENetSocketOption` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `ENetSocketOption` | — |
 | `arg3` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_socket_set_option ( ENetSocket , ENetSocketOption , int )
@@ -2090,7 +2176,7 @@ ENET_API int enet_socket_set_option ( ENetSocket , ENetSocketOption , int )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_set_option`](../net.lm2#L6521):**
+**Call shape [`enet_socket_set_option`](../net.lm2#L8571):**
 
 ```lm2
 net\enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
@@ -2110,8 +2196,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `c.ENetSocketShutdown` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `ENetSocketShutdown` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_socket_shutdown ( ENetSocket , ENetSocketShutdown )
@@ -2119,7 +2207,7 @@ ENET_API int enet_socket_shutdown ( ENetSocket , ENetSocketShutdown )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_shutdown`](../net.lm2#L6547):**
+**Call shape [`enet_socket_shutdown`](../net.lm2#L8597):**
 
 ```lm2
 net\enet\enet_socket_shutdown(input_arg1 input_arg2)
@@ -2139,9 +2227,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `@c.enet_uint32` | — |
-| `arg3` | `c.enet_uint32` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@enet_uint32` | — |
+| `arg3` | `enet_uint32` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_socket_wait ( ENetSocket , enet_uint32 * , enet_uint32 )
@@ -2149,7 +2239,7 @@ ENET_API int enet_socket_wait ( ENetSocket , enet_uint32 * , enet_uint32 )
 
 **Native result:** `int`.
 
-**Call shape [`enet_socket_wait`](../net.lm2#L6662):**
+**Call shape [`enet_socket_wait`](../net.lm2#L8712):**
 
 ```lm2
 net\enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
@@ -2169,10 +2259,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `@c.ENetSocketSet` | — |
-| `arg3` | `@c.ENetSocketSet` | — |
-| `arg4` | `c.enet_uint32` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@ENetSocketSet` | — |
+| `arg3` | `@ENetSocketSet` | — |
+| `arg4` | `enet_uint32` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ENET_API int enet_socketset_select ( ENetSocket , ENetSocketSet * , ENetSocketSet * , enet_uint32 )
@@ -2180,7 +2272,7 @@ ENET_API int enet_socketset_select ( ENetSocket , ENetSocketSet * , ENetSocketSe
 
 **Native result:** `int`.
 
-**Call shape [`enet_socketset_select`](../net.lm2#L6648):**
+**Call shape [`enet_socketset_select`](../net.lm2#L8664):**
 
 ```lm2
 net\enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2200,6 +2292,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `enet_uint32`.
+
 ```c
 ENET_API enet_uint32 enet_time_get ( void )
 ```
@@ -2208,7 +2302,7 @@ Returns the wall-time in milliseconds. Its initial value is unspecified unless o
 
 **Native result:** `enet_uint32`.
 
-**Call shape [`enet_time_get`](../net.lm2#L7149):**
+**Call shape [`enet_time_get`](../net.lm2#L9199):**
 
 ```lm2
 net\enet\enet_time_get()
@@ -2226,7 +2320,7 @@ Source: [enet.h:486](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.enet_uint32` | — |
+| `arg1` | `enet_uint32` | — |
 
 ```c
 ENET_API void enet_time_set ( enet_uint32 )
@@ -2236,7 +2330,7 @@ Sets the current wall-time in milliseconds.
 
 **Native result:** `void`.
 
-**Call shape [`enet_time_set`](../net.lm2#L6471):**
+**Call shape [`enet_time_set`](../net.lm2#L8511):**
 
 ```lm2
 net\enet\enet_time_set(input_arg1)

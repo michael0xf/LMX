@@ -1,0 +1,78 @@
+{
+  "accepted": 7001,
+  "already_documented": 0,
+  "coverage": {
+    "arguments": 87672,
+    "arguments_with_lmx_types": 87672,
+    "arguments_with_reviewed_meaning": 26287,
+    "arguments_with_source_prose": 49919,
+    "arguments_without_meaning": 37753,
+    "available": 32707,
+    "declaration_comment": 17136,
+    "declaration_only": 16114,
+    "reviewed_supplement": 6,
+    "unavailable": 549,
+    "upstream_examples": 114,
+    "upstream_usage_excerpts": 649,
+    "written_examples": 30
+  },
+  "distinct_missing_translations": 0,
+  "format": "lmx.native-argument-help-refresh.v1",
+  "improved_russian_explanations": 1269,
+  "meaning_kinds": {
+    "declaration_documentation": 23632,
+    "explicit_async_argument_role": 94,
+    "explicit_async_callsite_role": 184,
+    "khronos_reference": 4768,
+    "khronos_registry_parameter_role": 1586,
+    "pinned_source_documentation": 7869,
+    "prepared_object_content": 2762,
+    "reviewed_operation_role": 718,
+    "reviewed_preprocessed_operation_role": 903,
+    "reviewed_unnamed_parameter_role": 14,
+    "verified_family": 6694,
+    "versioned_doxygen_alias_role": 695
+  },
+  "merge": {
+    "added": 5732,
+    "preserved": 19286,
+    "unchanged": 0,
+    "updated": 1269
+  },
+  "methods": 4225,
+  "new_meanings_by_component": {
+    "acoustic:liquid_dsp": 307,
+    "base:mpdecimal": 765,
+    "base:sqlite3": 182,
+    "databases:mongo_c_driver": 797,
+    "extras:cglm": 903,
+    "graphics:nuklear": 604,
+    "media:miniaudio": 705,
+    "netsurf_extra:libdom": 129,
+    "platform_extra:sdl3": 367,
+    "scientific_formats:hdf5": 973
+  },
+  "overlaps": [],
+  "previous_english_meanings_changed": 0,
+  "previous_meanings_preserved": 20555,
+  "refresh_inputs": {
+    "arguments": 7001,
+    "format": "lmx.readable-types-argument-import.v1",
+    "inputs": {
+      "build2/help-arguments-20261207/meaning-expansion/khronos-expanded-proposal.json": "5132937498436c88b41f234592aeba5ee412d08242f395caffe3a255704f3b71",
+      "build2/help-arguments-20261207/meaning-expansion/khronos-readable-registry-proposal.json": "b757a3958e18bbc0306842860441f0c4258de8edbb8b86176d16ce40afe2b934",
+      "build2/help-arguments-20261207/meaning-expansion/non-khronos-reviewed-proposal.json": "bf698fbd14ff3c436d3a450dbc53ba65d3c2d178de9f5234c6286db61ae9fed0"
+    },
+    "methods": 4225,
+    "preferred_egl_seed": {
+      "arguments": 5,
+      "id": "capi_8b67e40ca8786a7b",
+      "sha256": "053c223fc78814ed4c9278f44138a4ded95fcc6721e40fce0b7cdb8e3c226a52"
+    },
+    "proposal": "build2/help-arguments-20261207/meaning-expansion/all-reviewed-proposal.json",
+    "sha256": "9cf497a3361a568204b77260f1fc008eeb80eedd382482b8ffa9a14effa8d16a"
+  },
+  "source_evidence_preserved": 7737,
+  "supplement_sha256": "387c5473e0fecfc807e8282f913f3f307d037ada77fcbbf6377e1a25aabe0f65",
+  "untranslated": []
+}

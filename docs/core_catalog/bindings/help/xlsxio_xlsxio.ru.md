@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `c.xlsxioreader` | прочитать handle object .xlsx |
+| `handle` | `xlsxioreader` | прочитать handle object .xlsx |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_close ( xlsxioreader handle )
@@ -21,11 +23,11 @@ DLL_EXPORT_XLSXIO void xlsxioread_close ( xlsxioreader handle )
 
 закрыть файл .xlsx
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
 
 са: xlsxioread_open()
 
-**Форма вызова [`xlsxioread_close`](../document.lm2#L95013):**
+**Форма вызова [`xlsxioread_close`](../document.lm2#L106168):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_close(input_handle)
@@ -43,7 +45,9 @@ document\sheet\xlsxio\xlsxioread_close(input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.XLSXIOCHAR` | memory, которую нужно освободить |
+| `data` | `@XLSXIOCHAR` | memory, которую нужно освободить |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_free ( XLSXIOCHAR * data )
@@ -51,12 +55,12 @@ DLL_EXPORT_XLSXIO void xlsxioread_free ( XLSXIOCHAR * data )
 
 свободная memory, выделенная библиотекой
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
 
 са: xlsxioread_sheet_next_cell()
 са: xlsxioread_sheet_next_cell_string()
 
-**Форма вызова [`xlsxioread_free`](../document.lm2#L95373):**
+**Форма вызова [`xlsxioread_free`](../document.lm2#L106094):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_free(input_data)
@@ -78,17 +82,19 @@ document\sheet\xlsxio\xlsxioread_free(input_data)
 | `pminor` | `@int` | pointer на integer, которое получит дополнительный номер версии |
 | `pmicro` | `@int` | pointer на integer, которое получит номер микроверсии |
 
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_void`.
+
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_get_version ( int * pmajor , int * pminor , int * pmicro )
 ```
 
 получить версию xlsxio_write
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
 
 са: xlsxiowrite_get_version_string()
 
-**Форма вызова [`xlsxioread_get_version`](../document.lm2#L95388):**
+**Форма вызова [`xlsxioread_get_version`](../document.lm2#L106109):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
@@ -105,6 +111,8 @@ document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmi
 ### Аргументы
 
 C-объявление не задаёт прототип аргументов.
+
+**Тип результата LMX:** `@DLL_EXPORT_XLSXIO_const_XLSXIOCHAR`.
 
 ```c
 DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_get_version_string ( )
@@ -128,9 +136,11 @@ DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_get_version_string ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `c.xlsxioreader` | прочитать handle object .xlsx |
-| `callback` | `c.xlsxioread_list_sheets_callback_fn` | callback, вызываемая для каждого листа |
+| `handle` | `xlsxioreader` | прочитать handle object .xlsx |
+| `callback` | `xlsxioread_list_sheets_callback_fn` | callback, вызываемая для каждого листа |
 | `callbackdata` | `@` | пользовательские данные, переданные в quickmail_add_body_custom/quickmail_add_attachment_custom |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_list_sheets ( xlsxioreader handle , xlsxioread_list_sheets_callback_fn callback , void * callbackdata )
@@ -140,11 +150,11 @@ DLL_EXPORT_XLSXIO void xlsxioread_list_sheets ( xlsxioreader handle , xlsxioread
 
 перечислить все рабочие листы
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
 
 са: xlsxioread_list_sheets_callback_fn
 
-**Форма вызова [`xlsxioread_list_sheets`](../document.lm2#L95192):**
+**Форма вызова [`xlsxioread_list_sheets`](../document.lm2#L105930):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
@@ -162,7 +172,9 @@ document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | путь к файлу .xlsx, который нужно открыть |
+| `filename` | `const_char_ptr` | путь к файлу .xlsx, который нужно открыть |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_xlsxioreader`.
 
 ```c
 DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open ( const char * filename )
@@ -174,7 +186,7 @@ DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open ( const char * filename )
 
 са: xlsxioread_close()
 
-**Форма вызова [`xlsxioread_open`](../document.lm2#L95002):**
+**Форма вызова [`xlsxioread_open`](../document.lm2#L105848):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_open(input_filename)
@@ -194,6 +206,8 @@ document\sheet\xlsxio\xlsxioread_open(input_filename)
 |---|---|---|
 | `filehandle` | `int` | file handle .xlsx, открытого с доступом на чтение в двоичном режиме |
 
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_xlsxioreader`.
+
 ```c
 DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_filehandle ( int filehandle )
 ```
@@ -204,7 +218,7 @@ DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_filehandle ( int filehandle )
 
 са: xlsxioread_close()
 
-**Форма вызова [`xlsxioread_open_filehandle`](../document.lm2#L95139):**
+**Форма вызова [`xlsxioread_open_filehandle`](../document.lm2#L105860):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
@@ -223,8 +237,10 @@ document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `data` | `@` | buffer memory, содержащий файл .xlsx (данные должны оставаться действительными до тех пор, пока вызываются любые function xlsxioread_) |
-| `datalen` | `c.uint64_t` | размер buffer memory, содержащего файл .xlsx |
+| `datalen` | `uint64_t` | размер buffer memory, содержащего файл .xlsx |
 | `freedata` | `int` | если ненулевые данные будут освобождены xlsxioread_close() |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_xlsxioreader`.
 
 ```c
 DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_memory ( void * data , uint64_t datalen , int freedata )
@@ -236,7 +252,7 @@ DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_memory ( void * data , uint64_t d
 
 са: xlsxioread_close()
 
-**Форма вызова [`xlsxioread_open_memory`](../document.lm2#L95362):**
+**Форма вызова [`xlsxioread_open_memory`](../document.lm2#L105877):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
@@ -254,12 +270,14 @@ document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_free
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `c.xlsxioreader` | прочитать handle object .xlsx |
-| `sheetname` | `c.lmx_xlsxio_xlsxio_readonly_XLSXIOCHAR_5c804486cf` | имя рабочего листа (NULL для первого листа) |
-| `flags` | `unsigned` | flag(и) XLSXIOREAD_SKIP_, определяющий способ обработки данных. |
-| `cell_callback` | `c.xlsxioread_process_cell_callback_fn` | callback, вызываемая для каждой ячейки |
-| `row_callback` | `c.xlsxioread_process_row_callback_fn` | callback, вызываемая после каждой строки |
+| `handle` | `xlsxioreader` | прочитать handle object .xlsx |
+| `sheetname` | `@const_XLSXIOCHAR` | имя рабочего листа (NULL для первого листа) |
+| `flags` | `uint` | flag(и) XLSXIOREAD_SKIP_, определяющий способ обработки данных. |
+| `cell_callback` | `xlsxioread_process_cell_callback_fn` | callback, вызываемая для каждой ячейки |
+| `row_callback` | `xlsxioread_process_row_callback_fn` | callback, вызываемая после каждой строки |
 | `callbackdata` | `@` | данные callback передаются в xlsxioread_process |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_int`.
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_process ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags , xlsxioread_process_cell_callback_fn cell_callback , xlsxioread_process_row_callback_fn row_callback , void * callbackdata )
@@ -272,7 +290,7 @@ DLL_EXPORT_XLSXIO int xlsxioread_process ( xlsxioreader handle , const XLSXIOCHA
 са: xlsxioread_process_row_callback_fn
 са: xlsxioread_process_cell_callback_fn
 
-**Форма вызова [`xlsxioread_process`](../document.lm2#L95177):**
+**Форма вызова [`xlsxioread_process`](../document.lm2#L105915):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
@@ -290,7 +308,9 @@ document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flag
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_sheet_close ( xlsxioreadersheet sheethandle )
@@ -298,11 +318,11 @@ DLL_EXPORT_XLSXIO void xlsxioread_sheet_close ( xlsxioreadersheet sheethandle )
 
 закрыть лист
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
 
 са: xlsxioread_sheet_open()
 
-**Форма вызова [`xlsxioread_sheet_close`](../document.lm2#L95083):**
+**Форма вызова [`xlsxioread_sheet_close`](../document.lm2#L106236):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
@@ -320,7 +340,9 @@ document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_unsigned_int`.
 
 ```c
 DLL_EXPORT_XLSXIO unsigned int xlsxioread_sheet_flags ( xlsxioreadersheet sheethandle )
@@ -328,11 +350,11 @@ DLL_EXPORT_XLSXIO unsigned int xlsxioread_sheet_flags ( xlsxioreadersheet sheeth
 
 получить flag, используемые для открытия рабочего листа
 
-**Native result:** `DLL_EXPORT_XLSXIO unsigned int`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO unsigned int`.
 
 са: xlsxioread_sheet_open()
 
-**Форма вызова [`xlsxioread_sheet_flags`](../document.lm2#L95073):**
+**Форма вызова [`xlsxioread_sheet_flags`](../document.lm2#L106226):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
@@ -350,7 +372,9 @@ document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_size_t`.
 
 ```c
 DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_column_index ( xlsxioreadersheet sheethandle )
@@ -358,11 +382,11 @@ DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_column_index ( xlsxioreadersheet 
 
 получить index последнего прочитанного столбца из текущей строки на листе (возвращает 0, если столбец еще не был прочитан)
 
-**Native result:** `DLL_EXPORT_XLSXIO size_t`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO size_t`.
 
 са: xlsxioread_sheet_open()
 
-**Форма вызова [`xlsxioread_sheet_last_column_index`](../document.lm2#L95057):**
+**Форма вызова [`xlsxioread_sheet_last_column_index`](../document.lm2#L106210):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
@@ -380,7 +404,9 @@ document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_size_t`.
 
 ```c
 DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_row_index ( xlsxioreadersheet sheethandle )
@@ -388,11 +414,11 @@ DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_row_index ( xlsxioreadersheet she
 
 получить index последней строки, прочитанной из листа (возвращает 0, если строка еще не была прочитана)
 
-**Native result:** `DLL_EXPORT_XLSXIO size_t`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO size_t`.
 
 са: xlsxioread_sheet_open()
 
-**Форма вызова [`xlsxioread_sheet_last_row_index`](../document.lm2#L95063):**
+**Форма вызова [`xlsxioread_sheet_last_row_index`](../document.lm2#L106216):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
@@ -410,7 +436,9 @@ document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
+
+**Тип результата LMX:** `@DLL_EXPORT_XLSXIO_XLSXIOCHAR`.
 
 ```c
 DLL_EXPORT_XLSXIO XLSXIOCHAR * xlsxioread_sheet_next_cell ( xlsxioreadersheet sheethandle )
@@ -423,7 +451,7 @@ DLL_EXPORT_XLSXIO XLSXIOCHAR * xlsxioread_sheet_next_cell ( xlsxioreadersheet sh
 са: xlsxioread_sheet_open()
 са: xlsxioread_free()
 
-**Форма вызова [`xlsxioread_sheet_next_cell`](../document.lm2#L95036):**
+**Форма вызова [`xlsxioread_sheet_next_cell`](../document.lm2#L106248):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
@@ -441,8 +469,10 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
-| `pvalue` | `@c.time_t` | pointer, в котором будут храниться данные даты и времени, если данные доступны |
+| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `pvalue` | `@time_t` | pointer, в котором будут храниться данные даты и времени, если данные доступны |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_int`.
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_datetime ( xlsxioreadersheet sheethandle , time_t * pvalue )
@@ -455,7 +485,7 @@ DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_datetime ( xlsxioreadersheet sh
 са: xlsxioread_sheet_open()
 са: xlsxioread_sheet_next_cell()
 
-**Форма вызова [`xlsxioread_sheet_next_cell_datetime`](../document.lm2#L95220):**
+**Форма вызова [`xlsxioread_sheet_next_cell_datetime`](../document.lm2#L105987):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
@@ -473,8 +503,10 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
 | `pvalue` | `@double` | pointer, в котором будет храниться значение с плавающей запятой, если данные доступны |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_int`.
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_float ( xlsxioreadersheet sheethandle , double * pvalue )
@@ -487,7 +519,7 @@ DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_float ( xlsxioreadersheet sheet
 са: xlsxioread_sheet_open()
 са: xlsxioread_sheet_next_cell()
 
-**Форма вызова [`xlsxioread_sheet_next_cell_float`](../document.lm2#L95234):**
+**Форма вызова [`xlsxioread_sheet_next_cell_float`](../document.lm2#L105944):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
@@ -505,8 +537,10 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
-| `pvalue` | `@c.int64_t` | pointer, в котором будет храниться integer, если данные доступны |
+| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `pvalue` | `@int64_t` | pointer, в котором будет храниться integer, если данные доступны |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_int`.
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_int ( xlsxioreadersheet sheethandle , int64_t * pvalue )
@@ -519,7 +553,7 @@ DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_int ( xlsxioreadersheet sheetha
 са: xlsxioread_sheet_open()
 са: xlsxioread_sheet_next_cell()
 
-**Форма вызова [`xlsxioread_sheet_next_cell_int`](../document.lm2#L95206):**
+**Форма вызова [`xlsxioread_sheet_next_cell_int`](../document.lm2#L105958):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
@@ -537,8 +571,10 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pva
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
-| `pvalue` | `@@c.XLSXIOCHAR` | pointer, в котором будет храниться string, если данные доступны (вызывающий должен освободить результат с помощью xlsxioread_free()) |
+| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `pvalue` | `@@XLSXIOCHAR` | pointer, в котором будет храниться string, если данные доступны (вызывающий должен освободить результат с помощью xlsxioread_free()) |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_int`.
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_string ( xlsxioreadersheet sheethandle , XLSXIOCHAR * * pvalue )
@@ -552,7 +588,7 @@ DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_string ( xlsxioreadersheet shee
 са: xlsxioread_sheet_next_cell()
 са: xlsxioread_free()
 
-**Форма вызова [`xlsxioread_sheet_next_cell_string`](../document.lm2#L95249):**
+**Форма вызова [`xlsxioread_sheet_next_cell_string`](../document.lm2#L105973):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
@@ -570,7 +606,9 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_int`.
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_row ( xlsxioreadersheet sheethandle )
@@ -582,7 +620,7 @@ DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_row ( xlsxioreadersheet sheethandle 
 
 са: xlsxioread_sheet_open()
 
-**Форма вызова [`xlsxioread_sheet_next_row`](../document.lm2#L95047):**
+**Форма вызова [`xlsxioread_sheet_next_row`](../document.lm2#L106200):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
@@ -600,9 +638,11 @@ document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `c.xlsxioreader` | прочитать handle object .xlsx |
-| `sheetname` | `c.lmx_xlsxio_xlsxio_readonly_XLSXIOCHAR_5c804486cf` | имя рабочего листа (NULL для первого листа) |
-| `flags` | `unsigned` | flag(и) XLSXIOREAD_SKIP_, определяющий способ обработки данных. |
+| `handle` | `xlsxioreader` | прочитать handle object .xlsx |
+| `sheetname` | `@const_XLSXIOCHAR` | имя рабочего листа (NULL для первого листа) |
+| `flags` | `uint` | flag(и) XLSXIOREAD_SKIP_, определяющий способ обработки данных. |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_xlsxioreadersheet`.
 
 ```c
 DLL_EXPORT_XLSXIO xlsxioreadersheet xlsxioread_sheet_open ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags )
@@ -615,7 +655,7 @@ DLL_EXPORT_XLSXIO xlsxioreadersheet xlsxioread_sheet_open ( xlsxioreader handle 
 са: xlsxioread_sheet_close()
 са: xlsxioread_open()
 
-**Форма вызова [`xlsxioread_sheet_open`](../document.lm2#L95155):**
+**Форма вызова [`xlsxioread_sheet_open`](../document.lm2#L105893):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
@@ -633,7 +673,9 @@ document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheetlisthandle` | `c.xlsxioreadersheetlist` | прочитать handle object рабочего листа |
+| `sheetlisthandle` | `xlsxioreadersheetlist` | прочитать handle object рабочего листа |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_sheetlist_close ( xlsxioreadersheetlist sheetlisthandle )
@@ -641,11 +683,11 @@ DLL_EXPORT_XLSXIO void xlsxioread_sheetlist_close ( xlsxioreadersheetlist sheetl
 
 закрыть лист
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
 
 са: xlsxioread_sheetlist_open()
 
-**Форма вызова [`xlsxioread_sheetlist_close`](../document.lm2#L95105):**
+**Форма вызова [`xlsxioread_sheetlist_close`](../document.lm2#L106269):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
@@ -663,7 +705,9 @@ document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheetlisthandle` | `c.xlsxioreadersheetlist` | прочитать handle object рабочего листа |
+| `sheetlisthandle` | `xlsxioreadersheetlist` | прочитать handle object рабочего листа |
+
+**Тип результата LMX:** `@DLL_EXPORT_XLSXIO_const_XLSXIOCHAR`.
 
 ```c
 DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_sheetlist_next ( xlsxioreadersheetlist sheetlisthandle )
@@ -675,7 +719,7 @@ DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_sheetlist_next ( xlsxioreadershe
 
 са: xlsxioread_sheetlist_open()
 
-**Форма вызова [`xlsxioread_sheetlist_next`](../document.lm2#L95095):**
+**Форма вызова [`xlsxioread_sheetlist_next`](../document.lm2#L106280):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheetlist_next(input_sheetlisthandle)
@@ -693,7 +737,9 @@ document\sheet\xlsxio\xlsxioread_sheetlist_next(input_sheetlisthandle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `c.xlsxioreader` | прочитать handle object .xlsx |
+| `handle` | `xlsxioreader` | прочитать handle object .xlsx |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_xlsxioreadersheetlist`.
 
 ```c
 DLL_EXPORT_XLSXIO xlsxioreadersheetlist xlsxioread_sheetlist_open ( xlsxioreader handle )
@@ -701,12 +747,12 @@ DLL_EXPORT_XLSXIO xlsxioreadersheetlist xlsxioread_sheetlist_open ( xlsxioreader
 
 открыть список имен рабочих листов
 
-**Native result:** `DLL_EXPORT_XLSXIO xlsxioreadersheetlist`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO xlsxioreadersheetlist`.
 
 са: xlsxioread_sheetlist_close()
 са: xlsxioread_open()
 
-**Форма вызова [`xlsxioread_sheetlist_open`](../document.lm2#L95023):**
+**Форма вызова [`xlsxioread_sheetlist_open`](../document.lm2#L106178):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
@@ -724,8 +770,10 @@ document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
-| `value` | `c.time_t` | значение даты и времени |
+| `handle` | `xlsxiowriter` | записать handle object .xlsx |
+| `value` | `time_t` | значение даты и времени |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_datetime ( xlsxiowriter handle , time_t value )
@@ -733,11 +781,11 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_datetime ( xlsxiowriter handle , tim
 
 добавить ячейку с данными даты и времени
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
 
 са: xlsxiowrite_next_row()
 
-**Форма вызова [`xlsxiowrite_add_cell_datetime`](../document.lm2#L95305):**
+**Форма вызова [`xlsxiowrite_add_cell_datetime`](../document.lm2#L106083):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
@@ -755,8 +803,10 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
+| `handle` | `xlsxiowriter` | записать handle object .xlsx |
 | `value` | `double` | значение с плавающей запятой |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_float ( xlsxiowriter handle , double value )
@@ -764,11 +814,11 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_float ( xlsxiowriter handle , double
 
 добавить ячейку с данными с плавающей запятой
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
 
 са: xlsxiowrite_next_row()
 
-**Форма вызова [`xlsxiowrite_add_cell_float`](../document.lm2#L95318):**
+**Форма вызова [`xlsxiowrite_add_cell_float`](../document.lm2#L106030):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
@@ -786,8 +836,10 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
-| `value` | `c.int64_t` | целое значение |
+| `handle` | `xlsxiowriter` | записать handle object .xlsx |
+| `value` | `int64_t` | целое значение |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_int ( xlsxiowriter handle , int64_t value )
@@ -795,11 +847,11 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_int ( xlsxiowriter handle , int64_t 
 
 добавить ячейку с integer данными
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
 
 са: xlsxiowrite_next_row()
 
-**Форма вызова [`xlsxiowrite_add_cell_int`](../document.lm2#L95262):**
+**Форма вызова [`xlsxiowrite_add_cell_int`](../document.lm2#L106043):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
@@ -817,8 +869,10 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
-| `value` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | строковое значение |
+| `handle` | `xlsxiowriter` | записать handle object .xlsx |
+| `value` | `const_char_ptr` | строковое значение |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_string ( xlsxiowriter handle , const char * value )
@@ -826,11 +880,11 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_string ( xlsxiowriter handle , const
 
 добавить ячейку со строковыми данными
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
 
 са: xlsxiowrite_next_row()
 
-**Форма вызова [`xlsxiowrite_add_cell_string`](../document.lm2#L95275):**
+**Форма вызова [`xlsxiowrite_add_cell_string`](../document.lm2#L106000):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
@@ -848,9 +902,11 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
-| `name` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | имя столбца |
+| `handle` | `xlsxiowriter` | записать handle object .xlsx |
+| `name` | `const_char_ptr` | имя столбца |
 | `width` | `int` | ширина столбца (в символах). Поддерживается только одна строка имен столбцов или нет. Вызовите для каждого столбца и завершите строку столбца, вызвав xlsxiowrite_next_row(). Должен вызываться перед любой function xlsxiowrite_next_row() или xlsxiowrite_add_cell_. |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_column ( xlsxiowriter handle , const char * name , int width )
@@ -858,12 +914,12 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_add_column ( xlsxiowriter handle , const char
 
 добавить ячейку столбца
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
 
 са: xlsxiowrite_next_row()
 са: xlsxiowrite_set_detection_rows()
 
-**Форма вызова [`xlsxiowrite_add_column`](../document.lm2#L95292):**
+**Форма вызова [`xlsxiowrite_add_column`](../document.lm2#L106017):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
@@ -881,7 +937,9 @@ document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
+| `handle` | `xlsxiowriter` | записать handle object .xlsx |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_int`.
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxiowrite_close ( xlsxiowriter handle )
@@ -893,7 +951,7 @@ DLL_EXPORT_XLSXIO int xlsxiowrite_close ( xlsxiowriter handle )
 
 са: xlsxiowrite_open()
 
-**Форма вызова [`xlsxiowrite_close`](../document.lm2#L95117):**
+**Форма вызова [`xlsxiowrite_close`](../document.lm2#L106302):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_close(input_handle)
@@ -915,6 +973,8 @@ document\sheet\xlsxio\xlsxiowrite_close(input_handle)
 | `pminor` | `@int` | pointer на integer, которое получит дополнительный номер версии |
 | `pmicro` | `@int` | pointer на integer, которое получит номер микроверсии |
 
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_void`.
+
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_get_version ( int * pmajor , int * pminor , int * pmicro )
 ```
@@ -923,11 +983,11 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_get_version ( int * pmajor , int * pminor , i
 
 #define CALCULATE_COLUMN_WIDTH(characters) ((double)characters + .75)
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
 
 са: xlsxiowrite_get_version_string()
 
-**Форма вызова [`xlsxiowrite_get_version`](../document.lm2#L95396):**
+**Форма вызова [`xlsxiowrite_get_version`](../document.lm2#L106117):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
@@ -944,6 +1004,8 @@ document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pm
 ### Аргументы
 
 C-объявление не задаёт прототип аргументов.
+
+**Тип результата LMX:** `@DLL_EXPORT_XLSXIO_const_char`.
 
 ```c
 DLL_EXPORT_XLSXIO const char * xlsxiowrite_get_version_string ( )
@@ -967,7 +1029,9 @@ DLL_EXPORT_XLSXIO const char * xlsxiowrite_get_version_string ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
+| `handle` | `xlsxiowriter` | записать handle object .xlsx |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_next_row ( xlsxiowriter handle )
@@ -985,11 +1049,11 @@ MAC OS X (до Office 2011):
 timestamp Unix = (timestamp Excel - 24107) * 86400
 timestamp Excel = (timestamp Unix / 86400) + 24107
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
 
 са: xlsxiowrite_add_cell_string()
 
-**Форма вызова [`xlsxiowrite_next_row`](../document.lm2#L95127):**
+**Форма вызова [`xlsxiowrite_next_row`](../document.lm2#L106312):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
@@ -1007,8 +1071,10 @@ document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | путь к файлу .xlsx, который нужно открыть |
-| `sheetname` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | имя рабочего листа |
+| `filename` | `const_char_ptr` | путь к файлу .xlsx, который нужно открыть |
+| `sheetname` | `const_char_ptr` | имя рабочего листа |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_xlsxiowriter`.
 
 ```c
 DLL_EXPORT_XLSXIO xlsxiowriter xlsxiowrite_open ( const char * filename , const char * sheetname )
@@ -1020,7 +1086,7 @@ DLL_EXPORT_XLSXIO xlsxiowriter xlsxiowrite_open ( const char * filename , const 
 
 са: xlsxiowrite_close()
 
-**Форма вызова [`xlsxiowrite_open`](../document.lm2#L94991):**
+**Форма вызова [`xlsxiowrite_open`](../document.lm2#L105837):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
@@ -1038,8 +1104,10 @@ document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
+| `handle` | `xlsxiowriter` | записать handle object .xlsx |
 | `rows` | `size_t` | количество строк для буферизации в memory, ноль при отсутствии. Должен вызываться перед первым вызовом xlsxiowrite_next_row(). |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_set_detection_rows ( xlsxiowriter handle , size_t rows )
@@ -1047,12 +1115,12 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_set_detection_rows ( xlsxiowriter handle , si
 
 укажите, сколько начальных строк будет буферизовано в memory, чтобы определить ширину столбцов
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
 
 са: xlsxiowrite_add_column()
 са: xlsxiowrite_next_row()
 
-**Форма вызова [`xlsxiowrite_set_detection_rows`](../document.lm2#L95345):**
+**Форма вызова [`xlsxiowrite_set_detection_rows`](../document.lm2#L106070):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
@@ -1070,8 +1138,10 @@ document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
+| `handle` | `xlsxiowriter` | записать handle object .xlsx |
 | `height` | `size_t` | высота строки (в текстовых строках), ноль, если не указано. Должен вызываться перед первым вызовом любой function xlsxiowrite_add_ текущей строки. |
+
+**Тип результата LMX:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_set_row_height ( xlsxiowriter handle , size_t height )
@@ -1079,11 +1149,11 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_set_row_height ( xlsxiowriter handle , size_t
 
 укажите высоту строки, которая будет использоваться для текущей и следующей строк
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
 
 са: xlsxiowrite_next_row()
 
-**Форма вызова [`xlsxiowrite_set_row_height`](../document.lm2#L95332):**
+**Форма вызова [`xlsxiowrite_set_row_height`](../document.lm2#L106057):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_set_row_height(input_handle input_height)

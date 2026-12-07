@@ -3,12 +3,12 @@
 
 C99Signatures_core_helpers_ryu:
     Facades:
-        d2exp :: text\ryu\mixed_double_c_uint32_t\d_precision_to_ref_char
-        d2exp_buffered :: text\ryu\mixed_double_c_uint32_t_ref_char\d_precision_result_to_void
-        d2exp_buffered_n :: text\ryu\mixed_double_c_uint32_t_ref_char\d_precision_result_to_int
-        d2fixed :: text\ryu\mixed_double_c_uint32_t\d_precision_to_ref_char
-        d2fixed_buffered :: text\ryu\mixed_double_c_uint32_t_ref_char\d_precision_result_to_void
-        d2fixed_buffered_n :: text\ryu\mixed_double_c_uint32_t_ref_char\d_precision_result_to_int
+        d2exp :: text\ryu\mixed_double_uint32_t\d_precision_to_ref_char
+        d2exp_buffered :: text\ryu\mixed_double_uint32_t_ref_char\d_precision_result_to_void
+        d2exp_buffered_n :: text\ryu\mixed_double_uint32_t_ref_char\d_precision_result_to_int
+        d2fixed :: text\ryu\mixed_double_uint32_t\d_precision_to_ref_char
+        d2fixed_buffered :: text\ryu\mixed_double_uint32_t_ref_char\d_precision_result_to_void
+        d2fixed_buffered_n :: text\ryu\mixed_double_uint32_t_ref_char\d_precision_result_to_int
         d2s :: text\ryu\double\f_to_ref_char
         d2s_buffered :: text\ryu\mixed_double_ref_char\f_result_to_void
         d2s_buffered_n :: text\ryu\mixed_double_ref_char\f_result_to_int
@@ -16,12 +16,12 @@ C99Signatures_core_helpers_ryu:
         f2s_buffered :: text\ryu\mixed_float_ref_char\f_result_to_void
         f2s_buffered_n :: text\ryu\mixed_float_ref_char\f_result_to_int
     Native:
-        d2exp :: text\ryu\mixed_double_c_uint32_t\d_precision_to_ref_char
-        d2exp_buffered :: text\ryu\mixed_double_c_uint32_t_ref_char\d_precision_result_to_void
-        d2exp_buffered_n :: text\ryu\mixed_double_c_uint32_t_ref_char\d_precision_result_to_int
-        d2fixed :: text\ryu\mixed_double_c_uint32_t\d_precision_to_ref_char
-        d2fixed_buffered :: text\ryu\mixed_double_c_uint32_t_ref_char\d_precision_result_to_void
-        d2fixed_buffered_n :: text\ryu\mixed_double_c_uint32_t_ref_char\d_precision_result_to_int
+        d2exp :: text\ryu\mixed_double_uint32_t\d_precision_to_ref_char
+        d2exp_buffered :: text\ryu\mixed_double_uint32_t_ref_char\d_precision_result_to_void
+        d2exp_buffered_n :: text\ryu\mixed_double_uint32_t_ref_char\d_precision_result_to_int
+        d2fixed :: text\ryu\mixed_double_uint32_t\d_precision_to_ref_char
+        d2fixed_buffered :: text\ryu\mixed_double_uint32_t_ref_char\d_precision_result_to_void
+        d2fixed_buffered_n :: text\ryu\mixed_double_uint32_t_ref_char\d_precision_result_to_int
         d2s :: text\ryu\double\f_to_ref_char
         d2s_buffered :: text\ryu\mixed_double_ref_char\f_result_to_void
         d2s_buffered_n :: text\ryu\mixed_double_ref_char\f_result_to_int

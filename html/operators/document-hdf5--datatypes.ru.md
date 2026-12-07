@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L36115) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L39436) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 <a id="purpose-datatypes"></a>
 ## Типы данных
@@ -25,7 +25,7 @@
 | `size`, `prec`, `offset`, `spos`, `epos`, `esize`, `mpos`, `msize` | Размер, точность и размещение полей типа: позиции/размеры знака, экспоненты и мантиссы, порядок байтов и параметры строк. Get читает параметр типа, set меняет его. |
 | `lock_count`, `acquired`, `count`, `num_threads` | Состояние блокировки H5TS: число захватов, признак успешного получения и количество потоков. |
 
-- [`document\hdf5\H5TSmutex_acquire`](../../docs/core_catalog/bindings/document.lm2#L53460)
+- [`document\hdf5\H5TSmutex_acquire`](../../docs/core_catalog/bindings/document.lm2#L58769)
 
   HDF5 процедуры lock глобальной библиотеки
 
@@ -33,7 +33,7 @@
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`H5TSmutex_acquire`](../../docs/core_catalog/bindings/document.lm2#L53460):**
+  **Форма вызова [`H5TSmutex_acquire`](../../docs/core_catalog/bindings/document.lm2#L58769):**
 
   ```lm2
   document\hdf5\hdf5\H5TSmutex_acquire(input_lock_count input_acquired)
@@ -45,7 +45,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_50460e24e50df682).
 
-- [`document\hdf5\H5TSmutex_get_attempt_count`](../../docs/core_catalog/bindings/document.lm2#L53742)
+- [`document\hdf5\H5TSmutex_get_attempt_count`](../../docs/core_catalog/bindings/document.lm2#L59106)
 
   ------------------------------------------------------------------------- function: H5TSmutex_get_attempt_count
 
@@ -55,7 +55,7 @@
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`H5TSmutex_get_attempt_count`](../../docs/core_catalog/bindings/document.lm2#L53742):**
+  **Форма вызова [`H5TSmutex_get_attempt_count`](../../docs/core_catalog/bindings/document.lm2#L59106):**
 
   ```lm2
   document\hdf5\hdf5\H5TSmutex_get_attempt_count(input_count)
@@ -67,14 +67,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1b56109f4d003fe2).
 
-- [`document\hdf5\H5TSmutex_release`](../../docs/core_catalog/bindings/document.lm2#L53754)
+- [`document\hdf5\H5TSmutex_release`](../../docs/core_catalog/bindings/document.lm2#L59118)
 
   ------------------------------------------------------------------------- function: H5TSmutex_release
 
   **Результат:** Неотрицательный в случае успеха / Отрицательный в случае неудачи
   --------------------------------------------------------------------------
 
-  **Форма вызова [`H5TSmutex_release`](../../docs/core_catalog/bindings/document.lm2#L53754):**
+  **Форма вызова [`H5TSmutex_release`](../../docs/core_catalog/bindings/document.lm2#L59118):**
 
   ```lm2
   document\hdf5\hdf5\H5TSmutex_release(input_lock_count)
@@ -86,7 +86,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_47af2c3ad88d2863).
 
-- [`document\hdf5\H5TSset_internal_threads`](../../docs/core_catalog/bindings/document.lm2#L53813)
+- [`document\hdf5\H5TSset_internal_threads`](../../docs/core_catalog/bindings/document.lm2#L59204)
 
   H5TSset_internal_threads() направляет библиотеку HDF5 к нашим thread num_threads для ускорения распараллеливаемых операций.
 
@@ -95,7 +95,7 @@
   Неотрицательный в случае успеха / Отрицательный в случае неудачи
   --------------------------------------------------------------------------
 
-  **Форма вызова [`H5TSset_internal_threads`](../../docs/core_catalog/bindings/document.lm2#L53813):**
+  **Форма вызова [`H5TSset_internal_threads`](../../docs/core_catalog/bindings/document.lm2#L59204):**
 
   ```lm2
   document\hdf5\hdf5\H5TSset_internal_threads(input_num_threads)
@@ -107,7 +107,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_05b8e443f7e4c8ab).
 
-- [`document\hdf5\H5Tset_cset`](../../docs/core_catalog/bindings/document.lm2#L39405)
+- [`document\hdf5\H5Tset_cset`](../../docs/core_catalog/bindings/document.lm2#L46633)
 
   H5Tset_cset() устанавливает набор символов, который будет использоваться в dataset со строковым или символьным datatype.
 
@@ -117,7 +117,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tset_cset`](../../docs/core_catalog/bindings/document.lm2#L39405):**
+  **Форма вызова [`H5Tset_cset`](../../docs/core_catalog/bindings/document.lm2#L46633):**
 
   ```lm2
   document\hdf5\hdf5\H5Tset_cset(input_type_id input_cset)
@@ -129,7 +129,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_215755e41005b713).
 
-- [`document\hdf5\H5Tset_ebias`](../../docs/core_catalog/bindings/document.lm2#L48198)
+- [`document\hdf5\H5Tset_ebias`](../../docs/core_catalog/bindings/document.lm2#L55433)
 
   H5Tset_ebias() устанавливает смещение экспоненты для type с плавающей запятой.
 
@@ -139,7 +139,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tset_ebias`](../../docs/core_catalog/bindings/document.lm2#L48198):**
+  **Форма вызова [`H5Tset_ebias`](../../docs/core_catalog/bindings/document.lm2#L55433):**
 
   ```lm2
   document\hdf5\hdf5\H5Tset_ebias(input_type_id input_ebias)
@@ -151,7 +151,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cbb0994cd6fcac71).
 
-- [`document\hdf5\H5Tset_fields`](../../docs/core_catalog/bindings/document.lm2#L48612)
+- [`document\hdf5\H5Tset_fields`](../../docs/core_catalog/bindings/document.lm2#L55847)
 
   H5Tset_fields() устанавливает расположение и размеры различных битовых field с плавающей запятой. Позиции field представляют собой позиции bit в значимой области datatype. bit нумеруются, начиная с нулевого младшего bit.
 
@@ -161,7 +161,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tset_fields`](../../docs/core_catalog/bindings/document.lm2#L48612):**
+  **Форма вызова [`H5Tset_fields`](../../docs/core_catalog/bindings/document.lm2#L55847):**
 
   ```lm2
   document\hdf5\hdf5\H5Tset_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
@@ -173,7 +173,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_28b3da9970e88326).
 
-- [`document\hdf5\H5Tset_inpad`](../../docs/core_catalog/bindings/document.lm2#L39470)
+- [`document\hdf5\H5Tset_inpad`](../../docs/core_catalog/bindings/document.lm2#L46698)
 
   H5Tset_inpad() Если какие-либо внутренние bit type с плавающей запятой не используются (то есть те значащие bit, которые не являются частью знака, экспоненты или мантиссы), то H5Tset_inpad() будет заполнен в соответствии со значением свойства дополнения inpad. Допустимые type заполнения: это H5T_pad_t_snip.
 
@@ -183,7 +183,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tset_inpad`](../../docs/core_catalog/bindings/document.lm2#L39470):**
+  **Форма вызова [`H5Tset_inpad`](../../docs/core_catalog/bindings/document.lm2#L46698):**
 
   ```lm2
   document\hdf5\hdf5\H5Tset_inpad(input_type_id input_pad)
@@ -195,7 +195,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0faaa69725511b6b).
 
-- [`document\hdf5\H5Tset_norm`](../../docs/core_catalog/bindings/document.lm2#L39436)
+- [`document\hdf5\H5Tset_norm`](../../docs/core_catalog/bindings/document.lm2#L46664)
 
   H5Tset_norm() устанавливает нормализацию мантиссы datatype с плавающей запятой. Допустимые type нормализации: этот H5T_norm_t_snip.
 
@@ -205,7 +205,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tset_norm`](../../docs/core_catalog/bindings/document.lm2#L39436):**
+  **Форма вызова [`H5Tset_norm`](../../docs/core_catalog/bindings/document.lm2#L46664):**
 
   ```lm2
   document\hdf5\hdf5\H5Tset_norm(input_type_id input_norm)
@@ -217,7 +217,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9ecade3369b613cb).
 
-- [`document\hdf5\H5Tset_offset`](../../docs/core_catalog/bindings/document.lm2#L48215)
+- [`document\hdf5\H5Tset_offset`](../../docs/core_catalog/bindings/document.lm2#L55450)
 
   H5Tset_offset() устанавливает битовое offset первого значимого bit. Значимые bit atomic данных могут быть смещены от начала memory для этих данных на величину заполнения. Свойство offset определяет количество bit заполнения, которые отображаются «справа» от значения. То есть, если у нас есть битовые данные 32 с bit точности 16, имеющими значение 0x1122, то они будут размещены в memory следующим образом (от address меньшего byte к address большего byte): Если offset увеличивается, то общий размер также увеличивается, если необходимо, чтобы предотвратить зависание значительных bit значения за границей datatype.
 
@@ -238,7 +238,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`H5Tset_offset`](../../docs/core_catalog/bindings/document.lm2#L48215):**
+  **Форма вызова [`H5Tset_offset`](../../docs/core_catalog/bindings/document.lm2#L55450):**
 
   ```lm2
   document\hdf5\hdf5\H5Tset_offset(input_type_id input_offset)
@@ -250,7 +250,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_07109a604cd98d8f).
 
-- [`document\hdf5\H5Tset_order`](../../docs/core_catalog/bindings/document.lm2#L39453)
+- [`document\hdf5\H5Tset_order`](../../docs/core_catalog/bindings/document.lm2#L46681)
 
   H5Tset_order() устанавливает byte order datatype.\n byte order в настоящее время может быть установлен на любое из следующих значений: это H5T_order_t_snip #H5T_ORDER_MIXED (3)  является допустимым значением для порядка только тогда, когда оно возвращается function H5Tget_order(); его нельзя установить с помощью H5Tset_order().
 
@@ -260,7 +260,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tset_order`](../../docs/core_catalog/bindings/document.lm2#L39453):**
+  **Форма вызова [`H5Tset_order`](../../docs/core_catalog/bindings/document.lm2#L46681):**
 
   ```lm2
   document\hdf5\hdf5\H5Tset_order(input_type_id input_order)
@@ -272,7 +272,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b424179bd754d289).
 
-- [`document\hdf5\H5Tset_pad`](../../docs/core_catalog/bindings/document.lm2#L39487)
+- [`document\hdf5\H5Tset_pad`](../../docs/core_catalog/bindings/document.lm2#L46715)
 
   H5Tset_pad() устанавливает type заполнения младших и старших bit. Доступные значения: \padding_type.
 
@@ -282,7 +282,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tset_pad`](../../docs/core_catalog/bindings/document.lm2#L39487):**
+  **Форма вызова [`H5Tset_pad`](../../docs/core_catalog/bindings/document.lm2#L46715):**
 
   ```lm2
   document\hdf5\hdf5\H5Tset_pad(input_type_id input_lsb input_msb)
@@ -294,7 +294,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_492f7dc636809e9c).
 
-- [`document\hdf5\H5Tset_precision`](../../docs/core_catalog/bindings/document.lm2#L48230)
+- [`document\hdf5\H5Tset_precision`](../../docs/core_catalog/bindings/document.lm2#L55465)
 
   H5Tset_precision() устанавливает точность atomic datatype. Точность — это количество значащих bit, которое, если не присутствует дополнение, в 8 раз превышает значение, возвращаемое функцией H5Tget_size().
 
@@ -304,7 +304,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tset_precision`](../../docs/core_catalog/bindings/document.lm2#L48230):**
+  **Форма вызова [`H5Tset_precision`](../../docs/core_catalog/bindings/document.lm2#L55465):**
 
   ```lm2
   document\hdf5\hdf5\H5Tset_precision(input_type_id input_prec)
@@ -316,7 +316,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f6dbb04b9c86811c).
 
-- [`document\hdf5\H5Tset_sign`](../../docs/core_catalog/bindings/document.lm2#L39502)
+- [`document\hdf5\H5Tset_sign`](../../docs/core_catalog/bindings/document.lm2#L46730)
 
   H5Tset_sign() устанавливает свойство знака для integer type: \sign_prop
 
@@ -326,7 +326,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tset_sign`](../../docs/core_catalog/bindings/document.lm2#L39502):**
+  **Форма вызова [`H5Tset_sign`](../../docs/core_catalog/bindings/document.lm2#L46730):**
 
   ```lm2
   document\hdf5\hdf5\H5Tset_sign(input_type_id input_sign)
@@ -338,7 +338,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7f98079849508380).
 
-- [`document\hdf5\H5Tset_size`](../../docs/core_catalog/bindings/document.lm2#L48244)
+- [`document\hdf5\H5Tset_size`](../../docs/core_catalog/bindings/document.lm2#L55479)
 
   H5Tset_size() устанавливает общий размер `size` в byte для datatype.
 
@@ -348,7 +348,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tset_size`](../../docs/core_catalog/bindings/document.lm2#L48244):**
+  **Форма вызова [`H5Tset_size`](../../docs/core_catalog/bindings/document.lm2#L55479):**
 
   ```lm2
   document\hdf5\hdf5\H5Tset_size(input_type_id input_size)
@@ -360,7 +360,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_64f4825519d26d70).
 
-- [`document\hdf5\H5Tset_strpad`](../../docs/core_catalog/bindings/document.lm2#L39517)
+- [`document\hdf5\H5Tset_strpad`](../../docs/core_catalog/bindings/document.lm2#L46745)
 
   H5Tset_strpad() определяет type заполнения, используемый для строкового datatype.
 
@@ -370,7 +370,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tset_strpad`](../../docs/core_catalog/bindings/document.lm2#L39517):**
+  **Форма вызова [`H5Tset_strpad`](../../docs/core_catalog/bindings/document.lm2#L46745):**
 
   ```lm2
   document\hdf5\hdf5\H5Tset_strpad(input_type_id input_strpad)
@@ -382,7 +382,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9c768ec7712a6fbb).
 
-- [`document\hdf5\H5Tset_tag`](../../docs/core_catalog/bindings/document.lm2#L41823)
+- [`document\hdf5\H5Tset_tag`](../../docs/core_catalog/bindings/document.lm2#L47554)
 
   H5Tset_tag() помечает непрозрачный datatype `type` описательным идентификатором ASCII, `tag.`.
 
@@ -392,7 +392,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tset_tag`](../../docs/core_catalog/bindings/document.lm2#L41823):**
+  **Форма вызова [`H5Tset_tag`](../../docs/core_catalog/bindings/document.lm2#L47554):**
 
   ```lm2
   document\hdf5\hdf5\H5Tset_tag(input_type input_tag)
@@ -417,13 +417,13 @@
 | `name`, `ndims`, `dim`, `member_id`, `parent_id`, `value` | Размерности array-типа, номер/имя поля compound либо имя и значение enum. Два type IDs задают сравниваемые типы. |
 | `src_id`, `dst_id`, `pers`, `func`, `nelmts`, `buf`, `background`, `pcdata` | Исходный/целевой тип преобразования, число элементов и изменяемый буфер. Background предоставляет дополнительную память; func/pcdata задают зарегистрированный конвертер и его состояние. |
 
-- [`document\hdf5\H5Tarray_create1`](../../docs/core_catalog/bindings/document.lm2#L45354)
+- [`document\hdf5\H5Tarray_create1`](../../docs/core_catalog/bindings/document.lm2#L52050)
 
   H5Tarray_create1() создает новый object datatype array.\n\n base_id — это datatype каждого элемента array, т. е. числа в каждой позиции array.
 
   **Результат:** \hid_t{datatype array}
 
-  **Форма вызова [`H5Tarray_create1`](../../docs/core_catalog/bindings/document.lm2#L45354):**
+  **Форма вызова [`H5Tarray_create1`](../../docs/core_catalog/bindings/document.lm2#L52050):**
 
   ```lm2
   document\hdf5\hdf5\H5Tarray_create1(input_base_id input_ndims input_dim input_perm)
@@ -435,13 +435,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e6ce748c51d49c5d).
 
-- [`document\hdf5\H5Tarray_create2`](../../docs/core_catalog/bindings/document.lm2#L49080)
+- [`document\hdf5\H5Tarray_create2`](../../docs/core_catalog/bindings/document.lm2#L56338)
 
   H5Tarray_create2() создает новый object datatype array.\n\n base_id — это datatype каждого элемента array, т. е. числа в каждой позиции array.
 
   **Результат:** \hid_t{datatype array}
 
-  **Форма вызова [`H5Tarray_create2`](../../docs/core_catalog/bindings/document.lm2#L49080):**
+  **Форма вызова [`H5Tarray_create2`](../../docs/core_catalog/bindings/document.lm2#L56338):**
 
   ```lm2
   document\hdf5\hdf5\H5Tarray_create2(input_base_id input_ndims input_dim)
@@ -453,7 +453,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a77ce635069ed867).
 
-- [`document\hdf5\H5Tclose`](../../docs/core_catalog/bindings/document.lm2#L37878)
+- [`document\hdf5\H5Tclose`](../../docs/core_catalog/bindings/document.lm2#L43129)
 
   ------------------------------------------------------------------------- function: H5Tclose
 
@@ -461,7 +461,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tclose`](../../docs/core_catalog/bindings/document.lm2#L37878):**
+  **Форма вызова [`H5Tclose`](../../docs/core_catalog/bindings/document.lm2#L43129):**
 
   ```lm2
   document\hdf5\hdf5\H5Tclose(input_type_id)
@@ -473,7 +473,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f4001680d6069497).
 
-- [`document\hdf5\H5Tclose_async`](../../docs/core_catalog/bindings/document.lm2#L51129)
+- [`document\hdf5\H5Tclose_async`](../../docs/core_catalog/bindings/document.lm2#L45014)
 
   ------------------------------------------------------------------------- function: H5Tclose_async
 
@@ -481,7 +481,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tclose_async`](../../docs/core_catalog/bindings/document.lm2#L51129):**
+  **Форма вызова [`H5Tclose_async`](../../docs/core_catalog/bindings/document.lm2#L45014):**
 
   ```lm2
   document\hdf5\hdf5\H5Tclose_async(input_app_file input_app_func input_app_line input_type_id input_es_id)
@@ -493,7 +493,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_508b77be9f08a5ca).
 
-- [`document\hdf5\H5Tcommit1`](../../docs/core_catalog/bindings/document.lm2#L44027)
+- [`document\hdf5\H5Tcommit1`](../../docs/core_catalog/bindings/document.lm2#L49390)
 
   H5Tcommit1() фиксирует временный datatype (не immutable) в файл, превращая его в именованный datatype.
 
@@ -503,7 +503,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tcommit1`](../../docs/core_catalog/bindings/document.lm2#L44027):**
+  **Форма вызова [`H5Tcommit1`](../../docs/core_catalog/bindings/document.lm2#L49390):**
 
   ```lm2
   document\hdf5\hdf5\H5Tcommit1(input_loc_id input_name input_type_id)
@@ -515,7 +515,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_144b479d3b59a469).
 
-- [`document\hdf5\H5Tcommit2`](../../docs/core_catalog/bindings/document.lm2#L42575)
+- [`document\hdf5\H5Tcommit2`](../../docs/core_catalog/bindings/document.lm2#L49676)
 
   H5Tcommit2() сохраняет временный datatype как immutable зафиксированный datatype в файле. datatype, указанный `dtype_id`, фиксируется в файле с именем name в расположении, указанном `loc_id`, и со списками свойств создания и доступа к datatype `tcpl_id` и `tapl_id` соответственно.
 
@@ -525,7 +525,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tcommit2`](../../docs/core_catalog/bindings/document.lm2#L42575):**
+  **Форма вызова [`H5Tcommit2`](../../docs/core_catalog/bindings/document.lm2#L49676):**
 
   ```lm2
   document\hdf5\hdf5\H5Tcommit2(input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id)
@@ -537,7 +537,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b3bf0e8f7a02355b).
 
-- [`document\hdf5\H5Tcommit_anon`](../../docs/core_catalog/bindings/document.lm2#L37060)
+- [`document\hdf5\H5Tcommit_anon`](../../docs/core_catalog/bindings/document.lm2#L42305)
 
   H5Tcommit_anon() явно включает списки свойств, что обеспечивает больший контроль над процессом создания и свойствами нового именованного datatype. H5Tcommit() всегда использует свойства по умолчанию. H5Tcommit_anon() не предоставляет имя нового именованного datatype и не связывает его с файловой structure HDF5; эти действия должны выполняться отдельно посредством вызова H5Olink(), который обеспечивает больший контроль над связыванием.
 
@@ -545,7 +545,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tcommit_anon`](../../docs/core_catalog/bindings/document.lm2#L37060):**
+  **Форма вызова [`H5Tcommit_anon`](../../docs/core_catalog/bindings/document.lm2#L42305):**
 
   ```lm2
   document\hdf5\hdf5\H5Tcommit_anon(input_loc_id input_type_id input_tcpl_id input_tapl_id)
@@ -557,7 +557,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5662eefbfbafdf04).
 
-- [`document\hdf5\H5Tcommit_async`](../../docs/core_catalog/bindings/document.lm2#L50727)
+- [`document\hdf5\H5Tcommit_async`](../../docs/core_catalog/bindings/document.lm2#L44344)
 
   ------------------------------------------------------------------------- function: H5Tcommit_async
 
@@ -565,7 +565,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tcommit_async`](../../docs/core_catalog/bindings/document.lm2#L50727):**
+  **Форма вызова [`H5Tcommit_async`](../../docs/core_catalog/bindings/document.lm2#L44344):**
 
   ```lm2
   document\hdf5\hdf5\H5Tcommit_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_es_id)
@@ -577,7 +577,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_022f5538c7d4ba7e).
 
-- [`document\hdf5\H5Tcommitted`](../../docs/core_catalog/bindings/document.lm2#L37921)
+- [`document\hdf5\H5Tcommitted`](../../docs/core_catalog/bindings/document.lm2#L43172)
 
   Добавлен 1.8.0 Фортран API.
 
@@ -585,7 +585,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tcommitted`](../../docs/core_catalog/bindings/document.lm2#L37921):**
+  **Форма вызова [`H5Tcommitted`](../../docs/core_catalog/bindings/document.lm2#L43172):**
 
   ```lm2
   document\hdf5\hdf5\H5Tcommitted(input_type_id)
@@ -597,7 +597,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_484bdc346bc87c05).
 
-- [`document\hdf5\H5Tconvert`](../../docs/core_catalog/bindings/document.lm2#L40907)
+- [`document\hdf5\H5Tconvert`](../../docs/core_catalog/bindings/document.lm2#L51526)
 
   --------------------------------------------------------- H5Tconvert() преобразует элементы `nelmts` из исходного datatype, указанного `src_id`, в целевой datatype `dst_id.`. Исходные элементы упаковываются в `buf`, а при возврате целевые элементы будут упакованы в `buf.`. То есть преобразование выполняется в место.
 
@@ -607,7 +607,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tconvert`](../../docs/core_catalog/bindings/document.lm2#L40907):**
+  **Форма вызова [`H5Tconvert`](../../docs/core_catalog/bindings/document.lm2#L51526):**
 
   ```lm2
   document\hdf5\hdf5\H5Tconvert(input_src_id input_dst_id input_nelmts input_buf input_background input_plist_id)
@@ -619,7 +619,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5aab4e8865f5d8fc).
 
-- [`document\hdf5\H5Tcopy`](../../docs/core_catalog/bindings/document.lm2#L37769)
+- [`document\hdf5\H5Tcopy`](../../docs/core_catalog/bindings/document.lm2#L43020)
 
   ------------------------------------------------------------------------- function: H5Tcopy
 
@@ -631,7 +631,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tcopy`](../../docs/core_catalog/bindings/document.lm2#L37769):**
+  **Форма вызова [`H5Tcopy`](../../docs/core_catalog/bindings/document.lm2#L43020):**
 
   ```lm2
   document\hdf5\hdf5\H5Tcopy(input_type_id)
@@ -643,7 +643,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_472001ced27346b9).
 
-- [`document\hdf5\H5Tcreate`](../../docs/core_catalog/bindings/document.lm2#L38464)
+- [`document\hdf5\H5Tcreate`](../../docs/core_catalog/bindings/document.lm2#L43512)
 
   H5Tcreate() создает новый datatype указанного class с указанным количеством byte. Эта function используется только со следующими class datatype: - #H5T_COMPOUND - #H5T_OPAQUE - #H5T_ENUM - #H5T_STRING
 
@@ -660,7 +660,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tcreate`](../../docs/core_catalog/bindings/document.lm2#L38464):**
+  **Форма вызова [`H5Tcreate`](../../docs/core_catalog/bindings/document.lm2#L43512):**
 
   ```lm2
   document\hdf5\hdf5\H5Tcreate(input_type input_size)
@@ -672,7 +672,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e448afc3841faee2).
 
-- [`document\hdf5\H5Tenum_create`](../../docs/core_catalog/bindings/document.lm2#L36369)
+- [`document\hdf5\H5Tenum_create`](../../docs/core_catalog/bindings/document.lm2#L41611)
 
   H5Tenum_create() создает новый datatype перечисления на основе указанного базового datatype dtype_id, который должен быть integer datatype.
 
@@ -684,7 +684,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tenum_create`](../../docs/core_catalog/bindings/document.lm2#L36369):**
+  **Форма вызова [`H5Tenum_create`](../../docs/core_catalog/bindings/document.lm2#L41611):**
 
   ```lm2
   document\hdf5\hdf5\H5Tenum_create(input_base_id)
@@ -696,7 +696,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9bc7c4fba3113347).
 
-- [`document\hdf5\H5Tenum_insert`](../../docs/core_catalog/bindings/document.lm2#L43684)
+- [`document\hdf5\H5Tenum_insert`](../../docs/core_catalog/bindings/document.lm2#L49231)
 
   H5Tenum_insert() вставляет новый элемент datatype перечисления в datatype перечисления.
 
@@ -708,7 +708,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tenum_insert`](../../docs/core_catalog/bindings/document.lm2#L43684):**
+  **Форма вызова [`H5Tenum_insert`](../../docs/core_catalog/bindings/document.lm2#L49231):**
 
   ```lm2
   document\hdf5\hdf5\H5Tenum_insert(input_type input_name input_value)
@@ -720,14 +720,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2a28f77d5b4e27a5).
 
-- [`document\hdf5\H5Tfind`](../../docs/core_catalog/bindings/document.lm2#L40881)
+- [`document\hdf5\H5Tfind`](../../docs/core_catalog/bindings/document.lm2#L51500)
 
   H5Tfind() находит function преобразования, которая может обрабатывать преобразование type `src_id` в type `dst_id.`. argument `pcdata` — это pointer на pointer на данные преобразования type, который был создан и инициализирован function мягкого преобразования type этого пути, когда function преобразования была установлена на пути.
 
   **Результат:** Возвращает pointer на подходящую function преобразования в случае успеха.
   В противном случае возвращается NULL.
 
-  **Форма вызова [`H5Tfind`](../../docs/core_catalog/bindings/document.lm2#L40881):**
+  **Форма вызова [`H5Tfind`](../../docs/core_catalog/bindings/document.lm2#L51500):**
 
   ```lm2
   document\hdf5\hdf5\H5Tfind(input_src_id input_dst_id input_pcdata)
@@ -739,7 +739,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ef2f61dd6a89bff7).
 
-- [`document\hdf5\H5Tinsert`](../../docs/core_catalog/bindings/document.lm2#L44950)
+- [`document\hdf5\H5Tinsert`](../../docs/core_catalog/bindings/document.lm2#L50577)
 
   H5Tinsert() добавляет еще один элемент к составному datatype, указанному type_id.
 
@@ -753,7 +753,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tinsert`](../../docs/core_catalog/bindings/document.lm2#L44950):**
+  **Форма вызова [`H5Tinsert`](../../docs/core_catalog/bindings/document.lm2#L50577):**
 
   ```lm2
   document\hdf5\hdf5\H5Tinsert(input_parent_id input_name input_offset input_member_id)
@@ -765,7 +765,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1904eaf9327c1d2f).
 
-- [`document\hdf5\H5Tlock`](../../docs/core_catalog/bindings/document.lm2#L37894)
+- [`document\hdf5\H5Tlock`](../../docs/core_catalog/bindings/document.lm2#L43145)
 
   ------------------------------------------------------------------------- function: H5Tlock
 
@@ -773,7 +773,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tlock`](../../docs/core_catalog/bindings/document.lm2#L37894):**
+  **Форма вызова [`H5Tlock`](../../docs/core_catalog/bindings/document.lm2#L43145):**
 
   ```lm2
   document\hdf5\hdf5\H5Tlock(input_type_id)
@@ -785,7 +785,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3b24512258d1a5d4).
 
-- [`document\hdf5\H5Topen1`](../../docs/core_catalog/bindings/document.lm2#L41628)
+- [`document\hdf5\H5Topen1`](../../docs/core_catalog/bindings/document.lm2#L47357)
 
   H5Topen1() открывает именованный datatype в месте, указанном loc_id, и возвращает идентификатор datatype. `loc_id` может быть идентификатором файла или группы. Идентификатор в конечном итоге должен быть закрыт путем вызова H5Tclose() для освобождения ресурсов.
 
@@ -797,7 +797,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Topen1`](../../docs/core_catalog/bindings/document.lm2#L41628):**
+  **Форма вызова [`H5Topen1`](../../docs/core_catalog/bindings/document.lm2#L47357):**
 
   ```lm2
   document\hdf5\hdf5\H5Topen1(input_loc_id input_name)
@@ -809,7 +809,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_24e3dd1234dd282d).
 
-- [`document\hdf5\H5Topen2`](../../docs/core_catalog/bindings/document.lm2#L44011)
+- [`document\hdf5\H5Topen2`](../../docs/core_catalog/bindings/document.lm2#L49374)
 
   ---------------------------------------------------------- H5Topen2() открывает зафиксированный datatype в месте, указанном `loc_id`, и возвращает идентификатор datatype. \p loc_id — это идентификатор файла или группы. Идентификатор в конечном итоге должен быть закрыт путем вызова H5Tclose() для освобождения ресурсов.
 
@@ -821,7 +821,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Topen2`](../../docs/core_catalog/bindings/document.lm2#L44011):**
+  **Форма вызова [`H5Topen2`](../../docs/core_catalog/bindings/document.lm2#L49374):**
 
   ```lm2
   document\hdf5\hdf5\H5Topen2(input_loc_id input_name input_tapl_id)
@@ -833,7 +833,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d15abcf0ce33dd57).
 
-- [`document\hdf5\H5Topen_async`](../../docs/core_catalog/bindings/document.lm2#L49916)
+- [`document\hdf5\H5Topen_async`](../../docs/core_catalog/bindings/document.lm2#L44572)
 
   ------------------------------------------------------------------------- function: H5Topen_async
 
@@ -843,7 +843,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Topen_async`](../../docs/core_catalog/bindings/document.lm2#L49916):**
+  **Форма вызова [`H5Topen_async`](../../docs/core_catalog/bindings/document.lm2#L44572):**
 
   ```lm2
   document\hdf5\hdf5\H5Topen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_tapl_id input_es_id)
@@ -855,7 +855,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_63cd2072268c256e).
 
-- [`document\hdf5\H5Tpack`](../../docs/core_catalog/bindings/document.lm2#L37902)
+- [`document\hdf5\H5Tpack`](../../docs/core_catalog/bindings/document.lm2#L43153)
 
   ------------------------------------------------------------------------- function: H5Tpack
 
@@ -863,7 +863,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tpack`](../../docs/core_catalog/bindings/document.lm2#L37902):**
+  **Форма вызова [`H5Tpack`](../../docs/core_catalog/bindings/document.lm2#L43153):**
 
   ```lm2
   document\hdf5\hdf5\H5Tpack(input_type_id)
@@ -875,7 +875,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f0b4ffc4b1f51a1f).
 
-- [`document\hdf5\H5Tregister`](../../docs/core_catalog/bindings/document.lm2#L38489)
+- [`document\hdf5\H5Tregister`](../../docs/core_catalog/bindings/document.lm2#L43537)
 
   H5Tregister() регистрирует function жесткого или мягкого преобразования для пути преобразования datatype. parameter `pers` указывает, является ли function преобразования жесткой (#H5T_PERS_HARD) или мягкой (#H5T_PERS_SOFT). Пользовательские function, использующие приведение compiler, обозначаются как \Emph{hard}; другие определяемые пользователем function преобразования, зарегистрированные в библиотеке HDF5 (с помощью H5Tregister() ), обозначаются как \Emph{soft}. Библиотека HDF5 также имеет собственные function аппаратного и программного преобразования.
 
@@ -885,7 +885,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tregister`](../../docs/core_catalog/bindings/document.lm2#L38489):**
+  **Форма вызова [`H5Tregister`](../../docs/core_catalog/bindings/document.lm2#L43537):**
 
   ```lm2
   document\hdf5\hdf5\H5Tregister(input_pers input_name input_src_id input_dst_id input_func)
@@ -897,7 +897,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b068f060dfbf4898).
 
-- [`document\hdf5\H5Tunregister`](../../docs/core_catalog/bindings/document.lm2#L38503)
+- [`document\hdf5\H5Tunregister`](../../docs/core_catalog/bindings/document.lm2#L43551)
 
   H5Tunregister() удаляет критерии соответствия function преобразования, такие как мягкое или жесткое преобразование, type источника и назначения, а также function преобразования.
 
@@ -909,7 +909,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tunregister`](../../docs/core_catalog/bindings/document.lm2#L38503):**
+  **Форма вызова [`H5Tunregister`](../../docs/core_catalog/bindings/document.lm2#L43551):**
 
   ```lm2
   document\hdf5\hdf5\H5Tunregister(input_pers input_name input_src_id input_dst_id input_func)
@@ -921,7 +921,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f418269c2e6bc7cc).
 
-- [`document\hdf5\H5Tvlen_create`](../../docs/core_catalog/bindings/document.lm2#L36377)
+- [`document\hdf5\H5Tvlen_create`](../../docs/core_catalog/bindings/document.lm2#L41619)
 
   ------------------------------------------------------------------------- function: H5Tvlen_create
 
@@ -930,7 +930,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tvlen_create`](../../docs/core_catalog/bindings/document.lm2#L36377):**
+  **Форма вызова [`H5Tvlen_create`](../../docs/core_catalog/bindings/document.lm2#L41619):**
 
   ```lm2
   document\hdf5\hdf5\H5Tvlen_create(input_base_id)
@@ -954,7 +954,7 @@
 | `size`, `spos`, `epos`, `esize`, `mpos`, `msize` | Размер, точность и размещение полей типа: позиции/размеры знака, экспоненты и мантиссы, порядок байтов и параметры строк. Get читает параметр типа, set меняет его. |
 | `membno`, `name`, `value`, `dims`, `type1_id`, `type2_id` | Размерности array-типа, номер/имя поля compound либо имя и значение enum. Два type IDs задают сравниваемые типы. |
 
-- [`document\hdf5\H5Tcompiler_conv`](../../docs/core_catalog/bindings/document.lm2#L37619)
+- [`document\hdf5\H5Tcompiler_conv`](../../docs/core_catalog/bindings/document.lm2#L42868)
 
   ------------------------------------------------------------------------- function: H5Tcompiler_conv
 
@@ -964,7 +964,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tcompiler_conv`](../../docs/core_catalog/bindings/document.lm2#L37619):**
+  **Форма вызова [`H5Tcompiler_conv`](../../docs/core_catalog/bindings/document.lm2#L42868):**
 
   ```lm2
   document\hdf5\hdf5\H5Tcompiler_conv(input_src_id input_dst_id)
@@ -976,7 +976,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4f03f74fe27735cf).
 
-- [`document\hdf5\H5Tcomplex_create`](../../docs/core_catalog/bindings/document.lm2#L36389)
+- [`document\hdf5\H5Tcomplex_create`](../../docs/core_catalog/bindings/document.lm2#L41632)
 
   ------------------------------------------------------------------------- function: H5Tcomplex_create
 
@@ -985,7 +985,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tcomplex_create`](../../docs/core_catalog/bindings/document.lm2#L36389):**
+  **Форма вызова [`H5Tcomplex_create`](../../docs/core_catalog/bindings/document.lm2#L41632):**
 
   ```lm2
   document\hdf5\hdf5\H5Tcomplex_create(input_base_type_id)
@@ -997,7 +997,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_35547b0743645c3b).
 
-- [`document\hdf5\H5Tdecode1`](../../docs/core_catalog/bindings/document.lm2#L38202)
+- [`document\hdf5\H5Tdecode1`](../../docs/core_catalog/bindings/document.lm2#L41482)
 
   H5Tdecode1() Учитывая описание object datatype в двоичном виде в buffer, H5Tdecode() реконструирует object datatype HDF5 и возвращает для него новый handle object. Бинарное описание object кодируется с помощью H5Tencode(). Пользователь несет ответственность за передачу правильного buffer.
 
@@ -1009,7 +1009,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tdecode1`](../../docs/core_catalog/bindings/document.lm2#L38202):**
+  **Форма вызова [`H5Tdecode1`](../../docs/core_catalog/bindings/document.lm2#L41482):**
 
   ```lm2
   document\hdf5\hdf5\H5Tdecode1(input_buf)
@@ -1021,7 +1021,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8e31ee69049adc3f).
 
-- [`document\hdf5\H5Tdecode2`](../../docs/core_catalog/bindings/document.lm2#L51445)
+- [`document\hdf5\H5Tdecode2`](../../docs/core_catalog/bindings/document.lm2#L45795)
 
   H5Tdecode2() Учитывая описание object datatype в двоичном виде в buffer, H5Tdecode2() реконструирует object datatype HDF5 и возвращает для него новый handle object. Бинарное описание object кодируется с помощью H5Tencode(). Пользователь несет ответственность за передачу правильного buffer.
 
@@ -1033,7 +1033,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tdecode2`](../../docs/core_catalog/bindings/document.lm2#L51445):**
+  **Форма вызова [`H5Tdecode2`](../../docs/core_catalog/bindings/document.lm2#L45795):**
 
   ```lm2
   document\hdf5\hdf5\H5Tdecode2(input_buf input_buf_size)
@@ -1045,7 +1045,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_48c6cf05e3aa95a9).
 
-- [`document\hdf5\H5Tdetect_class`](../../docs/core_catalog/bindings/document.lm2#L39357)
+- [`document\hdf5\H5Tdetect_class`](../../docs/core_catalog/bindings/document.lm2#L46585)
 
   H5Tdetect_class() определяет, содержит ли datatype, указанный в type_id, какие-либо datatype class datatype, указанного в `dtype_class.`.
 
@@ -1055,7 +1055,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tdetect_class`](../../docs/core_catalog/bindings/document.lm2#L39357):**
+  **Форма вызова [`H5Tdetect_class`](../../docs/core_catalog/bindings/document.lm2#L46585):**
 
   ```lm2
   document\hdf5\hdf5\H5Tdetect_class(input_type_id input_cls)
@@ -1067,7 +1067,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9c93efa6b341fa86).
 
-- [`document\hdf5\H5Tencode`](../../docs/core_catalog/bindings/document.lm2#L45435)
+- [`document\hdf5\H5Tencode`](../../docs/core_catalog/bindings/document.lm2#L53275)
 
   H5Tencode() Учитывая идентификатор datatype, H5Tencode() преобразует описание datatype в двоичную форму в buffer. Используя эту двоичную форму в buffer, object datatype можно восстановить с помощью H5Tdecode(), чтобы вернуть новый handle object (`hid_t`) для этого datatype.
 
@@ -1079,7 +1079,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tencode`](../../docs/core_catalog/bindings/document.lm2#L45435):**
+  **Форма вызова [`H5Tencode`](../../docs/core_catalog/bindings/document.lm2#L53275):**
 
   ```lm2
   document\hdf5\hdf5\H5Tencode(input_obj_id input_buf input_nalloc)
@@ -1091,13 +1091,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_358340569b5b59ae).
 
-- [`document\hdf5\H5Tenum_nameof`](../../docs/core_catalog/bindings/document.lm2#L45170)
+- [`document\hdf5\H5Tenum_nameof`](../../docs/core_catalog/bindings/document.lm2#L50845)
 
   H5Tenum_nameof() находит имя символа, соответствующее указанному `value` datatype перечисления `type.`.
 
   **Результат:** Возвращает неотрицательное значение в случае успеха. В противном случае возвращает отрицательное значение
 
-  **Форма вызова [`H5Tenum_nameof`](../../docs/core_catalog/bindings/document.lm2#L45170):**
+  **Форма вызова [`H5Tenum_nameof`](../../docs/core_catalog/bindings/document.lm2#L50845):**
 
   ```lm2
   document\hdf5\hdf5\H5Tenum_nameof(input_type input_value input_name input_size)
@@ -1109,13 +1109,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_092b29263296fde0).
 
-- [`document\hdf5\H5Tenum_valueof`](../../docs/core_catalog/bindings/document.lm2#L44704)
+- [`document\hdf5\H5Tenum_valueof`](../../docs/core_catalog/bindings/document.lm2#L50077)
 
   H5Tenum_valueof() находит значение, соответствующее указанному имени datatype перечисления `dtype_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Tenum_valueof`](../../docs/core_catalog/bindings/document.lm2#L44704):**
+  **Форма вызова [`H5Tenum_valueof`](../../docs/core_catalog/bindings/document.lm2#L50077):**
 
   ```lm2
   document\hdf5\hdf5\H5Tenum_valueof(input_type input_name input_value)
@@ -1127,7 +1127,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3a391dfc89a81932).
 
-- [`document\hdf5\H5Tequal`](../../docs/core_catalog/bindings/document.lm2#L37755)
+- [`document\hdf5\H5Tequal`](../../docs/core_catalog/bindings/document.lm2#L43006)
 
   ------------------------------------------------------------------------- function: H5Tequal
 
@@ -1137,7 +1137,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tequal`](../../docs/core_catalog/bindings/document.lm2#L37755):**
+  **Форма вызова [`H5Tequal`](../../docs/core_catalog/bindings/document.lm2#L43006):**
 
   ```lm2
   document\hdf5\hdf5\H5Tequal(input_type1_id input_type2_id)
@@ -1149,7 +1149,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4a13052c6caa1711).
 
-- [`document\hdf5\H5Tflush`](../../docs/core_catalog/bindings/document.lm2#L37886)
+- [`document\hdf5\H5Tflush`](../../docs/core_catalog/bindings/document.lm2#L43137)
 
   type_id для немедленного сброса на диск без удаления данных из cache.
 
@@ -1159,7 +1159,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tflush`](../../docs/core_catalog/bindings/document.lm2#L37886):**
+  **Форма вызова [`H5Tflush`](../../docs/core_catalog/bindings/document.lm2#L43137):**
 
   ```lm2
   document\hdf5\hdf5\H5Tflush(input_type_id)
@@ -1171,13 +1171,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c20a3a088079b14d).
 
-- [`document\hdf5\H5Tget_array_dims1`](../../docs/core_catalog/bindings/document.lm2#L41294)
+- [`document\hdf5\H5Tget_array_dims1`](../../docs/core_catalog/bindings/document.lm2#L51877)
 
   H5Tget_array_dims1() возвращает размеры измерений и перестановки измерений указанного object datatype array.
 
   **Результат:** Возвращает неотрицательное число измерений type array в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Tget_array_dims1`](../../docs/core_catalog/bindings/document.lm2#L41294):**
+  **Форма вызова [`H5Tget_array_dims1`](../../docs/core_catalog/bindings/document.lm2#L51877):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_array_dims1(input_type_id input_dims input_perm)
@@ -1189,13 +1189,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cb4dacd1105d9076).
 
-- [`document\hdf5\H5Tget_array_dims2`](../../docs/core_catalog/bindings/document.lm2#L41255)
+- [`document\hdf5\H5Tget_array_dims2`](../../docs/core_catalog/bindings/document.lm2#L51804)
 
   H5Tget_array_dims2() возвращает размеры указанного object datatype array в array `dims.`.
 
   **Результат:** Возвращает неотрицательное число измерений type array в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Tget_array_dims2`](../../docs/core_catalog/bindings/document.lm2#L41255):**
+  **Форма вызова [`H5Tget_array_dims2`](../../docs/core_catalog/bindings/document.lm2#L51804):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_array_dims2(input_type_id input_dims)
@@ -1207,7 +1207,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5c0ae1644858d651).
 
-- [`document\hdf5\H5Tget_array_ndims`](../../docs/core_catalog/bindings/document.lm2#L37942)
+- [`document\hdf5\H5Tget_array_ndims`](../../docs/core_catalog/bindings/document.lm2#L43193)
 
   ------------------------------------------------------------------------- function: H5Tget_array_ndims
 
@@ -1216,7 +1216,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_array_ndims`](../../docs/core_catalog/bindings/document.lm2#L37942):**
+  **Форма вызова [`H5Tget_array_ndims`](../../docs/core_catalog/bindings/document.lm2#L43193):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_array_ndims(input_type_id)
@@ -1228,7 +1228,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bc115e02a1c53842).
 
-- [`document\hdf5\H5Tget_class`](../../docs/core_catalog/bindings/document.lm2#L37790)
+- [`document\hdf5\H5Tget_class`](../../docs/core_catalog/bindings/document.lm2#L43041)
 
   это H5T_class_t_snip
 
@@ -1238,7 +1238,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_class`](../../docs/core_catalog/bindings/document.lm2#L37790):**
+  **Форма вызова [`H5Tget_class`](../../docs/core_catalog/bindings/document.lm2#L43041):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_class(input_type_id)
@@ -1250,7 +1250,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3b6feeda551dfd02).
 
-- [`document\hdf5\H5Tget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L37778)
+- [`document\hdf5\H5Tget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L43029)
 
   ------------------------------------------------------------------------- function: H5Tget_create_plist
 
@@ -1260,7 +1260,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L37778):**
+  **Форма вызова [`H5Tget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L43029):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_create_plist(input_type_id)
@@ -1272,7 +1272,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_edbce227a796797a).
 
-- [`document\hdf5\H5Tget_cset`](../../docs/core_catalog/bindings/document.lm2#L37802)
+- [`document\hdf5\H5Tget_cset`](../../docs/core_catalog/bindings/document.lm2#L43053)
 
   ------------------------------------------------------------------------- function: H5Tget_cset
 
@@ -1282,7 +1282,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_cset`](../../docs/core_catalog/bindings/document.lm2#L37802):**
+  **Форма вызова [`H5Tget_cset`](../../docs/core_catalog/bindings/document.lm2#L43053):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_cset(input_type_id)
@@ -1294,7 +1294,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_10146c137cd71b0c).
 
-- [`document\hdf5\H5Tget_ebias`](../../docs/core_catalog/bindings/document.lm2#L37969)
+- [`document\hdf5\H5Tget_ebias`](../../docs/core_catalog/bindings/document.lm2#L43220)
 
   ------------------------------------------------------------------------- function: H5Tget_ebias
 
@@ -1304,7 +1304,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_ebias`](../../docs/core_catalog/bindings/document.lm2#L37969):**
+  **Форма вызова [`H5Tget_ebias`](../../docs/core_catalog/bindings/document.lm2#L43220):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_ebias(input_type_id)
@@ -1316,13 +1316,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_85efabddef1e9438).
 
-- [`document\hdf5\H5Tget_fields`](../../docs/core_catalog/bindings/document.lm2#L47742)
+- [`document\hdf5\H5Tget_fields`](../../docs/core_catalog/bindings/document.lm2#L54838)
 
   H5Tget_fields() извлекает информацию о местоположении различных битовых field datatype с плавающей запятой. Позиции field представляют собой позиции bit в значимой области datatype. bit нумеруются, начиная с нулевого младшего bit. Любой (или даже все) argument может быть null pointer.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Tget_fields`](../../docs/core_catalog/bindings/document.lm2#L47742):**
+  **Форма вызова [`H5Tget_fields`](../../docs/core_catalog/bindings/document.lm2#L54838):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
@@ -1334,7 +1334,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_25a830f5de3c555a).
 
-- [`document\hdf5\H5Tget_inpad`](../../docs/core_catalog/bindings/document.lm2#L37842)
+- [`document\hdf5\H5Tget_inpad`](../../docs/core_catalog/bindings/document.lm2#L43093)
 
   это H5T_pad_t_snip
 
@@ -1344,7 +1344,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_inpad`](../../docs/core_catalog/bindings/document.lm2#L37842):**
+  **Форма вызова [`H5Tget_inpad`](../../docs/core_catalog/bindings/document.lm2#L43093):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_inpad(input_type_id)
@@ -1356,7 +1356,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5f61c220dbce8d78).
 
-- [`document\hdf5\H5Tget_member_class`](../../docs/core_catalog/bindings/document.lm2#L48945)
+- [`document\hdf5\H5Tget_member_class`](../../docs/core_catalog/bindings/document.lm2#L56180)
 
   Учитывая составной datatype, `dtype_id`, H5Tget_member_class()  возвращает class datatype элемента, указанного `member_no.`.
 
@@ -1368,7 +1368,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_member_class`](../../docs/core_catalog/bindings/document.lm2#L48945):**
+  **Форма вызова [`H5Tget_member_class`](../../docs/core_catalog/bindings/document.lm2#L56180):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_member_class(input_type_id input_membno)
@@ -1380,7 +1380,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a04afbc51d55cdff).
 
-- [`document\hdf5\H5Tget_member_index`](../../docs/core_catalog/bindings/document.lm2#L41809)
+- [`document\hdf5\H5Tget_member_index`](../../docs/core_catalog/bindings/document.lm2#L47540)
 
   H5Tget_member_index() извлекает index field составного datatype или элемента datatype перечисления.
 
@@ -1391,7 +1391,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_member_index`](../../docs/core_catalog/bindings/document.lm2#L41809):**
+  **Форма вызова [`H5Tget_member_index`](../../docs/core_catalog/bindings/document.lm2#L47540):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_member_index(input_type_id input_name)
@@ -1403,7 +1403,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9bf51447be4ce741).
 
-- [`document\hdf5\H5Tget_member_name`](../../docs/core_catalog/bindings/document.lm2#L48961)
+- [`document\hdf5\H5Tget_member_name`](../../docs/core_catalog/bindings/document.lm2#L56196)
 
   H5Tget_member_name() извлекает имя field составного datatype или элемента datatype перечисления.
 
@@ -1415,7 +1415,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_member_name`](../../docs/core_catalog/bindings/document.lm2#L48961):**
+  **Форма вызова [`H5Tget_member_name`](../../docs/core_catalog/bindings/document.lm2#L56196):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_member_name(input_type_id input_membno)
@@ -1427,7 +1427,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7935e1bc00c68861).
 
-- [`document\hdf5\H5Tget_member_offset`](../../docs/core_catalog/bindings/document.lm2#L48977)
+- [`document\hdf5\H5Tget_member_offset`](../../docs/core_catalog/bindings/document.lm2#L56212)
 
   H5Tget_member_offset() извлекает offset в byte начала field внутри составного datatype относительно начала данных составного datatype.
 
@@ -1439,7 +1439,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_member_offset`](../../docs/core_catalog/bindings/document.lm2#L48977):**
+  **Форма вызова [`H5Tget_member_offset`](../../docs/core_catalog/bindings/document.lm2#L56212):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_member_offset(input_type_id input_membno)
@@ -1451,7 +1451,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bda2dd8fda275ad5).
 
-- [`document\hdf5\H5Tget_member_type`](../../docs/core_catalog/bindings/document.lm2#L48929)
+- [`document\hdf5\H5Tget_member_type`](../../docs/core_catalog/bindings/document.lm2#L56164)
 
   H5Tget_member_type() возвращает datatype указанного элемента. Вызывающий должен вызвать H5Tclose(), чтобы освободить ресурсы, связанные с type.
 
@@ -1463,7 +1463,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_member_type`](../../docs/core_catalog/bindings/document.lm2#L48929):**
+  **Форма вызова [`H5Tget_member_type`](../../docs/core_catalog/bindings/document.lm2#L56164):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_member_type(input_type_id input_membno)
@@ -1475,13 +1475,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2b53131081b34ca8).
 
-- [`document\hdf5\H5Tget_member_value`](../../docs/core_catalog/bindings/document.lm2#L49154)
+- [`document\hdf5\H5Tget_member_value`](../../docs/core_catalog/bindings/document.lm2#L56395)
 
   H5Tget_member_value() возвращает значение member datatype перечисления `member_no.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Tget_member_value`](../../docs/core_catalog/bindings/document.lm2#L49154):**
+  **Форма вызова [`H5Tget_member_value`](../../docs/core_catalog/bindings/document.lm2#L56395):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_member_value(input_type_id input_membno input_value)
@@ -1493,7 +1493,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9075d49807c4f6fd).
 
-- [`document\hdf5\H5Tget_native_type`](../../docs/core_catalog/bindings/document.lm2#L39420)
+- [`document\hdf5\H5Tget_native_type`](../../docs/core_catalog/bindings/document.lm2#L46648)
 
   H5Tget_native_type() возвращает эквивалентный идентификатор собственного datatype для datatype, указанного `type_id.`.
 
@@ -1505,7 +1505,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_native_type`](../../docs/core_catalog/bindings/document.lm2#L39420):**
+  **Форма вызова [`H5Tget_native_type`](../../docs/core_catalog/bindings/document.lm2#L46648):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_native_type(input_type_id input_direction)
@@ -1517,7 +1517,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b01036661505c623).
 
-- [`document\hdf5\H5Tget_nmembers`](../../docs/core_catalog/bindings/document.lm2#L37950)
+- [`document\hdf5\H5Tget_nmembers`](../../docs/core_catalog/bindings/document.lm2#L43201)
 
   ------------------------------------------------------------------------- function: H5Tget_nmembers
 
@@ -1529,7 +1529,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_nmembers`](../../docs/core_catalog/bindings/document.lm2#L37950):**
+  **Форма вызова [`H5Tget_nmembers`](../../docs/core_catalog/bindings/document.lm2#L43201):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_nmembers(input_type_id)
@@ -1541,7 +1541,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b1176765c8b6a925).
 
-- [`document\hdf5\H5Tget_norm`](../../docs/core_catalog/bindings/document.lm2#L37814)
+- [`document\hdf5\H5Tget_norm`](../../docs/core_catalog/bindings/document.lm2#L43065)
 
   ------------------------------------------------------------------------- function: H5Tget_norm
 
@@ -1551,7 +1551,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_norm`](../../docs/core_catalog/bindings/document.lm2#L37814):**
+  **Форма вызова [`H5Tget_norm`](../../docs/core_catalog/bindings/document.lm2#L43065):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_norm(input_type_id)
@@ -1563,7 +1563,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5e85b3995bb4d8af).
 
-- [`document\hdf5\H5Tget_offset`](../../docs/core_catalog/bindings/document.lm2#L37958)
+- [`document\hdf5\H5Tget_offset`](../../docs/core_catalog/bindings/document.lm2#L43209)
 
   ------------------------------------------------------------------------- function: H5Tget_offset
 
@@ -1583,7 +1583,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`H5Tget_offset`](../../docs/core_catalog/bindings/document.lm2#L37958):**
+  **Форма вызова [`H5Tget_offset`](../../docs/core_catalog/bindings/document.lm2#L43209):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_offset(input_type_id)
@@ -1595,7 +1595,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1440fa20857b55e4).
 
-- [`document\hdf5\H5Tget_order`](../../docs/core_catalog/bindings/document.lm2#L37830)
+- [`document\hdf5\H5Tget_order`](../../docs/core_catalog/bindings/document.lm2#L43081)
 
   это H5T_order_t_snip member составного datatype не обязательно должны иметь одинаковый byte order. Если member составного datatype имеют более одного byte order с прямым byte order, с прямым byte order или VAX, H5Tget_order() вернет #H5T_ORDER_MIXED для составного datatype. Однако byte order #H5T_ORDER_NONE будет игнорироваться; например, если один или несколько member составного datatype имеют byte order #H5T_ORDER_NONE, а все остальные member имеют byte order #H5T_ORDER_LE, H5Tget_order() , для составного datatype будет возвращен #H5T_ORDER_LE.
 
@@ -1604,7 +1604,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_order`](../../docs/core_catalog/bindings/document.lm2#L37830):**
+  **Форма вызова [`H5Tget_order`](../../docs/core_catalog/bindings/document.lm2#L43081):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_order(input_type_id)
@@ -1616,13 +1616,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_13854c1dd2f42d39).
 
-- [`document\hdf5\H5Tget_pad`](../../docs/core_catalog/bindings/document.lm2#L46363)
+- [`document\hdf5\H5Tget_pad`](../../docs/core_catalog/bindings/document.lm2#L53205)
 
   H5Tget_pad() извлекает type заполнения для наименьшего и наиболее значимого bit заполнения. Допустимые type заполнения: это H5T_pad_t_snip.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Tget_pad`](../../docs/core_catalog/bindings/document.lm2#L46363):**
+  **Форма вызова [`H5Tget_pad`](../../docs/core_catalog/bindings/document.lm2#L53205):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_pad(input_type_id input_lsb input_msb)
@@ -1634,7 +1634,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_53a9abaa45f079b4).
 
-- [`document\hdf5\H5Tget_precision`](../../docs/core_catalog/bindings/document.lm2#L37977)
+- [`document\hdf5\H5Tget_precision`](../../docs/core_catalog/bindings/document.lm2#L43228)
 
   ------------------------------------------------------------------------- function: H5Tget_precision
 
@@ -1644,7 +1644,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_precision`](../../docs/core_catalog/bindings/document.lm2#L37977):**
+  **Форма вызова [`H5Tget_precision`](../../docs/core_catalog/bindings/document.lm2#L43228):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_precision(input_type_id)
@@ -1656,7 +1656,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d9f6b71d4198459e).
 
-- [`document\hdf5\H5Tget_sign`](../../docs/core_catalog/bindings/document.lm2#L37854)
+- [`document\hdf5\H5Tget_sign`](../../docs/core_catalog/bindings/document.lm2#L43105)
 
   это H5T_sign_t_snip
 
@@ -1665,7 +1665,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_sign`](../../docs/core_catalog/bindings/document.lm2#L37854):**
+  **Форма вызова [`H5Tget_sign`](../../docs/core_catalog/bindings/document.lm2#L43105):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_sign(input_type_id)
@@ -1677,7 +1677,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f3f9ed39c2c1cdee).
 
-- [`document\hdf5\H5Tget_size`](../../docs/core_catalog/bindings/document.lm2#L37989)
+- [`document\hdf5\H5Tget_size`](../../docs/core_catalog/bindings/document.lm2#L43240)
 
   Для atomic datatype, datatype array, составных datatype и других datatype постоянного размера возвращаемое значение — это размер фактического datatype в byte. Для строковых datatype переменной длины возвращаемое значение — это размер pointer на фактическую string или `sizeof`(\c char `*`). Эта function не возвращает размер фактических строковых данных переменной длины. Для datatype последовательности переменной длины (см. H5Tvlen_create()) возвращаемое значение — это размер структуры `hvl_t` или \c. sizeof(`hvl_t`) Структура `hvl_t` содержит pointer на фактические данные и значение размера. Эта function не возвращает размер фактических данных последовательности переменной длины.
 
@@ -1687,7 +1687,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_size`](../../docs/core_catalog/bindings/document.lm2#L37989):**
+  **Форма вызова [`H5Tget_size`](../../docs/core_catalog/bindings/document.lm2#L43240):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_size(input_type_id)
@@ -1699,7 +1699,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_95c876bbc59e84bd).
 
-- [`document\hdf5\H5Tget_strpad`](../../docs/core_catalog/bindings/document.lm2#L37866)
+- [`document\hdf5\H5Tget_strpad`](../../docs/core_catalog/bindings/document.lm2#L43117)
 
   ------------------------------------------------------------------------- function: H5Tget_strpad
 
@@ -1709,7 +1709,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_strpad`](../../docs/core_catalog/bindings/document.lm2#L37866):**
+  **Форма вызова [`H5Tget_strpad`](../../docs/core_catalog/bindings/document.lm2#L43117):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_strpad(input_type_id)
@@ -1721,7 +1721,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_20bba8a22f95efda).
 
-- [`document\hdf5\H5Tget_super`](../../docs/core_catalog/bindings/document.lm2#L37741)
+- [`document\hdf5\H5Tget_super`](../../docs/core_catalog/bindings/document.lm2#L42992)
 
   type_id является производным. В случае type перечисления return value является integer type.
 
@@ -1731,7 +1731,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_super`](../../docs/core_catalog/bindings/document.lm2#L37741):**
+  **Форма вызова [`H5Tget_super`](../../docs/core_catalog/bindings/document.lm2#L42992):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_super(input_type)
@@ -1743,7 +1743,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8acd4fee6ada67e7).
 
-- [`document\hdf5\H5Tget_tag`](../../docs/core_catalog/bindings/document.lm2#L38001)
+- [`document\hdf5\H5Tget_tag`](../../docs/core_catalog/bindings/document.lm2#L43252)
 
   type.
 
@@ -1751,7 +1751,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tget_tag`](../../docs/core_catalog/bindings/document.lm2#L38001):**
+  **Форма вызова [`H5Tget_tag`](../../docs/core_catalog/bindings/document.lm2#L43252):**
 
   ```lm2
   document\hdf5\hdf5\H5Tget_tag(input_type)
@@ -1763,7 +1763,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ca27e6028bfa70e0).
 
-- [`document\hdf5\H5Tis_variable_str`](../../docs/core_catalog/bindings/document.lm2#L37930)
+- [`document\hdf5\H5Tis_variable_str`](../../docs/core_catalog/bindings/document.lm2#L43181)
 
   положительное значение, если указанный datatype является string переменной длины. 0, если указанный datatype не является string переменной длины. Отрицательное значение, если function завершается с ошибкой.
 
@@ -1771,7 +1771,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Tis_variable_str`](../../docs/core_catalog/bindings/document.lm2#L37930):**
+  **Форма вызова [`H5Tis_variable_str`](../../docs/core_catalog/bindings/document.lm2#L43181):**
 
   ```lm2
   document\hdf5\hdf5\H5Tis_variable_str(input_type_id)
@@ -1783,7 +1783,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_be2e41bb736999dc).
 
-- [`document\hdf5\H5Treclaim`](../../docs/core_catalog/bindings/document.lm2#L40384)
+- [`document\hdf5\H5Treclaim`](../../docs/core_catalog/bindings/document.lm2#L51259)
 
   H5Treclaim() освобождает buffer memory, созданные для хранения datatype VL. Он освобождает только данные переменной длины в выделенном фрагменте, определенном в dataspace, указанном `space_id.`. Список свойств передачи dataset `plist_id` необходим для поиска правильного распределения и/или освобождения method для данных переменной длины в buffer.
 
@@ -1793,7 +1793,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Treclaim`](../../docs/core_catalog/bindings/document.lm2#L40384):**
+  **Форма вызова [`H5Treclaim`](../../docs/core_catalog/bindings/document.lm2#L51259):**
 
   ```lm2
   document\hdf5\hdf5\H5Treclaim(input_type_id input_space_id input_plist_id input_buf)
@@ -1805,7 +1805,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d3945f9c857017e3).
 
-- [`document\hdf5\H5Trefresh`](../../docs/core_catalog/bindings/document.lm2#L37910)
+- [`document\hdf5\H5Trefresh`](../../docs/core_catalog/bindings/document.lm2#L43161)
 
   ------------------------------------------------------------------------- function: H5Trefresh
 
@@ -1813,7 +1813,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Trefresh`](../../docs/core_catalog/bindings/document.lm2#L37910):**
+  **Форма вызова [`H5Trefresh`](../../docs/core_catalog/bindings/document.lm2#L43161):**
 
   ```lm2
   document\hdf5\hdf5\H5Trefresh(input_type_id)

@@ -4,6 +4,7 @@ C99Help_base_sljit:
     []char: component "base:sljit"
     []char: revision "2026-12-06"
     []char: adapterFile "code.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_sljit.lmx"
     []char: methodGuide "help/base_sljit.md#method-capi_b9a63a4225f0c477"
     Brief:
@@ -13,8 +14,8 @@ C99Help_base_sljit:
         []char: nativeSymbol "sljit_get_compiler_error"
         []char: cDeclaration "static SLJIT_INLINE sljit_s32 sljit_get_compiler_error ( struct sljit_compiler * compiler )"
         []char: nativeResult "SLJIT_INLINE sljit_s32"
-        []char: resultModel "c.sljit_s32"
-        []char: adapterResult "c.sljit_s32"
+        []char: resultModel "sljit_s32"
+        []char: adapterResult "sljit_s32"
         []char: version "0.95 header API; untagged snapshot"
         []char: license "BSD-2-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -42,8 +43,8 @@ C99Help_base_sljit:
     ---
     Examples:
         usage:
-            c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
-            return: c.sljit_s32
+            @code\jit\sljit\struct_sljit_compiler: compiler
+            return: code\jit\sljit\sljit_s32
             run:
                 return: code\jit\sljit_get_compiler_error(compiler)
     ---
@@ -55,11 +56,11 @@ C99Help_base_sljit:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Inspect a freshly created compiler before emitting any instructions."
         behavior:
-            c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
+            @code\jit\sljit\struct_sljit_compiler: compiler
             return: int
             check:
-                c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: input00_00 compiler
-                c.sljit_s32: actual00 C99Help_base_sljit\Examples\usage\run(input00_00)
+                @code\jit\sljit\struct_sljit_compiler: input00_00 compiler
+                code\jit\sljit\sljit_s32: actual00 C99Help_base_sljit\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0
                 return: 1

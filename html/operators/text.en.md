@@ -10,15 +10,15 @@ Group: `text`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L8236) | Image loading and processing, fonts, geometry and utility containers. |
-| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L1219) | Strings, memory and portable standard-library operations. |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L2955) | Memory, strings, containers, files and system services. |
-| Ryū | [Help](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L7035) | Shortest round-trip binary-floating-point conversion plus fixed/exponential formatting. |
-| tiny-regex-c | [Help](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L8304) | Match a compact subset of regular expressions and report both the match position and length. |
-| LibWapcaplet | [Help](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L3502) | Intern byte strings in a shared reference-counted table so equal strings can share identity. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9487) | Image loading and processing, fonts, geometry and utility containers. |
+| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L1358) | Strings, memory and portable standard-library operations. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L3224) | Memory, strings, containers, files and system services. |
+| Ryū | [Help](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L8126) | Shortest round-trip binary-floating-point conversion plus fixed/exponential formatting. |
+| tiny-regex-c | [Help](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9565) | Match a compact subset of regular expressions and report both the match position and length. |
+| LibWapcaplet | [Help](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L3891) | Intern byte strings in a shared reference-counted table so equal strings can share identity. |
 | Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L17) | Pool-allocated strings, escaping, splitting and formatting. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L7179) | Portable string functions, formatting and UTF-8 conversion. |
-| utf8.h | [Help](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L10179) | UTF-8 string helpers distinguish code points from the number of bytes needed to encode them. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L8270) | Portable string functions, formatting and UTF-8 conversion. |
+| utf8.h | [Help](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L11740) | UTF-8 string helpers distinguish code points from the number of bytes needed to encode them. |
 
 ## Related groups
 
@@ -82,11 +82,11 @@ A string buffer has length and capacity; an owning string releases allocated mem
 | `n`, `maxlen`, `slen`, `capacity`, `num_bytes`, `size` | Data length or destination capacity. Byte-string units are bytes; bounded methods stay within the specified limit. |
 | `a`, `p`, `guid`, `pszGUID`, `cbGUID`, `pchGUID`, `size`, `capacity` | An allocator/pool, string-result storage or a GUID with a capacity-bounded buffer. A callback receives user state pw when visiting interned strings. |
 
-- [`text\GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L7411)
+- [`text\GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L8562)
 
   Get an ASCII string representation for a given SDL_GUID.
 
-  **Call shape [`SDL_GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L7411):**
+  **Call shape [`SDL_GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L8562):**
 
   ```lm2
   text\sdl\GUIDToString(input_guid input_pszGUID input_cbGUID)
@@ -98,7 +98,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_64fb8c7491bb3890).
 
-- [`text\GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L7770)
+- [`text\GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L8921)
 
   Report the user's preferred locale.
 
@@ -107,7 +107,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
   allocation that should be freed with SDL_free() when it is no
   longer needed.
 
-  **Call shape [`SDL_GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L7770):**
+  **Call shape [`SDL_GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L8921):**
 
   ```lm2
   text\sdl\GetPreferredLocales(input_count)
@@ -119,13 +119,13 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6ce9f47b67ae0fb2).
 
-- [`text\StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L7210)
+- [`text\StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L8361)
 
   Convert a GUID string into a SDL_GUID structure.
 
   **Result:** a SDL_GUID structure.
 
-  **Call shape [`SDL_StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L7210):**
+  **Call shape [`SDL_StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L8361):**
 
   ```lm2
   text\sdl\StringToGUID(input_pchGUID)
@@ -137,13 +137,13 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a9f475d96619e219).
 
-- [`text\sdl\strlen`](../../docs/core_catalog/bindings/text.lm2#L7294)
+- [`text\sdl\strlen`](../../docs/core_catalog/bindings/text.lm2#L8445)
 
   This works exactly like strlen() but doesn't require access to a C runtime.
 
   **Result:** the length (in bytes, excluding the null terminator) of `src`.
 
-  **Call shape [`SDL_strlen`](../../docs/core_catalog/bindings/text.lm2#L7294):**
+  **Call shape [`SDL_strlen`](../../docs/core_catalog/bindings/text.lm2#L8445):**
 
   ```lm2
   text\sdl\strlen(input_str)
@@ -155,13 +155,13 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5e6e3e983070e685).
 
-- [`text\strlwr`](../../docs/core_catalog/bindings/text.lm2#L7743)
+- [`text\strlwr`](../../docs/core_catalog/bindings/text.lm2#L8894)
 
   Convert a string to lowercase.
 
   **Result:** the `str` pointer passed into this function.
 
-  **Call shape [`SDL_strlwr`](../../docs/core_catalog/bindings/text.lm2#L7743):**
+  **Call shape [`SDL_strlwr`](../../docs/core_catalog/bindings/text.lm2#L8894):**
 
   ```lm2
   text\sdl\strlwr(input_str)
@@ -173,14 +173,14 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ef971e09b8ea2b8).
 
-- [`text\sdl\strnlen`](../../docs/core_catalog/bindings/text.lm2#L7618)
+- [`text\sdl\strnlen`](../../docs/core_catalog/bindings/text.lm2#L8753)
 
   This works exactly like strnlen() but doesn't require access to a C runtime.
 
   **Result:** the length (in bytes, excluding the null terminator) of `src` but
   never more than `maxlen`.
 
-  **Call shape [`SDL_strnlen`](../../docs/core_catalog/bindings/text.lm2#L7618):**
+  **Call shape [`SDL_strnlen`](../../docs/core_catalog/bindings/text.lm2#L8753):**
 
   ```lm2
   text\sdl\strnlen(input_str input_maxlen)
@@ -192,14 +192,14 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9ba9a6cc0aff561f).
 
-- [`text\strnstr`](../../docs/core_catalog/bindings/text.lm2#L7459)
+- [`text\strnstr`](../../docs/core_catalog/bindings/text.lm2#L8578)
 
   Search a string, up to n bytes, for the first instance of a specific substring.
 
   **Result:** a pointer to the first instance of `needle` in the string, or NULL
   if not found.
 
-  **Call shape [`SDL_strnstr`](../../docs/core_catalog/bindings/text.lm2#L7459):**
+  **Call shape [`SDL_strnstr`](../../docs/core_catalog/bindings/text.lm2#L8578):**
 
   ```lm2
   text\sdl\strnstr(input_haystack input_needle input_maxlen)
@@ -211,14 +211,14 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87cd76834fe8600b).
 
-- [`text\strpbrk`](../../docs/core_catalog/bindings/text.lm2#L7250)
+- [`text\strpbrk`](../../docs/core_catalog/bindings/text.lm2#L8401)
 
   Searches a string for the first occurrence of any character contained in a breakset, and returns a pointer from the string to that character.
 
   **Result:** A pointer to the location, in str, of the first occurrence of a
   character present in the breakset, or NULL if none is found.
 
-  **Call shape [`SDL_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L7250):**
+  **Call shape [`SDL_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L8401):**
 
   ```lm2
   text\sdl\strpbrk(input_str input_breakset)
@@ -230,13 +230,13 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8af9146a5dc659b5).
 
-- [`text\sdl\strrev`](../../docs/core_catalog/bindings/text.lm2#L7750)
+- [`text\sdl\strrev`](../../docs/core_catalog/bindings/text.lm2#L8901)
 
   Reverse a string's contents.
 
   **Result:** `str`.
 
-  **Call shape [`SDL_strrev`](../../docs/core_catalog/bindings/text.lm2#L7750):**
+  **Call shape [`SDL_strrev`](../../docs/core_catalog/bindings/text.lm2#L8901):**
 
   ```lm2
   text\sdl\strrev(input_str)
@@ -248,13 +248,13 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_02806256cc84c5fc).
 
-- [`text\strupr`](../../docs/core_catalog/bindings/text.lm2#L7757)
+- [`text\strupr`](../../docs/core_catalog/bindings/text.lm2#L8908)
 
   Convert a string to uppercase.
 
   **Result:** the `str` pointer passed into this function.
 
-  **Call shape [`SDL_strupr`](../../docs/core_catalog/bindings/text.lm2#L7757):**
+  **Call shape [`SDL_strupr`](../../docs/core_catalog/bindings/text.lm2#L8908):**
 
   ```lm2
   text\sdl\strupr(input_str)
@@ -266,11 +266,11 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bbb5fa5fe0f3a90b).
 
-- [`text\cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L316)
+- [`text\cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L1231)
 
   Parse the C string `str` into an unsigned 32 bit number, and return it in `*n.` Assume that the number is represented in base 10. Raise an error if conversion fails (e.g. due to overflow).
 
-  **Call shape [`apr_cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L316):**
+  **Call shape [`apr_cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L1231):**
 
   ```lm2
   text\apr\cstr_atoui(input_n input_str)
@@ -282,11 +282,11 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_11cb29a87809e0b1).
 
-- [`text\cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L806)
+- [`text\cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L910)
 
   Parse the C string `str` into an unsigned 64 bit number, and return it in `*n.` Assume that the number is represented in base 10. Raise an error if conversion fails (e.g. due to overflow).
 
-  **Call shape [`apr_cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L806):**
+  **Call shape [`apr_cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L910):**
 
   ```lm2
   text\apr\cstr_atoui64(input_n input_str)
@@ -298,11 +298,11 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ccf274db4b6e1781).
 
-- [`text\cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L62)
+- [`text\cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L191)
 
   Return the number of line breaks in `msg`, allowing any kind of newline termination (CR, LF, CRLF, or LFCR), even inconsistent.
 
-  **Call shape [`apr_cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L62):**
+  **Call shape [`apr_cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L191):**
 
   ```lm2
   text\apr\cstr_count_newlines(input_msg)
@@ -314,11 +314,11 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ce193ffa5ddc0802).
 
-- [`text\cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L111)
+- [`text\cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L240)
 
   Skip the common prefix `prefix` from the C string `str`, and return a pointer to the next character after the prefix. Return `NULL` if `str` does not start with `prefix.`
 
-  **Call shape [`apr_cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L111):**
+  **Call shape [`apr_cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L240):**
 
   ```lm2
   text\apr\cstr_skip_prefix(input_str input_prefix)
@@ -330,13 +330,13 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_75435625dd422052).
 
-- [`text\filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L73)
+- [`text\filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L202)
 
   return the final element of the pathname
 
   **Result:** the final element of the path
 
-  **Call shape [`apr_filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L73):**
+  **Call shape [`apr_filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L202):**
 
   ```lm2
   text\apr\filepath_name_get(input_pathname)
@@ -348,13 +348,13 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f37ebe768a936a24).
 
-- [`text\off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L474)
+- [`text\off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L599)
 
   create a string representation of an apr_off_t, allocated from a pool
 
   **Result:** The string representation of the number
 
-  **Call shape [`apr_off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L474):**
+  **Call shape [`apr_off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L599):**
 
   ```lm2
   text\apr\off_t_toa(input_p input_n)
@@ -366,13 +366,13 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2ef87a3e55c4c66f).
 
-- [`text\strfsize`](../../docs/core_catalog/bindings/text.lm2#L127)
+- [`text\strfsize`](../../docs/core_catalog/bindings/text.lm2#L266)
 
   Format a binary size (magnitiudes are 2^10 rather than 10^3) from an apr_off_t, as bytes, K, M, T, etc, to a four character compacted human readable string. All negative sizes report ' - ', apr_strfsize only formats positive values.
 
   **Result:** The buf passed to apr_strfsize()
 
-  **Call shape [`apr_strfsize`](../../docs/core_catalog/bindings/text.lm2#L127):**
+  **Call shape [`apr_strfsize`](../../docs/core_catalog/bindings/text.lm2#L266):**
 
   ```lm2
   text\apr\strfsize(input_size input_buf)
@@ -384,9 +384,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_179fb7f14ebef23d).
 
-- [`text\str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L2999)
+- [`text\str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L3265)
 
-  **Call shape [`gb_str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L2999):**
+  **Call shape [`gb_str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L3265):**
 
   ```lm2
   text\gb\str_has_prefix(input_str input_prefix)
@@ -398,9 +398,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_57ec3afb230fcc1a).
 
-- [`text\str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3010)
+- [`text\str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3276)
 
-  **Call shape [`gb_str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3010):**
+  **Call shape [`gb_str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3276):**
 
   ```lm2
   text\gb\str_has_suffix(input_str input_suffix)
@@ -412,9 +412,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8dba916a44c03beb).
 
-- [`text\str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3256)
+- [`text\str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3472)
 
-  **Call shape [`gb_str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3256):**
+  **Call shape [`gb_str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3472):**
 
   ```lm2
   text\gb\str_to_f32(input_str input_end_ptr)
@@ -426,9 +426,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e0a79d9ca70bd0e9).
 
-- [`text\str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3267)
+- [`text\str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3483)
 
-  **Call shape [`gb_str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3267):**
+  **Call shape [`gb_str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3483):**
 
   ```lm2
   text\gb\str_to_f64(input_str input_end_ptr)
@@ -440,9 +440,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_18c392bb3b23d5f9).
 
-- [`text\str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3281)
+- [`text\str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3497)
 
-  **Call shape [`gb_str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3281):**
+  **Call shape [`gb_str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3497):**
 
   ```lm2
   text\gb\str_to_i64(input_str input_end_ptr input_base)
@@ -454,11 +454,11 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_09c2eeffd17a9b50).
 
-- [`text\str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3295)
+- [`text\str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3511)
 
   Make better
 
-  **Call shape [`gb_str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3295):**
+  **Call shape [`gb_str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3511):**
 
   ```lm2
   text\gb\str_to_u64(input_str input_end_ptr input_base)
@@ -470,9 +470,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_33bbfba2dc5ca20f).
 
-- [`text\string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3050)
+- [`text\string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3399)
 
-  **Call shape [`gb_string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3050):**
+  **Call shape [`gb_string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3399):**
 
   ```lm2
   text\gb\string_capacity(input_str)
@@ -484,9 +484,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b8862383050ce3d6).
 
-- [`text\string_clear`](../../docs/core_catalog/bindings/text.lm2#L2971)
+- [`text\string_clear`](../../docs/core_catalog/bindings/text.lm2#L3353)
 
-  **Call shape [`gb_string_clear`](../../docs/core_catalog/bindings/text.lm2#L2971):**
+  **Call shape [`gb_string_clear`](../../docs/core_catalog/bindings/text.lm2#L3353):**
 
   ```lm2
   text\gb\string_clear(input_str)
@@ -498,9 +498,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e81e03c7f682a3b1).
 
-- [`text\string_free`](../../docs/core_catalog/bindings/text.lm2#L2976)
+- [`text\string_free`](../../docs/core_catalog/bindings/text.lm2#L3358)
 
-  **Call shape [`gb_string_free`](../../docs/core_catalog/bindings/text.lm2#L2976):**
+  **Call shape [`gb_string_free`](../../docs/core_catalog/bindings/text.lm2#L3358):**
 
   ```lm2
   text\gb\string_free(input_str)
@@ -512,9 +512,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c8e3e369da87deb5).
 
-- [`text\string_length`](../../docs/core_catalog/bindings/text.lm2#L3055)
+- [`text\string_length`](../../docs/core_catalog/bindings/text.lm2#L3404)
 
-  **Call shape [`gb_string_length`](../../docs/core_catalog/bindings/text.lm2#L3055):**
+  **Call shape [`gb_string_length`](../../docs/core_catalog/bindings/text.lm2#L3404):**
 
   ```lm2
   text\gb\string_length(input_str)
@@ -526,9 +526,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_cf1b3d794194c742).
 
-- [`text\string_make`](../../docs/core_catalog/bindings/text.lm2#L3079)
+- [`text\string_make`](../../docs/core_catalog/bindings/text.lm2#L3552)
 
-  **Call shape [`gb_string_make`](../../docs/core_catalog/bindings/text.lm2#L3079):**
+  **Call shape [`gb_string_make`](../../docs/core_catalog/bindings/text.lm2#L3552):**
 
   ```lm2
   text\gb\string_make(input_a input_str)
@@ -540,9 +540,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_49cac947d39ce7ab).
 
-- [`text\string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3105)
+- [`text\string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3566)
 
-  **Call shape [`gb_string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3105):**
+  **Call shape [`gb_string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3566):**
 
   ```lm2
   text\gb\string_make_length(input_a input_str input_num_bytes)
@@ -554,9 +554,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d98125c1d20d1e5a).
 
-- [`text\string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3067)
+- [`text\string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3590)
 
-  **Call shape [`gb_string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3067):**
+  **Call shape [`gb_string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3590):**
 
   ```lm2
   text\gb\string_make_reserve(input_a input_capacity)
@@ -568,9 +568,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a43dbb961e55faa3).
 
-- [`text\string_set`](../../docs/core_catalog/bindings/text.lm2#L3141)
+- [`text\string_set`](../../docs/core_catalog/bindings/text.lm2#L3614)
 
-  **Call shape [`gb_string_set`](../../docs/core_catalog/bindings/text.lm2#L3141):**
+  **Call shape [`gb_string_set`](../../docs/core_catalog/bindings/text.lm2#L3614):**
 
   ```lm2
   text\gb\string_set(input_str input_cstr)
@@ -582,9 +582,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d7619a4dec9efe60).
 
-- [`text\strlen`](../../docs/core_catalog/bindings/text.lm2#L3019)
+- [`text\strlen`](../../docs/core_catalog/bindings/text.lm2#L3285)
 
-  **Call shape [`gb_strlen`](../../docs/core_catalog/bindings/text.lm2#L3019):**
+  **Call shape [`gb_strlen`](../../docs/core_catalog/bindings/text.lm2#L3285):**
 
   ```lm2
   text\gb\strlen(input_str)
@@ -596,9 +596,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a6600473b2590246).
 
-- [`text\strnlen`](../../docs/core_catalog/bindings/text.lm2#L3201)
+- [`text\strnlen`](../../docs/core_catalog/bindings/text.lm2#L3460)
 
-  **Call shape [`gb_strnlen`](../../docs/core_catalog/bindings/text.lm2#L3201):**
+  **Call shape [`gb_strnlen`](../../docs/core_catalog/bindings/text.lm2#L3460):**
 
   ```lm2
   text\gb\strnlen(input_str input_max_len)
@@ -610,9 +610,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ffb6610e92d49c9f).
 
-- [`text\strrev`](../../docs/core_catalog/bindings/text.lm2#L3407)
+- [`text\strrev`](../../docs/core_catalog/bindings/text.lm2#L3786)
 
-  **Call shape [`gb_strrev`](../../docs/core_catalog/bindings/text.lm2#L3407):**
+  **Call shape [`gb_strrev`](../../docs/core_catalog/bindings/text.lm2#L3786):**
 
   ```lm2
   text\gb\strrev(input_str)
@@ -624,9 +624,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ff9f806096e28d68).
 
-- [`text\lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1235)
+- [`text\lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1374)
 
-  **Call shape [`lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1235):**
+  **Call shape [`lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1374):**
 
   ```lm2
   text\ea_libc\lmx_ea_strcoll(input_a input_b)
@@ -638,9 +638,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_b424c41a817776bd).
 
-- [`text\lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1297)
+- [`text\lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1436)
 
-  **Call shape [`lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1297):**
+  **Call shape [`lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1436):**
 
   ```lm2
   text\ea_libc\lmx_ea_strlen(input_s)
@@ -652,9 +652,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_0dafa6ac0fc5efb1).
 
-- [`text\lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1472)
+- [`text\lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1611)
 
-  **Call shape [`lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1472):**
+  **Call shape [`lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1611):**
 
   ```lm2
   text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
@@ -666,9 +666,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_b65c4b69b25773d0).
 
-- [`text\lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1409)
+- [`text\lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1548)
 
-  **Call shape [`lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1409):**
+  **Call shape [`lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1548):**
 
   ```lm2
   text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
@@ -680,9 +680,9 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_b87fbb57672d5fc6).
 
-- [`text\lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1246)
+- [`text\lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1385)
 
-  **Call shape [`lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1246):**
+  **Call shape [`lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1385):**
 
   ```lm2
   text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
@@ -694,14 +694,14 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_a052a2f5cfd18d9c).
 
-- [`text\lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3516)
+- [`text\lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3945)
 
   Intern a string.
 
   **Result:** Result of operation, if not OK then the value pointed
   to by `ret` will not be valid.
 
-  **Call shape [`lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3516):**
+  **Call shape [`lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3945):**
 
   ```lm2
   text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
@@ -713,11 +713,11 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#method-capi_6ed903f5d6d05d4f).
 
-- [`text\lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3528)
+- [`text\lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3957)
 
   Iterate the context and return every string in it.
 
-  **Call shape [`lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3528):**
+  **Call shape [`lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3957):**
 
   ```lm2
   text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
@@ -729,11 +729,11 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#method-capi_e1a5f51567a009c5).
 
-- [`text\lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L3611)
+- [`text\lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L4040)
 
   Destroy an unreffed lwc_string.
 
-  **Call shape [`lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L3611):**
+  **Call shape [`lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L4040):**
 
   ```lm2
   text\libwapcaplet\lwc_string_destroy(input_str)
@@ -745,7 +745,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#method-capi_5c3711198e4ab1eb).
 
-- [`text\lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L3602)
+- [`text\lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L4031)
 
   Increment the reference count on an lwc_string.
 
@@ -759,7 +759,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L3602):**
+  **Call shape [`lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L4031):**
 
   ```lm2
   text\libwapcaplet\lwc_string_ref(input_str)
@@ -781,10 +781,10 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_netsurf_extra_libwapcaplet_readonly_char_891b802b3e: s
+        const_char_ptr: s
         size_t: slen
-        @@c.lwc_string: ret
-        return: c.lwc_error
+        @@text\libwapcaplet\lwc_string: ret
+        return: text\libwapcaplet\lwc_error
         run:
             return: text\lwc_intern_string(s slen ret)
 ```
@@ -811,7 +811,7 @@ The check observes the result and output data:
 | Read the stored string length through lwc_string_length or an admitted observer. | `3` |
 | Compare the interned string data to exactly the three bytes LMX. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[76, 77, 88]` |
 
-[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2#L62) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2#L89)
+[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2#L63) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2#L90)
 
 Test execution status: `NOT_RUN`.
 
@@ -825,13 +825,13 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 | `str`, `src`, `haystack`, `needle` | Source text or a searched range. Haystack is the text to search; needle/pattern is the substring or pattern to find. |
 | `ch`, `x`, `dest`, `src`, `add_len`, `hash`, `ret` | A tested character or source/destination for case conversion; hash/ret receives the corresponding string-query result. |
 
-- [`text\isalnum`](../../docs/core_catalog/bindings/text.lm2#L7306)
+- [`text\isalnum`](../../docs/core_catalog/bindings/text.lm2#L8457)
 
   Query if a character is alphabetic (a letter) or a number.
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape [`SDL_isalnum`](../../docs/core_catalog/bindings/text.lm2#L7306):**
+  **Call shape [`SDL_isalnum`](../../docs/core_catalog/bindings/text.lm2#L8457):**
 
   ```lm2
   text\sdl\isalnum(input_x)
@@ -843,13 +843,13 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a9bfb391305fb3ac).
 
-- [`text\isalpha`](../../docs/core_catalog/bindings/text.lm2#L7313)
+- [`text\isalpha`](../../docs/core_catalog/bindings/text.lm2#L8464)
 
   Query if a character is alphabetic (a letter).
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape [`SDL_isalpha`](../../docs/core_catalog/bindings/text.lm2#L7313):**
+  **Call shape [`SDL_isalpha`](../../docs/core_catalog/bindings/text.lm2#L8464):**
 
   ```lm2
   text\sdl\isalpha(input_x)
@@ -861,13 +861,13 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e645c52567fb6a75).
 
-- [`text\isblank`](../../docs/core_catalog/bindings/text.lm2#L7320)
+- [`text\isblank`](../../docs/core_catalog/bindings/text.lm2#L8471)
 
   Report if a character is blank (a space or tab).
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape [`SDL_isblank`](../../docs/core_catalog/bindings/text.lm2#L7320):**
+  **Call shape [`SDL_isblank`](../../docs/core_catalog/bindings/text.lm2#L8471):**
 
   ```lm2
   text\sdl\isblank(input_x)
@@ -879,13 +879,13 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aefc4708b2ead90a).
 
-- [`text\iscntrl`](../../docs/core_catalog/bindings/text.lm2#L7327)
+- [`text\iscntrl`](../../docs/core_catalog/bindings/text.lm2#L8478)
 
   Report if a character is a control character.
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape [`SDL_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L7327):**
+  **Call shape [`SDL_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L8478):**
 
   ```lm2
   text\sdl\iscntrl(input_x)
@@ -897,13 +897,13 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d3839f39892d142).
 
-- [`text\isdigit`](../../docs/core_catalog/bindings/text.lm2#L7334)
+- [`text\isdigit`](../../docs/core_catalog/bindings/text.lm2#L8485)
 
   Report if a character is a numeric digit.
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape [`SDL_isdigit`](../../docs/core_catalog/bindings/text.lm2#L7334):**
+  **Call shape [`SDL_isdigit`](../../docs/core_catalog/bindings/text.lm2#L8485):**
 
   ```lm2
   text\sdl\isdigit(input_x)
@@ -915,13 +915,13 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49ec1769a1b6a84b).
 
-- [`text\isgraph`](../../docs/core_catalog/bindings/text.lm2#L7341)
+- [`text\isgraph`](../../docs/core_catalog/bindings/text.lm2#L8492)
 
   Report if a character is any "printable" except space.
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape [`SDL_isgraph`](../../docs/core_catalog/bindings/text.lm2#L7341):**
+  **Call shape [`SDL_isgraph`](../../docs/core_catalog/bindings/text.lm2#L8492):**
 
   ```lm2
   text\sdl\isgraph(input_x)
@@ -933,13 +933,13 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f69944795af7c45c).
 
-- [`text\islower`](../../docs/core_catalog/bindings/text.lm2#L7348)
+- [`text\islower`](../../docs/core_catalog/bindings/text.lm2#L8499)
 
   Report if a character is lower case.
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape [`SDL_islower`](../../docs/core_catalog/bindings/text.lm2#L7348):**
+  **Call shape [`SDL_islower`](../../docs/core_catalog/bindings/text.lm2#L8499):**
 
   ```lm2
   text\sdl\islower(input_x)
@@ -951,13 +951,13 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dce6d7d93f491222).
 
-- [`text\isprint`](../../docs/core_catalog/bindings/text.lm2#L7355)
+- [`text\isprint`](../../docs/core_catalog/bindings/text.lm2#L8506)
 
   Report if a character is "printable".
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape [`SDL_isprint`](../../docs/core_catalog/bindings/text.lm2#L7355):**
+  **Call shape [`SDL_isprint`](../../docs/core_catalog/bindings/text.lm2#L8506):**
 
   ```lm2
   text\sdl\isprint(input_x)
@@ -969,13 +969,13 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0fb2598ea2d618c2).
 
-- [`text\ispunct`](../../docs/core_catalog/bindings/text.lm2#L7362)
+- [`text\ispunct`](../../docs/core_catalog/bindings/text.lm2#L8513)
 
   Report if a character is a punctuation mark.
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape [`SDL_ispunct`](../../docs/core_catalog/bindings/text.lm2#L7362):**
+  **Call shape [`SDL_ispunct`](../../docs/core_catalog/bindings/text.lm2#L8513):**
 
   ```lm2
   text\sdl\ispunct(input_x)
@@ -987,13 +987,13 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_949dbb37f55efcb8).
 
-- [`text\isspace`](../../docs/core_catalog/bindings/text.lm2#L7369)
+- [`text\isspace`](../../docs/core_catalog/bindings/text.lm2#L8520)
 
   Report if a character is whitespace.
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape [`SDL_isspace`](../../docs/core_catalog/bindings/text.lm2#L7369):**
+  **Call shape [`SDL_isspace`](../../docs/core_catalog/bindings/text.lm2#L8520):**
 
   ```lm2
   text\sdl\isspace(input_x)
@@ -1005,13 +1005,13 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_139e67dc32d16993).
 
-- [`text\isupper`](../../docs/core_catalog/bindings/text.lm2#L7376)
+- [`text\isupper`](../../docs/core_catalog/bindings/text.lm2#L8527)
 
   Report if a character is upper case.
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape [`SDL_isupper`](../../docs/core_catalog/bindings/text.lm2#L7376):**
+  **Call shape [`SDL_isupper`](../../docs/core_catalog/bindings/text.lm2#L8527):**
 
   ```lm2
   text\sdl\isupper(input_x)
@@ -1023,13 +1023,13 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b75543ca3c56666).
 
-- [`text\isxdigit`](../../docs/core_catalog/bindings/text.lm2#L7383)
+- [`text\isxdigit`](../../docs/core_catalog/bindings/text.lm2#L8534)
 
   Report if a character is a hexadecimal digit.
 
   **Result:** non-zero if x falls within the character class, zero otherwise.
 
-  **Call shape [`SDL_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L7383):**
+  **Call shape [`SDL_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L8534):**
 
   ```lm2
   text\sdl\isxdigit(input_x)
@@ -1041,14 +1041,14 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0462f057799f0c6).
 
-- [`text\strcasestr`](../../docs/core_catalog/bindings/text.lm2#L7191)
+- [`text\strcasestr`](../../docs/core_catalog/bindings/text.lm2#L8342)
 
   Search a UTF-8 string for the first instance of a specific substring, case-insensitively.
 
   **Result:** a pointer to the first instance of `needle` in the string, or NULL
   if not found.
 
-  **Call shape [`SDL_strcasestr`](../../docs/core_catalog/bindings/text.lm2#L7191):**
+  **Call shape [`SDL_strcasestr`](../../docs/core_catalog/bindings/text.lm2#L8342):**
 
   ```lm2
   text\sdl\strcasestr(input_haystack input_needle)
@@ -1060,13 +1060,13 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e3d2b4d83ffb1f3c).
 
-- [`text\tolower`](../../docs/core_catalog/bindings/text.lm2#L7390)
+- [`text\tolower`](../../docs/core_catalog/bindings/text.lm2#L8541)
 
   Convert low-ASCII English letters to lowercase.
 
   **Result:** lowercase version of x, or x if no conversion available.
 
-  **Call shape [`SDL_tolower`](../../docs/core_catalog/bindings/text.lm2#L7390):**
+  **Call shape [`SDL_tolower`](../../docs/core_catalog/bindings/text.lm2#L8541):**
 
   ```lm2
   text\sdl\tolower(input_x)
@@ -1078,13 +1078,13 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fac8fd49f6cb5dbe).
 
-- [`text\toupper`](../../docs/core_catalog/bindings/text.lm2#L7397)
+- [`text\toupper`](../../docs/core_catalog/bindings/text.lm2#L8548)
 
   Convert low-ASCII English letters to uppercase.
 
   **Result:** capitalized version of x, or x if no conversion available.
 
-  **Call shape [`SDL_toupper`](../../docs/core_catalog/bindings/text.lm2#L7397):**
+  **Call shape [`SDL_toupper`](../../docs/core_catalog/bindings/text.lm2#L8548):**
 
   ```lm2
   text\sdl\toupper(input_x)
@@ -1096,13 +1096,13 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_46fb09b6926885c5).
 
-- [`text\collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L837)
+- [`text\collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L962)
 
   Remove all whitespace from a string
 
   **Result:** A pointer to the destination string's null terminator.
 
-  **Call shape [`apr_collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L837):**
+  **Call shape [`apr_collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L962):**
 
   ```lm2
   text\apr\collapse_spaces(input_dest input_src)
@@ -1114,11 +1114,11 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ac42ff0a28855383).
 
-- [`text\str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3416)
+- [`text\str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3795)
 
   ASCII only
 
-  **Call shape [`gb_str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3416):**
+  **Call shape [`gb_str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3795):**
 
   ```lm2
   text\gb\str_to_lower(input_str)
@@ -1130,9 +1130,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ae75548ca9d4ef6b).
 
-- [`text\str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3421)
+- [`text\str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3800)
 
-  **Call shape [`gb_str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3421):**
+  **Call shape [`gb_str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3800):**
 
   ```lm2
   text\gb\str_to_upper(input_str)
@@ -1144,9 +1144,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2aa812a11733b99e).
 
-- [`text\string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3045)
+- [`text\string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3394)
 
-  **Call shape [`gb_string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3045):**
+  **Call shape [`gb_string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3394):**
 
   ```lm2
   text\gb\string_available_space(input_str)
@@ -1158,9 +1158,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_78e6105312da72fc).
 
-- [`text\string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3129)
+- [`text\string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3674)
 
-  **Call shape [`gb_string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3129):**
+  **Call shape [`gb_string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3674):**
 
   ```lm2
   text\gb\string_make_space_for(input_str input_add_len)
@@ -1172,9 +1172,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_13fffaa52c3e8748).
 
-- [`text\lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1307)
+- [`text\lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1446)
 
-  **Call shape [`lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1307):**
+  **Call shape [`lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1446):**
 
   ```lm2
   text\ea_libc\lmx_ea_isalnum(input_ch)
@@ -1186,9 +1186,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_e5bc4b24504078cb).
 
-- [`text\lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1312)
+- [`text\lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1451)
 
-  **Call shape [`lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1312):**
+  **Call shape [`lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1451):**
 
   ```lm2
   text\ea_libc\lmx_ea_isalpha(input_ch)
@@ -1200,9 +1200,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_3b4535afa504ce1c).
 
-- [`text\lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1317)
+- [`text\lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1456)
 
-  **Call shape [`lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1317):**
+  **Call shape [`lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1456):**
 
   ```lm2
   text\ea_libc\lmx_ea_isascii(input_ch)
@@ -1214,9 +1214,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_cd2e82028847f303).
 
-- [`text\lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1322)
+- [`text\lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1461)
 
-  **Call shape [`lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1322):**
+  **Call shape [`lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1461):**
 
   ```lm2
   text\ea_libc\lmx_ea_isblank(input_ch)
@@ -1228,9 +1228,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_387a25d37a5c0768).
 
-- [`text\lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1327)
+- [`text\lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1466)
 
-  **Call shape [`lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1327):**
+  **Call shape [`lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1466):**
 
   ```lm2
   text\ea_libc\lmx_ea_iscntrl(input_ch)
@@ -1242,9 +1242,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_68c5efc446c2355c).
 
-- [`text\lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1332)
+- [`text\lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1471)
 
-  **Call shape [`lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1332):**
+  **Call shape [`lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1471):**
 
   ```lm2
   text\ea_libc\lmx_ea_isdigit(input_ch)
@@ -1256,9 +1256,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_9a2aed75c5c48fc4).
 
-- [`text\lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1337)
+- [`text\lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1476)
 
-  **Call shape [`lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1337):**
+  **Call shape [`lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1476):**
 
   ```lm2
   text\ea_libc\lmx_ea_isgraph(input_ch)
@@ -1270,9 +1270,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_88d2a49b6601dc3d).
 
-- [`text\lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1342)
+- [`text\lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1481)
 
-  **Call shape [`lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1342):**
+  **Call shape [`lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1481):**
 
   ```lm2
   text\ea_libc\lmx_ea_islower(input_ch)
@@ -1284,9 +1284,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_dae5ed49158f2718).
 
-- [`text\lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1347)
+- [`text\lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1486)
 
-  **Call shape [`lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1347):**
+  **Call shape [`lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1486):**
 
   ```lm2
   text\ea_libc\lmx_ea_isprint(input_ch)
@@ -1298,9 +1298,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_444249b92f83877b).
 
-- [`text\lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1352)
+- [`text\lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1491)
 
-  **Call shape [`lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1352):**
+  **Call shape [`lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1491):**
 
   ```lm2
   text\ea_libc\lmx_ea_ispunct(input_ch)
@@ -1312,9 +1312,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_4837bc69ae28d6db).
 
-- [`text\lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1357)
+- [`text\lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1496)
 
-  **Call shape [`lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1357):**
+  **Call shape [`lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1496):**
 
   ```lm2
   text\ea_libc\lmx_ea_isspace(input_ch)
@@ -1326,9 +1326,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_70b7e7aaec43040c).
 
-- [`text\lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1362)
+- [`text\lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1501)
 
-  **Call shape [`lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1362):**
+  **Call shape [`lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1501):**
 
   ```lm2
   text\ea_libc\lmx_ea_isupper(input_ch)
@@ -1340,9 +1340,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_c06fee2119988cf1).
 
-- [`text\lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1367)
+- [`text\lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1506)
 
-  **Call shape [`lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1367):**
+  **Call shape [`lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1506):**
 
   ```lm2
   text\ea_libc\lmx_ea_isxdigit(input_ch)
@@ -1354,9 +1354,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_a0ad1e46f99deb5a).
 
-- [`text\lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1372)
+- [`text\lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1511)
 
-  **Call shape [`lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1372):**
+  **Call shape [`lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1511):**
 
   ```lm2
   text\ea_libc\lmx_ea_toascii(input_ch)
@@ -1368,9 +1368,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_83bf3228014ee731).
 
-- [`text\lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1377)
+- [`text\lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1516)
 
-  **Call shape [`lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1377):**
+  **Call shape [`lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1516):**
 
   ```lm2
   text\ea_libc\lmx_ea_tolower(input_ch)
@@ -1382,9 +1382,9 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_5ade8e04ec5676be).
 
-- [`text\lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1382)
+- [`text\lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1521)
 
-  **Call shape [`lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1382):**
+  **Call shape [`lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1521):**
 
   ```lm2
   text\ea_libc\lmx_ea_toupper(input_ch)
@@ -1396,14 +1396,14 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_d2556c868cc855f7).
 
-- [`text\lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3542)
+- [`text\lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3971)
 
   Retrieve a hash value for the caseless content of the string.
 
   **Result:** Result of operation, if not ok then value pointed to by `ret` will
   not be valid.
 
-  **Call shape [`lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3542):**
+  **Call shape [`lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3971):**
 
   ```lm2
   text\libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
@@ -1415,14 +1415,14 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#method-capi_7995c4ac604c4f7b).
 
-- [`text\lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L3572)
+- [`text\lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L4001)
 
   Optain a lowercased lwc_string from given lwc_string.
 
   **Result:** Result of operation, if not OK then the value pointed
   to by `ret` will not be valid.
 
-  **Call shape [`lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L3572):**
+  **Call shape [`lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L4001):**
 
   ```lm2
   text\libwapcaplet\lwc_string_tolower(input_str input_ret)
@@ -1445,7 +1445,7 @@ Comparison determines string order; search locates a character or substring. Len
 | `n`, `maxlen`, `len` | Data length or destination capacity. Byte-string units are bytes; bounded methods stay within the specified limit. |
 | `str1`, `str2`, `c`, `a`, `b`, `s1`, `s2`, `matchlength` | Strings to compare, a searched character or an accepted/rejected character set. Flags selects matching mode; matchlength receives the matched range length. |
 
-- [`text\strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L7224)
+- [`text\strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L8375)
 
   Compare two null-terminated UTF-8 strings, case-insensitively.
 
@@ -1453,7 +1453,7 @@ Comparison determines string order; search locates a character or substring. Len
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape [`SDL_strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L7224):**
+  **Call shape [`SDL_strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L8375):**
 
   ```lm2
   text\sdl\strcasecmp(input_str1 input_str2)
@@ -1465,14 +1465,14 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4c5412a4a933e780).
 
-- [`text\strchr`](../../docs/core_catalog/bindings/text.lm2#L7499)
+- [`text\strchr`](../../docs/core_catalog/bindings/text.lm2#L8618)
 
   Search a string for the first instance of a specific byte.
 
   **Result:** a pointer to the first instance of `c` in the string, or NULL if
   not found.
 
-  **Call shape [`SDL_strchr`](../../docs/core_catalog/bindings/text.lm2#L7499):**
+  **Call shape [`SDL_strchr`](../../docs/core_catalog/bindings/text.lm2#L8618):**
 
   ```lm2
   text\sdl\strchr(input_str input_c)
@@ -1484,7 +1484,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae8d062bc7667be0).
 
-- [`text\sdl\strcmp`](../../docs/core_catalog/bindings/text.lm2#L7233)
+- [`text\sdl\strcmp`](../../docs/core_catalog/bindings/text.lm2#L8384)
 
   Compare two null-terminated UTF-8 strings.
 
@@ -1492,7 +1492,7 @@ Comparison determines string order; search locates a character or substring. Len
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape [`SDL_strcmp`](../../docs/core_catalog/bindings/text.lm2#L7233):**
+  **Call shape [`SDL_strcmp`](../../docs/core_catalog/bindings/text.lm2#L8384):**
 
   ```lm2
   text\sdl\strcmp(input_str1 input_str2)
@@ -1504,7 +1504,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bbd3656442acc778).
 
-- [`text\strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L7475)
+- [`text\strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L8594)
 
   Compare two UTF-8 strings, case-insensitively, up to a number of bytes.
 
@@ -1512,7 +1512,7 @@ Comparison determines string order; search locates a character or substring. Len
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape [`SDL_strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L7475):**
+  **Call shape [`SDL_strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L8594):**
 
   ```lm2
   text\sdl\strncasecmp(input_str1 input_str2 input_maxlen)
@@ -1524,7 +1524,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_562063819a1d6e7e).
 
-- [`text\sdl\strncmp`](../../docs/core_catalog/bindings/text.lm2#L7485)
+- [`text\sdl\strncmp`](../../docs/core_catalog/bindings/text.lm2#L8604)
 
   Compare two UTF-8 strings up to a number of bytes.
 
@@ -1532,7 +1532,7 @@ Comparison determines string order; search locates a character or substring. Len
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape [`SDL_strncmp`](../../docs/core_catalog/bindings/text.lm2#L7485):**
+  **Call shape [`SDL_strncmp`](../../docs/core_catalog/bindings/text.lm2#L8604):**
 
   ```lm2
   text\sdl\strncmp(input_str1 input_str2 input_maxlen)
@@ -1544,14 +1544,14 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e444bc77700641b0).
 
-- [`text\strrchr`](../../docs/core_catalog/bindings/text.lm2#L7507)
+- [`text\strrchr`](../../docs/core_catalog/bindings/text.lm2#L8626)
 
   Search a string for the last instance of a specific byte.
 
   **Result:** a pointer to the last instance of `c` in the string, or NULL if
   not found.
 
-  **Call shape [`SDL_strrchr`](../../docs/core_catalog/bindings/text.lm2#L7507):**
+  **Call shape [`SDL_strrchr`](../../docs/core_catalog/bindings/text.lm2#L8626):**
 
   ```lm2
   text\sdl\strrchr(input_str input_c)
@@ -1563,14 +1563,14 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_37898827164a8027).
 
-- [`text\strstr`](../../docs/core_catalog/bindings/text.lm2#L7199)
+- [`text\strstr`](../../docs/core_catalog/bindings/text.lm2#L8350)
 
   Search a string for the first instance of a specific substring.
 
   **Result:** a pointer to the first instance of `needle` in the string, or NULL
   if not found.
 
-  **Call shape [`SDL_strstr`](../../docs/core_catalog/bindings/text.lm2#L7199):**
+  **Call shape [`SDL_strstr`](../../docs/core_catalog/bindings/text.lm2#L8350):**
 
   ```lm2
   text\sdl\strstr(input_haystack input_needle)
@@ -1582,11 +1582,11 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_abe86cc98825c506).
 
-- [`text\cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L98)
+- [`text\cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L227)
 
   Perform a case-insensitive comparison of two strings `atr1` and `atr2`, treating upper and lower case values of the 26 standard C/POSIX alphabetic characters as equivalent. Extended latin characters outside of this set are treated as unique octets, irrespective of the current locale.
 
-  **Call shape [`apr_cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L98):**
+  **Call shape [`apr_cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L227):**
 
   ```lm2
   text\apr\cstr_casecmp(input_str1 input_str2)
@@ -1598,11 +1598,11 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_44941b95dfee448e).
 
-- [`text\cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L181)
+- [`text\cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L300)
 
   Perform a case-insensitive comparison of two strings `atr1` and `atr2`, treating upper and lower case values of the 26 standard C/POSIX alphabetic characters as equivalent. Extended latin characters outside of this set are treated as unique octets, irrespective of the current locale.
 
-  **Call shape [`apr_cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L181):**
+  **Call shape [`apr_cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L300):**
 
   ```lm2
   text\apr\cstr_casecmpn(input_str1 input_str2 input_n)
@@ -1614,11 +1614,11 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_25c75f872f774a49).
 
-- [`text\cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L157)
+- [`text\cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L365)
 
   Return `TRUE` iff `str` matches any of the elements of `list`, a list of zero or more glob patterns.
 
-  **Call shape [`apr_cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L157):**
+  **Call shape [`apr_cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L365):**
 
   ```lm2
   text\apr\cstr_match_glob_list(input_str input_list)
@@ -1630,11 +1630,11 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_62136220c38a4d21).
 
-- [`text\cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L164)
+- [`text\cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L372)
 
   Return `TRUE` iff `str` exactly matches any of the elements of `list.`
 
-  **Call shape [`apr_cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L164):**
+  **Call shape [`apr_cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L372):**
 
   ```lm2
   text\apr\cstr_match_list(input_str input_list)
@@ -1646,11 +1646,11 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a7de0f68b5cca661).
 
-- [`text\fnmatch`](../../docs/core_catalog/bindings/text.lm2#L199)
+- [`text\fnmatch`](../../docs/core_catalog/bindings/text.lm2#L318)
 
   Try to match the string to the given pattern, return APR_SUCCESS if match, else return APR_FNM_NOMATCH. Note that there is no such thing as an illegal pattern.
 
-  **Call shape [`apr_fnmatch`](../../docs/core_catalog/bindings/text.lm2#L199):**
+  **Call shape [`apr_fnmatch`](../../docs/core_catalog/bindings/text.lm2#L318):**
 
   ```lm2
   text\apr\fnmatch(input_pattern input_strings input_flags)
@@ -1662,13 +1662,13 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c503ed2843a35086).
 
-- [`text\fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L84)
+- [`text\fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L213)
 
   Determine if the given pattern is a regular expression.
 
   **Result:** non-zero if pattern has any glob characters in it
 
-  **Call shape [`apr_fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L84):**
+  **Call shape [`apr_fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L213):**
 
   ```lm2
   text\apr\fnmatch_test(input_pattern)
@@ -1680,14 +1680,14 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_02268407ea42fabc).
 
-- [`text\match_glob`](../../docs/core_catalog/bindings/text.lm2#L252)
+- [`text\match_glob`](../../docs/core_catalog/bindings/text.lm2#L391)
 
   Find all files that match a specified pattern in a directory. The returned array may be empty even if APR_SUCCESS was returned.
 
   **Result:** APR_SUCCESS if no processing errors occurred, APR error
   code otherwise
 
-  **Call shape [`apr_match_glob`](../../docs/core_catalog/bindings/text.lm2#L252):**
+  **Call shape [`apr_match_glob`](../../docs/core_catalog/bindings/text.lm2#L391):**
 
   ```lm2
   text\apr\match_glob(input_dir_pattern input_result input_p)
@@ -1699,7 +1699,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1b1e1cff6f6941f6).
 
-- [`text\strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L30)
+- [`text\strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L160)
 
   Do a natural order comparison of two strings ignoring the case of the strings.
 
@@ -1707,7 +1707,7 @@ Comparison determines string order; search locates a character or substring. Len
   this returns <0, if they are equivalent it returns 0, and if the
   first string is greater than second string it retuns >0.
 
-  **Call shape [`apr_strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L30):**
+  **Call shape [`apr_strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L160):**
 
   ```lm2
   text\apr\strnatcasecmp(input_a input_b)
@@ -1719,7 +1719,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_632ed7047bb42203).
 
-- [`text\strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L39)
+- [`text\strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L169)
 
   Do a natural order comparison of two strings.
 
@@ -1727,7 +1727,7 @@ Comparison determines string order; search locates a character or substring. Len
   this returns <0, if they are equivalent it returns 0, and if the
   first string is greater than second string it retuns >0.
 
-  **Call shape [`apr_strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L39):**
+  **Call shape [`apr_strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L169):**
 
   ```lm2
   text\apr\strnatcmp(input_a input_b)
@@ -1739,9 +1739,9 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f4e856cdebc56894).
 
-- [`text\strcmp`](../../docs/core_catalog/bindings/text.lm2#L2988)
+- [`text\strcmp`](../../docs/core_catalog/bindings/text.lm2#L3254)
 
-  **Call shape [`gb_strcmp`](../../docs/core_catalog/bindings/text.lm2#L2988):**
+  **Call shape [`gb_strcmp`](../../docs/core_catalog/bindings/text.lm2#L3254):**
 
   ```lm2
   text\gb\strcmp(input_s1 input_s2)
@@ -1753,9 +1753,9 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1d5586ee8f9f0df3).
 
-- [`text\string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3031)
+- [`text\string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3380)
 
-  **Call shape [`gb_string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3031):**
+  **Call shape [`gb_string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3380):**
 
   ```lm2
   text\gb\string_are_equal(input_lhs input_rhs)
@@ -1767,9 +1767,9 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8697b21451608327).
 
-- [`text\strncmp`](../../docs/core_catalog/bindings/text.lm2#L3215)
+- [`text\strncmp`](../../docs/core_catalog/bindings/text.lm2#L3448)
 
-  **Call shape [`gb_strncmp`](../../docs/core_catalog/bindings/text.lm2#L3215):**
+  **Call shape [`gb_strncmp`](../../docs/core_catalog/bindings/text.lm2#L3448):**
 
   ```lm2
   text\gb\strncmp(input_s1 input_s2 input_len)
@@ -1781,9 +1781,9 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_608a47ff2673f4f5).
 
-- [`text\lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1421)
+- [`text\lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1560)
 
-  **Call shape [`lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1421):**
+  **Call shape [`lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1560):**
 
   ```lm2
   text\ea_libc\lmx_ea_strchr(input_s input_c)
@@ -1795,9 +1795,9 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_3a6fd19398f31ffe).
 
-- [`text\lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1427)
+- [`text\lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1566)
 
-  **Call shape [`lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1427):**
+  **Call shape [`lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1566):**
 
   ```lm2
   text\ea_libc\lmx_ea_strchrnul(input_s input_c)
@@ -1809,9 +1809,9 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_0d5d07337858b7a6).
 
-- [`text\lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1229)
+- [`text\lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1368)
 
-  **Call shape [`lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1229):**
+  **Call shape [`lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1368):**
 
   ```lm2
   text\ea_libc\lmx_ea_strcmp(input_a input_b)
@@ -1823,9 +1823,9 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_f16b3223a7de23a8).
 
-- [`text\lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1279)
+- [`text\lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1418)
 
-  **Call shape [`lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1279):**
+  **Call shape [`lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1418):**
 
   ```lm2
   text\ea_libc\lmx_ea_strcspn(input_s input_reject)
@@ -1837,9 +1837,9 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_4b4594aaf822e48b).
 
-- [`text\lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1396)
+- [`text\lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1535)
 
-  **Call shape [`lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1396):**
+  **Call shape [`lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1535):**
 
   ```lm2
   text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
@@ -1851,9 +1851,9 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_893acb003324ce93).
 
-- [`text\lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1433)
+- [`text\lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1572)
 
-  **Call shape [`lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1433):**
+  **Call shape [`lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1572):**
 
   ```lm2
   text\ea_libc\lmx_ea_strrchr(input_s input_c)
@@ -1865,9 +1865,9 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_fe23867f572ba5f5).
 
-- [`text\lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1257)
+- [`text\lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1396)
 
-  **Call shape [`lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1257):**
+  **Call shape [`lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1396):**
 
   ```lm2
   text\ea_libc\lmx_ea_strspn(input_s input_accept)
@@ -1879,9 +1879,9 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_4727878fa1459595).
 
-- [`text\lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1268)
+- [`text\lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1407)
 
-  **Call shape [`lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1268):**
+  **Call shape [`lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1407):**
 
   ```lm2
   text\ea_libc\lmx_ea_strstr(input_s input_needle)
@@ -1893,14 +1893,14 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_aed8f20708db2b49).
 
-- [`text\lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3558)
+- [`text\lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3987)
 
   Check if two interned strings are case-insensitively equal.
 
   **Result:** Result of operation, if not ok then value pointed to by `ret` will
   not be valid.
 
-  **Call shape [`lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3558):**
+  **Call shape [`lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3987):**
 
   ```lm2
   text\libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
@@ -1912,11 +1912,11 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#method-capi_f546403665630b2b).
 
-- [`text\re_compile`](../../docs/core_catalog/bindings/text.lm2#L8313)
+- [`text\re_compile`](../../docs/core_catalog/bindings/text.lm2#L9574)
 
   Compile regex string pattern to a regex_t-array.
 
-  **Call shape [`re_compile`](../../docs/core_catalog/bindings/text.lm2#L8313):**
+  **Call shape [`re_compile`](../../docs/core_catalog/bindings/text.lm2#L9574):**
 
   ```lm2
   text\tiny_regex_c\re_compile(input_pattern)
@@ -1928,11 +1928,11 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.md#method-capi_857e86208a906625).
 
-- [`text\re_match`](../../docs/core_catalog/bindings/text.lm2#L8328)
+- [`text\re_match`](../../docs/core_catalog/bindings/text.lm2#L9589)
 
   Find matches of the txt pattern inside text (will compile automatically first).
 
-  **Call shape [`re_match`](../../docs/core_catalog/bindings/text.lm2#L8328):**
+  **Call shape [`re_match`](../../docs/core_catalog/bindings/text.lm2#L9589):**
 
   ```lm2
   text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
@@ -1944,11 +1944,11 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.md#method-capi_25f09bf8f4ed9160).
 
-- [`text\re_matchp`](../../docs/core_catalog/bindings/text.lm2#L8343)
+- [`text\re_matchp`](../../docs/core_catalog/bindings/text.lm2#L9604)
 
   Find matches of the compiled pattern inside text.
 
-  **Call shape [`re_matchp`](../../docs/core_catalog/bindings/text.lm2#L8343):**
+  **Call shape [`re_matchp`](../../docs/core_catalog/bindings/text.lm2#L9604):**
 
   ```lm2
   text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
@@ -1970,8 +1970,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601: pattern
-        c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601: text
+        const_char_ptr: pattern
+        const_char_ptr: text
         @int: matchlength
         return: int
         run:
@@ -1998,7 +1998,7 @@ The check observes the result and output data:
 | --- | --- |
 | Observe the native int written through matchlength. | `3` |
 
-[LMX example](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2#L59) · [LMX test](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2#L80)
+[LMX example](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2#L60) · [LMX test](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2#L81)
 
 Test execution status: `NOT_RUN`.
 
@@ -2013,13 +2013,13 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 | `n`, `maxlen`, `len`, `num_bytes`, `dst_size`, `dest_len` | Data length or destination capacity. Byte-string units are bytes; bounded methods stay within the specified limit. |
 | `dest`, `dst`, `src`, `other`, `src_a`, `src_a_len`, `src_b`, `src_b_len` | Destination and copy/join sources with their lengths. Vec/nvec supplies parts; sep_chars and chop_whitespace controls splitting and trimming. |
 
-- [`text\strdup`](../../docs/core_catalog/bindings/text.lm2#L7261)
+- [`text\strdup`](../../docs/core_catalog/bindings/text.lm2#L8434)
 
   Allocate a copy of a string.
 
   **Result:** a pointer to the newly-allocated string.
 
-  **Call shape [`SDL_strdup`](../../docs/core_catalog/bindings/text.lm2#L7261):**
+  **Call shape [`SDL_strdup`](../../docs/core_catalog/bindings/text.lm2#L8434):**
 
   ```lm2
   text\sdl\strdup(input_str)
@@ -2057,13 +2057,13 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6bfecf8331e20cb2).
 
-- [`text\strndup`](../../docs/core_catalog/bindings/text.lm2#L7605)
+- [`text\strndup`](../../docs/core_catalog/bindings/text.lm2#L8740)
 
   Allocate a copy of a string, up to n characters.
 
   **Result:** a pointer to the newly-allocated string.
 
-  **Call shape [`SDL_strndup`](../../docs/core_catalog/bindings/text.lm2#L7605):**
+  **Call shape [`SDL_strndup`](../../docs/core_catalog/bindings/text.lm2#L8740):**
 
   ```lm2
   text\sdl\strndup(input_str input_maxlen)
@@ -2075,13 +2075,13 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bb4b97f2346d72da).
 
-- [`text\cpystrn`](../../docs/core_catalog/bindings/text.lm2#L1002)
+- [`text\cpystrn`](../../docs/core_catalog/bindings/text.lm2#L980)
 
   Copy up to dst_size characters from src to dst; does not copy past a NUL terminator in src, but always terminates dst with a NUL regardless.
 
   **Result:** Pointer to the NUL terminator of the destination string, dst
 
-  **Call shape [`apr_cpystrn`](../../docs/core_catalog/bindings/text.lm2#L1002):**
+  **Call shape [`apr_cpystrn`](../../docs/core_catalog/bindings/text.lm2#L980):**
 
   ```lm2
   text\apr\cpystrn(input_dst input_src input_dst_size)
@@ -2093,11 +2093,11 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_19c1783d5f276695).
 
-- [`text\cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L355)
+- [`text\cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L480)
 
   Like apr_cstr_split(), but append to existing `array` instead of creating a new one. Allocate the copied substrings in `pool` (i.e., caller decides whether or not to pass `array`->pool as `pool`).
 
-  **Call shape [`apr_cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L355):**
+  **Call shape [`apr_cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L480):**
 
   ```lm2
   text\apr\cstr_split_append(input_array input_input input_sep_chars input_chop_whitespace input_pool)
@@ -2109,13 +2109,13 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fb196e7cfc44af2c).
 
-- [`text\pmemdup`](../../docs/core_catalog/bindings/text.lm2#L706)
+- [`text\pmemdup`](../../docs/core_catalog/bindings/text.lm2#L813)
 
   Duplicate a block of memory.
 
   **Result:** The new block of memory or NULL if m == NULL
 
-  **Call shape [`apr_pmemdup`](../../docs/core_catalog/bindings/text.lm2#L706):**
+  **Call shape [`apr_pmemdup`](../../docs/core_catalog/bindings/text.lm2#L813):**
 
   ```lm2
   text\apr\pmemdup(input_p input_m input_n)
@@ -2139,13 +2139,13 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_57214cabfddf0ade).
 
-- [`text\pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L690)
+- [`text\pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L896)
 
   Concatenate multiple strings specified in a writev-style vector
 
   **Result:** The new string
 
-  **Call shape [`apr_pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L690):**
+  **Call shape [`apr_pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L896):**
 
   ```lm2
   text\apr\pstrcatv(input_p input_vec input_nvec input_nbytes)
@@ -2157,13 +2157,13 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5d4ac8c23534e143).
 
-- [`text\pstrdup`](../../docs/core_catalog/bindings/text.lm2#L533)
+- [`text\pstrdup`](../../docs/core_catalog/bindings/text.lm2#L658)
 
   duplicate a string into memory allocated out of a pool
 
   **Result:** The new string or NULL if s == NULL
 
-  **Call shape [`apr_pstrdup`](../../docs/core_catalog/bindings/text.lm2#L533):**
+  **Call shape [`apr_pstrdup`](../../docs/core_catalog/bindings/text.lm2#L658):**
 
   ```lm2
   text\apr\pstrdup(input_p input_s)
@@ -2175,13 +2175,13 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_10bbc57a0873c1a0).
 
-- [`text\pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L551)
+- [`text\pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L676)
 
   Create a null-terminated string by making a copy of a sequence of characters and appending a null byte This is a faster alternative to apr_pstrndup(), for use when you know that the string being duplicated really has 'n' or more characters. If the string might contain fewer characters, use apr_pstrndup().
 
   **Result:** The new string or NULL if s == NULL
 
-  **Call shape [`apr_pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L551):**
+  **Call shape [`apr_pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L676):**
 
   ```lm2
   text\apr\pstrmemdup(input_p input_s input_n)
@@ -2193,13 +2193,13 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_70c18b1ef91f5938).
 
-- [`text\pstrndup`](../../docs/core_catalog/bindings/text.lm2#L562)
+- [`text\pstrndup`](../../docs/core_catalog/bindings/text.lm2#L687)
 
   Duplicate at most n characters of a string into memory allocated out of a pool; the new string will be NUL-terminated The amount of memory allocated from the pool is the length of the returned string including the NUL terminator
 
   **Result:** The new string or NULL if s == NULL
 
-  **Call shape [`apr_pstrndup`](../../docs/core_catalog/bindings/text.lm2#L562):**
+  **Call shape [`apr_pstrndup`](../../docs/core_catalog/bindings/text.lm2#L687):**
 
   ```lm2
   text\apr\pstrndup(input_p input_s input_n)
@@ -2211,9 +2211,9 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3fc2951dc009fa86).
 
-- [`text\str_concat`](../../docs/core_catalog/bindings/text.lm2#L3328)
+- [`text\str_concat`](../../docs/core_catalog/bindings/text.lm2#L3746)
 
-  **Call shape [`gb_str_concat`](../../docs/core_catalog/bindings/text.lm2#L3328):**
+  **Call shape [`gb_str_concat`](../../docs/core_catalog/bindings/text.lm2#L3746):**
 
   ```lm2
   text\gb\str_concat(input_dest input_dest_len input_src_a input_src_a_len input_src_b input_src_b_len)
@@ -2225,9 +2225,9 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_767bad30d6031f5e).
 
-- [`text\strcpy`](../../docs/core_catalog/bindings/text.lm2#L3356)
+- [`text\strcpy`](../../docs/core_catalog/bindings/text.lm2#L3686)
 
-  **Call shape [`gb_strcpy`](../../docs/core_catalog/bindings/text.lm2#L3356):**
+  **Call shape [`gb_strcpy`](../../docs/core_catalog/bindings/text.lm2#L3686):**
 
   ```lm2
   text\gb\strcpy(input_dest input_source)
@@ -2239,9 +2239,9 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a552847d2b016ece).
 
-- [`text\string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3040)
+- [`text\string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3389)
 
-  **Call shape [`gb_string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3040):**
+  **Call shape [`gb_string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3389):**
 
   ```lm2
   text\gb\string_allocation_size(input_str)
@@ -2253,9 +2253,9 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7ee94d32bf1689aa).
 
-- [`text\string_append`](../../docs/core_catalog/bindings/text.lm2#L3175)
+- [`text\string_append`](../../docs/core_catalog/bindings/text.lm2#L3662)
 
-  **Call shape [`gb_string_append`](../../docs/core_catalog/bindings/text.lm2#L3175):**
+  **Call shape [`gb_string_append`](../../docs/core_catalog/bindings/text.lm2#L3662):**
 
   ```lm2
   text\gb\string_append(input_str input_other)
@@ -2275,9 +2275,9 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_65b4a0d41341f720).
 
-- [`text\string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3189)
+- [`text\string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3650)
 
-  **Call shape [`gb_string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3189):**
+  **Call shape [`gb_string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3650):**
 
   ```lm2
   text\gb\string_append_length(input_str input_other input_num_bytes)
@@ -2289,9 +2289,9 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_606c6d997b2cd81f).
 
-- [`text\string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3163)
+- [`text\string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3636)
 
-  **Call shape [`gb_string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3163):**
+  **Call shape [`gb_string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3636):**
 
   ```lm2
   text\gb\string_appendc(input_str input_other)
@@ -2303,9 +2303,9 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1a8916caeac40b05).
 
-- [`text\string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3091)
+- [`text\string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3578)
 
-  **Call shape [`gb_string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3091):**
+  **Call shape [`gb_string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3578):**
 
   ```lm2
   text\gb\string_duplicate(input_a input_str)
@@ -2317,9 +2317,9 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f0ec5dc28dff3e1d).
 
-- [`text\string_trim`](../../docs/core_catalog/bindings/text.lm2#L3152)
+- [`text\string_trim`](../../docs/core_catalog/bindings/text.lm2#L3625)
 
-  **Call shape [`gb_string_trim`](../../docs/core_catalog/bindings/text.lm2#L3152):**
+  **Call shape [`gb_string_trim`](../../docs/core_catalog/bindings/text.lm2#L3625):**
 
   ```lm2
   text\gb\string_trim(input_str input_cut_set)
@@ -2331,9 +2331,9 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_12c22550d462ce20).
 
-- [`text\string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L2963)
+- [`text\string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L3345)
 
-  **Call shape [`gb_string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L2963):**
+  **Call shape [`gb_string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L3345):**
 
   ```lm2
   text\gb\string_trim_space(input_str)
@@ -2345,9 +2345,9 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_40565e9e92a13e7c).
 
-- [`text\strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3383)
+- [`text\strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3727)
 
-  **Call shape [`gb_strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3383):**
+  **Call shape [`gb_strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3727):**
 
   ```lm2
   text\gb\strlcpy(input_dest input_source input_len)
@@ -2359,9 +2359,9 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0d1429514e532727).
 
-- [`text\strncpy`](../../docs/core_catalog/bindings/text.lm2#L3370)
+- [`text\strncpy`](../../docs/core_catalog/bindings/text.lm2#L3714)
 
-  **Call shape [`gb_strncpy`](../../docs/core_catalog/bindings/text.lm2#L3370):**
+  **Call shape [`gb_strncpy`](../../docs/core_catalog/bindings/text.lm2#L3714):**
 
   ```lm2
   text\gb\strncpy(input_dest input_source input_len)
@@ -2373,9 +2373,9 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_6a7064eff66fc27a).
 
-- [`text\lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1288)
+- [`text\lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1427)
 
-  **Call shape [`lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1288):**
+  **Call shape [`lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1427):**
 
   ```lm2
   text\ea_libc\lmx_ea_strdup(input_s)
@@ -2387,9 +2387,9 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_4c096699a7ad0c90).
 
-- [`text\lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1483)
+- [`text\lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1622)
 
-  **Call shape [`lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1483):**
+  **Call shape [`lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1622):**
 
   ```lm2
   text\ea_libc\lmx_ea_strndup(input_s input_n)
@@ -2401,14 +2401,14 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_af70e9b7496fadeb).
 
-- [`text\lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L3590)
+- [`text\lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L4019)
 
   Intern a substring.
 
   **Result:** Result of operation, if not OK then the value
   pointed to by `ret` will not be valid.
 
-  **Call shape [`lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L3590):**
+  **Call shape [`lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L4019):**
 
   ```lm2
   text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
@@ -2431,11 +2431,11 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 | `len`, `slen`, `srclen`, `bufsize` | Data length or destination capacity. Byte-string units are bytes; bounded methods stay within the specified limit. |
 | `escaped`, `colon`, `dest`, `quote`, `reserved`, `forbid`, `plus`, `partial` | Escaping/parsing output, characters and flags for the selected format. Sep sets the delimiter; token_context/cont retains the position between tokenization calls. |
 
-- [`text\cstr_split`](../../docs/core_catalog/bindings/text.lm2#L216)
+- [`text\cstr_split`](../../docs/core_catalog/bindings/text.lm2#L335)
 
   Divide `input` into substrings, interpreting any char from `sep` as a token separator.
 
-  **Call shape [`apr_cstr_split`](../../docs/core_catalog/bindings/text.lm2#L216):**
+  **Call shape [`apr_cstr_split`](../../docs/core_catalog/bindings/text.lm2#L335):**
 
   ```lm2
   text\apr\cstr_split(input_input input_sep_chars input_chop_whitespace input_pool)
@@ -2447,11 +2447,11 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_da04f6f860128155).
 
-- [`text\cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L267)
+- [`text\cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L406)
 
   Get the next token from `*str` interpreting any char from `sep` as a token separator. Separators at the beginning of `str` will be skipped. Returns a pointer to the beginning of the first token in `*str` or NULL if no token is left. Modifies `str` such that the next call will return the next token.
 
-  **Call shape [`apr_cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L267):**
+  **Call shape [`apr_cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L406):**
 
   ```lm2
   text\apr\cstr_tokenize(input_sep input_str)
@@ -2463,14 +2463,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a61220feb4e1dbd6).
 
-- [`text\escape_echo`](../../docs/core_catalog/bindings/text.lm2#L964)
+- [`text\escape_echo`](../../docs/core_catalog/bindings/text.lm2#L1049)
 
   Escape control characters in a string, as performed by the shell's 'echo' command. Characters are replaced as follows: \`alert` (bell), \`backspace`, \\f form feed, \\n new line, \\r carriage return, \\t horizontal tab, \\v vertical tab, \\ backslash.
 
   **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
   detected or the string was NULL
 
-  **Call shape [`apr_escape_echo`](../../docs/core_catalog/bindings/text.lm2#L964):**
+  **Call shape [`apr_escape_echo`](../../docs/core_catalog/bindings/text.lm2#L1049):**
 
   ```lm2
   text\apr\escape_echo(input_escaped input_str input_slen input_quote input_len)
@@ -2482,14 +2482,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c75ccc117ee11c48).
 
-- [`text\escape_entity`](../../docs/core_catalog/bindings/text.lm2#L984)
+- [`text\escape_entity`](../../docs/core_catalog/bindings/text.lm2#L1069)
 
   Apply entity encoding to a string. Characters are replaced as follows: '<' becomes '\<', '>' becomes '\>', '&' becomes '\&', the double quote becomes '\"" and the single quote becomes '\''.
 
   **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
   detected or the string was NULL
 
-  **Call shape [`apr_escape_entity`](../../docs/core_catalog/bindings/text.lm2#L984):**
+  **Call shape [`apr_escape_entity`](../../docs/core_catalog/bindings/text.lm2#L1069):**
 
   ```lm2
   text\apr\escape_entity(input_escaped input_str input_slen input_toasc input_len)
@@ -2501,13 +2501,13 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f75cd60bbac14859).
 
-- [`text\escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1040)
+- [`text\escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1165)
 
   Convert binary data to a hex encoding.
 
   **Result:** APR_SUCCESS, or APR_NOTFOUND if the string was NULL
 
-  **Call shape [`apr_escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1040):**
+  **Call shape [`apr_escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1165):**
 
   ```lm2
   text\apr\escape_hex(input_dest input_src input_srclen input_colon input_len)
@@ -2519,13 +2519,13 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9feb97c3afad6cd3).
 
-- [`text\escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1060)
+- [`text\escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1185)
 
   Apply LDAP escaping to binary data. Characters from RFC4514 and RFC4515 are escaped with their hex equivalents.
 
   **Result:** APR_SUCCESS, or APR_NOTFOUND if the string was NULL
 
-  **Call shape [`apr_escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1060):**
+  **Call shape [`apr_escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1185):**
 
   ```lm2
   text\apr\escape_ldap(input_dest input_src input_srclen input_flags input_len)
@@ -2537,14 +2537,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ce0dbe7f794cfc9d).
 
-- [`text\escape_path`](../../docs/core_catalog/bindings/text.lm2#L943)
+- [`text\escape_path`](../../docs/core_catalog/bindings/text.lm2#L1028)
 
   Converts an OS path to a URL, in an OS dependent way, as defined in RFC1808. In all cases if a ':' occurs before the first '/' in the URL, the URL should be prefixed with "./" (or the ':' escaped). In the case of Unix, this means leaving '/' alone, but otherwise doing what escape_path_segment() does. For efficiency reasons, we don't use escape_path_segment(), which is provided for reference. Again, RFC 1808 is where this stuff is defined.
 
   **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
   detected or if the string was NULL
 
-  **Call shape [`apr_escape_path`](../../docs/core_catalog/bindings/text.lm2#L943):**
+  **Call shape [`apr_escape_path`](../../docs/core_catalog/bindings/text.lm2#L1028):**
 
   ```lm2
   text\apr\escape_path(input_escaped input_path input_slen input_partial input_len)
@@ -2556,14 +2556,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1776000e12102593).
 
-- [`text\escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L880)
+- [`text\escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L1087)
 
   Escape a path segment, as defined in RFC1808.
 
   **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
   detected or the string was NULL
 
-  **Call shape [`apr_escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L880):**
+  **Call shape [`apr_escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L1087):**
 
   ```lm2
   text\apr\escape_path_segment(input_escaped input_str input_slen input_len)
@@ -2575,14 +2575,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_72e952d197f1cf64).
 
-- [`text\escape_shell`](../../docs/core_catalog/bindings/text.lm2#L890)
+- [`text\escape_shell`](../../docs/core_catalog/bindings/text.lm2#L1097)
 
   Perform shell escaping on the provided string.
 
   **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
   detected or the string was NULL
 
-  **Call shape [`apr_escape_shell`](../../docs/core_catalog/bindings/text.lm2#L890):**
+  **Call shape [`apr_escape_shell`](../../docs/core_catalog/bindings/text.lm2#L1097):**
 
   ```lm2
   text\apr\escape_shell(input_escaped input_str input_slen input_len)
@@ -2594,14 +2594,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0460221c9d7632a6).
 
-- [`text\escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L900)
+- [`text\escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L1107)
 
   Urlencode a string, as defined in http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.1.
 
   **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
   detected or if the stirng was NULL
 
-  **Call shape [`apr_escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L900):**
+  **Call shape [`apr_escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L1107):**
 
   ```lm2
   text\apr\escape_urlencoded(input_escaped input_str input_slen input_len)
@@ -2613,7 +2613,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bab85f5ed6b14f12).
 
-- [`text\getopt`](../../docs/core_catalog/bindings/text.lm2#L403)
+- [`text\getopt`](../../docs/core_catalog/bindings/text.lm2#L501)
 
   Parse the options initialized by apr_getopt_init().
 
@@ -2624,7 +2624,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   APR_BADARG   --  No argument followed the option flag
   APR_SUCCESS  --  The next option was found.
 
-  **Call shape [`apr_getopt`](../../docs/core_catalog/bindings/text.lm2#L403):**
+  **Call shape [`apr_getopt`](../../docs/core_catalog/bindings/text.lm2#L501):**
 
   ```lm2
   text\apr\getopt(input_os input_opts input_option_ch input_option_arg)
@@ -2636,11 +2636,11 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cb3298ea05feb940).
 
-- [`text\getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1092)
+- [`text\getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1217)
 
   Initialize the arguments for parsing by apr_getopt(). Arguments 3 and 4 are most commonly argc and argv from main(argc, argv) The (*os)->errfn is initialized to fprintf(stderr... but may be overridden.
 
-  **Call shape [`apr_getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1092):**
+  **Call shape [`apr_getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1217):**
 
   ```lm2
   text\apr\getopt_init(input_os input_cont input_argc input_argv)
@@ -2652,7 +2652,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2d9d7b53a30c3592).
 
-- [`text\getopt_long`](../../docs/core_catalog/bindings/text.lm2#L382)
+- [`text\getopt_long`](../../docs/core_catalog/bindings/text.lm2#L528)
 
   Parse the options initialized by apr_getopt_init(), accepting long options beginning with "--" in addition to single-character options beginning with "-".
 
@@ -2669,7 +2669,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   after arguments, and os->argv will be permuted to leave non-option arguments
   at the end (the original argv is unaffected).
 
-  **Call shape [`apr_getopt_long`](../../docs/core_catalog/bindings/text.lm2#L382):**
+  **Call shape [`apr_getopt_long`](../../docs/core_catalog/bindings/text.lm2#L528):**
 
   ```lm2
   text\apr\getopt_long(input_os input_opts input_option_ch input_option_arg)
@@ -2681,11 +2681,11 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0c1366c721fc4af2).
 
-- [`text\password_get`](../../docs/core_catalog/bindings/text.lm2#L233)
+- [`text\password_get`](../../docs/core_catalog/bindings/text.lm2#L352)
 
   Display a prompt and read in the password from stdin. If the password entered must be truncated to fit in the provided buffer, APR_ENAMETOOLONG will be returned. Note that the bufsize paramater is passed by reference for no reason; its value will never be modified by the apr_password_get() function.
 
-  **Call shape [`apr_password_get`](../../docs/core_catalog/bindings/text.lm2#L233):**
+  **Call shape [`apr_password_get`](../../docs/core_catalog/bindings/text.lm2#L352):**
 
   ```lm2
   text\apr\password_get(input_prompt input_pwbuf input_bufsize)
@@ -2697,14 +2697,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_08b2fd8c4cf62db8).
 
-- [`text\pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L613)
+- [`text\pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L744)
 
   Escape control characters in a string, as performed by the shell's 'echo' command, and return the results from a pool. Characters are replaced as follows: \`alert` (bell), \`backspace`, \\f form feed, \\n new line, \\r carriage return, \\t horizontal tab, \\v vertical tab, \\ backslash.
 
   **Result:** A string allocated from the pool on success, the original string
   if no characters are encoded or the string is NULL.
 
-  **Call shape [`apr_pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L613):**
+  **Call shape [`apr_pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L744):**
 
   ```lm2
   text\apr\pescape_echo(input_p input_str input_quote)
@@ -2716,14 +2716,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_439c88530ec57253).
 
-- [`text\pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L631)
+- [`text\pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L762)
 
   Apply entity encoding to a string, returning the result from a pool. Characters are replaced as follows: '<' becomes '\<', '>' becomes '\>', '&' becomes '\&', the double quote becomes '\"" and the single quote becomes '\''.
 
   **Result:** A string allocated from the pool on success, the original string
   if no characters are encoded or the string is NULL.
 
-  **Call shape [`apr_pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L631):**
+  **Call shape [`apr_pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L762):**
 
   ```lm2
   text\apr\pescape_entity(input_p input_str input_toasc)
@@ -2735,14 +2735,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ef04623a076492de).
 
-- [`text\pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L743)
+- [`text\pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L831)
 
   Convert binary data to a hex encoding, and return the results from a pool.
 
   **Result:** A zero padded buffer allocated from the pool on success, or
   NULL if src was NULL.
 
-  **Call shape [`apr_pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L743):**
+  **Call shape [`apr_pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L831):**
 
   ```lm2
   text\apr\pescape_hex(input_p input_src input_slen input_colon)
@@ -2754,14 +2754,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8026b71bc847ee57).
 
-- [`text\pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L725)
+- [`text\pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L850)
 
   Apply LDAP escaping to binary data, and return the results from a pool. Characters from RFC4514 and RFC4515 are escaped with their hex equivalents.
 
   **Result:** A zero padded buffer allocated from the pool on success, or
   NULL if src was NULL.
 
-  **Call shape [`apr_pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L725):**
+  **Call shape [`apr_pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L850):**
 
   ```lm2
   text\apr\pescape_ldap(input_p input_src input_slen input_flags)
@@ -2773,14 +2773,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_98649d336583e089).
 
-- [`text\pescape_path`](../../docs/core_catalog/bindings/text.lm2#L595)
+- [`text\pescape_path`](../../docs/core_catalog/bindings/text.lm2#L726)
 
   Converts an OS path to a URL, in an OS dependent way, as defined in RFC1808, returning the result from a pool.
 
   **Result:** A string allocated from the pool on success, the original string
   if no characters are encoded or if the string was NULL.
 
-  **Call shape [`apr_pescape_path`](../../docs/core_catalog/bindings/text.lm2#L595):**
+  **Call shape [`apr_pescape_path`](../../docs/core_catalog/bindings/text.lm2#L726):**
 
   ```lm2
   text\apr\pescape_path(input_p input_str input_partial)
@@ -2792,14 +2792,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_67f6e595732efb9f).
 
-- [`text\pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L489)
+- [`text\pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L614)
 
   Escape a path segment, as defined in RFC1808, returning the result from a pool.
 
   **Result:** A string allocated from the pool on success, the original string
   if no characters are encoded or the string is NULL.
 
-  **Call shape [`apr_pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L489):**
+  **Call shape [`apr_pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L614):**
 
   ```lm2
   text\apr\pescape_path_segment(input_p input_str)
@@ -2811,14 +2811,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5ec4c2fc29c4905b).
 
-- [`text\pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L498)
+- [`text\pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L623)
 
   Perform shell escaping on the provided string, returning the result from the pool.
 
   **Result:** the encoded string, allocated from the pool, or the original
   string if no escaping took place or the string was NULL.
 
-  **Call shape [`apr_pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L498):**
+  **Call shape [`apr_pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L623):**
 
   ```lm2
   text\apr\pescape_shell(input_p input_str)
@@ -2830,14 +2830,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e3f5be933867d5a9).
 
-- [`text\pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L508)
+- [`text\pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L633)
 
   Urlencode a string, as defined in http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.1, returning the result from a pool.
 
   **Result:** A string allocated from the pool on success, the original string
   if no characters are encoded or if the string was NULL.
 
-  **Call shape [`apr_pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L508):**
+  **Call shape [`apr_pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L633):**
 
   ```lm2
   text\apr\pescape_urlencoded(input_p input_str)
@@ -2849,14 +2849,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2f4f6874bb5ca484).
 
-- [`text\punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L520)
+- [`text\punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L645)
 
   Decodes html entities or numeric character references in a string. If the string to be unescaped is syntactically incorrect, then the following fixups will be made: unknown entities will be left undecoded; references to unused numeric characters will be deleted. In particular, � will not be decoded, but will be deleted.
 
   **Result:** A string allocated from the pool on success, the original string
   if no characters are encoded or the string is NULL.
 
-  **Call shape [`apr_punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L520):**
+  **Call shape [`apr_punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L645):**
 
   ```lm2
   text\apr\punescape_entity(input_p input_str)
@@ -2868,14 +2868,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dfd8f651bff7f9bf).
 
-- [`text\punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L672)
+- [`text\punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L781)
 
   Convert hex encoding to binary data, and return the results from a pool. If the colon character appears between pairs of hex digits, it will be ignored.
 
   **Result:** A buffer allocated from the pool on success, or NULL if src was
   NULL, or a bad character was present.
 
-  **Call shape [`apr_punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L672):**
+  **Call shape [`apr_punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L781):**
 
   ```lm2
   text\apr\punescape_hex(input_p input_str input_colon input_len)
@@ -2887,7 +2887,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4b6935b0cc14a460).
 
-- [`text\punescape_url`](../../docs/core_catalog/bindings/text.lm2#L653)
+- [`text\punescape_url`](../../docs/core_catalog/bindings/text.lm2#L709)
 
   Unescapes a URL, leaving reserved characters intact, returning the result from a pool.
 
@@ -2896,7 +2896,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   or if a character on the forbid list is found, or if the original string
   was NULL.
 
-  **Call shape [`apr_punescape_url`](../../docs/core_catalog/bindings/text.lm2#L653):**
+  **Call shape [`apr_punescape_url`](../../docs/core_catalog/bindings/text.lm2#L709):**
 
   ```lm2
   text\apr\punescape_url(input_p input_url input_forbid input_reserved input_plus)
@@ -2908,11 +2908,11 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8911c3512dc69be3).
 
-- [`text\tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L302)
+- [`text\tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L441)
 
   Convert the arguments to a program from one string to an array of strings terminated by a NULL pointer
 
-  **Call shape [`apr_tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L302):**
+  **Call shape [`apr_tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L441):**
 
   ```lm2
   text\apr\tokenize_to_argv(input_arg_str input_argv_out input_token_context)
@@ -2924,14 +2924,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3ee8a3f6ef50feaa).
 
-- [`text\unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L920)
+- [`text\unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L1127)
 
   Decodes html entities or numeric character references in a string. If the string to be unescaped is syntactically incorrect, then the following fixups will be made: unknown entities will be left undecoded; references to unused numeric characters will be deleted. In particular, � will not be decoded, but will be deleted.
 
   **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
   detected or the string was NULL
 
-  **Call shape [`apr_unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L920):**
+  **Call shape [`apr_unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L1127):**
 
   ```lm2
   text\apr\unescape_entity(input_unescaped input_str input_slen input_len)
@@ -2943,14 +2943,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a15ab67580cd2856).
 
-- [`text\unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L336)
+- [`text\unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L461)
 
   Convert hex encoded string to binary data.
 
   **Result:** APR_SUCCESS, or APR_NOTFOUND if the string was NULL, or APR_BADCH
   if a non hex character is present.
 
-  **Call shape [`apr_unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L336):**
+  **Call shape [`apr_unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L461):**
 
   ```lm2
   text\apr\unescape_hex(input_dest input_str input_slen input_colon input_len)
@@ -2962,7 +2962,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_322dab08ab10f540).
 
-- [`text\unescape_url`](../../docs/core_catalog/bindings/text.lm2#L862)
+- [`text\unescape_url`](../../docs/core_catalog/bindings/text.lm2#L1005)
 
   Unescapes a URL, leaving reserved characters intact.
 
@@ -2970,7 +2970,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   decoded or the string is NULL, APR_EINVAL if a bad escape sequence is
   found, APR_BADCH if a character on the forbid list is found.
 
-  **Call shape [`apr_unescape_url`](../../docs/core_catalog/bindings/text.lm2#L862):**
+  **Call shape [`apr_unescape_url`](../../docs/core_catalog/bindings/text.lm2#L1005):**
 
   ```lm2
   text\apr\unescape_url(input_escaped input_url input_slen input_forbid input_reserved input_plus input_len)
@@ -2995,13 +2995,13 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 | `n` | Data length or destination capacity. Byte-string units are bytes; bounded methods stay within the specified limit. |
 | `base`, `endp`, `end`, `minval`, `maxval`, `delimiters`, `delim`, `saveptr` | Numeric base, end-of-parse output and permitted bounds. Delim/saveptr/state services separate incremental tokenization operations. |
 
-- [`text\atof`](../../docs/core_catalog/bindings/text.lm2#L7272)
+- [`text\atof`](../../docs/core_catalog/bindings/text.lm2#L8412)
 
   Parse a `double` from a string.
 
   **Result:** the parsed `double`.
 
-  **Call shape [`SDL_atof`](../../docs/core_catalog/bindings/text.lm2#L7272):**
+  **Call shape [`SDL_atof`](../../docs/core_catalog/bindings/text.lm2#L8412):**
 
   ```lm2
   text\sdl\atof(input_str)
@@ -3013,13 +3013,13 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0777016e825c90a8).
 
-- [`text\atoi`](../../docs/core_catalog/bindings/text.lm2#L7283)
+- [`text\atoi`](../../docs/core_catalog/bindings/text.lm2#L8423)
 
   Parse an `int` from a string.
 
   **Result:** the parsed `int`.
 
-  **Call shape [`SDL_atoi`](../../docs/core_catalog/bindings/text.lm2#L7283):**
+  **Call shape [`SDL_atoi`](../../docs/core_catalog/bindings/text.lm2#L8423):**
 
   ```lm2
   text\sdl\atoi(input_str)
@@ -3043,13 +3043,13 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f03b9f72039052f).
 
-- [`text\strtod`](../../docs/core_catalog/bindings/text.lm2#L7522)
+- [`text\strtod`](../../docs/core_catalog/bindings/text.lm2#L8657)
 
   Parse a `double` from a string.
 
   **Result:** the parsed `double`, or 0 if no number could be parsed.
 
-  **Call shape [`SDL_strtod`](../../docs/core_catalog/bindings/text.lm2#L7522):**
+  **Call shape [`SDL_strtod`](../../docs/core_catalog/bindings/text.lm2#L8657):**
 
   ```lm2
   text\sdl\strtod(input_str input_endp)
@@ -3061,13 +3061,13 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_afbb07ff70dd9296).
 
-- [`text\strtok_r`](../../docs/core_catalog/bindings/text.lm2#L7698)
+- [`text\strtok_r`](../../docs/core_catalog/bindings/text.lm2#L8817)
 
   This works exactly like strtok_r() but doesn't require access to a C runtime.
 
   **Result:** A pointer to the next token, or NULL if no tokens remain.
 
-  **Call shape [`SDL_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L7698):**
+  **Call shape [`SDL_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L8817):**
 
   ```lm2
   text\sdl\strtok_r(input_str input_delim input_saveptr)
@@ -3079,13 +3079,13 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbc7a0273498042f).
 
-- [`text\strtol`](../../docs/core_catalog/bindings/text.lm2#L7591)
+- [`text\strtol`](../../docs/core_catalog/bindings/text.lm2#L8675)
 
   Parse a `long` from a string.
 
   **Result:** the parsed `long`, or 0 if no number could be parsed.
 
-  **Call shape [`SDL_strtol`](../../docs/core_catalog/bindings/text.lm2#L7591):**
+  **Call shape [`SDL_strtol`](../../docs/core_catalog/bindings/text.lm2#L8675):**
 
   ```lm2
   text\sdl\strtol(input_str input_endp input_base)
@@ -3097,13 +3097,13 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8a73dd07805b93c9).
 
-- [`text\strtoll`](../../docs/core_catalog/bindings/text.lm2#L7540)
+- [`text\strtoll`](../../docs/core_catalog/bindings/text.lm2#L8692)
 
   Parse a `long long` from a string.
 
   **Result:** the parsed `long long`, or 0 if no number could be parsed.
 
-  **Call shape [`SDL_strtoll`](../../docs/core_catalog/bindings/text.lm2#L7540):**
+  **Call shape [`SDL_strtoll`](../../docs/core_catalog/bindings/text.lm2#L8692):**
 
   ```lm2
   text\sdl\strtoll(input_str input_endp input_base)
@@ -3115,13 +3115,13 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c20edce08038cb6b).
 
-- [`text\strtoul`](../../docs/core_catalog/bindings/text.lm2#L7557)
+- [`text\strtoul`](../../docs/core_catalog/bindings/text.lm2#L8709)
 
   Parse an `unsigned long` from a string.
 
   **Result:** the parsed `unsigned long`, or 0 if no number could be parsed.
 
-  **Call shape [`SDL_strtoul`](../../docs/core_catalog/bindings/text.lm2#L7557):**
+  **Call shape [`SDL_strtoul`](../../docs/core_catalog/bindings/text.lm2#L8709):**
 
   ```lm2
   text\sdl\strtoul(input_str input_endp input_base)
@@ -3133,14 +3133,14 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_302ef9ea76893ffa).
 
-- [`text\strtoull`](../../docs/core_catalog/bindings/text.lm2#L7574)
+- [`text\strtoull`](../../docs/core_catalog/bindings/text.lm2#L8726)
 
   Parse an `unsigned long long` from a string.
 
   **Result:** the parsed `unsigned long long`, or 0 if no number could be
   parsed.
 
-  **Call shape [`SDL_strtoull`](../../docs/core_catalog/bindings/text.lm2#L7574):**
+  **Call shape [`SDL_strtoull`](../../docs/core_catalog/bindings/text.lm2#L8726):**
 
   ```lm2
   text\sdl\strtoull(input_str input_endp input_base)
@@ -3152,13 +3152,13 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bfa45d3c0e5a30c).
 
-- [`text\vsscanf`](../../docs/core_catalog/bindings/text.lm2#L7443)
+- [`text\vsscanf`](../../docs/core_catalog/bindings/text.lm2#L8642)
 
   This works exactly like vsscanf() but doesn't require access to a C runtime.
 
   **Result:** the number of items that matched the format string.
 
-  **Call shape [`SDL_vsscanf`](../../docs/core_catalog/bindings/text.lm2#L7443):**
+  **Call shape [`SDL_vsscanf`](../../docs/core_catalog/bindings/text.lm2#L8642):**
 
   ```lm2
   text\sdl\vsscanf(input_text input_fmt input_ap)
@@ -3170,14 +3170,14 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7b793038ed1152f).
 
-- [`text\atoi64`](../../docs/core_catalog/bindings/text.lm2#L51)
+- [`text\atoi64`](../../docs/core_catalog/bindings/text.lm2#L180)
 
   parse a base-10 numeric string into a 64-bit numeric value. Equivalent to apr_strtoi64(buf, (char**)NULL, 10).
 
   **Result:** The numeric value of the string.  On overflow, errno is set
   to ERANGE.  On success, errno is set to 0.
 
-  **Call shape [`apr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L51):**
+  **Call shape [`apr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L180):**
 
   ```lm2
   text\apr\atoi64(input_buf)
@@ -3189,11 +3189,11 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1816d53010ddb39e).
 
-- [`text\cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1074)
+- [`text\cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1199)
 
   Parse the C string `str` into a 32 bit number, and return it in `*n.` Assume that the number is represented in base 10. Raise an error if conversion fails (e.g. due to overflow).
 
-  **Call shape [`apr_cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1074):**
+  **Call shape [`apr_cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1199):**
 
   ```lm2
   text\apr\cstr_atoi(input_n input_str)
@@ -3205,11 +3205,11 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_34cd3dcb19149a75).
 
-- [`text\cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L417)
+- [`text\cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L542)
 
   Parse the C string `str` into a 64 bit number, and return it in `*n.` Assume that the number is represented in base 10. Raise an error if conversion fails (e.g. due to overflow).
 
-  **Call shape [`apr_cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L417):**
+  **Call shape [`apr_cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L542):**
 
   ```lm2
   text\apr\cstr_atoi64(input_n input_str)
@@ -3221,11 +3221,11 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cfe5c5a79504024b).
 
-- [`text\cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L438)
+- [`text\cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L563)
 
   Parse the C string `str` into a 64 bit number, and return it in `*n.` Assume that the number is represented in base `base.` Raise an error if conversion fails (e.g. due to overflow), or if the converted number is smaller than `minval` or larger than `maxval.`
 
-  **Call shape [`apr_cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L438):**
+  **Call shape [`apr_cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L563):**
 
   ```lm2
   text\apr\cstr_strtoi64(input_n input_str input_minval input_maxval input_base)
@@ -3237,11 +3237,11 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_67a569395887c8c2).
 
-- [`text\cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L792)
+- [`text\cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L931)
 
   Parse the C string `str` into an unsigned 64 bit number, and return it in `*n.` Assume that the number is represented in base `base.` Raise an error if conversion fails (e.g. due to overflow), or if the converted number is smaller than `minval` or larger than `maxval.`
 
-  **Call shape [`apr_cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L792):**
+  **Call shape [`apr_cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L931):**
 
   ```lm2
   text\apr\cstr_strtoui64(input_n input_str input_minval input_maxval input_base)
@@ -3253,11 +3253,11 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_edd19154dbe31d33).
 
-- [`text\strtoff`](../../docs/core_catalog/bindings/text.lm2#L460)
+- [`text\strtoff`](../../docs/core_catalog/bindings/text.lm2#L585)
 
   Convert a numeric string into an apr_off_t numeric value. *end breaks type safety; where *buf is const, *end needs to be declared as const in APR 2.0
 
-  **Call shape [`apr_strtoff`](../../docs/core_catalog/bindings/text.lm2#L460):**
+  **Call shape [`apr_strtoff`](../../docs/core_catalog/bindings/text.lm2#L585):**
 
   ```lm2
   text\apr\strtoff(input_offset input_buf input_end input_base)
@@ -3269,14 +3269,14 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3dd159736f622e34).
 
-- [`text\strtoi64`](../../docs/core_catalog/bindings/text.lm2#L287)
+- [`text\strtoi64`](../../docs/core_catalog/bindings/text.lm2#L426)
 
   parse a numeric string into a 64-bit numeric value
 
   **Result:** The numeric value of the string.  On overflow, errno is set
   to ERANGE.  On success, errno is set to 0.
 
-  **Call shape [`apr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L287):**
+  **Call shape [`apr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L426):**
 
   ```lm2
   text\apr\strtoi64(input_buf input_end input_base)
@@ -3288,13 +3288,13 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_512a8872340ea112).
 
-- [`text\strtok`](../../docs/core_catalog/bindings/text.lm2#L1020)
+- [`text\strtok`](../../docs/core_catalog/bindings/text.lm2#L1145)
 
   Split a string into separate null-terminated tokens. The tokens are delimited in the string by one or more characters from the sep argument.
 
   **Result:** The next token from the string
 
-  **Call shape [`apr_strtok`](../../docs/core_catalog/bindings/text.lm2#L1020):**
+  **Call shape [`apr_strtok`](../../docs/core_catalog/bindings/text.lm2#L1145):**
 
   ```lm2
   text\apr\strtok(input_str input_sep input_last)
@@ -3306,9 +3306,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d47d5b4be968b85e).
 
-- [`text\gb\strtok`](../../docs/core_catalog/bindings/text.lm2#L3397)
+- [`text\gb\strtok`](../../docs/core_catalog/bindings/text.lm2#L3700)
 
-  **Call shape [`gb_strtok`](../../docs/core_catalog/bindings/text.lm2#L3397):**
+  **Call shape [`gb_strtok`](../../docs/core_catalog/bindings/text.lm2#L3700):**
 
   ```lm2
   text\gb\strtok(input_output input_src input_delimit)
@@ -3320,9 +3320,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_03c141618fd14d3b).
 
-- [`text\lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1495)
+- [`text\lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1634)
 
-  **Call shape [`lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1495):**
+  **Call shape [`lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1634):**
 
   ```lm2
   text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
@@ -3334,9 +3334,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_c386dfe19cc64895).
 
-- [`text\lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1509)
+- [`text\lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1648)
 
-  **Call shape [`lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1509):**
+  **Call shape [`lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1648):**
 
   ```lm2
   text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
@@ -3348,9 +3348,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_c9c6d0a2e021197d).
 
-- [`text\lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1447)
+- [`text\lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1586)
 
-  **Call shape [`lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1447):**
+  **Call shape [`lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1586):**
 
   ```lm2
   text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
@@ -3362,9 +3362,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_200a47fe616baea8).
 
-- [`text\lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1460)
+- [`text\lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1599)
 
-  **Call shape [`lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1460):**
+  **Call shape [`lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1599):**
 
   ```lm2
   text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
@@ -3382,9 +3382,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 | --- | --- |
 | `result`, `d`, `f`, `precision` | The floating-point number and Ryū output buffer. Precision sets decimal digits for fixed/exp variants; shortest variants choose the representation automatically. |
 
-- [`text\d2exp`](../../docs/core_catalog/bindings/text.lm2#L7065)
+- [`text\d2exp`](../../docs/core_catalog/bindings/text.lm2#L8178)
 
-  **Call shape [`d2exp`](../../docs/core_catalog/bindings/text.lm2#L7065):**
+  **Call shape [`d2exp`](../../docs/core_catalog/bindings/text.lm2#L8178):**
 
   ```lm2
   text\ryu\d2exp(input_d input_precision)
@@ -3396,9 +3396,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_11025e2f6345f24a).
 
-- [`text\d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L7104)
+- [`text\d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L8217)
 
-  **Call shape [`d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L7104):**
+  **Call shape [`d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L8217):**
 
   ```lm2
   text\ryu\d2exp_buffered(input_d input_precision input_result)
@@ -3410,9 +3410,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_77ce8f061c5aaffe).
 
-- [`text\d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7085)
+- [`text\d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8198)
 
-  **Call shape [`d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7085):**
+  **Call shape [`d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8198):**
 
   ```lm2
   text\ryu\d2exp_buffered_n(input_d input_precision input_result)
@@ -3424,9 +3424,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_cdbcbe22a8a84fae).
 
-- [`text\d2fixed`](../../docs/core_catalog/bindings/text.lm2#L7071)
+- [`text\d2fixed`](../../docs/core_catalog/bindings/text.lm2#L8184)
 
-  **Call shape [`d2fixed`](../../docs/core_catalog/bindings/text.lm2#L7071):**
+  **Call shape [`d2fixed`](../../docs/core_catalog/bindings/text.lm2#L8184):**
 
   ```lm2
   text\ryu\d2fixed(input_d input_precision)
@@ -3438,9 +3438,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_b5fb26a82ffe72f5).
 
-- [`text\d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L7111)
+- [`text\d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L8224)
 
-  **Call shape [`d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L7111):**
+  **Call shape [`d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L8224):**
 
   ```lm2
   text\ryu\d2fixed_buffered(input_d input_precision input_result)
@@ -3452,9 +3452,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_72fc51554d93895d).
 
-- [`text\d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7092)
+- [`text\d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8205)
 
-  **Call shape [`d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7092):**
+  **Call shape [`d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8205):**
 
   ```lm2
   text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
@@ -3466,9 +3466,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_186a896bcd88ac05).
 
-- [`text\d2s`](../../docs/core_catalog/bindings/text.lm2#L7043)
+- [`text\d2s`](../../docs/core_catalog/bindings/text.lm2#L8134)
 
-  **Call shape [`d2s`](../../docs/core_catalog/bindings/text.lm2#L7043):**
+  **Call shape [`d2s`](../../docs/core_catalog/bindings/text.lm2#L8134):**
 
   ```lm2
   text\ryu\d2s(input_f)
@@ -3480,9 +3480,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_fd0a3185c5797f11).
 
-- [`text\d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7133)
+- [`text\d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8166)
 
-  **Call shape [`d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7133):**
+  **Call shape [`d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8166):**
 
   ```lm2
   text\ryu\d2s_buffered(input_f input_result)
@@ -3494,9 +3494,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_ff5cc0f5708b61df).
 
-- [`text\d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7123)
+- [`text\d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8156)
 
-  **Call shape [`d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7123):**
+  **Call shape [`d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8156):**
 
   ```lm2
   text\ryu\d2s_buffered_n(input_f input_result)
@@ -3508,9 +3508,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_03546f11cfae0158).
 
-- [`text\f2s`](../../docs/core_catalog/bindings/text.lm2#L7053)
+- [`text\f2s`](../../docs/core_catalog/bindings/text.lm2#L8144)
 
-  **Call shape [`f2s`](../../docs/core_catalog/bindings/text.lm2#L7053):**
+  **Call shape [`f2s`](../../docs/core_catalog/bindings/text.lm2#L8144):**
 
   ```lm2
   text\ryu\f2s(input_f)
@@ -3522,9 +3522,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_21c07d03e1e746aa).
 
-- [`text\f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7155)
+- [`text\f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8246)
 
-  **Call shape [`f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7155):**
+  **Call shape [`f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8246):**
 
   ```lm2
   text\ryu\f2s_buffered(input_f input_result)
@@ -3536,9 +3536,9 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_8caf7ed9e43a3908).
 
-- [`text\f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7145)
+- [`text\f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8236)
 
-  **Call shape [`f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7145):**
+  **Call shape [`f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8236):**
 
   ```lm2
   text\ryu\f2s_buffered_n(input_f input_result)
@@ -3582,7 +3582,7 @@ The check observes the result and output data:
 | --- | --- |
 | The first three bytes are ASCII 1E0; no terminator is promised by d2s_buffered_n. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[49, 69, 48]` |
 
-[LMX example](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2#L55) · [LMX test](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2#L75)
+[LMX example](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2#L76)
 
 Test execution status: `NOT_RUN`.
 
@@ -3607,13 +3607,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49ce7cb7384a3cb7).
 
-- [`text\sdl\itoa`](../../docs/core_catalog/bindings/text.lm2#L7682)
+- [`text\sdl\itoa`](../../docs/core_catalog/bindings/text.lm2#L8769)
 
   Convert an integer into a string.
 
   **Result:** `str`.
 
-  **Call shape [`SDL_itoa`](../../docs/core_catalog/bindings/text.lm2#L7682):**
+  **Call shape [`SDL_itoa`](../../docs/core_catalog/bindings/text.lm2#L8769):**
 
   ```lm2
   text\sdl\itoa(input_value input_str input_radix)
@@ -3625,13 +3625,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4f0bee43c199ca5f).
 
-- [`text\lltoa`](../../docs/core_catalog/bindings/text.lm2#L7427)
+- [`text\lltoa`](../../docs/core_catalog/bindings/text.lm2#L8801)
 
   Convert a long long integer into a string.
 
   **Result:** `str`.
 
-  **Call shape [`SDL_lltoa`](../../docs/core_catalog/bindings/text.lm2#L7427):**
+  **Call shape [`SDL_lltoa`](../../docs/core_catalog/bindings/text.lm2#L8801):**
 
   ```lm2
   text\sdl\lltoa(input_value input_str input_radix)
@@ -3643,13 +3643,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94acb0d997a0e048).
 
-- [`text\sdl\ltoa`](../../docs/core_catalog/bindings/text.lm2#L7666)
+- [`text\sdl\ltoa`](../../docs/core_catalog/bindings/text.lm2#L8785)
 
   Convert a long integer into a string.
 
   **Result:** `str`.
 
-  **Call shape [`SDL_ltoa`](../../docs/core_catalog/bindings/text.lm2#L7666):**
+  **Call shape [`SDL_ltoa`](../../docs/core_catalog/bindings/text.lm2#L8785):**
 
   ```lm2
   text\sdl\ltoa(input_value input_str input_radix)
@@ -3687,13 +3687,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d68fdac874a7683).
 
-- [`text\uitoa`](../../docs/core_catalog/bindings/text.lm2#L7731)
+- [`text\uitoa`](../../docs/core_catalog/bindings/text.lm2#L8850)
 
   Convert an unsigned integer into a string.
 
   **Result:** `str`.
 
-  **Call shape [`SDL_uitoa`](../../docs/core_catalog/bindings/text.lm2#L7731):**
+  **Call shape [`SDL_uitoa`](../../docs/core_catalog/bindings/text.lm2#L8850):**
 
   ```lm2
   text\sdl\uitoa(input_value input_str input_radix)
@@ -3705,13 +3705,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a733801d82d10395).
 
-- [`text\ulltoa`](../../docs/core_catalog/bindings/text.lm2#L7650)
+- [`text\ulltoa`](../../docs/core_catalog/bindings/text.lm2#L8882)
 
   Convert an unsigned long long integer into a string.
 
   **Result:** `str`.
 
-  **Call shape [`SDL_ulltoa`](../../docs/core_catalog/bindings/text.lm2#L7650):**
+  **Call shape [`SDL_ulltoa`](../../docs/core_catalog/bindings/text.lm2#L8882):**
 
   ```lm2
   text\sdl\ulltoa(input_value input_str input_radix)
@@ -3723,13 +3723,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_932f2d84567e4f19).
 
-- [`text\ultoa`](../../docs/core_catalog/bindings/text.lm2#L7634)
+- [`text\ultoa`](../../docs/core_catalog/bindings/text.lm2#L8866)
 
   Convert an unsigned long integer into a string.
 
   **Result:** `str`.
 
-  **Call shape [`SDL_ultoa`](../../docs/core_catalog/bindings/text.lm2#L7634):**
+  **Call shape [`SDL_ultoa`](../../docs/core_catalog/bindings/text.lm2#L8866):**
 
   ```lm2
   text\sdl\ultoa(input_value input_str input_radix)
@@ -3741,14 +3741,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7b6256644deb7a31).
 
-- [`text\vasprintf`](../../docs/core_catalog/bindings/text.lm2#L7715)
+- [`text\vasprintf`](../../docs/core_catalog/bindings/text.lm2#L8834)
 
   This works exactly like vasprintf() but doesn't require access to a C runtime.
 
   **Result:** the number of bytes in the newly-allocated string, not counting
   the null-terminator char, or a negative value on error.
 
-  **Call shape [`SDL_vasprintf`](../../docs/core_catalog/bindings/text.lm2#L7715):**
+  **Call shape [`SDL_vasprintf`](../../docs/core_catalog/bindings/text.lm2#L8834):**
 
   ```lm2
   text\sdl\vasprintf(input_strp input_fmt input_ap)
@@ -3786,13 +3786,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5ad8b140ee8bfab).
 
-- [`text\itoa`](../../docs/core_catalog/bindings/text.lm2#L771)
+- [`text\itoa`](../../docs/core_catalog/bindings/text.lm2#L864)
 
   create a string representation of an int, allocated from a pool
 
   **Result:** The string representation of the number
 
-  **Call shape [`apr_itoa`](../../docs/core_catalog/bindings/text.lm2#L771):**
+  **Call shape [`apr_itoa`](../../docs/core_catalog/bindings/text.lm2#L864):**
 
   ```lm2
   text\apr\itoa(input_p input_n)
@@ -3804,13 +3804,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_169b2b30c2c15c0e).
 
-- [`text\ltoa`](../../docs/core_catalog/bindings/text.lm2#L757)
+- [`text\ltoa`](../../docs/core_catalog/bindings/text.lm2#L878)
 
   create a string representation of a long, allocated from a pool
 
   **Result:** The string representation of the number
 
-  **Call shape [`apr_ltoa`](../../docs/core_catalog/bindings/text.lm2#L757):**
+  **Call shape [`apr_ltoa`](../../docs/core_catalog/bindings/text.lm2#L878):**
 
   ```lm2
   text\apr\ltoa(input_p input_n)
@@ -3834,13 +3834,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b95e6bb5770b2c3d).
 
-- [`text\pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L578)
+- [`text\pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L797)
 
   printf-style style printing routine. The data is output to a string allocated from a pool
 
   **Result:** The new string
 
-  **Call shape [`apr_pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L578):**
+  **Call shape [`apr_pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L797):**
 
   ```lm2
   text\apr\pvsprintf(input_p input_fmt input_ap)
@@ -3862,11 +3862,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_991f4101bce15119).
 
-- [`text\vformatter`](../../docs/core_catalog/bindings/text.lm2#L144)
+- [`text\vformatter`](../../docs/core_catalog/bindings/text.lm2#L283)
 
   apr_vformatter() is a generic printf-style formatting routine with some extensions.
 
-  **Call shape [`apr_vformatter`](../../docs/core_catalog/bindings/text.lm2#L144):**
+  **Call shape [`apr_vformatter`](../../docs/core_catalog/bindings/text.lm2#L283):**
 
   ```lm2
   text\apr\vformatter(input_flush_func input_c input_fmt input_ap)
@@ -3878,11 +3878,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c4088f2b6183da14).
 
-- [`text\vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L823)
+- [`text\vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L948)
 
   vsnprintf routine based on apr_vformatter. This means it understands the same extensions.
 
-  **Call shape [`apr_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L823):**
+  **Call shape [`apr_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L948):**
 
   ```lm2
   text\apr\vsnprintf(input_buf input_len input_format input_ap)
@@ -3902,9 +3902,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a4bd26179e4e6f15).
 
-- [`text\bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3244)
+- [`text\bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3540)
 
-  **Call shape [`gb_bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3244):**
+  **Call shape [`gb_bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3540):**
 
   ```lm2
   text\gb\bprintf_va(input_fmt input_va)
@@ -3924,9 +3924,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7948c4b2f5180726).
 
-- [`text\fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3309)
+- [`text\fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3776)
 
-  **Call shape [`gb_fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3309):**
+  **Call shape [`gb_fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3776):**
 
   ```lm2
   text\gb\fprintf_va(input_f input_fmt input_va)
@@ -3956,9 +3956,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fb6e0e7cad74521d).
 
-- [`text\printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3227)
+- [`text\printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3523)
 
-  **Call shape [`gb_printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3227):**
+  **Call shape [`gb_printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3523):**
 
   ```lm2
   text\gb\printf_err_va(input_fmt input_va)
@@ -3970,9 +3970,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e7b0847eb18b859d).
 
-- [`text\printf_va`](../../docs/core_catalog/bindings/text.lm2#L3233)
+- [`text\printf_va`](../../docs/core_catalog/bindings/text.lm2#L3529)
 
-  **Call shape [`gb_printf_va`](../../docs/core_catalog/bindings/text.lm2#L3233):**
+  **Call shape [`gb_printf_va`](../../docs/core_catalog/bindings/text.lm2#L3529):**
 
   ```lm2
   text\gb\printf_va(input_fmt input_va)
@@ -3992,9 +3992,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_74ffa131aa7d55ca).
 
-- [`text\snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3344)
+- [`text\snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3762)
 
-  **Call shape [`gb_snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3344):**
+  **Call shape [`gb_snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3762):**
 
   ```lm2
   text\gb\snprintf_va(input_str input_n input_fmt input_va)
@@ -4006,9 +4006,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_dcc9df44a241286a).
 
-- [`text\stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L8245)
+- [`text\stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L9506)
 
-  **Call shape [`stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L8245):**
+  **Call shape [`stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L9506):**
 
   ```lm2
   text\stb\stbsp_set_separators(input_comma input_period)
@@ -4036,9 +4036,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_92920780d2264111).
 
-- [`text\stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L8293)
+- [`text\stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L9554)
 
-  **Call shape [`stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L8293):**
+  **Call shape [`stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L9554):**
 
   ```lm2
   text\stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
@@ -4050,9 +4050,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4f546e3a07ae66df).
 
-- [`text\stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L8277)
+- [`text\stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L9538)
 
-  **Call shape [`stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L8277):**
+  **Call shape [`stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L9538):**
 
   ```lm2
   text\stb\stbsp_vsprintf(input_buf input_fmt input_va)
@@ -4064,9 +4064,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_559c22560b0d2966).
 
-- [`text\stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L8263)
+- [`text\stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L9524)
 
-  **Call shape [`stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L8263):**
+  **Call shape [`stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L9524):**
 
   ```lm2
   text\stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va)
@@ -4088,9 +4088,9 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 | `str`, `src`, `haystack`, `needle` | Source text or a searched range. Haystack is the text to search; needle/pattern is the substring or pattern to find. |
 | `str`, `src`, `n`, `chr`, `src1`, `src2`, `dst`, `cp` | UTF-8 text, a code point or destination string. Out_codepoint receives a decoded character; replacement supplies a replacement character/string. |
 
-- [`text\string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3117)
+- [`text\string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3602)
 
-  **Call shape [`gb_string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3117):**
+  **Call shape [`gb_string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3602):**
 
   ```lm2
   text\gb\string_append_rune(input_str input_r)
@@ -4102,11 +4102,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0b53356c53fb5f1f).
 
-- [`text\utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L10209)
+- [`text\utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L12030)
 
   Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 respectively, case insensitive.
 
-  **Call shape [`utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L10209):**
+  **Call shape [`utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L12030):**
 
   ```lm2
   text\utf8\utf8casecmp(input_src1 input_src2)
@@ -4118,11 +4118,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_e6711380456bad58).
 
-- [`text\utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L10190)
+- [`text\utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L12011)
 
   The position of the utf8 string needle in the utf8 string haystack, case insensitive.
 
-  **Call shape [`utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L10190):**
+  **Call shape [`utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L12011):**
 
   ```lm2
   text\utf8\utf8casestr(input_haystack input_needle)
@@ -4134,11 +4134,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_232a6c001a15f2c5).
 
-- [`text\utf8cat`](../../docs/core_catalog/bindings/text.lm2#L10560)
+- [`text\utf8cat`](../../docs/core_catalog/bindings/text.lm2#L11965)
 
   Append the utf8 string src onto the utf8 string dst.
 
-  **Call shape [`utf8cat`](../../docs/core_catalog/bindings/text.lm2#L10560):**
+  **Call shape [`utf8cat`](../../docs/core_catalog/bindings/text.lm2#L11965):**
 
   ```lm2
   text\utf8\utf8cat(input_dst input_src)
@@ -4150,11 +4150,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_2906612735113e7f).
 
-- [`text\utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10598)
+- [`text\utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11952)
 
   Write a codepoint to the given string, and return the address to the next place after the written codepoint. Pass how many bytes left in the buffer to n. If there is not enough space for the codepoint, this function returns null.
 
-  **Call shape [`utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10598):**
+  **Call shape [`utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11952):**
 
   ```lm2
   text\utf8\utf8catcodepoint(input_str input_chr input_n)
@@ -4166,11 +4166,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_4a78281581f3d204).
 
-- [`text\utf8chr`](../../docs/core_catalog/bindings/text.lm2#L10422)
+- [`text\utf8chr`](../../docs/core_catalog/bindings/text.lm2#L11905)
 
   Find the first match of the utf8 codepoint chr in the utf8 string src.
 
-  **Call shape [`utf8chr`](../../docs/core_catalog/bindings/text.lm2#L10422):**
+  **Call shape [`utf8chr`](../../docs/core_catalog/bindings/text.lm2#L11905):**
 
   ```lm2
   text\utf8\utf8chr(input_src input_chr)
@@ -4182,11 +4182,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_886733e3c7c58baf).
 
-- [`text\utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L10216)
+- [`text\utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L12037)
 
   Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 respectively.
 
-  **Call shape [`utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L10216):**
+  **Call shape [`utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L12037):**
 
   ```lm2
   text\utf8\utf8cmp(input_src1 input_src2)
@@ -4198,11 +4198,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_35d7f1dc07c470be).
 
-- [`text\utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L10513)
+- [`text\utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L11782)
 
   Sets out_codepoint to the current utf8 codepoint in str, and returns the address of the next utf8 codepoint after the current one in str.
 
-  **Call shape [`utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L10513):**
+  **Call shape [`utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L11782):**
 
   ```lm2
   text\utf8\utf8codepoint(input_str input_out_codepoint)
@@ -4214,11 +4214,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_39a4a737ac469144).
 
-- [`text\utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L10276)
+- [`text\utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L12107)
 
   Calculates the size of the next utf8 codepoint in str.
 
-  **Call shape [`utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L10276):**
+  **Call shape [`utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L12107):**
 
   ```lm2
   text\utf8\utf8codepointcalcsize(input_str)
@@ -4230,11 +4230,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_ccb68f0c180bb2ef).
 
-- [`text\utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L10352)
+- [`text\utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L12186)
 
   Returns the size of the given codepoint in bytes.
 
-  **Call shape [`utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L10352):**
+  **Call shape [`utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L12186):**
 
   ```lm2
   text\utf8\utf8codepointsize(input_chr)
@@ -4254,11 +4254,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_54e0658770c43c1e).
 
-- [`text\utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L10567)
+- [`text\utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L11972)
 
   Copy the utf8 string src onto the memory allocated in dst.
 
-  **Call shape [`utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L10567):**
+  **Call shape [`utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L11972):**
 
   ```lm2
   text\utf8\utf8cpy(input_dst input_src)
@@ -4270,11 +4270,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_fac68830b9d34f04).
 
-- [`text\utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L10242)
+- [`text\utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L12063)
 
   Number of utf8 codepoints in the utf8 string src that consists entirely of utf8 codepoints not from the utf8 string reject.
 
-  **Call shape [`utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L10242):**
+  **Call shape [`utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L12063):**
 
   ```lm2
   text\utf8\utf8cspn(input_src input_reject)
@@ -4286,11 +4286,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_635fb3bca4c57100).
 
-- [`text\utf8dup`](../../docs/core_catalog/bindings/text.lm2#L10253)
+- [`text\utf8dup`](../../docs/core_catalog/bindings/text.lm2#L12074)
 
   Duplicate the utf8 string src by getting its size, malloc'ing a new buffer copying over the data, and returning that. Or 0 if malloc failed.
 
-  **Call shape [`utf8dup`](../../docs/core_catalog/bindings/text.lm2#L10253):**
+  **Call shape [`utf8dup`](../../docs/core_catalog/bindings/text.lm2#L12074):**
 
   ```lm2
   text\utf8\utf8dup(input_src)
@@ -4302,11 +4302,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_02dc4a6cd8914159).
 
-- [`text\utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L10384)
+- [`text\utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L11921)
 
   Duplicate the utf8 string src by getting its size, calling alloc_func_ptr to copy over data to a new buffer, and returning that. Or 0 if alloc_func_ptr returned null.
 
-  **Call shape [`utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L10384):**
+  **Call shape [`utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L11921):**
 
   ```lm2
   text\utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
@@ -4326,11 +4326,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_dc43988428ce0c5f).
 
-- [`text\utf8islower`](../../docs/core_catalog/bindings/text.lm2#L10336)
+- [`text\utf8islower`](../../docs/core_catalog/bindings/text.lm2#L12170)
 
   Returns 1 if the given character is lowercase, or 0 if it is not.
 
-  **Call shape [`utf8islower`](../../docs/core_catalog/bindings/text.lm2#L10336):**
+  **Call shape [`utf8islower`](../../docs/core_catalog/bindings/text.lm2#L12170):**
 
   ```lm2
   text\utf8\utf8islower(input_chr)
@@ -4342,11 +4342,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_6cdf68dd97272057).
 
-- [`text\utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L10342)
+- [`text\utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L12176)
 
   Returns 1 if the given character is uppercase, or 0 if it is not.
 
-  **Call shape [`utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L10342):**
+  **Call shape [`utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L12176):**
 
   ```lm2
   text\utf8\utf8isupper(input_chr)
@@ -4358,11 +4358,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_b5e22c2dc6c171c2).
 
-- [`text\utf8len`](../../docs/core_catalog/bindings/text.lm2#L10286)
+- [`text\utf8len`](../../docs/core_catalog/bindings/text.lm2#L12117)
 
   Number of utf8 codepoints in the utf8 string str, excluding the null terminating byte.
 
-  **Call shape [`utf8len`](../../docs/core_catalog/bindings/text.lm2#L10286):**
+  **Call shape [`utf8len`](../../docs/core_catalog/bindings/text.lm2#L12117):**
 
   ```lm2
   text\utf8\utf8len(input_str)
@@ -4374,11 +4374,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_4fda53d8fdb7c33c).
 
-- [`text\utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L10319)
+- [`text\utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L12243)
 
   Transform the given string into all lowercase codepoints.
 
-  **Call shape [`utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L10319):**
+  **Call shape [`utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L12243):**
 
   ```lm2
   text\utf8\utf8lwr(input_str)
@@ -4390,11 +4390,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_0e0831e3724ca341).
 
-- [`text\utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10362)
+- [`text\utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L12196)
 
   Make a codepoint lower case if possible.
 
-  **Call shape [`utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10362):**
+  **Call shape [`utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L12196):**
 
   ```lm2
   text\utf8\utf8lwrcodepoint(input_cp)
@@ -4406,11 +4406,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_e81d3fcc84c908a8).
 
-- [`text\utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L10581)
+- [`text\utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L11935)
 
   Given a null-terminated string, makes the string valid by replacing invalid codepoints with a 1-byte replacement. Returns 0 on success.
 
-  **Call shape [`utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L10581):**
+  **Call shape [`utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L11935):**
 
   ```lm2
   text\utf8\utf8makevalid(input_str input_replacement)
@@ -4422,11 +4422,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_972e0758a5a5fff8).
 
-- [`text\utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L10400)
+- [`text\utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11819)
 
   Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 respectively, case insensitive. Checking at most n bytes of each utf8 string.
 
-  **Call shape [`utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L10400):**
+  **Call shape [`utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11819):**
 
   ```lm2
   text\utf8\utf8ncasecmp(input_src1 input_src2 input_n)
@@ -4438,11 +4438,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_d41ec3b26ed672ad).
 
-- [`text\utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L10537)
+- [`text\utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L11988)
 
   Append the utf8 string src onto the utf8 string dst, writing at most n+1 bytes. Can produce an invalid utf8 string if n falls partway through a utf8 codepoint.
 
-  **Call shape [`utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L10537):**
+  **Call shape [`utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L11988):**
 
   ```lm2
   text\utf8\utf8ncat(input_dst input_src input_n)
@@ -4454,11 +4454,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_9ffd9125ac9cdca7).
 
-- [`text\utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L10409)
+- [`text\utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L11828)
 
   Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 respectively. Checking at most n bytes of each utf8 string.
 
-  **Call shape [`utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L10409):**
+  **Call shape [`utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L11828):**
 
   ```lm2
   text\utf8\utf8ncmp(input_src1 input_src2 input_n)
@@ -4470,11 +4470,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_cde14fea8273125d).
 
-- [`text\utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L10547)
+- [`text\utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L11998)
 
   Copy the utf8 string src onto the memory allocated in dst. Copies at most n bytes. If n falls partway through a utf8 codepoint, or if dst doesn't have enough room for a null terminator, the final string will be cut short to preserve utf8 validity.
 
-  **Call shape [`utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L10547):**
+  **Call shape [`utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L11998):**
 
   ```lm2
   text\utf8\utf8ncpy(input_dst input_src input_n)
@@ -4486,11 +4486,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_aec90389b03506c1).
 
-- [`text\utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L10449)
+- [`text\utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L11842)
 
   Similar to utf8dup, except that at most n bytes of src are copied. If src is longer than n, only n bytes are copied and a null byte is added.
 
-  **Call shape [`utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L10449):**
+  **Call shape [`utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L11842):**
 
   ```lm2
   text\utf8\utf8ndup(input_src input_n)
@@ -4502,11 +4502,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_6b3da43c17b9d43c).
 
-- [`text\utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L10499)
+- [`text\utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L11892)
 
   Similar to utf8dup, except that at most n bytes of src are copied. If src is longer than n, only n bytes are copied and a null byte is added.
 
-  **Call shape [`utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L10499):**
+  **Call shape [`utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L11892):**
 
   ```lm2
   text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
@@ -4518,11 +4518,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_f049d65b26e393db).
 
-- [`text\utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L10461)
+- [`text\utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L11866)
 
   Similar to utf8len, except that only at most n bytes of src are looked.
 
-  **Call shape [`utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L10461):**
+  **Call shape [`utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L11866):**
 
   ```lm2
   text\utf8\utf8nlen(input_str input_n)
@@ -4534,11 +4534,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_c987edc43b55b993).
 
-- [`text\utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L10469)
+- [`text\utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L11874)
 
   Similar to utf8size, except that only at most n bytes of src are looked and the null terminating byte is excluded.
 
-  **Call shape [`utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L10469):**
+  **Call shape [`utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L11874):**
 
   ```lm2
   text\utf8\utf8nsize_lazy(input_str input_n)
@@ -4550,11 +4550,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_b5f9fa92914e7c0e).
 
-- [`text\utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L10481)
+- [`text\utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L11854)
 
   Similar to utf8valid, except that only at most n bytes of src are looked.
 
-  **Call shape [`utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L10481):**
+  **Call shape [`utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L11854):**
 
   ```lm2
   text\utf8\utf8nvalid(input_str input_n)
@@ -4566,11 +4566,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_1b75e8745ea98eec).
 
-- [`text\utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L10266)
+- [`text\utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L12087)
 
   Locates the first occurrence in the utf8 string str of any byte in the utf8 string accept, or 0 if no match was found.
 
-  **Call shape [`utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L10266):**
+  **Call shape [`utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L12087):**
 
   ```lm2
   text\utf8\utf8pbrk(input_str input_accept)
@@ -4582,11 +4582,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_6d5a7259e943a550).
 
-- [`text\utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L10435)
+- [`text\utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L11803)
 
   Find the last match of the utf8 codepoint chr in the utf8 string src.
 
-  **Call shape [`utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L10435):**
+  **Call shape [`utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L11803):**
 
   ```lm2
   text\utf8\utf8rchr(input_src input_chr)
@@ -4598,11 +4598,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_8fd7400b89d99c6b).
 
-- [`text\utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10521)
+- [`text\utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11790)
 
   Sets out_codepoint to the current utf8 codepoint in str, and returns the address of the previous utf8 codepoint before the current one in str.
 
-  **Call shape [`utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10521):**
+  **Call shape [`utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11790):**
 
   ```lm2
   text\utf8\utf8rcodepoint(input_str input_out_codepoint)
@@ -4614,11 +4614,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_7f0cca0d23648775).
 
-- [`text\utf8size`](../../docs/core_catalog/bindings/text.lm2#L10292)
+- [`text\utf8size`](../../docs/core_catalog/bindings/text.lm2#L12123)
 
   Number of bytes in the utf8 string str, including the null terminating byte.
 
-  **Call shape [`utf8size`](../../docs/core_catalog/bindings/text.lm2#L10292):**
+  **Call shape [`utf8size`](../../docs/core_catalog/bindings/text.lm2#L12123):**
 
   ```lm2
   text\utf8\utf8size(input_str)
@@ -4630,11 +4630,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_c88f69cfeff3c4d1).
 
-- [`text\utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L10298)
+- [`text\utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L12129)
 
   Similar to utf8size, except that the null terminating byte is excluded.
 
-  **Call shape [`utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L10298):**
+  **Call shape [`utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L12129):**
 
   ```lm2
   text\utf8\utf8size_lazy(input_str)
@@ -4646,11 +4646,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_1cdde520273e7e30).
 
-- [`text\utf8spn`](../../docs/core_catalog/bindings/text.lm2#L10229)
+- [`text\utf8spn`](../../docs/core_catalog/bindings/text.lm2#L12050)
 
   Number of utf8 codepoints in the utf8 string src that consists entirely of utf8 codepoints from the utf8 string accept.
 
-  **Call shape [`utf8spn`](../../docs/core_catalog/bindings/text.lm2#L10229):**
+  **Call shape [`utf8spn`](../../docs/core_catalog/bindings/text.lm2#L12050):**
 
   ```lm2
   text\utf8\utf8spn(input_src input_accept)
@@ -4662,11 +4662,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_2ac0db37a43cd112).
 
-- [`text\utf8str`](../../docs/core_catalog/bindings/text.lm2#L10197)
+- [`text\utf8str`](../../docs/core_catalog/bindings/text.lm2#L12018)
 
   The position of the utf8 string needle in the utf8 string haystack.
 
-  **Call shape [`utf8str`](../../docs/core_catalog/bindings/text.lm2#L10197):**
+  **Call shape [`utf8str`](../../docs/core_catalog/bindings/text.lm2#L12018):**
 
   ```lm2
   text\utf8\utf8str(input_haystack input_needle)
@@ -4678,11 +4678,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_f4cc4fb5c2d48869).
 
-- [`text\utf8upr`](../../docs/core_catalog/bindings/text.lm2#L10325)
+- [`text\utf8upr`](../../docs/core_catalog/bindings/text.lm2#L12249)
 
   Transform the given string into all uppercase codepoints.
 
-  **Call shape [`utf8upr`](../../docs/core_catalog/bindings/text.lm2#L10325):**
+  **Call shape [`utf8upr`](../../docs/core_catalog/bindings/text.lm2#L12249):**
 
   ```lm2
   text\utf8\utf8upr(input_str)
@@ -4694,11 +4694,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_7e21b60a12aeec03).
 
-- [`text\utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10368)
+- [`text\utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L12202)
 
   Make a codepoint upper case if possible.
 
-  **Call shape [`utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10368):**
+  **Call shape [`utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L12202):**
 
   ```lm2
   text\utf8\utf8uprcodepoint(input_cp)
@@ -4710,11 +4710,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_6a51423fc7c61027).
 
-- [`text\utf8valid`](../../docs/core_catalog/bindings/text.lm2#L10308)
+- [`text\utf8valid`](../../docs/core_catalog/bindings/text.lm2#L12097)
 
   Return 0 on success, or the position of the invalid utf8 codepoint on failure.
 
-  **Call shape [`utf8valid`](../../docs/core_catalog/bindings/text.lm2#L10308):**
+  **Call shape [`utf8valid`](../../docs/core_catalog/bindings/text.lm2#L12097):**
 
   ```lm2
   text\utf8\utf8valid(input_str)
@@ -4736,7 +4736,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.utf8_int32_t: chr
+        text\utf8\utf8_int32_t: chr
         return: size_t
         run:
             return: text\utf8codepointsize(chr)
@@ -4754,6 +4754,6 @@ Conditions of this example:
 
 The check expects the native result: `3`.
 
-[LMX example](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2#L60)
+[LMX example](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2#L61)
 
 Test execution status: `NOT_RUN`.

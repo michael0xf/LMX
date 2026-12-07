@@ -99,12 +99,45 @@ def build_supplement(records, proposals, translations, source_revision):
     return document, report
 
 
+def merge_supplements(previous, additions):
+    """Keep reviewed evidence when adding meanings or improving a translation."""
+    if previous.get("format") != FORMAT or additions.get("format") != FORMAT:
+        raise ValueError("Unsupported argument help merge format")
+    merged = deepcopy(previous)
+    merged["source_revision"] = additions.get("source_revision", previous.get("source_revision"))
+    counts = {"added": 0, "updated": 0, "unchanged": 0,
+              "preserved": sum(len(row["arguments"]) for row in previous["entries"].values())}
+    for key, source in additions["sources"].items():
+        if key in merged["sources"] and merged["sources"][key] != source:
+            raise ValueError("Argument evidence identity collision: " + key)
+        merged["sources"][key] = deepcopy(source)
+    for entry_id, entry in additions["entries"].items():
+        if entry_id not in merged["entries"]:
+            merged["entries"][entry_id] = {**deepcopy(entry), "arguments": {}}
+        target = merged["entries"][entry_id]
+        if any(target.get(key) != entry.get(key) for key in ("component", "symbol", "signature")):
+            raise ValueError("Argument help contract changed during merge: " + entry_id)
+        for name, meaning in entry["arguments"].items():
+            old = target["arguments"].get(name)
+            if old is not None and old["c_type"] != meaning["c_type"]:
+                raise ValueError("Argument help C type changed during merge: " + entry_id + ":" + name)
+            counts["added" if old is None else "unchanged" if old == meaning else "updated"] += 1
+            if old is not None:
+                counts["preserved"] -= 1
+            target["arguments"][name] = deepcopy(meaning)
+    # Keep older evidence even when a better explanation supersedes a row;
+    # its immutable source identity still documents the earlier import.
+    return merged, counts
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog-root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--proposal", type=Path, action="append", required=True)
     parser.add_argument("--translations", type=Path, action="append", default=[])
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--merge-existing", action="store_true",
+                        help="Preserve reviewed meanings and merge additions into the output supplement")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     root = args.catalog_root.resolve()
@@ -115,6 +148,9 @@ def main():
     revision = read_json(root / "bindings/method_help_sources.json")["source_revision"]
     document, report = build_supplement(records, [read_json(p) for p in args.proposal], translations, revision)
     output = args.output or root / SUPPLEMENT
+    if args.merge_existing and output.is_file():
+        document, report["merge"] = merge_supplements(read_json(output), document)
+        enrich_argument_meanings(records, document)
     payload = json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(gzip.compress(payload, mtime=0) if output.suffix == ".gz" else payload)

@@ -4,6 +4,7 @@ C99Help_systems_libssh2:
     []char: component "systems:libssh2"
     []char: revision "2026-12-06"
     []char: adapterFile "net.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/systems_libssh2.lmx"
     []char: methodGuide "help/systems_libssh2.md#method-capi_a6a231b558cfc21e"
     Brief:
@@ -42,7 +43,7 @@ C99Help_systems_libssh2:
     ---
     Examples:
         usage:
-            @c.LIBSSH2_SESSION: session
+            @net\ssh\libssh2\LIBSSH2_SESSION: session
             return: int
             run:
                 return: net\ssh\session_get_blocking(session)
@@ -55,10 +56,10 @@ C99Help_systems_libssh2:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Set a fresh session to nonblocking mode and read back the mode flag."
         behavior:
-            @c.LIBSSH2_SESSION: session
+            @net\ssh\libssh2\LIBSSH2_SESSION: session
             return: int
             check:
-                @c.LIBSSH2_SESSION: input00_00 session
+                @net\ssh\libssh2\LIBSSH2_SESSION: input00_00 session
                 int: actual00 C99Help_systems_libssh2\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0

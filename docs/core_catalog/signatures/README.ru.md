@@ -66,15 +66,19 @@ C function pointer требует соответствующей реализа�
 
 ## Нативные типы и указатели на callbacks
 
-`const genann *` сохраняет квалификатор через именованный C typedef из
-[bindings/native/genann_genann.lmx](../bindings/native/genann_genann.lmx).
-Объявление этого typedef выдаёт генератор нативного заголовка. Поля нативных
-структур, by-value параметры, callback-тип и дополнительная косвенность
-сохраняют значение исходного C-прототипа.
+Тип `@ml\genann\const_genann` сохраняет точное C-представление `const genann *`.
+Описание `const_genann` с полем `cType = "const genann"` находится рядом
+с адаптерами в [bindings/ml.lm2](../bindings/ml.lm2); знак `@` сохраняет
+уровень указателя. Внешний пример указывает полный путь библиотечного типа.
+Общие имена из [таблицы типов](../types/type_table.lmx), например `double`,
+остаются без библиотечного префикса. Нативные объявления для трансляции
+сохраняются в [bindings/native/](../bindings/native/).
 
-У Jansson getter принимает `@c.json_malloc_t` и `@c.json_free_t` — адреса
-нативных ячеек. Setter принимает `c.json_malloc_t` и `c.json_free_t` — сами
-значения function pointer. [Пример чтения](examples/callback_cells.lm2) и
+У Jansson getter принимает `@document\json\jansson\json_malloc_t` и
+`@document\json\jansson\json_free_t` — адреса нативных ячеек. Setter принимает
+`document\json\jansson\json_malloc_t` и `document\json\jansson\json_free_t` —
+сами значения указателей на функции. Описания этих типов находятся рядом
+с адаптерами Jansson и сохраняют исходные C typedef. [Пример чтения](examples/callback_cells.lm2) и
 [разбор типов и срока жизни](CALLBACK_STORAGE.ru.md) показывают это различие.
 
 ## Декларации, требующие уточнения

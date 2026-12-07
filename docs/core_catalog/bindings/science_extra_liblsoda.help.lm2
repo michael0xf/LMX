@@ -4,6 +4,7 @@ C99Help_science_extra_liblsoda:
     []char: component "science_extra:liblsoda"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/science_extra_liblsoda.lmx"
     []char: methodGuide "help/science_extra_liblsoda.md#method-capi_beaed5e4b0c57a46"
     Brief:
@@ -54,12 +55,12 @@ C99Help_science_extra_liblsoda:
             []char: valueNotation "1.0"
     ---
     Contracts:
-        ObserveY0 :: (c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b: input0; @double: input1; @double: input2; double: input3; int: nativeResult; return: double)
-        ObserveT :: (c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b: input0; @double: input1; @double: input2; double: input3; int: nativeResult; return: double)
+        ObserveY0 :: (@math\ode\liblsoda\struct_lsoda_context_t: input0; @double: input1; @double: input2; double: input3; int: nativeResult; return: double)
+        ObserveT :: (@math\ode\liblsoda\struct_lsoda_context_t: input0; @double: input1; @double: input2; double: input3; int: nativeResult; return: double)
     ---
     Examples:
         usage:
-            c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b: ctx
+            @math\ode\liblsoda\struct_lsoda_context_t: ctx
             @double: y
             @double: t
             double: tout
@@ -85,7 +86,7 @@ C99Help_science_extra_liblsoda:
             []char: resultType "double"
             []char: expected "1.0"
         behavior:
-            c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b: ctx
+            @math\ode\liblsoda\struct_lsoda_context_t: ctx
             @double: y
             @double: t
             double: tout
@@ -96,7 +97,7 @@ C99Help_science_extra_liblsoda:
                 throws: copy(@observeY0\throws) copy(@observeT\throws)
                 @C99Help_science_extra_liblsoda\Contracts\ObserveY0: savedY0 observeY0
                 @C99Help_science_extra_liblsoda\Contracts\ObserveT: savedT observeT
-                c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b: input00_00 ctx
+                @math\ode\liblsoda\struct_lsoda_context_t: input00_00 ctx
                 @double: input00_01 y
                 @double: input00_02 t
                 double: input00_03 tout

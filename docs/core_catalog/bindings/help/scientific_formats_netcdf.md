@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@c.NCjson` | — |
+| `json` | `@NCjson` | — |
 | `sort` | `int` | — |
-| `s` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `s` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJaddstring ( NCjson * json , int sort , const char * s )
@@ -25,7 +27,7 @@ Append an atomic value to an array or dict object.
 
 **Native result:** `int`.
 
-**Call shape [`NCJaddstring`](../document.lm2#L60412):**
+**Call shape [`NCJaddstring`](../document.lm2#L66172):**
 
 ```lm2
 document\json\netcdf\NCJaddstring(input_json input_sort input_s)
@@ -43,8 +45,10 @@ Source: [ncjson.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.NCjson` | — |
-| `value` | `@c.NCjson` | — |
+| `object` | `@NCjson` | — |
+| `value` | `@NCjson` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJappend ( NCjson * object , NCjson * value )
@@ -54,7 +58,7 @@ Append value to an array or dict object.
 
 **Native result:** `int`.
 
-**Call shape [`NCJappend`](../document.lm2#L60474):**
+**Call shape [`NCJappend`](../document.lm2#L66345):**
 
 ```lm2
 document\json\netcdf\NCJappend(input_object input_value)
@@ -72,8 +76,10 @@ Source: [ncjson.c:1052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.NCjson` | — |
-| `n` | `c.lmx_scientific_formats_netcdf_long_long_c209cbeef1` | — |
+| `object` | `@NCjson` | — |
+| `n` | `longlong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJappendint ( NCjson * object , long long n )
@@ -85,7 +91,7 @@ Append int value into an array/dict object.
 
 **Native result:** `int`.
 
-**Call shape [`NCJappendint`](../document.lm2#L60338):**
+**Call shape [`NCJappendint`](../document.lm2#L66199):**
 
 ```lm2
 document\json\netcdf\NCJappendint(input_object input_n)
@@ -103,9 +109,11 @@ Source: [ncjson.c:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.NCjson` | — |
+| `object` | `@NCjson` | — |
 | `sort` | `int` | — |
-| `s` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `s` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJappendstring ( NCjson * object , int sort , const char * s )
@@ -115,7 +123,7 @@ Append string value to an array or dict object.
 
 **Native result:** `int`.
 
-**Call shape [`NCJappendstring`](../document.lm2#L60426):**
+**Call shape [`NCJappendstring`](../document.lm2#L66186):**
 
 ```lm2
 document\json\netcdf\NCJappendstring(input_object input_sort input_s)
@@ -133,8 +141,10 @@ Source: [ncjson.c:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_89b18a75d7` | — |
-| `clonep` | `@@c.NCjson` | — |
+| `json` | `@const_NCjson` | — |
+| `clonep` | `@@NCjson` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJclone ( const NCjson * json , NCjson * * clonep )
@@ -144,7 +154,7 @@ Deep clone a json object
 
 **Native result:** `int`.
 
-**Call shape [`NCJclone`](../document.lm2#L60223):**
+**Call shape [`NCJclone`](../document.lm2#L66255):**
 
 ```lm2
 document\json\netcdf\NCJclone(input_json input_clonep)
@@ -162,9 +172,11 @@ Source: [ncjson.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_89b18a75d7` | — |
+| `value` | `@const_NCjson` | — |
 | `outsort` | `int` | — |
-| `output` | `c.lmx_scientific_formats_netcdf_struct_NCJconst_32cf339f6d` | — |
+| `output` | `@struct_NCJconst` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJcvt ( const NCjson * value , int outsort , struct NCJconst * output )
@@ -176,7 +188,7 @@ Convert a JSON value to an equivalent value of a specified sort
 
 **Native result:** `int`.
 
-**Call shape [`NCJcvt`](../document.lm2#L60210):**
+**Call shape [`NCJcvt`](../document.lm2#L66242):**
 
 ```lm2
 document\json\netcdf\NCJcvt(input_value input_outsort input_output)
@@ -194,9 +206,11 @@ Source: [ncjson.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_89b18a75d7` | — |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `valuep` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_3d87fe42aa` | — |
+| `dict` | `@const_NCjson` | — |
+| `key` | `const_char_ptr` | — |
+| `valuep` | `@@const_NCjson` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJdictget ( const NCjson * dict , const char * key , const NCjson * * valuep )
@@ -206,7 +220,7 @@ Get dict key value by name
 
 **Native result:** `int`.
 
-**Call shape [`NCJdictget`](../document.lm2#L60195):**
+**Call shape [`NCJdictget`](../document.lm2#L66227):**
 
 ```lm2
 document\json\netcdf\NCJdictget(input_dict input_key input_valuep)
@@ -224,8 +238,10 @@ Source: [ncjson.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_89b18a75d7` | — |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `dict` | `@const_NCjson` | — |
+| `key` | `const_char_ptr` | — |
+
+**LMX result type:** `@NCjson`.
 
 ```c
 OPTEXPORT NCjson * NCJdictlookup ( const NCjson * dict , const char * key )
@@ -235,7 +251,7 @@ Functional version of NCJdictget
 
 **Native result:** `NCjson *`.
 
-**Call shape [`NCJdictlookup`](../document.lm2#L60180):**
+**Call shape [`NCJdictlookup`](../document.lm2#L66212):**
 
 ```lm2
 document\json\netcdf\NCJdictlookup(input_dict input_key)
@@ -253,7 +269,7 @@ Source: [ncjson.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jdict` | `@c.NCjson` | — |
+| `jdict` | `@NCjson` | — |
 
 ```c
 extern void NCJdictsort ( NCjson * jdict )
@@ -263,7 +279,7 @@ Sort a dictionary by key
 
 **Native result:** `void`.
 
-**Call shape [`NCJdictsort`](../document.lm2#L60453):**
+**Call shape [`NCJdictsort`](../document.lm2#L66324):**
 
 ```lm2
 document\json\netcdf\NCJdictsort(input_jdict)
@@ -281,9 +297,9 @@ Source: [ncjson.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_89b18a75d7` | — |
-| `flags` | `unsigned` | — |
-| `arg3` | `@c.FILE` | — |
+| `json` | `@const_NCjson` | — |
+| `flags` | `uint` | — |
+| `arg3` | `@FILE` | — |
 
 ```c
 OPTEXPORT void NCJdump ( const NCjson * json , unsigned flags , FILE * )
@@ -293,7 +309,7 @@ dump NCjson* object to output file
 
 **Native result:** `void`.
 
-**Call shape [`NCJdump`](../document.lm2#L60250):**
+**Call shape [`NCJdump`](../document.lm2#L66282):**
 
 ```lm2
 document\json\netcdf\NCJdump(input_json input_flags input_arg3)
@@ -311,9 +327,11 @@ Source: [ncjson.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.NCjson` | — |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `jvalue` | `@c.NCjson` | — |
+| `object` | `@NCjson` | — |
+| `key` | `const_char_ptr` | — |
+| `jvalue` | `@NCjson` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJinsert ( NCjson * object , const char * key , NCjson * jvalue )
@@ -326,7 +344,7 @@ If key already exists, then it's value is overwritten
 
 **Native result:** `int`.
 
-**Call shape [`NCJinsert`](../document.lm2#L60383):**
+**Call shape [`NCJinsert`](../document.lm2#L66143):**
 
 ```lm2
 document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
@@ -344,9 +362,11 @@ Source: [ncjson.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.NCjson` | — |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `n` | `c.lmx_scientific_formats_netcdf_long_long_c209cbeef1` | — |
+| `object` | `@NCjson` | — |
+| `key` | `const_char_ptr` | — |
+| `n` | `longlong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJinsertint ( NCjson * object , const char * key , long long n )
@@ -358,7 +378,7 @@ Insert key-value pair into a dict object. key will be strdup'd
 
 **Native result:** `int`.
 
-**Call shape [`NCJinsertint`](../document.lm2#L60353):**
+**Call shape [`NCJinsertint`](../document.lm2#L66128):**
 
 ```lm2
 document\json\netcdf\NCJinsertint(input_object input_key input_n)
@@ -376,9 +396,11 @@ Source: [ncjson.c:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.NCjson` | — |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `object` | `@NCjson` | — |
+| `key` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJinsertstring ( NCjson * object , const char * key , const char * value )
@@ -390,7 +412,7 @@ Insert key-value pair into a dict object. key will be strdup'd
 
 **Native result:** `int`.
 
-**Call shape [`NCJinsertstring`](../document.lm2#L60368):**
+**Call shape [`NCJinsertstring`](../document.lm2#L66113):**
 
 ```lm2
 document\json\netcdf\NCJinsertstring(input_object input_key input_value)
@@ -409,7 +431,9 @@ Source: [ncjson.c:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sort` | `int` | — |
-| `objectp` | `@@c.NCjson` | — |
+| `objectp` | `@@NCjson` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJnew ( int sort , NCjson * * objectp )
@@ -421,7 +445,7 @@ Build Functions
 
 **Native result:** `int`.
 
-**Call shape [`NCJnew`](../document.lm2#L60308):**
+**Call shape [`NCJnew`](../document.lm2#L66081):**
 
 ```lm2
 document\json\netcdf\NCJnew(input_sort input_objectp)
@@ -440,8 +464,10 @@ Source: [ncjson.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sort` | `int` | — |
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `jsonp` | `@@c.NCjson` | — |
+| `value` | `const_char_ptr` | — |
+| `jsonp` | `@@NCjson` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJnewstring ( int sort , const char * value , NCjson * * jsonp )
@@ -451,7 +477,7 @@ Create new json object with given string content
 
 **Native result:** `int`.
 
-**Call shape [`NCJnewstring`](../document.lm2#L60295):**
+**Call shape [`NCJnewstring`](../document.lm2#L66068):**
 
 ```lm2
 document\json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
@@ -471,8 +497,10 @@ Source: [ncjson.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `sort` | `int` | — |
 | `len` | `size_t` | — |
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `jsonp` | `@@c.NCjson` | — |
+| `value` | `const_char_ptr` | — |
+| `jsonp` | `@@NCjson` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJnewstringn ( int sort , size_t len , const char * value , NCjson * * jsonp )
@@ -482,7 +510,7 @@ Create new json object with given counted string content
 
 **Native result:** `int`.
 
-**Call shape [`NCJnewstringn`](../document.lm2#L60325):**
+**Call shape [`NCJnewstringn`](../document.lm2#L66098):**
 
 ```lm2
 document\json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
@@ -500,9 +528,11 @@ Source: [ncjson.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.NCjson` | — |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `value` | `@c.NCjson` | — |
+| `object` | `@NCjson` | — |
+| `key` | `const_char_ptr` | — |
+| `value` | `@NCjson` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJoverwrite ( NCjson * object , const char * key , NCjson * value )
@@ -515,7 +545,7 @@ If key does not exist, then act like NCJinsert().
 
 **Native result:** `int`.
 
-**Call shape [`NCJoverwrite`](../document.lm2#L60397):**
+**Call shape [`NCJoverwrite`](../document.lm2#L66157):**
 
 ```lm2
 document\json\netcdf\NCJoverwrite(input_object input_key input_value)
@@ -533,9 +563,11 @@ Source: [ncjson.c:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `flags` | `unsigned` | — |
-| `jsonp` | `@@c.NCjson` | — |
+| `text` | `const_char_ptr` | — |
+| `flags` | `uint` | — |
+| `jsonp` | `@@NCjson` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJparse ( const char * text , unsigned flags , NCjson * * jsonp )
@@ -545,7 +577,7 @@ Parse a string to NCjson
 
 **Native result:** `int`.
 
-**Call shape [`NCJparse`](../document.lm2#L60280):**
+**Call shape [`NCJparse`](../document.lm2#L66053):**
 
 ```lm2
 document\json\netcdf\NCJparse(input_text input_flags input_jsonp)
@@ -564,9 +596,11 @@ Source: [ncjson.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `text` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `flags` | `unsigned` | — |
-| `jsonp` | `@@c.NCjson` | — |
+| `text` | `const_char_ptr` | — |
+| `flags` | `uint` | — |
+| `jsonp` | `@@NCjson` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJparsen ( size_t len , const char * text , unsigned flags , NCjson * * jsonp )
@@ -576,7 +610,7 @@ Parse a counted string to NCjson
 
 **Native result:** `int`.
 
-**Call shape [`NCJparsen`](../document.lm2#L60443):**
+**Call shape [`NCJparsen`](../document.lm2#L66314):**
 
 ```lm2
 document\json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
@@ -594,7 +628,7 @@ Source: [ncjson.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@c.NCjson` | — |
+| `json` | `@NCjson` | — |
 
 ```c
 OPTEXPORT void NCJreclaim ( NCjson * json )
@@ -604,7 +638,7 @@ Reclaim a JSON tree
 
 **Native result:** `void`.
 
-**Call shape [`NCJreclaim`](../document.lm2#L60462):**
+**Call shape [`NCJreclaim`](../document.lm2#L66333):**
 
 ```lm2
 document\json\netcdf\NCJreclaim(input_json)
@@ -622,8 +656,10 @@ Source: [ncjson.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_89b18a75d7` | — |
-| `flags` | `unsigned` | — |
+| `json` | `@const_NCjson` | — |
+| `flags` | `uint` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 OPTEXPORT const char * NCJtotext ( const NCjson * json , unsigned flags )
@@ -633,7 +669,7 @@ convert NCjson* object to output string
 
 **Native result:** `const char *`.
 
-**Call shape [`NCJtotext`](../document.lm2#L60236):**
+**Call shape [`NCJtotext`](../document.lm2#L66268):**
 
 ```lm2
 document\json\netcdf\NCJtotext(input_json input_flags)
@@ -651,9 +687,11 @@ Source: [ncjson.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_89b18a75d7` | — |
-| `flags` | `unsigned` | — |
+| `json` | `@const_NCjson` | — |
+| `flags` | `uint` | — |
 | `textp` | `@@char` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int NCJunparse ( const NCjson * json , unsigned flags , char * * textp )
@@ -663,7 +701,7 @@ Unparser to convert NCjson object to text in buffer
 
 **Native result:** `int`.
 
-**Call shape [`NCJunparse`](../document.lm2#L60265):**
+**Call shape [`NCJunparse`](../document.lm2#L66297):**
 
 ```lm2
 document\json\netcdf\NCJunparse(input_json input_flags input_textp)
@@ -682,7 +720,9 @@ Source: [ncjson.c:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | Ignored. |
-| `id` | `unsigned` | Ignored. |
+| `id` | `uint` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOOP_inq_filter_avail ( int ncid , unsigned id )
@@ -692,7 +732,7 @@ No-op for filter availability check. Always returns NC_ENOFILTER.
 
 **Result:** ::NC_ENOFILTER No filter available.
 
-**Call shape [`NC_NOOP_inq_filter_avail`](../document.lm2#L71221):**
+**Call shape [`NC_NOOP_inq_filter_avail`](../document.lm2#L78250):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOOP_inq_filter_avail(input_ncid input_id)
@@ -713,7 +753,9 @@ Source: [dnotnc4.c:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `ncid` | `int` | Ignored. |
 | `varid` | `int` | Ignored. |
 | `nfilters` | `@size_t` | Gets 0 if non-NULL. |
-| `filterids` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | Ignored. |
+| `filterids` | `@uint` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOOP_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , unsigned int * filterids )
@@ -723,7 +765,7 @@ No-op for filter inquiry. Reports zero filters.
 
 **Result:** ::NC_NOERR No error.
 
-**Call shape [`NC_NOOP_inq_var_filter_ids`](../document.lm2#L70385):**
+**Call shape [`NC_NOOP_inq_var_filter_ids`](../document.lm2#L76566):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
@@ -743,9 +785,11 @@ Source: [dnotnc4.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | Ignored. |
 | `varid` | `int` | Ignored. |
-| `id` | `unsigned` | Ignored. |
+| `id` | `uint` | Ignored. |
 | `nparams` | `@size_t` | Ignored. |
-| `params` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | Ignored. |
+| `params` | `@uint` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOOP_inq_var_filter_info ( int ncid , int varid , unsigned int id , size_t * nparams , unsigned int * params )
@@ -755,7 +799,7 @@ No-op for filter info inquiry. Always returns NC_ENOFILTER.
 
 **Result:** ::NC_ENOFILTER No filter defined.
 
-**Call shape [`NC_NOOP_inq_var_filter_info`](../document.lm2#L70517):**
+**Call shape [`NC_NOOP_inq_var_filter_info`](../document.lm2#L76745):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
@@ -775,12 +819,14 @@ Source: [dnotnc4.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | Ignored. |
 | `varid` | `int` | Ignored. |
-| `start` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | Ignored. |
-| `edges` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | Ignored. |
-| `stride` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | Ignored. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | Ignored. |
+| `start` | `const_size_t_ptr` | Ignored. |
+| `edges` | `const_size_t_ptr` | Ignored. |
+| `stride` | `const_ptrdiff_t_ptr` | Ignored. |
+| `imapp` | `const_ptrdiff_t_ptr` | Ignored. |
 | `value0` | `@` | Ignored. |
-| `memtype` | `c.nc_type` | Ignored. |
+| `memtype` | `nc_type` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC3_get_varm ( int ncid , int varid , const size_t * start , const size_t * edges , const ptrdiff_t * stride , const ptrdiff_t * imapp , void * value0 , nc_type memtype )
@@ -792,7 +838,7 @@ This function only does anything for netcdf-3 files.
 
 **Result:** ::NC_ENOTNC3 Not a netCDF classic format file.
 
-**Call shape [`NC_NOTNC3_get_varm`](../document.lm2#L68822):**
+**Call shape [`NC_NOTNC3_get_varm`](../document.lm2#L73961):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC3_get_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
@@ -812,12 +858,14 @@ Source: [dnotnc3.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | Ignored. |
 | `varid` | `int` | Ignored. |
-| `start` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | Ignored. |
-| `edges` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | Ignored. |
-| `stride` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | Ignored. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | Ignored. |
-| `value0` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Ignored. |
-| `memtype` | `c.nc_type` | Ignored. |
+| `start` | `const_size_t_ptr` | Ignored. |
+| `edges` | `const_size_t_ptr` | Ignored. |
+| `stride` | `const_ptrdiff_t_ptr` | Ignored. |
+| `imapp` | `const_ptrdiff_t_ptr` | Ignored. |
+| `value0` | `const_void_ptr` | Ignored. |
+| `memtype` | `nc_type` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC3_put_varm ( int ncid , int varid , const size_t * start , const size_t * edges , const ptrdiff_t * stride , const ptrdiff_t * imapp , const void * value0 , nc_type memtype )
@@ -827,7 +875,7 @@ This function only does anything for netcdf-3 files.
 
 **Result:** ::NC_ENOTNC3 Not a netCDF classic format file.
 
-**Call shape [`NC_NOTNC3_put_varm`](../document.lm2#L68239):**
+**Call shape [`NC_NOTNC3_put_varm`](../document.lm2#L73731):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC3_put_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
@@ -847,8 +895,10 @@ Source: [dnotnc3.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `arg1` | `int` | Ignored. |
 | `arg2` | `size_t` | Ignored. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
-| `arg4` | `@c.nc_type` | Ignored. |
+| `arg3` | `const_char_ptr` | Ignored. |
+| `arg4` | `@nc_type` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_def_compound ( int , size_t , const char * , nc_type * )
@@ -858,7 +908,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_def_compound`](../document.lm2#L71123):**
+**Call shape [`NC_NOTNC4_def_compound`](../document.lm2#L78152):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -877,9 +927,11 @@ Source: [dnotnc4.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | Ignored. |
-| `arg2` | `c.nc_type` | Ignored. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
-| `arg4` | `@c.nc_type` | Ignored. |
+| `arg2` | `nc_type` | Ignored. |
+| `arg3` | `const_char_ptr` | Ignored. |
+| `arg4` | `@nc_type` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_def_enum ( int , nc_type , const char * , nc_type * )
@@ -889,7 +941,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_def_enum`](../document.lm2#L65121):**
+**Call shape [`NC_NOTNC4_def_enum`](../document.lm2#L76954):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -908,8 +960,10 @@ Source: [dnotnc4.c:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | Ignored. |
-| `arg2` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
+| `arg2` | `const_char_ptr` | Ignored. |
 | `arg3` | `@int` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_def_grp ( int , const char * , int * )
@@ -919,7 +973,7 @@ Not allowed for classic model.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_def_grp`](../document.lm2#L64889):**
+**Call shape [`NC_NOTNC4_def_grp`](../document.lm2#L71486):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_grp(input_arg1 input_arg2 input_arg3)
@@ -939,8 +993,10 @@ Source: [dnotnc4.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `arg1` | `int` | Ignored. |
 | `arg2` | `size_t` | — |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
-| `arg4` | `@c.nc_type` | Ignored. |
+| `arg3` | `const_char_ptr` | Ignored. |
+| `arg4` | `@nc_type` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_def_opaque ( int , size_t , const char * , nc_type * )
@@ -950,7 +1006,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_def_opaque`](../document.lm2#L71133):**
+**Call shape [`NC_NOTNC4_def_opaque`](../document.lm2#L78162):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -971,7 +1027,9 @@ Source: [dnotnc4.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `arg1` | `int` | Ignored. |
 | `arg2` | `int` | Ignored. |
 | `arg3` | `int` | Ignored. |
-| `arg4` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | Ignored. |
+| `arg4` | `const_size_t_ptr` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_def_var_chunking ( int , int , int , const size_t * )
@@ -981,7 +1039,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_def_var_chunking`](../document.lm2#L69623):**
+**Call shape [`NC_NOTNC4_def_var_chunking`](../document.lm2#L75721):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1005,6 +1063,8 @@ Source: [dnotnc4.c:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `arg4` | `int` | Ignored. |
 | `arg5` | `int` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_def_var_deflate ( int , int , int , int , int )
 ```
@@ -1013,7 +1073,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_def_var_deflate`](../document.lm2#L63697):**
+**Call shape [`NC_NOTNC4_def_var_deflate`](../document.lm2#L70385):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1035,6 +1095,8 @@ Source: [dnotnc4.c:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `arg2` | `int` | Ignored. |
 | `arg3` | `int` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_def_var_endian ( int , int , int )
 ```
@@ -1043,7 +1105,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_def_var_endian`](../document.lm2#L63643):**
+**Call shape [`NC_NOTNC4_def_var_endian`](../document.lm2#L70331):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3)
@@ -1063,9 +1125,11 @@ Source: [dnotnc4.c:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `arg1` | `int` | Ignored. |
 | `arg2` | `int` | Ignored. |
-| `arg3` | `unsigned` | Ignored. |
+| `arg3` | `uint` | Ignored. |
 | `arg4` | `size_t` | Ignored. |
-| `arg5` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | Ignored. |
+| `arg5` | `const_uint_ptr` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_def_var_filter ( int , int , unsigned int , size_t , const unsigned int * )
@@ -1077,7 +1141,7 @@ Not implemented in some dispatch tables
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table
 
-**Call shape [`NC_NOTNC4_def_var_filter`](../document.lm2#L70562):**
+**Call shape [`NC_NOTNC4_def_var_filter`](../document.lm2#L76790):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1099,6 +1163,8 @@ Source: [dnotnc4.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `arg2` | `int` | Ignored. |
 | `arg3` | `int` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_def_var_fletcher32 ( int , int , int )
 ```
@@ -1107,7 +1173,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_def_var_fletcher32`](../document.lm2#L63652):**
+**Call shape [`NC_NOTNC4_def_var_fletcher32`](../document.lm2#L70340):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_arg3)
@@ -1130,6 +1196,8 @@ Source: [dnotnc4.c:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `arg3` | `int` | Ignored. |
 | `arg4` | `int` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_def_var_quantize ( int , int , int , int )
 ```
@@ -1138,7 +1206,7 @@ Not implemented in some dispatch tables
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table
 
-**Call shape [`NC_NOTNC4_def_var_quantize`](../document.lm2#L63678):**
+**Call shape [`NC_NOTNC4_def_var_quantize`](../document.lm2#L70366):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1157,9 +1225,11 @@ Source: [dnotnc4.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | Ignored. |
-| `arg2` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
-| `base_typeid` | `c.nc_type` | Ignored. |
-| `arg4` | `@c.nc_type` | Ignored. |
+| `arg2` | `const_char_ptr` | Ignored. |
+| `base_typeid` | `nc_type` | Ignored. |
+| `arg4` | `@nc_type` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_def_vlen ( int , const char * , nc_type base_typeid , nc_type * )
@@ -1169,7 +1239,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_def_vlen`](../document.lm2#L64788):**
+**Call shape [`NC_NOTNC4_def_vlen`](../document.lm2#L71449):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typeid input_arg4)
@@ -1193,6 +1263,8 @@ Source: [dnotnc4.c:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `arg4` | `@size_t` | Ignored. |
 | `arg5` | `@float` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_get_var_chunk_cache ( int , int , size_t * , size_t * , float * )
 ```
@@ -1201,7 +1273,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_get_var_chunk_cache`](../document.lm2#L70428):**
+**Call shape [`NC_NOTNC4_get_var_chunk_cache`](../document.lm2#L76523):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_get_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1221,9 +1293,11 @@ Source: [dnotnc4.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `arg1` | `int` | Ignored. |
 | `arg2` | `int` | Ignored. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Ignored. |
+| `arg3` | `const_void_ptr` | Ignored. |
 | `arg4` | `@size_t` | Ignored. |
 | `arg5` | `@` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_get_vlen_element ( int , int , const void * , size_t * , void * )
@@ -1233,7 +1307,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_get_vlen_element`](../document.lm2#L69485):**
+**Call shape [`NC_NOTNC4_get_vlen_element`](../document.lm2#L75684):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1252,13 +1326,15 @@ Source: [dnotnc4.c:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | Ignored. |
-| `arg2` | `c.nc_type` | Ignored. |
+| `arg2` | `nc_type` | Ignored. |
 | `arg3` | `int` | Ignored. |
 | `arg4` | `@char` | Ignored. |
 | `arg5` | `@size_t` | Ignored. |
-| `arg6` | `@c.nc_type` | — |
+| `arg6` | `@nc_type` | — |
 | `arg7` | `@int` | Ignored. |
 | `arg8` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_compound_field ( int , nc_type , int , char * , size_t * , nc_type * , int * , int * )
@@ -1268,7 +1344,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_inq_compound_field`](../document.lm2#L65475):**
+**Call shape [`NC_NOTNC4_inq_compound_field`](../document.lm2#L77214):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8)
@@ -1287,9 +1363,11 @@ Source: [dnotnc4.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | Ignored. |
-| `arg2` | `c.nc_type` | Ignored. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
+| `arg2` | `nc_type` | Ignored. |
+| `arg3` | `const_char_ptr` | Ignored. |
 | `arg4` | `@int` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_compound_fieldindex ( int , nc_type , const char * , int * )
@@ -1299,7 +1377,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_inq_compound_fieldindex`](../document.lm2#L65290):**
+**Call shape [`NC_NOTNC4_inq_compound_fieldindex`](../document.lm2#L76918):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1322,6 +1400,8 @@ Source: [dnotnc4.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `arg3` | `@int` | Ignored. |
 | `arg4` | `int` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_dimids ( int , int * , int * , int )
 ```
@@ -1330,7 +1410,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_inq_dimids`](../document.lm2#L70936):**
+**Call shape [`NC_NOTNC4_inq_dimids`](../document.lm2#L77965):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_dimids(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1349,9 +1429,11 @@ Source: [dnotnc4.c:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | Ignored. |
-| `arg2` | `c.nc_type` | Ignored. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_long_long_c209cbeef1` | Ignored. |
+| `arg2` | `nc_type` | Ignored. |
+| `arg3` | `longlong` | Ignored. |
 | `arg4` | `@char` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_enum_ident ( int , nc_type , long long , char * )
@@ -1361,7 +1443,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_inq_enum_ident`](../document.lm2#L65085):**
+**Call shape [`NC_NOTNC4_inq_enum_ident`](../document.lm2#L77334):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1380,10 +1462,12 @@ Source: [dnotnc4.c:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | Ignored. |
-| `arg2` | `c.nc_type` | Ignored. |
+| `arg2` | `nc_type` | Ignored. |
 | `arg3` | `int` | Ignored. |
 | `arg4` | `@char` | Ignored. |
 | `arg5` | `@` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_enum_member ( int , nc_type , int , char * , void * )
@@ -1393,7 +1477,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_inq_enum_member`](../document.lm2#L65429):**
+**Call shape [`NC_NOTNC4_inq_enum_member`](../document.lm2#L77168):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1412,8 +1496,10 @@ Source: [dnotnc4.c:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | Ignored. |
-| `arg2` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
+| `arg2` | `const_char_ptr` | Ignored. |
 | `arg3` | `@int` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_grp_full_ncid ( int , const char * , int * )
@@ -1423,7 +1509,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_inq_grp_full_ncid`](../document.lm2#L64898):**
+**Call shape [`NC_NOTNC4_inq_grp_full_ncid`](../document.lm2#L71495):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_grp_full_ncid(input_arg1 input_arg2 input_arg3)
@@ -1444,6 +1530,8 @@ Source: [dnotnc4.c:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `arg1` | `int` | Ignored. |
 | `arg2` | `@int` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_grp_parent ( int , int * )
 ```
@@ -1452,7 +1540,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_inq_grp_parent`](../document.lm2#L70692):**
+**Call shape [`NC_NOTNC4_inq_grp_parent`](../document.lm2#L77721):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_grp_parent(input_arg1 input_arg2)
@@ -1473,6 +1561,8 @@ Source: [dnotnc4.c:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `arg1` | `int` | Ignored. |
 | `arg2` | `@char` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_grpname ( int , char * )
 ```
@@ -1481,7 +1571,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_inq_grpname`](../document.lm2#L70651):**
+**Call shape [`NC_NOTNC4_inq_grpname`](../document.lm2#L77680):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_grpname(input_arg1 input_arg2)
@@ -1503,6 +1593,8 @@ Source: [dnotnc4.c:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `arg2` | `@size_t` | Ignored. |
 | `arg3` | `@char` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_grpname_full ( int , size_t * , char * )
 ```
@@ -1511,7 +1603,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_inq_grpname_full`](../document.lm2#L71075):**
+**Call shape [`NC_NOTNC4_inq_grpname_full`](../document.lm2#L78104):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_grpname_full(input_arg1 input_arg2 input_arg3)
@@ -1533,6 +1625,8 @@ Source: [dnotnc4.c:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `arg2` | `@int` | Ignored. |
 | `arg3` | `@int` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_grps ( int , int * , int * )
 ```
@@ -1541,7 +1635,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_inq_grps`](../document.lm2#L70817):**
+**Call shape [`NC_NOTNC4_inq_grps`](../document.lm2#L77846):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_grps(input_arg1 input_arg2 input_arg3)
@@ -1560,8 +1654,10 @@ Source: [dnotnc4.c:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | Ignored. |
-| `arg2` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
+| `arg2` | `const_char_ptr` | Ignored. |
 | `arg3` | `@int` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_ncid ( int , const char * , int * )
@@ -1571,7 +1667,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_inq_ncid`](../document.lm2#L64907):**
+**Call shape [`NC_NOTNC4_inq_ncid`](../document.lm2#L71504):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
@@ -1590,8 +1686,10 @@ Source: [dnotnc4.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | Ignored. |
-| `arg2` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
-| `arg3` | `@c.nc_type` | Ignored. |
+| `arg2` | `const_char_ptr` | Ignored. |
+| `arg3` | `@nc_type` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_typeid ( int , const char * , nc_type * )
@@ -1601,7 +1699,7 @@ Get the id of a type from the name.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_inq_typeid`](../document.lm2#L64857):**
+**Call shape [`NC_NOTNC4_inq_typeid`](../document.lm2#L71617):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
@@ -1623,6 +1721,8 @@ Source: [dnotnc4.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `arg2` | `@int` | Ignored. |
 | `arg3` | `@int` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_typeids ( int , int * , int * )
 ```
@@ -1631,7 +1731,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_inq_typeids`](../document.lm2#L70826):**
+**Call shape [`NC_NOTNC4_inq_typeids`](../document.lm2#L77855):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
@@ -1650,12 +1750,14 @@ Source: [dnotnc4.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | Ignored. |
-| `arg2` | `c.nc_type` | Ignored. |
+| `arg2` | `nc_type` | Ignored. |
 | `arg3` | `@char` | Ignored. |
 | `arg4` | `@size_t` | Ignored. |
-| `arg5` | `@c.nc_type` | Ignored. |
+| `arg5` | `@nc_type` | Ignored. |
 | `arg6` | `@size_t` | Ignored. |
 | `arg7` | `@int` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_user_type ( int , nc_type , char * , size_t * , nc_type * , size_t * , int * )
@@ -1665,7 +1767,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_inq_user_type`](../document.lm2#L65736):**
+**Call shape [`NC_NOTNC4_inq_user_type`](../document.lm2#L77530):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -1686,7 +1788,9 @@ Source: [dnotnc4.c:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `ncid` | `int` | Ignored. |
 | `varid` | `int` | Ignored. |
 | `nfilters` | `@size_t` | Ignored. |
-| `filterids` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | Ignored. |
+| `filterids` | `@uint` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , unsigned int * filterids )
@@ -1696,7 +1800,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not a netCDF-4 file.
 
-**Call shape [`NC_NOTNC4_inq_var_filter_ids`](../document.lm2#L70395):**
+**Call shape [`NC_NOTNC4_inq_var_filter_ids`](../document.lm2#L76576):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
@@ -1716,9 +1820,11 @@ Source: [dnotnc4.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | Ignored. |
 | `varid` | `int` | Ignored. |
-| `id` | `unsigned` | Ignored. |
+| `id` | `uint` | Ignored. |
 | `nparams` | `@size_t` | Ignored. |
-| `params` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | Ignored. |
+| `params` | `@uint` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_var_filter_info ( int ncid , int varid , unsigned int id , size_t * nparams , unsigned int * params )
@@ -1728,7 +1834,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not a netCDF-4 file.
 
-**Call shape [`NC_NOTNC4_inq_var_filter_info`](../document.lm2#L70528):**
+**Call shape [`NC_NOTNC4_inq_var_filter_info`](../document.lm2#L76756):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
@@ -1751,6 +1857,8 @@ Source: [dnotnc4.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `arg3` | `@int` | Ignored. |
 | `arg4` | `@int` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_var_quantize ( int , int , int * , int * )
 ```
@@ -1759,7 +1867,7 @@ Not implemented in some dispatch tables
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table
 
-**Call shape [`NC_NOTNC4_inq_var_quantize`](../document.lm2#L70178):**
+**Call shape [`NC_NOTNC4_inq_var_quantize`](../document.lm2#L76236):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1781,6 +1889,8 @@ Source: [dnotnc4.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `arg2` | `@int` | Ignored. |
 | `arg3` | `@int` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_varids ( int , int * , int * )
 ```
@@ -1789,7 +1899,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_inq_varids`](../document.lm2#L70835):**
+**Call shape [`NC_NOTNC4_inq_varids`](../document.lm2#L77864):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_varids(input_arg1 input_arg2 input_arg3)
@@ -1808,12 +1918,14 @@ Source: [dnotnc4.c:659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | — |
-| `arg2` | `c.nc_type` | — |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `arg2` | `nc_type` | — |
+| `arg3` | `const_char_ptr` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.nc_type` | — |
+| `arg5` | `nc_type` | — |
 | `arg6` | `int` | — |
-| `arg7` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | — |
+| `arg7` | `const_int_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_insert_array_compound ( int , nc_type , const char * , size_t , nc_type , int , const int * )
@@ -1821,7 +1933,7 @@ EXTERNL int NC_NOTNC4_insert_array_compound ( int , nc_type , const char * , siz
 
 **Native result:** `int`.
 
-**Call shape [`NC_NOTNC4_insert_array_compound`](../document.lm2#L65245):**
+**Call shape [`NC_NOTNC4_insert_array_compound`](../document.lm2#L77039):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -1842,10 +1954,12 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | Ignored. |
-| `arg2` | `c.nc_type` | Ignored. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
+| `arg2` | `nc_type` | Ignored. |
+| `arg3` | `const_char_ptr` | Ignored. |
 | `arg4` | `size_t` | Ignored. |
-| `arg5` | `c.nc_type` | — |
+| `arg5` | `nc_type` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_insert_compound ( int , nc_type , const char * , size_t , nc_type )
@@ -1855,7 +1969,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_insert_compound`](../document.lm2#L65162):**
+**Call shape [`NC_NOTNC4_insert_compound`](../document.lm2#L76995):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1874,9 +1988,11 @@ Source: [dnotnc4.c:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | Ignored. |
-| `arg2` | `c.nc_type` | Ignored. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
-| `arg4` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Ignored. |
+| `arg2` | `nc_type` | Ignored. |
+| `arg3` | `const_char_ptr` | Ignored. |
+| `arg4` | `const_void_ptr` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_insert_enum ( int , nc_type , const char * , const void * )
@@ -1886,7 +2002,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_insert_enum`](../document.lm2#L65202):**
+**Call shape [`NC_NOTNC4_insert_enum`](../document.lm2#L76879):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1908,7 +2024,9 @@ Source: [dnotnc4.c:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `arg2` | `int` | Ignored. |
 | `arg3` | `@` | Ignored. |
 | `arg4` | `size_t` | Ignored. |
-| `arg5` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Ignored. |
+| `arg5` | `const_void_ptr` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_put_vlen_element ( int , int , void * , size_t , const void * )
@@ -1918,7 +2036,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not a netCDF-4 file.
 
-**Call shape [`NC_NOTNC4_put_vlen_element`](../document.lm2#L69793):**
+**Call shape [`NC_NOTNC4_put_vlen_element`](../document.lm2#L75892):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_put_vlen_element(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1937,7 +2055,9 @@ Source: [dnotnc4.c:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | Ignored. |
-| `arg2` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
+| `arg2` | `const_char_ptr` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_rename_grp ( int , const char * )
@@ -1947,7 +2067,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_rename_grp`](../document.lm2#L64660):**
+**Call shape [`NC_NOTNC4_rename_grp`](../document.lm2#L71289):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_rename_grp(input_arg1 input_arg2)
@@ -1971,6 +2091,8 @@ Source: [dnotnc4.c:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `arg4` | `size_t` | Ignored. |
 | `arg5` | `float` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_set_var_chunk_cache ( int , int , size_t , size_t , float )
 ```
@@ -1979,7 +2101,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_set_var_chunk_cache`](../document.lm2#L70473):**
+**Call shape [`NC_NOTNC4_set_var_chunk_cache`](../document.lm2#L76701):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -2001,6 +2123,8 @@ Source: [dnotnc4.c:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `arg2` | `int` | Ignored. |
 | `arg3` | `int` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_var_par_access ( int , int , int )
 ```
@@ -2009,7 +2133,7 @@ Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-**Call shape [`NC_NOTNC4_var_par_access`](../document.lm2#L63661):**
+**Call shape [`NC_NOTNC4_var_par_access`](../document.lm2#L70349):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3)
@@ -2033,6 +2157,8 @@ Source: [dnotnc4.c:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `v_minfree` | `size_t` | Ignored. |
 | `r_align` | `size_t` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_RO__enddef ( int ncid , size_t h_minfree , size_t v_align , size_t v_minfree , size_t r_align )
 ```
@@ -2041,7 +2167,7 @@ Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
-**Call shape [`NC_RO__enddef`](../document.lm2#L71195):**
+**Call shape [`NC_RO__enddef`](../document.lm2#L78224):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
@@ -2059,14 +2185,16 @@ Source: [dreadonly.c:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
+| `path` | `const_char_ptr` | Ignored. |
 | `cmode` | `int` | Ignored. |
 | `initialsz` | `size_t` | Ignored. |
 | `basepe` | `int` | Ignored. |
 | `chunksizehintp` | `@size_t` | Ignored. |
 | `parameters` | `@` | Ignored. |
-| `arg7` | `c.lmx_scientific_formats_netcdf_readonly_NC_Dispatch_f0d99e906e` | Ignored. |
+| `arg7` | `@const_NC_Dispatch` | Ignored. |
 | `arg8` | `int` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_RO_create ( const char * path , int cmode , size_t initialsz , int basepe , size_t * chunksizehintp , void * parameters , const NC_Dispatch * , int )
@@ -2078,7 +2206,7 @@ Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Cannot create files.
 
-**Call shape [`NC_RO_create`](../document.lm2#L64409):**
+**Call shape [`NC_RO_create`](../document.lm2#L71076):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
@@ -2097,9 +2225,11 @@ Source: [dreadonly.c:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | Ignored. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
+| `name` | `const_char_ptr` | Ignored. |
 | `len` | `size_t` | Ignored. |
 | `idp` | `@int` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_RO_def_dim ( int ncid , const char * name , size_t len , int * idp )
@@ -2109,7 +2239,7 @@ Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
-**Call shape [`NC_RO_def_dim`](../document.lm2#L65022):**
+**Call shape [`NC_RO_def_dim`](../document.lm2#L71651):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_def_dim(input_ncid input_name input_len input_idp)
@@ -2128,11 +2258,13 @@ Source: [dreadonly.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | Ignored. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
-| `xtype` | `c.nc_type` | Ignored. |
+| `name` | `const_char_ptr` | Ignored. |
+| `xtype` | `nc_type` | Ignored. |
 | `ndims` | `int` | Ignored. |
-| `dimidsp` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | Ignored. |
+| `dimidsp` | `const_int_ptr` | Ignored. |
 | `varidp` | `@int` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_RO_def_var ( int ncid , const char * name , nc_type xtype , int ndims , const int * dimidsp , int * varidp )
@@ -2142,7 +2274,7 @@ Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
-**Call shape [`NC_RO_def_var`](../document.lm2#L64748):**
+**Call shape [`NC_RO_def_var`](../document.lm2#L71409):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
@@ -2163,7 +2295,9 @@ Source: [dreadonly.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `arg1` | `int` | Ignored. |
 | `arg2` | `int` | Ignored. |
 | `arg3` | `int` | Ignored. |
-| `arg4` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Ignored. |
+| `arg4` | `const_void_ptr` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_RO_def_var_fill ( int , int , int , const void * )
@@ -2173,7 +2307,7 @@ Not allowed for classic model access.
 
 **Result:** ::NC_EPERM Not allowed.
 
-**Call shape [`NC_RO_def_var_fill`](../document.lm2#L69672):**
+**Call shape [`NC_RO_def_var_fill`](../document.lm2#L75770):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2193,7 +2327,9 @@ Source: [dreadonly.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `ncid` | `int` | Ignored. |
 | `varid` | `int` | Ignored. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
+| `arg3` | `const_char_ptr` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_RO_del_att ( int ncid , int varid , const char * )
@@ -2203,7 +2339,7 @@ Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
-**Call shape [`NC_RO_del_att`](../document.lm2#L66499):**
+**Call shape [`NC_RO_del_att`](../document.lm2#L71718):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
@@ -2223,11 +2359,13 @@ Source: [dreadonly.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `ncid` | `int` | Ignored. |
 | `varid` | `int` | Ignored. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
-| `datatype` | `c.nc_type` | Ignored. |
+| `name` | `const_char_ptr` | Ignored. |
+| `datatype` | `nc_type` | Ignored. |
 | `len` | `size_t` | Ignored. |
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Ignored. |
-| `arg7` | `c.nc_type` | — |
+| `value` | `const_void_ptr` | Ignored. |
+| `arg7` | `nc_type` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_RO_put_att ( int ncid , int varid , const char * name , nc_type datatype , size_t len , const void * value , nc_type )
@@ -2237,7 +2375,7 @@ Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
-**Call shape [`NC_RO_put_att`](../document.lm2#L66424):**
+**Call shape [`NC_RO_put_att`](../document.lm2#L72196):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_datatype input_len input_value input_arg7)
@@ -2257,10 +2395,12 @@ Source: [dreadonly.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `ncid` | `int` | — |
 | `varid` | `int` | — |
-| `start` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | — |
-| `count` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | — |
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | — |
-| `arg6` | `c.nc_type` | — |
+| `start` | `const_size_t_ptr` | — |
+| `count` | `const_size_t_ptr` | — |
+| `value` | `const_void_ptr` | — |
+| `arg6` | `nc_type` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_RO_put_vara ( int ncid , int varid , const size_t * start , const size_t * count , const void * value , nc_type )
@@ -2268,7 +2408,7 @@ EXTERNL int NC_RO_put_vara ( int ncid , int varid , const size_t * start , const
 
 **Native result:** `int`.
 
-**Call shape [`NC_RO_put_vara`](../document.lm2#L68882):**
+**Call shape [`NC_RO_put_vara`](../document.lm2#L74911):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_put_vara(input_ncid input_varid input_start input_count input_value input_arg6)
@@ -2290,6 +2430,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ncid` | `int` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_RO_redef ( int ncid )
 ```
@@ -2298,7 +2440,7 @@ Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
-**Call shape [`NC_RO_redef`](../document.lm2#L63721):**
+**Call shape [`NC_RO_redef`](../document.lm2#L70409):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_redef(input_ncid)
@@ -2318,8 +2460,10 @@ Source: [dreadonly.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `ncid` | `int` | Ignored. |
 | `varid` | `int` | Ignored. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
-| `newname` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
+| `name` | `const_char_ptr` | Ignored. |
+| `newname` | `const_char_ptr` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_RO_rename_att ( int ncid , int varid , const char * name , const char * newname )
@@ -2329,7 +2473,7 @@ Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
-**Call shape [`NC_RO_rename_att`](../document.lm2#L65889):**
+**Call shape [`NC_RO_rename_att`](../document.lm2#L71805):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_rename_att(input_ncid input_varid input_name input_newname)
@@ -2349,7 +2493,9 @@ Source: [dreadonly.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `ncid` | `int` | Ignored. |
 | `dimid` | `int` | Ignored. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ignored. |
+| `name` | `const_char_ptr` | Ignored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_RO_rename_dim ( int ncid , int dimid , const char * name )
@@ -2359,7 +2505,7 @@ Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
-**Call shape [`NC_RO_rename_dim`](../document.lm2#L66463):**
+**Call shape [`NC_RO_rename_dim`](../document.lm2#L71682):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_rename_dim(input_ncid input_dimid input_name)
@@ -2379,7 +2525,9 @@ Source: [dreadonly.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `ncid` | `int` | File ID. |
 | `varid` | `int` | Variable ID |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | New name of the variable. |
+| `name` | `const_char_ptr` | New name of the variable. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int NC_RO_rename_var ( int ncid , int varid , const char * name )
@@ -2389,7 +2537,7 @@ Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
-**Call shape [`NC_RO_rename_var`](../document.lm2#L66514):**
+**Call shape [`NC_RO_rename_var`](../document.lm2#L71733):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
@@ -2411,6 +2559,8 @@ Source: [dreadonly.c:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `fillmode` | `int` | File mode. |
 | `old_modep` | `@int` | Pointer that gets old mode. Ignored if NULL. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_RO_set_fill ( int ncid , int fillmode , int * old_modep )
 ```
@@ -2419,7 +2569,7 @@ Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
-**Call shape [`NC_RO_set_fill`](../document.lm2#L70029):**
+**Call shape [`NC_RO_set_fill`](../document.lm2#L76086):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
@@ -2439,6 +2589,8 @@ Source: [dreadonly.c:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `ncid` | `int` | Ignored. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int NC_RO_sync ( int ncid )
 ```
@@ -2447,7 +2599,7 @@ Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
-**Call shape [`NC_RO_sync`](../document.lm2#L63728):**
+**Call shape [`NC_RO_sync`](../document.lm2#L70416):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_sync(input_ncid)
@@ -2465,11 +2617,13 @@ Source: [dreadonly.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | The file name of the new netCDF dataset. |
+| `path` | `const_char_ptr` | The file name of the new netCDF dataset. |
 | `cmode` | `int` | The creation mode flag, the same as in nc_create(). |
 | `initialsz` | `size_t` | On some systems, and with custom I/O layers, it may be advantageous to set the size of the output file at creation time. This parameter sets the initial size of the file at creation time. This only applies to classic CDF-1, 2, and 5 files.  The special value NC_SIZEHINT_DEFAULT (which is the value 0), lets the netcdf library choose a suitable initial size. |
 | `chunksizehintp` | `@size_t` | A pointer to the chunk size hint, which controls a space versus time tradeoff, memory allocated in the netcdf library versus number of system calls. Because of internal requirements, the value may not be set to exactly the value requested. The actual value chosen is returned by reference. Using a NULL pointer or having the pointer point to the value NC_SIZEHINT_DEFAULT causes the library to choose a default. How the system chooses the default depends on the system. On many systems, the "preferred I/O block size" is available from the stat() system call, struct stat member st_blksize. If this is available it is used. Lacking that, twice the system pagesize is used. Lacking a call to discover the system pagesize, we just set default bufrsize to 8192. The bufrsize is a property of a given open netcdf descriptor ncid, it is not a persistent property of the netcdf dataset. This only applies to classic files. |
 | `ncidp` | `@int` | Pointer to location where returned netCDF ID is to be stored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc__create ( const char * path , int cmode , size_t initialsz , size_t * chunksizehintp , int * ncidp )
@@ -2514,7 +2668,7 @@ bufrsize = 1024;
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc__create`](../document.lm2#L64468):**
+**Call shape [`nc__create`](../document.lm2#L71179):**
 
 ```lm2
 document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
@@ -2532,12 +2686,14 @@ Source: [dfile.c:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | File name. |
+| `path` | `const_char_ptr` | File name. |
 | `cmode` | `int` | Create mode. |
 | `initialsz` | `size_t` | Initial size of metadata region for classic files, ignored for other files. |
 | `basepe` | `int` | Deprecated parameter from the Cray days. |
 | `chunksizehintp` | `@size_t` | A pointer to the chunk size hint. This only applies to classic files. |
 | `ncidp` | `@int` | Pointer that gets ncid. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc__create_mp ( const char * path , int cmode , size_t initialsz , int basepe , size_t * chunksizehintp , int * ncidp )
@@ -2553,7 +2709,7 @@ deprecated: This function was used in the old days with the Cray at
 NCAR. The Cray is long gone, and this call is supported only for
 backward compatibility. Use nc_create() instead.
 
-**Call shape [`nc__create_mp`](../document.lm2#L64433):**
+**Call shape [`nc__create_mp`](../document.lm2#L71100):**
 
 ```lm2
 document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
@@ -2576,6 +2732,8 @@ Source: [dfile.c:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `v_align` | `size_t` | Controls the alignment of the beginning of the data section for fixed size variables. |
 | `v_minfree` | `size_t` | Sets the pad at the end of the data section for fixed size variables. |
 | `r_align` | `size_t` | Controls the alignment of the beginning of the data section for variables which have an unlimited dimension (record variables). |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc__enddef ( int ncid , size_t h_minfree , size_t v_align , size_t v_minfree , size_t r_align )
@@ -2603,7 +2761,7 @@ Example included in the pinned source documentation; not executed here.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc__enddef`](../document.lm2#L71207):**
+**Call shape [`nc__enddef`](../document.lm2#L78236):**
 
 ```lm2
 document\netcdf\netcdf\nc__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
@@ -2621,10 +2779,12 @@ Source: [dfile.c:1066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | File name for netCDF dataset to be opened. When DAP support is enabled, then the path may be an OPeNDAP URL rather than a file path. |
+| `path` | `const_char_ptr` | File name for netCDF dataset to be opened. When DAP support is enabled, then the path may be an OPeNDAP URL rather than a file path. |
 | `mode` | `int` | The open mode flag may include NC_WRITE (for read/write access) and NC_SHARE as in nc_open(). |
 | `chunksizehintp` | `@size_t` | A size hint for the classic library. Only applies to classic files. See below for more information. |
 | `ncidp` | `@int` | Pointer to location where returned netCDF ID is to be stored.  <h1>The chunksizehintp Parameter</h1>  The argument referenced by bufrsizehintp controls a space versus time tradeoff, memory allocated in the netcdf library versus number of system calls.  Because of internal requirements, the value may not be set to exactly the value requested. The actual value chosen is returned by reference.  Using a NULL pointer or having the pointer point to the value NC_SIZEHINT_DEFAULT causes the library to choose a default. How the system chooses the default depends on the system. On many systems, the "preferred I/O block size" is available from the stat() system call, struct stat member st_blksize. If this is available it is used. Lacking that, twice the system pagesize is used.  Lacking a call to discover the system pagesize, we just set default bufrsize to 8192.  The bufrsize is a property of a given open netcdf descriptor ncid, it is not a persistent property of the netcdf dataset. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc__open ( const char * path , int mode , size_t * chunksizehintp , int * ncidp )
@@ -2639,7 +2799,7 @@ EXTERNL int nc__open ( const char * path , int mode , size_t * chunksizehintp , 
 ::NC_EDIMMETA Error in netCDF-4 dimension metadata. (NetCDF-4
 files only.)
 
-**Call shape [`nc__open`](../document.lm2#L64383):**
+**Call shape [`nc__open`](../document.lm2#L71050):**
 
 ```lm2
 document\netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input_ncidp)
@@ -2657,11 +2817,13 @@ Source: [dfile.c:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | The file name of the new netCDF dataset. |
+| `path` | `const_char_ptr` | The file name of the new netCDF dataset. |
 | `mode` | `int` | Open mode. |
 | `basepe` | `int` | Deprecated parameter from the Cray days. |
 | `chunksizehintp` | `@size_t` | A pointer to the chunk size hint. This only applies to classic files. |
 | `ncidp` | `@int` | Pointer to location where returned netCDF ID is to be stored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc__open_mp ( const char * path , int mode , int basepe , size_t * chunksizehintp , int * ncidp )
@@ -2675,7 +2837,7 @@ deprecated: This function was used in the old days with the Cray at
 NCAR. The Cray is long gone, and this call is supported only for
 backward compatibility. Use nc_open() instead.
 
-**Call shape [`nc__open_mp`](../document.lm2#L64182):**
+**Call shape [`nc__open_mp`](../document.lm2#L70899):**
 
 ```lm2
 document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
@@ -2694,6 +2856,8 @@ Source: [dfile.c:885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | NetCDF ID, from a previous call to nc_open() or nc_create(). |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_abort ( int ncid )
@@ -2729,7 +2893,7 @@ dataset named foo.nc:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_abort`](../document.lm2#L63735):**
+**Call shape [`nc_abort`](../document.lm2#L70423):**
 
 ```lm2
 document\netcdf\netcdf\nc_abort(input_ncid)
@@ -2747,9 +2911,9 @@ Source: [dfile.c:1233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cdf_routine_name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `cdf_routine_name` | `const_char_ptr` | — |
 | `err` | `int` | error code |
-| `fmt` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | pointer to a char array containing string format |
+| `fmt` | `const_char_ptr` | pointer to a char array containing string format |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -2773,6 +2937,8 @@ Source: [netcdf.h:2032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | NetCDF ID, from a previous call to nc_open() or nc_create(). |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_close ( int ncid )
@@ -2809,7 +2975,7 @@ netCDF dataset named foo.nc and release its netCDF ID:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_close`](../document.lm2#L63743):**
+**Call shape [`nc_close`](../document.lm2#L70431):**
 
 ```lm2
 document\netcdf\netcdf\nc_close(input_ncid)
@@ -2828,7 +2994,9 @@ Source: [dfile.c:1289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | NetCDF ID, from a previous call to nc_open() or nc_create(). |
-| `info` | `@c.NC_memio` | a pointer to an NC_memio object into which the final valid memory size and memory will be returned. |
+| `info` | `@NC_memio` | a pointer to an NC_memio object into which the final valid memory size and memory will be returned. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_close_memio ( int ncid , NC_memio * info )
@@ -2872,7 +3040,7 @@ and release its netCDF ID:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_close_memio`](../document.lm2#L70637):**
+**Call shape [`nc_close_memio`](../document.lm2#L77666):**
 
 ```lm2
 document\netcdf\netcdf\nc_close_memio(input_ncid input_info)
@@ -2892,9 +3060,11 @@ Source: [dfile.c:1346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid_in` | `int` | File ID to copy from. |
 | `varid_in` | `int` | Variable ID to copy from. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Name of attribute to copy. |
+| `name` | `const_char_ptr` | Name of attribute to copy. |
 | `ncid_out` | `int` | File ID to copy to. |
 | `varid_out` | `int` | Variable ID to copy to. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_copy_att ( int ncid_in , int varid_in , const char * name , int ncid_out , int varid_out )
@@ -2913,7 +3083,7 @@ attribute to grow.
 
 **Result:** ::NC_NOERR No error.
 
-**Call shape [`nc_copy_att`](../document.lm2#L66588):**
+**Call shape [`nc_copy_att`](../document.lm2#L71850):**
 
 ```lm2
 document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
@@ -2932,10 +3102,12 @@ Source: [dcopy.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | root id |
-| `xtypeid` | `c.nc_type` | type id |
-| `memory` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | ptr to top-level memory to copy |
+| `xtypeid` | `nc_type` | type id |
+| `memory` | `const_void_ptr` | ptr to top-level memory to copy |
 | `count` | `size_t` | number of instances of the type in memory block |
 | `copy` | `@` | top-level space into which to copy the instance |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_copy_data ( int ncid , nc_type xtypeid , const void * memory , size_t count , void * copy )
@@ -2952,7 +3124,7 @@ Should work for any netcdf format.
 
 **Result:** error code
 
-**Call shape [`nc_copy_data`](../document.lm2#L65329):**
+**Call shape [`nc_copy_data`](../document.lm2#L77087):**
 
 ```lm2
 document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
@@ -2971,10 +3143,12 @@ Source: [dinstance.c:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | root id |
-| `xtypeid` | `c.nc_type` | type id |
-| `memory` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | ptr to top-level memory to copy |
+| `xtypeid` | `nc_type` | type id |
+| `memory` | `const_void_ptr` | ptr to top-level memory to copy |
 | `count` | `size_t` | number of instances of the type in memory block |
 | `copyp` | `@@` | pointer into which the allocated top-level space is stored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_copy_data_all ( int ncid , nc_type xtypeid , const void * memory , size_t count , void * * copyp )
@@ -2982,7 +3156,7 @@ EXTERNL int nc_copy_data_all ( int ncid , nc_type xtypeid , const void * memory 
 
 **Result:** error code
 
-**Call shape [`nc_copy_data_all`](../document.lm2#L65348):**
+**Call shape [`nc_copy_data_all`](../document.lm2#L77106):**
 
 ```lm2
 document\netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory input_count input_copyp)
@@ -3003,6 +3177,8 @@ Source: [dinstance.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `ncid_in` | `int` | File ID to copy from. |
 | `varid` | `int` | Variable ID to copy. |
 | `ncid_out` | `int` | File ID to copy to. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_copy_var ( int ncid_in , int varid , int ncid_out )
@@ -3026,7 +3202,7 @@ addition of variables without moving data for other variables.
 
 **Result:** ::NC_NOERR No error.
 
-**Call shape [`nc_copy_var`](../document.lm2#L63833):**
+**Call shape [`nc_copy_var`](../document.lm2#L70521):**
 
 ```lm2
 document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
@@ -3044,9 +3220,11 @@ Source: [dcopy.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | The file name of the new netCDF dataset. |
+| `path` | `const_char_ptr` | The file name of the new netCDF dataset. |
 | `cmode` | `int` | The creation mode flag. The following flags are available: NC_CLOBBER (overwrite existing file), NC_NOCLOBBER (do not overwrite existing file), NC_SHARE (limit write caching - netcdf classic files only), NC_64BIT_OFFSET (create 64-bit offset file), NC_64BIT_DATA (alias NC_CDF5) (create CDF-5 file), NC_NETCDF4 (create netCDF-4/HDF5 file), NC_CLASSIC_MODEL (enforce netCDF classic mode on netCDF-4/HDF5 files), NC_DISKLESS (store data in memory), and NC_PERSIST (force the NC_DISKLESS data from memory to a file), NC_MMAP (use MMAP for NC_DISKLESS instead of NC_INMEMORY -- deprecated). See discussion below. |
 | `ncidp` | `@int` | Pointer to location where returned netCDF ID is to be stored.  <h2>The cmode Flag</h2>  The cmode flag is used to control the type of file created, and some aspects of how it may be used.  Setting NC_NOCLOBBER means you do not want to clobber (overwrite) an existing dataset; an error (NC_EEXIST) is returned if the specified dataset already exists.  The NC_SHARE flag is appropriate when one process may be writing the dataset and one or more other processes reading the dataset concurrently; it means that dataset accesses are not buffered and caching is limited. Since the buffering scheme is optimized for sequential access, programs that do not access data sequentially may see some performance improvement by setting the NC_SHARE flag. This flag is ignored for netCDF-4 files.  Setting NC_64BIT_OFFSET causes netCDF to create a 64-bit offset format file, instead of a netCDF classic format file. The 64-bit offset format imposes far fewer restrictions on very large (i.e. over 2 GB) data files. See Large File Support.  Setting NC_64BIT_DATA (alias NC_CDF5) causes netCDF to create a CDF-5 file format that supports large files (i.e. over 2GB) and large variables (over 2B array elements.). See Large File Support.  A zero value (defined for convenience as NC_CLOBBER) specifies the default behavior: overwrite any existing dataset with the same file name and buffer and cache accesses for efficiency. The dataset will be in netCDF classic format. See NetCDF Classic Format Limitations.  Setting NC_NETCDF4 causes netCDF to create a HDF5/NetCDF-4 file.  Setting NC_CLASSIC_MODEL causes netCDF to enforce the classic data model in this file. (This only has effect for netCDF-4/HDF5 files, as CDF-1, 2 and 5 files always use the classic model.) When used with NC_NETCDF4, this flag ensures that the resulting netCDF-4/HDF5 file may never contain any new constructs from the enhanced data model. That is, it cannot contain groups, user defined types, multiple unlimited dimensions, or new atomic types. The advantage of this restriction is that such files are guaranteed to work with existing netCDF software.  Setting NC_DISKLESS causes netCDF to create the file only in memory and to optionally write the final contents to the correspondingly named disk file. This allows for the use of files that have no long term purpose. Operating on an existing file in memory may also be faster. The decision on whether or not to "persist" the memory contents to a disk file is described in detail in the file docs/inmemory.md, which is definitive.  By default, closing a diskless fill will cause it's contents to be lost.  If NC_DISKLESS is going to be used for creating a large classic file, it behooves one to use nc__create and specify an appropriately large value of the initialsz parameter to avoid to many extensions to the in-memory space for the file.  This flag applies to files in classic format and to file in extended format (netcdf-4).  Note that nc_create(path,cmode,ncidp) is equivalent to the invocation of nc__create(path,cmode,NC_SIZEHINT_DEFAULT,NULL,ncidp). |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_create ( const char * path , int cmode , int * ncidp )
@@ -3124,7 +3302,7 @@ Example included in the pinned source documentation; not executed here.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_create`](../document.lm2#L64306):**
+**Call shape [`nc_create`](../document.lm2#L70973):**
 
 ```lm2
 document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
@@ -3142,10 +3320,12 @@ Source: [dfile.c:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Must be non-null, but otherwise only used to set the dataset name. |
+| `path` | `const_char_ptr` | Must be non-null, but otherwise only used to set the dataset name. |
 | `mode` | `int` | the mode flags; Note that this procedure uses a limited set of flags because it forcibly sets NC_INMEMORY. |
 | `initialsize` | `size_t` | (advisory) size to allocate for the created file |
 | `ncidp` | `@int` | Pointer to location where returned netCDF ID is to be stored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_create_mem ( const char * path , int mode , size_t initialsize , int * ncidp )
@@ -3180,7 +3360,7 @@ named foo.nc. The initial size is set to 4096.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_create_mem`](../document.lm2#L64512):**
+**Call shape [`nc_create_mem`](../document.lm2#L71144):**
 
 ```lm2
 document\netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize input_ncidp)
@@ -3198,11 +3378,13 @@ Source: [dfile.c:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | The file name of the new netCDF dataset. |
+| `path` | `const_char_ptr` | The file name of the new netCDF dataset. |
 | `cmode` | `int` | The creation mode flag. The following flags are available: NC_CLOBBER (overwrite existing file), NC_NOCLOBBER (do not overwrite existing file), NC_NETCDF4 (create netCDF-4/HDF5 file), NC_CLASSIC_MODEL (enforce netCDF classic mode on netCDF-4/HDF5 files), NC_64BIT_OFFSET (create CDF-2 file), NC_64BIT_DATA (create CDF-5 file). |
-| `comm` | `c.MPI_Comm` | the MPI communicator specifying the processes participating the parallel I/O to this file. |
-| `info` | `c.MPI_Info` | MPI info object containing I/O hints or MPI_INFO_NULL. |
+| `comm` | `MPI_Comm` | the MPI communicator specifying the processes participating the parallel I/O to this file. |
+| `info` | `MPI_Info` | MPI info object containing I/O hints or MPI_INFO_NULL. |
 | `ncidp` | `@int` | Pointer to location where returned netCDF ID is to be stored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_create_par ( const char * path , int cmode , MPI_Comm comm , MPI_Info info , int * ncidp )
@@ -3279,7 +3461,7 @@ errors, it simply stops their display to the user through stderr.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_create_par`](../document.lm2#L64136):**
+**Call shape [`nc_create_par`](../document.lm2#L70803):**
 
 ```lm2
 document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
@@ -3297,11 +3479,13 @@ Source: [dparallel.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | The file name of the new netCDF dataset. |
+| `path` | `const_char_ptr` | The file name of the new netCDF dataset. |
 | `cmode` | `int` | The creation mode flag. The following flags are available: NC_CLOBBER (overwrite existing file), NC_NOCLOBBER (do not overwrite existing file), NC_NETCDF4 (create netCDF-4/HDF5 file), NC_CLASSIC_MODEL (enforce netCDF classic mode on netCDF-4/HDF5 files), NC_64BIT_OFFSET (create CDF-2 file) NC_64BIT_DATA (create CDF-5 file) |
 | `comm` | `int` | the MPI communicator specifying the processes participating the parallel I/O to this file. |
 | `info` | `int` | MPI info object containing I/O hints or MPI_INFO_NULL. |
 | `ncidp` | `@int` | Pointer to location where returned netCDF ID is to be stored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_create_par_fortran ( const char * path , int cmode , int comm , int info , int * ncidp )
@@ -3322,7 +3506,7 @@ info from Fortran to C, if necessary.
 ::NC_EFILEMETA Error writing netCDF-4 file-level metadata in
 HDF5 file. (netCDF-4 files only).
 
-**Call shape [`nc_create_par_fortran`](../document.lm2#L64209):**
+**Call shape [`nc_create_par_fortran`](../document.lm2#L70856):**
 
 ```lm2
 document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
@@ -3342,8 +3526,10 @@ Source: [dparallel.c:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `ncid` | `int` | `ncid` |
 | `size` | `size_t` | The size, in bytes, of the compound type. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | `object_name` of the created type. |
-| `typeidp` | `@c.nc_type` | The type ID of the new type is copied here. |
+| `name` | `const_char_ptr` | `object_name` of the created type. |
+| `typeidp` | `@nc_type` | The type ID of the new type is copied here. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_compound ( int ncid , size_t size , const char * name , nc_type * typeidp )
@@ -3389,7 +3575,7 @@ if (nc_close(ncid)) ERR;
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_def_compound`](../document.lm2#L71155):**
+**Call shape [`nc_def_compound`](../document.lm2#L78184):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
@@ -3408,9 +3594,11 @@ Source: [dcompound.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Name of the dimension to be created. |
+| `name` | `const_char_ptr` | Name of the dimension to be created. |
 | `len` | `size_t` | Length of the dimension to be created. Use NC_UNLIMITED for unlimited dimensions. |
 | `idp` | `@int` | Pointer where dimension ID will be stored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_dim ( int ncid , const char * name , size_t len , int * idp )
@@ -3463,7 +3651,7 @@ named foo.nc:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_def_dim`](../document.lm2#L65037):**
+**Call shape [`nc_def_dim`](../document.lm2#L71666):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
@@ -3482,9 +3670,11 @@ Source: [ddim.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `base_typeid` | `c.nc_type` | The base integer type for this enum. Must be one of: ::NC_BYTE, ::NC_UBYTE, ::NC_SHORT, ::NC_USHORT, ::NC_INT, ::NC_UINT, ::NC_INT64, ::NC_UINT64. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | `object_name` of new type. |
-| `typeidp` | `@c.nc_type` | A pointer to an nc_type. The typeid of the new type will be placed there. |
+| `base_typeid` | `nc_type` | The base integer type for this enum. Must be one of: ::NC_BYTE, ::NC_UBYTE, ::NC_SHORT, ::NC_USHORT, ::NC_INT, ::NC_UINT, ::NC_INT64, ::NC_UINT64. |
+| `name` | `const_char_ptr` | `object_name` of new type. |
+| `typeidp` | `@nc_type` | A pointer to an nc_type. The typeid of the new type will be placed there. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_enum ( int ncid , nc_type base_typeid , const char * name , nc_type * typeidp )
@@ -3503,7 +3693,7 @@ Create an enum type. Provide a base type and a name. At the moment only ints are
 ::NC_EPERM Attempt to write to a read-only file.
 ::NC_ENOTINDEFINE Not in define mode.
 
-**Call shape [`nc_def_enum`](../document.lm2#L65142):**
+**Call shape [`nc_def_enum`](../document.lm2#L76975):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input_typeidp)
@@ -3522,8 +3712,10 @@ Source: [denum.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parent_ncid` | `int` | [in] The ncid of the parent for the group. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Name of the new group. |
+| `name` | `const_char_ptr` | [in] Name of the new group. |
 | `new_ncid` | `@int` | [out] Pointer to memory to hold the new ncid. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_grp ( int parent_ncid , const char * name , int * new_ncid )
@@ -3563,7 +3755,7 @@ define a variable in it.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_def_grp`](../document.lm2#L65004):**
+**Call shape [`nc_def_grp`](../document.lm2#L71601):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
@@ -3583,8 +3775,10 @@ Source: [dgroup.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | `ncid` |
 | `size` | `size_t` | The size of each opaque object in bytes. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | `object_name` of the new type. |
-| `xtypep` | `@c.nc_type` | Pointer where the new typeid for this type is returned. |
+| `name` | `const_char_ptr` | `object_name` of the new type. |
+| `xtypep` | `@nc_type` | Pointer where the new typeid for this type is returned. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_opaque ( int ncid , size_t size , const char * name , nc_type * xtypep )
@@ -3603,7 +3797,7 @@ Create an opaque type. Provide a size and a name.
 ::NC_EPERM Attempt to write to a read-only file.
 ::NC_ENOTINDEFINE Not in define mode.
 
-**Call shape [`nc_def_opaque`](../document.lm2#L71175):**
+**Call shape [`nc_def_opaque`](../document.lm2#L78204):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtypep)
@@ -3622,8 +3816,10 @@ Source: [dopaque.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `mode_flag` | `int` | NC_UDF0 or NC_UDF1 |
-| `dispatch_table` | `@c.NC_Dispatch` | Pointer to dispatch table to use for this user format. |
+| `dispatch_table` | `@NC_Dispatch` | Pointer to dispatch table to use for this user format. |
 | `magic_number` | `@char` | Magic number used to identify file. Ignored if NULL. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_user_format ( int mode_flag , NC_Dispatch * dispatch_table , char * magic_number )
@@ -3650,7 +3846,7 @@ dispatch version number. If this number is not correct (i.e. does
 not match the current dispatch table version), then ::NC_EINVAL
 will be returned.
 
-**Call shape [`nc_def_user_format`](../document.lm2#L70619):**
+**Call shape [`nc_def_user_format`](../document.lm2#L77648):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
@@ -3669,11 +3865,13 @@ Source: [dfile.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Variable `object_name`. |
-| `xtype` | `c.nc_type` | (Data type)[https://docs.unidata.ucar.edu/nug/current/md_types.html#data_type] of the variable. |
+| `name` | `const_char_ptr` | Variable `object_name`. |
+| `xtype` | `nc_type` | (Data type)[https://docs.unidata.ucar.edu/nug/current/md_types.html#data_type] of the variable. |
 | `ndims` | `int` | Number of dimensions for the variable. For example, 2 specifies a matrix, 1 specifies a vector, and 0 means the variable is a scalar with no dimensions. Must not be negative or greater than the predefined constant ::NC_MAX_VAR_DIMS. In netCDF-4/HDF5 files, may not exceed the HDF5 maximum number of dimensions (32). |
-| `dimidsp` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | Vector of ndims dimension IDs corresponding to the variable dimensions. For classic model netCDF files, if the ID of the unlimited dimension is included, it must be first. This argument is ignored if ndims is 0. For expanded model netCDF4/HDF5 files, there may be any number of unlimited dimensions, and they may be used in any element of the dimids array. |
+| `dimidsp` | `const_int_ptr` | Vector of ndims dimension IDs corresponding to the variable dimensions. For classic model netCDF files, if the ID of the unlimited dimension is included, it must be first. This argument is ignored if ndims is 0. For expanded model netCDF4/HDF5 files, there may be any number of unlimited dimensions, and they may be used in any element of the dimids array. |
 | `varidp` | `@int` | Pointer to location for the returned variable ID. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_var ( int ncid , const char * name , nc_type xtype , int ndims , const int * dimidsp , int * varidp )
@@ -3736,7 +3934,7 @@ dataset named foo.nc:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_def_var`](../document.lm2#L64770):**
+**Call shape [`nc_def_var`](../document.lm2#L71431):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
@@ -3756,10 +3954,12 @@ Source: [dvar.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `ncid` | `int` | File ID. |
 | `varid` | `int` | Variable ID. |
-| `subcompressor` | `unsigned` | The subcompressor. |
-| `level` | `unsigned` | The level setting. |
-| `blocksize` | `unsigned` | The block size. |
-| `addshuffle` | `unsigned` | If non-zero, turn on shuffle. |
+| `subcompressor` | `uint` | The subcompressor. |
+| `level` | `uint` | The level setting. |
+| `blocksize` | `uint` | The block size. |
+| `addshuffle` | `uint` | If non-zero, turn on shuffle. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_var_blosc ( int ncid , int varid , unsigned subcompressor , unsigned level , unsigned blocksize , unsigned addshuffle )
@@ -3771,7 +3971,7 @@ Turn on blosc for a variable.
 
 since: 4.9.0
 
-**Call shape [`nc_def_var_blosc`](../document.lm2#L70603):**
+**Call shape [`nc_def_var_blosc`](../document.lm2#L76831):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
@@ -3793,6 +3993,8 @@ Source: [dfilter.c:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `varid` | `int` | Variable ID. |
 | `level` | `int` | From 1 to 9. Set the block size to 100k, 200k ... 900k when compressing. (bzip2 default level is 9). |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_def_var_bzip2 ( int ncid , int varid , int level )
 ```
@@ -3805,7 +4007,7 @@ Turn on bzip2 compression for a variable.
 
 since: 4.9.0
 
-**Call shape [`nc_def_var_bzip2`](../document.lm2#L63901):**
+**Call shape [`nc_def_var_bzip2`](../document.lm2#L70589):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
@@ -3826,7 +4028,9 @@ Source: [dfilter.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `ncid` | `int` | NetCDF ID, from a previous call to nc_open() or nc_create(). |
 | `varid` | `int` | Variable ID. |
 | `storage` | `int` | If ::NC_CONTIGUOUS or ::NC_COMPACT, then contiguous or compact storage is used for this variable. Variables with one or more unlimited dimensions cannot use contiguous or compact storage. If contiguous or compact storage is turned on, the chunksizes parameter is ignored. If ::NC_CHUNKED, then chunked storage is used for this variable. Chunk sizes may be specified with the chunksizes parameter or default sizes will be used if that parameter is NULL. |
-| `chunksizesp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | A pointer to an array list of chunk sizes. The array must have one chunksize for each dimension of the variable. If ::NC_CONTIGUOUS storage is set, then the chunksizes parameter is ignored. Ignored if NULL. |
+| `chunksizesp` | `const_size_t_ptr` | A pointer to an array list of chunk sizes. The array must have one chunksize for each dimension of the variable. If ::NC_CONTIGUOUS storage is set, then the chunksizes parameter is ignored. Ignored if NULL. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_var_chunking ( int ncid , int varid , int storage , const size_t * chunksizesp )
@@ -3931,7 +4135,7 @@ have chunking.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_def_var_chunking`](../document.lm2#L69654):**
+**Call shape [`nc_def_var_chunking`](../document.lm2#L75752):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
@@ -3954,6 +4158,8 @@ Source: [dvar.c:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `shuffle` | `int` | True to turn on the shuffle filter. The shuffle filter can assist with the compression of data by changing the byte order in the data stream. It makes no sense to use the shuffle filter without setting a deflate level. |
 | `deflate` | `int` | True to turn on deflation for this variable. |
 | `deflate_level` | `int` | A number between 0 (no compression) and 9 (maximum compression). |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_var_deflate ( int ncid , int varid , int shuffle , int deflate , int deflate_level )
@@ -4087,7 +4293,7 @@ state as it is.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_def_var_deflate`](../document.lm2#L64008):**
+**Call shape [`nc_def_var_deflate`](../document.lm2#L70696):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
@@ -4108,6 +4314,8 @@ Source: [dvar.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ncid` | `int` | NetCDF ID, from a previous call to nc_open() or nc_create(). |
 | `varid` | `int` | Variable ID. |
 | `endian` | `int` | ::NC_ENDIAN_NATIVE to select the native endianness of the platform (the default), ::NC_ENDIAN_LITTLE to use little-endian, ::NC_ENDIAN_BIG to use big-endian. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_var_endian ( int ncid , int varid , int endian )
@@ -4176,7 +4384,7 @@ they were created with ::NC_CLASSIC_MODEL flag by nc_create().
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_def_var_endian`](../document.lm2#L63867):**
+**Call shape [`nc_def_var_endian`](../document.lm2#L70555):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
@@ -4197,7 +4405,9 @@ Source: [dvar.c:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ncid` | `int` | NetCDF ID, from a previous call to nc_open() or nc_create(). |
 | `varid` | `int` | Variable ID. |
 | `no_fill` | `int` | Set to ::NC_NOFILL to turn off fill mode for this variable. Set to ::NC_FILL (the default) to turn on fill mode for the variable. |
-| `fill_value` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | the fill value to be used for this variable. Must be the same type as the variable. This must point to enough free memory to hold one element of the data type of the variable. (For example, an ::NC_INT will require 4 bytes for it's fill value, which is also an ::NC_INT.) |
+| `fill_value` | `const_void_ptr` | the fill value to be used for this variable. Must be the same type as the variable. This must point to enough free memory to hold one element of the data type of the variable. (For example, an ::NC_INT will require 4 bytes for it's fill value, which is also an ::NC_INT.) |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_var_fill ( int ncid , int varid , int no_fill , const void * fill_value )
@@ -4276,7 +4486,7 @@ variable.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_def_var_fill`](../document.lm2#L69696):**
+**Call shape [`nc_def_var_fill`](../document.lm2#L75794):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
@@ -4296,9 +4506,11 @@ Source: [dvar.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `ncid` | `int` | File and group ID. |
 | `varid` | `int` | Variable ID. |
-| `id` | `unsigned` | Filter ID. |
+| `id` | `uint` | Filter ID. |
 | `nparams` | `size_t` | Number of filter parameters. |
-| `parms` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | Filter parameters. |
+| `parms` | `const_uint_ptr` | Filter parameters. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_var_filter ( int ncid , int varid , unsigned int id , size_t nparams , const unsigned int * parms )
@@ -4314,7 +4526,7 @@ Only variables with chunked storage can use filters.
 ::NC_EINVAL Variable must be chunked.
 ::NC_EBADID Bad ID.
 
-**Call shape [`nc_def_var_filter`](../document.lm2#L70581):**
+**Call shape [`nc_def_var_filter`](../document.lm2#L76809):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
@@ -4335,6 +4547,8 @@ Source: [dfilter.c:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `varid` | `int` | Variable ID |
 | `fletcher32` | `int` | True to turn on Fletcher32 checksums for this variable. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_var_fletcher32 ( int ncid , int varid , int fletcher32 )
@@ -4370,7 +4584,7 @@ with the variable. Turning on fletcher32 for a variable in a file
 opened for parallel I/O will automatically switch the access for
 that variable to collective access.
 
-**Call shape [`nc_def_var_fletcher32`](../document.lm2#L63885):**
+**Call shape [`nc_def_var_fletcher32`](../document.lm2#L70573):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
@@ -4392,6 +4606,8 @@ Source: [dvar.c:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `varid` | `int` | Variable ID. ::NC_GLOBAL may not be used. |
 | `quantize_mode` | `int` | Quantization mode. May be ::NC_NOQUANTIZE or ::NC_QUANTIZE_BITGROOM or ::NC_QUANTIZE_GRANULARBR or ::NC_QUANTIZE_BITROUND. |
 | `nsd` | `int` | Number of significant digits (either decimal or binary). May be any integer from 1 to ::NC_QUANTIZE_MAX_FLOAT_NSD (for variables of type ::NC_FLOAT) or ::NC_QUANTIZE_MAX_DOUBLE_NSD (for variables of type ::NC_DOUBLE) for mode ::NC_QUANTIZE_BITGROOM and mode ::NC_QUANTIZE_GRANULARBR. May be any integer from 1 to ::NC_QUANTIZE_MAX_FLOAT_NSB (for variables of type ::NC_FLOAT) or ::NC_QUANTIZE_MAX_DOUBLE_NSB (for variables of type ::NC_DOUBLE) for mode ::NC_QUANTIZE_BITROUND. Ignored if quantize_mode = NC_NOQUANTIZE. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_var_quantize ( int ncid , int varid , int quantize_mode , int nsd )
@@ -4475,7 +4691,7 @@ library.
 
 since: 4.9.0
 
-**Call shape [`nc_def_var_quantize`](../document.lm2#L63980):**
+**Call shape [`nc_def_var_quantize`](../document.lm2#L70668):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
@@ -4497,6 +4713,8 @@ Source: [dvar.c:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `varid` | `int` | Variable ID. |
 | `options_mask` | `int` | The options mask. Can be ::NC_SZIP_EC or ::NC_SZIP_NN. |
 | `pixels_per_block` | `int` | Pixels per block. Must be even and not greater than 32, with typical values being 8, 10, 16, or 32. This parameter affects compression ratio; the more pixel values vary, the smaller this number should be to achieve better performance. If pixels_per_block is bigger than the total number of elements in a dataset chunk, ::NC_EINVAL will be returned. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_var_szip ( int ncid , int varid , int options_mask , int pixels_per_block )
@@ -4541,7 +4759,7 @@ https://support.hdfgroup.org/doc_resource/SZIP/index.html.
 
 since: 4.0.0
 
-**Call shape [`nc_def_var_szip`](../document.lm2#L63936):**
+**Call shape [`nc_def_var_szip`](../document.lm2#L70624):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
@@ -4563,6 +4781,8 @@ Source: [dvar.c:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `varid` | `int` | Variable ID. |
 | `level` | `int` | From -131072 to 22 (depends on Zstandard version). when compressing. Regular compression levels are from 1 up to 19. Use levels >= 20, labeled `--ultra`, cautiously: they require more memory. Negative compression levels that extend the range of speed vs. ratio preferences. The lower the level, the faster the speed (at the cost of compression). |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_def_var_zstandard ( int ncid , int varid , int level )
 ```
@@ -4575,7 +4795,7 @@ Turn on Zstandard compression for a variable.
 
 since: 4.9.0
 
-**Call shape [`nc_def_var_zstandard`](../document.lm2#L63913):**
+**Call shape [`nc_def_var_zstandard`](../document.lm2#L70601):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
@@ -4594,9 +4814,11 @@ Source: [dfilter.c:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | `object_name` of new type. |
-| `base_typeid` | `c.nc_type` | The typeid of the base type of the VLEN. For example, for a VLEN of shorts, the base type is ::NC_SHORT. This can be a user defined type. |
-| `xtypep` | `@c.nc_type` | A pointer to an nc_type variable. The typeid of the new VLEN type will be set here. |
+| `name` | `const_char_ptr` | `object_name` of new type. |
+| `base_typeid` | `nc_type` | The typeid of the base type of the VLEN. For example, for a VLEN of shorts, the base type is ::NC_SHORT. This can be a user defined type. |
+| `xtypep` | `@nc_type` | A pointer to an nc_type variable. The typeid of the new VLEN type will be set here. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_def_vlen ( int ncid , const char * name , nc_type base_typeid , nc_type * xtypep )
@@ -4615,7 +4837,7 @@ Create a variable length type.
 ::NC_EPERM Attempt to write to a read-only file.
 ::NC_ENOTINDEFINE Not in define mode.
 
-**Call shape [`nc_def_vlen`](../document.lm2#L64809):**
+**Call shape [`nc_def_vlen`](../document.lm2#L71470):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input_xtypep)
@@ -4635,7 +4857,9 @@ Source: [dvlen.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `varid` | `int` | Variable ID of the attribute's variable, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name.  <h1>Example</h1>  Here is an example using nc_del_att() to delete the variable attribute Units for a variable rh in an existing netCDF dataset named foo.nc: |
+| `name` | `const_char_ptr` | Attribute name.  <h1>Example</h1>  Here is an example using nc_del_att() to delete the variable attribute Units for a variable rh in an existing netCDF dataset named foo.nc: |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_del_att ( int ncid , int varid , const char * name )
@@ -4683,7 +4907,7 @@ attributes may be deleted at any time.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_del_att`](../document.lm2#L66527):**
+**Call shape [`nc_del_att`](../document.lm2#L71746):**
 
 ```lm2
 document\netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
@@ -4701,7 +4925,9 @@ Source: [datt.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `path` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_delete ( const char * path )
@@ -4711,7 +4937,7 @@ Delete a file.
 
 **Native result:** `int`.
 
-**Call shape [`nc_delete`](../document.lm2#L63584):**
+**Call shape [`nc_delete`](../document.lm2#L70305):**
 
 ```lm2
 document\netcdf\netcdf\nc_delete(input_path)
@@ -4729,8 +4955,10 @@ Source: [netcdf.h:1959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Filename to delete. |
+| `path` | `const_char_ptr` | Filename to delete. |
 | `basepe` | `int` | Must be 0. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_delete_mp ( const char * path , int basepe )
@@ -4742,7 +4970,7 @@ This is an obsolete form of nc_delete(), supported for backwards compatibility.
 ::NC_EIO Couldn't delete file.
 ::NC_EINVAL Invaliod basepe. Must be 0.
 
-**Call shape [`nc_delete_mp`](../document.lm2#L64084):**
+**Call shape [`nc_delete_mp`](../document.lm2#L70751):**
 
 ```lm2
 document\netcdf\netcdf\nc_delete_mp(input_path input_basepe)
@@ -4761,6 +4989,8 @@ Source: [nc3internal.c:1648](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | NetCDF ID, from a previous call to nc_open() or nc_create().  If you use a group id (in a netCDF-4/HDF5 file), the enddef will apply to the entire file. That means the enddef will not just end define mode in one group, but in the entire file. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_enddef ( int ncid )
@@ -4794,7 +5024,7 @@ netCDF dataset named foo.nc and put it into data mode:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_enddef`](../document.lm2#L63752):**
+**Call shape [`nc_enddef`](../document.lm2#L70440):**
 
 ```lm2
 document\netcdf\netcdf\nc_enddef(input_ncid)
@@ -4813,6 +5043,8 @@ Source: [dfile.c:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `id` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_filter_path_query ( int id )
@@ -4833,6 +5065,8 @@ Source: [netcdf_filter.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_finalize ( void )
@@ -4858,7 +5092,7 @@ are no-ops.
 
 see: nc_initialize
 
-**Call shape [`nc_finalize`](../document.lm2#L71523):**
+**Call shape [`nc_finalize`](../document.lm2#L78653):**
 
 ```lm2
 document\netcdf\netcdf\nc_finalize()
@@ -4879,6 +5113,8 @@ Source: [nc_initialize.c:150](https://github.com/michael0xf/LMX/blob/43981fc237f
 | `nelems` | `size_t` | The number of character arrays in the array. |
 | `data` | `@@char` | The pointer to the data array. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_free_string ( size_t nelems , char * * data )
 ```
@@ -4897,7 +5133,7 @@ the strings to which it points.
 
 **Result:** ::NC_NOERR No error.
 
-**Call shape [`nc_free_string`](../document.lm2#L71475):**
+**Call shape [`nc_free_string`](../document.lm2#L78563):**
 
 ```lm2
 document\netcdf\netcdf\nc_free_string(input_nelems input_data)
@@ -4915,7 +5151,9 @@ Source: [dvar.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vl` | `@c.nc_vlen_t` | pointer to the vlen object. |
+| `vl` | `@nc_vlen_t` | pointer to the vlen object. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_free_vlen ( nc_vlen_t * vl )
@@ -4925,7 +5163,7 @@ This function is a special case of "nc_free_vlens" where nelem == 1
 
 **Result:** ::NC_NOERR No error.
 
-**Call shape [`nc_free_vlen`](../document.lm2#L71662):**
+**Call shape [`nc_free_vlen`](../document.lm2#L78806):**
 
 ```lm2
 document\netcdf\netcdf\nc_free_vlen(input_vl)
@@ -4944,7 +5182,9 @@ Source: [dvlen.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `nelems` | `size_t` | number of elements in the array. |
-| `vlens` | `c.lmx_scientific_formats_netcdf_nc_vlen_t_a1211b3e01` | pointer to the vlen object. |
+| `vlens` | `nc_vlen_t_array` | pointer to the vlen object. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_free_vlens ( size_t nelems , nc_vlen_t vlens [ ] )
@@ -4959,7 +5199,7 @@ the fields of the compound type are themselves fixed size.
 
 **Result:** ::NC_NOERR No error.
 
-**Call shape [`nc_free_vlens`](../document.lm2#L71437):**
+**Call shape [`nc_free_vlens`](../document.lm2#L78546):**
 
 ```lm2
 document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
@@ -4980,6 +5220,8 @@ Source: [dvlen.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `thresholdp` | `@int` | Return the current minimum size to which alignment is applied or zero. |
 | `alignmentp` | `@int` | Return the current alignment value or zero. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_get_alignment ( int * thresholdp , int * alignmentp )
 ```
@@ -4996,7 +5238,7 @@ it returns the value 0 for both threshold and alignment.
 **Result:** ::NC_NOERR No error.
 ::NC_EINVAL Invalid input.
 
-**Call shape [`nc_get_alignment`](../document.lm2#L71676):**
+**Call shape [`nc_get_alignment`](../document.lm2#L78794):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
@@ -5016,8 +5258,10 @@ Source: [ddispatch.c:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name. |
+| `name` | `const_char_ptr` | Attribute name. |
 | `ip` | `@` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_att ( int ncid , int varid , const char * name , void * ip )
@@ -5069,7 +5313,7 @@ creates a VLEN attribute, then uses nc_get_att() to read it.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_get_att`](../document.lm2#L66618):**
+**Call shape [`nc_get_att`](../document.lm2#L72230):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att(input_ncid input_varid input_name input_ip)
@@ -5089,8 +5333,10 @@ Source: [dattget.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name. |
+| `name` | `const_char_ptr` | Attribute name. |
 | `ip` | `@double` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_att_double ( int ncid , int varid , const char * name , double * ip )
@@ -5106,7 +5352,7 @@ EXTERNL int nc_get_att_double ( int ncid , int varid , const char * name , doubl
 ::NC_ENOMEM Out of memory.
 ::NC_ERANGE Data conversion went out of range.
 
-**Call shape [`nc_get_att_double`](../document.lm2#L66725):**
+**Call shape [`nc_get_att_double`](../document.lm2#L72277):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_double(input_ncid input_varid input_name input_ip)
@@ -5126,8 +5372,10 @@ Source: [dattget.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name. |
+| `name` | `const_char_ptr` | Attribute name. |
 | `ip` | `@float` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_att_float ( int ncid , int varid , const char * name , float * ip )
@@ -5143,7 +5391,7 @@ EXTERNL int nc_get_att_float ( int ncid , int varid , const char * name , float 
 ::NC_ENOMEM Out of memory.
 ::NC_ERANGE Data conversion went out of range.
 
-**Call shape [`nc_get_att_float`](../document.lm2#L66744):**
+**Call shape [`nc_get_att_float`](../document.lm2#L72296):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_float(input_ncid input_varid input_name input_ip)
@@ -5163,8 +5411,10 @@ Source: [dattget.c:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name. |
+| `name` | `const_char_ptr` | Attribute name. |
 | `ip` | `@int` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_att_int ( int ncid , int varid , const char * name , int * ip )
@@ -5180,7 +5430,7 @@ EXTERNL int nc_get_att_int ( int ncid , int varid , const char * name , int * ip
 ::NC_ENOMEM Out of memory.
 ::NC_ERANGE Data conversion went out of range.
 
-**Call shape [`nc_get_att_int`](../document.lm2#L66784):**
+**Call shape [`nc_get_att_int`](../document.lm2#L72336):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_int(input_ncid input_varid input_name input_ip)
@@ -5200,8 +5450,10 @@ Source: [dattget.c:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name. |
-| `ip` | `@c.long` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+| `name` | `const_char_ptr` | Attribute name. |
+| `ip` | `@long` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_att_long ( int ncid , int varid , const char * name , long * ip )
@@ -5217,7 +5469,7 @@ EXTERNL int nc_get_att_long ( int ncid , int varid , const char * name , long * 
 ::NC_ENOMEM Out of memory.
 ::NC_ERANGE Data conversion went out of range.
 
-**Call shape [`nc_get_att_long`](../document.lm2#L66646):**
+**Call shape [`nc_get_att_long`](../document.lm2#L72355):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_long(input_ncid input_varid input_name input_ip)
@@ -5237,8 +5489,10 @@ Source: [dattget.c:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name. |
-| `ip` | `c.lmx_scientific_formats_netcdf_long_long_ee152b10db` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+| `name` | `const_char_ptr` | Attribute name. |
+| `ip` | `@longlong` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_att_longlong ( int ncid , int varid , const char * name , long long * ip )
@@ -5254,7 +5508,7 @@ EXTERNL int nc_get_att_longlong ( int ncid , int varid , const char * name , lon
 ::NC_ENOMEM Out of memory.
 ::NC_ERANGE Data conversion went out of range.
 
-**Call shape [`nc_get_att_longlong`](../document.lm2#L65871):**
+**Call shape [`nc_get_att_longlong`](../document.lm2#L72374):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_longlong(input_ncid input_varid input_name input_ip)
@@ -5274,8 +5528,10 @@ Source: [dattget.c:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name. |
-| `ip` | `c.lmx_scientific_formats_netcdf_signed_char_9c8c75b183` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+| `name` | `const_char_ptr` | Attribute name. |
+| `ip` | `@schar` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_att_schar ( int ncid , int varid , const char * name , signed char * ip )
@@ -5291,7 +5547,7 @@ EXTERNL int nc_get_att_schar ( int ncid , int varid , const char * name , signed
 ::NC_ENOMEM Out of memory.
 ::NC_ERANGE Data conversion went out of range.
 
-**Call shape [`nc_get_att_schar`](../document.lm2#L66356):**
+**Call shape [`nc_get_att_schar`](../document.lm2#L72482):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_schar(input_ncid input_varid input_name input_ip)
@@ -5311,8 +5567,10 @@ Source: [dattget.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name. |
-| `ip` | `@c.short` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+| `name` | `const_char_ptr` | Attribute name. |
+| `ip` | `@short` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_att_short ( int ncid , int varid , const char * name , short * ip )
@@ -5328,7 +5586,7 @@ EXTERNL int nc_get_att_short ( int ncid , int varid , const char * name , short 
 ::NC_ENOMEM Out of memory.
 ::NC_ERANGE Data conversion went out of range.
 
-**Call shape [`nc_get_att_short`](../document.lm2#L66687):**
+**Call shape [`nc_get_att_short`](../document.lm2#L72501):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_short(input_ncid input_varid input_name input_ip)
@@ -5348,8 +5606,10 @@ Source: [dattget.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name. |
+| `name` | `const_char_ptr` | Attribute name. |
 | `ip` | `@@char` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_att_string ( int ncid , int varid , const char * name , char * * ip )
@@ -5416,7 +5676,7 @@ int main(int argc, char ** argv) {
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_get_att_string`](../document.lm2#L66804):**
+**Call shape [`nc_get_att_string`](../document.lm2#L72463):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_string(input_ncid input_varid input_name input_ip)
@@ -5436,8 +5696,10 @@ Source: [dattget.c:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name. |
+| `name` | `const_char_ptr` | Attribute name. |
 | `ip` | `@char` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_att_text ( int ncid , int varid , const char * name , char * ip )
@@ -5502,7 +5764,7 @@ terminator).
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_get_att_text`](../document.lm2#L66706):**
+**Call shape [`nc_get_att_text`](../document.lm2#L72258):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_ip)
@@ -5522,8 +5784,10 @@ Source: [dattget.c:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+| `name` | `const_char_ptr` | Attribute name. |
+| `ip` | `@uchar` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_att_ubyte ( int ncid , int varid , const char * name , unsigned char * ip )
@@ -5539,7 +5803,7 @@ EXTERNL int nc_get_att_ubyte ( int ncid , int varid , const char * name , unsign
 ::NC_ENOMEM Out of memory.
 ::NC_ERANGE Data conversion went out of range.
 
-**Call shape [`nc_get_att_ubyte`](../document.lm2#L66156):**
+**Call shape [`nc_get_att_ubyte`](../document.lm2#L72542):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_ubyte(input_ncid input_varid input_name input_ip)
@@ -5559,8 +5823,10 @@ Source: [dattget.c:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+| `name` | `const_char_ptr` | Attribute name. |
+| `ip` | `@uchar` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_att_uchar ( int ncid , int varid , const char * name , unsigned char * ip )
@@ -5576,7 +5842,7 @@ EXTERNL int nc_get_att_uchar ( int ncid , int varid , const char * name , unsign
 ::NC_ENOMEM Out of memory.
 ::NC_ERANGE Data conversion went out of range.
 
-**Call shape [`nc_get_att_uchar`](../document.lm2#L66167):**
+**Call shape [`nc_get_att_uchar`](../document.lm2#L72553):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_uchar(input_ncid input_varid input_name input_ip)
@@ -5596,8 +5862,10 @@ Source: [dattget.c:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+| `name` | `const_char_ptr` | Attribute name. |
+| `ip` | `@uint` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_att_uint ( int ncid , int varid , const char * name , unsigned int * ip )
@@ -5613,7 +5881,7 @@ EXTERNL int nc_get_att_uint ( int ncid , int varid , const char * name , unsigne
 ::NC_ENOMEM Out of memory.
 ::NC_ERANGE Data conversion went out of range.
 
-**Call shape [`nc_get_att_uint`](../document.lm2#L66095):**
+**Call shape [`nc_get_att_uint`](../document.lm2#L72572):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_uint(input_ncid input_varid input_name input_ip)
@@ -5633,8 +5901,10 @@ Source: [dattget.c:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_long_long_0ba242d1e1` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+| `name` | `const_char_ptr` | Attribute name. |
+| `ip` | `@ulonglong` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_att_ulonglong ( int ncid , int varid , const char * name , unsigned long long * ip )
@@ -5650,7 +5920,7 @@ EXTERNL int nc_get_att_ulonglong ( int ncid , int varid , const char * name , un
 ::NC_ENOMEM Out of memory.
 ::NC_ERANGE Data conversion went out of range.
 
-**Call shape [`nc_get_att_ulonglong`](../document.lm2#L66030):**
+**Call shape [`nc_get_att_ulonglong`](../document.lm2#L72592):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_ulonglong(input_ncid input_varid input_name input_ip)
@@ -5670,8 +5940,10 @@ Source: [dattget.c:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute name. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_short_083e346e94` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+| `name` | `const_char_ptr` | Attribute name. |
+| `ip` | `@ushort` | Pointer that will get array of attribute value(s). Use nc_inq_attlen() to learn length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_att_ushort ( int ncid , int varid , const char * name , unsigned short * ip )
@@ -5687,7 +5959,7 @@ EXTERNL int nc_get_att_ushort ( int ncid , int varid , const char * name , unsig
 ::NC_ENOMEM Out of memory.
 ::NC_ERANGE Data conversion went out of range.
 
-**Call shape [`nc_get_att_ushort`](../document.lm2#L66114):**
+**Call shape [`nc_get_att_ushort`](../document.lm2#L72611):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_ushort(input_ncid input_varid input_name input_ip)
@@ -5709,6 +5981,8 @@ Source: [dattget.c:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `nelemsp` | `@size_t` | Pointer that gets number of elements to hold in cache. Ignored if NULL. |
 | `preemptionp` | `@float` | Pointer that gets preemption strategy (between 0 and 1). Ignored if NULL. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_get_chunk_cache ( size_t * sizep , size_t * nelemsp , float * preemptionp )
 ```
@@ -5722,7 +5996,7 @@ cache settings.
 
 **Result:** ::NC_NOERR No error.
 
-**Call shape [`nc_get_chunk_cache`](../document.lm2#L71420):**
+**Call shape [`nc_get_chunk_cache`](../document.lm2#L78469):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemptionp)
@@ -5742,6 +6016,8 @@ Source: [nc4cache.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `sizep` | `@size_t` | On return, the current minimum metadata block size in bytes, or 0 if the override is disabled. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_get_meta_block_size ( size_t * sizep )
 ```
@@ -5756,7 +6032,7 @@ nc_set_meta_block_size has not been called, or was last called with size
 
 **Result:** ::NC_NOERR No error.
 
-**Call shape [`nc_get_meta_block_size`](../document.lm2#L71700):**
+**Call shape [`nc_get_meta_block_size`](../document.lm2#L78830):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
@@ -5778,6 +6054,8 @@ Source: [ddispatch.c:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
 | `ip` | `@` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_get_var ( int ncid , int varid , void * ip )
 ```
@@ -5786,7 +6064,7 @@ Read entire var of any type.
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var`](../document.lm2#L69743):**
+**Call shape [`nc_get_var`](../document.lm2#L75842):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var(input_ncid input_varid input_ip)
@@ -5806,8 +6084,10 @@ Source: [netcdf.h:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
 | `ip` | `@` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var1 ( int ncid , int varid , const size_t * indexp , void * ip )
@@ -5817,7 +6097,7 @@ Read one value.
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var1`](../document.lm2#L67115):**
+**Call shape [`nc_get_var1`](../document.lm2#L75337):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1(input_ncid input_varid input_indexp input_ip)
@@ -5837,8 +6117,10 @@ Source: [netcdf.h:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
 | `ip` | `@double` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_double ( int ncid , int varid , const size_t * indexp , double * ip )
@@ -5846,7 +6128,7 @@ EXTERNL int nc_get_var1_double ( int ncid , int varid , const size_t * indexp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var1_double`](../document.lm2#L67179):**
+**Call shape [`nc_get_var1_double`](../document.lm2#L75373):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_double(input_ncid input_varid input_indexp input_ip)
@@ -5866,8 +6148,10 @@ Source: [netcdf.h:1333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
 | `ip` | `@float` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_float ( int ncid , int varid , const size_t * indexp , float * ip )
@@ -5875,7 +6159,7 @@ EXTERNL int nc_get_var1_float ( int ncid , int varid , const size_t * indexp , f
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var1_float`](../document.lm2#L67195):**
+**Call shape [`nc_get_var1_float`](../document.lm2#L75391):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_float(input_ncid input_varid input_indexp input_ip)
@@ -5895,8 +6179,10 @@ Source: [netcdf.h:1327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
 | `ip` | `@int` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_int ( int ncid , int varid , const size_t * indexp , int * ip )
@@ -5904,7 +6190,7 @@ EXTERNL int nc_get_var1_int ( int ncid , int varid , const size_t * indexp , int
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var1_int`](../document.lm2#L67211):**
+**Call shape [`nc_get_var1_int`](../document.lm2#L75409):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_int(input_ncid input_varid input_indexp input_ip)
@@ -5924,8 +6210,10 @@ Source: [netcdf.h:1315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `ip` | `@c.long` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `ip` | `@long` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_long ( int ncid , int varid , const size_t * indexp , long * ip )
@@ -5933,7 +6221,7 @@ EXTERNL int nc_get_var1_long ( int ncid , int varid , const size_t * indexp , lo
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var1_long`](../document.lm2#L67131):**
+**Call shape [`nc_get_var1_long`](../document.lm2#L75427):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_long(input_ncid input_varid input_indexp input_ip)
@@ -5953,8 +6241,10 @@ Source: [netcdf.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `ip` | `c.lmx_scientific_formats_netcdf_long_long_ee152b10db` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `ip` | `@longlong` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_longlong ( int ncid , int varid , const size_t * indexp , long long * ip )
@@ -5962,7 +6252,7 @@ EXTERNL int nc_get_var1_longlong ( int ncid , int varid , const size_t * indexp 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var1_longlong`](../document.lm2#L69387):**
+**Call shape [`nc_get_var1_longlong`](../document.lm2#L75445):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_longlong(input_ncid input_varid input_indexp input_ip)
@@ -5982,8 +6272,10 @@ Source: [netcdf.h:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `ip` | `c.lmx_scientific_formats_netcdf_signed_char_9c8c75b183` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `ip` | `@schar` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_schar ( int ncid , int varid , const size_t * indexp , signed char * ip )
@@ -5991,7 +6283,7 @@ EXTERNL int nc_get_var1_schar ( int ncid , int varid , const size_t * indexp , s
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var1_schar`](../document.lm2#L68290):**
+**Call shape [`nc_get_var1_schar`](../document.lm2#L75481):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_schar(input_ncid input_varid input_indexp input_ip)
@@ -6011,8 +6303,10 @@ Source: [netcdf.h:1300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `ip` | `@c.short` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `ip` | `@short` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_short ( int ncid , int varid , const size_t * indexp , short * ip )
@@ -6020,7 +6314,7 @@ EXTERNL int nc_get_var1_short ( int ncid , int varid , const size_t * indexp , s
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var1_short`](../document.lm2#L67147):**
+**Call shape [`nc_get_var1_short`](../document.lm2#L75499):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_short(input_ncid input_varid input_indexp input_ip)
@@ -6040,8 +6334,10 @@ Source: [netcdf.h:1308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
 | `ip` | `@@char` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_string ( int ncid , int varid , const size_t * indexp , char * * ip )
@@ -6049,7 +6345,7 @@ EXTERNL int nc_get_var1_string ( int ncid , int varid , const size_t * indexp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var1_string`](../document.lm2#L67227):**
+**Call shape [`nc_get_var1_string`](../document.lm2#L75463):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_string(input_ncid input_varid input_indexp input_ip)
@@ -6069,8 +6365,10 @@ Source: [netcdf.h:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
 | `ip` | `@char` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_text ( int ncid , int varid , const size_t * indexp , char * ip )
@@ -6078,7 +6376,7 @@ EXTERNL int nc_get_var1_text ( int ncid , int varid , const size_t * indexp , ch
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var1_text`](../document.lm2#L67163):**
+**Call shape [`nc_get_var1_text`](../document.lm2#L75355):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_text(input_ncid input_varid input_indexp input_ip)
@@ -6098,8 +6396,10 @@ Source: [netcdf.h:1285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `ip` | `@uchar` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_ubyte ( int ncid , int varid , const size_t * indexp , unsigned char * ip )
@@ -6107,7 +6407,7 @@ EXTERNL int nc_get_var1_ubyte ( int ncid , int varid , const size_t * indexp , u
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var1_ubyte`](../document.lm2#L68422):**
+**Call shape [`nc_get_var1_ubyte`](../document.lm2#L75517):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_ubyte(input_ncid input_varid input_indexp input_ip)
@@ -6127,8 +6427,10 @@ Source: [netcdf.h:1912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `ip` | `@uchar` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_uchar ( int ncid , int varid , const size_t * indexp , unsigned char * ip )
@@ -6136,7 +6438,7 @@ EXTERNL int nc_get_var1_uchar ( int ncid , int varid , const size_t * indexp , u
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var1_uchar`](../document.lm2#L68430):**
+**Call shape [`nc_get_var1_uchar`](../document.lm2#L75527):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_uchar(input_ncid input_varid input_indexp input_ip)
@@ -6156,8 +6458,10 @@ Source: [netcdf.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `ip` | `@uint` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_uint ( int ncid , int varid , const size_t * indexp , unsigned int * ip )
@@ -6165,7 +6469,7 @@ EXTERNL int nc_get_var1_uint ( int ncid , int varid , const size_t * indexp , un
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var1_uint`](../document.lm2#L68347):**
+**Call shape [`nc_get_var1_uint`](../document.lm2#L75545):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_uint(input_ncid input_varid input_indexp input_ip)
@@ -6185,8 +6489,10 @@ Source: [netcdf.h:1348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_long_long_0ba242d1e1` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `ip` | `@ulonglong` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_ulonglong ( int ncid , int varid , const size_t * indexp , unsigned long long * ip )
@@ -6194,7 +6500,7 @@ EXTERNL int nc_get_var1_ulonglong ( int ncid , int varid , const size_t * indexp
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var1_ulonglong`](../document.lm2#L69289):**
+**Call shape [`nc_get_var1_ulonglong`](../document.lm2#L75563):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_ulonglong(input_ncid input_varid input_indexp input_ip)
@@ -6214,8 +6520,10 @@ Source: [netcdf.h:1364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_short_083e346e94` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `ip` | `@ushort` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_ushort ( int ncid , int varid , const size_t * indexp , unsigned short * ip )
@@ -6223,7 +6531,7 @@ EXTERNL int nc_get_var1_ushort ( int ncid , int varid , const size_t * indexp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var1_ushort`](../document.lm2#L68522):**
+**Call shape [`nc_get_var1_ushort`](../document.lm2#L75581):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_ushort(input_ncid input_varid input_indexp input_ip)
@@ -6247,6 +6555,8 @@ Source: [netcdf.h:1340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `nelemsp` | `@size_t` | The number of chunk slots in the raw data chunk cache hash table will be put here. `ignored_if_null`. |
 | `preemptionp` | `@float` | The preemption will be put here. The preemption value is between 0 and 1 inclusive and indicates how much chunks that have been fully read are favored for preemption. A value of zero means fully read chunks are treated no differently than other chunks (the preemption is strictly LRU) while a value of one means fully read chunks are always preempted before other chunks. @ref ignored_if_null. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_get_var_chunk_cache ( int ncid , int varid , size_t * sizep , size_t * nelemsp , float * preemptionp )
 ```
@@ -6265,7 +6575,7 @@ See nc_set_chunk_cache() for a full discussion of these settings.
 netcdf-4 file.
 ::NC_EINVAL Invalid input
 
-**Call shape [`nc_get_var_chunk_cache`](../document.lm2#L70453):**
+**Call shape [`nc_get_var_chunk_cache`](../document.lm2#L76548):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_chunk_cache(input_ncid input_varid input_sizep input_nelemsp input_preemptionp)
@@ -6287,13 +6597,15 @@ Source: [dvar.c:1408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
 | `ip` | `@double` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_get_var_double ( int ncid , int varid , double * ip )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var_double`](../document.lm2#L69999):**
+**Call shape [`nc_get_var_double`](../document.lm2#L76055):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_double(input_ncid input_varid input_ip)
@@ -6315,13 +6627,15 @@ Source: [netcdf.h:1797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
 | `ip` | `@float` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_get_var_float ( int ncid , int varid , float * ip )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var_float`](../document.lm2#L70013):**
+**Call shape [`nc_get_var_float`](../document.lm2#L76070):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_float(input_ncid input_varid input_ip)
@@ -6343,13 +6657,15 @@ Source: [netcdf.h:1791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
 | `ip` | `@int` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_get_var_int ( int ncid , int varid , int * ip )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var_int`](../document.lm2#L70108):**
+**Call shape [`nc_get_var_int`](../document.lm2#L76166):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_int(input_ncid input_varid input_ip)
@@ -6369,7 +6685,9 @@ Source: [netcdf.h:1779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `ip` | `@c.long` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `ip` | `@long` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var_long ( int ncid , int varid , long * ip )
@@ -6377,7 +6695,7 @@ EXTERNL int nc_get_var_long ( int ncid , int varid , long * ip )
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var_long`](../document.lm2#L69828):**
+**Call shape [`nc_get_var_long`](../document.lm2#L76395):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_long(input_ncid input_varid input_ip)
@@ -6397,7 +6715,9 @@ Source: [netcdf.h:1785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `ip` | `c.lmx_scientific_formats_netcdf_long_long_ee152b10db` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `ip` | `@longlong` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var_longlong ( int ncid , int varid , long long * ip )
@@ -6405,7 +6725,7 @@ EXTERNL int nc_get_var_longlong ( int ncid , int varid , long long * ip )
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var_longlong`](../document.lm2#L65852):**
+**Call shape [`nc_get_var_longlong`](../document.lm2#L76410):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_longlong(input_ncid input_varid input_ip)
@@ -6425,7 +6745,9 @@ Source: [netcdf.h:1815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `ip` | `c.lmx_scientific_formats_netcdf_signed_char_9c8c75b183` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `ip` | `@schar` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var_schar ( int ncid , int varid , signed char * ip )
@@ -6433,7 +6755,7 @@ EXTERNL int nc_get_var_schar ( int ncid , int varid , signed char * ip )
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var_schar`](../document.lm2#L69518):**
+**Call shape [`nc_get_var_schar`](../document.lm2#L76457):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_schar(input_ncid input_varid input_ip)
@@ -6453,7 +6775,9 @@ Source: [netcdf.h:1767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `ip` | `@c.short` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `ip` | `@short` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var_short ( int ncid , int varid , short * ip )
@@ -6461,7 +6785,7 @@ EXTERNL int nc_get_var_short ( int ncid , int varid , short * ip )
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var_short`](../document.lm2#L69859):**
+**Call shape [`nc_get_var_short`](../document.lm2#L76472):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_short(input_ncid input_varid input_ip)
@@ -6483,13 +6807,15 @@ Source: [netcdf.h:1773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
 | `ip` | `@@char` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_get_var_string ( int ncid , int varid , char * * ip )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var_string`](../document.lm2#L70336):**
+**Call shape [`nc_get_var_string`](../document.lm2#L76442):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_string(input_ncid input_varid input_ip)
@@ -6511,13 +6837,15 @@ Source: [netcdf.h:1827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
 | `ip` | `@char` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_get_var_text ( int ncid , int varid , char * ip )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var_text`](../document.lm2#L69892):**
+**Call shape [`nc_get_var_text`](../document.lm2#L75947):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_text(input_ncid input_varid input_ip)
@@ -6537,7 +6865,9 @@ Source: [netcdf.h:1755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `ip` | `@uchar` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var_ubyte ( int ncid , int varid , unsigned char * ip )
@@ -6545,7 +6875,7 @@ EXTERNL int nc_get_var_ubyte ( int ncid , int varid , unsigned char * ip )
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var_ubyte`](../document.lm2#L69532):**
+**Call shape [`nc_get_var_ubyte`](../document.lm2#L76604):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_ubyte(input_ncid input_varid input_ip)
@@ -6565,7 +6895,9 @@ Source: [netcdf.h:1940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `ip` | `@uchar` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var_uchar ( int ncid , int varid , unsigned char * ip )
@@ -6573,7 +6905,7 @@ EXTERNL int nc_get_var_uchar ( int ncid , int varid , unsigned char * ip )
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var_uchar`](../document.lm2#L69539):**
+**Call shape [`nc_get_var_uchar`](../document.lm2#L76612):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_uchar(input_ncid input_varid input_ip)
@@ -6593,7 +6925,9 @@ Source: [netcdf.h:1761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `ip` | `@uint` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var_uint ( int ncid , int varid , unsigned int * ip )
@@ -6601,7 +6935,7 @@ EXTERNL int nc_get_var_uint ( int ncid , int varid , unsigned int * ip )
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var_uint`](../document.lm2#L69553):**
+**Call shape [`nc_get_var_uint`](../document.lm2#L76627):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_uint(input_ncid input_varid input_ip)
@@ -6621,7 +6955,9 @@ Source: [netcdf.h:1809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_long_long_0ba242d1e1` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `ip` | `@ulonglong` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var_ulonglong ( int ncid , int varid , unsigned long long * ip )
@@ -6629,7 +6965,7 @@ EXTERNL int nc_get_var_ulonglong ( int ncid , int varid , unsigned long long * i
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var_ulonglong`](../document.lm2#L69591):**
+**Call shape [`nc_get_var_ulonglong`](../document.lm2#L76666):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_ulonglong(input_ncid input_varid input_ip)
@@ -6649,7 +6985,9 @@ Source: [netcdf.h:1821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_short_083e346e94` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `ip` | `@ushort` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_var_ushort ( int ncid , int varid , unsigned short * ip )
@@ -6657,7 +6995,7 @@ EXTERNL int nc_get_var_ushort ( int ncid , int varid , unsigned short * ip )
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_var_ushort`](../document.lm2#L69605):**
+**Call shape [`nc_get_var_ushort`](../document.lm2#L76681):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_ushort(input_ncid input_varid input_ip)
@@ -6677,9 +7015,11 @@ Source: [netcdf.h:1803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
 | `ip` | `@` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vara ( int ncid , int varid , const size_t * startp , const size_t * countp , void * ip )
@@ -6689,7 +7029,7 @@ Read an array of values.
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vara`](../document.lm2#L67599):**
+**Call shape [`nc_get_vara`](../document.lm2#L74933):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara(input_ncid input_varid input_startp input_countp input_ip)
@@ -6709,9 +7049,11 @@ Source: [netcdf.h:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
 | `ip` | `@double` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_double ( int ncid , int varid , const size_t * startp , const size_t * countp , double * ip )
@@ -6719,7 +7061,7 @@ EXTERNL int nc_get_vara_double ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vara_double`](../document.lm2#L68034):**
+**Call shape [`nc_get_vara_double`](../document.lm2#L74975):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_double(input_ncid input_varid input_startp input_countp input_ip)
@@ -6739,9 +7081,11 @@ Source: [netcdf.h:1439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
 | `ip` | `@float` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_float ( int ncid , int varid , const size_t * startp , const size_t * countp , float * ip )
@@ -6749,7 +7093,7 @@ EXTERNL int nc_get_vara_float ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vara_float`](../document.lm2#L67739):**
+**Call shape [`nc_get_vara_float`](../document.lm2#L74996):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_float(input_ncid input_varid input_startp input_countp input_ip)
@@ -6769,9 +7113,11 @@ Source: [netcdf.h:1431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
 | `ip` | `@int` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_int ( int ncid , int varid , const size_t * startp , const size_t * countp , int * ip )
@@ -6779,7 +7125,7 @@ EXTERNL int nc_get_vara_int ( int ncid , int varid , const size_t * startp , con
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vara_int`](../document.lm2#L68737):**
+**Call shape [`nc_get_vara_int`](../document.lm2#L75017):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_int(input_ncid input_varid input_startp input_countp input_ip)
@@ -6799,9 +7145,11 @@ Source: [netcdf.h:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `ip` | `@c.long` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `ip` | `@long` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_long ( int ncid , int varid , const size_t * startp , const size_t * countp , long * ip )
@@ -6809,7 +7157,7 @@ EXTERNL int nc_get_vara_long ( int ncid , int varid , const size_t * startp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vara_long`](../document.lm2#L68795):**
+**Call shape [`nc_get_vara_long`](../document.lm2#L75038):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_long(input_ncid input_varid input_startp input_countp input_ip)
@@ -6829,9 +7177,11 @@ Source: [netcdf.h:1423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `ip` | `c.lmx_scientific_formats_netcdf_long_long_ee152b10db` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `ip` | `@longlong` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_longlong ( int ncid , int varid , const size_t * startp , const size_t * countp , long long * ip )
@@ -6839,7 +7189,7 @@ EXTERNL int nc_get_vara_longlong ( int ncid , int varid , const size_t * startp 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vara_longlong`](../document.lm2#L68213):**
+**Call shape [`nc_get_vara_longlong`](../document.lm2#L75059):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_longlong(input_ncid input_varid input_startp input_countp input_ip)
@@ -6859,9 +7209,11 @@ Source: [netcdf.h:1463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `ip` | `c.lmx_scientific_formats_netcdf_signed_char_9c8c75b183` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `ip` | `@schar` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_schar ( int ncid , int varid , const size_t * startp , const size_t * countp , signed char * ip )
@@ -6869,7 +7221,7 @@ EXTERNL int nc_get_vara_schar ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vara_schar`](../document.lm2#L69351):**
+**Call shape [`nc_get_vara_schar`](../document.lm2#L75101):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_schar(input_ncid input_varid input_startp input_countp input_ip)
@@ -6889,9 +7241,11 @@ Source: [netcdf.h:1399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `ip` | `@c.short` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `ip` | `@short` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_short ( int ncid , int varid , const size_t * startp , const size_t * countp , short * ip )
@@ -6899,7 +7253,7 @@ EXTERNL int nc_get_vara_short ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vara_short`](../document.lm2#L68173):**
+**Call shape [`nc_get_vara_short`](../document.lm2#L75122):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_short(input_ncid input_varid input_startp input_countp input_ip)
@@ -6919,9 +7273,11 @@ Source: [netcdf.h:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
 | `ip` | `@@char` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_string ( int ncid , int varid , const size_t * startp , const size_t * countp , char * * ip )
@@ -6929,7 +7285,7 @@ EXTERNL int nc_get_vara_string ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vara_string`](../document.lm2#L68755):**
+**Call shape [`nc_get_vara_string`](../document.lm2#L75080):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_string(input_ncid input_varid input_startp input_countp input_ip)
@@ -6949,9 +7305,11 @@ Source: [netcdf.h:1479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
 | `ip` | `@char` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_text ( int ncid , int varid , const size_t * startp , const size_t * countp , char * ip )
@@ -6959,7 +7317,7 @@ EXTERNL int nc_get_vara_text ( int ncid , int varid , const size_t * startp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vara_text`](../document.lm2#L67637):**
+**Call shape [`nc_get_vara_text`](../document.lm2#L74954):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_text(input_ncid input_varid input_startp input_countp input_ip)
@@ -6979,9 +7337,11 @@ Source: [netcdf.h:1383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `ip` | `@uchar` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_ubyte ( int ncid , int varid , const size_t * startp , const size_t * countp , unsigned char * ip )
@@ -6989,7 +7349,7 @@ EXTERNL int nc_get_vara_ubyte ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vara_ubyte`](../document.lm2#L67892):**
+**Call shape [`nc_get_vara_ubyte`](../document.lm2#L75143):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_ubyte(input_ncid input_varid input_startp input_countp input_ip)
@@ -7009,9 +7369,11 @@ Source: [netcdf.h:1918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `ip` | `@uchar` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_uchar ( int ncid , int varid , const size_t * startp , const size_t * countp , unsigned char * ip )
@@ -7019,7 +7381,7 @@ EXTERNL int nc_get_vara_uchar ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vara_uchar`](../document.lm2#L67901):**
+**Call shape [`nc_get_vara_uchar`](../document.lm2#L75155):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_uchar(input_ncid input_varid input_startp input_countp input_ip)
@@ -7039,9 +7401,11 @@ Source: [netcdf.h:1391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `ip` | `@uint` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_uint ( int ncid , int varid , const size_t * startp , const size_t * countp , unsigned int * ip )
@@ -7049,7 +7413,7 @@ EXTERNL int nc_get_vara_uint ( int ncid , int varid , const size_t * startp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vara_uint`](../document.lm2#L68388):**
+**Call shape [`nc_get_vara_uint`](../document.lm2#L75176):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_uint(input_ncid input_varid input_startp input_countp input_ip)
@@ -7069,9 +7433,11 @@ Source: [netcdf.h:1455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_long_long_0ba242d1e1` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `ip` | `@ulonglong` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_ulonglong ( int ncid , int varid , const size_t * startp , const size_t * countp , unsigned long long * ip )
@@ -7079,7 +7445,7 @@ EXTERNL int nc_get_vara_ulonglong ( int ncid , int varid , const size_t * startp
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vara_ulonglong`](../document.lm2#L67939):**
+**Call shape [`nc_get_vara_ulonglong`](../document.lm2#L75197):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_ulonglong(input_ncid input_varid input_startp input_countp input_ip)
@@ -7099,9 +7465,11 @@ Source: [netcdf.h:1471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_short_083e346e94` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `ip` | `@ushort` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_ushort ( int ncid , int varid , const size_t * startp , const size_t * countp , unsigned short * ip )
@@ -7109,7 +7477,7 @@ EXTERNL int nc_get_vara_ushort ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vara_ushort`](../document.lm2#L67802):**
+**Call shape [`nc_get_vara_ushort`](../document.lm2#L75218):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_ushort(input_ncid input_varid input_startp input_countp input_ip)
@@ -7129,11 +7497,13 @@ Source: [netcdf.h:1447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
 | `ip` | `@` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_varm ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , void * ip )
@@ -7143,7 +7513,7 @@ Read mapped slices of an array of values.
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_varm`](../document.lm2#L67762):**
+**Call shape [`nc_get_varm`](../document.lm2#L73261):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7163,11 +7533,13 @@ Source: [netcdf.h:941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
 | `ip` | `@double` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_double ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , double * ip )
@@ -7175,7 +7547,7 @@ EXTERNL int nc_get_varm_double ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_varm_double`](../document.lm2#L68682):**
+**Call shape [`nc_get_varm_double`](../document.lm2#L73288):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_double(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7195,11 +7567,13 @@ Source: [netcdf.h:1694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
 | `ip` | `@float` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_float ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , float * ip )
@@ -7207,7 +7581,7 @@ EXTERNL int nc_get_varm_float ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_varm_float`](../document.lm2#L67366):**
+**Call shape [`nc_get_varm_float`](../document.lm2#L73785):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_float(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7227,11 +7601,13 @@ Source: [netcdf.h:1684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
 | `ip` | `@int` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_int ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , int * ip )
@@ -7239,7 +7615,7 @@ EXTERNL int nc_get_varm_int ( int ncid , int varid , const size_t * startp , con
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_varm_int`](../document.lm2#L67580):**
+**Call shape [`nc_get_varm_int`](../document.lm2#L73865):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_int(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7259,11 +7635,13 @@ Source: [netcdf.h:1664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `ip` | `@c.long` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `ip` | `@long` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_long ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , long * ip )
@@ -7271,7 +7649,7 @@ EXTERNL int nc_get_varm_long ( int ncid , int varid , const size_t * startp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_varm_long`](../document.lm2#L68972):**
+**Call shape [`nc_get_varm_long`](../document.lm2#L73450):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_long(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7291,11 +7669,13 @@ Source: [netcdf.h:1674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `ip` | `c.lmx_scientific_formats_netcdf_long_long_ee152b10db` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `ip` | `@longlong` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_longlong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , long long * ip )
@@ -7303,7 +7683,7 @@ EXTERNL int nc_get_varm_longlong ( int ncid , int varid , const size_t * startp 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_varm_longlong`](../document.lm2#L68622):**
+**Call shape [`nc_get_varm_longlong`](../document.lm2#L73988):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_longlong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7323,11 +7703,13 @@ Source: [netcdf.h:1724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `ip` | `c.lmx_scientific_formats_netcdf_signed_char_9c8c75b183` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `ip` | `@schar` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_schar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , signed char * ip )
@@ -7335,7 +7717,7 @@ EXTERNL int nc_get_varm_schar ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_varm_schar`](../document.lm2#L68660):**
+**Call shape [`nc_get_varm_schar`](../document.lm2#L73758):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_schar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7355,11 +7737,13 @@ Source: [netcdf.h:1644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `ip` | `@c.short` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `ip` | `@short` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_short ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , short * ip )
@@ -7367,7 +7751,7 @@ EXTERNL int nc_get_varm_short ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_varm_short`](../document.lm2#L68777):**
+**Call shape [`nc_get_varm_short`](../document.lm2#L74383):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_short(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7387,11 +7771,13 @@ Source: [netcdf.h:1654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
 | `ip` | `@@char` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_string ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , char * * ip )
@@ -7399,7 +7785,7 @@ EXTERNL int nc_get_varm_string ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_varm_string`](../document.lm2#L69333):**
+**Call shape [`nc_get_varm_string`](../document.lm2#L73679):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_string(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7419,11 +7805,13 @@ Source: [netcdf.h:1744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
 | `ip` | `@char` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , char * ip )
@@ -7431,7 +7819,7 @@ EXTERNL int nc_get_varm_text ( int ncid , int varid , const size_t * startp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_varm_text`](../document.lm2#L67388):**
+**Call shape [`nc_get_varm_text`](../document.lm2#L73315):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_text(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7451,11 +7839,13 @@ Source: [netcdf.h:1624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `ip` | `@uchar` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_ubyte ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , unsigned char * ip )
@@ -7463,7 +7853,7 @@ EXTERNL int nc_get_varm_ubyte ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_varm_ubyte`](../document.lm2#L69032):**
+**Call shape [`nc_get_varm_ubyte`](../document.lm2#L73583):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7483,11 +7873,13 @@ Source: [netcdf.h:1933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `ip` | `@uchar` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_uchar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , unsigned char * ip )
@@ -7495,7 +7887,7 @@ EXTERNL int nc_get_varm_uchar ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_varm_uchar`](../document.lm2#L69043):**
+**Call shape [`nc_get_varm_uchar`](../document.lm2#L73599):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_uchar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7515,11 +7907,13 @@ Source: [netcdf.h:1634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `ip` | `@uint` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_uint ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , unsigned int * ip )
@@ -7527,7 +7921,7 @@ EXTERNL int nc_get_varm_uint ( int ncid , int varid , const size_t * startp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_varm_uint`](../document.lm2#L67659):**
+**Call shape [`nc_get_varm_uint`](../document.lm2#L73396):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_uint(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7547,11 +7941,13 @@ Source: [netcdf.h:1714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_long_long_0ba242d1e1` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `ip` | `@ulonglong` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_ulonglong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , unsigned long long * ip )
@@ -7559,7 +7955,7 @@ EXTERNL int nc_get_varm_ulonglong ( int ncid , int varid , const size_t * startp
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_varm_ulonglong`](../document.lm2#L68016):**
+**Call shape [`nc_get_varm_ulonglong`](../document.lm2#L73369):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7579,11 +7975,13 @@ Source: [netcdf.h:1734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_short_083e346e94` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `ip` | `@ushort` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_ushort ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , unsigned short * ip )
@@ -7591,7 +7989,7 @@ EXTERNL int nc_get_varm_ushort ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_varm_ushort`](../document.lm2#L67824):**
+**Call shape [`nc_get_varm_ushort`](../document.lm2#L73530):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_ushort(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7611,10 +8009,12 @@ Source: [netcdf.h:1704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
 | `ip` | `@` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vars ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , void * ip )
@@ -7624,7 +8024,7 @@ Read slices of an array of values.
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vars`](../document.lm2#L67680):**
+**Call shape [`nc_get_vars`](../document.lm2#L74408):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7644,10 +8044,12 @@ Source: [netcdf.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
 | `ip` | `@double` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_double ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , double * ip )
@@ -7655,7 +8057,7 @@ EXTERNL int nc_get_vars_double ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vars_double`](../document.lm2#L69221):**
+**Call shape [`nc_get_vars_double`](../document.lm2#L74456):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_double(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7675,10 +8077,12 @@ Source: [netcdf.h:1561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
 | `ip` | `@float` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_float ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , float * ip )
@@ -7686,7 +8090,7 @@ EXTERNL int nc_get_vars_float ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vars_float`](../document.lm2#L68950):**
+**Call shape [`nc_get_vars_float`](../document.lm2#L74480):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_float(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7706,10 +8110,12 @@ Source: [netcdf.h:1551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
 | `ip` | `@int` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_int ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , int * ip )
@@ -7717,7 +8123,7 @@ EXTERNL int nc_get_vars_int ( int ncid , int varid , const size_t * startp , con
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vars_int`](../document.lm2#L68862):**
+**Call shape [`nc_get_vars_int`](../document.lm2#L74504):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_int(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7737,10 +8143,12 @@ Source: [netcdf.h:1531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `ip` | `@c.long` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `ip` | `@long` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_long ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , long * ip )
@@ -7748,7 +8156,7 @@ EXTERNL int nc_get_vars_long ( int ncid , int varid , const size_t * startp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vars_long`](../document.lm2#L67921):**
+**Call shape [`nc_get_vars_long`](../document.lm2#L74528):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_long(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7768,10 +8176,12 @@ Source: [netcdf.h:1541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `ip` | `c.lmx_scientific_formats_netcdf_long_long_ee152b10db` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `ip` | `@longlong` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_longlong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , long long * ip )
@@ -7779,7 +8189,7 @@ EXTERNL int nc_get_vars_longlong ( int ncid , int varid , const size_t * startp 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vars_longlong`](../document.lm2#L69101):**
+**Call shape [`nc_get_vars_longlong`](../document.lm2#L74552):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_longlong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7799,10 +8209,12 @@ Source: [netcdf.h:1591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `ip` | `c.lmx_scientific_formats_netcdf_signed_char_9c8c75b183` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `ip` | `@schar` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_schar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , signed char * ip )
@@ -7810,7 +8222,7 @@ EXTERNL int nc_get_vars_schar ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vars_schar`](../document.lm2#L68310):**
+**Call shape [`nc_get_vars_schar`](../document.lm2#L74600):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_schar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7830,10 +8242,12 @@ Source: [netcdf.h:1511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `ip` | `@c.short` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `ip` | `@short` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_short ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , short * ip )
@@ -7841,7 +8255,7 @@ EXTERNL int nc_get_vars_short ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vars_short`](../document.lm2#L67619):**
+**Call shape [`nc_get_vars_short`](../document.lm2#L74624):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_short(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7861,10 +8275,12 @@ Source: [netcdf.h:1521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
 | `ip` | `@@char` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_string ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , char * * ip )
@@ -7872,7 +8288,7 @@ EXTERNL int nc_get_vars_string ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vars_string`](../document.lm2#L68054):**
+**Call shape [`nc_get_vars_string`](../document.lm2#L74576):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_string(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7892,10 +8308,12 @@ Source: [netcdf.h:1611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
 | `ip` | `@char` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , char * ip )
@@ -7903,7 +8321,7 @@ EXTERNL int nc_get_vars_text ( int ncid , int varid , const size_t * startp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vars_text`](../document.lm2#L67289):**
+**Call shape [`nc_get_vars_text`](../document.lm2#L74432):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_text(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7923,10 +8341,12 @@ Source: [netcdf.h:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `ip` | `@uchar` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_ubyte ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , unsigned char * ip )
@@ -7934,7 +8354,7 @@ EXTERNL int nc_get_vars_ubyte ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vars_ubyte`](../document.lm2#L67844):**
+**Call shape [`nc_get_vars_ubyte`](../document.lm2#L74648):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7954,10 +8374,12 @@ Source: [netcdf.h:1925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `ip` | `@uchar` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_uchar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , unsigned char * ip )
@@ -7965,7 +8387,7 @@ EXTERNL int nc_get_vars_uchar ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vars_uchar`](../document.lm2#L67854):**
+**Call shape [`nc_get_vars_uchar`](../document.lm2#L74662):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_uchar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7985,10 +8407,12 @@ Source: [netcdf.h:1501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `ip` | `@uint` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_uint ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , unsigned int * ip )
@@ -7996,7 +8420,7 @@ EXTERNL int nc_get_vars_uint ( int ncid , int varid , const size_t * startp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vars_uint`](../document.lm2#L67309):**
+**Call shape [`nc_get_vars_uint`](../document.lm2#L74686):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_uint(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -8016,10 +8440,12 @@ Source: [netcdf.h:1581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_long_long_0ba242d1e1` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `ip` | `@ulonglong` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_ulonglong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , unsigned long long * ip )
@@ -8027,7 +8453,7 @@ EXTERNL int nc_get_vars_ulonglong ( int ncid , int varid , const size_t * startp
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vars_ulonglong`](../document.lm2#L67247):**
+**Call shape [`nc_get_vars_ulonglong`](../document.lm2#L74710):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -8047,10 +8473,12 @@ Source: [netcdf.h:1601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_short_083e346e94` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `ip` | `@ushort` | [out] Writable buffer receiving the selected variable values; the caller provides storage for all selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_ushort ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , unsigned short * ip )
@@ -8058,7 +8486,7 @@ EXTERNL int nc_get_vars_ushort ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_get_vars_ushort`](../document.lm2#L68600):**
+**Call shape [`nc_get_vars_ushort`](../document.lm2#L74734):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_ushort(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -8078,9 +8506,11 @@ Source: [netcdf.h:1571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | `ncid` |
 | `typeid1` | `int` | Typeid of the VLEN. |
-| `vlen_element` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Pointer to the element of the VLEN. |
+| `vlen_element` | `const_void_ptr` | Pointer to the element of the VLEN. |
 | `len` | `@size_t` | Length of the VLEN element. |
 | `data` | `@` | VLEN data. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_get_vlen_element ( int ncid , int typeid1 , const void * vlen_element , size_t * len , void * data )
@@ -8092,7 +8522,7 @@ EXTERNL int nc_get_vlen_element ( int ncid , int typeid1 , const void * vlen_ele
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_get_vlen_element`](../document.lm2#L69504):**
+**Call shape [`nc_get_vlen_element`](../document.lm2#L75703):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vlen_element(input_ncid input_typeid1 input_vlen_element input_len input_data)
@@ -8110,6 +8540,8 @@ Source: [dvlen.c:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_initialize ( void )
 ```
@@ -8118,7 +8550,7 @@ This function may be called to force the library to initialize itself. It is not
 
 **Native result:** `int`.
 
-**Call shape [`nc_initialize`](../document.lm2#L71529):**
+**Call shape [`nc_initialize`](../document.lm2#L78659):**
 
 ```lm2
 document\netcdf\netcdf\nc_initialize()
@@ -8141,6 +8573,8 @@ Source: [netcdf.h:2156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `nvarsp` | `@int` | Pointer to location for returned number of variables defined for this netCDF dataset. Ignored if NULL. |
 | `nattsp` | `@int` | Pointer to location for returned number of global attributes defined for this netCDF dataset. Ignored if NULL. |
 | `unlimdimidp` | `@int` | Pointer to location for returned ID of the unlimited dimension, if there is one for this netCDF dataset. If no unlimited length dimension has been defined, -1 is returned. Ignored if NULL.  If there are multiple unlimited dimensions (possible only for netCDF-4 files), only a pointer to the first is returned, for backward compatibility.  If you want them all, use nc_inq_unlimids(). |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq ( int ncid , int * ndimsp , int * nvarsp , int * nattsp , int * unlimdimidp )
@@ -8171,7 +8605,7 @@ named foo.nc:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_inq`](../document.lm2#L70997):**
+**Call shape [`nc_inq`](../document.lm2#L78009):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimidp)
@@ -8191,9 +8625,11 @@ Source: [dfile.c:1620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `varid` | `int` | Variable ID of the attribute's variable, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Pointer to the location for the returned attribute \ref object_name. `ignored_if_null`. |
-| `xtypep` | `@c.nc_type` | Pointer to location for returned attribute [data type](https://docs.unidata.ucar.edu/nug/current/md_types.html#data_type). \ref ignored_if_null. |
+| `name` | `const_char_ptr` | Pointer to the location for the returned attribute \ref object_name. `ignored_if_null`. |
+| `xtypep` | `@nc_type` | Pointer to location for returned attribute [data type](https://docs.unidata.ucar.edu/nug/current/md_types.html#data_type). \ref ignored_if_null. |
 | `lenp` | `@size_t` | Pointer to location for returned number of values currently stored in the attribute. For attributes of type ::NC_CHAR, you should not assume that this includes a trailing zero byte; it doesn't if the attribute was stored without a trailing zero byte, for example from a FORTRAN program. Before using the value as a C string, make sure it is null-terminated. \ref ignored_if_null. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_att ( int ncid , int varid , const char * name , nc_type * xtypep , size_t * lenp )
@@ -8244,7 +8680,7 @@ netCDF dataset named foo.nc:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_inq_att`](../document.lm2#L65964):**
+**Call shape [`nc_inq_att`](../document.lm2#L72443):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
@@ -8264,8 +8700,10 @@ Source: [dattinq.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `varid` | `int` | Variable ID of the attribute's variable, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
 | `idp` | `@int` | Pointer to location for returned attribute number that specifies which attribute this is for this variable (or which global attribute). If you already know the attribute name, knowing its number is not very useful, because accessing information about an attribute requires its name. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_attid ( int ncid , int varid , const char * name , int * idp )
@@ -8323,7 +8761,7 @@ to the file.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_inq_attid`](../document.lm2#L66766):**
+**Call shape [`nc_inq_attid`](../document.lm2#L72318):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
@@ -8343,8 +8781,10 @@ Source: [dattinq.c:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `varid` | `int` | Variable ID of the attribute's variable, or ::NC_GLOBAL for a global or group attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
 | `lenp` | `@size_t` | Pointer to location for returned number of values currently stored in the attribute. Before using the value as a C string, make sure it is null-terminated. `ignored_if_null`. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_attlen ( int ncid , int varid , const char * name , size_t * lenp )
@@ -8393,7 +8833,7 @@ check_attrs(int ncid, int obj)
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_inq_attlen`](../document.lm2#L66826):**
+**Call shape [`nc_inq_attlen`](../document.lm2#L72523):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_attlen(input_ncid input_varid input_name input_lenp)
@@ -8415,6 +8855,8 @@ Source: [dattinq.c:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `varid` | `int` | Variable ID of the attribute's variable, or ::NC_GLOBAL for a global attribute. |
 | `attnum` | `int` | Attribute number. The attributes for each variable are numbered from 0 (the first attribute) to natts-1, where natts is the number of attributes for the variable, as returned from a call to nc_inq_varnatts(). |
 | `name` | `@char` | Pointer to the location for the returned attribute \ref object_name. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_attname ( int ncid , int varid , int attnum , char * name )
@@ -8486,7 +8928,7 @@ tst_att_ordering(int cmode)
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_inq_attname`](../document.lm2#L69719):**
+**Call shape [`nc_inq_attname`](../document.lm2#L75817):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_name)
@@ -8506,8 +8948,10 @@ Source: [dattinq.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `varid` | `int` | Variable ID of the attribute's variable, or ::NC_GLOBAL for a global or group attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
-| `xtypep` | `@c.nc_type` | Pointer to location for returned attribute [data type](https://docs.unidata.ucar.edu/nug/current/md_types.html#data_type). |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
+| `xtypep` | `@nc_type` | Pointer to location for returned attribute [data type](https://docs.unidata.ucar.edu/nug/current/md_types.html#data_type). |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_atttype ( int ncid , int varid , const char * name , nc_type * xtypep )
@@ -8548,7 +8992,7 @@ be NC_INT.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_inq_atttype`](../document.lm2#L66668):**
+**Call shape [`nc_inq_atttype`](../document.lm2#L72396):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xtypep)
@@ -8569,6 +9013,8 @@ Source: [dattinq.c:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `ncid` | `int` | File and group ID. |
 | `pe` | `@int` | Pointer for base PE. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_base_pe ( int ncid , int * pe )
 ```
@@ -8582,7 +9028,7 @@ deprecated: This function was used in the old days with the Cray at
 NCAR. The Cray is long gone, and this call is now meaningless. The
 value returned for pe is always 0.
 
-**Call shape [`nc_inq_base_pe`](../document.lm2#L70786):**
+**Call shape [`nc_inq_base_pe`](../document.lm2#L77815):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
@@ -8601,10 +9047,12 @@ Source: [dfile.c:1512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
+| `xtype` | `nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
 | `name` | `@char` | Returned `object_name` of compound type. \ref ignored_if_null. |
 | `sizep` | `@size_t` | Returned size of compound type in bytes. `ignored_if_null`. |
 | `nfieldsp` | `@size_t` | The number of fields in the compound type will be placed here. `ignored_if_null`. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound ( int ncid , nc_type xtype , char * name , size_t * sizep , size_t * nfieldsp )
@@ -8618,7 +9066,7 @@ Get the name, size, and number of fields in a compound type.
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_compound`](../document.lm2#L65805):**
+**Call shape [`nc_inq_compound`](../document.lm2#L77599):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_sizep input_nfieldsp)
@@ -8637,13 +9085,15 @@ Source: [dcompound.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
+| `xtype` | `nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
 | `fieldid` | `int` | A zero-based index number specifying a field in the compound type. |
 | `name` | `@char` | Returned `object_name` of the field. \ref ignored_if_null. |
 | `offsetp` | `@size_t` | A pointer which will get the offset of the field. \ref ignored_if_null. |
-| `field_typeidp` | `@c.nc_type` | A pointer which will get the typeid of the field. `ignored_if_null`. |
+| `field_typeidp` | `@nc_type` | A pointer which will get the typeid of the field. `ignored_if_null`. |
 | `ndimsp` | `@int` | A pointer which will get the number of dimensions of the field. `ignored_if_null`. |
 | `dim_sizesp` | `@int` | A pointer which will get the dimension sizes of the field. `ignored_if_null`. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_field ( int ncid , nc_type xtype , int fieldid , char * name , size_t * offsetp , nc_type * field_typeidp , int * ndimsp , int * dim_sizesp )
@@ -8657,7 +9107,7 @@ Given the xtype and the fieldid, get all info about it.
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_compound_field`](../document.lm2#L65501):**
+**Call shape [`nc_inq_compound_field`](../document.lm2#L77240):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldid input_name input_offsetp input_field_typeidp input_ndimsp input_dim_sizesp)
@@ -8676,9 +9126,11 @@ Source: [dcompound.c:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
+| `xtype` | `nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
 | `fieldid` | `int` | A zero-based index number specifying a field in the compound type. |
 | `dim_sizes` | `@int` | A pointer which will get the dimension sizes of the field. `ignored_if_null`. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_fielddim_sizes ( int ncid , nc_type xtype , int fieldid , int * dim_sizes )
@@ -8692,7 +9144,7 @@ Given the xtype and the fieldid, get the sizes of dimensions for that field. Use
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_compound_fielddim_sizes`](../document.lm2#L65521):**
+**Call shape [`nc_inq_compound_fielddim_sizes`](../document.lm2#L77260):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype input_fieldid input_dim_sizes)
@@ -8711,9 +9163,11 @@ Source: [dcompound.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | `object_name` of the field. `ignored_if_null`. |
+| `xtype` | `nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
+| `name` | `const_char_ptr` | `object_name` of the field. `ignored_if_null`. |
 | `fieldidp` | `@int` | A pointer which will get the index of the named field. `ignored_if_null`. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_fieldindex ( int ncid , nc_type xtype , const char * name , int * fieldidp )
@@ -8727,7 +9181,7 @@ Given the xtype and the name, get the fieldid.
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_compound_fieldindex`](../document.lm2#L65308):**
+**Call shape [`nc_inq_compound_fieldindex`](../document.lm2#L76936):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_name input_fieldidp)
@@ -8746,9 +9200,11 @@ Source: [dcompound.c:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
+| `xtype` | `nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
 | `fieldid` | `int` | A zero-based index number specifying a field in the compound type. |
 | `name` | `@char` | Returned `object_name` of the field. \ref ignored_if_null. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_fieldname ( int ncid , nc_type xtype , int fieldid , char * name )
@@ -8762,7 +9218,7 @@ Given the typeid and the fieldid, get the name.
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_compound_fieldname`](../document.lm2#L65409):**
+**Call shape [`nc_inq_compound_fieldname`](../document.lm2#L77148):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fieldid input_name)
@@ -8781,9 +9237,11 @@ Source: [dcompound.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
+| `xtype` | `nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
 | `fieldid` | `int` | A zero-based index number specifying a field in the compound type. |
 | `ndimsp` | `@int` | A pointer which will get the number of dimensions of the field. `ignored_if_null`. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_fieldndims ( int ncid , nc_type xtype , int fieldid , int * ndimsp )
@@ -8797,7 +9255,7 @@ Given the xtype and the fieldid, get the number of dimensions for that field (sc
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_compound_fieldndims`](../document.lm2#L65539):**
+**Call shape [`nc_inq_compound_fieldndims`](../document.lm2#L77278):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_fieldid input_ndimsp)
@@ -8816,9 +9274,11 @@ Source: [dcompound.c:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
+| `xtype` | `nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
 | `fieldid` | `int` | A zero-based index number specifying a field in the compound type. |
 | `offsetp` | `@size_t` | A pointer which will get the offset of the field. \ref ignored_if_null. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_fieldoffset ( int ncid , nc_type xtype , int fieldid , size_t * offsetp )
@@ -8832,7 +9292,7 @@ Given the xtype and fieldid, get the offset.
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_compound_fieldoffset`](../document.lm2#L65558):**
+**Call shape [`nc_inq_compound_fieldoffset`](../document.lm2#L77316):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_fieldid input_offsetp)
@@ -8851,9 +9311,11 @@ Source: [dcompound.c:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
+| `xtype` | `nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
 | `fieldid` | `int` | A zero-based index number specifying a field in the compound type. |
-| `field_typeidp` | `@c.nc_type` | A pointer which will get the typeid of the field. `ignored_if_null`. |
+| `field_typeidp` | `@nc_type` | A pointer which will get the typeid of the field. `ignored_if_null`. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_fieldtype ( int ncid , nc_type xtype , int fieldid , nc_type * field_typeidp )
@@ -8867,7 +9329,7 @@ Given the xtype and the fieldid, get the type of that field.
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_compound_fieldtype`](../document.lm2#L65390):**
+**Call shape [`nc_inq_compound_fieldtype`](../document.lm2#L77297):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fieldid input_field_typeidp)
@@ -8886,8 +9348,10 @@ Source: [dcompound.c:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
+| `xtype` | `nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
 | `name` | `@char` | Returned `object_name` of compound type. \ref ignored_if_null. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_name ( int ncid , nc_type xtype , char * name )
@@ -8901,7 +9365,7 @@ Get the name of a compound type.
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_compound_name`](../document.lm2#L65622):**
+**Call shape [`nc_inq_compound_name`](../document.lm2#L77416):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
@@ -8920,8 +9384,10 @@ Source: [dcompound.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
+| `xtype` | `nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
 | `nfieldsp` | `@size_t` | The number of fields in the compound type will be placed here. `ignored_if_null`. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_nfields ( int ncid , nc_type xtype , size_t * nfieldsp )
@@ -8935,7 +9401,7 @@ Get the number of fields in this compound type.
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_compound_nfields`](../document.lm2#L65822):**
+**Call shape [`nc_inq_compound_nfields`](../document.lm2#L77616):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfieldsp)
@@ -8954,8 +9420,10 @@ Source: [dcompound.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
+| `xtype` | `nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
 | `sizep` | `@size_t` | Returned size of compound type in bytes. \ref ignored_if_null. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_size ( int ncid , nc_type xtype , size_t * sizep )
@@ -8969,7 +9437,7 @@ Get the size of a compound type.
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_compound_size`](../document.lm2#L65838):**
+**Call shape [`nc_inq_compound_size`](../document.lm2#L77632):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
@@ -8991,6 +9459,8 @@ Source: [dcompound.c:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `dimid` | `int` | Dimension ID, from a previous call to nc_inq_dimid() or nc_def_dim(). |
 | `name` | `@char` | Returned dimension name. The caller must allocate space for the returned name. The maximum possible length, in characters, of a dimension name is given by the predefined constant ::NC_MAX_NAME. (This doesn't include the null terminator, so declare your array to be size NC_MAX_NAME+1). The returned character array will be null-terminated. |
 | `lenp` | `@size_t` | Pointer to location for returned length of dimension. For the unlimited dimension, this is the number of records written so far. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_dim ( int ncid , int dimid , char * name , size_t * lenp )
@@ -9036,7 +9506,7 @@ unlimited dimension for an existing netCDF dataset named foo.nc:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_inq_dim`](../document.lm2#L69985):**
+**Call shape [`nc_inq_dim`](../document.lm2#L76040):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
@@ -9055,8 +9525,10 @@ Source: [ddim.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Name of the dimension. |
+| `name` | `const_char_ptr` | Name of the dimension. |
 | `idp` | `@int` | Pointer where dimension ID will be stored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_dimid ( int ncid , const char * name , int * idp )
@@ -9073,7 +9545,7 @@ has an ID between 0 and ndims-1.
 ::NC_EBADID Not a valid ID.
 ::NC_EBADDIM Invalid dimension ID.
 
-**Call shape [`nc_inq_dimid`](../document.lm2#L64971):**
+**Call shape [`nc_inq_dimid`](../document.lm2#L71568):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
@@ -9096,6 +9568,8 @@ Source: [ddim.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `dimids` | `@int` | [out] Pointer to memory to contain the number of dimensions associated with the group. |
 | `include_parents` | `int` | [in] If non-zero, parent groups are also traversed. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_dimids ( int ncid , int * ndims , int * dimids , int include_parents )
 ```
@@ -9105,7 +9579,7 @@ Find all dimids for a location. This finds all dimensions in a group, or any of 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
 
-**Call shape [`nc_inq_dimids`](../document.lm2#L70953):**
+**Call shape [`nc_inq_dimids`](../document.lm2#L77982):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_dimids(input_ncid input_ndims input_dimids input_include_parents)
@@ -9126,6 +9600,8 @@ Source: [dgroup.c:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `dimid` | `int` | Dimension ID, from a previous call to nc_inq_dimid() or nc_def_dim(). |
 | `lenp` | `@size_t` | Pointer where the length will be stored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_dimlen ( int ncid , int dimid , size_t * lenp )
@@ -9171,7 +9647,7 @@ unlimited dimension for an existing netCDF dataset named foo.nc:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_inq_dimlen`](../document.lm2#L70353):**
+**Call shape [`nc_inq_dimlen`](../document.lm2#L76489):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_dimlen(input_ncid input_dimid input_lenp)
@@ -9192,6 +9668,8 @@ Source: [ddim.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `dimid` | `int` | Dimension ID, from a previous call to nc_inq_dimid() or nc_def_dim(). |
 | `name` | `@char` | Returned dimension name. The caller must allocate space for the returned name. The maximum possible length, in characters, of a dimension name is given by the predefined constant ::NC_MAX_NAME. (This doesn't include the null terminator, so declare your array to be size NC_MAX_NAME+1). The returned character array will be null-terminated. Ignored if NULL. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_dimname ( int ncid , int dimid , char * name )
@@ -9234,7 +9712,7 @@ unlimited dimension for an existing netCDF dataset named foo.nc:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_inq_dimname`](../document.lm2#L69879):**
+**Call shape [`nc_inq_dimname`](../document.lm2#L75933):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
@@ -9253,11 +9731,13 @@ Source: [ddim.c:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Typeid to inquire about. |
+| `xtype` | `nc_type` | Typeid to inquire about. |
 | `name` | `@char` | `object_name` of type will be copied here. \ref ignored_if_null. |
-| `base_nc_typep` | `@c.nc_type` | Typeid if the base type of the enum.\ref ignored_if_null. |
+| `base_nc_typep` | `@nc_type` | Typeid if the base type of the enum.\ref ignored_if_null. |
 | `base_sizep` | `@size_t` | Pointer that will get the size in bytes of the base type. `ignored_if_null`. |
 | `num_membersp` | `@size_t` | Pointer that will get the number of members defined for this enum type. `ignored_if_null`. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_enum ( int ncid , nc_type xtype , char * name , nc_type * base_nc_typep , size_t * base_sizep , size_t * num_membersp )
@@ -9271,7 +9751,7 @@ Get information about an enum type: its name, base type and the number of member
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_enum`](../document.lm2#L65646):**
+**Call shape [`nc_inq_enum`](../document.lm2#L77440):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_nc_typep input_base_sizep input_num_membersp)
@@ -9290,9 +9770,11 @@ Source: [denum.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Typeid of the enum type. |
-| `value` | `c.lmx_scientific_formats_netcdf_long_long_c209cbeef1` | Value of interest. |
+| `xtype` | `nc_type` | Typeid of the enum type. |
+| `value` | `longlong` | Value of interest. |
 | `identifier` | `@char` | The identifier (`object_name`) of this value will be copied here; ignored_if_null. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_enum_ident ( int ncid , nc_type xtype , long long value , char * identifier )
@@ -9306,7 +9788,7 @@ If value is zero and there is no matching ident, then return _UNDEFINED
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_enum_ident`](../document.lm2#L65103):**
+**Call shape [`nc_inq_enum_ident`](../document.lm2#L77352):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value input_identifier)
@@ -9325,10 +9807,12 @@ Source: [denum.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Typeid of the enum type. |
+| `xtype` | `nc_type` | Typeid of the enum type. |
 | `idx` | `int` | Index to the member to inquire about. |
 | `name` | `@char` | The identifier (`object_name`) of this member will be copied here. `ignored_if_null`. |
 | `value` | `@` | The value of this member will be copied here. \ref ignored_if_null. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_enum_member ( int ncid , nc_type xtype , int idx , char * name , void * value )
@@ -9342,7 +9826,7 @@ Get information about an enum member: a name and value. Name size will be <= NC_
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_enum_member`](../document.lm2#L65449):**
+**Call shape [`nc_inq_enum_member`](../document.lm2#L77188):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input_name input_value)
@@ -9361,7 +9845,9 @@ Source: [denum.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | ID of file for which filter list is desired |
-| `id` | `unsigned` | filter id of interest |
+| `id` | `uint` | filter id of interest |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_filter_avail ( int ncid , unsigned id )
@@ -9377,7 +9863,7 @@ does not support that capability.
 NC_EBADID if ncid is invalid
 NC_ENOFILTER if filter is not available.
 
-**Call shape [`nc_inq_filter_avail`](../document.lm2#L71230):**
+**Call shape [`nc_inq_filter_avail`](../document.lm2#L78259):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
@@ -9398,6 +9884,8 @@ Source: [dfilter.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `ncid` | `int` | NetCDF ID, from a previous call to nc_open() or nc_create(). |
 | `formatp` | `@int` | Pointer to location for returned format version, one of NC_FORMAT_CLASSIC, NC_FORMAT_64BIT_OFFSET, NC_FORMAT_CDF5, NC_FORMAT_NETCDF4, NC_FORMAT_NETCDF4_CLASSIC. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_format ( int ncid , int * formatp )
 ```
@@ -9407,7 +9895,7 @@ Added in 3.6.1 to return format of netCDF file.
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Invalid ncid passed.
 
-**Call shape [`nc_inq_format`](../document.lm2#L70719):**
+**Call shape [`nc_inq_format`](../document.lm2#L77748):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
@@ -9429,6 +9917,8 @@ Source: [dfile.c:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `formatp` | `@int` | Pointer to location for returned true format. |
 | `modep` | `@int` | Pointer to location for returned mode flags.  Refer to the actual list in the file netcdf.h to see the currently defined set. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_format_extended ( int ncid , int * formatp , int * modep )
 ```
@@ -9439,7 +9929,7 @@ Added in 4.3.1 to return additional format info
 
 ::NC_EBADID Invalid ncid passed.
 
-**Call shape [`nc_inq_format_extended`](../document.lm2#L70851):**
+**Call shape [`nc_inq_format_extended`](../document.lm2#L77880):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_modep)
@@ -9458,8 +9948,10 @@ Source: [dfile.c:1585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | [in] The ncid of the file. |
-| `full_name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] The full name of the group in question. |
+| `full_name` | `const_char_ptr` | [in] The full name of the group in question. |
 | `grp_ncid` | `@int` | [out] Pointer to memory to hold the identifier of the full group in question. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_grp_full_ncid ( int ncid , const char * full_name , int * grp_ncid )
@@ -9473,7 +9965,7 @@ Given a full name and ncid, find group ncid.
 ::NC_ENOMEM Out of memory.
 ::NC_EINVAL Name is required.
 
-**Call shape [`nc_inq_grp_full_ncid`](../document.lm2#L64923):**
+**Call shape [`nc_inq_grp_full_ncid`](../document.lm2#L71520):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grp_full_ncid(input_ncid input_full_name input_grp_ncid)
@@ -9492,8 +9984,10 @@ Source: [dgroup.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | [in] The ncid of the file. |
-| `grp_name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] The name of the group in question. |
+| `grp_name` | `const_char_ptr` | [in] The name of the group in question. |
 | `grp_ncid` | `@int` | [out] Pointer to memory to hold the identifier of the group in question. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_grp_ncid ( int ncid , const char * grp_name , int * grp_ncid )
@@ -9508,7 +10002,7 @@ Given a name and parent ncid, find group ncid.
 
 note: {This has same semantics as nc_inq_ncid}
 
-**Call shape [`nc_inq_grp_ncid`](../document.lm2#L64939):**
+**Call shape [`nc_inq_grp_ncid`](../document.lm2#L71536):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
@@ -9529,6 +10023,8 @@ Source: [dgroup.c:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `ncid` | `int` | [in] The ncid of the group in question. |
 | `parent_ncid` | `@int` | [out] Pointer to memory to hold the identifier of the parent of the group in question. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_grp_parent ( int ncid , int * parent_ncid )
 ```
@@ -9539,7 +10035,7 @@ Given an ncid, find the ncid of its parent group.
 ::NC_EBADID Bad ncid.
 ::NC_ENOGRP No parent group (i.e. the root group was given).
 
-**Call shape [`nc_inq_grp_parent`](../document.lm2#L70773):**
+**Call shape [`nc_inq_grp_parent`](../document.lm2#L77802):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grp_parent(input_ncid input_parent_ncid)
@@ -9560,6 +10056,8 @@ Source: [dgroup.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `ncid` | `int` | [in] The ncid of the file or parent group. |
 | `name` | `@char` | [out] The name of the group associated with the id. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_grpname ( int ncid , char * name )
 ```
@@ -9569,7 +10067,7 @@ Given locid, find name of group. (Root group is named "/".)
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
 
-**Call shape [`nc_inq_grpname`](../document.lm2#L70664):**
+**Call shape [`nc_inq_grpname`](../document.lm2#L77693):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grpname(input_ncid input_name)
@@ -9591,6 +10089,8 @@ Source: [dgroup.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `lenp` | `@size_t` | [out] Pointer to memory to hold the length of the full name. |
 | `full_name` | `@char` | [out] Pointer to memory to hold the full name of the group including root/parent. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_grpname_full ( int ncid , size_t * lenp , char * full_name )
 ```
@@ -9601,7 +10101,7 @@ Given ncid, find full name and len of full name. (Root group is named "/", with 
 ::NC_EBADID Bad ncid.
 ::NC_ENOMEM Out of memory.
 
-**Call shape [`nc_inq_grpname_full`](../document.lm2#L71090):**
+**Call shape [`nc_inq_grpname_full`](../document.lm2#L78119):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grpname_full(input_ncid input_lenp input_full_name)
@@ -9622,6 +10122,8 @@ Source: [dgroup.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `ncid` | `int` | [in] The ncid of the group in question. |
 | `lenp` | `@size_t` | [out] Pointer to memory to hold the length of the name of the group in question. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_grpname_len ( int ncid , size_t * lenp )
 ```
@@ -9632,7 +10134,7 @@ Given ncid, find len of full name.
 ::NC_EBADID Bad ncid.
 ::NC_ENOMEM Out of memory.
 
-**Call shape [`nc_inq_grpname_len`](../document.lm2#L71059):**
+**Call shape [`nc_inq_grpname_len`](../document.lm2#L78088):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grpname_len(input_ncid input_lenp)
@@ -9654,6 +10156,8 @@ Source: [dgroup.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `numgrps` | `@int` | [out] Pointer to memory to hold the number of groups. |
 | `ncids` | `@int` | [out] Pointer to memory to hold the ncid for each group. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_grps ( int ncid , int * numgrps , int * ncids )
 ```
@@ -9663,7 +10167,7 @@ Given a location id, return the number of groups it contains, and an array of th
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
 
-**Call shape [`nc_inq_grps`](../document.lm2#L70881):**
+**Call shape [`nc_inq_grps`](../document.lm2#L77910):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grps(input_ncid input_numgrps input_ncids)
@@ -9681,6 +10185,8 @@ Source: [dgroup.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 EXTERNL const char * nc_inq_libvers ( void )
 ```
@@ -9690,7 +10196,7 @@ Return the library version.
 **Result:** short string that contains the version information for the
 library.
 
-**Call shape [`nc_inq_libvers`](../document.lm2#L71512):**
+**Call shape [`nc_inq_libvers`](../document.lm2#L78642):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_libvers()
@@ -9710,6 +10216,8 @@ Source: [derror.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `nattsp` | `@int` | Pointer where number of global or group attributes will be written. `ignored_if_null`. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_natts ( int ncid , int * nattsp )
@@ -9743,7 +10251,7 @@ check_4D_example(char *file_name, int expected_format)
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_inq_natts`](../document.lm2#L70733):**
+**Call shape [`nc_inq_natts`](../document.lm2#L77762):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
@@ -9762,8 +10270,10 @@ Source: [dattinq.c:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | [in] A valid file or group ncid. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] The name of the group you are querying. |
+| `name` | `const_char_ptr` | [in] The name of the group you are querying. |
 | `grp_ncid` | `@int` | [out] Pointer to memory to hold the group ncid. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_ncid ( int ncid , const char * name , int * grp_ncid )
@@ -9776,7 +10286,7 @@ Given an ncid and group name (NULL gets root group), return locid.
 ::NC_ENOTNC4 Not a netCDF-4 file.
 ::NC_ENOGRP Group not found.
 
-**Call shape [`nc_inq_ncid`](../document.lm2#L64955):**
+**Call shape [`nc_inq_ncid`](../document.lm2#L71552):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
@@ -9797,6 +10307,8 @@ Source: [dgroup.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `ndimsp` | `@int` | Pointer where number of dimensions will be written. Ignored if NULL. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_ndims ( int ncid , int * ndimsp )
 ```
@@ -9813,7 +10325,7 @@ sub-sub-groups, etc.
 **Result:** ::NC_NOERR  No error.
 ::NC_EBADID Not a valid ID.
 
-**Call shape [`nc_inq_ndims`](../document.lm2#L70747):**
+**Call shape [`nc_inq_ndims`](../document.lm2#L77776):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
@@ -9834,6 +10346,8 @@ Source: [ddim.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ncid` | `int` | File and group ID. |
 | `nvarsp` | `@int` | Pointer that gets number of variables. Ignored if NULL. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_nvars ( int ncid , int * nvarsp )
 ```
@@ -9843,7 +10357,7 @@ Learn the number of variables in a file or group.
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
 
-**Call shape [`nc_inq_nvars`](../document.lm2#L70760):**
+**Call shape [`nc_inq_nvars`](../document.lm2#L77789):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
@@ -9862,9 +10376,11 @@ Source: [dfile.c:1673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Typeid to inquire about. |
+| `xtype` | `nc_type` | Typeid to inquire about. |
 | `name` | `@char` | The `object_name` of this type will be copied here. `ignored_if_null`. |
 | `sizep` | `@size_t` | The size of the type will be copied here. \ref ignored_if_null. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_opaque ( int ncid , nc_type xtype , char * name , size_t * sizep )
@@ -9878,7 +10394,7 @@ Get information about an opaque type.
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_opaque`](../document.lm2#L65690):**
+**Call shape [`nc_inq_opaque`](../document.lm2#L77484):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_sizep)
@@ -9900,6 +10416,8 @@ Source: [dopaque.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `pathlen` | `@size_t` | Pointer where length of path will be returned. Ignored if NULL. |
 | `path` | `@char` | Pointer where path name will be copied. Space must already be allocated. Ignored if NULL. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_path ( int ncid , size_t * pathlen , char * path )
 ```
@@ -9910,7 +10428,7 @@ Learn the path used to open/create the file.
 
 ::NC_EBADID Invalid ncid passed.
 
-**Call shape [`nc_inq_path`](../document.lm2#L71105):**
+**Call shape [`nc_inq_path`](../document.lm2#L78134):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_path(input_ncid input_pathlen input_path)
@@ -9929,9 +10447,11 @@ Source: [dfile.c:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | The ncid for the group containing the type (ignored for atomic types). |
-| `xtype` | `c.nc_type` | The typeid for this type, as returned by nc_def_compound, nc_def_opaque, nc_def_enum, nc_def_vlen, or nc_inq_var, or as found in netcdf.h in the list of atomic types (NC_CHAR, NC_INT, etc.). |
+| `xtype` | `nc_type` | The typeid for this type, as returned by nc_def_compound, nc_def_opaque, nc_def_enum, nc_def_vlen, or nc_inq_var, or as found in netcdf.h in the list of atomic types (NC_CHAR, NC_INT, etc.). |
 | `name` | `@char` | If non-NULL, the name of the user defined type will be copied here. It will be NC_MAX_NAME bytes or less. For atomic types, the type name from CDL will be given. |
 | `size` | `@size_t` | If non-NULL, the (in-memory) size of the type in bytes will be copied here. VLEN type size is the size of nc_vlen_t. String size is returned as the size of a character pointer. The size may be used to malloc space for the data, no matter what the type. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_type ( int ncid , nc_type xtype , char * name , size_t * size )
@@ -9983,7 +10503,7 @@ possible inquiry functions on an enum type.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_inq_type`](../document.lm2#L65672):**
+**Call shape [`nc_inq_type`](../document.lm2#L77466):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
@@ -10002,10 +10522,12 @@ Source: [dfile.c:1692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid1` | `int` | `ncid` of first typeid. |
-| `typeid1` | `c.nc_type` | First typeid. |
+| `typeid1` | `nc_type` | First typeid. |
 | `ncid2` | `int` | `ncid` of second typeid. |
-| `typeid2` | `c.nc_type` | Second typeid. |
+| `typeid2` | `nc_type` | Second typeid. |
 | `equal` | `@int` | Pointer to int. A non-zero value will be copied here if the two types are equal, a zero if they are not equal. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_type_equal ( int ncid1 , nc_type typeid1 , int ncid2 , nc_type typeid2 , int * equal )
@@ -10021,7 +10543,7 @@ Are two types equal?
 will occur if either of the types have not been committed to the file
 (with an nc_enddef()).
 
-**Call shape [`nc_inq_type_equal`](../document.lm2#L65371):**
+**Call shape [`nc_inq_type_equal`](../document.lm2#L77129):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 input_typeid2 input_equal)
@@ -10040,8 +10562,10 @@ Source: [dtype.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | `object_name` of type to search for. |
-| `typeidp` | `@c.nc_type` | Typeid of named type will be copied here, if it is found. |
+| `name` | `const_char_ptr` | `object_name` of type to search for. |
+| `typeidp` | `@nc_type` | Typeid of named type will be copied here, if it is found. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_typeid ( int ncid , const char * name , nc_type * typeidp )
@@ -10055,7 +10579,7 @@ Get the id of a type from the name, which might be a fully qualified name
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_typeid`](../document.lm2#L64873):**
+**Call shape [`nc_inq_typeid`](../document.lm2#L71633):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
@@ -10077,6 +10601,8 @@ Source: [dtype.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ntypes` | `@int` | [out] Pointer to memory to hold the number of typeids contained by the group in question. |
 | `typeids` | `@int` | [out] Pointer to memory to hold the typeids contained by the group in question. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_typeids ( int ncid , int * ntypes , int * typeids )
 ```
@@ -10086,7 +10612,7 @@ Find all user-defined types for a location. This finds all user-defined types in
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
 
-**Call shape [`nc_inq_typeids`](../document.lm2#L70866):**
+**Call shape [`nc_inq_typeids`](../document.lm2#L77895):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
@@ -10107,6 +10633,8 @@ Source: [dgroup.c:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `unlimdimidp` | `@int` | Pointer where unlimited dimension ID will be stored. If there is no unlimited dimension, -1 will be stored here. Ignored if NULL. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_unlimdim ( int ncid , int * unlimdimidp )
 ```
@@ -10122,7 +10650,7 @@ unlimited dimension IDs.
 **Result:** ::NC_NOERR  No error.
 ::NC_EBADID Not a valid ID.
 
-**Call shape [`nc_inq_unlimdim`](../document.lm2#L70801):**
+**Call shape [`nc_inq_unlimdim`](../document.lm2#L77830):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
@@ -10143,6 +10671,8 @@ Source: [ddim.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ncid` | `int` | NetCDF file and group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), etc. |
 | `nunlimdimsp` | `@int` | A pointer to an int which will get the number of visible unlimited dimensions. Ignored if NULL. |
 | `unlimdimidsp` | `@int` | A pointer to an already allocated array of int which will get the ids of all visible unlimited dimensions. Ignored if NULL. To allocate the correct length for this array, call nc_inq_unlimdims with a NULL for this parameter and use the nunlimdimsp parameter to get the number of visible unlimited dimensions. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_unlimdims ( int ncid , int * nunlimdimsp , int * unlimdimidsp )
@@ -10203,7 +10733,7 @@ nc_open).
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_inq_unlimdims`](../document.lm2#L70903):**
+**Call shape [`nc_inq_unlimdims`](../document.lm2#L77932):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlimdimidsp)
@@ -10222,8 +10752,10 @@ Source: [dvarinq.c:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `mode_flag` | `int` | NC_UDF0 or NC_UDF1 |
-| `dispatch_table` | `@@c.NC_Dispatch` | Pointer that gets pointer to dispatch table to use for this user format, or NULL if this user-defined format is not defined. Ignored if NULL. |
+| `dispatch_table` | `@@NC_Dispatch` | Pointer that gets pointer to dispatch table to use for this user format, or NULL if this user-defined format is not defined. Ignored if NULL. |
 | `magic_number` | `@char` | Pointer that gets magic number used to identify file, if one has been set. Magic number will be of max size NC_MAX_MAGIC_NUMBER_LEN. Ignored if NULL. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_user_format ( int mode_flag , NC_Dispatch * * dispatch_table , char * magic_number )
@@ -10234,7 +10766,7 @@ Inquire about user-defined format.
 **Result:** ::NC_NOERR No error.
 ::NC_EINVAL Invalid input.
 
-**Call shape [`nc_inq_user_format`](../document.lm2#L71034):**
+**Call shape [`nc_inq_user_format`](../document.lm2#L78063):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table input_magic_number)
@@ -10253,12 +10785,14 @@ Source: [dfile.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | The typeid |
+| `xtype` | `nc_type` | The typeid |
 | `name` | `@char` | The `object_name` will be copied here. \ref ignored_if_null. |
 | `size` | `@size_t` | the (in-memory) size of the type in bytes will be copied here. VLEN type size is the size of nc_vlen_t. String size is returned as the size of a character pointer. The size may be used to malloc space for the data, no matter what the type. `ignored_if_null`. |
-| `base_nc_typep` | `@c.nc_type` | The base type will be copied here for enum and VLEN types. `ignored_if_null`. |
+| `base_nc_typep` | `@nc_type` | The base type will be copied here for enum and VLEN types. `ignored_if_null`. |
 | `nfieldsp` | `@size_t` | The number of fields will be copied here for enum and compound types. `ignored_if_null`. |
 | `classp` | `@int` | Return the class of the user defined type, ::NC_VLEN, ::NC_OPAQUE, ::NC_ENUM, or ::NC_COMPOUND. `ignored_if_null`. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_user_type ( int ncid , nc_type xtype , char * name , size_t * size , nc_type * base_nc_typep , size_t * nfieldsp , int * classp )
@@ -10272,7 +10806,7 @@ Find out about a user defined type.
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_user_type`](../document.lm2#L65784):**
+**Call shape [`nc_inq_user_type`](../document.lm2#L77578):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_size input_base_nc_typep input_nfieldsp input_classp)
@@ -10293,10 +10827,12 @@ Source: [dtype.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `varid` | `int` | Variable ID |
 | `name` | `@char` | Returned `object_name` of variable. \ref ignored_if_null. |
-| `xtypep` | `@c.nc_type` | Pointer where typeid will be stored. `ignored_if_null`. |
+| `xtypep` | `@nc_type` | Pointer where typeid will be stored. `ignored_if_null`. |
 | `ndimsp` | `@int` | Pointer where number of dimensions will be stored. `ignored_if_null`. |
 | `dimidsp` | `@int` | Pointer where array of dimension IDs will be stored. `ignored_if_null`. |
 | `nattsp` | `@int` | Pointer where number of attributes will be stored. `ignored_if_null`. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_var ( int ncid , int varid , char * name , nc_type * xtypep , int * ndimsp , int * dimidsp , int * nattsp )
@@ -10336,7 +10872,7 @@ rh in an existing netCDF dataset named foo.nc:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_inq_var`](../document.lm2#L69950):**
+**Call shape [`nc_inq_var`](../document.lm2#L76005):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
@@ -10357,10 +10893,12 @@ Source: [dvarinq.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `ncid` | `int` | File ID. |
 | `varid` | `int` | Variable ID. |
 | `hasfilterp` | `@int` | Pointer that gets a 0 if blosc is not in use for this var, and a 1 if it is. Ignored if NULL. |
-| `subcompressorp` | `@unsigned` | Pointer that gets the subcompressor, if blosc is in use. Ignored if NULL. |
-| `levelp` | `@unsigned` | Pointer that gets the level setting, if blosc is in use. Ignored if NULL. |
-| `blocksizep` | `@unsigned` | Pointer that gets the block size, if blosc is in use. Ignored if NULL. |
-| `addshufflep` | `@unsigned` | Pointer that gets non-zero value if shuffle is in use, if blosc is in use. Ignored if NULL. |
+| `subcompressorp` | `@uint` | Pointer that gets the subcompressor, if blosc is in use. Ignored if NULL. |
+| `levelp` | `@uint` | Pointer that gets the level setting, if blosc is in use. Ignored if NULL. |
+| `blocksizep` | `@uint` | Pointer that gets the block size, if blosc is in use. Ignored if NULL. |
+| `addshufflep` | `@uint` | Pointer that gets non-zero value if shuffle is in use, if blosc is in use. Ignored if NULL. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_var_blosc ( int ncid , int varid , int * hasfilterp , unsigned * subcompressorp , unsigned * levelp , unsigned * blocksizep , unsigned * addshufflep )
@@ -10372,7 +10910,7 @@ Learn whether Blosc compression is on for a variable, and, if so, the settings.
 
 since: 4.9.0
 
-**Call shape [`nc_inq_var_blosc`](../document.lm2#L70322):**
+**Call shape [`nc_inq_var_blosc`](../document.lm2#L76380):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
@@ -10395,6 +10933,8 @@ Source: [dfilter.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `hasfilterp` | `@int` | Pointer that gets a 0 if bzip2 is not in use for this var, and a 1 if it is. Ignored if NULL. |
 | `levelp` | `@int` | Pointer that gets the level setting (from 1 to 9), if bzip2 is in use. Ignored if NULL. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_bzip2 ( int ncid , int varid , int * hasfilterp , int * levelp )
 ```
@@ -10405,7 +10945,7 @@ Learn whether bzip2 compression is on for a variable, and, if so, the level sett
 
 since: 4.9.0
 
-**Call shape [`nc_inq_var_bzip2`](../document.lm2#L70196):**
+**Call shape [`nc_inq_var_bzip2`](../document.lm2#L76254):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
@@ -10427,6 +10967,8 @@ Source: [dfilter.c:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `varid` | `int` | Variable ID |
 | `storagep` | `@int` | Address of returned storage property, returned as ::NC_CONTIGUOUS if this variable uses contiguous storage, ::NC_CHUNKED if it uses chunked storage, or ::NC_COMPACT for compact storage. `ignored_if_null`. |
 | `chunksizesp` | `@size_t` | The chunksizes will be copied here. \ref ignored_if_null. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_var_chunking ( int ncid , int varid , int * storagep , size_t * chunksizesp )
@@ -10479,7 +11021,7 @@ nc_inq_var_chunking_example Example
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_inq_var_chunking`](../document.lm2#L70296):**
+**Call shape [`nc_inq_var_chunking`](../document.lm2#L76354):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
@@ -10503,6 +11045,8 @@ Source: [dvarinq.c:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `deflatep` | `@int` | If this pointer is non-NULL, the nc_inq_var_deflate function will write a 1 if the deflate filter is turned on for this variable, and a 0 otherwise. `ignored_if_null`. |
 | `deflate_levelp` | `@int` | If the deflate filter is in use for this variable, the deflate_level will be written here. If deflate is not in use, and deflate_levelp is provided, it will get a zero. (This behavior is expected by the Fortran APIs). `ignored_if_null`. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_deflate ( int ncid , int varid , int * shufflep , int * deflatep , int * deflate_levelp )
 ```
@@ -10513,7 +11057,7 @@ Find out compression settings of a var.
 ::NC_EBADID Bad ncid.
 ::NC_ENOTVAR Invalid variable ID.
 
-**Call shape [`nc_inq_var_deflate`](../document.lm2#L70274):**
+**Call shape [`nc_inq_var_deflate`](../document.lm2#L76332):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep input_deflatep input_deflate_levelp)
@@ -10535,6 +11079,8 @@ Source: [dvarinq.c:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `varid` | `int` | Variable ID |
 | `endianp` | `@int` | Storage which will get ::NC_ENDIAN_LITTLE if this variable is stored in little-endian format, ::NC_ENDIAN_BIG if it is stored in big-endian format, and ::NC_ENDIAN_NATIVE if the endianness is not set, and the variable is not created yet. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_endian ( int ncid , int varid , int * endianp )
 ```
@@ -10546,7 +11092,7 @@ Learn about the endianness of a variable.
 ::NC_EBADID Bad ncid.
 ::NC_ENOTVAR Invalid variable ID.
 
-**Call shape [`nc_inq_var_endian`](../document.lm2#L70077):**
+**Call shape [`nc_inq_var_endian`](../document.lm2#L76134):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
@@ -10569,6 +11115,8 @@ Source: [dvarinq.c:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `no_fill` | `@int` | Pointer to an integer which will get a 1 if no_fill mode is set for this variable. `ignored_if_null`. |
 | `fill_valuep` | `@` | A pointer which will get the fill value for this variable. `ignored_if_null`. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_fill ( int ncid , int varid , int * no_fill , void * fill_valuep )
 ```
@@ -10579,7 +11127,7 @@ Inq fill value setting for a var.
 ::NC_EBADID Bad ncid.
 ::NC_ENOTVAR Invalid variable ID.
 
-**Call shape [`nc_inq_var_fill`](../document.lm2#L70160):**
+**Call shape [`nc_inq_var_fill`](../document.lm2#L76218):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill input_fill_valuep)
@@ -10599,9 +11147,11 @@ Source: [dvarinq.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `varid` | `int` | Variable ID |
-| `idp` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | Storage which will get the filter id; a return value of zero means variable has no filters. |
+| `idp` | `@uint` | Storage which will get the filter id; a return value of zero means variable has no filters. |
 | `nparams` | `@size_t` | Storage which will get the number of parameters to the filter |
-| `params` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | Storage which will get associated parameters (call allocates and frees).  This is redundant over the multi-filter API, so it can be implemented in terms of those functions. |
+| `params` | `@uint` | Storage which will get associated parameters (call allocates and frees).  This is redundant over the multi-filter API, so it can be implemented in terms of those functions. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_var_filter ( int ncid , int varid , unsigned int * idp , size_t * nparams , unsigned int * params )
@@ -10617,7 +11167,7 @@ Assumes HDF5 format using unsigned int.
 ::NC_EBADID Bad ncid.
 ::NC_ENOTVAR Invalid variable ID.
 
-**Call shape [`nc_inq_var_filter`](../document.lm2#L69577):**
+**Call shape [`nc_inq_var_filter`](../document.lm2#L76651):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
@@ -10638,7 +11188,9 @@ Source: [dfilter.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `varid` | `int` | Variable ID |
 | `nfilters` | `@size_t` | Pointer that gets the number of filters; may be zero. |
-| `filterids` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | return the filter ids (caller allocates) |
+| `filterids` | `@uint` | return the filter ids (caller allocates) |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , unsigned int * filterids )
@@ -10655,7 +11207,7 @@ Assumes HDF5 format using unsigned ints.
 ::NC_ENOTVAR Invalid variable ID.
 ::NC_EINVAL Invalid arguments
 
-**Call shape [`nc_inq_var_filter_ids`](../document.lm2#L70408):**
+**Call shape [`nc_inq_var_filter_ids`](../document.lm2#L76589):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
@@ -10675,9 +11227,11 @@ Source: [dfilter.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `varid` | `int` | Variable ID |
-| `id` | `unsigned` | The filter id of interest |
+| `id` | `uint` | The filter id of interest |
 | `nparams` | `@size_t` | (Out) Storage which will get the number of parameters to the filter |
-| `params` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | (Out) Storage which will get associated parameters. Note: the caller must allocate and free. |
+| `params` | `@uint` | (Out) Storage which will get associated parameters. Note: the caller must allocate and free. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_var_filter_info ( int ncid , int varid , unsigned int id , size_t * nparams , unsigned int * params )
@@ -10695,7 +11249,7 @@ Assumes HDF5 format using unsigned ints.
 ::NC_ENOTVAR Invalid variable ID.
 ::NC_ENOFILTER Specified filter not defined for this variable.
 
-**Call shape [`nc_inq_var_filter_info`](../document.lm2#L70542):**
+**Call shape [`nc_inq_var_filter_info`](../document.lm2#L76770):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
@@ -10717,6 +11271,8 @@ Source: [dfilter.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `varid` | `int` | Variable ID |
 | `fletcher32p` | `@int` | Will be set to ::NC_FLETCHER32 if the fletcher32 checksum filter is turned on for this variable, and ::NC_NOCHECKSUM if it is not. `ignored_if_null`. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_fletcher32 ( int ncid , int varid , int * fletcher32p )
 ```
@@ -10728,7 +11284,7 @@ Inquire about fletcher32 checksum for a var.
 ::NC_ENOTNC4 Not a netCDF-4 file.
 ::NC_ENOTVAR Invalid variable ID.
 
-**Call shape [`nc_inq_var_fletcher32`](../document.lm2#L70095):**
+**Call shape [`nc_inq_var_fletcher32`](../document.lm2#L76152):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletcher32p)
@@ -10751,6 +11307,8 @@ Source: [dvarinq.c:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `quantize_modep` | `@int` | Pointer that gets a 0 if quantization is not in use for this var, and a 1 if it is. Ignored if NULL. |
 | `nsdp` | `@int` | Pointer that gets the NSD setting (from 1 to 15), if quantization is in use. Ignored if NULL. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_quantize ( int ncid , int varid , int * quantize_modep , int * nsdp )
 ```
@@ -10761,7 +11319,7 @@ Find out quantization settings of a var.
 
 since: 4.9.0
 
-**Call shape [`nc_inq_var_quantize`](../document.lm2#L70249):**
+**Call shape [`nc_inq_var_quantize`](../document.lm2#L76307):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
@@ -10784,6 +11342,8 @@ Source: [dvarinq.c:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `options_maskp` | `@int` | The szip options mask will be copied to this pointer. Note that the HDF5 layer adds to the options_mask, so this value may be different from the value used when setting szip compression, however the bit set when setting szip compression will still be set in the options_maskp and can be checked for. If zero is returned, szip is not in use for this variable.`ignored_if_null`. |
 | `pixels_per_blockp` | `@int` | The szip pixels per block will be copied here. The HDF5 layer may change this value, so this may not match the value passed in when setting szip compression. If zero is returned, szip is not in use for this variable. `ignored_if_null`. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_szip ( int ncid , int varid , int * options_maskp , int * pixels_per_blockp )
 ```
@@ -10795,7 +11355,7 @@ Find out szip settings of a var.
 ::NC_ENOTVAR Invalid variable ID.
 ::NC_EFILTER Filter error.
 
-**Call shape [`nc_inq_var_szip`](../document.lm2#L70231):**
+**Call shape [`nc_inq_var_szip`](../document.lm2#L76289):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_maskp input_pixels_per_blockp)
@@ -10818,6 +11378,8 @@ Source: [dvarinq.c:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `hasfilterp` | `@int` | Pointer that gets a 0 if Zstandard is not in use for this var, and a 1 if it is. Ignored if NULL. |
 | `levelp` | `@int` | Pointer that gets the level setting (from -131072 to 22), if Zstandard is in use. Ignored if NULL. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_zstandard ( int ncid , int varid , int * hasfilterp , int * levelp )
 ```
@@ -10828,7 +11390,7 @@ Learn whether Zstandard compression is on for a variable, and, if so, the level 
 
 since: 4.9.0
 
-**Call shape [`nc_inq_var_zstandard`](../document.lm2#L70208):**
+**Call shape [`nc_inq_var_zstandard`](../document.lm2#L76266):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
@@ -10850,6 +11412,8 @@ Source: [dfilter.c:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `varid` | `int` | Variable ID |
 | `dimidsp` | `@int` | Pointer where array of dimension IDs will be stored. `ignored_if_null`. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_vardimid ( int ncid , int varid , int * dimidsp )
 ```
@@ -10860,7 +11424,7 @@ Learn the dimension IDs associated with a variable.
 ::NC_EBADID Bad ncid.
 ::NC_ENOTVAR Invalid variable ID.
 
-**Call shape [`nc_inq_vardimid`](../document.lm2#L70058):**
+**Call shape [`nc_inq_vardimid`](../document.lm2#L76115):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_vardimid(input_ncid input_varid input_dimidsp)
@@ -10879,8 +11443,10 @@ Source: [dvarinq.c:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Name of the variable. |
+| `name` | `const_char_ptr` | Name of the variable. |
 | `varidp` | `@int` | Pointer to location for returned variable ID.  \ref ignored_if_null. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_varid ( int ncid , const char * name , int * varidp )
@@ -10911,7 +11477,7 @@ named rh in an existing netCDF dataset named foo.nc:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_inq_varid`](../document.lm2#L64987):**
+**Call shape [`nc_inq_varid`](../document.lm2#L71584):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
@@ -10933,6 +11499,8 @@ Source: [dvarinq.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `nvars` | `@int` | [out] Pointer to memory to hold the number of variables in the group in question. |
 | `varids` | `@int` | [out] Pointer to memory to hold the variable ids contained by the group in question. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_varids ( int ncid , int * nvars , int * varids )
 ```
@@ -10942,7 +11510,7 @@ Get a list of ids for all the variables in a group.
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
 
-**Call shape [`nc_inq_varids`](../document.lm2#L70918):**
+**Call shape [`nc_inq_varids`](../document.lm2#L77947):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_varids(input_ncid input_nvars input_varids)
@@ -10964,6 +11532,8 @@ Source: [dgroup.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `varid` | `int` | Variable ID |
 | `name` | `@char` | Returned variable name. The caller must allocate space for the returned name. The maximum length is ::NC_MAX_NAME. Ignored if NULL. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_varname ( int ncid , int varid , char * name )
 ```
@@ -10972,7 +11542,7 @@ EXTERNL int nc_inq_varname ( int ncid , int varid , char * name )
 ::NC_EBADID Bad ncid.
 ::NC_ENOTVAR Invalid variable ID.
 
-**Call shape [`nc_inq_varname`](../document.lm2#L69908):**
+**Call shape [`nc_inq_varname`](../document.lm2#L75963):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
@@ -10994,6 +11564,8 @@ Source: [dvarinq.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `varid` | `int` | Variable ID |
 | `nattsp` | `@int` | Pointer where number of attributes will be stored. `ignored_if_null`. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_varnatts ( int ncid , int varid , int * nattsp )
 ```
@@ -11004,7 +11576,7 @@ Learn how many attributes are associated with a variable.
 ::NC_EBADID Bad ncid.
 ::NC_ENOTVAR Invalid variable ID.
 
-**Call shape [`nc_inq_varnatts`](../document.lm2#L70124):**
+**Call shape [`nc_inq_varnatts`](../document.lm2#L76182):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
@@ -11026,6 +11598,8 @@ Source: [dvarinq.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `varid` | `int` | Variable ID |
 | `ndimsp` | `@int` | Pointer where number of dimensions will be stored. `ignored_if_null`. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_inq_varndims ( int ncid , int varid , int * ndimsp )
 ```
@@ -11036,7 +11610,7 @@ Learn how many dimensions are associated with a variable.
 ::NC_EBADID Bad ncid.
 ::NC_ENOTVAR Invalid variable ID.
 
-**Call shape [`nc_inq_varndims`](../document.lm2#L70140):**
+**Call shape [`nc_inq_varndims`](../document.lm2#L76198):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
@@ -11056,7 +11630,9 @@ Source: [dvarinq.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `varid` | `int` | Variable ID |
-| `xtypep` | `@c.nc_type` | Pointer where typeid will be stored. `ignored_if_null`. |
+| `xtypep` | `@nc_type` | Pointer where typeid will be stored. `ignored_if_null`. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_vartype ( int ncid , int varid , nc_type * xtypep )
@@ -11068,7 +11644,7 @@ Learn the type of a variable.
 ::NC_EBADID Bad ncid.
 ::NC_ENOTVAR Invalid variable ID.
 
-**Call shape [`nc_inq_vartype`](../document.lm2#L69845):**
+**Call shape [`nc_inq_vartype`](../document.lm2#L76427):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
@@ -11087,10 +11663,12 @@ Source: [dvarinq.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | The type of the VLEN to inquire about. |
+| `xtype` | `nc_type` | The type of the VLEN to inquire about. |
 | `name` | `@char` | `object_name` of the type. `ignored_if_null`. |
 | `datum_sizep` | `@size_t` | A pointer to a size_t, this will get the size of one element of this vlen. `ignored_if_null`. |
-| `base_nc_typep` | `@c.nc_type` | Pointer to get the base type of the VLEN. \ref ignored_if_null. |
+| `base_nc_typep` | `@nc_type` | Pointer to get the base type of the VLEN. \ref ignored_if_null. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_inq_vlen ( int ncid , nc_type xtype , char * name , size_t * datum_sizep , nc_type * base_nc_typep )
@@ -11104,7 +11682,7 @@ Find out about a vlen.
 ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-**Call shape [`nc_inq_vlen`](../document.lm2#L65712):**
+**Call shape [`nc_inq_vlen`](../document.lm2#L77506):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum_sizep input_base_nc_typep)
@@ -11123,12 +11701,14 @@ Source: [dvlen.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | The `object_name` of the new field. |
+| `xtype` | `nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
+| `name` | `const_char_ptr` | The `object_name` of the new field. |
 | `offset` | `size_t` | Offset in byte from the beginning of the compound type for this field. |
-| `field_typeid` | `c.nc_type` | The type of the field to be inserted. |
+| `field_typeid` | `nc_type` | The type of the field to be inserted. |
 | `ndims` | `int` | Number of dimensions in array. |
-| `dim_sizes` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | Array of dimension sizes. |
+| `dim_sizes` | `const_int_ptr` | Array of dimension sizes. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_insert_array_compound ( int ncid , nc_type xtype , const char * name , size_t offset , nc_type field_typeid , int ndims , const int * dim_sizes )
@@ -11148,7 +11728,7 @@ Insert a named array into a compound type.
 ::NC_EPERM Attempt to write to a read-only file.
 ::NC_ENOTINDEFINE Not in define mode.
 
-**Call shape [`nc_insert_array_compound`](../document.lm2#L65272):**
+**Call shape [`nc_insert_array_compound`](../document.lm2#L77066):**
 
 ```lm2
 document\netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_name input_offset input_field_typeid input_ndims input_dim_sizes)
@@ -11167,10 +11747,12 @@ Source: [dcompound.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | The `object_name` of the new field. |
+| `xtype` | `nc_type` | The typeid for this compound type, as returned by nc_def_compound(), or nc_inq_var(). |
+| `name` | `const_char_ptr` | The `object_name` of the new field. |
 | `offset` | `size_t` | Offset in byte from the beginning of the compound type for this field. |
-| `field_typeid` | `c.nc_type` | The type of the field to be inserted. |
+| `field_typeid` | `nc_type` | The type of the field to be inserted. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_insert_compound ( int ncid , nc_type xtype , const char * name , size_t offset , nc_type field_typeid )
@@ -11189,7 +11771,7 @@ Insert a named field into a compound type.
 ::NC_EPERM Attempt to write to a read-only file.
 ::NC_ENOTINDEFINE Not in define mode.
 
-**Call shape [`nc_insert_compound`](../document.lm2#L65184):**
+**Call shape [`nc_insert_compound`](../document.lm2#L77017):**
 
 ```lm2
 document\netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name input_offset input_field_typeid)
@@ -11208,9 +11790,11 @@ Source: [dcompound.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Typeid of the enum type. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | The identifier (`object_name`) of the new member. |
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | The value that is to be associated with this member. |
+| `xtype` | `nc_type` | Typeid of the enum type. |
+| `name` | `const_char_ptr` | The identifier (`object_name`) of the new member. |
+| `value` | `const_void_ptr` | The value that is to be associated with this member. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_insert_enum ( int ncid , nc_type xtype , const char * name , const void * value )
@@ -11229,7 +11813,7 @@ Insert a named value into an enum type. The value must fit within the size of th
 ::NC_EPERM Attempt to write to a read-only file.
 ::NC_ENOTINDEFINE Not in define mode.
 
-**Call shape [`nc_insert_enum`](../document.lm2#L65223):**
+**Call shape [`nc_insert_enum`](../document.lm2#L76900):**
 
 ```lm2
 document\netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_value)
@@ -11247,9 +11831,11 @@ Source: [denum.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | File name for netCDF dataset to be opened. When the dataset is located on some remote server, then the path may be an OPeNDAP URL rather than a file path. |
+| `path` | `const_char_ptr` | File name for netCDF dataset to be opened. When the dataset is located on some remote server, then the path may be an OPeNDAP URL rather than a file path. |
 | `mode` | `int` | The open mode flag may include NC_WRITE (for read/write access) and NC_SHARE (see below) and NC_DISKLESS (see below). |
 | `ncidp` | `@int` | Pointer to location where returned netCDF ID is to be stored.  <h2>Open Mode</h2>  A zero value (or ::NC_NOWRITE) specifies the default behavior: open the dataset with read-only access, buffering and caching accesses for efficiency.  Otherwise, the open mode is ::NC_WRITE, ::NC_SHARE, or ::NC_WRITE\|::NC_SHARE. Setting the ::NC_WRITE flag opens the dataset with read-write access. ("Writing" means any kind of change to the dataset, including appending or changing data, adding or renaming dimensions, variables, and attributes, or deleting attributes.)  The NC_SHARE flag is only used for netCDF classic files. It is appropriate when one process may be writing the dataset and one or more other processes reading the dataset concurrently; it means that dataset accesses are not buffered and caching is limited. Since the buffering scheme is optimized for sequential access, programs that do not access data sequentially may see some performance improvement by setting the NC_SHARE flag.  This procedure may also be invoked with the NC_DISKLESS flag set in the omode argument if the file to be opened is a classic format file.  For nc_open(), this flag applies only to files in classic format.  If the file is of type NC_NETCDF4, then the NC_DISKLESS flag will be ignored.  If NC_DISKLESS is specified, then the whole file is read completely into memory. In effect this creates an in-memory cache of the file. If the omode flag also specifies NC_PERSIST, then the in-memory cache will be re-written to the disk file when nc_close() is called.  For some kinds of manipulations, having the in-memory cache can speed up file processing. But in simple cases, non-cached processing may actually be faster than using cached processing.  You will need to experiment to determine if the in-memory caching is worthwhile for your application.  Normally, NC_DISKLESS allocates space in the heap for storing the in-memory file. If, however, the ./configure flags --enable-mmap is used, and the additional omode flag NC_MMAP is specified, then the file will be opened using the operating system MMAP facility.  This flag only applies to files in classic format. Extended format (netcdf-4) files will ignore the NC_MMAP flag.  In most cases, using MMAP provides no advantage for just NC_DISKLESS. The one case where using MMAP is an advantage is when a file is to be opened and only a small portion of its data is to be read and/or written.  In this scenario, MMAP will cause only the accessed data to be retrieved from disk. Without MMAP, NC_DISKLESS will read the whole file into memory on nc_open. Thus, MMAP will provide some performance improvement in this case.  It is not necessary to pass any information about the format of the file being opened. The file type will be detected automatically by the netCDF library.  If a the path is a DAP URL, then the open mode is read-only. Setting NC_WRITE will be ignored.  As of version 4.3.1.2, multiple calls to nc_open with the same path will return the same ncid value. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_open ( const char * path , int mode , int * ncidp )
@@ -11299,7 +11885,7 @@ if (status != NC_NOERR) handle_error(status);
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_open`](../document.lm2#L64354):**
+**Call shape [`nc_open`](../document.lm2#L71021):**
 
 ```lm2
 document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
@@ -11317,11 +11903,13 @@ Source: [dfile.c:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Must be non-null, but otherwise only used to set the dataset name. |
+| `path` | `const_char_ptr` | Must be non-null, but otherwise only used to set the dataset name. |
 | `mode` | `int` | the open mode flags; Note that this procedure uses a limited set of flags because it forcibly sets NC_INMEMORY. |
 | `size` | `size_t` | The length of the block of memory being passed. |
 | `memory` | `@` | Pointer to the block of memory containing the contents of a netcdf file. |
 | `ncidp` | `@int` | Pointer to location where returned netCDF ID is to be stored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_open_mem ( const char * path , int mode , size_t size , void * memory , int * ncidp )
@@ -11363,7 +11951,7 @@ example in that it assumes the contents of foo.nc have been read into memory.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_open_mem`](../document.lm2#L64492):**
+**Call shape [`nc_open_mem`](../document.lm2#L71124):**
 
 ```lm2
 document\netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory input_ncidp)
@@ -11381,10 +11969,12 @@ Source: [dfile.c:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Must be non-null, but otherwise only used to set the dataset name. |
+| `path` | `const_char_ptr` | Must be non-null, but otherwise only used to set the dataset name. |
 | `mode` | `int` | the open mode flags; Note that this procedure uses a limited set of flags because it forcibly sets NC_INMEMORY. |
-| `info` | `@c.NC_memio` | controlling parameters |
+| `info` | `@NC_memio` | controlling parameters |
 | `ncidp` | `@int` | Pointer to location where returned netCDF ID is to be stored. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_open_memio ( const char * path , int mode , NC_memio * info , int * ncidp )
@@ -11426,7 +12016,7 @@ example in that it uses a parameter block.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_open_memio`](../document.lm2#L64254):**
+**Call shape [`nc_open_memio`](../document.lm2#L70921):**
 
 ```lm2
 document\netcdf\netcdf\nc_open_memio(input_path input_mode input_info input_ncidp)
@@ -11444,11 +12034,13 @@ Source: [dfile.c:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | File name for netCDF dataset to be opened. |
+| `path` | `const_char_ptr` | File name for netCDF dataset to be opened. |
 | `mode` | `int` | The open mode flag may be NC_WRITE (for read/write access) or NC_NOWRITE (for read-only access). |
-| `comm` | `c.MPI_Comm` | the MPI communicator specifying the processes participating the parallel I/O to this file. |
-| `info` | `c.MPI_Info` | MPI info object containing I/O hints or MPI_INFO_NULL. |
+| `comm` | `MPI_Comm` | the MPI communicator specifying the processes participating the parallel I/O to this file. |
+| `info` | `MPI_Info` | MPI info object containing I/O hints or MPI_INFO_NULL. |
 | `ncidp` | `@int` | Pointer to location where returned netCDF ID is to be stored.  nc_open_par() returns the value NC_NOERR if no errors occurred. Otherwise, the returned status indicates an error. Possible causes of errors include: |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_open_par ( const char * path , int mode , MPI_Comm comm , MPI_Info info , int * ncidp )
@@ -11512,7 +12104,7 @@ errors, it simply stops their display to the user through stderr.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_open_par`](../document.lm2#L64162):**
+**Call shape [`nc_open_par`](../document.lm2#L70829):**
 
 ```lm2
 document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
@@ -11530,11 +12122,13 @@ Source: [dparallel.c:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | File name for netCDF dataset to be opened. |
+| `path` | `const_char_ptr` | File name for netCDF dataset to be opened. |
 | `mode` | `int` | The open mode flag may be NC_WRITE (for read/write access) or NC_NOWRITE (for read-only access). |
 | `comm` | `int` | the MPI communicator specifying the processes participating the parallel I/O to this file. |
 | `info` | `int` | MPI info object containing I/O hints or MPI_INFO_NULL. |
 | `ncidp` | `@int` | Pointer to location where returned netCDF ID is to be stored.  nc_open_par() returns the value NC_NOERR if no errors occurred. Otherwise, the returned status indicates an error. Possible causes of errors include: |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_open_par_fortran ( const char * path , int mode , int comm , int info , int * ncidp )
@@ -11550,7 +12144,7 @@ This is the same as nc_open_par(), but accepts the MPI comm/info as integers.
 ::NC_EDIMMETA Error in netCDF-4 dimension metadata. (NetCDF-4
 files only.)
 
-**Call shape [`nc_open_par_fortran`](../document.lm2#L64232):**
+**Call shape [`nc_open_par_fortran`](../document.lm2#L70879):**
 
 ```lm2
 document\netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm input_info input_ncidp)
@@ -11568,7 +12162,9 @@ Source: [dparallel.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dirs` | `@c.NCPluginList` | pointer to an NCPluginList object |
+| `dirs` | `@NCPluginList` | pointer to an NCPluginList object |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_plugin_path_get ( NCPluginList * dirs )
@@ -11578,7 +12174,7 @@ Return the current sequence of directories in the internal global plugin path li
 
 **Result:** NC_NOERR | NC_EXXX
 
-**Call shape [`nc_plugin_path_get`](../document.lm2#L71583):**
+**Call shape [`nc_plugin_path_get`](../document.lm2#L78713):**
 
 ```lm2
 document\netcdf\netcdf\nc_plugin_path_get(input_dirs)
@@ -11598,6 +12194,8 @@ Source: [netcdf_filter.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f
 |---|---|---|
 | `ndirsp` | `@size_t` | length is returned here |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_plugin_path_ndirs ( size_t * ndirsp )
 ```
@@ -11606,7 +12204,7 @@ Return the length of the current sequence of directories in the internal global 
 
 **Result:** NC_NOERR | NC_EXXX
 
-**Call shape [`nc_plugin_path_ndirs`](../document.lm2#L71688):**
+**Call shape [`nc_plugin_path_ndirs`](../document.lm2#L78818):**
 
 ```lm2
 document\netcdf\netcdf\nc_plugin_path_ndirs(input_ndirsp)
@@ -11624,7 +12222,9 @@ Source: [netcdf_filter.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dirs` | `@c.NCPluginList` | pointer to an NCPluginList object containing the number and vector of directory paths |
+| `dirs` | `@NCPluginList` | pointer to an NCPluginList object containing the number and vector of directory paths |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_plugin_path_set ( NCPluginList * dirs )
@@ -11640,7 +12240,7 @@ Using a dirs->ndirs argument of 0 will clear the set of plugin dirs.
 
 **Result:** NC_NOERR | NC_EXXX
 
-**Call shape [`nc_plugin_path_set`](../document.lm2#L71590):**
+**Call shape [`nc_plugin_path_set`](../document.lm2#L78720):**
 
 ```lm2
 document\netcdf\netcdf\nc_plugin_path_set(input_dirs)
@@ -11660,10 +12260,12 @@ Source: [dplugins.c:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
-| `xtype` | `c.nc_type` | The type of attribute to write. Data will be converted to this type. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
+| `xtype` | `nc_type` | The type of attribute to write. Data will be converted to this type. |
 | `len` | `size_t` | Number of values provided for the attribute. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Pointer to one or more values. |
+| `op` | `const_void_ptr` | Pointer to one or more values. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_att ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const void * op )
@@ -11717,7 +12319,7 @@ existing netCDF dataset named foo.nc:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_put_att`](../document.lm2#L66250):**
+**Call shape [`nc_put_att`](../document.lm2#L72172):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11737,10 +12339,12 @@ Source: [dattput.c:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
-| `xtype` | `c.nc_type` | The type of attribute to write. Data will be converted to this type. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
+| `xtype` | `nc_type` | The type of attribute to write. Data will be converted to this type. |
 | `len` | `size_t` | Number of values provided for the attribute. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_double_011f4caa1d` | Pointer to one or more values. |
+| `op` | `const_double_ptr` | Pointer to one or more values. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_att_double ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const double * op )
@@ -11753,7 +12357,7 @@ EXTERNL int nc_put_att_double ( int ncid , int varid , const char * name , nc_ty
 ::NC_ENOMEM Out of memory
 ::NC_ELATEFILL Too late to set fill value.
 
-**Call shape [`nc_put_att_double`](../document.lm2#L65937):**
+**Call shape [`nc_put_att_double`](../document.lm2#L71904):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11773,10 +12377,12 @@ Source: [dattput.c:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
-| `xtype` | `c.nc_type` | The type of attribute to write. Data will be converted to this type. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
+| `xtype` | `nc_type` | The type of attribute to write. Data will be converted to this type. |
 | `len` | `size_t` | Number of values provided for the attribute. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_float_3b54b1c449` | Pointer to one or more values. |
+| `op` | `const_float_ptr` | Pointer to one or more values. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_att_float ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const float * op )
@@ -11789,7 +12395,7 @@ EXTERNL int nc_put_att_float ( int ncid , int varid , const char * name , nc_typ
 ::NC_ENOMEM Out of memory
 ::NC_ELATEFILL Too late to set fill value.
 
-**Call shape [`nc_put_att_float`](../document.lm2#L66010):**
+**Call shape [`nc_put_att_float`](../document.lm2#L71927):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11809,10 +12415,12 @@ Source: [dattput.c:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
-| `xtype` | `c.nc_type` | The type of attribute to write. Data will be converted to this type. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
+| `xtype` | `nc_type` | The type of attribute to write. Data will be converted to this type. |
 | `len` | `size_t` | Number of values provided for the attribute. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | Pointer to one or more values. |
+| `op` | `const_int_ptr` | Pointer to one or more values. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_att_int ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const int * op )
@@ -11825,7 +12433,7 @@ EXTERNL int nc_put_att_int ( int ncid , int varid , const char * name , nc_type 
 ::NC_ENOMEM Out of memory
 ::NC_ELATEFILL Too late to set fill value.
 
-**Call shape [`nc_put_att_int`](../document.lm2#L66273):**
+**Call shape [`nc_put_att_int`](../document.lm2#L71950):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11845,10 +12453,12 @@ Source: [dattput.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
-| `xtype` | `c.nc_type` | The type of attribute to write. Data will be converted to this type. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
+| `xtype` | `nc_type` | The type of attribute to write. Data will be converted to this type. |
 | `len` | `size_t` | Number of values provided for the attribute. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | Pointer to one or more values. |
+| `op` | `const_long_ptr` | Pointer to one or more values. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_att_long ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const long * op )
@@ -11861,7 +12471,7 @@ EXTERNL int nc_put_att_long ( int ncid , int varid , const char * name , nc_type
 ::NC_ENOMEM Out of memory
 ::NC_ELATEFILL Too late to set fill value.
 
-**Call shape [`nc_put_att_long`](../document.lm2#L66076):**
+**Call shape [`nc_put_att_long`](../document.lm2#L71973):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11881,10 +12491,12 @@ Source: [dattput.c:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
-| `xtype` | `c.nc_type` | The type of attribute to write. Data will be converted to this type. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
+| `xtype` | `nc_type` | The type of attribute to write. Data will be converted to this type. |
 | `len` | `size_t` | Number of values provided for the attribute. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_long_b4dfb5a45e` | Pointer to one or more values. |
+| `op` | `const_longlong_ptr` | Pointer to one or more values. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_att_longlong ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const long long * op )
@@ -11897,7 +12509,7 @@ EXTERNL int nc_put_att_longlong ( int ncid , int varid , const char * name , nc_
 ::NC_ENOMEM Out of memory
 ::NC_ELATEFILL Too late to set fill value.
 
-**Call shape [`nc_put_att_longlong`](../document.lm2#L66447):**
+**Call shape [`nc_put_att_longlong`](../document.lm2#L71996):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11917,10 +12529,12 @@ Source: [dattput.c:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
-| `xtype` | `c.nc_type` | The type of attribute to write. Data will be converted to this type. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
+| `xtype` | `nc_type` | The type of attribute to write. Data will be converted to this type. |
 | `len` | `size_t` | Number of values provided for the attribute. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_signed_char_489697e86b` | Pointer to one or more values. |
+| `op` | `const_schar_ptr` | Pointer to one or more values. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_att_schar ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const signed char * op )
@@ -11933,7 +12547,7 @@ EXTERNL int nc_put_att_schar ( int ncid , int varid , const char * name , nc_typ
 ::NC_ENOMEM Out of memory
 ::NC_ELATEFILL Too late to set fill value.
 
-**Call shape [`nc_put_att_schar`](../document.lm2#L65987):**
+**Call shape [`nc_put_att_schar`](../document.lm2#L72019):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11953,10 +12567,12 @@ Source: [dattput.c:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
-| `xtype` | `c.nc_type` | The type of attribute to write. Data will be converted to this type. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
+| `xtype` | `nc_type` | The type of attribute to write. Data will be converted to this type. |
 | `len` | `size_t` | Number of values provided for the attribute. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_short_c7d8b7e483` | Pointer to one or more values. |
+| `op` | `const_short_ptr` | Pointer to one or more values. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_att_short ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const short * op )
@@ -11969,7 +12585,7 @@ EXTERNL int nc_put_att_short ( int ncid , int varid , const char * name , nc_typ
 ::NC_ENOMEM Out of memory
 ::NC_ELATEFILL Too late to set fill value.
 
-**Call shape [`nc_put_att_short`](../document.lm2#L66379):**
+**Call shape [`nc_put_att_short`](../document.lm2#L72042):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11989,9 +12605,11 @@ Source: [dattput.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
 | `len` | `size_t` | Number of values provided for the attribute. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_4b16b8ceca` | Pointer to one or more values. |
+| `op` | `const_char_ptr_ptr` | Pointer to one or more values. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_att_string ( int ncid , int varid , const char * name , size_t len , const char * * op )
@@ -12004,7 +12622,7 @@ EXTERNL int nc_put_att_string ( int ncid , int varid , const char * name , size_
 ::NC_ENOMEM Out of memory
 ::NC_ELATEFILL Too late to set fill value.
 
-**Call shape [`nc_put_att_string`](../document.lm2#L66317):**
+**Call shape [`nc_put_att_string`](../document.lm2#L72654):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_string(input_ncid input_varid input_name input_len input_op)
@@ -12024,9 +12642,11 @@ Source: [dattput.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
 | `len` | `size_t` | The length of the text array. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Pointer to the start of the character array. |
+| `op` | `const_char_ptr` | Pointer to the start of the character array. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_att_text ( int ncid , int varid , const char * name , size_t len , const char * op )
@@ -12080,7 +12700,7 @@ existing netCDF dataset named foo.nc:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_put_att_text`](../document.lm2#L66226):**
+**Call shape [`nc_put_att_text`](../document.lm2#L72633):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_text(input_ncid input_varid input_name input_len input_op)
@@ -12100,10 +12720,12 @@ Source: [dattput.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
-| `xtype` | `c.nc_type` | The type of attribute to write. Data will be converted to this type. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
+| `xtype` | `nc_type` | The type of attribute to write. Data will be converted to this type. |
 | `len` | `size_t` | Number of values provided for the attribute. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | Pointer to one or more values. |
+| `op` | `const_uchar_ptr` | Pointer to one or more values. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_att_ubyte ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const unsigned char * op )
@@ -12118,7 +12740,7 @@ Begin Deprecated, same as functions with "_ubyte" replaced by "_uchar"
 ::NC_ENOMEM Out of memory
 ::NC_ELATEFILL Too late to set fill value.
 
-**Call shape [`nc_put_att_ubyte`](../document.lm2#L66191):**
+**Call shape [`nc_put_att_ubyte`](../document.lm2#L72066):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -12138,10 +12760,12 @@ Source: [dattput.c:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
-| `xtype` | `c.nc_type` | The type of attribute to write. Data will be converted to this type. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
+| `xtype` | `nc_type` | The type of attribute to write. Data will be converted to this type. |
 | `len` | `size_t` | Number of values provided for the attribute. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | Pointer to one or more values. |
+| `op` | `const_uchar_ptr` | Pointer to one or more values. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_att_uchar ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const unsigned char * op )
@@ -12154,7 +12778,7 @@ EXTERNL int nc_put_att_uchar ( int ncid , int varid , const char * name , nc_typ
 ::NC_ENOMEM Out of memory
 ::NC_ELATEFILL Too late to set fill value.
 
-**Call shape [`nc_put_att_uchar`](../document.lm2#L66204):**
+**Call shape [`nc_put_att_uchar`](../document.lm2#L72079):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -12174,10 +12798,12 @@ Source: [dattput.c:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
-| `xtype` | `c.nc_type` | The type of attribute to write. Data will be converted to this type. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
+| `xtype` | `nc_type` | The type of attribute to write. Data will be converted to this type. |
 | `len` | `size_t` | Number of values provided for the attribute. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | Pointer to one or more values. |
+| `op` | `const_uint_ptr` | Pointer to one or more values. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_att_uint ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const unsigned int * op )
@@ -12190,7 +12816,7 @@ EXTERNL int nc_put_att_uint ( int ncid , int varid , const char * name , nc_type
 ::NC_ENOMEM Out of memory
 ::NC_ELATEFILL Too late to set fill value.
 
-**Call shape [`nc_put_att_uint`](../document.lm2#L66053):**
+**Call shape [`nc_put_att_uint`](../document.lm2#L72102):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -12210,10 +12836,12 @@ Source: [dattput.c:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
-| `xtype` | `c.nc_type` | The type of attribute to write. Data will be converted to this type. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
+| `xtype` | `nc_type` | The type of attribute to write. Data will be converted to this type. |
 | `len` | `size_t` | Number of values provided for the attribute. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_long_long_07a536344c` | Pointer to one or more values. |
+| `op` | `const_ulonglong_ptr` | Pointer to one or more values. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_att_ulonglong ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const unsigned long long * op )
@@ -12226,7 +12854,7 @@ EXTERNL int nc_put_att_ulonglong ( int ncid , int varid , const char * name , nc
 ::NC_ENOMEM Out of memory
 ::NC_ELATEFILL Too late to set fill value.
 
-**Call shape [`nc_put_att_ulonglong`](../document.lm2#L66137):**
+**Call shape [`nc_put_att_ulonglong`](../document.lm2#L72125):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -12246,10 +12874,12 @@ Source: [dattput.c:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | NetCDF file or group ID. |
 | `varid` | `int` | Variable ID, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
-| `xtype` | `c.nc_type` | The type of attribute to write. Data will be converted to this type. |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
+| `xtype` | `nc_type` | The type of attribute to write. Data will be converted to this type. |
 | `len` | `size_t` | Number of values provided for the attribute. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_short_22672fa00c` | Pointer to one or more values. |
+| `op` | `const_ushort_ptr` | Pointer to one or more values. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_att_ushort ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const unsigned short * op )
@@ -12262,7 +12892,7 @@ EXTERNL int nc_put_att_ushort ( int ncid , int varid , const char * name , nc_ty
 ::NC_ENOMEM Out of memory
 ::NC_ELATEFILL Too late to set fill value.
 
-**Call shape [`nc_put_att_ushort`](../document.lm2#L66296):**
+**Call shape [`nc_put_att_ushort`](../document.lm2#L72148):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -12282,7 +12912,9 @@ Source: [dattput.c:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `op` | `const_void_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var ( int ncid , int varid , const void * op )
@@ -12292,7 +12924,7 @@ Write entire var of any type.
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var`](../document.lm2#L69465):**
+**Call shape [`nc_put_var`](../document.lm2#L75664):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var(input_ncid input_varid input_op)
@@ -12312,8 +12944,10 @@ Source: [netcdf.h:896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `op` | `const_void_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var1 ( int ncid , int varid , const size_t * indexp , const void * op )
@@ -12323,7 +12957,7 @@ Write one value.
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var1`](../document.lm2#L67344):**
+**Call shape [`nc_put_var1`](../document.lm2#L75318):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1(input_ncid input_varid input_indexp input_op)
@@ -12343,8 +12977,10 @@ Source: [netcdf.h:904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_double_011f4caa1d` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `op` | `const_double_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_double ( int ncid , int varid , const size_t * indexp , const double * op )
@@ -12352,7 +12988,7 @@ EXTERNL int nc_put_var1_double ( int ncid , int varid , const size_t * indexp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var1_double`](../document.lm2#L69179):**
+**Call shape [`nc_put_var1_double`](../document.lm2#L72964):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_double(input_ncid input_varid input_indexp input_op)
@@ -12372,8 +13008,10 @@ Source: [netcdf.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_float_3b54b1c449` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `op` | `const_float_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_float ( int ncid , int varid , const size_t * indexp , const float * op )
@@ -12381,7 +13019,7 @@ EXTERNL int nc_put_var1_float ( int ncid , int varid , const size_t * indexp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var1_float`](../document.lm2#L69237):**
+**Call shape [`nc_put_var1_float`](../document.lm2#L72981):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_float(input_ncid input_varid input_indexp input_op)
@@ -12401,8 +13039,10 @@ Source: [netcdf.h:1324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `op` | `const_int_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_int ( int ncid , int varid , const size_t * indexp , const int * op )
@@ -12410,7 +13050,7 @@ EXTERNL int nc_put_var1_int ( int ncid , int varid , const size_t * indexp , con
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var1_int`](../document.lm2#L68698):**
+**Call shape [`nc_put_var1_int`](../document.lm2#L72998):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_int(input_ncid input_varid input_indexp input_op)
@@ -12430,8 +13070,10 @@ Source: [netcdf.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `op` | `const_long_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_long ( int ncid , int varid , const size_t * indexp , const long * op )
@@ -12439,7 +13081,7 @@ EXTERNL int nc_put_var1_long ( int ncid , int varid , const size_t * indexp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var1_long`](../document.lm2#L68930):**
+**Call shape [`nc_put_var1_long`](../document.lm2#L73015):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_long(input_ncid input_varid input_indexp input_op)
@@ -12459,8 +13101,10 @@ Source: [netcdf.h:1318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_long_b4dfb5a45e` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `op` | `const_longlong_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_longlong ( int ncid , int varid , const size_t * indexp , const long long * op )
@@ -12468,7 +13112,7 @@ EXTERNL int nc_put_var1_longlong ( int ncid , int varid , const size_t * indexp 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var1_longlong`](../document.lm2#L68638):**
+**Call shape [`nc_put_var1_longlong`](../document.lm2#L73032):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_longlong(input_ncid input_varid input_indexp input_op)
@@ -12488,8 +13132,10 @@ Source: [netcdf.h:1352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_signed_char_489697e86b` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `op` | `const_schar_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_schar ( int ncid , int varid , const size_t * indexp , const signed char * op )
@@ -12497,7 +13143,7 @@ EXTERNL int nc_put_var1_schar ( int ncid , int varid , const size_t * indexp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var1_schar`](../document.lm2#L68580):**
+**Call shape [`nc_put_var1_schar`](../document.lm2#L73049):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_schar(input_ncid input_varid input_indexp input_op)
@@ -12517,8 +13163,10 @@ Source: [netcdf.h:1296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_short_c7d8b7e483` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `op` | `const_short_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_short ( int ncid , int varid , const size_t * indexp , const short * op )
@@ -12526,7 +13174,7 @@ EXTERNL int nc_put_var1_short ( int ncid , int varid , const size_t * indexp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var1_short`](../document.lm2#L68898):**
+**Call shape [`nc_put_var1_short`](../document.lm2#L73066):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_short(input_ncid input_varid input_indexp input_op)
@@ -12546,8 +13194,10 @@ Source: [netcdf.h:1304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_4b16b8ceca` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `op` | `const_char_ptr_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_string ( int ncid , int varid , const size_t * indexp , const char * * op )
@@ -12555,7 +13205,7 @@ EXTERNL int nc_put_var1_string ( int ncid , int varid , const size_t * indexp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var1_string`](../document.lm2#L69253):**
+**Call shape [`nc_put_var1_string`](../document.lm2#L72947):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_string(input_ncid input_varid input_indexp input_op)
@@ -12575,8 +13225,10 @@ Source: [netcdf.h:1368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `op` | `const_char_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_text ( int ncid , int varid , const size_t * indexp , const char * op )
@@ -12586,7 +13238,7 @@ Begin {put,get}_var1
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var1_text`](../document.lm2#L68274):**
+**Call shape [`nc_put_var1_text`](../document.lm2#L72930):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_text(input_ncid input_varid input_indexp input_op)
@@ -12606,8 +13258,10 @@ Source: [netcdf.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `op` | `const_uchar_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_ubyte ( int ncid , int varid , const size_t * indexp , const unsigned char * op )
@@ -12615,7 +13269,7 @@ EXTERNL int nc_put_var1_ubyte ( int ncid , int varid , const size_t * indexp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var1_ubyte`](../document.lm2#L67404):**
+**Call shape [`nc_put_var1_ubyte`](../document.lm2#L75236):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_ubyte(input_ncid input_varid input_indexp input_op)
@@ -12635,8 +13289,10 @@ Source: [netcdf.h:1909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `op` | `const_uchar_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_uchar ( int ncid , int varid , const size_t * indexp , const unsigned char * op )
@@ -12644,7 +13300,7 @@ EXTERNL int nc_put_var1_uchar ( int ncid , int varid , const size_t * indexp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var1_uchar`](../document.lm2#L67412):**
+**Call shape [`nc_put_var1_uchar`](../document.lm2#L75246):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_uchar(input_ncid input_varid input_indexp input_op)
@@ -12664,8 +13320,10 @@ Source: [netcdf.h:1288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `op` | `const_uint_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_uint ( int ncid , int varid , const size_t * indexp , const unsigned int * op )
@@ -12673,7 +13331,7 @@ EXTERNL int nc_put_var1_uint ( int ncid , int varid , const size_t * indexp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var1_uint`](../document.lm2#L68914):**
+**Call shape [`nc_put_var1_uint`](../document.lm2#L75264):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_uint(input_ncid input_varid input_indexp input_op)
@@ -12693,8 +13351,10 @@ Source: [netcdf.h:1344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_long_long_07a536344c` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `op` | `const_ulonglong_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_ulonglong ( int ncid , int varid , const size_t * indexp , const unsigned long long * op )
@@ -12702,7 +13362,7 @@ EXTERNL int nc_put_var1_ulonglong ( int ncid , int varid , const size_t * indexp
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var1_ulonglong`](../document.lm2#L68155):**
+**Call shape [`nc_put_var1_ulonglong`](../document.lm2#L75282):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_ulonglong(input_ncid input_varid input_indexp input_op)
@@ -12722,8 +13382,10 @@ Source: [netcdf.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_short_22672fa00c` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `indexp` | `const_size_t_ptr` | [in] Zero-based coordinates of the single element; one index per variable dimension, in declaration order. |
+| `op` | `const_ushort_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_ushort ( int ncid , int varid , const size_t * indexp , const unsigned short * op )
@@ -12731,7 +13393,7 @@ EXTERNL int nc_put_var1_ushort ( int ncid , int varid , const size_t * indexp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var1_ushort`](../document.lm2#L68090):**
+**Call shape [`nc_put_var1_ushort`](../document.lm2#L75300):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_ushort(input_ncid input_varid input_indexp input_op)
@@ -12751,7 +13413,9 @@ Source: [netcdf.h:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_double_011f4caa1d` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `op` | `const_double_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var_double ( int ncid , int varid , const double * op )
@@ -12759,7 +13423,7 @@ EXTERNL int nc_put_var_double ( int ncid , int varid , const double * op )
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var_double`](../document.lm2#L66854):**
+**Call shape [`nc_put_var_double`](../document.lm2#L72668):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_double(input_ncid input_varid input_op)
@@ -12779,7 +13443,9 @@ Source: [netcdf.h:1794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_float_3b54b1c449` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `op` | `const_float_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var_float ( int ncid , int varid , const float * op )
@@ -12787,7 +13453,7 @@ EXTERNL int nc_put_var_float ( int ncid , int varid , const float * op )
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var_float`](../document.lm2#L66868):**
+**Call shape [`nc_put_var_float`](../document.lm2#L72682):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_float(input_ncid input_varid input_op)
@@ -12807,7 +13473,9 @@ Source: [netcdf.h:1788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `op` | `const_int_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var_int ( int ncid , int varid , const int * op )
@@ -12815,7 +13483,7 @@ EXTERNL int nc_put_var_int ( int ncid , int varid , const int * op )
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var_int`](../document.lm2#L66882):**
+**Call shape [`nc_put_var_int`](../document.lm2#L72696):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_int(input_ncid input_varid input_op)
@@ -12835,7 +13503,9 @@ Source: [netcdf.h:1776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `op` | `const_long_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var_long ( int ncid , int varid , const long * op )
@@ -12843,7 +13513,7 @@ EXTERNL int nc_put_var_long ( int ncid , int varid , const long * op )
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var_long`](../document.lm2#L67039):**
+**Call shape [`nc_put_var_long`](../document.lm2#L72710):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_long(input_ncid input_varid input_op)
@@ -12863,7 +13533,9 @@ Source: [netcdf.h:1782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_long_b4dfb5a45e` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `op` | `const_longlong_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var_longlong ( int ncid , int varid , const long long * op )
@@ -12871,7 +13543,7 @@ EXTERNL int nc_put_var_longlong ( int ncid , int varid , const long long * op )
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var_longlong`](../document.lm2#L67070):**
+**Call shape [`nc_put_var_longlong`](../document.lm2#L72884):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_longlong(input_ncid input_varid input_op)
@@ -12891,7 +13563,9 @@ Source: [netcdf.h:1812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_signed_char_489697e86b` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `op` | `const_schar_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var_schar ( int ncid , int varid , const signed char * op )
@@ -12899,7 +13573,7 @@ EXTERNL int nc_put_var_schar ( int ncid , int varid , const signed char * op )
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var_schar`](../document.lm2#L67098):**
+**Call shape [`nc_put_var_schar`](../document.lm2#L72898):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_schar(input_ncid input_varid input_op)
@@ -12919,7 +13593,9 @@ Source: [netcdf.h:1764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_short_c7d8b7e483` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `op` | `const_short_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var_short ( int ncid , int varid , const short * op )
@@ -12927,7 +13603,7 @@ EXTERNL int nc_put_var_short ( int ncid , int varid , const short * op )
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var_short`](../document.lm2#L67084):**
+**Call shape [`nc_put_var_short`](../document.lm2#L72912):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_short(input_ncid input_varid input_op)
@@ -12947,7 +13623,9 @@ Source: [netcdf.h:1770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_4b16b8ceca` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `op` | `const_char_ptr_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var_string ( int ncid , int varid , const char * * op )
@@ -12955,7 +13633,7 @@ EXTERNL int nc_put_var_string ( int ncid , int varid , const char * * op )
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var_string`](../document.lm2#L66840):**
+**Call shape [`nc_put_var_string`](../document.lm2#L72210):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_string(input_ncid input_varid input_op)
@@ -12975,7 +13653,9 @@ Source: [netcdf.h:1824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `op` | `const_char_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var_text ( int ncid , int varid , const char * op )
@@ -12985,7 +13665,7 @@ Begin {put,get}_var
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var_text`](../document.lm2#L66568):**
+**Call shape [`nc_put_var_text`](../document.lm2#L71787):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_text(input_ncid input_varid input_op)
@@ -13005,7 +13685,9 @@ Source: [netcdf.h:1749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `op` | `const_uchar_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var_ubyte ( int ncid , int varid , const unsigned char * op )
@@ -13013,7 +13695,7 @@ EXTERNL int nc_put_var_ubyte ( int ncid , int varid , const unsigned char * op )
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var_ubyte`](../document.lm2#L69401):**
+**Call shape [`nc_put_var_ubyte`](../document.lm2#L75596):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_ubyte(input_ncid input_varid input_op)
@@ -13033,7 +13715,9 @@ Source: [netcdf.h:1937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `op` | `const_uchar_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var_uchar ( int ncid , int varid , const unsigned char * op )
@@ -13041,7 +13725,7 @@ EXTERNL int nc_put_var_uchar ( int ncid , int varid , const unsigned char * op )
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var_uchar`](../document.lm2#L69408):**
+**Call shape [`nc_put_var_uchar`](../document.lm2#L75604):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_uchar(input_ncid input_varid input_op)
@@ -13061,7 +13745,9 @@ Source: [netcdf.h:1758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `op` | `const_uint_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var_uint ( int ncid , int varid , const unsigned int * op )
@@ -13069,7 +13755,7 @@ EXTERNL int nc_put_var_uint ( int ncid , int varid , const unsigned int * op )
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var_uint`](../document.lm2#L69422):**
+**Call shape [`nc_put_var_uint`](../document.lm2#L75619):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_uint(input_ncid input_varid input_op)
@@ -13089,7 +13775,9 @@ Source: [netcdf.h:1806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_long_long_07a536344c` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `op` | `const_ulonglong_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var_ulonglong ( int ncid , int varid , const unsigned long long * op )
@@ -13097,7 +13785,7 @@ EXTERNL int nc_put_var_ulonglong ( int ncid , int varid , const unsigned long lo
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var_ulonglong`](../document.lm2#L69436):**
+**Call shape [`nc_put_var_ulonglong`](../document.lm2#L75634):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_ulonglong(input_ncid input_varid input_op)
@@ -13117,7 +13805,9 @@ Source: [netcdf.h:1818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_short_22672fa00c` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `op` | `const_ushort_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_var_ushort ( int ncid , int varid , const unsigned short * op )
@@ -13125,7 +13815,7 @@ EXTERNL int nc_put_var_ushort ( int ncid , int varid , const unsigned short * op
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_var_ushort`](../document.lm2#L69450):**
+**Call shape [`nc_put_var_ushort`](../document.lm2#L75649):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_ushort(input_ncid input_varid input_op)
@@ -13145,9 +13835,11 @@ Source: [netcdf.h:1800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `op` | `const_void_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vara ( int ncid , int varid , const size_t * startp , const size_t * countp , const void * op )
@@ -13157,7 +13849,7 @@ Write an array of values.
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vara`](../document.lm2#L67449):**
+**Call shape [`nc_put_vara`](../document.lm2#L74891):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara(input_ncid input_varid input_startp input_countp input_op)
@@ -13177,9 +13869,11 @@ Source: [netcdf.h:913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_double_011f4caa1d` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `op` | `const_double_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_double ( int ncid , int varid , const size_t * startp , const size_t * countp , const double * op )
@@ -13187,7 +13881,7 @@ EXTERNL int nc_put_vara_double ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vara_double`](../document.lm2#L68990):**
+**Call shape [`nc_put_vara_double`](../document.lm2#L73127):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_double(input_ncid input_varid input_startp input_countp input_op)
@@ -13207,9 +13901,11 @@ Source: [netcdf.h:1435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_float_3b54b1c449` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `op` | `const_float_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_float ( int ncid , int varid , const size_t * startp , const size_t * countp , const float * op )
@@ -13217,7 +13913,7 @@ EXTERNL int nc_put_vara_float ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vara_float`](../document.lm2#L68257):**
+**Call shape [`nc_put_vara_float`](../document.lm2#L73147):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_float(input_ncid input_varid input_startp input_countp input_op)
@@ -13237,9 +13933,11 @@ Source: [netcdf.h:1427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `op` | `const_int_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_int ( int ncid , int varid , const size_t * startp , const size_t * countp , const int * op )
@@ -13247,7 +13945,7 @@ EXTERNL int nc_put_vara_int ( int ncid , int varid , const size_t * startp , con
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vara_int`](../document.lm2#L67430):**
+**Call shape [`nc_put_vara_int`](../document.lm2#L73167):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_int(input_ncid input_varid input_startp input_countp input_op)
@@ -13267,9 +13965,11 @@ Source: [netcdf.h:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `op` | `const_long_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_long ( int ncid , int varid , const size_t * startp , const size_t * countp , const long * op )
@@ -13277,7 +13977,7 @@ EXTERNL int nc_put_vara_long ( int ncid , int varid , const size_t * startp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vara_long`](../document.lm2#L68448):**
+**Call shape [`nc_put_vara_long`](../document.lm2#L73187):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_long(input_ncid input_varid input_startp input_countp input_op)
@@ -13297,9 +13997,11 @@ Source: [netcdf.h:1419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_long_b4dfb5a45e` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `op` | `const_longlong_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_longlong ( int ncid , int varid , const size_t * startp , const size_t * countp , const long long * op )
@@ -13307,7 +14009,7 @@ EXTERNL int nc_put_vara_longlong ( int ncid , int varid , const size_t * startp 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vara_longlong`](../document.lm2#L68506):**
+**Call shape [`nc_put_vara_longlong`](../document.lm2#L73207):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_longlong(input_ncid input_varid input_startp input_countp input_op)
@@ -13327,9 +14029,11 @@ Source: [netcdf.h:1459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_signed_char_489697e86b` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `op` | `const_schar_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_schar ( int ncid , int varid , const size_t * startp , const size_t * countp , const signed char * op )
@@ -13337,7 +14041,7 @@ EXTERNL int nc_put_vara_schar ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vara_schar`](../document.lm2#L67327):**
+**Call shape [`nc_put_vara_schar`](../document.lm2#L74754):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_schar(input_ncid input_varid input_startp input_countp input_op)
@@ -13357,9 +14061,11 @@ Source: [netcdf.h:1395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_short_c7d8b7e483` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `op` | `const_short_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_short ( int ncid , int varid , const size_t * startp , const size_t * countp , const short * op )
@@ -13367,7 +14073,7 @@ EXTERNL int nc_put_vara_short ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vara_short`](../document.lm2#L69061):**
+**Call shape [`nc_put_vara_short`](../document.lm2#L74774):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_short(input_ncid input_varid input_startp input_countp input_op)
@@ -13387,9 +14093,11 @@ Source: [netcdf.h:1403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_4b16b8ceca` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `op` | `const_char_ptr_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_string ( int ncid , int varid , const size_t * startp , const size_t * countp , const char * * op )
@@ -13397,7 +14105,7 @@ EXTERNL int nc_put_vara_string ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vara_string`](../document.lm2#L69163):**
+**Call shape [`nc_put_vara_string`](../document.lm2#L73107):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_string(input_ncid input_varid input_startp input_countp input_op)
@@ -13417,9 +14125,11 @@ Source: [netcdf.h:1475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `op` | `const_char_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const char * op )
@@ -13429,7 +14139,7 @@ Begin {put,get}_vara
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vara_text`](../document.lm2#L67721):**
+**Call shape [`nc_put_vara_text`](../document.lm2#L73087):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_text(input_ncid input_varid input_startp input_countp input_op)
@@ -13449,9 +14159,11 @@ Source: [netcdf.h:1376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `op` | `const_uchar_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_ubyte ( int ncid , int varid , const size_t * startp , const size_t * countp , const unsigned char * op )
@@ -13459,7 +14171,7 @@ EXTERNL int nc_put_vara_ubyte ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vara_ubyte`](../document.lm2#L68130):**
+**Call shape [`nc_put_vara_ubyte`](../document.lm2#L74795):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_ubyte(input_ncid input_varid input_startp input_countp input_op)
@@ -13479,9 +14191,11 @@ Source: [netcdf.h:1915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `op` | `const_uchar_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_uchar ( int ncid , int varid , const size_t * startp , const size_t * countp , const unsigned char * op )
@@ -13489,7 +14203,7 @@ EXTERNL int nc_put_vara_uchar ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vara_uchar`](../document.lm2#L68139):**
+**Call shape [`nc_put_vara_uchar`](../document.lm2#L74807):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_uchar(input_ncid input_varid input_startp input_countp input_op)
@@ -13509,9 +14223,11 @@ Source: [netcdf.h:1387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `op` | `const_uint_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_uint ( int ncid , int varid , const size_t * startp , const size_t * countp , const unsigned int * op )
@@ -13519,7 +14235,7 @@ EXTERNL int nc_put_vara_uint ( int ncid , int varid , const size_t * startp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vara_uint`](../document.lm2#L67497):**
+**Call shape [`nc_put_vara_uint`](../document.lm2#L74828):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_uint(input_ncid input_varid input_startp input_countp input_op)
@@ -13539,9 +14255,11 @@ Source: [netcdf.h:1451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_long_long_07a536344c` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `op` | `const_ulonglong_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_ulonglong ( int ncid , int varid , const size_t * startp , const size_t * countp , const unsigned long long * op )
@@ -13549,7 +14267,7 @@ EXTERNL int nc_put_vara_ulonglong ( int ncid , int varid , const size_t * startp
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vara_ulonglong`](../document.lm2#L68406):**
+**Call shape [`nc_put_vara_ulonglong`](../document.lm2#L74849):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_ulonglong(input_ncid input_varid input_startp input_countp input_op)
@@ -13569,9 +14287,11 @@ Source: [netcdf.h:1467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_short_22672fa00c` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `op` | `const_ushort_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_ushort ( int ncid , int varid , const size_t * startp , const size_t * countp , const unsigned short * op )
@@ -13579,7 +14299,7 @@ EXTERNL int nc_put_vara_ushort ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vara_ushort`](../document.lm2#L67558):**
+**Call shape [`nc_put_vara_ushort`](../document.lm2#L74870):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_ushort(input_ncid input_varid input_startp input_countp input_op)
@@ -13599,11 +14319,13 @@ Source: [netcdf.h:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `op` | `const_void_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_varm ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const void * op )
@@ -13613,7 +14335,7 @@ Write mapped slices of an array of values.
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_varm`](../document.lm2#L67540):**
+**Call shape [`nc_put_varm`](../document.lm2#L73342):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13633,11 +14355,13 @@ Source: [netcdf.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_double_011f4caa1d` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `op` | `const_double_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_double ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const double * op )
@@ -13645,7 +14369,7 @@ EXTERNL int nc_put_varm_double ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_varm_double`](../document.lm2#L67702):**
+**Call shape [`nc_put_varm_double`](../document.lm2#L73625):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_double(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13665,11 +14389,13 @@ Source: [netcdf.h:1689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_float_3b54b1c449` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `op` | `const_float_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_float ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const float * op )
@@ -13677,7 +14403,7 @@ EXTERNL int nc_put_varm_float ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_varm_float`](../document.lm2#L67269):**
+**Call shape [`nc_put_varm_float`](../document.lm2#L73476):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_float(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13697,11 +14423,13 @@ Source: [netcdf.h:1679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `op` | `const_int_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_int ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const int * op )
@@ -13709,7 +14437,7 @@ EXTERNL int nc_put_varm_int ( int ncid , int varid , const size_t * startp , con
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_varm_int`](../document.lm2#L68112):**
+**Call shape [`nc_put_varm_int`](../document.lm2#L73556):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_int(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13729,11 +14457,13 @@ Source: [netcdf.h:1659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `op` | `const_long_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_long ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const long * op )
@@ -13741,7 +14471,7 @@ EXTERNL int nc_put_varm_long ( int ncid , int varid , const size_t * startp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_varm_long`](../document.lm2#L68195):**
+**Call shape [`nc_put_varm_long`](../document.lm2#L73811):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_long(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13761,11 +14491,13 @@ Source: [netcdf.h:1669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_long_b4dfb5a45e` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `op` | `const_longlong_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_longlong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const long long * op )
@@ -13773,7 +14505,7 @@ EXTERNL int nc_put_varm_longlong ( int ncid , int varid , const size_t * startp 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_varm_longlong`](../document.lm2#L69201):**
+**Call shape [`nc_put_varm_longlong`](../document.lm2#L73705):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_longlong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13793,11 +14525,13 @@ Source: [netcdf.h:1719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_signed_char_489697e86b` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `op` | `const_schar_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_schar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const signed char * op )
@@ -13805,7 +14539,7 @@ EXTERNL int nc_put_varm_schar ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_varm_schar`](../document.lm2#L67961):**
+**Call shape [`nc_put_varm_schar`](../document.lm2#L73891):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_schar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13825,11 +14559,13 @@ Source: [netcdf.h:1639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_short_c7d8b7e483` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `op` | `const_short_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_short ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const short * op )
@@ -13837,7 +14573,7 @@ EXTERNL int nc_put_varm_short ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_varm_short`](../document.lm2#L69145):**
+**Call shape [`nc_put_varm_short`](../document.lm2#L74356):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_short(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13857,11 +14593,13 @@ Source: [netcdf.h:1649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_4b16b8ceca` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `op` | `const_char_ptr_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_string ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const char * * op )
@@ -13869,7 +14607,7 @@ EXTERNL int nc_put_varm_string ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_varm_string`](../document.lm2#L68564):**
+**Call shape [`nc_put_varm_string`](../document.lm2#L73233):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_string(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13889,11 +14627,13 @@ Source: [netcdf.h:1739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `op` | `const_char_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const char * op )
@@ -13903,7 +14643,7 @@ Begin {put,get}_varm
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_varm_text`](../document.lm2#L68370):**
+**Call shape [`nc_put_varm_text`](../document.lm2#L73838):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_text(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13923,11 +14663,13 @@ Source: [netcdf.h:1616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `op` | `const_uchar_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_ubyte ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const unsigned char * op )
@@ -13935,7 +14677,7 @@ EXTERNL int nc_put_varm_ubyte ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_varm_ubyte`](../document.lm2#L67983):**
+**Call shape [`nc_put_varm_ubyte`](../document.lm2#L73918):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13955,11 +14697,13 @@ Source: [netcdf.h:1929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `op` | `const_uchar_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_uchar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const unsigned char * op )
@@ -13967,7 +14711,7 @@ EXTERNL int nc_put_varm_uchar ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_varm_uchar`](../document.lm2#L67994):**
+**Call shape [`nc_put_varm_uchar`](../document.lm2#L73934):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_uchar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13987,11 +14731,13 @@ Source: [netcdf.h:1629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `op` | `const_uint_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_uint ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const unsigned int * op )
@@ -13999,7 +14745,7 @@ EXTERNL int nc_put_varm_uint ( int ncid , int varid , const size_t * startp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_varm_uint`](../document.lm2#L69123):**
+**Call shape [`nc_put_varm_uint`](../document.lm2#L73423):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_uint(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -14019,11 +14765,13 @@ Source: [netcdf.h:1709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_long_long_07a536344c` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `op` | `const_ulonglong_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_ulonglong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const unsigned long long * op )
@@ -14031,7 +14779,7 @@ EXTERNL int nc_put_varm_ulonglong ( int ncid , int varid , const size_t * startp
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_varm_ulonglong`](../document.lm2#L69311):**
+**Call shape [`nc_put_varm_ulonglong`](../document.lm2#L73652):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -14051,11 +14799,13 @@ Source: [netcdf.h:1729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_short_22672fa00c` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Memory distance between adjacent elements along each variable dimension, in elements rather than bytes. NULL uses the same layout as the variable. |
+| `op` | `const_ushort_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_ushort ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const unsigned short * op )
@@ -14063,7 +14813,7 @@ EXTERNL int nc_put_varm_ushort ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_varm_ushort`](../document.lm2#L67784):**
+**Call shape [`nc_put_varm_ushort`](../document.lm2#L73503):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_ushort(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -14083,10 +14833,12 @@ Source: [netcdf.h:1699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `op` | `const_void_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vars ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const void * op )
@@ -14096,7 +14848,7 @@ Write slices of an array of values.
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vars`](../document.lm2#L68331):**
+**Call shape [`nc_put_vars`](../document.lm2#L74330):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14116,10 +14868,12 @@ Source: [netcdf.h:923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_double_011f4caa1d` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `op` | `const_double_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_double ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const double * op )
@@ -14127,7 +14881,7 @@ EXTERNL int nc_put_vars_double ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vars_double`](../document.lm2#L67874):**
+**Call shape [`nc_put_vars_double`](../document.lm2#L74058):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_double(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14147,10 +14901,12 @@ Source: [netcdf.h:1556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_float_3b54b1c449` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `op` | `const_float_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_float ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const float * op )
@@ -14158,7 +14914,7 @@ EXTERNL int nc_put_vars_float ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vars_float`](../document.lm2#L69371):**
+**Call shape [`nc_put_vars_float`](../document.lm2#L74081):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_float(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14178,10 +14934,12 @@ Source: [netcdf.h:1546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `op` | `const_int_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_int ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const int * op )
@@ -14189,7 +14947,7 @@ EXTERNL int nc_put_vars_int ( int ncid , int varid , const size_t * startp , con
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vars_int`](../document.lm2#L68842):**
+**Call shape [`nc_put_vars_int`](../document.lm2#L74104):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_int(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14209,10 +14967,12 @@ Source: [netcdf.h:1526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `op` | `const_long_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_long ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const long * op )
@@ -14220,7 +14980,7 @@ EXTERNL int nc_put_vars_long ( int ncid , int varid , const size_t * startp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vars_long`](../document.lm2#L68074):**
+**Call shape [`nc_put_vars_long`](../document.lm2#L74127):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_long(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14240,10 +15000,12 @@ Source: [netcdf.h:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_long_b4dfb5a45e` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `op` | `const_longlong_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_longlong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const long long * op )
@@ -14251,7 +15013,7 @@ EXTERNL int nc_put_vars_longlong ( int ncid , int varid , const size_t * startp 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vars_longlong`](../document.lm2#L69081):**
+**Call shape [`nc_put_vars_longlong`](../document.lm2#L74150):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_longlong(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14271,10 +15033,12 @@ Source: [netcdf.h:1586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_signed_char_489697e86b` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `op` | `const_schar_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_schar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const signed char * op )
@@ -14282,7 +15046,7 @@ EXTERNL int nc_put_vars_schar ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vars_schar`](../document.lm2#L69273):**
+**Call shape [`nc_put_vars_schar`](../document.lm2#L74173):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_schar(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14302,10 +15066,12 @@ Source: [netcdf.h:1506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_short_c7d8b7e483` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `op` | `const_short_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_short ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const short * op )
@@ -14313,7 +15079,7 @@ EXTERNL int nc_put_vars_short ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vars_short`](../document.lm2#L68488):**
+**Call shape [`nc_put_vars_short`](../document.lm2#L74196):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_short(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14333,10 +15099,12 @@ Source: [netcdf.h:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_4b16b8ceca` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `op` | `const_char_ptr_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_string ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const char * * op )
@@ -14344,7 +15112,7 @@ EXTERNL int nc_put_vars_string ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vars_string`](../document.lm2#L69010):**
+**Call shape [`nc_put_vars_string`](../document.lm2#L74035):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_string(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14364,10 +15132,12 @@ Source: [netcdf.h:1606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `op` | `const_char_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const char * op )
@@ -14377,7 +15147,7 @@ Begin {put,get}_vars
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vars_text`](../document.lm2#L68719):**
+**Call shape [`nc_put_vars_text`](../document.lm2#L74012):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_text(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14397,10 +15167,12 @@ Source: [netcdf.h:1483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `op` | `const_uchar_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_ubyte ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const unsigned char * op )
@@ -14408,7 +15180,7 @@ EXTERNL int nc_put_vars_ubyte ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vars_ubyte`](../document.lm2#L67469):**
+**Call shape [`nc_put_vars_ubyte`](../document.lm2#L74220):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14428,10 +15200,12 @@ Source: [netcdf.h:1921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `op` | `const_uchar_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_uchar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const unsigned char * op )
@@ -14439,7 +15213,7 @@ EXTERNL int nc_put_vars_uchar ( int ncid , int varid , const size_t * startp , c
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vars_uchar`](../document.lm2#L67479):**
+**Call shape [`nc_put_vars_uchar`](../document.lm2#L74234):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_uchar(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14459,10 +15233,12 @@ Source: [netcdf.h:1496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `op` | `const_uint_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_uint ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const unsigned int * op )
@@ -14470,7 +15246,7 @@ EXTERNL int nc_put_vars_uint ( int ncid , int varid , const size_t * startp , co
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vars_uint`](../document.lm2#L68468):**
+**Call shape [`nc_put_vars_uint`](../document.lm2#L74258):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_uint(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14490,10 +15266,12 @@ Source: [netcdf.h:1576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_long_long_07a536344c` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `op` | `const_ulonglong_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_ulonglong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const unsigned long long * op )
@@ -14501,7 +15279,7 @@ EXTERNL int nc_put_vars_ulonglong ( int ncid , int varid , const size_t * startp
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vars_ulonglong`](../document.lm2#L67517):**
+**Call shape [`nc_put_vars_ulonglong`](../document.lm2#L74282):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14521,10 +15299,12 @@ Source: [netcdf.h:1596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `ncid` | `int` | [in] ID of the open netCDF dataset or group containing the variable. |
 | `varid` | `int` | [in] ID of the variable within that netCDF dataset or group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_short_22672fa00c` | [in] Input buffer containing the variable values to write for the selected elements. |
+| `startp` | `const_size_t_ptr` | [in] Zero-based starting coordinates of the selected array section, one per variable dimension. |
+| `countp` | `const_size_t_ptr` | [in] Number of selected elements along each variable dimension, in the same order as startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Sampling interval along each variable dimension, measured in elements. NULL means an interval of 1 in every dimension. |
+| `op` | `const_ushort_ptr` | [in] Input buffer containing the variable values to write for the selected elements. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_ushort ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const unsigned short * op )
@@ -14532,7 +15312,7 @@ EXTERNL int nc_put_vars_ushort ( int ncid , int varid , const size_t * startp , 
 
 **Native result:** `int`.
 
-**Call shape [`nc_put_vars_ushort`](../document.lm2#L68542):**
+**Call shape [`nc_put_vars_ushort`](../document.lm2#L74306):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_ushort(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14554,7 +15334,9 @@ Source: [netcdf.h:1566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `typeid1` | `int` | Typeid of the VLEN. |
 | `vlen_element` | `@` | Pointer to the element of the VLEN. |
 | `len` | `size_t` | Length of the VLEN element. |
-| `data` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | VLEN data. |
+| `data` | `const_void_ptr` | VLEN data. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_put_vlen_element ( int ncid , int typeid1 , void * vlen_element , size_t len , const void * data )
@@ -14569,7 +15351,7 @@ Put or get one element in a vlen array.
 ::NC_EHDFERR An error was reported by the HDF5 layer.
 ::NC_EPERM Attempt to write to a read-only file.
 
-**Call shape [`nc_put_vlen_element`](../document.lm2#L69814):**
+**Call shape [`nc_put_vlen_element`](../document.lm2#L75913):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vlen_element(input_ncid input_typeid1 input_vlen_element input_len input_data)
@@ -14587,7 +15369,9 @@ Source: [dvlen.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | table entry key field |
+| `key` | `const_char_ptr` | table entry key field |
+
+**LMX result type:** `@char`.
 
 ```c
 EXTERNL char * nc_rc_get ( const char * key )
@@ -14604,7 +15388,7 @@ If that entry is not found, then return NULL.
 **Result:** value matching the key -- caller frees
 NULL if no entry of the form key=value exists
 
-**Call shape [`nc_rc_get`](../document.lm2#L63561):**
+**Call shape [`nc_rc_get`](../document.lm2#L70282):**
 
 ```lm2
 document\netcdf\netcdf\nc_rc_get(input_key)
@@ -14622,8 +15406,10 @@ Source: [drc.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `key` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_rc_set ( const char * key , const char * value )
@@ -14637,7 +15423,7 @@ Will overwrite any existing value.
 **Result:** NC_NOERR if success
 NC_EINVAL if fail
 
-**Call shape [`nc_rc_set`](../document.lm2#L63574):**
+**Call shape [`nc_rc_set`](../document.lm2#L70295):**
 
 ```lm2
 document\netcdf\netcdf\nc_rc_set(input_key input_value)
@@ -14656,9 +15442,11 @@ Source: [drc.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | root id |
-| `xtypeid` | `c.nc_type` | type id |
+| `xtypeid` | `nc_type` | type id |
 | `memory` | `@` | ptr to top-level memory to reclaim |
 | `nelems` | `size_t` | number of instances of the type in memory block |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_reclaim_data ( int ncid , nc_type xtypeid , void * memory , size_t nelems )
@@ -14678,7 +15466,7 @@ Should work for any netcdf format.
 
 **Result:** error code
 
-**Call shape [`nc_reclaim_data`](../document.lm2#L65578):**
+**Call shape [`nc_reclaim_data`](../document.lm2#L77372):**
 
 ```lm2
 document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
@@ -14697,9 +15485,11 @@ Source: [dinstance.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | root id |
-| `xtypeid` | `c.nc_type` | — |
+| `xtypeid` | `nc_type` | — |
 | `memory` | `@` | ptr to top-level memory to reclaim |
 | `nelems` | `size_t` | number of instances of the type in memory block |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_reclaim_data_all ( int ncid , nc_type xtypeid , void * memory , size_t nelems )
@@ -14707,7 +15497,7 @@ EXTERNL int nc_reclaim_data_all ( int ncid , nc_type xtypeid , void * memory , s
 
 **Result:** error code
 
-**Call shape [`nc_reclaim_data_all`](../document.lm2#L65587):**
+**Call shape [`nc_reclaim_data_all`](../document.lm2#L77381):**
 
 ```lm2
 document\netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory input_nelems)
@@ -14726,6 +15516,8 @@ Source: [dinstance.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | NetCDF ID, from a previous call to nc_open() or nc_create(). |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_redef ( int ncid )
@@ -14764,7 +15556,7 @@ named foo.nc and put it into define mode:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_redef`](../document.lm2#L63761):**
+**Call shape [`nc_redef`](../document.lm2#L70449):**
 
 ```lm2
 document\netcdf\netcdf\nc_redef(input_ncid)
@@ -14784,8 +15576,10 @@ Source: [dfile.c:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `varid` | `int` | Variable ID of the attribute's variable, or ::NC_GLOBAL for a global attribute. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Attribute `object_name`. |
-| `newname` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | The new attribute `object_name`.  <h1>Example</h1>  Here is an example using nc_rename_att() to rename the variable attribute units to Units for a variable rh in an existing netCDF dataset named foo.nc: |
+| `name` | `const_char_ptr` | Attribute `object_name`. |
+| `newname` | `const_char_ptr` | The new attribute `object_name`.  <h1>Example</h1>  Here is an example using nc_rename_att() to rename the variable attribute units to Units for a variable rh in an existing netCDF dataset named foo.nc: |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_rename_att ( int ncid , int varid , const char * name , const char * newname )
@@ -14834,7 +15628,7 @@ variable.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_rename_att`](../document.lm2#L65905):**
+**Call shape [`nc_rename_att`](../document.lm2#L71821):**
 
 ```lm2
 document\netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_newname)
@@ -14854,7 +15648,9 @@ Source: [datt.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `dimid` | `int` | Dimension ID, from a previous call to nc_inq_dimid() or nc_def_dim(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | New name for dimension. Must be a null-terminated string with length less than ::NC_MAX_NAME. |
+| `name` | `const_char_ptr` | New name for dimension. Must be a null-terminated string with length less than ::NC_MAX_NAME. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_rename_dim ( int ncid , int dimid , const char * name )
@@ -14911,7 +15707,7 @@ than old.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_rename_dim`](../document.lm2#L66476):**
+**Call shape [`nc_rename_dim`](../document.lm2#L71695):**
 
 ```lm2
 document\netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
@@ -14930,7 +15726,9 @@ Source: [ddim.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `grpid` | `int` | [in] The ID for the group in question. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] The new name for the group. |
+| `name` | `const_char_ptr` | [in] The new name for the group. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_rename_grp ( int grpid , const char * name )
@@ -14945,7 +15743,7 @@ Rename a group
 ::NC_EBADNAME Bad name.
 ::NC_ENAMEINUSE Name already in use.
 
-**Call shape [`nc_rename_grp`](../document.lm2#L64674):**
+**Call shape [`nc_rename_grp`](../document.lm2#L71303):**
 
 ```lm2
 document\netcdf\netcdf\nc_rename_grp(input_grpid input_name)
@@ -14965,7 +15763,9 @@ Source: [dgroup.c:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open(), nc_create(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `varid` | `int` | Variable ID |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | New name of the variable. |
+| `name` | `const_char_ptr` | New name of the variable. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_rename_var ( int ncid , int varid , const char * name )
@@ -15022,7 +15822,7 @@ rel_hum in an existing netCDF dataset named foo.nc:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_rename_var`](../document.lm2#L66538):**
+**Call shape [`nc_rename_var`](../document.lm2#L71757):**
 
 ```lm2
 document\netcdf\netcdf\nc_rename_var(input_ncid input_varid input_name)
@@ -15042,6 +15842,8 @@ Source: [dvar.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `threshold` | `int` | The minimum size to which alignment is applied. |
 | `alignment` | `int` | The alignment value. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_set_alignment ( int threshold , int alignment )
@@ -15089,7 +15891,7 @@ specific details, interactions, and additional rules.
 **Result:** ::NC_NOERR No error.
 ::NC_EINVAL Invalid input.
 
-**Call shape [`nc_set_alignment`](../document.lm2#L64032):**
+**Call shape [`nc_set_alignment`](../document.lm2#L70720):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
@@ -15110,6 +15912,8 @@ Source: [ddispatch.c:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `ncid` | `int` | File ID. |
 | `pe` | `int` | Base PE. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_set_base_pe ( int ncid , int pe )
 ```
@@ -15123,7 +15927,7 @@ deprecated: This function was used in the old days with the Cray at
 NCAR. The Cray is long gone, and this call is supported only for
 backward compatibility.
 
-**Call shape [`nc_set_base_pe`](../document.lm2#L63846):**
+**Call shape [`nc_set_base_pe`](../document.lm2#L70534):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
@@ -15144,6 +15948,8 @@ Source: [dfile.c:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `size` | `size_t` | Size in bytes to set cache. The default value is 64 MB; the default may be changed with configure option --with-chunk-cache-size. |
 | `nelems` | `size_t` | Number of elements to hold in cache. This is passed to the nslots parameter of the HDF5 function H5Pset_cache(). This should be a prime number at least ten times larger than the maximum number of chunks that are set in the cache. The default value is 4133; the default may be set with configure option --with-chunk-cache-nelems. |
 | `preemption` | `float` | Preemption strategy, a float between 0 and 1 inclusive and indicates the weighting according to which chunks which have been fully read or written are penalized when determining which chunks to flush from cache. A value of 0 means fully read or written chunks are treated no differently than other chunks (the preemption is strictly LRU) while a value of 1 means fully read or written chunks are always preempted before other chunks. If your application only reads or writes data once, this can be safely set to 1. Otherwise, this should be set lower depending on how often you re-read or re-write the same data. The default value is 0.75; the default may be set with configure option --with-chunk-cache-preemption. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_set_chunk_cache ( size_t size , size_t nelems , float preemption )
@@ -15173,7 +15979,7 @@ https://support.hdfgroup.org/HDF5/doc/RM/RM_H5P.html#Property-SetCache.
 **Result:** ::NC_NOERR No error.
 ::NC_EINVAL Bad preemption.
 
-**Call shape [`nc_set_chunk_cache`](../document.lm2#L71501):**
+**Call shape [`nc_set_chunk_cache`](../document.lm2#L78589):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preemption)
@@ -15194,6 +16000,8 @@ Source: [nc4cache.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `format` | `int` | The format that should become the default. |
 | `old_formatp` | `@int` | Pointer that gets the previous default. Ignored if NULL. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_set_default_format ( int format , int * old_formatp )
 ```
@@ -15202,7 +16010,7 @@ Set the default nc_create format to NC_FORMAT_CLASSIC, NC_FORMAT_64BIT, NC_FORMA
 
 **Native result:** `int`.
 
-**Call shape [`nc_set_default_format`](../document.lm2#L70705):**
+**Call shape [`nc_set_default_format`](../document.lm2#L77734):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
@@ -15223,6 +16031,8 @@ Source: [netcdf.h:1025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `ncid` | `int` | NetCDF ID, from a previous call to nc_open() or nc_create(). |
 | `fillmode` | `int` | Desired fill mode for the dataset, either ::NC_NOFILL or ::NC_FILL. |
 | `old_modep` | `@int` | Pointer to location for returned current fill mode of the dataset before this call, either ::NC_NOFILL or ::NC_FILL. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_set_fill ( int ncid , int fillmode , int * old_modep )
@@ -15266,7 +16076,7 @@ writes of a netCDF dataset named foo.nc:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_set_fill`](../document.lm2#L70042):**
+**Call shape [`nc_set_fill`](../document.lm2#L76099):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
@@ -15286,6 +16096,8 @@ Source: [dfile.c:1405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `new_level` | `int` | The new logging level. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_set_log_level ( int new_level )
 ```
@@ -15301,7 +16113,7 @@ netCDF, this function will do nothing.
 
 **Result:** ::NC_NOERR No error.
 
-**Call shape [`nc_set_log_level`](../document.lm2#L64019):**
+**Call shape [`nc_set_log_level`](../document.lm2#L70707):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_log_level(input_new_level)
@@ -15320,6 +16132,8 @@ Source: [nc4internal.c:1802](https://github.com/michael0xf/LMX/blob/43981fc237f5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `size` | `size_t` | Minimum metadata block size in bytes, or 0 to use the HDF5 default (2048 bytes). |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_set_meta_block_size ( size_t size )
@@ -15358,7 +16172,7 @@ properties.
 
 **Result:** ::NC_NOERR No error.
 
-**Call shape [`nc_set_meta_block_size`](../document.lm2#L71712):**
+**Call shape [`nc_set_meta_block_size`](../document.lm2#L78873):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_meta_block_size(input_size)
@@ -15381,6 +16195,8 @@ Source: [ddispatch.c:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `size` | `size_t` | The total size of the raw data chunk cache, in bytes. |
 | `nelems` | `size_t` | The number of chunk slots in the raw data chunk cache. |
 | `preemption` | `float` | The preemption, a value between 0 and 1 inclusive that indicates how much chunks that have been fully read are favored for preemption. A value of zero means fully read chunks are treated no differently than other chunks (the preemption is strictly LRU) while a value of one means fully read chunks are always preempted before other chunks. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_set_var_chunk_cache ( int ncid , int varid , size_t size , size_t nelems , float preemption )
@@ -15439,7 +16255,7 @@ netcdf-4 file.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_set_var_chunk_cache`](../document.lm2#L70497):**
+**Call shape [`nc_set_var_chunk_cache`](../document.lm2#L76725):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
@@ -15459,6 +16275,8 @@ Source: [dvar.c:1335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | [in] The ncid of an open file. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_show_metadata ( int ncid )
 ```
@@ -15468,7 +16286,7 @@ Show the netCDF library's in-memory metadata for a file.
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
 
-**Call shape [`nc_show_metadata`](../document.lm2#L63768):**
+**Call shape [`nc_show_metadata`](../document.lm2#L70456):**
 
 ```lm2
 document\netcdf\netcdf\nc_show_metadata(input_ncid)
@@ -15487,6 +16305,8 @@ Source: [dgroup.c:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncerr` | `int` | error number |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 EXTERNL const char * nc_strerror ( int ncerr )
@@ -15520,7 +16340,7 @@ error status returned from any netCDF function call and then exit:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_strerror`](../document.lm2#L63710):**
+**Call shape [`nc_strerror`](../document.lm2#L70398):**
 
 ```lm2
 document\netcdf\netcdf\nc_strerror(input_ncerr)
@@ -15540,6 +16360,8 @@ Source: [derror.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | NetCDF ID, from a previous call to nc_open() or nc_create(). |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int nc_sync ( int ncid )
 ```
@@ -15548,7 +16370,7 @@ EXTERNL int nc_sync ( int ncid )
 
 ::NC_EBADID Invalid ncid passed.
 
-**Call shape [`nc_sync`](../document.lm2#L63774):**
+**Call shape [`nc_sync`](../document.lm2#L70462):**
 
 ```lm2
 document\netcdf\netcdf\nc_sync(input_ncid)
@@ -15569,6 +16391,8 @@ Source: [dfile.c:1157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `ncid` | `int` | NetCDF or group ID, from a previous call to nc_open_par(), nc_create_par(), nc_def_grp(), or associated inquiry functions such as nc_inq_ncid(). |
 | `varid` | `int` | Variable ID |
 | `par_access` | `int` | NC_COLLECTIVE or NC_INDEPENDENT. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nc_var_par_access ( int ncid , int varid , int par_access )
@@ -15628,7 +16452,7 @@ filtered variable to independent access.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`nc_var_par_access`](../document.lm2#L63954):**
+**Call shape [`nc_var_par_access`](../document.lm2#L70642):**
 
 ```lm2
 document\netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
@@ -15648,13 +16472,15 @@ Source: [dparallel.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `ncid` | `int` | file ID |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int ncabort ( int ncid )
 ```
 
 **Result:** 0 for success, -1 for failure.
 
-**Call shape [`ncabort`](../document.lm2#L63780):**
+**Call shape [`ncabort`](../document.lm2#L70468):**
 
 ```lm2
 document\netcdf\netcdf\ncabort(input_ncid)
@@ -15674,9 +16500,11 @@ Source: [dv2i.c:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `ncid_in` | `int` | file ID to copy from. |
 | `varid_in` | `int` | the variable ID or NC_GLOBAL to copy from. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | the name of the attribute. |
+| `name` | `const_char_ptr` | the name of the attribute. |
 | `ncid_out` | `int` | file ID to copy to. |
 | `varid_out` | `int` | the variable ID or NC_GLOBAL to copy to. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncattcopy ( int ncid_in , int varid_in , const char * name , int ncid_out , int varid_out )
@@ -15684,7 +16512,7 @@ EXTERNL int ncattcopy ( int ncid_in , int varid_in , const char * name , int nci
 
 **Result:** 0 for success or -1 for failure.
 
-**Call shape [`ncattcopy`](../document.lm2#L66598):**
+**Call shape [`ncattcopy`](../document.lm2#L71860):**
 
 ```lm2
 document\netcdf\netcdf\ncattcopy(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
@@ -15704,7 +16532,9 @@ Source: [dv2i.c:1495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | file ID |
 | `varid` | `int` | the variable ID. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | the attribute name. |
+| `name` | `const_char_ptr` | the attribute name. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncattdel ( int ncid , int varid , const char * name )
@@ -15712,7 +16542,7 @@ EXTERNL int ncattdel ( int ncid , int varid , const char * name )
 
 **Result:** 1 for success or -1 for failure.
 
-**Call shape [`ncattdel`](../document.lm2#L66546):**
+**Call shape [`ncattdel`](../document.lm2#L71765):**
 
 ```lm2
 document\netcdf\netcdf\ncattdel(input_ncid input_varid input_name)
@@ -15732,8 +16562,10 @@ Source: [dv2i.c:1590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | file ID. |
 | `varid` | `int` | the variable ID or NC_GLOBAL. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | the name of the attribute. |
+| `name` | `const_char_ptr` | the name of the attribute. |
 | `ip` | `@` | pointer that will get the attribute data. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncattget ( int ncid , int varid , const char * name , void * ip )
@@ -15741,7 +16573,7 @@ EXTERNL int ncattget ( int ncid , int varid , const char * name , void * ip )
 
 **Result:** 1 for success or -1 for failure.
 
-**Call shape [`ncattget`](../document.lm2#L66627):**
+**Call shape [`ncattget`](../document.lm2#L72239):**
 
 ```lm2
 document\netcdf\netcdf\ncattget(input_ncid input_varid input_name input_ip)
@@ -15761,9 +16593,11 @@ Source: [dv2i.c:1464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | file ID |
 | `varid` | `int` | the variable ID. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | the name of the attribute. |
-| `xtypep` | `@c.nc_type` | pointer that will get data type. |
+| `name` | `const_char_ptr` | the name of the attribute. |
+| `xtypep` | `@nc_type` | pointer that will get data type. |
 | `lenp` | `@int` | pointer that will get length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncattinq ( int ncid , int varid , const char * name , nc_type * xtypep , int * lenp )
@@ -15772,7 +16606,7 @@ EXTERNL int ncattinq ( int ncid , int varid , const char * name , nc_type * xtyp
 **Result:** 1 for success or -1 for failure. (That's a delightful
 artifact of a by-gone era of C programming, isn't it?)
 
-**Call shape [`ncattinq`](../document.lm2#L66337):**
+**Call shape [`ncattinq`](../document.lm2#L72416):**
 
 ```lm2
 document\netcdf\netcdf\ncattinq(input_ncid input_varid input_name input_xtypep input_lenp)
@@ -15795,13 +16629,15 @@ Source: [dv2i.c:1423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `attnum` | `int` | the number of the attribute. |
 | `name` | `@char` | the name of the attribute. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int ncattname ( int ncid , int varid , int attnum , char * name )
 ```
 
 **Result:** attnum for success or -1 for failure.
 
-**Call shape [`ncattname`](../document.lm2#L69728):**
+**Call shape [`ncattname`](../document.lm2#L75826):**
 
 ```lm2
 document\netcdf\netcdf\ncattname(input_ncid input_varid input_attnum input_name)
@@ -15821,10 +16657,12 @@ Source: [dv2i.c:1528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | file ID |
 | `varid` | `int` | the variable ID or NC_GLOBAL. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | the name of the attribute. |
-| `xtype` | `c.nc_type` | the type of the attribute. |
+| `name` | `const_char_ptr` | the name of the attribute. |
+| `xtype` | `nc_type` | the type of the attribute. |
 | `len` | `int` | the length of the attribute. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | the attribute value. |
+| `op` | `const_void_ptr` | the attribute value. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncattput ( int ncid , int varid , const char * name , nc_type xtype , int len , const void * op )
@@ -15832,7 +16670,7 @@ EXTERNL int ncattput ( int ncid , int varid , const char * name , nc_type xtype 
 
 **Result:** dimid or -1 for failure.
 
-**Call shape [`ncattput`](../document.lm2#L66400):**
+**Call shape [`ncattput`](../document.lm2#L71881):**
 
 ```lm2
 document\netcdf\netcdf\ncattput(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -15852,8 +16690,10 @@ Source: [dv2i.c:1388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | file ID |
 | `varid` | `int` | the variable ID. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | the attribute name. |
-| `newname` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | the new name. |
+| `name` | `const_char_ptr` | the attribute name. |
+| `newname` | `const_char_ptr` | the new name. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncattrename ( int ncid , int varid , const char * name , const char * newname )
@@ -15861,7 +16701,7 @@ EXTERNL int ncattrename ( int ncid , int varid , const char * name , const char 
 
 **Result:** 1 for success or -1 for failure.
 
-**Call shape [`ncattrename`](../document.lm2#L65914):**
+**Call shape [`ncattrename`](../document.lm2#L71830):**
 
 ```lm2
 document\netcdf\netcdf\ncattrename(input_ncid input_varid input_name input_newname)
@@ -15881,13 +16721,15 @@ Source: [dv2i.c:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `tag` | `@` | — |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int ncaux_abort_compound ( void * tag )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`ncaux_abort_compound`](../document.lm2#L71570):**
+**Call shape [`ncaux_abort_compound`](../document.lm2#L78700):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_abort_compound(input_tag)
@@ -15908,10 +16750,12 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tag` | `@` | — |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `field_type` | `c.nc_type` | — |
+| `name` | `const_char_ptr` | — |
+| `field_type` | `nc_type` | — |
 | `ndims` | `int` | — |
-| `dimsizes` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | — |
+| `dimsizes` | `const_int_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_add_field ( void * tag , const char * name , nc_type field_type , int ndims , const int * dimsizes )
@@ -15919,7 +16763,7 @@ EXTERNL int ncaux_add_field ( void * tag , const char * name , nc_type field_typ
 
 **Native result:** `int`.
 
-**Call shape [`ncaux_add_field`](../document.lm2#L71248):**
+**Call shape [`ncaux_add_field`](../document.lm2#L78421):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_add_field(input_tag input_name input_field_type input_ndims input_dimsizes)
@@ -15940,9 +16784,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | — |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `name` | `const_char_ptr` | — |
 | `alignmode` | `int` | — |
 | `tag` | `@@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_begin_compound ( int ncid , const char * name , int alignmode , void * * tag )
@@ -15952,7 +16798,7 @@ This code is a variant of the H5detect.c code from HDF5. Author: D. Heimbigner 1
 
 **Native result:** `int`.
 
-**Call shape [`ncaux_begin_compound`](../document.lm2#L64841):**
+**Call shape [`ncaux_begin_compound`](../document.lm2#L71353):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmode input_tag)
@@ -15973,13 +16819,15 @@ Source: [daux.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `ncclass` | `int` | - type class for which alignment is requested; excludes ENUM\|COMPOUND |
 | `alignp` | `@size_t` | — |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int ncaux_class_alignment ( int ncclass , size_t * alignp )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`ncaux_class_alignment`](../document.lm2#L71046):**
+**Call shape [`ncaux_class_alignment`](../document.lm2#L78075):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_class_alignment(input_ncclass input_alignp)
@@ -16002,6 +16850,8 @@ Source: [daux.c:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `memory` | `@` | — |
 | `count` | `size_t` | — |
 | `copy` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_copy_data ( int ncid , int xtype , void * memory , size_t count , void * copy )
@@ -16029,6 +16879,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `count` | `size_t` | — |
 | `copyp` | `@@` | — |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int ncaux_copy_data_all ( int ncid , int xtype , void * memory , size_t count , void * * copyp )
 ```
@@ -16050,10 +16902,12 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | — |
-| `xtypeid` | `c.nc_type` | — |
+| `xtypeid` | `nc_type` | — |
 | `memory` | `@` | — |
 | `count` | `size_t` | — |
 | `buf` | `@@char` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_dump_data ( int ncid , nc_type xtypeid , void * memory , size_t count , char * * buf )
@@ -16061,7 +16915,7 @@ EXTERNL int ncaux_dump_data ( int ncid , nc_type xtypeid , void * memory , size_
 
 **Native result:** `int`.
 
-**Call shape [`ncaux_dump_data`](../document.lm2#L65605):**
+**Call shape [`ncaux_dump_data`](../document.lm2#L77399):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_dump_data(input_ncid input_xtypeid input_memory input_count input_buf)
@@ -16082,7 +16936,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tag` | `@` | — |
-| `xtypeid` | `@c.nc_type` | — |
+| `xtypeid` | `@nc_type` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_end_compound ( void * tag , nc_type * xtypeid )
@@ -16090,7 +16946,7 @@ EXTERNL int ncaux_end_compound ( void * tag , nc_type * xtypeid )
 
 **Native result:** `int`.
 
-**Call shape [`ncaux_end_compound`](../document.lm2#L71260):**
+**Call shape [`ncaux_end_compound`](../document.lm2#L78433):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
@@ -16110,7 +16966,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | — |
+| `mem` | `@uchar` | — |
 | `decode` | `int` | — |
 
 ```c
@@ -16125,7 +16981,7 @@ else apply the encoding algorithm.
 
 **Native result:** `void`.
 
-**Call shape [`ncaux_h5filterspec_fix8`](../document.lm2#L64646):**
+**Call shape [`ncaux_h5filterspec_fix8`](../document.lm2#L78508):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_h5filterspec_fix8(input_mem input_decode)
@@ -16143,7 +16999,7 @@ Source: [daux.c:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `c.lmx_scientific_formats_netcdf_struct_NC_H5_Filterspec_11693fb165` | — |
+| `f` | `@struct_NC_H5_Filterspec` | — |
 
 ```c
 EXTERNL void ncaux_h5filterspec_free ( struct NC_H5_Filterspec * f )
@@ -16151,7 +17007,7 @@ EXTERNL void ncaux_h5filterspec_free ( struct NC_H5_Filterspec * f )
 
 **Native result:** `void`.
 
-**Call shape [`ncaux_h5filterspec_free`](../document.lm2#L63615):**
+**Call shape [`ncaux_h5filterspec_free`](../document.lm2#L78861):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_h5filterspec_free(input_f)
@@ -16171,10 +17027,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `txt` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | - a string containing the spec as a sequence of constants separated by commas, where first constant is the filter id and the rest are parameters. |
-| `idp` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | - store the parsed filter id here |
+| `txt` | `const_char_ptr` | - a string containing the spec as a sequence of constants separated by commas, where first constant is the filter id and the rest are parameters. |
+| `idp` | `@uint` | - store the parsed filter id here |
 | `nparamsp` | `@size_t` | - store the number of parameters here |
-| `paramsp` | `c.lmx_scientific_formats_netcdf_unsigned_int_e81c80e7c7` | - store the vector of parameters here; caller frees. |
+| `paramsp` | `@@uint` | - store the vector of parameters here; caller frees. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_h5filterspec_parse ( const char * txt , unsigned int * idp , size_t * nparamsp , unsigned int * * paramsp )
@@ -16185,7 +17043,7 @@ Parse a filter spec string into a NC_FILTER_SPEC* Note that this differs from th
 **Result:** NC_NOERR if parse succeeded
 NC_EINVAL otherwise
 
-**Call shape [`ncaux_h5filterspec_parse`](../document.lm2#L64053):**
+**Call shape [`ncaux_h5filterspec_parse`](../document.lm2#L71261):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparamsp input_paramsp)
@@ -16203,9 +17061,11 @@ Source: [daux.c:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `txt` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | - a string containing the parameter string. |
+| `txt` | `const_char_ptr` | - a string containing the parameter string. |
 | `nuiparamsp` | `@size_t` | - store the number of unsigned ints here |
-| `uiparams` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | — |
+| `uiparams` | `@uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_h5filterspec_parse_parameter ( const char * txt , size_t * nuiparamsp , unsigned int * uiparams )
@@ -16216,7 +17076,7 @@ Parse a filter parameter string into a sequence of unsigned ints.
 **Result:** NC_NOERR if parse succeeded
 NC_EINVAL otherwise
 
-**Call shape [`ncaux_h5filterspec_parse_parameter`](../document.lm2#L64558):**
+**Call shape [`ncaux_h5filterspec_parse_parameter`](../document.lm2#L71240):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuiparamsp input_uiparams)
@@ -16234,10 +17094,12 @@ Source: [daux.c:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `txt0` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `txt0` | `const_char_ptr` | — |
 | `formatp` | `@int` | — |
 | `nspecsp` | `@size_t` | — |
-| `vectorp` | `c.lmx_scientific_formats_netcdf_struct_NC_H5_Filterspec_41d9c24a6d` | — |
+| `vectorp` | `@@@struct_NC_H5_Filterspec` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_h5filterspec_parselist ( const char * txt0 , int * formatp , size_t * nspecsp , struct NC_H5_Filterspec * * * vectorp )
@@ -16245,7 +17107,7 @@ EXTERNL int ncaux_h5filterspec_parselist ( const char * txt0 , int * formatp , s
 
 **Native result:** `int`.
 
-**Call shape [`ncaux_h5filterspec_parselist`](../document.lm2#L64528):**
+**Call shape [`ncaux_h5filterspec_parselist`](../document.lm2#L71195):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp input_nspecsp input_vectorp)
@@ -16266,12 +17128,14 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | — |
-| `typeid` | `c.nc_type` | — |
+| `typeid` | `nc_type` | — |
 | `name` | `@char` | — |
 | `size` | `@size_t` | — |
-| `basetypep` | `@c.nc_type` | — |
+| `basetypep` | `@nc_type` | — |
 | `nfieldsp` | `@size_t` | — |
 | `classp` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_inq_any_type ( int ncid , nc_type typeid , char * name , size_t * size , nc_type * basetypep , size_t * nfieldsp , int * classp )
@@ -16279,7 +17143,7 @@ EXTERNL int ncaux_inq_any_type ( int ncid , nc_type typeid , char * name , size_
 
 **Native result:** `int`.
 
-**Call shape [`ncaux_inq_any_type`](../document.lm2#L65757):**
+**Call shape [`ncaux_inq_any_type`](../document.lm2#L77551):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name input_size input_basetypep input_nfieldsp input_classp)
@@ -16299,8 +17163,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ncprop` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | the contents of the _NCProperties attribute. |
+| `ncprop` | `const_char_ptr` | the contents of the _NCProperties attribute. |
 | `pairsp` | `@@@char` | allocate and return a pointer to a NULL terminated vector of (key,value) pairs. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_parse_provenance ( const char * ncprop , char * * * pairsp )
@@ -16313,7 +17179,7 @@ Provide a parser for _NCProperties attribute.
 
 **Result:** NC_NOERR | NC_EXXX
 
-**Call shape [`ncaux_parse_provenance`](../document.lm2#L64542):**
+**Call shape [`ncaux_parse_provenance`](../document.lm2#L71209):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
@@ -16331,8 +17197,10 @@ Source: [daux.c:1307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dirs` | `c.lmx_scientific_formats_netcdf_struct_NCPluginList_dce32bba20` | a pointer to an  NCPluginList object giving the number and vector of directories to which 'dir' argument is appended. |
-| `dir` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `dirs` | `@struct_NCPluginList` | a pointer to an  NCPluginList object giving the number and vector of directories to which 'dir' argument is appended. |
+| `dir` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_append ( struct NCPluginList * dirs , const char * dir )
@@ -16345,7 +17213,7 @@ Modify a plugin path set to append a new directory to the end.
 
 Author: Dennis Heimbigner
 
-**Call shape [`ncaux_plugin_path_append`](../document.lm2#L64622):**
+**Call shape [`ncaux_plugin_path_append`](../document.lm2#L78484):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_append(input_dirs input_dir)
@@ -16363,7 +17231,9 @@ Source: [netcdf_aux.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dirs` | `c.lmx_scientific_formats_netcdf_struct_NCPluginList_dce32bba20` | a pointer to an NCPluginList object giving the number and vector of directories to reclaim |
+| `dirs` | `@struct_NCPluginList` | a pointer to an NCPluginList object giving the number and vector of directories to reclaim |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_clear ( struct NCPluginList * dirs )
@@ -16376,7 +17246,7 @@ Clear the contents of a NCPluginList object.
 
 Author: Dennis Heimbigner
 
-**Call shape [`ncaux_plugin_path_clear`](../document.lm2#L63597):**
+**Call shape [`ncaux_plugin_path_clear`](../document.lm2#L78843):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_clear(input_dirs)
@@ -16394,9 +17264,11 @@ Source: [netcdf_aux.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pathlist` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | a string encoding a list of directories |
+| `pathlist` | `const_char_ptr` | a string encoding a list of directories |
 | `sep` | `char` | one of ';' \| ':' \| '\0' where '\0' means use the platform's default separator. |
-| `dirs` | `c.lmx_scientific_formats_netcdf_struct_NCPluginList_dce32bba20` | a pointer to an  NCPluginPath object for returning the number and vector of directories from the parse. |
+| `dirs` | `@struct_NCPluginList` | a pointer to an  NCPluginPath object for returning the number and vector of directories from the parse. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_parse ( const char * pathlist , char sep , struct NCPluginList * dirs )
@@ -16408,7 +17280,7 @@ Parse a nul-terminated string into a sequence of path directories.
 See also the comments for ncaux_plugin_path_parsen
 Author: Dennis Heimbigner
 
-**Call shape [`ncaux_plugin_path_parse`](../document.lm2#L64070):**
+**Call shape [`ncaux_plugin_path_parse`](../document.lm2#L70737):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_parse(input_pathlist input_sep input_dirs)
@@ -16427,9 +17299,11 @@ Source: [netcdf_aux.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pathlen` | `size_t` | length of pathlist arg |
-| `pathlist` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | a string encoding a list of directories |
+| `pathlist` | `const_char_ptr` | a string encoding a list of directories |
 | `sep` | `char` | one of ';' \| ':' \| '\0' where '\0' means use the platform's default separator. |
-| `dirs` | `c.lmx_scientific_formats_netcdf_struct_NCPluginList_dce32bba20` | a pointer to an  NCPluginPath object for returning the number and vector of directories from the parse. |
+| `dirs` | `@struct_NCPluginList` | a pointer to an  NCPluginPath object for returning the number and vector of directories from the parse. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_parsen ( size_t pathlen , const char * pathlist , char sep , struct NCPluginList * dirs )
@@ -16452,7 +17326,7 @@ The user is then responsible for free'ing that vector
 
 Author: Dennis Heimbigner
 
-**Call shape [`ncaux_plugin_path_parsen`](../document.lm2#L71458):**
+**Call shape [`ncaux_plugin_path_parsen`](../document.lm2#L78529):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist input_sep input_dirs)
@@ -16470,8 +17344,10 @@ Source: [netcdf_aux.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dirs` | `c.lmx_scientific_formats_netcdf_struct_NCPluginList_dce32bba20` | a pointer to an  NCPluginList object giving the number and vector of directories to which 'dir' argument is appended. |
-| `dir` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `dirs` | `@struct_NCPluginList` | a pointer to an  NCPluginList object giving the number and vector of directories to which 'dir' argument is appended. |
+| `dir` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_prepend ( struct NCPluginList * dirs , const char * dir )
@@ -16491,7 +17367,7 @@ WARNING: dirs->dirs may be reallocated.
 
 Author: Dennis Heimbigner
 
-**Call shape [`ncaux_plugin_path_prepend`](../document.lm2#L64632):**
+**Call shape [`ncaux_plugin_path_prepend`](../document.lm2#L78494):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_prepend(input_dirs input_dir)
@@ -16509,7 +17385,9 @@ Source: [daux.c:1160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dirs` | `c.lmx_scientific_formats_netcdf_struct_NCPluginList_dce32bba20` | a pointer to an  NCPluginList object giving the number and vector of directories to reclaim |
+| `dirs` | `@struct_NCPluginList` | a pointer to an  NCPluginList object giving the number and vector of directories to reclaim |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_reclaim ( struct NCPluginList * dirs )
@@ -16522,7 +17400,7 @@ Reclaim a NCPluginList object possibly produced by ncaux_plugin_parse function. 
 
 Author: Dennis Heimbigner
 
-**Call shape [`ncaux_plugin_path_reclaim`](../document.lm2#L63606):**
+**Call shape [`ncaux_plugin_path_reclaim`](../document.lm2#L78852):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_reclaim(input_dirs)
@@ -16543,6 +17421,8 @@ Source: [netcdf_aux.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `pathlen` | `int` | the length of the path argument. |
 | `path` | `@char` | a string into which the current plugin paths are encodeded. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int ncaux_plugin_path_stringget ( int pathlen , char * path )
 ```
@@ -16551,7 +17431,7 @@ Return the current sequence of directories in the internal global plugin path li
 
 **Result:** NC_NOERR | NC_EXXX
 
-**Call shape [`ncaux_plugin_path_stringget`](../document.lm2#L70678):**
+**Call shape [`ncaux_plugin_path_stringget`](../document.lm2#L77707):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_stringget(input_pathlen input_path)
@@ -16569,6 +17449,8 @@ Source: [netcdf_aux.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int ncaux_plugin_path_stringlen ( void )
 ```
@@ -16579,7 +17461,7 @@ Return the length (as in strlen) of the current plugin path directories encoded 
 
 length of the string encoded plugin path or -1 if failed.
 
-**Call shape [`ncaux_plugin_path_stringlen`](../document.lm2#L71536):**
+**Call shape [`ncaux_plugin_path_stringlen`](../document.lm2#L78666):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_stringlen()
@@ -16598,7 +17480,9 @@ Source: [daux.c:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pathlen` | `int` | the length of the path argument. |
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | a string encoding the sequence of directories and using ';' to separate them. |
+| `path` | `const_char_ptr` | a string encoding the sequence of directories and using ';' to separate them. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_stringset ( int pathlen , const char * path )
@@ -16608,7 +17492,7 @@ Set the current sequence of directories in the internal global plugin path list 
 
 **Result:** NC_NOERR | NC_EXXX
 
-**Call shape [`ncaux_plugin_path_stringset`](../document.lm2#L64707):**
+**Call shape [`ncaux_plugin_path_stringset`](../document.lm2#L71336):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_stringset(input_pathlen input_path)
@@ -16626,9 +17510,11 @@ Source: [netcdf_aux.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dirs` | `c.lmx_scientific_formats_netcdf_readonly_struct_NCPluginList_9213f4284f` | a pointer to an  NCPluginList object giving the number and vector of directories to concatenate. |
+| `dirs` | `@const_struct_NCPluginList` | a pointer to an  NCPluginList object giving the number and vector of directories to concatenate. |
 | `sep` | `char` | one of ';', ':', or '\0' |
 | `catp` | `@@char` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_tostring ( const struct NCPluginList * dirs , char sep , char * * catp )
@@ -16652,7 +17538,7 @@ The user is then responsible for free'ing that vector
 
 Author: Dennis Heimbigner
 
-**Call shape [`ncaux_plugin_path_tostring`](../document.lm2#L64607):**
+**Call shape [`ncaux_plugin_path_tostring`](../document.lm2#L78453):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_catp)
@@ -16670,9 +17556,11 @@ Source: [netcdf_aux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `filename` | `const_char_ptr` | — |
 | `sizep` | `@size_t` | — |
 | `content` | `@@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_readfile ( const char * filename , size_t * sizep , void * * content )
@@ -16682,7 +17570,7 @@ Wrappers to export selected functions from libnetcdf
 
 **Native result:** `int`.
 
-**Call shape [`ncaux_readfile`](../document.lm2#L64573):**
+**Call shape [`ncaux_readfile`](../document.lm2#L71224):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_readfile(input_filename input_sizep input_content)
@@ -16704,6 +17592,8 @@ Source: [daux.c:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `xtype` | `int` | type id |
 | `memory` | `@` | to reclaim |
 | `count` | `size_t` | number of instances of the type in memory |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_reclaim_data ( int ncid , int xtype , void * memory , size_t count )
@@ -16736,7 +17626,7 @@ This function is just a wrapper around nc_reclaim_data.
 
 **Result:** error code
 
-**Call shape [`ncaux_reclaim_data`](../document.lm2#L69763):**
+**Call shape [`ncaux_reclaim_data`](../document.lm2#L75862):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
@@ -16759,6 +17649,8 @@ Source: [daux.c:886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `memory` | `@` | to reclaim |
 | `count` | `size_t` | number of instances of the type in memory |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int ncaux_reclaim_data_all ( int ncid , int xtype , void * memory , size_t count )
 ```
@@ -16767,7 +17659,7 @@ This function is just a wrapper around nc_reclaim_data_all.
 
 **Result:** error code
 
-**Call shape [`ncaux_reclaim_data_all`](../document.lm2#L69773):**
+**Call shape [`ncaux_reclaim_data_all`](../document.lm2#L75872):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memory input_count)
@@ -16789,6 +17681,8 @@ Source: [daux.c:908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ncid` | `int` | - only needed for a compound type |
 | `alignp` | `@size_t` | — |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int ncaux_type_alignment ( int xtype , int ncid , size_t * alignp )
 ```
@@ -16797,7 +17691,7 @@ Takes any type
 
 **Native result:** `int`.
 
-**Call shape [`ncaux_type_alignment`](../document.lm2#L70367):**
+**Call shape [`ncaux_type_alignment`](../document.lm2#L76503):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
@@ -16815,9 +17709,11 @@ Source: [daux.c:933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `filename` | `const_char_ptr` | — |
 | `size` | `size_t` | — |
 | `content` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncaux_writefile ( const char * filename , size_t size , void * content )
@@ -16825,7 +17721,7 @@ EXTERNL int ncaux_writefile ( const char * filename , size_t size , void * conte
 
 **Native result:** `int`.
 
-**Call shape [`ncaux_writefile`](../document.lm2#L64587):**
+**Call shape [`ncaux_writefile`](../document.lm2#L71275):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_writefile(input_filename input_size input_content)
@@ -16847,13 +17743,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ncid` | `int` | file ID |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int ncclose ( int ncid )
 ```
 
 **Result:** 0 for success, -1 for failure.
 
-**Call shape [`ncclose`](../document.lm2#L63786):**
+**Call shape [`ncclose`](../document.lm2#L70474):**
 
 ```lm2
 document\netcdf\netcdf\ncclose(input_ncid)
@@ -16871,8 +17769,10 @@ Source: [dv2i.c:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | path and filename of the file to be created. |
+| `path` | `const_char_ptr` | path and filename of the file to be created. |
 | `cmode` | `int` | see nc_create() for full discussion of the create mode. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nccreate ( const char * path , int cmode )
@@ -16880,7 +17780,7 @@ EXTERNL int nccreate ( const char * path , int cmode )
 
 **Result:** the ncid of the created file.
 
-**Call shape [`nccreate`](../document.lm2#L64096):**
+**Call shape [`nccreate`](../document.lm2#L70763):**
 
 ```lm2
 document\netcdf\netcdf\nccreate(input_path input_cmode)
@@ -16899,8 +17799,10 @@ Source: [dv2i.c:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | file ID |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | name of dimension. |
-| `len` | `c.long` | length of the dimension, NC_UNLIMITED for a record dimension. |
+| `name` | `const_char_ptr` | name of dimension. |
+| `len` | `long` | length of the dimension, NC_UNLIMITED for a record dimension. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncdimdef ( int ncid , const char * name , long len )
@@ -16908,7 +17810,7 @@ EXTERNL int ncdimdef ( int ncid , const char * name , long len )
 
 **Result:** dimid or -1 for failure.
 
-**Call shape [`ncdimdef`](../document.lm2#L64824):**
+**Call shape [`ncdimdef`](../document.lm2#L71368):**
 
 ```lm2
 document\netcdf\netcdf\ncdimdef(input_ncid input_name input_len)
@@ -16927,7 +17829,9 @@ Source: [dv2i.c:711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | file ID |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | name of dimension. |
+| `name` | `const_char_ptr` | name of dimension. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncdimid ( int ncid , const char * name )
@@ -16935,7 +17839,7 @@ EXTERNL int ncdimid ( int ncid , const char * name )
 
 **Result:** dimid or -1 for failure.
 
-**Call shape [`ncdimid`](../document.lm2#L64686):**
+**Call shape [`ncdimid`](../document.lm2#L71315):**
 
 ```lm2
 document\netcdf\netcdf\ncdimid(input_ncid input_name)
@@ -16956,7 +17860,9 @@ Source: [dv2i.c:748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ncid` | `int` | file ID |
 | `dimid` | `int` | the dimension ID to learn about |
 | `name` | `@char` | pointer that will get name of dimension. |
-| `lenp` | `@c.long` | pointer that will get length of dimension. |
+| `lenp` | `@long` | pointer that will get length of dimension. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncdiminq ( int ncid , int dimid , char * name , long * lenp )
@@ -16964,7 +17870,7 @@ EXTERNL int ncdiminq ( int ncid , int dimid , char * name , long * lenp )
 
 **Result:** dimid or -1 for failure.
 
-**Call shape [`ncdiminq`](../document.lm2#L69925):**
+**Call shape [`ncdiminq`](../document.lm2#L75980):**
 
 ```lm2
 document\netcdf\netcdf\ncdiminq(input_ncid input_dimid input_name input_lenp)
@@ -16984,7 +17890,9 @@ Source: [dv2i.c:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `ncid` | `int` | file ID |
 | `dimid` | `int` | the dimension ID. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | the new name. |
+| `name` | `const_char_ptr` | the new name. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncdimrename ( int ncid , int dimid , const char * name )
@@ -16992,7 +17900,7 @@ EXTERNL int ncdimrename ( int ncid , int dimid , const char * name )
 
 **Result:** dimid or -1 for failure.
 
-**Call shape [`ncdimrename`](../document.lm2#L66484):**
+**Call shape [`ncdimrename`](../document.lm2#L71703):**
 
 ```lm2
 document\netcdf\netcdf\ncdimrename(input_ncid input_dimid input_name)
@@ -17012,13 +17920,15 @@ Source: [dv2i.c:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `ncid` | `int` | file ID |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int ncendef ( int ncid )
 ```
 
 **Result:** 0 for success, -1 for failure.
 
-**Call shape [`ncendef`](../document.lm2#L63792):**
+**Call shape [`ncendef`](../document.lm2#L70480):**
 
 ```lm2
 document\netcdf\netcdf\ncendef(input_ncid)
@@ -17042,13 +17952,15 @@ Source: [dv2i.c:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `nattsp` | `@int` | pointer that will get number of global attributes. |
 | `unlimdimp` | `@int` | pointer that will get dimension ID of record dimension, or -1 if there is no record dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int ncinquire ( int ncid , int * ndimsp , int * nvarsp , int * nattsp , int * unlimdimp )
 ```
 
 **Result:** 0 for success, -1 for failure.
 
-**Call shape [`ncinquire`](../document.lm2#L71016):**
+**Call shape [`ncinquire`](../document.lm2#L78028):**
 
 ```lm2
 document\netcdf\netcdf\ncinquire(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimp)
@@ -17066,8 +17978,10 @@ Source: [dv2i.c:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | path and filename of the file to be created. |
+| `path` | `const_char_ptr` | path and filename of the file to be created. |
 | `mode` | `int` | see nc_open() for full discussion of the open mode. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncopen ( const char * path , int mode )
@@ -17075,7 +17989,7 @@ EXTERNL int ncopen ( const char * path , int mode )
 
 **Result:** the ncid of the created file.
 
-**Call shape [`ncopen`](../document.lm2#L64108):**
+**Call shape [`ncopen`](../document.lm2#L70775):**
 
 ```lm2
 document\netcdf\netcdf\ncopen(input_path input_mode)
@@ -17093,9 +18007,11 @@ Source: [dv2i.c:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `plist` | `@c.NCproplist` | into which the value is be inserted. |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `value` | `c.uintptr_t` | — |
+| `plist` | `@NCproplist` | into which the value is be inserted. |
+| `key` | `const_char_ptr` | — |
+| `value` | `uintptr_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int ncproplistadd ( NCproplist * plist , const char * key , uintptr_t value )
@@ -17107,7 +18023,7 @@ Add an NCP_CONST  entry to the property list
 
 **Result:** >= 0 if succeed, < 0 if fail
 
-**Call shape [`ncproplistadd`](../seq.lm2#L4225):**
+**Call shape [`ncproplistadd`](../seq.lm2#L4984):**
 
 ```lm2
 seq\netcdf\ncproplistadd(input_plist input_key input_value)
@@ -17125,10 +18041,12 @@ Source: [ncproplist.c:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `plist` | `@c.NCproplist` | into which the value is be inserted. |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `plist` | `@NCproplist` | into which the value is be inserted. |
+| `key` | `const_char_ptr` | — |
 | `value` | `@` | ptr to memory chunk |
-| `size` | `c.uintptr_t` | \|value\| |
+| `size` | `uintptr_t` | \|value\| |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int ncproplistaddbytes ( NCproplist * plist , const char * key , void * value , uintptr_t size )
@@ -17141,7 +18059,7 @@ The proplist takes control of the value => do not free.
 
 **Result:** >= 0 if succeed, < 0 if fail
 
-**Call shape [`ncproplistaddbytes`](../seq.lm2#L4171):**
+**Call shape [`ncproplistaddbytes`](../seq.lm2#L4946):**
 
 ```lm2
 seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
@@ -17159,9 +18077,11 @@ Source: [ncproplist.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `plist` | `@c.NCproplist` | into which the value is be inserted. |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `str` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `plist` | `@NCproplist` | into which the value is be inserted. |
+| `key` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int ncproplistaddstring ( NCproplist * plist , const char * key , const char * str )
@@ -17175,7 +18095,7 @@ The proplist takes control of the value => do not free.
 
 **Result:** >= 0 if succeed, < 0 if fail.
 
-**Call shape [`ncproplistaddstring`](../seq.lm2#L4209):**
+**Call shape [`ncproplistaddstring`](../seq.lm2#L4928):**
 
 ```lm2
 seq\netcdf\ncproplistaddstring(input_plist input_key input_str)
@@ -17193,12 +18113,14 @@ Source: [ncproplist.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `plist` | `@c.NCproplist` | into which the value is be inserted. |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `plist` | `@NCproplist` | into which the value is be inserted. |
+| `key` | `const_char_ptr` | — |
 | `value` | `@` | — |
-| `size` | `c.uintptr_t` | — |
-| `userdata` | `c.uintptr_t` | extra environment data for the reclaim function. |
-| `typefcn` | `c.NCPtypefcn` | the type operations function |
+| `size` | `uintptr_t` | — |
+| `userdata` | `uintptr_t` | extra environment data for the reclaim function. |
+| `typefcn` | `NCPtypefcn` | the type operations function |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int ncproplistaddx ( NCproplist * plist , const char * key , void * value , uintptr_t size , uintptr_t userdata , NCPtypefcn typefcn )
@@ -17212,7 +18134,7 @@ The proplist takes control of the value => do not free.
 
 **Result:** >= 0 if succeed, < 0 otherwise.
 
-**Call shape [`ncproplistaddx`](../seq.lm2#L4193):**
+**Call shape [`ncproplistaddx`](../seq.lm2#L4968):**
 
 ```lm2
 seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_userdata input_typefcn)
@@ -17230,8 +18152,10 @@ Source: [ncproplist.c:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_scientific_formats_netcdf_readonly_NCproplist_515de6e459` | — |
-| `clone` | `@c.NCproplist` | — |
+| `src` | `@const_NCproplist` | — |
+| `clone` | `@NCproplist` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int ncproplistclone ( const NCproplist * src , NCproplist * clone )
@@ -17243,7 +18167,7 @@ Clone using the NCtypefcn to copy values
 
 **Native result:** `int`.
 
-**Call shape [`ncproplistclone`](../seq.lm2#L4153):**
+**Call shape [`ncproplistclone`](../seq.lm2#L5016):**
 
 ```lm2
 seq\netcdf\ncproplistclone(input_src input_clone)
@@ -17261,7 +18185,9 @@ Source: [ncproplist.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.NCproplist` | to reclaim |
+| `arg1` | `@NCproplist` | to reclaim |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int ncproplistfree ( NCproplist * )
@@ -17271,7 +18197,7 @@ Reclaim memory used by a property list
 
 **Result:** >= 0 if succeed, < 0 if fail
 
-**Call shape [`ncproplistfree`](../seq.lm2#L4248):**
+**Call shape [`ncproplistfree`](../seq.lm2#L5059):**
 
 ```lm2
 seq\netcdf\ncproplistfree(input_arg1)
@@ -17289,10 +18215,12 @@ Source: [ncproplist.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_scientific_formats_netcdf_readonly_NCproplist_515de6e459` | to search |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | for which to search |
-| `datap` | `@c.uintptr_t` | returned value |
-| `sizep` | `@c.uintptr_t` | returned size |
+| `arg1` | `@const_NCproplist` | to search |
+| `key` | `const_char_ptr` | for which to search |
+| `datap` | `@uintptr_t` | returned value |
+| `sizep` | `@uintptr_t` | returned size |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int ncproplistget ( const NCproplist * , const char * key , uintptr_t * datap , uintptr_t * sizep )
@@ -17306,7 +18234,7 @@ Lookup key and return value and size
 
 NC_NOERR if key found, NC_ENOOBJECT if key not found; NC_EXXX otherwise
 
-**Call shape [`ncproplistget`](../seq.lm2#L4120):**
+**Call shape [`ncproplistget`](../seq.lm2#L5003):**
 
 ```lm2
 seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
@@ -17324,11 +18252,13 @@ Source: [ncproplist.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_scientific_formats_netcdf_readonly_NCproplist_515de6e459` | to search |
+| `arg1` | `@const_NCproplist` | to search |
 | `i` | `size_t` | which property to get. |
-| `keyp` | `c.lmx_scientific_formats_netcdf_char_const_7780f7913f` | return i'th key |
-| `valuep` | `c.lmx_scientific_formats_netcdf_uintptr_t_const_b8bdc65d8f` | return i'th value return i'th size |
-| `sizep` | `@c.uintptr_t` | — |
+| `keyp` | `char_ptr_const_ptr` | return i'th key |
+| `valuep` | `const_uintptr_t_ptr` | return i'th value return i'th size |
+| `sizep` | `@uintptr_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 OPTEXPORT int ncproplistith ( const NCproplist * , size_t i , char * const * keyp , uintptr_t const * valuep , uintptr_t * sizep )
@@ -17340,7 +18270,7 @@ Get the ith key+value.a
 
 **Result:** NC_NOERR if success, NC_EINVAL otherwise
 
-**Call shape [`ncproplistith`](../seq.lm2#L4140):**
+**Call shape [`ncproplistith`](../seq.lm2#L5036):**
 
 ```lm2
 seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
@@ -17358,6 +18288,8 @@ Source: [ncproplist.c:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 No arguments.
 
+**LMX result type:** `@NCproplist`.
+
 ```c
 OPTEXPORT NCproplist * ncproplistnew ( void )
 ```
@@ -17368,7 +18300,7 @@ Create new empty property list
 
 **Result:** pointer to the created property list.
 
-**Call shape [`ncproplistnew`](../seq.lm2#L4236):**
+**Call shape [`ncproplistnew`](../seq.lm2#L5047):**
 
 ```lm2
 seq\netcdf\ncproplistnew()
@@ -17387,8 +18319,10 @@ Source: [ncproplist.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | file ID |
-| `recnum` | `c.long` | the record number to read. |
+| `recnum` | `long` | the record number to read. |
 | `datap` | `@@` | pointer memory to hold one record's worth of data for all variables. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncrecget ( int ncid , long recnum , void * * datap )
@@ -17396,7 +18330,7 @@ EXTERNL int ncrecget ( int ncid , long recnum , void * * datap )
 
 **Result:** 0 for success, -1 for error.
 
-**Call shape [`ncrecget`](../document.lm2#L65067):**
+**Call shape [`ncrecget`](../document.lm2#L76846):**
 
 ```lm2
 document\netcdf\netcdf\ncrecget(input_ncid input_recnum input_datap)
@@ -17417,7 +18351,9 @@ Source: [dv2i.c:1706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `ncid` | `int` | file ID |
 | `nrecvarsp` | `@int` | pointer that will get number of record variables. |
 | `recvaridsp` | `@int` | pointer that will get array of record variable IDs. |
-| `recsizesp` | `@c.long` | pointer that will get array of record dimension length. |
+| `recsizesp` | `@long` | pointer that will get array of record dimension length. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncrecinq ( int ncid , int * nrecvarsp , int * recvaridsp , long * recsizesp )
@@ -17425,7 +18361,7 @@ EXTERNL int ncrecinq ( int ncid , int * nrecvarsp , int * recvaridsp , long * re
 
 **Result:** oldmode for success or -1 for failure.
 
-**Call shape [`ncrecinq`](../document.lm2#L70970):**
+**Call shape [`ncrecinq`](../document.lm2#L78045):**
 
 ```lm2
 document\netcdf\netcdf\ncrecinq(input_ncid input_nrecvarsp input_recvaridsp input_recsizesp)
@@ -17444,8 +18380,10 @@ Source: [dv2i.c:1651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | file ID |
-| `recnum` | `c.long` | the record number to write. |
-| `datap` | `c.lmx_scientific_formats_netcdf_void_const_0fcde481e9` | pointer to one record's worth of data for all variables. |
+| `recnum` | `long` | the record number to write. |
+| `datap` | `void_ptr_const_ptr` | pointer to one record's worth of data for all variables. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncrecput ( int ncid , long recnum , void * const * datap )
@@ -17453,7 +18391,7 @@ EXTERNL int ncrecput ( int ncid , long recnum , void * const * datap )
 
 **Result:** 0 for success, -1 for error.
 
-**Call shape [`ncrecput`](../document.lm2#L65052):**
+**Call shape [`ncrecput`](../document.lm2#L76861):**
 
 ```lm2
 document\netcdf\netcdf\ncrecput(input_ncid input_recnum input_datap)
@@ -17473,13 +18411,15 @@ Source: [dv2i.c:1738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | file ID |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int ncredef ( int ncid )
 ```
 
 **Result:** 0 for success, -1 for failure.
 
-**Call shape [`ncredef`](../document.lm2#L63798):**
+**Call shape [`ncredef`](../document.lm2#L70486):**
 
 ```lm2
 document\netcdf\netcdf\ncredef(input_ncid)
@@ -17500,13 +18440,15 @@ Source: [dv2i.c:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ncid` | `int` | file ID |
 | `fillmode` | `int` | NC_FILL or NC_NOFILL. |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int ncsetfill ( int ncid , int fillmode )
 ```
 
 **Result:** oldmode for success or -1 for failure.
 
-**Call shape [`ncsetfill`](../document.lm2#L63816):**
+**Call shape [`ncsetfill`](../document.lm2#L70504):**
 
 ```lm2
 document\netcdf\netcdf\ncsetfill(input_ncid input_fillmode)
@@ -17526,13 +18468,15 @@ Source: [dv2i.c:1623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | file ID |
 
+**LMX result type:** `int`.
+
 ```c
 EXTERNL int ncsync ( int ncid )
 ```
 
 **Result:** 0 for success, -1 for failure.
 
-**Call shape [`ncsync`](../document.lm2#L63804):**
+**Call shape [`ncsync`](../document.lm2#L70492):**
 
 ```lm2
 document\netcdf\netcdf\ncsync(input_ncid)
@@ -17550,7 +18494,9 @@ Source: [dv2i.c:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `datatype` | `c.nc_type` | A netCDF atomic type. |
+| `datatype` | `nc_type` | A netCDF atomic type. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int nctypelen ( nc_type datatype )
@@ -17563,7 +18509,7 @@ the in memory to hold one element of this type.
 
 **Result:** Length of the type in bytes, or -1 if type not found.
 
-**Call shape [`nctypelen`](../document.lm2#L63627):**
+**Call shape [`nctypelen`](../document.lm2#L78611):**
 
 ```lm2
 document\netcdf\netcdf\nctypelen(input_datatype)
@@ -17582,10 +18528,12 @@ Source: [dvar.c:1080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | file ID |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | the name of the variable. |
-| `xtype` | `c.nc_type` | the data type of the variable. |
+| `name` | `const_char_ptr` | the name of the variable. |
+| `xtype` | `nc_type` | the data type of the variable. |
 | `ndims` | `int` | the number of dimensions. |
-| `dimidsp` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | array of dimension IDs. |
+| `dimidsp` | `const_int_ptr` | array of dimension IDs. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncvardef ( int ncid , const char * name , nc_type xtype , int ndims , const int * dimidsp )
@@ -17593,7 +18541,7 @@ EXTERNL int ncvardef ( int ncid , const char * name , nc_type xtype , int ndims 
 
 **Result:** varid or -1 for failure.
 
-**Call shape [`ncvardef`](../document.lm2#L64726):**
+**Call shape [`ncvardef`](../document.lm2#L71387):**
 
 ```lm2
 document\netcdf\netcdf\ncvardef(input_ncid input_name input_xtype input_ndims input_dimidsp)
@@ -17613,9 +18561,11 @@ Source: [dv2i.c:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `ncid` | `int` | file ID |
 | `varid` | `int` | the variable ID. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of start values. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of count values. |
+| `startp` | `const_long_ptr` | pointer to array of start values. |
+| `countp` | `const_long_ptr` | pointer to array of count values. |
 | `ip` | `@` | pointer to data. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncvarget ( int ncid , int varid , const long * startp , const long * countp , void * ip )
@@ -17623,7 +18573,7 @@ EXTERNL int ncvarget ( int ncid , int varid , const long * startp , const long *
 
 **Result:** 0 for success or -1 for failure.
 
-**Call shape [`ncvarget`](../document.lm2#L67004):**
+**Call shape [`ncvarget`](../document.lm2#L72836):**
 
 ```lm2
 document\netcdf\netcdf\ncvarget(input_ncid input_varid input_startp input_countp input_ip)
@@ -17643,8 +18593,10 @@ Source: [dv2i.c:1066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | file ID |
 | `varid` | `int` | the variable ID. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of index values. |
+| `indexp` | `const_long_ptr` | pointer to array of index values. |
 | `ip` | `@` | pointer that will get data. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncvarget1 ( int ncid , int varid , const long * indexp , void * ip )
@@ -17652,7 +18604,7 @@ EXTERNL int ncvarget1 ( int ncid , int varid , const long * indexp , void * ip )
 
 **Result:** 0 for success or -1 for failure.
 
-**Call shape [`ncvarget1`](../document.lm2#L67056):**
+**Call shape [`ncvarget1`](../document.lm2#L72870):**
 
 ```lm2
 document\netcdf\netcdf\ncvarget1(input_ncid input_varid input_indexp input_ip)
@@ -17672,11 +18624,13 @@ Source: [dv2i.c:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `ncid` | `int` | file ID |
 | `varid` | `int` | the variable ID. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of start values. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of count values. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of stride values. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of map values. |
+| `startp` | `const_long_ptr` | pointer to array of start values. |
+| `countp` | `const_long_ptr` | pointer to array of count values. |
+| `stridep` | `const_long_ptr` | pointer to array of stride values. |
+| `imapp` | `const_long_ptr` | pointer to array of map values. |
 | `ip` | `@` | pointer to data. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncvargetg ( int ncid , int varid , const long * startp , const long * countp , const long * stridep , const long * imapp , void * ip )
@@ -17684,7 +18638,7 @@ EXTERNL int ncvargetg ( int ncid , int varid , const long * startp , const long 
 
 **Result:** 0 for success or -1 for failure.
 
-**Call shape [`ncvargetg`](../document.lm2#L66985):**
+**Call shape [`ncvargetg`](../document.lm2#L72756):**
 
 ```lm2
 document\netcdf\netcdf\ncvargetg(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -17704,10 +18658,12 @@ Source: [dv2i.c:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | file ID |
 | `varid` | `int` | the variable ID. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of start values. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of count values. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of stride values. |
+| `startp` | `const_long_ptr` | pointer to array of start values. |
+| `countp` | `const_long_ptr` | pointer to array of count values. |
+| `stridep` | `const_long_ptr` | pointer to array of stride values. |
 | `ip` | `@` | pointer to data. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncvargets ( int ncid , int varid , const long * startp , const long * countp , const long * stridep , void * ip )
@@ -17715,7 +18671,7 @@ EXTERNL int ncvargets ( int ncid , int varid , const long * startp , const long 
 
 **Result:** 0 for success or -1 for failure.
 
-**Call shape [`ncvargets`](../document.lm2#L67025):**
+**Call shape [`ncvargets`](../document.lm2#L72798):**
 
 ```lm2
 document\netcdf\netcdf\ncvargets(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -17734,7 +18690,9 @@ Source: [dv2i.c:1161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ncid` | `int` | file ID |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | the name of the variable. |
+| `name` | `const_char_ptr` | the name of the variable. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncvarid ( int ncid , const char * name )
@@ -17742,7 +18700,7 @@ EXTERNL int ncvarid ( int ncid , const char * name )
 
 **Result:** varid or -1 for failure.
 
-**Call shape [`ncvarid`](../document.lm2#L64693):**
+**Call shape [`ncvarid`](../document.lm2#L71322):**
 
 ```lm2
 document\netcdf\netcdf\ncvarid(input_ncid input_name)
@@ -17763,10 +18721,12 @@ Source: [dv2i.c:874](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `ncid` | `int` | file ID |
 | `varid` | `int` | the variable ID. |
 | `name` | `@char` | pointer to array of char that will get name of variable. |
-| `xtypep` | `@c.nc_type` | pointer that will get variable data type. |
+| `xtypep` | `@nc_type` | pointer that will get variable data type. |
 | `ndimsp` | `@int` | pointer that will get number of dimensions. |
 | `dimidsp` | `@int` | pointer to array that will get dimension IDs. |
 | `nattsp` | `@int` | pointer that will get number of variable attributes. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncvarinq ( int ncid , int varid , char * name , nc_type * xtypep , int * ndimsp , int * dimidsp , int * nattsp )
@@ -17774,7 +18734,7 @@ EXTERNL int ncvarinq ( int ncid , int varid , char * name , nc_type * xtypep , i
 
 **Result:** varid or -1 for failure.
 
-**Call shape [`ncvarinq`](../document.lm2#L69962):**
+**Call shape [`ncvarinq`](../document.lm2#L76017):**
 
 ```lm2
 document\netcdf\netcdf\ncvarinq(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
@@ -17794,9 +18754,11 @@ Source: [dv2i.c:902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `ncid` | `int` | file ID |
 | `varid` | `int` | the variable ID. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of start values. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of count values. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | pointer to data. |
+| `startp` | `const_long_ptr` | pointer to array of start values. |
+| `countp` | `const_long_ptr` | pointer to array of count values. |
+| `op` | `const_void_ptr` | pointer to data. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncvarput ( int ncid , int varid , const long * startp , const long * countp , const void * op )
@@ -17804,7 +18766,7 @@ EXTERNL int ncvarput ( int ncid , int varid , const long * startp , const long *
 
 **Result:** 0 for success or -1 for failure.
 
-**Call shape [`ncvarput`](../document.lm2#L66962):**
+**Call shape [`ncvarput`](../document.lm2#L72817):**
 
 ```lm2
 document\netcdf\netcdf\ncvarput(input_ncid input_varid input_startp input_countp input_op)
@@ -17824,8 +18786,10 @@ Source: [dv2i.c:1024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | file ID |
 | `varid` | `int` | the variable ID. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of index values. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | pointer to data. |
+| `indexp` | `const_long_ptr` | pointer to array of index values. |
+| `op` | `const_void_ptr` | pointer to data. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncvarput1 ( int ncid , int varid , const long * indexp , const void * op )
@@ -17833,7 +18797,7 @@ EXTERNL int ncvarput1 ( int ncid , int varid , const long * indexp , const void 
 
 **Result:** 0 for success or -1 for failure.
 
-**Call shape [`ncvarput1`](../document.lm2#L66899):**
+**Call shape [`ncvarput1`](../document.lm2#L72853):**
 
 ```lm2
 document\netcdf\netcdf\ncvarput1(input_ncid input_varid input_indexp input_op)
@@ -17853,11 +18817,13 @@ Source: [dv2i.c:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `ncid` | `int` | file ID |
 | `varid` | `int` | the variable ID. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of start values. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of count values. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of stride values. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of map values. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | pointer to data. |
+| `startp` | `const_long_ptr` | pointer to array of start values. |
+| `countp` | `const_long_ptr` | pointer to array of count values. |
+| `stridep` | `const_long_ptr` | pointer to array of stride values. |
+| `imapp` | `const_long_ptr` | pointer to array of map values. |
+| `op` | `const_void_ptr` | pointer to data. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncvarputg ( int ncid , int varid , const long * startp , const long * countp , const long * stridep , const long * imapp , const void * op )
@@ -17865,7 +18831,7 @@ EXTERNL int ncvarputg ( int ncid , int varid , const long * startp , const long 
 
 **Result:** 0 for success or -1 for failure.
 
-**Call shape [`ncvarputg`](../document.lm2#L66922):**
+**Call shape [`ncvarputg`](../document.lm2#L72733):**
 
 ```lm2
 document\netcdf\netcdf\ncvarputg(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -17885,10 +18851,12 @@ Source: [dv2i.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | file ID |
 | `varid` | `int` | the variable ID. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of start values. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of count values. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer to array of stride values. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | pointer to data. |
+| `startp` | `const_long_ptr` | pointer to array of start values. |
+| `countp` | `const_long_ptr` | pointer to array of count values. |
+| `stridep` | `const_long_ptr` | pointer to array of stride values. |
+| `op` | `const_void_ptr` | pointer to data. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncvarputs ( int ncid , int varid , const long * startp , const long * countp , const long * stridep , const void * op )
@@ -17896,7 +18864,7 @@ EXTERNL int ncvarputs ( int ncid , int varid , const long * startp , const long 
 
 **Result:** 0 for success or -1 for failure.
 
-**Call shape [`ncvarputs`](../document.lm2#L66943):**
+**Call shape [`ncvarputs`](../document.lm2#L72777):**
 
 ```lm2
 document\netcdf\netcdf\ncvarputs(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -17916,7 +18884,9 @@ Source: [dv2i.c:1108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ncid` | `int` | file ID |
 | `varid` | `int` | the variable ID. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | the new name. |
+| `name` | `const_char_ptr` | the new name. |
+
+**LMX result type:** `int`.
 
 ```c
 EXTERNL int ncvarrename ( int ncid , int varid , const char * name )
@@ -17924,7 +18894,7 @@ EXTERNL int ncvarrename ( int ncid , int varid , const char * name )
 
 **Result:** varid or -1 for failure.
 
-**Call shape [`ncvarrename`](../document.lm2#L66554):**
+**Call shape [`ncvarrename`](../document.lm2#L71773):**
 
 ```lm2
 document\netcdf\netcdf\ncvarrename(input_ncid input_varid input_name)
@@ -17948,7 +18918,7 @@ static void util_initialize ( void )
 
 **Native result:** `void`.
 
-**Call shape [`util_initialize`](../document.lm2#L71560):**
+**Call shape [`util_initialize`](../document.lm2#L78690):**
 
 ```lm2
 document\netcdf\netcdf\util_initialize()
@@ -17968,7 +18938,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
 
 ```c
 static void vlistexpand ( VList * l )
@@ -17976,7 +18946,7 @@ static void vlistexpand ( VList * l )
 
 **Native result:** `void`.
 
-**Call shape [`vlistexpand`](../document.lm2#L71608):**
+**Call shape [`vlistexpand`](../document.lm2#L78738):**
 
 ```lm2
 document\netcdf\netcdf\vlistexpand(input_l)
@@ -17996,7 +18966,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
+
+**LMX result type:** `@`.
 
 ```c
 static void * vlistfirst ( VList * l )
@@ -18004,7 +18976,7 @@ static void * vlistfirst ( VList * l )
 
 **Native result:** `void *`.
 
-**Call shape [`vlistfirst`](../document.lm2#L71600):**
+**Call shape [`vlistfirst`](../document.lm2#L78730):**
 
 ```lm2
 document\netcdf\netcdf\vlistfirst(input_l)
@@ -18024,7 +18996,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
 
 ```c
 static void vlistfree ( VList * l )
@@ -18032,7 +19004,7 @@ static void vlistfree ( VList * l )
 
 **Native result:** `void`.
 
-**Call shape [`vlistfree`](../document.lm2#L71613):**
+**Call shape [`vlistfree`](../document.lm2#L78743):**
 
 ```lm2
 document\netcdf\netcdf\vlistfree(input_l)
@@ -18052,7 +19024,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
 
 ```c
 static void vlistfreeall ( VList * l )
@@ -18060,7 +19032,7 @@ static void vlistfreeall ( VList * l )
 
 **Native result:** `void`.
 
-**Call shape [`vlistfreeall`](../document.lm2#L71618):**
+**Call shape [`vlistfreeall`](../document.lm2#L78748):**
 
 ```lm2
 document\netcdf\netcdf\vlistfreeall(input_l)
@@ -18080,8 +19052,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
 | `index` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 static void * vlistget ( VList * l , size_t index )
@@ -18089,7 +19063,7 @@ static void * vlistget ( VList * l , size_t index )
 
 **Native result:** `void *`.
 
-**Call shape [`vlistget`](../document.lm2#L71283):**
+**Call shape [`vlistget`](../document.lm2#L78282):**
 
 ```lm2
 document\netcdf\netcdf\vlistget(input_l input_index)
@@ -18109,7 +19083,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
 | `pos` | `size_t` | — |
 | `elem` | `@` | — |
 
@@ -18119,7 +19093,7 @@ static void vlistinsert ( VList * l , size_t pos , void * elem )
 
 **Native result:** `void`.
 
-**Call shape [`vlistinsert`](../document.lm2#L71307):**
+**Call shape [`vlistinsert`](../document.lm2#L78306):**
 
 ```lm2
 document\netcdf\netcdf\vlistinsert(input_l input_pos input_elem)
@@ -18139,6 +19113,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@VList`.
+
 ```c
 static VList * vlistnew ( void )
 ```
@@ -18147,7 +19123,7 @@ Forward
 
 **Native result:** `VList *`.
 
-**Call shape [`vlistnew`](../document.lm2#L71545):**
+**Call shape [`vlistnew`](../document.lm2#L78675):**
 
 ```lm2
 document\netcdf\netcdf\vlistnew()
@@ -18165,7 +19141,7 @@ Source: [netcdf_vutils.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
 | `elem` | `@` | — |
 
 ```c
@@ -18174,7 +19150,7 @@ static void vlistpush ( VList * l , void * elem )
 
 **Native result:** `void`.
 
-**Call shape [`vlistpush`](../document.lm2#L71271):**
+**Call shape [`vlistpush`](../document.lm2#L78270):**
 
 ```lm2
 document\netcdf\netcdf\vlistpush(input_l input_elem)
@@ -18194,8 +19170,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
 | `pos` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 static void * vlistremove ( VList * l , size_t pos )
@@ -18203,7 +19181,7 @@ static void * vlistremove ( VList * l , size_t pos )
 
 **Native result:** `void *`.
 
-**Call shape [`vlistremove`](../document.lm2#L71294):**
+**Call shape [`vlistremove`](../document.lm2#L78293):**
 
 ```lm2
 document\netcdf\netcdf\vlistremove(input_l input_pos)
@@ -18223,8 +19201,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@c.VString` | — |
-| `elem` | `c.lmx_scientific_formats_netcdf_readonly_char_939cac4f77` | — |
+| `vs` | `@VString` | — |
+| `elem` | `const_char` | — |
 
 ```c
 static void vsappend ( VString * vs , const char elem )
@@ -18232,7 +19210,7 @@ static void vsappend ( VString * vs , const char elem )
 
 **Native result:** `void`.
 
-**Call shape [`vsappend`](../document.lm2#L71331):**
+**Call shape [`vsappend`](../document.lm2#L78317):**
 
 ```lm2
 document\netcdf\netcdf\vsappend(input_vs input_elem)
@@ -18252,8 +19230,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@c.VString` | — |
-| `elem` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `vs` | `@VString` | — |
+| `elem` | `const_char_ptr` | — |
 | `n` | `size_t` | — |
 
 ```c
@@ -18262,7 +19240,7 @@ static void vsappendn ( VString * vs , const char * elem , size_t n )
 
 **Native result:** `void`.
 
-**Call shape [`vsappendn`](../document.lm2#L71320):**
+**Call shape [`vsappendn`](../document.lm2#L78330):**
 
 ```lm2
 document\netcdf\netcdf\vsappendn(input_vs input_elem input_n)
@@ -18282,7 +19260,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
+
+**LMX result type:** `@VString`.
 
 ```c
 static VString * vsclone ( VString * vs )
@@ -18290,7 +19270,7 @@ static VString * vsclone ( VString * vs )
 
 **Native result:** `VString *`.
 
-**Call shape [`vsclone`](../document.lm2#L71628):**
+**Call shape [`vsclone`](../document.lm2#L78758):**
 
 ```lm2
 document\netcdf\netcdf\vsclone(input_vs)
@@ -18310,7 +19290,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
 
 ```c
 static void vsexpand ( VString * vs )
@@ -18318,7 +19298,7 @@ static void vsexpand ( VString * vs )
 
 **Native result:** `void`.
 
-**Call shape [`vsexpand`](../document.lm2#L71645):**
+**Call shape [`vsexpand`](../document.lm2#L78775):**
 
 ```lm2
 document\netcdf\netcdf\vsexpand(input_vs)
@@ -18338,7 +19318,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 static char * vsextract ( VString * vs )
@@ -18346,7 +19328,7 @@ static char * vsextract ( VString * vs )
 
 **Native result:** `char *`.
 
-**Call shape [`vsextract`](../document.lm2#L71637):**
+**Call shape [`vsextract`](../document.lm2#L78767):**
 
 ```lm2
 document\netcdf\netcdf\vsextract(input_vs)
@@ -18366,7 +19348,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
 
 ```c
 static void vsfree ( VString * vs )
@@ -18374,7 +19356,7 @@ static void vsfree ( VString * vs )
 
 **Native result:** `void`.
 
-**Call shape [`vsfree`](../document.lm2#L71650):**
+**Call shape [`vsfree`](../document.lm2#L78780):**
 
 ```lm2
 document\netcdf\netcdf\vsfree(input_vs)
@@ -18394,8 +19376,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
 | `index` | `size_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 static char * vsgetp ( VString * vs , size_t index )
@@ -18403,7 +19387,7 @@ static char * vsgetp ( VString * vs , size_t index )
 
 **Native result:** `char *`.
 
-**Call shape [`vsgetp`](../document.lm2#L71356):**
+**Call shape [`vsgetp`](../document.lm2#L78355):**
 
 ```lm2
 document\netcdf\netcdf\vsgetp(input_vs input_index)
@@ -18423,9 +19407,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
 | `pos` | `size_t` | where to insert; if pos > \|vs->content\| then expand vs. |
-| `s` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | — |
+| `s` | `const_void_ptr` | — |
 | `slen` | `size_t` | — |
 
 ```c
@@ -18434,7 +19418,7 @@ static void vsinsertn ( VString * vs , size_t pos , const void * s , size_t slen
 
 **Native result:** `void`.
 
-**Call shape [`vsinsertn`](../document.lm2#L71391):**
+**Call shape [`vsinsertn`](../document.lm2#L78390):**
 
 ```lm2
 document\netcdf\netcdf\vsinsertn(input_vs input_pos input_s input_slen)
@@ -18452,13 +19436,15 @@ Source: [netcdf_vutils.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 No arguments.
 
+**LMX result type:** `@VString`.
+
 ```c
 static VString * vsnew ( void )
 ```
 
 **Native result:** `VString *`.
 
-**Call shape [`vsnew`](../document.lm2#L71553):**
+**Call shape [`vsnew`](../document.lm2#L78683):**
 
 ```lm2
 document\netcdf\netcdf\vsnew()
@@ -18478,7 +19464,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
 | `pos` | `size_t` | where to remove; if pos > \|vs->content\| then do nothing |
 | `elide` | `size_t` | no. of elems remove |
 
@@ -18488,7 +19474,7 @@ static void vsremoven ( VString * vs , size_t pos , size_t elide )
 
 **Native result:** `void`.
 
-**Call shape [`vsremoven`](../document.lm2#L71404):**
+**Call shape [`vsremoven`](../document.lm2#L78403):**
 
 ```lm2
 document\netcdf\netcdf\vsremoven(input_vs input_pos input_elide)
@@ -18506,7 +19492,7 @@ Source: [netcdf_vutils.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@c.VString` | the array to expand |
+| `vs` | `@VString` | the array to expand |
 | `newalloc` | `size_t` | make sure alloc is at least this amount |
 
 ```c
@@ -18515,7 +19501,7 @@ static void vssetalloc ( VString * vs , size_t newalloc )
 
 **Native result:** `void`.
 
-**Call shape [`vssetalloc`](../document.lm2#L71366):**
+**Call shape [`vssetalloc`](../document.lm2#L78365):**
 
 ```lm2
 document\netcdf\netcdf\vssetalloc(input_vs input_newalloc)
@@ -18533,7 +19519,7 @@ Source: [netcdf_vutils.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
 | `contents` | `@char` | — |
 | `length` | `size_t` | — |
 
@@ -18543,7 +19529,7 @@ static void vssetcontents ( VString * vs , char * contents , size_t length )
 
 **Native result:** `void`.
 
-**Call shape [`vssetcontents`](../document.lm2#L71344):**
+**Call shape [`vssetcontents`](../document.lm2#L78343):**
 
 ```lm2
 document\netcdf\netcdf\vssetcontents(input_vs input_contents input_length)
@@ -18563,7 +19549,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
 | `newlen` | `size_t` | — |
 
 ```c
@@ -18572,7 +19558,7 @@ static void vssetlength ( VString * vs , size_t newlen )
 
 **Native result:** `void`.
 
-**Call shape [`vssetlength`](../document.lm2#L71376):**
+**Call shape [`vssetlength`](../document.lm2#L78375):**
 
 ```lm2
 document\netcdf\netcdf\vssetlength(input_vs input_newlen)

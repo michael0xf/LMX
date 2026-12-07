@@ -4,6 +4,7 @@ C99Help_control_extra_coremqtt:
     []char: component "control_extra:coremqtt"
     []char: revision "2026-12-06"
     []char: adapterFile "net.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/control_extra_coremqtt.lmx"
     []char: methodGuide "help/control_extra_coremqtt.md#method-capi_587391547ed397fb"
     Brief:
@@ -13,8 +14,8 @@ C99Help_control_extra_coremqtt:
         []char: nativeSymbol "MQTT_GetPacketId"
         []char: cDeclaration "uint16_t MQTT_GetPacketId ( MQTTContext_t * pContext )"
         []char: nativeResult "uint16_t"
-        []char: resultModel "c.uint16_t"
-        []char: adapterResult "c.uint16_t"
+        []char: resultModel "uint16_t"
+        []char: adapterResult "uint16_t"
         []char: version "5.0.2"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -42,12 +43,12 @@ C99Help_control_extra_coremqtt:
             []char: meaning "A valid initialized MQTTContext_t with nextPacketId = 1 and no active operations, reset before this test."
     ---
     Contracts:
-        ObserveNextPacketId :: (@c.MQTTContext_t: input0; c.uint16_t: nativeResult; return: u16)
+        ObserveNextPacketId :: (@net\mqtt\coremqtt\MQTTContext_t: input0; uint16_t: nativeResult; return: uint16_t)
     ---
     Examples:
         usage:
-            @c.MQTTContext_t: pContext
-            return: c.uint16_t
+            @net\mqtt\coremqtt\MQTTContext_t: pContext
+            return: uint16_t
             run:
                 return: net\mqtt\MQTT_GetPacketId(pContext)
     ---
@@ -61,20 +62,20 @@ C99Help_control_extra_coremqtt:
         observationNextPacketId:
             []char: argument "observeNextPacketId"
             []char: meaning "Read the actual updated context field nextPacketId."
-            []char: resultType "u16"
+            []char: resultType "uint16_t"
             []char: expected "2"
         behavior:
-            @c.MQTTContext_t: pContext
+            @net\mqtt\coremqtt\MQTTContext_t: pContext
             @C99Help_control_extra_coremqtt\Contracts\ObserveNextPacketId: observeNextPacketId
             return: int
             check:
                 throws: copy(@observeNextPacketId\throws)
                 @C99Help_control_extra_coremqtt\Contracts\ObserveNextPacketId: savedNextPacketId observeNextPacketId
-                @c.MQTTContext_t: input00_00 pContext
-                c.uint16_t: actual00 C99Help_control_extra_coremqtt\Examples\usage\run(input00_00)
+                @net\mqtt\coremqtt\MQTTContext_t: input00_00 pContext
+                uint16_t: actual00 C99Help_control_extra_coremqtt\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0
-                u16: observed0NextPacketId savedNextPacketId(input00_00 actual00)
+                uint16_t: observed0NextPacketId savedNextPacketId(input00_00 actual00)
                 if: observed0NextPacketId != (2)
                     return: 0
                 return: 1

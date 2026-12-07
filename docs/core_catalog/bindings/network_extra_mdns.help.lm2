@@ -4,6 +4,7 @@ C99Help_network_extra_mdns:
     []char: component "network_extra:mdns"
     []char: revision "2026-12-06"
     []char: adapterFile "net.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/network_extra_mdns.lmx"
     []char: methodGuide "help/network_extra_mdns.md#method-capi_37a84d2fbf02d1ca"
     Brief:
@@ -13,8 +14,8 @@ C99Help_network_extra_mdns:
         []char: nativeSymbol "mdns_ntohs"
         []char: cDeclaration "static inline uint16_t mdns_ntohs ( const void * data )"
         []char: nativeResult "uint16_t"
-        []char: resultModel "c.uint16_t"
-        []char: adapterResult "c.uint16_t"
+        []char: resultModel "uint16_t"
+        []char: adapterResult "uint16_t"
         []char: version "snapshot a569c4759bd4"
         []char: license "Unlicense"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -41,8 +42,8 @@ C99Help_network_extra_mdns:
     ---
     Examples:
         usage:
-            c.lmx_network_extra_mdns_readonly_void_1a744a92d1: data
-            return: c.uint16_t
+            const_void_ptr: data
+            return: uint16_t
             run:
                 return: net\discovery\mdns_ntohs(data)
     ---
@@ -54,11 +55,11 @@ C99Help_network_extra_mdns:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Decode the two DNS wire bytes 0x12, 0x34 as the integer 4660."
         behavior:
-            c.lmx_network_extra_mdns_readonly_void_1a744a92d1: data
+            const_void_ptr: data
             return: int
             check:
-                c.lmx_network_extra_mdns_readonly_void_1a744a92d1: input00_00 data
-                c.uint16_t: actual00 C99Help_network_extra_mdns\Examples\usage\run(input00_00)
+                const_void_ptr: input00_00 data
+                uint16_t: actual00 C99Help_network_extra_mdns\Examples\usage\run(input00_00)
                 if: actual00 != (4660)
                     return: 0
                 return: 1

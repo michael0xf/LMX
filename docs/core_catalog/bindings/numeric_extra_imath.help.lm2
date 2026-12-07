@@ -4,6 +4,7 @@ C99Help_numeric_extra_imath:
     []char: component "numeric_extra:imath"
     []char: revision "2026-12-06"
     []char: adapterFile "number.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/numeric_extra_imath.lmx"
     []char: methodGuide "help/numeric_extra_imath.md#method-capi_c005a5e48cc4df6e"
     Brief:
@@ -41,7 +42,7 @@ C99Help_numeric_extra_imath:
     ---
     Examples:
         usage:
-            c.mp_int: z
+            number\bigint\imath\mp_int: z
             return: int
             run:
                 return: number\bigint\mp_int_compare_zero(z)
@@ -54,10 +55,10 @@ C99Help_numeric_extra_imath:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compare an initialized arbitrary-precision integer containing 42 with zero."
         behavior:
-            c.mp_int: z
+            number\bigint\imath\mp_int: z
             return: int
             check:
-                c.mp_int: input00_00 z
+                number\bigint\imath\mp_int: input00_00 z
                 int: actual00 C99Help_numeric_extra_imath\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0

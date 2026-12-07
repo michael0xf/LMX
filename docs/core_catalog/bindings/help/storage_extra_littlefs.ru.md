@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.uint32_t` | — |
-| `alignment` | `c.uint32_t` | — |
+| `a` | `uint32_t` | — |
+| `alignment` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t lfs_aligndown ( uint32_t a , uint32_t alignment )
@@ -22,9 +24,9 @@ static inline uint32_t lfs_aligndown ( uint32_t a , uint32_t alignment )
 
 Выровнять по ближайшему размеру, кратному размеру
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`lfs_aligndown`](../fs.lm2#L2093):**
+**Форма вызова [`lfs_aligndown`](../fs.lm2#L3183):**
 
 ```lm2
 fs\littlefs\lfs_aligndown(input_a input_alignment)
@@ -42,16 +44,18 @@ fs\littlefs\lfs_aligndown(input_a input_alignment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.uint32_t` | — |
-| `alignment` | `c.uint32_t` | — |
+| `a` | `uint32_t` | — |
+| `alignment` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t lfs_alignup ( uint32_t a , uint32_t alignment )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`lfs_alignup`](../fs.lm2#L2099):**
+**Форма вызова [`lfs_alignup`](../fs.lm2#L3189):**
 
 ```lm2
 fs\littlefs\lfs_alignup(input_a input_alignment)
@@ -71,9 +75,11 @@ fs\littlefs\lfs_alignup(input_a input_alignment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc` | `c.uint32_t` | — |
-| `buffer` | `c.lmx_storage_extra_littlefs_readonly_void_e7650b1416` | — |
+| `crc` | `uint32_t` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t lfs_crc ( uint32_t crc , const void * buffer , size_t size )
@@ -81,9 +87,9 @@ uint32_t lfs_crc ( uint32_t crc , const void * buffer , size_t size )
 
 Программная реализация CRC с небольшой справочной таблицей
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`lfs_crc`](../fs.lm2#L2145):**
+**Форма вызова [`lfs_crc`](../fs.lm2#L3052):**
 
 ```lm2
 fs\littlefs\lfs_crc(input_crc input_buffer input_size)
@@ -101,7 +107,9 @@ fs\littlefs\lfs_crc(input_crc input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.uint32_t` | — |
+| `a` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t lfs_ctz ( uint32_t a )
@@ -109,9 +117,9 @@ static inline uint32_t lfs_ctz ( uint32_t a )
 
 Подсчитайте количество конечных двоичных нулей в lfs_ctz(0) , может быть неопределенным.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`lfs_ctz`](../fs.lm2#L2047):**
+**Форма вызова [`lfs_ctz`](../fs.lm2#L3137):**
 
 ```lm2
 fs\littlefs\lfs_ctz(input_a)
@@ -129,8 +137,10 @@ fs\littlefs\lfs_ctz(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `dir` | `@c.lfs_dir_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `dir` | `@lfs_dir_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_dir_close ( lfs_t * lfs , lfs_dir_t * dir )
@@ -141,9 +151,9 @@ int lfs_dir_close ( lfs_t * lfs , lfs_dir_t * dir )
 Освобождает все выделенные ресурсы.
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_dir_close`](../fs.lm2#L2346):**
+**Форма вызова [`lfs_dir_close`](../fs.lm2#L2812):**
 
 ```lm2
 fs\littlefs\lfs_dir_close(input_lfs input_dir)
@@ -161,9 +171,11 @@ fs\littlefs\lfs_dir_close(input_lfs input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `dir` | `@c.lfs_dir_t` | — |
-| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `lfs` | `@lfs_t` | — |
+| `dir` | `@lfs_dir_t` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_dir_open ( lfs_t * lfs , lfs_dir_t * dir , const char * path )
@@ -174,9 +186,9 @@ int lfs_dir_open ( lfs_t * lfs , lfs_dir_t * dir , const char * path )
 После открытия каталога его можно использовать с чтением для перебора файлов.
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_dir_open`](../fs.lm2#L2383):**
+**Форма вызова [`lfs_dir_open`](../fs.lm2#L2846):**
 
 ```lm2
 fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
@@ -194,9 +206,11 @@ fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `dir` | `@c.lfs_dir_t` | — |
-| `info` | `c.lmx_storage_extra_littlefs_struct_lfs_info_69926301f2` | — |
+| `lfs` | `@lfs_t` | — |
+| `dir` | `@lfs_dir_t` | — |
+| `info` | `@struct_lfs_info` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_dir_read ( lfs_t * lfs , lfs_dir_t * dir , struct lfs_info * info )
@@ -207,9 +221,9 @@ int lfs_dir_read ( lfs_t * lfs , lfs_dir_t * dir , struct lfs_info * info )
 Заполняет информационную structure на основе указанного файла или каталога.
 Возвращает положительное значение в случае успеха, 0 в конце каталога или отрицательный error code в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_dir_read`](../fs.lm2#L2398):**
+**Форма вызова [`lfs_dir_read`](../fs.lm2#L2876):**
 
 ```lm2
 fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
@@ -227,8 +241,10 @@ fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `dir` | `@c.lfs_dir_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `dir` | `@lfs_dir_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_dir_rewind ( lfs_t * lfs , lfs_dir_t * dir )
@@ -238,9 +254,9 @@ int lfs_dir_rewind ( lfs_t * lfs , lfs_dir_t * dir )
 
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_dir_rewind`](../fs.lm2#L2353):**
+**Форма вызова [`lfs_dir_rewind`](../fs.lm2#L2819):**
 
 ```lm2
 fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
@@ -258,9 +274,11 @@ fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `dir` | `@c.lfs_dir_t` | — |
-| `off` | `c.lfs_off_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `dir` | `@lfs_dir_t` | — |
+| `off` | `lfs_off_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_dir_seek ( lfs_t * lfs , lfs_dir_t * dir , lfs_off_t off )
@@ -272,9 +290,9 @@ int lfs_dir_seek ( lfs_t * lfs , lfs_dir_t * dir , lfs_off_t off )
 
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_dir_seek`](../fs.lm2#L2368):**
+**Форма вызова [`lfs_dir_seek`](../fs.lm2#L2861):**
 
 ```lm2
 fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
@@ -292,8 +310,10 @@ fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `dir` | `@c.lfs_dir_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `dir` | `@lfs_dir_t` | — |
+
+**Тип результата LMX:** `lfs_soff_t`.
 
 ```c
 lfs_soff_t lfs_dir_tell ( lfs_t * lfs , lfs_dir_t * dir )
@@ -305,9 +325,9 @@ lfs_soff_t lfs_dir_tell ( lfs_t * lfs , lfs_dir_t * dir )
 
 Возвращает позицию каталога или отрицательный error code в случае сбоя.
 
-**Native result:** `lfs_soff_t`.
+**Нативный результат:** `lfs_soff_t`.
 
-**Форма вызова [`lfs_dir_tell`](../fs.lm2#L2334):**
+**Форма вызова [`lfs_dir_tell`](../fs.lm2#L2831):**
 
 ```lm2
 fs\littlefs\lfs_dir_tell(input_lfs input_dir)
@@ -325,8 +345,10 @@ fs\littlefs\lfs_dir_tell(input_lfs input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `file` | `@c.lfs_file_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `file` | `@lfs_file_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_file_close ( lfs_t * lfs , lfs_file_t * file )
@@ -338,9 +360,9 @@ int lfs_file_close ( lfs_t * lfs , lfs_file_t * file )
 
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_file_close`](../fs.lm2#L2430):**
+**Форма вызова [`lfs_file_close`](../fs.lm2#L2889):**
 
 ```lm2
 fs\littlefs\lfs_file_close(input_lfs input_file)
@@ -358,10 +380,12 @@ fs\littlefs\lfs_file_close(input_lfs input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `file` | `@c.lfs_file_t` | — |
-| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `lfs` | `@lfs_t` | — |
+| `file` | `@lfs_file_t` | — |
+| `path` | `const_char_ptr` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_file_open ( lfs_t * lfs , lfs_file_t * file , const char * path , int flags )
@@ -373,9 +397,9 @@ int lfs_file_open ( lfs_t * lfs , lfs_file_t * file , const char * path , int fl
 
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_file_open`](../fs.lm2#L2510):**
+**Форма вызова [`lfs_file_open`](../fs.lm2#L2939):**
 
 ```lm2
 fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
@@ -393,11 +417,13 @@ fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `file` | `@c.lfs_file_t` | — |
-| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `lfs` | `@lfs_t` | — |
+| `file` | `@lfs_file_t` | — |
+| `path` | `const_char_ptr` | — |
 | `flags` | `int` | — |
-| `config` | `c.lmx_storage_extra_littlefs_readonly_struct_lfs_file_config_033578541a` | — |
+| `config` | `@const_struct_lfs_file_config` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_file_opencfg ( lfs_t * lfs , lfs_file_t * file , const char * path , int flags , const struct lfs_file_config * config )
@@ -411,9 +437,9 @@ int lfs_file_opencfg ( lfs_t * lfs , lfs_file_t * file , const char * path , int
 
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_file_opencfg`](../fs.lm2#L2529):**
+**Форма вызова [`lfs_file_opencfg`](../fs.lm2#L2958):**
 
 ```lm2
 fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
@@ -431,10 +457,12 @@ fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `file` | `@c.lfs_file_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `file` | `@lfs_file_t` | — |
 | `buffer` | `@` | — |
-| `size` | `c.lfs_size_t` | — |
+| `size` | `lfs_size_t` | — |
+
+**Тип результата LMX:** `lfs_ssize_t`.
 
 ```c
 lfs_ssize_t lfs_file_read ( lfs_t * lfs , lfs_file_t * file , void * buffer , lfs_size_t size )
@@ -445,9 +473,9 @@ lfs_ssize_t lfs_file_read ( lfs_t * lfs , lfs_file_t * file , void * buffer , lf
 Принимает buffer и размер, указывающий, где хранить считанные данные.
 Возвращает количество прочитанных byte или отрицательный error code в случае сбоя.
 
-**Native result:** `lfs_ssize_t`.
+**Нативный результат:** `lfs_ssize_t`.
 
-**Форма вызова [`lfs_file_read`](../fs.lm2#L2546):**
+**Форма вызова [`lfs_file_read`](../fs.lm2#L3024):**
 
 ```lm2
 fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
@@ -465,8 +493,10 @@ fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `file` | `@c.lfs_file_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `file` | `@lfs_file_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_file_rewind ( lfs_t * lfs , lfs_file_t * file )
@@ -477,9 +507,9 @@ int lfs_file_rewind ( lfs_t * lfs , lfs_file_t * file )
 Эквивалент lfs_file_seek(lfs, file, 0, LFS_SEEK_SET)
 . Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_file_rewind`](../fs.lm2#L2437):**
+**Форма вызова [`lfs_file_rewind`](../fs.lm2#L2896):**
 
 ```lm2
 fs\littlefs\lfs_file_rewind(input_lfs input_file)
@@ -497,10 +527,12 @@ fs\littlefs\lfs_file_rewind(input_lfs input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `file` | `@c.lfs_file_t` | — |
-| `off` | `c.lfs_soff_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `file` | `@lfs_file_t` | — |
+| `off` | `lfs_soff_t` | — |
 | `whence` | `int` | — |
+
+**Тип результата LMX:** `lfs_soff_t`.
 
 ```c
 lfs_soff_t lfs_file_seek ( lfs_t * lfs , lfs_file_t * file , lfs_soff_t off , int whence )
@@ -511,9 +543,9 @@ lfs_soff_t lfs_file_seek ( lfs_t * lfs , lfs_file_t * file , lfs_soff_t off , in
 Изменение позиции определяется flag offset и откуда.
 Возвращает новую позицию файла или отрицательный error code в случае сбоя.
 
-**Native result:** `lfs_soff_t`.
+**Нативный результат:** `lfs_soff_t`.
 
-**Форма вызова [`lfs_file_seek`](../fs.lm2#L2476):**
+**Форма вызова [`lfs_file_seek`](../fs.lm2#L3007):**
 
 ```lm2
 fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
@@ -531,8 +563,10 @@ fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `file` | `@c.lfs_file_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `file` | `@lfs_file_t` | — |
+
+**Тип результата LMX:** `lfs_soff_t`.
 
 ```c
 lfs_soff_t lfs_file_size ( lfs_t * lfs , lfs_file_t * file )
@@ -543,9 +577,9 @@ lfs_soff_t lfs_file_size ( lfs_t * lfs , lfs_file_t * file )
 Аналогично lfs_file_seek(lfs, file, 0, LFS_SEEK_END)
 Возвращает размер файла или отрицательный error code в случае сбоя.
 
-**Native result:** `lfs_soff_t`.
+**Нативный результат:** `lfs_soff_t`.
 
-**Форма вызова [`lfs_file_size`](../fs.lm2#L2411):**
+**Форма вызова [`lfs_file_size`](../fs.lm2#L2915):**
 
 ```lm2
 fs\littlefs\lfs_file_size(input_lfs input_file)
@@ -563,8 +597,10 @@ fs\littlefs\lfs_file_size(input_lfs input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `file` | `@c.lfs_file_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `file` | `@lfs_file_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_file_sync ( lfs_t * lfs , lfs_file_t * file )
@@ -575,9 +611,9 @@ int lfs_file_sync ( lfs_t * lfs , lfs_file_t * file )
 Любые ожидающие записи записываются в storage.
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_file_sync`](../fs.lm2#L2444):**
+**Форма вызова [`lfs_file_sync`](../fs.lm2#L2903):**
 
 ```lm2
 fs\littlefs\lfs_file_sync(input_lfs input_file)
@@ -595,8 +631,10 @@ fs\littlefs\lfs_file_sync(input_lfs input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `file` | `@c.lfs_file_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `file` | `@lfs_file_t` | — |
+
+**Тип результата LMX:** `lfs_soff_t`.
 
 ```c
 lfs_soff_t lfs_file_tell ( lfs_t * lfs , lfs_file_t * file )
@@ -607,9 +645,9 @@ lfs_soff_t lfs_file_tell ( lfs_t * lfs , lfs_file_t * file )
 Эквивалент lfs_file_seek(lfs, file, 0, LFS_SEEK_CUR)
 Возвращает позицию файла или отрицательный error code в случае сбоя.
 
-**Native result:** `lfs_soff_t`.
+**Нативный результат:** `lfs_soff_t`.
 
-**Форма вызова [`lfs_file_tell`](../fs.lm2#L2418):**
+**Форма вызова [`lfs_file_tell`](../fs.lm2#L2922):**
 
 ```lm2
 fs\littlefs\lfs_file_tell(input_lfs input_file)
@@ -627,9 +665,11 @@ fs\littlefs\lfs_file_tell(input_lfs input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `file` | `@c.lfs_file_t` | — |
-| `size` | `c.lfs_off_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `file` | `@lfs_file_t` | — |
+| `size` | `lfs_off_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_file_truncate ( lfs_t * lfs , lfs_file_t * file , lfs_off_t size )
@@ -639,9 +679,9 @@ int lfs_file_truncate ( lfs_t * lfs , lfs_file_t * file , lfs_off_t size )
 
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_file_truncate`](../fs.lm2#L2459):**
+**Форма вызова [`lfs_file_truncate`](../fs.lm2#L2990):**
 
 ```lm2
 fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
@@ -659,10 +699,12 @@ fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `file` | `@c.lfs_file_t` | — |
-| `buffer` | `c.lmx_storage_extra_littlefs_readonly_void_e7650b1416` | — |
-| `size` | `c.lfs_size_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `file` | `@lfs_file_t` | — |
+| `buffer` | `const_void_ptr` | — |
+| `size` | `lfs_size_t` | — |
+
+**Тип результата LMX:** `lfs_ssize_t`.
 
 ```c
 lfs_ssize_t lfs_file_write ( lfs_t * lfs , lfs_file_t * file , const void * buffer , lfs_size_t size )
@@ -674,9 +716,9 @@ lfs_ssize_t lfs_file_write ( lfs_t * lfs , lfs_file_t * file , const void * buff
 
 Возвращает количество записанных byte или отрицательный error code в случае сбоя.
 
-**Native result:** `lfs_ssize_t`.
+**Нативный результат:** `lfs_ssize_t`.
 
-**Форма вызова [`lfs_file_write`](../fs.lm2#L2493):**
+**Форма вызова [`lfs_file_write`](../fs.lm2#L2975):**
 
 ```lm2
 fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
@@ -694,8 +736,10 @@ fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `config` | `c.lmx_storage_extra_littlefs_readonly_struct_lfs_config_0d00f0a063` | — |
+| `lfs` | `@lfs_t` | — |
+| `config` | `@const_struct_lfs_config` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_format ( lfs_t * lfs , const struct lfs_config * config )
@@ -709,9 +753,9 @@ int lfs_format ( lfs_t * lfs , const struct lfs_config * config )
 
 Публичный API
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_format`](../fs.lm2#L2301):**
+**Форма вызова [`lfs_format`](../fs.lm2#L2792):**
 
 ```lm2
 fs\littlefs\lfs_format(input_lfs input_config)
@@ -737,9 +781,9 @@ static inline void lfs_free ( void * p )
 
 Освободить memory, используется только в том случае, если buffer не предоставлены Littlefs.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lfs_free`](../fs.lm2#L2556):**
+**Форма вызова [`lfs_free`](../fs.lm2#L3062):**
 
 ```lm2
 fs\littlefs\lfs_free(input_p)
@@ -757,7 +801,9 @@ fs\littlefs\lfs_free(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.uint32_t` | — |
+| `a` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t lfs_frombe32 ( uint32_t a )
@@ -765,9 +811,9 @@ static inline uint32_t lfs_frombe32 ( uint32_t a )
 
 Преобразование между 32-битным прямым порядком байтов и собственным порядком
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`lfs_frombe32`](../fs.lm2#L2053):**
+**Форма вызова [`lfs_frombe32`](../fs.lm2#L3143):**
 
 ```lm2
 fs\littlefs\lfs_frombe32(input_a)
@@ -785,7 +831,9 @@ fs\littlefs\lfs_frombe32(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.uint32_t` | — |
+| `a` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t lfs_fromle32 ( uint32_t a )
@@ -793,9 +841,9 @@ static inline uint32_t lfs_fromle32 ( uint32_t a )
 
 Преобразование между 32-битным прямым порядком байтов и собственным порядком
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`lfs_fromle32`](../fs.lm2#L2059):**
+**Форма вызова [`lfs_fromle32`](../fs.lm2#L3149):**
 
 ```lm2
 fs\littlefs\lfs_fromle32(input_a)
@@ -813,7 +861,9 @@ fs\littlefs\lfs_fromle32(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
+| `lfs` | `@lfs_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_fs_gc ( lfs_t * lfs )
@@ -831,9 +881,9 @@ int lfs_fs_gc ( lfs_t * lfs )
 
 Возвращает отрицательный error code в случае сбоя. Ничего не достичь – это не ошибка.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_fs_gc`](../fs.lm2#L2577):**
+**Форма вызова [`lfs_fs_gc`](../fs.lm2#L3073):**
 
 ```lm2
 fs\littlefs\lfs_fs_gc(input_lfs)
@@ -851,8 +901,10 @@ fs\littlefs\lfs_fs_gc(input_lfs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `block_count` | `c.lfs_size_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `block_count` | `lfs_size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_fs_grow ( lfs_t * lfs , lfs_size_t block_count )
@@ -865,9 +917,9 @@ int lfs_fs_grow ( lfs_t * lfs , lfs_size_t block_count )
 
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_fs_grow`](../fs.lm2#L2158):**
+**Форма вызова [`lfs_fs_grow`](../fs.lm2#L2767):**
 
 ```lm2
 fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
@@ -885,7 +937,9 @@ fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
+| `lfs` | `@lfs_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_fs_mkconsistent ( lfs_t * lfs )
@@ -897,9 +951,9 @@ int lfs_fs_mkconsistent ( lfs_t * lfs )
 
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_fs_mkconsistent`](../fs.lm2#L2583):**
+**Форма вызова [`lfs_fs_mkconsistent`](../fs.lm2#L3079):**
 
 ```lm2
 fs\littlefs\lfs_fs_mkconsistent(input_lfs)
@@ -917,7 +971,9 @@ fs\littlefs\lfs_fs_mkconsistent(input_lfs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
+| `lfs` | `@lfs_t` | — |
+
+**Тип результата LMX:** `lfs_ssize_t`.
 
 ```c
 lfs_ssize_t lfs_fs_size ( lfs_t * lfs )
@@ -929,9 +985,9 @@ lfs_ssize_t lfs_fs_size ( lfs_t * lfs )
 
 Возвращает количество выделенных блоков или отрицательный error code в случае сбоя.
 
-**Native result:** `lfs_ssize_t`.
+**Нативный результат:** `lfs_ssize_t`.
 
-**Форма вызова [`lfs_fs_size`](../fs.lm2#L2567):**
+**Форма вызова [`lfs_fs_size`](../fs.lm2#L3095):**
 
 ```lm2
 fs\littlefs\lfs_fs_size(input_lfs)
@@ -949,8 +1005,10 @@ fs\littlefs\lfs_fs_size(input_lfs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `fsinfo` | `c.lmx_storage_extra_littlefs_struct_lfs_fsinfo_5344da3e63` | — |
+| `lfs` | `@lfs_t` | — |
+| `fsinfo` | `@struct_lfs_fsinfo` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_fs_stat ( lfs_t * lfs , struct lfs_fsinfo * fsinfo )
@@ -963,9 +1021,9 @@ int lfs_fs_stat ( lfs_t * lfs , struct lfs_fsinfo * fsinfo )
 Заполняет structure fsinfo на основе файловой системы, найденной на диске.
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_fs_stat`](../fs.lm2#L2321):**
+**Форма вызова [`lfs_fs_stat`](../fs.lm2#L3037):**
 
 ```lm2
 fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
@@ -983,9 +1041,11 @@ fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `cb` | `c.lmx_storage_extra_littlefs_int_void_lfs_block_t_f99ffe4bac` | — |
+| `lfs` | `@lfs_t` | — |
+| `cb` | `lfs_fs_traverse_cb_callback` | — |
 | `data` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_fs_traverse ( lfs_t * lfs , int ( * cb ) ( void * , lfs_block_t ) , void * data )
@@ -997,9 +1057,9 @@ int lfs_fs_traverse ( lfs_t * lfs , int ( * cb ) ( void * , lfs_block_t ) , void
 
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_fs_traverse`](../fs.lm2#L2173):**
+**Форма вызова [`lfs_fs_traverse`](../fs.lm2#L2754):**
 
 ```lm2
 fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
@@ -1017,11 +1077,13 @@ fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
-| `type` | `c.uint8_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `path` | `const_char_ptr` | — |
+| `type` | `uint8_t` | — |
 | `buffer` | `@` | — |
-| `size` | `c.lfs_size_t` | — |
+| `size` | `lfs_size_t` | — |
+
+**Тип результата LMX:** `lfs_ssize_t`.
 
 ```c
 lfs_ssize_t lfs_getattr ( lfs_t * lfs , const char * path , uint8_t type , void * buffer , lfs_size_t size )
@@ -1034,9 +1096,9 @@ lfs_ssize_t lfs_getattr ( lfs_t * lfs , const char * path , uint8_t type , void 
 Возвращает размер атрибута или отрицательный error code в случае сбоя.
 Обратите внимание: возвращаемый размер — это размер атрибута на диске, независимо от размера buffer. Это можно использовать для динамического выделения buffer или проверки его существования.
 
-**Native result:** `lfs_ssize_t`.
+**Нативный результат:** `lfs_ssize_t`.
 
-**Форма вызова [`lfs_getattr`](../fs.lm2#L2257):**
+**Форма вызова [`lfs_getattr`](../fs.lm2#L2739):**
 
 ```lm2
 fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
@@ -1056,6 +1118,8 @@ fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
 |---|---|---|
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 static inline void * lfs_malloc ( size_t size )
 ```
@@ -1064,9 +1128,9 @@ static inline void * lfs_malloc ( size_t size )
 
 Littlefs current не имеет требований к alignment, поскольку он выделяет только buffer на уровне byte.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`lfs_malloc`](../fs.lm2#L2600):**
+**Форма вызова [`lfs_malloc`](../fs.lm2#L3106):**
 
 ```lm2
 fs\littlefs\lfs_malloc(input_size)
@@ -1084,8 +1148,10 @@ fs\littlefs\lfs_malloc(input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.uint32_t` | — |
-| `b` | `c.uint32_t` | — |
+| `a` | `uint32_t` | — |
+| `b` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t lfs_max ( uint32_t a , uint32_t b )
@@ -1095,9 +1161,9 @@ static inline uint32_t lfs_max ( uint32_t a , uint32_t b )
 
 function мин/макс для unsigned 32-битных чисел
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`lfs_max`](../fs.lm2#L2112):**
+**Форма вызова [`lfs_max`](../fs.lm2#L3202):**
 
 ```lm2
 fs\littlefs\lfs_max(input_a input_b)
@@ -1115,8 +1181,10 @@ fs\littlefs\lfs_max(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `cfg` | `c.lmx_storage_extra_littlefs_readonly_struct_lfs_config_0d00f0a063` | — |
+| `lfs` | `@lfs_t` | — |
+| `cfg` | `@const_struct_lfs_config` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_migrate ( lfs_t * lfs , const struct lfs_config * cfg )
@@ -1130,9 +1198,9 @@ int lfs_migrate ( lfs_t * lfs , const struct lfs_config * cfg )
 
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_migrate`](../fs.lm2#L2289):**
+**Форма вызова [`lfs_migrate`](../fs.lm2#L2780):**
 
 ```lm2
 fs\littlefs\lfs_migrate(input_lfs input_cfg)
@@ -1150,16 +1218,18 @@ fs\littlefs\lfs_migrate(input_lfs input_cfg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.uint32_t` | — |
-| `b` | `c.uint32_t` | — |
+| `a` | `uint32_t` | — |
+| `b` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t lfs_min ( uint32_t a , uint32_t b )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`lfs_min`](../fs.lm2#L2118):**
+**Форма вызова [`lfs_min`](../fs.lm2#L3208):**
 
 ```lm2
 fs\littlefs\lfs_min(input_a input_b)
@@ -1179,8 +1249,10 @@ fs\littlefs\lfs_min(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `lfs` | `@lfs_t` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_mkdir ( lfs_t * lfs , const char * path )
@@ -1190,9 +1262,9 @@ int lfs_mkdir ( lfs_t * lfs , const char * path )
 
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_mkdir`](../fs.lm2#L2186):**
+**Форма вызова [`lfs_mkdir`](../fs.lm2#L2649):**
 
 ```lm2
 fs\littlefs\lfs_mkdir(input_lfs input_path)
@@ -1210,8 +1282,10 @@ fs\littlefs\lfs_mkdir(input_lfs input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `config` | `c.lmx_storage_extra_littlefs_readonly_struct_lfs_config_0d00f0a063` | — |
+| `lfs` | `@lfs_t` | — |
+| `config` | `@const_struct_lfs_config` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_mount ( lfs_t * lfs , const struct lfs_config * config )
@@ -1223,9 +1297,9 @@ int lfs_mount ( lfs_t * lfs , const struct lfs_config * config )
 
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_mount`](../fs.lm2#L2308):**
+**Форма вызова [`lfs_mount`](../fs.lm2#L2799):**
 
 ```lm2
 fs\littlefs\lfs_mount(input_lfs input_config)
@@ -1243,7 +1317,9 @@ fs\littlefs\lfs_mount(input_lfs input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.uint32_t` | — |
+| `a` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t lfs_npw2 ( uint32_t a )
@@ -1251,9 +1327,9 @@ static inline uint32_t lfs_npw2 ( uint32_t a )
 
 Найдите наименьшую степень 2, большую или равную
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`lfs_npw2`](../fs.lm2#L2065):**
+**Форма вызова [`lfs_npw2`](../fs.lm2#L3155):**
 
 ```lm2
 fs\littlefs\lfs_npw2(input_a)
@@ -1271,7 +1347,9 @@ fs\littlefs\lfs_npw2(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.uint32_t` | — |
+| `a` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t lfs_popc ( uint32_t a )
@@ -1279,9 +1357,9 @@ static inline uint32_t lfs_popc ( uint32_t a )
 
 Посчитайте количество двоичных единиц в
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`lfs_popc`](../fs.lm2#L2071):**
+**Форма вызова [`lfs_popc`](../fs.lm2#L3161):**
 
 ```lm2
 fs\littlefs\lfs_popc(input_a)
@@ -1299,8 +1377,10 @@ fs\littlefs\lfs_popc(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `lfs` | `@lfs_t` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_remove ( lfs_t * lfs , const char * path )
@@ -1311,9 +1391,9 @@ int lfs_remove ( lfs_t * lfs , const char * path )
 При удалении каталога он должен быть пустым.
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_remove`](../fs.lm2#L2193):**
+**Форма вызова [`lfs_remove`](../fs.lm2#L2656):**
 
 ```lm2
 fs\littlefs\lfs_remove(input_lfs input_path)
@@ -1331,9 +1411,11 @@ fs\littlefs\lfs_remove(input_lfs input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
-| `type` | `c.uint8_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `path` | `const_char_ptr` | — |
+| `type` | `uint8_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_removeattr ( lfs_t * lfs , const char * path , uint8_t type )
@@ -1345,9 +1427,9 @@ int lfs_removeattr ( lfs_t * lfs , const char * path , uint8_t type )
 
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_removeattr`](../fs.lm2#L2208):**
+**Форма вызова [`lfs_removeattr`](../fs.lm2#L2701):**
 
 ```lm2
 fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
@@ -1365,9 +1447,11 @@ fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `oldpath` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
-| `newpath` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `lfs` | `@lfs_t` | — |
+| `oldpath` | `const_char_ptr` | — |
+| `newpath` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_rename ( lfs_t * lfs , const char * oldpath , const char * newpath )
@@ -1380,9 +1464,9 @@ int lfs_rename ( lfs_t * lfs , const char * oldpath , const char * newpath )
 
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_rename`](../fs.lm2#L2223):**
+**Форма вызова [`lfs_rename`](../fs.lm2#L2671):**
 
 ```lm2
 fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
@@ -1400,8 +1484,10 @@ fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.uint32_t` | — |
-| `b` | `c.uint32_t` | — |
+| `a` | `uint32_t` | — |
+| `b` | `uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int lfs_scmp ( uint32_t a , uint32_t b )
@@ -1409,9 +1495,9 @@ static inline int lfs_scmp ( uint32_t a , uint32_t b )
 
 Найдите сравнение последовательностей a и b, это расстояние между a и b, игнорируя переполнение.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_scmp`](../fs.lm2#L2130):**
+**Форма вызова [`lfs_scmp`](../fs.lm2#L3220):**
 
 ```lm2
 fs\littlefs\lfs_scmp(input_a input_b)
@@ -1429,11 +1515,13 @@ fs\littlefs\lfs_scmp(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
-| `type` | `c.uint8_t` | — |
-| `buffer` | `c.lmx_storage_extra_littlefs_readonly_void_e7650b1416` | — |
-| `size` | `c.lfs_size_t` | — |
+| `lfs` | `@lfs_t` | — |
+| `path` | `const_char_ptr` | — |
+| `type` | `uint8_t` | — |
+| `buffer` | `const_void_ptr` | — |
+| `size` | `lfs_size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_setattr ( lfs_t * lfs , const char * path , uint8_t type , const void * buffer , lfs_size_t size )
@@ -1445,9 +1533,9 @@ int lfs_setattr ( lfs_t * lfs , const char * path , uint8_t type , const void * 
 
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_setattr`](../fs.lm2#L2276):**
+**Форма вызова [`lfs_setattr`](../fs.lm2#L2720):**
 
 ```lm2
 fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
@@ -1465,9 +1553,11 @@ fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
-| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
-| `info` | `c.lmx_storage_extra_littlefs_struct_lfs_info_69926301f2` | — |
+| `lfs` | `@lfs_t` | — |
+| `path` | `const_char_ptr` | — |
+| `info` | `@struct_lfs_info` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_stat ( lfs_t * lfs , const char * path , struct lfs_info * info )
@@ -1478,9 +1568,9 @@ int lfs_stat ( lfs_t * lfs , const char * path , struct lfs_info * info )
 Заполняет информационную structure на основе указанного файла или каталога.
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_stat`](../fs.lm2#L2238):**
+**Форма вызова [`lfs_stat`](../fs.lm2#L2686):**
 
 ```lm2
 fs\littlefs\lfs_stat(input_lfs input_path input_info)
@@ -1498,15 +1588,17 @@ fs\littlefs\lfs_stat(input_lfs input_path input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.uint32_t` | — |
+| `a` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t lfs_tobe32 ( uint32_t a )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`lfs_tobe32`](../fs.lm2#L2076):**
+**Форма вызова [`lfs_tobe32`](../fs.lm2#L3166):**
 
 ```lm2
 fs\littlefs\lfs_tobe32(input_a)
@@ -1526,15 +1618,17 @@ fs\littlefs\lfs_tobe32(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.uint32_t` | — |
+| `a` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t lfs_tole32 ( uint32_t a )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`lfs_tole32`](../fs.lm2#L2081):**
+**Форма вызова [`lfs_tole32`](../fs.lm2#L3171):**
 
 ```lm2
 fs\littlefs\lfs_tole32(input_a)
@@ -1554,7 +1648,9 @@ fs\littlefs\lfs_tole32(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@c.lfs_t` | — |
+| `lfs` | `@lfs_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lfs_unmount ( lfs_t * lfs )
@@ -1565,9 +1661,9 @@ int lfs_unmount ( lfs_t * lfs )
 Ничего не делает, кроме освобождения выделенных ресурсов.
 Возвращает отрицательный error code в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lfs_unmount`](../fs.lm2#L2589):**
+**Форма вызова [`lfs_unmount`](../fs.lm2#L3085):**
 
 ```lm2
 fs\littlefs\lfs_unmount(input_lfs)

@@ -12,10 +12,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L1564) | Память, строки, контейнеры, файлы и системные службы. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L2014) | Память, строки, контейнеры, файлы и системные службы. |
 | Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L14) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L1377) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5430) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L1747) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L6699) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Связанные группы
 
@@ -97,13 +97,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ebd2fb37871bcc9c).
 
-- [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L5947)
+- [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7471)
 
   Точка входа для использования SDL в SDL_MAIN_USE_CALLBACKS.
 
   **Результат:** стандартное основное return value Unix.
 
-  **Форма вызова [`SDL_EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L5947):**
+  **Форма вызова [`SDL_EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7471):**
 
   ```lm2
   os\sdl\EnterAppMainCallbacks(input_argc input_argv input_appinit input_appiter input_appevent input_appquit)
@@ -115,13 +115,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d2a983008b88633a).
 
-- [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L6222)
+- [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7868)
 
   Возвращает значение, является ли это main thread.
 
   **Результат:** true, если этот thread является основным, или false в противном случае.
 
-  **Форма вызова [`SDL_IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L6222):**
+  **Форма вызова [`SDL_IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7868):**
 
   ```lm2
   os\sdl\IsMainThread()
@@ -133,13 +133,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d101cc35c238a113).
 
-- [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L5830)
+- [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7354)
 
   Зарегистрируйте class окна win32 для использования SDL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L5830):**
+  **Форма вызова [`SDL_RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7354):**
 
   ```lm2
   os\sdl\RegisterApp(input_name input_style input_hInst)
@@ -151,13 +151,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f2c3d41a0b2497a3).
 
-- [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L5971)
+- [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L7495)
 
   Инициализирует и запускает приложение SDL, выполняя инициализацию для конкретной платформы перед вызовом вашего mainFunction и очистку после его возврата, если это необходимо для конкретной платформы, в противном случае он просто вызывает mainFunction.
 
   **Результат:** return value из mainFunction: 0  в случае успеха, в противном случае — неудачи; SDL_GetError() может содержать дополнительную информацию об ошибке.
 
-  **Форма вызова [`SDL_RunApp`](../../docs/core_catalog/bindings/os.lm2#L5971):**
+  **Форма вызова [`SDL_RunApp`](../../docs/core_catalog/bindings/os.lm2#L7495):**
 
   ```lm2
   os\sdl\RunApp(input_argc input_argv input_mainFunction input_reserved)
@@ -169,13 +169,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58b8860345fb186f).
 
-- [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L5684)
+- [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7222)
 
   Вызов function в main thread во время обработки события.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L5684):**
+  **Форма вызова [`SDL_RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7222):**
 
   ```lm2
   os\sdl\RunOnMainThread(input_callback input_userdata input_wait_complete)
@@ -187,11 +187,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_47a3c881b263302a).
 
-- [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L6450)
+- [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L8009)
 
   Обход сбоя SDL_Init(), если SDL_main() не используется в качестве точки входа.
 
-  **Форма вызова [`SDL_SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L6450):**
+  **Форма вызова [`SDL_SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L8009):**
 
   ```lm2
   os\sdl\SetMainReady()
@@ -203,11 +203,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3e399e4afaaea0e0).
 
-- [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L6456)
+- [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L8015)
 
   Отмените регистрацию class окна win32 из вызова SDL_RegisterApp.
 
-  **Форма вызова [`SDL_UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L6456):**
+  **Форма вызова [`SDL_UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L8015):**
 
   ```lm2
   os\sdl\UnregisterApp()
@@ -241,13 +241,13 @@
 | `name`, `envvar`, `value`, `overwrite` | Имя выбирает переменную; setter записывает `value`, `overwrite` разрешает замену. APR env_get записывает найденное значение через выходной `value`. |
 | `pool` | APR `pool` владеет возвращённой копией строкового значения. |
 
-- [`os\CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L5511)
+- [`os\CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7620)
 
   Создайте набор переменных среды
 
   **Результат:** pointer на новую среду или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L5511):**
+  **Форма вызова [`SDL_CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7620):**
 
   ```lm2
   os\sdl\CreateEnvironment(input_populated)
@@ -259,11 +259,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_49e2d8e9e0cf1f7a).
 
-- [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6479)
+- [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L8038)
 
   Уничтожить набор переменных среды.
 
-  **Форма вызова [`SDL_DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6479):**
+  **Форма вызова [`SDL_DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L8038):**
 
   ```lm2
   os\sdl\DestroyEnvironment(input_env)
@@ -275,13 +275,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0b176b03917fb8f2).
 
-- [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6360)
+- [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7919)
 
   Получите среду процесса.
 
   **Результат:** pointer на среду процесса или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6360):**
+  **Форма вызова [`SDL_GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7919):**
 
   ```lm2
   os\sdl\GetEnvironment()
@@ -293,13 +293,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0dd8ca0d8e317684).
 
-- [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5998)
+- [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7509)
 
   Получите значение переменной в среде.
 
   **Результат:** pointer на значение переменной или NULL, если его невозможно найти.
 
-  **Форма вызова [`SDL_GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5998):**
+  **Форма вызова [`SDL_GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7509):**
 
   ```lm2
   os\sdl\GetEnvironmentVariable(input_env input_name)
@@ -311,13 +311,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5ac6eab9fd1974fe).
 
-- [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L6470)
+- [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L8029)
 
   Получите все переменные в среде.
 
   **Результат:** NULL завершаемый array pointer на переменные среды в форме "variable=value" или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L6470):**
+  **Форма вызова [`SDL_GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L8029):**
 
   ```lm2
   os\sdl\GetEnvironmentVariables(input_env)
@@ -329,13 +329,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7e2f2a62dfd4e5bf).
 
-- [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L6017)
+- [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7541)
 
   Установите значение переменной в среде.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L6017):**
+  **Форма вызова [`SDL_SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7541):**
 
   ```lm2
   os\sdl\SetEnvironmentVariable(input_env input_name input_value input_overwrite)
@@ -347,13 +347,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae736995ea2c6229).
 
-- [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5985)
+- [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7522)
 
   Очистите переменную из среды.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5985):**
+  **Форма вызова [`SDL_UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7522):**
 
   ```lm2
   os\sdl\UnsetEnvironmentVariable(input_env input_name)
@@ -365,13 +365,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2cd888fe531c9cf6).
 
-- [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L5566)
+- [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L7093)
 
   Получите значение переменной в среде.
 
   **Результат:** pointer на значение переменной или NULL, если его невозможно найти.
 
-  **Форма вызова [`SDL_getenv`](../../docs/core_catalog/bindings/os.lm2#L5566):**
+  **Форма вызова [`SDL_getenv`](../../docs/core_catalog/bindings/os.lm2#L7093):**
 
   ```lm2
   os\sdl\getenv(input_name)
@@ -383,13 +383,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_da1d10744d2ccfef).
 
-- [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5573)
+- [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7100)
 
   Получите значение переменной в среде.
 
   **Результат:** pointer на значение переменной или NULL, если его невозможно найти.
 
-  **Форма вызова [`SDL_getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5573):**
+  **Форма вызова [`SDL_getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7100):**
 
   ```lm2
   os\sdl\getenv_unsafe(input_name)
@@ -401,13 +401,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7f72c3a1b39c910a).
 
-- [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5861)
+- [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7387)
 
   Установите значение переменной в среде.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова [`SDL_setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5861):**
+  **Форма вызова [`SDL_setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7387):**
 
   ```lm2
   os\sdl\setenv_unsafe(input_name input_value input_overwrite)
@@ -419,13 +419,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5793bd5f4d36ffd).
 
-- [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5584)
+- [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7111)
 
   Очистите переменную из среды.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова [`SDL_unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5584):**
+  **Форма вызова [`SDL_unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7111):**
 
   ```lm2
   os\sdl\unsetenv_unsafe(input_name)
@@ -437,11 +437,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6dfc0e14e44717b5).
 
-- [`os\env_delete`](../../docs/core_catalog/bindings/os.lm2#L164)
+- [`os\env_delete`](../../docs/core_catalog/bindings/os.lm2#L496)
 
   Удаление переменной из среды
 
-  **Форма вызова [`apr_env_delete`](../../docs/core_catalog/bindings/os.lm2#L164):**
+  **Форма вызова [`apr_env_delete`](../../docs/core_catalog/bindings/os.lm2#L496):**
 
   ```lm2
   os\apr\env_delete(input_envvar input_pool)
@@ -453,11 +453,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_07eebfbbe25f6baf).
 
-- [`os\env_get`](../../docs/core_catalog/bindings/os.lm2#L1073)
+- [`os\env_get`](../../docs/core_catalog/bindings/os.lm2#L1392)
 
   Получить значение переменной среды
 
-  **Форма вызова [`apr_env_get`](../../docs/core_catalog/bindings/os.lm2#L1073):**
+  **Форма вызова [`apr_env_get`](../../docs/core_catalog/bindings/os.lm2#L1392):**
 
   ```lm2
   os\apr\env_get(input_value input_envvar input_pool)
@@ -469,11 +469,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ba986ba3495420e2).
 
-- [`os\env_set`](../../docs/core_catalog/bindings/os.lm2#L137)
+- [`os\env_set`](../../docs/core_catalog/bindings/os.lm2#L469)
 
   Установите значение переменной среды
 
-  **Форма вызова [`apr_env_set`](../../docs/core_catalog/bindings/os.lm2#L137):**
+  **Форма вызова [`apr_env_set`](../../docs/core_catalog/bindings/os.lm2#L469):**
 
   ```lm2
   os\apr\env_set(input_envvar input_value input_pool)
@@ -485,9 +485,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a171191e79501ac3).
 
-- [`os\set_env`](../../docs/core_catalog/bindings/os.lm2#L1659)
+- [`os\set_env`](../../docs/core_catalog/bindings/os.lm2#L2110)
 
-  **Форма вызова [`gb_set_env`](../../docs/core_catalog/bindings/os.lm2#L1659):**
+  **Форма вызова [`gb_set_env`](../../docs/core_catalog/bindings/os.lm2#L2110):**
 
   ```lm2
   os\gb\set_env(input_name input_value)
@@ -499,9 +499,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f56591458d7bf7d7).
 
-- [`os\unset_env`](../../docs/core_catalog/bindings/os.lm2#L1649)
+- [`os\unset_env`](../../docs/core_catalog/bindings/os.lm2#L2100)
 
-  **Форма вызова [`gb_unset_env`](../../docs/core_catalog/bindings/os.lm2#L1649):**
+  **Форма вызова [`gb_unset_env`](../../docs/core_catalog/bindings/os.lm2#L2100):**
 
   ```lm2
   os\gb\unset_env(input_name)
@@ -519,11 +519,11 @@
 
 Аргументов нет: `SDL_GDKSuspendComplete` сообщает системе о завершении подготовки к suspend; `SDL_GetAndroidJNIEnv` возвращает JNI environment текущего потока.
 
-- [`os\GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L6378)
+- [`os\GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7937)
 
   callback из приложения, чтобы продолжить приостановку.
 
-  **Форма вызова [`SDL_GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L6378):**
+  **Форма вызова [`SDL_GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7937):**
 
   ```lm2
   os\sdl\GDKSuspendComplete()
@@ -535,13 +535,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2291481e9710e35a).
 
-- [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L6349)
+- [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7908)
 
   Получите среду собственного интерфейса Android Java текущего thread.
 
   **Результат:** pointer на object собственного интерфейса Java (JNIEnv), к которому прикреплен текущий thread, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L6349):**
+  **Форма вызова [`SDL_GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7908):**
 
   ```lm2
   os\sdl\GetAndroidJNIEnv()
@@ -562,11 +562,11 @@
 | `ospmutex`, `pmutex`, `mech`, `cont`, `register_cleanup` | APR преобразует системный межпроцессный mutex и APR mutex; `mech` задаёт механизм, `cont` — pool, `register_cleanup` — регистрацию очистки. |
 | `dll`, `proc_name` | GB `dll` handle и имя экспортируемой функции; результат — адрес найденной функции. |
 
-- [`os\os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L289)
+- [`os\os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L608)
 
   Преобразование mutex proc из type apr в type, специфичный для ОС.
 
-  **Форма вызова [`apr_os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L289):**
+  **Форма вызова [`apr_os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L608):**
 
   ```lm2
   os\apr\os_proc_mutex_get(input_ospmutex input_pmutex)
@@ -578,11 +578,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f73beff92e8eee36).
 
-- [`os\os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L305)
+- [`os\os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L624)
 
   Преобразование mutex proc из type apr в type, специфичный для ОС, а также предоставление механизма, используемого mutex apr. Позволяет устранить неоднозначность для платформ с несколькими доступными механизмами.
 
-  **Форма вызова [`apr_os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L305):**
+  **Форма вызова [`apr_os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L624):**
 
   ```lm2
   os\apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
@@ -594,11 +594,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_103e1f21caace1ff).
 
-- [`os\os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L918)
+- [`os\os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1237)
 
   Преобразование mutex proc из type, специфичного для ОС, в type APR
 
-  **Форма вызова [`apr_os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L918):**
+  **Форма вызова [`apr_os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1237):**
 
   ```lm2
   os\apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
@@ -610,11 +610,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_380e841a4697e681).
 
-- [`os\os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L903)
+- [`os\os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1222)
 
   Преобразуйте mutex proc из type, специфичного для операционной системы, в type apr, используя указанный механизм. Позволяет устранить неоднозначность для платформ с несколькими доступными механизмами.
 
-  **Форма вызова [`apr_os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L903):**
+  **Форма вызова [`apr_os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1222):**
 
   ```lm2
   os\apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_register_cleanup input_cont)
@@ -626,9 +626,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_daf00ada496a008e).
 
-- [`os\dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L1826)
+- [`os\dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2446)
 
-  **Форма вызова [`gb_dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L1826):**
+  **Форма вызова [`gb_dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2446):**
 
   ```lm2
   os\gb\dll_proc_address(input_dll input_proc_name)
@@ -646,9 +646,9 @@
 
 `code` — код завершения процесса, передаваемый `gb_exit`.
 
-- [`os\exit`](../../docs/core_catalog/bindings/os.lm2#L1700)
+- [`os\exit`](../../docs/core_catalog/bindings/os.lm2#L2988)
 
-  **Форма вызова [`gb_exit`](../../docs/core_catalog/bindings/os.lm2#L1700):**
+  **Форма вызова [`gb_exit`](../../docs/core_catalog/bindings/os.lm2#L2988):**
 
   ```lm2
   os\gb\exit(input_code)
@@ -671,13 +671,13 @@
 | `dso`, `res_handle`, `ressym`, `symname`, `aprdso`, `thedso` | Выходы получают module/symbol; get/put преобразует APR `dso` `handle` в native `handle` и обратно. |
 | `buf`, `bufsize` | `dso_error` записывает текст ошибки в буфер указанной ёмкость в байтах. |
 
-- [`os\LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L6043)
+- [`os\LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7581)
 
   Найдите адрес именованной function в общем object.
 
   **Результат:** pointer на function или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L6043):**
+  **Форма вызова [`SDL_LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7581):**
 
   ```lm2
   os\sdl\LoadFunction(input_handle input_name)
@@ -689,13 +689,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aee954a28fa03a60).
 
-- [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L5614)
+- [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7152)
 
   Динамическая загрузка общего object.
 
   **Результат:** непрозрачный pointer на handle object или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_LoadObject`](../../docs/core_catalog/bindings/os.lm2#L5614):**
+  **Форма вызова [`SDL_LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7152):**
 
   ```lm2
   os\sdl\LoadObject(input_sofile)
@@ -707,11 +707,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ab0e88c4c9760931).
 
-- [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L6489)
+- [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L8048)
 
   Выгрузить общий object из memory.
 
-  **Форма вызова [`SDL_UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L6489):**
+  **Форма вызова [`SDL_UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L8048):**
 
   ```lm2
   os\sdl\UnloadObject(input_handle)
@@ -723,11 +723,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fb453615a28982ad).
 
-- [`os\dso_error`](../../docs/core_catalog/bindings/os.lm2#L222)
+- [`os\dso_error`](../../docs/core_catalog/bindings/os.lm2#L541)
 
   Сообщайте дополнительную информацию в случае сбоя function DSO.
 
-  **Форма вызова [`apr_dso_error`](../../docs/core_catalog/bindings/os.lm2#L222):**
+  **Форма вызова [`apr_dso_error`](../../docs/core_catalog/bindings/os.lm2#L541):**
 
   ```lm2
   os\apr\dso_error(input_dso input_buf input_bufsize)
@@ -739,11 +739,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_67188f2b45dcc57e).
 
-- [`os\dso_load`](../../docs/core_catalog/bindings/os.lm2#L778)
+- [`os\dso_load`](../../docs/core_catalog/bindings/os.lm2#L1097)
 
   Загрузите библиотеку DSO. Нам необходимо предоставить альтернативу RTLD_GLOBAL, которая на сегодняшний день является единственным поддерживаемым method загрузки DSO.
 
-  **Форма вызова [`apr_dso_load`](../../docs/core_catalog/bindings/os.lm2#L778):**
+  **Форма вызова [`apr_dso_load`](../../docs/core_catalog/bindings/os.lm2#L1097):**
 
   ```lm2
   os\apr\dso_load(input_res_handle input_path input_ctx)
@@ -755,11 +755,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ff55f1bc0152a70c).
 
-- [`os\dso_sym`](../../docs/core_catalog/bindings/os.lm2#L207)
+- [`os\dso_sym`](../../docs/core_catalog/bindings/os.lm2#L526)
 
   Загрузите символ из handle DSO.
 
-  **Форма вызова [`apr_dso_sym`](../../docs/core_catalog/bindings/os.lm2#L207):**
+  **Форма вызова [`apr_dso_sym`](../../docs/core_catalog/bindings/os.lm2#L526):**
 
   ```lm2
   os\apr\dso_sym(input_ressym input_handle input_symname)
@@ -771,11 +771,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_536eed7b2f3a1871).
 
-- [`os\dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1134)
+- [`os\dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1466)
 
   Закройте библиотеку DSO.
 
-  **Форма вызова [`apr_dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1134):**
+  **Форма вызова [`apr_dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1466):**
 
   ```lm2
   os\apr\dso_unload(input_handle)
@@ -787,11 +787,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6bb665cf0f04d669).
 
-- [`os\os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L250)
+- [`os\os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L569)
 
   преобразовать handle apr dso в специфичный для ОС
 
-  **Форма вызова [`apr_os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L250):**
+  **Форма вызова [`apr_os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L569):**
 
   ```lm2
   os\apr\os_dso_handle_get(input_dso input_aprdso)
@@ -803,11 +803,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a73adf254f0a530a).
 
-- [`os\os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L762)
+- [`os\os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1081)
 
   преобразовать handle dso из ОС, специфичной для апреля
 
-  **Форма вызова [`apr_os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L762):**
+  **Форма вызова [`apr_os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1081):**
 
   ```lm2
   os\apr\os_dso_handle_put(input_dso input_thedso input_pool)
@@ -838,13 +838,13 @@
 | `str`, `index`, `left_motor`, `right_motor`, `x`, `y` | Clipboard/`title` получает строку; controller vibration выбирает `index` и силы моторов, позиционирование — координаты. |
 | `fullscreen_desktop`, `show`, `varargs` | `fullscreen_desktop` выбирает полноэкранный режим рабочего стола; `show` управляет видимостью курсора. `varargs` передаёт значения для строки формата заголовка окна. |
 
-- [`os\GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L6341)
+- [`os\GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7900)
 
   Получите instance Java class активности Android.
 
   **Результат:** проект задания, представляющий instance class Activity приложения Android, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L6341):**
+  **Форма вызова [`SDL_GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7900):**
 
   ```lm2
   os\sdl\GetAndroidActivity()
@@ -856,13 +856,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_61c08d1b0022821a).
 
-- [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L6254)
+- [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7663)
 
   Получите путь, используемый для кэширования данных для этого приложения Android.
 
   **Результат:** путь, используемый для cache этого приложения в случае успеха, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L6254):**
+  **Форма вызова [`SDL_GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7663):**
 
   ```lm2
   os\sdl\GetAndroidCachePath()
@@ -874,13 +874,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_16df6890f201f682).
 
-- [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6262)
+- [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7671)
 
   Получите путь, используемый для внешнего storage для этого приложения Android.
 
   **Результат:** путь, используемый для внешнего storage этого приложения в случае успеха, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6262):**
+  **Форма вызова [`SDL_GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7671):**
 
   ```lm2
   os\sdl\GetAndroidExternalStoragePath()
@@ -892,13 +892,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_56a1ce6be78b67ac).
 
-- [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L6093)
+- [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7652)
 
   Получите текущее состояние внешнего storage для этого приложения Android.
 
   **Результат:** текущее состояние внешнего storage или 0, если внешнее storage в данный момент недоступно.
 
-  **Форма вызова [`SDL_GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L6093):**
+  **Форма вызова [`SDL_GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7652):**
 
   ```lm2
   os\sdl\GetAndroidExternalStorageState()
@@ -910,13 +910,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f94d0851df334f41).
 
-- [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6269)
+- [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7678)
 
   Получите путь, используемый для внутренней памяти этого приложения Android.
 
   **Результат:** путь, используемый для внутреннего storage, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6269):**
+  **Форма вызова [`SDL_GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7678):**
 
   ```lm2
   os\sdl\GetAndroidInternalStoragePath()
@@ -928,13 +928,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d605b5595ddb91a5).
 
-- [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L6294)
+- [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7703)
 
   Запросить уровень Android API текущего устройства.
 
   **Результат:** уровень Android API.
 
-  **Форма вызова [`SDL_GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L6294):**
+  **Форма вызова [`SDL_GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7703):**
 
   ```lm2
   os\sdl\GetAndroidSDKVersion()
@@ -946,13 +946,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e21c7bd64425c08b).
 
-- [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L6301)
+- [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7710)
 
   Определите размер строки cache L1 для CPU.
 
   **Результат:** размер строки cache L1 для CPU в byte.
 
-  **Форма вызова [`SDL_GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L6301):**
+  **Форма вызова [`SDL_GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7710):**
 
   ```lm2
   os\sdl\GetCPUCacheLineSize()
@@ -964,13 +964,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_13df3323a48f3c3b).
 
-- [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L5642)
+- [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7180)
 
   Получите index адаптера и выхода DXGI для указанного дисплея.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L5642):**
+  **Форма вызова [`SDL_GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7180):**
 
   ```lm2
   os\sdl\GetDXGIOutputInfo(input_displayID input_adapterIndex input_outputIndex)
@@ -982,13 +982,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_766ba448b566e769).
 
-- [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L5440)
+- [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6769)
 
   Получите index адаптера D3D9, соответствующий указанному дисплею.
 
   **Результат:** index адаптера D3D9 в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L5440):**
+  **Форма вызова [`SDL_GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6769):**
 
   ```lm2
   os\sdl\GetDirect3D9AdapterIndex(input_displayID)
@@ -1000,13 +1000,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7fee4d8f55ef52d7).
 
-- [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L6513)
+- [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L8072)
 
   Получает ссылку на handle пользователя по умолчанию для GDK.
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L6513):**
+  **Форма вызова [`SDL_GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L8072):**
 
   ```lm2
   os\sdl\GetGDKDefaultUser(input_outUserHandle)
@@ -1018,13 +1018,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6b3390127801f7d6).
 
-- [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L6501)
+- [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L8060)
 
   Получает ссылку на глобальный handle queue асинхронных задач для GDK, инициализируя при необходимости.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L6501):**
+  **Форма вызова [`SDL_GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L8060):**
 
   ```lm2
   os\sdl\GetGDKTaskQueue(input_outTaskQueue)
@@ -1036,13 +1036,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_872e7e2f3583dcaf).
 
-- [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L6530)
+- [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L8089)
 
   Получите текущие сведения об источнике питания.
 
   **Результат:** текущее состояние батареи или `SDL_POWERSTATE_ERROR` в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L6530):**
+  **Форма вызова [`SDL_GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L8089):**
 
   ```lm2
   os\sdl\GetPowerInfo(input_seconds input_percent)
@@ -1054,13 +1054,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4664260aa60f8771).
 
-- [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L6284)
+- [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7693)
 
   Получите версию кода библиотеки SDL, связанной с вашей программой.
 
   **Результат:** произвольная string, однозначно определяющая точную версию используемой библиотеки SDL.
 
-  **Форма вызова [`SDL_GetRevision`](../../docs/core_catalog/bindings/os.lm2#L6284):**
+  **Форма вызова [`SDL_GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7693):**
 
   ```lm2
   os\sdl\GetRevision()
@@ -1072,13 +1072,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f6a0b123543054c1).
 
-- [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L6370)
+- [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7929)
 
   Сообщите о согласовании, которое необходимо этой системе для распределений SIMD.
 
   **Результат:** alignment в byte, необходимое для доступных, известных инструкций SIMD.
 
-  **Форма вызова [`SDL_GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L6370):**
+  **Форма вызова [`SDL_GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7929):**
 
   ```lm2
   os\sdl\GetSIMDAlignment()
@@ -1090,13 +1090,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_748e7ae9415dcbdb).
 
-- [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L6316)
+- [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7725)
 
   Сообщите размер страницы memory.
 
   **Результат:** размер одной страницы memory в byte или 0, если SDL не может определить эту информацию.
 
-  **Форма вызова [`SDL_GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L6316):**
+  **Форма вызова [`SDL_GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7725):**
 
   ```lm2
   os\sdl\GetSystemPageSize()
@@ -1108,13 +1108,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_da41d10165d3f622).
 
-- [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L6323)
+- [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7732)
 
   Получите сумму RAM, настроенную в системе.
 
   **Результат:** Объём RAM, установленной в системе, в MiB.
 
-  **Форма вызова [`SDL_GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L6323):**
+  **Форма вызова [`SDL_GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7732):**
 
   ```lm2
   os\sdl\GetSystemRAM()
@@ -1126,13 +1126,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_622efd5d67b10966).
 
-- [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L6330)
+- [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7739)
 
   Получите версию SDL, связанную с вашей программой.
 
   **Результат:** версия связанной библиотеки.
 
-  **Форма вызова [`SDL_GetVersion`](../../docs/core_catalog/bindings/os.lm2#L6330):**
+  **Форма вызова [`SDL_GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7739):**
 
   ```lm2
   os\sdl\GetVersion()
@@ -1144,13 +1144,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a394e04aaf5c17f8).
 
-- [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L6110)
+- [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7756)
 
   Определите, поддерживает ли CPU функции ARM SIMD (ARMv6).
 
   **Результат:** true, если CPU имеет функции ARM SIMD , или false, если нет.
 
-  **Форма вызова [`SDL_HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L6110):**
+  **Форма вызова [`SDL_HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7756):**
 
   ```lm2
   os\sdl\HasARMSIMD()
@@ -1162,13 +1162,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d8288bd332e40020).
 
-- [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L6117)
+- [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7763)
 
   Определите, имеет ли CPU функции AVX.
 
   **Результат:** true, если CPU имеет функции AVX, или false, если нет.
 
-  **Форма вызова [`SDL_HasAVX`](../../docs/core_catalog/bindings/os.lm2#L6117):**
+  **Форма вызова [`SDL_HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7763):**
 
   ```lm2
   os\sdl\HasAVX()
@@ -1180,13 +1180,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0ce97b6961d18ee4).
 
-- [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L6124)
+- [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7770)
 
   Определите, имеет ли CPU функции AVX2.
 
   **Результат:** true, если CPU имеет функции AVX2, или false, если нет.
 
-  **Форма вызова [`SDL_HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L6124):**
+  **Форма вызова [`SDL_HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7770):**
 
   ```lm2
   os\sdl\HasAVX2()
@@ -1198,13 +1198,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c4cd3c9c99491684).
 
-- [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L6131)
+- [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7777)
 
   Определите, имеет ли CPU функции AVX-512F (foundation).
 
   **Результат:** true, если CPU имеет функции AVX-512F , или false, если нет.
 
-  **Форма вызова [`SDL_HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L6131):**
+  **Форма вызова [`SDL_HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7777):**
 
   ```lm2
   os\sdl\HasAVX512F()
@@ -1216,13 +1216,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f31c629140eaff62).
 
-- [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L6138)
+- [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7784)
 
   Определите, поддерживает ли CPU функции AltiVec.
 
   **Результат:** true, если CPU имеет функции AltiVec, или false, если нет.
 
-  **Форма вызова [`SDL_HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L6138):**
+  **Форма вызова [`SDL_HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7784):**
 
   ```lm2
   os\sdl\HasAltiVec()
@@ -1234,13 +1234,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_06308db5aacdc075).
 
-- [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L6145)
+- [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7791)
 
   Определите, имеет ли CPU функции LASX (LOONGARCH SIMD) .
 
   **Результат:** true, если CPU имеет функции LOONGARCH LASX , или false, если нет.
 
-  **Форма вызова [`SDL_HasLASX`](../../docs/core_catalog/bindings/os.lm2#L6145):**
+  **Форма вызова [`SDL_HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7791):**
 
   ```lm2
   os\sdl\HasLASX()
@@ -1252,13 +1252,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_81b9c5c9f3911665).
 
-- [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L6152)
+- [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7798)
 
   Определите, имеет ли CPU функции LSX (LOONGARCH SIMD) .
 
   **Результат:** true, если CPU имеет функции LOONGARCH LSX , или false, если нет.
 
-  **Форма вызова [`SDL_HasLSX`](../../docs/core_catalog/bindings/os.lm2#L6152):**
+  **Форма вызова [`SDL_HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7798):**
 
   ```lm2
   os\sdl\HasLSX()
@@ -1270,13 +1270,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2f52d67ce6ce55f2).
 
-- [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L6159)
+- [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7805)
 
   Определите, имеет ли CPU функции MMX.
 
   **Результат:** true, если CPU имеет функции MMX, или false, если нет.
 
-  **Форма вызова [`SDL_HasMMX`](../../docs/core_catalog/bindings/os.lm2#L6159):**
+  **Форма вызова [`SDL_HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7805):**
 
   ```lm2
   os\sdl\HasMMX()
@@ -1288,13 +1288,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_af61232b51f75aec).
 
-- [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L6166)
+- [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7812)
 
   Определите, имеет ли CPU функции NEON (ARM SIMD) .
 
   **Результат:** true, если CPU имеет функции ARM NEON , или false, если нет.
 
-  **Форма вызова [`SDL_HasNEON`](../../docs/core_catalog/bindings/os.lm2#L6166):**
+  **Форма вызова [`SDL_HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7812):**
 
   ```lm2
   os\sdl\HasNEON()
@@ -1306,13 +1306,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c7a434ef3ee9b3a7).
 
-- [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L6173)
+- [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7819)
 
   Определите, имеет ли CPU функции SSE.
 
   **Результат:** true, если CPU имеет функции SSE, или false, если нет.
 
-  **Форма вызова [`SDL_HasSSE`](../../docs/core_catalog/bindings/os.lm2#L6173):**
+  **Форма вызова [`SDL_HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7819):**
 
   ```lm2
   os\sdl\HasSSE()
@@ -1324,13 +1324,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_849460993c8712d6).
 
-- [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L6180)
+- [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7826)
 
   Определите, имеет ли CPU функции SSE2.
 
   **Результат:** true, если CPU имеет функции SSE2, или false, если нет.
 
-  **Форма вызова [`SDL_HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L6180):**
+  **Форма вызова [`SDL_HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7826):**
 
   ```lm2
   os\sdl\HasSSE2()
@@ -1342,13 +1342,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8dd9654c9a5ba5c0).
 
-- [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L6187)
+- [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7833)
 
   Определите, имеет ли CPU функции SSE3.
 
   **Результат:** true, если CPU имеет функции SSE3, или false, если нет.
 
-  **Форма вызова [`SDL_HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L6187):**
+  **Форма вызова [`SDL_HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7833):**
 
   ```lm2
   os\sdl\HasSSE3()
@@ -1360,13 +1360,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e210b56211613350).
 
-- [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L6194)
+- [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7840)
 
   Определите, имеет ли CPU функции SSE4.1 .
 
   **Результат:** true, если CPU имеет функции SSE4.1 , или false, если нет.
 
-  **Форма вызова [`SDL_HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L6194):**
+  **Форма вызова [`SDL_HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7840):**
 
   ```lm2
   os\sdl\HasSSE41()
@@ -1378,13 +1378,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b36cb2a1ebb24604).
 
-- [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L6201)
+- [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7847)
 
   Определите, имеет ли CPU функции SSE4.2 .
 
   **Результат:** true, если CPU имеет функции SSE4.2 , или false, если нет.
 
-  **Форма вызова [`SDL_HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L6201):**
+  **Форма вызова [`SDL_HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7847):**
 
   ```lm2
   os\sdl\HasSSE42()
@@ -1396,13 +1396,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b1c9112d034f75dc).
 
-- [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L5812)
+- [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7336)
 
   Запрашивайте разрешения во время выполнения асинхронно.
 
   **Результат:** true, если запрос был отправлен, false, если при отправке произошла ошибка. Результат запроса сообщается только через callback, а не через return value.
 
-  **Форма вызова [`SDL_RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L5812):**
+  **Форма вызова [`SDL_RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7336):**
 
   ```lm2
   os\sdl\RequestAndroidPermission(input_permission input_cb input_userdata)
@@ -1414,11 +1414,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e1f257b8e07dad10).
 
-- [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L6444)
+- [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L8003)
 
   Запустите поведение кнопки «Назад» в системе Android.
 
-  **Форма вызова [`SDL_SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L6444):**
+  **Форма вызова [`SDL_SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L8003):**
 
   ```lm2
   os\sdl\SendAndroidBackButton()
@@ -1430,13 +1430,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3cf603e2f92d3ea1).
 
-- [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L5752)
+- [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7290)
 
   Отправьте пользовательскую команду в SDLActivity.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L5752):**
+  **Форма вызова [`SDL_SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7290):**
 
   ```lm2
   os\sdl\SendAndroidMessage(input_command input_param)
@@ -1448,13 +1448,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_415bdc74e890f9a8).
 
-- [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L5897)
+- [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7407)
 
   Показывает всплывающее уведомление Android.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L5897):**
+  **Форма вызова [`SDL_ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7407):**
 
   ```lm2
   os\sdl\ShowAndroidToast(input_message input_duration input_gravity input_xoffset input_yoffset)
@@ -1466,9 +1466,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7fa76b7e944582bf).
 
-- [`os\platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2323)
+- [`os\platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2888)
 
-  **Форма вызова [`gb_platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2323):**
+  **Форма вызова [`gb_platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2888):**
 
   ```lm2
   os\gb\platform_destroy(input_p)
@@ -1480,9 +1480,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0d4a2f4786c8cdf0).
 
-- [`os\platform_display`](../../docs/core_catalog/bindings/os.lm2#L2328)
+- [`os\platform_display`](../../docs/core_catalog/bindings/os.lm2#L2893)
 
-  **Форма вызова [`gb_platform_display`](../../docs/core_catalog/bindings/os.lm2#L2328):**
+  **Форма вызова [`gb_platform_display`](../../docs/core_catalog/bindings/os.lm2#L2893):**
 
   ```lm2
   os\gb\platform_display(input_p)
@@ -1494,11 +1494,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_5adbdc155d45539d).
 
-- [`os\platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2084)
+- [`os\platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2694)
 
   Ручка UTF-8
 
-  **Форма вызова [`gb_platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2084):**
+  **Форма вызова [`gb_platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2694):**
 
   ```lm2
   os\gb\platform_get_clipboard_text(input_p input_a)
@@ -1510,9 +1510,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0dcd4905f95fa95e).
 
-- [`os\platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2315)
+- [`os\platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2880)
 
-  **Форма вызова [`gb_platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2315):**
+  **Форма вызова [`gb_platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2880):**
 
   ```lm2
   os\gb\platform_has_clipboard_text(input_p)
@@ -1524,9 +1524,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ecee9bcf31fe155c).
 
-- [`os\platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2333)
+- [`os\platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2898)
 
-  **Форма вызова [`gb_platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2333):**
+  **Форма вызова [`gb_platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2898):**
 
   ```lm2
   os\gb\platform_hide_window(input_p)
@@ -1538,11 +1538,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_05c319c8dcc5b1b0).
 
-- [`os\platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2158)
+- [`os\platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2681)
 
   OpenGL-рендеринг
 
-  **Форма вызова [`gb_platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2158):**
+  **Форма вызова [`gb_platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2681):**
 
   ```lm2
   os\gb\platform_init_with_opengl(input_p input_window_title input_width input_height input_window_flags input_major input_minor input_core input_compatible)
@@ -1554,11 +1554,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e1e5e145624e3aff).
 
-- [`os\platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2177)
+- [`os\platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2654)
 
   Программный рендеринг
 
-  **Форма вызова [`gb_platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2177):**
+  **Форма вызова [`gb_platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2654):**
 
   ```lm2
   os\gb\platform_init_with_software(input_p input_window_title input_width input_height input_window_flags)
@@ -1570,9 +1570,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_299576d7081d5a85).
 
-- [`os\platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2338)
+- [`os\platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2903)
 
-  **Форма вызова [`gb_platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2338):**
+  **Форма вызова [`gb_platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2903):**
 
   ```lm2
   os\gb\platform_make_opengl_context_current(input_p)
@@ -1584,11 +1584,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_3b97dd718d6d266b).
 
-- [`os\platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2131)
+- [`os\platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2635)
 
   Ручка UTF-8
 
-  **Форма вызова [`gb_platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2131):**
+  **Форма вызова [`gb_platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2635):**
 
   ```lm2
   os\gb\platform_set_clipboard_text(input_p input_str)
@@ -1600,9 +1600,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7b3588b522889912).
 
-- [`os\platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2119)
+- [`os\platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2729)
 
-  **Форма вызова [`gb_platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2119):**
+  **Форма вызова [`gb_platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2729):**
 
   ```lm2
   os\gb\platform_set_controller_vibration(input_p input_index input_left_motor input_right_motor)
@@ -1614,9 +1614,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_833929bf47192154).
 
-- [`os\platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2097)
+- [`os\platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2707)
 
-  **Форма вызова [`gb_platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2097):**
+  **Форма вызова [`gb_platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2707):**
 
   ```lm2
   os\gb\platform_set_mouse_position(input_p input_x input_y)
@@ -1628,9 +1628,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_13336cf50bb88b40).
 
-- [`os\platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2104)
+- [`os\platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2714)
 
-  **Форма вызова [`gb_platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2104):**
+  **Форма вызова [`gb_platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2714):**
 
   ```lm2
   os\gb\platform_set_window_position(input_p input_x input_y)
@@ -1650,9 +1650,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_29a693d83677efb4).
 
-- [`os\platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2071)
+- [`os\platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2623)
 
-  **Форма вызова [`gb_platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2071):**
+  **Форма вызова [`gb_platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2623):**
 
   ```lm2
   os\gb\platform_show_cursor(input_p input_show)
@@ -1664,9 +1664,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b67185914bb0e4df).
 
-- [`os\platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2343)
+- [`os\platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2908)
 
-  **Форма вызова [`gb_platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2343):**
+  **Форма вызова [`gb_platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2908):**
 
   ```lm2
   os\gb\platform_show_window(input_p)
@@ -1678,9 +1678,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_fc741f192c32e0be).
 
-- [`os\platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2348)
+- [`os\platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2913)
 
-  **Форма вызова [`gb_platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2348):**
+  **Форма вызова [`gb_platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2913):**
 
   ```lm2
   os\gb\platform_toggle_borderless(input_p)
@@ -1692,9 +1692,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_bfb2f70c631f4e8f).
 
-- [`os\platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2061)
+- [`os\platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2613)
 
-  **Форма вызова [`gb_platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2061):**
+  **Форма вызова [`gb_platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2613):**
 
   ```lm2
   os\gb\platform_toggle_fullscreen(input_p input_fullscreen_desktop)
@@ -1706,9 +1706,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_de498578b9c924c3).
 
-- [`os\platform_update`](../../docs/core_catalog/bindings/os.lm2#L2353)
+- [`os\platform_update`](../../docs/core_catalog/bindings/os.lm2#L2918)
 
-  **Форма вызова [`gb_platform_update`](../../docs/core_catalog/bindings/os.lm2#L2353):**
+  **Форма вызова [`gb_platform_update`](../../docs/core_catalog/bindings/os.lm2#L2918):**
 
   ```lm2
   os\gb\platform_update(input_p)
@@ -1730,13 +1730,13 @@
 | `callback`, `userdata`, `window`, `interval`, `callbackParam`, `enabled` | Платформенные hooks получают `callback` и пользовательскими данными; iOS animation `callback` связан с `window` и интервалом кадров. `enabled` управляет iOS event pump. |
 | `pvsn`, `x` | APR version записывает версию в `pvsn`; `gb_is_power_of_two` проверяет целое `x`. |
 
-- [`os\GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L6083)
+- [`os\GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7642)
 
   Получите изолированную среду приложения, если таковая имеется.
 
   **Результат:** изолированная среда приложения или SDL_SANDBOX_NONE, если приложение не работает в изолированной среде.
 
-  **Форма вызова [`SDL_GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L6083):**
+  **Форма вызова [`SDL_GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7642):**
 
   ```lm2
   os\sdl\GetSandbox()
@@ -1748,13 +1748,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b9bbc068ab7ab25c).
 
-- [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L6208)
+- [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7854)
 
   Запросите, работает ли приложение на Chromebook.
 
   **Результат:** true, если это Chromebook, и false в противном случае.
 
-  **Форма вызова [`SDL_IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L6208):**
+  **Форма вызова [`SDL_IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7854):**
 
   ```lm2
   os\sdl\IsChromebook()
@@ -1766,13 +1766,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1f058ab29f4766e2).
 
-- [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L6215)
+- [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7861)
 
   Запросите, работает ли приложение на док-станции Samsung DeX.
 
   **Результат:** true, если это док-станция DeX, в противном случае — false.
 
-  **Форма вызова [`SDL_IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L6215):**
+  **Форма вызова [`SDL_IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7861):**
 
   ```lm2
   os\sdl\IsDeXMode()
@@ -1784,13 +1784,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_76784b9def00f934).
 
-- [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L6229)
+- [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L7875)
 
   Запросите, является ли текущее устройство TV.
 
   **Результат:** true, если устройство является TV, в противном случае — false.
 
-  **Форма вызова [`SDL_IsTV`](../../docs/core_catalog/bindings/os.lm2#L6229):**
+  **Форма вызова [`SDL_IsTV`](../../docs/core_catalog/bindings/os.lm2#L7875):**
 
   ```lm2
   os\sdl\IsTV()
@@ -1802,13 +1802,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c68521cf3f51f5a1).
 
-- [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L6236)
+- [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7882)
 
   Запросить, является ли текущее устройство планшетом.
 
   **Результат:** true, если устройство является планшетом, в противном случае — false.
 
-  **Форма вызова [`SDL_IsTablet`](../../docs/core_catalog/bindings/os.lm2#L6236):**
+  **Форма вызова [`SDL_IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7882):**
 
   ```lm2
   os\sdl\IsTablet()
@@ -1820,13 +1820,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dcee8ef3fee32b93).
 
-- [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L5722)
+- [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7260)
 
   Устанавливает красивое значение UNIX для thread.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L5722):**
+  **Форма вызова [`SDL_SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7260):**
 
   ```lm2
   os\sdl\SetLinuxThreadPriority(input_threadID input_priority)
@@ -1838,13 +1838,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9938693bf1dfef49).
 
-- [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L5738)
+- [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7276)
 
   Устанавливает приоритет (не хороший уровень) и политику планирования для thread.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L5738):**
+  **Форма вызова [`SDL_SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7276):**
 
   ```lm2
   os\sdl\SetLinuxThreadPriorityAndPolicy(input_threadID input_sdlPriority input_schedPolicy)
@@ -1856,11 +1856,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1cbfd36e1d121c19).
 
-- [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L5696)
+- [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7234)
 
   Установите callback для каждого сообщения Windows, запускайте его перед TranslateMessage().
 
-  **Форма вызова [`SDL_SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L5696):**
+  **Форма вызова [`SDL_SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7234):**
 
   ```lm2
   os\sdl\SetWindowsMessageHook(input_callback input_userdata)
@@ -1872,11 +1872,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_83f66e1603a9542d).
 
-- [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L5708)
+- [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7246)
 
   Установите callback для каждого события X11.
 
-  **Форма вызова [`SDL_SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L5708):**
+  **Форма вызова [`SDL_SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7246):**
 
   ```lm2
   os\sdl\SetX11EventHook(input_callback input_userdata)
@@ -1888,13 +1888,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_65fc7bb5ef3d0535).
 
-- [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L6061)
+- [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7599)
 
   Используйте эту function, чтобы установить callback анимации на Apple iOS.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L6061):**
+  **Форма вызова [`SDL_SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7599):**
 
   ```lm2
   os\sdl\SetiOSAnimationCallback(input_window input_interval input_callback input_callbackParam)
@@ -1906,11 +1906,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a1cc519a8f1a1150).
 
-- [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L5500)
+- [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7609)
 
   Используйте эту function, чтобы включить или отключить насос событий SDL на Apple iOS.
 
-  **Форма вызова [`SDL_SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L5500):**
+  **Форма вызова [`SDL_SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7609):**
 
   ```lm2
   os\sdl\SetiOSEventPump(input_enabled)
@@ -1922,11 +1922,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3fc968127ce5882a).
 
-- [`os\version`](../../docs/core_catalog/bindings/os.lm2#L1207)
+- [`os\version`](../../docs/core_catalog/bindings/os.lm2#L1539)
 
   Возвращает информацию о версии APR в числовой форме.
 
-  **Форма вызова [`apr_version`](../../docs/core_catalog/bindings/os.lm2#L1207):**
+  **Форма вызова [`apr_version`](../../docs/core_catalog/bindings/os.lm2#L1539):**
 
   ```lm2
   os\apr\version(input_pvsn)
@@ -1938,11 +1938,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4bfc5ebc665dab20).
 
-- [`os\apu_version`](../../docs/core_catalog/bindings/os.lm2#L1535)
+- [`os\apu_version`](../../docs/core_catalog/bindings/os.lm2#L1985)
 
   Возвращает информацию о версии APR-util в числовой форме.
 
-  **Форма вызова [`apu_version`](../../docs/core_catalog/bindings/os.lm2#L1535):**
+  **Форма вызова [`apu_version`](../../docs/core_catalog/bindings/os.lm2#L1985):**
 
   ```lm2
   os\apr_util\apu_version(input_pvsn)
@@ -1954,11 +1954,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_e32c57226c3109ba).
 
-- [`os\is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L1630)
+- [`os\is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2360)
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова [`gb_is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L1630):**
+  **Форма вызова [`gb_is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2360):**
 
   ```lm2
   os\gb\is_power_of_two(input_x)
@@ -1976,13 +1976,13 @@
 
 `flags` — битовая маска SDL_INIT_*; выбранные подсистемы инициализируются или завершаются.
 
-- [`os\InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5471)
+- [`os\InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6860)
 
   function совместимости для инициализации библиотеки SDL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5471):**
+  **Форма вызова [`SDL_InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6860):**
 
   ```lm2
   os\sdl\InitSubSystem(input_flags)
@@ -1994,11 +1994,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_409294002a7c55de).
 
-- [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5480)
+- [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6869)
 
   Завершите работу определенных подсистем SDL.
 
-  **Форма вызова [`SDL_QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5480):**
+  **Форма вызова [`SDL_QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6869):**
 
   ```lm2
   os\sdl\QuitSubSystem(input_flags)
@@ -2016,11 +2016,11 @@
 
 Аргументов нет: каждая функция сообщает SDL о названном в её имени событии жизненного цикла приложения.
 
-- [`os\OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L6384)
+- [`os\OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7943)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidChangeStatusBarOrientation.
 
-  **Форма вызова [`SDL_OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L6384):**
+  **Форма вызова [`SDL_OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7943):**
 
   ```lm2
   os\sdl\OnApplicationDidChangeStatusBarOrientation()
@@ -2032,11 +2032,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_487aa4fa878cacea).
 
-- [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6390)
+- [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7949)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidEnterBackground.
 
-  **Форма вызова [`SDL_OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6390):**
+  **Форма вызова [`SDL_OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7949):**
 
   ```lm2
   os\sdl\OnApplicationDidEnterBackground()
@@ -2048,11 +2048,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b05faf77ff165a92).
 
-- [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6396)
+- [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7955)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidBecomeActive.
 
-  **Форма вызова [`SDL_OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6396):**
+  **Форма вызова [`SDL_OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7955):**
 
   ```lm2
   os\sdl\OnApplicationDidEnterForeground()
@@ -2064,11 +2064,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_57ce2af1b08dd481).
 
-- [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L6402)
+- [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7961)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidReceiveMemoryWarning.
 
-  **Форма вызова [`SDL_OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L6402):**
+  **Форма вызова [`SDL_OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7961):**
 
   ```lm2
   os\sdl\OnApplicationDidReceiveMemoryWarning()
@@ -2080,11 +2080,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7d4df74aee44a6ae).
 
-- [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6408)
+- [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7967)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationWillResignActive.
 
-  **Форма вызова [`SDL_OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6408):**
+  **Форма вызова [`SDL_OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7967):**
 
   ```lm2
   os\sdl\OnApplicationWillEnterBackground()
@@ -2096,11 +2096,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff0e31513d1acad6).
 
-- [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6414)
+- [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7973)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationWillEnterForeground.
 
-  **Форма вызова [`SDL_OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6414):**
+  **Форма вызова [`SDL_OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7973):**
 
   ```lm2
   os\sdl\OnApplicationWillEnterForeground()
@@ -2112,11 +2112,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3c2415525a8f0f03).
 
-- [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L6420)
+- [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7979)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationWillTerminate.
 
-  **Форма вызова [`SDL_OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L6420):**
+  **Форма вызова [`SDL_OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7979):**
 
   ```lm2
   os\sdl\OnApplicationWillTerminate()
@@ -2134,11 +2134,11 @@
 
 Аргументов нет: результат — строка версии APR или APR-util.
 
-- [`os\version_string`](../../docs/core_catalog/bindings/os.lm2#L1103)
+- [`os\version_string`](../../docs/core_catalog/bindings/os.lm2#L1435)
 
   Верните информацию о версии APR в виде string.
 
-  **Форма вызова [`apr_version_string`](../../docs/core_catalog/bindings/os.lm2#L1103):**
+  **Форма вызова [`apr_version_string`](../../docs/core_catalog/bindings/os.lm2#L1435):**
 
   ```lm2
   os\apr\version_string()
@@ -2150,11 +2150,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_593dc0c95709b738).
 
-- [`os\apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1511)
+- [`os\apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1961)
 
   Верните информацию о версии APU в виде string.
 
-  **Форма вызова [`apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1511):**
+  **Форма вызова [`apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1961):**
 
   ```lm2
   os\apr_util\apu_version_string()
@@ -2177,13 +2177,13 @@
 | `ostime`, `aprtime`, `cont` | APR native-time get/put преобразует системное время и время APR; `cont` владеет созданным представлением. |
 | `ms` | `gb_sleep_ms` задаёт задержку в миллисекундах; yield и utc_time_now вызываются без аргументов. |
 
-- [`os\SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L5877)
+- [`os\SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7370)
 
   Установите подсказку с определенным приоритетом.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L5877):**
+  **Форма вызова [`SDL_SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7370):**
 
   ```lm2
   os\sdl\SetHintWithPriority(input_name input_value input_priority)
@@ -2195,11 +2195,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c56436fd822f9f31).
 
-- [`os\os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L856)
+- [`os\os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1175)
 
   Получите развернутое время в собственном format платформы.
 
-  **Форма вызова [`apr_os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L856):**
+  **Форма вызова [`apr_os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1175):**
 
   ```lm2
   os\apr\os_exp_time_get(input_ostime input_aprtime)
@@ -2211,11 +2211,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2e1c40dc84105770).
 
-- [`os\os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L667)
+- [`os\os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L986)
 
   Поместите время в разобранном виде в format APR.
 
-  **Форма вызова [`apr_os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L667):**
+  **Форма вызова [`apr_os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L986):**
 
   ```lm2
   os\apr\os_exp_time_put(input_aprtime input_ostime input_cont)
@@ -2227,11 +2227,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2646947f72102820).
 
-- [`os\os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L869)
+- [`os\os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1188)
 
   Получите сжатое время в собственном format платформы.
 
-  **Форма вызова [`apr_os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L869):**
+  **Форма вызова [`apr_os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1188):**
 
   ```lm2
   os\apr\os_imp_time_get(input_ostime input_aprtime)
@@ -2243,11 +2243,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a016da5902164ea8).
 
-- [`os\os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L682)
+- [`os\os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L1001)
 
   Поместите сжатое время в format APR.
 
-  **Форма вызова [`apr_os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L682):**
+  **Форма вызова [`apr_os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L1001):**
 
   ```lm2
   os\apr\os_imp_time_put(input_aprtime input_ostime input_cont)
@@ -2259,9 +2259,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1069d2a0e99e7c16).
 
-- [`os\sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L1717)
+- [`os\sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L3005)
 
-  **Форма вызова [`gb_sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L1717):**
+  **Форма вызова [`gb_sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L3005):**
 
   ```lm2
   os\gb\sleep_ms(input_ms)
@@ -2273,9 +2273,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8e3e40488a5ab0b2).
 
-- [`os\utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2251)
+- [`os\utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2816)
 
-  **Форма вызова [`gb_utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2251):**
+  **Форма вызова [`gb_utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2816):**
 
   ```lm2
   os\gb\utc_time_now()
@@ -2287,9 +2287,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_21eb697661654123).
 
-- [`os\yield`](../../docs/core_catalog/bindings/os.lm2#L2273)
+- [`os\yield`](../../docs/core_catalog/bindings/os.lm2#L2838)
 
-  **Форма вызова [`gb_yield`](../../docs/core_catalog/bindings/os.lm2#L2273):**
+  **Форма вызова [`gb_yield`](../../docs/core_catalog/bindings/os.lm2#L2838):**
 
   ```lm2
   os\gb\yield()
@@ -2301,11 +2301,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_477df23ada38cdb7).
 
-- [`os\yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2279)
+- [`os\yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2844)
 
   Заборы
 
-  **Форма вызова [`gb_yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2279):**
+  **Форма вызова [`gb_yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2844):**
 
   ```lm2
   os\gb\yield_thread()
@@ -2328,13 +2328,13 @@
 | `fmt`, `varargs`, `ap`, `statcode`, `buf`, `bufsize` | SetError форматирует текст ошибки; `apr_strerror` преобразует `statcode` в строку с заданной ёмкость в байтах. |
 | `szName`, `szHookName`, `pfn`, `nOrder`, `aszPre`, `aszSucc`, `aHooks` | APR hooks регистрируются по имени с функцией, порядком и зависимостями before/after; `aHooks` задаёт сортируемый набор. |
 
-- [`os\AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5782)
+- [`os\AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7306)
 
   Добавьте function для просмотра конкретной подсказки.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5782):**
+  **Форма вызова [`SDL_AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7306):**
 
   ```lm2
   os\sdl\AddHintCallback(input_name input_callback input_userdata)
@@ -2346,13 +2346,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_22cae20e06e2905e).
 
-- [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L5559)
+- [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L7086)
 
   Получите значение подсказки.
 
   **Результат:** строковое значение подсказки или NULL, если подсказка не установлена.
 
-  **Форма вызова [`SDL_GetHint`](../../docs/core_catalog/bindings/os.lm2#L5559):**
+  **Форма вызова [`SDL_GetHint`](../../docs/core_catalog/bindings/os.lm2#L7086):**
 
   ```lm2
   os\sdl\GetHint(input_name)
@@ -2364,13 +2364,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_94be8a349b936058).
 
-- [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L5844)
+- [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7421)
 
   Получите boolean значение переменной подсказки.
 
   **Результат:** boolean значение подсказки или предоставленное значение по умолчанию, если подсказка не существует.
 
-  **Форма вызова [`SDL_GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L5844):**
+  **Форма вызова [`SDL_GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7421):**
 
   ```lm2
   os\sdl\GetHintBoolean(input_name input_default_value)
@@ -2382,11 +2382,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a023738841552e12).
 
-- [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5795)
+- [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7319)
 
   Удалить function, наблюдающую за конкретной подсказкой.
 
-  **Форма вызова [`SDL_RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5795):**
+  **Форма вызова [`SDL_RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7319):**
 
   ```lm2
   os\sdl\RemoveHintCallback(input_name input_callback input_userdata)
@@ -2398,13 +2398,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_10db4ea264fc1277).
 
-- [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L5540)
+- [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7122)
 
   Сбросьте подсказку к значению по умолчанию.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ResetHint`](../../docs/core_catalog/bindings/os.lm2#L5540):**
+  **Форма вызова [`SDL_ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7122):**
 
   ```lm2
   os\sdl\ResetHint(input_name)
@@ -2416,11 +2416,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_32657fa205e68ea7).
 
-- [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L6432)
+- [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7991)
 
   Сбросьте все подсказки к значениям по умолчанию.
 
-  **Форма вызова [`SDL_ResetHints`](../../docs/core_catalog/bindings/os.lm2#L6432):**
+  **Форма вызова [`SDL_ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7991):**
 
   ```lm2
   os\sdl\ResetHints()
@@ -2444,13 +2444,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4eb1dada236a9155).
 
-- [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L5766)
+- [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7567)
 
   Установите сообщение об ошибке SDL для текущего thread.
 
   **Результат:** ложь.
 
-  **Форма вызова [`SDL_SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L5766):**
+  **Форма вызова [`SDL_SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7567):**
 
   ```lm2
   os\sdl\SetErrorV(input_fmt input_ap)
@@ -2462,13 +2462,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1b7b6140197a0c24).
 
-- [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L5603)
+- [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L7141)
 
   Установите подсказку с обычным приоритетом.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetHint`](../../docs/core_catalog/bindings/os.lm2#L5603):**
+  **Форма вызова [`SDL_SetHint`](../../docs/core_catalog/bindings/os.lm2#L7141):**
 
   ```lm2
   os\sdl\SetHint(input_name input_value)
@@ -2480,11 +2480,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_61d44efcce78c66a).
 
-- [`os\hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1452)
+- [`os\hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1902)
 
   Выведите всю информацию о текущем хуке. Это используется в целях отладки.
 
-  **Форма вызова [`apr_hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1452):**
+  **Форма вызова [`apr_hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1902):**
 
   ```lm2
   os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
@@ -2496,11 +2496,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_f2798b17fcef3bf4).
 
-- [`os\hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1519)
+- [`os\hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1969)
 
   Удалить все зарегистрированные на данный момент function.
 
-  **Форма вызова [`apr_hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1519):**
+  **Форма вызова [`apr_hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1969):**
 
   ```lm2
   os\apr_util\hook_deregister_all()
@@ -2512,11 +2512,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_bad3f18a02484903).
 
-- [`os\hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1525)
+- [`os\hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1975)
 
   Сортировка всех зарегистрированных function для данного хука.
 
-  **Форма вызова [`apr_hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1525):**
+  **Форма вызова [`apr_hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1975):**
 
   ```lm2
   os\apr_util\hook_sort_all()
@@ -2528,11 +2528,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_3f57e94f41348b69).
 
-- [`os\hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1475)
+- [`os\hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1925)
 
   Зарегистрируйте function-перехватчик для сортировки.
 
-  **Форма вызова [`apr_hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1475):**
+  **Форма вызова [`apr_hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1925):**
 
   ```lm2
   os\apr_util\hook_sort_register(input_szHookName input_aHooks)
@@ -2544,11 +2544,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_140d5b89a8157590).
 
-- [`os\optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1438)
+- [`os\optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1888)
 
   function для реализации макроса APR_OPTIONAL_HOOK
 
-  **Форма вызова [`apr_optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1438):**
+  **Форма вызова [`apr_optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1888):**
 
   ```lm2
   os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
@@ -2560,11 +2560,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_9e37ab8e8043b221).
 
-- [`os\optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1386)
+- [`os\optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1836)
 
   **Результат:** structure хука для данного хука
 
-  **Форма вызова [`apr_optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1386):**
+  **Форма вызова [`apr_optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1836):**
 
   ```lm2
   os\apr_util\optional_hook_get(input_szName)
@@ -2576,11 +2576,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_46f0e26ed0b5aefd).
 
-- [`os\strerror`](../../docs/core_catalog/bindings/os.lm2#L122)
+- [`os\strerror`](../../docs/core_catalog/bindings/os.lm2#L454)
 
   Возвращает удобочитаемую string, описывающую указанную ошибку.
 
-  **Форма вызова [`apr_strerror`](../../docs/core_catalog/bindings/os.lm2#L122):**
+  **Форма вызова [`apr_strerror`](../../docs/core_catalog/bindings/os.lm2#L454):**
 
   ```lm2
   os\apr\strerror(input_statcode input_buf input_bufsize)
@@ -2603,13 +2603,13 @@
 
 `appname`, `appversion`, `appidentifier` задают основные metadata приложения. Для отдельного свойства `name` выбирает ключ, `value` задаёт значение; операция чтения возвращает сохранённую строку.
 
-- [`os\GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5552)
+- [`os\GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7079)
 
   Получите метаданные о вашем приложении.
 
   **Результат:** текущее значение свойства метаданных или значение по умолчанию, если оно не установлено, NULL для свойств без значения по умолчанию.
 
-  **Форма вызова [`SDL_GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5552):**
+  **Форма вызова [`SDL_GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7079):**
 
   ```lm2
   os\sdl\GetAppMetadataProperty(input_name)
@@ -2621,13 +2621,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7dd0ba0b89583c9f).
 
-- [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L5529)
+- [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L7067)
 
   Укажите основные метаданные о вашем приложении.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L5529):**
+  **Форма вызова [`SDL_SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L7067):**
 
   ```lm2
   os\sdl\SetAppMetadata(input_appname input_appversion input_appidentifier)
@@ -2639,9 +2639,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_00cb291fde5be83f).
 
-- [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5595)
+- [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7133)
 
-  **Форма вызова [`SDL_SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5595):**
+  **Форма вызова [`SDL_SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7133):**
 
   ```lm2
   os\sdl\SetAppMetadataProperty(input_name input_value)
@@ -2662,13 +2662,13 @@
 | `flags`, `argc`, `argv`, `env` | SDL `flags` выбирает подсистемы; APR app init получает `argv`/environment и обновляет параметры согласно платформенному startup. |
 | `a`, `core`, `thread` | GB affinity `a` хранит топологию CPU; `core`/`thread` выбирает доступный аппаратный поток для привязки. |
 
-- [`os\Init`](../../docs/core_catalog/bindings/os.lm2#L5464)
+- [`os\Init`](../../docs/core_catalog/bindings/os.lm2#L6853)
 
   Инициализировать библиотеку SDL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_Init`](../../docs/core_catalog/bindings/os.lm2#L5464):**
+  **Форма вызова [`SDL_Init`](../../docs/core_catalog/bindings/os.lm2#L6853):**
 
   ```lm2
   os\sdl\Init(input_flags)
@@ -2680,11 +2680,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2aa61475695e0c60).
 
-- [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L6426)
+- [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L7985)
 
   Завершить работу всех инициализированных подсистем и освободить их ресурсы.
 
-  **Форма вызова [`SDL_Quit`](../../docs/core_catalog/bindings/os.lm2#L6426):**
+  **Форма вызова [`SDL_Quit`](../../docs/core_catalog/bindings/os.lm2#L7985):**
 
   ```lm2
   os\sdl\Quit()
@@ -2696,13 +2696,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67dc2ab451e17925).
 
-- [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L5453)
+- [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L6842)
 
   Получите mask указанных подсистем, которые в данный момент инициализированы.
 
   **Результат:** mask всех инициализированных подсистем, если `flags` равна 0, в противном случае возвращается статус инициализации указанных подсистем.
 
-  **Форма вызова [`SDL_WasInit`](../../docs/core_catalog/bindings/os.lm2#L5453):**
+  **Форма вызова [`SDL_WasInit`](../../docs/core_catalog/bindings/os.lm2#L6842):**
 
   ```lm2
   os\sdl\WasInit(input_flags)
@@ -2714,11 +2714,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2714e745a6ad9e07).
 
-- [`os\app_initialize`](../../docs/core_catalog/bindings/os.lm2#L732)
+- [`os\app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1051)
 
   Настройте приложение с нормализованными argc, argv (и, возможно, env), чтобы справиться со странностями, специфичными для платформы, такими как службы Win32, кодовые страницы и сигналы. Это должна быть первая function, вызываемая для любой программы APR. См. apr_initialize(), если это потребитель библиотеки апреля. В противном случае этот вызов идентичен apr_initialize() и должен быть закрыт вызовом apr_terminate() в конце выполнения программы.
 
-  **Форма вызова [`apr_app_initialize`](../../docs/core_catalog/bindings/os.lm2#L732):**
+  **Форма вызова [`apr_app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1051):**
 
   ```lm2
   os\apr\app_initialize(input_argc input_argv input_env)
@@ -2730,11 +2730,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fce9271aefbeb732).
 
-- [`os\initialize`](../../docs/core_catalog/bindings/os.lm2#L1094)
+- [`os\initialize`](../../docs/core_catalog/bindings/os.lm2#L1426)
 
   Настройте любые внутренние structure данных APR. Это должна быть первая function, вызываемая для любой библиотеки APR. Безопасно вызывать apr_initialize несколько раз, пока apr_terminate() вызывается одинаковое количество раз. См. apr_app_initialize(), если это приложение, а не потребитель библиотеки апреля.
 
-  **Форма вызова [`apr_initialize`](../../docs/core_catalog/bindings/os.lm2#L1094):**
+  **Форма вызова [`apr_initialize`](../../docs/core_catalog/bindings/os.lm2#L1426):**
 
   ```lm2
   os\apr\initialize()
@@ -2746,11 +2746,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ec6699cedc87f849).
 
-- [`os\terminate`](../../docs/core_catalog/bindings/os.lm2#L1114)
+- [`os\terminate`](../../docs/core_catalog/bindings/os.lm2#L1446)
 
   Уничтожьте все внутренние structure данных APR, которые не были удалены автоматически. apr_terminate необходимо вызывать один раз для каждого вызова apr_initialize() или apr_app_initialize(). Программа APR должна вызвать эту function при завершении работы после прекращения использования служб APR. Разработчики APR предлагают использовать atexit(apr_terminate) для обеспечения этого вызова. При использовании APR из языка, отличного от C, который имеет проблемы с calling convention, вместо этого используйте apr_terminate2().
 
-  **Форма вызова [`apr_terminate`](../../docs/core_catalog/bindings/os.lm2#L1114):**
+  **Форма вызова [`apr_terminate`](../../docs/core_catalog/bindings/os.lm2#L1446):**
 
   ```lm2
   os\apr\terminate()
@@ -2762,11 +2762,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e088ee009e819d70).
 
-- [`os\terminate2`](../../docs/core_catalog/bindings/os.lm2#L1123)
+- [`os\terminate2`](../../docs/core_catalog/bindings/os.lm2#L1455)
 
   Уничтожьте все внутренние structure данных APR, которые не были удалены автоматически, аналогично apr_terminate(). Программа APR должна вызвать function apr_terminate() или apr_terminate2 после завершения использования сервисов APR. Разработчики APR предлагают использовать `atexit`(apr_terminate) , чтобы убедиться в этом. apr_terminate2 существует для того, чтобы разрешить приложениям на языке, отличном от C, удалять apr, а apr_terminate() рекомендуется для приложений на языке C.
 
-  **Форма вызова [`apr_terminate2`](../../docs/core_catalog/bindings/os.lm2#L1123):**
+  **Форма вызова [`apr_terminate2`](../../docs/core_catalog/bindings/os.lm2#L1455):**
 
   ```lm2
   os\apr\terminate2()
@@ -2778,11 +2778,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0e010497c34f7c33).
 
-- [`os\affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2295)
+- [`os\affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2860)
 
   важный TODO(счет): Этот gbAffinity для Linux нуждается в значительном улучшении! примечание (zangent): мне нужно прочитать /proc/cpuinfo, чтобы узнать количество thread на ядро.
 
-  **Форма вызова [`gb_affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2295):**
+  **Форма вызова [`gb_affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2860):**
 
   ```lm2
   os\gb\affinity_init(input_a)
@@ -2794,9 +2794,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_1322e1ba75833e44).
 
-- [`os\affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2039)
+- [`os\affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2591)
 
-  **Форма вызова [`gb_affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2039):**
+  **Форма вызова [`gb_affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2591):**
 
   ```lm2
   os\gb\affinity_set(input_a input_core input_thread)
@@ -2808,9 +2808,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d5eef3bb6c109d34).
 
-- [`os\affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2025)
+- [`os\affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2577)
 
-  **Форма вызова [`gb_affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2025):**
+  **Форма вызова [`gb_affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2577):**
 
   ```lm2
   os\gb\affinity_thread_count_for_core(input_a input_core)
@@ -2913,11 +2913,11 @@ Skip list хранит элементы в заданном порядке ср�
 | `sl`, `p`, `to` | `sl` — skiplist; init создаёт её в pool `p`, preheight задаётся целым `to`. |
 | `XXX1`, `XXX2`, `myfree` | `XXX1`/`XXX2` — comparator-функции APR для порядка элементов и поиска; `myfree` вызывается для освобождаемого элемента. |
 
-- [`os\skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L393)
+- [`os\skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L712)
 
   Удалите каждый элемент из списка пропуска.
 
-  **Форма вызова [`apr_skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L393):**
+  **Форма вызова [`apr_skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L712):**
 
   ```lm2
   os\apr\skiplist_destroy(input_sl input_myfree)
@@ -2929,11 +2929,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a05e3436021b76ad).
 
-- [`os\skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L949)
+- [`os\skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1268)
 
   Выделение нового списка пропуска. В отличие от большинства function APR, пул не является обязательным. Если пул не указан, вместо него будут использоваться function heap стандартной библиотеки C.
 
-  **Форма вызова [`apr_skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L949):**
+  **Форма вызова [`apr_skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1268):**
 
   ```lm2
   os\apr\skiplist_init(input_sl input_p)
@@ -2945,11 +2945,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_21ca28a32df250ae).
 
-- [`os\skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L368)
+- [`os\skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L687)
 
   Установите function сравнения, которые будут использоваться для поиска в списке пропуска. Если заменяются существующие function сравнения, index будет заменен во время этого вызова. Это потенциально дорогостоящая операция.
 
-  **Форма вызова [`apr_skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L368):**
+  **Форма вызова [`apr_skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L687):**
 
   ```lm2
   os\apr\skiplist_set_compare(input_sl input_XXX1 input_XXX2)
@@ -2961,11 +2961,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d4d62e9ce62635d9).
 
-- [`os\skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L414)
+- [`os\skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L733)
 
   Установите предопределенную максимальную высоту для списка пропуска. Когда используется предварительная высота, высота каждого вставленного элемента вычисляется случайным образом до этой предварительной высоты вместо высоты текущего списка пропуска плюс высоты, используемой реализацией по умолчанию. Использование предварительной высоты, вероятно, может обеспечить большую справедливость с долгоживущими элементами (поскольку при адаптивной высоте предыдущие элементы могли быть созданы с низкой высотой, следовательно, самый длинный путь для достижения их, пока список пропуска растет). С другой стороны, поведение по умолчанию (предварительная высота <= 0) с увеличением и уменьшением максимальной высоты более адаптивно/подходит для значений с коротким сроком службы.
 
-  **Форма вызова [`apr_skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L414):**
+  **Форма вызова [`apr_skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L733):**
 
   ```lm2
   os\apr\skiplist_set_preheight(input_sl input_to)
@@ -2983,9 +2983,9 @@ Skip list хранит элементы в заданном порядке ср�
 
 `a` — gbAffinity, ресурсы которого освобождает `gb_affinity_destroy`.
 
-- [`os\affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2288)
+- [`os\affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2853)
 
-  **Форма вызова [`gb_affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2288):**
+  **Форма вызова [`gb_affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2853):**
 
   ```lm2
   os\gb\affinity_destroy(input_a)
@@ -3003,9 +3003,9 @@ Skip list хранит элементы в заданном порядке ср�
 
 `mask` — 64-битное целое; результат — количество единичных битов.
 
-- [`os\count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L1736)
+- [`os\count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L3034)
 
-  **Форма вызова [`gb_count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L1736):**
+  **Форма вызова [`gb_count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L3034):**
 
   ```lm2
   os\gb\count_set_bits(input_mask)
@@ -3023,9 +3023,9 @@ Skip list хранит элементы в заданном порядке ср�
 
 `s` — gbScratchMemory; `start` и `size` задают внешнюю область памяти и её длину в байтах для scratch allocator.
 
-- [`os\scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2202)
+- [`os\scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2754)
 
-  **Форма вызова [`gb_scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2202):**
+  **Форма вызова [`gb_scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2754):**
 
   ```lm2
   os\gb\scratch_memory_init(input_s input_start input_size)
@@ -3043,9 +3043,9 @@ Skip list хранит элементы в заданном порядке ср�
 
 `modes` — выходной массив gbVideoMode, `max_mode_count` — его ёмкость в элементах. `get_fullscreen_modes` возвращает число записанных режимов; get_desktop вызывается без аргументов и возвращает текущий режим.
 
-- [`os\video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2237)
+- [`os\video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2802)
 
-  **Форма вызова [`gb_video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2237):**
+  **Форма вызова [`gb_video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2802):**
 
   ```lm2
   os\gb\video_mode_get_desktop()
@@ -3057,9 +3057,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8279e7a9a52a15c4).
 
-- [`os\video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2214)
+- [`os\video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2766)
 
-  **Форма вызова [`gb_video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2214):**
+  **Форма вызова [`gb_video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2766):**
 
   ```lm2
   os\gb\video_mode_get_fullscreen_modes(input_modes input_max_mode_count)
@@ -3135,11 +3135,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2a2aaec18f6532e8).
 
-- [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L5925)
+- [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7449)
 
   Зарегистрируйте сообщение с указанной категорией и приоритетом.
 
-  **Форма вызова [`SDL_LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L5925):**
+  **Форма вызова [`SDL_LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7449):**
 
   ```lm2
   os\sdl\LogMessageV(input_category input_priority input_fmt input_ap)
@@ -3181,13 +3181,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_79b174b0ec5c4b5b).
 
-- [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L6309)
+- [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7718)
 
   Получите количество доступных логических ядер CPU.
 
   **Результат:** общее количество логических ядер CPU. В процессорах, в которых используются такие технологии, как гиперпоточность, количество логических ядер может превышать количество физических ядер.
 
-  **Форма вызова [`SDL_GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L6309):**
+  **Форма вызова [`SDL_GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7718):**
 
   ```lm2
   os\sdl\GetNumLogicalCPUCores()
@@ -3199,13 +3199,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9d9cdddf02e8d36c).
 
-- [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5626)
+- [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7164)
 
   Получите приоритет определенной категории журнала.
 
   **Результат:** SDL_LogPriority для запрошенной категории.
 
-  **Форма вызова [`SDL_GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5626):**
+  **Форма вызова [`SDL_GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7164):**
 
   ```lm2
   os\sdl\GetLogPriority(input_category)
@@ -3217,11 +3217,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ab35f1945c1cf10).
 
-- [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5909)
+- [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7433)
 
   Установите приоритет определенной категории журнала.
 
-  **Форма вызова [`SDL_SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5909):**
+  **Форма вызова [`SDL_SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7433):**
 
   ```lm2
   os\sdl\SetLogPriority(input_category input_priority)
@@ -3233,13 +3233,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5c9a339abddbdc0d).
 
-- [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L5668)
+- [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7206)
 
   Установите текст, добавляемый в начало, для регистрации сообщений с заданным приоритетом.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L5668):**
+  **Форма вызова [`SDL_SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7206):**
 
   ```lm2
   os\sdl\SetLogPriorityPrefix(input_priority input_prefix)
@@ -3251,13 +3251,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae4227a432913277).
 
-- [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L6103)
+- [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L7749)
 
   Удалите все предыдущие сообщения об ошибках для этого thread.
 
   **Результат:** правда.
 
-  **Форма вызова [`SDL_ClearError`](../../docs/core_catalog/bindings/os.lm2#L6103):**
+  **Форма вызова [`SDL_ClearError`](../../docs/core_catalog/bindings/os.lm2#L7749):**
 
   ```lm2
   os\sdl\ClearError()
@@ -3269,13 +3269,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ee181ac0f24ca426).
 
-- [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L6277)
+- [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L7686)
 
   Получить сообщение о последней ошибке, произошедшей в текущем thread.
 
   **Результат:** сообщение с информацией о конкретной произошедшей ошибке или пустая string, если сообщение об ошибке не было установлено с момента последнего вызова SDL_ClearError().
 
-  **Форма вызова [`SDL_GetError`](../../docs/core_catalog/bindings/os.lm2#L6277):**
+  **Форма вызова [`SDL_GetError`](../../docs/core_catalog/bindings/os.lm2#L7686):**
 
   ```lm2
   os\sdl\GetError()
@@ -3297,13 +3297,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e03aba7bf5e45f79).
 
-- [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L6243)
+- [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7889)
 
   Установите ошибку, указывающую, что memory allocation не удалось.
 
   **Результат:** ложь.
 
-  **Форма вызова [`SDL_OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L6243):**
+  **Форма вызова [`SDL_OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7889):**
 
   ```lm2
   os\sdl\OutOfMemory()
@@ -3315,13 +3315,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0751845f66631d7a).
 
-- [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6072)
+- [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7631)
 
   Получите function вывода журнала по умолчанию.
 
   **Результат:** callback вывода журнала по умолчанию. Его следует вызывать с NULL в качестве argument пользовательских данных.
 
-  **Форма вызова [`SDL_GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6072):**
+  **Форма вызова [`SDL_GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7631):**
 
   ```lm2
   os\sdl\GetDefaultLogOutputFunction()
@@ -3333,11 +3333,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_98b82d2ba78262eb).
 
-- [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6029)
+- [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7553)
 
   Получите текущую function вывода журнала.
 
-  **Форма вызова [`SDL_GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6029):**
+  **Форма вызова [`SDL_GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7553):**
 
   ```lm2
   os\sdl\GetLogOutputFunction(input_callback input_userdata)
@@ -3349,11 +3349,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c49dc98dcd21b67e).
 
-- [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6438)
+- [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7997)
 
   Сбросьте все приоритеты по умолчанию.
 
-  **Форма вызова [`SDL_ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6438):**
+  **Форма вызова [`SDL_ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7997):**
 
   ```lm2
   os\sdl\ResetLogPriorities()
@@ -3365,11 +3365,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9d24cc31ddcd3450).
 
-- [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L5654)
+- [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7192)
 
   Замените function вывода журнала по умолчанию на свою собственную.
 
-  **Форма вызова [`SDL_SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L5654):**
+  **Форма вызова [`SDL_SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7192):**
 
   ```lm2
   os\sdl\SetLogOutputFunction(input_callback input_userdata)
@@ -3381,11 +3381,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4b05f6f68c14bc14).
 
-- [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L5490)
+- [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6899)
 
   Установите приоритет всех категорий журналов.
 
-  **Форма вызова [`SDL_SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L5490):**
+  **Форма вызова [`SDL_SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6899):**
 
   ```lm2
   os\sdl\SetLogPriorities(input_priority)
@@ -3410,9 +3410,9 @@ Skip list хранит элементы в заданном порядке ср�
 | `i`, `is_down`, `prefix`, `condition`, `file`, `line`, `msg`, `varargs` | Endian swap получает целое `i`; key_state_update — новый признак нажатия. Assert handler получает условие, место и сообщение. |
 | `vm` | Описание области виртуальной памяти gb для очистки или сокращения. `lead_size` и `size` задают отступ сохраняемой области и её размер в байтах. |
 
-- [`os\dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1463)
+- [`os\dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1913)
 
-  **Форма вызова [`apr_dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1463):**
+  **Форма вызова [`apr_dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1913):**
 
   ```lm2
   os\apr_util\dynamic_fn_register(input_szName input_pfn)
@@ -3424,11 +3424,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_f8d951be2bf15aaa).
 
-- [`os\dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1396)
+- [`os\dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1846)
 
   Частная function! не используйте!
 
-  **Форма вызова [`apr_dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1396):**
+  **Форма вызова [`apr_dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1846):**
 
   ```lm2
   os\apr_util\dynamic_fn_retrieve(input_szName)
@@ -3440,11 +3440,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_574657af30eabda2).
 
-- [`os\generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L192)
+- [`os\generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1405)
 
   Генерировать случайные byte.
 
-  **Форма вызова [`apr_generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L192):**
+  **Форма вызова [`apr_generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1405):**
 
   ```lm2
   os\apr\generate_random_bytes(input_buf input_length)
@@ -3456,9 +3456,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_83f41cb3509e3af4).
 
-- [`os\align_forward`](../../docs/core_catalog/bindings/os.lm2#L1966)
+- [`os\align_forward`](../../docs/core_catalog/bindings/os.lm2#L2518)
 
-  **Форма вызова [`gb_align_forward`](../../docs/core_catalog/bindings/os.lm2#L1966):**
+  **Форма вызова [`gb_align_forward`](../../docs/core_catalog/bindings/os.lm2#L2518):**
 
   ```lm2
   os\gb\align_forward(input_ptr input_alignment)
@@ -3478,11 +3478,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a1413e0e84d174cd).
 
-- [`os\binary_search`](../../docs/core_catalog/bindings/os.lm2#L1908)
+- [`os\binary_search`](../../docs/core_catalog/bindings/os.lm2#L2415)
 
   Возвращает index или -1, если не найден.
 
-  **Форма вызова [`gb_binary_search`](../../docs/core_catalog/bindings/os.lm2#L1908):**
+  **Форма вызова [`gb_binary_search`](../../docs/core_catalog/bindings/os.lm2#L2415):**
 
   ```lm2
   os\gb\binary_search(input_base input_count input_size input_key input_compare_proc)
@@ -3494,11 +3494,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b1663dc2275477d1).
 
-- [`os\default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L1814)
+- [`os\default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2434)
 
   Используйте это, если вам не нужно выделение размера "fancy".
 
-  **Форма вызова [`gb_default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L1814):**
+  **Форма вызова [`gb_default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2434):**
 
   ```lm2
   os\gb\default_resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
@@ -3510,11 +3510,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_2c2bc6dfc6efea98).
 
-- [`os\dll_load`](../../docs/core_catalog/bindings/os.lm2#L1641)
+- [`os\dll_load`](../../docs/core_catalog/bindings/os.lm2#L2092)
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова [`gb_dll_load`](../../docs/core_catalog/bindings/os.lm2#L1641):**
+  **Форма вызова [`gb_dll_load`](../../docs/core_catalog/bindings/os.lm2#L2092):**
 
   ```lm2
   os\gb\dll_load(input_filepath)
@@ -3526,9 +3526,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d88fd549525bfec7).
 
-- [`os\dll_unload`](../../docs/core_catalog/bindings/os.lm2#L1571)
+- [`os\dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2201)
 
-  **Форма вызова [`gb_dll_unload`](../../docs/core_catalog/bindings/os.lm2#L1571):**
+  **Форма вызова [`gb_dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2201):**
 
   ```lm2
   os\gb\dll_unload(input_dll)
@@ -3540,9 +3540,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_12a355d78bdb9ef9).
 
-- [`os\endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L1691)
+- [`os\endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2959)
 
-  **Форма вызова [`gb_endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L1691):**
+  **Форма вызова [`gb_endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2959):**
 
   ```lm2
   os\gb\endian_swap16(input_i)
@@ -3554,9 +3554,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8d61f29f29effb59).
 
-- [`os\endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L1709)
+- [`os\endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2997)
 
-  **Форма вызова [`gb_endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L1709):**
+  **Форма вызова [`gb_endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2997):**
 
   ```lm2
   os\gb\endian_swap32(input_i)
@@ -3568,9 +3568,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d8fdf168ab829d34).
 
-- [`os\endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L1727)
+- [`os\endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L3025)
 
-  **Форма вызова [`gb_endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L1727):**
+  **Форма вызова [`gb_endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L3025):**
 
   ```lm2
   os\gb\endian_swap64(input_i)
@@ -3582,9 +3582,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a8093d770ed9a73c).
 
-- [`os\key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2050)
+- [`os\key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2602)
 
-  **Форма вызова [`gb_key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2050):**
+  **Форма вызова [`gb_key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2602):**
 
   ```lm2
   os\gb\key_state_update(input_s input_is_down)
@@ -3596,9 +3596,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9b5564f03bb198ed).
 
-- [`os\lfence`](../../docs/core_catalog/bindings/os.lm2#L2258)
+- [`os\lfence`](../../docs/core_catalog/bindings/os.lm2#L2823)
 
-  **Форма вызова [`gb_lfence`](../../docs/core_catalog/bindings/os.lm2#L2258):**
+  **Форма вызова [`gb_lfence`](../../docs/core_catalog/bindings/os.lm2#L2823):**
 
   ```lm2
   os\gb\lfence()
@@ -3610,9 +3610,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_acc12f29d47aa774).
 
-- [`os\mfence`](../../docs/core_catalog/bindings/os.lm2#L2263)
+- [`os\mfence`](../../docs/core_catalog/bindings/os.lm2#L2828)
 
-  **Форма вызова [`gb_mfence`](../../docs/core_catalog/bindings/os.lm2#L2263):**
+  **Форма вызова [`gb_mfence`](../../docs/core_catalog/bindings/os.lm2#L2828):**
 
   ```lm2
   os\gb\mfence()
@@ -3624,9 +3624,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_5efe38b7599bceb1).
 
-- [`os\pointer_add`](../../docs/core_catalog/bindings/os.lm2#L1977)
+- [`os\pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2529)
 
-  **Форма вызова [`gb_pointer_add`](../../docs/core_catalog/bindings/os.lm2#L1977):**
+  **Форма вызова [`gb_pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2529):**
 
   ```lm2
   os\gb\pointer_add(input_ptr input_bytes)
@@ -3638,9 +3638,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7563bd2cbe8228e9).
 
-- [`os\pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L1883)
+- [`os\pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2390)
 
-  **Форма вызова [`gb_pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L1883):**
+  **Форма вызова [`gb_pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2390):**
 
   ```lm2
   os\gb\pointer_add_const(input_ptr input_bytes)
@@ -3652,9 +3652,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b47bbfd09d3e424e).
 
-- [`os\pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L1681)
+- [`os\pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2122)
 
-  **Форма вызова [`gb_pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L1681):**
+  **Форма вызова [`gb_pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2122):**
 
   ```lm2
   os\gb\pointer_diff(input_begin input_end)
@@ -3666,9 +3666,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_af22a50486b74cda).
 
-- [`os\pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L1983)
+- [`os\pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2535)
 
-  **Форма вызова [`gb_pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L1983):**
+  **Форма вызова [`gb_pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2535):**
 
   ```lm2
   os\gb\pointer_sub(input_ptr input_bytes)
@@ -3680,9 +3680,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ea1650053f0e0ef6).
 
-- [`os\pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L1889)
+- [`os\pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2396)
 
-  **Форма вызова [`gb_pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L1889):**
+  **Форма вызова [`gb_pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2396):**
 
   ```lm2
   os\gb\pointer_sub_const(input_ptr input_bytes)
@@ -3694,11 +3694,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_4fdb629e8e8feb63).
 
-- [`os\rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2246)
+- [`os\rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2811)
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова [`gb_rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2246):**
+  **Форма вызова [`gb_rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2811):**
 
   ```lm2
   os\gb\rdtsc()
@@ -3710,9 +3710,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7dd6c36530deb284).
 
-- [`os\reverse`](../../docs/core_catalog/bindings/os.lm2#L2006)
+- [`os\reverse`](../../docs/core_catalog/bindings/os.lm2#L2558)
 
-  **Форма вызова [`gb_reverse`](../../docs/core_catalog/bindings/os.lm2#L2006):**
+  **Форма вызова [`gb_reverse`](../../docs/core_catalog/bindings/os.lm2#L2558):**
 
   ```lm2
   os\gb\reverse(input_base input_count input_size)
@@ -3724,9 +3724,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9b13fd7ff7d20219).
 
-- [`os\sfence`](../../docs/core_catalog/bindings/os.lm2#L2268)
+- [`os\sfence`](../../docs/core_catalog/bindings/os.lm2#L2833)
 
-  **Форма вызова [`gb_sfence`](../../docs/core_catalog/bindings/os.lm2#L2268):**
+  **Форма вызова [`gb_sfence`](../../docs/core_catalog/bindings/os.lm2#L2833):**
 
   ```lm2
   os\gb\sfence()
@@ -3738,9 +3738,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_127fa273d07a6247).
 
-- [`os\shuffle`](../../docs/core_catalog/bindings/os.lm2#L2013)
+- [`os\shuffle`](../../docs/core_catalog/bindings/os.lm2#L2565)
 
-  **Форма вызова [`gb_shuffle`](../../docs/core_catalog/bindings/os.lm2#L2013):**
+  **Форма вызова [`gb_shuffle`](../../docs/core_catalog/bindings/os.lm2#L2565):**
 
   ```lm2
   os\gb\shuffle(input_base input_count input_size)
@@ -3752,9 +3752,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_faa3772da35ebc34).
 
-- [`os\vm_purge`](../../docs/core_catalog/bindings/os.lm2#L1605)
+- [`os\vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2305)
 
-  **Форма вызова [`gb_vm_purge`](../../docs/core_catalog/bindings/os.lm2#L1605):**
+  **Форма вызова [`gb_vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2305):**
 
   ```lm2
   os\gb\vm_purge(input_vm)
@@ -3766,9 +3766,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0fcf26c63f7e15d9).
 
-- [`os\vm_trim`](../../docs/core_catalog/bindings/os.lm2#L1840)
+- [`os\vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2460)
 
-  **Форма вызова [`gb_vm_trim`](../../docs/core_catalog/bindings/os.lm2#L1840):**
+  **Форма вызова [`gb_vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2460):**
 
   ```lm2
   os\gb\vm_trim(input_vm input_lead_size input_size)
@@ -3780,9 +3780,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ac87d128fbbf118d).
 
-- [`os\zero_size`](../../docs/core_catalog/bindings/os.lm2#L1993)
+- [`os\zero_size`](../../docs/core_catalog/bindings/os.lm2#L2545)
 
-  **Форма вызова [`gb_zero_size`](../../docs/core_catalog/bindings/os.lm2#L1993):**
+  **Форма вызова [`gb_zero_size`](../../docs/core_catalog/bindings/os.lm2#L2545):**
 
   ```lm2
   os\gb\zero_size(input_ptr input_size)
@@ -3794,11 +3794,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_6fdf7cd6b4b47109).
 
-- [`os\memchr`](../../docs/core_catalog/bindings/os.lm2#L179)
+- [`os\memchr`](../../docs/core_catalog/bindings/os.lm2#L511)
 
   Вспомогательный макрос для APR_STRINGIFY
 
-  **Форма вызова [`memchr`](../../docs/core_catalog/bindings/os.lm2#L179):**
+  **Форма вызова [`memchr`](../../docs/core_catalog/bindings/os.lm2#L511):**
 
   ```lm2
   os\apr\memchr(input_s input_c input_n)
@@ -3820,13 +3820,13 @@ Skip list хранит элементы в заданном порядке ср�
 | `dirname`, `p` | `dirname` получает домашний каталог указанного пользователя; выходные строки выделяются из APR pool `p`. |
 | `left`, `right` | Два идентификатора одного вида для сравнения. |
 
-- [`os\gid_compare`](../../docs/core_catalog/bindings/os.lm2#L27)
+- [`os\gid_compare`](../../docs/core_catalog/bindings/os.lm2#L77)
 
   Сравните два идентификатора группы на предмет равенства. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
   **Результат:** APR_SUCCESS, если structure apr_gid_t идентифицируют одну и ту же группу, APR_EMISMATCH, если нет, APR_BADARG, если apr_gid_t недействителен.
 
-  **Форма вызова [`apr_gid_compare`](../../docs/core_catalog/bindings/os.lm2#L27):**
+  **Форма вызова [`apr_gid_compare`](../../docs/core_catalog/bindings/os.lm2#L77):**
 
   ```lm2
   os\apr\gid_compare(input_left input_right)
@@ -3838,11 +3838,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_af828884b3263df4).
 
-- [`os\gid_get`](../../docs/core_catalog/bindings/os.lm2#L237)
+- [`os\gid_get`](../../docs/core_catalog/bindings/os.lm2#L556)
 
   Получить идентификатор группы для указанного имени группы. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
-  **Форма вызова [`apr_gid_get`](../../docs/core_catalog/bindings/os.lm2#L237):**
+  **Форма вызова [`apr_gid_get`](../../docs/core_catalog/bindings/os.lm2#L556):**
 
   ```lm2
   os\apr\gid_get(input_groupid input_groupname input_p)
@@ -3854,11 +3854,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4bed8b3e6db7ab4d).
 
-- [`os\gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1029)
+- [`os\gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1348)
 
   Получить имя группы для указанного идентификатора группы. Эта function доступна, только если определен APR_HAS_USER.
 
-  **Форма вызова [`apr_gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1029):**
+  **Форма вызова [`apr_gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1348):**
 
   ```lm2
   os\apr\gid_name_get(input_groupname input_groupid input_p)
@@ -3870,13 +3870,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_dac79a01a564236f).
 
-- [`os\uid_compare`](../../docs/core_catalog/bindings/os.lm2#L56)
+- [`os\uid_compare`](../../docs/core_catalog/bindings/os.lm2#L406)
 
   Сравните два идентификатора пользователя на предмет равенства. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
   **Результат:** APR_SUCCESS, если structure apr_uid_t идентифицируют одного и того же пользователя, APR_EMISMATCH, если нет, APR_BADARG, если apr_uid_t недействителен.
 
-  **Форма вызова [`apr_uid_compare`](../../docs/core_catalog/bindings/os.lm2#L56):**
+  **Форма вызова [`apr_uid_compare`](../../docs/core_catalog/bindings/os.lm2#L406):**
 
   ```lm2
   os\apr\uid_compare(input_left input_right)
@@ -3888,11 +3888,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_54bf12fa39f833ac).
 
-- [`os\uid_current`](../../docs/core_catalog/bindings/os.lm2#L715)
+- [`os\uid_current`](../../docs/core_catalog/bindings/os.lm2#L1034)
 
   Получить идентификатор пользователя (и идентификатор группы) вызывающего процесса. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
-  **Форма вызова [`apr_uid_current`](../../docs/core_catalog/bindings/os.lm2#L715):**
+  **Форма вызова [`apr_uid_current`](../../docs/core_catalog/bindings/os.lm2#L1034):**
 
   ```lm2
   os\apr\uid_current(input_userid input_groupid input_p)
@@ -3904,11 +3904,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9c32122c6786e730).
 
-- [`os\uid_get`](../../docs/core_catalog/bindings/os.lm2#L700)
+- [`os\uid_get`](../../docs/core_catalog/bindings/os.lm2#L1019)
 
   Получить идентификатор пользователя (и идентификатор группы) для указанного имени пользователя. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
-  **Форма вызова [`apr_uid_get`](../../docs/core_catalog/bindings/os.lm2#L700):**
+  **Форма вызова [`apr_uid_get`](../../docs/core_catalog/bindings/os.lm2#L1019):**
 
   ```lm2
   os\apr\uid_get(input_userid input_groupid input_username input_p)
@@ -3920,11 +3920,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_16bfe2587ea0333e).
 
-- [`os\uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1059)
+- [`os\uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1378)
 
   Получить домашний каталог указанного пользователя. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
-  **Форма вызова [`apr_uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1059):**
+  **Форма вызова [`apr_uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1378):**
 
   ```lm2
   os\apr\uid_homepath_get(input_dirname input_username input_p)
@@ -3936,11 +3936,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_66f78dd68d01cb06).
 
-- [`os\uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1044)
+- [`os\uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1363)
 
   Получить имя пользователя для указанного идентификатора пользователя. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
-  **Форма вызова [`apr_uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1044):**
+  **Форма вызова [`apr_uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1363):**
 
   ```lm2
   os\apr\uid_name_get(input_username input_userid input_p)
@@ -3962,11 +3962,11 @@ Skip list хранит элементы в заданном порядке ср�
 | `ld`, `bindDN`, `bindPW` | Соединение LDAP и имя/пароль для повторного подключения при переходе по referral. |
 | `pool`, `result_err` | APR `pool` для создаваемых данных и выходное описание результата/ошибки. |
 
-- [`os\ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1406)
+- [`os\ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1856)
 
   Это URL URL-адрес ldap? ldap://
 
-  **Форма вызова [`apr_ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1406):**
+  **Форма вызова [`apr_ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1856):**
 
   ```lm2
   os\apr_util\ldap_is_ldap_url(input_url)
@@ -3978,11 +3978,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_efbec99ade192405).
 
-- [`os\ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1412)
+- [`os\ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1862)
 
   Это URL URL-адрес socket ldap? лдапи://
 
-  **Форма вызова [`apr_ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1412):**
+  **Форма вызова [`apr_ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1862):**
 
   ```lm2
   os\apr_util\ldap_is_ldapi_url(input_url)
@@ -3994,11 +3994,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_3ed1f46050fa5750).
 
-- [`os\ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1418)
+- [`os\ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1868)
 
   Это URL URL-адрес SSL ldap? ldaps://
 
-  **Форма вызова [`apr_ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1418):**
+  **Форма вызова [`apr_ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1868):**
 
   ```lm2
   os\apr_util\ldap_is_ldaps_url(input_url)
@@ -4030,11 +4030,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_e1f4fa297c19e7b4).
 
-- [`os\ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1492)
+- [`os\ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1942)
 
   Разобрать LDAP URL.
 
-  **Форма вызова [`apr_ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1492):**
+  **Форма вызова [`apr_ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1942):**
 
   ```lm2
   os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
@@ -4046,11 +4046,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_f9a39d891d8398ac).
 
-- [`os\ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1501)
+- [`os\ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1951)
 
   Разобрать LDAP URL.
 
-  **Форма вызова [`apr_ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1501):**
+  **Форма вызова [`apr_ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1951):**
 
   ```lm2
   os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
@@ -4073,11 +4073,11 @@ Skip list хранит элементы в заданном порядке ср�
 | `pool`, `cont`, `flags`, `register_cleanup` | `pool` владеет обёрткой; `flags` задаёт `file` режим, `register_cleanup` — очистку при завершении `pool`. |
 | `tid1`, `tid2`, `uuid_data` | `thread_equal` сравнивает два системных ID потока; `uuid_data` принимает 16-байтовый UUID. |
 
-- [`os\os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1145)
+- [`os\os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1477)
 
   Получите имя системного набора символов по умолчанию.
 
-  **Форма вызова [`apr_os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1145):**
+  **Форма вызова [`apr_os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1477):**
 
   ```lm2
   os\apr\os_default_encoding(input_pool)
@@ -4089,11 +4089,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4bcb529e3576d5b1).
 
-- [`os\os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L843)
+- [`os\os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1162)
 
   преобразовать каталог из type apr в type, специфичный для ОС.
 
-  **Форма вызова [`apr_os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L843):**
+  **Форма вызова [`apr_os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1162):**
 
   ```lm2
   os\apr\os_dir_get(input_thedir input_dir)
@@ -4105,11 +4105,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_da2abbbe615049f4).
 
-- [`os\os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L747)
+- [`os\os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1066)
 
   преобразовать каталог из type, специфичного для ОС, в type APR.
 
-  **Форма вызова [`apr_os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L747):**
+  **Форма вызова [`apr_os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1066):**
 
   ```lm2
   os\apr\os_dir_put(input_dir input_thedir input_cont)
@@ -4121,11 +4121,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_21b2a10c25aad6b2).
 
-- [`os\os_file_get`](../../docs/core_catalog/bindings/os.lm2#L264)
+- [`os\os_file_get`](../../docs/core_catalog/bindings/os.lm2#L583)
 
   преобразовать файл из type APR в type, специфичный для ОС. В Unix можно получить file descriptor только из type файла apr.
 
-  **Форма вызова [`apr_os_file_get`](../../docs/core_catalog/bindings/os.lm2#L264):**
+  **Форма вызова [`apr_os_file_get`](../../docs/core_catalog/bindings/os.lm2#L583):**
 
   ```lm2
   os\apr\os_file_get(input_thefile input_file)
@@ -4137,11 +4137,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_63495d02455c9e5a).
 
-- [`os\os_file_put`](../../docs/core_catalog/bindings/os.lm2#L796)
+- [`os\os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1115)
 
   преобразовать файл из type, специфичного для ОС, в type APR. В Unix можно поместить file descriptor только в type файла apr.
 
-  **Форма вызова [`apr_os_file_put`](../../docs/core_catalog/bindings/os.lm2#L796):**
+  **Форма вызова [`apr_os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1115):**
 
   ```lm2
   os\apr\os_file_put(input_file input_thefile input_flags input_cont)
@@ -4153,9 +4153,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7dc2d0b9efe37212).
 
-- [`os\os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L276)
+- [`os\os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L595)
 
-  **Форма вызова [`apr_os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L276):**
+  **Форма вызова [`apr_os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L595):**
 
   ```lm2
   os\apr\os_global_mutex_get(input_ospmutex input_pmutex)
@@ -4167,11 +4167,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ca489cd225ebd756).
 
-- [`os\os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1152)
+- [`os\os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1484)
 
   Получите имя текущего набора символов локали. Отправляется к apr_os_default_encoding(), если данные текущей локали не могут быть получены в этой системе.
 
-  **Форма вызова [`apr_os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1152):**
+  **Форма вызова [`apr_os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1484):**
 
   ```lm2
   os\apr\os_locale_encoding(input_pool)
@@ -4183,11 +4183,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a3844acb91487cb2).
 
-- [`os\os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L830)
+- [`os\os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1149)
 
   преобразовать файл из type, специфичного для ОС, в type APR. В Unix можно поместить file descriptor только в type файла apr.
 
-  **Форма вызова [`apr_os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L830):**
+  **Форма вызова [`apr_os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1149):**
 
   ```lm2
   os\apr\os_pipe_put(input_file input_thefile input_cont)
@@ -4199,11 +4199,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_70414c2b6a6f2fd4).
 
-- [`os\os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L814)
+- [`os\os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1133)
 
   преобразовать файл из type, специфичного для ОС, в type APR. В Unix можно поместить file descriptor только в type файла apr.
 
-  **Форма вызова [`apr_os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L814):**
+  **Форма вызова [`apr_os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1133):**
 
   ```lm2
   os\apr\os_pipe_put_ex(input_file input_thefile input_register_cleanup input_cont)
@@ -4215,11 +4215,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1ce656e6b232e2fc).
 
-- [`os\os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L318)
+- [`os\os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L637)
 
   преобразовать shm из type apr в type, специфичный для ОС.
 
-  **Форма вызова [`apr_os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L318):**
+  **Форма вызова [`apr_os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L637):**
 
   ```lm2
   os\apr\os_shm_get(input_osshm input_shm)
@@ -4231,11 +4231,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_79b6ac03ba25b738).
 
-- [`os\os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L935)
+- [`os\os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1254)
 
   преобразовать общую memory из type, специфичного для ОС, в type APR. В архитектурах с разветвлением () это обычно не что иное, как сопоставленный блок memory. В архитектурах без разветвлений это обычно некий внутренний handle для передачи сопоставления от процесса к процессу.
 
-  **Форма вызова [`apr_os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L935):**
+  **Форма вызова [`apr_os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1254):**
 
   ```lm2
   os\apr\os_shm_put(input_shm input_osshm input_cont)
@@ -4247,11 +4247,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b3088b1c0338e653).
 
-- [`os\os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L331)
+- [`os\os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L650)
 
   Преобразование socket из type apr в специальный socket OS.
 
-  **Форма вызова [`apr_os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L331):**
+  **Форма вызова [`apr_os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L650):**
 
   ```lm2
   os\apr\os_sock_get(input_thesock input_sock)
@@ -4263,11 +4263,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2d6b9c56693173de).
 
-- [`os\os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L966)
+- [`os\os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1285)
 
   Создайте socket из существующего дескриптора, а также локальных и удаленных address socket. Если вы знаете только дескриптор/дескриптор или если это не настоящий socket, используйте вместо него apr_os_sock_put().
 
-  **Форма вызова [`apr_os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L966):**
+  **Форма вызова [`apr_os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1285):**
 
   ```lm2
   os\apr\os_sock_make(input_apr_sock input_os_sock_info input_cont)
@@ -4279,11 +4279,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0f878120e3651d19).
 
-- [`os\os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L984)
+- [`os\os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1303)
 
   Преобразуйте socket из type, специфичного для конкретной ОС, в type APR. Если sock указывает на NULL, socket будет создан из предоставленного пула. Если **sock не указывает на NULL, structure, на которую указывает sock, будет повторно использоваться и обновляться с использованием данного socket. Если это настоящий socket, лучше всего вызвать apr_os_sock_make() и предоставить APR дополнительную информацию о socket.
 
-  **Форма вызова [`apr_os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L984):**
+  **Форма вызова [`apr_os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1303):**
 
   ```lm2
   os\apr\os_sock_put(input_sock input_thesock input_cont)
@@ -4295,11 +4295,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_addce4698f2509eb).
 
-- [`os\os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1083)
+- [`os\os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1415)
 
   Получить тему ID
 
-  **Форма вызова [`apr_os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1083):**
+  **Форма вызова [`apr_os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1415):**
 
   ```lm2
   os\apr\os_thread_current()
@@ -4311,13 +4311,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c986fd177943dca4).
 
-- [`os\os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L41)
+- [`os\os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L231)
 
   Сравните два идентификатора thread
 
   **Результат:** ненулевое значение, если два thread равны, ноль в противном случае
 
-  **Форма вызова [`apr_os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L41):**
+  **Форма вызова [`apr_os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L231):**
 
   ```lm2
   os\apr\os_thread_equal(input_tid1 input_tid2)
@@ -4329,11 +4329,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fe3003a3f58e26b1).
 
-- [`os\os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L882)
+- [`os\os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1201)
 
   преобразовать thread в type ОС из type APR.
 
-  **Форма вызова [`apr_os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L882):**
+  **Форма вызова [`apr_os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1201):**
 
   ```lm2
   os\apr\os_thread_get(input_thethd input_thd)
@@ -4345,11 +4345,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_56457c4e03d0c586).
 
-- [`os\os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L999)
+- [`os\os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1318)
 
   преобразовать thread из type, специфичного для ОС, в type APR.
 
-  **Форма вызова [`apr_os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L999):**
+  **Форма вызова [`apr_os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1318):**
 
   ```lm2
   os\apr\os_thread_put(input_thd input_thethd input_cont)
@@ -4361,11 +4361,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7e833a27ba316837).
 
-- [`os\os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L344)
+- [`os\os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L663)
 
   преобразовать ключ частной memory thread в type, специфичный для ОС, из type APR.
 
-  **Форма вызова [`apr_os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L344):**
+  **Форма вызова [`apr_os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L663):**
 
   ```lm2
   os\apr\os_threadkey_get(input_thekey input_key)
@@ -4377,11 +4377,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3aebe013c1f5ae7c).
 
-- [`os\os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1014)
+- [`os\os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1333)
 
   преобразовать ключ частной memory thread из type, специфичного для ОС, в type APR.
 
-  **Форма вызова [`apr_os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1014):**
+  **Форма вызова [`apr_os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1333):**
 
   ```lm2
   os\apr\os_threadkey_put(input_key input_thekey input_cont)
@@ -4393,11 +4393,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_49cdbfa2a44f2147).
 
-- [`os\os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L107)
+- [`os\os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1577)
 
   Частное: модуль apr_uuid от apr-util, если он поддерживается платформой.
 
-  **Форма вызова [`apr_os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L107):**
+  **Форма вызова [`apr_os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1577):**
 
   ```lm2
   os\apr\os_uuid_get(input_uuid_data)
@@ -4422,11 +4422,11 @@ Skip list хранит элементы в заданном порядке ср�
 | `mem`, `size` | Блок памяти и размер в байтах для выделения/освобождения через skip list. |
 | `sl1`, `sl2` | Два списка для merge: элементы переходят в `sl1`, `sl2` становится пустым. |
 
-- [`os\skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L428)
+- [`os\skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L747)
 
   Добавьте элемент в список пропуска, используя существующую function сравнения, допускающую дубликаты. Если для списка пропуска не задана function сравнения, элемент не будет вставлен и будет возвращен NULL.
 
-  **Форма вызова [`apr_skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L428):**
+  **Форма вызова [`apr_skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L747):**
 
   ```lm2
   os\apr\skiplist_add(input_sl input_data)
@@ -4438,11 +4438,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fc2536677cfcbb5d).
 
-- [`os\skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L465)
+- [`os\skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L784)
 
   Добавьте элемент в список пропуска, используя указанную function сравнения, допускающую дубликаты.
 
-  **Форма вызова [`apr_skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L465):**
+  **Форма вызова [`apr_skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L784):**
 
   ```lm2
   os\apr\skiplist_add_compare(input_sl input_data input_comp)
@@ -4454,11 +4454,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_df2b4e2888d2fcb5).
 
-- [`os\skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L359)
+- [`os\skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L678)
 
   Установите в качестве function индексирования указанные function сравнения и перестройте index. Если index уже существует, он не будет заменен и function сравнения не будут изменены.
 
-  **Форма вызова [`apr_skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L359):**
+  **Форма вызова [`apr_skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L678):**
 
   ```lm2
   os\apr\skiplist_add_index(input_sl input_XXX1 input_XXX2)
@@ -4470,11 +4470,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0bac282c926a8a72).
 
-- [`os\skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L652)
+- [`os\skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L971)
 
   Выделите memory, используя тот же механизм, что и для списка пропуска. Если для apr_skiplist_init() был предоставлен пул, memory будет выделена из пула или из списка свободных ресурсов, поддерживаемого списком пропуска. В противном случае memory будет выделена с использованием function heap стандартной библиотеки C.
 
-  **Форма вызова [`apr_skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L652):**
+  **Форма вызова [`apr_skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L971):**
 
   ```lm2
   os\apr\skiplist_alloc(input_sl input_size)
@@ -4486,11 +4486,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_24e99b44c16298b5).
 
-- [`os\skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1197)
+- [`os\skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1529)
 
   Вернуть элемент узла списка пропуска
 
-  **Форма вызова [`apr_skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1197):**
+  **Форма вызова [`apr_skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1529):**
 
   ```lm2
   os\apr\skiplist_element(input_iter)
@@ -4502,11 +4502,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ee80e28f8c4b5c15).
 
-- [`os\skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L559)
+- [`os\skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L878)
 
   Верните следующий соответствующий элемент в списке пропуска, используя текущую function сравнения.
 
-  **Форма вызова [`apr_skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L559):**
+  **Форма вызова [`apr_skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L878):**
 
   ```lm2
   os\apr\skiplist_find(input_sl input_data input_iter)
@@ -4518,11 +4518,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f869fdb583a2d3b1).
 
-- [`os\skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L600)
+- [`os\skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L919)
 
   Верните следующий соответствующий элемент в списке пропуска, используя указанную function сравнения.
 
-  **Форма вызова [`apr_skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L600):**
+  **Форма вызова [`apr_skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L919):**
 
   ```lm2
   os\apr\skiplist_find_compare(input_sl input_data input_iter input_func)
@@ -4534,11 +4534,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_817768bcb84df6eb).
 
-- [`os\skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L450)
+- [`os\skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L769)
 
   Освободите memory, используя тот же механизм, что и список пропуска. Если для apr_skiplist_init() был предоставлен пул, memory будет добавлена ​​в свободный список, поддерживаемый списком пропуска, и будет доступна для операций в списке пропуска или для других вызовов apr_skiplist_alloc(). В противном случае memory будет освобождена с помощью function heap стандартной библиотеки C.
 
-  **Форма вызова [`apr_skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L450):**
+  **Форма вызова [`apr_skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L769):**
 
   ```lm2
   os\apr\skiplist_free(input_sl input_mem)
@@ -4550,11 +4550,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cb8814c0e4c1d123).
 
-- [`os\skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1186)
+- [`os\skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1518)
 
   Возвращает список, поддерживаемый абстракцией списка пропуска.
 
-  **Форма вызова [`apr_skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1186):**
+  **Форма вызова [`apr_skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1518):**
 
   ```lm2
   os\apr\skiplist_getlist(input_sl)
@@ -4566,11 +4566,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5e3d2b0d4304015e).
 
-- [`os\skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L67)
+- [`os\skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1550)
 
   Возвращает высоту списка (количество путей пропуска) в O(1).
 
-  **Форма вызова [`apr_skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L67):**
+  **Форма вызова [`apr_skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1550):**
 
   ```lm2
   os\apr\skiplist_height(input_sl)
@@ -4582,11 +4582,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5c8b710c41614701).
 
-- [`os\skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L436)
+- [`os\skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L755)
 
   Вставить элемент в skip list, если такого элемента в нём ещё нет, используя существующую function сравнения. Если function сравнения для списка не задана, элемент не вставляется и возвращается NULL.
 
-  **Форма вызова [`apr_skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L436):**
+  **Форма вызова [`apr_skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L755):**
 
   ```lm2
   os\apr\skiplist_insert(input_sl input_data)
@@ -4598,11 +4598,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6a9b950114caf5c0).
 
-- [`os\skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L473)
+- [`os\skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L792)
 
   Вставьте элемент в список пропуска, используя указанную function сравнения, если он еще не существует.
 
-  **Форма вызова [`apr_skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L473):**
+  **Форма вызова [`apr_skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L792):**
 
   ```lm2
   os\apr\skiplist_insert_compare(input_sl input_data input_comp)
@@ -4614,11 +4614,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_620e1ef06441c747).
 
-- [`os\skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L567)
+- [`os\skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L886)
 
   Верните последний соответствующий элемент в списке пропуска, используя текущую function сравнения.
 
-  **Форма вызова [`apr_skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L567):**
+  **Форма вызова [`apr_skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L886):**
 
   ```lm2
   os\apr\skiplist_last(input_sl input_data input_iter)
@@ -4630,11 +4630,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_92d72ea72b5439b8).
 
-- [`os\skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L584)
+- [`os\skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L903)
 
   Верните последний соответствующий элемент в списке пропуска, используя указанную function сравнения.
 
-  **Форма вызова [`apr_skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L584):**
+  **Форма вызова [`apr_skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L903):**
 
   ```lm2
   os\apr\skiplist_last_compare(input_sl input_data input_iter input_comp)
@@ -4646,11 +4646,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_80a7b3bf158061a3).
 
-- [`os\skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1165)
+- [`os\skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1497)
 
   Объедините два списка пропуска. XXX SEMANTICS
 
-  **Форма вызова [`apr_skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1165):**
+  **Форма вызова [`apr_skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1497):**
 
   ```lm2
   os\apr\skiplist_merge(input_sl1 input_sl2)
@@ -4662,11 +4662,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_64102e55fd811d81).
 
-- [`os\skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L629)
+- [`os\skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L948)
 
   Возвращает следующий элемент в списке пропуска. Если iter указывает на значение NULL при записи, будет возвращен NULL.
 
-  **Форма вызова [`apr_skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L629):**
+  **Форма вызова [`apr_skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L948):**
 
   ```lm2
   os\apr\skiplist_next(input_sl input_iter)
@@ -4678,11 +4678,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f648c139ab3a4f71).
 
-- [`os\skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1176)
+- [`os\skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1508)
 
   Верните первый элемент в списке пропуска, оставив элемент в списке пропуска. NULL будет возвращен, если элементов нет.
 
-  **Форма вызова [`apr_skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1176):**
+  **Форма вызова [`apr_skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1508):**
 
   ```lm2
   os\apr\skiplist_peek(input_sl)
@@ -4694,11 +4694,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_51fba7ba690bfc8a).
 
-- [`os\skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L382)
+- [`os\skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L701)
 
   Возвращает первый элемент в списке пропуска, удаляя элемент из списка пропуска. NULL будет возвращен, если элементов нет.
 
-  **Форма вызова [`apr_skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L382):**
+  **Форма вызова [`apr_skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L701):**
 
   ```lm2
   os\apr\skiplist_pop(input_sl input_myfree)
@@ -4710,11 +4710,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_043797c40684c978).
 
-- [`os\skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L73)
+- [`os\skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1556)
 
   Возвращает предопределенную максимальную высоту списка пропуска.
 
-  **Форма вызова [`apr_skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L73):**
+  **Форма вызова [`apr_skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1556):**
 
   ```lm2
   os\apr\skiplist_preheight(input_sl)
@@ -4726,11 +4726,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2c93d4ebb5b045b7).
 
-- [`os\skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L637)
+- [`os\skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L956)
 
   Вернуть предыдущий элемент в списке пропуска. Если iter указывает на значение NULL при записи, будет возвращен NULL.
 
-  **Форма вызова [`apr_skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L637):**
+  **Форма вызова [`apr_skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L956):**
 
   ```lm2
   os\apr\skiplist_previous(input_sl input_iter)
@@ -4742,11 +4742,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fe42934ba09fcd6c).
 
-- [`os\skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L491)
+- [`os\skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L810)
 
   Удалите элемент из списка пропуска, используя существующую function сравнения для поиска элемента. В случае дубликатов первая запись будет удалена. Если элемент не найден, будет возвращен 0. В противном случае будет возвращен heightXXX. Если для списка пропуска не задана function сравнения, элемент не будет удален и будет возвращен 0.
 
-  **Форма вызова [`apr_skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L491):**
+  **Форма вызова [`apr_skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L810):**
 
   ```lm2
   os\apr\skiplist_remove(input_sl input_data input_myfree)
@@ -4758,11 +4758,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2c834201de754cbc).
 
-- [`os\skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L400)
+- [`os\skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L719)
 
   Удалите все элементы из списка пропуска.
 
-  **Форма вызова [`apr_skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L400):**
+  **Форма вызова [`apr_skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L719):**
 
   ```lm2
   os\apr\skiplist_remove_all(input_sl input_myfree)
@@ -4774,11 +4774,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c00c04170f05d87a).
 
-- [`os\skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L526)
+- [`os\skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L845)
 
   Удалите элемент из списка пропуска, используя указанную function сравнения для поиска элемента. В случае дубликатов первая запись будет удалена. Если элемент не найден, будет возвращен 0. В противном случае будет возвращен heightXXX.
 
-  **Форма вызова [`apr_skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L526):**
+  **Форма вызова [`apr_skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L845):**
 
   ```lm2
   os\apr\skiplist_remove_compare(input_sl input_data input_myfree input_comp)
@@ -4790,11 +4790,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_50c47cb3e95e2f9a).
 
-- [`os\skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L615)
+- [`os\skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L934)
 
   Удалить узел из списка пропуска.
 
-  **Форма вызова [`apr_skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L615):**
+  **Форма вызова [`apr_skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L934):**
 
   ```lm2
   os\apr\skiplist_remove_node(input_sl input_iter input_myfree)
@@ -4806,11 +4806,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_801e2b4b717d26fa).
 
-- [`os\skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L507)
+- [`os\skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L826)
 
   Добавьте элемент в список пропуска, используя существующую function сравнения, удалив существующие дубликаты. Если для списка пропуска не задана function сравнения, элемент не будет вставлен, не будет заменен и будет возвращен NULL.
 
-  **Форма вызова [`apr_skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L507):**
+  **Форма вызова [`apr_skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L826):**
 
   ```lm2
   os\apr\skiplist_replace(input_sl input_data input_myfree)
@@ -4822,11 +4822,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7ffec6ccde8ab614).
 
-- [`os\skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L544)
+- [`os\skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L863)
 
   Добавьте элемент в список пропуска, используя указанную function сравнения, удалив существующие дубликаты. Если для списка пропуска не задана function сравнения, элемент не будет вставлен, не будет заменен и будет возвращен NULL.
 
-  **Форма вызова [`apr_skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L544):**
+  **Форма вызова [`apr_skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L863):**
 
   ```lm2
   os\apr\skiplist_replace_compare(input_sl input_data input_myfree input_comp)
@@ -4838,11 +4838,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b18dff08a1e78bca).
 
-- [`os\skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L83)
+- [`os\skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1566)
 
   Возвращает размер списка (количество элементов) в O(1).
 
-  **Форма вызова [`apr_skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L83):**
+  **Форма вызова [`apr_skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1566):**
 
   ```lm2
   os\apr\skiplist_size(input_sl)
@@ -4864,9 +4864,9 @@ Skip list хранит элементы в заданном порядке ср�
 | `buffer`, `len` | UCS-2 → UTF-8 пишет `buffer` с заданной ёмкость в байтах `len`. |
 | `a`, `b`, `n` | Case-insensitive compare получает две строки; `n` ограничивает сравнение первыми `n` байтами. |
 
-- [`os\char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L1865)
+- [`os\char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2372)
 
-  **Форма вызова [`gb_char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L1865):**
+  **Форма вызова [`gb_char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2372):**
 
   ```lm2
   os\gb\char_first_occurence(input_str input_c)
@@ -4878,9 +4878,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0a3ec27a5f0de4c9).
 
-- [`os\char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L1761)
+- [`os\char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2047)
 
-  **Форма вызова [`gb_char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L1761):**
+  **Форма вызова [`gb_char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2047):**
 
   ```lm2
   os\gb\char_is_alpha(input_c)
@@ -4892,9 +4892,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_79d4dc89deacd6e8).
 
-- [`os\char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L1766)
+- [`os\char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2052)
 
-  **Форма вызова [`gb_char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L1766):**
+  **Форма вызова [`gb_char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2052):**
 
   ```lm2
   os\gb\char_is_alphanumeric(input_c)
@@ -4906,9 +4906,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b9545684c2539ab4).
 
-- [`os\char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L1771)
+- [`os\char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2057)
 
-  **Форма вызова [`gb_char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L1771):**
+  **Форма вызова [`gb_char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2057):**
 
   ```lm2
   os\gb\char_is_digit(input_c)
@@ -4920,9 +4920,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_90e1c678f2d290b2).
 
-- [`os\char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L1776)
+- [`os\char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2062)
 
-  **Форма вызова [`gb_char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L1776):**
+  **Форма вызова [`gb_char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2062):**
 
   ```lm2
   os\gb\char_is_hex_digit(input_c)
@@ -4934,9 +4934,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8d0622a2860cb52c).
 
-- [`os\char_is_space`](../../docs/core_catalog/bindings/os.lm2#L1781)
+- [`os\char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2067)
 
-  **Форма вызова [`gb_char_is_space`](../../docs/core_catalog/bindings/os.lm2#L1781):**
+  **Форма вызова [`gb_char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2067):**
 
   ```lm2
   os\gb\char_is_space(input_c)
@@ -4948,9 +4948,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_753a3e0d92b56f2c).
 
-- [`os\char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L1871)
+- [`os\char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2378)
 
-  **Форма вызова [`gb_char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L1871):**
+  **Форма вызова [`gb_char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2378):**
 
   ```lm2
   os\gb\char_last_occurence(input_str input_c)
@@ -4962,11 +4962,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_fe1614ca8209e761).
 
-- [`os\char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L1747)
+- [`os\char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2033)
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова [`gb_char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L1747):**
+  **Форма вызова [`gb_char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2033):**
 
   ```lm2
   os\gb\char_to_lower(input_c)
@@ -4978,9 +4978,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c74dca6e262e96e0).
 
-- [`os\char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L1752)
+- [`os\char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2038)
 
-  **Форма вызова [`gb_char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L1752):**
+  **Форма вызова [`gb_char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2038):**
 
   ```lm2
   os\gb\char_to_upper(input_c)
@@ -4992,9 +4992,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_44b76cc98929ab3d).
 
-- [`os\digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1790)
+- [`os\digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2076)
 
-  **Форма вызова [`gb_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1790):**
+  **Форма вызова [`gb_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2076):**
 
   ```lm2
   os\gb\digit_to_int(input_c)
@@ -5006,9 +5006,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_897f8836c285c580).
 
-- [`os\hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1795)
+- [`os\hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2081)
 
-  **Форма вызова [`gb_hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1795):**
+  **Форма вызова [`gb_hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2081):**
 
   ```lm2
   os\gb\hex_digit_to_int(input_c)
@@ -5020,9 +5020,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_be538fc6bd3a4758).
 
-- [`os\i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1853)
+- [`os\i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2473)
 
-  **Форма вызова [`gb_i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1853):**
+  **Форма вызова [`gb_i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2473):**
 
   ```lm2
   os\gb\i64_to_str(input_value input_string input_base)
@@ -5034,9 +5034,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_390abbf68a7bc06a).
 
-- [`os\u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1921)
+- [`os\u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2793)
 
-  **Форма вызова [`gb_u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1921):**
+  **Форма вызова [`gb_u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2793):**
 
   ```lm2
   os\gb\u64_to_str(input_value input_string input_base)
@@ -5048,9 +5048,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_fd31bd3085212627).
 
-- [`os\ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2228)
+- [`os\ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2780)
 
-  **Форма вызова [`gb_ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2228):**
+  **Форма вызова [`gb_ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2780):**
 
   ```lm2
   os\gb\ucs2_to_utf8(input_buffer input_len input_str)
@@ -5062,9 +5062,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e830254c2dc3628b).
 
-- [`os\ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L1669)
+- [`os\ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2939)
 
-  **Форма вызова [`gb_ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L1669):**
+  **Форма вызова [`gb_ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2939):**
 
   ```lm2
   os\gb\ucs2_to_utf8_buf(input_str)
@@ -5076,11 +5076,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_17c6a93c9c3793df).
 
-- [`os\strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L96)
+- [`os\strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L439)
 
   Пара прототипов function на случай, если на какой-то платформе их нет.
 
-  **Форма вызова [`strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L96):**
+  **Форма вызова [`strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L439):**
 
   ```lm2
   os\apr\strcasecmp(input_a input_b)
@@ -5092,9 +5092,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bb9748c98bd1db26).
 
-- [`os\strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L151)
+- [`os\strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L483)
 
-  **Форма вызова [`strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L151):**
+  **Форма вызова [`strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L483):**
 
   ```lm2
   os\apr\strncasecmp(input_a input_b input_n)
@@ -5134,7 +5134,7 @@ Examples:
 
 Проверка ожидает нативный результат: `97`.
 
-[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L60)
+[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L61)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -5148,11 +5148,11 @@ Examples:
 | `allocator_data`, `type`, `size`, `alignment`, `old_memory`, `old_size`, `flags` | Allocator callback получает тип операции, размер и выравнивание в байтах и прежний участок для resize. |
 | `addr`, `vm`, `ptr` | `vm` alloc/free получает желаемый адрес/описание отображения; scratch is_in_use проверяет принадлежность `ptr` активной scratch allocation. |
 
-- [`os\scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2364)
+- [`os\scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2929)
 
   type распределения: выделить, бесплатно, free_all, изменить размер.
 
-  **Форма вызова [`gb_scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2364):**
+  **Форма вызова [`gb_scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2929):**
 
   ```lm2
   os\gb\scratch_allocator(input_s)
@@ -5164,9 +5164,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9ae8f54c876bbf9a).
 
-- [`os\scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L1943)
+- [`os\scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2495)
 
-  **Форма вызова [`gb_scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L1943):**
+  **Форма вызова [`gb_scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2495):**
 
   ```lm2
   os\gb\scratch_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
@@ -5178,9 +5178,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_816fd9b4a53d7376).
 
-- [`os\scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2189)
+- [`os\scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2741)
 
-  **Форма вызова [`gb_scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2189):**
+  **Форма вызова [`gb_scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2741):**
 
   ```lm2
   os\gb\scratch_memory_is_in_use(input_s input_ptr)
@@ -5192,9 +5192,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_32dfc451a0b98b17).
 
-- [`os\temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2305)
+- [`os\temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2870)
 
-  **Форма вызова [`gb_temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2305):**
+  **Форма вызова [`gb_temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2870):**
 
   ```lm2
   os\gb\temp_arena_memory_begin(input_arena)
@@ -5206,9 +5206,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f14fc4a2feff298c).
 
-- [`os\temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L1580)
+- [`os\temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2260)
 
-  **Форма вызова [`gb_temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L1580):**
+  **Форма вызова [`gb_temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2260):**
 
   ```lm2
   os\gb\temp_arena_memory_end(input_tmp_mem)
@@ -5220,9 +5220,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_10f36c3774c9eb99).
 
-- [`os\vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L1955)
+- [`os\vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2507)
 
-  **Форма вызова [`gb_vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L1955):**
+  **Форма вызова [`gb_vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2507):**
 
   ```lm2
   os\gb\vm_alloc(input_addr input_size)
@@ -5234,9 +5234,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_afb4501447584fdf).
 
-- [`os\vm_free`](../../docs/core_catalog/bindings/os.lm2#L1600)
+- [`os\vm_free`](../../docs/core_catalog/bindings/os.lm2#L2300)
 
-  **Форма вызова [`gb_vm_free`](../../docs/core_catalog/bindings/os.lm2#L1600):**
+  **Форма вызова [`gb_vm_free`](../../docs/core_catalog/bindings/os.lm2#L2300):**
 
   ```lm2
   os\gb\vm_free(input_vm)
@@ -5257,9 +5257,9 @@ Examples:
 | `width`, `height`, `bits_per_pixel` | Размеры в пикселях и число битов на пиксель формируют значение gbVideoMode. |
 | `mode` | Готовое gbVideoMode передаётся проверке доступности выбранного режима. |
 
-- [`os\video_mode`](../../docs/core_catalog/bindings/os.lm2#L1619)
+- [`os\video_mode`](../../docs/core_catalog/bindings/os.lm2#L2329)
 
-  **Форма вызова [`gb_video_mode`](../../docs/core_catalog/bindings/os.lm2#L1619):**
+  **Форма вызова [`gb_video_mode`](../../docs/core_catalog/bindings/os.lm2#L2329):**
 
   ```lm2
   os\gb\video_mode(input_width input_height input_bits_per_pixel)
@@ -5271,9 +5271,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d43d557636583d92).
 
-- [`os\video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L1590)
+- [`os\video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2280)
 
-  **Форма вызова [`gb_video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L1590):**
+  **Форма вызова [`gb_video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2280):**
 
   ```lm2
   os\gb\video_mode_is_valid(input_mode)

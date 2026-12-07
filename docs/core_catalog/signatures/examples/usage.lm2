@@ -2,7 +2,7 @@
 HighestBitExample:
     return: int
     run:
-        @C99Signatures_base_sobol\Facades\lmx_sobol_i4_bit_hi1: highest random\lmx_sobol_i4_bit_hi1
+        @C99Signatures_base_sobol\Facades\lmx_sobol_i4_bit_hi1: highest random\sobol\lmx_sobol_i4_bit_hi1
         return: highest(n := 7)
 
 # Load bindings/math.lm2 and signatures/components/platform_extra_sdl3.lmx.
@@ -17,12 +17,13 @@ MathSignatureExample:
         @C99Signatures_platform_extra_sdl3\Facades\SDL_atan: operation math\sdl\atan
         return: operation(x := x)
 
-# The native alias denotes exactly const genann * from bindings/native/.
+# The local descriptor denotes const genann; @ preserves its native pointer.
+# Its qualified name resolves outside the ml\genann library scope.
 # ann must identify a live genann; the target retains its own DATA parent.
 GenannLinearExample:
-    c.lmx_genann_genann_readonly_genann_5be5289624: ann
+    @ml\genann\const_genann: ann
     double: a
     return: double
     run:
-        @C99Signatures_genann_genann\Facades\genann_act_linear: linear ml\genann_act_linear
-        return: linear(ann := ann; a := a)
+        @C99Signatures_genann_genann\Facades\genann_act_linear: linear ml\genann\genann_act_linear
+        return: linear(ann := ann, a := a)

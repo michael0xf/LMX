@@ -14,15 +14,17 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `d` | `double` | — |
-| `precision` | `c.uint32_t` | — |
+| `precision` | `uint32_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * d2exp ( double d , uint32_t precision )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`d2exp`](../text.lm2#L7065):**
+**Форма вызова [`d2exp`](../text.lm2#L8178):**
 
 ```lm2
 text\ryu\d2exp(input_d input_precision)
@@ -43,16 +45,16 @@ text\ryu\d2exp(input_d input_precision)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `d` | `double` | — |
-| `precision` | `c.uint32_t` | — |
+| `precision` | `uint32_t` | — |
 | `result` | `@char` | — |
 
 ```c
 void d2exp_buffered ( double d , uint32_t precision , char * result )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`d2exp_buffered`](../text.lm2#L7104):**
+**Форма вызова [`d2exp_buffered`](../text.lm2#L8217):**
 
 ```lm2
 text\ryu\d2exp_buffered(input_d input_precision input_result)
@@ -73,16 +75,18 @@ text\ryu\d2exp_buffered(input_d input_precision input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `d` | `double` | — |
-| `precision` | `c.uint32_t` | — |
+| `precision` | `uint32_t` | — |
 | `result` | `@char` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int d2exp_buffered_n ( double d , uint32_t precision , char * result )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`d2exp_buffered_n`](../text.lm2#L7085):**
+**Форма вызова [`d2exp_buffered_n`](../text.lm2#L8198):**
 
 ```lm2
 text\ryu\d2exp_buffered_n(input_d input_precision input_result)
@@ -103,15 +107,17 @@ text\ryu\d2exp_buffered_n(input_d input_precision input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `d` | `double` | — |
-| `precision` | `c.uint32_t` | — |
+| `precision` | `uint32_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * d2fixed ( double d , uint32_t precision )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`d2fixed`](../text.lm2#L7071):**
+**Форма вызова [`d2fixed`](../text.lm2#L8184):**
 
 ```lm2
 text\ryu\d2fixed(input_d input_precision)
@@ -132,16 +138,16 @@ text\ryu\d2fixed(input_d input_precision)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `d` | `double` | — |
-| `precision` | `c.uint32_t` | — |
+| `precision` | `uint32_t` | — |
 | `result` | `@char` | — |
 
 ```c
 void d2fixed_buffered ( double d , uint32_t precision , char * result )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`d2fixed_buffered`](../text.lm2#L7111):**
+**Форма вызова [`d2fixed_buffered`](../text.lm2#L8224):**
 
 ```lm2
 text\ryu\d2fixed_buffered(input_d input_precision input_result)
@@ -162,16 +168,18 @@ text\ryu\d2fixed_buffered(input_d input_precision input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `d` | `double` | — |
-| `precision` | `c.uint32_t` | — |
+| `precision` | `uint32_t` | — |
 | `result` | `@char` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int d2fixed_buffered_n ( double d , uint32_t precision , char * result )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`d2fixed_buffered_n`](../text.lm2#L7092):**
+**Форма вызова [`d2fixed_buffered_n`](../text.lm2#L8205):**
 
 ```lm2
 text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
@@ -193,13 +201,15 @@ text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
 |---|---|---|
 | `f` | `double` | — |
 
+**Тип результата LMX:** `@char`.
+
 ```c
 char * d2s ( double f )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`d2s`](../text.lm2#L7043):**
+**Форма вызова [`d2s`](../text.lm2#L8134):**
 
 ```lm2
 text\ryu\d2s(input_f)
@@ -226,9 +236,9 @@ text\ryu\d2s(input_f)
 void d2s_buffered ( double f , char * result )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`d2s_buffered`](../text.lm2#L7133):**
+**Форма вызова [`d2s_buffered`](../text.lm2#L8166):**
 
 ```lm2
 text\ryu\d2s_buffered(input_f input_result)
@@ -251,13 +261,15 @@ text\ryu\d2s_buffered(input_f input_result)
 | `f` | `double` | — |
 | `result` | `@char` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int d2s_buffered_n ( double f , char * result )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`d2s_buffered_n`](../text.lm2#L7123):**
+**Форма вызова [`d2s_buffered_n`](../text.lm2#L8156):**
 
 ```lm2
 text\ryu\d2s_buffered_n(input_f input_result)
@@ -279,13 +291,15 @@ text\ryu\d2s_buffered_n(input_f input_result)
 |---|---|---|
 | `f` | `float` | — |
 
+**Тип результата LMX:** `@char`.
+
 ```c
 char * f2s ( float f )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`f2s`](../text.lm2#L7053):**
+**Форма вызова [`f2s`](../text.lm2#L8144):**
 
 ```lm2
 text\ryu\f2s(input_f)
@@ -312,9 +326,9 @@ text\ryu\f2s(input_f)
 void f2s_buffered ( float f , char * result )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f2s_buffered`](../text.lm2#L7155):**
+**Форма вызова [`f2s_buffered`](../text.lm2#L8246):**
 
 ```lm2
 text\ryu\f2s_buffered(input_f input_result)
@@ -337,13 +351,15 @@ text\ryu\f2s_buffered(input_f input_result)
 | `f` | `float` | — |
 | `result` | `@char` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int f2s_buffered_n ( float f , char * result )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`f2s_buffered_n`](../text.lm2#L7145):**
+**Форма вызова [`f2s_buffered_n`](../text.lm2#L8236):**
 
 ```lm2
 text\ryu\f2s_buffered_n(input_f input_result)

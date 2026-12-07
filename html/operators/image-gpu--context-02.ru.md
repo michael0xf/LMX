@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L50695) | Окно приложения, ввод, графика и загрузка ресурсов. |
+| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L56595) | Окно приложения, ввод, графика и загрузка ресурсов. |
 
 <a id="purpose-context"></a>
 ## Устройства, контексты и поверхности
@@ -28,11 +28,11 @@
 | --- | --- |
 | `str` | Текст, передаваемый в буфер обмена приложения. |
 
-- [`image\gpu\sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L50811)
+- [`image\gpu\sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L56687)
 
   установить заголовок окна (только на настольных платформах)
 
-  **Форма вызова [`sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L50811):**
+  **Форма вызова [`sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L56687):**
 
   ```lm2
   image\gpu\sokol\sapp_set_window_title(input_str)
@@ -44,11 +44,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_a16182cb1264fa3c).
 
-- [`image\gpu\sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L54535)
+- [`image\gpu\sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L59380)
 
   переключить полноэкранный режим
 
-  **Форма вызова [`sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L54535):**
+  **Форма вызова [`sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L59380):**
 
   ```lm2
   image\gpu\sokol\sapp_toggle_fullscreen()
@@ -60,11 +60,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_5cad4510bc023e6b).
 
-- [`image\gpu\sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L54044)
+- [`image\gpu\sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L58822)
 
   X11: получить окно
 
-  **Форма вызова [`sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L54044):**
+  **Форма вызова [`sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L58822):**
 
   ```lm2
   image\gpu\sokol\sapp_x11_get_window()
@@ -76,9 +76,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_e2b0c3a3732168e4).
 
-- [`image\gpu\sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L54339)
+- [`image\gpu\sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L59297)
 
-  **Форма вызова [`sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L54339):**
+  **Форма вызова [`sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L59297):**
 
   ```lm2
   image\gpu\sokol\sglue_swapchain()
@@ -99,11 +99,11 @@
 | --- | --- |
 | `cursor` | Курсор, имя нативной функции/объекта или путь; в запросах свойств передаются селектор и место результата, а списки сопровождаются ёмкостью/количеством. |
 
-- [`image\gpu\sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L51306)
+- [`image\gpu\sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L60085)
 
   восстановить запись перечисления sapp_mouse_cursor до системного вида по умолчанию
 
-  **Форма вызова [`sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L51306):**
+  **Форма вызова [`sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L60085):**
 
   ```lm2
   image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
@@ -115,11 +115,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_f22c39375ce23287).
 
-- [`image\gpu\sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L54032)
+- [`image\gpu\sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L58810)
 
   Win32: получите window handle HWND
 
-  **Форма вызова [`sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L54032):**
+  **Форма вызова [`sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L58810):**
 
   ```lm2
   image\gpu\sokol\sapp_win32_get_hwnd()
@@ -131,11 +131,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_25d842952495a37f).
 
-- [`image\gpu\sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L54038)
+- [`image\gpu\sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L58816)
 
   X11: получить дисплей
 
-  **Форма вызова [`sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L54038):**
+  **Форма вызова [`sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L58816):**
 
   ```lm2
   image\gpu\sokol\sapp_x11_get_display()
@@ -147,11 +147,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_d19225752bc91e1d).
 
-- [`image\gpu\sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L54050)
+- [`image\gpu\sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L58828)
 
   D3D11: вернуть ID3D11Device
 
-  **Форма вызова [`sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L54050):**
+  **Форма вызова [`sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L58828):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_device()
@@ -163,11 +163,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_6327a15c0ca548e6).
 
-- [`image\gpu\sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L54056)
+- [`image\gpu\sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L58834)
 
   D3D11: вернуть ID3D11DeviceContext
 
-  **Форма вызова [`sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L54056):**
+  **Форма вызова [`sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L58834):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_device_context()
@@ -179,11 +179,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_ff2fbfe62da9a483).
 
-- [`image\gpu\sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L54098)
+- [`image\gpu\sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L58876)
 
   WebGPU: вернуть object WGPUDevice
 
-  **Форма вызова [`sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L54098):**
+  **Форма вызова [`sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L58876):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_device()
@@ -204,11 +204,11 @@
 | --- | --- |
 | `show`, `cursor` | Блокировка курсора, его видимость и выбранная форма. |
 
-- [`image\gpu\sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L51300)
+- [`image\gpu\sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L60079)
 
   установить type курсора мыши
 
-  **Форма вызова [`sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L51300):**
+  **Форма вызова [`sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L60079):**
 
   ```lm2
   image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
@@ -220,11 +220,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_4f9a788a55e2a66d).
 
-- [`image\gpu\sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L50721)
+- [`image\gpu\sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L58743)
 
   показать или скрыть экранную клавиатуру мобильного устройства
 
-  **Форма вызова [`sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L50721):**
+  **Форма вызова [`sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L58743):**
 
   ```lm2
   image\gpu\sokol\sapp_show_keyboard(input_show)
@@ -236,11 +236,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_466f09151d4ab72e).
 
-- [`image\gpu\sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L50727)
+- [`image\gpu\sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L58749)
 
   показать или скрыть курсор мыши
 
-  **Форма вызова [`sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L50727):**
+  **Форма вызова [`sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L58749):**
 
   ```lm2
   image\gpu\sokol\sapp_show_mouse(input_show)
@@ -261,11 +261,11 @@
 | --- | --- |
 | `icon_desc` | Настройки приложения/окна, объект свойств и описание значков окна. |
 
-- [`image\gpu\sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L50885)
+- [`image\gpu\sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L59624)
 
   установить значок окна (только в Windows и Linux)
 
-  **Форма вызова [`sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L50885):**
+  **Форма вызова [`sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L59624):**
 
   ```lm2
   image\gpu\sokol\sapp_set_icon(input_icon_desc)
@@ -277,11 +277,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_64fc134a29f79b1f).
 
-- [`image\gpu\sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L54503)
+- [`image\gpu\sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L59068)
 
   вернуть pointer пользовательских данных, опционально предоставленный в sapp_desc
 
-  **Форма вызова [`sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L54503):**
+  **Форма вызова [`sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L59068):**
 
   ```lm2
   image\gpu\sokol\sapp_userdata()
@@ -293,11 +293,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_57f4d59185203e75).
 
-- [`image\gpu\sapp_width`](../../docs/core_catalog/bindings/image.lm2#L54465)
+- [`image\gpu\sapp_width`](../../docs/core_catalog/bindings/image.lm2#L58963)
 
   возвращает текущую ширину фреймбуфера в пикселях
 
-  **Форма вызова [`sapp_width`](../../docs/core_catalog/bindings/image.lm2#L54465):**
+  **Форма вызова [`sapp_width`](../../docs/core_catalog/bindings/image.lm2#L58963):**
 
   ```lm2
   image\gpu\sokol\sapp_width()
@@ -309,11 +309,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_02bac28d5695febe).
 
-- [`image\gpu\sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L54426)
+- [`image\gpu\sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L58924)
 
   то же, что sapp_width(), но возвращает float
 
-  **Форма вызова [`sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L54426):**
+  **Форма вызова [`sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L58924):**
 
   ```lm2
   image\gpu\sokol\sapp_widthf()
@@ -334,11 +334,11 @@
 | --- | --- |
 | `argc`, `argv` | Число аргументов командной строки и массив строк для подготовки параметров приложения. |
 
-- [`image\gpu\sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L54074)
+- [`image\gpu\sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L58852)
 
   Металл: возврат __bridge, отлитый MTLDevice
 
-  **Форма вызова [`sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L54074):**
+  **Форма вызова [`sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L58852):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_device()
@@ -350,9 +350,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_e6ce67faa7eef5dc).
 
-- [`image\gpu\sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L54267)
+- [`image\gpu\sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L59225)
 
-  **Форма вызова [`sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L54267):**
+  **Форма вызова [`sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L59225):**
 
   ```lm2
   image\gpu\sokol\sglue_environment()
@@ -364,11 +364,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_9220661c6864dfa0).
 
-- [`image\gpu\sokol_main`](../../docs/core_catalog/bindings/image.lm2#L53759)
+- [`image\gpu\sokol_main`](../../docs/core_catalog/bindings/image.lm2#L58090)
 
   это всего лишь заглушка, поэтому linker не жалуется
 
-  **Форма вызова [`sokol_main`](../../docs/core_catalog/bindings/image.lm2#L53759):**
+  **Форма вызова [`sokol_main`](../../docs/core_catalog/bindings/image.lm2#L58090):**
 
   ```lm2
   image\gpu\sokol\sokol_main(input_argc input_argv)

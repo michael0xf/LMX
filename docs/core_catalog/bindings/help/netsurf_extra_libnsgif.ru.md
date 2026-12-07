@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bitmap_vt` | `c.lmx_netsurf_extra_libnsgif_readonly_nsgif_bitmap_cb_vt_485ab6a214` | [in] function работы с растровыми изображениями v-таблица. |
-| `bitmap_fmt` | `c.nsgif_bitmap_fmt_t` | [in] Спецификация format пикселей растрового изображения. |
-| `gif_out` | `@@c.nsgif_t` | [out] Возвращает object `nsgif_t` в случае успеха. |
+| `bitmap_vt` | `@const_nsgif_bitmap_cb_vt` | [in] function работы с растровыми изображениями v-таблица. |
+| `bitmap_fmt` | `nsgif_bitmap_fmt_t` | [in] Спецификация format пикселей растрового изображения. |
+| `gif_out` | `@@nsgif_t` | [out] Возвращает object `nsgif_t` в случае успеха. |
+
+**Тип результата LMX:** `nsgif_error`.
 
 ```c
 nsgif_error nsgif_create ( const nsgif_bitmap_cb_vt * bitmap_vt , nsgif_bitmap_fmt_t bitmap_fmt , nsgif_t * * gif_out )
@@ -27,7 +29,7 @@ nsgif_error nsgif_create ( const nsgif_bitmap_cb_vt * bitmap_vt , nsgif_bitmap_f
 
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова [`nsgif_create`](../image.lm2#L60010):**
+**Форма вызова [`nsgif_create`](../image.lm2#L67336):**
 
 ```lm2
 image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
@@ -45,7 +47,7 @@ image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@c.nsgif_t` | [in] object `nsgif_t`. |
+| `gif` | `@nsgif_t` | [in] object `nsgif_t`. |
 
 ```c
 void nsgif_data_complete ( nsgif_t * gif )
@@ -59,9 +61,9 @@ void nsgif_data_complete ( nsgif_t * gif )
 
 экспортированная function, описанная в nsgif.h
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nsgif_data_complete`](../image.lm2#L60142):**
+**Форма вызова [`nsgif_data_complete`](../image.lm2#L67542):**
 
 ```lm2
 image\libnsgif\nsgif_data_complete(input_gif)
@@ -79,9 +81,11 @@ image\libnsgif\nsgif_data_complete(input_gif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@c.nsgif_t` | [in] object `nsgif_t`. |
+| `gif` | `@nsgif_t` | [in] object `nsgif_t`. |
 | `size` | `size_t` | [in] Количество byte в данных. |
-| `data` | `c.lmx_netsurf_extra_libnsgif_readonly_uint8_t_73908ccc10` | [in] Необработанные исходные данные GIF. |
+| `data` | `const_uint8_t_ptr` | [in] Необработанные исходные данные GIF. |
+
+**Тип результата LMX:** `nsgif_error`.
 
 ```c
 nsgif_error nsgif_data_scan ( nsgif_t * gif , size_t size , const uint8_t * data )
@@ -107,7 +111,7 @@ nsgif_error nsgif_data_scan ( nsgif_t * gif , size_t size , const uint8_t * data
 
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова [`nsgif_data_scan`](../image.lm2#L60121):**
+**Форма вызова [`nsgif_data_scan`](../image.lm2#L67416):**
 
 ```lm2
 image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
@@ -125,7 +129,7 @@ image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@c.nsgif_t` | [in] NSGIF бесплатно. |
+| `gif` | `@nsgif_t` | [in] NSGIF бесплатно. |
 
 ```c
 void nsgif_destroy ( nsgif_t * gif )
@@ -135,9 +139,9 @@ void nsgif_destroy ( nsgif_t * gif )
 
 экспортированная function, описанная в nsgif.h
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nsgif_destroy`](../image.lm2#L60148):**
+**Форма вызова [`nsgif_destroy`](../image.lm2#L67548):**
 
 ```lm2
 image\libnsgif\nsgif_destroy(input_gif)
@@ -155,9 +159,11 @@ image\libnsgif\nsgif_destroy(input_gif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@c.nsgif_t` | [in] object `nsgif_t`. |
-| `frame` | `c.uint32_t` | [in] Номер frame для декодирования. |
-| `bitmap` | `@@c.nsgif_bitmap_t` | [out] В случае успеха возвращает pointer на structure растрового изображения, выделенную клиенту и принадлежащую nsgif. |
+| `gif` | `@nsgif_t` | [in] object `nsgif_t`. |
+| `frame` | `uint32_t` | [in] Номер frame для декодирования. |
+| `bitmap` | `@@nsgif_bitmap_t` | [out] В случае успеха возвращает pointer на structure растрового изображения, выделенную клиенту и принадлежащую nsgif. |
+
+**Тип результата LMX:** `nsgif_error`.
 
 ```c
 nsgif_error nsgif_frame_decode ( nsgif_t * gif , uint32_t frame , nsgif_bitmap_t * * bitmap )
@@ -169,7 +175,7 @@ nsgif_error nsgif_frame_decode ( nsgif_t * gif , uint32_t frame , nsgif_bitmap_t
 
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова [`nsgif_frame_decode`](../image.lm2#L60087):**
+**Форма вызова [`nsgif_frame_decode`](../image.lm2#L67447):**
 
 ```lm2
 image\libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
@@ -187,10 +193,12 @@ image\libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@c.nsgif_t` | [in] object `nsgif_t`. |
-| `area` | `@c.nsgif_rect_t` | [out] Область в пикселях, которую необходимо перерисовать. |
-| `delay_cs` | `@c.uint32_t` | [out] Время ожидания после frame_new перед следующим frame в CS. |
-| `frame_new` | `@c.uint32_t` | [out] frame для декодирования. |
+| `gif` | `@nsgif_t` | [in] object `nsgif_t`. |
+| `area` | `@nsgif_rect_t` | [out] Область в пикселях, которую необходимо перерисовать. |
+| `delay_cs` | `@uint32_t` | [out] Время ожидания после frame_new перед следующим frame в CS. |
+| `frame_new` | `@uint32_t` | [out] frame для декодирования. |
+
+**Тип результата LMX:** `nsgif_error`.
 
 ```c
 nsgif_error nsgif_frame_prepare ( nsgif_t * gif , nsgif_rect_t * area , uint32_t * delay_cs , uint32_t * frame_new )
@@ -206,7 +214,7 @@ nsgif_error nsgif_frame_prepare ( nsgif_t * gif , nsgif_rect_t * area , uint32_t
 
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова [`nsgif_frame_prepare`](../image.lm2#L60105):**
+**Форма вызова [`nsgif_frame_prepare`](../image.lm2#L67400):**
 
 ```lm2
 image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
@@ -224,8 +232,10 @@ image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_fra
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850` | [in] object `nsgif_t`, для которого требуется получить информацию о frame. |
-| `frame` | `c.uint32_t` | [in] Номер frame, для которого требуется получить информацию. |
+| `gif` | `@const_nsgif_t` | [in] object `nsgif_t`, для которого требуется получить информацию о frame. |
+| `frame` | `uint32_t` | [in] Номер frame, для которого требуется получить информацию. |
+
+**Тип результата LMX:** `@const_nsgif_frame_info_t`.
 
 ```c
 const nsgif_frame_info_t * nsgif_get_frame_info ( const nsgif_t * gif , uint32_t frame )
@@ -237,7 +247,7 @@ const nsgif_frame_info_t * nsgif_get_frame_info ( const nsgif_t * gif , uint32_t
 
 **Результат:** Информация о frame gif или NULL в случае ошибки.
 
-**Форма вызова [`nsgif_get_frame_info`](../image.lm2#L60056):**
+**Форма вызова [`nsgif_get_frame_info`](../image.lm2#L67350):**
 
 ```lm2
 image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
@@ -255,7 +265,9 @@ image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850` | [in] object `nsgif_t`, для которого требуется получить информацию. |
+| `gif` | `@const_nsgif_t` | [in] object `nsgif_t`, для которого требуется получить информацию. |
+
+**Тип результата LMX:** `@const_nsgif_info_t`.
 
 ```c
 const nsgif_info_t * nsgif_get_info ( const nsgif_t * gif )
@@ -267,7 +279,7 @@ const nsgif_info_t * nsgif_get_info ( const nsgif_t * gif )
 
 **Результат:** Информация о gif или NULL в случае ошибки.
 
-**Форма вызова [`nsgif_get_info`](../image.lm2#L59982):**
+**Форма вызова [`nsgif_get_info`](../image.lm2#L67521):**
 
 ```lm2
 image\libnsgif\nsgif_get_info(input_gif)
@@ -285,8 +297,8 @@ image\libnsgif\nsgif_get_info(input_gif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850` | [in] object `nsgif_t`. |
-| `table` | `c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0` | [out] Клиентский buffer для хранения таблицы цветов. |
+| `gif` | `@const_nsgif_t` | [in] object `nsgif_t`. |
+| `table` | `uint32_t_array_NSGIF_MAX_COLOURS` | [out] Клиентский buffer для хранения таблицы цветов. |
 | `entries` | `@size_t` | [out] Количество используемых записей в таблице цветов. |
 
 ```c
@@ -301,9 +313,9 @@ void nsgif_global_palette ( const nsgif_t * gif , uint32_t table [ NSGIF_MAX_COL
 
 экспортированная function, описанная в nsgif.h
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nsgif_global_palette`](../image.lm2#L60024):**
+**Форма вызова [`nsgif_global_palette`](../image.lm2#L67364):**
 
 ```lm2
 image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
@@ -321,10 +333,12 @@ image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850` | [in] object `nsgif_t`. |
-| `frame` | `c.uint32_t` | [in] Рамка, для которой нужно получить палитру. |
-| `table` | `c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0` | [out] Клиентский buffer для хранения таблицы цветов. |
+| `gif` | `@const_nsgif_t` | [in] object `nsgif_t`. |
+| `frame` | `uint32_t` | [in] Рамка, для которой нужно получить палитру. |
+| `table` | `uint32_t_array_NSGIF_MAX_COLOURS` | [out] Клиентский buffer для хранения таблицы цветов. |
 | `entries` | `@size_t` | [out] Количество используемых записей в таблице цветов. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )
@@ -341,7 +355,7 @@ bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table
 
 **Результат:** true, если возвращается палитра, в противном случае — false.
 
-**Форма вызова [`nsgif_local_palette`](../image.lm2#L60042):**
+**Форма вызова [`nsgif_local_palette`](../image.lm2#L67382):**
 
 ```lm2
 image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
@@ -359,7 +373,9 @@ image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entri
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@c.nsgif_t` | [in] object `nsgif_t`. |
+| `gif` | `@nsgif_t` | [in] object `nsgif_t`. |
+
+**Тип результата LMX:** `nsgif_error`.
 
 ```c
 nsgif_error nsgif_reset ( nsgif_t * gif )
@@ -371,7 +387,7 @@ nsgif_error nsgif_reset ( nsgif_t * gif )
 
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова [`nsgif_reset`](../image.lm2#L60133):**
+**Форма вызова [`nsgif_reset`](../image.lm2#L67533):**
 
 ```lm2
 image\libnsgif\nsgif_reset(input_gif)
@@ -389,9 +405,9 @@ image\libnsgif\nsgif_reset(input_gif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@c.nsgif_t` | [in] object `nsgif_t` для настройки. |
-| `delay_min` | `c.uint16_t` | [in] Минимальная задержка frame в сантисекундах. |
-| `delay_default` | `c.uint16_t` | [in] Задержка, используемая, если задержка frame меньше `delay_min`. |
+| `gif` | `@nsgif_t` | [in] object `nsgif_t` для настройки. |
+| `delay_min` | `uint16_t` | [in] Минимальная задержка frame в сантисекундах. |
+| `delay_default` | `uint16_t` | [in] Задержка, используемая, если задержка frame меньше `delay_min`. |
 
 ```c
 void nsgif_set_frame_delay_behaviour ( nsgif_t * gif , uint16_t delay_min , uint16_t delay_default )
@@ -409,9 +425,9 @@ void nsgif_set_frame_delay_behaviour ( nsgif_t * gif , uint16_t delay_min , uint
 
 экспортированная function, описанная в nsgif.h
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nsgif_set_frame_delay_behaviour`](../image.lm2#L60070):**
+**Форма вызова [`nsgif_set_frame_delay_behaviour`](../image.lm2#L67430):**
 
 ```lm2
 image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
@@ -429,7 +445,9 @@ image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `disposal` | `c.lmx_netsurf_extra_libnsgif_enum_nsgif_disposal_9f6d655df3` | [in] method утилизации для преобразования. |
+| `disposal` | `enum_nsgif_disposal` | [in] method утилизации для преобразования. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * nsgif_str_disposal ( enum nsgif_disposal disposal )
@@ -441,7 +459,7 @@ const char * nsgif_str_disposal ( enum nsgif_disposal disposal )
 
 **Результат:** Строковое представление данного method утилизации.
 
-**Форма вызова [`nsgif_str_disposal`](../image.lm2#L59970):**
+**Форма вызова [`nsgif_str_disposal`](../image.lm2#L67320):**
 
 ```lm2
 image\libnsgif\nsgif_str_disposal(input_disposal)
@@ -459,7 +477,9 @@ image\libnsgif\nsgif_str_disposal(input_disposal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `c.nsgif_error` | [in] error code для преобразования. |
+| `err` | `nsgif_error` | [in] error code для преобразования. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * nsgif_strerror ( nsgif_error err )
@@ -471,7 +491,7 @@ const char * nsgif_strerror ( nsgif_error err )
 
 **Результат:** Строковое представление данного error code.
 
-**Форма вызова [`nsgif_strerror`](../image.lm2#L59994):**
+**Форма вызова [`nsgif_strerror`](../image.lm2#L67489):**
 
 ```lm2
 image\libnsgif\nsgif_strerror(input_err)

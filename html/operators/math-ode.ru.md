@@ -14,7 +14,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| liblsoda | [Справка](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L34891) | Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач. |
+| liblsoda | [Справка](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L37567) | Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач. |
 
 ## Содержание
 
@@ -48,11 +48,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#method-capi_989a0dc62724e5e0).
 
-- [`math\ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L34945)
+- [`math\ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L37595)
 
   готовит lsoda_context_t с опциями. используйте lsoda_free в context после того, как context больше не используется.
 
-  **Форма вызова [`lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L34945):**
+  **Форма вызова [`lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L37595):**
 
   ```lm2
   math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
@@ -75,11 +75,11 @@
 | `y` | Изменяемый массив из `ctx.neq` значений: начальное состояние на входе, найденное решение на выходе. |
 | `t`, `tout` | `t` — изменяемое текущее время, `tout` — целевое. Их единицы должны совпадать с независимой переменной callback. |
 
-- [`math\ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L34932)
+- [`math\ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L37582)
 
   интегрировать от t к tout в context ctx.
 
-  **Форма вызова [`lsoda`](../../docs/core_catalog/bindings/math.lm2#L34932):**
+  **Форма вызова [`lsoda`](../../docs/core_catalog/bindings/math.lm2#L37582):**
 
   ```lm2
   math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
@@ -101,7 +101,7 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b: ctx
+        @math\ode\liblsoda\struct_lsoda_context_t: ctx
         @double: y
         @double: t
         double: tout
@@ -134,7 +134,7 @@ Examples:
 | Integrated solution e^(-1). | `0.36787944117144233 ± 0.00000001` |
 | Requested output time. | `1.0` |
 
-[Пример LMX](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L67) · [Проверка LMX](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L95)
+[Пример LMX](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L68) · [Проверка LMX](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L96)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -148,11 +148,11 @@ Examples:
 | `ctx` | Контекст для reset либо освобождения внутренней рабочей памяти; сам блок контекста остаётся у вызывающего. |
 | `opt` | Блок параметров; `lsoda_free_opt` освобождает также принадлежащие ему массивы допусков. |
 
-- [`math\ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L34900)
+- [`math\ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L37606)
 
   Уничтожьте context, обратите внимание, что memory, содержащая context, не освобождается, поскольку это может быть автоматическая переменная в stack вызывающего объекта.
 
-  **Форма вызова [`lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L34900):**
+  **Форма вызова [`lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L37606):**
 
   ```lm2
   math\ode\liblsoda\lsoda_free(input_ctx)
@@ -164,9 +164,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#method-capi_fce998da4c5b1e9d).
 
-- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L34915)
+- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L37621)
 
-  **Форма вызова [`lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L34915):**
+  **Форма вызова [`lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L37621):**
 
   ```lm2
   math\ode\liblsoda\lsoda_free_opt(input_opt)
@@ -178,11 +178,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#method-capi_8a5ab182ea4a8ad6).
 
-- [`math\ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L34906)
+- [`math\ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L37612)
 
   Чтобы повторно использовать context для другой проблемы (не продолжая текущую проблему!), вызовите lsoda_reset.
 
-  **Форма вызова [`lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L34906):**
+  **Форма вызова [`lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L37612):**
 
   ```lm2
   math\ode\liblsoda\lsoda_reset(input_ctx)

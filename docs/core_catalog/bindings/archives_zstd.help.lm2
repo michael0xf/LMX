@@ -4,6 +4,7 @@ C99Help_archives_zstd:
     []char: component "archives:zstd"
     []char: revision "2026-12-06"
     []char: adapterFile "archive.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/archives_zstd.lmx"
     []char: methodGuide "help/archives_zstd.md#method-capi_4ff949c990ba23b6"
     Brief:
@@ -13,8 +14,8 @@ C99Help_archives_zstd:
         []char: nativeSymbol "ZSTD_versionNumber"
         []char: cDeclaration "ZSTDLIB_API unsigned ZSTD_versionNumber ( void )"
         []char: nativeResult "unsigned"
-        []char: resultModel "unsigned"
-        []char: adapterResult "unsigned"
+        []char: resultModel "uint"
+        []char: adapterResult "uint"
         []char: version "v1.6.0"
         []char: license "BSD-3-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -40,7 +41,7 @@ C99Help_archives_zstd:
     ---
     Examples:
         usage:
-            return: unsigned
+            return: uint
             run:
                 return: archive\zstd\versionNumber()
     ---
@@ -54,7 +55,7 @@ C99Help_archives_zstd:
         behavior:
             return: int
             check:
-                unsigned: actual00 C99Help_archives_zstd\Examples\usage\run()
+                uint: actual00 C99Help_archives_zstd\Examples\usage\run()
                 if: actual00 != (10600)
                     return: 0
                 return: 1

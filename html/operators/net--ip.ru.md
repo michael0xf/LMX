@@ -12,9 +12,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L2784) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L15240) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
-| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L6434) | Надёжная передача пакетов по UDP и управление соединениями. |
+| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L3604) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L18800) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L8214) | Надёжная передача пакетов по UDP и управление соединениями. |
 
 <a id="purpose-ip"></a>
 ## IP, ICMP и пакеты
@@ -30,11 +30,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 | `ip_options`, `optlen`, `netif_hint`, `value` | Ip_options содержит IPv4 options длиной optlen байтов. Netif_hint передаёт подсказку маршрутизации. Value задаёт значение IPv6 Router Alert. |
 | `allocator`, `ip_type`, `type` | Allocator задаёт создание слоёв ALTCP; ip_type/type выбирает IPv4, IPv6 либо оба семейства. |
 
-- [`net\altcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L20461)
+- [`net\altcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L20186)
 
   **Результат:** новый altcp_pcb или NULL при ошибке
 
-  **Форма вызова [`altcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L20461):**
+  **Форма вызова [`altcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L20186):**
 
   ```lm2
   net\lwip\altcp_new_ip_type(input_allocator input_ip_type)
@@ -46,9 +46,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_96829722bed9bbcf).
 
-- [`net\altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16315)
+- [`net\altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25620)
 
-  **Форма вызова [`altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16315):**
+  **Форма вызова [`altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25620):**
 
   ```lm2
   net\lwip\altcp_tcp_new_ip_type(input_ip_type)
@@ -60,11 +60,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_49cb346d6be17ac1).
 
-- [`net\ip4_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16030)
+- [`net\ip4_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24734)
 
   Распечатайте заголовок IP с помощью LWIP_DEBUGF.
 
-  **Форма вызова [`ip4_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16030):**
+  **Форма вызова [`ip4_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24734):**
 
   ```lm2
   net\lwip\ip4_debug_print(input_p)
@@ -76,13 +76,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_db738985f2d4f373).
 
-- [`net\ip4_frag`](../../docs/core_catalog/bindings/net.lm2#L18287)
+- [`net\ip4_frag`](../../docs/core_catalog/bindings/net.lm2#L22277)
 
   Фрагментируйте датаграмму IP, если она слишком велика для netif.
 
   **Результат:** ERR_OK в случае успешной отправки, err_t в противном случае.
 
-  **Форма вызова [`ip4_frag`](../../docs/core_catalog/bindings/net.lm2#L18287):**
+  **Форма вызова [`ip4_frag`](../../docs/core_catalog/bindings/net.lm2#L22277):**
 
   ```lm2
   net\lwip\ip4_frag(input_p input_netif input_dest)
@@ -94,13 +94,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e46bbe349bd69fea).
 
-- [`net\ip4_input`](../../docs/core_catalog/bindings/net.lm2#L18728)
+- [`net\ip4_input`](../../docs/core_catalog/bindings/net.lm2#L22154)
 
   Эта function вызывается драйвером устройства сетевого интерфейса при получении packet IP. function выполняет базовые проверки заголовка IP, такие как размер packet, по крайней мере, превышающий размер заголовка и т. д. Если packet предназначался не для нас, packet пересылается (с использованием ip_forward). Контрольная сумма IP всегда проверяется.
 
   **Результат:** ERR_OK, если packet был обработан (может вернуть ERR_*, если он не был обработан, но в настоящее время всегда возвращает ERR_OK)
 
-  **Форма вызова [`ip4_input`](../../docs/core_catalog/bindings/net.lm2#L18728):**
+  **Форма вызова [`ip4_input`](../../docs/core_catalog/bindings/net.lm2#L22154):**
 
   ```lm2
   net\lwip\ip4_input(input_p input_inp)
@@ -112,13 +112,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_be0731e205be0833).
 
-- [`net\ip4_output`](../../docs/core_catalog/bindings/net.lm2#L18396)
+- [`net\ip4_output`](../../docs/core_catalog/bindings/net.lm2#L21995)
 
   Простой интерфейс к ip_output_if. Он находит исходящий сетевой интерфейс и вызывает ip_output_if для выполнения фактической работы.
 
   **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-  **Форма вызова [`ip4_output`](../../docs/core_catalog/bindings/net.lm2#L18396):**
+  **Форма вызова [`ip4_output`](../../docs/core_catalog/bindings/net.lm2#L21995):**
 
   ```lm2
   net\lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto)
@@ -130,13 +130,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c38e663f33522f55).
 
-- [`net\ip4_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L18591)
+- [`net\ip4_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L21970)
 
   Подобен ip_output, но принимает pointer addr_hint, который передается в netif->addr_hint перед вызовом ip_output_if.
 
   **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-  **Форма вызова [`ip4_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L18591):**
+  **Форма вызова [`ip4_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L21970):**
 
   ```lm2
   net\lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos input_proto input_netif_hint)
@@ -148,14 +148,14 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_317a2ab6699536d7).
 
-- [`net\ip4_output_if`](../../docs/core_catalog/bindings/net.lm2#L18552)
+- [`net\ip4_output_if`](../../docs/core_catalog/bindings/net.lm2#L21890)
 
   Отправляет packet IP на сетевой интерфейс. Эта function создает заголовок IP и вычисляет контрольную сумму заголовка IP. Если исходный адрес IP равен NULL, то в качестве исходного адреса заполняется адрес IP исходящего сетевого интерфейса. Если адресом назначения IP является LWIP_IP_HDRINCL, предполагается, что p уже включает заголовок IP, и p->payload указывает на него вместо данных.
 
   **Результат:** ERR_OK, если packet был отправлен OK
   ERR_BUF if p недостаточно места для IP/LINK headers возвращает ошибки, возвращаемые netif->output
 
-  **Форма вызова [`ip4_output_if`](../../docs/core_catalog/bindings/net.lm2#L18552):**
+  **Форма вызова [`ip4_output_if`](../../docs/core_catalog/bindings/net.lm2#L21890):**
 
   ```lm2
   net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
@@ -167,11 +167,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_8551d02f3f812191).
 
-- [`net\ip4_output_if_opt`](../../docs/core_catalog/bindings/net.lm2#L18332)
+- [`net\ip4_output_if_opt`](../../docs/core_catalog/bindings/net.lm2#L21929)
 
   То же, что ip_output_if(), но с возможностью включения опций IP:
 
-  **Форма вызова [`ip4_output_if_opt`](../../docs/core_catalog/bindings/net.lm2#L18332):**
+  **Форма вызова [`ip4_output_if_opt`](../../docs/core_catalog/bindings/net.lm2#L21929):**
 
   ```lm2
   net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
@@ -183,11 +183,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5d266a91bb1b358f).
 
-- [`net\ip4_output_if_opt_src`](../../docs/core_catalog/bindings/net.lm2#L18346)
+- [`net\ip4_output_if_opt_src`](../../docs/core_catalog/bindings/net.lm2#L21943)
 
   То же, что и ip_output_if_opt(), но адрес 'src' не заменяется адресом netif, если это 'any'.
 
-  **Форма вызова [`ip4_output_if_opt_src`](../../docs/core_catalog/bindings/net.lm2#L18346):**
+  **Форма вызова [`ip4_output_if_opt_src`](../../docs/core_catalog/bindings/net.lm2#L21943):**
 
   ```lm2
   net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
@@ -199,11 +199,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_000111d1f01c4315).
 
-- [`net\ip4_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L18564)
+- [`net\ip4_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L21902)
 
   То же, что и ip_output_if(), но адрес 'src' не заменяется адресом netif, если это 'any'.
 
-  **Форма вызова [`ip4_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L18564):**
+  **Форма вызова [`ip4_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L21902):**
 
   ```lm2
   net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
@@ -215,13 +215,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_390703fed9889b96).
 
-- [`net\ip4_reass`](../../docs/core_catalog/bindings/net.lm2#L15985)
+- [`net\ip4_reass`](../../docs/core_catalog/bindings/net.lm2#L24679)
 
   Собирает входящие фрагменты IP в datagram IP.
 
   **Результат:** NULL, если сборка неполная, ? иначе
 
-  **Форма вызова [`ip4_reass`](../../docs/core_catalog/bindings/net.lm2#L15985):**
+  **Форма вызова [`ip4_reass`](../../docs/core_catalog/bindings/net.lm2#L24679):**
 
   ```lm2
   net\lwip\ip4_reass(input_p)
@@ -233,11 +233,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_469e5363547d7fd6).
 
-- [`net\ip6_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16036)
+- [`net\ip6_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24740)
 
   Распечатайте заголовок IPv6, используя LWIP_DEBUGF.
 
-  **Форма вызова [`ip6_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16036):**
+  **Форма вызова [`ip6_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24740):**
 
   ```lm2
   net\lwip\ip6_debug_print(input_p)
@@ -249,13 +249,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_aba3b774e28f0bb9).
 
-- [`net\ip6_frag`](../../docs/core_catalog/bindings/net.lm2#L18522)
+- [`net\ip6_frag`](../../docs/core_catalog/bindings/net.lm2#L22293)
 
   Фрагментируйте датаграмму IPv6, если она слишком велика для netif или пути MTU.
 
   **Результат:** ERR_OK в случае успешной отправки, err_t в противном случае.
 
-  **Форма вызова [`ip6_frag`](../../docs/core_catalog/bindings/net.lm2#L18522):**
+  **Форма вызова [`ip6_frag`](../../docs/core_catalog/bindings/net.lm2#L22293):**
 
   ```lm2
   net\lwip\ip6_frag(input_p input_netif input_dest)
@@ -267,13 +267,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_8cd9e199051e4723).
 
-- [`net\ip6_input`](../../docs/core_catalog/bindings/net.lm2#L18739)
+- [`net\ip6_input`](../../docs/core_catalog/bindings/net.lm2#L22165)
 
   Эта function вызывается драйвером устройства сетевого интерфейса при получении packet IPv6. function выполняет базовые проверки заголовка IP, такие как размер packet, по крайней мере превышающий размер заголовка и т. д. Если packet предназначался не для нас, packet пересылается (с использованием ip6_forward).
 
   **Результат:** ERR_OK, если packet был обработан (может вернуть ERR_*, если он не был обработан, но в настоящее время всегда возвращает ERR_OK)
 
-  **Форма вызова [`ip6_input`](../../docs/core_catalog/bindings/net.lm2#L18739):**
+  **Форма вызова [`ip6_input`](../../docs/core_catalog/bindings/net.lm2#L22165):**
 
   ```lm2
   net\lwip\ip6_input(input_p input_inp)
@@ -285,13 +285,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fd1ca293dde9fbe9).
 
-- [`net\ip6_options_add_hbh_ra`](../../docs/core_catalog/bindings/net.lm2#L19079)
+- [`net\ip6_options_add_hbh_ra`](../../docs/core_catalog/bindings/net.lm2#L22590)
 
   Добавьте заголовок параметров шаг за шагом с опцией оповещения маршрутизатора и дополнением.
 
   **Результат:** ERR_OK, если был добавлен пошаговый заголовок, ERR_* в противном случае.
 
-  **Форма вызова [`ip6_options_add_hbh_ra`](../../docs/core_catalog/bindings/net.lm2#L19079):**
+  **Форма вызова [`ip6_options_add_hbh_ra`](../../docs/core_catalog/bindings/net.lm2#L22590):**
 
   ```lm2
   net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
@@ -303,13 +303,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c92bbe67cd0c77ae).
 
-- [`net\ip6_output`](../../docs/core_catalog/bindings/net.lm2#L18371)
+- [`net\ip6_output`](../../docs/core_catalog/bindings/net.lm2#L22090)
 
   Простой интерфейс к ip6_output_if. Он находит исходящий сетевой интерфейс и вызывает ip6_output_if для выполнения фактической работы.
 
   **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-  **Форма вызова [`ip6_output`](../../docs/core_catalog/bindings/net.lm2#L18371):**
+  **Форма вызова [`ip6_output`](../../docs/core_catalog/bindings/net.lm2#L22090):**
 
   ```lm2
   net\lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
@@ -321,13 +321,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0593b55f40901873).
 
-- [`net\ip6_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L18423)
+- [`net\ip6_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L22022)
 
   Подобен ip6_output, но принимает pointer addr_hint, который передается в netif->addr_hint перед вызовом ip6_output_if.
 
   **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-  **Форма вызова [`ip6_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L18423):**
+  **Форма вызова [`ip6_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L22022):**
 
   ```lm2
   net\lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_nexth input_netif_hint)
@@ -339,14 +339,14 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d457ca01e73ccf10).
 
-- [`net\ip6_output_if`](../../docs/core_catalog/bindings/net.lm2#L18682)
+- [`net\ip6_output_if`](../../docs/core_catalog/bindings/net.lm2#L22053)
 
   Отправляет packet IPv6 на сетевой интерфейс. Эта function создает заголовок IPv6. Если исходный IPv6-адрес — NULL, в качестве источника используется IPv6-адрес "ANY" (обычно во время запуска сети). Если исходный IPv6-адрес IP6_ADDR_ANY, в качестве исходного адреса заполняется наиболее подходящий IPv6-адрес исходящего сетевого интерфейса. Если IPv6-адрес назначения — LWIP_IP_HDRINCL, предполагается, что p уже включает заголовок IPv6, и p->payload указывает на него вместо данных.
 
   **Результат:** ERR_OK, если packet был отправлен OK
   ERR_BUF if p недостаточно места для заголовков IPv6/LINK, возвращает ошибки, возвращаемые netif->output_ip6
 
-  **Форма вызова [`ip6_output_if`](../../docs/core_catalog/bindings/net.lm2#L18682):**
+  **Форма вызова [`ip6_output_if`](../../docs/core_catalog/bindings/net.lm2#L22053):**
 
   ```lm2
   net\lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
@@ -358,11 +358,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1c9e7fb201a0de14).
 
-- [`net\ip6_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L18694)
+- [`net\ip6_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L22065)
 
   То же, что и ip6_output_if(), но адрес 'src' не заменяется адресом netif, если это 'any'.
 
-  **Форма вызова [`ip6_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L18694):**
+  **Форма вызова [`ip6_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L22065):**
 
   ```lm2
   net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
@@ -374,13 +374,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_82120e17a4ac46d7).
 
-- [`net\ip6_reass`](../../docs/core_catalog/bindings/net.lm2#L15992)
+- [`net\ip6_reass`](../../docs/core_catalog/bindings/net.lm2#L24686)
 
   Собирает входящие фрагменты IPv6 в datagram IPv6.
 
   **Результат:** NULL, если сборка не завершена, pbuf указывает на заголовок IPv6, если сборка завершена.
 
-  **Форма вызова [`ip6_reass`](../../docs/core_catalog/bindings/net.lm2#L15992):**
+  **Форма вызова [`ip6_reass`](../../docs/core_catalog/bindings/net.lm2#L24686):**
 
   ```lm2
   net\lwip\ip6_reass(input_p)
@@ -392,9 +392,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9cff27c3aeb9afe2).
 
-- [`net\ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20776)
+- [`net\ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L23832)
 
-  **Форма вызова [`ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20776):**
+  **Форма вызова [`ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L23832):**
 
   ```lm2
   net\lwip\ip6_reass_tmr()
@@ -406,9 +406,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3fe6644bf6f03c60).
 
-- [`net\ip_input`](../../docs/core_catalog/bindings/net.lm2#L18745)
+- [`net\ip_input`](../../docs/core_catalog/bindings/net.lm2#L22171)
 
-  **Форма вызова [`ip_input`](../../docs/core_catalog/bindings/net.lm2#L18745):**
+  **Форма вызова [`ip_input`](../../docs/core_catalog/bindings/net.lm2#L22171):**
 
   ```lm2
   net\lwip\ip_input(input_p input_inp)
@@ -420,9 +420,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_45f60131d2b8f63d).
 
-- [`net\ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L20781)
+- [`net\ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L23837)
 
-  **Форма вызова [`ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L20781):**
+  **Форма вызова [`ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L23837):**
 
   ```lm2
   net\lwip\ip_reass_init()
@@ -434,11 +434,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e72cdd4c95e04778).
 
-- [`net\ip_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20787)
+- [`net\ip_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L23843)
 
   Соберите базовую function таймера для NO_SYS == 0  и 1 (!).
 
-  **Форма вызова [`ip_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20787):**
+  **Форма вызова [`ip_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L23843):**
 
   ```lm2
   net\lwip\ip_reass_tmr()
@@ -450,9 +450,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_08cd8ecac67f1ac8).
 
-- [`net\raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16347)
+- [`net\raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25652)
 
-  **Форма вызова [`raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16347):**
+  **Форма вызова [`raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25652):**
 
   ```lm2
   net\lwip\raw_new_ip_type(input_type input_proto)
@@ -464,11 +464,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c8802426da16a2ec).
 
-- [`net\tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16358)
+- [`net\tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25663)
 
   **Результат:** новый tcp_pcb, который изначально находится в состоянии CLOSED
 
-  **Форма вызова [`tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16358):**
+  **Форма вызова [`tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25663):**
 
   ```lm2
   net\lwip\tcp_new_ip_type(input_type)
@@ -480,11 +480,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9536ed613bcc31d2).
 
-- [`net\udp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16369)
+- [`net\udp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25674)
 
   **Результат:** UDP PCB , который был создан. NULL, если не удалось выделить structure данных PCB.
 
-  **Форма вызова [`udp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16369):**
+  **Форма вызова [`udp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L25674):**
 
   ```lm2
   net\lwip\udp_new_ip_type(input_type)
@@ -509,9 +509,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 | `l`, `layer`, `type`, `flags`, `apiflags`, `mtu` | L/layer резервирует место под заголовки протокола; type/flags выбирает хранение пакета. Apiflags задаёт режим netconn recv; mtu — допустимый размер IP-пакета для ICMPv6 Too Big. |
 | `chksum` | Fill_chksum обновляет переданную контрольную сумму одновременно с копированием. |
 
-- [`net\cn_client_free_packet`](../../docs/core_catalog/bindings/net.lm2#L2995)
+- [`net\cn_client_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3885)
 
-  **Форма вызова [`cn_client_free_packet`](../../docs/core_catalog/bindings/net.lm2#L2995):**
+  **Форма вызова [`cn_client_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3885):**
 
   ```lm2
   net\cute_net\cn_client_free_packet(input_client input_packet)
@@ -523,9 +523,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_86b66e8032b77b4d).
 
-- [`net\cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3229)
+- [`net\cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L4179)
 
-  **Форма вызова [`cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3229):**
+  **Форма вызова [`cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L4179):**
 
   ```lm2
   net\cute_net\cn_client_get_packet_loss_estimate(input_client)
@@ -537,11 +537,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_35b2ed3e009c996c).
 
-- [`net\cn_client_pop_packet`](../../docs/core_catalog/bindings/net.lm2#L3013)
+- [`net\cn_client_pop_packet`](../../docs/core_catalog/bindings/net.lm2#L3903)
 
   Возвращает packet с сервера, если он доступен. Вы должны освободить этот packet, когда закончите, позвонив по `cn_client_free_packet`.
 
-  **Форма вызова [`cn_client_pop_packet`](../../docs/core_catalog/bindings/net.lm2#L3013):**
+  **Форма вызова [`cn_client_pop_packet`](../../docs/core_catalog/bindings/net.lm2#L3903):**
 
   ```lm2
   net\cute_net\cn_client_pop_packet(input_client input_packet input_size input_was_sent_reliably)
@@ -553,9 +553,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_15e1535b21b03be7).
 
-- [`net\cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3178)
+- [`net\cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L4068)
 
-  **Форма вызова [`cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3178):**
+  **Форма вызова [`cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L4068):**
 
   ```lm2
   net\cute_net\cn_server_free_packet(input_server input_client_index input_data)
@@ -567,9 +567,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_a3b96de2a6b48baf).
 
-- [`net\cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3146)
+- [`net\cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L4025)
 
-  **Форма вызова [`cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3146):**
+  **Форма вызова [`cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L4025):**
 
   ```lm2
   net\cute_net\cn_server_get_packet_loss_estimate(input_server input_client_index)
@@ -581,13 +581,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_bd9073eaade9ba85).
 
-- [`net\enet_packet_create`](../../docs/core_catalog/bindings/net.lm2#L6757)
+- [`net\enet_packet_create`](../../docs/core_catalog/bindings/net.lm2#L8746)
 
   Создает packet, который может быть отправлен партнеру.
 
   **Результат:** packet в случае успеха, NULL в случае неудачи
 
-  **Форма вызова [`enet_packet_create`](../../docs/core_catalog/bindings/net.lm2#L6757):**
+  **Форма вызова [`enet_packet_create`](../../docs/core_catalog/bindings/net.lm2#L8746):**
 
   ```lm2
   net\enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
@@ -599,11 +599,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_fb15a872bee1a47c).
 
-- [`net\enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L7258)
+- [`net\enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L9308)
 
   Уничтожает packet и освобождает его данные.
 
-  **Форма вызова [`enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L7258):**
+  **Форма вызова [`enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L9308):**
 
   ```lm2
   net\enet\enet_packet_destroy(input_arg1)
@@ -615,13 +615,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_bc4f91bd7cb1a65d).
 
-- [`net\enet_packet_resize`](../../docs/core_catalog/bindings/net.lm2#L6937)
+- [`net\enet_packet_resize`](../../docs/core_catalog/bindings/net.lm2#L8888)
 
   Пытается изменить размер данных в packet до длины, указанной в parameter dataLength.
 
   **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-  **Форма вызова [`enet_packet_resize`](../../docs/core_catalog/bindings/net.lm2#L6937):**
+  **Форма вызова [`enet_packet_resize`](../../docs/core_catalog/bindings/net.lm2#L8888):**
 
   ```lm2
   net\enet\enet_packet_resize(input_arg1 input_arg2)
@@ -633,11 +633,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_f5b2ccadcaf39144).
 
-- [`net\icmp6_packet_too_big`](../../docs/core_catalog/bindings/net.lm2#L18935)
+- [`net\icmp6_packet_too_big`](../../docs/core_catalog/bindings/net.lm2#L22446)
 
   Отправьте packet icmpv6 «слишком большой».
 
-  **Форма вызова [`icmp6_packet_too_big`](../../docs/core_catalog/bindings/net.lm2#L18935):**
+  **Форма вызова [`icmp6_packet_too_big`](../../docs/core_catalog/bindings/net.lm2#L22446):**
 
   ```lm2
   net\lwip\icmp6_packet_too_big(input_p input_mtu)
@@ -649,9 +649,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6acc2670d11c5589).
 
-- [`net\netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L17555)
+- [`net\netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L20984)
 
-  **Форма вызова [`netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L17555):**
+  **Форма вызова [`netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L20984):**
 
   ```lm2
   net\lwip\netconn_recv_tcp_pbuf(input_conn input_new_buf)
@@ -663,9 +663,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4f6ff7b02de6fbe5).
 
-- [`net\netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17444)
+- [`net\netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20998)
 
-  **Форма вызова [`netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17444):**
+  **Форма вызова [`netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20998):**
 
   ```lm2
   net\lwip\netconn_recv_tcp_pbuf_flags(input_conn input_new_buf input_apiflags)
@@ -677,13 +677,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_45187cd402e08852).
 
-- [`net\pbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L19780)
+- [`net\pbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L20062)
 
   Инициализирует модуль pbuf. На данный момент этот вызов пуст, но может стать пустым в будущем.
 
   **Результат:** выделенный pbuf. Если выделено несколько pbuf, это первый pbuf в цепочке pbuf.
 
-  **Форма вызова [`pbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L19780):**
+  **Форма вызова [`pbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L20062):**
 
   ```lm2
   net\lwip\pbuf_alloc(input_l input_length input_type)
@@ -695,11 +695,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d27c9a6134b27af4).
 
-- [`net\pbuf_alloc_reference`](../../docs/core_catalog/bindings/net.lm2#L20428)
+- [`net\pbuf_alloc_reference`](../../docs/core_catalog/bindings/net.lm2#L20153)
 
   **Результат:** выделенный pbuf.
 
-  **Форма вызова [`pbuf_alloc_reference`](../../docs/core_catalog/bindings/net.lm2#L20428):**
+  **Форма вызова [`pbuf_alloc_reference`](../../docs/core_catalog/bindings/net.lm2#L20153):**
 
   ```lm2
   net\lwip\pbuf_alloc_reference(input_payload input_length input_type)
@@ -711,9 +711,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f608665e3e9667c2).
 
-- [`net\pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L19804)
+- [`net\pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L20086)
 
-  **Форма вызова [`pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L19804):**
+  **Форма вызова [`pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L20086):**
 
   ```lm2
   net\lwip\pbuf_alloced_custom(input_l input_length input_type input_p input_payload_mem input_payload_mem_len)
@@ -725,9 +725,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_57e08556a47fae8e).
 
-- [`net\pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L15958)
+- [`net\pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L24662)
 
-  **Форма вызова [`pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L15958):**
+  **Форма вызова [`pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L24662):**
 
   ```lm2
   net\lwip\pbuf_cat(input_head input_tail)
@@ -739,9 +739,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9a0600b62305ce72).
 
-- [`net\pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15964)
+- [`net\pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L24668)
 
-  **Форма вызова [`pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15964):**
+  **Форма вызова [`pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L24668):**
 
   ```lm2
   net\lwip\pbuf_chain(input_head input_tail)
@@ -753,13 +753,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c6538354f7bb674f).
 
-- [`net\pbuf_clen`](../../docs/core_catalog/bindings/net.lm2#L15517)
+- [`net\pbuf_clen`](../../docs/core_catalog/bindings/net.lm2#L24212)
 
   Подсчитать количество pbuf в цепочке
 
   **Результат:** количество pbuf в цепочке
 
-  **Форма вызова [`pbuf_clen`](../../docs/core_catalog/bindings/net.lm2#L15517):**
+  **Форма вызова [`pbuf_clen`](../../docs/core_catalog/bindings/net.lm2#L24212):**
 
   ```lm2
   net\lwip\pbuf_clen(input_p)
@@ -771,11 +771,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5e9b6def63c2017b).
 
-- [`net\pbuf_clone`](../../docs/core_catalog/bindings/net.lm2#L19756)
+- [`net\pbuf_clone`](../../docs/core_catalog/bindings/net.lm2#L20038)
 
   **Результат:** новый pbuf или NULL, если выделение не удалось
 
-  **Форма вызова [`pbuf_clone`](../../docs/core_catalog/bindings/net.lm2#L19756):**
+  **Форма вызова [`pbuf_clone`](../../docs/core_catalog/bindings/net.lm2#L20038):**
 
   ```lm2
   net\lwip\pbuf_clone(input_l input_type input_p)
@@ -787,11 +787,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f5eb6af44d0edd77).
 
-- [`net\pbuf_coalesce`](../../docs/core_catalog/bindings/net.lm2#L18821)
+- [`net\pbuf_coalesce`](../../docs/core_catalog/bindings/net.lm2#L21860)
 
   **Результат:** новый одиночный pbuf (p->следующий — NULL) или старый pbuf, если выделение не удалось
 
-  **Форма вызова [`pbuf_coalesce`](../../docs/core_catalog/bindings/net.lm2#L18821):**
+  **Форма вызова [`pbuf_coalesce`](../../docs/core_catalog/bindings/net.lm2#L21860):**
 
   ```lm2
   net\lwip\pbuf_coalesce(input_p input_layer)
@@ -803,12 +803,12 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2a5185e81d1af10d).
 
-- [`net\pbuf_copy`](../../docs/core_catalog/bindings/net.lm2#L18437)
+- [`net\pbuf_copy`](../../docs/core_catalog/bindings/net.lm2#L22104)
 
   **Результат:** ERR_OK, если pbuf был скопирован. ERR_ARG, если один из pbufs — NULL или p_to недостаточно велик, чтобы вместить p_from
   ERR_VAL , если какой-либо из pbufs является частью queue.
 
-  **Форма вызова [`pbuf_copy`](../../docs/core_catalog/bindings/net.lm2#L18437):**
+  **Форма вызова [`pbuf_copy`](../../docs/core_catalog/bindings/net.lm2#L22104):**
 
   ```lm2
   net\lwip\pbuf_copy(input_p_to input_p_from)
@@ -820,11 +820,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5a8e5eaaa2b90886).
 
-- [`net\pbuf_copy_partial`](../../docs/core_catalog/bindings/net.lm2#L16926)
+- [`net\pbuf_copy_partial`](../../docs/core_catalog/bindings/net.lm2#L20376)
 
   **Результат:** количество скопированных byte или 0 в случае сбоя
 
-  **Форма вызова [`pbuf_copy_partial`](../../docs/core_catalog/bindings/net.lm2#L16926):**
+  **Форма вызова [`pbuf_copy_partial`](../../docs/core_catalog/bindings/net.lm2#L20376):**
 
   ```lm2
   net\lwip\pbuf_copy_partial(input_p input_dataptr input_len input_offset)
@@ -836,11 +836,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fc3d521819fc1b48).
 
-- [`net\pbuf_copy_partial_pbuf`](../../docs/core_catalog/bindings/net.lm2#L18305)
+- [`net\pbuf_copy_partial_pbuf`](../../docs/core_catalog/bindings/net.lm2#L22122)
 
   **Результат:** ERR_OK, если были скопированы byte copy_len. ERR_ARG, если один из pbufs — NULL или p_from короче, чем copy_len, или p_to недостаточно велик, чтобы хранить copy_len по offset. ERR_VAL, если какой-либо из pbufs является частью queue.
 
-  **Форма вызова [`pbuf_copy_partial_pbuf`](../../docs/core_catalog/bindings/net.lm2#L18305):**
+  **Форма вызова [`pbuf_copy_partial_pbuf`](../../docs/core_catalog/bindings/net.lm2#L22122):**
 
   ```lm2
   net\lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_offset)
@@ -852,13 +852,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_853cd65c1eacffcb).
 
-- [`net\pbuf_dechain`](../../docs/core_catalog/bindings/net.lm2#L15999)
+- [`net\pbuf_dechain`](../../docs/core_catalog/bindings/net.lm2#L24693)
 
   Отключает первый pbuf от последующих pbuf в цепочке.
 
   **Результат:** остаток цепочки pbuf или NULL, если он был освобожден.
 
-  **Форма вызова [`pbuf_dechain`](../../docs/core_catalog/bindings/net.lm2#L15999):**
+  **Форма вызова [`pbuf_dechain`](../../docs/core_catalog/bindings/net.lm2#L24693):**
 
   ```lm2
   net\lwip\pbuf_dechain(input_p)
@@ -870,13 +870,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_38cb854d2ed0a991).
 
-- [`net\pbuf_fill_chksum`](../../docs/core_catalog/bindings/net.lm2#L18894)
+- [`net\pbuf_fill_chksum`](../../docs/core_catalog/bindings/net.lm2#L22405)
 
   Копирует данные в один pbuf (*не* в queue pbuf!) и обновляет контрольную сумму во время копирования.
 
   **Результат:** ERR_OK в случае успеха, еще одна ошибка, если данные не помещаются в (первый) pbuf (queue pbuf нет!)
 
-  **Форма вызова [`pbuf_fill_chksum`](../../docs/core_catalog/bindings/net.lm2#L18894):**
+  **Форма вызова [`pbuf_fill_chksum`](../../docs/core_catalog/bindings/net.lm2#L22405):**
 
   ```lm2
   net\lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len input_chksum)
@@ -888,13 +888,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_175eba5d46b20ad3).
 
-- [`net\pbuf_free`](../../docs/core_catalog/bindings/net.lm2#L16021)
+- [`net\pbuf_free`](../../docs/core_catalog/bindings/net.lm2#L24725)
 
   примеры:
 
   **Результат:** количество pbuf, которые были освобождены от головы цепочки.
 
-  **Форма вызова [`pbuf_free`](../../docs/core_catalog/bindings/net.lm2#L16021):**
+  **Форма вызова [`pbuf_free`](../../docs/core_catalog/bindings/net.lm2#L24725):**
 
   ```lm2
   net\lwip\pbuf_free(input_p)
@@ -906,11 +906,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_79485116dcb034a4).
 
-- [`net\pbuf_free_callback`](../../docs/core_catalog/bindings/net.lm2#L15974)
+- [`net\pbuf_free_callback`](../../docs/core_catalog/bindings/net.lm2#L24703)
 
   освободить pbufs или memory heap из другого context без блокировки
 
-  **Форма вызова [`pbuf_free_callback`](../../docs/core_catalog/bindings/net.lm2#L15974):**
+  **Форма вызова [`pbuf_free_callback`](../../docs/core_catalog/bindings/net.lm2#L24703):**
 
   ```lm2
   net\lwip\pbuf_free_callback(input_p)
@@ -922,11 +922,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4b79651837d41363).
 
-- [`net\pbuf_free_ooseq`](../../docs/core_catalog/bindings/net.lm2#L20862)
+- [`net\pbuf_free_ooseq`](../../docs/core_catalog/bindings/net.lm2#L23918)
 
   Попытайтесь освободить часть memory из находящихся в очереди сегментов TCP, находящихся в очереди, если у нас закончились pbufs пула. Лучше отдать приоритет новым packet, если они заканчиваются.
 
-  **Форма вызова [`pbuf_free_ooseq`](../../docs/core_catalog/bindings/net.lm2#L20862):**
+  **Форма вызова [`pbuf_free_ooseq`](../../docs/core_catalog/bindings/net.lm2#L23918):**
 
   ```lm2
   net\lwip\pbuf_free_ooseq()
@@ -938,11 +938,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_74e0b0da2544998e).
 
-- [`net\pbuf_get_at`](../../docs/core_catalog/bindings/net.lm2#L16874)
+- [`net\pbuf_get_at`](../../docs/core_catalog/bindings/net.lm2#L20401)
 
   **Результат:** byte по offset в p OR ZERO IF 'offset' >= p->tot_len
 
-  **Форма вызова [`pbuf_get_at`](../../docs/core_catalog/bindings/net.lm2#L16874):**
+  **Форма вызова [`pbuf_get_at`](../../docs/core_catalog/bindings/net.lm2#L20401):**
 
   ```lm2
   net\lwip\pbuf_get_at(input_p input_offset)
@@ -954,13 +954,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f63d56856f0c5228).
 
-- [`net\pbuf_get_contiguous`](../../docs/core_catalog/bindings/net.lm2#L16908)
+- [`net\pbuf_get_contiguous`](../../docs/core_catalog/bindings/net.lm2#L20358)
 
   **Результат:** - pointer на payload pbuf, если она уже непрерывна (копия не требуется)
   — pointer на 'buffer', если данные не были смежными и их нужно было скопировать
   - NULL при ошибке
 
-  **Форма вызова [`pbuf_get_contiguous`](../../docs/core_catalog/bindings/net.lm2#L16908):**
+  **Форма вызова [`pbuf_get_contiguous`](../../docs/core_catalog/bindings/net.lm2#L20358):**
 
   ```lm2
   net\lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_offset)
@@ -972,11 +972,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7e6686b96054e8a3).
 
-- [`net\pbuf_memcmp`](../../docs/core_catalog/bindings/net.lm2#L16861)
+- [`net\pbuf_memcmp`](../../docs/core_catalog/bindings/net.lm2#L20418)
 
   **Результат:** ноль, если равно, и ненулевое в противном случае (0xffff, если p слишком короткое, diffoffset+1 в противном случае)
 
-  **Форма вызова [`pbuf_memcmp`](../../docs/core_catalog/bindings/net.lm2#L16861):**
+  **Форма вызова [`pbuf_memcmp`](../../docs/core_catalog/bindings/net.lm2#L20418):**
 
   ```lm2
   net\lwip\pbuf_memcmp(input_p input_offset input_s2 input_n)
@@ -988,11 +988,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1b399559c72437f7).
 
-- [`net\pbuf_memfind`](../../docs/core_catalog/bindings/net.lm2#L16844)
+- [`net\pbuf_memfind`](../../docs/core_catalog/bindings/net.lm2#L20336)
 
   **Результат:** 0xFFFF, если substr не найден в p или index, где он был найден
 
-  **Форма вызова [`pbuf_memfind`](../../docs/core_catalog/bindings/net.lm2#L16844):**
+  **Форма вызова [`pbuf_memfind`](../../docs/core_catalog/bindings/net.lm2#L20336):**
 
   ```lm2
   net\lwip\pbuf_memfind(input_p input_mem input_mem_len input_start_offset)
@@ -1004,9 +1004,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_8966f2ef2ab887fb).
 
-- [`net\pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L18907)
+- [`net\pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L22433)
 
-  **Форма вызова [`pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L18907):**
+  **Форма вызова [`pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L22433):**
 
   ```lm2
   net\lwip\pbuf_put_at(input_p input_offset input_data)
@@ -1018,9 +1018,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_25cc017e790a1539).
 
-- [`net\pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L18860)
+- [`net\pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L22371)
 
-  **Форма вызова [`pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L18860):**
+  **Форма вызова [`pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L22371):**
 
   ```lm2
   net\lwip\pbuf_realloc(input_p input_size)
@@ -1032,9 +1032,9 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_302077756eac27ea).
 
-- [`net\pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L16041)
+- [`net\pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L24745)
 
-  **Форма вызова [`pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L16041):**
+  **Форма вызова [`pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L24745):**
 
   ```lm2
   net\lwip\pbuf_ref(input_p)
@@ -1046,11 +1046,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_478c20fa9a67a479).
 
-- [`net\pbuf_skip`](../../docs/core_catalog/bindings/net.lm2#L18922)
+- [`net\pbuf_skip`](../../docs/core_catalog/bindings/net.lm2#L22420)
 
   **Результат:** pbuf в queue со offset или NULL, если offset слишком велико
 
-  **Форма вызова [`pbuf_skip`](../../docs/core_catalog/bindings/net.lm2#L18922):**
+  **Форма вызова [`pbuf_skip`](../../docs/core_catalog/bindings/net.lm2#L22420):**
 
   ```lm2
   net\lwip\pbuf_skip(input_in input_in_offset input_out_offset)
@@ -1062,11 +1062,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_79a5301de8ad5e33).
 
-- [`net\pbuf_split_64k`](../../docs/core_catalog/bindings/net.lm2#L18651)
+- [`net\pbuf_split_64k`](../../docs/core_catalog/bindings/net.lm2#L22137)
 
   Этот method изменяет «цепочку pbuf», так что ее общая длина становится меньше 64 КБ. Оставшаяся часть исходной цепочки pbuf хранится в *rest. Эта function никогда не создает новые pbufs, а разбивает существующую цепочку на две части. tot_len модифицированной queue packet, скорее всего, будет меньше 64 КБ. «queue packet» не поддерживаются этой function.
 
-  **Форма вызова [`pbuf_split_64k`](../../docs/core_catalog/bindings/net.lm2#L18651):**
+  **Форма вызова [`pbuf_split_64k`](../../docs/core_catalog/bindings/net.lm2#L22137):**
 
   ```lm2
   net\lwip\pbuf_split_64k(input_p input_rest)
@@ -1078,13 +1078,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6b24b62f7330f10c).
 
-- [`net\pbuf_strstr`](../../docs/core_catalog/bindings/net.lm2#L16826)
+- [`net\pbuf_strstr`](../../docs/core_catalog/bindings/net.lm2#L20318)
 
   Найдите вхождение substr длиной substr_len в pbuf p, начните со offset start_offset. Внимание: в отличие от strstr(), здесь не заканчивается первый \0 в string pbuf/source!
 
   **Результат:** 0xFFFF, если substr не найден в p или index, где он был найден
 
-  **Форма вызова [`pbuf_strstr`](../../docs/core_catalog/bindings/net.lm2#L16826):**
+  **Форма вызова [`pbuf_strstr`](../../docs/core_catalog/bindings/net.lm2#L20318):**
 
   ```lm2
   net\lwip\pbuf_strstr(input_p input_substr)
@@ -1096,11 +1096,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7f93c6095a920279).
 
-- [`net\pbuf_take`](../../docs/core_catalog/bindings/net.lm2#L18606)
+- [`net\pbuf_take`](../../docs/core_catalog/bindings/net.lm2#L21745)
 
   **Результат:** ERR_OK в случае успеха, ERR_MEM, если pbuf недостаточно велик.
 
-  **Форма вызова [`pbuf_take`](../../docs/core_catalog/bindings/net.lm2#L18606):**
+  **Форма вызова [`pbuf_take`](../../docs/core_catalog/bindings/net.lm2#L21745):**
 
   ```lm2
   net\lwip\pbuf_take(input_buf input_dataptr input_len)
@@ -1112,11 +1112,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_050ea0600c0429ae).
 
-- [`net\pbuf_take_at`](../../docs/core_catalog/bindings/net.lm2#L18711)
+- [`net\pbuf_take_at`](../../docs/core_catalog/bindings/net.lm2#L21762)
 
   **Результат:** ERR_OK в случае успеха, ERR_MEM, если pbuf недостаточно велик.
 
-  **Форма вызова [`pbuf_take_at`](../../docs/core_catalog/bindings/net.lm2#L18711):**
+  **Форма вызова [`pbuf_take_at`](../../docs/core_catalog/bindings/net.lm2#L21762):**
 
   ```lm2
   net\lwip\pbuf_take_at(input_buf input_dataptr input_len input_offset)
@@ -1128,11 +1128,11 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a1c04e49e5046863).
 
-- [`net\pbuf_try_get_at`](../../docs/core_catalog/bindings/net.lm2#L16886)
+- [`net\pbuf_try_get_at`](../../docs/core_catalog/bindings/net.lm2#L20389)
 
   **Результат:** byte со offset в p [0..0xFF] OR отрицательный, если 'offset' >= p->tot_len
 
-  **Форма вызова [`pbuf_try_get_at`](../../docs/core_catalog/bindings/net.lm2#L16886):**
+  **Форма вызова [`pbuf_try_get_at`](../../docs/core_catalog/bindings/net.lm2#L20389):**
 
   ```lm2
   net\lwip\pbuf_try_get_at(input_p input_offset)
@@ -1153,11 +1153,11 @@ ICMP обрабатывает служебные ответы и сообщен�
 | `p`, `inp`, `c`, `t`, `pointer` | P содержит исходный пакет; inp — интерфейс приёма. C/t выбирает причину ICMP-ответа. Pointer указывает ошибочное поле внутри пакета для Parameter Problem. |
 | `str1`, `str2`, `len` | Stricmp сравнивает две строки без учёта регистра; strnicmp ограничивает сравнение первыми len символами. |
 
-- [`net\icmp6_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L18464)
+- [`net\icmp6_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L21775)
 
   Отправьте packet icmpv6 «пункт назначения недоступен».
 
-  **Форма вызова [`icmp6_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L18464):**
+  **Форма вызова [`icmp6_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L21775):**
 
   ```lm2
   net\lwip\icmp6_dest_unreach(input_p input_c)
@@ -1169,11 +1169,11 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e0f7e133891d07de).
 
-- [`net\icmp6_input`](../../docs/core_catalog/bindings/net.lm2#L18768)
+- [`net\icmp6_input`](../../docs/core_catalog/bindings/net.lm2#L22194)
 
   Обработать входное сообщение ICMPv6. Вызывается ip6_input.
 
-  **Форма вызова [`icmp6_input`](../../docs/core_catalog/bindings/net.lm2#L18768):**
+  **Форма вызова [`icmp6_input`](../../docs/core_catalog/bindings/net.lm2#L22194):**
 
   ```lm2
   net\lwip\icmp6_input(input_p input_inp)
@@ -1185,11 +1185,11 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1dbae10803df6da4).
 
-- [`net\icmp6_param_problem`](../../docs/core_catalog/bindings/net.lm2#L18492)
+- [`net\icmp6_param_problem`](../../docs/core_catalog/bindings/net.lm2#L21790)
 
   Отправьте packet icmpv6 «проблема с parameter».
 
-  **Форма вызова [`icmp6_param_problem`](../../docs/core_catalog/bindings/net.lm2#L18492):**
+  **Форма вызова [`icmp6_param_problem`](../../docs/core_catalog/bindings/net.lm2#L21790):**
 
   ```lm2
   net\lwip\icmp6_param_problem(input_p input_c input_pointer)
@@ -1201,11 +1201,11 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_96278acbbd4cf6d3).
 
-- [`net\icmp6_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L18477)
+- [`net\icmp6_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L21803)
 
   Отправьте packet icmpv6 «время превышено».
 
-  **Форма вызова [`icmp6_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L18477):**
+  **Форма вызова [`icmp6_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L21803):**
 
   ```lm2
   net\lwip\icmp6_time_exceeded(input_p input_c)
@@ -1217,11 +1217,11 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4cae3309a27a2b12).
 
-- [`net\icmp_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L18506)
+- [`net\icmp_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L21834)
 
   Отправьте packet icmp «пункт назначения недоступен», вызываемый из ip_input(), если протокол транспортного уровня неизвестен, и из udp_input(), если локальный порт не привязан.
 
-  **Форма вызова [`icmp_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L18506):**
+  **Форма вызова [`icmp_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L21834):**
 
   ```lm2
   net\lwip\icmp_dest_unreach(input_p input_t)
@@ -1233,11 +1233,11 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_69f73d57ce8bb236).
 
-- [`net\icmp_input`](../../docs/core_catalog/bindings/net.lm2#L18775)
+- [`net\icmp_input`](../../docs/core_catalog/bindings/net.lm2#L22201)
 
   Обрабатывает входные packet ICMP, вызываемые из ip_input().
 
-  **Форма вызова [`icmp_input`](../../docs/core_catalog/bindings/net.lm2#L18775):**
+  **Форма вызова [`icmp_input`](../../docs/core_catalog/bindings/net.lm2#L22201):**
 
   ```lm2
   net\lwip\icmp_input(input_p input_inp)
@@ -1249,11 +1249,11 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c30869c7733ea0ba).
 
-- [`net\icmp_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L18619)
+- [`net\icmp_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L21847)
 
   Отправьте packet «превышено время», вызываемый из ip_forward(), если TTL равен 0.
 
-  **Форма вызова [`icmp_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L18619):**
+  **Форма вызова [`icmp_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L21847):**
 
   ```lm2
   net\lwip\icmp_time_exceeded(input_p input_t)
@@ -1265,11 +1265,11 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_266640a1ab188ae2).
 
-- [`net\lwip_stricmp`](../../docs/core_catalog/bindings/net.lm2#L15331)
+- [`net\lwip_stricmp`](../../docs/core_catalog/bindings/net.lm2#L18941)
 
   Это может быть #определено для stricmp() или strcasecmp() в зависимости от вашей платформы.
 
-  **Форма вызова [`lwip_stricmp`](../../docs/core_catalog/bindings/net.lm2#L15331):**
+  **Форма вызова [`lwip_stricmp`](../../docs/core_catalog/bindings/net.lm2#L18941):**
 
   ```lm2
   net\lwip\lwip_stricmp(input_str1 input_str2)
@@ -1281,11 +1281,11 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_94ca03ca4947524c).
 
-- [`net\lwip_strnicmp`](../../docs/core_catalog/bindings/net.lm2#L16507)
+- [`net\lwip_strnicmp`](../../docs/core_catalog/bindings/net.lm2#L19436)
 
   Это может быть #определено для strnicmp() или strncasecmp() в зависимости от вашей платформы.
 
-  **Форма вызова [`lwip_strnicmp`](../../docs/core_catalog/bindings/net.lm2#L16507):**
+  **Форма вызова [`lwip_strnicmp`](../../docs/core_catalog/bindings/net.lm2#L19436):**
 
   ```lm2
   net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)

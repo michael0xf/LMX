@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_callout_enumerate_block_16_void_4616dcf806` | — |
+| `arg1` | `@const_pcre2_code_16` | — |
+| `arg2` | `pcre2_callout_enumerate_16_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_callout_enumerate_16 ( const pcre2_code_16 * , int ( * ) ( pcre2_callout_enumerate_block_16 * , void * ) , void * )
@@ -23,7 +25,7 @@ extern int pcre2_callout_enumerate_16 ( const pcre2_code_16 * , int ( * ) ( pcre
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_callout_enumerate_16`](../text.lm2#L3903):**
+**Call shape [`pcre2_callout_enumerate_16`](../text.lm2#L4541):**
 
 ```lm2
 text\regex\pcre2\pcre2_callout_enumerate_16(input_arg1 input_arg2 input_arg3)
@@ -43,9 +45,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_callout_enumerate_block_32_void_c99c2a1693` | — |
+| `arg1` | `@const_pcre2_code_32` | — |
+| `arg2` | `pcre2_callout_enumerate_32_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_callout_enumerate_32 ( const pcre2_code_32 * , int ( * ) ( pcre2_callout_enumerate_block_32 * , void * ) , void * )
@@ -53,7 +57,7 @@ extern int pcre2_callout_enumerate_32 ( const pcre2_code_32 * , int ( * ) ( pcre
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_callout_enumerate_32`](../text.lm2#L4122):**
+**Call shape [`pcre2_callout_enumerate_32`](../text.lm2#L4698):**
 
 ```lm2
 text\regex\pcre2\pcre2_callout_enumerate_32(input_arg1 input_arg2 input_arg3)
@@ -73,9 +77,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_callout_enumerate_block_8_void_5d3daea6e9` | — |
+| `arg1` | `@const_pcre2_code_8` | — |
+| `arg2` | `pcre2_callout_enumerate_8_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_callout_enumerate_8 ( const pcre2_code_8 * , int ( * ) ( pcre2_callout_enumerate_block_8 * , void * ) , void * )
@@ -83,7 +89,7 @@ extern int pcre2_callout_enumerate_8 ( const pcre2_code_8 * , int ( * ) ( pcre2_
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_callout_enumerate_8`](../text.lm2#L4283):**
+**Call shape [`pcre2_callout_enumerate_8`](../text.lm2#L4855):**
 
 ```lm2
 text\regex\pcre2\pcre2_callout_enumerate_8(input_arg1 input_arg2 input_arg3)
@@ -103,7 +109,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
+| `arg1` | `@const_pcre2_code_16` | — |
+
+**LMX result type:** `@pcre2_code_16`.
 
 ```c
 extern pcre2_code_16 * pcre2_code_copy_16 ( const pcre2_code_16 * )
@@ -111,7 +119,7 @@ extern pcre2_code_16 * pcre2_code_copy_16 ( const pcre2_code_16 * )
 
 **Native result:** `pcre2_code_16 *`.
 
-**Call shape [`pcre2_code_copy_16`](../text.lm2#L3639):**
+**Call shape [`pcre2_code_copy_16`](../text.lm2#L6763):**
 
 ```lm2
 text\regex\pcre2\pcre2_code_copy_16(input_arg1)
@@ -131,7 +139,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
+| `arg1` | `@const_pcre2_code_32` | — |
+
+**LMX result type:** `@pcre2_code_32`.
 
 ```c
 extern pcre2_code_32 * pcre2_code_copy_32 ( const pcre2_code_32 * )
@@ -139,7 +149,7 @@ extern pcre2_code_32 * pcre2_code_copy_32 ( const pcre2_code_32 * )
 
 **Native result:** `pcre2_code_32 *`.
 
-**Call shape [`pcre2_code_copy_32`](../text.lm2#L3654):**
+**Call shape [`pcre2_code_copy_32`](../text.lm2#L6778):**
 
 ```lm2
 text\regex\pcre2\pcre2_code_copy_32(input_arg1)
@@ -159,7 +169,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
+| `arg1` | `@const_pcre2_code_8` | — |
+
+**LMX result type:** `@pcre2_code_8`.
 
 ```c
 extern pcre2_code_8 * pcre2_code_copy_8 ( const pcre2_code_8 * )
@@ -167,7 +179,7 @@ extern pcre2_code_8 * pcre2_code_copy_8 ( const pcre2_code_8 * )
 
 **Native result:** `pcre2_code_8 *`.
 
-**Call shape [`pcre2_code_copy_8`](../text.lm2#L3669):**
+**Call shape [`pcre2_code_copy_8`](../text.lm2#L6793):**
 
 ```lm2
 text\regex\pcre2\pcre2_code_copy_8(input_arg1)
@@ -187,7 +199,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
+| `arg1` | `@const_pcre2_code_16` | — |
+
+**LMX result type:** `@pcre2_code_16`.
 
 ```c
 extern pcre2_code_16 * pcre2_code_copy_with_tables_16 ( const pcre2_code_16 * )
@@ -195,7 +209,7 @@ extern pcre2_code_16 * pcre2_code_copy_with_tables_16 ( const pcre2_code_16 * )
 
 **Native result:** `pcre2_code_16 *`.
 
-**Call shape [`pcre2_code_copy_with_tables_16`](../text.lm2#L3644):**
+**Call shape [`pcre2_code_copy_with_tables_16`](../text.lm2#L6768):**
 
 ```lm2
 text\regex\pcre2\pcre2_code_copy_with_tables_16(input_arg1)
@@ -215,7 +229,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
+| `arg1` | `@const_pcre2_code_32` | — |
+
+**LMX result type:** `@pcre2_code_32`.
 
 ```c
 extern pcre2_code_32 * pcre2_code_copy_with_tables_32 ( const pcre2_code_32 * )
@@ -223,7 +239,7 @@ extern pcre2_code_32 * pcre2_code_copy_with_tables_32 ( const pcre2_code_32 * )
 
 **Native result:** `pcre2_code_32 *`.
 
-**Call shape [`pcre2_code_copy_with_tables_32`](../text.lm2#L3659):**
+**Call shape [`pcre2_code_copy_with_tables_32`](../text.lm2#L6783):**
 
 ```lm2
 text\regex\pcre2\pcre2_code_copy_with_tables_32(input_arg1)
@@ -243,7 +259,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
+| `arg1` | `@const_pcre2_code_8` | — |
+
+**LMX result type:** `@pcre2_code_8`.
 
 ```c
 extern pcre2_code_8 * pcre2_code_copy_with_tables_8 ( const pcre2_code_8 * )
@@ -251,7 +269,7 @@ extern pcre2_code_8 * pcre2_code_copy_with_tables_8 ( const pcre2_code_8 * )
 
 **Native result:** `pcre2_code_8 *`.
 
-**Call shape [`pcre2_code_copy_with_tables_8`](../text.lm2#L3674):**
+**Call shape [`pcre2_code_copy_with_tables_8`](../text.lm2#L6798):**
 
 ```lm2
 text\regex\pcre2\pcre2_code_copy_with_tables_8(input_arg1)
@@ -271,7 +289,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_code_16` | — |
+| `arg1` | `@pcre2_code_16` | — |
 
 ```c
 extern void pcre2_code_free_16 ( pcre2_code_16 * )
@@ -279,7 +297,7 @@ extern void pcre2_code_free_16 ( pcre2_code_16 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_code_free_16`](../text.lm2#L5756):**
+**Call shape [`pcre2_code_free_16`](../text.lm2#L6807):**
 
 ```lm2
 text\regex\pcre2\pcre2_code_free_16(input_arg1)
@@ -299,7 +317,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_code_32` | — |
+| `arg1` | `@pcre2_code_32` | — |
 
 ```c
 extern void pcre2_code_free_32 ( pcre2_code_32 * )
@@ -307,7 +325,7 @@ extern void pcre2_code_free_32 ( pcre2_code_32 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_code_free_32`](../text.lm2#L5765):**
+**Call shape [`pcre2_code_free_32`](../text.lm2#L6816):**
 
 ```lm2
 text\regex\pcre2\pcre2_code_free_32(input_arg1)
@@ -327,7 +345,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_code_8` | — |
+| `arg1` | `@pcre2_code_8` | — |
 
 ```c
 extern void pcre2_code_free_8 ( pcre2_code_8 * )
@@ -335,7 +353,7 @@ extern void pcre2_code_free_8 ( pcre2_code_8 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_code_free_8`](../text.lm2#L5774):**
+**Call shape [`pcre2_code_free_8`](../text.lm2#L6825):**
 
 ```lm2
 text\regex\pcre2\pcre2_code_free_8(input_arg1)
@@ -355,12 +373,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.PCRE2_SPTR16` | — |
+| `arg1` | `PCRE2_SPTR16` | — |
 | `arg2` | `size_t` | — |
-| `arg3` | `c.uint32_t` | — |
+| `arg3` | `uint32_t` | — |
 | `arg4` | `@int` | — |
 | `arg5` | `@size_t` | — |
-| `arg6` | `@c.pcre2_compile_context_16` | — |
+| `arg6` | `@pcre2_compile_context_16` | — |
+
+**LMX result type:** `@pcre2_code_16`.
 
 ```c
 extern pcre2_code_16 * pcre2_compile_16 ( PCRE2_SPTR16 , size_t , uint32_t , int * , size_t * , pcre2_compile_context_16 * )
@@ -368,7 +388,7 @@ extern pcre2_code_16 * pcre2_compile_16 ( PCRE2_SPTR16 , size_t , uint32_t , int
 
 **Native result:** `pcre2_code_16 *`.
 
-**Call shape [`pcre2_compile_16`](../text.lm2#L3714):**
+**Call shape [`pcre2_compile_16`](../text.lm2#L4208):**
 
 ```lm2
 text\regex\pcre2\pcre2_compile_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -388,12 +408,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.PCRE2_SPTR32` | — |
+| `arg1` | `PCRE2_SPTR32` | — |
 | `arg2` | `size_t` | — |
-| `arg3` | `c.uint32_t` | — |
+| `arg3` | `uint32_t` | — |
 | `arg4` | `@int` | — |
 | `arg5` | `@size_t` | — |
-| `arg6` | `@c.pcre2_compile_context_32` | — |
+| `arg6` | `@pcre2_compile_context_32` | — |
+
+**LMX result type:** `@pcre2_code_32`.
 
 ```c
 extern pcre2_code_32 * pcre2_compile_32 ( PCRE2_SPTR32 , size_t , uint32_t , int * , size_t * , pcre2_compile_context_32 * )
@@ -401,7 +423,7 @@ extern pcre2_code_32 * pcre2_compile_32 ( PCRE2_SPTR32 , size_t , uint32_t , int
 
 **Native result:** `pcre2_code_32 *`.
 
-**Call shape [`pcre2_compile_32`](../text.lm2#L3754):**
+**Call shape [`pcre2_compile_32`](../text.lm2#L4248):**
 
 ```lm2
 text\regex\pcre2\pcre2_compile_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -421,12 +443,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.PCRE2_SPTR8` | — |
+| `arg1` | `PCRE2_SPTR8` | — |
 | `arg2` | `size_t` | — |
-| `arg3` | `c.uint32_t` | — |
+| `arg3` | `uint32_t` | — |
 | `arg4` | `@int` | — |
 | `arg5` | `@size_t` | — |
-| `arg6` | `@c.pcre2_compile_context_8` | — |
+| `arg6` | `@pcre2_compile_context_8` | — |
+
+**LMX result type:** `@pcre2_code_8`.
 
 ```c
 extern pcre2_code_8 * pcre2_compile_8 ( PCRE2_SPTR8 , size_t , uint32_t , int * , size_t * , pcre2_compile_context_8 * )
@@ -434,7 +458,7 @@ extern pcre2_code_8 * pcre2_compile_8 ( PCRE2_SPTR8 , size_t , uint32_t , int * 
 
 **Native result:** `pcre2_code_8 *`.
 
-**Call shape [`pcre2_compile_8`](../text.lm2#L3794):**
+**Call shape [`pcre2_compile_8`](../text.lm2#L4288):**
 
 ```lm2
 text\regex\pcre2\pcre2_compile_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -454,7 +478,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_16` | — |
+| `arg1` | `@pcre2_compile_context_16` | — |
+
+**LMX result type:** `@pcre2_compile_context_16`.
 
 ```c
 extern pcre2_compile_context_16 * pcre2_compile_context_copy_16 ( pcre2_compile_context_16 * )
@@ -462,7 +488,7 @@ extern pcre2_compile_context_16 * pcre2_compile_context_copy_16 ( pcre2_compile_
 
 **Native result:** `pcre2_compile_context_16 *`.
 
-**Call shape [`pcre2_compile_context_copy_16`](../text.lm2#L5784):**
+**Call shape [`pcre2_compile_context_copy_16`](../text.lm2#L6835):**
 
 ```lm2
 text\regex\pcre2\pcre2_compile_context_copy_16(input_arg1)
@@ -482,7 +508,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_32` | — |
+| `arg1` | `@pcre2_compile_context_32` | — |
+
+**LMX result type:** `@pcre2_compile_context_32`.
 
 ```c
 extern pcre2_compile_context_32 * pcre2_compile_context_copy_32 ( pcre2_compile_context_32 * )
@@ -490,7 +518,7 @@ extern pcre2_compile_context_32 * pcre2_compile_context_copy_32 ( pcre2_compile_
 
 **Native result:** `pcre2_compile_context_32 *`.
 
-**Call shape [`pcre2_compile_context_copy_32`](../text.lm2#L5802):**
+**Call shape [`pcre2_compile_context_copy_32`](../text.lm2#L6853):**
 
 ```lm2
 text\regex\pcre2\pcre2_compile_context_copy_32(input_arg1)
@@ -510,7 +538,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_8` | — |
+| `arg1` | `@pcre2_compile_context_8` | — |
+
+**LMX result type:** `@pcre2_compile_context_8`.
 
 ```c
 extern pcre2_compile_context_8 * pcre2_compile_context_copy_8 ( pcre2_compile_context_8 * )
@@ -518,7 +548,7 @@ extern pcre2_compile_context_8 * pcre2_compile_context_copy_8 ( pcre2_compile_co
 
 **Native result:** `pcre2_compile_context_8 *`.
 
-**Call shape [`pcre2_compile_context_copy_8`](../text.lm2#L5820):**
+**Call shape [`pcre2_compile_context_copy_8`](../text.lm2#L6871):**
 
 ```lm2
 text\regex\pcre2\pcre2_compile_context_copy_8(input_arg1)
@@ -538,7 +568,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_16` | — |
+| `arg1` | `@pcre2_general_context_16` | — |
+
+**LMX result type:** `@pcre2_compile_context_16`.
 
 ```c
 extern pcre2_compile_context_16 * pcre2_compile_context_create_16 ( pcre2_general_context_16 * )
@@ -546,7 +578,7 @@ extern pcre2_compile_context_16 * pcre2_compile_context_create_16 ( pcre2_genera
 
 **Native result:** `pcre2_compile_context_16 *`.
 
-**Call shape [`pcre2_compile_context_create_16`](../text.lm2#L5910):**
+**Call shape [`pcre2_compile_context_create_16`](../text.lm2#L6961):**
 
 ```lm2
 text\regex\pcre2\pcre2_compile_context_create_16(input_arg1)
@@ -566,7 +598,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_32` | — |
+| `arg1` | `@pcre2_general_context_32` | — |
+
+**LMX result type:** `@pcre2_compile_context_32`.
 
 ```c
 extern pcre2_compile_context_32 * pcre2_compile_context_create_32 ( pcre2_general_context_32 * )
@@ -574,7 +608,7 @@ extern pcre2_compile_context_32 * pcre2_compile_context_create_32 ( pcre2_genera
 
 **Native result:** `pcre2_compile_context_32 *`.
 
-**Call shape [`pcre2_compile_context_create_32`](../text.lm2#L5969):**
+**Call shape [`pcre2_compile_context_create_32`](../text.lm2#L7020):**
 
 ```lm2
 text\regex\pcre2\pcre2_compile_context_create_32(input_arg1)
@@ -594,7 +628,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_8` | — |
+| `arg1` | `@pcre2_general_context_8` | — |
+
+**LMX result type:** `@pcre2_compile_context_8`.
 
 ```c
 extern pcre2_compile_context_8 * pcre2_compile_context_create_8 ( pcre2_general_context_8 * )
@@ -602,7 +638,7 @@ extern pcre2_compile_context_8 * pcre2_compile_context_create_8 ( pcre2_general_
 
 **Native result:** `pcre2_compile_context_8 *`.
 
-**Call shape [`pcre2_compile_context_create_8`](../text.lm2#L6028):**
+**Call shape [`pcre2_compile_context_create_8`](../text.lm2#L7079):**
 
 ```lm2
 text\regex\pcre2\pcre2_compile_context_create_8(input_arg1)
@@ -622,7 +658,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_16` | — |
+| `arg1` | `@pcre2_compile_context_16` | — |
 
 ```c
 extern void pcre2_compile_context_free_16 ( pcre2_compile_context_16 * )
@@ -630,7 +666,7 @@ extern void pcre2_compile_context_free_16 ( pcre2_compile_context_16 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_compile_context_free_16`](../text.lm2#L5792):**
+**Call shape [`pcre2_compile_context_free_16`](../text.lm2#L6843):**
 
 ```lm2
 text\regex\pcre2\pcre2_compile_context_free_16(input_arg1)
@@ -650,7 +686,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_32` | — |
+| `arg1` | `@pcre2_compile_context_32` | — |
 
 ```c
 extern void pcre2_compile_context_free_32 ( pcre2_compile_context_32 * )
@@ -658,7 +694,7 @@ extern void pcre2_compile_context_free_32 ( pcre2_compile_context_32 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_compile_context_free_32`](../text.lm2#L5810):**
+**Call shape [`pcre2_compile_context_free_32`](../text.lm2#L6861):**
 
 ```lm2
 text\regex\pcre2\pcre2_compile_context_free_32(input_arg1)
@@ -678,7 +714,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_8` | — |
+| `arg1` | `@pcre2_compile_context_8` | — |
 
 ```c
 extern void pcre2_compile_context_free_8 ( pcre2_compile_context_8 * )
@@ -686,7 +722,7 @@ extern void pcre2_compile_context_free_8 ( pcre2_compile_context_8 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_compile_context_free_8`](../text.lm2#L5828):**
+**Call shape [`pcre2_compile_context_free_8`](../text.lm2#L6879):**
 
 ```lm2
 text\regex\pcre2\pcre2_compile_context_free_8(input_arg1)
@@ -706,8 +742,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
+| `arg1` | `uint32_t` | — |
 | `arg2` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_config_16 ( uint32_t , void * )
@@ -715,7 +753,7 @@ extern int pcre2_config_16 ( uint32_t , void * )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_config_16`](../text.lm2#L4409):**
+**Call shape [`pcre2_config_16`](../text.lm2#L6153):**
 
 ```lm2
 text\regex\pcre2\pcre2_config_16(input_arg1 input_arg2)
@@ -735,8 +773,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
+| `arg1` | `uint32_t` | — |
 | `arg2` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_config_32 ( uint32_t , void * )
@@ -744,7 +784,7 @@ extern int pcre2_config_32 ( uint32_t , void * )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_config_32`](../text.lm2#L4415):**
+**Call shape [`pcre2_config_32`](../text.lm2#L6159):**
 
 ```lm2
 text\regex\pcre2\pcre2_config_32(input_arg1 input_arg2)
@@ -764,8 +804,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
+| `arg1` | `uint32_t` | — |
 | `arg2` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_config_8 ( uint32_t , void * )
@@ -773,7 +815,7 @@ extern int pcre2_config_8 ( uint32_t , void * )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_config_8`](../text.lm2#L4421):**
+**Call shape [`pcre2_config_8`](../text.lm2#L6165):**
 
 ```lm2
 text\regex\pcre2\pcre2_config_8(input_arg1 input_arg2)
@@ -793,7 +835,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_convert_context_16` | — |
+| `arg1` | `@pcre2_convert_context_16` | — |
+
+**LMX result type:** `@pcre2_convert_context_16`.
 
 ```c
 extern pcre2_convert_context_16 * pcre2_convert_context_copy_16 ( pcre2_convert_context_16 * )
@@ -801,7 +845,7 @@ extern pcre2_convert_context_16 * pcre2_convert_context_copy_16 ( pcre2_convert_
 
 **Native result:** `pcre2_convert_context_16 *`.
 
-**Call shape [`pcre2_convert_context_copy_16`](../text.lm2#L5838):**
+**Call shape [`pcre2_convert_context_copy_16`](../text.lm2#L6889):**
 
 ```lm2
 text\regex\pcre2\pcre2_convert_context_copy_16(input_arg1)
@@ -821,7 +865,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_convert_context_32` | — |
+| `arg1` | `@pcre2_convert_context_32` | — |
+
+**LMX result type:** `@pcre2_convert_context_32`.
 
 ```c
 extern pcre2_convert_context_32 * pcre2_convert_context_copy_32 ( pcre2_convert_context_32 * )
@@ -829,7 +875,7 @@ extern pcre2_convert_context_32 * pcre2_convert_context_copy_32 ( pcre2_convert_
 
 **Native result:** `pcre2_convert_context_32 *`.
 
-**Call shape [`pcre2_convert_context_copy_32`](../text.lm2#L5856):**
+**Call shape [`pcre2_convert_context_copy_32`](../text.lm2#L6907):**
 
 ```lm2
 text\regex\pcre2\pcre2_convert_context_copy_32(input_arg1)
@@ -849,7 +895,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_convert_context_8` | — |
+| `arg1` | `@pcre2_convert_context_8` | — |
+
+**LMX result type:** `@pcre2_convert_context_8`.
 
 ```c
 extern pcre2_convert_context_8 * pcre2_convert_context_copy_8 ( pcre2_convert_context_8 * )
@@ -857,7 +905,7 @@ extern pcre2_convert_context_8 * pcre2_convert_context_copy_8 ( pcre2_convert_co
 
 **Native result:** `pcre2_convert_context_8 *`.
 
-**Call shape [`pcre2_convert_context_copy_8`](../text.lm2#L5874):**
+**Call shape [`pcre2_convert_context_copy_8`](../text.lm2#L6925):**
 
 ```lm2
 text\regex\pcre2\pcre2_convert_context_copy_8(input_arg1)
@@ -877,7 +925,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_16` | — |
+| `arg1` | `@pcre2_general_context_16` | — |
+
+**LMX result type:** `@pcre2_convert_context_16`.
 
 ```c
 extern pcre2_convert_context_16 * pcre2_convert_context_create_16 ( pcre2_general_context_16 * )
@@ -885,7 +935,7 @@ extern pcre2_convert_context_16 * pcre2_convert_context_create_16 ( pcre2_genera
 
 **Native result:** `pcre2_convert_context_16 *`.
 
-**Call shape [`pcre2_convert_context_create_16`](../text.lm2#L5919):**
+**Call shape [`pcre2_convert_context_create_16`](../text.lm2#L6970):**
 
 ```lm2
 text\regex\pcre2\pcre2_convert_context_create_16(input_arg1)
@@ -905,7 +955,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_32` | — |
+| `arg1` | `@pcre2_general_context_32` | — |
+
+**LMX result type:** `@pcre2_convert_context_32`.
 
 ```c
 extern pcre2_convert_context_32 * pcre2_convert_context_create_32 ( pcre2_general_context_32 * )
@@ -913,7 +965,7 @@ extern pcre2_convert_context_32 * pcre2_convert_context_create_32 ( pcre2_genera
 
 **Native result:** `pcre2_convert_context_32 *`.
 
-**Call shape [`pcre2_convert_context_create_32`](../text.lm2#L5978):**
+**Call shape [`pcre2_convert_context_create_32`](../text.lm2#L7029):**
 
 ```lm2
 text\regex\pcre2\pcre2_convert_context_create_32(input_arg1)
@@ -933,7 +985,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_8` | — |
+| `arg1` | `@pcre2_general_context_8` | — |
+
+**LMX result type:** `@pcre2_convert_context_8`.
 
 ```c
 extern pcre2_convert_context_8 * pcre2_convert_context_create_8 ( pcre2_general_context_8 * )
@@ -941,7 +995,7 @@ extern pcre2_convert_context_8 * pcre2_convert_context_create_8 ( pcre2_general_
 
 **Native result:** `pcre2_convert_context_8 *`.
 
-**Call shape [`pcre2_convert_context_create_8`](../text.lm2#L6037):**
+**Call shape [`pcre2_convert_context_create_8`](../text.lm2#L7088):**
 
 ```lm2
 text\regex\pcre2\pcre2_convert_context_create_8(input_arg1)
@@ -961,7 +1015,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_convert_context_16` | — |
+| `arg1` | `@pcre2_convert_context_16` | — |
 
 ```c
 extern void pcre2_convert_context_free_16 ( pcre2_convert_context_16 * )
@@ -969,7 +1023,7 @@ extern void pcre2_convert_context_free_16 ( pcre2_convert_context_16 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_convert_context_free_16`](../text.lm2#L5846):**
+**Call shape [`pcre2_convert_context_free_16`](../text.lm2#L6897):**
 
 ```lm2
 text\regex\pcre2\pcre2_convert_context_free_16(input_arg1)
@@ -989,7 +1043,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_convert_context_32` | — |
+| `arg1` | `@pcre2_convert_context_32` | — |
 
 ```c
 extern void pcre2_convert_context_free_32 ( pcre2_convert_context_32 * )
@@ -997,7 +1051,7 @@ extern void pcre2_convert_context_free_32 ( pcre2_convert_context_32 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_convert_context_free_32`](../text.lm2#L5864):**
+**Call shape [`pcre2_convert_context_free_32`](../text.lm2#L6915):**
 
 ```lm2
 text\regex\pcre2\pcre2_convert_context_free_32(input_arg1)
@@ -1017,7 +1071,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_convert_context_8` | — |
+| `arg1` | `@pcre2_convert_context_8` | — |
 
 ```c
 extern void pcre2_convert_context_free_8 ( pcre2_convert_context_8 * )
@@ -1025,7 +1079,7 @@ extern void pcre2_convert_context_free_8 ( pcre2_convert_context_8 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_convert_context_free_8`](../text.lm2#L5882):**
+**Call shape [`pcre2_convert_context_free_8`](../text.lm2#L6933):**
 
 ```lm2
 text\regex\pcre2\pcre2_convert_context_free_8(input_arg1)
@@ -1045,7 +1099,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.PCRE2_UCHAR16` | — |
+| `arg1` | `@PCRE2_UCHAR16` | — |
 
 ```c
 extern void pcre2_converted_pattern_free_16 ( PCRE2_UCHAR16 * )
@@ -1053,7 +1107,7 @@ extern void pcre2_converted_pattern_free_16 ( PCRE2_UCHAR16 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_converted_pattern_free_16`](../text.lm2#L5714):**
+**Call shape [`pcre2_converted_pattern_free_16`](../text.lm2#L6720):**
 
 ```lm2
 text\regex\pcre2\pcre2_converted_pattern_free_16(input_arg1)
@@ -1073,7 +1127,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.PCRE2_UCHAR32` | — |
+| `arg1` | `@PCRE2_UCHAR32` | — |
 
 ```c
 extern void pcre2_converted_pattern_free_32 ( PCRE2_UCHAR32 * )
@@ -1081,7 +1135,7 @@ extern void pcre2_converted_pattern_free_32 ( PCRE2_UCHAR32 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_converted_pattern_free_32`](../text.lm2#L5728):**
+**Call shape [`pcre2_converted_pattern_free_32`](../text.lm2#L6734):**
 
 ```lm2
 text\regex\pcre2\pcre2_converted_pattern_free_32(input_arg1)
@@ -1101,7 +1155,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.PCRE2_UCHAR8` | — |
+| `arg1` | `@PCRE2_UCHAR8` | — |
 
 ```c
 extern void pcre2_converted_pattern_free_8 ( PCRE2_UCHAR8 * )
@@ -1109,7 +1163,7 @@ extern void pcre2_converted_pattern_free_8 ( PCRE2_UCHAR8 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_converted_pattern_free_8`](../text.lm2#L5742):**
+**Call shape [`pcre2_converted_pattern_free_8`](../text.lm2#L6748):**
 
 ```lm2
 text\regex\pcre2\pcre2_converted_pattern_free_8(input_arg1)
@@ -1129,15 +1183,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
-| `arg2` | `c.PCRE2_SPTR16` | — |
+| `arg1` | `@const_pcre2_code_16` | — |
+| `arg2` | `PCRE2_SPTR16` | — |
 | `arg3` | `size_t` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.uint32_t` | — |
-| `arg6` | `@c.pcre2_match_data_16` | — |
-| `arg7` | `@c.pcre2_match_context_16` | — |
+| `arg5` | `uint32_t` | — |
+| `arg6` | `@pcre2_match_data_16` | — |
+| `arg7` | `@pcre2_match_context_16` | — |
 | `arg8` | `@int` | — |
 | `arg9` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_dfa_match_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , size_t , uint32_t , pcre2_match_data_16 * , pcre2_match_context_16 * , int * , size_t )
@@ -1145,7 +1201,7 @@ extern int pcre2_dfa_match_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_dfa_match_16`](../text.lm2#L3840):**
+**Call shape [`pcre2_dfa_match_16`](../text.lm2#L4464):**
 
 ```lm2
 text\regex\pcre2\pcre2_dfa_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
@@ -1165,15 +1221,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
-| `arg2` | `c.PCRE2_SPTR32` | — |
+| `arg1` | `@const_pcre2_code_32` | — |
+| `arg2` | `PCRE2_SPTR32` | — |
 | `arg3` | `size_t` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.uint32_t` | — |
-| `arg6` | `@c.pcre2_match_data_32` | — |
-| `arg7` | `@c.pcre2_match_context_32` | — |
+| `arg5` | `uint32_t` | — |
+| `arg6` | `@pcre2_match_data_32` | — |
+| `arg7` | `@pcre2_match_context_32` | — |
 | `arg8` | `@int` | — |
 | `arg9` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_dfa_match_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , size_t , uint32_t , pcre2_match_data_32 * , pcre2_match_context_32 * , int * , size_t )
@@ -1181,7 +1239,7 @@ extern int pcre2_dfa_match_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_dfa_match_32`](../text.lm2#L4108):**
+**Call shape [`pcre2_dfa_match_32`](../text.lm2#L4621):**
 
 ```lm2
 text\regex\pcre2\pcre2_dfa_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
@@ -1201,15 +1259,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
-| `arg2` | `c.PCRE2_SPTR8` | — |
+| `arg1` | `@const_pcre2_code_8` | — |
+| `arg2` | `PCRE2_SPTR8` | — |
 | `arg3` | `size_t` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.uint32_t` | — |
-| `arg6` | `@c.pcre2_match_data_8` | — |
-| `arg7` | `@c.pcre2_match_context_8` | — |
+| `arg5` | `uint32_t` | — |
+| `arg6` | `@pcre2_match_data_8` | — |
+| `arg7` | `@pcre2_match_context_8` | — |
 | `arg8` | `@int` | — |
 | `arg9` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_dfa_match_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , size_t , uint32_t , pcre2_match_data_8 * , pcre2_match_context_8 * , int * , size_t )
@@ -1217,7 +1277,7 @@ extern int pcre2_dfa_match_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , siz
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_dfa_match_8`](../text.lm2#L4208):**
+**Call shape [`pcre2_dfa_match_8`](../text.lm2#L4778):**
 
 ```lm2
 text\regex\pcre2\pcre2_dfa_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
@@ -1237,7 +1297,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_16` | — |
+| `arg1` | `@pcre2_general_context_16` | — |
+
+**LMX result type:** `@pcre2_general_context_16`.
 
 ```c
 extern pcre2_general_context_16 * pcre2_general_context_copy_16 ( pcre2_general_context_16 * )
@@ -1245,7 +1307,7 @@ extern pcre2_general_context_16 * pcre2_general_context_copy_16 ( pcre2_general_
 
 **Native result:** `pcre2_general_context_16 *`.
 
-**Call shape [`pcre2_general_context_copy_16`](../text.lm2#L5892):**
+**Call shape [`pcre2_general_context_copy_16`](../text.lm2#L6943):**
 
 ```lm2
 text\regex\pcre2\pcre2_general_context_copy_16(input_arg1)
@@ -1265,7 +1327,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_32` | — |
+| `arg1` | `@pcre2_general_context_32` | — |
+
+**LMX result type:** `@pcre2_general_context_32`.
 
 ```c
 extern pcre2_general_context_32 * pcre2_general_context_copy_32 ( pcre2_general_context_32 * )
@@ -1273,7 +1337,7 @@ extern pcre2_general_context_32 * pcre2_general_context_copy_32 ( pcre2_general_
 
 **Native result:** `pcre2_general_context_32 *`.
 
-**Call shape [`pcre2_general_context_copy_32`](../text.lm2#L5951):**
+**Call shape [`pcre2_general_context_copy_32`](../text.lm2#L7002):**
 
 ```lm2
 text\regex\pcre2\pcre2_general_context_copy_32(input_arg1)
@@ -1293,7 +1357,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_8` | — |
+| `arg1` | `@pcre2_general_context_8` | — |
+
+**LMX result type:** `@pcre2_general_context_8`.
 
 ```c
 extern pcre2_general_context_8 * pcre2_general_context_copy_8 ( pcre2_general_context_8 * )
@@ -1301,7 +1367,7 @@ extern pcre2_general_context_8 * pcre2_general_context_copy_8 ( pcre2_general_co
 
 **Native result:** `pcre2_general_context_8 *`.
 
-**Call shape [`pcre2_general_context_copy_8`](../text.lm2#L6010):**
+**Call shape [`pcre2_general_context_copy_8`](../text.lm2#L7061):**
 
 ```lm2
 text\regex\pcre2\pcre2_general_context_copy_8(input_arg1)
@@ -1321,9 +1387,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_void_size_t_void_5325cded03` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_void_void_void_7807d67c54` | — |
+| `arg1` | `pcre2_general_context_create_16_arg1_callback` | — |
+| `arg2` | `pcre2_general_context_create_16_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `@pcre2_general_context_16`.
 
 ```c
 extern pcre2_general_context_16 * pcre2_general_context_create_16 ( void * ( * ) ( size_t , void * ) , void ( * ) ( void * , void * ) , void * )
@@ -1331,7 +1399,7 @@ extern pcre2_general_context_16 * pcre2_general_context_create_16 ( void * ( * )
 
 **Native result:** `pcre2_general_context_16 *`.
 
-**Call shape [`pcre2_general_context_create_16`](../text.lm2#L4371):**
+**Call shape [`pcre2_general_context_create_16`](../text.lm2#L4382):**
 
 ```lm2
 text\regex\pcre2\pcre2_general_context_create_16(input_arg1 input_arg2 input_arg3)
@@ -1351,9 +1419,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_void_size_t_void_5325cded03` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_void_void_void_7807d67c54` | — |
+| `arg1` | `pcre2_general_context_create_32_arg1_callback` | — |
+| `arg2` | `pcre2_general_context_create_32_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `@pcre2_general_context_32`.
 
 ```c
 extern pcre2_general_context_32 * pcre2_general_context_create_32 ( void * ( * ) ( size_t , void * ) , void ( * ) ( void * , void * ) , void * )
@@ -1361,7 +1431,7 @@ extern pcre2_general_context_32 * pcre2_general_context_create_32 ( void * ( * )
 
 **Native result:** `pcre2_general_context_32 *`.
 
-**Call shape [`pcre2_general_context_create_32`](../text.lm2#L4384):**
+**Call shape [`pcre2_general_context_create_32`](../text.lm2#L4396):**
 
 ```lm2
 text\regex\pcre2\pcre2_general_context_create_32(input_arg1 input_arg2 input_arg3)
@@ -1381,9 +1451,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_void_size_t_void_5325cded03` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_void_void_void_7807d67c54` | — |
+| `arg1` | `pcre2_general_context_create_8_arg1_callback` | — |
+| `arg2` | `pcre2_general_context_create_8_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `@pcre2_general_context_8`.
 
 ```c
 extern pcre2_general_context_8 * pcre2_general_context_create_8 ( void * ( * ) ( size_t , void * ) , void ( * ) ( void * , void * ) , void * )
@@ -1391,7 +1463,7 @@ extern pcre2_general_context_8 * pcre2_general_context_create_8 ( void * ( * ) (
 
 **Native result:** `pcre2_general_context_8 *`.
 
-**Call shape [`pcre2_general_context_create_8`](../text.lm2#L4397):**
+**Call shape [`pcre2_general_context_create_8`](../text.lm2#L4410):**
 
 ```lm2
 text\regex\pcre2\pcre2_general_context_create_8(input_arg1 input_arg2 input_arg3)
@@ -1411,7 +1483,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_16` | — |
+| `arg1` | `@pcre2_general_context_16` | — |
 
 ```c
 extern void pcre2_general_context_free_16 ( pcre2_general_context_16 * )
@@ -1419,7 +1491,7 @@ extern void pcre2_general_context_free_16 ( pcre2_general_context_16 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_general_context_free_16`](../text.lm2#L5936):**
+**Call shape [`pcre2_general_context_free_16`](../text.lm2#L6987):**
 
 ```lm2
 text\regex\pcre2\pcre2_general_context_free_16(input_arg1)
@@ -1439,7 +1511,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_32` | — |
+| `arg1` | `@pcre2_general_context_32` | — |
 
 ```c
 extern void pcre2_general_context_free_32 ( pcre2_general_context_32 * )
@@ -1447,7 +1519,7 @@ extern void pcre2_general_context_free_32 ( pcre2_general_context_32 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_general_context_free_32`](../text.lm2#L5995):**
+**Call shape [`pcre2_general_context_free_32`](../text.lm2#L7046):**
 
 ```lm2
 text\regex\pcre2\pcre2_general_context_free_32(input_arg1)
@@ -1467,7 +1539,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_8` | — |
+| `arg1` | `@pcre2_general_context_8` | — |
 
 ```c
 extern void pcre2_general_context_free_8 ( pcre2_general_context_8 * )
@@ -1475,7 +1547,7 @@ extern void pcre2_general_context_free_8 ( pcre2_general_context_8 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_general_context_free_8`](../text.lm2#L6054):**
+**Call shape [`pcre2_general_context_free_8`](../text.lm2#L7105):**
 
 ```lm2
 text\regex\pcre2\pcre2_general_context_free_8(input_arg1)
@@ -1496,8 +1568,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | — |
-| `arg2` | `@c.PCRE2_UCHAR16` | — |
+| `arg2` | `@PCRE2_UCHAR16` | — |
 | `arg3` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_get_error_message_16 ( int , PCRE2_UCHAR16 * , size_t )
@@ -1505,7 +1579,7 @@ extern int pcre2_get_error_message_16 ( int , PCRE2_UCHAR16 * , size_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_get_error_message_16`](../text.lm2#L4489):**
+**Call shape [`pcre2_get_error_message_16`](../text.lm2#L4322):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_error_message_16(input_arg1 input_arg2 input_arg3)
@@ -1526,8 +1600,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | — |
-| `arg2` | `@c.PCRE2_UCHAR32` | — |
+| `arg2` | `@PCRE2_UCHAR32` | — |
 | `arg3` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_get_error_message_32 ( int , PCRE2_UCHAR32 * , size_t )
@@ -1535,7 +1611,7 @@ extern int pcre2_get_error_message_32 ( int , PCRE2_UCHAR32 * , size_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_get_error_message_32`](../text.lm2#L4503):**
+**Call shape [`pcre2_get_error_message_32`](../text.lm2#L4336):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_error_message_32(input_arg1 input_arg2 input_arg3)
@@ -1556,8 +1632,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | — |
-| `arg2` | `@c.PCRE2_UCHAR8` | — |
+| `arg2` | `@PCRE2_UCHAR8` | — |
 | `arg3` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_get_error_message_8 ( int , PCRE2_UCHAR8 * , size_t )
@@ -1565,7 +1643,7 @@ extern int pcre2_get_error_message_8 ( int , PCRE2_UCHAR8 * , size_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_get_error_message_8`](../text.lm2#L4517):**
+**Call shape [`pcre2_get_error_message_8`](../text.lm2#L4350):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_error_message_8(input_arg1 input_arg2 input_arg3)
@@ -1585,7 +1663,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg1` | `@pcre2_match_data_16` | — |
+
+**LMX result type:** `PCRE2_SPTR16`.
 
 ```c
 extern PCRE2_SPTR16 pcre2_get_mark_16 ( pcre2_match_data_16 * )
@@ -1593,7 +1673,7 @@ extern PCRE2_SPTR16 pcre2_get_mark_16 ( pcre2_match_data_16 * )
 
 **Native result:** `PCRE2_SPTR16`.
 
-**Call shape [`pcre2_get_mark_16`](../text.lm2#L6150):**
+**Call shape [`pcre2_get_mark_16`](../text.lm2#L7201):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_mark_16(input_arg1)
@@ -1613,7 +1693,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg1` | `@pcre2_match_data_32` | — |
+
+**LMX result type:** `PCRE2_SPTR32`.
 
 ```c
 extern PCRE2_SPTR32 pcre2_get_mark_32 ( pcre2_match_data_32 * )
@@ -1621,7 +1703,7 @@ extern PCRE2_SPTR32 pcre2_get_mark_32 ( pcre2_match_data_32 * )
 
 **Native result:** `PCRE2_SPTR32`.
 
-**Call shape [`pcre2_get_mark_32`](../text.lm2#L6205):**
+**Call shape [`pcre2_get_mark_32`](../text.lm2#L7256):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_mark_32(input_arg1)
@@ -1641,7 +1723,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg1` | `@pcre2_match_data_8` | — |
+
+**LMX result type:** `PCRE2_SPTR8`.
 
 ```c
 extern PCRE2_SPTR8 pcre2_get_mark_8 ( pcre2_match_data_8 * )
@@ -1649,7 +1733,7 @@ extern PCRE2_SPTR8 pcre2_get_mark_8 ( pcre2_match_data_8 * )
 
 **Native result:** `PCRE2_SPTR8`.
 
-**Call shape [`pcre2_get_mark_8`](../text.lm2#L6260):**
+**Call shape [`pcre2_get_mark_8`](../text.lm2#L7311):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_mark_8(input_arg1)
@@ -1669,7 +1753,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg1` | `@pcre2_match_data_16` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pcre2_get_match_data_heapframes_size_16 ( pcre2_match_data_16 * )
@@ -1677,7 +1763,7 @@ extern size_t pcre2_get_match_data_heapframes_size_16 ( pcre2_match_data_16 * )
 
 **Native result:** `size_t`.
 
-**Call shape [`pcre2_get_match_data_heapframes_size_16`](../text.lm2#L6177):**
+**Call shape [`pcre2_get_match_data_heapframes_size_16`](../text.lm2#L7219):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_match_data_heapframes_size_16(input_arg1)
@@ -1697,7 +1783,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg1` | `@pcre2_match_data_32` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pcre2_get_match_data_heapframes_size_32 ( pcre2_match_data_32 * )
@@ -1705,7 +1793,7 @@ extern size_t pcre2_get_match_data_heapframes_size_32 ( pcre2_match_data_32 * )
 
 **Native result:** `size_t`.
 
-**Call shape [`pcre2_get_match_data_heapframes_size_32`](../text.lm2#L6232):**
+**Call shape [`pcre2_get_match_data_heapframes_size_32`](../text.lm2#L7274):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_match_data_heapframes_size_32(input_arg1)
@@ -1725,7 +1813,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg1` | `@pcre2_match_data_8` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pcre2_get_match_data_heapframes_size_8 ( pcre2_match_data_8 * )
@@ -1733,7 +1823,7 @@ extern size_t pcre2_get_match_data_heapframes_size_8 ( pcre2_match_data_8 * )
 
 **Native result:** `size_t`.
 
-**Call shape [`pcre2_get_match_data_heapframes_size_8`](../text.lm2#L6287):**
+**Call shape [`pcre2_get_match_data_heapframes_size_8`](../text.lm2#L7329):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_match_data_heapframes_size_8(input_arg1)
@@ -1753,7 +1843,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg1` | `@pcre2_match_data_16` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pcre2_get_match_data_size_16 ( pcre2_match_data_16 * )
@@ -1761,7 +1853,7 @@ extern size_t pcre2_get_match_data_size_16 ( pcre2_match_data_16 * )
 
 **Native result:** `size_t`.
 
-**Call shape [`pcre2_get_match_data_size_16`](../text.lm2#L6182):**
+**Call shape [`pcre2_get_match_data_size_16`](../text.lm2#L7224):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_match_data_size_16(input_arg1)
@@ -1781,7 +1873,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg1` | `@pcre2_match_data_32` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pcre2_get_match_data_size_32 ( pcre2_match_data_32 * )
@@ -1789,7 +1883,7 @@ extern size_t pcre2_get_match_data_size_32 ( pcre2_match_data_32 * )
 
 **Native result:** `size_t`.
 
-**Call shape [`pcre2_get_match_data_size_32`](../text.lm2#L6237):**
+**Call shape [`pcre2_get_match_data_size_32`](../text.lm2#L7279):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_match_data_size_32(input_arg1)
@@ -1809,7 +1903,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg1` | `@pcre2_match_data_8` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pcre2_get_match_data_size_8 ( pcre2_match_data_8 * )
@@ -1817,7 +1913,7 @@ extern size_t pcre2_get_match_data_size_8 ( pcre2_match_data_8 * )
 
 **Native result:** `size_t`.
 
-**Call shape [`pcre2_get_match_data_size_8`](../text.lm2#L6292):**
+**Call shape [`pcre2_get_match_data_size_8`](../text.lm2#L7334):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_match_data_size_8(input_arg1)
@@ -1837,7 +1933,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg1` | `@pcre2_match_data_16` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t pcre2_get_ovector_count_16 ( pcre2_match_data_16 * )
@@ -1845,7 +1943,7 @@ extern uint32_t pcre2_get_ovector_count_16 ( pcre2_match_data_16 * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`pcre2_get_ovector_count_16`](../text.lm2#L6159):**
+**Call shape [`pcre2_get_ovector_count_16`](../text.lm2#L7238):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_ovector_count_16(input_arg1)
@@ -1865,7 +1963,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg1` | `@pcre2_match_data_32` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t pcre2_get_ovector_count_32 ( pcre2_match_data_32 * )
@@ -1873,7 +1973,7 @@ extern uint32_t pcre2_get_ovector_count_32 ( pcre2_match_data_32 * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`pcre2_get_ovector_count_32`](../text.lm2#L6214):**
+**Call shape [`pcre2_get_ovector_count_32`](../text.lm2#L7293):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_ovector_count_32(input_arg1)
@@ -1893,7 +1993,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg1` | `@pcre2_match_data_8` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t pcre2_get_ovector_count_8 ( pcre2_match_data_8 * )
@@ -1901,7 +2003,7 @@ extern uint32_t pcre2_get_ovector_count_8 ( pcre2_match_data_8 * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`pcre2_get_ovector_count_8`](../text.lm2#L6269):**
+**Call shape [`pcre2_get_ovector_count_8`](../text.lm2#L7348):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_ovector_count_8(input_arg1)
@@ -1921,7 +2023,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg1` | `@pcre2_match_data_16` | — |
+
+**LMX result type:** `@size_t`.
 
 ```c
 extern size_t * pcre2_get_ovector_pointer_16 ( pcre2_match_data_16 * )
@@ -1929,7 +2033,7 @@ extern size_t * pcre2_get_ovector_pointer_16 ( pcre2_match_data_16 * )
 
 **Native result:** `size_t *`.
 
-**Call shape [`pcre2_get_ovector_pointer_16`](../text.lm2#L6168):**
+**Call shape [`pcre2_get_ovector_pointer_16`](../text.lm2#L7210):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_ovector_pointer_16(input_arg1)
@@ -1949,7 +2053,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg1` | `@pcre2_match_data_32` | — |
+
+**LMX result type:** `@size_t`.
 
 ```c
 extern size_t * pcre2_get_ovector_pointer_32 ( pcre2_match_data_32 * )
@@ -1957,7 +2063,7 @@ extern size_t * pcre2_get_ovector_pointer_32 ( pcre2_match_data_32 * )
 
 **Native result:** `size_t *`.
 
-**Call shape [`pcre2_get_ovector_pointer_32`](../text.lm2#L6223):**
+**Call shape [`pcre2_get_ovector_pointer_32`](../text.lm2#L7265):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_ovector_pointer_32(input_arg1)
@@ -1977,7 +2083,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg1` | `@pcre2_match_data_8` | — |
+
+**LMX result type:** `@size_t`.
 
 ```c
 extern size_t * pcre2_get_ovector_pointer_8 ( pcre2_match_data_8 * )
@@ -1985,7 +2093,7 @@ extern size_t * pcre2_get_ovector_pointer_8 ( pcre2_match_data_8 * )
 
 **Native result:** `size_t *`.
 
-**Call shape [`pcre2_get_ovector_pointer_8`](../text.lm2#L6278):**
+**Call shape [`pcre2_get_ovector_pointer_8`](../text.lm2#L7320):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_ovector_pointer_8(input_arg1)
@@ -2005,7 +2113,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg1` | `@pcre2_match_data_16` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pcre2_get_startchar_16 ( pcre2_match_data_16 * )
@@ -2013,7 +2123,7 @@ extern size_t pcre2_get_startchar_16 ( pcre2_match_data_16 * )
 
 **Native result:** `size_t`.
 
-**Call shape [`pcre2_get_startchar_16`](../text.lm2#L6187):**
+**Call shape [`pcre2_get_startchar_16`](../text.lm2#L7229):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_startchar_16(input_arg1)
@@ -2033,7 +2143,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg1` | `@pcre2_match_data_32` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pcre2_get_startchar_32 ( pcre2_match_data_32 * )
@@ -2041,7 +2153,7 @@ extern size_t pcre2_get_startchar_32 ( pcre2_match_data_32 * )
 
 **Native result:** `size_t`.
 
-**Call shape [`pcre2_get_startchar_32`](../text.lm2#L6242):**
+**Call shape [`pcre2_get_startchar_32`](../text.lm2#L7284):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_startchar_32(input_arg1)
@@ -2061,7 +2173,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg1` | `@pcre2_match_data_8` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pcre2_get_startchar_8 ( pcre2_match_data_8 * )
@@ -2069,7 +2183,7 @@ extern size_t pcre2_get_startchar_8 ( pcre2_match_data_8 * )
 
 **Native result:** `size_t`.
 
-**Call shape [`pcre2_get_startchar_8`](../text.lm2#L6297):**
+**Call shape [`pcre2_get_startchar_8`](../text.lm2#L7339):**
 
 ```lm2
 text\regex\pcre2\pcre2_get_startchar_8(input_arg1)
@@ -2089,8 +2203,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_code_16` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_code_16` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_jit_compile_16 ( pcre2_code_16 * , uint32_t )
@@ -2098,7 +2214,7 @@ extern int pcre2_jit_compile_16 ( pcre2_code_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_jit_compile_16`](../text.lm2#L4529):**
+**Call shape [`pcre2_jit_compile_16`](../text.lm2#L4911):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_compile_16(input_arg1 input_arg2)
@@ -2118,8 +2234,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_code_32` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_code_32` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_jit_compile_32 ( pcre2_code_32 * , uint32_t )
@@ -2127,7 +2245,7 @@ extern int pcre2_jit_compile_32 ( pcre2_code_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_jit_compile_32`](../text.lm2#L4541):**
+**Call shape [`pcre2_jit_compile_32`](../text.lm2#L4923):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_compile_32(input_arg1 input_arg2)
@@ -2147,8 +2265,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_code_8` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_code_8` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_jit_compile_8 ( pcre2_code_8 * , uint32_t )
@@ -2156,7 +2276,7 @@ extern int pcre2_jit_compile_8 ( pcre2_code_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_jit_compile_8`](../text.lm2#L4553):**
+**Call shape [`pcre2_jit_compile_8`](../text.lm2#L4935):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_compile_8(input_arg1 input_arg2)
@@ -2176,7 +2296,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_16` | — |
+| `arg1` | `@pcre2_general_context_16` | — |
 
 ```c
 extern void pcre2_jit_free_unused_memory_16 ( pcre2_general_context_16 * )
@@ -2184,7 +2304,7 @@ extern void pcre2_jit_free_unused_memory_16 ( pcre2_general_context_16 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_jit_free_unused_memory_16`](../text.lm2#L5941):**
+**Call shape [`pcre2_jit_free_unused_memory_16`](../text.lm2#L6992):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_free_unused_memory_16(input_arg1)
@@ -2204,7 +2324,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_32` | — |
+| `arg1` | `@pcre2_general_context_32` | — |
 
 ```c
 extern void pcre2_jit_free_unused_memory_32 ( pcre2_general_context_32 * )
@@ -2212,7 +2332,7 @@ extern void pcre2_jit_free_unused_memory_32 ( pcre2_general_context_32 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_jit_free_unused_memory_32`](../text.lm2#L6000):**
+**Call shape [`pcre2_jit_free_unused_memory_32`](../text.lm2#L7051):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_free_unused_memory_32(input_arg1)
@@ -2232,7 +2352,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_8` | — |
+| `arg1` | `@pcre2_general_context_8` | — |
 
 ```c
 extern void pcre2_jit_free_unused_memory_8 ( pcre2_general_context_8 * )
@@ -2240,7 +2360,7 @@ extern void pcre2_jit_free_unused_memory_8 ( pcre2_general_context_8 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_jit_free_unused_memory_8`](../text.lm2#L6059):**
+**Call shape [`pcre2_jit_free_unused_memory_8`](../text.lm2#L7110):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_free_unused_memory_8(input_arg1)
@@ -2260,13 +2380,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
-| `arg2` | `c.PCRE2_SPTR16` | — |
+| `arg1` | `@const_pcre2_code_16` | — |
+| `arg2` | `PCRE2_SPTR16` | — |
 | `arg3` | `size_t` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.uint32_t` | — |
-| `arg6` | `@c.pcre2_match_data_16` | — |
-| `arg7` | `@c.pcre2_match_context_16` | — |
+| `arg5` | `uint32_t` | — |
+| `arg6` | `@pcre2_match_data_16` | — |
+| `arg7` | `@pcre2_match_context_16` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_jit_match_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , size_t , uint32_t , pcre2_match_data_16 * , pcre2_match_context_16 * )
@@ -2274,7 +2396,7 @@ extern int pcre2_jit_match_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_jit_match_16`](../text.lm2#L3878):**
+**Call shape [`pcre2_jit_match_16`](../text.lm2#L4516):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -2294,13 +2416,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
-| `arg2` | `c.PCRE2_SPTR32` | — |
+| `arg1` | `@const_pcre2_code_32` | — |
+| `arg2` | `PCRE2_SPTR32` | — |
 | `arg3` | `size_t` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.uint32_t` | — |
-| `arg6` | `@c.pcre2_match_data_32` | — |
-| `arg7` | `@c.pcre2_match_context_32` | — |
+| `arg5` | `uint32_t` | — |
+| `arg6` | `@pcre2_match_data_32` | — |
+| `arg7` | `@pcre2_match_context_32` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_jit_match_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , size_t , uint32_t , pcre2_match_data_32 * , pcre2_match_context_32 * )
@@ -2308,7 +2432,7 @@ extern int pcre2_jit_match_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_jit_match_32`](../text.lm2#L4029):**
+**Call shape [`pcre2_jit_match_32`](../text.lm2#L4643):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -2328,13 +2452,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
-| `arg2` | `c.PCRE2_SPTR8` | — |
+| `arg1` | `@const_pcre2_code_8` | — |
+| `arg2` | `PCRE2_SPTR8` | — |
 | `arg3` | `size_t` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.uint32_t` | — |
-| `arg6` | `@c.pcre2_match_data_8` | — |
-| `arg7` | `@c.pcre2_match_context_8` | — |
+| `arg5` | `uint32_t` | — |
+| `arg6` | `@pcre2_match_data_8` | — |
+| `arg7` | `@pcre2_match_context_8` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_jit_match_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , size_t , uint32_t , pcre2_match_data_8 * , pcre2_match_context_8 * )
@@ -2342,7 +2468,7 @@ extern int pcre2_jit_match_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , siz
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_jit_match_8`](../text.lm2#L4258):**
+**Call shape [`pcre2_jit_match_8`](../text.lm2#L4830):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -2362,8 +2488,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_16` | — |
-| `arg2` | `c.pcre2_jit_callback_16` | — |
+| `arg1` | `@pcre2_match_context_16` | — |
+| `arg2` | `pcre2_jit_callback_16` | — |
 | `arg3` | `@` | — |
 
 ```c
@@ -2372,7 +2498,7 @@ extern void pcre2_jit_stack_assign_16 ( pcre2_match_context_16 * , pcre2_jit_cal
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_jit_stack_assign_16`](../text.lm2#L4969):**
+**Call shape [`pcre2_jit_stack_assign_16`](../text.lm2#L5293):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_stack_assign_16(input_arg1 input_arg2 input_arg3)
@@ -2392,8 +2518,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_32` | — |
-| `arg2` | `c.pcre2_jit_callback_32` | — |
+| `arg1` | `@pcre2_match_context_32` | — |
+| `arg2` | `pcre2_jit_callback_32` | — |
 | `arg3` | `@` | — |
 
 ```c
@@ -2402,7 +2528,7 @@ extern void pcre2_jit_stack_assign_32 ( pcre2_match_context_32 * , pcre2_jit_cal
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_jit_stack_assign_32`](../text.lm2#L5082):**
+**Call shape [`pcre2_jit_stack_assign_32`](../text.lm2#L5406):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_stack_assign_32(input_arg1 input_arg2 input_arg3)
@@ -2422,8 +2548,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_8` | — |
-| `arg2` | `c.pcre2_jit_callback_8` | — |
+| `arg1` | `@pcre2_match_context_8` | — |
+| `arg2` | `pcre2_jit_callback_8` | — |
 | `arg3` | `@` | — |
 
 ```c
@@ -2432,7 +2558,7 @@ extern void pcre2_jit_stack_assign_8 ( pcre2_match_context_8 * , pcre2_jit_callb
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_jit_stack_assign_8`](../text.lm2#L5195):**
+**Call shape [`pcre2_jit_stack_assign_8`](../text.lm2#L5519):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_stack_assign_8(input_arg1 input_arg2 input_arg3)
@@ -2454,7 +2580,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `arg1` | `size_t` | — |
 | `arg2` | `size_t` | — |
-| `arg3` | `@c.pcre2_general_context_16` | — |
+| `arg3` | `@pcre2_general_context_16` | — |
+
+**LMX result type:** `@pcre2_jit_stack_16`.
 
 ```c
 extern pcre2_jit_stack_16 * pcre2_jit_stack_create_16 ( size_t , size_t , pcre2_general_context_16 * )
@@ -2462,7 +2590,7 @@ extern pcre2_jit_stack_16 * pcre2_jit_stack_create_16 ( size_t , size_t , pcre2_
 
 **Native result:** `pcre2_jit_stack_16 *`.
 
-**Call shape [`pcre2_jit_stack_create_16`](../text.lm2#L5677):**
+**Call shape [`pcre2_jit_stack_create_16`](../text.lm2#L6113):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_stack_create_16(input_arg1 input_arg2 input_arg3)
@@ -2484,7 +2612,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `arg1` | `size_t` | — |
 | `arg2` | `size_t` | — |
-| `arg3` | `@c.pcre2_general_context_32` | — |
+| `arg3` | `@pcre2_general_context_32` | — |
+
+**LMX result type:** `@pcre2_jit_stack_32`.
 
 ```c
 extern pcre2_jit_stack_32 * pcre2_jit_stack_create_32 ( size_t , size_t , pcre2_general_context_32 * )
@@ -2492,7 +2622,7 @@ extern pcre2_jit_stack_32 * pcre2_jit_stack_create_32 ( size_t , size_t , pcre2_
 
 **Native result:** `pcre2_jit_stack_32 *`.
 
-**Call shape [`pcre2_jit_stack_create_32`](../text.lm2#L5691):**
+**Call shape [`pcre2_jit_stack_create_32`](../text.lm2#L6127):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_stack_create_32(input_arg1 input_arg2 input_arg3)
@@ -2514,7 +2644,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `arg1` | `size_t` | — |
 | `arg2` | `size_t` | — |
-| `arg3` | `@c.pcre2_general_context_8` | — |
+| `arg3` | `@pcre2_general_context_8` | — |
+
+**LMX result type:** `@pcre2_jit_stack_8`.
 
 ```c
 extern pcre2_jit_stack_8 * pcre2_jit_stack_create_8 ( size_t , size_t , pcre2_general_context_8 * )
@@ -2522,7 +2654,7 @@ extern pcre2_jit_stack_8 * pcre2_jit_stack_create_8 ( size_t , size_t , pcre2_ge
 
 **Native result:** `pcre2_jit_stack_8 *`.
 
-**Call shape [`pcre2_jit_stack_create_8`](../text.lm2#L5705):**
+**Call shape [`pcre2_jit_stack_create_8`](../text.lm2#L6141):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_stack_create_8(input_arg1 input_arg2 input_arg3)
@@ -2542,7 +2674,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_jit_stack_16` | — |
+| `arg1` | `@pcre2_jit_stack_16` | — |
 
 ```c
 extern void pcre2_jit_stack_free_16 ( pcre2_jit_stack_16 * )
@@ -2550,7 +2682,7 @@ extern void pcre2_jit_stack_free_16 ( pcre2_jit_stack_16 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_jit_stack_free_16`](../text.lm2#L6068):**
+**Call shape [`pcre2_jit_stack_free_16`](../text.lm2#L7119):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_stack_free_16(input_arg1)
@@ -2570,7 +2702,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_jit_stack_32` | — |
+| `arg1` | `@pcre2_jit_stack_32` | — |
 
 ```c
 extern void pcre2_jit_stack_free_32 ( pcre2_jit_stack_32 * )
@@ -2578,7 +2710,7 @@ extern void pcre2_jit_stack_free_32 ( pcre2_jit_stack_32 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_jit_stack_free_32`](../text.lm2#L6077):**
+**Call shape [`pcre2_jit_stack_free_32`](../text.lm2#L7128):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_stack_free_32(input_arg1)
@@ -2598,7 +2730,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_jit_stack_8` | — |
+| `arg1` | `@pcre2_jit_stack_8` | — |
 
 ```c
 extern void pcre2_jit_stack_free_8 ( pcre2_jit_stack_8 * )
@@ -2606,7 +2738,7 @@ extern void pcre2_jit_stack_free_8 ( pcre2_jit_stack_8 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_jit_stack_free_8`](../text.lm2#L6086):**
+**Call shape [`pcre2_jit_stack_free_8`](../text.lm2#L7137):**
 
 ```lm2
 text\regex\pcre2\pcre2_jit_stack_free_8(input_arg1)
@@ -2626,7 +2758,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_16` | — |
+| `arg1` | `@pcre2_general_context_16` | — |
+
+**LMX result type:** `const_uint8_t_ptr`.
 
 ```c
 extern const uint8_t * pcre2_maketables_16 ( pcre2_general_context_16 * )
@@ -2634,7 +2768,7 @@ extern const uint8_t * pcre2_maketables_16 ( pcre2_general_context_16 * )
 
 **Native result:** `const uint8_t *`.
 
-**Call shape [`pcre2_maketables_16`](../text.lm2#L5901):**
+**Call shape [`pcre2_maketables_16`](../text.lm2#L6952):**
 
 ```lm2
 text\regex\pcre2\pcre2_maketables_16(input_arg1)
@@ -2654,7 +2788,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_32` | — |
+| `arg1` | `@pcre2_general_context_32` | — |
+
+**LMX result type:** `const_uint8_t_ptr`.
 
 ```c
 extern const uint8_t * pcre2_maketables_32 ( pcre2_general_context_32 * )
@@ -2662,7 +2798,7 @@ extern const uint8_t * pcre2_maketables_32 ( pcre2_general_context_32 * )
 
 **Native result:** `const uint8_t *`.
 
-**Call shape [`pcre2_maketables_32`](../text.lm2#L5960):**
+**Call shape [`pcre2_maketables_32`](../text.lm2#L7011):**
 
 ```lm2
 text\regex\pcre2\pcre2_maketables_32(input_arg1)
@@ -2682,7 +2818,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_8` | — |
+| `arg1` | `@pcre2_general_context_8` | — |
+
+**LMX result type:** `const_uint8_t_ptr`.
 
 ```c
 extern const uint8_t * pcre2_maketables_8 ( pcre2_general_context_8 * )
@@ -2690,7 +2828,7 @@ extern const uint8_t * pcre2_maketables_8 ( pcre2_general_context_8 * )
 
 **Native result:** `const uint8_t *`.
 
-**Call shape [`pcre2_maketables_8`](../text.lm2#L6019):**
+**Call shape [`pcre2_maketables_8`](../text.lm2#L7070):**
 
 ```lm2
 text\regex\pcre2\pcre2_maketables_8(input_arg1)
@@ -2710,8 +2848,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_16` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
+| `arg1` | `@pcre2_general_context_16` | — |
+| `arg2` | `const_uint8_t_ptr` | — |
 
 ```c
 extern void pcre2_maketables_free_16 ( pcre2_general_context_16 * , const uint8_t * )
@@ -2719,7 +2857,7 @@ extern void pcre2_maketables_free_16 ( pcre2_general_context_16 * , const uint8_
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_maketables_free_16`](../text.lm2#L4876):**
+**Call shape [`pcre2_maketables_free_16`](../text.lm2#L5258):**
 
 ```lm2
 text\regex\pcre2\pcre2_maketables_free_16(input_arg1 input_arg2)
@@ -2739,8 +2877,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_32` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
+| `arg1` | `@pcre2_general_context_32` | — |
+| `arg2` | `const_uint8_t_ptr` | — |
 
 ```c
 extern void pcre2_maketables_free_32 ( pcre2_general_context_32 * , const uint8_t * )
@@ -2748,7 +2886,7 @@ extern void pcre2_maketables_free_32 ( pcre2_general_context_32 * , const uint8_
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_maketables_free_32`](../text.lm2#L4887):**
+**Call shape [`pcre2_maketables_free_32`](../text.lm2#L5269):**
 
 ```lm2
 text\regex\pcre2\pcre2_maketables_free_32(input_arg1 input_arg2)
@@ -2768,8 +2906,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_8` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
+| `arg1` | `@pcre2_general_context_8` | — |
+| `arg2` | `const_uint8_t_ptr` | — |
 
 ```c
 extern void pcre2_maketables_free_8 ( pcre2_general_context_8 * , const uint8_t * )
@@ -2777,7 +2915,7 @@ extern void pcre2_maketables_free_8 ( pcre2_general_context_8 * , const uint8_t 
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_maketables_free_8`](../text.lm2#L4898):**
+**Call shape [`pcre2_maketables_free_8`](../text.lm2#L5280):**
 
 ```lm2
 text\regex\pcre2\pcre2_maketables_free_8(input_arg1 input_arg2)
@@ -2797,13 +2935,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
-| `arg2` | `c.PCRE2_SPTR16` | — |
+| `arg1` | `@const_pcre2_code_16` | — |
+| `arg2` | `PCRE2_SPTR16` | — |
 | `arg3` | `size_t` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.uint32_t` | — |
-| `arg6` | `@c.pcre2_match_data_16` | — |
-| `arg7` | `@c.pcre2_match_context_16` | — |
+| `arg5` | `uint32_t` | — |
+| `arg6` | `@pcre2_match_data_16` | — |
+| `arg7` | `@pcre2_match_context_16` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_match_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , size_t , uint32_t , pcre2_match_data_16 * , pcre2_match_context_16 * )
@@ -2811,7 +2951,7 @@ extern int pcre2_match_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , size
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_match_16`](../text.lm2#L3889):**
+**Call shape [`pcre2_match_16`](../text.lm2#L4527):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -2831,13 +2971,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
-| `arg2` | `c.PCRE2_SPTR32` | — |
+| `arg1` | `@const_pcre2_code_32` | — |
+| `arg2` | `PCRE2_SPTR32` | — |
 | `arg3` | `size_t` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.uint32_t` | — |
-| `arg6` | `@c.pcre2_match_data_32` | — |
-| `arg7` | `@c.pcre2_match_context_32` | — |
+| `arg5` | `uint32_t` | — |
+| `arg6` | `@pcre2_match_data_32` | — |
+| `arg7` | `@pcre2_match_context_32` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_match_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , size_t , uint32_t , pcre2_match_data_32 * , pcre2_match_context_32 * )
@@ -2845,7 +2987,7 @@ extern int pcre2_match_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , size
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_match_32`](../text.lm2#L4040):**
+**Call shape [`pcre2_match_32`](../text.lm2#L4654):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -2865,13 +3007,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
-| `arg2` | `c.PCRE2_SPTR8` | — |
+| `arg1` | `@const_pcre2_code_8` | — |
+| `arg2` | `PCRE2_SPTR8` | — |
 | `arg3` | `size_t` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.uint32_t` | — |
-| `arg6` | `@c.pcre2_match_data_8` | — |
-| `arg7` | `@c.pcre2_match_context_8` | — |
+| `arg5` | `uint32_t` | — |
+| `arg6` | `@pcre2_match_data_8` | — |
+| `arg7` | `@pcre2_match_context_8` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_match_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , size_t , uint32_t , pcre2_match_data_8 * , pcre2_match_context_8 * )
@@ -2879,7 +3023,7 @@ extern int pcre2_match_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , size_t 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_match_8`](../text.lm2#L4269):**
+**Call shape [`pcre2_match_8`](../text.lm2#L4841):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -2899,7 +3043,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_16` | — |
+| `arg1` | `@pcre2_match_context_16` | — |
+
+**LMX result type:** `@pcre2_match_context_16`.
 
 ```c
 extern pcre2_match_context_16 * pcre2_match_context_copy_16 ( pcre2_match_context_16 * )
@@ -2907,7 +3053,7 @@ extern pcre2_match_context_16 * pcre2_match_context_copy_16 ( pcre2_match_contex
 
 **Native result:** `pcre2_match_context_16 *`.
 
-**Call shape [`pcre2_match_context_copy_16`](../text.lm2#L6096):**
+**Call shape [`pcre2_match_context_copy_16`](../text.lm2#L7147):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_context_copy_16(input_arg1)
@@ -2927,7 +3073,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_32` | — |
+| `arg1` | `@pcre2_match_context_32` | — |
+
+**LMX result type:** `@pcre2_match_context_32`.
 
 ```c
 extern pcre2_match_context_32 * pcre2_match_context_copy_32 ( pcre2_match_context_32 * )
@@ -2935,7 +3083,7 @@ extern pcre2_match_context_32 * pcre2_match_context_copy_32 ( pcre2_match_contex
 
 **Native result:** `pcre2_match_context_32 *`.
 
-**Call shape [`pcre2_match_context_copy_32`](../text.lm2#L6114):**
+**Call shape [`pcre2_match_context_copy_32`](../text.lm2#L7165):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_context_copy_32(input_arg1)
@@ -2955,7 +3103,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_8` | — |
+| `arg1` | `@pcre2_match_context_8` | — |
+
+**LMX result type:** `@pcre2_match_context_8`.
 
 ```c
 extern pcre2_match_context_8 * pcre2_match_context_copy_8 ( pcre2_match_context_8 * )
@@ -2963,7 +3113,7 @@ extern pcre2_match_context_8 * pcre2_match_context_copy_8 ( pcre2_match_context_
 
 **Native result:** `pcre2_match_context_8 *`.
 
-**Call shape [`pcre2_match_context_copy_8`](../text.lm2#L6132):**
+**Call shape [`pcre2_match_context_copy_8`](../text.lm2#L7183):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_context_copy_8(input_arg1)
@@ -2983,7 +3133,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_16` | — |
+| `arg1` | `@pcre2_general_context_16` | — |
+
+**LMX result type:** `@pcre2_match_context_16`.
 
 ```c
 extern pcre2_match_context_16 * pcre2_match_context_create_16 ( pcre2_general_context_16 * )
@@ -2991,7 +3143,7 @@ extern pcre2_match_context_16 * pcre2_match_context_create_16 ( pcre2_general_co
 
 **Native result:** `pcre2_match_context_16 *`.
 
-**Call shape [`pcre2_match_context_create_16`](../text.lm2#L5928):**
+**Call shape [`pcre2_match_context_create_16`](../text.lm2#L6979):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_context_create_16(input_arg1)
@@ -3011,7 +3163,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_32` | — |
+| `arg1` | `@pcre2_general_context_32` | — |
+
+**LMX result type:** `@pcre2_match_context_32`.
 
 ```c
 extern pcre2_match_context_32 * pcre2_match_context_create_32 ( pcre2_general_context_32 * )
@@ -3019,7 +3173,7 @@ extern pcre2_match_context_32 * pcre2_match_context_create_32 ( pcre2_general_co
 
 **Native result:** `pcre2_match_context_32 *`.
 
-**Call shape [`pcre2_match_context_create_32`](../text.lm2#L5987):**
+**Call shape [`pcre2_match_context_create_32`](../text.lm2#L7038):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_context_create_32(input_arg1)
@@ -3039,7 +3193,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_general_context_8` | — |
+| `arg1` | `@pcre2_general_context_8` | — |
+
+**LMX result type:** `@pcre2_match_context_8`.
 
 ```c
 extern pcre2_match_context_8 * pcre2_match_context_create_8 ( pcre2_general_context_8 * )
@@ -3047,7 +3203,7 @@ extern pcre2_match_context_8 * pcre2_match_context_create_8 ( pcre2_general_cont
 
 **Native result:** `pcre2_match_context_8 *`.
 
-**Call shape [`pcre2_match_context_create_8`](../text.lm2#L6046):**
+**Call shape [`pcre2_match_context_create_8`](../text.lm2#L7097):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_context_create_8(input_arg1)
@@ -3067,7 +3223,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_16` | — |
+| `arg1` | `@pcre2_match_context_16` | — |
 
 ```c
 extern void pcre2_match_context_free_16 ( pcre2_match_context_16 * )
@@ -3075,7 +3231,7 @@ extern void pcre2_match_context_free_16 ( pcre2_match_context_16 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_match_context_free_16`](../text.lm2#L6104):**
+**Call shape [`pcre2_match_context_free_16`](../text.lm2#L7155):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_context_free_16(input_arg1)
@@ -3095,7 +3251,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_32` | — |
+| `arg1` | `@pcre2_match_context_32` | — |
 
 ```c
 extern void pcre2_match_context_free_32 ( pcre2_match_context_32 * )
@@ -3103,7 +3259,7 @@ extern void pcre2_match_context_free_32 ( pcre2_match_context_32 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_match_context_free_32`](../text.lm2#L6122):**
+**Call shape [`pcre2_match_context_free_32`](../text.lm2#L7173):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_context_free_32(input_arg1)
@@ -3123,7 +3279,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_8` | — |
+| `arg1` | `@pcre2_match_context_8` | — |
 
 ```c
 extern void pcre2_match_context_free_8 ( pcre2_match_context_8 * )
@@ -3131,7 +3287,7 @@ extern void pcre2_match_context_free_8 ( pcre2_match_context_8 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_match_context_free_8`](../text.lm2#L6140):**
+**Call shape [`pcre2_match_context_free_8`](../text.lm2#L7191):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_context_free_8(input_arg1)
@@ -3151,8 +3307,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
-| `arg2` | `@c.pcre2_general_context_16` | — |
+| `arg1` | `uint32_t` | — |
+| `arg2` | `@pcre2_general_context_16` | — |
+
+**LMX result type:** `@pcre2_match_data_16`.
 
 ```c
 extern pcre2_match_data_16 * pcre2_match_data_create_16 ( uint32_t , pcre2_general_context_16 * )
@@ -3160,7 +3318,7 @@ extern pcre2_match_data_16 * pcre2_match_data_create_16 ( uint32_t , pcre2_gener
 
 **Native result:** `pcre2_match_data_16 *`.
 
-**Call shape [`pcre2_match_data_create_16`](../text.lm2#L4433):**
+**Call shape [`pcre2_match_data_create_16`](../text.lm2#L6177):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_data_create_16(input_arg1 input_arg2)
@@ -3180,8 +3338,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
-| `arg2` | `@c.pcre2_general_context_32` | — |
+| `arg1` | `uint32_t` | — |
+| `arg2` | `@pcre2_general_context_32` | — |
+
+**LMX result type:** `@pcre2_match_data_32`.
 
 ```c
 extern pcre2_match_data_32 * pcre2_match_data_create_32 ( uint32_t , pcre2_general_context_32 * )
@@ -3189,7 +3349,7 @@ extern pcre2_match_data_32 * pcre2_match_data_create_32 ( uint32_t , pcre2_gener
 
 **Native result:** `pcre2_match_data_32 *`.
 
-**Call shape [`pcre2_match_data_create_32`](../text.lm2#L4445):**
+**Call shape [`pcre2_match_data_create_32`](../text.lm2#L6189):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_data_create_32(input_arg1 input_arg2)
@@ -3209,8 +3369,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
-| `arg2` | `@c.pcre2_general_context_8` | — |
+| `arg1` | `uint32_t` | — |
+| `arg2` | `@pcre2_general_context_8` | — |
+
+**LMX result type:** `@pcre2_match_data_8`.
 
 ```c
 extern pcre2_match_data_8 * pcre2_match_data_create_8 ( uint32_t , pcre2_general_context_8 * )
@@ -3218,7 +3380,7 @@ extern pcre2_match_data_8 * pcre2_match_data_create_8 ( uint32_t , pcre2_general
 
 **Native result:** `pcre2_match_data_8 *`.
 
-**Call shape [`pcre2_match_data_create_8`](../text.lm2#L4457):**
+**Call shape [`pcre2_match_data_create_8`](../text.lm2#L6201):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_data_create_8(input_arg1 input_arg2)
@@ -3238,8 +3400,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
-| `arg2` | `@c.pcre2_general_context_16` | — |
+| `arg1` | `@const_pcre2_code_16` | — |
+| `arg2` | `@pcre2_general_context_16` | — |
+
+**LMX result type:** `@pcre2_match_data_16`.
 
 ```c
 extern pcre2_match_data_16 * pcre2_match_data_create_from_pattern_16 ( const pcre2_code_16 * , pcre2_general_context_16 * )
@@ -3247,7 +3411,7 @@ extern pcre2_match_data_16 * pcre2_match_data_create_from_pattern_16 ( const pcr
 
 **Native result:** `pcre2_match_data_16 *`.
 
-**Call shape [`pcre2_match_data_create_from_pattern_16`](../text.lm2#L3971):**
+**Call shape [`pcre2_match_data_create_from_pattern_16`](../text.lm2#L4553):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_data_create_from_pattern_16(input_arg1 input_arg2)
@@ -3267,8 +3431,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
-| `arg2` | `@c.pcre2_general_context_32` | — |
+| `arg1` | `@const_pcre2_code_32` | — |
+| `arg2` | `@pcre2_general_context_32` | — |
+
+**LMX result type:** `@pcre2_match_data_32`.
 
 ```c
 extern pcre2_match_data_32 * pcre2_match_data_create_from_pattern_32 ( const pcre2_code_32 * , pcre2_general_context_32 * )
@@ -3276,7 +3442,7 @@ extern pcre2_match_data_32 * pcre2_match_data_create_from_pattern_32 ( const pcr
 
 **Native result:** `pcre2_match_data_32 *`.
 
-**Call shape [`pcre2_match_data_create_from_pattern_32`](../text.lm2#L4052):**
+**Call shape [`pcre2_match_data_create_from_pattern_32`](../text.lm2#L4710):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_data_create_from_pattern_32(input_arg1 input_arg2)
@@ -3296,8 +3462,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
-| `arg2` | `@c.pcre2_general_context_8` | — |
+| `arg1` | `@const_pcre2_code_8` | — |
+| `arg2` | `@pcre2_general_context_8` | — |
+
+**LMX result type:** `@pcre2_match_data_8`.
 
 ```c
 extern pcre2_match_data_8 * pcre2_match_data_create_from_pattern_8 ( const pcre2_code_8 * , pcre2_general_context_8 * )
@@ -3305,7 +3473,7 @@ extern pcre2_match_data_8 * pcre2_match_data_create_from_pattern_8 ( const pcre2
 
 **Native result:** `pcre2_match_data_8 *`.
 
-**Call shape [`pcre2_match_data_create_from_pattern_8`](../text.lm2#L4339):**
+**Call shape [`pcre2_match_data_create_from_pattern_8`](../text.lm2#L4867):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_data_create_from_pattern_8(input_arg1 input_arg2)
@@ -3325,7 +3493,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg1` | `@pcre2_match_data_16` | — |
 
 ```c
 extern void pcre2_match_data_free_16 ( pcre2_match_data_16 * )
@@ -3333,7 +3501,7 @@ extern void pcre2_match_data_free_16 ( pcre2_match_data_16 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_match_data_free_16`](../text.lm2#L6195):**
+**Call shape [`pcre2_match_data_free_16`](../text.lm2#L7246):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_data_free_16(input_arg1)
@@ -3353,7 +3521,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg1` | `@pcre2_match_data_32` | — |
 
 ```c
 extern void pcre2_match_data_free_32 ( pcre2_match_data_32 * )
@@ -3361,7 +3529,7 @@ extern void pcre2_match_data_free_32 ( pcre2_match_data_32 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_match_data_free_32`](../text.lm2#L6250):**
+**Call shape [`pcre2_match_data_free_32`](../text.lm2#L7301):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_data_free_32(input_arg1)
@@ -3381,7 +3549,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg1` | `@pcre2_match_data_8` | — |
 
 ```c
 extern void pcre2_match_data_free_8 ( pcre2_match_data_8 * )
@@ -3389,7 +3557,7 @@ extern void pcre2_match_data_free_8 ( pcre2_match_data_8 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_match_data_free_8`](../text.lm2#L6305):**
+**Call shape [`pcre2_match_data_free_8`](../text.lm2#L7356):**
 
 ```lm2
 text\regex\pcre2\pcre2_match_data_free_8(input_arg1)
@@ -3409,9 +3577,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg1` | `@pcre2_match_data_16` | — |
 | `arg2` | `@size_t` | — |
-| `arg3` | `@c.uint32_t` | — |
+| `arg3` | `@uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_next_match_16 ( pcre2_match_data_16 * , size_t * , uint32_t * )
@@ -3419,7 +3589,7 @@ extern int pcre2_next_match_16 ( pcre2_match_data_16 * , size_t * , uint32_t * )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_next_match_16`](../text.lm2#L5357):**
+**Call shape [`pcre2_next_match_16`](../text.lm2#L5693):**
 
 ```lm2
 text\regex\pcre2\pcre2_next_match_16(input_arg1 input_arg2 input_arg3)
@@ -3439,9 +3609,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg1` | `@pcre2_match_data_32` | — |
 | `arg2` | `@size_t` | — |
-| `arg3` | `@c.uint32_t` | — |
+| `arg3` | `@uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_next_match_32 ( pcre2_match_data_32 * , size_t * , uint32_t * )
@@ -3449,7 +3621,7 @@ extern int pcre2_next_match_32 ( pcre2_match_data_32 * , size_t * , uint32_t * )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_next_match_32`](../text.lm2#L5477):**
+**Call shape [`pcre2_next_match_32`](../text.lm2#L5813):**
 
 ```lm2
 text\regex\pcre2\pcre2_next_match_32(input_arg1 input_arg2 input_arg3)
@@ -3469,9 +3641,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg1` | `@pcre2_match_data_8` | — |
 | `arg2` | `@size_t` | — |
-| `arg3` | `@c.uint32_t` | — |
+| `arg3` | `@uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_next_match_8 ( pcre2_match_data_8 * , size_t * , uint32_t * )
@@ -3479,7 +3653,7 @@ extern int pcre2_next_match_8 ( pcre2_match_data_8 * , size_t * , uint32_t * )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_next_match_8`](../text.lm2#L5597):**
+**Call shape [`pcre2_next_match_8`](../text.lm2#L5933):**
 
 ```lm2
 text\regex\pcre2\pcre2_next_match_8(input_arg1 input_arg2 input_arg3)
@@ -3499,12 +3673,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.PCRE2_SPTR16` | — |
+| `arg1` | `PCRE2_SPTR16` | — |
 | `arg2` | `size_t` | — |
-| `arg3` | `c.uint32_t` | — |
-| `arg4` | `@@c.PCRE2_UCHAR16` | — |
+| `arg3` | `uint32_t` | — |
+| `arg4` | `@@PCRE2_UCHAR16` | — |
 | `arg5` | `@size_t` | — |
-| `arg6` | `@c.pcre2_convert_context_16` | — |
+| `arg6` | `@pcre2_convert_context_16` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_pattern_convert_16 ( PCRE2_SPTR16 , size_t , uint32_t , PCRE2_UCHAR16 * * , size_t * , pcre2_convert_context_16 * )
@@ -3512,7 +3688,7 @@ extern int pcre2_pattern_convert_16 ( PCRE2_SPTR16 , size_t , uint32_t , PCRE2_U
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_pattern_convert_16`](../text.lm2#L3734):**
+**Call shape [`pcre2_pattern_convert_16`](../text.lm2#L4228):**
 
 ```lm2
 text\regex\pcre2\pcre2_pattern_convert_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -3532,12 +3708,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.PCRE2_SPTR32` | — |
+| `arg1` | `PCRE2_SPTR32` | — |
 | `arg2` | `size_t` | — |
-| `arg3` | `c.uint32_t` | — |
-| `arg4` | `@@c.PCRE2_UCHAR32` | — |
+| `arg3` | `uint32_t` | — |
+| `arg4` | `@@PCRE2_UCHAR32` | — |
 | `arg5` | `@size_t` | — |
-| `arg6` | `@c.pcre2_convert_context_32` | — |
+| `arg6` | `@pcre2_convert_context_32` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_pattern_convert_32 ( PCRE2_SPTR32 , size_t , uint32_t , PCRE2_UCHAR32 * * , size_t * , pcre2_convert_context_32 * )
@@ -3545,7 +3723,7 @@ extern int pcre2_pattern_convert_32 ( PCRE2_SPTR32 , size_t , uint32_t , PCRE2_U
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_pattern_convert_32`](../text.lm2#L3774):**
+**Call shape [`pcre2_pattern_convert_32`](../text.lm2#L4268):**
 
 ```lm2
 text\regex\pcre2\pcre2_pattern_convert_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -3565,12 +3743,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.PCRE2_SPTR8` | — |
+| `arg1` | `PCRE2_SPTR8` | — |
 | `arg2` | `size_t` | — |
-| `arg3` | `c.uint32_t` | — |
-| `arg4` | `@@c.PCRE2_UCHAR8` | — |
+| `arg3` | `uint32_t` | — |
+| `arg4` | `@@PCRE2_UCHAR8` | — |
 | `arg5` | `@size_t` | — |
-| `arg6` | `@c.pcre2_convert_context_8` | — |
+| `arg6` | `@pcre2_convert_context_8` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_pattern_convert_8 ( PCRE2_SPTR8 , size_t , uint32_t , PCRE2_UCHAR8 * * , size_t * , pcre2_convert_context_8 * )
@@ -3578,7 +3758,7 @@ extern int pcre2_pattern_convert_8 ( PCRE2_SPTR8 , size_t , uint32_t , PCRE2_UCH
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_pattern_convert_8`](../text.lm2#L3814):**
+**Call shape [`pcre2_pattern_convert_8`](../text.lm2#L4308):**
 
 ```lm2
 text\regex\pcre2\pcre2_pattern_convert_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -3598,9 +3778,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@const_pcre2_code_16` | — |
+| `arg2` | `uint32_t` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_pattern_info_16 ( const pcre2_code_16 * , uint32_t , void * )
@@ -3608,7 +3790,7 @@ extern int pcre2_pattern_info_16 ( const pcre2_code_16 * , uint32_t , void * )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_pattern_info_16`](../text.lm2#L3929):**
+**Call shape [`pcre2_pattern_info_16`](../text.lm2#L4567):**
 
 ```lm2
 text\regex\pcre2\pcre2_pattern_info_16(input_arg1 input_arg2 input_arg3)
@@ -3628,9 +3810,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@const_pcre2_code_32` | — |
+| `arg2` | `uint32_t` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_pattern_info_32 ( const pcre2_code_32 * , uint32_t , void * )
@@ -3638,7 +3822,7 @@ extern int pcre2_pattern_info_32 ( const pcre2_code_32 * , uint32_t , void * )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_pattern_info_32`](../text.lm2#L4148):**
+**Call shape [`pcre2_pattern_info_32`](../text.lm2#L4724):**
 
 ```lm2
 text\regex\pcre2\pcre2_pattern_info_32(input_arg1 input_arg2 input_arg3)
@@ -3658,9 +3842,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@const_pcre2_code_8` | — |
+| `arg2` | `uint32_t` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_pattern_info_8 ( const pcre2_code_8 * , uint32_t , void * )
@@ -3668,7 +3854,7 @@ extern int pcre2_pattern_info_8 ( const pcre2_code_8 * , uint32_t , void * )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_pattern_info_8`](../text.lm2#L4327):**
+**Call shape [`pcre2_pattern_info_8`](../text.lm2#L4881):**
 
 ```lm2
 text\regex\pcre2\pcre2_pattern_info_8(input_arg1 input_arg2 input_arg3)
@@ -3688,9 +3874,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.regex_t` | points to a structure for recording the compiled expression |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_char_7bd29da253` | the pattern to compile |
+| `arg1` | `@regex_t` | points to a structure for recording the compiled expression |
+| `arg2` | `const_char_ptr` | the pattern to compile |
 | `arg3` | `int` | compilation flags |
+
+**LMX result type:** `int_PCRE2_CALL_CONVENTION`.
 
 ```c
 PCRE2POSIX_EXP_DECL int PCRE2_CALL_CONVENTION pcre2_regcomp ( regex_t * , const char * , int )
@@ -3706,7 +3894,7 @@ cflags      compilation flags
 **Result:** 0 on success
 various non-zero codes on failure
 
-**Call shape [`pcre2_regcomp`](../text.lm2#L5615):**
+**Call shape [`pcre2_regcomp`](../text.lm2#L6099):**
 
 ```lm2
 text\regex\pcre2\pcre2_regcomp(input_arg1 input_arg2 input_arg3)
@@ -3725,9 +3913,11 @@ Source: [pcre2posix.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_regex_t_1eacb2c8a0` | — |
+| `arg2` | `@const_regex_t` | — |
 | `arg3` | `@char` | — |
 | `arg4` | `size_t` | — |
+
+**LMX result type:** `size_t_PCRE2_CALL_CONVENTION`.
 
 ```c
 PCRE2POSIX_EXP_DECL size_t PCRE2_CALL_CONVENTION pcre2_regerror ( int , const regex_t * , char * , size_t )
@@ -3737,7 +3927,7 @@ PCRE2POSIX_EXP_DECL size_t PCRE2_CALL_CONVENTION pcre2_regerror ( int , const re
 
 **Native result:** `size_t PCRE2_CALL_CONVENTION`.
 
-**Call shape [`pcre2_regerror`](../text.lm2#L4475):**
+**Call shape [`pcre2_regerror`](../text.lm2#L4368):**
 
 ```lm2
 text\regex\pcre2\pcre2_regerror(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3755,11 +3945,13 @@ Source: [pcre2posix.c:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_regex_t_1eacb2c8a0` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_char_7bd29da253` | — |
+| `arg1` | `@const_regex_t` | — |
+| `arg2` | `const_char_ptr` | — |
 | `arg3` | `size_t` | — |
-| `arg4` | `@c.regmatch_t` | — |
+| `arg4` | `@regmatch_t` | — |
 | `arg5` | `int` | — |
+
+**LMX result type:** `int_PCRE2_CALL_CONVENTION`.
 
 ```c
 PCRE2POSIX_EXP_DECL int PCRE2_CALL_CONVENTION pcre2_regexec ( const regex_t * , const char * , size_t , regmatch_t * , int )
@@ -3767,7 +3959,7 @@ PCRE2POSIX_EXP_DECL int PCRE2_CALL_CONVENTION pcre2_regexec ( const regex_t * , 
 
 **Native result:** `int PCRE2_CALL_CONVENTION`.
 
-**Call shape [`pcre2_regexec`](../text.lm2#L4357):**
+**Call shape [`pcre2_regexec`](../text.lm2#L4899):**
 
 ```lm2
 text\regex\pcre2\pcre2_regexec(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -3787,7 +3979,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.regex_t` | — |
+| `arg1` | `@regex_t` | — |
+
+**LMX result type:** `void_PCRE2_CALL_CONVENTION`.
 
 ```c
 PCRE2POSIX_EXP_DECL void PCRE2_CALL_CONVENTION pcre2_regfree ( regex_t * )
@@ -3797,7 +3991,7 @@ PCRE2POSIX_EXP_DECL void PCRE2_CALL_CONVENTION pcre2_regfree ( regex_t * )
 
 **Native result:** `void PCRE2_CALL_CONVENTION`.
 
-**Call shape [`pcre2_regfree`](../text.lm2#L6317):**
+**Call shape [`pcre2_regfree`](../text.lm2#L7395):**
 
 ```lm2
 text\regex\pcre2\pcre2_regfree(input_arg1)
@@ -3815,10 +4009,12 @@ Source: [pcre2posix.c:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@@c.pcre2_code_16` | — |
-| `arg2` | `c.int32_t` | — |
-| `arg3` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
-| `arg4` | `@c.pcre2_general_context_16` | — |
+| `arg1` | `@@pcre2_code_16` | — |
+| `arg2` | `int32_t` | — |
+| `arg3` | `const_uint8_t_ptr` | — |
+| `arg4` | `@pcre2_general_context_16` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t pcre2_serialize_decode_16 ( pcre2_code_16 * * , int32_t , const uint8_t * , pcre2_general_context_16 * )
@@ -3826,7 +4022,7 @@ extern int32_t pcre2_serialize_decode_16 ( pcre2_code_16 * * , int32_t , const u
 
 **Native result:** `int32_t`.
 
-**Call shape [`pcre2_serialize_decode_16`](../text.lm2#L5631):**
+**Call shape [`pcre2_serialize_decode_16`](../text.lm2#L6049):**
 
 ```lm2
 text\regex\pcre2\pcre2_serialize_decode_16(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3846,10 +4042,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@@c.pcre2_code_32` | — |
-| `arg2` | `c.int32_t` | — |
-| `arg3` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
-| `arg4` | `@c.pcre2_general_context_32` | — |
+| `arg1` | `@@pcre2_code_32` | — |
+| `arg2` | `int32_t` | — |
+| `arg3` | `const_uint8_t_ptr` | — |
+| `arg4` | `@pcre2_general_context_32` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t pcre2_serialize_decode_32 ( pcre2_code_32 * * , int32_t , const uint8_t * , pcre2_general_context_32 * )
@@ -3857,7 +4055,7 @@ extern int32_t pcre2_serialize_decode_32 ( pcre2_code_32 * * , int32_t , const u
 
 **Native result:** `int32_t`.
 
-**Call shape [`pcre2_serialize_decode_32`](../text.lm2#L5647):**
+**Call shape [`pcre2_serialize_decode_32`](../text.lm2#L6065):**
 
 ```lm2
 text\regex\pcre2\pcre2_serialize_decode_32(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3877,10 +4075,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@@c.pcre2_code_8` | — |
-| `arg2` | `c.int32_t` | — |
-| `arg3` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
-| `arg4` | `@c.pcre2_general_context_8` | — |
+| `arg1` | `@@pcre2_code_8` | — |
+| `arg2` | `int32_t` | — |
+| `arg3` | `const_uint8_t_ptr` | — |
+| `arg4` | `@pcre2_general_context_8` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t pcre2_serialize_decode_8 ( pcre2_code_8 * * , int32_t , const uint8_t * , pcre2_general_context_8 * )
@@ -3888,7 +4088,7 @@ extern int32_t pcre2_serialize_decode_8 ( pcre2_code_8 * * , int32_t , const uin
 
 **Native result:** `int32_t`.
 
-**Call shape [`pcre2_serialize_decode_8`](../text.lm2#L5663):**
+**Call shape [`pcre2_serialize_decode_8`](../text.lm2#L6081):**
 
 ```lm2
 text\regex\pcre2\pcre2_serialize_decode_8(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3908,11 +4108,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_73f5280b05` | — |
-| `arg2` | `c.int32_t` | — |
-| `arg3` | `@@c.uint8_t` | — |
+| `arg1` | `@@const_pcre2_code_16` | — |
+| `arg2` | `int32_t` | — |
+| `arg3` | `@@uint8_t` | — |
 | `arg4` | `@size_t` | — |
-| `arg5` | `@c.pcre2_general_context_16` | — |
+| `arg5` | `@pcre2_general_context_16` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t pcre2_serialize_encode_16 ( const pcre2_code_16 * * , int32_t , uint8_t * * , size_t * , pcre2_general_context_16 * )
@@ -3920,7 +4122,7 @@ extern int32_t pcre2_serialize_encode_16 ( const pcre2_code_16 * * , int32_t , u
 
 **Native result:** `int32_t`.
 
-**Call shape [`pcre2_serialize_encode_16`](../text.lm2#L3989):**
+**Call shape [`pcre2_serialize_encode_16`](../text.lm2#L5997):**
 
 ```lm2
 text\regex\pcre2\pcre2_serialize_encode_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -3940,11 +4142,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_a8560fbde2` | — |
-| `arg2` | `c.int32_t` | — |
-| `arg3` | `@@c.uint8_t` | — |
+| `arg1` | `@@const_pcre2_code_32` | — |
+| `arg2` | `int32_t` | — |
+| `arg3` | `@@uint8_t` | — |
 | `arg4` | `@size_t` | — |
-| `arg5` | `@c.pcre2_general_context_32` | — |
+| `arg5` | `@pcre2_general_context_32` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t pcre2_serialize_encode_32 ( const pcre2_code_32 * * , int32_t , uint8_t * * , size_t * , pcre2_general_context_32 * )
@@ -3952,7 +4156,7 @@ extern int32_t pcre2_serialize_encode_32 ( const pcre2_code_32 * * , int32_t , u
 
 **Native result:** `int32_t`.
 
-**Call shape [`pcre2_serialize_encode_32`](../text.lm2#L4007):**
+**Call shape [`pcre2_serialize_encode_32`](../text.lm2#L6015):**
 
 ```lm2
 text\regex\pcre2\pcre2_serialize_encode_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -3972,11 +4176,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_6ec419e0c7` | — |
-| `arg2` | `c.int32_t` | — |
-| `arg3` | `@@c.uint8_t` | — |
+| `arg1` | `@@const_pcre2_code_8` | — |
+| `arg2` | `int32_t` | — |
+| `arg3` | `@@uint8_t` | — |
 | `arg4` | `@size_t` | — |
-| `arg5` | `@c.pcre2_general_context_8` | — |
+| `arg5` | `@pcre2_general_context_8` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t pcre2_serialize_encode_8 ( const pcre2_code_8 * * , int32_t , uint8_t * * , size_t * , pcre2_general_context_8 * )
@@ -3984,7 +4190,7 @@ extern int32_t pcre2_serialize_encode_8 ( const pcre2_code_8 * * , int32_t , uin
 
 **Native result:** `int32_t`.
 
-**Call shape [`pcre2_serialize_encode_8`](../text.lm2#L4182):**
+**Call shape [`pcre2_serialize_encode_8`](../text.lm2#L6033):**
 
 ```lm2
 text\regex\pcre2\pcre2_serialize_encode_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -4004,7 +4210,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.uint8_t` | — |
+| `arg1` | `@uint8_t` | — |
 
 ```c
 extern void pcre2_serialize_free_16 ( uint8_t * )
@@ -4012,7 +4218,7 @@ extern void pcre2_serialize_free_16 ( uint8_t * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_serialize_free_16`](../text.lm2#L6326):**
+**Call shape [`pcre2_serialize_free_16`](../text.lm2#L7404):**
 
 ```lm2
 text\regex\pcre2\pcre2_serialize_free_16(input_arg1)
@@ -4032,7 +4238,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.uint8_t` | — |
+| `arg1` | `@uint8_t` | — |
 
 ```c
 extern void pcre2_serialize_free_32 ( uint8_t * )
@@ -4040,7 +4246,7 @@ extern void pcre2_serialize_free_32 ( uint8_t * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_serialize_free_32`](../text.lm2#L6331):**
+**Call shape [`pcre2_serialize_free_32`](../text.lm2#L7409):**
 
 ```lm2
 text\regex\pcre2\pcre2_serialize_free_32(input_arg1)
@@ -4060,7 +4266,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.uint8_t` | — |
+| `arg1` | `@uint8_t` | — |
 
 ```c
 extern void pcre2_serialize_free_8 ( uint8_t * )
@@ -4068,7 +4274,7 @@ extern void pcre2_serialize_free_8 ( uint8_t * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_serialize_free_8`](../text.lm2#L6336):**
+**Call shape [`pcre2_serialize_free_8`](../text.lm2#L7414):**
 
 ```lm2
 text\regex\pcre2\pcre2_serialize_free_8(input_arg1)
@@ -4088,7 +4294,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
+| `arg1` | `const_uint8_t_ptr` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t pcre2_serialize_get_number_of_codes_16 ( const uint8_t * )
@@ -4096,7 +4304,7 @@ extern int32_t pcre2_serialize_get_number_of_codes_16 ( const uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`pcre2_serialize_get_number_of_codes_16`](../text.lm2#L3684):**
+**Call shape [`pcre2_serialize_get_number_of_codes_16`](../text.lm2#L4168):**
 
 ```lm2
 text\regex\pcre2\pcre2_serialize_get_number_of_codes_16(input_arg1)
@@ -4116,7 +4324,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
+| `arg1` | `const_uint8_t_ptr` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t pcre2_serialize_get_number_of_codes_32 ( const uint8_t * )
@@ -4124,7 +4334,7 @@ extern int32_t pcre2_serialize_get_number_of_codes_32 ( const uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`pcre2_serialize_get_number_of_codes_32`](../text.lm2#L3689):**
+**Call shape [`pcre2_serialize_get_number_of_codes_32`](../text.lm2#L4173):**
 
 ```lm2
 text\regex\pcre2\pcre2_serialize_get_number_of_codes_32(input_arg1)
@@ -4144,7 +4354,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
+| `arg1` | `const_uint8_t_ptr` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t pcre2_serialize_get_number_of_codes_8 ( const uint8_t * )
@@ -4152,7 +4364,7 @@ extern int32_t pcre2_serialize_get_number_of_codes_8 ( const uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`pcre2_serialize_get_number_of_codes_8`](../text.lm2#L3694):**
+**Call shape [`pcre2_serialize_get_number_of_codes_8`](../text.lm2#L4178):**
 
 ```lm2
 text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(input_arg1)
@@ -4172,8 +4384,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_16` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_16` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_bsr_16 ( pcre2_compile_context_16 * , uint32_t )
@@ -4181,7 +4395,7 @@ extern int pcre2_set_bsr_16 ( pcre2_compile_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_bsr_16`](../text.lm2#L4591):**
+**Call shape [`pcre2_set_bsr_16`](../text.lm2#L4991):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_bsr_16(input_arg1 input_arg2)
@@ -4201,8 +4415,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_32` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_32` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_bsr_32 ( pcre2_compile_context_32 * , uint32_t )
@@ -4210,7 +4426,7 @@ extern int pcre2_set_bsr_32 ( pcre2_compile_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_bsr_32`](../text.lm2#L4677):**
+**Call shape [`pcre2_set_bsr_32`](../text.lm2#L5077):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_bsr_32(input_arg1 input_arg2)
@@ -4230,8 +4446,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_8` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_8` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_bsr_8 ( pcre2_compile_context_8 * , uint32_t )
@@ -4239,7 +4457,7 @@ extern int pcre2_set_bsr_8 ( pcre2_compile_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_bsr_8`](../text.lm2#L4763):**
+**Call shape [`pcre2_set_bsr_8`](../text.lm2#L5163):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_bsr_8(input_arg1 input_arg2)
@@ -4259,9 +4477,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_16` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_callout_block_16_void_cd5ca95163` | — |
+| `arg1` | `@pcre2_match_context_16` | — |
+| `arg2` | `pcre2_set_callout_16_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_callout_16 ( pcre2_match_context_16 * , int ( * ) ( pcre2_callout_block_16 * , void * ) , void * )
@@ -4269,7 +4489,7 @@ extern int pcre2_set_callout_16 ( pcre2_match_context_16 * , int ( * ) ( pcre2_c
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_callout_16`](../text.lm2#L4926):**
+**Call shape [`pcre2_set_callout_16`](../text.lm2#L5307):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_callout_16(input_arg1 input_arg2 input_arg3)
@@ -4289,9 +4509,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_32` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_callout_block_32_void_199af62db1` | — |
+| `arg1` | `@pcre2_match_context_32` | — |
+| `arg2` | `pcre2_set_callout_32_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_callout_32 ( pcre2_match_context_32 * , int ( * ) ( pcre2_callout_block_32 * , void * ) , void * )
@@ -4299,7 +4521,7 @@ extern int pcre2_set_callout_32 ( pcre2_match_context_32 * , int ( * ) ( pcre2_c
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_callout_32`](../text.lm2#L5025):**
+**Call shape [`pcre2_set_callout_32`](../text.lm2#L5420):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_callout_32(input_arg1 input_arg2 input_arg3)
@@ -4319,9 +4541,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_8` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_callout_block_8_void_be636d3025` | — |
+| `arg1` | `@pcre2_match_context_8` | — |
+| `arg2` | `pcre2_set_callout_8_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_callout_8 ( pcre2_match_context_8 * , int ( * ) ( pcre2_callout_block_8 * , void * ) , void * )
@@ -4329,7 +4553,7 @@ extern int pcre2_set_callout_8 ( pcre2_match_context_8 * , int ( * ) ( pcre2_cal
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_callout_8`](../text.lm2#L5138):**
+**Call shape [`pcre2_set_callout_8`](../text.lm2#L5533):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_callout_8(input_arg1 input_arg2 input_arg3)
@@ -4349,8 +4573,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_16` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
+| `arg1` | `@pcre2_compile_context_16` | — |
+| `arg2` | `const_uint8_t_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_character_tables_16 ( pcre2_compile_context_16 * , const uint8_t * )
@@ -4358,7 +4584,7 @@ extern int pcre2_set_character_tables_16 ( pcre2_compile_context_16 * , const ui
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_character_tables_16`](../text.lm2#L4579):**
+**Call shape [`pcre2_set_character_tables_16`](../text.lm2#L4947):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_character_tables_16(input_arg1 input_arg2)
@@ -4378,8 +4604,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_32` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
+| `arg1` | `@pcre2_compile_context_32` | — |
+| `arg2` | `const_uint8_t_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_character_tables_32 ( pcre2_compile_context_32 * , const uint8_t * )
@@ -4387,7 +4615,7 @@ extern int pcre2_set_character_tables_32 ( pcre2_compile_context_32 * , const ui
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_character_tables_32`](../text.lm2#L4665):**
+**Call shape [`pcre2_set_character_tables_32`](../text.lm2#L5033):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_character_tables_32(input_arg1 input_arg2)
@@ -4407,8 +4635,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_8` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
+| `arg1` | `@pcre2_compile_context_8` | — |
+| `arg2` | `const_uint8_t_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_character_tables_8 ( pcre2_compile_context_8 * , const uint8_t * )
@@ -4416,7 +4646,7 @@ extern int pcre2_set_character_tables_8 ( pcre2_compile_context_8 * , const uint
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_character_tables_8`](../text.lm2#L4751):**
+**Call shape [`pcre2_set_character_tables_8`](../text.lm2#L5119):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_character_tables_8(input_arg1 input_arg2)
@@ -4436,8 +4666,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_16` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_16` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_compile_extra_options_16 ( pcre2_compile_context_16 * , uint32_t )
@@ -4445,7 +4677,7 @@ extern int pcre2_set_compile_extra_options_16 ( pcre2_compile_context_16 * , uin
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_compile_extra_options_16`](../text.lm2#L4597):**
+**Call shape [`pcre2_set_compile_extra_options_16`](../text.lm2#L4997):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_compile_extra_options_16(input_arg1 input_arg2)
@@ -4465,8 +4697,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_32` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_32` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_compile_extra_options_32 ( pcre2_compile_context_32 * , uint32_t )
@@ -4474,7 +4708,7 @@ extern int pcre2_set_compile_extra_options_32 ( pcre2_compile_context_32 * , uin
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_compile_extra_options_32`](../text.lm2#L4683):**
+**Call shape [`pcre2_set_compile_extra_options_32`](../text.lm2#L5083):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_compile_extra_options_32(input_arg1 input_arg2)
@@ -4494,8 +4728,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_8` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_8` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_compile_extra_options_8 ( pcre2_compile_context_8 * , uint32_t )
@@ -4503,7 +4739,7 @@ extern int pcre2_set_compile_extra_options_8 ( pcre2_compile_context_8 * , uint3
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_compile_extra_options_8`](../text.lm2#L4769):**
+**Call shape [`pcre2_set_compile_extra_options_8`](../text.lm2#L5169):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_compile_extra_options_8(input_arg1 input_arg2)
@@ -4523,9 +4759,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_16` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_int_uint32_t_void_b36f8b5358` | — |
+| `arg1` | `@pcre2_compile_context_16` | — |
+| `arg2` | `pcre2_set_compile_recursion_guard_16_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_compile_recursion_guard_16 ( pcre2_compile_context_16 * , int ( * ) ( uint32_t , void * ) , void * )
@@ -4533,7 +4771,7 @@ extern int pcre2_set_compile_recursion_guard_16 ( pcre2_compile_context_16 * , i
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_compile_recursion_guard_16`](../text.lm2#L4567):**
+**Call shape [`pcre2_set_compile_recursion_guard_16`](../text.lm2#L4961):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_compile_recursion_guard_16(input_arg1 input_arg2 input_arg3)
@@ -4553,9 +4791,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_32` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_int_uint32_t_void_b36f8b5358` | — |
+| `arg1` | `@pcre2_compile_context_32` | — |
+| `arg2` | `pcre2_set_compile_recursion_guard_32_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_compile_recursion_guard_32 ( pcre2_compile_context_32 * , int ( * ) ( uint32_t , void * ) , void * )
@@ -4563,7 +4803,7 @@ extern int pcre2_set_compile_recursion_guard_32 ( pcre2_compile_context_32 * , i
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_compile_recursion_guard_32`](../text.lm2#L4653):**
+**Call shape [`pcre2_set_compile_recursion_guard_32`](../text.lm2#L5047):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_compile_recursion_guard_32(input_arg1 input_arg2 input_arg3)
@@ -4583,9 +4823,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_8` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_int_uint32_t_void_b36f8b5358` | — |
+| `arg1` | `@pcre2_compile_context_8` | — |
+| `arg2` | `pcre2_set_compile_recursion_guard_8_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_compile_recursion_guard_8 ( pcre2_compile_context_8 * , int ( * ) ( uint32_t , void * ) , void * )
@@ -4593,7 +4835,7 @@ extern int pcre2_set_compile_recursion_guard_8 ( pcre2_compile_context_8 * , int
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_compile_recursion_guard_8`](../text.lm2#L4739):**
+**Call shape [`pcre2_set_compile_recursion_guard_8`](../text.lm2#L5133):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_compile_recursion_guard_8(input_arg1 input_arg2 input_arg3)
@@ -4613,8 +4855,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_16` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_match_context_16` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_depth_limit_16 ( pcre2_match_context_16 * , uint32_t )
@@ -4622,7 +4866,7 @@ extern int pcre2_set_depth_limit_16 ( pcre2_match_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_depth_limit_16`](../text.lm2#L4981):**
+**Call shape [`pcre2_set_depth_limit_16`](../text.lm2#L5375):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_depth_limit_16(input_arg1 input_arg2)
@@ -4642,8 +4886,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_32` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_match_context_32` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_depth_limit_32 ( pcre2_match_context_32 * , uint32_t )
@@ -4651,7 +4897,7 @@ extern int pcre2_set_depth_limit_32 ( pcre2_match_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_depth_limit_32`](../text.lm2#L5094):**
+**Call shape [`pcre2_set_depth_limit_32`](../text.lm2#L5488):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_depth_limit_32(input_arg1 input_arg2)
@@ -4671,8 +4917,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_8` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_match_context_8` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_depth_limit_8 ( pcre2_match_context_8 * , uint32_t )
@@ -4680,7 +4928,7 @@ extern int pcre2_set_depth_limit_8 ( pcre2_match_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_depth_limit_8`](../text.lm2#L5207):**
+**Call shape [`pcre2_set_depth_limit_8`](../text.lm2#L5601):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_depth_limit_8(input_arg1 input_arg2)
@@ -4700,8 +4948,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_convert_context_16` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_16` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_glob_escape_16 ( pcre2_convert_context_16 * , uint32_t )
@@ -4709,7 +4959,7 @@ extern int pcre2_set_glob_escape_16 ( pcre2_convert_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_glob_escape_16`](../text.lm2#L4823):**
+**Call shape [`pcre2_set_glob_escape_16`](../text.lm2#L5205):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_glob_escape_16(input_arg1 input_arg2)
@@ -4729,8 +4979,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_convert_context_32` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_32` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_glob_escape_32 ( pcre2_convert_context_32 * , uint32_t )
@@ -4738,7 +4990,7 @@ extern int pcre2_set_glob_escape_32 ( pcre2_convert_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_glob_escape_32`](../text.lm2#L4841):**
+**Call shape [`pcre2_set_glob_escape_32`](../text.lm2#L5223):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_glob_escape_32(input_arg1 input_arg2)
@@ -4758,8 +5010,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_convert_context_8` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_8` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_glob_escape_8 ( pcre2_convert_context_8 * , uint32_t )
@@ -4767,7 +5021,7 @@ extern int pcre2_set_glob_escape_8 ( pcre2_convert_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_glob_escape_8`](../text.lm2#L4859):**
+**Call shape [`pcre2_set_glob_escape_8`](../text.lm2#L5241):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_glob_escape_8(input_arg1 input_arg2)
@@ -4787,8 +5041,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_convert_context_16` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_16` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_glob_separator_16 ( pcre2_convert_context_16 * , uint32_t )
@@ -4796,7 +5052,7 @@ extern int pcre2_set_glob_separator_16 ( pcre2_convert_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_glob_separator_16`](../text.lm2#L4829):**
+**Call shape [`pcre2_set_glob_separator_16`](../text.lm2#L5211):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_glob_separator_16(input_arg1 input_arg2)
@@ -4816,8 +5072,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_convert_context_32` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_32` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_glob_separator_32 ( pcre2_convert_context_32 * , uint32_t )
@@ -4825,7 +5083,7 @@ extern int pcre2_set_glob_separator_32 ( pcre2_convert_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_glob_separator_32`](../text.lm2#L4847):**
+**Call shape [`pcre2_set_glob_separator_32`](../text.lm2#L5229):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_glob_separator_32(input_arg1 input_arg2)
@@ -4845,8 +5103,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_convert_context_8` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_convert_context_8` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_glob_separator_8 ( pcre2_convert_context_8 * , uint32_t )
@@ -4854,7 +5114,7 @@ extern int pcre2_set_glob_separator_8 ( pcre2_convert_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_glob_separator_8`](../text.lm2#L4865):**
+**Call shape [`pcre2_set_glob_separator_8`](../text.lm2#L5247):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_glob_separator_8(input_arg1 input_arg2)
@@ -4874,8 +5134,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_16` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_match_context_16` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_heap_limit_16 ( pcre2_match_context_16 * , uint32_t )
@@ -4883,7 +5145,7 @@ extern int pcre2_set_heap_limit_16 ( pcre2_match_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_heap_limit_16`](../text.lm2#L4987):**
+**Call shape [`pcre2_set_heap_limit_16`](../text.lm2#L5381):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_heap_limit_16(input_arg1 input_arg2)
@@ -4903,8 +5165,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_32` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_match_context_32` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_heap_limit_32 ( pcre2_match_context_32 * , uint32_t )
@@ -4912,7 +5176,7 @@ extern int pcre2_set_heap_limit_32 ( pcre2_match_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_heap_limit_32`](../text.lm2#L5100):**
+**Call shape [`pcre2_set_heap_limit_32`](../text.lm2#L5494):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_heap_limit_32(input_arg1 input_arg2)
@@ -4932,8 +5196,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_8` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_match_context_8` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_heap_limit_8 ( pcre2_match_context_8 * , uint32_t )
@@ -4941,7 +5207,7 @@ extern int pcre2_set_heap_limit_8 ( pcre2_match_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_heap_limit_8`](../text.lm2#L5213):**
+**Call shape [`pcre2_set_heap_limit_8`](../text.lm2#L5607):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_heap_limit_8(input_arg1 input_arg2)
@@ -4961,8 +5227,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_16` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_match_context_16` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_match_limit_16 ( pcre2_match_context_16 * , uint32_t )
@@ -4970,7 +5238,7 @@ extern int pcre2_set_match_limit_16 ( pcre2_match_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_match_limit_16`](../text.lm2#L4993):**
+**Call shape [`pcre2_set_match_limit_16`](../text.lm2#L5387):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_match_limit_16(input_arg1 input_arg2)
@@ -4990,8 +5258,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_32` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_match_context_32` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_match_limit_32 ( pcre2_match_context_32 * , uint32_t )
@@ -4999,7 +5269,7 @@ extern int pcre2_set_match_limit_32 ( pcre2_match_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_match_limit_32`](../text.lm2#L5106):**
+**Call shape [`pcre2_set_match_limit_32`](../text.lm2#L5500):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_match_limit_32(input_arg1 input_arg2)
@@ -5019,8 +5289,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_8` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_match_context_8` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_match_limit_8 ( pcre2_match_context_8 * , uint32_t )
@@ -5028,7 +5300,7 @@ extern int pcre2_set_match_limit_8 ( pcre2_match_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_match_limit_8`](../text.lm2#L5219):**
+**Call shape [`pcre2_set_match_limit_8`](../text.lm2#L5613):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_match_limit_8(input_arg1 input_arg2)
@@ -5048,8 +5320,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_16` | — |
+| `arg1` | `@pcre2_compile_context_16` | — |
 | `arg2` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_max_pattern_compiled_length_16 ( pcre2_compile_context_16 * , size_t )
@@ -5057,7 +5331,7 @@ extern int pcre2_set_max_pattern_compiled_length_16 ( pcre2_compile_context_16 *
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_max_pattern_compiled_length_16`](../text.lm2#L4633):**
+**Call shape [`pcre2_set_max_pattern_compiled_length_16`](../text.lm2#L4973):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_max_pattern_compiled_length_16(input_arg1 input_arg2)
@@ -5077,8 +5351,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_32` | — |
+| `arg1` | `@pcre2_compile_context_32` | — |
 | `arg2` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_max_pattern_compiled_length_32 ( pcre2_compile_context_32 * , size_t )
@@ -5086,7 +5362,7 @@ extern int pcre2_set_max_pattern_compiled_length_32 ( pcre2_compile_context_32 *
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_max_pattern_compiled_length_32`](../text.lm2#L4719):**
+**Call shape [`pcre2_set_max_pattern_compiled_length_32`](../text.lm2#L5059):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_max_pattern_compiled_length_32(input_arg1 input_arg2)
@@ -5106,8 +5382,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_8` | — |
+| `arg1` | `@pcre2_compile_context_8` | — |
 | `arg2` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_max_pattern_compiled_length_8 ( pcre2_compile_context_8 * , size_t )
@@ -5115,7 +5393,7 @@ extern int pcre2_set_max_pattern_compiled_length_8 ( pcre2_compile_context_8 * ,
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_max_pattern_compiled_length_8`](../text.lm2#L4805):**
+**Call shape [`pcre2_set_max_pattern_compiled_length_8`](../text.lm2#L5145):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_max_pattern_compiled_length_8(input_arg1 input_arg2)
@@ -5135,8 +5413,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_16` | — |
+| `arg1` | `@pcre2_compile_context_16` | — |
 | `arg2` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_max_pattern_length_16 ( pcre2_compile_context_16 * , size_t )
@@ -5144,7 +5424,7 @@ extern int pcre2_set_max_pattern_length_16 ( pcre2_compile_context_16 * , size_t
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_max_pattern_length_16`](../text.lm2#L4639):**
+**Call shape [`pcre2_set_max_pattern_length_16`](../text.lm2#L4979):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_max_pattern_length_16(input_arg1 input_arg2)
@@ -5164,8 +5444,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_32` | — |
+| `arg1` | `@pcre2_compile_context_32` | — |
 | `arg2` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_max_pattern_length_32 ( pcre2_compile_context_32 * , size_t )
@@ -5173,7 +5455,7 @@ extern int pcre2_set_max_pattern_length_32 ( pcre2_compile_context_32 * , size_t
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_max_pattern_length_32`](../text.lm2#L4725):**
+**Call shape [`pcre2_set_max_pattern_length_32`](../text.lm2#L5065):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_max_pattern_length_32(input_arg1 input_arg2)
@@ -5193,8 +5475,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_8` | — |
+| `arg1` | `@pcre2_compile_context_8` | — |
 | `arg2` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_max_pattern_length_8 ( pcre2_compile_context_8 * , size_t )
@@ -5202,7 +5486,7 @@ extern int pcre2_set_max_pattern_length_8 ( pcre2_compile_context_8 * , size_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_max_pattern_length_8`](../text.lm2#L4811):**
+**Call shape [`pcre2_set_max_pattern_length_8`](../text.lm2#L5151):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_max_pattern_length_8(input_arg1 input_arg2)
@@ -5222,8 +5506,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_16` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_16` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_max_varlookbehind_16 ( pcre2_compile_context_16 * , uint32_t )
@@ -5231,7 +5517,7 @@ extern int pcre2_set_max_varlookbehind_16 ( pcre2_compile_context_16 * , uint32_
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_max_varlookbehind_16`](../text.lm2#L4603):**
+**Call shape [`pcre2_set_max_varlookbehind_16`](../text.lm2#L5003):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_max_varlookbehind_16(input_arg1 input_arg2)
@@ -5251,8 +5537,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_32` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_32` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_max_varlookbehind_32 ( pcre2_compile_context_32 * , uint32_t )
@@ -5260,7 +5548,7 @@ extern int pcre2_set_max_varlookbehind_32 ( pcre2_compile_context_32 * , uint32_
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_max_varlookbehind_32`](../text.lm2#L4689):**
+**Call shape [`pcre2_set_max_varlookbehind_32`](../text.lm2#L5089):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_max_varlookbehind_32(input_arg1 input_arg2)
@@ -5280,8 +5568,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_8` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_8` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_max_varlookbehind_8 ( pcre2_compile_context_8 * , uint32_t )
@@ -5289,7 +5579,7 @@ extern int pcre2_set_max_varlookbehind_8 ( pcre2_compile_context_8 * , uint32_t 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_max_varlookbehind_8`](../text.lm2#L4775):**
+**Call shape [`pcre2_set_max_varlookbehind_8`](../text.lm2#L5175):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_max_varlookbehind_8(input_arg1 input_arg2)
@@ -5309,8 +5599,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_16` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_16` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_newline_16 ( pcre2_compile_context_16 * , uint32_t )
@@ -5318,7 +5610,7 @@ extern int pcre2_set_newline_16 ( pcre2_compile_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_newline_16`](../text.lm2#L4609):**
+**Call shape [`pcre2_set_newline_16`](../text.lm2#L5009):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_newline_16(input_arg1 input_arg2)
@@ -5338,8 +5630,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_32` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_32` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_newline_32 ( pcre2_compile_context_32 * , uint32_t )
@@ -5347,7 +5641,7 @@ extern int pcre2_set_newline_32 ( pcre2_compile_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_newline_32`](../text.lm2#L4695):**
+**Call shape [`pcre2_set_newline_32`](../text.lm2#L5095):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_newline_32(input_arg1 input_arg2)
@@ -5367,8 +5661,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_8` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_8` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_newline_8 ( pcre2_compile_context_8 * , uint32_t )
@@ -5376,7 +5672,7 @@ extern int pcre2_set_newline_8 ( pcre2_compile_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_newline_8`](../text.lm2#L4781):**
+**Call shape [`pcre2_set_newline_8`](../text.lm2#L5181):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_newline_8(input_arg1 input_arg2)
@@ -5396,8 +5692,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_16` | — |
+| `arg1` | `@pcre2_match_context_16` | — |
 | `arg2` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_offset_limit_16 ( pcre2_match_context_16 * , size_t )
@@ -5405,7 +5703,7 @@ extern int pcre2_set_offset_limit_16 ( pcre2_match_context_16 * , size_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_offset_limit_16`](../text.lm2#L5011):**
+**Call shape [`pcre2_set_offset_limit_16`](../text.lm2#L5363):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_offset_limit_16(input_arg1 input_arg2)
@@ -5425,8 +5723,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_32` | — |
+| `arg1` | `@pcre2_match_context_32` | — |
 | `arg2` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_offset_limit_32 ( pcre2_match_context_32 * , size_t )
@@ -5434,7 +5734,7 @@ extern int pcre2_set_offset_limit_32 ( pcre2_match_context_32 * , size_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_offset_limit_32`](../text.lm2#L5124):**
+**Call shape [`pcre2_set_offset_limit_32`](../text.lm2#L5476):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_offset_limit_32(input_arg1 input_arg2)
@@ -5454,8 +5754,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_8` | — |
+| `arg1` | `@pcre2_match_context_8` | — |
 | `arg2` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_offset_limit_8 ( pcre2_match_context_8 * , size_t )
@@ -5463,7 +5765,7 @@ extern int pcre2_set_offset_limit_8 ( pcre2_match_context_8 * , size_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_offset_limit_8`](../text.lm2#L5237):**
+**Call shape [`pcre2_set_offset_limit_8`](../text.lm2#L5589):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_offset_limit_8(input_arg1 input_arg2)
@@ -5483,8 +5785,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_16` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_16` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_optimize_16 ( pcre2_compile_context_16 * , uint32_t )
@@ -5492,7 +5796,7 @@ extern int pcre2_set_optimize_16 ( pcre2_compile_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_optimize_16`](../text.lm2#L4615):**
+**Call shape [`pcre2_set_optimize_16`](../text.lm2#L5015):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_optimize_16(input_arg1 input_arg2)
@@ -5512,8 +5816,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_32` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_32` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_optimize_32 ( pcre2_compile_context_32 * , uint32_t )
@@ -5521,7 +5827,7 @@ extern int pcre2_set_optimize_32 ( pcre2_compile_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_optimize_32`](../text.lm2#L4701):**
+**Call shape [`pcre2_set_optimize_32`](../text.lm2#L5101):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_optimize_32(input_arg1 input_arg2)
@@ -5541,8 +5847,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_8` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_8` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_optimize_8 ( pcre2_compile_context_8 * , uint32_t )
@@ -5550,7 +5858,7 @@ extern int pcre2_set_optimize_8 ( pcre2_compile_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_optimize_8`](../text.lm2#L4787):**
+**Call shape [`pcre2_set_optimize_8`](../text.lm2#L5187):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_optimize_8(input_arg1 input_arg2)
@@ -5570,8 +5878,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_16` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_16` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_parens_nest_limit_16 ( pcre2_compile_context_16 * , uint32_t )
@@ -5579,7 +5889,7 @@ extern int pcre2_set_parens_nest_limit_16 ( pcre2_compile_context_16 * , uint32_
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_parens_nest_limit_16`](../text.lm2#L4621):**
+**Call shape [`pcre2_set_parens_nest_limit_16`](../text.lm2#L5021):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_parens_nest_limit_16(input_arg1 input_arg2)
@@ -5599,8 +5909,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_32` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_32` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_parens_nest_limit_32 ( pcre2_compile_context_32 * , uint32_t )
@@ -5608,7 +5920,7 @@ extern int pcre2_set_parens_nest_limit_32 ( pcre2_compile_context_32 * , uint32_
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_parens_nest_limit_32`](../text.lm2#L4707):**
+**Call shape [`pcre2_set_parens_nest_limit_32`](../text.lm2#L5107):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_parens_nest_limit_32(input_arg1 input_arg2)
@@ -5628,8 +5940,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_compile_context_8` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_compile_context_8` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_parens_nest_limit_8 ( pcre2_compile_context_8 * , uint32_t )
@@ -5637,7 +5951,7 @@ extern int pcre2_set_parens_nest_limit_8 ( pcre2_compile_context_8 * , uint32_t 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_parens_nest_limit_8`](../text.lm2#L4793):**
+**Call shape [`pcre2_set_parens_nest_limit_8`](../text.lm2#L5193):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_parens_nest_limit_8(input_arg1 input_arg2)
@@ -5657,8 +5971,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_16` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_match_context_16` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_recursion_limit_16 ( pcre2_match_context_16 * , uint32_t )
@@ -5666,7 +5982,7 @@ extern int pcre2_set_recursion_limit_16 ( pcre2_match_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_recursion_limit_16`](../text.lm2#L4999):**
+**Call shape [`pcre2_set_recursion_limit_16`](../text.lm2#L5393):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_recursion_limit_16(input_arg1 input_arg2)
@@ -5686,8 +6002,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_32` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_match_context_32` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_recursion_limit_32 ( pcre2_match_context_32 * , uint32_t )
@@ -5695,7 +6013,7 @@ extern int pcre2_set_recursion_limit_32 ( pcre2_match_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_recursion_limit_32`](../text.lm2#L5112):**
+**Call shape [`pcre2_set_recursion_limit_32`](../text.lm2#L5506):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_recursion_limit_32(input_arg1 input_arg2)
@@ -5715,8 +6033,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_8` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_match_context_8` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_recursion_limit_8 ( pcre2_match_context_8 * , uint32_t )
@@ -5724,7 +6044,7 @@ extern int pcre2_set_recursion_limit_8 ( pcre2_match_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_recursion_limit_8`](../text.lm2#L5225):**
+**Call shape [`pcre2_set_recursion_limit_8`](../text.lm2#L5619):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_recursion_limit_8(input_arg1 input_arg2)
@@ -5744,10 +6064,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_16` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_void_size_t_void_5325cded03` | — |
-| `arg3` | `c.lmx_knowledge_extra_pcre2_void_void_void_7807d67c54` | — |
+| `arg1` | `@pcre2_match_context_16` | — |
+| `arg2` | `pcre2_set_recursion_memory_management_16_arg2_callback` | — |
+| `arg3` | `pcre2_set_recursion_memory_management_16_arg3_callback` | — |
 | `arg4` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_recursion_memory_management_16 ( pcre2_match_context_16 * , void * ( * ) ( size_t , void * ) , void ( * ) ( void * , void * ) , void * )
@@ -5755,7 +6077,7 @@ extern int pcre2_set_recursion_memory_management_16 ( pcre2_match_context_16 * ,
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_recursion_memory_management_16`](../text.lm2#L4956):**
+**Call shape [`pcre2_set_recursion_memory_management_16`](../text.lm2#L5323):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_recursion_memory_management_16(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5775,10 +6097,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_32` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_void_size_t_void_5325cded03` | — |
-| `arg3` | `c.lmx_knowledge_extra_pcre2_void_void_void_7807d67c54` | — |
+| `arg1` | `@pcre2_match_context_32` | — |
+| `arg2` | `pcre2_set_recursion_memory_management_32_arg2_callback` | — |
+| `arg3` | `pcre2_set_recursion_memory_management_32_arg3_callback` | — |
 | `arg4` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_recursion_memory_management_32 ( pcre2_match_context_32 * , void * ( * ) ( size_t , void * ) , void ( * ) ( void * , void * ) , void * )
@@ -5786,7 +6110,7 @@ extern int pcre2_set_recursion_memory_management_32 ( pcre2_match_context_32 * ,
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_recursion_memory_management_32`](../text.lm2#L5069):**
+**Call shape [`pcre2_set_recursion_memory_management_32`](../text.lm2#L5436):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_recursion_memory_management_32(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5806,10 +6130,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_8` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_void_size_t_void_5325cded03` | — |
-| `arg3` | `c.lmx_knowledge_extra_pcre2_void_void_void_7807d67c54` | — |
+| `arg1` | `@pcre2_match_context_8` | — |
+| `arg2` | `pcre2_set_recursion_memory_management_8_arg2_callback` | — |
+| `arg3` | `pcre2_set_recursion_memory_management_8_arg3_callback` | — |
 | `arg4` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_recursion_memory_management_8 ( pcre2_match_context_8 * , void * ( * ) ( size_t , void * ) , void ( * ) ( void * , void * ) , void * )
@@ -5817,7 +6143,7 @@ extern int pcre2_set_recursion_memory_management_8 ( pcre2_match_context_8 * , v
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_recursion_memory_management_8`](../text.lm2#L5182):**
+**Call shape [`pcre2_set_recursion_memory_management_8`](../text.lm2#L5549):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_recursion_memory_management_8(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5837,9 +6163,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_16` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_substitute_callout_block_16_void_4357e39b03` | — |
+| `arg1` | `@pcre2_match_context_16` | — |
+| `arg2` | `pcre2_set_substitute_callout_16_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_substitute_callout_16 ( pcre2_match_context_16 * , int ( * ) ( pcre2_substitute_callout_block_16 * , void * ) , void * )
@@ -5847,7 +6175,7 @@ extern int pcre2_set_substitute_callout_16 ( pcre2_match_context_16 * , int ( * 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_substitute_callout_16`](../text.lm2#L4912):**
+**Call shape [`pcre2_set_substitute_callout_16`](../text.lm2#L5337):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_substitute_callout_16(input_arg1 input_arg2 input_arg3)
@@ -5867,9 +6195,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_32` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_substitute_callout_block_32_void_b707642ed1` | — |
+| `arg1` | `@pcre2_match_context_32` | — |
+| `arg2` | `pcre2_set_substitute_callout_32_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_substitute_callout_32 ( pcre2_match_context_32 * , int ( * ) ( pcre2_substitute_callout_block_32 * , void * ) , void * )
@@ -5877,7 +6207,7 @@ extern int pcre2_set_substitute_callout_32 ( pcre2_match_context_32 * , int ( * 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_substitute_callout_32`](../text.lm2#L5039):**
+**Call shape [`pcre2_set_substitute_callout_32`](../text.lm2#L5450):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_substitute_callout_32(input_arg1 input_arg2 input_arg3)
@@ -5897,9 +6227,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_8` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_substitute_callout_block_8_void_def1d1cccc` | — |
+| `arg1` | `@pcre2_match_context_8` | — |
+| `arg2` | `pcre2_set_substitute_callout_8_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_substitute_callout_8 ( pcre2_match_context_8 * , int ( * ) ( pcre2_substitute_callout_block_8 * , void * ) , void * )
@@ -5907,7 +6239,7 @@ extern int pcre2_set_substitute_callout_8 ( pcre2_match_context_8 * , int ( * ) 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_substitute_callout_8`](../text.lm2#L5152):**
+**Call shape [`pcre2_set_substitute_callout_8`](../text.lm2#L5563):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_substitute_callout_8(input_arg1 input_arg2 input_arg3)
@@ -5927,9 +6259,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_16` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_size_t_PCRE2_SPTR16_size_t_PCRE2_UCHAR16_size_t__cdc80b4ddd` | — |
+| `arg1` | `@pcre2_match_context_16` | — |
+| `arg2` | `pcre2_set_substitute_case_callout_16_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_substitute_case_callout_16 ( pcre2_match_context_16 * , size_t ( * ) ( PCRE2_SPTR16 , size_t , PCRE2_UCHAR16 * , size_t , int , void * ) , void * )
@@ -5937,7 +6271,7 @@ extern int pcre2_set_substitute_case_callout_16 ( pcre2_match_context_16 * , siz
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_substitute_case_callout_16`](../text.lm2#L4940):**
+**Call shape [`pcre2_set_substitute_case_callout_16`](../text.lm2#L5351):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_substitute_case_callout_16(input_arg1 input_arg2 input_arg3)
@@ -5957,9 +6291,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_32` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_size_t_PCRE2_SPTR32_size_t_PCRE2_UCHAR32_size_t__705f5beae2` | — |
+| `arg1` | `@pcre2_match_context_32` | — |
+| `arg2` | `pcre2_set_substitute_case_callout_32_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_substitute_case_callout_32 ( pcre2_match_context_32 * , size_t ( * ) ( PCRE2_SPTR32 , size_t , PCRE2_UCHAR32 * , size_t , int , void * ) , void * )
@@ -5967,7 +6303,7 @@ extern int pcre2_set_substitute_case_callout_32 ( pcre2_match_context_32 * , siz
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_substitute_case_callout_32`](../text.lm2#L5053):**
+**Call shape [`pcre2_set_substitute_case_callout_32`](../text.lm2#L5464):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_substitute_case_callout_32(input_arg1 input_arg2 input_arg3)
@@ -5987,9 +6323,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_context_8` | — |
-| `arg2` | `c.lmx_knowledge_extra_pcre2_size_t_PCRE2_SPTR8_size_t_PCRE2_UCHAR8_size_t_in_096d904039` | — |
+| `arg1` | `@pcre2_match_context_8` | — |
+| `arg2` | `pcre2_set_substitute_case_callout_8_arg2_callback` | — |
 | `arg3` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_set_substitute_case_callout_8 ( pcre2_match_context_8 * , size_t ( * ) ( PCRE2_SPTR8 , size_t , PCRE2_UCHAR8 * , size_t , int , void * ) , void * )
@@ -5997,7 +6335,7 @@ extern int pcre2_set_substitute_case_callout_8 ( pcre2_match_context_8 * , size_
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_set_substitute_case_callout_8`](../text.lm2#L5166):**
+**Call shape [`pcre2_set_substitute_case_callout_8`](../text.lm2#L5577):**
 
 ```lm2
 text\regex\pcre2\pcre2_set_substitute_case_callout_8(input_arg1 input_arg2 input_arg3)
@@ -6017,17 +6355,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
-| `arg2` | `c.PCRE2_SPTR16` | — |
+| `arg1` | `@const_pcre2_code_16` | — |
+| `arg2` | `PCRE2_SPTR16` | — |
 | `arg3` | `size_t` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.uint32_t` | — |
-| `arg6` | `@c.pcre2_match_data_16` | — |
-| `arg7` | `@c.pcre2_match_context_16` | — |
-| `arg8` | `c.PCRE2_SPTR16` | — |
+| `arg5` | `uint32_t` | — |
+| `arg6` | `@pcre2_match_data_16` | — |
+| `arg7` | `@pcre2_match_context_16` | — |
+| `arg8` | `PCRE2_SPTR16` | — |
 | `arg9` | `size_t` | — |
-| `arg10` | `@c.PCRE2_UCHAR16` | — |
+| `arg10` | `@PCRE2_UCHAR16` | — |
 | `arg11` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substitute_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , size_t , uint32_t , pcre2_match_data_16 * , pcre2_match_context_16 * , PCRE2_SPTR16 , size_t , PCRE2_UCHAR16 * , size_t * )
@@ -6035,7 +6375,7 @@ extern int pcre2_substitute_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t ,
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substitute_16`](../text.lm2#L3959):**
+**Call shape [`pcre2_substitute_16`](../text.lm2#L4494):**
 
 ```lm2
 text\regex\pcre2\pcre2_substitute_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
@@ -6055,17 +6395,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
-| `arg2` | `c.PCRE2_SPTR32` | — |
+| `arg1` | `@const_pcre2_code_32` | — |
+| `arg2` | `PCRE2_SPTR32` | — |
 | `arg3` | `size_t` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.uint32_t` | — |
-| `arg6` | `@c.pcre2_match_data_32` | — |
-| `arg7` | `@c.pcre2_match_context_32` | — |
-| `arg8` | `c.PCRE2_SPTR32` | — |
+| `arg5` | `uint32_t` | — |
+| `arg6` | `@pcre2_match_data_32` | — |
+| `arg7` | `@pcre2_match_context_32` | — |
+| `arg8` | `PCRE2_SPTR32` | — |
 | `arg9` | `size_t` | — |
-| `arg10` | `@c.PCRE2_UCHAR32` | — |
+| `arg10` | `@PCRE2_UCHAR32` | — |
 | `arg11` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substitute_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , size_t , uint32_t , pcre2_match_data_32 * , pcre2_match_context_32 * , PCRE2_SPTR32 , size_t , PCRE2_UCHAR32 * , size_t * )
@@ -6073,7 +6415,7 @@ extern int pcre2_substitute_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t ,
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substitute_32`](../text.lm2#L4082):**
+**Call shape [`pcre2_substitute_32`](../text.lm2#L4684):**
 
 ```lm2
 text\regex\pcre2\pcre2_substitute_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
@@ -6093,17 +6435,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
-| `arg2` | `c.PCRE2_SPTR8` | — |
+| `arg1` | `@const_pcre2_code_8` | — |
+| `arg2` | `PCRE2_SPTR8` | — |
 | `arg3` | `size_t` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.uint32_t` | — |
-| `arg6` | `@c.pcre2_match_data_8` | — |
-| `arg7` | `@c.pcre2_match_context_8` | — |
-| `arg8` | `c.PCRE2_SPTR8` | — |
+| `arg5` | `uint32_t` | — |
+| `arg6` | `@pcre2_match_data_8` | — |
+| `arg7` | `@pcre2_match_context_8` | — |
+| `arg8` | `PCRE2_SPTR8` | — |
 | `arg9` | `size_t` | — |
-| `arg10` | `@c.PCRE2_UCHAR8` | — |
+| `arg10` | `@PCRE2_UCHAR8` | — |
 | `arg11` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substitute_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , size_t , uint32_t , pcre2_match_data_8 * , pcre2_match_context_8 * , PCRE2_SPTR8 , size_t , PCRE2_UCHAR8 * , size_t * )
@@ -6111,7 +6455,7 @@ extern int pcre2_substitute_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , si
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substitute_8`](../text.lm2#L4313):**
+**Call shape [`pcre2_substitute_8`](../text.lm2#L4808):**
 
 ```lm2
 text\regex\pcre2\pcre2_substitute_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
@@ -6131,10 +6475,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_16` | — |
-| `arg2` | `c.PCRE2_SPTR16` | — |
-| `arg3` | `@c.PCRE2_UCHAR16` | — |
+| `arg1` | `@pcre2_match_data_16` | — |
+| `arg2` | `PCRE2_SPTR16` | — |
+| `arg3` | `@PCRE2_UCHAR16` | — |
 | `arg4` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_copy_byname_16 ( pcre2_match_data_16 * , PCRE2_SPTR16 , PCRE2_UCHAR16 * , size_t * )
@@ -6142,7 +6488,7 @@ extern int pcre2_substring_copy_byname_16 ( pcre2_match_data_16 * , PCRE2_SPTR16
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_copy_byname_16`](../text.lm2#L5253):**
+**Call shape [`pcre2_substring_copy_byname_16`](../text.lm2#L5635):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_copy_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6162,10 +6508,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_32` | — |
-| `arg2` | `c.PCRE2_SPTR32` | — |
-| `arg3` | `@c.PCRE2_UCHAR32` | — |
+| `arg1` | `@pcre2_match_data_32` | — |
+| `arg2` | `PCRE2_SPTR32` | — |
+| `arg3` | `@PCRE2_UCHAR32` | — |
 | `arg4` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_copy_byname_32 ( pcre2_match_data_32 * , PCRE2_SPTR32 , PCRE2_UCHAR32 * , size_t * )
@@ -6173,7 +6521,7 @@ extern int pcre2_substring_copy_byname_32 ( pcre2_match_data_32 * , PCRE2_SPTR32
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_copy_byname_32`](../text.lm2#L5373):**
+**Call shape [`pcre2_substring_copy_byname_32`](../text.lm2#L5755):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_copy_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6193,10 +6541,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_8` | — |
-| `arg2` | `c.PCRE2_SPTR8` | — |
-| `arg3` | `@c.PCRE2_UCHAR8` | — |
+| `arg1` | `@pcre2_match_data_8` | — |
+| `arg2` | `PCRE2_SPTR8` | — |
+| `arg3` | `@PCRE2_UCHAR8` | — |
 | `arg4` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_copy_byname_8 ( pcre2_match_data_8 * , PCRE2_SPTR8 , PCRE2_UCHAR8 * , size_t * )
@@ -6204,7 +6554,7 @@ extern int pcre2_substring_copy_byname_8 ( pcre2_match_data_8 * , PCRE2_SPTR8 , 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_copy_byname_8`](../text.lm2#L5493):**
+**Call shape [`pcre2_substring_copy_byname_8`](../text.lm2#L5875):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_copy_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6224,10 +6574,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_16` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `@c.PCRE2_UCHAR16` | — |
+| `arg1` | `@pcre2_match_data_16` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `@PCRE2_UCHAR16` | — |
 | `arg4` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_copy_bynumber_16 ( pcre2_match_data_16 * , uint32_t , PCRE2_UCHAR16 * , size_t * )
@@ -6235,7 +6587,7 @@ extern int pcre2_substring_copy_bynumber_16 ( pcre2_match_data_16 * , uint32_t ,
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_copy_bynumber_16`](../text.lm2#L5299):**
+**Call shape [`pcre2_substring_copy_bynumber_16`](../text.lm2#L5709):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_copy_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6255,10 +6607,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_32` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `@c.PCRE2_UCHAR32` | — |
+| `arg1` | `@pcre2_match_data_32` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `@PCRE2_UCHAR32` | — |
 | `arg4` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_copy_bynumber_32 ( pcre2_match_data_32 * , uint32_t , PCRE2_UCHAR32 * , size_t * )
@@ -6266,7 +6620,7 @@ extern int pcre2_substring_copy_bynumber_32 ( pcre2_match_data_32 * , uint32_t ,
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_copy_bynumber_32`](../text.lm2#L5419):**
+**Call shape [`pcre2_substring_copy_bynumber_32`](../text.lm2#L5829):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_copy_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6286,10 +6640,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_8` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `@c.PCRE2_UCHAR8` | — |
+| `arg1` | `@pcre2_match_data_8` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `@PCRE2_UCHAR8` | — |
 | `arg4` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_copy_bynumber_8 ( pcre2_match_data_8 * , uint32_t , PCRE2_UCHAR8 * , size_t * )
@@ -6297,7 +6653,7 @@ extern int pcre2_substring_copy_bynumber_8 ( pcre2_match_data_8 * , uint32_t , P
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_copy_bynumber_8`](../text.lm2#L5539):**
+**Call shape [`pcre2_substring_copy_bynumber_8`](../text.lm2#L5949):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_copy_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6317,7 +6673,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.PCRE2_UCHAR16` | — |
+| `arg1` | `@PCRE2_UCHAR16` | — |
 
 ```c
 extern void pcre2_substring_free_16 ( PCRE2_UCHAR16 * )
@@ -6325,7 +6681,7 @@ extern void pcre2_substring_free_16 ( PCRE2_UCHAR16 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_substring_free_16`](../text.lm2#L5719):**
+**Call shape [`pcre2_substring_free_16`](../text.lm2#L6725):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_free_16(input_arg1)
@@ -6345,7 +6701,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.PCRE2_UCHAR32` | — |
+| `arg1` | `@PCRE2_UCHAR32` | — |
 
 ```c
 extern void pcre2_substring_free_32 ( PCRE2_UCHAR32 * )
@@ -6353,7 +6709,7 @@ extern void pcre2_substring_free_32 ( PCRE2_UCHAR32 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_substring_free_32`](../text.lm2#L5733):**
+**Call shape [`pcre2_substring_free_32`](../text.lm2#L6739):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_free_32(input_arg1)
@@ -6373,7 +6729,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.PCRE2_UCHAR8` | — |
+| `arg1` | `@PCRE2_UCHAR8` | — |
 
 ```c
 extern void pcre2_substring_free_8 ( PCRE2_UCHAR8 * )
@@ -6381,7 +6737,7 @@ extern void pcre2_substring_free_8 ( PCRE2_UCHAR8 * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_substring_free_8`](../text.lm2#L5747):**
+**Call shape [`pcre2_substring_free_8`](../text.lm2#L6753):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_free_8(input_arg1)
@@ -6401,10 +6757,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_16` | — |
-| `arg2` | `c.PCRE2_SPTR16` | — |
-| `arg3` | `@@c.PCRE2_UCHAR16` | — |
+| `arg1` | `@pcre2_match_data_16` | — |
+| `arg2` | `PCRE2_SPTR16` | — |
+| `arg3` | `@@PCRE2_UCHAR16` | — |
 | `arg4` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_get_byname_16 ( pcre2_match_data_16 * , PCRE2_SPTR16 , PCRE2_UCHAR16 * * , size_t * )
@@ -6412,7 +6770,7 @@ extern int pcre2_substring_get_byname_16 ( pcre2_match_data_16 * , PCRE2_SPTR16 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_get_byname_16`](../text.lm2#L5269):**
+**Call shape [`pcre2_substring_get_byname_16`](../text.lm2#L5651):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_get_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6432,10 +6790,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_32` | — |
-| `arg2` | `c.PCRE2_SPTR32` | — |
-| `arg3` | `@@c.PCRE2_UCHAR32` | — |
+| `arg1` | `@pcre2_match_data_32` | — |
+| `arg2` | `PCRE2_SPTR32` | — |
+| `arg3` | `@@PCRE2_UCHAR32` | — |
 | `arg4` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_get_byname_32 ( pcre2_match_data_32 * , PCRE2_SPTR32 , PCRE2_UCHAR32 * * , size_t * )
@@ -6443,7 +6803,7 @@ extern int pcre2_substring_get_byname_32 ( pcre2_match_data_32 * , PCRE2_SPTR32 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_get_byname_32`](../text.lm2#L5389):**
+**Call shape [`pcre2_substring_get_byname_32`](../text.lm2#L5771):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_get_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6463,10 +6823,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_8` | — |
-| `arg2` | `c.PCRE2_SPTR8` | — |
-| `arg3` | `@@c.PCRE2_UCHAR8` | — |
+| `arg1` | `@pcre2_match_data_8` | — |
+| `arg2` | `PCRE2_SPTR8` | — |
+| `arg3` | `@@PCRE2_UCHAR8` | — |
 | `arg4` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_get_byname_8 ( pcre2_match_data_8 * , PCRE2_SPTR8 , PCRE2_UCHAR8 * * , size_t * )
@@ -6474,7 +6836,7 @@ extern int pcre2_substring_get_byname_8 ( pcre2_match_data_8 * , PCRE2_SPTR8 , P
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_get_byname_8`](../text.lm2#L5509):**
+**Call shape [`pcre2_substring_get_byname_8`](../text.lm2#L5891):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_get_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6494,10 +6856,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_16` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `@@c.PCRE2_UCHAR16` | — |
+| `arg1` | `@pcre2_match_data_16` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `@@PCRE2_UCHAR16` | — |
 | `arg4` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_get_bynumber_16 ( pcre2_match_data_16 * , uint32_t , PCRE2_UCHAR16 * * , size_t * )
@@ -6505,7 +6869,7 @@ extern int pcre2_substring_get_bynumber_16 ( pcre2_match_data_16 * , uint32_t , 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_get_bynumber_16`](../text.lm2#L5315):**
+**Call shape [`pcre2_substring_get_bynumber_16`](../text.lm2#L5725):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_get_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6525,10 +6889,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_32` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `@@c.PCRE2_UCHAR32` | — |
+| `arg1` | `@pcre2_match_data_32` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `@@PCRE2_UCHAR32` | — |
 | `arg4` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_get_bynumber_32 ( pcre2_match_data_32 * , uint32_t , PCRE2_UCHAR32 * * , size_t * )
@@ -6536,7 +6902,7 @@ extern int pcre2_substring_get_bynumber_32 ( pcre2_match_data_32 * , uint32_t , 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_get_bynumber_32`](../text.lm2#L5435):**
+**Call shape [`pcre2_substring_get_bynumber_32`](../text.lm2#L5845):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_get_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6556,10 +6922,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_8` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `@@c.PCRE2_UCHAR8` | — |
+| `arg1` | `@pcre2_match_data_8` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `@@PCRE2_UCHAR8` | — |
 | `arg4` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_get_bynumber_8 ( pcre2_match_data_8 * , uint32_t , PCRE2_UCHAR8 * * , size_t * )
@@ -6567,7 +6935,7 @@ extern int pcre2_substring_get_bynumber_8 ( pcre2_match_data_8 * , uint32_t , PC
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_get_bynumber_8`](../text.lm2#L5555):**
+**Call shape [`pcre2_substring_get_bynumber_8`](../text.lm2#L5965):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_get_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6587,9 +6955,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_16` | — |
-| `arg2` | `c.PCRE2_SPTR16` | — |
+| `arg1` | `@pcre2_match_data_16` | — |
+| `arg2` | `PCRE2_SPTR16` | — |
 | `arg3` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_length_byname_16 ( pcre2_match_data_16 * , PCRE2_SPTR16 , size_t * )
@@ -6597,7 +6967,7 @@ extern int pcre2_substring_length_byname_16 ( pcre2_match_data_16 * , PCRE2_SPTR
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_length_byname_16`](../text.lm2#L5283):**
+**Call shape [`pcre2_substring_length_byname_16`](../text.lm2#L5665):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_length_byname_16(input_arg1 input_arg2 input_arg3)
@@ -6617,9 +6987,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_32` | — |
-| `arg2` | `c.PCRE2_SPTR32` | — |
+| `arg1` | `@pcre2_match_data_32` | — |
+| `arg2` | `PCRE2_SPTR32` | — |
 | `arg3` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_length_byname_32 ( pcre2_match_data_32 * , PCRE2_SPTR32 , size_t * )
@@ -6627,7 +6999,7 @@ extern int pcre2_substring_length_byname_32 ( pcre2_match_data_32 * , PCRE2_SPTR
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_length_byname_32`](../text.lm2#L5403):**
+**Call shape [`pcre2_substring_length_byname_32`](../text.lm2#L5785):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_length_byname_32(input_arg1 input_arg2 input_arg3)
@@ -6647,9 +7019,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_8` | — |
-| `arg2` | `c.PCRE2_SPTR8` | — |
+| `arg1` | `@pcre2_match_data_8` | — |
+| `arg2` | `PCRE2_SPTR8` | — |
 | `arg3` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_length_byname_8 ( pcre2_match_data_8 * , PCRE2_SPTR8 , size_t * )
@@ -6657,7 +7031,7 @@ extern int pcre2_substring_length_byname_8 ( pcre2_match_data_8 * , PCRE2_SPTR8 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_length_byname_8`](../text.lm2#L5523):**
+**Call shape [`pcre2_substring_length_byname_8`](../text.lm2#L5905):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_length_byname_8(input_arg1 input_arg2 input_arg3)
@@ -6677,9 +7051,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_16` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_match_data_16` | — |
+| `arg2` | `uint32_t` | — |
 | `arg3` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_length_bynumber_16 ( pcre2_match_data_16 * , uint32_t , size_t * )
@@ -6687,7 +7063,7 @@ extern int pcre2_substring_length_bynumber_16 ( pcre2_match_data_16 * , uint32_t
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_length_bynumber_16`](../text.lm2#L5329):**
+**Call shape [`pcre2_substring_length_bynumber_16`](../text.lm2#L5739):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_length_bynumber_16(input_arg1 input_arg2 input_arg3)
@@ -6707,9 +7083,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_32` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_match_data_32` | — |
+| `arg2` | `uint32_t` | — |
 | `arg3` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_length_bynumber_32 ( pcre2_match_data_32 * , uint32_t , size_t * )
@@ -6717,7 +7095,7 @@ extern int pcre2_substring_length_bynumber_32 ( pcre2_match_data_32 * , uint32_t
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_length_bynumber_32`](../text.lm2#L5449):**
+**Call shape [`pcre2_substring_length_bynumber_32`](../text.lm2#L5859):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_length_bynumber_32(input_arg1 input_arg2 input_arg3)
@@ -6737,9 +7115,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_8` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@pcre2_match_data_8` | — |
+| `arg2` | `uint32_t` | — |
 | `arg3` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_length_bynumber_8 ( pcre2_match_data_8 * , uint32_t , size_t * )
@@ -6747,7 +7127,7 @@ extern int pcre2_substring_length_bynumber_8 ( pcre2_match_data_8 * , uint32_t ,
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_length_bynumber_8`](../text.lm2#L5569):**
+**Call shape [`pcre2_substring_length_bynumber_8`](../text.lm2#L5979):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_length_bynumber_8(input_arg1 input_arg2 input_arg3)
@@ -6767,7 +7147,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@@c.PCRE2_UCHAR16` | — |
+| `arg1` | `@@PCRE2_UCHAR16` | — |
 
 ```c
 extern void pcre2_substring_list_free_16 ( PCRE2_UCHAR16 * * )
@@ -6775,7 +7155,7 @@ extern void pcre2_substring_list_free_16 ( PCRE2_UCHAR16 * * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_substring_list_free_16`](../text.lm2#L6345):**
+**Call shape [`pcre2_substring_list_free_16`](../text.lm2#L7365):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_list_free_16(input_arg1)
@@ -6795,7 +7175,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@@c.PCRE2_UCHAR32` | — |
+| `arg1` | `@@PCRE2_UCHAR32` | — |
 
 ```c
 extern void pcre2_substring_list_free_32 ( PCRE2_UCHAR32 * * )
@@ -6803,7 +7183,7 @@ extern void pcre2_substring_list_free_32 ( PCRE2_UCHAR32 * * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_substring_list_free_32`](../text.lm2#L6354):**
+**Call shape [`pcre2_substring_list_free_32`](../text.lm2#L7374):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_list_free_32(input_arg1)
@@ -6823,7 +7203,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@@c.PCRE2_UCHAR8` | — |
+| `arg1` | `@@PCRE2_UCHAR8` | — |
 
 ```c
 extern void pcre2_substring_list_free_8 ( PCRE2_UCHAR8 * * )
@@ -6831,7 +7211,7 @@ extern void pcre2_substring_list_free_8 ( PCRE2_UCHAR8 * * )
 
 **Native result:** `void`.
 
-**Call shape [`pcre2_substring_list_free_8`](../text.lm2#L6363):**
+**Call shape [`pcre2_substring_list_free_8`](../text.lm2#L7383):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_list_free_8(input_arg1)
@@ -6851,9 +7231,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_16` | — |
-| `arg2` | `@@@c.PCRE2_UCHAR16` | — |
+| `arg1` | `@pcre2_match_data_16` | — |
+| `arg2` | `@@@PCRE2_UCHAR16` | — |
 | `arg3` | `@@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_list_get_16 ( pcre2_match_data_16 * , PCRE2_UCHAR16 * * * , size_t * * )
@@ -6861,7 +7243,7 @@ extern int pcre2_substring_list_get_16 ( pcre2_match_data_16 * , PCRE2_UCHAR16 *
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_list_get_16`](../text.lm2#L5343):**
+**Call shape [`pcre2_substring_list_get_16`](../text.lm2#L5679):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_list_get_16(input_arg1 input_arg2 input_arg3)
@@ -6881,9 +7263,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_32` | — |
-| `arg2` | `@@@c.PCRE2_UCHAR32` | — |
+| `arg1` | `@pcre2_match_data_32` | — |
+| `arg2` | `@@@PCRE2_UCHAR32` | — |
 | `arg3` | `@@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_list_get_32 ( pcre2_match_data_32 * , PCRE2_UCHAR32 * * * , size_t * * )
@@ -6891,7 +7275,7 @@ extern int pcre2_substring_list_get_32 ( pcre2_match_data_32 * , PCRE2_UCHAR32 *
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_list_get_32`](../text.lm2#L5463):**
+**Call shape [`pcre2_substring_list_get_32`](../text.lm2#L5799):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_list_get_32(input_arg1 input_arg2 input_arg3)
@@ -6911,9 +7295,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.pcre2_match_data_8` | — |
-| `arg2` | `@@@c.PCRE2_UCHAR8` | — |
+| `arg1` | `@pcre2_match_data_8` | — |
+| `arg2` | `@@@PCRE2_UCHAR8` | — |
 | `arg3` | `@@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_list_get_8 ( pcre2_match_data_8 * , PCRE2_UCHAR8 * * * , size_t * * )
@@ -6921,7 +7307,7 @@ extern int pcre2_substring_list_get_8 ( pcre2_match_data_8 * , PCRE2_UCHAR8 * * 
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_list_get_8`](../text.lm2#L5583):**
+**Call shape [`pcre2_substring_list_get_8`](../text.lm2#L5919):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_list_get_8(input_arg1 input_arg2 input_arg3)
@@ -6941,10 +7327,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
-| `arg2` | `c.PCRE2_SPTR16` | — |
-| `arg3` | `@c.PCRE2_SPTR16` | — |
-| `arg4` | `@c.PCRE2_SPTR16` | — |
+| `arg1` | `@const_pcre2_code_16` | — |
+| `arg2` | `PCRE2_SPTR16` | — |
+| `arg3` | `@PCRE2_SPTR16` | — |
+| `arg4` | `@PCRE2_SPTR16` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_nametable_scan_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , PCRE2_SPTR16 * , PCRE2_SPTR16 * )
@@ -6952,7 +7340,7 @@ extern int pcre2_substring_nametable_scan_16 ( const pcre2_code_16 * , PCRE2_SPT
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_nametable_scan_16`](../text.lm2#L3856):**
+**Call shape [`pcre2_substring_nametable_scan_16`](../text.lm2#L4438):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_nametable_scan_16(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6972,10 +7360,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
-| `arg2` | `c.PCRE2_SPTR32` | — |
-| `arg3` | `@c.PCRE2_SPTR32` | — |
-| `arg4` | `@c.PCRE2_SPTR32` | — |
+| `arg1` | `@const_pcre2_code_32` | — |
+| `arg2` | `PCRE2_SPTR32` | — |
+| `arg3` | `@PCRE2_SPTR32` | — |
+| `arg4` | `@PCRE2_SPTR32` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_nametable_scan_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , PCRE2_SPTR32 * , PCRE2_SPTR32 * )
@@ -6983,7 +7373,7 @@ extern int pcre2_substring_nametable_scan_32 ( const pcre2_code_32 * , PCRE2_SPT
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_nametable_scan_32`](../text.lm2#L4164):**
+**Call shape [`pcre2_substring_nametable_scan_32`](../text.lm2#L4595):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_nametable_scan_32(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7003,10 +7393,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
-| `arg2` | `c.PCRE2_SPTR8` | — |
-| `arg3` | `@c.PCRE2_SPTR8` | — |
-| `arg4` | `@c.PCRE2_SPTR8` | — |
+| `arg1` | `@const_pcre2_code_8` | — |
+| `arg2` | `PCRE2_SPTR8` | — |
+| `arg3` | `@PCRE2_SPTR8` | — |
+| `arg4` | `@PCRE2_SPTR8` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_nametable_scan_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , PCRE2_SPTR8 * , PCRE2_SPTR8 * )
@@ -7014,7 +7406,7 @@ extern int pcre2_substring_nametable_scan_8 ( const pcre2_code_8 * , PCRE2_SPTR8
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_nametable_scan_8`](../text.lm2#L4224):**
+**Call shape [`pcre2_substring_nametable_scan_8`](../text.lm2#L4752):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_nametable_scan_8(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7034,8 +7426,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
-| `arg2` | `c.PCRE2_SPTR16` | — |
+| `arg1` | `@const_pcre2_code_16` | — |
+| `arg2` | `PCRE2_SPTR16` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_number_from_name_16 ( const pcre2_code_16 * , PCRE2_SPTR16 )
@@ -7043,7 +7437,7 @@ extern int pcre2_substring_number_from_name_16 ( const pcre2_code_16 * , PCRE2_S
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_number_from_name_16`](../text.lm2#L3915):**
+**Call shape [`pcre2_substring_number_from_name_16`](../text.lm2#L4422):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_number_from_name_16(input_arg1 input_arg2)
@@ -7063,8 +7457,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
-| `arg2` | `c.PCRE2_SPTR32` | — |
+| `arg1` | `@const_pcre2_code_32` | — |
+| `arg2` | `PCRE2_SPTR32` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_number_from_name_32 ( const pcre2_code_32 * , PCRE2_SPTR32 )
@@ -7072,7 +7468,7 @@ extern int pcre2_substring_number_from_name_32 ( const pcre2_code_32 * , PCRE2_S
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_number_from_name_32`](../text.lm2#L4134):**
+**Call shape [`pcre2_substring_number_from_name_32`](../text.lm2#L4579):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_number_from_name_32(input_arg1 input_arg2)
@@ -7092,8 +7488,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
-| `arg2` | `c.PCRE2_SPTR8` | — |
+| `arg1` | `@const_pcre2_code_8` | — |
+| `arg2` | `PCRE2_SPTR8` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pcre2_substring_number_from_name_8 ( const pcre2_code_8 * , PCRE2_SPTR8 )
@@ -7101,7 +7499,7 @@ extern int pcre2_substring_number_from_name_8 ( const pcre2_code_8 * , PCRE2_SPT
 
 **Native result:** `int`.
 
-**Call shape [`pcre2_substring_number_from_name_8`](../text.lm2#L4236):**
+**Call shape [`pcre2_substring_number_from_name_8`](../text.lm2#L4736):**
 
 ```lm2
 text\regex\pcre2\pcre2_substring_number_from_name_8(input_arg1 input_arg2)

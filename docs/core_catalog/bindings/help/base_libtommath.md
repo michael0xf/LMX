@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `b` | `int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_2expt ( mp_int * a , int b ) MP_WUR
@@ -29,7 +31,7 @@ as required.
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_2expt`](../number.lm2#L2773):**
+**Call shape [`mp_2expt`](../number.lm2#L2440):**
 
 ```lm2
 number\bigint\libtommath\op_2expt(input_a input_b)
@@ -47,8 +49,10 @@ Source: [bn_mp_2expt.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_abs ( const mp_int * a , mp_int * b ) MP_WUR
@@ -62,7 +66,7 @@ Simple function copies the input and fixes the sign to positive
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_abs`](../number.lm2#L2288):**
+**Call shape [`mp_abs`](../number.lm2#L2232):**
 
 ```lm2
 number\bigint\libtommath\abs(input_a input_b)
@@ -80,9 +84,11 @@ Source: [bn_mp_abs.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_add ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -94,7 +100,7 @@ high level addition (handles signs)
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_add`](../number.lm2#L1888):**
+**Call shape [`mp_add`](../number.lm2#L2015):**
 
 ```lm2
 number\bigint\libtommath\add(input_a input_b input_c)
@@ -112,9 +118,11 @@ Source: [bn_mp_add.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_add_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
@@ -126,7 +134,7 @@ single digit addition
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_add_d`](../number.lm2#L2061):**
+**Call shape [`mp_add_d`](../number.lm2#L1859):**
 
 ```lm2
 number\bigint\libtommath\add_d(input_a input_b input_c)
@@ -144,10 +152,12 @@ Source: [bn_mp_add_d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@const_mp_int` | — |
+| `d` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_addmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_int * d ) MP_WUR
@@ -157,7 +167,7 @@ d = a + b (mod c)
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_addmod`](../number.lm2#L1829):**
+**Call shape [`mp_addmod`](../number.lm2#L1944):**
 
 ```lm2
 number\bigint\libtommath\addmod(input_a input_b input_c input_d)
@@ -175,9 +185,11 @@ Source: [bn_mp_addmod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_and ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -187,7 +199,7 @@ two complement and
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_and`](../number.lm2#L1896):**
+**Call shape [`mp_and`](../number.lm2#L2023):**
 
 ```lm2
 number\bigint\libtommath\and(input_a input_b input_c)
@@ -205,7 +217,7 @@ Source: [bn_mp_and.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 
 ```c
 void mp_clamp ( mp_int * a )
@@ -222,7 +234,7 @@ are no more leading digits
 
 **Native result:** `void`.
 
-**Call shape [`mp_clamp`](../number.lm2#L2891):**
+**Call shape [`mp_clamp`](../number.lm2#L3081):**
 
 ```lm2
 number\bigint\libtommath\clamp(input_a)
@@ -240,7 +252,7 @@ Source: [bn_mp_clamp.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 
 ```c
 void mp_clear ( mp_int * a )
@@ -252,7 +264,7 @@ clear one (frees)
 
 **Native result:** `void`.
 
-**Call shape [`mp_clear`](../number.lm2#L2897):**
+**Call shape [`mp_clear`](../number.lm2#L3087):**
 
 ```lm2
 number\bigint\libtommath\clear(input_a)
@@ -270,7 +282,7 @@ Source: [bn_mp_clear.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mp` | `@c.mp_int` | — |
+| `mp` | `@mp_int` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -295,8 +307,10 @@ Source: [tommath.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+
+**LMX result type:** `mp_ord`.
 
 ```c
 mp_ord mp_cmp ( const mp_int * a , const mp_int * b ) MP_WUR
@@ -308,7 +322,7 @@ compare two ints (signed)
 
 **Native result:** `mp_ord`.
 
-**Call shape [`mp_cmp`](../number.lm2#L1711):**
+**Call shape [`mp_cmp`](../number.lm2#L3036):**
 
 ```lm2
 number\bigint\libtommath\cmp(input_a input_b)
@@ -326,8 +340,10 @@ Source: [bn_mp_cmp.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+
+**LMX result type:** `mp_ord`.
 
 ```c
 mp_ord mp_cmp_d ( const mp_int * a , mp_digit b ) MP_WUR
@@ -339,7 +355,7 @@ compare a digit
 
 **Native result:** `mp_ord`.
 
-**Call shape [`mp_cmp_d`](../number.lm2#L2014):**
+**Call shape [`mp_cmp_d`](../number.lm2#L1829):**
 
 ```lm2
 number\bigint\libtommath\cmp_d(input_a input_b)
@@ -357,8 +373,10 @@ Source: [bn_mp_cmp_d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+
+**LMX result type:** `mp_ord`.
 
 ```c
 mp_ord mp_cmp_mag ( const mp_int * a , const mp_int * b ) MP_WUR
@@ -370,7 +388,7 @@ compare maginitude of two ints (unsigned)
 
 **Native result:** `mp_ord`.
 
-**Call shape [`mp_cmp_mag`](../number.lm2#L1718):**
+**Call shape [`mp_cmp_mag`](../number.lm2#L3043):**
 
 ```lm2
 number\bigint\libtommath\cmp_mag(input_a input_b)
@@ -388,7 +406,9 @@ Source: [bn_mp_cmp_mag.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp_cnt_lsb ( const mp_int * a ) MP_WUR
@@ -398,7 +418,7 @@ Counts the number of lsbs which are zero before the first zero bit
 
 **Native result:** `int`.
 
-**Call shape [`mp_cnt_lsb`](../number.lm2#L1677):**
+**Call shape [`mp_cnt_lsb`](../number.lm2#L2911):**
 
 ```lm2
 number\bigint\libtommath\cnt_lsb(input_a)
@@ -416,8 +436,10 @@ Source: [bn_mp_cnt_lsb.c:10](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_complement ( const mp_int * a , mp_int * b ) MP_WUR
@@ -429,7 +451,7 @@ b = ~a
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_complement`](../number.lm2#L2295):**
+**Call shape [`mp_complement`](../number.lm2#L2239):**
 
 ```lm2
 number\bigint\libtommath\complement(input_a input_b)
@@ -447,8 +469,10 @@ Source: [bn_mp_complement.c:6](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_copy ( const mp_int * a , mp_int * b ) MP_WUR
@@ -458,7 +482,7 @@ copy, b = a
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_copy`](../number.lm2#L2302):**
+**Call shape [`mp_copy`](../number.lm2#L2246):**
 
 ```lm2
 number\bigint\libtommath\copy(input_a input_b)
@@ -476,7 +500,9 @@ Source: [bn_mp_copy.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp_count_bits ( const mp_int * a ) MP_WUR
@@ -488,7 +514,7 @@ returns the number of bits in an int
 
 **Native result:** `int`.
 
-**Call shape [`mp_count_bits`](../number.lm2#L1683):**
+**Call shape [`mp_count_bits`](../number.lm2#L2917):**
 
 ```lm2
 number\bigint\libtommath\count_bits(input_a)
@@ -506,7 +532,9 @@ Source: [bn_mp_count_bits.c:6](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_decr ( mp_int * a ) MP_WUR
@@ -516,7 +544,7 @@ Decrement "a" by one like "a--". Changes input!
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_decr`](../number.lm2#L2864):**
+**Call shape [`mp_decr`](../number.lm2#L3054):**
 
 ```lm2
 number\bigint\libtommath\decr(input_a)
@@ -534,10 +562,12 @@ Source: [bn_mp_decr.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
-| `d` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+| `d` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_div ( const mp_int * a , const mp_int * b , mp_int * c , mp_int * d ) MP_WUR
@@ -547,7 +577,7 @@ a/b => cb + d == a
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_div`](../number.lm2#L1758):**
+**Call shape [`mp_div`](../number.lm2#L2126):**
 
 ```lm2
 number\bigint\libtommath\div(input_a input_b input_c input_d)
@@ -565,8 +595,10 @@ Source: [tommath.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_div_2 ( const mp_int * a , mp_int * b ) MP_WUR
@@ -576,7 +608,7 @@ b = a/2
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_div_2`](../number.lm2#L2309):**
+**Call shape [`mp_div_2`](../number.lm2#L2253):**
 
 ```lm2
 number\bigint\libtommath\div_2(input_a input_b)
@@ -594,10 +626,12 @@ Source: [bn_mp_div_2.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
-| `c` | `@c.mp_int` | — |
-| `d` | `@c.mp_int` | — |
+| `c` | `@mp_int` | — |
+| `d` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_div_2d ( const mp_int * a , int b , mp_int * c , mp_int * d ) MP_WUR
@@ -609,7 +643,7 @@ shift right by a certain bit count (store quotient in c, optional remainder in d
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_div_2d`](../number.lm2#L2172):**
+**Call shape [`mp_div_2d`](../number.lm2#L1816):**
 
 ```lm2
 number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
@@ -627,9 +661,9 @@ Source: [bn_mp_div_2d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
-| `d` | `@c.mp_digit` | — |
+| `a` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+| `d` | `@mp_digit` | — |
 
 ```c
 MP_DEPRECATED ( mp_div_d ) mp_err mp_div_3 ( const mp_int * a , mp_int * c , mp_digit * d ) MP_WUR
@@ -651,10 +685,12 @@ Source: [tommath.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
-| `d` | `@c.mp_digit` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
+| `d` | `@mp_digit` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_div_d ( const mp_int * a , mp_digit b , mp_int * c , mp_digit * d ) MP_WUR
@@ -666,7 +702,7 @@ single digit division (based on routine from MPI)
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_div_d`](../number.lm2#L2031):**
+**Call shape [`mp_div_d`](../number.lm2#L1892):**
 
 ```lm2
 number\bigint\libtommath\div_d(input_a input_b input_c input_d)
@@ -684,7 +720,9 @@ Source: [bn_mp_div_d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `mp_bool`.
 
 ```c
 mp_bool mp_dr_is_modulus ( const mp_int * a ) MP_WUR
@@ -696,7 +734,7 @@ determines if a number is a valid DR modulus
 
 **Native result:** `mp_bool`.
 
-**Call shape [`mp_dr_is_modulus`](../number.lm2#L1615):**
+**Call shape [`mp_dr_is_modulus`](../number.lm2#L2957):**
 
 ```lm2
 number\bigint\libtommath\dr_is_modulus(input_a)
@@ -714,9 +752,11 @@ Source: [bn_mp_dr_is_modulus.c:6](https://github.com/michael0xf/LMX/blob/43981fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.mp_int` | — |
-| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `k` | `c.mp_digit` | — |
+| `x` | `@mp_int` | — |
+| `n` | `@const_mp_int` | — |
+| `k` | `mp_digit` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_dr_reduce ( mp_int * x , const mp_int * n , mp_digit k ) MP_WUR
@@ -740,7 +780,7 @@ Input x must be in the range 0 <= x <= (n-1)**2
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_dr_reduce`](../number.lm2#L2572):**
+**Call shape [`mp_dr_reduce`](../number.lm2#L2658):**
 
 ```lm2
 number\bigint\libtommath\dr_reduce(input_x input_n input_k)
@@ -758,8 +798,8 @@ Source: [bn_mp_dr_reduce.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `@c.mp_digit` | — |
+| `a` | `@const_mp_int` | — |
+| `d` | `@mp_digit` | — |
 
 ```c
 void mp_dr_setup ( const mp_int * a , mp_digit * d )
@@ -771,7 +811,7 @@ determines the setup value
 
 **Native result:** `void`.
 
-**Call shape [`mp_dr_setup`](../number.lm2#L2263):**
+**Call shape [`mp_dr_setup`](../number.lm2#L2207):**
 
 ```lm2
 number\bigint\libtommath\dr_setup(input_a input_d)
@@ -789,7 +829,9 @@ Source: [bn_mp_dr_setup.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `c.mp_err` | — |
+| `code` | `mp_err` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * mp_error_to_string ( mp_err code ) MP_WUR
@@ -801,7 +843,7 @@ return a char * string for a given code
 
 **Native result:** `const char *`.
 
-**Call shape [`mp_error_to_string`](../number.lm2#L1729):**
+**Call shape [`mp_error_to_string`](../number.lm2#L2830):**
 
 ```lm2
 number\bigint\libtommath\error_to_string(input_code)
@@ -819,8 +861,8 @@ Source: [bn_mp_error_to_string.c:6](https://github.com/michael0xf/LMX/blob/43981
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
+| `b` | `@mp_int` | — |
 
 ```c
 void mp_exch ( mp_int * a , mp_int * b )
@@ -833,7 +875,7 @@ mp_int pointers around
 
 **Native result:** `void`.
 
-**Call shape [`mp_exch`](../number.lm2#L2914):**
+**Call shape [`mp_exch`](../number.lm2#L3104):**
 
 ```lm2
 number\bigint\libtommath\exch(input_a input_b)
@@ -857,7 +899,7 @@ Source: [bn_mp_exch.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | `size` | `size_t` | — |
 | `endian` | `int` | — |
 | `nails` | `size_t` | — |
-| `op` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `op` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_pack ) mp_err mp_export ( void * rop , size_t * countp , int order , size_t size , int endian , size_t nails , const mp_int * op ) MP_WUR
@@ -879,9 +921,9 @@ Source: [tommath.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
@@ -903,9 +945,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
 | `fast` | `int` | — |
 
 ```c
@@ -928,9 +970,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
-| `c` | `@c.mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_expt_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -942,7 +986,7 @@ calculate c = a**b  using a square-multiply algorithm
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_expt_n`](../number.lm2#L2123):**
+**Call shape [`mp_expt_n`](../number.lm2#L1767):**
 
 ```lm2
 number\bigint\libtommath\expt_n(input_a input_b input_c)
@@ -960,9 +1004,9 @@ Source: [bn_mp_expt_n.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.uint32_t` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `uint32_t` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_u32 ( const mp_int * a , uint32_t b , mp_int * c ) MP_WUR
@@ -984,10 +1028,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `G` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `X` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `P` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `Y` | `@c.mp_int` | — |
+| `G` | `@const_mp_int` | — |
+| `X` | `@const_mp_int` | — |
+| `P` | `@const_mp_int` | — |
+| `Y` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_exptmod ( const mp_int * G , const mp_int * X , const mp_int * P , mp_int * Y ) MP_WUR
@@ -1002,7 +1048,7 @@ for nothing (since 99% of the time the Montgomery code would be called)
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_exptmod`](../number.lm2#L1813):**
+**Call shape [`mp_exptmod`](../number.lm2#L1928):**
 
 ```lm2
 number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
@@ -1020,11 +1066,13 @@ Source: [bn_mp_exptmod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `U1` | `@c.mp_int` | — |
-| `U2` | `@c.mp_int` | — |
-| `U3` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `U1` | `@mp_int` | — |
+| `U2` | `@mp_int` | — |
+| `U3` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_exteuclid ( const mp_int * a , const mp_int * b , mp_int * U1 , mp_int * U2 , mp_int * U3 ) MP_WUR
@@ -1037,7 +1085,7 @@ a*u1 + b*u2 = u3
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_exteuclid`](../number.lm2#L2001):**
+**Call shape [`mp_exteuclid`](../number.lm2#L2145):**
 
 ```lm2
 number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
@@ -1055,9 +1103,11 @@ Source: [bn_mp_exteuclid.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `radix` | `int` | — |
-| `stream` | `@c.FILE` | — |
+| `stream` | `@FILE` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_fread ( mp_int * a , int radix , FILE * stream ) MP_WUR
@@ -1067,7 +1117,7 @@ read a bigint from a file stream in ASCII
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_fread`](../number.lm2#L2830):**
+**Call shape [`mp_fread`](../number.lm2#L2541):**
 
 ```lm2
 number\bigint\libtommath\fread(input_a input_radix input_stream)
@@ -1085,9 +1135,11 @@ Source: [bn_mp_fread.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `buf` | `c.lmx_base_libtommath_readonly_unsigned_char_7954781a43` | — |
+| `a` | `@mp_int` | — |
+| `buf` | `const_uchar_ptr` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_from_sbin ( mp_int * a , const unsigned char * buf , size_t size ) MP_WUR
@@ -1097,7 +1149,7 @@ read signed bin, big endian, first byte is 0==positive or 1==negative
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_from_sbin`](../number.lm2#L2587):**
+**Call shape [`mp_from_sbin`](../number.lm2#L2369):**
 
 ```lm2
 number\bigint\libtommath\from_sbin(input_a input_buf input_size)
@@ -1115,9 +1167,11 @@ Source: [bn_mp_from_sbin.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `buf` | `c.lmx_base_libtommath_readonly_unsigned_char_7954781a43` | — |
+| `a` | `@mp_int` | — |
+| `buf` | `const_uchar_ptr` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_from_ubin ( mp_int * a , const unsigned char * buf , size_t size ) MP_WUR
@@ -1127,7 +1181,7 @@ reads a unsigned char array, assumes the msb is stored first [big endian]
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_from_ubin`](../number.lm2#L2595):**
+**Call shape [`mp_from_ubin`](../number.lm2#L2377):**
 
 ```lm2
 number\bigint\libtommath\from_ubin(input_a input_buf input_size)
@@ -1145,9 +1199,11 @@ Source: [bn_mp_from_ubin.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `radix` | `int` | — |
-| `stream` | `@c.FILE` | — |
+| `stream` | `@FILE` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_fwrite ( const mp_int * a , int radix , FILE * stream ) MP_WUR
@@ -1155,7 +1211,7 @@ mp_err mp_fwrite ( const mp_int * a , int radix , FILE * stream ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_fwrite`](../number.lm2#L2091):**
+**Call shape [`mp_fwrite`](../number.lm2#L1706):**
 
 ```lm2
 number\bigint\libtommath\fwrite(input_a input_radix input_stream)
@@ -1175,9 +1231,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_gcd ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -1189,7 +1247,7 @@ Greatest Common Divisor using the binary method
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_gcd`](../number.lm2#L1904):**
+**Call shape [`mp_gcd`](../number.lm2#L2031):**
 
 ```lm2
 number\bigint\libtommath\gcd(input_a input_b input_c)
@@ -1207,7 +1265,7 @@ Source: [bn_mp_gcd.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
 
 ```c
@@ -1230,7 +1288,9 @@ Source: [tommath.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double mp_get_double ( const mp_int * a ) MP_WUR
@@ -1240,7 +1300,7 @@ get and set doubles
 
 **Native result:** `double`.
 
-**Call shape [`mp_get_double`](../number.lm2#L1667):**
+**Call shape [`mp_get_double`](../number.lm2#L2901):**
 
 ```lm2
 number\bigint\libtommath\get_double(input_a)
@@ -1258,7 +1318,9 @@ Source: [tommath.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 int32_t mp_get_i32 ( const mp_int * a ) MP_WUR
@@ -1268,7 +1330,7 @@ get integer, set integer and init with integer (int32_t)
 
 **Native result:** `int32_t`.
 
-**Call shape [`mp_get_i32`](../number.lm2#L1576):**
+**Call shape [`mp_get_i32`](../number.lm2#L2927):**
 
 ```lm2
 number\bigint\libtommath\get_i32(input_a)
@@ -1286,7 +1348,9 @@ Source: [tommath.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 int64_t mp_get_i64 ( const mp_int * a ) MP_WUR
@@ -1296,7 +1360,7 @@ get integer, set integer and init with integer (int64_t)
 
 **Native result:** `int64_t`.
 
-**Call shape [`mp_get_i64`](../number.lm2#L1586):**
+**Call shape [`mp_get_i64`](../number.lm2#L2937):**
 
 ```lm2
 number\bigint\libtommath\get_i64(input_a)
@@ -1314,7 +1378,7 @@ Source: [tommath.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long mp_get_int ( const mp_int * a ) MP_WUR
@@ -1336,7 +1400,9 @@ Source: [tommath.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `long`.
 
 ```c
 long mp_get_l ( const mp_int * a ) MP_WUR
@@ -1346,7 +1412,7 @@ get integer, set integer (long)
 
 **Native result:** `long`.
 
-**Call shape [`mp_get_l`](../number.lm2#L1605):**
+**Call shape [`mp_get_l`](../number.lm2#L2947):**
 
 ```lm2
 number\bigint\libtommath\get_l(input_a)
@@ -1364,7 +1430,7 @@ Source: [tommath.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_get_i64 ) long long mp_get_ll ( const mp_int * a ) MP_WUR
@@ -1386,7 +1452,7 @@ Source: [tommath.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_get_mag_ul / mp_get_ul ) unsigned long mp_get_long ( const mp_int * a ) MP_WUR
@@ -1408,7 +1474,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_get_mag_u64 / mp_get_u64 ) unsigned long long mp_get_long_long ( const mp_int * a ) MP_WUR
@@ -1430,7 +1496,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t mp_get_mag_u32 ( const mp_int * a ) MP_WUR
@@ -1440,7 +1508,7 @@ get magnitude
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mp_get_mag_u32`](../number.lm2#L1648):**
+**Call shape [`mp_get_mag_u32`](../number.lm2#L3006):**
 
 ```lm2
 number\bigint\libtommath\get_mag_u32(input_a)
@@ -1458,7 +1526,9 @@ Source: [tommath.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 uint64_t mp_get_mag_u64 ( const mp_int * a ) MP_WUR
@@ -1466,7 +1536,7 @@ uint64_t mp_get_mag_u64 ( const mp_int * a ) MP_WUR
 
 **Native result:** `uint64_t`.
 
-**Call shape [`mp_get_mag_u64`](../number.lm2#L1657):**
+**Call shape [`mp_get_mag_u64`](../number.lm2#L3015):**
 
 ```lm2
 number\bigint\libtommath\get_mag_u64(input_a)
@@ -1486,7 +1556,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `ulong`.
 
 ```c
 unsigned long mp_get_mag_ul ( const mp_int * a ) MP_WUR
@@ -1494,7 +1566,7 @@ unsigned long mp_get_mag_ul ( const mp_int * a ) MP_WUR
 
 **Native result:** `unsigned long`.
 
-**Call shape [`mp_get_mag_ul`](../number.lm2#L1595):**
+**Call shape [`mp_get_mag_ul`](../number.lm2#L3024):**
 
 ```lm2
 number\bigint\libtommath\get_mag_ul(input_a)
@@ -1514,7 +1586,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_get_mag_u64 ) unsigned long long mp_get_mag_ull ( const mp_int * a ) MP_WUR
@@ -1536,8 +1608,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `size` | `int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_grow ( mp_int * a , int size ) MP_WUR
@@ -1549,7 +1623,7 @@ grow as required
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_grow`](../number.lm2#L2747):**
+**Call shape [`mp_grow`](../number.lm2#L2414):**
 
 ```lm2
 number\bigint\libtommath\grow(input_a input_size)
@@ -1567,13 +1641,13 @@ Source: [bn_mp_grow.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rop` | `@c.mp_int` | — |
+| `rop` | `@mp_int` | — |
 | `count` | `size_t` | — |
 | `order` | `int` | — |
 | `size` | `size_t` | — |
 | `endian` | `int` | — |
 | `nails` | `size_t` | — |
-| `op` | `c.lmx_base_libtommath_readonly_void_00d8f63b14` | — |
+| `op` | `const_void_ptr` | — |
 
 ```c
 MP_DEPRECATED ( mp_unpack ) mp_err mp_import ( mp_int * rop , size_t count , int order , size_t size , int endian , size_t nails , const void * op ) MP_WUR
@@ -1595,7 +1669,9 @@ Source: [tommath.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_incr ( mp_int * a ) MP_WUR
@@ -1605,7 +1681,7 @@ Increment "a" by one like "a++". Changes input!
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_incr`](../number.lm2#L2870):**
+**Call shape [`mp_incr`](../number.lm2#L3060):**
 
 ```lm2
 number\bigint\libtommath\incr(input_a)
@@ -1623,7 +1699,9 @@ Source: [bn_mp_incr.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_init ( mp_int * a ) MP_WUR
@@ -1635,7 +1713,7 @@ init a new mp_int
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init`](../number.lm2#L2876):**
+**Call shape [`mp_init`](../number.lm2#L3066):**
 
 ```lm2
 number\bigint\libtommath\init(input_a)
@@ -1653,8 +1731,10 @@ Source: [bn_mp_init.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@mp_int` | — |
+| `b` | `@const_mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_init_copy ( mp_int * a , const mp_int * b ) MP_WUR
@@ -1666,7 +1746,7 @@ creates "a" then copies b into it
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_copy`](../number.lm2#L2485):**
+**Call shape [`mp_init_copy`](../number.lm2#L2600):**
 
 ```lm2
 number\bigint\libtommath\init_copy(input_a input_b)
@@ -1684,8 +1764,10 @@ Source: [bn_mp_init_copy.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.int32_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `int32_t` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_init_i32 ( mp_int * a , int32_t b ) MP_WUR
@@ -1693,7 +1775,7 @@ mp_err mp_init_i32 ( mp_int * a , int32_t b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_i32`](../number.lm2#L2425):**
+**Call shape [`mp_init_i32`](../number.lm2#L2463):**
 
 ```lm2
 number\bigint\libtommath\init_i32(input_a input_b)
@@ -1713,8 +1795,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.int64_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `int64_t` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_init_i64 ( mp_int * a , int64_t b ) MP_WUR
@@ -1722,7 +1806,7 @@ mp_err mp_init_i64 ( mp_int * a , int64_t b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_i64`](../number.lm2#L2447):**
+**Call shape [`mp_init_i64`](../number.lm2#L2485):**
 
 ```lm2
 number\bigint\libtommath\init_i64(input_a input_b)
@@ -1742,8 +1826,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.long` | — |
+| `a` | `@mp_int` | — |
+| `b` | `long` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_init_l ( mp_int * a , long b ) MP_WUR
@@ -1751,7 +1837,7 @@ mp_err mp_init_l ( mp_int * a , long b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_l`](../number.lm2#L2630):**
+**Call shape [`mp_init_l`](../number.lm2#L2553):**
 
 ```lm2
 number\bigint\libtommath\init_l(input_a input_b)
@@ -1771,8 +1857,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_long_long_8df8092af5` | — |
+| `a` | `@mp_int` | — |
+| `b` | `longlong` | — |
 
 ```c
 MP_DEPRECATED ( mp_init_i64 ) mp_err mp_init_ll ( mp_int * a , long long b ) MP_WUR
@@ -1794,10 +1880,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mp` | `@c.mp_int` | — |
+| `mp` | `@mp_int` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_init_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED MP_WUR
@@ -1819,8 +1907,10 @@ Source: [tommath.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.mp_digit` | — |
+| `a` | `@mp_int` | — |
+| `b` | `mp_digit` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_init_set ( mp_int * a , mp_digit b ) MP_WUR
@@ -1830,7 +1920,7 @@ initialize and set a digit
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_set`](../number.lm2#L2653):**
+**Call shape [`mp_init_set`](../number.lm2#L2576):**
 
 ```lm2
 number\bigint\libtommath\init_set(input_a input_b)
@@ -1848,8 +1938,8 @@ Source: [bn_mp_init_set.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_9ce26f1bc0` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulong` | — |
 
 ```c
 MP_DEPRECATED ( mp_init_ul ) mp_err mp_init_set_int ( mp_int * a , unsigned long b ) MP_WUR
@@ -1871,8 +1961,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `size` | `int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_init_size ( mp_int * a , int size ) MP_WUR
@@ -1884,7 +1976,7 @@ init an mp_init for a given size
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_size`](../number.lm2#L2754):**
+**Call shape [`mp_init_size`](../number.lm2#L2421):**
 
 ```lm2
 number\bigint\libtommath\init_size(input_a input_size)
@@ -1902,8 +1994,10 @@ Source: [bn_mp_init_size.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.uint32_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `uint32_t` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_init_u32 ( mp_int * a , uint32_t b ) MP_WUR
@@ -1911,7 +2005,7 @@ mp_err mp_init_u32 ( mp_int * a , uint32_t b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_u32`](../number.lm2#L2676):**
+**Call shape [`mp_init_u32`](../number.lm2#L2722):**
 
 ```lm2
 number\bigint\libtommath\init_u32(input_a input_b)
@@ -1931,8 +2025,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.uint64_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `uint64_t` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_init_u64 ( mp_int * a , uint64_t b ) MP_WUR
@@ -1940,7 +2036,7 @@ mp_err mp_init_u64 ( mp_int * a , uint64_t b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_u64`](../number.lm2#L2699):**
+**Call shape [`mp_init_u64`](../number.lm2#L2745):**
 
 ```lm2
 number\bigint\libtommath\init_u64(input_a input_b)
@@ -1960,8 +2056,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_9ce26f1bc0` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulong` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_init_ul ( mp_int * a , unsigned long b ) MP_WUR
@@ -1969,7 +2067,7 @@ mp_err mp_init_ul ( mp_int * a , unsigned long b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_ul`](../number.lm2#L2607):**
+**Call shape [`mp_init_ul`](../number.lm2#L2768):**
 
 ```lm2
 number\bigint\libtommath\init_ul(input_a input_b)
@@ -1989,8 +2087,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_long_d8afbcec8b` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulonglong` | — |
 
 ```c
 MP_DEPRECATED ( mp_init_u64 ) mp_err mp_init_ull ( mp_int * a , unsigned long long b ) MP_WUR
@@ -2012,9 +2110,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_invmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -2026,7 +2126,7 @@ hac 14.61, pp608
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_invmod`](../number.lm2#L1912):**
+**Call shape [`mp_invmod`](../number.lm2#L2039):**
 
 ```lm2
 number\bigint\libtommath\invmod(input_a input_b input_c)
@@ -2044,8 +2144,10 @@ Source: [bn_mp_invmod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `ret` | `@c.mp_bool` | — |
+| `arg` | `@const_mp_int` | — |
+| `ret` | `@mp_bool` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_is_square ( const mp_int * arg , mp_bool * ret ) MP_WUR
@@ -2057,7 +2159,7 @@ Store non-zero to ret if arg is square, and zero if not
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_is_square`](../number.lm2#L2239):**
+**Call shape [`mp_is_square`](../number.lm2#L2183):**
 
 ```lm2
 number\bigint\libtommath\is_square(input_arg input_ret)
@@ -2075,7 +2177,9 @@ Source: [bn_mp_is_square.c:28](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `mp_bool`.
 
 ```c
 mp_bool mp_iseven ( const mp_int * a ) MP_WUR
@@ -2085,7 +2189,7 @@ mp_bool mp_iseven ( const mp_int * a ) MP_WUR
 
 **Native result:** `mp_bool`.
 
-**Call shape [`mp_iseven`](../number.lm2#L1621):**
+**Call shape [`mp_iseven`](../number.lm2#L2963):**
 
 ```lm2
 number\bigint\libtommath\iseven(input_a)
@@ -2103,7 +2207,9 @@ Source: [tommath.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `mp_bool`.
 
 ```c
 mp_bool mp_isodd ( const mp_int * a ) MP_WUR
@@ -2111,7 +2217,7 @@ mp_bool mp_isodd ( const mp_int * a ) MP_WUR
 
 **Native result:** `mp_bool`.
 
-**Call shape [`mp_isodd`](../number.lm2#L1626):**
+**Call shape [`mp_isodd`](../number.lm2#L2968):**
 
 ```lm2
 number\bigint\libtommath\isodd(input_a)
@@ -2131,8 +2237,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+| `n` | `@const_mp_int` | — |
 | `c` | `@int` | — |
 
 ```c
@@ -2155,9 +2261,11 @@ Source: [tommath.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `p` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+| `p` | `@const_mp_int` | — |
 | `c` | `@int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_kronecker ( const mp_int * a , const mp_int * p , int * c ) MP_WUR
@@ -2179,7 +2287,7 @@ publisher={Springer Science \& Business Media}
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_kronecker`](../number.lm2#L1796):**
+**Call shape [`mp_kronecker`](../number.lm2#L1977):**
 
 ```lm2
 number\bigint\libtommath\kronecker(input_a input_p input_c)
@@ -2197,9 +2305,11 @@ Source: [bn_mp_kronecker.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_lcm ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -2211,7 +2321,7 @@ computes least common multiple as |a*b|/(a, b)
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_lcm`](../number.lm2#L1920):**
+**Call shape [`mp_lcm`](../number.lm2#L2047):**
 
 ```lm2
 number\bigint\libtommath\lcm(input_a input_b input_c)
@@ -2229,9 +2339,11 @@ Source: [bn_mp_lcm.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `base` | `int` | — |
 | `c` | `@int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_log_n ( const mp_int * a , int base , int * c ) MP_WUR
@@ -2241,7 +2353,7 @@ Integer logarithm to integer base
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_log_n`](../number.lm2#L2187):**
+**Call shape [`mp_log_n`](../number.lm2#L1721):**
 
 ```lm2
 number\bigint\libtommath\log_n(input_a input_base input_c)
@@ -2259,9 +2371,9 @@ Source: [tommath.h:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `base` | `c.uint32_t` | — |
-| `c` | `@c.uint32_t` | — |
+| `a` | `@const_mp_int` | — |
+| `base` | `uint32_t` | — |
+| `c` | `@uint32_t` | — |
 
 ```c
 MP_DEPRECATED ( mp_log_n ) mp_err mp_log_u32 ( const mp_int * a , uint32_t base , uint32_t * c ) MP_WUR
@@ -2283,8 +2395,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `b` | `int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_lshd ( mp_int * a , int b ) MP_WUR
@@ -2296,7 +2410,7 @@ shift left a certain amount of digits
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_lshd`](../number.lm2#L2766):**
+**Call shape [`mp_lshd`](../number.lm2#L2433):**
 
 ```lm2
 number\bigint\libtommath\lshd(input_a input_b)
@@ -2314,9 +2428,11 @@ Source: [bn_mp_lshd.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_mod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -2328,7 +2444,7 @@ c = a mod b, 0 <= c < b if b > 0, b < c <= 0 if b < 0
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mod`](../number.lm2#L1928):**
+**Call shape [`mp_mod`](../number.lm2#L2055):**
 
 ```lm2
 number\bigint\libtommath\mod(input_a input_b input_c)
@@ -2346,9 +2462,11 @@ Source: [bn_mp_mod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
-| `c` | `@c.mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_mod_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -2360,7 +2478,7 @@ calc a value mod 2**b
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mod_2d`](../number.lm2#L2131):**
+**Call shape [`mp_mod_2d`](../number.lm2#L1775):**
 
 ```lm2
 number\bigint\libtommath\mod_2d(input_a input_b input_c)
@@ -2378,9 +2496,11 @@ Source: [bn_mp_mod_2d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_digit` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_digit` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_mod_d ( const mp_int * a , mp_digit b , mp_digit * c ) MP_WUR
@@ -2390,7 +2510,7 @@ c = a mod b, 0 <= c < b
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mod_d`](../number.lm2#L2046):**
+**Call shape [`mp_mod_d`](../number.lm2#L1844):**
 
 ```lm2
 number\bigint\libtommath\mod_d(input_a input_b input_c)
@@ -2408,8 +2528,10 @@ Source: [tommath.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@mp_int` | — |
+| `b` | `@const_mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_montgomery_calc_normalization ( mp_int * a , const mp_int * b ) MP_WUR
@@ -2424,7 +2546,7 @@ the leading bit of b.  This saves alot of multiple precision shifting.
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_montgomery_calc_normalization`](../number.lm2#L2493):**
+**Call shape [`mp_montgomery_calc_normalization`](../number.lm2#L2608):**
 
 ```lm2
 number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
@@ -2442,9 +2564,11 @@ Source: [bn_mp_montgomery_calc_normalization.c:6](https://github.com/michael0xf/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.mp_int` | — |
-| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `rho` | `c.mp_digit` | — |
+| `x` | `@mp_int` | — |
+| `n` | `@const_mp_int` | — |
+| `rho` | `mp_digit` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_montgomery_reduce ( mp_int * x , const mp_int * n , mp_digit rho ) MP_WUR
@@ -2456,7 +2580,7 @@ computes xR**-1 == x (mod N) via Montgomery Reduction
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_montgomery_reduce`](../number.lm2#L2558):**
+**Call shape [`mp_montgomery_reduce`](../number.lm2#L2644):**
 
 ```lm2
 number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
@@ -2474,8 +2598,10 @@ Source: [bn_mp_montgomery_reduce.c:6](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `rho` | `@c.mp_digit` | — |
+| `n` | `@const_mp_int` | — |
+| `rho` | `@mp_digit` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_montgomery_setup ( const mp_int * n , mp_digit * rho ) MP_WUR
@@ -2487,7 +2613,7 @@ setups the montgomery reduction stuff
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_montgomery_setup`](../number.lm2#L2275):**
+**Call shape [`mp_montgomery_setup`](../number.lm2#L2219):**
 
 ```lm2
 number\bigint\libtommath\montgomery_setup(input_n input_rho)
@@ -2505,9 +2631,11 @@ Source: [bn_mp_montgomery_setup.c:6](https://github.com/michael0xf/LMX/blob/4398
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_mul ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -2519,7 +2647,7 @@ high level multiplication (handles sign)
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mul`](../number.lm2#L1936):**
+**Call shape [`mp_mul`](../number.lm2#L2063):**
 
 ```lm2
 number\bigint\libtommath\mul(input_a input_b input_c)
@@ -2537,8 +2665,10 @@ Source: [bn_mp_mul.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_mul_2 ( const mp_int * a , mp_int * b ) MP_WUR
@@ -2548,7 +2678,7 @@ b = a*2
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mul_2`](../number.lm2#L2316):**
+**Call shape [`mp_mul_2`](../number.lm2#L2260):**
 
 ```lm2
 number\bigint\libtommath\mul_2(input_a input_b)
@@ -2566,9 +2696,11 @@ Source: [bn_mp_mul_2.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
-| `c` | `@c.mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_mul_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -2580,7 +2712,7 @@ shift left by a certain bit count
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mul_2d`](../number.lm2#L2139):**
+**Call shape [`mp_mul_2d`](../number.lm2#L1783):**
 
 ```lm2
 number\bigint\libtommath\mul_2d(input_a input_b input_c)
@@ -2598,9 +2730,11 @@ Source: [bn_mp_mul_2d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_mul_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
@@ -2612,7 +2746,7 @@ multiply by a digit
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mul_d`](../number.lm2#L2069):**
+**Call shape [`mp_mul_d`](../number.lm2#L1867):**
 
 ```lm2
 number\bigint\libtommath\mul_d(input_a input_b input_c)
@@ -2630,10 +2764,12 @@ Source: [bn_mp_mul_d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@const_mp_int` | — |
+| `d` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_mulmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_int * d ) MP_WUR
@@ -2643,7 +2779,7 @@ d = a * b (mod c)
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mulmod`](../number.lm2#L1838):**
+**Call shape [`mp_mulmod`](../number.lm2#L1953):**
 
 ```lm2
 number\bigint\libtommath\mulmod(input_a input_b input_c input_d)
@@ -2661,9 +2797,9 @@ Source: [bn_mp_mulmod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
@@ -2685,9 +2821,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
 | `fast` | `int` | — |
 
 ```c
@@ -2710,8 +2846,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_neg ( const mp_int * a , mp_int * b ) MP_WUR
@@ -2721,7 +2859,7 @@ b = -a
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_neg`](../number.lm2#L2323):**
+**Call shape [`mp_neg`](../number.lm2#L2267):**
 
 ```lm2
 number\bigint\libtommath\neg(input_a input_b)
@@ -2739,9 +2877,11 @@ Source: [bn_mp_neg.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_or ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -2751,7 +2891,7 @@ two complement or
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_or`](../number.lm2#L1944):**
+**Call shape [`mp_or`](../number.lm2#L2071):**
 
 ```lm2
 number\bigint\libtommath\or(input_a input_b input_c)
@@ -2772,11 +2912,13 @@ Source: [bn_mp_or.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `rop` | `@` | — |
 | `maxcount` | `size_t` | — |
 | `written` | `@size_t` | — |
-| `order` | `c.mp_order` | — |
+| `order` | `mp_order` | — |
 | `size` | `size_t` | — |
-| `endian` | `c.mp_endian` | — |
+| `endian` | `mp_endian` | — |
 | `nails` | `size_t` | — |
-| `op` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `op` | `@const_mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_pack ( void * rop , size_t maxcount , size_t * written , mp_order order , size_t size , mp_endian endian , size_t nails , const mp_int * op ) MP_WUR
@@ -2786,7 +2928,7 @@ based on gmp's mpz_export. see http://gmplib.org/manual/Integer-Import-and-Expor
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_pack`](../number.lm2#L2413):**
+**Call shape [`mp_pack`](../number.lm2#L1692):**
 
 ```lm2
 number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order input_size input_endian input_nails input_op)
@@ -2804,9 +2946,11 @@ Source: [bn_mp_pack.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `nails` | `size_t` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mp_pack_count ( const mp_int * a , size_t nails , size_t size ) MP_WUR
@@ -2816,7 +2960,7 @@ pack binary data
 
 **Native result:** `size_t`.
 
-**Call shape [`mp_pack_count`](../number.lm2#L2388):**
+**Call shape [`mp_pack_count`](../number.lm2#L2339):**
 
 ```lm2
 number\bigint\libtommath\pack_count(input_a input_nails input_size)
@@ -2834,9 +2978,11 @@ Source: [tommath.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `result` | `@c.mp_bool` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `result` | `@mp_bool` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_prime_fermat ( const mp_int * a , const mp_int * b , mp_bool * result ) MP_WUR
@@ -2854,7 +3000,7 @@ Sets result to 1 if the congruence holds, or zero otherwise.
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_prime_fermat`](../number.lm2#L1773):**
+**Call shape [`mp_prime_fermat`](../number.lm2#L1992):**
 
 ```lm2
 number\bigint\libtommath\prime_fermat(input_a input_b input_result)
@@ -2872,8 +3018,10 @@ Source: [bn_mp_prime_fermat.c:6](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `result` | `@c.mp_bool` | — |
+| `N` | `@const_mp_int` | — |
+| `result` | `@mp_bool` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_prime_frobenius_underwood ( const mp_int * N , mp_bool * result ) MP_WUR
@@ -2891,7 +3039,7 @@ which makes this implementation less secure if used stand-alone.
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_prime_frobenius_underwood`](../number.lm2#L2215):**
+**Call shape [`mp_prime_frobenius_underwood`](../number.lm2#L2159):**
 
 ```lm2
 number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
@@ -2909,8 +3057,8 @@ Source: [bn_mp_prime_frobenius_underwood.c:13](https://github.com/michael0xf/LMX
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `result` | `@c.mp_bool` | — |
+| `a` | `@const_mp_int` | — |
+| `result` | `@mp_bool` | — |
 
 ```c
 MP_DEPRECATED ( mp_prime_is_prime ) mp_err mp_prime_is_divisible ( const mp_int * a , mp_bool * result ) MP_WUR
@@ -2932,9 +3080,11 @@ Source: [tommath.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `t` | `int` | — |
-| `result` | `@c.mp_bool` | — |
+| `result` | `@mp_bool` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_prime_is_prime ( const mp_int * a , int t , mp_bool * result ) MP_WUR
@@ -2946,7 +3096,7 @@ Sets result to 1 if probably prime, 0 otherwise
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_prime_is_prime`](../number.lm2#L2108):**
+**Call shape [`mp_prime_is_prime`](../number.lm2#L1752):**
 
 ```lm2
 number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
@@ -2964,9 +3114,11 @@ Source: [tommath.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `result` | `@c.mp_bool` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `result` | `@mp_bool` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_prime_miller_rabin ( const mp_int * a , const mp_int * b , mp_bool * result ) MP_WUR
@@ -2983,7 +3135,7 @@ very much lower.
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_prime_miller_rabin`](../number.lm2#L1781):**
+**Call shape [`mp_prime_miller_rabin`](../number.lm2#L2000):**
 
 ```lm2
 number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
@@ -3001,9 +3153,11 @@ Source: [bn_mp_prime_miller_rabin.c:6](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `t` | `int` | — |
 | `bbs_style` | `int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_prime_next_prime ( mp_int * a , int t , int bbs_style ) MP_WUR
@@ -3015,7 +3169,7 @@ bbs_style = 1 means the prime must be congruent to 3 mod 4
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_prime_next_prime`](../number.lm2#L2799):**
+**Call shape [`mp_prime_next_prime`](../number.lm2#L2510):**
 
 ```lm2
 number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
@@ -3035,6 +3189,8 @@ Source: [bn_mp_prime_next_prime.c:6](https://github.com/michael0xf/LMX/blob/4398
 |---|---|---|
 | `size` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int mp_prime_rabin_miller_trials ( int size ) MP_WUR
 ```
@@ -3053,7 +3209,7 @@ number\bigint\libtommath\prime_rabin_miller_trials(2048)
 
 Source-grounded example from the component help. Expected result: 6. Execution: NOT_RUN.
 
-**Call shape [`mp_prime_rabin_miller_trials`](../number.lm2#L1741):**
+**Call shape [`mp_prime_rabin_miller_trials`](../number.lm2#L1667):**
 
 ```lm2
 number\bigint\libtommath\prime_rabin_miller_trials(input_size)
@@ -3071,10 +3227,12 @@ Source: [bn_mp_prime_rabin_miller_trials.c:31](https://github.com/michael0xf/LMX
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `t` | `int` | — |
 | `size` | `int` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_prime_rand ( mp_int * a , int t , int size , int flags ) MP_WUR
@@ -3082,7 +3240,7 @@ mp_err mp_prime_rand ( mp_int * a , int t , int size , int flags ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_prime_rand`](../number.lm2#L2815):**
+**Call shape [`mp_prime_rand`](../number.lm2#L2526):**
 
 ```lm2
 number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
@@ -3102,11 +3260,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `t` | `int` | — |
 | `size` | `int` | — |
 | `flags` | `int` | — |
-| `cb` | `c.private_mp_prime_callback` | — |
+| `cb` | `private_mp_prime_callback` | — |
 | `dat` | `@` | — |
 
 ```c
@@ -3139,8 +3297,10 @@ Source: [tommath.h:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `result` | `@c.mp_bool` | — |
+| `a` | `@const_mp_int` | — |
+| `result` | `@mp_bool` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_prime_strong_lucas_selfridge ( const mp_int * a , mp_bool * result ) MP_WUR
@@ -3150,7 +3310,7 @@ performs one strong Lucas-Selfridge test of "a". Sets result to 0 if composite o
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_prime_strong_lucas_selfridge`](../number.lm2#L2227):**
+**Call shape [`mp_prime_strong_lucas_selfridge`](../number.lm2#L2171):**
 
 ```lm2
 number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
@@ -3168,9 +3328,11 @@ Source: [tommath.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `radix` | `int` | — |
 | `size` | `@int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_radix_size ( const mp_int * a , int radix , int * size ) MP_WUR
@@ -3180,7 +3342,7 @@ returns size of ASCII representation
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_radix_size`](../number.lm2#L2201):**
+**Call shape [`mp_radix_size`](../number.lm2#L1735):**
 
 ```lm2
 number\bigint\libtommath\radix_size(input_a input_radix input_size)
@@ -3198,8 +3360,10 @@ Source: [bn_mp_radix_size.c:6](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `digits` | `int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_rand ( mp_int * a , int digits ) MP_WUR
@@ -3209,7 +3373,7 @@ makes a pseudo-random mp_int of a given size
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_rand`](../number.lm2#L2735):**
+**Call shape [`mp_rand`](../number.lm2#L2402):**
 
 ```lm2
 number\bigint\libtommath\rand(input_a input_digits)
@@ -3227,7 +3391,7 @@ Source: [tommath.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.mp_digit` | — |
+| `r` | `@mp_digit` | — |
 
 ```c
 MP_DEPRECATED ( mp_rand ) mp_err mp_rand_digit ( mp_digit * r ) MP_WUR
@@ -3249,7 +3413,7 @@ Source: [tommath.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `source` | `c.lmx_base_libtommath_mp_err_void_out_size_t_size_257cf2d136` | — |
+| `source` | `mp_rand_source_source_callback` | — |
 
 ```c
 void mp_rand_source ( mp_err ( * source ) ( void * out , size_t size ) )
@@ -3259,7 +3423,7 @@ use custom random data source instead of source provided the platform
 
 **Native result:** `void`.
 
-**Call shape [`mp_rand_source`](../number.lm2#L1565):**
+**Call shape [`mp_rand_source`](../number.lm2#L2880):**
 
 ```lm2
 number\bigint\libtommath\rand_source(input_source)
@@ -3277,9 +3441,11 @@ Source: [tommath.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `str` | `c.lmx_base_libtommath_readonly_char_79fef0e48a` | — |
+| `a` | `@mp_int` | — |
+| `str` | `const_char_ptr` | — |
 | `radix` | `int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_read_radix ( mp_int * a , const char * str , int radix ) MP_WUR
@@ -3289,7 +3455,7 @@ read a string [ASCII] in a given radix
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_read_radix`](../number.lm2#L2472):**
+**Call shape [`mp_read_radix`](../number.lm2#L2354):**
 
 ```lm2
 number\bigint\libtommath\read_radix(input_a input_str input_radix)
@@ -3307,8 +3473,8 @@ Source: [bn_mp_read_radix.c:8](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_readonly_unsigned_char_7954781a43` | — |
+| `a` | `@mp_int` | — |
+| `b` | `const_uchar_ptr` | — |
 | `c` | `int` | — |
 
 ```c
@@ -3331,8 +3497,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_readonly_unsigned_char_7954781a43` | — |
+| `a` | `@mp_int` | — |
+| `b` | `const_uchar_ptr` | — |
 | `c` | `int` | — |
 
 ```c
@@ -3355,9 +3521,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.mp_int` | — |
-| `m` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `mu` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `x` | `@mp_int` | — |
+| `m` | `@const_mp_int` | — |
+| `mu` | `@const_mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_reduce ( mp_int * x , const mp_int * m , const mp_int * mu ) MP_WUR
@@ -3374,7 +3542,7 @@ From HAC pp.604 Algorithm 14.42
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_reduce`](../number.lm2#L2529):**
+**Call shape [`mp_reduce`](../number.lm2#L2687):**
 
 ```lm2
 number\bigint\libtommath\reduce(input_x input_m input_mu)
@@ -3392,9 +3560,11 @@ Source: [bn_mp_reduce.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `c.mp_digit` | — |
+| `a` | `@mp_int` | — |
+| `n` | `@const_mp_int` | — |
+| `d` | `mp_digit` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_reduce_2k ( mp_int * a , const mp_int * n , mp_digit d ) MP_WUR
@@ -3406,7 +3576,7 @@ reduces a modulo n where n is of the form 2**p - d
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_reduce_2k`](../number.lm2#L2544):**
+**Call shape [`mp_reduce_2k`](../number.lm2#L2630):**
 
 ```lm2
 number\bigint\libtommath\reduce_2k(input_a input_n input_d)
@@ -3424,9 +3594,11 @@ Source: [bn_mp_reduce_2k.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@mp_int` | — |
+| `n` | `@const_mp_int` | — |
+| `d` | `@const_mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_reduce_2k_l ( mp_int * a , const mp_int * n , const mp_int * d ) MP_WUR
@@ -3440,7 +3612,7 @@ than a single digit.
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_reduce_2k_l`](../number.lm2#L2515):**
+**Call shape [`mp_reduce_2k_l`](../number.lm2#L2673):**
 
 ```lm2
 number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
@@ -3458,8 +3630,10 @@ Source: [bn_mp_reduce_2k_l.c:6](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `@c.mp_digit` | — |
+| `a` | `@const_mp_int` | — |
+| `d` | `@mp_digit` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_reduce_2k_setup ( const mp_int * a , mp_digit * d ) MP_WUR
@@ -3471,7 +3645,7 @@ determines the setup value
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_reduce_2k_setup`](../number.lm2#L2252):**
+**Call shape [`mp_reduce_2k_setup`](../number.lm2#L2196):**
 
 ```lm2
 number\bigint\libtommath\reduce_2k_setup(input_a input_d)
@@ -3489,8 +3663,10 @@ Source: [bn_mp_reduce_2k_setup.c:6](https://github.com/michael0xf/LMX/blob/43981
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `d` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_reduce_2k_setup_l ( const mp_int * a , mp_int * d ) MP_WUR
@@ -3502,7 +3678,7 @@ determines the setup value
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_reduce_2k_setup_l`](../number.lm2#L2342):**
+**Call shape [`mp_reduce_2k_setup_l`](../number.lm2#L2286):**
 
 ```lm2
 number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
@@ -3520,7 +3696,9 @@ Source: [bn_mp_reduce_2k_setup_l.c:6](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `mp_bool`.
 
 ```c
 mp_bool mp_reduce_is_2k ( const mp_int * a ) MP_WUR
@@ -3532,7 +3710,7 @@ determines if mp_reduce_2k can be used
 
 **Native result:** `mp_bool`.
 
-**Call shape [`mp_reduce_is_2k`](../number.lm2#L1632):**
+**Call shape [`mp_reduce_is_2k`](../number.lm2#L2974):**
 
 ```lm2
 number\bigint\libtommath\reduce_is_2k(input_a)
@@ -3550,7 +3728,9 @@ Source: [bn_mp_reduce_is_2k.c:6](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `mp_bool`.
 
 ```c
 mp_bool mp_reduce_is_2k_l ( const mp_int * a ) MP_WUR
@@ -3562,7 +3742,7 @@ determines if reduce_2k_l can be used
 
 **Native result:** `mp_bool`.
 
-**Call shape [`mp_reduce_is_2k_l`](../number.lm2#L1638):**
+**Call shape [`mp_reduce_is_2k_l`](../number.lm2#L2980):**
 
 ```lm2
 number\bigint\libtommath\reduce_is_2k_l(input_a)
@@ -3580,8 +3760,10 @@ Source: [bn_mp_reduce_is_2k_l.c:6](https://github.com/michael0xf/LMX/blob/43981f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@mp_int` | — |
+| `b` | `@const_mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_reduce_setup ( mp_int * a , const mp_int * b ) MP_WUR
@@ -3594,7 +3776,7 @@ For a given modulus "b" it calulates the value required in "a"
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_reduce_setup`](../number.lm2#L2500):**
+**Call shape [`mp_reduce_setup`](../number.lm2#L2615):**
 
 ```lm2
 number\bigint\libtommath\reduce_setup(input_a input_b)
@@ -3612,9 +3794,11 @@ Source: [bn_mp_reduce_setup.c:6](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
-| `c` | `@c.mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_root_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -3635,7 +3819,7 @@ each step involves a fair bit.
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_root_n`](../number.lm2#L2147):**
+**Call shape [`mp_root_n`](../number.lm2#L1791):**
 
 ```lm2
 number\bigint\libtommath\root_n(input_a input_b input_c)
@@ -3653,9 +3837,9 @@ Source: [bn_mp_root_n.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.uint32_t` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `uint32_t` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_root_n ) mp_err mp_root_u32 ( const mp_int * a , uint32_t b , mp_int * c ) MP_WUR
@@ -3677,7 +3861,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `b` | `int` | — |
 
 ```c
@@ -3690,7 +3874,7 @@ shift right a certain amount of digits
 
 **Native result:** `void`.
 
-**Call shape [`mp_rshd`](../number.lm2#L2784):**
+**Call shape [`mp_rshd`](../number.lm2#L2451):**
 
 ```lm2
 number\bigint\libtommath\rshd(input_a input_b)
@@ -3708,7 +3892,9 @@ Source: [bn_mp_rshd.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mp_sbin_size ( const mp_int * a ) MP_WUR
@@ -3718,7 +3904,7 @@ get the size for an signed equivalent
 
 **Native result:** `size_t`.
 
-**Call shape [`mp_sbin_size`](../number.lm2#L1693):**
+**Call shape [`mp_sbin_size`](../number.lm2#L2990):**
 
 ```lm2
 number\bigint\libtommath\sbin_size(input_a)
@@ -3736,8 +3922,8 @@ Source: [bn_mp_sbin_size.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.mp_digit` | — |
+| `a` | `@mp_int` | — |
+| `b` | `mp_digit` | — |
 
 ```c
 void mp_set ( mp_int * a , mp_digit b )
@@ -3749,7 +3935,7 @@ set to a digit
 
 **Native result:** `void`.
 
-**Call shape [`mp_set`](../number.lm2#L2664):**
+**Call shape [`mp_set`](../number.lm2#L2587):**
 
 ```lm2
 number\bigint\libtommath\set(input_a input_b)
@@ -3767,8 +3953,10 @@ Source: [bn_mp_set.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `b` | `double` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_set_double ( mp_int * a , double b ) MP_WUR
@@ -3776,7 +3964,7 @@ mp_err mp_set_double ( mp_int * a , double b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_set_double`](../number.lm2#L2722):**
+**Call shape [`mp_set_double`](../number.lm2#L2389):**
 
 ```lm2
 number\bigint\libtommath\set_double(input_a input_b)
@@ -3796,8 +3984,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.int32_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `int32_t` | — |
 
 ```c
 void mp_set_i32 ( mp_int * a , int32_t b )
@@ -3805,7 +3993,7 @@ void mp_set_i32 ( mp_int * a , int32_t b )
 
 **Native result:** `void`.
 
-**Call shape [`mp_set_i32`](../number.lm2#L2435):**
+**Call shape [`mp_set_i32`](../number.lm2#L2473):**
 
 ```lm2
 number\bigint\libtommath\set_i32(input_a input_b)
@@ -3825,8 +4013,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.int64_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `int64_t` | — |
 
 ```c
 void mp_set_i64 ( mp_int * a , int64_t b )
@@ -3834,7 +4022,7 @@ void mp_set_i64 ( mp_int * a , int64_t b )
 
 **Native result:** `void`.
 
-**Call shape [`mp_set_i64`](../number.lm2#L2457):**
+**Call shape [`mp_set_i64`](../number.lm2#L2495):**
 
 ```lm2
 number\bigint\libtommath\set_i64(input_a input_b)
@@ -3854,8 +4042,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_9ce26f1bc0` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulong` | — |
 
 ```c
 MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_int ( mp_int * a , unsigned long b )
@@ -3877,8 +4065,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.long` | — |
+| `a` | `@mp_int` | — |
+| `b` | `long` | — |
 
 ```c
 void mp_set_l ( mp_int * a , long b )
@@ -3886,7 +4074,7 @@ void mp_set_l ( mp_int * a , long b )
 
 **Native result:** `void`.
 
-**Call shape [`mp_set_l`](../number.lm2#L2640):**
+**Call shape [`mp_set_l`](../number.lm2#L2563):**
 
 ```lm2
 number\bigint\libtommath\set_l(input_a input_b)
@@ -3906,8 +4094,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_long_long_8df8092af5` | — |
+| `a` | `@mp_int` | — |
+| `b` | `longlong` | — |
 
 ```c
 MP_DEPRECATED ( mp_set_i64 ) void mp_set_ll ( mp_int * a , long long b )
@@ -3929,8 +4117,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_9ce26f1bc0` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulong` | — |
 
 ```c
 MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_long ( mp_int * a , unsigned long b )
@@ -3952,8 +4140,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_long_d8afbcec8b` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulonglong` | — |
 
 ```c
 MP_DEPRECATED ( mp_set_ull ) mp_err mp_set_long_long ( mp_int * a , unsigned long long b )
@@ -3975,8 +4163,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.uint32_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `uint32_t` | — |
 
 ```c
 void mp_set_u32 ( mp_int * a , uint32_t b )
@@ -3986,7 +4174,7 @@ get integer, set integer and init with integer, behaves like two complement for 
 
 **Native result:** `void`.
 
-**Call shape [`mp_set_u32`](../number.lm2#L2687):**
+**Call shape [`mp_set_u32`](../number.lm2#L2733):**
 
 ```lm2
 number\bigint\libtommath\set_u32(input_a input_b)
@@ -4004,8 +4192,8 @@ Source: [tommath.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.uint64_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `uint64_t` | — |
 
 ```c
 void mp_set_u64 ( mp_int * a , uint64_t b )
@@ -4015,7 +4203,7 @@ get integer, set integer and init with integer, behaves like two complement for 
 
 **Native result:** `void`.
 
-**Call shape [`mp_set_u64`](../number.lm2#L2710):**
+**Call shape [`mp_set_u64`](../number.lm2#L2756):**
 
 ```lm2
 number\bigint\libtommath\set_u64(input_a input_b)
@@ -4033,8 +4221,8 @@ Source: [tommath.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_9ce26f1bc0` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulong` | — |
 
 ```c
 void mp_set_ul ( mp_int * a , unsigned long b )
@@ -4044,7 +4232,7 @@ get integer, set integer (unsigned long)
 
 **Native result:** `void`.
 
-**Call shape [`mp_set_ul`](../number.lm2#L2618):**
+**Call shape [`mp_set_ul`](../number.lm2#L2779):**
 
 ```lm2
 number\bigint\libtommath\set_ul(input_a input_b)
@@ -4062,8 +4250,8 @@ Source: [tommath.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_long_d8afbcec8b` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulonglong` | — |
 
 ```c
 MP_DEPRECATED ( mp_set_u64 ) void mp_set_ull ( mp_int * a , unsigned long long b )
@@ -4085,7 +4273,9 @@ Source: [tommath.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_shrink ( mp_int * a ) MP_WUR
@@ -4097,7 +4287,7 @@ shrink a bignum
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_shrink`](../number.lm2#L2882):**
+**Call shape [`mp_shrink`](../number.lm2#L3072):**
 
 ```lm2
 number\bigint\libtommath\shrink(input_a)
@@ -4115,7 +4305,7 @@ Source: [bn_mp_shrink.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_sbin_size ) int mp_signed_bin_size ( const mp_int * a ) MP_WUR
@@ -4137,9 +4327,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
-| `c` | `@c.mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_signed_rsh ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -4149,7 +4341,7 @@ shift right by a certain bit count with sign extension
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_signed_rsh`](../number.lm2#L2155):**
+**Call shape [`mp_signed_rsh`](../number.lm2#L1799):**
 
 ```lm2
 number\bigint\libtommath\signed_rsh(input_a input_b input_c)
@@ -4167,8 +4359,10 @@ Source: [bn_mp_signed_rsh.c:6](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_sqr ( const mp_int * a , mp_int * b ) MP_WUR
@@ -4180,7 +4374,7 @@ computes b = a*a
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_sqr`](../number.lm2#L2330):**
+**Call shape [`mp_sqr`](../number.lm2#L2274):**
 
 ```lm2
 number\bigint\libtommath\sqr(input_a input_b)
@@ -4198,9 +4392,11 @@ Source: [bn_mp_sqr.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_sqrmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4210,7 +4406,7 @@ c = a * a (mod b)
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_sqrmod`](../number.lm2#L1952):**
+**Call shape [`mp_sqrmod`](../number.lm2#L2079):**
 
 ```lm2
 number\bigint\libtommath\sqrmod(input_a input_b input_c)
@@ -4228,8 +4424,10 @@ Source: [bn_mp_sqrmod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `ret` | `@c.mp_int` | — |
+| `arg` | `@const_mp_int` | — |
+| `ret` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_sqrt ( const mp_int * arg , mp_int * ret ) MP_WUR
@@ -4241,7 +4439,7 @@ this function is less generic than mp_n_root, simpler and faster
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_sqrt`](../number.lm2#L2354):**
+**Call shape [`mp_sqrt`](../number.lm2#L2298):**
 
 ```lm2
 number\bigint\libtommath\sqrt(input_arg input_ret)
@@ -4259,9 +4457,11 @@ Source: [bn_mp_sqrt.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `prime` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `ret` | `@c.mp_int` | — |
+| `n` | `@const_mp_int` | — |
+| `prime` | `@const_mp_int` | — |
+| `ret` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_sqrtmod_prime ( const mp_int * n , const mp_int * prime , mp_int * ret ) MP_WUR
@@ -4275,7 +4475,7 @@ https://gmplib.org/list-archives/gmp-discuss/2013-April/005300.html
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_sqrtmod_prime`](../number.lm2#L1982):**
+**Call shape [`mp_sqrtmod_prime`](../number.lm2#L2109):**
 
 ```lm2
 number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
@@ -4293,9 +4493,11 @@ Source: [bn_mp_sqrtmod_prime.c:6](https://github.com/michael0xf/LMX/blob/43981fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_sub ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4307,7 +4509,7 @@ high level subtraction (handles signs)
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_sub`](../number.lm2#L1960):**
+**Call shape [`mp_sub`](../number.lm2#L2087):**
 
 ```lm2
 number\bigint\libtommath\sub(input_a input_b input_c)
@@ -4325,9 +4527,11 @@ Source: [bn_mp_sub.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_sub_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
@@ -4339,7 +4543,7 @@ single digit subtraction
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_sub_d`](../number.lm2#L2077):**
+**Call shape [`mp_sub_d`](../number.lm2#L1875):**
 
 ```lm2
 number\bigint\libtommath\sub_d(input_a input_b input_c)
@@ -4357,10 +4561,12 @@ Source: [bn_mp_sub_d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@const_mp_int` | — |
+| `d` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_submod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_int * d ) MP_WUR
@@ -4370,7 +4576,7 @@ d = a - b (mod c)
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_submod`](../number.lm2#L1847):**
+**Call shape [`mp_submod`](../number.lm2#L1962):**
 
 ```lm2
 number\bigint\libtommath\submod(input_a input_b input_c input_d)
@@ -4388,9 +4594,9 @@ Source: [bn_mp_submod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_and ) mp_err mp_tc_and ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4412,9 +4618,9 @@ Source: [tommath.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
-| `c` | `@c.mp_int` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_signed_rsh ) mp_err mp_tc_div_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -4436,9 +4642,9 @@ Source: [tommath.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_or ) mp_err mp_tc_or ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4460,9 +4666,9 @@ Source: [tommath.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_xor ) mp_err mp_tc_xor ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4484,11 +4690,13 @@ Source: [tommath.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `str` | `@char` | — |
 | `maxlen` | `size_t` | — |
 | `written` | `@size_t` | — |
 | `radix` | `int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_to_radix ( const mp_int * a , char * str , size_t maxlen , size_t * written , int radix ) MP_WUR
@@ -4501,7 +4709,7 @@ written, including the '\0', in "written".
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_to_radix`](../number.lm2#L2373):**
+**Call shape [`mp_to_radix`](../number.lm2#L1911):**
 
 ```lm2
 number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
@@ -4519,10 +4727,12 @@ Source: [bn_mp_to_radix.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `buf` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
+| `a` | `@const_mp_int` | — |
+| `buf` | `@uchar` | — |
 | `maxlen` | `size_t` | — |
 | `written` | `@size_t` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_to_sbin ( const mp_int * a , unsigned char * buf , size_t maxlen , size_t * written ) MP_WUR
@@ -4532,7 +4742,7 @@ store in signed [big endian] format
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_to_sbin`](../number.lm2#L1864):**
+**Call shape [`mp_to_sbin`](../number.lm2#L2315):**
 
 ```lm2
 number\bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
@@ -4550,8 +4760,8 @@ Source: [bn_mp_to_sbin.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@uchar` | — |
 
 ```c
 MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin ( const mp_int * a , unsigned char * b ) MP_WUR
@@ -4573,9 +4783,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
-| `outlen` | `c.lmx_base_libtommath_unsigned_long_4342aa1d40` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@uchar` | — |
+| `outlen` | `@ulong` | — |
 
 ```c
 MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin_n ( const mp_int * a , unsigned char * b , unsigned long * outlen ) MP_WUR
@@ -4597,10 +4807,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `buf` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
+| `a` | `@const_mp_int` | — |
+| `buf` | `@uchar` | — |
 | `maxlen` | `size_t` | — |
 | `written` | `@size_t` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_to_ubin ( const mp_int * a , unsigned char * buf , size_t maxlen , size_t * written ) MP_WUR
@@ -4610,7 +4822,7 @@ store in unsigned [big endian] format
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_to_ubin`](../number.lm2#L1873):**
+**Call shape [`mp_to_ubin`](../number.lm2#L2324):**
 
 ```lm2
 number\bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
@@ -4628,8 +4840,8 @@ Source: [bn_mp_to_ubin.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@uchar` | — |
 
 ```c
 MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin ( const mp_int * a , unsigned char * b ) MP_WUR
@@ -4651,9 +4863,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
-| `outlen` | `c.lmx_base_libtommath_unsigned_long_4342aa1d40` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@uchar` | — |
+| `outlen` | `@ulong` | — |
 
 ```c
 MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin_n ( const mp_int * a , unsigned char * b , unsigned long * outlen ) MP_WUR
@@ -4675,7 +4887,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `str` | `@char` | — |
 | `radix` | `int` | — |
 
@@ -4699,7 +4911,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `str` | `@char` | — |
 | `radix` | `int` | — |
 | `maxlen` | `int` | — |
@@ -4724,7 +4936,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mp_ubin_size ( const mp_int * a ) MP_WUR
@@ -4734,7 +4948,7 @@ get the size for an unsigned equivalent
 
 **Native result:** `size_t`.
 
-**Call shape [`mp_ubin_size`](../number.lm2#L1699):**
+**Call shape [`mp_ubin_size`](../number.lm2#L2996):**
 
 ```lm2
 number\bigint\libtommath\ubin_size(input_a)
@@ -4752,13 +4966,15 @@ Source: [bn_mp_ubin_size.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rop` | `@c.mp_int` | — |
+| `rop` | `@mp_int` | — |
 | `count` | `size_t` | — |
-| `order` | `c.mp_order` | — |
+| `order` | `mp_order` | — |
 | `size` | `size_t` | — |
-| `endian` | `c.mp_endian` | — |
+| `endian` | `mp_endian` | — |
 | `nails` | `size_t` | — |
-| `op` | `c.lmx_base_libtommath_readonly_void_00d8f63b14` | — |
+| `op` | `const_void_ptr` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_unpack ( mp_int * rop , size_t count , mp_order order , size_t size , mp_endian endian , size_t nails , const void * op ) MP_WUR
@@ -4771,7 +4987,7 @@ see http://gmplib.org/manual/Integer-Import-and-Export.html
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_unpack`](../number.lm2#L2853):**
+**Call shape [`mp_unpack`](../number.lm2#L2710):**
 
 ```lm2
 number\bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
@@ -4789,7 +5005,7 @@ Source: [bn_mp_unpack.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_ubin_size ) int mp_unsigned_bin_size ( const mp_int * a ) MP_WUR
@@ -4811,9 +5027,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**LMX result type:** `mp_err`.
 
 ```c
 mp_err mp_xor ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4823,7 +5041,7 @@ two complement xor
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_xor`](../number.lm2#L1968):**
+**Call shape [`mp_xor`](../number.lm2#L2095):**
 
 ```lm2
 number\bigint\libtommath\xor(input_a input_b input_c)
@@ -4841,7 +5059,7 @@ Source: [bn_mp_xor.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 
 ```c
 void mp_zero ( mp_int * a )
@@ -4851,7 +5069,7 @@ set to zero
 
 **Native result:** `void`.
 
-**Call shape [`mp_zero`](../number.lm2#L2903):**
+**Call shape [`mp_zero`](../number.lm2#L3093):**
 
 ```lm2
 number\bigint\libtommath\zero(input_a)

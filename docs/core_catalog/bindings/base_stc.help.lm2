@@ -4,6 +4,7 @@ C99Help_base_stc:
     []char: component "base:stc"
     []char: revision "2026-12-06"
     []char: adapterFile "seq.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_stc.lmx"
     []char: methodGuide "help/base_stc.md#method-capi_db858b3d4647e394"
     Brief:
@@ -41,7 +42,7 @@ C99Help_base_stc:
     ---
     Examples:
         usage:
-            c.lmx_base_stc_readonly_cregex_ffa9f507e9: re
+            @seq\stc\const_cregex: re
             return: int
             run:
                 return: seq\cregex_captures(re)
@@ -54,10 +55,10 @@ C99Help_base_stc:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Count the explicit capturing groups in (a)(b)."
         behavior:
-            c.lmx_base_stc_readonly_cregex_ffa9f507e9: re
+            @seq\stc\const_cregex: re
             return: int
             check:
-                c.lmx_base_stc_readonly_cregex_ffa9f507e9: input00_00 re
+                @seq\stc\const_cregex: input00_00 re
                 int: actual00 C99Help_base_stc\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0

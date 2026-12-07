@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/extras_quirc.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\code](../bindings/image.lm2#L1806).
+Адаптеры: [image\code](../bindings/image.lm2#L2106).
 
 Версия: `v1.2`.
 Записей: **11**; кандидатов вызова: **11**; scalar prototypes: **0**.

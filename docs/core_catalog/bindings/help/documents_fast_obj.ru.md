@@ -13,15 +13,15 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mesh` | `@c.fastObjMesh` | — |
+| `mesh` | `@fastObjMesh` | — |
 
 ```c
 void fast_obj_destroy ( fastObjMesh * mesh )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`fast_obj_destroy`](../image.lm2#L66012):**
+**Форма вызова [`fast_obj_destroy`](../image.lm2#L74832):**
 
 ```lm2
 image\scene\fast_obj\fast_obj_destroy(input_mesh)
@@ -41,15 +41,17 @@ image\scene\fast_obj\fast_obj_destroy(input_mesh)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_documents_fast_obj_readonly_char_e97410b82a` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@fastObjMesh`.
 
 ```c
 fastObjMesh * fast_obj_read ( const char * path )
 ```
 
-**Native result:** `fastObjMesh *`.
+**Нативный результат:** `fastObjMesh *`.
 
-**Форма вызова [`fast_obj_read`](../image.lm2#L65989):**
+**Форма вызова [`fast_obj_read`](../image.lm2#L74789):**
 
 ```lm2
 image\scene\fast_obj\fast_obj_read(input_path)
@@ -69,17 +71,19 @@ image\scene\fast_obj\fast_obj_read(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_documents_fast_obj_readonly_char_e97410b82a` | — |
-| `callbacks` | `c.lmx_documents_fast_obj_readonly_fastObjCallbacks_8af222888f` | — |
+| `path` | `const_char_ptr` | — |
+| `callbacks` | `@const_fastObjCallbacks` | — |
 | `user_data` | `@` | — |
+
+**Тип результата LMX:** `@fastObjMesh`.
 
 ```c
 fastObjMesh * fast_obj_read_with_callbacks ( const char * path , const fastObjCallbacks * callbacks , void * user_data )
 ```
 
-**Native result:** `fastObjMesh *`.
+**Нативный результат:** `fastObjMesh *`.
 
-**Форма вызова [`fast_obj_read_with_callbacks`](../image.lm2#L66003):**
+**Форма вызова [`fast_obj_read_with_callbacks`](../image.lm2#L74823):**
 
 ```lm2
 image\scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks input_user_data)

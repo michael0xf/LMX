@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L2748) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
-| Zstandard | [Справка](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L11280) | Быстрое сжатие без потерь с однократными и потоковыми операциями. |
-| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L9878) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
-| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L838) | Быстрое сжатие блоков без потерь. |
-| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L6768) | Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм. |
-| MiniZip | [Справка](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L8789) | Чтение и запись ZIP-архивов и поиск записей по имени. |
+| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L3208) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
+| Zstandard | [Справка](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L13589) | Быстрое сжатие без потерь с однократными и потоковыми операциями. |
+| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L12007) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
+| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L958) | Быстрое сжатие блоков без потерь. |
+| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L8372) | Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм. |
+| MiniZip | [Справка](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L10699) | Чтение и запись ZIP-архивов и поиск записей по имени. |
 
 <a id="purpose-support"></a>
 ## Буферы и служебные операции
@@ -30,9 +30,9 @@
 | `size`, `alloc`, `address`, `customMem` | Память, её ёмкость и выбранный аллокатор. Workspace предоставляют на всё время использования размещённого в нём состояния. |
 | `func`, `param`, `opaque`, `signaled`, `initCount`, `maxCount`, `numThreads`, `affinity` | Функция потока с пользовательским параметром, начальное состояние события/семафора и параметры размещения потоков. |
 
-- [`archive\AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5373)
+- [`archive\AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6853)
 
-  **Форма вызова [`AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5373):**
+  **Форма вызова [`AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6853):**
 
   ```lm2
   archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
@@ -44,9 +44,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a840e354f802908e).
 
-- [`archive\AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4015)
+- [`archive\AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5290)
 
-  **Форма вызова [`AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4015):**
+  **Форма вызова [`AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5290):**
 
   ```lm2
   archive\lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
@@ -58,9 +58,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_90914f9d3a13ff56).
 
-- [`archive\AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5383)
+- [`archive\AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6863)
 
-  **Форма вызова [`AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5383):**
+  **Форма вызова [`AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6863):**
 
   ```lm2
   archive\lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
@@ -72,9 +72,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_45ec1972e46fec82).
 
-- [`archive\AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5388)
+- [`archive\AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6868)
 
-  **Форма вызова [`AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5388):**
+  **Форма вызова [`AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6868):**
 
   ```lm2
   archive\lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
@@ -86,9 +86,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_28d847c3263ec752).
 
-- [`archive\BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6052)
+- [`archive\BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7603)
 
-  **Форма вызова [`BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6052):**
+  **Форма вызова [`BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7603):**
 
   ```lm2
   archive\lzma_sdk\BigAlloc(input_size)
@@ -100,9 +100,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_eae20e335b424a73).
 
-- [`archive\BigFree`](../../docs/core_catalog/bindings/archive.lm2#L5329)
+- [`archive\BigFree`](../../docs/core_catalog/bindings/archive.lm2#L6809)
 
-  **Форма вызова [`BigFree`](../../docs/core_catalog/bindings/archive.lm2#L5329):**
+  **Форма вызова [`BigFree`](../../docs/core_catalog/bindings/archive.lm2#L6809):**
 
   ```lm2
   archive\lzma_sdk\BigFree(input_address)
@@ -114,11 +114,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_81c2d4af3b85613f).
 
-- [`archive\createStream`](../../docs/core_catalog/bindings/archive.lm2#L2363)
+- [`archive\createStream`](../../docs/core_catalog/bindings/archive.lm2#L2750)
 
   -****************************** function потоковой передачи ******************************
 
-  **Форма вызова [`LZ4_createStream`](../../docs/core_catalog/bindings/archive.lm2#L2363):**
+  **Форма вызова [`LZ4_createStream`](../../docs/core_catalog/bindings/archive.lm2#L2750):**
 
   ```lm2
   archive\lz4\createStream()
@@ -130,11 +130,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_3ba7b90f4e0e1228).
 
-- [`archive\createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2354)
+- [`archive\createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2741)
 
   Эти function создают и освобождают memory для состояния потоковой передачи LZ4 HC . Вновь созданные состояния автоматически инициализируются. Одно и то же состояние можно использовать несколько раз подряд, начиная с LZ4_resetStreamHC_fast() для запуска нового stream блоков.
 
-  **Форма вызова [`LZ4_createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2354):**
+  **Форма вызова [`LZ4_createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2741):**
 
   ```lm2
   archive\lz4\createStreamHC()
@@ -146,9 +146,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_67b9f928e1b7b43e).
 
-- [`archive\freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2485)
+- [`archive\freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2872)
 
-  **Форма вызова [`LZ4_freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2485):**
+  **Форма вызова [`LZ4_freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2872):**
 
   ```lm2
   archive\lz4\freeStream(input_streamPtr)
@@ -160,9 +160,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_44ea28d740122cb9).
 
-- [`archive\freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2475)
+- [`archive\freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2862)
 
-  **Форма вызова [`LZ4_freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2475):**
+  **Форма вызова [`LZ4_freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2862):**
 
   ```lm2
   archive\lz4\freeStreamHC(input_streamHCPtr)
@@ -174,9 +174,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_f4a4e9f9feb23246).
 
-- [`archive\ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4284)
+- [`archive\ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5564)
 
-  **Форма вызова [`ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4284):**
+  **Форма вызова [`ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5564):**
 
   ```lm2
   archive\lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
@@ -188,9 +188,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_fc64aeac41e0f916).
 
-- [`archive\ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5597)
+- [`archive\ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L7077)
 
-  **Форма вызова [`ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5597):**
+  **Форма вызова [`ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L7077):**
 
   ```lm2
   archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
@@ -202,9 +202,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_4d3679c85b996b1f).
 
-- [`archive\MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4315)
+- [`archive\MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L5595)
 
-  **Форма вызова [`MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4315):**
+  **Форма вызова [`MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L5595):**
 
   ```lm2
   archive\lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
@@ -216,9 +216,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_15551a859b7b8309).
 
-- [`archive\MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4326)
+- [`archive\MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5606)
 
-  **Форма вызова [`MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4326):**
+  **Форма вызова [`MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5606):**
 
   ```lm2
   archive\lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
@@ -230,9 +230,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_02ae59eb95277dff).
 
-- [`archive\MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L4374)
+- [`archive\MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L5654)
 
-  **Форма вызова [`MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L4374):**
+  **Форма вызова [`MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L5654):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
@@ -244,9 +244,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ec1d568e1489a8eb).
 
-- [`archive\MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4385)
+- [`archive\MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5665)
 
-  **Форма вызова [`MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4385):**
+  **Форма вызова [`MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5665):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
@@ -258,9 +258,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_9aee373ca7867b61).
 
-- [`archive\MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L4337)
+- [`archive\MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L5617)
 
-  **Форма вызова [`MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L4337):**
+  **Форма вызова [`MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L5617):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Free(input_p input_alloc)
@@ -272,9 +272,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c2cdd034a93dcdfa).
 
-- [`archive\MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6057)
+- [`archive\MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7608)
 
-  **Форма вызова [`MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6057):**
+  **Форма вызова [`MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7608):**
 
   ```lm2
   archive\lzma_sdk\MidAlloc(input_size)
@@ -286,9 +286,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_35ec9d373ef14646).
 
-- [`archive\MidFree`](../../docs/core_catalog/bindings/archive.lm2#L5334)
+- [`archive\MidFree`](../../docs/core_catalog/bindings/archive.lm2#L6814)
 
-  **Форма вызова [`MidFree`](../../docs/core_catalog/bindings/archive.lm2#L5334):**
+  **Форма вызова [`MidFree`](../../docs/core_catalog/bindings/archive.lm2#L6814):**
 
   ```lm2
   archive\lzma_sdk\MidFree(input_address)
@@ -300,9 +300,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_6dca5f3800472f9b).
 
-- [`archive\MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5767)
+- [`archive\MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7247)
 
-  **Форма вызова [`MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5767):**
+  **Форма вызова [`MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7247):**
 
   ```lm2
   archive\lzma_sdk\MtProgressThunk_CreateVTable(input_p)
@@ -314,11 +314,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_9f871b498a7b2046).
 
-- [`archive\MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6043)
+- [`archive\MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7626)
 
   разрешено, так как free(NULL) MyAlloc(0) : возвращает NULL : но malloc(0) разрешено возвращать NULL или non_NULL MyRealloc(NULL, 0) : returns NULL : но realloc(NULL, 0) может возвращать NULL или non_NULL. MyRealloc() аналогичен realloc() в следующих случаях: MyRealloc(non_NULL, 0) :  возвращает NULL и всегда вызывает MyFree(ptr) MyRealloc(NULL, non_ZERO) :  возвращает NULL, если выделение не удалось. MyRealloc(non_NULL, non_ZERO) :  возвращает NULL, если не удалось перераспределение.
 
-  **Форма вызова [`MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6043):**
+  **Форма вызова [`MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7626):**
 
   ```lm2
   archive\lzma_sdk\MyAlloc(input_size)
@@ -330,9 +330,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_fdaaec6546c064eb).
 
-- [`archive\MyFree`](../../docs/core_catalog/bindings/archive.lm2#L5339)
+- [`archive\MyFree`](../../docs/core_catalog/bindings/archive.lm2#L6819)
 
-  **Форма вызова [`MyFree`](../../docs/core_catalog/bindings/archive.lm2#L5339):**
+  **Форма вызова [`MyFree`](../../docs/core_catalog/bindings/archive.lm2#L6819):**
 
   ```lm2
   archive\lzma_sdk\MyFree(input_address)
@@ -344,9 +344,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_50edf92c04c9fa3d).
 
-- [`archive\MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L3708)
+- [`archive\MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L6454)
 
-  **Форма вызова [`MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L3708):**
+  **Форма вызова [`MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L6454):**
 
   ```lm2
   archive\lzma_sdk\MyRealloc(input_address input_size)
@@ -358,9 +358,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_995b18af81b1d421).
 
-- [`archive\Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L4476)
+- [`archive\Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L5756)
 
-  **Форма вызова [`Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L4476):**
+  **Форма вызова [`Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L5756):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
@@ -372,9 +372,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a4393a2a7c06427f).
 
-- [`archive\Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L4462)
+- [`archive\Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L5742)
 
-  **Форма вызова [`Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L4462):**
+  **Форма вызова [`Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L5742):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_Free(input_p input_alloc)
@@ -386,9 +386,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_66ee8b34b2b5e9a7).
 
-- [`archive\Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L4541)
+- [`archive\Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L5821)
 
-  **Форма вызова [`Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L4541):**
+  **Форма вызова [`Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L5821):**
 
   ```lm2
   archive\lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
@@ -400,9 +400,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_50f6fe8945c11884).
 
-- [`archive\Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L4548)
+- [`archive\Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L5828)
 
-  **Форма вызова [`Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L4548):**
+  **Форма вызова [`Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L5828):**
 
   ```lm2
   archive\lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
@@ -414,9 +414,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_643fd9fea1b0664d).
 
-- [`archive\Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L4747)
+- [`archive\Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L6027)
 
-  **Форма вызова [`Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L4747):**
+  **Форма вызова [`Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L6027):**
 
   ```lm2
   archive\lzma_sdk\Thread_Create(input_p input_func input_param)
@@ -428,9 +428,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_001f7fa8d8478dc0).
 
-- [`archive\Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L4763)
+- [`archive\Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L6043)
 
-  **Форма вызова [`Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L4763):**
+  **Форма вызова [`Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L6043):**
 
   ```lm2
   archive\lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param input_affinity)
@@ -442,9 +442,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_d2724a75ee394086).
 
-- [`archive\Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L4779)
+- [`archive\Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L6059)
 
-  **Форма вызова [`Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L4779):**
+  **Форма вызова [`Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L6059):**
 
   ```lm2
   archive\lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_cpuSet)
@@ -456,9 +456,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_5f33c35acd21637f).
 
-- [`archive\Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L4797)
+- [`archive\Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L6077)
 
-  **Форма вызова [`Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L4797):**
+  **Форма вызова [`Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L6077):**
 
   ```lm2
   archive\lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_group input_affinityMask)
@@ -470,9 +470,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b9ee5d4d4e242871).
 
-- [`archive\Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L4896)
+- [`archive\Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L6176)
 
-  **Форма вызова [`Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L4896):**
+  **Форма вызова [`Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L6176):**
 
   ```lm2
   archive\lzma_sdk\Xz_Free(input_p input_alloc)
@@ -484,9 +484,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_63e63a3775cbcf5b).
 
-- [`archive\Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L5009)
+- [`archive\Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L6294)
 
-  **Форма вызова [`Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L5009):**
+  **Форма вызова [`Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L6294):**
 
   ```lm2
   archive\lzma_sdk\Xzs_Free(input_p input_alloc)
@@ -498,7 +498,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_1f42c4c91a787cc2).
 
-- [`archive\createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L13277)
+- [`archive\createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15894)
 
   **Фрагмент исходного примера:**
 
@@ -520,7 +520,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L13277):**
+  **Форма вызова [`ZSTD_createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15894):**
 
   ```lm2
   archive\zstd\createCCtx()
@@ -532,9 +532,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_48a996bd5f8619db).
 
-- [`archive\createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11339)
+- [`archive\createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13858)
 
-  **Форма вызова [`ZSTD_createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11339):**
+  **Форма вызова [`ZSTD_createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13858):**
 
   ```lm2
   archive\zstd\createCCtx_advanced(input_customMem)
@@ -546,9 +546,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_2ef482ee099ffa8e).
 
-- [`archive\createCStream`](../../docs/core_catalog/bindings/archive.lm2#L13297)
+- [`archive\createCStream`](../../docs/core_catalog/bindings/archive.lm2#L15914)
 
-  **Форма вызова [`ZSTD_createCStream`](../../docs/core_catalog/bindings/archive.lm2#L13297):**
+  **Форма вызова [`ZSTD_createCStream`](../../docs/core_catalog/bindings/archive.lm2#L15914):**
 
   ```lm2
   archive\zstd\createCStream()
@@ -560,9 +560,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_de49286640ae8dd7).
 
-- [`archive\createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11348)
+- [`archive\createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13867)
 
-  **Форма вызова [`ZSTD_createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11348):**
+  **Форма вызова [`ZSTD_createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13867):**
 
   ```lm2
   archive\zstd\createCStream_advanced(input_customMem)
@@ -574,7 +574,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_0c816f0d0bef0ce0).
 
-- [`archive\createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13305)
+- [`archive\createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15922)
 
   **Фрагмент исходного примера:**
 
@@ -596,7 +596,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13305):**
+  **Форма вызова [`ZSTD_createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15922):**
 
   ```lm2
   archive\zstd\createDCtx()
@@ -608,9 +608,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9717a8c1ea09e8b2).
 
-- [`archive\createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11357)
+- [`archive\createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13876)
 
-  **Форма вызова [`ZSTD_createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11357):**
+  **Форма вызова [`ZSTD_createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13876):**
 
   ```lm2
   archive\zstd\createDCtx_advanced(input_customMem)
@@ -622,9 +622,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_b0b8b0ddbe49a107).
 
-- [`archive\createDStream`](../../docs/core_catalog/bindings/archive.lm2#L13313)
+- [`archive\createDStream`](../../docs/core_catalog/bindings/archive.lm2#L15930)
 
-  **Форма вызова [`ZSTD_createDStream`](../../docs/core_catalog/bindings/archive.lm2#L13313):**
+  **Форма вызова [`ZSTD_createDStream`](../../docs/core_catalog/bindings/archive.lm2#L15930):**
 
   ```lm2
   archive\zstd\createDStream()
@@ -636,9 +636,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_27799ab343d77f2b).
 
-- [`archive\createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11366)
+- [`archive\createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13885)
 
-  **Форма вызова [`ZSTD_createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11366):**
+  **Форма вызова [`ZSTD_createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13885):**
 
   ```lm2
   archive\zstd\createDStream_advanced(input_customMem)
@@ -650,9 +650,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_23d5343fcde9726c).
 
-- [`archive\createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L13539)
+- [`archive\createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L16269)
 
-  **Форма вызова [`ZSTD_createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L13539):**
+  **Форма вызова [`ZSTD_createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L16269):**
 
   ```lm2
   archive\zstd\createThreadPool(input_numThreads)
@@ -664,7 +664,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_90a57ad6d60eae0c).
 
-- [`archive\freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L13369)
+- [`archive\freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15986)
 
   совместим с pointer NULL
 
@@ -688,7 +688,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L13369):**
+  **Форма вызова [`ZSTD_freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15986):**
 
   ```lm2
   archive\zstd\freeCCtx(input_cctx)
@@ -700,11 +700,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_e3f5c3c6e141fcc6).
 
-- [`archive\freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L13419)
+- [`archive\freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L16036)
 
   принять pointer NULL
 
-  **Форма вызова [`ZSTD_freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L13419):**
+  **Форма вызова [`ZSTD_freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L16036):**
 
   ```lm2
   archive\zstd\freeCStream(input_zcs)
@@ -716,7 +716,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_e48f3c63ea7fe5c7).
 
-- [`archive\freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13448)
+- [`archive\freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L16065)
 
   принять pointer NULL
 
@@ -740,7 +740,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13448):**
+  **Форма вызова [`ZSTD_freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L16065):**
 
   ```lm2
   archive\zstd\freeDCtx(input_dctx)
@@ -752,11 +752,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9519bc16376e96aa).
 
-- [`archive\freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L13475)
+- [`archive\freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L16092)
 
   принять pointer NULL
 
-  **Форма вызова [`ZSTD_freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L13475):**
+  **Форма вызова [`ZSTD_freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L16092):**
 
   ```lm2
   archive\zstd\freeDStream(input_zds)
@@ -768,11 +768,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_529d7b119ee8f933).
 
-- [`archive\freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L13492)
+- [`archive\freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L16109)
 
   принять pointer NULL
 
-  **Форма вызова [`ZSTD_freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L13492):**
+  **Форма вызова [`ZSTD_freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L16109):**
 
   ```lm2
   archive\zstd\freeThreadPool(input_pool)
@@ -784,9 +784,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_b625862812a3c2ab).
 
-- [`archive\miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7426)
+- [`archive\miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8921)
 
-  **Форма вызова [`miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7426):**
+  **Форма вызова [`miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8921):**
 
   ```lm2
   archive\miniz\miniz_def_alloc_func(input_opaque input_items input_size)
@@ -798,9 +798,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_7687a9cdfa1ee41d).
 
-- [`archive\miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L8370)
+- [`archive\miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L10210)
 
-  **Форма вызова [`miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L8370):**
+  **Форма вызова [`miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L10210):**
 
   ```lm2
   archive\miniz\miniz_def_free_func(input_opaque input_address)
@@ -812,9 +812,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_58f211be646b16de).
 
-- [`archive\miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7383)
+- [`archive\miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8878)
 
-  **Форма вызова [`miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7383):**
+  **Форма вызова [`miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8878):**
 
   ```lm2
   archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items input_size)
@@ -826,11 +826,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_0ffb49fc8737b301).
 
-- [`archive\mz_free`](../../docs/core_catalog/bindings/archive.lm2#L8380)
+- [`archive\mz_free`](../../docs/core_catalog/bindings/archive.lm2#L10220)
 
   mz_free() внутренне использует макрос MZ_FREE() (который по умолчанию вызывает free(), если вы не изменили макрос MZ_MALLOC) для освобождения блока, выделенного из heap.
 
-  **Форма вызова [`mz_free`](../../docs/core_catalog/bindings/archive.lm2#L8380):**
+  **Форма вызова [`mz_free`](../../docs/core_catalog/bindings/archive.lm2#L10220):**
 
   ```lm2
   archive\miniz\mz_free(input_p)
@@ -842,9 +842,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_0ec4fb639fcb5067).
 
-- [`archive\z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6062)
+- [`archive\z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7613)
 
-  **Форма вызова [`z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6062):**
+  **Форма вызова [`z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7613):**
 
   ```lm2
   archive\lzma_sdk\z7_AlignedAlloc(input_size)
@@ -856,9 +856,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_f1defc5b6872b893).
 
-- [`archive\z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L5353)
+- [`archive\z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L6833)
 
-  **Форма вызова [`z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L5353):**
+  **Форма вызова [`z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L6833):**
 
   ```lm2
   archive\lzma_sdk\z7_AlignedFree(input_p)
@@ -877,9 +877,9 @@
 | `p`, `cs`, `cctx`, `pool`, `h` | Объект, с которым работает выбранный метод: состояние кодека, пул, поток или средство синхронизации. Его передают между операциями одного семейства. |
 | `addend`, `progress`, `inSize`, `outSize`, `res`, `num`, `numGroups`, `startGroup` | Счётчик или сведения о прогрессе: обработанные входные/выходные объёмы, результат и выбранная группа рабочих потоков. |
 
-- [`archive\CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L5445)
+- [`archive\CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L6925)
 
-  **Форма вызова [`CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L5445):**
+  **Форма вызова [`CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L6925):**
 
   ```lm2
   archive\lzma_sdk\CriticalSection_Delete(input_cs)
@@ -891,9 +891,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_f75c164ad7ec90b1).
 
-- [`archive\CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L5450)
+- [`archive\CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L6930)
 
-  **Форма вызова [`CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L5450):**
+  **Форма вызова [`CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L6930):**
 
   ```lm2
   archive\lzma_sdk\CriticalSection_Enter(input_cs)
@@ -905,9 +905,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_2c069425a15a5aea).
 
-- [`archive\CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L5464)
+- [`archive\CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L6944)
 
-  **Форма вызова [`CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L5464):**
+  **Форма вызова [`CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L6944):**
 
   ```lm2
   archive\lzma_sdk\CriticalSection_Init(input_p)
@@ -919,9 +919,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_0e29c4cc0e1cc50d).
 
-- [`archive\CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L5455)
+- [`archive\CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L6935)
 
-  **Форма вызова [`CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L5455):**
+  **Форма вызова [`CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L6935):**
 
   ```lm2
   archive\lzma_sdk\CriticalSection_Leave(input_cs)
@@ -933,9 +933,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_154423e34bfa02f4).
 
-- [`archive\Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L5489)
+- [`archive\Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L6969)
 
-  **Форма вызова [`Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L5489):**
+  **Форма вызова [`Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L6969):**
 
   ```lm2
   archive\lzma_sdk\Event_Close(input_p)
@@ -947,9 +947,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_019441e4d53cf820).
 
-- [`archive\Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5494)
+- [`archive\Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6974)
 
-  **Форма вызова [`Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5494):**
+  **Форма вызова [`Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6974):**
 
   ```lm2
   archive\lzma_sdk\Event_Reset(input_p)
@@ -961,9 +961,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a6c750fdea97b767).
 
-- [`archive\Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L5499)
+- [`archive\Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L6979)
 
-  **Форма вызова [`Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L5499):**
+  **Форма вызова [`Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L6979):**
 
   ```lm2
   archive\lzma_sdk\Event_Set(input_p)
@@ -975,9 +975,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_42860ba0a64c2595).
 
-- [`archive\Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5504)
+- [`archive\Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L6984)
 
-  **Форма вызова [`Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5504):**
+  **Форма вызова [`Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L6984):**
 
   ```lm2
   archive\lzma_sdk\Event_Wait(input_p)
@@ -989,9 +989,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_1ccd7fff138dfe5b).
 
-- [`archive\Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L2821)
+- [`archive\Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L3971)
 
-  **Форма вызова [`Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L2821):**
+  **Форма вызова [`Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L3971):**
 
   ```lm2
   archive\lzma_sdk\Handle_WaitObject(input_h)
@@ -1003,9 +1003,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_0e9f6d0a4fac6cf0).
 
-- [`archive\InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L2899)
+- [`archive\InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L7519)
 
-  **Форма вызова [`InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L2899):**
+  **Форма вызова [`InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L7519):**
 
   ```lm2
   archive\lzma_sdk\InterlockedDecrement(input_addend)
@@ -1017,9 +1017,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b50c3dff15bacb2e).
 
-- [`archive\InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L2904)
+- [`archive\InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L7524)
 
-  **Форма вызова [`InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L2904):**
+  **Форма вызова [`InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L7524):**
 
   ```lm2
   archive\lzma_sdk\InterlockedIncrement(input_addend)
@@ -1031,9 +1031,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_8619afe34679b9b0).
 
-- [`archive\MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L5678)
+- [`archive\MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L7158)
 
-  **Форма вызова [`MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L5678):**
+  **Форма вызова [`MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L7158):**
 
   ```lm2
   archive\lzma_sdk\MtCoder_Code(input_p)
@@ -1045,9 +1045,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c1e196b2e7279b82).
 
-- [`archive\MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5686)
+- [`archive\MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7166)
 
-  **Форма вызова [`MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5686):**
+  **Форма вызова [`MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7166):**
 
   ```lm2
   archive\lzma_sdk\MtCoder_Construct(input_p)
@@ -1059,9 +1059,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_996a3b21e3253d90).
 
-- [`archive\MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5691)
+- [`archive\MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7171)
 
-  **Форма вызова [`MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5691):**
+  **Форма вызова [`MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7171):**
 
   ```lm2
   archive\lzma_sdk\MtCoder_Destruct(input_p)
@@ -1073,9 +1073,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_24b6c73f3d88ef09).
 
-- [`archive\MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L5753)
+- [`archive\MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L7233)
 
-  **Форма вызова [`MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L5753):**
+  **Форма вызова [`MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L7233):**
 
   ```lm2
   archive\lzma_sdk\MtProgress_GetError(input_p)
@@ -1087,9 +1087,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_0572204ee180fa13).
 
-- [`archive\MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L4426)
+- [`archive\MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L5706)
 
-  **Форма вызова [`MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L4426):**
+  **Форма вызова [`MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L5706):**
 
   ```lm2
   archive\lzma_sdk\MtProgress_Init(input_p input_progress)
@@ -1101,9 +1101,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_378cd2be3c74be7f).
 
-- [`archive\MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L4451)
+- [`archive\MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L5731)
 
-  **Форма вызова [`MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L4451):**
+  **Форма вызова [`MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L5731):**
 
   ```lm2
   archive\lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
@@ -1115,9 +1115,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_700ad6e3c0bcadef).
 
-- [`archive\MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L5758)
+- [`archive\MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L7238)
 
-  **Форма вызова [`MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L5758):**
+  **Форма вызова [`MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L7238):**
 
   ```lm2
   archive\lzma_sdk\MtProgress_Progress_ST(input_p)
@@ -1129,9 +1129,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_d634784551208bb4).
 
-- [`archive\MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L4437)
+- [`archive\MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L5717)
 
-  **Форма вызова [`MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L4437):**
+  **Форма вызова [`MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L5717):**
 
   ```lm2
   archive\lzma_sdk\MtProgress_SetError(input_p input_res)
@@ -1143,9 +1143,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_1c7a3683e020d9ab).
 
-- [`archive\Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L5863)
+- [`archive\Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L7343)
 
-  **Форма вызова [`Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L5863):**
+  **Форма вызова [`Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L7343):**
 
   ```lm2
   archive\lzma_sdk\Semaphore_Close(input_p)
@@ -1157,9 +1157,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_cbbac3ae80ea81f9).
 
-- [`archive\Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L5868)
+- [`archive\Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L7348)
 
-  **Форма вызова [`Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L5868):**
+  **Форма вызова [`Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L7348):**
 
   ```lm2
   archive\lzma_sdk\Semaphore_Release1(input_p)
@@ -1171,9 +1171,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_5066e7d365b195a9).
 
-- [`archive\Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L4527)
+- [`archive\Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L5807)
 
-  **Форма вызова [`Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L4527):**
+  **Форма вызова [`Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L5807):**
 
   ```lm2
   archive\lzma_sdk\Semaphore_ReleaseN(input_p input_num)
@@ -1185,9 +1185,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_2db4164d6bc8d494).
 
-- [`archive\Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5873)
+- [`archive\Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L7353)
 
-  **Форма вызова [`Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5873):**
+  **Форма вызова [`Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L7353):**
 
   ```lm2
   archive\lzma_sdk\Semaphore_Wait(input_p)
@@ -1199,9 +1199,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c2112f2f32071215).
 
-- [`archive\ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L5943)
+- [`archive\ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L7423)
 
-  **Форма вызова [`ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L5943):**
+  **Форма вызова [`ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L7423):**
 
   ```lm2
   archive\lzma_sdk\ThreadNextGroup_GetNext(input_p)
@@ -1213,9 +1213,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e78321a45061d3f5).
 
-- [`archive\ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L4733)
+- [`archive\ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L6013)
 
-  **Форма вызова [`ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L4733):**
+  **Форма вызова [`ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L6013):**
 
   ```lm2
   archive\lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
@@ -1227,9 +1227,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a024fae4902e247a).
 
-- [`archive\Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L5928)
+- [`archive\Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L7408)
 
-  **Форма вызова [`Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L5928):**
+  **Форма вызова [`Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L7408):**
 
   ```lm2
   archive\lzma_sdk\Thread_Close(input_p)
@@ -1241,9 +1241,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_256df3f9057a57c2).
 
-- [`archive\Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L5933)
+- [`archive\Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L7413)
 
-  **Форма вызова [`Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L5933):**
+  **Форма вызова [`Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L7413):**
 
   ```lm2
   archive\lzma_sdk\Thread_Wait_Close(input_p)
@@ -1255,9 +1255,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_2264742d1be4ffc3).
 
-- [`archive\CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L12762)
+- [`archive\CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L14740)
 
-  **Форма вызова [`ZSTD_CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L12762):**
+  **Форма вызова [`ZSTD_CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L14740):**
 
   ```lm2
   archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
@@ -1276,9 +1276,9 @@
 | `data`, `size`, `pc`, `state` | Для преобразования инструкций data — изменяемые байты, size — их число, pc — адрес начала блока; state переносит состояние между порциями. |
 | `name`, `numItems`, `buf`, `bufSize`, `val`, `function`, `a`, `flags` | Аргументы системного запроса или настройки: строковый буфер, выбранная функция CPUID, параметры страниц и порог выделения памяти. |
 
-- [`archive\CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L5166)
+- [`archive\CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L6646)
 
-  **Форма вызова [`CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L5166):**
+  **Форма вызова [`CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L6646):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AES()
@@ -1290,11 +1290,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c582f59ae58c28ad).
 
-- [`archive\CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L5174)
+- [`archive\CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L6654)
 
   #define MY_PF_SSSE3_INSTRUCTIONS_AVAILABLE 36 #define MY_PF_SSE4_1_INSTRUCTIONS_AVAILABLE 37 #define MY_PF_SSE4_2_INSTRUCTIONS_AVAILABLE 38 #define MY_PF_AVX_INSTRUCTIONS_AVAILABLE 39 #define MY_PF_AVX2_INSTRUCTIONS_AVAILABLE 40 #define MY_PF_AVX512F_INSTRUCTIONS_AVAILABLE 41
 
-  **Форма вызова [`CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L5174):**
+  **Форма вызова [`CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L6654):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AVX()
@@ -1306,9 +1306,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_52cfaa9f009e8a94).
 
-- [`archive\CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5179)
+- [`archive\CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6659)
 
-  **Форма вызова [`CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5179):**
+  **Форма вызова [`CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6659):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AVX2()
@@ -1320,9 +1320,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a47506ef3bc93ebb).
 
-- [`archive\CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L5184)
+- [`archive\CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L6664)
 
-  **Форма вызова [`CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L5184):**
+  **Форма вызова [`CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L6664):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
@@ -1334,9 +1334,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_d7824457f35ea9ff).
 
-- [`archive\CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L5189)
+- [`archive\CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L6669)
 
-  **Форма вызова [`CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L5189):**
+  **Форма вызова [`CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L6669):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_CMOV()
@@ -1348,9 +1348,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_f04d01dd518d977e).
 
-- [`archive\CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L5199)
+- [`archive\CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L6679)
 
-  **Форма вызова [`CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L5199):**
+  **Форма вызова [`CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L6679):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_CRYPTO()
@@ -1362,9 +1362,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_565a367ae57cb878).
 
-- [`archive\CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L5204)
+- [`archive\CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L6684)
 
-  **Форма вызова [`CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L5204):**
+  **Форма вызова [`CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L6684):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_NEON()
@@ -1376,9 +1376,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c8150c777608f132).
 
-- [`archive\CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L5209)
+- [`archive\CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L6689)
 
-  **Форма вызова [`CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L5209):**
+  **Форма вызова [`CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L6689):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_PageGB()
@@ -1390,9 +1390,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_7c7518aadd760ace).
 
-- [`archive\CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L5235)
+- [`archive\CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L6715)
 
-  **Форма вызова [`CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L5235):**
+  **Форма вызова [`CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L6715):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSE()
@@ -1404,9 +1404,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_9da3ab7cee06be3a).
 
-- [`archive\CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L5240)
+- [`archive\CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L6720)
 
-  **Форма вызова [`CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L5240):**
+  **Форма вызова [`CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L6720):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSE2()
@@ -1418,9 +1418,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_4af4cf51e493b35e).
 
-- [`archive\CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L5245)
+- [`archive\CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L6725)
 
-  **Форма вызова [`CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L5245):**
+  **Форма вызова [`CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L6725):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSE41()
@@ -1432,9 +1432,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ffccfa8f4b710e81).
 
-- [`archive\CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L5250)
+- [`archive\CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L6730)
 
-  **Форма вызова [`CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L5250):**
+  **Форма вызова [`CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L6730):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSSE3()
@@ -1446,9 +1446,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_bb2ed2a38975b3de).
 
-- [`archive\CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5255)
+- [`archive\CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6735)
 
-  **Форма вызова [`CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5255):**
+  **Форма вызова [`CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6735):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_VAES_AVX2()
@@ -1460,9 +1460,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_8010c6263cdb9338).
 
-- [`archive\z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3829)
+- [`archive\z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5101)
 
-  **Форма вызова [`z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3829):**
+  **Форма вызова [`z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5101):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_state)
@@ -1474,9 +1474,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ff151bc923abdc1f).
 
-- [`archive\z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3722)
+- [`archive\z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4994)
 
-  **Форма вызова [`z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3722):**
+  **Форма вызова [`z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4994):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
@@ -1488,9 +1488,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_0c9ce546919d813e).
 
-- [`archive\z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3736)
+- [`archive\z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5008)
 
-  **Форма вызова [`z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3736):**
+  **Форма вызова [`z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5008):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
@@ -1502,9 +1502,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_35bfc5d3cd7c5b31).
 
-- [`archive\z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3750)
+- [`archive\z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5022)
 
-  **Форма вызова [`z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3750):**
+  **Форма вызова [`z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5022):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
@@ -1516,9 +1516,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_eef83e40d737c30b).
 
-- [`archive\z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3764)
+- [`archive\z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5036)
 
-  **Форма вызова [`z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3764):**
+  **Форма вызова [`z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5036):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
@@ -1530,9 +1530,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_83b03597fad83491).
 
-- [`archive\z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3778)
+- [`archive\z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5050)
 
-  **Форма вызова [`z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3778):**
+  **Форма вызова [`z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5050):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
@@ -1544,9 +1544,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_18ed28288f3866e2).
 
-- [`archive\z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3792)
+- [`archive\z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5064)
 
-  **Форма вызова [`z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3792):**
+  **Форма вызова [`z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5064):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
@@ -1558,9 +1558,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_dc33850622dff097).
 
-- [`archive\z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3806)
+- [`archive\z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5078)
 
-  **Форма вызова [`z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3806):**
+  **Форма вызова [`z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5078):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
@@ -1572,9 +1572,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_faec3c867d44ea03).
 
-- [`archive\z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L3457)
+- [`archive\z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L4926)
 
-  **Форма вызова [`z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L3457):**
+  **Форма вызова [`z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L4926):**
 
   ```lm2
   archive\lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
@@ -1586,11 +1586,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c062609fa27ee2a7).
 
-- [`archive\z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L5038)
+- [`archive\z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L6323)
 
   SwapBytes.h — фильтр преобразования байтового обмена 2023-04-02 : Игорь Павлов: Public Domain
 
-  **Форма вызова [`z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L5038):**
+  **Форма вызова [`z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L6323):**
 
   ```lm2
   archive\lzma_sdk\z7_SwapBytes2(input_data input_numItems)
@@ -1602,9 +1602,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_af4a9199a63fb5ff).
 
-- [`archive\z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L5145)
+- [`archive\z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L6430)
 
-  **Форма вызова [`z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L5145):**
+  **Форма вызова [`z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L6430):**
 
   ```lm2
   archive\lzma_sdk\z7_SwapBytes4(input_data input_numItems)
@@ -1616,9 +1616,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_5458b0869ad0b376).
 
-- [`archive\z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5320)
+- [`archive\z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6791)
 
-  **Форма вызова [`z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5320):**
+  **Форма вызова [`z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6791):**
 
   ```lm2
   archive\lzma_sdk\z7_SwapBytesPrepare()
@@ -1630,11 +1630,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_5a9b04cfcbe9285d).
 
-- [`archive\z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L3610)
+- [`archive\z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L4968)
 
   MY_HWCAP_CHECK_FUNC (SHA3)
 
-  **Форма вызова [`z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L3610):**
+  **Форма вызова [`z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L4968):**
 
   ```lm2
   archive\lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
@@ -1646,9 +1646,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_19e9ddf857a22d2f).
 
-- [`archive\z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L3622)
+- [`archive\z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L4953)
 
-  **Форма вызова [`z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L3622):**
+  **Форма вызова [`z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L4953):**
 
   ```lm2
   archive\lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
@@ -1660,9 +1660,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_3108367a2ce8d9cc).
 
-- [`archive\z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L3484)
+- [`archive\z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L4886)
 
-  **Форма вызова [`z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L3484):**
+  **Форма вызова [`z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L4886):**
 
   ```lm2
   archive\lzma_sdk\z7_x86_cpuid(input_a input_function)
@@ -1674,9 +1674,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_63c63ab0931369dd).
 
-- [`archive\z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L5287)
+- [`archive\z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L6767)
 
-  **Форма вызова [`z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L5287):**
+  **Форма вызова [`z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L6767):**
 
   ```lm2
   archive\lzma_sdk\z7_x86_cpuid_GetMaxFunc()
@@ -1695,11 +1695,11 @@
 | `ivAes`, `aes`, `iv`, `key`, `keySize` | Состояние AES, начальный вектор и ключ. keySize измеряется в байтах и допускает 16, 24 или 32; iv содержит 16 байтов. |
 | `data`, `numBlocks` | AES изменяет `data` на месте; `numBlocks` — число 16-байтовых блоков. |
 
-- [`archive\AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L5050)
+- [`archive\AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6398)
 
   ivAes - 16-байтовый pointer на iv+keyMode+roundKeys последовательность: UInt32[AES_NUM_IVMRK_WORDS]
 
-  **Форма вызова [`AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L5050):**
+  **Форма вызова [`AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6398):**
 
   ```lm2
   archive\lzma_sdk\AesCbc_Init(input_ivAes input_iv)
@@ -1711,9 +1711,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_2676b74105034e19).
 
-- [`archive\AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L5120)
+- [`archive\AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L6372)
 
-  **Форма вызова [`AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L5120):**
+  **Форма вызова [`AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L6372):**
 
   ```lm2
   archive\lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
@@ -1725,9 +1725,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_20946b57b8db9665).
 
-- [`archive\AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L5127)
+- [`archive\AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L6379)
 
-  **Форма вызова [`AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L5127):**
+  **Форма вызова [`AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L6379):**
 
   ```lm2
   archive\lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
@@ -1739,9 +1739,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_05da4b3a9aca36f0).
 
-- [`archive\AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L5134)
+- [`archive\AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6386)
 
-  **Форма вызова [`AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L5134):**
+  **Форма вызова [`AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6386):**
 
   ```lm2
   archive\lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
@@ -1753,11 +1753,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a0c674a8a37988a6).
 
-- [`archive\AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L5264)
+- [`archive\AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L6744)
 
   Вызовите AesGenTables один раз перед другими function AES.
 
-  **Форма вызова [`AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L5264):**
+  **Форма вызова [`AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L6744):**
 
   ```lm2
   archive\lzma_sdk\AesGenTables()
@@ -1769,9 +1769,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_fc7b57454c26dcce).
 
-- [`archive\Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5064)
+- [`archive\Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L6412)
 
-  **Форма вызова [`Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5064):**
+  **Форма вызова [`Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L6412):**
 
   ```lm2
   archive\lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
@@ -1791,11 +1791,11 @@
 | `pledgedSrcSize`, `maxCompressionLevel`, `maxWindowSize`, `compressionLevel` | Ожидаемый размер входа, предел окна или уровень сжатия. Эти параметры задают работу контекста и расчёт требуемой памяти. |
 | `result`, `err`, `functionResult`, `code` | Результат, проверяемый на ошибку, или код для получения диагностического текста. |
 
-- [`archive\sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2320)
+- [`archive\sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2707)
 
   То же, что и LZ4_compress_fast(), использует для своего состояния внешне выделенное пространство memory. Используйте LZ4_sizeofState(), чтобы узнать, сколько memory необходимо выделить, и выделяйте ее на границах 8-byte (обычно используя `malloc()`). Затем предоставьте этот buffer как `void* state` для function сжатия.
 
-  **Форма вызова [`LZ4_sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2320):**
+  **Форма вызова [`LZ4_sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2707):**
 
   ```lm2
   archive\lz4\sizeofState()
@@ -1807,11 +1807,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_a3e61d7d0c1b5b30).
 
-- [`archive\sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2328)
+- [`archive\sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2715)
 
   То же, что и LZ4_compress_HC(), но использование выделенного извне сегмента memory для `state`. `state` size обеспечивается LZ4_sizeofStateHC(). Сегмент memory должен быть выровнен по границам byte 8 (что обычный malloc() должен делать правильно).
 
-  **Форма вызова [`LZ4_sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2328):**
+  **Форма вызова [`LZ4_sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2715):**
 
   ```lm2
   archive\lz4\sizeofStateHC()
@@ -1823,11 +1823,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_1622b4c3fd922208).
 
-- [`archive\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2334)
+- [`archive\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2721)
 
   < номер версии библиотеки; полезно проверить версию dll; требуется версия 1.3.0+
 
-  **Форма вызова [`LZ4_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2334):**
+  **Форма вызова [`LZ4_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2721):**
 
   ```lm2
   archive\lz4\versionNumber()
@@ -1839,11 +1839,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_f872f19f87a72ee1).
 
-- [`archive\versionString`](../../docs/core_catalog/bindings/archive.lm2#L2303)
+- [`archive\versionString`](../../docs/core_catalog/bindings/archive.lm2#L2690)
 
   < string версии библиотеки; полезно проверить версию dll; требуется версия 1.7.5+
 
-  **Форма вызова [`LZ4_versionString`](../../docs/core_catalog/bindings/archive.lm2#L2303):**
+  **Форма вызова [`LZ4_versionString`](../../docs/core_catalog/bindings/archive.lm2#L2690):**
 
   ```lm2
   archive\lz4\versionString()
@@ -1855,9 +1855,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_0e8e0a9aaf11a490).
 
-- [`archive\XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L2811)
+- [`archive\XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L3831)
 
-  **Форма вызова [`XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L2811):**
+  **Форма вызова [`XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L3831):**
 
   ```lm2
   archive\lzma_sdk\XzFlags_GetCheckSize(input_f)
@@ -1869,7 +1869,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_35830e5254859224).
 
-- [`archive\CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L12469)
+- [`archive\CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L14991)
 
   Общий размер входных данных, подлежащих сжатию в один frame. Значение будет записано в заголовке frame, если только использование ZSTD_c_contentSizeFlag явно не запрещено. Это значение также будет контролироваться в конце frame и вызывать ошибку, если оно не будет соблюдено.
 
@@ -1882,7 +1882,7 @@
   Примечание 3: всякий раз, когда все входные данные предоставляются и используются в одном раунде, например, с помощью ZSTD_compress2() или немедленного вызова ZSTD_compressStream2(,,,ZSTD_e_end),
   , вместо этого это значение автоматически переопределяется srcSize.
 
-  **Форма вызова [`ZSTD_CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L12469):**
+  **Форма вызова [`ZSTD_CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L14991):**
 
   ```lm2
   archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
@@ -1894,7 +1894,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_e32c63bc2283ddaf).
 
-- [`archive\CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L13325)
+- [`archive\CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15942)
 
   Эти размеры buffer являются рекомендуемыми. Они не обязательны: ZSTD_compressStream*() с радостью принимает любой размер buffer как для ввода, так и для вывода. Соблюдение рекомендуемого размера лишь немного упрощает работу ZSTD_compressStream*(), уменьшая объем перетасовки и буферизации memory, что приводит к незначительной экономии производительности.
 
@@ -1918,7 +1918,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L13325):**
+  **Форма вызова [`ZSTD_CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15942):**
 
   ```lm2
   archive\zstd\CStreamInSize()
@@ -1930,7 +1930,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_4ae0e367a636eb2e).
 
-- [`archive\CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L13331)
+- [`archive\CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15948)
 
   <рекомендуемый размер output buffer. Гарантия успешной очистки хотя бы одного полного сжатого блока.
 
@@ -1954,7 +1954,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L13331):**
+  **Форма вызова [`ZSTD_CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15948):**
 
   ```lm2
   archive\zstd\CStreamOutSize()
@@ -1966,7 +1966,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_1ba8316f8ac7e521).
 
-- [`archive\DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L13337)
+- [`archive\DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15954)
 
   <рекомендуемый размер input buffer
 
@@ -1990,7 +1990,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L13337):**
+  **Форма вызова [`ZSTD_DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15954):**
 
   ```lm2
   archive\zstd\DStreamInSize()
@@ -2002,7 +2002,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_4d8d9157edf28331).
 
-- [`archive\DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L13344)
+- [`archive\DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15961)
 
   <рекомендуемый размер output buffer. Гарантия успешной очистки хотя бы одного полного блока при любых обстоятельствах.
 
@@ -2026,7 +2026,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L13344):**
+  **Форма вызова [`ZSTD_DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15961):**
 
   ```lm2
   archive\zstd\DStreamOutSize()
@@ -2038,11 +2038,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_c144a9956e42118b).
 
-- [`archive\estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L11519)
+- [`archive\estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L14132)
 
   ZSTD_estimate*() : эти function позволяют оценить использование memory будущим {D,C}Ctx до его создания. Это полезно в сочетании с ZSTD_initStatic(), что позволяет использовать статический buffer для состояния ZSTD_CCtx*.
 
-  **Форма вызова [`ZSTD_estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L11519):**
+  **Форма вызова [`ZSTD_estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L14132):**
 
   ```lm2
   archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
@@ -2054,11 +2054,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_71d2b336e05d254d).
 
-- [`archive\estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L11528)
+- [`archive\estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L14141)
 
   ZSTD_estimateCStreamSize() предоставит достаточно большой бюджет memory для потокового сжатия с использованием любого уровня сжатия вплоть до указанного максимального. Он также будет считать размер src произвольным "large", что является наихудшим сценарием. Если известно, что srcSize всегда мал, ZSTD_estimateCStreamSize_usingCParams() может обеспечить более точную оценку. ZSTD_estimateCStreamSize_usingCParams() можно использовать в тандеме с ZSTD_getCParams() для создания cParams из compressionLevel. ZSTD_estimateCStreamSize_usingCCtxParams()  можно использовать в тандеме с ZSTD_CCtxParams_setParameter(). Поддерживается только однопоточное сжатие. Эта function вернет error code, если ZSTD_c_nbWorkers >= 1. Примечание. Оценка размера CStream верна только для однопоточного сжатия. ZSTD_estimateCStreamSize_usingCCtxParams() вернет error code, если ZSTD_c_nbWorkers >= 1. Примечание. function 2 : ZSTD_estimateCStreamSize*  в настоящее время несовместимы с производителем последовательностей на уровне блоков API. Оценки размера предполагают, что внешний производитель последовательности не зарегистрирован.
 
-  **Форма вызова [`ZSTD_estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L11528):**
+  **Форма вызова [`ZSTD_estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L14141):**
 
   ```lm2
   archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
@@ -2070,9 +2070,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_54b1dee9d87ca3d2).
 
-- [`archive\estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L13349)
+- [`archive\estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L15966)
 
-  **Форма вызова [`ZSTD_estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L13349):**
+  **Форма вызова [`ZSTD_estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L15966):**
 
   ```lm2
   archive\zstd\estimateDCtxSize()
@@ -2084,9 +2084,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_4593046add561c9c).
 
-- [`archive\estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L13530)
+- [`archive\estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L16260)
 
-  **Форма вызова [`ZSTD_estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L13530):**
+  **Форма вызова [`ZSTD_estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L16260):**
 
   ```lm2
   archive\zstd\estimateDStreamSize(input_maxWindowSize)
@@ -2098,11 +2098,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_b12d9dc9727f1800).
 
-- [`archive\getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L13521)
+- [`archive\getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L16251)
 
   преобразовать результат в error code, который можно сравнить со списком перечисления ошибок
 
-  **Форма вызова [`ZSTD_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L13521):**
+  **Форма вызова [`ZSTD_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L16251):**
 
   ```lm2
   archive\zstd\getErrorCode(input_functionResult)
@@ -2114,11 +2114,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_76814638b8f45501).
 
-- [`archive\getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L13549)
+- [`archive\getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16279)
 
   < предоставляет читаемую string из результата function
 
-  **Форма вызова [`ZSTD_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L13549):**
+  **Форма вызова [`ZSTD_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16279):**
 
   ```lm2
   archive\zstd\getErrorName(input_result)
@@ -2130,11 +2130,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_44bbfeb8d8ce01cb).
 
-- [`archive\getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L11289)
+- [`archive\getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L13738)
 
   < То же, что ZSTD_getErrorName, но с использованием argument перечисления `ZSTD_ErrorCode`.
 
-  **Форма вызова [`ZSTD_getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L11289):**
+  **Форма вызова [`ZSTD_getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L13738):**
 
   ```lm2
   archive\zstd\getErrorString(input_code)
@@ -2154,7 +2154,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_e78c155bac5860e5).
 
-- [`archive\isError`](../../docs/core_catalog/bindings/archive.lm2#L13560)
+- [`archive\isError`](../../docs/core_catalog/bindings/archive.lm2#L16290)
 
   Большинство function ZSTD_*, возвращающих значение size_t, можно проверить на наличие ошибок с помощью ZSTD_isError().
 
@@ -2180,7 +2180,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_isError`](../../docs/core_catalog/bindings/archive.lm2#L13560):**
+  **Форма вызова [`ZSTD_isError`](../../docs/core_catalog/bindings/archive.lm2#L16290):**
 
   ```lm2
   archive\zstd\isError(input_result)
@@ -2192,11 +2192,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9dd75f33780541a0).
 
-- [`archive\sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L11404)
+- [`archive\sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L16133)
 
   ZSTD_sizeof_*() : требуется версия 1.4.0+. Эти function определяют использование memory _current_ для выбранного object. Обратите внимание, что использование объектной memory может меняться (увеличиваться или уменьшаться) с течением времени.
 
-  **Форма вызова [`ZSTD_sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L11404):**
+  **Форма вызова [`ZSTD_sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L16133):**
 
   ```lm2
   archive\zstd\sizeof_CCtx(input_cctx)
@@ -2208,9 +2208,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_94accdbfaea32920).
 
-- [`archive\sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L11451)
+- [`archive\sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L16180)
 
-  **Форма вызова [`ZSTD_sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L11451):**
+  **Форма вызова [`ZSTD_sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L16180):**
 
   ```lm2
   archive\zstd\sizeof_CStream(input_zcs)
@@ -2222,9 +2222,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_ca2a92c5df8c382a).
 
-- [`archive\sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L11461)
+- [`archive\sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L16190)
 
-  **Форма вызова [`ZSTD_sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L11461):**
+  **Форма вызова [`ZSTD_sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L16190):**
 
   ```lm2
   archive\zstd\sizeof_DCtx(input_dctx)
@@ -2236,9 +2236,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_0831aef15fc5b10a).
 
-- [`archive\sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L11493)
+- [`archive\sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L16222)
 
-  **Форма вызова [`ZSTD_sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L11493):**
+  **Форма вызова [`ZSTD_sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L16222):**
 
   ```lm2
   archive\zstd\sizeof_DStream(input_zds)
@@ -2250,7 +2250,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_df7c54bc0fbf57d6).
 
-- [`archive\zstd\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L13358)
+- [`archive\zstd\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L15975)
 
   Возвращает версию библиотеки времени выполнения, значение (MAJOR*100*100 + MINOR*100 + RELEASE).
 
@@ -2262,7 +2262,7 @@
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 10600. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`ZSTD_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L13358):**
+  **Форма вызова [`ZSTD_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L15975):**
 
   ```lm2
   archive\zstd\versionNumber()
@@ -2274,11 +2274,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_4ff949c990ba23b6).
 
-- [`archive\zstd\versionString`](../../docs/core_catalog/bindings/archive.lm2#L13239)
+- [`archive\zstd\versionString`](../../docs/core_catalog/bindings/archive.lm2#L15856)
 
   Вернуть версию библиотеки времени выполнения, например "1.4.5". Требуется версия 1.3.0+.
 
-  **Форма вызова [`ZSTD_versionString`](../../docs/core_catalog/bindings/archive.lm2#L13239):**
+  **Форма вызова [`ZSTD_versionString`](../../docs/core_catalog/bindings/archive.lm2#L15856):**
 
   ```lm2
   archive\zstd\versionString()
@@ -2290,9 +2290,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_fb3d37ab8d5de945).
 
-- [`archive\zError`](../../docs/core_catalog/bindings/archive.lm2#L6872)
+- [`archive\zError`](../../docs/core_catalog/bindings/archive.lm2#L8436)
 
-  **Форма вызова [`zError`](../../docs/core_catalog/bindings/archive.lm2#L6872):**
+  **Форма вызова [`zError`](../../docs/core_catalog/bindings/archive.lm2#L8436):**
 
   ```lm2
   archive\miniz\zError(input_err)
@@ -2304,11 +2304,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_60cab15d4f2f811e).
 
-- [`archive\mz_error`](../../docs/core_catalog/bindings/archive.lm2#L6867)
+- [`archive\mz_error`](../../docs/core_catalog/bindings/archive.lm2#L8431)
 
   Возвращает строковое описание указанного error code или NULL, если error code недействителен.
 
-  **Форма вызова [`mz_error`](../../docs/core_catalog/bindings/archive.lm2#L6867):**
+  **Форма вызова [`mz_error`](../../docs/core_catalog/bindings/archive.lm2#L8431):**
 
   ```lm2
   archive\miniz\mz_error(input_err)
@@ -2320,11 +2320,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_4b26e7e3cf4f523a).
 
-- [`archive\mz_version`](../../docs/core_catalog/bindings/archive.lm2#L8341)
+- [`archive\mz_version`](../../docs/core_catalog/bindings/archive.lm2#L10181)
 
   Возвращает string версии miniz.c.
 
-  **Форма вызова [`mz_version`](../../docs/core_catalog/bindings/archive.lm2#L8341):**
+  **Форма вызова [`mz_version`](../../docs/core_catalog/bindings/archive.lm2#L10181):**
 
   ```lm2
   archive\miniz\mz_version()
@@ -2336,11 +2336,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_52afddc21123888e).
 
-- [`archive\zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L11096)
+- [`archive\zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L13106)
 
   основные function
 
-  **Форма вызова [`zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L11096):**
+  **Форма вызова [`zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L13106):**
 
   ```lm2
   archive\zlib\zlibVersion()
@@ -2352,11 +2352,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_c55900f765c0a145).
 
-- [`archive\zlib\zError`](../../docs/core_catalog/bindings/archive.lm2#L10192)
+- [`archive\zlib\zError`](../../docs/core_catalog/bindings/archive.lm2#L12202)
 
   недокументированные function (не являются частью zlib API)
 
-  **Форма вызова [`zError`](../../docs/core_catalog/bindings/archive.lm2#L10192):**
+  **Форма вызова [`zError`](../../docs/core_catalog/bindings/archive.lm2#L12202):**
 
   ```lm2
   archive\zlib\zError(input_arg1)
@@ -2376,7 +2376,7 @@
 ```lm2
 Examples:
     usage:
-        return: unsigned
+        return: uint
         run:
             return: archive\zstd\versionNumber()
 ```
@@ -2389,7 +2389,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
 Проверка ожидает нативный результат: `10600`.
 
-[Пример LMX](../../docs/core_catalog/bindings/archives_zstd.help.lm2#L44) · [Проверка LMX](../../docs/core_catalog/bindings/archives_zstd.help.lm2#L56)
+[Пример LMX](../../docs/core_catalog/bindings/archives_zstd.help.lm2#L45) · [Проверка LMX](../../docs/core_catalog/bindings/archives_zstd.help.lm2#L57)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -2402,11 +2402,11 @@ C99Help_archives_zstd\Examples\usage\run()
 | `file`, `size`, `buf`, `filename`, `offset`, `origin`, `fd`, `len` | Файловый поток, байтовый буфер и его длина; offset/origin выбирают позицию, filename или fd — источник. |
 | `lenLimit`, `curMatch`, `pos`, `son`, `distances`, `maxLen`, `numItems`, `subValue` | Состояние поиска повторов: предел длины, текущая позиция и кандидат совпадения; distances принимает найденные длины и расстояния. |
 
-- [`archive\Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L5364)
+- [`archive\Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L6844)
 
   Delta.h — Дельта-конвертер 2023-03-03 : Игорь Павлов: Общественное достояние
 
-  **Форма вызова [`Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L5364):**
+  **Форма вызова [`Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L6844):**
 
   ```lm2
   archive\lzma_sdk\Delta_Init(input_state)
@@ -2418,9 +2418,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a5ff9fe9acfe68f4).
 
-- [`archive\GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L3417)
+- [`archive\GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L4874)
 
-  **Форма вызова [`GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L3417):**
+  **Форма вызова [`GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L4874):**
 
   ```lm2
   archive\lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_buffer input_son input__cyclicBufferPos input__cyclicBufferSize input__cutValue input_distances input_maxLen)
@@ -2432,11 +2432,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_76e59a883c275a6a).
 
-- [`archive\HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L6029)
+- [`archive\HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L7509)
 
   #pragma message(" ==== _GNU_SOURCE set") нам нужен _GNU_SOURCE для cpu_set_t, если мы компилируем для MUSL
 
-  **Форма вызова [`HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L6029):**
+  **Форма вызова [`HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L7509):**
 
   ```lm2
   archive\lzma_sdk\HandlePtr_Close(input_h)
@@ -2448,11 +2448,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_231a075e47eb45ea).
 
-- [`archive\HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L5157)
+- [`archive\HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L6442)
 
   Sort.h — function сортировки: Игорь Павлов: Public Domain
 
-  **Форма вызова [`HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L5157):**
+  **Форма вызова [`HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L6442):**
 
   ```lm2
   archive\lzma_sdk\HeapSort(input_p input_size)
@@ -2464,11 +2464,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c92c38cdfc7401b4).
 
-- [`archive\initStream`](../../docs/core_catalog/bindings/archive.lm2#L1421)
+- [`archive\initStream`](../../docs/core_catalog/bindings/archive.lm2#L2518)
 
   v1.9.0+ structure LZ4_stream_t должна быть инициализирована хотя бы один раз. Это делается автоматически при вызове LZ4_createStream(), но не тогда, когда structure просто объявлена в stack (например).
 
-  **Форма вызова [`LZ4_initStream`](../../docs/core_catalog/bindings/archive.lm2#L1421):**
+  **Форма вызова [`LZ4_initStream`](../../docs/core_catalog/bindings/archive.lm2#L2518):**
 
   ```lm2
   archive\lz4\initStream(input_stateBuffer input_size)
@@ -2480,11 +2480,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_4d134e20d5a29623).
 
-- [`archive\initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L1408)
+- [`archive\initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2505)
 
   v1.9.0+ Требуется перед первым использованием статически выделенного LZ4_streamHC_t. До версии 1.9.0: вместо этого используйте LZ4_resetStreamHC().
 
-  **Форма вызова [`LZ4_initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L1408):**
+  **Форма вызова [`LZ4_initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2505):**
 
   ```lm2
   archive\lz4\initStreamHC(input_buffer input_size)
@@ -2516,11 +2516,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_61605422b5ff3e24).
 
-- [`archive\resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L1925)
+- [`archive\resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L2136)
 
   Эти function сжимают данные последовательными блоками любого размера, используя предыдущие блоки в качестве словаря, чтобы улучшить степень сжатия. Одним из ключевых предположений является то, что предыдущие блоки (вплоть до 64 KB) ) остаются доступными для чтения при сжатии следующих блоков. Существует исключение для ring buffer, которые могут быть меньше, чем 64 KB. . Сценарий ring buffer автоматически обнаруживается и обрабатывается в LZ4_compress_HC_continue().
 
-  **Форма вызова [`LZ4_resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L1925):**
+  **Форма вызова [`LZ4_resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L2136):**
 
   ```lm2
   archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
@@ -2532,11 +2532,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_d6d68f9b9b0081ca).
 
-- [`archive\resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2495)
+- [`archive\resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2882)
 
   v1.9.0+ Используйте это, чтобы подготовить LZ4_stream_t для новой цепочки зависимых блоков (например, LZ4_compress_fast_continue()).
 
-  **Форма вызова [`LZ4_resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2495):**
+  **Форма вызова [`LZ4_resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2882):**
 
   ```lm2
   archive\lz4\resetStream_fast(input_streamPtr)
@@ -2548,9 +2548,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_c044169c122a1ba6).
 
-- [`archive\LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L5303)
+- [`archive\LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L6774)
 
-  **Форма вызова [`LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L5303):**
+  **Форма вызова [`LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L6774):**
 
   ```lm2
   archive\lzma_sdk\LoadSecurityDlls()
@@ -2562,9 +2562,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_0c8db74485af222b).
 
-- [`archive\LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5308)
+- [`archive\LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6779)
 
-  **Форма вызова [`LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5308):**
+  **Форма вызова [`LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6779):**
 
   ```lm2
   archive\lzma_sdk\LzFindPrepare()
@@ -2576,11 +2576,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_83e70464d4cc3ad9).
 
-- [`archive\MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5663)
+- [`archive\MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7143)
 
   только для части горы
 
-  **Форма вызова [`MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5663):**
+  **Форма вызова [`MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7143):**
 
   ```lm2
   archive\lzma_sdk\MatchFinderMt_Construct(input_p)
@@ -2592,9 +2592,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_2decd468b05e047f).
 
-- [`archive\MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L4295)
+- [`archive\MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5575)
 
-  **Форма вызова [`MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L4295):**
+  **Форма вызова [`MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5575):**
 
   ```lm2
   archive\lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
@@ -2606,11 +2606,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_f85d5c0243dc442b).
 
-- [`archive\MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L5654)
+- [`archive\MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L7134)
 
   вызовите MatchFinderMt_InitMt() перед IMatchFinder::Init()
 
-  **Форма вызова [`MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L5654):**
+  **Форма вызова [`MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L7134):**
 
   ```lm2
   archive\lzma_sdk\MatchFinderMt_InitMt(input_p)
@@ -2622,9 +2622,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_653465804516f13d).
 
-- [`archive\MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L5668)
+- [`archive\MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L7148)
 
-  **Форма вызова [`MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L5668):**
+  **Форма вызова [`MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L7148):**
 
   ```lm2
   archive\lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
@@ -2636,9 +2636,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_3f477c10165e161d).
 
-- [`archive\MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5617)
+- [`archive\MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7097)
 
-  **Форма вызова [`MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5617):**
+  **Форма вызова [`MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7097):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Construct(input_p)
@@ -2650,11 +2650,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_9386629ab08056eb).
 
-- [`archive\MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L5348)
+- [`archive\MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L6828)
 
   void MatchFinder_Init(CMatchFinder *p);
 
-  **Форма вызова [`MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L5348):**
+  **Форма вызова [`MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L6828):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Init(input_p)
@@ -2666,9 +2666,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c4a4fe4a12ab3a91).
 
-- [`archive\MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L5622)
+- [`archive\MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L7102)
 
-  **Форма вызова [`MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L5622):**
+  **Форма вызова [`MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L7102):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Init_4(input_p)
@@ -2680,11 +2680,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_7c5847136ffb4713).
 
-- [`archive\MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L5609)
+- [`archive\MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L7089)
 
   #define Inline_MatchFinder_IsFinishedOK(p) \ ((p)->streamEndWasReached \ && (p)->streamPos == (p)->pos \ && (!(p)->directInput || (p)->directInputRem == 0))
 
-  **Форма вызова [`MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L5609):**
+  **Форма вызова [`MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L7089):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_NeedMove(input_p)
@@ -2696,9 +2696,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_5101770240f841b1).
 
-- [`archive\MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L3444)
+- [`archive\MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L4913)
 
-  **Форма вызова [`MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L3444):**
+  **Форма вызова [`MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L4913):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItems)
@@ -2710,9 +2710,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_04364e121ba41e3d).
 
-- [`archive\MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L5643)
+- [`archive\MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L7123)
 
-  **Форма вызова [`MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L5643):**
+  **Форма вызова [`MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L7123):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_ReadIfRequired(input_p)
@@ -2724,11 +2724,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_89f4e0a903af3406).
 
-- [`archive\My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L5270)
+- [`archive\My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L6750)
 
   DllSecur.h -- DLL загрузка для безопасности 2023-03-03 : Игорь Павлов : Public Domain
 
-  **Форма вызова [`My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L5270):**
+  **Форма вызова [`My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L6750):**
 
   ```lm2
   archive\lzma_sdk\My_SetDefaultDllDirectories()
@@ -2740,9 +2740,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e9065355e35f6e3e).
 
-- [`archive\Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5791)
+- [`archive\Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7271)
 
-  **Форма вызова [`Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5791):**
+  **Форма вызова [`Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7271):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_Construct(input_p)
@@ -2754,9 +2754,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_4ad7b33260f1f11d).
 
-- [`archive\Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L4501)
+- [`archive\Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L5781)
 
-  **Форма вызова [`Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L4501):**
+  **Форма вызова [`Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L5781):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
@@ -2768,9 +2768,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_463e36d7276ad98c).
 
-- [`archive\Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L4515)
+- [`archive\Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L5795)
 
-  **Форма вызова [`Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L4515):**
+  **Форма вызова [`Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L5795):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
@@ -2782,9 +2782,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_268116de36e5df14).
 
-- [`archive\Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L5796)
+- [`archive\Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L7276)
 
-  **Форма вызова [`Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L5796):**
+  **Форма вызова [`Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L7276):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_Update1(input_p)
@@ -2796,9 +2796,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_9a420dc2b9529c3e).
 
-- [`archive\Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L5801)
+- [`archive\Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L7281)
 
-  **Форма вызова [`Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L5801):**
+  **Форма вызова [`Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L7281):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_Update1_0(input_p)
@@ -2810,11 +2810,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_67008ba256df9164).
 
-- [`archive\Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L5808)
+- [`archive\Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L7288)
 
   void Ppmd7_UpdateBin(CPpmd7 *p) { unsigned freq = p->FoundState->Freq; p->FoundState->Freq = (Byte)(freq + (freq < 128)); p->PrevSuccess = 1; p->RunLength++; Ppmd7_NextContext(p); }
 
-  **Форма вызова [`Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L5808):**
+  **Форма вызова [`Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L7288):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_Update2(input_p)
@@ -2826,9 +2826,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_f4cfc7d0816c0c7f).
 
-- [`archive\XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L4850)
+- [`archive\XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L6130)
 
-  **Форма вызова [`XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L4850):**
+  **Форма вызова [`XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L6130):**
 
   ```lm2
   archive\lzma_sdk\XzCheck_Final(input_p input_digest)
@@ -2840,9 +2840,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_87cb8e97d322f752).
 
-- [`archive\XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L4861)
+- [`archive\XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L6141)
 
-  **Форма вызова [`XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L4861):**
+  **Форма вызова [`XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L6141):**
 
   ```lm2
   archive\lzma_sdk\XzCheck_Init(input_p input_mode)
@@ -2854,9 +2854,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_722b45497f850207).
 
-- [`archive\XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L4838)
+- [`archive\XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L6118)
 
-  **Форма вызова [`XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L4838):**
+  **Форма вызова [`XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L6118):**
 
   ```lm2
   archive\lzma_sdk\XzCheck_Update(input_p input_data input_size)
@@ -2868,9 +2868,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_49f8f083c267fd22).
 
-- [`archive\XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L5979)
+- [`archive\XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L7459)
 
-  **Форма вызова [`XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L5979):**
+  **Форма вызова [`XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L7459):**
 
   ```lm2
   archive\lzma_sdk\XzStatInfo_Clear(input_p)
@@ -2882,9 +2882,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_50f69c9e8bc1bf20).
 
-- [`archive\Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5988)
+- [`archive\Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7468)
 
-  **Форма вызова [`Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5988):**
+  **Форма вызова [`Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7468):**
 
   ```lm2
   archive\lzma_sdk\Xz_Construct(input_p)
@@ -2896,9 +2896,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_fcdd9923d1554325).
 
-- [`archive\Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L4885)
+- [`archive\Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L6165)
 
-  **Форма вызова [`Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L4885):**
+  **Форма вызова [`Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L6165):**
 
   ```lm2
   archive\lzma_sdk\Xz_ParseHeader(input_p input_buf)
@@ -2910,9 +2910,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_204286e8e6b2c457).
 
-- [`archive\Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L4873)
+- [`archive\Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L6153)
 
-  **Форма вызова [`Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L4873):**
+  **Форма вызова [`Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L6153):**
 
   ```lm2
   archive\lzma_sdk\Xz_ReadHeader(input_p input_inStream)
@@ -2924,11 +2924,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_208413b13a59d0cf).
 
-- [`archive\Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L3515)
+- [`archive\Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L6485)
 
   Xz.h - Интерфейс Xz Игорь Павлов : Общественное достояние
 
-  **Форма вызова [`Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L3515):**
+  **Форма вызова [`Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L6485):**
 
   ```lm2
   archive\lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
@@ -2940,9 +2940,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ee478932fdf30738).
 
-- [`archive\Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L5025)
+- [`archive\Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L6310)
 
-  **Форма вызова [`Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L5025):**
+  **Форма вызова [`Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L6310):**
 
   ```lm2
   archive\lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func input_alloc)
@@ -2954,9 +2954,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_fc3533fc3bb7331a).
 
-- [`archive\Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L3849)
+- [`archive\Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L5121)
 
-  **Форма вызова [`Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L3849):**
+  **Форма вызова [`Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L5121):**
 
   ```lm2
   archive\lzma_sdk\Xz_WriteVarInt(input_buf input_v)
@@ -2968,9 +2968,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e35c24a860241f74).
 
-- [`archive\Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6018)
+- [`archive\Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7498)
 
-  **Форма вызова [`Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6018):**
+  **Форма вызова [`Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7498):**
 
   ```lm2
   archive\lzma_sdk\Xzs_Construct(input_p)
@@ -2982,11 +2982,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_5abc4ae0f7388288).
 
-- [`archive\Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L4998)
+- [`archive\Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L6283)
 
   Xzs_ReadBackward() необходимо вызывать для пустого object CXzs. Xzs_ReadBackward() может возвращать непустой object с (p->num != 0) даже в случае ошибки.
 
-  **Форма вызова [`Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L4998):**
+  **Форма вызова [`Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L6283):**
 
   ```lm2
   archive\lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input_progress input_alloc)
@@ -2998,11 +2998,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_3d5563a82d6a5a9c).
 
-- [`archive\CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L12253)
+- [`archive\CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14482)
 
   Существуют 2 различные вещи, которые можно сбросить независимо или совместно: - Сеанс: прекратит сжатие текущего frame и подготовит CCtx к запуску нового. Полезно после ошибки или для прерывания текущего сжатия. Любые внутренние данные, которые еще не очищены, удаляются. С nbWorkers >= 1, it ожидает завершения уже начатых заданий. parameter сжатия и словарь остаются неизменными. Они будут использоваться для сжатия следующего frame. Сброс сеанса никогда не дает сбоя. - parameter: изменяет все parameter обратно на "default". При этом также удаляются любые ссылки на любой словарь или внешний производитель последовательностей. parameter можно изменять только между сеансами 2 (т. е. в настоящее время сжатие не происходит), в противном случае сброс не удастся, и function вернет значение ошибки (которое можно проверить с помощью ZSTD_isError()) - Оба: аналогично сбросу сеанса с последующим сбросом parameter.
 
-  **Форма вызова [`ZSTD_CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L12253):**
+  **Форма вызова [`ZSTD_CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14482):**
 
   ```lm2
   archive\zstd\CCtx_reset(input_cctx input_reset)
@@ -3014,13 +3014,13 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_d7bc88eb5f8d7f87).
 
-- [`archive\DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L12829)
+- [`archive\DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L15058)
 
   Верните DCtx в чистое состояние. Сессия и parameter могут быть сброшены вместе или по отдельности. ZSTD_reset_parameters можно использовать только в том случае, если ни один frame не распаковывается; в противном случае возвращается ZSTD_error_stage_wrong без сброса parameter. ZSTD_reset_session_and_parameters также удаляет любой активный frame. Успешный сброс parameter отбрасывает любой ссылочный префикс или словарь. См. ZSTD_DCtx_refPrefix(), чтобы узнать о влиянии сброса только сеанса на префикс.
 
   **Результат:** : 0 или error code, который можно проверить с помощью ZSTD_isError().
 
-  **Форма вызова [`ZSTD_DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L12829):**
+  **Форма вызова [`ZSTD_DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L15058):**
 
   ```lm2
   archive\zstd\DCtx_reset(input_dctx input_reset)
@@ -3032,11 +3032,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_49eb19328ba53014).
 
-- [`archive\defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13248)
+- [`archive\defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15865)
 
   < уровень сжатия по умолчанию, указанный ZSTD_CLEVEL_DEFAULT, требует v1.5.0+
 
-  **Форма вызова [`ZSTD_defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13248):**
+  **Форма вызова [`ZSTD_defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15865):**
 
   ```lm2
   archive\zstd\defaultCLevel()
@@ -3048,11 +3048,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_dfaf2482220625de).
 
-- [`archive\endStream`](../../docs/core_catalog/bindings/archive.lm2#L12788)
+- [`archive\endStream`](../../docs/core_catalog/bindings/archive.lm2#L15017)
 
   Эквивалент ZSTD_compressStream2(zcs, выход, &emptyInput, ZSTD_e_end).
 
-  **Форма вызова [`ZSTD_endStream`](../../docs/core_catalog/bindings/archive.lm2#L12788):**
+  **Форма вызова [`ZSTD_endStream`](../../docs/core_catalog/bindings/archive.lm2#L15017):**
 
   ```lm2
   archive\zstd\endStream(input_zcs input_output)
@@ -3064,11 +3064,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_fe1d50c3f54854fe).
 
-- [`archive\flushStream`](../../docs/core_catalog/bindings/archive.lm2#L12795)
+- [`archive\flushStream`](../../docs/core_catalog/bindings/archive.lm2#L15024)
 
   Эквивалент ZSTD_compressStream2(zcs, выход, &emptyInput, ZSTD_e_flush).
 
-  **Форма вызова [`ZSTD_flushStream`](../../docs/core_catalog/bindings/archive.lm2#L12795):**
+  **Форма вызова [`ZSTD_flushStream`](../../docs/core_catalog/bindings/archive.lm2#L15024):**
 
   ```lm2
   archive\zstd\flushStream(input_zcs input_output)
@@ -3080,11 +3080,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_0edae9e26573f9c2).
 
-- [`archive\initCStream`](../../docs/core_catalog/bindings/archive.lm2#L12775)
+- [`archive\initCStream`](../../docs/core_catalog/bindings/archive.lm2#L15004)
 
   Эквивалентно:
 
-  **Форма вызова [`ZSTD_initCStream`](../../docs/core_catalog/bindings/archive.lm2#L12775):**
+  **Форма вызова [`ZSTD_initCStream`](../../docs/core_catalog/bindings/archive.lm2#L15004):**
 
   ```lm2
   archive\zstd\initCStream(input_zcs input_compressionLevel)
@@ -3104,11 +3104,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_36ff9e540b219002).
 
-- [`archive\initDStream`](../../docs/core_catalog/bindings/archive.lm2#L13482)
+- [`archive\initDStream`](../../docs/core_catalog/bindings/archive.lm2#L16099)
 
   Инициализируйте/сбросьте состояние DStream для новой операции распаковки. Вызов перед новой операцией декомпрессии с использованием того же DStream.
 
-  **Форма вызова [`ZSTD_initDStream`](../../docs/core_catalog/bindings/archive.lm2#L13482):**
+  **Форма вызова [`ZSTD_initDStream`](../../docs/core_catalog/bindings/archive.lm2#L16099):**
 
   ```lm2
   archive\zstd\initDStream(input_zds)
@@ -3120,7 +3120,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_4b578587d85d89db).
 
-- [`archive\initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L11910)
+- [`archive\initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15440)
 
   ZSTD_initStatic*() : Инициализировать object, используя предварительно выделенный buffer фиксированного размера. Предоставленный pointer *должен быть выровнен по byte 8*. buffer должен пережить object. насколько большим должно быть рабочее пространство для поддержки целевого сценария.
 
@@ -3136,7 +3136,7 @@ C99Help_archives_zstd\Examples\usage\run()
   Ограничение 2: статический cctx в настоящее время несовместим с многопоточностью.
   Ограничение 3: статический dctx несовместим с устаревшей поддержкой.
 
-  **Форма вызова [`ZSTD_initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L11910):**
+  **Форма вызова [`ZSTD_initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15440):**
 
   ```lm2
   archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
@@ -3148,11 +3148,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_b674299c1eca324c).
 
-- [`archive\initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L11922)
+- [`archive\initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L15452)
 
   < то же, что ZSTD_initStaticCCtx()
 
-  **Форма вызова [`ZSTD_initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L11922):**
+  **Форма вызова [`ZSTD_initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L15452):**
 
   ```lm2
   archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
@@ -3164,9 +3164,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_bcd3b262c5c0ff73).
 
-- [`archive\initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L11933)
+- [`archive\initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15463)
 
-  **Форма вызова [`ZSTD_initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L11933):**
+  **Форма вызова [`ZSTD_initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15463):**
 
   ```lm2
   archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
@@ -3178,11 +3178,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_eb12b2fe87c7e12e).
 
-- [`archive\initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L11945)
+- [`archive\initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L15475)
 
   < то же, что ZSTD_initStaticDCtx()
 
-  **Форма вызова [`ZSTD_initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L11945):**
+  **Форма вызова [`ZSTD_initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L15475):**
 
   ```lm2
   archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
@@ -3194,11 +3194,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_956e2742c7fd5dd6).
 
-- [`archive\isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L13257)
+- [`archive\isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L15874)
 
   Возвращает 1, если библиотека собрана с использованием стандартных flag компиляции и участвует в гарантиях детерминизма с другими сборками той же версии. Если эта function возвращает 0, это означает, что библиотека была скомпилирована с нестандартными flag компиляции, которые изменяют выходные данные компрессора. В основном это используется для набора тестов детерминизма Zstd, который запускается только тогда, когда эта function возвращает 1.
 
-  **Форма вызова [`ZSTD_isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L13257):**
+  **Форма вызова [`ZSTD_isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L15874):**
 
   ```lm2
   archive\zstd\isDeterministicBuild()
@@ -3210,11 +3210,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_b631dccf97cf6f6a).
 
-- [`archive\maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13263)
+- [`archive\maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15880)
 
   < максимально доступный уровень сжатия
 
-  **Форма вызова [`ZSTD_maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13263):**
+  **Форма вызова [`ZSTD_maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15880):**
 
   ```lm2
   archive\zstd\maxCLevel()
@@ -3226,11 +3226,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_4e215c2c331de2c6).
 
-- [`archive\minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13269)
+- [`archive\minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15886)
 
   < минимально допустимый уровень отрицательного сжатия, требуется v1.4.0+
 
-  **Форма вызова [`ZSTD_minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13269):**
+  **Форма вызова [`ZSTD_minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15886):**
 
   ```lm2
   archive\zstd\minCLevel()
@@ -3242,9 +3242,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_97ca6b7d954da259).
 
-- [`archive\nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L13429)
+- [`archive\nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L16046)
 
-  **Форма вызова [`ZSTD_nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L13429):**
+  **Форма вызова [`ZSTD_nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L16046):**
 
   ```lm2
   archive\zstd\nextInputType(input_dctx)
@@ -3272,7 +3272,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_8a854b1a8d75c682).
 
-- [`archive\toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L13380)
+- [`archive\toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L15997)
 
   Сообщите, сколько byte готовы к немедленному сбросу. Полезно для многопоточных сценариев (nbWorkers >= 1). Проверьте самое старое активное задание, определенное как самое старое задание, еще не полностью очищенное, и проверьте его output buffer.
 
@@ -3280,7 +3280,7 @@ C99Help_archives_zstd\Examples\usage\run()
   если @return == 0, это означает либо:
   + нет активного задания (можно проверить с помощью ZSTD_frameProgression()), или + самое старое задание все еще активно сжимает данные, но все, что оно создало, также было сброшено, поэтому скорость очистки ограничена скоростью производства самого старого задания, независимо от скорости параллельных (и более новых) заданий.
 
-  **Форма вызова [`ZSTD_toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L13380):**
+  **Форма вызова [`ZSTD_toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L15997):**
 
   ```lm2
   archive\zstd\toFlushNow(input_cctx)
@@ -3292,11 +3292,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_4838977939ca9de9).
 
-- [`archive\call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L9078)
+- [`archive\call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L10940)
 
   #define ZSEEK64(filefunc,filestream,pos,mode) ((*((filefunc).zseek64_file)) ((filefunc).opaque,filestream,pos,mode))
 
-  **Форма вызова [`call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L9078):**
+  **Форма вызова [`call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L10940):**
 
   ```lm2
   archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
@@ -3308,9 +3308,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_543c76eec78cad8d).
 
-- [`archive\call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L9062)
+- [`archive\call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L10968)
 
-  **Форма вызова [`call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L9062):**
+  **Форма вызова [`call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L10968):**
 
   ```lm2
   archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input_origin)
@@ -3322,9 +3322,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_ec8ac7575e83e714).
 
-- [`archive\call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L9090)
+- [`archive\call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L10952)
 
-  **Форма вызова [`call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L9090):**
+  **Форма вызова [`call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L10952):**
 
   ```lm2
   archive\minizip\call_ztell64(input_pfilefunc input_filestream)
@@ -3336,11 +3336,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_1b1f2f90001348d1).
 
-- [`archive\gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L10383)
+- [`archive\gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L12342)
 
   Свяжите gzFile с file descriptor fd. file descriptor получаются из таких вызовов, как open, dup, creat, pipe или fileno (если файл ранее был открыт с помощью fopen). parameter режима такой же, как в gzopen. 'e' в режиме установит flag fd для закрытия файла при вызове execve(). 'N' в режиме установит flag неблокировки fd.
 
-  **Форма вызова [`gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L10383):**
+  **Форма вызова [`gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L12342):**
 
   ```lm2
   archive\zlib\gzbuffer(input_file input_size)
@@ -3352,11 +3352,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_a1e00c410ab43255).
 
-- [`archive\gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L9943)
+- [`archive\gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L12134)
 
   Возвращайте true (1), если индикатор конца файла был установлен во время чтения, и false (0) в противном случае. Обратите внимание, что индикатор конца файла устанавливается только в том случае, если чтение пыталось пройти за конец ввода, но не удалось. Следовательно, как и feof(), gzeof() может возвращать false, даже если больше нет данных для чтения, в случае, если последний запрос на чтение был для точного количества byte, оставшихся во входном файле. Это произойдет, если размер входного файла точно кратен размеру buffer.
 
-  **Форма вызова [`gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L9943):**
+  **Форма вызова [`gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L12134):**
 
   ```lm2
   archive\zlib\gzdirect(input_file)
@@ -3368,11 +3368,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_0a6af755a632c4c0).
 
-- [`archive\gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L10950)
+- [`archive\gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L12419)
 
   ZEXTERN gzFile ZEXPORT gzopen(const char *path, const char *mode);
 
-  **Форма вызова [`gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L10950):**
+  **Форма вызова [`gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L12419):**
 
   ```lm2
   archive\zlib\gzdopen(input_fd input_mode)
@@ -3384,11 +3384,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_9a76d5faa4712f98).
 
-- [`archive\gzfread`](../../docs/core_catalog/bindings/archive.lm2#L10520)
+- [`archive\gzfread`](../../docs/core_catalog/bindings/archive.lm2#L12694)
 
   Чтение и распаковка до len несжатых byte из файла в buf. Если входной файл не в format gzip, gzread копирует заданное количество byte в buffer непосредственно из файла.
 
-  **Форма вызова [`gzfread`](../../docs/core_catalog/bindings/archive.lm2#L10520):**
+  **Форма вызова [`gzfread`](../../docs/core_catalog/bindings/archive.lm2#L12694):**
 
   ```lm2
   archive\zlib\gzfread(input_buf input_size input_nitems input_file)
@@ -3400,11 +3400,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_9098d5c5caac5b42).
 
-- [`archive\gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L10539)
+- [`archive\gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L12713)
 
   Сжать и записать несжатые byte len в buf в файл. gzwrite возвращает количество записанных несжатых byte или 0 в случае ошибки или если len равен 0. Если место назначения записи неблокирующее, то gzwrite() может вернуть количество записанных byte, отличное от 0 и меньшее len.
 
-  **Форма вызова [`gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L10539):**
+  **Форма вызова [`gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L12713):**
 
   ```lm2
   archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
@@ -3416,11 +3416,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_a868d4771011d947).
 
-- [`archive\gzgets`](../../docs/core_catalog/bindings/archive.lm2#L10351)
+- [`archive\gzgets`](../../docs/core_catalog/bindings/archive.lm2#L12310)
 
   Сжать и записать в файл заданную string s с null terminator, исключая null terminator.
 
-  **Форма вызова [`gzgets`](../../docs/core_catalog/bindings/archive.lm2#L10351):**
+  **Форма вызова [`gzgets`](../../docs/core_catalog/bindings/archive.lm2#L12310):**
 
   ```lm2
   archive\zlib\gzgets(input_file input_buf input_len)
@@ -3432,11 +3432,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_286f3946baacb07a).
 
-- [`archive\gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L9903)
+- [`archive\gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L12094)
 
   -- см. zlib.h --
 
-  **Форма вызова [`gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L9903):**
+  **Форма вызова [`gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L12094):**
 
   ```lm2
   archive\zlib\gzoffset(input_arg1)
@@ -3448,11 +3448,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_823ffe2616e2fc21).
 
-- [`archive\gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L9887)
+- [`archive\gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L12078)
 
   -- см. zlib.h --
 
-  **Форма вызова [`gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L9887):**
+  **Форма вызова [`gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L12078):**
 
   ```lm2
   archive\zlib\gzoffset64(input_arg1)
@@ -3464,11 +3464,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_18ac386cd974b6da).
 
-- [`archive\gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L9968)
+- [`archive\gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L12159)
 
   ZEXTERN z_off_t ZEXPORT gzseek (файл gzFile, offset z_off_t, откуда int);
 
-  **Форма вызова [`gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L9968):**
+  **Форма вызова [`gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L12159):**
 
   ```lm2
   archive\zlib\gzrewind(input_file)
@@ -3480,11 +3480,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_39d5fe2fcc1c1a22).
 
-- [`archive\gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L10937)
+- [`archive\gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L12434)
 
   Прочитайте и распакуйте один byte из файла. gzgetc возвращает этот byte или -1 в случае конца файла или ошибки. Если какие-то данные были прочитаны до ошибки, то эти данные возвращаются до тех пор, пока не будут исчерпаны, после чего следующий вызов вернет -1, чтобы сигнализировать об ошибке.
 
-  **Форма вызова [`gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L10937):**
+  **Форма вызова [`gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L12434):**
 
   ```lm2
   archive\zlib\gzungetc(input_c input_file)
@@ -3496,11 +3496,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_4ae43767855c2781).
 
-- [`archive\gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L10223)
+- [`archive\gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L12246)
 
   -- см. zlib.h --
 
-  **Форма вызова [`gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L10223):**
+  **Форма вызова [`gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L12246):**
 
   ```lm2
   archive\zlib\gzvprintf(input_file input_format input_va)
@@ -3512,11 +3512,11 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_a065b82e35cc92ed).
 
-- [`archive\zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L11115)
+- [`archive\zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L13125)
 
   Вся memory, выделенная inflateBackInit(), освобождается.
 
-  **Форма вызова [`zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L11115):**
+  **Форма вызова [`zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L13125):**
 
   ```lm2
   archive\zlib\zlibCompileFlags()
@@ -3528,9 +3528,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_348355c35ddef6e6).
 
-- [`archive\MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L5627)
+- [`archive\MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L7107)
 
-  **Форма вызова [`MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L5627):**
+  **Форма вызова [`MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L7107):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Init_HighHash(input_p)
@@ -3542,9 +3542,9 @@ C99Help_archives_zstd\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a85fa87d89593bbb).
 
-- [`archive\MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L5632)
+- [`archive\MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L7112)
 
-  **Форма вызова [`MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L5632):**
+  **Форма вызова [`MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L7112):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Init_LowHash(input_p)

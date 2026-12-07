@@ -4,6 +4,7 @@ C99Help_numeric_extra_pcg_c:
     []char: component "numeric_extra:pcg-c"
     []char: revision "2026-12-06"
     []char: adapterFile "random.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/numeric_extra_pcg_c.lmx"
     []char: methodGuide "help/numeric_extra_pcg_c.md#method-capi_29228789d5154372"
     Brief:
@@ -13,8 +14,8 @@ C99Help_numeric_extra_pcg_c:
         []char: nativeSymbol "pcg_output_rxs_m_xs_32_32"
         []char: cDeclaration "inline uint32_t pcg_output_rxs_m_xs_32_32 ( uint32_t state )"
         []char: nativeResult "uint32_t"
-        []char: resultModel "c.uint32_t"
-        []char: adapterResult "c.uint32_t"
+        []char: resultModel "uint32_t"
+        []char: adapterResult "uint32_t"
         []char: version "snapshot 83252d9c23df"
         []char: license "Apache-2.0 OR MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -41,8 +42,8 @@ C99Help_numeric_extra_pcg_c:
     ---
     Examples:
         usage:
-            c.uint32_t: state
-            return: c.uint32_t
+            uint32_t: state
+            return: uint32_t
             run:
                 return: random\pcg_output_rxs_m_xs_32_32(state)
     ---
@@ -54,11 +55,11 @@ C99Help_numeric_extra_pcg_c:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Apply the pinned 32-bit RXS-M-XS output permutation to the fixed state 42."
         behavior:
-            c.uint32_t: state
+            uint32_t: state
             return: int
             check:
-                c.uint32_t: input00_00 state
-                c.uint32_t: actual00 C99Help_numeric_extra_pcg_c\Examples\usage\run(input00_00)
+                uint32_t: input00_00 state
+                uint32_t: actual00 C99Help_numeric_extra_pcg_c\Examples\usage\run(input00_00)
                 if: actual00 != (2522215345)
                     return: 0
                 return: 1

@@ -12,7 +12,7 @@ TLS защищает уже выбранное транспортное соед
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L26793) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L32247) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
 
 ## Содержание
 
@@ -41,9 +41,9 @@ TLS защищает уже выбранное транспортное соед
 | `buf`, `buf_len`, `olen` | Context_save пишет состояние в buf ёмкостью buf_len и сообщает необходимую/записанную длину через olen; после успеха ssl сбрасывается и больше не представляет сохранённое соединение. Context_load читает len байтов buf. |
 | `prf`, `secret`, `slen`, `label`, `random`, `rlen`, `dstbuf`, `dlen` | PRF читает secret длиной slen, метку label и случайные данные длиной rlen; prf выбирает алгоритм, dstbuf получает dlen байтов. |
 
-- [`net\tls\mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L27057)
+- [`net\tls\mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L32378)
 
-  **Форма вызова [`mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L27057):**
+  **Форма вызова [`mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L32378):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(input_ciphersuite_id)
@@ -55,9 +55,9 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3338ccb25d7041a2).
 
-- [`net\tls\mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L26801)
+- [`net\tls\mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L32266)
 
-  **Форма вызова [`mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L26801):**
+  **Форма вызова [`mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L32266):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(input_ciphersuite_name)
@@ -69,13 +69,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_935e8501d1dce361).
 
-- [`net\tls\mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L27299)
+- [`net\tls\mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L33020)
 
   Установите поддерживаемые протоколы прикладного уровня.
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_SSL_BAD_INPUT_DATA.
 
-  **Форма вызова [`mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L27299):**
+  **Форма вызова [`mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L33020):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_alpn_protocols(input_conf input_protos)
@@ -87,11 +87,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_83efa9ea40a5edff).
 
-- [`net\tls\mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L27963)
+- [`net\tls\mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L33604)
 
   Настройте callback асинхронных операций с private key.
 
-  **Форма вызова [`mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L27963):**
+  **Форма вызова [`mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L33604):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_async_private_cb(input_conf input_f_async_sign input_f_async_decrypt input_f_async_resume input_f_async_cancel input_config_data)
@@ -103,11 +103,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9edee5b021cad9a7).
 
-- [`net\tls\mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L27582)
+- [`net\tls\mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L33463)
 
   Установите callback доверенного сертификата.
 
-  **Форма вызова [`mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L27582):**
+  **Форма вызова [`mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L33463):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_ca_cb(input_conf input_f_ca_cb input_p_ca_cb)
@@ -119,11 +119,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_636168f3d6784d04).
 
-- [`net\tls\mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L28025)
+- [`net\tls\mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33666)
 
   Установите данные, необходимые для проверки однорангового сертификата
 
-  **Форма вызова [`mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L28025):**
+  **Форма вызова [`mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33666):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_ca_chain(input_conf input_ca_chain input_ca_crl)
@@ -135,14 +135,14 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_99e0bffd0e9bad2c).
 
-- [`net\tls\mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L28046)
+- [`net\tls\mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L33687)
 
   Укажите длину Connection IDs для входящих зашифрованных record DTLS, а также поведение при неожиданных CIDs.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если `len` слишком велик.
 
-  **Форма вызова [`mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L28046):**
+  **Форма вызова [`mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L33687):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cid(input_conf input_len input_ignore_other_cids)
@@ -154,11 +154,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_beea4094105e208d).
 
-- [`net\tls\mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L27332)
+- [`net\tls\mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33053)
 
   Установите список разрешенных наборов шифров и порядок предпочтений. Первый в списке имеет наибольшее предпочтение.
 
-  **Форма вызова [`mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L27332):**
+  **Форма вызова [`mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33053):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_ciphersuites(input_conf input_ciphersuites)
@@ -170,11 +170,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_575a324f28f19b2b).
 
-- [`net\tls\mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L27357)
+- [`net\tls\mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L33505)
 
   Установите разрешенные кривые в порядке предпочтения.
 
-  **Форма вызова [`mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L27357):**
+  **Форма вызова [`mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L33505):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_curves(input_conf input_curves)
@@ -186,11 +186,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_28875745a6781058).
 
-- [`net\tls\mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L27512)
+- [`net\tls\mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L33349)
 
   Установите callback отладки
 
-  **Форма вызова [`mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L27512):**
+  **Форма вызова [`mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L33349):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dbg(input_conf input_f_dbg input_p_dbg)
@@ -202,13 +202,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f251fdbbd8f9ebf1).
 
-- [`net\tls\mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L27448)
+- [`net\tls\mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L33098)
 
   Установите общедоступные значения P и G Диффи-Хеллмана из двоичных представлений с прямым порядком байтов. (Значения по умолчанию: MBEDTLS_DHM_RFC3526_MODP_2048_[PG]_BIN)
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова [`mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L27448):**
+  **Форма вызова [`mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L33098):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dh_param_bin(input_conf input_dhm_P input_P_len input_dhm_G input_G_len)
@@ -220,13 +220,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_456cdf4bbaeb4793).
 
-- [`net\tls\mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L27921)
+- [`net\tls\mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L33562)
 
   Установите общедоступные значения P и G Диффи-Хеллмана, считанные из существующего context (только на стороне сервера)
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова [`mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L27921):**
+  **Форма вызова [`mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L33562):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dh_param_ctx(input_conf input_dhm_ctx)
@@ -238,11 +238,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d8d62ef6d03e5580).
 
-- [`net\tls\mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L28058)
+- [`net\tls\mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33717)
 
   Установите минимальную длину для parameter Диффи-Хеллмана. (Только на стороне клиента.) (По умолчанию: bit 1024.)
 
-  **Форма вызова [`mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L28058):**
+  **Форма вызова [`mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33717):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(input_conf input_bitlen)
@@ -254,11 +254,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fc09e4af65bfeac0).
 
-- [`net\tls\mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L27388)
+- [`net\tls\mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33536)
 
   Установите подсказки DN, отправляемые клиенту в сообщении CertificateRequest.
 
-  **Форма вызова [`mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L27388):**
+  **Форма вызова [`mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33536):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
@@ -270,11 +270,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_95ffe9d92893b6e1).
 
-- [`net\tls\mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L27688)
+- [`net\tls\mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L33004)
 
   Включите или отключите защиту от повторного воспроизведения только для DTLS. (DTLS , не влияет на TLS.) По умолчанию: включено.
 
-  **Форма вызова [`mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L27688):**
+  **Форма вызова [`mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L33004):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(input_conf input_mode)
@@ -286,11 +286,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0e91d0d2ca784c53).
 
-- [`net\tls\mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L28070)
+- [`net\tls\mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L33729)
 
   Установите ограничение на количество record с плохим MAC перед разрывом соединения. (Только DTLS, не влияет на TLS.) По умолчанию: 0 (отключено).
 
-  **Форма вызова [`mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L28070):**
+  **Форма вызова [`mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L33729):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(input_conf input_limit)
@@ -302,11 +302,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8d244d84ae50caae).
 
-- [`net\tls\mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L27979)
+- [`net\tls\mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L33620)
 
   Зарегистрируйте callback для файлов cookie DTLS (только для сервера. Только для DTLS.)
 
-  **Форма вызова [`mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L27979):**
+  **Форма вызова [`mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L33620):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(input_conf input_f_cookie_write input_f_cookie_check input_p_cookie)
@@ -318,14 +318,14 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_035ba72b033d8629).
 
-- [`net\tls\mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L27375)
+- [`net\tls\mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L33523)
 
   Установите поддерживаемые профили защиты DTLS-SRTP .
 
   **Результат:** 0 об успехе
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если список профилей защиты неверен.
 
-  **Форма вызова [`mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L27375):**
+  **Форма вызова [`mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L33523):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_srtp_protection_profiles(input_conf input_profiles)
@@ -337,11 +337,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_236598e8b073a198).
 
-- [`net\tls\mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L27736)
+- [`net\tls\mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L33193)
 
   Установить режим ранних данных. По умолчанию: отключен на сервере и клиенте.
 
-  **Форма вызова [`mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L27736):**
+  **Форма вызова [`mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L33193):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_early_data(input_conf input_early_data_enabled)
@@ -353,11 +353,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d4b3d70f72276dfa).
 
-- [`net\tls\mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L27747)
+- [`net\tls\mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33204)
 
   Установите текущий type конечной точки
 
-  **Форма вызова [`mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L27747):**
+  **Форма вызова [`mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33204):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_endpoint(input_conf input_endpoint)
@@ -369,11 +369,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b70d269742e02fdc).
 
-- [`net\tls\mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L27666)
+- [`net\tls\mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32982)
 
   Включите или отключите согласование расширенного главного секрета. (По умолчанию: MBEDTLS_SSL_EXTENDED_MS_ENABLED)
 
-  **Форма вызова [`mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L27666):**
+  **Форма вызова [`mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32982):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(input_conf input_ems)
@@ -385,11 +385,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5686907876a2099b).
 
-- [`net\tls\mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L27413)
+- [`net\tls\mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L33131)
 
   Установите разрешенные группы в порядке предпочтения.
 
-  **Форма вызова [`mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L27413):**
+  **Форма вызова [`mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L33131):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_groups(input_conf input_groups)
@@ -401,13 +401,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_76a7427e60b16453).
 
-- [`net\tls\mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L27498)
+- [`net\tls\mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L33705)
 
   Установите максимальную длину фрагмента для отправки и/или согласования. (Типично: меньшее из #MBEDTLS_SSL_IN_CONTENT_LEN и #MBEDTLS_SSL_OUT_CONTENT_LEN, обычно `2^14` byte) (Сервер: устанавливает максимальную длину отправляемого фрагмента, обычно согласовывается клиентом во время рукопожатия) (Клиент: устанавливает максимальную длину отправляемого фрагмента *и* согласовывает с сервером во время рукопожатия) (По умолчанию: #MBEDTLS_SSL_MAX_FRAG_LEN_NONE)
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_SSL_BAD_INPUT_DATA.
 
-  **Форма вызова [`mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L27498):**
+  **Форма вызова [`mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L33705):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
@@ -419,11 +419,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_045f75a2976a6e08).
 
-- [`net\tls\mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L27772)
+- [`net\tls\mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L33229)
 
   Выберите порядок наборов шифров в соответствии со вторым parameter в модуле сервера SSL (MBEDTLS_SSL_SRV_C). (По умолчанию, если никогда не вызывалось: MBEDTLS_SSL_SRV_CIPHERSUITE_ORDER_SERVER)
 
-  **Форма вызова [`mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L27772):**
+  **Форма вызова [`mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L33229):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_preference_order(input_conf input_order)
@@ -435,11 +435,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b4dcd35d4717429d).
 
-- [`net\tls\mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L27935)
+- [`net\tls\mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L33576)
 
   Установите callback генератора случайных чисел
 
-  **Форма вызова [`mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L27935):**
+  **Форма вызова [`mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L33576):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_rng(input_conf input_f_rng input_p_rng)
@@ -451,11 +451,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c4441e224880d7ce).
 
-- [`net\tls\mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L27427)
+- [`net\tls\mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L33145)
 
   Настройте разрешенные алгоритмы подписи для использования при key exchange TLS.
 
-  **Форма вызова [`mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L27427):**
+  **Форма вызова [`mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L33145):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_sig_algs(input_conf input_sig_algs)
@@ -467,11 +467,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_56116e47fd87ab04).
 
-- [`net\tls\mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L27344)
+- [`net\tls\mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L33065)
 
   Установите разрешенные хэши для подписей во время рукопожатия.
 
-  **Форма вызова [`mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L27344):**
+  **Форма вызова [`mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L33065):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_sig_hashes(input_conf input_hashes)
@@ -483,11 +483,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dc2280a87ea9452a).
 
-- [`net\tls\mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L27823)
+- [`net\tls\mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L33280)
 
   Установите type транспорта (TLS или DTLS). По умолчанию: TLS.
 
-  **Форма вызова [`mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L27823):**
+  **Форма вызова [`mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L33280):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_transport(input_conf input_transport)
@@ -499,7 +499,7 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a9686cb055999dbb).
 
-- [`net\tls\mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L28170)
+- [`net\tls\mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L33850)
 
   Загрузите данные сериализованного соединения в context SSL.
 
@@ -508,7 +508,7 @@ TLS защищает уже выбранное транспортное соед
   #MBEDTLS_ERR_SSL_VERSION_MISMATCH, если сериализованные данные получены из другой версии или сборки Mbed TLS.
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если входные данные недействительны.
 
-  **Форма вызова [`mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L28170):**
+  **Форма вызова [`mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L33850):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_context_load(input_ssl input_buf input_len)
@@ -520,7 +520,7 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b740677474e23180).
 
-- [`net\tls\mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L28275)
+- [`net\tls\mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L34300)
 
   Сохраните активное соединение как сериализованные данные в buffer. Это позволяет освободить или повторно использовать context SSL, сохраняя при этом соединение позднее таким образом, чтобы оно было полностью прозрачным для однорангового узла.
 
@@ -529,7 +529,7 @@ TLS защищает уже выбранное транспортное соед
   #MBEDTLS_ERR_SSL_ALLOC_FAILED, если при сбросе context не удалось выделить memory.
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если выполняется рукопожатие, или имеются ожидающие данные для чтения или отправки, или соединение не использует DTLS 1.2  с набором шифров AEAD, или включено повторное согласование.
 
-  **Форма вызова [`mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L28275):**
+  **Форма вызова [`mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L34300):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input_olen)
@@ -541,9 +541,9 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d355874ce8776f86).
 
-- [`net\tls\mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L28781)
+- [`net\tls\mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L34523)
 
-  **Форма вызова [`mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L28781):**
+  **Форма вызова [`mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L34523):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_list_ciphersuites()
@@ -555,13 +555,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cf03703c910fc4c0).
 
-- [`net\tls\mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L27162)
+- [`net\tls\mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L32824)
 
   TLS-PRF function для получения ключей.
 
   **Результат:** 0 об успехе. Конкретная ошибка SSL при сбое.
 
-  **Форма вызова [`mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L27162):**
+  **Форма вызова [`mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L32824):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_tls_prf(input_prf input_secret input_slen input_label input_random input_rlen input_dstbuf input_dlen)
@@ -584,9 +584,9 @@ TLS защищает уже выбранное транспортное соед
 | `support_mki_value`, `mki_value`, `mki_len` | support_mki_value разрешает SRTP MKI; mki_value содержит идентификатор ключа длиной mki_len байтов. |
 | `enabled`, `own_cid`, `own_cid_len` | Выходы get_own_cid получают признак включения CID, его байты и длину. Буфер own_cid имеет размер MBEDTLS_SSL_CID_IN_LEN_MAX. |
 
-- [`net\tls\mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L26843)
+- [`net\tls\mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L34542)
 
-  **Форма вызова [`mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L26843):**
+  **Форма вызова [`mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L34542):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(input_info)
@@ -598,9 +598,9 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1c862de0c6bdf45a).
 
-- [`net\tls\mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L26834)
+- [`net\tls\mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L34533)
 
-  **Форма вызова [`mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L26834):**
+  **Форма вызова [`mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L34533):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(input_info)
@@ -612,13 +612,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9f976055b824ec16).
 
-- [`net\tls\mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L26875)
+- [`net\tls\mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L34574)
 
   Получите данные конфигурации, установленные с помощью mbedtls_ssl_conf_async_private_cb().
 
   **Результат:** Данные конфигурации устанавливаются с помощью mbedtls_ssl_conf_async_private_cb().
 
-  **Форма вызова [`mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L26875):**
+  **Форма вызова [`mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L34574):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_get_async_config_data(input_conf)
@@ -630,13 +630,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fef002cc15ab010a).
 
-- [`net\tls\mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L26864)
+- [`net\tls\mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L34563)
 
   Получить текущий type конечной точки
 
   **Результат:** type конечной точки: MBEDTLS_SSL_IS_CLIENT или MBEDTLS_SSL_IS_SERVER.
 
-  **Форма вызова [`mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L26864):**
+  **Форма вызова [`mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L34563):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_get_endpoint(input_conf)
@@ -648,13 +648,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6b9ebe2a57d44dcc).
 
-- [`net\tls\mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28820)
+- [`net\tls\mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L34786)
 
   Получите пользовательские данные в конфигурации SSL в виде integer.
 
   **Результат:** Текущее значение пользовательских данных.
 
-  **Форма вызова [`mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28820):**
+  **Форма вызова [`mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L34786):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
@@ -666,13 +666,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6978dad60671b81e).
 
-- [`net\tls\mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28831)
+- [`net\tls\mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34775)
 
   Получите пользовательские данные в конфигурации SSL в виде pointer.
 
   **Результат:** Текущее значение пользовательских данных.
 
-  **Форма вызова [`mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28831):**
+  **Форма вызова [`mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34775):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
@@ -684,11 +684,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8b056455ebcbac4f).
 
-- [`net\tls\mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L27606)
+- [`net\tls\mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L33753)
 
   Установите максимальный объем данных 0-RTT  в byte. По умолчанию: #MBEDTLS_SSL_MAX_EARLY_DATA_SIZE.
 
-  **Форма вызова [`mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L27606):**
+  **Форма вызова [`mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L33753):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(input_conf input_max_early_data_size)
@@ -700,11 +700,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7d1ac4a11c210731).
 
-- [`net\tls\mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L27538)
+- [`net\tls\mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L33419)
 
   Установите максимальную поддерживаемую версию, отправляемую со стороны клиента и/или принимаемую на стороне сервера.
 
-  **Форма вызова [`mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L27538):**
+  **Форма вызова [`mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L33419):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
@@ -716,11 +716,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5ad3b61b879d62d9).
 
-- [`net\tls\mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L27851)
+- [`net\tls\mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L33308)
 
   Установите максимальную поддерживаемую версию, отправляемую со стороны клиента и/или принимаемую на стороне сервера.
 
-  **Форма вызова [`mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L27851):**
+  **Форма вызова [`mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L33308):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_version(input_conf input_major input_minor)
@@ -732,11 +732,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2bf02a9c1d512f2e).
 
-- [`net\tls\mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L27546)
+- [`net\tls\mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L33427)
 
   Установите минимальную поддерживаемую версию, отправляемую со стороны клиента и/или принимаемую на стороне сервера.
 
-  **Форма вызова [`mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L27546):**
+  **Форма вызова [`mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L33427):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
@@ -748,11 +748,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_850a5aa1e4685be1).
 
-- [`net\tls\mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L27860)
+- [`net\tls\mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L33317)
 
   Установите минимально допустимую версию протокола SSL/TLS .
 
-  **Форма вызова [`mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L27860):**
+  **Форма вызова [`mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L33317):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_min_version(input_conf input_major input_minor)
@@ -764,11 +764,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0718942e0dc46e19).
 
-- [`net\tls\mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L27811)
+- [`net\tls\mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L33268)
 
   Управление поддержкой значения mki (идентификатор master key) в расширении use_srtp. MKI — это дополнительная часть SRTP, используемая для управления ключами и повторного набора ключей. Подробности см. в разделе RFC3711 3.1. Значение по умолчанию — #MBEDTLS_SSL_DTLS_SRTP_MKI_UNSUPPORTED.
 
-  **Форма вызова [`mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L27811):**
+  **Форма вызова [`mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L33268):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_srtp_mki_value_supported(input_conf input_support_mki_value)
@@ -780,13 +780,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_74e5bd03726241c8).
 
-- [`net\tls\mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L26913)
+- [`net\tls\mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L34675)
 
   Верните structure конфигурации SSL, связанную с данным context SSL.
 
   **Результат:** pointer на конфигурацию SSL, связанную с `ssl.`.
 
-  **Форма вызова [`mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L26913):**
+  **Форма вызова [`mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L34675):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
@@ -798,7 +798,7 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a383c763e28b1a0b).
 
-- [`net\tls\mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L28291)
+- [`net\tls\mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L34316)
 
   Установите mki_value для текущего сеанса DTLS-SRTP .
 
@@ -806,7 +806,7 @@ TLS защищает уже выбранное транспортное соед
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA
   #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE
 
-  **Форма вызова [`mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L28291):**
+  **Форма вызова [`mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L34316):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(input_ssl input_mki_value input_mki_len)
@@ -818,13 +818,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_746d5dc7eeae7f45).
 
-- [`net\tls\mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L26888)
+- [`net\tls\mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L34587)
 
   Получите имя согласованного протокола прикладного уровня. Эту function следует вызывать после завершения рукопожатия.
 
   **Результат:** Имя протокола или NULL, если протокол не согласован.
 
-  **Форма вызова [`mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L26888):**
+  **Форма вызова [`mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L34587):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_alpn_protocol(input_ssl)
@@ -836,13 +836,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_50148febf4a6ceb3).
 
-- [`net\tls\mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L27003)
+- [`net\tls\mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L34664)
 
   Получите пользовательский context асинхронной операции.
 
   **Результат:** Пользовательский context асинхронной операции, который последний раз был установлен во время текущего установления связи. Если mbedtls_ssl_set_async_operation_data() еще не был вызван во время текущего рукопожатия, эта function возвращает
 
-  **Форма вызова [`mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L27003):**
+  **Форма вызова [`mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L34664):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_async_operation_data(input_ssl)
@@ -854,13 +854,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_23eb3b692f81f948).
 
-- [`net\tls\mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L27014)
+- [`net\tls\mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L34700)
 
   Возвращает количество byte данных приложения, оставшихся для чтения из текущей record.
 
   **Результат:** Сколько byte доступно в buffer чтения record данных приложения.
 
-  **Форма вызова [`mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L27014):**
+  **Форма вызова [`mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L34700):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_bytes_avail(input_ssl)
@@ -872,13 +872,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6172b6075fb989a5).
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L26895)
+- [`net\tls\mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L34594)
 
   Вернуть имя текущего набора шифров
 
   **Результат:** string, содержащая имя набора шифров
 
-  **Форма вызова [`mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L26895):**
+  **Форма вызова [`mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L34594):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite(input_ssl)
@@ -890,13 +890,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2d5fd9f597860cbd).
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L26812)
+- [`net\tls\mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L32257)
 
   Вернуть ID набора шифров, связанного с данным именем.
 
   **Результат:** ID с набором шифров или 0, если не найден
 
-  **Форма вызова [`mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L26812):**
+  **Форма вызова [`mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L32257):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id(input_ciphersuite_name)
@@ -908,13 +908,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_91a400a77cbc5c84).
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L26969)
+- [`net\tls\mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L34619)
 
   Вернуть идентификатор текущего набора шифров
 
   **Результат:** идентификатор набора шифров
 
-  **Форма вызова [`mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L26969):**
+  **Форма вызова [`mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L34619):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id_from_ssl(input_ssl)
@@ -926,13 +926,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d35309cea96c41a1).
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L26824)
+- [`net\tls\mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L32278)
 
   Вернуть имя набора шифров, связанного с данным ID.
 
   **Результат:** string, содержащая имя набора шифров
 
-  **Форма вызова [`mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L26824):**
+  **Форма вызова [`mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L32278):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_name(input_ciphersuite_id)
@@ -944,7 +944,7 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4ffa4f0e043501b9).
 
-- [`net\tls\mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L28896)
+- [`net\tls\mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L34840)
 
   Получите статус переговоров об использовании ранних данных.
 
@@ -958,7 +958,7 @@ TLS защищает уже выбранное транспортное соед
 
   #MBEDTLS_SSL_EARLY_DATA_STATUS_REJECTED, если клиент указал на использование ранних данных, но сервер отклонил их. В этой ситуации клиент может захотеть повторно отправить ранние данные, которые он, возможно, пытался отправить, вызвав mbedtls_ssl_write_early_data(), как обычные данные приложения после установления связи, вызвав mbedtls_ssl_write().
 
-  **Форма вызова [`mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L28896):**
+  **Форма вызова [`mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L34840):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_early_data_status(input_ssl)
@@ -970,14 +970,14 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0100501611ea13cf).
 
-- [`net\tls\mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L28627)
+- [`net\tls\mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L34161)
 
   Получите информацию о нашем запросе на использование расширения CID в текущем соединении.
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L28627):**
+  **Форма вызова [`mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L34161):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_own_cid(input_ssl input_enabled input_own_cid input_own_cid_len)
@@ -989,9 +989,9 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d765d7283e12cfd7).
 
-- [`net\tls\mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L27047)
+- [`net\tls\mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L32728)
 
-  **Форма вызова [`mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L27047):**
+  **Форма вызова [`mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L32728):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(input_profile)
@@ -1003,13 +1003,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4dee9d12cbe5c8c2).
 
-- [`net\tls\mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28871)
+- [`net\tls\mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L34917)
 
   Получите пользовательские данные в context SSL как integer.
 
   **Результат:** Текущее значение пользовательских данных.
 
-  **Форма вызова [`mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28871):**
+  **Форма вызова [`mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L34917):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
@@ -1021,13 +1021,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5a1425638fdc2ff2).
 
-- [`net\tls\mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28962)
+- [`net\tls\mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34906)
 
   Получите пользовательские данные в context SSL в виде pointer.
 
   **Результат:** Текущее значение пользовательских данных.
 
-  **Форма вызова [`mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28962):**
+  **Форма вызова [`mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34906):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
@@ -1039,13 +1039,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3da6c841da593ff3).
 
-- [`net\tls\mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L26902)
+- [`net\tls\mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L34601)
 
   Вернуть текущую версию TLS
 
   **Результат:** string, содержащая версию TLS
 
-  **Форма вызова [`mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L26902):**
+  **Форма вызова [`mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L34601):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
@@ -1057,13 +1057,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_02859286543d80c9).
 
-- [`net\tls\mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L26938)
+- [`net\tls\mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L34651)
 
   Возвращает версию протокола (D)TLS, согласованную в данном соединении.
 
   **Результат:** Согласованная версия протокола.
 
-  **Форма вызова [`mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L26938):**
+  **Форма вызова [`mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L34651):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
@@ -1088,11 +1088,11 @@ TLS защищает уже выбранное транспортное соед
 | `enable`, `own_cid`, `own_cid_len`, `info`, `ilen`, `allow_packing`, `mtu` | enable и own_cid задают собственный CID. info/ilen — идентификатор транспорта клиента для DTLS cookie. allow_packing разрешает упаковку записей, mtu ограничивает размер датаграммы в байтах. |
 | `ca_chain`, `ca_crl`, `crt`, `pw`, `pw_len`, `pwd` | Для текущего handshake задаются цепочка доверия/CRL и подсказки CA. EC-JPAKE получает пароль pw длиной pw_len байтов либо идентификатор непрозрачного ключа pwd. |
 
-- [`net\tls\mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L27643)
+- [`net\tls\mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33790)
 
   Задайте для пользовательских данных в конфигурации SSL integer.
 
-  **Форма вызова [`mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L27643):**
+  **Форма вызова [`mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33790):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
@@ -1104,11 +1104,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ab04621720bcbf2c).
 
-- [`net\tls\mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L27890)
+- [`net\tls\mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33475)
 
   Установите пользовательские данные в конфигурации SSL в pointer.
 
-  **Форма вызова [`mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L27890):**
+  **Форма вызова [`mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33475):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
@@ -1120,13 +1120,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_27e770f665a69aae).
 
-- [`net\tls\mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L27878)
+- [`net\tls\mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L33335)
 
   Загрузите разумные значения конфигурации по умолчанию SSL. (Сначала вам необходимо вызвать mbedtls_ssl_config_init().)
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_XXX_ALLOC_FAILED в случае ошибки memory allocation.
 
-  **Форма вызова [`mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L27878):**
+  **Форма вызова [`mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L33335):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_config_defaults(input_conf input_endpoint input_transport input_preset)
@@ -1138,11 +1138,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c557f7a29541c419).
 
-- [`net\tls\mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L28673)
+- [`net\tls\mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L34430)
 
   Установить задержку истечения срока действия файлов cookie (по умолчанию MBEDTLS_SSL_COOKIE_TIMEOUT).
 
-  **Форма вызова [`mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L28673):**
+  **Форма вызова [`mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L34430):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_set_timeout(input_ctx input_delay)
@@ -1154,11 +1154,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ff3bc3e9556d562f).
 
-- [`net\tls\mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L28688)
+- [`net\tls\mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L34417)
 
   Настройка context cookie (генерация ключей)
 
-  **Форма вызова [`mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L28688):**
+  **Форма вызова [`mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L34417):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_setup(input_ctx input_f_rng input_p_rng)
@@ -1170,11 +1170,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_52882d721535dfaa).
 
-- [`net\tls\mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L28464)
+- [`net\tls\mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L34023)
 
   Получите пользовательский context асинхронной операции.
 
-  **Форма вызова [`mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L28464):**
+  **Форма вызова [`mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L34023):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_async_operation_data(input_ssl input_ctx)
@@ -1186,11 +1186,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_edfb86301c55ae30).
 
-- [`net\tls\mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L28493)
+- [`net\tls\mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L34052)
 
   Установите базовые callback BIO для записи, чтения и чтения с timeout.
 
-  **Форма вызова [`mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L28493):**
+  **Форма вызова [`mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L34052):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_bio(input_ssl input_p_bio input_f_send input_f_recv input_f_recv_timeout)
@@ -1202,14 +1202,14 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1d272ce0b9947dce).
 
-- [`net\tls\mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L28451)
+- [`net\tls\mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33966)
 
   Настройте использование расширения Connection ID (CID)  при последующих рукопожатиях.
 
   **Результат:** `0` об успехе. В этом случае конфигурация CID применяется к последующим подтверждениям связи.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L28451):**
+  **Форма вызова [`mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33966):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_cid(input_ssl input_enable input_own_cid input_own_cid_len)
@@ -1221,13 +1221,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_14165147fe78d4fd).
 
-- [`net\tls\mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L28220)
+- [`net\tls\mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L33900)
 
   Установите идентификационную информацию транспортного уровня клиента. (Только сервер. Только DTLS.)
 
   **Результат:** 0 в случае успеха, MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если используется на клиенте, MBEDTLS_ERR_SSL_ALLOC_FAILED, если недостаточно memory.
 
-  **Форма вызова [`mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L28220):**
+  **Форма вызова [`mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L33900):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_client_transport_id(input_ssl input_info input_ilen)
@@ -1239,11 +1239,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f7a52eaa387f3e70).
 
-- [`net\tls\mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L28660)
+- [`net\tls\mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L34375)
 
   Разрешить или запретить упаковку нескольких record рукопожатия в одну datagram.
 
-  **Форма вызова [`mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L28660):**
+  **Форма вызова [`mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L34375):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_datagram_packing(input_ssl input_allow_packing)
@@ -1255,11 +1255,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6d2a68c5d8606f29).
 
-- [`net\tls\mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L28553)
+- [`net\tls\mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L34205)
 
   Установите данные, необходимые для проверки сертификата узла для текущего рукопожатия.
 
-  **Форма вызова [`mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L28553):**
+  **Форма вызова [`mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L34205):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(input_ssl input_ca_chain input_ca_crl)
@@ -1271,11 +1271,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a0da4bfe23e3516c).
 
-- [`net\tls\mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L28150)
+- [`net\tls\mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L34115)
 
   Установите подсказки DN, отправляемые клиенту в сообщении CertificateRequest.
 
-  **Форма вызова [`mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L28150):**
+  **Форма вызова [`mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L34115):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(input_ssl input_crt)
@@ -1287,13 +1287,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_66000048fce30246).
 
-- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L28250)
+- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L33930)
 
   Установите пароль EC J-PAKE для текущего рукопожатия.
 
   **Результат:** 0 в случае успеха или отрицательный error code.
 
-  **Форма вызова [`mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L28250):**
+  **Форма вызова [`mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L33930):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(input_ssl input_pw input_pw_len)
@@ -1305,13 +1305,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7123b2f4605509cb).
 
-- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L28388)
+- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L34010)
 
   Установите непрозрачный пароль EC J-PAKE для текущего рукопожатия.
 
   **Результат:** 0 в случае успеха или отрицательный error code.
 
-  **Форма вызова [`mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L28388):**
+  **Форма вызова [`mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L34010):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
@@ -1323,11 +1323,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_696d0506754a164e).
 
-- [`net\tls\mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L28403)
+- [`net\tls\mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L34390)
 
   Установите максимальную транспортную единицу (MTU). Специальное значение: 0 означает «не установлено» (без ограничений). Это представляет собой максимальный размер payload datagram, обрабатываемой транспортным уровнем (обычно UDP), определяемый сетевым каналом и stack. На практике это контролирует датаграмму максимального размера, которую уровень DTLS будет передавать callback f_send(), установленному с помощью `mbedtls_ssl_set_bio`().
 
-  **Форма вызова [`mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L28403):**
+  **Форма вызова [`mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L34390):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_mtu(input_ssl input_mtu)
@@ -1339,11 +1339,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f06cf9086c412951).
 
-- [`net\tls\mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L28509)
+- [`net\tls\mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L34068)
 
   Установите callback таймера (обязательно для DTLS.)
 
-  **Форма вызова [`mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L28509):**
+  **Форма вызова [`mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L34068):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_timer_cb(input_ssl input_p_timer input_f_set_timer input_f_get_timer)
@@ -1355,11 +1355,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5190f7ba22d80092).
 
-- [`net\tls\mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28415)
+- [`net\tls\mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L34402)
 
   Установите для пользовательских данных в context SSL integer.
 
-  **Форма вызова [`mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L28415):**
+  **Форма вызова [`mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L34402):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
@@ -1371,11 +1371,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ce7b1bebd0defa8d).
 
-- [`net\tls\mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28475)
+- [`net\tls\mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34034)
 
   Установите пользовательские данные в context SSL в pointer.
 
-  **Форма вызова [`mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L28475):**
+  **Форма вызова [`mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34034):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
@@ -1387,13 +1387,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_69508b38a00b7247).
 
-- [`net\tls\mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L28117)
+- [`net\tls\mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L34082)
 
   Настройте context SSL для использования.
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_SSL_ALLOC_FAILED, если memory allocation не удалось.
 
-  **Форма вызова [`mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L28117):**
+  **Форма вызова [`mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L34082):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_setup(input_ssl input_conf)
@@ -1411,11 +1411,11 @@ TLS защищает уже выбранное транспортное соед
 
 `conf`, `ctx` и `ssl` — соответственно конфигурация TLS, контекст cookie и соединение. Соответствующая free-функция освобождает принадлежащие им ресурсы.
 
-- [`net\tls\mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L28840)
+- [`net\tls\mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L34795)
 
   Освободите context конфигурации SSL.
 
-  **Форма вызова [`mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L28840):**
+  **Форма вызова [`mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L34795):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_config_free(input_conf)
@@ -1427,11 +1427,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_322be2c7778cc2f9).
 
-- [`net\tls\mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L28987)
+- [`net\tls\mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L34942)
 
   Бесплатный context файлов cookie
 
-  **Форма вызова [`mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L28987):**
+  **Форма вызова [`mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L34942):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_free(input_ctx)
@@ -1443,11 +1443,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_46d14b012a9b2b06).
 
-- [`net\tls\mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L28971)
+- [`net\tls\mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L34926)
 
   Бесплатные элементы, на которые имеются ссылки, в context SSL и очистка memory.
 
-  **Форма вызова [`mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L28971):**
+  **Форма вызова [`mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L34926):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_free(input_ssl)
@@ -1465,11 +1465,11 @@ TLS защищает уже выбранное транспортное соед
 
 `conf`, `ctx` и `ssl` — выделенные вызывающим структуры конфигурации, cookie и соединения. Init подготавливает их перед дальнейшей настройкой и использованием.
 
-- [`net\tls\mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L28847)
+- [`net\tls\mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L34802)
 
   Инициализируйте context конфигурации SSL. Просто подготавливает context для mbedtls_ssl_config_defaults() или mbedtls_ssl_config_free().
 
-  **Форма вызова [`mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L28847):**
+  **Форма вызова [`mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L34802):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_config_init(input_conf)
@@ -1481,11 +1481,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_35bc1a3d2b1a0f1a).
 
-- [`net\tls\mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L28993)
+- [`net\tls\mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34948)
 
   Инициализировать context cookie
 
-  **Форма вызова [`mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L28993):**
+  **Форма вызова [`mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34948):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_init(input_ctx)
@@ -1497,11 +1497,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1320d2d257c02851).
 
-- [`net\tls\mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L28977)
+- [`net\tls\mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L34932)
 
   Инициализировать context SSL. Просто подготавливает context для mbedtls_ssl_setup() или mbedtls_ssl_free().
 
-  **Форма вызова [`mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L28977):**
+  **Форма вызова [`mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L34932):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_init(input_ssl)
@@ -1527,9 +1527,9 @@ TLS защищает уже выбранное транспортное соед
 | `ssl`, `info` | ssl — проверяемое соединение; запросы возвращают имя узла, сертификат партнёра или флаги проверки. info выбирает набор шифров для получения длины ключа в битах. |
 | `name_len`, `enabled`, `peer_cid`, `peer_cid_len` | Get_hs_sni возвращает байты имени SNI и записывает длину в name_len. Get_peer_cid заполняет признак enabled, буфер peer_cid и его длину; ёмкость буфера — MBEDTLS_SSL_CID_OUT_LEN_MAX. |
 
-- [`net\tls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L26852)
+- [`net\tls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L34551)
 
-  **Форма вызова [`mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L26852):**
+  **Форма вызова [`mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L34551):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
@@ -1541,13 +1541,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c2247abdfd7ddbcf).
 
-- [`net\tls\mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L28860)
+- [`net\tls\mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L34815)
 
   Получите имя хоста, сверенное с полученным сертификатом сервера. Он также используется для установки расширения ServerName TLS, если это расширение включено. (только на стороне клиента)
 
   **Результат:** константный pointer на значение имени хоста
 
-  **Форма вызова [`mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L28860):**
+  **Форма вызова [`mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L34815):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_hostname(input_ssl)
@@ -1559,7 +1559,7 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_614fe4d72c306c5e).
 
-- [`net\tls\mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L28646)
+- [`net\tls\mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L34224)
 
   Получите значение расширения SNI для текущего рукопожатия. Доступно в `f_cert_cb` для `mbedtls_ssl_conf_cert_cb`(). Это то же значение, которое передается в callback `f_sni` для mbedtls_ssl_conf_sni() и может использоваться вместо mbedtls_ssl_conf_sni().
 
@@ -1569,7 +1569,7 @@ TLS защищает уже выбранное транспортное соед
   - значение не заканчивается '\0'. Используйте `name_len` для длины.
   - ценность не должна быть освобождена.
 
-  **Форма вызова [`mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L28646):**
+  **Форма вызова [`mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L34224):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_hs_sni(input_ssl input_name_len)
@@ -1581,7 +1581,7 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7db9d97f32407e0e).
 
-- [`net\tls\mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L26927)
+- [`net\tls\mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L34689)
 
   Верните сертификат узла из текущего соединения.
 
@@ -1590,7 +1590,7 @@ TLS защищает уже выбранное транспортное соед
   `NULL` , если сертификат узла недоступен. Это может быть связано с тем, что выбранный набор шифров не использует CRT (например, наборы шифров на основе PSK) или потому, что
   #MBEDTLS_SSL_KEEP_PEER_CERTIFICATE отключен, что позволяет stack освободить CRT узла для экономии memory.
 
-  **Форма вызова [`mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L26927):**
+  **Форма вызова [`mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L34689):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_peer_cert(input_ssl)
@@ -1602,14 +1602,14 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_759374ca3404d3ea).
 
-- [`net\tls\mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L28604)
+- [`net\tls\mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L34138)
 
   Получите информацию об использовании расширения CID в текущем соединении.
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L28604):**
+  **Форма вызова [`mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L34138):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_peer_cid(input_ssl input_enabled input_peer_cid input_peer_cid_len)
@@ -1621,7 +1621,7 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d25abd9b26373505).
 
-- [`net\tls\mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L26951)
+- [`net\tls\mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L34713)
 
   Вернуть результат проверки сертификата
 
@@ -1629,7 +1629,7 @@ TLS защищает уже выбранное транспортное соед
   \c -1u, если результат недоступен. Это может произойти, например. если рукопожатие прерывается раньше времени или callback проверки возвратил фатальную ошибку.
   Побитовая комбинация flag сбоя `MBEDTLS_X509_BADCERT_XXX` и `MBEDTLS_X509_BADCRL_XXX`; см. x509.h.
 
-  **Форма вызова [`mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L26951):**
+  **Форма вызова [`mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L34713):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_verify_result(input_ssl)
@@ -1652,11 +1652,11 @@ TLS защищает уже выбранное транспортное соед
 | `f_cert_cb`, `f_psk`, `p_psk`, `f_sni`, `p_sni`, `f_vrfy`, `p_vrfy` | Обработчики выбирают сертификат, PSK по идентификатору, настройки по SNI и результат проверки; p_psk/p_sni/p_vrfy содержат пользовательское состояние. |
 | `out`, `key_len`, `label`, `label_len`, `context`, `context_len`, `use_context` | Export_keying_material записывает key_len байтов в out. Метка label с длиной отделяет назначение ключа; use_context включает дополнительные context/context_len. |
 
-- [`net\tls\mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L27716)
+- [`net\tls\mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L33173)
 
   Установите режим проверки сертификата. По умолчанию: NONE на сервере, REQUIRED на клиенте.
 
-  **Форма вызова [`mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L27716):**
+  **Форма вызова [`mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L33173):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_authmode(input_conf input_authmode)
@@ -1668,11 +1668,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3b6825a8d9244aae).
 
-- [`net\tls\mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L27525)
+- [`net\tls\mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L33406)
 
   Установите callback выбора сертификата (только на стороне сервера).
 
-  **Форма вызова [`mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L27525):**
+  **Форма вызова [`mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L33406):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
@@ -1684,11 +1684,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8770af14e4ebc429).
 
-- [`net\tls\mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L27400)
+- [`net\tls\mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L33548)
 
   Установите профиль безопасности X.509, используемый для проверки.
 
-  **Форма вызова [`mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L27400):**
+  **Форма вызова [`mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L33548):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cert_profile(input_conf input_profile)
@@ -1700,11 +1700,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2a830d4dc1a740bb).
 
-- [`net\tls\mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L27655)
+- [`net\tls\mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32971)
 
   Отправлять ли список приемлемых центров сертификации в сообщениях CertificateRequest. (По умолчанию: отправить)
 
-  **Форма вызова [`mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L27655):**
+  **Форма вызова [`mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32971):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cert_req_ca_list(input_conf input_cert_req_ca_list)
@@ -1716,13 +1716,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cc996aa48e9e86b8).
 
-- [`net\tls\mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L28011)
+- [`net\tls\mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33652)
 
   Установите собственную цепочку сертификатов и private key.
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_SSL_ALLOC_FAILED
 
-  **Форма вызова [`mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L28011):**
+  **Форма вызова [`mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33652):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_own_cert(input_conf input_own_cert input_pk_key)
@@ -1734,7 +1734,7 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d7a6fe34ea72de88).
 
-- [`net\tls\mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L27468)
+- [`net\tls\mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L33118)
 
   Настройте предварительно общие ключи (PSK) и их идентификаторы для использования в наборах шифров на основе PSK.
 
@@ -1742,7 +1742,7 @@ TLS защищает уже выбранное транспортное соед
   #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE, если больше PSK настроить невозможно. В этом случае старые PSK(s) остаются нетронутыми.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L27468):**
+  **Форма вызова [`mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L33118):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_psk(input_conf input_psk input_psk_len input_psk_identity input_psk_identity_len)
@@ -1754,11 +1754,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_22dd9c17076d8f0b).
 
-- [`net\tls\mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L27255)
+- [`net\tls\mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L33364)
 
   Установите callback PSK (только на стороне сервера).
 
-  **Форма вызова [`mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L27255):**
+  **Форма вызова [`mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L33364):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_psk_cb(input_conf input_f_psk input_p_psk)
@@ -1770,7 +1770,7 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cf25b9a938aa3ce6).
 
-- [`net\tls\mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L27568)
+- [`net\tls\mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33449)
 
   Настройте один или несколько непрозрачных предварительных общих ключей (PSK) и их идентификаторы для использования в наборах шифров на основе PSK.
 
@@ -1778,7 +1778,7 @@ TLS защищает уже выбранное транспортное соед
   #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE, если больше PSK настроить невозможно. В этом случае старые PSK(s) остаются нетронутыми.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L27568):**
+  **Форма вызова [`mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33449):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_identity input_psk_identity_len)
@@ -1790,11 +1790,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_86cda8e0f50add2e).
 
-- [`net\tls\mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L27268)
+- [`net\tls\mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L33378)
 
   Установите callback расширения ServerName TLS на стороне сервера (необязательно, только на стороне сервера).
 
-  **Форма вызова [`mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L27268):**
+  **Форма вызова [`mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L33378):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_sni(input_conf input_f_sni input_p_sni)
@@ -1806,11 +1806,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_191de635002098c2).
 
-- [`net\tls\mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L27319)
+- [`net\tls\mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L33040)
 
   Установите поддерживаемые режимы key exchange для подключений TLS 1.3 .
 
-  **Форма вызова [`mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L27319):**
+  **Форма вызова [`mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L33040):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(input_conf input_kex_modes)
@@ -1822,11 +1822,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_521d96346ac7d9fd).
 
-- [`net\tls\mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L27283)
+- [`net\tls\mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L33393)
 
   Установите callback для проверки (необязательно).
 
-  **Форма вызова [`mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L27283):**
+  **Форма вызова [`mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L33393):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_verify(input_conf input_f_vrfy input_p_vrfy)
@@ -1838,7 +1838,7 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4b40080bc0605811).
 
-- [`net\tls\mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L28581)
+- [`net\tls\mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L34344)
 
   TLS-Exporter для получения общих симметричных ключей между сервером и клиентом.
 
@@ -1846,7 +1846,7 @@ TLS защищает уже выбранное транспортное соед
   MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если рукопожатие еще не завершено.
   Ошибка, специфичная для SSL, при сбое.
 
-  **Форма вызова [`mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L28581):**
+  **Форма вызова [`mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L34344):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_export_keying_material(input_ssl input_out input_key_len input_label input_label_len input_context input_context_len input_use_context)
@@ -1868,11 +1868,11 @@ TLS защищает уже выбранное транспортное соед
 | `psk`, `psk_len` | Set_hs_psk получает psk_len байтов секрета; set_hs_psk_opaque получает идентификатор ключа PSA в psk. |
 | `f_export_keys`, `p_export_keys`, `f_vrfy`, `p_vrfy` | Обработчик экспорта ключей и обработчик проверки получают соответствующее пользовательское состояние. |
 
-- [`net\tls\mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L28523)
+- [`net\tls\mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L34175)
 
   Настройте callback экспорта ключа. (По умолчанию: нет.)
 
-  **Форма вызова [`mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L28523):**
+  **Форма вызова [`mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L34175):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_export_keys_cb(input_ssl input_f_export_keys input_p_export_keys)
@@ -1884,7 +1884,7 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_bb1d0c75f781b9a2).
 
-- [`net\tls\mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L28103)
+- [`net\tls\mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L33808)
 
   Установите или сбросьте имя хоста, чтобы сверить его с полученным сертификатом узла. На клиенте это также устанавливает расширение ServerName TLS, если это расширение включено. На клиенте TLS 1.3  это также устанавливает имя сервера в билете возобновления сеанса, если эта функция включена.
 
@@ -1893,7 +1893,7 @@ TLS защищает уже выбранное транспортное соед
   Имя хоста устанавливается на то, которое указано в случае успеха (очищается при NULL). При ошибке выделения имя хоста очищается.
   При слишком длинном сбое ввода старое имя хоста не изменяется.
 
-  **Форма вызова [`mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L28103):**
+  **Форма вызова [`mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L33808):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hostname(input_ssl input_hostname)
@@ -1905,11 +1905,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ef3fc7f8e0868f6a).
 
-- [`net\tls\mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L28427)
+- [`net\tls\mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L33942)
 
   Установите режим авторизации для текущего рукопожатия.
 
-  **Форма вызова [`mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L28427):**
+  **Форма вызова [`mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L33942):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_authmode(input_ssl input_authmode)
@@ -1921,13 +1921,13 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d4dce6d4da36ff3e).
 
-- [`net\tls\mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L28539)
+- [`net\tls\mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L34191)
 
   Установите собственный сертификат и ключ для текущего рукопожатия
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_SSL_ALLOC_FAILED
 
-  **Форма вызова [`mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L28539):**
+  **Форма вызова [`mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L34191):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_own_cert(input_ssl input_own_cert input_pk_key)
@@ -1939,14 +1939,14 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_07c08b398ed5ed70).
 
-- [`net\tls\mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L28235)
+- [`net\tls\mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L33915)
 
   Установите общий ключ (PSK) для текущего рукопожатия.
 
   **Результат:** `0` в случае успеха.
   error code `MBEDTLS_ERR_SSL_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L28235):**
+  **Форма вызова [`mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L33915):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_psk(input_ssl input_psk input_psk_len)
@@ -1958,14 +1958,14 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7c703521245ac206).
 
-- [`net\tls\mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L28375)
+- [`net\tls\mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33997)
 
   Установите непрозрачный общий ключ (PSK) для текущего рукопожатия.
 
   **Результат:** `0` в случае успеха.
   error code `MBEDTLS_ERR_SSL_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L28375):**
+  **Форма вызова [`mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33997):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
@@ -1977,11 +1977,11 @@ TLS защищает уже выбранное транспортное соед
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fd684eab918b6822).
 
-- [`net\tls\mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L28085)
+- [`net\tls\mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33981)
 
   Установите callback для проверки конкретного соединения (optional).
 
-  **Форма вызова [`mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L28085):**
+  **Форма вызова [`mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33981):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_verify(input_ssl input_f_vrfy input_p_vrfy)
@@ -2004,11 +2004,11 @@ Handshake согласует параметры и проверяет сторо
 | `min`, `max`, `allow_legacy`, `renegotiation`, `max_records`, `period` | min/max — границы тайм-аута DTLS в миллисекундах. Флаги управляют повторным согласованием; max_records ограничивает ожидание реакции партнёра. period — порог счётчика записей как 64-битное число в big-endian, не интервал времени. |
 | `dtls_srtp_info` | Выходная структура с согласованным профилем DTLS-SRTP и связанными параметрами. |
 
-- [`net\tls\mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L27631)
+- [`net\tls\mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L33778)
 
   Установите значения timeout повторной передачи для подтверждения связи DTLS. (Только для DTLS, на TLS это не влияет.)
 
-  **Форма вызова [`mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L27631):**
+  **Форма вызова [`mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L33778):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(input_conf input_min input_max)
@@ -2020,11 +2020,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5cce765a69ec5b16).
 
-- [`net\tls\mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L27701)
+- [`net\tls\mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L33158)
 
   Предотвратите или разрешите пересмотр устаревших условий. (По умолчанию: MBEDTLS_SSL_LEGACY_NO_RENEGOTIATION)
 
-  **Форма вызова [`mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L27701):**
+  **Форма вызова [`mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L33158):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(input_conf input_allow_legacy)
@@ -2036,11 +2036,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_557c9f02c85d8a28).
 
-- [`net\tls\mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L27785)
+- [`net\tls\mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L33242)
 
   Включить/отключить поддержку повторного согласования для соединения, инициированного узлом (по умолчанию: MBEDTLS_SSL_RENEGOTIATION_DISABLED)
 
-  **Форма вызова [`mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L27785):**
+  **Форма вызова [`mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L33242):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation(input_conf input_renegotiation)
@@ -2052,11 +2052,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_46fe76af87eaed95).
 
-- [`net\tls\mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L27759)
+- [`net\tls\mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L33216)
 
   Принудительно выполнять запросы на повторное согласование. (По умолчанию: принудительно, max_records = 16)
 
-  **Форма вызова [`mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L27759):**
+  **Форма вызова [`mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L33216):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(input_conf input_max_records)
@@ -2068,11 +2068,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_45c988ea5d84160b).
 
-- [`net\tls\mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L27480)
+- [`net\tls\mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L33077)
 
   Установите порог счетчика record для периодического повторного согласования. (По умолчанию: 2^48 - 1)
 
-  **Форма вызова [`mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L27480):**
+  **Форма вызова [`mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L33077):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(input_conf input_period)
@@ -2084,11 +2084,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4e0fca0091589b19).
 
-- [`net\tls\mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L27112)
+- [`net\tls\mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L32894)
 
   Получите согласованную информацию DTLS-SRTP : профиль защиты и значение MKI.
 
-  **Форма вызова [`mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L27112):**
+  **Форма вызова [`mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L32894):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(input_ssl input_dtls_srtp_info)
@@ -2100,7 +2100,7 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9ccc437a7b7e35df).
 
-- [`net\tls\mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L28918)
+- [`net\tls\mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L34862)
 
   Выполните рукопожатие SSL.
 
@@ -2114,7 +2114,7 @@ Handshake согласует параметры и проверяет сторо
   #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA, если ранние данные, как определено в спецификации RFC 8446 (TLS 1.3 ), были получены как часть рукопожатия. Это зависит от сервера и может произойти только в том случае, если на сервере включена function ранних данных (см. документацию mbedtls_ssl_conf_early_data()). Вы должны вызвать mbedtls_ssl_read_early_data(), чтобы прочитать ранние данные, прежде чем возобновлять рукопожатие.
   Еще один error code SSL — в этом случае необходимо прекратить использование context (см. ниже).
 
-  **Форма вызова [`mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L28918):**
+  **Форма вызова [`mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L34862):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_handshake(input_ssl)
@@ -2126,13 +2126,13 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f26d693f39a2ab5d).
 
-- [`net\tls\mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L28925)
+- [`net\tls\mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L34869)
 
   Выполните один шаг рукопожатия SSL.
 
   **Результат:** См. mbedtls_ssl_handshake().
 
-  **Форма вызова [`mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L28925):**
+  **Форма вызова [`mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L34869):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_handshake_step(input_ssl)
@@ -2144,13 +2144,13 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e9b59fe02771060d).
 
-- [`net\tls\mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L28934)
+- [`net\tls\mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L34878)
 
   После вызова mbedtls_ssl_handshake() для запуска рукопожатия SSL вы можете вызвать эту function, чтобы проверить, завершилось ли рукопожатие для данного context SSL. Эту function также следует использовать для определения момента прекращения вызова mbedtls_handshake_step() для этого context.
 
   **Результат:** `1`, если рукопожатие завершено, `0`, если оно все еще продолжается.
 
-  **Форма вызова [`mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L28934):**
+  **Форма вызова [`mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L34878):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
@@ -2162,13 +2162,13 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5287956b5db49442).
 
-- [`net\tls\mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L28943)
+- [`net\tls\mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L34887)
 
   Инициируйте повторное согласование SSL в работающем соединении. Клиент: выполните повторное согласование прямо сейчас. Сервер: повторное согласование запроса, которое будет выполнено во время следующего вызова mbedtls_ssl_read(), если оно будет выполнено клиентом.
 
   **Результат:** 0 в случае успеха или любое return value mbedtls_ssl_handshake(), за исключением #MBEDTLS_ERR_SSL_CLIENT_RECONNECT, которое не может произойти во время повторного согласования.
 
-  **Форма вызова [`mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L28943):**
+  **Форма вызова [`mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L34887):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_renegotiate(input_ssl)
@@ -2191,11 +2191,11 @@ Handshake согласует параметры и проверяет сторо
 
 `cache`, `ctx` и `session` — освобождаемые кэш сеансов, контекст билетов и сохранённая сессия соответственно.
 
-- [`net\tls\mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L28802)
+- [`net\tls\mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L34757)
 
   Бесплатные ссылочные элементы в context cache и очистка memory.
 
-  **Форма вызова [`mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L28802):**
+  **Форма вызова [`mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L34757):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_free(input_cache)
@@ -2207,11 +2207,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_795ffe3e44f5d086).
 
-- [`net\tls\mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L29003)
+- [`net\tls\mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34958)
 
   Бесплатные ссылочные элементы в сеансе SSL, включая сертификат узла и очистку memory.
 
-  **Форма вызова [`mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L29003):**
+  **Форма вызова [`mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34958):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_free(input_session)
@@ -2223,11 +2223,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_51219455e6be4ce9).
 
-- [`net\tls\mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L29019)
+- [`net\tls\mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34974)
 
   Освободите содержимое context и обнулите его.
 
-  **Форма вызова [`mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L29019):**
+  **Форма вызова [`mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34974):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_free(input_ctx)
@@ -2248,14 +2248,14 @@ Handshake согласует параметры и проверяет сторо
 | `cache`, `data`, `session_id`, `session_id_len` | cache/data выбирает кэш; cache_get ищет запись по session_id длиной session_id_len байтов. Get_timeout возвращает срок хранения кэша в секундах. |
 | `ssl`, `session`, `ticket_creation_time` | Get_session копирует сессию соединения ssl в session; cache_get тоже заполняет session. Остальные запросы читают её; ticket_creation_time получает время создания билета в миллисекундах. |
 
-- [`net\tls\mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L27217)
+- [`net\tls\mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L32879)
 
   Реализация callback для получения cache (thread-safe, если включен MBEDTLS_THREADING_C)
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_SSL_CACHE_ENTRY_NOT_FOUND, если не найдена запись в cache с указанным сеансом ID или любой другой отрицательный error code для других сбоев.
 
-  **Форма вызова [`mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L27217):**
+  **Форма вызова [`mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L32879):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_get(input_data input_session_id input_session_id_len input_session)
@@ -2267,13 +2267,13 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3b801434d69547ce).
 
-- [`net\tls\mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L28793)
+- [`net\tls\mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L34748)
 
   Получить timeout cache
 
   **Результат:** timeout записи в cache в секундах
 
-  **Форма вызова [`mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L28793):**
+  **Форма вызова [`mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L34748):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_get_timeout(input_cache)
@@ -2285,14 +2285,14 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ed315a64c0c37275).
 
-- [`net\tls\mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L27097)
+- [`net\tls\mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L32912)
 
   Экспортируйте сеанс, чтобы возобновить его позже.
 
   **Результат:** `0` в случае успеха. В этом случае `session` можно использовать для возобновления сеанса, передав его в mbedtls_ssl_set_session(), и сериализовать для хранения через mbedtls_ssl_session_save().
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L27097):**
+  **Форма вызова [`mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L32912):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
@@ -2304,13 +2304,13 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_16a88148c20e61af).
 
-- [`net\tls\mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L27026)
+- [`net\tls\mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L34725)
 
   Получите идентификатор набора шифров.
 
   **Результат:** Пресет int для набора шифров.
 
-  **Форма вызова [`mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L27026):**
+  **Форма вызова [`mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L34725):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_get_ciphersuite_id(input_session)
@@ -2322,13 +2322,13 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_621c7744588a72c0).
 
-- [`net\tls\mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L27037)
+- [`net\tls\mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L34736)
 
   Получите размер идентификатора сеанса.
 
   **Результат:** size_t размер buffer идентификатора сеанса.
 
-  **Форма вызова [`mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L27037):**
+  **Форма вызова [`mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L34736):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
@@ -2340,13 +2340,13 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ef1f92a96f78ef03).
 
-- [`net\tls\mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L28725)
+- [`net\tls\mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L34467)
 
   Получите время создания билета сеанса.
 
   **Результат:** 0 в случае успеха, MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если ввод недействителен.
 
-  **Форма вызова [`mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L28725):**
+  **Форма вызова [`mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L34467):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input_ticket_creation_time)
@@ -2367,11 +2367,11 @@ Handshake согласует параметры и проверяет сторо
 | `cache`, `ctx`, `session`, `ssl` | Init подготавливает структуры кэша, билетов или сессии. Session_reset очищает состояние соединения ssl для повторного использования, сохраняя установленные приложением переменные и обработчики. |
 | `conf`, `num_tickets`, `signal_new_session_tickets` | В конфигурации num_tickets задаёт число новых билетов TLS 1.3; signal_new_session_tickets включает уведомление приложения об их получении. |
 
-- [`net\tls\mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L28808)
+- [`net\tls\mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L34763)
 
   Инициализируйте context cache SSL.
 
-  **Форма вызова [`mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L28808):**
+  **Форма вызова [`mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L34763):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_init(input_cache)
@@ -2383,11 +2383,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3774247418e53f58).
 
-- [`net\tls\mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27594)
+- [`net\tls\mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33741)
 
   Количество сообщений NewSessionTicket, которые сервер должен отправить после завершения рукопожатия.
 
-  **Форма вызова [`mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27594):**
+  **Форма вызова [`mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33741):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(input_conf input_num_tickets)
@@ -2399,11 +2399,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_25e68b32fc89861d).
 
-- [`net\tls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27797)
+- [`net\tls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33254)
 
   Включить/отключить обработку сообщений TLS 1.3 NewSessionTicket (только клиент, TLS 1.3 only).
 
-  **Форма вызова [`mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27797):**
+  **Форма вызова [`mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33254):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(input_conf input_signal_new_session_tickets)
@@ -2415,11 +2415,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_97edd31bdd160c62).
 
-- [`net\tls\mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L29009)
+- [`net\tls\mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34964)
 
   Инициализировать structure сеанса SSL
 
-  **Форма вызова [`mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L29009):**
+  **Форма вызова [`mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34964):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_init(input_session)
@@ -2431,13 +2431,13 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f99d2d402dc93103).
 
-- [`net\tls\mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L28951)
+- [`net\tls\mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L34895)
 
   Сбросьте уже инициализированный context SSL для повторного использования, сохранив при этом заданные приложением переменные, pointer function и данные.
 
   **Результат:** 0 в случае успеха, или MBEDTLS_ERR_SSL_ALLOC_FAILED или MBEDTLS_ERR_SSL_HW_ACCEL_FAILED.
 
-  **Форма вызова [`mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L28951):**
+  **Форма вызова [`mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L34895):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
@@ -2449,11 +2449,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_947631777c9cecc2).
 
-- [`net\tls\mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L29025)
+- [`net\tls\mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34980)
 
   Инициализируйте context заявки. (Просто подготовьте его для mbedtls_ssl_ticket_setup() или mbedtls_ssl_ticket_free().)
 
-  **Форма вызова [`mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L29025):**
+  **Форма вызова [`mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34980):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_init(input_ctx)
@@ -2476,14 +2476,14 @@ Handshake согласует параметры и проверяет сторо
 | `session`, `buf`, `len`, `buf_len`, `olen` | Session_load читает len байтов buf в session; save записывает её в buf ёмкостью buf_len и сообщает необходимую/записанную длину через olen. |
 | `ctx`, `name`, `nlength`, `k`, `klength`, `lifetime` | Ticket_rotate меняет ключ контекста ctx: name/nlength — имя ключа, k/klength — его байты. lifetime — срок действия билета в секундах. |
 
-- [`net\tls\mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L27179)
+- [`net\tls\mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L32841)
 
   Удалить запись cache сеанса ID (thread-safe, если MBEDTLS_THREADING_C включен)
 
   **Результат:** `0` об успехе. Это указывает на то, что запись cache для сеанса с предоставленным ID удалена или не существует.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L27179):**
+  **Форма вызова [`mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L32841):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_session_id_len)
@@ -2495,11 +2495,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_162ac2f2b9b4b41d).
 
-- [`net\tls\mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L27907)
+- [`net\tls\mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L33492)
 
   Установите callback cache сеанса (только на стороне сервера). Если этот параметр не установлен, возобновление сеанса не выполняется (за исключением случаев, когда билеты сеанса также включены).
 
-  **Форма вызова [`mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L27907):**
+  **Форма вызова [`mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L33492):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_session_cache(input_conf input_p_cache input_f_get_cache input_f_set_cache)
@@ -2511,11 +2511,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_239c49c960ed4308).
 
-- [`net\tls\mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27835)
+- [`net\tls\mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33292)
 
   Включить/отключить билеты сеанса TLS 1.2  (только клиент, TLS 1.2 only). Включено по умолчанию.
 
-  **Форма вызова [`mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L27835):**
+  **Форма вызова [`mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33292):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_session_tickets(input_conf input_use_tickets)
@@ -2527,11 +2527,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3bcb30552182a80f).
 
-- [`net\tls\mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L27995)
+- [`net\tls\mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L33636)
 
   Настройте callback билета сеанса SSL (только для сервера). (По умолчанию: нет.)
 
-  **Форма вызова [`mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L27995):**
+  **Форма вызова [`mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L33636):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(input_conf input_f_ticket_write input_f_ticket_parse input_p_ticket)
@@ -2543,7 +2543,7 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_90356865043fcfd7).
 
-- [`net\tls\mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L28711)
+- [`net\tls\mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L34453)
 
   Загрузите сериализованные данные сеанса в structure сеанса. На клиенте это можно использовать для загрузки сохраненных сеансов перед их возобновлением с помощью mbedtls_ssl_set_session(). На сервере это можно использовать для альтернативных реализаций cache сеансов или билетов сеансов.
 
@@ -2553,7 +2553,7 @@ Handshake согласует параметры и проверяет сторо
   #MBEDTLS_ERR_SSL_VERSION_MISMATCH, если сериализованные данные были созданы в другой версии или конфигурации Mbed TLS.
   Еще одно отрицательное значение для других типов ошибок (например, неподдерживаемых функций встроенного сертификата).
 
-  **Форма вызова [`mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L28711):**
+  **Форма вызова [`mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L34453):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_load(input_session input_buf input_len)
@@ -2565,7 +2565,7 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_682fff43be86772f).
 
-- [`net\tls\mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L27136)
+- [`net\tls\mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L32936)
 
   Сохраните structure сеанса как сериализованные данные в buffer. На клиенте это можно использовать для сохранения данных сеанса, возможно, в энергонезависимом storage, для последующего возобновления. На сервере это можно использовать для альтернативных реализаций cache сеансов или билетов сеансов.
 
@@ -2573,7 +2573,7 @@ Handshake согласует параметры и проверяет сторо
   #MBEDTLS_ERR_SSL_BUFFER_TOO_SMALL, если `buf` слишком мал.
   #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE, если опция конфигурации MBEDTLS_SSL_SESSION_TICKETS отключена и сеанс является сеансом TLS 1.3 .
 
-  **Форма вызова [`mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L27136):**
+  **Форма вызова [`mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L32936):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_save(input_session input_buf input_buf_len input_olen)
@@ -2585,13 +2585,13 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0645b3c25608b8d4).
 
-- [`net\tls\mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L28750)
+- [`net\tls\mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L34492)
 
   Заменить cryptographic key билета сеанса на новый указанный ключ. Обеспечивает внешнее управление ротацией cryptographic key билетов сеанса, например. для синхронизации между разными машинами. Если эта function не используется или не вызывается до истечения срока действия билета, новый cryptographic key билета сеанса генерируется внутри системы, чтобы избежать неограниченного lifetime cryptographic key билета сеанса.
 
   **Результат:** 0 в случае успеха или конкретный error code MBEDTLS_ERR_XXX.
 
-  **Форма вызова [`mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L28750):**
+  **Форма вызова [`mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L34492):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_rotate(input_ctx input_name input_nlength input_k input_klength input_lifetime)
@@ -2613,14 +2613,14 @@ Handshake согласует параметры и проверяет сторо
 | `cache`, `max`, `timeout` | max ограничивает число записей кэша; timeout задаёт срок хранения в секундах. |
 | `ctx`, `f_rng`, `p_rng`, `cipher`, `lifetime` | Ticket_setup получает генератор случайных байтов и его состояние, алгоритм защиты билетов cipher и срок действия lifetime в секундах. |
 
-- [`net\tls\mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L27197)
+- [`net\tls\mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L32859)
 
   Реализация callback набора cache (thread-safe, если включен MBEDTLS_THREADING_C)
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L27197):**
+  **Форма вызова [`mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L32859):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_set(input_data input_session_id input_session_id_len input_session)
@@ -2632,11 +2632,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_84d2646f16f8e5af).
 
-- [`net\tls\mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L27229)
+- [`net\tls\mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L32948)
 
   Установите максимальное количество записей в cache (по умолчанию: MBEDTLS_SSL_CACHE_DEFAULT_MAX_ENTRIES (50))).
 
-  **Форма вызова [`mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L27229):**
+  **Форма вызова [`mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L32948):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_set_max_entries(input_cache input_max)
@@ -2648,11 +2648,11 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_da91bcd33e2bf95e).
 
-- [`net\tls\mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L27240)
+- [`net\tls\mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32959)
 
   Установите timeout cache (по умолчанию: MBEDTLS_SSL_CACHE_DEFAULT_TIMEOUT (1 day))
 
-  **Форма вызова [`mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L27240):**
+  **Форма вызова [`mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32959):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_set_timeout(input_cache input_timeout)
@@ -2664,7 +2664,7 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dfa84f879f80a18e).
 
-- [`net\tls\mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L28137)
+- [`net\tls\mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L34102)
 
   Загрузите сеанс для возобновления сеанса.
 
@@ -2672,7 +2672,7 @@ Handshake согласует параметры и проверяет сторо
   `MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE`, если сеанс не удалось загрузить, поскольку один сеанс уже загружен. Эта ошибка не является фатальной и не оказывает заметного влияния на context SSL или сеанс, который пытались загрузить.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L28137):**
+  **Форма вызова [`mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L34102):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
@@ -2684,13 +2684,13 @@ Handshake согласует параметры и проверяет сторо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b5c6e7cc0487f26a).
 
-- [`net\tls\mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L28772)
+- [`net\tls\mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L34514)
 
   Подготовьте context для фактического использования
 
   **Результат:** 0 в случае успеха или конкретный error code MBEDTLS_ERR_XXX.
 
-  **Форма вызова [`mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L28772):**
+  **Форма вызова [`mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L34514):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_setup(input_ctx input_f_rng input_p_rng input_cipher input_lifetime)
@@ -2713,13 +2713,13 @@ Read и write обрабатывают прикладные байты чере�
 | `buf`, `len`, `buflen` | Read заполняет buf ёмкостью len, write читает len байтов; успешный результат сообщает фактическое число байтов. Check_record проверяет первую запись DTLS в буфере длиной buflen и изменяет этот буфер. |
 | `level`, `message` | Уровень и код TLS alert, отправляемого партнёру; close_notify посылает уведомление о завершении соединения. |
 
-- [`net\tls\mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L26962)
+- [`net\tls\mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L34612)
 
   Проверьте, есть ли данные, уже прочитанные из базового транспорта, но еще не обработанные.
 
   **Результат:** 0, если ничего не ожидается, 1 в противном случае.
 
-  **Форма вызова [`mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L26962):**
+  **Форма вызова [`mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L34612):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
@@ -2731,7 +2731,7 @@ Read и write обрабатывают прикладные байты чере�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8fa7b1f1b08677fa).
 
-- [`net\tls\mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L27079)
+- [`net\tls\mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L33830)
 
   Проверьте, содержит ли buffer действительную и аутентичную record, которую раньше не видели. (только DTLS).
 
@@ -2742,7 +2742,7 @@ Read и write обрабатывают прикладные байты чере�
   Еще один отрицательный error code при разного рода сбоях.
   В этом случае context SSL становится непригодным для использования, и его необходимо освободить или сбросить перед повторным использованием.
 
-  **Форма вызова [`mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L27079):**
+  **Форма вызова [`mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L33830):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
@@ -2754,13 +2754,13 @@ Read и write обрабатывают прикладные байты чере�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_23c458326d72f4b2).
 
-- [`net\tls\mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L28882)
+- [`net\tls\mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L34826)
 
   Уведомить партнера о закрытии соединения
 
   **Результат:** 0 в случае успеха или конкретный error code SSL.
 
-  **Форма вызова [`mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L28882):**
+  **Форма вызова [`mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L34826):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_close_notify(input_ssl)
@@ -2772,11 +2772,11 @@ Read и write обрабатывают прикладные байты чере�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_52e3d2c9f9f76d64).
 
-- [`net\tls\mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L27677)
+- [`net\tls\mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32993)
 
   Включить или отключить Encrypt-then-MAC (по умолчанию: MBEDTLS_SSL_ETM_ENABLED)
 
-  **Форма вызова [`mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L27677):**
+  **Форма вызова [`mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32993):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(input_conf input_etm)
@@ -2788,11 +2788,11 @@ Read и write обрабатывают прикладные байты чере�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5a501fe645e0815c).
 
-- [`net\tls\mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L27617)
+- [`net\tls\mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L33764)
 
   Установите период timeout для mbedtls_ssl_read() (по умолчанию: без timeout.)
 
-  **Форма вызова [`mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L27617):**
+  **Форма вызова [`mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L33764):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_read_timeout(input_conf input_timeout)
@@ -2804,13 +2804,13 @@ Read и write обрабатывают прикладные байты чере�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b4a957069c7ee4e1).
 
-- [`net\tls\mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L26976)
+- [`net\tls\mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L34626)
 
   Возвращает текущую максимальную payload входящей record в byte.
 
   **Результат:** Текущая максимальная payload для входящей record или отрицательный error code.
 
-  **Форма вызова [`mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L26976):**
+  **Форма вызова [`mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L34626):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(input_ssl)
@@ -2822,13 +2822,13 @@ Read и write обрабатывают прикладные байты чере�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e33f031aa69524f7).
 
-- [`net\tls\mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L26983)
+- [`net\tls\mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L34633)
 
   Возвращает текущую максимальную payload исходящей record в byte.
 
   **Результат:** Текущая максимальная payload для исходящей record или отрицательный error code.
 
-  **Форма вызова [`mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L26983):**
+  **Форма вызова [`mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L34633):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(input_ssl)
@@ -2840,13 +2840,13 @@ Read и write обрабатывают прикладные байты чере�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2fbdc3f591a2ed36).
 
-- [`net\tls\mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L26990)
+- [`net\tls\mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L34640)
 
   Возвращает (максимальное) количество byte, добавленных слоем record: заголовок + шифрование/заголовок MAC (включая заполнение)
 
   **Результат:** Текущее максимальное расширение record в byte
 
-  **Форма вызова [`mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L26990):**
+  **Форма вызова [`mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L34640):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_record_expansion(input_ssl)
@@ -2858,7 +2858,7 @@ Read и write обрабатывают прикладные байты чере�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f9b59591795aeb7c).
 
-- [`net\tls\mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L28329)
+- [`net\tls\mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L34262)
 
   Прочитать не более 'len' byte данных приложения.
 
@@ -2873,7 +2873,7 @@ Read и write обрабатывают прикладные байты чере�
   #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA, если во время согласования соединения получены ранние данные, определённые в RFC 8446 (спецификации TLS 1.3). Этот случай возможен только на сервере и только при включённой поддержке ранних данных (см. документацию mbedtls_ssl_conf_early_data()). Прежде чем продолжить согласование, необходимо прочитать ранние данные вызовом mbedtls_ssl_read_early_data().
   Другой error code SSL означает, что необходимо прекратить использование context (см. ниже).
 
-  **Форма вызова [`mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L28329):**
+  **Форма вызова [`mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L34262):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_read(input_ssl input_buf input_len)
@@ -2885,7 +2885,7 @@ Read и write обрабатывают прикладные байты чере�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b9e14ce70bc29964).
 
-- [`net\tls\mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L28342)
+- [`net\tls\mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L34275)
 
   Прочитайте не более 'len' byte ранних данных.
 
@@ -2895,7 +2895,7 @@ Read и write обрабатывают прикладные байты чере�
   mbedtls_ssl_handshake_step(), mbedtls_ssl_read()  или mbedtls_ssl_write() для `ssl`, который вернулся
   #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA.
 
-  **Форма вызова [`mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L28342):**
+  **Форма вызова [`mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L34275):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_read_early_data(input_ssl input_buf input_len)
@@ -2907,13 +2907,13 @@ Read и write обрабатывают прикладные байты чере�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_89b2578404f024d7).
 
-- [`net\tls\mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L28359)
+- [`net\tls\mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L34361)
 
   Отправить предупреждающее сообщение
 
   **Результат:** 0 в случае успеха или конкретный error code SSL.
 
-  **Форма вызова [`mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L28359):**
+  **Форма вызова [`mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L34361):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_send_alert_message(input_ssl input_level input_message)
@@ -2925,7 +2925,7 @@ Read и write обрабатывают прикладные байты чере�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_23c0f54abfb64c04).
 
-- [`net\tls\mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L28192)
+- [`net\tls\mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L33872)
 
   Попробуйте записать ровно 'len' byte данных приложения
 
@@ -2938,7 +2938,7 @@ Read и write обрабатывают прикладные байты чере�
   #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA, если ранние данные, как определено в спецификации RFC 8446 (TLS 1.3 ), были получены как часть рукопожатия. Это зависит от сервера и может произойти только в том случае, если на сервере включена function ранних данных (см. документацию mbedtls_ssl_conf_early_data()). Вы должны вызвать mbedtls_ssl_read_early_data(), чтобы прочитать ранние данные, прежде чем возобновить рукопожатие.
   Еще один error code SSL — в этом случае необходимо прекратить использование context (см. ниже).
 
-  **Форма вызова [`mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L28192):**
+  **Форма вызова [`mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L33872):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_write(input_ssl input_buf input_len)
@@ -2950,7 +2950,7 @@ Read и write обрабатывают прикладные байты чере�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_da5046946eac0683).
 
-- [`net\tls\mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L28204)
+- [`net\tls\mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L33884)
 
   Попробуйте записать ровно 'len' byte данных приложения во время выполнения рукопожатия (ранние данные).
 
@@ -2961,7 +2961,7 @@ Read и write обрабатывают прикладные байты чере�
 
   #MBEDTLS_ERR_SSL_CANNOT_WRITE_EARLY_DATA возвращается, когда невозможно записать ранние данные для context SSL.
 
-  **Форма вызова [`mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L28204):**
+  **Форма вызова [`mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L33884):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_write_early_data(input_ssl input_buf input_len)

@@ -10,12 +10,12 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67935) | Image loading and processing, fonts, geometry and utility containers. |
-| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1977) | PNG processing and DEFLATE decompression. |
-| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L63513) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
-| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L64743) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
-| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L64831) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L66063) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L77065) | Image loading and processing, fonts, geometry and utility containers. |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2337) | PNG processing and DEFLATE decompression. |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L71783) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
+| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73183) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
+| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73281) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L74883) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Related groups
 
@@ -74,14 +74,14 @@ Pixels:
 | `format` | Pixel representation: channel order, component type and bit depth. Match it to the supplied data. |
 | `pixels` | Pixel storage for a surface backed by an existing buffer; keep it alive while the surface uses it. |
 
-- [`image\CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L66527)
+- [`image\CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L75247)
 
   Allocate a new surface with a specific pixel format.
 
   **Result:** the new SDL_Surface structure that is created or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L66527):**
+  **Call shape [`SDL_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L75247):**
 
   ```lm2
   image\sdl\CreateSurface(input_width input_height input_format)
@@ -93,14 +93,14 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b834c71246af6d5).
 
-- [`image\CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L66637)
+- [`image\CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L75357)
 
   Allocate a new surface with a specific pixel format and existing pixel data.
 
   **Result:** the new SDL_Surface structure that is created or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L66637):**
+  **Call shape [`SDL_CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L75357):**
 
   ```lm2
   image\sdl\CreateSurfaceFrom(input_width input_height input_format input_pixels input_pitch)
@@ -112,11 +112,11 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00e5e79faeab20dc).
 
-- [`image\DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L67494)
+- [`image\DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L76438)
 
   Free a surface.
 
-  **Call shape [`SDL_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L67494):**
+  **Call shape [`SDL_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L76438):**
 
   ```lm2
   image\sdl\DestroySurface(input_surface)
@@ -128,14 +128,14 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e7e433af554a6353).
 
-- [`image\DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L67399)
+- [`image\DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L76343)
 
   Creates a new surface identical to the existing surface.
 
   **Result:** a copy of the surface or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L67399):**
+  **Call shape [`SDL_DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L76343):**
 
   ```lm2
   image\sdl\DuplicateSurface(input_surface)
@@ -161,14 +161,14 @@ Pixels:
 | `angle`, `flip`, `scale`, `scaleMode` | Rotation, flipping, scale and the filtering mode used for resizing. |
 | `top_height`, `bottom_height`, `left_width`, `right_width` | Border sizes for nine-slice scaling; the central region scales separately. |
 
-- [`image\BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L66987)
+- [`image\BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L76012)
 
   Performs a fast blit from the source surface to the destination surface with clipping.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L66987):**
+  **Call shape [`SDL_BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L76012):**
 
   ```lm2
   image\sdl\BlitSurface(input_src input_srcrect input_dst input_dstrect)
@@ -180,14 +180,14 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8b7fa07421a45bb6).
 
-- [`image\BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L66966)
+- [`image\BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L75991)
 
   Perform a scaled blit using the 9-grid algorithm to a destination surface, which may be of a different format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L66966):**
+  **Call shape [`SDL_BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L75991):**
 
   ```lm2
   image\sdl\BlitSurface9Grid(input_src input_srcrect input_left_width input_right_width input_top_height input_bottom_height input_scale input_scaleMode input_dst input_dstrect)
@@ -199,14 +199,14 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ba0da467e7d1e5b0).
 
-- [`image\BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L66999)
+- [`image\BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L76024)
 
   Perform a tiled blit to a destination surface, which may be of a different format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L66999):**
+  **Call shape [`SDL_BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L76024):**
 
   ```lm2
   image\sdl\BlitSurfaceTiled(input_src input_srcrect input_dst input_dstrect)
@@ -218,14 +218,14 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6945a99db09cc76b).
 
-- [`image\BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L67010)
+- [`image\BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L76035)
 
   Perform low-level surface blitting only.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L67010):**
+  **Call shape [`SDL_BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L76035):**
 
   ```lm2
   image\sdl\BlitSurfaceUnchecked(input_src input_srcrect input_dst input_dstrect)
@@ -237,14 +237,14 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_de48f9552a146265).
 
-- [`image\ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L67131)
+- [`image\ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L75608)
 
   Clear a surface with a specific color, with floating point precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L67131):**
+  **Call shape [`SDL_ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L75608):**
 
   ```lm2
   image\sdl\ClearSurface(input_surface input_r input_g input_b input_a)
@@ -256,14 +256,14 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_85c9bef8f650e14b).
 
-- [`image\FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L66727)
+- [`image\FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L75447)
 
   Flip a surface vertically or horizontally.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L66727):**
+  **Call shape [`SDL_FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L75447):**
 
   ```lm2
   image\sdl\FlipSurface(input_surface input_flip)
@@ -275,14 +275,14 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bbdb65bfaabc7fe9).
 
-- [`image\RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L67111)
+- [`image\RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L75588)
 
   Return a copy of a surface rotated clockwise a number of degrees.
 
   **Result:** a rotated copy of the surface or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L67111):**
+  **Call shape [`SDL_RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L75588):**
 
   ```lm2
   image\sdl\RotateSurface(input_surface input_angle)
@@ -294,9 +294,9 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff34f7f20e896699).
 
-- [`image\cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2143)
+- [`image\cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2563)
 
-  **Call shape [`cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2143):**
+  **Call shape [`cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2563):**
 
   ```lm2
   image\cute_png\cp_flip_image_horizontal(input_img)
@@ -308,11 +308,11 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_87b5c4379f0af786).
 
-- [`image\lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L64210)
+- [`image\lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L72242)
 
   return value is error code (0 means no error)
 
-  **Call shape [`lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L64210):**
+  **Call shape [`lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L72242):**
 
   ```lm2
   image\lodepng\lodepng_info_copy(input_dest input_source)
@@ -324,11 +324,11 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_bac932605d2c4710).
 
-- [`image\lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L64289)
+- [`image\lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L72255)
 
   return value is error code (0 means no error)
 
-  **Call shape [`lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L64289):**
+  **Call shape [`lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L72255):**
 
   ```lm2
   image\lodepng\lodepng_state_copy(input_dest input_source)
@@ -340,7 +340,7 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_75c730d77e3b3d6b).
 
-- [`image\olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L64861)
+- [`image\olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L73665)
 
   **Upstream usage excerpt:**
 
@@ -362,7 +362,7 @@ Pixels:
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
-  **Call shape [`olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L64861):**
+  **Call shape [`olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L73665):**
 
   ```lm2
   image\olive\olivec_fill(input_oc input_color)
@@ -374,9 +374,9 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_df883c9ef71b0a37).
 
-- [`image\olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L64958)
+- [`image\olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L73410)
 
-  **Call shape [`olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L64958):**
+  **Call shape [`olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L73410):**
 
   ```lm2
   image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sprite)
@@ -397,14 +397,14 @@ Pixels:
 | --- | --- |
 | `surface` | Surface locked for direct pixel access. Pass the same surface to UnlockSurface when pixel access is complete. |
 
-- [`image\LockSurface`](../../docs/core_catalog/bindings/image.lm2#L67445)
+- [`image\LockSurface`](../../docs/core_catalog/bindings/image.lm2#L76389)
 
   Set up a surface for directly accessing the pixels.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_LockSurface`](../../docs/core_catalog/bindings/image.lm2#L67445):**
+  **Call shape [`SDL_LockSurface`](../../docs/core_catalog/bindings/image.lm2#L76389):**
 
   ```lm2
   image\sdl\LockSurface(input_surface)
@@ -416,11 +416,11 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e1c11198c5ed9fb).
 
-- [`image\UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L67506)
+- [`image\UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L76450)
 
   Release a surface after directly accessing the pixels.
 
-  **Call shape [`SDL_UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L67506):**
+  **Call shape [`SDL_UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L76450):**
 
   ```lm2
   image\sdl\UnlockSurface(input_surface)
@@ -443,14 +443,14 @@ Pixels:
 | `blendMode`, `enabled` | Blending mode and whether the selected surface property is enabled. |
 | `count` | Storage for the number of returned alternative images. |
 
-- [`image\AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L67412)
+- [`image\AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L76356)
 
   Add an alternate version of a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L67412):**
+  **Call shape [`SDL_AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L76356):**
 
   ```lm2
   image\sdl\AddSurfaceAlternateImage(input_surface input_image)
@@ -462,14 +462,14 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da59074a3c2d01ca).
 
-- [`image\GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L67263)
+- [`image\GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L75784)
 
   Get the blend mode used for blit operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L67263):**
+  **Call shape [`SDL_GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L75784):**
 
   ```lm2
   image\sdl\GetSurfaceBlendMode(input_surface input_blendMode)
@@ -481,7 +481,7 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6fe5c0bdc520fbe2).
 
-- [`image\GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L67377)
+- [`image\GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L76097)
 
   Get an array including all versions of a surface.
 
@@ -489,7 +489,7 @@ Pixels:
   failure; call SDL_GetError() for more information. This should be
   freed with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L67377):**
+  **Call shape [`SDL_GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L76097):**
 
   ```lm2
   image\sdl\GetSurfaceImages(input_surface input_count)
@@ -501,14 +501,14 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aeba1cf708f9c7a9).
 
-- [`image\GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L67434)
+- [`image\GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L76378)
 
   Get the properties associated with a surface.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L67434):**
+  **Call shape [`SDL_GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L76378):**
 
   ```lm2
   image\sdl\GetSurfaceProperties(input_surface)
@@ -520,11 +520,11 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3ff48f2a9938158).
 
-- [`image\RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L67500)
+- [`image\RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L76444)
 
   Remove all alternate versions of a surface.
 
-  **Call shape [`SDL_RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L67500):**
+  **Call shape [`SDL_RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L76444):**
 
   ```lm2
   image\sdl\RemoveSurfaceAlternateImages(input_surface)
@@ -536,14 +536,14 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65f2c0a89ffc67df).
 
-- [`image\SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L66699)
+- [`image\SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L75419)
 
   Set the blend mode used for blit operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L66699):**
+  **Call shape [`SDL_SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L75419):**
 
   ```lm2
   image\sdl\SetSurfaceBlendMode(input_surface input_blendMode)
@@ -555,14 +555,14 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_adca27232af044f3).
 
-- [`image\SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L66846)
+- [`image\SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L75740)
 
   Set the RLE acceleration hint for a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L66846):**
+  **Call shape [`SDL_SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L75740):**
 
   ```lm2
   image\sdl\SetSurfaceRLE(input_surface input_enabled)
@@ -574,13 +574,13 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c766df9738e9d84).
 
-- [`image\SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L67452)
+- [`image\SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L76396)
 
   Return whether a surface has alternate versions available.
 
   **Result:** true if alternate versions are available or false otherwise.
 
-  **Call shape [`SDL_SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L67452):**
+  **Call shape [`SDL_SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L76396):**
 
   ```lm2
   image\sdl\SurfaceHasAlternateImages(input_surface)
@@ -592,13 +592,13 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9aba7463a927f3be).
 
-- [`image\SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L67466)
+- [`image\SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L76410)
 
   Returns whether the surface is RLE enabled.
 
   **Result:** true if the surface is RLE enabled, false otherwise.
 
-  **Call shape [`SDL_SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L67466):**
+  **Call shape [`SDL_SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L76410):**
 
   ```lm2
   image\sdl\SurfaceHasRLE(input_surface)
@@ -610,11 +610,11 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_88c9b1946c8b541d).
 
-- [`image\njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L64786)
+- [`image\njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L73224)
 
   njGetImageSize: Returns the size (in bytes) of the image data returned by njGetImage(). If njDecode() failed, the result of njGetImageSize() is undefined.
 
-  **Call shape [`njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L64786):**
+  **Call shape [`njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L73224):**
 
   ```lm2
   image\nanojpeg\njGetImageSize()
@@ -640,7 +640,7 @@ Pixels:
 | `stride` | Olivec row stride measured in pixels. |
 | `sprite` | Source sprite canvas for blending. |
 
-- [`image\olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L65268)
+- [`image\olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L73736)
 
   **Upstream usage excerpt:**
 
@@ -662,7 +662,7 @@ Pixels:
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
-  **Call shape [`olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L65268):**
+  **Call shape [`olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L73736):**
 
   ```lm2
   image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
@@ -674,9 +674,9 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_4d08bfbc3e4edc02).
 
-- [`image\olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L64948)
+- [`image\olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L73400)
 
-  **Call shape [`olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L64948):**
+  **Call shape [`olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L73400):**
 
   ```lm2
   image\olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_sprite)
@@ -688,7 +688,7 @@ Pixels:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_53acd31effbfe88a).
 
-- [`image\olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L64910)
+- [`image\olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L73362)
 
   **Upstream usage excerpt:**
 
@@ -710,7 +710,7 @@ Pixels:
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L64910):**
+  **Call shape [`olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L73362):**
 
   ```lm2
   image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
@@ -733,14 +733,14 @@ Pixels:
 | `srcrect`, `dstrect` | Coordinates and rectangles for the affected region. Source and destination regions use their respective image coordinates. |
 | `scaleMode` | Resize filter used when mapping the source rectangle to the destination. |
 
-- [`image\StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L67075)
+- [`image\StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L76082)
 
   Perform a stretched pixel copy from one surface to another.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L67075):**
+  **Call shape [`SDL_StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L76082):**
 
   ```lm2
   image\sdl\StretchSurface(input_src input_srcrect input_dst input_dstrect input_scaleMode)
@@ -774,14 +774,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 | `color` | A color or its components. Separate channels and packed colors use the representation specified by the method signature. |
 | `X1`, `Y1`, `X2`, `Y2` | Line endpoints; rectangle clipping updates these coordinates. |
 
-- [`image\FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L66908)
+- [`image\FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L75915)
 
   Perform a fast fill of a rectangle with a specific color.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L66908):**
+  **Call shape [`SDL_FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L75915):**
 
   ```lm2
   image\sdl\FillSurfaceRect(input_dst input_rect input_color)
@@ -793,14 +793,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5529e806cd22aa69).
 
-- [`image\FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L67028)
+- [`image\FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L75958)
 
   Perform a fast fill of a set of rectangles with a specific color.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L67028):**
+  **Call shape [`SDL_FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L75958):**
 
   ```lm2
   image\sdl\FillSurfaceRects(input_dst input_rects input_count input_color)
@@ -812,13 +812,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7910f2e5528358cf).
 
-- [`image\GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L66489)
+- [`image\GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L76321)
 
   Calculate the intersection of a rectangle and line segment.
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape [`SDL_GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L66489):**
+  **Call shape [`SDL_GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L76321):**
 
   ```lm2
   image\sdl\GetRectAndLineIntersection(input_rect input_X1 input_Y1 input_X2 input_Y2)
@@ -830,13 +830,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_277bf1ec1ccd3669).
 
-- [`image\GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66358)
+- [`image\GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76190)
 
   Calculate the intersection of a rectangle and line segment with float precision.
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape [`SDL_GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66358):**
+  **Call shape [`SDL_GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76190):**
 
   ```lm2
   image\sdl\GetRectAndLineIntersectionFloat(input_rect input_X1 input_Y1 input_X2 input_Y2)
@@ -848,14 +848,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_384d1eda67b1f478).
 
-- [`image\GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L66432)
+- [`image\GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L76250)
 
   Calculate a minimal rectangle enclosing a set of points.
 
   **Result:** true if any points were enclosed or false if all the points were
   outside of the clipping rectangle.
 
-  **Call shape [`SDL_GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L66432):**
+  **Call shape [`SDL_GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L76250):**
 
   ```lm2
   image\sdl\GetRectEnclosingPoints(input_points input_count input_clip input_result)
@@ -867,14 +867,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6360442198ab2ea4).
 
-- [`image\GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L66297)
+- [`image\GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L76115)
 
   Calculate a minimal rectangle enclosing a set of points with float precision.
 
   **Result:** true if any points were enclosed or false if all the points were
   outside of the clipping rectangle.
 
-  **Call shape [`SDL_GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L66297):**
+  **Call shape [`SDL_GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L76115):**
 
   ```lm2
   image\sdl\GetRectEnclosingPointsFloat(input_points input_count input_clip input_result)
@@ -886,13 +886,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b496aa033b88de04).
 
-- [`image\GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L66448)
+- [`image\GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L76292)
 
   Calculate the intersection of two rectangles.
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape [`SDL_GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L66448):**
+  **Call shape [`SDL_GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L76292):**
 
   ```lm2
   image\sdl\GetRectIntersection(input_A input_B input_result)
@@ -904,13 +904,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_82ef3dccbbe72076).
 
-- [`image\GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66313)
+- [`image\GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76161)
 
   Calculate the intersection of two rectangles with float precision.
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape [`SDL_GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66313):**
+  **Call shape [`SDL_GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76161):**
 
   ```lm2
   image\sdl\GetRectIntersectionFloat(input_A input_B input_result)
@@ -922,14 +922,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4aa595084225e8f0).
 
-- [`image\GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L66457)
+- [`image\GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L76301)
 
   Calculate the union of two rectangles.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L66457):**
+  **Call shape [`SDL_GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L76301):**
 
   ```lm2
   image\sdl\GetRectUnion(input_A input_B input_result)
@@ -941,14 +941,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b8a445521ecacdcc).
 
-- [`image\GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L66322)
+- [`image\GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L76170)
 
   Calculate the union of two rectangles with float precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L66322):**
+  **Call shape [`SDL_GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L76170):**
 
   ```lm2
   image\sdl\GetRectUnionFloat(input_A input_B input_result)
@@ -960,14 +960,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca570da01f65227f).
 
-- [`image\GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L67316)
+- [`image\GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75837)
 
   Get the clipping rectangle for a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L67316):**
+  **Call shape [`SDL_GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75837):**
 
   ```lm2
   image\sdl\GetSurfaceClipRect(input_surface input_rect)
@@ -979,13 +979,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af34d5eb8e98567b).
 
-- [`image\HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L66138)
+- [`image\HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L76502)
 
   Determine whether two rectangles intersect.
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape [`SDL_HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L66138):**
+  **Call shape [`SDL_HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L76502):**
 
   ```lm2
   image\sdl\HasRectIntersection(input_A input_B)
@@ -997,13 +997,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5c29ab4ea1ee0b0).
 
-- [`image\HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66100)
+- [`image\HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76464)
 
   Determine whether two rectangles intersect with float precision.
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape [`SDL_HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66100):**
+  **Call shape [`SDL_HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76464):**
 
   ```lm2
   image\sdl\HasRectIntersectionFloat(input_A input_B)
@@ -1015,13 +1015,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5dc8582802856e52).
 
-- [`image\PointInRect`](../../docs/core_catalog/bindings/image.lm2#L66414)
+- [`image\PointInRect`](../../docs/core_catalog/bindings/image.lm2#L76264)
 
   Determine whether a point resides inside a rectangle.
 
   **Result:** true if `p` is contained by `r`, false otherwise.
 
-  **Call shape [`SDL_PointInRect`](../../docs/core_catalog/bindings/image.lm2#L66414):**
+  **Call shape [`SDL_PointInRect`](../../docs/core_catalog/bindings/image.lm2#L76264):**
 
   ```lm2
   image\sdl\PointInRect(input_p input_r)
@@ -1033,13 +1033,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_20e87a0d37832af6).
 
-- [`image\PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L66279)
+- [`image\PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L76129)
 
   Determine whether a point resides inside a floating point rectangle.
 
   **Result:** true if `p` is contained by `r`, false otherwise.
 
-  **Call shape [`SDL_PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L66279):**
+  **Call shape [`SDL_PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L76129):**
 
   ```lm2
   image\sdl\PointInRectFloat(input_p input_r)
@@ -1051,13 +1051,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b54baadcfa4eb88e).
 
-- [`image\RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L66162)
+- [`image\RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L76526)
 
   Determine whether a rectangle has no area.
 
   **Result:** true if the rectangle is "empty", false otherwise.
 
-  **Call shape [`SDL_RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L66162):**
+  **Call shape [`SDL_RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L76526):**
 
   ```lm2
   image\sdl\RectEmpty(input_r)
@@ -1069,13 +1069,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5158685a8abf0c25).
 
-- [`image\RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L66124)
+- [`image\RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L76488)
 
   Determine whether a floating point rectangle takes no space.
 
   **Result:** true if the rectangle is "empty", false otherwise.
 
-  **Call shape [`SDL_RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L66124):**
+  **Call shape [`SDL_RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L76488):**
 
   ```lm2
   image\sdl\RectEmptyFloat(input_r)
@@ -1087,11 +1087,11 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e4b182a7cf6a03c).
 
-- [`image\RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L66469)
+- [`image\RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L76276)
 
   Convert an SDL_Rect to SDL_FRect
 
-  **Call shape [`SDL_RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L66469):**
+  **Call shape [`SDL_RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L76276):**
 
   ```lm2
   image\sdl\RectToFRect(input_rect input_frect)
@@ -1103,13 +1103,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6bfb0453c131512e).
 
-- [`image\RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L66151)
+- [`image\RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L76515)
 
   Determine whether two rectangles are equal.
 
   **Result:** true if the rectangles are equal, false otherwise.
 
-  **Call shape [`SDL_RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L66151):**
+  **Call shape [`SDL_RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L76515):**
 
   ```lm2
   image\sdl\RectsEqual(input_a input_b)
@@ -1121,13 +1121,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8cb12d90c5337b7).
 
-- [`image\RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L66338)
+- [`image\RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L76145)
 
   Determine whether two floating point rectangles are equal, within some given epsilon.
 
   **Result:** true if the rectangles are equal, false otherwise.
 
-  **Call shape [`SDL_RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L66338):**
+  **Call shape [`SDL_RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L76145):**
 
   ```lm2
   image\sdl\RectsEqualEpsilon(input_a input_b input_epsilon)
@@ -1139,13 +1139,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1495063b837d3d73).
 
-- [`image\RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L66113)
+- [`image\RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L76477)
 
   Determine whether two floating point rectangles are equal, within a default epsilon.
 
   **Result:** true if the rectangles are equal, false otherwise.
 
-  **Call shape [`SDL_RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L66113):**
+  **Call shape [`SDL_RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L76477):**
 
   ```lm2
   image\sdl\RectsEqualFloat(input_a input_b)
@@ -1157,14 +1157,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e9ddef1d318fb82d).
 
-- [`image\SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L66891)
+- [`image\SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75898)
 
   Set the clipping rectangle for a surface.
 
   **Result:** true if the rectangle intersects the surface, otherwise false and
   blits will be completely clipped.
 
-  **Call shape [`SDL_SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L66891):**
+  **Call shape [`SDL_SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75898):**
 
   ```lm2
   image\sdl\SetSurfaceClipRect(input_surface input_rect)
@@ -1176,11 +1176,11 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52532f219bda340f).
 
-- [`image\olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L65240)
+- [`image\olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L73720)
 
   The point of this function is to produce two ranges x1..x2 and y1..y2 that are guaranteed to be safe to iterate over the canvas of size pixels_width by pixels_height without any boundary checks.
 
-  **Call shape [`olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L65240):**
+  **Call shape [`olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L73720):**
 
   ```lm2
   image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
@@ -1192,9 +1192,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_40b10d4f82dc2b17).
 
-- [`image\olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L65024)
+- [`image\olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L73637)
 
-  **Call shape [`olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L65024):**
+  **Call shape [`olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L73637):**
 
   ```lm2
   image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
@@ -1206,11 +1206,11 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_259a65bacebe7e97).
 
-- [`image\stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L69675)
+- [`image\stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L78948)
 
   Mostly for internal use, but this is the maximum supported coordinate value.
 
-  **Call shape [`stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L69675):**
+  **Call shape [`stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L78948):**
 
   ```lm2
   image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
@@ -1238,7 +1238,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 | `sprite`, `texture` | Source sprite or texture pixels. |
 | `tx1`, `ty1`, `tx2`, `ty2`, `tx3`, `ty3`, `z1`, `z2`, `z3` | Texture coordinates and vertex depths for a textured triangle. |
 
-- [`image\olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L64892)
+- [`image\olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L73654)
 
   **Upstream usage excerpt:**
 
@@ -1260,7 +1260,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
-  **Call shape [`olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L64892):**
+  **Call shape [`olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L73654):**
 
   ```lm2
   image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
@@ -1272,9 +1272,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_34da2eadac15f32b).
 
-- [`image\olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L64987)
+- [`image\olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L73600)
 
-  **Call shape [`olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L64987):**
+  **Call shape [`olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L73600):**
 
   ```lm2
   image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_color)
@@ -1286,11 +1286,11 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_5066820c9d23df8b).
 
-- [`image\olivec_line`](../../docs/core_catalog/bindings/image.lm2#L65006)
+- [`image\olivec_line`](../../docs/core_catalog/bindings/image.lm2#L73619)
 
   TODO: lines with different thiccness
 
-  **Call shape [`olivec_line`](../../docs/core_catalog/bindings/image.lm2#L65006):**
+  **Call shape [`olivec_line`](../../docs/core_catalog/bindings/image.lm2#L73619):**
 
   ```lm2
   image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
@@ -1302,9 +1302,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_f122704adca9e1c9).
 
-- [`image\olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L65300)
+- [`image\olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L73780)
 
-  **Call shape [`olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L65300):**
+  **Call shape [`olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L73780):**
 
   ```lm2
   image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_lx input_hx input_ly input_hy)
@@ -1316,11 +1316,11 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_c48b262c45308fc4).
 
-- [`image\olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64929)
+- [`image\olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73381)
 
   TODO: olivec_pixel_bilinear does not check for out-of-bounds But maybe it shouldn't. Maybe it's a responsibility of the caller of the function.
 
-  **Call shape [`olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64929):**
+  **Call shape [`olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73381):**
 
   ```lm2
   image\olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h)
@@ -1332,9 +1332,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_4722bec7f1f36495).
 
-- [`image\olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64968)
+- [`image\olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73420)
 
-  **Call shape [`olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64968):**
+  **Call shape [`olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73420):**
 
   ```lm2
   image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h input_sprite)
@@ -1346,11 +1346,11 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_d78e2fb7afe62b67).
 
-- [`image\olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L65048)
+- [`image\olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L73533)
 
   TODO: AA for triangle
 
-  **Call shape [`olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L65048):**
+  **Call shape [`olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L73533):**
 
   ```lm2
   image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_color)
@@ -1362,7 +1362,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_ef98a55772782ac9).
 
-- [`image\olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L65075)
+- [`image\olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L73560)
 
   **Upstream usage excerpt:**
 
@@ -1384,7 +1384,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
-  **Call shape [`olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L65075):**
+  **Call shape [`olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L73560):**
 
   ```lm2
   image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_c1 input_c2 input_c3)
@@ -1396,9 +1396,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_67b1a70f34528390).
 
-- [`image\olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L65143)
+- [`image\olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L73488)
 
-  **Call shape [`olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L65143):**
+  **Call shape [`olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L73488):**
 
   ```lm2
   image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
@@ -1410,9 +1410,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_a3daab9f275e26b5).
 
-- [`image\olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L65164)
+- [`image\olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73509)
 
-  **Call shape [`olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L65164):**
+  **Call shape [`olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73509):**
 
   ```lm2
   image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
@@ -1424,7 +1424,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_1cf1fd9093b0bd61).
 
-- [`image\olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L65102)
+- [`image\olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L73447)
 
   **Upstream usage excerpt:**
 
@@ -1446,7 +1446,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
-  **Call shape [`olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L65102):**
+  **Call shape [`olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L73447):**
 
   ```lm2
   image\olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_z1 input_z2 input_z3)
@@ -1468,9 +1468,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 | `oc`, `x`, `y` | Canvas and tested point for olivec_in_bounds. |
 | `mm`, `bounds` | Voxel mesh builder and the output `bounds[2][3]` bounds array. |
 
-- [`image\olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L64875)
+- [`image\olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L73344)
 
-  **Call shape [`olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L64875):**
+  **Call shape [`olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L73344):**
 
   ```lm2
   image\olive\olivec_in_bounds(input_oc input_x input_y)
@@ -1482,11 +1482,11 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_72a92ba9e6bc5650).
 
-- [`image\stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L69979)
+- [`image\stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L79252)
 
   Sets the global coordinates for this chunk, such that (0,0,0) relative coordinates will be at (x,y,z) in global coordinates.
 
-  **Call shape [`stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L69979):**
+  **Call shape [`stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L79252):**
 
   ```lm2
   image\stb\stbvox_get_bounds(input_mm input_bounds)
@@ -1508,10 +1508,10 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.Olivec_Canvas: oc
+        image\olive\Olivec_Canvas: oc
         int: x
         int: y
-        return: c.bool
+        return: native_bool
         run:
             return: image\olivec_in_bounds(oc x y)
 ```
@@ -1526,7 +1526,7 @@ Native inputs of this example:
 
 The check expects the native result: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/graphics_olive.help.lm2#L55) · [LMX test](../../docs/core_catalog/bindings/graphics_olive.help.lm2#L70)
+[LMX example](../../docs/core_catalog/bindings/graphics_olive.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/graphics_olive.help.lm2#L71)
 
 Test execution status: `NOT_RUN`.
 
@@ -1541,9 +1541,9 @@ Test execution status: `NOT_RUN`.
 | `width`, `height` | Width and height in pixels. A conversion specifies its input and output dimensions separately. |
 | `allow_out_of_mem`, `heuristic` | Whether node exhaustion is allowed and which placement heuristic to use. |
 
-- [`image\stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L69660)
+- [`image\stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L78933)
 
-  **Call shape [`stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L69660):**
+  **Call shape [`stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L78933):**
 
   ```lm2
   image\stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
@@ -1555,11 +1555,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8ef482fd5e940770).
 
-- [`image\stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L69631)
+- [`image\stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L78904)
 
   Initialize a rectangle packer to: pack a rectangle that is 'width' by 'height' in dimensions using temporary storage provided by the array 'nodes', which is 'num_nodes' long
 
-  **Call shape [`stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L69631):**
+  **Call shape [`stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L78904):**
 
   ```lm2
   image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
@@ -1571,11 +1571,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cc91fb9034ef88a5).
 
-- [`image\stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L69643)
+- [`image\stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L78916)
 
   Optionally call this function after init but before doing any packing to change the handling of the out-of-temp-memory scenario, described above. If you call init again, this will be reset to the default (false).
 
-  **Call shape [`stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L69643):**
+  **Call shape [`stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L78916):**
 
   ```lm2
   image\stb\stbrp_setup_heuristic(input_context input_heuristic)
@@ -1597,11 +1597,11 @@ Test execution status: `NOT_RUN`.
 | `x1`, `y1`, `x2`, `y2`, `x3`, `y3`, `xp`, `yp` | Triangle vertices and the tested point. |
 | `u1`, `u2`, `det` | Output barycentric numerators and determinant. Divide by det to obtain normalized coordinates. |
 
-- [`image\olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L65216)
+- [`image\olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L73696)
 
   NOTE: we imply u3 = det - u1 - u2
 
-  **Call shape [`olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L65216):**
+  **Call shape [`olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L73696):**
 
   ```lm2
   image\olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_xp input_yp input_u1 input_u2 input_det)
@@ -1634,11 +1634,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 | `subx`, `suby`, `subw`, `subh`, `s0`, `t0`, `s1`, `t1` | Input subregion, destination region or transformation scale. |
 | `input_cb`, `output_cb`, `user_data`, `try_splits`, `non_pma_alpha_speed_over_quality` | I/O callbacks and user data, work partitioning and alpha-processing options. A split index refers to the prepared partition. |
 
-- [`image\stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L70328)
+- [`image\stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L79578)
 
   ===============================================================
 
-  **Call shape [`stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L70328):**
+  **Call shape [`stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L79578):**
 
   ```lm2
   image\stb\stbir_build_samplers(input_resize)
@@ -1650,11 +1650,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_3af6b0963c29cc16).
 
-- [`image\stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L69171)
+- [`image\stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L78037)
 
   =============================================================== Use these functions for multithreading. 1) You call stbir_build_samplers_with_splits first on the main thread 2) Then stbir_resize_extended_split on each thread 3) stbir_free_samplers when done on the main thread --------------------------------
 
-  **Call shape [`stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L69171):**
+  **Call shape [`stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L78037):**
 
   ```lm2
   image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
@@ -1666,11 +1666,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0153428a8ff2c4e0).
 
-- [`image\stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L70342)
+- [`image\stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L79592)
 
   You MUST call this, if you call stbir_build_samplers or stbir_build_samplers_with_splits
 
-  **Call shape [`stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L70342):**
+  **Call shape [`stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L79592):**
 
   ```lm2
   image\stb\stbir_free_samplers(input_resize)
@@ -1682,11 +1682,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4aef9a118ed58a70).
 
-- [`image\stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L69072)
+- [`image\stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L77994)
 
   extended complexity api
 
-  **Call shape [`stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L69072):**
+  **Call shape [`stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L77994):**
 
   ```lm2
   image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
@@ -1698,9 +1698,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1fe61da615a9aed5).
 
-- [`image\stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L69042)
+- [`image\stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L78011)
 
-  **Call shape [`stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L69042):**
+  **Call shape [`stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L78011):**
 
   ```lm2
   image\stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
@@ -1712,9 +1712,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_08200c0bdf2b84ca).
 
-- [`image\stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L69085)
+- [`image\stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L78159)
 
-  **Call shape [`stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L69085):**
+  **Call shape [`stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L78159):**
 
   ```lm2
   image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
@@ -1726,9 +1726,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a51dff097f65b289).
 
-- [`image\stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L69099)
+- [`image\stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L78173)
 
-  **Call shape [`stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L69099):**
+  **Call shape [`stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L78173):**
 
   ```lm2
   image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
@@ -1740,11 +1740,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a507970306830b55).
 
-- [`image\stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69267)
+- [`image\stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78133)
 
   Old version of the filter callbacks (for backwards compatibility) - please use stbir_set_filter_callbacks_new for new code.
 
-  **Call shape [`stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69267):**
+  **Call shape [`stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78133):**
 
   ```lm2
   image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
@@ -1756,9 +1756,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_807d4f994d675e39).
 
-- [`image\stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L69247)
+- [`image\stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L78113)
 
-  **Call shape [`stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L69247):**
+  **Call shape [`stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L78113):**
 
   ```lm2
   image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
@@ -1770,9 +1770,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_dcf819341bbba78a).
 
-- [`image\stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L69113)
+- [`image\stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L78187)
 
-  **Call shape [`stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L69113):**
+  **Call shape [`stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L78187):**
 
   ```lm2
   image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
@@ -1784,9 +1784,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_d5f73500c85f6c54).
 
-- [`image\stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L69145)
+- [`image\stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L78219)
 
-  **Call shape [`stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L69145):**
+  **Call shape [`stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L78219):**
 
   ```lm2
   image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
@@ -1798,9 +1798,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a8fd8a9c6520e220).
 
-- [`image\stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L69157)
+- [`image\stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L78023)
 
-  **Call shape [`stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L69157):**
+  **Call shape [`stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L78023):**
 
   ```lm2
   image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
@@ -1812,9 +1812,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_763d5770bb2dd361).
 
-- [`image\stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69205)
+- [`image\stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L78071)
 
-  **Call shape [`stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69205):**
+  **Call shape [`stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L78071):**
 
   ```lm2
   image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
@@ -1826,9 +1826,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4aeb4be2ab780d7c).
 
-- [`image\stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69280)
+- [`image\stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78146)
 
-  **Call shape [`stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69280):**
+  **Call shape [`stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78146):**
 
   ```lm2
   image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
@@ -1840,9 +1840,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9be0ea0f30ac903e).
 
-- [`image\stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L69127)
+- [`image\stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L78201)
 
-  **Call shape [`stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L69127):**
+  **Call shape [`stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L78201):**
 
   ```lm2
   image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
@@ -1854,9 +1854,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f73351b628826de0).
 
-- [`image\stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69214)
+- [`image\stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L78080)
 
-  **Call shape [`stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69214):**
+  **Call shape [`stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L78080):**
 
   ```lm2
   image\stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
@@ -1868,9 +1868,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_99465efdbabc57e8).
 
-- [`image\stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L69225)
+- [`image\stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L78091)
 
-  **Call shape [`stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L69225):**
+  **Call shape [`stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L78091):**
 
   ```lm2
   image\stb\stbir_set_user_data(input_resize input_user_data)
@@ -1898,14 +1898,14 @@ Resizing produces an image with different dimensions. The filter determines how 
 | `src`, `srcrect`, `dst`, `dstrect`, `surface`, `scale` | Input subregion, destination region or transformation scale. |
 | `split_count`, `split_num`, `split_start`, `out_info` | I/O callbacks and user data, work partitioning and alpha-processing options. A split index refers to the prepared partition. |
 
-- [`image\BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L67050)
+- [`image\BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L76057)
 
   Perform a scaled blit to a destination surface, which may be of a different format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L67050):**
+  **Call shape [`SDL_BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L76057):**
 
   ```lm2
   image\sdl\BlitSurfaceScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
@@ -1917,14 +1917,14 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9ba7c50ea4da61fb).
 
-- [`image\BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L66933)
+- [`image\BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L75940)
 
   Perform a scaled and tiled blit to a destination surface, which may be of a different format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L66933):**
+  **Call shape [`SDL_BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L75940):**
 
   ```lm2
   image\sdl\BlitSurfaceTiledWithScale(input_src input_srcrect input_scale input_scaleMode input_dst input_dstrect)
@@ -1936,14 +1936,14 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_be0742510a002cdc).
 
-- [`image\BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L67062)
+- [`image\BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L76069)
 
   Perform low-level surface scaled blitting only.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L67062):**
+  **Call shape [`SDL_BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L76069):**
 
   ```lm2
   image\sdl\BlitSurfaceUncheckedScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
@@ -1955,14 +1955,14 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56598812b15c060a).
 
-- [`image\ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L67149)
+- [`image\ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L75626)
 
   Creates a new surface identical to the existing surface, scaled to the desired size.
 
   **Result:** a copy of the surface or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L67149):**
+  **Call shape [`SDL_ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L75626):**
 
   ```lm2
   image\sdl\ScaleSurface(input_surface input_width input_height input_scaleMode)
@@ -1974,9 +1974,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db260b444aefaaa8).
 
-- [`image\stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L67979)
+- [`image\stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L77229)
 
-  **Call shape [`stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L67979):**
+  **Call shape [`stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L77229):**
 
   ```lm2
   image\stb\stbi_hdr_to_ldr_scale(input_scale)
@@ -1988,9 +1988,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0017123b4dd58aa7).
 
-- [`image\stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L67984)
+- [`image\stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L77234)
 
-  **Call shape [`stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L67984):**
+  **Call shape [`stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L77234):**
 
   ```lm2
   image\stb\stbi_ldr_to_hdr_scale(input_scale)
@@ -2002,11 +2002,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_73d10a9ddf44a605).
 
-- [`image\stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L68584)
+- [`image\stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L77817)
 
   medium api
 
-  **Call shape [`stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L68584):**
+  **Call shape [`stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L77817):**
 
   ```lm2
   image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
@@ -2018,11 +2018,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_b014bfb1105a2983).
 
-- [`image\stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69002)
+- [`image\stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77941)
 
   use after calling stbir_resize_extended (or stbir_build_samplers or stbir_build_samplers_with_splits)
 
-  **Call shape [`stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69002):**
+  **Call shape [`stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77941):**
 
   ```lm2
   image\stb\stbir_resize_build_profile_info(input_out_info input_resize)
@@ -2034,9 +2034,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1188ed2139a37eec).
 
-- [`image\stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L70333)
+- [`image\stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L79583)
 
-  **Call shape [`stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L70333):**
+  **Call shape [`stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L79583):**
 
   ```lm2
   image\stb\stbir_resize_extended(input_resize)
@@ -2048,11 +2048,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e256e4651278c9a2).
 
-- [`image\stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69009)
+- [`image\stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77948)
 
   use after calling stbir_resize_extended
 
-  **Call shape [`stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69009):**
+  **Call shape [`stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77948):**
 
   ```lm2
   image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
@@ -2064,11 +2064,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_815bd6999038b718).
 
-- [`image\stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L69187)
+- [`image\stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L78053)
 
   This function does a split of the resizing (you call this fuction for each split, on multiple threads). A split is a piece of the output resize pixel space.
 
-  **Call shape [`stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L69187):**
+  **Call shape [`stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L78053):**
 
   ```lm2
   image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
@@ -2080,9 +2080,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_03897341e6f0702f).
 
-- [`image\stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L68494)
+- [`image\stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L77744)
 
-  **Call shape [`stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L68494):**
+  **Call shape [`stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L77744):**
 
   ```lm2
   image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
@@ -2094,11 +2094,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ff6fed144300de9e).
 
-- [`image\stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69025)
+- [`image\stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77964)
 
   use after calling stbir_resize_extended_split
 
-  **Call shape [`stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69025):**
+  **Call shape [`stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77964):**
 
   ```lm2
   image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
@@ -2110,9 +2110,9 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8fb79974020cb91d).
 
-- [`image\stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L68537)
+- [`image\stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L77770)
 
-  **Call shape [`stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L68537):**
+  **Call shape [`stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L77770):**
 
   ```lm2
   image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
@@ -2124,11 +2124,11 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1819c98f201f7a77).
 
-- [`image\stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L68551)
+- [`image\stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L77784)
 
   =============================================================== Simple-complexity API
 
-  **Call shape [`stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L68551):**
+  **Call shape [`stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L77784):**
 
   ```lm2
   image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)

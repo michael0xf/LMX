@@ -10,8 +10,8 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63551) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72608) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L70192) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L79789) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
 
 <a id="purpose-variables"></a>
 ## Variable definitions
@@ -28,13 +28,13 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 | `dimidsp`, `ndims`, `ndimsp`, `dimids` | A dimension and its length; a variable receives ndims entries in dimids. Include_parents includes parent-group dimensions in a query. |
 | `varidp`, `dimidsp`, `xtypep`, `ndimsp`, `nattsp`, `nvars`, `varids` | Variable lookup/description outputs: ID, datatype, dimensions and attribute count; varids/nvars returns the variable list. |
 
-- [`document\netcdf\NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70835)
+- [`document\netcdf\NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L77864)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70835):**
+  **Call shape [`NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L77864):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_varids(input_arg1 input_arg2 input_arg3)
@@ -46,13 +46,13 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_869a5ee4046bb2bc).
 
-- [`document\netcdf\NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L64748)
+- [`document\netcdf\NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L71409)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L64748):**
+  **Call shape [`NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L71409):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
@@ -64,13 +64,13 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a9ce9e32baddc26f).
 
-- [`document\netcdf\NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66514)
+- [`document\netcdf\NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71733)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66514):**
+  **Call shape [`NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71733):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
@@ -82,11 +82,11 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7eb0ebe92b787783).
 
-- [`document\netcdf\cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L86272)
+- [`document\netcdf\cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L95931)
 
   Returns the metadata of a variable, specified by its ID, 'varid'. The returned metadata includes the variable's name, external netCDF data type, number of dimensions, and a pointer to an arrays storing all the dimension IDs. Note users should not alter the contents pointed by arguments 'name' and 'dimids'.
 
-  **Call shape [`cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L86272):**
+  **Call shape [`cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L95931):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_inq_var(input_hid input_varid input_name input_xtype input_ndims input_dimids)
@@ -98,7 +98,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_470e3e63720d5a08).
 
-- [`document\netcdf\nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L64770)
+- [`document\netcdf\nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L71431)
 
   Begin _var
 
@@ -144,7 +144,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L64770):**
+  **Call shape [`nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L71431):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
@@ -156,7 +156,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d37cf70c99e74823).
 
-- [`document\netcdf\nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L69950)
+- [`document\netcdf\nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L76005)
 
   nc_inq_var_example_id_query_2 Example (find ID of a variable)
 
@@ -189,7 +189,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L69950):**
+  **Call shape [`nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L76005):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
@@ -201,7 +201,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a3cc35a377878e4b).
 
-- [`document\netcdf\nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L64987)
+- [`document\netcdf\nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L71584)
 
   nc_inq_varid_example_id_query Example (find ID of a variable)
 
@@ -225,7 +225,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L64987):**
+  **Call shape [`nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L71584):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
@@ -237,14 +237,14 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f5aee3a7923cf9c6).
 
-- [`document\netcdf\nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70918)
+- [`document\netcdf\nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L77947)
 
   Get a list of ids for all the variables in a group.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape [`nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70918):**
+  **Call shape [`nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L77947):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_varids(input_ncid input_nvars input_varids)
@@ -256,13 +256,13 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e6386adb2874c50f).
 
-- [`document\netcdf\nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L69908)
+- [`document\netcdf\nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L75963)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape [`nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L69908):**
+  **Call shape [`nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L75963):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
@@ -274,7 +274,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5c55614b1020eda2).
 
-- [`document\netcdf\nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L70124)
+- [`document\netcdf\nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L76182)
 
   Learn how many attributes are associated with a variable.
 
@@ -282,7 +282,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape [`nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L70124):**
+  **Call shape [`nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L76182):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
@@ -294,7 +294,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1990d8bde4ea7808).
 
-- [`document\netcdf\nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L70140)
+- [`document\netcdf\nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L76198)
 
   Learn how many dimensions are associated with a variable.
 
@@ -302,7 +302,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape [`nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L70140):**
+  **Call shape [`nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L76198):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
@@ -314,7 +314,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_04ab56fc199fc37d).
 
-- [`document\netcdf\nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L69845)
+- [`document\netcdf\nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L76427)
 
   Learn the type of a variable.
 
@@ -322,7 +322,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape [`nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L69845):**
+  **Call shape [`nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L76427):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
@@ -334,7 +334,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0e95e65422892144).
 
-- [`document\netcdf\nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66538)
+- [`document\netcdf\nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71757)
 
   Rename a variable.
 
@@ -370,7 +370,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66538):**
+  **Call shape [`nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71757):**
 
   ```lm2
   document\netcdf\netcdf\nc_rename_var(input_ncid input_varid input_name)
@@ -382,9 +382,9 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8ed84bddddd0cca2).
 
-- [`document\netcdf\ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L72823)
+- [`document\netcdf\ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L80104)
 
-  **Call shape [`ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L72823):**
+  **Call shape [`ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L80104):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
@@ -396,9 +396,9 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ddb1e0d510fe79c9).
 
-- [`document\netcdf\ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L82046)
+- [`document\netcdf\ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L83514)
 
-  **Call shape [`ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L82046):**
+  **Call shape [`ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L83514):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
@@ -410,9 +410,9 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_85dd51e689f17e90).
 
-- [`document\netcdf\ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L72867)
+- [`document\netcdf\ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L80131)
 
-  **Call shape [`ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L72867):**
+  **Call shape [`ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L80131):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_varid(input_ncid input_name input_varidp)
@@ -424,9 +424,9 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8896a1fa5c62cfff).
 
-- [`document\netcdf\ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L82008)
+- [`document\netcdf\ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L83459)
 
-  **Call shape [`ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L82008):**
+  **Call shape [`ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L83459):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_varname(input_ncid input_varid input_name)
@@ -438,9 +438,9 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_98a0a6e0c507d8c0).
 
-- [`document\netcdf\ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L82210)
+- [`document\netcdf\ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L90584)
 
-  **Call shape [`ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L82210):**
+  **Call shape [`ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L90584):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_varnatts(input_ncid input_varid input_nattsp)
@@ -452,9 +452,9 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a6567e217ce48677).
 
-- [`document\netcdf\ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L82223)
+- [`document\netcdf\ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L90597)
 
-  **Call shape [`ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L82223):**
+  **Call shape [`ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L90597):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_varndims(input_ncid input_varid input_ndimsp)
@@ -466,9 +466,9 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_0fbac260f3f9b604).
 
-- [`document\netcdf\ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L81924)
+- [`document\netcdf\ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L95887)
 
-  **Call shape [`ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L81924):**
+  **Call shape [`ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L95887):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_vartype(input_ncid input_varid input_xtypep)
@@ -480,9 +480,9 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_12b108fcce8b74a9).
 
-- [`document\netcdf\ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L79248)
+- [`document\netcdf\ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L80254)
 
-  **Call shape [`ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L79248):**
+  **Call shape [`ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L80254):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_rename_var(input_ncid input_varid input_name)
@@ -505,7 +505,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 Examples:
     usage:
         int: ncid
-        c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1: name
+        const_char_ptr: name
         @int: varidp
         return: int
         run:
@@ -527,7 +527,7 @@ Conditions of this example:
 
 The check expects the native result: `-49`.
 
-[LMX example](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2#L59) · [LMX test](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2#L74)
+[LMX example](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2#L60) · [LMX test](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2#L75)
 
 Test execution status: `NOT_RUN`.
 
@@ -542,7 +542,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 Examples:
     usage:
         int: ncid
-        c.lmx_scientific_formats_pnetcdf_readonly_char_c98bdefef8: name
+        const_char_ptr: name
         @int: varidp
         return: int
         run:
@@ -565,7 +565,7 @@ Conditions of this example:
 
 The check expects the native result: `-49`.
 
-[LMX example](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2#L71)
+[LMX example](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2#L72)
 
 Test execution status: `NOT_RUN`.
 
@@ -579,13 +579,13 @@ Test execution status: `NOT_RUN`.
 | `nparams`, `id`, `params`, `filterids`, `nfilters`, `size`, `nelems`, `preemption` | Chunk-cache capacity/entry count, eviction policy, alignment or a filter and parameter array. Inq retrieves current settings; set/def supplies new ones. |
 | `no_fill`, `fill_value`, `chunksizesp`, `storage`, `shuffle`, `deflate`, `deflate_level`, `endian` | Storage layout/chunk dimensions, fill, filters, byte order and quantization. Fill_value has the variable’s datatype. |
 
-- [`document\netcdf\NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70385)
+- [`document\netcdf\NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L76566)
 
   No-op for filter inquiry. Reports zero filters.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70385):**
+  **Call shape [`NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L76566):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
@@ -597,13 +597,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_855542a0a7d4e68e).
 
-- [`document\netcdf\NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70517)
+- [`document\netcdf\NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L76745)
 
   No-op for filter info inquiry. Always returns NC_ENOFILTER.
 
   **Result:** ::NC_ENOFILTER No filter defined.
 
-  **Call shape [`NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70517):**
+  **Call shape [`NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L76745):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
@@ -615,13 +615,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1b166bce154036a1).
 
-- [`document\netcdf\NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69623)
+- [`document\netcdf\NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L75721)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69623):**
+  **Call shape [`NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L75721):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -633,13 +633,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f6e0e3f51e5678df).
 
-- [`document\netcdf\NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L63697)
+- [`document\netcdf\NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70385)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L63697):**
+  **Call shape [`NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70385):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -651,13 +651,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_72097f93d3f1d6c9).
 
-- [`document\netcdf\NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63643)
+- [`document\netcdf\NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L70331)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63643):**
+  **Call shape [`NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L70331):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3)
@@ -669,13 +669,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_53ac984006016a4b).
 
-- [`document\netcdf\NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70562)
+- [`document\netcdf\NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L76790)
 
   These functions are for dispatch layers that don't implement the enhanced model. They return NC_ENOTNC4.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table
 
-  **Call shape [`NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70562):**
+  **Call shape [`NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L76790):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -687,13 +687,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b7ad7bba2cd8b6f9).
 
-- [`document\netcdf\NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63652)
+- [`document\netcdf\NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L70340)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63652):**
+  **Call shape [`NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L70340):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_arg3)
@@ -705,13 +705,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_72b8729ee81e3a99).
 
-- [`document\netcdf\NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63678)
+- [`document\netcdf\NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70366)
 
   Not implemented in some dispatch tables
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table
 
-  **Call shape [`NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63678):**
+  **Call shape [`NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70366):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -723,13 +723,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4c844d6239b7445c).
 
-- [`document\netcdf\NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70395)
+- [`document\netcdf\NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L76576)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not a netCDF-4 file.
 
-  **Call shape [`NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70395):**
+  **Call shape [`NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L76576):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
@@ -741,13 +741,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f0a90662feade137).
 
-- [`document\netcdf\NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70528)
+- [`document\netcdf\NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L76756)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not a netCDF-4 file.
 
-  **Call shape [`NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70528):**
+  **Call shape [`NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L76756):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
@@ -759,13 +759,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7121ac3c167f796c).
 
-- [`document\netcdf\NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70178)
+- [`document\netcdf\NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L76236)
 
   Not implemented in some dispatch tables
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table
 
-  **Call shape [`NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70178):**
+  **Call shape [`NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L76236):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -777,13 +777,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_44e006f847da6eb3).
 
-- [`document\netcdf\NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70473)
+- [`document\netcdf\NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L76701)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70473):**
+  **Call shape [`NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L76701):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -795,13 +795,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_653cf386f607aa5f).
 
-- [`document\netcdf\NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63661)
+- [`document\netcdf\NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L70349)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63661):**
+  **Call shape [`NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L70349):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3)
@@ -813,13 +813,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1239948be6926fa9).
 
-- [`document\netcdf\NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69672)
+- [`document\netcdf\NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L75770)
 
   Not allowed for classic model access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69672):**
+  **Call shape [`NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L75770):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -831,13 +831,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_349173e1120e5b38).
 
-- [`document\netcdf\nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L63833)
+- [`document\netcdf\nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L70521)
 
   This will copy a variable that is an array of primitive type and its attributes from one file to another, assuming dimensions in the output file are already defined and have same dimension IDs and length. However it doesn't work for copying netCDF-4 variables of type string or a user-defined type.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L63833):**
+  **Call shape [`nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L70521):**
 
   ```lm2
   document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
@@ -849,13 +849,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d82a0b4864b355a5).
 
-- [`document\netcdf\nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70603)
+- [`document\netcdf\nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L76831)
 
   Turn on blosc for a variable.
 
   **Result:** 0 for success, error code otherwise.
 
-  **Call shape [`nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70603):**
+  **Call shape [`nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L76831):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
@@ -867,13 +867,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b09f7ce46d6e96a3).
 
-- [`document\netcdf\nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L63901)
+- [`document\netcdf\nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L70589)
 
   Functions for accessing standardized filters
 
   **Result:** 0 for success, error code otherwise.
 
-  **Call shape [`nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L63901):**
+  **Call shape [`nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L70589):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
@@ -885,7 +885,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9ead0530927b2205).
 
-- [`document\netcdf\nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69654)
+- [`document\netcdf\nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L75752)
 
   Define chunking for a variable. This must be done after nc_def_var and before nc_enddef.
 
@@ -948,7 +948,7 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69654):**
+  **Call shape [`nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L75752):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
@@ -960,7 +960,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_00e531642dc6ec99).
 
-- [`document\netcdf\nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L64008)
+- [`document\netcdf\nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70696)
 
   Set compression settings for a variable. Lower is faster, higher is better. Must be called after nc_def_var and before nc_enddef.
 
@@ -1023,7 +1023,7 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L64008):**
+  **Call shape [`nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70696):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
@@ -1035,7 +1035,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4c58eea15c9cc8d5).
 
-- [`document\netcdf\nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63867)
+- [`document\netcdf\nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L70555)
 
   Define the endianness of a variable.
 
@@ -1081,7 +1081,7 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63867):**
+  **Call shape [`nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L70555):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
@@ -1093,7 +1093,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8c239c93b87a15a8).
 
-- [`document\netcdf\nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69696)
+- [`document\netcdf\nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L75794)
 
   Define fill value behavior for a variable. This must be done after nc_def_var and before nc_enddef.
 
@@ -1144,7 +1144,7 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69696):**
+  **Call shape [`nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L75794):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
@@ -1156,7 +1156,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_362115b1a5bbb586).
 
-- [`document\netcdf\nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70581)
+- [`document\netcdf\nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L76809)
 
   Define a filter for a variable
 
@@ -1164,7 +1164,7 @@ Test execution status: `NOT_RUN`.
   ::NC_EINVAL Variable must be chunked.
   ::NC_EBADID Bad ID.
 
-  **Call shape [`nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70581):**
+  **Call shape [`nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L76809):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
@@ -1176,7 +1176,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c1bf7a7826c9acf8).
 
-- [`document\netcdf\nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63885)
+- [`document\netcdf\nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L70573)
 
   Set fletcher32 checksum for a var. This must be done after nc_def_var and before nc_enddef.
 
@@ -1190,7 +1190,7 @@ Test execution status: `NOT_RUN`.
   ::NC_ELATEDEF Too late to change settings for this variable.
   ::NC_EINVAL Invalid input
 
-  **Call shape [`nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63885):**
+  **Call shape [`nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L70573):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
@@ -1202,7 +1202,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e621a9a185d11660).
 
-- [`document\netcdf\nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63980)
+- [`document\netcdf\nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70668)
 
   Set quantization settings for a variable. Quantizing data improves later compression. Must be called after nc_def_var and before nc_enddef.
 
@@ -1217,7 +1217,7 @@ Test execution status: `NOT_RUN`.
   ::NC_ELATEDEF Too late to change settings for this variable.
   ::NC_EINVAL Invalid input.
 
-  **Call shape [`nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63980):**
+  **Call shape [`nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70668):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
@@ -1229,7 +1229,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_161b8e5f04a4fa21).
 
-- [`document\netcdf\nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L63936)
+- [`document\netcdf\nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L70624)
 
   Set szip compression for a variable.
 
@@ -1243,7 +1243,7 @@ Test execution status: `NOT_RUN`.
   ::NC_EINVAL Invalid input, or zlib filter already applied
   to this var.
 
-  **Call shape [`nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L63936):**
+  **Call shape [`nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L70624):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
@@ -1255,13 +1255,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_40c8e1c80552f50c).
 
-- [`document\netcdf\nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L63913)
+- [`document\netcdf\nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L70601)
 
   Note use of 'zstandard' instead of 'zstd'
 
   **Result:** 0 for success, error code otherwise.
 
-  **Call shape [`nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L63913):**
+  **Call shape [`nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L70601):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
@@ -1273,7 +1273,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_eb7561ffadab822d).
 
-- [`document\netcdf\nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L65371)
+- [`document\netcdf\nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L77129)
 
   Are two types equal?
 
@@ -1285,7 +1285,7 @@ Test execution status: `NOT_RUN`.
   will occur if either of the types have not been committed to the file
   (with an nc_enddef()).
 
-  **Call shape [`nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L65371):**
+  **Call shape [`nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L77129):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 input_typeid2 input_equal)
@@ -1297,13 +1297,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1eb69ffc8bc03653).
 
-- [`document\netcdf\nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70322)
+- [`document\netcdf\nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L76380)
 
   Learn whether Blosc compression is on for a variable, and, if so, the settings.
 
   **Result:** 0 for success, error code otherwise.
 
-  **Call shape [`nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70322):**
+  **Call shape [`nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L76380):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
@@ -1315,13 +1315,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2f6269c497998aeb).
 
-- [`document\netcdf\nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L70196)
+- [`document\netcdf\nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L76254)
 
   Learn whether bzip2 compression is on for a variable, and, if so, the level setting.
 
   **Result:** 0 for success, error code otherwise.
 
-  **Call shape [`nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L70196):**
+  **Call shape [`nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L76254):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
@@ -1333,7 +1333,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5483fdcc1e1f077c).
 
-- [`document\netcdf\nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L70296)
+- [`document\netcdf\nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L76354)
 
   Inq chunking stuff for a var.
 
@@ -1380,7 +1380,7 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L70296):**
+  **Call shape [`nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L76354):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
@@ -1392,7 +1392,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7ab8a83265040399).
 
-- [`document\netcdf\nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70274)
+- [`document\netcdf\nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L76332)
 
   Find out compression settings of a var.
 
@@ -1400,7 +1400,7 @@ Test execution status: `NOT_RUN`.
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape [`nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70274):**
+  **Call shape [`nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L76332):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep input_deflatep input_deflate_levelp)
@@ -1412,7 +1412,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4962ac6426ecf82f).
 
-- [`document\netcdf\nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L70077)
+- [`document\netcdf\nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L76134)
 
   Learn about the endianness of a variable.
 
@@ -1421,7 +1421,7 @@ Test execution status: `NOT_RUN`.
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape [`nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L70077):**
+  **Call shape [`nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L76134):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
@@ -1433,7 +1433,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b3efe86c7cca5d43).
 
-- [`document\netcdf\nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L70160)
+- [`document\netcdf\nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L76218)
 
   Inq fill value setting for a var.
 
@@ -1441,7 +1441,7 @@ Test execution status: `NOT_RUN`.
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape [`nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L70160):**
+  **Call shape [`nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L76218):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill input_fill_valuep)
@@ -1453,7 +1453,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e0465e3ca14fbd46).
 
-- [`document\netcdf\nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L69577)
+- [`document\netcdf\nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L76651)
 
   Learn about the first filter on a variable
 
@@ -1462,7 +1462,7 @@ Test execution status: `NOT_RUN`.
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape [`nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L69577):**
+  **Call shape [`nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L76651):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
@@ -1474,7 +1474,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7d52961a8446bde3).
 
-- [`document\netcdf\nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70408)
+- [`document\netcdf\nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L76589)
 
   As is usual, it is expected that this will be called twice: once to get the number of filters, and then a second time to read the ids
 
@@ -1484,7 +1484,7 @@ Test execution status: `NOT_RUN`.
   ::NC_ENOTVAR Invalid variable ID.
   ::NC_EINVAL Invalid arguments
 
-  **Call shape [`nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70408):**
+  **Call shape [`nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L76589):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
@@ -1496,7 +1496,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_98525674d546605c).
 
-- [`document\netcdf\nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70542)
+- [`document\netcdf\nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L76770)
 
   Learn about the filter with specified id wrt a variable
 
@@ -1506,7 +1506,7 @@ Test execution status: `NOT_RUN`.
   ::NC_ENOTVAR Invalid variable ID.
   ::NC_ENOFILTER Specified filter not defined for this variable.
 
-  **Call shape [`nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70542):**
+  **Call shape [`nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L76770):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
@@ -1518,7 +1518,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e797dd2c9b42b6b6).
 
-- [`document\netcdf\nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L70095)
+- [`document\netcdf\nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L76152)
 
   Inquire about fletcher32 checksum for a var.
 
@@ -1527,7 +1527,7 @@ Test execution status: `NOT_RUN`.
   ::NC_ENOTNC4 Not a netCDF-4 file.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape [`nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L70095):**
+  **Call shape [`nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L76152):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletcher32p)
@@ -1539,13 +1539,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_25fcc724a31ca07e).
 
-- [`document\netcdf\nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70249)
+- [`document\netcdf\nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L76307)
 
   Find out quantization settings of a var.
 
   **Result:** 0 for success, error code otherwise.
 
-  **Call shape [`nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70249):**
+  **Call shape [`nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L76307):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
@@ -1557,7 +1557,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0e1e778d135fb414).
 
-- [`document\netcdf\nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L70231)
+- [`document\netcdf\nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L76289)
 
   Find out szip settings of a var.
 
@@ -1566,7 +1566,7 @@ Test execution status: `NOT_RUN`.
   ::NC_ENOTVAR Invalid variable ID.
   ::NC_EFILTER Filter error.
 
-  **Call shape [`nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L70231):**
+  **Call shape [`nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L76289):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_maskp input_pixels_per_blockp)
@@ -1578,13 +1578,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4ef6730158b17e47).
 
-- [`document\netcdf\nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L70208)
+- [`document\netcdf\nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L76266)
 
   Learn whether Zstandard compression is on for a variable, and, if so, the level setting.
 
   **Result:** 0 for success, error code otherwise.
 
-  **Call shape [`nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L70208):**
+  **Call shape [`nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L76266):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
@@ -1596,7 +1596,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_33e3755842542838).
 
-- [`document\netcdf\nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70497)
+- [`document\netcdf\nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L76725)
 
   Set the per-variable cache size, nelems, and preemption policy.
 
@@ -1634,7 +1634,7 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70497):**
+  **Call shape [`nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L76725):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
@@ -1646,7 +1646,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_da8bfe0e26c036f7).
 
-- [`document\netcdf\nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63954)
+- [`document\netcdf\nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L70642)
 
   Change a variable from independent (the default) to collective access.
 
@@ -1697,7 +1697,7 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63954):**
+  **Call shape [`nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L70642):**
 
   ```lm2
   document\netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
@@ -1709,9 +1709,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_611929f078aaa144).
 
-- [`document\netcdf\ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L81756)
+- [`document\netcdf\ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L81524)
 
-  **Call shape [`ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L81756):**
+  **Call shape [`ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L81524):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
@@ -1723,11 +1723,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_98ad0ab0d042adb2).
 
-- [`document\netcdf\ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L72943)
+- [`document\netcdf\ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L80219)
 
   this API is collective and can only be called in collective data mode
 
-  **Call shape [`ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L72943):**
+  **Call shape [`ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L80219):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_fill_var_rec(input_ncid input_varid input_recno)
@@ -1739,11 +1739,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2135a21b4726326f).
 
-- [`document\netcdf\ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L86489)
+- [`document\netcdf\ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L96383)
 
   This is an independent subroutine.
 
-  **Call shape [`ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L86489):**
+  **Call shape [`ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L96383):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(input_ncid input_nvarsp)
@@ -1755,11 +1755,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9390036dd809a723).
 
-- [`document\netcdf\ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L86496)
+- [`document\netcdf\ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L96390)
 
   This is an independent subroutine.
 
-  **Call shape [`ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L86496):**
+  **Call shape [`ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L96390):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_num_rec_vars(input_ncid input_nvarsp)
@@ -1771,9 +1771,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4c81b34e7c4b67b2).
 
-- [`document\netcdf\ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L86200)
+- [`document\netcdf\ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L90951)
 
-  **Call shape [`ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L86200):**
+  **Call shape [`ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L90951):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_var_fill(input_ncid input_varid input_no_fill input_fill_value)
@@ -1785,9 +1785,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2bce5e1237e23352).
 
-- [`document\netcdf\ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L81873)
+- [`document\netcdf\ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L83358)
 
-  **Call shape [`ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L81873):**
+  **Call shape [`ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L83358):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_varoffset(input_ncid input_varid input_offset)
@@ -1799,11 +1799,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_58cbecb9e00a8ee3).
 
-- [`document\netcdf\ncvardef`](../../docs/core_catalog/bindings/document.lm2#L64726)
+- [`document\netcdf\ncvardef`](../../docs/core_catalog/bindings/document.lm2#L71387)
 
   **Result:** varid or -1 for failure.
 
-  **Call shape [`ncvardef`](../../docs/core_catalog/bindings/document.lm2#L64726):**
+  **Call shape [`ncvardef`](../../docs/core_catalog/bindings/document.lm2#L71387):**
 
   ```lm2
   document\netcdf\netcdf\ncvardef(input_ncid input_name input_xtype input_ndims input_dimidsp)
@@ -1815,11 +1815,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ecce0d206bc512e6).
 
-- [`document\netcdf\ncvarid`](../../docs/core_catalog/bindings/document.lm2#L64693)
+- [`document\netcdf\ncvarid`](../../docs/core_catalog/bindings/document.lm2#L71322)
 
   **Result:** varid or -1 for failure.
 
-  **Call shape [`ncvarid`](../../docs/core_catalog/bindings/document.lm2#L64693):**
+  **Call shape [`ncvarid`](../../docs/core_catalog/bindings/document.lm2#L71322):**
 
   ```lm2
   document\netcdf\netcdf\ncvarid(input_ncid input_name)

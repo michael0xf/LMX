@@ -10,12 +10,12 @@ Group: `archive`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L2748) | LZMA/LZMA2 coding, archive primitives and checksums. |
-| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L11280) | Fast lossless compression with one-shot and streaming contexts. |
-| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L9878) | DEFLATE/zlib compression with checksums and streaming state. |
-| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L838) | Fast lossless block compression. |
-| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L6768) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
-| MiniZip | [Help](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8789) | Reading and writing ZIP archives and finding named entries. |
+| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L3208) | LZMA/LZMA2 coding, archive primitives and checksums. |
+| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L13589) | Fast lossless compression with one-shot and streaming contexts. |
+| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L12007) | DEFLATE/zlib compression with checksums and streaming state. |
+| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L958) | Fast lossless block compression. |
+| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8372) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
+| MiniZip | [Help](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L10699) | Reading and writing ZIP archives and finding named entries. |
 
 <a id="purpose-support"></a>
 ## Buffers and support operations
@@ -30,9 +30,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 | `size`, `alloc`, `address`, `customMem` | Memory, its capacity and the chosen allocator. A workspace must remain available while the state placed in it is used. |
 | `func`, `param`, `opaque`, `signaled`, `initCount`, `maxCount`, `numThreads`, `affinity` | A thread function with its user parameter, initial event/semaphore state and thread-placement settings. |
 
-- [`archive\AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5373)
+- [`archive\AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6853)
 
-  **Call shape [`AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5373):**
+  **Call shape [`AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6853):**
 
   ```lm2
   archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
@@ -44,9 +44,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a840e354f802908e).
 
-- [`archive\AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4015)
+- [`archive\AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5290)
 
-  **Call shape [`AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4015):**
+  **Call shape [`AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5290):**
 
   ```lm2
   archive\lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
@@ -58,9 +58,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_90914f9d3a13ff56).
 
-- [`archive\AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5383)
+- [`archive\AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6863)
 
-  **Call shape [`AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5383):**
+  **Call shape [`AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6863):**
 
   ```lm2
   archive\lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
@@ -72,9 +72,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_45ec1972e46fec82).
 
-- [`archive\AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5388)
+- [`archive\AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6868)
 
-  **Call shape [`AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5388):**
+  **Call shape [`AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6868):**
 
   ```lm2
   archive\lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
@@ -86,9 +86,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_28d847c3263ec752).
 
-- [`archive\BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6052)
+- [`archive\BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7603)
 
-  **Call shape [`BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6052):**
+  **Call shape [`BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7603):**
 
   ```lm2
   archive\lzma_sdk\BigAlloc(input_size)
@@ -100,9 +100,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_eae20e335b424a73).
 
-- [`archive\BigFree`](../../docs/core_catalog/bindings/archive.lm2#L5329)
+- [`archive\BigFree`](../../docs/core_catalog/bindings/archive.lm2#L6809)
 
-  **Call shape [`BigFree`](../../docs/core_catalog/bindings/archive.lm2#L5329):**
+  **Call shape [`BigFree`](../../docs/core_catalog/bindings/archive.lm2#L6809):**
 
   ```lm2
   archive\lzma_sdk\BigFree(input_address)
@@ -114,11 +114,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_81c2d4af3b85613f).
 
-- [`archive\createStream`](../../docs/core_catalog/bindings/archive.lm2#L2363)
+- [`archive\createStream`](../../docs/core_catalog/bindings/archive.lm2#L2750)
 
   -****************************** Streaming functions ******************************
 
-  **Call shape [`LZ4_createStream`](../../docs/core_catalog/bindings/archive.lm2#L2363):**
+  **Call shape [`LZ4_createStream`](../../docs/core_catalog/bindings/archive.lm2#L2750):**
 
   ```lm2
   archive\lz4\createStream()
@@ -130,11 +130,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_3ba7b90f4e0e1228).
 
-- [`archive\createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2354)
+- [`archive\createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2741)
 
   These functions create and release memory for LZ4 HC streaming state. Newly created states are automatically initialized. A same state can be used multiple times consecutively, starting with LZ4_resetStreamHC_fast() to start a new stream of blocks.
 
-  **Call shape [`LZ4_createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2354):**
+  **Call shape [`LZ4_createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2741):**
 
   ```lm2
   archive\lz4\createStreamHC()
@@ -146,9 +146,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_67b9f928e1b7b43e).
 
-- [`archive\freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2485)
+- [`archive\freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2872)
 
-  **Call shape [`LZ4_freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2485):**
+  **Call shape [`LZ4_freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2872):**
 
   ```lm2
   archive\lz4\freeStream(input_streamPtr)
@@ -160,9 +160,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_44ea28d740122cb9).
 
-- [`archive\freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2475)
+- [`archive\freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2862)
 
-  **Call shape [`LZ4_freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2475):**
+  **Call shape [`LZ4_freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2862):**
 
   ```lm2
   archive\lz4\freeStreamHC(input_streamHCPtr)
@@ -174,9 +174,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f4a4e9f9feb23246).
 
-- [`archive\ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4284)
+- [`archive\ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5564)
 
-  **Call shape [`ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4284):**
+  **Call shape [`ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5564):**
 
   ```lm2
   archive\lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
@@ -188,9 +188,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_fc64aeac41e0f916).
 
-- [`archive\ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5597)
+- [`archive\ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L7077)
 
-  **Call shape [`ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5597):**
+  **Call shape [`ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L7077):**
 
   ```lm2
   archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
@@ -202,9 +202,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_4d3679c85b996b1f).
 
-- [`archive\MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4315)
+- [`archive\MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L5595)
 
-  **Call shape [`MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4315):**
+  **Call shape [`MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L5595):**
 
   ```lm2
   archive\lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
@@ -216,9 +216,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_15551a859b7b8309).
 
-- [`archive\MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4326)
+- [`archive\MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5606)
 
-  **Call shape [`MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4326):**
+  **Call shape [`MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5606):**
 
   ```lm2
   archive\lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
@@ -230,9 +230,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_02ae59eb95277dff).
 
-- [`archive\MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L4374)
+- [`archive\MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L5654)
 
-  **Call shape [`MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L4374):**
+  **Call shape [`MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L5654):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
@@ -244,9 +244,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ec1d568e1489a8eb).
 
-- [`archive\MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4385)
+- [`archive\MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5665)
 
-  **Call shape [`MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4385):**
+  **Call shape [`MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5665):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
@@ -258,9 +258,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9aee373ca7867b61).
 
-- [`archive\MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L4337)
+- [`archive\MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L5617)
 
-  **Call shape [`MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L4337):**
+  **Call shape [`MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L5617):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Free(input_p input_alloc)
@@ -272,9 +272,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c2cdd034a93dcdfa).
 
-- [`archive\MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6057)
+- [`archive\MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7608)
 
-  **Call shape [`MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6057):**
+  **Call shape [`MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7608):**
 
   ```lm2
   archive\lzma_sdk\MidAlloc(input_size)
@@ -286,9 +286,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_35ec9d373ef14646).
 
-- [`archive\MidFree`](../../docs/core_catalog/bindings/archive.lm2#L5334)
+- [`archive\MidFree`](../../docs/core_catalog/bindings/archive.lm2#L6814)
 
-  **Call shape [`MidFree`](../../docs/core_catalog/bindings/archive.lm2#L5334):**
+  **Call shape [`MidFree`](../../docs/core_catalog/bindings/archive.lm2#L6814):**
 
   ```lm2
   archive\lzma_sdk\MidFree(input_address)
@@ -300,9 +300,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6dca5f3800472f9b).
 
-- [`archive\MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5767)
+- [`archive\MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7247)
 
-  **Call shape [`MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5767):**
+  **Call shape [`MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7247):**
 
   ```lm2
   archive\lzma_sdk\MtProgressThunk_CreateVTable(input_p)
@@ -314,11 +314,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9f871b498a7b2046).
 
-- [`archive\MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6043)
+- [`archive\MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7626)
 
   is allowed, as free(NULL) MyAlloc(0) : returns NULL : but malloc(0) is allowed to return NULL or non_NULL MyRealloc(NULL, 0) : returns NULL : but realloc(NULL, 0) is allowed to return NULL or non_NULL MyRealloc() is similar to realloc() for the following cases: MyRealloc(non_NULL, 0) : returns NULL and always calls MyFree(ptr) MyRealloc(NULL, non_ZERO) : returns NULL, if allocation failed MyRealloc(non_NULL, non_ZERO) : returns NULL, if reallocation failed
 
-  **Call shape [`MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6043):**
+  **Call shape [`MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7626):**
 
   ```lm2
   archive\lzma_sdk\MyAlloc(input_size)
@@ -330,9 +330,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_fdaaec6546c064eb).
 
-- [`archive\MyFree`](../../docs/core_catalog/bindings/archive.lm2#L5339)
+- [`archive\MyFree`](../../docs/core_catalog/bindings/archive.lm2#L6819)
 
-  **Call shape [`MyFree`](../../docs/core_catalog/bindings/archive.lm2#L5339):**
+  **Call shape [`MyFree`](../../docs/core_catalog/bindings/archive.lm2#L6819):**
 
   ```lm2
   archive\lzma_sdk\MyFree(input_address)
@@ -344,9 +344,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_50edf92c04c9fa3d).
 
-- [`archive\MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L3708)
+- [`archive\MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L6454)
 
-  **Call shape [`MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L3708):**
+  **Call shape [`MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L6454):**
 
   ```lm2
   archive\lzma_sdk\MyRealloc(input_address input_size)
@@ -358,9 +358,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_995b18af81b1d421).
 
-- [`archive\Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L4476)
+- [`archive\Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L5756)
 
-  **Call shape [`Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L4476):**
+  **Call shape [`Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L5756):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
@@ -372,9 +372,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a4393a2a7c06427f).
 
-- [`archive\Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L4462)
+- [`archive\Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L5742)
 
-  **Call shape [`Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L4462):**
+  **Call shape [`Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L5742):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_Free(input_p input_alloc)
@@ -386,9 +386,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_66ee8b34b2b5e9a7).
 
-- [`archive\Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L4541)
+- [`archive\Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L5821)
 
-  **Call shape [`Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L4541):**
+  **Call shape [`Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L5821):**
 
   ```lm2
   archive\lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
@@ -400,9 +400,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_50f6fe8945c11884).
 
-- [`archive\Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L4548)
+- [`archive\Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L5828)
 
-  **Call shape [`Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L4548):**
+  **Call shape [`Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L5828):**
 
   ```lm2
   archive\lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
@@ -414,9 +414,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_643fd9fea1b0664d).
 
-- [`archive\Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L4747)
+- [`archive\Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L6027)
 
-  **Call shape [`Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L4747):**
+  **Call shape [`Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L6027):**
 
   ```lm2
   archive\lzma_sdk\Thread_Create(input_p input_func input_param)
@@ -428,9 +428,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_001f7fa8d8478dc0).
 
-- [`archive\Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L4763)
+- [`archive\Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L6043)
 
-  **Call shape [`Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L4763):**
+  **Call shape [`Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L6043):**
 
   ```lm2
   archive\lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param input_affinity)
@@ -442,9 +442,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d2724a75ee394086).
 
-- [`archive\Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L4779)
+- [`archive\Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L6059)
 
-  **Call shape [`Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L4779):**
+  **Call shape [`Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L6059):**
 
   ```lm2
   archive\lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_cpuSet)
@@ -456,9 +456,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5f33c35acd21637f).
 
-- [`archive\Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L4797)
+- [`archive\Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L6077)
 
-  **Call shape [`Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L4797):**
+  **Call shape [`Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L6077):**
 
   ```lm2
   archive\lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_group input_affinityMask)
@@ -470,9 +470,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b9ee5d4d4e242871).
 
-- [`archive\Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L4896)
+- [`archive\Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L6176)
 
-  **Call shape [`Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L4896):**
+  **Call shape [`Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L6176):**
 
   ```lm2
   archive\lzma_sdk\Xz_Free(input_p input_alloc)
@@ -484,9 +484,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_63e63a3775cbcf5b).
 
-- [`archive\Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L5009)
+- [`archive\Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L6294)
 
-  **Call shape [`Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L5009):**
+  **Call shape [`Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L6294):**
 
   ```lm2
   archive\lzma_sdk\Xzs_Free(input_p input_alloc)
@@ -498,7 +498,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1f42c4c91a787cc2).
 
-- [`archive\createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L13277)
+- [`archive\createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15894)
 
   **Upstream usage excerpt:**
 
@@ -520,7 +520,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L13277):**
+  **Call shape [`ZSTD_createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15894):**
 
   ```lm2
   archive\zstd\createCCtx()
@@ -532,9 +532,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_48a996bd5f8619db).
 
-- [`archive\createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11339)
+- [`archive\createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13858)
 
-  **Call shape [`ZSTD_createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11339):**
+  **Call shape [`ZSTD_createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13858):**
 
   ```lm2
   archive\zstd\createCCtx_advanced(input_customMem)
@@ -546,9 +546,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_2ef482ee099ffa8e).
 
-- [`archive\createCStream`](../../docs/core_catalog/bindings/archive.lm2#L13297)
+- [`archive\createCStream`](../../docs/core_catalog/bindings/archive.lm2#L15914)
 
-  **Call shape [`ZSTD_createCStream`](../../docs/core_catalog/bindings/archive.lm2#L13297):**
+  **Call shape [`ZSTD_createCStream`](../../docs/core_catalog/bindings/archive.lm2#L15914):**
 
   ```lm2
   archive\zstd\createCStream()
@@ -560,9 +560,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_de49286640ae8dd7).
 
-- [`archive\createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11348)
+- [`archive\createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13867)
 
-  **Call shape [`ZSTD_createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11348):**
+  **Call shape [`ZSTD_createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13867):**
 
   ```lm2
   archive\zstd\createCStream_advanced(input_customMem)
@@ -574,7 +574,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0c816f0d0bef0ce0).
 
-- [`archive\createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13305)
+- [`archive\createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15922)
 
   **Upstream usage excerpt:**
 
@@ -596,7 +596,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13305):**
+  **Call shape [`ZSTD_createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15922):**
 
   ```lm2
   archive\zstd\createDCtx()
@@ -608,9 +608,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9717a8c1ea09e8b2).
 
-- [`archive\createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11357)
+- [`archive\createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13876)
 
-  **Call shape [`ZSTD_createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11357):**
+  **Call shape [`ZSTD_createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13876):**
 
   ```lm2
   archive\zstd\createDCtx_advanced(input_customMem)
@@ -622,9 +622,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b0b8b0ddbe49a107).
 
-- [`archive\createDStream`](../../docs/core_catalog/bindings/archive.lm2#L13313)
+- [`archive\createDStream`](../../docs/core_catalog/bindings/archive.lm2#L15930)
 
-  **Call shape [`ZSTD_createDStream`](../../docs/core_catalog/bindings/archive.lm2#L13313):**
+  **Call shape [`ZSTD_createDStream`](../../docs/core_catalog/bindings/archive.lm2#L15930):**
 
   ```lm2
   archive\zstd\createDStream()
@@ -636,9 +636,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_27799ab343d77f2b).
 
-- [`archive\createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11366)
+- [`archive\createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13885)
 
-  **Call shape [`ZSTD_createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11366):**
+  **Call shape [`ZSTD_createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13885):**
 
   ```lm2
   archive\zstd\createDStream_advanced(input_customMem)
@@ -650,9 +650,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_23d5343fcde9726c).
 
-- [`archive\createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L13539)
+- [`archive\createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L16269)
 
-  **Call shape [`ZSTD_createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L13539):**
+  **Call shape [`ZSTD_createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L16269):**
 
   ```lm2
   archive\zstd\createThreadPool(input_numThreads)
@@ -664,7 +664,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_90a57ad6d60eae0c).
 
-- [`archive\freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L13369)
+- [`archive\freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15986)
 
   compatible with NULL pointer
 
@@ -688,7 +688,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L13369):**
+  **Call shape [`ZSTD_freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15986):**
 
   ```lm2
   archive\zstd\freeCCtx(input_cctx)
@@ -700,11 +700,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e3f5c3c6e141fcc6).
 
-- [`archive\freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L13419)
+- [`archive\freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L16036)
 
   accept NULL pointer
 
-  **Call shape [`ZSTD_freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L13419):**
+  **Call shape [`ZSTD_freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L16036):**
 
   ```lm2
   archive\zstd\freeCStream(input_zcs)
@@ -716,7 +716,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e48f3c63ea7fe5c7).
 
-- [`archive\freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13448)
+- [`archive\freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L16065)
 
   accept NULL pointer
 
@@ -740,7 +740,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13448):**
+  **Call shape [`ZSTD_freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L16065):**
 
   ```lm2
   archive\zstd\freeDCtx(input_dctx)
@@ -752,11 +752,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9519bc16376e96aa).
 
-- [`archive\freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L13475)
+- [`archive\freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L16092)
 
   accept NULL pointer
 
-  **Call shape [`ZSTD_freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L13475):**
+  **Call shape [`ZSTD_freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L16092):**
 
   ```lm2
   archive\zstd\freeDStream(input_zds)
@@ -768,11 +768,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_529d7b119ee8f933).
 
-- [`archive\freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L13492)
+- [`archive\freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L16109)
 
   accept NULL pointer
 
-  **Call shape [`ZSTD_freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L13492):**
+  **Call shape [`ZSTD_freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L16109):**
 
   ```lm2
   archive\zstd\freeThreadPool(input_pool)
@@ -784,9 +784,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b625862812a3c2ab).
 
-- [`archive\miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7426)
+- [`archive\miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8921)
 
-  **Call shape [`miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7426):**
+  **Call shape [`miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8921):**
 
   ```lm2
   archive\miniz\miniz_def_alloc_func(input_opaque input_items input_size)
@@ -798,9 +798,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_7687a9cdfa1ee41d).
 
-- [`archive\miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L8370)
+- [`archive\miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L10210)
 
-  **Call shape [`miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L8370):**
+  **Call shape [`miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L10210):**
 
   ```lm2
   archive\miniz\miniz_def_free_func(input_opaque input_address)
@@ -812,9 +812,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_58f211be646b16de).
 
-- [`archive\miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7383)
+- [`archive\miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8878)
 
-  **Call shape [`miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7383):**
+  **Call shape [`miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8878):**
 
   ```lm2
   archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items input_size)
@@ -826,11 +826,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0ffb49fc8737b301).
 
-- [`archive\mz_free`](../../docs/core_catalog/bindings/archive.lm2#L8380)
+- [`archive\mz_free`](../../docs/core_catalog/bindings/archive.lm2#L10220)
 
   mz_free() internally uses the MZ_FREE() macro (which by default calls free() unless you've modified the MZ_MALLOC macro) to release a block allocated from the heap.
 
-  **Call shape [`mz_free`](../../docs/core_catalog/bindings/archive.lm2#L8380):**
+  **Call shape [`mz_free`](../../docs/core_catalog/bindings/archive.lm2#L10220):**
 
   ```lm2
   archive\miniz\mz_free(input_p)
@@ -842,9 +842,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0ec4fb639fcb5067).
 
-- [`archive\z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6062)
+- [`archive\z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7613)
 
-  **Call shape [`z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6062):**
+  **Call shape [`z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7613):**
 
   ```lm2
   archive\lzma_sdk\z7_AlignedAlloc(input_size)
@@ -856,9 +856,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f1defc5b6872b893).
 
-- [`archive\z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L5353)
+- [`archive\z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L6833)
 
-  **Call shape [`z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L5353):**
+  **Call shape [`z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L6833):**
 
   ```lm2
   archive\lzma_sdk\z7_AlignedFree(input_p)
@@ -877,9 +877,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 | `p`, `cs`, `cctx`, `pool`, `h` | The object acted on by the method: codec state, a pool, a thread or synchronization primitive. Pass it between operations of the same family. |
 | `addend`, `progress`, `inSize`, `outSize`, `res`, `num`, `numGroups`, `startGroup` | A counter or progress information: processed input/output sizes, result and the selected worker-thread group. |
 
-- [`archive\CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L5445)
+- [`archive\CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L6925)
 
-  **Call shape [`CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L5445):**
+  **Call shape [`CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L6925):**
 
   ```lm2
   archive\lzma_sdk\CriticalSection_Delete(input_cs)
@@ -891,9 +891,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f75c164ad7ec90b1).
 
-- [`archive\CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L5450)
+- [`archive\CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L6930)
 
-  **Call shape [`CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L5450):**
+  **Call shape [`CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L6930):**
 
   ```lm2
   archive\lzma_sdk\CriticalSection_Enter(input_cs)
@@ -905,9 +905,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2c069425a15a5aea).
 
-- [`archive\CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L5464)
+- [`archive\CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L6944)
 
-  **Call shape [`CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L5464):**
+  **Call shape [`CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L6944):**
 
   ```lm2
   archive\lzma_sdk\CriticalSection_Init(input_p)
@@ -919,9 +919,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0e29c4cc0e1cc50d).
 
-- [`archive\CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L5455)
+- [`archive\CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L6935)
 
-  **Call shape [`CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L5455):**
+  **Call shape [`CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L6935):**
 
   ```lm2
   archive\lzma_sdk\CriticalSection_Leave(input_cs)
@@ -933,9 +933,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_154423e34bfa02f4).
 
-- [`archive\Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L5489)
+- [`archive\Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L6969)
 
-  **Call shape [`Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L5489):**
+  **Call shape [`Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L6969):**
 
   ```lm2
   archive\lzma_sdk\Event_Close(input_p)
@@ -947,9 +947,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_019441e4d53cf820).
 
-- [`archive\Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5494)
+- [`archive\Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6974)
 
-  **Call shape [`Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5494):**
+  **Call shape [`Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6974):**
 
   ```lm2
   archive\lzma_sdk\Event_Reset(input_p)
@@ -961,9 +961,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a6c750fdea97b767).
 
-- [`archive\Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L5499)
+- [`archive\Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L6979)
 
-  **Call shape [`Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L5499):**
+  **Call shape [`Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L6979):**
 
   ```lm2
   archive\lzma_sdk\Event_Set(input_p)
@@ -975,9 +975,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_42860ba0a64c2595).
 
-- [`archive\Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5504)
+- [`archive\Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L6984)
 
-  **Call shape [`Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5504):**
+  **Call shape [`Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L6984):**
 
   ```lm2
   archive\lzma_sdk\Event_Wait(input_p)
@@ -989,9 +989,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1ccd7fff138dfe5b).
 
-- [`archive\Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L2821)
+- [`archive\Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L3971)
 
-  **Call shape [`Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L2821):**
+  **Call shape [`Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L3971):**
 
   ```lm2
   archive\lzma_sdk\Handle_WaitObject(input_h)
@@ -1003,9 +1003,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0e9f6d0a4fac6cf0).
 
-- [`archive\InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L2899)
+- [`archive\InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L7519)
 
-  **Call shape [`InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L2899):**
+  **Call shape [`InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L7519):**
 
   ```lm2
   archive\lzma_sdk\InterlockedDecrement(input_addend)
@@ -1017,9 +1017,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b50c3dff15bacb2e).
 
-- [`archive\InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L2904)
+- [`archive\InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L7524)
 
-  **Call shape [`InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L2904):**
+  **Call shape [`InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L7524):**
 
   ```lm2
   archive\lzma_sdk\InterlockedIncrement(input_addend)
@@ -1031,9 +1031,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8619afe34679b9b0).
 
-- [`archive\MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L5678)
+- [`archive\MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L7158)
 
-  **Call shape [`MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L5678):**
+  **Call shape [`MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L7158):**
 
   ```lm2
   archive\lzma_sdk\MtCoder_Code(input_p)
@@ -1045,9 +1045,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c1e196b2e7279b82).
 
-- [`archive\MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5686)
+- [`archive\MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7166)
 
-  **Call shape [`MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5686):**
+  **Call shape [`MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7166):**
 
   ```lm2
   archive\lzma_sdk\MtCoder_Construct(input_p)
@@ -1059,9 +1059,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_996a3b21e3253d90).
 
-- [`archive\MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5691)
+- [`archive\MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7171)
 
-  **Call shape [`MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5691):**
+  **Call shape [`MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7171):**
 
   ```lm2
   archive\lzma_sdk\MtCoder_Destruct(input_p)
@@ -1073,9 +1073,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_24b6c73f3d88ef09).
 
-- [`archive\MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L5753)
+- [`archive\MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L7233)
 
-  **Call shape [`MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L5753):**
+  **Call shape [`MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L7233):**
 
   ```lm2
   archive\lzma_sdk\MtProgress_GetError(input_p)
@@ -1087,9 +1087,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0572204ee180fa13).
 
-- [`archive\MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L4426)
+- [`archive\MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L5706)
 
-  **Call shape [`MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L4426):**
+  **Call shape [`MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L5706):**
 
   ```lm2
   archive\lzma_sdk\MtProgress_Init(input_p input_progress)
@@ -1101,9 +1101,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_378cd2be3c74be7f).
 
-- [`archive\MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L4451)
+- [`archive\MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L5731)
 
-  **Call shape [`MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L4451):**
+  **Call shape [`MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L5731):**
 
   ```lm2
   archive\lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
@@ -1115,9 +1115,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_700ad6e3c0bcadef).
 
-- [`archive\MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L5758)
+- [`archive\MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L7238)
 
-  **Call shape [`MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L5758):**
+  **Call shape [`MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L7238):**
 
   ```lm2
   archive\lzma_sdk\MtProgress_Progress_ST(input_p)
@@ -1129,9 +1129,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d634784551208bb4).
 
-- [`archive\MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L4437)
+- [`archive\MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L5717)
 
-  **Call shape [`MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L4437):**
+  **Call shape [`MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L5717):**
 
   ```lm2
   archive\lzma_sdk\MtProgress_SetError(input_p input_res)
@@ -1143,9 +1143,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1c7a3683e020d9ab).
 
-- [`archive\Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L5863)
+- [`archive\Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L7343)
 
-  **Call shape [`Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L5863):**
+  **Call shape [`Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L7343):**
 
   ```lm2
   archive\lzma_sdk\Semaphore_Close(input_p)
@@ -1157,9 +1157,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_cbbac3ae80ea81f9).
 
-- [`archive\Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L5868)
+- [`archive\Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L7348)
 
-  **Call shape [`Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L5868):**
+  **Call shape [`Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L7348):**
 
   ```lm2
   archive\lzma_sdk\Semaphore_Release1(input_p)
@@ -1171,9 +1171,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5066e7d365b195a9).
 
-- [`archive\Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L4527)
+- [`archive\Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L5807)
 
-  **Call shape [`Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L4527):**
+  **Call shape [`Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L5807):**
 
   ```lm2
   archive\lzma_sdk\Semaphore_ReleaseN(input_p input_num)
@@ -1185,9 +1185,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2db4164d6bc8d494).
 
-- [`archive\Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5873)
+- [`archive\Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L7353)
 
-  **Call shape [`Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5873):**
+  **Call shape [`Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L7353):**
 
   ```lm2
   archive\lzma_sdk\Semaphore_Wait(input_p)
@@ -1199,9 +1199,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c2112f2f32071215).
 
-- [`archive\ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L5943)
+- [`archive\ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L7423)
 
-  **Call shape [`ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L5943):**
+  **Call shape [`ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L7423):**
 
   ```lm2
   archive\lzma_sdk\ThreadNextGroup_GetNext(input_p)
@@ -1213,9 +1213,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e78321a45061d3f5).
 
-- [`archive\ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L4733)
+- [`archive\ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L6013)
 
-  **Call shape [`ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L4733):**
+  **Call shape [`ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L6013):**
 
   ```lm2
   archive\lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
@@ -1227,9 +1227,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a024fae4902e247a).
 
-- [`archive\Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L5928)
+- [`archive\Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L7408)
 
-  **Call shape [`Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L5928):**
+  **Call shape [`Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L7408):**
 
   ```lm2
   archive\lzma_sdk\Thread_Close(input_p)
@@ -1241,9 +1241,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_256df3f9057a57c2).
 
-- [`archive\Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L5933)
+- [`archive\Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L7413)
 
-  **Call shape [`Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L5933):**
+  **Call shape [`Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L7413):**
 
   ```lm2
   archive\lzma_sdk\Thread_Wait_Close(input_p)
@@ -1255,9 +1255,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2264742d1be4ffc3).
 
-- [`archive\CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L12762)
+- [`archive\CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L14740)
 
-  **Call shape [`ZSTD_CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L12762):**
+  **Call shape [`ZSTD_CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L14740):**
 
   ```lm2
   archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
@@ -1276,9 +1276,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 | `data`, `size`, `pc`, `state` | For instruction transforms, data is the mutable byte buffer, size its length and pc the block’s starting address; state carries information between chunks. |
 | `name`, `numItems`, `buf`, `bufSize`, `val`, `function`, `a`, `flags` | System-query or configuration arguments: a string buffer, the selected CPUID function, page settings and an allocation threshold. |
 
-- [`archive\CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L5166)
+- [`archive\CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L6646)
 
-  **Call shape [`CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L5166):**
+  **Call shape [`CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L6646):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AES()
@@ -1290,11 +1290,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c582f59ae58c28ad).
 
-- [`archive\CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L5174)
+- [`archive\CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L6654)
 
   #define MY_PF_SSSE3_INSTRUCTIONS_AVAILABLE 36 #define MY_PF_SSE4_1_INSTRUCTIONS_AVAILABLE 37 #define MY_PF_SSE4_2_INSTRUCTIONS_AVAILABLE 38 #define MY_PF_AVX_INSTRUCTIONS_AVAILABLE 39 #define MY_PF_AVX2_INSTRUCTIONS_AVAILABLE 40 #define MY_PF_AVX512F_INSTRUCTIONS_AVAILABLE 41
 
-  **Call shape [`CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L5174):**
+  **Call shape [`CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L6654):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AVX()
@@ -1306,9 +1306,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_52cfaa9f009e8a94).
 
-- [`archive\CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5179)
+- [`archive\CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6659)
 
-  **Call shape [`CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5179):**
+  **Call shape [`CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6659):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AVX2()
@@ -1320,9 +1320,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a47506ef3bc93ebb).
 
-- [`archive\CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L5184)
+- [`archive\CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L6664)
 
-  **Call shape [`CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L5184):**
+  **Call shape [`CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L6664):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
@@ -1334,9 +1334,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d7824457f35ea9ff).
 
-- [`archive\CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L5189)
+- [`archive\CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L6669)
 
-  **Call shape [`CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L5189):**
+  **Call shape [`CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L6669):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_CMOV()
@@ -1348,9 +1348,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f04d01dd518d977e).
 
-- [`archive\CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L5199)
+- [`archive\CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L6679)
 
-  **Call shape [`CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L5199):**
+  **Call shape [`CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L6679):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_CRYPTO()
@@ -1362,9 +1362,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_565a367ae57cb878).
 
-- [`archive\CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L5204)
+- [`archive\CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L6684)
 
-  **Call shape [`CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L5204):**
+  **Call shape [`CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L6684):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_NEON()
@@ -1376,9 +1376,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c8150c777608f132).
 
-- [`archive\CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L5209)
+- [`archive\CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L6689)
 
-  **Call shape [`CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L5209):**
+  **Call shape [`CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L6689):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_PageGB()
@@ -1390,9 +1390,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_7c7518aadd760ace).
 
-- [`archive\CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L5235)
+- [`archive\CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L6715)
 
-  **Call shape [`CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L5235):**
+  **Call shape [`CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L6715):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSE()
@@ -1404,9 +1404,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9da3ab7cee06be3a).
 
-- [`archive\CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L5240)
+- [`archive\CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L6720)
 
-  **Call shape [`CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L5240):**
+  **Call shape [`CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L6720):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSE2()
@@ -1418,9 +1418,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_4af4cf51e493b35e).
 
-- [`archive\CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L5245)
+- [`archive\CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L6725)
 
-  **Call shape [`CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L5245):**
+  **Call shape [`CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L6725):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSE41()
@@ -1432,9 +1432,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ffccfa8f4b710e81).
 
-- [`archive\CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L5250)
+- [`archive\CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L6730)
 
-  **Call shape [`CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L5250):**
+  **Call shape [`CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L6730):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSSE3()
@@ -1446,9 +1446,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bb2ed2a38975b3de).
 
-- [`archive\CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5255)
+- [`archive\CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6735)
 
-  **Call shape [`CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5255):**
+  **Call shape [`CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6735):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_VAES_AVX2()
@@ -1460,9 +1460,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8010c6263cdb9338).
 
-- [`archive\z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3829)
+- [`archive\z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5101)
 
-  **Call shape [`z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3829):**
+  **Call shape [`z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5101):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_state)
@@ -1474,9 +1474,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ff151bc923abdc1f).
 
-- [`archive\z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3722)
+- [`archive\z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4994)
 
-  **Call shape [`z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3722):**
+  **Call shape [`z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4994):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
@@ -1488,9 +1488,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0c9ce546919d813e).
 
-- [`archive\z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3736)
+- [`archive\z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5008)
 
-  **Call shape [`z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3736):**
+  **Call shape [`z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5008):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
@@ -1502,9 +1502,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_35bfc5d3cd7c5b31).
 
-- [`archive\z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3750)
+- [`archive\z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5022)
 
-  **Call shape [`z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3750):**
+  **Call shape [`z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5022):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
@@ -1516,9 +1516,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_eef83e40d737c30b).
 
-- [`archive\z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3764)
+- [`archive\z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5036)
 
-  **Call shape [`z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3764):**
+  **Call shape [`z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5036):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
@@ -1530,9 +1530,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_83b03597fad83491).
 
-- [`archive\z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3778)
+- [`archive\z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5050)
 
-  **Call shape [`z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3778):**
+  **Call shape [`z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5050):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
@@ -1544,9 +1544,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_18ed28288f3866e2).
 
-- [`archive\z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3792)
+- [`archive\z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5064)
 
-  **Call shape [`z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3792):**
+  **Call shape [`z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5064):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
@@ -1558,9 +1558,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_dc33850622dff097).
 
-- [`archive\z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3806)
+- [`archive\z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5078)
 
-  **Call shape [`z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3806):**
+  **Call shape [`z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5078):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
@@ -1572,9 +1572,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_faec3c867d44ea03).
 
-- [`archive\z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L3457)
+- [`archive\z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L4926)
 
-  **Call shape [`z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L3457):**
+  **Call shape [`z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L4926):**
 
   ```lm2
   archive\lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
@@ -1586,11 +1586,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c062609fa27ee2a7).
 
-- [`archive\z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L5038)
+- [`archive\z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L6323)
 
   SwapBytes.h -- Byte Swap conversion filter 2023-04-02 : Igor Pavlov : Public domain
 
-  **Call shape [`z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L5038):**
+  **Call shape [`z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L6323):**
 
   ```lm2
   archive\lzma_sdk\z7_SwapBytes2(input_data input_numItems)
@@ -1602,9 +1602,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_af4a9199a63fb5ff).
 
-- [`archive\z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L5145)
+- [`archive\z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L6430)
 
-  **Call shape [`z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L5145):**
+  **Call shape [`z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L6430):**
 
   ```lm2
   archive\lzma_sdk\z7_SwapBytes4(input_data input_numItems)
@@ -1616,9 +1616,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5458b0869ad0b376).
 
-- [`archive\z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5320)
+- [`archive\z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6791)
 
-  **Call shape [`z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5320):**
+  **Call shape [`z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6791):**
 
   ```lm2
   archive\lzma_sdk\z7_SwapBytesPrepare()
@@ -1630,11 +1630,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5a9b04cfcbe9285d).
 
-- [`archive\z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L3610)
+- [`archive\z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L4968)
 
   MY_HWCAP_CHECK_FUNC (SHA3)
 
-  **Call shape [`z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L3610):**
+  **Call shape [`z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L4968):**
 
   ```lm2
   archive\lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
@@ -1646,9 +1646,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_19e9ddf857a22d2f).
 
-- [`archive\z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L3622)
+- [`archive\z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L4953)
 
-  **Call shape [`z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L3622):**
+  **Call shape [`z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L4953):**
 
   ```lm2
   archive\lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
@@ -1660,9 +1660,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3108367a2ce8d9cc).
 
-- [`archive\z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L3484)
+- [`archive\z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L4886)
 
-  **Call shape [`z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L3484):**
+  **Call shape [`z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L4886):**
 
   ```lm2
   archive\lzma_sdk\z7_x86_cpuid(input_a input_function)
@@ -1674,9 +1674,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_63c63ab0931369dd).
 
-- [`archive\z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L5287)
+- [`archive\z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L6767)
 
-  **Call shape [`z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L5287):**
+  **Call shape [`z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L6767):**
 
   ```lm2
   archive\lzma_sdk\z7_x86_cpuid_GetMaxFunc()
@@ -1695,11 +1695,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 | `ivAes`, `aes`, `iv`, `key`, `keySize` | AES state, initialization vector and key. keySize is measured in bytes and is 16, 24 or 32; iv contains 16 bytes. |
 | `data`, `numBlocks` | AES transforms `data` in place; `numBlocks` counts 16-byte blocks. |
 
-- [`archive\AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L5050)
+- [`archive\AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6398)
 
   ivAes - 16-byte aligned pointer to iv+keyMode+roundKeys sequence: UInt32[AES_NUM_IVMRK_WORDS]
 
-  **Call shape [`AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L5050):**
+  **Call shape [`AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6398):**
 
   ```lm2
   archive\lzma_sdk\AesCbc_Init(input_ivAes input_iv)
@@ -1711,9 +1711,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2676b74105034e19).
 
-- [`archive\AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L5120)
+- [`archive\AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L6372)
 
-  **Call shape [`AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L5120):**
+  **Call shape [`AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L6372):**
 
   ```lm2
   archive\lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
@@ -1725,9 +1725,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_20946b57b8db9665).
 
-- [`archive\AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L5127)
+- [`archive\AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L6379)
 
-  **Call shape [`AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L5127):**
+  **Call shape [`AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L6379):**
 
   ```lm2
   archive\lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
@@ -1739,9 +1739,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_05da4b3a9aca36f0).
 
-- [`archive\AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L5134)
+- [`archive\AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6386)
 
-  **Call shape [`AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L5134):**
+  **Call shape [`AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6386):**
 
   ```lm2
   archive\lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
@@ -1753,11 +1753,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a0c674a8a37988a6).
 
-- [`archive\AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L5264)
+- [`archive\AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L6744)
 
   Call AesGenTables one time before other AES functions
 
-  **Call shape [`AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L5264):**
+  **Call shape [`AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L6744):**
 
   ```lm2
   archive\lzma_sdk\AesGenTables()
@@ -1769,9 +1769,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_fc7b57454c26dcce).
 
-- [`archive\Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5064)
+- [`archive\Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L6412)
 
-  **Call shape [`Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5064):**
+  **Call shape [`Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L6412):**
 
   ```lm2
   archive\lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
@@ -1791,11 +1791,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 | `pledgedSrcSize`, `maxCompressionLevel`, `maxWindowSize`, `compressionLevel` | Expected input size, window limit or compression level. These settings control context operation and memory estimates. |
 | `result`, `err`, `functionResult`, `code` | A result to check for an error, or an error code to translate to diagnostic text. |
 
-- [`archive\sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2320)
+- [`archive\sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2707)
 
   Same as LZ4_compress_fast(), using an externally allocated memory space for its state. Use LZ4_sizeofState() to know how much memory must be allocated, and allocate it on 8-bytes boundaries (using `malloc()` typically). Then, provide this buffer as `void* state` to compression function.
 
-  **Call shape [`LZ4_sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2320):**
+  **Call shape [`LZ4_sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2707):**
 
   ```lm2
   archive\lz4\sizeofState()
@@ -1807,11 +1807,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_a3e61d7d0c1b5b30).
 
-- [`archive\sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2328)
+- [`archive\sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2715)
 
   Same as LZ4_compress_HC(), but using an externally allocated memory segment for `state`. `state` size is provided by LZ4_sizeofStateHC(). Memory segment must be aligned on 8-bytes boundaries (which a normal malloc() should do properly).
 
-  **Call shape [`LZ4_sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2328):**
+  **Call shape [`LZ4_sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2715):**
 
   ```lm2
   archive\lz4\sizeofStateHC()
@@ -1823,11 +1823,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_1622b4c3fd922208).
 
-- [`archive\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2334)
+- [`archive\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2721)
 
   < library version number; useful to check dll version; requires v1.3.0+
 
-  **Call shape [`LZ4_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2334):**
+  **Call shape [`LZ4_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2721):**
 
   ```lm2
   archive\lz4\versionNumber()
@@ -1839,11 +1839,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f872f19f87a72ee1).
 
-- [`archive\versionString`](../../docs/core_catalog/bindings/archive.lm2#L2303)
+- [`archive\versionString`](../../docs/core_catalog/bindings/archive.lm2#L2690)
 
   < library version string; useful to check dll version; requires v1.7.5+
 
-  **Call shape [`LZ4_versionString`](../../docs/core_catalog/bindings/archive.lm2#L2303):**
+  **Call shape [`LZ4_versionString`](../../docs/core_catalog/bindings/archive.lm2#L2690):**
 
   ```lm2
   archive\lz4\versionString()
@@ -1855,9 +1855,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_0e8e0a9aaf11a490).
 
-- [`archive\XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L2811)
+- [`archive\XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L3831)
 
-  **Call shape [`XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L2811):**
+  **Call shape [`XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L3831):**
 
   ```lm2
   archive\lzma_sdk\XzFlags_GetCheckSize(input_f)
@@ -1869,7 +1869,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_35830e5254859224).
 
-- [`archive\CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L12469)
+- [`archive\CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L14991)
 
   Total input data size to be compressed as a single frame. Value will be written in frame header, unless if explicitly forbidden using ZSTD_c_contentSizeFlag. This value will also be controlled at end of frame, and trigger an error if not respected.
 
@@ -1884,7 +1884,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   or invoking immediately ZSTD_compressStream2(,,,ZSTD_e_end),
   this value is automatically overridden by srcSize instead.
 
-  **Call shape [`ZSTD_CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L12469):**
+  **Call shape [`ZSTD_CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L14991):**
 
   ```lm2
   archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
@@ -1896,7 +1896,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e32c63bc2283ddaf).
 
-- [`archive\CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L13325)
+- [`archive\CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15942)
 
   These buffer sizes are softly recommended. They are not required : ZSTD_compressStream*() happily accepts any buffer size, for both input and output. Respecting the recommended size just makes it a bit easier for ZSTD_compressStream*(), reducing the amount of memory shuffling and buffering, resulting in minor performance savings.
 
@@ -1920,7 +1920,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L13325):**
+  **Call shape [`ZSTD_CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15942):**
 
   ```lm2
   archive\zstd\CStreamInSize()
@@ -1932,7 +1932,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4ae0e367a636eb2e).
 
-- [`archive\CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L13331)
+- [`archive\CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15948)
 
   < recommended size for output buffer. Guarantee to successfully flush at least one complete compressed block.
 
@@ -1956,7 +1956,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L13331):**
+  **Call shape [`ZSTD_CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15948):**
 
   ```lm2
   archive\zstd\CStreamOutSize()
@@ -1968,7 +1968,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_1ba8316f8ac7e521).
 
-- [`archive\DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L13337)
+- [`archive\DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15954)
 
   < recommended size for input buffer
 
@@ -1992,7 +1992,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L13337):**
+  **Call shape [`ZSTD_DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15954):**
 
   ```lm2
   archive\zstd\DStreamInSize()
@@ -2004,7 +2004,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4d8d9157edf28331).
 
-- [`archive\DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L13344)
+- [`archive\DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15961)
 
   < recommended size for output buffer. Guarantee to successfully flush at least one complete block in all circumstances.
 
@@ -2028,7 +2028,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L13344):**
+  **Call shape [`ZSTD_DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15961):**
 
   ```lm2
   archive\zstd\DStreamOutSize()
@@ -2040,11 +2040,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c144a9956e42118b).
 
-- [`archive\estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L11519)
+- [`archive\estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L14132)
 
   ZSTD_estimate*() : These functions make it possible to estimate memory usage of a future {D,C}Ctx, before its creation. This is useful in combination with ZSTD_initStatic(), which makes it possible to employ a static buffer for ZSTD_CCtx* state.
 
-  **Call shape [`ZSTD_estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L11519):**
+  **Call shape [`ZSTD_estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L14132):**
 
   ```lm2
   archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
@@ -2056,11 +2056,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_71d2b336e05d254d).
 
-- [`archive\estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L11528)
+- [`archive\estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L14141)
 
   ZSTD_estimateCStreamSize() will provide a memory budget large enough for streaming compression using any compression level up to the max specified one. It will also consider src size to be arbitrarily "large", which is a worst case scenario. If srcSize is known to always be small, ZSTD_estimateCStreamSize_usingCParams() can provide a tighter estimation. ZSTD_estimateCStreamSize_usingCParams() can be used in tandem with ZSTD_getCParams() to create cParams from compressionLevel. ZSTD_estimateCStreamSize_usingCCtxParams() can be used in tandem with ZSTD_CCtxParams_setParameter(). Only single-threaded compression is supported. This function will return an error code if ZSTD_c_nbWorkers is >= 1. Note : CStream size estimation is only correct for single-threaded compression. ZSTD_estimateCStreamSize_usingCCtxParams() will return an error code if ZSTD_c_nbWorkers is >= 1. Note 2 : ZSTD_estimateCStreamSize* functions are not compatible with the Block-Level Sequence Producer API at this time. Size estimates assume that no external sequence producer is registered.
 
-  **Call shape [`ZSTD_estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L11528):**
+  **Call shape [`ZSTD_estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L14141):**
 
   ```lm2
   archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
@@ -2072,9 +2072,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_54b1dee9d87ca3d2).
 
-- [`archive\estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L13349)
+- [`archive\estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L15966)
 
-  **Call shape [`ZSTD_estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L13349):**
+  **Call shape [`ZSTD_estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L15966):**
 
   ```lm2
   archive\zstd\estimateDCtxSize()
@@ -2086,9 +2086,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4593046add561c9c).
 
-- [`archive\estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L13530)
+- [`archive\estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L16260)
 
-  **Call shape [`ZSTD_estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L13530):**
+  **Call shape [`ZSTD_estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L16260):**
 
   ```lm2
   archive\zstd\estimateDStreamSize(input_maxWindowSize)
@@ -2100,11 +2100,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b12d9dc9727f1800).
 
-- [`archive\getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L13521)
+- [`archive\getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L16251)
 
   convert a result into an error code, which can be compared to error enum list
 
-  **Call shape [`ZSTD_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L13521):**
+  **Call shape [`ZSTD_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L16251):**
 
   ```lm2
   archive\zstd\getErrorCode(input_functionResult)
@@ -2116,11 +2116,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_76814638b8f45501).
 
-- [`archive\getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L13549)
+- [`archive\getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16279)
 
   < provides readable string from a function result
 
-  **Call shape [`ZSTD_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L13549):**
+  **Call shape [`ZSTD_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16279):**
 
   ```lm2
   archive\zstd\getErrorName(input_result)
@@ -2132,11 +2132,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_44bbfeb8d8ce01cb).
 
-- [`archive\getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L11289)
+- [`archive\getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L13738)
 
   < Same as ZSTD_getErrorName, but using a `ZSTD_ErrorCode` enum argument
 
-  **Call shape [`ZSTD_getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L11289):**
+  **Call shape [`ZSTD_getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L13738):**
 
   ```lm2
   archive\zstd\getErrorString(input_code)
@@ -2156,7 +2156,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e78c155bac5860e5).
 
-- [`archive\isError`](../../docs/core_catalog/bindings/archive.lm2#L13560)
+- [`archive\isError`](../../docs/core_catalog/bindings/archive.lm2#L16290)
 
   Most ZSTD_* functions returning a size_t value can be tested for error, using ZSTD_isError().
 
@@ -2182,7 +2182,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_isError`](../../docs/core_catalog/bindings/archive.lm2#L13560):**
+  **Call shape [`ZSTD_isError`](../../docs/core_catalog/bindings/archive.lm2#L16290):**
 
   ```lm2
   archive\zstd\isError(input_result)
@@ -2194,11 +2194,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9dd75f33780541a0).
 
-- [`archive\sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L11404)
+- [`archive\sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L16133)
 
   ZSTD_sizeof_*() : Requires v1.4.0+ These functions give the _current_ memory usage of selected object. Note that object memory usage can evolve (increase or decrease) over time.
 
-  **Call shape [`ZSTD_sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L11404):**
+  **Call shape [`ZSTD_sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L16133):**
 
   ```lm2
   archive\zstd\sizeof_CCtx(input_cctx)
@@ -2210,9 +2210,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_94accdbfaea32920).
 
-- [`archive\sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L11451)
+- [`archive\sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L16180)
 
-  **Call shape [`ZSTD_sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L11451):**
+  **Call shape [`ZSTD_sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L16180):**
 
   ```lm2
   archive\zstd\sizeof_CStream(input_zcs)
@@ -2224,9 +2224,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ca2a92c5df8c382a).
 
-- [`archive\sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L11461)
+- [`archive\sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L16190)
 
-  **Call shape [`ZSTD_sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L11461):**
+  **Call shape [`ZSTD_sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L16190):**
 
   ```lm2
   archive\zstd\sizeof_DCtx(input_dctx)
@@ -2238,9 +2238,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0831aef15fc5b10a).
 
-- [`archive\sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L11493)
+- [`archive\sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L16222)
 
-  **Call shape [`ZSTD_sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L11493):**
+  **Call shape [`ZSTD_sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L16222):**
 
   ```lm2
   archive\zstd\sizeof_DStream(input_zds)
@@ -2252,7 +2252,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_df7c54bc0fbf57d6).
 
-- [`archive\zstd\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L13358)
+- [`archive\zstd\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L15975)
 
   Return runtime library version, the value is (MAJOR*100*100 + MINOR*100 + RELEASE).
 
@@ -2264,7 +2264,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Source-grounded example from the component help. Expected result: 10600. Execution: NOT_RUN.
 
-  **Call shape [`ZSTD_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L13358):**
+  **Call shape [`ZSTD_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L15975):**
 
   ```lm2
   archive\zstd\versionNumber()
@@ -2276,11 +2276,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4ff949c990ba23b6).
 
-- [`archive\zstd\versionString`](../../docs/core_catalog/bindings/archive.lm2#L13239)
+- [`archive\zstd\versionString`](../../docs/core_catalog/bindings/archive.lm2#L15856)
 
   Return runtime library version, like "1.4.5". Requires v1.3.0+.
 
-  **Call shape [`ZSTD_versionString`](../../docs/core_catalog/bindings/archive.lm2#L13239):**
+  **Call shape [`ZSTD_versionString`](../../docs/core_catalog/bindings/archive.lm2#L15856):**
 
   ```lm2
   archive\zstd\versionString()
@@ -2292,9 +2292,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fb3d37ab8d5de945).
 
-- [`archive\zError`](../../docs/core_catalog/bindings/archive.lm2#L6872)
+- [`archive\zError`](../../docs/core_catalog/bindings/archive.lm2#L8436)
 
-  **Call shape [`zError`](../../docs/core_catalog/bindings/archive.lm2#L6872):**
+  **Call shape [`zError`](../../docs/core_catalog/bindings/archive.lm2#L8436):**
 
   ```lm2
   archive\miniz\zError(input_err)
@@ -2306,11 +2306,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_60cab15d4f2f811e).
 
-- [`archive\mz_error`](../../docs/core_catalog/bindings/archive.lm2#L6867)
+- [`archive\mz_error`](../../docs/core_catalog/bindings/archive.lm2#L8431)
 
   Returns a string description of the specified error code, or NULL if the error code is invalid.
 
-  **Call shape [`mz_error`](../../docs/core_catalog/bindings/archive.lm2#L6867):**
+  **Call shape [`mz_error`](../../docs/core_catalog/bindings/archive.lm2#L8431):**
 
   ```lm2
   archive\miniz\mz_error(input_err)
@@ -2322,11 +2322,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_4b26e7e3cf4f523a).
 
-- [`archive\mz_version`](../../docs/core_catalog/bindings/archive.lm2#L8341)
+- [`archive\mz_version`](../../docs/core_catalog/bindings/archive.lm2#L10181)
 
   Returns the version string of miniz.c.
 
-  **Call shape [`mz_version`](../../docs/core_catalog/bindings/archive.lm2#L8341):**
+  **Call shape [`mz_version`](../../docs/core_catalog/bindings/archive.lm2#L10181):**
 
   ```lm2
   archive\miniz\mz_version()
@@ -2338,11 +2338,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_52afddc21123888e).
 
-- [`archive\zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L11096)
+- [`archive\zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L13106)
 
   basic functions
 
-  **Call shape [`zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L11096):**
+  **Call shape [`zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L13106):**
 
   ```lm2
   archive\zlib\zlibVersion()
@@ -2354,11 +2354,11 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c55900f765c0a145).
 
-- [`archive\zlib\zError`](../../docs/core_catalog/bindings/archive.lm2#L10192)
+- [`archive\zlib\zError`](../../docs/core_catalog/bindings/archive.lm2#L12202)
 
   undocumented functions (not part of the zlib API)
 
-  **Call shape [`zError`](../../docs/core_catalog/bindings/archive.lm2#L10192):**
+  **Call shape [`zError`](../../docs/core_catalog/bindings/archive.lm2#L12202):**
 
   ```lm2
   archive\zlib\zError(input_arg1)
@@ -2378,7 +2378,7 @@ Read the exact version of the pinned Zstandard snapshot.
 ```lm2
 Examples:
     usage:
-        return: unsigned
+        return: uint
         run:
             return: archive\zstd\versionNumber()
 ```
@@ -2391,7 +2391,7 @@ C99Help_archives_zstd\Examples\usage\run()
 
 The check expects the native result: `10600`.
 
-[LMX example](../../docs/core_catalog/bindings/archives_zstd.help.lm2#L44) · [LMX test](../../docs/core_catalog/bindings/archives_zstd.help.lm2#L56)
+[LMX example](../../docs/core_catalog/bindings/archives_zstd.help.lm2#L45) · [LMX test](../../docs/core_catalog/bindings/archives_zstd.help.lm2#L57)
 
 Test execution status: `NOT_RUN`.
 
@@ -2404,11 +2404,11 @@ Test execution status: `NOT_RUN`.
 | `file`, `size`, `buf`, `filename`, `offset`, `origin`, `fd`, `len` | A file stream, byte buffer and its length; offset/origin select a position, while filename or fd selects the source. |
 | `lenLimit`, `curMatch`, `pos`, `son`, `distances`, `maxLen`, `numItems`, `subValue` | Repeated-sequence search state: length limit, current position and match candidate; distances receives match lengths and distances. |
 
-- [`archive\Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L5364)
+- [`archive\Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L6844)
 
   Delta.h -- Delta converter 2023-03-03 : Igor Pavlov : Public domain
 
-  **Call shape [`Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L5364):**
+  **Call shape [`Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L6844):**
 
   ```lm2
   archive\lzma_sdk\Delta_Init(input_state)
@@ -2420,9 +2420,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a5ff9fe9acfe68f4).
 
-- [`archive\GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L3417)
+- [`archive\GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L4874)
 
-  **Call shape [`GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L3417):**
+  **Call shape [`GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L4874):**
 
   ```lm2
   archive\lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_buffer input_son input__cyclicBufferPos input__cyclicBufferSize input__cutValue input_distances input_maxLen)
@@ -2434,11 +2434,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_76e59a883c275a6a).
 
-- [`archive\HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L6029)
+- [`archive\HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L7509)
 
   #pragma message(" ==== _GNU_SOURCE set") we need _GNU_SOURCE for cpu_set_t, if we compile for MUSL
 
-  **Call shape [`HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L6029):**
+  **Call shape [`HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L7509):**
 
   ```lm2
   archive\lzma_sdk\HandlePtr_Close(input_h)
@@ -2450,11 +2450,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_231a075e47eb45ea).
 
-- [`archive\HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L5157)
+- [`archive\HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L6442)
 
   Sort.h -- Sort functions : Igor Pavlov : Public domain
 
-  **Call shape [`HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L5157):**
+  **Call shape [`HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L6442):**
 
   ```lm2
   archive\lzma_sdk\HeapSort(input_p input_size)
@@ -2466,11 +2466,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c92c38cdfc7401b4).
 
-- [`archive\initStream`](../../docs/core_catalog/bindings/archive.lm2#L1421)
+- [`archive\initStream`](../../docs/core_catalog/bindings/archive.lm2#L2518)
 
   v1.9.0+ An LZ4_stream_t structure must be initialized at least once. This is automatically done when invoking LZ4_createStream(), but it's not when the structure is simply declared on stack (for example).
 
-  **Call shape [`LZ4_initStream`](../../docs/core_catalog/bindings/archive.lm2#L1421):**
+  **Call shape [`LZ4_initStream`](../../docs/core_catalog/bindings/archive.lm2#L2518):**
 
   ```lm2
   archive\lz4\initStream(input_stateBuffer input_size)
@@ -2482,11 +2482,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4d134e20d5a29623).
 
-- [`archive\initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L1408)
+- [`archive\initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2505)
 
   v1.9.0+ Required before first use of a statically allocated LZ4_streamHC_t. Before v1.9.0 : use LZ4_resetStreamHC() instead
 
-  **Call shape [`LZ4_initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L1408):**
+  **Call shape [`LZ4_initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2505):**
 
   ```lm2
   archive\lz4\initStreamHC(input_buffer input_size)
@@ -2518,11 +2518,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_61605422b5ff3e24).
 
-- [`archive\resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L1925)
+- [`archive\resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L2136)
 
   These functions compress data in successive blocks of any size, using previous blocks as dictionary, to improve compression ratio. One key assumption is that previous blocks (up to 64 KB) remain read-accessible while compressing next blocks. There is an exception for ring buffers, which can be smaller than 64 KB. Ring-buffer scenario is automatically detected and handled within LZ4_compress_HC_continue().
 
-  **Call shape [`LZ4_resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L1925):**
+  **Call shape [`LZ4_resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L2136):**
 
   ```lm2
   archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
@@ -2534,11 +2534,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_d6d68f9b9b0081ca).
 
-- [`archive\resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2495)
+- [`archive\resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2882)
 
   v1.9.0+ Use this to prepare an LZ4_stream_t for a new chain of dependent blocks (e.g., LZ4_compress_fast_continue()).
 
-  **Call shape [`LZ4_resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2495):**
+  **Call shape [`LZ4_resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2882):**
 
   ```lm2
   archive\lz4\resetStream_fast(input_streamPtr)
@@ -2550,9 +2550,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_c044169c122a1ba6).
 
-- [`archive\LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L5303)
+- [`archive\LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L6774)
 
-  **Call shape [`LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L5303):**
+  **Call shape [`LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L6774):**
 
   ```lm2
   archive\lzma_sdk\LoadSecurityDlls()
@@ -2564,9 +2564,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0c8db74485af222b).
 
-- [`archive\LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5308)
+- [`archive\LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6779)
 
-  **Call shape [`LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5308):**
+  **Call shape [`LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6779):**
 
   ```lm2
   archive\lzma_sdk\LzFindPrepare()
@@ -2578,11 +2578,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_83e70464d4cc3ad9).
 
-- [`archive\MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5663)
+- [`archive\MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7143)
 
   only for Mt part
 
-  **Call shape [`MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5663):**
+  **Call shape [`MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7143):**
 
   ```lm2
   archive\lzma_sdk\MatchFinderMt_Construct(input_p)
@@ -2594,9 +2594,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2decd468b05e047f).
 
-- [`archive\MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L4295)
+- [`archive\MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5575)
 
-  **Call shape [`MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L4295):**
+  **Call shape [`MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5575):**
 
   ```lm2
   archive\lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
@@ -2608,11 +2608,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f85d5c0243dc442b).
 
-- [`archive\MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L5654)
+- [`archive\MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L7134)
 
   call MatchFinderMt_InitMt() before IMatchFinder::Init()
 
-  **Call shape [`MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L5654):**
+  **Call shape [`MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L7134):**
 
   ```lm2
   archive\lzma_sdk\MatchFinderMt_InitMt(input_p)
@@ -2624,9 +2624,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_653465804516f13d).
 
-- [`archive\MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L5668)
+- [`archive\MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L7148)
 
-  **Call shape [`MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L5668):**
+  **Call shape [`MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L7148):**
 
   ```lm2
   archive\lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
@@ -2638,9 +2638,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3f477c10165e161d).
 
-- [`archive\MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5617)
+- [`archive\MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7097)
 
-  **Call shape [`MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5617):**
+  **Call shape [`MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7097):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Construct(input_p)
@@ -2652,11 +2652,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9386629ab08056eb).
 
-- [`archive\MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L5348)
+- [`archive\MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L6828)
 
   void MatchFinder_Init(CMatchFinder *p);
 
-  **Call shape [`MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L5348):**
+  **Call shape [`MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L6828):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Init(input_p)
@@ -2668,9 +2668,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c4a4fe4a12ab3a91).
 
-- [`archive\MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L5622)
+- [`archive\MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L7102)
 
-  **Call shape [`MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L5622):**
+  **Call shape [`MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L7102):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Init_4(input_p)
@@ -2682,11 +2682,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_7c5847136ffb4713).
 
-- [`archive\MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L5609)
+- [`archive\MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L7089)
 
   #define Inline_MatchFinder_IsFinishedOK(p) \ ((p)->streamEndWasReached \ && (p)->streamPos == (p)->pos \ && (!(p)->directInput || (p)->directInputRem == 0))
 
-  **Call shape [`MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L5609):**
+  **Call shape [`MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L7089):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_NeedMove(input_p)
@@ -2698,9 +2698,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5101770240f841b1).
 
-- [`archive\MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L3444)
+- [`archive\MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L4913)
 
-  **Call shape [`MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L3444):**
+  **Call shape [`MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L4913):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItems)
@@ -2712,9 +2712,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_04364e121ba41e3d).
 
-- [`archive\MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L5643)
+- [`archive\MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L7123)
 
-  **Call shape [`MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L5643):**
+  **Call shape [`MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L7123):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_ReadIfRequired(input_p)
@@ -2726,11 +2726,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_89f4e0a903af3406).
 
-- [`archive\My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L5270)
+- [`archive\My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L6750)
 
   DllSecur.h -- DLL loading for security 2023-03-03 : Igor Pavlov : Public domain
 
-  **Call shape [`My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L5270):**
+  **Call shape [`My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L6750):**
 
   ```lm2
   archive\lzma_sdk\My_SetDefaultDllDirectories()
@@ -2742,9 +2742,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e9065355e35f6e3e).
 
-- [`archive\Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5791)
+- [`archive\Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7271)
 
-  **Call shape [`Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5791):**
+  **Call shape [`Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7271):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_Construct(input_p)
@@ -2756,9 +2756,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_4ad7b33260f1f11d).
 
-- [`archive\Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L4501)
+- [`archive\Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L5781)
 
-  **Call shape [`Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L4501):**
+  **Call shape [`Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L5781):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
@@ -2770,9 +2770,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_463e36d7276ad98c).
 
-- [`archive\Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L4515)
+- [`archive\Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L5795)
 
-  **Call shape [`Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L4515):**
+  **Call shape [`Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L5795):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
@@ -2784,9 +2784,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_268116de36e5df14).
 
-- [`archive\Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L5796)
+- [`archive\Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L7276)
 
-  **Call shape [`Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L5796):**
+  **Call shape [`Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L7276):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_Update1(input_p)
@@ -2798,9 +2798,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9a420dc2b9529c3e).
 
-- [`archive\Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L5801)
+- [`archive\Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L7281)
 
-  **Call shape [`Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L5801):**
+  **Call shape [`Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L7281):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_Update1_0(input_p)
@@ -2812,11 +2812,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_67008ba256df9164).
 
-- [`archive\Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L5808)
+- [`archive\Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L7288)
 
   void Ppmd7_UpdateBin(CPpmd7 *p) { unsigned freq = p->FoundState->Freq; p->FoundState->Freq = (Byte)(freq + (freq < 128)); p->PrevSuccess = 1; p->RunLength++; Ppmd7_NextContext(p); }
 
-  **Call shape [`Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L5808):**
+  **Call shape [`Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L7288):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7_Update2(input_p)
@@ -2828,9 +2828,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f4cfc7d0816c0c7f).
 
-- [`archive\XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L4850)
+- [`archive\XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L6130)
 
-  **Call shape [`XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L4850):**
+  **Call shape [`XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L6130):**
 
   ```lm2
   archive\lzma_sdk\XzCheck_Final(input_p input_digest)
@@ -2842,9 +2842,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_87cb8e97d322f752).
 
-- [`archive\XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L4861)
+- [`archive\XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L6141)
 
-  **Call shape [`XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L4861):**
+  **Call shape [`XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L6141):**
 
   ```lm2
   archive\lzma_sdk\XzCheck_Init(input_p input_mode)
@@ -2856,9 +2856,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_722b45497f850207).
 
-- [`archive\XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L4838)
+- [`archive\XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L6118)
 
-  **Call shape [`XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L4838):**
+  **Call shape [`XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L6118):**
 
   ```lm2
   archive\lzma_sdk\XzCheck_Update(input_p input_data input_size)
@@ -2870,9 +2870,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_49f8f083c267fd22).
 
-- [`archive\XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L5979)
+- [`archive\XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L7459)
 
-  **Call shape [`XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L5979):**
+  **Call shape [`XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L7459):**
 
   ```lm2
   archive\lzma_sdk\XzStatInfo_Clear(input_p)
@@ -2884,9 +2884,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_50f69c9e8bc1bf20).
 
-- [`archive\Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5988)
+- [`archive\Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7468)
 
-  **Call shape [`Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5988):**
+  **Call shape [`Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7468):**
 
   ```lm2
   archive\lzma_sdk\Xz_Construct(input_p)
@@ -2898,9 +2898,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_fcdd9923d1554325).
 
-- [`archive\Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L4885)
+- [`archive\Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L6165)
 
-  **Call shape [`Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L4885):**
+  **Call shape [`Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L6165):**
 
   ```lm2
   archive\lzma_sdk\Xz_ParseHeader(input_p input_buf)
@@ -2912,9 +2912,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_204286e8e6b2c457).
 
-- [`archive\Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L4873)
+- [`archive\Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L6153)
 
-  **Call shape [`Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L4873):**
+  **Call shape [`Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L6153):**
 
   ```lm2
   archive\lzma_sdk\Xz_ReadHeader(input_p input_inStream)
@@ -2926,11 +2926,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_208413b13a59d0cf).
 
-- [`archive\Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L3515)
+- [`archive\Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L6485)
 
   Xz.h - Xz interface Igor Pavlov : Public domain
 
-  **Call shape [`Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L3515):**
+  **Call shape [`Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L6485):**
 
   ```lm2
   archive\lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
@@ -2942,9 +2942,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ee478932fdf30738).
 
-- [`archive\Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L5025)
+- [`archive\Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L6310)
 
-  **Call shape [`Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L5025):**
+  **Call shape [`Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L6310):**
 
   ```lm2
   archive\lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func input_alloc)
@@ -2956,9 +2956,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_fc3533fc3bb7331a).
 
-- [`archive\Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L3849)
+- [`archive\Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L5121)
 
-  **Call shape [`Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L3849):**
+  **Call shape [`Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L5121):**
 
   ```lm2
   archive\lzma_sdk\Xz_WriteVarInt(input_buf input_v)
@@ -2970,9 +2970,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e35c24a860241f74).
 
-- [`archive\Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6018)
+- [`archive\Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7498)
 
-  **Call shape [`Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6018):**
+  **Call shape [`Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7498):**
 
   ```lm2
   archive\lzma_sdk\Xzs_Construct(input_p)
@@ -2984,11 +2984,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5abc4ae0f7388288).
 
-- [`archive\Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L4998)
+- [`archive\Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L6283)
 
   Xzs_ReadBackward() must be called for empty CXzs object. Xzs_ReadBackward() can return non empty object with (p->num != 0) even in case of error.
 
-  **Call shape [`Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L4998):**
+  **Call shape [`Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L6283):**
 
   ```lm2
   archive\lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input_progress input_alloc)
@@ -3000,11 +3000,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3d5563a82d6a5a9c).
 
-- [`archive\CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L12253)
+- [`archive\CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14482)
 
   There are 2 different things that can be reset, independently or jointly : - The session : will stop compressing current frame, and make CCtx ready to start a new one. Useful after an error, or to interrupt any ongoing compression. Any internal data not yet flushed is cancelled. With nbWorkers >= 1, it waits for the jobs already started to complete. Compression parameters and dictionary remain unchanged. They will be used to compress next frame. Resetting session never fails. - The parameters : changes all parameters back to "default". This also removes any reference to any dictionary or external sequence producer. Parameters can only be changed between 2 sessions (i.e. no compression is currently ongoing) otherwise the reset fails, and function returns an error value (which can be tested using ZSTD_isError()) - Both : similar to resetting the session, followed by resetting parameters.
 
-  **Call shape [`ZSTD_CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L12253):**
+  **Call shape [`ZSTD_CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14482):**
 
   ```lm2
   archive\zstd\CCtx_reset(input_cctx input_reset)
@@ -3016,13 +3016,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d7bc88eb5f8d7f87).
 
-- [`archive\DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L12829)
+- [`archive\DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L15058)
 
   Return a DCtx to clean state. Session and parameters can be reset jointly or separately. ZSTD_reset_parameters can only be used when no frame is being decompressed; otherwise it returns ZSTD_error_stage_wrong without resetting the parameters. ZSTD_reset_session_and_parameters also abandons any active frame. A successful parameter reset discards any referenced prefix or dictionary. See ZSTD_DCtx_refPrefix() for the effect of a session-only reset on a prefix.
 
   **Result:** : 0, or an error code, which can be tested with ZSTD_isError()
 
-  **Call shape [`ZSTD_DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L12829):**
+  **Call shape [`ZSTD_DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L15058):**
 
   ```lm2
   archive\zstd\DCtx_reset(input_dctx input_reset)
@@ -3034,11 +3034,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_49eb19328ba53014).
 
-- [`archive\defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13248)
+- [`archive\defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15865)
 
   < default compression level, specified by ZSTD_CLEVEL_DEFAULT, requires v1.5.0+
 
-  **Call shape [`ZSTD_defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13248):**
+  **Call shape [`ZSTD_defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15865):**
 
   ```lm2
   archive\zstd\defaultCLevel()
@@ -3050,11 +3050,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_dfaf2482220625de).
 
-- [`archive\endStream`](../../docs/core_catalog/bindings/archive.lm2#L12788)
+- [`archive\endStream`](../../docs/core_catalog/bindings/archive.lm2#L15017)
 
   Equivalent to ZSTD_compressStream2(zcs, output, &emptyInput, ZSTD_e_end).
 
-  **Call shape [`ZSTD_endStream`](../../docs/core_catalog/bindings/archive.lm2#L12788):**
+  **Call shape [`ZSTD_endStream`](../../docs/core_catalog/bindings/archive.lm2#L15017):**
 
   ```lm2
   archive\zstd\endStream(input_zcs input_output)
@@ -3066,11 +3066,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fe1d50c3f54854fe).
 
-- [`archive\flushStream`](../../docs/core_catalog/bindings/archive.lm2#L12795)
+- [`archive\flushStream`](../../docs/core_catalog/bindings/archive.lm2#L15024)
 
   Equivalent to ZSTD_compressStream2(zcs, output, &emptyInput, ZSTD_e_flush).
 
-  **Call shape [`ZSTD_flushStream`](../../docs/core_catalog/bindings/archive.lm2#L12795):**
+  **Call shape [`ZSTD_flushStream`](../../docs/core_catalog/bindings/archive.lm2#L15024):**
 
   ```lm2
   archive\zstd\flushStream(input_zcs input_output)
@@ -3082,11 +3082,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0edae9e26573f9c2).
 
-- [`archive\initCStream`](../../docs/core_catalog/bindings/archive.lm2#L12775)
+- [`archive\initCStream`](../../docs/core_catalog/bindings/archive.lm2#L15004)
 
   Equivalent to:
 
-  **Call shape [`ZSTD_initCStream`](../../docs/core_catalog/bindings/archive.lm2#L12775):**
+  **Call shape [`ZSTD_initCStream`](../../docs/core_catalog/bindings/archive.lm2#L15004):**
 
   ```lm2
   archive\zstd\initCStream(input_zcs input_compressionLevel)
@@ -3106,11 +3106,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_36ff9e540b219002).
 
-- [`archive\initDStream`](../../docs/core_catalog/bindings/archive.lm2#L13482)
+- [`archive\initDStream`](../../docs/core_catalog/bindings/archive.lm2#L16099)
 
   Initialize/reset DStream state for new decompression operation. Call before new decompression operation using same DStream.
 
-  **Call shape [`ZSTD_initDStream`](../../docs/core_catalog/bindings/archive.lm2#L13482):**
+  **Call shape [`ZSTD_initDStream`](../../docs/core_catalog/bindings/archive.lm2#L16099):**
 
   ```lm2
   archive\zstd\initDStream(input_zds)
@@ -3122,7 +3122,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4b578587d85d89db).
 
-- [`archive\initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L11910)
+- [`archive\initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15440)
 
   ZSTD_initStatic*() : Initialize an object using a pre-allocated fixed-size buffer. Provided pointer *must be 8-bytes aligned*. Buffer must outlive object. how large workspace must be to support target scenario.
 
@@ -3143,7 +3143,7 @@ Test execution status: `NOT_RUN`.
   Limitation 2 : static cctx currently not compatible with multi-threading.
   Limitation 3 : static dctx is incompatible with legacy support.
 
-  **Call shape [`ZSTD_initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L11910):**
+  **Call shape [`ZSTD_initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15440):**
 
   ```lm2
   archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
@@ -3155,11 +3155,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b674299c1eca324c).
 
-- [`archive\initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L11922)
+- [`archive\initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L15452)
 
   < same as ZSTD_initStaticCCtx()
 
-  **Call shape [`ZSTD_initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L11922):**
+  **Call shape [`ZSTD_initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L15452):**
 
   ```lm2
   archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
@@ -3171,9 +3171,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bcd3b262c5c0ff73).
 
-- [`archive\initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L11933)
+- [`archive\initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15463)
 
-  **Call shape [`ZSTD_initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L11933):**
+  **Call shape [`ZSTD_initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15463):**
 
   ```lm2
   archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
@@ -3185,11 +3185,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_eb12b2fe87c7e12e).
 
-- [`archive\initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L11945)
+- [`archive\initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L15475)
 
   < same as ZSTD_initStaticDCtx()
 
-  **Call shape [`ZSTD_initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L11945):**
+  **Call shape [`ZSTD_initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L15475):**
 
   ```lm2
   archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
@@ -3201,11 +3201,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_956e2742c7fd5dd6).
 
-- [`archive\isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L13257)
+- [`archive\isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L15874)
 
   Returns 1 if the library is built using standard compilation flags, and participates in determinism guarantees with other builds of the same version. If this function returns 0, it means the library was compiled with non-standard compilation flags that change the output of the compressor. This is mainly used for Zstd's determinism test suite, which is only run when this function returns 1.
 
-  **Call shape [`ZSTD_isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L13257):**
+  **Call shape [`ZSTD_isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L15874):**
 
   ```lm2
   archive\zstd\isDeterministicBuild()
@@ -3217,11 +3217,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b631dccf97cf6f6a).
 
-- [`archive\maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13263)
+- [`archive\maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15880)
 
   < maximum compression level available
 
-  **Call shape [`ZSTD_maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13263):**
+  **Call shape [`ZSTD_maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15880):**
 
   ```lm2
   archive\zstd\maxCLevel()
@@ -3233,11 +3233,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4e215c2c331de2c6).
 
-- [`archive\minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13269)
+- [`archive\minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15886)
 
   < minimum negative compression level allowed, requires v1.4.0+
 
-  **Call shape [`ZSTD_minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13269):**
+  **Call shape [`ZSTD_minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15886):**
 
   ```lm2
   archive\zstd\minCLevel()
@@ -3249,9 +3249,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_97ca6b7d954da259).
 
-- [`archive\nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L13429)
+- [`archive\nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L16046)
 
-  **Call shape [`ZSTD_nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L13429):**
+  **Call shape [`ZSTD_nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L16046):**
 
   ```lm2
   archive\zstd\nextInputType(input_dctx)
@@ -3279,7 +3279,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8a854b1a8d75c682).
 
-- [`archive\toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L13380)
+- [`archive\toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L15997)
 
   Tell how many bytes are ready to be flushed immediately. Useful for multithreading scenarios (nbWorkers >= 1). Probe the oldest active job, defined as oldest job not yet entirely flushed, and check its output buffer.
 
@@ -3291,7 +3291,7 @@ Test execution status: `NOT_RUN`.
   therefore flush speed is limited by production speed of oldest job
   irrespective of the speed of concurrent (and newer) jobs.
 
-  **Call shape [`ZSTD_toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L13380):**
+  **Call shape [`ZSTD_toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L15997):**
 
   ```lm2
   archive\zstd\toFlushNow(input_cctx)
@@ -3303,11 +3303,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4838977939ca9de9).
 
-- [`archive\call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L9078)
+- [`archive\call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L10940)
 
   #define ZSEEK64(filefunc,filestream,pos,mode) ((*((filefunc).zseek64_file)) ((filefunc).opaque,filestream,pos,mode))
 
-  **Call shape [`call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L9078):**
+  **Call shape [`call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L10940):**
 
   ```lm2
   archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
@@ -3319,9 +3319,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_543c76eec78cad8d).
 
-- [`archive\call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L9062)
+- [`archive\call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L10968)
 
-  **Call shape [`call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L9062):**
+  **Call shape [`call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L10968):**
 
   ```lm2
   archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input_origin)
@@ -3333,9 +3333,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_ec8ac7575e83e714).
 
-- [`archive\call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L9090)
+- [`archive\call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L10952)
 
-  **Call shape [`call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L9090):**
+  **Call shape [`call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L10952):**
 
   ```lm2
   archive\minizip\call_ztell64(input_pfilefunc input_filestream)
@@ -3347,11 +3347,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_1b1f2f90001348d1).
 
-- [`archive\gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L10383)
+- [`archive\gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L12342)
 
   Associate a gzFile with the file descriptor fd. File descriptors are obtained from calls like open, dup, creat, pipe or fileno (if the file has been previously opened with fopen). The mode parameter is as in gzopen. An 'e' in mode will set fd's flag to close the file on an execve() call. An 'N' in mode will set fd's non-blocking flag.
 
-  **Call shape [`gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L10383):**
+  **Call shape [`gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L12342):**
 
   ```lm2
   archive\zlib\gzbuffer(input_file input_size)
@@ -3363,11 +3363,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_a1e00c410ab43255).
 
-- [`archive\gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L9943)
+- [`archive\gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L12134)
 
   Return true (1) if the end-of-file indicator for file has been set while reading, false (0) otherwise. Note that the end-of-file indicator is set only if the read tried to go past the end of the input, but came up short. Therefore, just like feof(), gzeof() may return false even if there is no more data to read, in the event that the last read request was for the exact number of bytes remaining in the input file. This will happen if the input file size is an exact multiple of the buffer size.
 
-  **Call shape [`gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L9943):**
+  **Call shape [`gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L12134):**
 
   ```lm2
   archive\zlib\gzdirect(input_file)
@@ -3379,11 +3379,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0a6af755a632c4c0).
 
-- [`archive\gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L10950)
+- [`archive\gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L12419)
 
   ZEXTERN gzFile ZEXPORT gzopen(const char *path, const char *mode);
 
-  **Call shape [`gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L10950):**
+  **Call shape [`gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L12419):**
 
   ```lm2
   archive\zlib\gzdopen(input_fd input_mode)
@@ -3395,11 +3395,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_9a76d5faa4712f98).
 
-- [`archive\gzfread`](../../docs/core_catalog/bindings/archive.lm2#L10520)
+- [`archive\gzfread`](../../docs/core_catalog/bindings/archive.lm2#L12694)
 
   Read and decompress up to len uncompressed bytes from file into buf. If the input file is not in gzip format, gzread copies the given number of bytes into the buffer directly from the file.
 
-  **Call shape [`gzfread`](../../docs/core_catalog/bindings/archive.lm2#L10520):**
+  **Call shape [`gzfread`](../../docs/core_catalog/bindings/archive.lm2#L12694):**
 
   ```lm2
   archive\zlib\gzfread(input_buf input_size input_nitems input_file)
@@ -3411,11 +3411,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_9098d5c5caac5b42).
 
-- [`archive\gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L10539)
+- [`archive\gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L12713)
 
   Compress and write the len uncompressed bytes at buf to file. gzwrite returns the number of uncompressed bytes written, or 0 in case of error or if len is 0. If the write destination is non-blocking, then gzwrite() may return a number of bytes written that is not 0 and less than len.
 
-  **Call shape [`gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L10539):**
+  **Call shape [`gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L12713):**
 
   ```lm2
   archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
@@ -3427,11 +3427,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_a868d4771011d947).
 
-- [`archive\gzgets`](../../docs/core_catalog/bindings/archive.lm2#L10351)
+- [`archive\gzgets`](../../docs/core_catalog/bindings/archive.lm2#L12310)
 
   Compress and write the given null-terminated string s to file, excluding the terminating null character.
 
-  **Call shape [`gzgets`](../../docs/core_catalog/bindings/archive.lm2#L10351):**
+  **Call shape [`gzgets`](../../docs/core_catalog/bindings/archive.lm2#L12310):**
 
   ```lm2
   archive\zlib\gzgets(input_file input_buf input_len)
@@ -3443,11 +3443,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_286f3946baacb07a).
 
-- [`archive\gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L9903)
+- [`archive\gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L12094)
 
   -- see zlib.h --
 
-  **Call shape [`gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L9903):**
+  **Call shape [`gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L12094):**
 
   ```lm2
   archive\zlib\gzoffset(input_arg1)
@@ -3459,11 +3459,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_823ffe2616e2fc21).
 
-- [`archive\gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L9887)
+- [`archive\gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L12078)
 
   -- see zlib.h --
 
-  **Call shape [`gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L9887):**
+  **Call shape [`gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L12078):**
 
   ```lm2
   archive\zlib\gzoffset64(input_arg1)
@@ -3475,11 +3475,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_18ac386cd974b6da).
 
-- [`archive\gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L9968)
+- [`archive\gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L12159)
 
   ZEXTERN z_off_t ZEXPORT gzseek(gzFile file, z_off_t offset, int whence);
 
-  **Call shape [`gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L9968):**
+  **Call shape [`gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L12159):**
 
   ```lm2
   archive\zlib\gzrewind(input_file)
@@ -3491,11 +3491,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_39d5fe2fcc1c1a22).
 
-- [`archive\gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L10937)
+- [`archive\gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L12434)
 
   Read and decompress one byte from file. gzgetc returns this byte or -1 in case of end of file or error. If some data was read before an error, then that data is returned until exhausted, after which the next call will return -1 to signal the error.
 
-  **Call shape [`gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L10937):**
+  **Call shape [`gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L12434):**
 
   ```lm2
   archive\zlib\gzungetc(input_c input_file)
@@ -3507,11 +3507,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_4ae43767855c2781).
 
-- [`archive\gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L10223)
+- [`archive\gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L12246)
 
   -- see zlib.h --
 
-  **Call shape [`gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L10223):**
+  **Call shape [`gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L12246):**
 
   ```lm2
   archive\zlib\gzvprintf(input_file input_format input_va)
@@ -3523,11 +3523,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_a065b82e35cc92ed).
 
-- [`archive\zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L11115)
+- [`archive\zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L13125)
 
   All memory allocated by inflateBackInit() is freed.
 
-  **Call shape [`zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L11115):**
+  **Call shape [`zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L13125):**
 
   ```lm2
   archive\zlib\zlibCompileFlags()
@@ -3539,9 +3539,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_348355c35ddef6e6).
 
-- [`archive\MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L5627)
+- [`archive\MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L7107)
 
-  **Call shape [`MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L5627):**
+  **Call shape [`MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L7107):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Init_HighHash(input_p)
@@ -3553,9 +3553,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a85fa87d89593bbb).
 
-- [`archive\MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L5632)
+- [`archive\MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L7112)
 
-  **Call shape [`MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L5632):**
+  **Call shape [`MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L7112):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_Init_LowHash(input_p)

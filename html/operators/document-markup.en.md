@@ -10,11 +10,11 @@ Group: `document\markup`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| ezXML | [Help](../../docs/core_catalog/bindings/documents_ezxml.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L61867) | Parse XML into trees with borrowed attribute/text strings. |
-| Gumbo | [Help](../../docs/core_catalog/bindings/documents_gumbo.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L62127) | HTML5 document parsing and bounded string/vector helpers. |
-| MD4C | [Help](../../docs/core_catalog/bindings/documents_md4c.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L62299) | Markdown parsing through synchronous block, span and text callbacks. |
-| yxml | [Help](../../docs/core_catalog/bindings/documents_yxml.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L62344) | Parse XML one byte at a time with caller-owned parser and stack storage. |
-| Expat | [Help](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L60870) | Streaming XML parsing with handlers for elements with attributes and character data. |
+| ezXML | [Help](../../docs/core_catalog/bindings/documents_ezxml.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68138) | Parse XML into trees with borrowed attribute/text strings. |
+| Gumbo | [Help](../../docs/core_catalog/bindings/documents_gumbo.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68408) | HTML5 document parsing and bounded string/vector helpers. |
+| MD4C | [Help](../../docs/core_catalog/bindings/documents_md4c.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68660) | Markdown parsing through synchronous block, span and text callbacks. |
+| yxml | [Help](../../docs/core_catalog/bindings/documents_yxml.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68745) | Parse XML one byte at a time with caller-owned parser and stack storage. |
+| Expat | [Help](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L66771) | Streaming XML parsing with handlers for elements with attributes and character data. |
 
 ## Contents
 
@@ -34,9 +34,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 | `len`, `isFinal`, `s`, `buffer`, `text`, `size`, `buffer_length`, `userdata` | An input-text chunk and byte length; isFinal ends the Expat stream. MD4C delivers HTML output chunks to process_output with userdata. |
 | `encoding`, `namespaceSeparator`, `handler`, `memsuite` | Event callbacks and their state, encoding and Expat’s namespace-name separator. Memsuite supplies compatible parser allocators. |
 
-- [`document\markup\XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L61456)
+- [`document\markup\XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67868)
 
-  **Call shape [`XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L61456):**
+  **Call shape [`XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67868):**
 
   ```lm2
   document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
@@ -48,9 +48,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_c0746902cd2ae0dd).
 
-- [`document\markup\XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L61472)
+- [`document\markup\XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L67589)
 
-  **Call shape [`XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L61472):**
+  **Call shape [`XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L67589):**
 
   ```lm2
   document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
@@ -62,9 +62,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_05824a9ffe42e3ee).
 
-- [`document\markup\XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L61488)
+- [`document\markup\XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L67605)
 
-  **Call shape [`XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L61488):**
+  **Call shape [`XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L67605):**
 
   ```lm2
   document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
@@ -76,9 +76,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_5e8706ef1c7c4a01).
 
-- [`document\markup\XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L61572)
+- [`document\markup\XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L67767)
 
-  **Call shape [`XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L61572):**
+  **Call shape [`XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L67767):**
 
   ```lm2
   document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
@@ -90,7 +90,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_0b4f821583baddb2).
 
-- [`document\markup\XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61665)
+- [`document\markup\XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67908)
 
   **Upstream usage excerpt:**
 
@@ -112,7 +112,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-  **Call shape [`XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61665):**
+  **Call shape [`XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67908):**
 
   ```lm2
   document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
@@ -124,7 +124,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_49d7a904d935c5d9).
 
-- [`document\markup\XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L60976)
+- [`document\markup\XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67987)
 
   **Upstream usage excerpt:**
 
@@ -146,7 +146,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-  **Call shape [`XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L60976):**
+  **Call shape [`XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67987):**
 
   ```lm2
   document\markup\expat\XML_ParserCreate(input_encoding)
@@ -158,9 +158,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_4ee9f74c4d42665e).
 
-- [`document\markup\XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L61677)
+- [`document\markup\XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L67938)
 
-  **Call shape [`XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L61677):**
+  **Call shape [`XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L67938):**
 
   ```lm2
   document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
@@ -172,9 +172,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_86661bd30cfac284).
 
-- [`document\markup\XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L61691)
+- [`document\markup\XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L67952)
 
-  **Call shape [`XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L61691):**
+  **Call shape [`XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L67952):**
 
   ```lm2
   document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
@@ -186,7 +186,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_62bc54b9f78c93c4).
 
-- [`document\markup\XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L60951)
+- [`document\markup\XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L67032)
 
   **Upstream usage excerpt:**
 
@@ -208,7 +208,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-  **Call shape [`XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L60951):**
+  **Call shape [`XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L67032):**
 
   ```lm2
   document\markup\expat\XML_ParserFree(input_parser)
@@ -220,9 +220,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_f0c0f3421de2450d).
 
-- [`document\markup\XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L61431)
+- [`document\markup\XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L67843)
 
-  **Call shape [`XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L61431):**
+  **Call shape [`XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L67843):**
 
   ```lm2
   document\markup\expat\XML_ParserReset(input_parser input_encoding)
@@ -234,9 +234,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_4d8855cb3ef63ed4).
 
-- [`document\markup\XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L60896)
+- [`document\markup\XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L66968)
 
-  **Call shape [`XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L60896):**
+  **Call shape [`XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L66968):**
 
   ```lm2
   document\markup\expat\XML_ResumeParser(input_parser)
@@ -248,9 +248,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_fb0a37ff6a66a134).
 
-- [`document\markup\XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L60999)
+- [`document\markup\XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L67260)
 
-  **Call shape [`XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L60999):**
+  **Call shape [`XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L67260):**
 
   ```lm2
   document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
@@ -262,9 +262,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_8bf773e1af9d9c4d).
 
-- [`document\markup\XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61301)
+- [`document\markup\XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67562)
 
-  **Call shape [`XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61301):**
+  **Call shape [`XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67562):**
 
   ```lm2
   document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
@@ -276,7 +276,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_5ea75af69220e706).
 
-- [`document\markup\XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L61010)
+- [`document\markup\XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L67271)
 
   **Upstream usage excerpt:**
 
@@ -298,7 +298,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-  **Call shape [`XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L61010):**
+  **Call shape [`XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L67271):**
 
   ```lm2
   document\markup\expat\XML_StopParser(input_parser input_resumable)
@@ -310,9 +310,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_0295af201fc02376).
 
-- [`document\markup\XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L60956)
+- [`document\markup\XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67037)
 
-  **Call shape [`XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L60956):**
+  **Call shape [`XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67037):**
 
   ```lm2
   document\markup\expat\XML_UseParserAsHandlerArg(input_parser)
@@ -324,11 +324,11 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e8720628062353ae).
 
-- [`document\markup\ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L61938)
+- [`document\markup\ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L68219)
 
   A wrapper for ezxml_parse_str() that accepts a file descriptor. First attempts to mem map the file. Failing that, reads the file into memory. Returns NULL on failure.
 
-  **Call shape [`ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L61938):**
+  **Call shape [`ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L68219):**
 
   ```lm2
   document\markup\ezxml\ezxml_parse_fd(input_fd)
@@ -340,11 +340,11 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e05c0ef009c8dde9).
 
-- [`document\markup\ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L61916)
+- [`document\markup\ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L68147)
 
   a wrapper for ezxml_parse_fd() that accepts a file name
 
-  **Call shape [`ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L61916):**
+  **Call shape [`ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L68147):**
 
   ```lm2
   document\markup\ezxml\ezxml_parse_file(input_file)
@@ -356,11 +356,11 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_465a455d60beba97).
 
-- [`document\markup\ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L62088)
+- [`document\markup\ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L68369)
 
   Wrapper for ezxml_parse_str() that accepts a file stream. Reads the entire stream into memory and then parses it. For xml files, use ezxml_parse_file() or ezxml_parse_fd()
 
-  **Call shape [`ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L62088):**
+  **Call shape [`ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L68369):**
 
   ```lm2
   document\markup\ezxml\ezxml_parse_fp(input_fp)
@@ -372,11 +372,11 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_1db9d26b8a0fa878).
 
-- [`document\markup\ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L62076)
+- [`document\markup\ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L68357)
 
   Given a string of xml data and its length, parses it and creates an ezxml structure. For efficiency, modifies the data by adding null terminators and decoding ampersand sequences. If you don't want this, copy the data and pass in the copy. Returns NULL on failure.
 
-  **Call shape [`ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L62076):**
+  **Call shape [`ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L68357):**
 
   ```lm2
   document\markup\ezxml\ezxml_parse_str(input_s input_len)
@@ -388,11 +388,11 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_fda3a8e750816438).
 
-- [`document\markup\gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L62182)
+- [`document\markup\gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L68510)
 
   Parses a buffer of UTF8 text into an GumboNode parse tree. The buffer must live at least as long as the parse tree, as some fields (eg. original_text) point directly into the original buffer.
 
-  **Call shape [`gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L62182):**
+  **Call shape [`gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L68510):**
 
   ```lm2
   document\markup\gumbo\gumbo_parse(input_buffer)
@@ -404,7 +404,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_c9ebbb232ddc24bc).
 
-- [`document\markup\gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L62208)
+- [`document\markup\gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L68562)
 
   Extended version of gumbo_parse that takes an explicit options structure, buffer, and length.
 
@@ -427,7 +427,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: HTML-файл пользователя.
 
-  **Call shape [`gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L62208):**
+  **Call shape [`gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L68562):**
 
   ```lm2
   document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
@@ -439,11 +439,11 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_53d532c4109be566).
 
-- [`document\markup\md_parse`](../../docs/core_catalog/bindings/document.lm2#L62337)
+- [`document\markup\md_parse`](../../docs/core_catalog/bindings/document.lm2#L68738)
 
   Parse the Markdown document stored in the string 'text' of size 'size'. The parser provides callbacks to be called during the parsing so the caller can render the document on the screen or convert the Markdown to another format.
 
-  **Call shape [`md_parse`](../../docs/core_catalog/bindings/document.lm2#L62337):**
+  **Call shape [`md_parse`](../../docs/core_catalog/bindings/document.lm2#L68738):**
 
   ```lm2
   document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
@@ -455,9 +455,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_md4c.md#method-capi_30bf1b1fd3228f1f).
 
-- [`document\markup\yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L62369)
+- [`document\markup\yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L68770)
 
-  **Call shape [`yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L62369):**
+  **Call shape [`yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L68770):**
 
   ```lm2
   document\markup\yxml\yxml_parse(input_arg1 input_arg2)
@@ -479,9 +479,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: text
-        c.MD_SIZE: size
-        c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: parser
+        @document\markup\md4c\const_MD_CHAR: text
+        document\markup\md4c\MD_SIZE: size
+        @document\markup\md4c\const_MD_PARSER: parser
         @: userdata
         return: int
         run:
@@ -512,7 +512,7 @@ The check observes the result and output data:
 | Read the concatenated MD_TEXT_NORMAL bytes inside the heading. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[72]` |
 | Return 1 only for this recorded order: enter DOC, enter H, text NORMAL, leave H, leave DOC. Observe the callback log, not a prefilled success flag. | `1` |
 
-[LMX example](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L68) · [LMX test](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L108)
+[LMX example](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L69) · [LMX test](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L109)
 
 Test execution status: `NOT_RUN`.
 
@@ -526,9 +526,9 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 | `xml`, `parser` | The selected library’s parser or parsed document. Options configures Gumbo and is also used when releasing output. |
 | `name`, `off` | An ezXML element/attribute name/value, same-name child index and insertion target; off specifies text position for insertion. |
 
-- [`document\markup\XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L61708)
+- [`document\markup\XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L67969)
 
-  **Call shape [`XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L61708):**
+  **Call shape [`XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L67969):**
 
   ```lm2
   document\markup\expat\XML_GetFeatureList()
@@ -540,9 +540,9 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_11b025eec4a97283).
 
-- [`document\markup\XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L60987)
+- [`document\markup\XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67248)
 
-  **Call shape [`XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L60987):**
+  **Call shape [`XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67248):**
 
   ```lm2
   document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
@@ -554,11 +554,11 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e8787e17092ed803).
 
-- [`document\markup\ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L62034)
+- [`document\markup\ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L68300)
 
   Adds a child tag. off is the offset of the child tag relative to the start of the parent tag's character content. Returns the child tag.
 
-  **Call shape [`ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L62034):**
+  **Call shape [`ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L68300):**
 
   ```lm2
   document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
@@ -570,11 +570,11 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_5e5993d402406093).
 
-- [`document\markup\ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L61978)
+- [`document\markup\ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L68244)
 
   returns the first child tag (one level deeper) with the given name or NULL if not found
 
-  **Call shape [`ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L61978):**
+  **Call shape [`ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L68244):**
 
   ```lm2
   document\markup\ezxml\ezxml_child(input_xml input_name)
@@ -599,9 +599,9 @@ Expat handlers receive parsing events, while position and error queries describe
 | `handler`, `start`, `end`, `userData`, `encodingHandlerData`, `arg`, `encoding` | Event callbacks and their state, encoding and Expat’s namespace-name separator. Memsuite supplies compatible parser allocators. |
 | `property`, `value`, `activationThresholdBytes`, `maximumAmplificationFactor`, `hash_salt`, `entropy`, `parsing`, `do_nst` | A parser property/value, amplification limit, hash salt and DTD/namespace settings. ThresholdBytes counts input bytes. |
 
-- [`document\markup\XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L60946)
+- [`document\markup\XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L67027)
 
-  **Call shape [`XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L60946):**
+  **Call shape [`XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L67027):**
 
   ```lm2
   document\markup\expat\XML_DefaultCurrent(input_parser)
@@ -613,9 +613,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_5e236de9a4cbdf48).
 
-- [`document\markup\XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61512)
+- [`document\markup\XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67920)
 
-  **Call shape [`XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61512):**
+  **Call shape [`XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67920):**
 
   ```lm2
   document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
@@ -627,9 +627,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_a767b61602670e98).
 
-- [`document\markup\XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61530)
+- [`document\markup\XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67725)
 
-  **Call shape [`XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61530):**
+  **Call shape [`XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67725):**
 
   ```lm2
   document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
@@ -641,9 +641,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2592bf059f378030).
 
-- [`document\markup\XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L61420)
+- [`document\markup\XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L67832)
 
-  **Call shape [`XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L61420):**
+  **Call shape [`XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L67832):**
 
   ```lm2
   document\markup\expat\XML_SetBase(input_parser input_base)
@@ -655,9 +655,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_aaffce21d516dc3e).
 
-- [`document\markup\XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61518)
+- [`document\markup\XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67926)
 
-  **Call shape [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L61518):**
+  **Call shape [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67926):**
 
   ```lm2
   document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
@@ -669,9 +669,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_48901735b112caa2).
 
-- [`document\markup\XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61536)
+- [`document\markup\XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67731)
 
-  **Call shape [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L61536):**
+  **Call shape [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67731):**
 
   ```lm2
   document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
@@ -683,9 +683,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_40989275a185221d).
 
-- [`document\markup\XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61205)
+- [`document\markup\XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67466)
 
-  **Call shape [`XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61205):**
+  **Call shape [`XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67466):**
 
   ```lm2
   document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
@@ -697,9 +697,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_728d60d2550eb950).
 
-- [`document\markup\XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L61032)
+- [`document\markup\XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L67293)
 
-  **Call shape [`XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L61032):**
+  **Call shape [`XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L67293):**
 
   ```lm2
   document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
@@ -711,9 +711,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_c6799fae3f8c5fa1).
 
-- [`document\markup\XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L61043)
+- [`document\markup\XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L67304)
 
-  **Call shape [`XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L61043):**
+  **Call shape [`XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L67304):**
 
   ```lm2
   document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
@@ -725,9 +725,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_be0afb9d2301c46f).
 
-- [`document\markup\XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L61054)
+- [`document\markup\XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L67315)
 
-  **Call shape [`XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L61054):**
+  **Call shape [`XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L67315):**
 
   ```lm2
   document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
@@ -739,9 +739,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_dd25818782d71bf5).
 
-- [`document\markup\XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L61060)
+- [`document\markup\XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L67321)
 
-  **Call shape [`XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L61060):**
+  **Call shape [`XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L67321):**
 
   ```lm2
   document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
@@ -753,9 +753,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1336f1937a8971c3).
 
-- [`document\markup\XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61229)
+- [`document\markup\XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67490)
 
-  **Call shape [`XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61229):**
+  **Call shape [`XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67490):**
 
   ```lm2
   document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
@@ -767,7 +767,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7ebb3ba4a5a246bc).
 
-- [`document\markup\XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61071)
+- [`document\markup\XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67332)
 
   **Upstream usage excerpt:**
 
@@ -789,7 +789,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-  **Call shape [`XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61071):**
+  **Call shape [`XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67332):**
 
   ```lm2
   document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
@@ -801,7 +801,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_3bfa2aea74fd02d2).
 
-- [`document\markup\XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61253)
+- [`document\markup\XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67514)
 
   **Upstream usage excerpt:**
 
@@ -823,7 +823,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-  **Call shape [`XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61253):**
+  **Call shape [`XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67514):**
 
   ```lm2
   document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
@@ -835,9 +835,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2e2aa41854eb3787).
 
-- [`document\markup\XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L61442)
+- [`document\markup\XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L67854)
 
-  **Call shape [`XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L61442):**
+  **Call shape [`XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L67854):**
 
   ```lm2
   document\markup\expat\XML_SetEncoding(input_parser input_encoding)
@@ -849,9 +849,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_f6690b77df546973).
 
-- [`document\markup\XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61082)
+- [`document\markup\XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67343)
 
-  **Call shape [`XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61082):**
+  **Call shape [`XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67343):**
 
   ```lm2
   document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
@@ -863,9 +863,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_dee98d1c89ec874d).
 
-- [`document\markup\XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61093)
+- [`document\markup\XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67354)
 
-  **Call shape [`XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61093):**
+  **Call shape [`XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67354):**
 
   ```lm2
   document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
@@ -877,9 +877,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_a6c38536e31815c5).
 
-- [`document\markup\XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61104)
+- [`document\markup\XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67365)
 
-  **Call shape [`XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61104):**
+  **Call shape [`XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67365):**
 
   ```lm2
   document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
@@ -891,9 +891,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_0d0ec409060bdff5).
 
-- [`document\markup\XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61115)
+- [`document\markup\XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67376)
 
-  **Call shape [`XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61115):**
+  **Call shape [`XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67376):**
 
   ```lm2
   document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
@@ -905,9 +905,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_484ddf04e0aaf05d).
 
-- [`document\markup\XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61126)
+- [`document\markup\XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67387)
 
-  **Call shape [`XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61126):**
+  **Call shape [`XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67387):**
 
   ```lm2
   document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
@@ -919,9 +919,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_965075ee6f9785fd).
 
-- [`document\markup\XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L61137)
+- [`document\markup\XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L67398)
 
-  **Call shape [`XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L61137):**
+  **Call shape [`XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L67398):**
 
   ```lm2
   document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
@@ -933,9 +933,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b25eff3919e44acf).
 
-- [`document\markup\XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L61583)
+- [`document\markup\XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67778)
 
-  **Call shape [`XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L61583):**
+  **Call shape [`XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67778):**
 
   ```lm2
   document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
@@ -957,9 +957,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e3adcb4782dc1a7e).
 
-- [`document\markup\XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L61500)
+- [`document\markup\XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L67617)
 
-  **Call shape [`XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L61500):**
+  **Call shape [`XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L67617):**
 
   ```lm2
   document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
@@ -971,9 +971,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b6cc821d0286eb16).
 
-- [`document\markup\XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61277)
+- [`document\markup\XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67538)
 
-  **Call shape [`XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61277):**
+  **Call shape [`XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67538):**
 
   ```lm2
   document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
@@ -985,9 +985,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b250b4e07ab4975a).
 
-- [`document\markup\XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L61148)
+- [`document\markup\XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L67409)
 
-  **Call shape [`XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L61148):**
+  **Call shape [`XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L67409):**
 
   ```lm2
   document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
@@ -999,9 +999,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_efdc3dc869b1a84d).
 
-- [`document\markup\XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61159)
+- [`document\markup\XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67420)
 
-  **Call shape [`XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61159):**
+  **Call shape [`XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67420):**
 
   ```lm2
   document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
@@ -1013,9 +1013,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ce7de13d8d9cda3a).
 
-- [`document\markup\XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L61324)
+- [`document\markup\XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L67629)
 
-  **Call shape [`XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L61324):**
+  **Call shape [`XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L67629):**
 
   ```lm2
   document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
@@ -1027,9 +1027,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_62c9b326f1331e78).
 
-- [`document\markup\XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L61170)
+- [`document\markup\XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L67431)
 
-  **Call shape [`XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L61170):**
+  **Call shape [`XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L67431):**
 
   ```lm2
   document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
@@ -1041,9 +1041,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_eabd178e02e3e11f).
 
-- [`document\markup\XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61338)
+- [`document\markup\XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67643)
 
-  **Call shape [`XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61338):**
+  **Call shape [`XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67643):**
 
   ```lm2
   document\markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
@@ -1055,9 +1055,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_f7993c84d3164ab8).
 
-- [`document\markup\XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61366)
+- [`document\markup\XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67657)
 
-  **Call shape [`XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61366):**
+  **Call shape [`XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67657):**
 
   ```lm2
   document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
@@ -1069,9 +1069,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_47372c1b3b48b66b).
 
-- [`document\markup\XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61352)
+- [`document\markup\XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67713)
 
-  **Call shape [`XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61352):**
+  **Call shape [`XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67713):**
 
   ```lm2
   document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
@@ -1083,9 +1083,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b64ff9a5959b8413).
 
-- [`document\markup\XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L61547)
+- [`document\markup\XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L67742)
 
-  **Call shape [`XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L61547):**
+  **Call shape [`XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L67742):**
 
   ```lm2
   document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
@@ -1097,9 +1097,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1eeb86dc0a90d0ba).
 
-- [`document\markup\XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L61181)
+- [`document\markup\XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L67442)
 
-  **Call shape [`XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L61181):**
+  **Call shape [`XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L67442):**
 
   ```lm2
   document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
@@ -1111,9 +1111,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ffeabc04a4a77d5b).
 
-- [`document\markup\XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61192)
+- [`document\markup\XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67453)
 
-  **Call shape [`XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L61192):**
+  **Call shape [`XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67453):**
 
   ```lm2
   document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
@@ -1125,9 +1125,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_08500afb4606471b).
 
-- [`document\markup\XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61216)
+- [`document\markup\XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67477)
 
-  **Call shape [`XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61216):**
+  **Call shape [`XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67477):**
 
   ```lm2
   document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
@@ -1139,9 +1139,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_854408799efbcc16).
 
-- [`document\markup\XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61240)
+- [`document\markup\XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67501)
 
-  **Call shape [`XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L61240):**
+  **Call shape [`XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67501):**
 
   ```lm2
   document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
@@ -1153,9 +1153,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_28d1d33903a48ba3).
 
-- [`document\markup\XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61264)
+- [`document\markup\XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67525)
 
-  **Call shape [`XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61264):**
+  **Call shape [`XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67525):**
 
   ```lm2
   document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
@@ -1167,9 +1167,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_a8d752857e97365f).
 
-- [`document\markup\XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L61290)
+- [`document\markup\XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L67551)
 
-  **Call shape [`XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L61290):**
+  **Call shape [`XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L67551):**
 
   ```lm2
   document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
@@ -1181,7 +1181,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ffa691af2a3a42cc).
 
-- [`document\markup\XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L61603)
+- [`document\markup\XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L67798)
 
   **Upstream usage excerpt:**
 
@@ -1203,7 +1203,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-  **Call shape [`XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L61603):**
+  **Call shape [`XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L67798):**
 
   ```lm2
   document\markup\expat\XML_SetUserData(input_parser input_userData)
@@ -1215,9 +1215,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_80fe0daacd35fea2).
 
-- [`document\markup\XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61312)
+- [`document\markup\XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67573)
 
-  **Call shape [`XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L61312):**
+  **Call shape [`XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67573):**
 
   ```lm2
   document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
@@ -1229,9 +1229,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ef0ebe7d44df20aa).
 
-- [`document\markup\XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L61021)
+- [`document\markup\XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L67282)
 
-  **Call shape [`XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L61021):**
+  **Call shape [`XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L67282):**
 
   ```lm2
   document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
@@ -1250,7 +1250,7 @@ Expat handlers receive parsing events, while position and error queries describe
 | `parser` | The selected library’s parser or parsed document. Options configures Gumbo and is also used when releasing output. |
 | `code`, `status` | An error code to describe as text, or storage for the current XML_ParsingStatus. |
 
-- [`document\markup\XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L60966)
+- [`document\markup\XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L67197)
 
   **Upstream usage excerpt:**
 
@@ -1272,7 +1272,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-  **Call shape [`XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L60966):**
+  **Call shape [`XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L67197):**
 
   ```lm2
   document\markup\expat\XML_ErrorString(input_code)
@@ -1284,9 +1284,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_47aa5b7890ac2eb4).
 
-- [`document\markup\XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L61716)
+- [`document\markup\XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L67977)
 
-  **Call shape [`XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L61716):**
+  **Call shape [`XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L67977):**
 
   ```lm2
   document\markup\expat\XML_ExpatVersion()
@@ -1298,9 +1298,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_580f9c57f65d092f).
 
-- [`document\markup\XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L61700)
+- [`document\markup\XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L67961)
 
-  **Call shape [`XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L61700):**
+  **Call shape [`XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L67961):**
 
   ```lm2
   document\markup\expat\XML_ExpatVersionInfo()
@@ -1322,9 +1322,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_3c8b73831a16ce0a).
 
-- [`document\markup\XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L60914)
+- [`document\markup\XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L67009)
 
-  **Call shape [`XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L60914):**
+  **Call shape [`XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L67009):**
 
   ```lm2
   document\markup\expat\XML_GetCurrentByteCount64(input_parser)
@@ -1346,9 +1346,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2e5126f02e2cb4ea).
 
-- [`document\markup\XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L60878)
+- [`document\markup\XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L66991)
 
-  **Call shape [`XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L60878):**
+  **Call shape [`XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L66991):**
 
   ```lm2
   document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
@@ -1370,9 +1370,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_8f61b7318e3fdeca).
 
-- [`document\markup\XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L60919)
+- [`document\markup\XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L67014)
 
-  **Call shape [`XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L60919):**
+  **Call shape [`XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L67014):**
 
   ```lm2
   document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
@@ -1394,7 +1394,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1ad544854b5b006b).
 
-- [`document\markup\XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L60924)
+- [`document\markup\XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L67019)
 
   **Upstream usage excerpt:**
 
@@ -1416,7 +1416,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-  **Call shape [`XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L60924):**
+  **Call shape [`XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L67019):**
 
   ```lm2
   document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
@@ -1428,7 +1428,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_34b7ef32abb4b031).
 
-- [`document\markup\XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L60887)
+- [`document\markup\XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L66959)
 
   **Upstream usage excerpt:**
 
@@ -1450,7 +1450,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-  **Call shape [`XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L60887):**
+  **Call shape [`XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L66959):**
 
   ```lm2
   document\markup\expat\XML_GetErrorCode(input_parser)
@@ -1462,9 +1462,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_73a8f7b613882994).
 
-- [`document\markup\XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L61625)
+- [`document\markup\XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L67820)
 
-  **Call shape [`XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L61625):**
+  **Call shape [`XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L67820):**
 
   ```lm2
   document\markup\expat\XML_GetParsingStatus(input_parser input_status)
@@ -1486,8 +1486,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.XML_Parser: parser
-        return: c.uint64_t
+        document\markup\expat\XML_Parser: parser
+        return: uint64_t
         run:
             return: document\markup\XML_GetCurrentLineNumber64(parser)
 ```
@@ -1505,7 +1505,7 @@ Conditions of this example:
 
 The check expects the native result: `3`.
 
-[LMX example](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L60)
+[LMX example](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L61)
 
 Test execution status: `NOT_RUN`.
 
@@ -1517,7 +1517,7 @@ Test execution status: `NOT_RUN`.
 | `size`, `len` | An input-text chunk and byte length; isFinal ends the Expat stream. MD4C delivers HTML output chunks to process_output with userdata. |
 | `property`, `value`, `ptr`, `offset`, `model` | Memory/content model allocated by the parser, or a queried property. Offset receives the current input-context position. |
 
-- [`document\markup\XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L61614)
+- [`document\markup\XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L67809)
 
   **Upstream usage excerpt:**
 
@@ -1539,7 +1539,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-  **Call shape [`XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L61614):**
+  **Call shape [`XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L67809):**
 
   ```lm2
   document\markup\expat\XML_FreeContentModel(input_parser input_model)
@@ -1551,9 +1551,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_87474315b2bf15c3).
 
-- [`document\markup\XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L60905)
+- [`document\markup\XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L67000)
 
-  **Call shape [`XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L60905):**
+  **Call shape [`XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L67000):**
 
   ```lm2
   document\markup\expat\XML_GetBase(input_parser)
@@ -1565,7 +1565,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_373d980f444c88ae).
 
-- [`document\markup\XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L61558)
+- [`document\markup\XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L67753)
 
   **Upstream usage excerpt:**
 
@@ -1587,7 +1587,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-  **Call shape [`XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L61558):**
+  **Call shape [`XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L67753):**
 
   ```lm2
   document\markup\expat\XML_GetBuffer(input_parser input_len)
@@ -1599,9 +1599,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_bb3ecd4e78be4eec).
 
-- [`document\markup\XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61651)
+- [`document\markup\XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67894)
 
-  **Call shape [`XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L61651):**
+  **Call shape [`XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67894):**
 
   ```lm2
   document\markup\expat\XML_GetBuffer64(input_parser input_len)
@@ -1613,9 +1613,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_98c2d91e795620fc).
 
-- [`document\markup\XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L60933)
+- [`document\markup\XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L66977)
 
-  **Call shape [`XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L60933):**
+  **Call shape [`XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L66977):**
 
   ```lm2
   document\markup\expat\XML_GetIdAttributeIndex(input_parser)
@@ -1637,9 +1637,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_bac70aff323f748c).
 
-- [`document\markup\XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L61639)
+- [`document\markup\XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L67882)
 
-  **Call shape [`XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L61639):**
+  **Call shape [`XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L67882):**
 
   ```lm2
   document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
@@ -1651,9 +1651,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_dd8288bf54fed455).
 
-- [`document\markup\XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61380)
+- [`document\markup\XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67671)
 
-  **Call shape [`XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L61380):**
+  **Call shape [`XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67671):**
 
   ```lm2
   document\markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
@@ -1665,9 +1665,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_714bed509313ae45).
 
-- [`document\markup\XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61408)
+- [`document\markup\XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67685)
 
-  **Call shape [`XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L61408):**
+  **Call shape [`XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67685):**
 
   ```lm2
   document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
@@ -1679,9 +1679,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_10a19c4c3251c35f).
 
-- [`document\markup\XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61394)
+- [`document\markup\XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67699)
 
-  **Call shape [`XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L61394):**
+  **Call shape [`XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67699):**
 
   ```lm2
   document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
@@ -1693,9 +1693,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_165a7bd9809470a1).
 
-- [`document\markup\XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L60938)
+- [`document\markup\XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L66982)
 
-  **Call shape [`XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L60938):**
+  **Call shape [`XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L66982):**
 
   ```lm2
   document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
@@ -1707,9 +1707,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7ecae66ef4559ba7).
 
-- [`document\markup\XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L61593)
+- [`document\markup\XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L67788)
 
-  **Call shape [`XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L61593):**
+  **Call shape [`XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L67788):**
 
   ```lm2
   document\markup\expat\XML_MemFree(input_parser input_ptr)
@@ -1745,11 +1745,11 @@ Test execution status: `NOT_RUN`.
 | `s`, `input`, `input_size`, `userdata`, `process_output` | An input-text chunk and byte length; isFinal ends the Expat stream. MD4C delivers HTML output chunks to process_output with userdata. |
 | `name`, `attr`, `value`, `txt`, `idx`, `off`, `dest`, `target` | An ezXML element/attribute name/value, same-name child index and insertion target; off specifies text position for insertion. |
 
-- [`document\markup\ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L61966)
+- [`document\markup\ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L68232)
 
   returns the value of the requested tag attribute, or NULL if not found
 
-  **Call shape [`ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L61966):**
+  **Call shape [`ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L68232):**
 
   ```lm2
   document\markup\ezxml\ezxml_attr(input_xml input_attr)
@@ -1761,11 +1761,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_d40db43917262b03).
 
-- [`document\markup\ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L61876)
+- [`document\markup\ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L68178)
 
   removes a tag along with its subtags without freeing its memory
 
-  **Call shape [`ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L61876):**
+  **Call shape [`ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L68178):**
 
   ```lm2
   document\markup\ezxml\ezxml_cut(input_xml)
@@ -1777,11 +1777,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_23e3cb58bf89e52b).
 
-- [`document\markup\ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L61886)
+- [`document\markup\ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L68188)
 
   returns parser error message or empty string if none
 
-  **Call shape [`ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L61886):**
+  **Call shape [`ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L68188):**
 
   ```lm2
   document\markup\ezxml\ezxml_error(input_xml)
@@ -1793,11 +1793,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_faee904cba24c597).
 
-- [`document\markup\ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L61905)
+- [`document\markup\ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L68207)
 
   frees the memory allocated for an ezxml structure
 
-  **Call shape [`ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L61905):**
+  **Call shape [`ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L68207):**
 
   ```lm2
   document\markup\ezxml\ezxml_free(input_xml)
@@ -1819,11 +1819,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e15635c914c8e95e).
 
-- [`document\markup\ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L62061)
+- [`document\markup\ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L68329)
 
   Returns the Nth tag with the same name in the same section at the same depth or NULL if not found. An index of 0 returns the tag given.
 
-  **Call shape [`ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L62061):**
+  **Call shape [`ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L68329):**
 
   ```lm2
   document\markup\ezxml\ezxml_idx(input_xml input_idx)
@@ -1835,11 +1835,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e808c9fb7010b0a3).
 
-- [`document\markup\ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L61953)
+- [`document\markup\ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L68315)
 
   inserts an existing tag into an ezxml structure
 
-  **Call shape [`ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L61953):**
+  **Call shape [`ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L68315):**
 
   ```lm2
   document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
@@ -1851,11 +1851,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_6f2046823b043242).
 
-- [`document\markup\ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L61926)
+- [`document\markup\ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L68157)
 
   returns a new empty ezxml structure with the given root tag name
 
-  **Call shape [`ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L61926):**
+  **Call shape [`ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L68157):**
 
   ```lm2
   document\markup\ezxml\ezxml_new(input_name)
@@ -1867,11 +1867,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_9bc2d779acaa09fb).
 
-- [`document\markup\ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L61990)
+- [`document\markup\ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L68256)
 
   returns a NULL terminated array of processing instructions for the given target
 
-  **Call shape [`ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L61990):**
+  **Call shape [`ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L68256):**
 
   ```lm2
   document\markup\ezxml\ezxml_pi(input_xml input_target)
@@ -1883,11 +1883,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_98090be0e798bf9f).
 
-- [`document\markup\ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L62018)
+- [`document\markup\ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L68284)
 
   Sets the given tag attribute or adds a new attribute if not found. A value of NULL will remove the specified attribute. Returns the tag given.
 
-  **Call shape [`ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L62018):**
+  **Call shape [`ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L68284):**
 
   ```lm2
   document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
@@ -1899,11 +1899,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_de5b4a1fa60dd301).
 
-- [`document\markup\ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L62047)
+- [`document\markup\ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L68342)
 
   sets a flag for the given tag and returns the tag
 
-  **Call shape [`ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L62047):**
+  **Call shape [`ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L68342):**
 
   ```lm2
   document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
@@ -1915,11 +1915,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_bbe2b58e6c125af7).
 
-- [`document\markup\ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L62002)
+- [`document\markup\ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L68268)
 
   sets the character content for the given tag and returns the tag
 
-  **Call shape [`ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L62002):**
+  **Call shape [`ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L68268):**
 
   ```lm2
   document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
@@ -1931,11 +1931,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_d1e703225cac16c7).
 
-- [`document\markup\ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L61896)
+- [`document\markup\ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L68198)
 
   Converts an ezxml structure back to xml. Returns a string of xml data that must be freed.
 
-  **Call shape [`ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L61896):**
+  **Call shape [`ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L68198):**
 
   ```lm2
   document\markup\ezxml\ezxml_toxml(input_xml)
@@ -1947,7 +1947,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_3f78ca0b18a71760).
 
-- [`document\markup\md_html`](../../docs/core_catalog/bindings/document.lm2#L62318)
+- [`document\markup\md_html`](../../docs/core_catalog/bindings/document.lm2#L68719)
 
   Render Markdown into HTML.
 
@@ -1971,7 +1971,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Markdown из stdin или указанного файла.
 
-  **Call shape [`md_html`](../../docs/core_catalog/bindings/document.lm2#L62318):**
+  **Call shape [`md_html`](../../docs/core_catalog/bindings/document.lm2#L68719):**
 
   ```lm2
   document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
@@ -1983,11 +1983,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_md4c.md#method-capi_cc00007eea7cd145).
 
-- [`document\markup\yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L62396)
+- [`document\markup\yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L68797)
 
   May be called after the last character has been given to yxml_parse(). Returns YXML_OK if the XML document is valid, YXML_EEOF otherwise. Using this function isn't really necessary, but can be used to detect documents that don't end correctly. In particular, an error is returned when the XML document did not contain a (complete) root element, or when the document ended while in a comment or processing instruction.
 
-  **Call shape [`yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L62396):**
+  **Call shape [`yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L68797):**
 
   ```lm2
   document\markup\yxml\yxml_eof(input_arg1)
@@ -1999,9 +1999,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_yxml.md#method-capi_23a6863cfadd7c26).
 
-- [`document\markup\yxml_init`](../../docs/core_catalog/bindings/document.lm2#L62382)
+- [`document\markup\yxml_init`](../../docs/core_catalog/bindings/document.lm2#L68783)
 
-  **Call shape [`yxml_init`](../../docs/core_catalog/bindings/document.lm2#L62382):**
+  **Call shape [`yxml_init`](../../docs/core_catalog/bindings/document.lm2#L68783):**
 
   ```lm2
   document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
@@ -2013,11 +2013,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_yxml.md#method-capi_9ebfdf3b6695c6fa).
 
-- [`document\markup\yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L62357)
+- [`document\markup\yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L68758)
 
   Returns the length of the element name (x->elem), attribute name (x->attr), or PI name (x->pi). This function should ONLY be used directly after the YXML_ELEMSTART, YXML_ATTRSTART or YXML_PISTART (respectively) tokens have been returned by yxml_parse(), calling this at any other time may not give the correct results. This function should also NOT be used on strings other than x->elem, x->attr or x->pi.
 
-  **Call shape [`yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L62357):**
+  **Call shape [`yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L68758):**
 
   ```lm2
   document\markup\yxml\yxml_symlen(input_x input_s)
@@ -2039,9 +2039,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.ezxml_t: xml
-        c.lmx_documents_ezxml_readonly_char_5a2ccfaee5: attr
-        return: c.lmx_documents_ezxml_readonly_char_8c60f8b37f
+        document\markup\ezxml\ezxml_t: xml
+        const_char_ptr: attr
+        return: const_char_ptr
         run:
             return: document\markup\ezxml_attr(xml attr)
 ```
@@ -2055,7 +2055,7 @@ Native inputs of this example:
 
 The check expects the native result: `NULL`.
 
-[LMX example](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L50) · [LMX test](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L64)
+[LMX example](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L65)
 
 Test execution status: `NOT_RUN`.
 
@@ -2069,8 +2069,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.yxml_t: x
-        c.lmx_documents_yxml_readonly_char_ab82662916: s
+        @document\markup\yxml\yxml_t: x
+        const_char_ptr: s
         return: size_t
         run:
             return: document\markup\yxml_symlen(x s)
@@ -2089,7 +2089,7 @@ Conditions of this example:
 
 The check expects the native result: `4`.
 
-[LMX example](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L50) · [LMX test](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L64)
+[LMX example](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L65)
 
 Test execution status: `NOT_RUN`.
 
@@ -2103,7 +2103,7 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 | `options`, `output` | The selected library’s parser or parsed document. Options configures Gumbo and is also used when releasing output. |
 | `tagname`, `str1`, `str2`, `tag`, `name`, `attrs`, `text`, `length` | A Gumbo tag/attribute name or string range. A vector contains parsed-tree elements; element identifies the item to find. |
 
-- [`document\markup\gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L62220)
+- [`document\markup\gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L68574)
 
   Release the memory used for the parse tree & parse errors.
 
@@ -2122,7 +2122,7 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: HTML-файл пользователя.
 
-  **Call shape [`gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L62220):**
+  **Call shape [`gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L68574):**
 
   ```lm2
   document\markup\gumbo\gumbo_destroy_output(input_options input_output)
@@ -2134,11 +2134,11 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_be734616003b04fd).
 
-- [`document\markup\gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L62234)
+- [`document\markup\gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L68588)
 
   Given a vector of GumboAttributes, look up the one with the specified name and return it, or NULL if no such attribute exists. This uses a case-insensitive match, as HTML is case-insensitive.
 
-  **Call shape [`gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L62234):**
+  **Call shape [`gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L68588):**
 
   ```lm2
   document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
@@ -2150,11 +2150,11 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_ae6679635bb5e163).
 
-- [`document\markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L62170)
+- [`document\markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68634)
 
   Fixes the case of SVG elements that are not all lowercase. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign This is not done at parse time because there's no place to store a mutated tag name. tag_name is an enum (which will be TAG_UNKNOWN for most SVG tags without special handling), while original_tag_name is a pointer into the original buffer. Instead, we provide this helper function that clients can use to rename SVG tags as appropriate. Returns the case-normalized SVG tagname if a replacement is found, or NULL if no normalization is called for. The return value is static data and owned by the library.
 
-  **Call shape [`gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L62170):**
+  **Call shape [`gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68634):**
 
   ```lm2
   document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
@@ -2166,11 +2166,11 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_dd70a688154d68a9).
 
-- [`document\markup\gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L62137)
+- [`document\markup\gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L68458)
 
   Returns the normalized (usually all-lowercased, except for foreign content) tag name for an GumboTag enum. Return value is static data owned by the library.
 
-  **Call shape [`gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L62137):**
+  **Call shape [`gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L68458):**
 
   ```lm2
   document\markup\gumbo\gumbo_normalized_tagname(input_tag)
@@ -2182,11 +2182,11 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_0e1e4b31c44256f7).
 
-- [`document\markup\gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L62150)
+- [`document\markup\gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L68614)
 
   Compares two GumboStringPieces, and returns true if they're equal or false otherwise.
 
-  **Call shape [`gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L62150):**
+  **Call shape [`gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L68614):**
 
   ```lm2
   document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
@@ -2198,11 +2198,11 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_cafcbfab56552dae).
 
-- [`document\markup\gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L62157)
+- [`document\markup\gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L68621)
 
   Compares two GumboStringPieces ignoring case, and returns true if they're equal or false otherwise.
 
-  **Call shape [`gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L62157):**
+  **Call shape [`gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L68621):**
 
   ```lm2
   document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
@@ -2214,11 +2214,11 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_b28737df7f011191).
 
-- [`document\markup\gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L62193)
+- [`document\markup\gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L68521)
 
   Converts a tag name string (which may be in upper or mixed case) to a tag enum. The `tag` version expects `tagname` to be NULL-terminated
 
-  **Call shape [`gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L62193):**
+  **Call shape [`gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L68521):**
 
   ```lm2
   document\markup\gumbo\gumbo_tag_enum(input_tagname)
@@ -2230,11 +2230,11 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_1e16ec3fea535930).
 
-- [`document\markup\gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L62273)
+- [`document\markup\gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L68601)
 
   Extracts the tag name from the original_text field of an element or token by stripping off </> characters and attributes and adjusting the passed-in GumboStringPiece appropriately. The tag name is in the original case and shares a buffer with the original text, to simplify memory management. Behavior is undefined if a string-piece that doesn't represent an HTML tag (<tagname> or </tagname>) is passed in. If the string piece is completely empty (NULL data pointer), then this function will exit successfully as a no-op.
 
-  **Call shape [`gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L62273):**
+  **Call shape [`gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L68601):**
 
   ```lm2
   document\markup\gumbo\gumbo_tag_from_original_text(input_text)
@@ -2246,9 +2246,9 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_7888b70b8f37675f).
 
-- [`document\markup\gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L62246)
+- [`document\markup\gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L68533)
 
-  **Call shape [`gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L62246):**
+  **Call shape [`gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L68533):**
 
   ```lm2
   document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
@@ -2260,11 +2260,11 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_b63b50c074d02711).
 
-- [`document\markup\gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L62260)
+- [`document\markup\gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L68547)
 
   Returns the first index at which an element appears in this vector (testing by pointer equality), or -1 if it never does.
 
-  **Call shape [`gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L62260):**
+  **Call shape [`gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L68547):**
 
   ```lm2
   document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)
@@ -2286,9 +2286,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408: str1
-        c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408: str2
-        return: c.bool
+        @document\markup\gumbo\const_GumboStringPiece: str1
+        @document\markup\gumbo\const_GumboStringPiece: str2
+        return: native_bool
         run:
             return: document\markup\gumbo_string_equals(str1 str2)
 ```
@@ -2302,6 +2302,6 @@ Native inputs of this example:
 
 The check expects the native result: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L49) · [LMX test](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L63)
+[LMX example](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L50) · [LMX test](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L64)
 
 Test execution status: `NOT_RUN`.

@@ -13,7 +13,7 @@ A widget receives its current state and reports interaction. Place it in an acti
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
 | microui | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L9) | Build immediate-mode UI command lists with explicit context and rectangle state. |
-| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L816) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
+| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L916) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
 
 <a id="purpose-widgets"></a>
 ## Controls and widgets
@@ -29,9 +29,9 @@ A tree node or header expands a nested widget region.
 | `initial_state`, `selected`, `state` | Initial_state supplies initial collapse state. State and selected are pointers: the widget reads and updates expansion and selection. |
 | `hash`, `len`, `seed`, `seed` (`line`) | The len input hash bytes and seed form a stable node ID independent of the displayed title. |
 
-- [`ui\mu_begin_treenode_ex`](../../docs/core_catalog/bindings/ui.lm2#L151)
+- [`ui\mu_begin_treenode_ex`](../../docs/core_catalog/bindings/ui.lm2#L118)
 
-  **Call shape [`mu_begin_treenode_ex`](../../docs/core_catalog/bindings/ui.lm2#L151):**
+  **Call shape [`mu_begin_treenode_ex`](../../docs/core_catalog/bindings/ui.lm2#L118):**
 
   ```lm2
   ui\microui\mu_begin_treenode_ex(input_ctx input_label input_opt)
@@ -43,9 +43,9 @@ A tree node or header expands a nested widget region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_0a37f6f91a932946).
 
-- [`ui\mu_end_treenode`](../../docs/core_catalog/bindings/ui.lm2#L677)
+- [`ui\mu_end_treenode`](../../docs/core_catalog/bindings/ui.lm2#L777)
 
-  **Call shape [`mu_end_treenode`](../../docs/core_catalog/bindings/ui.lm2#L677):**
+  **Call shape [`mu_end_treenode`](../../docs/core_catalog/bindings/ui.lm2#L777):**
 
   ```lm2
   ui\microui\mu_end_treenode(input_ctx)
@@ -57,9 +57,9 @@ A tree node or header expands a nested widget region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d8c8b7ec74853b0a).
 
-- [`ui\mu_header_ex`](../../docs/core_catalog/bindings/ui.lm2#L158)
+- [`ui\mu_header_ex`](../../docs/core_catalog/bindings/ui.lm2#L125)
 
-  **Call shape [`mu_header_ex`](../../docs/core_catalog/bindings/ui.lm2#L158):**
+  **Call shape [`mu_header_ex`](../../docs/core_catalog/bindings/ui.lm2#L125):**
 
   ```lm2
   ui\microui\mu_header_ex(input_ctx input_label input_opt)
@@ -71,7 +71,7 @@ A tree node or header expands a nested widget region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_db951bd3d78f0130).
 
-- [`ui\nk_tree_element_pop`](../../docs/core_catalog/bindings/ui.lm2#L1593)
+- [`ui\nk_tree_element_pop`](../../docs/core_catalog/bindings/ui.lm2#L8965)
 
   **Upstream usage excerpt:**
 
@@ -93,7 +93,7 @@ A tree node or header expands a nested widget region.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_tree_element_pop`](../../docs/core_catalog/bindings/ui.lm2#L1593):**
+  **Call shape [`nk_tree_element_pop`](../../docs/core_catalog/bindings/ui.lm2#L8965):**
 
   ```lm2
   ui\nuklear\nk_tree_element_pop(input_arg1)
@@ -105,9 +105,9 @@ A tree node or header expands a nested widget region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1e7d4b45c273d94c).
 
-- [`ui\nk_tree_element_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4463)
+- [`ui\nk_tree_element_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L5605)
 
-  **Call shape [`nk_tree_element_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4463):**
+  **Call shape [`nk_tree_element_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L5605):**
 
   ```lm2
   ui\nuklear\nk_tree_element_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_selected input_hash input_len input_seed)
@@ -115,11 +115,11 @@ A tree node or header expands a nested widget region.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3284](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3284)
+  Source: [nuklear.h:3284](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3284) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ccecac541ae04e23).
 
-- [`ui\nk_tree_pop`](../../docs/core_catalog/bindings/ui.lm2#L1599)
+- [`ui\nk_tree_pop`](../../docs/core_catalog/bindings/ui.lm2#L8972)
 
   # # nk_tree_pop Ends a collapsabale UI section ```c void nk_tree_pop(struct nk_context*); ```
 
@@ -143,7 +143,7 @@ A tree node or header expands a nested widget region.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_tree_pop`](../../docs/core_catalog/bindings/ui.lm2#L1599):**
+  **Call shape [`nk_tree_pop`](../../docs/core_catalog/bindings/ui.lm2#L8972):**
 
   ```lm2
   ui\nuklear\nk_tree_pop(input_arg1)
@@ -155,13 +155,13 @@ A tree node or header expands a nested widget region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_32608a5b40f2167e).
 
-- [`ui\nk_tree_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L6022)
+- [`ui\nk_tree_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L5580)
 
   # # nk_tree_push_hashed Start a collapsible UI section with internal state management with full control over internal unique ID used to store state ```c nk_bool nk_tree_push_hashed(struct nk_context*, enum nk_tree_type, const char *title, enum nk_collapse_states initial_state, const char *hash, int len,int seed); ```
 
   **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
-  **Call shape [`nk_tree_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L6022):**
+  **Call shape [`nk_tree_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L5580):**
 
   ```lm2
   ui\nuklear\nk_tree_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_hash input_len input_seed)
@@ -173,11 +173,11 @@ A tree node or header expands a nested widget region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_efd02c6a1e819926).
 
-- [`ui\nk_tree_state_pop`](../../docs/core_catalog/bindings/ui.lm2#L1605)
+- [`ui\nk_tree_state_pop`](../../docs/core_catalog/bindings/ui.lm2#L8979)
 
   # # nk_tree_state_pop Ends a collapsabale UI section ```c void nk_tree_state_pop(struct nk_context*); ```
 
-  **Call shape [`nk_tree_state_pop`](../../docs/core_catalog/bindings/ui.lm2#L1605):**
+  **Call shape [`nk_tree_state_pop`](../../docs/core_catalog/bindings/ui.lm2#L8979):**
 
   ```lm2
   ui\nuklear\nk_tree_state_pop(input_arg1)
@@ -189,7 +189,7 @@ A tree node or header expands a nested widget region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ba3a825a2699b783).
 
-- [`ui\nk_tree_state_push`](../../docs/core_catalog/bindings/ui.lm2#L5061)
+- [`ui\nk_tree_state_push`](../../docs/core_catalog/bindings/ui.lm2#L5627)
 
   # # nk_tree_state_push Start a collapsible UI section with external state management ```c nk_bool nk_tree_state_push(struct nk_context*, enum nk_tree_type, const char *title, enum nk_collapse_states *state); ```
 
@@ -215,7 +215,7 @@ A tree node or header expands a nested widget region.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_tree_state_push`](../../docs/core_catalog/bindings/ui.lm2#L5061):**
+  **Call shape [`nk_tree_state_push`](../../docs/core_catalog/bindings/ui.lm2#L5627):**
 
   ```lm2
   ui\nuklear\nk_tree_state_push(input_arg1 input_arg2 input_title input_state)
@@ -238,9 +238,9 @@ A button reports activation, while a toggle edits selection state.
 | `arg2` (`behavior`) | The NK_BUTTON_DEFAULT or NK_BUTTON_REPEATER response mode; push/pop changes it temporarily. |
 | `arg2` (`id`), `x`, `y`, `down` | Input_button takes a mouse-button ID, coordinates and the new down state. |
 
-- [`ui\mu_button_ex`](../../docs/core_catalog/bindings/ui.lm2#L186)
+- [`ui\mu_button_ex`](../../docs/core_catalog/bindings/ui.lm2#L153)
 
-  **Call shape [`mu_button_ex`](../../docs/core_catalog/bindings/ui.lm2#L186):**
+  **Call shape [`mu_button_ex`](../../docs/core_catalog/bindings/ui.lm2#L153):**
 
   ```lm2
   ui\microui\mu_button_ex(input_ctx input_label input_icon input_opt)
@@ -266,7 +266,7 @@ A button reports activation, while a toggle edits selection state.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_45100e8e7c3ae024).
 
-- [`ui\nk_button_color`](../../docs/core_catalog/bindings/ui.lm2#L5665)
+- [`ui\nk_button_color`](../../docs/core_catalog/bindings/ui.lm2#L6815)
 
   **Upstream usage excerpt:**
 
@@ -288,7 +288,7 @@ A button reports activation, while a toggle edits selection state.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_button_color`](../../docs/core_catalog/bindings/ui.lm2#L5665):**
+  **Call shape [`nk_button_color`](../../docs/core_catalog/bindings/ui.lm2#L6815):**
 
   ```lm2
   ui\nuklear\nk_button_color(input_arg1 input_arg2)
@@ -300,9 +300,9 @@ A button reports activation, while a toggle edits selection state.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b2aadb8d339da16d).
 
-- [`ui\nk_button_pop_behavior`](../../docs/core_catalog/bindings/ui.lm2#L1403)
+- [`ui\nk_button_pop_behavior`](../../docs/core_catalog/bindings/ui.lm2#L8732)
 
-  **Call shape [`nk_button_pop_behavior`](../../docs/core_catalog/bindings/ui.lm2#L1403):**
+  **Call shape [`nk_button_pop_behavior`](../../docs/core_catalog/bindings/ui.lm2#L8732):**
 
   ```lm2
   ui\nuklear\nk_button_pop_behavior(input_arg1)
@@ -310,13 +310,13 @@ A button reports activation, while a toggle edits selection state.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3424](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3424)
+  Source: [nuklear.h:3424](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3424) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d2e8a8b76dcd5aee).
 
-- [`ui\nk_button_push_behavior`](../../docs/core_catalog/bindings/ui.lm2#L5222)
+- [`ui\nk_button_push_behavior`](../../docs/core_catalog/bindings/ui.lm2#L5100)
 
-  **Call shape [`nk_button_push_behavior`](../../docs/core_catalog/bindings/ui.lm2#L5222):**
+  **Call shape [`nk_button_push_behavior`](../../docs/core_catalog/bindings/ui.lm2#L5100):**
 
   ```lm2
   ui\nuklear\nk_button_push_behavior(input_arg1 input_arg2)
@@ -324,11 +324,11 @@ A button reports activation, while a toggle edits selection state.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3423](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3423)
+  Source: [nuklear.h:3423](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3423) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_29170fb70026f651).
 
-- [`ui\nk_button_set_behavior`](../../docs/core_catalog/bindings/ui.lm2#L5232)
+- [`ui\nk_button_set_behavior`](../../docs/core_catalog/bindings/ui.lm2#L5111)
 
   **Upstream usage excerpt:**
 
@@ -350,7 +350,7 @@ A button reports activation, while a toggle edits selection state.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_button_set_behavior`](../../docs/core_catalog/bindings/ui.lm2#L5232):**
+  **Call shape [`nk_button_set_behavior`](../../docs/core_catalog/bindings/ui.lm2#L5111):**
 
   ```lm2
   ui\nuklear\nk_button_set_behavior(input_arg1 input_arg2)
@@ -362,11 +362,11 @@ A button reports activation, while a toggle edits selection state.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_42dd631e3aa3ca11).
 
-- [`ui\nk_input_button`](../../docs/core_catalog/bindings/ui.lm2#L3361)
+- [`ui\nk_input_button`](../../docs/core_catalog/bindings/ui.lm2#L5129)
 
   Mirrors the state of a specific mouse button to nuklear
 
-  **Call shape [`nk_input_button`](../../docs/core_catalog/bindings/ui.lm2#L3361):**
+  **Call shape [`nk_input_button`](../../docs/core_catalog/bindings/ui.lm2#L5129):**
 
   ```lm2
   ui\nuklear\nk_input_button(input_arg1 input_arg2 input_x input_y input_down)
@@ -392,9 +392,9 @@ A widget defines the range and step for editing a value.
 | `arg2` (`color`) | Color_picker takes a color by value and returns the selected color; color_pick reads and updates it through a pointer. Nk_colorf components range from 0 to 1. |
 | `modifyable`, `modifyable` (`is_modifyable`) | Permits user changes to the progress value. |
 
-- [`ui\mu_number_ex`](../../docs/core_catalog/bindings/ui.lm2#L555)
+- [`ui\mu_number_ex`](../../docs/core_catalog/bindings/ui.lm2#L591)
 
-  **Call shape [`mu_number_ex`](../../docs/core_catalog/bindings/ui.lm2#L555):**
+  **Call shape [`mu_number_ex`](../../docs/core_catalog/bindings/ui.lm2#L591):**
 
   ```lm2
   ui\microui\mu_number_ex(input_ctx input_value input_step input_fmt input_opt)
@@ -406,9 +406,9 @@ A widget defines the range and step for editing a value.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_583ebf2abbe13ba1).
 
-- [`ui\mu_slider_ex`](../../docs/core_catalog/bindings/ui.lm2#L577)
+- [`ui\mu_slider_ex`](../../docs/core_catalog/bindings/ui.lm2#L613)
 
-  **Call shape [`mu_slider_ex`](../../docs/core_catalog/bindings/ui.lm2#L577):**
+  **Call shape [`mu_slider_ex`](../../docs/core_catalog/bindings/ui.lm2#L613):**
 
   ```lm2
   ui\microui\mu_slider_ex(input_ctx input_value input_low input_high input_step input_fmt input_opt)
@@ -420,9 +420,9 @@ A widget defines the range and step for editing a value.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_f31ff2ffb4c9cfce).
 
-- [`ui\nk_color_pick`](../../docs/core_catalog/bindings/ui.lm2#L4346)
+- [`ui\nk_color_pick`](../../docs/core_catalog/bindings/ui.lm2#L6730)
 
-  **Call shape [`nk_color_pick`](../../docs/core_catalog/bindings/ui.lm2#L4346):**
+  **Call shape [`nk_color_pick`](../../docs/core_catalog/bindings/ui.lm2#L6730):**
 
   ```lm2
   ui\nuklear\nk_color_pick(input_arg1 input_arg2 input_arg3)
@@ -430,11 +430,11 @@ A widget defines the range and step for editing a value.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3505](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3505)
+  Source: [nuklear.h:3505](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3505) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_72a025a7ef8ba719).
 
-- [`ui\nk_color_picker`](../../docs/core_catalog/bindings/ui.lm2#L5904)
+- [`ui\nk_color_picker`](../../docs/core_catalog/bindings/ui.lm2#L6876)
 
   **Upstream usage excerpt:**
 
@@ -456,7 +456,7 @@ A widget defines the range and step for editing a value.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_color_picker`](../../docs/core_catalog/bindings/ui.lm2#L5904):**
+  **Call shape [`nk_color_picker`](../../docs/core_catalog/bindings/ui.lm2#L6876):**
 
   ```lm2
   ui\nuklear\nk_color_picker(input_arg1 input_arg2 input_arg3)
@@ -468,7 +468,7 @@ A widget defines the range and step for editing a value.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bf1da5449abed81a).
 
-- [`ui\nk_knob_float`](../../docs/core_catalog/bindings/ui.lm2#L6492)
+- [`ui\nk_knob_float`](../../docs/core_catalog/bindings/ui.lm2#L5925)
 
   **Upstream usage excerpt:**
 
@@ -490,7 +490,7 @@ A widget defines the range and step for editing a value.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_knob_float`](../../docs/core_catalog/bindings/ui.lm2#L6492):**
+  **Call shape [`nk_knob_float`](../../docs/core_catalog/bindings/ui.lm2#L5925):**
 
   ```lm2
   ui\nuklear\nk_knob_float(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
@@ -502,7 +502,7 @@ A widget defines the range and step for editing a value.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d1a5123aba165859).
 
-- [`ui\nk_knob_int`](../../docs/core_catalog/bindings/ui.lm2#L6575)
+- [`ui\nk_knob_int`](../../docs/core_catalog/bindings/ui.lm2#L6012)
 
   **Upstream usage excerpt:**
 
@@ -524,7 +524,7 @@ A widget defines the range and step for editing a value.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_knob_int`](../../docs/core_catalog/bindings/ui.lm2#L6575):**
+  **Call shape [`nk_knob_int`](../../docs/core_catalog/bindings/ui.lm2#L6012):**
 
   ```lm2
   ui\nuklear\nk_knob_int(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
@@ -536,9 +536,9 @@ A widget defines the range and step for editing a value.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3a1adb3d0c8396ac).
 
-- [`ui\nk_prog`](../../docs/core_catalog/bindings/ui.lm2#L6269)
+- [`ui\nk_prog`](../../docs/core_catalog/bindings/ui.lm2#L6222)
 
-  **Call shape [`nk_prog`](../../docs/core_catalog/bindings/ui.lm2#L6269):**
+  **Call shape [`nk_prog`](../../docs/core_catalog/bindings/ui.lm2#L6222):**
 
   ```lm2
   ui\nuklear\nk_prog(input_arg1 input_cur input_max input_modifyable)
@@ -546,11 +546,11 @@ A widget defines the range and step for editing a value.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3497](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3497)
+  Source: [nuklear.h:3497](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3497) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ba299f9dd1b55b4a).
 
-- [`ui\nk_progress`](../../docs/core_catalog/bindings/ui.lm2#L6644)
+- [`ui\nk_progress`](../../docs/core_catalog/bindings/ui.lm2#L6624)
 
   **Upstream usage excerpt:**
 
@@ -572,7 +572,7 @@ A widget defines the range and step for editing a value.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_progress`](../../docs/core_catalog/bindings/ui.lm2#L6644):**
+  **Call shape [`nk_progress`](../../docs/core_catalog/bindings/ui.lm2#L6624):**
 
   ```lm2
   ui\nuklear\nk_progress(input_arg1 input_cur input_max input_modifyable)
@@ -584,13 +584,13 @@ A widget defines the range and step for editing a value.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a3f157ba6e1ee000).
 
-- [`ui\nk_property_double`](../../docs/core_catalog/bindings/ui.lm2#L5928)
+- [`ui\nk_property_double`](../../docs/core_catalog/bindings/ui.lm2#L3577)
 
   # # nk_property_double Double property directly modifying a passed in value
 
   **Result:** `true(1)` if the value changed
 
-  **Call shape [`nk_property_double`](../../docs/core_catalog/bindings/ui.lm2#L5928):**
+  **Call shape [`nk_property_double`](../../docs/core_catalog/bindings/ui.lm2#L3577):**
 
   ```lm2
   ui\nuklear\nk_property_double(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
@@ -602,7 +602,7 @@ A widget defines the range and step for editing a value.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0ba32387f8b34bce).
 
-- [`ui\nk_property_float`](../../docs/core_catalog/bindings/ui.lm2#L4858)
+- [`ui\nk_property_float`](../../docs/core_catalog/bindings/ui.lm2#L3753)
 
   # # nk_property_float Float property directly modifying a passed in value
 
@@ -628,7 +628,7 @@ A widget defines the range and step for editing a value.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_property_float`](../../docs/core_catalog/bindings/ui.lm2#L4858):**
+  **Call shape [`nk_property_float`](../../docs/core_catalog/bindings/ui.lm2#L3753):**
 
   ```lm2
   ui\nuklear\nk_property_float(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
@@ -640,7 +640,7 @@ A widget defines the range and step for editing a value.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_388c0dbb79f3c57b).
 
-- [`ui\nk_property_int`](../../docs/core_catalog/bindings/ui.lm2#L5555)
+- [`ui\nk_property_int`](../../docs/core_catalog/bindings/ui.lm2#L4228)
 
   Properties Properties are the main value modification widgets in Nuklear. Changing a value can be achieved by dragging, adding/removing incremental steps on button click or by directly typing a number.
 
@@ -666,7 +666,7 @@ A widget defines the range and step for editing a value.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_property_int`](../../docs/core_catalog/bindings/ui.lm2#L5555):**
+  **Call shape [`nk_property_int`](../../docs/core_catalog/bindings/ui.lm2#L4228):**
 
   ```lm2
   ui\nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
@@ -678,13 +678,13 @@ A widget defines the range and step for editing a value.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ab3d76a2782a8fc3).
 
-- [`ui\nk_propertyd`](../../docs/core_catalog/bindings/ui.lm2#L3935)
+- [`ui\nk_propertyd`](../../docs/core_catalog/bindings/ui.lm2#L3552)
 
   # # nk_propertyd Float property modifying a passed in value and returning the new value
 
   **Result:** the new modified double value
 
-  **Call shape [`nk_propertyd`](../../docs/core_catalog/bindings/ui.lm2#L3935):**
+  **Call shape [`nk_propertyd`](../../docs/core_catalog/bindings/ui.lm2#L3552):**
 
   ```lm2
   ui\nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
@@ -696,7 +696,7 @@ A widget defines the range and step for editing a value.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_55bed1b9610e37be).
 
-- [`ui\nk_propertyf`](../../docs/core_catalog/bindings/ui.lm2#L3978)
+- [`ui\nk_propertyf`](../../docs/core_catalog/bindings/ui.lm2#L3728)
 
   # # nk_propertyf Float property modifying a passed in value and returning the new value
 
@@ -722,7 +722,7 @@ A widget defines the range and step for editing a value.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_propertyf`](../../docs/core_catalog/bindings/ui.lm2#L3978):**
+  **Call shape [`nk_propertyf`](../../docs/core_catalog/bindings/ui.lm2#L3728):**
 
   ```lm2
   ui\nuklear\nk_propertyf(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
@@ -734,7 +734,7 @@ A widget defines the range and step for editing a value.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_659ec75029032d58).
 
-- [`ui\nk_propertyi`](../../docs/core_catalog/bindings/ui.lm2#L3493)
+- [`ui\nk_propertyi`](../../docs/core_catalog/bindings/ui.lm2#L3846)
 
   # # nk_propertyi Integer property modifying a passed in value and returning the new value
 
@@ -760,7 +760,7 @@ A widget defines the range and step for editing a value.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_propertyi`](../../docs/core_catalog/bindings/ui.lm2#L3493):**
+  **Call shape [`nk_propertyi`](../../docs/core_catalog/bindings/ui.lm2#L3846):**
 
   ```lm2
   ui\nuklear\nk_propertyi(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
@@ -772,9 +772,9 @@ A widget defines the range and step for editing a value.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_82aec9f2ce36c76b).
 
-- [`ui\nk_slide_float`](../../docs/core_catalog/bindings/ui.lm2#L6423)
+- [`ui\nk_slide_float`](../../docs/core_catalog/bindings/ui.lm2#L5835)
 
-  **Call shape [`nk_slide_float`](../../docs/core_catalog/bindings/ui.lm2#L6423):**
+  **Call shape [`nk_slide_float`](../../docs/core_catalog/bindings/ui.lm2#L5835):**
 
   ```lm2
   ui\nuklear\nk_slide_float(input_arg1 input_min input_val input_max input_step)
@@ -782,11 +782,11 @@ A widget defines the range and step for editing a value.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3478](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3478)
+  Source: [nuklear.h:3478](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3478) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5327ff951976f18c).
 
-- [`ui\nk_slide_int`](../../docs/core_catalog/bindings/ui.lm2#L6553)
+- [`ui\nk_slide_int`](../../docs/core_catalog/bindings/ui.lm2#L5970)
 
   **Upstream usage excerpt:**
 
@@ -808,7 +808,7 @@ A widget defines the range and step for editing a value.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_slide_int`](../../docs/core_catalog/bindings/ui.lm2#L6553):**
+  **Call shape [`nk_slide_int`](../../docs/core_catalog/bindings/ui.lm2#L5970):**
 
   ```lm2
   ui\nuklear\nk_slide_int(input_arg1 input_min input_val input_max input_step)
@@ -820,7 +820,7 @@ A widget defines the range and step for editing a value.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8e4737d20d182237).
 
-- [`ui\nk_slider_float`](../../docs/core_catalog/bindings/ui.lm2#L6510)
+- [`ui\nk_slider_float`](../../docs/core_catalog/bindings/ui.lm2#L5902)
 
   **Upstream usage excerpt:**
 
@@ -842,7 +842,7 @@ A widget defines the range and step for editing a value.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_slider_float`](../../docs/core_catalog/bindings/ui.lm2#L6510):**
+  **Call shape [`nk_slider_float`](../../docs/core_catalog/bindings/ui.lm2#L5902):**
 
   ```lm2
   ui\nuklear\nk_slider_float(input_arg1 input_min input_val input_max input_step)
@@ -854,7 +854,7 @@ A widget defines the range and step for editing a value.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cc48ebd6850611ef).
 
-- [`ui\nk_slider_int`](../../docs/core_catalog/bindings/ui.lm2#L6593)
+- [`ui\nk_slider_int`](../../docs/core_catalog/bindings/ui.lm2#L5989)
 
   **Upstream usage excerpt:**
 
@@ -876,7 +876,7 @@ A widget defines the range and step for editing a value.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_slider_int`](../../docs/core_catalog/bindings/ui.lm2#L6593):**
+  **Call shape [`nk_slider_int`](../../docs/core_catalog/bindings/ui.lm2#L5989):**
 
   ```lm2
   ui\nuklear\nk_slider_int(input_arg1 input_min input_val input_max input_step)
@@ -899,9 +899,9 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 | `arg1` (`bounds`) | Nk_widget writes the allocated widget rectangle to output bounds. |
 | `arg2` (`btn`), `down` | The selected mouse button and press state to test. |
 
-- [`ui\mu_update_control`](../../docs/core_catalog/bindings/ui.lm2#L271)
+- [`ui\mu_update_control`](../../docs/core_catalog/bindings/ui.lm2#L398)
 
-  **Call shape [`mu_update_control`](../../docs/core_catalog/bindings/ui.lm2#L271):**
+  **Call shape [`mu_update_control`](../../docs/core_catalog/bindings/ui.lm2#L398):**
 
   ```lm2
   ui\microui\mu_update_control(input_ctx input_id input_rect input_opt)
@@ -913,7 +913,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d89900f84e1126cc).
 
-- [`ui\nk_widget`](../../docs/core_catalog/bindings/ui.lm2#L7225)
+- [`ui\nk_widget`](../../docs/core_catalog/bindings/ui.lm2#L7761)
 
   **Upstream usage excerpt:**
 
@@ -935,7 +935,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_widget`](../../docs/core_catalog/bindings/ui.lm2#L7225):**
+  **Call shape [`nk_widget`](../../docs/core_catalog/bindings/ui.lm2#L7761):**
 
   ```lm2
   ui\nuklear\nk_widget(input_arg1 input_arg2)
@@ -947,7 +947,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7137042199abccbc).
 
-- [`ui\nk_widget_disable_begin`](../../docs/core_catalog/bindings/ui.lm2#L1628)
+- [`ui\nk_widget_disable_begin`](../../docs/core_catalog/bindings/ui.lm2#L9002)
 
   **Upstream usage excerpt:**
 
@@ -969,7 +969,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_widget_disable_begin`](../../docs/core_catalog/bindings/ui.lm2#L1628):**
+  **Call shape [`nk_widget_disable_begin`](../../docs/core_catalog/bindings/ui.lm2#L9002):**
 
   ```lm2
   ui\nuklear\nk_widget_disable_begin(input_ctx)
@@ -981,7 +981,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7e593afa9f63654c).
 
-- [`ui\nk_widget_disable_end`](../../docs/core_catalog/bindings/ui.lm2#L1633)
+- [`ui\nk_widget_disable_end`](../../docs/core_catalog/bindings/ui.lm2#L9007)
 
   **Upstream usage excerpt:**
 
@@ -1003,7 +1003,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_widget_disable_end`](../../docs/core_catalog/bindings/ui.lm2#L1633):**
+  **Call shape [`nk_widget_disable_end`](../../docs/core_catalog/bindings/ui.lm2#L9007):**
 
   ```lm2
   ui\nuklear\nk_widget_disable_end(input_ctx)
@@ -1015,9 +1015,9 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1e227fafbaafc8ad).
 
-- [`ui\nk_widget_has_mouse_click_down`](../../docs/core_catalog/bindings/ui.lm2#L2168)
+- [`ui\nk_widget_has_mouse_click_down`](../../docs/core_catalog/bindings/ui.lm2#L2198)
 
-  **Call shape [`nk_widget_has_mouse_click_down`](../../docs/core_catalog/bindings/ui.lm2#L2168):**
+  **Call shape [`nk_widget_has_mouse_click_down`](../../docs/core_catalog/bindings/ui.lm2#L2198):**
 
   ```lm2
   ui\nuklear\nk_widget_has_mouse_click_down(input_arg1 input_arg2 input_down)
@@ -1025,13 +1025,13 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3334](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3334)
+  Source: [nuklear.h:3334](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3334) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6257222150e73413).
 
-- [`ui\nk_widget_height`](../../docs/core_catalog/bindings/ui.lm2#L1087)
+- [`ui\nk_widget_height`](../../docs/core_catalog/bindings/ui.lm2#L8423)
 
-  **Call shape [`nk_widget_height`](../../docs/core_catalog/bindings/ui.lm2#L1087):**
+  **Call shape [`nk_widget_height`](../../docs/core_catalog/bindings/ui.lm2#L8423):**
 
   ```lm2
   ui\nuklear\nk_widget_height(input_arg1)
@@ -1039,13 +1039,13 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3331](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3331)
+  Source: [nuklear.h:3331](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3331) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e1a3889ec7cf8385).
 
-- [`ui\nk_widget_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1078)
+- [`ui\nk_widget_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L8439)
 
-  **Call shape [`nk_widget_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1078):**
+  **Call shape [`nk_widget_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L8439):**
 
   ```lm2
   ui\nuklear\nk_widget_is_hovered(input_arg1)
@@ -1053,13 +1053,13 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3332](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3332)
+  Source: [nuklear.h:3332](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3332) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7ea49e098da3ca97).
 
-- [`ui\nk_widget_is_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2361)
+- [`ui\nk_widget_is_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2183)
 
-  **Call shape [`nk_widget_is_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2361):**
+  **Call shape [`nk_widget_is_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2183):**
 
   ```lm2
   ui\nuklear\nk_widget_is_mouse_clicked(input_arg1 input_arg2)
@@ -1067,13 +1067,13 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3333](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3333)
+  Source: [nuklear.h:3333](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3333) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_10b6a923c4fc0907).
 
-- [`ui\nk_widget_width`](../../docs/core_catalog/bindings/ui.lm2#L1092)
+- [`ui\nk_widget_width`](../../docs/core_catalog/bindings/ui.lm2#L8429)
 
-  **Call shape [`nk_widget_width`](../../docs/core_catalog/bindings/ui.lm2#L1092):**
+  **Call shape [`nk_widget_width`](../../docs/core_catalog/bindings/ui.lm2#L8429):**
 
   ```lm2
   ui\nuklear\nk_widget_width(input_arg1)
@@ -1081,7 +1081,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3330](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3330)
+  Source: [nuklear.h:3330](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3330) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a690eca7f174f7ec).
 
@@ -1098,7 +1098,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 | `userdata`, `value_getter` | Plot_function calls value_getter with userdata and a point index instead of reading an array. |
 | `prefix`, `prefix` (`p`) | The text preceding the displayed value. |
 
-- [`ui\nk_chart_add_slot`](../../docs/core_catalog/bindings/ui.lm2#L4230)
+- [`ui\nk_chart_add_slot`](../../docs/core_catalog/bindings/ui.lm2#L5054)
 
   **Upstream usage excerpt:**
 
@@ -1120,7 +1120,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_chart_add_slot`](../../docs/core_catalog/bindings/ui.lm2#L4230):**
+  **Call shape [`nk_chart_add_slot`](../../docs/core_catalog/bindings/ui.lm2#L5054):**
 
   ```lm2
   ui\nuklear\nk_chart_add_slot(input_ctx input_arg2 input_count input_min_value input_max_value)
@@ -1132,7 +1132,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_27bd45722d95311d).
 
-- [`ui\nk_chart_add_slot_colored`](../../docs/core_catalog/bindings/ui.lm2#L3221)
+- [`ui\nk_chart_add_slot_colored`](../../docs/core_catalog/bindings/ui.lm2#L5075)
 
   **Upstream usage excerpt:**
 
@@ -1154,7 +1154,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_chart_add_slot_colored`](../../docs/core_catalog/bindings/ui.lm2#L3221):**
+  **Call shape [`nk_chart_add_slot_colored`](../../docs/core_catalog/bindings/ui.lm2#L5075):**
 
   ```lm2
   ui\nuklear\nk_chart_add_slot_colored(input_ctx input_arg2 input_arg3 input_active input_count input_min_value input_max_value)
@@ -1166,7 +1166,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9b3316e9131ee8ee).
 
-- [`ui\nk_chart_begin`](../../docs/core_catalog/bindings/ui.lm2#L4403)
+- [`ui\nk_chart_begin`](../../docs/core_catalog/bindings/ui.lm2#L5166)
 
   **Upstream usage excerpt:**
 
@@ -1188,7 +1188,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_chart_begin`](../../docs/core_catalog/bindings/ui.lm2#L4403):**
+  **Call shape [`nk_chart_begin`](../../docs/core_catalog/bindings/ui.lm2#L5166):**
 
   ```lm2
   ui\nuklear\nk_chart_begin(input_arg1 input_arg2 input_num input_min input_max)
@@ -1200,7 +1200,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_865053a488ca5a0b).
 
-- [`ui\nk_chart_begin_colored`](../../docs/core_catalog/bindings/ui.lm2#L3243)
+- [`ui\nk_chart_begin_colored`](../../docs/core_catalog/bindings/ui.lm2#L5209)
 
   **Upstream usage excerpt:**
 
@@ -1222,7 +1222,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_chart_begin_colored`](../../docs/core_catalog/bindings/ui.lm2#L3243):**
+  **Call shape [`nk_chart_begin_colored`](../../docs/core_catalog/bindings/ui.lm2#L5209):**
 
   ```lm2
   ui\nuklear\nk_chart_begin_colored(input_arg1 input_arg2 input_arg3 input_active input_num input_min input_max)
@@ -1234,7 +1234,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bed8b4f8030e3121).
 
-- [`ui\nk_chart_end`](../../docs/core_catalog/bindings/ui.lm2#L1441)
+- [`ui\nk_chart_end`](../../docs/core_catalog/bindings/ui.lm2#L8789)
 
   **Upstream usage excerpt:**
 
@@ -1256,7 +1256,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_chart_end`](../../docs/core_catalog/bindings/ui.lm2#L1441):**
+  **Call shape [`nk_chart_end`](../../docs/core_catalog/bindings/ui.lm2#L8789):**
 
   ```lm2
   ui\nuklear\nk_chart_end(input_arg1)
@@ -1268,7 +1268,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4b2713901acb3abe).
 
-- [`ui\nk_chart_push`](../../docs/core_catalog/bindings/ui.lm2#L6319)
+- [`ui\nk_chart_push`](../../docs/core_catalog/bindings/ui.lm2#L5723)
 
   **Upstream usage excerpt:**
 
@@ -1290,7 +1290,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_chart_push`](../../docs/core_catalog/bindings/ui.lm2#L6319):**
+  **Call shape [`nk_chart_push`](../../docs/core_catalog/bindings/ui.lm2#L5723):**
 
   ```lm2
   ui\nuklear\nk_chart_push(input_arg1 input_arg2)
@@ -1302,7 +1302,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_53730b20aa755b1a).
 
-- [`ui\nk_chart_push_slot`](../../docs/core_catalog/bindings/ui.lm2#L6437)
+- [`ui\nk_chart_push_slot`](../../docs/core_catalog/bindings/ui.lm2#L5850)
 
   **Upstream usage excerpt:**
 
@@ -1324,7 +1324,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_chart_push_slot`](../../docs/core_catalog/bindings/ui.lm2#L6437):**
+  **Call shape [`nk_chart_push_slot`](../../docs/core_catalog/bindings/ui.lm2#L5850):**
 
   ```lm2
   ui\nuklear\nk_chart_push_slot(input_arg1 input_arg2 input_arg3)
@@ -1336,9 +1336,9 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_15f8311bae7e4048).
 
-- [`ui\nk_plot`](../../docs/core_catalog/bindings/ui.lm2#L5370)
+- [`ui\nk_plot`](../../docs/core_catalog/bindings/ui.lm2#L5147)
 
-  **Call shape [`nk_plot`](../../docs/core_catalog/bindings/ui.lm2#L5370):**
+  **Call shape [`nk_plot`](../../docs/core_catalog/bindings/ui.lm2#L5147):**
 
   ```lm2
   ui\nuklear\nk_plot(input_arg1 input_arg2 input_values input_count input_offset)
@@ -1346,13 +1346,13 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3773](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3773)
+  Source: [nuklear.h:3773](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3773) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_484044f824c0bad6).
 
-- [`ui\nk_plot_function`](../../docs/core_catalog/bindings/ui.lm2#L3954)
+- [`ui\nk_plot_function`](../../docs/core_catalog/bindings/ui.lm2#L5186)
 
-  **Call shape [`nk_plot_function`](../../docs/core_catalog/bindings/ui.lm2#L3954):**
+  **Call shape [`nk_plot_function`](../../docs/core_catalog/bindings/ui.lm2#L5186):**
 
   ```lm2
   ui\nuklear\nk_plot_function(input_arg1 input_arg2 input_userdata input_value_getter input_count input_offset)
@@ -1360,13 +1360,13 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3774](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3774)
+  Source: [nuklear.h:3774](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3774) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_40482db08a3d1a60).
 
-- [`ui\nk_value_bool`](../../docs/core_catalog/bindings/ui.lm2#L5291)
+- [`ui\nk_value_bool`](../../docs/core_catalog/bindings/ui.lm2#L3780)
 
-  **Call shape [`nk_value_bool`](../../docs/core_catalog/bindings/ui.lm2#L5291):**
+  **Call shape [`nk_value_bool`](../../docs/core_catalog/bindings/ui.lm2#L3780):**
 
   ```lm2
   ui\nuklear\nk_value_bool(input_arg1 input_prefix input_arg3)
@@ -1374,13 +1374,13 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3375](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3375)
+  Source: [nuklear.h:3375](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3375) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2924798567e57118).
 
-- [`ui\nk_value_color_byte`](../../docs/core_catalog/bindings/ui.lm2#L4371)
+- [`ui\nk_value_color_byte`](../../docs/core_catalog/bindings/ui.lm2#L4827)
 
-  **Call shape [`nk_value_color_byte`](../../docs/core_catalog/bindings/ui.lm2#L4371):**
+  **Call shape [`nk_value_color_byte`](../../docs/core_catalog/bindings/ui.lm2#L4827):**
 
   ```lm2
   ui\nuklear\nk_value_color_byte(input_arg1 input_prefix input_arg3)
@@ -1388,13 +1388,13 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3379](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3379)
+  Source: [nuklear.h:3379](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3379) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3f65388a67432577).
 
-- [`ui\nk_value_color_float`](../../docs/core_catalog/bindings/ui.lm2#L4378)
+- [`ui\nk_value_color_float`](../../docs/core_catalog/bindings/ui.lm2#L4835)
 
-  **Call shape [`nk_value_color_float`](../../docs/core_catalog/bindings/ui.lm2#L4378):**
+  **Call shape [`nk_value_color_float`](../../docs/core_catalog/bindings/ui.lm2#L4835):**
 
   ```lm2
   ui\nuklear\nk_value_color_float(input_arg1 input_prefix input_arg3)
@@ -1402,13 +1402,13 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3380](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3380)
+  Source: [nuklear.h:3380](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3380) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fb87ab334baf4aea).
 
-- [`ui\nk_value_color_hex`](../../docs/core_catalog/bindings/ui.lm2#L4385)
+- [`ui\nk_value_color_hex`](../../docs/core_catalog/bindings/ui.lm2#L4843)
 
-  **Call shape [`nk_value_color_hex`](../../docs/core_catalog/bindings/ui.lm2#L4385):**
+  **Call shape [`nk_value_color_hex`](../../docs/core_catalog/bindings/ui.lm2#L4843):**
 
   ```lm2
   ui\nuklear\nk_value_color_hex(input_arg1 input_prefix input_arg3)
@@ -1416,13 +1416,13 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3381](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3381)
+  Source: [nuklear.h:3381](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3381) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b6fcbc01b4a3a433).
 
-- [`ui\nk_value_float`](../../docs/core_catalog/bindings/ui.lm2#L5001)
+- [`ui\nk_value_float`](../../docs/core_catalog/bindings/ui.lm2#L3703)
 
-  **Call shape [`nk_value_float`](../../docs/core_catalog/bindings/ui.lm2#L5001):**
+  **Call shape [`nk_value_float`](../../docs/core_catalog/bindings/ui.lm2#L3703):**
 
   ```lm2
   ui\nuklear\nk_value_float(input_arg1 input_prefix input_arg3)
@@ -1430,13 +1430,13 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3378](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3378)
+  Source: [nuklear.h:3378](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3378) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4e5e2dadefae1841).
 
-- [`ui\nk_value_int`](../../docs/core_catalog/bindings/ui.lm2#L5298)
+- [`ui\nk_value_int`](../../docs/core_catalog/bindings/ui.lm2#L3788)
 
-  **Call shape [`nk_value_int`](../../docs/core_catalog/bindings/ui.lm2#L5298):**
+  **Call shape [`nk_value_int`](../../docs/core_catalog/bindings/ui.lm2#L3788):**
 
   ```lm2
   ui\nuklear\nk_value_int(input_arg1 input_prefix input_arg3)
@@ -1444,13 +1444,13 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3376](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3376)
+  Source: [nuklear.h:3376](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3376) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a93ded5c6fc6d38c).
 
-- [`ui\nk_value_uint`](../../docs/core_catalog/bindings/ui.lm2#L4551)
+- [`ui\nk_value_uint`](../../docs/core_catalog/bindings/ui.lm2#L5020)
 
-  **Call shape [`nk_value_uint`](../../docs/core_catalog/bindings/ui.lm2#L4551):**
+  **Call shape [`nk_value_uint`](../../docs/core_catalog/bindings/ui.lm2#L5020):**
 
   ```lm2
   ui\nuklear\nk_value_uint(input_arg1 input_prefix input_arg3)
@@ -1458,7 +1458,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3377](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3377)
+  Source: [nuklear.h:3377](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3377) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0c820a467410a3b2).
 
@@ -1479,7 +1479,7 @@ A container opens a selection region and associates it with the current interfac
 | `arg1`, `arg2`, `varargs` | Tooltipf: arg1 is the context, arg2 the format, and varargs its values. |
 | `arg1`, `arg2`, `arg3`, `arg4`, `varargs` | Tooltipf_offset: arg1 is the context, arg2 position, arg3 offset, arg4 the format, and varargs its values. |
 
-- [`ui\nk_combo`](../../docs/core_catalog/bindings/ui.lm2#L4571)
+- [`ui\nk_combo`](../../docs/core_catalog/bindings/ui.lm2#L3506)
 
   **Upstream usage excerpt:**
 
@@ -1501,7 +1501,7 @@ A container opens a selection region and associates it with the current interfac
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_combo`](../../docs/core_catalog/bindings/ui.lm2#L4571):**
+  **Call shape [`nk_combo`](../../docs/core_catalog/bindings/ui.lm2#L3506):**
 
   ```lm2
   ui\nuklear\nk_combo(input_arg1 input_items input_count input_selected input_item_height input_size)
@@ -1513,7 +1513,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ca90941e8e168346).
 
-- [`ui\nk_combo_begin_color`](../../docs/core_catalog/bindings/ui.lm2#L4902)
+- [`ui\nk_combo_begin_color`](../../docs/core_catalog/bindings/ui.lm2#L6861)
 
   **Upstream usage excerpt:**
 
@@ -1535,7 +1535,7 @@ A container opens a selection region and associates it with the current interfac
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_combo_begin_color`](../../docs/core_catalog/bindings/ui.lm2#L4902):**
+  **Call shape [`nk_combo_begin_color`](../../docs/core_catalog/bindings/ui.lm2#L6861):**
 
   ```lm2
   ui\nuklear\nk_combo_begin_color(input_arg1 input_color input_size)
@@ -1547,9 +1547,9 @@ A container opens a selection region and associates it with the current interfac
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a69e5af71ed344d4).
 
-- [`ui\nk_combo_callback`](../../docs/core_catalog/bindings/ui.lm2#L5530)
+- [`ui\nk_combo_callback`](../../docs/core_catalog/bindings/ui.lm2#L6035)
 
-  **Call shape [`nk_combo_callback`](../../docs/core_catalog/bindings/ui.lm2#L5530):**
+  **Call shape [`nk_combo_callback`](../../docs/core_catalog/bindings/ui.lm2#L6035):**
 
   ```lm2
   ui\nuklear\nk_combo_callback(input_arg1 input_item_getter input_userdata input_selected input_count input_item_height input_size)
@@ -1557,11 +1557,11 @@ A container opens a selection region and associates it with the current interfac
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3793](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3793)
+  Source: [nuklear.h:3793](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3793) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_42f621e299bda0b9).
 
-- [`ui\nk_combo_close`](../../docs/core_catalog/bindings/ui.lm2#L1452)
+- [`ui\nk_combo_close`](../../docs/core_catalog/bindings/ui.lm2#L8801)
 
   **Upstream usage excerpt:**
 
@@ -1583,7 +1583,7 @@ A container opens a selection region and associates it with the current interfac
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_combo_close`](../../docs/core_catalog/bindings/ui.lm2#L1452):**
+  **Call shape [`nk_combo_close`](../../docs/core_catalog/bindings/ui.lm2#L8801):**
 
   ```lm2
   ui\nuklear\nk_combo_close(input_arg1)
@@ -1595,7 +1595,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d30abf6929b573d7).
 
-- [`ui\nk_combo_end`](../../docs/core_catalog/bindings/ui.lm2#L1457)
+- [`ui\nk_combo_end`](../../docs/core_catalog/bindings/ui.lm2#L8807)
 
   **Upstream usage excerpt:**
 
@@ -1617,7 +1617,7 @@ A container opens a selection region and associates it with the current interfac
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_combo_end`](../../docs/core_catalog/bindings/ui.lm2#L1457):**
+  **Call shape [`nk_combo_end`](../../docs/core_catalog/bindings/ui.lm2#L8807):**
 
   ```lm2
   ui\nuklear\nk_combo_end(input_arg1)
@@ -1629,9 +1629,9 @@ A container opens a selection region and associates it with the current interfac
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a35b8ffd64cc5f2c).
 
-- [`ui\nk_combo_separator`](../../docs/core_catalog/bindings/ui.lm2#L4538)
+- [`ui\nk_combo_separator`](../../docs/core_catalog/bindings/ui.lm2#L3869)
 
-  **Call shape [`nk_combo_separator`](../../docs/core_catalog/bindings/ui.lm2#L4538):**
+  **Call shape [`nk_combo_separator`](../../docs/core_catalog/bindings/ui.lm2#L3869):**
 
   ```lm2
   ui\nuklear\nk_combo_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
@@ -1639,13 +1639,13 @@ A container opens a selection region and associates it with the current interfac
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3791](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3791)
+  Source: [nuklear.h:3791](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3791) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d8e484dd41f90981).
 
-- [`ui\nk_combobox`](../../docs/core_catalog/bindings/ui.lm2#L5771)
+- [`ui\nk_combobox`](../../docs/core_catalog/bindings/ui.lm2#L3527)
 
-  **Call shape [`nk_combobox`](../../docs/core_catalog/bindings/ui.lm2#L5771):**
+  **Call shape [`nk_combobox`](../../docs/core_catalog/bindings/ui.lm2#L3527):**
 
   ```lm2
   ui\nuklear\nk_combobox(input_arg1 input_items input_count input_selected input_item_height input_size)
@@ -1653,13 +1653,13 @@ A container opens a selection region and associates it with the current interfac
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3794](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3794)
+  Source: [nuklear.h:3794](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3794) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_35209b56bf1d7a93).
 
-- [`ui\nk_combobox_callback`](../../docs/core_catalog/bindings/ui.lm2#L3715)
+- [`ui\nk_combobox_callback`](../../docs/core_catalog/bindings/ui.lm2#L6058)
 
-  **Call shape [`nk_combobox_callback`](../../docs/core_catalog/bindings/ui.lm2#L3715):**
+  **Call shape [`nk_combobox_callback`](../../docs/core_catalog/bindings/ui.lm2#L6058):**
 
   ```lm2
   ui\nuklear\nk_combobox_callback(input_arg1 input_item_getter input_arg3 input_selected input_count input_item_height input_size)
@@ -1667,13 +1667,13 @@ A container opens a selection region and associates it with the current interfac
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3797](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3797)
+  Source: [nuklear.h:3797](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3797) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8557bd3d43426aec).
 
-- [`ui\nk_combobox_separator`](../../docs/core_catalog/bindings/ui.lm2#L5653)
+- [`ui\nk_combobox_separator`](../../docs/core_catalog/bindings/ui.lm2#L4251)
 
-  **Call shape [`nk_combobox_separator`](../../docs/core_catalog/bindings/ui.lm2#L5653):**
+  **Call shape [`nk_combobox_separator`](../../docs/core_catalog/bindings/ui.lm2#L4251):**
 
   ```lm2
   ui\nuklear\nk_combobox_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
@@ -1681,13 +1681,13 @@ A container opens a selection region and associates it with the current interfac
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3796](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3796)
+  Source: [nuklear.h:3796](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3796) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cbea3c5b0d43875b).
 
-- [`ui\nk_do_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L5798)
+- [`ui\nk_do_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L4892)
 
-  **Call shape [`nk_do_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L5798):**
+  **Call shape [`nk_do_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L4892):**
 
   ```lm2
   ui\nuklear\nk_do_tooltip(input_arg1 input_arg2 input_arg3)
@@ -1695,11 +1695,11 @@ A container opens a selection region and associates it with the current interfac
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3841](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3841)
+  Source: [nuklear.h:3841](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3841) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c33651fc4f5b146f).
 
-- [`ui\nk_do_tooltip_delay`](../../docs/core_catalog/bindings/ui.lm2#L4076)
+- [`ui\nk_do_tooltip_delay`](../../docs/core_catalog/bindings/ui.lm2#L4945)
 
   **Upstream usage excerpt:**
 
@@ -1721,7 +1721,7 @@ A container opens a selection region and associates it with the current interfac
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_do_tooltip_delay`](../../docs/core_catalog/bindings/ui.lm2#L4076):**
+  **Call shape [`nk_do_tooltip_delay`](../../docs/core_catalog/bindings/ui.lm2#L4945):**
 
   ```lm2
   ui\nuklear\nk_do_tooltip_delay(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1733,7 +1733,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_03820609ff2f353d).
 
-- [`ui\nk_do_tooltip_delay_clicked`](../../docs/core_catalog/bindings/ui.lm2#L5829)
+- [`ui\nk_do_tooltip_delay_clicked`](../../docs/core_catalog/bindings/ui.lm2#L4963)
 
   **Upstream usage excerpt:**
 
@@ -1755,7 +1755,7 @@ A container opens a selection region and associates it with the current interfac
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_do_tooltip_delay_clicked`](../../docs/core_catalog/bindings/ui.lm2#L5829):**
+  **Call shape [`nk_do_tooltip_delay_clicked`](../../docs/core_catalog/bindings/ui.lm2#L4963):**
 
   ```lm2
   ui\nuklear\nk_do_tooltip_delay_clicked(input_arg1 input_arg2 input_arg3 input_timer input_arg5)
@@ -1767,9 +1767,9 @@ A container opens a selection region and associates it with the current interfac
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_31de100e81900ee8).
 
-- [`ui\nk_menu_close`](../../docs/core_catalog/bindings/ui.lm2#L1543)
+- [`ui\nk_menu_close`](../../docs/core_catalog/bindings/ui.lm2#L8905)
 
-  **Call shape [`nk_menu_close`](../../docs/core_catalog/bindings/ui.lm2#L1543):**
+  **Call shape [`nk_menu_close`](../../docs/core_catalog/bindings/ui.lm2#L8905):**
 
   ```lm2
   ui\nuklear\nk_menu_close(input_arg1)
@@ -1777,11 +1777,11 @@ A container opens a selection region and associates it with the current interfac
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3874](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3874)
+  Source: [nuklear.h:3874](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3874) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3df82973286b0ac0).
 
-- [`ui\nk_menu_end`](../../docs/core_catalog/bindings/ui.lm2#L1548)
+- [`ui\nk_menu_end`](../../docs/core_catalog/bindings/ui.lm2#L8911)
 
   **Upstream usage excerpt:**
 
@@ -1803,7 +1803,7 @@ A container opens a selection region and associates it with the current interfac
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_menu_end`](../../docs/core_catalog/bindings/ui.lm2#L1548):**
+  **Call shape [`nk_menu_end`](../../docs/core_catalog/bindings/ui.lm2#L8911):**
 
   ```lm2
   ui\nuklear\nk_menu_end(input_arg1)
@@ -1815,7 +1815,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3009e3ae6440a38c).
 
-- [`ui\nk_menubar_begin`](../../docs/core_catalog/bindings/ui.lm2#L1553)
+- [`ui\nk_menubar_begin`](../../docs/core_catalog/bindings/ui.lm2#L8917)
 
   **Upstream usage excerpt:**
 
@@ -1837,7 +1837,7 @@ A container opens a selection region and associates it with the current interfac
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_menubar_begin`](../../docs/core_catalog/bindings/ui.lm2#L1553):**
+  **Call shape [`nk_menubar_begin`](../../docs/core_catalog/bindings/ui.lm2#L8917):**
 
   ```lm2
   ui\nuklear\nk_menubar_begin(input_arg1)
@@ -1849,7 +1849,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3baf14e597a549af).
 
-- [`ui\nk_menubar_end`](../../docs/core_catalog/bindings/ui.lm2#L1558)
+- [`ui\nk_menubar_end`](../../docs/core_catalog/bindings/ui.lm2#L8923)
 
   **Upstream usage excerpt:**
 
@@ -1871,7 +1871,7 @@ A container opens a selection region and associates it with the current interfac
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_menubar_end`](../../docs/core_catalog/bindings/ui.lm2#L1558):**
+  **Call shape [`nk_menubar_end`](../../docs/core_catalog/bindings/ui.lm2#L8923):**
 
   ```lm2
   ui\nuklear\nk_menubar_end(input_arg1)
@@ -1883,7 +1883,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2b6f6c2b1ebb6941).
 
-- [`ui\nk_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L5965)
+- [`ui\nk_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L3408)
 
   **Upstream usage excerpt:**
 
@@ -1905,7 +1905,7 @@ A container opens a selection region and associates it with the current interfac
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L5965):**
+  **Call shape [`nk_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L3408):**
 
   ```lm2
   ui\nuklear\nk_tooltip(input_arg1 input_arg2)
@@ -1917,9 +1917,9 @@ A container opens a selection region and associates it with the current interfac
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_050a942ddf9b75c0).
 
-- [`ui\nk_tooltip_begin`](../../docs/core_catalog/bindings/ui.lm2#L6377)
+- [`ui\nk_tooltip_begin`](../../docs/core_catalog/bindings/ui.lm2#L5786)
 
-  **Call shape [`nk_tooltip_begin`](../../docs/core_catalog/bindings/ui.lm2#L6377):**
+  **Call shape [`nk_tooltip_begin`](../../docs/core_catalog/bindings/ui.lm2#L5786):**
 
   ```lm2
   ui\nuklear\nk_tooltip_begin(input_arg1 input_width)
@@ -1927,13 +1927,13 @@ A container opens a selection region and associates it with the current interfac
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3850](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3850)
+  Source: [nuklear.h:3850](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3850) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_24b33a5b77607f00).
 
-- [`ui\nk_tooltip_begin_offset`](../../docs/core_catalog/bindings/ui.lm2#L6405)
+- [`ui\nk_tooltip_begin_offset`](../../docs/core_catalog/bindings/ui.lm2#L5816)
 
-  **Call shape [`nk_tooltip_begin_offset`](../../docs/core_catalog/bindings/ui.lm2#L6405):**
+  **Call shape [`nk_tooltip_begin_offset`](../../docs/core_catalog/bindings/ui.lm2#L5816):**
 
   ```lm2
   ui\nuklear\nk_tooltip_begin_offset(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1941,13 +1941,13 @@ A container opens a selection region and associates it with the current interfac
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3851](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3851)
+  Source: [nuklear.h:3851](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3851) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6c42ef2bcd1775c5).
 
-- [`ui\nk_tooltip_end`](../../docs/core_catalog/bindings/ui.lm2#L1588)
+- [`ui\nk_tooltip_end`](../../docs/core_catalog/bindings/ui.lm2#L8959)
 
-  **Call shape [`nk_tooltip_end`](../../docs/core_catalog/bindings/ui.lm2#L1588):**
+  **Call shape [`nk_tooltip_end`](../../docs/core_catalog/bindings/ui.lm2#L8959):**
 
   ```lm2
   ui\nuklear\nk_tooltip_end(input_arg1)
@@ -1955,11 +1955,11 @@ A container opens a selection region and associates it with the current interfac
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3852](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3852)
+  Source: [nuklear.h:3852](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3852) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a5c1dfa34906a8fb).
 
-- [`ui\nk_tooltip_offset`](../../docs/core_catalog/bindings/ui.lm2#L6065)
+- [`ui\nk_tooltip_offset`](../../docs/core_catalog/bindings/ui.lm2#L3689)
 
   **Upstream usage excerpt:**
 
@@ -1981,7 +1981,7 @@ A container opens a selection region and associates it with the current interfac
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_tooltip_offset`](../../docs/core_catalog/bindings/ui.lm2#L6065):**
+  **Call shape [`nk_tooltip_offset`](../../docs/core_catalog/bindings/ui.lm2#L3689):**
 
   ```lm2
   ui\nuklear\nk_tooltip_offset(input_ctx input_text input_position input_offset)
@@ -2025,13 +2025,13 @@ A container opens a selection region and associates it with the current interfac
 
   **Call form `nk_tooltipf_offset`:** variadic arguments require a finite typed specialization
 
-  Source: [nuklear.h:3847](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3847)
+  Source: [nuklear.h:3847](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3847) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_40bb0246da276755).
 
-- [`ui\nk_tooltipfv`](../../docs/core_catalog/bindings/ui.lm2#L5508)
+- [`ui\nk_tooltipfv`](../../docs/core_catalog/bindings/ui.lm2#L6271)
 
-  **Call shape [`nk_tooltipfv`](../../docs/core_catalog/bindings/ui.lm2#L5508):**
+  **Call shape [`nk_tooltipfv`](../../docs/core_catalog/bindings/ui.lm2#L6271):**
 
   ```lm2
   ui\nuklear\nk_tooltipfv(input_arg1 input_arg2 input_arg3)
@@ -2039,13 +2039,13 @@ A container opens a selection region and associates it with the current interfac
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3846](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3846)
+  Source: [nuklear.h:3846](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3846) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a08c719a748a7a68).
 
-- [`ui\nk_tooltipfv_offset`](../../docs/core_catalog/bindings/ui.lm2#L6116)
+- [`ui\nk_tooltipfv_offset`](../../docs/core_catalog/bindings/ui.lm2#L5552)
 
-  **Call shape [`nk_tooltipfv_offset`](../../docs/core_catalog/bindings/ui.lm2#L6116):**
+  **Call shape [`nk_tooltipfv_offset`](../../docs/core_catalog/bindings/ui.lm2#L5552):**
 
   ```lm2
   ui\nuklear\nk_tooltipfv_offset(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -2053,7 +2053,7 @@ A container opens a selection region and associates it with the current interfac
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3848](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3848)
+  Source: [nuklear.h:3848](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3848) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4d756c1bd6accc83).
 

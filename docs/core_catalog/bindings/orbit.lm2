@@ -2,31 +2,51 @@ include: "lmx_native/orbits_sgp4.h"
 
 orbit:
     sgp4:
+        ElsetRec:
+            []char: lmxType "ElsetRec"
+            []char: cType "ElsetRec"
+            []char: cRole "any"
+            []char: header "SGP4.h|TLE.h"
+            []char: binding "native_alias"
+            []char: component "orbits:sgp4"
+            []char: target "LMX::sgp4"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.h|third_party/lmx_c99_compact/vendor/sgp4/src/c/TLE.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        TLE:
+            []char: lmxType "TLE"
+            []char: cType "TLE"
+            []char: cRole "any"
+            []char: header "TLE.h"
+            []char: binding "native_alias"
+            []char: component "orbits:sgp4"
+            []char: target "LMX::sgp4"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/TLE.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         double:
             jdut1:
                 double: jdut1
                 return: double
                 # Arguments:
-                #   jdut1 (double)
+                #   jdut1 (double): julian date in ut1 days from 4713 bc
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_321d925afa0ec545
                 gstime:
                     return: c.gstime(jdut1)
         ---
-        mixed_char_ref_c_ElsetRec:
-            opsmode_satrec_to_c_bool:
+        mixed_char_ref_ElsetRec:
+            opsmode_satrec_to_native_bool:
                 char: opsmode
-                @c.ElsetRec: satrec
-                return: c.bool
+                @ElsetRec: satrec
+                return: native_bool
                 # Arguments:
-                #   opsmode (char)
-                #   satrec (ElsetRec *)
+                #   opsmode (char): mode of operation afspc or improved 'a', 'i'
+                #   satrec (ElsetRec *): common values for subsequent calls
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_e57a6d2055f8f964
                 sgp4init:
                     return: c.sgp4init(opsmode satrec)
         ---
-        mixed_double_double_double_double_double_double_double_double_double_70c1d4aada12:
+        mixed_double_double_double_double_double_double_double_double_double_e2950d4f8855:
             e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf:
                 double: e3
                 double: ee2
@@ -61,7 +81,7 @@ orbit:
                 double: zmol
                 double: zmos
                 char: init
-                @c.ElsetRec: rec
+                @ElsetRec: rec
                 char: opsmode
                 # Arguments:
                 #   e3 (double)
@@ -104,7 +124,7 @@ orbit:
                 dpper:
                     c.dpper(e3 ee2 peo pgho pho pinco plo se2 se3 sgh2 sgh3 sgh4 sh2 sh3 si2 si3 sl2 sl3 sl4 t xgh2 xgh3 xgh4 xh2 xh3 xi2 xi3 xl2 xl3 xl4 zmol zmos init rec opsmode)
         ---
-        mixed_double_double_double_double_double_double_double_ref_c_ElsetRec:
+        mixed_double_double_double_double_double_double_double_ref_ElsetRec:
             epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void:
                 double: epoch
                 double: ep
@@ -113,26 +133,26 @@ orbit:
                 double: inclp
                 double: nodep
                 double: np
-                @c.ElsetRec: rec
+                @ElsetRec: rec
                 # Arguments:
                 #   epoch (double)
-                #   ep (double)
-                #   argpp (double)
+                #   ep (double): eccentricity
+                #   argpp (double): argument of perigee
                 #   tc (double)
-                #   inclp (double)
-                #   nodep (double)
-                #   np (double)
+                #   inclp (double): inclination
+                #   nodep (double): right ascension of ascending node
+                #   np (double): mean motion
                 #   rec (ElsetRec *)
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_9b9904d9db6a9cfc
                 dscom:
                     c.dscom(epoch ep argpp tc inclp nodep np rec)
         ---
-        mixed_double_double_ref_c_ElsetRec:
+        mixed_double_double_ref_ElsetRec:
             tc_xpidot_rec_to_void:
                 double: tc
                 double: xpidot
-                @c.ElsetRec: rec
+                @ElsetRec: rec
                 # Arguments:
                 #   tc (double)
                 #   xpidot (double)
@@ -142,12 +162,12 @@ orbit:
                 dsinit:
                     c.dsinit(tc xpidot rec)
         ---
-        mixed_double_ref_c_ElsetRec:
+        mixed_double_ref_ElsetRec:
             epoch_rec_to_void:
                 double: epoch
-                @c.ElsetRec: rec
+                @ElsetRec: rec
                 # Arguments:
-                #   epoch (double)
+                #   epoch (double): epoch time in days from jan 0, 1950. 0 hr
                 #   rec (ElsetRec *)
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_c8c3fa1d86f6a2b3
@@ -156,7 +176,7 @@ orbit:
             ---
             tc_rec_to_void:
                 double: tc
-                @c.ElsetRec: rec
+                @ElsetRec: rec
                 # Arguments:
                 #   tc (double)
                 #   rec (ElsetRec *)
@@ -176,53 +196,53 @@ orbit:
                 @double: jd
                 @double: jdfrac
                 # Arguments:
-                #   year (int)
-                #   mon (int)
-                #   day (int)
-                #   hr (int)
+                #   year (int): year 1900 .. 2100
+                #   mon (int): month 1 .. 12
+                #   day (int): day 1 .. 28,29,30,31
+                #   hr (int): universal time hour 0 .. 23
                 #   minute (int)
-                #   sec (double)
-                #   jd (double *)
-                #   jdfrac (double *)
+                #   sec (double): universal time sec 0.0 .. 59.999
+                #   jd (double *): julian date days from 4713 bc
+                #   jdfrac (double *): julian date fraction into day days from 4713 bc
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_66143cc0ee8ca1e7
                 jday:
                     c.jday(year mon day hr minute sec jd jdfrac)
         ---
-        mixed_int_ref_c_ElsetRec:
+        mixed_int_ref_ElsetRec:
             whichconst_rec_to_void:
                 int: whichconst
-                @c.ElsetRec: rec
+                @ElsetRec: rec
                 # Arguments:
-                #   whichconst (int)
+                #   whichconst (int): which set of constants to use wgs72old, wgs72, wgs84
                 #   rec (ElsetRec *)
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_335838512bf0a658
                 getgravconst:
                     c.getgravconst(whichconst rec)
         ---
-        mixed_ref_c_ElsetRec_double_ref_double_ref_double:
-            satrec_tsince_r_v_to_c_bool:
-                @c.ElsetRec: satrec
+        mixed_ref_ElsetRec_double_ref_double_ref_double:
+            satrec_tsince_r_v_to_native_bool:
+                @ElsetRec: satrec
                 double: tsince
                 @double: r
                 @double: v
-                return: c.bool
+                return: native_bool
                 # Arguments:
-                #   satrec (ElsetRec *)
-                #   tsince (double)
-                #   r (double *)
-                #   v (double *)
+                #   satrec (ElsetRec *): initialised structure from sgp4init() call.
+                #   tsince (double): time since epoch (minutes)
+                #   r (double *): position vector km
+                #   v (double *): velocity km/sec
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_8d2e944f9c998fbb
                 sgp4:
                     return: c.sgp4(satrec tsince r v)
         ---
-        mixed_ref_c_ElsetRec_ref_char:
-            rec_str_to_c_long:
-                @c.ElsetRec: rec
+        mixed_ref_ElsetRec_ref_char:
+            rec_str_to_long:
+                @ElsetRec: rec
                 @char: str
-                return: c.long
+                return: long
                 # Arguments:
                 #   rec (ElsetRec *)
                 #   str (char *)
@@ -230,27 +250,12 @@ orbit:
                 parseEpoch:
                     return: c.parseEpoch(rec str)
         ---
-        mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_9ae22e06fc7b:
-            tle_millisSince1970_r_v_to_void:
-                @c.TLE: tle
-                c.long: millisSince1970
-                c.lmx_orbits_sgp4_double_3_a5a19cfc72: r
-                c.lmx_orbits_sgp4_double_3_a5a19cfc72: v
-                # Arguments:
-                #   tle (TLE *)
-                #   millisSince1970 (long)
-                #   r (double [ 3 ])
-                #   v (double [ 3 ])
-                # Usage and sources: help/orbits_sgp4.md#method-capi_11f80119cd8d76ac
-                getRVForDate:
-                    c.getRVForDate(tle millisSince1970 r v)
-        ---
-        mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_3612ac45e0f5:
+        mixed_ref_TLE_double_double_array_3_parameter_double_array_3_parameter:
             tle_minutesAfterEpoch_r_v_to_void:
-                @c.TLE: tle
+                @TLE: tle
                 double: minutesAfterEpoch
-                c.lmx_orbits_sgp4_double_3_a5a19cfc72: r
-                c.lmx_orbits_sgp4_double_3_a5a19cfc72: v
+                double_array_3_parameter: r
+                double_array_3_parameter: v
                 # Arguments:
                 #   tle (TLE *)
                 #   minutesAfterEpoch (double)
@@ -260,9 +265,24 @@ orbit:
                 getRV:
                     c.getRV(tle minutesAfterEpoch r v)
         ---
-        mixed_ref_c_TLE_ref_char_ref_char:
+        mixed_ref_TLE_long_double_array_3_parameter_double_array_3_parameter:
+            tle_millisSince1970_r_v_to_void:
+                @TLE: tle
+                long: millisSince1970
+                double_array_3_parameter: r
+                double_array_3_parameter: v
+                # Arguments:
+                #   tle (TLE *)
+                #   millisSince1970 (long)
+                #   r (double [ 3 ])
+                #   v (double [ 3 ])
+                # Usage and sources: help/orbits_sgp4.md#method-capi_11f80119cd8d76ac
+                getRVForDate:
+                    c.getRVForDate(tle millisSince1970 r v)
+        ---
+        mixed_ref_TLE_ref_char_ref_char:
             tle_line1_line2_to_void:
-                @c.TLE: tle
+                @TLE: tle
                 @char: line1
                 @char: line2
                 # Arguments:
@@ -274,44 +294,44 @@ orbit:
                     c.parseLines(tle line1 line2)
         ---
         sgp4_double_jdut1 :: orbit\sgp4\double\jdut1
-        sgp4_mixed_char_ref_c_ElsetRec_opsmode_satrec_to_c_bool :: orbit\sgp4\mixed_char_ref_c_ElsetRec\opsmode_satrec_to_c_bool
-        sgp4_mixed_double_double_double_double_double_double_double_double_d_dcf68f29f73b :: orbit\sgp4\mixed_double_double_double_double_double_double_double_double_double_70c1d4aada12\e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf
-        sgp4_mixed_double_double_double_double_double_double_double_ref_c_El_1e7826ecbde7 :: orbit\sgp4\mixed_double_double_double_double_double_double_double_ref_c_ElsetRec\epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void
-        sgp4_mixed_double_double_ref_c_ElsetRec_tc_xpidot_rec_to_void :: orbit\sgp4\mixed_double_double_ref_c_ElsetRec\tc_xpidot_rec_to_void
-        sgp4_mixed_double_ref_c_ElsetRec_epoch_rec_to_void :: orbit\sgp4\mixed_double_ref_c_ElsetRec\epoch_rec_to_void
-        sgp4_mixed_double_ref_c_ElsetRec_tc_rec_to_void :: orbit\sgp4\mixed_double_ref_c_ElsetRec\tc_rec_to_void
+        sgp4_mixed_char_ref_ElsetRec_opsmode_satrec_to_native_bool :: orbit\sgp4\mixed_char_ref_ElsetRec\opsmode_satrec_to_native_bool
+        sgp4_mixed_double_double_double_double_double_double_double_double_d_3bb4bd500e85 :: orbit\sgp4\mixed_double_double_double_double_double_double_double_double_double_e2950d4f8855\e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf
+        sgp4_mixed_double_double_double_double_double_double_double_ref_Else_70eaaad2575f :: orbit\sgp4\mixed_double_double_double_double_double_double_double_ref_ElsetRec\epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void
+        sgp4_mixed_double_double_ref_ElsetRec_tc_xpidot_rec_to_void :: orbit\sgp4\mixed_double_double_ref_ElsetRec\tc_xpidot_rec_to_void
+        sgp4_mixed_double_ref_ElsetRec_epoch_rec_to_void :: orbit\sgp4\mixed_double_ref_ElsetRec\epoch_rec_to_void
+        sgp4_mixed_double_ref_ElsetRec_tc_rec_to_void :: orbit\sgp4\mixed_double_ref_ElsetRec\tc_rec_to_void
         sgp4_mixed_int_int_int_int_int_double_ref_double_ref_double_year_mon_713f0ff31120 :: orbit\sgp4\mixed_int_int_int_int_int_double_ref_double_ref_double\year_mon_day_hr_minute_sec_jd_jdfrac_to_void
-        sgp4_mixed_int_ref_c_ElsetRec_whichconst_rec_to_void :: orbit\sgp4\mixed_int_ref_c_ElsetRec\whichconst_rec_to_void
-        sgp4_mixed_ref_c_ElsetRec_double_ref_double_ref_double_satrec_tsince_r_v_to_c_bool :: orbit\sgp4\mixed_ref_c_ElsetRec_double_ref_double_ref_double\satrec_tsince_r_v_to_c_bool
-        sgp4_mixed_ref_c_ElsetRec_ref_char_rec_str_to_c_long :: orbit\sgp4\mixed_ref_c_ElsetRec_ref_char\rec_str_to_c_long
-        sgp4_mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_1825367e5a81 :: orbit\sgp4\mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_9ae22e06fc7b\tle_millisSince1970_r_v_to_void
-        sgp4_mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_16b7bdae2ac8 :: orbit\sgp4\mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_3612ac45e0f5\tle_minutesAfterEpoch_r_v_to_void
-        sgp4_mixed_ref_c_TLE_ref_char_ref_char_tle_line1_line2_to_void :: orbit\sgp4\mixed_ref_c_TLE_ref_char_ref_char\tle_line1_line2_to_void
-        @sgp4_mixed_double_double_double_double_double_double_double_double_d_dcf68f29f73b: dpper orbit\sgp4\mixed_double_double_double_double_double_double_double_double_double_70c1d4aada12\e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf\dpper
-        @sgp4_mixed_double_double_double_double_double_double_double_ref_c_El_1e7826ecbde7: dscom orbit\sgp4\mixed_double_double_double_double_double_double_double_ref_c_ElsetRec\epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void\dscom
-        @sgp4_mixed_double_double_ref_c_ElsetRec_tc_xpidot_rec_to_void: dsinit orbit\sgp4\mixed_double_double_ref_c_ElsetRec\tc_xpidot_rec_to_void\dsinit
-        @sgp4_mixed_double_ref_c_ElsetRec_tc_rec_to_void: dspace orbit\sgp4\mixed_double_ref_c_ElsetRec\tc_rec_to_void\dspace
-        @sgp4_mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_16b7bdae2ac8: getRV orbit\sgp4\mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_3612ac45e0f5\tle_minutesAfterEpoch_r_v_to_void\getRV
-        @sgp4_mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_1825367e5a81: getRVForDate orbit\sgp4\mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_9ae22e06fc7b\tle_millisSince1970_r_v_to_void\getRVForDate
-        @sgp4_mixed_int_ref_c_ElsetRec_whichconst_rec_to_void: getgravconst orbit\sgp4\mixed_int_ref_c_ElsetRec\whichconst_rec_to_void\getgravconst
+        sgp4_mixed_int_ref_ElsetRec_whichconst_rec_to_void :: orbit\sgp4\mixed_int_ref_ElsetRec\whichconst_rec_to_void
+        sgp4_mixed_ref_ElsetRec_double_ref_double_ref_double_satrec_tsince_r_v_to_native_bool :: orbit\sgp4\mixed_ref_ElsetRec_double_ref_double_ref_double\satrec_tsince_r_v_to_native_bool
+        sgp4_mixed_ref_ElsetRec_ref_char_rec_str_to_long :: orbit\sgp4\mixed_ref_ElsetRec_ref_char\rec_str_to_long
+        sgp4_mixed_ref_TLE_double_double_array_3_parameter_double_array_3_pa_2dba645fe105 :: orbit\sgp4\mixed_ref_TLE_double_double_array_3_parameter_double_array_3_parameter\tle_minutesAfterEpoch_r_v_to_void
+        sgp4_mixed_ref_TLE_long_double_array_3_parameter_double_array_3_para_cf350507a75e :: orbit\sgp4\mixed_ref_TLE_long_double_array_3_parameter_double_array_3_parameter\tle_millisSince1970_r_v_to_void
+        sgp4_mixed_ref_TLE_ref_char_ref_char_tle_line1_line2_to_void :: orbit\sgp4\mixed_ref_TLE_ref_char_ref_char\tle_line1_line2_to_void
+        @sgp4_mixed_double_double_double_double_double_double_double_double_d_3bb4bd500e85: dpper orbit\sgp4\mixed_double_double_double_double_double_double_double_double_double_e2950d4f8855\e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf\dpper
+        @sgp4_mixed_double_double_double_double_double_double_double_ref_Else_70eaaad2575f: dscom orbit\sgp4\mixed_double_double_double_double_double_double_double_ref_ElsetRec\epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void\dscom
+        @sgp4_mixed_double_double_ref_ElsetRec_tc_xpidot_rec_to_void: dsinit orbit\sgp4\mixed_double_double_ref_ElsetRec\tc_xpidot_rec_to_void\dsinit
+        @sgp4_mixed_double_ref_ElsetRec_tc_rec_to_void: dspace orbit\sgp4\mixed_double_ref_ElsetRec\tc_rec_to_void\dspace
+        @sgp4_mixed_ref_TLE_double_double_array_3_parameter_double_array_3_pa_2dba645fe105: getRV orbit\sgp4\mixed_ref_TLE_double_double_array_3_parameter_double_array_3_parameter\tle_minutesAfterEpoch_r_v_to_void\getRV
+        @sgp4_mixed_ref_TLE_long_double_array_3_parameter_double_array_3_para_cf350507a75e: getRVForDate orbit\sgp4\mixed_ref_TLE_long_double_array_3_parameter_double_array_3_parameter\tle_millisSince1970_r_v_to_void\getRVForDate
+        @sgp4_mixed_int_ref_ElsetRec_whichconst_rec_to_void: getgravconst orbit\sgp4\mixed_int_ref_ElsetRec\whichconst_rec_to_void\getgravconst
         @sgp4_double_jdut1: gstime orbit\sgp4\double\jdut1\gstime
-        @sgp4_mixed_double_ref_c_ElsetRec_epoch_rec_to_void: initl orbit\sgp4\mixed_double_ref_c_ElsetRec\epoch_rec_to_void\initl
+        @sgp4_mixed_double_ref_ElsetRec_epoch_rec_to_void: initl orbit\sgp4\mixed_double_ref_ElsetRec\epoch_rec_to_void\initl
         @sgp4_mixed_int_int_int_int_int_double_ref_double_ref_double_year_mon_713f0ff31120: jday orbit\sgp4\mixed_int_int_int_int_int_double_ref_double_ref_double\year_mon_day_hr_minute_sec_jd_jdfrac_to_void\jday
-        @sgp4_mixed_ref_c_ElsetRec_ref_char_rec_str_to_c_long: parseEpoch orbit\sgp4\mixed_ref_c_ElsetRec_ref_char\rec_str_to_c_long\parseEpoch
-        @sgp4_mixed_ref_c_TLE_ref_char_ref_char_tle_line1_line2_to_void: parseLines orbit\sgp4\mixed_ref_c_TLE_ref_char_ref_char\tle_line1_line2_to_void\parseLines
-        @sgp4_mixed_ref_c_ElsetRec_double_ref_double_ref_double_satrec_tsince_r_v_to_c_bool: sgp4 orbit\sgp4\mixed_ref_c_ElsetRec_double_ref_double_ref_double\satrec_tsince_r_v_to_c_bool\sgp4
-        @sgp4_mixed_char_ref_c_ElsetRec_opsmode_satrec_to_c_bool: sgp4init orbit\sgp4\mixed_char_ref_c_ElsetRec\opsmode_satrec_to_c_bool\sgp4init
-    @orbit\sgp4\sgp4_mixed_double_double_double_double_double_double_double_double_d_dcf68f29f73b: dpper orbit\sgp4\mixed_double_double_double_double_double_double_double_double_double_70c1d4aada12\e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf\dpper
-    @orbit\sgp4\sgp4_mixed_double_double_double_double_double_double_double_ref_c_El_1e7826ecbde7: dscom orbit\sgp4\mixed_double_double_double_double_double_double_double_ref_c_ElsetRec\epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void\dscom
-    @orbit\sgp4\sgp4_mixed_double_double_ref_c_ElsetRec_tc_xpidot_rec_to_void: dsinit orbit\sgp4\mixed_double_double_ref_c_ElsetRec\tc_xpidot_rec_to_void\dsinit
-    @orbit\sgp4\sgp4_mixed_double_ref_c_ElsetRec_tc_rec_to_void: dspace orbit\sgp4\mixed_double_ref_c_ElsetRec\tc_rec_to_void\dspace
-    @orbit\sgp4\sgp4_mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_16b7bdae2ac8: getRV orbit\sgp4\mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_3612ac45e0f5\tle_minutesAfterEpoch_r_v_to_void\getRV
-    @orbit\sgp4\sgp4_mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_1825367e5a81: getRVForDate orbit\sgp4\mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_9ae22e06fc7b\tle_millisSince1970_r_v_to_void\getRVForDate
-    @orbit\sgp4\sgp4_mixed_int_ref_c_ElsetRec_whichconst_rec_to_void: getgravconst orbit\sgp4\mixed_int_ref_c_ElsetRec\whichconst_rec_to_void\getgravconst
+        @sgp4_mixed_ref_ElsetRec_ref_char_rec_str_to_long: parseEpoch orbit\sgp4\mixed_ref_ElsetRec_ref_char\rec_str_to_long\parseEpoch
+        @sgp4_mixed_ref_TLE_ref_char_ref_char_tle_line1_line2_to_void: parseLines orbit\sgp4\mixed_ref_TLE_ref_char_ref_char\tle_line1_line2_to_void\parseLines
+        @sgp4_mixed_ref_ElsetRec_double_ref_double_ref_double_satrec_tsince_r_v_to_native_bool: sgp4 orbit\sgp4\mixed_ref_ElsetRec_double_ref_double_ref_double\satrec_tsince_r_v_to_native_bool\sgp4
+        @sgp4_mixed_char_ref_ElsetRec_opsmode_satrec_to_native_bool: sgp4init orbit\sgp4\mixed_char_ref_ElsetRec\opsmode_satrec_to_native_bool\sgp4init
+    @orbit\sgp4\sgp4_mixed_double_double_double_double_double_double_double_double_d_3bb4bd500e85: dpper orbit\sgp4\mixed_double_double_double_double_double_double_double_double_double_e2950d4f8855\e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf\dpper
+    @orbit\sgp4\sgp4_mixed_double_double_double_double_double_double_double_ref_Else_70eaaad2575f: dscom orbit\sgp4\mixed_double_double_double_double_double_double_double_ref_ElsetRec\epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void\dscom
+    @orbit\sgp4\sgp4_mixed_double_double_ref_ElsetRec_tc_xpidot_rec_to_void: dsinit orbit\sgp4\mixed_double_double_ref_ElsetRec\tc_xpidot_rec_to_void\dsinit
+    @orbit\sgp4\sgp4_mixed_double_ref_ElsetRec_tc_rec_to_void: dspace orbit\sgp4\mixed_double_ref_ElsetRec\tc_rec_to_void\dspace
+    @orbit\sgp4\sgp4_mixed_ref_TLE_double_double_array_3_parameter_double_array_3_pa_2dba645fe105: getRV orbit\sgp4\mixed_ref_TLE_double_double_array_3_parameter_double_array_3_parameter\tle_minutesAfterEpoch_r_v_to_void\getRV
+    @orbit\sgp4\sgp4_mixed_ref_TLE_long_double_array_3_parameter_double_array_3_para_cf350507a75e: getRVForDate orbit\sgp4\mixed_ref_TLE_long_double_array_3_parameter_double_array_3_parameter\tle_millisSince1970_r_v_to_void\getRVForDate
+    @orbit\sgp4\sgp4_mixed_int_ref_ElsetRec_whichconst_rec_to_void: getgravconst orbit\sgp4\mixed_int_ref_ElsetRec\whichconst_rec_to_void\getgravconst
     @orbit\sgp4\sgp4_double_jdut1: gstime orbit\sgp4\double\jdut1\gstime
-    @orbit\sgp4\sgp4_mixed_double_ref_c_ElsetRec_epoch_rec_to_void: initl orbit\sgp4\mixed_double_ref_c_ElsetRec\epoch_rec_to_void\initl
+    @orbit\sgp4\sgp4_mixed_double_ref_ElsetRec_epoch_rec_to_void: initl orbit\sgp4\mixed_double_ref_ElsetRec\epoch_rec_to_void\initl
     @orbit\sgp4\sgp4_mixed_int_int_int_int_int_double_ref_double_ref_double_year_mon_713f0ff31120: jday orbit\sgp4\mixed_int_int_int_int_int_double_ref_double_ref_double\year_mon_day_hr_minute_sec_jd_jdfrac_to_void\jday
-    @orbit\sgp4\sgp4_mixed_ref_c_ElsetRec_ref_char_rec_str_to_c_long: parseEpoch orbit\sgp4\mixed_ref_c_ElsetRec_ref_char\rec_str_to_c_long\parseEpoch
-    @orbit\sgp4\sgp4_mixed_ref_c_TLE_ref_char_ref_char_tle_line1_line2_to_void: parseLines orbit\sgp4\mixed_ref_c_TLE_ref_char_ref_char\tle_line1_line2_to_void\parseLines
-    @orbit\sgp4\sgp4_mixed_ref_c_ElsetRec_double_ref_double_ref_double_satrec_tsince_r_v_to_c_bool: sgp4_call orbit\sgp4\mixed_ref_c_ElsetRec_double_ref_double_ref_double\satrec_tsince_r_v_to_c_bool\sgp4
-    @orbit\sgp4\sgp4_mixed_char_ref_c_ElsetRec_opsmode_satrec_to_c_bool: sgp4init orbit\sgp4\mixed_char_ref_c_ElsetRec\opsmode_satrec_to_c_bool\sgp4init
+    @orbit\sgp4\sgp4_mixed_ref_ElsetRec_ref_char_rec_str_to_long: parseEpoch orbit\sgp4\mixed_ref_ElsetRec_ref_char\rec_str_to_long\parseEpoch
+    @orbit\sgp4\sgp4_mixed_ref_TLE_ref_char_ref_char_tle_line1_line2_to_void: parseLines orbit\sgp4\mixed_ref_TLE_ref_char_ref_char\tle_line1_line2_to_void\parseLines
+    @orbit\sgp4\sgp4_mixed_ref_ElsetRec_double_ref_double_ref_double_satrec_tsince_r_v_to_native_bool: sgp4_call orbit\sgp4\mixed_ref_ElsetRec_double_ref_double_ref_double\satrec_tsince_r_v_to_native_bool\sgp4
+    @orbit\sgp4\sgp4_mixed_char_ref_ElsetRec_opsmode_satrec_to_native_bool: sgp4init orbit\sgp4\mixed_char_ref_ElsetRec\opsmode_satrec_to_native_bool\sgp4init

@@ -4,6 +4,7 @@ C99Help_graphics_nanojpeg:
     []char: component "graphics:nanojpeg"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/graphics_nanojpeg.lmx"
     []char: methodGuide "help/graphics_nanojpeg.md#method-capi_ce856e10ad48ded1"
     Brief:

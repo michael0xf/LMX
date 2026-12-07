@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L67935) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1977) | Работа с PNG и распаковка DEFLATE. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L77065) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2337) | Работа с PNG и распаковка DEFLATE. |
 
 <a id="purpose-tiles"></a>
 ## Плитки, воксели и связность
@@ -29,11 +29,11 @@
 | `pngs`, `png_count` | Массив исходных изображений и число изображений. |
 | `imgs_out` | Выходной массив описаний размещённых изображений; подготовьте запись на каждый вход. |
 
-- [`image\cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2117)
+- [`image\cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2526)
 
   Создает изображение атласа в memory. Пиксели атласа сохраняются в возвращенном изображении. освободите пиксели, когда закончите с ними. Пользователь должен предоставить array cp_atlas_image_t для параметра `imgs`. `imgs` содержит информацию об ультрафиолетовых координатах связанного изображения в array `pngs`. Выходное изображение имеет buffer пикселей NULL на случай ошибок.
 
-  **Форма вызова [`cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2117):**
+  **Форма вызова [`cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2526):**
 
   ```lm2
   image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
@@ -56,11 +56,11 @@
 | `x`, `y`, `x1`, `y1`, `x2`, `y2` | Координаты клетки или двух проверяемых клеток. |
 | `solid` | Признак занятой клетки при обновлении карты. |
 
-- [`image\stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L69344)
+- [`image\stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L78362)
 
   получить уникальный идентификатор подключенного компонента, в котором он находится; он не обязательно маленький, вам понадобится hash table или что-то еще, чтобы переназначить его (или просто используйте
 
-  **Форма вызова [`stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L69344):**
+  **Форма вызова [`stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L78362):**
 
   ```lm2
   image\stb\stbcc_get_unique_id(input_g input_x input_y)
@@ -72,11 +72,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9c40e5826bd2e1d6).
 
-- [`image\stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L70268)
+- [`image\stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L79518)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова [`stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L70268):**
+  **Форма вызова [`stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L79518):**
 
   ```lm2
   image\stb\stbcc_grid_sizeof()
@@ -88,11 +88,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f4f68748e9e2c5b4).
 
-- [`image\stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L69314)
+- [`image\stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L78413)
 
   инициализировать сетку, значение карты [] равно 0 = проходимо, не-0 является сплошным
 
-  **Форма вызова [`stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L69314):**
+  **Форма вызова [`stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L78413):**
 
   ```lm2
   image\stb\stbcc_init_grid(input_g input_map input_w input_h)
@@ -104,11 +104,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_467a2d02c0bdd49f).
 
-- [`image\stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L69379)
+- [`image\stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L78397)
 
   запрос, достижимы ли два квадрата сетки друг от друга
 
-  **Форма вызова [`stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L69379):**
+  **Форма вызова [`stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L78397):**
 
   ```lm2
   image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
@@ -120,11 +120,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_10bfab31d13a94a6).
 
-- [`image\stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L70365)
+- [`image\stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L79639)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова [`stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L70365):**
+  **Форма вызова [`stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L79639):**
 
   ```lm2
   image\stb\stbcc_update_batch_begin(input_g)
@@ -136,9 +136,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_487151b028e10e0b).
 
-- [`image\stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L70370)
+- [`image\stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L79644)
 
-  **Форма вызова [`stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L70370):**
+  **Форма вызова [`stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L79644):**
 
   ```lm2
   image\stb\stbcc_update_batch_end(input_g)
@@ -150,11 +150,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_bec6d8d551a229a3).
 
-- [`image\stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L69360)
+- [`image\stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L78378)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова [`stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L69360):**
+  **Форма вызова [`stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L78378):**
 
   ```lm2
   image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
@@ -166,11 +166,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_becf28a738447ad2).
 
-- [`image\stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L69329)
+- [`image\stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L78347)
 
   запросить structure данных сетки, является ли данный квадрат открытым или нет
 
-  **Форма вызова [`stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L69329):**
+  **Форма вызова [`stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L78347):**
 
   ```lm2
   image\stb\stbcc_query_grid_open(input_g input_x input_y)
@@ -193,11 +193,11 @@
 | `data`, `pixels`, `w`, `h`, `stride_in_bytes` | Пиксельные данные, размеры изображения и шаг строки в байтах. |
 | `weighting` | Весовые коэффициенты выбора вариантов плиток. |
 
-- [`image\stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L69433)
+- [`image\stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L78490)
 
   создайте набор плиток из изображения, соответствующего шаблону, созданному этой библиотекой. (вы выделяете memory для stbhw_tileset, и function заполняет ее; memory для отдельных плиток — malloc()ed). возвращает ненулевое значение в случае успеха, 0 в случае ошибки.
 
-  **Форма вызова [`stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L69433):**
+  **Форма вызова [`stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L78490):**
 
   ```lm2
   image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
@@ -209,11 +209,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1a428404bb9918e3).
 
-- [`image\stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L70380)
+- [`image\stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L79654)
 
   бесплатно набор тайлов, созданный stbhw_build_tileset_from_image
 
-  **Форма вызова [`stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L70380):**
+  **Форма вызова [`stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L79654):**
 
   ```lm2
   image\stb\stbhw_free_tileset(input_ts)
@@ -225,11 +225,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_88cde5c564e536f0).
 
-- [`image\stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L69456)
+- [`image\stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L78469)
 
   создать карту размером w * h пикселей (3-byte каждый) возвращает ненулевое значение в случае успеха, 0 в случае ошибки не является thread-safe (использует глобальную structure данных, чтобы избежать управления memory) взвешивание должно быть NULL, поскольку взвешивание, отличное от NULL, в настоящее время не проверено
 
-  **Форма вызова [`stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L69456):**
+  **Форма вызова [`stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L78469):**
 
   ```lm2
   image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
@@ -241,11 +241,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8db19f06df79f425).
 
-- [`image\stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L70254)
+- [`image\stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L79481)
 
   возвращает описание последней ошибки, вызванной любой function (не thread-safe)
 
-  **Форма вызова [`stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L70254):**
+  **Форма вызова [`stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L79481):**
 
   ```lm2
   image\stb\stbhw_get_last_error()
@@ -257,11 +257,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_cacd7946fdd106cd).
 
-- [`image\stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L69412)
+- [`image\stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L78427)
 
   вычисляет размер, необходимый для изображения шаблона
 
-  **Форма вызова [`stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L69412):**
+  **Форма вызова [`stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L78427):**
 
   ```lm2
   image\stb\stbhw_get_template_size(input_c input_w input_h)
@@ -273,11 +273,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0853a51ca9ccf512).
 
-- [`image\stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L69398)
+- [`image\stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L78446)
 
   генерирует изображение шаблона, предполагая, что данные имеют длину 3*w*h byte, format RGB
 
-  **Форма вызова [`stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L69398):**
+  **Форма вызова [`stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L78446):**
 
   ```lm2
   image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
@@ -303,11 +303,11 @@
 | `x_stride_in_elements`, `y_stride_in_elements` | Шаги входной сетки по осям в элементах. |
 | `transform` | Выходное преобразование mesh и описание требуемого uniform. |
 
-- [`image\stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L70409)
+- [`image\stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L79683)
 
   Вызовите это, чтобы установить buffer, в который stbvox будет записывать созданную им сетку. Он может строить более одной сетки параллельно (отличается parameter 'mesh'), и каждая сетка может состоять из более чем одного buffer (отличается parameter 'slot').
 
-  **Форма вызова [`stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L70409):**
+  **Форма вызова [`stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L79683):**
 
   ```lm2
   image\stb\stbvox_get_buffer_count(input_mm)
@@ -319,11 +319,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_c23a3aa620f90f15).
 
-- [`image\stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L70037)
+- [`image\stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L79310)
 
   Возвращает количество buffer, необходимых для каждой сетки, как описано выше.
 
-  **Форма вызова [`stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L70037):**
+  **Форма вызова [`stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L79310):**
 
   ```lm2
   image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
@@ -335,11 +335,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_cad5b81aac518059).
 
-- [`image\stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L70231)
+- [`image\stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L79495)
 
   Возвращает вершинный shader (в настоящее время только для GLSL).
 
-  **Форма вызова [`stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L70231):**
+  **Форма вызова [`stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L79495):**
 
   ```lm2
   image\stb\stbvox_get_fragment_shader()
@@ -351,11 +351,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9323da8a4d91dc5f).
 
-- [`image\stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L70428)
+- [`image\stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L79721)
 
   Выбирает, в какую сетку будет выводить сетка (см. предыдущую function), если на входе не указан селектор для каждого воксела. (Сомневаюсь, что это полезно, но на всякий случай это здесь.)
 
-  **Форма вызова [`stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L70428):**
+  **Форма вызова [`stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L79721):**
 
   ```lm2
   image\stb\stbvox_get_input_description(input_mm)
@@ -367,11 +367,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_47a5add2bf4f4318).
 
-- [`image\stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L70011)
+- [`image\stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L79284)
 
   Вызовите эту function, чтобы создать данные сетки для текущего настроенного набора входных данных. Это добавляется к текущему настроенному output buffer сетки. В случае успеха возвращает 1. Если в buffer недостаточно места, он выводит столько, сколько может, и возвращает 0; вам необходимо переключить output buffer (либо вызвав stbvox_set_buffer для установки новых buffer, либо скопировав данные и вызвав stbvox_reset_buffers), а затем снова вызвать эту function, не меняя никаких входных parameter.
 
-  **Форма вызова [`stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L70011):**
+  **Форма вызова [`stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L79284):**
 
   ```lm2
   image\stb\stbvox_get_quad_count(input_mm input_mesh)
@@ -383,11 +383,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_894c56fd76f583d9).
 
-- [`image\stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L69995)
+- [`image\stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L79268)
 
   Возвращает границы сетки в глобальных координатах. Используйте это, например. усеченная пирамида, отбраковывающая сетку. @BUG: здесь просто используются значения из stbvox_set_input_range(), поэтому, если вы строите путем добавления нескольких значений, это будет неправильно, и вам нужно установить stbvox_set_input_range() в полный размер. Однако когда-нибудь это переключится на отслеживание фактических границ *меша*.
 
-  **Форма вызова [`stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L69995):**
+  **Форма вызова [`stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L79268):**
 
   ```lm2
   image\stb\stbvox_get_transform(input_mm input_transform)
@@ -399,9 +399,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_33173954bd4faaad).
 
-- [`image\stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L70129)
+- [`image\stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L79402)
 
-  **Форма вызова [`stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L70129):**
+  **Форма вызова [`stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L79402):**
 
   ```lm2
   image\stb\stbvox_get_uniform_info(input_info input_uniform)
@@ -413,11 +413,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4e6ed1e86da81520).
 
-- [`image\stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L70245)
+- [`image\stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L79509)
 
   Вызовите эту function, если вы закончили работу с текущим output buffer, но хотите использовать его повторно (например, вы закончили добавление с помощью stbvox_make_mesh и скопировали данные в графический API, поэтому можете повторно использовать buffer).
 
-  **Форма вызова [`stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L70245):**
+  **Форма вызова [`stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L79509):**
 
   ```lm2
   image\stb\stbvox_get_vertex_shader()
@@ -429,11 +429,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f74867018c1588ee).
 
-- [`image\stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L70438)
+- [`image\stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L79701)
 
   ///////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова [`stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L70438):**
+  **Форма вызова [`stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L79701):**
 
   ```lm2
   image\stb\stbvox_init_mesh_maker(input_mm)
@@ -445,11 +445,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_96928e739589ca31).
 
-- [`image\stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L70417)
+- [`image\stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L79691)
 
   Это устанавливает диапазон значений в 3D-array для вокселей, которые преобразует генератор сетки. Нижние значения являются включенными, более высокие значения являются исключительными, поэтому (0,0,0) to (16,16,16)  генерирует данные сетки, связанные с вокселами, до (15,15,15) , но не выше.
 
-  **Форма вызова [`stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L70417):**
+  **Форма вызова [`stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L79691):**
 
   ```lm2
   image\stb\stbvox_make_mesh(input_mm)
@@ -461,11 +461,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_48c07bffc0480c33).
 
-- [`image\stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L70447)
+- [`image\stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L79710)
 
   Возвращает данные 'transform' для форм shader. Ваша задача — установить это значение в shader перед рисованием сетки. Это единственная униформа, которую необходимо менять для каждой сетки. Обратите внимание, что это не матрица 3x3, а скорее масштаб для декодирования чисел с фиксированной запятой как чисел с плавающей запятой, преобразования относительно глобального пространства и специального перевода для генерации координат texture, который позволяет избежать проблем с точностью с плавающей запятой. @ TODO: в настоящее время мы добавляем глобальный перевод к vertex, а не умножаем на вид модели, но это означает, что если местоположение камеры и vertex находятся далеко от начала координат, мы теряем точность. Чтобы избежать этого, необходимо создать специальное представление модели с вычетом перевода (или его части).
 
-  **Форма вызова [`stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L70447):**
+  **Форма вызова [`stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L79710):**
 
   ```lm2
   image\stb\stbvox_reset_buffers(input_mm)
@@ -477,11 +477,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_352cb68408eab05c).
 
-- [`image\stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L70117)
+- [`image\stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L79390)
 
   Вызовите эту function, чтобы инициализировать контекстную structure создателя сетки, используемую для построения сеток. У вас должен быть один context для каждого thread, создающего сетки.
 
-  **Форма вызова [`stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L70117):**
+  **Форма вызова [`stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L79390):**
 
   ```lm2
   image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
@@ -493,11 +493,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1ff5891f545ded51).
 
-- [`image\stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L70025)
+- [`image\stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L79298)
 
   Возвращает, какая часть заданного buffer будет использована для каждого квадрата. Это позволяет вам выбирать правильные относительные размеры для каждого buffer, хотя значения фиксированы в зависимости от конфигурации, выбранной вами во время компиляции, а подробности описаны в stbvox_set_buffer.
 
-  **Форма вызова [`stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L70025):**
+  **Форма вызова [`stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L79298):**
 
   ```lm2
   image\stb\stbvox_set_default_mesh(input_mm input_mesh)
@@ -509,11 +509,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_e807f3f0c7e7629b).
 
-- [`image\stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L70097)
+- [`image\stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L79370)
 
   Это устанавливает stride между последовательными элементами 3D-array в stbvox_input_description. Значения Z всегда сохраняются последовательно. (Предпочтительная система координат для stbvox — X вправо, Y вперед, Z вверх.)
 
-  **Форма вызова [`stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L70097):**
+  **Форма вызова [`stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L79370):**
 
   ```lm2
   image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
@@ -525,11 +525,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8bb6498540afc200).
 
-- [`image\stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L70054)
+- [`image\stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L79327)
 
   Этот вызов function возвращает pointer на часть stbvox_input_description stbvox_mesh_maker (которую в противном случае следует рассматривать как непрозрачную). Вы обнуляете эту structure, затем заполняете соответствующие pointer на данные, описывающие ваш воксельный object/мир.
 
-  **Форма вызова [`stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L70054):**
+  **Форма вызова [`stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L79327):**
 
   ```lm2
   image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
@@ -541,11 +541,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_5f1ff31e3abe52cd).
 
-- [`image\stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L70073)
+- [`image\stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L79346)
 
   Возвращает количество квадратов в сетке, сгенерированной в данный момент, в мм. Это сумма всех последовательных запусков stbvox_make_mesh, добавляющихся в один и тот же buffer. 'mesh' различает несколько пользовательских сеток, доступных через 'selector' или stbvox_set_default_mesh.
 
-  **Форма вызова [`stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L70073):**
+  **Форма вызова [`stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L79346):**
 
   ```lm2
   image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
@@ -570,9 +570,9 @@
 | `x0`, `y0`, `x1`, `y1`, `xoffset`, `yoffset`, `xscale`, `yscale`, `spacing_x`, `spacing_y`, `palette_spacing_x`, `palette_spacing_y` | Область вывода, смещения, масштаб и расстояния между плитками карты и палитры. |
 | `time_in_seconds_since_last_frame` | Время после предыдущего кадра в секундах. |
 
-- [`image\stbte_action`](../../docs/core_catalog/bindings/image.lm2#L69686)
+- [`image\stbte_action`](../../docs/core_catalog/bindings/image.lm2#L78979)
 
-  **Форма вызова [`stbte_action`](../../docs/core_catalog/bindings/image.lm2#L69686):**
+  **Форма вызова [`stbte_action`](../../docs/core_catalog/bindings/image.lm2#L78979):**
 
   ```lm2
   image\stb\stbte_action(input_tm input_act)
@@ -584,11 +584,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_715d3351c35f2904).
 
-- [`image\stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L70390)
+- [`image\stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L79664)
 
   устанавливает размеры уровня, переопределяет предыдущие значения stbte_create_map() или все, что изменил пользователь
 
-  **Форма вызова [`stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L70390):**
+  **Форма вызова [`stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L79664):**
 
   ```lm2
   image\stb\stbte_clear_map(input_tm)
@@ -600,11 +600,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_dabac9fe3dccbdce).
 
-- [`image\stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L68070)
+- [`image\stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L77320)
 
   /////
 
-  **Форма вызова [`stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L68070):**
+  **Форма вызова [`stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L77320):**
 
   ```lm2
   image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
@@ -616,11 +616,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_511292a4e83e5d18).
 
-- [`image\stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L69725)
+- [`image\stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L79238)
 
   создать редактируемую тайловую карту map_x : размеры карты по горизонтали (пользователь может изменить это в редакторе), <= STBTE_MAX_TILEMAP_X map_y : размеры карты по вертикали (пользователь может изменить это в редакторе) <= STBTE_MAX_TILEMAP_Y map_layers : количество слоев для использования (фиксированное), <= STBTE_MAX_LAYERS spacing_x : начальное горизонтальное расстояние между левыми краями фрагментов карты в stb_tilemap_editor пикселей spacing_y : начальное вертикальное расстояние между верхними краями фрагментов карты в пикселях stb_tilemap_editor max_tiles : максимальное количество фрагментов, которые можно определить
 
-  **Форма вызова [`stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L69725):**
+  **Форма вызова [`stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L79238):**
 
   ```lm2
   image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
@@ -632,11 +632,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4fb3a4259d2c5406).
 
-- [`image\stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L70396)
+- [`image\stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L79670)
 
   вызовите это один раз, чтобы установить размер; если вы измените размер, вызовите его снова
 
-  **Форма вызова [`stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L70396):**
+  **Форма вызова [`stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L79670):**
 
   ```lm2
   image\stb\stbte_draw(input_tm)
@@ -648,11 +648,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_806236b1268dae8d).
 
-- [`image\stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L69965)
+- [`image\stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L79207)
 
   /////////////
 
-  **Форма вызова [`stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L69965):**
+  **Форма вызова [`stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L79207):**
 
   ```lm2
   image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
@@ -664,11 +664,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a7605ed409c7cf0d).
 
-- [`image\stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L69951)
+- [`image\stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L79193)
 
   получить array свойств, связанный с плиткой по координатам x,y. это array чисел с плавающей запятой длиной STBTE_MAX_PROPERTIES; вам нужно интерпретировать слоты в соответствии с выбранной вами семантикой
 
-  **Форма вызова [`stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L69951):**
+  **Форма вызова [`stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L79193):**
 
   ```lm2
   image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
@@ -680,11 +680,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_af3317934b98a7f6).
 
-- [`image\stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L69807)
+- [`image\stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L79035)
 
   возвращает array коротких фрагментов длиной 'map_layers'. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
 
-  **Форма вызова [`stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L69807):**
+  **Форма вызова [`stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L79035):**
 
   ```lm2
   image\stb\stbte_get_properties(input_tm input_x input_y)
@@ -696,11 +696,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4a0d48d8520c0ff9).
 
-- [`image\stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L69792)
+- [`image\stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L79049)
 
   получить размеры уровня, так как пользователь может их менять
 
-  **Форма вызова [`stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L69792):**
+  **Форма вызова [`stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L79049):**
 
   ```lm2
   image\stb\stbte_get_tile(input_tm input_x input_y)
@@ -712,9 +712,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_2c4cadb7c10b5f9c).
 
-- [`image\stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L69932)
+- [`image\stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L79155)
 
-  **Форма вызова [`stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L69932):**
+  **Форма вызова [`stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L79155):**
 
   ```lm2
   image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
@@ -726,11 +726,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_5fc3b37f804d5b6f).
 
-- [`image\stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L69911)
+- [`image\stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L79134)
 
   в противном случае подключите их явно:
 
-  **Форма вызова [`stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L69911):**
+  **Форма вызова [`stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L79134):**
 
   ```lm2
   image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
@@ -742,11 +742,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4d8c6aeb7b46cccf).
 
-- [`image\stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L69706)
+- [`image\stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L78968)
 
   /////////
 
-  **Форма вызова [`stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L69706):**
+  **Форма вызова [`stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L78968):**
 
   ```lm2
   image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
@@ -758,9 +758,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f6f9ee0790aaa186).
 
-- [`image\stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L69822)
+- [`image\stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L79064)
 
-  **Форма вызова [`stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L69822):**
+  **Форма вызова [`stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L79064):**
 
   ```lm2
   image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
@@ -772,11 +772,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_6d06964fb6fff5d4).
 
-- [`image\stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L69737)
+- [`image\stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L79219)
 
   установить ссылку, идущую от x,y к destx,desty. чтобы принудительно отключить ссылку, используйте destx=desty=-1
 
-  **Форма вызова [`stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L69737):**
+  **Форма вызова [`stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L79219):**
 
   ```lm2
   image\stb\stbte_set_background_tile(input_tm input_id)
@@ -788,11 +788,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9588c99fd0c14ae8).
 
-- [`image\stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L69778)
+- [`image\stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L79020)
 
   возвращает array шорт map_layers. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
 
-  **Форма вызова [`stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L69778):**
+  **Форма вызова [`stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L79020):**
 
   ```lm2
   image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
@@ -804,11 +804,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_ec07c5eec417aa7c).
 
-- [`image\stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L68138)
+- [`image\stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L77388)
 
   вызовите это несколько раз для каждого тайла, чтобы установить определения тайла в редактируемую карту тайлов tm : карта тайлов, созданная stbte_create_map id : уникальный идентификатор для каждого тайла, 0 <= id < 32768 Layermask : bitmask, на каких слоях разрешена плитка: 1 = слой 0, 255 = Слои 0..7 (Обратите внимание, что на экране редактор нумерует слои от 1, а не от 0) слой 0 — самый дальний назад, слой 1 — прямо перед слоем 0 и т. д. Категория: к какой категории относится эта плитка сгруппированы в
 
-  **Форма вызова [`stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L68138):**
+  **Форма вызова [`stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L77388):**
 
   ```lm2
   image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
@@ -820,11 +820,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4df59943f9f126f7).
 
-- [`image\stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L69763)
+- [`image\stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L79005)
 
   вызовите это, чтобы установить интервал между фрагментами карты и интервал между фрагментами палитры. если вы измените масштаб отображения, вызовите его еще раз (например, вы можете реализовать масштабирование карты самостоятельно)
 
-  **Форма вызова [`stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L69763):**
+  **Форма вызова [`stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L79005):**
 
   ```lm2
   image\stb\stbte_set_layername(input_tm input_layer input_layername)
@@ -836,11 +836,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_d7c89bc5cab91b33).
 
-- [`image\stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L69894)
+- [`image\stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L79117)
 
   установите значение n-го слота плитки в координатах x,y
 
-  **Форма вызова [`stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L69894):**
+  **Форма вызова [`stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L79117):**
 
   ```lm2
   image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
@@ -852,11 +852,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1191b307ec9adde5).
 
-- [`image\stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L69859)
+- [`image\stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L79082)
 
   плитка — это ваш tile_id из define_tile или STBTE_EMPTY
 
-  **Форма вызова [`stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L69859):**
+  **Форма вызова [`stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L79082):**
 
   ```lm2
   image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
@@ -868,11 +868,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_e09398c2769cea36).
 
-- [`image\stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L68050)
+- [`image\stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L77300)
 
   выбирает плитку для заполнения нижнего слоя и используется для очистки нижних плиток; должен быть таким же ID, что и
 
-  **Форма вызова [`stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L68050):**
+  **Форма вызова [`stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L77300):**
 
   ```lm2
   image\stb\stbte_set_sidewidths(input_left input_right)
@@ -884,11 +884,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_eeac7db476c9d225).
 
-- [`image\stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L69877)
+- [`image\stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L79100)
 
   вызовите это один раз, чтобы установить ширину левой и правой стороны. не вызывайте его снова, поскольку пользователь может его изменить
 
-  **Форма вызова [`stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L69877):**
+  **Форма вызова [`stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L79100):**
 
   ```lm2
   image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
@@ -900,11 +900,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_05f69fb1070ac321).
 
-- [`image\stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L69841)
+- [`image\stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L79174)
 
   очищает карту, включая регион за пределами определенного региона, поэтому, если пользователь развернет карту, он не увидит там мусора
 
-  **Форма вызова [`stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L69841):**
+  **Форма вызова [`stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L79174):**
 
   ```lm2
   image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
@@ -916,9 +916,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8b7857ec52df51c1).
 
-- [`image\stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L69748)
+- [`image\stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L78990)
 
-  **Форма вызова [`stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L69748):**
+  **Форма вызова [`stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L78990):**
 
   ```lm2
   image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)

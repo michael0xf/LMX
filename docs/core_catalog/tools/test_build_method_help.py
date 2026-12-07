@@ -86,12 +86,12 @@ class MethodHelpBuildTests(unittest.TestCase):
     def test_generation_changes_both_help_editions_and_preserves_native_sources(self):
         before = self.snapshot()
         report, changed = build.run(self.root, generate=True)
-        self.assertEqual(changed, 4)
+        self.assertEqual(changed, 5)
         after = self.snapshot()
         for name, content in before.items():
             if name not in (build.INDEX, "bindings/help/test_lib.md"):
                 self.assertEqual(after[name], content, name)
-        self.assertEqual(set(after) - set(before), {"bindings/help/test_lib.ru.md", build.REPORT})
+        self.assertEqual(set(after) - set(before), {"bindings/help/test_lib.ru.md", "bindings/help/coverage.json", build.REPORT})
         current = json.loads(gzip.decompress(after[build.INDEX]))
         self.assertEqual({key: value for key, value in current.items() if key != "generated_files"},
                          {key: value for key, value in self.binding.items() if key != "generated_files"})
@@ -191,6 +191,11 @@ class MethodHelpBuildTests(unittest.TestCase):
         self.assertNotIn("no individual prose comment", english)
         self.assertIn("https://example.org/api.h#L7", english)
         self.assertEqual(report["coverage"]["arguments_with_local_russian_meaning"], 1)
+        coverage = json.loads((self.root / "bindings/help/coverage.json").read_text())
+        self.assertEqual(coverage["counts"]["arguments_with_source_prose"], 1)
+        self.assertEqual(coverage["counts"]["arguments_without_meaning"], 0)
+        retained = json.loads(gzip.decompress((self.root / "bindings/help/index.json.gz").read_bytes()))
+        self.assertEqual(retained["entries"]["capi_test"]["arguments"][0]["description"], "")
         self.assertIn(argument_help.SUPPLEMENT.as_posix(), report["inputs"])
         compact = site.current_method_help(self.root, self.binding, self.help_index)["capi_test"]
         self.assertEqual(compact["arguments"][0]["description_ru"], "Buffer для входных bytes.")

@@ -4,6 +4,7 @@ C99Help_base_tinyspline:
     []char: component "base:tinyspline"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_tinyspline.lmx"
     []char: methodGuide "help/base_tinyspline.md#method-capi_b9568333041150bd"
     Brief:
@@ -41,7 +42,7 @@ C99Help_base_tinyspline:
     ---
     Examples:
         usage:
-            c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578: spline
+            @math\spline\tinyspline\const_tsBSpline: spline
             return: size_t
             run:
                 return: math\spline\ts_bspline_degree(spline)
@@ -54,10 +55,10 @@ C99Help_base_tinyspline:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Read the degree of a prepared cubic spline."
         behavior:
-            c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578: spline
+            @math\spline\tinyspline\const_tsBSpline: spline
             return: int
             check:
-                c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578: input00_00 spline
+                @math\spline\tinyspline\const_tsBSpline: input00_00 spline
                 size_t: actual00 C99Help_base_tinyspline\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0

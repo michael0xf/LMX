@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_abs ( fix16_t x )
@@ -27,7 +29,7 @@ use the functions above.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_abs`](../number.lm2#L11211):**
+**Call shape [`fix16_abs`](../number.lm2#L12426):**
 
 ```lm2
 number\fixed\libfixmath\fix16_abs(input_x)
@@ -45,7 +47,9 @@ Source: [fix16.h:95](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `c.fix16_t` | — |
+| `inValue` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_acos ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -55,7 +59,7 @@ Returns the arccosine of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_acos`](../number.lm2#L11139):**
+**Call shape [`fix16_acos`](../number.lm2#L12354):**
 
 ```lm2
 number\fixed\libfixmath\fix16_acos(input_inValue)
@@ -73,8 +77,10 @@ Source: [fix16.h:188](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.fix16_t` | — |
-| `b` | `c.fix16_t` | — |
+| `a` | `fix16_t` | — |
+| `b` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_add ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
@@ -84,7 +90,7 @@ Subtraction and addition with overflow detection. The versions without overflow 
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_add`](../number.lm2#L11040):**
+**Call shape [`fix16_add`](../number.lm2#L12255):**
 
 ```lm2
 number\fixed\libfixmath\fix16_add(input_a input_b)
@@ -102,7 +108,9 @@ Source: [fix16.c:5](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf914
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `c.fix16_t` | — |
+| `inValue` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_asin ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -112,7 +120,7 @@ Returns the arcsine of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_asin`](../number.lm2#L11145):**
+**Call shape [`fix16_asin`](../number.lm2#L12360):**
 
 ```lm2
 number\fixed\libfixmath\fix16_asin(input_inValue)
@@ -130,7 +138,9 @@ Source: [fix16.h:184](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `c.fix16_t` | — |
+| `inValue` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_atan ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -140,7 +150,7 @@ Returns the arctangent of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_atan`](../number.lm2#L11151):**
+**Call shape [`fix16_atan`](../number.lm2#L12366):**
 
 ```lm2
 number\fixed\libfixmath\fix16_atan(input_inValue)
@@ -158,8 +168,10 @@ Source: [fix16.h:192](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inY` | `c.fix16_t` | — |
-| `inX` | `c.fix16_t` | — |
+| `inY` | `fix16_t` | — |
+| `inX` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_atan2 ( fix16_t inY , fix16_t inX ) FIXMATH_FUNC_ATTRS
@@ -169,7 +181,7 @@ Returns the arctangent of inY/inX.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_atan2`](../number.lm2#L11181):**
+**Call shape [`fix16_atan2`](../number.lm2#L12396):**
 
 ```lm2
 number\fixed\libfixmath\fix16_atan2(input_inY input_inX)
@@ -187,7 +199,9 @@ Source: [fix16.h:196](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_ceil ( fix16_t x )
@@ -195,7 +209,7 @@ static inline fix16_t fix16_ceil ( fix16_t x )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_ceil`](../number.lm2#L11216):**
+**Call shape [`fix16_ceil`](../number.lm2#L12431):**
 
 ```lm2
 number\fixed\libfixmath\fix16_ceil(input_x)
@@ -215,9 +229,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
-| `lo` | `c.fix16_t` | — |
-| `hi` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+| `lo` | `fix16_t` | — |
+| `hi` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_clamp ( fix16_t x , fix16_t lo , fix16_t hi )
@@ -225,7 +241,7 @@ static inline fix16_t fix16_clamp ( fix16_t x , fix16_t lo , fix16_t hi )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_clamp`](../number.lm2#L11252):**
+**Call shape [`fix16_clamp`](../number.lm2#L12467):**
 
 ```lm2
 number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
@@ -245,7 +261,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inAngle` | `c.fix16_t` | — |
+| `inAngle` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_cos ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -255,7 +273,7 @@ Returns the cosine of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_cos`](../number.lm2#L11078):**
+**Call shape [`fix16_cos`](../number.lm2#L12293):**
 
 ```lm2
 number\fixed\libfixmath\fix16_cos(input_inAngle)
@@ -273,7 +291,9 @@ Source: [fix16.h:176](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `degrees` | `c.fix16_t` | — |
+| `degrees` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_deg_to_rad ( fix16_t degrees )
@@ -281,7 +301,7 @@ static inline fix16_t fix16_deg_to_rad ( fix16_t degrees )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_deg_to_rad`](../number.lm2#L11068):**
+**Call shape [`fix16_deg_to_rad`](../number.lm2#L12283):**
 
 ```lm2
 number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
@@ -301,8 +321,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `c.fix16_t` | — |
-| `inArg1` | `c.fix16_t` | — |
+| `inArg0` | `fix16_t` | — |
+| `inArg1` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_div ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -316,7 +338,7 @@ do not have hardware division.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_div`](../number.lm2#L11108):**
+**Call shape [`fix16_div`](../number.lm2#L12323):**
 
 ```lm2
 number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
@@ -334,7 +356,9 @@ Source: [fix16.c:374](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `c.fix16_t` | — |
+| `inValue` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_exp ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -344,7 +368,7 @@ Returns the exponent (e^) of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_exp`](../number.lm2#L11157):**
+**Call shape [`fix16_exp`](../number.lm2#L12372):**
 
 ```lm2
 number\fixed\libfixmath\fix16_exp(input_inValue)
@@ -362,7 +386,9 @@ Source: [fix16.h:219](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_floor ( fix16_t x )
@@ -370,7 +396,7 @@ static inline fix16_t fix16_floor ( fix16_t x )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_floor`](../number.lm2#L11221):**
+**Call shape [`fix16_floor`](../number.lm2#L12436):**
 
 ```lm2
 number\fixed\libfixmath\fix16_floor(input_x)
@@ -392,13 +418,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `a` | `double` | — |
 
+**LMX result type:** `fix16_t`.
+
 ```c
 static inline fix16_t fix16_from_dbl ( double a )
 ```
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_from_dbl`](../number.lm2#L11333):**
+**Call shape [`fix16_from_dbl`](../number.lm2#L12204):**
 
 ```lm2
 number\fixed\libfixmath\fix16_from_dbl(input_a)
@@ -420,13 +448,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `a` | `float` | — |
 
+**LMX result type:** `fix16_t`.
+
 ```c
 static inline fix16_t fix16_from_float ( float a )
 ```
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_from_float`](../number.lm2#L11343):**
+**Call shape [`fix16_from_float`](../number.lm2#L12501):**
 
 ```lm2
 number\fixed\libfixmath\fix16_from_float(input_a)
@@ -448,6 +478,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `a` | `int` | — |
 
+**LMX result type:** `fix16_t`.
+
 ```c
 static inline fix16_t fix16_from_int ( int a )
 ```
@@ -456,7 +488,7 @@ Conversion functions between fix16_t and float/integer. These are inlined to all
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_from_int`](../number.lm2#L11355):**
+**Call shape [`fix16_from_int`](../number.lm2#L12534):**
 
 ```lm2
 number\fixed\libfixmath\fix16_from_int(input_a)
@@ -474,7 +506,9 @@ Source: [fix16.h:54](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.lmx_numeric_extra_libfixmath_readonly_char_0d7e747b47` | — |
+| `buf` | `const_char_ptr` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_from_str ( const char * buf )
@@ -484,7 +518,7 @@ Convert string to a fix16_t value Ignores spaces at beginning and end. Returns f
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_from_str`](../number.lm2#L11299):**
+**Call shape [`fix16_from_str`](../number.lm2#L12194):**
 
 ```lm2
 number\fixed\libfixmath\fix16_from_str(input_buf)
@@ -502,9 +536,11 @@ Source: [fix16.h:240](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `c.fix16_t` | — |
-| `inArg1` | `c.fix16_t` | — |
-| `inFract` | `c.uint16_t` | — |
+| `inArg0` | `fix16_t` | — |
+| `inArg1` | `fix16_t` | — |
+| `inFract` | `uint16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_lerp16 ( fix16_t inArg0 , fix16_t inArg1 , uint16_t inFract ) FIXMATH_FUNC_ATTRS
@@ -512,7 +548,7 @@ extern fix16_t fix16_lerp16 ( fix16_t inArg0 , fix16_t inArg1 , uint16_t inFract
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_lerp16`](../number.lm2#L11369):**
+**Call shape [`fix16_lerp16`](../number.lm2#L12548):**
 
 ```lm2
 number\fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
@@ -532,9 +568,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `c.fix16_t` | — |
-| `inArg1` | `c.fix16_t` | — |
-| `inFract` | `c.uint32_t` | — |
+| `inArg0` | `fix16_t` | — |
+| `inArg1` | `fix16_t` | — |
+| `inFract` | `uint32_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_lerp32 ( fix16_t inArg0 , fix16_t inArg1 , uint32_t inFract ) FIXMATH_FUNC_ATTRS
@@ -542,7 +580,7 @@ extern fix16_t fix16_lerp32 ( fix16_t inArg0 , fix16_t inArg1 , uint32_t inFract
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_lerp32`](../number.lm2#L11383):**
+**Call shape [`fix16_lerp32`](../number.lm2#L12562):**
 
 ```lm2
 number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
@@ -562,9 +600,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `c.fix16_t` | — |
-| `inArg1` | `c.fix16_t` | — |
-| `inFract` | `c.uint8_t` | — |
+| `inArg0` | `fix16_t` | — |
+| `inArg1` | `fix16_t` | — |
+| `inFract` | `uint8_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_lerp8 ( fix16_t inArg0 , fix16_t inArg1 , uint8_t inFract ) FIXMATH_FUNC_ATTRS
@@ -574,7 +614,7 @@ Returns the linear interpolation: (inArg0 * (1 - inFract)) + (inArg1 * inFract)
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_lerp8`](../number.lm2#L11398):**
+**Call shape [`fix16_lerp8`](../number.lm2#L12577):**
 
 ```lm2
 number\fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
@@ -592,7 +632,9 @@ Source: [fix16.h:160](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `c.fix16_t` | — |
+| `inValue` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_log ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -602,7 +644,7 @@ Returns the natural logarithm of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_log`](../number.lm2#L11163):**
+**Call shape [`fix16_log`](../number.lm2#L12378):**
 
 ```lm2
 number\fixed\libfixmath\fix16_log(input_inValue)
@@ -620,7 +662,9 @@ Source: [fix16.h:223](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_log2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
@@ -639,7 +683,7 @@ This can be used as a helper function to calculate powers with non-integer power
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_log2`](../number.lm2#L11227):**
+**Call shape [`fix16_log2`](../number.lm2#L12442):**
 
 ```lm2
 number\fixed\libfixmath\fix16_log2(input_x)
@@ -657,8 +701,10 @@ Source: [fix16_exp.c:167](https://github.com/PetteriAimonen/libfixmath/blob/aa19
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
-| `y` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+| `y` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_max ( fix16_t x , fix16_t y )
@@ -666,7 +712,7 @@ static inline fix16_t fix16_max ( fix16_t x , fix16_t y )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_max`](../number.lm2#L11263):**
+**Call shape [`fix16_max`](../number.lm2#L12478):**
 
 ```lm2
 number\fixed\libfixmath\fix16_max(input_x input_y)
@@ -686,8 +732,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
-| `y` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+| `y` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_min ( fix16_t x , fix16_t y )
@@ -695,7 +743,7 @@ static inline fix16_t fix16_min ( fix16_t x , fix16_t y )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_min`](../number.lm2#L11269):**
+**Call shape [`fix16_min`](../number.lm2#L12484):**
 
 ```lm2
 number\fixed\libfixmath\fix16_min(input_x input_y)
@@ -715,8 +763,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
-| `y` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+| `y` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_mod ( fix16_t x , fix16_t y ) FIXMATH_FUNC_ATTRS
@@ -726,7 +776,7 @@ Divides the first given fix16_t by the second and returns the result.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_mod`](../number.lm2#L11276):**
+**Call shape [`fix16_mod`](../number.lm2#L12491):**
 
 ```lm2
 number\fixed\libfixmath\fix16_mod(input_x input_y)
@@ -744,8 +794,10 @@ Source: [fix16.h:154](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `c.fix16_t` | — |
-| `inArg1` | `c.fix16_t` | — |
+| `inArg0` | `fix16_t` | — |
+| `inArg1` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_mul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -755,7 +807,7 @@ Multiplies the two given fix16_t's and returns the result.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_mul`](../number.lm2#L11115):**
+**Call shape [`fix16_mul`](../number.lm2#L12330):**
 
 ```lm2
 number\fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
@@ -773,7 +825,9 @@ Source: [fix16.h:136](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `radians` | `c.fix16_t` | — |
+| `radians` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_rad_to_deg ( fix16_t radians )
@@ -781,7 +835,7 @@ static inline fix16_t fix16_rad_to_deg ( fix16_t radians )
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_rad_to_deg`](../number.lm2#L11199):**
+**Call shape [`fix16_rad_to_deg`](../number.lm2#L12414):**
 
 ```lm2
 number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
@@ -801,8 +855,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.fix16_t` | — |
-| `b` | `c.fix16_t` | — |
+| `a` | `fix16_t` | — |
+| `b` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_sadd ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
@@ -812,7 +868,7 @@ Saturating arithmetic
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_sadd`](../number.lm2#L11047):**
+**Call shape [`fix16_sadd`](../number.lm2#L12262):**
 
 ```lm2
 number\fixed\libfixmath\fix16_sadd(input_a input_b)
@@ -830,8 +886,10 @@ Source: [fix16.c:39](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `c.fix16_t` | — |
-| `inArg1` | `c.fix16_t` | — |
+| `inArg0` | `fix16_t` | — |
+| `inArg1` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_sdiv ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -843,7 +901,7 @@ Wrapper around fix16_div to add saturating arithmetic.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_sdiv`](../number.lm2#L11122):**
+**Call shape [`fix16_sdiv`](../number.lm2#L12337):**
 
 ```lm2
 number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
@@ -861,7 +919,9 @@ Source: [fix16.c:458](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inAngle` | `c.fix16_t` | — |
+| `inAngle` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_sin ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -871,7 +931,7 @@ Returns the sine of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_sin`](../number.lm2#L11084):**
+**Call shape [`fix16_sin`](../number.lm2#L12299):**
 
 ```lm2
 number\fixed\libfixmath\fix16_sin(input_inAngle)
@@ -889,7 +949,9 @@ Source: [fix16.h:172](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inAngle` | `c.fix16_t` | — |
+| `inAngle` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_sin_parabola ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -899,7 +961,7 @@ Returns the sine of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_sin_parabola`](../number.lm2#L11090):**
+**Call shape [`fix16_sin_parabola`](../number.lm2#L12305):**
 
 ```lm2
 number\fixed\libfixmath\fix16_sin_parabola(input_inAngle)
@@ -917,7 +979,9 @@ Source: [fix16.h:168](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_slog2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
@@ -929,7 +993,7 @@ This is a wrapper for fix16_log2 which implements saturation arithmetic.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_slog2`](../number.lm2#L11233):**
+**Call shape [`fix16_slog2`](../number.lm2#L12448):**
 
 ```lm2
 number\fixed\libfixmath\fix16_slog2(input_x)
@@ -947,8 +1011,10 @@ Source: [fix16_exp.c:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inArg0` | `c.fix16_t` | — |
-| `inArg1` | `c.fix16_t` | — |
+| `inArg0` | `fix16_t` | — |
+| `inArg1` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_smul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -960,7 +1026,7 @@ Wrapper around fix16_mul to add saturating arithmetic.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_smul`](../number.lm2#L11129):**
+**Call shape [`fix16_smul`](../number.lm2#L12344):**
 
 ```lm2
 number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
@@ -978,7 +1044,9 @@ Source: [fix16.c:257](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_sq ( fix16_t x )
@@ -988,7 +1056,7 @@ Returns the square of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_sq`](../number.lm2#L11239):**
+**Call shape [`fix16_sq`](../number.lm2#L12454):**
 
 ```lm2
 number\fixed\libfixmath\fix16_sq(input_x)
@@ -1006,7 +1074,9 @@ Source: [fix16.h:214](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inValue` | `c.fix16_t` | — |
+| `inValue` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_sqrt ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -1025,7 +1095,7 @@ to break it for now. It doesn't slow the code much overall.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_sqrt`](../number.lm2#L11169):**
+**Call shape [`fix16_sqrt`](../number.lm2#L12384):**
 
 ```lm2
 number\fixed\libfixmath\fix16_sqrt(input_inValue)
@@ -1043,8 +1113,10 @@ Source: [fix16_sqrt.c:3](https://github.com/PetteriAimonen/libfixmath/blob/aa19c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.fix16_t` | — |
-| `b` | `c.fix16_t` | — |
+| `a` | `fix16_t` | — |
+| `b` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_ssub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
@@ -1052,7 +1124,7 @@ extern fix16_t fix16_ssub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_ssub`](../number.lm2#L11053):**
+**Call shape [`fix16_ssub`](../number.lm2#L12268):**
 
 ```lm2
 number\fixed\libfixmath\fix16_ssub(input_a input_b)
@@ -1072,8 +1144,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.fix16_t` | — |
-| `b` | `c.fix16_t` | — |
+| `a` | `fix16_t` | — |
+| `b` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_sub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
@@ -1081,7 +1155,7 @@ extern fix16_t fix16_sub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_sub`](../number.lm2#L11059):**
+**Call shape [`fix16_sub`](../number.lm2#L12274):**
 
 ```lm2
 number\fixed\libfixmath\fix16_sub(input_a input_b)
@@ -1101,7 +1175,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inAngle` | `c.fix16_t` | — |
+| `inAngle` | `fix16_t` | — |
+
+**LMX result type:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_tan ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -1111,7 +1187,7 @@ Returns the tangent of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
-**Call shape [`fix16_tan`](../number.lm2#L11096):**
+**Call shape [`fix16_tan`](../number.lm2#L12311):**
 
 ```lm2
 number\fixed\libfixmath\fix16_tan(input_inAngle)
@@ -1129,7 +1205,9 @@ Source: [fix16.h:180](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.fix16_t` | — |
+| `a` | `fix16_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 static inline double fix16_to_dbl ( fix16_t a )
@@ -1137,7 +1215,7 @@ static inline double fix16_to_dbl ( fix16_t a )
 
 **Native result:** `double`.
 
-**Call shape [`fix16_to_dbl`](../number.lm2#L11009):**
+**Call shape [`fix16_to_dbl`](../number.lm2#L12224):**
 
 ```lm2
 number\fixed\libfixmath\fix16_to_dbl(input_a)
@@ -1157,7 +1235,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.fix16_t` | — |
+| `a` | `fix16_t` | — |
+
+**LMX result type:** `float`.
 
 ```c
 static inline float fix16_to_float ( fix16_t a )
@@ -1165,7 +1245,7 @@ static inline float fix16_to_float ( fix16_t a )
 
 **Native result:** `float`.
 
-**Call shape [`fix16_to_float`](../number.lm2#L11018):**
+**Call shape [`fix16_to_float`](../number.lm2#L12233):**
 
 ```lm2
 number\fixed\libfixmath\fix16_to_float(input_a)
@@ -1185,7 +1265,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.fix16_t` | — |
+| `a` | `fix16_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int fix16_to_int ( fix16_t a )
@@ -1193,7 +1275,7 @@ static inline int fix16_to_int ( fix16_t a )
 
 **Native result:** `int`.
 
-**Call shape [`fix16_to_int`](../number.lm2#L11027):**
+**Call shape [`fix16_to_int`](../number.lm2#L12242):**
 
 ```lm2
 number\fixed\libfixmath\fix16_to_int(input_a)
@@ -1213,7 +1295,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.fix16_t` | — |
+| `value` | `fix16_t` | — |
 | `buf` | `@char` | — |
 | `decimals` | `int` | — |
 
@@ -1225,7 +1307,7 @@ Convert fix16_t value to a string. Required buffer length for largest values is 
 
 **Native result:** `void`.
 
-**Call shape [`fix16_to_str`](../number.lm2#L11412):**
+**Call shape [`fix16_to_str`](../number.lm2#L12591):**
 
 ```lm2
 number\fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
@@ -1243,7 +1325,9 @@ Source: [fix16.h:235](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `c.fix16_t` | — |
+| `in` | `fix16_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 static inline uint32_t fix_abs ( fix16_t in )
@@ -1251,7 +1335,7 @@ static inline uint32_t fix_abs ( fix16_t in )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`fix_abs`](../number.lm2#L11190):**
+**Call shape [`fix_abs`](../number.lm2#L12405):**
 
 ```lm2
 number\fixed\libfixmath\fix_abs(input_in)
@@ -1271,8 +1355,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inNumerator` | `c.uint32_t` | the unsigned integer numerator |
-| `inDenominator` | `c.uint32_t` | the unsigned integer denominator |
+| `inNumerator` | `uint32_t` | the unsigned integer numerator |
+| `inDenominator` | `uint32_t` | the unsigned integer denominator |
+
+**LMX result type:** `fract32_t`.
 
 ```c
 extern fract32_t fract32_create ( uint32_t inNumerator , uint32_t inDenominator )
@@ -1282,7 +1368,7 @@ Creates a fraction using unsigned integers.
 
 **Result:** a fraction using the given numerator and denominator
 
-**Call shape [`fract32_create`](../number.lm2#L11313):**
+**Call shape [`fract32_create`](../number.lm2#L12633):**
 
 ```lm2
 number\fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
@@ -1300,7 +1386,9 @@ Source: [fract32.h:17](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inFract` | `c.fract32_t` | — |
+| `inFract` | `fract32_t` | — |
+
+**LMX result type:** `fract32_t`.
 
 ```c
 extern fract32_t fract32_invert ( fract32_t inFract )
@@ -1310,7 +1398,7 @@ Inverts the given fraction, swapping the numerator and the denominator.
 
 **Native result:** `fract32_t`.
 
-**Call shape [`fract32_invert`](../number.lm2#L11287):**
+**Call shape [`fract32_invert`](../number.lm2#L12522):**
 
 ```lm2
 number\fixed\libfixmath\fract32_invert(input_inFract)
@@ -1328,8 +1416,10 @@ Source: [fract32.h:24](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inVal` | `c.int32_t` | — |
-| `inFract` | `c.fract32_t` | — |
+| `inVal` | `int32_t` | — |
+| `inFract` | `fract32_t` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 extern int32_t fract32_smul ( int32_t inVal , fract32_t inFract )
@@ -1339,7 +1429,7 @@ Performs saturated (overflow-protected) multiplication with the two given fracti
 
 **Native result:** `int32_t`.
 
-**Call shape [`fract32_smul`](../number.lm2#L11426):**
+**Call shape [`fract32_smul`](../number.lm2#L12605):**
 
 ```lm2
 number\fixed\libfixmath\fract32_smul(input_inVal input_inFract)
@@ -1357,8 +1447,10 @@ Source: [fract32.h:33](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inVal` | `c.uint32_t` | — |
-| `inFract` | `c.fract32_t` | — |
+| `inVal` | `uint32_t` | — |
+| `inFract` | `fract32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t fract32_usmul ( uint32_t inVal , fract32_t inFract )
@@ -1368,7 +1460,7 @@ Performs unsigned saturated (overflow-protected) multiplication with the two giv
 
 **Native result:** `uint32_t`.
 
-**Call shape [`fract32_usmul`](../number.lm2#L11440):**
+**Call shape [`fract32_usmul`](../number.lm2#L12619):**
 
 ```lm2
 number\fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
@@ -1386,7 +1478,9 @@ Source: [fract32.h:29](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inVal` | `c.uint32_t` | — |
+| `inVal` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t uint32_log2 ( uint32_t inVal )
@@ -1396,7 +1490,7 @@ Performs an unsigned log-base2 on the specified unsigned integer and returns the
 
 **Native result:** `uint32_t`.
 
-**Call shape [`uint32_log2`](../number.lm2#L11323):**
+**Call shape [`uint32_log2`](../number.lm2#L12643):**
 
 ```lm2
 number\fixed\libfixmath\uint32_log2(input_inVal)

@@ -10,9 +10,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| klib | [Справка](../../docs/core_catalog/bindings/base_klib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L2101) | Контейнеры, хеш-таблицы, строки, сортировка и численные утилиты. |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L4679) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| STC | [Справка](../../docs/core_catalog/bindings/base_stc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L4910) | Типизированные контейнеры, строки, представления и регулярные выражения. |
+| klib | [Справка](../../docs/core_catalog/bindings/base_klib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L2522) | Контейнеры, хеш-таблицы, строки, сортировка и численные утилиты. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L5560) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| STC | [Справка](../../docs/core_catalog/bindings/base_stc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L5801) | Типизированные контейнеры, строки, представления и регулярные выражения. |
 
 <a id="purpose-utilities"></a>
 ## Размеры, память и операции контейнеров
@@ -25,13 +25,13 @@
 | --- | --- |
 | `fp`, `mode`, `data`, `length`, `fd`, `fn`, `path`, `size` | Поток BGZF, байты и длина порции; delim выбирает границу строки. Pos/whence задаёт виртуальную позицию в сжатом потоке. |
 
-- [`seq\bgzf_check_EOF`](../../docs/core_catalog/bindings/seq.lm2#L3632)
+- [`seq\bgzf_check_EOF`](../../docs/core_catalog/bindings/seq.lm2#L4324)
 
   Проверьте, присутствует ли маркер конца файла BGZF (EOF).
 
   **Результат:** 1, если присутствует EOF; 0, если нет или ошибка ввода-вывода
 
-  **Форма вызова [`bgzf_check_EOF`](../../docs/core_catalog/bindings/seq.lm2#L3632):**
+  **Форма вызова [`bgzf_check_EOF`](../../docs/core_catalog/bindings/seq.lm2#L4324):**
 
   ```lm2
   seq\klib\bgzf_check_EOF(input_fp)
@@ -43,13 +43,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_87da63c2c0b7a463).
 
-- [`seq\bgzf_close`](../../docs/core_catalog/bindings/seq.lm2#L3639)
+- [`seq\bgzf_close`](../../docs/core_catalog/bindings/seq.lm2#L4331)
 
   Закройте BGZF и освободите все связанные ресурсы.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`bgzf_close`](../../docs/core_catalog/bindings/seq.lm2#L3639):**
+  **Форма вызова [`bgzf_close`](../../docs/core_catalog/bindings/seq.lm2#L4331):**
 
   ```lm2
   seq\klib\bgzf_close(input_fp)
@@ -61,13 +61,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_f50ac6a22fbbccee).
 
-- [`seq\bgzf_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2907)
+- [`seq\bgzf_dopen`](../../docs/core_catalog/bindings/seq.lm2#L3307)
 
   Откройте существующий file descriptor для чтения или записи.
 
   **Результат:** обработчик файлов BGZF; 0 при ошибке
 
-  **Форма вызова [`bgzf_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2907):**
+  **Форма вызова [`bgzf_dopen`](../../docs/core_catalog/bindings/seq.lm2#L3307):**
 
   ```lm2
   seq\klib\bgzf_dopen(input_fd input_mode)
@@ -79,11 +79,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_485ef2424e2c4cf8).
 
-- [`seq\bgzf_flush`](../../docs/core_catalog/bindings/seq.lm2#L3645)
+- [`seq\bgzf_flush`](../../docs/core_catalog/bindings/seq.lm2#L4337)
 
   Запишите данные из buffer в файл.
 
-  **Форма вызова [`bgzf_flush`](../../docs/core_catalog/bindings/seq.lm2#L3645):**
+  **Форма вызова [`bgzf_flush`](../../docs/core_catalog/bindings/seq.lm2#L4337):**
 
   ```lm2
   seq\klib\bgzf_flush(input_fp)
@@ -95,11 +95,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_ebd7fe240f351982).
 
-- [`seq\bgzf_flush_try`](../../docs/core_catalog/bindings/seq.lm2#L3202)
+- [`seq\bgzf_flush_try`](../../docs/core_catalog/bindings/seq.lm2#L3590)
 
   Сбросить файл, если оставшийся размер buffer меньше _size_.
 
-  **Форма вызова [`bgzf_flush_try`](../../docs/core_catalog/bindings/seq.lm2#L3202):**
+  **Форма вызова [`bgzf_flush_try`](../../docs/core_catalog/bindings/seq.lm2#L3590):**
 
   ```lm2
   seq\klib\bgzf_flush_try(input_fp input_size)
@@ -111,13 +111,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_56fe30f9a753d09e).
 
-- [`seq\bgzf_getc`](../../docs/core_catalog/bindings/seq.lm2#L3652)
+- [`seq\bgzf_getc`](../../docs/core_catalog/bindings/seq.lm2#L4344)
 
   Прочитайте один byte из файла BGZF. Это быстрее, чем bgzf_read().
 
   **Результат:** чтение byte; -1 о конце файла или ошибке
 
-  **Форма вызова [`bgzf_getc`](../../docs/core_catalog/bindings/seq.lm2#L3652):**
+  **Форма вызова [`bgzf_getc`](../../docs/core_catalog/bindings/seq.lm2#L4344):**
 
   ```lm2
   seq\klib\bgzf_getc(input_fp)
@@ -129,13 +129,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_81ab0deea6128d3d).
 
-- [`seq\bgzf_getline`](../../docs/core_catalog/bindings/seq.lm2#L3230)
+- [`seq\bgzf_getline`](../../docs/core_catalog/bindings/seq.lm2#L3577)
 
   Прочитайте одну строку из файла BGZF. Это быстрее, чем bgzf_getc().
 
   **Результат:** длина string; 0 в конце файла; отрицательный результат по ошибке
 
-  **Форма вызова [`bgzf_getline`](../../docs/core_catalog/bindings/seq.lm2#L3230):**
+  **Форма вызова [`bgzf_getline`](../../docs/core_catalog/bindings/seq.lm2#L3577):**
 
   ```lm2
   seq\klib\bgzf_getline(input_fp input_delim input_str)
@@ -147,13 +147,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_349a1e80170a7bc3).
 
-- [`seq\bgzf_is_bgzf`](../../docs/core_catalog/bindings/seq.lm2#L2154)
+- [`seq\bgzf_is_bgzf`](../../docs/core_catalog/bindings/seq.lm2#L2564)
 
   Проверьте, имеет ли файл format BGZF.
 
   **Результат:** 1, если _fn_ равен BGZF; 0 , если нет или ошибка ввода-вывода
 
-  **Форма вызова [`bgzf_is_bgzf`](../../docs/core_catalog/bindings/seq.lm2#L2154):**
+  **Форма вызова [`bgzf_is_bgzf`](../../docs/core_catalog/bindings/seq.lm2#L2564):**
 
   ```lm2
   seq\klib\bgzf_is_bgzf(input_fn)
@@ -165,11 +165,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_95c28d4ddeed065c).
 
-- [`seq\bgzf_open`](../../docs/core_catalog/bindings/seq.lm2#L2175)
+- [`seq\bgzf_open`](../../docs/core_catalog/bindings/seq.lm2#L2585)
 
   Откройте указанный файл для чтения или записи.
 
-  **Форма вызова [`bgzf_open`](../../docs/core_catalog/bindings/seq.lm2#L2175):**
+  **Форма вызова [`bgzf_open`](../../docs/core_catalog/bindings/seq.lm2#L2585):**
 
   ```lm2
   seq\klib\bgzf_open(input_path input_mode)
@@ -181,13 +181,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_d8853ded5ecc1cf0).
 
-- [`seq\bgzf_read`](../../docs/core_catalog/bindings/seq.lm2#L3246)
+- [`seq\bgzf_read`](../../docs/core_catalog/bindings/seq.lm2#L3606)
 
   Считайте до _length_ byte из файла, хранящегося в _data_.
 
   **Результат:** количество фактически прочитанных byte; 0 при конце файла и -1 при ошибке.
 
-  **Форма вызова [`bgzf_read`](../../docs/core_catalog/bindings/seq.lm2#L3246):**
+  **Форма вызова [`bgzf_read`](../../docs/core_catalog/bindings/seq.lm2#L3606):**
 
   ```lm2
   seq\klib\bgzf_read(input_fp input_data input_length)
@@ -199,11 +199,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_82e5a7ae726769ca).
 
-- [`seq\bgzf_read_block`](../../docs/core_catalog/bindings/seq.lm2#L3658)
+- [`seq\bgzf_read_block`](../../docs/core_catalog/bindings/seq.lm2#L4350)
 
   Прочтите следующий блок BGZF.
 
-  **Форма вызова [`bgzf_read_block`](../../docs/core_catalog/bindings/seq.lm2#L3658):**
+  **Форма вызова [`bgzf_read_block`](../../docs/core_catalog/bindings/seq.lm2#L4350):**
 
   ```lm2
   seq\klib\bgzf_read_block(input_fp)
@@ -215,13 +215,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_787f4bf5c702b0f4).
 
-- [`seq\bgzf_seek`](../../docs/core_catalog/bindings/seq.lm2#L3173)
+- [`seq\bgzf_seek`](../../docs/core_catalog/bindings/seq.lm2#L3561)
 
   Установите файл для чтения из местоположения, указанного _pos_.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`bgzf_seek`](../../docs/core_catalog/bindings/seq.lm2#L3173):**
+  **Форма вызова [`bgzf_seek`](../../docs/core_catalog/bindings/seq.lm2#L3561):**
 
   ```lm2
   seq\klib\bgzf_seek(input_fp input_pos input_whence)
@@ -233,13 +233,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_193863d0615ac20f).
 
-- [`seq\bgzf_write`](../../docs/core_catalog/bindings/seq.lm2#L3189)
+- [`seq\bgzf_write`](../../docs/core_catalog/bindings/seq.lm2#L3533)
 
   Запишите _length_ byte из _data_ в файл.
 
   **Результат:** количество фактически записанных byte; -1 при ошибке
 
-  **Форма вызова [`bgzf_write`](../../docs/core_catalog/bindings/seq.lm2#L3189):**
+  **Форма вызова [`bgzf_write`](../../docs/core_catalog/bindings/seq.lm2#L3533):**
 
   ```lm2
   seq\klib\bgzf_write(input_fp input_data input_length)
@@ -258,11 +258,11 @@
 | `a` | Контейнер выбранного семейства: массив, таблица, очередь, список или brigade. Индексы и операции относятся к этому экземпляру. |
 | `a`, `elemsize`, `key`, `keysize`, `str`, `keyoffset`, `addlen`, `min_cap` | Размер элемента, ключ и его размещение в записи либо строковые диапазоны. Addlen/min_cap задают увеличение и минимальную ёмкость контейнера. |
 
-- [`seq\c_next_pow2`](../../docs/core_catalog/bindings/seq.lm2#L5030)
+- [`seq\c_next_pow2`](../../docs/core_catalog/bindings/seq.lm2#L6220)
 
   получить следующую степень двойки
 
-  **Форма вызова [`c_next_pow2`](../../docs/core_catalog/bindings/seq.lm2#L5030):**
+  **Форма вызова [`c_next_pow2`](../../docs/core_catalog/bindings/seq.lm2#L6220):**
 
   ```lm2
   seq\stc\c_next_pow2(input_n)
@@ -274,11 +274,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_0053192868758f75).
 
-- [`seq\c_popcount`](../../docs/core_catalog/bindings/seq.lm2#L5299)
+- [`seq\c_popcount`](../../docs/core_catalog/bindings/seq.lm2#L7431)
 
   Аналогично boost::dynamic_bitset / std::bitset
 
-  **Форма вызова [`c_popcount`](../../docs/core_catalog/bindings/seq.lm2#L5299):**
+  **Форма вызова [`c_popcount`](../../docs/core_catalog/bindings/seq.lm2#L7431):**
 
   ```lm2
   seq\stc\c_popcount(input_x)
@@ -290,9 +290,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_661e888bfe3d7e20).
 
-- [`seq\c_strnstrn`](../../docs/core_catalog/bindings/seq.lm2#L5606)
+- [`seq\c_strnstrn`](../../docs/core_catalog/bindings/seq.lm2#L6311)
 
-  **Форма вызова [`c_strnstrn`](../../docs/core_catalog/bindings/seq.lm2#L5606):**
+  **Форма вызова [`c_strnstrn`](../../docs/core_catalog/bindings/seq.lm2#L6311):**
 
   ```lm2
   seq\stc\c_strnstrn(input_str input_slen input_needle input_nlen)
@@ -304,9 +304,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_1551b2ca9031f033).
 
-- [`seq\stbds_arrfreef`](../../docs/core_catalog/bindings/seq.lm2#L4858)
+- [`seq\stbds_arrfreef`](../../docs/core_catalog/bindings/seq.lm2#L5739)
 
-  **Форма вызова [`stbds_arrfreef`](../../docs/core_catalog/bindings/seq.lm2#L4858):**
+  **Форма вызова [`stbds_arrfreef`](../../docs/core_catalog/bindings/seq.lm2#L5739):**
 
   ```lm2
   seq\stb\stbds_arrfreef(input_a)
@@ -318,11 +318,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_5af6aae7126dd558).
 
-- [`seq\stbds_arrgrowf`](../../docs/core_catalog/bindings/seq.lm2#L4804)
+- [`seq\stbds_arrgrowf`](../../docs/core_catalog/bindings/seq.lm2#L5685)
 
   Реализация stbds_arr
 
-  **Форма вызова [`stbds_arrgrowf`](../../docs/core_catalog/bindings/seq.lm2#L4804):**
+  **Форма вызова [`stbds_arrgrowf`](../../docs/core_catalog/bindings/seq.lm2#L5685):**
 
   ```lm2
   seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
@@ -334,9 +334,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1c35c966fdd19f62).
 
-- [`seq\stbds_hmdel_key`](../../docs/core_catalog/bindings/seq.lm2#L4772)
+- [`seq\stbds_hmdel_key`](../../docs/core_catalog/bindings/seq.lm2#L5653)
 
-  **Форма вызова [`stbds_hmdel_key`](../../docs/core_catalog/bindings/seq.lm2#L4772):**
+  **Форма вызова [`stbds_hmdel_key`](../../docs/core_catalog/bindings/seq.lm2#L5653):**
 
   ```lm2
   seq\stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_keyoffset input_mode)
@@ -348,9 +348,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_54e384ec538dab20).
 
-- [`seq\stbds_hmfree_func`](../../docs/core_catalog/bindings/seq.lm2#L4705)
+- [`seq\stbds_hmfree_func`](../../docs/core_catalog/bindings/seq.lm2#L5586)
 
-  **Форма вызова [`stbds_hmfree_func`](../../docs/core_catalog/bindings/seq.lm2#L4705):**
+  **Форма вызова [`stbds_hmfree_func`](../../docs/core_catalog/bindings/seq.lm2#L5586):**
 
   ```lm2
   seq\stb\stbds_hmfree_func(input_p input_elemsize)
@@ -362,9 +362,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_e05defe3141c41e9).
 
-- [`seq\stbds_hmget_key`](../../docs/core_catalog/bindings/seq.lm2#L4723)
+- [`seq\stbds_hmget_key`](../../docs/core_catalog/bindings/seq.lm2#L5604)
 
-  **Форма вызова [`stbds_hmget_key`](../../docs/core_catalog/bindings/seq.lm2#L4723):**
+  **Форма вызова [`stbds_hmget_key`](../../docs/core_catalog/bindings/seq.lm2#L5604):**
 
   ```lm2
   seq\stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mode)
@@ -376,9 +376,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f794267d886a135f).
 
-- [`seq\stbds_hmget_key_ts`](../../docs/core_catalog/bindings/seq.lm2#L4752)
+- [`seq\stbds_hmget_key_ts`](../../docs/core_catalog/bindings/seq.lm2#L5633)
 
-  **Форма вызова [`stbds_hmget_key_ts`](../../docs/core_catalog/bindings/seq.lm2#L4752):**
+  **Форма вызова [`stbds_hmget_key_ts`](../../docs/core_catalog/bindings/seq.lm2#L5633):**
 
   ```lm2
   seq\stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_temp input_mode)
@@ -390,9 +390,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_5ddb6bd12218d75c).
 
-- [`seq\stbds_hminit_impl`](../../docs/core_catalog/bindings/seq.lm2#L4689)
+- [`seq\stbds_hminit_impl`](../../docs/core_catalog/bindings/seq.lm2#L5570)
 
-  **Форма вызова [`stbds_hminit_impl`](../../docs/core_catalog/bindings/seq.lm2#L4689):**
+  **Форма вызова [`stbds_hminit_impl`](../../docs/core_catalog/bindings/seq.lm2#L5570):**
 
   ```lm2
   seq\stb\stbds_hminit_impl(input_a input_elemsize)
@@ -404,9 +404,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9d091ee7573457a6).
 
-- [`seq\stbds_hmput_default`](../../docs/core_catalog/bindings/seq.lm2#L4695)
+- [`seq\stbds_hmput_default`](../../docs/core_catalog/bindings/seq.lm2#L5576)
 
-  **Форма вызова [`stbds_hmput_default`](../../docs/core_catalog/bindings/seq.lm2#L4695):**
+  **Форма вызова [`stbds_hmput_default`](../../docs/core_catalog/bindings/seq.lm2#L5576):**
 
   ```lm2
   seq\stb\stbds_hmput_default(input_a input_elemsize)
@@ -418,9 +418,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1f2a5c9bca062d35).
 
-- [`seq\stbds_hmput_key`](../../docs/core_catalog/bindings/seq.lm2#L4732)
+- [`seq\stbds_hmput_key`](../../docs/core_catalog/bindings/seq.lm2#L5613)
 
-  **Форма вызова [`stbds_hmput_key`](../../docs/core_catalog/bindings/seq.lm2#L4732):**
+  **Форма вызова [`stbds_hmput_key`](../../docs/core_catalog/bindings/seq.lm2#L5613):**
 
   ```lm2
   seq\stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mode)
@@ -432,9 +432,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_657ae7af41d95dd2).
 
-- [`seq\stbds_shmode_func`](../../docs/core_catalog/bindings/seq.lm2#L4840)
+- [`seq\stbds_shmode_func`](../../docs/core_catalog/bindings/seq.lm2#L5721)
 
-  **Форма вызова [`stbds_shmode_func`](../../docs/core_catalog/bindings/seq.lm2#L4840):**
+  **Форма вызова [`stbds_shmode_func`](../../docs/core_catalog/bindings/seq.lm2#L5721):**
 
   ```lm2
   seq\stb\stbds_shmode_func(input_elemsize input_mode)
@@ -446,9 +446,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1c0923d7e39681fe).
 
-- [`seq\stbds_stralloc`](../../docs/core_catalog/bindings/seq.lm2#L4816)
+- [`seq\stbds_stralloc`](../../docs/core_catalog/bindings/seq.lm2#L5709)
 
-  **Форма вызова [`stbds_stralloc`](../../docs/core_catalog/bindings/seq.lm2#L4816):**
+  **Форма вызова [`stbds_stralloc`](../../docs/core_catalog/bindings/seq.lm2#L5709):**
 
   ```lm2
   seq\stb\stbds_stralloc(input_a input_str)
@@ -460,9 +460,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_c0df1e39f82fde06).
 
-- [`seq\stbds_strreset`](../../docs/core_catalog/bindings/seq.lm2#L4867)
+- [`seq\stbds_strreset`](../../docs/core_catalog/bindings/seq.lm2#L5748)
 
-  **Форма вызова [`stbds_strreset`](../../docs/core_catalog/bindings/seq.lm2#L4867):**
+  **Форма вызова [`stbds_strreset`](../../docs/core_catalog/bindings/seq.lm2#L5748):**
 
   ```lm2
   seq\stb\stbds_strreset(input_a)
@@ -474,11 +474,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_893096e1f030d522).
 
-- [`seq\stbds_unit_tests`](../../docs/core_catalog/bindings/seq.lm2#L4849)
+- [`seq\stbds_unit_tests`](../../docs/core_catalog/bindings/seq.lm2#L5730)
 
   нужно #define STBDS_UNIT_TESTS, чтобы вызвать это
 
-  **Форма вызова [`stbds_unit_tests`](../../docs/core_catalog/bindings/seq.lm2#L4849):**
+  **Форма вызова [`stbds_unit_tests`](../../docs/core_catalog/bindings/seq.lm2#L5730):**
 
   ```lm2
   seq\stb\stbds_unit_tests()
@@ -497,9 +497,9 @@
 | `self` | Контейнер выбранного семейства: массив, таблица, очередь, список или brigade. Индексы и операции относятся к этому экземпляру. |
 | `self`, `other`, `size`, `value`, `pattern` | Битовый набор, второй набор для операции, число битов и значение заполнения/битовый шаблон. |
 
-- [`seq\cbits_clone`](../../docs/core_catalog/bindings/seq.lm2#L4918)
+- [`seq\cbits_clone`](../../docs/core_catalog/bindings/seq.lm2#L5829)
 
-  **Форма вызова [`cbits_clone`](../../docs/core_catalog/bindings/seq.lm2#L4918):**
+  **Форма вызова [`cbits_clone`](../../docs/core_catalog/bindings/seq.lm2#L5829):**
 
   ```lm2
   seq\stc\cbits_clone(input_other)
@@ -511,9 +511,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_b7675553e296f0df).
 
-- [`seq\cbits_copy`](../../docs/core_catalog/bindings/seq.lm2#L5975)
+- [`seq\cbits_copy`](../../docs/core_catalog/bindings/seq.lm2#L6602)
 
-  **Форма вызова [`cbits_copy`](../../docs/core_catalog/bindings/seq.lm2#L5975):**
+  **Форма вызова [`cbits_copy`](../../docs/core_catalog/bindings/seq.lm2#L6602):**
 
   ```lm2
   seq\stc\cbits_copy(input_self input_other)
@@ -525,9 +525,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_1ae857ae22428f05).
 
-- [`seq\cbits_drop`](../../docs/core_catalog/bindings/seq.lm2#L6230)
+- [`seq\cbits_drop`](../../docs/core_catalog/bindings/seq.lm2#L7095)
 
-  **Форма вызова [`cbits_drop`](../../docs/core_catalog/bindings/seq.lm2#L6230):**
+  **Форма вызова [`cbits_drop`](../../docs/core_catalog/bindings/seq.lm2#L7095):**
 
   ```lm2
   seq\stc\cbits_drop(input_self)
@@ -539,9 +539,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_44a79a73547eb73d).
 
-- [`seq\cbits_move`](../../docs/core_catalog/bindings/seq.lm2#L6222)
+- [`seq\cbits_move`](../../docs/core_catalog/bindings/seq.lm2#L7087)
 
-  **Форма вызова [`cbits_move`](../../docs/core_catalog/bindings/seq.lm2#L6222):**
+  **Форма вызова [`cbits_move`](../../docs/core_catalog/bindings/seq.lm2#L7087):**
 
   ```lm2
   seq\stc\cbits_move(input_self)
@@ -553,9 +553,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_f95f33144e9950e9).
 
-- [`seq\cbits_resize`](../../docs/core_catalog/bindings/seq.lm2#L5989)
+- [`seq\cbits_resize`](../../docs/core_catalog/bindings/seq.lm2#L6568)
 
-  **Форма вызова [`cbits_resize`](../../docs/core_catalog/bindings/seq.lm2#L5989):**
+  **Форма вызова [`cbits_resize`](../../docs/core_catalog/bindings/seq.lm2#L6568):**
 
   ```lm2
   seq\stc\cbits_resize(input_self input_size input_value)
@@ -567,9 +567,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_689b62b5f0aafd67).
 
-- [`seq\cbits_size`](../../docs/core_catalog/bindings/seq.lm2#L5040)
+- [`seq\cbits_size`](../../docs/core_catalog/bindings/seq.lm2#L7137)
 
-  **Форма вызова [`cbits_size`](../../docs/core_catalog/bindings/seq.lm2#L5040):**
+  **Форма вызова [`cbits_size`](../../docs/core_catalog/bindings/seq.lm2#L7137):**
 
   ```lm2
   seq\stc\cbits_size(input_self)
@@ -581,9 +581,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_19dd638b323e7de6).
 
-- [`seq\cbits_take`](../../docs/core_catalog/bindings/seq.lm2#L5952)
+- [`seq\cbits_take`](../../docs/core_catalog/bindings/seq.lm2#L6554)
 
-  **Форма вызова [`cbits_take`](../../docs/core_catalog/bindings/seq.lm2#L5952):**
+  **Форма вызова [`cbits_take`](../../docs/core_catalog/bindings/seq.lm2#L6554):**
 
   ```lm2
   seq\stc\cbits_take(input_self input_other)
@@ -595,9 +595,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_114a3aa02750057c).
 
-- [`seq\cbits_with_pattern`](../../docs/core_catalog/bindings/seq.lm2#L5753)
+- [`seq\cbits_with_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6350)
 
-  **Форма вызова [`cbits_with_pattern`](../../docs/core_catalog/bindings/seq.lm2#L5753):**
+  **Форма вызова [`cbits_with_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6350):**
 
   ```lm2
   seq\stc\cbits_with_pattern(input_size input_pattern)
@@ -609,9 +609,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_35d64d94bfc95728).
 
-- [`seq\cbits_with_size`](../../docs/core_catalog/bindings/seq.lm2#L5765)
+- [`seq\cbits_with_size`](../../docs/core_catalog/bindings/seq.lm2#L6338)
 
-  **Форма вызова [`cbits_with_size`](../../docs/core_catalog/bindings/seq.lm2#L5765):**
+  **Форма вызова [`cbits_with_size`](../../docs/core_catalog/bindings/seq.lm2#L6338):**
 
   ```lm2
   seq\stc\cbits_with_size(input_size input_value)
@@ -629,9 +629,9 @@
 | --- | --- |
 | `tm`, `sec`, `arg1`, `co` | Состояние coroutine или таймера и интервал в секундах. В Sleep arg1 задаёт миллисекунды; в GetSystemTimeAsFileTime — место для времени FILETIME. |
 
-- [`seq\GetSystemTimeAsFileTime`](../../docs/core_catalog/bindings/seq.lm2#L5232)
+- [`seq\GetSystemTimeAsFileTime`](../../docs/core_catalog/bindings/seq.lm2#L7336)
 
-  **Форма вызова [`GetSystemTimeAsFileTime`](../../docs/core_catalog/bindings/seq.lm2#L5232):**
+  **Форма вызова [`GetSystemTimeAsFileTime`](../../docs/core_catalog/bindings/seq.lm2#L7336):**
 
   ```lm2
   seq\stc\GetSystemTimeAsFileTime(input_arg1)
@@ -643,9 +643,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_9130f56d572409ce).
 
-- [`seq\Sleep`](../../docs/core_catalog/bindings/seq.lm2#L5252)
+- [`seq\Sleep`](../../docs/core_catalog/bindings/seq.lm2#L7441)
 
-  **Форма вызова [`Sleep`](../../docs/core_catalog/bindings/seq.lm2#L5252):**
+  **Форма вызова [`Sleep`](../../docs/core_catalog/bindings/seq.lm2#L7441):**
 
   ```lm2
   seq\stc\Sleep(input_arg1)
@@ -657,9 +657,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_814d56ceb7aedb7d).
 
-- [`seq\cco_restart_timer`](../../docs/core_catalog/bindings/seq.lm2#L6262)
+- [`seq\cco_restart_timer`](../../docs/core_catalog/bindings/seq.lm2#L7127)
 
-  **Форма вызова [`cco_restart_timer`](../../docs/core_catalog/bindings/seq.lm2#L6262):**
+  **Форма вызова [`cco_restart_timer`](../../docs/core_catalog/bindings/seq.lm2#L7127):**
 
   ```lm2
   seq\stc\cco_restart_timer(input_tm)
@@ -671,9 +671,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_cf8202c195d3cbf8).
 
-- [`seq\cco_sleep_sec`](../../docs/core_catalog/bindings/seq.lm2#L5355)
+- [`seq\cco_sleep_sec`](../../docs/core_catalog/bindings/seq.lm2#L6175)
 
-  **Форма вызова [`cco_sleep_sec`](../../docs/core_catalog/bindings/seq.lm2#L5355):**
+  **Форма вызова [`cco_sleep_sec`](../../docs/core_catalog/bindings/seq.lm2#L6175):**
 
   ```lm2
   seq\stc\cco_sleep_sec(input_sec)
@@ -685,9 +685,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_b3d1291644c6a3f8).
 
-- [`seq\cco_start_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L6011)
+- [`seq\cco_start_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L6613)
 
-  **Форма вызова [`cco_start_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L6011):**
+  **Форма вызова [`cco_start_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L6613):**
 
   ```lm2
   seq\stc\cco_start_timer_sec(input_tm input_sec)
@@ -699,9 +699,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_36502cebfb22ad23).
 
-- [`seq\cco_taskrunner`](../../docs/core_catalog/bindings/seq.lm2#L5242)
+- [`seq\cco_taskrunner`](../../docs/core_catalog/bindings/seq.lm2#L7346)
 
-  **Форма вызова [`cco_taskrunner`](../../docs/core_catalog/bindings/seq.lm2#L5242):**
+  **Форма вызова [`cco_taskrunner`](../../docs/core_catalog/bindings/seq.lm2#L7346):**
 
   ```lm2
   seq\stc\cco_taskrunner(input_co)
@@ -713,11 +713,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_74261830af78f0a6).
 
-- [`seq\cco_time`](../../docs/core_catalog/bindings/seq.lm2#L6202)
+- [`seq\cco_time`](../../docs/core_catalog/bindings/seq.lm2#L7051)
 
   64-битовое значение, представляющее 1/10-е использование с января 1 1601, 00:00 UTC
 
-  **Форма вызова [`cco_time`](../../docs/core_catalog/bindings/seq.lm2#L6202):**
+  **Форма вызова [`cco_time`](../../docs/core_catalog/bindings/seq.lm2#L7051):**
 
   ```lm2
   seq\stc\cco_time()
@@ -729,9 +729,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_5dce750745df44fd).
 
-- [`seq\cco_timer_elapsed_sec`](../../docs/core_catalog/bindings/seq.lm2#L6249)
+- [`seq\cco_timer_elapsed_sec`](../../docs/core_catalog/bindings/seq.lm2#L7105)
 
-  **Форма вызова [`cco_timer_elapsed_sec`](../../docs/core_catalog/bindings/seq.lm2#L6249):**
+  **Форма вызова [`cco_timer_elapsed_sec`](../../docs/core_catalog/bindings/seq.lm2#L7105):**
 
   ```lm2
   seq\stc\cco_timer_elapsed_sec(input_tm)
@@ -743,9 +743,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_283d1f997ad006b6).
 
-- [`seq\cco_timer_expired`](../../docs/core_catalog/bindings/seq.lm2#L6240)
+- [`seq\cco_timer_expired`](../../docs/core_catalog/bindings/seq.lm2#L7119)
 
-  **Форма вызова [`cco_timer_expired`](../../docs/core_catalog/bindings/seq.lm2#L6240):**
+  **Форма вызова [`cco_timer_expired`](../../docs/core_catalog/bindings/seq.lm2#L7119):**
 
   ```lm2
   seq\stc\cco_timer_expired(input_tm)
@@ -757,9 +757,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_9849480239cc5025).
 
-- [`seq\cco_timer_remaining_sec`](../../docs/core_catalog/bindings/seq.lm2#L6254)
+- [`seq\cco_timer_remaining_sec`](../../docs/core_catalog/bindings/seq.lm2#L7110)
 
-  **Форма вызова [`cco_timer_remaining_sec`](../../docs/core_catalog/bindings/seq.lm2#L6254):**
+  **Форма вызова [`cco_timer_remaining_sec`](../../docs/core_catalog/bindings/seq.lm2#L7110):**
 
   ```lm2
   seq\stc\cco_timer_remaining_sec(input_tm)
@@ -779,11 +779,11 @@
 | `n`, `x`, `k`, `func`, `size`, `data`, `a`, `b` | Численные аргументы, размер данных и требуемая точность. Func/data задают вычисляемую функцию и её состояние; xmin принимает найденную точку минимума. |
 | `km`, `kba`, `text`, `argv`, `fp`, `ptr`, `fd`, `mode` | Аллокатор/объект данных, файловый источник или аргументы служебного парсера; suffix_array и n_threads задают выходной индекс и число потоков соответствующего алгоритма. |
 
-- [`seq\coption_get`](../../docs/core_catalog/bindings/seq.lm2#L6031)
+- [`seq\coption_get`](../../docs/core_catalog/bindings/seq.lm2#L6740)
 
   **Результат:** ASCII val для короткого опциона; longopt.val для длинного опциона; -1, если argv[] полностью обработан; '?' для неизвестной опции или неоднозначной длинной опции; ':', если argument опции отсутствует
 
-  **Форма вызова [`coption_get`](../../docs/core_catalog/bindings/seq.lm2#L6031):**
+  **Форма вызова [`coption_get`](../../docs/core_catalog/bindings/seq.lm2#L6740):**
 
   ```lm2
   seq\stc\coption_get(input_opt input_argc input_argv input_shortopts input_longopts)
@@ -795,9 +795,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_e923c076bc8143ea).
 
-- [`seq\coption_init`](../../docs/core_catalog/bindings/seq.lm2#L6177)
+- [`seq\coption_init`](../../docs/core_catalog/bindings/seq.lm2#L7042)
 
-  **Форма вызова [`coption_init`](../../docs/core_catalog/bindings/seq.lm2#L6177):**
+  **Форма вызова [`coption_init`](../../docs/core_catalog/bindings/seq.lm2#L7042):**
 
   ```lm2
   seq\stc\coption_init()
@@ -809,11 +809,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_f228e61d8d6ee2da).
 
-- [`seq\coption_permute_`](../../docs/core_catalog/bindings/seq.lm2#L5542)
+- [`seq\coption_permute_`](../../docs/core_catalog/bindings/seq.lm2#L6234)
 
   переместить argv[j] на n элементов влево
 
-  **Форма вызова [`coption_permute_`](../../docs/core_catalog/bindings/seq.lm2#L5542):**
+  **Форма вызова [`coption_permute_`](../../docs/core_catalog/bindings/seq.lm2#L6234):**
 
   ```lm2
   seq\stc\coption_permute_(input_argv input_j input_n)
@@ -825,13 +825,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_f805820a4f496ba2).
 
-- [`seq\kba_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3157)
+- [`seq\kba_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3701)
 
   Выделить memory из заблокированной arena
 
   **Результат:** pointer на memory об успехе; NULL при недостаточности memory или когда len превышает длину блока
 
-  **Форма вызова [`kba_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3157):**
+  **Форма вызова [`kba_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3701):**
 
   ```lm2
   seq\klib\kba_alloc(input_kba input_len input_aln)
@@ -843,11 +843,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_2b30ff58570fae00).
 
-- [`seq\kba_capacity`](../../docs/core_catalog/bindings/seq.lm2#L2267)
+- [`seq\kba_capacity`](../../docs/core_catalog/bindings/seq.lm2#L2687)
 
   Получить емкость в byte
 
-  **Форма вызова [`kba_capacity`](../../docs/core_catalog/bindings/seq.lm2#L2267):**
+  **Форма вызова [`kba_capacity`](../../docs/core_catalog/bindings/seq.lm2#L2687):**
 
   ```lm2
   seq\klib\kba_capacity(input_ba_)
@@ -859,11 +859,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_f6d2f072a45130d1).
 
-- [`seq\kba_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3575)
+- [`seq\kba_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4267)
 
   Уничтожить заблокированную arena
 
-  **Форма вызова [`kba_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3575):**
+  **Форма вызова [`kba_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4267):**
 
   ```lm2
   seq\klib\kba_destroy(input_kba)
@@ -875,13 +875,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_7618572d6b658ce5).
 
-- [`seq\kba_init`](../../docs/core_catalog/bindings/seq.lm2#L3815)
+- [`seq\kba_init`](../../docs/core_catalog/bindings/seq.lm2#L4577)
 
   Инициализировать заблокированную arena
 
   **Результат:** pointer на заблокированную arena
 
-  **Форма вызова [`kba_init`](../../docs/core_catalog/bindings/seq.lm2#L3815):**
+  **Форма вызова [`kba_init`](../../docs/core_catalog/bindings/seq.lm2#L4577):**
 
   ```lm2
   seq\klib\kba_init(input_blen)
@@ -893,11 +893,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_bd8c66105a13329d).
 
-- [`seq\kba_restore`](../../docs/core_catalog/bindings/seq.lm2#L3560)
+- [`seq\kba_restore`](../../docs/core_catalog/bindings/seq.lm2#L4252)
 
   Восстановить состояние (эффективно освободить всю memory, выделенную после сохранения сопряжения)
 
-  **Форма вызова [`kba_restore`](../../docs/core_catalog/bindings/seq.lm2#L3560):**
+  **Форма вызова [`kba_restore`](../../docs/core_catalog/bindings/seq.lm2#L4252):**
 
   ```lm2
   seq\klib\kba_restore(input_kba)
@@ -909,11 +909,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_45db50e4dcaf93f8).
 
-- [`seq\kba_save`](../../docs/core_catalog/bindings/seq.lm2#L3566)
+- [`seq\kba_save`](../../docs/core_catalog/bindings/seq.lm2#L4258)
 
   Сохранить состояние
 
-  **Форма вызова [`kba_save`](../../docs/core_catalog/bindings/seq.lm2#L3566):**
+  **Форма вызова [`kba_save`](../../docs/core_catalog/bindings/seq.lm2#L4258):**
 
   ```lm2
   seq\klib\kba_save(input_kba)
@@ -925,9 +925,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_ef03f2a5b75c09d2).
 
-- [`seq\kcalloc`](../../docs/core_catalog/bindings/seq.lm2#L3141)
+- [`seq\kcalloc`](../../docs/core_catalog/bindings/seq.lm2#L3685)
 
-  **Форма вызова [`kcalloc`](../../docs/core_catalog/bindings/seq.lm2#L3141):**
+  **Форма вызова [`kcalloc`](../../docs/core_catalog/bindings/seq.lm2#L3685):**
 
   ```lm2
   seq\klib\kcalloc(input_km input_count input_size)
@@ -939,9 +939,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_6bfaf7ab6ec12b22).
 
-- [`seq\kclose`](../../docs/core_catalog/bindings/seq.lm2#L3550)
+- [`seq\kclose`](../../docs/core_catalog/bindings/seq.lm2#L4242)
 
-  **Форма вызова [`kclose`](../../docs/core_catalog/bindings/seq.lm2#L3550):**
+  **Форма вызова [`kclose`](../../docs/core_catalog/bindings/seq.lm2#L4242):**
 
   ```lm2
   seq\klib\kclose(input_handle)
@@ -953,13 +953,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_7ed11dd71058eaf8).
 
-- [`seq\ketopt`](../../docs/core_catalog/bindings/seq.lm2#L3269)
+- [`seq\ketopt`](../../docs/core_catalog/bindings/seq.lm2#L3938)
 
   Анализ параметров и argument командной строки
 
   **Результат:** ASCII для короткого опциона; ko_longopt_t::val для длинного варианта; -1, если argv[] полностью обработан; '?' для неизвестной опции или неоднозначной длинной опции; ':', если argument опции отсутствует
 
-  **Форма вызова [`ketopt`](../../docs/core_catalog/bindings/seq.lm2#L3269):**
+  **Форма вызова [`ketopt`](../../docs/core_catalog/bindings/seq.lm2#L3938):**
 
   ```lm2
   seq\klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_longopts)
@@ -971,9 +971,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_267113ae0eade2bf).
 
-- [`seq\ketopt_permute`](../../docs/core_catalog/bindings/seq.lm2#L2446)
+- [`seq\ketopt_permute`](../../docs/core_catalog/bindings/seq.lm2#L3095)
 
-  **Форма вызова [`ketopt_permute`](../../docs/core_catalog/bindings/seq.lm2#L2446):**
+  **Форма вызова [`ketopt_permute`](../../docs/core_catalog/bindings/seq.lm2#L3095):**
 
   ```lm2
   seq\klib\ketopt_permute(input_argv input_j input_n)
@@ -985,9 +985,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_164756a04184d721).
 
-- [`seq\kf_betai`](../../docs/core_catalog/bindings/seq.lm2#L2308)
+- [`seq\kf_betai`](../../docs/core_catalog/bindings/seq.lm2#L2709)
 
-  **Форма вызова [`kf_betai`](../../docs/core_catalog/bindings/seq.lm2#L2308):**
+  **Форма вызова [`kf_betai`](../../docs/core_catalog/bindings/seq.lm2#L2709):**
 
   ```lm2
   seq\klib\kf_betai(input_a input_b input_x)
@@ -999,7 +999,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_066063310a7efb8e).
 
-- [`seq\kf_erfc`](../../docs/core_catalog/bindings/seq.lm2#L2336)
+- [`seq\kf_erfc`](../../docs/core_catalog/bindings/seq.lm2#L2737)
 
   дополнительная function ошибок {2}{\sqrt{\pi}} \int_x^{\infty} e^{-t^2} dt AS66, 2-й алгоритм, http://lib.stat.cmu.edu/apstat/66
 
@@ -1011,7 +1011,7 @@
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 1.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`kf_erfc`](../../docs/core_catalog/bindings/seq.lm2#L2336):**
+  **Форма вызова [`kf_erfc`](../../docs/core_catalog/bindings/seq.lm2#L2737):**
 
   ```lm2
   seq\klib\kf_erfc(input_x)
@@ -1023,9 +1023,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_1d8797c65cb29796).
 
-- [`seq\kf_gammaq`](../../docs/core_catalog/bindings/seq.lm2#L2325)
+- [`seq\kf_gammaq`](../../docs/core_catalog/bindings/seq.lm2#L2726)
 
-  **Форма вызова [`kf_gammaq`](../../docs/core_catalog/bindings/seq.lm2#L2325):**
+  **Форма вызова [`kf_gammaq`](../../docs/core_catalog/bindings/seq.lm2#L2726):**
 
   ```lm2
   seq\klib\kf_gammaq(input_s input_z)
@@ -1037,11 +1037,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_1292d6a1fe0b9bfc).
 
-- [`seq\kf_lgamma`](../../docs/core_catalog/bindings/seq.lm2#L2346)
+- [`seq\kf_lgamma`](../../docs/core_catalog/bindings/seq.lm2#L2747)
 
   ****************** Специальные function * *******************
 
-  **Форма вызова [`kf_lgamma`](../../docs/core_catalog/bindings/seq.lm2#L2346):**
+  **Форма вызова [`kf_lgamma`](../../docs/core_catalog/bindings/seq.lm2#L2747):**
 
   ```lm2
   seq\klib\kf_lgamma(input_z)
@@ -1053,9 +1053,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_f822c21eb8a00132).
 
-- [`seq\kfree`](../../docs/core_catalog/bindings/seq.lm2#L3585)
+- [`seq\kfree`](../../docs/core_catalog/bindings/seq.lm2#L4277)
 
-  **Форма вызова [`kfree`](../../docs/core_catalog/bindings/seq.lm2#L3585):**
+  **Форма вызова [`kfree`](../../docs/core_catalog/bindings/seq.lm2#L4277):**
 
   ```lm2
   seq\klib\kfree(input_km input_ptr)
@@ -1067,9 +1067,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_4c0805b572634c48).
 
-- [`seq\km_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3593)
+- [`seq\km_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4285)
 
-  **Форма вызова [`km_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3593):**
+  **Форма вызова [`km_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4285):**
 
   ```lm2
   seq\klib\km_destroy(input_km)
@@ -1081,9 +1081,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_6c112a6e25587cc7).
 
-- [`seq\km_init`](../../docs/core_catalog/bindings/seq.lm2#L3525)
+- [`seq\km_init`](../../docs/core_catalog/bindings/seq.lm2#L4217)
 
-  **Форма вызова [`km_init`](../../docs/core_catalog/bindings/seq.lm2#L3525):**
+  **Форма вызова [`km_init`](../../docs/core_catalog/bindings/seq.lm2#L4217):**
 
   ```lm2
   seq\klib\km_init()
@@ -1095,9 +1095,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_a7848bf20e3dea50).
 
-- [`seq\km_init2`](../../docs/core_catalog/bindings/seq.lm2#L3116)
+- [`seq\km_init2`](../../docs/core_catalog/bindings/seq.lm2#L3660)
 
-  **Форма вызова [`km_init2`](../../docs/core_catalog/bindings/seq.lm2#L3116):**
+  **Форма вызова [`km_init2`](../../docs/core_catalog/bindings/seq.lm2#L3660):**
 
   ```lm2
   seq\klib\km_init2(input_km_par input_min_core_size)
@@ -1109,9 +1109,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_dbf9d7c0252d5a23).
 
-- [`seq\km_stat`](../../docs/core_catalog/bindings/seq.lm2#L2840)
+- [`seq\km_stat`](../../docs/core_catalog/bindings/seq.lm2#L3292)
 
-  **Форма вызова [`km_stat`](../../docs/core_catalog/bindings/seq.lm2#L2840):**
+  **Форма вызова [`km_stat`](../../docs/core_catalog/bindings/seq.lm2#L3292):**
 
   ```lm2
   seq\klib\km_stat(input__km input_s)
@@ -1123,9 +1123,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_5690b54fd4babcc9).
 
-- [`seq\km_stat_print`](../../docs/core_catalog/bindings/seq.lm2#L2275)
+- [`seq\km_stat_print`](../../docs/core_catalog/bindings/seq.lm2#L2695)
 
-  **Форма вызова [`km_stat_print`](../../docs/core_catalog/bindings/seq.lm2#L2275):**
+  **Форма вызова [`km_stat_print`](../../docs/core_catalog/bindings/seq.lm2#L2695):**
 
   ```lm2
   seq\klib\km_stat_print(input_km)
@@ -1137,9 +1137,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_6dd29116e31cbe03).
 
-- [`seq\kmalloc`](../../docs/core_catalog/bindings/seq.lm2#L3127)
+- [`seq\kmalloc`](../../docs/core_catalog/bindings/seq.lm2#L3671)
 
-  **Форма вызова [`kmalloc`](../../docs/core_catalog/bindings/seq.lm2#L3127):**
+  **Форма вызова [`kmalloc`](../../docs/core_catalog/bindings/seq.lm2#L3671):**
 
   ```lm2
   seq\klib\kmalloc(input_km input_size)
@@ -1151,11 +1151,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_d8a4ee7ef195d3fc).
 
-- [`seq\kmin_brent`](../../docs/core_catalog/bindings/seq.lm2#L2411)
+- [`seq\kmin_brent`](../../docs/core_catalog/bindings/seq.lm2#L3483)
 
   Эту function я скопировал где-то несколько лет назад с некоторыми своими модификациями, но забыл исходник.
 
-  **Форма вызова [`kmin_brent`](../../docs/core_catalog/bindings/seq.lm2#L2411):**
+  **Форма вызова [`kmin_brent`](../../docs/core_catalog/bindings/seq.lm2#L3483):**
 
   ```lm2
   seq\klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
@@ -1167,9 +1167,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_457bab0de5be9faa).
 
-- [`seq\kmin_hj`](../../docs/core_catalog/bindings/seq.lm2#L2433)
+- [`seq\kmin_hj`](../../docs/core_catalog/bindings/seq.lm2#L3505)
 
-  **Форма вызова [`kmin_hj`](../../docs/core_catalog/bindings/seq.lm2#L2433):**
+  **Форма вызова [`kmin_hj`](../../docs/core_catalog/bindings/seq.lm2#L3505):**
 
   ```lm2
   seq\klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_max_calls)
@@ -1181,9 +1181,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_733be385083c2ea9).
 
-- [`seq\kn_format`](../../docs/core_catalog/bindings/seq.lm2#L2741)
+- [`seq\kn_format`](../../docs/core_catalog/bindings/seq.lm2#L3891)
 
-  **Форма вызова [`kn_format`](../../docs/core_catalog/bindings/seq.lm2#L2741):**
+  **Форма вызова [`kn_format`](../../docs/core_catalog/bindings/seq.lm2#L3891):**
 
   ```lm2
   seq\klib\kn_format(input_node input_root input_s)
@@ -1195,9 +1195,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_60b0e8fef4bd3302).
 
-- [`seq\kn_parse`](../../docs/core_catalog/bindings/seq.lm2#L2568)
+- [`seq\kn_parse`](../../docs/core_catalog/bindings/seq.lm2#L3193)
 
-  **Форма вызова [`kn_parse`](../../docs/core_catalog/bindings/seq.lm2#L2568):**
+  **Форма вызова [`kn_parse`](../../docs/core_catalog/bindings/seq.lm2#L3193):**
 
   ```lm2
   seq\klib\kn_parse(input_nhx input__n input__error)
@@ -1209,9 +1209,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_69f6d1e03ed29dc4).
 
-- [`seq\knet_close`](../../docs/core_catalog/bindings/seq.lm2#L3730)
+- [`seq\knet_close`](../../docs/core_catalog/bindings/seq.lm2#L4492)
 
-  **Форма вызова [`knet_close`](../../docs/core_catalog/bindings/seq.lm2#L3730):**
+  **Форма вызова [`knet_close`](../../docs/core_catalog/bindings/seq.lm2#L4492):**
 
   ```lm2
   seq\klib\knet_close(input_fp)
@@ -1223,11 +1223,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_ebfedf6fb5774ca8).
 
-- [`seq\knet_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2919)
+- [`seq\knet_dopen`](../../docs/core_catalog/bindings/seq.lm2#L3319)
 
   Это работает только с локальными файлами.
 
-  **Форма вызова [`knet_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2919):**
+  **Форма вызова [`knet_dopen`](../../docs/core_catalog/bindings/seq.lm2#L3319):**
 
   ```lm2
   seq\klib\knet_dopen(input_fd input_mode)
@@ -1239,11 +1239,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_70284ead63756455).
 
-- [`seq\knet_open`](../../docs/core_catalog/bindings/seq.lm2#L2143)
+- [`seq\knet_open`](../../docs/core_catalog/bindings/seq.lm2#L2553)
 
   ***************** Общие процедуры * *******************
 
-  **Форма вызова [`knet_open`](../../docs/core_catalog/bindings/seq.lm2#L2143):**
+  **Форма вызова [`knet_open`](../../docs/core_catalog/bindings/seq.lm2#L2553):**
 
   ```lm2
   seq\klib\knet_open(input_fn input_mode)
@@ -1255,11 +1255,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_9f83cf5ffdc79db7).
 
-- [`seq\knet_read`](../../docs/core_catalog/bindings/seq.lm2#L3373)
+- [`seq\knet_read`](../../docs/core_catalog/bindings/seq.lm2#L4042)
 
   Если ->is_ready==0, эта процедура обновляет ->fd; в противном случае он просто читает из ->fd.
 
-  **Форма вызова [`knet_read`](../../docs/core_catalog/bindings/seq.lm2#L3373):**
+  **Форма вызова [`knet_read`](../../docs/core_catalog/bindings/seq.lm2#L4042):**
 
   ```lm2
   seq\klib\knet_read(input_fp input_buf input_len)
@@ -1271,11 +1271,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_1b4b6a2b89a8d2b4).
 
-- [`seq\knet_seek`](../../docs/core_catalog/bindings/seq.lm2#L3358)
+- [`seq\knet_seek`](../../docs/core_catalog/bindings/seq.lm2#L4027)
 
   Эта процедура устанавливает только ->offset и ->is_ready=0. . Она не взаимодействует с сервером FTP.
 
-  **Форма вызова [`knet_seek`](../../docs/core_catalog/bindings/seq.lm2#L3358):**
+  **Форма вызова [`knet_seek`](../../docs/core_catalog/bindings/seq.lm2#L4027):**
 
   ```lm2
   seq\klib\knet_seek(input_fp input_off input_whence)
@@ -1303,9 +1303,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_55800a160677fdd8).
 
-- [`seq\kopen`](../../docs/core_catalog/bindings/seq.lm2#L2554)
+- [`seq\kopen`](../../docs/core_catalog/bindings/seq.lm2#L3179)
 
-  **Форма вызова [`kopen`](../../docs/core_catalog/bindings/seq.lm2#L2554):**
+  **Форма вызова [`kopen`](../../docs/core_catalog/bindings/seq.lm2#L3179):**
 
   ```lm2
   seq\klib\kopen(input_filename input_fd)
@@ -1317,9 +1317,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_8b130bd833d3b248).
 
-- [`seq\kr_jump_r`](../../docs/core_catalog/bindings/seq.lm2#L3757)
+- [`seq\kr_jump_r`](../../docs/core_catalog/bindings/seq.lm2#L4519)
 
-  **Форма вызова [`kr_jump_r`](../../docs/core_catalog/bindings/seq.lm2#L3757):**
+  **Форма вызова [`kr_jump_r`](../../docs/core_catalog/bindings/seq.lm2#L4519):**
 
   ```lm2
   seq\klib\kr_jump_r(input_r)
@@ -1331,9 +1331,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_5227200831c24753).
 
-- [`seq\kr_splitmix64`](../../docs/core_catalog/bindings/seq.lm2#L2285)
+- [`seq\kr_splitmix64`](../../docs/core_catalog/bindings/seq.lm2#L4596)
 
-  **Форма вызова [`kr_splitmix64`](../../docs/core_catalog/bindings/seq.lm2#L2285):**
+  **Форма вызова [`kr_splitmix64`](../../docs/core_catalog/bindings/seq.lm2#L4596):**
 
   ```lm2
   seq\klib\kr_splitmix64(input_x)
@@ -1345,9 +1345,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_15e106d5859a0bf6).
 
-- [`seq\krealloc`](../../docs/core_catalog/bindings/seq.lm2#L3104)
+- [`seq\krealloc`](../../docs/core_catalog/bindings/seq.lm2#L3648)
 
-  **Форма вызова [`krealloc`](../../docs/core_catalog/bindings/seq.lm2#L3104):**
+  **Форма вызова [`krealloc`](../../docs/core_catalog/bindings/seq.lm2#L3648):**
 
   ```lm2
   seq\klib\krealloc(input_km input_ptr input_size)
@@ -1359,9 +1359,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_f79ee37bb30d4da2).
 
-- [`seq\krelocate`](../../docs/core_catalog/bindings/seq.lm2#L3091)
+- [`seq\krelocate`](../../docs/core_catalog/bindings/seq.lm2#L3635)
 
-  **Форма вызова [`krelocate`](../../docs/core_catalog/bindings/seq.lm2#L3091):**
+  **Форма вызова [`krelocate`](../../docs/core_catalog/bindings/seq.lm2#L3635):**
 
   ```lm2
   seq\klib\krelocate(input_km input_ap input_n_bytes)
@@ -1373,9 +1373,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_70387ab551504eea).
 
-- [`seq\ksa_bwt`](../../docs/core_catalog/bindings/seq.lm2#L2868)
+- [`seq\ksa_bwt`](../../docs/core_catalog/bindings/seq.lm2#L4176)
 
-  **Форма вызова [`ksa_bwt`](../../docs/core_catalog/bindings/seq.lm2#L2868):**
+  **Форма вызова [`ksa_bwt`](../../docs/core_catalog/bindings/seq.lm2#L4176):**
 
   ```lm2
   seq\klib\ksa_bwt(input_text input_n input_k)
@@ -1387,9 +1387,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_1ef1fe81deae22a0).
 
-- [`seq\ksa_bwt64`](../../docs/core_catalog/bindings/seq.lm2#L2854)
+- [`seq\ksa_bwt64`](../../docs/core_catalog/bindings/seq.lm2#L4162)
 
-  **Форма вызова [`ksa_bwt64`](../../docs/core_catalog/bindings/seq.lm2#L2854):**
+  **Форма вызова [`ksa_bwt64`](../../docs/core_catalog/bindings/seq.lm2#L4162):**
 
   ```lm2
   seq\klib\ksa_bwt64(input_text input_n input_k)
@@ -1401,9 +1401,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_6a62bb59ad999d66).
 
-- [`seq\ksa_sa`](../../docs/core_catalog/bindings/seq.lm2#L2797)
+- [`seq\ksa_sa`](../../docs/core_catalog/bindings/seq.lm2#L3249)
 
-  **Форма вызова [`ksa_sa`](../../docs/core_catalog/bindings/seq.lm2#L2797):**
+  **Форма вызова [`ksa_sa`](../../docs/core_catalog/bindings/seq.lm2#L3249):**
 
   ```lm2
   seq\klib\ksa_sa(input_text input_suffix_array input_n input_k)
@@ -1415,9 +1415,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_ccdc0bc387d82b22).
 
-- [`seq\ksa_sa64`](../../docs/core_catalog/bindings/seq.lm2#L2781)
+- [`seq\ksa_sa64`](../../docs/core_catalog/bindings/seq.lm2#L3233)
 
-  **Форма вызова [`ksa_sa64`](../../docs/core_catalog/bindings/seq.lm2#L2781):**
+  **Форма вызова [`ksa_sa64`](../../docs/core_catalog/bindings/seq.lm2#L3233):**
 
   ```lm2
   seq\klib\ksa_sa64(input_text input_suffix_array input_n input_k)
@@ -1429,9 +1429,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_0a4b483227fbe3ae).
 
-- [`seq\kt_for`](../../docs/core_catalog/bindings/seq.lm2#L2976)
+- [`seq\kt_for`](../../docs/core_catalog/bindings/seq.lm2#L3361)
 
-  **Форма вызова [`kt_for`](../../docs/core_catalog/bindings/seq.lm2#L2976):**
+  **Форма вызова [`kt_for`](../../docs/core_catalog/bindings/seq.lm2#L3361):**
 
   ```lm2
   seq\klib\kt_for(input_n_threads input_func input_data input_n)
@@ -1443,9 +1443,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_82b9d4ab2138a4b3).
 
-- [`seq\kt_pipeline`](../../docs/core_catalog/bindings/seq.lm2#L2961)
+- [`seq\kt_pipeline`](../../docs/core_catalog/bindings/seq.lm2#L3376)
 
-  **Форма вызова [`kt_pipeline`](../../docs/core_catalog/bindings/seq.lm2#L2961):**
+  **Форма вызова [`kt_pipeline`](../../docs/core_catalog/bindings/seq.lm2#L3376):**
 
   ```lm2
   seq\klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
@@ -1479,6 +1479,6 @@ C99Help_base_klib\Examples\usage\run()
 
 Проверка ожидает нативный результат: `1.0 ± 0.000000000001`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_klib.help.lm2#L41) · [Проверка LMX](../../docs/core_catalog/bindings/base_klib.help.lm2#L53)
+[Пример LMX](../../docs/core_catalog/bindings/base_klib.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/base_klib.help.lm2#L54)
 
 Статус исполнения проверок: `NOT_RUN`.

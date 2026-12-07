@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/code.lm2#L2325) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/code.lm2#L2635) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -61,13 +61,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_878c41950e712463).
 
-- [`code\test\SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L2981)
+- [`code\test\SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L3535)
 
   Преобразовать текущие сводные результаты проверок в результат теста.
 
   **Результат:** TEST_RESULT_PASSED, TEST_RESULT_FAILED или TEST_RESULT_NO_ASSERT.
 
-  **Форма вызова [`SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L2981):**
+  **Форма вызова [`SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L3535):**
 
   ```lm2
   code\test\sdl\SDLTest_AssertSummaryToTestResult()
@@ -79,11 +79,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_032d2e792e125afa).
 
-- [`code\test\SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3019)
+- [`code\test\SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3573)
 
   Сводка журналов всех утверждений (всего, успешно, неудачно) с момента последнего сброса как INFO или ERROR.
 
-  **Форма вызова [`SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3019):**
+  **Форма вызова [`SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3573):**
 
   ```lm2
   code\test\sdl\SDLTest_LogAssertSummary()
@@ -95,11 +95,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5fd6a6eee46c1162).
 
-- [`code\test\SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3031)
+- [`code\test\SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3585)
 
   Сбрасывает счетчики сводки утверждений в ноль.
 
-  **Форма вызова [`SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3031):**
+  **Форма вызова [`SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3585):**
 
   ```lm2
   code\test\sdl\SDLTest_ResetAssertSummary()
@@ -127,11 +127,11 @@ Runner связывает подготовку, отдельные провер�
 | `c`, `s`, `text`, `len` | Символ или текст для вывода; `len` ограничивает число читаемых байт. |
 | `fmt`, `varargs` | Строка формата и подставляемые значения. |
 
-- [`code\test\SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3007)
+- [`code\test\SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3561)
 
   Очистка texture, используемых function рисования шрифтов.
 
-  **Форма вызова [`SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3007):**
+  **Форма вызова [`SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3561):**
 
   ```lm2
   code\test\sdl\SDLTest_CleanupTextDrawing()
@@ -143,11 +143,11 @@ Runner связывает подготовку, отдельные провер�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b2e7cf43a401cc8f).
 
-- [`code\test\SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L2805)
+- [`code\test\SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L3357)
 
   Отрисовывает различную информацию об окне (положение, размер и т. д.) в средство визуализации.
 
-  **Форма вызова [`SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L2805):**
+  **Форма вызова [`SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L3357):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonDrawWindowInfo(input_renderer input_window input_usedHeight)
@@ -159,13 +159,13 @@ Runner связывает подготовку, отдельные провер�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dff39573fe2b6e2e).
 
-- [`code\test\SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L2773)
+- [`code\test\SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L3325)
 
   Нарисуйте string текущим установленным шрифтом.
 
   **Результат:** true в случае успеха, false в случае неудачи.
 
-  **Форма вызова [`SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L2773):**
+  **Форма вызова [`SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L3325):**
 
   ```lm2
   code\test\sdl\SDLTest_DrawCharacter(input_renderer input_x input_y input_c)
@@ -177,13 +177,13 @@ Runner связывает подготовку, отдельные провер�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_55df08411ca6dffc).
 
-- [`code\test\SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L2791)
+- [`code\test\SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L3343)
 
   Нарисуйте string UTF-8  с использованием текущего установленного шрифта.
 
   **Результат:** true в случае успеха, false в случае неудачи.
 
-  **Форма вызова [`SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L2791):**
+  **Форма вызова [`SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L3343):**
 
   ```lm2
   code\test\sdl\SDLTest_DrawString(input_renderer input_x input_y input_s)
@@ -205,11 +205,11 @@ Runner связывает подготовку, отдельные провер�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_534eff25bb3d12b2).
 
-- [`code\test\SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L2743)
+- [`code\test\SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L3295)
 
   Добавить текст в окно вывода многострочного текста
 
-  **Форма вызова [`SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L2743):**
+  **Форма вызова [`SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L3295):**
 
   ```lm2
   code\test\sdl\SDLTest_TextWindowAddTextWithLength(input_textwin input_text input_len)
@@ -221,11 +221,11 @@ Runner связывает подготовку, отдельные провер�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_27141d3aae5d8b44).
 
-- [`code\test\SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3134)
+- [`code\test\SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3688)
 
   Очистить текст в окне вывода многострочного текста
 
-  **Форма вызова [`SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3134):**
+  **Форма вызова [`SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3688):**
 
   ```lm2
   code\test\sdl\SDLTest_TextWindowClear(input_textwin)
@@ -237,13 +237,13 @@ Runner связывает подготовку, отдельные провер�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5714a2aea1dc11d9).
 
-- [`code\test\SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2376)
+- [`code\test\SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2926)
 
   Создать окно вывода многострочного текста
 
   **Результат:** новое окно или NULL в случае сбоя.
 
-  **Форма вызова [`SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2376):**
+  **Форма вызова [`SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2926):**
 
   ```lm2
   code\test\sdl\SDLTest_TextWindowCreate(input_x input_y input_w input_h)
@@ -255,11 +255,11 @@ Runner связывает подготовку, отдельные провер�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8e3e961b3cd4aa7d).
 
-- [`code\test\SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3140)
+- [`code\test\SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3694)
 
   Освободите память, связанную с окном вывода многострочного текста.
 
-  **Форма вызова [`SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3140):**
+  **Форма вызова [`SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3694):**
 
   ```lm2
   code\test\sdl\SDLTest_TextWindowDestroy(input_textwin)
@@ -271,11 +271,11 @@ Runner связывает подготовку, отдельные провер�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ad38e5d8dd34961).
 
-- [`code\test\SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L2755)
+- [`code\test\SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L3307)
 
   Отображение окна вывода многострочного текста
 
-  **Форма вызова [`SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L2755):**
+  **Форма вызова [`SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L3307):**
 
   ```lm2
   code\test\sdl\SDLTest_TextWindowDisplay(input_textwin input_renderer)
@@ -300,13 +300,13 @@ Runner задаёт начало, выполнение и завершение �
 | `crcContext`, `mdContext`, `inBuf`, `inLen`, `crc32` | Состояние `crc32` или MD5, очередная порция из `inLen` байт и выход `crc32`. `Md5Final` записывает итог в поле digest контекста. |
 | `fmt`, `varargs`, `priority`, `prefix`, `buffer`, `size`, `length` | Формат и значения для журнала, важность сообщения, префикс и исходный буфер. `LogEscapedString` читает `size` байт; `GenerateRunSeed` получает требуемую длину `length`. |
 
-- [`code\test\SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L2636)
+- [`code\test\SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L3172)
 
   Обработайте один общий argument.
 
   **Результат:** количество обработанных argument (например, 1 для --fullscreen, 2 для --video [videodriver] или -1 в случае ошибки.
 
-  **Форма вызова [`SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L2636):**
+  **Форма вызова [`SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L3172):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonArg(input_state input_index)
@@ -318,13 +318,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0eb5d86c8958a162).
 
-- [`code\test\SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L2860)
+- [`code\test\SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L3414)
 
   Анализ parameter командной строки и создание общего состояния.
 
   **Результат:** недавно выделенный object общего состояния.
 
-  **Форма вызова [`SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L2860):**
+  **Форма вызова [`SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L3414):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonCreateState(input_argv input_flags)
@@ -336,13 +336,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6a2388622c76a21d).
 
-- [`code\test\SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L2652)
+- [`code\test\SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L3188)
 
   Простая обработка argument, когда тестовому приложению не нужны специальные argument.
 
   **Результат:** false, если приложение должно закрыться, в противном случае — true.
 
-  **Форма вызова [`SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L2652):**
+  **Форма вызова [`SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L3188):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonDefaultArgs(input_state input_argc input_argv)
@@ -354,11 +354,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4d7806a67602cdc3).
 
-- [`code\test\SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3058)
+- [`code\test\SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3612)
 
   Освободите общий object состояния.
 
-  **Форма вызова [`SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3058):**
+  **Форма вызова [`SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3612):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonDestroyState(input_state)
@@ -370,11 +370,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2eb3a577b3c01e02).
 
-- [`code\test\SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L2666)
+- [`code\test\SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L3202)
 
   Общий event handler для тестовых окон, если вы используете стандартный SDL_main.
 
-  **Форма вызова [`SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L2666):**
+  **Форма вызова [`SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L3202):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonEvent(input_state input_event input_done)
@@ -386,13 +386,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d9efc560d4197637).
 
-- [`code\test\SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L2607)
+- [`code\test\SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L3216)
 
   Общий event handler для тестовых окон, если вы используете SDL_AppEvent.
 
   **Результат:** Значение, подходящее для возврата из SDL_AppEvent().
 
-  **Форма вызова [`SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L2607):**
+  **Форма вызова [`SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L3216):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonEventMainCallbacks(input_state input_event)
@@ -404,13 +404,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4aacf60c815bd8c6).
 
-- [`code\test\SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3049)
+- [`code\test\SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3603)
 
   Открыть тестовое окно.
 
   **Результат:** true, если инициализация прошла успешно, в противном случае — false
 
-  **Форма вызова [`SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3049):**
+  **Форма вызова [`SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3603):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonInit(input_state)
@@ -422,11 +422,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dc8631eacfd90776).
 
-- [`code\test\SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L2622)
+- [`code\test\SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L3158)
 
   Регистрирует информацию об использовании командной строки.
 
-  **Форма вызова [`SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L2622):**
+  **Форма вызова [`SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L3158):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonLogUsage(input_state input_argv0 input_options)
@@ -438,11 +438,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d44d51384f1df75d).
 
-- [`code\test\SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3064)
+- [`code\test\SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3618)
 
   Закройте тестовое окно.
 
-  **Форма вызова [`SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3064):**
+  **Форма вызова [`SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3618):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonQuit(input_state)
@@ -454,13 +454,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1bf716d27bc91e1e).
 
-- [`code\test\SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L2578)
+- [`code\test\SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L3128)
 
   Сравнивает блоки memory 2 на равенство.
 
   **Результат:** 0, если левый и правый блоки memory равны, ненулевой, если они не равны.
 
-  **Форма вызова [`SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L2578):**
+  **Форма вызова [`SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L3128):**
 
   ```lm2
   code\test\sdl\SDLTest_CompareMemory(input_actual input_size_actual input_reference input_size_reference)
@@ -472,13 +472,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9df95b6f10054b30).
 
-- [`code\test\SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L2823)
+- [`code\test\SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L3375)
 
   Сравнивает поверхность и данные эталонного изображения на предмет равенства.
 
   **Результат:** 0, если сравнение удалось, >0 (=количество пикселей, для которых сравнение не удалось), если сравнение не удалось, -1, если какая-либо из поверхностей была NULL, -2 , если размеры поверхностей различаются.
 
-  **Форма вызова [`SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L2823):**
+  **Форма вызова [`SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L3375):**
 
   ```lm2
   code\test\sdl\SDLTest_CompareSurfaces(input_surface input_referenceSurface input_allowable_error)
@@ -490,9 +490,9 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_29618459b4e77723).
 
-- [`code\test\SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L2830)
+- [`code\test\SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L3384)
 
-  **Форма вызова [`SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L2830):**
+  **Форма вызова [`SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L3384):**
 
   ```lm2
   code\test\sdl\SDLTest_CompareSurfacesIgnoreTransparentPixels(input_surface input_referenceSurface input_allowable_error)
@@ -504,13 +504,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5334caecdb104eb2).
 
-- [`code\test\SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L2704)
+- [`code\test\SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L3256)
 
   вычислить crc32 из блока данных
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L2704):**
+  **Форма вызова [`SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L3256):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32Calc(input_crcContext input_inBuf input_inLen input_crc32)
@@ -522,11 +522,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f67edca75a42f74a).
 
-- [`code\test\SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L2713)
+- [`code\test\SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L3265)
 
   Включить блок memory в crc
 
-  **Форма вызова [`SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L2713):**
+  **Форма вызова [`SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L3265):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32CalcBuffer(input_crcContext input_inBuf input_inLen input_crc32)
@@ -538,11 +538,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dba0018fdad40a93).
 
-- [`code\test\SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L2679)
+- [`code\test\SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L3230)
 
   Завершить расчет CRC
 
-  **Форма вызова [`SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L2679):**
+  **Форма вызова [`SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L3230):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32CalcEnd(input_crcContext input_crc32)
@@ -554,11 +554,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f5bede672c19dfef).
 
-- [`code\test\SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L2686)
+- [`code\test\SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L3238)
 
   Та же процедура, разбитая на три этапа
 
-  **Форма вызова [`SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L2686):**
+  **Форма вызова [`SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L3238):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32CalcStart(input_crcContext input_crc32)
@@ -570,13 +570,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6ad3821105a8651e).
 
-- [`code\test\SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3076)
+- [`code\test\SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3630)
 
   очистить context CRC
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3076):**
+  **Форма вызова [`SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3630):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32Done(input_crcContext)
@@ -588,13 +588,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b7e4be03eb413e17).
 
-- [`code\test\SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3083)
+- [`code\test\SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3637)
 
   Инициализируйте context CRC.
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3083):**
+  **Форма вызова [`SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3637):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32Init(input_crcContext)
@@ -606,13 +606,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_94bbf4b3f87526f3).
 
-- [`code\test\SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L2593)
+- [`code\test\SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3143)
 
   Создайте новый исполнитель набора тестов, который будет выполнять заданные наборы тестов. Он зарегистрирует argument интерфейса жгута в общем состоянии SDL.
 
   **Результат:** результат тестового запуска: 0, если все тесты пройдены, 1, если какие-либо тесты не пройдены.
 
-  **Форма вызова [`SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L2593):**
+  **Форма вызова [`SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3143):**
 
   ```lm2
   code\test\sdl\SDLTest_CreateTestSuiteRunner(input_state input_testSuites)
@@ -624,11 +624,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_78dc7a18ef3c421a).
 
-- [`code\test\SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3124)
+- [`code\test\SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3678)
 
   Уничтожьте средство запуска набора тестов. Он отменит регистрацию argument командной строки в общем состоянии SDL.
 
-  **Форма вызова [`SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3124):**
+  **Форма вызова [`SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3678):**
 
   ```lm2
   code\test\sdl\SDLTest_DestroyTestSuiteRunner(input_runner)
@@ -640,7 +640,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_87eaf041a0d1cdba).
 
-- [`code\test\SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3115)
+- [`code\test\SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3669)
 
   Выполните набор тестов, используя настроенное начальное число запуска, ключ выполнения, фильтр и т. д.
 
@@ -648,7 +648,7 @@ Runner задаёт начало, выполнение и завершение �
 
   Результат тестового запуска; 0, если все тесты пройдены, 1, если какие-либо тесты не пройдены.
 
-  **Форма вызова [`SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3115):**
+  **Форма вызова [`SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3669):**
 
   ```lm2
   code\test\sdl\SDLTest_ExecuteTestSuiteRunner(input_runner)
@@ -660,13 +660,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_235cfe5d075ccde0).
 
-- [`code\test\SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L2846)
+- [`code\test\SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L3400)
 
   Генерирует исходную string случайного запуска для жгута. Сгенерированное начальное число будет содержать буквенно-цифровые символы (0-9A-Z).
 
   **Результат:** Исходная string с нулевым завершением, равная входному buffer в случае успеха, NULL в случае неудачи.
 
-  **Форма вызова [`SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L2846):**
+  **Форма вызова [`SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L3400):**
 
   ```lm2
   code\test\sdl\SDLTest_GenerateRunSeed(input_buffer input_length)
@@ -688,11 +688,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_87075ec1a955b8e4).
 
-- [`code\test\SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3013)
+- [`code\test\SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3567)
 
   Распечатайте журнал всех невыполненных ассигнований
 
-  **Форма вызова [`SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3013):**
+  **Форма вызова [`SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3567):**
 
   ```lm2
   code\test\sdl\SDLTest_LogAllocations()
@@ -714,11 +714,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3b0fb5171c651842).
 
-- [`code\test\SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L2560)
+- [`code\test\SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L3110)
 
   Печатает заданный префикс и buffer. Непечатаемые символы в необработанных данных заменяются печатными альтернативами.
 
-  **Форма вызова [`SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L2560):**
+  **Форма вызова [`SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L3110):**
 
   ```lm2
   code\test\sdl\SDLTest_LogEscapedString(input_prefix input_buffer input_size)
@@ -740,11 +740,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0125dc42f7663f47).
 
-- [`code\test\SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3095)
+- [`code\test\SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3649)
 
   полное вычисление дайджеста
 
-  **Форма вызова [`SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3095):**
+  **Форма вызова [`SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3649):**
 
   ```lm2
   code\test\sdl\SDLTest_Md5Final(input_mdContext)
@@ -756,11 +756,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bd210fd4eb079d50).
 
-- [`code\test\SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3102)
+- [`code\test\SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3656)
 
   инициализировать context
 
-  **Форма вызова [`SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3102):**
+  **Форма вызова [`SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3656):**
 
   ```lm2
   code\test\sdl\SDLTest_Md5Init(input_mdContext)
@@ -772,11 +772,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b7a46637a19e82b9).
 
-- [`code\test\SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L2729)
+- [`code\test\SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L3281)
 
   обновить дайджест из данных переменной длины
 
-  **Форма вызова [`SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L2729):**
+  **Форма вызова [`SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L3281):**
 
   ```lm2
   code\test\sdl\SDLTest_Md5Update(input_mdContext input_inBuf input_inLen)
@@ -788,11 +788,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4414471d7655621c).
 
-- [`code\test\SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L2358)
+- [`code\test\SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L3704)
 
   Распечатайте подробную информацию о событии.
 
-  **Форма вызова [`SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L2358):**
+  **Форма вызова [`SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L3704):**
 
   ```lm2
   code\test\sdl\SDLTest_PrintEvent(input_event)
@@ -804,11 +804,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7410e463c123a179).
 
-- [`code\test\SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3025)
+- [`code\test\SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3579)
 
   Заполните распределения случайными данными
 
-  **Форма вызова [`SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3025):**
+  **Форма вызова [`SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3579):**
 
   ```lm2
   code\test\sdl\SDLTest_RandFillAllocations()
@@ -820,11 +820,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce71b6d798558c19).
 
-- [`code\test\SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3037)
+- [`code\test\SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3591)
 
   Начните отслеживать распределение memory SDL
 
-  **Форма вызова [`SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3037):**
+  **Форма вызова [`SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3591):**
 
   ```lm2
   code\test\sdl\SDLTest_TrackAllocations()
@@ -846,11 +846,11 @@ Runner задаёт начало, выполнение и завершение �
 | `size`, `maxLength` | Точная или предельная длина создаваемой ASCII-строки. |
 | `min`, `max`, `boundary1`, `boundary2`, `validDomain` | Границы числового диапазона. `validDomain` выбирает граничные значения внутри интервала либо рядом с ним снаружи. |
 
-- [`code\test\SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2348)
+- [`code\test\SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2888)
 
   Инициализирует фаззер для теста
 
-  **Форма вызова [`SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2348):**
+  **Форма вызова [`SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2888):**
 
   ```lm2
   code\test\sdl\SDLTest_FuzzerInit(input_execKey)
@@ -862,13 +862,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7eb5d3177373864c).
 
-- [`code\test\SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L2988)
+- [`code\test\SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L3542)
 
   Получите количество вызовов фаззера с момента последнего ...FuzzerInit.
 
   **Результат:** количество вызовов.
 
-  **Форма вызова [`SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L2988):**
+  **Форма вызова [`SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L3542):**
 
   ```lm2
   code\test\sdl\SDLTest_GetFuzzerInvocationCount()
@@ -880,13 +880,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_19643ae878f58e1d).
 
-- [`code\test\SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L2999)
+- [`code\test\SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L3553)
 
   Генерирует случайную string с нулевым завершением. Минимальная длина string — символ 1, максимальная длина string — символы 255, и она может содержать символы ASCII от 32 до 126.
 
   **Результат:** вновь выделенная случайная string; или NULL, если длина недопустима или string невозможно выделить.
 
-  **Форма вызова [`SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L2999):**
+  **Форма вызова [`SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L3553):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomAsciiString()
@@ -898,13 +898,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b7d2a7726f9edcfb).
 
-- [`code\test\SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2401)
+- [`code\test\SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2951)
 
   Генерирует случайную string с нулевым завершением. Длина string определяется parameter size. string может содержать символы ASCII от 32 до 126.
 
   **Результат:** вновь выделенная случайная string; или NULL, если размер недействителен или string невозможно выделить.
 
-  **Форма вызова [`SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2401):**
+  **Форма вызова [`SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2951):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomAsciiStringOfSize(input_size)
@@ -916,13 +916,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_95221ea3ce7337ef).
 
-- [`code\test\SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2389)
+- [`code\test\SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2939)
 
   Генерирует случайную string с нулевым завершением. Максимальная длина string определяется parameter maxLength. string может содержать символы ASCII от 32 до 126.
 
   **Результат:** вновь выделенная случайная string; или NULL, если maxLength недействителен или string невозможно выделить.
 
-  **Форма вызова [`SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2389):**
+  **Форма вызова [`SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2939):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomAsciiStringWithMaximumLength(input_maxLength)
@@ -934,11 +934,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7c24a04c3f96b517).
 
-- [`code\test\SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L2950)
+- [`code\test\SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L3504)
 
   **Результат:** случайный double.
 
-  **Форма вызова [`SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L2950):**
+  **Форма вызова [`SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L3504):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomDouble()
@@ -950,11 +950,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d58ec776a8b0d227).
 
-- [`code\test\SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L2965)
+- [`code\test\SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L3519)
 
   **Результат:** случайный float.
 
-  **Форма вызова [`SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L2965):**
+  **Форма вызова [`SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L3519):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomFloat()
@@ -966,13 +966,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5ccc9bdd03e0af11).
 
-- [`code\test\SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2338)
+- [`code\test\SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2828)
 
   Возвращает integer в диапазоне [мин, максимум] (включительно). Минимальные и максимальные значения могут быть отрицательными. Если Max меньше min, значения меняются местами. Минимальное и максимальное значения — одно и то же, это значение будет возвращено.
 
   **Результат:** сгенерированное случайное integer в диапазоне
 
-  **Форма вызова [`SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2338):**
+  **Форма вызова [`SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2828):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomIntegerInRange(input_min input_max)
@@ -984,13 +984,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e01639aad3e018a8).
 
-- [`code\test\SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L2871)
+- [`code\test\SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L3425)
 
   Возвращает случайный Sint16
 
   **Результат:** сгенерированное integer со знаком
 
-  **Форма вызова [`SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L2871):**
+  **Форма вызова [`SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L3425):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint16()
@@ -1002,13 +1002,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_991ede5a172d6200).
 
-- [`code\test\SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2419)
+- [`code\test\SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2969)
 
   Возвращает случайное граничное значение для Sint16 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или SINT16_MIN с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2419):**
+  **Форма вызова [`SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2969):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1020,13 +1020,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c3f94c7abdc0e565).
 
-- [`code\test\SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L2881)
+- [`code\test\SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L3435)
 
   Возвращает случайное integer
 
   **Результат:** сгенерированное integer
 
-  **Форма вызова [`SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L2881):**
+  **Форма вызова [`SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L3435):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint32()
@@ -1038,13 +1038,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_82260a6eff307f9b).
 
-- [`code\test\SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2437)
+- [`code\test\SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2987)
 
   Возвращает случайное граничное значение для Sint32 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или SINT32_MIN с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2437):**
+  **Форма вызова [`SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2987):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1056,13 +1056,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_22c6750471a01a2a).
 
-- [`code\test\SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L2891)
+- [`code\test\SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L3445)
 
   Возвращает случайный Sint64.
 
   **Результат:** сгенерированное integer со знаком
 
-  **Форма вызова [`SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L2891):**
+  **Форма вызова [`SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L3445):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint64()
@@ -1074,13 +1074,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_03b36cf3170d0916).
 
-- [`code\test\SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2455)
+- [`code\test\SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3005)
 
   Возвращает случайное граничное значение для Sint64 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или SINT64_MIN с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2455):**
+  **Форма вызова [`SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3005):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1092,13 +1092,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7b63dffe26f94270).
 
-- [`code\test\SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L2901)
+- [`code\test\SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L3455)
 
   Возвращает случайный Sint8
 
   **Результат:** сгенерированное integer со знаком
 
-  **Форма вызова [`SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L2901):**
+  **Форма вызова [`SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L3455):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint8()
@@ -1110,13 +1110,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2c10a893abba7a8b).
 
-- [`code\test\SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2473)
+- [`code\test\SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3023)
 
   Возвращает случайное граничное значение для Sint8 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или SINT8_MIN с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2473):**
+  **Форма вызова [`SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3023):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1128,13 +1128,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff07f46909ec47c8).
 
-- [`code\test\SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L2911)
+- [`code\test\SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L3465)
 
   Возвращает случайный Uint16
 
   **Результат:** сгенерированное integer
 
-  **Форма вызова [`SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L2911):**
+  **Форма вызова [`SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L3465):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint16()
@@ -1146,13 +1146,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_af4c621b2151c65b).
 
-- [`code\test\SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2491)
+- [`code\test\SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3041)
 
   Возвращает случайное граничное значение для Uint16 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или 0 с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2491):**
+  **Форма вызова [`SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3041):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1164,13 +1164,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b10f5e269c7614f9).
 
-- [`code\test\SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L2921)
+- [`code\test\SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L3475)
 
   Возвращает случайное положительное integer
 
   **Результат:** сгенерированное integer
 
-  **Форма вызова [`SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L2921):**
+  **Форма вызова [`SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L3475):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint32()
@@ -1182,13 +1182,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_86b08295347e6758).
 
-- [`code\test\SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2509)
+- [`code\test\SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3059)
 
   Возвращает случайное граничное значение для Uint32 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или 0 с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2509):**
+  **Форма вызова [`SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3059):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1200,13 +1200,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f55a76a879b4d4f4).
 
-- [`code\test\SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L2931)
+- [`code\test\SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L3485)
 
   Возвращает случайный Uint64.
 
   **Результат:** сгенерированное integer
 
-  **Форма вызова [`SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L2931):**
+  **Форма вызова [`SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L3485):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint64()
@@ -1218,13 +1218,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1521680e07816c9d).
 
-- [`code\test\SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2527)
+- [`code\test\SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3077)
 
   Возвращает случайное граничное значение для Uint64 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или 0 с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2527):**
+  **Форма вызова [`SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3077):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1236,13 +1236,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f00ff95009c82561).
 
-- [`code\test\SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L2941)
+- [`code\test\SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L3495)
 
   Возвращает случайный Uint8
 
   **Результат:** сгенерированное integer
 
-  **Форма вызова [`SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L2941):**
+  **Форма вызова [`SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L3495):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint8()
@@ -1254,13 +1254,13 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_23a1e0bdd04f3111).
 
-- [`code\test\SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2545)
+- [`code\test\SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3095)
 
   Возвращает случайное граничное значение для Uint8 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или 0 с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2545):**
+  **Форма вызова [`SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3095):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1272,11 +1272,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_24ddb31b7e992bc5).
 
-- [`code\test\SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L2956)
+- [`code\test\SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L3510)
 
   **Результат:** случайный double в диапазоне [0.0 - 1.0]
 
-  **Форма вызова [`SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L2956):**
+  **Форма вызова [`SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L3510):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUnitDouble()
@@ -1288,11 +1288,11 @@ Runner задаёт начало, выполнение и завершение �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_34208470aff74081).
 
-- [`code\test\SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L2971)
+- [`code\test\SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L3525)
 
   **Результат:** случайный float в диапазоне [0.0 - 1.0]
 
-  **Форма вызова [`SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L2971):**
+  **Форма вызова [`SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L3525):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUnitFloat()

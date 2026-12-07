@@ -12,7 +12,7 @@ I/O connects a program to a stream or device. Open the source or destination, th
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/io.lm2#L3681) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/io.lm2#L4221) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Related groups
 
@@ -38,14 +38,14 @@ Reading returns data and the length actually received; handle end of input and e
 | `value` | Output for one number. U/S selects signedness, the number is the bit width, and BE/LE is input byte order. |
 | `queue`, `userdata` | Queue receives the asynchronous result together with userdata; keep the output buffer alive until completion. |
 
-- [`io\ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3868)
+- [`io\ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4548)
 
   Start an async read.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3868):**
+  **Call shape [`SDL_ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4548):**
 
   ```lm2
   io\sdl\ReadAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
@@ -57,14 +57,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_11cc620499327d45).
 
-- [`io\ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4125)
+- [`io\ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4965)
 
   Read from a data source.
 
   **Result:** the number of bytes read, or 0 on end of file or other failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4125):**
+  **Call shape [`SDL_ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4965):**
 
   ```lm2
   io\sdl\ReadIO(input_context input_ptr input_size)
@@ -76,14 +76,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dedba7e0bab4929f).
 
-- [`io\ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4139)
+- [`io\ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4802)
 
   Use this function to read 16 bits of big-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4139):**
+  **Call shape [`SDL_ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4802):**
 
   ```lm2
   io\sdl\ReadS16BE(input_src input_value)
@@ -95,14 +95,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fd037440135c9859).
 
-- [`io\ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4147)
+- [`io\ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4810)
 
   Use this function to read 16 bits of little-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4147):**
+  **Call shape [`SDL_ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4810):**
 
   ```lm2
   io\sdl\ReadS16LE(input_src input_value)
@@ -114,14 +114,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d68c60bf8f91db9c).
 
-- [`io\ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4161)
+- [`io\ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4824)
 
   Use this function to read 32 bits of big-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4161):**
+  **Call shape [`SDL_ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4824):**
 
   ```lm2
   io\sdl\ReadS32BE(input_src input_value)
@@ -133,14 +133,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c720c815ef896f8).
 
-- [`io\ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4169)
+- [`io\ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4832)
 
   Use this function to read 32 bits of little-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4169):**
+  **Call shape [`SDL_ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4832):**
 
   ```lm2
   io\sdl\ReadS32LE(input_src input_value)
@@ -152,14 +152,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_86b992e9f88aa2de).
 
-- [`io\ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4183)
+- [`io\ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4846)
 
   Use this function to read 64 bits of big-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4183):**
+  **Call shape [`SDL_ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4846):**
 
   ```lm2
   io\sdl\ReadS64BE(input_src input_value)
@@ -171,14 +171,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1f3ddc584bb9621).
 
-- [`io\ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4191)
+- [`io\ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4854)
 
   Use this function to read 64 bits of little-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4191):**
+  **Call shape [`SDL_ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4854):**
 
   ```lm2
   io\sdl\ReadS64LE(input_src input_value)
@@ -190,14 +190,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_649f94bfa68e4eac).
 
-- [`io\ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4205)
+- [`io\ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4868)
 
   Use this function to read a signed byte from an SDL_IOStream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4205):**
+  **Call shape [`SDL_ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4868):**
 
   ```lm2
   io\sdl\ReadS8(input_src input_value)
@@ -209,14 +209,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_88633d986700ea3c).
 
-- [`io\ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4219)
+- [`io\ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4882)
 
   Use this function to read 16 bits of big-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4219):**
+  **Call shape [`SDL_ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4882):**
 
   ```lm2
   io\sdl\ReadU16BE(input_src input_value)
@@ -228,14 +228,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94624282ec7bc239).
 
-- [`io\ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4227)
+- [`io\ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4890)
 
   Use this function to read 16 bits of little-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4227):**
+  **Call shape [`SDL_ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4890):**
 
   ```lm2
   io\sdl\ReadU16LE(input_src input_value)
@@ -247,14 +247,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4bbed713f68a7d61).
 
-- [`io\ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4241)
+- [`io\ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4904)
 
   Use this function to read 32 bits of big-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4241):**
+  **Call shape [`SDL_ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4904):**
 
   ```lm2
   io\sdl\ReadU32BE(input_src input_value)
@@ -266,14 +266,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8c0d467cfcd67a76).
 
-- [`io\ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4249)
+- [`io\ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4912)
 
   Use this function to read 32 bits of little-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4249):**
+  **Call shape [`SDL_ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4912):**
 
   ```lm2
   io\sdl\ReadU32LE(input_src input_value)
@@ -285,14 +285,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_37193cbd9f7fc12c).
 
-- [`io\ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4263)
+- [`io\ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4926)
 
   Use this function to read 64 bits of big-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4263):**
+  **Call shape [`SDL_ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4926):**
 
   ```lm2
   io\sdl\ReadU64BE(input_src input_value)
@@ -304,14 +304,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_43b21d739d06e989).
 
-- [`io\ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4271)
+- [`io\ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4934)
 
   Use this function to read 64 bits of little-endian data from an SDL_IOStream and return in native format.
 
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4271):**
+  **Call shape [`SDL_ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4934):**
 
   ```lm2
   io\sdl\ReadU64LE(input_src input_value)
@@ -323,14 +323,14 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2caa22f9a1394211).
 
-- [`io\ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4285)
+- [`io\ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4948)
 
   Use this function to read a byte from an SDL_IOStream.
 
   **Result:** true on success or false on failure or EOF; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4285):**
+  **Call shape [`SDL_ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4948):**
 
   ```lm2
   io\sdl\ReadU8(input_src input_value)
@@ -354,14 +354,14 @@ Writing sends prepared data and reports how much of the operation completed.
 | `value` | The number to write is passed by value; U/S, the width and BE/LE in the name select its binary representation. |
 | `queue`, `userdata` | Queue receives the result and userdata. Keep ptr alive until the asynchronous write completes. |
 
-- [`io\FlushIO`](../../docs/core_catalog/bindings/io.lm2#L4411)
+- [`io\FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5121)
 
   Flush any buffered data in the stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_FlushIO`](../../docs/core_catalog/bindings/io.lm2#L4411):**
+  **Call shape [`SDL_FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5121):**
 
   ```lm2
   io\sdl\FlushIO(input_context)
@@ -373,14 +373,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ab739bef53a8ca6).
 
-- [`io\WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3880)
+- [`io\WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4560)
 
   Start an async write.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3880):**
+  **Call shape [`SDL_WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4560):**
 
   ```lm2
   io\sdl\WriteAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
@@ -392,14 +392,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52b4af241f4bee64).
 
-- [`io\WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4090)
+- [`io\WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4754)
 
   Write to an SDL_IOStream data stream.
 
   **Result:** the number of bytes written, which will be less than `size` on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4090):**
+  **Call shape [`SDL_WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4754):**
 
   ```lm2
   io\sdl\WriteIO(input_context input_ptr input_size)
@@ -411,14 +411,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a7a2c024a8dd7a77).
 
-- [`io\WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L3894)
+- [`io\WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4574)
 
   Use this function to write 16 bits in native format to an SDL_IOStream as big-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L3894):**
+  **Call shape [`SDL_WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4574):**
 
   ```lm2
   io\sdl\WriteS16BE(input_dst input_value)
@@ -430,14 +430,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8518e7b86c48efd8).
 
-- [`io\WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L3902)
+- [`io\WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4582)
 
   Use this function to write 16 bits in native format to an SDL_IOStream as little-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L3902):**
+  **Call shape [`SDL_WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4582):**
 
   ```lm2
   io\sdl\WriteS16LE(input_dst input_value)
@@ -449,14 +449,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87fa3289010eeea2).
 
-- [`io\WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L3916)
+- [`io\WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4596)
 
   Use this function to write 32 bits in native format to an SDL_IOStream as big-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L3916):**
+  **Call shape [`SDL_WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4596):**
 
   ```lm2
   io\sdl\WriteS32BE(input_dst input_value)
@@ -468,14 +468,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_46c12011a1ad195d).
 
-- [`io\WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L3924)
+- [`io\WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4604)
 
   Use this function to write 32 bits in native format to an SDL_IOStream as little-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L3924):**
+  **Call shape [`SDL_WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4604):**
 
   ```lm2
   io\sdl\WriteS32LE(input_dst input_value)
@@ -487,14 +487,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b53546b00ac1af6).
 
-- [`io\WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L3938)
+- [`io\WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4618)
 
   Use this function to write 64 bits in native format to an SDL_IOStream as big-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L3938):**
+  **Call shape [`SDL_WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4618):**
 
   ```lm2
   io\sdl\WriteS64BE(input_dst input_value)
@@ -506,14 +506,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7afe0cb5cb3b31f8).
 
-- [`io\WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L3946)
+- [`io\WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4626)
 
   Use this function to write 64 bits in native format to an SDL_IOStream as little-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L3946):**
+  **Call shape [`SDL_WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4626):**
 
   ```lm2
   io\sdl\WriteS64LE(input_dst input_value)
@@ -525,14 +525,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_80c80556ccff45f8).
 
-- [`io\WriteS8`](../../docs/core_catalog/bindings/io.lm2#L3977)
+- [`io\WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4657)
 
   Use this function to write a signed byte to an SDL_IOStream.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteS8`](../../docs/core_catalog/bindings/io.lm2#L3977):**
+  **Call shape [`SDL_WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4657):**
 
   ```lm2
   io\sdl\WriteS8(input_dst input_value)
@@ -544,14 +544,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c919777218a34b19).
 
-- [`io\WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L3991)
+- [`io\WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4671)
 
   Use this function to write 16 bits in native format to an SDL_IOStream as big-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L3991):**
+  **Call shape [`SDL_WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4671):**
 
   ```lm2
   io\sdl\WriteU16BE(input_dst input_value)
@@ -563,14 +563,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_454dd80b3b660f6c).
 
-- [`io\WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L3999)
+- [`io\WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4679)
 
   Use this function to write 16 bits in native format to an SDL_IOStream as little-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L3999):**
+  **Call shape [`SDL_WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4679):**
 
   ```lm2
   io\sdl\WriteU16LE(input_dst input_value)
@@ -582,14 +582,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3099b9412f0c01f5).
 
-- [`io\WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4013)
+- [`io\WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4693)
 
   Use this function to write 32 bits in native format to an SDL_IOStream as big-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4013):**
+  **Call shape [`SDL_WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4693):**
 
   ```lm2
   io\sdl\WriteU32BE(input_dst input_value)
@@ -601,14 +601,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f65ea4d2c6d3d241).
 
-- [`io\WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4021)
+- [`io\WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4701)
 
   Use this function to write 32 bits in native format to an SDL_IOStream as little-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4021):**
+  **Call shape [`SDL_WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4701):**
 
   ```lm2
   io\sdl\WriteU32LE(input_dst input_value)
@@ -620,14 +620,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57eb469431f940ad).
 
-- [`io\WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4035)
+- [`io\WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4715)
 
   Use this function to write 64 bits in native format to an SDL_IOStream as big-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4035):**
+  **Call shape [`SDL_WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4715):**
 
   ```lm2
   io\sdl\WriteU64BE(input_dst input_value)
@@ -639,14 +639,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e6010b3f05944bf7).
 
-- [`io\WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4043)
+- [`io\WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4723)
 
   Use this function to write 64 bits in native format to an SDL_IOStream as little-endian data.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4043):**
+  **Call shape [`SDL_WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4723):**
 
   ```lm2
   io\sdl\WriteU64LE(input_dst input_value)
@@ -658,14 +658,14 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90d504700062861e).
 
-- [`io\WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4057)
+- [`io\WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4737)
 
   Use this function to write a byte to an SDL_IOStream.
 
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4057):**
+  **Call shape [`SDL_WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4737):**
 
   ```lm2
   io\sdl\WriteU8(input_dst input_value)
@@ -689,14 +689,14 @@ Opening selects a source or destination and creates state for subsequent operati
 | `offset`, `whence` | SeekIO moves by offset bytes relative to the start, current position or end selected by whence. |
 | `flush`, `queue` | CloseAsyncIO sends the close result to queue; flush requests flushing data to persistent storage before closing. |
 
-- [`io\CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3846)
+- [`io\CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4526)
 
   Close and free any allocated resources for an async I/O object.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3846):**
+  **Call shape [`SDL_CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4526):**
 
   ```lm2
   io\sdl\CloseAsyncIO(input_asyncio input_flush input_queue input_userdata)
@@ -708,14 +708,14 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad3e9ba91043c221).
 
-- [`io\CloseIO`](../../docs/core_catalog/bindings/io.lm2#L4404)
+- [`io\CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5114)
 
   Close and free an allocated SDL_IOStream structure.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CloseIO`](../../docs/core_catalog/bindings/io.lm2#L4404):**
+  **Call shape [`SDL_CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5114):**
 
   ```lm2
   io\sdl\CloseIO(input_context)
@@ -727,7 +727,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2891f35ac4ebef56).
 
-- [`io\GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4335)
+- [`io\GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L5045)
 
   Use this function to get the size of the data stream in an SDL_AsyncIO.
 
@@ -735,7 +735,7 @@ Opening selects a source or destination and creates state for subsequent operati
   negative error code on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4335):**
+  **Call shape [`SDL_GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L5045):**
 
   ```lm2
   io\sdl\GetAsyncIOSize(input_asyncio)
@@ -747,7 +747,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_36eb2ae2a864f6af).
 
-- [`io\GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L4386)
+- [`io\GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5096)
 
   Use this function to get the size of the data stream in an SDL_IOStream.
 
@@ -755,7 +755,7 @@ Opening selects a source or destination and creates state for subsequent operati
   negative error code on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L4386):**
+  **Call shape [`SDL_GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5096):**
 
   ```lm2
   io\sdl\GetIOSize(input_context)
@@ -767,14 +767,14 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f9582f3383d9db7d).
 
-- [`io\OpenIO`](../../docs/core_catalog/bindings/io.lm2#L3724)
+- [`io\OpenIO`](../../docs/core_catalog/bindings/io.lm2#L5011)
 
   Create a custom SDL_IOStream.
 
   **Result:** a pointer to the allocated memory on success or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_OpenIO`](../../docs/core_catalog/bindings/io.lm2#L3724):**
+  **Call shape [`SDL_OpenIO`](../../docs/core_catalog/bindings/io.lm2#L5011):**
 
   ```lm2
   io\sdl\OpenIO(input_iface input_userdata)
@@ -786,14 +786,14 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d90f2b80ca07355).
 
-- [`io\SeekIO`](../../docs/core_catalog/bindings/io.lm2#L3963)
+- [`io\SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4643)
 
   Seek within an SDL_IOStream data stream.
 
   **Result:** the final offset in the data stream after the seek or -1 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_SeekIO`](../../docs/core_catalog/bindings/io.lm2#L3963):**
+  **Call shape [`SDL_SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4643):**
 
   ```lm2
   io\sdl\SeekIO(input_context input_offset input_whence)
@@ -805,14 +805,14 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fee001105d4a0842).
 
-- [`io\TellIO`](../../docs/core_catalog/bindings/io.lm2#L4393)
+- [`io\TellIO`](../../docs/core_catalog/bindings/io.lm2#L5103)
 
   Determine the current read/write offset in an SDL_IOStream data stream.
 
   **Result:** the current offset in the stream, or -1 if the information can not
   be determined.
 
-  **Call shape [`SDL_TellIO`](../../docs/core_catalog/bindings/io.lm2#L4393):**
+  **Call shape [`SDL_TellIO`](../../docs/core_catalog/bindings/io.lm2#L5103):**
 
   ```lm2
   io\sdl\TellIO(input_context)
@@ -842,14 +842,14 @@ The following methods operate on the selected family’s state and data.
 | `datasize`, `data` | In SaveFile, data and datasize are input bytes and their count. In LoadFile, datasize is an output pointer receiving the new buffer length. |
 | `queue`, `userdata`, `outcome`, `timeoutMS` | The queue receives asynchronous operations; outcome receives a waited-for result, including userdata. TimeoutMS is milliseconds; -1 waits indefinitely. SignalAsyncIOQueue interrupts a wait. |
 
-- [`io\AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L3694)
+- [`io\AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4404)
 
   Use this function to create a new SDL_AsyncIO object for reading from and/or writing to a named file.
 
   **Result:** a pointer to the SDL_AsyncIO structure that is created or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L3694):**
+  **Call shape [`SDL_AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4404):**
 
   ```lm2
   io\sdl\AsyncIOFromFile(input_file input_mode)
@@ -861,14 +861,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57c4c4a7748c39e1).
 
-- [`io\IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L3784)
+- [`io\IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4478)
 
   Use this function to prepare a read-only memory buffer for use with SDL_IOStream.
 
   **Result:** a pointer to a new SDL_IOStream structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L3784):**
+  **Call shape [`SDL_IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4478):**
 
   ```lm2
   io\sdl\IOFromConstMem(input_mem input_size)
@@ -880,14 +880,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17c9c5cb28f93785).
 
-- [`io\IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4322)
+- [`io\IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L5032)
 
   Use this function to create an SDL_IOStream that is backed by dynamically allocated memory.
 
   **Result:** a pointer to a new SDL_IOStream structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4322):**
+  **Call shape [`SDL_IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L5032):**
 
   ```lm2
   io\sdl\IOFromDynamicMem()
@@ -899,14 +899,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9318dfcf68c9ca56).
 
-- [`io\IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L3708)
+- [`io\IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4418)
 
   Use this function to create a new SDL_IOStream structure for reading from and/or writing to a named file.
 
   **Result:** a pointer to the SDL_IOStream structure that is created or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L3708):**
+  **Call shape [`SDL_IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4418):**
 
   ```lm2
   io\sdl\IOFromFile(input_file input_mode)
@@ -918,14 +918,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32e1add7349b3f3d).
 
-- [`io\IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L3798)
+- [`io\IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4995)
 
   Use this function to prepare a read-write memory buffer for use with SDL_IOStream.
 
   **Result:** a pointer to a new SDL_IOStream structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L3798):**
+  **Call shape [`SDL_IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4995):**
 
   ```lm2
   io\sdl\IOFromMem(input_mem input_size)
@@ -950,14 +950,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5abb5d2c85545e9f).
 
-- [`io\IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4073)
+- [`io\IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4788)
 
   Print to an SDL_IOStream data stream.
 
   **Result:** the number of bytes written or 0 on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4073):**
+  **Call shape [`SDL_IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4788):**
 
   ```lm2
   io\sdl\IOvprintf(input_context input_fmt input_ap)
@@ -969,14 +969,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e52326aac0c4136).
 
-- [`io\LoadFile`](../../docs/core_catalog/bindings/io.lm2#L3770)
+- [`io\LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4464)
 
   Load all the data from a file path.
 
   **Result:** the data or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_LoadFile`](../../docs/core_catalog/bindings/io.lm2#L3770):**
+  **Call shape [`SDL_LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4464):**
 
   ```lm2
   io\sdl\LoadFile(input_file input_datasize)
@@ -988,14 +988,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d06c86e278006736).
 
-- [`io\LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L3756)
+- [`io\LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4450)
 
   Load all the data from a file path, asynchronously.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L3756):**
+  **Call shape [`SDL_LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4450):**
 
   ```lm2
   io\sdl\LoadFileAsync(input_file input_queue input_userdata)
@@ -1007,14 +1007,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_427e13d6d7ec9b70).
 
-- [`io\LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4301)
+- [`io\LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4981)
 
   Load all the data from an SDL data stream.
 
   **Result:** the data or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4301):**
+  **Call shape [`SDL_LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4981):**
 
   ```lm2
   io\sdl\LoadFile_IO(input_src input_datasize input_closeio)
@@ -1026,14 +1026,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9f5f4773057cae72).
 
-- [`io\SaveFile`](../../docs/core_catalog/bindings/io.lm2#L3740)
+- [`io\SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4434)
 
   Save all the data into a file path.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SaveFile`](../../docs/core_catalog/bindings/io.lm2#L3740):**
+  **Call shape [`SDL_SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4434):**
 
   ```lm2
   io\sdl\SaveFile(input_file input_data input_datasize)
@@ -1045,14 +1045,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e68a64e18b96cb39).
 
-- [`io\SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4108)
+- [`io\SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4772)
 
   Save all the data into an SDL data stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4108):**
+  **Call shape [`SDL_SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4772):**
 
   ```lm2
   io\sdl\SaveFile_IO(input_src input_data input_datasize input_closeio)
@@ -1064,11 +1064,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f3bde34c37628f5b).
 
-- [`io\SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4351)
+- [`io\SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5061)
 
   Wake up any threads that are blocking in SDL_WaitAsyncIOResult().
 
-  **Call shape [`SDL_SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4351):**
+  **Call shape [`SDL_SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5061):**
 
   ```lm2
   io\sdl\SignalAsyncIOQueue(input_queue)
@@ -1080,13 +1080,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_340ba8b975637818).
 
-- [`io\WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L3828)
+- [`io\WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4508)
 
   Block until an async I/O task queue has a completed task.
 
   **Result:** true if task has completed, false otherwise.
 
-  **Call shape [`SDL_WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L3828):**
+  **Call shape [`SDL_WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4508):**
 
   ```lm2
   io\sdl\WaitAsyncIOResult(input_queue input_outcome input_timeoutMS)
@@ -1104,14 +1104,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
 No arguments. Creates an AsyncIO queue for submitting operations and receiving their results.
 
-- [`io\CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4312)
+- [`io\CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5022)
 
   Create a task queue for tracking multiple I/O operations.
 
   **Result:** a new task queue object or NULL if there was an error; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4312):**
+  **Call shape [`SDL_CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5022):**
 
   ```lm2
   io\sdl\CreateAsyncIOQueue()
@@ -1129,11 +1129,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 Queue is a queue created by SDL_CreateAsyncIOQueue; DestroyAsyncIOQueue releases it.
 
-- [`io\DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4345)
+- [`io\DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5055)
 
   Destroy a previously-created async I/O task queue.
 
-  **Call shape [`SDL_DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4345):**
+  **Call shape [`SDL_DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5055):**
 
   ```lm2
   io\sdl\DestroyAsyncIOQueue(input_queue)
@@ -1154,13 +1154,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `context` | The IOStream whose properties or last-operation status is queried. |
 | `queue`, `outcome` | GetAsyncIOResult retrieves a completed result from queue without waiting and writes outcome; the bool result reports whether one was obtained. |
 
-- [`io\GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L3812)
+- [`io\GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4492)
 
   Query an async I/O task queue for completed tasks.
 
   **Result:** true if a task has completed, false otherwise.
 
-  **Call shape [`SDL_GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L3812):**
+  **Call shape [`SDL_GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4492):**
 
   ```lm2
   io\sdl\GetAsyncIOResult(input_queue input_outcome)
@@ -1172,14 +1172,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_518a57dd33e01ea1).
 
-- [`io\GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L4374)
+- [`io\GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5084)
 
   Get the properties associated with an SDL_IOStream.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L4374):**
+  **Call shape [`SDL_GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5084):**
 
   ```lm2
   io\sdl\GetIOProperties(input_context)
@@ -1191,13 +1191,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1bc748c494dd7282).
 
-- [`io\GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L4363)
+- [`io\GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5073)
 
   Query the stream status of an SDL_IOStream.
 
   **Result:** an SDL_IOStatus enum with the current state.
 
-  **Call shape [`SDL_GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L4363):**
+  **Call shape [`SDL_GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5073):**
 
   ```lm2
   io\sdl\GetIOStatus(input_context)

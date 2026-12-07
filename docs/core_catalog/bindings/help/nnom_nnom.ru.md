@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `act` | `@c.nnom_activation_t` | — |
+| `act` | `@nnom_activation_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Activation ( nnom_activation_t * act )
@@ -21,9 +23,9 @@ nnom_layer_t * Activation ( nnom_activation_t * act )
 
 Активация
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`Activation`](../ml.lm2#L6024):**
+**Форма вызова [`Activation`](../ml.lm2#L6754):**
 
 ```lm2
 ml\nnom\Activation(input_act)
@@ -41,15 +43,17 @@ ml\nnom\Activation(input_act)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oshift` | `c.int16_t` | — |
+| `oshift` | `int16_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Add ( int16_t oshift )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`Add`](../ml.lm2#L3713):**
+**Форма вызова [`Add`](../ml.lm2#L4308):**
 
 ```lm2
 ml\nnom\Add(input_oshift)
@@ -73,13 +77,15 @@ ml\nnom\Add(input_oshift)
 | `max` | `float` | — |
 | `threshold` | `float` | — |
 
+**Тип результата LMX:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * AdvReLU ( float alpha , float max , float threshold )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`AdvReLU`](../ml.lm2#L4063):**
+**Форма вызова [`AdvReLU`](../ml.lm2#L4267):**
 
 ```lm2
 ml\nnom\AdvReLU(input_alpha input_max input_threshold)
@@ -99,17 +105,19 @@ ml\nnom\AdvReLU(input_alpha input_max input_threshold)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.nnom_3d_shape_t` | — |
-| `s` | `c.nnom_3d_shape_t` | — |
-| `pad_type` | `c.nnom_padding_t` | — |
+| `k` | `nnom_3d_shape_t` | — |
+| `s` | `nnom_3d_shape_t` | — |
+| `pad_type` | `nnom_padding_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * AvgPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`AvgPool`](../ml.lm2#L5223):**
+**Форма вызова [`AvgPool`](../ml.lm2#L4502):**
 
 ```lm2
 ml\nnom\AvgPool(input_k input_s input_pad_type)
@@ -129,13 +137,15 @@ ml\nnom\AvgPool(input_k input_s input_pad_type)
 
 Без аргументов.
 
+**Тип результата LMX:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * BaseLayer ( void )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`BaseLayer`](../ml.lm2#L5954):**
+**Форма вызова [`BaseLayer`](../ml.lm2#L6427):**
 
 ```lm2
 ml\nnom\BaseLayer()
@@ -155,7 +165,9 @@ ml\nnom\BaseLayer()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `axis` | `c.int8_t` | — |
+| `axis` | `int8_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Concat ( int8_t axis )
@@ -163,9 +175,9 @@ nnom_layer_t * Concat ( int8_t axis )
 
 Для method concate требуется более одного входного модуля. дополнительный вход будет выделен в model.merge()
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`Concat`](../ml.lm2#L3773):**
+**Форма вызова [`Concat`](../ml.lm2#L4368):**
 
 ```lm2
 ml\nnom\Concat(input_axis)
@@ -183,13 +195,15 @@ ml\nnom\Concat(input_axis)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filters` | `c.uint32_t` | — |
-| `k` | `c.nnom_3d_shape_t` | — |
-| `s` | `c.nnom_3d_shape_t` | — |
-| `d` | `c.nnom_3d_shape_t` | — |
-| `pad_type` | `c.nnom_padding_t` | — |
-| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
-| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
+| `filters` | `uint32_t` | — |
+| `k` | `nnom_3d_shape_t` | — |
+| `s` | `nnom_3d_shape_t` | — |
+| `d` | `nnom_3d_shape_t` | — |
+| `pad_type` | `nnom_padding_t` | — |
+| `w` | `@const_nnom_weight_t` | — |
+| `b` | `@const_nnom_bias_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Conv2D ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -199,9 +213,9 @@ nnom_layer_t * Conv2D ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s
 
 Множитель Conv2D (выходной/входной канал), форма ядра, форма stride, структура веса, структура смещения
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`Conv2D`](../ml.lm2#L5335):**
+**Форма вызова [`Conv2D`](../ml.lm2#L6148):**
 
 ```lm2
 ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
@@ -219,13 +233,15 @@ ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filters` | `c.uint32_t` | — |
-| `k` | `c.nnom_3d_shape_t` | — |
-| `s` | `c.nnom_3d_shape_t` | — |
-| `d` | `c.nnom_3d_shape_t` | — |
-| `pad_type` | `c.nnom_padding_t` | — |
-| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
-| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
+| `filters` | `uint32_t` | — |
+| `k` | `nnom_3d_shape_t` | — |
+| `s` | `nnom_3d_shape_t` | — |
+| `d` | `nnom_3d_shape_t` | — |
+| `pad_type` | `nnom_padding_t` | — |
+| `w` | `@const_nnom_weight_t` | — |
+| `b` | `@const_nnom_bias_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Conv2DTrans ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -233,9 +249,9 @@ nnom_layer_t * Conv2DTrans ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shap
 
 deconv2d
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`Conv2DTrans`](../ml.lm2#L5347):**
+**Форма вызова [`Conv2DTrans`](../ml.lm2#L6160):**
 
 ```lm2
 ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w input_b)
@@ -253,7 +269,9 @@ ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pad` | `c.nnom_border_t` | — |
+| `pad` | `nnom_border_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Cropping ( nnom_border_t pad )
@@ -261,9 +279,9 @@ nnom_layer_t * Cropping ( nnom_border_t pad )
 
 Слой обрезки
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`Cropping`](../ml.lm2#L4043):**
+**Форма вызова [`Cropping`](../ml.lm2#L6283):**
 
 ```lm2
 ml\nnom\Cropping(input_pad)
@@ -281,13 +299,15 @@ ml\nnom\Cropping(input_pad)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `multiplier` | `c.uint32_t` | — |
-| `k` | `c.nnom_3d_shape_t` | — |
-| `s` | `c.nnom_3d_shape_t` | — |
-| `d` | `c.nnom_3d_shape_t` | — |
-| `pad_type` | `c.nnom_padding_t` | — |
-| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
-| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
+| `multiplier` | `uint32_t` | — |
+| `k` | `nnom_3d_shape_t` | — |
+| `s` | `nnom_3d_shape_t` | — |
+| `d` | `nnom_3d_shape_t` | — |
+| `pad_type` | `nnom_padding_t` | — |
+| `w` | `@const_nnom_weight_t` | — |
+| `b` | `@const_nnom_bias_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * DW_Conv2D ( uint32_t multiplier , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -295,9 +315,9 @@ nnom_layer_t * DW_Conv2D ( uint32_t multiplier , nnom_3d_shape_t k , nnom_3d_sha
 
 depthwise_convolution
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`DW_Conv2D`](../ml.lm2#L5369):**
+**Форма вызова [`DW_Conv2D`](../ml.lm2#L6182):**
 
 ```lm2
 ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_w input_b)
@@ -316,8 +336,10 @@ ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `output_unit` | `size_t` | — |
-| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
-| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
+| `w` | `@const_nnom_weight_t` | — |
+| `b` | `@const_nnom_bias_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Dense ( size_t output_unit , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -325,9 +347,9 @@ nnom_layer_t * Dense ( size_t output_unit , const nnom_weight_t * w , const nnom
 
 полностью связный, плотный
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`Dense`](../ml.lm2#L5923):**
+**Форма вызова [`Dense`](../ml.lm2#L6112):**
 
 ```lm2
 ml\nnom\Dense(input_output_unit input_w input_b)
@@ -345,13 +367,15 @@ ml\nnom\Dense(input_output_unit input_w input_b)
 
 Без аргументов.
 
+**Тип результата LMX:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * Flatten ( void )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`Flatten`](../ml.lm2#L5959):**
+**Форма вызова [`Flatten`](../ml.lm2#L6432):**
 
 ```lm2
 ml\nnom\Flatten()
@@ -371,13 +395,15 @@ ml\nnom\Flatten()
 
 Без аргументов.
 
+**Тип результата LMX:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * GlobalAvgPool ( void )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`GlobalAvgPool`](../ml.lm2#L5964):**
+**Форма вызова [`GlobalAvgPool`](../ml.lm2#L6437):**
 
 ```lm2
 ml\nnom\GlobalAvgPool()
@@ -397,13 +423,15 @@ ml\nnom\GlobalAvgPool()
 
 Без аргументов.
 
+**Тип результата LMX:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * GlobalMaxPool ( void )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`GlobalMaxPool`](../ml.lm2#L5969):**
+**Форма вызова [`GlobalMaxPool`](../ml.lm2#L6442):**
 
 ```lm2
 ml\nnom\GlobalMaxPool()
@@ -423,13 +451,15 @@ ml\nnom\GlobalMaxPool()
 
 Без аргументов.
 
+**Тип результата LMX:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * GlobalSumPool ( void )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`GlobalSumPool`](../ml.lm2#L5974):**
+**Форма вызова [`GlobalSumPool`](../ml.lm2#L6447):**
 
 ```lm2
 ml\nnom\GlobalSumPool()
@@ -449,8 +479,10 @@ ml\nnom\GlobalSumPool()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_shape` | `c.nnom_3d_shape_t` | — |
+| `input_shape` | `nnom_3d_shape_t` | — |
 | `p_buf` | `@` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Input ( nnom_3d_shape_t input_shape , void * p_buf )
@@ -460,9 +492,9 @@ API слоев ****** (сводка по файлам каждого отдел�
 
 ввод/вывод
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`Input`](../ml.lm2#L5251):**
+**Форма вызова [`Input`](../ml.lm2#L4530):**
 
 ```lm2
 ml\nnom\Input(input_input_shape input_p_buf)
@@ -480,10 +512,12 @@ ml\nnom\Input(input_input_shape input_p_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `run` | `c.lmx_nnom_nnom_nnom_status_t_nnom_layer_t_09f0d2e397` | Обязательный run method. |
-| `build` | `c.lmx_nnom_nnom_nnom_status_t_nnom_layer_t_09f0d2e397` | Необязательный callback; при NULL вызывается default_build(). |
-| `free` | `c.lmx_nnom_nnom_nnom_status_t_nnom_layer_t_09f0d2e397` | Callback необязателен, если resources освобождать не требуется; допускается NULL. |
+| `run` | `Lambda_run_callback` | Обязательный run method. |
+| `build` | `Lambda_build_callback` | Необязательный callback; при NULL вызывается default_build(). |
+| `free` | `Lambda_free_callback` | Callback необязателен, если resources освобождать не требуется; допускается NULL. |
 | `parameters` | `@` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Lambda ( nnom_status_t ( * run ) ( nnom_layer_t * ) , nnom_status_t ( * build ) ( nnom_layer_t * ) , nnom_status_t ( * free ) ( nnom_layer_t * ) , void * parameters )
@@ -493,9 +527,9 @@ nnom_layer_t * Lambda ( nnom_status_t ( * run ) ( nnom_layer_t * ) , nnom_status
 
 TODO: расширено до нескольких слоев IO.
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`Lambda`](../ml.lm2#L4111):**
+**Форма вызова [`Lambda`](../ml.lm2#L4386):**
 
 ```lm2
 ml\nnom\Lambda(input_run input_build input_free input_parameters)
@@ -515,13 +549,15 @@ ml\nnom\Lambda(input_run input_build input_free input_parameters)
 |---|---|---|
 | `alpha` | `float` | — |
 
+**Тип результата LMX:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * LeakyReLU ( float alpha )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`LeakyReLU`](../ml.lm2#L4081):**
+**Форма вызова [`LeakyReLU`](../ml.lm2#L4285):**
 
 ```lm2
 ml\nnom\LeakyReLU(input_alpha)
@@ -541,9 +577,11 @@ ml\nnom\LeakyReLU(input_alpha)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.nnom_3d_shape_t` | — |
-| `s` | `c.nnom_3d_shape_t` | — |
-| `pad_type` | `c.nnom_padding_t` | — |
+| `k` | `nnom_3d_shape_t` | — |
+| `s` | `nnom_3d_shape_t` | — |
+| `pad_type` | `nnom_padding_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * MaxPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )
@@ -551,9 +589,9 @@ nnom_layer_t * MaxPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t 
 
 Объединение
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`MaxPool`](../ml.lm2#L5231):**
+**Форма вызова [`MaxPool`](../ml.lm2#L4510):**
 
 ```lm2
 ml\nnom\MaxPool(input_k input_s input_pad_type)
@@ -571,15 +609,17 @@ ml\nnom\MaxPool(input_k input_s input_pad_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oshift` | `c.int16_t` | — |
+| `oshift` | `int16_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Mult ( int16_t oshift )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`Mult`](../ml.lm2#L3718):**
+**Форма вызова [`Mult`](../ml.lm2#L4313):**
 
 ```lm2
 ml\nnom\Mult(input_oshift)
@@ -599,16 +639,18 @@ ml\nnom\Mult(input_oshift)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output_shape` | `c.nnom_3d_shape_t` | — |
+| `output_shape` | `nnom_3d_shape_t` | — |
 | `p_buf` | `@` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Output ( nnom_3d_shape_t output_shape , void * p_buf )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`Output`](../ml.lm2#L5262):**
+**Форма вызова [`Output`](../ml.lm2#L4541):**
 
 ```lm2
 ml\nnom\Output(input_output_shape input_p_buf)
@@ -628,13 +670,15 @@ ml\nnom\Output(input_output_shape input_p_buf)
 
 Без аргументов.
 
+**Тип результата LMX:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * ReLU ( void )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`ReLU`](../ml.lm2#L5979):**
+**Форма вызова [`ReLU`](../ml.lm2#L6452):**
 
 ```lm2
 ml\nnom\ReLU()
@@ -654,15 +698,17 @@ ml\nnom\ReLU()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `c.int32_t` | — |
+| `dec_bit` | `int32_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Sigmoid ( int32_t dec_bit )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`Sigmoid`](../ml.lm2#L3757):**
+**Форма вызова [`Sigmoid`](../ml.lm2#L4352):**
 
 ```lm2
 ml\nnom\Sigmoid(input_dec_bit)
@@ -682,13 +728,15 @@ ml\nnom\Sigmoid(input_dec_bit)
 
 Без аргументов.
 
+**Тип результата LMX:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * Softmax ( void )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`Softmax`](../ml.lm2#L5984):**
+**Форма вызова [`Softmax`](../ml.lm2#L6457):**
 
 ```lm2
 ml\nnom\Softmax()
@@ -708,15 +756,17 @@ ml\nnom\Softmax()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oshift` | `c.int16_t` | — |
+| `oshift` | `int16_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Sub ( int16_t oshift )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`Sub`](../ml.lm2#L3723):**
+**Форма вызова [`Sub`](../ml.lm2#L4318):**
 
 ```lm2
 ml\nnom\Sub(input_oshift)
@@ -736,17 +786,19 @@ ml\nnom\Sub(input_oshift)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.nnom_3d_shape_t` | — |
-| `s` | `c.nnom_3d_shape_t` | — |
-| `pad_type` | `c.nnom_padding_t` | — |
+| `k` | `nnom_3d_shape_t` | — |
+| `s` | `nnom_3d_shape_t` | — |
+| `pad_type` | `nnom_padding_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * SumPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`SumPool`](../ml.lm2#L5238):**
+**Форма вызова [`SumPool`](../ml.lm2#L4517):**
 
 ```lm2
 ml\nnom\SumPool(input_k input_s input_pad_type)
@@ -766,15 +818,17 @@ ml\nnom\SumPool(input_k input_s input_pad_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `c.int32_t` | — |
+| `dec_bit` | `int32_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * TanH ( int32_t dec_bit )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`TanH`](../ml.lm2#L3762):**
+**Форма вызова [`TanH`](../ml.lm2#L4357):**
 
 ```lm2
 ml\nnom\TanH(input_dec_bit)
@@ -794,7 +848,9 @@ ml\nnom\TanH(input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kernel` | `c.nnom_3d_shape_t` | — |
+| `kernel` | `nnom_3d_shape_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * UpSample ( nnom_3d_shape_t kernel )
@@ -804,9 +860,9 @@ nnom_layer_t * UpSample ( nnom_3d_shape_t kernel )
 
 верхний слой выборки
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`UpSample`](../ml.lm2#L4032):**
+**Форма вызова [`UpSample`](../ml.lm2#L6242):**
 
 ```lm2
 ml\nnom\UpSample(input_kernel)
@@ -824,7 +880,9 @@ ml\nnom\UpSample(input_kernel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pad` | `c.nnom_border_t` | — |
+| `pad` | `nnom_border_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * ZeroPadding ( nnom_border_t pad )
@@ -832,9 +890,9 @@ nnom_layer_t * ZeroPadding ( nnom_border_t pad )
 
 Нулевой слой заполнения
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`ZeroPadding`](../ml.lm2#L4049):**
+**Форма вызова [`ZeroPadding`](../ml.lm2#L6289):**
 
 ```lm2
 ml\nnom\ZeroPadding(input_pad)
@@ -856,13 +914,15 @@ ml\nnom\ZeroPadding(input_pad)
 | `max` | `float` | — |
 | `threshold` | `float` | — |
 
+**Тип результата LMX:** `@nnom_activation_t`.
+
 ```c
 nnom_activation_t * act_adv_relu ( float negative_slope , float max , float threshold )
 ```
 
-**Native result:** `nnom_activation_t *`.
+**Нативный результат:** `nnom_activation_t *`.
 
-**Форма вызова [`act_adv_relu`](../ml.lm2#L4094):**
+**Форма вызова [`act_adv_relu`](../ml.lm2#L4298):**
 
 ```lm2
 ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
@@ -882,7 +942,7 @@ ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `act` | `@c.nnom_activation_t` | — |
+| `act` | `@nnom_activation_t` | — |
 
 ```c
 void act_delete ( nnom_activation_t * act )
@@ -890,9 +950,9 @@ void act_delete ( nnom_activation_t * act )
 
 активация удаление
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`act_delete`](../ml.lm2#L6033):**
+**Форма вызова [`act_delete`](../ml.lm2#L6763):**
 
 ```lm2
 ml\nnom\act_delete(input_act)
@@ -910,8 +970,10 @@ ml\nnom\act_delete(input_act)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.nnom_activation_type_t` | — |
-| `dec_bit` | `c.int32_t` | — |
+| `type` | `nnom_activation_type_t` | — |
+| `dec_bit` | `int32_t` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 int32_t act_get_dec_bit ( nnom_activation_type_t type , int32_t dec_bit )
@@ -921,9 +983,9 @@ int32_t act_get_dec_bit ( nnom_activation_type_t type , int32_t dec_bit )
 
 вернуть десятичный bit, если активация изменит format q слоя.
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`act_get_dec_bit`](../ml.lm2#L5297):**
+**Форма вызова [`act_get_dec_bit`](../ml.lm2#L4576):**
 
 ```lm2
 ml\nnom\act_get_dec_bit(input_type input_dec_bit)
@@ -941,15 +1003,17 @@ ml\nnom\act_get_dec_bit(input_type input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `c.int32_t` | — |
+| `dec_bit` | `int32_t` | — |
+
+**Тип результата LMX:** `@nnom_activation_t`.
 
 ```c
 nnom_activation_t * act_hard_sigmoid ( int32_t dec_bit )
 ```
 
-**Native result:** `nnom_activation_t *`.
+**Нативный результат:** `nnom_activation_t *`.
 
-**Форма вызова [`act_hard_sigmoid`](../ml.lm2#L3733):**
+**Форма вызова [`act_hard_sigmoid`](../ml.lm2#L4328):**
 
 ```lm2
 ml\nnom\act_hard_sigmoid(input_dec_bit)
@@ -969,15 +1033,17 @@ ml\nnom\act_hard_sigmoid(input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `c.int32_t` | — |
+| `dec_bit` | `int32_t` | — |
+
+**Тип результата LMX:** `@nnom_activation_t`.
 
 ```c
 nnom_activation_t * act_hard_tanh ( int32_t dec_bit )
 ```
 
-**Native result:** `nnom_activation_t *`.
+**Нативный результат:** `nnom_activation_t *`.
 
-**Форма вызова [`act_hard_tanh`](../ml.lm2#L3738):**
+**Форма вызова [`act_hard_tanh`](../ml.lm2#L4333):**
 
 ```lm2
 ml\nnom\act_hard_tanh(input_dec_bit)
@@ -999,13 +1065,15 @@ ml\nnom\act_hard_tanh(input_dec_bit)
 |---|---|---|
 | `alpha` | `float` | — |
 
+**Тип результата LMX:** `@nnom_activation_t`.
+
 ```c
 nnom_activation_t * act_leaky_relu ( float alpha )
 ```
 
-**Native result:** `nnom_activation_t *`.
+**Нативный результат:** `nnom_activation_t *`.
 
-**Форма вызова [`act_leaky_relu`](../ml.lm2#L4072):**
+**Форма вызова [`act_leaky_relu`](../ml.lm2#L4276):**
 
 ```lm2
 ml\nnom\act_leaky_relu(input_alpha)
@@ -1025,15 +1093,17 @@ ml\nnom\act_leaky_relu(input_alpha)
 
 Без аргументов.
 
+**Тип результата LMX:** `@nnom_activation_t`.
+
 ```c
 nnom_activation_t * act_relu ( void )
 ```
 
 API активации Softmax не считается активацией в NNoM, Softmax находится на уровне API.
 
-**Native result:** `nnom_activation_t *`.
+**Нативный результат:** `nnom_activation_t *`.
 
-**Форма вызова [`act_relu`](../ml.lm2#L5946):**
+**Форма вызова [`act_relu`](../ml.lm2#L6419):**
 
 ```lm2
 ml\nnom\act_relu()
@@ -1051,15 +1121,17 @@ ml\nnom\act_relu()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `c.int32_t` | — |
+| `dec_bit` | `int32_t` | — |
+
+**Тип результата LMX:** `@nnom_activation_t`.
 
 ```c
 nnom_activation_t * act_sigmoid ( int32_t dec_bit )
 ```
 
-**Native result:** `nnom_activation_t *`.
+**Нативный результат:** `nnom_activation_t *`.
 
-**Форма вызова [`act_sigmoid`](../ml.lm2#L3743):**
+**Форма вызова [`act_sigmoid`](../ml.lm2#L4338):**
 
 ```lm2
 ml\nnom\act_sigmoid(input_dec_bit)
@@ -1079,15 +1151,17 @@ ml\nnom\act_sigmoid(input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `c.int32_t` | — |
+| `dec_bit` | `int32_t` | — |
+
+**Тип результата LMX:** `@nnom_activation_t`.
 
 ```c
 nnom_activation_t * act_tanh ( int32_t dec_bit )
 ```
 
-**Native result:** `nnom_activation_t *`.
+**Нативный результат:** `nnom_activation_t *`.
 
-**Форма вызова [`act_tanh`](../ml.lm2#L3748):**
+**Форма вызова [`act_tanh`](../ml.lm2#L4343):**
 
 ```lm2
 ml\nnom\act_tanh(input_dec_bit)
@@ -1107,8 +1181,10 @@ ml\nnom\act_tanh(input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `act` | `@c.nnom_activation_t` | — |
-| `tensor` | `@c.nnom_tensor_t` | — |
+| `act` | `@nnom_activation_t` | — |
+| `tensor` | `@nnom_tensor_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t act_tensor_run ( nnom_activation_t * act , nnom_tensor_t * tensor )
@@ -1118,9 +1194,9 @@ nnom_status_t act_tensor_run ( nnom_activation_t * act , nnom_tensor_t * tensor 
 
 прямой API для запуска активации тензора
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`act_tensor_run`](../ml.lm2#L5436):**
+**Форма вызова [`act_tensor_run`](../ml.lm2#L5625):**
 
 ```lm2
 ml\nnom\act_tensor_run(input_act input_tensor)
@@ -1138,7 +1214,9 @@ ml\nnom\act_tensor_run(input_act input_tensor)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t activation_free ( nnom_layer_t * layer )
@@ -1146,9 +1224,9 @@ nnom_status_t activation_free ( nnom_layer_t * layer )
 
 активация принимает instance действия, который создается. поэтому он должен быть бесплатным при удалении активации. это callback в Layer->free
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`activation_free`](../ml.lm2#L6078):**
+**Форма вызова [`activation_free`](../ml.lm2#L6808):**
 
 ```lm2
 ml\nnom\activation_free(input_layer)
@@ -1166,7 +1244,9 @@ ml\nnom\activation_free(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t activation_run ( nnom_layer_t * layer )
@@ -1174,9 +1254,9 @@ nnom_status_t activation_run ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`activation_run`](../ml.lm2#L6084):**
+**Форма вызова [`activation_run`](../ml.lm2#L6814):**
 
 ```lm2
 ml\nnom\activation_run(input_layer)
@@ -1194,15 +1274,17 @@ ml\nnom\activation_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t add_run ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`add_run`](../ml.lm2#L6089):**
+**Форма вызова [`add_run`](../ml.lm2#L6819):**
 
 ```lm2
 ml\nnom\add_run(input_layer)
@@ -1222,7 +1304,9 @@ ml\nnom\add_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_matrix_config_t_1390dc8cd5` | — |
+| `config` | `@const_nnom_matrix_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * add_s ( const nnom_matrix_config_t * config )
@@ -1230,9 +1314,9 @@ nnom_layer_t * add_s ( const nnom_matrix_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`add_s`](../ml.lm2#L3922):**
+**Форма вызова [`add_s`](../ml.lm2#L6644):**
 
 ```lm2
 ml\nnom\add_s(input_config)
@@ -1250,15 +1334,17 @@ ml\nnom\add_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t avgpool_build ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`avgpool_build`](../ml.lm2#L6094):**
+**Форма вызова [`avgpool_build`](../ml.lm2#L6824):**
 
 ```lm2
 ml\nnom\avgpool_build(input_layer)
@@ -1278,15 +1364,17 @@ ml\nnom\avgpool_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t avgpool_run ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`avgpool_run`](../ml.lm2#L6099):**
+**Форма вызова [`avgpool_run`](../ml.lm2#L6829):**
 
 ```lm2
 ml\nnom\avgpool_run(input_layer)
@@ -1306,7 +1394,9 @@ ml\nnom\avgpool_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_pool_config_t_ba3ecbc48d` | — |
+| `config` | `@const_nnom_pool_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * avgpool_s ( const nnom_pool_config_t * config )
@@ -1314,9 +1404,9 @@ nnom_layer_t * avgpool_s ( const nnom_pool_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`avgpool_s`](../ml.lm2#L3943):**
+**Форма вызова [`avgpool_s`](../ml.lm2#L6665):**
 
 ```lm2
 ml\nnom\avgpool_s(input_config)
@@ -1334,7 +1424,9 @@ ml\nnom\avgpool_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t avgpooling_build ( nnom_layer_t * layer )
@@ -1342,7 +1434,7 @@ nnom_status_t avgpooling_build ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
 **Форма вызова `avgpooling_build`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1356,7 +1448,9 @@ method
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_layer_config_t_7c2ae97891` | — |
+| `config` | `@const_nnom_layer_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * baselayer_s ( const nnom_layer_config_t * config )
@@ -1366,9 +1460,9 @@ API
 
 этот слой копирует входные данные на выходные
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`baselayer_s`](../ml.lm2#L3900):**
+**Форма вызова [`baselayer_s`](../ml.lm2#L6622):**
 
 ```lm2
 ml\nnom\baselayer_s(input_config)
@@ -1391,13 +1485,15 @@ ml\nnom\baselayer_s(input_config)
 | `left` | `size_t` | — |
 | `right` | `size_t` | — |
 
+**Тип результата LMX:** `nnom_border_t`.
+
 ```c
 nnom_border_t border ( size_t top , size_t bottom , size_t left , size_t right )
 ```
 
-**Native result:** `nnom_border_t`.
+**Нативный результат:** `nnom_border_t`.
 
-**Форма вызова [`border`](../ml.lm2#L6584):**
+**Форма вызова [`border`](../ml.lm2#L7314):**
 
 ```lm2
 ml\nnom\border(input_top input_bottom input_left input_right)
@@ -1417,7 +1513,9 @@ ml\nnom\border(input_top input_bottom input_left input_right)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model_version` | `c.lmx_nnom_nnom_unsigned_long_14d102dc66` | — |
+| `model_version` | `ulong` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t check_model_version ( unsigned long model_version )
@@ -1425,9 +1523,9 @@ nnom_status_t check_model_version ( unsigned long model_version )
 
 проверить версию
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`check_model_version`](../ml.lm2#L4021):**
+**Форма вызова [`check_model_version`](../ml.lm2#L7325):**
 
 ```lm2
 ml\nnom\check_model_version(input_model_version)
@@ -1445,9 +1543,9 @@ ml\nnom\check_model_version(input_model_version)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shape` | `c.nnom_3d_shape_t` | — |
-| `p_in` | `@c.q7_t` | — |
-| `p_out` | `@c.q7_t` | — |
+| `shape` | `nnom_3d_shape_t` | — |
+| `p_in` | `@q7_t` | — |
+| `p_out` | `@q7_t` | — |
 
 ```c
 void chw2hwc_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
@@ -1455,9 +1553,9 @@ void chw2hwc_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
 
 (устарело) изменить format с CHW на HWC форму данных, входные данные, выходные данные
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`chw2hwc_q7`](../ml.lm2#L5276):**
+**Форма вызова [`chw2hwc_q7`](../ml.lm2#L4555):**
 
 ```lm2
 ml\nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
@@ -1475,7 +1573,9 @@ ml\nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t concat_build ( nnom_layer_t * layer )
@@ -1483,9 +1583,9 @@ nnom_status_t concat_build ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`concat_build`](../ml.lm2#L6105):**
+**Форма вызова [`concat_build`](../ml.lm2#L6835):**
 
 ```lm2
 ml\nnom\concat_build(input_layer)
@@ -1503,15 +1603,17 @@ ml\nnom\concat_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t concat_run ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`concat_run`](../ml.lm2#L6110):**
+**Форма вызова [`concat_run`](../ml.lm2#L6840):**
 
 ```lm2
 ml\nnom\concat_run(input_layer)
@@ -1531,7 +1633,9 @@ ml\nnom\concat_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_concat_config_t_e21e768539` | — |
+| `config` | `@const_nnom_concat_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * concat_s ( const nnom_concat_config_t * config )
@@ -1539,9 +1643,9 @@ nnom_layer_t * concat_s ( const nnom_concat_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`concat_s`](../ml.lm2#L3784):**
+**Форма вызова [`concat_s`](../ml.lm2#L6506):**
 
 ```lm2
 ml\nnom\concat_s(input_config)
@@ -1559,15 +1663,17 @@ ml\nnom\concat_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t conv2d_build ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`conv2d_build`](../ml.lm2#L6115):**
+**Форма вызова [`conv2d_build`](../ml.lm2#L6845):**
 
 ```lm2
 ml\nnom\conv2d_build(input_layer)
@@ -1587,15 +1693,17 @@ ml\nnom\conv2d_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t conv2d_free ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`conv2d_free`](../ml.lm2#L6120):**
+**Форма вызова [`conv2d_free`](../ml.lm2#L6850):**
 
 ```lm2
 ml\nnom\conv2d_free(input_layer)
@@ -1615,7 +1723,9 @@ ml\nnom\conv2d_free(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t conv2d_run ( nnom_layer_t * layer )
@@ -1623,9 +1733,9 @@ nnom_status_t conv2d_run ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`conv2d_run`](../ml.lm2#L6126):**
+**Форма вызова [`conv2d_run`](../ml.lm2#L6856):**
 
 ```lm2
 ml\nnom\conv2d_run(input_layer)
@@ -1643,7 +1753,9 @@ ml\nnom\conv2d_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_conv2d_config_t_95e223d8ea` | — |
+| `config` | `@const_nnom_conv2d_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * conv2d_s ( const nnom_conv2d_config_t * config )
@@ -1653,9 +1765,9 @@ API
 
 машинно-дружественный API с суффиксом _s для структурированной конфигурации.
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`conv2d_s`](../ml.lm2#L3795):**
+**Форма вызова [`conv2d_s`](../ml.lm2#L6517):**
 
 ```lm2
 ml\nnom\conv2d_s(input_config)
@@ -1673,15 +1785,17 @@ ml\nnom\conv2d_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t conv2d_trans_build ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`conv2d_trans_build`](../ml.lm2#L6131):**
+**Форма вызова [`conv2d_trans_build`](../ml.lm2#L6861):**
 
 ```lm2
 ml\nnom\conv2d_trans_build(input_layer)
@@ -1701,7 +1815,9 @@ ml\nnom\conv2d_trans_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t conv2d_trans_run ( nnom_layer_t * layer )
@@ -1709,9 +1825,9 @@ nnom_status_t conv2d_trans_run ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`conv2d_trans_run`](../ml.lm2#L6137):**
+**Форма вызова [`conv2d_trans_run`](../ml.lm2#L6867):**
 
 ```lm2
 ml\nnom\conv2d_trans_run(input_layer)
@@ -1729,7 +1845,9 @@ ml\nnom\conv2d_trans_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_conv2d_config_t_95e223d8ea` | — |
+| `config` | `@const_nnom_conv2d_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * conv2d_trans_s ( const nnom_conv2d_config_t * config )
@@ -1737,9 +1855,9 @@ nnom_layer_t * conv2d_trans_s ( const nnom_conv2d_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`conv2d_trans_s`](../ml.lm2#L3801):**
+**Форма вызова [`conv2d_trans_s`](../ml.lm2#L6523):**
 
 ```lm2
 ml\nnom\conv2d_trans_s(input_config)
@@ -1757,11 +1875,13 @@ ml\nnom\conv2d_trans_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_length` | `c.uint32_t` | — |
-| `filter_size` | `c.uint32_t` | — |
-| `padding` | `c.nnom_padding_t` | — |
-| `stride` | `c.uint32_t` | — |
-| `dilation` | `c.uint32_t` | — |
+| `input_length` | `uint32_t` | — |
+| `filter_size` | `uint32_t` | — |
+| `padding` | `nnom_padding_t` | — |
+| `stride` | `uint32_t` | — |
+| `dilation` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t conv_output_length ( uint32_t input_length , uint32_t filter_size , nnom_padding_t padding , uint32_t stride , uint32_t dilation )
@@ -1772,9 +1892,9 @@ uint32_t conv_output_length ( uint32_t input_length , uint32_t filter_size , nno
 реализация кераса.
 источник: https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a8983ae4f682/keras/utils/conv_utils.py#L85
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`conv_output_length`](../ml.lm2#L5388):**
+**Форма вызова [`conv_output_length`](../ml.lm2#L6201):**
 
 ```lm2
 ml\nnom\conv_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
@@ -1792,11 +1912,13 @@ ml\nnom\conv_output_length(input_input_length input_filter_size input_padding in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_length` | `c.uint32_t` | — |
-| `filter_size` | `c.uint32_t` | — |
-| `padding` | `c.nnom_padding_t` | — |
-| `stride` | `c.uint32_t` | — |
-| `dilation` | `c.uint32_t` | — |
+| `input_length` | `uint32_t` | — |
+| `filter_size` | `uint32_t` | — |
+| `padding` | `nnom_padding_t` | — |
+| `stride` | `uint32_t` | — |
+| `dilation` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t conv_trans_output_length ( uint32_t input_length , uint32_t filter_size , nnom_padding_t padding , uint32_t stride , uint32_t dilation )
@@ -1807,9 +1929,9 @@ uint32_t conv_trans_output_length ( uint32_t input_length , uint32_t filter_size
 утилиты, method кераса https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a8983ae4f682/keras/utils/conv_utils.py#L114
 https://github.com/tensorflow/tensorflow/blob/2b96f3662bd776e277f86997659e61046b56c315/tensorflow/python/layers/utils.py#L156
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`conv_trans_output_length`](../ml.lm2#L5398):**
+**Форма вызова [`conv_trans_output_length`](../ml.lm2#L6211):**
 
 ```lm2
 ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
@@ -1827,7 +1949,9 @@ ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padd
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t cropping_build ( nnom_layer_t * layer )
@@ -1835,9 +1959,9 @@ nnom_status_t cropping_build ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`cropping_build`](../ml.lm2#L6143):**
+**Форма вызова [`cropping_build`](../ml.lm2#L6873):**
 
 ```lm2
 ml\nnom\cropping_build(input_layer)
@@ -1855,15 +1979,17 @@ ml\nnom\cropping_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t cropping_run ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`cropping_run`](../ml.lm2#L6148):**
+**Форма вызова [`cropping_run`](../ml.lm2#L6878):**
 
 ```lm2
 ml\nnom\cropping_run(input_layer)
@@ -1883,7 +2009,9 @@ ml\nnom\cropping_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_cropping_config_t_b3ca0b6d56` | — |
+| `config` | `@const_nnom_cropping_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * cropping_s ( const nnom_cropping_config_t * config )
@@ -1891,9 +2019,9 @@ nnom_layer_t * cropping_s ( const nnom_cropping_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`cropping_s`](../ml.lm2#L3818):**
+**Форма вызова [`cropping_s`](../ml.lm2#L6540):**
 
 ```lm2
 ml\nnom\cropping_s(input_config)
@@ -1911,7 +2039,9 @@ ml\nnom\cropping_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t default_build ( nnom_layer_t * layer )
@@ -1922,9 +2052,9 @@ method
 это вызов, пока форма вывода не определена.
 это установит выходную форму так же, как и входную форму, и установит только основной IO, его, конечно, нельзя использовать в качестве первого слоя...
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`default_build`](../ml.lm2#L6154):**
+**Форма вызова [`default_build`](../ml.lm2#L6884):**
 
 ```lm2
 ml\nnom\default_build(input_layer)
@@ -1942,7 +2072,9 @@ ml\nnom\default_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t default_run ( nnom_layer_t * layer )
@@ -1950,9 +2082,9 @@ nnom_status_t default_run ( nnom_layer_t * layer )
 
 просто скопируйте ввод в вывод
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`default_run`](../ml.lm2#L6160):**
+**Форма вызова [`default_run`](../ml.lm2#L6890):**
 
 ```lm2
 ml\nnom\default_run(input_layer)
@@ -1970,15 +2102,15 @@ ml\nnom\default_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.nnom_tensor_t` | — |
+| `t` | `@nnom_tensor_t` | — |
 
 ```c
 void delete_tensor ( nnom_tensor_t * t )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`delete_tensor`](../ml.lm2#L6516):**
+**Форма вызова [`delete_tensor`](../ml.lm2#L7246):**
 
 ```lm2
 ml\nnom\delete_tensor(input_t)
@@ -1998,15 +2130,17 @@ ml\nnom\delete_tensor(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t dense_build ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`dense_build`](../ml.lm2#L6165):**
+**Форма вызова [`dense_build`](../ml.lm2#L6895):**
 
 ```lm2
 ml\nnom\dense_build(input_layer)
@@ -2026,7 +2160,9 @@ ml\nnom\dense_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t dense_free ( nnom_layer_t * layer )
@@ -2034,9 +2170,9 @@ nnom_status_t dense_free ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`dense_free`](../ml.lm2#L6171):**
+**Форма вызова [`dense_free`](../ml.lm2#L6901):**
 
 ```lm2
 ml\nnom\dense_free(input_layer)
@@ -2054,15 +2190,17 @@ ml\nnom\dense_free(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t dense_run ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`dense_run`](../ml.lm2#L6176):**
+**Форма вызова [`dense_run`](../ml.lm2#L6906):**
 
 ```lm2
 ml\nnom\dense_run(input_layer)
@@ -2082,7 +2220,9 @@ ml\nnom\dense_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_dense_config_t_6db2aae871` | — |
+| `config` | `@const_nnom_dense_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * dense_s ( const nnom_dense_config_t * config )
@@ -2090,9 +2230,9 @@ nnom_layer_t * dense_s ( const nnom_dense_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`dense_s`](../ml.lm2#L3829):**
+**Форма вызова [`dense_s`](../ml.lm2#L6551):**
 
 ```lm2
 ml\nnom\dense_s(input_config)
@@ -2113,13 +2253,15 @@ ml\nnom\dense_s(input_config)
 | `h` | `size_t` | — |
 | `w` | `size_t` | — |
 
+**Тип результата LMX:** `nnom_3d_shape_t`.
+
 ```c
 nnom_3d_shape_t dilation ( size_t h , size_t w )
 ```
 
-**Native result:** `nnom_3d_shape_t`.
+**Нативный результат:** `nnom_3d_shape_t`.
 
-**Форма вызова [`dilation`](../ml.lm2#L6528):**
+**Форма вызова [`dilation`](../ml.lm2#L7258):**
 
 ```lm2
 ml\nnom\dilation(input_h input_w)
@@ -2139,7 +2281,9 @@ ml\nnom\dilation(input_h input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t dw_conv2d_build ( nnom_layer_t * layer )
@@ -2147,9 +2291,9 @@ nnom_status_t dw_conv2d_build ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`dw_conv2d_build`](../ml.lm2#L6182):**
+**Форма вызова [`dw_conv2d_build`](../ml.lm2#L6912):**
 
 ```lm2
 ml\nnom\dw_conv2d_build(input_layer)
@@ -2167,15 +2311,17 @@ ml\nnom\dw_conv2d_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t dw_conv2d_run ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`dw_conv2d_run`](../ml.lm2#L6187):**
+**Форма вызова [`dw_conv2d_run`](../ml.lm2#L6917):**
 
 ```lm2
 ml\nnom\dw_conv2d_run(input_layer)
@@ -2195,7 +2341,9 @@ ml\nnom\dw_conv2d_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_conv2d_config_t_95e223d8ea` | — |
+| `config` | `@const_nnom_conv2d_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * dw_conv2d_s ( const nnom_conv2d_config_t * config )
@@ -2203,9 +2351,9 @@ nnom_layer_t * dw_conv2d_s ( const nnom_conv2d_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`dw_conv2d_s`](../ml.lm2#L3807):**
+**Форма вызова [`dw_conv2d_s`](../ml.lm2#L6529):**
 
 ```lm2
 ml\nnom\dw_conv2d_s(input_config)
@@ -2223,7 +2371,9 @@ ml\nnom\dw_conv2d_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t flatten_build ( nnom_layer_t * layer )
@@ -2231,9 +2381,9 @@ nnom_status_t flatten_build ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`flatten_build`](../ml.lm2#L6193):**
+**Форма вызова [`flatten_build`](../ml.lm2#L6923):**
 
 ```lm2
 ml\nnom\flatten_build(input_layer)
@@ -2251,15 +2401,17 @@ ml\nnom\flatten_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t flatten_run ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`flatten_run`](../ml.lm2#L6198):**
+**Форма вызова [`flatten_run`](../ml.lm2#L6928):**
 
 ```lm2
 ml\nnom\flatten_run(input_layer)
@@ -2279,7 +2431,9 @@ ml\nnom\flatten_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_flatten_config_t_e6a1daaae8` | — |
+| `config` | `@const_nnom_flatten_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * flatten_s ( const nnom_flatten_config_t * config )
@@ -2287,9 +2441,9 @@ nnom_layer_t * flatten_s ( const nnom_flatten_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`flatten_s`](../ml.lm2#L3840):**
+**Форма вызова [`flatten_s`](../ml.lm2#L6562):**
 
 ```lm2
 ml\nnom\flatten_s(input_config)
@@ -2307,15 +2461,17 @@ ml\nnom\flatten_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_global_pool_config_t_9ef918a1eb` | — |
+| `config` | `@const_nnom_global_pool_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * global_avgpool_s ( const nnom_global_pool_config_t * config )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`global_avgpool_s`](../ml.lm2#L3850):**
+**Форма вызова [`global_avgpool_s`](../ml.lm2#L6572):**
 
 ```lm2
 ml\nnom\global_avgpool_s(input_config)
@@ -2335,7 +2491,9 @@ ml\nnom\global_avgpool_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_global_pool_config_t_9ef918a1eb` | — |
+| `config` | `@const_nnom_global_pool_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * global_maxpool_s ( const nnom_global_pool_config_t * config )
@@ -2343,9 +2501,9 @@ nnom_layer_t * global_maxpool_s ( const nnom_global_pool_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`global_maxpool_s`](../ml.lm2#L3856):**
+**Форма вызова [`global_maxpool_s`](../ml.lm2#L6578):**
 
 ```lm2
 ml\nnom\global_maxpool_s(input_config)
@@ -2363,7 +2521,9 @@ ml\nnom\global_maxpool_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t global_pool_build ( nnom_layer_t * layer )
@@ -2371,9 +2531,9 @@ nnom_status_t global_pool_build ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`global_pool_build`](../ml.lm2#L6204):**
+**Форма вызова [`global_pool_build`](../ml.lm2#L6934):**
 
 ```lm2
 ml\nnom\global_pool_build(input_layer)
@@ -2391,15 +2551,17 @@ ml\nnom\global_pool_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_global_pool_config_t_9ef918a1eb` | — |
+| `config` | `@const_nnom_global_pool_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * global_sumpool_s ( const nnom_global_pool_config_t * config )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`global_sumpool_s`](../ml.lm2#L3861):**
+**Форма вызова [`global_sumpool_s`](../ml.lm2#L6583):**
 
 ```lm2
 ml\nnom\global_sumpool_s(input_config)
@@ -2419,7 +2581,9 @@ ml\nnom\global_sumpool_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t gru_cell_build ( nnom_rnn_cell_t * cell )
@@ -2427,9 +2591,9 @@ nnom_status_t gru_cell_build ( nnom_rnn_cell_t * cell )
 
 buffer состояния и форма вычислительного buffer ячейки
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`gru_cell_build`](../ml.lm2#L6411):**
+**Форма вызова [`gru_cell_build`](../ml.lm2#L7141):**
 
 ```lm2
 ml\nnom\gru_cell_build(input_cell)
@@ -2447,15 +2611,17 @@ ml\nnom\gru_cell_build(input_cell)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t gru_cell_free ( nnom_rnn_cell_t * cell )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`gru_cell_free`](../ml.lm2#L6416):**
+**Форма вызова [`gru_cell_free`](../ml.lm2#L7146):**
 
 ```lm2
 ml\nnom\gru_cell_free(input_cell)
@@ -2475,15 +2641,17 @@ ml\nnom\gru_cell_free(input_cell)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t gru_cell_run ( nnom_rnn_cell_t * cell )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`gru_cell_run`](../ml.lm2#L6421):**
+**Форма вызова [`gru_cell_run`](../ml.lm2#L7151):**
 
 ```lm2
 ml\nnom\gru_cell_run(input_cell)
@@ -2503,7 +2671,9 @@ ml\nnom\gru_cell_run(input_cell)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_gru_cell_config_t_aa5c823a76` | — |
+| `config` | `@const_nnom_gru_cell_config_t` | — |
+
+**Тип результата LMX:** `@nnom_rnn_cell_t`.
 
 ```c
 nnom_rnn_cell_t * gru_cell_s ( const nnom_gru_cell_config_t * config )
@@ -2511,9 +2681,9 @@ nnom_rnn_cell_t * gru_cell_s ( const nnom_gru_cell_config_t * config )
 
 грю
 
-**Native result:** `nnom_rnn_cell_t *`.
+**Нативный результат:** `nnom_rnn_cell_t *`.
 
-**Форма вызова [`gru_cell_s`](../ml.lm2#L3872):**
+**Форма вызова [`gru_cell_s`](../ml.lm2#L6594):**
 
 ```lm2
 ml\nnom\gru_cell_s(input_config)
@@ -2531,9 +2701,9 @@ ml\nnom\gru_cell_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shape` | `c.nnom_3d_shape_t` | — |
-| `p_in` | `@c.q7_t` | — |
-| `p_out` | `@c.q7_t` | — |
+| `shape` | `nnom_3d_shape_t` | — |
+| `p_in` | `@q7_t` | — |
+| `p_out` | `@q7_t` | — |
 
 ```c
 void hwc2chw_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
@@ -2543,9 +2713,9 @@ void hwc2chw_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
 
 (устарело в версии tensor_hwc2chw) изменить format с CHW на HWC форму данных, входные данные, выходные данные
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`hwc2chw_q7`](../ml.lm2#L5284):**
+**Форма вызова [`hwc2chw_q7`](../ml.lm2#L4563):**
 
 ```lm2
 ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
@@ -2563,7 +2733,9 @@ ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t input_build ( nnom_layer_t * layer )
@@ -2571,9 +2743,9 @@ nnom_status_t input_build ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`input_build`](../ml.lm2#L6210):**
+**Форма вызова [`input_build`](../ml.lm2#L6940):**
 
 ```lm2
 ml\nnom\input_build(input_layer)
@@ -2591,7 +2763,9 @@ ml\nnom\input_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t input_run ( nnom_layer_t * layer )
@@ -2599,9 +2773,9 @@ nnom_status_t input_run ( nnom_layer_t * layer )
 
 бежать
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`input_run`](../ml.lm2#L6216):**
+**Форма вызова [`input_run`](../ml.lm2#L6946):**
 
 ```lm2
 ml\nnom\input_run(input_layer)
@@ -2619,7 +2793,9 @@ ml\nnom\input_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_io_config_t_5ed8f4d331` | — |
+| `config` | `@const_nnom_io_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * input_s ( const nnom_io_config_t * config )
@@ -2627,9 +2803,9 @@ nnom_layer_t * input_s ( const nnom_io_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`input_s`](../ml.lm2#L3883):**
+**Форма вызова [`input_s`](../ml.lm2#L6605):**
 
 ```lm2
 ml\nnom\input_s(input_config)
@@ -2647,7 +2823,9 @@ ml\nnom\input_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `targeted_io` | `@c.nnom_layer_io_t` | — |
+| `targeted_io` | `@nnom_layer_io_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_io_t`.
 
 ```c
 nnom_layer_io_t * io_add_aux ( nnom_layer_io_t * targeted_io )
@@ -2655,9 +2833,9 @@ nnom_layer_io_t * io_add_aux ( nnom_layer_io_t * targeted_io )
 
 эта function предназначена для добавления нового IO к текущему инициированному входу IO, целевому IO, к выходу которого будет добавлен новый IO, новому IO.
 
-**Native result:** `nnom_layer_io_t *`.
+**Нативный результат:** `nnom_layer_io_t *`.
 
-**Форма вызова [`io_add_aux`](../ml.lm2#L6066):**
+**Форма вызова [`io_add_aux`](../ml.lm2#L6796):**
 
 ```lm2
 ml\nnom\io_add_aux(input_targeted_io)
@@ -2676,7 +2854,9 @@ ml\nnom\io_add_aux(input_targeted_io)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `owner_layer` | `@` | — |
-| `io` | `@c.nnom_layer_io_t` | — |
+| `io` | `@nnom_layer_io_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_io_t`.
 
 ```c
 nnom_layer_io_t * io_init ( void * owner_layer , nnom_layer_io_t * io )
@@ -2684,9 +2864,9 @@ nnom_layer_io_t * io_init ( void * owner_layer , nnom_layer_io_t * io )
 
 эту function необходимо использовать при назначении ввода-вывода для слоя. потому что io должен знать, кто его владелец.
 
-**Native result:** `nnom_layer_io_t *`.
+**Нативный результат:** `nnom_layer_io_t *`.
 
-**Форма вызова [`io_init`](../ml.lm2#L5411):**
+**Форма вызова [`io_init`](../ml.lm2#L4604):**
 
 ```lm2
 ml\nnom\io_init(input_owner_layer input_io)
@@ -2707,13 +2887,15 @@ ml\nnom\io_init(input_owner_layer input_io)
 | `h` | `size_t` | — |
 | `w` | `size_t` | — |
 
+**Тип результата LMX:** `nnom_3d_shape_t`.
+
 ```c
 nnom_3d_shape_t kernel ( size_t h , size_t w )
 ```
 
-**Native result:** `nnom_3d_shape_t`.
+**Нативный результат:** `nnom_3d_shape_t`.
 
-**Форма вызова [`kernel`](../ml.lm2#L6534):**
+**Форма вызова [`kernel`](../ml.lm2#L7264):**
 
 ```lm2
 ml\nnom\kernel(input_h input_w)
@@ -2733,10 +2915,10 @@ ml\nnom\kernel(input_h input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@c.q15_t` | — |
-| `des` | `@c.q15_t` | — |
-| `dec_bit` | `c.uint16_t` | — |
-| `size` | `c.uint32_t` | — |
+| `src` | `@q15_t` | — |
+| `des` | `@q15_t` | — |
+| `dec_bit` | `uint16_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_1_minor_z_q15 ( q15_t * src , q15_t * des , uint16_t dec_bit , uint32_t size )
@@ -2744,9 +2926,9 @@ void local_1_minor_z_q15 ( q15_t * src , q15_t * des , uint16_t dec_bit , uint32
 
 у = 1 - х
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_1_minor_z_q15`](../ml.lm2#L5709):**
+**Форма вызова [`local_1_minor_z_q15`](../ml.lm2#L5883):**
 
 ```lm2
 ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
@@ -2764,11 +2946,11 @@ ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `@c.q15_t` | — |
-| `pSrcB` | `@c.q15_t` | — |
-| `pDst` | `@c.q15_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `blockSize` | `c.uint32_t` | — |
+| `pSrcA` | `@q15_t` | — |
+| `pSrcB` | `@q15_t` | — |
+| `pDst` | `@q15_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `blockSize` | `uint32_t` | — |
 
 ```c
 void local_add_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -2776,9 +2958,9 @@ void local_add_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16
 
 добавить
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_add_q15`](../ml.lm2#L5727):**
+**Форма вызова [`local_add_q15`](../ml.lm2#L5847):**
 
 ```lm2
 ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -2796,11 +2978,11 @@ ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `@c.q7_t` | — |
-| `pSrcB` | `@c.q7_t` | — |
-| `pDst` | `@c.q7_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `blockSize` | `c.uint32_t` | — |
+| `pSrcA` | `@q7_t` | — |
+| `pSrcB` | `@q7_t` | — |
+| `pDst` | `@q7_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `blockSize` | `uint32_t` | — |
 
 ```c
 void local_add_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -2808,9 +2990,9 @@ void local_add_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t o
 
 добавить
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_add_q7`](../ml.lm2#L5888):**
+**Форма вызова [`local_add_q7`](../ml.lm2#L6022):**
 
 ```lm2
 ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -2828,11 +3010,11 @@ ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_bl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.q15_t` | — |
-| `negative_slope` | `c.q7_t` | — |
-| `max` | `c.q15_t` | — |
-| `threshold` | `c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
+| `data` | `@q15_t` | — |
+| `negative_slope` | `q7_t` | — |
+| `max` | `q15_t` | — |
+| `threshold` | `q15_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_adv_relu_q15 ( q15_t * data , q7_t negative_slope , q15_t max , q15_t threshold , uint32_t size )
@@ -2840,9 +3022,9 @@ void local_adv_relu_q15 ( q15_t * data , q7_t negative_slope , q15_t max , q15_t
 
 альфа в format q7 с dec_bit=7 max и порогом имеет тот же format Q с активацией
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_adv_relu_q15`](../ml.lm2#L5626):**
+**Форма вызова [`local_adv_relu_q15`](../ml.lm2#L5815):**
 
 ```lm2
 ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_threshold input_size)
@@ -2860,11 +3042,11 @@ ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_thres
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.q7_t` | — |
-| `alpha` | `c.q7_t` | — |
-| `max` | `c.q7_t` | — |
-| `threshold` | `c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
+| `data` | `@q7_t` | — |
+| `alpha` | `q7_t` | — |
+| `max` | `q7_t` | — |
+| `threshold` | `q7_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_adv_relu_q7 ( q7_t * data , q7_t alpha , q7_t max , q7_t threshold , uint32_t size )
@@ -2872,9 +3054,9 @@ void local_adv_relu_q7 ( q7_t * data , q7_t alpha , q7_t max , q7_t threshold , 
 
 альфа в format q7 с dec_bit=7 max и порогом имеет тот же format Q с активацией
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_adv_relu_q7`](../ml.lm2#L5801):**
+**Форма вызова [`local_adv_relu_q7`](../ml.lm2#L5990):**
 
 ```lm2
 ml\nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input_size)
@@ -2892,29 +3074,29 @@ ml\nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Right shift для output. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `padding_x` | `const_uint16_t` | Padding sizes. |
+| `padding_y` | `const_uint16_t` | Padding sizes. |
+| `stride_x` | `const_uint16_t` | шагать |
+| `stride_y` | `const_uint16_t` | шагать |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `output_shift` | `const_uint16_t` | Right shift для output. |
+| `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_avepool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_avepool_q15_CHW`](../ml.lm2#L4568):**
+**Форма вызова [`local_avepool_q15_CHW`](../ml.lm2#L4653):**
 
 ```lm2
 ml\nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -2932,29 +3114,29 @@ ml\nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Right shift для output. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `padding_x` | `const_uint16_t` | Padding sizes. |
+| `padding_y` | `const_uint16_t` | Padding sizes. |
+| `stride_x` | `const_uint16_t` | шагать |
+| `stride_y` | `const_uint16_t` | шагать |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `output_shift` | `const_uint16_t` | Right shift для output. |
+| `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_avepool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_avepool_q15_HWC`](../ml.lm2#L4587):**
+**Форма вызова [`local_avepool_q15_HWC`](../ml.lm2#L4672):**
 
 ```lm2
 ml\nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -2972,29 +3154,29 @@ ml\nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Right shift для output. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `padding_x` | `const_uint16_t` | Padding sizes. |
+| `padding_y` | `const_uint16_t` | Padding sizes. |
+| `stride_x` | `const_uint16_t` | шагать |
+| `stride_y` | `const_uint16_t` | шагать |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `output_shift` | `const_uint16_t` | Right shift для output. |
+| `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_avepool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_avepool_q7_CHW`](../ml.lm2#L5001):**
+**Форма вызова [`local_avepool_q7_CHW`](../ml.lm2#L5149):**
 
 ```lm2
 ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -3012,21 +3194,21 @@ ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Right shift для output. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `padding_x` | `const_uint16_t` | Padding sizes. |
+| `padding_y` | `const_uint16_t` | Padding sizes. |
+| `stride_x` | `const_uint16_t` | шагать |
+| `stride_y` | `const_uint16_t` | шагать |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `output_shift` | `const_uint16_t` | Right shift для output. |
+| `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_avepool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )
@@ -3034,9 +3216,9 @@ void local_avepool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 Приведенные ниже function/таблицы частично изменены из CMSIS-NN lib https://github.com/ARM-software/CMSIS_5.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_avepool_q7_HWC`](../ml.lm2#L5021):**
+**Форма вызова [`local_avepool_q7_HWC`](../ml.lm2#L5169):**
 
 ```lm2
 ml\nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -3054,36 +3236,36 @@ ml\nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_int8_t_210c0a5bf7` | — |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `Im_out` | `@c.q15_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
-| `bufferA` | `@c.q15_t` | Buffer space для input. |
-| `bufferB` | `@c.q7_t` | Buffer space для output. |
+| `Im_in` | `const_int8_t_ptr` | — |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `wt` | `@const_q7_t` | Kernel weights. |
+| `ch_im_out` | `const_uint16_t` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер filter kernel по x. |
+| `dim_kernel_y` | `const_uint16_t` | Размер filter kernel по y. |
+| `padding_x` | `const_uint16_t` | Padding size по x. |
+| `padding_y` | `const_uint16_t` | Padding size по y. |
+| `stride_x` | `const_uint16_t` | Stride по x. |
+| `stride_y` | `const_uint16_t` | Stride по y. |
+| `dilation_x` | `const_uint16_t` | Dilation по x. |
+| `dilation_y` | `const_uint16_t` | Dilation по y. |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `const_uint16_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `Im_out` | `@q15_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y output image. |
+| `bufferA` | `@q15_t` | Buffer space для input. |
+| `bufferB` | `@q7_t` | Buffer space для output. |
 
 ```c
 void local_conv_trans_HWC_q15_nonsquare ( const int8_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const uint16_t bias_shift , const uint16_t out_shift , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_conv_trans_HWC_q15_nonsquare`](../ml.lm2#L4213):**
+**Форма вызова [`local_conv_trans_HWC_q15_nonsquare`](../ml.lm2#L4488):**
 
 ```lm2
 ml\nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3101,36 +3283,36 @@ ml\nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_int8_t_210c0a5bf7` | — |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `Im_out` | `@c.q7_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
-| `bufferA` | `@c.q15_t` | Buffer space для input. |
-| `bufferB` | `@c.q7_t` | Buffer space для output. |
+| `Im_in` | `const_int8_t_ptr` | — |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `wt` | `@const_q7_t` | Kernel weights. |
+| `ch_im_out` | `const_uint16_t` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер filter kernel по x. |
+| `dim_kernel_y` | `const_uint16_t` | Размер filter kernel по y. |
+| `padding_x` | `const_uint16_t` | Padding size по x. |
+| `padding_y` | `const_uint16_t` | Padding size по y. |
+| `stride_x` | `const_uint16_t` | Stride по x. |
+| `stride_y` | `const_uint16_t` | Stride по y. |
+| `dilation_x` | `const_uint16_t` | Dilation по x. |
+| `dilation_y` | `const_uint16_t` | Dilation по y. |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `const_uint16_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `Im_out` | `@q7_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y output image. |
+| `bufferA` | `@q15_t` | Buffer space для input. |
+| `bufferB` | `@q7_t` | Buffer space для output. |
 
 ```c
 void local_conv_trans_HWC_q7_nonsquare ( const int8_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const uint16_t bias_shift , const uint16_t out_shift , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_conv_trans_HWC_q7_nonsquare`](../ml.lm2#L4162):**
+**Форма вызова [`local_conv_trans_HWC_q7_nonsquare`](../ml.lm2#L4437):**
 
 ```lm2
 ml\nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3148,37 +3330,37 @@ ml\nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_di
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
-| `Im_out` | `@c.q15_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
-| `bufferA` | `@c.q15_t` | Buffer space для input. |
-| `bufferB` | `@c.q7_t` | Buffer space для output. |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `wt` | `@const_q7_t` | Kernel weights. |
+| `ch_im_out` | `const_uint16_t` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер filter kernel по x. |
+| `dim_kernel_y` | `const_uint16_t` | Размер filter kernel по y. |
+| `padding_x` | `const_uint16_t` | Padding size по x. |
+| `padding_y` | `const_uint16_t` | Padding size по y. |
+| `stride_x` | `const_uint16_t` | Stride по x. |
+| `stride_y` | `const_uint16_t` | Stride по y. |
+| `dilation_x` | `const_uint16_t` | Dilation по x. |
+| `dilation_y` | `const_uint16_t` | Dilation по y. |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
+| `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
+| `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@q15_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y output image. |
+| `bufferA` | `@q15_t` | Buffer space для input. |
+| `bufferB` | `@q7_t` | Buffer space для output. |
 
 ```c
 void local_convolve_CHW_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_convolve_CHW_q15_nonsquare`](../ml.lm2#L4450):**
+**Форма вызова [`local_convolve_CHW_q15_nonsquare`](../ml.lm2#L4931):**
 
 ```lm2
 ml\nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3196,37 +3378,37 @@ ml\nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
-| `Im_out` | `@c.q7_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
-| `bufferA` | `@c.q15_t` | Buffer space для input. |
-| `bufferB` | `@c.q7_t` | Buffer space для output. |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `wt` | `@const_q7_t` | Kernel weights. |
+| `ch_im_out` | `const_uint16_t` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер filter kernel по x. |
+| `dim_kernel_y` | `const_uint16_t` | Размер filter kernel по y. |
+| `padding_x` | `const_uint16_t` | Padding size по x. |
+| `padding_y` | `const_uint16_t` | Padding size по y. |
+| `stride_x` | `const_uint16_t` | Stride по x. |
+| `stride_y` | `const_uint16_t` | Stride по y. |
+| `dilation_x` | `const_uint16_t` | Dilation по x. |
+| `dilation_y` | `const_uint16_t` | Dilation по y. |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
+| `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
+| `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@q7_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y output image. |
+| `bufferA` | `@q15_t` | Buffer space для input. |
+| `bufferB` | `@q7_t` | Buffer space для output. |
 
 ```c
 void local_convolve_CHW_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_convolve_CHW_q7_nonsquare`](../ml.lm2#L4762):**
+**Форма вызова [`local_convolve_CHW_q7_nonsquare`](../ml.lm2#L5428):**
 
 ```lm2
 ml\nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3244,37 +3426,37 @@ ml\nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
-| `Im_out` | `@c.q15_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
-| `bufferA` | `@c.q15_t` | Buffer space для input. |
-| `bufferB` | `@c.q7_t` | Buffer space для output. |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `wt` | `@const_q7_t` | Kernel weights. |
+| `ch_im_out` | `const_uint16_t` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер filter kernel по x. |
+| `dim_kernel_y` | `const_uint16_t` | Размер filter kernel по y. |
+| `padding_x` | `const_uint16_t` | Padding size по x. |
+| `padding_y` | `const_uint16_t` | Padding size по y. |
+| `stride_x` | `const_uint16_t` | Stride по x. |
+| `stride_y` | `const_uint16_t` | Stride по y. |
+| `dilation_x` | `const_uint16_t` | Dilation по x. |
+| `dilation_y` | `const_uint16_t` | Dilation по y. |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
+| `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
+| `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@q15_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y output image. |
+| `bufferA` | `@q15_t` | Buffer space для input. |
+| `bufferB` | `@q7_t` | Buffer space для output. |
 
 ```c
 void local_convolve_HWC_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_convolve_HWC_q15_nonsquare`](../ml.lm2#L4477):**
+**Форма вызова [`local_convolve_HWC_q15_nonsquare`](../ml.lm2#L4958):**
 
 ```lm2
 ml\nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3292,37 +3474,37 @@ ml\nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
-| `Im_out` | `@c.q7_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
-| `bufferA` | `@c.q15_t` | Buffer space для input. |
-| `bufferB` | `@c.q7_t` | Buffer space для output. |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `wt` | `@const_q7_t` | Kernel weights. |
+| `ch_im_out` | `const_uint16_t` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер filter kernel по x. |
+| `dim_kernel_y` | `const_uint16_t` | Размер filter kernel по y. |
+| `padding_x` | `const_uint16_t` | Padding size по x. |
+| `padding_y` | `const_uint16_t` | Padding size по y. |
+| `stride_x` | `const_uint16_t` | Stride по x. |
+| `stride_y` | `const_uint16_t` | Stride по y. |
+| `dilation_x` | `const_uint16_t` | Dilation по x. |
+| `dilation_y` | `const_uint16_t` | Dilation по y. |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
+| `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
+| `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@q7_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y output image. |
+| `bufferA` | `@q15_t` | Buffer space для input. |
+| `bufferB` | `@q7_t` | Buffer space для output. |
 
 ```c
 void local_convolve_HWC_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_convolve_HWC_q7_nonsquare`](../ml.lm2#L4789):**
+**Форма вызова [`local_convolve_HWC_q7_nonsquare`](../ml.lm2#L5455):**
 
 ```lm2
 ml\nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3340,25 +3522,25 @@ ml\nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `Im_out` | `@c.q15_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `padding_top` | `const_uint16_t` | Padding size по y. |
+| `padding_bottom` | `const_uint16_t` | Padding size по y. |
+| `padding_left` | `const_uint16_t` | Padding size по x. |
+| `padding_right` | `const_uint16_t` | Padding size по x. |
+| `Im_out` | `@q15_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_cropping_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_cropping_CHW_q15`](../ml.lm2#L4283):**
+**Форма вызова [`local_cropping_CHW_q15`](../ml.lm2#L4833):**
 
 ```lm2
 ml\nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -3376,25 +3558,25 @@ ml\nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `Im_out` | `@c.q7_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `padding_top` | `const_uint16_t` | Padding size по y. |
+| `padding_bottom` | `const_uint16_t` | Padding size по y. |
+| `padding_left` | `const_uint16_t` | Padding size по x. |
+| `padding_right` | `const_uint16_t` | Padding size по x. |
+| `Im_out` | `@q7_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_cropping_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_cropping_CHW_q7`](../ml.lm2#L5050):**
+**Форма вызова [`local_cropping_CHW_q7`](../ml.lm2#L5330):**
 
 ```lm2
 ml\nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -3412,25 +3594,25 @@ ml\nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `Im_out` | `@c.q15_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `padding_top` | `const_uint16_t` | Padding size по y. |
+| `padding_bottom` | `const_uint16_t` | Padding size по y. |
+| `padding_left` | `const_uint16_t` | Padding size по x. |
+| `padding_right` | `const_uint16_t` | Padding size по x. |
+| `Im_out` | `@q15_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_cropping_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_cropping_HWC_q15`](../ml.lm2#L4298):**
+**Форма вызова [`local_cropping_HWC_q15`](../ml.lm2#L4848):**
 
 ```lm2
 ml\nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -3448,25 +3630,25 @@ ml\nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `Im_out` | `@c.q7_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `padding_top` | `const_uint16_t` | Padding size по y. |
+| `padding_bottom` | `const_uint16_t` | Padding size по y. |
+| `padding_left` | `const_uint16_t` | Padding size по x. |
+| `padding_right` | `const_uint16_t` | Padding size по x. |
+| `Im_out` | `@q7_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_cropping_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_cropping_HWC_q7`](../ml.lm2#L5065):**
+**Форма вызова [`local_cropping_HWC_q7`](../ml.lm2#L5345):**
 
 ```lm2
 ml\nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -3484,37 +3666,37 @@ ml\nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
-| `Im_out` | `@c.q15_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
-| `bufferA` | `@c.q15_t` | Buffer space для input. |
-| `bufferB` | `@c.q7_t` | Buffer space для output. |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `wt` | `@const_q7_t` | Kernel weights. |
+| `ch_im_out` | `const_uint16_t` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер filter kernel по x. |
+| `dim_kernel_y` | `const_uint16_t` | Размер filter kernel по y. |
+| `padding_x` | `const_uint16_t` | Padding size по x. |
+| `padding_y` | `const_uint16_t` | Padding size по y. |
+| `stride_x` | `const_uint16_t` | Stride по x. |
+| `stride_y` | `const_uint16_t` | Stride по y. |
+| `dilation_x` | `const_uint16_t` | Dilation по x. |
+| `dilation_y` | `const_uint16_t` | Dilation по y. |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
+| `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
+| `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@q15_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y output image. |
+| `bufferA` | `@q15_t` | Buffer space для input. |
+| `bufferB` | `@q7_t` | Buffer space для output. |
 
 ```c
 void local_depthwise_separable_conv_CHW_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_depthwise_separable_conv_CHW_q15_nonsquare`](../ml.lm2#L4504):**
+**Форма вызова [`local_depthwise_separable_conv_CHW_q15_nonsquare`](../ml.lm2#L4985):**
 
 ```lm2
 ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3532,37 +3714,37 @@ ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
-| `Im_out` | `@c.q7_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
-| `bufferA` | `@c.q15_t` | Buffer space для input. |
-| `bufferB` | `@c.q7_t` | Buffer space для output. |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `wt` | `@const_q7_t` | Kernel weights. |
+| `ch_im_out` | `const_uint16_t` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер filter kernel по x. |
+| `dim_kernel_y` | `const_uint16_t` | Размер filter kernel по y. |
+| `padding_x` | `const_uint16_t` | Padding size по x. |
+| `padding_y` | `const_uint16_t` | Padding size по y. |
+| `stride_x` | `const_uint16_t` | Stride по x. |
+| `stride_y` | `const_uint16_t` | Stride по y. |
+| `dilation_x` | `const_uint16_t` | Dilation по x. |
+| `dilation_y` | `const_uint16_t` | Dilation по y. |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
+| `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
+| `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@q7_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y output image. |
+| `bufferA` | `@q15_t` | Buffer space для input. |
+| `bufferB` | `@q7_t` | Buffer space для output. |
 
 ```c
 void local_depthwise_separable_conv_CHW_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_depthwise_separable_conv_CHW_q7_nonsquare`](../ml.lm2#L4816):**
+**Форма вызова [`local_depthwise_separable_conv_CHW_q7_nonsquare`](../ml.lm2#L5482):**
 
 ```lm2
 ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3580,37 +3762,37 @@ ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
-| `Im_out` | `@c.q15_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
-| `bufferA` | `@c.q15_t` | Buffer space для input. |
-| `bufferB` | `@c.q7_t` | Buffer space для output. |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `wt` | `@const_q7_t` | Kernel weights. |
+| `ch_im_out` | `const_uint16_t` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер filter kernel по x. |
+| `dim_kernel_y` | `const_uint16_t` | Размер filter kernel по y. |
+| `padding_x` | `const_uint16_t` | Padding size по x. |
+| `padding_y` | `const_uint16_t` | Padding size по y. |
+| `stride_x` | `const_uint16_t` | Stride по x. |
+| `stride_y` | `const_uint16_t` | Stride по y. |
+| `dilation_x` | `const_uint16_t` | Dilation по x. |
+| `dilation_y` | `const_uint16_t` | Dilation по y. |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
+| `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
+| `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@q15_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y output image. |
+| `bufferA` | `@q15_t` | Buffer space для input. |
+| `bufferB` | `@q7_t` | Buffer space для output. |
 
 ```c
 void local_depthwise_separable_conv_HWC_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_depthwise_separable_conv_HWC_q15_nonsquare`](../ml.lm2#L4531):**
+**Форма вызова [`local_depthwise_separable_conv_HWC_q15_nonsquare`](../ml.lm2#L5012):**
 
 ```lm2
 ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3628,37 +3810,37 @@ ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
-| `Im_out` | `@c.q7_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
-| `bufferA` | `@c.q15_t` | Buffer space для input. |
-| `bufferB` | `@c.q7_t` | Buffer space для output. |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `wt` | `@const_q7_t` | Kernel weights. |
+| `ch_im_out` | `const_uint16_t` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер filter kernel по x. |
+| `dim_kernel_y` | `const_uint16_t` | Размер filter kernel по y. |
+| `padding_x` | `const_uint16_t` | Padding size по x. |
+| `padding_y` | `const_uint16_t` | Padding size по y. |
+| `stride_x` | `const_uint16_t` | Stride по x. |
+| `stride_y` | `const_uint16_t` | Stride по y. |
+| `dilation_x` | `const_uint16_t` | Dilation по x. |
+| `dilation_y` | `const_uint16_t` | Dilation по y. |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | Bias shifts. |
+| `out_shift` | `@const_nnom_qformat_param_t` | Shift для output. |
+| `q_type` | `const_nnom_qtype_t` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@q7_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y output image. |
+| `bufferA` | `@q15_t` | Buffer space для input. |
+| `bufferB` | `@q7_t` | Buffer space для output. |
 
 ```c
 void local_depthwise_separable_conv_HWC_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_depthwise_separable_conv_HWC_q7_nonsquare`](../ml.lm2#L4843):**
+**Форма вызова [`local_depthwise_separable_conv_HWC_q7_nonsquare`](../ml.lm2#L5509):**
 
 ```lm2
 ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3676,20 +3858,20 @@ ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Pointer на vector. |
-| `pM` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Pointer на matrix. |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Длина vector. |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число columns matrix A. |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина right shift для output. |
-| `pOut` | `@c.q15_t` | — |
+| `pV` | `@const_q15_t` | Pointer на vector. |
+| `pM` | `@const_q15_t` | Pointer на matrix. |
+| `dim_vec` | `const_uint16_t` | Длина vector. |
+| `num_of_rows` | `const_uint16_t` | Число columns matrix A. |
+| `out_shift` | `const_uint16_t` | Величина right shift для output. |
+| `pOut` | `@q15_t` | — |
 
 ```c
 void local_dot_q15 ( const q15_t * pV , const q15_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q15_t * pOut )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_dot_q15`](../ml.lm2#L4683):**
+**Форма вызова [`local_dot_q15`](../ml.lm2#L5047):**
 
 ```lm2
 ml\nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -3707,20 +3889,20 @@ ml\nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_ou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
-| `pM` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `pOut` | `@c.q15_t` | — |
+| `pV` | `@const_q15_t` | — |
+| `pM` | `@const_q15_t` | — |
+| `dim_vec` | `const_uint16_t` | — |
+| `num_of_rows` | `const_uint16_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `pOut` | `@q15_t` | — |
 
 ```c
 void local_dot_q15_opt ( const q15_t * pV , const q15_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q15_t * pOut )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_dot_q15_opt`](../ml.lm2#L4693):**
+**Форма вызова [`local_dot_q15_opt`](../ml.lm2#L5057):**
 
 ```lm2
 ml\nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -3740,20 +3922,20 @@ ml\nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на vector. |
-| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на matrix. |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Длина vector. |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число columns matrix A. |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина right shift для output. |
-| `pOut` | `@c.q7_t` | — |
+| `pV` | `@const_q7_t` | Pointer на vector. |
+| `pM` | `@const_q7_t` | Pointer на matrix. |
+| `dim_vec` | `const_uint16_t` | Длина vector. |
+| `num_of_rows` | `const_uint16_t` | Число columns matrix A. |
+| `out_shift` | `const_uint16_t` | Величина right shift для output. |
+| `pOut` | `@q7_t` | — |
 
 ```c
 void local_dot_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_dot_q7`](../ml.lm2#L4952):**
+**Форма вызова [`local_dot_q7`](../ml.lm2#L5541):**
 
 ```lm2
 ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -3771,12 +3953,12 @@ ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на vector. |
-| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на matrix. |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Длина vector. |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число columns matrix A. |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина right shift для output. |
-| `pOut` | `@c.q7_t` | — |
+| `pV` | `@const_q7_t` | Pointer на vector. |
+| `pM` | `@const_q7_t` | Pointer на matrix. |
+| `dim_vec` | `const_uint16_t` | Длина vector. |
+| `num_of_rows` | `const_uint16_t` | Число columns matrix A. |
+| `out_shift` | `const_uint16_t` | Величина right shift для output. |
+| `pOut` | `@q7_t` | — |
 
 ```c
 void local_dot_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )
@@ -3784,9 +3966,9 @@ void local_dot_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_v
 
 матрица точка, в качестве входных данных принимает переупорядоченный вес (подробнее см. Плотный слой. По сути, это плотный выбор без смещения)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_dot_q7_opt`](../ml.lm2#L4964):**
+**Форма вызова [`local_dot_q7_opt`](../ml.lm2#L5553):**
 
 ```lm2
 ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -3804,15 +3986,15 @@ ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Pointer на vector. |
-| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на matrix. |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Длина vector. |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число columns matrix A. |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина left shift для bias. |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина right shift для output. |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `pOut` | `@c.q15_t` | Output. |
-| `vec_buffer` | `@c.q15_t` | — |
+| `pV` | `@const_q15_t` | Pointer на vector. |
+| `pM` | `@const_q7_t` | Pointer на matrix. |
+| `dim_vec` | `const_uint16_t` | Длина vector. |
+| `num_of_rows` | `const_uint16_t` | Число columns matrix A. |
+| `bias_shift` | `const_uint16_t` | Величина left shift для bias. |
+| `out_shift` | `const_uint16_t` | Величина right shift для output. |
+| `bias` | `@const_q7_t` | — |
+| `pOut` | `@q15_t` | Output. |
+| `vec_buffer` | `@q15_t` | — |
 
 ```c
 void local_fully_connected_mat_q7_vec_q15 ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )
@@ -3820,9 +4002,9 @@ void local_fully_connected_mat_q7_vec_q15 ( const q15_t * pV , const q7_t * pM ,
 
 оригинальная реализация не поддерживает никаких предвзятостей, она будет работать как точка. настроить `bias=NULL` на работу
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_fully_connected_mat_q7_vec_q15`](../ml.lm2#L4651):**
+**Форма вызова [`local_fully_connected_mat_q7_vec_q15`](../ml.lm2#L5083):**
 
 ```lm2
 ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -3840,23 +4022,23 @@ ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
-| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `pOut` | `@c.q15_t` | — |
-| `vec_buffer` | `@c.q15_t` | — |
+| `pV` | `@const_q15_t` | — |
+| `pM` | `@const_q7_t` | — |
+| `dim_vec` | `const_uint16_t` | — |
+| `num_of_rows` | `const_uint16_t` | — |
+| `bias_shift` | `const_uint16_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `bias` | `@const_q7_t` | — |
+| `pOut` | `@q15_t` | — |
+| `vec_buffer` | `@q15_t` | — |
 
 ```c
 void local_fully_connected_mat_q7_vec_q15_opt ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_fully_connected_mat_q7_vec_q15_opt`](../ml.lm2#L4664):**
+**Форма вызова [`local_fully_connected_mat_q7_vec_q15_opt`](../ml.lm2#L5096):**
 
 ```lm2
 ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -3876,23 +4058,23 @@ ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на vector. |
-| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на matrix. |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Длина vector. |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число columns matrix A. |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина left shift для bias. |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина right shift для output. |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `pOut` | `@c.q7_t` | Output operand. |
-| `vec_buffer` | `@c.q15_t` | — |
+| `pV` | `@const_q7_t` | Pointer на vector. |
+| `pM` | `@const_q7_t` | Pointer на matrix. |
+| `dim_vec` | `const_uint16_t` | Длина vector. |
+| `num_of_rows` | `const_uint16_t` | Число columns matrix A. |
+| `bias_shift` | `const_uint16_t` | Величина left shift для bias. |
+| `out_shift` | `const_uint16_t` | Величина right shift для output. |
+| `bias` | `@const_q7_t` | — |
+| `pOut` | `@q7_t` | Output operand. |
+| `vec_buffer` | `@q15_t` | — |
 
 ```c
 void local_fully_connected_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q7_t * pOut , q15_t * vec_buffer )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_fully_connected_q7`](../ml.lm2#L5120):**
+**Форма вызова [`local_fully_connected_q7`](../ml.lm2#L5578):**
 
 ```lm2
 ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -3910,23 +4092,23 @@ ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_ro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на vector. |
-| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на matrix. |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Длина vector. |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число columns matrix A. |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина left shift для bias. |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина right shift для output. |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `pOut` | `@c.q7_t` | Output operand. |
-| `vec_buffer` | `@c.q15_t` | — |
+| `pV` | `@const_q7_t` | Pointer на vector. |
+| `pM` | `@const_q7_t` | Pointer на matrix. |
+| `dim_vec` | `const_uint16_t` | Длина vector. |
+| `num_of_rows` | `const_uint16_t` | Число columns matrix A. |
+| `bias_shift` | `const_uint16_t` | Величина left shift для bias. |
+| `out_shift` | `const_uint16_t` | Величина right shift для output. |
+| `bias` | `@const_q7_t` | — |
+| `pOut` | `@q7_t` | Output operand. |
+| `vec_buffer` | `@q15_t` | — |
 
 ```c
 void local_fully_connected_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q7_t * pOut , q15_t * vec_buffer )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_fully_connected_q7_opt`](../ml.lm2#L5133):**
+**Форма вызова [`local_fully_connected_q7_opt`](../ml.lm2#L5591):**
 
 ```lm2
 ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -3944,9 +4126,9 @@ ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
-| `dec_bit` | `c.int16_t` | — |
+| `data` | `@q15_t` | — |
+| `size` | `uint32_t` | — |
+| `dec_bit` | `int16_t` | — |
 
 ```c
 void local_hard_sigmoid_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
@@ -3954,9 +4136,9 @@ void local_hard_sigmoid_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
 
 жесткая сигмовидная, y=-1, если x < -2.5 y=1, если x > 2.5 в противном случае y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_hard_sigmoid_q15`](../ml.lm2#L5665):**
+**Форма вызова [`local_hard_sigmoid_q15`](../ml.lm2#L5908):**
 
 ```lm2
 ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
@@ -3974,9 +4156,9 @@ ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
-| `dec_bit` | `c.int16_t` | — |
+| `data` | `@q7_t` | — |
+| `size` | `uint32_t` | — |
+| `dec_bit` | `int16_t` | — |
 
 ```c
 void local_hard_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
@@ -3984,9 +4166,9 @@ void local_hard_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
 
 жесткая сигмовидная, y=-1, если x < -2.5 y=1, если x > 2.5 в противном случае y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_hard_sigmoid_q7`](../ml.lm2#L5841):**
+**Форма вызова [`local_hard_sigmoid_q7`](../ml.lm2#L6068):**
 
 ```lm2
 ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
@@ -4004,9 +4186,9 @@ ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
-| `dec_bit` | `c.int16_t` | — |
+| `data` | `@q15_t` | — |
+| `size` | `uint32_t` | — |
+| `dec_bit` | `int16_t` | — |
 
 ```c
 void local_hard_tanh_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
@@ -4014,9 +4196,9 @@ void local_hard_tanh_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
 
 жесткий tanh y=-1, если x < -1 y=1, если x > 1, в противном случае y = x
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_hard_tanh_q15`](../ml.lm2#L5673):**
+**Форма вызова [`local_hard_tanh_q15`](../ml.lm2#L5916):**
 
 ```lm2
 ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
@@ -4034,9 +4216,9 @@ ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
-| `dec_bit` | `c.int16_t` | — |
+| `data` | `@q7_t` | — |
+| `size` | `uint32_t` | — |
+| `dec_bit` | `int16_t` | — |
 
 ```c
 void local_hard_tanh_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
@@ -4044,9 +4226,9 @@ void local_hard_tanh_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
 
 жесткий tanh y=-1, если x < -1 y=1, если x > 1, в противном случае y = x
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_hard_tanh_q7`](../ml.lm2#L5849):**
+**Форма вызова [`local_hard_tanh_q7`](../ml.lm2#L6076):**
 
 ```lm2
 ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
@@ -4064,9 +4246,9 @@ ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.q15_t` | — |
-| `alpha` | `c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
+| `data` | `@q15_t` | — |
+| `alpha` | `q7_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_leaky_relu_q15 ( q15_t * data , q7_t alpha , uint32_t size )
@@ -4074,9 +4256,9 @@ void local_leaky_relu_q15 ( q15_t * data , q7_t alpha , uint32_t size )
 
 альфа в format q7 с dec_bit=7
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_leaky_relu_q15`](../ml.lm2#L5640):**
+**Форма вызова [`local_leaky_relu_q15`](../ml.lm2#L5829):**
 
 ```lm2
 ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
@@ -4094,9 +4276,9 @@ ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.q7_t` | — |
-| `alpha` | `c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
+| `data` | `@q7_t` | — |
+| `alpha` | `q7_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_leaky_relu_q7 ( q7_t * data , q7_t alpha , uint32_t size )
@@ -4106,9 +4288,9 @@ void local_leaky_relu_q7 ( q7_t * data , q7_t alpha , uint32_t size )
 
 альфа в format q7 с dec_bit=7
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_leaky_relu_q7`](../ml.lm2#L5815):**
+**Форма вызова [`local_leaky_relu_q7`](../ml.lm2#L6004):**
 
 ```lm2
 ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
@@ -4126,28 +4308,28 @@ ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `padding_x` | `const_uint16_t` | Padding sizes. |
+| `padding_y` | `const_uint16_t` | Padding sizes. |
+| `stride_x` | `const_uint16_t` | шагать |
+| `stride_y` | `const_uint16_t` | шагать |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_maxpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_maxpool_q15_CHW`](../ml.lm2#L4363):**
+**Форма вызова [`local_maxpool_q15_CHW`](../ml.lm2#L4786):**
 
 ```lm2
 ml\nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -4165,28 +4347,28 @@ ml\nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `padding_x` | `const_uint16_t` | Padding sizes. |
+| `padding_y` | `const_uint16_t` | Padding sizes. |
+| `stride_x` | `const_uint16_t` | шагать |
+| `stride_y` | `const_uint16_t` | шагать |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_maxpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_maxpool_q15_HWC`](../ml.lm2#L4381):**
+**Форма вызова [`local_maxpool_q15_HWC`](../ml.lm2#L4804):**
 
 ```lm2
 ml\nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -4204,28 +4386,28 @@ ml\nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `padding_x` | `const_uint16_t` | Padding sizes. |
+| `padding_y` | `const_uint16_t` | Padding sizes. |
+| `stride_x` | `const_uint16_t` | шагать |
+| `stride_y` | `const_uint16_t` | шагать |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_maxpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_maxpool_q7_CHW`](../ml.lm2#L4878):**
+**Форма вызова [`local_maxpool_q7_CHW`](../ml.lm2#L5204):**
 
 ```lm2
 ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -4243,20 +4425,20 @@ ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `padding_x` | `const_uint16_t` | Padding sizes. |
+| `padding_y` | `const_uint16_t` | Padding sizes. |
+| `stride_x` | `const_uint16_t` | шагать |
+| `stride_y` | `const_uint16_t` | шагать |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_maxpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -4264,9 +4446,9 @@ void local_maxpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 изменено из CMSIS-NN test_ref
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_maxpool_q7_HWC`](../ml.lm2#L4897):**
+**Форма вызова [`local_maxpool_q7_HWC`](../ml.lm2#L5223):**
 
 ```lm2
 ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -4284,11 +4466,11 @@ ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `@c.q15_t` | — |
-| `pSrcB` | `@c.q15_t` | — |
-| `pDst` | `@c.q15_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `blockSize` | `c.uint32_t` | — |
+| `pSrcA` | `@q15_t` | — |
+| `pSrcB` | `@q15_t` | — |
+| `pDst` | `@q15_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `blockSize` | `uint32_t` | — |
 
 ```c
 void local_mult_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4296,9 +4478,9 @@ void local_mult_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint1
 
 матричные операции q15
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_mult_q15`](../ml.lm2#L5737):**
+**Форма вызова [`local_mult_q15`](../ml.lm2#L5857):**
 
 ```lm2
 ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -4316,11 +4498,11 @@ ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `@c.q7_t` | — |
-| `pSrcB` | `@c.q7_t` | — |
-| `pDst` | `@c.q7_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `blockSize` | `c.uint32_t` | — |
+| `pSrcA` | `@q7_t` | — |
+| `pSrcB` | `@q7_t` | — |
+| `pDst` | `@q7_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `blockSize` | `uint32_t` | — |
 
 ```c
 void local_mult_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4328,9 +4510,9 @@ void local_mult_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t 
 
 матричные операции
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_mult_q7`](../ml.lm2#L5898):**
+**Форма вызова [`local_mult_q7`](../ml.lm2#L6032):**
 
 ```lm2
 ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -4348,11 +4530,11 @@ ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `@c.q15_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
-| `block_size` | `c.uint32_t` | — |
-| `num_block` | `c.uint32_t` | — |
-| `p_src` | `@@c.q15_t` | — |
+| `p_dst` | `@q15_t` | — |
+| `out_shift` | `const_int16_t` | — |
+| `block_size` | `uint32_t` | — |
+| `num_block` | `uint32_t` | — |
+| `p_src` | `@@q15_t` | — |
 
 ```c
 void local_multiple_add_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4360,9 +4542,9 @@ void local_multiple_add_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t
 
 матричная операция Q15
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_multiple_add_q15`](../ml.lm2#L5590):**
+**Форма вызова [`local_multiple_add_q15`](../ml.lm2#L5779):**
 
 ```lm2
 ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -4380,11 +4562,11 @@ ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `@c.q7_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
-| `block_size` | `c.uint32_t` | — |
-| `num_block` | `c.uint32_t` | — |
-| `p_src` | `@@c.q7_t` | — |
+| `p_dst` | `@q7_t` | — |
+| `out_shift` | `const_int16_t` | — |
+| `block_size` | `uint32_t` | — |
+| `num_block` | `uint32_t` | — |
+| `p_src` | `@@q7_t` | — |
 
 ```c
 void local_multiple_add_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4392,9 +4574,9 @@ void local_multiple_add_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t b
 
 принять несколько блоков (>2) в качестве входных данных
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_multiple_add_q7`](../ml.lm2#L5765):**
+**Форма вызова [`local_multiple_add_q7`](../ml.lm2#L5954):**
 
 ```lm2
 ml\nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -4412,19 +4594,19 @@ ml\nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `@c.q15_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
-| `block_size` | `c.uint32_t` | — |
-| `num_block` | `c.uint32_t` | — |
-| `p_src` | `@@c.q15_t` | — |
+| `p_dst` | `@q15_t` | — |
+| `out_shift` | `const_int16_t` | — |
+| `block_size` | `uint32_t` | — |
+| `num_block` | `uint32_t` | — |
+| `p_src` | `@@q15_t` | — |
 
 ```c
 void local_multiple_mult_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_multiple_mult_q15`](../ml.lm2#L5599):**
+**Форма вызова [`local_multiple_mult_q15`](../ml.lm2#L5788):**
 
 ```lm2
 ml\nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -4444,19 +4626,19 @@ ml\nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `@c.q7_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
-| `block_size` | `c.uint32_t` | — |
-| `num_block` | `c.uint32_t` | — |
-| `p_src` | `@@c.q7_t` | — |
+| `p_dst` | `@q7_t` | — |
+| `out_shift` | `const_int16_t` | — |
+| `block_size` | `uint32_t` | — |
+| `num_block` | `uint32_t` | — |
+| `p_src` | `@@q7_t` | — |
 
 ```c
 void local_multiple_mult_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_multiple_mult_q7`](../ml.lm2#L5774):**
+**Форма вызова [`local_multiple_mult_q7`](../ml.lm2#L5963):**
 
 ```lm2
 ml\nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -4476,19 +4658,19 @@ ml\nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `@c.q15_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
-| `block_size` | `c.uint32_t` | — |
-| `num_block` | `c.uint32_t` | — |
-| `p_src` | `@@c.q15_t` | — |
+| `p_dst` | `@q15_t` | — |
+| `out_shift` | `const_int16_t` | — |
+| `block_size` | `uint32_t` | — |
+| `num_block` | `uint32_t` | — |
+| `p_src` | `@@q15_t` | — |
 
 ```c
 void local_multiple_sub_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_multiple_sub_q15`](../ml.lm2#L5608):**
+**Форма вызова [`local_multiple_sub_q15`](../ml.lm2#L5797):**
 
 ```lm2
 ml\nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -4508,19 +4690,19 @@ ml\nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `@c.q7_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
-| `block_size` | `c.uint32_t` | — |
-| `num_block` | `c.uint32_t` | — |
-| `p_src` | `@@c.q7_t` | — |
+| `p_dst` | `@q7_t` | — |
+| `out_shift` | `const_int16_t` | — |
+| `block_size` | `uint32_t` | — |
+| `num_block` | `uint32_t` | — |
+| `p_src` | `@@q7_t` | — |
 
 ```c
 void local_multiple_sub_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_multiple_sub_q7`](../ml.lm2#L5783):**
+**Форма вызова [`local_multiple_sub_q7`](../ml.lm2#L5972):**
 
 ```lm2
 ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -4540,10 +4722,10 @@ ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
-| `des` | `@c.q7_t` | — |
-| `shift` | `c.uint32_t` | — |
-| `size` | `c.uint32_t` | — |
+| `src` | `@const_q15_t` | — |
+| `des` | `@q7_t` | — |
+| `shift` | `uint32_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_q15_to_q7 ( const q15_t * src , q7_t * des , uint32_t shift , uint32_t size )
@@ -4553,9 +4735,9 @@ q15 сдвигается на q7
 
 сдвиг вправо с q15 на q7
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_q15_to_q7`](../ml.lm2#L4709):**
+**Форма вызова [`local_q15_to_q7`](../ml.lm2#L5112):**
 
 ```lm2
 ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
@@ -4573,17 +4755,17 @@ ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `des` | `@c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
+| `src` | `@const_q7_t` | — |
+| `des` | `@q15_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_q7_to_q15 ( const q7_t * src , q15_t * des , uint32_t size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_q7_to_q15`](../ml.lm2#L5201):**
+**Форма вызова [`local_q7_to_q15`](../ml.lm2#L5604):**
 
 ```lm2
 ml\nnom\local_q7_to_q15(input_src input_des input_size)
@@ -4603,9 +4785,9 @@ ml\nnom\local_q7_to_q15(input_src input_des input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `des` | `@c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
+| `src` | `@const_q7_t` | — |
+| `des` | `@q15_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_q7_to_q15_no_shift ( const q7_t * src , q15_t * des , uint32_t size )
@@ -4613,9 +4795,9 @@ void local_q7_to_q15_no_shift ( const q7_t * src , q15_t * des , uint32_t size )
 
 Конвертировать Q7 в Q15
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_q7_to_q15_no_shift`](../ml.lm2#L5209):**
+**Форма вызова [`local_q7_to_q15_no_shift`](../ml.lm2#L5612):**
 
 ```lm2
 ml\nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
@@ -4633,16 +4815,16 @@ ml\nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
+| `data` | `@q15_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_relu_q15 ( q15_t * data , uint32_t size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_relu_q15`](../ml.lm2#L5651):**
+**Форма вызова [`local_relu_q15`](../ml.lm2#L5894):**
 
 ```lm2
 ml\nnom\local_relu_q15(input_data input_size)
@@ -4662,8 +4844,8 @@ ml\nnom\local_relu_q15(input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
+| `data` | `@q7_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_relu_q7 ( q7_t * data , uint32_t size )
@@ -4671,9 +4853,9 @@ void local_relu_q7 ( q7_t * data , uint32_t size )
 
 релю
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_relu_q7`](../ml.lm2#L5827):**
+**Форма вызова [`local_relu_q7`](../ml.lm2#L6054):**
 
 ```lm2
 ml\nnom\local_relu_q7(input_data input_size)
@@ -4691,17 +4873,17 @@ ml\nnom\local_relu_q7(input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
-| `int_width` | `c.uint16_t` | — |
+| `data` | `@q15_t` | — |
+| `size` | `uint32_t` | — |
+| `int_width` | `uint16_t` | — |
 
 ```c
 void local_sigmoid_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_sigmoid_q15`](../ml.lm2#L5686):**
+**Форма вызова [`local_sigmoid_q15`](../ml.lm2#L5929):**
 
 ```lm2
 ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
@@ -4721,9 +4903,9 @@ ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
-| `int_width` | `c.int16_t` | — |
+| `data` | `@q7_t` | — |
+| `size` | `uint32_t` | — |
+| `int_width` | `int16_t` | — |
 
 ```c
 void local_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t int_width )
@@ -4731,9 +4913,9 @@ void local_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t int_width )
 
 сигмовидная
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_sigmoid_q7`](../ml.lm2#L5862):**
+**Форма вызова [`local_sigmoid_q7`](../ml.lm2#L6089):**
 
 ```lm2
 ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
@@ -4751,9 +4933,9 @@ ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vec_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `p_out` | `@c.q15_t` | — |
+| `vec_in` | `@const_q15_t` | — |
+| `dim_vec` | `const_uint16_t` | — |
+| `p_out` | `@q15_t` | — |
 
 ```c
 void local_softmax_q15 ( const q15_t * vec_in , const uint16_t dim_vec , q15_t * p_out )
@@ -4761,9 +4943,9 @@ void local_softmax_q15 ( const q15_t * vec_in , const uint16_t dim_vec , q15_t *
 
 Этот softmax является копией реализации ARM CMSIS , поскольку он эффективен и написан на чистом C. исходная реализация: https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/NN/Source/SoftmaxFunctions/arm_softmax_q15.c
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_softmax_q15`](../ml.lm2#L4397):**
+**Форма вызова [`local_softmax_q15`](../ml.lm2#L5028):**
 
 ```lm2
 ml\nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
@@ -4781,17 +4963,17 @@ ml\nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vec_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint32_t_b2c366cf1d` | — |
-| `p_out` | `@c.q7_t` | — |
+| `vec_in` | `@const_q7_t` | — |
+| `dim_vec` | `const_uint32_t` | — |
+| `p_out` | `@q7_t` | — |
 
 ```c
 void local_softmax_q7 ( const q7_t * vec_in , const uint32_t dim_vec , q7_t * p_out )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_softmax_q7`](../ml.lm2#L5188):**
+**Форма вызова [`local_softmax_q7`](../ml.lm2#L5522):**
 
 ```lm2
 ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
@@ -4811,11 +4993,11 @@ ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `@c.q15_t` | — |
-| `pSrcB` | `@c.q15_t` | — |
-| `pDst` | `@c.q15_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `blockSize` | `c.uint32_t` | — |
+| `pSrcA` | `@q15_t` | — |
+| `pSrcB` | `@q15_t` | — |
+| `pDst` | `@q15_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `blockSize` | `uint32_t` | — |
 
 ```c
 void local_sub_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4823,9 +5005,9 @@ void local_sub_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16
 
 суб
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_sub_q15`](../ml.lm2#L5747):**
+**Форма вызова [`local_sub_q15`](../ml.lm2#L5867):**
 
 ```lm2
 ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -4843,11 +5025,11 @@ ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `@c.q7_t` | — |
-| `pSrcB` | `@c.q7_t` | — |
-| `pDst` | `@c.q7_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `blockSize` | `c.uint32_t` | — |
+| `pSrcA` | `@q7_t` | — |
+| `pSrcB` | `@q7_t` | — |
+| `pDst` | `@q7_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `blockSize` | `uint32_t` | — |
 
 ```c
 void local_sub_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4855,9 +5037,9 @@ void local_sub_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t o
 
 суб
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_sub_q7`](../ml.lm2#L5908):**
+**Форма вызова [`local_sub_q7`](../ml.lm2#L6042):**
 
 ```lm2
 ml\nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -4875,29 +5057,29 @@ ml\nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_bl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Right shift для output. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage размером 4*output_size. |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `padding_x` | `const_uint16_t` | Padding sizes. |
+| `padding_y` | `const_uint16_t` | Padding sizes. |
+| `stride_x` | `const_uint16_t` | шагать |
+| `stride_y` | `const_uint16_t` | шагать |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `output_shift` | `const_uint16_t` | Right shift для output. |
+| `bufferA` | `@q7_t` | Buffer для local storage размером 4*output_size. |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_sumpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_sumpool_q15_CHW`](../ml.lm2#L4606):**
+**Форма вызова [`local_sumpool_q15_CHW`](../ml.lm2#L4691):**
 
 ```lm2
 ml\nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -4915,29 +5097,29 @@ ml\nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Right shift для output. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage размером 4*output_size. |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `padding_x` | `const_uint16_t` | Padding sizes. |
+| `padding_y` | `const_uint16_t` | Padding sizes. |
+| `stride_x` | `const_uint16_t` | шагать |
+| `stride_y` | `const_uint16_t` | шагать |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `output_shift` | `const_uint16_t` | Right shift для output. |
+| `bufferA` | `@q7_t` | Buffer для local storage размером 4*output_size. |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_sumpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_sumpool_q15_HWC`](../ml.lm2#L4625):**
+**Форма вызова [`local_sumpool_q15_HWC`](../ml.lm2#L4710):**
 
 ```lm2
 ml\nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -4955,28 +5137,28 @@ ml\nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage размером 4*output_size. |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `padding_x` | `const_uint16_t` | Padding sizes. |
+| `padding_y` | `const_uint16_t` | Padding sizes. |
+| `stride_x` | `const_uint16_t` | шагать |
+| `stride_y` | `const_uint16_t` | шагать |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `bufferA` | `@q7_t` | Buffer для local storage размером 4*output_size. |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_sumpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_sumpool_q7_CHW`](../ml.lm2#L4915):**
+**Форма вызова [`local_sumpool_q7_CHW`](../ml.lm2#L5241):**
 
 ```lm2
 ml\nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -4994,28 +5176,28 @@ ml\nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage размером 4*output_size. |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `padding_x` | `const_uint16_t` | Padding sizes. |
+| `padding_y` | `const_uint16_t` | Padding sizes. |
+| `stride_x` | `const_uint16_t` | шагать |
+| `stride_y` | `const_uint16_t` | шагать |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `bufferA` | `@q7_t` | Buffer для local storage размером 4*output_size. |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_sumpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_sumpool_q7_HWC`](../ml.lm2#L4933):**
+**Форма вызова [`local_sumpool_q7_HWC`](../ml.lm2#L5259):**
 
 ```lm2
 ml\nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5033,17 +5215,17 @@ ml\nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
-| `int_width` | `c.uint16_t` | — |
+| `data` | `@q15_t` | — |
+| `size` | `uint32_t` | — |
+| `int_width` | `uint16_t` | — |
 
 ```c
 void local_tanh_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_tanh_q15`](../ml.lm2#L5693):**
+**Форма вызова [`local_tanh_q15`](../ml.lm2#L5936):**
 
 ```lm2
 ml\nnom\local_tanh_q15(input_data input_size input_int_width)
@@ -5063,9 +5245,9 @@ ml\nnom\local_tanh_q15(input_data input_size input_int_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
-| `int_width` | `c.int16_t` | — |
+| `data` | `@q7_t` | — |
+| `size` | `uint32_t` | — |
+| `int_width` | `int16_t` | — |
 
 ```c
 void local_tanh_q7 ( q7_t * data , uint32_t size , int16_t int_width )
@@ -5073,9 +5255,9 @@ void local_tanh_q7 ( q7_t * data , uint32_t size , int16_t int_width )
 
 Тань
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_tanh_q7`](../ml.lm2#L5870):**
+**Форма вызова [`local_tanh_q7`](../ml.lm2#L6097):**
 
 ```lm2
 ml\nnom\local_tanh_q7(input_data input_size input_int_width)
@@ -5093,24 +5275,24 @@ ml\nnom\local_tanh_q7(input_data input_size input_int_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_up_sampling_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_up_sampling_q15_CHW`](../ml.lm2#L4240):**
+**Форма вызова [`local_up_sampling_q15_CHW`](../ml.lm2#L4737):**
 
 ```lm2
 ml\nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5128,24 +5310,24 @@ ml\nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_up_sampling_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_up_sampling_q15_HWC`](../ml.lm2#L4254):**
+**Форма вызова [`local_up_sampling_q15_HWC`](../ml.lm2#L4751):**
 
 ```lm2
 ml\nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5163,24 +5345,24 @@ ml\nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_up_sampling_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_up_sampling_q7_CHW`](../ml.lm2#L5160):**
+**Форма вызова [`local_up_sampling_q7_CHW`](../ml.lm2#L5286):**
 
 ```lm2
 ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5198,16 +5380,16 @@ ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
-| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `dim_kernel_x` | `const_uint16_t` | Размер window kernel. |
+| `dim_kernel_y` | `const_uint16_t` | Размер window kernel. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `const_uint16_t` | Dimension y, или высота H, output image. |
+| `bufferA` | `@q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_up_sampling_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5215,9 +5397,9 @@ void local_up_sampling_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x 
 
 настроенное объединение образцов
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_up_sampling_q7_HWC`](../ml.lm2#L5175):**
+**Форма вызова [`local_up_sampling_q7_HWC`](../ml.lm2#L5301):**
 
 ```lm2
 ml\nnom\local_up_sampling_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5235,25 +5417,25 @@ ml\nnom\local_up_sampling_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `Im_out` | `@c.q15_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `padding_top` | `const_uint16_t` | Padding size по y. |
+| `padding_bottom` | `const_uint16_t` | Padding size по y. |
+| `padding_left` | `const_uint16_t` | Padding size по x. |
+| `padding_right` | `const_uint16_t` | Padding size по x. |
+| `Im_out` | `@q15_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_zero_padding_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_zero_padding_CHW_q15`](../ml.lm2#L4313):**
+**Форма вызова [`local_zero_padding_CHW_q15`](../ml.lm2#L4863):**
 
 ```lm2
 ml\nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -5271,25 +5453,25 @@ ml\nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `Im_out` | `@c.q7_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `padding_top` | `const_uint16_t` | Padding size по y. |
+| `padding_bottom` | `const_uint16_t` | Padding size по y. |
+| `padding_left` | `const_uint16_t` | Padding size по x. |
+| `padding_right` | `const_uint16_t` | Padding size по x. |
+| `Im_out` | `@q7_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_zero_padding_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_zero_padding_CHW_q7`](../ml.lm2#L5080):**
+**Форма вызова [`local_zero_padding_CHW_q7`](../ml.lm2#L5360):**
 
 ```lm2
 ml\nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -5307,25 +5489,25 @@ ml\nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `Im_out` | `@c.q15_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q15_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `padding_top` | `const_uint16_t` | Padding size по y. |
+| `padding_bottom` | `const_uint16_t` | Padding size по y. |
+| `padding_left` | `const_uint16_t` | Padding size по x. |
+| `padding_right` | `const_uint16_t` | Padding size по x. |
+| `Im_out` | `@q15_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_zero_padding_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_zero_padding_HWC_q15`](../ml.lm2#L4328):**
+**Форма вызова [`local_zero_padding_HWC_q15`](../ml.lm2#L4878):**
 
 ```lm2
 ml\nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -5343,25 +5525,25 @@ ml\nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
-| `Im_out` | `@c.q7_t` | Output image. |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q7_t` | Input image. |
+| `dim_im_in_x` | `const_uint16_t` | Dimension x input image. |
+| `dim_im_in_y` | `const_uint16_t` | Dimension y input image. |
+| `ch_im_in` | `const_uint16_t` | Число input image channels. |
+| `padding_top` | `const_uint16_t` | Padding size по y. |
+| `padding_bottom` | `const_uint16_t` | Padding size по y. |
+| `padding_left` | `const_uint16_t` | Padding size по x. |
+| `padding_right` | `const_uint16_t` | Padding size по x. |
+| `Im_out` | `@q7_t` | Output image. |
+| `dim_im_out_x` | `const_uint16_t` | Dimension x output image. |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_zero_padding_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`local_zero_padding_HWC_q7`](../ml.lm2#L5095):**
+**Форма вызова [`local_zero_padding_HWC_q7`](../ml.lm2#L5375):**
 
 ```lm2
 ml\nnom\local_zero_padding_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -5379,15 +5561,17 @@ ml\nnom\local_zero_padding_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t lstm_cell_free ( nnom_rnn_cell_t * cell )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`lstm_cell_free`](../ml.lm2#L6426):**
+**Форма вызова [`lstm_cell_free`](../ml.lm2#L7156):**
 
 ```lm2
 ml\nnom\lstm_cell_free(input_cell)
@@ -5407,7 +5591,9 @@ ml\nnom\lstm_cell_free(input_cell)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t lstm_cell_q7_q15_build ( nnom_rnn_cell_t * cell )
@@ -5415,9 +5601,9 @@ nnom_status_t lstm_cell_q7_q15_build ( nnom_rnn_cell_t * cell )
 
 buffer состояния и форма вычислительного buffer ячейки
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`lstm_cell_q7_q15_build`](../ml.lm2#L6432):**
+**Форма вызова [`lstm_cell_q7_q15_build`](../ml.lm2#L7162):**
 
 ```lm2
 ml\nnom\lstm_cell_q7_q15_build(input_cell)
@@ -5435,7 +5621,9 @@ ml\nnom\lstm_cell_q7_q15_build(input_cell)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t lstm_cell_q7_q15_run ( nnom_rnn_cell_t * cell )
@@ -5443,9 +5631,9 @@ nnom_status_t lstm_cell_q7_q15_run ( nnom_rnn_cell_t * cell )
 
 Q7 ввод-вывод Q7 веса Q15 состояния и промежуточный buffer
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`lstm_cell_q7_q15_run`](../ml.lm2#L6438):**
+**Форма вызова [`lstm_cell_q7_q15_run`](../ml.lm2#L7168):**
 
 ```lm2
 ml\nnom\lstm_cell_q7_q15_run(input_cell)
@@ -5463,7 +5651,9 @@ ml\nnom\lstm_cell_q7_q15_run(input_cell)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_lstm_cell_config_t_31a5ec5be2` | — |
+| `config` | `@const_nnom_lstm_cell_config_t` | — |
+
+**Тип результата LMX:** `@nnom_rnn_cell_t`.
 
 ```c
 nnom_rnn_cell_t * lstm_cell_s ( const nnom_lstm_cell_config_t * config )
@@ -5474,9 +5664,9 @@ LSTM
 LSTM RNN
 unit = форма вывода, type активации
 
-**Native result:** `nnom_rnn_cell_t *`.
+**Нативный результат:** `nnom_rnn_cell_t *`.
 
-**Форма вызова [`lstm_cell_s`](../ml.lm2#L3911):**
+**Форма вызова [`lstm_cell_s`](../ml.lm2#L6633):**
 
 ```lm2
 ml\nnom\lstm_cell_s(input_config)
@@ -5494,7 +5684,9 @@ ml\nnom\lstm_cell_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t maxpool_build ( nnom_layer_t * layer )
@@ -5502,9 +5694,9 @@ nnom_status_t maxpool_build ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`maxpool_build`](../ml.lm2#L6222):**
+**Форма вызова [`maxpool_build`](../ml.lm2#L6952):**
 
 ```lm2
 ml\nnom\maxpool_build(input_layer)
@@ -5522,15 +5714,17 @@ ml\nnom\maxpool_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t maxpool_run ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`maxpool_run`](../ml.lm2#L6227):**
+**Форма вызова [`maxpool_run`](../ml.lm2#L6957):**
 
 ```lm2
 ml\nnom\maxpool_run(input_layer)
@@ -5550,7 +5744,9 @@ ml\nnom\maxpool_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_pool_config_t_ba3ecbc48d` | — |
+| `config` | `@const_nnom_pool_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * maxpool_s ( const nnom_pool_config_t * config )
@@ -5558,9 +5754,9 @@ nnom_layer_t * maxpool_s ( const nnom_pool_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`maxpool_s`](../ml.lm2#L3949):**
+**Форма вызова [`maxpool_s`](../ml.lm2#L6671):**
 
 ```lm2
 ml\nnom\maxpool_s(input_config)
@@ -5578,9 +5774,11 @@ ml\nnom\maxpool_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
-| `input` | `@c.nnom_layer_t` | — |
-| `output` | `@c.nnom_layer_t` | — |
+| `m` | `@nnom_model_t` | — |
+| `input` | `@nnom_layer_t` | — |
+| `output` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t model_compile ( nnom_model_t * m , nnom_layer_t * input , nnom_layer_t * output )
@@ -5591,9 +5789,9 @@ nnom_status_t model_compile ( nnom_model_t * m , nnom_layer_t * input , nnom_lay
 compiler можно использовать как для последовательной, так и для функциональной модели.
 выходной слой является необязательным только тогда, когда модель представляет собой одну выходную модель. В этом случае, если выход = NULL, компиляция сможет найти его самостоятельно.
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`model_compile`](../ml.lm2#L5484):**
+**Форма вызова [`model_compile`](../ml.lm2#L5673):**
 
 ```lm2
 ml\nnom\model_compile(input_m input_input input_output)
@@ -5611,7 +5809,7 @@ ml\nnom\model_compile(input_m input_input input_output)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
+| `m` | `@nnom_model_t` | — |
 
 ```c
 void model_delete ( nnom_model_t * m )
@@ -5619,9 +5817,9 @@ void model_delete ( nnom_model_t * m )
 
 удалить модель.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`model_delete`](../ml.lm2#L6350):**
+**Форма вызова [`model_delete`](../ml.lm2#L7080):**
 
 ```lm2
 ml\nnom\model_delete(input_m)
@@ -5639,7 +5837,7 @@ ml\nnom\model_delete(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
+| `m` | `@nnom_model_t` | — |
 
 ```c
 void model_delete_callback ( nnom_model_t * m )
@@ -5647,9 +5845,9 @@ void model_delete_callback ( nnom_model_t * m )
 
 удалить обратный звонок.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`model_delete_callback`](../ml.lm2#L6356):**
+**Форма вызова [`model_delete_callback`](../ml.lm2#L7086):**
 
 ```lm2
 ml\nnom\model_delete_callback(input_m)
@@ -5667,15 +5865,15 @@ ml\nnom\model_delete_callback(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
+| `m` | `@nnom_model_t` | — |
 
 ```c
 void model_io_format ( nnom_model_t * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`model_io_format`](../ml.lm2#L6361):**
+**Форма вызова [`model_io_format`](../ml.lm2#L7091):**
 
 ```lm2
 ml\nnom\model_io_format(input_m)
@@ -5695,7 +5893,9 @@ ml\nnom\model_io_format(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
+| `m` | `@nnom_model_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t model_run ( nnom_model_t * m )
@@ -5705,9 +5905,9 @@ nnom_status_t model_run ( nnom_model_t * m )
 
 запустить все слои.
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`model_run`](../ml.lm2#L6335):**
+**Форма вызова [`model_run`](../ml.lm2#L7065):**
 
 ```lm2
 ml\nnom\model_run(input_m)
@@ -5725,8 +5925,10 @@ ml\nnom\model_run(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
-| `layer_callback` | `c.lmx_nnom_nnom_nnom_status_t_nnom_model_t_m_nnom_layer_t_layer_367741a150` | — |
+| `m` | `@nnom_model_t` | — |
+| `layer_callback` | `model_set_callback_layer_callback_callback` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t model_set_callback ( nnom_model_t * m , nnom_status_t ( * layer_callback ) ( nnom_model_t * m , nnom_layer_t * layer ) )
@@ -5736,9 +5938,9 @@ callback, вызываемый после завершения вычислен�
 
 callback, вызываемый после завершения вычислений каждого слоя.
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`model_set_callback`](../ml.lm2#L5451):**
+**Форма вызова [`model_set_callback`](../ml.lm2#L5640):**
 
 ```lm2
 ml\nnom\model_set_callback(input_m input_layer_callback)
@@ -5756,15 +5958,15 @@ ml\nnom\model_set_callback(input_m input_layer_callback)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
+| `m` | `@nnom_model_t` | — |
 
 ```c
 void model_stat ( nnom_model_t * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`model_stat`](../ml.lm2#L6366):**
+**Форма вызова [`model_stat`](../ml.lm2#L7096):**
 
 ```lm2
 ml\nnom\model_stat(input_m)
@@ -5784,15 +5986,17 @@ ml\nnom\model_stat(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t mult_run ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`mult_run`](../ml.lm2#L6232):**
+**Форма вызова [`mult_run`](../ml.lm2#L6962):**
 
 ```lm2
 ml\nnom\mult_run(input_layer)
@@ -5812,15 +6016,17 @@ ml\nnom\mult_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_matrix_config_t_1390dc8cd5` | — |
+| `config` | `@const_nnom_matrix_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * mult_s ( const nnom_matrix_config_t * config )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`mult_s`](../ml.lm2#L3927):**
+**Форма вызова [`mult_s`](../ml.lm2#L6649):**
 
 ```lm2
 ml\nnom\mult_s(input_config)
@@ -5840,7 +6046,9 @@ ml\nnom\mult_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
+| `m` | `@nnom_model_t` | — |
+
+**Тип результата LMX:** `@nnom_model_t`.
 
 ```c
 nnom_model_t * new_model ( nnom_model_t * m )
@@ -5850,9 +6058,9 @@ API модели создают или инициализируют модель
 
 когда model=NULL, создается новая последовательная модель.
 
-**Native result:** `nnom_model_t *`.
+**Нативный результат:** `nnom_model_t *`.
 
-**Форма вызова [`new_model`](../ml.lm2#L6325):**
+**Форма вызова [`new_model`](../ml.lm2#L7055):**
 
 ```lm2
 ml\nnom\new_model(input_m)
@@ -5870,9 +6078,11 @@ ml\nnom\new_model(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.nnom_qtype_t` | — |
-| `num_dim` | `c.uint32_t` | — |
-| `num_channel` | `c.uint32_t` | — |
+| `type` | `nnom_qtype_t` | — |
+| `num_dim` | `uint32_t` | — |
+| `num_channel` | `uint32_t` | — |
+
+**Тип результата LMX:** `@nnom_tensor_t`.
 
 ```c
 nnom_tensor_t * new_tensor ( nnom_qtype_t type , uint32_t num_dim , uint32_t num_channel )
@@ -5880,9 +6090,9 @@ nnom_tensor_t * new_tensor ( nnom_qtype_t type , uint32_t num_dim , uint32_t num
 
 инициализировать/создать новый тензор
 
-**Native result:** `nnom_tensor_t *`.
+**Нативный результат:** `nnom_tensor_t *`.
 
-**Форма вызова [`new_tensor`](../ml.lm2#L5312):**
+**Форма вызова [`new_tensor`](../ml.lm2#L4591):**
 
 ```lm2
 ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
@@ -5901,7 +6111,9 @@ ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `size_t` | — |
-| `alignment` | `c.uint32_t` | — |
+| `alignment` | `uint32_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t nnom_alignto ( size_t value , uint32_t alignment )
@@ -5909,9 +6121,9 @@ size_t nnom_alignto ( size_t value , uint32_t alignment )
 
 утилиты
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`nnom_alignto`](../ml.lm2#L5936):**
+**Форма вызова [`nnom_alignto`](../ml.lm2#L6125):**
 
 ```lm2
 ml\nnom\nnom_alignto(input_value input_alignment)
@@ -5935,9 +6147,9 @@ ml\nnom\nnom_alignto(input_value input_alignment)
 void nnom_free ( void * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nnom_free`](../ml.lm2#L6002):**
+**Форма вызова [`nnom_free`](../ml.lm2#L6495):**
 
 ```lm2
 ml\nnom\nnom_free(input_p)
@@ -5957,7 +6169,9 @@ ml\nnom\nnom_free(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hook` | `@c.nnom_layer_hook_t` | — |
+| `hook` | `@nnom_layer_hook_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t nnom_hook_length ( nnom_layer_hook_t * hook )
@@ -5965,9 +6179,9 @@ size_t nnom_hook_length ( nnom_layer_hook_t * hook )
 
 вернуть длину списков крючков
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`nnom_hook_length`](../ml.lm2#L6044):**
+**Форма вызова [`nnom_hook_length`](../ml.lm2#L6774):**
 
 ```lm2
 ml\nnom\nnom_hook_length(input_hook)
@@ -5985,7 +6199,9 @@ ml\nnom\nnom_hook_length(input_hook)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `io` | `@c.nnom_layer_io_t` | — |
+| `io` | `@nnom_layer_io_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t nnom_io_length ( nnom_layer_io_t * io )
@@ -5993,9 +6209,9 @@ size_t nnom_io_length ( nnom_layer_io_t * io )
 
 вернуть длину списков ввода-вывода
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`nnom_io_length`](../ml.lm2#L6055):**
+**Форма вызова [`nnom_io_length`](../ml.lm2#L6785):**
 
 ```lm2
 ml\nnom\nnom_io_length(input_io)
@@ -6015,13 +6231,15 @@ ml\nnom\nnom_io_length(input_io)
 |---|---|---|
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * nnom_malloc ( size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`nnom_malloc`](../ml.lm2#L6563):**
+**Форма вызова [`nnom_malloc`](../ml.lm2#L7293):**
 
 ```lm2
 ml\nnom\nnom_malloc(input_size)
@@ -6043,15 +6261,17 @@ ml\nnom\nnom_malloc(input_size)
 |---|---|---|
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * nnom_mem ( size_t size )
 ```
 
 memory (malloc + memeset 0)
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`nnom_mem`](../ml.lm2#L6569):**
+**Форма вызова [`nnom_mem`](../ml.lm2#L7299):**
 
 ```lm2
 ml\nnom\nnom_mem(input_size)
@@ -6069,15 +6289,17 @@ ml\nnom\nnom_mem(input_size)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 size_t nnom_mem_stat ( void )
 ```
 
 узнать, сколько memory занято
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`nnom_mem_stat`](../ml.lm2#L5993):**
+**Форма вызова [`nnom_mem_stat`](../ml.lm2#L6466):**
 
 ```lm2
 ml\nnom\nnom_mem_stat()
@@ -6095,9 +6317,11 @@ ml\nnom\nnom_mem_stat()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
-| `label` | `@c.uint32_t` | — |
+| `m` | `@nnom_model_t` | — |
+| `label` | `@uint32_t` | — |
 | `prob` | `@float` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t nnom_predict ( nnom_model_t * m , uint32_t * label , float * prob )
@@ -6109,9 +6333,9 @@ nnom_status_t nnom_predict ( nnom_model_t * m , uint32_t * label , float * prob 
 
 автономный прогноз API этот API проверяет один набор данных, возвращает прогноз
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`nnom_predict`](../ml.lm2#L5499):**
+**Форма вызова [`nnom_predict`](../ml.lm2#L5688):**
 
 ```lm2
 ml\nnom\nnom_predict(input_m input_label input_prob)
@@ -6138,9 +6362,9 @@ void nnom_set_static_buf ( void * buf , size_t size )
 
 локальные статические function, когда libc недоступна
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nnom_set_static_buf`](../ml.lm2#L5423):**
+**Форма вызова [`nnom_set_static_buf`](../ml.lm2#L4616):**
 
 ```lm2
 ml\nnom\nnom_set_static_buf(input_buf input_size)
@@ -6158,7 +6382,9 @@ ml\nnom\nnom_set_static_buf(input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t output_build ( nnom_layer_t * layer )
@@ -6166,7 +6392,7 @@ nnom_status_t output_build ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
 **Форма вызова `output_build`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -6180,15 +6406,17 @@ method
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t output_run ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`output_run`](../ml.lm2#L6237):**
+**Форма вызова [`output_run`](../ml.lm2#L6967):**
 
 ```lm2
 ml\nnom\output_run(input_layer)
@@ -6208,7 +6436,9 @@ ml\nnom\output_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_io_config_t_5ed8f4d331` | — |
+| `config` | `@const_nnom_io_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * output_s ( const nnom_io_config_t * config )
@@ -6216,9 +6446,9 @@ nnom_layer_t * output_s ( const nnom_io_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`output_s`](../ml.lm2#L3889):**
+**Форма вызова [`output_s`](../ml.lm2#L6611):**
 
 ```lm2
 ml\nnom\output_s(input_config)
@@ -6236,10 +6466,12 @@ ml\nnom\output_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
-| `buf_prediction` | `@c.int8_t` | — |
+| `m` | `@nnom_model_t` | — |
+| `buf_prediction` | `@int8_t` | — |
 | `label_num` | `size_t` | — |
 | `top_k_size` | `size_t` | — |
+
+**Тип результата LMX:** `@nnom_predict_t`.
 
 ```c
 nnom_predict_t * prediction_create ( nnom_model_t * m , int8_t * buf_prediction , size_t label_num , size_t top_k_size )
@@ -6247,9 +6479,9 @@ nnom_predict_t * prediction_create ( nnom_model_t * m , int8_t * buf_prediction 
 
 создать модель входных данных прогнозирования, pointer buf на выходные данные softwmax (временно, это можно извлечь из модели), размер выходных данных softmax (количество меток), верхний k, который необходимо записать.
 
-**Native result:** `nnom_predict_t *`.
+**Нативный результат:** `nnom_predict_t *`.
 
-**Форма вызова [`prediction_create`](../ml.lm2#L5469):**
+**Форма вызова [`prediction_create`](../ml.lm2#L5658):**
 
 ```lm2
 ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top_k_size)
@@ -6267,7 +6499,7 @@ ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `@c.nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | — |
 
 ```c
 void prediction_delete ( nnom_predict_t * pre )
@@ -6275,9 +6507,9 @@ void prediction_delete ( nnom_predict_t * pre )
 
 освободить все ресурсы
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`prediction_delete`](../ml.lm2#L6376):**
+**Форма вызова [`prediction_delete`](../ml.lm2#L7106):**
 
 ```lm2
 ml\nnom\prediction_delete(input_pre)
@@ -6295,7 +6527,7 @@ ml\nnom\prediction_delete(input_pre)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `@c.nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | — |
 
 ```c
 void prediction_end ( nnom_predict_t * pre )
@@ -6303,9 +6535,9 @@ void prediction_end ( nnom_predict_t * pre )
 
 отметить завершение прогноза
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`prediction_end`](../ml.lm2#L6382):**
+**Форма вызова [`prediction_end`](../ml.lm2#L7112):**
 
 ```lm2
 ml\nnom\prediction_end(input_pre)
@@ -6323,7 +6555,7 @@ ml\nnom\prediction_end(input_pre)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `@c.nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | — |
 
 ```c
 void prediction_matrix ( nnom_predict_t * pre )
@@ -6331,9 +6563,9 @@ void prediction_matrix ( nnom_predict_t * pre )
 
 распечатать матрицу
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`prediction_matrix`](../ml.lm2#L6388):**
+**Форма вызова [`prediction_matrix`](../ml.lm2#L7118):**
 
 ```lm2
 ml\nnom\prediction_matrix(input_pre)
@@ -6351,10 +6583,12 @@ ml\nnom\prediction_matrix(input_pre)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `@c.nnom_predict_t` | — |
-| `true_label` | `c.uint32_t` | — |
-| `predict_label` | `@c.uint32_t` | — |
+| `pre` | `@nnom_predict_t` | — |
+| `true_label` | `uint32_t` | — |
+| `predict_label` | `@uint32_t` | — |
 | `prob` | `@float` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t prediction_run ( nnom_predict_t * pre , uint32_t true_label , uint32_t * predict_label , float * prob )
@@ -6362,9 +6596,9 @@ nnom_status_t prediction_run ( nnom_predict_t * pre , uint32_t true_label , uint
 
 после того, как новые данные установлены во входных данных канала для прогнозирования, введите текущую метку (диапазон от 0 до общего количества меток -1) (текущие входные данные должны быть установлены пользователем вручную во input buffer модели.)
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`prediction_run`](../ml.lm2#L5517):**
+**Форма вызова [`prediction_run`](../ml.lm2#L5706):**
 
 ```lm2
 ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob)
@@ -6382,7 +6616,7 @@ ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `@c.nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | — |
 
 ```c
 void prediction_summary ( nnom_predict_t * pre )
@@ -6390,9 +6624,9 @@ void prediction_summary ( nnom_predict_t * pre )
 
 эта function предназначена для печати сводки
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`prediction_summary`](../ml.lm2#L6394):**
+**Форма вызова [`prediction_summary`](../ml.lm2#L7124):**
 
 ```lm2
 ml\nnom\prediction_summary(input_pre)
@@ -6410,7 +6644,7 @@ ml\nnom\prediction_summary(input_pre)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `@c.nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | — |
 
 ```c
 void prediction_top_k ( nnom_predict_t * pre )
@@ -6420,9 +6654,9 @@ void prediction_top_k ( nnom_predict_t * pre )
 
 топ-к
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`prediction_top_k`](../ml.lm2#L6400):**
+**Форма вызова [`prediction_top_k`](../ml.lm2#L7130):**
 
 ```lm2
 ml\nnom\prediction_top_k(input_pre)
@@ -6440,15 +6674,17 @@ ml\nnom\prediction_top_k(input_pre)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t reshape_build ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`reshape_build`](../ml.lm2#L6242):**
+**Форма вызова [`reshape_build`](../ml.lm2#L6972):**
 
 ```lm2
 ml\nnom\reshape_build(input_layer)
@@ -6468,13 +6704,15 @@ ml\nnom\reshape_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t reshape_free ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
 **Форма вызова `reshape_free`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -6490,7 +6728,9 @@ nnom_status_t reshape_free ( nnom_layer_t * layer )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t reshape_run ( nnom_layer_t * layer )
@@ -6498,9 +6738,9 @@ nnom_status_t reshape_run ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`reshape_run`](../ml.lm2#L6248):**
+**Форма вызова [`reshape_run`](../ml.lm2#L6978):**
 
 ```lm2
 ml\nnom\reshape_run(input_layer)
@@ -6518,7 +6758,9 @@ ml\nnom\reshape_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_reshape_config_t_cf8b4ce91e` | — |
+| `config` | `@const_nnom_reshape_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * reshape_s ( const nnom_reshape_config_t * config )
@@ -6526,9 +6768,9 @@ nnom_layer_t * reshape_s ( const nnom_reshape_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`reshape_s`](../ml.lm2#L3966):**
+**Форма вызова [`reshape_s`](../ml.lm2#L6688):**
 
 ```lm2
 ml\nnom\reshape_s(input_config)
@@ -6546,15 +6788,17 @@ ml\nnom\reshape_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t rnn_build ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`rnn_build`](../ml.lm2#L6253):**
+**Форма вызова [`rnn_build`](../ml.lm2#L6983):**
 
 ```lm2
 ml\nnom\rnn_build(input_layer)
@@ -6574,15 +6818,17 @@ ml\nnom\rnn_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t rnn_free ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`rnn_free`](../ml.lm2#L6258):**
+**Форма вызова [`rnn_free`](../ml.lm2#L6988):**
 
 ```lm2
 ml\nnom\rnn_free(input_layer)
@@ -6602,15 +6848,17 @@ ml\nnom\rnn_free(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t rnn_run ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`rnn_run`](../ml.lm2#L6263):**
+**Форма вызова [`rnn_run`](../ml.lm2#L6993):**
 
 ```lm2
 ml\nnom\rnn_run(input_layer)
@@ -6630,8 +6878,10 @@ ml\nnom\rnn_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_rnn_config_t_b5ab49fc6c` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+| `config` | `@const_nnom_rnn_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * rnn_s ( nnom_rnn_cell_t * cell , const nnom_rnn_config_t * config )
@@ -6641,9 +6891,9 @@ nnom_layer_t * rnn_s ( nnom_rnn_cell_t * cell , const nnom_rnn_config_t * config
 
 RNN
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`rnn_s`](../ml.lm2#L5530):**
+**Форма вызова [`rnn_s`](../ml.lm2#L5719):**
 
 ```lm2
 ml\nnom\rnn_s(input_cell input_config)
@@ -6661,7 +6911,9 @@ ml\nnom\rnn_s(input_cell input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
+| `m` | `@nnom_model_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t sequencial_compile ( nnom_model_t * m )
@@ -6671,9 +6923,9 @@ nnom_status_t sequencial_compile ( nnom_model_t * m )
 
 Это упрощенный API для компиляции моделей с последовательной моделью, только для этого не требуются определенные слои ввода/вывода.
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`sequencial_compile`](../ml.lm2#L6341):**
+**Форма вызова [`sequencial_compile`](../ml.lm2#L7071):**
 
 ```lm2
 ml\nnom\sequencial_compile(input_m)
@@ -6695,15 +6947,17 @@ ml\nnom\sequencial_compile(input_m)
 | `w` | `size_t` | — |
 | `c` | `size_t` | — |
 
+**Тип результата LMX:** `nnom_3d_shape_t`.
+
 ```c
 nnom_3d_shape_t shape ( size_t h , size_t w , size_t c )
 ```
 
 недвижимость
 
-**Native result:** `nnom_3d_shape_t`.
+**Нативный результат:** `nnom_3d_shape_t`.
 
-**Форма вызова [`shape`](../ml.lm2#L6554):**
+**Форма вызова [`shape`](../ml.lm2#L7284):**
 
 ```lm2
 ml\nnom\shape(input_h input_w input_c)
@@ -6721,7 +6975,9 @@ ml\nnom\shape(input_h input_w input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.nnom_3d_shape_t` | — |
+| `s` | `@nnom_3d_shape_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t shape_size ( nnom_3d_shape_t * s )
@@ -6729,9 +6985,9 @@ size_t shape_size ( nnom_3d_shape_t * s )
 
 nnom_qformat_t qformat(int8_t m, int8_t n);
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`shape_size`](../ml.lm2#L6013):**
+**Форма вызова [`shape_size`](../ml.lm2#L6743):**
 
 ```lm2
 ml\nnom\shape_size(input_s)
@@ -6749,7 +7005,9 @@ ml\nnom\shape_size(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t simple_cell_build ( nnom_rnn_cell_t * cell )
@@ -6757,9 +7015,9 @@ nnom_status_t simple_cell_build ( nnom_rnn_cell_t * cell )
 
 buffer состояния и форма вычислительного buffer ячейки
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`simple_cell_build`](../ml.lm2#L6444):**
+**Форма вызова [`simple_cell_build`](../ml.lm2#L7174):**
 
 ```lm2
 ml\nnom\simple_cell_build(input_cell)
@@ -6777,15 +7035,17 @@ ml\nnom\simple_cell_build(input_cell)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t simple_cell_free ( nnom_rnn_cell_t * cell )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`simple_cell_free`](../ml.lm2#L6449):**
+**Форма вызова [`simple_cell_free`](../ml.lm2#L7179):**
 
 ```lm2
 ml\nnom\simple_cell_free(input_cell)
@@ -6805,7 +7065,9 @@ ml\nnom\simple_cell_free(input_cell)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t simple_cell_run ( nnom_rnn_cell_t * cell )
@@ -6819,9 +7081,9 @@ h2 = K.dot(prev_output, self.recurrent_kernel) вывод = h + H2 вывод = 
 
 new_state = [вывод], если гнездо.is_sequence(составляет) иначе вывод, возврат вывода, new_state
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`simple_cell_run`](../ml.lm2#L6455):**
+**Форма вызова [`simple_cell_run`](../ml.lm2#L7185):**
 
 ```lm2
 ml\nnom\simple_cell_run(input_cell)
@@ -6839,7 +7101,9 @@ ml\nnom\simple_cell_run(input_cell)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_simple_cell_config_t_6d0b5389e7` | — |
+| `config` | `@const_nnom_simple_cell_config_t` | — |
+
+**Тип результата LMX:** `@nnom_rnn_cell_t`.
 
 ```c
 nnom_rnn_cell_t * simple_cell_s ( const nnom_simple_cell_config_t * config )
@@ -6851,9 +7115,9 @@ SimpleCell
 
 Простой блок RNN = форма вывода, type активации
 
-**Native result:** `nnom_rnn_cell_t *`.
+**Нативный результат:** `nnom_rnn_cell_t *`.
 
-**Форма вызова [`simple_cell_s`](../ml.lm2#L3977):**
+**Форма вызова [`simple_cell_s`](../ml.lm2#L6699):**
 
 ```lm2
 ml\nnom\simple_cell_s(input_config)
@@ -6871,15 +7135,17 @@ ml\nnom\simple_cell_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t softmax_build ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`softmax_build`](../ml.lm2#L6268):**
+**Форма вызова [`softmax_build`](../ml.lm2#L6998):**
 
 ```lm2
 ml\nnom\softmax_build(input_layer)
@@ -6899,7 +7165,9 @@ ml\nnom\softmax_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t softmax_run ( nnom_layer_t * layer )
@@ -6907,9 +7175,9 @@ nnom_status_t softmax_run ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`softmax_run`](../ml.lm2#L6274):**
+**Форма вызова [`softmax_run`](../ml.lm2#L7004):**
 
 ```lm2
 ml\nnom\softmax_run(input_layer)
@@ -6927,7 +7195,9 @@ ml\nnom\softmax_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_softmax_config_t_c1ed23005b` | — |
+| `config` | `@const_nnom_softmax_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * softmax_s ( const nnom_softmax_config_t * config )
@@ -6935,9 +7205,9 @@ nnom_layer_t * softmax_s ( const nnom_softmax_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`softmax_s`](../ml.lm2#L3988):**
+**Форма вызова [`softmax_s`](../ml.lm2#L6710):**
 
 ```lm2
 ml\nnom\softmax_s(input_config)
@@ -6958,13 +7228,15 @@ ml\nnom\softmax_s(input_config)
 | `h` | `size_t` | — |
 | `w` | `size_t` | — |
 
+**Тип результата LMX:** `nnom_3d_shape_t`.
+
 ```c
 nnom_3d_shape_t stride ( size_t h , size_t w )
 ```
 
-**Native result:** `nnom_3d_shape_t`.
+**Нативный результат:** `nnom_3d_shape_t`.
 
-**Форма вызова [`stride`](../ml.lm2#L6540):**
+**Форма вызова [`stride`](../ml.lm2#L7270):**
 
 ```lm2
 ml\nnom\stride(input_h input_w)
@@ -6984,15 +7256,17 @@ ml\nnom\stride(input_h input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t sub_run ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`sub_run`](../ml.lm2#L6279):**
+**Форма вызова [`sub_run`](../ml.lm2#L7009):**
 
 ```lm2
 ml\nnom\sub_run(input_layer)
@@ -7012,15 +7286,17 @@ ml\nnom\sub_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_matrix_config_t_1390dc8cd5` | — |
+| `config` | `@const_nnom_matrix_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * sub_s ( const nnom_matrix_config_t * config )
 ```
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`sub_s`](../ml.lm2#L3932):**
+**Форма вызова [`sub_s`](../ml.lm2#L6654):**
 
 ```lm2
 ml\nnom\sub_s(input_config)
@@ -7040,7 +7316,9 @@ ml\nnom\sub_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t sumpool_build ( nnom_layer_t * layer )
@@ -7048,9 +7326,9 @@ nnom_status_t sumpool_build ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`sumpool_build`](../ml.lm2#L6285):**
+**Форма вызова [`sumpool_build`](../ml.lm2#L7015):**
 
 ```lm2
 ml\nnom\sumpool_build(input_layer)
@@ -7068,7 +7346,9 @@ ml\nnom\sumpool_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t sumpool_run ( nnom_layer_t * layer )
@@ -7076,9 +7356,9 @@ nnom_status_t sumpool_run ( nnom_layer_t * layer )
 
 объединение сумм, format Q с динамическим изменением, должен использоваться на последнем уровне перед softmax в текущей версии
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`sumpool_run`](../ml.lm2#L6291):**
+**Форма вызова [`sumpool_run`](../ml.lm2#L7021):**
 
 ```lm2
 ml\nnom\sumpool_run(input_layer)
@@ -7096,7 +7376,9 @@ ml\nnom\sumpool_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_pool_config_t_ba3ecbc48d` | — |
+| `config` | `@const_nnom_pool_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * sumpool_s ( const nnom_pool_config_t * config )
@@ -7104,9 +7386,9 @@ nnom_layer_t * sumpool_s ( const nnom_pool_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`sumpool_s`](../ml.lm2#L3955):**
+**Форма вызова [`sumpool_s`](../ml.lm2#L6677):**
 
 ```lm2
 ml\nnom\sumpool_s(input_config)
@@ -7124,8 +7406,8 @@ ml\nnom\sumpool_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `des` | `@c.nnom_tensor_t` | — |
-| `src` | `@c.nnom_tensor_t` | — |
+| `des` | `@nnom_tensor_t` | — |
+| `src` | `@nnom_tensor_t` | — |
 
 ```c
 void tensor_chw2hwc_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
@@ -7135,9 +7417,9 @@ void tensor_chw2hwc_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
 
 поддерживает только format изменения 3D-тензора с CHW на HWC
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tensor_chw2hwc_q7`](../ml.lm2#L6481):**
+**Форма вызова [`tensor_chw2hwc_q7`](../ml.lm2#L7211):**
 
 ```lm2
 ml\nnom\tensor_chw2hwc_q7(input_des input_src)
@@ -7155,8 +7437,10 @@ ml\nnom\tensor_chw2hwc_q7(input_des input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `des` | `@c.nnom_tensor_t` | — |
-| `src` | `@c.nnom_tensor_t` | — |
+| `des` | `@nnom_tensor_t` | — |
+| `src` | `@nnom_tensor_t` | — |
+
+**Тип результата LMX:** `@nnom_tensor_t`.
 
 ```c
 nnom_tensor_t * tensor_cpy_attr ( nnom_tensor_t * des , nnom_tensor_t * src )
@@ -7164,9 +7448,9 @@ nnom_tensor_t * tensor_cpy_attr ( nnom_tensor_t * des , nnom_tensor_t * src )
 
 перед этим этот method копирует атрибуты тензора в новый тензор, для src и des tensor уже должны быть установлены QTYPE и NUM_OF_DIM. Обратите внимание: тензоры должны иметь одинаковую длину. этот method не копирует данные pointer memory (мы назначим memory позже после сборки)
 
-**Native result:** `nnom_tensor_t *`.
+**Нативный результат:** `nnom_tensor_t *`.
 
-**Форма вызова [`tensor_cpy_attr`](../ml.lm2#L6470):**
+**Форма вызова [`tensor_cpy_attr`](../ml.lm2#L7200):**
 
 ```lm2
 ml\nnom\tensor_cpy_attr(input_des input_src)
@@ -7184,15 +7468,17 @@ ml\nnom\tensor_cpy_attr(input_des input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.nnom_tensor_t` | — |
+| `t` | `@nnom_tensor_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t tensor_get_num_channel ( nnom_tensor_t * t )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`tensor_get_num_channel`](../ml.lm2#L6497):**
+**Форма вызова [`tensor_get_num_channel`](../ml.lm2#L7227):**
 
 ```lm2
 ml\nnom\tensor_get_num_channel(input_t)
@@ -7212,8 +7498,8 @@ ml\nnom\tensor_get_num_channel(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `des` | `@c.nnom_tensor_t` | — |
-| `src` | `@c.nnom_tensor_t` | — |
+| `des` | `@nnom_tensor_t` | — |
+| `src` | `@nnom_tensor_t` | — |
 
 ```c
 void tensor_hwc2chw_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
@@ -7223,9 +7509,9 @@ void tensor_hwc2chw_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
 
 изменить format с CHW на HWC форму данных, входные данные, выходные данные
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tensor_hwc2chw_q7`](../ml.lm2#L6488):**
+**Форма вызова [`tensor_hwc2chw_q7`](../ml.lm2#L7218):**
 
 ```lm2
 ml\nnom\tensor_hwc2chw_q7(input_des input_src)
@@ -7243,12 +7529,14 @@ ml\nnom\tensor_hwc2chw_q7(input_des input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.nnom_tensor_t` | — |
-| `dec_bit` | `@c.nnom_qformat_param_t` | — |
-| `offset` | `@c.nnom_qformat_param_t` | — |
-| `dim` | `@c.nnom_shape_data_t` | — |
-| `num_dim` | `c.uint32_t` | — |
-| `bitwidth` | `c.uint8_t` | — |
+| `t` | `@nnom_tensor_t` | — |
+| `dec_bit` | `@nnom_qformat_param_t` | — |
+| `offset` | `@nnom_qformat_param_t` | — |
+| `dim` | `@nnom_shape_data_t` | — |
+| `num_dim` | `uint32_t` | — |
+| `bitwidth` | `uint8_t` | — |
+
+**Тип результата LMX:** `@nnom_tensor_t`.
 
 ```c
 nnom_tensor_t * tensor_set_attr ( nnom_tensor_t * t , nnom_qformat_param_t * dec_bit , nnom_qformat_param_t * offset , nnom_shape_data_t * dim , uint32_t num_dim , uint8_t bitwidth )
@@ -7256,9 +7544,9 @@ nnom_tensor_t * tensor_set_attr ( nnom_tensor_t * t , nnom_qformat_param_t * dec
 
 установить тензор по pointer для тензора с квантованным type NNOM_QTYPE_PER_AXIS
 
-**Native result:** `nnom_tensor_t *`.
+**Нативный результат:** `nnom_tensor_t *`.
 
-**Форма вызова [`tensor_set_attr`](../ml.lm2#L5572):**
+**Форма вызова [`tensor_set_attr`](../ml.lm2#L5761):**
 
 ```lm2
 ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
@@ -7276,12 +7564,14 @@ ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.nnom_tensor_t` | — |
-| `dec_bit` | `c.nnom_qformat_param_t` | — |
-| `offset` | `c.nnom_qformat_param_t` | — |
-| `dim` | `@c.nnom_shape_data_t` | — |
-| `num_dim` | `c.uint32_t` | — |
-| `bitwidth` | `c.uint8_t` | — |
+| `t` | `@nnom_tensor_t` | — |
+| `dec_bit` | `nnom_qformat_param_t` | — |
+| `offset` | `nnom_qformat_param_t` | — |
+| `dim` | `@nnom_shape_data_t` | — |
+| `num_dim` | `uint32_t` | — |
+| `bitwidth` | `uint8_t` | — |
+
+**Тип результата LMX:** `@nnom_tensor_t`.
 
 ```c
 nnom_tensor_t * tensor_set_attr_v ( nnom_tensor_t * t , nnom_qformat_param_t dec_bit , nnom_qformat_param_t offset , nnom_shape_data_t * dim , uint32_t num_dim , uint8_t bitwidth )
@@ -7289,9 +7579,9 @@ nnom_tensor_t * tensor_set_attr_v ( nnom_tensor_t * t , nnom_qformat_param_t dec
 
 установить тензор по значению для тензора с квантованным type NNOM_QTYPE_PER_TENSOR
 
-**Native result:** `nnom_tensor_t *`.
+**Нативный результат:** `nnom_tensor_t *`.
 
-**Форма вызова [`tensor_set_attr_v`](../ml.lm2#L5551):**
+**Форма вызова [`tensor_set_attr_v`](../ml.lm2#L5740):**
 
 ```lm2
 ml\nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
@@ -7309,7 +7599,9 @@ ml\nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.nnom_tensor_t` | — |
+| `t` | `@nnom_tensor_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t tensor_size ( nnom_tensor_t * t )
@@ -7317,9 +7609,9 @@ size_t tensor_size ( nnom_tensor_t * t )
 
 размер тензора
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`tensor_size`](../ml.lm2#L6503):**
+**Форма вызова [`tensor_size`](../ml.lm2#L7233):**
 
 ```lm2
 ml\nnom\tensor_size(input_t)
@@ -7337,15 +7629,17 @@ ml\nnom\tensor_size(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.nnom_tensor_t` | — |
+| `t` | `@nnom_tensor_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t tensor_size_byte ( nnom_tensor_t * t )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`tensor_size_byte`](../ml.lm2#L6508):**
+**Форма вызова [`tensor_size_byte`](../ml.lm2#L7238):**
 
 ```lm2
 ml\nnom\tensor_size_byte(input_t)
@@ -7365,7 +7659,9 @@ ml\nnom\tensor_size_byte(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t upsample_build ( nnom_layer_t * layer )
@@ -7373,9 +7669,9 @@ nnom_status_t upsample_build ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`upsample_build`](../ml.lm2#L6297):**
+**Форма вызова [`upsample_build`](../ml.lm2#L7027):**
 
 ```lm2
 ml\nnom\upsample_build(input_layer)
@@ -7393,7 +7689,9 @@ ml\nnom\upsample_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t upsample_run ( nnom_layer_t * layer )
@@ -7401,9 +7699,9 @@ nnom_status_t upsample_run ( nnom_layer_t * layer )
 
 выборка, или так называемая развязка
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`upsample_run`](../ml.lm2#L6303):**
+**Форма вызова [`upsample_run`](../ml.lm2#L7033):**
 
 ```lm2
 ml\nnom\upsample_run(input_layer)
@@ -7421,7 +7719,9 @@ ml\nnom\upsample_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_upsample_config_t_999c13603f` | — |
+| `config` | `@const_nnom_upsample_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * upsample_s ( const nnom_upsample_config_t * config )
@@ -7429,9 +7729,9 @@ nnom_layer_t * upsample_s ( const nnom_upsample_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`upsample_s`](../ml.lm2#L3999):**
+**Форма вызова [`upsample_s`](../ml.lm2#L6721):**
 
 ```lm2
 ml\nnom\upsample_s(input_config)
@@ -7449,7 +7749,9 @@ ml\nnom\upsample_s(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t zero_padding_build ( nnom_layer_t * layer )
@@ -7457,9 +7759,9 @@ nnom_status_t zero_padding_build ( nnom_layer_t * layer )
 
 method
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`zero_padding_build`](../ml.lm2#L6309):**
+**Форма вызова [`zero_padding_build`](../ml.lm2#L7039):**
 
 ```lm2
 ml\nnom\zero_padding_build(input_layer)
@@ -7477,15 +7779,17 @@ ml\nnom\zero_padding_build(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**Тип результата LMX:** `nnom_status_t`.
 
 ```c
 nnom_status_t zero_padding_run ( nnom_layer_t * layer )
 ```
 
-**Native result:** `nnom_status_t`.
+**Нативный результат:** `nnom_status_t`.
 
-**Форма вызова [`zero_padding_run`](../ml.lm2#L6314):**
+**Форма вызова [`zero_padding_run`](../ml.lm2#L7044):**
 
 ```lm2
 ml\nnom\zero_padding_run(input_layer)
@@ -7505,7 +7809,9 @@ ml\nnom\zero_padding_run(input_layer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_zero_padding_config_t_ec861fbe62` | — |
+| `config` | `@const_nnom_zero_padding_config_t` | — |
+
+**Тип результата LMX:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * zeropadding_s ( const nnom_zero_padding_config_t * config )
@@ -7513,9 +7819,9 @@ nnom_layer_t * zeropadding_s ( const nnom_zero_padding_config_t * config )
 
 API
 
-**Native result:** `nnom_layer_t *`.
+**Нативный результат:** `nnom_layer_t *`.
 
-**Форма вызова [`zeropadding_s`](../ml.lm2#L4010):**
+**Форма вызова [`zeropadding_s`](../ml.lm2#L6732):**
 
 ```lm2
 ml\nnom\zeropadding_s(input_config)

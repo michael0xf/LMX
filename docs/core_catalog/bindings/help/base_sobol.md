@@ -15,6 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 |---|---|---|
 | `n` | `int` | [in] the integer to be measured. N should be nonnegative. If N is nonpositive, I4_BIT_HI1 will always be 0. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sobol_i4_bit_hi1 ( int n )
 ```
@@ -29,7 +31,7 @@ random\sobol\lmx_sobol_i4_bit_hi1(1024)
 
 Source-grounded example from the component help. Expected result: 11. Execution: NOT_RUN.
 
-**Call shape [`lmx_sobol_i4_bit_hi1`](../random.lm2#L2992):**
+**Call shape [`lmx_sobol_i4_bit_hi1`](../random.lm2#L3291):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_bit_hi1(input_n)
@@ -49,13 +51,15 @@ Source: [lmx_sobol.h:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `n` | `int` | [in] the integer to be measured. N should be nonnegative. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sobol_i4_bit_lo0 ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_i4_bit_lo0`](../random.lm2#L2997):**
+**Call shape [`lmx_sobol_i4_bit_lo0`](../random.lm2#L3296):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_bit_lo0(input_n)
@@ -75,7 +79,7 @@ Source: [lmx_sobol.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `dim_num` | `int` | — |
 | `seed` | `@int` | — |
-| `quasi` | `c.lmx_base_sobol_float_2198e14e15` | — |
+| `quasi` | `float_array_parameter` | — |
 
 ```c
 void lmx_sobol_i4_sobol ( int dim_num , int * seed , float quasi [ ] )
@@ -83,7 +87,7 @@ void lmx_sobol_i4_sobol ( int dim_num , int * seed , float quasi [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sobol_i4_sobol`](../random.lm2#L3066):**
+**Call shape [`lmx_sobol_i4_sobol`](../random.lm2#L3370):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
@@ -107,13 +111,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `n` | `int` | — |
 | `skip` | `int` | — |
 
+**LMX result type:** `@float`.
+
 ```c
 float * lmx_sobol_i4_sobol_generate ( int m , int n , int skip )
 ```
 
 **Native result:** `float *`.
 
-**Call shape [`lmx_sobol_i4_sobol_generate`](../random.lm2#L2983):**
+**Call shape [`lmx_sobol_i4_sobol_generate`](../random.lm2#L3281):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
@@ -137,13 +143,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `c` | `int` | [in] the limits of the interval. (argument 2 of the source group `a, b`). |
 | `seed` | `@int` | [in,out] the "seed" value, which should NOT be 0. On output, SEED has been updated. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sobol_i4_uniform ( int b , int c , int * seed )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_i4_uniform`](../random.lm2#L3053):**
+**Call shape [`lmx_sobol_i4_uniform`](../random.lm2#L3357):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
@@ -161,7 +169,9 @@ Source: [lmx_sobol.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
+| `n` | `longlong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_sobol_i8_bit_hi1 ( long long int n )
@@ -169,7 +179,7 @@ int lmx_sobol_i8_bit_hi1 ( long long int n )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_i8_bit_hi1`](../random.lm2#L2922):**
+**Call shape [`lmx_sobol_i8_bit_hi1`](../random.lm2#L3323):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_bit_hi1(input_n)
@@ -189,7 +199,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
+| `n` | `longlong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_sobol_i8_bit_lo0 ( long long int n )
@@ -197,7 +209,7 @@ int lmx_sobol_i8_bit_lo0 ( long long int n )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_i8_bit_lo0`](../random.lm2#L2927):**
+**Call shape [`lmx_sobol_i8_bit_lo0`](../random.lm2#L3328):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_bit_lo0(input_n)
@@ -217,8 +229,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `i1` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
-| `i2` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
+| `i1` | `longlong` | — |
+| `i2` | `longlong` | — |
+
+**LMX result type:** `longlong`.
 
 ```c
 long long int lmx_sobol_i8_max ( long long int i1 , long long int i2 )
@@ -226,7 +240,7 @@ long long int lmx_sobol_i8_max ( long long int i1 , long long int i2 )
 
 **Native result:** `long long int`.
 
-**Call shape [`lmx_sobol_i8_max`](../random.lm2#L2907):**
+**Call shape [`lmx_sobol_i8_max`](../random.lm2#L3308):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_max(input_i1 input_i2)
@@ -246,8 +260,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `i1` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
-| `i2` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
+| `i1` | `longlong` | — |
+| `i2` | `longlong` | — |
+
+**LMX result type:** `longlong`.
 
 ```c
 long long int lmx_sobol_i8_min ( long long int i1 , long long int i2 )
@@ -255,7 +271,7 @@ long long int lmx_sobol_i8_min ( long long int i1 , long long int i2 )
 
 **Native result:** `long long int`.
 
-**Call shape [`lmx_sobol_i8_min`](../random.lm2#L2913):**
+**Call shape [`lmx_sobol_i8_min`](../random.lm2#L3314):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_min(input_i1 input_i2)
@@ -276,8 +292,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dim_num` | `int` | — |
-| `seed` | `c.lmx_base_sobol_long_long_int_62532b666f` | — |
-| `quasi` | `c.lmx_base_sobol_double_0738b3c8e5` | — |
+| `seed` | `@longlong` | — |
+| `quasi` | `double_array_parameter` | — |
 
 ```c
 void lmx_sobol_i8_sobol ( int dim_num , long long int * seed , double quasi [ ] )
@@ -285,7 +301,7 @@ void lmx_sobol_i8_sobol ( int dim_num , long long int * seed , double quasi [ ] 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sobol_i8_sobol`](../random.lm2#L3039):**
+**Call shape [`lmx_sobol_i8_sobol`](../random.lm2#L3383):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
@@ -309,13 +325,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `n` | `int` | — |
 | `skip` | `int` | — |
 
+**LMX result type:** `@double`.
+
 ```c
 double * lmx_sobol_i8_sobol_generate ( int m , int n , int skip )
 ```
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_sobol_i8_sobol_generate`](../random.lm2#L2970):**
+**Call shape [`lmx_sobol_i8_sobol_generate`](../random.lm2#L3268):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
@@ -335,9 +353,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
-| `c` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
+| `b` | `longlong` | — |
+| `c` | `longlong` | — |
 | `seed` | `@int` | [in,out] the "seed" value, which should NOT be 0. On output, SEED has been updated. |
+
+**LMX result type:** `longlong`.
 
 ```c
 long long int lmx_sobol_i8_uniform ( long long int b , long long int c , int * seed )
@@ -345,7 +365,7 @@ long long int lmx_sobol_i8_uniform ( long long int b , long long int c , int * s
 
 **Native result:** `long long int`.
 
-**Call shape [`lmx_sobol_i8_uniform`](../random.lm2#L3011):**
+**Call shape [`lmx_sobol_i8_uniform`](../random.lm2#L3397):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
@@ -365,13 +385,15 @@ Source: [lmx_sobol.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `x` | `float` | [in] the value. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sobol_r4_nint ( float x )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_r4_nint`](../random.lm2#L2947):**
+**Call shape [`lmx_sobol_r4_nint`](../random.lm2#L3245):**
 
 ```lm2
 random\sobol\lmx_sobol_r4_nint(input_x)
@@ -391,13 +413,15 @@ Source: [lmx_sobol.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `seed` | `@int` | [in,out] the "seed" value. Normally, this value should not be 0. On output, SEED has been updated. |
 
+**LMX result type:** `float`.
+
 ```c
 float lmx_sobol_r4_uniform_01 ( int * seed )
 ```
 
 **Native result:** `float`.
 
-**Call shape [`lmx_sobol_r4_uniform_01`](../random.lm2#L3085):**
+**Call shape [`lmx_sobol_r4_uniform_01`](../random.lm2#L3418):**
 
 ```lm2
 random\sobol\lmx_sobol_r4_uniform_01(input_seed)
@@ -417,13 +441,15 @@ Source: [lmx_sobol.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `x` | `double` | [in] the value. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sobol_r8_nint ( double x )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_r8_nint`](../random.lm2#L2937):**
+**Call shape [`lmx_sobol_r8_nint`](../random.lm2#L3235):**
 
 ```lm2
 random\sobol\lmx_sobol_r8_nint(input_x)
@@ -443,13 +469,15 @@ Source: [lmx_sobol.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `seed` | `@int` | [in,out] the "seed" value. Normally, this value should not be 0. On output, SEED has been updated. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_sobol_r8_uniform_01 ( int * seed )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_sobol_r8_uniform_01`](../random.lm2#L3076):**
+**Call shape [`lmx_sobol_r8_uniform_01`](../random.lm2#L3408):**
 
 ```lm2
 random\sobol\lmx_sobol_r8_uniform_01(input_seed)
@@ -467,10 +495,10 @@ Source: [lmx_sobol.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `output_filename` | `c.lmx_base_sobol_readonly_char_e1e8393f87` | [in] the output filename. |
+| `output_filename` | `const_char_ptr` | [in] the output filename. |
 | `m` | `int` | [in] the spatial dimension. |
 | `n` | `int` | [in] the number of points. |
-| `table` | `c.lmx_base_sobol_double_0738b3c8e5` | [in] the table data. |
+| `table` | `double_array_parameter` | [in] the table data. |
 
 ```c
 void lmx_sobol_r8mat_write ( const char * output_filename , int m , int n , double table [ ] )
@@ -478,7 +506,7 @@ void lmx_sobol_r8mat_write ( const char * output_filename , int m , int n , doub
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sobol_r8mat_write`](../random.lm2#L3026):**
+**Call shape [`lmx_sobol_r8mat_write`](../random.lm2#L3343):**
 
 ```lm2
 random\sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_table)
@@ -498,13 +526,15 @@ Source: [lmx_sobol.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `dim_num` | `int` | [in] the spatial dimension. Only values of 1 through 13 will result in useful responses. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sobol_tau_sobol ( int dim_num )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_tau_sobol`](../random.lm2#L2957):**
+**Call shape [`lmx_sobol_tau_sobol`](../random.lm2#L3255):**
 
 ```lm2
 random\sobol\lmx_sobol_tau_sobol(input_dim_num)

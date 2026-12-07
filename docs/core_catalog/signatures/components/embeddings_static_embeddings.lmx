@@ -3,11 +3,11 @@
 
 C99Signatures_embeddings_static_embeddings:
     Facades:
-        lmx_embedding_status_string :: ml\embedding\static_embeddings\c_lmx_embedding_status\status_to_c_lmx_embeddings_static_embeddings_readonly_char_2076a29110
-        lmx_static_embeddings_encode_ids :: ml\embedding\static_embeddings\mixed_c_lmx_embeddings_static_embeddings_readonly_lmx_embedding_tabl_4754c51e44d5\table_ids_token_count_normalize_output_output_count_to_c_lmx_embedding_status
+        lmx_embedding_status_string :: ml\embedding\static_embeddings\lmx_embedding_status_arguments\status_to_const_char_ptr
+        lmx_static_embeddings_encode_ids :: ml\embedding\static_embeddings\mixed_ref_const_lmx_embedding_table_const_uint32_t_ptr_size_t_int_ref_float_size_t\table_ids_token_count_normalize_output_output_count_to_lmx_embedding_status
     Native:
-        lmx_embedding_status_string :: ml\embedding\static_embeddings\c_lmx_embedding_status\status_to_c_lmx_embeddings_static_embeddings_readonly_char_2076a29110
-        lmx_static_embeddings_encode_ids :: ml\embedding\static_embeddings\mixed_c_lmx_embeddings_static_embeddings_readonly_lmx_embedding_tabl_4754c51e44d5\table_ids_token_count_normalize_output_output_count_to_c_lmx_embedding_status
+        lmx_embedding_status_string :: ml\embedding\static_embeddings\lmx_embedding_status_arguments\status_to_const_char_ptr
+        lmx_static_embeddings_encode_ids :: ml\embedding\static_embeddings\mixed_ref_const_lmx_embedding_table_const_uint32_t_ptr_size_t_int_ref_float_size_t\table_ids_token_count_normalize_output_output_count_to_lmx_embedding_status
 
 C99SignatureIndex_embeddings_static_embeddings:
     []char: format "lmx.named-c-contracts.v1"

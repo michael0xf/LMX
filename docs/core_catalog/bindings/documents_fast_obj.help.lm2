@@ -4,6 +4,7 @@ C99Help_documents_fast_obj:
     []char: component "documents:fast_obj"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/documents_fast_obj.lmx"
     []char: methodGuide "help/documents_fast_obj.md#method-capi_5849ffce6b154bdf"
     Brief:
@@ -13,8 +14,8 @@ C99Help_documents_fast_obj:
         []char: nativeSymbol "fast_obj_read_with_callbacks"
         []char: cDeclaration "fastObjMesh * fast_obj_read_with_callbacks ( const char * path , const fastObjCallbacks * callbacks , void * user_data )"
         []char: nativeResult "fastObjMesh *"
-        []char: resultModel "@c.fastObjMesh"
-        []char: adapterResult "@c.fastObjMesh"
+        []char: resultModel "@fastObjMesh"
+        []char: adapterResult "@fastObjMesh"
         []char: version "v1.3"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -49,10 +50,10 @@ C99Help_documents_fast_obj:
     ---
     Examples:
         usage:
-            c.lmx_documents_fast_obj_readonly_char_e97410b82a: path
-            c.lmx_documents_fast_obj_readonly_fastObjCallbacks_8af222888f: callbacks
+            const_char_ptr: path
+            @image\scene\fast_obj\const_fastObjCallbacks: callbacks
             @: user_data
-            return: @c.fastObjMesh
+            return: @image\scene\fast_obj\fastObjMesh
             run:
                 return: image\scene\fast_obj_read_with_callbacks(path callbacks user_data)
     ---
@@ -64,15 +65,15 @@ C99Help_documents_fast_obj:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Check the explicit rejection of an absent file-callback table before I/O."
         behavior:
-            c.lmx_documents_fast_obj_readonly_char_e97410b82a: path
-            c.lmx_documents_fast_obj_readonly_fastObjCallbacks_8af222888f: callbacks
+            const_char_ptr: path
+            @image\scene\fast_obj\const_fastObjCallbacks: callbacks
             @: user_data
             return: int
             check:
-                c.lmx_documents_fast_obj_readonly_char_e97410b82a: input00_00 path
-                c.lmx_documents_fast_obj_readonly_fastObjCallbacks_8af222888f: input00_01 callbacks
+                const_char_ptr: input00_00 path
+                @image\scene\fast_obj\const_fastObjCallbacks: input00_01 callbacks
                 @: input00_02 user_data
-                @c.fastObjMesh: actual00 C99Help_documents_fast_obj\Examples\usage\run(input00_00 input00_01 input00_02)
+                @image\scene\fast_obj\fastObjMesh: actual00 C99Help_documents_fast_obj\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != 0
                     return: 0
                 return: 1

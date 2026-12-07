@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@c.mtar_t` | — |
+| `tar` | `@mtar_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mtar_close ( mtar_t * tar )
@@ -21,7 +23,7 @@ int mtar_close ( mtar_t * tar )
 
 **Native result:** `int`.
 
-**Call shape [`mtar_close`](../archive.lm2#L6725):**
+**Call shape [`mtar_close`](../archive.lm2#L8329):**
 
 ```lm2
 archive\microtar\mtar_close(input_tar)
@@ -41,7 +43,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@c.mtar_t` | — |
+| `tar` | `@mtar_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mtar_finalize ( mtar_t * tar )
@@ -49,7 +53,7 @@ int mtar_finalize ( mtar_t * tar )
 
 **Native result:** `int`.
 
-**Call shape [`mtar_finalize`](../archive.lm2#L6730):**
+**Call shape [`mtar_finalize`](../archive.lm2#L8334):**
 
 ```lm2
 archive\microtar\mtar_finalize(input_tar)
@@ -69,9 +73,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@c.mtar_t` | — |
-| `name` | `c.lmx_systems_microtar_readonly_char_2bd54a6f3c` | — |
-| `h` | `@c.mtar_header_t` | — |
+| `tar` | `@mtar_t` | — |
+| `name` | `const_char_ptr` | — |
+| `h` | `@mtar_header_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mtar_find ( mtar_t * tar , const char * name , mtar_header_t * h )
@@ -79,7 +85,7 @@ int mtar_find ( mtar_t * tar , const char * name , mtar_header_t * h )
 
 **Native result:** `int`.
 
-**Call shape [`mtar_find`](../archive.lm2#L6637):**
+**Call shape [`mtar_find`](../archive.lm2#L8221):**
 
 ```lm2
 archive\microtar\mtar_find(input_tar input_name input_h)
@@ -99,7 +105,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@c.mtar_t` | — |
+| `tar` | `@mtar_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mtar_next ( mtar_t * tar )
@@ -107,7 +115,7 @@ int mtar_next ( mtar_t * tar )
 
 **Native result:** `int`.
 
-**Call shape [`mtar_next`](../archive.lm2#L6735):**
+**Call shape [`mtar_next`](../archive.lm2#L8339):**
 
 ```lm2
 archive\microtar\mtar_next(input_tar)
@@ -127,9 +135,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@c.mtar_t` | — |
-| `filename` | `c.lmx_systems_microtar_readonly_char_2bd54a6f3c` | — |
-| `mode` | `c.lmx_systems_microtar_readonly_char_2bd54a6f3c` | — |
+| `tar` | `@mtar_t` | — |
+| `filename` | `const_char_ptr` | — |
+| `mode` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mtar_open ( mtar_t * tar , const char * filename , const char * mode )
@@ -137,7 +147,7 @@ int mtar_open ( mtar_t * tar , const char * filename , const char * mode )
 
 **Native result:** `int`.
 
-**Call shape [`mtar_open`](../archive.lm2#L6623):**
+**Call shape [`mtar_open`](../archive.lm2#L8207):**
 
 ```lm2
 archive\microtar\mtar_open(input_tar input_filename input_mode)
@@ -157,9 +167,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@c.mtar_t` | — |
+| `tar` | `@mtar_t` | — |
 | `ptr` | `@` | — |
-| `size` | `unsigned` | — |
+| `size` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mtar_read_data ( mtar_t * tar , void * ptr , unsigned size )
@@ -167,7 +179,7 @@ int mtar_read_data ( mtar_t * tar , void * ptr , unsigned size )
 
 **Native result:** `int`.
 
-**Call shape [`mtar_read_data`](../archive.lm2#L6691):**
+**Call shape [`mtar_read_data`](../archive.lm2#L8263):**
 
 ```lm2
 archive\microtar\mtar_read_data(input_tar input_ptr input_size)
@@ -187,8 +199,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@c.mtar_t` | — |
-| `h` | `@c.mtar_header_t` | — |
+| `tar` | `@mtar_t` | — |
+| `h` | `@mtar_header_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mtar_read_header ( mtar_t * tar , mtar_header_t * h )
@@ -196,7 +210,7 @@ int mtar_read_header ( mtar_t * tar , mtar_header_t * h )
 
 **Native result:** `int`.
 
-**Call shape [`mtar_read_header`](../archive.lm2#L6703):**
+**Call shape [`mtar_read_header`](../archive.lm2#L8287):**
 
 ```lm2
 archive\microtar\mtar_read_header(input_tar input_h)
@@ -216,7 +230,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@c.mtar_t` | — |
+| `tar` | `@mtar_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mtar_rewind ( mtar_t * tar )
@@ -224,7 +240,7 @@ int mtar_rewind ( mtar_t * tar )
 
 **Native result:** `int`.
 
-**Call shape [`mtar_rewind`](../archive.lm2#L6740):**
+**Call shape [`mtar_rewind`](../archive.lm2#L8344):**
 
 ```lm2
 archive\microtar\mtar_rewind(input_tar)
@@ -244,8 +260,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@c.mtar_t` | — |
-| `pos` | `unsigned` | — |
+| `tar` | `@mtar_t` | — |
+| `pos` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mtar_seek ( mtar_t * tar , unsigned pos )
@@ -253,7 +271,7 @@ int mtar_seek ( mtar_t * tar , unsigned pos )
 
 **Native result:** `int`.
 
-**Call shape [`mtar_seek`](../archive.lm2#L6715):**
+**Call shape [`mtar_seek`](../archive.lm2#L8299):**
 
 ```lm2
 archive\microtar\mtar_seek(input_tar input_pos)
@@ -275,13 +293,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `err` | `int` | — |
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 const char * mtar_strerror ( int err )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`mtar_strerror`](../archive.lm2#L6597):**
+**Call shape [`mtar_strerror`](../archive.lm2#L8181):**
 
 ```lm2
 archive\microtar\mtar_strerror(input_err)
@@ -301,9 +321,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@c.mtar_t` | — |
-| `data` | `c.lmx_systems_microtar_readonly_void_c89180ec7e` | — |
-| `size` | `unsigned` | — |
+| `tar` | `@mtar_t` | — |
+| `data` | `const_void_ptr` | — |
+| `size` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mtar_write_data ( mtar_t * tar , const void * data , unsigned size )
@@ -311,7 +333,7 @@ int mtar_write_data ( mtar_t * tar , const void * data , unsigned size )
 
 **Native result:** `int`.
 
-**Call shape [`mtar_write_data`](../archive.lm2#L6677):**
+**Call shape [`mtar_write_data`](../archive.lm2#L8249):**
 
 ```lm2
 archive\microtar\mtar_write_data(input_tar input_data input_size)
@@ -331,8 +353,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@c.mtar_t` | — |
-| `name` | `c.lmx_systems_microtar_readonly_char_2bd54a6f3c` | — |
+| `tar` | `@mtar_t` | — |
+| `name` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mtar_write_dir_header ( mtar_t * tar , const char * name )
@@ -340,7 +364,7 @@ int mtar_write_dir_header ( mtar_t * tar , const char * name )
 
 **Native result:** `int`.
 
-**Call shape [`mtar_write_dir_header`](../archive.lm2#L6609):**
+**Call shape [`mtar_write_dir_header`](../archive.lm2#L8193):**
 
 ```lm2
 archive\microtar\mtar_write_dir_header(input_tar input_name)
@@ -360,9 +384,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@c.mtar_t` | — |
-| `name` | `c.lmx_systems_microtar_readonly_char_2bd54a6f3c` | — |
-| `size` | `unsigned` | — |
+| `tar` | `@mtar_t` | — |
+| `name` | `const_char_ptr` | — |
+| `size` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mtar_write_file_header ( mtar_t * tar , const char * name , unsigned size )
@@ -370,7 +396,7 @@ int mtar_write_file_header ( mtar_t * tar , const char * name , unsigned size )
 
 **Native result:** `int`.
 
-**Call shape [`mtar_write_file_header`](../archive.lm2#L6651):**
+**Call shape [`mtar_write_file_header`](../archive.lm2#L8235):**
 
 ```lm2
 archive\microtar\mtar_write_file_header(input_tar input_name input_size)
@@ -390,8 +416,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tar` | `@c.mtar_t` | — |
-| `h` | `c.lmx_systems_microtar_readonly_mtar_header_t_3c79f01fbe` | — |
+| `tar` | `@mtar_t` | — |
+| `h` | `@const_mtar_header_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mtar_write_header ( mtar_t * tar , const mtar_header_t * h )
@@ -399,7 +427,7 @@ int mtar_write_header ( mtar_t * tar , const mtar_header_t * h )
 
 **Native result:** `int`.
 
-**Call shape [`mtar_write_header`](../archive.lm2#L6663):**
+**Call shape [`mtar_write_header`](../archive.lm2#L8275):**
 
 ```lm2
 archive\microtar\mtar_write_header(input_tar input_h)

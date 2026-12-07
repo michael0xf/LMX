@@ -4,6 +4,7 @@ C99Help_base_wavelib:
     []char: component "base:wavelib"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_wavelib.lmx"
     []char: methodGuide "help/base_wavelib.md#method-capi_083f8084ae837c48"
     Brief:

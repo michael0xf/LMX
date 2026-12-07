@@ -10,11 +10,11 @@ Group: `document\binary`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| CMP | [Help](../../docs/core_catalog/bindings/archives_cmp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L604) | Read and write MessagePack through caller-supplied I/O callbacks. |
-| MPack | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L2466) | MessagePack readers, writers, tags and trees. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L14374) | Byte swapping for fixed-width numeric values. |
-| QCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L7817) | CBOR encoding and decoding with semantic tags. |
-| TinyCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L14425) | A compact CBOR encoder and decoder with caller-supplied memory buffers and explicit error results. |
+| CMP | [Help](../../docs/core_catalog/bindings/archives_cmp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L644) | Read and write MessagePack through caller-supplied I/O callbacks. |
+| MPack | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L2566) | MessagePack readers, writers, tags and trees. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L15034) | Byte swapping for fixed-width numeric values. |
+| QCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L8297) | CBOR encoding and decoding with semantic tags. |
+| TinyCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L15115) | A compact CBOR encoder and decoder with caller-supplied memory buffers and explicit error results. |
 
 <a id="purpose-values"></a>
 ## Types and values
@@ -29,9 +29,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 | `buffer`, `buffer_size` | A container index/count or result buffer with its length. In TinyCBOR, next receives the position after the string/value that was read. |
 | `num`, `d`, `arg1`, `i`, `x`, `b`, `f`, `u` | A scalar used to build a tag, or a number whose bytes are swapped. For SDL_Swap*, arg1 is the number itself, not an array address. |
 
-- [`document\binary\Swap16`](../../docs/core_catalog/bindings/document.lm2#L14382)
+- [`document\binary\Swap16`](../../docs/core_catalog/bindings/document.lm2#L15052)
 
-  **Call shape [`SDL_Swap16`](../../docs/core_catalog/bindings/document.lm2#L14382):**
+  **Call shape [`SDL_Swap16`](../../docs/core_catalog/bindings/document.lm2#L15052):**
 
   ```lm2
   document\binary\sdl\Swap16(input_arg1)
@@ -43,9 +43,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dd0247853a9ed5b4).
 
-- [`document\binary\Swap32`](../../docs/core_catalog/bindings/document.lm2#L14392)
+- [`document\binary\Swap32`](../../docs/core_catalog/bindings/document.lm2#L15072)
 
-  **Call shape [`SDL_Swap32`](../../docs/core_catalog/bindings/document.lm2#L14392):**
+  **Call shape [`SDL_Swap32`](../../docs/core_catalog/bindings/document.lm2#L15072):**
 
   ```lm2
   document\binary\sdl\Swap32(input_arg1)
@@ -57,9 +57,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1c31924966645fd).
 
-- [`document\binary\Swap64`](../../docs/core_catalog/bindings/document.lm2#L14402)
+- [`document\binary\Swap64`](../../docs/core_catalog/bindings/document.lm2#L15092)
 
-  **Call shape [`SDL_Swap64`](../../docs/core_catalog/bindings/document.lm2#L14402):**
+  **Call shape [`SDL_Swap64`](../../docs/core_catalog/bindings/document.lm2#L15092):**
 
   ```lm2
   document\binary\sdl\Swap64(input_arg1)
@@ -71,13 +71,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eaea77c5039271de).
 
-- [`document\binary\SwapFloat`](../../docs/core_catalog/bindings/document.lm2#L14414)
+- [`document\binary\SwapFloat`](../../docs/core_catalog/bindings/document.lm2#L15104)
 
   Byte-swap a floating point number.
 
   **Result:** x, with its bytes in the opposite endian order.
 
-  **Call shape [`SDL_SwapFloat`](../../docs/core_catalog/bindings/document.lm2#L14414):**
+  **Call shape [`SDL_SwapFloat`](../../docs/core_catalog/bindings/document.lm2#L15104):**
 
   ```lm2
   document\binary\sdl\SwapFloat(input_x)
@@ -89,11 +89,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe01c7bc3ced75fa).
 
-- [`document\binary\cbor_value_is_boolean`](../../docs/core_catalog/bindings/document.lm2#L14504)
+- [`document\binary\cbor_value_is_boolean`](../../docs/core_catalog/bindings/document.lm2#L16118)
 
   Booleans
 
-  **Call shape [`cbor_value_is_boolean`](../../docs/core_catalog/bindings/document.lm2#L14504):**
+  **Call shape [`cbor_value_is_boolean`](../../docs/core_catalog/bindings/document.lm2#L16118):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_boolean(input_value)
@@ -105,9 +105,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_2ac31514c16c4bb6).
 
-- [`document\binary\cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L14515)
+- [`document\binary\cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L16129)
 
-  **Call shape [`cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L14515):**
+  **Call shape [`cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L16129):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_double(input_value)
@@ -119,9 +119,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_32d87554f8cac0c0).
 
-- [`document\binary\cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L14520)
+- [`document\binary\cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L16134)
 
-  **Call shape [`cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L14520):**
+  **Call shape [`cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L16134):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_float(input_value)
@@ -133,11 +133,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_f2ffd961da556af2).
 
-- [`document\binary\cbor_value_is_half_float`](../../docs/core_catalog/bindings/document.lm2#L14526)
+- [`document\binary\cbor_value_is_half_float`](../../docs/core_catalog/bindings/document.lm2#L16140)
 
   Floating point
 
-  **Call shape [`cbor_value_is_half_float`](../../docs/core_catalog/bindings/document.lm2#L14526):**
+  **Call shape [`cbor_value_is_half_float`](../../docs/core_catalog/bindings/document.lm2#L16140):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_half_float(input_value)
@@ -149,11 +149,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_0f41aa2e09f7fe52).
 
-- [`document\binary\cbor_value_is_integer`](../../docs/core_catalog/bindings/document.lm2#L14532)
+- [`document\binary\cbor_value_is_integer`](../../docs/core_catalog/bindings/document.lm2#L16146)
 
   Integers
 
-  **Call shape [`cbor_value_is_integer`](../../docs/core_catalog/bindings/document.lm2#L14532):**
+  **Call shape [`cbor_value_is_integer`](../../docs/core_catalog/bindings/document.lm2#L16146):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_integer(input_value)
@@ -165,9 +165,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_774c9801f967b7b7).
 
-- [`document\binary\cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L14547)
+- [`document\binary\cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L16161)
 
-  **Call shape [`cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L14547):**
+  **Call shape [`cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L16161):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_negative_integer(input_value)
@@ -179,9 +179,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_21099cffbce46150).
 
-- [`document\binary\cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L14580)
+- [`document\binary\cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L16194)
 
-  **Call shape [`cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L14580):**
+  **Call shape [`cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L16194):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
@@ -193,9 +193,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_a152960d8960cc9f).
 
-- [`document\binary\cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L720)
+- [`document\binary\cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2064)
 
-  **Call shape [`cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L720):**
+  **Call shape [`cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2064):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_bool(input_obj input_b)
@@ -207,9 +207,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_20e4b5ec0be71f3b).
 
-- [`document\binary\cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L883)
+- [`document\binary\cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L1972)
 
-  **Call shape [`cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L883):**
+  **Call shape [`cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L1972):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_double(input_obj input_d)
@@ -221,9 +221,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_f663c09d77551222).
 
-- [`document\binary\cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L895)
+- [`document\binary\cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L1984)
 
-  **Call shape [`cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L895):**
+  **Call shape [`cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L1984):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_float(input_obj input_f)
@@ -235,9 +235,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_6b360e7e2776082f).
 
-- [`document\binary\cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L744)
+- [`document\binary\cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L2008)
 
-  **Call shape [`cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L744):**
+  **Call shape [`cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L2008):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_int(input_obj input_i)
@@ -249,9 +249,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_d80f076aa2057ba9).
 
-- [`document\binary\cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L762)
+- [`document\binary\cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2026)
 
-  **Call shape [`cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L762):**
+  **Call shape [`cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2026):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_sinteger(input_obj input_d)
@@ -263,9 +263,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_442eb744dfa1c7d2).
 
-- [`document\binary\cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L812)
+- [`document\binary\cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L2088)
 
-  **Call shape [`cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L812):**
+  **Call shape [`cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L2088):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_uint(input_obj input_i)
@@ -277,9 +277,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_883053314cf11aa8).
 
-- [`document\binary\cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L853)
+- [`document\binary\cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2129)
 
-  **Call shape [`cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L853):**
+  **Call shape [`cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2129):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_uinteger(input_obj input_u)
@@ -291,9 +291,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_fdcd079d931ab1d3).
 
-- [`document\binary\cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L622)
+- [`document\binary\cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L2228)
 
-  **Call shape [`cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L622):**
+  **Call shape [`cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L2228):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_bool(input_obj)
@@ -305,9 +305,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_00fbcc382aa185d3).
 
-- [`document\binary\cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L632)
+- [`document\binary\cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L2238)
 
-  **Call shape [`cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L632):**
+  **Call shape [`cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L2238):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_double(input_obj)
@@ -319,9 +319,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_56eefb40807336ef).
 
-- [`document\binary\cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L642)
+- [`document\binary\cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L2248)
 
-  **Call shape [`cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L642):**
+  **Call shape [`cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L2248):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_float(input_obj)
@@ -333,9 +333,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_92faedb4bd201a55).
 
-- [`document\binary\cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L647)
+- [`document\binary\cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L2253)
 
-  **Call shape [`cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L647):**
+  **Call shape [`cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L2253):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_int(input_obj)
@@ -347,9 +347,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_17b1de9630b7c7c5).
 
-- [`document\binary\cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L678)
+- [`document\binary\cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2284)
 
-  **Call shape [`cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L678):**
+  **Call shape [`cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2284):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_sinteger(input_obj)
@@ -361,9 +361,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_41246de74ca34323).
 
-- [`document\binary\cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L693)
+- [`document\binary\cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L2299)
 
-  **Call shape [`cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L693):**
+  **Call shape [`cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L2299):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_uint(input_obj)
@@ -375,9 +375,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_b0b69161659ae720).
 
-- [`document\binary\cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L698)
+- [`document\binary\cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2304)
 
-  **Call shape [`cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L698):**
+  **Call shape [`cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2304):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_uinteger(input_obj)
@@ -389,11 +389,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_a63029ee591e75fe).
 
-- [`document\binary\mpack_node_bool`](../../docs/core_catalog/bindings/document.lm2#L2694)
+- [`document\binary\mpack_node_bool`](../../docs/core_catalog/bindings/document.lm2#L5741)
 
   Returns the bool value of the node. If this node is not of the correct type, false is returned and mpack_error_type is raised.
 
-  **Call shape [`mpack_node_bool`](../../docs/core_catalog/bindings/document.lm2#L2694):**
+  **Call shape [`mpack_node_bool`](../../docs/core_catalog/bindings/document.lm2#L5741):**
 
   ```lm2
   document\binary\mpack\mpack_node_bool(input_node)
@@ -405,11 +405,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ce02b7a2c86b3c41).
 
-- [`document\binary\mpack_node_double`](../../docs/core_catalog/bindings/document.lm2#L2906)
+- [`document\binary\mpack_node_double`](../../docs/core_catalog/bindings/document.lm2#L5599)
 
   Returns the double value of the node. The underlying value can be an integer, float or double; the value is converted to a double.
 
-  **Call shape [`mpack_node_double`](../../docs/core_catalog/bindings/document.lm2#L2906):**
+  **Call shape [`mpack_node_double`](../../docs/core_catalog/bindings/document.lm2#L5599):**
 
   ```lm2
   document\binary\mpack\mpack_node_double(input_node)
@@ -421,11 +421,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_6aac51c75d0f5278).
 
-- [`document\binary\mpack_node_double_strict`](../../docs/core_catalog/bindings/document.lm2#L2913)
+- [`document\binary\mpack_node_double_strict`](../../docs/core_catalog/bindings/document.lm2#L5606)
 
   Returns the double value of the node. The underlying value must be a float or double, not an integer. This ensures no loss of precision can occur.
 
-  **Call shape [`mpack_node_double_strict`](../../docs/core_catalog/bindings/document.lm2#L2913):**
+  **Call shape [`mpack_node_double_strict`](../../docs/core_catalog/bindings/document.lm2#L5606):**
 
   ```lm2
   document\binary\mpack\mpack_node_double_strict(input_node)
@@ -437,11 +437,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_6bb53feff265e377).
 
-- [`document\binary\mpack_node_float`](../../docs/core_catalog/bindings/document.lm2#L2924)
+- [`document\binary\mpack_node_float`](../../docs/core_catalog/bindings/document.lm2#L5617)
 
   Returns the float value of the node. The underlying value can be an integer, float or double; the value is converted to a float.
 
-  **Call shape [`mpack_node_float`](../../docs/core_catalog/bindings/document.lm2#L2924):**
+  **Call shape [`mpack_node_float`](../../docs/core_catalog/bindings/document.lm2#L5617):**
 
   ```lm2
   document\binary\mpack\mpack_node_float(input_node)
@@ -453,11 +453,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_af0b15b7790bbe91).
 
-- [`document\binary\mpack_node_float_strict`](../../docs/core_catalog/bindings/document.lm2#L2931)
+- [`document\binary\mpack_node_float_strict`](../../docs/core_catalog/bindings/document.lm2#L5624)
 
   Returns the float value of the node. The underlying value must be a float, not a double or an integer. This ensures no loss of precision can occur.
 
-  **Call shape [`mpack_node_float_strict`](../../docs/core_catalog/bindings/document.lm2#L2931):**
+  **Call shape [`mpack_node_float_strict`](../../docs/core_catalog/bindings/document.lm2#L5624):**
 
   ```lm2
   document\binary\mpack\mpack_node_float_strict(input_node)
@@ -469,11 +469,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4b04ad0b331df716).
 
-- [`document\binary\mpack_node_i16`](../../docs/core_catalog/bindings/document.lm2#L2717)
+- [`document\binary\mpack_node_i16`](../../docs/core_catalog/bindings/document.lm2#L5645)
 
   Returns the 16-bit signed value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
-  **Call shape [`mpack_node_i16`](../../docs/core_catalog/bindings/document.lm2#L2717):**
+  **Call shape [`mpack_node_i16`](../../docs/core_catalog/bindings/document.lm2#L5645):**
 
   ```lm2
   document\binary\mpack\mpack_node_i16(input_node)
@@ -485,11 +485,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a7ed9dadfaab1940).
 
-- [`document\binary\mpack_node_i32`](../../docs/core_catalog/bindings/document.lm2#L2728)
+- [`document\binary\mpack_node_i32`](../../docs/core_catalog/bindings/document.lm2#L5656)
 
   Returns the 32-bit signed value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
-  **Call shape [`mpack_node_i32`](../../docs/core_catalog/bindings/document.lm2#L2728):**
+  **Call shape [`mpack_node_i32`](../../docs/core_catalog/bindings/document.lm2#L5656):**
 
   ```lm2
   document\binary\mpack\mpack_node_i32(input_node)
@@ -501,11 +501,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7630c3d72d5f80c0).
 
-- [`document\binary\mpack_node_i64`](../../docs/core_catalog/bindings/document.lm2#L2739)
+- [`document\binary\mpack_node_i64`](../../docs/core_catalog/bindings/document.lm2#L5667)
 
   Returns the 64-bit signed value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
-  **Call shape [`mpack_node_i64`](../../docs/core_catalog/bindings/document.lm2#L2739):**
+  **Call shape [`mpack_node_i64`](../../docs/core_catalog/bindings/document.lm2#L5667):**
 
   ```lm2
   document\binary\mpack\mpack_node_i64(input_node)
@@ -517,11 +517,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_12a442d19496eb1d).
 
-- [`document\binary\mpack_node_i8`](../../docs/core_catalog/bindings/document.lm2#L2762)
+- [`document\binary\mpack_node_i8`](../../docs/core_catalog/bindings/document.lm2#L5690)
 
   Returns the 8-bit signed value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
-  **Call shape [`mpack_node_i8`](../../docs/core_catalog/bindings/document.lm2#L2762):**
+  **Call shape [`mpack_node_i8`](../../docs/core_catalog/bindings/document.lm2#L5690):**
 
   ```lm2
   document\binary\mpack\mpack_node_i8(input_node)
@@ -533,11 +533,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ae4c26f8b0f7656c).
 
-- [`document\binary\mpack_node_int`](../../docs/core_catalog/bindings/document.lm2#L2941)
+- [`document\binary\mpack_node_int`](../../docs/core_catalog/bindings/document.lm2#L5634)
 
   Returns the int value of the node.
 
-  **Call shape [`mpack_node_int`](../../docs/core_catalog/bindings/document.lm2#L2941):**
+  **Call shape [`mpack_node_int`](../../docs/core_catalog/bindings/document.lm2#L5634):**
 
   ```lm2
   document\binary\mpack\mpack_node_int(input_node)
@@ -549,11 +549,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_cd7a806da6e72490).
 
-- [`document\binary\mpack_node_map_contains_int`](../../docs/core_catalog/bindings/document.lm2#L3334)
+- [`document\binary\mpack_node_map_contains_int`](../../docs/core_catalog/bindings/document.lm2#L3040)
 
   Returns true if the given node map contains exactly one entry with the given integer key.
 
-  **Call shape [`mpack_node_map_contains_int`](../../docs/core_catalog/bindings/document.lm2#L3334):**
+  **Call shape [`mpack_node_map_contains_int`](../../docs/core_catalog/bindings/document.lm2#L3040):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
@@ -565,11 +565,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_49d24221fa5ea29c).
 
-- [`document\binary\mpack_node_map_contains_uint`](../../docs/core_catalog/bindings/document.lm2#L3500)
+- [`document\binary\mpack_node_map_contains_uint`](../../docs/core_catalog/bindings/document.lm2#L3247)
 
   Returns true if the given node map contains exactly one entry with the given unsigned integer key.
 
-  **Call shape [`mpack_node_map_contains_uint`](../../docs/core_catalog/bindings/document.lm2#L3500):**
+  **Call shape [`mpack_node_map_contains_uint`](../../docs/core_catalog/bindings/document.lm2#L3247):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_contains_uint(input_node input_num)
@@ -581,13 +581,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_cc8771a224cf82b3).
 
-- [`document\binary\mpack_node_map_int`](../../docs/core_catalog/bindings/document.lm2#L3312)
+- [`document\binary\mpack_node_map_int`](../../docs/core_catalog/bindings/document.lm2#L3018)
 
   Returns the value node in the given map for the given integer key.
 
   **Result:** The value node for the given key, or a nil node in case of error
 
-  **Call shape [`mpack_node_map_int`](../../docs/core_catalog/bindings/document.lm2#L3312):**
+  **Call shape [`mpack_node_map_int`](../../docs/core_catalog/bindings/document.lm2#L3018):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_int(input_node input_num)
@@ -599,14 +599,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_267a029e11ae0277).
 
-- [`document\binary\mpack_node_map_int_optional`](../../docs/core_catalog/bindings/document.lm2#L3322)
+- [`document\binary\mpack_node_map_int_optional`](../../docs/core_catalog/bindings/document.lm2#L3028)
 
   Returns the value node in the given map for the given integer key, or a missing node if the map does not contain the given key.
 
   **Result:** The value node for the given key, or a missing node if the key does
   not exist, or a nil node in case of error
 
-  **Call shape [`mpack_node_map_int_optional`](../../docs/core_catalog/bindings/document.lm2#L3322):**
+  **Call shape [`mpack_node_map_int_optional`](../../docs/core_catalog/bindings/document.lm2#L3028):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
@@ -618,13 +618,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_14c75f56627f68b5).
 
-- [`document\binary\mpack_node_map_uint`](../../docs/core_catalog/bindings/document.lm2#L3478)
+- [`document\binary\mpack_node_map_uint`](../../docs/core_catalog/bindings/document.lm2#L3225)
 
   Returns the value node in the given map for the given unsigned integer key.
 
   **Result:** The value node for the given key, or a nil node in case of error
 
-  **Call shape [`mpack_node_map_uint`](../../docs/core_catalog/bindings/document.lm2#L3478):**
+  **Call shape [`mpack_node_map_uint`](../../docs/core_catalog/bindings/document.lm2#L3225):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_uint(input_node input_num)
@@ -636,14 +636,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_29dfc06e65708c01).
 
-- [`document\binary\mpack_node_map_uint_optional`](../../docs/core_catalog/bindings/document.lm2#L3488)
+- [`document\binary\mpack_node_map_uint_optional`](../../docs/core_catalog/bindings/document.lm2#L3235)
 
   Returns the value node in the given map for the given unsigned integer key, or a missing node if the map does not contain the given key.
 
   **Result:** The value node for the given key, or a missing node if the key does
   not exist, or a nil node in case of error
 
-  **Call shape [`mpack_node_map_uint_optional`](../../docs/core_catalog/bindings/document.lm2#L3488):**
+  **Call shape [`mpack_node_map_uint_optional`](../../docs/core_catalog/bindings/document.lm2#L3235):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
@@ -655,11 +655,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_52ed19c92f1e2d73).
 
-- [`document\binary\mpack_node_print`](../../docs/core_catalog/bindings/document.lm2#L3020)
+- [`document\binary\mpack_node_print`](../../docs/core_catalog/bindings/document.lm2#L5903)
 
   Deprecated.
 
-  **Call shape [`mpack_node_print`](../../docs/core_catalog/bindings/document.lm2#L3020):**
+  **Call shape [`mpack_node_print`](../../docs/core_catalog/bindings/document.lm2#L5903):**
 
   ```lm2
   document\binary\mpack\mpack_node_print(input_node)
@@ -671,11 +671,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e76dfc26f5fe8800).
 
-- [`document\binary\mpack_node_print_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3527)
+- [`document\binary\mpack_node_print_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3094)
 
   Converts a node to a pseudo-JSON string for debugging purposes, placing the result in the given buffer with a null-terminator.
 
-  **Call shape [`mpack_node_print_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3527):**
+  **Call shape [`mpack_node_print_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3094):**
 
   ```lm2
   document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
@@ -687,11 +687,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2851b6ad43af7e3c).
 
-- [`document\binary\mpack_node_print_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3464)
+- [`document\binary\mpack_node_print_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3067)
 
   Converts a node to pseudo-JSON for debugging purposes, calling the given callback as many times as is necessary to output the character data.
 
-  **Call shape [`mpack_node_print_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3464):**
+  **Call shape [`mpack_node_print_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3067):**
 
   ```lm2
   document\binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
@@ -703,11 +703,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_3ba239ecef69a9a5).
 
-- [`document\binary\mpack_node_print_to_file`](../../docs/core_catalog/bindings/document.lm2#L3512)
+- [`document\binary\mpack_node_print_to_file`](../../docs/core_catalog/bindings/document.lm2#L3079)
 
   Converts a node to pseudo-JSON for debugging purposes and pretty-prints it to the given file.
 
-  **Call shape [`mpack_node_print_to_file`](../../docs/core_catalog/bindings/document.lm2#L3512):**
+  **Call shape [`mpack_node_print_to_file`](../../docs/core_catalog/bindings/document.lm2#L3079):**
 
   ```lm2
   document\binary\mpack\mpack_node_print_to_file(input_node input_file)
@@ -719,11 +719,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2acf1e6dcb89e3d6).
 
-- [`document\binary\mpack_node_print_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L3026)
+- [`document\binary\mpack_node_print_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L5909)
 
   Converts a node to pseudo-JSON for debugging purposes and pretty-prints it to stdout.
 
-  **Call shape [`mpack_node_print_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L3026):**
+  **Call shape [`mpack_node_print_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L5909):**
 
   ```lm2
   document\binary\mpack\mpack_node_print_to_stdout(input_node)
@@ -735,11 +735,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_70c1eb797761d023).
 
-- [`document\binary\mpack_node_raw_double`](../../docs/core_catalog/bindings/document.lm2#L2877)
+- [`document\binary\mpack_node_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5846)
 
   Returns the double value of the node as a raw uint64_t. The underlying value must be a double, not a float or an integer.
 
-  **Call shape [`mpack_node_raw_double`](../../docs/core_catalog/bindings/document.lm2#L2877):**
+  **Call shape [`mpack_node_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5846):**
 
   ```lm2
   document\binary\mpack\mpack_node_raw_double(input_node)
@@ -751,11 +751,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a819f082658d0cf9).
 
-- [`document\binary\mpack_node_raw_float`](../../docs/core_catalog/bindings/document.lm2#L2852)
+- [`document\binary\mpack_node_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5821)
 
   Returns the float value of the node as a raw uint32_t. The underlying value must be a float, not a double or an integer.
 
-  **Call shape [`mpack_node_raw_float`](../../docs/core_catalog/bindings/document.lm2#L2852):**
+  **Call shape [`mpack_node_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5821):**
 
   ```lm2
   document\binary\mpack\mpack_node_raw_float(input_node)
@@ -767,11 +767,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_20cdfb6b3cc0bdbd).
 
-- [`document\binary\mpack_node_u16`](../../docs/core_catalog/bindings/document.lm2#L2835)
+- [`document\binary\mpack_node_u16`](../../docs/core_catalog/bindings/document.lm2#L5804)
 
   Returns the 16-bit unsigned value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
-  **Call shape [`mpack_node_u16`](../../docs/core_catalog/bindings/document.lm2#L2835):**
+  **Call shape [`mpack_node_u16`](../../docs/core_catalog/bindings/document.lm2#L5804):**
 
   ```lm2
   document\binary\mpack\mpack_node_u16(input_node)
@@ -783,11 +783,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_73c41ffaea13c991).
 
-- [`document\binary\mpack_node_u32`](../../docs/core_catalog/bindings/document.lm2#L2866)
+- [`document\binary\mpack_node_u32`](../../docs/core_catalog/bindings/document.lm2#L5835)
 
   Returns the 32-bit unsigned value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
-  **Call shape [`mpack_node_u32`](../../docs/core_catalog/bindings/document.lm2#L2866):**
+  **Call shape [`mpack_node_u32`](../../docs/core_catalog/bindings/document.lm2#L5835):**
 
   ```lm2
   document\binary\mpack\mpack_node_u32(input_node)
@@ -799,11 +799,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_73cc9837de91176b).
 
-- [`document\binary\mpack_node_u64`](../../docs/core_catalog/bindings/document.lm2#L2884)
+- [`document\binary\mpack_node_u64`](../../docs/core_catalog/bindings/document.lm2#L5853)
 
   Returns the 64-bit unsigned value of the node. If this node is not of a compatible type, `mpack_error_type` is raised, and zero is returned.
 
-  **Call shape [`mpack_node_u64`](../../docs/core_catalog/bindings/document.lm2#L2884):**
+  **Call shape [`mpack_node_u64`](../../docs/core_catalog/bindings/document.lm2#L5853):**
 
   ```lm2
   document\binary\mpack\mpack_node_u64(input_node)
@@ -815,11 +815,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fa11fb96ebcf9c2c).
 
-- [`document\binary\mpack_node_u8`](../../docs/core_catalog/bindings/document.lm2#L2895)
+- [`document\binary\mpack_node_u8`](../../docs/core_catalog/bindings/document.lm2#L5864)
 
   Returns the 8-bit unsigned value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
-  **Call shape [`mpack_node_u8`](../../docs/core_catalog/bindings/document.lm2#L2895):**
+  **Call shape [`mpack_node_u8`](../../docs/core_catalog/bindings/document.lm2#L5864):**
 
   ```lm2
   document\binary\mpack\mpack_node_u8(input_node)
@@ -831,11 +831,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_5e5a3dff5f1d9352).
 
-- [`document\binary\mpack_node_uint`](../../docs/core_catalog/bindings/document.lm2#L2981)
+- [`document\binary\mpack_node_uint`](../../docs/core_catalog/bindings/document.lm2#L5793)
 
   Returns the unsigned int value of the node.
 
-  **Call shape [`mpack_node_uint`](../../docs/core_catalog/bindings/document.lm2#L2981):**
+  **Call shape [`mpack_node_uint`](../../docs/core_catalog/bindings/document.lm2#L5793):**
 
   ```lm2
   document\binary\mpack\mpack_node_uint(input_node)
@@ -847,11 +847,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9b568e7f7aa5d815).
 
-- [`document\binary\mpack_shorten_raw_double_to_float`](../../docs/core_catalog/bindings/document.lm2#L3115)
+- [`document\binary\mpack_shorten_raw_double_to_float`](../../docs/core_catalog/bindings/document.lm2#L6917)
 
   Performs a manual shortening conversion on the raw 64-bit representation of a double. This is useful for parsing doubles on platforms that only support floats (such as AVR.)
 
-  **Call shape [`mpack_shorten_raw_double_to_float`](../../docs/core_catalog/bindings/document.lm2#L3115):**
+  **Call shape [`mpack_shorten_raw_double_to_float`](../../docs/core_catalog/bindings/document.lm2#L6917):**
 
   ```lm2
   document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
@@ -863,9 +863,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_847b2dbd2ac695ee).
 
-- [`document\binary\mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L2474)
+- [`document\binary\mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L6163)
 
-  **Call shape [`mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L2474):**
+  **Call shape [`mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L6163):**
 
   ```lm2
   document\binary\mpack\mpack_tag_bool(input_value)
@@ -877,11 +877,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_caf86b5385a99251).
 
-- [`document\binary\mpack_tag_bool_value`](../../docs/core_catalog/bindings/document.lm2#L6274)
+- [`document\binary\mpack_tag_bool_value`](../../docs/core_catalog/bindings/document.lm2#L6566)
 
   Gets the boolean value of a bool-type tag. The tag must be of type @ref mpack_type_bool.
 
-  **Call shape [`mpack_tag_bool_value`](../../docs/core_catalog/bindings/document.lm2#L6274):**
+  **Call shape [`mpack_tag_bool_value`](../../docs/core_catalog/bindings/document.lm2#L6566):**
 
   ```lm2
   document\binary\mpack\mpack_tag_bool_value(input_tag)
@@ -893,9 +893,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_5d1fbdd6b9a35e90).
 
-- [`document\binary\mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L3140)
+- [`document\binary\mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L2712)
 
-  **Call shape [`mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L3140):**
+  **Call shape [`mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L2712):**
 
   ```lm2
   document\binary\mpack\mpack_tag_double(input_value)
@@ -907,9 +907,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_62a311f8283fbbd0).
 
-- [`document\binary\mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L3150)
+- [`document\binary\mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L2722)
 
-  **Call shape [`mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L3150):**
+  **Call shape [`mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L2722):**
 
   ```lm2
   document\binary\mpack\mpack_tag_float(input_value)
@@ -921,9 +921,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f2a08b00038e367b).
 
-- [`document\binary\mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2519)
+- [`document\binary\mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2761)
 
-  **Call shape [`mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2519):**
+  **Call shape [`mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2761):**
 
   ```lm2
   document\binary\mpack\mpack_tag_int(input_value)
@@ -935,11 +935,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4e55c5905d5c51a7).
 
-- [`document\binary\mpack_tag_int_value`](../../docs/core_catalog/bindings/document.lm2#L6284)
+- [`document\binary\mpack_tag_int_value`](../../docs/core_catalog/bindings/document.lm2#L6536)
 
   Gets the signed integer value of an int-type tag.
 
-  **Call shape [`mpack_tag_int_value`](../../docs/core_catalog/bindings/document.lm2#L6284):**
+  **Call shape [`mpack_tag_int_value`](../../docs/core_catalog/bindings/document.lm2#L6536):**
 
   ```lm2
   document\binary\mpack\mpack_tag_int_value(input_tag)
@@ -951,11 +951,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_3ba1f55bc3aebff7).
 
-- [`document\binary\mpack_tag_make_bool`](../../docs/core_catalog/bindings/document.lm2#L2480)
+- [`document\binary\mpack_tag_make_bool`](../../docs/core_catalog/bindings/document.lm2#L6169)
 
   Generates a bool tag.
 
-  **Call shape [`mpack_tag_make_bool`](../../docs/core_catalog/bindings/document.lm2#L2480):**
+  **Call shape [`mpack_tag_make_bool`](../../docs/core_catalog/bindings/document.lm2#L6169):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_bool(input_value)
@@ -967,11 +967,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_dc4fb3e1a2c63181).
 
-- [`document\binary\mpack_tag_make_int`](../../docs/core_catalog/bindings/document.lm2#L2525)
+- [`document\binary\mpack_tag_make_int`](../../docs/core_catalog/bindings/document.lm2#L2767)
 
   Generates a signed int tag.
 
-  **Call shape [`mpack_tag_make_int`](../../docs/core_catalog/bindings/document.lm2#L2525):**
+  **Call shape [`mpack_tag_make_int`](../../docs/core_catalog/bindings/document.lm2#L2767):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_int(input_value)
@@ -1003,11 +1003,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d228c55915d190b9).
 
-- [`document\binary\mpack_tag_make_uint`](../../docs/core_catalog/bindings/document.lm2#L3125)
+- [`document\binary\mpack_tag_make_uint`](../../docs/core_catalog/bindings/document.lm2#L6927)
 
   Generates an unsigned int tag.
 
-  **Call shape [`mpack_tag_make_uint`](../../docs/core_catalog/bindings/document.lm2#L3125):**
+  **Call shape [`mpack_tag_make_uint`](../../docs/core_catalog/bindings/document.lm2#L6927):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_uint(input_value)
@@ -1035,9 +1035,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_035698215d372cec).
 
-- [`document\binary\mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L3130)
+- [`document\binary\mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L6932)
 
-  **Call shape [`mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L3130):**
+  **Call shape [`mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L6932):**
 
   ```lm2
   document\binary\mpack\mpack_tag_uint(input_value)
@@ -1049,11 +1049,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_0e5fb588f15ceb00).
 
-- [`document\binary\mpack_tag_uint_value`](../../docs/core_catalog/bindings/document.lm2#L6354)
+- [`document\binary\mpack_tag_uint_value`](../../docs/core_catalog/bindings/document.lm2#L6616)
 
   Gets the unsigned integer value of a uint-type tag.
 
-  **Call shape [`mpack_tag_uint_value`](../../docs/core_catalog/bindings/document.lm2#L6354):**
+  **Call shape [`mpack_tag_uint_value`](../../docs/core_catalog/bindings/document.lm2#L6616):**
 
   ```lm2
   document\binary\mpack\mpack_tag_uint_value(input_tag)
@@ -1073,11 +1073,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 | `node`, `it`, `obj`, `value`, `tag`, `map`, `element`, `child` | A format node, value or tag. An iterator selects the current item; child/element identifies a nested item during traversal. |
 | `count`, `size`, `buffer`, `index`, `maxsize`, `length`, `bufsize`, `out` | A container index/count or result buffer with its length. In TinyCBOR, next receives the position after the string/value that was read. |
 
-- [`document\binary\cbor_value_advance`](../../docs/core_catalog/bindings/document.lm2#L15370)
+- [`document\binary\cbor_value_advance`](../../docs/core_catalog/bindings/document.lm2#L16013)
 
   Advances the CBOR value `it` by one element, skipping over containers. Unlike cbor_value_advance_fixed(), this function can be called on a CBOR value of any type. However, if the type is a container (map or array) or a string with a chunked payload, this function will not run in constant time and will recurse into itself (it will run on O(n) time for the number of elements or chunks and will use O(n) memory for the number of nested containers).
 
-  **Call shape [`cbor_value_advance`](../../docs/core_catalog/bindings/document.lm2#L15370):**
+  **Call shape [`cbor_value_advance`](../../docs/core_catalog/bindings/document.lm2#L16013):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_advance(input_it)
@@ -1089,11 +1089,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_2937b388cc5104b3).
 
-- [`document\binary\cbor_value_advance_fixed`](../../docs/core_catalog/bindings/document.lm2#L15377)
+- [`document\binary\cbor_value_advance_fixed`](../../docs/core_catalog/bindings/document.lm2#L16020)
 
   Advances the CBOR value `it` by one fixed-size position. Fixed-size types are: integers, tags, simple types (including boolean, null and undefined values) and floating point types.
 
-  **Call shape [`cbor_value_advance_fixed`](../../docs/core_catalog/bindings/document.lm2#L15377):**
+  **Call shape [`cbor_value_advance_fixed`](../../docs/core_catalog/bindings/document.lm2#L16020):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_advance_fixed(input_it)
@@ -1105,11 +1105,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_784ecb09187f3ec5).
 
-- [`document\binary\cbor_value_enter_container`](../../docs/core_catalog/bindings/document.lm2#L14787)
+- [`document\binary\cbor_value_enter_container`](../../docs/core_catalog/bindings/document.lm2#L15727)
 
   Creates a CborValue iterator pointing to the first element of the container represented by `it` and saves it in `recursed.` The `it` container object needs to be kept and passed again to cbor_value_leave_container() in order to continue iterating past this container.
 
-  **Call shape [`cbor_value_enter_container`](../../docs/core_catalog/bindings/document.lm2#L14787):**
+  **Call shape [`cbor_value_enter_container`](../../docs/core_catalog/bindings/document.lm2#L15727):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
@@ -1121,11 +1121,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_2c632f573490ee80).
 
-- [`document\binary\cbor_value_is_array`](../../docs/core_catalog/bindings/document.lm2#L14498)
+- [`document\binary\cbor_value_is_array`](../../docs/core_catalog/bindings/document.lm2#L16112)
 
   Maps and arrays
 
-  **Call shape [`cbor_value_is_array`](../../docs/core_catalog/bindings/document.lm2#L14498):**
+  **Call shape [`cbor_value_is_array`](../../docs/core_catalog/bindings/document.lm2#L16112):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_array(input_value)
@@ -1137,9 +1137,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_8f3aa4c4a6a23c81).
 
-- [`document\binary\cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L14470)
+- [`document\binary\cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L16093)
 
-  **Call shape [`cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L14470):**
+  **Call shape [`cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L16093):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_container(input_it)
@@ -1151,9 +1151,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_3aa2c0b16a842617).
 
-- [`document\binary\cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L14542)
+- [`document\binary\cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L16156)
 
-  **Call shape [`cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L14542):**
+  **Call shape [`cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L16156):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_map(input_value)
@@ -1165,11 +1165,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_abfe3251c653b054).
 
-- [`document\binary\cbor_value_leave_container`](../../docs/core_catalog/bindings/document.lm2#L15300)
+- [`document\binary\cbor_value_leave_container`](../../docs/core_catalog/bindings/document.lm2#L15570)
 
   Updates `it` to point to the next element after the container. The \a recursed object needs to point to the element obtained either by advancing the last element of the container (via cbor_value_advance(), cbor_value_advance_fixed(), a nested cbor_value_leave_container(), or the \c next pointer from cbor_value_copy_string() or cbor_value_dup_string()).
 
-  **Call shape [`cbor_value_leave_container`](../../docs/core_catalog/bindings/document.lm2#L15300):**
+  **Call shape [`cbor_value_leave_container`](../../docs/core_catalog/bindings/document.lm2#L15570):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
@@ -1181,11 +1181,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_76f4677539275bad).
 
-- [`document\binary\cbor_value_map_find_value`](../../docs/core_catalog/bindings/document.lm2#L14669)
+- [`document\binary\cbor_value_map_find_value`](../../docs/core_catalog/bindings/document.lm2#L15656)
 
   Attempts to find the value in map `map` that corresponds to the text string entry `string.` If the iterator `value` does not point to a CBOR map, the behaviour is undefined, so checking with `cbor_value_get_type` or \ref cbor_value_is_map is recommended.
 
-  **Call shape [`cbor_value_map_find_value`](../../docs/core_catalog/bindings/document.lm2#L14669):**
+  **Call shape [`cbor_value_map_find_value`](../../docs/core_catalog/bindings/document.lm2#L15656):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
@@ -1197,11 +1197,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_1d91494299aeb24a).
 
-- [`document\binary\cbor_value_to_pretty_advance`](../../docs/core_catalog/bindings/document.lm2#L15326)
+- [`document\binary\cbor_value_to_pretty_advance`](../../docs/core_catalog/bindings/document.lm2#L15584)
 
   Converts the current CBOR type pointed to by `value` to its textual representation and writes it to the `out` stream. If an error occurs, this function returns an error code similar to CborParsing.
 
-  **Call shape [`cbor_value_to_pretty_advance`](../../docs/core_catalog/bindings/document.lm2#L15326):**
+  **Call shape [`cbor_value_to_pretty_advance`](../../docs/core_catalog/bindings/document.lm2#L15584):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
@@ -1213,11 +1213,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_e28bd8f6a1c33db7).
 
-- [`document\binary\cbor_value_to_pretty_advance_flags`](../../docs/core_catalog/bindings/document.lm2#L15341)
+- [`document\binary\cbor_value_to_pretty_advance_flags`](../../docs/core_catalog/bindings/document.lm2#L15599)
 
   The following API requires a hosted C implementation (uses FILE*)
 
-  **Call shape [`cbor_value_to_pretty_advance_flags`](../../docs/core_catalog/bindings/document.lm2#L15341):**
+  **Call shape [`cbor_value_to_pretty_advance_flags`](../../docs/core_catalog/bindings/document.lm2#L15599):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
@@ -1229,9 +1229,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_4a8e7fb84e3628b4).
 
-- [`document\binary\cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L823)
+- [`document\binary\cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L2099)
 
-  **Call shape [`cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L823):**
+  **Call shape [`cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L2099):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_array(input_obj input_size)
@@ -1243,9 +1243,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_a349d6df85ff3434).
 
-- [`document\binary\cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L835)
+- [`document\binary\cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L2111)
 
-  **Call shape [`cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L835):**
+  **Call shape [`cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L2111):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_map(input_obj input_size)
@@ -1257,9 +1257,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_1b573a2e8fa7660f).
 
-- [`document\binary\cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L612)
+- [`document\binary\cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L2218)
 
-  **Call shape [`cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L612):**
+  **Call shape [`cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L2218):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_array(input_obj)
@@ -1271,9 +1271,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_91b77528e98c2eed).
 
-- [`document\binary\cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L663)
+- [`document\binary\cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L2269)
 
-  **Call shape [`cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L663):**
+  **Call shape [`cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L2269):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_map(input_obj)
@@ -1285,11 +1285,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_21d879cc75dcaa27).
 
-- [`document\binary\mpack_node_array_at`](../../docs/core_catalog/bindings/document.lm2#L3601)
+- [`document\binary\mpack_node_array_at`](../../docs/core_catalog/bindings/document.lm2#L3168)
 
   Returns the node in the given array at the given index. If the node is not an array, `mpack_error_type` is raised and a nil node is returned. If the given index is out of bounds, `mpack_error_data` is raised and a nil node is returned.
 
-  **Call shape [`mpack_node_array_at`](../../docs/core_catalog/bindings/document.lm2#L3601):**
+  **Call shape [`mpack_node_array_at`](../../docs/core_catalog/bindings/document.lm2#L3168):**
 
   ```lm2
   document\binary\mpack\mpack_node_array_at(input_node input_index)
@@ -1301,11 +1301,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_79df40cf6e596f3c).
 
-- [`document\binary\mpack_node_array_length`](../../docs/core_catalog/bindings/document.lm2#L2952)
+- [`document\binary\mpack_node_array_length`](../../docs/core_catalog/bindings/document.lm2#L5764)
 
   Returns the length of the given array node. Raises mpack_error_type and returns 0 if the given node is not an array.
 
-  **Call shape [`mpack_node_array_length`](../../docs/core_catalog/bindings/document.lm2#L2952):**
+  **Call shape [`mpack_node_array_length`](../../docs/core_catalog/bindings/document.lm2#L5764):**
 
   ```lm2
   document\binary\mpack\mpack_node_array_length(input_node)
@@ -1317,11 +1317,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7dae45329ca425ed).
 
-- [`document\binary\mpack_node_bin_data`](../../docs/core_catalog/bindings/document.lm2#L2772)
+- [`document\binary\mpack_node_bin_data`](../../docs/core_catalog/bindings/document.lm2#L5576)
 
   Returns a pointer to the data contained by this bin node.
 
-  **Call shape [`mpack_node_bin_data`](../../docs/core_catalog/bindings/document.lm2#L2772):**
+  **Call shape [`mpack_node_bin_data`](../../docs/core_catalog/bindings/document.lm2#L5576):**
 
   ```lm2
   document\binary\mpack\mpack_node_bin_data(input_node)
@@ -1333,11 +1333,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_93f14c8e733b5d77).
 
-- [`document\binary\mpack_node_bin_size`](../../docs/core_catalog/bindings/document.lm2#L2958)
+- [`document\binary\mpack_node_bin_size`](../../docs/core_catalog/bindings/document.lm2#L5770)
 
   Returns the number of bytes in the given bin node.
 
-  **Call shape [`mpack_node_bin_size`](../../docs/core_catalog/bindings/document.lm2#L2958):**
+  **Call shape [`mpack_node_bin_size`](../../docs/core_catalog/bindings/document.lm2#L5770):**
 
   ```lm2
   document\binary\mpack\mpack_node_bin_size(input_node)
@@ -1349,11 +1349,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_af3c39b2306fc97e).
 
-- [`document\binary\mpack_node_check_utf8`](../../docs/core_catalog/bindings/document.lm2#L2990)
+- [`document\binary\mpack_node_check_utf8`](../../docs/core_catalog/bindings/document.lm2#L5873)
 
   Checks that the given node contains a valid UTF-8 string.
 
-  **Call shape [`mpack_node_check_utf8`](../../docs/core_catalog/bindings/document.lm2#L2990):**
+  **Call shape [`mpack_node_check_utf8`](../../docs/core_catalog/bindings/document.lm2#L5873):**
 
   ```lm2
   document\binary\mpack\mpack_node_check_utf8(input_node)
@@ -1365,11 +1365,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b2b9103f80b2e8fb).
 
-- [`document\binary\mpack_node_check_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L2996)
+- [`document\binary\mpack_node_check_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5879)
 
   Checks that the given node contains a valid UTF-8 string with no NUL bytes.
 
-  **Call shape [`mpack_node_check_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L2996):**
+  **Call shape [`mpack_node_check_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5879):**
 
   ```lm2
   document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
@@ -1381,9 +1381,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_cb484e513fece29f).
 
-- [`document\binary\mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3587)
+- [`document\binary\mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3154)
 
-  **Call shape [`mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3587):**
+  **Call shape [`mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3154):**
 
   ```lm2
   document\binary\mpack\mpack_node_child(input_node input_child)
@@ -1395,11 +1395,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_00d8b877bd248087).
 
-- [`document\binary\mpack_node_copy_cstr`](../../docs/core_catalog/bindings/document.lm2#L3566)
+- [`document\binary\mpack_node_copy_cstr`](../../docs/core_catalog/bindings/document.lm2#L3133)
 
   Checks that the given node contains a string with no NUL bytes, copies the string into the given buffer, and adds a null terminator.
 
-  **Call shape [`mpack_node_copy_cstr`](../../docs/core_catalog/bindings/document.lm2#L3566):**
+  **Call shape [`mpack_node_copy_cstr`](../../docs/core_catalog/bindings/document.lm2#L3133):**
 
   ```lm2
   document\binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
@@ -1411,13 +1411,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ffdfde5972b41143).
 
-- [`document\binary\mpack_node_copy_data`](../../docs/core_catalog/bindings/document.lm2#L3542)
+- [`document\binary\mpack_node_copy_data`](../../docs/core_catalog/bindings/document.lm2#L3109)
 
   Copies the bytes contained by this node into the given buffer, returning the number of bytes in the node.
 
   **Result:** The number of bytes in the node, or zero if an error occurs.
 
-  **Call shape [`mpack_node_copy_data`](../../docs/core_catalog/bindings/document.lm2#L3542):**
+  **Call shape [`mpack_node_copy_data`](../../docs/core_catalog/bindings/document.lm2#L3109):**
 
   ```lm2
   document\binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
@@ -1429,13 +1429,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c8a4f37271c30ed7).
 
-- [`document\binary\mpack_node_copy_utf8`](../../docs/core_catalog/bindings/document.lm2#L3552)
+- [`document\binary\mpack_node_copy_utf8`](../../docs/core_catalog/bindings/document.lm2#L3119)
 
   Checks that the given node contains a valid UTF-8 string and copies the string into the given buffer, returning the number of bytes in the string.
 
   **Result:** The number of bytes in the node, or zero if an error occurs.
 
-  **Call shape [`mpack_node_copy_utf8`](../../docs/core_catalog/bindings/document.lm2#L3552):**
+  **Call shape [`mpack_node_copy_utf8`](../../docs/core_catalog/bindings/document.lm2#L3119):**
 
   ```lm2
   document\binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
@@ -1447,11 +1447,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8f9c982eb98e40a3).
 
-- [`document\binary\mpack_node_copy_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3575)
+- [`document\binary\mpack_node_copy_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3142)
 
   Checks that the given node contains a valid UTF-8 string with no NUL bytes, copies the string into the given buffer, and adds a null terminator.
 
-  **Call shape [`mpack_node_copy_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3575):**
+  **Call shape [`mpack_node_copy_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3142):**
 
   ```lm2
   document\binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
@@ -1463,13 +1463,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_480aa80db5d7062f).
 
-- [`document\binary\mpack_node_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3628)
+- [`document\binary\mpack_node_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3195)
 
   Allocates a new null-terminated string using MPACK_MALLOC() with the string contained by this node.
 
   **Result:** The allocated string, or NULL if any error occurs.
 
-  **Call shape [`mpack_node_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3628):**
+  **Call shape [`mpack_node_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3195):**
 
   ```lm2
   document\binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
@@ -1481,11 +1481,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8d0c2fe08085358d).
 
-- [`document\binary\mpack_node_data`](../../docs/core_catalog/bindings/document.lm2#L2778)
+- [`document\binary\mpack_node_data`](../../docs/core_catalog/bindings/document.lm2#L5582)
 
   Returns a pointer to the data contained by this node.
 
-  **Call shape [`mpack_node_data`](../../docs/core_catalog/bindings/document.lm2#L2778):**
+  **Call shape [`mpack_node_data`](../../docs/core_catalog/bindings/document.lm2#L5582):**
 
   ```lm2
   document\binary\mpack\mpack_node_data(input_node)
@@ -1497,13 +1497,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f4196c915908a2a7).
 
-- [`document\binary\mpack_node_data_alloc`](../../docs/core_catalog/bindings/document.lm2#L3636)
+- [`document\binary\mpack_node_data_alloc`](../../docs/core_catalog/bindings/document.lm2#L3203)
 
   Allocates a new chunk of data using MPACK_MALLOC() with the bytes contained by this node.
 
   **Result:** The allocated data, or NULL if any error occurs.
 
-  **Call shape [`mpack_node_data_alloc`](../../docs/core_catalog/bindings/document.lm2#L3636):**
+  **Call shape [`mpack_node_data_alloc`](../../docs/core_catalog/bindings/document.lm2#L3203):**
 
   ```lm2
   document\binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
@@ -1515,11 +1515,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ccd7288e2051b7f7).
 
-- [`document\binary\mpack_node_data_len`](../../docs/core_catalog/bindings/document.lm2#L2845)
+- [`document\binary\mpack_node_data_len`](../../docs/core_catalog/bindings/document.lm2#L5814)
 
   Returns the length of the given str, bin or ext node.
 
-  **Call shape [`mpack_node_data_len`](../../docs/core_catalog/bindings/document.lm2#L2845):**
+  **Call shape [`mpack_node_data_len`](../../docs/core_catalog/bindings/document.lm2#L5814):**
 
   ```lm2
   document\binary\mpack\mpack_node_data_len(input_node)
@@ -1531,7 +1531,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_20f98a896add7a56).
 
-- [`document\binary\mpack_node_enum`](../../docs/core_catalog/bindings/document.lm2#L3427)
+- [`document\binary\mpack_node_enum`](../../docs/core_catalog/bindings/document.lm2#L2953)
 
   Searches the given string array for a string matching the given node and returns its index.
 
@@ -1548,7 +1548,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`mpack_node_enum`](../../docs/core_catalog/bindings/document.lm2#L3427):**
+  **Call shape [`mpack_node_enum`](../../docs/core_catalog/bindings/document.lm2#L2953):**
 
   ```lm2
   document\binary\mpack\mpack_node_enum(input_node input_strings input_count)
@@ -1560,7 +1560,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_16ca5f6cda78d682).
 
-- [`document\binary\mpack_node_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3437)
+- [`document\binary\mpack_node_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L2963)
 
   Searches the given string array for a string matching the given node, returning its index or `count` if no strings match.
 
@@ -1577,7 +1577,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`mpack_node_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3437):**
+  **Call shape [`mpack_node_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L2963):**
 
   ```lm2
   document\binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
@@ -1589,11 +1589,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_6f94fe316114a355).
 
-- [`document\binary\mpack_node_error`](../../docs/core_catalog/bindings/document.lm2#L2794)
+- [`document\binary\mpack_node_error`](../../docs/core_catalog/bindings/document.lm2#L5700)
 
   Returns the error state of the node's tree.
 
-  **Call shape [`mpack_node_error`](../../docs/core_catalog/bindings/document.lm2#L2794):**
+  **Call shape [`mpack_node_error`](../../docs/core_catalog/bindings/document.lm2#L5700):**
 
   ```lm2
   document\binary\mpack\mpack_node_error(input_node)
@@ -1605,11 +1605,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_530e32f60811d25b).
 
-- [`document\binary\mpack_node_exttype`](../../docs/core_catalog/bindings/document.lm2#L2755)
+- [`document\binary\mpack_node_exttype`](../../docs/core_catalog/bindings/document.lm2#L5683)
 
   Returns the extension type of the given ext node.
 
-  **Call shape [`mpack_node_exttype`](../../docs/core_catalog/bindings/document.lm2#L2755):**
+  **Call shape [`mpack_node_exttype`](../../docs/core_catalog/bindings/document.lm2#L5683):**
 
   ```lm2
   document\binary\mpack\mpack_node_exttype(input_node)
@@ -1621,11 +1621,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_16da897cde454de5).
 
-- [`document\binary\mpack_node_false`](../../docs/core_catalog/bindings/document.lm2#L3002)
+- [`document\binary\mpack_node_false`](../../docs/core_catalog/bindings/document.lm2#L5885)
 
   Checks if the given node is of bool type with value false, raising mpack_error_type otherwise.
 
-  **Call shape [`mpack_node_false`](../../docs/core_catalog/bindings/document.lm2#L3002):**
+  **Call shape [`mpack_node_false`](../../docs/core_catalog/bindings/document.lm2#L5885):**
 
   ```lm2
   document\binary\mpack\mpack_node_false(input_node)
@@ -1637,11 +1637,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_164f4814c9a716d7).
 
-- [`document\binary\mpack_node_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3449)
+- [`document\binary\mpack_node_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3052)
 
   Places the node's tree in the given error state, calling the error callback if one is set.
 
-  **Call shape [`mpack_node_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3449):**
+  **Call shape [`mpack_node_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3052):**
 
   ```lm2
   document\binary\mpack\mpack_node_flag_error(input_node input_error)
@@ -1653,11 +1653,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_287311ae38ac5d6a).
 
-- [`document\binary\mpack_node_is_missing`](../../docs/core_catalog/bindings/document.lm2#L2700)
+- [`document\binary\mpack_node_is_missing`](../../docs/core_catalog/bindings/document.lm2#L5747)
 
   Returns true if the given node handle indicates a missing node; false otherwise.
 
-  **Call shape [`mpack_node_is_missing`](../../docs/core_catalog/bindings/document.lm2#L2700):**
+  **Call shape [`mpack_node_is_missing`](../../docs/core_catalog/bindings/document.lm2#L5747):**
 
   ```lm2
   document\binary\mpack\mpack_node_is_missing(input_node)
@@ -1669,11 +1669,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_80aa5a21cf072030).
 
-- [`document\binary\mpack_node_is_nil`](../../docs/core_catalog/bindings/document.lm2#L2706)
+- [`document\binary\mpack_node_is_nil`](../../docs/core_catalog/bindings/document.lm2#L5753)
 
   Returns true if the given node is a nil node; false otherwise.
 
-  **Call shape [`mpack_node_is_nil`](../../docs/core_catalog/bindings/document.lm2#L2706):**
+  **Call shape [`mpack_node_is_nil`](../../docs/core_catalog/bindings/document.lm2#L5753):**
 
   ```lm2
   document\binary\mpack\mpack_node_is_nil(input_node)
@@ -1685,11 +1685,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e215a315c702297c).
 
-- [`document\binary\mpack_node_map_contains_cstr`](../../docs/core_catalog/bindings/document.lm2#L3370)
+- [`document\binary\mpack_node_map_contains_cstr`](../../docs/core_catalog/bindings/document.lm2#L2937)
 
   Returns true if the given node map contains exactly one entry with the given null-terminated string key.
 
-  **Call shape [`mpack_node_map_contains_cstr`](../../docs/core_catalog/bindings/document.lm2#L3370):**
+  **Call shape [`mpack_node_map_contains_cstr`](../../docs/core_catalog/bindings/document.lm2#L2937):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
@@ -1701,11 +1701,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7aee2ef055431f3a).
 
-- [`document\binary\mpack_node_map_contains_str`](../../docs/core_catalog/bindings/document.lm2#L3411)
+- [`document\binary\mpack_node_map_contains_str`](../../docs/core_catalog/bindings/document.lm2#L3004)
 
   Returns true if the given node map contains exactly one entry with the given string key.
 
-  **Call shape [`mpack_node_map_contains_str`](../../docs/core_catalog/bindings/document.lm2#L3411):**
+  **Call shape [`mpack_node_map_contains_str`](../../docs/core_catalog/bindings/document.lm2#L3004):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
@@ -1717,11 +1717,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9b48f7ccf16fea57).
 
-- [`document\binary\mpack_node_map_count`](../../docs/core_catalog/bindings/document.lm2#L2965)
+- [`document\binary\mpack_node_map_count`](../../docs/core_catalog/bindings/document.lm2#L5777)
 
   Returns the number of key/value pairs in the given map node. Raises mpack_error_type and returns 0 if the given node is not a map.
 
-  **Call shape [`mpack_node_map_count`](../../docs/core_catalog/bindings/document.lm2#L2965):**
+  **Call shape [`mpack_node_map_count`](../../docs/core_catalog/bindings/document.lm2#L5777):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_count(input_node)
@@ -1733,13 +1733,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e1688af0beb96e2f).
 
-- [`document\binary\mpack_node_map_cstr`](../../docs/core_catalog/bindings/document.lm2#L3348)
+- [`document\binary\mpack_node_map_cstr`](../../docs/core_catalog/bindings/document.lm2#L2915)
 
   Returns the value node in the given map for the given null-terminated string key.
 
   **Result:** The value node for the given key, or a nil node in case of error
 
-  **Call shape [`mpack_node_map_cstr`](../../docs/core_catalog/bindings/document.lm2#L3348):**
+  **Call shape [`mpack_node_map_cstr`](../../docs/core_catalog/bindings/document.lm2#L2915):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_cstr(input_node input_cstr)
@@ -1751,14 +1751,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_62e5d3015c2fde2a).
 
-- [`document\binary\mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L3358)
+- [`document\binary\mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L2925)
 
   Returns the value node in the given map for the given null-terminated string key, or a missing node if the map does not contain the given key.
 
   **Result:** The value node for the given key, or a missing node if the key does
   not exist, or a nil node in case of error
 
-  **Call shape [`mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L3358):**
+  **Call shape [`mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L2925):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
@@ -1770,11 +1770,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_5dbf72629ba11efd).
 
-- [`document\binary\mpack_node_map_key_at`](../../docs/core_catalog/bindings/document.lm2#L3608)
+- [`document\binary\mpack_node_map_key_at`](../../docs/core_catalog/bindings/document.lm2#L3175)
 
   Returns the key node in the given map at the given index.
 
-  **Call shape [`mpack_node_map_key_at`](../../docs/core_catalog/bindings/document.lm2#L3608):**
+  **Call shape [`mpack_node_map_key_at`](../../docs/core_catalog/bindings/document.lm2#L3175):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_key_at(input_node input_index)
@@ -1786,13 +1786,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_50280feed42a49a1).
 
-- [`document\binary\mpack_node_map_str`](../../docs/core_catalog/bindings/document.lm2#L3386)
+- [`document\binary\mpack_node_map_str`](../../docs/core_catalog/bindings/document.lm2#L2979)
 
   Returns the value node in the given map for the given string key.
 
   **Result:** The value node for the given key, or a nil node in case of error
 
-  **Call shape [`mpack_node_map_str`](../../docs/core_catalog/bindings/document.lm2#L3386):**
+  **Call shape [`mpack_node_map_str`](../../docs/core_catalog/bindings/document.lm2#L2979):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
@@ -1804,14 +1804,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_be5967df3d5709d6).
 
-- [`document\binary\mpack_node_map_str_optional`](../../docs/core_catalog/bindings/document.lm2#L3397)
+- [`document\binary\mpack_node_map_str_optional`](../../docs/core_catalog/bindings/document.lm2#L2990)
 
   Returns the value node in the given map for the given string key, or a missing node if the map does not contain the given key.
 
   **Result:** The value node for the given key, or a missing node if the key does
   not exist, or a nil node in case of error
 
-  **Call shape [`mpack_node_map_str_optional`](../../docs/core_catalog/bindings/document.lm2#L3397):**
+  **Call shape [`mpack_node_map_str_optional`](../../docs/core_catalog/bindings/document.lm2#L2990):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
@@ -1823,11 +1823,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_3bc6b4d00a11c600).
 
-- [`document\binary\mpack_node_map_value_at`](../../docs/core_catalog/bindings/document.lm2#L3615)
+- [`document\binary\mpack_node_map_value_at`](../../docs/core_catalog/bindings/document.lm2#L3182)
 
   Returns the value node in the given map at the given index.
 
-  **Call shape [`mpack_node_map_value_at`](../../docs/core_catalog/bindings/document.lm2#L3615):**
+  **Call shape [`mpack_node_map_value_at`](../../docs/core_catalog/bindings/document.lm2#L3182):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_value_at(input_node input_index)
@@ -1839,11 +1839,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7e696fc0231a534e).
 
-- [`document\binary\mpack_node_missing`](../../docs/core_catalog/bindings/document.lm2#L3008)
+- [`document\binary\mpack_node_missing`](../../docs/core_catalog/bindings/document.lm2#L5891)
 
   Checks that the given node indicates a missing node, raising @ref mpack_error_type otherwise.
 
-  **Call shape [`mpack_node_missing`](../../docs/core_catalog/bindings/document.lm2#L3008):**
+  **Call shape [`mpack_node_missing`](../../docs/core_catalog/bindings/document.lm2#L5891):**
 
   ```lm2
   document\binary\mpack\mpack_node_missing(input_node)
@@ -1855,11 +1855,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2ac2e5d68a7d174d).
 
-- [`document\binary\mpack_node_nil`](../../docs/core_catalog/bindings/document.lm2#L3014)
+- [`document\binary\mpack_node_nil`](../../docs/core_catalog/bindings/document.lm2#L5897)
 
   Checks that the given node is of nil type, raising `mpack_error_type` otherwise.
 
-  **Call shape [`mpack_node_nil`](../../docs/core_catalog/bindings/document.lm2#L3014):**
+  **Call shape [`mpack_node_nil`](../../docs/core_catalog/bindings/document.lm2#L5897):**
 
   ```lm2
   document\binary\mpack\mpack_node_nil(input_node)
@@ -1871,11 +1871,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_33554f47e6c5a28f).
 
-- [`document\binary\mpack_node_str`](../../docs/core_catalog/bindings/document.lm2#L2784)
+- [`document\binary\mpack_node_str`](../../docs/core_catalog/bindings/document.lm2#L5588)
 
   Returns a pointer to the data contained by this node, ensuring the node is a string.
 
-  **Call shape [`mpack_node_str`](../../docs/core_catalog/bindings/document.lm2#L2784):**
+  **Call shape [`mpack_node_str`](../../docs/core_catalog/bindings/document.lm2#L5588):**
 
   ```lm2
   document\binary\mpack\mpack_node_str(input_node)
@@ -1887,11 +1887,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2a24971eefa6d957).
 
-- [`document\binary\mpack_node_strlen`](../../docs/core_catalog/bindings/document.lm2#L2971)
+- [`document\binary\mpack_node_strlen`](../../docs/core_catalog/bindings/document.lm2#L5783)
 
   Returns the length in bytes of the given string node. This does not include any null-terminator.
 
-  **Call shape [`mpack_node_strlen`](../../docs/core_catalog/bindings/document.lm2#L2971):**
+  **Call shape [`mpack_node_strlen`](../../docs/core_catalog/bindings/document.lm2#L5783):**
 
   ```lm2
   document\binary\mpack\mpack_node_strlen(input_node)
@@ -1903,11 +1903,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f0d4c2e1e347c765).
 
-- [`document\binary\mpack_node_tag`](../../docs/core_catalog/bindings/document.lm2#L2804)
+- [`document\binary\mpack_node_tag`](../../docs/core_catalog/bindings/document.lm2#L5710)
 
   Returns a tag describing the given node, or a nil tag if the tree is in an error state.
 
-  **Call shape [`mpack_node_tag`](../../docs/core_catalog/bindings/document.lm2#L2804):**
+  **Call shape [`mpack_node_tag`](../../docs/core_catalog/bindings/document.lm2#L5710):**
 
   ```lm2
   document\binary\mpack\mpack_node_tag(input_node)
@@ -1919,11 +1919,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7656a7bc88de37c1).
 
-- [`document\binary\mpack_node_timestamp`](../../docs/core_catalog/bindings/document.lm2#L2814)
+- [`document\binary\mpack_node_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5720)
 
   Returns a timestamp.
 
-  **Call shape [`mpack_node_timestamp`](../../docs/core_catalog/bindings/document.lm2#L2814):**
+  **Call shape [`mpack_node_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5720):**
 
   ```lm2
   document\binary\mpack\mpack_node_timestamp(input_node)
@@ -1935,13 +1935,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f6d20468db03edfc).
 
-- [`document\binary\mpack_node_timestamp_nanoseconds`](../../docs/core_catalog/bindings/document.lm2#L2859)
+- [`document\binary\mpack_node_timestamp_nanoseconds`](../../docs/core_catalog/bindings/document.lm2#L5828)
 
   Returns a timestamp's additional nanoseconds.
 
   **Result:** A nanosecond count between 0 and 999,999,999 inclusive.
 
-  **Call shape [`mpack_node_timestamp_nanoseconds`](../../docs/core_catalog/bindings/document.lm2#L2859):**
+  **Call shape [`mpack_node_timestamp_nanoseconds`](../../docs/core_catalog/bindings/document.lm2#L5828):**
 
   ```lm2
   document\binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
@@ -1953,11 +1953,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_0a65e8900c78fc0e).
 
-- [`document\binary\mpack_node_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L2745)
+- [`document\binary\mpack_node_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5673)
 
   Returns a timestamp's (signed) seconds since 1970-01-01T00:00:00Z.
 
-  **Call shape [`mpack_node_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L2745):**
+  **Call shape [`mpack_node_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5673):**
 
   ```lm2
   document\binary\mpack\mpack_node_timestamp_seconds(input_node)
@@ -1969,11 +1969,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_6aa02392b4941388).
 
-- [`document\binary\mpack_node_true`](../../docs/core_catalog/bindings/document.lm2#L3032)
+- [`document\binary\mpack_node_true`](../../docs/core_catalog/bindings/document.lm2#L5915)
 
   Checks if the given node is of bool type with value true, raising mpack_error_type otherwise.
 
-  **Call shape [`mpack_node_true`](../../docs/core_catalog/bindings/document.lm2#L3032):**
+  **Call shape [`mpack_node_true`](../../docs/core_catalog/bindings/document.lm2#L5915):**
 
   ```lm2
   document\binary\mpack\mpack_node_true(input_node)
@@ -1985,11 +1985,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_1fb98c999c4a5648).
 
-- [`document\binary\mpack_node_type`](../../docs/core_catalog/bindings/document.lm2#L2824)
+- [`document\binary\mpack_node_type`](../../docs/core_catalog/bindings/document.lm2#L5730)
 
   Returns the type of the node.
 
-  **Call shape [`mpack_node_type`](../../docs/core_catalog/bindings/document.lm2#L2824):**
+  **Call shape [`mpack_node_type`](../../docs/core_catalog/bindings/document.lm2#L5730):**
 
   ```lm2
   document\binary\mpack\mpack_node_type(input_node)
@@ -2001,13 +2001,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7de0e2ff9825e9f5).
 
-- [`document\binary\mpack_node_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3644)
+- [`document\binary\mpack_node_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3211)
 
   Allocates a new null-terminated string using MPACK_MALLOC() with the UTF-8 string contained by this node.
 
   **Result:** The allocated string, or NULL if any error occurs.
 
-  **Call shape [`mpack_node_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3644):**
+  **Call shape [`mpack_node_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3211):**
 
   ```lm2
   document\binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
@@ -2019,9 +2019,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b23aef466c03bc40).
 
-- [`document\binary\mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2490)
+- [`document\binary\mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2732)
 
-  **Call shape [`mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2490):**
+  **Call shape [`mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2732):**
 
   ```lm2
   document\binary\mpack\mpack_tag_array(input_count)
@@ -2033,11 +2033,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ab0a9b87d158aeeb).
 
-- [`document\binary\mpack_tag_array_count`](../../docs/core_catalog/bindings/document.lm2#L6314)
+- [`document\binary\mpack_tag_array_count`](../../docs/core_catalog/bindings/document.lm2#L6576)
 
   Gets the number of elements in an array tag.
 
-  **Call shape [`mpack_tag_array_count`](../../docs/core_catalog/bindings/document.lm2#L6314):**
+  **Call shape [`mpack_tag_array_count`](../../docs/core_catalog/bindings/document.lm2#L6576):**
 
   ```lm2
   document\binary\mpack\mpack_tag_array_count(input_tag)
@@ -2049,11 +2049,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_16462462601c975c).
 
-- [`document\binary\mpack_tag_make_array`](../../docs/core_catalog/bindings/document.lm2#L3081)
+- [`document\binary\mpack_tag_make_array`](../../docs/core_catalog/bindings/document.lm2#L6883)
 
   Generates an array tag.
 
-  **Call shape [`mpack_tag_make_array`](../../docs/core_catalog/bindings/document.lm2#L3081):**
+  **Call shape [`mpack_tag_make_array`](../../docs/core_catalog/bindings/document.lm2#L6883):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_array(input_count)
@@ -2065,11 +2065,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_25667c6f7a638ca4).
 
-- [`document\binary\mpack_tag_make_map`](../../docs/core_catalog/bindings/document.lm2#L3087)
+- [`document\binary\mpack_tag_make_map`](../../docs/core_catalog/bindings/document.lm2#L6889)
 
   Generates a map tag.
 
-  **Call shape [`mpack_tag_make_map`](../../docs/core_catalog/bindings/document.lm2#L3087):**
+  **Call shape [`mpack_tag_make_map`](../../docs/core_catalog/bindings/document.lm2#L6889):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_map(input_count)
@@ -2081,9 +2081,9 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fa7175142e48da1b).
 
-- [`document\binary\mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2495)
+- [`document\binary\mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2737)
 
-  **Call shape [`mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2495):**
+  **Call shape [`mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2737):**
 
   ```lm2
   document\binary\mpack\mpack_tag_map(input_count)
@@ -2095,11 +2095,11 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d8276d3be225a146).
 
-- [`document\binary\mpack_tag_map_count`](../../docs/core_catalog/bindings/document.lm2#L6338)
+- [`document\binary\mpack_tag_map_count`](../../docs/core_catalog/bindings/document.lm2#L6600)
 
   Gets the number of key-value pairs in a map tag.
 
-  **Call shape [`mpack_tag_map_count`](../../docs/core_catalog/bindings/document.lm2#L6338):**
+  **Call shape [`mpack_tag_map_count`](../../docs/core_catalog/bindings/document.lm2#L6600):**
 
   ```lm2
   document\binary\mpack\mpack_tag_map_count(input_tag)
@@ -2121,8 +2121,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.mpack_tag_t: tag
-        return: c.uint32_t
+        @document\binary\mpack\mpack_tag_t: tag
+        return: uint32_t
         run:
             return: document\binary\mpack_tag_array_count(tag)
 ```
@@ -2139,7 +2139,7 @@ Conditions of this example:
 
 The check expects the native result: `3`.
 
-[LMX example](../../docs/core_catalog/bindings/archives_mpack.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/archives_mpack.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/archives_mpack.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/archives_mpack.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -2152,9 +2152,9 @@ Test execution status: `NOT_RUN`.
 | `length`, `buffer`, `buflen`, `next`, `size`, `result` | A container index/count or result buffer with its length. In TinyCBOR, next receives the position after the string/value that was read. |
 | `data`, `type`, `exttype`, `string`, `flags` | Text/bytes and their type, extension code or semantic tag. Flags and limits select representation and the permitted range. |
 
-- [`document\binary\cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L15399)
+- [`document\binary\cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16042)
 
-  **Call shape [`cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L15399):**
+  **Call shape [`cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16042):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
@@ -2166,11 +2166,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_aad7518bc060bdde).
 
-- [`document\binary\cbor_value_calculate_string_length`](../../docs/core_catalog/bindings/document.lm2#L14947)
+- [`document\binary\cbor_value_calculate_string_length`](../../docs/core_catalog/bindings/document.lm2#L15889)
 
   Calculates the length of the byte or text string that `value` points to and stores it in `len.` If the iterator `value` does not point to a text string or a byte string, the behaviour is undefined, so checking with \ref cbor_value_get_type, with `cbor_value_is_text_string` or \ref cbor_value_is_byte_string is recommended.
 
-  **Call shape [`cbor_value_calculate_string_length`](../../docs/core_catalog/bindings/document.lm2#L14947):**
+  **Call shape [`cbor_value_calculate_string_length`](../../docs/core_catalog/bindings/document.lm2#L15889):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
@@ -2182,9 +2182,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_096c8c82958c03c6).
 
-- [`document\binary\cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14878)
+- [`document\binary\cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15953)
 
-  **Call shape [`cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14878):**
+  **Call shape [`cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15953):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer input_buflen input_next)
@@ -2196,9 +2196,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_05cab97bd7031e86).
 
-- [`document\binary\cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L14744)
+- [`document\binary\cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L15743)
 
-  **Call shape [`cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L14744):**
+  **Call shape [`cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L15743):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer input_buflen input_next)
@@ -2210,9 +2210,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_d0c93f6cd720fd8a).
 
-- [`document\binary\cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14728)
+- [`document\binary\cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15863)
 
-  **Call shape [`cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14728):**
+  **Call shape [`cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15863):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer input_buflen input_next)
@@ -2224,9 +2224,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_e9508f1d1f19ca9e).
 
-- [`document\binary\cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L14760)
+- [`document\binary\cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L15847)
 
-  **Call shape [`cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L14760):**
+  **Call shape [`cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L15847):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer input_buflen input_next)
@@ -2238,11 +2238,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_02b53f8dda3c1959).
 
-- [`document\binary\cbor_value_is_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14510)
+- [`document\binary\cbor_value_is_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16124)
 
   Strings
 
-  **Call shape [`cbor_value_is_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14510):**
+  **Call shape [`cbor_value_is_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16124):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_byte_string(input_value)
@@ -2254,9 +2254,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_a67b2cea9c83f642).
 
-- [`document\binary\cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L14570)
+- [`document\binary\cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L16184)
 
-  **Call shape [`cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L14570):**
+  **Call shape [`cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L16184):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_text_string(input_value)
@@ -2268,9 +2268,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_ca664bb3647a78a4).
 
-- [`document\binary\cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L14590)
+- [`document\binary\cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L16204)
 
-  **Call shape [`cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L14590):**
+  **Call shape [`cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L16204):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
@@ -2282,11 +2282,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_015f229ff25f7b26).
 
-- [`document\binary\cbor_value_text_string_equals`](../../docs/core_catalog/bindings/document.lm2#L14652)
+- [`document\binary\cbor_value_text_string_equals`](../../docs/core_catalog/bindings/document.lm2#L15672)
 
   Compares the entry `value` with the string `string` and stores the result in `result.` If the value is different from `string` `result` will contain `false.`
 
-  **Call shape [`cbor_value_text_string_equals`](../../docs/core_catalog/bindings/document.lm2#L14652):**
+  **Call shape [`cbor_value_text_string_equals`](../../docs/core_catalog/bindings/document.lm2#L15672):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
@@ -2298,11 +2298,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_71903a288229a3c0).
 
-- [`document\binary\cbor_value_to_pretty_stream`](../../docs/core_catalog/bindings/document.lm2#L14608)
+- [`document\binary\cbor_value_to_pretty_stream`](../../docs/core_catalog/bindings/document.lm2#L15251)
 
   Converts the current CBOR type pointed by `value` to its textual representation and writes it to the stream by calling the `streamFunction.` If an error occurs, this function returns an error code similar to CborParsing.
 
-  **Call shape [`cbor_value_to_pretty_stream`](../../docs/core_catalog/bindings/document.lm2#L14608):**
+  **Call shape [`cbor_value_to_pretty_stream`](../../docs/core_catalog/bindings/document.lm2#L15251):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
@@ -2314,9 +2314,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_2074081b3bf81f81).
 
-- [`document\binary\cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L829)
+- [`document\binary\cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L2105)
 
-  **Call shape [`cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L829):**
+  **Call shape [`cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L2105):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_bin(input_obj input_size)
@@ -2328,9 +2328,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_3f4e9f8a777e8c8f).
 
-- [`document\binary\cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L788)
+- [`document\binary\cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L2052)
 
-  **Call shape [`cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L788):**
+  **Call shape [`cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L2052):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
@@ -2342,9 +2342,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_099616cade140962).
 
-- [`document\binary\cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L841)
+- [`document\binary\cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L2117)
 
-  **Call shape [`cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L841):**
+  **Call shape [`cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L2117):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_str(input_obj input_size)
@@ -2356,9 +2356,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_fa39518565586329).
 
-- [`document\binary\cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L617)
+- [`document\binary\cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L2223)
 
-  **Call shape [`cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L617):**
+  **Call shape [`cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L2223):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_bin(input_obj)
@@ -2370,9 +2370,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_f72b4aa6c9a1cfce).
 
-- [`document\binary\cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L637)
+- [`document\binary\cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L2243)
 
-  **Call shape [`cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L637):**
+  **Call shape [`cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L2243):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_ext(input_obj)
@@ -2384,9 +2384,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_01aefe347850432f).
 
-- [`document\binary\cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L683)
+- [`document\binary\cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L2289)
 
-  **Call shape [`cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L683):**
+  **Call shape [`cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L2289):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_str(input_obj)
@@ -2398,9 +2398,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_1ac5dff37f26a81e).
 
-- [`document\binary\cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1270)
+- [`document\binary\cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1253)
 
-  **Call shape [`cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1270):**
+  **Call shape [`cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1253):**
 
   ```lm2
   document\binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_size)
@@ -2412,9 +2412,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_e546ee344773b4e7).
 
-- [`document\binary\cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1286)
+- [`document\binary\cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1269)
 
-  **Call shape [`cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1286):**
+  **Call shape [`cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1269):**
 
   ```lm2
   document\binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_size)
@@ -2426,9 +2426,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_052002edec359ef7).
 
-- [`document\binary\mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2504)
+- [`document\binary\mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2746)
 
-  **Call shape [`mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2504):**
+  **Call shape [`mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2746):**
 
   ```lm2
   document\binary\mpack\mpack_tag_bin(input_length)
@@ -2440,11 +2440,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_45a6f9a1a3683af5).
 
-- [`document\binary\mpack_tag_bin_length`](../../docs/core_catalog/bindings/document.lm2#L6320)
+- [`document\binary\mpack_tag_bin_length`](../../docs/core_catalog/bindings/document.lm2#L6582)
 
   Gets the length in bytes of a bin-type tag.
 
-  **Call shape [`mpack_tag_bin_length`](../../docs/core_catalog/bindings/document.lm2#L6320):**
+  **Call shape [`mpack_tag_bin_length`](../../docs/core_catalog/bindings/document.lm2#L6582):**
 
   ```lm2
   document\binary\mpack\mpack_tag_bin_length(input_tag)
@@ -2456,11 +2456,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ddda060de90c8e35).
 
-- [`document\binary\mpack_tag_bytes`](../../docs/core_catalog/bindings/document.lm2#L6326)
+- [`document\binary\mpack_tag_bytes`](../../docs/core_catalog/bindings/document.lm2#L6588)
 
   Gets the length in bytes of a str-, bin- or ext-type tag.
 
-  **Call shape [`mpack_tag_bytes`](../../docs/core_catalog/bindings/document.lm2#L6326):**
+  **Call shape [`mpack_tag_bytes`](../../docs/core_catalog/bindings/document.lm2#L6588):**
 
   ```lm2
   document\binary\mpack\mpack_tag_bytes(input_tag)
@@ -2472,9 +2472,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_11dc1d7811d71460).
 
-- [`document\binary\mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L3162)
+- [`document\binary\mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L2888)
 
-  **Call shape [`mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L3162):**
+  **Call shape [`mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L2888):**
 
   ```lm2
   document\binary\mpack\mpack_tag_ext(input_exttype input_length)
@@ -2486,11 +2486,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_cc52c2d0211f2529).
 
-- [`document\binary\mpack_tag_ext_exttype`](../../docs/core_catalog/bindings/document.lm2#L6294)
+- [`document\binary\mpack_tag_ext_exttype`](../../docs/core_catalog/bindings/document.lm2#L6546)
 
   Gets the extension type (exttype) of an ext-type tag.
 
-  **Call shape [`mpack_tag_ext_exttype`](../../docs/core_catalog/bindings/document.lm2#L6294):**
+  **Call shape [`mpack_tag_ext_exttype`](../../docs/core_catalog/bindings/document.lm2#L6546):**
 
   ```lm2
   document\binary\mpack\mpack_tag_ext_exttype(input_tag)
@@ -2502,11 +2502,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_45c40b305d178bf6).
 
-- [`document\binary\mpack_tag_ext_length`](../../docs/core_catalog/bindings/document.lm2#L6332)
+- [`document\binary\mpack_tag_ext_length`](../../docs/core_catalog/bindings/document.lm2#L6594)
 
   Gets the length in bytes of an ext-type tag.
 
-  **Call shape [`mpack_tag_ext_length`](../../docs/core_catalog/bindings/document.lm2#L6332):**
+  **Call shape [`mpack_tag_ext_length`](../../docs/core_catalog/bindings/document.lm2#L6594):**
 
   ```lm2
   document\binary\mpack\mpack_tag_ext_length(input_tag)
@@ -2518,11 +2518,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b413c11326296a00).
 
-- [`document\binary\mpack_tag_make_bin`](../../docs/core_catalog/bindings/document.lm2#L3097)
+- [`document\binary\mpack_tag_make_bin`](../../docs/core_catalog/bindings/document.lm2#L6899)
 
   Generates a bin tag.
 
-  **Call shape [`mpack_tag_make_bin`](../../docs/core_catalog/bindings/document.lm2#L3097):**
+  **Call shape [`mpack_tag_make_bin`](../../docs/core_catalog/bindings/document.lm2#L6899):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_bin(input_length)
@@ -2534,11 +2534,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_6fa76d440c8a4648).
 
-- [`document\binary\mpack_tag_make_ext`](../../docs/core_catalog/bindings/document.lm2#L3175)
+- [`document\binary\mpack_tag_make_ext`](../../docs/core_catalog/bindings/document.lm2#L2901)
 
   Generates an ext tag.
 
-  **Call shape [`mpack_tag_make_ext`](../../docs/core_catalog/bindings/document.lm2#L3175):**
+  **Call shape [`mpack_tag_make_ext`](../../docs/core_catalog/bindings/document.lm2#L2901):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_ext(input_exttype input_length)
@@ -2550,11 +2550,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e42ccc50ac8d0c5c).
 
-- [`document\binary\mpack_tag_make_str`](../../docs/core_catalog/bindings/document.lm2#L3103)
+- [`document\binary\mpack_tag_make_str`](../../docs/core_catalog/bindings/document.lm2#L6905)
 
   Generates a str tag.
 
-  **Call shape [`mpack_tag_make_str`](../../docs/core_catalog/bindings/document.lm2#L3103):**
+  **Call shape [`mpack_tag_make_str`](../../docs/core_catalog/bindings/document.lm2#L6905):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_str(input_length)
@@ -2566,9 +2566,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9e5a20e66dc63617).
 
-- [`document\binary\mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2509)
+- [`document\binary\mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2751)
 
-  **Call shape [`mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2509):**
+  **Call shape [`mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2751):**
 
   ```lm2
   document\binary\mpack\mpack_tag_str(input_length)
@@ -2580,11 +2580,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_28f0124a4cd12f88).
 
-- [`document\binary\mpack_tag_str_length`](../../docs/core_catalog/bindings/document.lm2#L6344)
+- [`document\binary\mpack_tag_str_length`](../../docs/core_catalog/bindings/document.lm2#L6606)
 
   Gets the length in bytes of a str-type tag.
 
-  **Call shape [`mpack_tag_str_length`](../../docs/core_catalog/bindings/document.lm2#L6344):**
+  **Call shape [`mpack_tag_str_length`](../../docs/core_catalog/bindings/document.lm2#L6606):**
 
   ```lm2
   document\binary\mpack\mpack_tag_str_length(input_tag)
@@ -2596,11 +2596,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_525e780db4f15c6a).
 
-- [`document\binary\mpack_type_to_string`](../../docs/core_catalog/bindings/document.lm2#L3070)
+- [`document\binary\mpack_type_to_string`](../../docs/core_catalog/bindings/document.lm2#L6103)
 
   Converts an MPack type to a string. This function returns an empty string when MPACK_DEBUG is not set.
 
-  **Call shape [`mpack_type_to_string`](../../docs/core_catalog/bindings/document.lm2#L3070):**
+  **Call shape [`mpack_type_to_string`](../../docs/core_catalog/bindings/document.lm2#L6103):**
 
   ```lm2
   document\binary\mpack\mpack_type_to_string(input_type)
@@ -2621,7 +2621,7 @@ Test execution status: `NOT_RUN`.
 | `buffer`, `buffer_size`, `out` | A container index/count or result buffer with its length. In TinyCBOR, next receives the position after the string/value that was read. |
 | `data`, `uValue`, `prefix`, `prefix_size`, `limit`, `flags` | Text/bytes and their type, extension code or semantic tag. Flags and limits select representation and the permitted range. |
 
-- [`document\binary\UsefulBuf_IsEmpty`](../../docs/core_catalog/bindings/document.lm2#L7868)
+- [`document\binary\UsefulBuf_IsEmpty`](../../docs/core_catalog/bindings/document.lm2#L8497)
 
   Check if a `UsefulBuf` is empty or not.
 
@@ -2634,7 +2634,7 @@ Test execution status: `NOT_RUN`.
   Many uses will not need to clearly distinguish a `NULL` @ref
   UsefulBuf from an empty one and can have the `ptr` `NULL` and the
 
-  **Call shape [`UsefulBuf_IsEmpty`](../../docs/core_catalog/bindings/document.lm2#L7868):**
+  **Call shape [`UsefulBuf_IsEmpty`](../../docs/core_catalog/bindings/document.lm2#L8497):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_IsEmpty(input_UB)
@@ -2646,13 +2646,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_240580e68d9c26ab).
 
-- [`document\binary\UsefulBuf_IsEmptyC`](../../docs/core_catalog/bindings/document.lm2#L7907)
+- [`document\binary\UsefulBuf_IsEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8468)
 
   Check if a `UsefulBufC` is empty or not.
 
   **Result:** 1 if it is empty, 0 if not.
 
-  **Call shape [`UsefulBuf_IsEmptyC`](../../docs/core_catalog/bindings/document.lm2#L7907):**
+  **Call shape [`UsefulBuf_IsEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8468):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_IsEmptyC(input_UB)
@@ -2664,13 +2664,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e14c215edcdfe043).
 
-- [`document\binary\UsefulBuf_IsNULL`](../../docs/core_catalog/bindings/document.lm2#L7875)
+- [`document\binary\UsefulBuf_IsNULL`](../../docs/core_catalog/bindings/document.lm2#L8504)
 
   Check if a `UsefulBuf` is `NULLUsefulBuf` or not.
 
   **Result:** 1 if it is `NULLUsefulBuf`, 0 if not.
 
-  **Call shape [`UsefulBuf_IsNULL`](../../docs/core_catalog/bindings/document.lm2#L7875):**
+  **Call shape [`UsefulBuf_IsNULL`](../../docs/core_catalog/bindings/document.lm2#L8504):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_IsNULL(input_UB)
@@ -2682,13 +2682,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ff1bab28f9e7be11).
 
-- [`document\binary\UsefulBuf_IsNULLC`](../../docs/core_catalog/bindings/document.lm2#L7914)
+- [`document\binary\UsefulBuf_IsNULLC`](../../docs/core_catalog/bindings/document.lm2#L8475)
 
   Check if a `UsefulBufC` is `NULLUsefulBufC` or not.
 
   **Result:** 1 if it is `NULLUsefulBufC`, 0 if not.
 
-  **Call shape [`UsefulBuf_IsNULLC`](../../docs/core_catalog/bindings/document.lm2#L7914):**
+  **Call shape [`UsefulBuf_IsNULLC`](../../docs/core_catalog/bindings/document.lm2#L8475):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_IsNULLC(input_UB)
@@ -2700,13 +2700,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c1c0284a609bdf33).
 
-- [`document\binary\UsefulBuf_IsNULLOrEmpty`](../../docs/core_catalog/bindings/document.lm2#L7882)
+- [`document\binary\UsefulBuf_IsNULLOrEmpty`](../../docs/core_catalog/bindings/document.lm2#L8511)
 
   Check if a `UsefulBuf` is `NULLUsefulBuf` or empty.
 
   **Result:** 1 if it is either `NULLUsefulBuf` or empty, 0 if not.
 
-  **Call shape [`UsefulBuf_IsNULLOrEmpty`](../../docs/core_catalog/bindings/document.lm2#L7882):**
+  **Call shape [`UsefulBuf_IsNULLOrEmpty`](../../docs/core_catalog/bindings/document.lm2#L8511):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_IsNULLOrEmpty(input_UB)
@@ -2718,13 +2718,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d8e717f5f0a78fda).
 
-- [`document\binary\UsefulBuf_IsNULLOrEmptyC`](../../docs/core_catalog/bindings/document.lm2#L7921)
+- [`document\binary\UsefulBuf_IsNULLOrEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8482)
 
   Check if a `UsefulBufC` is `NULLUsefulBufC` or empty.
 
   **Result:** 1 if it is either `NULLUsefulBufC` or empty, 0 if not.
 
-  **Call shape [`UsefulBuf_IsNULLOrEmptyC`](../../docs/core_catalog/bindings/document.lm2#L7921):**
+  **Call shape [`UsefulBuf_IsNULLOrEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8482):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_IsNULLOrEmptyC(input_UB)
@@ -2736,13 +2736,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_4958fcbcba68b184).
 
-- [`document\binary\UsefulBuf_IsValue`](../../docs/core_catalog/bindings/document.lm2#L8295)
+- [`document\binary\UsefulBuf_IsValue`](../../docs/core_catalog/bindings/document.lm2#L8824)
 
   Find first byte that is not a particular byte value.
 
   **Result:** Offset of first byte that isn't `uValue` or
 
-  **Call shape [`UsefulBuf_IsValue`](../../docs/core_catalog/bindings/document.lm2#L8295):**
+  **Call shape [`UsefulBuf_IsValue`](../../docs/core_catalog/bindings/document.lm2#L8824):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
@@ -2754,7 +2754,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_740c9239e8013182).
 
-- [`document\binary\UsefulOutBuf_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L13587)
+- [`document\binary\UsefulOutBuf_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14221)
 
   Returns 1 if buffer given to UsefulOutBuf_Init() was `NULL.`
 
@@ -2763,7 +2763,7 @@ Test execution status: `NOT_RUN`.
   Giving a `NULL` output buffer to UsefulOutBuf_Init() is used when
   just calculating the length of the encoded data.
 
-  **Call shape [`UsefulOutBuf_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L13587):**
+  **Call shape [`UsefulOutBuf_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14221):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_IsBufferNULL(input_pUOutBuf)
@@ -2775,9 +2775,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_18ecc524cbac5131).
 
-- [`document\binary\cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L14465)
+- [`document\binary\cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L16088)
 
-  **Call shape [`cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L14465):**
+  **Call shape [`cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L16088):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_at_end(input_it)
@@ -2789,9 +2789,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_1af0653482f65322).
 
-- [`document\binary\cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L14537)
+- [`document\binary\cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L16151)
 
-  **Call shape [`cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L14537):**
+  **Call shape [`cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L16151):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_length_known(input_value)
@@ -2803,11 +2803,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_c1957140e474c03a).
 
-- [`document\binary\cbor_value_is_null`](../../docs/core_catalog/bindings/document.lm2#L14553)
+- [`document\binary\cbor_value_is_null`](../../docs/core_catalog/bindings/document.lm2#L16167)
 
   Null & undefined type
 
-  **Call shape [`cbor_value_is_null`](../../docs/core_catalog/bindings/document.lm2#L14553):**
+  **Call shape [`cbor_value_is_null`](../../docs/core_catalog/bindings/document.lm2#L16167):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_null(input_value)
@@ -2819,11 +2819,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_af63011461e99dd4).
 
-- [`document\binary\cbor_value_is_simple_type`](../../docs/core_catalog/bindings/document.lm2#L14559)
+- [`document\binary\cbor_value_is_simple_type`](../../docs/core_catalog/bindings/document.lm2#L16173)
 
   Simple types
 
-  **Call shape [`cbor_value_is_simple_type`](../../docs/core_catalog/bindings/document.lm2#L14559):**
+  **Call shape [`cbor_value_is_simple_type`](../../docs/core_catalog/bindings/document.lm2#L16173):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_simple_type(input_value)
@@ -2835,11 +2835,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_ebcbf7e0173784de).
 
-- [`document\binary\cbor_value_is_tag`](../../docs/core_catalog/bindings/document.lm2#L14565)
+- [`document\binary\cbor_value_is_tag`](../../docs/core_catalog/bindings/document.lm2#L16179)
 
   Tags
 
-  **Call shape [`cbor_value_is_tag`](../../docs/core_catalog/bindings/document.lm2#L14565):**
+  **Call shape [`cbor_value_is_tag`](../../docs/core_catalog/bindings/document.lm2#L16179):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_tag(input_value)
@@ -2851,9 +2851,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_71b4abcc695ccfdd).
 
-- [`document\binary\cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L14575)
+- [`document\binary\cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L16189)
 
-  **Call shape [`cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L14575):**
+  **Call shape [`cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L16189):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_undefined(input_value)
@@ -2865,9 +2865,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_c9809536c609ebe4).
 
-- [`document\binary\cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L14585)
+- [`document\binary\cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L16199)
 
-  **Call shape [`cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L14585):**
+  **Call shape [`cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L16199):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_valid(input_value)
@@ -2879,11 +2879,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_e5d715e8e5b394f8).
 
-- [`document\binary\cbor_value_reparse`](../../docs/core_catalog/bindings/document.lm2#L15383)
+- [`document\binary\cbor_value_reparse`](../../docs/core_catalog/bindings/document.lm2#L16026)
 
   const uint8_t *cbor_value_get_next_byte(const CborValue *it)
 
-  **Call shape [`cbor_value_reparse`](../../docs/core_catalog/bindings/document.lm2#L15383):**
+  **Call shape [`cbor_value_reparse`](../../docs/core_catalog/bindings/document.lm2#L16026):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_reparse(input_it)
@@ -2895,11 +2895,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_fe7dea9d4c6a1870).
 
-- [`document\binary\cbor_value_skip_tag`](../../docs/core_catalog/bindings/document.lm2#L15390)
+- [`document\binary\cbor_value_skip_tag`](../../docs/core_catalog/bindings/document.lm2#L16033)
 
   Advances the CBOR value `it` until it no longer points to a tag. If `it` is already not pointing to a tag, then this function returns it unchanged.
 
-  **Call shape [`cbor_value_skip_tag`](../../docs/core_catalog/bindings/document.lm2#L15390):**
+  **Call shape [`cbor_value_skip_tag`](../../docs/core_catalog/bindings/document.lm2#L16033):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_skip_tag(input_it)
@@ -2911,9 +2911,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_87b6c7149ae690cc).
 
-- [`document\binary\cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15312)
+- [`document\binary\cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15611)
 
-  **Call shape [`cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15312):**
+  **Call shape [`cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15611):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_to_pretty(input_out input_value)
@@ -2925,11 +2925,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_49b1d2618442d29d).
 
-- [`document\binary\cbor_value_validate`](../../docs/core_catalog/bindings/document.lm2#L14700)
+- [`document\binary\cbor_value_validate`](../../docs/core_catalog/bindings/document.lm2#L15968)
 
   Performs a full validation, controlled by the `flags` options, of the CBOR stream pointed by `it` and returns the error it found. If no error was found, it returns CborNoError and the application can iterate over the items with certainty that no errors will appear during parsing.
 
-  **Call shape [`cbor_value_validate`](../../docs/core_catalog/bindings/document.lm2#L14700):**
+  **Call shape [`cbor_value_validate`](../../docs/core_catalog/bindings/document.lm2#L15968):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_validate(input_it input_flags)
@@ -2941,11 +2941,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_d1d1b3736292a29c).
 
-- [`document\binary\cbor_value_validate_basic`](../../docs/core_catalog/bindings/document.lm2#L14456)
+- [`document\binary\cbor_value_validate_basic`](../../docs/core_catalog/bindings/document.lm2#L16070)
 
   Performs a basic validation of the CBOR stream pointed by `it` and returns the error it found. If no error was found, it returns CborNoError and the application can iterate over the items with certainty that no other errors will appear during parsing.
 
-  **Call shape [`cbor_value_validate_basic`](../../docs/core_catalog/bindings/document.lm2#L14456):**
+  **Call shape [`cbor_value_validate_basic`](../../docs/core_catalog/bindings/document.lm2#L16070):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_validate_basic(input_it)
@@ -2957,9 +2957,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_f6842a0b06e031f2).
 
-- [`document\binary\cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L774)
+- [`document\binary\cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L2038)
 
-  **Call shape [`cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L774):**
+  **Call shape [`cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L2038):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_char(input_obj input_c)
@@ -2971,9 +2971,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_b55fc75e15ec4e10).
 
-- [`document\binary\cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L756)
+- [`document\binary\cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L2020)
 
-  **Call shape [`cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L756):**
+  **Call shape [`cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L2020):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_long(input_obj input_d)
@@ -2985,9 +2985,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_0fc31368ad0faa54).
 
-- [`document\binary\cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L732)
+- [`document\binary\cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L1996)
 
-  **Call shape [`cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L732):**
+  **Call shape [`cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L1996):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_short(input_obj input_s)
@@ -2999,9 +2999,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_d654b1afb8f02b91).
 
-- [`document\binary\cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L871)
+- [`document\binary\cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L2147)
 
-  **Call shape [`cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L871):**
+  **Call shape [`cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L2147):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_uchar(input_obj input_c)
@@ -3013,9 +3013,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_3007fc834a02c3ff).
 
-- [`document\binary\cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L859)
+- [`document\binary\cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L2135)
 
-  **Call shape [`cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L859):**
+  **Call shape [`cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L2135):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_ulong(input_obj input_u)
@@ -3027,9 +3027,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_6d6babbc95cdf40b).
 
-- [`document\binary\cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L800)
+- [`document\binary\cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L2076)
 
-  **Call shape [`cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L800):**
+  **Call shape [`cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L2076):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_ushort(input_obj input_s)
@@ -3041,9 +3041,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_6a6599d19c1ae86e).
 
-- [`document\binary\cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L627)
+- [`document\binary\cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L2233)
 
-  **Call shape [`cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L627):**
+  **Call shape [`cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L2233):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_char(input_obj)
@@ -3055,7 +3055,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_ad8d08967e7cc141).
 
-- [`document\binary\cmp_object_is_long`](../../docs/core_catalog/bindings/document.lm2#L658)
+- [`document\binary\cmp_object_is_long`](../../docs/core_catalog/bindings/document.lm2#L2264)
 
   Inspect the type tag of an already decoded MessagePack object. The predicate accepts the signed integer encodings NEGATIVE_FIXNUM, SINT8, SINT16, SINT32 and SINT64. It does not read bytes from a stream or convert the stored value.
 
@@ -3072,7 +3072,7 @@ Test execution status: `NOT_RUN`.
 
   Written usage example based on the pinned implementation and public object layout. All read fields are initialized. It has not been executed as part of the LMX adapter checks.
 
-  **Call shape [`cmp_object_is_long`](../../docs/core_catalog/bindings/document.lm2#L658):**
+  **Call shape [`cmp_object_is_long`](../../docs/core_catalog/bindings/document.lm2#L2264):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_long(input_obj)
@@ -3084,9 +3084,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_46221a274e9be8e1).
 
-- [`document\binary\cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L668)
+- [`document\binary\cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L2274)
 
-  **Call shape [`cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L668):**
+  **Call shape [`cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L2274):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_nil(input_obj)
@@ -3098,9 +3098,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_6a53fb22002fd686).
 
-- [`document\binary\cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L673)
+- [`document\binary\cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L2279)
 
-  **Call shape [`cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L673):**
+  **Call shape [`cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L2279):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_short(input_obj)
@@ -3112,9 +3112,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_b1f5869b26b1c635).
 
-- [`document\binary\cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L688)
+- [`document\binary\cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L2294)
 
-  **Call shape [`cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L688):**
+  **Call shape [`cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L2294):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_uchar(input_obj)
@@ -3126,9 +3126,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_7bba487c44e95017).
 
-- [`document\binary\cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L703)
+- [`document\binary\cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L2309)
 
-  **Call shape [`cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L703):**
+  **Call shape [`cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L2309):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_ulong(input_obj)
@@ -3140,9 +3140,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_ff0157105cb8d1d3).
 
-- [`document\binary\cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L708)
+- [`document\binary\cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L2314)
 
-  **Call shape [`cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L708):**
+  **Call shape [`cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L2314):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_ushort(input_obj)
@@ -3154,11 +3154,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_d1e4a15e0b84f446).
 
-- [`document\binary\cmp_skip_object`](../../docs/core_catalog/bindings/document.lm2#L1652)
+- [`document\binary\cmp_skip_object`](../../docs/core_catalog/bindings/document.lm2#L1191)
 
   Skips the next object from the backend. If that object is an array or map, this function will: - If `obj` is not `NULL`, fill in `obj` with that object - Set `ctx->error` to `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Return `false` Otherwise: - (Don't touch `obj`) - Return `true`
 
-  **Call shape [`cmp_skip_object`](../../docs/core_catalog/bindings/document.lm2#L1652):**
+  **Call shape [`cmp_skip_object`](../../docs/core_catalog/bindings/document.lm2#L1191):**
 
   ```lm2
   document\binary\cmp\cmp_skip_object(input_ctx input_obj)
@@ -3170,11 +3170,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_5b63fc542c28038f).
 
-- [`document\binary\cmp_skip_object_flat`](../../docs/core_catalog/bindings/document.lm2#L1662)
+- [`document\binary\cmp_skip_object_flat`](../../docs/core_catalog/bindings/document.lm2#L1201)
 
   This is similar to `cmp_skip_object`, except it tolerates flat arrays and maps. If when skipping such an array or map this function encounters another array/map, it will: - If `obj` is not `NULL`, fill in `obj` with that (nested) object - Set `ctx->error` to `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Return `false` Otherwise: - (Don't touch `obj`) - Return `true`
 
-  **Call shape [`cmp_skip_object_flat`](../../docs/core_catalog/bindings/document.lm2#L1662):**
+  **Call shape [`cmp_skip_object_flat`](../../docs/core_catalog/bindings/document.lm2#L1201):**
 
   ```lm2
   document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
@@ -3186,11 +3186,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_493d9dc6212d2306).
 
-- [`document\binary\cmp_skip_object_limit`](../../docs/core_catalog/bindings/document.lm2#L1677)
+- [`document\binary\cmp_skip_object_limit`](../../docs/core_catalog/bindings/document.lm2#L1216)
 
   WARNING: THIS FUNCTION IS DEPRECATED AND WILL BE REMOVED IN A FUTURE RELEASE
 
-  **Call shape [`cmp_skip_object_limit`](../../docs/core_catalog/bindings/document.lm2#L1677):**
+  **Call shape [`cmp_skip_object_limit`](../../docs/core_catalog/bindings/document.lm2#L1216):**
 
   ```lm2
   document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
@@ -3202,11 +3202,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_9526864fafb9fcc2).
 
-- [`document\binary\cmp_skip_object_no_limit`](../../docs/core_catalog/bindings/document.lm2#L2186)
+- [`document\binary\cmp_skip_object_no_limit`](../../docs/core_catalog/bindings/document.lm2#L2190)
 
   This is similar to `cmp_skip_object`, except it will continually skip nested data structures.
 
-  **Call shape [`cmp_skip_object_no_limit`](../../docs/core_catalog/bindings/document.lm2#L2186):**
+  **Call shape [`cmp_skip_object_no_limit`](../../docs/core_catalog/bindings/document.lm2#L2190):**
 
   ```lm2
   document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
@@ -3218,11 +3218,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_0db799b62e5aa7c1).
 
-- [`document\binary\mpack_node`](../../docs/core_catalog/bindings/document.lm2#L5181)
+- [`document\binary\mpack_node`](../../docs/core_catalog/bindings/document.lm2#L4894)
 
   internal functions
 
-  **Call shape [`mpack_node`](../../docs/core_catalog/bindings/document.lm2#L5181):**
+  **Call shape [`mpack_node`](../../docs/core_catalog/bindings/document.lm2#L4894):**
 
   ```lm2
   document\binary\mpack\mpack_node(input_tree input_data)
@@ -3234,11 +3234,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9ba97b3760a75dc0).
 
-- [`document\binary\mpack_tag_cmp`](../../docs/core_catalog/bindings/document.lm2#L3059)
+- [`document\binary\mpack_tag_cmp`](../../docs/core_catalog/bindings/document.lm2#L6009)
 
   Compares two tags with an arbitrary fixed ordering. Returns 0 if the tags are equal, a negative integer if left comes before right, or a positive integer otherwise.
 
-  **Call shape [`mpack_tag_cmp`](../../docs/core_catalog/bindings/document.lm2#L3059):**
+  **Call shape [`mpack_tag_cmp`](../../docs/core_catalog/bindings/document.lm2#L6009):**
 
   ```lm2
   document\binary\mpack\mpack_tag_cmp(input_left input_right)
@@ -3250,11 +3250,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_bbc083addf5f7e75).
 
-- [`document\binary\mpack_tag_debug_describe`](../../docs/core_catalog/bindings/document.lm2#L3658)
+- [`document\binary\mpack_tag_debug_describe`](../../docs/core_catalog/bindings/document.lm2#L3261)
 
   Generates a debug string description of the given tag into the given buffer.
 
-  **Call shape [`mpack_tag_debug_describe`](../../docs/core_catalog/bindings/document.lm2#L3658):**
+  **Call shape [`mpack_tag_debug_describe`](../../docs/core_catalog/bindings/document.lm2#L3261):**
 
   ```lm2
   document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
@@ -3266,11 +3266,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a667dfe9e86dceb4).
 
-- [`document\binary\mpack_tag_debug_pseudo_json`](../../docs/core_catalog/bindings/document.lm2#L3676)
+- [`document\binary\mpack_tag_debug_pseudo_json`](../../docs/core_catalog/bindings/document.lm2#L3279)
 
   Generates a json-like debug description of the given tag into the given buffer.
 
-  **Call shape [`mpack_tag_debug_pseudo_json`](../../docs/core_catalog/bindings/document.lm2#L3676):**
+  **Call shape [`mpack_tag_debug_pseudo_json`](../../docs/core_catalog/bindings/document.lm2#L3279):**
 
   ```lm2
   document\binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
@@ -3282,11 +3282,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_cf9a7b54e64b30b9).
 
-- [`document\binary\mpack_tag_equal`](../../docs/core_catalog/bindings/document.lm2#L3046)
+- [`document\binary\mpack_tag_equal`](../../docs/core_catalog/bindings/document.lm2#L6022)
 
   Compares two tags for equality. Tags are considered equal if the types are compatible and the values (for non-compound types) are equal.
 
-  **Call shape [`mpack_tag_equal`](../../docs/core_catalog/bindings/document.lm2#L3046):**
+  **Call shape [`mpack_tag_equal`](../../docs/core_catalog/bindings/document.lm2#L6022):**
 
   ```lm2
   document\binary\mpack\mpack_tag_equal(input_left input_right)
@@ -3298,9 +3298,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8496173febf5ce3e).
 
-- [`document\binary\mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L5916)
+- [`document\binary\mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L6178)
 
-  **Call shape [`mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L5916):**
+  **Call shape [`mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L6178):**
 
   ```lm2
   document\binary\mpack\mpack_tag_false()
@@ -3312,11 +3312,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_3e3b359fa1ff6edb).
 
-- [`document\binary\mpack_tag_make_false`](../../docs/core_catalog/bindings/document.lm2#L5922)
+- [`document\binary\mpack_tag_make_false`](../../docs/core_catalog/bindings/document.lm2#L6184)
 
   Generates a bool tag with value false.
 
-  **Call shape [`mpack_tag_make_false`](../../docs/core_catalog/bindings/document.lm2#L5922):**
+  **Call shape [`mpack_tag_make_false`](../../docs/core_catalog/bindings/document.lm2#L6184):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_false()
@@ -3328,11 +3328,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_37ccd14beaa52601).
 
-- [`document\binary\mpack_tag_make_nil`](../../docs/core_catalog/bindings/document.lm2#L5928)
+- [`document\binary\mpack_tag_make_nil`](../../docs/core_catalog/bindings/document.lm2#L6190)
 
   Generates a nil tag.
 
-  **Call shape [`mpack_tag_make_nil`](../../docs/core_catalog/bindings/document.lm2#L5928):**
+  **Call shape [`mpack_tag_make_nil`](../../docs/core_catalog/bindings/document.lm2#L6190):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_nil()
@@ -3344,11 +3344,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c9bee7f0232b73dc).
 
-- [`document\binary\mpack_tag_make_true`](../../docs/core_catalog/bindings/document.lm2#L5934)
+- [`document\binary\mpack_tag_make_true`](../../docs/core_catalog/bindings/document.lm2#L6196)
 
   Generates a bool tag with value true.
 
-  **Call shape [`mpack_tag_make_true`](../../docs/core_catalog/bindings/document.lm2#L5934):**
+  **Call shape [`mpack_tag_make_true`](../../docs/core_catalog/bindings/document.lm2#L6196):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_true()
@@ -3360,9 +3360,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7dff2d38203a9da4).
 
-- [`document\binary\mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L5939)
+- [`document\binary\mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L6201)
 
-  **Call shape [`mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L5939):**
+  **Call shape [`mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L6201):**
 
   ```lm2
   document\binary\mpack\mpack_tag_nil()
@@ -3374,9 +3374,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_697b1e7ee1fb1eb2).
 
-- [`document\binary\mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L5944)
+- [`document\binary\mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L6206)
 
-  **Call shape [`mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L5944):**
+  **Call shape [`mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L6206):**
 
   ```lm2
   document\binary\mpack\mpack_tag_true()
@@ -3388,11 +3388,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_644e65908d26219e).
 
-- [`document\binary\mpack_tag_type`](../../docs/core_catalog/bindings/document.lm2#L6304)
+- [`document\binary\mpack_tag_type`](../../docs/core_catalog/bindings/document.lm2#L6556)
 
   Gets the type of a tag.
 
-  **Call shape [`mpack_tag_type`](../../docs/core_catalog/bindings/document.lm2#L6304):**
+  **Call shape [`mpack_tag_type`](../../docs/core_catalog/bindings/document.lm2#L6556):**
 
   ```lm2
   document\binary\mpack\mpack_tag_type(input_tag)
@@ -3404,9 +3404,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_36bb2744bc542fe2).
 
-- [`document\binary\mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6412)
+- [`document\binary\mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6664)
 
-  **Call shape [`mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6412):**
+  **Call shape [`mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6664):**
 
   ```lm2
   document\binary\mpack\mpack_tree_missing_node(input_tree)
@@ -3418,9 +3418,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_40a8a008a7b13620).
 
-- [`document\binary\mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6417)
+- [`document\binary\mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6669)
 
-  **Call shape [`mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6417):**
+  **Call shape [`mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6669):**
 
   ```lm2
   document\binary\mpack\mpack_tree_nil_node(input_tree)

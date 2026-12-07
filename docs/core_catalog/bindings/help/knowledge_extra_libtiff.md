@@ -16,13 +16,15 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | `arg1` | `double` | — |
 | `arg2` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int LogL10fromY ( double , int )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`LogL10fromY`](../image.lm2#L71182):**
+**Call shape [`LogL10fromY`](../image.lm2#L80873):**
 
 ```lm2
 image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
@@ -44,6 +46,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `arg1` | `int` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double LogL10toY ( int )
 ```
@@ -58,7 +62,7 @@ image\tiff\libtiff\LogL10toY(0)
 
 Source-grounded example from the component help. Expected result: 0.0. Execution: NOT_RUN.
 
-**Call shape [`LogL10toY`](../image.lm2#L71021):**
+**Call shape [`LogL10toY`](../image.lm2#L80743):**
 
 ```lm2
 image\tiff\libtiff\LogL10toY(input_arg1)
@@ -81,13 +85,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `arg1` | `double` | — |
 | `arg2` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int LogL16fromY ( double , int )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`LogL16fromY`](../image.lm2#L71188):**
+**Call shape [`LogL16fromY`](../image.lm2#L80879):**
 
 ```lm2
 image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
@@ -109,13 +115,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `arg1` | `int` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double LogL16toY ( int )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`LogL16toY`](../image.lm2#L71026):**
+**Call shape [`LogL16toY`](../image.lm2#L80748):**
 
 ```lm2
 image\tiff\libtiff\LogL16toY(input_arg1)
@@ -138,13 +146,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `arg1` | `@float` | — |
 | `arg2` | `int` | — |
 
+**LMX result type:** `uint32_t`.
+
 ```c
 extern uint32_t LogLuv24fromXYZ ( float * , int )
 ```
 
 **Native result:** `uint32_t`.
 
-**Call shape [`LogLuv24fromXYZ`](../image.lm2#L72339):**
+**Call shape [`LogLuv24fromXYZ`](../image.lm2#L81965):**
 
 ```lm2
 image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
@@ -164,7 +174,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
+| `arg1` | `uint32_t` | — |
 | `arg2` | `@float` | — |
 
 ```c
@@ -173,7 +183,7 @@ extern void LogLuv24toXYZ ( uint32_t , float * )
 
 **Native result:** `void`.
 
-**Call shape [`LogLuv24toXYZ`](../image.lm2#L71150):**
+**Call shape [`LogLuv24toXYZ`](../image.lm2#L82072):**
 
 ```lm2
 image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
@@ -196,13 +206,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `arg1` | `@float` | — |
 | `arg2` | `int` | — |
 
+**LMX result type:** `uint32_t`.
+
 ```c
 extern uint32_t LogLuv32fromXYZ ( float * , int )
 ```
 
 **Native result:** `uint32_t`.
 
-**Call shape [`LogLuv32fromXYZ`](../image.lm2#L72345):**
+**Call shape [`LogLuv32fromXYZ`](../image.lm2#L81971):**
 
 ```lm2
 image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
@@ -222,7 +234,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
+| `arg1` | `uint32_t` | — |
 | `arg2` | `@float` | — |
 
 ```c
@@ -231,7 +243,7 @@ extern void LogLuv32toXYZ ( uint32_t , float * )
 
 **Native result:** `void`.
 
-**Call shape [`LogLuv32toXYZ`](../image.lm2#L71156):**
+**Call shape [`LogLuv32toXYZ`](../image.lm2#L82078):**
 
 ```lm2
 image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
@@ -251,7 +263,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `@TIFFTagMethods`.
 
 ```c
 extern TIFFTagMethods * TIFFAccessTagMethods ( TIFF * )
@@ -261,7 +275,7 @@ extern TIFFTagMethods * TIFFAccessTagMethods ( TIFF * )
 
 **Native result:** `TIFFTagMethods *`.
 
-**Call shape [`TIFFAccessTagMethods`](../image.lm2#L72662):**
+**Call shape [`TIFFAccessTagMethods`](../image.lm2#L82320):**
 
 ```lm2
 image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
@@ -279,9 +293,11 @@ Source: [tif_extension.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFFCIELabToRGB` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFDisplay_dba51d2b66` | — |
+| `arg1` | `@TIFFCIELabToRGB` | — |
+| `arg2` | `@const_TIFFDisplay` | — |
 | `arg3` | `@float` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFCIELabToRGBInit ( TIFFCIELabToRGB * , const TIFFDisplay * , float * )
@@ -291,7 +307,7 @@ Allocate conversion state structures and make look_up tables for the Yr,Yb,Yg <=
 
 **Native result:** `int`.
 
-**Call shape [`TIFFCIELabToRGBInit`](../image.lm2#L71233):**
+**Call shape [`TIFFCIELabToRGBInit`](../image.lm2#L80946):**
 
 ```lm2
 image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
@@ -309,10 +325,10 @@ Source: [tif_color.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFFCIELabToRGB` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.int32_t` | — |
-| `arg4` | `c.int32_t` | — |
+| `arg1` | `@TIFFCIELabToRGB` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `int32_t` | — |
+| `arg4` | `int32_t` | — |
 | `arg5` | `@float` | — |
 | `arg6` | `@float` | — |
 | `arg7` | `@float` | — |
@@ -325,7 +341,7 @@ Convert color value from the CIE L*a*b* 1976 space to CIE XYZ.
 
 **Native result:** `void`.
 
-**Call shape [`TIFFCIELabToXYZ`](../image.lm2#L71255):**
+**Call shape [`TIFFCIELabToXYZ`](../image.lm2#L80968):**
 
 ```lm2
 image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -343,11 +359,13 @@ Source: [tif_color.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `x` | `c.uint32_t` | — |
-| `y` | `c.uint32_t` | — |
-| `z` | `c.uint32_t` | — |
-| `s` | `c.uint16_t` | — |
+| `tif` | `@TIFF` | — |
+| `x` | `uint32_t` | — |
+| `y` | `uint32_t` | — |
+| `z` | `uint32_t` | — |
+| `s` | `uint16_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFCheckTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
@@ -357,7 +375,7 @@ Check an (x,y,z,s) coordinate against the image bounds.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFCheckTile`](../image.lm2#L71744):**
+**Call shape [`TIFFCheckTile`](../image.lm2#L81857):**
 
 ```lm2
 image\tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
@@ -375,7 +393,9 @@ Source: [tif_tile.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFCheckpointDirectory ( TIFF * )
@@ -385,7 +405,7 @@ Similar to TIFFWriteDirectory(), writes the directory out but leaves all data st
 
 **Native result:** `int`.
 
-**Call shape [`TIFFCheckpointDirectory`](../image.lm2#L72537):**
+**Call shape [`TIFFCheckpointDirectory`](../image.lm2#L82195):**
 
 ```lm2
 image\tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
@@ -403,7 +423,7 @@ Source: [tif_dirwrite.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | A TIFF pointer. |
+| `tif` | `@TIFF` | A TIFF pointer. |
 
 ```c
 extern void TIFFCleanup ( TIFF * tif )
@@ -413,7 +433,7 @@ Auxiliary function to free the TIFF structure. Given structure will be completel
 
 **Native result:** `void`.
 
-**Call shape [`TIFFCleanup`](../image.lm2#L72787):**
+**Call shape [`TIFFCleanup`](../image.lm2#L82509):**
 
 ```lm2
 image\tiff\libtiff\TIFFCleanup(input_tif)
@@ -431,16 +451,18 @@ Source: [tif_close.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.thandle_t` | — |
-| `arg4` | `c.TIFFReadWriteProc` | — |
-| `arg5` | `c.TIFFReadWriteProc` | — |
-| `arg6` | `c.TIFFSeekProc` | — |
-| `arg7` | `c.TIFFCloseProc` | — |
-| `arg8` | `c.TIFFSizeProc` | — |
-| `arg9` | `c.TIFFMapFileProc` | — |
-| `arg10` | `c.TIFFUnmapFileProc` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `thandle_t` | — |
+| `arg4` | `TIFFReadWriteProc` | — |
+| `arg5` | `TIFFReadWriteProc` | — |
+| `arg6` | `TIFFSeekProc` | — |
+| `arg7` | `TIFFCloseProc` | — |
+| `arg8` | `TIFFSizeProc` | — |
+| `arg9` | `TIFFMapFileProc` | — |
+| `arg10` | `TIFFUnmapFileProc` | — |
+
+**LMX result type:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFClientOpen ( const char * , const char * , thandle_t , TIFFReadWriteProc , TIFFReadWriteProc , TIFFSeekProc , TIFFCloseProc , TIFFSizeProc , TIFFMapFileProc , TIFFUnmapFileProc )
@@ -448,7 +470,7 @@ extern TIFF * TIFFClientOpen ( const char * , const char * , thandle_t , TIFFRea
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFClientOpen`](../image.lm2#L71054):**
+**Call shape [`TIFFClientOpen`](../image.lm2#L80790):**
 
 ```lm2
 image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10)
@@ -468,17 +490,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.thandle_t` | — |
-| `arg4` | `c.TIFFReadWriteProc` | — |
-| `arg5` | `c.TIFFReadWriteProc` | — |
-| `arg6` | `c.TIFFSeekProc` | — |
-| `arg7` | `c.TIFFCloseProc` | — |
-| `arg8` | `c.TIFFSizeProc` | — |
-| `arg9` | `c.TIFFMapFileProc` | — |
-| `arg10` | `c.TIFFUnmapFileProc` | — |
-| `opts` | `@c.TIFFOpenOptions` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `thandle_t` | — |
+| `arg4` | `TIFFReadWriteProc` | — |
+| `arg5` | `TIFFReadWriteProc` | — |
+| `arg6` | `TIFFSeekProc` | — |
+| `arg7` | `TIFFCloseProc` | — |
+| `arg8` | `TIFFSizeProc` | — |
+| `arg9` | `TIFFMapFileProc` | — |
+| `arg10` | `TIFFUnmapFileProc` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+
+**LMX result type:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFClientOpenExt ( const char * , const char * , thandle_t , TIFFReadWriteProc , TIFFReadWriteProc , TIFFSeekProc , TIFFCloseProc , TIFFSizeProc , TIFFMapFileProc , TIFFUnmapFileProc , TIFFOpenOptions * opts )
@@ -486,7 +510,7 @@ extern TIFF * TIFFClientOpenExt ( const char * , const char * , thandle_t , TIFF
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFClientOpenExt`](../image.lm2#L71084):**
+**Call shape [`TIFFClientOpenExt`](../image.lm2#L80820):**
 
 ```lm2
 image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_opts)
@@ -506,7 +530,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `thandle_t`.
 
 ```c
 extern thandle_t TIFFClientdata ( TIFF * )
@@ -516,7 +542,7 @@ Return open file's clientdata.
 
 **Native result:** `thandle_t`.
 
-**Call shape [`TIFFClientdata`](../image.lm2#L72487):**
+**Call shape [`TIFFClientdata`](../image.lm2#L82346):**
 
 ```lm2
 image\tiff\libtiff\TIFFClientdata(input_arg1)
@@ -534,7 +560,7 @@ Source: [tif_open.c:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | A TIFF pointer. |
+| `tif` | `@TIFF` | A TIFF pointer. |
 
 ```c
 extern void TIFFClose ( TIFF * tif )
@@ -548,7 +574,7 @@ the current directory (if modified); and all resources are reclaimed.
 
 **Native result:** `void`.
 
-**Call shape [`TIFFClose`](../image.lm2#L72793):**
+**Call shape [`TIFFClose`](../image.lm2#L82515):**
 
 ```lm2
 image\tiff\libtiff\TIFFClose(input_tif)
@@ -566,9 +592,11 @@ Source: [tif_close.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.uint16_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `uint16_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFComputeStrip ( TIFF * , uint32_t , uint16_t )
@@ -578,7 +606,7 @@ Compute which strip a (row,sample) value is in.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFComputeStrip`](../image.lm2#L71707):**
+**Call shape [`TIFFComputeStrip`](../image.lm2#L81763):**
 
 ```lm2
 image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
@@ -596,11 +624,13 @@ Source: [tif_strip.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `x` | `c.uint32_t` | — |
-| `y` | `c.uint32_t` | — |
-| `z` | `c.uint32_t` | — |
-| `s` | `c.uint16_t` | — |
+| `tif` | `@TIFF` | — |
+| `x` | `uint32_t` | — |
+| `y` | `uint32_t` | — |
+| `z` | `uint32_t` | — |
+| `s` | `uint16_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFComputeTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
@@ -610,7 +640,7 @@ Compute which tile an (x,y,z,s) value is in.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFComputeTile`](../image.lm2#L71726):**
+**Call shape [`TIFFComputeTile`](../image.lm2#L81875):**
 
 ```lm2
 image\tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
@@ -628,8 +658,10 @@ Source: [tif_tile.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFFieldArray_f60bcc592c` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `@const_TIFFFieldArray` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFCreateCustomDirectory ( TIFF * , const TIFFFieldArray * )
@@ -637,7 +669,7 @@ extern int TIFFCreateCustomDirectory ( TIFF * , const TIFFFieldArray * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFCreateCustomDirectory`](../image.lm2#L71433):**
+**Call shape [`TIFFCreateCustomDirectory`](../image.lm2#L81328):**
 
 ```lm2
 image\tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
@@ -657,7 +689,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFCreateDirectory ( TIFF * )
@@ -670,7 +704,7 @@ TIFFWriteDirectory(), TIFFFlush() or TIFFClose() is called.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFCreateDirectory`](../image.lm2#L72543):**
+**Call shape [`TIFFCreateDirectory`](../image.lm2#L82201):**
 
 ```lm2
 image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
@@ -688,7 +722,9 @@ Source: [tif_dir.c:1723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFCreateEXIFDirectory ( TIFF * )
@@ -696,7 +732,7 @@ extern int TIFFCreateEXIFDirectory ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFCreateEXIFDirectory`](../image.lm2#L72548):**
+**Call shape [`TIFFCreateEXIFDirectory`](../image.lm2#L82206):**
 
 ```lm2
 image\tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
@@ -716,7 +752,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFCreateGPSDirectory ( TIFF * )
@@ -726,7 +764,7 @@ Creates the EXIF GPS custom directory
 
 **Native result:** `int`.
 
-**Call shape [`TIFFCreateGPSDirectory`](../image.lm2#L72554):**
+**Call shape [`TIFFCreateGPSDirectory`](../image.lm2#L82212):**
 
 ```lm2
 image\tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
@@ -744,7 +782,9 @@ Source: [tif_dir.c:1774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFCurrentDirOffset ( TIFF * )
@@ -754,7 +794,7 @@ Return file offset of the current directory.
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFCurrentDirOffset`](../image.lm2#L72525):**
+**Call shape [`TIFFCurrentDirOffset`](../image.lm2#L82384):**
 
 ```lm2
 image\tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
@@ -772,7 +812,9 @@ Source: [tif_dir.c:2257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `tdir_t`.
 
 ```c
 extern tdir_t TIFFCurrentDirectory ( TIFF * )
@@ -782,7 +824,7 @@ Return index of the current directory.
 
 **Native result:** `tdir_t`.
 
-**Call shape [`TIFFCurrentDirectory`](../image.lm2#L72471):**
+**Call shape [`TIFFCurrentDirectory`](../image.lm2#L82330):**
 
 ```lm2
 image\tiff\libtiff\TIFFCurrentDirectory(input_arg1)
@@ -800,7 +842,9 @@ Source: [tif_open.c:873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFCurrentRow ( TIFF * )
@@ -810,7 +854,7 @@ Return current row being read/written.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFCurrentRow`](../image.lm2#L72497):**
+**Call shape [`TIFFCurrentRow`](../image.lm2#L82356):**
 
 ```lm2
 image\tiff\libtiff\TIFFCurrentRow(input_arg1)
@@ -828,7 +872,9 @@ Source: [tif_open.c:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFCurrentStrip ( TIFF * )
@@ -838,7 +884,7 @@ Return current strip.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFCurrentStrip`](../image.lm2#L72503):**
+**Call shape [`TIFFCurrentStrip`](../image.lm2#L82362):**
 
 ```lm2
 image\tiff\libtiff\TIFFCurrentStrip(input_arg1)
@@ -856,7 +902,9 @@ Source: [tif_open.c:878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFCurrentTile ( TIFF * tif )
@@ -866,7 +914,7 @@ Return current tile.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFCurrentTile`](../image.lm2#L72710):**
+**Call shape [`TIFFCurrentTile`](../image.lm2#L82455):**
 
 ```lm2
 image\tiff\libtiff\TIFFCurrentTile(input_tif)
@@ -884,7 +932,9 @@ Source: [tif_open.c:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.TIFFDataType` | — |
+| `arg1` | `TIFFDataType` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFDataWidth ( TIFFDataType )
@@ -896,7 +946,7 @@ Return size of TIFFDataType within TIFF-file in bytes
 
 **Native result:** `int`.
 
-**Call shape [`TIFFDataWidth`](../image.lm2#L70861):**
+**Call shape [`TIFFDataWidth`](../image.lm2#L80481):**
 
 ```lm2
 image\tiff\libtiff\TIFFDataWidth(input_arg1)
@@ -914,8 +964,10 @@ Source: [tif_dirinfo.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `request` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `request` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFDefaultStripSize ( TIFF * tif , uint32_t request )
@@ -925,7 +977,7 @@ Compute a default strip size based on the image characteristics and a requested 
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFDefaultStripSize`](../image.lm2#L71636):**
+**Call shape [`TIFFDefaultStripSize`](../image.lm2#L81509):**
 
 ```lm2
 image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
@@ -943,9 +995,9 @@ Source: [tif_strip.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `@c.uint32_t` | — |
-| `arg3` | `@c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `@uint32_t` | — |
+| `arg3` | `@uint32_t` | — |
 
 ```c
 extern void TIFFDefaultTileSize ( TIFF * , uint32_t * , uint32_t * )
@@ -955,7 +1007,7 @@ Compute a default tile size based on the image characteristics and a requested v
 
 **Native result:** `void`.
 
-**Call shape [`TIFFDefaultTileSize`](../image.lm2#L72225):**
+**Call shape [`TIFFDefaultTileSize`](../image.lm2#L81343):**
 
 ```lm2
 image\tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
@@ -973,7 +1025,9 @@ Source: [tif_tile.c:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFDeferStrileArrayWriting ( TIFF * )
@@ -999,7 +1053,7 @@ Returns 1 in case of success, 0 otherwise.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFDeferStrileArrayWriting`](../image.lm2#L72563):**
+**Call shape [`TIFFDeferStrileArrayWriting`](../image.lm2#L82221):**
 
 ```lm2
 image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
@@ -1017,8 +1071,8 @@ Source: [tif_dirwrite.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -1043,9 +1097,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.thandle_t` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `thandle_t` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -1070,9 +1124,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -1098,8 +1152,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `const_char_ptr` | — |
+
+**LMX result type:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFFdOpen ( int , const char * , const char * )
@@ -1107,7 +1163,7 @@ extern TIFF * TIFFFdOpen ( int , const char * , const char * )
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFFdOpen`](../image.lm2#L71202):**
+**Call shape [`TIFFFdOpen`](../image.lm2#L80893):**
 
 ```lm2
 image\tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
@@ -1128,9 +1184,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `int` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `opts` | `@c.TIFFOpenOptions` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `const_char_ptr` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+
+**LMX result type:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFFdOpenExt ( int , const char * , const char * , TIFFOpenOptions * opts )
@@ -1138,7 +1196,7 @@ extern TIFF * TIFFFdOpenExt ( int , const char * , const char * , TIFFOpenOption
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFFdOpenExt`](../image.lm2#L71218):**
+**Call shape [`TIFFFdOpenExt`](../image.lm2#L80909):**
 
 ```lm2
 image\tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
@@ -1158,7 +1216,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**LMX result type:** `TIFFDataType`.
 
 ```c
 extern TIFFDataType TIFFFieldDataType ( const TIFFField * )
@@ -1166,7 +1226,7 @@ extern TIFFDataType TIFFFieldDataType ( const TIFFField * )
 
 **Native result:** `TIFFDataType`.
 
-**Call shape [`TIFFFieldDataType`](../image.lm2#L70911):**
+**Call shape [`TIFFFieldDataType`](../image.lm2#L82552):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldDataType(input_arg1)
@@ -1186,7 +1246,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFFieldIsAnonymous ( const TIFFField * )
@@ -1194,7 +1256,7 @@ extern int TIFFFieldIsAnonymous ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFieldIsAnonymous`](../image.lm2#L70938):**
+**Call shape [`TIFFFieldIsAnonymous`](../image.lm2#L82570):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
@@ -1214,7 +1276,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * TIFFFieldName ( const TIFFField * )
@@ -1222,7 +1286,7 @@ extern const char * TIFFFieldName ( const TIFFField * )
 
 **Native result:** `const char *`.
 
-**Call shape [`TIFFFieldName`](../image.lm2#L70920):**
+**Call shape [`TIFFFieldName`](../image.lm2#L82561):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldName(input_arg1)
@@ -1242,7 +1306,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFFieldPassCount ( const TIFFField * )
@@ -1250,7 +1316,7 @@ extern int TIFFFieldPassCount ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFieldPassCount`](../image.lm2#L70943):**
+**Call shape [`TIFFFieldPassCount`](../image.lm2#L82575):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldPassCount(input_arg1)
@@ -1270,7 +1336,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFFieldReadCount ( const TIFFField * )
@@ -1278,7 +1346,7 @@ extern int TIFFFieldReadCount ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFieldReadCount`](../image.lm2#L70948):**
+**Call shape [`TIFFFieldReadCount`](../image.lm2#L82580):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldReadCount(input_arg1)
@@ -1298,7 +1366,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFFieldSetGetCountSize ( const TIFFField * )
@@ -1308,7 +1378,7 @@ Return size of count parameter of TIFFSetField() and TIFFGetField() and also if 
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFieldSetGetCountSize`](../image.lm2#L70955):**
+**Call shape [`TIFFFieldSetGetCountSize`](../image.lm2#L82587):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
@@ -1326,7 +1396,9 @@ Source: [tif_dirinfo.c:811](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFFieldSetGetSize ( const TIFFField * )
@@ -1336,7 +1408,7 @@ Return internal storage size of TIFFSetGetFieldType in bytes. TIFFSetField() and
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFieldSetGetSize`](../image.lm2#L70963):**
+**Call shape [`TIFFFieldSetGetSize`](../image.lm2#L82595):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
@@ -1354,7 +1426,9 @@ Source: [tif_dirinfo.c:725](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFFieldTag ( const TIFFField * )
@@ -1362,7 +1436,7 @@ extern uint32_t TIFFFieldTag ( const TIFFField * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFFieldTag`](../image.lm2#L70929):**
+**Call shape [`TIFFFieldTag`](../image.lm2#L82609):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldTag(input_arg1)
@@ -1382,8 +1456,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**LMX result type:** `@const_TIFFField`.
 
 ```c
 extern const TIFFField * TIFFFieldWithName ( TIFF * , const char * )
@@ -1391,7 +1467,7 @@ extern const TIFFField * TIFFFieldWithName ( TIFF * , const char * )
 
 **Native result:** `const TIFFField *`.
 
-**Call shape [`TIFFFieldWithName`](../image.lm2#L71459):**
+**Call shape [`TIFFFieldWithName`](../image.lm2#L81161):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
@@ -1411,8 +1487,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `@const_TIFFField`.
 
 ```c
 extern const TIFFField * TIFFFieldWithTag ( TIFF * , uint32_t )
@@ -1420,7 +1498,7 @@ extern const TIFFField * TIFFFieldWithTag ( TIFF * , uint32_t )
 
 **Native result:** `const TIFFField *`.
 
-**Call shape [`TIFFFieldWithTag`](../image.lm2#L71575):**
+**Call shape [`TIFFFieldWithTag`](../image.lm2#L81460):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
@@ -1440,7 +1518,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFFieldWriteCount ( const TIFFField * )
@@ -1448,7 +1528,7 @@ extern int TIFFFieldWriteCount ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFieldWriteCount`](../image.lm2#L70968):**
+**Call shape [`TIFFFieldWriteCount`](../image.lm2#L82600):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldWriteCount(input_arg1)
@@ -1468,7 +1548,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * TIFFFileName ( TIFF * )
@@ -1478,7 +1560,7 @@ Return open file's name.
 
 **Native result:** `const char *`.
 
-**Call shape [`TIFFFileName`](../image.lm2#L72461):**
+**Call shape [`TIFFFileName`](../image.lm2#L82183):**
 
 ```lm2
 image\tiff\libtiff\TIFFFileName(input_arg1)
@@ -1496,7 +1578,9 @@ Source: [tif_open.c:802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFFileno ( TIFF * )
@@ -1506,7 +1590,7 @@ Return open file's I/O descriptor.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFileno`](../image.lm2#L72569):**
+**Call shape [`TIFFFileno`](../image.lm2#L82227):**
 
 ```lm2
 image\tiff\libtiff\TIFFFileno(input_arg1)
@@ -1524,7 +1608,9 @@ Source: [tif_open.c:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uint16_t` | — |
+| `arg1` | `uint16_t` | — |
+
+**LMX result type:** `@const_TIFFCodec`.
 
 ```c
 extern const TIFFCodec * TIFFFindCODEC ( uint16_t )
@@ -1532,7 +1618,7 @@ extern const TIFFCodec * TIFFFindCODEC ( uint16_t )
 
 **Native result:** `const TIFFCodec *`.
 
-**Call shape [`TIFFFindCODEC`](../image.lm2#L70991):**
+**Call shape [`TIFFFindCODEC`](../image.lm2#L82716):**
 
 ```lm2
 image\tiff\libtiff\TIFFFindCODEC(input_arg1)
@@ -1552,9 +1638,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.TIFFDataType` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `TIFFDataType` | — |
+
+**LMX result type:** `@const_TIFFField`.
 
 ```c
 extern const TIFFField * TIFFFindField ( TIFF * , uint32_t , TIFFDataType )
@@ -1562,7 +1650,7 @@ extern const TIFFField * TIFFFindField ( TIFF * , uint32_t , TIFFDataType )
 
 **Native result:** `const TIFFField *`.
 
-**Call shape [`TIFFFindField`](../image.lm2#L71692):**
+**Call shape [`TIFFFindField`](../image.lm2#L81565):**
 
 ```lm2
 image\tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
@@ -1582,7 +1670,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFFlush ( TIFF * tif )
@@ -1592,7 +1682,7 @@ TIFF Library.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFlush`](../image.lm2#L72763):**
+**Call shape [`TIFFFlush`](../image.lm2#L82403):**
 
 ```lm2
 image\tiff\libtiff\TIFFFlush(input_tif)
@@ -1610,7 +1700,9 @@ Source: [tif_flush.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFFlushData ( TIFF * tif )
@@ -1626,7 +1718,7 @@ problems for other people.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFlushData`](../image.lm2#L72769):**
+**Call shape [`TIFFFlushData`](../image.lm2#L82409):**
 
 ```lm2
 image\tiff\libtiff\TIFFFlushData(input_tif)
@@ -1644,7 +1736,9 @@ Source: [tif_flush.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFForceStrileArrayWriting ( TIFF * )
@@ -1666,7 +1760,7 @@ Returns 1 in case of success, 0 otherwise.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFForceStrileArrayWriting`](../image.lm2#L72577):**
+**Call shape [`TIFFForceStrileArrayWriting`](../image.lm2#L82235):**
 
 ```lm2
 image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
@@ -1684,7 +1778,7 @@ Source: [tif_flush.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
 
 ```c
 extern void TIFFFreeDirectory ( TIFF * )
@@ -1694,7 +1788,7 @@ Release storage associated with a directory.
 
 **Native result:** `void`.
 
-**Call shape [`TIFFFreeDirectory`](../image.lm2#L72671):**
+**Call shape [`TIFFFreeDirectory`](../image.lm2#L82393):**
 
 ```lm2
 image\tiff\libtiff\TIFFFreeDirectory(input_arg1)
@@ -1714,13 +1808,15 @@ Source: [tif_dir.c:1656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `arg1` | `int` | — |
 
+**LMX result type:** `const_uchar_ptr`.
+
 ```c
 extern const unsigned char * TIFFGetBitRevTable ( int )
 ```
 
 **Native result:** `const unsigned char *`.
 
-**Call shape [`TIFFGetBitRevTable`](../image.lm2#L71012):**
+**Call shape [`TIFFGetBitRevTable`](../image.lm2#L80734):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
@@ -1740,8 +1836,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**LMX result type:** `@`.
 
 ```c
 extern void * TIFFGetClientInfo ( TIFF * , const char * )
@@ -1749,7 +1847,7 @@ extern void * TIFFGetClientInfo ( TIFF * , const char * )
 
 **Native result:** `void *`.
 
-**Call shape [`TIFFGetClientInfo`](../image.lm2#L71482):**
+**Call shape [`TIFFGetClientInfo`](../image.lm2#L81150):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
@@ -1769,7 +1867,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `TIFFCloseProc`.
 
 ```c
 extern TIFFCloseProc TIFFGetCloseProc ( TIFF * )
@@ -1779,7 +1879,7 @@ Return pointer to file close method.
 
 **Native result:** `TIFFCloseProc`.
 
-**Call shape [`TIFFGetCloseProc`](../image.lm2#L72395):**
+**Call shape [`TIFFGetCloseProc`](../image.lm2#L82117):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetCloseProc(input_arg1)
@@ -1797,6 +1897,8 @@ Source: [tif_open.c:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `@TIFFCodec`.
+
 ```c
 extern TIFFCodec * TIFFGetConfiguredCODECs ( void )
 ```
@@ -1806,7 +1908,7 @@ Get list of configured codecs, both built-in and registered by user. Caller is r
 **Result:** returns array of TIFFCodec records (the last record should be NULL)
 or NULL if function failed.
 
-**Call shape [`TIFFGetConfiguredCODECs`](../image.lm2#L72376):**
+**Call shape [`TIFFGetConfiguredCODECs`](../image.lm2#L82098):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetConfiguredCODECs()
@@ -1824,11 +1926,13 @@ Source: [tif_compress.c:277](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tag` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `tag` | `uint32_t` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFGetField ( TIFF * tif , uint32_t tag , ... )
@@ -1850,11 +1954,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tag` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `tag` | `uint32_t` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFGetFieldDefaulted ( TIFF * tif , uint32_t tag , ... )
@@ -1876,7 +1982,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `TIFFMapFileProc`.
 
 ```c
 extern TIFFMapFileProc TIFFGetMapFileProc ( TIFF * )
@@ -1886,7 +1994,7 @@ Return pointer to memory mapping method.
 
 **Native result:** `TIFFMapFileProc`.
 
-**Call shape [`TIFFGetMapFileProc`](../image.lm2#L72405):**
+**Call shape [`TIFFGetMapFileProc`](../image.lm2#L82127):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetMapFileProc(input_arg1)
@@ -1904,7 +2012,9 @@ Source: [tif_open.c:941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFGetMaxCompressionRatio ( TIFF * tif )
@@ -1912,7 +2022,7 @@ extern uint64_t TIFFGetMaxCompressionRatio ( TIFF * tif )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFGetMaxCompressionRatio`](../image.lm2#L72719):**
+**Call shape [`TIFFGetMaxCompressionRatio`](../image.lm2#L82464):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
@@ -1932,7 +2042,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFGetMode ( TIFF * )
@@ -1942,7 +2054,7 @@ Return read/write mode.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFGetMode`](../image.lm2#L72583):**
+**Call shape [`TIFFGetMode`](../image.lm2#L82241):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetMode(input_arg1)
@@ -1960,7 +2072,9 @@ Source: [tif_open.c:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `TIFFReadWriteProc`.
 
 ```c
 extern TIFFReadWriteProc TIFFGetReadProc ( TIFF * )
@@ -1970,7 +2084,7 @@ Return pointer to file read method.
 
 **Native result:** `TIFFReadWriteProc`.
 
-**Call shape [`TIFFGetReadProc`](../image.lm2#L72415):**
+**Call shape [`TIFFGetReadProc`](../image.lm2#L82137):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetReadProc(input_arg1)
@@ -1988,7 +2102,9 @@ Source: [tif_open.c:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `TIFFSeekProc`.
 
 ```c
 extern TIFFSeekProc TIFFGetSeekProc ( TIFF * )
@@ -1998,7 +2114,7 @@ Return pointer to file seek method.
 
 **Native result:** `TIFFSeekProc`.
 
-**Call shape [`TIFFGetSeekProc`](../image.lm2#L72431):**
+**Call shape [`TIFFGetSeekProc`](../image.lm2#L82153):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetSeekProc(input_arg1)
@@ -2016,7 +2132,9 @@ Source: [tif_open.c:926](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `TIFFSizeProc`.
 
 ```c
 extern TIFFSizeProc TIFFGetSizeProc ( TIFF * )
@@ -2026,7 +2144,7 @@ Return pointer to file size requesting method.
 
 **Native result:** `TIFFSizeProc`.
 
-**Call shape [`TIFFGetSizeProc`](../image.lm2#L72441):**
+**Call shape [`TIFFGetSizeProc`](../image.lm2#L82163):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
@@ -2044,8 +2162,10 @@ Source: [tif_open.c:936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strile` | `uint32_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFGetStrileByteCount ( TIFF * tif , uint32_t strile )
@@ -2055,7 +2175,7 @@ Return the value of the TileByteCounts/StripByteCounts array for the specified t
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFGetStrileByteCount`](../image.lm2#L71648):**
+**Call shape [`TIFFGetStrileByteCount`](../image.lm2#L81521):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
@@ -2073,9 +2193,11 @@ Source: [tif_dirread.c:8522](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strile` | `uint32_t` | — |
 | `pbErr` | `@int` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFGetStrileByteCountWithErr ( TIFF * tif , uint32_t strile , int * pbErr )
@@ -2085,7 +2207,7 @@ Return the value of the TileByteCounts/StripByteCounts array for the specified t
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFGetStrileByteCountWithErr`](../image.lm2#L72033):**
+**Call shape [`TIFFGetStrileByteCountWithErr`](../image.lm2#L81707):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pbErr)
@@ -2103,8 +2225,10 @@ Source: [tif_dirread.c:8529](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strile` | `uint32_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFGetStrileOffset ( TIFF * tif , uint32_t strile )
@@ -2114,7 +2238,7 @@ Return the value of the TileOffsets/StripOffsets array for the specified tile/st
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFGetStrileOffset`](../image.lm2#L71655):**
+**Call shape [`TIFFGetStrileOffset`](../image.lm2#L81528):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
@@ -2132,9 +2256,11 @@ Source: [tif_dirread.c:8505](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strile` | `uint32_t` | — |
 | `pbErr` | `@int` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFGetStrileOffsetWithErr ( TIFF * tif , uint32_t strile , int * pbErr )
@@ -2144,7 +2270,7 @@ Return the value of the TileOffsets/StripOffsets array for the specified tile/st
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFGetStrileOffsetWithErr`](../image.lm2#L72041):**
+**Call shape [`TIFFGetStrileOffsetWithErr`](../image.lm2#L81715):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr)
@@ -2162,7 +2288,9 @@ Source: [tif_dirread.c:8512](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFGetTagListCount ( TIFF * )
@@ -2177,7 +2305,7 @@ application extension capabilities.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFGetTagListCount`](../image.lm2#L72589):**
+**Call shape [`TIFFGetTagListCount`](../image.lm2#L82247):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetTagListCount(input_arg1)
@@ -2195,8 +2323,10 @@ Source: [tif_extension.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
 | `tag_index` | `int` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFGetTagListEntry ( TIFF * , int tag_index )
@@ -2204,7 +2334,7 @@ extern uint32_t TIFFGetTagListEntry ( TIFF * , int tag_index )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFGetTagListEntry`](../image.lm2#L72086):**
+**Call shape [`TIFFGetTagListEntry`](../image.lm2#L81192):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
@@ -2224,7 +2354,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `TIFFUnmapFileProc`.
 
 ```c
 extern TIFFUnmapFileProc TIFFGetUnmapFileProc ( TIFF * )
@@ -2234,7 +2366,7 @@ Return pointer to memory unmapping method.
 
 **Native result:** `TIFFUnmapFileProc`.
 
-**Call shape [`TIFFGetUnmapFileProc`](../image.lm2#L72451):**
+**Call shape [`TIFFGetUnmapFileProc`](../image.lm2#L82173):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
@@ -2252,13 +2384,15 @@ Source: [tif_open.c:946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 extern const char * TIFFGetVersion ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`TIFFGetVersion`](../image.lm2#L72365):**
+**Call shape [`TIFFGetVersion`](../image.lm2#L82087):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetVersion()
@@ -2278,7 +2412,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `TIFFReadWriteProc`.
 
 ```c
 extern TIFFReadWriteProc TIFFGetWriteProc ( TIFF * )
@@ -2288,7 +2424,7 @@ Return pointer to file write method.
 
 **Native result:** `TIFFReadWriteProc`.
 
-**Call shape [`TIFFGetWriteProc`](../image.lm2#L72421):**
+**Call shape [`TIFFGetWriteProc`](../image.lm2#L82143):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetWriteProc(input_arg1)
@@ -2306,7 +2442,9 @@ Source: [tif_open.c:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFIsBigEndian ( TIFF * )
@@ -2316,7 +2454,7 @@ Return nonzero if given file was written in big-endian order.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFIsBigEndian`](../image.lm2#L72595):**
+**Call shape [`TIFFIsBigEndian`](../image.lm2#L82253):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsBigEndian(input_arg1)
@@ -2334,7 +2472,9 @@ Source: [tif_open.c:903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFIsBigTIFF ( TIFF * )
@@ -2344,7 +2484,7 @@ Return nonzero if given file is BigTIFF style.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFIsBigTIFF`](../image.lm2#L72601):**
+**Call shape [`TIFFIsBigTIFF`](../image.lm2#L82259):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsBigTIFF(input_arg1)
@@ -2362,7 +2502,9 @@ Source: [tif_open.c:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFIsByteSwapped ( TIFF * )
@@ -2372,7 +2514,7 @@ Return nonzero if the file has byte-swapped data.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFIsByteSwapped`](../image.lm2#L72607):**
+**Call shape [`TIFFIsByteSwapped`](../image.lm2#L82265):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
@@ -2390,7 +2532,9 @@ Source: [tif_open.c:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uint16_t` | — |
+| `arg1` | `uint16_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFIsCODECConfigured ( uint16_t )
@@ -2401,7 +2545,7 @@ Check whether we have working codec for the specific coding scheme.
 **Result:** returns 1 if the codec is configured and working. Otherwise
 0 will be returned.
 
-**Call shape [`TIFFIsCODECConfigured`](../image.lm2#L71002):**
+**Call shape [`TIFFIsCODECConfigured`](../image.lm2#L82707):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
@@ -2419,7 +2563,9 @@ Source: [tif_codec.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFIsMSB2LSB ( TIFF * )
@@ -2429,7 +2575,7 @@ Return nonzero if the data is returned in MSB-to-LSB bit order.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFIsMSB2LSB`](../image.lm2#L72613):**
+**Call shape [`TIFFIsMSB2LSB`](../image.lm2#L82271):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
@@ -2447,7 +2593,9 @@ Source: [tif_open.c:898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFIsTiled ( TIFF * )
@@ -2457,7 +2605,7 @@ Return nonzero if file is organized in tiles; zero if organized as strips.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFIsTiled`](../image.lm2#L72619):**
+**Call shape [`TIFFIsTiled`](../image.lm2#L82277):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsTiled(input_arg1)
@@ -2475,7 +2623,9 @@ Source: [tif_open.c:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFIsUpSampled ( TIFF * )
@@ -2485,7 +2635,7 @@ Return nonzero if the data is returned up-sampled.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFIsUpSampled`](../image.lm2#L72625):**
+**Call shape [`TIFFIsUpSampled`](../image.lm2#L82283):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsUpSampled(input_arg1)
@@ -2503,7 +2653,9 @@ Source: [tif_open.c:893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFLastDirectory ( TIFF * )
@@ -2513,7 +2665,7 @@ Return an indication of whether or not we are at the last directory in the file.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFLastDirectory`](../image.lm2#L72631):**
+**Call shape [`TIFFLastDirectory`](../image.lm2#L82289):**
 
 ```lm2
 image\tiff\libtiff\TIFFLastDirectory(input_arg1)
@@ -2531,9 +2683,11 @@ Source: [tif_dir.c:2262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFFieldInfo_1f27288140` | — |
-| `arg3` | `c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `const_TIFFFieldInfo_array` | — |
+| `arg3` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFMergeFieldInfo ( TIFF * , const TIFFFieldInfo [ ] , uint32_t )
@@ -2541,7 +2695,7 @@ extern int TIFFMergeFieldInfo ( TIFF * , const TIFFFieldInfo [ ] , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFMergeFieldInfo`](../image.lm2#L71447):**
+**Call shape [`TIFFMergeFieldInfo`](../image.lm2#L81126):**
 
 ```lm2
 image\tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
@@ -2561,7 +2715,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `tdir_t`.
 
 ```c
 extern tdir_t TIFFNumberOfDirectories ( TIFF * )
@@ -2571,7 +2727,7 @@ Count the number of directories in a file.
 
 **Native result:** `tdir_t`.
 
-**Call shape [`TIFFNumberOfDirectories`](../image.lm2#L72477):**
+**Call shape [`TIFFNumberOfDirectories`](../image.lm2#L82336):**
 
 ```lm2
 image\tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
@@ -2589,7 +2745,9 @@ Source: [tif_dir.c:2066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFNumberOfStrips ( TIFF * )
@@ -2599,7 +2757,7 @@ Compute how many strips are in an image.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFNumberOfStrips`](../image.lm2#L72509):**
+**Call shape [`TIFFNumberOfStrips`](../image.lm2#L82368):**
 
 ```lm2
 image\tiff\libtiff\TIFFNumberOfStrips(input_arg1)
@@ -2617,7 +2775,9 @@ Source: [tif_strip.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFNumberOfTiles ( TIFF * )
@@ -2627,7 +2787,7 @@ Compute how many tiles are in an image.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFNumberOfTiles`](../image.lm2#L72515):**
+**Call shape [`TIFFNumberOfTiles`](../image.lm2#L82374):**
 
 ```lm2
 image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
@@ -2645,8 +2805,10 @@ Source: [tif_tile.c:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**LMX result type:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFOpen ( const char * , const char * )
@@ -2656,7 +2818,7 @@ Open a TIFF file for read/writing.
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFOpen`](../image.lm2#L70981):**
+**Call shape [`TIFFOpen`](../image.lm2#L80724):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
@@ -2674,9 +2836,11 @@ Source: [tif_unix.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `opts` | `@c.TIFFOpenOptions` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+
+**LMX result type:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFOpenExt ( const char * , const char * , TIFFOpenOptions * opts )
@@ -2684,7 +2848,7 @@ extern TIFF * TIFFOpenExt ( const char * , const char * , TIFFOpenOptions * opts
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFOpenExt`](../image.lm2#L71098):**
+**Call shape [`TIFFOpenExt`](../image.lm2#L80762):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
@@ -2704,13 +2868,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@TIFFOpenOptions`.
+
 ```c
 extern TIFFOpenOptions * TIFFOpenOptionsAlloc ( void )
 ```
 
 **Native result:** `TIFFOpenOptions *`.
 
-**Call shape [`TIFFOpenOptionsAlloc`](../image.lm2#L72384):**
+**Call shape [`TIFFOpenOptionsAlloc`](../image.lm2#L82106):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsAlloc()
@@ -2730,7 +2896,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFFOpenOptions` | — |
+| `arg1` | `@TIFFOpenOptions` | — |
 
 ```c
 extern void TIFFOpenOptionsFree ( TIFFOpenOptions * )
@@ -2738,7 +2904,7 @@ extern void TIFFOpenOptionsFree ( TIFFOpenOptions * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFOpenOptionsFree`](../image.lm2#L72811):**
+**Call shape [`TIFFOpenOptionsFree`](../image.lm2#L82533):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
@@ -2758,8 +2924,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opts` | `@c.TIFFOpenOptions` | — |
-| `handler` | `c.TIFFErrorHandlerExtR` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+| `handler` | `TIFFErrorHandlerExtR` | — |
 | `errorhandler_user_data` | `@` | — |
 
 ```c
@@ -2768,7 +2934,7 @@ extern void TIFFOpenOptionsSetErrorHandlerExtR ( TIFFOpenOptions * opts , TIFFEr
 
 **Native result:** `void`.
 
-**Call shape [`TIFFOpenOptionsSetErrorHandlerExtR`](../image.lm2#L71290):**
+**Call shape [`TIFFOpenOptionsSetErrorHandlerExtR`](../image.lm2#L80981):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler input_errorhandler_user_data)
@@ -2788,8 +2954,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opts` | `@c.TIFFOpenOptions` | — |
-| `max_cumulated_mem_alloc` | `c.tmsize_t` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+| `max_cumulated_mem_alloc` | `tmsize_t` | — |
 
 ```c
 extern void TIFFOpenOptionsSetMaxCumulatedMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_cumulated_mem_alloc )
@@ -2799,7 +2965,7 @@ Define a limit in bytes for the cumulated memory allocations done by libtiff on 
 
 **Native result:** `void`.
 
-**Call shape [`TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../image.lm2#L71316):**
+**Call shape [`TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../image.lm2#L81019):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_cumulated_mem_alloc)
@@ -2817,8 +2983,8 @@ Source: [tif_open.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opts` | `@c.TIFFOpenOptions` | — |
-| `max_single_mem_alloc` | `c.tmsize_t` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+| `max_single_mem_alloc` | `tmsize_t` | — |
 
 ```c
 extern void TIFFOpenOptionsSetMaxSingleMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_single_mem_alloc )
@@ -2828,7 +2994,7 @@ Define a limit in bytes for a single memory allocation done by libtiff. If max_s
 
 **Native result:** `void`.
 
-**Call shape [`TIFFOpenOptionsSetMaxSingleMemAlloc`](../image.lm2#L71329):**
+**Call shape [`TIFFOpenOptionsSetMaxSingleMemAlloc`](../image.lm2#L81032):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_single_mem_alloc)
@@ -2846,7 +3012,7 @@ Source: [tif_open.c:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opts` | `@c.TIFFOpenOptions` | — |
+| `opts` | `@TIFFOpenOptions` | — |
 | `warn_about_unknown_tags` | `int` | — |
 
 ```c
@@ -2857,7 +3023,7 @@ Whether a warning should be emitted when encountering a unknown tag. Default is 
 
 **Native result:** `void`.
 
-**Call shape [`TIFFOpenOptionsSetWarnAboutUnknownTags`](../image.lm2#L71341):**
+**Call shape [`TIFFOpenOptionsSetWarnAboutUnknownTags`](../image.lm2#L81005):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_about_unknown_tags)
@@ -2875,8 +3041,8 @@ Source: [tif_open.c:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opts` | `@c.TIFFOpenOptions` | — |
-| `handler` | `c.TIFFErrorHandlerExtR` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+| `handler` | `TIFFErrorHandlerExtR` | — |
 | `warnhandler_user_data` | `@` | — |
 
 ```c
@@ -2885,7 +3051,7 @@ extern void TIFFOpenOptionsSetWarningHandlerExtR ( TIFFOpenOptions * opts , TIFF
 
 **Native result:** `void`.
 
-**Call shape [`TIFFOpenOptionsSetWarningHandlerExtR`](../image.lm2#L71302):**
+**Call shape [`TIFFOpenOptionsSetWarningHandlerExtR`](../image.lm2#L80993):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler input_warnhandler_user_data)
@@ -2905,8 +3071,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_wchar_t_4dd29b6e23` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `const_wchar_t_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**LMX result type:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFOpenW ( const wchar_t * , const char * )
@@ -2916,7 +3084,7 @@ Open a TIFF file with a Unicode filename, for read/writing.
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFOpenW`](../image.lm2#L71111):**
+**Call shape [`TIFFOpenW`](../image.lm2#L80833):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
@@ -2934,9 +3102,11 @@ Source: [tif_unix.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_wchar_t_4dd29b6e23` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `opts` | `@c.TIFFOpenOptions` | — |
+| `arg1` | `const_wchar_t_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+
+**LMX result type:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFOpenWExt ( const wchar_t * , const char * , TIFFOpenOptions * opts )
@@ -2944,7 +3114,7 @@ extern TIFF * TIFFOpenWExt ( const wchar_t * , const char * , TIFFOpenOptions * 
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFOpenWExt`](../image.lm2#L71125):**
+**Call shape [`TIFFOpenWExt`](../image.lm2#L80847):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
@@ -2964,9 +3134,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `@c.FILE` | — |
-| `arg3` | `c.long` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `@FILE` | — |
+| `arg3` | `long` | — |
 
 ```c
 extern void TIFFPrintDirectory ( TIFF * , FILE * , long )
@@ -2976,7 +3146,7 @@ Print the contents of the current directory to the specified stdio file stream.
 
 **Native result:** `void`.
 
-**Call shape [`TIFFPrintDirectory`](../image.lm2#L72210):**
+**Call shape [`TIFFPrintDirectory`](../image.lm2#L81222):**
 
 ```lm2
 image\tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
@@ -2994,10 +3164,12 @@ Source: [tif_print.c:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFFRGBAImage` | — |
-| `arg2` | `@c.TIFF` | — |
+| `arg1` | `@TIFFRGBAImage` | — |
+| `arg2` | `@TIFF` | — |
 | `arg3` | `int` | — |
-| `arg4` | `c.lmx_knowledge_extra_libtiff_char_1024_2c57204fe6` | — |
+| `arg4` | `char_array_1024_parameter` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFRGBAImageBegin ( TIFFRGBAImage * , TIFF * , int , char [ 1024 ] )
@@ -3005,7 +3177,7 @@ extern int TIFFRGBAImageBegin ( TIFFRGBAImage * , TIFF * , int , char [ 1024 ] )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFRGBAImageBegin`](../image.lm2#L71357):**
+**Call shape [`TIFFRGBAImageBegin`](../image.lm2#L81048):**
 
 ```lm2
 image\tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3025,7 +3197,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFFRGBAImage` | — |
+| `arg1` | `@TIFFRGBAImage` | — |
 
 ```c
 extern void TIFFRGBAImageEnd ( TIFFRGBAImage * )
@@ -3033,7 +3205,7 @@ extern void TIFFRGBAImageEnd ( TIFFRGBAImage * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFRGBAImageEnd`](../image.lm2#L72820):**
+**Call shape [`TIFFRGBAImageEnd`](../image.lm2#L82542):**
 
 ```lm2
 image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
@@ -3053,10 +3225,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFFRGBAImage` | — |
-| `arg2` | `@c.uint32_t` | — |
-| `arg3` | `c.uint32_t` | — |
-| `arg4` | `c.uint32_t` | — |
+| `arg1` | `@TIFFRGBAImage` | — |
+| `arg2` | `@uint32_t` | — |
+| `arg3` | `uint32_t` | — |
+| `arg4` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFRGBAImageGet ( TIFFRGBAImage * , uint32_t * , uint32_t , uint32_t )
@@ -3064,7 +3238,7 @@ extern int TIFFRGBAImageGet ( TIFFRGBAImage * , uint32_t * , uint32_t , uint32_t
 
 **Native result:** `int`.
 
-**Call shape [`TIFFRGBAImageGet`](../image.lm2#L71373):**
+**Call shape [`TIFFRGBAImageGet`](../image.lm2#L81064):**
 
 ```lm2
 image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3084,8 +3258,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_char_1024_2c57204fe6` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `char_array_1024_parameter` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFRGBAImageOK ( TIFF * , char [ 1024 ] )
@@ -3093,7 +3269,7 @@ extern int TIFFRGBAImageOK ( TIFF * , char [ 1024 ] )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFRGBAImageOK`](../image.lm2#L71421):**
+**Call shape [`TIFFRGBAImageOK`](../image.lm2#L81112):**
 
 ```lm2
 image\tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
@@ -3113,7 +3289,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFRasterScanlineSize ( TIFF * tif )
@@ -3121,7 +3299,7 @@ extern tmsize_t TIFFRasterScanlineSize ( TIFF * tif )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFRasterScanlineSize`](../image.lm2#L72680):**
+**Call shape [`TIFFRasterScanlineSize`](../image.lm2#L82425):**
 
 ```lm2
 image\tiff\libtiff\TIFFRasterScanlineSize(input_tif)
@@ -3141,7 +3319,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFRasterScanlineSize64 ( TIFF * tif )
@@ -3151,7 +3331,7 @@ Return the number of bytes required to store a complete decoded and packed raste
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFRasterScanlineSize64`](../image.lm2#L72726):**
+**Call shape [`TIFFRasterScanlineSize64`](../image.lm2#L82471):**
 
 ```lm2
 image\tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
@@ -3169,8 +3349,10 @@ Source: [tif_strip.c:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strip` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strip` | `uint32_t` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFRawStripSize ( TIFF * tif , uint32_t strip )
@@ -3178,7 +3360,7 @@ extern tmsize_t TIFFRawStripSize ( TIFF * tif , uint32_t strip )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFRawStripSize`](../image.lm2#L71666):**
+**Call shape [`TIFFRawStripSize`](../image.lm2#L81539):**
 
 ```lm2
 image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
@@ -3198,8 +3380,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strip` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strip` | `uint32_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFRawStripSize64 ( TIFF * tif , uint32_t strip )
@@ -3209,7 +3393,7 @@ Compute the # bytes in a raw strip.
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFRawStripSize64`](../image.lm2#L71678):**
+**Call shape [`TIFFRawStripSize64`](../image.lm2#L81551):**
 
 ```lm2
 image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
@@ -3227,9 +3411,11 @@ Source: [tif_strip.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
 | `bp` | `@` | — |
-| `size` | `c.tmsize_t` | — |
+| `size` | `tmsize_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFReadBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
@@ -3239,7 +3425,7 @@ Setup the raw data buffer in preparation for reading a strip of raw data. If the
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadBufferSetup`](../image.lm2#L72132):**
+**Call shape [`TIFFReadBufferSetup`](../image.lm2#L81252):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
@@ -3257,9 +3443,11 @@ Source: [tif_read.c:1477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `diroff` | `c.toff_t` | — |
-| `infoarray` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFFieldArray_f60bcc592c` | — |
+| `tif` | `@TIFF` | — |
+| `diroff` | `toff_t` | — |
+| `infoarray` | `@const_TIFFFieldArray` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFReadCustomDirectory ( TIFF * tif , toff_t diroff , const TIFFFieldArray * infoarray )
@@ -3269,7 +3457,7 @@ Read custom directory from the arbitrary offset. The code is very similar to TIF
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadCustomDirectory`](../image.lm2#L71563):**
+**Call shape [`TIFFReadCustomDirectory`](../image.lm2#L81436):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarray)
@@ -3287,7 +3475,9 @@ Source: [tif_dirread.c:5370](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFReadDirectory ( TIFF * tif )
@@ -3297,7 +3487,7 @@ Read the next TIFF directory from a file and convert it to the internal format. 
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadDirectory`](../image.lm2#L72776):**
+**Call shape [`TIFFReadDirectory`](../image.lm2#L82416):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadDirectory(input_tif)
@@ -3315,8 +3505,10 @@ Source: [tif_dirread.c:4324](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `diroff` | `c.toff_t` | — |
+| `tif` | `@TIFF` | — |
+| `diroff` | `toff_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFReadEXIFDirectory ( TIFF * tif , toff_t diroff )
@@ -3326,7 +3518,7 @@ EXIF is important special case of custom IFD, so we have a special function to r
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadEXIFDirectory`](../image.lm2#L71529):**
+**Call shape [`TIFFReadEXIFDirectory`](../image.lm2#L81402):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
@@ -3344,10 +3536,12 @@ Source: [tif_dirread.c:5556](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strip` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strip` | `uint32_t` | — |
 | `buf` | `@` | — |
-| `size` | `c.tmsize_t` | — |
+| `size` | `tmsize_t` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFReadEncodedStrip ( TIFF * tif , uint32_t strip , void * buf , tmsize_t size )
@@ -3357,7 +3551,7 @@ Read a strip of data and decompress the specified amount into the user-supplied 
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFReadEncodedStrip`](../image.lm2#L71875):**
+**Call shape [`TIFFReadEncodedStrip`](../image.lm2#L81582):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_size)
@@ -3375,10 +3569,12 @@ Source: [tif_read.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `tile` | `uint32_t` | — |
 | `buf` | `@` | — |
-| `size` | `c.tmsize_t` | — |
+| `size` | `tmsize_t` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFReadEncodedTile ( TIFF * tif , uint32_t tile , void * buf , tmsize_t size )
@@ -3388,7 +3584,7 @@ Read a tile of data and decompress the specified amount into the user-supplied b
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFReadEncodedTile`](../image.lm2#L71925):**
+**Call shape [`TIFFReadEncodedTile`](../image.lm2#L81632):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size)
@@ -3406,12 +3602,14 @@ Source: [tif_read.c:1035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strile` | `uint32_t` | — |
 | `inbuf` | `@` | — |
-| `insize` | `c.tmsize_t` | — |
+| `insize` | `tmsize_t` | — |
 | `outbuf` | `@` | — |
-| `outsize` | `c.tmsize_t` | — |
+| `outsize` | `tmsize_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFReadFromUserBuffer ( TIFF * tif , uint32_t strile , void * inbuf , tmsize_t insize , void * outbuf , tmsize_t outsize )
@@ -3421,7 +3619,7 @@ Use the provided input buffer (inbuf, insize) and decompress it into (outbuf, ou
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadFromUserBuffer`](../image.lm2#L71985):**
+**Call shape [`TIFFReadFromUserBuffer`](../image.lm2#L81692):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf input_insize input_outbuf input_outsize)
@@ -3439,8 +3637,10 @@ Source: [tif_read.c:1652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `diroff` | `c.toff_t` | — |
+| `tif` | `@TIFF` | — |
+| `diroff` | `toff_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFReadGPSDirectory ( TIFF * tif , toff_t diroff )
@@ -3450,7 +3650,7 @@ extern int TIFFReadGPSDirectory ( TIFF * tif , toff_t diroff )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadGPSDirectory`](../image.lm2#L71536):**
+**Call shape [`TIFFReadGPSDirectory`](../image.lm2#L81409):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
@@ -3468,11 +3668,13 @@ Source: [tif_dirread.c:5565](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.uint32_t` | — |
-| `arg4` | `@c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `uint32_t` | — |
+| `arg4` | `@uint32_t` | — |
 | `arg5` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFReadRGBAImage ( TIFF * , uint32_t , uint32_t , uint32_t * , int )
@@ -3482,7 +3684,7 @@ Read the specified image into an ABGR-format raster. Use bottom left origin for 
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadRGBAImage`](../image.lm2#L71781):**
+**Call shape [`TIFFReadRGBAImage`](../image.lm2#L81800):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -3500,12 +3702,14 @@ Source: [tif_getimage.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.uint32_t` | — |
-| `arg4` | `@c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `uint32_t` | — |
+| `arg4` | `@uint32_t` | — |
 | `arg5` | `int` | — |
 | `arg6` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFReadRGBAImageOriented ( TIFF * , uint32_t , uint32_t , uint32_t * , int , int )
@@ -3515,7 +3719,7 @@ Read the specified image into an ABGR-format rastertaking in account specified o
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadRGBAImageOriented`](../image.lm2#L71819):**
+**Call shape [`TIFFReadRGBAImageOriented`](../image.lm2#L81838):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -3533,9 +3737,11 @@ Source: [tif_getimage.c:630](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `@c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `@uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFReadRGBAStrip ( TIFF * , uint32_t , uint32_t * )
@@ -3545,7 +3751,7 @@ Read a whole strip off data from the file, and convert to RGBA form. If this is 
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadRGBAStrip`](../image.lm2#L72002):**
+**Call shape [`TIFFReadRGBAStrip`](../image.lm2#L81732):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
@@ -3563,10 +3769,12 @@ Source: [tif_getimage.c:3419](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `@c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `@uint32_t` | — |
 | `stop_on_error` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFReadRGBAStripExt ( TIFF * , uint32_t , uint32_t * , int stop_on_error )
@@ -3574,7 +3782,7 @@ extern int TIFFReadRGBAStripExt ( TIFF * , uint32_t , uint32_t * , int stop_on_e
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadRGBAStripExt`](../image.lm2#L72018):**
+**Call shape [`TIFFReadRGBAStripExt`](../image.lm2#L81748):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_stop_on_error)
@@ -3594,10 +3802,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.uint32_t` | — |
-| `arg4` | `@c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `uint32_t` | — |
+| `arg4` | `@uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFReadRGBATile ( TIFF * , uint32_t , uint32_t , uint32_t * )
@@ -3607,7 +3817,7 @@ Read a whole tile off data from the file, and convert to RGBA form. The returned
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadRGBATile`](../image.lm2#L71762):**
+**Call shape [`TIFFReadRGBATile`](../image.lm2#L81781):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3625,11 +3835,13 @@ Source: [tif_getimage.c:3495](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.uint32_t` | — |
-| `arg4` | `@c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `uint32_t` | — |
+| `arg4` | `@uint32_t` | — |
 | `stop_on_error` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFReadRGBATileExt ( TIFF * , uint32_t , uint32_t , uint32_t * , int stop_on_error )
@@ -3637,7 +3849,7 @@ extern int TIFFReadRGBATileExt ( TIFF * , uint32_t , uint32_t , uint32_t * , int
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadRGBATileExt`](../image.lm2#L71798):**
+**Call shape [`TIFFReadRGBATileExt`](../image.lm2#L81817):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_arg4 input_stop_on_error)
@@ -3657,10 +3869,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strip` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strip` | `uint32_t` | — |
 | `buf` | `@` | — |
-| `size` | `c.tmsize_t` | — |
+| `size` | `tmsize_t` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFReadRawStrip ( TIFF * tif , uint32_t strip , void * buf , tmsize_t size )
@@ -3670,7 +3884,7 @@ Read a strip of data from the file.
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFReadRawStrip`](../image.lm2#L71884):**
+**Call shape [`TIFFReadRawStrip`](../image.lm2#L81591):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
@@ -3688,10 +3902,12 @@ Source: [tif_read.c:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `tile` | `uint32_t` | — |
 | `buf` | `@` | — |
-| `size` | `c.tmsize_t` | — |
+| `size` | `tmsize_t` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFReadRawTile ( TIFF * tif , uint32_t tile , void * buf , tmsize_t size )
@@ -3701,7 +3917,7 @@ Read a tile of data from the file.
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFReadRawTile`](../image.lm2#L71934):**
+**Call shape [`TIFFReadRawTile`](../image.lm2#L81641):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
@@ -3719,10 +3935,12 @@ Source: [tif_read.c:1257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
 | `buf` | `@` | — |
-| `row` | `c.uint32_t` | — |
-| `sample` | `c.uint16_t` | — |
+| `row` | `uint32_t` | — |
+| `sample` | `uint16_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFReadScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t sample )
@@ -3730,7 +3948,7 @@ extern int TIFFReadScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t 
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadScanline`](../image.lm2#L72156):**
+**Call shape [`TIFFReadScanline`](../image.lm2#L81276):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
@@ -3750,12 +3968,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
 | `buf` | `@` | — |
-| `x` | `c.uint32_t` | — |
-| `y` | `c.uint32_t` | — |
-| `z` | `c.uint32_t` | — |
-| `s` | `c.uint16_t` | — |
+| `x` | `uint32_t` | — |
+| `y` | `uint32_t` | — |
+| `z` | `uint32_t` | — |
+| `s` | `uint16_t` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFReadTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
@@ -3765,7 +3985,7 @@ Read and decompress a tile of data. The tile is selected by the (x,y,z,s) coordi
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFReadTile`](../image.lm2#L72185):**
+**Call shape [`TIFFReadTile`](../image.lm2#L81305):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z input_s)
@@ -3783,9 +4003,11 @@ Source: [tif_read.c:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uint16_t` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.TIFFInitMethod` | — |
+| `arg1` | `uint16_t` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `TIFFInitMethod` | — |
+
+**LMX result type:** `@TIFFCodec`.
 
 ```c
 extern TIFFCodec * TIFFRegisterCODEC ( uint16_t , const char * , TIFFInitMethod )
@@ -3793,7 +4015,7 @@ extern TIFFCodec * TIFFRegisterCODEC ( uint16_t , const char * , TIFFInitMethod 
 
 **Native result:** `TIFFCodec *`.
 
-**Call shape [`TIFFRegisterCODEC`](../image.lm2#L71139):**
+**Call shape [`TIFFRegisterCODEC`](../image.lm2#L82061):**
 
 ```lm2
 image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
@@ -3813,8 +4035,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cp` | `@c.uint8_t` | — |
-| `n` | `c.tmsize_t` | — |
+| `cp` | `@uint8_t` | — |
+| `n` | `tmsize_t` | — |
 
 ```c
 extern void TIFFReverseBits ( uint8_t * cp , tmsize_t n )
@@ -3822,7 +4044,7 @@ extern void TIFFReverseBits ( uint8_t * cp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFReverseBits`](../image.lm2#L72281):**
+**Call shape [`TIFFReverseBits`](../image.lm2#L82037):**
 
 ```lm2
 image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
@@ -3842,7 +4064,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFRewriteDirectory ( TIFF * )
@@ -3852,7 +4076,7 @@ Similar to TIFFWriteDirectory(), but if the directory has already been written o
 
 **Native result:** `int`.
 
-**Call shape [`TIFFRewriteDirectory`](../image.lm2#L72639):**
+**Call shape [`TIFFRewriteDirectory`](../image.lm2#L82297):**
 
 ```lm2
 image\tiff\libtiff\TIFFRewriteDirectory(input_arg1)
@@ -3870,7 +4094,9 @@ Source: [tif_dirwrite.c:476](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFScanlineSize ( TIFF * tif )
@@ -3878,7 +4104,7 @@ extern tmsize_t TIFFScanlineSize ( TIFF * tif )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFScanlineSize`](../image.lm2#L72685):**
+**Call shape [`TIFFScanlineSize`](../image.lm2#L82430):**
 
 ```lm2
 image\tiff\libtiff\TIFFScanlineSize(input_tif)
@@ -3898,7 +4124,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFScanlineSize64 ( TIFF * tif )
@@ -3908,7 +4136,7 @@ Return the number of bytes to read/write in a call to one of the scanline-orient
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFScanlineSize64`](../image.lm2#L72735):**
+**Call shape [`TIFFScanlineSize64`](../image.lm2#L82480):**
 
 ```lm2
 image\tiff\libtiff\TIFFScanlineSize64(input_tif)
@@ -3926,9 +4154,9 @@ Source: [tif_strip.c:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
 | `arg2` | `@` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg3` | `const_char_ptr` | — |
 
 ```c
 extern void TIFFSetClientInfo ( TIFF * , void * , const char * )
@@ -3936,7 +4164,7 @@ extern void TIFFSetClientInfo ( TIFF * , void * , const char * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSetClientInfo`](../image.lm2#L72115):**
+**Call shape [`TIFFSetClientInfo`](../image.lm2#L81235):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
@@ -3956,8 +4184,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.thandle_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `thandle_t` | — |
+
+**LMX result type:** `thandle_t`.
 
 ```c
 extern thandle_t TIFFSetClientdata ( TIFF * , thandle_t )
@@ -3967,7 +4197,7 @@ Set open file's clientdata, and return previous value.
 
 **Native result:** `thandle_t`.
 
-**Call shape [`TIFFSetClientdata`](../image.lm2#L71516):**
+**Call shape [`TIFFSetClientdata`](../image.lm2#L81389):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
@@ -3985,8 +4215,10 @@ Source: [tif_open.c:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.tdir_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `tdir_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFSetDirectory ( TIFF * , tdir_t )
@@ -3996,7 +4228,7 @@ Set the n-th directory as the current directory. NB: Directories are numbered st
 
 **Native result:** `int`.
 
-**Call shape [`TIFFSetDirectory`](../image.lm2#L71495):**
+**Call shape [`TIFFSetDirectory`](../image.lm2#L81368):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
@@ -4014,7 +4246,9 @@ Source: [tif_dir.c:2090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.TIFFErrorHandler` | — |
+| `arg1` | `TIFFErrorHandler` | — |
+
+**LMX result type:** `TIFFErrorHandler`.
 
 ```c
 extern TIFFErrorHandler TIFFSetErrorHandler ( TIFFErrorHandler )
@@ -4022,7 +4256,7 @@ extern TIFFErrorHandler TIFFSetErrorHandler ( TIFFErrorHandler )
 
 **Native result:** `TIFFErrorHandler`.
 
-**Call shape [`TIFFSetErrorHandler`](../image.lm2#L70871):**
+**Call shape [`TIFFSetErrorHandler`](../image.lm2#L80536):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
@@ -4042,7 +4276,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.TIFFErrorHandlerExt` | — |
+| `arg1` | `TIFFErrorHandlerExt` | — |
+
+**LMX result type:** `TIFFErrorHandlerExt`.
 
 ```c
 extern TIFFErrorHandlerExt TIFFSetErrorHandlerExt ( TIFFErrorHandlerExt )
@@ -4050,7 +4286,7 @@ extern TIFFErrorHandlerExt TIFFSetErrorHandlerExt ( TIFFErrorHandlerExt )
 
 **Native result:** `TIFFErrorHandlerExt`.
 
-**Call shape [`TIFFSetErrorHandlerExt`](../image.lm2#L70886):**
+**Call shape [`TIFFSetErrorHandlerExt`](../image.lm2#L80521):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
@@ -4070,11 +4306,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFSetField ( TIFF * , uint32_t , ... )
@@ -4096,8 +4334,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * TIFFSetFileName ( TIFF * , const char * )
@@ -4107,7 +4347,7 @@ Set the file name.
 
 **Native result:** `const char *`.
 
-**Call shape [`TIFFSetFileName`](../image.lm2#L71471):**
+**Call shape [`TIFFSetFileName`](../image.lm2#L81139):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
@@ -4125,8 +4365,10 @@ Source: [tif_open.c:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
 | `arg2` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFSetFileno ( TIFF * , int )
@@ -4136,7 +4378,7 @@ Set open file's I/O descriptor, and return previous value.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFSetFileno`](../image.lm2#L72068):**
+**Call shape [`TIFFSetFileno`](../image.lm2#L81174):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
@@ -4154,8 +4396,10 @@ Source: [tif_open.c:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
 | `arg2` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFSetMode ( TIFF * , int )
@@ -4165,7 +4409,7 @@ Return read/write mode.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFSetMode`](../image.lm2#L72075):**
+**Call shape [`TIFFSetMode`](../image.lm2#L81181):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
@@ -4183,8 +4427,10 @@ Source: [tif_open.c:852](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint64_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint64_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFSetSubDirectory ( TIFF * , uint64_t )
@@ -4194,7 +4440,7 @@ Set the current directory to be the directory located at the specified file offs
 
 **Native result:** `int`.
 
-**Call shape [`TIFFSetSubDirectory`](../image.lm2#L72055):**
+**Call shape [`TIFFSetSubDirectory`](../image.lm2#L81928):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
@@ -4212,7 +4458,9 @@ Source: [tif_dir.c:2184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.TIFFExtendProc` | — |
+| `arg1` | `TIFFExtendProc` | — |
+
+**LMX result type:** `TIFFExtendProc`.
 
 ```c
 extern TIFFExtendProc TIFFSetTagExtender ( TIFFExtendProc )
@@ -4220,7 +4468,7 @@ extern TIFFExtendProc TIFFSetTagExtender ( TIFFExtendProc )
 
 **Native result:** `TIFFExtendProc`.
 
-**Call shape [`TIFFSetTagExtender`](../image.lm2#L70901):**
+**Call shape [`TIFFSetTagExtender`](../image.lm2#L80561):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
@@ -4240,7 +4488,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.TIFFErrorHandler` | — |
+| `arg1` | `TIFFErrorHandler` | — |
+
+**LMX result type:** `TIFFErrorHandler`.
 
 ```c
 extern TIFFErrorHandler TIFFSetWarningHandler ( TIFFErrorHandler )
@@ -4248,7 +4498,7 @@ extern TIFFErrorHandler TIFFSetWarningHandler ( TIFFErrorHandler )
 
 **Native result:** `TIFFErrorHandler`.
 
-**Call shape [`TIFFSetWarningHandler`](../image.lm2#L70876):**
+**Call shape [`TIFFSetWarningHandler`](../image.lm2#L80541):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
@@ -4268,7 +4518,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.TIFFErrorHandlerExt` | — |
+| `arg1` | `TIFFErrorHandlerExt` | — |
+
+**LMX result type:** `TIFFErrorHandlerExt`.
 
 ```c
 extern TIFFErrorHandlerExt TIFFSetWarningHandlerExt ( TIFFErrorHandlerExt )
@@ -4276,7 +4528,7 @@ extern TIFFErrorHandlerExt TIFFSetWarningHandlerExt ( TIFFErrorHandlerExt )
 
 **Native result:** `TIFFErrorHandlerExt`.
 
-**Call shape [`TIFFSetWarningHandlerExt`](../image.lm2#L70891):**
+**Call shape [`TIFFSetWarningHandlerExt`](../image.lm2#L80526):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
@@ -4296,8 +4548,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `off` | `c.toff_t` | — |
+| `tif` | `@TIFF` | — |
+| `off` | `toff_t` | — |
 
 ```c
 extern void TIFFSetWriteOffset ( TIFF * tif , toff_t off )
@@ -4307,7 +4559,7 @@ Set the current write offset. This should only be used to set the offset to a kn
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSetWriteOffset`](../image.lm2#L71548):**
+**Call shape [`TIFFSetWriteOffset`](../image.lm2#L81421):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
@@ -4325,7 +4577,9 @@ Source: [tif_write.c:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFSetupStrips ( TIFF * )
@@ -4333,7 +4587,7 @@ extern int TIFFSetupStrips ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFSetupStrips`](../image.lm2#L72644):**
+**Call shape [`TIFFSetupStrips`](../image.lm2#L82302):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetupStrips(input_arg1)
@@ -4353,7 +4607,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFStripSize ( TIFF * tif )
@@ -4361,7 +4617,7 @@ extern tmsize_t TIFFStripSize ( TIFF * tif )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFStripSize`](../image.lm2#L72690):**
+**Call shape [`TIFFStripSize`](../image.lm2#L82435):**
 
 ```lm2
 image\tiff\libtiff\TIFFStripSize(input_tif)
@@ -4381,7 +4637,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFStripSize64 ( TIFF * tif )
@@ -4396,7 +4654,7 @@ to hold the strip.
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFStripSize64`](../image.lm2#L72741):**
+**Call shape [`TIFFStripSize64`](../image.lm2#L82486):**
 
 ```lm2
 image\tiff\libtiff\TIFFStripSize64(input_tif)
@@ -4415,7 +4673,7 @@ Source: [tif_strip.c:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dp` | `@double` | — |
-| `n` | `c.tmsize_t` | — |
+| `n` | `tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfDouble ( double * dp , tmsize_t n )
@@ -4423,7 +4681,7 @@ extern void TIFFSwabArrayOfDouble ( double * dp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabArrayOfDouble`](../image.lm2#L72302):**
+**Call shape [`TIFFSwabArrayOfDouble`](../image.lm2#L81953):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
@@ -4444,7 +4702,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fp` | `@float` | — |
-| `n` | `c.tmsize_t` | — |
+| `n` | `tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfFloat ( float * fp , tmsize_t n )
@@ -4452,7 +4710,7 @@ extern void TIFFSwabArrayOfFloat ( float * fp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabArrayOfFloat`](../image.lm2#L72327):**
+**Call shape [`TIFFSwabArrayOfFloat`](../image.lm2#L81993):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
@@ -4472,8 +4730,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lp` | `@c.uint32_t` | — |
-| `n` | `c.tmsize_t` | — |
+| `lp` | `@uint32_t` | — |
+| `n` | `tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfLong ( uint32_t * lp , tmsize_t n )
@@ -4481,7 +4739,7 @@ extern void TIFFSwabArrayOfLong ( uint32_t * lp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabArrayOfLong`](../image.lm2#L72259):**
+**Call shape [`TIFFSwabArrayOfLong`](../image.lm2#L82015):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
@@ -4501,8 +4759,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lp` | `@c.uint64_t` | — |
-| `n` | `c.tmsize_t` | — |
+| `lp` | `@uint64_t` | — |
+| `n` | `tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfLong8 ( uint64_t * lp , tmsize_t n )
@@ -4510,7 +4768,7 @@ extern void TIFFSwabArrayOfLong8 ( uint64_t * lp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabArrayOfLong8`](../image.lm2#L72270):**
+**Call shape [`TIFFSwabArrayOfLong8`](../image.lm2#L82026):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
@@ -4530,8 +4788,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wp` | `@c.uint16_t` | — |
-| `n` | `c.tmsize_t` | — |
+| `wp` | `@uint16_t` | — |
+| `n` | `tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfShort ( uint16_t * wp , tmsize_t n )
@@ -4539,7 +4797,7 @@ extern void TIFFSwabArrayOfShort ( uint16_t * wp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabArrayOfShort`](../image.lm2#L72248):**
+**Call shape [`TIFFSwabArrayOfShort`](../image.lm2#L82004):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
@@ -4559,8 +4817,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tp` | `@c.uint8_t` | — |
-| `n` | `c.tmsize_t` | — |
+| `tp` | `@uint8_t` | — |
+| `n` | `tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfTriples ( uint8_t * tp , tmsize_t n )
@@ -4568,7 +4826,7 @@ extern void TIFFSwabArrayOfTriples ( uint8_t * tp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabArrayOfTriples`](../image.lm2#L72291):**
+**Call shape [`TIFFSwabArrayOfTriples`](../image.lm2#L82047):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
@@ -4596,7 +4854,7 @@ extern void TIFFSwabDouble ( double * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabDouble`](../image.lm2#L72857):**
+**Call shape [`TIFFSwabDouble`](../image.lm2#L82618):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabDouble(input_arg1)
@@ -4624,7 +4882,7 @@ extern void TIFFSwabFloat ( float * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabFloat`](../image.lm2#L72866):**
+**Call shape [`TIFFSwabFloat`](../image.lm2#L82627):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabFloat(input_arg1)
@@ -4644,7 +4902,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.uint32_t` | — |
+| `arg1` | `@uint32_t` | — |
 
 ```c
 extern void TIFFSwabLong ( uint32_t * )
@@ -4652,7 +4910,7 @@ extern void TIFFSwabLong ( uint32_t * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabLong`](../image.lm2#L72839):**
+**Call shape [`TIFFSwabLong`](../image.lm2#L82646):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabLong(input_arg1)
@@ -4672,7 +4930,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.uint64_t` | — |
+| `arg1` | `@uint64_t` | — |
 
 ```c
 extern void TIFFSwabLong8 ( uint64_t * )
@@ -4680,7 +4938,7 @@ extern void TIFFSwabLong8 ( uint64_t * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabLong8`](../image.lm2#L72848):**
+**Call shape [`TIFFSwabLong8`](../image.lm2#L82655):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabLong8(input_arg1)
@@ -4700,7 +4958,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.uint16_t` | — |
+| `arg1` | `@uint16_t` | — |
 
 ```c
 extern void TIFFSwabShort ( uint16_t * )
@@ -4712,7 +4970,7 @@ XXX We assume short = 16-bits and long = 32-bits XXX
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabShort`](../image.lm2#L72830):**
+**Call shape [`TIFFSwabShort`](../image.lm2#L82637):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabShort(input_arg1)
@@ -4730,7 +4988,9 @@ Source: [tif_swab.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFTileRowSize ( TIFF * tif )
@@ -4738,7 +4998,7 @@ extern tmsize_t TIFFTileRowSize ( TIFF * tif )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFTileRowSize`](../image.lm2#L72695):**
+**Call shape [`TIFFTileRowSize`](../image.lm2#L82440):**
 
 ```lm2
 image\tiff\libtiff\TIFFTileRowSize(input_tif)
@@ -4758,7 +5018,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFTileRowSize64 ( TIFF * tif )
@@ -4768,7 +5030,7 @@ Compute the # bytes in each row of a tile.
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFTileRowSize64`](../image.lm2#L72747):**
+**Call shape [`TIFFTileRowSize64`](../image.lm2#L82492):**
 
 ```lm2
 image\tiff\libtiff\TIFFTileRowSize64(input_tif)
@@ -4786,7 +5048,9 @@ Source: [tif_tile.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFTileSize ( TIFF * tif )
@@ -4794,7 +5058,7 @@ extern tmsize_t TIFFTileSize ( TIFF * tif )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFTileSize`](../image.lm2#L72700):**
+**Call shape [`TIFFTileSize`](../image.lm2#L82445):**
 
 ```lm2
 image\tiff\libtiff\TIFFTileSize(input_tif)
@@ -4814,7 +5078,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFTileSize64 ( TIFF * tif )
@@ -4824,7 +5090,7 @@ Compute the # bytes in a row-aligned tile.
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFTileSize64`](../image.lm2#L72753):**
+**Call shape [`TIFFTileSize64`](../image.lm2#L82498):**
 
 ```lm2
 image\tiff\libtiff\TIFFTileSize64(input_tif)
@@ -4842,7 +5108,7 @@ Source: [tif_tile.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFFCodec` | — |
+| `arg1` | `@TIFFCodec` | — |
 
 ```c
 extern void TIFFUnRegisterCODEC ( TIFFCodec * )
@@ -4850,7 +5116,7 @@ extern void TIFFUnRegisterCODEC ( TIFFCodec * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFUnRegisterCODEC`](../image.lm2#L72802):**
+**Call shape [`TIFFUnRegisterCODEC`](../image.lm2#L82524):**
 
 ```lm2
 image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
@@ -4870,8 +5136,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.tdir_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `tdir_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFUnlinkDirectory ( TIFF * , tdir_t )
@@ -4881,7 +5149,7 @@ Unlink the specified directory from the directory chain. Note: First directory s
 
 **Native result:** `int`.
 
-**Call shape [`TIFFUnlinkDirectory`](../image.lm2#L71503):**
+**Call shape [`TIFFUnlinkDirectory`](../image.lm2#L81376):**
 
 ```lm2
 image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
@@ -4899,8 +5167,10 @@ Source: [tif_dir.c:2268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFUnsetField ( TIFF * , uint32_t )
@@ -4910,7 +5180,7 @@ Clear the contents of the field in the internal structure.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFUnsetField`](../image.lm2#L71587):**
+**Call shape [`TIFFUnsetField`](../image.lm2#L81449):**
 
 ```lm2
 image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
@@ -4928,9 +5198,11 @@ Source: [tif_dir.c:1178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tag` | `c.uint32_t` | — |
-| `ap` | `c.va_list` | — |
+| `tif` | `@TIFF` | — |
+| `tag` | `uint32_t` | — |
+| `ap` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFVGetField ( TIFF * tif , uint32_t tag , va_list ap )
@@ -4940,7 +5212,7 @@ Like TIFFGetField, but taking a varargs parameter list. This routine is useful f
 
 **Native result:** `int`.
 
-**Call shape [`TIFFVGetField`](../image.lm2#L71850):**
+**Call shape [`TIFFVGetField`](../image.lm2#L81906):**
 
 ```lm2
 image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
@@ -4958,9 +5230,11 @@ Source: [tif_dir.c:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tag` | `c.uint32_t` | — |
-| `ap` | `c.va_list` | — |
+| `tif` | `@TIFF` | — |
+| `tag` | `uint32_t` | — |
+| `ap` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFVGetFieldDefaulted ( TIFF * tif , uint32_t tag , va_list ap )
@@ -4974,7 +5248,7 @@ place in the library -- in TIFFDefaultDirectory.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFVGetFieldDefaulted`](../image.lm2#L71858):**
+**Call shape [`TIFFVGetFieldDefaulted`](../image.lm2#L81914):**
 
 ```lm2
 image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
@@ -4992,9 +5266,11 @@ Source: [tif_aux.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.va_list` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFVSetField ( TIFF * , uint32_t , va_list )
@@ -5004,7 +5280,7 @@ Like TIFFSetField, but taking a varargs parameter list. This routine is useful f
 
 **Native result:** `int`.
 
-**Call shape [`TIFFVSetField`](../image.lm2#L71835):**
+**Call shape [`TIFFVSetField`](../image.lm2#L81891):**
 
 ```lm2
 image\tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
@@ -5022,8 +5298,10 @@ Source: [tif_dir.c:1220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `nrows` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `nrows` | `uint32_t` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFVStripSize ( TIFF * tif , uint32_t nrows )
@@ -5031,7 +5309,7 @@ extern tmsize_t TIFFVStripSize ( TIFF * tif , uint32_t nrows )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFVStripSize`](../image.lm2#L71598):**
+**Call shape [`TIFFVStripSize`](../image.lm2#L81471):**
 
 ```lm2
 image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
@@ -5051,8 +5329,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `nrows` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `nrows` | `uint32_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFVStripSize64 ( TIFF * tif , uint32_t nrows )
@@ -5062,7 +5342,7 @@ Compute the # bytes in a variable height, row-aligned strip.
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFVStripSize64`](../image.lm2#L71616):**
+**Call shape [`TIFFVStripSize64`](../image.lm2#L81489):**
 
 ```lm2
 image\tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
@@ -5080,8 +5360,10 @@ Source: [tif_strip.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `nrows` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `nrows` | `uint32_t` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFVTileSize ( TIFF * tif , uint32_t nrows )
@@ -5089,7 +5371,7 @@ extern tmsize_t TIFFVTileSize ( TIFF * tif , uint32_t nrows )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFVTileSize`](../image.lm2#L71604):**
+**Call shape [`TIFFVTileSize`](../image.lm2#L81477):**
 
 ```lm2
 image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
@@ -5109,8 +5391,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `nrows` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `nrows` | `uint32_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFVTileSize64 ( TIFF * tif , uint32_t nrows )
@@ -5120,7 +5404,7 @@ Compute the # bytes in a variable length, row-aligned tile.
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFVTileSize64`](../image.lm2#L71623):**
+**Call shape [`TIFFVTileSize64`](../image.lm2#L81496):**
 
 ```lm2
 image\tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
@@ -5138,8 +5422,8 @@ Source: [tif_tile.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -5164,9 +5448,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.thandle_t` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `thandle_t` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -5191,9 +5475,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -5218,9 +5502,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
 | `bp` | `@` | — |
-| `size` | `c.tmsize_t` | — |
+| `size` | `tmsize_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFWriteBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
@@ -5230,7 +5516,7 @@ Setup the raw data buffer used for encoding.
 
 **Native result:** `int`.
 
-**Call shape [`TIFFWriteBufferSetup`](../image.lm2#L72140):**
+**Call shape [`TIFFWriteBufferSetup`](../image.lm2#L81260):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
@@ -5248,9 +5534,11 @@ Source: [tif_write.c:710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
 | `arg2` | `int` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg3` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFWriteCheck ( TIFF * , int , const char * )
@@ -5260,7 +5548,7 @@ Verify file is writable and that the directory information is setup properly. In
 
 **Native result:** `int`.
 
-**Call shape [`TIFFWriteCheck`](../image.lm2#L72102):**
+**Call shape [`TIFFWriteCheck`](../image.lm2#L81208):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
@@ -5278,8 +5566,10 @@ Source: [tif_write.c:635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `@c.uint64_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `@uint64_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFWriteCustomDirectory ( TIFF * , uint64_t * )
@@ -5287,7 +5577,7 @@ extern int TIFFWriteCustomDirectory ( TIFF * , uint64_t * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFWriteCustomDirectory`](../image.lm2#L72237):**
+**Call shape [`TIFFWriteCustomDirectory`](../image.lm2#L81355):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
@@ -5307,7 +5597,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFWriteDirectory ( TIFF * )
@@ -5317,7 +5609,7 @@ Write the contents of the current directory to the specified file. This routine 
 
 **Native result:** `int`.
 
-**Call shape [`TIFFWriteDirectory`](../image.lm2#L72651):**
+**Call shape [`TIFFWriteDirectory`](../image.lm2#L82309):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteDirectory(input_arg1)
@@ -5335,10 +5627,12 @@ Source: [tif_dirwrite.c:232](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strip` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strip` | `uint32_t` | — |
 | `data` | `@` | — |
-| `cc` | `c.tmsize_t` | — |
+| `cc` | `tmsize_t` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFWriteEncodedStrip ( TIFF * tif , uint32_t strip , void * data , tmsize_t cc )
@@ -5350,7 +5644,7 @@ NB: Image length must be setup before writing.
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFWriteEncodedStrip`](../image.lm2#L71900):**
+**Call shape [`TIFFWriteEncodedStrip`](../image.lm2#L81607):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
@@ -5368,10 +5662,12 @@ Source: [tif_write.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `tile` | `uint32_t` | — |
 | `data` | `@` | — |
-| `cc` | `c.tmsize_t` | — |
+| `cc` | `tmsize_t` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFWriteEncodedTile ( TIFF * tif , uint32_t tile , void * data , tmsize_t cc )
@@ -5385,7 +5681,7 @@ the image on each write (as TIFFWriteScanline does).
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFWriteEncodedTile`](../image.lm2#L71952):**
+**Call shape [`TIFFWriteEncodedTile`](../image.lm2#L81659):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
@@ -5403,10 +5699,12 @@ Source: [tif_write.c:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strip` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strip` | `uint32_t` | — |
 | `data` | `@` | — |
-| `cc` | `c.tmsize_t` | — |
+| `cc` | `tmsize_t` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFWriteRawStrip ( TIFF * tif , uint32_t strip , void * data , tmsize_t cc )
@@ -5418,7 +5716,7 @@ NB: Image length must be setup before writing.
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFWriteRawStrip`](../image.lm2#L71909):**
+**Call shape [`TIFFWriteRawStrip`](../image.lm2#L81616):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
@@ -5436,10 +5734,12 @@ Source: [tif_write.c:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `tile` | `uint32_t` | — |
 | `data` | `@` | — |
-| `cc` | `c.tmsize_t` | — |
+| `cc` | `tmsize_t` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFWriteRawTile ( TIFF * tif , uint32_t tile , void * data , tmsize_t cc )
@@ -5453,7 +5753,7 @@ the image on each write (as TIFFWriteScanline does).
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFWriteRawTile`](../image.lm2#L71962):**
+**Call shape [`TIFFWriteRawTile`](../image.lm2#L81669):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
@@ -5471,10 +5771,12 @@ Source: [tif_write.c:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
 | `buf` | `@` | — |
-| `row` | `c.uint32_t` | — |
-| `sample` | `c.uint16_t` | — |
+| `row` | `uint32_t` | — |
+| `sample` | `uint16_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFWriteScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t sample )
@@ -5482,7 +5784,7 @@ extern int TIFFWriteScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t
 
 **Native result:** `int`.
 
-**Call shape [`TIFFWriteScanline`](../image.lm2#L72164):**
+**Call shape [`TIFFWriteScanline`](../image.lm2#L81284):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
@@ -5502,12 +5804,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
 | `buf` | `@` | — |
-| `x` | `c.uint32_t` | — |
-| `y` | `c.uint32_t` | — |
-| `z` | `c.uint32_t` | — |
-| `s` | `c.uint16_t` | — |
+| `x` | `uint32_t` | — |
+| `y` | `uint32_t` | — |
+| `z` | `uint32_t` | — |
+| `s` | `uint16_t` | — |
+
+**LMX result type:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFWriteTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
@@ -5517,7 +5821,7 @@ Write and compress a tile of data. The tile is selected by the (x,y,z,s) coordin
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFWriteTile`](../image.lm2#L72196):**
+**Call shape [`TIFFWriteTile`](../image.lm2#L81316):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z input_s)
@@ -5535,13 +5839,13 @@ Source: [tif_write.c:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFFCIELabToRGB` | — |
+| `arg1` | `@TIFFCIELabToRGB` | — |
 | `arg2` | `float` | — |
 | `arg3` | `float` | — |
 | `arg4` | `float` | — |
-| `arg5` | `@c.uint32_t` | — |
-| `arg6` | `@c.uint32_t` | — |
-| `arg7` | `@c.uint32_t` | — |
+| `arg5` | `@uint32_t` | — |
+| `arg6` | `@uint32_t` | — |
+| `arg7` | `@uint32_t` | — |
 
 ```c
 extern void TIFFXYZToRGB ( TIFFCIELabToRGB * , float , float , float , uint32_t * , uint32_t * , uint32_t * )
@@ -5551,7 +5855,7 @@ Convert color value from the XYZ space to RGB.
 
 **Native result:** `void`.
 
-**Call shape [`TIFFXYZToRGB`](../image.lm2#L71277):**
+**Call shape [`TIFFXYZToRGB`](../image.lm2#L80931):**
 
 ```lm2
 image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -5569,9 +5873,11 @@ Source: [tif_color.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFFYCbCrToRGB` | — |
+| `arg1` | `@TIFFYCbCrToRGB` | — |
 | `arg2` | `@float` | — |
 | `arg3` | `@float` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int TIFFYCbCrToRGBInit ( TIFFYCbCrToRGB * , float * , float * )
@@ -5593,7 +5899,7 @@ assumes conversion is being done for 8-bit samples).
 
 **Native result:** `int`.
 
-**Call shape [`TIFFYCbCrToRGBInit`](../image.lm2#L71409):**
+**Call shape [`TIFFYCbCrToRGBInit`](../image.lm2#L81079):**
 
 ```lm2
 image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
@@ -5611,13 +5917,13 @@ Source: [tif_color.c:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.TIFFYCbCrToRGB` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.int32_t` | — |
-| `arg4` | `c.int32_t` | — |
-| `arg5` | `@c.uint32_t` | — |
-| `arg6` | `@c.uint32_t` | — |
-| `arg7` | `@c.uint32_t` | — |
+| `arg1` | `@TIFFYCbCrToRGB` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `int32_t` | — |
+| `arg4` | `int32_t` | — |
+| `arg5` | `@uint32_t` | — |
+| `arg6` | `@uint32_t` | — |
+| `arg7` | `@uint32_t` | — |
 
 ```c
 extern void TIFFYCbCrtoRGB ( TIFFYCbCrToRGB * , uint32_t , int32_t , int32_t , uint32_t * , uint32_t * , uint32_t * )
@@ -5625,7 +5931,7 @@ extern void TIFFYCbCrtoRGB ( TIFFYCbCrToRGB * , uint32_t , int32_t , int32_t , u
 
 **Native result:** `void`.
 
-**Call shape [`TIFFYCbCrtoRGB`](../image.lm2#L71394):**
+**Call shape [`TIFFYCbCrtoRGB`](../image.lm2#L81100):**
 
 ```lm2
 image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -5646,7 +5952,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@float` | — |
-| `arg2` | `@c.uint8_t` | — |
+| `arg2` | `@uint8_t` | — |
 
 ```c
 extern void XYZtoRGB24 ( float * , uint8_t * )
@@ -5654,7 +5960,7 @@ extern void XYZtoRGB24 ( float * , uint8_t * )
 
 **Native result:** `void`.
 
-**Call shape [`XYZtoRGB24`](../image.lm2#L72356):**
+**Call shape [`XYZtoRGB24`](../image.lm2#L81982):**
 
 ```lm2
 image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
@@ -5678,13 +5984,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `arg2` | `@double` | — |
 | `arg3` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int uv_decode ( double * , double * , int )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`uv_decode`](../image.lm2#L72316):**
+**Call shape [`uv_decode`](../image.lm2#L81942):**
 
 ```lm2
 image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
@@ -5708,13 +6016,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `arg2` | `double` | — |
 | `arg3` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int uv_encode ( double , double , int )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`uv_encode`](../image.lm2#L71170):**
+**Call shape [`uv_encode`](../image.lm2#L80861):**
 
 ```lm2
 image\tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)

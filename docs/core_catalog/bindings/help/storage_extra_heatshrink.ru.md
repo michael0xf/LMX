@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_buffer_size` | `c.uint16_t` | — |
-| `expansion_buffer_sz2` | `c.uint8_t` | — |
-| `lookahead_sz2` | `c.uint8_t` | — |
+| `input_buffer_size` | `uint16_t` | — |
+| `expansion_buffer_sz2` | `uint8_t` | — |
+| `lookahead_sz2` | `uint8_t` | — |
+
+**Тип результата LMX:** `@heatshrink_decoder`.
 
 ```c
 heatshrink_decoder * heatshrink_decoder_alloc ( uint16_t input_buffer_size , uint8_t expansion_buffer_sz2 , uint8_t lookahead_sz2 )
@@ -23,9 +25,9 @@ heatshrink_decoder * heatshrink_decoder_alloc ( uint16_t input_buffer_size , uin
 
 Выделите декодер с input buffer размером INPUT_BUFFER_SIZE byte, размером buffer расширения 2^WINDOW_SZ2 и размером упреждающего просмотра 2^lookahead_sz2. (Размеры оконного buffer и опережающего просмотра должны соответствовать настройкам, использованным при сжатии данных.) В случае ошибки возвращает NULL.
 
-**Native result:** `heatshrink_decoder *`.
+**Нативный результат:** `heatshrink_decoder *`.
 
-**Форма вызова [`heatshrink_decoder_alloc`](../archive.lm2#L40):**
+**Форма вызова [`heatshrink_decoder_alloc`](../archive.lm2#L177):**
 
 ```lm2
 archive\heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expansion_buffer_sz2 input_lookahead_sz2)
@@ -43,7 +45,9 @@ archive\heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expans
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsd` | `@c.heatshrink_decoder` | — |
+| `hsd` | `@heatshrink_decoder` | — |
+
+**Тип результата LMX:** `HSD_finish_res`.
 
 ```c
 HSD_finish_res heatshrink_decoder_finish ( heatshrink_decoder * hsd )
@@ -51,9 +55,9 @@ HSD_finish_res heatshrink_decoder_finish ( heatshrink_decoder * hsd )
 
 Сообщите декодеру, что input stream завершен. Если return value — HSDR_FINISH_MORE, выходных данных все равно больше, поэтому вызовите heatshrink_decoder_poll и повторите.
 
-**Native result:** `HSD_finish_res`.
+**Нативный результат:** `HSD_finish_res`.
 
-**Форма вызова [`heatshrink_decoder_finish`](../archive.lm2#L122):**
+**Форма вызова [`heatshrink_decoder_finish`](../archive.lm2#L189):**
 
 ```lm2
 archive\heatshrink\heatshrink_decoder_finish(input_hsd)
@@ -71,7 +75,7 @@ archive\heatshrink\heatshrink_decoder_finish(input_hsd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsd` | `@c.heatshrink_decoder` | — |
+| `hsd` | `@heatshrink_decoder` | — |
 
 ```c
 void heatshrink_decoder_free ( heatshrink_decoder * hsd )
@@ -79,9 +83,9 @@ void heatshrink_decoder_free ( heatshrink_decoder * hsd )
 
 Бесплатный декодер.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`heatshrink_decoder_free`](../archive.lm2#L131):**
+**Форма вызова [`heatshrink_decoder_free`](../archive.lm2#L198):**
 
 ```lm2
 archive\heatshrink\heatshrink_decoder_free(input_hsd)
@@ -99,10 +103,12 @@ archive\heatshrink\heatshrink_decoder_free(input_hsd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsd` | `@c.heatshrink_decoder` | — |
-| `out_buf` | `@c.uint8_t` | — |
+| `hsd` | `@heatshrink_decoder` | — |
+| `out_buf` | `@uint8_t` | — |
 | `out_buf_size` | `size_t` | — |
 | `output_size` | `@size_t` | — |
+
+**Тип результата LMX:** `HSD_poll_res`.
 
 ```c
 HSD_poll_res heatshrink_decoder_poll ( heatshrink_decoder * hsd , uint8_t * out_buf , size_t out_buf_size , size_t * output_size )
@@ -110,9 +116,9 @@ HSD_poll_res heatshrink_decoder_poll ( heatshrink_decoder * hsd , uint8_t * out_
 
 Опрос выходных данных декодера, копирование не более byte OUT_BUF_SIZE в OUT_BUF (установка *OUTPUT_SIZE для фактического скопированного объема).
 
-**Native result:** `HSD_poll_res`.
+**Нативный результат:** `HSD_poll_res`.
 
-**Форма вызова [`heatshrink_decoder_poll`](../archive.lm2#L75):**
+**Форма вызова [`heatshrink_decoder_poll`](../archive.lm2#L125):**
 
 ```lm2
 archive\heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf_size input_output_size)
@@ -130,7 +136,7 @@ archive\heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsd` | `@c.heatshrink_decoder` | — |
+| `hsd` | `@heatshrink_decoder` | — |
 
 ```c
 void heatshrink_decoder_reset ( heatshrink_decoder * hsd )
@@ -138,9 +144,9 @@ void heatshrink_decoder_reset ( heatshrink_decoder * hsd )
 
 Сбросьте декодер.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`heatshrink_decoder_reset`](../archive.lm2#L137):**
+**Форма вызова [`heatshrink_decoder_reset`](../archive.lm2#L204):**
 
 ```lm2
 archive\heatshrink\heatshrink_decoder_reset(input_hsd)
@@ -158,10 +164,12 @@ archive\heatshrink\heatshrink_decoder_reset(input_hsd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsd` | `@c.heatshrink_decoder` | — |
-| `in_buf` | `@c.uint8_t` | — |
+| `hsd` | `@heatshrink_decoder` | — |
+| `in_buf` | `@uint8_t` | — |
 | `size` | `size_t` | — |
 | `input_size` | `@size_t` | — |
+
+**Тип результата LMX:** `HSD_sink_res`.
 
 ```c
 HSD_sink_res heatshrink_decoder_sink ( heatshrink_decoder * hsd , uint8_t * in_buf , size_t size , size_t * input_size )
@@ -171,9 +179,9 @@ HSD_sink_res heatshrink_decoder_sink ( heatshrink_decoder * hsd , uint8_t * in_b
 
 Скопируйте byte SIZE во input buffer декодера, если он поместится.
 
-**Native result:** `HSD_sink_res`.
+**Нативный результат:** `HSD_sink_res`.
 
-**Форма вызова [`heatshrink_decoder_sink`](../archive.lm2#L58):**
+**Форма вызова [`heatshrink_decoder_sink`](../archive.lm2#L108):**
 
 ```lm2
 archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size input_input_size)
@@ -191,8 +199,10 @@ archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `window_sz2` | `c.uint8_t` | — |
-| `lookahead_sz2` | `c.uint8_t` | — |
+| `window_sz2` | `uint8_t` | — |
+| `lookahead_sz2` | `uint8_t` | — |
+
+**Тип результата LMX:** `@heatshrink_encoder`.
 
 ```c
 heatshrink_encoder * heatshrink_encoder_alloc ( uint8_t window_sz2 , uint8_t lookahead_sz2 )
@@ -200,9 +210,9 @@ heatshrink_encoder * heatshrink_encoder_alloc ( uint8_t window_sz2 , uint8_t loo
 
 Выделите новую структуру кодировщика и ее buffer. Возвращает NULL в случае ошибки.
 
-**Native result:** `heatshrink_encoder *`.
+**Нативный результат:** `heatshrink_encoder *`.
 
-**Форма вызова [`heatshrink_encoder_alloc`](../archive.lm2#L23):**
+**Форма вызова [`heatshrink_encoder_alloc`](../archive.lm2#L244):**
 
 ```lm2
 archive\heatshrink\heatshrink_encoder_alloc(input_window_sz2 input_lookahead_sz2)
@@ -220,7 +230,9 @@ archive\heatshrink\heatshrink_encoder_alloc(input_window_sz2 input_lookahead_sz2
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hse` | `@c.heatshrink_encoder` | — |
+| `hse` | `@heatshrink_encoder` | — |
+
+**Тип результата LMX:** `HSE_finish_res`.
 
 ```c
 HSE_finish_res heatshrink_encoder_finish ( heatshrink_encoder * hse )
@@ -228,9 +240,9 @@ HSE_finish_res heatshrink_encoder_finish ( heatshrink_encoder * hse )
 
 Сообщите кодировщику, что input stream завершен. Если return value — HSER_FINISH_MORE, выходных данных все равно больше, поэтому вызовите heatshrink_encoder_poll и повторите.
 
-**Native result:** `HSE_finish_res`.
+**Нативный результат:** `HSE_finish_res`.
 
-**Форма вызова [`heatshrink_encoder_finish`](../archive.lm2#L149):**
+**Форма вызова [`heatshrink_encoder_finish`](../archive.lm2#L216):**
 
 ```lm2
 archive\heatshrink\heatshrink_encoder_finish(input_hse)
@@ -248,7 +260,7 @@ archive\heatshrink\heatshrink_encoder_finish(input_hse)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hse` | `@c.heatshrink_encoder` | — |
+| `hse` | `@heatshrink_encoder` | — |
 
 ```c
 void heatshrink_encoder_free ( heatshrink_encoder * hse )
@@ -256,9 +268,9 @@ void heatshrink_encoder_free ( heatshrink_encoder * hse )
 
 Освободите кодировщик.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`heatshrink_encoder_free`](../archive.lm2#L158):**
+**Форма вызова [`heatshrink_encoder_free`](../archive.lm2#L225):**
 
 ```lm2
 archive\heatshrink\heatshrink_encoder_free(input_hse)
@@ -276,10 +288,12 @@ archive\heatshrink\heatshrink_encoder_free(input_hse)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hse` | `@c.heatshrink_encoder` | — |
-| `out_buf` | `@c.uint8_t` | — |
+| `hse` | `@heatshrink_encoder` | — |
+| `out_buf` | `@uint8_t` | — |
 | `out_buf_size` | `size_t` | — |
 | `output_size` | `@size_t` | — |
+
+**Тип результата LMX:** `HSE_poll_res`.
 
 ```c
 HSE_poll_res heatshrink_encoder_poll ( heatshrink_encoder * hse , uint8_t * out_buf , size_t out_buf_size , size_t * output_size )
@@ -287,9 +301,9 @@ HSE_poll_res heatshrink_encoder_poll ( heatshrink_encoder * hse , uint8_t * out_
 
 Опрос выходных данных кодировщика, копирование не более byte OUT_BUF_SIZE в OUT_BUF (установка *OUTPUT_SIZE для фактического скопированного объема).
 
-**Native result:** `HSE_poll_res`.
+**Нативный результат:** `HSE_poll_res`.
 
-**Форма вызова [`heatshrink_encoder_poll`](../archive.lm2#L110):**
+**Форма вызова [`heatshrink_encoder_poll`](../archive.lm2#L160):**
 
 ```lm2
 archive\heatshrink\heatshrink_encoder_poll(input_hse input_out_buf input_out_buf_size input_output_size)
@@ -307,7 +321,7 @@ archive\heatshrink\heatshrink_encoder_poll(input_hse input_out_buf input_out_buf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hse` | `@c.heatshrink_encoder` | — |
+| `hse` | `@heatshrink_encoder` | — |
 
 ```c
 void heatshrink_encoder_reset ( heatshrink_encoder * hse )
@@ -315,9 +329,9 @@ void heatshrink_encoder_reset ( heatshrink_encoder * hse )
 
 Сбросьте кодировщик.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`heatshrink_encoder_reset`](../archive.lm2#L164):**
+**Форма вызова [`heatshrink_encoder_reset`](../archive.lm2#L231):**
 
 ```lm2
 archive\heatshrink\heatshrink_encoder_reset(input_hse)
@@ -335,10 +349,12 @@ archive\heatshrink\heatshrink_encoder_reset(input_hse)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hse` | `@c.heatshrink_encoder` | — |
-| `in_buf` | `@c.uint8_t` | — |
+| `hse` | `@heatshrink_encoder` | — |
+| `in_buf` | `@uint8_t` | — |
 | `size` | `size_t` | — |
 | `input_size` | `@size_t` | — |
+
+**Тип результата LMX:** `HSE_sink_res`.
 
 ```c
 HSE_sink_res heatshrink_encoder_sink ( heatshrink_encoder * hse , uint8_t * in_buf , size_t size , size_t * input_size )
@@ -346,9 +362,9 @@ HSE_sink_res heatshrink_encoder_sink ( heatshrink_encoder * hse , uint8_t * in_b
 
 Погрузить до SIZE byte из IN_BUF в кодер. INPUT_SIZE устанавливается на количество фактически потерянных byte (в случае, если buffer был заполнен).
 
-**Native result:** `HSE_sink_res`.
+**Нативный результат:** `HSE_sink_res`.
 
-**Форма вызова [`heatshrink_encoder_sink`](../archive.lm2#L93):**
+**Форма вызова [`heatshrink_encoder_sink`](../archive.lm2#L143):**
 
 ```lm2
 archive\heatshrink\heatshrink_encoder_sink(input_hse input_in_buf input_size input_input_size)

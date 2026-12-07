@@ -12,12 +12,12 @@ Specify the size and alignment before allocating memory. Use the returned block 
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L3589) | Strings, memory and portable standard-library operations. |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L3702) | Memory, strings, containers, files and system services. |
-| TLSF | [Help](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L4427) | Fast memory allocation and release within supplied pools. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L2506) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L3429) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L4280) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L4568) | Strings, memory and portable standard-library operations. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L4681) | Memory, strings, containers, files and system services. |
+| TLSF | [Help](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5576) | Fast memory allocation and release within supplied pools. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L3186) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L4348) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5369) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Contents
 
@@ -42,14 +42,14 @@ Operations use an explicitly supplied memory range and size.
 
 SDL_GetNumAllocations takes no arguments and returns the number of outstanding SDL allocations.
 
-- [`os\memory\GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L4365)
+- [`os\memory\GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L5514)
 
   Get the number of outstanding (unfreed) allocations.
 
   **Result:** the number of allocations or -1 if allocation counting is
   disabled.
 
-  **Call shape [`SDL_GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L4365):**
+  **Call shape [`SDL_GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L5514):**
 
   ```lm2
   os\memory\sdl\GetNumAllocations()
@@ -61,11 +61,11 @@ SDL_GetNumAllocations takes no arguments and returns the number of outstanding S
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_900cb5182f3b5292).
 
-- [`os\memory\mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L3183)
+- [`os\memory\mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L4076)
 
   Remove a mmap'ed.
 
-  **Call shape [`apr_mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L3183):**
+  **Call shape [`apr_mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L4076):**
 
   ```lm2
   os\memory\apr\mmap_delete(input_mm)
@@ -77,11 +77,11 @@ SDL_GetNumAllocations takes no arguments and returns the number of outstanding S
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e551359168b3cee5).
 
-- [`os\memory\shm_delete`](../../docs/core_catalog/bindings/os.lm2#L3273)
+- [`os\memory\shm_delete`](../../docs/core_catalog/bindings/os.lm2#L4166)
 
   Delete named resource associated with a shared memory segment, preventing attachments to the resource. This function is only supported on platforms which support name-based shared memory segments, and will return APR_ENOTIMPL on platforms without such support. Removing the file while the shm is in use is not entirely portable, caller may use this to enhance obscurity of the resource, but be prepared for the call to fail, and for concurrent attempts to create a resource of the same name to also fail. The pool cleanup of apr_shm_create (apr_shm_destroy) also removes the named resource.
 
-  **Call shape [`apr_shm_delete`](../../docs/core_catalog/bindings/os.lm2#L3273):**
+  **Call shape [`apr_shm_delete`](../../docs/core_catalog/bindings/os.lm2#L4166):**
 
   ```lm2
   os\memory\apr\shm_delete(input_m)
@@ -107,13 +107,13 @@ Size and alignment boundaries determine valid block placement.
 
 Tlsf_alloc_overhead and tlsf_pool_overhead take no arguments and return per-block and per-pool overhead in bytes.
 
-- [`os\memory\aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L4395)
+- [`os\memory\aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L5544)
 
   Allocate memory aligned to a specific alignment.
 
   **Result:** a pointer to the aligned memory, or NULL if allocation failed.
 
-  **Call shape [`SDL_aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L4395):**
+  **Call shape [`SDL_aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L5544):**
 
   ```lm2
   os\memory\sdl\aligned_alloc(input_alignment input_size)
@@ -125,11 +125,11 @@ Tlsf_alloc_overhead and tlsf_pool_overhead take no arguments and return per-bloc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e7412534ed4ce2e3).
 
-- [`os\memory\aligned_free`](../../docs/core_catalog/bindings/os.lm2#L4375)
+- [`os\memory\aligned_free`](../../docs/core_catalog/bindings/os.lm2#L5524)
 
   Free memory allocated by SDL_aligned_alloc().
 
-  **Call shape [`SDL_aligned_free`](../../docs/core_catalog/bindings/os.lm2#L4375):**
+  **Call shape [`SDL_aligned_free`](../../docs/core_catalog/bindings/os.lm2#L5524):**
 
   ```lm2
   os\memory\sdl\aligned_free(input_mem)
@@ -141,13 +141,13 @@ Tlsf_alloc_overhead and tlsf_pool_overhead take no arguments and return per-bloc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f1fa6e8c39feaf99).
 
-- [`os\memory\allocator_align`](../../docs/core_catalog/bindings/os.lm2#L2610)
+- [`os\memory\allocator_align`](../../docs/core_catalog/bindings/os.lm2#L3494)
 
   Get the true size that would be allocated for the given size (including the header and alignment).
 
   **Result:** The aligned size (or zero on apr_size_t overflow)
 
-  **Call shape [`apr_allocator_align`](../../docs/core_catalog/bindings/os.lm2#L2610):**
+  **Call shape [`apr_allocator_align`](../../docs/core_catalog/bindings/os.lm2#L3494):**
 
   ```lm2
   os\memory\apr\allocator_align(input_allocator input_size)
@@ -159,11 +159,11 @@ Tlsf_alloc_overhead and tlsf_pool_overhead take no arguments and return per-bloc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_82781adb4160f8d7).
 
-- [`os\memory\alloc_align`](../../docs/core_catalog/bindings/os.lm2#L3736)
+- [`os\memory\alloc_align`](../../docs/core_catalog/bindings/os.lm2#L4897)
 
   Is this a decent default alignment?
 
-  **Call shape [`gb_alloc_align`](../../docs/core_catalog/bindings/os.lm2#L3736):**
+  **Call shape [`gb_alloc_align`](../../docs/core_catalog/bindings/os.lm2#L4897):**
 
   ```lm2
   os\memory\gb\alloc_align(input_a input_size input_alignment)
@@ -175,9 +175,9 @@ Tlsf_alloc_overhead and tlsf_pool_overhead take no arguments and return per-bloc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_84885a0d3159e4fc).
 
-- [`os\memory\alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L3793)
+- [`os\memory\alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L4870)
 
-  **Call shape [`gb_alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L3793):**
+  **Call shape [`gb_alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L4870):**
 
   ```lm2
   os\memory\gb\alloc_copy_align(input_a input_src input_size input_alignment)
@@ -189,9 +189,9 @@ Tlsf_alloc_overhead and tlsf_pool_overhead take no arguments and return per-bloc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8f86347cb8ce3ca7).
 
-- [`os\memory\pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L4117)
+- [`os\memory\pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L5186)
 
-  **Call shape [`gb_pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L4117):**
+  **Call shape [`gb_pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L5186):**
 
   ```lm2
   os\memory\gb\pool_init_align(input_pool input_backing input_num_blocks input_block_size input_block_align)
@@ -203,9 +203,9 @@ Tlsf_alloc_overhead and tlsf_pool_overhead take no arguments and return per-bloc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1a07ee3ae2b9eafa).
 
-- [`os\memory\tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L4583)
+- [`os\memory\tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L5694)
 
-  **Call shape [`tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L4583):**
+  **Call shape [`tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L5694):**
 
   ```lm2
   os\memory\tlsf\tlsf_alloc_overhead()
@@ -217,11 +217,11 @@ Tlsf_alloc_overhead and tlsf_pool_overhead take no arguments and return per-bloc
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_77116bb8edac684c).
 
-- [`os\memory\tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L4600)
+- [`os\memory\tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L5711)
 
   * Overhead of the TLSF structures in a given memory block passed to * tlsf_add_pool, equal to the overhead of a free block and the * sentinel block.
 
-  **Call shape [`tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L4600):**
+  **Call shape [`tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L5711):**
 
   ```lm2
   os\memory\tlsf\tlsf_pool_overhead()
@@ -259,13 +259,13 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c0457dbc035b5e93).
 
-- [`os\memory\malloc`](../../docs/core_catalog/bindings/os.lm2#L4406)
+- [`os\memory\malloc`](../../docs/core_catalog/bindings/os.lm2#L5555)
 
   Allocate uninitialized memory.
 
   **Result:** a pointer to the allocated memory, or NULL if allocation failed.
 
-  **Call shape [`SDL_malloc`](../../docs/core_catalog/bindings/os.lm2#L4406):**
+  **Call shape [`SDL_malloc`](../../docs/core_catalog/bindings/os.lm2#L5555):**
 
   ```lm2
   os\memory\sdl\malloc(input_size)
@@ -290,13 +290,13 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_08b6082efee87b15).
 
-- [`os\memory\palloc`](../../docs/core_catalog/bindings/os.lm2#L2685)
+- [`os\memory\palloc`](../../docs/core_catalog/bindings/os.lm2#L3569)
 
   Allocate a block of memory from a pool
 
   **Result:** The allocated memory
 
-  **Call shape [`apr_palloc`](../../docs/core_catalog/bindings/os.lm2#L2685):**
+  **Call shape [`apr_palloc`](../../docs/core_catalog/bindings/os.lm2#L3569):**
 
   ```lm2
   os\memory\apr\palloc(input_p input_size)
@@ -308,13 +308,13 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4da0de8c89ad291c).
 
-- [`os\memory\palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L2709)
+- [`os\memory\palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3593)
 
   Debug version of apr_palloc
 
   **Result:** See: apr_palloc
 
-  **Call shape [`apr_palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L2709):**
+  **Call shape [`apr_palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3593):**
 
   ```lm2
   os\memory\apr\palloc_debug(input_p input_size input_file_line)
@@ -326,13 +326,13 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e919df55963b99fa).
 
-- [`os\memory\pcalloc`](../../docs/core_catalog/bindings/os.lm2#L2693)
+- [`os\memory\pcalloc`](../../docs/core_catalog/bindings/os.lm2#L3577)
 
   Allocate a block of memory from a pool and set all of the memory to 0
 
   **Result:** The allocated memory
 
-  **Call shape [`apr_pcalloc`](../../docs/core_catalog/bindings/os.lm2#L2693):**
+  **Call shape [`apr_pcalloc`](../../docs/core_catalog/bindings/os.lm2#L3577):**
 
   ```lm2
   os\memory\apr\pcalloc(input_p input_size)
@@ -344,13 +344,13 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ef2fd7c12939a8ae).
 
-- [`os\memory\pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L2718)
+- [`os\memory\pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3602)
 
   Debug version of apr_pcalloc
 
   **Result:** See: apr_pcalloc
 
-  **Call shape [`apr_pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L2718):**
+  **Call shape [`apr_pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3602):**
 
   ```lm2
   os\memory\apr\pcalloc_debug(input_p input_size input_file_line)
@@ -362,11 +362,11 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_721b6d3df265bbf9).
 
-- [`os\memory\rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L3477)
+- [`os\memory\rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L4456)
 
   Allocate memory from the block of relocatable memory and initialize it to zero.
 
-  **Call shape [`apr_rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L3477):**
+  **Call shape [`apr_rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L4456):**
 
   ```lm2
   os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
@@ -378,11 +378,11 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_550e422b805d0719).
 
-- [`os\memory\rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L3484)
+- [`os\memory\rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L4463)
 
   Allocate memory from the block of relocatable memory.
 
-  **Call shape [`apr_rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L3484):**
+  **Call shape [`apr_rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L4463):**
 
   ```lm2
   os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
@@ -394,11 +394,11 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_79be1dcd7b38e37c).
 
-- [`os\memory\rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L3512)
+- [`os\memory\rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L4491)
 
   Realloc memory from the block of relocatable memory.
 
-  **Call shape [`apr_rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L3512):**
+  **Call shape [`apr_rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L4491):**
 
   ```lm2
   os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
@@ -410,9 +410,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d0a88c3024ebeec0).
 
-- [`os\memory\alloc`](../../docs/core_catalog/bindings/os.lm2#L3721)
+- [`os\memory\alloc`](../../docs/core_catalog/bindings/os.lm2#L4882)
 
-  **Call shape [`gb_alloc`](../../docs/core_catalog/bindings/os.lm2#L3721):**
+  **Call shape [`gb_alloc`](../../docs/core_catalog/bindings/os.lm2#L4882):**
 
   ```lm2
   os\memory\gb\alloc(input_a input_size)
@@ -424,11 +424,11 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_640823b8a8b3840e).
 
-- [`os\memory\alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L3777)
+- [`os\memory\alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L4854)
 
   For gb_resize, should the use need to pass the old_size or only the new_size?
 
-  **Call shape [`gb_alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L3777):**
+  **Call shape [`gb_alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L4854):**
 
   ```lm2
   os\memory\gb\alloc_copy(input_a input_src input_size)
@@ -440,9 +440,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e7517c7da0606cd9).
 
-- [`os\memory\alloc_str`](../../docs/core_catalog/bindings/os.lm2#L3748)
+- [`os\memory\alloc_str`](../../docs/core_catalog/bindings/os.lm2#L4825)
 
-  **Call shape [`gb_alloc_str`](../../docs/core_catalog/bindings/os.lm2#L3748):**
+  **Call shape [`gb_alloc_str`](../../docs/core_catalog/bindings/os.lm2#L4825):**
 
   ```lm2
   os\memory\gb\alloc_str(input_a input_str)
@@ -454,9 +454,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9d4908fbcd11540b).
 
-- [`os\memory\alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L3762)
+- [`os\memory\alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L4839)
 
-  **Call shape [`gb_alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L3762):**
+  **Call shape [`gb_alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L4839):**
 
   ```lm2
   os\memory\gb\alloc_str_len(input_a input_str input_len)
@@ -468,9 +468,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7b1f3afbd10e3cd9).
 
-- [`os\memory\allocation_header`](../../docs/core_catalog/bindings/os.lm2#L4138)
+- [`os\memory\allocation_header`](../../docs/core_catalog/bindings/os.lm2#L5207)
 
-  **Call shape [`gb_allocation_header`](../../docs/core_catalog/bindings/os.lm2#L4138):**
+  **Call shape [`gb_allocation_header`](../../docs/core_catalog/bindings/os.lm2#L5207):**
 
   ```lm2
   os\memory\gb\allocation_header(input_data)
@@ -482,9 +482,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_547bf89fb8748a84).
 
-- [`os\memory\allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L4002)
+- [`os\memory\allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L5071)
 
-  **Call shape [`gb_allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L4002):**
+  **Call shape [`gb_allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L5071):**
 
   ```lm2
   os\memory\gb\allocation_header_fill(input_header input_data input_size)
@@ -496,9 +496,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3cf8fa56d67fb8fe).
 
-- [`os\memory\lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L3685)
+- [`os\memory\lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L4664)
 
-  **Call shape [`lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L3685):**
+  **Call shape [`lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L4664):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
@@ -522,11 +522,11 @@ Completion operations close an exchange or release resources owned by an object.
 | `arena` | Gb_arena_free releases arena storage through its backing allocator when present; externally supplied arena memory does not acquire that owner automatically. |
 | `fl`, `start`, `size` | Gb_free_list_init initializes free list fl over size bytes of external memory at start. |
 
-- [`os\memory\sdl\free`](../../docs/core_catalog/bindings/os.lm2#L4381)
+- [`os\memory\sdl\free`](../../docs/core_catalog/bindings/os.lm2#L5530)
 
   Free allocated memory.
 
-  **Call shape [`SDL_free`](../../docs/core_catalog/bindings/os.lm2#L4381):**
+  **Call shape [`SDL_free`](../../docs/core_catalog/bindings/os.lm2#L5530):**
 
   ```lm2
   os\memory\sdl\free(input_mem)
@@ -538,11 +538,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55a93018638c32ca).
 
-- [`os\memory\rmm_free`](../../docs/core_catalog/bindings/os.lm2#L3451)
+- [`os\memory\rmm_free`](../../docs/core_catalog/bindings/os.lm2#L4430)
 
   Free allocation returned by apr_rmm_malloc or apr_rmm_calloc.
 
-  **Call shape [`apr_rmm_free`](../../docs/core_catalog/bindings/os.lm2#L3451):**
+  **Call shape [`apr_rmm_free`](../../docs/core_catalog/bindings/os.lm2#L4430):**
 
   ```lm2
   os\memory\apr_util\rmm_free(input_rmm input_entity)
@@ -554,9 +554,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_36ebf50e001f6120).
 
-- [`os\memory\arena_free`](../../docs/core_catalog/bindings/os.lm2#L4162)
+- [`os\memory\arena_free`](../../docs/core_catalog/bindings/os.lm2#L5231)
 
-  **Call shape [`gb_arena_free`](../../docs/core_catalog/bindings/os.lm2#L4162):**
+  **Call shape [`gb_arena_free`](../../docs/core_catalog/bindings/os.lm2#L5231):**
 
   ```lm2
   os\memory\gb\arena_free(input_arena)
@@ -568,9 +568,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_47c0340f15a3bed5).
 
-- [`os\memory\free`](../../docs/core_catalog/bindings/os.lm2#L3804)
+- [`os\memory\free`](../../docs/core_catalog/bindings/os.lm2#L4908)
 
-  **Call shape [`gb_free`](../../docs/core_catalog/bindings/os.lm2#L3804):**
+  **Call shape [`gb_free`](../../docs/core_catalog/bindings/os.lm2#L4908):**
 
   ```lm2
   os\memory\gb\free(input_a input_ptr)
@@ -582,9 +582,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_964286874dec6ba1).
 
-- [`os\memory\free_all`](../../docs/core_catalog/bindings/os.lm2#L3709)
+- [`os\memory\free_all`](../../docs/core_catalog/bindings/os.lm2#L4718)
 
-  **Call shape [`gb_free_all`](../../docs/core_catalog/bindings/os.lm2#L3709):**
+  **Call shape [`gb_free_all`](../../docs/core_catalog/bindings/os.lm2#L4718):**
 
   ```lm2
   os\memory\gb\free_all(input_a)
@@ -596,9 +596,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_47cf9a5382d7c9db).
 
-- [`os\memory\free_list_init`](../../docs/core_catalog/bindings/os.lm2#L4085)
+- [`os\memory\free_list_init`](../../docs/core_catalog/bindings/os.lm2#L5154)
 
-  **Call shape [`gb_free_list_init`](../../docs/core_catalog/bindings/os.lm2#L4085):**
+  **Call shape [`gb_free_list_init`](../../docs/core_catalog/bindings/os.lm2#L5154):**
 
   ```lm2
   os\memory\gb\free_list_init(input_fl input_start input_size)
@@ -633,11 +633,11 @@ A pool gives memory a shared lifetime or allocates blocks from a supplied region
 
 APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no arguments. Clearing a pool may invoke its registered handlers.
 
-- [`os\memory\allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L2622)
+- [`os\memory\allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L3506)
 
   Allocate a block of mem from the allocator
 
-  **Call shape [`apr_allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L2622):**
+  **Call shape [`apr_allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L3506):**
 
   ```lm2
   os\memory\apr\allocator_alloc(input_allocator input_size)
@@ -649,11 +649,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_318d11e9d0f69b86).
 
-- [`os\memory\allocator_create`](../../docs/core_catalog/bindings/os.lm2#L3296)
+- [`os\memory\allocator_create`](../../docs/core_catalog/bindings/os.lm2#L4213)
 
   Create a new allocator
 
-  **Call shape [`apr_allocator_create`](../../docs/core_catalog/bindings/os.lm2#L3296):**
+  **Call shape [`apr_allocator_create`](../../docs/core_catalog/bindings/os.lm2#L4213):**
 
   ```lm2
   os\memory\apr\allocator_create(input_allocator)
@@ -665,11 +665,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_875643dd310abb71).
 
-- [`os\memory\allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L3172)
+- [`os\memory\allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L4065)
 
   Destroy an allocator Any memnodes not given back to the allocator prior to destroying will _not_ be free()d.
 
-  **Call shape [`apr_allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L3172):**
+  **Call shape [`apr_allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L4065):**
 
   ```lm2
   os\memory\apr\allocator_destroy(input_allocator)
@@ -681,11 +681,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f3aaa74a489016b3).
 
-- [`os\memory\allocator_free`](../../docs/core_catalog/bindings/os.lm2#L2646)
+- [`os\memory\allocator_free`](../../docs/core_catalog/bindings/os.lm2#L3530)
 
   Free a list of blocks of mem, giving them back to the allocator. The list is typically terminated by a memnode with its next field set to NULL.
 
-  **Call shape [`apr_allocator_free`](../../docs/core_catalog/bindings/os.lm2#L2646):**
+  **Call shape [`apr_allocator_free`](../../docs/core_catalog/bindings/os.lm2#L3530):**
 
   ```lm2
   os\memory\apr\allocator_free(input_allocator input_memnode)
@@ -697,11 +697,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_270d86c1591665e0).
 
-- [`os\memory\allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L2633)
+- [`os\memory\allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L3517)
 
   Set the current threshold at which the allocator should start giving blocks back to the system.
 
-  **Call shape [`apr_allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L2633):**
+  **Call shape [`apr_allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L3517):**
 
   ```lm2
   os\memory\apr\allocator_max_free_set(input_allocator input_size)
@@ -713,11 +713,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_833d8e9dc148ec00).
 
-- [`os\memory\allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L3163)
+- [`os\memory\allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L4056)
 
   Get the mutex currently set for the allocator
 
-  **Call shape [`apr_allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L3163):**
+  **Call shape [`apr_allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L4056):**
 
   ```lm2
   os\memory\apr\allocator_mutex_get(input_allocator)
@@ -729,11 +729,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e44fc3456354c4f3).
 
-- [`os\memory\allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L2671)
+- [`os\memory\allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L3555)
 
   Set a mutex for the allocator to use
 
-  **Call shape [`apr_allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L2671):**
+  **Call shape [`apr_allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L3555):**
 
   ```lm2
   os\memory\apr\allocator_mutex_set(input_allocator input_mutex)
@@ -745,11 +745,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0b8c6b15c455b603).
 
-- [`os\memory\allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L3153)
+- [`os\memory\allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L4046)
 
   Get the current owner of the allocator
 
-  **Call shape [`apr_allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L3153):**
+  **Call shape [`apr_allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L4046):**
 
   ```lm2
   os\memory\apr\allocator_owner_get(input_allocator)
@@ -761,11 +761,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8a0710ee47396f9b).
 
-- [`os\memory\allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L2659)
+- [`os\memory\allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L3543)
 
   XXX: see if we can come up with something a bit better. Currently you can make a pool an owner, but if the pool doesn't use the allocator the allocator will never be destroyed.
 
-  **Call shape [`apr_allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L2659):**
+  **Call shape [`apr_allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L3543):**
 
   ```lm2
   os\memory\apr\allocator_owner_set(input_allocator input_pool)
@@ -777,13 +777,13 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_74411d37e3b45a0f).
 
-- [`os\memory\pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L3249)
+- [`os\memory\pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L4142)
 
   Get the abort function associated with the specified pool.
 
   **Result:** The abort function for the given pool.
 
-  **Call shape [`apr_pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L3249):**
+  **Call shape [`apr_pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L4142):**
 
   ```lm2
   os\memory\apr\pool_abort_get(input_pool)
@@ -795,11 +795,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b070189d90fa1695).
 
-- [`os\memory\pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L2555)
+- [`os\memory\pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L3431)
 
   Set the function to be called when an allocation failure occurs. If the program wants APR to exit on a memory allocation error, then this function can be called to set the callback to use (for performing cleanup and then exiting). If this function is not called, then APR will return an error and expect the calling program to deal with the error accordingly.
 
-  **Call shape [`apr_pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L2555):**
+  **Call shape [`apr_pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L3431):**
 
   ```lm2
   os\memory\apr\pool_abort_set(input_abortfunc input_pool)
@@ -811,11 +811,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_db2ca0eee6fd6981).
 
-- [`os\memory\pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L3259)
+- [`os\memory\pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L4152)
 
   Find the pool's allocator
 
-  **Call shape [`apr_pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L3259):**
+  **Call shape [`apr_pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L4152):**
 
   ```lm2
   os\memory\apr\pool_allocator_get(input_pool)
@@ -827,11 +827,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_639abca20c8ad815).
 
-- [`os\memory\pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L2770)
+- [`os\memory\pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L3654)
 
   Replace the child cleanup function of a previously registered cleanup.
 
-  **Call shape [`apr_pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L2770):**
+  **Call shape [`apr_pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L3654):**
 
   ```lm2
   os\memory\apr\pool_child_cleanup_set(input_p input_data input_plain_cleanup input_child_cleanup)
@@ -843,11 +843,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_580a134934c66df9).
 
-- [`os\memory\pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L3124)
+- [`os\memory\pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L4017)
 
   Run all registered child cleanups, in preparation for an exec() call in a forked child -- close files, etc., but *don't* flush I/O buffers, *don't* wait for subprocesses, and *don't* free any memory.
 
-  **Call shape [`apr_pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L3124):**
+  **Call shape [`apr_pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L4017):**
 
   ```lm2
   os\memory\apr\pool_cleanup_for_exec()
@@ -859,11 +859,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c24379bca1948eb0).
 
-- [`os\memory\pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L2794)
+- [`os\memory\pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L3668)
 
   Remove a previously registered cleanup function.
 
-  **Call shape [`apr_pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L2794):**
+  **Call shape [`apr_pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L3668):**
 
   ```lm2
   os\memory\apr\pool_cleanup_kill(input_p input_data input_cleanup)
@@ -875,11 +875,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4116059f17dec9ea).
 
-- [`os\memory\pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L3142)
+- [`os\memory\pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L4035)
 
   An empty cleanup function.
 
-  **Call shape [`apr_pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L3142):**
+  **Call shape [`apr_pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L4035):**
 
   ```lm2
   os\memory\apr\pool_cleanup_null(input_data)
@@ -891,11 +891,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_386e1f35338c8740).
 
-- [`os\memory\pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L2780)
+- [`os\memory\pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3685)
 
   Register a function to be called when a pool is cleared or destroyed
 
-  **Call shape [`apr_pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L2780):**
+  **Call shape [`apr_pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3685):**
 
   ```lm2
   os\memory\apr\pool_cleanup_register(input_p input_data input_plain_cleanup input_child_cleanup)
@@ -907,11 +907,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2f79ced5aab73f05).
 
-- [`os\memory\pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L2847)
+- [`os\memory\pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L3739)
 
   Run the specified cleanup function immediately and unregister it.
 
-  **Call shape [`apr_pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L2847):**
+  **Call shape [`apr_pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L3739):**
 
   ```lm2
   os\memory\apr\pool_cleanup_run(input_p input_data input_cleanup)
@@ -923,11 +923,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0a859421a8778e76).
 
-- [`os\memory\pool_clear`](../../docs/core_catalog/bindings/os.lm2#L3220)
+- [`os\memory\pool_clear`](../../docs/core_catalog/bindings/os.lm2#L4113)
 
   Clear all memory in the pool and run all the cleanups. This also destroys all subpools. This does not actually free the memory, it just allows the pool to re-use this memory for the next allocation.
 
-  **Call shape [`apr_pool_clear`](../../docs/core_catalog/bindings/os.lm2#L3220):**
+  **Call shape [`apr_pool_clear`](../../docs/core_catalog/bindings/os.lm2#L4113):**
 
   ```lm2
   os\memory\apr\pool_clear(input_p)
@@ -939,11 +939,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_145dfedb678bf212).
 
-- [`os\memory\pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L2733)
+- [`os\memory\pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L3617)
 
   Debug version of apr_pool_clear. Only available when APR_POOL_DEBUG is defined. Call this directly if you have your apr_pool_clear calls in a wrapper function and wish to override the file_line argument to reflect the caller of your wrapper function. If you do not have apr_pool_clear in a wrapper, trust the macro and don't call apr_pool_destroy_clear directly.
 
-  **Call shape [`apr_pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L2733):**
+  **Call shape [`apr_pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L3617):**
 
   ```lm2
   os\memory\apr\pool_clear_debug(input_p input_file_line)
@@ -955,11 +955,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e3dd53daabcb4e6d).
 
-- [`os\memory\pool_create`](../../docs/core_catalog/bindings/os.lm2#L2985)
+- [`os\memory\pool_create`](../../docs/core_catalog/bindings/os.lm2#L3878)
 
   Create a new pool. This function is thread-safe, in the sense that multiple threads can safely create subpools of the same parent pool concurrently. Similarly, a subpool can be created by one thread at the same time that another thread accesses the parent pool.
 
-  **Call shape [`apr_pool_create`](../../docs/core_catalog/bindings/os.lm2#L2985):**
+  **Call shape [`apr_pool_create`](../../docs/core_catalog/bindings/os.lm2#L3878):**
 
   ```lm2
   os\memory\apr\pool_create(input_newpool input_parent)
@@ -971,11 +971,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4e896e8777faf2b5).
 
-- [`os\memory\pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L3307)
+- [`os\memory\pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L4224)
 
   Create a new unmanaged pool.
 
-  **Call shape [`apr_pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L3307):**
+  **Call shape [`apr_pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L4224):**
 
   ```lm2
   os\memory\apr\pool_create_core(input_newpool)
@@ -987,11 +987,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_033469b03fb18737).
 
-- [`os\memory\pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L2929)
+- [`os\memory\pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L3822)
 
   Create a new pool.
 
-  **Call shape [`apr_pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L2929):**
+  **Call shape [`apr_pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L3822):**
 
   ```lm2
   os\memory\apr\pool_create_core_ex(input_newpool input_abort_fn input_allocator)
@@ -1003,11 +1003,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fd68067c798b54f6).
 
-- [`os\memory\pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L2957)
+- [`os\memory\pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3850)
 
   Debug version of apr_pool_create_core_ex.
 
-  **Call shape [`apr_pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L2957):**
+  **Call shape [`apr_pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3850):**
 
   ```lm2
   os\memory\apr\pool_create_core_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
@@ -1019,11 +1019,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d9fcf5692234bffe).
 
-- [`os\memory\pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3028)
+- [`os\memory\pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3921)
 
   Create a new pool. This function is thread-safe, in the sense that multiple threads can safely create subpools of the same parent pool concurrently. Similarly, a subpool can be created by one thread at the same time that another thread accesses the parent pool.
 
-  **Call shape [`apr_pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3028):**
+  **Call shape [`apr_pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3921):**
 
   ```lm2
   os\memory\apr\pool_create_ex(input_newpool input_parent input_abort_fn input_allocator)
@@ -1035,11 +1035,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4c29962c25cfc890).
 
-- [`os\memory\pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3007)
+- [`os\memory\pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3900)
 
   Debug version of apr_pool_create_ex. Only available when APR_POOL_DEBUG is defined. Call this directly if you have your apr_pool_create_ex calls in a wrapper function and wish to override the file_line argument to reflect the caller of your wrapper function. If you do not have apr_pool_create_ex in a wrapper, trust the macro and don't call apr_pool_create_ex_debug directly.
 
-  **Call shape [`apr_pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3007):**
+  **Call shape [`apr_pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3900):**
 
   ```lm2
   os\memory\apr\pool_create_ex_debug(input_newpool input_parent input_abort_fn input_allocator input_file_line)
@@ -1051,9 +1051,9 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f4c521c3410a9d05).
 
-- [`os\memory\pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L3312)
+- [`os\memory\pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L4229)
 
-  **Call shape [`apr_pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L3312):**
+  **Call shape [`apr_pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L4229):**
 
   ```lm2
   os\memory\apr\pool_create_unmanaged(input_newpool)
@@ -1065,11 +1065,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a2345c5ec91a6c1f).
 
-- [`os\memory\pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L2940)
+- [`os\memory\pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L3833)
 
   Create a new unmanaged pool. An unmanaged pool is a special pool without a parent; it will NOT be destroyed upon apr_terminate. It must be explicitly destroyed by calling apr_pool_destroy, to prevent memory leaks. Use of this function is discouraged, think twice about whether you really really need it.
 
-  **Call shape [`apr_pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L2940):**
+  **Call shape [`apr_pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L3833):**
 
   ```lm2
   os\memory\apr\pool_create_unmanaged_ex(input_newpool input_abort_fn input_allocator)
@@ -1081,11 +1081,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6b48a0a89d83f65c).
 
-- [`os\memory\pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L2969)
+- [`os\memory\pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3862)
 
   Debug version of apr_pool_create_unmanaged_ex. Only available when APR_POOL_DEBUG is defined. Call this directly if you have your apr_pool_create_unmanaged_ex calls in a wrapper function and wish to override the file_line argument to reflect the caller of your wrapper function. If you do not have apr_pool_create_core_ex in a wrapper, trust the macro and don't call apr_pool_create_core_ex_debug directly.
 
-  **Call shape [`apr_pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L2969):**
+  **Call shape [`apr_pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3862):**
 
   ```lm2
   os\memory\apr\pool_create_unmanaged_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
@@ -1097,11 +1097,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ef36af741f11d7eb).
 
-- [`os\memory\pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L3227)
+- [`os\memory\pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L4120)
 
   Destroy the pool. This takes similar action as apr_pool_clear() and then frees all the memory. This will actually free the memory
 
-  **Call shape [`apr_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L3227):**
+  **Call shape [`apr_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L4120):**
 
   ```lm2
   os\memory\apr\pool_destroy(input_p)
@@ -1113,11 +1113,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_228191a45a91b2fd).
 
-- [`os\memory\pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L2743)
+- [`os\memory\pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L3627)
 
   Debug version of apr_pool_destroy. Only available when APR_POOL_DEBUG is defined. Call this directly if you have your apr_pool_destroy calls in a wrapper function and wish to override the file_line argument to reflect the caller of your wrapper function. If you do not have apr_pool_destroy in a wrapper, trust the macro and don't call apr_pool_destroy_debug directly.
 
-  **Call shape [`apr_pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L2743):**
+  **Call shape [`apr_pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L3627):**
 
   ```lm2
   os\memory\apr\pool_destroy_debug(input_p input_file_line)
@@ -1129,13 +1129,13 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bcd8bf9a73c6c582).
 
-- [`os\memory\pool_find`](../../docs/core_catalog/bindings/os.lm2#L2540)
+- [`os\memory\pool_find`](../../docs/core_catalog/bindings/os.lm2#L3416)
 
   Find a pool from something allocated in it.
 
   **Result:** The pool it is allocated in
 
-  **Call shape [`apr_pool_find`](../../docs/core_catalog/bindings/os.lm2#L2540):**
+  **Call shape [`apr_pool_find`](../../docs/core_catalog/bindings/os.lm2#L3416):**
 
   ```lm2
   os\memory\apr\pool_find(input_mem)
@@ -1147,11 +1147,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_66fe0561c79c44b1).
 
-- [`os\memory\pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L3115)
+- [`os\memory\pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L4008)
 
   Setup all of the internal structures required to use pools Programs do NOT need to call this directly. APR will call this automatically from apr_initialize.
 
-  **Call shape [`apr_pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L3115):**
+  **Call shape [`apr_pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L4008):**
 
   ```lm2
   os\memory\apr\pool_initialize()
@@ -1163,14 +1163,14 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c90d9119c769e4a8).
 
-- [`os\memory\pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L3199)
+- [`os\memory\pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L4092)
 
   Determine if pool a is an ancestor of pool b. if compiled with APR_POOL_DEBUG, this function will also return true if A is a pool which has been guaranteed by the caller (using apr_pool_join) to have a lifetime at least as long as some ancestor of pool B.
 
   **Result:** True if a is an ancestor of b, NULL is considered an ancestor
   of all pools.
 
-  **Call shape [`apr_pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L3199):**
+  **Call shape [`apr_pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L4092):**
 
   ```lm2
   os\memory\apr\pool_is_ancestor(input_a input_b)
@@ -1182,11 +1182,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3dff6f432232e09d).
 
-- [`os\memory\pool_join`](../../docs/core_catalog/bindings/os.lm2#L3210)
+- [`os\memory\pool_join`](../../docs/core_catalog/bindings/os.lm2#L4103)
 
   Guarantee that a subpool has the same lifetime as the parent.
 
-  **Call shape [`apr_pool_join`](../../docs/core_catalog/bindings/os.lm2#L3210):**
+  **Call shape [`apr_pool_join`](../../docs/core_catalog/bindings/os.lm2#L4103):**
 
   ```lm2
   os\memory\apr\pool_join(input_p input_sub)
@@ -1198,11 +1198,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a48199a06c350de9).
 
-- [`os\memory\pool_lock`](../../docs/core_catalog/bindings/os.lm2#L2832)
+- [`os\memory\pool_lock`](../../docs/core_catalog/bindings/os.lm2#L3724)
 
   Lock a pool
 
-  **Call shape [`apr_pool_lock`](../../docs/core_catalog/bindings/os.lm2#L2832):**
+  **Call shape [`apr_pool_lock`](../../docs/core_catalog/bindings/os.lm2#L3724):**
 
   ```lm2
   os\memory\apr\pool_lock(input_pool input_flag)
@@ -1214,13 +1214,13 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cd866911a67e0599).
 
-- [`os\memory\pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L2821)
+- [`os\memory\pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L3713)
 
   Report the number of bytes currently in the pool
 
   **Result:** The number of bytes
 
-  **Call shape [`apr_pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L2821):**
+  **Call shape [`apr_pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L3713):**
 
   ```lm2
   os\memory\apr\pool_num_bytes(input_p input_recurse)
@@ -1232,13 +1232,13 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_75531af439b99605).
 
-- [`os\memory\pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L3238)
+- [`os\memory\pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L4131)
 
   Get the parent pool of the specified pool.
 
   **Result:** The parent of the given pool.
 
-  **Call shape [`apr_pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L3238):**
+  **Call shape [`apr_pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L4131):**
 
   ```lm2
   os\memory\apr\pool_parent_get(input_pool)
@@ -1250,11 +1250,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3ef48c53a5b202c0).
 
-- [`os\memory\pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L2807)
+- [`os\memory\pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3699)
 
   Register a function to be called when a pool is cleared or destroyed.
 
-  **Call shape [`apr_pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L2807):**
+  **Call shape [`apr_pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3699):**
 
   ```lm2
   os\memory\apr\pool_pre_cleanup_register(input_p input_data input_plain_cleanup)
@@ -1266,11 +1266,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d982e928f1b828e1).
 
-- [`os\memory\pool_tag`](../../docs/core_catalog/bindings/os.lm2#L2754)
+- [`os\memory\pool_tag`](../../docs/core_catalog/bindings/os.lm2#L3638)
 
   Tag a pool (give it a name)
 
-  **Call shape [`apr_pool_tag`](../../docs/core_catalog/bindings/os.lm2#L2754):**
+  **Call shape [`apr_pool_tag`](../../docs/core_catalog/bindings/os.lm2#L3638):**
 
   ```lm2
   os\memory\apr\pool_tag(input_pool input_tag)
@@ -1282,11 +1282,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9696868f98f7de64).
 
-- [`os\memory\pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L3131)
+- [`os\memory\pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L4024)
 
   Tear down all of the internal structures required to use pools Programs do NOT need to call this directly. APR will call this automatically from apr_terminate.
 
-  **Call shape [`apr_pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L3131):**
+  **Call shape [`apr_pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L4024):**
 
   ```lm2
   os\memory\apr\pool_terminate()
@@ -1298,11 +1298,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b8b357993637937f).
 
-- [`os\memory\pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L2862)
+- [`os\memory\pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L3754)
 
   Return the data associated with the current pool.
 
-  **Call shape [`apr_pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L2862):**
+  **Call shape [`apr_pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L3754):**
 
   ```lm2
   os\memory\apr\pool_userdata_get(input_data input_key input_pool)
@@ -1314,11 +1314,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d94cf1f5aa14f77b).
 
-- [`os\memory\pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L2587)
+- [`os\memory\pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L3463)
 
   Set the data associated with the current pool
 
-  **Call shape [`apr_pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L2587):**
+  **Call shape [`apr_pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L3463):**
 
   ```lm2
   os\memory\apr\pool_userdata_set(input_data input_key input_cleanup input_pool)
@@ -1330,11 +1330,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_37424d303ceb7aa2).
 
-- [`os\memory\pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L2596)
+- [`os\memory\pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L3480)
 
   Set the data associated with the current pool
 
-  **Call shape [`apr_pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L2596):**
+  **Call shape [`apr_pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L3480):**
 
   ```lm2
   os\memory\apr\pool_userdata_setn(input_data input_key input_cleanup input_pool)
@@ -1346,11 +1346,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e2d1f7c8137ac563).
 
-- [`os\memory\arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L4149)
+- [`os\memory\arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L5218)
 
   Allocation Types: alloc, free_all, resize
 
-  **Call shape [`gb_arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L4149):**
+  **Call shape [`gb_arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L5218):**
 
   ```lm2
   os\memory\gb\arena_allocator(input_arena)
@@ -1362,9 +1362,9 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9cdd0166cb081bb6).
 
-- [`os\memory\arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3895)
+- [`os\memory\arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4985)
 
-  **Call shape [`gb_arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3895):**
+  **Call shape [`gb_arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4985):**
 
   ```lm2
   os\memory\gb\arena_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
@@ -1376,9 +1376,9 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_75d91ff128c093e5).
 
-- [`os\memory\arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4015)
+- [`os\memory\arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5084)
 
-  **Call shape [`gb_arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4015):**
+  **Call shape [`gb_arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5084):**
 
   ```lm2
   os\memory\gb\arena_init_from_allocator(input_arena input_backing input_size)
@@ -1390,11 +1390,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_61a4f0cf7bb3aeeb).
 
-- [`os\memory\free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L4173)
+- [`os\memory\free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L5242)
 
   Allocation Types: alloc, free, free_all, resize
 
-  **Call shape [`gb_free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L4173):**
+  **Call shape [`gb_free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L5242):**
 
   ```lm2
   os\memory\gb\free_list_allocator(input_fl)
@@ -1406,9 +1406,9 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_aef628cdfdcea739).
 
-- [`os\memory\free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3906)
+- [`os\memory\free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4996)
 
-  **Call shape [`gb_free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3906):**
+  **Call shape [`gb_free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4996):**
 
   ```lm2
   os\memory\gb\free_list_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
@@ -1420,9 +1420,9 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ec3ad3398e47f62e).
 
-- [`os\memory\free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4072)
+- [`os\memory\free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5141)
 
-  **Call shape [`gb_free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4072):**
+  **Call shape [`gb_free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5141):**
 
   ```lm2
   os\memory\gb\free_list_init_from_allocator(input_fl input_backing input_size)
@@ -1434,11 +1434,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_31e1d7e0b369b0af).
 
-- [`os\memory\heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L4128)
+- [`os\memory\heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L5197)
 
   Probably use a custom heap allocator system that doesn't depend on malloc/free Base it off TCMalloc or something else? Or something entirely custom?
 
-  **Call shape [`gb_heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L4128):**
+  **Call shape [`gb_heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L5197):**
 
   ```lm2
   os\memory\gb\heap_allocator()
@@ -1450,9 +1450,9 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_37586b9166e0c1d4).
 
-- [`os\memory\heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3917)
+- [`os\memory\heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5007)
 
-  **Call shape [`gb_heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3917):**
+  **Call shape [`gb_heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5007):**
 
   ```lm2
   os\memory\gb\heap_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
@@ -1464,11 +1464,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a0db980c7b2d80e6).
 
-- [`os\memory\pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L4184)
+- [`os\memory\pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L5253)
 
   Allocation Types: alloc, free
 
-  **Call shape [`gb_pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L4184):**
+  **Call shape [`gb_pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L5253):**
 
   ```lm2
   os\memory\gb\pool_allocator(input_pool)
@@ -1480,9 +1480,9 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2e7399b32ed5df54).
 
-- [`os\memory\pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3928)
+- [`os\memory\pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5018)
 
-  **Call shape [`gb_pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3928):**
+  **Call shape [`gb_pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5018):**
 
   ```lm2
   os\memory\gb\pool_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
@@ -1494,9 +1494,9 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d4c14a922abdba5b).
 
-- [`os\memory\pool_free`](../../docs/core_catalog/bindings/os.lm2#L4192)
+- [`os\memory\pool_free`](../../docs/core_catalog/bindings/os.lm2#L5261)
 
-  **Call shape [`gb_pool_free`](../../docs/core_catalog/bindings/os.lm2#L4192):**
+  **Call shape [`gb_pool_free`](../../docs/core_catalog/bindings/os.lm2#L5261):**
 
   ```lm2
   os\memory\gb\pool_free(input_pool)
@@ -1508,9 +1508,9 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f411834760b53829).
 
-- [`os\memory\pool_init`](../../docs/core_catalog/bindings/os.lm2#L4100)
+- [`os\memory\pool_init`](../../docs/core_catalog/bindings/os.lm2#L5169)
 
-  **Call shape [`gb_pool_init`](../../docs/core_catalog/bindings/os.lm2#L4100):**
+  **Call shape [`gb_pool_init`](../../docs/core_catalog/bindings/os.lm2#L5169):**
 
   ```lm2
   os\memory\gb\pool_init(input_pool input_backing input_num_blocks input_block_size)
@@ -1522,11 +1522,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_34a2f3cb2f451f2c).
 
-- [`os\memory\tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L4513)
+- [`os\memory\tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L5636)
 
   Add/remove memory pools.
 
-  **Call shape [`tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L4513):**
+  **Call shape [`tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L5636):**
 
   ```lm2
   os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
@@ -1538,9 +1538,9 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_a4a44249e1e80267).
 
-- [`os\memory\tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L4435)
+- [`os\memory\tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L5737)
 
-  **Call shape [`tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L4435):**
+  **Call shape [`tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L5737):**
 
   ```lm2
   os\memory\tlsf\tlsf_check_pool(input_pool)
@@ -1552,9 +1552,9 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_dbe1c9de6b052ea6).
 
-- [`os\memory\tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L4569)
+- [`os\memory\tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L5599)
 
-  **Call shape [`tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L4569):**
+  **Call shape [`tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L5599):**
 
   ```lm2
   os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
@@ -1566,9 +1566,9 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_2240c27fdeb3c84b).
 
-- [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L4498)
+- [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L5621)
 
-  **Call shape [`tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L4498):**
+  **Call shape [`tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L5621):**
 
   ```lm2
   os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
@@ -1580,9 +1580,9 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_31a02f439095fba3).
 
-- [`os\memory\tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L4445)
+- [`os\memory\tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L5788)
 
-  **Call shape [`tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L4445):**
+  **Call shape [`tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L5788):**
 
   ```lm2
   os\memory\tlsf\tlsf_get_pool(input_tlsf)
@@ -1594,11 +1594,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_1444dfad5bbe19a9).
 
-- [`os\memory\tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L4543)
+- [`os\memory\tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L5666)
 
   malloc/memalign/realloc/free replacements.
 
-  **Call shape [`tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L4543):**
+  **Call shape [`tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L5666):**
 
   ```lm2
   os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
@@ -1610,11 +1610,11 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_461df9bc6b916efa).
 
-- [`os\memory\tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L4530)
+- [`os\memory\tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L5653)
 
   * The TLSF block information provides us with enough information to * provide a reasonably intelligent implementation of realloc, growing or * shrinking the currently allocated block as required. * * This routine handles the somewhat esoteric edge cases of realloc: * - a non-zero size with a null pointer will behave like malloc * - a zero size with a non-null pointer will behave like free * - a request that cannot be satisfied will leave the original buffer * untouched * - an extended buffer size will leave the newly-allocated area with * contents undefined
 
-  **Call shape [`tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L4530):**
+  **Call shape [`tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L5653):**
 
   ```lm2
   os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
@@ -1626,9 +1626,9 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_c81c88dc3c771f71).
 
-- [`os\memory\tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L4487)
+- [`os\memory\tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L5610)
 
-  **Call shape [`tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L4487):**
+  **Call shape [`tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L5610):**
 
   ```lm2
   os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
@@ -1640,9 +1640,9 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_d7ec2c6ba1a89a6f).
 
-- [`os\memory\tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L4476)
+- [`os\memory\tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L5587)
 
-  **Call shape [`tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L4476):**
+  **Call shape [`tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L5587):**
 
   ```lm2
   os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
@@ -1667,11 +1667,11 @@ Mapping associates a memory region with a resource; protection defines permitted
 
 Tlsf_block_size_min/max takes no arguments and returns internal block-size limits.
 
-- [`os\memory\mmap_create`](../../docs/core_catalog/bindings/os.lm2#L2899)
+- [`os\memory\mmap_create`](../../docs/core_catalog/bindings/os.lm2#L3791)
 
   Create a new mmap'ed file out of an existing APR file.
 
-  **Call shape [`apr_mmap_create`](../../docs/core_catalog/bindings/os.lm2#L2899):**
+  **Call shape [`apr_mmap_create`](../../docs/core_catalog/bindings/os.lm2#L3791):**
 
   ```lm2
   os\memory\apr\mmap_create(input_newmmap input_file input_offset input_size input_flag input_cntxt)
@@ -1683,11 +1683,11 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bcbf43e70d2837b3).
 
-- [`os\memory\mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L2914)
+- [`os\memory\mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L3806)
 
   Duplicate the specified MMAP.
 
-  **Call shape [`apr_mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L2914):**
+  **Call shape [`apr_mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L3806):**
 
   ```lm2
   os\memory\apr\mmap_dup(input_new_mmap input_old_mmap input_p)
@@ -1699,11 +1699,11 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c72ae732ffed8e59).
 
-- [`os\memory\mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L2877)
+- [`os\memory\mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L3769)
 
   Move the pointer into the mmap'ed file to the specified offset.
 
-  **Call shape [`apr_mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L2877):**
+  **Call shape [`apr_mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L3769):**
 
   ```lm2
   os\memory\apr\mmap_offset(input_addr input_mm input_offset)
@@ -1715,11 +1715,11 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_62eede0a35b0dac0).
 
-- [`os\memory\shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3086)
+- [`os\memory\shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3979)
 
   Attach to a shared memory segment that was created by another process.
 
-  **Call shape [`apr_shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3086):**
+  **Call shape [`apr_shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3979):**
 
   ```lm2
   os\memory\apr\shm_attach(input_m input_filename input_pool)
@@ -1731,11 +1731,11 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_748a7819af53c4c0).
 
-- [`os\memory\shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3104)
+- [`os\memory\shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3997)
 
   Attach to a shared memory segment that was created by another process, with platform-specific processing.
 
-  **Call shape [`apr_shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3104):**
+  **Call shape [`apr_shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3997):**
 
   ```lm2
   os\memory\apr\shm_attach_ex(input_m input_filename input_pool input_flags)
@@ -1747,13 +1747,13 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_08dba13bfc0dc8c0).
 
-- [`os\memory\shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L2528)
+- [`os\memory\shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L4202)
 
   Retrieve the base address of the shared memory segment. NOTE: This address is only usable within the callers address space, since this API does not guarantee that other attaching processes will maintain the same address mapping.
 
   **Result:** address, aligned by APR_ALIGN_DEFAULT.
 
-  **Call shape [`apr_shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L2528):**
+  **Call shape [`apr_shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L4202):**
 
   ```lm2
   os\memory\apr\shm_baseaddr_get(input_m)
@@ -1765,11 +1765,11 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_10a659799c0540d3).
 
-- [`os\memory\shm_create`](../../docs/core_catalog/bindings/os.lm2#L3070)
+- [`os\memory\shm_create`](../../docs/core_catalog/bindings/os.lm2#L3941)
 
   Create and make accessible a shared memory segment with default properties. A note about Anonymous vs. Named shared memory segments: Not all plaforms support anonymous shared memory segments, but in some cases it is prefered over other types of shared memory implementations. Passing a NULL 'file' parameter to this function will cause the subsystem to use anonymous shared memory segments. If such a system is not available, APR_ENOTIMPL is returned. A note about allocation sizes: On some platforms it is necessary to store some metainformation about the segment within the actual segment. In order to supply the caller with the requested size it may be necessary for the implementation to request a slightly greater segment length from the subsystem. In all cases, the apr_shm_baseaddr_get() function will return the first usable byte of memory.
 
-  **Call shape [`apr_shm_create`](../../docs/core_catalog/bindings/os.lm2#L3070):**
+  **Call shape [`apr_shm_create`](../../docs/core_catalog/bindings/os.lm2#L3941):**
 
   ```lm2
   os\memory\apr\shm_create(input_m input_reqsize input_filename input_pool)
@@ -1781,11 +1781,11 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b0448267e7a093da).
 
-- [`os\memory\shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3050)
+- [`os\memory\shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3963)
 
   Create and make accessible a shared memory segment with platform- specific processing. A note about Anonymous vs. Named shared memory segments: Not all plaforms support anonymous shared memory segments, but in some cases it is prefered over other types of shared memory implementations. Passing a NULL 'file' parameter to this function will cause the subsystem to use anonymous shared memory segments. If such a system is not available, APR_ENOTIMPL is returned. A note about allocation sizes: On some platforms it is necessary to store some metainformation about the segment within the actual segment. In order to supply the caller with the requested size it may be necessary for the implementation to request a slightly greater segment length from the subsystem. In all cases, the apr_shm_baseaddr_get() function will return the first usable byte of memory.
 
-  **Call shape [`apr_shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3050):**
+  **Call shape [`apr_shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3963):**
 
   ```lm2
   os\memory\apr\shm_create_ex(input_m input_reqsize input_filename input_pool input_flags)
@@ -1797,11 +1797,11 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0d92c691e5e3bb4d).
 
-- [`os\memory\shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L3279)
+- [`os\memory\shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4172)
 
   Destroy a shared memory segment and associated memory.
 
-  **Call shape [`apr_shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L3279):**
+  **Call shape [`apr_shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4172):**
 
   ```lm2
   os\memory\apr\shm_destroy(input_m)
@@ -1813,11 +1813,11 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_57d7292358fa4c0a).
 
-- [`os\memory\shm_detach`](../../docs/core_catalog/bindings/os.lm2#L3285)
+- [`os\memory\shm_detach`](../../docs/core_catalog/bindings/os.lm2#L4178)
 
   Detach from a shared memory segment without destroying it.
 
-  **Call shape [`apr_shm_detach`](../../docs/core_catalog/bindings/os.lm2#L3285):**
+  **Call shape [`apr_shm_detach`](../../docs/core_catalog/bindings/os.lm2#L4178):**
 
   ```lm2
   os\memory\apr\shm_detach(input_m)
@@ -1829,11 +1829,11 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b0ef60bbcc4775e6).
 
-- [`os\memory\shm_remove`](../../docs/core_catalog/bindings/os.lm2#L2570)
+- [`os\memory\shm_remove`](../../docs/core_catalog/bindings/os.lm2#L3446)
 
   Remove named resource associated with a shared memory segment, preventing attachments to the resource, but not destroying it. This function is only supported on platforms which support name-based shared memory segments, and will return APR_ENOTIMPL on platforms without such support. Removing the file while the shm is in use is not entirely portable, caller may use this to enhance obscurity of the resource, but be prepared for the call to fail, and for concurrent attempts to create a resource of the same name to also fail. The pool cleanup of apr_shm_create (apr_shm_destroy) also removes the named resource.
 
-  **Call shape [`apr_shm_remove`](../../docs/core_catalog/bindings/os.lm2#L2570):**
+  **Call shape [`apr_shm_remove`](../../docs/core_catalog/bindings/os.lm2#L3446):**
 
   ```lm2
   os\memory\apr\shm_remove(input_filename input_pool)
@@ -1845,11 +1845,11 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_336c214381fd8f9c).
 
-- [`os\memory\shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L2515)
+- [`os\memory\shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L4189)
 
   Retrieve the length of a shared memory segment in bytes.
 
-  **Call shape [`apr_shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L2515):**
+  **Call shape [`apr_shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L4189):**
 
   ```lm2
   os\memory\apr\shm_size_get(input_m)
@@ -1861,11 +1861,11 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_09b93b9ae4b68927).
 
-- [`os\memory\tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L4627)
+- [`os\memory\tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L5758)
 
   Returns internal block size, not original request size
 
-  **Call shape [`tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L4627):**
+  **Call shape [`tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L5758):**
 
   ```lm2
   os\memory\tlsf\tlsf_block_size(input_ptr)
@@ -1877,9 +1877,9 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_f0d9f2e58c0cf353).
 
-- [`os\memory\tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L4588)
+- [`os\memory\tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L5699)
 
-  **Call shape [`tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L4588):**
+  **Call shape [`tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L5699):**
 
   ```lm2
   os\memory\tlsf\tlsf_block_size_max()
@@ -1891,9 +1891,9 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_f0d9dcc7295e2083).
 
-- [`os\memory\tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L4593)
+- [`os\memory\tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L5704)
 
-  **Call shape [`tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L4593):**
+  **Call shape [`tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L5704):**
 
   ```lm2
   os\memory\tlsf\tlsf_block_size_min()
@@ -1919,14 +1919,14 @@ Operations use specified regions with explicitly supplied lengths.
 | `i`, `j`, `size` | Two writable size-byte ranges whose contents gb_memswap exchanges. |
 | `rmm`, `entity` | The RMM manager and address entity of one of its allocations; offset_get converts the address to an apr_rmm_off_t offset. |
 
-- [`os\memory\SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4296)
+- [`os\memory\SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5445)
 
   Replace SDL's memory allocation functions with a custom set.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4296):**
+  **Call shape [`SDL_SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5445):**
 
   ```lm2
   os\memory\sdl\SetMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
@@ -1938,7 +1938,7 @@ Operations use specified regions with explicitly supplied lengths.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d641caaf7fb113a8).
 
-- [`os\memory\memcmp`](../../docs/core_catalog/bindings/os.lm2#L4313)
+- [`os\memory\memcmp`](../../docs/core_catalog/bindings/os.lm2#L5462)
 
   Compare two buffers of memory.
 
@@ -1946,7 +1946,7 @@ Operations use specified regions with explicitly supplied lengths.
   "greater than" s2, and zero if the buffers match exactly for `len`
   bytes.
 
-  **Call shape [`SDL_memcmp`](../../docs/core_catalog/bindings/os.lm2#L4313):**
+  **Call shape [`SDL_memcmp`](../../docs/core_catalog/bindings/os.lm2#L5462):**
 
   ```lm2
   os\memory\sdl\memcmp(input_s1 input_s2 input_len)
@@ -1994,13 +1994,13 @@ Operations use specified regions with explicitly supplied lengths.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0c24590daabf4da).
 
-- [`os\memory\memset4`](../../docs/core_catalog/bindings/os.lm2#L4329)
+- [`os\memory\memset4`](../../docs/core_catalog/bindings/os.lm2#L5503)
 
   Initialize all 32-bit words of buffer of memory to a specific value.
 
   **Result:** `dst`.
 
-  **Call shape [`SDL_memset4`](../../docs/core_catalog/bindings/os.lm2#L4329):**
+  **Call shape [`SDL_memset4`](../../docs/core_catalog/bindings/os.lm2#L5503):**
 
   ```lm2
   os\memory\sdl\memset4(input_dst input_val input_dwords)
@@ -2012,11 +2012,11 @@ Operations use specified regions with explicitly supplied lengths.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12d4447e44a29330).
 
-- [`os\memory\rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L3497)
+- [`os\memory\rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L4476)
 
   Compute the offset of a relocatable allocation of memory
 
-  **Call shape [`apr_rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L3497):**
+  **Call shape [`apr_rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L4476):**
 
   ```lm2
   os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
@@ -2028,9 +2028,9 @@ Operations use specified regions with explicitly supplied lengths.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c25aa7678e28dd85).
 
-- [`os\memory\memcompare`](../../docs/core_catalog/bindings/os.lm2#L3852)
+- [`os\memory\memcompare`](../../docs/core_catalog/bindings/os.lm2#L4792)
 
-  **Call shape [`gb_memcompare`](../../docs/core_catalog/bindings/os.lm2#L3852):**
+  **Call shape [`gb_memcompare`](../../docs/core_catalog/bindings/os.lm2#L4792):**
 
   ```lm2
   os\memory\gb\memcompare(input_s1 input_s2 input_size)
@@ -2042,9 +2042,9 @@ Operations use specified regions with explicitly supplied lengths.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_513c04371e168498).
 
-- [`os\memory\memcopy`](../../docs/core_catalog/bindings/os.lm2#L3955)
+- [`os\memory\memcopy`](../../docs/core_catalog/bindings/os.lm2#L4956)
 
-  **Call shape [`gb_memcopy`](../../docs/core_catalog/bindings/os.lm2#L3955):**
+  **Call shape [`gb_memcopy`](../../docs/core_catalog/bindings/os.lm2#L4956):**
 
   ```lm2
   os\memory\gb\memcopy(input_dest input_source input_size)
@@ -2056,9 +2056,9 @@ Operations use specified regions with explicitly supplied lengths.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7b4269e649637d2f).
 
-- [`os\memory\memmove`](../../docs/core_catalog/bindings/os.lm2#L3962)
+- [`os\memory\memmove`](../../docs/core_catalog/bindings/os.lm2#L4963)
 
-  **Call shape [`gb_memmove`](../../docs/core_catalog/bindings/os.lm2#L3962):**
+  **Call shape [`gb_memmove`](../../docs/core_catalog/bindings/os.lm2#L4963):**
 
   ```lm2
   os\memory\gb\memmove(input_dest input_source input_size)
@@ -2070,9 +2070,9 @@ Operations use specified regions with explicitly supplied lengths.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0be80850377bfa5d).
 
-- [`os\memory\memset`](../../docs/core_catalog/bindings/os.lm2#L3976)
+- [`os\memory\memset`](../../docs/core_catalog/bindings/os.lm2#L5058)
 
-  **Call shape [`gb_memset`](../../docs/core_catalog/bindings/os.lm2#L3976):**
+  **Call shape [`gb_memset`](../../docs/core_catalog/bindings/os.lm2#L5058):**
 
   ```lm2
   os\memory\gb\memset(input_data input_byte_value input_size)
@@ -2084,9 +2084,9 @@ Operations use specified regions with explicitly supplied lengths.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e2f57d4c3a035723).
 
-- [`os\memory\memswap`](../../docs/core_catalog/bindings/os.lm2#L3989)
+- [`os\memory\memswap`](../../docs/core_catalog/bindings/os.lm2#L5044)
 
-  **Call shape [`gb_memswap`](../../docs/core_catalog/bindings/os.lm2#L3989):**
+  **Call shape [`gb_memswap`](../../docs/core_catalog/bindings/os.lm2#L5044):**
 
   ```lm2
   os\memory\gb\memswap(input_i input_j input_size)
@@ -2098,9 +2098,9 @@ Operations use specified regions with explicitly supplied lengths.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e7b5a79f907259b0).
 
-- [`os\memory\lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L3601)
+- [`os\memory\lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L4580)
 
-  **Call shape [`lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L3601):**
+  **Call shape [`lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L4580):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
@@ -2112,9 +2112,9 @@ Operations use specified regions with explicitly supplied lengths.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_e3d3c92578b9a147).
 
-- [`os\memory\lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L3652)
+- [`os\memory\lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L4631)
 
-  **Call shape [`lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L3652):**
+  **Call shape [`lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L4631):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
@@ -2126,9 +2126,9 @@ Operations use specified regions with explicitly supplied lengths.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_195a6386dbe920a8).
 
-- [`os\memory\lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L3659)
+- [`os\memory\lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L4638)
 
-  **Call shape [`lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L3659):**
+  **Call shape [`lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L4638):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
@@ -2140,9 +2140,9 @@ Operations use specified regions with explicitly supplied lengths.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_a801a34c83a6bb99).
 
-- [`os\memory\lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L3673)
+- [`os\memory\lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L4652)
 
-  **Call shape [`lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L3673):**
+  **Call shape [`lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L4652):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
@@ -2173,11 +2173,11 @@ Operations use an explicitly supplied memory range and size.
 | `hay`, `hay_n`, `needle`, `needle_n` | Search for needle_n bytes from needle within hay of hay_n bytes; both ranges may contain NUL. |
 | `data`, `size` | Gb_virtual_memory constructs a descriptor for an existing data/size range. It does not itself allocate or map memory. |
 
-- [`os\memory\GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4345)
+- [`os\memory\GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5478)
 
   Get the current set of SDL memory functions.
 
-  **Call shape [`SDL_GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4345):**
+  **Call shape [`SDL_GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5478):**
 
   ```lm2
   os\memory\sdl\GetMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
@@ -2189,11 +2189,11 @@ Operations use an explicitly supplied memory range and size.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_26abf8a240362665).
 
-- [`os\memory\GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4354)
+- [`os\memory\GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5487)
 
   Get the original set of SDL memory functions.
 
-  **Call shape [`SDL_GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4354):**
+  **Call shape [`SDL_GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5487):**
 
   ```lm2
   os\memory\sdl\GetOriginalMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
@@ -2205,13 +2205,13 @@ Operations use an explicitly supplied memory range and size.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea6512ccfcdfcb2e).
 
-- [`os\memory\rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L3464)
+- [`os\memory\rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L4443)
 
   Retrieve the physical address of a relocatable allocation of memory
 
   **Result:** address The address, aligned with APR_ALIGN_DEFAULT.
 
-  **Call shape [`apr_rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L3464):**
+  **Call shape [`apr_rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L4443):**
 
   ```lm2
   os\memory\apr_util\rmm_addr_get(input_rmm input_entity)
@@ -2223,11 +2223,11 @@ Operations use an explicitly supplied memory range and size.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1c80865e12352976).
 
-- [`os\memory\rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L3549)
+- [`os\memory\rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L4528)
 
   Attach to a relocatable memory block already managed by the apr_rmm API.
 
-  **Call shape [`apr_rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L3549):**
+  **Call shape [`apr_rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L4528):**
 
   ```lm2
   os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
@@ -2239,11 +2239,11 @@ Operations use an explicitly supplied memory range and size.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e3e9a267d77b5f92).
 
-- [`os\memory\rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L3566)
+- [`os\memory\rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L4545)
 
   Detach from the managed block of memory.
 
-  **Call shape [`apr_rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L3566):**
+  **Call shape [`apr_rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L4545):**
 
   ```lm2
   os\memory\apr_util\rmm_detach(input_rmm)
@@ -2255,11 +2255,11 @@ Operations use an explicitly supplied memory range and size.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_648e56c36331dad3).
 
-- [`os\memory\rmm_init`](../../docs/core_catalog/bindings/os.lm2#L3532)
+- [`os\memory\rmm_init`](../../docs/core_catalog/bindings/os.lm2#L4511)
 
   Initialize a relocatable memory block to be managed by the apr_rmm API. Both @param membuf and @param memsize must be aligned (for instance using APR_ALIGN_DEFAULT).
 
-  **Call shape [`apr_rmm_init`](../../docs/core_catalog/bindings/os.lm2#L3532):**
+  **Call shape [`apr_rmm_init`](../../docs/core_catalog/bindings/os.lm2#L4511):**
 
   ```lm2
   os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize input_cont)
@@ -2271,9 +2271,9 @@ Operations use an explicitly supplied memory range and size.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b15de209146a276e).
 
-- [`os\memory\arena_check`](../../docs/core_catalog/bindings/os.lm2#L4157)
+- [`os\memory\arena_check`](../../docs/core_catalog/bindings/os.lm2#L5226)
 
-  **Call shape [`gb_arena_check`](../../docs/core_catalog/bindings/os.lm2#L4157):**
+  **Call shape [`gb_arena_check`](../../docs/core_catalog/bindings/os.lm2#L5226):**
 
   ```lm2
   os\memory\gb\arena_check(input_arena)
@@ -2285,9 +2285,9 @@ Operations use an explicitly supplied memory range and size.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e3651ac62f58b712).
 
-- [`os\memory\arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L4046)
+- [`os\memory\arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L5115)
 
-  **Call shape [`gb_arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L4046):**
+  **Call shape [`gb_arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L5115):**
 
   ```lm2
   os\memory\gb\arena_init_from_memory(input_arena input_start input_size)
@@ -2299,9 +2299,9 @@ Operations use an explicitly supplied memory range and size.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b72b7620e31681e0).
 
-- [`os\memory\arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L4059)
+- [`os\memory\arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L5128)
 
-  **Call shape [`gb_arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L4059):**
+  **Call shape [`gb_arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L5128):**
 
   ```lm2
   os\memory\gb\arena_init_sub(input_arena input_parent_arena input_size)
@@ -2313,9 +2313,9 @@ Operations use an explicitly supplied memory range and size.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e0f877d3ef0b5d67).
 
-- [`os\memory\memchr`](../../docs/core_catalog/bindings/os.lm2#L3866)
+- [`os\memory\memchr`](../../docs/core_catalog/bindings/os.lm2#L4806)
 
-  **Call shape [`gb_memchr`](../../docs/core_catalog/bindings/os.lm2#L3866):**
+  **Call shape [`gb_memchr`](../../docs/core_catalog/bindings/os.lm2#L4806):**
 
   ```lm2
   os\memory\gb\memchr(input_data input_byte_value input_size)
@@ -2327,9 +2327,9 @@ Operations use an explicitly supplied memory range and size.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_4a1aef0335fe53ea).
 
-- [`os\memory\memrchr`](../../docs/core_catalog/bindings/os.lm2#L3873)
+- [`os\memory\memrchr`](../../docs/core_catalog/bindings/os.lm2#L4813)
 
-  **Call shape [`gb_memrchr`](../../docs/core_catalog/bindings/os.lm2#L3873):**
+  **Call shape [`gb_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4813):**
 
   ```lm2
   os\memory\gb\memrchr(input_data input_byte_value input_size)
@@ -2341,11 +2341,11 @@ Operations use an explicitly supplied memory range and size.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_420b6e009dcbd52d).
 
-- [`os\memory\virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L3941)
+- [`os\memory\virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L5031)
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape [`gb_virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L3941):**
+  **Call shape [`gb_virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L5031):**
 
   ```lm2
   os\memory\gb\virtual_memory(input_data input_size)
@@ -2357,9 +2357,9 @@ Operations use an explicitly supplied memory range and size.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_513f092ec8b81038).
 
-- [`os\memory\lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L3615)
+- [`os\memory\lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L4594)
 
-  **Call shape [`lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L3615):**
+  **Call shape [`lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L4594):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
@@ -2371,9 +2371,9 @@ Operations use an explicitly supplied memory range and size.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_3b3ba37911e6f72b).
 
-- [`os\memory\lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L3638)
+- [`os\memory\lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L4617)
 
-  **Call shape [`lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L3638):**
+  **Call shape [`lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L4617):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_n)
@@ -2385,9 +2385,9 @@ Operations use an explicitly supplied memory range and size.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_7d3aad6999a6938d).
 
-- [`os\memory\lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L3622)
+- [`os\memory\lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4601)
 
-  **Call shape [`lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L3622):**
+  **Call shape [`lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4601):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
@@ -2407,11 +2407,11 @@ Completion operations close an exchange or release resources owned by an object.
 | --- | --- |
 | `rmm` | The APR RMM manager whose relocatable-region management structures are destroyed; the external buffer remains its owner’s responsibility. |
 
-- [`os\memory\rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L3560)
+- [`os\memory\rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4539)
 
   Destroy a managed memory block.
 
-  **Call shape [`apr_rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L3560):**
+  **Call shape [`apr_rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4539):**
 
   ```lm2
   os\memory\apr_util\rmm_destroy(input_rmm)
@@ -2437,11 +2437,11 @@ Size and alignment boundaries determine valid block placement.
 
 Tlsf_align_size and tlsf_size take no arguments and return TLSF’s base alignment and control-structure byte size.
 
-- [`os\memory\rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L3438)
+- [`os\memory\rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L4417)
 
   Compute the required overallocation of memory needed to fit n allocs
 
-  **Call shape [`apr_rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L3438):**
+  **Call shape [`apr_rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L4417):**
 
   ```lm2
   os\memory\apr_util\rmm_overhead_get(input_n)
@@ -2453,9 +2453,9 @@ Tlsf_align_size and tlsf_size take no arguments and return TLSF’s base alignme
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_eba4e2407d9643f6).
 
-- [`os\memory\arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L4027)
+- [`os\memory\arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L5096)
 
-  **Call shape [`gb_arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L4027):**
+  **Call shape [`gb_arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L5096):**
 
   ```lm2
   os\memory\gb\arena_alignment_of(input_arena input_alignment)
@@ -2467,9 +2467,9 @@ Tlsf_align_size and tlsf_size take no arguments and return TLSF’s base alignme
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7a5618cf5c23ab0d).
 
-- [`os\memory\arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L4033)
+- [`os\memory\arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L5102)
 
-  **Call shape [`gb_arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L4033):**
+  **Call shape [`gb_arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L5102):**
 
   ```lm2
   os\memory\gb\arena_size_remaining(input_arena input_alignment)
@@ -2481,9 +2481,9 @@ Tlsf_align_size and tlsf_size take no arguments and return TLSF’s base alignme
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7c620084fbf34473).
 
-- [`os\memory\resize`](../../docs/core_catalog/bindings/os.lm2#L3820)
+- [`os\memory\resize`](../../docs/core_catalog/bindings/os.lm2#L4924)
 
-  **Call shape [`gb_resize`](../../docs/core_catalog/bindings/os.lm2#L3820):**
+  **Call shape [`gb_resize`](../../docs/core_catalog/bindings/os.lm2#L4924):**
 
   ```lm2
   os\memory\gb\resize(input_a input_ptr input_old_size input_new_size)
@@ -2495,9 +2495,9 @@ Tlsf_align_size and tlsf_size take no arguments and return TLSF’s base alignme
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3883ebcaccc40bf7).
 
-- [`os\memory\resize_align`](../../docs/core_catalog/bindings/os.lm2#L3838)
+- [`os\memory\resize_align`](../../docs/core_catalog/bindings/os.lm2#L4942)
 
-  **Call shape [`gb_resize_align`](../../docs/core_catalog/bindings/os.lm2#L3838):**
+  **Call shape [`gb_resize_align`](../../docs/core_catalog/bindings/os.lm2#L4942):**
 
   ```lm2
   os\memory\gb\resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
@@ -2509,9 +2509,9 @@ Tlsf_align_size and tlsf_size take no arguments and return TLSF’s base alignme
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_388e80a633a374b2).
 
-- [`os\memory\virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L4202)
+- [`os\memory\virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L5271)
 
-  **Call shape [`gb_virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L4202):**
+  **Call shape [`gb_virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L5271):**
 
   ```lm2
   os\memory\gb\virtual_memory_page_size(input_alignment_out)
@@ -2523,7 +2523,7 @@ Tlsf_align_size and tlsf_size take no arguments and return TLSF’s base alignme
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_61547321e61465d4).
 
-- [`os\memory\tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L4578)
+- [`os\memory\tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L5689)
 
   **LMX example:**
 
@@ -2533,7 +2533,7 @@ Tlsf_align_size and tlsf_size take no arguments and return TLSF’s base alignme
 
   Source-grounded example from the component help. Expected result: 8. Execution: NOT_RUN.
 
-  **Call shape [`tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L4578):**
+  **Call shape [`tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L5689):**
 
   ```lm2
   os\memory\tlsf\tlsf_align_size()
@@ -2545,9 +2545,9 @@ Tlsf_align_size and tlsf_size take no arguments and return TLSF’s base alignme
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_3fc7eeb5bb58776d).
 
-- [`os\memory\tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L4557)
+- [`os\memory\tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L5680)
 
-  **Call shape [`tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L4557):**
+  **Call shape [`tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L5680):**
 
   ```lm2
   os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
@@ -2559,11 +2559,11 @@ Tlsf_align_size and tlsf_size take no arguments and return TLSF’s base alignme
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_95e289a10228409f).
 
-- [`os\memory\tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L4606)
+- [`os\memory\tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L5717)
 
   Overheads/limits of internal structures.
 
-  **Call shape [`tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L4606):**
+  **Call shape [`tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L5717):**
 
   ```lm2
   os\memory\tlsf\tlsf_size()
@@ -2600,7 +2600,7 @@ Conditions of this example:
 
 The check expects the native result: `4` / `8`.
 
-[LMX example](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2#L41) · [LMX test](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2#L53)
+[LMX example](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2#L54)
 
 Test execution status: `NOT_RUN`.
 
@@ -2613,11 +2613,11 @@ A pool gives memory a shared lifetime or allocates blocks from a supplied region
 | `mem` | External memory for the TLSF control structure: at least tlsf_size() bytes aligned to tlsf_align_size(). Tlsf_create initializes it in place; add allocation pools separately. |
 | `tlsf` | An initialized TLSF manager. Check returns 0 when consistent. The bundled destroy implementation does not free external memory; its owner must finish using the pools and release that storage. |
 
-- [`os\memory\tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L4455)
+- [`os\memory\tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L5779)
 
   Returns nonzero if any internal consistency check fails.
 
-  **Call shape [`tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L4455):**
+  **Call shape [`tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L5779):**
 
   ```lm2
   os\memory\tlsf\tlsf_check(input_tlsf)
@@ -2629,11 +2629,11 @@ A pool gives memory a shared lifetime or allocates blocks from a supplied region
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_6cd6e0531a558856).
 
-- [`os\memory\tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L4617)
+- [`os\memory\tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L5748)
 
   Create/destroy a memory pool.
 
-  **Call shape [`tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L4617):**
+  **Call shape [`tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L5748):**
 
   ```lm2
   os\memory\tlsf\tlsf_create(input_mem)
@@ -2645,9 +2645,9 @@ A pool gives memory a shared lifetime or allocates blocks from a supplied region
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_1ee0a5cb384c014b).
 
-- [`os\memory\tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L4463)
+- [`os\memory\tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L5796)
 
-  **Call shape [`tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L4463):**
+  **Call shape [`tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L5796):**
 
   ```lm2
   os\memory\tlsf\tlsf_destroy(input_tlsf)

@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/numeric_extra_cminpack.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\fit](../bindings/math.lm2#L1836).
+Адаптеры: [math\fit](../bindings/math.lm2#L2016).
 
 Версия: `1.3.15 / 49a7ea4e6edf`.
 Записей: **33**; кандидатов вызова: **25**; scalar prototypes: **1**.

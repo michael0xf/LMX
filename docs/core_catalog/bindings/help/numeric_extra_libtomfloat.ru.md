@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_abs ( mp_float * a , mp_float * b )
@@ -32,9 +34,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_abs`](../number.lm2#L16669):**
+**Форма вызова [`mpf_abs`](../number.lm2#L18102):**
 
 ```lm2
 number\real\libtomfloat\mpf_abs(input_a input_b)
@@ -52,8 +54,10 @@ number\real\libtomfloat\mpf_abs(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_acos ( mp_float * a , mp_float * b )
@@ -71,9 +75,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_acos`](../number.lm2#L16676):**
+**Форма вызова [`mpf_acos`](../number.lm2#L18109):**
 
 ```lm2
 number\real\libtomfloat\mpf_acos(input_a input_b)
@@ -91,9 +95,11 @@ number\real\libtomfloat\mpf_acos(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
-| `c` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+| `c` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_add ( mp_float * a , mp_float * b , mp_float * c )
@@ -111,9 +117,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_add`](../number.lm2#L16813):**
+**Форма вызова [`mpf_add`](../number.lm2#L18246):**
 
 ```lm2
 number\real\libtomfloat\mpf_add(input_a input_b input_c)
@@ -131,9 +137,11 @@ number\real\libtomfloat\mpf_add(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `c.long` | — |
-| `c` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `long` | — |
+| `c` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_add_d ( mp_float * a , long b , mp_float * c )
@@ -151,9 +159,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_add_d`](../number.lm2#L16514):**
+**Форма вызова [`mpf_add_d`](../number.lm2#L17942):**
 
 ```lm2
 number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
@@ -171,8 +179,10 @@ number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_asin ( mp_float * a , mp_float * b )
@@ -190,9 +200,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_asin`](../number.lm2#L16683):**
+**Форма вызова [`mpf_asin`](../number.lm2#L18116):**
 
 ```lm2
 number\real\libtomfloat\mpf_asin(input_a input_b)
@@ -210,8 +220,10 @@ number\real\libtomfloat\mpf_asin(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_atan ( mp_float * a , mp_float * b )
@@ -221,9 +233,9 @@ int mpf_atan ( mp_float * a , mp_float * b )
 
 y = y - (tan(y) - x)/(tan(y+0.1)-tan(x))
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_atan`](../number.lm2#L16690):**
+**Форма вызова [`mpf_atan`](../number.lm2#L18123):**
 
 ```lm2
 number\real\libtomfloat\mpf_atan(input_a input_b)
@@ -241,7 +253,7 @@ number\real\libtomfloat\mpf_atan(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
 
 ```c
 void mpf_clear ( mp_float * a )
@@ -257,9 +269,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpf_clear`](../number.lm2#L16657):**
+**Форма вызова [`mpf_clear`](../number.lm2#L18090):**
 
 ```lm2
 number\real\libtomfloat\mpf_clear(input_a)
@@ -277,7 +289,7 @@ number\real\libtomfloat\mpf_clear(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -286,7 +298,7 @@ number\real\libtomfloat\mpf_clear(input_a)
 void mpf_clear_multi ( mp_float * a , ... )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `mpf_clear_multi`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -302,8 +314,10 @@ void mpf_clear_multi ( mp_float * a , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_cmp ( mp_float * a , mp_float * b )
@@ -321,9 +335,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_cmp`](../number.lm2#L16697):**
+**Форма вызова [`mpf_cmp`](../number.lm2#L18130):**
 
 ```lm2
 number\real\libtomfloat\mpf_cmp(input_a input_b)
@@ -341,9 +355,11 @@ number\real\libtomfloat\mpf_cmp(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `c.long` | — |
+| `a` | `@mp_float` | — |
+| `b` | `long` | — |
 | `res` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_cmp_d ( mp_float * a , long b , int * res )
@@ -359,9 +375,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_cmp_d`](../number.lm2#L16553):**
+**Форма вызова [`mpf_cmp_d`](../number.lm2#L17927):**
 
 ```lm2
 number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
@@ -379,7 +395,9 @@ number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_0 ( mp_float * a )
@@ -389,9 +407,9 @@ int mpf_const_0 ( mp_float * a )
 
 ноль определяется как 0 * 2^1
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_0`](../number.lm2#L16564):**
+**Форма вызова [`mpf_const_0`](../number.lm2#L17997):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_0(input_a)
@@ -409,7 +427,9 @@ number\real\libtomfloat\mpf_const_0(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_1pi ( mp_float * a )
@@ -427,9 +447,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_1pi`](../number.lm2#L16570):**
+**Форма вызова [`mpf_const_1pi`](../number.lm2#L18003):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_1pi(input_a)
@@ -447,7 +467,9 @@ number\real\libtomfloat\mpf_const_1pi(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_1r2 ( mp_float * a )
@@ -465,9 +487,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_1r2`](../number.lm2#L16576):**
+**Форма вызова [`mpf_const_1r2`](../number.lm2#L18009):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_1r2(input_a)
@@ -485,7 +507,9 @@ number\real\libtomfloat\mpf_const_1r2(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_2pi ( mp_float * a )
@@ -503,9 +527,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_2pi`](../number.lm2#L16582):**
+**Форма вызова [`mpf_const_2pi`](../number.lm2#L18015):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_2pi(input_a)
@@ -523,7 +547,9 @@ number\real\libtomfloat\mpf_const_2pi(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_2rpi ( mp_float * a )
@@ -541,9 +567,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_2rpi`](../number.lm2#L16588):**
+**Форма вызова [`mpf_const_2rpi`](../number.lm2#L18021):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_2rpi(input_a)
@@ -561,8 +587,10 @@ number\real\libtomfloat\mpf_const_2rpi(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `d` | `c.long` | — |
+| `a` | `@mp_float` | — |
+| `d` | `long` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_d ( mp_float * a , long d )
@@ -580,9 +608,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_d`](../number.lm2#L16499):**
+**Форма вызова [`mpf_const_d`](../number.lm2#L17912):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_d(input_a input_d)
@@ -600,7 +628,9 @@ number\real\libtomfloat\mpf_const_d(input_a input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_e ( mp_float * a )
@@ -618,9 +648,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_e`](../number.lm2#L16594):**
+**Форма вызова [`mpf_const_e`](../number.lm2#L18027):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_e(input_a)
@@ -638,7 +668,9 @@ number\real\libtomfloat\mpf_const_e(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_l10e ( mp_float * a )
@@ -656,9 +688,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_l10e`](../number.lm2#L16600):**
+**Форма вызова [`mpf_const_l10e`](../number.lm2#L18033):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_l10e(input_a)
@@ -676,7 +708,9 @@ number\real\libtomfloat\mpf_const_l10e(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_l2e ( mp_float * a )
@@ -694,9 +728,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_l2e`](../number.lm2#L16606):**
+**Форма вызова [`mpf_const_l2e`](../number.lm2#L18039):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_l2e(input_a)
@@ -714,7 +748,9 @@ number\real\libtomfloat\mpf_const_l2e(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_le2 ( mp_float * a )
@@ -732,9 +768,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_le2`](../number.lm2#L16612):**
+**Форма вызова [`mpf_const_le2`](../number.lm2#L18045):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_le2(input_a)
@@ -752,8 +788,10 @@ number\real\libtomfloat\mpf_const_le2(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `c.long` | — |
+| `a` | `@mp_float` | — |
+| `b` | `long` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_ln_d ( mp_float * a , long b )
@@ -771,9 +809,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_ln_d`](../number.lm2#L16480):**
+**Форма вызова [`mpf_const_ln_d`](../number.lm2#L17893):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
@@ -791,7 +829,9 @@ number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_pi ( mp_float * a )
@@ -801,9 +841,9 @@ int mpf_const_pi ( mp_float * a )
 
 Пи = 4 Арктана(1)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_pi`](../number.lm2#L16618):**
+**Форма вызова [`mpf_const_pi`](../number.lm2#L18051):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_pi(input_a)
@@ -821,7 +861,9 @@ number\real\libtomfloat\mpf_const_pi(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_pi2 ( mp_float * a )
@@ -839,9 +881,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_pi2`](../number.lm2#L16624):**
+**Форма вызова [`mpf_const_pi2`](../number.lm2#L18057):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_pi2(input_a)
@@ -859,7 +901,9 @@ number\real\libtomfloat\mpf_const_pi2(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_pi4 ( mp_float * a )
@@ -877,9 +921,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_pi4`](../number.lm2#L16630):**
+**Форма вызова [`mpf_const_pi4`](../number.lm2#L18063):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_pi4(input_a)
@@ -897,7 +941,9 @@ number\real\libtomfloat\mpf_const_pi4(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_r2 ( mp_float * a )
@@ -915,9 +961,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_r2`](../number.lm2#L16636):**
+**Форма вызова [`mpf_const_r2`](../number.lm2#L18069):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_r2(input_a)
@@ -935,8 +981,10 @@ number\real\libtomfloat\mpf_const_r2(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `c.long` | — |
+| `a` | `@mp_float` | — |
+| `b` | `long` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_const_sqrt_d ( mp_float * a , long b )
@@ -954,9 +1002,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_const_sqrt_d`](../number.lm2#L16487):**
+**Форма вызова [`mpf_const_sqrt_d`](../number.lm2#L17900):**
 
 ```lm2
 number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
@@ -974,8 +1022,10 @@ number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@c.mp_float` | — |
-| `dest` | `@c.mp_float` | — |
+| `src` | `@mp_float` | — |
+| `dest` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_copy ( mp_float * src , mp_float * dest )
@@ -991,9 +1041,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_copy`](../number.lm2#L16857):**
+**Форма вызова [`mpf_copy`](../number.lm2#L18290):**
 
 ```lm2
 number\real\libtomfloat\mpf_copy(input_src input_dest)
@@ -1011,8 +1061,10 @@ number\real\libtomfloat\mpf_copy(input_src input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_cos ( mp_float * a , mp_float * b )
@@ -1022,9 +1074,9 @@ int mpf_cos ( mp_float * a , mp_float * b )
 
 используя cos x == \sum_{n=0}^{\infty} ((-1)^n/(2n)) * x^2n
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_cos`](../number.lm2#L16704):**
+**Форма вызова [`mpf_cos`](../number.lm2#L18137):**
 
 ```lm2
 number\real\libtomfloat\mpf_cos(input_a input_b)
@@ -1042,9 +1094,11 @@ number\real\libtomfloat\mpf_cos(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
-| `c` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+| `c` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_div ( mp_float * a , mp_float * b , mp_float * c )
@@ -1062,9 +1116,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_div`](../number.lm2#L16821):**
+**Форма вызова [`mpf_div`](../number.lm2#L18254):**
 
 ```lm2
 number\real\libtomfloat\mpf_div(input_a input_b input_c)
@@ -1082,8 +1136,10 @@ number\real\libtomfloat\mpf_div(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_div_2 ( mp_float * a , mp_float * b )
@@ -1101,9 +1157,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_div_2`](../number.lm2#L16711):**
+**Форма вызова [`mpf_div_2`](../number.lm2#L18144):**
 
 ```lm2
 number\real\libtomfloat\mpf_div_2(input_a input_b)
@@ -1121,9 +1177,11 @@ number\real\libtomfloat\mpf_div_2(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `c.long` | — |
-| `c` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `long` | — |
+| `c` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_div_d ( mp_float * a , long b , mp_float * c )
@@ -1141,9 +1199,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_div_d`](../number.lm2#L16522):**
+**Форма вызова [`mpf_div_d`](../number.lm2#L17950):**
 
 ```lm2
 number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
@@ -1161,8 +1219,8 @@ number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
 
 ```c
 void mpf_exch ( mp_float * a , mp_float * b )
@@ -1178,9 +1236,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpf_exch`](../number.lm2#L16799):**
+**Форма вызова [`mpf_exch`](../number.lm2#L18232):**
 
 ```lm2
 number\real\libtomfloat\mpf_exch(input_a input_b)
@@ -1198,8 +1256,10 @@ number\real\libtomfloat\mpf_exch(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_exp ( mp_float * a , mp_float * b )
@@ -1209,9 +1269,9 @@ int mpf_exp ( mp_float * a , mp_float * b )
 
 вычислите b = e^a, используя e^x == \sum_{n=0}^{\infty} {1 \over n!}x^n
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_exp`](../number.lm2#L16718):**
+**Форма вызова [`mpf_exp`](../number.lm2#L18151):**
 
 ```lm2
 number\real\libtomfloat\mpf_exp(input_a input_b)
@@ -1229,15 +1289,17 @@ number\real\libtomfloat\mpf_exp(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `str` | `c.lmx_numeric_extra_libtomfloat_readonly_char_93a00ca310` | — |
-| `radix` | `c.mp_digit` | — |
+| `a` | `@mp_float` | — |
+| `str` | `const_char_ptr` | — |
+| `radix` | `mp_digit` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_from_string ( mp_float * a , const char * str , mp_digit radix )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `mpf_from_string`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1253,8 +1315,10 @@ int mpf_from_string ( mp_float * a , const char * str , mp_digit radix )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `radix` | `c.long` | — |
+| `a` | `@mp_float` | — |
+| `radix` | `long` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_init ( mp_float * a , long radix )
@@ -1272,9 +1336,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_init`](../number.lm2#L16461):**
+**Форма вызова [`mpf_init`](../number.lm2#L17874):**
 
 ```lm2
 number\real\libtomfloat\mpf_init(input_a input_radix)
@@ -1292,8 +1356,10 @@ number\real\libtomfloat\mpf_init(input_a input_radix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_init_copy ( mp_float * a , mp_float * b )
@@ -1309,9 +1375,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_init_copy`](../number.lm2#L16725):**
+**Форма вызова [`mpf_init_copy`](../number.lm2#L18158):**
 
 ```lm2
 number\real\libtomfloat\mpf_init_copy(input_a input_b)
@@ -1329,17 +1395,19 @@ number\real\libtomfloat\mpf_init_copy(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `radix` | `c.long` | — |
-| `a` | `@c.mp_float` | — |
+| `radix` | `long` | — |
+| `a` | `@mp_float` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_init_multi ( long radix , mp_float * a , ... )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `mpf_init_multi`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1355,8 +1423,10 @@ int mpf_init_multi ( long radix , mp_float * a , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_inv ( mp_float * a , mp_float * b )
@@ -1366,9 +1436,9 @@ int mpf_inv ( mp_float * a , mp_float * b )
 
 вычислить 1/x по (1/sqrt(x))^2
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_inv`](../number.lm2#L16732):**
+**Форма вызова [`mpf_inv`](../number.lm2#L18165):**
 
 ```lm2
 number\real\libtomfloat\mpf_inv(input_a input_b)
@@ -1386,8 +1456,10 @@ number\real\libtomfloat\mpf_inv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_invsqrt ( mp_float * a , mp_float * b )
@@ -1397,9 +1469,9 @@ int mpf_invsqrt ( mp_float * a , mp_float * b )
 
 используя method Ньютонов, мы имеем 1/sqrt(x) = Y_{n+1} = y_n * ((3 - xy^2_n)/2)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_invsqrt`](../number.lm2#L16739):**
+**Форма вызова [`mpf_invsqrt`](../number.lm2#L18172):**
 
 ```lm2
 number\real\libtomfloat\mpf_invsqrt(input_a input_b)
@@ -1417,7 +1489,9 @@ number\real\libtomfloat\mpf_invsqrt(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_iterations ( mp_float * a )
@@ -1433,9 +1507,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_iterations`](../number.lm2#L16642):**
+**Форма вызова [`mpf_iterations`](../number.lm2#L18075):**
 
 ```lm2
 number\real\libtomfloat\mpf_iterations(input_a)
@@ -1453,8 +1527,10 @@ number\real\libtomfloat\mpf_iterations(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_ln ( mp_float * a , mp_float * b )
@@ -1466,9 +1542,9 @@ int mpf_ln ( mp_float * a , mp_float * b )
 
 Который быстро сходится, и мы можем повторно использовать e^y, поэтому вычисляем его только один раз за цикл.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_ln`](../number.lm2#L16746):**
+**Форма вызова [`mpf_ln`](../number.lm2#L18179):**
 
 ```lm2
 number\real\libtomfloat\mpf_ln(input_a input_b)
@@ -1486,9 +1562,11 @@ number\real\libtomfloat\mpf_ln(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
-| `c` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+| `c` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_mul ( mp_float * a , mp_float * b , mp_float * c )
@@ -1506,9 +1584,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_mul`](../number.lm2#L16829):**
+**Форма вызова [`mpf_mul`](../number.lm2#L18262):**
 
 ```lm2
 number\real\libtomfloat\mpf_mul(input_a input_b input_c)
@@ -1526,8 +1604,10 @@ number\real\libtomfloat\mpf_mul(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_mul_2 ( mp_float * a , mp_float * b )
@@ -1545,9 +1625,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_mul_2`](../number.lm2#L16753):**
+**Форма вызова [`mpf_mul_2`](../number.lm2#L18186):**
 
 ```lm2
 number\real\libtomfloat\mpf_mul_2(input_a input_b)
@@ -1565,9 +1645,11 @@ number\real\libtomfloat\mpf_mul_2(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `c.long` | — |
-| `c` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `long` | — |
+| `c` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_mul_d ( mp_float * a , long b , mp_float * c )
@@ -1585,9 +1667,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_mul_d`](../number.lm2#L16530):**
+**Форма вызова [`mpf_mul_d`](../number.lm2#L17958):**
 
 ```lm2
 number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
@@ -1605,8 +1687,10 @@ number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_neg ( mp_float * a , mp_float * b )
@@ -1624,9 +1708,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_neg`](../number.lm2#L16760):**
+**Форма вызова [`mpf_neg`](../number.lm2#L18193):**
 
 ```lm2
 number\real\libtomfloat\mpf_neg(input_a input_b)
@@ -1644,7 +1728,9 @@ number\real\libtomfloat\mpf_neg(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_normalize ( mp_float * a )
@@ -1662,9 +1748,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_normalize`](../number.lm2#L16648):**
+**Форма вызова [`mpf_normalize`](../number.lm2#L18081):**
 
 ```lm2
 number\real\libtomfloat\mpf_normalize(input_a)
@@ -1682,8 +1768,10 @@ number\real\libtomfloat\mpf_normalize(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `radix` | `c.long` | — |
+| `a` | `@mp_float` | — |
+| `radix` | `long` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_normalize_to ( mp_float * a , long radix )
@@ -1699,9 +1787,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_normalize_to`](../number.lm2#L16468):**
+**Форма вызова [`mpf_normalize_to`](../number.lm2#L17881):**
 
 ```lm2
 number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
@@ -1719,9 +1807,11 @@ number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
-| `c` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+| `c` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_pow ( mp_float * a , mp_float * b , mp_float * c )
@@ -1731,9 +1821,9 @@ int mpf_pow ( mp_float * a , mp_float * b , mp_float * c )
 
 у нас есть e^x, так почему бы не написать a^b как e^(lna * b);-) w00t w00t
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_pow`](../number.lm2#L16837):**
+**Форма вызова [`mpf_pow`](../number.lm2#L18270):**
 
 ```lm2
 number\real\libtomfloat\mpf_pow(input_a input_b input_c)
@@ -1751,8 +1841,10 @@ number\real\libtomfloat\mpf_pow(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_sin ( mp_float * a , mp_float * b )
@@ -1762,9 +1854,9 @@ int mpf_sin ( mp_float * a , mp_float * b )
 
 используя sin x == \sum_{n=0}^{\infty} ((-1)^n/(2n+1)) * x^(2n+1)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_sin`](../number.lm2#L16767):**
+**Форма вызова [`mpf_sin`](../number.lm2#L18200):**
 
 ```lm2
 number\real\libtomfloat\mpf_sin(input_a input_b)
@@ -1782,8 +1874,10 @@ number\real\libtomfloat\mpf_sin(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_sqr ( mp_float * a , mp_float * b )
@@ -1801,9 +1895,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_sqr`](../number.lm2#L16774):**
+**Форма вызова [`mpf_sqr`](../number.lm2#L18207):**
 
 ```lm2
 number\real\libtomfloat\mpf_sqr(input_a input_b)
@@ -1821,8 +1915,10 @@ number\real\libtomfloat\mpf_sqr(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_sqrt ( mp_float * a , mp_float * b )
@@ -1832,9 +1928,9 @@ int mpf_sqrt ( mp_float * a , mp_float * b )
 
 вычислить, используя sqrt(x) = y_{n+1} = 0.5 * (y_{n} + x/y_{n})
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_sqrt`](../number.lm2#L16781):**
+**Форма вызова [`mpf_sqrt`](../number.lm2#L18214):**
 
 ```lm2
 number\real\libtomfloat\mpf_sqrt(input_a input_b)
@@ -1852,9 +1948,11 @@ number\real\libtomfloat\mpf_sqrt(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
-| `c` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+| `c` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_sub ( mp_float * a , mp_float * b , mp_float * c )
@@ -1872,9 +1970,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_sub`](../number.lm2#L16845):**
+**Форма вызова [`mpf_sub`](../number.lm2#L18278):**
 
 ```lm2
 number\real\libtomfloat\mpf_sub(input_a input_b input_c)
@@ -1892,9 +1990,11 @@ number\real\libtomfloat\mpf_sub(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `c.long` | — |
-| `c` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `long` | — |
+| `c` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_sub_d ( mp_float * a , long b , mp_float * c )
@@ -1912,9 +2012,9 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_sub_d`](../number.lm2#L16538):**
+**Форма вызова [`mpf_sub_d`](../number.lm2#L17966):**
 
 ```lm2
 number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
@@ -1932,8 +2032,10 @@ number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `b` | `@c.mp_float` | — |
+| `a` | `@mp_float` | — |
+| `b` | `@mp_float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpf_tan ( mp_float * a , mp_float * b )
@@ -1943,9 +2045,9 @@ int mpf_tan ( mp_float * a , mp_float * b )
 
 tan = sin/cos, возможно, исправим это позже
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpf_tan`](../number.lm2#L16788):**
+**Форма вызова [`mpf_tan`](../number.lm2#L18221):**
 
 ```lm2
 number\real\libtomfloat\mpf_tan(input_a input_b)
@@ -1963,8 +2065,10 @@ number\real\libtomfloat\mpf_tan(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_float` | — |
-| `radix` | `c.mp_digit` | — |
+| `a` | `@mp_float` | — |
+| `radix` | `mp_digit` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * mpf_to_string ( mp_float * a , mp_digit radix )
@@ -1972,7 +2076,7 @@ char * mpf_to_string ( mp_float * a , mp_digit radix )
 
 ASCII <=> mp_float конверсии
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
 **Форма вызова `mpf_to_string`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 

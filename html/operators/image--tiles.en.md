@@ -10,8 +10,8 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67935) | Image loading and processing, fonts, geometry and utility containers. |
-| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1977) | PNG processing and DEFLATE decompression. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L77065) | Image loading and processing, fonts, geometry and utility containers. |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2337) | PNG processing and DEFLATE decompression. |
 
 <a id="purpose-tiles"></a>
 ## Tiles, voxels and connectivity
@@ -29,11 +29,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 | `pngs`, `png_count` | Source-image array and image count. |
 | `imgs_out` | Output placement descriptions; provide one entry per input image. |
 
-- [`image\cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2117)
+- [`image\cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2526)
 
   Constructs an atlas image in-memory. The atlas pixels are stored in the returned image. free the pixels when done with them. The user must provide an array of cp_atlas_image_t for the `imgs` param. `imgs` holds information about uv coordinates for an associated image in the `pngs` array. Output image has NULL pixels buffer in the event of errors.
 
-  **Call shape [`cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2117):**
+  **Call shape [`cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2526):**
 
   ```lm2
   image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
@@ -56,11 +56,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 | `x`, `y`, `x1`, `y1`, `x2`, `y2` | Coordinates of one cell or the two cells being tested. |
 | `solid` | Whether an updated cell is solid. |
 
-- [`image\stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L69344)
+- [`image\stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L78362)
 
   get a unique id for the connected component this is in; it's not necessarily small, you'll need a hash table or something to remap it (or just use
 
-  **Call shape [`stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L69344):**
+  **Call shape [`stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L78362):**
 
   ```lm2
   image\stb\stbcc_get_unique_id(input_g input_x input_y)
@@ -72,11 +72,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9c40e5826bd2e1d6).
 
-- [`image\stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L70268)
+- [`image\stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L79518)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Call shape [`stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L70268):**
+  **Call shape [`stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L79518):**
 
   ```lm2
   image\stb\stbcc_grid_sizeof()
@@ -88,11 +88,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f4f68748e9e2c5b4).
 
-- [`image\stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L69314)
+- [`image\stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L78413)
 
   initialize the grid, value of map[] is 0 = traversable, non-0 is solid
 
-  **Call shape [`stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L69314):**
+  **Call shape [`stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L78413):**
 
   ```lm2
   image\stb\stbcc_init_grid(input_g input_map input_w input_h)
@@ -104,11 +104,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_467a2d02c0bdd49f).
 
-- [`image\stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L69379)
+- [`image\stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L78397)
 
   query if two grid squares are reachable from each other
 
-  **Call shape [`stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L69379):**
+  **Call shape [`stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L78397):**
 
   ```lm2
   image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
@@ -120,11 +120,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_10bfab31d13a94a6).
 
-- [`image\stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L70365)
+- [`image\stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L79639)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Call shape [`stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L70365):**
+  **Call shape [`stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L79639):**
 
   ```lm2
   image\stb\stbcc_update_batch_begin(input_g)
@@ -136,9 +136,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_487151b028e10e0b).
 
-- [`image\stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L70370)
+- [`image\stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L79644)
 
-  **Call shape [`stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L70370):**
+  **Call shape [`stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L79644):**
 
   ```lm2
   image\stb\stbcc_update_batch_end(input_g)
@@ -150,11 +150,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_bec6d8d551a229a3).
 
-- [`image\stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L69360)
+- [`image\stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L78378)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Call shape [`stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L69360):**
+  **Call shape [`stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L78378):**
 
   ```lm2
   image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
@@ -166,11 +166,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_becf28a738447ad2).
 
-- [`image\stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L69329)
+- [`image\stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L78347)
 
   query the grid data structure for whether a given square is open or not
 
-  **Call shape [`stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L69329):**
+  **Call shape [`stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L78347):**
 
   ```lm2
   image\stb\stbcc_query_grid_open(input_g input_x input_y)
@@ -193,11 +193,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 | `data`, `pixels`, `w`, `h`, `stride_in_bytes` | Pixel data, image dimensions and byte row stride. |
 | `weighting` | Weights used to select tile variants. |
 
-- [`image\stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L69433)
+- [`image\stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L78490)
 
   build a tileset from an image that conforms to a template created by this library. (you allocate storage for stbhw_tileset and function fills it out; memory for individual tiles are malloc()ed). returns non-zero on success, 0 on error
 
-  **Call shape [`stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L69433):**
+  **Call shape [`stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L78490):**
 
   ```lm2
   image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
@@ -209,11 +209,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1a428404bb9918e3).
 
-- [`image\stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L70380)
+- [`image\stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L79654)
 
   free a tileset built by stbhw_build_tileset_from_image
 
-  **Call shape [`stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L70380):**
+  **Call shape [`stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L79654):**
 
   ```lm2
   image\stb\stbhw_free_tileset(input_ts)
@@ -225,11 +225,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_88cde5c564e536f0).
 
-- [`image\stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L69456)
+- [`image\stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L78469)
 
   generate a map that is w * h pixels (3-bytes each) returns non-zero on success, 0 on error not thread-safe (uses a global data structure to avoid memory management) weighting should be NULL, as non-NULL weighting is currently untested
 
-  **Call shape [`stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L69456):**
+  **Call shape [`stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L78469):**
 
   ```lm2
   image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
@@ -241,11 +241,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8db19f06df79f425).
 
-- [`image\stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L70254)
+- [`image\stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L79481)
 
   returns description of last error produced by any function (not thread-safe)
 
-  **Call shape [`stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L70254):**
+  **Call shape [`stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L79481):**
 
   ```lm2
   image\stb\stbhw_get_last_error()
@@ -257,11 +257,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cacd7946fdd106cd).
 
-- [`image\stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L69412)
+- [`image\stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L78427)
 
   computes the size needed for the template image
 
-  **Call shape [`stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L69412):**
+  **Call shape [`stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L78427):**
 
   ```lm2
   image\stb\stbhw_get_template_size(input_c input_w input_h)
@@ -273,11 +273,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0853a51ca9ccf512).
 
-- [`image\stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L69398)
+- [`image\stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L78446)
 
   generates a template image, assuming data is 3*w*h bytes long, RGB format
 
-  **Call shape [`stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L69398):**
+  **Call shape [`stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L78446):**
 
   ```lm2
   image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
@@ -303,11 +303,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 | `x_stride_in_elements`, `y_stride_in_elements` | Input-grid strides along the axes in elements. |
 | `transform` | Output mesh transform and required-uniform description. |
 
-- [`image\stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L70409)
+- [`image\stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L79683)
 
   Call this to set the buffer into which stbvox will write the mesh it creates. It can build more than one mesh in parallel (distinguished by the 'mesh' parameter), and each mesh can be made up of more than one buffer (distinguished by the 'slot' parameter).
 
-  **Call shape [`stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L70409):**
+  **Call shape [`stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L79683):**
 
   ```lm2
   image\stb\stbvox_get_buffer_count(input_mm)
@@ -319,11 +319,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c23a3aa620f90f15).
 
-- [`image\stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L70037)
+- [`image\stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L79310)
 
   Returns the number of buffers needed per mesh as described above.
 
-  **Call shape [`stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L70037):**
+  **Call shape [`stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L79310):**
 
   ```lm2
   image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
@@ -335,11 +335,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cad5b81aac518059).
 
-- [`image\stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L70231)
+- [`image\stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L79495)
 
   Returns the (currently GLSL-only) vertex shader.
 
-  **Call shape [`stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L70231):**
+  **Call shape [`stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L79495):**
 
   ```lm2
   image\stb\stbvox_get_fragment_shader()
@@ -351,11 +351,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9323da8a4d91dc5f).
 
-- [`image\stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L70428)
+- [`image\stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L79721)
 
   Selects which mesh the mesher will output to (see previous function) if the input doesn't specify a per-voxel selector. (I doubt this is useful, but it's here just in case.)
 
-  **Call shape [`stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L70428):**
+  **Call shape [`stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L79721):**
 
   ```lm2
   image\stb\stbvox_get_input_description(input_mm)
@@ -367,11 +367,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_47a5add2bf4f4318).
 
-- [`image\stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L70011)
+- [`image\stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L79284)
 
   Call this function to create mesh data for the currently configured set of input data. This appends to the currently configured mesh output buffer. Returns 1 on success. If there is not enough room in the buffer, it outputs as much as it can, and returns 0; you need to switch output buffers (either by calling stbvox_set_buffer to set new buffers, or by copying the data out and calling stbvox_reset_buffers), and then call this function again without changing any of the input parameters.
 
-  **Call shape [`stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L70011):**
+  **Call shape [`stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L79284):**
 
   ```lm2
   image\stb\stbvox_get_quad_count(input_mm input_mesh)
@@ -383,11 +383,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_894c56fd76f583d9).
 
-- [`image\stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L69995)
+- [`image\stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L79268)
 
   Returns the bounds for the mesh in global coordinates. Use this for e.g. frustum culling the mesh. @BUG: this just uses the values from stbvox_set_input_range(), so if you build by appending multiple values, this will be wrong, and you need to set stbvox_set_input_range() to the full size. Someday this will switch to tracking the actual bounds of the *mesh*, though.
 
-  **Call shape [`stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L69995):**
+  **Call shape [`stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L79268):**
 
   ```lm2
   image\stb\stbvox_get_transform(input_mm input_transform)
@@ -399,9 +399,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_33173954bd4faaad).
 
-- [`image\stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L70129)
+- [`image\stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L79402)
 
-  **Call shape [`stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L70129):**
+  **Call shape [`stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L79402):**
 
   ```lm2
   image\stb\stbvox_get_uniform_info(input_info input_uniform)
@@ -413,11 +413,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4e6ed1e86da81520).
 
-- [`image\stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L70245)
+- [`image\stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L79509)
 
   Call this function if you're done with the current output buffer but want to reuse it (e.g. you're done appending with stbvox_make_mesh and you've copied the data out to your graphics API so can reuse the buffer).
 
-  **Call shape [`stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L70245):**
+  **Call shape [`stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L79509):**
 
   ```lm2
   image\stb\stbvox_get_vertex_shader()
@@ -429,11 +429,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f74867018c1588ee).
 
-- [`image\stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L70438)
+- [`image\stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L79701)
 
   ///////////////////////////////////////////////////////////////////////////
 
-  **Call shape [`stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L70438):**
+  **Call shape [`stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L79701):**
 
   ```lm2
   image\stb\stbvox_init_mesh_maker(input_mm)
@@ -445,11 +445,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_96928e739589ca31).
 
-- [`image\stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L70417)
+- [`image\stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L79691)
 
   This sets the range of values in the 3D array for the voxels that the mesh generator will convert. The lower values are inclusive, the higher values are exclusive, so (0,0,0) to (16,16,16) generates mesh data associated with voxels up to (15,15,15) but no higher.
 
-  **Call shape [`stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L70417):**
+  **Call shape [`stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L79691):**
 
   ```lm2
   image\stb\stbvox_make_mesh(input_mm)
@@ -461,11 +461,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_48c07bffc0480c33).
 
-- [`image\stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L70447)
+- [`image\stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L79710)
 
   Returns the 'transform' data for the shader uniforms. It is your job to set this to the shader before drawing the mesh. It is the only uniform that needs to change per-mesh. Note that it is not a 3x3 matrix, but rather a scale to decode fixed point numbers as floats, a translate from relative to global space, and a special translation for texture coordinate generation that avoids floating-point precision issues. @TODO: currently we add the global translation to the vertex, than multiply by modelview, but this means if camera location and vertex are far from the origin, we lose precision. Need to make a special modelview with the translation (or some of it) factored out to avoid this.
 
-  **Call shape [`stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L70447):**
+  **Call shape [`stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L79710):**
 
   ```lm2
   image\stb\stbvox_reset_buffers(input_mm)
@@ -477,11 +477,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_352cb68408eab05c).
 
-- [`image\stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L70117)
+- [`image\stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L79390)
 
   Call this function to initialize a mesh-maker context structure used to build meshes. You should have one context per thread that's building meshes.
 
-  **Call shape [`stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L70117):**
+  **Call shape [`stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L79390):**
 
   ```lm2
   image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
@@ -493,11 +493,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1ff5891f545ded51).
 
-- [`image\stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L70025)
+- [`image\stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L79298)
 
   Returns how much of a given buffer will get used per quad. This allows you to choose correct relative sizes for each buffer, although the values are fixed based on the configuration you've selected at compile time, and the details are described in stbvox_set_buffer.
 
-  **Call shape [`stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L70025):**
+  **Call shape [`stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L79298):**
 
   ```lm2
   image\stb\stbvox_set_default_mesh(input_mm input_mesh)
@@ -509,11 +509,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e807f3f0c7e7629b).
 
-- [`image\stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L70097)
+- [`image\stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L79370)
 
   This sets the stride between successive elements of the 3D arrays in the stbvox_input_description. Z values are always stored consecutively. (The preferred coordinate system for stbvox is X right, Y forwards, Z up.)
 
-  **Call shape [`stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L70097):**
+  **Call shape [`stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L79370):**
 
   ```lm2
   image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
@@ -525,11 +525,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8bb6498540afc200).
 
-- [`image\stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L70054)
+- [`image\stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L79327)
 
   This function call returns a pointer to the stbvox_input_description part of stbvox_mesh_maker (which you should otherwise treat as opaque). You zero this structure, then fill out the relevant pointers to the data describing your voxel object/world.
 
-  **Call shape [`stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L70054):**
+  **Call shape [`stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L79327):**
 
   ```lm2
   image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
@@ -541,11 +541,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_5f1ff31e3abe52cd).
 
-- [`image\stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L70073)
+- [`image\stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L79346)
 
   Returns the number of quads in the mesh currently generated by mm. This is the sum of all consecutive stbvox_make_mesh runs appending to the same buffer. 'mesh' distinguishes between the multiple user meshes available via 'selector' or stbvox_set_default_mesh.
 
-  **Call shape [`stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L70073):**
+  **Call shape [`stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L79346):**
 
   ```lm2
   image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
@@ -570,9 +570,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 | `x0`, `y0`, `x1`, `y1`, `xoffset`, `yoffset`, `xscale`, `yscale`, `spacing_x`, `spacing_y`, `palette_spacing_x`, `palette_spacing_y` | Display region, offsets, scale and tile spacing in the map and palette. |
 | `time_in_seconds_since_last_frame` | Elapsed seconds since the previous frame. |
 
-- [`image\stbte_action`](../../docs/core_catalog/bindings/image.lm2#L69686)
+- [`image\stbte_action`](../../docs/core_catalog/bindings/image.lm2#L78979)
 
-  **Call shape [`stbte_action`](../../docs/core_catalog/bindings/image.lm2#L69686):**
+  **Call shape [`stbte_action`](../../docs/core_catalog/bindings/image.lm2#L78979):**
 
   ```lm2
   image\stb\stbte_action(input_tm input_act)
@@ -584,11 +584,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_715d3351c35f2904).
 
-- [`image\stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L70390)
+- [`image\stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L79664)
 
   set the dimensions of the level, overrides previous stbte_create_map() values or anything the user has changed
 
-  **Call shape [`stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L70390):**
+  **Call shape [`stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L79664):**
 
   ```lm2
   image\stb\stbte_clear_map(input_tm)
@@ -600,11 +600,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_dabac9fe3dccbdce).
 
-- [`image\stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L68070)
+- [`image\stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L77320)
 
   /////
 
-  **Call shape [`stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L68070):**
+  **Call shape [`stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L77320):**
 
   ```lm2
   image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
@@ -616,11 +616,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_511292a4e83e5d18).
 
-- [`image\stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L69725)
+- [`image\stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L79238)
 
   create an editable tilemap map_x : dimensions of map horizontally (user can change this in editor), <= STBTE_MAX_TILEMAP_X map_y : dimensions of map vertically (user can change this in editor) <= STBTE_MAX_TILEMAP_Y map_layers : number of layers to use (fixed), <= STBTE_MAX_LAYERS spacing_x : initial horizontal distance between left edges of map tiles in stb_tilemap_editor pixels spacing_y : initial vertical distance between top edges of map tiles in stb_tilemap_editor pixels max_tiles : maximum number of tiles that can defined
 
-  **Call shape [`stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L69725):**
+  **Call shape [`stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L79238):**
 
   ```lm2
   image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
@@ -632,11 +632,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4fb3a4259d2c5406).
 
-- [`image\stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L70396)
+- [`image\stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L79670)
 
   call this once to set the size; if you resize, call it again
 
-  **Call shape [`stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L70396):**
+  **Call shape [`stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L79670):**
 
   ```lm2
   image\stb\stbte_draw(input_tm)
@@ -648,11 +648,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_806236b1268dae8d).
 
-- [`image\stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L69965)
+- [`image\stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L79207)
 
   /////////////
 
-  **Call shape [`stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L69965):**
+  **Call shape [`stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L79207):**
 
   ```lm2
   image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
@@ -664,11 +664,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a7605ed409c7cf0d).
 
-- [`image\stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L69951)
+- [`image\stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L79193)
 
   get the property array associated with the tile at x,y. this is an array of floats that is STBTE_MAX_PROPERTIES in length; you have to interpret the slots according to the semantics you've chosen
 
-  **Call shape [`stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L69951):**
+  **Call shape [`stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L79193):**
 
   ```lm2
   image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
@@ -680,11 +680,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_af3317934b98a7f6).
 
-- [`image\stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L69807)
+- [`image\stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L79035)
 
   returns an array of shorts that is 'map_layers' in length. each short is either one of the tile_id values from define_tile, or STBTE_EMPTY.
 
-  **Call shape [`stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L69807):**
+  **Call shape [`stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L79035):**
 
   ```lm2
   image\stb\stbte_get_properties(input_tm input_x input_y)
@@ -696,11 +696,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4a0d48d8520c0ff9).
 
-- [`image\stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L69792)
+- [`image\stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L79049)
 
   get the dimensions of the level, since the user can change them
 
-  **Call shape [`stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L69792):**
+  **Call shape [`stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L79049):**
 
   ```lm2
   image\stb\stbte_get_tile(input_tm input_x input_y)
@@ -712,9 +712,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_2c4cadb7c10b5f9c).
 
-- [`image\stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L69932)
+- [`image\stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L79155)
 
-  **Call shape [`stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L69932):**
+  **Call shape [`stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L79155):**
 
   ```lm2
   image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
@@ -726,11 +726,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_5fc3b37f804d5b6f).
 
-- [`image\stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L69911)
+- [`image\stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L79134)
 
   otherwise, hook these up explicitly:
 
-  **Call shape [`stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L69911):**
+  **Call shape [`stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L79134):**
 
   ```lm2
   image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
@@ -742,11 +742,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4d8c6aeb7b46cccf).
 
-- [`image\stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L69706)
+- [`image\stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L78968)
 
   /////////
 
-  **Call shape [`stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L69706):**
+  **Call shape [`stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L78968):**
 
   ```lm2
   image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
@@ -758,9 +758,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f6f9ee0790aaa186).
 
-- [`image\stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L69822)
+- [`image\stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L79064)
 
-  **Call shape [`stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L69822):**
+  **Call shape [`stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L79064):**
 
   ```lm2
   image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
@@ -772,11 +772,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6d06964fb6fff5d4).
 
-- [`image\stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L69737)
+- [`image\stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L79219)
 
   set a link going from x,y to destx,desty. to force no link, use destx=desty=-1
 
-  **Call shape [`stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L69737):**
+  **Call shape [`stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L79219):**
 
   ```lm2
   image\stb\stbte_set_background_tile(input_tm input_id)
@@ -788,11 +788,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9588c99fd0c14ae8).
 
-- [`image\stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L69778)
+- [`image\stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L79020)
 
   returns an array of map_layers shorts. each short is either one of the tile_id values from define_tile, or STBTE_EMPTY
 
-  **Call shape [`stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L69778):**
+  **Call shape [`stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L79020):**
 
   ```lm2
   image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
@@ -804,11 +804,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ec07c5eec417aa7c).
 
-- [`image\stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L68138)
+- [`image\stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L77388)
 
   call this repeatedly for each tile to install the tile definitions into the editable tilemap tm : tilemap created by stbte_create_map id : unique identifier for each tile, 0 <= id < 32768 layermask : bitmask of which layers tile is allowed on: 1 = layer 0, 255 = layers 0..7 (note that onscreen, the editor numbers the layers from 1 not 0) layer 0 is the furthest back, layer 1 is just in front of layer 0, etc category : which category this tile is grouped in
 
-  **Call shape [`stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L68138):**
+  **Call shape [`stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L77388):**
 
   ```lm2
   image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
@@ -820,11 +820,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4df59943f9f126f7).
 
-- [`image\stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L69763)
+- [`image\stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L79005)
 
   call this to set the spacing of map tiles and the spacing of palette tiles. if you rescale your display, call it again (e.g. you can implement map zooming yourself)
 
-  **Call shape [`stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L69763):**
+  **Call shape [`stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L79005):**
 
   ```lm2
   image\stb\stbte_set_layername(input_tm input_layer input_layername)
@@ -836,11 +836,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_d7c89bc5cab91b33).
 
-- [`image\stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L69894)
+- [`image\stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L79117)
 
   set the value of the n'th slot of the tile at x,y
 
-  **Call shape [`stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L69894):**
+  **Call shape [`stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L79117):**
 
   ```lm2
   image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
@@ -852,11 +852,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1191b307ec9adde5).
 
-- [`image\stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L69859)
+- [`image\stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L79082)
 
   tile is your tile_id from define_tile, or STBTE_EMPTY
 
-  **Call shape [`stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L69859):**
+  **Call shape [`stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L79082):**
 
   ```lm2
   image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
@@ -868,11 +868,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e09398c2769cea36).
 
-- [`image\stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L68050)
+- [`image\stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L77300)
 
   selects the tile to fill the bottom layer with and used to clear bottom tiles to; should be same ID as
 
-  **Call shape [`stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L68050):**
+  **Call shape [`stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L77300):**
 
   ```lm2
   image\stb\stbte_set_sidewidths(input_left input_right)
@@ -884,11 +884,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_eeac7db476c9d225).
 
-- [`image\stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L69877)
+- [`image\stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L79100)
 
   call this once to set the left & right side widths. don't call it again since the user can change it
 
-  **Call shape [`stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L69877):**
+  **Call shape [`stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L79100):**
 
   ```lm2
   image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
@@ -900,11 +900,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_05f69fb1070ac321).
 
-- [`image\stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L69841)
+- [`image\stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L79174)
 
   clears the map, including the region outside the defined region, so if the user expands the map, they won't see garbage there
 
-  **Call shape [`stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L69841):**
+  **Call shape [`stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L79174):**
 
   ```lm2
   image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
@@ -916,9 +916,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8b7857ec52df51c1).
 
-- [`image\stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L69748)
+- [`image\stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L78990)
 
-  **Call shape [`stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L69748):**
+  **Call shape [`stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L78990):**
 
   ```lm2
   image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)

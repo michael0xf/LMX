@@ -4,6 +4,7 @@ C99Help_bundles_extra_cute_net:
     []char: component "bundles_extra:cute_net"
     []char: revision "2026-12-06"
     []char: adapterFile "net.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/bundles_extra_cute_net.lmx"
     []char: methodGuide "help/bundles_extra_cute_net.md#method-capi_250538f5fde876c0"
     Brief:
@@ -43,8 +44,8 @@ C99Help_bundles_extra_cute_net:
     ---
     Examples:
         usage:
-            c.cn_endpoint_t: a
-            c.cn_endpoint_t: b
+            net\cute_net\cn_endpoint_t: a
+            net\cute_net\cn_endpoint_t: b
             return: int
             run:
                 return: net\cn_endpoint_equals(a b)
@@ -57,12 +58,12 @@ C99Help_bundles_extra_cute_net:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compare two identical IPv4 loopback endpoints without opening a socket."
         behavior:
-            c.cn_endpoint_t: a
-            c.cn_endpoint_t: b
+            net\cute_net\cn_endpoint_t: a
+            net\cute_net\cn_endpoint_t: b
             return: int
             check:
-                c.cn_endpoint_t: input00_00 a
-                c.cn_endpoint_t: input00_01 b
+                net\cute_net\cn_endpoint_t: input00_00 a
+                net\cute_net\cn_endpoint_t: input00_01 b
                 int: actual00 C99Help_bundles_extra_cute_net\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0

@@ -4,6 +4,7 @@ C99Help_geospatial_h3:
     []char: component "geospatial:h3"
     []char: revision "2026-12-06"
     []char: adapterFile "geo.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/geospatial_h3.lmx"
     []char: methodGuide "help/geospatial_h3.md#method-capi_3932e2695b69a859"
     Brief:

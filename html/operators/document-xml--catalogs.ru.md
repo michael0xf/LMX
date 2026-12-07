@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96317) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L107393) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 <a id="purpose-catalogs"></a>
 ## Каталоги и внешние ресурсы
@@ -24,13 +24,13 @@ XML Catalog сопоставляет публичные или системны�
 | `ctxt` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `catal`, `pubID`, `sysID`, `catalogs`, `filename`, `URI`, `type`, `orig` | Каталог и запись сопоставления: исходный идентификатор и заменяющий URI. Prefer/allow управляют выбором и разрешёнными источниками каталогов. |
 
-- [`document\xml\xmlACatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L100786)
+- [`document\xml\xmlACatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L111310)
 
   Добавьте запись в каталог, она может перезаписать существующие, но разные записи.
 
   **Результат:** 0 в случае успеха, -1 в противном случае.
 
-  **Форма вызова [`xmlACatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L100786):**
+  **Форма вызова [`xmlACatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L111310):**
 
   ```lm2
   document\xml\libxml2\xmlACatalogAdd(input_catal input_type input_orig input_replace)
@@ -42,11 +42,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_89339c5fffdbdea8).
 
-- [`document\xml\xmlACatalogDump`](../../docs/core_catalog/bindings/document.lm2#L100799)
+- [`document\xml\xmlACatalogDump`](../../docs/core_catalog/bindings/document.lm2#L111223)
 
   Дамп данного каталога в данный файл.
 
-  **Форма вызова [`xmlACatalogDump`](../../docs/core_catalog/bindings/document.lm2#L100799):**
+  **Форма вызова [`xmlACatalogDump`](../../docs/core_catalog/bindings/document.lm2#L111223):**
 
   ```lm2
   document\xml\libxml2\xmlACatalogDump(input_catal input_out)
@@ -58,13 +58,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a291925821a19bd7).
 
-- [`document\xml\xmlACatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L100752)
+- [`document\xml\xmlACatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L111276)
 
   Удалить запись из каталога
 
   **Результат:** количество удаленных записей в случае успеха, в противном случае -1
 
-  **Форма вызова [`xmlACatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L100752):**
+  **Форма вызова [`xmlACatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L111276):**
 
   ```lm2
   document\xml\libxml2\xmlACatalogRemove(input_catal input_value)
@@ -76,13 +76,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d2186d97afb4a6ad).
 
-- [`document\xml\xmlACatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L100768)
+- [`document\xml\xmlACatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L111292)
 
   Выполните полный поиск разрешения внешнего идентификатора.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова [`xmlACatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L100768):**
+  **Форма вызова [`xmlACatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L111292):**
 
   ```lm2
   document\xml\libxml2\xmlACatalogResolve(input_catal input_pubID input_sysID)
@@ -94,13 +94,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6093bc361447d843).
 
-- [`document\xml\xmlACatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L100726)
+- [`document\xml\xmlACatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L111250)
 
   Попробуйте найти локальную ссылку каталога, связанную с общедоступным ID в этом каталоге.
 
   **Результат:** локальный ресурс, если он найден, или NULL в противном случае, возвращаемое значение должно быть освобождено вызывающей стороной.
 
-  **Форма вызова [`xmlACatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L100726):**
+  **Форма вызова [`xmlACatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L111250):**
 
   ```lm2
   document\xml\libxml2\xmlACatalogResolvePublic(input_catal input_pubID)
@@ -112,13 +112,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9ce7ddaa55eb2fcf).
 
-- [`document\xml\xmlACatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L100739)
+- [`document\xml\xmlACatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L111263)
 
   Попробуйте найти ресурс каталога для системы ID.
 
   **Результат:** ресурс, если он найден, или NULL в противном случае, возвращаемое значение должно быть освобождено вызывающей стороной.
 
-  **Форма вызова [`xmlACatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L100739):**
+  **Форма вызова [`xmlACatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L111263):**
 
   ```lm2
   document\xml\libxml2\xmlACatalogResolveSystem(input_catal input_sysID)
@@ -130,13 +130,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b22186e1071b20e7).
 
-- [`document\xml\xmlACatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L100713)
+- [`document\xml\xmlACatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L111237)
 
   Выполните полный поиск разрешения URI.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова [`xmlACatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L100713):**
+  **Форма вызова [`xmlACatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L111237):**
 
   ```lm2
   document\xml\libxml2\xmlACatalogResolveURI(input_catal input_URI)
@@ -148,13 +148,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ffaa5a3de6188426).
 
-- [`document\xml\xmlCatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L97034)
+- [`document\xml\xmlCatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L117974)
 
   Добавьте запись в каталог, она может перезаписать существующие, но разные записи. Если вызывается перед любой другой процедурой каталогизации, позволяет переопределить общий каталог по умолчанию, установленный #xmlInitializeCatalog;
 
   **Результат:** 0 в случае успеха, -1 в противном случае.
 
-  **Форма вызова [`xmlCatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L97034):**
+  **Форма вызова [`xmlCatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L117974):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogAdd(input_type input_orig input_replace)
@@ -166,13 +166,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3ee7074fe1f03c41).
 
-- [`document\xml\xmlCatalogAddLocal`](../../docs/core_catalog/bindings/document.lm2#L99576)
+- [`document\xml\xmlCatalogAddLocal`](../../docs/core_catalog/bindings/document.lm2#L109436)
 
   Добавить новую запись в список каталога
 
   **Результат:** обновленный список
 
-  **Форма вызова [`xmlCatalogAddLocal`](../../docs/core_catalog/bindings/document.lm2#L99576):**
+  **Форма вызова [`xmlCatalogAddLocal`](../../docs/core_catalog/bindings/document.lm2#L109436):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogAddLocal(input_catalogs input_URL)
@@ -184,11 +184,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0751473ea7883196).
 
-- [`document\xml\xmlCatalogCleanup`](../../docs/core_catalog/bindings/document.lm2#L106583)
+- [`document\xml\xmlCatalogCleanup`](../../docs/core_catalog/bindings/document.lm2#L117238)
 
   Освободите всю memory, связанную с каталогами.
 
-  **Форма вызова [`xmlCatalogCleanup`](../../docs/core_catalog/bindings/document.lm2#L106583):**
+  **Форма вызова [`xmlCatalogCleanup`](../../docs/core_catalog/bindings/document.lm2#L117238):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogCleanup()
@@ -200,13 +200,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ff09a2c23b6b00d8).
 
-- [`document\xml\xmlCatalogConvert`](../../docs/core_catalog/bindings/document.lm2#L106263)
+- [`document\xml\xmlCatalogConvert`](../../docs/core_catalog/bindings/document.lm2#L116948)
 
   Преобразуйте все записи каталога SGML в записи XML.
 
   **Результат:** количество записей, преобразованных в случае успеха, -1 в противном случае
 
-  **Форма вызова [`xmlCatalogConvert`](../../docs/core_catalog/bindings/document.lm2#L106263):**
+  **Форма вызова [`xmlCatalogConvert`](../../docs/core_catalog/bindings/document.lm2#L116948):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogConvert()
@@ -218,11 +218,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e6ec5a301f6defcf).
 
-- [`document\xml\xmlCatalogDump`](../../docs/core_catalog/bindings/document.lm2#L106841)
+- [`document\xml\xmlCatalogDump`](../../docs/core_catalog/bindings/document.lm2#L117526)
 
   Сохраните все содержимое глобального каталога в указанный файл.
 
-  **Форма вызова [`xmlCatalogDump`](../../docs/core_catalog/bindings/document.lm2#L106841):**
+  **Форма вызова [`xmlCatalogDump`](../../docs/core_catalog/bindings/document.lm2#L117526):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogDump(input_out)
@@ -234,13 +234,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2fb9dcf17c60ded8).
 
-- [`document\xml\xmlCatalogDumpDoc`](../../docs/core_catalog/bindings/document.lm2#L106445)
+- [`document\xml\xmlCatalogDumpDoc`](../../docs/core_catalog/bindings/document.lm2#L117318)
 
   Дамп всего содержимого глобального каталога как xmlDoc. Эта function предназначена только для целей тестирования/отладки.
 
   **Результат:** Каталог как xmlDoc или NULL, в случае неудачи он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова [`xmlCatalogDumpDoc`](../../docs/core_catalog/bindings/document.lm2#L106445):**
+  **Форма вызова [`xmlCatalogDumpDoc`](../../docs/core_catalog/bindings/document.lm2#L117318):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogDumpDoc()
@@ -252,11 +252,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_446a23928b7a74e5).
 
-- [`document\xml\xmlCatalogFreeLocal`](../../docs/core_catalog/bindings/document.lm2#L106653)
+- [`document\xml\xmlCatalogFreeLocal`](../../docs/core_catalog/bindings/document.lm2#L117338)
 
   Строго минимальные интерфейсы для каталогов отдельных документов, используемых анализатором.
 
-  **Форма вызова [`xmlCatalogFreeLocal`](../../docs/core_catalog/bindings/document.lm2#L106653):**
+  **Форма вызова [`xmlCatalogFreeLocal`](../../docs/core_catalog/bindings/document.lm2#L117338):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogFreeLocal(input_catalogs)
@@ -268,13 +268,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6d27a69df2917383).
 
-- [`document\xml\xmlCatalogGetDefaults`](../../docs/core_catalog/bindings/document.lm2#L106435)
+- [`document\xml\xmlCatalogGetDefaults`](../../docs/core_catalog/bindings/document.lm2#L117308)
 
   Используется для получения предпочтений пользователя относительно к каким каталогам следует принимать
 
   **Результат:** текущее значение xmlCatalogAllow
 
-  **Форма вызова [`xmlCatalogGetDefaults`](../../docs/core_catalog/bindings/document.lm2#L106435):**
+  **Форма вызова [`xmlCatalogGetDefaults`](../../docs/core_catalog/bindings/document.lm2#L117308):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogGetDefaults()
@@ -286,13 +286,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b2e2321241bf0809).
 
-- [`document\xml\xmlCatalogGetPublic`](../../docs/core_catalog/bindings/document.lm2#L96861)
+- [`document\xml\xmlCatalogGetPublic`](../../docs/core_catalog/bindings/document.lm2#L117801)
 
   Попробуйте найти ссылку на каталог, связанную с общедоступным ID.
 
   **Результат:** ресурс, если он найден, или NULL в противном случае.
 
-  **Форма вызова [`xmlCatalogGetPublic`](../../docs/core_catalog/bindings/document.lm2#L96861):**
+  **Форма вызова [`xmlCatalogGetPublic`](../../docs/core_catalog/bindings/document.lm2#L117801):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogGetPublic(input_pubID)
@@ -304,13 +304,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5984e74a3143a625).
 
-- [`document\xml\xmlCatalogGetSystem`](../../docs/core_catalog/bindings/document.lm2#L96994)
+- [`document\xml\xmlCatalogGetSystem`](../../docs/core_catalog/bindings/document.lm2#L117934)
 
   устаревшие интерфейсы
 
   **Результат:** ресурс, если он найден, или NULL в противном случае.
 
-  **Форма вызова [`xmlCatalogGetSystem`](../../docs/core_catalog/bindings/document.lm2#L96994):**
+  **Форма вызова [`xmlCatalogGetSystem`](../../docs/core_catalog/bindings/document.lm2#L117934):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogGetSystem(input_sysID)
@@ -322,13 +322,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9b5903ca30ba19ea).
 
-- [`document\xml\xmlCatalogIsEmpty`](../../docs/core_catalog/bindings/document.lm2#L107014)
+- [`document\xml\xmlCatalogIsEmpty`](../../docs/core_catalog/bindings/document.lm2#L118374)
 
   Проверьте, каталог пуст
 
   **Результат:** 1, если каталог пуст, 0, если нет, amd -1 в случае ошибки.
 
-  **Форма вызова [`xmlCatalogIsEmpty`](../../docs/core_catalog/bindings/document.lm2#L107014):**
+  **Форма вызова [`xmlCatalogIsEmpty`](../../docs/core_catalog/bindings/document.lm2#L118374):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogIsEmpty(input_catal)
@@ -340,13 +340,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7ae570e58ffe3839).
 
-- [`document\xml\xmlCatalogLocalResolve`](../../docs/core_catalog/bindings/document.lm2#L99373)
+- [`document\xml\xmlCatalogLocalResolve`](../../docs/core_catalog/bindings/document.lm2#L109586)
 
   Выполните полный поиск разрешения внешнего идентификатора, используя список частного каталога документа.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова [`xmlCatalogLocalResolve`](../../docs/core_catalog/bindings/document.lm2#L99373):**
+  **Форма вызова [`xmlCatalogLocalResolve`](../../docs/core_catalog/bindings/document.lm2#L109586):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogLocalResolve(input_catalogs input_pubID input_sysID)
@@ -358,13 +358,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e91805d5395923f4).
 
-- [`document\xml\xmlCatalogLocalResolveURI`](../../docs/core_catalog/bindings/document.lm2#L99563)
+- [`document\xml\xmlCatalogLocalResolveURI`](../../docs/core_catalog/bindings/document.lm2#L109423)
 
   Выполните полный поиск разрешения URI, используя список частного каталога документа.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова [`xmlCatalogLocalResolveURI`](../../docs/core_catalog/bindings/document.lm2#L99563):**
+  **Форма вызова [`xmlCatalogLocalResolveURI`](../../docs/core_catalog/bindings/document.lm2#L109423):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogLocalResolveURI(input_catalogs input_URI)
@@ -376,13 +376,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_165c3fdaf22992d1).
 
-- [`document\xml\xmlCatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L97089)
+- [`document\xml\xmlCatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L118029)
 
   Удалить запись из каталога
 
   **Результат:** количество удаленных записей в случае успеха, в противном случае -1
 
-  **Форма вызова [`xmlCatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L97089):**
+  **Форма вызова [`xmlCatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L118029):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogRemove(input_value)
@@ -394,13 +394,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1d399b087a8b1892).
 
-- [`document\xml\xmlCatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L96850)
+- [`document\xml\xmlCatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L117790)
 
   Выполните полный поиск разрешения внешнего идентификатора.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова [`xmlCatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L96850):**
+  **Форма вызова [`xmlCatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L117790):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogResolve(input_pubID input_sysID)
@@ -412,13 +412,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8dd20d3e65733f2d).
 
-- [`document\xml\xmlCatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L96872)
+- [`document\xml\xmlCatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L117812)
 
   Попробуйте найти ссылку на каталог, связанную с общедоступным ID.
 
   **Результат:** ресурс, если он найден, или NULL в противном случае, возвращаемое значение должно быть освобождено вызывающей стороной.
 
-  **Форма вызова [`xmlCatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L96872):**
+  **Форма вызова [`xmlCatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L117812):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogResolvePublic(input_pubID)
@@ -430,13 +430,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_04695c0c4711e518).
 
-- [`document\xml\xmlCatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L97005)
+- [`document\xml\xmlCatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L117945)
 
   Попробуйте найти ресурс каталога для системы ID.
 
   **Результат:** ресурс, если он найден, или NULL в противном случае, возвращаемое значение должно быть освобождено вызывающей стороной.
 
-  **Форма вызова [`xmlCatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L97005):**
+  **Форма вызова [`xmlCatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L117945):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogResolveSystem(input_sysID)
@@ -448,13 +448,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_938a52faaa1a5527).
 
-- [`document\xml\xmlCatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L96668)
+- [`document\xml\xmlCatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L117608)
 
   Выполните полный поиск разрешения URI.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова [`xmlCatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L96668):**
+  **Форма вызова [`xmlCatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L117608):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogResolveURI(input_URI)
@@ -466,13 +466,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e61c7ccbb16b9419).
 
-- [`document\xml\xmlCatalogSetDebug`](../../docs/core_catalog/bindings/document.lm2#L97492)
+- [`document\xml\xmlCatalogSetDebug`](../../docs/core_catalog/bindings/document.lm2#L108177)
 
   Настройки предпочтений.
 
   **Результат:** предыдущее значение уровня отладки каталога
 
-  **Форма вызова [`xmlCatalogSetDebug`](../../docs/core_catalog/bindings/document.lm2#L97492):**
+  **Форма вызова [`xmlCatalogSetDebug`](../../docs/core_catalog/bindings/document.lm2#L108177):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogSetDebug(input_level)
@@ -484,13 +484,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fafced785fc0b10a).
 
-- [`document\xml\xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/bindings/document.lm2#L97306)
+- [`document\xml\xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/bindings/document.lm2#L120746)
 
   Позволяет установить предпочтение между общедоступным и системным для удаления в разрешении каталога XML. Ср. раздел 4.1.1  спецификации. Допустимые значения: XML_CATA_PREFER_PUBLIC или XML_CATA_PREFER_SYSTEM.
 
   **Результат:** предыдущее значение настройки по умолчанию для делегирования
 
-  **Форма вызова [`xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/bindings/document.lm2#L97306):**
+  **Форма вызова [`xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/bindings/document.lm2#L120746):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogSetDefaultPrefer(input_prefer)
@@ -502,11 +502,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8f1fe395804babca).
 
-- [`document\xml\xmlCatalogSetDefaults`](../../docs/core_catalog/bindings/document.lm2#L97293)
+- [`document\xml\xmlCatalogSetDefaults`](../../docs/core_catalog/bindings/document.lm2#L120723)
 
   Используется для установки предпочтений пользователя относительно к каким каталогам следует принимать
 
-  **Форма вызова [`xmlCatalogSetDefaults`](../../docs/core_catalog/bindings/document.lm2#L97293):**
+  **Форма вызова [`xmlCatalogSetDefaults`](../../docs/core_catalog/bindings/document.lm2#L120723):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogSetDefaults(input_allow)
@@ -518,13 +518,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9f245c9379398ff8).
 
-- [`document\xml\xmlConvertSGMLCatalog`](../../docs/core_catalog/bindings/document.lm2#L107021)
+- [`document\xml\xmlConvertSGMLCatalog`](../../docs/core_catalog/bindings/document.lm2#L118381)
 
   Преобразуйте все записи каталога SGML в записи XML.
 
   **Результат:** количество записей, преобразованных в случае успеха, -1 в противном случае
 
-  **Форма вызова [`xmlConvertSGMLCatalog`](../../docs/core_catalog/bindings/document.lm2#L107021):**
+  **Форма вызова [`xmlConvertSGMLCatalog`](../../docs/core_catalog/bindings/document.lm2#L118381):**
 
   ```lm2
   document\xml\libxml2\xmlConvertSGMLCatalog(input_catal)
@@ -536,11 +536,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fbd45aa7d8e4695e).
 
-- [`document\xml\xmlCtxtGetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L108155)
+- [`document\xml\xmlCtxtGetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L119373)
 
   **Результат:** местные каталоги.
 
-  **Форма вызова [`xmlCtxtGetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L108155):**
+  **Форма вызова [`xmlCtxtGetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L119373):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetCatalogs(input_ctxt)
@@ -552,11 +552,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5920d2834aa6f6f4).
 
-- [`document\xml\xmlCtxtSetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L103663)
+- [`document\xml\xmlCtxtSetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L113887)
 
   Установите локальные каталоги.
 
-  **Форма вызова [`xmlCtxtSetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L103663):**
+  **Форма вызова [`xmlCtxtSetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L113887):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtSetCatalogs(input_ctxt input_catalogs)
@@ -568,11 +568,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1affcae3b4b1add4).
 
-- [`document\xml\xmlFreeCatalog`](../../docs/core_catalog/bindings/document.lm2#L107031)
+- [`document\xml\xmlFreeCatalog`](../../docs/core_catalog/bindings/document.lm2#L118391)
 
   Освободить memory, выделенную для каталога
 
-  **Форма вызова [`xmlFreeCatalog`](../../docs/core_catalog/bindings/document.lm2#L107031):**
+  **Форма вызова [`xmlFreeCatalog`](../../docs/core_catalog/bindings/document.lm2#L118391):**
 
   ```lm2
   document\xml\libxml2\xmlFreeCatalog(input_catal)
@@ -584,11 +584,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5fde0302a428e77f).
 
-- [`document\xml\xmlInitializeCatalog`](../../docs/core_catalog/bindings/document.lm2#L106613)
+- [`document\xml\xmlInitializeCatalog`](../../docs/core_catalog/bindings/document.lm2#L117268)
 
   Глобальные операции.
 
-  **Форма вызова [`xmlInitializeCatalog`](../../docs/core_catalog/bindings/document.lm2#L106613):**
+  **Форма вызова [`xmlInitializeCatalog`](../../docs/core_catalog/bindings/document.lm2#L117268):**
 
   ```lm2
   document\xml\libxml2\xmlInitializeCatalog()
@@ -600,13 +600,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_004e3a0f8c120c85).
 
-- [`document\xml\xmlLoadACatalog`](../../docs/core_catalog/bindings/document.lm2#L96411)
+- [`document\xml\xmlLoadACatalog`](../../docs/core_catalog/bindings/document.lm2#L107900)
 
   Загрузите каталог и постройте связанные structure данных. Это может быть либо каталог XML, либо каталог SGML. Он будет повторяться в SGML CATALOG entries. С другой стороны, каталоги XML не обрабатываются рекурсивно.
 
   **Результат:** каталог разобран или NULL в случае ошибки
 
-  **Форма вызова [`xmlLoadACatalog`](../../docs/core_catalog/bindings/document.lm2#L96411):**
+  **Форма вызова [`xmlLoadACatalog`](../../docs/core_catalog/bindings/document.lm2#L107900):**
 
   ```lm2
   document\xml\libxml2\xmlLoadACatalog(input_filename)
@@ -618,13 +618,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ad1d31b887bd4559).
 
-- [`document\xml\xmlLoadCatalog`](../../docs/core_catalog/bindings/document.lm2#L96459)
+- [`document\xml\xmlLoadCatalog`](../../docs/core_catalog/bindings/document.lm2#L107873)
 
   Загрузите каталог и сделайте его определения эффективными для loader внешних объектов по умолчанию. Это будет повторяться в SGML CATALOG entries. эта function не является thread-safe, инициализацию каталога желательно выполнять один раз при запуске
 
   **Результат:** 0 в случае успеха -1 в случае ошибки
 
-  **Форма вызова [`xmlLoadCatalog`](../../docs/core_catalog/bindings/document.lm2#L96459):**
+  **Форма вызова [`xmlLoadCatalog`](../../docs/core_catalog/bindings/document.lm2#L107873):**
 
   ```lm2
   document\xml\libxml2\xmlLoadCatalog(input_filename)
@@ -636,11 +636,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_79949bad6fcf4061).
 
-- [`document\xml\xmlLoadCatalogs`](../../docs/core_catalog/bindings/document.lm2#L96550)
+- [`document\xml\xmlLoadCatalogs`](../../docs/core_catalog/bindings/document.lm2#L108026)
 
   Загрузите каталоги и сделайте их определения эффективными для внешнего loader объектов по умолчанию. эта function не является thread-safe, инициализацию каталога желательно выполнять один раз при запуске
 
-  **Форма вызова [`xmlLoadCatalogs`](../../docs/core_catalog/bindings/document.lm2#L96550):**
+  **Форма вызова [`xmlLoadCatalogs`](../../docs/core_catalog/bindings/document.lm2#L108026):**
 
   ```lm2
   document\xml\libxml2\xmlLoadCatalogs(input_paths)
@@ -652,13 +652,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_70a71a2cd5a64975).
 
-- [`document\xml\xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/bindings/document.lm2#L96419)
+- [`document\xml\xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/bindings/document.lm2#L107908)
 
   Загрузите суперкаталог SGML. Он не будет расширять ссылки CATALOG или DELEGATE. Это необходимо только для управления суперкаталогами SGML, например для добавления и удаления записей CATALOG или DELEGATE.
 
   **Результат:** каталог разобран или NULL в случае ошибки
 
-  **Форма вызова [`xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/bindings/document.lm2#L96419):**
+  **Форма вызова [`xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/bindings/document.lm2#L107908):**
 
   ```lm2
   document\xml\libxml2\xmlLoadSGMLSuperCatalog(input_filename)
@@ -670,13 +670,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a1d8f948e88831d2).
 
-- [`document\xml\xmlNewCatalog`](../../docs/core_catalog/bindings/document.lm2#L97513)
+- [`document\xml\xmlNewCatalog`](../../docs/core_catalog/bindings/document.lm2#L108198)
 
   Операции над заданным каталогом.
 
   **Результат:** xmlCatalog или NULL в случае ошибки.
 
-  **Форма вызова [`xmlNewCatalog`](../../docs/core_catalog/bindings/document.lm2#L97513):**
+  **Форма вызова [`xmlNewCatalog`](../../docs/core_catalog/bindings/document.lm2#L108198):**
 
   ```lm2
   document\xml\libxml2\xmlNewCatalog(input_sgml)
@@ -688,13 +688,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_097fa967d21168a9).
 
-- [`document\xml\xmlParseCatalogFile`](../../docs/core_catalog/bindings/document.lm2#L96430)
+- [`document\xml\xmlParseCatalogFile`](../../docs/core_catalog/bindings/document.lm2#L107919)
 
   проанализировать файл XML и построить дерево. Это похоже на #xmlParseFile, за исключением того, что он обходит все поиски по каталогу.
 
   **Результат:** результирующее дерево документа или NULL в случае ошибки
 
-  **Форма вызова [`xmlParseCatalogFile`](../../docs/core_catalog/bindings/document.lm2#L96430):**
+  **Форма вызова [`xmlParseCatalogFile`](../../docs/core_catalog/bindings/document.lm2#L107919):**
 
   ```lm2
   document\xml\libxml2\xmlParseCatalogFile(input_filename)
@@ -713,13 +713,13 @@ XML Catalog сопоставляет публичные или системны�
 | `ctxt`, `doc`, `ctx` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `name`, `publicId`, `systemId`, `URL`, `ID`, `content`, `type`, `entity` | Имя сущности, публичный/системный идентификатор и содержимое либо базовый URI для загрузки внешней сущности. |
 
-- [`document\xml\xmlAddDocEntity`](../../docs/core_catalog/bindings/document.lm2#L101198)
+- [`document\xml\xmlAddDocEntity`](../../docs/core_catalog/bindings/document.lm2#L111790)
 
   Добавьте новую сущность во внутреннее подмножество документа.
 
   **Результат:** pointer на сущность или NULL в случае ошибки
 
-  **Форма вызова [`xmlAddDocEntity`](../../docs/core_catalog/bindings/document.lm2#L101198):**
+  **Форма вызова [`xmlAddDocEntity`](../../docs/core_catalog/bindings/document.lm2#L111790):**
 
   ```lm2
   document\xml\libxml2\xmlAddDocEntity(input_doc input_name input_type input_publicId input_systemId input_content)
@@ -731,13 +731,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fbde31efbc5d0b9a).
 
-- [`document\xml\xmlAddEntity`](../../docs/core_catalog/bindings/document.lm2#L101405)
+- [`document\xml\xmlAddEntity`](../../docs/core_catalog/bindings/document.lm2#L111642)
 
   Зарегистрируйте новую сущность для этого документа.
 
   **Результат:** error code xmlParserErrors.
 
-  **Форма вызова [`xmlAddEntity`](../../docs/core_catalog/bindings/document.lm2#L101405):**
+  **Форма вызова [`xmlAddEntity`](../../docs/core_catalog/bindings/document.lm2#L111642):**
 
   ```lm2
   document\xml\libxml2\xmlAddEntity(input_doc input_extSubset input_name input_type input_publicId input_systemId input_content input_out)
@@ -749,13 +749,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c57a4a4765df68f0).
 
-- [`document\xml\xmlCopyEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L107267)
+- [`document\xml\xmlCopyEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L118627)
 
   Создайте копию таблицы сущностей.
 
   **Результат:** новый xmlEntitiesTable или NULL в случае ошибки.
 
-  **Форма вызова [`xmlCopyEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L107267):**
+  **Форма вызова [`xmlCopyEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L118627):**
 
   ```lm2
   document\xml\libxml2\xmlCopyEntitiesTable(input_table)
@@ -767,13 +767,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5e8043a2db11b06c).
 
-- [`document\xml\xmlCreateEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L106415)
+- [`document\xml\xmlCreateEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L117139)
 
   Создайте и инициализируйте пустую hash table объектов.
 
   **Результат:** только что созданный xmlEntitiesTable или NULL в случае ошибки.
 
-  **Форма вызова [`xmlCreateEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L106415):**
+  **Форма вызова [`xmlCreateEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L117139):**
 
   ```lm2
   document\xml\libxml2\xmlCreateEntitiesTable()
@@ -785,13 +785,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c0e51e5b3092e85).
 
-- [`document\xml\xmlCreateEntityParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L96684)
+- [`document\xml\xmlCreateEntityParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L117624)
 
   Создание context анализатора для внешнего объекта. Автоматическая поддержка сжатых документов ZLIB/Compress предоставляется по умолчанию, если они обнаружены во время компиляции.
 
   **Результат:** новый context parser или NULL
 
-  **Форма вызова [`xmlCreateEntityParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L96684):**
+  **Форма вызова [`xmlCreateEntityParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L117624):**
 
   ```lm2
   document\xml\libxml2\xmlCreateEntityParserCtxt(input_URL input_ID input_base)
@@ -803,11 +803,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d44b45075a1ef2ea).
 
-- [`document\xml\xmlDebugDumpEntities`](../../docs/core_catalog/bindings/document.lm2#L99979)
+- [`document\xml\xmlDebugDumpEntities`](../../docs/core_catalog/bindings/document.lm2#L109251)
 
   Выводит отладочную информацию для всех объектов, используемых документом.
 
-  **Форма вызова [`xmlDebugDumpEntities`](../../docs/core_catalog/bindings/document.lm2#L99979):**
+  **Форма вызова [`xmlDebugDumpEntities`](../../docs/core_catalog/bindings/document.lm2#L109251):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpEntities(input_output input_doc)
@@ -819,11 +819,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eee96d4ac2a97c89).
 
-- [`document\xml\xmlDumpEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L100626)
+- [`document\xml\xmlDumpEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L111126)
 
   При этом содержимое таблицы сущностей будет выгружено как определение XML DTD .
 
-  **Форма вызова [`xmlDumpEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L100626):**
+  **Форма вызова [`xmlDumpEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L111126):**
 
   ```lm2
   document\xml\libxml2\xmlDumpEntitiesTable(input_buf input_table)
@@ -835,11 +835,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e11269afd4d8ddad).
 
-- [`document\xml\xmlDumpEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L100639)
+- [`document\xml\xmlDumpEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L111139)
 
   При этом содержимое таблицы сущностей будет выгружено как определение XML DTD .
 
-  **Форма вызова [`xmlDumpEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L100639):**
+  **Форма вызова [`xmlDumpEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L111139):**
 
   ```lm2
   document\xml\libxml2\xmlDumpEntityDecl(input_buf input_ent)
@@ -851,13 +851,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eb79e9f89fdcace0).
 
-- [`document\xml\xmlEncodeEntitiesReentrant`](../../docs/core_catalog/bindings/document.lm2#L101103)
+- [`document\xml\xmlEncodeEntitiesReentrant`](../../docs/core_catalog/bindings/document.lm2#L111695)
 
   Замените специальные символы предопределенными объектами или цифровыми ссылками на символы.
 
   **Результат:** вновь выделенная string с заменами.
 
-  **Форма вызова [`xmlEncodeEntitiesReentrant`](../../docs/core_catalog/bindings/document.lm2#L101103):**
+  **Форма вызова [`xmlEncodeEntitiesReentrant`](../../docs/core_catalog/bindings/document.lm2#L111695):**
 
   ```lm2
   document\xml\libxml2\xmlEncodeEntitiesReentrant(input_doc input_input)
@@ -869,11 +869,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3af3562d1b1ee7e3).
 
-- [`document\xml\xmlFreeEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L107256)
+- [`document\xml\xmlFreeEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L118616)
 
   Освободите memory, используемую hash table объектов.
 
-  **Форма вызова [`xmlFreeEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L107256):**
+  **Форма вызова [`xmlFreeEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L118616):**
 
   ```lm2
   document\xml\libxml2\xmlFreeEntitiesTable(input_table)
@@ -885,11 +885,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c92929dd081cade6).
 
-- [`document\xml\xmlFreeEntity`](../../docs/core_catalog/bindings/document.lm2#L107277)
+- [`document\xml\xmlFreeEntity`](../../docs/core_catalog/bindings/document.lm2#L118637)
 
   Освобождает сущность.
 
-  **Форма вызова [`xmlFreeEntity`](../../docs/core_catalog/bindings/document.lm2#L107277):**
+  **Форма вызова [`xmlFreeEntity`](../../docs/core_catalog/bindings/document.lm2#L118637):**
 
   ```lm2
   document\xml\libxml2\xmlFreeEntity(input_entity)
@@ -901,13 +901,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d69dfdac84890da4).
 
-- [`document\xml\xmlGetDocEntity`](../../docs/core_catalog/bindings/document.lm2#L98752)
+- [`document\xml\xmlGetDocEntity`](../../docs/core_catalog/bindings/document.lm2#L110296)
 
   Найдите общую сущность во внутреннем и внешнем подмножестве `doc`. Также проверяет наличие предопределенных объектов.
 
   **Результат:** pointer на сущность или NULL, если не найден.
 
-  **Форма вызова [`xmlGetDocEntity`](../../docs/core_catalog/bindings/document.lm2#L98752):**
+  **Форма вызова [`xmlGetDocEntity`](../../docs/core_catalog/bindings/document.lm2#L110296):**
 
   ```lm2
   document\xml\libxml2\xmlGetDocEntity(input_doc input_name)
@@ -919,13 +919,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_843d83d1883a3f67).
 
-- [`document\xml\xmlGetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L106455)
+- [`document\xml\xmlGetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L117328)
 
   Получите function разрешения внешних объектов по умолчанию для приложения.
 
   **Результат:** pointer function #xmlExternalEntityLoader
 
-  **Форма вызова [`xmlGetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L106455):**
+  **Форма вызова [`xmlGetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L117328):**
 
   ```lm2
   document\xml\libxml2\xmlGetExternalEntityLoader()
@@ -937,13 +937,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f9a83d01ca80b58a).
 
-- [`document\xml\xmlGetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L101138)
+- [`document\xml\xmlGetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L111730)
 
   Найдите объект параметра во внутреннем и внешнем подмножестве `doc`.
 
   **Результат:** pointer на сущность или NULL, если не найден.
 
-  **Форма вызова [`xmlGetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L101138):**
+  **Форма вызова [`xmlGetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L111730):**
 
   ```lm2
   document\xml\libxml2\xmlGetParameterEntity(input_doc input_name)
@@ -955,13 +955,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_796c59e50a6db516).
 
-- [`document\xml\xmlGetPredefinedEntity`](../../docs/core_catalog/bindings/document.lm2#L96792)
+- [`document\xml\xmlGetPredefinedEntity`](../../docs/core_catalog/bindings/document.lm2#L117732)
 
   Найдите предопределенную сущность.
 
   **Результат:** сущность или NULL, если не найден.
 
-  **Форма вызова [`xmlGetPredefinedEntity`](../../docs/core_catalog/bindings/document.lm2#L96792):**
+  **Форма вызова [`xmlGetPredefinedEntity`](../../docs/core_catalog/bindings/document.lm2#L117732):**
 
   ```lm2
   document\xml\libxml2\xmlGetPredefinedEntity(input_name)
@@ -973,13 +973,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_60f6e7f179fb840f).
 
-- [`document\xml\xmlLoadExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L97676)
+- [`document\xml\xmlLoadExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L108477)
 
   `URL` — имя файла или URL. Если if содержит подстроку "://", предполагается, что это устаревший расширенный IRI. В противном случае он рассматривается как путь к файловой системе.
 
   **Результат:** xmlParserInput или NULL
 
-  **Форма вызова [`xmlLoadExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L97676):**
+  **Форма вызова [`xmlLoadExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L108477):**
 
   ```lm2
   document\xml\libxml2\xmlLoadExternalEntity(input_URL input_ID input_ctxt)
@@ -991,13 +991,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_55a646d247e9f701).
 
-- [`document\xml\xmlNewEntity`](../../docs/core_catalog/bindings/document.lm2#L101222)
+- [`document\xml\xmlNewEntity`](../../docs/core_catalog/bindings/document.lm2#L111814)
 
   Создайте новую сущность.
 
   **Результат:** pointer на сущность или NULL в случае ошибки
 
-  **Форма вызова [`xmlNewEntity`](../../docs/core_catalog/bindings/document.lm2#L101222):**
+  **Форма вызова [`xmlNewEntity`](../../docs/core_catalog/bindings/document.lm2#L111814):**
 
   ```lm2
   document\xml\libxml2\xmlNewEntity(input_doc input_name input_type input_publicId input_systemId input_content)
@@ -1009,13 +1009,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b8288f2312938b35).
 
-- [`document\xml\xmlNewEntityInputStream`](../../docs/core_catalog/bindings/document.lm2#L103744)
+- [`document\xml\xmlNewEntityInputStream`](../../docs/core_catalog/bindings/document.lm2#L114266)
 
   Создайте новый input stream на основе xmlEntity.
 
   **Результат:** новый input stream или NULL
 
-  **Форма вызова [`xmlNewEntityInputStream`](../../docs/core_catalog/bindings/document.lm2#L103744):**
+  **Форма вызова [`xmlNewEntityInputStream`](../../docs/core_catalog/bindings/document.lm2#L114266):**
 
   ```lm2
   document\xml\libxml2\xmlNewEntityInputStream(input_ctxt input_entity)
@@ -1027,13 +1027,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25c2ec0b3d246763).
 
-- [`document\xml\xmlNoNetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L97660)
+- [`document\xml\xmlNoNetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L108461)
 
   Определенный loader объектов, отключающий доступ к сети, но по-прежнему разрешающий доступ к локальному каталогу для разрешения.
 
   **Результат:** новый выделенный xmlParserInput или NULL.
 
-  **Форма вызова [`xmlNoNetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L97660):**
+  **Форма вызова [`xmlNoNetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L108461):**
 
   ```lm2
   document\xml\libxml2\xmlNoNetExternalEntityLoader(input_URL input_ID input_ctxt)
@@ -1045,13 +1045,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3d8ca4d26d8c24f2).
 
-- [`document\xml\xmlParseCtxtExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L103183)
+- [`document\xml\xmlParseCtxtExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L114024)
 
   Анализ внешнего общего объекта в существующем context анализа. Внешний общий анализируемый объект считается правильно сформированным, если он соответствует продукту, помеченному extParsedEnt.
 
   **Результат:** 0, если объект правильно сформирован, -1 в случае проблемы с аргументами и error code синтаксического анализатора в противном случае.
 
-  **Форма вызова [`xmlParseCtxtExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L103183):**
+  **Форма вызова [`xmlParseCtxtExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L114024):**
 
   ```lm2
   document\xml\libxml2\xmlParseCtxtExternalEntity(input_ctx input_URL input_ID input_lst)
@@ -1063,13 +1063,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7005b4344002d76f).
 
-- [`document\xml\xmlParseEntity`](../../docs/core_catalog/bindings/document.lm2#L96437)
+- [`document\xml\xmlParseEntity`](../../docs/core_catalog/bindings/document.lm2#L107926)
 
   Разберите внешний объект XML вне context и постройте дерево.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова [`xmlParseEntity`](../../docs/core_catalog/bindings/document.lm2#L96437):**
+  **Форма вызова [`xmlParseEntity`](../../docs/core_catalog/bindings/document.lm2#L107926):**
 
   ```lm2
   document\xml\libxml2\xmlParseEntity(input_filename)
@@ -1081,11 +1081,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2fa7c4468f174e5e).
 
-- [`document\xml\xmlParseEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107918)
+- [`document\xml\xmlParseEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L119246)
 
   Разобрать объявление сущности. Всегда потребляет '<!'.
 
-  **Форма вызова [`xmlParseEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107918):**
+  **Форма вызова [`xmlParseEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L119246):**
 
   ```lm2
   document\xml\libxml2\xmlParseEntityDecl(input_ctxt)
@@ -1097,11 +1097,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c2b4ead08016bf2).
 
-- [`document\xml\xmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L108048)
+- [`document\xml\xmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L119482)
 
   **Результат:** xmlEntity, если он найден, или NULL в противном случае.
 
-  **Форма вызова [`xmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L108048):**
+  **Форма вызова [`xmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L119482):**
 
   ```lm2
   document\xml\libxml2\xmlParseEntityRef(input_ctxt)
@@ -1113,13 +1113,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fd9a566aff0f77f6).
 
-- [`document\xml\xmlParseEntityValue`](../../docs/core_catalog/bindings/document.lm2#L103918)
+- [`document\xml\xmlParseEntityValue`](../../docs/core_catalog/bindings/document.lm2#L114131)
 
   Анализ значения для объявлений ENTITY
 
   **Результат:** EntityValue, проанализированный с заменой ссылки или NULL
 
-  **Форма вызова [`xmlParseEntityValue`](../../docs/core_catalog/bindings/document.lm2#L103918):**
+  **Форма вызова [`xmlParseEntityValue`](../../docs/core_catalog/bindings/document.lm2#L114131):**
 
   ```lm2
   document\xml\libxml2\xmlParseEntityValue(input_ctxt input_orig)
@@ -1131,13 +1131,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25173f0af46ddca3).
 
-- [`document\xml\xmlParseExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L101815)
+- [`document\xml\xmlParseExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L112340)
 
   Анализ внешнего общего объекта. Внешний общий анализируемый объект считается правильно сформированным, если он соответствует продукту с меткой extParsedEnt.
 
   **Результат:** 0, если объект правильно сформирован, -1 в случае проблемы с аргументами и error code синтаксического анализатора в противном случае.
 
-  **Форма вызова [`xmlParseExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L101815):**
+  **Форма вызова [`xmlParseExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L112340):**
 
   ```lm2
   document\xml\libxml2\xmlParseExternalEntity(input_doc input_sax input_user_data input_depth input_URL input_ID input_lst)
@@ -1149,11 +1149,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f385bdecab13f9a).
 
-- [`document\xml\xmlSAX2EntityDecl`](../../docs/core_catalog/bindings/document.lm2#L99448)
+- [`document\xml\xmlSAX2EntityDecl`](../../docs/core_catalog/bindings/document.lm2#L109554)
 
   Определение сущности было проанализировано
 
-  **Форма вызова [`xmlSAX2EntityDecl`](../../docs/core_catalog/bindings/document.lm2#L99448):**
+  **Форма вызова [`xmlSAX2EntityDecl`](../../docs/core_catalog/bindings/document.lm2#L109554):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2EntityDecl(input_ctx input_name input_type input_publicId input_systemId input_content)
@@ -1165,13 +1165,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8f41acc9cb9c62fc).
 
-- [`document\xml\xmlSAX2GetEntity`](../../docs/core_catalog/bindings/document.lm2#L99600)
+- [`document\xml\xmlSAX2GetEntity`](../../docs/core_catalog/bindings/document.lm2#L109460)
 
   Получить сущность по имени
 
   **Результат:** xmlEntity, если найден.
 
-  **Форма вызова [`xmlSAX2GetEntity`](../../docs/core_catalog/bindings/document.lm2#L99600):**
+  **Форма вызова [`xmlSAX2GetEntity`](../../docs/core_catalog/bindings/document.lm2#L109460):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2GetEntity(input_ctx input_name)
@@ -1183,13 +1183,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_57ec6985ef5a6228).
 
-- [`document\xml\xmlSAX2GetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L99608)
+- [`document\xml\xmlSAX2GetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L109468)
 
   Получить объект parameter по имени
 
   **Результат:** xmlEntity, если найден.
 
-  **Форма вызова [`xmlSAX2GetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L99608):**
+  **Форма вызова [`xmlSAX2GetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L109468):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2GetParameterEntity(input_ctx input_name)
@@ -1201,13 +1201,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1c9353fee3578c16).
 
-- [`document\xml\xmlSAX2ResolveEntity`](../../docs/core_catalog/bindings/document.lm2#L99388)
+- [`document\xml\xmlSAX2ResolveEntity`](../../docs/core_catalog/bindings/document.lm2#L109601)
 
   Это используется только для загрузки DTD. Предпочтительный способ установки пользовательских преобразователей — #xmlCtxtSetResourceLoader.
 
   **Результат:** вход parser.
 
-  **Форма вызова [`xmlSAX2ResolveEntity`](../../docs/core_catalog/bindings/document.lm2#L99388):**
+  **Форма вызова [`xmlSAX2ResolveEntity`](../../docs/core_catalog/bindings/document.lm2#L109601):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2ResolveEntity(input_ctx input_publicId input_systemId)
@@ -1219,11 +1219,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_051e20c268cda768).
 
-- [`document\xml\xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L99357)
+- [`document\xml\xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L109729)
 
   Что делать, если анализируется неразобранное объявление объекта
 
-  **Форма вызова [`xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L99357):**
+  **Форма вызова [`xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L109729):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2UnparsedEntityDecl(input_ctx input_name input_publicId input_systemId input_notationName)
@@ -1235,13 +1235,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a1b34fa161afb3f9).
 
-- [`document\xml\xmlSAXParseEntity`](../../docs/core_catalog/bindings/document.lm2#L104348)
+- [`document\xml\xmlSAXParseEntity`](../../docs/core_catalog/bindings/document.lm2#L114786)
 
   Разберите внешний объект XML вне context и постройте дерево. Он использует данный функциональный блок SAX для обработки callback синтаксического анализа. Если sax — NULL, вернитесь к процедурам построения дерева по умолчанию DOM.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова [`xmlSAXParseEntity`](../../docs/core_catalog/bindings/document.lm2#L104348):**
+  **Форма вызова [`xmlSAXParseEntity`](../../docs/core_catalog/bindings/document.lm2#L114786):**
 
   ```lm2
   document\xml\libxml2\xmlSAXParseEntity(input_sax input_filename)
@@ -1253,11 +1253,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_081fb6d8c61f1944).
 
-- [`document\xml\xmlSetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L97369)
+- [`document\xml\xmlSetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L121059)
 
   Обработка внешних сущностей фактически реализована в xmlIO.
 
-  **Форма вызова [`xmlSetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L97369):**
+  **Форма вызова [`xmlSetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L121059):**
 
   ```lm2
   document\xml\libxml2\xmlSetExternalEntityLoader(input_f)
@@ -1269,9 +1269,9 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2496e55456346fad).
 
-- [`document\xml\xmlStringDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L103388)
+- [`document\xml\xmlStringDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L113990)
 
-  **Форма вызова [`xmlStringDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L103388):**
+  **Форма вызова [`xmlStringDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L113990):**
 
   ```lm2
   document\xml\libxml2\xmlStringDecodeEntities(input_ctxt input_str input_what input_end input_end2 input_end3)
@@ -1283,9 +1283,9 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_963e1e2115358ba5).
 
-- [`document\xml\xmlStringLenDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L103426)
+- [`document\xml\xmlStringLenDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L113970)
 
-  **Форма вызова [`xmlStringLenDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L103426):**
+  **Форма вызова [`xmlStringLenDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L113970):**
 
   ```lm2
   document\xml\libxml2\xmlStringLenDecodeEntities(input_ctxt input_str input_len input_what input_end input_end2 input_end3)
@@ -1297,13 +1297,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a1ff2af3a272d8f4).
 
-- [`document\xml\xmlSubstituteEntitiesDefault`](../../docs/core_catalog/bindings/document.lm2#L97623)
+- [`document\xml\xmlSubstituteEntitiesDefault`](../../docs/core_catalog/bindings/document.lm2#L108308)
 
   Установите и верните предыдущее значение для поддержки сущностей по умолчанию.
 
   **Результат:** последнее значение 0 для отсутствия замены, 1 для замены.
 
-  **Форма вызова [`xmlSubstituteEntitiesDefault`](../../docs/core_catalog/bindings/document.lm2#L97623):**
+  **Форма вызова [`xmlSubstituteEntitiesDefault`](../../docs/core_catalog/bindings/document.lm2#L108308):**
 
   ```lm2
   document\xml\libxml2\xmlSubstituteEntitiesDefault(input_val)
@@ -1315,13 +1315,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0000c583b0508da9).
 
-- [`document\xml\xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97589)
+- [`document\xml\xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108274)
 
   Установите значение по умолчанию для каждого thread.
 
   **Результат:** старое значение
 
-  **Форма вызова [`xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97589):**
+  **Форма вызова [`xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108274):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefSubstituteEntitiesDefaultValue(input_v)
@@ -1340,13 +1340,13 @@ XML Catalog сопоставляет публичные или системны�
 | `ctxt`, `doc`, `node` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `doc`, `flags`, `tree`, `data`, `handler`, `node`, `func`, `loader` | Документ/поддерево для XInclude, флаги обработки и загрузчик с пользовательскими данными. Loader возвращает вход внешнего документа. |
 
-- [`document\xml\xlinkGetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L106385)
+- [`document\xml\xlinkGetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L117060)
 
   Подпрограмму обнаружения по умолчанию можно переопределить, они вызывают callback обнаружения по умолчанию.
 
   **Результат:** текущая function или NULL;
 
-  **Форма вызова [`xlinkGetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L106385):**
+  **Форма вызова [`xlinkGetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L117060):**
 
   ```lm2
   document\xml\libxml2\xlinkGetDefaultDetect()
@@ -1358,13 +1358,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2276a243e749ca88).
 
-- [`document\xml\xlinkGetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L106375)
+- [`document\xml\xlinkGetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L117119)
 
   Подпрограммы для установки/получения обработчиков по умолчанию.
 
   **Результат:** текущее значение xlinkHandler.
 
-  **Форма вызова [`xlinkGetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L106375):**
+  **Форма вызова [`xlinkGetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L117119):**
 
   ```lm2
   document\xml\libxml2\xlinkGetDefaultHandler()
@@ -1376,13 +1376,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f13928b393602cf7).
 
-- [`document\xml\xlinkIsLink`](../../docs/core_catalog/bindings/document.lm2#L101489)
+- [`document\xml\xlinkIsLink`](../../docs/core_catalog/bindings/document.lm2#L112037)
 
   Сам модуль обнаружения ссылок.
 
   **Результат:** xlinkType узла (XLINK_TYPE_NONE, если ссылка не обнаружена.
 
-  **Форма вызова [`xlinkIsLink`](../../docs/core_catalog/bindings/document.lm2#L101489):**
+  **Форма вызова [`xlinkIsLink`](../../docs/core_catalog/bindings/document.lm2#L112037):**
 
   ```lm2
   document\xml\libxml2\xlinkIsLink(input_doc input_node)
@@ -1394,11 +1394,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6fb82afcdc6cd20c).
 
-- [`document\xml\xlinkSetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L97272)
+- [`document\xml\xlinkSetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L120572)
 
   Установите процедуру обнаружения xlink по умолчанию
 
-  **Форма вызова [`xlinkSetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L97272):**
+  **Форма вызова [`xlinkSetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L120572):**
 
   ```lm2
   document\xml\libxml2\xlinkSetDefaultDetect(input_func)
@@ -1410,11 +1410,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_474f7490d29d38f2).
 
-- [`document\xml\xlinkSetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L106852)
+- [`document\xml\xlinkSetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L118212)
 
   Установите обработчики xlink по умолчанию
 
-  **Форма вызова [`xlinkSetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L106852):**
+  **Форма вызова [`xlinkSetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L118212):**
 
   ```lm2
   document\xml\libxml2\xlinkSetDefaultHandler(input_handler)
@@ -1426,9 +1426,9 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_36d9fc72e660c58d).
 
-- [`document\xml\xmlEncodeSpecialChars`](../../docs/core_catalog/bindings/document.lm2#L98739)
+- [`document\xml\xmlEncodeSpecialChars`](../../docs/core_catalog/bindings/document.lm2#L110283)
 
-  **Форма вызова [`xmlEncodeSpecialChars`](../../docs/core_catalog/bindings/document.lm2#L98739):**
+  **Форма вызова [`xmlEncodeSpecialChars`](../../docs/core_catalog/bindings/document.lm2#L110283):**
 
   ```lm2
   document\xml\libxml2\xmlEncodeSpecialChars(input_doc input_input)
@@ -1440,11 +1440,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_33d3379b2bfc2fb2).
 
-- [`document\xml\xmlXIncludeFreeContext`](../../docs/core_catalog/bindings/document.lm2#L109085)
+- [`document\xml\xmlXIncludeFreeContext`](../../docs/core_catalog/bindings/document.lm2#L120445)
 
   Освободите context XInclude
 
-  **Форма вызова [`xmlXIncludeFreeContext`](../../docs/core_catalog/bindings/document.lm2#L109085):**
+  **Форма вызова [`xmlXIncludeFreeContext`](../../docs/core_catalog/bindings/document.lm2#L120445):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeFreeContext(input_ctxt)
@@ -1456,11 +1456,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7afb7be9afdb3b06).
 
-- [`document\xml\xmlXIncludeGetLastError`](../../docs/core_catalog/bindings/document.lm2#L109076)
+- [`document\xml\xmlXIncludeGetLastError`](../../docs/core_catalog/bindings/document.lm2#L120436)
 
   **Результат:** последний error code.
 
-  **Форма вызова [`xmlXIncludeGetLastError`](../../docs/core_catalog/bindings/document.lm2#L109076):**
+  **Форма вызова [`xmlXIncludeGetLastError`](../../docs/core_catalog/bindings/document.lm2#L120436):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeGetLastError(input_ctxt)
@@ -1472,13 +1472,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_64ba0307348ee735).
 
-- [`document\xml\xmlXIncludeNewContext`](../../docs/core_catalog/bindings/document.lm2#L107179)
+- [`document\xml\xmlXIncludeNewContext`](../../docs/core_catalog/bindings/document.lm2#L118539)
 
   контекстная обработка
 
   **Результат:** новый набор
 
-  **Форма вызова [`xmlXIncludeNewContext`](../../docs/core_catalog/bindings/document.lm2#L107179):**
+  **Форма вызова [`xmlXIncludeNewContext`](../../docs/core_catalog/bindings/document.lm2#L118539):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeNewContext(input_doc)
@@ -1490,13 +1490,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b1f76d10f91fca44).
 
-- [`document\xml\xmlXIncludeProcess`](../../docs/core_catalog/bindings/document.lm2#L107146)
+- [`document\xml\xmlXIncludeProcess`](../../docs/core_catalog/bindings/document.lm2#L118506)
 
   автономная обработка
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова [`xmlXIncludeProcess`](../../docs/core_catalog/bindings/document.lm2#L107146):**
+  **Форма вызова [`xmlXIncludeProcess`](../../docs/core_catalog/bindings/document.lm2#L118506):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeProcess(input_doc)
@@ -1508,13 +1508,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fe3a5f8bf493eb1d).
 
-- [`document\xml\xmlXIncludeProcessFlags`](../../docs/core_catalog/bindings/document.lm2#L101355)
+- [`document\xml\xmlXIncludeProcessFlags`](../../docs/core_catalog/bindings/document.lm2#L111575)
 
   Реализуйте замену XInclude в документе XML `doc`.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова [`xmlXIncludeProcessFlags`](../../docs/core_catalog/bindings/document.lm2#L101355):**
+  **Форма вызова [`xmlXIncludeProcessFlags`](../../docs/core_catalog/bindings/document.lm2#L111575):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeProcessFlags(input_doc input_flags)
@@ -1526,13 +1526,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_54f835528add937a).
 
-- [`document\xml\xmlXIncludeProcessFlagsData`](../../docs/core_catalog/bindings/document.lm2#L101422)
+- [`document\xml\xmlXIncludeProcessFlagsData`](../../docs/core_catalog/bindings/document.lm2#L111616)
 
   Реализуйте замену XInclude в документе XML `doc`.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова [`xmlXIncludeProcessFlagsData`](../../docs/core_catalog/bindings/document.lm2#L101422):**
+  **Форма вызова [`xmlXIncludeProcessFlagsData`](../../docs/core_catalog/bindings/document.lm2#L111616):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeProcessFlagsData(input_doc input_flags input_data)
@@ -1544,13 +1544,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_804314a11c15a16a).
 
-- [`document\xml\xmlXIncludeProcessNode`](../../docs/core_catalog/bindings/document.lm2#L106172)
+- [`document\xml\xmlXIncludeProcessNode`](../../docs/core_catalog/bindings/document.lm2#L116654)
 
   Реализуйте замену XInclude для данного поддерева, повторно используя информацию и данные, поступающие из данного context.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова [`xmlXIncludeProcessNode`](../../docs/core_catalog/bindings/document.lm2#L106172):**
+  **Форма вызова [`xmlXIncludeProcessNode`](../../docs/core_catalog/bindings/document.lm2#L116654):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeProcessNode(input_ctxt input_tree)
@@ -1562,13 +1562,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0ca24df80b2efd99).
 
-- [`document\xml\xmlXIncludeProcessTree`](../../docs/core_catalog/bindings/document.lm2#L107663)
+- [`document\xml\xmlXIncludeProcessTree`](../../docs/core_catalog/bindings/document.lm2#L119023)
 
   Реализуйте замену XInclude для данного поддерева.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова [`xmlXIncludeProcessTree`](../../docs/core_catalog/bindings/document.lm2#L107663):**
+  **Форма вызова [`xmlXIncludeProcessTree`](../../docs/core_catalog/bindings/document.lm2#L119023):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeProcessTree(input_tree)
@@ -1580,13 +1580,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_09be2b1e7c486444).
 
-- [`document\xml\xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/bindings/document.lm2#L102791)
+- [`document\xml\xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/bindings/document.lm2#L113148)
 
   Реализуйте замену XInclude для данного поддерева.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова [`xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/bindings/document.lm2#L102791):**
+  **Форма вызова [`xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/bindings/document.lm2#L113148):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeProcessTreeFlags(input_tree input_flags)
@@ -1598,13 +1598,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb00ba9e08a6f1dd).
 
-- [`document\xml\xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/bindings/document.lm2#L102808)
+- [`document\xml\xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/bindings/document.lm2#L113165)
 
   Реализуйте замену XInclude на узле XML `tree`.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова [`xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/bindings/document.lm2#L102808):**
+  **Форма вызова [`xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/bindings/document.lm2#L113165):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeProcessTreeFlagsData(input_tree input_flags input_data)
@@ -1616,11 +1616,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3cde7367f71fb5ab).
 
-- [`document\xml\xmlXIncludeSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L106143)
+- [`document\xml\xmlXIncludeSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L116683)
 
   Зарегистрируйте callback, которая будет вызываться при ошибках и предупреждениях. Если обработчик — NULL, обработчик ошибок будет деактивирован.
 
-  **Форма вызова [`xmlXIncludeSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L106143):**
+  **Форма вызова [`xmlXIncludeSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L116683):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeSetErrorHandler(input_ctxt input_handler input_data)
@@ -1632,13 +1632,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25211cfa64b2d51d).
 
-- [`document\xml\xmlXIncludeSetFlags`](../../docs/core_catalog/bindings/document.lm2#L106157)
+- [`document\xml\xmlXIncludeSetFlags`](../../docs/core_catalog/bindings/document.lm2#L116639)
 
   Установите flag, используемые для дальнейшей обработки ресурсов XML.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlXIncludeSetFlags`](../../docs/core_catalog/bindings/document.lm2#L106157):**
+  **Форма вызова [`xmlXIncludeSetFlags`](../../docs/core_catalog/bindings/document.lm2#L116639):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeSetFlags(input_ctxt input_flags)
@@ -1650,11 +1650,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ad6a8e4b00b6af49).
 
-- [`document\xml\xmlXIncludeSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L106128)
+- [`document\xml\xmlXIncludeSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L116668)
 
   Зарегистрируйте callback, которая будет вызываться для загрузки включенных документов.
 
-  **Форма вызова [`xmlXIncludeSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L106128):**
+  **Форма вызова [`xmlXIncludeSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L116668):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeSetResourceLoader(input_ctxt input_loader input_data)

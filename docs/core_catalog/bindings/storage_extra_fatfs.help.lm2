@@ -4,6 +4,7 @@ C99Help_storage_extra_fatfs:
     []char: component "storage_extra:fatfs"
     []char: revision "2026-12-06"
     []char: adapterFile "fs.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/storage_extra_fatfs.lmx"
     []char: methodGuide "help/storage_extra_fatfs.md#method-capi_59fbb6e1ff4223b9"
     Brief:
@@ -13,8 +14,8 @@ C99Help_storage_extra_fatfs:
         []char: nativeSymbol "f_read"
         []char: cDeclaration "FRESULT f_read ( FIL * fp , void * buff , UINT btr , UINT * br )"
         []char: nativeResult "FRESULT"
-        []char: resultModel "c.FRESULT"
-        []char: adapterResult "c.FRESULT"
+        []char: resultModel "FRESULT"
+        []char: adapterResult "FRESULT"
         []char: version "R0.16 + official patch 1 + patch 2 (2026-07-10) + official compact Unicode source"
         []char: license "LicenseRef-FatFs-ChaN"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -54,16 +55,16 @@ C99Help_storage_extra_fatfs:
             []char: meaning "A writable native UINT output slot for the byte count."
     ---
     Contracts:
-        ObserveBr :: (@c.FIL: input0; @: input1; c.UINT: input2; @c.UINT: input3; c.FRESULT: nativeResult; return: unsigned)
-        ObserveBuff03 :: (@c.FIL: input0; @: input1; c.UINT: input2; @c.UINT: input3; c.FRESULT: nativeResult; return: []u8)
+        ObserveBr :: (@fs\fatfs\FIL: input0; @: input1; fs\fatfs\UINT: input2; @fs\fatfs\UINT: input3; fs\fatfs\FRESULT: nativeResult; return: uint)
+        ObserveBuff03 :: (@fs\fatfs\FIL: input0; @: input1; fs\fatfs\UINT: input2; @fs\fatfs\UINT: input3; fs\fatfs\FRESULT: nativeResult; return: []uint8_t)
     ---
     Examples:
         usage:
-            @c.FIL: fp
+            @fs\fatfs\FIL: fp
             @: buff
-            c.UINT: btr
-            @c.UINT: br
-            return: c.FRESULT
+            fs\fatfs\UINT: btr
+            @fs\fatfs\UINT: br
+            return: fs\fatfs\FRESULT
             run:
                 return: fs\f_read(fp buff btr br)
     ---
@@ -77,18 +78,18 @@ C99Help_storage_extra_fatfs:
         observationBr:
             []char: argument "observeBr"
             []char: meaning "EOF truncates the requested count to the three bytes actually available."
-            []char: resultType "unsigned"
+            []char: resultType "uint"
             []char: expected "3"
         observationBuff03:
             []char: argument "observeBuff03"
             []char: meaning "The file's exact bytes; the API does not append a string terminator. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-            []char: resultType "[]u8"
+            []char: resultType "[]uint8_t"
             []char: expected "[76, 77, 88]"
         behavior:
-            @c.FIL: fp
+            @fs\fatfs\FIL: fp
             @: buff
-            c.UINT: btr
-            @c.UINT: br
+            fs\fatfs\UINT: btr
+            @fs\fatfs\UINT: br
             @C99Help_storage_extra_fatfs\Contracts\ObserveBr: observeBr
             @C99Help_storage_extra_fatfs\Contracts\ObserveBuff03: observeBuff03
             return: int
@@ -96,17 +97,17 @@ C99Help_storage_extra_fatfs:
                 throws: copy(@observeBr\throws) copy(@observeBuff03\throws)
                 @C99Help_storage_extra_fatfs\Contracts\ObserveBr: savedBr observeBr
                 @C99Help_storage_extra_fatfs\Contracts\ObserveBuff03: savedBuff03 observeBuff03
-                @c.FIL: input00_00 fp
+                @fs\fatfs\FIL: input00_00 fp
                 @: input00_01 buff
-                c.UINT: input00_02 btr
-                @c.UINT: input00_03 br
-                c.FRESULT: actual00 C99Help_storage_extra_fatfs\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
+                fs\fatfs\UINT: input00_02 btr
+                @fs\fatfs\UINT: input00_03 br
+                fs\fatfs\FRESULT: actual00 C99Help_storage_extra_fatfs\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (0)
                     return: 0
-                unsigned: observed0Br savedBr(input00_00 input00_01 input00_02 input00_03 actual00)
+                uint: observed0Br savedBr(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: observed0Br != (3)
                     return: 0
-                []u8: observed0Buff03 savedBuff03(input00_00 input00_01 input00_02 input00_03 actual00)
+                []uint8_t: observed0Buff03 savedBuff03(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: length(observed0Buff03) != 3
                     return: 0
                 if: observed0Buff03[0] != 76

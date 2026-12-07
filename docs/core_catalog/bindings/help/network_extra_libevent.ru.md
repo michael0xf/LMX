@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
-| `g` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
+| `bev` | `@struct_bufferevent` | — |
+| `g` | `@struct_bufferevent_rate_limit_group` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_add_to_rate_limit_group ( struct bufferevent * bev , struct bufferevent_rate_limit_group * g )
@@ -27,9 +29,9 @@ EVENT2_EXPORT_SYMBOL int bufferevent_add_to_rate_limit_group ( struct buffereven
 
 Возвращайте 0 в случае успеха и -1 в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_add_to_rate_limit_group`](../net.lm2#L9816):**
+**Форма вызова [`bufferevent_add_to_rate_limit_group`](../net.lm2#L12066):**
 
 ```lm2
 net\event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
@@ -47,8 +49,10 @@ net\event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base, возвращаемый event_init() |
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | структура bufferevent, возвращаемая bufferevent_new() или bufferevent_socket_new() |
+| `base` | `@struct_event_base` | event_base, возвращаемый event_init() |
+| `bufev` | `@struct_bufferevent` | структура bufferevent, возвращаемая bufferevent_new() или bufferevent_socket_new() |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_base_set ( struct event_base * base , struct bufferevent * bufev )
@@ -64,7 +68,7 @@ XXXX Должны ли это поддерживать события, не от
 
 см.: bufferevent_new()
 
-**Форма вызова [`bufferevent_base_set`](../net.lm2#L11754):**
+**Форма вызова [`bufferevent_base_set`](../net.lm2#L13814):**
 
 ```lm2
 net\event\libevent\bufferevent_base_set(input_base input_bufev)
@@ -82,7 +86,9 @@ net\event\libevent\bufferevent_base_set(input_base input_bufev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие для уменьшения счетчика ссылок |
+| `bufev` | `@struct_bufferevent` | буферное событие для уменьшения счетчика ссылок |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_decref ( struct bufferevent * bufev )
@@ -94,7 +100,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decref ( struct bufferevent * bufev )
 
 **Результат:** 1, если событие буфера было освобождено, в противном случае 0 (ссылка все еще присутствует)
 
-**Форма вызова [`bufferevent_decref`](../net.lm2#L8420):**
+**Форма вызова [`bufferevent_decref`](../net.lm2#L15769):**
 
 ```lm2
 net\event\libevent\bufferevent_decref(input_bufev)
@@ -112,16 +118,18 @@ net\event\libevent\bufferevent_decref(input_bufev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
-| `decr` | `c.ev_ssize_t` | — |
+| `bev` | `@struct_bufferevent` | — |
+| `decr` | `ev_ssize_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_decrement_read_limit ( struct bufferevent * bev , ev_ssize_t decr )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_decrement_read_limit`](../net.lm2#L9737):**
+**Форма вызова [`bufferevent_decrement_read_limit`](../net.lm2#L11867):**
 
 ```lm2
 net\event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
@@ -141,16 +149,18 @@ net\event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
-| `decr` | `c.ev_ssize_t` | — |
+| `bev` | `@struct_bufferevent` | — |
+| `decr` | `ev_ssize_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_decrement_write_limit ( struct bufferevent * bev , ev_ssize_t decr )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_decrement_write_limit`](../net.lm2#L9743):**
+**Форма вызова [`bufferevent_decrement_write_limit`](../net.lm2#L11873):**
 
 ```lm2
 net\event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
@@ -170,8 +180,10 @@ net\event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, которое нужно отключить |
-| `event` | `c.short` | любая комбинация EV_READ \| EV_WRITE. |
+| `bufev` | `@struct_bufferevent` | буферное событие, которое нужно отключить |
+| `event` | `short` | любая комбинация EV_READ \| EV_WRITE. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_disable ( struct bufferevent * bufev , short event )
@@ -183,7 +195,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_disable ( struct bufferevent * bufev , shor
 
 см.: bufferevent_enable()
 
-**Форма вызова [`bufferevent_disable`](../net.lm2#L9923):**
+**Форма вызова [`bufferevent_disable`](../net.lm2#L12138):**
 
 ```lm2
 net\event\libevent\bufferevent_disable(input_bufev input_event)
@@ -201,8 +213,10 @@ net\event\libevent\bufferevent_disable(input_bufev input_event)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, которое нужно включить |
-| `event` | `c.short` | любая комбинация EV_READ \| EV_WRITE. |
+| `bufev` | `@struct_bufferevent` | буферное событие, которое нужно включить |
+| `event` | `short` | любая комбинация EV_READ \| EV_WRITE. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_enable ( struct bufferevent * bufev , short event )
@@ -214,7 +228,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_enable ( struct bufferevent * bufev , short
 
 см.: bufferevent_disable()
 
-**Форма вызова [`bufferevent_enable`](../net.lm2#L9931):**
+**Форма вызова [`bufferevent_enable`](../net.lm2#L12146):**
 
 ```lm2
 net\event\libevent\bufferevent_enable(input_bufev input_event)
@@ -232,12 +246,14 @@ net\event\libevent\bufferevent_enable(input_bufev input_event)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `underlying` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | базовое буферное событие. |
-| `input_filter` | `c.bufferevent_filter_cb` | Фильтр, применяемый к данным, которые мы читаем из базового буферного события. |
-| `output_filter` | `c.bufferevent_filter_cb` | Фильтр, применяемый к данным, которые мы записываем в базовое буферное событие. |
+| `underlying` | `@struct_bufferevent` | базовое буферное событие. |
+| `input_filter` | `bufferevent_filter_cb` | Фильтр, применяемый к данным, которые мы читаем из базового буферного события. |
+| `output_filter` | `bufferevent_filter_cb` | Фильтр, применяемый к данным, которые мы записываем в базовое буферное событие. |
 | `options` | `int` | Битовое поле опций буферного события. |
-| `free_context` | `c.lmx_network_extra_libevent_void_void_fd48c7156c` | function, используемая для освобождения context фильтра при освобождении этого буферного события. |
+| `free_context` | `bufferevent_filter_new_free_context_callback` | function, используемая для освобождения context фильтра при освобождении этого буферного события. |
 | `ctx` | `@` | pointer context для передачи function фильтра. |
+
+**Тип результата LMX:** `@struct_bufferevent`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_filter_new ( struct bufferevent * underlying , bufferevent_filter_cb input_filter , bufferevent_filter_cb output_filter , int options , void ( * free_context ) ( void * ) , void * ctx )
@@ -245,9 +261,9 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_filter_new ( struct buffer
 
 Выделите новое буферное событие фильтрации поверх существующего буферного события.
 
-**Native result:** `struct bufferevent *`.
+**Нативный результат:** `struct bufferevent *`.
 
-**Форма вызова [`bufferevent_filter_new`](../net.lm2#L9725):**
+**Форма вызова [`bufferevent_filter_new`](../net.lm2#L11839):**
 
 ```lm2
 net\event\libevent\bufferevent_filter_new(input_underlying input_input_filter input_output_filter input_options input_free_context input_ctx)
@@ -265,9 +281,11 @@ net\event\libevent\bufferevent_filter_new(input_underlying input_input_filter in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | object буферного события |
-| `iotype` | `c.short` | либо EV_READ, либо EV_WRITE, либо оба. |
-| `mode` | `c.lmx_network_extra_libevent_enum_bufferevent_flush_mode_9c82347a10` | либо BEV_NORMAL, либо BEV_FLUSH, либо BEV_FINISHED |
+| `bufev` | `@struct_bufferevent` | object буферного события |
+| `iotype` | `short` | либо EV_READ, либо EV_WRITE, либо оба. |
+| `mode` | `enum_bufferevent_flush_mode` | либо BEV_NORMAL, либо BEV_FLUSH, либо BEV_FINISHED |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_flush ( struct bufferevent * bufev , short iotype , enum bufferevent_flush_mode mode )
@@ -277,7 +295,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_flush ( struct bufferevent * bufev , short 
 
 **Результат:** -1 в случае сбоя, 0, если данные не были созданы, 1, если данные были созданы
 
-**Форма вызова [`bufferevent_flush`](../net.lm2#L9909):**
+**Форма вызова [`bufferevent_flush`](../net.lm2#L12162):**
 
 ```lm2
 net\event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
@@ -295,7 +313,7 @@ net\event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | structure буфера событий, которую необходимо освободить. |
+| `bufev` | `@struct_bufferevent` | structure буфера событий, которую необходимо освободить. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_free ( struct bufferevent * bufev )
@@ -305,9 +323,9 @@ EVENT2_EXPORT_SYMBOL void bufferevent_free ( struct bufferevent * bufev )
 
 Если в буфере события есть ожидающие записи данные, они, вероятно, не будут сброшены до освобождения буферного события.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_free`](../net.lm2#L8429):**
+**Форма вызова [`bufferevent_free`](../net.lm2#L15817):**
 
 ```lm2
 net\event\libevent\bufferevent_free(input_bufev)
@@ -325,7 +343,9 @@ net\event\libevent\bufferevent_free(input_bufev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bev` | `@struct_bufferevent` | — |
+
+**Тип результата LMX:** `@struct_event_base`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * bufferevent_get_base ( struct bufferevent * bev )
@@ -333,9 +353,9 @@ EVENT2_EXPORT_SYMBOL struct event_base * bufferevent_get_base ( struct buffereve
 
 Вернуть event_base, используемый буферным событием.
 
-**Native result:** `struct event_base *`.
+**Нативный результат:** `struct event_base *`.
 
-**Форма вызова [`bufferevent_get_base`](../net.lm2#L8309):**
+**Форма вызова [`bufferevent_get_base`](../net.lm2#L15726):**
 
 ```lm2
 net\event\libevent\bufferevent_get_base(input_bev)
@@ -353,7 +373,9 @@ net\event\libevent\bufferevent_get_base(input_bev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие для проверки |
+| `bufev` | `@struct_bufferevent` | буферное событие для проверки |
+
+**Тип результата LMX:** `short`.
 
 ```c
 EVENT2_EXPORT_SYMBOL short bufferevent_get_enabled ( struct bufferevent * bufev )
@@ -363,7 +385,7 @@ EVENT2_EXPORT_SYMBOL short bufferevent_get_enabled ( struct bufferevent * bufev 
 
 **Результат:** Комбинация EV_READ | EV_WRITE
 
-**Форма вызова [`bufferevent_get_enabled`](../net.lm2#L8409):**
+**Форма вызова [`bufferevent_get_enabled`](../net.lm2#L15808):**
 
 ```lm2
 net\event\libevent\bufferevent_get_enabled(input_bufev)
@@ -381,7 +403,9 @@ net\event\libevent\bufferevent_get_enabled(input_bufev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, из которого можно получить evbuffer |
+| `bufev` | `@struct_bufferevent` | буферное событие, из которого можно получить evbuffer |
+
+**Тип результата LMX:** `@struct_evbuffer`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_input ( struct bufferevent * bufev )
@@ -393,7 +417,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_input ( struct buffereven
 
 **Результат:** object evbuffer для input buffer
 
-**Форма вызова [`bufferevent_get_input`](../net.lm2#L8381):**
+**Форма вызова [`bufferevent_get_input`](../net.lm2#L15780):**
 
 ```lm2
 net\event\libevent\bufferevent_get_input(input_bufev)
@@ -411,7 +435,9 @@ net\event\libevent\bufferevent_get_input(input_bufev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bev` | `@struct_bufferevent` | — |
+
+**Тип результата LMX:** `ev_ssize_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_read ( struct bufferevent * bev )
@@ -419,9 +445,9 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_read ( struct buffere
 
 Получите текущий предел размера для одной операции чтения.
 
-**Native result:** `ev_ssize_t`.
+**Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_get_max_single_read`](../net.lm2#L8258):**
+**Форма вызова [`bufferevent_get_max_single_read`](../net.lm2#L15657):**
 
 ```lm2
 net\event\libevent\bufferevent_get_max_single_read(input_bev)
@@ -439,7 +465,9 @@ net\event\libevent\bufferevent_get_max_single_read(input_bev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bev` | `@struct_bufferevent` | — |
+
+**Тип результата LMX:** `ev_ssize_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_write ( struct bufferevent * bev )
@@ -447,9 +475,9 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_write ( struct buffer
 
 Получите текущий предел размера для одной операции записи.
 
-**Native result:** `ev_ssize_t`.
+**Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_get_max_single_write`](../net.lm2#L8264):**
+**Форма вызова [`bufferevent_get_max_single_write`](../net.lm2#L15663):**
 
 ```lm2
 net\event\libevent\bufferevent_get_max_single_write(input_bev)
@@ -467,15 +495,17 @@ net\event\libevent\bufferevent_get_max_single_write(input_bev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bev` | `@struct_bufferevent` | — |
+
+**Тип результата LMX:** `ev_ssize_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_to_read ( struct bufferevent * bev )
 ```
 
-**Native result:** `ev_ssize_t`.
+**Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_get_max_to_read`](../net.lm2#L8269):**
+**Форма вызова [`bufferevent_get_max_to_read`](../net.lm2#L15668):**
 
 ```lm2
 net\event\libevent\bufferevent_get_max_to_read(input_bev)
@@ -495,15 +525,17 @@ net\event\libevent\bufferevent_get_max_to_read(input_bev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bev` | `@struct_bufferevent` | — |
+
+**Тип результата LMX:** `ev_ssize_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_to_write ( struct bufferevent * bev )
 ```
 
-**Native result:** `ev_ssize_t`.
+**Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_get_max_to_write`](../net.lm2#L8274):**
+**Форма вызова [`bufferevent_get_max_to_write`](../net.lm2#L15673):**
 
 ```lm2
 net\event\libevent\bufferevent_get_max_to_write(input_bev)
@@ -523,7 +555,9 @@ net\event\libevent\bufferevent_get_max_to_write(input_bev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bev` | `@struct_bufferevent` | — |
+
+**Тип результата LMX:** `ulong`.
 
 ```c
 EVENT2_EXPORT_SYMBOL unsigned long bufferevent_get_openssl_error ( struct bufferevent * bev )
@@ -531,9 +565,9 @@ EVENT2_EXPORT_SYMBOL unsigned long bufferevent_get_openssl_error ( struct buffer
 
 Возвращает самую последнюю ошибку OpenSSL, зарегистрированную в событии буфера SSL.
 
-**Native result:** `unsigned long`.
+**Нативный результат:** `unsigned long`.
 
-**Форма вызова [`bufferevent_get_openssl_error`](../net.lm2#L8319):**
+**Форма вызова [`bufferevent_get_openssl_error`](../net.lm2#L15736):**
 
 ```lm2
 net\event\libevent\bufferevent_get_openssl_error(input_bev)
@@ -551,7 +585,9 @@ net\event\libevent\bufferevent_get_openssl_error(input_bev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, из которого можно получить evbuffer |
+| `bufev` | `@struct_bufferevent` | буферное событие, из которого можно получить evbuffer |
+
+**Тип результата LMX:** `@struct_evbuffer`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_output ( struct bufferevent * bufev )
@@ -565,7 +601,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_output ( struct buffereve
 
 **Результат:** object evbuffer для output buffer
 
-**Форма вызова [`bufferevent_get_output`](../net.lm2#L8388):**
+**Форма вызова [`bufferevent_get_output`](../net.lm2#L15787):**
 
 ```lm2
 net\event\libevent\bufferevent_get_output(input_bufev)
@@ -583,7 +619,9 @@ net\event\libevent\bufferevent_get_output(input_bufev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_readonly_struct_bufferevent_d7782f0786` | — |
+| `bufev` | `@const_struct_bufferevent` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_get_priority ( const struct bufferevent * bufev )
@@ -593,9 +631,9 @@ EVENT2_EXPORT_SYMBOL int bufferevent_get_priority ( const struct bufferevent * b
 
 Поддерживается только для событий буфера socket.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_get_priority`](../net.lm2#L7990):**
+**Форма вызова [`bufferevent_get_priority`](../net.lm2#L15378):**
 
 ```lm2
 net\event\libevent\bufferevent_get_priority(input_bufev)
@@ -613,7 +651,9 @@ net\event\libevent\bufferevent_get_priority(input_bufev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bev` | `@struct_bufferevent` | — |
+
+**Тип результата LMX:** `ev_ssize_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_read_limit ( struct bufferevent * bev )
@@ -621,9 +661,9 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_read_limit ( struct bufferevent 
 
 В большинстве случаев вы не захотите использовать эту function изнутри libevent; bufferevent_get_read_max_() скорее всего то, что вам нужно.
 
-**Native result:** `ev_ssize_t`.
+**Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_get_read_limit`](../net.lm2#L8281):**
+**Форма вызова [`bufferevent_get_read_limit`](../net.lm2#L15680):**
 
 ```lm2
 net\event\libevent\bufferevent_get_read_limit(input_bev)
@@ -641,15 +681,17 @@ net\event\libevent\bufferevent_get_read_limit(input_bev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_readonly_struct_bufferevent_d7782f0786` | — |
+| `bev` | `@const_struct_bufferevent` | — |
+
+**Тип результата LMX:** `@const_struct_ev_token_bucket_cfg`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const struct ev_token_bucket_cfg * bufferevent_get_token_bucket_cfg ( const struct bufferevent * bev )
 ```
 
-**Native result:** `const struct ev_token_bucket_cfg *`.
+**Нативный результат:** `const struct ev_token_bucket_cfg *`.
 
-**Форма вызова [`bufferevent_get_token_bucket_cfg`](../net.lm2#L7980):**
+**Форма вызова [`bufferevent_get_token_bucket_cfg`](../net.lm2#L15368):**
 
 ```lm2
 net\event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
@@ -669,7 +711,9 @@ net\event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bufev` | `@struct_bufferevent` | — |
+
+**Тип результата LMX:** `@struct_bufferevent`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_get_underlying ( struct bufferevent * bufev )
@@ -677,9 +721,9 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_get_underlying ( struct bu
 
 Возвращает базовое событие буфера, связанное с событием буфера (если событие буфера является оболочкой), или NULL, если базовое событие буфера отсутствует.
 
-**Native result:** `struct bufferevent *`.
+**Нативный результат:** `struct bufferevent *`.
 
-**Форма вызова [`bufferevent_get_underlying`](../net.lm2#L8370):**
+**Форма вызова [`bufferevent_get_underlying`](../net.lm2#L15747):**
 
 ```lm2
 net\event\libevent\bufferevent_get_underlying(input_bufev)
@@ -697,7 +741,9 @@ net\event\libevent\bufferevent_get_underlying(input_bufev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bev` | `@struct_bufferevent` | — |
+
+**Тип результата LMX:** `ev_ssize_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_write_limit ( struct bufferevent * bev )
@@ -705,9 +751,9 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_write_limit ( struct bufferevent
 
 Чаще всего вы не захотите использовать эту function изнутри libevent; bufferevent_get_write_max_() скорее всего то, что вам нужно.
 
-**Native result:** `ev_ssize_t`.
+**Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_get_write_limit`](../net.lm2#L8288):**
+**Форма вызова [`bufferevent_get_write_limit`](../net.lm2#L15687):**
 
 ```lm2
 net\event\libevent\bufferevent_get_write_limit(input_bev)
@@ -725,10 +771,10 @@ net\event\libevent\bufferevent_get_write_limit(input_bev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие для проверки. |
-| `readcb_ptr` | `@c.bufferevent_data_cb` | если readcb_ptr не имеет значения NULL, *readcb_ptr устанавливается в текущий callback чтения для события буфера. |
-| `writecb_ptr` | `@c.bufferevent_data_cb` | если writecb_ptr не имеет значения NULL, *writecb_ptr устанавливается в текущий callback записи для события буфера. |
-| `eventcb_ptr` | `@c.bufferevent_event_cb` | если eventcb_ptr не имеет значения NULL, *eventcb_ptr устанавливается на callback текущего события для буферного события. |
+| `bufev` | `@struct_bufferevent` | буферное событие для проверки. |
+| `readcb_ptr` | `@bufferevent_data_cb` | если readcb_ptr не имеет значения NULL, *readcb_ptr устанавливается в текущий callback чтения для события буфера. |
+| `writecb_ptr` | `@bufferevent_data_cb` | если writecb_ptr не имеет значения NULL, *writecb_ptr устанавливается в текущий callback записи для события буфера. |
+| `eventcb_ptr` | `@bufferevent_event_cb` | если eventcb_ptr не имеет значения NULL, *eventcb_ptr устанавливается на callback текущего события для буферного события. |
 | `cbarg_ptr` | `@@` | если cbarg_ptr не имеет значения NULL, *cbarg_ptr устанавливается в текущий argument callback для буферного события. |
 
 ```c
@@ -737,11 +783,11 @@ EVENT2_EXPORT_SYMBOL void bufferevent_getcb ( struct bufferevent * bufev , buffe
 
 Получает callback для буферного события.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: buffervent_setcb()
 
-**Форма вызова [`bufferevent_getcb`](../net.lm2#L10034):**
+**Форма вызова [`bufferevent_getcb`](../net.lm2#L12021):**
 
 ```lm2
 net\event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
@@ -759,7 +805,9 @@ net\event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bufev` | `@struct_bufferevent` | — |
+
+**Тип результата LMX:** `evutil_socket_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL evutil_socket_t bufferevent_getfd ( struct bufferevent * bufev )
@@ -767,9 +815,9 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t bufferevent_getfd ( struct bufferevent * bu
 
 Возвращает file descriptor, связанный с событием буфера, или -1, если с событием буфера не связан ни один file descriptor.
 
-**Native result:** `evutil_socket_t`.
+**Нативный результат:** `evutil_socket_t`.
 
-**Форма вызова [`bufferevent_getfd`](../net.lm2#L8359):**
+**Форма вызова [`bufferevent_getfd`](../net.lm2#L15758):**
 
 ```lm2
 net\event\libevent\bufferevent_getfd(input_bufev)
@@ -787,10 +835,12 @@ net\event\libevent\bufferevent_getfd(input_bufev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, которое нужно проверить |
-| `events` | `c.short` | EV_READ или EV_WRITE |
+| `bufev` | `@struct_bufferevent` | буферное событие, которое нужно проверить |
+| `events` | `short` | EV_READ или EV_WRITE |
 | `lowmark` | `@size_t` | получает нижний водяной знак, если не NULL |
 | `highmark` | `@size_t` | получает верхний водяной знак, если не NULL |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_getwatermark ( struct bufferevent * bufev , short events , size_t * lowmark , size_t * highmark )
@@ -798,9 +848,9 @@ EVENT2_EXPORT_SYMBOL int bufferevent_getwatermark ( struct bufferevent * bufev ,
 
 Извлекает водяные знаки для событий чтения или записи. Возвращает ненулевое значение, если события содержат не только EV_READ или EV_WRITE. Возвращает ноль, если события равны EV_READ или EV_WRITE.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_getwatermark`](../net.lm2#L9893):**
+**Форма вызова [`bufferevent_getwatermark`](../net.lm2#L12207):**
 
 ```lm2
 net\event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowmark input_highmark)
@@ -818,7 +868,7 @@ net\event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowma
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие для увеличения счетчика ссылок |
+| `bufev` | `@struct_bufferevent` | буферное событие для увеличения счетчика ссылок |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_incref ( struct bufferevent * bufev )
@@ -826,9 +876,9 @@ EVENT2_EXPORT_SYMBOL void bufferevent_incref ( struct bufferevent * bufev )
 
 Открытый интерфейс для ручного увеличения reference count буферного события. Это полезно в ситуациях, когда пользователь может ссылаться на буферное событие где-то еще (неизвестно libevent).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_incref`](../net.lm2#L8436):**
+**Форма вызова [`bufferevent_incref`](../net.lm2#L15824):**
 
 ```lm2
 net\event\libevent\bufferevent_incref(input_bufev)
@@ -846,7 +896,7 @@ net\event\libevent\bufferevent_incref(input_bufev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bufev` | `@struct_bufferevent` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_lock ( struct bufferevent * bufev )
@@ -856,9 +906,9 @@ EVENT2_EXPORT_SYMBOL void bufferevent_lock ( struct bufferevent * bufev )
 
 Только для использования пользовательскими программами; внутри мы должны вызывать либо bufferevent_incref_and_lock_(), либо BEV_LOCK.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_lock`](../net.lm2#L8442):**
+**Форма вызова [`bufferevent_lock`](../net.lm2#L15830):**
 
 ```lm2
 net\event\libevent\bufferevent_lock(input_bufev)
@@ -876,11 +926,13 @@ net\event\libevent\bufferevent_lock(input_bufev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `c.evutil_socket_t` | file descriptor, из которого считываются и записываются данные. Этот file descriptor не может быть каналом (2). |
-| `readcb` | `c.evbuffercb` | callback для вызова, когда есть данные для чтения, или NULL, если callback не требуется |
-| `writecb` | `c.evbuffercb` | callback для вызова, когда file descriptor готов к записи, или NULL, если callback не требуется |
-| `errorcb` | `c.everrorcb` | callback для вызова при возникновении ошибки в file descriptor |
+| `fd` | `evutil_socket_t` | file descriptor, из которого считываются и записываются данные. Этот file descriptor не может быть каналом (2). |
+| `readcb` | `evbuffercb` | callback для вызова, когда есть данные для чтения, или NULL, если callback не требуется |
+| `writecb` | `evbuffercb` | callback для вызова, когда file descriptor готов к записи, или NULL, если callback не требуется |
+| `errorcb` | `everrorcb` | callback для вызова при возникновении ошибки в file descriptor |
 | `cbarg` | `@` | argument, который будет передан каждому из callback (readcb, writecb и errorcb) |
+
+**Тип результата LMX:** `@struct_bufferevent`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_new ( evutil_socket_t fd , evbuffercb readcb , evbuffercb writecb , everrorcb errorcb , void * cbarg )
@@ -906,7 +958,7 @@ Libevent предоставляет абстракцию поверх обычн
 
 см.: bufferevent_base_set(), bufferevent_free()
 
-**Форма вызова [`bufferevent_new`](../net.lm2#L9322):**
+**Форма вызова [`bufferevent_new`](../net.lm2#L11425):**
 
 ```lm2
 net\event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
@@ -924,11 +976,13 @@ net\event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_err
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base для использования для обнаружения чтения и записи.  Оно также должно быть основой для базового буферного события. |
-| `underlying` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | Розетка для этого SSL |
-| `ssl` | `c.lmx_network_extra_libevent_struct_ssl_st_225fd09fe2` | object SSL* из openssl. |
-| `state` | `c.lmx_network_extra_libevent_enum_bufferevent_ssl_state_6456aabc8b` | Текущее состояние соединения SSL |
+| `base` | `@struct_event_base` | event_base для использования для обнаружения чтения и записи.  Оно также должно быть основой для базового буферного события. |
+| `underlying` | `@struct_bufferevent` | Розетка для этого SSL |
+| `ssl` | `@struct_ssl_st` | object SSL* из openssl. |
+| `state` | `enum_bufferevent_ssl_state` | Текущее состояние соединения SSL |
 | `options` | `int` | Один или несколько bufferevent_options |
+
+**Тип результата LMX:** `@struct_bufferevent`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_filter_new ( struct event_base * base , struct bufferevent * underlying , struct ssl_st * ssl , enum bufferevent_ssl_state state , int options )
@@ -938,7 +992,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_filter_new ( struc
 
 **Результат:** Новое событие буфера в случае успеха или NULL в случае неудачи.
 
-**Форма вызова [`bufferevent_openssl_filter_new`](../net.lm2#L11670):**
+**Форма вызова [`bufferevent_openssl_filter_new`](../net.lm2#L13835):**
 
 ```lm2
 net\event\libevent\bufferevent_openssl_filter_new(input_base input_underlying input_ssl input_state input_options)
@@ -956,7 +1010,9 @@ net\event\libevent\bufferevent_openssl_filter_new(input_base input_underlying in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bev` | `@struct_bufferevent` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_openssl_get_allow_dirty_shutdown ( struct bufferevent * bev )
@@ -971,9 +1027,9 @@ EVENT2_EXPORT_SYMBOL int bufferevent_openssl_get_allow_dirty_shutdown ( struct b
 (Обратите внимание, что если протокол < SSLv3, вы всегда получите BEV_EVENT_EOF, поскольку SSL 2  и более ранние версии не могут распознать безопасный
 соединение близко от грязного.  Это одна из причин (среди многих) не использовать SSL 2.).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_openssl_get_allow_dirty_shutdown`](../net.lm2#L8329):**
+**Форма вызова [`bufferevent_openssl_get_allow_dirty_shutdown`](../net.lm2#L15697):**
 
 ```lm2
 net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
@@ -991,7 +1047,9 @@ net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bufev` | `@struct_bufferevent` | — |
+
+**Тип результата LMX:** `@struct_ssl_st`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct ssl_st * bufferevent_openssl_get_ssl ( struct bufferevent * bufev )
@@ -999,9 +1057,9 @@ EVENT2_EXPORT_SYMBOL struct ssl_st * bufferevent_openssl_get_ssl ( struct buffer
 
 Верните базовый object openssl SSL * для события буфера SSL.
 
-**Native result:** `struct ssl_st *`.
+**Нативный результат:** `struct ssl_st *`.
 
-**Форма вызова [`bufferevent_openssl_get_ssl`](../net.lm2#L8398):**
+**Форма вызова [`bufferevent_openssl_get_ssl`](../net.lm2#L15797):**
 
 ```lm2
 net\event\libevent\bufferevent_openssl_get_ssl(input_bufev)
@@ -1019,16 +1077,16 @@ net\event\libevent\bufferevent_openssl_get_ssl(input_bufev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bev` | `@struct_bufferevent` | — |
 | `allow_dirty_shutdown` | `int` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_openssl_set_allow_dirty_shutdown ( struct bufferevent * bev , int allow_dirty_shutdown )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_openssl_set_allow_dirty_shutdown`](../net.lm2#L9985):**
+**Форма вызова [`bufferevent_openssl_set_allow_dirty_shutdown`](../net.lm2#L11897):**
 
 ```lm2
 net\event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(input_bev input_allow_dirty_shutdown)
@@ -1048,11 +1106,13 @@ net\event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(input_bev input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base для использования для обнаружения чтения и записи. |
-| `fd` | `c.evutil_socket_t` | Розетка для этого SSL |
-| `ssl` | `c.lmx_network_extra_libevent_struct_ssl_st_225fd09fe2` | object SSL* из openssl. |
-| `state` | `c.lmx_network_extra_libevent_enum_bufferevent_ssl_state_6456aabc8b` | Текущее состояние соединения SSL |
+| `base` | `@struct_event_base` | event_base для использования для обнаружения чтения и записи. |
+| `fd` | `evutil_socket_t` | Розетка для этого SSL |
+| `ssl` | `@struct_ssl_st` | object SSL* из openssl. |
+| `state` | `enum_bufferevent_ssl_state` | Текущее состояние соединения SSL |
 | `options` | `int` | Один или несколько bufferevent_options |
+
+**Тип результата LMX:** `@struct_bufferevent`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_socket_new ( struct event_base * base , evutil_socket_t fd , struct ssl_st * ssl , enum bufferevent_ssl_state state , int options )
@@ -1062,7 +1122,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_socket_new ( struc
 
 **Результат:** Новое буферное событие в случае успеха или NULL в случае неудачи.
 
-**Форма вызова [`bufferevent_openssl_socket_new`](../net.lm2#L11607):**
+**Форма вызова [`bufferevent_openssl_socket_new`](../net.lm2#L13625):**
 
 ```lm2
 net\event\libevent\bufferevent_openssl_socket_new(input_base input_fd input_ssl input_state input_options)
@@ -1080,7 +1140,9 @@ net\event\libevent\bufferevent_openssl_socket_new(input_base input_fd input_ssl 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bev` | `@struct_bufferevent` | — |
+
+**Тип результата LMX:** `@struct_bufferevent`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_pair_get_partner ( struct bufferevent * bev )
@@ -1088,9 +1150,9 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_pair_get_partner ( struct 
 
 Учитывая одно буферное событие, возвращенное bufferevent_pair_new(), возвращает другое, если оно все еще существует. В противном случае возвращается NULL.
 
-**Native result:** `struct bufferevent *`.
+**Нативный результат:** `struct bufferevent *`.
 
-**Форма вызова [`bufferevent_pair_get_partner`](../net.lm2#L8299):**
+**Форма вызова [`bufferevent_pair_get_partner`](../net.lm2#L15647):**
 
 ```lm2
 net\event\libevent\bufferevent_pair_get_partner(input_bev)
@@ -1108,9 +1170,11 @@ net\event\libevent\bufferevent_pair_get_partner(input_bev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | База событий для связи с парой сокетов. |
+| `base` | `@struct_event_base` | База событий для связи с парой сокетов. |
 | `options` | `int` | Набор опций для этого буферного события |
-| `pair` | `c.lmx_network_extra_libevent_struct_bufferevent_2_e9f573fee7` | pointer на array, в котором будут храниться два новых object bufferevent. |
+| `pair` | `struct_bufferevent_ptr_array_2` | pointer на array, в котором будут храниться два новых object bufferevent. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_pair_new ( struct event_base * base , int options , struct bufferevent * pair [ 2 ] )
@@ -1120,7 +1184,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_pair_new ( struct event_base * base , int o
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`bufferevent_pair_new`](../net.lm2#L11875):**
+**Форма вызова [`bufferevent_pair_new`](../net.lm2#L13744):**
 
 ```lm2
 net\event\libevent\bufferevent_pair_new(input_base input_options input_pair)
@@ -1138,8 +1202,10 @@ net\event\libevent\bufferevent_pair_new(input_base input_options input_pair)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | структура буфера событий |
+| `bufev` | `@struct_bufferevent` | структура буфера событий |
 | `pri` | `int` | приоритет, который будет присвоен |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_priority_set ( struct bufferevent * bufev , int pri )
@@ -1153,7 +1219,7 @@ XXXX Должны ли это поддерживать события, не от
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`bufferevent_priority_set`](../net.lm2#L9998):**
+**Форма вызова [`bufferevent_priority_set`](../net.lm2#L11910):**
 
 ```lm2
 net\event\libevent\bufferevent_priority_set(input_bufev input_pri)
@@ -1171,16 +1237,18 @@ net\event\libevent\bufferevent_priority_set(input_bufev input_pri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
-| `arg2` | `c.ev_ssize_t` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
+| `arg2` | `ev_ssize_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_decrement_read ( struct bufferevent_rate_limit_group * , ev_ssize_t )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_rate_limit_group_decrement_read`](../net.lm2#L10082):**
+**Форма вызова [`bufferevent_rate_limit_group_decrement_read`](../net.lm2#L11936):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_arg2)
@@ -1200,16 +1268,18 @@ net\event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
-| `arg2` | `c.ev_ssize_t` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
+| `arg2` | `ev_ssize_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_decrement_write ( struct bufferevent_rate_limit_group * , ev_ssize_t )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_rate_limit_group_decrement_write`](../net.lm2#L10088):**
+**Форма вызова [`bufferevent_rate_limit_group_decrement_write`](../net.lm2#L11942):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input_arg2)
@@ -1229,7 +1299,7 @@ net\event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_free ( struct bufferevent_rate_limit_group * )
@@ -1237,9 +1307,9 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_free ( struct bufferevent
 
 Освободите группу, ограничивающую скорость. При вызове этой function в группе не должно быть участников.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_rate_limit_group_free`](../net.lm2#L8476):**
+**Форма вызова [`bufferevent_rate_limit_group_free`](../net.lm2#L15864):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_free(input_arg1)
@@ -1257,7 +1327,9 @@ net\event\libevent\bufferevent_rate_limit_group_free(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
+
+**Тип результата LMX:** `ev_ssize_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_read_limit ( struct bufferevent_rate_limit_group * )
@@ -1265,9 +1337,9 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_read_limit ( st
 
 В большинстве случаев вы не захотите использовать эту function изнутри libevent; bufferevent_get_read_max_() скорее всего то, что вам нужно.
 
-**Native result:** `ev_ssize_t`.
+**Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_rate_limit_group_get_read_limit`](../net.lm2#L8460):**
+**Форма вызова [`bufferevent_rate_limit_group_get_read_limit`](../net.lm2#L15848):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
@@ -1285,9 +1357,9 @@ net\event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `grp` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
-| `total_read_out` | `@c.ev_uint64_t` | — |
-| `total_written_out` | `@c.ev_uint64_t` | — |
+| `grp` | `@struct_bufferevent_rate_limit_group` | — |
+| `total_read_out` | `@ev_uint64_t` | — |
+| `total_written_out` | `@ev_uint64_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_get_totals ( struct bufferevent_rate_limit_group * grp , ev_uint64_t * total_read_out , ev_uint64_t * total_written_out )
@@ -1297,9 +1369,9 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_get_totals ( struct buffe
 
 Установите для переменной, на которую указывает total_read_out, общее количество byte, когда-либо прочитанных в grp, а для переменной, на которую указывает total_written_out, — общее количество byte, когда-либо записанных в grp.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_rate_limit_group_get_totals`](../net.lm2#L10102):**
+**Форма вызова [`bufferevent_rate_limit_group_get_totals`](../net.lm2#L11969):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
@@ -1317,7 +1389,9 @@ net\event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
+
+**Тип результата LMX:** `ev_ssize_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_write_limit ( struct bufferevent_rate_limit_group * )
@@ -1325,9 +1399,9 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_write_limit ( s
 
 Чаще всего вы не захотите использовать эту function изнутри libevent; bufferevent_get_write_max_() — это, скорее всего, то, что вам нужно.
 
-**Native result:** `ev_ssize_t`.
+**Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_rate_limit_group_get_write_limit`](../net.lm2#L8467):**
+**Форма вызова [`bufferevent_rate_limit_group_get_write_limit`](../net.lm2#L15855):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
@@ -1345,8 +1419,10 @@ net\event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base для запуска всех необходимых timeout для группы. Обратите внимание, что все буферные события в группе не обязательно должны использовать этот event_base. |
-| `cfg` | `c.lmx_network_extra_libevent_readonly_struct_ev_token_bucket_cfg_ddfe7bd0c5` | Ограничение скорости для этой группы.  Обратите внимание, что все ограничения скорости в настоящее время являются максимально возможными: будущие версии Libevent могут реализовать их более жестко.  Также обратите внимание, что только некоторые type буферных событий в настоящее время поддерживают ограничение скорости. Это: буферные события на основе socket (обычные и на основе IOCP) и буферные события на основе SSL. |
+| `base` | `@struct_event_base` | event_base для запуска всех необходимых timeout для группы. Обратите внимание, что все буферные события в группе не обязательно должны использовать этот event_base. |
+| `cfg` | `@const_struct_ev_token_bucket_cfg` | Ограничение скорости для этой группы.  Обратите внимание, что все ограничения скорости в настоящее время являются максимально возможными: будущие версии Libevent могут реализовать их более жестко.  Также обратите внимание, что только некоторые type буферных событий в настоящее время поддерживают ограничение скорости. Это: буферные события на основе socket (обычные и на основе IOCP) и буферные события на основе SSL. |
+
+**Тип результата LMX:** `@struct_bufferevent_rate_limit_group`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent_rate_limit_group * bufferevent_rate_limit_group_new ( struct event_base * base , const struct ev_token_bucket_cfg * cfg )
@@ -1354,9 +1430,9 @@ EVENT2_EXPORT_SYMBOL struct bufferevent_rate_limit_group * bufferevent_rate_limi
 
 Создайте новую группу ограничения скорости для буферных событий. Группа ограничения скорости ограничивает максимальное количество отправленных и полученных byte в целом всеми ее буферными событиями.
 
-**Native result:** `struct bufferevent_rate_limit_group *`.
+**Нативный результат:** `struct bufferevent_rate_limit_group *`.
 
-**Форма вызова [`bufferevent_rate_limit_group_new`](../net.lm2#L11812):**
+**Форма вызова [`bufferevent_rate_limit_group_new`](../net.lm2#L13774):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
@@ -1374,7 +1450,7 @@ net\event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `grp` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
+| `grp` | `@struct_bufferevent_rate_limit_group` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_reset_totals ( struct bufferevent_rate_limit_group * grp )
@@ -1384,9 +1460,9 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_reset_totals ( struct buf
 
 Сбросьте количество byte, прочитанных или записанных в grp, как указано в bufferevent_rate_limit_group_reset_totals().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_rate_limit_group_reset_totals`](../net.lm2#L8485):**
+**Форма вызова [`bufferevent_rate_limit_group_reset_totals`](../net.lm2#L15873):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
@@ -1404,8 +1480,10 @@ net\event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
-| `arg2` | `c.lmx_network_extra_libevent_readonly_struct_ev_token_bucket_cfg_ddfe7bd0c5` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
+| `arg2` | `@const_struct_ev_token_bucket_cfg` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_cfg ( struct bufferevent_rate_limit_group * , const struct ev_token_bucket_cfg * )
@@ -1415,9 +1493,9 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_cfg ( struct buffereve
 
 Возвращает 0 в случае успеха и -1 в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_rate_limit_group_set_cfg`](../net.lm2#L10115):**
+**Форма вызова [`bufferevent_rate_limit_group_set_cfg`](../net.lm2#L11955):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
@@ -1435,8 +1513,10 @@ net\event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_rate_limit_group_3a0bab48b5` | — |
+| `arg1` | `@struct_bufferevent_rate_limit_group` | — |
 | `arg2` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_min_share ( struct bufferevent_rate_limit_group * , size_t )
@@ -1450,9 +1530,9 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_min_share ( struct buf
 
 Возвращает 0 в случае успеха, -1 в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_rate_limit_group_set_min_share`](../net.lm2#L10129):**
+**Форма вызова [`bufferevent_rate_limit_group_set_min_share`](../net.lm2#L11983):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
@@ -1470,9 +1550,11 @@ net\event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, из которого нужно прочитать |
+| `bufev` | `@struct_bufferevent` | буферное событие, из которого нужно прочитать |
 | `data` | `@` | pointer на buffer, в котором будут храниться данные |
 | `size` | `size_t` | размер buffer данных, в byte |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL size_t bufferevent_read ( struct bufferevent * bufev , void * data , size_t size )
@@ -1484,7 +1566,7 @@ function bufferevent_read() используется для чтения дан�
 
 **Результат:** объем прочитанных данных в byte.
 
-**Форма вызова [`bufferevent_read`](../net.lm2#L10050):**
+**Форма вызова [`bufferevent_read`](../net.lm2#L11999):**
 
 ```lm2
 net\event\libevent\bufferevent_read(input_bufev input_data input_size)
@@ -1502,8 +1584,10 @@ net\event\libevent\bufferevent_read(input_bufev input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, из которого нужно прочитать |
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, в который нужно добавить данные |
+| `bufev` | `@struct_bufferevent` | буферное событие, из которого нужно прочитать |
+| `buf` | `@struct_evbuffer` | evbuffer, в который нужно добавить данные |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_read_buffer ( struct bufferevent * bufev , struct evbuffer * buf )
@@ -1513,7 +1597,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_read_buffer ( struct bufferevent * bufev , 
 
 **Результат:** 0 в случае успеха или -1 в случае возникновения ошибки.
 
-**Форма вызова [`bufferevent_read_buffer`](../net.lm2#L9852):**
+**Форма вызова [`bufferevent_read_buffer`](../net.lm2#L12094):**
 
 ```lm2
 net\event\libevent\bufferevent_read_buffer(input_bufev input_buf)
@@ -1531,7 +1615,9 @@ net\event\libevent\bufferevent_read_buffer(input_bufev input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bev` | `@struct_bufferevent` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_remove_from_rate_limit_group ( struct bufferevent * bev )
@@ -1539,9 +1625,9 @@ EVENT2_EXPORT_SYMBOL int bufferevent_remove_from_rate_limit_group ( struct buffe
 
 Удалите 'bev' из текущей группы ограничения скорости (если таковая имеется).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_remove_from_rate_limit_group`](../net.lm2#L8335):**
+**Форма вызова [`bufferevent_remove_from_rate_limit_group`](../net.lm2#L15703):**
 
 ```lm2
 net\event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
@@ -1559,8 +1645,10 @@ net\event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bev` | `@struct_bufferevent` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_read ( struct bufferevent * bev , size_t size )
@@ -1572,9 +1660,9 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_read ( struct bufferevent * 
 
 Возвращайте 0 в случае успеха и -1 в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_set_max_single_read`](../net.lm2#L10063):**
+**Форма вызова [`bufferevent_set_max_single_read`](../net.lm2#L12236):**
 
 ```lm2
 net\event\libevent\bufferevent_set_max_single_read(input_bev input_size)
@@ -1592,8 +1680,10 @@ net\event\libevent\bufferevent_set_max_single_read(input_bev input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bev` | `@struct_bufferevent` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_write ( struct bufferevent * bev , size_t size )
@@ -1605,9 +1695,9 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_write ( struct bufferevent *
 
 Возвращайте 0 в случае успеха и -1 в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_set_max_single_write`](../net.lm2#L10070):**
+**Форма вызова [`bufferevent_set_max_single_write`](../net.lm2#L12243):**
 
 ```lm2
 net\event\libevent\bufferevent_set_max_single_write(input_bev input_size)
@@ -1625,8 +1715,10 @@ net\event\libevent\bufferevent_set_max_single_write(input_bev input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
-| `cfg` | `c.lmx_network_extra_libevent_struct_ev_token_bucket_cfg_758eec960d` | — |
+| `bev` | `@struct_bufferevent` | — |
+| `cfg` | `@struct_ev_token_bucket_cfg` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_set_rate_limit ( struct bufferevent * bev , struct ev_token_bucket_cfg * cfg )
@@ -1639,9 +1731,9 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_rate_limit ( struct bufferevent * bev ,
 
 Возвращает 0 в случае успеха и -1 в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_set_rate_limit`](../net.lm2#L9802):**
+**Форма вызова [`bufferevent_set_rate_limit`](../net.lm2#L12080):**
 
 ```lm2
 net\event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
@@ -1659,9 +1751,11 @@ net\event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, которое нужно изменить |
-| `timeout_read` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | timeout чтения или NULL |
-| `timeout_write` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | timeout записи или NULL |
+| `bufev` | `@struct_bufferevent` | буферное событие, которое нужно изменить |
+| `timeout_read` | `@const_struct_timeval` | timeout чтения или NULL |
+| `timeout_write` | `@const_struct_timeval` | timeout записи или NULL |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_set_timeouts ( struct bufferevent * bufev , const struct timeval * timeout_read , const struct timeval * timeout_write )
@@ -1677,9 +1771,9 @@ timeout буферного события сработает в первый р�
 
 По истечении timeout соответствующая операция (EV_READ или EV_WRITE) становится неактивной до тех пор, пока вы не включите ее снова.  callback события буферного события вызывается с помощью BEV_EVENT_TIMEOUT|BEV_EVENT_READING  или BEV_EVENT_TIMEOUT|BEV_EVENT_WRITING..
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_set_timeouts`](../net.lm2#L9875):**
+**Форма вызова [`bufferevent_set_timeouts`](../net.lm2#L12052):**
 
 ```lm2
 net\event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
@@ -1697,10 +1791,10 @@ net\event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | object bufferevent, для которого можно изменить callback |
-| `readcb` | `c.bufferevent_data_cb` | callback для вызова, когда есть данные для чтения, или NULL, если callback не требуется |
-| `writecb` | `c.bufferevent_data_cb` | callback для вызова, когда file descriptor готов к записи, или NULL, если callback не требуется |
-| `eventcb` | `c.bufferevent_event_cb` | callback для вызова при возникновении события в file descriptor |
+| `bufev` | `@struct_bufferevent` | object bufferevent, для которого можно изменить callback |
+| `readcb` | `bufferevent_data_cb` | callback для вызова, когда есть данные для чтения, или NULL, если callback не требуется |
+| `writecb` | `bufferevent_data_cb` | callback для вызова, когда file descriptor готов к записи, или NULL, если callback не требуется |
+| `eventcb` | `bufferevent_event_cb` | callback для вызова при возникновении события в file descriptor |
 | `cbarg` | `@` | argument, который будет передан каждому из callback (readcb, writecb и errorcb) |
 
 ```c
@@ -1709,11 +1803,11 @@ EVENT2_EXPORT_SYMBOL void bufferevent_setcb ( struct bufferevent * bufev , buffe
 
 Изменяет callback для буферного события.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: bufferevent_new()
 
-**Форма вызова [`bufferevent_setcb`](../net.lm2#L9703):**
+**Форма вызова [`bufferevent_setcb`](../net.lm2#L11817):**
 
 ```lm2
 net\event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
@@ -1731,8 +1825,10 @@ net\event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | object bufferevent, для которого нужно изменить file descriptor |
-| `fd` | `c.evutil_socket_t` | file descriptor, с которым нужно работать |
+| `bufev` | `@struct_bufferevent` | object bufferevent, для которого нужно изменить file descriptor |
+| `fd` | `evutil_socket_t` | file descriptor, с которым нужно работать |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_setfd ( struct bufferevent * bufev , evutil_socket_t fd )
@@ -1740,9 +1836,9 @@ EVENT2_EXPORT_SYMBOL int bufferevent_setfd ( struct bufferevent * bufev , evutil
 
 Изменяет file descriptor, с которым работает буферное событие. Не поддерживается для всех type буферных событий.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_setfd`](../net.lm2#L9756):**
+**Форма вызова [`bufferevent_setfd`](../net.lm2#L11886):**
 
 ```lm2
 net\event\libevent\bufferevent_setfd(input_bufev input_fd)
@@ -1760,7 +1856,7 @@ net\event\libevent\bufferevent_setfd(input_bufev input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, которое нужно изменить |
+| `bufev` | `@struct_bufferevent` | буферное событие, которое нужно изменить |
 | `timeout_read` | `int` | timeout чтения |
 | `timeout_write` | `int` | timeout записи |
 
@@ -1772,9 +1868,9 @@ EVENT2_EXPORT_SYMBOL void bufferevent_settimeout ( struct bufferevent * bufev , 
 
 Устарело; используйте bufferevent_set_timeouts
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_settimeout`](../net.lm2#L10012):**
+**Форма вызова [`bufferevent_settimeout`](../net.lm2#L11924):**
 
 ```lm2
 net\event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
@@ -1792,8 +1888,8 @@ net\event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_t
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, которое нужно изменить |
-| `events` | `c.short` | EV_READ, EV_WRITE или оба |
+| `bufev` | `@struct_bufferevent` | буферное событие, которое нужно изменить |
+| `events` | `short` | EV_READ, EV_WRITE или оба |
 | `lowmark` | `size_t` | нижний водяной знак, который нужно установить |
 | `highmark` | `size_t` | верхний водяной знак, который нужно установить |
 
@@ -1810,9 +1906,9 @@ EVENT2_EXPORT_SYMBOL void bufferevent_setwatermark ( struct bufferevent * bufev 
 
 Устанавливает водяные знаки
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_setwatermark`](../net.lm2#L9974):**
+**Форма вызова [`bufferevent_setwatermark`](../net.lm2#L12223):**
 
 ```lm2
 net\event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
@@ -1830,9 +1926,11 @@ net\event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowma
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
-| `arg2` | `c.lmx_network_extra_libevent_readonly_struct_sockaddr_d827372134` | — |
+| `arg1` | `@struct_bufferevent` | — |
+| `arg2` | `@const_struct_sockaddr` | — |
 | `arg3` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_socket_connect ( struct bufferevent * , const struct sockaddr * , int )
@@ -1848,7 +1946,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_socket_connect ( struct bufferevent * , con
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`bufferevent_socket_connect`](../net.lm2#L9772):**
+**Форма вызова [`bufferevent_socket_connect`](../net.lm2#L12037):**
 
 ```lm2
 net\event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
@@ -1866,11 +1964,13 @@ net\event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
-| `arg2` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
+| `arg1` | `@struct_bufferevent` | — |
+| `arg2` | `@struct_evdns_base` | — |
 | `arg3` | `int` | — |
-| `arg4` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `arg4` | `const_char_ptr` | — |
 | `arg5` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_socket_connect_hostname ( struct bufferevent * , struct evdns_base * , int , const char * , int )
@@ -1889,7 +1989,7 @@ www.example.com	(hostname)
 
 Примечание по производительности: если вы не укажете evdns_base, эта function может заблокироваться, пока она ожидает ответа DNS.	 Вероятно, это не то, чего вы хотите.
 
-**Форма вызова [`bufferevent_socket_connect_hostname`](../net.lm2#L9838):**
+**Форма вызова [`bufferevent_socket_connect_hostname`](../net.lm2#L12124):**
 
 ```lm2
 net\event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1907,7 +2007,9 @@ net\event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | object буферного события. |
+| `bev` | `@struct_bufferevent` | object буферного события. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_socket_get_dns_error ( struct bufferevent * bev )
@@ -1919,7 +2021,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_socket_get_dns_error ( struct bufferevent *
 
 см.: evutil_gai_strerror()
 
-**Форма вызова [`bufferevent_socket_get_dns_error`](../net.lm2#L8342):**
+**Форма вызова [`bufferevent_socket_get_dns_error`](../net.lm2#L15710):**
 
 ```lm2
 net\event\libevent\bufferevent_socket_get_dns_error(input_bev)
@@ -1937,9 +2039,11 @@ net\event\libevent\bufferevent_socket_get_dns_error(input_bev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | база событий, которую нужно связать с новым буферным событием. |
-| `fd` | `c.evutil_socket_t` | file descriptor, из которого считываются и записываются данные. Этот file descriptor не может быть каналом (2). Безопасно установить fd в -1, если вы позже установите его с помощью bufferevent_setfd или bufferevent_socket_connect(). |
+| `base` | `@struct_event_base` | база событий, которую нужно связать с новым буферным событием. |
+| `fd` | `evutil_socket_t` | file descriptor, из которого считываются и записываются данные. Этот file descriptor не может быть каналом (2). Безопасно установить fd в -1, если вы позже установите его с помощью bufferevent_setfd или bufferevent_socket_connect(). |
 | `options` | `int` | Ноль или более flag BEV_OPT_*. |
+
+**Тип результата LMX:** `@struct_bufferevent`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_socket_new ( struct event_base * base , evutil_socket_t fd , int options )
@@ -1951,7 +2055,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_socket_new ( struct event_
 
 см.: bufferevent_free()
 
-**Форма вызова [`bufferevent_socket_new`](../net.lm2#L11649):**
+**Форма вызова [`bufferevent_socket_new`](../net.lm2#L13585):**
 
 ```lm2
 net\event\libevent\bufferevent_socket_new(input_base input_fd input_options)
@@ -1969,7 +2073,9 @@ net\event\libevent\bufferevent_socket_new(input_base input_fd input_options)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bev` | `@struct_bufferevent` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_ssl_renegotiate ( struct bufferevent * bev )
@@ -1977,9 +2083,9 @@ EVENT2_EXPORT_SYMBOL int bufferevent_ssl_renegotiate ( struct bufferevent * bev 
 
 Сообщает буферному событию начать повторное согласование SSL.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_ssl_renegotiate`](../net.lm2#L8348):**
+**Форма вызова [`bufferevent_ssl_renegotiate`](../net.lm2#L15716):**
 
 ```lm2
 net\event\libevent\bufferevent_ssl_renegotiate(input_bev)
@@ -1997,8 +2103,8 @@ net\event\libevent\bufferevent_ssl_renegotiate(input_bev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | object буферного события |
-| `iotype` | `c.short` | либо EV_READ, либо EV_WRITE, либо оба. |
+| `bufev` | `@struct_bufferevent` | object буферного события |
+| `iotype` | `short` | либо EV_READ, либо EV_WRITE, либо оба. |
 | `options` | `int` | — |
 
 ```c
@@ -2009,9 +2115,9 @@ EVENT2_EXPORT_SYMBOL void bufferevent_trigger ( struct bufferevent * bufev , sho
 
 function будет учитывать водяные знаки, если параметры не содержат BEV_TRIG_IGNORE_WATERMARKS. Если параметры содержат BEV_OPT_DEFER_CALLBACKS, callback откладываются.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_trigger`](../net.lm2#L9945):**
+**Форма вызова [`bufferevent_trigger`](../net.lm2#L12176):**
 
 ```lm2
 net\event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
@@ -2029,8 +2135,8 @@ net\event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | object буферного события |
-| `what` | `c.short` | flag для передачи в callback события |
+| `bufev` | `@struct_bufferevent` | object буферного события |
+| `what` | `short` | flag для передачи в callback события |
 | `options` | `int` | — |
 
 ```c
@@ -2041,9 +2147,9 @@ EVENT2_EXPORT_SYMBOL void bufferevent_trigger_event ( struct bufferevent * bufev
 
 Если параметры содержат BEV_OPT_DEFER_CALLBACKS, callback откладываются.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_trigger_event`](../net.lm2#L9958):**
+**Форма вызова [`bufferevent_trigger_event`](../net.lm2#L12189):**
 
 ```lm2
 net\event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
@@ -2061,7 +2167,7 @@ net\event\libevent\bufferevent_trigger_event(input_bufev input_what input_option
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | — |
+| `bufev` | `@struct_bufferevent` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_unlock ( struct bufferevent * bufev )
@@ -2069,9 +2175,9 @@ EVENT2_EXPORT_SYMBOL void bufferevent_unlock ( struct bufferevent * bufev )
 
 Снимите lock буферного события. Не имеет никакого эффекта, если lock не была включена с помощью BEV_OPT_THREADSAFE.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_unlock`](../net.lm2#L8448):**
+**Форма вызова [`bufferevent_unlock`](../net.lm2#L15836):**
 
 ```lm2
 net\event\libevent\bufferevent_unlock(input_bufev)
@@ -2089,9 +2195,11 @@ net\event\libevent\bufferevent_unlock(input_bufev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, в которое будет записано |
-| `data` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | pointer на данные, которые нужно записать |
+| `bufev` | `@struct_bufferevent` | буферное событие, в которое будет записано |
+| `data` | `const_void_ptr` | pointer на данные, которые нужно записать |
 | `size` | `size_t` | длина данных в byte |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_write ( struct bufferevent * bufev , const void * data , size_t size )
@@ -2105,7 +2213,7 @@ function bufferevent_write() можно использовать для запи
 
 см.: bufferevent_write_buffer()
 
-**Форма вызова [`bufferevent_write`](../net.lm2#L9788):**
+**Форма вызова [`bufferevent_write`](../net.lm2#L11855):**
 
 ```lm2
 net\event\libevent\bufferevent_write(input_bufev input_data input_size)
@@ -2123,8 +2231,10 @@ net\event\libevent\bufferevent_write(input_bufev input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bufev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, в которое будет записано |
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | евбуфер, который нужно записать |
+| `bufev` | `@struct_bufferevent` | буферное событие, в которое будет записано |
+| `buf` | `@struct_evbuffer` | евбуфер, который нужно записать |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_write_buffer ( struct bufferevent * bufev , struct evbuffer * buf )
@@ -2136,7 +2246,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_write_buffer ( struct bufferevent * bufev ,
 
 см.: bufferevent_write()
 
-**Форма вызова [`bufferevent_write_buffer`](../net.lm2#L9860):**
+**Форма вызова [`bufferevent_write_buffer`](../net.lm2#L12102):**
 
 ```lm2
 net\event\libevent\bufferevent_write_buffer(input_bufev input_buf)
@@ -2154,7 +2264,7 @@ net\event\libevent\bufferevent_write_buffer(input_bufev input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `c.lmx_network_extra_libevent_struct_ev_token_bucket_cfg_758eec960d` | — |
+| `cfg` | `@struct_ev_token_bucket_cfg` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void ev_token_bucket_cfg_free ( struct ev_token_bucket_cfg * cfg )
@@ -2164,9 +2274,9 @@ EVENT2_EXPORT_SYMBOL void ev_token_bucket_cfg_free ( struct ev_token_bucket_cfg 
 
 Примечание. 'cfg' в настоящее время не учитывает ссылки; освобождать его небезопасно, пока ни одно буферное событие не использует его.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ev_token_bucket_cfg_free`](../net.lm2#L8495):**
+**Форма вызова [`ev_token_bucket_cfg_free`](../net.lm2#L15883):**
 
 ```lm2
 net\event\libevent\ev_token_bucket_cfg_free(input_cfg)
@@ -2188,7 +2298,9 @@ net\event\libevent\ev_token_bucket_cfg_free(input_cfg)
 | `read_burst` | `size_t` | Максимальное количество byte, которые можно прочитать за один такт. |
 | `write_rate` | `size_t` | Максимальное количество byte, записываемых в среднем за такт. |
 | `write_burst` | `size_t` | Максимальное количество byte для записи за один такт. |
-| `tick_len` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | Длина одного тика.	 По умолчанию одна секунда. Любые доли миллисекунды игнорируются.  Обратите внимание, что все ограничения скорости в настоящее время являются максимально возможными: будущие версии Libevent могут реализовать их более жестко. |
+| `tick_len` | `@const_struct_timeval` | Длина одного тика.	 По умолчанию одна секунда. Любые доли миллисекунды игнорируются.  Обратите внимание, что все ограничения скорости в настоящее время являются максимально возможными: будущие версии Libevent могут реализовать их более жестко. |
+
+**Тип результата LMX:** `@struct_ev_token_bucket_cfg`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct ev_token_bucket_cfg * ev_token_bucket_cfg_new ( size_t read_rate , size_t read_burst , size_t write_rate , size_t write_burst , const struct timeval * tick_len )
@@ -2196,9 +2308,9 @@ EVENT2_EXPORT_SYMBOL struct ev_token_bucket_cfg * ev_token_bucket_cfg_new ( size
 
 Инициализируйте и верните новый object, чтобы настроить поведение буферных событий, ограничивающее скорость.
 
-**Native result:** `struct ev_token_bucket_cfg *`.
+**Нативный результат:** `struct ev_token_bucket_cfg *`.
 
-**Форма вызова [`ev_token_bucket_cfg_new`](../net.lm2#L13225):**
+**Форма вызова [`ev_token_bucket_cfg_new`](../net.lm2#L15081):**
 
 ```lm2
 net\event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst input_write_rate input_write_burst input_tick_len)
@@ -2216,9 +2328,11 @@ net\event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, к которому нужно добавить |
-| `data` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | pointer на начало buffer данных |
+| `buf` | `@struct_evbuffer` | evbuffer, к которому нужно добавить |
+| `data` | `const_void_ptr` | pointer на начало buffer данных |
 | `datlen` | `size_t` | количество byte, которые необходимо скопировать из buffer данных |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add ( struct evbuffer * buf , const void * data , size_t datlen )
@@ -2230,7 +2344,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add ( struct evbuffer * buf , const void * dat
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_add`](../net.lm2#L10558):**
+**Форма вызова [`evbuffer_add`](../net.lm2#L12333):**
 
 ```lm2
 net\event\libevent\evbuffer_add(input_buf input_data input_datlen)
@@ -2248,8 +2362,10 @@ net\event\libevent\evbuffer_add(input_buf input_data input_datlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `outbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | output buffer |
-| `inbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | input buffer |
+| `outbuf` | `@struct_evbuffer` | output buffer |
+| `inbuf` | `@struct_evbuffer` | input buffer |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer ( struct evbuffer * outbuf , struct evbuffer * inbuf )
@@ -2263,7 +2379,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer ( struct evbuffer * outbuf , struct
 
 см.: evbuffer_remove_buffer()
 
-**Форма вызова [`evbuffer_add_buffer`](../net.lm2#L8563):**
+**Форма вызова [`evbuffer_add_buffer`](../net.lm2#L15951):**
 
 ```lm2
 net\event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
@@ -2281,8 +2397,10 @@ net\event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `outbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | output buffer |
-| `inbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | input buffer |
+| `outbuf` | `@struct_evbuffer` | output buffer |
+| `inbuf` | `@struct_evbuffer` | input buffer |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer_reference ( struct evbuffer * outbuf , struct evbuffer * inbuf )
@@ -2296,7 +2414,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer_reference ( struct evbuffer * outbu
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evbuffer_add_buffer_reference`](../net.lm2#L8571):**
+**Форма вызова [`evbuffer_add_buffer_reference`](../net.lm2#L15959):**
 
 ```lm2
 net\event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
@@ -2314,9 +2432,11 @@ net\event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для мониторинга |
-| `cb` | `c.evbuffer_cb_func` | callback, вызываемая при изменении evbuffer, или NULL для удаления всех callback. |
+| `buffer` | `@struct_evbuffer` | evbuffer для мониторинга |
+| `cb` | `evbuffer_cb_func` | callback, вызываемая при изменении evbuffer, или NULL для удаления всех callback. |
 | `cbarg` | `@` | argument, который будет предоставлен callback |
+
+**Тип результата LMX:** `@struct_evbuffer_cb_entry`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer_cb_entry * evbuffer_add_cb ( struct evbuffer * buffer , evbuffer_cb_func cb , void * cbarg )
@@ -2328,7 +2448,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_cb_entry * evbuffer_add_cb ( struct evbuffe
 
 **Результат:** handle callback в случае успеха или NULL в случае неудачи.
 
-**Форма вызова [`evbuffer_add_cb`](../net.lm2#L10405):**
+**Форма вызова [`evbuffer_add_cb`](../net.lm2#L12660):**
 
 ```lm2
 net\event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
@@ -2346,10 +2466,12 @@ net\event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `outbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | output buffer |
+| `outbuf` | `@struct_evbuffer` | output buffer |
 | `fd` | `int` | file descriptor |
-| `offset` | `c.ev_off_t` | offset, из которого следует читать данные |
-| `length` | `c.ev_off_t` | сколько данных читать, или -1, чтобы прочитать как можно больше. (-1 требует, чтобы 'fd' поддерживал fstat.) |
+| `offset` | `ev_off_t` | offset, из которого следует читать данные |
+| `length` | `ev_off_t` | сколько данных читать, или -1, чтобы прочитать как можно больше. (-1 требует, чтобы 'fd' поддерживал fstat.) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add_file ( struct evbuffer * outbuf , int fd , ev_off_t offset , ev_off_t length )
@@ -2367,7 +2489,7 @@ function владеет полученным file descriptor и закроет �
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evbuffer_add_file`](../net.lm2#L10826):**
+**Форма вызова [`evbuffer_add_file`](../net.lm2#L12780):**
 
 ```lm2
 net\event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
@@ -2385,10 +2507,12 @@ net\event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_le
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для добавления |
-| `seg` | `c.lmx_network_extra_libevent_struct_evbuffer_file_segment_82af1c0dd5` | сегмент, который нужно добавить |
-| `offset` | `c.ev_off_t` | offset внутри сегмента, с которого начинается |
-| `length` | `c.ev_off_t` | количество добавляемых данных или -1, чтобы добавить все. |
+| `buf` | `@struct_evbuffer` | evbuffer для добавления |
+| `seg` | `@struct_evbuffer_file_segment` | сегмент, который нужно добавить |
+| `offset` | `ev_off_t` | offset внутри сегмента, с которого начинается |
+| `length` | `ev_off_t` | количество добавляемых данных или -1, чтобы добавить все. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add_file_segment ( struct evbuffer * buf , struct evbuffer_file_segment * seg , ev_off_t offset , ev_off_t length )
@@ -2402,7 +2526,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_file_segment ( struct evbuffer * buf , str
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_add_file_segment`](../net.lm2#L10661):**
+**Форма вызова [`evbuffer_add_file_segment`](../net.lm2#L12969):**
 
 ```lm2
 net\event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
@@ -2420,9 +2544,11 @@ net\event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | buffer назначения |
-| `vec` | `c.lmx_network_extra_libevent_struct_evbuffer_iovec_78e867aef4` | источник iovec |
+| `buffer` | `@struct_evbuffer` | buffer назначения |
+| `vec` | `@struct_evbuffer_iovec` | источник iovec |
 | `n_vec` | `int` | количество structure iovec. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL size_t evbuffer_add_iovec ( struct evbuffer * buffer , struct evbuffer_iovec * vec , int n_vec )
@@ -2434,7 +2560,7 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_add_iovec ( struct evbuffer * buffer , stru
 
 **Результат:** количество byte, успешно записанных в output buffer.
 
-**Форма вызова [`evbuffer_add_iovec`](../net.lm2#L10604):**
+**Форма вызова [`evbuffer_add_iovec`](../net.lm2#L13000):**
 
 ```lm2
 net\event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
@@ -2452,11 +2578,13 @@ net\event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, который будет добавлен к |
-| `fmt` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | string format |
+| `buf` | `@struct_evbuffer` | evbuffer, который будет добавлен к |
+| `fmt` | `const_char_ptr` | string format |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add_printf ( struct evbuffer * buf , const char * fmt , ... ) __attribute__ ( ( format ( printf , 2 , 3 ) ) )
@@ -2484,11 +2612,13 @@ string имеет формат printf.
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `outbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | output buffer |
-| `data` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | memory для ссылки |
+| `outbuf` | `@struct_evbuffer` | output buffer |
+| `data` | `const_void_ptr` | memory для ссылки |
 | `datlen` | `size_t` | как обращаться к memory |
-| `cleanupfn` | `c.evbuffer_ref_cleanup_cb` | callback, который будет вызван, когда этот evbuffer больше не обращается к memory. |
+| `cleanupfn` | `evbuffer_ref_cleanup_cb` | callback, который будет вызван, когда этот evbuffer больше не обращается к memory. |
 | `cleanupfn_arg` | `@` | необязательный argument callback очистки |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add_reference ( struct evbuffer * outbuf , const void * data , size_t datlen , evbuffer_ref_cleanup_cb cleanupfn , void * cleanupfn_arg )
@@ -2500,7 +2630,7 @@ memory должна оставаться действительной до те�
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evbuffer_add_reference`](../net.lm2#L10643):**
+**Форма вызова [`evbuffer_add_reference`](../net.lm2#L12369):**
 
 ```lm2
 net\event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
@@ -2518,9 +2648,11 @@ net\event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, который будет добавлен к |
-| `fmt` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | string format |
-| `ap` | `c.va_list` | array argument varargs va_list, который будет передан в vprintf(3) |
+| `buf` | `@struct_evbuffer` | evbuffer, который будет добавлен к |
+| `fmt` | `const_char_ptr` | string format |
+| `ap` | `va_list` | array argument varargs va_list, который будет передан в vprintf(3) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add_vprintf ( struct evbuffer * buf , const char * fmt , va_list ap ) __attribute__ ( ( format ( printf , 2 , 0 ) ) )
@@ -2530,7 +2662,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_vprintf ( struct evbuffer * buf , const ch
 
 **Результат:** Количество добавленных byte в случае успеха или -1 в случае возникновения ошибки.
 
-**Форма вызова [`evbuffer_add_vprintf`](../net.lm2#L10770):**
+**Форма вызова [`evbuffer_add_vprintf`](../net.lm2#L12301):**
 
 ```lm2
 net\event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
@@ -2548,9 +2680,11 @@ net\event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, за которым наблюдает callback. |
-| `cb` | `c.lmx_network_extra_libevent_struct_evbuffer_cb_entry_716eb601f5` | callback, статус которого мы хотим изменить. |
-| `flags` | `c.ev_uint32_t` | EVBUFFER_CB_ENABLED, чтобы отключить callback. |
+| `buffer` | `@struct_evbuffer` | evbuffer, за которым наблюдает callback. |
+| `cb` | `@struct_evbuffer_cb_entry` | callback, статус которого мы хотим изменить. |
+| `flags` | `ev_uint32_t` | EVBUFFER_CB_ENABLED, чтобы отключить callback. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_cb_clear_flags ( struct evbuffer * buffer , struct evbuffer_cb_entry * cb , ev_uint32_t flags )
@@ -2560,7 +2694,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_cb_clear_flags ( struct evbuffer * buffer , st
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_cb_clear_flags`](../net.lm2#L10519):**
+**Форма вызова [`evbuffer_cb_clear_flags`](../net.lm2#L12942):**
 
 ```lm2
 net\event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
@@ -2578,9 +2712,11 @@ net\event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, за которым наблюдает callback. |
-| `cb` | `c.lmx_network_extra_libevent_struct_evbuffer_cb_entry_716eb601f5` | callback, статус которого мы хотим изменить. |
-| `flags` | `c.ev_uint32_t` | EVBUFFER_CB_ENABLED, чтобы повторно включить callback. |
+| `buffer` | `@struct_evbuffer` | evbuffer, за которым наблюдает callback. |
+| `cb` | `@struct_evbuffer_cb_entry` | callback, статус которого мы хотим изменить. |
+| `flags` | `ev_uint32_t` | EVBUFFER_CB_ENABLED, чтобы повторно включить callback. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_cb_set_flags ( struct evbuffer * buffer , struct evbuffer_cb_entry * cb , ev_uint32_t flags )
@@ -2590,7 +2726,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_cb_set_flags ( struct evbuffer * buffer , stru
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_cb_set_flags`](../net.lm2#L10528):**
+**Форма вызова [`evbuffer_cb_set_flags`](../net.lm2#L12951):**
 
 ```lm2
 net\event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
@@ -2608,8 +2744,10 @@ net\event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `flags` | `c.ev_uint64_t` | Один или несколько вариантов EVBUFFER_FLAG_* |
+| `buf` | `@struct_evbuffer` | — |
+| `flags` | `ev_uint64_t` | Один или несколько вариантов EVBUFFER_FLAG_* |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_clear_flags ( struct evbuffer * buf , ev_uint64_t flags )
@@ -2619,7 +2757,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_clear_flags ( struct evbuffer * buf , ev_uint6
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_clear_flags`](../net.lm2#L10370):**
+**Форма вызова [`evbuffer_clear_flags`](../net.lm2#L12610):**
 
 ```lm2
 net\event\libevent\evbuffer_clear_flags(input_buf input_flags)
@@ -2637,9 +2775,11 @@ net\event\libevent\evbuffer_clear_flags(input_buf input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, в котором резервируется пространство. |
-| `vec` | `c.lmx_network_extra_libevent_struct_evbuffer_iovec_78e867aef4` | один или два экстента, возвращаемые evbuffer_reserve_space. |
+| `buf` | `@struct_evbuffer` | evbuffer, в котором резервируется пространство. |
+| `vec` | `@struct_evbuffer_iovec` | один или два экстента, возвращаемые evbuffer_reserve_space. |
 | `n_vecs` | `int` | количество экстентов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_commit_space ( struct evbuffer * buf , struct evbuffer_iovec * vec , int n_vecs )
@@ -2657,7 +2797,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_commit_space ( struct evbuffer * buf , struct 
 
 см.: evbuffer_reserve_space()
 
-**Форма вызова [`evbuffer_commit_space`](../net.lm2#L10589):**
+**Форма вызова [`evbuffer_commit_space`](../net.lm2#L12985):**
 
 ```lm2
 net\event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
@@ -2675,9 +2815,11 @@ net\event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, из которого нужно читать |
+| `buf` | `@struct_evbuffer` | evbuffer, из которого нужно читать |
 | `data_out` | `@` | buffer назначения для хранения результата |
 | `datlen` | `size_t` | максимальный размер buffer назначения |
+
+**Тип результата LMX:** `ev_ssize_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout ( struct evbuffer * buf , void * data_out , size_t datlen )
@@ -2689,7 +2831,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout ( struct evbuffer * buf , void 
 
 **Результат:** количество прочитанных byte или -1, если мы не можем очистить buffer.
 
-**Форма вызова [`evbuffer_copyout`](../net.lm2#L10871):**
+**Форма вызова [`evbuffer_copyout`](../net.lm2#L12825):**
 
 ```lm2
 net\event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
@@ -2707,10 +2849,12 @@ net\event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, из которого нужно читать |
-| `pos` | `c.lmx_network_extra_libevent_readonly_struct_evbuffer_ptr_b80411bcc6` | позиция, с которой можно начать чтение |
+| `buf` | `@struct_evbuffer` | evbuffer, из которого нужно читать |
+| `pos` | `@const_struct_evbuffer_ptr` | позиция, с которой можно начать чтение |
 | `data_out` | `@` | buffer назначения для хранения результата |
 | `datlen` | `size_t` | максимальный размер buffer назначения |
+
+**Тип результата LMX:** `ev_ssize_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout_from ( struct evbuffer * buf , const struct evbuffer_ptr * pos , void * data_out , size_t datlen )
@@ -2722,7 +2866,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout_from ( struct evbuffer * buf , 
 
 **Результат:** количество прочитанных byte или -1, если мы не можем очистить buffer.
 
-**Форма вызова [`evbuffer_copyout_from`](../net.lm2#L10696):**
+**Форма вызова [`evbuffer_copyout_from`](../net.lm2#L12843):**
 
 ```lm2
 net\event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
@@ -2740,8 +2884,10 @@ net\event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `buffer` | `@struct_evbuffer` | — |
+| `base` | `@struct_event_base` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_defer_callbacks ( struct evbuffer * buffer , struct event_base * base )
@@ -2751,9 +2897,9 @@ EVENT2_EXPORT_SYMBOL int evbuffer_defer_callbacks ( struct evbuffer * buffer , s
 
 Это можно использовать для сериализации всех callback в один thread выполнения.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evbuffer_defer_callbacks`](../net.lm2#L10542):**
+**Форма вызова [`evbuffer_defer_callbacks`](../net.lm2#L13068):**
 
 ```lm2
 net\event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
@@ -2771,8 +2917,10 @@ net\event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, который нужно осушить |
+| `buf` | `@struct_evbuffer` | evbuffer, который нужно осушить |
 | `len` | `size_t` | количество byte, которые необходимо слить с начала buffer |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_drain ( struct evbuffer * buf , size_t len )
@@ -2782,7 +2930,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_drain ( struct evbuffer * buf , size_t len )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_drain`](../net.lm2#L10967):**
+**Форма вызова [`evbuffer_drain`](../net.lm2#L13095):**
 
 ```lm2
 net\event\libevent\evbuffer_drain(input_buf input_len)
@@ -2800,8 +2948,10 @@ net\event\libevent\evbuffer_drain(input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | Евбуфер, который можно заблокировать. |
+| `buf` | `@struct_evbuffer` | Евбуфер, который можно заблокировать. |
 | `lock` | `@` | object lock или NULL, если нам нужно выделить свой собственный. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_enable_locking ( struct evbuffer * buf , void * lock )
@@ -2813,7 +2963,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_enable_locking ( struct evbuffer * buf , void 
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_enable_locking`](../net.lm2#L10840):**
+**Форма вызова [`evbuffer_enable_locking`](../net.lm2#L12794):**
 
 ```lm2
 net\event\libevent\evbuffer_enable_locking(input_buf input_lock)
@@ -2831,8 +2981,10 @@ net\event\libevent\evbuffer_enable_locking(input_buf input_lock)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer будет расширен |
+| `buf` | `@struct_evbuffer` | evbuffer будет расширен |
 | `datlen` | `size_t` | новое требование минимальной длины |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_expand ( struct evbuffer * buf , size_t datlen )
@@ -2844,7 +2996,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_expand ( struct evbuffer * buf , size_t datlen
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evbuffer_expand`](../net.lm2#L10954):**
+**Форма вызова [`evbuffer_expand`](../net.lm2#L13082):**
 
 ```lm2
 net\event\libevent\evbuffer_expand(input_buf input_datlen)
@@ -2862,8 +3014,8 @@ net\event\libevent\evbuffer_expand(input_buf input_datlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seg` | `c.lmx_network_extra_libevent_struct_evbuffer_file_segment_82af1c0dd5` | — |
-| `cb` | `c.evbuffer_file_segment_cleanup_cb` | — |
+| `seg` | `@struct_evbuffer_file_segment` | — |
+| `cb` | `evbuffer_file_segment_cleanup_cb` | — |
 | `arg` | `@` | — |
 
 ```c
@@ -2874,9 +3026,9 @@ EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_add_cleanup_cb ( struct evbuffer
 
 callback очистки будет вызван, когда больше не будет ссылок на evbuffer_file_segment.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evbuffer_file_segment_add_cleanup_cb`](../net.lm2#L10981):**
+**Форма вызова [`evbuffer_file_segment_add_cleanup_cb`](../net.lm2#L12738):**
 
 ```lm2
 net\event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
@@ -2894,7 +3046,7 @@ net\event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seg` | `c.lmx_network_extra_libevent_struct_evbuffer_file_segment_82af1c0dd5` | — |
+| `seg` | `@struct_evbuffer_file_segment` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_free ( struct evbuffer_file_segment * seg )
@@ -2904,9 +3056,9 @@ EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_free ( struct evbuffer_file_segm
 
 Эту function можно безопасно вызывать, даже если сегмент был добавлен в один или несколько evbuffers.  evbuffer_file_segment не будет освобожден до тех пор, пока на него больше не останется ссылок.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evbuffer_file_segment_free`](../net.lm2#L8581):**
+**Форма вызова [`evbuffer_file_segment_free`](../net.lm2#L15969):**
 
 ```lm2
 net\event\libevent\evbuffer_file_segment_free(input_seg)
@@ -2925,9 +3077,11 @@ net\event\libevent\evbuffer_file_segment_free(input_seg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fd` | `int` | открытый файл для чтения. |
-| `offset` | `c.ev_off_t` | index внутри файла, с которого начинается чтение |
-| `length` | `c.ev_off_t` | сколько данных читать, или -1, чтобы прочитать как можно больше. (-1 требует, чтобы 'fd' поддерживал fstat.) |
-| `flags` | `unsigned` | любое количество flag EVBUF_FS_* |
+| `offset` | `ev_off_t` | index внутри файла, с которого начинается чтение |
+| `length` | `ev_off_t` | сколько данных читать, или -1, чтобы прочитать как можно больше. (-1 требует, чтобы 'fd' поддерживал fstat.) |
+| `flags` | `uint` | любое количество flag EVBUF_FS_* |
+
+**Тип результата LMX:** `@struct_evbuffer_file_segment`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer_file_segment * evbuffer_file_segment_new ( int fd , ev_off_t offset , ev_off_t length , unsigned flags )
@@ -2945,7 +3099,7 @@ TODO(niels): мы можем добавить автоматическое пр�
 
 **Результат:** новый evbuffer_file_segment или NULL в случае сбоя.
 
-**Форма вызова [`evbuffer_file_segment_new`](../net.lm2#L12993):**
+**Форма вызова [`evbuffer_file_segment_new`](../net.lm2#L11543):**
 
 ```lm2
 net\event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
@@ -2963,9 +3117,11 @@ net\event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для поиска |
-| `what` | `c.lmx_network_extra_libevent_readonly_unsigned_char_81278350ce` | string, которую нужно найти |
+| `buffer` | `@struct_evbuffer` | evbuffer для поиска |
+| `what` | `const_uchar_ptr` | string, которую нужно найти |
 | `len` | `size_t` | длина string поиска |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_find ( struct evbuffer * buffer , const unsigned char * what , size_t len )
@@ -2975,7 +3131,7 @@ EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_find ( struct evbuffer * buffer , 
 
 **Результат:** pointer на начало string поиска или NULL, если поиск не удался.
 
-**Форма вызова [`evbuffer_find`](../net.lm2#L10712):**
+**Форма вызова [`evbuffer_find`](../net.lm2#L12317):**
 
 ```lm2
 net\event\libevent\evbuffer_find(input_buffer input_what input_len)
@@ -2993,7 +3149,7 @@ net\event\libevent\evbuffer_find(input_buffer input_what input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | pointer на evbuffer, который нужно освободить |
+| `buf` | `@struct_evbuffer` | pointer на evbuffer, который нужно освободить |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_free ( struct evbuffer * buf )
@@ -3001,9 +3157,9 @@ EVENT2_EXPORT_SYMBOL void evbuffer_free ( struct evbuffer * buf )
 
 Освободите память для evbuffer.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evbuffer_free`](../net.lm2#L8505):**
+**Форма вызова [`evbuffer_free`](../net.lm2#L15893):**
 
 ```lm2
 net\event\libevent\evbuffer_free(input_buf)
@@ -3021,8 +3177,10 @@ net\event\libevent\evbuffer_free(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | buffer для заморозки |
+| `buf` | `@struct_evbuffer` | buffer для заморозки |
 | `at_front` | `int` | Если это правда, мы замораживаем переднюю часть buffer.  Если false, мы замораживаем обратную сторону. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_freeze ( struct evbuffer * buf , int at_front )
@@ -3034,7 +3192,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_freeze ( struct evbuffer * buf , int at_front 
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_freeze`](../net.lm2#L10799):**
+**Форма вызова [`evbuffer_freeze`](../net.lm2#L12753):**
 
 ```lm2
 net\event\libevent\evbuffer_freeze(input_buf input_at_front)
@@ -3052,7 +3210,9 @@ net\event\libevent\evbuffer_freeze(input_buf input_at_front)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_readonly_struct_evbuffer_d8de71bd36` | pointer на евбуфер |
+| `buf` | `@const_struct_evbuffer` | pointer на евбуфер |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL size_t evbuffer_get_contiguous_space ( const struct evbuffer * buf )
@@ -3064,7 +3224,7 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_get_contiguous_space ( const struct evbuffe
 
 **Результат:** 0, если данные недоступны, в противном случае количество доступных byte в первой цепочке buffer.
 
-**Форма вызова [`evbuffer_get_contiguous_space`](../net.lm2#L8002):**
+**Форма вызова [`evbuffer_get_contiguous_space`](../net.lm2#L15390):**
 
 ```lm2
 net\event\libevent\evbuffer_get_contiguous_space(input_buf)
@@ -3082,7 +3242,9 @@ net\event\libevent\evbuffer_get_contiguous_space(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_readonly_struct_evbuffer_d8de71bd36` | pointer на евбуфер |
+| `buf` | `@const_struct_evbuffer` | pointer на евбуфер |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL size_t evbuffer_get_length ( const struct evbuffer * buf )
@@ -3092,7 +3254,7 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_get_length ( const struct evbuffer * buf )
 
 **Результат:** количество byte, хранящихся в evbuffer
 
-**Форма вызова [`evbuffer_get_length`](../net.lm2#L8009):**
+**Форма вызова [`evbuffer_get_length`](../net.lm2#L15397):**
 
 ```lm2
 net\event\libevent\evbuffer_get_length(input_buf)
@@ -3110,7 +3272,7 @@ net\event\libevent\evbuffer_get_length(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `buf` | `@struct_evbuffer` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_lock ( struct evbuffer * buf )
@@ -3118,9 +3280,9 @@ EVENT2_EXPORT_SYMBOL void evbuffer_lock ( struct evbuffer * buf )
 
 Получите lock evbuffer. Не имеет никакого эффекта, если lock не была включена с помощью evbuffer_enable_locking.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evbuffer_lock`](../net.lm2#L8511):**
+**Форма вызова [`evbuffer_lock`](../net.lm2#L15899):**
 
 ```lm2
 net\event\libevent\evbuffer_lock(input_buf)
@@ -3138,6 +3300,8 @@ net\event\libevent\evbuffer_lock(input_buf)
 
 Без аргументов.
 
+**Тип результата LMX:** `@struct_evbuffer`.
+
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer * evbuffer_new ( void )
 ```
@@ -3146,7 +3310,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evbuffer_new ( void )
 
 **Результат:** pointer на вновь выделенную структуру evbuffer или NULL, если произошла ошибка
 
-**Форма вызова [`evbuffer_new`](../net.lm2#L13293):**
+**Форма вызова [`evbuffer_new`](../net.lm2#L15229):**
 
 ```lm2
 net\event\libevent\evbuffer_new()
@@ -3164,11 +3328,13 @@ net\event\libevent\evbuffer_new()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | евбуфер, в который можно заглянуть, |
-| `len` | `c.ev_ssize_t` | количество byte, которые нужно попытаться просмотреть.  Если len отрицательный, мы постараемся заполнить как можно большую часть vec_out.  Если len отрицательное значение и vec_out не указан, мы возвращаем число evbuffer_iovecs, которое потребуется для получения всех данных в buffer. |
-| `start_at` | `c.lmx_network_extra_libevent_struct_evbuffer_ptr_6eeb2f9d34` | evbuffer_ptr, указывающий точку, с которой нам следует начать поиск данных.  NULL означает «В начале buffer». |
-| `vec_out` | `c.lmx_network_extra_libevent_struct_evbuffer_iovec_78e867aef4` | array evbuffer_iovec |
+| `buffer` | `@struct_evbuffer` | евбуфер, в который можно заглянуть, |
+| `len` | `ev_ssize_t` | количество byte, которые нужно попытаться просмотреть.  Если len отрицательный, мы постараемся заполнить как можно большую часть vec_out.  Если len отрицательное значение и vec_out не указан, мы возвращаем число evbuffer_iovecs, которое потребуется для получения всех данных в buffer. |
+| `start_at` | `@struct_evbuffer_ptr` | evbuffer_ptr, указывающий точку, с которой нам следует начать поиск данных.  NULL означает «В начале buffer». |
+| `vec_out` | `@struct_evbuffer_iovec` | array evbuffer_iovec |
 | `n_vec` | `int` | длина vec_out.  Если 0, мы подсчитываем только то, сколько экстентов необходимо, чтобы указать на запрошенный объем данных. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_peek ( struct evbuffer * buffer , ev_ssize_t len , struct evbuffer_ptr * start_at , struct evbuffer_iovec * vec_out , int n_vec )
@@ -3182,7 +3348,7 @@ pointer на данные возвращаются путем заполнени
 
 **Результат:** Необходимое количество экстентов.  Это может быть меньше, чем n_vec, если нам не нужны все данные evbuffer_iovecs, или больше, чем n_vec, если нам нужно больше, чтобы вернуть все запрошенные данные.
 
-**Форма вызова [`evbuffer_peek`](../net.lm2#L10174):**
+**Форма вызова [`evbuffer_peek`](../net.lm2#L12429):**
 
 ```lm2
 net\event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
@@ -3200,9 +3366,11 @@ net\event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, к которому добавляются данные |
-| `data` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | pointer на memory для добавления |
+| `buf` | `@struct_evbuffer` | evbuffer, к которому добавляются данные |
+| `data` | `const_void_ptr` | pointer на memory для добавления |
 | `size` | `size_t` | количество byte для добавления в начало |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_prepend ( struct evbuffer * buf , const void * data , size_t size )
@@ -3212,7 +3380,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_prepend ( struct evbuffer * buf , const void *
 
 **Результат:** 0 в случае успеха или -1 в противном случае.
 
-**Форма вызова [`evbuffer_prepend`](../net.lm2#L10573):**
+**Форма вызова [`evbuffer_prepend`](../net.lm2#L12348):**
 
 ```lm2
 net\event\libevent\evbuffer_prepend(input_buf input_data input_size)
@@ -3230,8 +3398,10 @@ net\event\libevent\evbuffer_prepend(input_buf input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, к которому добавляются данные |
-| `src` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для добавления; в результате он будет опустошен |
+| `dst` | `@struct_evbuffer` | evbuffer, к которому добавляются данные |
+| `src` | `@struct_evbuffer` | evbuffer для добавления; в результате он будет опустошен |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_prepend_buffer ( struct evbuffer * dst , struct evbuffer * src )
@@ -3241,7 +3411,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_prepend_buffer ( struct evbuffer * dst , struc
 
 **Результат:** 0 в случае успеха или -1 в противном случае.
 
-**Форма вызова [`evbuffer_prepend_buffer`](../net.lm2#L8541):**
+**Форма вызова [`evbuffer_prepend_buffer`](../net.lm2#L15929):**
 
 ```lm2
 net\event\libevent\evbuffer_prepend_buffer(input_dst input_src)
@@ -3259,10 +3429,12 @@ net\event\libevent\evbuffer_prepend_buffer(input_dst input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для поиска |
-| `ptr` | `c.lmx_network_extra_libevent_struct_evbuffer_ptr_6eeb2f9d34` | pointer на структуру evbuffer_ptr |
+| `buffer` | `@struct_evbuffer` | evbuffer для поиска |
+| `ptr` | `@struct_evbuffer_ptr` | pointer на структуру evbuffer_ptr |
 | `position` | `size_t` | позиция, с которой следует начать следующий поиск |
-| `how` | `c.lmx_network_extra_libevent_enum_evbuffer_ptr_how_2eeb9ccd1f` | определяет, как следует манипулировать pointer. |
+| `how` | `enum_evbuffer_ptr_how` | определяет, как следует манипулировать pointer. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_ptr_set ( struct evbuffer * buffer , struct evbuffer_ptr * ptr , size_t position , enum evbuffer_ptr_how how )
@@ -3278,7 +3450,7 @@ evbuffer_ptr может представлять любую позицию от 
 
 **Результат:** 0 в случае успеха или -1 в противном случае.
 
-**Форма вызова [`evbuffer_ptr_set`](../net.lm2#L10622):**
+**Форма вызова [`evbuffer_ptr_set`](../net.lm2#L13037):**
 
 ```lm2
 net\event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
@@ -3296,8 +3468,10 @@ net\event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, чтобы сделать непрерывным |
-| `size` | `c.ev_ssize_t` | количество byte, которые необходимо сделать непрерывными, или -1, чтобы сделать весь buffer непрерывным. |
+| `buf` | `@struct_evbuffer` | evbuffer, чтобы сделать непрерывным |
+| `size` | `ev_ssize_t` | количество byte, которые необходимо сделать непрерывными, или -1, чтобы сделать весь buffer непрерывным. |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_pullup ( struct evbuffer * buf , ev_ssize_t size )
@@ -3307,7 +3481,7 @@ EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_pullup ( struct evbuffer * buf , e
 
 **Результат:** pointer на непрерывный array memory или NULL, если размер параметра запрашивает больше данных, чем присутствует в buffer.
 
-**Форма вызова [`evbuffer_pullup`](../net.lm2#L10189):**
+**Форма вызова [`evbuffer_pullup`](../net.lm2#L12384):**
 
 ```lm2
 net\event\libevent\evbuffer_pullup(input_buf input_size)
@@ -3325,9 +3499,11 @@ net\event\libevent\evbuffer_pullup(input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для хранения результата |
-| `fd` | `c.evutil_socket_t` | file descriptor для чтения |
+| `buffer` | `@struct_evbuffer` | evbuffer для хранения результата |
+| `fd` | `evutil_socket_t` | file descriptor для чтения |
 | `howmuch` | `int` | количество byte, которые необходимо прочитать. Если заданное число отрицательное или превышает максимальное количество byte за одно чтение, будет прочитано столько byte, сколько возможно. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_read ( struct evbuffer * buffer , evutil_socket_t fd , int howmuch )
@@ -3341,7 +3517,7 @@ TODO(niels): должна ли эта function возвращать ev_ssize_t �
 
 см.: evbuffer_write()
 
-**Форма вызова [`evbuffer_read`](../net.lm2#L10484):**
+**Форма вызова [`evbuffer_read`](../net.lm2#L12724):**
 
 ```lm2
 net\event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
@@ -3359,7 +3535,9 @@ net\event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для чтения |
+| `buffer` | `@struct_evbuffer` | evbuffer для чтения |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL char * evbuffer_readline ( struct evbuffer * buffer )
@@ -3374,7 +3552,7 @@ EVENT2_EXPORT_SYMBOL char * evbuffer_readline ( struct evbuffer * buffer )
 
 устарела: эта function признана устаревшей, поскольку ее поведение некорректно практически для любого протокола, а также потому, что она полностью включена в состав evbuffer_readln().
 
-**Форма вызова [`evbuffer_readline`](../net.lm2#L8528):**
+**Форма вызова [`evbuffer_readline`](../net.lm2#L15916):**
 
 ```lm2
 net\event\libevent\evbuffer_readline(input_buffer)
@@ -3392,9 +3570,11 @@ net\event\libevent\evbuffer_readline(input_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для чтения |
+| `buffer` | `@struct_evbuffer` | evbuffer для чтения |
 | `n_read_out` | `@size_t` | если не NULL, указывает на size_t, для которого установлено количество символов в возвращаемой string.  Это полезно для string, которые могут содержать символы NUL. |
-| `eol_style` | `c.lmx_network_extra_libevent_enum_evbuffer_eol_style_353d327aeb` | стиль окончания строки, который нужно использовать. |
+| `eol_style` | `enum_evbuffer_eol_style` | стиль окончания строки, который нужно использовать. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL char * evbuffer_readln ( struct evbuffer * buffer , size_t * n_read_out , enum evbuffer_eol_style eol_style )
@@ -3406,7 +3586,7 @@ EVENT2_EXPORT_SYMBOL char * evbuffer_readln ( struct evbuffer * buffer , size_t 
 
 **Результат:** pointer на одну строку или NULL, если произошла ошибка
 
-**Форма вызова [`evbuffer_readln`](../net.lm2#L10940):**
+**Форма вызова [`evbuffer_readln`](../net.lm2#L12912):**
 
 ```lm2
 net\event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
@@ -3424,9 +3604,11 @@ net\event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, из которого нужно читать |
+| `buf` | `@struct_evbuffer` | evbuffer, из которого нужно читать |
 | `data` | `@` | buffer назначения для хранения результата |
 | `datlen` | `size_t` | максимальный размер buffer назначения |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_remove ( struct evbuffer * buf , void * data , size_t datlen )
@@ -3440,7 +3622,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove ( struct evbuffer * buf , void * data ,
 
 **Результат:** количество прочитанных byte или -1, если мы не можем очистить buffer.
 
-**Форма вызова [`evbuffer_remove`](../net.lm2#L10856):**
+**Форма вызова [`evbuffer_remove`](../net.lm2#L12810):**
 
 ```lm2
 net\event\libevent\evbuffer_remove(input_buf input_data input_datlen)
@@ -3458,9 +3640,11 @@ net\event\libevent\evbuffer_remove(input_buf input_data input_datlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, из которого нужно читать |
-| `dst` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | целевой evbuffer для сохранения результата |
+| `src` | `@struct_evbuffer` | evbuffer, из которого нужно читать |
+| `dst` | `@struct_evbuffer` | целевой evbuffer для сохранения результата |
 | `datlen` | `size_t` | максимальное количество byte для передачи |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_remove_buffer ( struct evbuffer * src , struct evbuffer * dst , size_t datlen )
@@ -3474,7 +3658,7 @@ XXXX должен вернуть ev_ssize_t.
 
 **Результат:** количество прочитанных byte
 
-**Форма вызова [`evbuffer_remove_buffer`](../net.lm2#L10678):**
+**Форма вызова [`evbuffer_remove_buffer`](../net.lm2#L13054):**
 
 ```lm2
 net\event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
@@ -3492,9 +3676,11 @@ net\event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `cb` | `c.evbuffer_cb_func` | — |
+| `buffer` | `@struct_evbuffer` | — |
+| `cb` | `evbuffer_cb_func` | — |
 | `cbarg` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb ( struct evbuffer * buffer , evbuffer_cb_func cb , void * cbarg )
@@ -3504,7 +3690,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb ( struct evbuffer * buffer , evbuffe
 
 **Результат:** 0, если callback был удален, или -1, если соответствующий callback не найден.
 
-**Форма вызова [`evbuffer_remove_cb`](../net.lm2#L10420):**
+**Форма вызова [`evbuffer_remove_cb`](../net.lm2#L12644):**
 
 ```lm2
 net\event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
@@ -3522,8 +3708,10 @@ net\event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `ent` | `c.lmx_network_extra_libevent_struct_evbuffer_cb_entry_716eb601f5` | — |
+| `buffer` | `@struct_evbuffer` | — |
+| `ent` | `@struct_evbuffer_cb_entry` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb_entry ( struct evbuffer * buffer , struct evbuffer_cb_entry * ent )
@@ -3535,7 +3723,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb_entry ( struct evbuffer * buffer , s
 
 **Результат:** 0, если callback был удален, или -1, если соответствующий callback не найден.
 
-**Форма вызова [`evbuffer_remove_cb_entry`](../net.lm2#L10784):**
+**Форма вызова [`evbuffer_remove_cb_entry`](../net.lm2#L12926):**
 
 ```lm2
 net\event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
@@ -3553,10 +3741,12 @@ net\event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer, в котором резервируется пространство. |
-| `size` | `c.ev_ssize_t` | как минимум, сколько места освободить.  Общая длина экстентов может превышать запрошенную длину. |
-| `vec` | `c.lmx_network_extra_libevent_struct_evbuffer_iovec_78e867aef4` | array из одной или нескольких structure evbuffer_iovec для хранения pointer на зарезервированные области memory. |
+| `buf` | `@struct_evbuffer` | evbuffer, в котором резервируется пространство. |
+| `size` | `ev_ssize_t` | как минимум, сколько места освободить.  Общая длина экстентов может превышать запрошенную длину. |
+| `vec` | `@struct_evbuffer_iovec` | array из одной или нескольких structure evbuffer_iovec для хранения pointer на зарезервированные области memory. |
 | `n_vec` | `int` | Длина array vec.  Должно быть как минимум 1; 2 , это более эффективно. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_reserve_space ( struct evbuffer * buf , ev_ssize_t size , struct evbuffer_iovec * vec , int n_vec )
@@ -3579,7 +3769,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_reserve_space ( struct evbuffer * buf , ev_ssi
 
 см.: evbuffer_commit_space()
 
-**Форма вызова [`evbuffer_reserve_space`](../net.lm2#L10149):**
+**Форма вызова [`evbuffer_reserve_space`](../net.lm2#L12404):**
 
 ```lm2
 net\event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
@@ -3597,10 +3787,12 @@ net\event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для поиска |
-| `what` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | string, которую нужно найти |
+| `buffer` | `@struct_evbuffer` | evbuffer для поиска |
+| `what` | `const_char_ptr` | string, которую нужно найти |
 | `len` | `size_t` | длина string поиска |
-| `start` | `c.lmx_network_extra_libevent_readonly_struct_evbuffer_ptr_b80411bcc6` | NULL или pointer на действительную структуру evbuffer_ptr. |
+| `start` | `@const_struct_evbuffer_ptr` | NULL или pointer на действительную структуру evbuffer_ptr. |
+
+**Тип результата LMX:** `struct_evbuffer_ptr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search ( struct evbuffer * buffer , const char * what , size_t len , const struct evbuffer_ptr * start )
@@ -3610,7 +3802,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search ( struct evbuffer * buf
 
 **Результат:** структура evbuffer_ptr, field 'pos' которой имеет offset первого вхождения string в buffer после 'start'.  field 'pos' результата равно -1, если string не найдена.
 
-**Форма вызова [`evbuffer_search`](../net.lm2#L10754):**
+**Форма вызова [`evbuffer_search`](../net.lm2#L12285):**
 
 ```lm2
 net\event\libevent\evbuffer_search(input_buffer input_what input_len input_start)
@@ -3628,10 +3820,12 @@ net\event\libevent\evbuffer_search(input_buffer input_what input_len input_start
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для поиска |
-| `start` | `c.lmx_network_extra_libevent_struct_evbuffer_ptr_6eeb2f9d34` | NULL или pointer на действительную структуру evbuffer_ptr, с которой следует начать поиск. |
+| `buffer` | `@struct_evbuffer` | evbuffer для поиска |
+| `start` | `@struct_evbuffer_ptr` | NULL или pointer на действительную структуру evbuffer_ptr, с которой следует начать поиск. |
 | `eol_len_out` | `@size_t` | Если это не NULL, указанное значение будет установлено равным длине строки конца строки. |
-| `eol_style` | `c.lmx_network_extra_libevent_enum_evbuffer_eol_style_353d327aeb` | Тип EOL, который нужно искать; см. evbuffer_readln() для получения дополнительной информации. |
+| `eol_style` | `enum_evbuffer_eol_style` | Тип EOL, который нужно искать; см. evbuffer_readln() для получения дополнительной информации. |
+
+**Тип результата LMX:** `struct_evbuffer_ptr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_eol ( struct evbuffer * buffer , struct evbuffer_ptr * start , size_t * eol_len_out , enum evbuffer_eol_style eol_style )
@@ -3641,7 +3835,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_eol ( struct evbuffer *
 
 **Результат:** структура evbuffer_ptr, field 'pos' которой имеет offset первого вхождения EOL в buffer после 'start'.  field 'pos' результата равно -1, если string не найдена.
 
-**Форма вызова [`evbuffer_search_eol`](../net.lm2#L10503):**
+**Форма вызова [`evbuffer_search_eol`](../net.lm2#L13019):**
 
 ```lm2
 net\event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_out input_eol_style)
@@ -3659,11 +3853,13 @@ net\event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_ou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для поиска |
-| `what` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | string, которую нужно найти |
+| `buffer` | `@struct_evbuffer` | evbuffer для поиска |
+| `what` | `const_char_ptr` | string, которую нужно найти |
 | `len` | `size_t` | длина string поиска |
-| `start` | `c.lmx_network_extra_libevent_readonly_struct_evbuffer_ptr_b80411bcc6` | NULL или pointer на действительную структуру evbuffer_ptr, указывающую, с чего нам следует начать поиск. |
-| `end` | `c.lmx_network_extra_libevent_readonly_struct_evbuffer_ptr_b80411bcc6` | NULL или pointer на действительную структуру evbuffer_ptr, указывающую, где нам следует прекратить поиск. |
+| `start` | `@const_struct_evbuffer_ptr` | NULL или pointer на действительную структуру evbuffer_ptr, указывающую, с чего нам следует начать поиск. |
+| `end` | `@const_struct_evbuffer_ptr` | NULL или pointer на действительную структуру evbuffer_ptr, указывающую, где нам следует прекратить поиск. |
+
+**Тип результата LMX:** `struct_evbuffer_ptr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_range ( struct evbuffer * buffer , const char * what , size_t len , const struct evbuffer_ptr * start , const struct evbuffer_ptr * end )
@@ -3673,7 +3869,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_range ( struct evbuffer
 
 **Результат:** структура evbuffer_ptr, field 'pos' которой имеет offset первого вхождения string в buffer после 'start'.  field 'pos' результата равно -1, если string не найдена.
 
-**Форма вызова [`evbuffer_search_range`](../net.lm2#L10735):**
+**Форма вызова [`evbuffer_search_range`](../net.lm2#L12266):**
 
 ```lm2
 net\event\libevent\evbuffer_search_range(input_buffer input_what input_len input_start input_end)
@@ -3691,8 +3887,10 @@ net\event\libevent\evbuffer_search_range(input_buffer input_what input_len input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `flags` | `c.ev_uint64_t` | Один или несколько вариантов EVBUFFER_FLAG_* |
+| `buf` | `@struct_evbuffer` | — |
+| `flags` | `ev_uint64_t` | Один или несколько вариантов EVBUFFER_FLAG_* |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_set_flags ( struct evbuffer * buf , ev_uint64_t flags )
@@ -3702,7 +3900,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_set_flags ( struct evbuffer * buf , ev_uint64_
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_set_flags`](../net.lm2#L10378):**
+**Форма вызова [`evbuffer_set_flags`](../net.lm2#L12618):**
 
 ```lm2
 net\event\libevent\evbuffer_set_flags(input_buf input_flags)
@@ -3720,9 +3918,11 @@ net\event\libevent\evbuffer_set_flags(input_buf input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для мониторинга |
-| `cb` | `c.evbuffer_cb` | callback, вызываемая при изменении evbuffer, или NULL для удаления всех callback. |
+| `buffer` | `@struct_evbuffer` | evbuffer для мониторинга |
+| `cb` | `evbuffer_cb` | callback, вызываемая при изменении evbuffer, или NULL для удаления всех callback. |
 | `cbarg` | `@` | argument, который будет предоставлен callback |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_setcb ( struct evbuffer * buffer , evbuffer_cb cb , void * cbarg )
@@ -3736,7 +3936,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_setcb ( struct evbuffer * buffer , evbuffer_cb
 
 устарела: эта function устарела, поскольку она очищает все предыдущие callback, установленные в evbuffer, что может привести к путанице в поведении, если несколько частей кода хотят добавить свои собственные callback в buffer.  Вместо этого используйте evbuffer_add(), evbuffer_del(),  и evbuffer_setflags() для управления собственными callback evbuffer, не мешая callback, установленным другими.
 
-**Форма вызова [`evbuffer_setcb`](../net.lm2#L10437):**
+**Форма вызова [`evbuffer_setcb`](../net.lm2#L12677):**
 
 ```lm2
 net\event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
@@ -3754,8 +3954,10 @@ net\event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | buffer для размораживания |
+| `buf` | `@struct_evbuffer` | buffer для размораживания |
 | `at_front` | `int` | Если это правда, мы размораживаем переднюю часть buffer.  Если false, мы размораживаем заднюю часть. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_unfreeze ( struct evbuffer * buf , int at_front )
@@ -3765,7 +3967,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_unfreeze ( struct evbuffer * buf , int at_fron
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_unfreeze`](../net.lm2#L10807):**
+**Форма вызова [`evbuffer_unfreeze`](../net.lm2#L12761):**
 
 ```lm2
 net\event\libevent\evbuffer_unfreeze(input_buf input_at_front)
@@ -3783,7 +3985,7 @@ net\event\libevent\evbuffer_unfreeze(input_buf input_at_front)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `buf` | `@struct_evbuffer` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_unlock ( struct evbuffer * buf )
@@ -3791,9 +3993,9 @@ EVENT2_EXPORT_SYMBOL void evbuffer_unlock ( struct evbuffer * buf )
 
 Снимите lock evbuffer. Не имеет никакого эффекта, если lock не была включена с помощью evbuffer_enable_locking.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evbuffer_unlock`](../net.lm2#L8517):**
+**Форма вызова [`evbuffer_unlock`](../net.lm2#L15905):**
 
 ```lm2
 net\event\libevent\evbuffer_unlock(input_buf)
@@ -3811,8 +4013,10 @@ net\event\libevent\evbuffer_unlock(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer будет записан и очищен |
-| `fd` | `c.evutil_socket_t` | file descriptor, в который нужно записать |
+| `buffer` | `@struct_evbuffer` | evbuffer будет записан и очищен |
+| `fd` | `evutil_socket_t` | file descriptor, в который нужно записать |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_write ( struct evbuffer * buffer , evutil_socket_t fd )
@@ -3826,7 +4030,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_write ( struct evbuffer * buffer , evutil_sock
 
 см.: evbuffer_read()
 
-**Форма вызова [`evbuffer_write`](../net.lm2#L10467):**
+**Форма вызова [`evbuffer_write`](../net.lm2#L12691):**
 
 ```lm2
 net\event\libevent\evbuffer_write(input_buffer input_fd)
@@ -3844,9 +4048,11 @@ net\event\libevent\evbuffer_write(input_buffer input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer будет записан и очищен |
-| `fd` | `c.evutil_socket_t` | file descriptor, в который нужно записать |
-| `howmuch` | `c.ev_ssize_t` | максимально допустимое количество byte для записи или -1, чтобы записать как можно больше byte. |
+| `buffer` | `@struct_evbuffer` | evbuffer будет записан и очищен |
+| `fd` | `evutil_socket_t` | file descriptor, в который нужно записать |
+| `howmuch` | `ev_ssize_t` | максимально допустимое количество byte для записи или -1, чтобы записать как можно больше byte. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_write_atmost ( struct evbuffer * buffer , evutil_socket_t fd , ev_ssize_t howmuch )
@@ -3860,7 +4066,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_write_atmost ( struct evbuffer * buffer , evut
 
 см.: evbuffer_read()
 
-**Форма вызова [`evbuffer_write_atmost`](../net.lm2#L10453):**
+**Форма вызова [`evbuffer_write_atmost`](../net.lm2#L12707):**
 
 ```lm2
 net\event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
@@ -3878,7 +4084,9 @@ net\event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lev` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
+| `lev` | `@struct_evconnlistener` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evconnlistener_disable ( struct evconnlistener * lev )
@@ -3886,9 +4094,9 @@ EVENT2_EXPORT_SYMBOL int evconnlistener_disable ( struct evconnlistener * lev )
 
 Прекратите прослушивание соединений на evconnlistener.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evconnlistener_disable`](../net.lm2#L8612):**
+**Форма вызова [`evconnlistener_disable`](../net.lm2#L15990):**
 
 ```lm2
 net\event\libevent\evconnlistener_disable(input_lev)
@@ -3906,7 +4114,9 @@ net\event\libevent\evconnlistener_disable(input_lev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lev` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
+| `lev` | `@struct_evconnlistener` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evconnlistener_enable ( struct evconnlistener * lev )
@@ -3914,9 +4124,9 @@ EVENT2_EXPORT_SYMBOL int evconnlistener_enable ( struct evconnlistener * lev )
 
 Повторно включите evconnlistener, который был отключен.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evconnlistener_enable`](../net.lm2#L8618):**
+**Форма вызова [`evconnlistener_enable`](../net.lm2#L15996):**
 
 ```lm2
 net\event\libevent\evconnlistener_enable(input_lev)
@@ -3934,7 +4144,7 @@ net\event\libevent\evconnlistener_enable(input_lev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lev` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
+| `lev` | `@struct_evconnlistener` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evconnlistener_free ( struct evconnlistener * lev )
@@ -3942,9 +4152,9 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_free ( struct evconnlistener * lev )
 
 Отключите и освободите evconnlistener.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evconnlistener_free`](../net.lm2#L8627):**
+**Форма вызова [`evconnlistener_free`](../net.lm2#L16015):**
 
 ```lm2
 net\event\libevent\evconnlistener_free(input_lev)
@@ -3962,7 +4172,9 @@ net\event\libevent\evconnlistener_free(input_lev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lev` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
+| `lev` | `@struct_evconnlistener` | — |
+
+**Тип результата LMX:** `@struct_event_base`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * evconnlistener_get_base ( struct evconnlistener * lev )
@@ -3970,9 +4182,9 @@ EVENT2_EXPORT_SYMBOL struct event_base * evconnlistener_get_base ( struct evconn
 
 Возвращает связанный с evconnlistener event_base.
 
-**Native result:** `struct event_base *`.
+**Нативный результат:** `struct event_base *`.
 
-**Форма вызова [`evconnlistener_get_base`](../net.lm2#L8602):**
+**Форма вызова [`evconnlistener_get_base`](../net.lm2#L16006):**
 
 ```lm2
 net\event\libevent\evconnlistener_get_base(input_lev)
@@ -3990,7 +4202,9 @@ net\event\libevent\evconnlistener_get_base(input_lev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lev` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
+| `lev` | `@struct_evconnlistener` | — |
+
+**Тип результата LMX:** `evutil_socket_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL evutil_socket_t evconnlistener_get_fd ( struct evconnlistener * lev )
@@ -3998,9 +4212,9 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t evconnlistener_get_fd ( struct evconnlisten
 
 Возвращает socket, который прослушивает evconnlistner.
 
-**Native result:** `evutil_socket_t`.
+**Нативный результат:** `evutil_socket_t`.
 
-**Форма вызова [`evconnlistener_get_fd`](../net.lm2#L8592):**
+**Форма вызова [`evconnlistener_get_fd`](../net.lm2#L15980):**
 
 ```lm2
 net\event\libevent\evconnlistener_get_fd(input_lev)
@@ -4018,12 +4232,14 @@ net\event\libevent\evconnlistener_get_fd(input_lev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | База событий, с которой можно связать прослушиватель. |
-| `cb` | `c.evconnlistener_cb` | callback, который будет вызываться при поступлении нового соединения.  Если callback — NULL, прослушиватель будет считаться отключенным до тех пор, пока callback не будет установлен. |
+| `base` | `@struct_event_base` | База событий, с которой можно связать прослушиватель. |
+| `cb` | `evconnlistener_cb` | callback, который будет вызываться при поступлении нового соединения.  Если callback — NULL, прослушиватель будет считаться отключенным до тех пор, пока callback не будет установлен. |
 | `ptr` | `@` | Предоставленный пользователем pointer для callback. |
-| `flags` | `unsigned` | Любое количество flag LEV_OPT_*. |
+| `flags` | `uint` | Любое количество flag LEV_OPT_*. |
 | `backlog` | `int` | Передается в вызов Listen() для определения длины допустимого отставания соединения.  Установите значение -1 для разумного значения по умолчанию. Установите значение 0, если socket уже прослушивает. |
-| `fd` | `c.evutil_socket_t` | file descriptor для прослушивания.  Это должен быть неблокирующий file descriptor, и он уже должен быть привязан к соответствующему порту и адресу. |
+| `fd` | `evutil_socket_t` | file descriptor для прослушивания.  Это должен быть неблокирующий file descriptor, и он уже должен быть привязан к соответствующему порту и адресу. |
+
+**Тип результата LMX:** `@struct_evconnlistener`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new ( struct event_base * base , evconnlistener_cb cb , void * ptr , unsigned flags , int backlog , evutil_socket_t fd )
@@ -4031,9 +4247,9 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new ( struct event_b
 
 Выделите новый object evconnlistener для прослушивания входящих соединений TCP по заданному file descriptor.
 
-**Native result:** `struct evconnlistener *`.
+**Нативный результат:** `struct evconnlistener *`.
 
-**Форма вызова [`evconnlistener_new`](../net.lm2#L11631):**
+**Форма вызова [`evconnlistener_new`](../net.lm2#L13525):**
 
 ```lm2
 net\event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags input_backlog input_fd)
@@ -4051,13 +4267,15 @@ net\event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | База событий, с которой можно связать прослушиватель. |
-| `cb` | `c.evconnlistener_cb` | callback, который будет вызываться при поступлении нового соединения. Если callback — NULL, прослушиватель будет считаться отключенным до тех пор, пока callback не будет установлен. |
+| `base` | `@struct_event_base` | База событий, с которой можно связать прослушиватель. |
+| `cb` | `evconnlistener_cb` | callback, который будет вызываться при поступлении нового соединения. Если callback — NULL, прослушиватель будет считаться отключенным до тех пор, пока callback не будет установлен. |
 | `ptr` | `@` | Предоставленный пользователем pointer для callback. |
-| `flags` | `unsigned` | Любое количество flag LEV_OPT_*. |
+| `flags` | `uint` | Любое количество flag LEV_OPT_*. |
 | `backlog` | `int` | Передается в вызов Listen() для определения длины допустимого отставания соединения.  Установите значение -1 для разумного значения по умолчанию. |
-| `sa` | `c.lmx_network_extra_libevent_readonly_struct_sockaddr_d827372134` | — |
+| `sa` | `@const_struct_sockaddr` | — |
 | `socklen` | `int` | Длина адреса. |
+
+**Тип результата LMX:** `@struct_evconnlistener`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new_bind ( struct event_base * base , evconnlistener_cb cb , void * ptr , unsigned flags , int backlog , const struct sockaddr * sa , int socklen )
@@ -4065,9 +4283,9 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new_bind ( struct ev
 
 Выделите новый object evconnlistener для прослушивания входящих соединений TCP по заданному адресу.
 
-**Native result:** `struct evconnlistener *`.
+**Нативный результат:** `struct evconnlistener *`.
 
-**Форма вызова [`evconnlistener_new_bind`](../net.lm2#L11494):**
+**Форма вызова [`evconnlistener_new_bind`](../net.lm2#L13550):**
 
 ```lm2
 net\event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_flags input_backlog input_sa input_socklen)
@@ -4085,8 +4303,8 @@ net\event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lev` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
-| `cb` | `c.evconnlistener_cb` | — |
+| `lev` | `@struct_evconnlistener` | — |
+| `cb` | `evconnlistener_cb` | — |
 | `arg` | `@` | — |
 
 ```c
@@ -4095,9 +4313,9 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_set_cb ( struct evconnlistener * lev , 
 
 Измените callback прослушивателя на cb, а его user_data на arg.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evconnlistener_set_cb`](../net.lm2#L10995):**
+**Форма вызова [`evconnlistener_set_cb`](../net.lm2#L13109):**
 
 ```lm2
 net\event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
@@ -4115,8 +4333,8 @@ net\event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lev` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
-| `errorcb` | `c.evconnlistener_errorcb` | — |
+| `lev` | `@struct_evconnlistener` | — |
+| `errorcb` | `evconnlistener_errorcb` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evconnlistener_set_error_cb ( struct evconnlistener * lev , evconnlistener_errorcb errorcb )
@@ -4124,9 +4342,9 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_set_error_cb ( struct evconnlistener * 
 
 Установите callback ошибки evconnlistener.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evconnlistener_set_error_cb`](../net.lm2#L11007):**
+**Форма вызова [`evconnlistener_set_error_cb`](../net.lm2#L13121):**
 
 ```lm2
 net\event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
@@ -4144,10 +4362,12 @@ net\event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `socket` | `c.evutil_socket_t` | — |
+| `socket` | `evutil_socket_t` | — |
 | `flags` | `int` | — |
-| `callback` | `c.evdns_request_callback_fn_type` | — |
+| `callback` | `evdns_request_callback_fn_type` | — |
 | `user_data` | `@` | — |
+
+**Тип результата LMX:** `@struct_evdns_server_port`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port ( evutil_socket_t socket , int flags , evdns_request_callback_fn_type callback , void * user_data )
@@ -4155,11 +4375,11 @@ EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port ( evutil_s
 
 Как evdns_server_new_with_base.
 
-**Native result:** `struct evdns_server_port *`.
+**Нативный результат:** `struct evdns_server_port *`.
 
 устарела: эта function устарела, поскольку она не позволяет вызывающему объекту указать, какой even_base он использует.  Рекомендуемая function — evdns_add_server_port_with_base().
 
-**Форма вызова [`evdns_add_server_port`](../net.lm2#L9358):**
+**Форма вызова [`evdns_add_server_port`](../net.lm2#L11442):**
 
 ```lm2
 net\event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
@@ -4177,11 +4397,13 @@ net\event\libevent\evdns_add_server_port(input_socket input_flags input_callback
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | База событий для обработки событий для порта сервера. |
-| `socket` | `c.evutil_socket_t` | socket UDP для приема запросов DNS. |
+| `base` | `@struct_event_base` | База событий для обработки событий для порта сервера. |
+| `socket` | `evutil_socket_t` | socket UDP для приема запросов DNS. |
 | `flags` | `int` | Пока всегда 0. |
-| `callback` | `c.evdns_request_callback_fn_type` | function, вызываемая всякий раз, когда мы получаем запрос DNS в socket. |
+| `callback` | `evdns_request_callback_fn_type` | function, вызываемая всякий раз, когда мы получаем запрос DNS в socket. |
 | `user_data` | `@` | Данные для передачи в callback. |
+
+**Тип результата LMX:** `@struct_evdns_server_port`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port_with_base ( struct event_base * base , evutil_socket_t socket , int flags , evdns_request_callback_fn_type callback , void * user_data )
@@ -4193,7 +4415,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port_with_base 
 
 **Результат:** structure evdns_server_port для этого порта сервера или NULL, если произошла ошибка.
 
-**Форма вызова [`evdns_add_server_port_with_base`](../net.lm2#L11587):**
+**Форма вызова [`evdns_add_server_port_with_base`](../net.lm2#L13605):**
 
 ```lm2
 net\event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
@@ -4211,7 +4433,7 @@ net\event\libevent\evdns_add_server_port_with_base(input_base input_socket input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
+| `base` | `@struct_evdns_base` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_base_clear_host_addresses ( struct evdns_base * base )
@@ -4219,9 +4441,9 @@ EVENT2_EXPORT_SYMBOL void evdns_base_clear_host_addresses ( struct evdns_base * 
 
 Удалите все записи хостов, которые были загружены в event_base через evdns_base_load_hosts или через event_base_resolv_conf_parse.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evdns_base_clear_host_addresses`](../net.lm2#L8674):**
+**Форма вызова [`evdns_base_clear_host_addresses`](../net.lm2#L16062):**
 
 ```lm2
 net\event\libevent\evdns_base_clear_host_addresses(input_base)
@@ -4239,7 +4461,9 @@ net\event\libevent\evdns_base_clear_host_addresses(input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
+| `base` | `@struct_evdns_base` | evdns_base, к которому можно применить эту операцию |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_clear_nameservers_and_suspend ( struct evdns_base * base )
@@ -4255,7 +4479,7 @@ Resolves не обязательно будет повторяться до те
 
 см.: evdns_base_resume()
 
-**Форма вызова [`evdns_base_clear_nameservers_and_suspend`](../net.lm2#L8650):**
+**Форма вызова [`evdns_base_clear_nameservers_and_suspend`](../net.lm2#L16038):**
 
 ```lm2
 net\event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
@@ -4273,7 +4497,9 @@ net\event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
+| `arg1` | `@struct_evdns_base` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_config_windows_nameservers ( struct evdns_base * )
@@ -4287,7 +4513,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_config_windows_nameservers ( struct evdns_ba
 
 см.: evdns_resolv_conf_parse()
 
-**Форма вызова [`evdns_base_config_windows_nameservers`](../net.lm2#L8639):**
+**Форма вызова [`evdns_base_config_windows_nameservers`](../net.lm2#L16027):**
 
 ```lm2
 net\event\libevent\evdns_base_config_windows_nameservers(input_arg1)
@@ -4305,7 +4531,9 @@ net\event\libevent\evdns_base_config_windows_nameservers(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
+| `base` | `@struct_evdns_base` | evdns_base, к которому можно применить эту операцию |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_count_nameservers ( struct evdns_base * base )
@@ -4321,7 +4549,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_count_nameservers ( struct evdns_base * base
 
 см.: evdns_base_nameserver_add()
 
-**Форма вызова [`evdns_base_count_nameservers`](../net.lm2#L8657):**
+**Форма вызова [`evdns_base_count_nameservers`](../net.lm2#L16045):**
 
 ```lm2
 net\event\libevent\evdns_base_count_nameservers(input_base)
@@ -4339,7 +4567,7 @@ net\event\libevent\evdns_base_count_nameservers(input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
+| `base` | `@struct_evdns_base` | — |
 | `fail_requests` | `int` | если ноль, активные запросы будут прерваны; если ненулевое значение, активные запросы вернут DNS_ERR_SHUTDOWN. |
 
 ```c
@@ -4350,11 +4578,11 @@ EVENT2_EXPORT_SYMBOL void evdns_base_free ( struct evdns_base * base , int fail_
 
 Если опция 'fail_requests' включена, все активные запросы будут возвращать пустой результат с flag ошибки, установленным на DNS_ERR_SHUTDOWN. В противном случае запросы будут автоматически отброшены.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: evdns_base_new()
 
-**Форма вызова [`evdns_base_free`](../net.lm2#L11220):**
+**Форма вызова [`evdns_base_free`](../net.lm2#L13251):**
 
 ```lm2
 net\event\libevent\evdns_base_free(input_base input_fail_requests)
@@ -4372,10 +4600,12 @@ net\event\libevent\evdns_base_free(input_base input_fail_requests)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base для проверки. |
+| `base` | `@struct_evdns_base` | evdns_base для проверки. |
 | `idx` | `int` | index сервера имен, адрес которого требуется получить. |
-| `sa` | `c.lmx_network_extra_libevent_struct_sockaddr_0213275181` | Место для получения адреса сервера. |
-| `len` | `c.ev_socklen_t` | Количество byte, доступных в sa. |
+| `sa` | `@struct_sockaddr` | Место для получения адреса сервера. |
+| `len` | `ev_socklen_t` | Количество byte, доступных в sa. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_get_nameserver_addr ( struct evdns_base * base , int idx , struct sockaddr * sa , ev_socklen_t len )
@@ -4385,7 +4615,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_get_nameserver_addr ( struct evdns_base * ba
 
 **Результат:** количество byte, записанных в sa в случае успеха.  В случае ошибки возвращает -1, если idx больше количества настроенных серверов имен, или значение больше 'len', если len недостаточно велико.
 
-**Форма вызова [`evdns_base_get_nameserver_addr`](../net.lm2#L11239):**
+**Форма вызова [`evdns_base_get_nameserver_addr`](../net.lm2#L13287):**
 
 ```lm2
 net\event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa input_len)
@@ -4403,8 +4633,10 @@ net\event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
-| `hosts_fname` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `base` | `@struct_evdns_base` | — |
+| `hosts_fname` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_load_hosts ( struct evdns_base * base , const char * hosts_fname )
@@ -4420,9 +4652,9 @@ EVENT2_EXPORT_SYMBOL int evdns_base_load_hosts ( struct evdns_base * base , cons
 
 Возвращает 0 в случае успеха и отрицательный результат в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evdns_base_load_hosts`](../net.lm2#L11086):**
+**Форма вызова [`evdns_base_load_hosts`](../net.lm2#L13145):**
 
 ```lm2
 net\event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
@@ -4440,8 +4672,10 @@ net\event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому нужно добавить сервер имен |
-| `address` | `c.lmx_network_extra_libevent_unsigned_long_int_c98ab2c49f` | адрес IP в сетевом byte order |
+| `base` | `@struct_evdns_base` | evdns_base, к которому нужно добавить сервер имен |
+| `address` | `ulong` | адрес IP в сетевом byte order |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_add ( struct evdns_base * base , unsigned long int address )
@@ -4458,7 +4692,7 @@ type адреса выбирается таким, чтобы он соотве�
 
 см.: evdns_base_nameserver_ip_add()
 
-**Форма вызова [`evdns_base_nameserver_add`](../net.lm2#L11050):**
+**Форма вызова [`evdns_base_nameserver_add`](../net.lm2#L13370):**
 
 ```lm2
 net\event\libevent\evdns_base_nameserver_add(input_base input_address)
@@ -4476,8 +4710,10 @@ net\event\libevent\evdns_base_nameserver_add(input_base input_address)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
-| `ip_as_string` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `base` | `@struct_evdns_base` | evdns_base, к которому можно применить эту операцию |
+| `ip_as_string` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_ip_add ( struct evdns_base * base , const char * ip_as_string )
@@ -4500,7 +4736,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_ip_add ( struct evdns_base * base
 
 см.: evdns_base_nameserver_add()
 
-**Форма вызова [`evdns_base_nameserver_ip_add`](../net.lm2#L11099):**
+**Форма вызова [`evdns_base_nameserver_ip_add`](../net.lm2#L13158):**
 
 ```lm2
 net\event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
@@ -4518,10 +4754,12 @@ net\event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
-| `sa` | `c.lmx_network_extra_libevent_readonly_struct_sockaddr_d827372134` | — |
-| `len` | `c.ev_socklen_t` | — |
-| `flags` | `unsigned` | — |
+| `base` | `@struct_evdns_base` | — |
+| `sa` | `@const_struct_sockaddr` | — |
+| `len` | `ev_socklen_t` | — |
+| `flags` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_sockaddr_add ( struct evdns_base * base , const struct sockaddr * sa , ev_socklen_t len , unsigned flags )
@@ -4529,9 +4767,9 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_sockaddr_add ( struct evdns_base 
 
 Добавьте сервер имен с помощью sockaddr.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evdns_base_nameserver_sockaddr_add`](../net.lm2#L11024):**
+**Форма вызова [`evdns_base_nameserver_sockaddr_add`](../net.lm2#L13344):**
 
 ```lm2
 net\event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_len input_flags)
@@ -4549,8 +4787,10 @@ net\event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `event_base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | база событий для связи DNS-клиента с |
+| `event_base` | `@struct_event_base` | база событий для связи DNS-клиента с |
 | `initialize_nameservers` | `int` | — |
+
+**Тип результата LMX:** `@struct_evdns_base`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_base_new ( struct event_base * event_base , int initialize_nameservers )
@@ -4564,7 +4804,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_base_new ( struct event_base * ev
 
 см.: evdns_base_free()
 
-**Форма вызова [`evdns_base_new`](../net.lm2#L11858):**
+**Форма вызова [`evdns_base_new`](../net.lm2#L13727):**
 
 ```lm2
 net\event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
@@ -4582,9 +4822,11 @@ net\event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
+| `base` | `@struct_evdns_base` | evdns_base, к которому можно применить эту операцию |
 | `flags` | `int` | любой из DNS_OPTION_NAMESERVERS\|DNS_OPTION_SEARCH\|DNS_OPTION_MISC\| DNS_OPTION_HOSTSFILE\|DNS_OPTIONS_ALL\|DNS_OPTION_NAMESERVERS_NO_DEFAULT |
-| `filename` | `c.lmx_network_extra_libevent_readonly_char_const_63a9287782` | путь к файлу resolv.conf |
+| `filename` | `const_char_ptr_const` | путь к файлу resolv.conf |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_resolv_conf_parse ( struct evdns_base * base , int flags , const char * const filename )
@@ -4604,7 +4846,7 @@ parameter 'flags' определяет, какая информация анал
 
 см.: resolv.conf(3), evdns_config_windows_nameservers()
 
-**Форма вызова [`evdns_base_resolv_conf_parse`](../net.lm2#L11256):**
+**Форма вызова [`evdns_base_resolv_conf_parse`](../net.lm2#L13268):**
 
 ```lm2
 net\event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
@@ -4622,11 +4864,13 @@ net\event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_fil
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
-| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя хоста DNS |
+| `base` | `@struct_evdns_base` | evdns_base, к которому можно применить эту операцию |
+| `name` | `const_char_ptr` | имя хоста DNS |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
 | `ptr` | `@` | argument для передачи в callback |
+
+**Тип результата LMX:** `@struct_evdns_request`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv4 ( struct evdns_base * base , const char * name , int flags , evdns_callback_type callback , void * ptr )
@@ -4640,7 +4884,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv4 ( struct evd
 
 см.: evdns_resolve_ipv6(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
-**Форма вызова [`evdns_base_resolve_ipv4`](../net.lm2#L11119):**
+**Форма вызова [`evdns_base_resolve_ipv4`](../net.lm2#L13215):**
 
 ```lm2
 net\event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
@@ -4658,11 +4902,13 @@ net\event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
-| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя хоста DNS |
+| `base` | `@struct_evdns_base` | evdns_base, к которому можно применить эту операцию |
+| `name` | `const_char_ptr` | имя хоста DNS |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
 | `ptr` | `@` | argument для передачи в callback |
+
+**Тип результата LMX:** `@struct_evdns_request`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv6 ( struct evdns_base * base , const char * name , int flags , evdns_callback_type callback , void * ptr )
@@ -4676,7 +4922,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv6 ( struct evd
 
 см.: evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
-**Форма вызова [`evdns_base_resolve_ipv6`](../net.lm2#L11130):**
+**Форма вызова [`evdns_base_resolve_ipv6`](../net.lm2#L13226):**
 
 ```lm2
 net\event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
@@ -4694,11 +4940,13 @@ net\event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
-| `in` | `c.lmx_network_extra_libevent_readonly_struct_in_addr_4a7034d748` | IPv4-адрес |
+| `base` | `@struct_evdns_base` | evdns_base, к которому можно применить эту операцию |
+| `in` | `@const_struct_in_addr` | IPv4-адрес |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
 | `ptr` | `@` | argument для передачи в callback |
+
+**Тип результата LMX:** `@struct_evdns_request`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse ( struct evdns_base * base , const struct in_addr * in , int flags , evdns_callback_type callback , void * ptr )
@@ -4710,7 +4958,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse ( struct 
 
 см.: evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
-**Форма вызова [`evdns_base_resolve_reverse`](../net.lm2#L11187):**
+**Форма вызова [`evdns_base_resolve_reverse`](../net.lm2#L13327):**
 
 ```lm2
 net\event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
@@ -4728,11 +4976,13 @@ net\event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
-| `in` | `c.lmx_network_extra_libevent_readonly_struct_in6_addr_05809611fc` | IPv6-адрес |
+| `base` | `@struct_evdns_base` | evdns_base, к которому можно применить эту операцию |
+| `in` | `@const_struct_in6_addr` | IPv6-адрес |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
 | `ptr` | `@` | argument для передачи в callback |
+
+**Тип результата LMX:** `@struct_evdns_request`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse_ipv6 ( struct evdns_base * base , const struct in6_addr * in , int flags , evdns_callback_type callback , void * ptr )
@@ -4744,7 +4994,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse_ipv6 ( st
 
 см.: evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
-**Форма вызова [`evdns_base_resolve_reverse_ipv6`](../net.lm2#L11207):**
+**Форма вызова [`evdns_base_resolve_reverse_ipv6`](../net.lm2#L13307):**
 
 ```lm2
 net\event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
@@ -4762,7 +5012,9 @@ net\event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_fla
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
+| `base` | `@struct_evdns_base` | evdns_base, к которому можно применить эту операцию |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_resume ( struct evdns_base * base )
@@ -4778,7 +5030,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_resume ( struct evdns_base * base )
 
 см.: evdns_base_clear_nameservers_and_suspend()
 
-**Форма вызова [`evdns_base_resume`](../net.lm2#L8664):**
+**Форма вызова [`evdns_base_resume`](../net.lm2#L16052):**
 
 ```lm2
 net\event\libevent\evdns_base_resume(input_base)
@@ -4796,8 +5048,8 @@ net\event\libevent\evdns_base_resume(input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
-| `domain` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | домен, который нужно добавить в список поиска |
+| `base` | `@struct_evdns_base` | — |
+| `domain` | `const_char_ptr` | домен, который нужно добавить в список поиска |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_base_search_add ( struct evdns_base * base , const char * domain )
@@ -4807,9 +5059,9 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_add ( struct evdns_base * base , con
 
 экспортированная function
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evdns_base_search_add`](../net.lm2#L11074):**
+**Форма вызова [`evdns_base_search_add`](../net.lm2#L13133):**
 
 ```lm2
 net\event\libevent\evdns_base_search_add(input_base input_domain)
@@ -4827,7 +5079,7 @@ net\event\libevent\evdns_base_search_add(input_base input_domain)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
+| `base` | `@struct_evdns_base` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_base_search_clear ( struct evdns_base * base )
@@ -4837,9 +5089,9 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_clear ( struct evdns_base * base )
 
 экспортированная function
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evdns_base_search_clear`](../net.lm2#L8680):**
+**Форма вызова [`evdns_base_search_clear`](../net.lm2#L16068):**
 
 ```lm2
 net\event\libevent\evdns_base_search_clear(input_base)
@@ -4857,8 +5109,8 @@ net\event\libevent\evdns_base_search_clear(input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
-| `ndots` | `c.lmx_network_extra_libevent_readonly_int_e11717862e` | новый parameter ndots |
+| `base` | `@struct_evdns_base` | — |
+| `ndots` | `const_int` | новый parameter ndots |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_base_search_ndots_set ( struct evdns_base * base , const int ndots )
@@ -4870,9 +5122,9 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_ndots_set ( struct evdns_base * base
 
 экспортированная function
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evdns_base_search_ndots_set`](../net.lm2#L11062):**
+**Форма вызова [`evdns_base_search_ndots_set`](../net.lm2#L13238):**
 
 ```lm2
 net\event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
@@ -4890,9 +5142,11 @@ net\event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, к которому можно применить эту операцию |
-| `option` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя параметра конфигурации, который нужно изменить |
-| `val` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | значение, которое нужно установить |
+| `base` | `@struct_evdns_base` | evdns_base, к которому можно применить эту операцию |
+| `option` | `const_char_ptr` | имя параметра конфигурации, который нужно изменить |
+| `val` | `const_char_ptr` | значение, которое нужно установить |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_set_option ( struct evdns_base * base , const char * option , const char * val )
@@ -4910,7 +5164,7 @@ ndots, timeout, макс-timeout, макс-inflight, попытки, случа�
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_base_set_option`](../net.lm2#L11167):**
+**Форма вызова [`evdns_base_set_option`](../net.lm2#L13174):**
 
 ```lm2
 net\event\libevent\evdns_base_set_option(input_base input_option input_val)
@@ -4928,8 +5182,8 @@ net\event\libevent\evdns_base_set_option(input_base input_option input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | evdns_base, который использовался для выполнения запроса |
-| `req` | `c.lmx_network_extra_libevent_struct_evdns_request_e783943af4` | evdns_request, который был возвращен при вызове function разрешения. |
+| `base` | `@struct_evdns_base` | evdns_base, который использовался для выполнения запроса |
+| `req` | `@struct_evdns_request` | evdns_request, который был возвращен при вызове function разрешения. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_cancel_request ( struct evdns_base * base , struct evdns_request * req )
@@ -4939,11 +5193,11 @@ EVENT2_EXPORT_SYMBOL void evdns_cancel_request ( struct evdns_base * base , stru
 
 экспортированная function
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: evdns_base_resolve_ipv4(), evdns_base_resolve_ipv6, evdns_base_resolve_reverse
 
-**Форма вызова [`evdns_cancel_request`](../net.lm2#L11036):**
+**Форма вызова [`evdns_cancel_request`](../net.lm2#L13356):**
 
 ```lm2
 net\event\libevent\evdns_cancel_request(input_base input_req)
@@ -4961,6 +5215,8 @@ net\event\libevent\evdns_cancel_request(input_base input_req)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_clear_nameservers_and_suspend ( void )
 ```
@@ -4975,7 +5231,7 @@ Resolves не обязательно будет повторяться до те
 
 см.: evdns_resume()
 
-**Форма вызова [`evdns_clear_nameservers_and_suspend`](../net.lm2#L13364):**
+**Форма вызова [`evdns_clear_nameservers_and_suspend`](../net.lm2#L15155):**
 
 ```lm2
 net\event\libevent\evdns_clear_nameservers_and_suspend()
@@ -4993,7 +5249,7 @@ net\event\libevent\evdns_clear_nameservers_and_suspend()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `port` | `c.lmx_network_extra_libevent_struct_evdns_server_port_3ed0d25bd0` | — |
+| `port` | `@struct_evdns_server_port` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_close_server_port ( struct evdns_server_port * port )
@@ -5003,9 +5259,9 @@ EVENT2_EXPORT_SYMBOL void evdns_close_server_port ( struct evdns_server_port * p
 
 экспортированная function
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evdns_close_server_port`](../net.lm2#L8701):**
+**Форма вызова [`evdns_close_server_port`](../net.lm2#L16089):**
 
 ```lm2
 net\event\libevent\evdns_close_server_port(input_port)
@@ -5023,13 +5279,15 @@ net\event\libevent\evdns_close_server_port(input_port)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_config_windows_nameservers ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evdns_config_windows_nameservers`](../net.lm2#L13369):**
+**Форма вызова [`evdns_config_windows_nameservers`](../net.lm2#L15160):**
 
 ```lm2
 net\event\libevent\evdns_config_windows_nameservers()
@@ -5049,6 +5307,8 @@ net\event\libevent\evdns_config_windows_nameservers()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_count_nameservers ( void )
 ```
@@ -5063,7 +5323,7 @@ EVENT2_EXPORT_SYMBOL int evdns_count_nameservers ( void )
 
 см.: evdns_nameserver_add()
 
-**Форма вызова [`evdns_count_nameservers`](../net.lm2#L13376):**
+**Форма вызова [`evdns_count_nameservers`](../net.lm2#L15167):**
 
 ```lm2
 net\event\libevent\evdns_count_nameservers()
@@ -5083,6 +5343,8 @@ net\event\libevent\evdns_count_nameservers()
 |---|---|---|
 | `err` | `int` | error code DNS |
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 EVENT2_EXPORT_SYMBOL const char * evdns_err_to_string ( int err )
 ```
@@ -5091,7 +5353,7 @@ EVENT2_EXPORT_SYMBOL const char * evdns_err_to_string ( int err )
 
 **Результат:** string, содержащая объяснение error code
 
-**Форма вызова [`evdns_err_to_string`](../net.lm2#L9275):**
+**Форма вызова [`evdns_err_to_string`](../net.lm2#L11131):**
 
 ```lm2
 net\event\libevent\evdns_err_to_string(input_err)
@@ -5109,17 +5371,19 @@ net\event\libevent\evdns_err_to_string(input_err)
 
 Без аргументов.
 
+**Тип результата LMX:** `@struct_evdns_base`.
+
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_get_global_base ( void )
 ```
 
 Верните глобальный evdns_base, созданный event_init() и используемый другими устаревшими function.
 
-**Native result:** `struct evdns_base *`.
+**Нативный результат:** `struct evdns_base *`.
 
 устарела: эта function устарела, поскольку использование глобального evdns_base подвержено ошибкам.
 
-**Форма вызова [`evdns_get_global_base`](../net.lm2#L13302):**
+**Форма вызова [`evdns_get_global_base`](../net.lm2#L15238):**
 
 ```lm2
 net\event\libevent\evdns_get_global_base()
@@ -5137,12 +5401,14 @@ net\event\libevent\evdns_get_global_base()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dns_base` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | — |
-| `nodename` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
-| `servname` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
-| `hints_in` | `c.lmx_network_extra_libevent_readonly_struct_evutil_addrinfo_b7b689cfd6` | — |
-| `cb` | `c.evdns_getaddrinfo_cb` | — |
+| `dns_base` | `@struct_evdns_base` | — |
+| `nodename` | `const_char_ptr` | — |
+| `servname` | `const_char_ptr` | — |
+| `hints_in` | `@const_struct_evutil_addrinfo` | — |
+| `cb` | `evdns_getaddrinfo_cb` | — |
 | `arg` | `@` | — |
+
+**Тип результата LMX:** `@struct_evdns_getaddrinfo_request`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evdns_getaddrinfo_request * evdns_getaddrinfo ( struct evdns_base * dns_base , const char * nodename , const char * servname , const struct evutil_addrinfo * hints_in , evdns_getaddrinfo_cb cb , void * arg )
@@ -5160,9 +5426,9 @@ EVENT2_EXPORT_SYMBOL struct evdns_getaddrinfo_request * evdns_getaddrinfo ( stru
 - Для ai_socktype мы обрабатываем только SOCKTYPE_STREAM, SOCKTYPE_UDP,  и 0.
 - Для ai_protocol мы обрабатываем только IPPROTO_TCP, IPPROTO_UDP,  и 0.
 
-**Native result:** `struct evdns_getaddrinfo_request *`.
+**Нативный результат:** `struct evdns_getaddrinfo_request *`.
 
-**Форма вызова [`evdns_getaddrinfo`](../net.lm2#L11151):**
+**Форма вызова [`evdns_getaddrinfo`](../net.lm2#L13195):**
 
 ```lm2
 net\event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
@@ -5180,7 +5446,7 @@ net\event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servnam
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evdns_getaddrinfo_request_233af77ce8` | — |
+| `req` | `@struct_evdns_getaddrinfo_request` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_getaddrinfo_cancel ( struct evdns_getaddrinfo_request * req )
@@ -5188,9 +5454,9 @@ EVENT2_EXPORT_SYMBOL void evdns_getaddrinfo_cancel ( struct evdns_getaddrinfo_re
 
 Отмените незавершенное задание evdns_getaddrinfo. Его нельзя вызывать после вызова callback getaddrinfo. Решения будут отменены, а callback будет вызван с ошибкой EVUTIL_EAI_CANCEL.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evdns_getaddrinfo_cancel`](../net.lm2#L8691):**
+**Форма вызова [`evdns_getaddrinfo_cancel`](../net.lm2#L16079):**
 
 ```lm2
 net\event\libevent\evdns_getaddrinfo_cancel(input_req)
@@ -5208,6 +5474,8 @@ net\event\libevent\evdns_getaddrinfo_cancel(input_req)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_init ( void )
 ```
@@ -5222,7 +5490,7 @@ EVENT2_EXPORT_SYMBOL int evdns_init ( void )
 
 см.: evdns_shutdown()
 
-**Форма вызова [`evdns_init`](../net.lm2#L13383):**
+**Форма вызова [`evdns_init`](../net.lm2#L15174):**
 
 ```lm2
 net\event\libevent\evdns_init()
@@ -5240,7 +5508,9 @@ net\event\libevent\evdns_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `address` | `c.lmx_network_extra_libevent_unsigned_long_int_c98ab2c49f` | адрес IP в сетевом byte order |
+| `address` | `ulong` | адрес IP в сетевом byte order |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_nameserver_add ( unsigned long int address )
@@ -5257,7 +5527,7 @@ type адреса выбран такой, чтобы он соответств�
 
 см.: evdns_nameserver_ip_add()
 
-**Форма вызова [`evdns_nameserver_add`](../net.lm2#L9224):**
+**Форма вызова [`evdns_nameserver_add`](../net.lm2#L16972):**
 
 ```lm2
 net\event\libevent\evdns_nameserver_add(input_address)
@@ -5275,7 +5545,9 @@ net\event\libevent\evdns_nameserver_add(input_address)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ip_as_string` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `ip_as_string` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_nameserver_ip_add ( const char * ip_as_string )
@@ -5291,7 +5563,7 @@ EVENT2_EXPORT_SYMBOL int evdns_nameserver_ip_add ( const char * ip_as_string )
 
 см.: evdns_nameserver_add()
 
-**Форма вызова [`evdns_nameserver_ip_add`](../net.lm2#L7911):**
+**Форма вызова [`evdns_nameserver_ip_add`](../net.lm2#L10012):**
 
 ```lm2
 net\event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
@@ -5310,7 +5582,9 @@ net\event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `flags` | `int` | любой из DNS_OPTION_NAMESERVERS\|DNS_OPTION_SEARCH\|DNS_OPTION_MISC\| DNS_OPTIONS_ALL |
-| `filename` | `c.lmx_network_extra_libevent_readonly_char_const_63a9287782` | путь к файлу resolv.conf |
+| `filename` | `const_char_ptr_const` | путь к файлу resolv.conf |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_resolv_conf_parse ( int flags , const char * const filename )
@@ -5330,7 +5604,7 @@ parameter 'flags' определяет, какая информация анал
 
 см.: resolv.conf(3), evdns_config_windows_nameservers()
 
-**Форма вызова [`evdns_resolv_conf_parse`](../net.lm2#L13039):**
+**Форма вызова [`evdns_resolv_conf_parse`](../net.lm2#L11475):**
 
 ```lm2
 net\event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
@@ -5348,10 +5622,12 @@ net\event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя хоста DNS |
+| `name` | `const_char_ptr` | имя хоста DNS |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
 | `ptr` | `@` | argument для передачи в callback |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv4 ( const char * name , int flags , evdns_callback_type callback , void * ptr )
@@ -5365,7 +5641,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv4 ( const char * name , int flags , ev
 
 см.: evdns_resolve_ipv6(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
 
-**Форма вызова [`evdns_resolve_ipv4`](../net.lm2#L9510):**
+**Форма вызова [`evdns_resolve_ipv4`](../net.lm2#L11267):**
 
 ```lm2
 net\event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
@@ -5383,10 +5659,12 @@ net\event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя хоста DNS |
+| `name` | `const_char_ptr` | имя хоста DNS |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
 | `ptr` | `@` | argument для передачи в callback |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv6 ( const char * name , int flags , evdns_callback_type callback , void * ptr )
@@ -5398,7 +5676,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv6 ( const char * name , int flags , ev
 
 см.: evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
 
-**Форма вызова [`evdns_resolve_ipv6`](../net.lm2#L9520):**
+**Форма вызова [`evdns_resolve_ipv6`](../net.lm2#L11277):**
 
 ```lm2
 net\event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
@@ -5416,10 +5694,12 @@ net\event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `c.lmx_network_extra_libevent_readonly_struct_in_addr_4a7034d748` | IPv4-адрес |
+| `in` | `@const_struct_in_addr` | IPv4-адрес |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
 | `ptr` | `@` | argument для передачи в callback |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse ( const struct in_addr * in , int flags , evdns_callback_type callback , void * ptr )
@@ -5433,7 +5713,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse ( const struct in_addr * in , int
 
 см.: evdns_resolve_reverse_ipv6()
 
-**Форма вызова [`evdns_resolve_reverse`](../net.lm2#L9666):**
+**Форма вызова [`evdns_resolve_reverse`](../net.lm2#L11780):**
 
 ```lm2
 net\event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
@@ -5451,10 +5731,12 @@ net\event\libevent\evdns_resolve_reverse(input_in input_flags input_callback inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `c.lmx_network_extra_libevent_readonly_struct_in6_addr_05809611fc` | IPv6-адрес |
+| `in` | `@const_struct_in6_addr` | IPv6-адрес |
 | `flags` | `int` | либо 0, либо DNS_QUERY_NO_SEARCH, чтобы отключить поиск по этому запросу. |
-| `callback` | `c.evdns_callback_type` | callback, вызываемая после завершения запроса |
+| `callback` | `evdns_callback_type` | callback, вызываемая после завершения запроса |
 | `ptr` | `@` | argument для передачи в callback |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse_ipv6 ( const struct in6_addr * in , int flags , evdns_callback_type callback , void * ptr )
@@ -5468,7 +5750,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse_ipv6 ( const struct in6_addr * in
 
 см.: evdns_resolve_reverse_ipv6()
 
-**Форма вызова [`evdns_resolve_reverse_ipv6`](../net.lm2#L9648):**
+**Форма вызова [`evdns_resolve_reverse_ipv6`](../net.lm2#L11762):**
 
 ```lm2
 net\event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
@@ -5486,6 +5768,8 @@ net\event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callbac
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_resume ( void )
 ```
@@ -5500,7 +5784,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resume ( void )
 
 см.: evdns_clear_nameservers_and_suspend()
 
-**Форма вызова [`evdns_resume`](../net.lm2#L13390):**
+**Форма вызова [`evdns_resume`](../net.lm2#L15181):**
 
 ```lm2
 net\event\libevent\evdns_resume()
@@ -5518,7 +5802,7 @@ net\event\libevent\evdns_resume()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `domain` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | домен, который нужно добавить в список поиска |
+| `domain` | `const_char_ptr` | домен, который нужно добавить в список поиска |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_search_add ( const char * domain )
@@ -5526,11 +5810,11 @@ EVENT2_EXPORT_SYMBOL void evdns_search_add ( const char * domain )
 
 Добавить домен в список поисковых доменов
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 устарела: эта function устарела, поскольку она не позволяет вызывающей стороне указать, к какому evdns_base она применяется.  Рекомендуемая function — evdns_base_search_add().
 
-**Форма вызова [`evdns_search_add`](../net.lm2#L7889):**
+**Форма вызова [`evdns_search_add`](../net.lm2#L9990):**
 
 ```lm2
 net\event\libevent\evdns_search_add(input_domain)
@@ -5554,11 +5838,11 @@ EVENT2_EXPORT_SYMBOL void evdns_search_clear ( void )
 
 Очистите список поисковых доменов.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 устарела: эта function устарела, поскольку она не позволяет вызывающей стороне указать, к какому evdns_base она применяется.  Рекомендуемая function — evdns_base_search_clear().
 
-**Форма вызова [`evdns_search_clear`](../net.lm2#L13453):**
+**Форма вызова [`evdns_search_clear`](../net.lm2#L15309):**
 
 ```lm2
 net\event\libevent\evdns_search_clear()
@@ -5576,7 +5860,7 @@ net\event\libevent\evdns_search_clear()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ndots` | `c.lmx_network_extra_libevent_readonly_int_e11717862e` | новый parameter ndots |
+| `ndots` | `const_int` | новый parameter ndots |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_search_ndots_set ( const int ndots )
@@ -5586,11 +5870,11 @@ EVENT2_EXPORT_SYMBOL void evdns_search_ndots_set ( const int ndots )
 
 Устанавливает количество точек, при обнаружении которых в имени первый запрос будет без какого-либо домена поиска.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 устарела: эта function устарела, поскольку она не позволяет вызывающей стороне указать, к какому evdns_base она применяется.  Рекомендуемая function — evdns_base_search_ndots_set().
 
-**Форма вызова [`evdns_search_ndots_set`](../net.lm2#L7970):**
+**Форма вызова [`evdns_search_ndots_set`](../net.lm2#L10071):**
 
 ```lm2
 net\event\libevent\evdns_search_ndots_set(input_ndots)
@@ -5608,11 +5892,13 @@ net\event\libevent\evdns_search_ndots_set(input_ndots)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
-| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `req` | `@struct_evdns_server_request` | — |
+| `name` | `const_char_ptr` | — |
 | `n` | `int` | — |
-| `addrs` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | — |
+| `addrs` | `const_void_ptr` | — |
 | `ttl` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_add_a_reply ( struct evdns_server_request * req , const char * name , int n , const void * addrs , int ttl )
@@ -5620,9 +5906,9 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_a_reply ( struct evdns_server_
 
 экспортированная function
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_add_a_reply`](../net.lm2#L11316):**
+**Форма вызова [`evdns_server_request_add_a_reply`](../net.lm2#L13406):**
 
 ```lm2
 net\event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n input_addrs input_ttl)
@@ -5640,11 +5926,13 @@ net\event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
-| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `req` | `@struct_evdns_server_request` | — |
+| `name` | `const_char_ptr` | — |
 | `n` | `int` | — |
-| `addrs` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | — |
+| `addrs` | `const_void_ptr` | — |
 | `ttl` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_add_aaaa_reply ( struct evdns_server_request * req , const char * name , int n , const void * addrs , int ttl )
@@ -5652,9 +5940,9 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_aaaa_reply ( struct evdns_serv
 
 экспортированная function
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_add_aaaa_reply`](../net.lm2#L11326):**
+**Форма вызова [`evdns_server_request_add_aaaa_reply`](../net.lm2#L13416):**
 
 ```lm2
 net\event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name input_n input_addrs input_ttl)
@@ -5672,10 +5960,12 @@ net\event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
-| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
-| `cname` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `req` | `@struct_evdns_server_request` | — |
+| `name` | `const_char_ptr` | — |
+| `cname` | `const_char_ptr` | — |
 | `ttl` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_add_cname_reply ( struct evdns_server_request * req , const char * name , const char * cname , int ttl )
@@ -5683,9 +5973,9 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_cname_reply ( struct evdns_ser
 
 экспортированная function
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_add_cname_reply`](../net.lm2#L11297):**
+**Форма вызова [`evdns_server_request_add_cname_reply`](../net.lm2#L13387):**
 
 ```lm2
 net\event\libevent\evdns_server_request_add_cname_reply(input_req input_name input_cname input_ttl)
@@ -5703,11 +5993,13 @@ net\event\libevent\evdns_server_request_add_cname_reply(input_req input_name inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
-| `in` | `c.lmx_network_extra_libevent_struct_in_addr_833b4240ac` | — |
-| `inaddr_name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
-| `hostname` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `req` | `@struct_evdns_server_request` | — |
+| `in` | `@struct_in_addr` | — |
+| `inaddr_name` | `const_char_ptr` | — |
+| `hostname` | `const_char_ptr` | — |
 | `ttl` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_add_ptr_reply ( struct evdns_server_request * req , struct in_addr * in , const char * inaddr_name , const char * hostname , int ttl )
@@ -5715,9 +6007,9 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_ptr_reply ( struct evdns_serve
 
 экспортированная function
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_add_ptr_reply`](../net.lm2#L11387):**
+**Форма вызова [`evdns_server_request_add_ptr_reply`](../net.lm2#L13486):**
 
 ```lm2
 net\event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_inaddr_name input_hostname input_ttl)
@@ -5735,15 +6027,17 @@ net\event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
+| `req` | `@struct_evdns_server_request` | — |
 | `section` | `int` | — |
-| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `name` | `const_char_ptr` | — |
 | `type` | `int` | — |
 | `dns_class` | `int` | — |
 | `ttl` | `int` | — |
 | `datalen` | `int` | — |
 | `is_name` | `int` | — |
-| `data` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `data` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_add_reply ( struct evdns_server_request * req , int section , const char * name , int type , int dns_class , int ttl , int datalen , int is_name , const char * data )
@@ -5753,9 +6047,9 @@ function для добавления ответа к обрабатываемо�
 
 экспортированная function
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_add_reply`](../net.lm2#L11353):**
+**Форма вызова [`evdns_server_request_add_reply`](../net.lm2#L13467):**
 
 ```lm2
 net\event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
@@ -5773,7 +6067,9 @@ net\event\libevent\evdns_server_request_add_reply(input_req input_section input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
+| `req` | `@struct_evdns_server_request` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_drop ( struct evdns_server_request * req )
@@ -5783,9 +6079,9 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_drop ( struct evdns_server_request
 
 экспортированная function
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_drop`](../net.lm2#L8712):**
+**Форма вызова [`evdns_server_request_drop`](../net.lm2#L16100):**
 
 ```lm2
 net\event\libevent\evdns_server_request_drop(input_req)
@@ -5803,9 +6099,11 @@ net\event\libevent\evdns_server_request_drop(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
-| `sa` | `c.lmx_network_extra_libevent_struct_sockaddr_0213275181` | — |
+| `req` | `@struct_evdns_server_request` | — |
+| `sa` | `@struct_sockaddr` | — |
 | `addr_len` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_get_requesting_addr ( struct evdns_server_request * req , struct sockaddr * sa , int addr_len )
@@ -5815,9 +6113,9 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_get_requesting_addr ( struct evdns
 
 экспортированная function
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_get_requesting_addr`](../net.lm2#L11368):**
+**Форма вызова [`evdns_server_request_get_requesting_addr`](../net.lm2#L13501):**
 
 ```lm2
 net\event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
@@ -5835,8 +6133,10 @@ net\event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
+| `req` | `@struct_evdns_server_request` | — |
 | `err` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_respond ( struct evdns_server_request * req , int err )
@@ -5846,9 +6146,9 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_respond ( struct evdns_server_requ
 
 экспортированная function
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_respond`](../net.lm2#L11269):**
+**Форма вызова [`evdns_server_request_respond`](../net.lm2#L13429):**
 
 ```lm2
 net\event\libevent\evdns_server_request_respond(input_req input_err)
@@ -5866,7 +6166,7 @@ net\event\libevent\evdns_server_request_respond(input_req input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evdns_server_request_5789370930` | — |
+| `req` | `@struct_evdns_server_request` | — |
 | `flags` | `int` | — |
 
 ```c
@@ -5877,9 +6177,9 @@ EVENT2_EXPORT_SYMBOL void evdns_server_request_set_flags ( struct evdns_server_r
 
 экспортированная function
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evdns_server_request_set_flags`](../net.lm2#L11280):**
+**Форма вызова [`evdns_server_request_set_flags`](../net.lm2#L13440):**
 
 ```lm2
 net\event\libevent\evdns_server_request_set_flags(input_req input_flags)
@@ -5897,7 +6197,7 @@ net\event\libevent\evdns_server_request_set_flags(input_req input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `c.evdns_debug_log_fn_type` | callback, который будет вызываться при создании сообщения журнала |
+| `fn` | `evdns_debug_log_fn_type` | callback, который будет вызываться при создании сообщения журнала |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_set_log_fn ( evdns_debug_log_fn_type fn )
@@ -5905,9 +6205,9 @@ EVENT2_EXPORT_SYMBOL void evdns_set_log_fn ( evdns_debug_log_fn_type fn )
 
 Установите callback для обработки сообщений журнала DNS. Если этот callback не установлен, сообщения журнала evdns обрабатываются с помощью обычной системы журналирования Libevent.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evdns_set_log_fn`](../net.lm2#L7783):**
+**Форма вызова [`evdns_set_log_fn`](../net.lm2#L10504):**
 
 ```lm2
 net\event\libevent\evdns_set_log_fn(input_fn)
@@ -5925,9 +6225,11 @@ net\event\libevent\evdns_set_log_fn(input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя параметра конфигурации, который нужно изменить |
-| `val` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | значение, которое нужно установить |
+| `option` | `const_char_ptr` | имя параметра конфигурации, который нужно изменить |
+| `val` | `const_char_ptr` | значение, которое нужно установить |
 | `flags` | `int` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_set_option ( const char * option , const char * val , int flags )
@@ -5943,7 +6245,7 @@ ndots, timeout, максимальное timeout, максимальное вр�
 
 устарела: эта function устарела, поскольку она не позволяет вызывающей стороне указать, к какому evdns_base она применяется.  Рекомендуемая function — evdns_base_set_option().
 
-**Форма вызова [`evdns_set_option`](../net.lm2#L9440):**
+**Форма вызова [`evdns_set_option`](../net.lm2#L11172):**
 
 ```lm2
 net\event\libevent\evdns_set_option(input_option input_val input_flags)
@@ -5961,7 +6263,7 @@ net\event\libevent\evdns_set_option(input_option input_val input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `c.lmx_network_extra_libevent_void_char_size_t_fb14d21ffc` | — |
+| `fn` | `evdns_set_random_bytes_fn_fn_callback` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_set_random_bytes_fn ( void ( * fn ) ( char * , size_t ) )
@@ -5971,9 +6273,9 @@ EVENT2_EXPORT_SYMBOL void evdns_set_random_bytes_fn ( void ( * fn ) ( char * , s
 
 Примечание. Эта function не действует в Libevent 2.0.4-alpha и более поздних версиях, поскольку Libevent теперь предоставляет собственный безопасный RNG.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evdns_set_random_bytes_fn`](../net.lm2#L9247):**
+**Форма вызова [`evdns_set_random_bytes_fn`](../net.lm2#L10546):**
 
 ```lm2
 net\event\libevent\evdns_set_random_bytes_fn(input_fn)
@@ -5991,7 +6293,7 @@ net\event\libevent\evdns_set_random_bytes_fn(input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `c.lmx_network_extra_libevent_ev_uint16_t_void_f0dd5af908` | новый callback или NULL, чтобы использовать значение по умолчанию.  Примечание. Эта function не действует в Libevent 2.0.4-alpha и более поздних версиях, поскольку Libevent теперь предоставляет собственный безопасный RNG. |
+| `fn` | `evdns_set_transaction_id_fn_fn_callback` | новый callback или NULL, чтобы использовать значение по умолчанию.  Примечание. Эта function не действует в Libevent 2.0.4-alpha и более поздних версиях, поскольку Libevent теперь предоставляет собственный безопасный RNG. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_set_transaction_id_fn ( ev_uint16_t ( * fn ) ( void ) )
@@ -5999,9 +6301,9 @@ EVENT2_EXPORT_SYMBOL void evdns_set_transaction_id_fn ( ev_uint16_t ( * fn ) ( v
 
 Установите callback, который будет вызываться для генерации transaction IDs. По умолчанию мы выбираем transaction IDs на основе текущего времени, что плохо для безопасности.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evdns_set_transaction_id_fn`](../net.lm2#L7879):**
+**Форма вызова [`evdns_set_transaction_id_fn`](../net.lm2#L10568):**
 
 ```lm2
 net\event\libevent\evdns_set_transaction_id_fn(input_fn)
@@ -6029,13 +6331,13 @@ EVENT2_EXPORT_SYMBOL void evdns_shutdown ( int fail_requests )
 
 Если опция 'fail_requests' включена, все активные запросы будут возвращать пустой результат с flag ошибки, установленным на DNS_ERR_SHUTDOWN. В противном случае запросы будут автоматически отброшены.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 устарела: эта function устарела, поскольку она не позволяет вызывающей стороне указать, к какому evdns_base она применяется.  Рекомендуемая function — evdns_base_shutdown().
 
 см.: evdns_init()
 
-**Форма вызова [`evdns_shutdown`](../net.lm2#L9300):**
+**Форма вызова [`evdns_shutdown`](../net.lm2#L11156):**
 
 ```lm2
 net\event\libevent\evdns_shutdown(input_fail_requests)
@@ -6053,9 +6355,9 @@ net\event\libevent\evdns_shutdown(input_fail_requests)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | событие, которое нужно активизировать. |
+| `ev` | `@struct_event` | событие, которое нужно активизировать. |
 | `res` | `int` | набор flag для передачи callback события. |
-| `ncalls` | `c.short` | устаревший argument: он игнорируется. |
+| `ncalls` | `short` | устаревший argument: он игнорируется. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_active ( struct event * ev , int res , short ncalls )
@@ -6067,9 +6369,9 @@ EVENT2_EXPORT_SYMBOL void event_active ( struct event * ev , int res , short nca
 
 Одним из распространенных способов использования в многопоточных программах является пробуждение thread, выполняющего event_base_loop(), из другого thread.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`event_active`](../net.lm2#L11469):**
+**Форма вызова [`event_active`](../net.lm2#L14076):**
 
 ```lm2
 net\event\libevent\active(input_ev input_res input_ncalls)
@@ -6087,8 +6389,10 @@ net\event\libevent\active(input_ev input_res input_ncalls)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | структура события, инициализированная с помощью event_assign() или event_new() |
-| `timeout` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | максимальное время ожидания события или NULL, чтобы ждать вечно |
+| `ev` | `@struct_event` | структура события, инициализированная с помощью event_assign() или event_new() |
+| `timeout` | `@const_struct_timeval` | максимальное время ожидания события или NULL, чтобы ждать вечно |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_add ( struct event * ev , const struct timeval * timeout )
@@ -6104,7 +6408,7 @@ function event_add() планирует выполнение события 'ev'
 
 см.: event_del(), event_assign(), event_new()
 
-**Форма вызова [`event_add`](../net.lm2#L11441):**
+**Форма вызова [`event_add`](../net.lm2#L14090):**
 
 ```lm2
 net\event\libevent\add(input_ev input_timeout)
@@ -6122,12 +6426,14 @@ net\event\libevent\add(input_ev input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
-| `arg2` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
-| `arg3` | `c.evutil_socket_t` | — |
-| `arg4` | `c.short` | — |
-| `arg5` | `c.event_callback_fn` | — |
+| `arg1` | `@struct_event` | — |
+| `arg2` | `@struct_event_base` | — |
+| `arg3` | `evutil_socket_t` | — |
+| `arg4` | `short` | — |
+| `arg5` | `event_callback_fn` | — |
 | `arg6` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_assign ( struct event * , struct event_base * , evutil_socket_t , short , event_callback_fn , void * )
@@ -6151,7 +6457,7 @@ argument этой function и поведение создаваемых ею с�
 см.: event_new(), event_add(), event_del(), event_base_once(),
 event_get_struct_event_size()
 
-**Форма вызова [`event_assign`](../net.lm2#L11427):**
+**Форма вызова [`event_assign`](../net.lm2#L14112):**
 
 ```lm2
 net\event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -6169,9 +6475,9 @@ net\event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base, на котором активируются события. |
-| `fd` | `c.evutil_socket_t` | FD для активных событий. |
-| `events` | `c.short` | Один или несколько из EV_{READ,WRITE,TIMEOUT}. |
+| `base` | `@struct_event_base` | event_base, на котором активируются события. |
+| `fd` | `evutil_socket_t` | FD для активных событий. |
+| `events` | `short` | Один или несколько из EV_{READ,WRITE,TIMEOUT}. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_base_active_by_fd ( struct event_base * base , evutil_socket_t fd , short events )
@@ -6181,9 +6487,9 @@ EVENT2_EXPORT_SYMBOL void event_base_active_by_fd ( struct event_base * base , e
 
 Эта function активирует только ожидающие события.  События, которые не были добавлены, не станут активными.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`event_base_active_by_fd`](../net.lm2#L11567):**
+**Форма вызова [`event_base_active_by_fd`](../net.lm2#L13639):**
 
 ```lm2
 net\event\libevent\base_active_by_fd(input_base input_fd input_events)
@@ -6201,7 +6507,7 @@ net\event\libevent\base_active_by_fd(input_base input_fd input_events)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base, на котором активируются события. |
+| `base` | `@struct_event_base` | event_base, на котором активируются события. |
 | `sig` | `int` | — |
 
 ```c
@@ -6212,9 +6518,9 @@ EVENT2_EXPORT_SYMBOL void event_base_active_by_signal ( struct event_base * base
 
 Эта function активирует только ожидающие события.  События, которые не были добавлены, не станут активными.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`event_base_active_by_signal`](../net.lm2#L11845):**
+**Форма вызова [`event_base_active_by_signal`](../net.lm2#L13714):**
 
 ```lm2
 net\event\libevent\base_active_by_signal(input_base input_sig)
@@ -6232,7 +6538,9 @@ net\event\libevent\base_active_by_signal(input_base input_sig)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg1` | `@struct_event_base` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_dispatch ( struct event_base * )
@@ -6246,7 +6554,7 @@ EVENT2_EXPORT_SYMBOL int event_base_dispatch ( struct event_base * )
 
 см.: event_base_loop()
 
-**Форма вызова [`event_base_dispatch`](../net.lm2#L8777):**
+**Форма вызова [`event_base_dispatch`](../net.lm2#L16165):**
 
 ```lm2
 net\event\libevent\base_dispatch(input_arg1)
@@ -6264,8 +6572,8 @@ net\event\libevent\base_dispatch(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
-| `arg2` | `@c.FILE` | — |
+| `arg1` | `@struct_event_base` | — |
+| `arg2` | `@FILE` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_base_dump_events ( struct event_base * , FILE * )
@@ -6275,9 +6583,9 @@ EVENT2_EXPORT_SYMBOL void event_base_dump_events ( struct event_base * , FILE * 
 
 Это предназначено для отладки; его format не может быть одинаковым в разных версиях libevent.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`event_base_dump_events`](../net.lm2#L11887):**
+**Форма вызова [`event_base_dump_events`](../net.lm2#L13756):**
 
 ```lm2
 net\event\libevent\base_dump_events(input_arg1 input_arg2)
@@ -6295,9 +6603,11 @@ net\event\libevent\base_dump_events(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base для сканирования событий. |
-| `fn` | `c.event_base_foreach_event_cb` | callback для получения событий. |
+| `base` | `@struct_event_base` | event_base для сканирования событий. |
+| `fn` | `event_base_foreach_event_cb` | callback для получения событий. |
 | `arg` | `@` | argument, передаваемый в callback. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_foreach_event ( struct event_base * base , event_base_foreach_event_cb fn , void * arg )
@@ -6315,7 +6625,7 @@ callback должна вернуть 0, чтобы продолжить итер
 
 **Результат:** 0, если мы перебирали каждое событие, или значение, возвращаемое callback, если цикл завершился досрочно.
 
-**Форма вызова [`event_base_foreach_event`](../net.lm2#L11533):**
+**Форма вызова [`event_base_foreach_event`](../net.lm2#L13567):**
 
 ```lm2
 net\event\libevent\base_foreach_event(input_base input_fn input_arg)
@@ -6333,7 +6643,7 @@ net\event\libevent\base_foreach_event(input_base input_fn input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg1` | `@struct_event_base` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_base_free ( struct event_base * )
@@ -6345,9 +6655,9 @@ EVENT2_EXPORT_SYMBOL void event_base_free ( struct event_base * )
 
 Если есть какие-либо ожидающие callback финализатора, эта function вызовет их.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`event_base_free`](../net.lm2#L8814):**
+**Форма вызова [`event_base_free`](../net.lm2#L16202):**
 
 ```lm2
 net\event\libevent\base_free(input_arg1)
@@ -6365,7 +6675,7 @@ net\event\libevent\base_free(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg1` | `@struct_event_base` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_base_free_nofinalize ( struct event_base * )
@@ -6373,9 +6683,9 @@ EVENT2_EXPORT_SYMBOL void event_base_free_nofinalize ( struct event_base * )
 
 Как event_base_free, но не запускать финализаторы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`event_base_free_nofinalize`](../net.lm2#L8820):**
+**Форма вызова [`event_base_free_nofinalize`](../net.lm2#L16208):**
 
 ```lm2
 net\event\libevent\base_free_nofinalize(input_arg1)
@@ -6393,7 +6703,9 @@ net\event\libevent\base_free_nofinalize(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_readonly_struct_event_base_def1459ba8` | — |
+| `base` | `@const_struct_event_base` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_get_features ( const struct event_base * base )
@@ -6401,11 +6713,11 @@ EVENT2_EXPORT_SYMBOL int event_base_get_features ( const struct event_base * bas
 
 Возвращает bitmask функций, реализованных базой событий. Это будет побитовое OR одного или нескольких значений event_method_feature.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 см.: event_method_feature
 
-**Форма вызова [`event_base_get_features`](../net.lm2#L8100):**
+**Форма вызова [`event_base_get_features`](../net.lm2#L15488):**
 
 ```lm2
 net\event\libevent\base_get_features(input_base)
@@ -6423,9 +6735,11 @@ net\event\libevent\base_get_features(input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
-| `arg2` | `unsigned` | — |
+| `arg1` | `@struct_event_base` | — |
+| `arg2` | `uint` | — |
 | `arg3` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_get_max_events ( struct event_base * , unsigned int , int )
@@ -6435,7 +6749,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_max_events ( struct event_base * , unsig
 
 **Результат:** количество событий, указанное во flag
 
-**Форма вызова [`event_base_get_max_events`](../net.lm2#L11917):**
+**Форма вызова [`event_base_get_max_events`](../net.lm2#L13949):**
 
 ```lm2
 net\event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
@@ -6453,7 +6767,9 @@ net\event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_readonly_struct_event_base_def1459ba8` | — |
+| `arg1` | `@const_struct_event_base` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * event_base_get_method ( const struct event_base * )
@@ -6463,7 +6779,7 @@ EVENT2_EXPORT_SYMBOL const char * event_base_get_method ( const struct event_bas
 
 **Результат:** string, идентифицирующая механизм событий ядра (kqueue, epoll и т. д.).
 
-**Форма вызова [`event_base_get_method`](../net.lm2#L8089):**
+**Форма вызова [`event_base_get_method`](../net.lm2#L15477):**
 
 ```lm2
 net\event\libevent\base_get_method(input_arg1)
@@ -6481,7 +6797,9 @@ net\event\libevent\base_get_method(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `eb` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | structure event_base, возвращаемая event_base_new() |
+| `eb` | `@struct_event_base` | structure event_base, возвращаемая event_base_new() |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_get_npriorities ( struct event_base * eb )
@@ -6493,7 +6811,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_npriorities ( struct event_base * eb )
 
 см.: event_base_priority_init()
 
-**Форма вызова [`event_base_get_npriorities`](../net.lm2#L8889):**
+**Форма вызова [`event_base_get_npriorities`](../net.lm2#L16277):**
 
 ```lm2
 net\event\libevent\base_get_npriorities(input_eb)
@@ -6511,8 +6829,10 @@ net\event\libevent\base_get_npriorities(input_eb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
-| `arg2` | `unsigned` | — |
+| `arg1` | `@struct_event_base` | — |
+| `arg2` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_get_num_events ( struct event_base * , unsigned int )
@@ -6526,7 +6846,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_num_events ( struct event_base * , unsig
 
 **Результат:** количество событий, указанное во flag
 
-**Форма вызова [`event_base_get_num_events`](../net.lm2#L11901):**
+**Форма вызова [`event_base_get_num_events`](../net.lm2#L13933):**
 
 ```lm2
 net\event\libevent\base_get_num_events(input_arg1 input_arg2)
@@ -6544,7 +6864,9 @@ net\event\libevent\base_get_num_events(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `base` | `@struct_event_base` | — |
+
+**Тип результата LMX:** `@struct_event`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct event * event_base_get_running_event ( struct event_base * base )
@@ -6554,9 +6876,9 @@ EVENT2_EXPORT_SYMBOL struct event * event_base_get_running_event ( struct event_
 
 Поведение этой function не определено при вызове извне callback для события.
 
-**Native result:** `struct event *`.
+**Нативный результат:** `struct event *`.
 
-**Форма вызова [`event_base_get_running_event`](../net.lm2#L8830):**
+**Форма вызова [`event_base_get_running_event`](../net.lm2#L16243):**
 
 ```lm2
 net\event\libevent\base_get_running_event(input_base)
@@ -6574,8 +6896,10 @@ net\event\libevent\base_get_running_event(input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
-| `tv` | `c.lmx_network_extra_libevent_struct_timeval_ec4082b56b` | — |
+| `base` | `@struct_event_base` | — |
+| `tv` | `@struct_timeval` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_gettimeofday_cached ( struct event_base * base , struct timeval * tv )
@@ -6587,9 +6911,9 @@ EVENT2_EXPORT_SYMBOL int event_base_gettimeofday_cached ( struct event_base * ba
 
 Возвращает 0 в случае успеха и отрицательное значение в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`event_base_gettimeofday_cached`](../net.lm2#L11780):**
+**Форма вызова [`event_base_gettimeofday_cached`](../net.lm2#L13919):**
 
 ```lm2
 net\event\libevent\base_gettimeofday_cached(input_base input_tv)
@@ -6607,7 +6931,9 @@ net\event\libevent\base_gettimeofday_cached(input_base input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg1` | `@struct_event_base` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_got_break ( struct event_base * )
@@ -6622,7 +6948,7 @@ EVENT2_EXPORT_SYMBOL int event_base_got_break ( struct event_base * )
 см.: event_base_loopbreak()
 см.: event_base_got_exit()
 
-**Форма вызова [`event_base_got_break`](../net.lm2#L8784):**
+**Форма вызова [`event_base_got_break`](../net.lm2#L16172):**
 
 ```lm2
 net\event\libevent\base_got_break(input_arg1)
@@ -6640,7 +6966,9 @@ net\event\libevent\base_got_break(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg1` | `@struct_event_base` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_got_exit ( struct event_base * )
@@ -6655,7 +6983,7 @@ EVENT2_EXPORT_SYMBOL int event_base_got_exit ( struct event_base * )
 см.: event_base_loopexit()
 см.: event_base_got_break()
 
-**Форма вызова [`event_base_got_exit`](../net.lm2#L8791):**
+**Форма вызова [`event_base_got_exit`](../net.lm2#L16179):**
 
 ```lm2
 net\event\libevent\base_got_exit(input_arg1)
@@ -6673,8 +7001,10 @@ net\event\libevent\base_got_exit(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
-| `duration` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | — |
+| `base` | `@struct_event_base` | — |
+| `duration` | `@const_struct_timeval` | — |
+
+**Тип результата LMX:** `@const_struct_timeval`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const struct timeval * event_base_init_common_timeout ( struct event_base * base , const struct timeval * duration )
@@ -6688,9 +7018,9 @@ EVENT2_EXPORT_SYMBOL const struct timeval * event_base_init_common_timeout ( str
 
 (Эта оптимизация, вероятно, не будет иметь смысла, пока у вас не будут тысячи или десятки тысяч событий с одинаковым timeout.)
 
-**Native result:** `const struct timeval *`.
+**Нативный результат:** `const struct timeval *`.
 
-**Форма вызова [`event_base_init_common_timeout`](../net.lm2#L11696):**
+**Форма вызова [`event_base_init_common_timeout`](../net.lm2#L13800):**
 
 ```lm2
 net\event\libevent\base_init_common_timeout(input_base input_duration)
@@ -6708,8 +7038,10 @@ net\event\libevent\base_init_common_timeout(input_base input_duration)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg1` | `@struct_event_base` | — |
 | `arg2` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_loop ( struct event_base * , int )
@@ -6726,7 +7058,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loop ( struct event_base * , int )
 см.: event_base_loopexit(), event_base_dispatch(), EVLOOP_ONCE,
 EVLOOP_NONBLOCK
 
-**Форма вызова [`event_base_loop`](../net.lm2#L11826):**
+**Форма вызова [`event_base_loop`](../net.lm2#L13695):**
 
 ```lm2
 net\event\libevent\base_loop(input_arg1 input_arg2)
@@ -6744,7 +7076,9 @@ net\event\libevent\base_loop(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg1` | `@struct_event_base` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_loopbreak ( struct event_base * )
@@ -6761,7 +7095,7 @@ event_base_loop() прервет цикл после завершения сле
 
 см.: event_base_loopexit()
 
-**Форма вызова [`event_base_loopbreak`](../net.lm2#L8798):**
+**Форма вызова [`event_base_loopbreak`](../net.lm2#L16186):**
 
 ```lm2
 net\event\libevent\base_loopbreak(input_arg1)
@@ -6779,7 +7113,9 @@ net\event\libevent\base_loopbreak(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg1` | `@struct_event_base` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_loopcontinue ( struct event_base * )
@@ -6798,7 +7134,7 @@ event_base_loopbreak() обычно вызывается из callback этог�
 
 см.: event_base_loopbreak()
 
-**Форма вызова [`event_base_loopcontinue`](../net.lm2#L8805):**
+**Форма вызова [`event_base_loopcontinue`](../net.lm2#L16193):**
 
 ```lm2
 net\event\libevent\base_loopcontinue(input_arg1)
@@ -6816,8 +7152,10 @@ net\event\libevent\base_loopcontinue(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
-| `arg2` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | — |
+| `arg1` | `@struct_event_base` | — |
+| `arg2` | `@const_struct_timeval` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_loopexit ( struct event_base * , const struct timeval * )
@@ -6833,7 +7171,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loopexit ( struct event_base * , const struc
 
 см.: event_base_loopbreak()
 
-**Форма вызова [`event_base_loopexit`](../net.lm2#L11684):**
+**Форма вызова [`event_base_loopexit`](../net.lm2#L13788):**
 
 ```lm2
 net\event\libevent\base_loopexit(input_arg1 input_arg2)
@@ -6851,6 +7189,8 @@ net\event\libevent\base_loopexit(input_arg1 input_arg2)
 
 Без аргументов.
 
+**Тип результата LMX:** `@struct_event_base`.
+
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * event_base_new ( void )
 ```
@@ -6861,7 +7201,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_base_new ( void )
 
 см.: event_base_free(), event_base_new_with_config()
 
-**Форма вызова [`event_base_new`](../net.lm2#L13312):**
+**Форма вызова [`event_base_new`](../net.lm2#L15248):**
 
 ```lm2
 net\event\libevent\base_new()
@@ -6879,7 +7219,9 @@ net\event\libevent\base_new()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_readonly_struct_event_config_d6b6e4effd` | — |
+| `arg1` | `@const_struct_event_config` | — |
+
+**Тип результата LMX:** `@struct_event_base`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * event_base_new_with_config ( const struct event_config * )
@@ -6893,7 +7235,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_base_new_with_config ( const stru
 
 см.: event_base_new(), event_base_free(), event_init(), event_assign()
 
-**Форма вызова [`event_base_new_with_config`](../net.lm2#L8113):**
+**Форма вызова [`event_base_new_with_config`](../net.lm2#L15501):**
 
 ```lm2
 net\event\libevent\base_new_with_config(input_arg1)
@@ -6911,12 +7253,14 @@ net\event\libevent\base_new_with_config(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
-| `arg2` | `c.evutil_socket_t` | — |
-| `arg3` | `c.short` | — |
-| `arg4` | `c.event_callback_fn` | — |
+| `arg1` | `@struct_event_base` | — |
+| `arg2` | `evutil_socket_t` | — |
+| `arg3` | `short` | — |
+| `arg4` | `event_callback_fn` | — |
 | `arg5` | `@` | — |
-| `arg6` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | — |
+| `arg6` | `@const_struct_timeval` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_once ( struct event_base * , evutil_socket_t , short , event_callback_fn , void * , const struct timeval * )
@@ -6930,7 +7274,7 @@ function event_base_once() аналогична event_new().  Однако он 
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`event_base_once`](../net.lm2#L11516):**
+**Форма вызова [`event_base_once`](../net.lm2#L13661):**
 
 ```lm2
 net\event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -6948,8 +7292,10 @@ net\event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `arg1` | `@struct_event_base` | — |
 | `arg2` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_priority_init ( struct event_base * , int )
@@ -6968,7 +7314,7 @@ EVENT2_EXPORT_SYMBOL int event_base_priority_init ( struct event_base * , int )
 
 см.: event_priority_set()
 
-**Форма вызова [`event_base_priority_init`](../net.lm2#L11834):**
+**Форма вызова [`event_base_priority_init`](../net.lm2#L13703):**
 
 ```lm2
 net\event\libevent\base_priority_init(input_arg1 input_arg2)
@@ -6986,8 +7332,10 @@ net\event\libevent\base_priority_init(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
-| `arg2` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
+| `arg1` | `@struct_event_base` | — |
+| `arg2` | `@struct_event` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_set ( struct event_base * , struct event * )
@@ -6999,7 +7347,7 @@ EVENT2_EXPORT_SYMBOL int event_base_set ( struct event_base * , struct event * )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`event_base_set`](../net.lm2#L11794):**
+**Форма вызова [`event_base_set`](../net.lm2#L13893):**
 
 ```lm2
 net\event\libevent\base_set(input_arg1 input_arg2)
@@ -7017,7 +7365,9 @@ net\event\libevent\base_set(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `base` | `@struct_event_base` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_update_cache_time ( struct event_base * base )
@@ -7031,7 +7381,7 @@ EVENT2_EXPORT_SYMBOL int event_base_update_cache_time ( struct event_base * base
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`event_base_update_cache_time`](../net.lm2#L8864):**
+**Форма вызова [`event_base_update_cache_time`](../net.lm2#L16219):**
 
 ```lm2
 net\event\libevent\base_update_cache_time(input_base)
@@ -7049,8 +7399,10 @@ net\event\libevent\base_update_cache_time(input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `c.lmx_network_extra_libevent_struct_event_config_77095226bc` | object конфигурации события |
-| `method` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя method события, которого следует избегать |
+| `cfg` | `@struct_event_config` | object конфигурации события |
+| `method` | `const_char_ptr` | имя method события, которого следует избегать |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_config_avoid_method ( struct event_config * cfg , const char * method )
@@ -7062,7 +7414,7 @@ EVENT2_EXPORT_SYMBOL int event_config_avoid_method ( struct event_config * cfg ,
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`event_config_avoid_method`](../net.lm2#L11931):**
+**Форма вызова [`event_config_avoid_method`](../net.lm2#L13963):**
 
 ```lm2
 net\event\libevent\config_avoid_method(input_cfg input_method)
@@ -7080,7 +7432,7 @@ net\event\libevent\config_avoid_method(input_cfg input_method)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `c.lmx_network_extra_libevent_struct_event_config_77095226bc` | object конфигурации события, который необходимо освободить. |
+| `cfg` | `@struct_event_config` | object конфигурации события, который необходимо освободить. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_config_free ( struct event_config * cfg )
@@ -7088,9 +7440,9 @@ EVENT2_EXPORT_SYMBOL void event_config_free ( struct event_config * cfg )
 
 Освобождает всю memory, связанную с object конфигурации события.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`event_config_free`](../net.lm2#L8899):**
+**Форма вызова [`event_config_free`](../net.lm2#L16287):**
 
 ```lm2
 net\event\libevent\config_free(input_cfg)
@@ -7108,6 +7460,8 @@ net\event\libevent\config_free(input_cfg)
 
 Без аргументов.
 
+**Тип результата LMX:** `@struct_event_config`.
+
 ```c
 EVENT2_EXPORT_SYMBOL struct event_config * event_config_new ( void )
 ```
@@ -7120,7 +7474,7 @@ object конфигурации событий можно использоват
 
 см.: event_base_new_with_config(), event_config_free(), event_config
 
-**Форма вызова [`event_config_new`](../net.lm2#L13328):**
+**Форма вызова [`event_config_new`](../net.lm2#L15264):**
 
 ```lm2
 net\event\libevent\config_new()
@@ -7138,8 +7492,10 @@ net\event\libevent\config_new()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `c.lmx_network_extra_libevent_struct_event_config_77095226bc` | object конфигурации события |
+| `cfg` | `@struct_event_config` | object конфигурации события |
 | `feature` | `int` | битовое поле одного или нескольких значений event_method_feature. Заменяет значения из предыдущих вызовов этой function. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_config_require_features ( struct event_config * cfg , int feature )
@@ -7156,7 +7512,7 @@ event_config_require_features(cfg, 0); база = event_base_new_with_config(cfg
 
 см.: event_method_feature, event_base_new_with_config()
 
-**Форма вызова [`event_config_require_features`](../net.lm2#L11985):**
+**Форма вызова [`event_config_require_features`](../net.lm2#L13992):**
 
 ```lm2
 net\event\libevent\config_require_features(input_cfg input_feature)
@@ -7174,8 +7530,10 @@ net\event\libevent\config_require_features(input_cfg input_feature)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `c.lmx_network_extra_libevent_struct_event_config_77095226bc` | — |
+| `cfg` | `@struct_event_config` | — |
 | `flag` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_config_set_flag ( struct event_config * cfg , int flag )
@@ -7183,11 +7541,11 @@ EVENT2_EXPORT_SYMBOL int event_config_set_flag ( struct event_config * cfg , int
 
 Устанавливает один или несколько flag для настройки того, какие части конечного event_base будут инициализированы и как они будут работать.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 см.: event_base_config_flags, event_base_new_with_config()
 
-**Форма вызова [`event_config_set_flag`](../net.lm2#L11998):**
+**Форма вызова [`event_config_set_flag`](../net.lm2#L14005):**
 
 ```lm2
 net\event\libevent\config_set_flag(input_cfg input_flag)
@@ -7205,10 +7563,12 @@ net\event\libevent\config_set_flag(input_cfg input_flag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `c.lmx_network_extra_libevent_struct_event_config_77095226bc` | object конфигурации event_base. |
-| `max_interval` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | Интервал, по истечении которого Libevent должен прекратить выполнение callback и проверить наличие дополнительных событий, или NULL, если такого интервала не должно быть. |
+| `cfg` | `@struct_event_config` | object конфигурации event_base. |
+| `max_interval` | `@const_struct_timeval` | Интервал, по истечении которого Libevent должен прекратить выполнение callback и проверить наличие дополнительных событий, или NULL, если такого интервала не должно быть. |
 | `max_callbacks` | `int` | Количество callback, после которых Libevent должен прекратить выполнение callback и проверить наличие дополнительных событий, или -1, если такого ограничения не должно быть. |
 | `min_priority` | `int` | Приоритет, ниже которого max_interval и max_callbacks не должны применяться.  Если для этого параметра установлено значение 0, они применяются для событий любого приоритета; если для него установлено значение 1, они применяются для событий с приоритетом 1 и выше и так далее. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_config_set_max_dispatch_interval ( struct event_config * cfg , const struct timeval * max_interval , int max_callbacks , int min_priority )
@@ -7220,7 +7580,7 @@ EVENT2_EXPORT_SYMBOL int event_config_set_max_dispatch_interval ( struct event_c
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`event_config_set_max_dispatch_interval`](../net.lm2#L11956):**
+**Форма вызова [`event_config_set_max_dispatch_interval`](../net.lm2#L14030):**
 
 ```lm2
 net\event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
@@ -7238,8 +7598,10 @@ net\event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `c.lmx_network_extra_libevent_struct_event_config_77095226bc` | object конфигурации события |
+| `cfg` | `@struct_event_config` | object конфигурации события |
 | `cpus` | `int` | количество процессоров |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_config_set_num_cpus_hint ( struct event_config * cfg , int cpus )
@@ -7249,7 +7611,7 @@ EVENT2_EXPORT_SYMBOL int event_config_set_num_cpus_hint ( struct event_config * 
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`event_config_set_num_cpus_hint`](../net.lm2#L11971):**
+**Форма вызова [`event_config_set_num_cpus_hint`](../net.lm2#L13978):**
 
 ```lm2
 net\event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
@@ -7267,7 +7629,7 @@ net\event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
+| `arg1` | `@struct_event` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_debug_unassign ( struct event * )
@@ -7277,11 +7639,11 @@ EVENT2_EXPORT_SYMBOL void event_debug_unassign ( struct event * )
 
 Эту function следует вызывать только в случае недобавленного события.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: event_enable_debug_mode()
 
-**Форма вызова [`event_debug_unassign`](../net.lm2#L8734):**
+**Форма вызова [`event_debug_unassign`](../net.lm2#L16122):**
 
 ```lm2
 net\event\libevent\debug_unassign(input_arg1)
@@ -7299,7 +7661,9 @@ net\event\libevent\debug_unassign(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
+| `arg1` | `@struct_event` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_del ( struct event * )
@@ -7313,7 +7677,7 @@ function event_del() отменит событие в argument ev.  Если с�
 
 см.: event_add()
 
-**Форма вызова [`event_del`](../net.lm2#L8724):**
+**Форма вызова [`event_del`](../net.lm2#L16112):**
 
 ```lm2
 net\event\libevent\del(input_arg1)
@@ -7331,7 +7695,9 @@ net\event\libevent\del(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
+| `ev` | `@struct_event` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_del_block ( struct event * ev )
@@ -7339,9 +7705,9 @@ EVENT2_EXPORT_SYMBOL int event_del_block ( struct event * ev )
 
 Аналогично event_del(), но всегда блокируется, пока callback события выполняется в другом thread, даже если событие было создано с flag EV_FINALIZE.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`event_del_block`](../net.lm2#L8751):**
+**Форма вызова [`event_del_block`](../net.lm2#L16139):**
 
 ```lm2
 net\event\libevent\del_block(input_ev)
@@ -7359,7 +7725,9 @@ net\event\libevent\del_block(input_ev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
+| `ev` | `@struct_event` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_del_noblock ( struct event * ev )
@@ -7367,9 +7735,9 @@ EVENT2_EXPORT_SYMBOL int event_del_noblock ( struct event * ev )
 
 Как event_del(), но никогда не блокируется, пока callback события выполняется в другом thread, даже если событие было создано без flag EV_FINALIZE.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`event_del_noblock`](../net.lm2#L8758):**
+**Форма вызова [`event_del_noblock`](../net.lm2#L16146):**
 
 ```lm2
 net\event\libevent\del_noblock(input_ev)
@@ -7387,6 +7755,8 @@ net\event\libevent\del_noblock(input_ev)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 EVENT2_EXPORT_SYMBOL int event_dispatch ( void )
 ```
@@ -7397,13 +7767,13 @@ EVENT2_EXPORT_SYMBOL int event_dispatch ( void )
 
 Постоянно ждите событий.  Выходим, только если не осталось событий.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 устарела: эта function признана устаревшей, поскольку ее легко сбить с толку многократными вызовами event_init(), а также потому, что она небезопасна для многопоточного использования.  Замена — event_base_dispatch().
 
 см.: event_base_dispatch(), event_init()
 
-**Форма вызова [`event_dispatch`](../net.lm2#L13357):**
+**Форма вызова [`event_dispatch`](../net.lm2#L15148):**
 
 ```lm2
 net\event\libevent\dispatch()
@@ -7421,7 +7791,7 @@ net\event\libevent\dispatch()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `which` | `c.ev_uint32_t` | Управляет включением отладочных сообщений.  Эта опция пока не используется; для прямой совместимости необходимо передать константу "EVENT_DBG_ALL", чтобы включить журналы отладки, или "EVENT_DBG_NONE", чтобы отключить журналы отладки. |
+| `which` | `ev_uint32_t` | Управляет включением отладочных сообщений.  Эта опция пока не используется; для прямой совместимости необходимо передать константу "EVENT_DBG_ALL", чтобы включить журналы отладки, или "EVENT_DBG_NONE", чтобы отключить журналы отладки. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_enable_debug_logging ( ev_uint32_t which )
@@ -7433,9 +7803,9 @@ EVENT2_EXPORT_SYMBOL void event_enable_debug_logging ( ev_uint32_t which )
 
 Журналы отладки содержат много информации.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`event_enable_debug_logging`](../net.lm2#L7772):**
+**Форма вызова [`event_enable_debug_logging`](../net.lm2#L10393):**
 
 ```lm2
 net\event\libevent\enable_debug_logging(input_which)
@@ -7464,11 +7834,11 @@ EVENT2_EXPORT_SYMBOL void event_enable_debug_mode ( void )
 
 Обратите внимание, что режим отладки использует memory для отслеживания каждого события, которое было инициализировано (через event_assign, event_set,  или event_new), но еще не выпущено (через event_free или event_debug_unassign).  Если вы хотите использовать режим отладки и у вас заканчивается memory, вам нужно будет использовать event_debug_unassign, чтобы явно прекратить отслеживание событий, которые больше не считаются настройкой.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: event_debug_unassign()
 
-**Форма вызова [`event_enable_debug_mode`](../net.lm2#L13447):**
+**Форма вызова [`event_enable_debug_mode`](../net.lm2#L15303):**
 
 ```lm2
 net\event\libevent\enable_debug_mode()
@@ -7486,17 +7856,19 @@ net\event\libevent\enable_debug_mode()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `unsigned` | — |
-| `arg2` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
-| `arg3` | `c.event_finalize_callback_fn` | — |
+| `arg1` | `uint` | — |
+| `arg2` | `@struct_event` | — |
+| `arg3` | `event_finalize_callback_fn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_finalize ( unsigned , struct event * , event_finalize_callback_fn )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`event_finalize`](../net.lm2#L13239):**
+**Форма вызова [`event_finalize`](../net.lm2#L15095):**
 
 ```lm2
 net\event\libevent\finalize(input_arg1 input_arg2 input_arg3)
@@ -7516,7 +7888,7 @@ net\event\libevent\finalize(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
+| `arg1` | `@struct_event` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_free ( struct event * )
@@ -7526,9 +7898,9 @@ EVENT2_EXPORT_SYMBOL void event_free ( struct event * )
 
 Если событие является ожидающим или активным, эта function сначала делает его не ожидающим и неактивным.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`event_free`](../net.lm2#L8740):**
+**Форма вызова [`event_free`](../net.lm2#L16128):**
 
 ```lm2
 net\event\libevent\free(input_arg1)
@@ -7546,17 +7918,19 @@ net\event\libevent\free(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `unsigned` | — |
-| `arg2` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
-| `arg3` | `c.event_finalize_callback_fn` | — |
+| `arg1` | `uint` | — |
+| `arg2` | `@struct_event` | — |
+| `arg3` | `event_finalize_callback_fn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_free_finalize ( unsigned , struct event * , event_finalize_callback_fn )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`event_free_finalize`](../net.lm2#L13246):**
+**Форма вызова [`event_free_finalize`](../net.lm2#L15102):**
 
 ```lm2
 net\event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
@@ -7576,11 +7950,11 @@ net\event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `event` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | — |
-| `base_out` | `c.lmx_network_extra_libevent_struct_event_base_aedb2a13d3` | — |
-| `fd_out` | `@c.evutil_socket_t` | — |
-| `events_out` | `@c.short` | — |
-| `callback_out` | `@c.event_callback_fn` | — |
+| `event` | `@const_struct_event` | — |
+| `base_out` | `@@struct_event_base` | — |
+| `fd_out` | `@evutil_socket_t` | — |
+| `events_out` | `@short` | — |
+| `callback_out` | `@event_callback_fn` | — |
 | `arg_out` | `@@` | — |
 
 ```c
@@ -7591,9 +7965,9 @@ EVENT2_EXPORT_SYMBOL void event_get_assignment ( const struct event * event , st
 
 Если какой-либо из argument "_out" равен NULL, он будет проигнорирован.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`event_get_assignment`](../net.lm2#L9598):**
+**Форма вызова [`event_get_assignment`](../net.lm2#L11712):**
 
 ```lm2
 net\event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
@@ -7611,7 +7985,9 @@ net\event\libevent\get_assignment(input_event input_base_out input_fd_out input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | — |
+| `ev` | `@const_struct_event` | — |
+
+**Тип результата LMX:** `@struct_event_base`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * event_get_base ( const struct event * ev )
@@ -7619,9 +7995,9 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_get_base ( const struct event * e
 
 Получите event_base, связанный с событием.
 
-**Native result:** `struct event_base *`.
+**Нативный результат:** `struct event_base *`.
 
-**Форма вызова [`event_get_base`](../net.lm2#L8040):**
+**Форма вызова [`event_get_base`](../net.lm2#L15455):**
 
 ```lm2
 net\event\libevent\get_base(input_ev)
@@ -7639,7 +8015,9 @@ net\event\libevent\get_base(input_ev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | — |
+| `ev` | `@const_struct_event` | — |
+
+**Тип результата LMX:** `event_callback_fn`.
 
 ```c
 EVENT2_EXPORT_SYMBOL event_callback_fn event_get_callback ( const struct event * ev )
@@ -7647,9 +8025,9 @@ EVENT2_EXPORT_SYMBOL event_callback_fn event_get_callback ( const struct event *
 
 Верните callback, назначенный событию.
 
-**Native result:** `event_callback_fn`.
+**Нативный результат:** `event_callback_fn`.
 
-**Форма вызова [`event_get_callback`](../net.lm2#L8020):**
+**Форма вызова [`event_get_callback`](../net.lm2#L15408):**
 
 ```lm2
 net\event\libevent\get_callback(input_ev)
@@ -7667,7 +8045,9 @@ net\event\libevent\get_callback(input_ev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | — |
+| `ev` | `@const_struct_event` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 EVENT2_EXPORT_SYMBOL void * event_get_callback_arg ( const struct event * ev )
@@ -7675,9 +8055,9 @@ EVENT2_EXPORT_SYMBOL void * event_get_callback_arg ( const struct event * ev )
 
 Верните argument callback, назначенный событию.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`event_get_callback_arg`](../net.lm2#L8077):**
+**Форма вызова [`event_get_callback_arg`](../net.lm2#L15445):**
 
 ```lm2
 net\event\libevent\get_callback_arg(input_ev)
@@ -7695,7 +8075,9 @@ net\event\libevent\get_callback_arg(input_ev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | — |
+| `ev` | `@const_struct_event` | — |
+
+**Тип результата LMX:** `short`.
 
 ```c
 EVENT2_EXPORT_SYMBOL short event_get_events ( const struct event * ev )
@@ -7703,9 +8085,9 @@ EVENT2_EXPORT_SYMBOL short event_get_events ( const struct event * ev )
 
 Возвращает события (EV_READ, EV_WRITE, etc), назначенные событию.
 
-**Native result:** `short`.
+**Нативный результат:** `short`.
 
-**Форма вызова [`event_get_events`](../net.lm2#L8050):**
+**Форма вызова [`event_get_events`](../net.lm2#L15465):**
 
 ```lm2
 net\event\libevent\get_events(input_ev)
@@ -7723,7 +8105,9 @@ net\event\libevent\get_events(input_ev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | — |
+| `ev` | `@const_struct_event` | — |
+
+**Тип результата LMX:** `evutil_socket_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL evutil_socket_t event_get_fd ( const struct event * ev )
@@ -7731,9 +8115,9 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t event_get_fd ( const struct event * ev )
 
 Получите socket или сигнал, назначенный событию, или -1, если у события нет socket.
 
-**Native result:** `evutil_socket_t`.
+**Нативный результат:** `evutil_socket_t`.
 
-**Форма вызова [`event_get_fd`](../net.lm2#L8030):**
+**Форма вызова [`event_get_fd`](../net.lm2#L15418):**
 
 ```lm2
 net\event\libevent\get_fd(input_ev)
@@ -7751,6 +8135,8 @@ net\event\libevent\get_fd(input_ev)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 EVENT2_EXPORT_SYMBOL const char * event_get_method ( void )
 ```
@@ -7759,13 +8145,13 @@ EVENT2_EXPORT_SYMBOL const char * event_get_method ( void )
 
 thread-safe интерфейс не требуется — информация должна быть одинаковой для всех thread.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
 устарела: эта function устарела и заменена на event_base_get_method(). Его использование устарело, поскольку оно основано на базе "current", настроенной с помощью event_init().
 
 см.: event_base_get_method()
 
-**Форма вызова [`event_get_method`](../net.lm2#L13265):**
+**Форма вызова [`event_get_method`](../net.lm2#L15112):**
 
 ```lm2
 net\event\libevent\get_method()
@@ -7783,7 +8169,9 @@ net\event\libevent\get_method()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | — |
+| `ev` | `@const_struct_event` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_get_priority ( const struct event * ev )
@@ -7791,11 +8179,11 @@ EVENT2_EXPORT_SYMBOL int event_get_priority ( const struct event * ev )
 
 Возвращает приоритет события.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 см.: event_priority_init(), event_get_priority()
 
-**Форма вызова [`event_get_priority`](../net.lm2#L8060):**
+**Форма вызова [`event_get_priority`](../net.lm2#L15428):**
 
 ```lm2
 net\event\libevent\get_priority(input_ev)
@@ -7813,6 +8201,8 @@ net\event\libevent\get_priority(input_ev)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 EVENT2_EXPORT_SYMBOL size_t event_get_struct_event_size ( void )
 ```
@@ -7824,9 +8214,9 @@ EVENT2_EXPORT_SYMBOL size_t event_get_struct_event_size ( void )
 Обратите внимание, что это может быть SMALLER, а не sizeof(struct event), если какая-то будущая версия Libevent добавит дополнительное дополнение в конец события структуры.
 Мы могли бы сделать это, чтобы обеспечить совместимость ABI между различными версиями Libevent.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`event_get_struct_event_size`](../net.lm2#L13437):**
+**Форма вызова [`event_get_struct_event_size`](../net.lm2#L15293):**
 
 ```lm2
 net\event\libevent\get_struct_event_size()
@@ -7844,6 +8234,8 @@ net\event\libevent\get_struct_event_size()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr_ptr`.
+
 ```c
 EVENT2_EXPORT_SYMBOL const char * * event_get_supported_methods ( void )
 ```
@@ -7855,7 +8247,7 @@ EVENT2_EXPORT_SYMBOL const char * * event_get_supported_methods ( void )
 **Результат:** array с pointer на имена method поддержки.
 Конец array обозначается pointer NULL.  При возникновении ошибки возвращается NULL.
 
-**Форма вызова [`event_get_supported_methods`](../net.lm2#L13283):**
+**Форма вызова [`event_get_supported_methods`](../net.lm2#L15130):**
 
 ```lm2
 net\event\libevent\get_supported_methods()
@@ -7873,6 +8265,8 @@ net\event\libevent\get_supported_methods()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 EVENT2_EXPORT_SYMBOL const char * event_get_version ( void )
 ```
@@ -7885,7 +8279,7 @@ function для отладки
 
 **Результат:** string, содержащая номер версии Libevent
 
-**Форма вызова [`event_get_version`](../net.lm2#L13272):**
+**Форма вызова [`event_get_version`](../net.lm2#L15119):**
 
 ```lm2
 net\event\libevent\get_version()
@@ -7903,6 +8297,8 @@ net\event\libevent\get_version()
 
 Без аргументов.
 
+**Тип результата LMX:** `ev_uint32_t`.
+
 ```c
 EVENT2_EXPORT_SYMBOL ev_uint32_t event_get_version_number ( void )
 ```
@@ -7913,9 +8309,9 @@ EVENT2_EXPORT_SYMBOL ev_uint32_t event_get_version_number ( void )
 
 В этом format используется по одному byte для основной, дополнительной и исправленной частей номера версии.  Младший byte не используется.  Например, версия 2.0.1-alpha имеет числовое представление 0x02000100.
 
-**Native result:** `ev_uint32_t`.
+**Нативный результат:** `ev_uint32_t`.
 
-**Форма вызова [`event_get_version_number`](../net.lm2#L13256):**
+**Форма вызова [`event_get_version_number`](../net.lm2#L15139):**
 
 ```lm2
 net\event\libevent\get_version_number()
@@ -7933,8 +8329,10 @@ net\event\libevent\get_version_number()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
-| `tp` | `c.lmx_network_extra_libevent_struct_timeval_ec4082b56b` | — |
+| `base` | `@struct_event_base` | — |
+| `tp` | `@struct_timeval` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_gettime_monotonic ( struct event_base * base , struct timeval * tp )
@@ -7944,9 +8342,9 @@ EVENT2_EXPORT_SYMBOL int event_gettime_monotonic ( struct event_base * base , st
 
 Получите монотонное время для этого таймера event_base.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`event_gettime_monotonic`](../net.lm2#L11767):**
+**Форма вызова [`event_gettime_monotonic`](../net.lm2#L13906):**
 
 ```lm2
 net\event\libevent\gettime_monotonic(input_base input_tp)
@@ -7964,6 +8362,8 @@ net\event\libevent\gettime_monotonic(input_base input_tp)
 
 Без аргументов.
 
+**Тип результата LMX:** `@struct_event_base`.
+
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * event_init ( void )
 ```
@@ -7972,14 +8372,14 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_init ( void )
 
 Событие API необходимо инициализировать с помощью event_init(), прежде чем его можно будет использовать.  Устанавливает глобальную текущую базу, которая используется для событий, с которыми не связана никакая база.
 
-**Native result:** `struct event_base *`.
+**Нативный результат:** `struct event_base *`.
 
 устарела: эта function устарела, поскольку она заменяет "current"
 event_base,  и совершенно небезопасна для многопоточного использования.  Замена — event_base_new().
 
 см.: event_base_set(), event_base_new()
 
-**Форма вызова [`event_init`](../net.lm2#L13318):**
+**Форма вызова [`event_init`](../net.lm2#L15254):**
 
 ```lm2
 net\event\libevent\init()
@@ -7997,7 +8397,9 @@ net\event\libevent\init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | structure событий для тестирования |
+| `ev` | `@const_struct_event` | structure событий для тестирования |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_initialized ( const struct event * ev )
@@ -8011,7 +8413,7 @@ function event_initialized() можно использовать для пров
 
 **Результат:** 1, если structure может быть инициализирована, или 0, если она не была инициализирована.
 
-**Форма вызова [`event_initialized`](../net.lm2#L8067):**
+**Форма вызова [`event_initialized`](../net.lm2#L15435):**
 
 ```lm2
 net\event\libevent\initialized(input_ev)
@@ -8031,6 +8433,8 @@ net\event\libevent\initialized(input_ev)
 |---|---|---|
 | `arg1` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EVENT2_EXPORT_SYMBOL int event_loop ( int )
 ```
@@ -8041,13 +8445,13 @@ EVENT2_EXPORT_SYMBOL int event_loop ( int )
 
 не thread-safe
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 устарела: эта function признана устаревшей, поскольку она использует базу событий последнего вызова event_init и поэтому небезопасна для многопоточного использования.  Замена — event_base_loop().
 
 см.: event_base_loop(), event_init()
 
-**Форма вызова [`event_loop`](../net.lm2#L9258):**
+**Форма вызова [`event_loop`](../net.lm2#L11114):**
 
 ```lm2
 net\event\libevent\loop(input_arg1)
@@ -8065,6 +8469,8 @@ net\event\libevent\loop(input_arg1)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 EVENT2_EXPORT_SYMBOL int event_loopbreak ( void )
 ```
@@ -8073,13 +8479,13 @@ EVENT2_EXPORT_SYMBOL int event_loopbreak ( void )
 
 Эта function ведет себя как event_base_loopbreakt(), за исключением того, что она использует базу "current".
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 устарела: эта function признана устаревшей, поскольку она использует базу событий последнего вызова event_init и поэтому небезопасна для многопоточного использования.  Замена — event_base_loopbreak().
 
 см.: event_base_loopbreak(), event_init()
 
-**Форма вызова [`event_loopbreak`](../net.lm2#L13418):**
+**Форма вызова [`event_loopbreak`](../net.lm2#L15209):**
 
 ```lm2
 net\event\libevent\loopbreak()
@@ -8097,7 +8503,9 @@ net\event\libevent\loopbreak()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | — |
+| `arg1` | `@const_struct_timeval` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_loopexit ( const struct timeval * )
@@ -8107,13 +8515,13 @@ EVENT2_EXPORT_SYMBOL int event_loopexit ( const struct timeval * )
 
 Эта function ведет себя как event_base_loopexit(), за исключением того, что она использует базу "current".
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 устарела: эта function признана устаревшей, поскольку она использует базу событий последнего вызова event_init и поэтому небезопасна для многопоточного использования.  Замена — event_base_loopexit().
 
 см.: event_init, event_base_loopexit()
 
-**Форма вызова [`event_loopexit`](../net.lm2#L8247):**
+**Форма вызова [`event_loopexit`](../net.lm2#L15635):**
 
 ```lm2
 net\event\libevent\loopexit(input_arg1)
@@ -8131,11 +8539,13 @@ net\event\libevent\loopexit(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
-| `arg2` | `c.evutil_socket_t` | — |
-| `arg3` | `c.short` | — |
-| `arg4` | `c.event_callback_fn` | — |
+| `arg1` | `@struct_event_base` | — |
+| `arg2` | `evutil_socket_t` | — |
+| `arg3` | `short` | — |
+| `arg4` | `event_callback_fn` | — |
 | `arg5` | `@` | — |
+
+**Тип результата LMX:** `@struct_event`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct event * event_new ( struct event_base * , evutil_socket_t , short , event_callback_fn , void * )
@@ -8162,7 +8572,7 @@ EV_READ, EV_WRITE,  или EV_SIGNAL.  Здесь flag EV_TIMEOUT указыва
 
 см.: event_free(), event_add(), event_del(), event_assign()
 
-**Форма вызова [`event_new`](../net.lm2#L11553):**
+**Форма вызова [`event_new`](../net.lm2#L13681):**
 
 ```lm2
 net\event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -8180,11 +8590,13 @@ net\event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.evutil_socket_t` | — |
-| `arg2` | `c.short` | — |
-| `arg3` | `c.lmx_network_extra_libevent_void_evutil_socket_t_short_void_a2bdf1b865` | — |
+| `arg1` | `evutil_socket_t` | — |
+| `arg2` | `short` | — |
+| `arg3` | `event_once_arg3_callback` | — |
 | `arg4` | `@` | — |
-| `arg5` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | — |
+| `arg5` | `@const_struct_timeval` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_once ( evutil_socket_t , short , void ( * ) ( evutil_socket_t , short , void * ) , void * , const struct timeval * )
@@ -8194,13 +8606,13 @@ EVENT2_EXPORT_SYMBOL int event_once ( evutil_socket_t , short , void ( * ) ( evu
 
 не потокобезопасен, событие запланировано один раз.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 устарела: эта function устарела и заменена на event_base_once(). Его использование устарело, поскольку оно основано на базе "current", настроенной с помощью event_init().
 
 см.: event_base_once()
 
-**Форма вызова [`event_once`](../net.lm2#L9341):**
+**Форма вызова [`event_once`](../net.lm2#L11461):**
 
 ```lm2
 net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -8218,9 +8630,11 @@ net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `c.lmx_network_extra_libevent_readonly_struct_event_048d2b26a5` | структура события, ранее переданная в event_add() |
-| `events` | `c.short` | запрошенный type события; любой из EV_TIMEOUT\|EV_READ\| EV_WRITE\|EV_SIGNAL |
-| `tv` | `c.lmx_network_extra_libevent_struct_timeval_ec4082b56b` | если это field не NULL и событие имеет timeout, в этом field указывается время истечения timeout. |
+| `ev` | `@const_struct_event` | структура события, ранее переданная в event_add() |
+| `events` | `short` | запрошенный type события; любой из EV_TIMEOUT\|EV_READ\| EV_WRITE\|EV_SIGNAL |
+| `tv` | `@struct_timeval` | если это field не NULL и событие имеет timeout, в этом field указывается время истечения timeout. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_pending ( const struct event * ev , short events , struct timeval * tv )
@@ -8230,7 +8644,7 @@ EVENT2_EXPORT_SYMBOL int event_pending ( const struct event * ev , short events 
 
 **Результат:** true, если событие ожидает какого-либо события в 'what' (то есть оно было добавлено) или 0, если событие не добавлено.
 
-**Форма вызова [`event_pending`](../net.lm2#L9616):**
+**Форма вызова [`event_pending`](../net.lm2#L11730):**
 
 ```lm2
 net\event\libevent\pending(input_ev input_events input_tv)
@@ -8250,19 +8664,21 @@ net\event\libevent\pending(input_ev input_events input_tv)
 |---|---|---|
 | `arg1` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EVENT2_EXPORT_SYMBOL int event_priority_init ( int )
 ```
 
 Установите количество различных приоритетов событий.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 устарела: эта function признана устаревшей, поскольку ее легко сбить с толку многократными вызовами event_init(), а также потому, что она небезопасна для многопоточного использования.  Замена — event_base_priority_init().
 
 см.: event_base_priority_init()
 
-**Форма вызова [`event_priority_init`](../net.lm2#L9264):**
+**Форма вызова [`event_priority_init`](../net.lm2#L11120):**
 
 ```lm2
 net\event\libevent\priority_init(input_arg1)
@@ -8280,8 +8696,10 @@ net\event\libevent\priority_init(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
+| `arg1` | `@struct_event` | — |
 | `arg2` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_priority_set ( struct event * , int )
@@ -8295,7 +8713,7 @@ EVENT2_EXPORT_SYMBOL int event_priority_set ( struct event * , int )
 
 см.: event_priority_init(), event_get_priority()
 
-**Форма вызова [`event_priority_set`](../net.lm2#L11455):**
+**Форма вызова [`event_priority_set`](../net.lm2#L14062):**
 
 ```lm2
 net\event\libevent\priority_set(input_arg1 input_arg2)
@@ -8313,7 +8731,9 @@ net\event\libevent\priority_set(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | база событий, которую необходимо повторно инициализировать |
+| `base` | `@struct_event_base` | база событий, которую необходимо повторно инициализировать |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_reinit ( struct event_base * base )
@@ -8329,7 +8749,7 @@ EVENT2_EXPORT_SYMBOL int event_reinit ( struct event_base * base )
 
 см.: event_base_new()
 
-**Форма вызова [`event_reinit`](../net.lm2#L8878):**
+**Форма вызова [`event_reinit`](../net.lm2#L16233):**
 
 ```lm2
 net\event\libevent\reinit(input_base)
@@ -8347,7 +8767,9 @@ net\event\libevent\reinit(input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ev` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | структура события, инициализированная с помощью event_assign() или event_new() |
+| `ev` | `@struct_event` | структура события, инициализированная с помощью event_assign() или event_new() |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int event_remove_timer ( struct event * ev )
@@ -8359,7 +8781,7 @@ EVENT2_EXPORT_SYMBOL int event_remove_timer ( struct event * ev )
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`event_remove_timer`](../net.lm2#L8765):**
+**Форма вызова [`event_remove_timer`](../net.lm2#L16153):**
 
 ```lm2
 net\event\libevent\remove_timer(input_ev)
@@ -8376,6 +8798,8 @@ net\event\libevent\remove_timer(input_ev)
 ### Аргументы
 
 Без аргументов.
+
+**Тип результата LMX:** `@`.
 
 ```c
 EVENT2_EXPORT_SYMBOL void * event_self_cbarg ( void )
@@ -8395,7 +8819,7 @@ struct event *ev = event_new(base, sock,events,callback,%event_self_cbarg());
 
 см.: event_new(), event_assign()
 
-**Форма вызова [`event_self_cbarg`](../net.lm2#L13428):**
+**Форма вызова [`event_self_cbarg`](../net.lm2#L15219):**
 
 ```lm2
 net\event\libevent\self_cbarg()
@@ -8413,10 +8837,10 @@ net\event\libevent\self_cbarg()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_event_28a99bdd0b` | — |
-| `arg2` | `c.evutil_socket_t` | — |
-| `arg3` | `c.short` | — |
-| `arg4` | `c.lmx_network_extra_libevent_void_evutil_socket_t_short_void_a2bdf1b865` | — |
+| `arg1` | `@struct_event` | — |
+| `arg2` | `evutil_socket_t` | — |
+| `arg3` | `short` | — |
+| `arg4` | `event_set_arg4_callback` | — |
 | `arg5` | `@` | — |
 
 ```c
@@ -8425,12 +8849,12 @@ EVENT2_EXPORT_SYMBOL void event_set ( struct event * , evutil_socket_t , short ,
 
 Подготовьте structure события для добавления.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 устарело: event_set() не рекомендуется для нового кода, поскольку в большинстве случаев для безопасности требуется последующий вызов event_base_set().
 Вместо этого используйте event_assign() или event_new().
 
-**Форма вызова [`event_set`](../net.lm2#L11405):**
+**Форма вызова [`event_set`](../net.lm2#L14048):**
 
 ```lm2
 net\event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -8448,7 +8872,7 @@ net\event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.event_fatal_cb` | — |
+| `cb` | `event_fatal_cb` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_set_fatal_callback ( event_fatal_cb cb )
@@ -8460,9 +8884,9 @@ EVENT2_EXPORT_SYMBOL void event_set_fatal_callback ( event_fatal_cb cb )
 
 Libevent (почти) всегда регистрирует сообщение EVENT_LOG_ERR перед вызовом этой function; посмотрите последнее сообщение журнала, чтобы узнать, почему Libevent умер.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`event_set_fatal_callback`](../net.lm2#L7793):**
+**Форма вызова [`event_set_fatal_callback`](../net.lm2#L10608):**
 
 ```lm2
 net\event\libevent\set_fatal_callback(input_cb)
@@ -8480,7 +8904,7 @@ net\event\libevent\set_fatal_callback(input_cb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.event_log_cb` | function, принимающая два argument: integer между EVENT_LOG_DEBUG и EVENT_LOG_ERR и string.  Если cb — NULL, то используется журнал по умолчанию.  Примечание. Предоставляемая вами function *не должна* вызывать какие-либо другие function libevent.  Это может привести к неопределенному поведению. |
+| `cb` | `event_log_cb` | function, принимающая два argument: integer между EVENT_LOG_DEBUG и EVENT_LOG_ERR и string.  Если cb — NULL, то используется журнал по умолчанию.  Примечание. Предоставляемая вами function *не должна* вызывать какие-либо другие function libevent.  Это может привести к неопределенному поведению. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_set_log_callback ( event_log_cb cb )
@@ -8488,9 +8912,9 @@ EVENT2_EXPORT_SYMBOL void event_set_log_callback ( event_log_cb cb )
 
 Перенаправить сообщения журнала Libevent.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`event_set_log_callback`](../net.lm2#L7805):**
+**Форма вызова [`event_set_log_callback`](../net.lm2#L10640):**
 
 ```lm2
 net\event\libevent\set_log_callback(input_cb)
@@ -8508,9 +8932,9 @@ net\event\libevent\set_log_callback(input_cb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `malloc_fn` | `c.lmx_network_extra_libevent_void_size_t_sz_5e7ca2e806` | Замена malloc. |
-| `realloc_fn` | `c.lmx_network_extra_libevent_void_void_ptr_size_t_sz_468ced08b7` | Замена Realloc |
-| `free_fn` | `c.lmx_network_extra_libevent_void_void_ptr_8ba7fbaaea` | Замена бесплатно. |
+| `malloc_fn` | `event_set_mem_functions_malloc_fn_callback` | Замена malloc. |
+| `realloc_fn` | `event_set_mem_functions_realloc_fn_callback` | Замена Realloc |
+| `free_fn` | `event_set_mem_functions_free_fn_callback` | Замена бесплатно. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void event_set_mem_functions ( void * ( * malloc_fn ) ( size_t sz ) , void * ( * realloc_fn ) ( void * ptr , size_t sz ) , void ( * free_fn ) ( void * ptr ) )
@@ -8525,9 +8949,9 @@ EVENT2_EXPORT_SYMBOL void event_set_mem_functions ( void * ( * malloc_fn ) ( siz
 Также обратите внимание, что если вы собираетесь вызвать эту function, вам следует сделать это перед любым вызовом любой function Libevent, выполняющей распределение.
 В противном случае эти function выделят свою memory с помощью malloc(), а затем освободит ее с помощью предоставленного вами free_fn.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`event_set_mem_functions`](../net.lm2#L12960):**
+**Форма вызова [`event_set_mem_functions`](../net.lm2#L11389):**
 
 ```lm2
 net\event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
@@ -8545,8 +8969,10 @@ net\event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | pointer на object evhttp |
-| `fd` | `c.evutil_socket_t` | socket fd, готовый принимать соединения |
+| `http` | `@struct_evhttp` | pointer на object evhttp |
+| `fd` | `evutil_socket_t` | socket fd, готовый принимать соединения |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_accept_socket ( struct evhttp * http , evutil_socket_t fd )
@@ -8562,7 +8988,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_accept_socket ( struct evhttp * http , evutil_so
 
 см.: evhttp_bind_socket()
 
-**Форма вызова [`evhttp_accept_socket`](../net.lm2#L12060):**
+**Форма вызова [`evhttp_accept_socket`](../net.lm2#L14473):**
 
 ```lm2
 net\event\libevent\evhttp_accept_socket(input_http input_fd)
@@ -8580,8 +9006,10 @@ net\event\libevent\evhttp_accept_socket(input_http input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | pointer на object evhttp |
-| `fd` | `c.evutil_socket_t` | socket fd, готовый принимать соединения |
+| `http` | `@struct_evhttp` | pointer на object evhttp |
+| `fd` | `evutil_socket_t` | socket fd, готовый принимать соединения |
+
+**Тип результата LMX:** `@struct_evhttp_bound_socket`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_accept_socket_with_handle ( struct evhttp * http , evutil_socket_t fd )
@@ -8595,7 +9023,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_accept_socket_with_hand
 
 см.: evhttp_accept_socket(), evhttp_del_accept_socket()
 
-**Форма вызова [`evhttp_accept_socket_with_handle`](../net.lm2#L12047):**
+**Форма вызова [`evhttp_accept_socket_with_handle`](../net.lm2#L14486):**
 
 ```lm2
 net\event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
@@ -8613,9 +9041,11 @@ net\event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `headers` | `c.lmx_network_extra_libevent_struct_evkeyvalq_ba79a81da4` | object evkeyvalq, к которому нужно добавить заголовок |
-| `key` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | название заголовка |
-| `value` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | значение, принадлежащее заголовку |
+| `headers` | `@struct_evkeyvalq` | object evkeyvalq, к которому нужно добавить заголовок |
+| `key` | `const_char_ptr` | название заголовка |
+| `value` | `const_char_ptr` | значение, принадлежащее заголовку |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_add_header ( struct evkeyvalq * headers , const char * key , const char * value )
@@ -8627,7 +9057,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_header ( struct evkeyvalq * headers , const 
 
 см.: evhttp_find_header(), evhttp_clear_headers()
 
-**Форма вызова [`evhttp_add_header`](../net.lm2#L12727):**
+**Форма вызова [`evhttp_add_header`](../net.lm2#L14841):**
 
 ```lm2
 net\event\libevent\evhttp_add_header(input_headers input_key input_value)
@@ -8645,8 +9075,10 @@ net\event\libevent\evhttp_add_header(input_headers input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object evhttp |
-| `alias` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | псевдоним, который нужно добавить |
+| `http` | `@struct_evhttp` | object evhttp |
+| `alias` | `const_char_ptr` | псевдоним, который нужно добавить |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_add_server_alias ( struct evhttp * http , const char * alias )
@@ -8654,11 +9086,11 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_server_alias ( struct evhttp * http , const 
 
 Добавьте псевдоним сервера к object http. object http может быть виртуальным хостом или основным сервером.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 см.: evhttp_add_remove_alias()
 
-**Форма вызова [`evhttp_add_server_alias`](../net.lm2#L12173):**
+**Форма вызова [`evhttp_add_server_alias`](../net.lm2#L14309):**
 
 ```lm2
 net\event\libevent\evhttp_add_server_alias(input_http input_alias)
@@ -8676,9 +9108,11 @@ net\event\libevent\evhttp_add_server_alias(input_http input_alias)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object evhttp, к которому нужно добавить виртуальный хост |
-| `pattern` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | шаблон glob, которому соответствует имя хоста. Сопоставление нечувствительно к регистру и в остальном соответствует обычному сопоставлению оболочки. |
-| `vhost` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | виртуальный хост для добавления обычного http-сервера. |
+| `http` | `@struct_evhttp` | object evhttp, к которому нужно добавить виртуальный хост |
+| `pattern` | `const_char_ptr` | шаблон glob, которому соответствует имя хоста. Сопоставление нечувствительно к регистру и в остальном соответствует обычному сопоставлению оболочки. |
+| `vhost` | `@struct_evhttp` | виртуальный хост для добавления обычного http-сервера. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_add_virtual_host ( struct evhttp * http , const char * pattern , struct evhttp * vhost )
@@ -8696,7 +9130,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_virtual_host ( struct evhttp * http , const 
 
 см.: evhttp_remove_virtual_host()
 
-**Форма вызова [`evhttp_add_virtual_host`](../net.lm2#L12101):**
+**Форма вызова [`evhttp_add_virtual_host`](../net.lm2#L14395):**
 
 ```lm2
 net\event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
@@ -8714,8 +9148,10 @@ net\event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | — |
-| `listener` | `c.lmx_network_extra_libevent_struct_evconnlistener_8432595d72` | — |
+| `http` | `@struct_evhttp` | — |
+| `listener` | `@struct_evconnlistener` | — |
+
+**Тип результата LMX:** `@struct_evhttp_bound_socket`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_listener ( struct evhttp * http , struct evconnlistener * listener )
@@ -8723,9 +9159,9 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_listener ( struct 
 
 Самый низкоуровневый method evhttp_bind/accept: принимает evconnlistener и возвращает evhttp_bound_socket. Слушатель будет освобожден, когда будет освобожден связанный socket.
 
-**Native result:** `struct evhttp_bound_socket *`.
+**Нативный результат:** `struct evhttp_bound_socket *`.
 
-**Форма вызова [`evhttp_bind_listener`](../net.lm2#L12129):**
+**Форма вызова [`evhttp_bind_listener`](../net.lm2#L14552):**
 
 ```lm2
 net\event\libevent\evhttp_bind_listener(input_http input_listener)
@@ -8743,9 +9179,11 @@ net\event\libevent\evhttp_bind_listener(input_http input_listener)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | pointer на object evhttp |
-| `address` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | string, содержащая адрес IP для прослушивания (2) |
-| `port` | `c.ev_uint16_t` | номер порта для прослушивания |
+| `http` | `@struct_evhttp` | pointer на object evhttp |
+| `address` | `const_char_ptr` | string, содержащая адрес IP для прослушивания (2) |
+| `port` | `ev_uint16_t` | номер порта для прослушивания |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_bind_socket ( struct evhttp * http , const char * address , ev_uint16_t port )
@@ -8759,7 +9197,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_bind_socket ( struct evhttp * http , const char 
 
 см.: evhttp_accept_socket()
 
-**Форма вызова [`evhttp_bind_socket`](../net.lm2#L12238):**
+**Форма вызова [`evhttp_bind_socket`](../net.lm2#L14344):**
 
 ```lm2
 net\event\libevent\evhttp_bind_socket(input_http input_address input_port)
@@ -8777,9 +9215,11 @@ net\event\libevent\evhttp_bind_socket(input_http input_address input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | pointer на object evhttp |
-| `address` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | string, содержащая адрес IP для прослушивания (2) |
-| `port` | `c.ev_uint16_t` | номер порта для прослушивания |
+| `http` | `@struct_evhttp` | pointer на object evhttp |
+| `address` | `const_char_ptr` | string, содержащая адрес IP для прослушивания (2) |
+| `port` | `ev_uint16_t` | номер порта для прослушивания |
+
+**Тип результата LMX:** `@struct_evhttp_bound_socket`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_socket_with_handle ( struct evhttp * http , const char * address , ev_uint16_t port )
@@ -8793,7 +9233,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_socket_with_handle
 
 см.: evhttp_bind_socket(), evhttp_del_accept_socket()
 
-**Форма вызова [`evhttp_bind_socket_with_handle`](../net.lm2#L12223):**
+**Форма вызова [`evhttp_bind_socket_with_handle`](../net.lm2#L14359):**
 
 ```lm2
 net\event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
@@ -8811,7 +9251,9 @@ net\event\libevent\evhttp_bind_socket_with_handle(input_http input_address input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bound_socket` | `c.lmx_network_extra_libevent_struct_evhttp_bound_socket_f89e80525c` | handle, возвращаемый evhttp_{bind,accept}_socket_with_handle |
+| `bound_socket` | `@struct_evhttp_bound_socket` | handle, возвращаемый evhttp_{bind,accept}_socket_with_handle |
+
+**Тип результата LMX:** `evutil_socket_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL evutil_socket_t evhttp_bound_socket_get_fd ( struct evhttp_bound_socket * bound_socket )
@@ -8823,7 +9265,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t evhttp_bound_socket_get_fd ( struct evhttp_
 
 см.: evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
 
-**Форма вызова [`evhttp_bound_socket_get_fd`](../net.lm2#L8945):**
+**Форма вызова [`evhttp_bound_socket_get_fd`](../net.lm2#L16333):**
 
 ```lm2
 net\event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
@@ -8841,7 +9283,9 @@ net\event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bound` | `c.lmx_network_extra_libevent_struct_evhttp_bound_socket_f89e80525c` | — |
+| `bound` | `@struct_evhttp_bound_socket` | — |
+
+**Тип результата LMX:** `@struct_evconnlistener`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evconnlistener * evhttp_bound_socket_get_listener ( struct evhttp_bound_socket * bound )
@@ -8849,9 +9293,9 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evhttp_bound_socket_get_listener ( 
 
 Верните прослушиватель, используемый для реализации связанного socket.
 
-**Native result:** `struct evconnlistener *`.
+**Нативный результат:** `struct evconnlistener *`.
 
-**Форма вызова [`evhttp_bound_socket_get_listener`](../net.lm2#L8955):**
+**Форма вызова [`evhttp_bound_socket_get_listener`](../net.lm2#L16343):**
 
 ```lm2
 net\event\libevent\evhttp_bound_socket_get_listener(input_bound)
@@ -8869,7 +9313,7 @@ net\event\libevent\evhttp_bound_socket_get_listener(input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | evhttp_request для отмены; req становится недействительным после этого вызова. |
+| `req` | `@struct_evhttp_request` | evhttp_request для отмены; req становится недействительным после этого вызова. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_cancel_request ( struct evhttp_request * req )
@@ -8881,9 +9325,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_cancel_request ( struct evhttp_request * req )
 
 Запрос не может быть отменен, если его callback уже выполнен. Запрос может быть отменен повторно из его фрагментированного callback.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_cancel_request`](../net.lm2#L9087):**
+**Форма вызова [`evhttp_cancel_request`](../net.lm2#L16475):**
 
 ```lm2
 net\event\libevent\evhttp_cancel_request(input_req)
@@ -8901,7 +9345,7 @@ net\event\libevent\evhttp_cancel_request(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `headers` | `c.lmx_network_extra_libevent_struct_evkeyvalq_ba79a81da4` | object evkeyvalq, из которого нужно удалить все заголовки |
+| `headers` | `@struct_evkeyvalq` | object evkeyvalq, из которого нужно удалить все заголовки |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_clear_headers ( struct evkeyvalq * headers )
@@ -8909,9 +9353,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_clear_headers ( struct evkeyvalq * headers )
 
 Удаляет все заголовки из списка заголовков.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_clear_headers`](../net.lm2#L9125):**
+**Форма вызова [`evhttp_clear_headers`](../net.lm2#L16513):**
 
 ```lm2
 net\event\libevent\evhttp_clear_headers(input_headers)
@@ -8929,11 +9373,13 @@ net\event\libevent\evhttp_clear_headers(input_headers)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base, который будет использоваться для управления соединением. |
-| `dnsbase` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | dns_base, который будет использоваться для разрешения имен хостов; если не указано, разрешение имени хоста будет заблокировано. |
-| `bev` | `c.lmx_network_extra_libevent_struct_bufferevent_fc9618be8a` | буферное событие, используемое для подключения к серверу; если NULL, будет создано событие буфера на основе socket.  Этот buffrevent будет освобожден при закрытии соединения.  На нем не должно быть установлено fd. |
-| `address` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | адрес, к которому можно подключиться |
-| `port` | `c.ev_uint16_t` | порт для подключения |
+| `base` | `@struct_event_base` | event_base, который будет использоваться для управления соединением. |
+| `dnsbase` | `@struct_evdns_base` | dns_base, который будет использоваться для разрешения имен хостов; если не указано, разрешение имени хоста будет заблокировано. |
+| `bev` | `@struct_bufferevent` | буферное событие, используемое для подключения к серверу; если NULL, будет создано событие буфера на основе socket.  Этот buffrevent будет освобожден при закрытии соединения.  На нем не должно быть установлено fd. |
+| `address` | `const_char_ptr` | адрес, к которому можно подключиться |
+| `port` | `ev_uint16_t` | порт для подключения |
+
+**Тип результата LMX:** `@struct_evhttp_connection`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_bufferevent_new ( struct event_base * base , struct evdns_base * dnsbase , struct bufferevent * bev , const char * address , ev_uint16_t port )
@@ -8943,7 +9389,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_buffereve
 
 **Результат:** object evhttp_connection, который можно использовать для выполнения запросов, или NULL в случае ошибки
 
-**Форма вызова [`evhttp_connection_base_bufferevent_new`](../net.lm2#L11720):**
+**Форма вызова [`evhttp_connection_base_bufferevent_new`](../net.lm2#L13879):**
 
 ```lm2
 net\event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsbase input_bev input_address input_port)
@@ -8961,10 +9407,12 @@ net\event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsba
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | event_base, который будет использоваться для управления соединением. |
-| `dnsbase` | `c.lmx_network_extra_libevent_struct_evdns_base_7090af9b04` | dns_base, который будет использоваться для разрешения имен хостов; если не указано, разрешение имени хоста будет заблокировано. |
-| `address` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | адрес, к которому можно подключиться |
-| `port` | `c.ev_uint16_t` | порт для подключения |
+| `base` | `@struct_event_base` | event_base, который будет использоваться для управления соединением. |
+| `dnsbase` | `@struct_evdns_base` | dns_base, который будет использоваться для разрешения имен хостов; если не указано, разрешение имени хоста будет заблокировано. |
+| `address` | `const_char_ptr` | адрес, к которому можно подключиться |
+| `port` | `ev_uint16_t` | порт для подключения |
+
+**Тип результата LMX:** `@struct_evhttp_connection`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_new ( struct event_base * base , struct evdns_base * dnsbase , const char * address , ev_uint16_t port )
@@ -8974,7 +9422,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_new ( str
 
 **Результат:** object evhttp_connection, который можно использовать для выполнения запросов, или NULL в случае ошибки
 
-**Форма вызова [`evhttp_connection_base_new`](../net.lm2#L11740):**
+**Форма вызова [`evhttp_connection_base_new`](../net.lm2#L13855):**
 
 ```lm2
 net\event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_address input_port)
@@ -8992,7 +9440,7 @@ net\event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_add
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_free ( struct evhttp_connection * evcon )
@@ -9002,9 +9450,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_free ( struct evhttp_connection * ev
 
 Очистка object подключения
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_free`](../net.lm2#L8997):**
+**Форма вызова [`evhttp_connection_free`](../net.lm2#L16385):**
 
 ```lm2
 net\event\libevent\evhttp_connection_free(input_evcon)
@@ -9022,7 +9470,7 @@ net\event\libevent\evhttp_connection_free(input_evcon)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_free_on_completion ( struct evhttp_connection * evcon )
@@ -9032,9 +9480,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_free_on_completion ( struct evhttp_c
 
 Может использоваться, чтобы указать libevent освободить object соединения после завершения или сбоя последнего запроса.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_free_on_completion`](../net.lm2#L9003):**
+**Форма вызова [`evhttp_connection_free_on_completion`](../net.lm2#L16391):**
 
 ```lm2
 net\event\libevent\evhttp_connection_free_on_completion(input_evcon)
@@ -9052,7 +9500,9 @@ net\event\libevent\evhttp_connection_free_on_completion(input_evcon)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
+
+**Тип результата LMX:** `@const_struct_sockaddr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const struct sockaddr * evhttp_connection_get_addr ( struct evhttp_connection * evcon )
@@ -9062,7 +9512,7 @@ EVENT2_EXPORT_SYMBOL const struct sockaddr * evhttp_connection_get_addr ( struct
 
 **Результат:** NULL, если getpeername() возвращает неудачный результат или соединение не установлено, в противном случае возвращается pointer на структуру sockaddr_storage.
 
-**Форма вызова [`evhttp_connection_get_addr`](../net.lm2#L8968):**
+**Форма вызова [`evhttp_connection_get_addr`](../net.lm2#L16356):**
 
 ```lm2
 net\event\libevent\evhttp_connection_get_addr(input_evcon)
@@ -9080,7 +9530,9 @@ net\event\libevent\evhttp_connection_get_addr(input_evcon)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `req` | `@struct_evhttp_connection` | — |
+
+**Тип результата LMX:** `@struct_event_base`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * evhttp_connection_get_base ( struct evhttp_connection * req )
@@ -9088,9 +9540,9 @@ EVENT2_EXPORT_SYMBOL struct event_base * evhttp_connection_get_base ( struct evh
 
 Возвращает базовый event_base для этого соединения.
 
-**Native result:** `struct event_base *`.
+**Нативный результат:** `struct event_base *`.
 
-**Форма вызова [`evhttp_connection_get_base`](../net.lm2#L9013):**
+**Форма вызова [`evhttp_connection_get_base`](../net.lm2#L16401):**
 
 ```lm2
 net\event\libevent\evhttp_connection_get_base(input_req)
@@ -9108,7 +9560,9 @@ net\event\libevent\evhttp_connection_get_base(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
+
+**Тип результата LMX:** `@struct_bufferevent`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * evhttp_connection_get_bufferevent ( struct evhttp_connection * evcon )
@@ -9116,9 +9570,9 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * evhttp_connection_get_bufferevent ( st
 
 Верните событие буфера, которое использует evhttp_connection.
 
-**Native result:** `struct bufferevent *`.
+**Нативный результат:** `struct bufferevent *`.
 
-**Форма вызова [`evhttp_connection_get_bufferevent`](../net.lm2#L8978):**
+**Форма вызова [`evhttp_connection_get_bufferevent`](../net.lm2#L16366):**
 
 ```lm2
 net\event\libevent\evhttp_connection_get_bufferevent(input_evcon)
@@ -9136,9 +9590,9 @@ net\event\libevent\evhttp_connection_get_bufferevent(input_evcon)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
 | `address` | `@@char` | — |
-| `port` | `@c.ev_uint16_t` | — |
+| `port` | `@ev_uint16_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_get_peer ( struct evhttp_connection * evcon , char * * address , ev_uint16_t * port )
@@ -9146,9 +9600,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_get_peer ( struct evhttp_connection 
 
 Получите удаленный адрес и порт, связанные с этим соединением.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_get_peer`](../net.lm2#L12384):**
+**Форма вызова [`evhttp_connection_get_peer`](../net.lm2#L14253):**
 
 ```lm2
 net\event\libevent\evhttp_connection_get_peer(input_evcon input_address input_port)
@@ -9166,7 +9620,9 @@ net\event\libevent\evhttp_connection_get_peer(input_evcon input_address input_po
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
+
+**Тип результата LMX:** `@struct_evhttp`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_connection_get_server ( struct evhttp_connection * evcon )
@@ -9174,9 +9630,9 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_connection_get_server ( struct evhtt
 
 Верните сервер HTTP, связанный с этим подключением, или NULL.
 
-**Native result:** `struct evhttp *`.
+**Нативный результат:** `struct evhttp *`.
 
-**Форма вызова [`evhttp_connection_get_server`](../net.lm2#L8988):**
+**Форма вызова [`evhttp_connection_get_server`](../net.lm2#L16376):**
 
 ```lm2
 net\event\libevent\evhttp_connection_get_server(input_evcon)
@@ -9194,8 +9650,10 @@ net\event\libevent\evhttp_connection_get_server(input_evcon)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `address` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
-| `port` | `c.ev_uint16_t` | — |
+| `address` | `const_char_ptr` | — |
+| `port` | `ev_uint16_t` | — |
+
+**Тип результата LMX:** `@struct_evhttp_connection`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_new ( const char * address , ev_uint16_t port )
@@ -9207,11 +9665,11 @@ object соединения, который можно использовать 
 
 Хотя этот интерфейс принимает имя хоста, он предназначен для приема только числовых имен хостов, чтобы неблокирующее разрешение DNS могло происходить в другом месте.
 
-**Native result:** `struct evhttp_connection *`.
+**Нативный результат:** `struct evhttp_connection *`.
 
 устарело: невозможно указать базу событий.
 
-**Форма вызова [`evhttp_connection_new`](../net.lm2#L9389):**
+**Форма вызова [`evhttp_connection_new`](../net.lm2#L11249):**
 
 ```lm2
 net\event\libevent\evhttp_connection_new(input_address input_port)
@@ -9229,8 +9687,8 @@ net\event\libevent\evhttp_connection_new(input_address input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
+| `base` | `@struct_event_base` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_base ( struct evhttp_connection * evcon , struct event_base * base )
@@ -9238,11 +9696,11 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_base ( struct evhttp_connection 
 
 Связывает базу событий с соединением — может вызываться только для только что созданного object соединения, который еще не использовался.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 устарел: XXXX Почему?
 
-**Форма вызова [`evhttp_connection_set_base`](../net.lm2#L12415):**
+**Форма вызова [`evhttp_connection_set_base`](../net.lm2#L14266):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_base(input_evcon input_base)
@@ -9260,8 +9718,8 @@ net\event\libevent\evhttp_connection_set_base(input_evcon input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
-| `arg2` | `c.lmx_network_extra_libevent_void_struct_evhttp_connection_void_3d77e2dfa5` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
+| `arg2` | `evhttp_connection_set_closecb_arg2_callback` | — |
 | `arg3` | `@` | — |
 
 ```c
@@ -9270,9 +9728,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_closecb ( struct evhttp_connecti
 
 Установите callback для закрытия соединения.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_closecb`](../net.lm2#L12450):**
+**Форма вызова [`evhttp_connection_set_closecb`](../net.lm2#L14171):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_arg3)
@@ -9290,7 +9748,7 @@ net\event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
 | `family` | `int` | — |
 
 ```c
@@ -9299,9 +9757,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_family ( struct evhttp_connectio
 
 Установите подсказку семейства для запросов DNS.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_family`](../net.lm2#L12323):**
+**Форма вызова [`evhttp_connection_set_family`](../net.lm2#L14183):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_family(input_evcon input_family)
@@ -9319,8 +9777,10 @@ net\event\libevent\evhttp_connection_set_family(input_evcon input_family)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_connection_set_flags ( struct evhttp_connection * evcon , int flags )
@@ -9332,7 +9792,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_connection_set_flags ( struct evhttp_connection 
 
 см.: EVHTTP_CON_*
 
-**Форма вызова [`evhttp_connection_set_flags`](../net.lm2#L12336):**
+**Форма вызова [`evhttp_connection_set_flags`](../net.lm2#L14196):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
@@ -9350,8 +9810,8 @@ net\event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
-| `tv` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
+| `tv` | `@const_struct_timeval` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_initial_retry_tv ( struct evhttp_connection * evcon , const struct timeval * tv )
@@ -9359,9 +9819,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_initial_retry_tv ( struct evhttp
 
 Устанавливает задержку перед повторной попыткой запросов по этому соединению. Это используется только в том случае, если evhttp_connection_set_retries используется для того, чтобы количество повторов было не меньше одной. Каждая повторная попытка после первой длится в два раза дольше, чем предыдущая.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_initial_retry_tv`](../net.lm2#L12429):**
+**Форма вызова [`evhttp_connection_set_initial_retry_tv`](../net.lm2#L14232):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
@@ -9379,8 +9839,8 @@ net\event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
-| `address` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
+| `address` | `const_char_ptr` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_address ( struct evhttp_connection * evcon , const char * address )
@@ -9388,9 +9848,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_address ( struct evhttp_co
 
 устанавливает IP-адрес, с которого осуществляются http-соединения
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_local_address`](../net.lm2#L12370):**
+**Форма вызова [`evhttp_connection_set_local_address`](../net.lm2#L14124):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_local_address(input_evcon input_address)
@@ -9408,8 +9868,8 @@ net\event\libevent\evhttp_connection_set_local_address(input_evcon input_address
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
-| `port` | `c.ev_uint16_t` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
+| `port` | `ev_uint16_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_port ( struct evhttp_connection * evcon , ev_uint16_t port )
@@ -9417,9 +9877,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_port ( struct evhttp_conne
 
 устанавливает локальный порт, с которого выполняются http-соединения
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_local_port`](../net.lm2#L12311):**
+**Форма вызова [`evhttp_connection_set_local_port`](../net.lm2#L14157):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
@@ -9437,16 +9897,16 @@ net\event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
-| `new_max_body_size` | `c.ev_ssize_t` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
+| `new_max_body_size` | `ev_ssize_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_body_size ( struct evhttp_connection * evcon , ev_ssize_t new_max_body_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_max_body_size`](../net.lm2#L12289):**
+**Форма вызова [`evhttp_connection_set_max_body_size`](../net.lm2#L14135):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max_body_size)
@@ -9466,16 +9926,16 @@ net\event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
-| `new_max_headers_size` | `c.ev_ssize_t` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
+| `new_max_headers_size` | `ev_ssize_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_headers_size ( struct evhttp_connection * evcon , ev_ssize_t new_max_headers_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_max_headers_size`](../net.lm2#L12299):**
+**Форма вызова [`evhttp_connection_set_max_headers_size`](../net.lm2#L14145):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_max_headers_size)
@@ -9495,7 +9955,7 @@ net\event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
 | `retry_max` | `int` | — |
 
 ```c
@@ -9504,9 +9964,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_retries ( struct evhttp_connecti
 
 Устанавливает лимит повторов для этого соединения — -1 повторяется бесконечно.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_retries`](../net.lm2#L12347):**
+**Форма вызова [`evhttp_connection_set_retries`](../net.lm2#L14207):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
@@ -9524,7 +9984,7 @@ net\event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
 | `timeout_in_secs` | `int` | — |
 
 ```c
@@ -9533,9 +9993,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout ( struct evhttp_connecti
 
 Устанавливает timeout в секундах для событий, связанных с этим соединением
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_timeout`](../net.lm2#L12358):**
+**Форма вызова [`evhttp_connection_set_timeout`](../net.lm2#L14218):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_secs)
@@ -9553,8 +10013,8 @@ net\event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_se
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | — |
-| `tv` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | — |
+| `evcon` | `@struct_evhttp_connection` | — |
+| `tv` | `@const_struct_timeval` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout_tv ( struct evhttp_connection * evcon , const struct timeval * tv )
@@ -9562,9 +10022,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout_tv ( struct evhttp_conne
 
 Устанавливает timeout для событий, связанных с этим соединением. Принимает структуру timeval.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_timeout_tv`](../net.lm2#L12436):**
+**Форма вызова [`evhttp_connection_set_timeout_tv`](../net.lm2#L14239):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
@@ -9582,7 +10042,9 @@ net\event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | закодированный URI |
+| `uri` | `const_char_ptr` | закодированный URI |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL char * evhttp_decode_uri ( const char * uri )
@@ -9598,7 +10060,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_decode_uri ( const char * uri )
 
 устарела: эта function устарела; вместо этого вы, вероятно, захотите использовать evhttp_uridecode.
 
-**Форма вызова [`evhttp_decode_uri`](../net.lm2#L7960):**
+**Форма вызова [`evhttp_decode_uri`](../net.lm2#L10061):**
 
 ```lm2
 net\event\libevent\evhttp_decode_uri(input_uri)
@@ -9616,8 +10078,8 @@ net\event\libevent\evhttp_decode_uri(input_uri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | pointer на object evhttp |
-| `bound_socket` | `c.lmx_network_extra_libevent_struct_evhttp_bound_socket_f89e80525c` | handle, возвращаемый evhttp_{bind,accept}_socket_with_handle |
+| `http` | `@struct_evhttp` | pointer на object evhttp |
+| `bound_socket` | `@struct_evhttp_bound_socket` | handle, возвращаемый evhttp_{bind,accept}_socket_with_handle |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_del_accept_socket ( struct evhttp * http , struct evhttp_bound_socket * bound_socket )
@@ -9632,11 +10094,11 @@ EVENT2_EXPORT_SYMBOL void evhttp_del_accept_socket ( struct evhttp * http , stru
 
 bound_socket является недопустимым pointer после возврата этого вызова.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
 
-**Форма вызова [`evhttp_del_accept_socket`](../net.lm2#L12072):**
+**Форма вызова [`evhttp_del_accept_socket`](../net.lm2#L14564):**
 
 ```lm2
 net\event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
@@ -9654,8 +10116,10 @@ net\event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | — |
-| `arg2` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `arg1` | `@struct_evhttp` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_del_cb ( struct evhttp * , const char * )
@@ -9663,9 +10127,9 @@ EVENT2_EXPORT_SYMBOL int evhttp_del_cb ( struct evhttp * , const char * )
 
 Удаляет callback для указанного URI.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_del_cb`](../net.lm2#L12161):**
+**Форма вызова [`evhttp_del_cb`](../net.lm2#L14297):**
 
 ```lm2
 net\event\libevent\evhttp_del_cb(input_arg1 input_arg2)
@@ -9683,7 +10147,9 @@ net\event\libevent\evhttp_del_cb(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | незакодированная string |
+| `str` | `const_char_ptr` | незакодированная string |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL char * evhttp_encode_uri ( const char * str )
@@ -9695,7 +10161,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_encode_uri ( const char * str )
 
 **Результат:** вновь выделенная string в кодировке URI или NULL в случае сбоя
 
-**Форма вызова [`evhttp_encode_uri`](../net.lm2#L7947):**
+**Форма вызова [`evhttp_encode_uri`](../net.lm2#L10048):**
 
 ```lm2
 net\event\libevent\evhttp_encode_uri(input_str)
@@ -9713,8 +10179,10 @@ net\event\libevent\evhttp_encode_uri(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `headers` | `c.lmx_network_extra_libevent_readonly_struct_evkeyvalq_d4cc2945b1` | object evkeyvalq, в котором можно найти заголовок |
-| `key` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | название заголовка, который нужно найти |
+| `headers` | `@const_struct_evkeyvalq` | object evkeyvalq, в котором можно найти заголовок |
+| `key` | `const_char_ptr` | название заголовка, который нужно найти |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_find_header ( const struct evkeyvalq * headers , const char * key )
@@ -9726,7 +10194,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_find_header ( const struct evkeyvalq * 
 
 см.: evhttp_add_header(), evhttp_remove_header()
 
-**Форма вызова [`evhttp_find_header`](../net.lm2#L9630):**
+**Форма вызова [`evhttp_find_header`](../net.lm2#L11744):**
 
 ```lm2
 net\event\libevent\evhttp_find_header(input_headers input_key)
@@ -9744,8 +10212,8 @@ net\event\libevent\evhttp_find_header(input_headers input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | pointer на object evhttp |
-| `function` | `@c.evhttp_bound_socket_foreach_fn` | function для применения к каждому связанному socket |
+| `http` | `@struct_evhttp` | pointer на object evhttp |
+| `function` | `@evhttp_bound_socket_foreach_fn` | function для применения к каждому связанному socket |
 | `argument` | `@` | значение pointer, передаваемое в function для каждого итерированного socket |
 
 ```c
@@ -9754,9 +10222,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_foreach_bound_socket ( struct evhttp * http , e
 
 Применяет function, указанную в первом argument, ко всем evhttp_bound_sockets, связанным с "http". Пользователь не должен пытаться освободить или удалить какие-либо соединения, socket или прослушиватели в callback "function".
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_foreach_bound_socket`](../net.lm2#L12278):**
+**Форма вызова [`evhttp_foreach_bound_socket`](../net.lm2#L14538):**
 
 ```lm2
 net\event\libevent\evhttp_foreach_bound_socket(input_http input_function input_argument)
@@ -9774,7 +10242,7 @@ net\event\libevent\evhttp_foreach_bound_socket(input_http input_function input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object сервера evhttp, который нужно освободить |
+| `http` | `@struct_evhttp` | object сервера evhttp, который нужно освободить |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_free ( struct evhttp * http )
@@ -9784,11 +10252,11 @@ EVENT2_EXPORT_SYMBOL void evhttp_free ( struct evhttp * http )
 
 Работает только в том случае, если в данный момент не обслуживаются никакие запросы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: evhttp_start()
 
-**Форма вызова [`evhttp_free`](../net.lm2#L8909):**
+**Форма вызова [`evhttp_free`](../net.lm2#L16297):**
 
 ```lm2
 net\event\libevent\evhttp_free(input_http)
@@ -9806,7 +10274,9 @@ net\event\libevent\evhttp_free(input_http)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `html` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | неэкранированная string HTML |
+| `html` | `const_char_ptr` | неэкранированная string HTML |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL char * evhttp_htmlescape ( const char * html )
@@ -9824,7 +10294,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_htmlescape ( const char * html )
 
 **Результат:** экранированная string HTML или NULL в случае ошибки
 
-**Форма вызова [`evhttp_htmlescape`](../net.lm2#L7900):**
+**Форма вызова [`evhttp_htmlescape`](../net.lm2#L10001):**
 
 ```lm2
 net\event\libevent\evhttp_htmlescape(input_html)
@@ -9842,10 +10312,12 @@ net\event\libevent\evhttp_htmlescape(input_html)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | object evhttp_connection, по которому следует отправить запрос |
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | ранее созданный и настроенный object запроса |
-| `type` | `c.lmx_network_extra_libevent_enum_evhttp_cmd_type_6ae12d0cca` | type запроса EVHTTP_REQ_GET, EVHTTP_REQ_POST, etc. |
-| `uri` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | URI, связанный с запросом |
+| `evcon` | `@struct_evhttp_connection` | object evhttp_connection, по которому следует отправить запрос |
+| `req` | `@struct_evhttp_request` | ранее созданный и настроенный object запроса |
+| `type` | `enum_evhttp_cmd_type` | type запроса EVHTTP_REQ_GET, EVHTTP_REQ_POST, etc. |
+| `uri` | `const_char_ptr` | URI, связанный с запросом |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_make_request ( struct evhttp_connection * evcon , struct evhttp_request * req , enum evhttp_cmd_type type , const char * uri )
@@ -9862,7 +10334,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_make_request ( struct evhttp_connection * evcon 
 
 см.: evhttp_cancel_request()
 
-**Форма вызова [`evhttp_make_request`](../net.lm2#L12402):**
+**Форма вызова [`evhttp_make_request`](../net.lm2#L14284):**
 
 ```lm2
 net\event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
@@ -9880,7 +10352,9 @@ net\event\libevent\evhttp_make_request(input_evcon input_req input_type input_ur
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | (optional) — база событий для получения событий HTTP. |
+| `base` | `@struct_event_base` | (optional) — база событий для получения событий HTTP. |
+
+**Тип результата LMX:** `@struct_evhttp`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_new ( struct event_base * base )
@@ -9892,7 +10366,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_new ( struct event_base * base )
 
 см.: evhttp_free()
 
-**Форма вызова [`evhttp_new`](../net.lm2#L8841):**
+**Форма вызова [`evhttp_new`](../net.lm2#L16254):**
 
 ```lm2
 net\event\libevent\evhttp_new(input_base)
@@ -9910,8 +10384,10 @@ net\event\libevent\evhttp_new(input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | запрос URI |
-| `headers` | `c.lmx_network_extra_libevent_struct_evkeyvalq_ba79a81da4` | глава queue эвкейвала |
+| `uri` | `const_char_ptr` | запрос URI |
+| `headers` | `@struct_evkeyvalq` | глава queue эвкейвала |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_parse_query ( const char * uri , struct evkeyvalq * headers )
@@ -9931,7 +10407,7 @@ http://foo.com/?q=test&s=some+thing
 
 устарела: эта function устарела начиная с Libevent 2.0.9.  . Вместо нее используйте evhttp_uri_parse и evhttp_parse_query_str.
 
-**Форма вызова [`evhttp_parse_query`](../net.lm2#L9416):**
+**Форма вызова [`evhttp_parse_query`](../net.lm2#L11322):**
 
 ```lm2
 net\event\libevent\evhttp_parse_query(input_uri input_headers)
@@ -9949,8 +10425,10 @@ net\event\libevent\evhttp_parse_query(input_uri input_headers)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
-| `headers` | `c.lmx_network_extra_libevent_struct_evkeyvalq_ba79a81da4` | глава queue эвкейвала |
+| `uri` | `const_char_ptr` | — |
+| `headers` | `@struct_evkeyvalq` | глава queue эвкейвала |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_parse_query_str ( const char * uri , struct evkeyvalq * headers )
@@ -9968,7 +10446,7 @@ q=тест&s=что-то+вещь
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evhttp_parse_query_str`](../net.lm2#L9424):**
+**Форма вызова [`evhttp_parse_query_str`](../net.lm2#L11330):**
 
 ```lm2
 net\event\libevent\evhttp_parse_query_str(input_uri input_headers)
@@ -9986,8 +10464,10 @@ net\event\libevent\evhttp_parse_query_str(input_uri input_headers)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `headers` | `c.lmx_network_extra_libevent_struct_evkeyvalq_ba79a81da4` | object evkeyvalq, из которого нужно удалить заголовок |
-| `key` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя заголовка, который нужно удалить |
+| `headers` | `@struct_evkeyvalq` | object evkeyvalq, из которого нужно удалить заголовок |
+| `key` | `const_char_ptr` | имя заголовка, который нужно удалить |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_remove_header ( struct evkeyvalq * headers , const char * key )
@@ -10002,7 +10482,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_header ( struct evkeyvalq * headers , con
 
 см.: evhttp_find_header(), evhttp_add_header()
 
-**Форма вызова [`evhttp_remove_header`](../net.lm2#L12711):**
+**Форма вызова [`evhttp_remove_header`](../net.lm2#L14825):**
 
 ```lm2
 net\event\libevent\evhttp_remove_header(input_headers input_key)
@@ -10020,8 +10500,10 @@ net\event\libevent\evhttp_remove_header(input_headers input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object evhttp |
-| `alias` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | псевдоним, который нужно удалить |
+| `http` | `@struct_evhttp` | object evhttp |
+| `alias` | `const_char_ptr` | псевдоним, который нужно удалить |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_remove_server_alias ( struct evhttp * http , const char * alias )
@@ -10029,11 +10511,11 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_server_alias ( struct evhttp * http , con
 
 Удалите псевдоним сервера из object http.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 см.: evhttp_add_server_alias()
 
-**Форма вызова [`evhttp_remove_server_alias`](../net.lm2#L12180):**
+**Форма вызова [`evhttp_remove_server_alias`](../net.lm2#L14316):**
 
 ```lm2
 net\event\libevent\evhttp_remove_server_alias(input_http input_alias)
@@ -10051,8 +10533,10 @@ net\event\libevent\evhttp_remove_server_alias(input_http input_alias)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object evhttp, из которого нужно удалить виртуальный хост |
-| `vhost` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | виртуальный хост, который нужно удалить с обычного http-сервера. |
+| `http` | `@struct_evhttp` | object evhttp, из которого нужно удалить виртуальный хост |
+| `vhost` | `@struct_evhttp` | виртуальный хост, который нужно удалить с обычного http-сервера. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_remove_virtual_host ( struct evhttp * http , struct evhttp * vhost )
@@ -10064,7 +10548,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_virtual_host ( struct evhttp * http , str
 
 см.: evhttp_add_virtual_host()
 
-**Форма вызова [`evhttp_remove_virtual_host`](../net.lm2#L8922):**
+**Форма вызова [`evhttp_remove_virtual_host`](../net.lm2#L16310):**
 
 ```lm2
 net\event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
@@ -10082,7 +10566,7 @@ net\event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
+| `req` | `@struct_evhttp_request` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_free ( struct evhttp_request * req )
@@ -10090,9 +10574,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_free ( struct evhttp_request * req )
 
 Освобождает object запроса и удаляет связанные события.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_request_free`](../net.lm2#L9093):**
+**Форма вызова [`evhttp_request_free`](../net.lm2#L16481):**
 
 ```lm2
 net\event\libevent\evhttp_request_free(input_req)
@@ -10110,7 +10594,9 @@ net\event\libevent\evhttp_request_free(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_request_d388a40470` | — |
+| `req` | `@const_struct_evhttp_request` | — |
+
+**Тип результата LMX:** `enum_evhttp_cmd_type`.
 
 ```c
 EVENT2_EXPORT_SYMBOL enum evhttp_cmd_type evhttp_request_get_command ( const struct evhttp_request * req )
@@ -10118,9 +10604,9 @@ EVENT2_EXPORT_SYMBOL enum evhttp_cmd_type evhttp_request_get_command ( const str
 
 Возвращает команду запроса
 
-**Native result:** `enum evhttp_cmd_type`.
+**Нативный результат:** `enum evhttp_cmd_type`.
 
-**Форма вызова [`evhttp_request_get_command`](../net.lm2#L8124):**
+**Форма вызова [`evhttp_request_get_command`](../net.lm2#L15527):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_command(input_req)
@@ -10138,7 +10624,9 @@ net\event\libevent\evhttp_request_get_command(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
+| `req` | `@struct_evhttp_request` | — |
+
+**Тип результата LMX:** `@struct_evhttp_connection`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_request_get_connection ( struct evhttp_request * req )
@@ -10148,9 +10636,9 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_request_get_connection ( 
 
 Пользователю необходимо либо явно освободить запрос, либо вызвать evhttp_send_reply_end().
 
-**Native result:** `struct evhttp_connection *`.
+**Нативный результат:** `struct evhttp_connection *`.
 
-**Форма вызова [`evhttp_request_get_connection`](../net.lm2#L9052):**
+**Форма вызова [`evhttp_request_get_connection`](../net.lm2#L16450):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_connection(input_req)
@@ -10168,7 +10656,9 @@ net\event\libevent\evhttp_request_get_connection(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_request_d388a40470` | — |
+| `req` | `@const_struct_evhttp_request` | — |
+
+**Тип результата LMX:** `@const_struct_evhttp_uri`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const struct evhttp_uri * evhttp_request_get_evhttp_uri ( const struct evhttp_request * req )
@@ -10176,9 +10666,9 @@ EVENT2_EXPORT_SYMBOL const struct evhttp_uri * evhttp_request_get_evhttp_uri ( c
 
 Возвращает запрос URI (проанализированный)
 
-**Native result:** `const struct evhttp_uri *`.
+**Нативный результат:** `const struct evhttp_uri *`.
 
-**Форма вызова [`evhttp_request_get_evhttp_uri`](../net.lm2#L8149):**
+**Форма вызова [`evhttp_request_get_evhttp_uri`](../net.lm2#L15546):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_evhttp_uri(input_req)
@@ -10196,7 +10686,9 @@ net\event\libevent\evhttp_request_get_evhttp_uri(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
+| `req` | `@struct_evhttp_request` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_host ( struct evhttp_request * req )
@@ -10204,9 +10696,9 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_host ( struct evhttp_reques
 
 Возвращает хост, связанный с запросом. Если клиент отправляет абсолютный URI, предпочтительна часть хоста. В противном случае во входных заголовках выполняется поиск заголовка Host:. NULL возвращается, если не указан абсолютный заголовок URI или Host:.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_request_get_host`](../net.lm2#L9026):**
+**Форма вызова [`evhttp_request_get_host`](../net.lm2#L16414):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_host(input_req)
@@ -10224,7 +10716,9 @@ net\event\libevent\evhttp_request_get_host(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
+| `req` | `@struct_evhttp_request` | — |
+
+**Тип результата LMX:** `@struct_evbuffer`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_input_buffer ( struct evhttp_request * req )
@@ -10232,9 +10726,9 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_input_buffer ( struct 
 
 Возвращает input buffer
 
-**Native result:** `struct evbuffer *`.
+**Нативный результат:** `struct evbuffer *`.
 
-**Форма вызова [`evhttp_request_get_input_buffer`](../net.lm2#L9036):**
+**Форма вызова [`evhttp_request_get_input_buffer`](../net.lm2#L16434):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_input_buffer(input_req)
@@ -10252,7 +10746,9 @@ net\event\libevent\evhttp_request_get_input_buffer(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
+| `req` | `@struct_evhttp_request` | — |
+
+**Тип результата LMX:** `@struct_evkeyvalq`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_input_headers ( struct evhttp_request * req )
@@ -10260,9 +10756,9 @@ EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_input_headers ( struc
 
 Возвращает входные заголовки
 
-**Native result:** `struct evkeyvalq *`.
+**Нативный результат:** `struct evkeyvalq *`.
 
-**Форма вызова [`evhttp_request_get_input_headers`](../net.lm2#L9062):**
+**Форма вызова [`evhttp_request_get_input_headers`](../net.lm2#L16460):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_input_headers(input_req)
@@ -10280,7 +10776,9 @@ net\event\libevent\evhttp_request_get_input_headers(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
+| `req` | `@struct_evhttp_request` | — |
+
+**Тип результата LMX:** `@struct_evbuffer`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_output_buffer ( struct evhttp_request * req )
@@ -10288,9 +10786,9 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_output_buffer ( struct
 
 Возвращает output buffer
 
-**Native result:** `struct evbuffer *`.
+**Нативный результат:** `struct evbuffer *`.
 
-**Форма вызова [`evhttp_request_get_output_buffer`](../net.lm2#L9042):**
+**Форма вызова [`evhttp_request_get_output_buffer`](../net.lm2#L16440):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_output_buffer(input_req)
@@ -10308,7 +10806,9 @@ net\event\libevent\evhttp_request_get_output_buffer(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
+| `req` | `@struct_evhttp_request` | — |
+
+**Тип результата LMX:** `@struct_evkeyvalq`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_output_headers ( struct evhttp_request * req )
@@ -10316,9 +10816,9 @@ EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_output_headers ( stru
 
 Возвращает выходные заголовки
 
-**Native result:** `struct evkeyvalq *`.
+**Нативный результат:** `struct evkeyvalq *`.
 
-**Форма вызова [`evhttp_request_get_output_headers`](../net.lm2#L9068):**
+**Форма вызова [`evhttp_request_get_output_headers`](../net.lm2#L16466):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_output_headers(input_req)
@@ -10336,15 +10836,17 @@ net\event\libevent\evhttp_request_get_output_headers(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_request_d388a40470` | — |
+| `req` | `@const_struct_evhttp_request` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_request_get_response_code ( const struct evhttp_request * req )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_request_get_response_code`](../net.lm2#L8158):**
+**Форма вызова [`evhttp_request_get_response_code`](../net.lm2#L15536):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_response_code(input_req)
@@ -10364,15 +10866,17 @@ net\event\libevent\evhttp_request_get_response_code(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_request_d388a40470` | — |
+| `req` | `@const_struct_evhttp_request` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_response_code_line ( const struct evhttp_request * req )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_request_get_response_code_line`](../net.lm2#L8133):**
+**Форма вызова [`evhttp_request_get_response_code_line`](../net.lm2#L15511):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_response_code_line(input_req)
@@ -10392,7 +10896,9 @@ net\event\libevent\evhttp_request_get_response_code_line(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_request_d388a40470` | — |
+| `req` | `@const_struct_evhttp_request` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_uri ( const struct evhttp_request * req )
@@ -10402,9 +10908,9 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_uri ( const struct evhttp_r
 
 Позволяет проверить запрос URI
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_request_get_uri`](../net.lm2#L8139):**
+**Форма вызова [`evhttp_request_get_uri`](../net.lm2#L15517):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_uri(input_req)
@@ -10422,7 +10928,9 @@ net\event\libevent\evhttp_request_get_uri(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
+| `req` | `@struct_evhttp_request` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_request_is_owned ( struct evhttp_request * req )
@@ -10430,9 +10938,9 @@ EVENT2_EXPORT_SYMBOL int evhttp_request_is_owned ( struct evhttp_request * req )
 
 Возвращает 1, если запрос принадлежит пользователю.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_request_is_owned`](../net.lm2#L9078):**
+**Форма вызова [`evhttp_request_is_owned`](../net.lm2#L16424):**
 
 ```lm2
 net\event\libevent\evhttp_request_is_owned(input_req)
@@ -10450,8 +10958,10 @@ net\event\libevent\evhttp_request_is_owned(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.lmx_network_extra_libevent_void_struct_evhttp_request_void_21638bab56` | — |
+| `cb` | `evhttp_request_new_cb_callback` | — |
 | `arg` | `@` | — |
+
+**Тип результата LMX:** `@struct_evhttp_request`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_request * evhttp_request_new ( void ( * cb ) ( struct evhttp_request * , void * ) , void * arg )
@@ -10461,9 +10971,9 @@ EVENT2_EXPORT_SYMBOL struct evhttp_request * evhttp_request_new ( void ( * cb ) 
 
 Запросить связанные function
 
-**Native result:** `struct evhttp_request *`.
+**Нативный результат:** `struct evhttp_request *`.
 
-**Форма вызова [`evhttp_request_new`](../net.lm2#L12974):**
+**Форма вызова [`evhttp_request_new`](../net.lm2#L11403):**
 
 ```lm2
 net\event\libevent\evhttp_request_new(input_cb input_arg)
@@ -10481,7 +10991,7 @@ net\event\libevent\evhttp_request_new(input_cb input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
+| `req` | `@struct_evhttp_request` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_own ( struct evhttp_request * req )
@@ -10491,9 +11001,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_own ( struct evhttp_request * req )
 
 Может использоваться в callback запроса, чтобы сохранять запрос до тех пор, пока evhttp_request_free() не будет явно вызван пользователем.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_request_own`](../net.lm2#L9099):**
+**Форма вызова [`evhttp_request_own`](../net.lm2#L16487):**
 
 ```lm2
 net\event\libevent\evhttp_request_own(input_req)
@@ -10511,8 +11021,8 @@ net\event\libevent\evhttp_request_own(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
-| `cb` | `c.lmx_network_extra_libevent_void_struct_evhttp_request_void_21638bab56` | будет вызываться после каждого чтения данных с тем же argument, что и callback завершения. Никогда не будет вызван по пустому ответу. Может истощить input buffer; при возвращении он будет слит автоматически. |
+| `arg1` | `@struct_evhttp_request` | — |
+| `cb` | `evhttp_request_set_chunked_cb_cb_callback` | будет вызываться после каждого чтения данных с тем же argument, что и callback завершения. Никогда не будет вызван по пустому ответу. Может истощить input buffer; при возвращении он будет слит автоматически. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_set_chunked_cb ( struct evhttp_request * , void ( * cb ) ( struct evhttp_request * , void * ) )
@@ -10520,9 +11030,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_chunked_cb ( struct evhttp_request 
 
 Включить доставку фрагментов запрашивающей стороне.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_request_set_chunked_cb`](../net.lm2#L12563):**
+**Форма вызова [`evhttp_request_set_chunked_cb`](../net.lm2#L14578):**
 
 ```lm2
 net\event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
@@ -10540,8 +11050,8 @@ net\event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
-| `arg2` | `c.lmx_network_extra_libevent_void_enum_evhttp_request_error_void_908eb5cc92` | — |
+| `arg1` | `@struct_evhttp_request` | — |
+| `arg2` | `evhttp_request_set_error_cb_arg2_callback` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_set_error_cb ( struct evhttp_request * , void ( * ) ( enum evhttp_request_error , void * ) )
@@ -10549,13 +11059,13 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_error_cb ( struct evhttp_request * 
 
 Установите callback для ошибок
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 type ошибок см. в evhttp_request_error.
 
 В случае ошибки будут вызваны как callback при ошибке, так и обычный callback, callback при ошибке вызывается перед обычным callback.
 
-**Форма вызова [`evhttp_request_set_error_cb`](../net.lm2#L12490):**
+**Форма вызова [`evhttp_request_set_error_cb`](../net.lm2#L14590):**
 
 ```lm2
 net\event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
@@ -10573,8 +11083,8 @@ net\event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
-| `cb` | `c.lmx_network_extra_libevent_int_struct_evhttp_request_void_4633ad2404` | будет вызван после получения и анализа полного заголовка. Он позволяет проанализировать заголовок и, возможно, закрыть соединение, вернув значение < 0. |
+| `arg1` | `@struct_evhttp_request` | — |
+| `cb` | `evhttp_request_set_header_cb_cb_callback` | будет вызван после получения и анализа полного заголовка. Он позволяет проанализировать заголовок и, возможно, закрыть соединение, вернув значение < 0. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_set_header_cb ( struct evhttp_request * , int ( * cb ) ( struct evhttp_request * , void * ) )
@@ -10582,9 +11092,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_header_cb ( struct evhttp_request *
 
 Зарегистрируйте callback для дополнительного анализа заголовков запросов.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_request_set_header_cb`](../net.lm2#L12576):**
+**Форма вызова [`evhttp_request_set_header_cb`](../net.lm2#L14603):**
 
 ```lm2
 net\event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
@@ -10602,8 +11112,8 @@ net\event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | object запроса |
-| `cb` | `c.lmx_network_extra_libevent_void_struct_evhttp_request_void_21638bab56` | callback, которая будет вызываться после завершения запроса |
+| `req` | `@struct_evhttp_request` | object запроса |
+| `cb` | `evhttp_request_set_on_complete_cb_cb_callback` | callback, которая будет вызываться после завершения запроса |
 | `cb_arg` | `@` | дополнительный argument context для callback |
 
 ```c
@@ -10614,9 +11124,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_on_complete_cb ( struct evhttp_requ
 
 callback будет вызвана по завершении запроса после записи выходных данных и до уничтожения object evhttp_request. Это может быть полезно для отслеживания ресурсов, связанных с запросом (например, показателей времени).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_request_set_on_complete_cb`](../net.lm2#L12521):**
+**Форма вызова [`evhttp_request_set_on_complete_cb`](../net.lm2#L14618):**
 
 ```lm2
 net\event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
@@ -10634,9 +11144,9 @@ net\event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | object запроса |
+| `req` | `@struct_evhttp_request` | object запроса |
 | `error` | `int` | error code HTTP |
-| `reason` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | краткое объяснение ошибки.  Если это NULL, мы просто будем использовать стандартное значение error code. |
+| `reason` | `const_char_ptr` | краткое объяснение ошибки.  Если это NULL, мы просто будем использовать стандартное значение error code. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_error ( struct evhttp_request * req , int error , const char * reason )
@@ -10646,9 +11156,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_error ( struct evhttp_request * req , int 
 
 Возвращает страницу с ошибкой.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_send_error`](../net.lm2#L12478):**
+**Форма вызова [`evhttp_send_error`](../net.lm2#L14646):**
 
 ```lm2
 net\event\libevent\evhttp_send_error(input_req input_error input_reason)
@@ -10666,10 +11176,10 @@ net\event\libevent\evhttp_send_error(input_req input_error input_reason)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | object запроса |
+| `req` | `@struct_evhttp_request` | object запроса |
 | `code` | `int` | код ответа HTTP для отправки |
-| `reason` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | короткое сообщение для отправки с кодом ответа |
-| `databuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | тело ответа |
+| `reason` | `const_char_ptr` | короткое сообщение для отправки с кодом ответа |
+| `databuf` | `@struct_evbuffer` | тело ответа |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply ( struct evhttp_request * req , int code , const char * reason , struct evbuffer * databuf )
@@ -10679,9 +11189,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply ( struct evhttp_request * req , int 
 
 Тело ответа состоит из данных в databuf.  После вызова evhttp_send_reply() databuf будет пустым, но buffer по-прежнему принадлежит вызывающей стороне и при необходимости должен быть освобожден вызывающей стороной.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_send_reply`](../net.lm2#L12537):**
+**Форма вызова [`evhttp_send_reply`](../net.lm2#L14662):**
 
 ```lm2
 net\event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
@@ -10699,8 +11209,8 @@ net\event\libevent\evhttp_send_reply(input_req input_code input_reason input_dat
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | object запроса |
-| `databuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | фрагмент данных для отправки как часть ответа. |
+| `req` | `@struct_evhttp_request` | object запроса |
+| `databuf` | `@struct_evbuffer` | фрагмент данных для отправки как часть ответа. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk ( struct evhttp_request * req , struct evbuffer * databuf )
@@ -10710,9 +11220,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk ( struct evhttp_request * req 
 
 Часть ответа состоит из данных в databuf.  После вызова evhttp_send_reply_chunk() databuf будет пустым, но buffer по-прежнему принадлежит вызывающей стороне и при необходимости должен быть освобожден вызывающей стороной.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_send_reply_chunk`](../net.lm2#L12549):**
+**Форма вызова [`evhttp_send_reply_chunk`](../net.lm2#L14674):**
 
 ```lm2
 net\event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
@@ -10730,9 +11240,9 @@ net\event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | — |
-| `arg2` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `cb` | `c.lmx_network_extra_libevent_void_struct_evhttp_connection_void_3d77e2dfa5` | callback |
+| `arg1` | `@struct_evhttp_request` | — |
+| `arg2` | `@struct_evbuffer` | — |
+| `cb` | `evhttp_send_reply_chunk_with_cb_cb_callback` | callback |
 | `arg` | `@` | — |
 
 ```c
@@ -10743,9 +11253,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk_with_cb ( struct evhttp_reques
 
 Часть ответа состоит из данных в databuf.  После вызова evhttp_send_reply_chunk() databuf будет пустым, но buffer по-прежнему принадлежит вызывающей стороне и при необходимости должен быть освобожден вызывающей стороной.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_send_reply_chunk_with_cb`](../net.lm2#L12506):**
+**Форма вызова [`evhttp_send_reply_chunk_with_cb`](../net.lm2#L14690):**
 
 ```lm2
 net\event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
@@ -10763,7 +11273,7 @@ net\event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | object запроса |
+| `req` | `@struct_evhttp_request` | object запроса |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply_end ( struct evhttp_request * req )
@@ -10771,9 +11281,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_end ( struct evhttp_request * req )
 
 Завершите фрагментированный ответ, освободив запрос при необходимости.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_send_reply_end`](../net.lm2#L9105):**
+**Форма вызова [`evhttp_send_reply_end`](../net.lm2#L16493):**
 
 ```lm2
 net\event\libevent\evhttp_send_reply_end(input_req)
@@ -10791,9 +11301,9 @@ net\event\libevent\evhttp_send_reply_end(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evhttp_request_8d827371fe` | object запроса |
+| `req` | `@struct_evhttp_request` | object запроса |
 | `code` | `int` | код ответа HTTP для отправки |
-| `reason` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | короткое сообщение для отправки с кодом ответа |
+| `reason` | `const_char_ptr` | короткое сообщение для отправки с кодом ответа |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply_start ( struct evhttp_request * req , int code , const char * reason )
@@ -10805,9 +11315,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_start ( struct evhttp_request * req 
 
 Вызывающему необходимо передать фрагменты данных с помощью evhttp_send_reply_chunk() и завершить ответ, вызвав evhttp_send_reply_end().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_send_reply_start`](../net.lm2#L12464):**
+**Форма вызова [`evhttp_send_reply_start`](../net.lm2#L14632):**
 
 ```lm2
 net\event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
@@ -10825,8 +11335,8 @@ net\event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | http-сервер, на котором можно установить method |
-| `methods` | `c.ev_uint16_t` | bitmask, построенная из значений evhttp_cmd_type |
+| `http` | `@struct_evhttp` | http-сервер, на котором можно установить method |
+| `methods` | `ev_uint16_t` | bitmask, построенная из значений evhttp_cmd_type |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_allowed_methods ( struct evhttp * http , ev_uint16_t methods )
@@ -10838,9 +11348,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_allowed_methods ( struct evhttp * http , ev
 
 По умолчанию сюда входят следующие method: GET, POST, HEAD, PUT, DELETE.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_allowed_methods`](../net.lm2#L12033):**
+**Форма вызова [`evhttp_set_allowed_methods`](../net.lm2#L14430):**
 
 ```lm2
 net\event\libevent\evhttp_set_allowed_methods(input_http input_methods)
@@ -10858,8 +11368,8 @@ net\event\libevent\evhttp_set_allowed_methods(input_http input_methods)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object сервера evhttp, для которого нужно установить callback |
-| `cb` | `c.lmx_network_extra_libevent_struct_bufferevent_struct_event_base_void_d66aabff3b` | callback для вызова входящих соединений |
+| `http` | `@struct_evhttp` | object сервера evhttp, для которого нужно установить callback |
+| `cb` | `evhttp_set_bevcb_cb_callback` | callback для вызова входящих соединений |
 | `arg` | `@` | argument context для callback |
 
 ```c
@@ -10872,9 +11382,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_bevcb ( struct evhttp * http , struct buffe
 
 Новые буферные события должны быть выделены без установленного для них fd.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_bevcb`](../net.lm2#L12207):**
+**Форма вызова [`evhttp_set_bevcb`](../net.lm2#L14445):**
 
 ```lm2
 net\event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
@@ -10892,10 +11402,12 @@ net\event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | HTTP-сервер, на котором можно установить callback |
-| `path` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | путь для вызова callback |
-| `cb` | `c.lmx_network_extra_libevent_void_struct_evhttp_request_void_21638bab56` | callback, которая вызывается при запросе пути |
+| `http` | `@struct_evhttp` | HTTP-сервер, на котором можно установить callback |
+| `path` | `const_char_ptr` | путь для вызова callback |
+| `cb` | `evhttp_set_cb_cb_callback` | callback, которая вызывается при запросе пути |
 | `cb_arg` | `@` | дополнительный argument context для callback |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_set_cb ( struct evhttp * http , const char * path , void ( * cb ) ( struct evhttp_request * , void * ) , void * cb_arg )
@@ -10905,7 +11417,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_set_cb ( struct evhttp * http , const char * pat
 
 **Результат:** 0 в случае успеха, -1, если callback уже существовал, -2 в случае сбоя.
 
-**Форма вызова [`evhttp_set_cb`](../net.lm2#L12148):**
+**Форма вызова [`evhttp_set_cb`](../net.lm2#L14378):**
 
 ```lm2
 net\event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
@@ -10923,8 +11435,8 @@ net\event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | http-сервер, на котором можно установить type контента по умолчанию |
-| `content_type` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | значение заголовка Content-Type |
+| `http` | `@struct_evhttp` | http-сервер, на котором можно установить type контента по умолчанию |
+| `content_type` | `const_char_ptr` | значение заголовка Content-Type |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_default_content_type ( struct evhttp * http , const char * content_type )
@@ -10932,9 +11444,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_default_content_type ( struct evhttp * http
 
 Установите значение, которое будет использоваться для заголовка Content-Type, если он не указан. Если string type контента — NULL, заголовок Content-Type не будет добавлен автоматически.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_default_content_type`](../net.lm2#L12192):**
+**Форма вызова [`evhttp_set_default_content_type`](../net.lm2#L14328):**
 
 ```lm2
 net\event\libevent\evhttp_set_default_content_type(input_http input_content_type)
@@ -10952,8 +11464,10 @@ net\event\libevent\evhttp_set_default_content_type(input_http input_content_type
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | — |
+| `http` | `@struct_evhttp` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_set_flags ( struct evhttp * http , int flags )
@@ -10965,7 +11479,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_set_flags ( struct evhttp * http , int flags )
 
 см.: EVHTTP_SERVER_*
 
-**Форма вызова [`evhttp_set_flags`](../net.lm2#L12252):**
+**Форма вызова [`evhttp_set_flags`](../net.lm2#L14500):**
 
 ```lm2
 net\event\libevent\evhttp_set_flags(input_http input_flags)
@@ -10983,8 +11497,8 @@ net\event\libevent\evhttp_set_flags(input_http input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object сервера evhttp, для которого нужно установить callback |
-| `cb` | `c.lmx_network_extra_libevent_void_struct_evhttp_request_void_21638bab56` | callback для вызова любых несовпадающих запросов |
+| `http` | `@struct_evhttp` | object сервера evhttp, для которого нужно установить callback |
+| `cb` | `evhttp_set_gencb_cb_callback` | callback для вызова любых несовпадающих запросов |
 | `arg` | `@` | argument context для callback |
 
 ```c
@@ -10995,9 +11509,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_gencb ( struct evhttp * http , void ( * cb 
 
 Вызывает указанный callback для всех запросов, которые не соответствуют ни одному из ранее указанных путей запроса.  Это обобщение для запросов, специально не настроенных с помощью evhttp_set_cb().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_gencb`](../net.lm2#L12115):**
+**Форма вызова [`evhttp_set_gencb`](../net.lm2#L14459):**
 
 ```lm2
 net\event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
@@ -11015,8 +11529,8 @@ net\event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | — |
-| `max_body_size` | `c.ev_ssize_t` | — |
+| `http` | `@struct_evhttp` | — |
+| `max_body_size` | `ev_ssize_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_max_body_size ( struct evhttp * http , ev_ssize_t max_body_size )
@@ -11024,9 +11538,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_max_body_size ( struct evhttp * http , ev_s
 
 Документ XXX.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_max_body_size`](../net.lm2#L12010):**
+**Форма вызова [`evhttp_set_max_body_size`](../net.lm2#L14407):**
 
 ```lm2
 net\event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
@@ -11044,8 +11558,8 @@ net\event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | — |
-| `max_headers_size` | `c.ev_ssize_t` | — |
+| `http` | `@struct_evhttp` | — |
+| `max_headers_size` | `ev_ssize_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_max_headers_size ( struct evhttp * http , ev_ssize_t max_headers_size )
@@ -11053,9 +11567,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_max_headers_size ( struct evhttp * http , e
 
 Документ XXX.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_max_headers_size`](../net.lm2#L12021):**
+**Форма вызова [`evhttp_set_max_headers_size`](../net.lm2#L14418):**
 
 ```lm2
 net\event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size)
@@ -11073,7 +11587,7 @@ net\event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object evhttp |
+| `http` | `@struct_evhttp` | object evhttp |
 | `timeout_in_secs` | `int` | timeout в секундах |
 
 ```c
@@ -11082,9 +11596,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_timeout ( struct evhttp * http , int timeou
 
 Установите timeout для запроса HTTP.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_timeout`](../net.lm2#L12263):**
+**Форма вызова [`evhttp_set_timeout`](../net.lm2#L14511):**
 
 ```lm2
 net\event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
@@ -11102,8 +11616,8 @@ net\event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `http` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | object evhttp |
-| `tv` | `c.lmx_network_extra_libevent_readonly_struct_timeval_453beb0296` | timeout или NULL |
+| `http` | `@struct_evhttp` | object evhttp |
+| `tv` | `@const_struct_timeval` | timeout или NULL |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_timeout_tv ( struct evhttp * http , const struct timeval * tv )
@@ -11111,9 +11625,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_timeout_tv ( struct evhttp * http , const s
 
 Установите timeout для запроса HTTP.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_timeout_tv`](../net.lm2#L12084):**
+**Форма вызова [`evhttp_set_timeout_tv`](../net.lm2#L14523):**
 
 ```lm2
 net\event\libevent\evhttp_set_timeout_tv(input_http input_tv)
@@ -11131,8 +11645,10 @@ net\event\libevent\evhttp_set_timeout_tv(input_http input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `address` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | адрес, к которому должен быть привязан сервер HTTP |
-| `port` | `c.ev_uint16_t` | номер порта, который должен прослушивать сервер HTTP |
+| `address` | `const_char_ptr` | адрес, к которому должен быть привязан сервер HTTP |
+| `port` | `ev_uint16_t` | номер порта, который должен прослушивать сервер HTTP |
+
+**Тип результата LMX:** `@struct_evhttp`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_start ( const char * address , ev_uint16_t port )
@@ -11146,7 +11662,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_start ( const char * address , ev_ui
 
 устарело: невозможно указать базу событий.
 
-**Форма вызова [`evhttp_start`](../net.lm2#L9402):**
+**Форма вызова [`evhttp_start`](../net.lm2#L11236):**
 
 ```lm2
 net\event\libevent\evhttp_start(input_address input_port)
@@ -11164,7 +11680,7 @@ net\event\libevent\evhttp_start(input_address input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | контейнер с проанализированными данными |
+| `uri` | `@struct_evhttp_uri` | контейнер с проанализированными данными |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_uri_free ( struct evhttp_uri * uri )
@@ -11172,11 +11688,11 @@ EVENT2_EXPORT_SYMBOL void evhttp_uri_free ( struct evhttp_uri * uri )
 
 Освободить всю memory, выделенную для анализируемого URI. Используйте это только для URI, сгенерированных evhttp_uri_parse.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: evhttp_uri_parse()
 
-**Форма вызова [`evhttp_uri_free`](../net.lm2#L9115):**
+**Форма вызова [`evhttp_uri_free`](../net.lm2#L16503):**
 
 ```lm2
 net\event\libevent\evhttp_uri_free(input_uri)
@@ -11194,7 +11710,9 @@ net\event\libevent\evhttp_uri_free(input_uri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_uri_83b7523c19` | — |
+| `uri` | `@const_struct_evhttp_uri` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_fragment ( const struct evhttp_uri * uri )
@@ -11202,9 +11720,9 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_fragment ( const struct evhttp_
 
 Возвращает часть фрагмента evhttp_uri (исключая начальный "#") или NULL, если для него не установлен фрагмент.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_uri_get_fragment`](../net.lm2#L8169):**
+**Форма вызова [`evhttp_uri_get_fragment`](../net.lm2#L15557):**
 
 ```lm2
 net\event\libevent\evhttp_uri_get_fragment(input_uri)
@@ -11222,7 +11740,9 @@ net\event\libevent\evhttp_uri_get_fragment(input_uri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_uri_83b7523c19` | — |
+| `uri` | `@const_struct_evhttp_uri` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_host ( const struct evhttp_uri * uri )
@@ -11232,9 +11752,9 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_host ( const struct evhttp_uri 
 
 Обратите внимание: наличие хоста NULL означает, что у URI нет раздела полномочий, но наличие хоста с пустой string означает, что у URI есть раздел полномочий без части хоста.  Например, "mailto:user@example.com" имеет хост NULL, а "file:///etc/motd" имеет хост "".
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_uri_get_host`](../net.lm2#L8177):**
+**Форма вызова [`evhttp_uri_get_host`](../net.lm2#L15565):**
 
 ```lm2
 net\event\libevent\evhttp_uri_get_host(input_uri)
@@ -11252,7 +11772,9 @@ net\event\libevent\evhttp_uri_get_host(input_uri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_uri_83b7523c19` | — |
+| `uri` | `@const_struct_evhttp_uri` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_path ( const struct evhttp_uri * uri )
@@ -11260,9 +11782,9 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_path ( const struct evhttp_uri 
 
 Возвращает часть пути evhttp_uri или NULL, если для него не установлен путь.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_uri_get_path`](../net.lm2#L8183):**
+**Форма вызова [`evhttp_uri_get_path`](../net.lm2#L15571):**
 
 ```lm2
 net\event\libevent\evhttp_uri_get_path(input_uri)
@@ -11280,7 +11802,9 @@ net\event\libevent\evhttp_uri_get_path(input_uri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_uri_83b7523c19` | — |
+| `uri` | `@const_struct_evhttp_uri` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_get_port ( const struct evhttp_uri * uri )
@@ -11288,9 +11812,9 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_get_port ( const struct evhttp_uri * uri )
 
 Верните часть порта evhttp_uri или -1, если порт не установлен.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_get_port`](../net.lm2#L8212):**
+**Форма вызова [`evhttp_uri_get_port`](../net.lm2#L15600):**
 
 ```lm2
 net\event\libevent\evhttp_uri_get_port(input_uri)
@@ -11308,7 +11832,9 @@ net\event\libevent\evhttp_uri_get_port(input_uri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_uri_83b7523c19` | — |
+| `uri` | `@const_struct_evhttp_uri` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_query ( const struct evhttp_uri * uri )
@@ -11316,9 +11842,9 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_query ( const struct evhttp_uri
 
 Вернуть часть запроса evhttp_uri (исключая ведущий "?") или NULL, если у него нет набора запросов.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_uri_get_query`](../net.lm2#L8189):**
+**Форма вызова [`evhttp_uri_get_query`](../net.lm2#L15577):**
 
 ```lm2
 net\event\libevent\evhttp_uri_get_query(input_uri)
@@ -11336,7 +11862,9 @@ net\event\libevent\evhttp_uri_get_query(input_uri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_uri_83b7523c19` | — |
+| `uri` | `@const_struct_evhttp_uri` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_scheme ( const struct evhttp_uri * uri )
@@ -11344,9 +11872,9 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_scheme ( const struct evhttp_ur
 
 Верните схему evhttp_uri или NULL, если схема не установлена и evhttp_uri содержит Relative-Ref.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_uri_get_scheme`](../net.lm2#L8196):**
+**Форма вызова [`evhttp_uri_get_scheme`](../net.lm2#L15584):**
 
 ```lm2
 net\event\libevent\evhttp_uri_get_scheme(input_uri)
@@ -11364,7 +11892,9 @@ net\event\libevent\evhttp_uri_get_scheme(input_uri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_readonly_struct_evhttp_uri_83b7523c19` | — |
+| `uri` | `@const_struct_evhttp_uri` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_userinfo ( const struct evhttp_uri * uri )
@@ -11372,9 +11902,9 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_userinfo ( const struct evhttp_
 
 Верните часть информации о пользователе из evhttp_uri или NULL, если для него не установлена информация о пользователе.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_uri_get_userinfo`](../net.lm2#L8202):**
+**Форма вызова [`evhttp_uri_get_userinfo`](../net.lm2#L15590):**
 
 ```lm2
 net\event\libevent\evhttp_uri_get_userinfo(input_uri)
@@ -11392,9 +11922,11 @@ net\event\libevent\evhttp_uri_get_userinfo(input_uri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | контейнер с проанализированными данными |
+| `uri` | `@struct_evhttp_uri` | контейнер с проанализированными данными |
 | `buf` | `@char` | buffer назначения |
 | `limit` | `size_t` | размер buffer назначения |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL char * evhttp_uri_join ( struct evhttp_uri * uri , char * buf , size_t limit )
@@ -11408,7 +11940,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uri_join ( struct evhttp_uri * uri , char * b
 
 см.: evhttp_uri_parse()
 
-**Форма вызова [`evhttp_uri_join`](../net.lm2#L12685):**
+**Форма вызова [`evhttp_uri_join`](../net.lm2#L14799):**
 
 ```lm2
 net\event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
@@ -11426,15 +11958,17 @@ net\event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
 
 Без аргументов.
 
+**Тип результата LMX:** `@struct_evhttp_uri`.
+
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_new ( void )
 ```
 
 Верните новый пустой evhttp_uri без заданных field.
 
-**Native result:** `struct evhttp_uri *`.
+**Нативный результат:** `struct evhttp_uri *`.
 
-**Форма вызова [`evhttp_uri_new`](../net.lm2#L13337):**
+**Форма вызова [`evhttp_uri_new`](../net.lm2#L15273):**
 
 ```lm2
 net\event\libevent\evhttp_uri_new()
@@ -11452,7 +11986,9 @@ net\event\libevent\evhttp_uri_new()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source_uri` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `source_uri` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@struct_evhttp_uri`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_parse ( const char * source_uri )
@@ -11460,9 +11996,9 @@ EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_parse ( const char * source_
 
 Псевдоним для evhttp_uri_parse_with_flags(source_uri, 0)
 
-**Native result:** `struct evhttp_uri *`.
+**Нативный результат:** `struct evhttp_uri *`.
 
-**Форма вызова [`evhttp_uri_parse`](../net.lm2#L7921):**
+**Форма вызова [`evhttp_uri_parse`](../net.lm2#L10022):**
 
 ```lm2
 net\event\libevent\evhttp_uri_parse(input_source_uri)
@@ -11480,8 +12016,10 @@ net\event\libevent\evhttp_uri_parse(input_source_uri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source_uri` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | запрос URI |
-| `flags` | `unsigned` | Ноль или более flag EVHTTP_URI_*, влияющих на поведение анализатора. |
+| `source_uri` | `const_char_ptr` | запрос URI |
+| `flags` | `uint` | Ноль или более flag EVHTTP_URI_*, влияющих на поведение анализатора. |
+
+**Тип результата LMX:** `@struct_evhttp_uri`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_parse_with_flags ( const char * source_uri , unsigned flags )
@@ -11510,7 +12048,7 @@ URL,  и ftp:username@example.com не является приемлемым FTP
 
 см.: evhttp_uri_free()
 
-**Форма вызова [`evhttp_uri_parse_with_flags`](../net.lm2#L9577):**
+**Форма вызова [`evhttp_uri_parse_with_flags`](../net.lm2#L11375):**
 
 ```lm2
 net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
@@ -11528,8 +12066,8 @@ net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
-| `flags` | `unsigned` | — |
+| `uri` | `@struct_evhttp_uri` | — |
+| `flags` | `uint` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_uri_set_flags ( struct evhttp_uri * uri , unsigned flags )
@@ -11537,9 +12075,9 @@ EVENT2_EXPORT_SYMBOL void evhttp_uri_set_flags ( struct evhttp_uri * uri , unsig
 
 Изменяет flag, установленные для данного URI. Список flag см. в EVHTTP_URI_*.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_uri_set_flags`](../net.lm2#L12697):**
+**Форма вызова [`evhttp_uri_set_flags`](../net.lm2#L14811):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_flags(input_uri input_flags)
@@ -11557,8 +12095,10 @@ net\event\libevent\evhttp_uri_set_flags(input_uri input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
-| `fragment` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `uri` | `@struct_evhttp_uri` | — |
+| `fragment` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_fragment ( struct evhttp_uri * uri , const char * fragment )
@@ -11566,9 +12106,9 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_fragment ( struct evhttp_uri * uri , con
 
 Установите фрагмент evhttp_uri или очистите фрагмент, если фрагмент == NULL. Фрагмент не должен содержать начальный "#". Возвращает 0 в случае успеха, -1, если фрагмент имеет неправильный формат.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_set_fragment`](../net.lm2#L12590):**
+**Форма вызова [`evhttp_uri_set_fragment`](../net.lm2#L14704):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
@@ -11586,8 +12126,10 @@ net\event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
-| `host` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `uri` | `@struct_evhttp_uri` | — |
+| `host` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_host ( struct evhttp_uri * uri , const char * host )
@@ -11595,9 +12137,9 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_host ( struct evhttp_uri * uri , const c
 
 Установите хост evhttp_uri или очистите хост, если хост == NULL. Возвращает 0 в случае успеха, -1, если хост сформирован неправильно.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_set_host`](../net.lm2#L12603):**
+**Форма вызова [`evhttp_uri_set_host`](../net.lm2#L14717):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_host(input_uri input_host)
@@ -11615,8 +12157,10 @@ net\event\libevent\evhttp_uri_set_host(input_uri input_host)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
-| `path` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `uri` | `@struct_evhttp_uri` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_path ( struct evhttp_uri * uri , const char * path )
@@ -11624,9 +12168,9 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_path ( struct evhttp_uri * uri , const c
 
 Задайте путь к evhttp_uri или очистите путь, если путь == NULL. Возвращает 0 в случае успеха, -1, если путь сформирован неправильно.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_set_path`](../net.lm2#L12616):**
+**Форма вызова [`evhttp_uri_set_path`](../net.lm2#L14730):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_path(input_uri input_path)
@@ -11644,8 +12188,10 @@ net\event\libevent\evhttp_uri_set_path(input_uri input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
+| `uri` | `@struct_evhttp_uri` | — |
 | `port` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_port ( struct evhttp_uri * uri , int port )
@@ -11653,9 +12199,9 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_port ( struct evhttp_uri * uri , int por
 
 Установите порт evhttp_uri или очистите порт, если порт == -1. Возвращает 0 в случае успеха, -1, если порт сформирован неправильно.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_set_port`](../net.lm2#L12669):**
+**Форма вызова [`evhttp_uri_set_port`](../net.lm2#L14783):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_port(input_uri input_port)
@@ -11673,8 +12219,10 @@ net\event\libevent\evhttp_uri_set_port(input_uri input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
-| `query` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `uri` | `@struct_evhttp_uri` | — |
+| `query` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_query ( struct evhttp_uri * uri , const char * query )
@@ -11682,9 +12230,9 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_query ( struct evhttp_uri * uri , const 
 
 Установите запрос evhttp_uri или очистите запрос, если query== NULL. Запрос не должен включать начальный "?". Возвращает 0 в случае успеха и -1, если запрос сформирован неправильно.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_set_query`](../net.lm2#L12629):**
+**Форма вызова [`evhttp_uri_set_query`](../net.lm2#L14743):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_query(input_uri input_query)
@@ -11702,8 +12250,10 @@ net\event\libevent\evhttp_uri_set_query(input_uri input_query)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
-| `scheme` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `uri` | `@struct_evhttp_uri` | — |
+| `scheme` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_scheme ( struct evhttp_uri * uri , const char * scheme )
@@ -11711,9 +12261,9 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_scheme ( struct evhttp_uri * uri , const
 
 Установите схему evhttp_uri или очистите схему, если схема == NULL. Возвращает 0 в случае успеха, -1, если схема сформирована неправильно.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_set_scheme`](../net.lm2#L12642):**
+**Форма вызова [`evhttp_uri_set_scheme`](../net.lm2#L14756):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
@@ -11731,8 +12281,10 @@ net\event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_struct_evhttp_uri_b79bd51ab9` | — |
-| `userinfo` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `uri` | `@struct_evhttp_uri` | — |
+| `userinfo` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_userinfo ( struct evhttp_uri * uri , const char * userinfo )
@@ -11740,9 +12292,9 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_userinfo ( struct evhttp_uri * uri , con
 
 Установите информацию о пользователе evhttp_uri или очистите информацию о пользователе, если userinfo == NULL. Возвращает 0 в случае успеха, -1, если информация о пользователе имеет неправильный формат.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_set_userinfo`](../net.lm2#L12655):**
+**Форма вызова [`evhttp_uri_set_userinfo`](../net.lm2#L14769):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
@@ -11760,9 +12312,11 @@ net\event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | код URI, закодированный URI |
+| `uri` | `const_char_ptr` | код URI, закодированный URI |
 | `decode_plus` | `int` | определяет, конвертируем ли мы '+' в пробел. |
 | `size_out` | `@size_t` | если size_out не NULL, *size_out , устанавливается размер возвращаемой string |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL char * evhttp_uridecode ( const char * uri , int decode_plus , size_t * size_out )
@@ -11776,7 +12330,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uridecode ( const char * uri , int decode_plu
 
 **Результат:** вновь выделенный незакодированный URI или NULL в случае сбоя
 
-**Форма вызова [`evhttp_uridecode`](../net.lm2#L9536):**
+**Форма вызова [`evhttp_uridecode`](../net.lm2#L11293):**
 
 ```lm2
 net\event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
@@ -11794,9 +12348,11 @@ net\event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | незакодированная string |
-| `size` | `c.ev_ssize_t` | длина кодируемой string или -1, если string заканчивается NUL |
+| `str` | `const_char_ptr` | незакодированная string |
+| `size` | `ev_ssize_t` | длина кодируемой string или -1, если string заканчивается NUL |
 | `space_to_plus` | `int` | если true, символы пробела в 'str' кодируются как +, а не %20. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL char * evhttp_uriencode ( const char * str , ev_ssize_t size , int space_to_plus )
@@ -11811,7 +12367,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uriencode ( const char * str , ev_ssize_t siz
 
 **Результат:** вновь выделяемая string в кодировке URI или NULL в случае сбоя.
 
-**Форма вызова [`evhttp_uriencode`](../net.lm2#L9375):**
+**Форма вызова [`evhttp_uriencode`](../net.lm2#L11222):**
 
 ```lm2
 net\event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
@@ -11830,9 +12386,11 @@ net\event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `vbase` | `@` | pointer на структуру evrpc_base или структуру evrpc_pool |
-| `hook_type` | `c.lmx_network_extra_libevent_enum_EVRPC_HOOK_TYPE_d6b8fb1773` | либо INPUT, либо OUTPUT |
-| `cb` | `c.lmx_network_extra_libevent_int_void_struct_evhttp_request_struct_evbuffer_v_02fd11f036` | callback для вызова при активации перехватчика |
+| `hook_type` | `enum_EVRPC_HOOK_TYPE` | либо INPUT, либо OUTPUT |
+| `cb` | `evrpc_add_hook_cb_callback` | callback для вызова при активации перехватчика |
 | `cb_arg` | `@` | дополнительный argument для callback |
+
+**Тип результата LMX:** `@`.
 
 ```c
 EVENT2_EXPORT_SYMBOL void * evrpc_add_hook ( void * vbase , enum EVRPC_HOOK_TYPE hook_type , int ( * cb ) ( void * , struct evhttp_request * , struct evbuffer * , void * ) , void * cb_arg )
@@ -11848,7 +12406,7 @@ function добавления возвращают handle, которые мож
 
 см.: evrpc_remove_hook()
 
-**Форма вызова [`evrpc_add_hook`](../net.lm2#L13108):**
+**Форма вызова [`evrpc_add_hook`](../net.lm2#L11613):**
 
 ```lm2
 net\event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
@@ -11866,7 +12424,7 @@ net\event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evrpc_base_266bdd050f` | object evrpc_base, который нужно освободить |
+| `base` | `@struct_evrpc_base` | object evrpc_base, который нужно освободить |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_free ( struct evrpc_base * base )
@@ -11876,11 +12434,11 @@ EVENT2_EXPORT_SYMBOL void evrpc_free ( struct evrpc_base * base )
 
 На данный момент вы несете ответственность за то, чтобы никакие повторные процедуры не выполнялись.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: evrpc_init
 
-**Форма вызова [`evrpc_free`](../net.lm2#L9135):**
+**Форма вызова [`evrpc_free`](../net.lm2#L16523):**
 
 ```lm2
 net\event\libevent\evrpc_free(input_base)
@@ -11898,15 +12456,17 @@ net\event\libevent\evrpc_free(input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evrpc_req_generic_bed99eaade` | — |
+| `req` | `@struct_evrpc_req_generic` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 EVENT2_EXPORT_SYMBOL void * evrpc_get_reply ( struct evrpc_req_generic * req )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`evrpc_get_reply`](../net.lm2#L9155):**
+**Форма вызова [`evrpc_get_reply`](../net.lm2#L16543):**
 
 ```lm2
 net\event\libevent\evrpc_get_reply(input_req)
@@ -11926,7 +12486,9 @@ net\event\libevent\evrpc_get_reply(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evrpc_req_generic_bed99eaade` | — |
+| `req` | `@struct_evrpc_req_generic` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 EVENT2_EXPORT_SYMBOL void * evrpc_get_request ( struct evrpc_req_generic * req )
@@ -11934,9 +12496,9 @@ EVENT2_EXPORT_SYMBOL void * evrpc_get_request ( struct evrpc_req_generic * req )
 
 средства доступа для запроса и ответа
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`evrpc_get_request`](../net.lm2#L9161):**
+**Форма вызова [`evrpc_get_request`](../net.lm2#L16549):**
 
 ```lm2
 net\event\libevent\evrpc_get_request(input_req)
@@ -11955,8 +12517,8 @@ net\event\libevent\evrpc_get_request(input_req)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ctx` | `@` | context, предоставленный вызову ловушки |
-| `key` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | c-string, заканчивающаяся NUL |
-| `data` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | данные, которые будут связаны с ключом |
+| `key` | `const_char_ptr` | c-string, заканчивающаяся NUL |
+| `data` | `const_void_ptr` | данные, которые будут связаны с ключом |
 | `data_size` | `size_t` | размер данных |
 
 ```c
@@ -11969,9 +12531,9 @@ evrpc_hook_add_meta() позволяет перехватчикам добавл
 
 Добавляет метаданные
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_hook_add_meta`](../net.lm2#L13124):**
+**Форма вызова [`evrpc_hook_add_meta`](../net.lm2#L11576):**
 
 ```lm2
 net\event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
@@ -11990,9 +12552,11 @@ net\event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ctx` | `@` | context, предоставленный вызову ловушки |
-| `key` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | c-string, заканчивающаяся NUL |
+| `key` | `const_char_ptr` | c-string, заканчивающаяся NUL |
 | `data` | `@@` | pointer на pointer данных, который будет содержать полученные данные |
 | `data_size` | `@size_t` | pointer на размер данных |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_hook_find_meta ( void * ctx , const char * key , void * * data , size_t * data_size )
@@ -12004,7 +12568,7 @@ evrpc_hook_find_meta() можно использовать для получен
 
 **Результат:** 0 в случае успеха или -1 в случае неудачи.
 
-**Форма вызова [`evrpc_hook_find_meta`](../net.lm2#L13142):**
+**Форма вызова [`evrpc_hook_find_meta`](../net.lm2#L11594):**
 
 ```lm2
 net\event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
@@ -12024,6 +12588,8 @@ net\event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_dat
 |---|---|---|
 | `ctx` | `@` | context, предоставленный вызову ловушки |
 
+**Тип результата LMX:** `@struct_evhttp_connection`.
+
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_connection * evrpc_hook_get_connection ( void * ctx )
 ```
@@ -12032,7 +12598,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evrpc_hook_get_connection ( void
 
 **Результат:** pointer на object evhttp_connection или NULL, если произошла ошибка
 
-**Форма вызова [`evrpc_hook_get_connection`](../net.lm2#L13491):**
+**Форма вызова [`evrpc_hook_get_connection`](../net.lm2#L15347):**
 
 ```lm2
 net\event\libevent\evrpc_hook_get_connection(input_ctx)
@@ -12050,7 +12616,9 @@ net\event\libevent\evrpc_hook_get_connection(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `server` | `c.lmx_network_extra_libevent_struct_evhttp_193b977a6e` | pointer на существующий сервер HTTP |
+| `server` | `@struct_evhttp` | pointer на существующий сервер HTTP |
+
+**Тип результата LMX:** `@struct_evrpc_base`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evrpc_base * evrpc_init ( struct evhttp * server )
@@ -12062,7 +12630,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_base * evrpc_init ( struct evhttp * server )
 
 см.: evrpc_free()
 
-**Форма вызова [`evrpc_init`](../net.lm2#L8933):**
+**Форма вызова [`evrpc_init`](../net.lm2#L16321):**
 
 ```lm2
 net\event\libevent\evrpc_init(input_server)
@@ -12080,7 +12648,9 @@ net\event\libevent\evrpc_init(input_server)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.lmx_network_extra_libevent_struct_evrpc_request_wrapper_1d53313e9a` | context из EVRPC_MAKE_CTX() |
+| `ctx` | `@struct_evrpc_request_wrapper` | context из EVRPC_MAKE_CTX() |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_make_request ( struct evrpc_request_wrapper * ctx )
@@ -12094,7 +12664,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_make_request ( struct evrpc_request_wrapper * ctx
 
 см.: EVRPC_MAKE_REQUEST(), EVRPC_MAKE_CTX()
 
-**Форма вызова [`evrpc_make_request`](../net.lm2#L9192):**
+**Форма вызова [`evrpc_make_request`](../net.lm2#L16570):**
 
 ```lm2
 net\event\libevent\evrpc_make_request(input_ctx)
@@ -12112,15 +12682,17 @@ net\event\libevent\evrpc_make_request(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `c.lmx_network_extra_libevent_struct_evrpc_pool_91c617cca0` | — |
+| `pool` | `@struct_evrpc_pool` | — |
 | `request` | `@` | — |
 | `reply` | `@` | — |
-| `rpcname` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
-| `req_marshal` | `c.lmx_network_extra_libevent_void_struct_evbuffer_void_426b87740e` | — |
-| `rpl_clear` | `c.lmx_network_extra_libevent_void_void_fd48c7156c` | — |
-| `rpl_unmarshal` | `c.lmx_network_extra_libevent_int_void_struct_evbuffer_5e25b3ea97` | — |
-| `cb` | `c.lmx_network_extra_libevent_void_struct_evrpc_status_void_void_void_b28d468b01` | — |
+| `rpcname` | `const_char_ptr` | — |
+| `req_marshal` | `evrpc_make_request_ctx_req_marshal_callback` | — |
+| `rpl_clear` | `evrpc_make_request_ctx_rpl_clear_callback` | — |
+| `rpl_unmarshal` | `evrpc_make_request_ctx_rpl_unmarshal_callback` | — |
+| `cb` | `evrpc_make_request_ctx_cb_callback` | — |
 | `cbarg` | `@` | — |
+
+**Тип результата LMX:** `@struct_evrpc_request_wrapper`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evrpc_request_wrapper * evrpc_make_request_ctx ( struct evrpc_pool * pool , void * request , void * reply , const char * rpcname , void ( * req_marshal ) ( struct evbuffer * , void * ) , void ( * rpl_clear ) ( void * ) , int ( * rpl_unmarshal ) ( void * , struct evbuffer * ) , void ( * cb ) ( struct evrpc_status * , void * , void * , void * ) , void * cbarg )
@@ -12128,9 +12700,9 @@ EVENT2_EXPORT_SYMBOL struct evrpc_request_wrapper * evrpc_make_request_ctx ( str
 
 вместо этого используйте EVRPC_GENERATE
 
-**Native result:** `struct evrpc_request_wrapper *`.
+**Нативный результат:** `struct evrpc_request_wrapper *`.
 
-**Форма вызова [`evrpc_make_request_ctx`](../net.lm2#L12854):**
+**Форма вызова [`evrpc_make_request_ctx`](../net.lm2#L14949):**
 
 ```lm2
 net\event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal input_cb input_cbarg)
@@ -12148,8 +12720,8 @@ net\event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `c.lmx_network_extra_libevent_struct_evrpc_pool_91c617cca0` | пул, в который добавить соединение |
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | соединение для добавления в пул. |
+| `pool` | `@struct_evrpc_pool` | пул, в который добавить соединение |
+| `evcon` | `@struct_evhttp_connection` | соединение для добавления в пул. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_pool_add_connection ( struct evrpc_pool * pool , struct evhttp_connection * evcon )
@@ -12161,9 +12733,9 @@ object соединения должен быть создан заново.
 
 Добавьте подключение к пулу RPC.   Запрос, запланированный в пуле, может использовать любое доступное соединение.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_pool_add_connection`](../net.lm2#L12805):**
+**Форма вызова [`evrpc_pool_add_connection`](../net.lm2#L14988):**
 
 ```lm2
 net\event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
@@ -12181,7 +12753,7 @@ net\event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `c.lmx_network_extra_libevent_struct_evrpc_pool_91c617cca0` | pointer на evrpc_pool, выделенный с помощью evrpc_pool_new() |
+| `pool` | `@struct_evrpc_pool` | pointer на evrpc_pool, выделенный с помощью evrpc_pool_new() |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_pool_free ( struct evrpc_pool * pool )
@@ -12189,11 +12761,11 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_free ( struct evrpc_pool * pool )
 
 освобождает пул соединений RPC
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: evrpc_pool_new()
 
-**Форма вызова [`evrpc_pool_free`](../net.lm2#L9145):**
+**Форма вызова [`evrpc_pool_free`](../net.lm2#L16533):**
 
 ```lm2
 net\event\libevent\evrpc_pool_free(input_pool)
@@ -12211,7 +12783,9 @@ net\event\libevent\evrpc_pool_free(input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | pointer на object структуры event_based; в однопоточных приложениях можно оставить NULL |
+| `base` | `@struct_event_base` | pointer на object структуры event_based; в однопоточных приложениях можно оставить NULL |
+
+**Тип результата LMX:** `@struct_evrpc_pool`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_pool_new ( struct event_base * base )
@@ -12226,7 +12800,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_pool_new ( struct event_base * ba
 
 см.: evrpc_pool_free()
 
-**Форма вызова [`evrpc_pool_new`](../net.lm2#L8853):**
+**Форма вызова [`evrpc_pool_new`](../net.lm2#L16266):**
 
 ```lm2
 net\event\libevent\evrpc_pool_new(input_base)
@@ -12244,8 +12818,8 @@ net\event\libevent\evrpc_pool_new(input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `c.lmx_network_extra_libevent_struct_evrpc_pool_91c617cca0` | пул, из которого удалить соединение |
-| `evcon` | `c.lmx_network_extra_libevent_struct_evhttp_connection_07c4ee5c9d` | соединение, которое нужно удалить из пула. |
+| `pool` | `@struct_evrpc_pool` | пул, из которого удалить соединение |
+| `evcon` | `@struct_evhttp_connection` | соединение, которое нужно удалить из пула. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_pool_remove_connection ( struct evrpc_pool * pool , struct evhttp_connection * evcon )
@@ -12255,9 +12829,9 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_remove_connection ( struct evrpc_pool * poo
 
 object соединения должен быть создан заново.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_pool_remove_connection`](../net.lm2#L12812):**
+**Форма вызова [`evrpc_pool_remove_connection`](../net.lm2#L14995):**
 
 ```lm2
 net\event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
@@ -12275,7 +12849,7 @@ net\event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `c.lmx_network_extra_libevent_struct_evrpc_pool_91c617cca0` | pointer на object структуры evrpc_pool |
+| `pool` | `@struct_evrpc_pool` | pointer на object структуры evrpc_pool |
 | `timeout_in_secs` | `int` | количество секунд, по истечении которых запрос должен истечь и в callback будет возвращен сбой. |
 
 ```c
@@ -12286,9 +12860,9 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_set_timeout ( struct evrpc_pool * pool , in
 
 Любое соединение, уже находящееся в пуле, будет обновлено с использованием нового timeout.  Соединения, добавленные в пул после вызова set_timeout, получают timeout пула только в том случае, если для самого соединения не был установлен timeout.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_pool_set_timeout`](../net.lm2#L12827):**
+**Форма вызова [`evrpc_pool_set_timeout`](../net.lm2#L14922):**
 
 ```lm2
 net\event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
@@ -12306,19 +12880,21 @@ net\event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evrpc_base_266bdd050f` | — |
-| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
-| `callback` | `c.lmx_network_extra_libevent_void_struct_evrpc_req_generic_void_b0f7f94b40` | — |
+| `base` | `@struct_evrpc_base` | — |
+| `name` | `const_char_ptr` | — |
+| `callback` | `evrpc_register_generic_callback_callback` | — |
 | `cbarg` | `@` | — |
-| `req_new` | `c.lmx_network_extra_libevent_void_void_83134179ce` | — |
+| `req_new` | `evrpc_register_generic_req_new_callback` | — |
 | `req_new_arg` | `@` | — |
-| `req_free` | `c.lmx_network_extra_libevent_void_void_fd48c7156c` | — |
-| `req_unmarshal` | `c.lmx_network_extra_libevent_int_void_struct_evbuffer_5e25b3ea97` | — |
-| `rpl_new` | `c.lmx_network_extra_libevent_void_void_83134179ce` | — |
+| `req_free` | `evrpc_register_generic_req_free_callback` | — |
+| `req_unmarshal` | `evrpc_register_generic_req_unmarshal_callback` | — |
+| `rpl_new` | `evrpc_register_generic_rpl_new_callback` | — |
 | `rpl_new_arg` | `@` | — |
-| `rpl_free` | `c.lmx_network_extra_libevent_void_void_fd48c7156c` | — |
-| `rpl_complete` | `c.lmx_network_extra_libevent_int_void_1fbe88d59b` | — |
-| `rpl_marshal` | `c.lmx_network_extra_libevent_void_struct_evbuffer_void_426b87740e` | — |
+| `rpl_free` | `evrpc_register_generic_rpl_free_callback` | — |
+| `rpl_complete` | `evrpc_register_generic_rpl_complete_callback` | — |
+| `rpl_marshal` | `evrpc_register_generic_rpl_marshal_callback` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_register_generic ( struct evrpc_base * base , const char * name , void ( * callback ) ( struct evrpc_req_generic * , void * ) , void * cbarg , void * ( * req_new ) ( void * ) , void * req_new_arg , void ( * req_free ) ( void * ) , int ( * req_unmarshal ) ( void * , struct evbuffer * ) , void * ( * rpl_new ) ( void * ) , void * rpl_new_arg , void ( * rpl_free ) ( void * ) , int ( * rpl_complete ) ( void * ) , void ( * rpl_marshal ) ( struct evbuffer * , void * ) )
@@ -12328,11 +12904,11 @@ function для регистрации универсального RPC с ба�
 
 Не вызывайте эту function напрямую, вместо этого используйте EVRPC_REGISTER().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 см.: EVRPC_REGISTER()
 
-**Форма вызова [`evrpc_register_generic`](../net.lm2#L12779):**
+**Форма вызова [`evrpc_register_generic`](../net.lm2#L14890):**
 
 ```lm2
 net\event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
@@ -12350,10 +12926,12 @@ net\event\libevent\evrpc_register_generic(input_base input_name input_callback i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_struct_evrpc_base_266bdd050f` | — |
-| `arg2` | `c.lmx_network_extra_libevent_struct_evrpc_81989b2206` | — |
-| `arg3` | `c.lmx_network_extra_libevent_void_struct_evrpc_req_generic_void_b0f7f94b40` | — |
+| `arg1` | `@struct_evrpc_base` | — |
+| `arg2` | `@struct_evrpc` | — |
+| `arg3` | `evrpc_register_rpc_arg3_callback` | — |
 | `arg4` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_register_rpc ( struct evrpc_base * , struct evrpc * , void ( * ) ( struct evrpc_req_generic * , void * ) , void * )
@@ -12363,11 +12941,11 @@ function низкого уровня для регистрации RPC на се
 
 Вместо этого используйте EVRPC_REGISTER().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 см.: EVRPC_REGISTER()
 
-**Форма вызова [`evrpc_register_rpc`](../net.lm2#L12744):**
+**Форма вызова [`evrpc_register_rpc`](../net.lm2#L14907):**
 
 ```lm2
 net\event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -12386,8 +12964,10 @@ net\event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `vbase` | `@` | pointer на структуру evrpc_base или структуру evrpc_pool |
-| `hook_type` | `c.lmx_network_extra_libevent_enum_EVRPC_HOOK_TYPE_d6b8fb1773` | либо INPUT, либо OUTPUT |
+| `hook_type` | `enum_EVRPC_HOOK_TYPE` | либо INPUT, либо OUTPUT |
 | `handle` | `@` | handle, возвращаемый evrpc_add_hook() |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_remove_hook ( void * vbase , enum EVRPC_HOOK_TYPE hook_type , void * handle )
@@ -12401,7 +12981,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_remove_hook ( void * vbase , enum EVRPC_HOOK_TYPE
 
 см.: evrpc_add_hook()
 
-**Форма вызова [`evrpc_remove_hook`](../net.lm2#L13089):**
+**Форма вызова [`evrpc_remove_hook`](../net.lm2#L11629):**
 
 ```lm2
 net\event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
@@ -12419,7 +12999,7 @@ net\event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req` | `c.lmx_network_extra_libevent_struct_evrpc_req_generic_bed99eaade` | — |
+| `req` | `@struct_evrpc_req_generic` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_request_done ( struct evrpc_req_generic * req )
@@ -12427,9 +13007,9 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_done ( struct evrpc_req_generic * req )
 
 завершает ответ сервера на запрос RPC
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_request_done`](../net.lm2#L9170):**
+**Форма вызова [`evrpc_request_done`](../net.lm2#L16558):**
 
 ```lm2
 net\event\libevent\evrpc_request_done(input_req)
@@ -12447,7 +13027,9 @@ net\event\libevent\evrpc_request_done(input_req)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.lmx_network_extra_libevent_struct_evrpc_request_wrapper_1d53313e9a` | — |
+| `ctx` | `@struct_evrpc_request_wrapper` | — |
+
+**Тип результата LMX:** `@struct_evrpc_pool`.
 
 ```c
 EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_request_get_pool ( struct evrpc_request_wrapper * ctx )
@@ -12455,9 +13037,9 @@ EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_request_get_pool ( struct evrpc_r
 
 средства доступа для неясных и недокументированных функций
 
-**Native result:** `struct evrpc_pool *`.
+**Нативный результат:** `struct evrpc_pool *`.
 
-**Форма вызова [`evrpc_request_get_pool`](../net.lm2#L9181):**
+**Форма вызова [`evrpc_request_get_pool`](../net.lm2#L16580):**
 
 ```lm2
 net\event\libevent\evrpc_request_get_pool(input_ctx)
@@ -12475,17 +13057,17 @@ net\event\libevent\evrpc_request_get_pool(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.lmx_network_extra_libevent_struct_evrpc_request_wrapper_1d53313e9a` | — |
-| `cb` | `c.lmx_network_extra_libevent_void_struct_evrpc_status_void_request_void_reply_bfbb15eac9` | — |
+| `ctx` | `@struct_evrpc_request_wrapper` | — |
+| `cb` | `evrpc_request_set_cb_cb_callback` | — |
 | `cb_arg` | `@` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_request_set_cb ( struct evrpc_request_wrapper * ctx , void ( * cb ) ( struct evrpc_status * , void * request , void * reply , void * arg ) , void * cb_arg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_request_set_cb`](../net.lm2#L12894):**
+**Форма вызова [`evrpc_request_set_cb`](../net.lm2#L15008):**
 
 ```lm2
 net\event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
@@ -12505,16 +13087,16 @@ net\event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.lmx_network_extra_libevent_struct_evrpc_request_wrapper_1d53313e9a` | — |
-| `pool` | `c.lmx_network_extra_libevent_struct_evrpc_pool_91c617cca0` | — |
+| `ctx` | `@struct_evrpc_request_wrapper` | — |
+| `pool` | `@struct_evrpc_pool` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_request_set_pool ( struct evrpc_request_wrapper * ctx , struct evrpc_pool * pool )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_request_set_pool`](../net.lm2#L12905):**
+**Форма вызова [`evrpc_request_set_pool`](../net.lm2#L15019):**
 
 ```lm2
 net\event\libevent\evrpc_request_set_pool(input_ctx input_pool)
@@ -12536,7 +13118,9 @@ net\event\libevent\evrpc_request_set_pool(input_ctx input_pool)
 |---|---|---|
 | `vbase` | `@` | pointer на структуру evrpc_base или структуру evrpc_pool |
 | `ctx` | `@` | pointer context, предоставленный исходному вызову перехватчика |
-| `res` | `c.lmx_network_extra_libevent_enum_EVRPC_HOOK_RESULT_b619f7d55a` | — |
+| `res` | `enum_EVRPC_HOOK_RESULT` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_resume_request ( void * vbase , void * ctx , enum EVRPC_HOOK_RESULT res )
@@ -12544,9 +13128,9 @@ EVENT2_EXPORT_SYMBOL int evrpc_resume_request ( void * vbase , void * ctx , enum
 
 возобновить приостановленный запрос
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evrpc_resume_request`](../net.lm2#L13157):**
+**Форма вызова [`evrpc_resume_request`](../net.lm2#L11644):**
 
 ```lm2
 net\event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
@@ -12564,15 +13148,17 @@ net\event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `c.lmx_network_extra_libevent_struct_evrpc_pool_91c617cca0` | — |
+| `pool` | `@struct_evrpc_pool` | — |
 | `request` | `@` | — |
 | `reply` | `@` | — |
-| `cb` | `c.lmx_network_extra_libevent_void_struct_evrpc_status_void_void_void_b28d468b01` | — |
+| `cb` | `evrpc_send_request_generic_cb_callback` | — |
 | `cb_arg` | `@` | — |
-| `rpcname` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
-| `req_marshal` | `c.lmx_network_extra_libevent_void_struct_evbuffer_void_426b87740e` | — |
-| `rpl_clear` | `c.lmx_network_extra_libevent_void_void_fd48c7156c` | — |
-| `rpl_unmarshal` | `c.lmx_network_extra_libevent_int_void_struct_evbuffer_5e25b3ea97` | — |
+| `rpcname` | `const_char_ptr` | — |
+| `req_marshal` | `evrpc_send_request_generic_req_marshal_callback` | — |
+| `rpl_clear` | `evrpc_send_request_generic_rpl_clear_callback` | — |
+| `rpl_unmarshal` | `evrpc_send_request_generic_rpl_unmarshal_callback` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_send_request_generic ( struct evrpc_pool * pool , void * request , void * reply , void ( * cb ) ( struct evrpc_status * , void * , void * , void * ) , void * cb_arg , const char * rpcname , void ( * req_marshal ) ( struct evbuffer * , void * ) , void ( * rpl_clear ) ( void * ) , int ( * rpl_unmarshal ) ( void * , struct evbuffer * ) )
@@ -12582,11 +13168,11 @@ function для отправки общего запроса RPC.
 
 Не вызывайте эту function напрямую, вместо этого используйте EVRPC_MAKE_REQUEST().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 см.: EVRPC_MAKE_REQUEST()
 
-**Форма вызова [`evrpc_send_request_generic`](../net.lm2#L12881):**
+**Форма вызова [`evrpc_send_request_generic`](../net.lm2#L14976):**
 
 ```lm2
 net\event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
@@ -12604,8 +13190,10 @@ net\event\libevent\evrpc_send_request_generic(input_pool input_request input_rep
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_evrpc_base_266bdd050f` | object evrpc_base, из которого можно отменить регистрацию RPC |
-| `name` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | имя RPC, регистрацию которого нужно отменить |
+| `base` | `@struct_evrpc_base` | object evrpc_base, из которого можно отменить регистрацию RPC |
+| `name` | `const_char_ptr` | имя RPC, регистрацию которого нужно отменить |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_unregister_rpc ( struct evrpc_base * base , const char * name )
@@ -12617,7 +13205,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_unregister_rpc ( struct evrpc_base * base , const
 
 см.: EVRPC_REGISTER()
 
-**Форма вызова [`evrpc_unregister_rpc`](../net.lm2#L12793):**
+**Форма вызова [`evrpc_unregister_rpc`](../net.lm2#L14855):**
 
 ```lm2
 net\event\libevent\evrpc_unregister_rpc(input_base input_name)
@@ -12635,15 +13223,17 @@ net\event\libevent\evrpc_unregister_rpc(input_base input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `evbuf` | `@struct_evbuffer` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_consume ( struct evbuffer * evbuf )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evtag_consume`](../net.lm2#L8550):**
+**Форма вызова [`evtag_consume`](../net.lm2#L15938):**
 
 ```lm2
 net\event\libevent\evtag_consume(input_evbuf)
@@ -12663,8 +13253,8 @@ net\event\libevent\evtag_consume(input_evbuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | evbuffer для хранения закодированного числа |
-| `number` | `c.ev_uint32_t` | 32-битное integer |
+| `evbuf` | `@struct_evbuffer` | evbuffer для хранения закодированного числа |
+| `number` | `ev_uint32_t` | 32-битное integer |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_encode_int ( struct evbuffer * evbuf , ev_uint32_t number )
@@ -12674,9 +13264,9 @@ EVENT2_EXPORT_SYMBOL void evtag_encode_int ( struct evbuffer * evbuf , ev_uint32
 
 Мы кодируем integer с помощью полубайтов; первый полубайт содержит количество значимых полубайтов — 1;  это позволяет нам кодировать integer длиной до 64-bit.  Эта function не зависит от порядка byte.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evtag_encode_int`](../net.lm2#L10325):**
+**Форма вызова [`evtag_encode_int`](../net.lm2#L12441):**
 
 ```lm2
 net\event\libevent\evtag_encode_int(input_evbuf input_number)
@@ -12694,16 +13284,16 @@ net\event\libevent\evtag_encode_int(input_evbuf input_number)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `number` | `c.ev_uint64_t` | — |
+| `evbuf` | `@struct_evbuffer` | — |
+| `number` | `ev_uint64_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_encode_int64 ( struct evbuffer * evbuf , ev_uint64_t number )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evtag_encode_int64`](../net.lm2#L10388):**
+**Форма вызова [`evtag_encode_int64`](../net.lm2#L12628):**
 
 ```lm2
 net\event\libevent\evtag_encode_int64(input_evbuf input_number)
@@ -12729,9 +13319,9 @@ EVENT2_EXPORT_SYMBOL void evtag_init ( void )
 
 Маршалинг тегированных данных. Мы предполагаем, что все теги вставляются в их числовом порядке, так что неизвестные теги всегда будут выше известных, и мы можем просто игнорировать конец buffer событий.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evtag_init`](../net.lm2#L13460):**
+**Форма вызова [`evtag_init`](../net.lm2#L15316):**
 
 ```lm2
 net\event\libevent\evtag_init()
@@ -12749,10 +13339,10 @@ net\event\libevent\evtag_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `tag` | `c.ev_uint32_t` | — |
-| `data` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | — |
-| `len` | `c.ev_uint32_t` | — |
+| `evbuf` | `@struct_evbuffer` | — |
+| `tag` | `ev_uint32_t` | — |
+| `data` | `const_void_ptr` | — |
+| `len` | `ev_uint32_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal ( struct evbuffer * evbuf , ev_uint32_t tag , const void * data , ev_uint32_t len )
@@ -12762,9 +13352,9 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal ( struct evbuffer * evbuf , ev_uint32_t 
 
 номер тега: один byte; длина: переменная byte; payload: var byte
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evtag_marshal`](../net.lm2#L10233):**
+**Форма вызова [`evtag_marshal`](../net.lm2#L12470):**
 
 ```lm2
 net\event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
@@ -12782,17 +13372,17 @@ net\event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `tag` | `c.ev_uint32_t` | — |
-| `data` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `evbuf` | `@struct_evbuffer` | — |
+| `tag` | `ev_uint32_t` | — |
+| `data` | `@struct_evbuffer` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_buffer ( struct evbuffer * evbuf , ev_uint32_t tag , struct evbuffer * data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evtag_marshal_buffer`](../net.lm2#L10313):**
+**Форма вызова [`evtag_marshal_buffer`](../net.lm2#L12570):**
 
 ```lm2
 net\event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
@@ -12812,9 +13402,9 @@ net\event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `tag` | `c.ev_uint32_t` | — |
-| `integer` | `c.ev_uint32_t` | — |
+| `evbuf` | `@struct_evbuffer` | — |
+| `tag` | `ev_uint32_t` | — |
+| `integer` | `ev_uint32_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_int ( struct evbuffer * evbuf , ev_uint32_t tag , ev_uint32_t integer )
@@ -12822,9 +13412,9 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_int ( struct evbuffer * evbuf , ev_uint3
 
 Маршалинг для целых чисел
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evtag_marshal_int`](../net.lm2#L10287):**
+**Форма вызова [`evtag_marshal_int`](../net.lm2#L12484):**
 
 ```lm2
 net\event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
@@ -12842,17 +13432,17 @@ net\event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `tag` | `c.ev_uint32_t` | — |
-| `integer` | `c.ev_uint64_t` | — |
+| `evbuf` | `@struct_evbuffer` | — |
+| `tag` | `ev_uint32_t` | — |
+| `integer` | `ev_uint64_t` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_int64 ( struct evbuffer * evbuf , ev_uint32_t tag , ev_uint64_t integer )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evtag_marshal_int64`](../net.lm2#L10217):**
+**Форма вызова [`evtag_marshal_int64`](../net.lm2#L12497):**
 
 ```lm2
 net\event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
@@ -12872,17 +13462,17 @@ net\event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `tag` | `c.ev_uint32_t` | — |
-| `string` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `buf` | `@struct_evbuffer` | — |
+| `tag` | `ev_uint32_t` | — |
+| `string` | `const_char_ptr` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_string ( struct evbuffer * buf , ev_uint32_t tag , const char * string )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evtag_marshal_string`](../net.lm2#L10300):**
+**Форма вызова [`evtag_marshal_string`](../net.lm2#L12454):**
 
 ```lm2
 net\event\libevent\evtag_marshal_string(input_buf input_tag input_string)
@@ -12902,17 +13492,17 @@ net\event\libevent\evtag_marshal_string(input_buf input_tag input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `tag` | `c.ev_uint32_t` | — |
-| `tv` | `c.lmx_network_extra_libevent_struct_timeval_ec4082b56b` | — |
+| `evbuf` | `@struct_evbuffer` | — |
+| `tag` | `ev_uint32_t` | — |
+| `tv` | `@struct_timeval` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_timeval ( struct evbuffer * evbuf , ev_uint32_t tag , struct timeval * tv )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evtag_marshal_timeval`](../net.lm2#L10273):**
+**Форма вызова [`evtag_marshal_timeval`](../net.lm2#L12596):**
 
 ```lm2
 net\event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
@@ -12932,16 +13522,18 @@ net\event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `plength` | `@c.ev_uint32_t` | — |
+| `evbuf` | `@struct_evbuffer` | — |
+| `plength` | `@ev_uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_payload_length ( struct evbuffer * evbuf , ev_uint32_t * plength )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evtag_payload_length`](../net.lm2#L10898):**
+**Форма вызова [`evtag_payload_length`](../net.lm2#L12855):**
 
 ```lm2
 net\event\libevent\evtag_payload_length(input_evbuf input_plength)
@@ -12961,16 +13553,18 @@ net\event\libevent\evtag_payload_length(input_evbuf input_plength)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `ptag` | `@c.ev_uint32_t` | — |
+| `evbuf` | `@struct_evbuffer` | — |
+| `ptag` | `@ev_uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_peek ( struct evbuffer * evbuf , ev_uint32_t * ptag )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evtag_peek`](../net.lm2#L10915):**
+**Форма вызова [`evtag_peek`](../net.lm2#L12872):**
 
 ```lm2
 net\event\libevent\evtag_peek(input_evbuf input_ptag)
@@ -12990,16 +13584,18 @@ net\event\libevent\evtag_peek(input_evbuf input_ptag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `plength` | `@c.ev_uint32_t` | — |
+| `evbuf` | `@struct_evbuffer` | — |
+| `plength` | `@ev_uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_peek_length ( struct evbuffer * evbuf , ev_uint32_t * plength )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evtag_peek_length`](../net.lm2#L10904):**
+**Форма вызова [`evtag_peek_length`](../net.lm2#L12861):**
 
 ```lm2
 net\event\libevent\evtag_peek_length(input_evbuf input_plength)
@@ -13019,9 +13615,11 @@ net\event\libevent\evtag_peek_length(input_evbuf input_plength)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `ptag` | `@c.ev_uint32_t` | — |
-| `dst` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
+| `src` | `@struct_evbuffer` | — |
+| `ptag` | `@ev_uint32_t` | — |
+| `dst` | `@struct_evbuffer` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal ( struct evbuffer * src , ev_uint32_t * ptag , struct evbuffer * dst )
@@ -13029,9 +13627,9 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal ( struct evbuffer * src , ev_uint32_t *
 
 Считывает datatype из buffer событий.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evtag_unmarshal`](../net.lm2#L10886):**
+**Форма вызова [`evtag_unmarshal`](../net.lm2#L12895):**
 
 ```lm2
 net\event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
@@ -13049,10 +13647,12 @@ net\event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `need_tag` | `c.ev_uint32_t` | — |
+| `src` | `@struct_evbuffer` | — |
+| `need_tag` | `ev_uint32_t` | — |
 | `data` | `@` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal_fixed ( struct evbuffer * src , ev_uint32_t need_tag , void * data , size_t len )
@@ -13060,9 +13660,9 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_fixed ( struct evbuffer * src , ev_uint
 
 Демаршалирование тега фиксированной длины
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evtag_unmarshal_fixed`](../net.lm2#L10342):**
+**Форма вызова [`evtag_unmarshal_fixed`](../net.lm2#L12514):**
 
 ```lm2
 net\event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data input_len)
@@ -13080,8 +13680,10 @@ net\event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | buffer, из которого можно демаршалировать данные |
-| `ptag` | `@c.ev_uint32_t` | pointer, в котором хранится идентификатор тега |
+| `evbuf` | `@struct_evbuffer` | buffer, из которого можно демаршалировать данные |
+| `ptag` | `@ev_uint32_t` | pointer, в котором хранится идентификатор тега |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal_header ( struct evbuffer * evbuf , ev_uint32_t * ptag )
@@ -13095,7 +13697,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_header ( struct evbuffer * evbuf , ev_u
 
 **Результат:** -1 в случае сбоя или количество byte в оставшейся payload.
 
-**Форма вызова [`evtag_unmarshal_header`](../net.lm2#L10923):**
+**Форма вызова [`evtag_unmarshal_header`](../net.lm2#L12880):**
 
 ```lm2
 net\event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
@@ -13113,9 +13715,11 @@ net\event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `need_tag` | `c.ev_uint32_t` | — |
-| `pinteger` | `@c.ev_uint32_t` | — |
+| `evbuf` | `@struct_evbuffer` | — |
+| `need_tag` | `ev_uint32_t` | — |
+| `pinteger` | `@ev_uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int ( struct evbuffer * evbuf , ev_uint32_t need_tag , ev_uint32_t * pinteger )
@@ -13123,9 +13727,9 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int ( struct evbuffer * evbuf , ev_uint
 
 Маршалинг для целых чисел
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evtag_unmarshal_int`](../net.lm2#L10204):**
+**Форма вызова [`evtag_unmarshal_int`](../net.lm2#L12529):**
 
 ```lm2
 net\event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger)
@@ -13143,17 +13747,19 @@ net\event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `need_tag` | `c.ev_uint32_t` | — |
-| `pinteger` | `@c.ev_uint64_t` | — |
+| `evbuf` | `@struct_evbuffer` | — |
+| `need_tag` | `ev_uint32_t` | — |
+| `pinteger` | `@ev_uint64_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int64 ( struct evbuffer * evbuf , ev_uint32_t need_tag , ev_uint64_t * pinteger )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evtag_unmarshal_int64`](../net.lm2#L10247):**
+**Форма вызова [`evtag_unmarshal_int64`](../net.lm2#L12543):**
 
 ```lm2
 net\event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteger)
@@ -13173,17 +13779,19 @@ net\event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `need_tag` | `c.ev_uint32_t` | — |
+| `evbuf` | `@struct_evbuffer` | — |
+| `need_tag` | `ev_uint32_t` | — |
 | `pstring` | `@@char` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal_string ( struct evbuffer * evbuf , ev_uint32_t need_tag , char * * pstring )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evtag_unmarshal_string`](../net.lm2#L10356):**
+**Форма вызова [`evtag_unmarshal_string`](../net.lm2#L12557):**
 
 ```lm2
 net\event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstring)
@@ -13203,17 +13811,19 @@ net\event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstri
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `evbuf` | `c.lmx_network_extra_libevent_struct_evbuffer_1885e175cd` | — |
-| `need_tag` | `c.ev_uint32_t` | — |
-| `ptv` | `c.lmx_network_extra_libevent_struct_timeval_ec4082b56b` | — |
+| `evbuf` | `@struct_evbuffer` | — |
+| `need_tag` | `ev_uint32_t` | — |
+| `ptv` | `@struct_timeval` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal_timeval ( struct evbuffer * evbuf , ev_uint32_t need_tag , struct timeval * ptv )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evtag_unmarshal_timeval`](../net.lm2#L10261):**
+**Форма вызова [`evtag_unmarshal_timeval`](../net.lm2#L12584):**
 
 ```lm2
 net\event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
@@ -13241,9 +13851,9 @@ EVENT2_EXPORT_SYMBOL void evthread_enable_lock_debugging ( void )
 
 Если вы собираетесь вызвать эту function, вы должны сделать это до того, как будут выделены какие-либо lock.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evthread_enable_lock_debugging`](../net.lm2#L13467):**
+**Форма вызова [`evthread_enable_lock_debugging`](../net.lm2#L15323):**
 
 ```lm2
 net\event\libevent\evthread_enable_lock_debugging()
@@ -13269,9 +13879,9 @@ EVENT2_EXPORT_SYMBOL void evthread_enable_lock_debuging ( void )
 
 версия с ошибкой для обратной совместимости
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evthread_enable_lock_debuging`](../net.lm2#L13473):**
+**Форма вызова [`evthread_enable_lock_debuging`](../net.lm2#L15329):**
 
 ```lm2
 net\event\libevent\evthread_enable_lock_debuging()
@@ -13289,7 +13899,9 @@ net\event\libevent\evthread_enable_lock_debuging()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_network_extra_libevent_struct_event_base_03c3d818b1` | — |
+| `base` | `@struct_event_base` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evthread_make_base_notifiable ( struct event_base * base )
@@ -13301,7 +13913,7 @@ EVENT2_EXPORT_SYMBOL int evthread_make_base_notifiable ( struct event_base * bas
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evthread_make_base_notifiable`](../net.lm2#L8871):**
+**Форма вызова [`evthread_make_base_notifiable`](../net.lm2#L16226):**
 
 ```lm2
 net\event\libevent\evthread_make_base_notifiable(input_base)
@@ -13319,7 +13931,9 @@ net\event\libevent\evthread_make_base_notifiable(input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_readonly_struct_evthread_condition_callbacks_bfa24699f5` | — |
+| `arg1` | `@const_struct_evthread_condition_callbacks` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evthread_set_condition_callbacks ( const struct evthread_condition_callbacks * )
@@ -13329,9 +13943,9 @@ EVENT2_EXPORT_SYMBOL int evthread_set_condition_callbacks ( const struct evthrea
 
 Обратите внимание: если вы используете Windows или библиотеку потоков Pthreads, вам, вероятно, не следует вызывать эту function; вместо этого используйте evthread_use_windows_threads() или evthread_use_pthreads(), если можете.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evthread_set_condition_callbacks`](../net.lm2#L8224):**
+**Форма вызова [`evthread_set_condition_callbacks`](../net.lm2#L15612):**
 
 ```lm2
 net\event\libevent\evthread_set_condition_callbacks(input_arg1)
@@ -13349,7 +13963,7 @@ net\event\libevent\evthread_set_condition_callbacks(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `id_fn` | `c.lmx_network_extra_libevent_unsigned_long_void_252eb55cb4` | function идентификации, которую Libevent должна вызвать, чтобы определить идентичность thread. |
+| `id_fn` | `evthread_set_id_callback_id_fn_callback` | function идентификации, которую Libevent должна вызвать, чтобы определить идентичность thread. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evthread_set_id_callback ( unsigned long ( * id_fn ) ( void ) )
@@ -13357,9 +13971,9 @@ EVENT2_EXPORT_SYMBOL void evthread_set_id_callback ( unsigned long ( * id_fn ) (
 
 Устанавливает function для определения идентификатора thread.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evthread_set_id_callback`](../net.lm2#L9235):**
+**Форма вызова [`evthread_set_id_callback`](../net.lm2#L11021):**
 
 ```lm2
 net\event\libevent\evthread_set_id_callback(input_id_fn)
@@ -13377,7 +13991,9 @@ net\event\libevent\evthread_set_id_callback(input_id_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_network_extra_libevent_readonly_struct_evthread_lock_callbacks_301a991a0e` | — |
+| `arg1` | `@const_struct_evthread_lock_callbacks` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evthread_set_lock_callbacks ( const struct evthread_lock_callbacks * )
@@ -13387,9 +14003,9 @@ EVENT2_EXPORT_SYMBOL int evthread_set_lock_callbacks ( const struct evthread_loc
 
 Обратите внимание: если вы используете Windows или библиотеку потоков Pthreads, вам, вероятно, не следует вызывать эту function; вместо этого используйте evthread_use_windows_threads() или evthread_use_posix_threads(), если можете.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evthread_set_lock_callbacks`](../net.lm2#L8236):**
+**Форма вызова [`evthread_set_lock_callbacks`](../net.lm2#L15624):**
 
 ```lm2
 net\event\libevent\evthread_set_lock_callbacks(input_arg1)
@@ -13407,6 +14023,8 @@ net\event\libevent\evthread_set_lock_callbacks(input_arg1)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 EVENT2_EXPORT_SYMBOL int evthread_use_pthreads ( void )
 ```
@@ -13415,7 +14033,7 @@ EVENT2_EXPORT_SYMBOL int evthread_use_pthreads ( void )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evthread_use_pthreads`](../net.lm2#L13398):**
+**Форма вызова [`evthread_use_pthreads`](../net.lm2#L15189):**
 
 ```lm2
 net\event\libevent\evthread_use_pthreads()
@@ -13433,6 +14051,8 @@ net\event\libevent\evthread_use_pthreads()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 EVENT2_EXPORT_SYMBOL int evthread_use_windows_threads ( void )
 ```
@@ -13441,7 +14061,7 @@ EVENT2_EXPORT_SYMBOL int evthread_use_windows_threads ( void )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evthread_use_windows_threads`](../net.lm2#L13406):**
+**Форма вызова [`evthread_use_windows_threads`](../net.lm2#L15197):**
 
 ```lm2
 net\event\libevent\evthread_use_windows_threads()
@@ -13459,8 +14079,10 @@ net\event\libevent\evthread_use_windows_threads()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
-| `str2` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `str1` | `const_char_ptr` | — |
+| `str2` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_ascii_strcasecmp ( const char * str1 , const char * str2 )
@@ -13468,9 +14090,9 @@ EVENT2_EXPORT_SYMBOL int evutil_ascii_strcasecmp ( const char * str1 , const cha
 
 Как strcasecmp, но всегда сравнивает символы в независимом от локали ASCII. Это полезно, если вы обрабатываете данные в протоколах на основе ASCII.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evutil_ascii_strcasecmp`](../net.lm2#L7934):**
+**Форма вызова [`evutil_ascii_strcasecmp`](../net.lm2#L10035):**
 
 ```lm2
 net\event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
@@ -13488,9 +14110,11 @@ net\event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
-| `str2` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `str1` | `const_char_ptr` | — |
+| `str2` | `const_char_ptr` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_ascii_strncasecmp ( const char * str1 , const char * str2 , size_t n )
@@ -13498,9 +14122,9 @@ EVENT2_EXPORT_SYMBOL int evutil_ascii_strncasecmp ( const char * str1 , const ch
 
 Как и strncasecmp, но всегда сравнивает символы в независимом от локали ASCII. Это полезно, если вы обрабатываете данные в протоколах на основе ASCII.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evutil_ascii_strncasecmp`](../net.lm2#L9473):**
+**Форма вызова [`evutil_ascii_strncasecmp`](../net.lm2#L11205):**
 
 ```lm2
 net\event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
@@ -13518,7 +14142,9 @@ net\event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `c.evutil_socket_t` | Розетка, которую нужно закрыть |
+| `sock` | `evutil_socket_t` | Розетка, которую нужно закрыть |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_closesocket ( evutil_socket_t sock )
@@ -13528,7 +14154,7 @@ EVENT2_EXPORT_SYMBOL int evutil_closesocket ( evutil_socket_t sock )
 
 **Результат:** 0 в случае успеха (независимо от того, поддерживается операция или нет), -1 в случае сбоя
 
-**Форма вызова [`evutil_closesocket`](../net.lm2#L7817):**
+**Форма вызова [`evutil_closesocket`](../net.lm2#L11043):**
 
 ```lm2
 net\event\libevent\evutil_closesocket(input_sock)
@@ -13546,8 +14172,10 @@ net\event\libevent\evutil_closesocket(input_sock)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `c.lmx_network_extra_libevent_struct_evutil_monotonic_timer_98e34f0269` | — |
+| `timer` | `@struct_evutil_monotonic_timer` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_configure_monotonic_time ( struct evutil_monotonic_timer * timer , int flags )
@@ -13557,9 +14185,9 @@ EVENT2_EXPORT_SYMBOL int evutil_configure_monotonic_time ( struct evutil_monoton
 
 Настройте структуру evutil_monotonic_timer для первоначального использования.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evutil_configure_monotonic_time`](../net.lm2#L12918):**
+**Форма вызова [`evutil_configure_monotonic_time`](../net.lm2#L15032):**
 
 ```lm2
 net\event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
@@ -13578,8 +14206,10 @@ net\event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `date` | `@char` | — |
-| `datelen` | `c.lmx_network_extra_libevent_readonly_size_t_e18feb590e` | — |
-| `tm` | `c.lmx_network_extra_libevent_readonly_struct_tm_890c908c8c` | — |
+| `datelen` | `const_size_t` | — |
+| `tm` | `@const_struct_tm` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_date_rfc1123 ( char * date , const size_t datelen , const struct tm * tm )
@@ -13587,9 +14217,9 @@ EVENT2_EXPORT_SYMBOL int evutil_date_rfc1123 ( char * date , const size_t datele
 
 Отформатируйте string даты, используя format RFC 1123  (используется в HTTP). Если `tm` равен NULL, будет использоваться текущее системное время. Будет возвращено количество записанных символов. Следует проверить, меньше ли return value, чем `datelen`, чтобы проверить, усечен ли результат или нет.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evutil_date_rfc1123`](../net.lm2#L13186):**
+**Форма вызова [`evutil_date_rfc1123`](../net.lm2#L11673):**
 
 ```lm2
 net\event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
@@ -13607,7 +14237,7 @@ net\event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ai` | `c.lmx_network_extra_libevent_struct_evutil_addrinfo_b78ac58428` | — |
+| `ai` | `@struct_evutil_addrinfo` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evutil_freeaddrinfo ( struct evutil_addrinfo * ai )
@@ -13615,9 +14245,9 @@ EVENT2_EXPORT_SYMBOL void evutil_freeaddrinfo ( struct evutil_addrinfo * ai )
 
 Освободите storage, выделенное evutil_getaddrinfo или evdns_getaddrinfo.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evutil_freeaddrinfo`](../net.lm2#L9202):**
+**Форма вызова [`evutil_freeaddrinfo`](../net.lm2#L16590):**
 
 ```lm2
 net\event\libevent\evutil_freeaddrinfo(input_ai)
@@ -13637,13 +14267,15 @@ net\event\libevent\evutil_freeaddrinfo(input_ai)
 |---|---|---|
 | `err` | `int` | — |
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 EVENT2_EXPORT_SYMBOL const char * evutil_gai_strerror ( int err )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`evutil_gai_strerror`](../net.lm2#L9280):**
+**Форма вызова [`evutil_gai_strerror`](../net.lm2#L11136):**
 
 ```lm2
 net\event\libevent\evutil_gai_strerror(input_err)
@@ -13663,10 +14295,12 @@ net\event\libevent\evutil_gai_strerror(input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nodename` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
-| `servname` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
-| `hints_in` | `c.lmx_network_extra_libevent_readonly_struct_evutil_addrinfo_b7b689cfd6` | — |
-| `res` | `c.lmx_network_extra_libevent_struct_evutil_addrinfo_be8f5ff9ee` | — |
+| `nodename` | `const_char_ptr` | — |
+| `servname` | `const_char_ptr` | — |
+| `hints_in` | `@const_struct_evutil_addrinfo` | — |
+| `res` | `@@struct_evutil_addrinfo` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_getaddrinfo ( const char * nodename , const char * servname , const struct evutil_addrinfo * hints_in , struct evutil_addrinfo * * res )
@@ -13680,9 +14314,9 @@ EVENT2_EXPORT_SYMBOL int evutil_getaddrinfo ( const char * nodename , const char
 
 Неблокирующий вариант см. в evdns_getaddrinfo.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evutil_getaddrinfo`](../net.lm2#L9457):**
+**Форма вызова [`evutil_getaddrinfo`](../net.lm2#L11189):**
 
 ```lm2
 net\event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
@@ -13700,8 +14334,10 @@ net\event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `c.lmx_network_extra_libevent_struct_evutil_monotonic_timer_98e34f0269` | — |
-| `tp` | `c.lmx_network_extra_libevent_struct_timeval_ec4082b56b` | — |
+| `timer` | `@struct_evutil_monotonic_timer` | — |
+| `tp` | `@struct_timeval` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_gettime_monotonic ( struct evutil_monotonic_timer * timer , struct timeval * tp )
@@ -13713,9 +14349,9 @@ EVENT2_EXPORT_SYMBOL int evutil_gettime_monotonic ( struct evutil_monotonic_time
 
 Запрос текущего монотонного времени
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evutil_gettime_monotonic`](../net.lm2#L12934):**
+**Форма вызова [`evutil_gettime_monotonic`](../net.lm2#L15048):**
 
 ```lm2
 net\event\libevent\evutil_gettime_monotonic(input_timer input_tp)
@@ -13733,16 +14369,18 @@ net\event\libevent\evutil_gettime_monotonic(input_timer input_tp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tv` | `c.lmx_network_extra_libevent_struct_timeval_ec4082b56b` | — |
-| `tz` | `c.lmx_network_extra_libevent_struct_timezone_b0a6b91fbc` | — |
+| `tv` | `@struct_timeval` | — |
+| `tz` | `@struct_timezone` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_gettimeofday ( struct timeval * tv , struct timezone * tz )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evutil_gettimeofday`](../net.lm2#L12946):**
+**Форма вызова [`evutil_gettimeofday`](../net.lm2#L15060):**
 
 ```lm2
 net\event\libevent\evutil_gettimeofday(input_tv input_tz)
@@ -13763,9 +14401,11 @@ net\event\libevent\evutil_gettimeofday(input_tv input_tz)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `af` | `int` | — |
-| `src` | `c.lmx_network_extra_libevent_readonly_void_d5de575cbe` | — |
+| `src` | `const_void_ptr` | — |
 | `dst` | `@char` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evutil_inet_ntop ( int af , const void * src , char * dst , size_t len )
@@ -13773,9 +14413,9 @@ EVENT2_EXPORT_SYMBOL const char * evutil_inet_ntop ( int af , const void * src ,
 
 Замена inet_ntop для платформ, на которых он отсутствует.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`evutil_inet_ntop`](../net.lm2#L13056):**
+**Форма вызова [`evutil_inet_ntop`](../net.lm2#L11524):**
 
 ```lm2
 net\event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
@@ -13794,8 +14434,10 @@ net\event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `af` | `int` | — |
-| `src` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_inet_pton ( int af , const char * src , void * dst )
@@ -13803,9 +14445,9 @@ EVENT2_EXPORT_SYMBOL int evutil_inet_pton ( int af , const char * src , void * d
 
 Замена inet_pton для платформ, на которых он отсутствует.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evutil_inet_pton`](../net.lm2#L13008):**
+**Форма вызова [`evutil_inet_pton`](../net.lm2#L11490):**
 
 ```lm2
 net\event\libevent\evutil_inet_pton(input_af input_src input_dst)
@@ -13824,9 +14466,11 @@ net\event\libevent\evutil_inet_pton(input_af input_src input_dst)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `af` | `int` | — |
-| `src` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@` | — |
-| `indexp` | `@unsigned` | — |
+| `indexp` | `@uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_inet_pton_scope ( int af , const char * src , void * dst , unsigned * indexp )
@@ -13834,9 +14478,9 @@ EVENT2_EXPORT_SYMBOL int evutil_inet_pton_scope ( int af , const char * src , vo
 
 Вариант inet_pton, который также анализирует области IPv6. Публичный для модульных тестов. Нет причин звонить сюда напрямую.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evutil_inet_pton_scope`](../net.lm2#L13025):**
+**Форма вызова [`evutil_inet_pton_scope`](../net.lm2#L11507):**
 
 ```lm2
 net\event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_indexp)
@@ -13854,7 +14498,9 @@ net\event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_ind
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `c.evutil_socket_t` | Socket, для которого нужно включить режим ipv6only |
+| `sock` | `evutil_socket_t` | Socket, для которого нужно включить режим ipv6only |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_ipv6only ( evutil_socket_t sock )
@@ -13866,7 +14512,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_ipv6only ( evutil_socket_t so
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evutil_make_listen_socket_ipv6only`](../net.lm2#L7824):**
+**Форма вызова [`evutil_make_listen_socket_ipv6only`](../net.lm2#L11050):**
 
 ```lm2
 net\event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
@@ -13884,7 +14530,9 @@ net\event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `c.evutil_socket_t` | Розетку сделать многоразовой |
+| `sock` | `evutil_socket_t` | Розетку сделать многоразовой |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable ( evutil_socket_t sock )
@@ -13898,7 +14546,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable ( evutil_socket_t s
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evutil_make_listen_socket_reuseable`](../net.lm2#L7831):**
+**Форма вызова [`evutil_make_listen_socket_reuseable`](../net.lm2#L11057):**
 
 ```lm2
 net\event\libevent\evutil_make_listen_socket_reuseable(input_sock)
@@ -13916,7 +14564,9 @@ net\event\libevent\evutil_make_listen_socket_reuseable(input_sock)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `c.evutil_socket_t` | Розетку сделать многоразовой |
+| `sock` | `evutil_socket_t` | Розетку сделать многоразовой |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable_port ( evutil_socket_t sock )
@@ -13930,7 +14580,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable_port ( evutil_socke
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evutil_make_listen_socket_reuseable_port`](../net.lm2#L7838):**
+**Форма вызова [`evutil_make_listen_socket_reuseable_port`](../net.lm2#L11064):**
 
 ```lm2
 net\event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
@@ -13948,7 +14598,9 @@ net\event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `c.evutil_socket_t` | Розетка, которую нужно закрыть |
+| `sock` | `evutil_socket_t` | Розетка, которую нужно закрыть |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_make_socket_closeonexec ( evutil_socket_t sock )
@@ -13958,7 +14610,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_socket_closeonexec ( evutil_socket_t sock )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evutil_make_socket_closeonexec`](../net.lm2#L7846):**
+**Форма вызова [`evutil_make_socket_closeonexec`](../net.lm2#L11072):**
 
 ```lm2
 net\event\libevent\evutil_make_socket_closeonexec(input_sock)
@@ -13976,7 +14628,9 @@ net\event\libevent\evutil_make_socket_closeonexec(input_sock)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `c.evutil_socket_t` | socket сделать неблокирующим |
+| `sock` | `evutil_socket_t` | socket сделать неблокирующим |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_make_socket_nonblocking ( evutil_socket_t sock )
@@ -13986,7 +14640,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_socket_nonblocking ( evutil_socket_t sock )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evutil_make_socket_nonblocking`](../net.lm2#L7853):**
+**Форма вызова [`evutil_make_socket_nonblocking`](../net.lm2#L11079):**
 
 ```lm2
 net\event\libevent\evutil_make_socket_nonblocking(input_sock)
@@ -14004,7 +14658,9 @@ net\event\libevent\evutil_make_socket_nonblocking(input_sock)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `c.evutil_socket_t` | socket прослушивания для выполнения отложенного |
+| `sock` | `evutil_socket_t` | socket прослушивания для выполнения отложенного |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_make_tcp_listen_socket_deferred ( evutil_socket_t sock )
@@ -14016,7 +14672,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_tcp_listen_socket_deferred ( evutil_socket_
 
 **Результат:** 0 в случае успеха (независимо от того, поддерживается операция или нет), -1 в случае сбоя
 
-**Форма вызова [`evutil_make_tcp_listen_socket_deferred`](../net.lm2#L7861):**
+**Форма вызова [`evutil_make_tcp_listen_socket_deferred`](../net.lm2#L11087):**
 
 ```lm2
 net\event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
@@ -14034,7 +14690,7 @@ net\event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `timer` | `c.lmx_network_extra_libevent_struct_evutil_monotonic_timer_98e34f0269` | — |
+| `timer` | `@struct_evutil_monotonic_timer` | — |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evutil_monotonic_timer_free ( struct evutil_monotonic_timer * timer )
@@ -14044,9 +14700,9 @@ EVENT2_EXPORT_SYMBOL void evutil_monotonic_timer_free ( struct evutil_monotonic_
 
 Освободите структуру evutil_monotonic_timer.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evutil_monotonic_timer_free`](../net.lm2#L9212):**
+**Форма вызова [`evutil_monotonic_timer_free`](../net.lm2#L16600):**
 
 ```lm2
 net\event\libevent\evutil_monotonic_timer_free(input_timer)
@@ -14064,6 +14720,8 @@ net\event\libevent\evutil_monotonic_timer_free(input_timer)
 
 Без аргументов.
 
+**Тип результата LMX:** `@struct_evutil_monotonic_timer`.
+
 ```c
 EVENT2_EXPORT_SYMBOL struct evutil_monotonic_timer * evutil_monotonic_timer_new ( void )
 ```
@@ -14072,9 +14730,9 @@ EVENT2_EXPORT_SYMBOL struct evutil_monotonic_timer * evutil_monotonic_timer_new 
 
 Выделите новую структуру evutil_monotonic_timer.
 
-**Native result:** `struct evutil_monotonic_timer *`.
+**Нативный результат:** `struct evutil_monotonic_timer *`.
 
-**Форма вызова [`evutil_monotonic_timer_new`](../net.lm2#L13348):**
+**Форма вызова [`evutil_monotonic_timer_new`](../net.lm2#L15284):**
 
 ```lm2
 net\event\libevent\evutil_monotonic_timer_new()
@@ -14092,9 +14750,11 @@ net\event\libevent\evutil_monotonic_timer_new()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | string для анализа. |
-| `out` | `c.lmx_network_extra_libevent_struct_sockaddr_0213275181` | Структура sockaddr для хранения результата.  Вероятно, это должна быть структура sockaddr_storage. |
+| `str` | `const_char_ptr` | string для анализа. |
+| `out` | `@struct_sockaddr` | Структура sockaddr для хранения результата.  Вероятно, это должна быть структура sockaddr_storage. |
 | `outlen` | `@int` | pointer на число byte, которое буфер 'out' может безопасно вместить. При успехе по этому pointer записывается число byte, фактически использованных в 'out'. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_parse_sockaddr_port ( const char * str , struct sockaddr * out , int * outlen )
@@ -14113,7 +14773,7 @@ EVENT2_EXPORT_SYMBOL int evutil_parse_sockaddr_port ( const char * str , struct 
 
 **Результат:** -1, если адрес сформирован неправильно, если порт находится вне диапазона или если out недостаточно велик для хранения результата.  В противном случае в случае успеха возвращается 0.
 
-**Форма вызова [`evutil_parse_sockaddr_port`](../net.lm2#L9492):**
+**Форма вызова [`evutil_parse_sockaddr_port`](../net.lm2#L11349):**
 
 ```lm2
 net\event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
@@ -14131,7 +14791,7 @@ net\event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dat` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | buffer, полный мощного источника случайных чисел |
+| `dat` | `const_char_ptr` | buffer, полный мощного источника случайных чисел |
 | `datlen` | `size_t` | количество byte, которые нужно прочитать из datlen |
 
 ```c
@@ -14144,9 +14804,9 @@ EVENT2_EXPORT_SYMBOL void evutil_secure_rng_add_bytes ( const char * dat , size_
 
 Если вы вызываете эту function как _replacement_ для обычных источников энтропии, вам необходимо быть уверенным, что ваши входные данные содержат довольно большое количество сильной энтропии.  Сделать это чрезвычайно сложно: большинство людей, которые пытаются это сделать, ошибаются.  Берегись!
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evutil_secure_rng_add_bytes`](../net.lm2#L9563):**
+**Форма вызова [`evutil_secure_rng_add_bytes`](../net.lm2#L11361):**
 
 ```lm2
 net\event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
@@ -14175,9 +14835,9 @@ EVENT2_EXPORT_SYMBOL void evutil_secure_rng_get_bytes ( void * buf , size_t n )
 
 Текущие версии Libevent используют генератор случайных чисел на основе ARC4, задаваемый с использованием источника энтропии платформы (/dev/urandom в Unix-подобных системах; CryptGenRandom в Windows).  На самом деле это не так безопасно, как должно быть: ARC4 — довольно паршивый шифр, а текущая реализация обеспечивает лишь элементарную устойчивость к предсказанию и обратному отслеживанию.  Не используйте это для серьезных криптографических приложений.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`evutil_secure_rng_get_bytes`](../net.lm2#L13169):**
+**Форма вызова [`evutil_secure_rng_get_bytes`](../net.lm2#L11656):**
 
 ```lm2
 net\event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
@@ -14195,6 +14855,8 @@ net\event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_secure_rng_init ( void )
 ```
@@ -14205,9 +14867,9 @@ EVENT2_EXPORT_SYMBOL int evutil_secure_rng_init ( void )
 
 Обычно вам не нужно вызывать эту function из вашего собственного кода; Libevent самостоятельно заполнит RNG, когда ему понадобятся хорошие случайные числа.  Вам нужно вызывать его только в том случае, если (а) вы хотите double-проверить, что один из method заполнения действительно удался, или (б) вы планируете удалить возможность заполнения (путем chrooting, удаления возможностей или чего-то еще), и вы хотите убедиться, что заполнение произойдет до того, как ваша программа потеряет возможность это делать.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evutil_secure_rng_init`](../net.lm2#L13412):**
+**Форма вызова [`evutil_secure_rng_init`](../net.lm2#L15203):**
 
 ```lm2
 net\event\libevent\evutil_secure_rng_init()
@@ -14227,6 +14889,8 @@ net\event\libevent\evutil_secure_rng_init()
 |---|---|---|
 | `fname` | `@char` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_secure_rng_set_urandom_device_file ( char * fname )
 ```
@@ -14241,9 +14905,9 @@ EVENT2_EXPORT_SYMBOL int evutil_secure_rng_set_urandom_device_file ( char * fnam
 
 Этот файл имеет наш безопасный код PRNG.  На платформах, где есть arc4random(), мы просто используем это.  В противном случае мы включаем arc4random.c как набор статических function и слегка оборачиваем его.  Мы не раскрываем API arc4random*(), потому что А) они не находятся в нашем namespace и Б) нехорошо называть свои API в честь их реализации.  Мы храним их в отдельном файле, чтобы другие люди могли вырвать их и использовать для чего угодно.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evutil_secure_rng_set_urandom_device_file`](../net.lm2#L13502):**
+**Форма вызова [`evutil_secure_rng_set_urandom_device_file`](../net.lm2#L15358):**
 
 ```lm2
 net\event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
@@ -14263,10 +14927,12 @@ net\event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
 |---|---|---|
 | `buf` | `@char` | — |
 | `buflen` | `size_t` | — |
-| `format` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_snprintf ( char * buf , size_t buflen , const char * format , ... ) __attribute__ ( ( format ( printf , 3 , 4 ) ) )
@@ -14274,7 +14940,7 @@ EVENT2_EXPORT_SYMBOL int evutil_snprintf ( char * buf , size_t buflen , const ch
 
 Замена snprintf для обеспечения согласованного поведения на платформах, для которых return value snprintf не соответствует C99.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `evutil_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -14288,9 +14954,11 @@ EVENT2_EXPORT_SYMBOL int evutil_snprintf ( char * buf , size_t buflen , const ch
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sa1` | `c.lmx_network_extra_libevent_readonly_struct_sockaddr_d827372134` | — |
-| `sa2` | `c.lmx_network_extra_libevent_readonly_struct_sockaddr_d827372134` | — |
+| `sa1` | `@const_struct_sockaddr` | — |
+| `sa2` | `@const_struct_sockaddr` | — |
 | `include_port` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_sockaddr_cmp ( const struct sockaddr * sa1 , const struct sockaddr * sa2 , int include_port )
@@ -14298,9 +14966,9 @@ EVENT2_EXPORT_SYMBOL int evutil_sockaddr_cmp ( const struct sockaddr * sa1 , con
 
 Сравните два sockaddr; верните 0, если они равны, или меньше 0, если sa1 предшествует sa2, или больше 0, если sa1 следует за sa2. Если include_port соответствует истине, учитывайте не только address, но и порт. Реализовано только для address AF_INET и AF_INET6. Не гарантируется, что порядок будет оставаться одинаковым в разных версиях Libevent.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evutil_sockaddr_cmp`](../net.lm2#L9683):**
+**Форма вызова [`evutil_sockaddr_cmp`](../net.lm2#L11797):**
 
 ```lm2
 net\event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
@@ -14320,6 +14988,8 @@ net\event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
 |---|---|---|
 | `errcode` | `int` | — |
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 EVENT2_EXPORT_SYMBOL const char * evutil_socket_error_to_string ( int errcode )
 ```
@@ -14328,9 +14998,9 @@ EVENT2_EXPORT_SYMBOL const char * evutil_socket_error_to_string ( int errcode )
 
 Эквивалентно strerror, но для ошибок socket Windows.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`evutil_socket_error_to_string`](../net.lm2#L9290):**
+**Форма вызова [`evutil_socket_error_to_string`](../net.lm2#L11146):**
 
 ```lm2
 net\event\libevent\evutil_socket_error_to_string(input_errcode)
@@ -14348,7 +15018,9 @@ net\event\libevent\evutil_socket_error_to_string(input_errcode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sock` | `c.evutil_socket_t` | — |
+| `sock` | `evutil_socket_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_socket_geterror ( evutil_socket_t sock )
@@ -14356,9 +15028,9 @@ EVENT2_EXPORT_SYMBOL int evutil_socket_geterror ( evutil_socket_t sock )
 
 Возвращает самую последнюю ошибку socket, произошедшую при Sock.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evutil_socket_geterror`](../net.lm2#L7867):**
+**Форма вызова [`evutil_socket_geterror`](../net.lm2#L11093):**
 
 ```lm2
 net\event\libevent\evutil_socket_geterror(input_sock)
@@ -14379,7 +15051,9 @@ net\event\libevent\evutil_socket_geterror(input_sock)
 | `d` | `int` | — |
 | `type` | `int` | — |
 | `protocol` | `int` | — |
-| `sv` | `c.lmx_network_extra_libevent_evutil_socket_t_2_82db32f2e4` | — |
+| `sv` | `evutil_socket_t_array_2` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_socketpair ( int d , int type , int protocol , evutil_socket_t sv [ 2 ] )
@@ -14393,9 +15067,9 @@ EVENT2_EXPORT_SYMBOL int evutil_socketpair ( int d , int type , int protocol , e
 
 parameter и return value такие же, как для сокетной пары().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evutil_socketpair`](../net.lm2#L13073):**
+**Форма вызова [`evutil_socketpair`](../net.lm2#L11560):**
 
 ```lm2
 net\event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
@@ -14413,9 +15087,11 @@ net\event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
+| `s` | `const_char_ptr` | — |
 | `endptr` | `@@char` | — |
 | `base` | `int` | — |
+
+**Тип результата LMX:** `ev_int64_t`.
 
 ```c
 EVENT2_EXPORT_SYMBOL ev_int64_t evutil_strtoll ( const char * s , char * * endptr , int base )
@@ -14423,9 +15099,9 @@ EVENT2_EXPORT_SYMBOL ev_int64_t evutil_strtoll ( const char * s , char * * endpt
 
 Анализируйте битовое значение 64 из string. argument такие же, как и для стртола.
 
-**Native result:** `ev_int64_t`.
+**Нативный результат:** `ev_int64_t`.
 
-**Форма вызова [`evutil_strtoll`](../net.lm2#L9551):**
+**Форма вызова [`evutil_strtoll`](../net.lm2#L11308):**
 
 ```lm2
 net\event\libevent\evutil_strtoll(input_s input_endptr input_base)
@@ -14445,8 +15121,10 @@ net\event\libevent\evutil_strtoll(input_s input_endptr input_base)
 |---|---|---|
 | `buf` | `@char` | — |
 | `buflen` | `size_t` | — |
-| `format` | `c.lmx_network_extra_libevent_readonly_char_2eba6d01ba` | — |
-| `ap` | `c.va_list` | — |
+| `format` | `const_char_ptr` | — |
+| `ap` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_vsnprintf ( char * buf , size_t buflen , const char * format , va_list ap ) __attribute__ ( ( format ( printf , 3 , 0 ) ) )
@@ -14454,9 +15132,9 @@ EVENT2_EXPORT_SYMBOL int evutil_vsnprintf ( char * buf , size_t buflen , const c
 
 Замена vsnprintf для обеспечения согласованного поведения на платформах, для которых return value snprintf не соответствует C99.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`evutil_vsnprintf`](../net.lm2#L13204):**
+**Форма вызова [`evutil_vsnprintf`](../net.lm2#L11691):**
 
 ```lm2
 net\event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap)
@@ -14486,9 +15164,9 @@ EVENT2_EXPORT_SYMBOL void libevent_global_shutdown ( void )
 
 Эту function следует вызывать только в том случае, если другие function Libevent вызываться не будут, например, при правильном выходе из программы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`libevent_global_shutdown`](../net.lm2#L13479):**
+**Форма вызова [`libevent_global_shutdown`](../net.lm2#L15335):**
 
 ```lm2
 net\event\libevent\libevent_global_shutdown()

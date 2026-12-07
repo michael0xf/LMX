@@ -10,11 +10,11 @@ Group: `document\binary`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| CMP | [Help](../../docs/core_catalog/bindings/archives_cmp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L604) | Read and write MessagePack through caller-supplied I/O callbacks. |
-| MPack | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L2466) | MessagePack readers, writers, tags and trees. |
-| Nanopb | [Help](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L7227) | Small Protocol Buffers encoder/decoder using generated message descriptors and bounded streams. |
-| QCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L7817) | CBOR encoding and decoding with semantic tags. |
-| TinyCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L14425) | A compact CBOR encoder and decoder with caller-supplied memory buffers and explicit error results. |
+| CMP | [Help](../../docs/core_catalog/bindings/archives_cmp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L644) | Read and write MessagePack through caller-supplied I/O callbacks. |
+| MPack | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L2566) | MessagePack readers, writers, tags and trees. |
+| Nanopb | [Help](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L7597) | Small Protocol Buffers encoder/decoder using generated message descriptors and bounded streams. |
+| QCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L8297) | CBOR encoding and decoding with semantic tags. |
+| TinyCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L15115) | A compact CBOR encoder and decoder with caller-supplied memory buffers and explicit error results. |
 
 ## Operations by purpose
 
@@ -44,9 +44,9 @@ A context connects a format to byte input, output storage and error handling. CM
 | `error`, `read`, `write`, `skip`, `context` | I/O, error and teardown callbacks with user context; close_when_done controls closure of the supplied file stream. |
 | `str`, `bytes`, `message`, `format`, `varargs`, `print`, `istream`, `ostream` | Message text/bytes, a diagnostic-output format or a Nanopb stream/field description. Flags selects operation mode; uErr is a QCBOR error code to store. |
 
-- [`document\binary\cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L14433)
+- [`document\binary\cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L15153)
 
-  **Call shape [`cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L14433):**
+  **Call shape [`cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L15153):**
 
   ```lm2
   document\binary\tinycbor\cbor_error_string(input_error)
@@ -58,11 +58,11 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_af53907239dc3b15).
 
-- [`document\binary\cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15001)
+- [`document\binary\cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15271)
 
   Initializes the CBOR parser for parsing `size` bytes beginning at \a buffer. Parsing will use flags set in `flags.` The iterator to the first element is returned in `it.`
 
-  **Call shape [`cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15001):**
+  **Call shape [`cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15271):**
 
   ```lm2
   document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
@@ -74,11 +74,11 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_7bc3525d35c88fd2).
 
-- [`document\binary\cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1602)
+- [`document\binary\cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1139)
 
   Initializes a CMP context
 
-  **Call shape [`cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1602):**
+  **Call shape [`cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1139):**
 
   ```lm2
   document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
@@ -90,11 +90,11 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_3fede6602bf80f33).
 
-- [`document\binary\cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2163)
+- [`document\binary\cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2157)
 
   Returns the MessagePack version employed by CMP
 
-  **Call shape [`cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2163):**
+  **Call shape [`cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2157):**
 
   ```lm2
   document\binary\cmp\cmp_mp_version()
@@ -106,11 +106,11 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_08f8746b69de6589).
 
-- [`document\binary\cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2214)
+- [`document\binary\cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2174)
 
   Returns a string description of a CMP context's error
 
-  **Call shape [`cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2214):**
+  **Call shape [`cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2174):**
 
   ```lm2
   document\binary\cmp\cmp_strerror(input_ctx)
@@ -122,11 +122,11 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_09dcba533d2ecf6b).
 
-- [`document\binary\cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2169)
+- [`document\binary\cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2163)
 
   Returns CMP's version
 
-  **Call shape [`cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2169):**
+  **Call shape [`cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2163):**
 
   ```lm2
   document\binary\cmp\cmp_version()
@@ -138,11 +138,11 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_481dd9eb7c705fb6).
 
-- [`document\binary\mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2535)
+- [`document\binary\mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2584)
 
   Implement this and define `MPACK_CUSTOM_ASSERT` to use a custom assertion function.
 
-  **Call shape [`mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2535):**
+  **Call shape [`mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2584):**
 
   ```lm2
   document\binary\mpack\mpack_assert_fail(input_message)
@@ -154,11 +154,11 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fc6b05a21c9a44cf).
 
-- [`document\binary\mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2542)
+- [`document\binary\mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2591)
 
   If we have a custom assert handler, break wraps it by default. This allows users of MPack to only implement mpack_assert_fail() without having to worry about the difference between assert and break.
 
-  **Call shape [`mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2542):**
+  **Call shape [`mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2591):**
 
   ```lm2
   document\binary\mpack\mpack_break_hit(input_message)
@@ -178,11 +178,11 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_dd858b6825ec94b2).
 
-- [`document\binary\mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L2682)
+- [`document\binary\mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L5545)
 
   Converts an MPack error to a string. This function returns an empty string when MPACK_DEBUG is not set.
 
-  **Call shape [`mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L2682):**
+  **Call shape [`mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L5545):**
 
   ```lm2
   document\binary\mpack\mpack_error_to_string(input_error)
@@ -194,9 +194,9 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f23c0e829806d130).
 
-- [`document\binary\mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3689)
+- [`document\binary\mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3307)
 
-  **Call shape [`mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3689):**
+  **Call shape [`mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3307):**
 
   ```lm2
   document\binary\mpack\mpack_print_file_callback(input_context input_data input_count)
@@ -208,9 +208,9 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fb9c78e4683bccee).
 
-- [`document\binary\mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L5953)
+- [`document\binary\mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L6215)
 
-  **Call shape [`mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L5953):**
+  **Call shape [`mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L6215):**
 
   ```lm2
   document\binary\mpack\mpack_print_flush(input_print)
@@ -222,11 +222,11 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fe2a7213dfc5307b).
 
-- [`document\binary\mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L3206)
+- [`document\binary\mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2798)
 
   Returns true if the given string has no null bytes.
 
-  **Call shape [`mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L3206):**
+  **Call shape [`mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2798):**
 
   ```lm2
   document\binary\mpack\mpack_str_check_no_null(input_str input_bytes)
@@ -238,11 +238,11 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e929009c2c9d9af3).
 
-- [`document\binary\mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L3213)
+- [`document\binary\mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L2805)
 
   Returns true if the given UTF-8 string is valid.
 
-  **Call shape [`mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L3213):**
+  **Call shape [`mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L2805):**
 
   ```lm2
   document\binary\mpack\mpack_utf8_check(input_str input_bytes)
@@ -254,11 +254,11 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_bbbb000d8d92d23f).
 
-- [`document\binary\mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L3220)
+- [`document\binary\mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2812)
 
   Returns true if the given UTF-8 string is valid and contains no null characters.
 
-  **Call shape [`mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L3220):**
+  **Call shape [`mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2812):**
 
   ```lm2
   document\binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
@@ -270,9 +270,9 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_cb79da0415c2c689).
 
-- [`document\binary\pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L7469)
+- [`document\binary\pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L7902)
 
-  **Call shape [`pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L7469):**
+  **Call shape [`pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L7902):**
 
   ```lm2
   document\binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
@@ -284,11 +284,11 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_3eab66be499737ff).
 
-- [`document\binary\pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7236)
+- [`document\binary\pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7606)
 
   Validate UTF-8 text string
 
-  **Call shape [`pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7236):**
+  **Call shape [`pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7606):**
 
   ```lm2
   document\binary\nanopb\pb_validate_utf8(input_s)
@@ -300,7 +300,7 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_a91b7bd7b30e865e).
 
-- [`document\binary\qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L7853)
+- [`document\binary\qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L8349)
 
   Get string describing an error code.
 
@@ -311,7 +311,7 @@ A context connects a format to byte input, output storage and error handling. CM
   for formatting, but this is only a diagnostic and the only
   consequence is the wrong description.
 
-  **Call shape [`qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L7853):**
+  **Call shape [`qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L8349):**
 
   ```lm2
   document\binary\qcbor\qcbor_err_to_str(input_uErr)
@@ -331,7 +331,7 @@ Read the MessagePack specification version supported by this CMP snapshot.
 ```lm2
 Examples:
     usage:
-        return: c.uint32_t
+        return: uint32_t
         run:
             return: document\binary\cmp_mp_version()
 ```
@@ -344,7 +344,7 @@ C99Help_archives_cmp\Examples\usage\run()
 
 The check expects the native result: `5`.
 
-[LMX example](../../docs/core_catalog/bindings/archives_cmp.help.lm2#L40) · [LMX test](../../docs/core_catalog/bindings/archives_cmp.help.lm2#L52)
+[LMX example](../../docs/core_catalog/bindings/archives_cmp.help.lm2#L41) · [LMX test](../../docs/core_catalog/bindings/archives_cmp.help.lm2#L53)
 
 Test execution status: `NOT_RUN`.
 
@@ -359,11 +359,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 | `data`, `length`, `max_bytes`, `max_message_size`, `max_message_nodes`, `node_pool`, `node_pool_count` | Input/output storage with its length; MPack limits bound message size and node count, while node_pool supplies preallocated nodes. |
 | `context`, `error`, `filename`, `read`, `read_fn`, `error_fn`, `teardown`, `stdfile` | I/O, error and teardown callbacks with user context; close_when_done controls closure of the supplied file stream. |
 
-- [`document\binary\UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13069)
+- [`document\binary\UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13551)
 
   Advance the amount output assuming it was written by the caller.
 
-  **Call shape [`UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13069):**
+  **Call shape [`UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13551):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
@@ -375,9 +375,9 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_158568affc2b0550).
 
-- [`document\binary\mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4954)
+- [`document\binary\mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4706)
 
-  **Call shape [`mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4954):**
+  **Call shape [`mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4706):**
 
   ```lm2
   document\binary\mpack\mpack_track_peek_element(input_track input_read)
@@ -389,11 +389,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_85e623e5fbcb75d3).
 
-- [`document\binary\mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6433)
+- [`document\binary\mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6695)
 
   Returns the custom context for tree callbacks.
 
-  **Call shape [`mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6433):**
+  **Call shape [`mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6695):**
 
   ```lm2
   document\binary\mpack\mpack_tree_context(input_tree)
@@ -405,11 +405,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ea234ce4878c7653).
 
-- [`document\binary\mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6397)
+- [`document\binary\mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6649)
 
   Destroys the tree.
 
-  **Call shape [`mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6397):**
+  **Call shape [`mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6649):**
 
   ```lm2
   document\binary\mpack\mpack_tree_destroy(input_tree)
@@ -421,11 +421,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d82bd3f9b9389285).
 
-- [`document\binary\mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6403)
+- [`document\binary\mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6655)
 
   Returns the error state of the tree.
 
-  **Call shape [`mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6403):**
+  **Call shape [`mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6655):**
 
   ```lm2
   document\binary\mpack\mpack_tree_error(input_tree)
@@ -437,11 +437,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4ff9db1471756334).
 
-- [`document\binary\mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5088)
+- [`document\binary\mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4801)
 
   Places the tree in the given error state, calling the error callback if one is set.
 
-  **Call shape [`mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5088):**
+  **Call shape [`mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4801):**
 
   ```lm2
   document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
@@ -453,11 +453,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8e68a095e8fb8e30).
 
-- [`document\binary\mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L5028)
+- [`document\binary\mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L4741)
 
   Deprecated.
 
-  **Call shape [`mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L5028):**
+  **Call shape [`mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L4741):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
@@ -469,11 +469,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b5f4785bd744c09f).
 
-- [`document\binary\mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L5036)
+- [`document\binary\mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L4749)
 
   Initializes a tree parser with the given data.
 
-  **Call shape [`mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L5036):**
+  **Call shape [`mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L4749):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
@@ -485,11 +485,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b9db04ab02eec767).
 
-- [`document\binary\mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L5096)
+- [`document\binary\mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L4809)
 
   Initializes an MPack tree directly into an error state. Use this if you are writing a wrapper to another <tt>mpack_tree_init*()</tt> function which can fail its setup.
 
-  **Call shape [`mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L5096):**
+  **Call shape [`mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L4809):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init_error(input_tree input_error)
@@ -501,11 +501,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ed9fb60c06aea73e).
 
-- [`document\binary\mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L5049)
+- [`document\binary\mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L4762)
 
   Deprecated.
 
-  **Call shape [`mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L5049):**
+  **Call shape [`mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L4762):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
@@ -517,11 +517,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_89b5ec8723c3ebc8).
 
-- [`document\binary\mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5058)
+- [`document\binary\mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L4771)
 
   Initializes a tree to parse the given file. The tree must be destroyed with mpack_tree_destroy(), even if parsing fails.
 
-  **Call shape [`mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5058):**
+  **Call shape [`mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L4771):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
@@ -533,11 +533,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e000073b4aad11ac).
 
-- [`document\binary\mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L5076)
+- [`document\binary\mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L4789)
 
   Initializes a tree parser with the given data, using the given node data pool to store the results.
 
-  **Call shape [`mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L5076):**
+  **Call shape [`mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L4789):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
@@ -549,11 +549,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_93e2e3aadc3dcf0d).
 
-- [`document\binary\mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5168)
+- [`document\binary\mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4881)
 
   Initializes a tree to parse the given libc FILE. This can be used to read from stdin, or from a file opened separately.
 
-  **Call shape [`mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5168):**
+  **Call shape [`mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4881):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
@@ -565,11 +565,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4e18b47ce8fa9e08).
 
-- [`document\binary\mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L5126)
+- [`document\binary\mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L4839)
 
   Initializes a tree parser from an unbounded stream, or a stream of unknown length.
 
-  **Call shape [`mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L5126):**
+  **Call shape [`mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L4839):**
 
   ```lm2
   document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
@@ -581,11 +581,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2428ea94225aa229).
 
-- [`document\binary\mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6452)
+- [`document\binary\mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6714)
 
   Parses a MessagePack message into a tree of immutable nodes.
 
-  **Call shape [`mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6452):**
+  **Call shape [`mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6714):**
 
   ```lm2
   document\binary\mpack\mpack_tree_parse(input_tree)
@@ -597,11 +597,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_eef4ec5a7dc3f07d).
 
-- [`document\binary\mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6423)
+- [`document\binary\mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6675)
 
   Returns the root node of the tree, if the tree is not in an error state. Returns a nil node otherwise.
 
-  **Call shape [`mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6423):**
+  **Call shape [`mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6675):**
 
   ```lm2
   document\binary\mpack\mpack_tree_root(input_tree)
@@ -613,11 +613,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f8e99d1f938a5226).
 
-- [`document\binary\mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L5150)
+- [`document\binary\mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L4863)
 
   Sets the custom pointer to pass to the tree callbacks, such as teardown.
 
-  **Call shape [`mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L5150):**
+  **Call shape [`mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L4863):**
 
   ```lm2
   document\binary\mpack\mpack_tree_set_context(input_tree input_context)
@@ -629,11 +629,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c805ded352b63f2f).
 
-- [`document\binary\mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5108)
+- [`document\binary\mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L4821)
 
   Sets the error function to call when an error is flagged on the tree.
 
-  **Call shape [`mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5108):**
+  **Call shape [`mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L4821):**
 
   ```lm2
   document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
@@ -645,11 +645,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7c545f350576b7e9).
 
-- [`document\binary\mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L5195)
+- [`document\binary\mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L4908)
 
   Sets the maximum byte size and maximum number of nodes allowed per message.
 
-  **Call shape [`mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L5195):**
+  **Call shape [`mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L4908):**
 
   ```lm2
   document\binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
@@ -661,11 +661,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_cffb990a5e1d2993).
 
-- [`document\binary\mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5138)
+- [`document\binary\mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4851)
 
   Sets the teardown function to call when the tree is destroyed.
 
-  **Call shape [`mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5138):**
+  **Call shape [`mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4851):**
 
   ```lm2
   document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
@@ -677,11 +677,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c2bc267336e27c1a).
 
-- [`document\binary\mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6443)
+- [`document\binary\mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6705)
 
   Returns the size in bytes of the current parsed message.
 
-  **Call shape [`mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6443):**
+  **Call shape [`mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6705):**
 
   ```lm2
   document\binary\mpack\mpack_tree_size(input_tree)
@@ -693,11 +693,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a5ac14d4475c244a).
 
-- [`document\binary\mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6387)
+- [`document\binary\mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6685)
 
   Attempts to parse a MessagePack message from a non-blocking stream into a tree of immutable nodes.
 
-  **Call shape [`mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6387):**
+  **Call shape [`mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6685):**
 
   ```lm2
   document\binary\mpack\mpack_tree_try_parse(input_tree)
@@ -709,11 +709,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b06c3d134583060c).
 
-- [`document\binary\pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7320)
+- [`document\binary\pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7740)
 
   Initialize the field iterator structure to beginning. Returns false if the message type is empty.
 
-  **Call shape [`pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7320):**
+  **Call shape [`pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7740):**
 
   ```lm2
   document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
@@ -725,11 +725,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_eb471c4867fb7323).
 
-- [`document\binary\pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7305)
+- [`document\binary\pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7725)
 
   Same as pb_field_iter_begin(), but for const message pointer. Note that the pointers in pb_field_iter_t will be non-const but shouldn't be written to when using these functions.
 
-  **Call shape [`pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7305):**
+  **Call shape [`pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7725):**
 
   ```lm2
   document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
@@ -741,11 +741,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_b893e321c12cd883).
 
-- [`document\binary\pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7346)
+- [`document\binary\pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7753)
 
   Get a field iterator for extension field.
 
-  **Call shape [`pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7346):**
+  **Call shape [`pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7753):**
 
   ```lm2
   document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
@@ -757,9 +757,9 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_578b259e10b59f75).
 
-- [`document\binary\pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7289)
+- [`document\binary\pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7709)
 
-  **Call shape [`pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7289):**
+  **Call shape [`pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7709):**
 
   ```lm2
   document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
@@ -771,11 +771,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_3eb6e85baedeaa3d).
 
-- [`document\binary\pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7333)
+- [`document\binary\pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7766)
 
   Advance the iterator until it points at a field with the given tag. Returns false if no such field exists.
 
-  **Call shape [`pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7333):**
+  **Call shape [`pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7766):**
 
   ```lm2
   document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
@@ -787,11 +787,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_9b9ee467dc069452).
 
-- [`document\binary\pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L7716)
+- [`document\binary\pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L8196)
 
   Find a field with type PB_LTYPE_EXTENSION, or return false if not found. There can be only one extension range field per message.
 
-  **Call shape [`pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L7716):**
+  **Call shape [`pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L8196):**
 
   ```lm2
   document\binary\nanopb\pb_field_iter_find_extension(input_iter)
@@ -803,11 +803,11 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_0ce51e3e884ffe94).
 
-- [`document\binary\pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L7722)
+- [`document\binary\pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L8202)
 
   Advance the iterator to the next field. Returns false when the iterator wraps back to the first field.
 
-  **Call shape [`pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L7722):**
+  **Call shape [`pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L8202):**
 
   ```lm2
   document\binary\nanopb\pb_field_iter_next(input_iter)

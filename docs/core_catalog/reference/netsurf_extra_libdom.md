@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/netsurf_extra_libdom.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\dom](../bindings/document.lm2#L24451).
+Адаптеры: [document\dom](../bindings/document.lm2#L26473).
 
 Версия: `0.4.2`.
 Записей: **1286**; кандидатов вызова: **790**; scalar prototypes: **0**.

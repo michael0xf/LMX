@@ -4,6 +4,7 @@ C99Help_systems_lz4:
     []char: component "systems:lz4"
     []char: revision "2026-12-06"
     []char: adapterFile "archive.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/systems_lz4.lmx"
     []char: methodGuide "help/systems_lz4.md#method-capi_0ee85d15bc2c0093"
     Brief:

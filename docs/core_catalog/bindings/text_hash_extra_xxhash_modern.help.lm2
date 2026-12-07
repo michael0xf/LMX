@@ -4,6 +4,7 @@ C99Help_text_hash_extra_xxhash_modern:
     []char: component "text_hash_extra:xxhash_modern"
     []char: revision "2026-12-06"
     []char: adapterFile "hash.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/text_hash_extra_xxhash_modern.lmx"
     []char: methodGuide "help/text_hash_extra_xxhash_modern.md#method-capi_327485432ae5d732"
     Brief:
@@ -13,8 +14,8 @@ C99Help_text_hash_extra_xxhash_modern:
         []char: nativeSymbol "XXH32"
         []char: cDeclaration "XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32 ( const void * input , size_t length , XXH32_hash_t seed )"
         []char: nativeResult "XXH_PUREF XXH32_hash_t"
-        []char: resultModel "c.lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766"
-        []char: adapterResult "c.lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766"
+        []char: resultModel "XXH_PUREF_XXH32_hash_t"
+        []char: adapterResult "XXH_PUREF_XXH32_hash_t"
         []char: version "0.8.4"
         []char: license "BSD-2-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -49,10 +50,10 @@ C99Help_text_hash_extra_xxhash_modern:
     ---
     Examples:
         usage:
-            c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e: input
+            const_void_ptr: input
             size_t: length
-            c.XXH32_hash_t: seed
-            return: c.lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766
+            hash\xxhash_modern\XXH32_hash_t: seed
+            return: hash\xxhash_modern\XXH_PUREF_XXH32_hash_t
             run:
                 return: hash\XXH32(input length seed)
     ---
@@ -64,15 +65,15 @@ C99Help_text_hash_extra_xxhash_modern:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Hash the three ASCII bytes abc with XXH32 seed zero."
         behavior:
-            c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e: input
+            const_void_ptr: input
             size_t: length
-            c.XXH32_hash_t: seed
+            hash\xxhash_modern\XXH32_hash_t: seed
             return: int
             check:
-                c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e: input00_00 input
+                const_void_ptr: input00_00 input
                 size_t: input00_01 length
-                c.XXH32_hash_t: input00_02 seed
-                c.lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766: actual00 C99Help_text_hash_extra_xxhash_modern\Examples\usage\run(input00_00 input00_01 input00_02)
+                hash\xxhash_modern\XXH32_hash_t: input00_02 seed
+                hash\xxhash_modern\XXH_PUREF_XXH32_hash_t: actual00 C99Help_text_hash_extra_xxhash_modern\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (852579327)
                     return: 0
                 return: 1

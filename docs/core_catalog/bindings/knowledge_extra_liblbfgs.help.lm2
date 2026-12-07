@@ -4,6 +4,7 @@ C99Help_knowledge_extra_liblbfgs:
     []char: component "knowledge_extra:liblbfgs"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/knowledge_extra_liblbfgs.lmx"
     []char: methodGuide "help/knowledge_extra_liblbfgs.md#method-capi_3269b6dba5e31cab"
     Brief:
@@ -61,17 +62,17 @@ C99Help_knowledge_extra_liblbfgs:
             []char: meaning "Live parameter struct initialized with lbfgs_parameter_init, leaving default epsilon and orthantwise_c=0."
     ---
     Contracts:
-        ObserveObjective :: (int: input0; @c.lbfgsfloatval_t: input1; @c.lbfgsfloatval_t: input2; c.lbfgs_evaluate_t: input3; c.lbfgs_progress_t: input4; @: input5; @c.lbfgs_parameter_t: input6; int: nativeResult; return: double)
+        ObserveObjective :: (int: input0; @math\optimize\liblbfgs\lbfgsfloatval_t: input1; @math\optimize\liblbfgs\lbfgsfloatval_t: input2; math\optimize\liblbfgs\lbfgs_evaluate_t: input3; math\optimize\liblbfgs\lbfgs_progress_t: input4; @: input5; @math\optimize\liblbfgs\lbfgs_parameter_t: input6; int: nativeResult; return: double)
     ---
     Examples:
         usage:
             int: n
-            @c.lbfgsfloatval_t: x
-            @c.lbfgsfloatval_t: ptr_fx
-            c.lbfgs_evaluate_t: proc_evaluate
-            c.lbfgs_progress_t: proc_progress
+            @math\optimize\liblbfgs\lbfgsfloatval_t: x
+            @math\optimize\liblbfgs\lbfgsfloatval_t: ptr_fx
+            math\optimize\liblbfgs\lbfgs_evaluate_t: proc_evaluate
+            math\optimize\liblbfgs\lbfgs_progress_t: proc_progress
             @: instance
-            @c.lbfgs_parameter_t: param
+            @math\optimize\liblbfgs\lbfgs_parameter_t: param
             return: int
             run:
                 return: math\optimize\lbfgs(n x ptr_fx proc_evaluate proc_progress instance param)
@@ -90,24 +91,24 @@ C99Help_knowledge_extra_liblbfgs:
             []char: expected "0.0"
         behavior:
             int: n
-            @c.lbfgsfloatval_t: x
-            @c.lbfgsfloatval_t: ptr_fx
-            c.lbfgs_evaluate_t: proc_evaluate
-            c.lbfgs_progress_t: proc_progress
+            @math\optimize\liblbfgs\lbfgsfloatval_t: x
+            @math\optimize\liblbfgs\lbfgsfloatval_t: ptr_fx
+            math\optimize\liblbfgs\lbfgs_evaluate_t: proc_evaluate
+            math\optimize\liblbfgs\lbfgs_progress_t: proc_progress
             @: instance
-            @c.lbfgs_parameter_t: param
+            @math\optimize\liblbfgs\lbfgs_parameter_t: param
             @C99Help_knowledge_extra_liblbfgs\Contracts\ObserveObjective: observeObjective
             return: int
             check:
                 throws: copy(@observeObjective\throws)
                 @C99Help_knowledge_extra_liblbfgs\Contracts\ObserveObjective: savedObjective observeObjective
                 int: input00_00 n
-                @c.lbfgsfloatval_t: input00_01 x
-                @c.lbfgsfloatval_t: input00_02 ptr_fx
-                c.lbfgs_evaluate_t: input00_03 proc_evaluate
-                c.lbfgs_progress_t: input00_04 proc_progress
+                @math\optimize\liblbfgs\lbfgsfloatval_t: input00_01 x
+                @math\optimize\liblbfgs\lbfgsfloatval_t: input00_02 ptr_fx
+                math\optimize\liblbfgs\lbfgs_evaluate_t: input00_03 proc_evaluate
+                math\optimize\liblbfgs\lbfgs_progress_t: input00_04 proc_progress
                 @: input00_05 instance
-                @c.lbfgs_parameter_t: input00_06 param
+                @math\optimize\liblbfgs\lbfgs_parameter_t: input00_06 param
                 int: actual00 C99Help_knowledge_extra_liblbfgs\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06)
                 if: actual00 != (2)
                     return: 0

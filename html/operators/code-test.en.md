@@ -12,7 +12,7 @@ An assertion compares an observed value with an expectation and records a mismat
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/code.lm2#L2325) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/code.lm2#L2635) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Contents
 
@@ -61,13 +61,13 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_878c41950e712463).
 
-- [`code\test\SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L2981)
+- [`code\test\SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L3535)
 
   Converts the current assert summary state to a test result.
 
   **Result:** TEST_RESULT_PASSED, TEST_RESULT_FAILED, or TEST_RESULT_NO_ASSERT
 
-  **Call shape [`SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L2981):**
+  **Call shape [`SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L3535):**
 
   ```lm2
   code\test\sdl\SDLTest_AssertSummaryToTestResult()
@@ -79,11 +79,11 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_032d2e792e125afa).
 
-- [`code\test\SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3019)
+- [`code\test\SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3573)
 
   Logs summary of all assertions (total, pass, fail) since last reset as INFO or ERROR.
 
-  **Call shape [`SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3019):**
+  **Call shape [`SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3573):**
 
   ```lm2
   code\test\sdl\SDLTest_LogAssertSummary()
@@ -95,11 +95,11 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5fd6a6eee46c1162).
 
-- [`code\test\SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3031)
+- [`code\test\SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3585)
 
   Resets the assert summary counters to zero.
 
-  **Call shape [`SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3031):**
+  **Call shape [`SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3585):**
 
   ```lm2
   code\test\sdl\SDLTest_ResetAssertSummary()
@@ -127,11 +127,11 @@ Supporting methods display results and information in a test application.
 | `c`, `s`, `text`, `len` | Character or text to draw; `len` bounds the input byte count. |
 | `fmt`, `varargs` | Format string and substituted values. |
 
-- [`code\test\SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3007)
+- [`code\test\SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3561)
 
   Cleanup textures used by font drawing functions.
 
-  **Call shape [`SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3007):**
+  **Call shape [`SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3561):**
 
   ```lm2
   code\test\sdl\SDLTest_CleanupTextDrawing()
@@ -143,11 +143,11 @@ Supporting methods display results and information in a test application.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b2e7cf43a401cc8f).
 
-- [`code\test\SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L2805)
+- [`code\test\SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L3357)
 
   Draws various window information (position, size, etc.) to the renderer.
 
-  **Call shape [`SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L2805):**
+  **Call shape [`SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L3357):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonDrawWindowInfo(input_renderer input_window input_usedHeight)
@@ -159,13 +159,13 @@ Supporting methods display results and information in a test application.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dff39573fe2b6e2e).
 
-- [`code\test\SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L2773)
+- [`code\test\SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L3325)
 
   Draw a string in the currently set font.
 
   **Result:** true on success, false on failure.
 
-  **Call shape [`SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L2773):**
+  **Call shape [`SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L3325):**
 
   ```lm2
   code\test\sdl\SDLTest_DrawCharacter(input_renderer input_x input_y input_c)
@@ -177,13 +177,13 @@ Supporting methods display results and information in a test application.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55df08411ca6dffc).
 
-- [`code\test\SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L2791)
+- [`code\test\SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L3343)
 
   Draw a UTF-8 string in the currently set font.
 
   **Result:** true on success, false on failure.
 
-  **Call shape [`SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L2791):**
+  **Call shape [`SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L3343):**
 
   ```lm2
   code\test\sdl\SDLTest_DrawString(input_renderer input_x input_y input_s)
@@ -205,11 +205,11 @@ Supporting methods display results and information in a test application.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_534eff25bb3d12b2).
 
-- [`code\test\SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L2743)
+- [`code\test\SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L3295)
 
   Add text to a multi-line text output window
 
-  **Call shape [`SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L2743):**
+  **Call shape [`SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L3295):**
 
   ```lm2
   code\test\sdl\SDLTest_TextWindowAddTextWithLength(input_textwin input_text input_len)
@@ -221,11 +221,11 @@ Supporting methods display results and information in a test application.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_27141d3aae5d8b44).
 
-- [`code\test\SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3134)
+- [`code\test\SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3688)
 
   Clear the text in a multi-line text output window
 
-  **Call shape [`SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3134):**
+  **Call shape [`SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3688):**
 
   ```lm2
   code\test\sdl\SDLTest_TextWindowClear(input_textwin)
@@ -237,13 +237,13 @@ Supporting methods display results and information in a test application.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5714a2aea1dc11d9).
 
-- [`code\test\SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2376)
+- [`code\test\SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2926)
 
   Create a multi-line text output window
 
   **Result:** the new window, or NULL on failure.
 
-  **Call shape [`SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2376):**
+  **Call shape [`SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2926):**
 
   ```lm2
   code\test\sdl\SDLTest_TextWindowCreate(input_x input_y input_w input_h)
@@ -255,11 +255,11 @@ Supporting methods display results and information in a test application.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8e3e961b3cd4aa7d).
 
-- [`code\test\SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3140)
+- [`code\test\SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3694)
 
   Free the storage associated with a multi-line text output window
 
-  **Call shape [`SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3140):**
+  **Call shape [`SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3694):**
 
   ```lm2
   code\test\sdl\SDLTest_TextWindowDestroy(input_textwin)
@@ -271,11 +271,11 @@ Supporting methods display results and information in a test application.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ad38e5d8dd34961).
 
-- [`code\test\SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L2755)
+- [`code\test\SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L3307)
 
   Display a multi-line text output window
 
-  **Call shape [`SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L2755):**
+  **Call shape [`SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L3307):**
 
   ```lm2
   code\test\sdl\SDLTest_TextWindowDisplay(input_textwin input_renderer)
@@ -300,13 +300,13 @@ A runner defines the start, execution and completion of a set of checks.
 | `crcContext`, `mdContext`, `inBuf`, `inLen`, `crc32` | CRC32/MD5 state, an `inLen`-byte input chunk and CRC32 output. `Md5Final` writes the digest field of its context. |
 | `fmt`, `varargs`, `priority`, `prefix`, `buffer`, `size`, `length` | Log format/values, message priority, prefix and input buffer. `LogEscapedString` reads `size` bytes; `GenerateRunSeed` takes requested `length`. |
 
-- [`code\test\SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L2636)
+- [`code\test\SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L3172)
 
   Process one common argument.
 
   **Result:** the number of arguments processed (i.e. 1 for --fullscreen, 2 for --video [videodriver], or -1 on error.
 
-  **Call shape [`SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L2636):**
+  **Call shape [`SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L3172):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonArg(input_state input_index)
@@ -318,13 +318,13 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0eb5d86c8958a162).
 
-- [`code\test\SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L2860)
+- [`code\test\SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L3414)
 
   Parse command line parameters and create common state.
 
   **Result:** a newly allocated common state object.
 
-  **Call shape [`SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L2860):**
+  **Call shape [`SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L3414):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonCreateState(input_argv input_flags)
@@ -336,13 +336,13 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6a2388622c76a21d).
 
-- [`code\test\SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L2652)
+- [`code\test\SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L3188)
 
   Easy argument handling when test app doesn't need any custom args.
 
   **Result:** false if app should quit, true otherwise.
 
-  **Call shape [`SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L2652):**
+  **Call shape [`SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L3188):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonDefaultArgs(input_state input_argc input_argv)
@@ -354,11 +354,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4d7806a67602cdc3).
 
-- [`code\test\SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3058)
+- [`code\test\SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3612)
 
   Free the common state object.
 
-  **Call shape [`SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3058):**
+  **Call shape [`SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3612):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonDestroyState(input_state)
@@ -370,11 +370,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2eb3a577b3c01e02).
 
-- [`code\test\SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L2666)
+- [`code\test\SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L3202)
 
   Common event handler for test windows if you use a standard SDL_main.
 
-  **Call shape [`SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L2666):**
+  **Call shape [`SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L3202):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonEvent(input_state input_event input_done)
@@ -386,13 +386,13 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d9efc560d4197637).
 
-- [`code\test\SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L2607)
+- [`code\test\SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L3216)
 
   Common event handler for test windows if you use SDL_AppEvent.
 
   **Result:** Value suitable for returning from SDL_AppEvent().
 
-  **Call shape [`SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L2607):**
+  **Call shape [`SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L3216):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonEventMainCallbacks(input_state input_event)
@@ -404,13 +404,13 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4aacf60c815bd8c6).
 
-- [`code\test\SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3049)
+- [`code\test\SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3603)
 
   Open test window.
 
   **Result:** true if initialization succeeded, false otherwise
 
-  **Call shape [`SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3049):**
+  **Call shape [`SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3603):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonInit(input_state)
@@ -422,11 +422,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc8631eacfd90776).
 
-- [`code\test\SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L2622)
+- [`code\test\SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L3158)
 
   Logs command line usage info.
 
-  **Call shape [`SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L2622):**
+  **Call shape [`SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L3158):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonLogUsage(input_state input_argv0 input_options)
@@ -438,11 +438,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d44d51384f1df75d).
 
-- [`code\test\SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3064)
+- [`code\test\SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3618)
 
   Close test window.
 
-  **Call shape [`SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3064):**
+  **Call shape [`SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3618):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonQuit(input_state)
@@ -454,13 +454,13 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1bf716d27bc91e1e).
 
-- [`code\test\SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L2578)
+- [`code\test\SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L3128)
 
   Compares 2 memory blocks for equality
 
   **Result:** 0 if the left and right memory block are equal, non-zero if they are non-equal.
 
-  **Call shape [`SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L2578):**
+  **Call shape [`SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L3128):**
 
   ```lm2
   code\test\sdl\SDLTest_CompareMemory(input_actual input_size_actual input_reference input_size_reference)
@@ -472,13 +472,13 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9df95b6f10054b30).
 
-- [`code\test\SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L2823)
+- [`code\test\SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L3375)
 
   Compares a surface and with reference image data for equality
 
   **Result:** 0 if comparison succeeded, >0 (=number of pixels for which the comparison failed) if comparison failed, -1 if any of the surfaces were NULL, -2 if the surface sizes differ.
 
-  **Call shape [`SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L2823):**
+  **Call shape [`SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L3375):**
 
   ```lm2
   code\test\sdl\SDLTest_CompareSurfaces(input_surface input_referenceSurface input_allowable_error)
@@ -490,9 +490,9 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29618459b4e77723).
 
-- [`code\test\SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L2830)
+- [`code\test\SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L3384)
 
-  **Call shape [`SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L2830):**
+  **Call shape [`SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L3384):**
 
   ```lm2
   code\test\sdl\SDLTest_CompareSurfacesIgnoreTransparentPixels(input_surface input_referenceSurface input_allowable_error)
@@ -504,14 +504,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5334caecdb104eb2).
 
-- [`code\test\SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L2704)
+- [`code\test\SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L3256)
 
   calculate a crc32 from a data block
 
   **Result:** true on success or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L2704):**
+  **Call shape [`SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L3256):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32Calc(input_crcContext input_inBuf input_inLen input_crc32)
@@ -523,11 +523,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f67edca75a42f74a).
 
-- [`code\test\SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L2713)
+- [`code\test\SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L3265)
 
   Include memory block in crc
 
-  **Call shape [`SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L2713):**
+  **Call shape [`SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L3265):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32CalcBuffer(input_crcContext input_inBuf input_inLen input_crc32)
@@ -539,11 +539,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dba0018fdad40a93).
 
-- [`code\test\SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L2679)
+- [`code\test\SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L3230)
 
   Finish crc calculation
 
-  **Call shape [`SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L2679):**
+  **Call shape [`SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L3230):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32CalcEnd(input_crcContext input_crc32)
@@ -555,11 +555,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f5bede672c19dfef).
 
-- [`code\test\SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L2686)
+- [`code\test\SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L3238)
 
   Same routine broken down into three steps
 
-  **Call shape [`SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L2686):**
+  **Call shape [`SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L3238):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32CalcStart(input_crcContext input_crc32)
@@ -571,14 +571,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6ad3821105a8651e).
 
-- [`code\test\SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3076)
+- [`code\test\SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3630)
 
   clean up CRC context
 
   **Result:** true on success or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3076):**
+  **Call shape [`SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3630):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32Done(input_crcContext)
@@ -590,14 +590,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b7e4be03eb413e17).
 
-- [`code\test\SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3083)
+- [`code\test\SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3637)
 
   Initialize the CRC context
 
   **Result:** true on success or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3083):**
+  **Call shape [`SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3637):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32Init(input_crcContext)
@@ -609,13 +609,13 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94bbf4b3f87526f3).
 
-- [`code\test\SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L2593)
+- [`code\test\SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3143)
 
   Create a new test suite runner, that will execute the given test suites. It will register the harness cli arguments to the common SDL state.
 
   **Result:** the test run result: 0 when all tests passed, 1 if any tests failed.
 
-  **Call shape [`SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L2593):**
+  **Call shape [`SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3143):**
 
   ```lm2
   code\test\sdl\SDLTest_CreateTestSuiteRunner(input_state input_testSuites)
@@ -627,11 +627,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_78dc7a18ef3c421a).
 
-- [`code\test\SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3124)
+- [`code\test\SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3678)
 
   Destroy a test suite runner. It will unregister the harness cli arguments to the common SDL state.
 
-  **Call shape [`SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3124):**
+  **Call shape [`SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3678):**
 
   ```lm2
   code\test\sdl\SDLTest_DestroyTestSuiteRunner(input_runner)
@@ -643,7 +643,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87eaf041a0d1cdba).
 
-- [`code\test\SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3115)
+- [`code\test\SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3669)
 
   Execute a test suite, using the configured run seed, execution key, filter, etc.
 
@@ -651,7 +651,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   Test run result; 0 when all tests passed, 1 if any tests failed.
 
-  **Call shape [`SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3115):**
+  **Call shape [`SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3669):**
 
   ```lm2
   code\test\sdl\SDLTest_ExecuteTestSuiteRunner(input_runner)
@@ -663,13 +663,13 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_235cfe5d075ccde0).
 
-- [`code\test\SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L2846)
+- [`code\test\SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L3400)
 
   Generates a random run seed string for the harness. The generated seed will contain alphanumeric characters (0-9A-Z).
 
   **Result:** A null-terminated seed string and equal to the in put buffer on success, NULL on failure
 
-  **Call shape [`SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L2846):**
+  **Call shape [`SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L3400):**
 
   ```lm2
   code\test\sdl\SDLTest_GenerateRunSeed(input_buffer input_length)
@@ -691,11 +691,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87075ec1a955b8e4).
 
-- [`code\test\SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3013)
+- [`code\test\SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3567)
 
   Print a log of any outstanding allocations
 
-  **Call shape [`SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3013):**
+  **Call shape [`SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3567):**
 
   ```lm2
   code\test\sdl\SDLTest_LogAllocations()
@@ -717,11 +717,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3b0fb5171c651842).
 
-- [`code\test\SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L2560)
+- [`code\test\SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L3110)
 
   Prints given prefix and buffer. Non-printible characters in the raw data are substituted by printible alternatives.
 
-  **Call shape [`SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L2560):**
+  **Call shape [`SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L3110):**
 
   ```lm2
   code\test\sdl\SDLTest_LogEscapedString(input_prefix input_buffer input_size)
@@ -743,11 +743,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0125dc42f7663f47).
 
-- [`code\test\SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3095)
+- [`code\test\SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3649)
 
   complete digest computation
 
-  **Call shape [`SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3095):**
+  **Call shape [`SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3649):**
 
   ```lm2
   code\test\sdl\SDLTest_Md5Final(input_mdContext)
@@ -759,11 +759,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bd210fd4eb079d50).
 
-- [`code\test\SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3102)
+- [`code\test\SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3656)
 
   initialize the context
 
-  **Call shape [`SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3102):**
+  **Call shape [`SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3656):**
 
   ```lm2
   code\test\sdl\SDLTest_Md5Init(input_mdContext)
@@ -775,11 +775,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b7a46637a19e82b9).
 
-- [`code\test\SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L2729)
+- [`code\test\SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L3281)
 
   update digest from variable length data
 
-  **Call shape [`SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L2729):**
+  **Call shape [`SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L3281):**
 
   ```lm2
   code\test\sdl\SDLTest_Md5Update(input_mdContext input_inBuf input_inLen)
@@ -791,11 +791,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4414471d7655621c).
 
-- [`code\test\SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L2358)
+- [`code\test\SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L3704)
 
   Print the details of an event.
 
-  **Call shape [`SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L2358):**
+  **Call shape [`SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L3704):**
 
   ```lm2
   code\test\sdl\SDLTest_PrintEvent(input_event)
@@ -807,11 +807,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7410e463c123a179).
 
-- [`code\test\SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3025)
+- [`code\test\SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3579)
 
   Fill allocations with random data
 
-  **Call shape [`SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3025):**
+  **Call shape [`SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3579):**
 
   ```lm2
   code\test\sdl\SDLTest_RandFillAllocations()
@@ -823,11 +823,11 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ce71b6d798558c19).
 
-- [`code\test\SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3037)
+- [`code\test\SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3591)
 
   Start tracking SDL memory allocations
 
-  **Call shape [`SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3037):**
+  **Call shape [`SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3591):**
 
   ```lm2
   code\test\sdl\SDLTest_TrackAllocations()
@@ -849,11 +849,11 @@ Generators prepare assertion values and exercise different input cases.
 | `size`, `maxLength` | Exact or maximum generated ASCII-string length. |
 | `min`, `max`, `boundary1`, `boundary2`, `validDomain` | Numeric bounds. `validDomain` selects boundary values inside the interval or adjacent values outside it. |
 
-- [`code\test\SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2348)
+- [`code\test\SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2888)
 
   Initializes the fuzzer for a test
 
-  **Call shape [`SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2348):**
+  **Call shape [`SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2888):**
 
   ```lm2
   code\test\sdl\SDLTest_FuzzerInit(input_execKey)
@@ -865,13 +865,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7eb5d3177373864c).
 
-- [`code\test\SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L2988)
+- [`code\test\SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L3542)
 
   Get the invocation count for the fuzzer since last ...FuzzerInit.
 
   **Result:** the invocation count.
 
-  **Call shape [`SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L2988):**
+  **Call shape [`SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L3542):**
 
   ```lm2
   code\test\sdl\SDLTest_GetFuzzerInvocationCount()
@@ -883,13 +883,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_19643ae878f58e1d).
 
-- [`code\test\SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L2999)
+- [`code\test\SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L3553)
 
   Generates random null-terminated string. The minimum length for the string is 1 character, maximum length for the string is 255 characters and it can contain ASCII characters from 32 to 126.
 
   **Result:** a newly allocated random string; or NULL if length was invalid or string could not be allocated.
 
-  **Call shape [`SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L2999):**
+  **Call shape [`SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L3553):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomAsciiString()
@@ -901,13 +901,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b7d2a7726f9edcfb).
 
-- [`code\test\SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2401)
+- [`code\test\SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2951)
 
   Generates random null-terminated string. The length for the string is defined by the size parameter. String can contain ASCII characters from 32 to 126.
 
   **Result:** a newly allocated random string; or NULL if size was invalid or string could not be allocated.
 
-  **Call shape [`SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2401):**
+  **Call shape [`SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2951):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomAsciiStringOfSize(input_size)
@@ -919,13 +919,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_95221ea3ce7337ef).
 
-- [`code\test\SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2389)
+- [`code\test\SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2939)
 
   Generates random null-terminated string. The maximum length for the string is defined by the maxLength parameter. String can contain ASCII characters from 32 to 126.
 
   **Result:** a newly allocated random string; or NULL if maxLength was invalid or string could not be allocated.
 
-  **Call shape [`SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2389):**
+  **Call shape [`SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2939):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomAsciiStringWithMaximumLength(input_maxLength)
@@ -937,11 +937,11 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7c24a04c3f96b517).
 
-- [`code\test\SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L2950)
+- [`code\test\SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L3504)
 
   **Result:** a random double.
 
-  **Call shape [`SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L2950):**
+  **Call shape [`SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L3504):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomDouble()
@@ -953,11 +953,11 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d58ec776a8b0d227).
 
-- [`code\test\SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L2965)
+- [`code\test\SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L3519)
 
   **Result:** a random float.
 
-  **Call shape [`SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L2965):**
+  **Call shape [`SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L3519):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomFloat()
@@ -969,13 +969,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ccc9bdd03e0af11).
 
-- [`code\test\SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2338)
+- [`code\test\SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2828)
 
   Returns integer in range [min, max] (inclusive). Min and max values can be negative values. If Max in smaller than min, then the values are swapped. Min and max are the same value, that value will be returned.
 
   **Result:** a generated random integer in range
 
-  **Call shape [`SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2338):**
+  **Call shape [`SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2828):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomIntegerInRange(input_min input_max)
@@ -987,13 +987,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e01639aad3e018a8).
 
-- [`code\test\SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L2871)
+- [`code\test\SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L3425)
 
   Returns a random Sint16
 
   **Result:** a generated signed integer
 
-  **Call shape [`SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L2871):**
+  **Call shape [`SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L3425):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint16()
@@ -1005,13 +1005,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_991ede5a172d6200).
 
-- [`code\test\SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2419)
+- [`code\test\SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2969)
 
   Returns a random boundary value for Sint16 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
   **Result:** a random boundary value for the given range and domain or SINT16_MIN with error set
 
-  **Call shape [`SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2419):**
+  **Call shape [`SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2969):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1023,13 +1023,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c3f94c7abdc0e565).
 
-- [`code\test\SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L2881)
+- [`code\test\SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L3435)
 
   Returns a random integer
 
   **Result:** a generated integer
 
-  **Call shape [`SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L2881):**
+  **Call shape [`SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L3435):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint32()
@@ -1041,13 +1041,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_82260a6eff307f9b).
 
-- [`code\test\SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2437)
+- [`code\test\SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2987)
 
   Returns a random boundary value for Sint32 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
   **Result:** a random boundary value for the given range and domain or SINT32_MIN with error set
 
-  **Call shape [`SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2437):**
+  **Call shape [`SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2987):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1059,13 +1059,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_22c6750471a01a2a).
 
-- [`code\test\SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L2891)
+- [`code\test\SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L3445)
 
   Returns random Sint64.
 
   **Result:** a generated signed integer
 
-  **Call shape [`SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L2891):**
+  **Call shape [`SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L3445):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint64()
@@ -1077,13 +1077,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03b36cf3170d0916).
 
-- [`code\test\SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2455)
+- [`code\test\SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3005)
 
   Returns a random boundary value for Sint64 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
   **Result:** a random boundary value for the given range and domain or SINT64_MIN with error set
 
-  **Call shape [`SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2455):**
+  **Call shape [`SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3005):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1095,13 +1095,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7b63dffe26f94270).
 
-- [`code\test\SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L2901)
+- [`code\test\SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L3455)
 
   Returns a random Sint8
 
   **Result:** a generated signed integer
 
-  **Call shape [`SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L2901):**
+  **Call shape [`SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L3455):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint8()
@@ -1113,13 +1113,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2c10a893abba7a8b).
 
-- [`code\test\SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2473)
+- [`code\test\SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3023)
 
   Returns a random boundary value for Sint8 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
   **Result:** a random boundary value for the given range and domain or SINT8_MIN with error set
 
-  **Call shape [`SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2473):**
+  **Call shape [`SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3023):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1131,13 +1131,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff07f46909ec47c8).
 
-- [`code\test\SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L2911)
+- [`code\test\SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L3465)
 
   Returns a random Uint16
 
   **Result:** a generated integer
 
-  **Call shape [`SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L2911):**
+  **Call shape [`SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L3465):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint16()
@@ -1149,13 +1149,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af4c621b2151c65b).
 
-- [`code\test\SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2491)
+- [`code\test\SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3041)
 
   Returns a random boundary value for Uint16 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
   **Result:** a random boundary value for the given range and domain or 0 with error set
 
-  **Call shape [`SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2491):**
+  **Call shape [`SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3041):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1167,13 +1167,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b10f5e269c7614f9).
 
-- [`code\test\SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L2921)
+- [`code\test\SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L3475)
 
   Returns a random positive integer
 
   **Result:** a generated integer
 
-  **Call shape [`SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L2921):**
+  **Call shape [`SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L3475):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint32()
@@ -1185,13 +1185,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_86b08295347e6758).
 
-- [`code\test\SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2509)
+- [`code\test\SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3059)
 
   Returns a random boundary value for Uint32 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
   **Result:** a random boundary value for the given range and domain or 0 with error set
 
-  **Call shape [`SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2509):**
+  **Call shape [`SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3059):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1203,13 +1203,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f55a76a879b4d4f4).
 
-- [`code\test\SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L2931)
+- [`code\test\SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L3485)
 
   Returns random Uint64.
 
   **Result:** a generated integer
 
-  **Call shape [`SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L2931):**
+  **Call shape [`SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L3485):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint64()
@@ -1221,13 +1221,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1521680e07816c9d).
 
-- [`code\test\SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2527)
+- [`code\test\SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3077)
 
   Returns a random boundary value for Uint64 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
   **Result:** a random boundary value for the given range and domain or 0 with error set
 
-  **Call shape [`SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2527):**
+  **Call shape [`SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3077):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1239,13 +1239,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f00ff95009c82561).
 
-- [`code\test\SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L2941)
+- [`code\test\SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L3495)
 
   Returns a random Uint8
 
   **Result:** a generated integer
 
-  **Call shape [`SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L2941):**
+  **Call shape [`SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L3495):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint8()
@@ -1257,13 +1257,13 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_23a1e0bdd04f3111).
 
-- [`code\test\SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2545)
+- [`code\test\SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3095)
 
   Returns a random boundary value for Uint8 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
   **Result:** a random boundary value for the given range and domain or 0 with error set
 
-  **Call shape [`SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2545):**
+  **Call shape [`SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3095):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1275,11 +1275,11 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_24ddb31b7e992bc5).
 
-- [`code\test\SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L2956)
+- [`code\test\SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L3510)
 
   **Result:** a random double in range [0.0 - 1.0]
 
-  **Call shape [`SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L2956):**
+  **Call shape [`SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L3510):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUnitDouble()
@@ -1291,11 +1291,11 @@ Generators prepare assertion values and exercise different input cases.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_34208470aff74081).
 
-- [`code\test\SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L2971)
+- [`code\test\SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L3525)
 
   **Result:** a random float in range [0.0 - 1.0]
 
-  **Call shape [`SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L2971):**
+  **Call shape [`SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L3525):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUnitFloat()

@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LibSVGTiny | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L70800) | Разбор поддерживаемого подмножества SVG в диаграмму путей, текста и цветов с явным владением диаграммой. |
+| LibSVGTiny | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L80350) | Разбор поддерживаемого подмножества SVG в диаграмму путей, текста и цветов с явным владением диаграммой. |
 
 <a id="purpose-operations"></a>
 ## Разбор SVG в векторные фигуры
@@ -26,11 +26,11 @@
 | `buffer`, `size` | Исходные байты SVG и их длина. |
 | `url` | Базовый адрес документа. |
 
-- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L70839)
+- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L80379)
 
   Создайте новую structure svgtiny_diagram.
 
-  **Форма вызова [`svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L70839):**
+  **Форма вызова [`svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L80379):**
 
   ```lm2
   image\svg\libsvgtiny\svgtiny_create()
@@ -42,11 +42,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#method-capi_6cf4d2e35be6982c).
 
-- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L70808)
+- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L80389)
 
   Освободите всю memory, используемую диаграммой.
 
-  **Форма вызова [`svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L70808):**
+  **Форма вызова [`svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L80389):**
 
   ```lm2
   image\svg\libsvgtiny\svgtiny_free(input_svg)
@@ -58,11 +58,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#method-capi_352a1c0fb5fe6ac7).
 
-- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L70829)
+- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L80369)
 
   Разобрать блок memory на svgtiny_diagram.
 
-  **Форма вызова [`svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L70829):**
+  **Форма вызова [`svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L80369):**
 
   ```lm2
   image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
@@ -84,13 +84,13 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f: diagram
-        c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: buffer
+        @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram
+        const_char_ptr: buffer
         size_t: size
-        c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: url
+        const_char_ptr: url
         int: width
         int: height
-        return: c.svgtiny_code
+        return: image\svg\libsvgtiny\svgtiny_code
         run:
             return: image\svg\svgtiny_parse(diagram buffer size url width height)
 ```
@@ -120,6 +120,6 @@ Examples:
 | Observe diagram.width. | `16` |
 | Observe diagram.height. | `8` |
 
-[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L76) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L112)
+[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L77) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L113)
 
 Статус исполнения проверок: `NOT_RUN`.

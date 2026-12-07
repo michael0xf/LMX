@@ -13,7 +13,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `callbacks` | `@c.nmbs_callbacks` | pointer to the nmbs_callbacks instance |
+| `callbacks` | `@nmbs_callbacks` | pointer to the nmbs_callbacks instance |
 
 ```c
 void nmbs_callbacks_create ( nmbs_callbacks * callbacks )
@@ -23,7 +23,7 @@ Create a new nmbs_callbacks struct.
 
 **Native result:** `void`.
 
-**Call shape [`nmbs_callbacks_create`](../net.lm2#L22567):**
+**Call shape [`nmbs_callbacks_create`](../net.lm2#L27297):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
@@ -41,8 +41,10 @@ Source: [nanomodbus.h:305](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance where the client will be created. |
-| `platform_conf` | `c.lmx_control_extra_nanomodbus_readonly_nmbs_platform_conf_e6d6eefb82` | nmbs_platform_conf struct with platform configuration. It may be discarded after calling this method. |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance where the client will be created. |
+| `platform_conf` | `@const_nmbs_platform_conf` | nmbs_platform_conf struct with platform configuration. It may be discarded after calling this method. |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_client_create ( nmbs_t * nmbs , const nmbs_platform_conf * platform_conf )
@@ -52,7 +54,7 @@ Create a new Modbus client.
 
 **Result:** NMBS_ERROR_NONE if successful, NMBS_ERROR_INVALID_ARGUMENT otherwise.
 
-**Call shape [`nmbs_client_create`](../net.lm2#L22187):**
+**Call shape [`nmbs_client_create`](../net.lm2#L26918):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
@@ -70,9 +72,11 @@ Source: [nanomodbus.h:338](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_control_extra_nanomodbus_readonly_uint8_t_67413b0e44` | Data |
-| `length` | `c.uint32_t` | Length of the data |
+| `data` | `const_uint8_t_ptr` | Data |
+| `length` | `uint32_t` | Length of the data |
 | `arg` | `@` | Optional argument (passed when used as a platform function) |
+
+**LMX result type:** `uint16_t`.
 
 ```c
 uint16_t nmbs_crc_calc ( const uint8_t * data , uint32_t length , void * arg )
@@ -82,7 +86,7 @@ Calculate the Modbus CRC of some data.
 
 **Native result:** `uint16_t`.
 
-**Call shape [`nmbs_crc_calc`](../net.lm2#L22151):**
+**Call shape [`nmbs_crc_calc`](../net.lm2#L26819):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
@@ -100,7 +104,7 @@ Source: [nanomodbus.h:541](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `platform_conf` | `@c.nmbs_platform_conf` | pointer to the nmbs_platform_conf instance |
+| `platform_conf` | `@nmbs_platform_conf` | pointer to the nmbs_platform_conf instance |
 
 ```c
 void nmbs_platform_conf_create ( nmbs_platform_conf * platform_conf )
@@ -110,7 +114,7 @@ Create a new nmbs_platform_conf struct.
 
 **Native result:** `void`.
 
-**Call shape [`nmbs_platform_conf_create`](../net.lm2#L22577):**
+**Call shape [`nmbs_platform_conf_create`](../net.lm2#L27307):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
@@ -128,10 +132,12 @@ Source: [nanomodbus.h:293](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `address` | `c.uint16_t` | starting address |
-| `quantity` | `c.uint16_t` | quantity of coils |
-| `coils_out` | `c.nmbs_bitfield` | nmbs_bitfield where the coils will be stored |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | starting address |
+| `quantity` | `uint16_t` | quantity of coils |
+| `coils_out` | `nmbs_bitfield` | nmbs_bitfield where the coils will be stored |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , nmbs_bitfield coils_out )
@@ -141,7 +147,7 @@ Send a FC 01 (0x01) Read Coils request
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_coils`](../net.lm2#L22293):**
+**Call shape [`nmbs_read_coils`](../net.lm2#L27041):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity input_coils_out)
@@ -159,10 +165,12 @@ Source: [nanomodbus.h:352](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `object_id` | `c.uint8_t` | requested Object Id |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `object_id` | `uint8_t` | requested Object Id |
 | `buffer` | `@char` | char array where the resulting value will be stored |
-| `buffer_length` | `c.uint8_t` | length of the char array |
+| `buffer_length` | `uint8_t` | length of the char array |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_device_identification ( nmbs_t * nmbs , uint8_t object_id , char * buffer , uint8_t buffer_length )
@@ -172,7 +180,7 @@ Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to retrieve a single 
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_device_identification`](../net.lm2#L22477):**
+**Call shape [`nmbs_read_device_identification`](../net.lm2#L27179):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id input_buffer input_buffer_length)
@@ -190,11 +198,13 @@ Source: [nanomodbus.h:510](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
 | `vendor_name` | `@char` | char array where the read VendorName value will be stored |
 | `product_code` | `@char` | char array where the read ProductCode value will be stored |
 | `major_minor_revision` | `@char` | char array where the read MajorMinorRevision value will be stored |
-| `buffers_length` | `c.uint8_t` | length of every char array |
+| `buffers_length` | `uint8_t` | length of every char array |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_device_identification_basic ( nmbs_t * nmbs , char * vendor_name , char * product_code , char * major_minor_revision , uint8_t buffers_length )
@@ -204,7 +214,7 @@ Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Basic Obj
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_device_identification_basic`](../net.lm2#L22534):**
+**Call shape [`nmbs_read_device_identification_basic`](../net.lm2#L26903):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_vendor_name input_product_code input_major_minor_revision input_buffers_length)
@@ -222,13 +232,15 @@ Source: [nanomodbus.h:469](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `object_id_start` | `c.uint8_t` | Object Id to start reading from |
-| `ids` | `@c.uint8_t` | array where the read Object Ids will be stored |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `object_id_start` | `uint8_t` | Object Id to start reading from |
+| `ids` | `@uint8_t` | array where the read Object Ids will be stored |
 | `buffers` | `@@char` | array of char arrays where the read values will be stored |
-| `ids_length` | `c.uint8_t` | length of the ids array and buffers array |
-| `buffer_length` | `c.uint8_t` | length of each char array |
-| `objects_count_out` | `@c.uint8_t` | retrieved Object Ids count |
+| `ids_length` | `uint8_t` | length of the ids array and buffers array |
+| `buffer_length` | `uint8_t` | length of each char array |
+| `objects_count_out` | `@uint8_t` | retrieved Object Ids count |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_device_identification_extended ( nmbs_t * nmbs , uint8_t object_id_start , uint8_t * ids , char * * buffers , uint8_t ids_length , uint8_t buffer_length , uint8_t * objects_count_out )
@@ -239,7 +251,7 @@ Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Extended 
 **Result:** NMBS_ERROR_NONE if successful, NMBS_INVALID_ARGUMENT if buffers_count is less than retrieved Object Ids count,
 other errors otherwise.
 
-**Call shape [`nmbs_read_device_identification_extended`](../net.lm2#L22458):**
+**Call shape [`nmbs_read_device_identification_extended`](../net.lm2#L27225):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_object_id_start input_ids input_buffers input_ids_length input_buffer_length input_objects_count_out)
@@ -257,12 +269,14 @@ Source: [nanomodbus.h:494](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
 | `vendor_url` | `@char` | char array where the read VendorUrl value will be stored |
 | `product_name` | `@char` | char array where the read ProductName value will be stored |
 | `model_name` | `@char` | char array where the read ModelName value will be stored |
 | `user_application_name` | `@char` | char array where the read UserApplicationName value will be stored |
-| `buffers_length` | `c.uint8_t` | length of every char array |
+| `buffers_length` | `uint8_t` | length of every char array |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_device_identification_regular ( nmbs_t * nmbs , char * vendor_url , char * product_name , char * model_name , char * user_application_name , uint8_t buffers_length )
@@ -272,7 +286,7 @@ Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Regular O
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_device_identification_regular`](../net.lm2#L22557):**
+**Call shape [`nmbs_read_device_identification_regular`](../net.lm2#L26882):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_vendor_url input_product_name input_model_name input_user_application_name input_buffers_length)
@@ -290,10 +304,12 @@ Source: [nanomodbus.h:481](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `address` | `c.uint16_t` | starting address |
-| `quantity` | `c.uint16_t` | quantity of inputs |
-| `inputs_out` | `c.nmbs_bitfield` | nmbs_bitfield where the discrete inputs will be stored |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | starting address |
+| `quantity` | `uint16_t` | quantity of inputs |
+| `inputs_out` | `nmbs_bitfield` | nmbs_bitfield where the discrete inputs will be stored |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_discrete_inputs ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , nmbs_bitfield inputs_out )
@@ -303,7 +319,7 @@ Send a FC 02 (0x02) Read Discrete Inputs request
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_discrete_inputs`](../net.lm2#L22310):**
+**Call shape [`nmbs_read_discrete_inputs`](../net.lm2#L27058):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_quantity input_inputs_out)
@@ -321,11 +337,13 @@ Source: [nanomodbus.h:362](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `file_number` | `c.uint16_t` | file number (1 to 65535) |
-| `record_number` | `c.uint16_t` | record number from file (0000 to 9999) |
-| `registers` | `@c.uint16_t` | array of registers to read |
-| `count` | `c.uint16_t` | count of registers |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `file_number` | `uint16_t` | file number (1 to 65535) |
+| `record_number` | `uint16_t` | record number from file (0000 to 9999) |
+| `registers` | `@uint16_t` | array of registers to read |
+| `count` | `uint16_t` | count of registers |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16_t record_number , uint16_t * registers , uint16_t count )
@@ -335,7 +353,7 @@ Send a FC 20 (0x14) Read File Record
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_file_record`](../net.lm2#L22358):**
+**Call shape [`nmbs_read_file_record`](../net.lm2#L27106):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
@@ -353,10 +371,12 @@ Source: [nanomodbus.h:430](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `address` | `c.uint16_t` | starting address |
-| `quantity` | `c.uint16_t` | quantity of registers |
-| `registers_out` | `@c.uint16_t` | array where the registers will be stored |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | starting address |
+| `quantity` | `uint16_t` | quantity of registers |
+| `registers_out` | `@uint16_t` | array where the registers will be stored |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_holding_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , uint16_t * registers_out )
@@ -366,7 +386,7 @@ Send a FC 03 (0x03) Read Holding Registers request
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_holding_registers`](../net.lm2#L22328):**
+**Call shape [`nmbs_read_holding_registers`](../net.lm2#L27076):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
@@ -384,10 +404,12 @@ Source: [nanomodbus.h:372](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `address` | `c.uint16_t` | starting address |
-| `quantity` | `c.uint16_t` | quantity of registers |
-| `registers_out` | `@c.uint16_t` | array where the registers will be stored |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | starting address |
+| `quantity` | `uint16_t` | quantity of registers |
+| `registers_out` | `@uint16_t` | array where the registers will be stored |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_input_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , uint16_t * registers_out )
@@ -397,7 +419,7 @@ Send a FC 04 (0x04) Read Input Registers request
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_input_registers`](../net.lm2#L22338):**
+**Call shape [`nmbs_read_input_registers`](../net.lm2#L27086):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_quantity input_registers_out)
@@ -415,13 +437,15 @@ Source: [nanomodbus.h:382](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `read_address` | `c.uint16_t` | starting read address |
-| `read_quantity` | `c.uint16_t` | quantity of registers to read |
-| `registers_out` | `@c.uint16_t` | array where the read registers will be stored |
-| `write_address` | `c.uint16_t` | starting write address |
-| `write_quantity` | `c.uint16_t` | quantity of registers to write |
-| `registers` | `c.lmx_control_extra_nanomodbus_readonly_uint16_t_ccda965c70` | array of registers values to write |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `read_address` | `uint16_t` | starting read address |
+| `read_quantity` | `uint16_t` | quantity of registers to read |
+| `registers_out` | `@uint16_t` | array where the read registers will be stored |
+| `write_address` | `uint16_t` | starting write address |
+| `write_quantity` | `uint16_t` | quantity of registers to write |
+| `registers` | `const_uint16_t_ptr` | array of registers values to write |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_write_registers ( nmbs_t * nmbs , uint16_t read_address , uint16_t read_quantity , uint16_t * registers_out , uint16_t write_address , uint16_t write_quantity , const uint16_t * registers )
@@ -431,7 +455,7 @@ Send a FC 23 (0x17) Read Write Multiple registers
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_write_registers`](../net.lm2#L22382):**
+**Call shape [`nmbs_read_write_registers`](../net.lm2#L27130):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address input_read_quantity input_registers_out input_write_address input_write_quantity input_registers)
@@ -449,9 +473,11 @@ Source: [nanomodbus.h:454](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `data_out` | `@c.uint8_t` | response data. It's up to the caller to convert this data to host byte order. Can be NULL. |
-| `data_out_len` | `c.uint8_t` | number of bytes to receive |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `data_out` | `@uint8_t` | response data. It's up to the caller to convert this data to host byte order. Can be NULL. |
+| `data_out_len` | `uint8_t` | number of bytes to receive |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_receive_raw_pdu_response ( nmbs_t * nmbs , uint8_t * data_out , uint8_t data_out_len )
@@ -461,7 +487,7 @@ Receive a raw response Modbus PDU.
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_receive_raw_pdu_response`](../net.lm2#L22513):**
+**Call shape [`nmbs_receive_raw_pdu_response`](../net.lm2#L26935):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out input_data_out_len)
@@ -479,10 +505,12 @@ Source: [nanomodbus.h:531](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `fc` | `c.uint8_t` | request function code |
-| `data` | `c.lmx_control_extra_nanomodbus_readonly_uint8_t_67413b0e44` | request data. It's up to the caller to convert this data to network byte order |
-| `data_len` | `c.uint16_t` | length of the data parameter |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `fc` | `uint8_t` | request function code |
+| `data` | `const_uint8_t_ptr` | request data. It's up to the caller to convert this data to network byte order |
+| `data_len` | `uint16_t` | length of the data parameter |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_send_raw_pdu ( nmbs_t * nmbs , uint8_t fc , const uint8_t * data , uint16_t data_len )
@@ -492,7 +520,7 @@ Send a raw Modbus PDU. CRC on RTU will be calculated and sent by this function.
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_send_raw_pdu`](../net.lm2#L22412):**
+**Call shape [`nmbs_send_raw_pdu`](../net.lm2#L27160):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_data_len)
@@ -510,10 +538,12 @@ Source: [nanomodbus.h:520](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance where the client will be created. |
-| `address_rtu` | `c.uint8_t` | RTU address of this server. Can be 0 if transport is not RTU. |
-| `platform_conf` | `c.lmx_control_extra_nanomodbus_readonly_nmbs_platform_conf_e6d6eefb82` | nmbs_platform_conf struct with platform configuration. It may be discarded after calling this method. |
-| `callbacks` | `c.lmx_control_extra_nanomodbus_readonly_nmbs_callbacks_b351c05c1f` | nmbs_callbacks struct with server request callbacks. It may be discarded after calling this method. |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance where the client will be created. |
+| `address_rtu` | `uint8_t` | RTU address of this server. Can be 0 if transport is not RTU. |
+| `platform_conf` | `@const_nmbs_platform_conf` | nmbs_platform_conf struct with platform configuration. It may be discarded after calling this method. |
+| `callbacks` | `@const_nmbs_callbacks` | nmbs_callbacks struct with server request callbacks. It may be discarded after calling this method. |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_server_create ( nmbs_t * nmbs , uint8_t address_rtu , const nmbs_platform_conf * platform_conf , const nmbs_callbacks * callbacks )
@@ -523,7 +553,7 @@ Create a new Modbus server.
 
 **Result:** NMBS_ERROR_NONE if successful, NMBS_ERROR_INVALID_ARGUMENT otherwise.
 
-**Call shape [`nmbs_server_create`](../net.lm2#L22432):**
+**Call shape [`nmbs_server_create`](../net.lm2#L27199):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_platform_conf input_callbacks)
@@ -541,7 +571,9 @@ Source: [nanomodbus.h:310](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_server_poll ( nmbs_t * nmbs )
@@ -551,7 +583,7 @@ Handle incoming requests to the server. This function should be called in a loop
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_server_poll`](../net.lm2#L22591):**
+**Call shape [`nmbs_server_poll`](../net.lm2#L27321):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_server_poll(input_nmbs)
@@ -569,8 +601,8 @@ Source: [nanomodbus.h:321](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `timeout_ms` | `c.int32_t` | timeout in milliseconds. If < 0, the timeout is disabled. |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `timeout_ms` | `int32_t` | timeout in milliseconds. If < 0, the timeout is disabled. |
 
 ```c
 void nmbs_set_byte_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
@@ -580,7 +612,7 @@ Set the timeout between the reception/transmission of two consecutive bytes.
 
 **Native result:** `void`.
 
-**Call shape [`nmbs_set_byte_timeout`](../net.lm2#L22163):**
+**Call shape [`nmbs_set_byte_timeout`](../net.lm2#L26831):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
@@ -598,7 +630,7 @@ Source: [nanomodbus.h:287](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
 | `arg` | `@` | user data argument |
 
 ```c
@@ -609,7 +641,7 @@ Set the pointer to user data argument passed to server request callbacks.
 
 **Native result:** `void`.
 
-**Call shape [`nmbs_set_callbacks_arg`](../net.lm2#L22489):**
+**Call shape [`nmbs_set_callbacks_arg`](../net.lm2#L26852):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
@@ -627,8 +659,8 @@ Source: [nanomodbus.h:330](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `address` | `c.uint8_t` | server address |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `address` | `uint8_t` | server address |
 
 ```c
 void nmbs_set_destination_rtu_address ( nmbs_t * nmbs , uint8_t address )
@@ -638,7 +670,7 @@ Set the recipient server address of the next request on RTU transport.
 
 **Native result:** `void`.
 
-**Call shape [`nmbs_set_destination_rtu_address`](../net.lm2#L22394):**
+**Call shape [`nmbs_set_destination_rtu_address`](../net.lm2#L27142):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
@@ -656,7 +688,7 @@ Source: [nanomodbus.h:346](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
 | `arg` | `@` | user data argument |
 
 ```c
@@ -667,7 +699,7 @@ Set the pointer to user data argument passed to platform functions.
 
 **Native result:** `void`.
 
-**Call shape [`nmbs_set_platform_arg`](../net.lm2#L22496):**
+**Call shape [`nmbs_set_platform_arg`](../net.lm2#L26859):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
@@ -685,8 +717,8 @@ Source: [nanomodbus.h:298](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `timeout_ms` | `c.int32_t` | timeout in milliseconds. If < 0, the timeout is disabled. |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `timeout_ms` | `int32_t` | timeout in milliseconds. If < 0, the timeout is disabled. |
 
 ```c
 void nmbs_set_read_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
@@ -696,7 +728,7 @@ Set the request/response timeout. If the target instance is a server, sets the t
 
 **Native result:** `void`.
 
-**Call shape [`nmbs_set_read_timeout`](../net.lm2#L22172):**
+**Call shape [`nmbs_set_read_timeout`](../net.lm2#L26840):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
@@ -714,7 +746,9 @@ Source: [nanomodbus.h:278](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `c.nmbs_error` | error to be converted |
+| `error` | `nmbs_error` | error to be converted |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * nmbs_strerror ( nmbs_error error )
@@ -724,7 +758,7 @@ Convert a nmbs_error to string
 
 **Result:** string representation of the error
 
-**Call shape [`nmbs_strerror`](../net.lm2#L22136):**
+**Call shape [`nmbs_strerror`](../net.lm2#L27267):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_strerror(input_error)
@@ -742,11 +776,13 @@ Source: [nanomodbus.h:549](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `file_number` | `c.uint16_t` | file number (1 to 65535) |
-| `record_number` | `c.uint16_t` | record number from file (0000 to 9999) |
-| `registers` | `c.lmx_control_extra_nanomodbus_readonly_uint16_t_ccda965c70` | array of registers to write |
-| `count` | `c.uint16_t` | count of registers |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `file_number` | `uint16_t` | file number (1 to 65535) |
+| `record_number` | `uint16_t` | record number from file (0000 to 9999) |
+| `registers` | `const_uint16_t_ptr` | array of registers to write |
+| `count` | `uint16_t` | count of registers |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_write_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16_t record_number , const uint16_t * registers , uint16_t count )
@@ -756,7 +792,7 @@ Send a FC 21 (0x15) Write File Record
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_write_file_record`](../net.lm2#L22257):**
+**Call shape [`nmbs_write_file_record`](../net.lm2#L27023):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
@@ -774,10 +810,12 @@ Source: [nanomodbus.h:442](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `address` | `c.uint16_t` | starting address |
-| `quantity` | `c.uint16_t` | quantity of coils |
-| `coils` | `c.lmx_control_extra_nanomodbus_readonly_nmbs_bitfield_14336852a2` | bitfield of coils values |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | starting address |
+| `quantity` | `uint16_t` | quantity of coils |
+| `coils` | `const_nmbs_bitfield` | bitfield of coils values |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_write_multiple_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , const nmbs_bitfield coils )
@@ -787,7 +825,7 @@ Send a FC 15 (0x0F) Write Multiple Coils
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_write_multiple_coils`](../net.lm2#L22237):**
+**Call shape [`nmbs_write_multiple_coils`](../net.lm2#L26985):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_quantity input_coils)
@@ -805,10 +843,12 @@ Source: [nanomodbus.h:410](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `address` | `c.uint16_t` | starting address |
-| `quantity` | `c.uint16_t` | quantity of registers |
-| `registers` | `c.lmx_control_extra_nanomodbus_readonly_uint16_t_ccda965c70` | array of registers values |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | starting address |
+| `quantity` | `uint16_t` | quantity of registers |
+| `registers` | `const_uint16_t_ptr` | array of registers values |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_write_multiple_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , const uint16_t * registers )
@@ -818,7 +858,7 @@ Send a FC 16 (0x10) Write Multiple Registers
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_write_multiple_registers`](../net.lm2#L22275):**
+**Call shape [`nmbs_write_multiple_registers`](../net.lm2#L27003):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address input_quantity input_registers)
@@ -836,9 +876,11 @@ Source: [nanomodbus.h:420](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `address` | `c.uint16_t` | coil address |
-| `value` | `c.bool` | coil value |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | coil address |
+| `value` | `native_bool` | coil value |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_write_single_coil ( nmbs_t * nmbs , uint16_t address , bool value )
@@ -848,7 +890,7 @@ Send a FC 05 (0x05) Write Single Coil request
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_write_single_coil`](../net.lm2#L22203):**
+**Call shape [`nmbs_write_single_coil`](../net.lm2#L26951):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_value)
@@ -866,9 +908,11 @@ Source: [nanomodbus.h:392](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer to the nmbs_t instance |
-| `address` | `c.uint16_t` | register address |
-| `value` | `c.uint16_t` | register value |
+| `nmbs` | `@nmbs_t` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | register address |
+| `value` | `uint16_t` | register value |
+
+**LMX result type:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_write_single_register ( nmbs_t * nmbs , uint16_t address , uint16_t value )
@@ -878,7 +922,7 @@ Send a FC 06 (0x06) Write Single Register request
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_write_single_register`](../net.lm2#L22219):**
+**Call shape [`nmbs_write_single_register`](../net.lm2#L26967):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)

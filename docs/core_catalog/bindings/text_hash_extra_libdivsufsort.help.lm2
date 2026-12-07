@@ -4,6 +4,7 @@ C99Help_text_hash_extra_libdivsufsort:
     []char: component "text_hash_extra:libdivsufsort"
     []char: revision "2026-12-06"
     []char: adapterFile "text.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/text_hash_extra_libdivsufsort.lmx"
     []char: methodGuide "help/text_hash_extra_libdivsufsort.md#method-capi_c8c7c525f1a33517"
     Brief:
@@ -13,8 +14,8 @@ C99Help_text_hash_extra_libdivsufsort:
         []char: nativeSymbol "sa_search"
         []char: cDeclaration "DIVSUFSORT_API saidx_t sa_search ( const sauchar_t * T , saidx_t Tsize , const sauchar_t * P , saidx_t Psize , const saidx_t * SA , saidx_t SAsize , saidx_t * left )"
         []char: nativeResult "saidx_t"
-        []char: resultModel "c.saidx_t"
-        []char: adapterResult "c.saidx_t"
+        []char: resultModel "saidx_t"
+        []char: adapterResult "saidx_t"
         []char: version "2.0.2-1; pinned upstream commit"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -64,18 +65,18 @@ C99Help_text_hash_extra_libdivsufsort:
             []char: meaning "A writable native saidx_t output slot for the left search boundary."
     ---
     Contracts:
-        ObserveLeft :: (c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: input0; c.saidx_t: input1; c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: input2; c.saidx_t: input3; c.lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d: input4; c.saidx_t: input5; @c.saidx_t: input6; c.saidx_t: nativeResult; return: i32)
+        ObserveLeft :: (@text\search\libdivsufsort\const_sauchar_t: input0; text\search\libdivsufsort\saidx_t: input1; @text\search\libdivsufsort\const_sauchar_t: input2; text\search\libdivsufsort\saidx_t: input3; @text\search\libdivsufsort\const_saidx_t: input4; text\search\libdivsufsort\saidx_t: input5; @text\search\libdivsufsort\saidx_t: input6; text\search\libdivsufsort\saidx_t: nativeResult; return: int32_t)
     ---
     Examples:
         usage:
-            c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: T
-            c.saidx_t: Tsize
-            c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: P
-            c.saidx_t: Psize
-            c.lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d: SA
-            c.saidx_t: SAsize
-            @c.saidx_t: left
-            return: c.saidx_t
+            @text\search\libdivsufsort\const_sauchar_t: T
+            text\search\libdivsufsort\saidx_t: Tsize
+            @text\search\libdivsufsort\const_sauchar_t: P
+            text\search\libdivsufsort\saidx_t: Psize
+            @text\search\libdivsufsort\const_saidx_t: SA
+            text\search\libdivsufsort\saidx_t: SAsize
+            @text\search\libdivsufsort\saidx_t: left
+            return: text\search\libdivsufsort\saidx_t
             run:
                 return: text\search\sa_search(T Tsize P Psize SA SAsize left)
     ---
@@ -89,32 +90,32 @@ C99Help_text_hash_extra_libdivsufsort:
         observationLeft:
             []char: argument "observeLeft"
             []char: meaning "The matching interval starts at suffix-array index 1."
-            []char: resultType "i32"
+            []char: resultType "int32_t"
             []char: expected "1"
         behavior:
-            c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: T
-            c.saidx_t: Tsize
-            c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: P
-            c.saidx_t: Psize
-            c.lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d: SA
-            c.saidx_t: SAsize
-            @c.saidx_t: left
+            @text\search\libdivsufsort\const_sauchar_t: T
+            text\search\libdivsufsort\saidx_t: Tsize
+            @text\search\libdivsufsort\const_sauchar_t: P
+            text\search\libdivsufsort\saidx_t: Psize
+            @text\search\libdivsufsort\const_saidx_t: SA
+            text\search\libdivsufsort\saidx_t: SAsize
+            @text\search\libdivsufsort\saidx_t: left
             @C99Help_text_hash_extra_libdivsufsort\Contracts\ObserveLeft: observeLeft
             return: int
             check:
                 throws: copy(@observeLeft\throws)
                 @C99Help_text_hash_extra_libdivsufsort\Contracts\ObserveLeft: savedLeft observeLeft
-                c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: input00_00 T
-                c.saidx_t: input00_01 Tsize
-                c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: input00_02 P
-                c.saidx_t: input00_03 Psize
-                c.lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d: input00_04 SA
-                c.saidx_t: input00_05 SAsize
-                @c.saidx_t: input00_06 left
-                c.saidx_t: actual00 C99Help_text_hash_extra_libdivsufsort\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06)
+                @text\search\libdivsufsort\const_sauchar_t: input00_00 T
+                text\search\libdivsufsort\saidx_t: input00_01 Tsize
+                @text\search\libdivsufsort\const_sauchar_t: input00_02 P
+                text\search\libdivsufsort\saidx_t: input00_03 Psize
+                @text\search\libdivsufsort\const_saidx_t: input00_04 SA
+                text\search\libdivsufsort\saidx_t: input00_05 SAsize
+                @text\search\libdivsufsort\saidx_t: input00_06 left
+                text\search\libdivsufsort\saidx_t: actual00 C99Help_text_hash_extra_libdivsufsort\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06)
                 if: actual00 != (2)
                     return: 0
-                i32: observed0Left savedLeft(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 actual00)
+                int32_t: observed0Left savedLeft(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 actual00)
                 if: observed0Left != (1)
                     return: 0
                 return: 1

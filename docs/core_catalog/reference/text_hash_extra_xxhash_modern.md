@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/text_hash_extra_xxhash_modern.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [hash](../bindings/hash.lm2#L579).
+Адаптеры: [hash](../bindings/hash.lm2#L749).
 
 Версия: `0.8.4`.
 Записей: **202**; кандидатов вызова: **135**; scalar prototypes: **0**.

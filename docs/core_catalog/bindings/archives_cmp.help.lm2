@@ -4,6 +4,7 @@ C99Help_archives_cmp:
     []char: component "archives:cmp"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/archives_cmp.lmx"
     []char: methodGuide "help/archives_cmp.md#method-capi_08f8746b69de6589"
     Brief:
@@ -13,8 +14,8 @@ C99Help_archives_cmp:
         []char: nativeSymbol "cmp_mp_version"
         []char: cDeclaration "uint32_t cmp_mp_version ( void )"
         []char: nativeResult "uint32_t"
-        []char: resultModel "c.uint32_t"
-        []char: adapterResult "c.uint32_t"
+        []char: resultModel "uint32_t"
+        []char: adapterResult "uint32_t"
         []char: version "v20"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -36,7 +37,7 @@ C99Help_archives_cmp:
     ---
     Examples:
         usage:
-            return: c.uint32_t
+            return: uint32_t
             run:
                 return: document\binary\cmp_mp_version()
     ---
@@ -50,7 +51,7 @@ C99Help_archives_cmp:
         behavior:
             return: int
             check:
-                c.uint32_t: actual00 C99Help_archives_cmp\Examples\usage\run()
+                uint32_t: actual00 C99Help_archives_cmp\Examples\usage\run()
                 if: actual00 != (5)
                     return: 0
                 return: 1

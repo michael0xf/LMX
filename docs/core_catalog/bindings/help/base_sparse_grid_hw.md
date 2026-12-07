@@ -14,8 +14,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the order of the rule. 1 <= N. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the abscissas. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_sparse_cc ( int n , double x [ ] , double w [ ] )
@@ -23,7 +23,7 @@ void lmx_sparse_cc ( int n , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_cc`](../math.lm2#L3876):**
+**Call shape [`lmx_sparse_cc`](../math.lm2#L4147):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_cc(input_n input_x input_w)
@@ -43,6 +43,8 @@ Source: [lmx_sparse_grid_hw.h:11](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `l` | `int` | [in] the level of the rule. 1 <= L. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sparse_cce_order ( int l )
 ```
@@ -57,7 +59,7 @@ math\integrate\sparse_grid_hw\lmx_sparse_cce_order(3)
 
 Source-grounded example from the component help. Expected result: 5. Execution: NOT_RUN.
 
-**Call shape [`lmx_sparse_cce_order`](../math.lm2#L3682):**
+**Call shape [`lmx_sparse_cce_order`](../math.lm2#L3992):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_cce_order(input_l)
@@ -77,13 +79,15 @@ Source: [lmx_sparse_grid_hw.h:8](https://github.com/michael0xf/LMX/blob/43981fc2
 |---|---|---|
 | `l` | `int` | [in] the level of the rule. 1 <= L. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sparse_ccl_order ( int l )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_ccl_order`](../math.lm2#L3687):**
+**Call shape [`lmx_sparse_ccl_order`](../math.lm2#L3997):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(input_l)
@@ -103,13 +107,15 @@ Source: [lmx_sparse_grid_hw.h:9](https://github.com/michael0xf/LMX/blob/43981fc2
 |---|---|---|
 | `l` | `int` | [in] the level of the rule. 1 <= L. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sparse_ccs_order ( int l )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_ccs_order`](../math.lm2#L3692):**
+**Call shape [`lmx_sparse_ccs_order`](../math.lm2#L4002):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_ccs_order(input_l)
@@ -129,13 +135,15 @@ Source: [lmx_sparse_grid_hw.h:10](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `d` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_sparse_fn_integral ( int d )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_sparse_fn_integral`](../math.lm2#L3631):**
+**Call shape [`lmx_sparse_fn_integral`](../math.lm2#L3941):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_fn_integral(input_d)
@@ -155,7 +163,9 @@ Source: [lmx_sparse_grid_hw.h:12](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `d` | `int` | [in] the spatial dimension. |
 | `n` | `int` | [in] the number of points. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the points. |
+| `x` | `double_array_parameter` | [in] the points. |
+
+**LMX result type:** `@double`.
 
 ```c
 double * lmx_sparse_fn_value ( int d , int n , double x [ ] )
@@ -163,7 +173,7 @@ double * lmx_sparse_fn_value ( int d , int n , double x [ ] )
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_sparse_fn_value`](../math.lm2#L4075):**
+**Call shape [`lmx_sparse_fn_value`](../math.lm2#L4371):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_fn_value(input_d input_n input_x)
@@ -183,13 +193,15 @@ Source: [lmx_sparse_grid_hw.h:13](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `d` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_sparse_fu_integral ( int d )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_sparse_fu_integral`](../math.lm2#L3636):**
+**Call shape [`lmx_sparse_fu_integral`](../math.lm2#L3946):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_fu_integral(input_d)
@@ -209,7 +221,9 @@ Source: [lmx_sparse_grid_hw.h:14](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `d` | `int` | [in] the spatial dimension. |
 | `n` | `int` | [in] the number of points. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the points. |
+| `x` | `double_array_parameter` | [in] the points. |
+
+**LMX result type:** `@double`.
 
 ```c
 double * lmx_sparse_fu_value ( int d , int n , double x [ ] )
@@ -217,7 +231,7 @@ double * lmx_sparse_fu_value ( int d , int n , double x [ ] )
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_sparse_fu_value`](../math.lm2#L4082):**
+**Call shape [`lmx_sparse_fu_value`](../math.lm2#L4378):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_fu_value(input_d input_n input_x)
@@ -239,13 +253,15 @@ Source: [lmx_sparse_grid_hw.h:15](https://github.com/michael0xf/LMX/blob/43981fc
 | `norm` | `int` | [in] the value that each row must sum to. D <= NORM. |
 | `seq_num` | `int` | [in] the number of rows of FS. |
 
+**LMX result type:** `@int`.
+
 ```c
 int * lmx_sparse_get_seq ( int d , int norm , int seq_num )
 ```
 
 **Native result:** `int *`.
 
-**Call shape [`lmx_sparse_get_seq`](../math.lm2#L3622):**
+**Call shape [`lmx_sparse_get_seq`](../math.lm2#L3932):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_get_seq(input_d input_norm input_seq_num)
@@ -264,8 +280,8 @@ Source: [lmx_sparse_grid_hw.h:16](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of points and weights. 1 <= N <= 25. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the nodes. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the nodes. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_sparse_gqn ( int n , double x [ ] , double w [ ] )
@@ -273,7 +289,7 @@ void lmx_sparse_gqn ( int n , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_gqn`](../math.lm2#L3883):**
+**Call shape [`lmx_sparse_gqn`](../math.lm2#L4154):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_gqn(input_n input_x input_w)
@@ -293,13 +309,15 @@ Source: [lmx_sparse_grid_hw.h:17](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `l` | `int` | [in] the level of the rule. 1 <= L. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sparse_gqn2_order ( int l )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_gqn2_order`](../math.lm2#L3697):**
+**Call shape [`lmx_sparse_gqn2_order`](../math.lm2#L4007):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_gqn2_order(input_l)
@@ -319,13 +337,15 @@ Source: [lmx_sparse_grid_hw.h:19](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `l` | `int` | [in] the level of the rule. 1 <= L. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sparse_gqn_order ( int l )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_gqn_order`](../math.lm2#L3702):**
+**Call shape [`lmx_sparse_gqn_order`](../math.lm2#L4012):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_gqn_order(input_l)
@@ -344,8 +364,8 @@ Source: [lmx_sparse_grid_hw.h:18](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of points and weights. 1 <= N <= 25. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the nodes. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the nodes. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_sparse_gqu ( int n , double x [ ] , double w [ ] )
@@ -353,7 +373,7 @@ void lmx_sparse_gqu ( int n , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_gqu`](../math.lm2#L3890):**
+**Call shape [`lmx_sparse_gqu`](../math.lm2#L4161):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_gqu(input_n input_x input_w)
@@ -373,13 +393,15 @@ Source: [lmx_sparse_grid_hw.h:20](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `l` | `int` | [in] the level of the rule. 1 <= L <= 25. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sparse_gqu_order ( int l )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_gqu_order`](../math.lm2#L3707):**
+**Call shape [`lmx_sparse_gqu_order`](../math.lm2#L4017):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_gqu_order(input_l)
@@ -400,13 +422,15 @@ Source: [lmx_sparse_grid_hw.h:21](https://github.com/michael0xf/LMX/blob/43981fc
 | `n` | `int` | [in] are the values of N and K. (argument 1 of the source group `n, k`). |
 | `k` | `int` | [in] are the values of N and K. (argument 2 of the source group `n, k`). |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sparse_i4_choose ( int n , int k )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_i4_choose`](../math.lm2#L3737):**
+**Call shape [`lmx_sparse_i4_choose`](../math.lm2#L4048):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4_choose(input_n input_k)
@@ -426,13 +450,15 @@ Source: [lmx_sparse_grid_hw.h:22](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `n` | `int` | [in] the argument of the double factorial function. If N is less than 1, I4_FACTORIAL2 is returned as 1. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sparse_i4_factorial2 ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_i4_factorial2`](../math.lm2#L3726):**
+**Call shape [`lmx_sparse_i4_factorial2`](../math.lm2#L4037):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4_factorial2(input_n)
@@ -453,13 +479,15 @@ Source: [lmx_sparse_grid_hw.h:23](https://github.com/michael0xf/LMX/blob/43981fc
 | `i1` | `int` | [in] are two integers to be compared. (argument 1 of the source group `i1, i2`). |
 | `i2` | `int` | [in] are two integers to be compared. (argument 2 of the source group `i1, i2`). |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sparse_i4_max ( int i1 , int i2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_i4_max`](../math.lm2#L3656):**
+**Call shape [`lmx_sparse_i4_max`](../math.lm2#L3966):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4_max(input_i1 input_i2)
@@ -480,13 +508,15 @@ Source: [lmx_sparse_grid_hw.h:24](https://github.com/michael0xf/LMX/blob/43981fc
 | `i1` | `int` | [in] two integers to be compared. (argument 1 of the source group `i1, i2`). |
 | `i2` | `int` | [in] two integers to be compared. (argument 2 of the source group `i1, i2`). |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sparse_i4_min ( int i1 , int i2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_i4_min`](../math.lm2#L3662):**
+**Call shape [`lmx_sparse_i4_min`](../math.lm2#L3972):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4_min(input_i1 input_i2)
@@ -506,13 +536,15 @@ Source: [lmx_sparse_grid_hw.h:25](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `i` | `int` | [in] the power of -1. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sparse_i4_mop ( int i )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_i4_mop`](../math.lm2#L3645):**
+**Call shape [`lmx_sparse_i4_mop`](../math.lm2#L3955):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4_mop(input_i)
@@ -533,13 +565,15 @@ Source: [lmx_sparse_grid_hw.h:26](https://github.com/michael0xf/LMX/blob/43981fc
 | `i` | `int` | [in] the base and the power. J should be nonnegative. (argument 1 of the source group `i, j`). |
 | `j` | `int` | [in] the base and the power. J should be nonnegative. (argument 2 of the source group `i, j`). |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sparse_i4_power ( int i , int j )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_i4_power`](../math.lm2#L3673):**
+**Call shape [`lmx_sparse_i4_power`](../math.lm2#L3983):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4_power(input_i input_j)
@@ -559,7 +593,7 @@ Source: [lmx_sparse_grid_hw.h:27](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `m` | `int` | [in] the number of rows in A. |
 | `n` | `int` | [in] the number of columns in A. |
-| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the M by N matrix. |
+| `a` | `int_array_parameter` | [in] the M by N matrix. |
 | `title` | `@char` | [in] a title. |
 
 ```c
@@ -568,7 +602,7 @@ void lmx_sparse_i4mat_print ( int m , int n , int a [ ] , char * title )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_i4mat_print`](../math.lm2#L4243):**
+**Call shape [`lmx_sparse_i4mat_print`](../math.lm2#L4543):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print(input_m input_n input_a input_title)
@@ -588,7 +622,7 @@ Source: [lmx_sparse_grid_hw.h:28](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `m` | `int` | [in] the number of rows of the matrix. M must be positive. |
 | `n` | `int` | [in] the number of columns of the matrix. N must be positive. |
-| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the matrix. |
+| `a` | `int_array_parameter` | [in] the matrix. |
 | `ilo` | `int` | [in] designate the first row and column, and the last row and column to be printed. (argument 1 of the source group `ilo, jlo, ihi, jhi`). |
 | `jlo` | `int` | [in] designate the first row and column, and the last row and column to be printed. (argument 2 of the source group `ilo, jlo, ihi, jhi`). |
 | `ihi` | `int` | [in] designate the first row and column, and the last row and column to be printed. (argument 3 of the source group `ilo, jlo, ihi, jhi`). |
@@ -601,7 +635,7 @@ void lmx_sparse_i4mat_print_some ( int m , int n , int a [ ] , int ilo , int jlo
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_i4mat_print_some`](../math.lm2#L4228):**
+**Call shape [`lmx_sparse_i4mat_print_some`](../math.lm2#L4528):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
@@ -620,7 +654,9 @@ Source: [lmx_sparse_grid_hw.h:29](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of entries in the vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the vector to be summed. |
+| `a` | `int_array_parameter` | [in] the vector to be summed. |
+
+**LMX result type:** `@int`.
 
 ```c
 int * lmx_sparse_i4vec_cum0_new ( int n , int a [ ] )
@@ -628,7 +664,7 @@ int * lmx_sparse_i4vec_cum0_new ( int n , int a [ ] )
 
 **Native result:** `int *`.
 
-**Call shape [`lmx_sparse_i4vec_cum0_new`](../math.lm2#L4018):**
+**Call shape [`lmx_sparse_i4vec_cum0_new`](../math.lm2#L4314):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4vec_cum0_new(input_n input_a)
@@ -647,7 +683,7 @@ Source: [lmx_sparse_grid_hw.h:31](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of components of the vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the vector to be printed. |
+| `a` | `int_array_parameter` | [in] the vector to be printed. |
 | `title` | `@char` | [in] a title. |
 
 ```c
@@ -656,7 +692,7 @@ void lmx_sparse_i4vec_print ( int n , int a [ ] , char * title )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_i4vec_print`](../math.lm2#L4054):**
+**Call shape [`lmx_sparse_i4vec_print`](../math.lm2#L4350):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4vec_print(input_n input_a input_title)
@@ -675,7 +711,9 @@ Source: [lmx_sparse_grid_hw.h:32](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of entries in the vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the vector |
+| `a` | `int_array_parameter` | [in] the vector |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_sparse_i4vec_product ( int n , int a [ ] )
@@ -683,7 +721,7 @@ int lmx_sparse_i4vec_product ( int n , int a [ ] )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_i4vec_product`](../math.lm2#L4001):**
+**Call shape [`lmx_sparse_i4vec_product`](../math.lm2#L4297):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4vec_product(input_n input_a)
@@ -702,7 +740,9 @@ Source: [lmx_sparse_grid_hw.h:33](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of entries in the vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the vector to be summed. |
+| `a` | `int_array_parameter` | [in] the vector to be summed. |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_sparse_i4vec_sum ( int n , int a [ ] )
@@ -710,7 +750,7 @@ int lmx_sparse_i4vec_sum ( int n , int a [ ] )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_i4vec_sum`](../math.lm2#L4007):**
+**Call shape [`lmx_sparse_i4vec_sum`](../math.lm2#L4303):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4vec_sum(input_n input_a)
@@ -729,7 +769,7 @@ Source: [lmx_sparse_grid_hw.h:34](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of components of the vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the vector to be printed. |
+| `a` | `int_array_parameter` | [in] the vector to be printed. |
 | `title` | `@char` | [in] a title. |
 
 ```c
@@ -738,7 +778,7 @@ void lmx_sparse_i4vec_transpose_print ( int n , int a [ ] , char * title )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_i4vec_transpose_print`](../math.lm2#L4061):**
+**Call shape [`lmx_sparse_i4vec_transpose_print`](../math.lm2#L4357):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4vec_transpose_print(input_n input_a input_title)
@@ -757,8 +797,8 @@ Source: [lmx_sparse_grid_hw.h:35](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the order of the rule. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the nodes. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the nodes. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_sparse_kpn ( int n , double x [ ] , double w [ ] )
@@ -766,7 +806,7 @@ void lmx_sparse_kpn ( int n , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_kpn`](../math.lm2#L3897):**
+**Call shape [`lmx_sparse_kpn`](../math.lm2#L4168):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_kpn(input_n input_x input_w)
@@ -786,13 +826,15 @@ Source: [lmx_sparse_grid_hw.h:36](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `l` | `int` | [in] the level of the rule. 1 <= L <= 25 |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sparse_kpn_order ( int l )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_kpn_order`](../math.lm2#L3712):**
+**Call shape [`lmx_sparse_kpn_order`](../math.lm2#L4022):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_kpn_order(input_l)
@@ -811,8 +853,8 @@ Source: [lmx_sparse_grid_hw.h:37](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the order of the rule. Only 1, 3, 7, 15, 31 and 63 are legal input values for N. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the nodes. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the nodes. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_sparse_kpu ( int n , double x [ ] , double w [ ] )
@@ -820,7 +862,7 @@ void lmx_sparse_kpu ( int n , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_kpu`](../math.lm2#L3904):**
+**Call shape [`lmx_sparse_kpu`](../math.lm2#L4175):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_kpu(input_n input_x input_w)
@@ -840,13 +882,15 @@ Source: [lmx_sparse_grid_hw.h:38](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `l` | `int` | [in] the level of the rule. 1 <= L <= 25 |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sparse_kpu_order ( int l )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_kpu_order`](../math.lm2#L3717):**
+**Call shape [`lmx_sparse_kpu_order`](../math.lm2#L4027):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_kpu_order(input_l)
@@ -867,13 +911,15 @@ Source: [lmx_sparse_grid_hw.h:39](https://github.com/michael0xf/LMX/blob/43981fc
 | `n` | `int` | [in] the integer whose compositions are desired. |
 | `k` | `int` | [in] the number of parts in the composition. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_sparse_num_seq ( int n , int k )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_num_seq`](../math.lm2#L3743):**
+**Call shape [`lmx_sparse_num_seq`](../math.lm2#L4054):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_num_seq(input_n input_k)
@@ -891,14 +937,14 @@ Source: [lmx_sparse_grid_hw.h:40](https://github.com/michael0xf/LMX/blob/43981fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rule` | `c.lmx_base_sparse_grid_hw_void_int_n_double_x_double_w_883e5244a1` | [in] the name of a function which is given the order N and returns the points X and weights W of the corresponding 1D quadrature rule. |
-| `rule_order` | `c.lmx_base_sparse_grid_hw_int_int_l_1a09cc9781` | [in] the name of a function which is given the level L and returns the order N of the corresponding 1D rule. |
+| `rule` | `void_to_int_n_and_double_x_array_and_double_w_array` | [in] the name of a function which is given the order N and returns the points X and weights W of the corresponding 1D quadrature rule. |
+| `rule_order` | `lmx_sparse_nwspgr_rule_order_callback` | [in] the name of a function which is given the level L and returns the order N of the corresponding 1D rule. |
 | `dim` | `int` | [in] the spatial dimension. |
 | `k` | `int` | [in] the level of the sparse rule. |
 | `r_size` | `int` | [in] the "size" of the sparse rule. |
 | `s_size` | `@int` | [out] the size of the sparse rule, after duplicate points have been merged. |
-| `nodes` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the nodes of the sparse rule. |
-| `weights` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights of the sparse rule. |
+| `nodes` | `double_array_parameter` | [out] the nodes of the sparse rule. |
+| `weights` | `double_array_parameter` | [out] the weights of the sparse rule. |
 
 ```c
 void lmx_sparse_nwspgr ( void rule ( int n , double x [ ] , double w [ ] ) , int rule_order ( int l ) , int dim , int k , int r_size , int * s_size , double nodes [ ] , double weights [ ] )
@@ -906,7 +952,7 @@ void lmx_sparse_nwspgr ( void rule ( int n , double x [ ] , double w [ ] ) , int
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_nwspgr`](../math.lm2#L3780):**
+**Call shape [`lmx_sparse_nwspgr`](../math.lm2#L4644):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_nwspgr(input_rule input_rule_order input_dim input_k input_r_size input_s_size input_nodes input_weights)
@@ -924,9 +970,11 @@ Source: [lmx_sparse_grid_hw.h:41](https://github.com/michael0xf/LMX/blob/43981fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rule_order` | `c.lmx_base_sparse_grid_hw_int_int_l_1a09cc9781` | [in] the name of a function which is given the level L and returns the order N of the corresponding rule. |
+| `rule_order` | `lmx_sparse_nwspgr_size_rule_order_callback` | [in] the name of a function which is given the level L and returns the order N of the corresponding rule. |
 | `dim` | `int` | [in] the dimension of the integration problem. |
 | `k` | `int` | [in] the level. When using the built in 1D rules, the resulting sparse grid will be exact for polynomials up to total order 2*K-1. When using the built-in quadrature rules, the maximum value of K that is available is 25. |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_sparse_nwspgr_size ( int rule_order ( int l ) , int dim , int k )
@@ -934,7 +982,7 @@ int lmx_sparse_nwspgr_size ( int rule_order ( int l ) , int dim , int k )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_nwspgr_size`](../math.lm2#L3757):**
+**Call shape [`lmx_sparse_nwspgr_size`](../math.lm2#L4619):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(input_rule_order input_dim input_k)
@@ -954,8 +1002,8 @@ Source: [lmx_sparse_grid_hw.h:44](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `m` | `int` | [in] the spatial dimension. |
 | `n` | `int` | [in] the number of points. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the abscissas. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the weights. |
+| `x` | `double_array_parameter` | [in] the abscissas. |
+| `w` | `double_array_parameter` | [in] the weights. |
 | `title` | `@char` | [in] a title for the rule. |
 
 ```c
@@ -964,7 +1012,7 @@ void lmx_sparse_quad_rule_print ( int m , int n , double x [ ] , double w [ ] , 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_quad_rule_print`](../math.lm2#L4114):**
+**Call shape [`lmx_sparse_quad_rule_print`](../math.lm2#L4426):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_quad_rule_print(input_m input_n input_x input_w input_title)
@@ -984,13 +1032,15 @@ Source: [lmx_sparse_grid_hw.h:45](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `seed` | `@int` | — |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_sparse_r8_uniform_01 ( int * seed )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_sparse_r8_uniform_01`](../math.lm2#L4309):**
+**Call shape [`lmx_sparse_r8_uniform_01`](../math.lm2#L4654):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8_uniform_01(input_seed)
@@ -1011,7 +1061,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `int` | [in] the number of rows in the array. |
-| `nr` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the row sizes. |
+| `nr` | `int_array_parameter` | [in] the row sizes. |
+
+**LMX result type:** `@int`.
 
 ```c
 int * lmx_sparse_r8cvv_offset ( int m , int nr [ ] )
@@ -1019,7 +1071,7 @@ int * lmx_sparse_r8cvv_offset ( int m , int nr [ ] )
 
 **Native result:** `int *`.
 
-**Call shape [`lmx_sparse_r8cvv_offset`](../math.lm2#L3990):**
+**Call shape [`lmx_sparse_r8cvv_offset`](../math.lm2#L4286):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_offset(input_m input_nr)
@@ -1038,9 +1090,9 @@ Source: [lmx_sparse_grid_hw.h:47](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `mn` | `int` | [in] the size of the cell array. |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the cell array. |
+| `a` | `double_array_parameter` | [in] the cell array. |
 | `m` | `int` | [in] the number of rows in the array. |
-| `roff` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the row offsets. |
+| `roff` | `int_array_parameter` | [in] the row offsets. |
 | `title` | `@char` | [in] a title. |
 
 ```c
@@ -1049,7 +1101,7 @@ void lmx_sparse_r8cvv_print ( int mn , double a [ ] , int m , int roff [ ] , cha
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_r8cvv_print`](../math.lm2#L3958):**
+**Call shape [`lmx_sparse_r8cvv_print`](../math.lm2#L4254):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_print(input_mn input_a input_m input_roff input_title)
@@ -1068,10 +1120,12 @@ Source: [lmx_sparse_grid_hw.h:48](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `mn` | `int` | [in] the size of the cell array. |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the cell array. |
+| `a` | `double_array_parameter` | [in] the cell array. |
 | `m` | `int` | [in] the number of rows in the array. |
-| `roff` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the row offsets. |
+| `roff` | `int_array_parameter` | [in] the row offsets. |
 | `i` | `int` | [in] the row. 0 <= I < M. |
+
+**LMX result type:** `@double`.
 
 ```c
 double * lmx_sparse_r8cvv_rget_new ( int mn , double a [ ] , int m , int roff [ ] , int i )
@@ -1079,7 +1133,7 @@ double * lmx_sparse_r8cvv_rget_new ( int mn , double a [ ] , int m , int roff [ 
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_sparse_r8cvv_rget_new`](../math.lm2#L3941):**
+**Call shape [`lmx_sparse_r8cvv_rget_new`](../math.lm2#L4218):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rget_new(input_mn input_a input_m input_roff input_i)
@@ -1098,11 +1152,11 @@ Source: [lmx_sparse_grid_hw.h:49](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `mn` | `int` | [in] the size of the cell array. |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the cell array. |
+| `a` | `double_array_parameter` | [in] the cell array. |
 | `m` | `int` | [in] the number of rows in the array. |
-| `roff` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the row offsets. |
+| `roff` | `int_array_parameter` | [in] the row offsets. |
 | `i` | `int` | [in] the row. 0 <= I < M. |
-| `ai` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | — |
+| `ai` | `double_array_parameter` | — |
 
 ```c
 void lmx_sparse_r8cvv_rset ( int mn , double a [ ] , int m , int roff [ ] , int i , double ai [ ] )
@@ -1110,7 +1164,7 @@ void lmx_sparse_r8cvv_rset ( int mn , double a [ ] , int m , int roff [ ] , int 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_r8cvv_rset`](../math.lm2#L3923):**
+**Call shape [`lmx_sparse_r8cvv_rset`](../math.lm2#L4237):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rset(input_mn input_a input_m input_roff input_i input_ai)
@@ -1132,13 +1186,15 @@ Source: [lmx_sparse_grid_hw.h:50](https://github.com/michael0xf/LMX/blob/43981fc
 | `n` | `int` | [in] the number of rows and columns in the array. (argument 2 of the source group `m, n`). |
 | `seed` | `@int` | [in] the "seed" value, which should NOT be 0. |
 
+**LMX result type:** `@double`.
+
 ```c
 double * lmx_sparse_r8mat_normal_01_new ( int m , int n , int * seed )
 ```
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_sparse_r8mat_normal_01_new`](../math.lm2#L4257):**
+**Call shape [`lmx_sparse_r8mat_normal_01_new`](../math.lm2#L4557):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8mat_normal_01_new(input_m input_n input_seed)
@@ -1158,7 +1214,7 @@ Source: [lmx_sparse_grid_hw.h:51](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `m` | `int` | [in] the number of rows and columns. (argument 1 of the source group `m, n`). |
 | `n` | `int` | [in] the number of rows and columns. (argument 2 of the source group `m, n`). |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] an M by N matrix to be printed. |
+| `a` | `double_array_parameter` | [in] an M by N matrix to be printed. |
 | `title` | `@char` | [in] a title. |
 
 ```c
@@ -1167,7 +1223,7 @@ void lmx_sparse_r8mat_transpose_print ( int m , int n , double a [ ] , char * ti
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_r8mat_transpose_print`](../math.lm2#L4205):**
+**Call shape [`lmx_sparse_r8mat_transpose_print`](../math.lm2#L4501):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print(input_m input_n input_a input_title)
@@ -1187,7 +1243,7 @@ Source: [lmx_sparse_grid_hw.h:52](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `m` | `int` | [in] the number of rows and columns. (argument 1 of the source group `m, n`). |
 | `n` | `int` | [in] the number of rows and columns. (argument 2 of the source group `m, n`). |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] an M by N matrix to be printed. |
+| `a` | `double_array_parameter` | [in] an M by N matrix to be printed. |
 | `ilo` | `int` | [in] the first row and column to print. (argument 1 of the source group `ilo, jlo`). |
 | `jlo` | `int` | [in] the first row and column to print. (argument 2 of the source group `ilo, jlo`). |
 | `ihi` | `int` | [in] the last row and column to print. (argument 1 of the source group `ihi, jhi`). |
@@ -1200,7 +1256,7 @@ void lmx_sparse_r8mat_transpose_print_some ( int m , int n , double a [ ] , int 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_r8mat_transpose_print_some`](../math.lm2#L4190):**
+**Call shape [`lmx_sparse_r8mat_transpose_print_some`](../math.lm2#L4486):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
@@ -1222,13 +1278,15 @@ Source: [lmx_sparse_grid_hw.h:53](https://github.com/michael0xf/LMX/blob/43981fc
 | `n` | `int` | [in] the number of rows and columns. (argument 2 of the source group `m, n`). |
 | `seed` | `@int` | [in] the "seed" value. |
 
+**LMX result type:** `@double`.
+
 ```c
 double * lmx_sparse_r8mat_uniform_01_new ( int m , int n , int * seed )
 ```
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_sparse_r8mat_uniform_01_new`](../math.lm2#L4264):**
+**Call shape [`lmx_sparse_r8mat_uniform_01_new`](../math.lm2#L4564):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8mat_uniform_01_new(input_m input_n input_seed)
@@ -1247,8 +1305,8 @@ Source: [lmx_sparse_grid_hw.h:55](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of entries in the vectors. |
-| `a1` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the vector to be copied. |
-| `a2` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the copy of A1. |
+| `a1` | `double_array_parameter` | [in] the vector to be copied. |
+| `a2` | `double_array_parameter` | [in] the copy of A1. |
 
 ```c
 void lmx_sparse_r8vec_copy ( int n , double a1 [ ] , double a2 [ ] )
@@ -1256,7 +1314,7 @@ void lmx_sparse_r8vec_copy ( int n , double a1 [ ] , double a2 [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_r8vec_copy`](../math.lm2#L3864):**
+**Call shape [`lmx_sparse_r8vec_copy`](../math.lm2#L4135):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_copy(input_n input_a1 input_a2)
@@ -1276,10 +1334,10 @@ Source: [lmx_sparse_grid_hw.h:56](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `factor_index` | `int` | [in] the index of the factor being processed. The first factor processed must be factor 0. |
 | `factor_order` | `int` | [in] the order of the factor. |
-| `factor_value` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the factor values for factor FACTOR_INDEX. |
+| `factor_value` | `double_array_parameter` | [in] the factor values for factor FACTOR_INDEX. |
 | `factor_num` | `int` | [in] the number of factors. |
 | `point_num` | `int` | [in] the number of elements in the direct product. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the elements of the direct product, which are built up gradually. |
+| `x` | `double_array_parameter` | [in] the elements of the direct product, which are built up gradually. |
 
 ```c
 void lmx_sparse_r8vec_direct_product ( int factor_index , int factor_order , double factor_value [ ] , int factor_num , int point_num , double x [ ] )
@@ -1287,7 +1345,7 @@ void lmx_sparse_r8vec_direct_product ( int factor_index , int factor_order , dou
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_r8vec_direct_product`](../math.lm2#L4167):**
+**Call shape [`lmx_sparse_r8vec_direct_product`](../math.lm2#L4463):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_x)
@@ -1307,10 +1365,10 @@ Source: [lmx_sparse_grid_hw.h:57](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `factor_index` | `int` | [in] the index of the factor being processed. The first factor processed must be factor 0. |
 | `factor_order` | `int` | [in] the order of the factor. |
-| `factor_value` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the factor values for factor FACTOR_INDEX. |
+| `factor_value` | `double_array_parameter` | [in] the factor values for factor FACTOR_INDEX. |
 | `factor_num` | `int` | [in] the number of factors. |
 | `point_num` | `int` | [in] the number of elements in the direct product. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the elements of the direct product, which are built up gradually. |
+| `w` | `double_array_parameter` | [in] the elements of the direct product, which are built up gradually. |
 
 ```c
 void lmx_sparse_r8vec_direct_product2 ( int factor_index , int factor_order , double factor_value [ ] , int factor_num , int point_num , double w [ ] )
@@ -1318,7 +1376,7 @@ void lmx_sparse_r8vec_direct_product2 ( int factor_index , int factor_order , do
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_r8vec_direct_product2`](../math.lm2#L4149):**
+**Call shape [`lmx_sparse_r8vec_direct_product2`](../math.lm2#L4445):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product2(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_w)
@@ -1337,8 +1395,10 @@ Source: [lmx_sparse_grid_hw.h:59](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of entries in the vectors. |
-| `a1` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the two vectors to be considered. (argument 1 of the source group `a1, a2`). |
-| `a2` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the two vectors to be considered. (argument 2 of the source group `a1, a2`). |
+| `a1` | `double_array_parameter` | [in] the two vectors to be considered. (argument 1 of the source group `a1, a2`). |
+| `a2` | `double_array_parameter` | [in] the two vectors to be considered. (argument 2 of the source group `a1, a2`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_sparse_r8vec_dot_product ( int n , double a1 [ ] , double a2 [ ] )
@@ -1346,7 +1406,7 @@ double lmx_sparse_r8vec_dot_product ( int n , double a1 [ ] , double a2 [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_sparse_r8vec_dot_product`](../math.lm2#L3852):**
+**Call shape [`lmx_sparse_r8vec_dot_product`](../math.lm2#L4123):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_dot_product(input_n input_a1 input_a2)
@@ -1367,13 +1427,15 @@ Source: [lmx_sparse_grid_hw.h:61](https://github.com/michael0xf/LMX/blob/43981fc
 | `n` | `int` | [in] the number of values desired. If N is negative, then the code will flush its internal memory; in particular, if there is a saved value to be used on the next call, it is instead discarded. This is useful if the user has reset the random number seed, for instance. |
 | `seed` | `@int` | [in] a seed for the random number generator. |
 
+**LMX result type:** `@double`.
+
 ```c
 double * lmx_sparse_r8vec_normal_01_new ( int n , int * seed )
 ```
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_sparse_r8vec_normal_01_new`](../math.lm2#L4276):**
+**Call shape [`lmx_sparse_r8vec_normal_01_new`](../math.lm2#L4578):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_normal_01_new(input_n input_seed)
@@ -1392,7 +1454,7 @@ Source: [lmx_sparse_grid_hw.h:62](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of components of the vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the vector to be printed. |
+| `a` | `double_array_parameter` | [in] the vector to be printed. |
 | `title` | `@char` | [in] a title. |
 
 ```c
@@ -1401,7 +1463,7 @@ void lmx_sparse_r8vec_print ( int n , double a [ ] , char * title )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_r8vec_print`](../math.lm2#L3971):**
+**Call shape [`lmx_sparse_r8vec_print`](../math.lm2#L4267):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_print(input_n input_a input_title)
@@ -1420,7 +1482,9 @@ Source: [lmx_sparse_grid_hw.h:63](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of entries in the vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the vector. |
+| `a` | `double_array_parameter` | [in] the vector. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_sparse_r8vec_sum ( int n , double a [ ] )
@@ -1428,7 +1492,7 @@ double lmx_sparse_r8vec_sum ( int n , double a [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_sparse_r8vec_sum`](../math.lm2#L3813):**
+**Call shape [`lmx_sparse_r8vec_sum`](../math.lm2#L4109):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_sum(input_n input_a)
@@ -1447,7 +1511,7 @@ Source: [lmx_sparse_grid_hw.h:64](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of components of the vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the vector to be printed. |
+| `a` | `double_array_parameter` | [in] the vector to be printed. |
 | `title` | `@char` | [in] a title. |
 
 ```c
@@ -1456,7 +1520,7 @@ void lmx_sparse_r8vec_transpose_print ( int n , double a [ ] , char * title )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_r8vec_transpose_print`](../math.lm2#L3978):**
+**Call shape [`lmx_sparse_r8vec_transpose_print`](../math.lm2#L4274):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_transpose_print(input_n input_a input_title)
@@ -1477,13 +1541,15 @@ Source: [lmx_sparse_grid_hw.h:65](https://github.com/michael0xf/LMX/blob/43981fc
 | `n` | `int` | [in] the number of entries in the vector. |
 | `seed` | `@int` | [in] a seed for the random number generator. |
 
+**LMX result type:** `@double`.
+
 ```c
 double * lmx_sparse_r8vec_uniform_01_new ( int n , int * seed )
 ```
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_sparse_r8vec_uniform_01_new`](../math.lm2#L4282):**
+**Call shape [`lmx_sparse_r8vec_uniform_01_new`](../math.lm2#L4584):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_uniform_01_new(input_n input_seed)
@@ -1506,8 +1572,8 @@ Source: [lmx_sparse_grid_hw.h:66](https://github.com/michael0xf/LMX/blob/43981fc
 | `c` | `double` | [in] the left and right endpoints of the new interval. (argument 1 of the source group `c, d`). |
 | `d` | `double` | [in] the left and right endpoints of the new interval. (argument 2 of the source group `c, d`). |
 | `n` | `int` | [in] the order of the rule. 1 <= N. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the abscissas. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the weights. |
+| `x` | `double_array_parameter` | [in] the abscissas. |
+| `w` | `double_array_parameter` | [in] the weights. |
 
 ```c
 void lmx_sparse_rule_adjust ( double a , double b , double c , double d , int n , double x [ ] , double w [ ] )
@@ -1515,7 +1581,7 @@ void lmx_sparse_rule_adjust ( double a , double b , double c , double d , int n 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_rule_adjust`](../math.lm2#L3801):**
+**Call shape [`lmx_sparse_rule_adjust`](../math.lm2#L4097):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_rule_adjust(input_a input_b input_c input_d input_n input_x input_w)
@@ -1535,8 +1601,8 @@ Source: [lmx_sparse_grid_hw.h:67](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `m` | `int` | [in] the number of rows and columns. (argument 1 of the source group `m, n`). |
 | `n` | `int` | [in] the number of rows and columns. (argument 2 of the source group `m, n`). |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the points and weights. (argument 1 of the source group `x, w`). |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the points and weights. (argument 2 of the source group `x, w`). |
+| `x` | `double_array_parameter` | [in] the points and weights. (argument 1 of the source group `x, w`). |
+| `w` | `double_array_parameter` | [in] the points and weights. (argument 2 of the source group `x, w`). |
 
 ```c
 void lmx_sparse_rule_sort ( int m , int n , double x [ ] , double w [ ] )
@@ -1544,7 +1610,7 @@ void lmx_sparse_rule_sort ( int m , int n , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_rule_sort`](../math.lm2#L4097):**
+**Call shape [`lmx_sparse_rule_sort`](../math.lm2#L4409):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_rule_sort(input_m input_n input_x input_w)
@@ -1574,7 +1640,7 @@ void lmx_sparse_sort_heap_external ( int n , int * indx , int * i , int * j , in
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_sort_heap_external`](../math.lm2#L4299):**
+**Call shape [`lmx_sparse_sort_heap_external`](../math.lm2#L4602):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_sort_heap_external(input_n input_indx input_i input_j input_isgn)
@@ -1594,8 +1660,10 @@ Source: [lmx_sparse_grid_hw.h:70](https://github.com/michael0xf/LMX/blob/43981fc
 |---|---|---|
 | `nr` | `int` | [in] the dimension of the rule in the positive orthant. |
 | `dim` | `int` | [in] the dimension. |
-| `nodes` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the nodes for the positive orthant. |
+| `nodes` | `double_array_parameter` | [in] the nodes for the positive orthant. |
 | `x0` | `double` | [in] the point of symmetry for the 1D rule, typically 0. |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_sparse_symmetric_sparse_size ( int nr , int dim , double nodes [ ] , double x0 )
@@ -1603,7 +1671,7 @@ int lmx_sparse_symmetric_sparse_size ( int nr , int dim , double nodes [ ] , dou
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sparse_symmetric_sparse_size`](../math.lm2#L4130):**
+**Call shape [`lmx_sparse_symmetric_sparse_size`](../math.lm2#L4394):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_symmetric_sparse_size(input_nr input_dim input_nodes input_x0)
@@ -1622,13 +1690,13 @@ Source: [lmx_sparse_grid_hw.h:71](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `d` | `int` | [in] the spatial dimension. |
-| `order1d` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the order of each 1D rule. |
+| `order1d` | `int_array_parameter` | [in] the order of each 1D rule. |
 | `n1d` | `int` | [in] the number of 1D items. |
-| `x1d` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the 1D nodes. |
-| `w1d` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] the 1D weights. |
+| `x1d` | `double_array_parameter` | [in] the 1D nodes. |
+| `w1d` | `double_array_parameter` | [in] the 1D weights. |
 | `n` | `int` | [in] the number of N-dimensional items. |
-| `xnd` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the nodes. |
-| `wnd` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights. |
+| `xnd` | `double_array_parameter` | [out] the nodes. |
+| `wnd` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_sparse_tensor_product ( int d , int order1d [ ] , int n1d , double x1d [ ] , double w1d [ ] , int n , double xnd [ ] , double wnd [ ] )
@@ -1636,7 +1704,7 @@ void lmx_sparse_tensor_product ( int d , int order1d [ ] , int n1d , double x1d 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_tensor_product`](../math.lm2#L4041):**
+**Call shape [`lmx_sparse_tensor_product`](../math.lm2#L4337):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_tensor_product(input_d input_order1d input_n1d input_x1d input_w1d input_n input_xnd input_wnd)
@@ -1655,14 +1723,14 @@ Source: [lmx_sparse_grid_hw.h:72](https://github.com/michael0xf/LMX/blob/43981fc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `nc` | `int` | [in] the number of items in the cell arrays. |
-| `xc` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] a cell array containing points for 1D rules. |
-| `wc` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] a cell array containing weights for 1D rules. |
+| `xc` | `double_array_parameter` | [in] a cell array containing points for 1D rules. |
+| `wc` | `double_array_parameter` | [in] a cell array containing weights for 1D rules. |
 | `dim` | `int` | [in] the spatial dimension. |
-| `nr` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] the length of each row of the cell array. |
-| `roff` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] offsets for the cell arrays. |
+| `nr` | `int_array_parameter` | [in] the length of each row of the cell array. |
+| `roff` | `int_array_parameter` | [in] offsets for the cell arrays. |
 | `np` | `int` | [in] the number of points in the product rule. |
-| `xp` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the nodes. |
-| `wp` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] the weights. |
+| `xp` | `double_array_parameter` | [out] the nodes. |
+| `wp` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_sparse_tensor_product_cell ( int nc , double xc [ ] , double wc [ ] , int dim , int nr [ ] , int roff [ ] , int np , double xp [ ] , double wp [ ] )
@@ -1670,7 +1738,7 @@ void lmx_sparse_tensor_product_cell ( int nc , double xc [ ] , double wc [ ] , i
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sparse_tensor_product_cell`](../math.lm2#L3838):**
+**Call shape [`lmx_sparse_tensor_product_cell`](../math.lm2#L4200):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_tensor_product_cell(input_nc input_xc input_wc input_dim input_nr input_roff input_np input_xp input_wp)

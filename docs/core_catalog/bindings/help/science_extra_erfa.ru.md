@@ -16,7 +16,7 @@
 | `ndp` | `int` | [in] Точность представления результата (см. примечание 1 в исходнике) |
 | `angle` | `double` | [in] Угол в радианах |
 | `sign` | `@char` | [out] Знак: '+' или '-' |
-| `idmsf` | `c.lmx_science_extra_erfa_int_4_fff91b6e71` | [out] Градусы, угловые минуты, угловые секунды и дробная часть |
+| `idmsf` | `int_array_4_parameter` | [out] Градусы, угловые минуты, угловые секунды и дробная часть |
 
 ```c
 void eraA2af ( int ndp , double angle , char * sign , int idmsf [ 4 ] )
@@ -24,9 +24,9 @@ void eraA2af ( int ndp , double angle , char * sign , int idmsf [ 4 ] )
 
 VectorMatrix/AngleOps
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraA2af`](../astro.lm2#L3628):**
+**Форма вызова [`eraA2af`](../astro.lm2#L3657):**
 
 ```lm2
 astro\erfa\eraA2af(input_ndp input_angle input_sign input_idmsf)
@@ -47,15 +47,15 @@ astro\erfa\eraA2af(input_ndp input_angle input_sign input_idmsf)
 | `ndp` | `int` | [in] Точность представления результата (см. примечание 1 в исходнике) |
 | `angle` | `double` | [in] Угол в радианах |
 | `sign` | `@char` | [out] Знак: '+' или '-' |
-| `ihmsf` | `c.lmx_science_extra_erfa_int_4_fff91b6e71` | [out] Часы, минуты, секунды и дробная часть |
+| `ihmsf` | `int_array_4_parameter` | [out] Часы, минуты, секунды и дробная часть |
 
 ```c
 void eraA2tf ( int ndp , double angle , char * sign , int ihmsf [ 4 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraA2tf`](../astro.lm2#L3642):**
+**Форма вызова [`eraA2tf`](../astro.lm2#L3671):**
 
 ```lm2
 astro\erfa\eraA2tf(input_ndp input_angle input_sign input_ihmsf)
@@ -73,11 +73,11 @@ astro\erfa\eraA2tf(input_ndp input_angle input_sign input_ihmsf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pnat` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Естественное направление на источник (единичный вектор) |
-| `v` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Барицентрическая скорость наблюдателя в единицах скорости света c |
+| `pnat` | `double_array_3_parameter` | [in] Естественное направление на источник (единичный вектор) |
+| `v` | `double_array_3_parameter` | [in] Барицентрическая скорость наблюдателя в единицах скорости света c |
 | `s` | `double` | [in] Расстояние между Солнцем и наблюдателем (а.е.) |
 | `bm1` | `double` | [in] Величина sqrt(1-\|v\|^2), обратная фактору Лоренца |
-| `ppr` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Собственное направление на источник (единичный вектор) |
+| `ppr` | `double_array_3_parameter` | [out] Собственное направление на источник (единичный вектор) |
 
 ```c
 void eraAb ( double pnat [ 3 ] , double v [ 3 ] , double s , double bm1 , double ppr [ 3 ] )
@@ -85,9 +85,9 @@ void eraAb ( double pnat [ 3 ] , double v [ 3 ] , double s , double bm1 , double
 
 Астрономия/Астрометрия
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraAb`](../astro.lm2#L777):**
+**Форма вызова [`eraAb`](../astro.lm2#L1023):**
 
 ```lm2
 astro\erfa\eraAb(input_pnat input_v input_s input_bm1 input_ppr)
@@ -117,9 +117,9 @@ void eraAe2hd ( double az , double el , double phi , double * ha , double * dec 
 
 Astronomy/HorizonEquatorial
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraAe2hd`](../astro.lm2#L2749):**
+**Форма вызова [`eraAe2hd`](../astro.lm2#L2793):**
 
 ```lm2
 astro\erfa\eraAe2hd(input_az input_el input_phi input_ha input_dec)
@@ -143,13 +143,15 @@ astro\erfa\eraAe2hd(input_az input_el input_phi input_ha input_dec)
 | `asec` | `double` | [in] Угловые секунды |
 | `rad` | `@double` | [out] Угол в радианах |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraAf2a ( char s , int ideg , int iamin , double asec , double * rad )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraAf2a`](../astro.lm2#L1047):**
+**Форма вызова [`eraAf2a`](../astro.lm2#L589):**
 
 ```lm2
 astro\erfa\eraAf2a(input_s input_ideg input_iamin input_asec input_rad)
@@ -169,11 +171,13 @@ astro\erfa\eraAf2a(input_s input_ideg input_iamin input_asec input_rad)
 |---|---|---|
 | `a` | `double` | [in] Угол (радианы) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraAnp ( double a )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Пример LMX:**
 
@@ -183,7 +187,7 @@ astro\erfa\eraAnp(-0.1)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 6.183185307179587. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`eraAnp`](../astro.lm2#L205):**
+**Форма вызова [`eraAnp`](../astro.lm2#L12):**
 
 ```lm2
 astro\erfa\eraAnp(input_a)
@@ -203,13 +207,15 @@ astro\erfa\eraAnp(input_a)
 |---|---|---|
 | `a` | `double` | [in] Угол (радианы) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraAnpm ( double a )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraAnpm`](../astro.lm2#L210):**
+**Форма вызова [`eraAnpm`](../astro.lm2#L17):**
 
 ```lm2
 astro\erfa\eraAnpm(input_a)
@@ -229,17 +235,17 @@ astro\erfa\eraAnpm(input_a)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TDB; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TDB; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `ebpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Барицентрические положение и скорость Земли (а.е., а.е./сут) |
-| `ehp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Гелиоцентрическое положение Земли (а.е.) |
-| `astrom` | `@c.eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
+| `ebpv` | `double_array_2_by_3_parameter` | [in] Барицентрические положение и скорость Земли (а.е., а.е./сут) |
+| `ehp` | `double_array_3_parameter` | [in] Гелиоцентрическое положение Земли (а.е.) |
+| `astrom` | `@eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
 
 ```c
 void eraApcg ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , eraASTROM * astrom )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraApcg`](../astro.lm2#L1316):**
+**Форма вызова [`eraApcg`](../astro.lm2#L1410):**
 
 ```lm2
 astro\erfa\eraApcg(input_date1 input_date2 input_ebpv input_ehp input_astrom)
@@ -259,15 +265,15 @@ astro\erfa\eraApcg(input_date1 input_date2 input_ebpv input_ehp input_astrom)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TDB; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TDB; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `astrom` | `@c.eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
 
 ```c
 void eraApcg13 ( double date1 , double date2 , eraASTROM * astrom )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraApcg13`](../astro.lm2#L2999):**
+**Форма вызова [`eraApcg13`](../astro.lm2#L3429):**
 
 ```lm2
 astro\erfa\eraApcg13(input_date1 input_date2 input_astrom)
@@ -287,20 +293,20 @@ astro\erfa\eraApcg13(input_date1 input_date2 input_astrom)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TDB; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TDB; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `ebpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Барицентрические положение и скорость Земли (а.е., а.е./сут) |
-| `ehp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Гелиоцентрическое положение Земли (а.е.) |
+| `ebpv` | `double_array_2_by_3_parameter` | [in] Барицентрические положение и скорость Земли (а.е., а.е./сут) |
+| `ehp` | `double_array_3_parameter` | [in] Гелиоцентрическое положение Земли (а.е.) |
 | `x` | `double` | [in] Компоненты X,Y небесного промежуточного полюса CIP (компоненты единичного вектора); 1-й параметр группы `x, y` |
 | `y` | `double` | [in] Компоненты X,Y небесного промежуточного полюса CIP (компоненты единичного вектора); 2-й параметр группы `x, y` |
 | `s` | `double` | [in] Локатор s небесного промежуточного начала CIO (радианы) |
-| `astrom` | `@c.eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
 
 ```c
 void eraApci ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , double x , double y , double s , eraASTROM * astrom )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraApci`](../astro.lm2#L1380):**
+**Форма вызова [`eraApci`](../astro.lm2#L1393):**
 
 ```lm2
 astro\erfa\eraApci(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_astrom)
@@ -320,16 +326,16 @@ astro\erfa\eraApci(input_date1 input_date2 input_ebpv input_ehp input_x input_y 
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TDB; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TDB; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `astrom` | `@c.eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
 | `eo` | `@double` | [out] Уравнение начал (ERA-GST, радианы) |
 
 ```c
 void eraApci13 ( double date1 , double date2 , eraASTROM * astrom , double * eo )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraApci13`](../astro.lm2#L3047):**
+**Форма вызова [`eraApci13`](../astro.lm2#L3477):**
 
 ```lm2
 astro\erfa\eraApci13(input_date1 input_date2 input_astrom input_eo)
@@ -349,8 +355,8 @@ astro\erfa\eraApci13(input_date1 input_date2 input_astrom input_eo)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TDB; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TDB; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `ebpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Барицентрические положение и скорость Земли (а.е., а.е./сут, см. примечание 2 в исходнике) |
-| `ehp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Гелиоцентрическое положение Земли (а.е., см. примечание 2 в исходнике) |
+| `ebpv` | `double_array_2_by_3_parameter` | [in] Барицентрические положение и скорость Земли (а.е., а.е./сут, см. примечание 2 в исходнике) |
+| `ehp` | `double_array_3_parameter` | [in] Гелиоцентрическое положение Земли (а.е., см. примечание 2 в исходнике) |
 | `x` | `double` | [in] Компоненты X,Y небесного промежуточного полюса CIP (компоненты единичного вектора); 1-й параметр группы `x, y` |
 | `y` | `double` | [in] Компоненты X,Y небесного промежуточного полюса CIP (компоненты единичного вектора); 2-й параметр группы `x, y` |
 | `s` | `double` | [in] Локатор s небесного промежуточного начала CIO (радианы) |
@@ -363,15 +369,15 @@ astro\erfa\eraApci13(input_date1 input_date2 input_astrom input_eo)
 | `sp` | `double` | [in] Локатор s' земного промежуточного начала TIO (радианы, см. примечание 4 в исходнике) |
 | `refa` | `double` | [in] Константа рефракции A (радианы, см. примечание 5 в исходнике) |
 | `refb` | `double` | [in] Константа рефракции B (радианы, см. примечание 5 в исходнике) |
-| `astrom` | `@c.eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
 
 ```c
 void eraApco ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , double x , double y , double s , double theta , double elong , double phi , double hm , double xp , double yp , double sp , double refa , double refb , eraASTROM * astrom )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraApco`](../astro.lm2#L1357):**
+**Форма вызова [`eraApco`](../astro.lm2#L1370):**
 
 ```lm2
 astro\erfa\eraApco(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_theta input_elong input_phi input_hm input_xp input_yp input_sp input_refa input_refb input_astrom)
@@ -401,16 +407,18 @@ astro\erfa\eraApco(input_date1 input_date2 input_ebpv input_ehp input_x input_y 
 | `tc` | `double` | [in] Температура воздуха в месте наблюдения (°C) |
 | `rh` | `double` | [in] Относительная влажность в месте наблюдения (диапазон 0–1) |
 | `wl` | `double` | [in] Длина волны (мкм, см. примечание 7 в исходнике) |
-| `astrom` | `@c.eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
 | `eo` | `@double` | [out] Уравнение начал (ERA-GST, радианы) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int eraApco13 ( double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , eraASTROM * astrom , double * eo )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraApco13`](../astro.lm2#L1994):**
+**Форма вызова [`eraApco13`](../astro.lm2#L2130):**
 
 ```lm2
 astro\erfa\eraApco13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom input_eo)
@@ -430,18 +438,18 @@ astro\erfa\eraApco13(input_utc1 input_utc2 input_dut1 input_elong input_phi inpu
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TDB; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TDB; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Геоцентрические положение и скорость наблюдателя (м, м/с) |
-| `ebpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Барицентрические положение и скорость Земли (а.е., а.е./сут) |
-| `ehp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Гелиоцентрическое положение Земли (а.е.) |
-| `astrom` | `@c.eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
+| `pv` | `double_array_2_by_3_parameter` | [in] Геоцентрические положение и скорость наблюдателя (м, м/с) |
+| `ebpv` | `double_array_2_by_3_parameter` | [in] Барицентрические положение и скорость Земли (а.е., а.е./сут) |
+| `ehp` | `double_array_3_parameter` | [in] Гелиоцентрическое положение Земли (а.е.) |
+| `astrom` | `@eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
 
 ```c
 void eraApcs ( double date1 , double date2 , double pv [ 2 ] [ 3 ] , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , eraASTROM * astrom )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraApcs`](../astro.lm2#L1299):**
+**Форма вызова [`eraApcs`](../astro.lm2#L1298):**
 
 ```lm2
 astro\erfa\eraApcs(input_date1 input_date2 input_pv input_ebpv input_ehp input_astrom)
@@ -461,16 +469,16 @@ astro\erfa\eraApcs(input_date1 input_date2 input_pv input_ebpv input_ehp input_a
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TDB; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TDB; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Геоцентрические положение и скорость наблюдателя (см. примечание 3 в исходнике) |
-| `astrom` | `@c.eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
+| `pv` | `double_array_2_by_3_parameter` | [in] Геоцентрические положение и скорость наблюдателя (см. примечание 3 в исходнике) |
+| `astrom` | `@eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
 
 ```c
 void eraApcs13 ( double date1 , double date2 , double pv [ 2 ] [ 3 ] , eraASTROM * astrom )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraApcs13`](../astro.lm2#L1395):**
+**Форма вызова [`eraApcs13`](../astro.lm2#L1425):**
 
 ```lm2
 astro\erfa\eraApcs13(input_date1 input_date2 input_pv input_astrom)
@@ -489,15 +497,15 @@ astro\erfa\eraApcs13(input_date1 input_date2 input_pv input_astrom)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `theta` | `double` | [in] Угол вращения Земли (радианы, см. примечание 2 в исходнике) |
-| `astrom` | `@c.eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
 
 ```c
 void eraAper ( double theta , eraASTROM * astrom )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraAper`](../astro.lm2#L3518):**
+**Форма вызова [`eraAper`](../astro.lm2#L3589):**
 
 ```lm2
 astro\erfa\eraAper(input_theta input_astrom)
@@ -517,15 +525,15 @@ astro\erfa\eraAper(input_theta input_astrom)
 |---|---|---|
 | `ut11` | `double` | [in] Первая часть юлианской даты по шкале UT1; полная дата равна `ut11 + ut12`. (см. примечание 1 в исходнике) |
 | `ut12` | `double` | [in] Вторая часть юлианской даты по шкале UT1; полная дата равна `ut11 + ut12`. (см. примечание 1 в исходнике) |
-| `astrom` | `@c.eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
 
 ```c
 void eraAper13 ( double ut11 , double ut12 , eraASTROM * astrom )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraAper13`](../astro.lm2#L3011):**
+**Форма вызова [`eraAper13`](../astro.lm2#L3441):**
 
 ```lm2
 astro\erfa\eraAper13(input_ut11 input_ut12 input_astrom)
@@ -552,15 +560,15 @@ astro\erfa\eraAper13(input_ut11 input_ut12 input_astrom)
 | `yp` | `double` | [in] Координаты движения полюса (радианы, см. примечание 3 в исходнике); 2-й параметр группы `xp, yp` |
 | `refa` | `double` | [in] Константа рефракции A (радианы, см. примечание 4 в исходнике) |
 | `refb` | `double` | [in] Константа рефракции B (радианы, см. примечание 4 в исходнике) |
-| `astrom` | `@c.eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
 
 ```c
 void eraApio ( double sp , double theta , double elong , double phi , double hm , double xp , double yp , double refa , double refb , eraASTROM * astrom )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraApio`](../astro.lm2#L2217):**
+**Форма вызова [`eraApio`](../astro.lm2#L2247):**
 
 ```lm2
 astro\erfa\eraApio(input_sp input_theta input_elong input_phi input_hm input_xp input_yp input_refa input_refb input_astrom)
@@ -590,15 +598,17 @@ astro\erfa\eraApio(input_sp input_theta input_elong input_phi input_hm input_xp 
 | `tc` | `double` | [in] Температура воздуха в месте наблюдения (°C) |
 | `rh` | `double` | [in] Относительная влажность в месте наблюдения (диапазон 0–1) |
 | `wl` | `double` | [in] Длина волны (мкм, см. примечание 7 в исходнике) |
-| `astrom` | `@c.eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [out] Астрометрические параметры, не зависящие от конкретной звезды |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int eraApio13 ( double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , eraASTROM * astrom )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraApio13`](../astro.lm2#L2134):**
+**Форма вызова [`eraApio13`](../astro.lm2#L2220):**
 
 ```lm2
 astro\erfa\eraApio13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom)
@@ -631,9 +641,9 @@ astro\erfa\eraApio13(input_utc1 input_utc2 input_dut1 input_elong input_phi inpu
 void eraAtcc13 ( double rc , double dc , double pr , double pd , double px , double rv , double date1 , double date2 , double * ra , double * da )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraAtcc13`](../astro.lm2#L2273):**
+**Форма вызова [`eraAtcc13`](../astro.lm2#L2303):**
 
 ```lm2
 astro\erfa\eraAtcc13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ra input_da)
@@ -657,7 +667,7 @@ astro\erfa\eraAtcc13(input_rc input_dc input_pr input_pd input_px input_rv input
 | `pd` | `double` | [in] Собственное движение по склонению (рад/год) |
 | `px` | `double` | [in] Параллакс (угловые секунды) |
 | `rv` | `double` | [in] Лучевая скорость (км/с, положительное значение при удалении) |
-| `astrom` | `@c.eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
 | `ra` | `@double` | [out] Астрометрическое прямое восхождение в ICRS (радианы) |
 | `da` | `@double` | [out] Астрометрическое склонение в ICRS (радианы) |
 
@@ -665,9 +675,9 @@ astro\erfa\eraAtcc13(input_rc input_dc input_pr input_pd input_px input_rv input
 void eraAtccq ( double rc , double dc , double pr , double pd , double px , double rv , eraASTROM * astrom , double * ra , double * da )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraAtccq`](../astro.lm2#L2327):**
+**Форма вызова [`eraAtccq`](../astro.lm2#L2487):**
 
 ```lm2
 astro\erfa\eraAtccq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ra input_da)
@@ -701,9 +711,9 @@ astro\erfa\eraAtccq(input_rc input_dc input_pr input_pd input_px input_rv input_
 void eraAtci13 ( double rc , double dc , double pr , double pd , double px , double rv , double date1 , double date2 , double * ri , double * di , double * eo )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraAtci13`](../astro.lm2#L2246):**
+**Форма вызова [`eraAtci13`](../astro.lm2#L2276):**
 
 ```lm2
 astro\erfa\eraAtci13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ri input_di input_eo)
@@ -727,7 +737,7 @@ astro\erfa\eraAtci13(input_rc input_dc input_pr input_pd input_px input_rv input
 | `pd` | `double` | [in] Собственное движение по склонению (рад/год) |
 | `px` | `double` | [in] Параллакс (угловые секунды) |
 | `rv` | `double` | [in] Лучевая скорость (км/с, положительное значение при удалении) |
-| `astrom` | `@c.eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
 | `ri` | `@double` | [out] Прямое восхождение в CIRS (радианы) |
 | `di` | `@double` | [out] Склонение в CIRS (радианы) |
 
@@ -735,9 +745,9 @@ astro\erfa\eraAtci13(input_rc input_dc input_pr input_pd input_px input_rv input
 void eraAtciq ( double rc , double dc , double pr , double pd , double px , double rv , eraASTROM * astrom , double * ri , double * di )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraAtciq`](../astro.lm2#L2351):**
+**Форма вызова [`eraAtciq`](../astro.lm2#L2511):**
 
 ```lm2
 astro\erfa\eraAtciq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ri input_di)
@@ -761,9 +771,9 @@ astro\erfa\eraAtciq(input_rc input_dc input_pr input_pd input_px input_rv input_
 | `pd` | `double` | [in] Собственное движение по склонению (рад/год) |
 | `px` | `double` | [in] Параллакс (угловые секунды) |
 | `rv` | `double` | [in] Лучевая скорость (км/с, положительное значение при удалении) |
-| `astrom` | `@c.eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
 | `n` | `int` | [in] Количество тел (см. примечание 3 в исходнике) |
-| `b` | `c.lmx_science_extra_erfa_eraLDBODY_6042e8b6d2` | [in] Данные для каждого из n тел (см. примечания 3,4 в исходнике) |
+| `b` | `eraLDBODY_array` | [in] Данные для каждого из n тел (см. примечания 3,4 в исходнике) |
 | `ri` | `@double` | [out] Прямое восхождение в CIRS (радианы) |
 | `di` | `@double` | [out] Склонение в CIRS (радианы) |
 
@@ -771,9 +781,9 @@ astro\erfa\eraAtciq(input_rc input_dc input_pr input_pd input_px input_rv input_
 void eraAtciqn ( double rc , double dc , double pr , double pd , double px , double rv , eraASTROM * astrom , int n , eraLDBODY b [ ] , double * ri , double * di )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraAtciqn`](../astro.lm2#L2302):**
+**Форма вызова [`eraAtciqn`](../astro.lm2#L2462):**
 
 ```lm2
 astro\erfa\eraAtciqn(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_n input_b input_ri input_di)
@@ -793,7 +803,7 @@ astro\erfa\eraAtciqn(input_rc input_dc input_pr input_pd input_px input_rv input
 |---|---|---|
 | `rc` | `double` | [in] Астрометрическое прямое восхождение в ICRS (радианы) |
 | `dc` | `double` | [in] Астрометрическое склонение в ICRS (радианы) |
-| `astrom` | `@c.eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
 | `ri` | `@double` | [out] Прямое восхождение в CIRS (радианы) |
 | `di` | `@double` | [out] Склонение в CIRS (радианы) |
 
@@ -801,9 +811,9 @@ astro\erfa\eraAtciqn(input_rc input_dc input_pr input_pd input_px input_rv input
 void eraAtciqz ( double rc , double dc , eraASTROM * astrom , double * ri , double * di )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraAtciqz`](../astro.lm2#L3064):**
+**Форма вызова [`eraAtciqz`](../astro.lm2#L3494):**
 
 ```lm2
 astro\erfa\eraAtciqz(input_rc input_dc input_astrom input_ri input_di)
@@ -846,13 +856,15 @@ astro\erfa\eraAtciqz(input_rc input_dc input_astrom input_ri input_di)
 | `rob` | `@double` | [out] Наблюдаемое прямое восхождение (относительно CIO, радианы) |
 | `eo` | `@double` | [out] Уравнение начал (ERA-GST, радианы) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraAtco13 ( double rc , double dc , double pr , double pd , double px , double rv , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * aob , double * zob , double * hob , double * dob , double * rob , double * eo )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraAtco13`](../astro.lm2#L2190):**
+**Форма вызова [`eraAtco13`](../astro.lm2#L2186):**
 
 ```lm2
 astro\erfa\eraAtco13(input_rc input_dc input_pr input_pd input_px input_rv input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob input_eo)
@@ -882,9 +894,9 @@ astro\erfa\eraAtco13(input_rc input_dc input_pr input_pd input_px input_rv input
 void eraAtic13 ( double ri , double di , double date1 , double date2 , double * rc , double * dc , double * eo )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraAtic13`](../astro.lm2#L2684):**
+**Форма вызова [`eraAtic13`](../astro.lm2#L2724):**
 
 ```lm2
 astro\erfa\eraAtic13(input_ri input_di input_date1 input_date2 input_rc input_dc input_eo)
@@ -904,7 +916,7 @@ astro\erfa\eraAtic13(input_ri input_di input_date1 input_date2 input_rc input_dc
 |---|---|---|
 | `ri` | `double` | [in] Прямое восхождение в CIRS (радианы) |
 | `di` | `double` | [in] Склонение в CIRS (радианы) |
-| `astrom` | `@c.eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
 | `rc` | `@double` | [out] Астрометрическое прямое восхождение в ICRS (радианы) |
 | `dc` | `@double` | [out] Астрометрическое склонение в ICRS (радианы) |
 
@@ -912,9 +924,9 @@ astro\erfa\eraAtic13(input_ri input_di input_date1 input_date2 input_rc input_dc
 void eraAticq ( double ri , double di , eraASTROM * astrom , double * rc , double * dc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraAticq`](../astro.lm2#L3080):**
+**Форма вызова [`eraAticq`](../astro.lm2#L3510):**
 
 ```lm2
 astro\erfa\eraAticq(input_ri input_di input_astrom input_rc input_dc)
@@ -934,9 +946,9 @@ astro\erfa\eraAticq(input_ri input_di input_astrom input_rc input_dc)
 |---|---|---|
 | `ri` | `double` | [in] Прямое восхождение в CIRS (радианы) |
 | `di` | `double` | [in] Склонение в CIRS (радианы) |
-| `astrom` | `@c.eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
 | `n` | `int` | [in] Количество тел (см. примечание 3 в исходнике) |
-| `b` | `c.lmx_science_extra_erfa_eraLDBODY_6042e8b6d2` | [in] Данные для каждого из n тел (см. примечания 3,4 в исходнике) |
+| `b` | `eraLDBODY_array` | [in] Данные для каждого из n тел (см. примечания 3,4 в исходнике) |
 | `rc` | `@double` | [out] Астрометрическое прямое восхождение в ICRS (радианы) |
 | `dc` | `@double` | [out] Астрометрическое склонение в ICRS (радианы) |
 
@@ -944,9 +956,9 @@ astro\erfa\eraAticq(input_ri input_di input_astrom input_rc input_dc)
 void eraAticqn ( double ri , double di , eraASTROM * astrom , int n , eraLDBODY b [ ] , double * rc , double * dc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraAticqn`](../astro.lm2#L3032):**
+**Форма вызова [`eraAticqn`](../astro.lm2#L3462):**
 
 ```lm2
 astro\erfa\eraAticqn(input_ri input_di input_astrom input_n input_b input_rc input_dc)
@@ -984,13 +996,15 @@ astro\erfa\eraAticqn(input_ri input_di input_astrom input_n input_b input_rc inp
 | `dob` | `@double` | [out] Наблюдаемое склонение (радианы) |
 | `rob` | `@double` | [out] Наблюдаемое прямое восхождение (относительно CIO, радианы) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraAtio13 ( double ri , double di , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * aob , double * zob , double * hob , double * dob , double * rob )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraAtio13`](../astro.lm2#L2100):**
+**Форма вызова [`eraAtio13`](../astro.lm2#L2094):**
 
 ```lm2
 astro\erfa\eraAtio13(input_ri input_di input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob)
@@ -1010,7 +1024,7 @@ astro\erfa\eraAtio13(input_ri input_di input_utc1 input_utc2 input_dut1 input_el
 |---|---|---|
 | `ri` | `double` | [in] Прямое восхождение в CIRS |
 | `di` | `double` | [in] Склонение в CIRS |
-| `astrom` | `@c.eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
 | `aob` | `@double` | [out] Наблюдаемый азимут (радианы; север = 0, восток = 90°) |
 | `zob` | `@double` | [out] Наблюдаемое зенитное расстояние (радианы) |
 | `hob` | `@double` | [out] Наблюдаемый часовой угол (радианы) |
@@ -1021,9 +1035,9 @@ astro\erfa\eraAtio13(input_ri input_di input_utc1 input_utc2 input_dut1 input_el
 void eraAtioq ( double ri , double di , eraASTROM * astrom , double * aob , double * zob , double * hob , double * dob , double * rob )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraAtioq`](../astro.lm2#L3103):**
+**Форма вызова [`eraAtioq`](../astro.lm2#L3533):**
 
 ```lm2
 astro\erfa\eraAtioq(input_ri input_di input_astrom input_aob input_zob input_hob input_dob input_rob)
@@ -1041,7 +1055,7 @@ astro\erfa\eraAtioq(input_ri input_di input_astrom input_aob input_zob input_hob
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.lmx_science_extra_erfa_readonly_char_307e5c8482` | [in] Тип координат: "R", "H" или "A" (см. примечания 1,2 в исходнике) |
+| `type` | `const_char_ptr` | [in] Тип координат: "R", "H" или "A" (см. примечания 1,2 в исходнике) |
 | `ob1` | `double` | [in] Наблюдаемый азимут, часовой угол или прямое восхождение (радианы; азимут: север = 0, восток = 90°) |
 | `ob2` | `double` | [in] Наблюдаемое зенитное расстояние или склонение (радианы) |
 | `utc1` | `double` | [in] Первая часть квазиюлианской даты по шкале UTC; полная дата равна `utc1 + utc2`. (см. примечания 3,4 в исходнике) |
@@ -1059,13 +1073,15 @@ astro\erfa\eraAtioq(input_ri input_di input_astrom input_aob input_zob input_hob
 | `rc` | `@double` | [out] Астрометрическое прямое восхождение в ICRS (радианы) |
 | `dc` | `@double` | [out] Астрометрическое склонение в ICRS (радианы) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraAtoc13 ( const char * type , double ob1 , double ob2 , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * rc , double * dc )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraAtoc13`](../astro.lm2#L937):**
+**Форма вызова [`eraAtoc13`](../astro.lm2#L665):**
 
 ```lm2
 astro\erfa\eraAtoc13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_rc input_dc)
@@ -1083,7 +1099,7 @@ astro\erfa\eraAtoc13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.lmx_science_extra_erfa_readonly_char_307e5c8482` | [in] Тип координат: "R", "H" или "A" (см. примечания 1,2 в исходнике) |
+| `type` | `const_char_ptr` | [in] Тип координат: "R", "H" или "A" (см. примечания 1,2 в исходнике) |
 | `ob1` | `double` | [in] Наблюдаемый азимут, часовой угол или прямое восхождение (радианы; азимут: север = 0, восток = 90°) |
 | `ob2` | `double` | [in] Наблюдаемое зенитное расстояние или склонение (радианы) |
 | `utc1` | `double` | [in] Первая часть квазиюлианской даты по шкале UTC; полная дата равна `utc1 + utc2`. (см. примечания 3,4 в исходнике) |
@@ -1101,13 +1117,15 @@ astro\erfa\eraAtoc13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_
 | `ri` | `@double` | [out] Прямое восхождение в CIRS (относительно CIO, радианы) |
 | `di` | `@double` | [out] Склонение в CIRS (радианы) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraAtoi13 ( const char * type , double ob1 , double ob2 , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * ri , double * di )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraAtoi13`](../astro.lm2#L978):**
+**Форма вызова [`eraAtoi13`](../astro.lm2#L706):**
 
 ```lm2
 astro\erfa\eraAtoi13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_ri input_di)
@@ -1125,10 +1143,10 @@ astro\erfa\eraAtoi13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.lmx_science_extra_erfa_readonly_char_307e5c8482` | [in] Тип координат: "R", "H" или "A" (см. примечание 1 в исходнике) |
+| `type` | `const_char_ptr` | [in] Тип координат: "R", "H" или "A" (см. примечание 1 в исходнике) |
 | `ob1` | `double` | [in] Наблюдаемый азимут, часовой угол или прямое восхождение (радианы; азимут: север = 0, восток = 90°) |
 | `ob2` | `double` | [in] Наблюдаемое зенитное расстояние или склонение (радианы) |
-| `astrom` | `@c.eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
+| `astrom` | `@eraASTROM` | [in] Астрометрические параметры, не зависящие от конкретной звезды |
 | `ri` | `@double` | [out] Прямое восхождение в CIRS (относительно CIO, радианы) |
 | `di` | `@double` | [out] Склонение в CIRS (радианы) |
 
@@ -1136,9 +1154,9 @@ astro\erfa\eraAtoi13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_
 void eraAtoiq ( const char * type , double ob1 , double ob2 , eraASTROM * astrom , double * ri , double * di )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraAtoiq`](../astro.lm2#L895):**
+**Форма вызова [`eraAtoiq`](../astro.lm2#L725):**
 
 ```lm2
 astro\erfa\eraAtoiq(input_type input_ob1 input_ob2 input_astrom input_ri input_di)
@@ -1166,9 +1184,9 @@ void eraBi00 ( double * dpsibi , double * depsbi , double * dra )
 
 Астрономия/PrecNutPolar
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraBi00`](../astro.lm2#L3770):**
+**Форма вызова [`eraBi00`](../astro.lm2#L3816):**
 
 ```lm2
 astro\erfa\eraBi00(input_dpsibi input_depsbi input_dra)
@@ -1188,17 +1206,17 @@ astro\erfa\eraBi00(input_dpsibi input_depsbi input_dra)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта (см. примечание 2 в исходнике) |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица прецессии (см. примечание 3 в исходнике) |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 4 в исходнике) |
+| `rb` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта (см. примечание 2 в исходнике) |
+| `rp` | `double_array_3_by_3_parameter` | [out] Матрица прецессии (см. примечание 3 в исходнике) |
+| `rbp` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 4 в исходнике) |
 
 ```c
 void eraBp00 ( double date1 , double date2 , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraBp00`](../astro.lm2#L1573):**
+**Форма вызова [`eraBp00`](../astro.lm2#L1603):**
 
 ```lm2
 astro\erfa\eraBp00(input_date1 input_date2 input_rb input_rp input_rbp)
@@ -1218,17 +1236,17 @@ astro\erfa\eraBp00(input_date1 input_date2 input_rb input_rp input_rbp)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта (см. примечание 2 в исходнике) |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица прецессии (см. примечание 3 в исходнике) |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 4 в исходнике) |
+| `rb` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта (см. примечание 2 в исходнике) |
+| `rp` | `double_array_3_by_3_parameter` | [out] Матрица прецессии (см. примечание 3 в исходнике) |
+| `rbp` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 4 в исходнике) |
 
 ```c
 void eraBp06 ( double date1 , double date2 , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraBp06`](../astro.lm2#L1582):**
+**Форма вызова [`eraBp06`](../astro.lm2#L1612):**
 
 ```lm2
 astro\erfa\eraBp06(input_date1 input_date2 input_rb input_rp input_rbp)
@@ -1246,7 +1264,7 @@ astro\erfa\eraBp06(input_date1 input_date2 input_rb input_rp input_rbp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Матрица перехода из небесной системы в истинную (см. примечание 1 в исходнике) |
+| `rbpn` | `double_array_3_by_3_parameter` | [in] Матрица перехода из небесной системы в истинную (см. примечание 1 в исходнике) |
 | `x` | `@double` | [out] Координаты небесного промежуточного полюса (см. примечание 2 в исходнике); 1-й параметр группы `x, y` |
 | `y` | `@double` | [out] Координаты небесного промежуточного полюса (см. примечание 2 в исходнике); 2-й параметр группы `x, y` |
 
@@ -1254,9 +1272,9 @@ astro\erfa\eraBp06(input_date1 input_date2 input_rb input_rp input_rbp)
 void eraBpn2xy ( double rbpn [ 3 ] [ 3 ] , double * x , double * y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraBpn2xy`](../astro.lm2#L748):**
+**Форма вызова [`eraBpn2xy`](../astro.lm2#L983):**
 
 ```lm2
 astro\erfa\eraBpn2xy(input_rbpn input_x input_y)
@@ -1276,15 +1294,15 @@ astro\erfa\eraBpn2xy(input_rbpn input_x input_y)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из небесной системы в промежуточную (см. примечание 2 в исходнике) |
+| `rc2i` | `double_array_3_by_3_parameter` | [out] Матрица перехода из небесной системы в промежуточную (см. примечание 2 в исходнике) |
 
 ```c
 void eraC2i00a ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraC2i00a`](../astro.lm2#L1446):**
+**Форма вызова [`eraC2i00a`](../astro.lm2#L1476):**
 
 ```lm2
 astro\erfa\eraC2i00a(input_date1 input_date2 input_rc2i)
@@ -1304,15 +1322,15 @@ astro\erfa\eraC2i00a(input_date1 input_date2 input_rc2i)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из небесной системы в промежуточную (см. примечание 2 в исходнике) |
+| `rc2i` | `double_array_3_by_3_parameter` | [out] Матрица перехода из небесной системы в промежуточную (см. примечание 2 в исходнике) |
 
 ```c
 void eraC2i00b ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraC2i00b`](../astro.lm2#L1453):**
+**Форма вызова [`eraC2i00b`](../astro.lm2#L1483):**
 
 ```lm2
 astro\erfa\eraC2i00b(input_date1 input_date2 input_rc2i)
@@ -1332,15 +1350,15 @@ astro\erfa\eraC2i00b(input_date1 input_date2 input_rc2i)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из небесной системы в промежуточную (см. примечание 2 в исходнике) |
+| `rc2i` | `double_array_3_by_3_parameter` | [out] Матрица перехода из небесной системы в промежуточную (см. примечание 2 в исходнике) |
 
 ```c
 void eraC2i06a ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraC2i06a`](../astro.lm2#L1460):**
+**Форма вызова [`eraC2i06a`](../astro.lm2#L1490):**
 
 ```lm2
 astro\erfa\eraC2i06a(input_date1 input_date2 input_rc2i)
@@ -1360,16 +1378,16 @@ astro\erfa\eraC2i06a(input_date1 input_date2 input_rc2i)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Матрица перехода из небесной системы в истинную (см. примечание 2 в исходнике) |
-| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из небесной системы в промежуточную (см. примечание 3 в исходнике) |
+| `rbpn` | `double_array_3_by_3_parameter` | [in] Матрица перехода из небесной системы в истинную (см. примечание 2 в исходнике) |
+| `rc2i` | `double_array_3_by_3_parameter` | [out] Матрица перехода из небесной системы в промежуточную (см. примечание 3 в исходнике) |
 
 ```c
 void eraC2ibpn ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] , double rc2i [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraC2ibpn`](../astro.lm2#L1556):**
+**Форма вызова [`eraC2ibpn`](../astro.lm2#L1586):**
 
 ```lm2
 astro\erfa\eraC2ibpn(input_date1 input_date2 input_rbpn input_rc2i)
@@ -1391,15 +1409,15 @@ astro\erfa\eraC2ibpn(input_date1 input_date2 input_rbpn input_rc2i)
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `x` | `double` | [in] Координаты небесного промежуточного полюса (см. примечание 2 в исходнике); 1-й параметр группы `x, y` |
 | `y` | `double` | [in] Координаты небесного промежуточного полюса (см. примечание 2 в исходнике); 2-й параметр группы `x, y` |
-| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из небесной системы в промежуточную (см. примечание 3 в исходнике) |
+| `rc2i` | `double_array_3_by_3_parameter` | [out] Матрица перехода из небесной системы в промежуточную (см. примечание 3 в исходнике) |
 
 ```c
 void eraC2ixy ( double date1 , double date2 , double x , double y , double rc2i [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraC2ixy`](../astro.lm2#L1723):**
+**Форма вызова [`eraC2ixy`](../astro.lm2#L1753):**
 
 ```lm2
 astro\erfa\eraC2ixy(input_date1 input_date2 input_x input_y input_rc2i)
@@ -1420,15 +1438,15 @@ astro\erfa\eraC2ixy(input_date1 input_date2 input_x input_y input_rc2i)
 | `x` | `double` | [in] Координаты небесного промежуточного полюса (см. примечание 1 в исходнике); 1-й параметр группы `x, y` |
 | `y` | `double` | [in] Координаты небесного промежуточного полюса (см. примечание 1 в исходнике); 2-й параметр группы `x, y` |
 | `s` | `double` | [in] Локатор s небесного промежуточного начала CIO (см. примечание 2 в исходнике) |
-| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из небесной системы в промежуточную (см. примечание 3 в исходнике) |
+| `rc2i` | `double_array_3_by_3_parameter` | [out] Матрица перехода из небесной системы в промежуточную (см. примечание 3 в исходнике) |
 
 ```c
 void eraC2ixys ( double x , double y , double s , double rc2i [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraC2ixys`](../astro.lm2#L1677):**
+**Форма вызова [`eraC2ixys`](../astro.lm2#L1707):**
 
 ```lm2
 astro\erfa\eraC2ixys(input_x input_y input_s input_rc2i)
@@ -1446,7 +1464,7 @@ astro\erfa\eraC2ixys(input_x input_y input_s input_rc2i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Вектор положения |
+| `p` | `double_array_3_parameter` | [in] Вектор положения |
 | `theta` | `@double` | [out] Угол долготы (радианы) |
 | `phi` | `@double` | [out] Угол широты (радианы) |
 
@@ -1456,9 +1474,9 @@ void eraC2s ( double p [ 3 ] , double * theta , double * phi )
 
 VectorMatrix/SphericalCartesian
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraC2s`](../astro.lm2#L861):**
+**Форма вызова [`eraC2s`](../astro.lm2#L1096):**
 
 ```lm2
 astro\erfa\eraC2s(input_p input_theta input_phi)
@@ -1482,15 +1500,15 @@ astro\erfa\eraC2s(input_p input_theta input_phi)
 | `utb` | `double` | [in] Вторая часть юлианской даты по шкале UT1; полная дата равна `uta + utb`. (см. примечание 1 в исходнике) |
 | `xp` | `double` | [in] Координаты небесного промежуточного полюса CIP (радианы, см. примечание 2 в исходнике); 1-й параметр группы `xp, yp` |
 | `yp` | `double` | [in] Координаты небесного промежуточного полюса CIP (радианы, см. примечание 2 в исходнике); 2-й параметр группы `xp, yp` |
-| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из небесной системы в земную (см. примечание 3 в исходнике) |
+| `rc2t` | `double_array_3_by_3_parameter` | [out] Матрица перехода из небесной системы в земную (см. примечание 3 в исходнике) |
 
 ```c
 void eraC2t00a ( double tta , double ttb , double uta , double utb , double xp , double yp , double rc2t [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraC2t00a`](../astro.lm2#L1839):**
+**Форма вызова [`eraC2t00a`](../astro.lm2#L1869):**
 
 ```lm2
 astro\erfa\eraC2t00a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
@@ -1514,15 +1532,15 @@ astro\erfa\eraC2t00a(input_tta input_ttb input_uta input_utb input_xp input_yp i
 | `utb` | `double` | [in] Вторая часть юлианской даты по шкале UT1; полная дата равна `uta + utb`. (см. примечание 1 в исходнике) |
 | `xp` | `double` | [in] Координаты полюса (радианы, см. примечание 2 в исходнике); 1-й параметр группы `xp, yp` |
 | `yp` | `double` | [in] Координаты полюса (радианы, см. примечание 2 в исходнике); 2-й параметр группы `xp, yp` |
-| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из небесной системы в земную (см. примечание 3 в исходнике) |
+| `rc2t` | `double_array_3_by_3_parameter` | [out] Матрица перехода из небесной системы в земную (см. примечание 3 в исходнике) |
 
 ```c
 void eraC2t00b ( double tta , double ttb , double uta , double utb , double xp , double yp , double rc2t [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraC2t00b`](../astro.lm2#L1850):**
+**Форма вызова [`eraC2t00b`](../astro.lm2#L1880):**
 
 ```lm2
 astro\erfa\eraC2t00b(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
@@ -1546,15 +1564,15 @@ astro\erfa\eraC2t00b(input_tta input_ttb input_uta input_utb input_xp input_yp i
 | `utb` | `double` | [in] Вторая часть юлианской даты по шкале UT1; полная дата равна `uta + utb`. (см. примечание 1 в исходнике) |
 | `xp` | `double` | [in] Координаты полюса (радианы, см. примечание 2 в исходнике); 1-й параметр группы `xp, yp` |
 | `yp` | `double` | [in] Координаты полюса (радианы, см. примечание 2 в исходнике); 2-й параметр группы `xp, yp` |
-| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из небесной системы в земную (см. примечание 3 в исходнике) |
+| `rc2t` | `double_array_3_by_3_parameter` | [out] Матрица перехода из небесной системы в земную (см. примечание 3 в исходнике) |
 
 ```c
 void eraC2t06a ( double tta , double ttb , double uta , double utb , double xp , double yp , double rc2t [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraC2t06a`](../astro.lm2#L1861):**
+**Форма вызова [`eraC2t06a`](../astro.lm2#L1891):**
 
 ```lm2
 astro\erfa\eraC2t06a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
@@ -1572,18 +1590,18 @@ astro\erfa\eraC2t06a(input_tta input_ttb input_uta input_utb input_xp input_yp i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc2i` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Матрица перехода из небесной системы в промежуточную |
+| `rc2i` | `double_array_3_by_3_parameter` | [in] Матрица перехода из небесной системы в промежуточную |
 | `era` | `double` | [in] Угол вращения Земли (радианы) |
-| `rpom` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Матрица движения полюса |
-| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из небесной системы в земную |
+| `rpom` | `double_array_3_by_3_parameter` | [in] Матрица движения полюса |
+| `rc2t` | `double_array_3_by_3_parameter` | [out] Матрица перехода из небесной системы в земную |
 
 ```c
 void eraC2tcio ( double rc2i [ 3 ] [ 3 ] , double era , double rpom [ 3 ] [ 3 ] , double rc2t [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraC2tcio`](../astro.lm2#L735):**
+**Форма вызова [`eraC2tcio`](../astro.lm2#L970):**
 
 ```lm2
 astro\erfa\eraC2tcio(input_rc2i input_era input_rpom input_rc2t)
@@ -1601,18 +1619,18 @@ astro\erfa\eraC2tcio(input_rc2i input_era input_rpom input_rc2t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Матрица перехода из небесной системы в истинную |
+| `rbpn` | `double_array_3_by_3_parameter` | [in] Матрица перехода из небесной системы в истинную |
 | `gst` | `double` | [in] Гринвичское звёздное время (истинное; радианы) |
-| `rpom` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Матрица движения полюса |
-| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из небесной системы в земную (см. примечание 2 в исходнике) |
+| `rpom` | `double_array_3_by_3_parameter` | [in] Матрица движения полюса |
+| `rc2t` | `double_array_3_by_3_parameter` | [out] Матрица перехода из небесной системы в земную (см. примечание 2 в исходнике) |
 
 ```c
 void eraC2teqx ( double rbpn [ 3 ] [ 3 ] , double gst , double rpom [ 3 ] [ 3 ] , double rc2t [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraC2teqx`](../astro.lm2#L721):**
+**Форма вызова [`eraC2teqx`](../astro.lm2#L956):**
 
 ```lm2
 astro\erfa\eraC2teqx(input_rbpn input_gst input_rpom input_rc2t)
@@ -1638,15 +1656,15 @@ astro\erfa\eraC2teqx(input_rbpn input_gst input_rpom input_rc2t)
 | `deps` | `double` | [in] Компоненты нутации (см. примечание 2 в исходнике); 2-й параметр группы `dpsi, deps` |
 | `xp` | `double` | [in] Координаты полюса (радианы, см. примечание 3 в исходнике); 1-й параметр группы `xp, yp` |
 | `yp` | `double` | [in] Координаты полюса (радианы, см. примечание 3 в исходнике); 2-й параметр группы `xp, yp` |
-| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из небесной системы в земную (см. примечание 4 в исходнике) |
+| `rc2t` | `double_array_3_by_3_parameter` | [out] Матрица перехода из небесной системы в земную (см. примечание 4 в исходнике) |
 
 ```c
 void eraC2tpe ( double tta , double ttb , double uta , double utb , double dpsi , double deps , double xp , double yp , double rc2t [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraC2tpe`](../astro.lm2#L1934):**
+**Форма вызова [`eraC2tpe`](../astro.lm2#L1964):**
 
 ```lm2
 astro\erfa\eraC2tpe(input_tta input_ttb input_uta input_utb input_dpsi input_deps input_xp input_yp input_rc2t)
@@ -1672,15 +1690,15 @@ astro\erfa\eraC2tpe(input_tta input_ttb input_uta input_utb input_dpsi input_dep
 | `y` | `double` | [in] Координаты небесного промежуточного полюса (см. примечание 2 в исходнике); 2-й параметр группы `x, y` |
 | `xp` | `double` | [in] Координаты полюса (радианы, см. примечание 3 в исходнике); 1-й параметр группы `xp, yp` |
 | `yp` | `double` | [in] Координаты полюса (радианы, см. примечание 3 в исходнике); 2-й параметр группы `xp, yp` |
-| `rc2t` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из небесной системы в земную (см. примечание 4 в исходнике) |
+| `rc2t` | `double_array_3_by_3_parameter` | [out] Матрица перехода из небесной системы в земную (см. примечание 4 в исходнике) |
 
 ```c
 void eraC2txy ( double tta , double ttb , double uta , double utb , double x , double y , double xp , double yp , double rc2t [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraC2txy`](../astro.lm2#L1958):**
+**Форма вызова [`eraC2txy`](../astro.lm2#L1988):**
 
 ```lm2
 astro\erfa\eraC2txy(input_tta input_ttb input_uta input_utb input_x input_y input_xp input_yp input_rc2t)
@@ -1704,15 +1722,17 @@ astro\erfa\eraC2txy(input_tta input_ttb input_uta input_utb input_x input_y inpu
 | `djm0` | `@double` | [out] Начало отсчёта модифицированной юлианской даты: всегда 2400000.5 |
 | `djm` | `@double` | [out] Модифицированная юлианская дата на 0 часов |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraCal2jd ( int iy , int im , int id , double * djm0 , double * djm )
 ```
 
 Астрономия/Календари
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraCal2jd`](../astro.lm2#L3693):**
+**Форма вызова [`eraCal2jd`](../astro.lm2#L3739):**
 
 ```lm2
 astro\erfa\eraCal2jd(input_iy input_im input_id input_djm0 input_djm)
@@ -1730,8 +1750,8 @@ astro\erfa\eraCal2jd(input_iy input_im input_id input_djm0 input_djm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Вектор положения для копирования |
-| `c` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Копия входного значения |
+| `p` | `double_array_3_parameter` | [in] Вектор положения для копирования |
+| `c` | `double_array_3_parameter` | [out] Копия входного значения |
 
 ```c
 void eraCp ( double p [ 3 ] , double c [ 3 ] )
@@ -1739,9 +1759,9 @@ void eraCp ( double p [ 3 ] , double c [ 3 ] )
 
 VectorMatrix/CopyExtendExtract
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraCp`](../astro.lm2#L195):**
+**Форма вызова [`eraCp`](../astro.lm2#L541):**
 
 ```lm2
 astro\erfa\eraCp(input_p input_c)
@@ -1759,16 +1779,16 @@ astro\erfa\eraCp(input_p input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Вектор положения и скорости для копирования |
-| `c` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Копия входного значения |
+| `pv` | `double_array_2_by_3_parameter` | [in] Вектор положения и скорости для копирования |
+| `c` | `double_array_2_by_3_parameter` | [out] Копия входного значения |
 
 ```c
 void eraCpv ( double pv [ 2 ] [ 3 ] , double c [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraCpv`](../astro.lm2#L49):**
+**Форма вызова [`eraCpv`](../astro.lm2#L395):**
 
 ```lm2
 astro\erfa\eraCpv(input_pv input_c)
@@ -1786,16 +1806,16 @@ astro\erfa\eraCpv(input_pv input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Матрица поворота для копирования |
-| `c` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Копия входного значения |
+| `r` | `double_array_3_by_3_parameter` | [in] Матрица поворота для копирования |
+| `c` | `double_array_3_by_3_parameter` | [out] Копия входного значения |
 
 ```c
 void eraCr ( double r [ 3 ] [ 3 ] , double c [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraCr`](../astro.lm2#L105):**
+**Форма вызова [`eraCr`](../astro.lm2#L451):**
 
 ```lm2
 astro\erfa\eraCr(input_r input_c)
@@ -1813,14 +1833,16 @@ astro\erfa\eraCr(input_r input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `scale` | `c.lmx_science_extra_erfa_readonly_char_307e5c8482` | [in] Идентификатор шкалы времени (см. примечание 1 в исходнике) |
+| `scale` | `const_char_ptr` | [in] Идентификатор шкалы времени (см. примечание 1 в исходнике) |
 | `ndp` | `int` | [in] Точность представления результата (см. примечание 2 в исходнике) |
 | `d1` | `double` | [in] Первая часть юлианской даты; полная дата равна `d1 + d2`. (см. примечания 3,4 в исходнике) |
 | `d2` | `double` | [in] Вторая часть юлианской даты; полная дата равна `d1 + d2`. (см. примечания 3,4 в исходнике) |
 | `iy` | `@int` | [out] Год григорианского календаря (см. примечание 5 в исходнике) |
 | `im` | `@int` | [out] Месяц григорианского календаря (см. примечание 5 в исходнике) |
 | `id` | `@int` | [out] День григорианского календаря (см. примечание 5 в исходнике) |
-| `ihmsf` | `c.lmx_science_extra_erfa_int_4_fff91b6e71` | [out] Часы, минуты, секунды и дробная часть (см. примечание 1 в исходнике) |
+| `ihmsf` | `int_array_4_parameter` | [out] Часы, минуты, секунды и дробная часть (см. примечание 1 в исходнике) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int eraD2dtf ( const char * scale , int ndp , double d1 , double d2 , int * iy , int * im , int * id , int ihmsf [ 4 ] )
@@ -1828,9 +1850,9 @@ int eraD2dtf ( const char * scale , int ndp , double d1 , double d2 , int * iy ,
 
 Астрономия/Временные шкалы
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraD2dtf`](../astro.lm2#L1003):**
+**Форма вызова [`eraD2dtf`](../astro.lm2#L750):**
 
 ```lm2
 astro\erfa\eraD2dtf(input_scale input_ndp input_d1 input_d2 input_iy input_im input_id input_ihmsf)
@@ -1851,15 +1873,15 @@ astro\erfa\eraD2dtf(input_scale input_ndp input_d1 input_d2 input_iy input_im in
 | `ndp` | `int` | [in] Точность представления результата (см. примечание 1 в исходнике) |
 | `days` | `double` | [in] Интервал в сутках |
 | `sign` | `@char` | [out] Знак: '+' или '-' |
-| `ihmsf` | `c.lmx_science_extra_erfa_int_4_fff91b6e71` | [out] Часы, минуты, секунды и дробная часть |
+| `ihmsf` | `int_array_4_parameter` | [out] Часы, минуты, секунды и дробная часть |
 
 ```c
 void eraD2tf ( int ndp , double days , char * sign , int ihmsf [ 4 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraD2tf`](../astro.lm2#L3656):**
+**Форма вызова [`eraD2tf`](../astro.lm2#L3685):**
 
 ```lm2
 astro\erfa\eraD2tf(input_ndp input_days input_sign input_ihmsf)
@@ -1883,13 +1905,15 @@ astro\erfa\eraD2tf(input_ndp input_days input_sign input_ihmsf)
 | `fd` | `double` | [in] Дробная часть суток (см. примечание 4 в исходнике) |
 | `deltat` | `@double` | [out] Разность TAI − UTC в секундах |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraDat ( int iy , int im , int id , double fd , double * deltat )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraDat`](../astro.lm2#L3674):**
+**Форма вызова [`eraDat`](../astro.lm2#L3720):**
 
 ```lm2
 astro\erfa\eraDat(input_iy input_im input_id input_fd input_deltat)
@@ -1914,13 +1938,15 @@ astro\erfa\eraDat(input_iy input_im input_id input_fd input_deltat)
 | `u` | `double` | [in] Расстояние от оси вращения Земли (км) |
 | `v` | `double` | [in] Расстояние к северу от плоскости экватора (км) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraDtdb ( double date1 , double date2 , double ut , double elong , double u , double v )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraDtdb`](../astro.lm2#L345):**
+**Форма вызова [`eraDtdb`](../astro.lm2#L152):**
 
 ```lm2
 astro\erfa\eraDtdb(input_date1 input_date2 input_ut input_elong input_u input_v)
@@ -1938,7 +1964,7 @@ astro\erfa\eraDtdb(input_date1 input_date2 input_ut input_elong input_u input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `scale` | `c.lmx_science_extra_erfa_readonly_char_307e5c8482` | [in] Идентификатор шкалы времени (см. примечание 1 в исходнике) |
+| `scale` | `const_char_ptr` | [in] Идентификатор шкалы времени (см. примечание 1 в исходнике) |
 | `iy` | `int` | [in] Год григорианского календаря (см. примечание 2 в исходнике) |
 | `im` | `int` | [in] Месяц григорианского календаря (см. примечание 2 в исходнике) |
 | `id` | `int` | [in] День григорианского календаря (см. примечание 2 в исходнике) |
@@ -1948,13 +1974,15 @@ astro\erfa\eraDtdb(input_date1 input_date2 input_ut input_elong input_u input_v)
 | `d1` | `@double` | [out] Первая часть юлианской даты; полная дата равна `d1 + d2`. (см. примечания 3,4 в исходнике) |
 | `d2` | `@double` | [out] Вторая часть юлианской даты; полная дата равна `d1 + d2`. (см. примечания 3,4 в исходнике) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraDtf2d ( const char * scale , int iy , int im , int id , int ihr , int imn , double sec , double * d1 , double * d2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraDtf2d`](../astro.lm2#L1029):**
+**Форма вызова [`eraDtf2d`](../astro.lm2#L776):**
 
 ```lm2
 astro\erfa\eraDtf2d(input_scale input_iy input_im input_id input_ihr input_imn input_sec input_d1 input_d2)
@@ -1985,9 +2013,9 @@ void eraEceq06 ( double date1 , double date2 , double dl , double db , double * 
 
 Astronomy/EclipticCoordinates
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraEceq06`](../astro.lm2#L2553):**
+**Форма вызова [`eraEceq06`](../astro.lm2#L2593):**
 
 ```lm2
 astro\erfa\eraEceq06(input_date1 input_date2 input_dl input_db input_dr input_dd)
@@ -2007,15 +2035,15 @@ astro\erfa\eraEceq06(input_date1 input_date2 input_dl input_db input_dr input_dd
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rm` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица поворота из ICRS в эклиптическую систему координат |
+| `rm` | `double_array_3_by_3_parameter` | [out] Матрица поворота из ICRS в эклиптическую систему координат |
 
 ```c
 void eraEcm06 ( double date1 , double date2 , double rm [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraEcm06`](../astro.lm2#L1472):**
+**Форма вызова [`eraEcm06`](../astro.lm2#L1502):**
 
 ```lm2
 astro\erfa\eraEcm06(input_date1 input_date2 input_rm)
@@ -2038,15 +2066,17 @@ astro\erfa\eraEcm06(input_date1 input_date2 input_rm)
 | `epsa` | `double` | [in] Средний наклон эклиптики (см. примечание 2 в исходнике) |
 | `dpsi` | `double` | [in] Нутация по долготе (см. примечание 3 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraEe00 ( double date1 , double date2 , double epsa , double dpsi )
 ```
 
 Астрономия/RotationAndTime
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraEe00`](../astro.lm2#L326):**
+**Форма вызова [`eraEe00`](../astro.lm2#L133):**
 
 ```lm2
 astro\erfa\eraEe00(input_date1 input_date2 input_epsa input_dpsi)
@@ -2067,13 +2097,15 @@ astro\erfa\eraEe00(input_date1 input_date2 input_epsa input_dpsi)
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraEe00a ( double date1 , double date2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraEe00a`](../astro.lm2#L244):**
+**Форма вызова [`eraEe00a`](../astro.lm2#L51):**
 
 ```lm2
 astro\erfa\eraEe00a(input_date1 input_date2)
@@ -2094,13 +2126,15 @@ astro\erfa\eraEe00a(input_date1 input_date2)
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraEe00b ( double date1 , double date2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraEe00b`](../astro.lm2#L250):**
+**Форма вызова [`eraEe00b`](../astro.lm2#L57):**
 
 ```lm2
 astro\erfa\eraEe00b(input_date1 input_date2)
@@ -2121,13 +2155,15 @@ astro\erfa\eraEe00b(input_date1 input_date2)
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraEe06a ( double date1 , double date2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraEe06a`](../astro.lm2#L256):**
+**Форма вызова [`eraEe06a`](../astro.lm2#L63):**
 
 ```lm2
 astro\erfa\eraEe06a(input_date1 input_date2)
@@ -2148,13 +2184,15 @@ astro\erfa\eraEe06a(input_date1 input_date2)
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraEect00 ( double date1 , double date2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraEect00`](../astro.lm2#L262):**
+**Форма вызова [`eraEect00`](../astro.lm2#L69):**
 
 ```lm2
 astro\erfa\eraEect00(input_date1 input_date2)
@@ -2176,15 +2214,17 @@ astro\erfa\eraEect00(input_date1 input_date2)
 | `a` | `@double` | [out] Экваториальный радиус (м, см. примечание 2 в исходнике) |
 | `f` | `@double` | [out] Сжатие эллипсоида (см. примечание 2 в исходнике) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraEform ( int n , double * a , double * f )
 ```
 
 Astronomy/GeodeticGeocentric
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraEform`](../astro.lm2#L3708):**
+**Форма вызова [`eraEform`](../astro.lm2#L3754):**
 
 ```lm2
 astro\erfa\eraEform(input_n input_a input_f)
@@ -2205,13 +2245,15 @@ astro\erfa\eraEform(input_n input_a input_f)
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraEo06a ( double date1 , double date2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraEo06a`](../astro.lm2#L268):**
+**Форма вызова [`eraEo06a`](../astro.lm2#L75):**
 
 ```lm2
 astro\erfa\eraEo06a(input_date1 input_date2)
@@ -2229,16 +2271,18 @@ astro\erfa\eraEo06a(input_date1 input_date2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rnpb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Матрица классической нутации × прецессии × смещения системы отсчёта |
+| `rnpb` | `double_array_3_by_3_parameter` | [in] Матрица классической нутации × прецессии × смещения системы отсчёта |
 | `s` | `double` | [in] Величина s в радианах (локатор CIO) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double eraEors ( double rnpb [ 3 ] [ 3 ] , double s )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraEors`](../astro.lm2#L706):**
+**Форма вызова [`eraEors`](../astro.lm2#L868):**
 
 ```lm2
 astro\erfa\eraEors(input_rnpb input_s)
@@ -2259,13 +2303,15 @@ astro\erfa\eraEors(input_rnpb input_s)
 | `dj1` | `double` | [in] Юлианская дата (см. примечания 3,4 в исходнике); 1-й параметр группы `dj1, dj2` |
 | `dj2` | `double` | [in] Юлианская дата (см. примечания 3,4 в исходнике); 2-й параметр группы `dj1, dj2` |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraEpb ( double dj1 , double dj2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraEpb`](../astro.lm2#L379):**
+**Форма вызова [`eraEpb`](../astro.lm2#L186):**
 
 ```lm2
 astro\erfa\eraEpb(input_dj1 input_dj2)
@@ -2291,9 +2337,9 @@ astro\erfa\eraEpb(input_dj1 input_dj2)
 void eraEpb2jd ( double epb , double * djm0 , double * djm )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraEpb2jd`](../astro.lm2#L3531):**
+**Форма вызова [`eraEpb2jd`](../astro.lm2#L3566):**
 
 ```lm2
 astro\erfa\eraEpb2jd(input_epb input_djm0 input_djm)
@@ -2314,13 +2360,15 @@ astro\erfa\eraEpb2jd(input_epb input_djm0 input_djm)
 | `dj1` | `double` | [in] Юлианская дата (см. примечание 4 в исходнике); 1-й параметр группы `dj1, dj2` |
 | `dj2` | `double` | [in] Юлианская дата (см. примечание 4 в исходнике); 2-й параметр группы `dj1, dj2` |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraEpj ( double dj1 , double dj2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraEpj`](../astro.lm2#L385):**
+**Форма вызова [`eraEpj`](../astro.lm2#L192):**
 
 ```lm2
 astro\erfa\eraEpj(input_dj1 input_dj2)
@@ -2346,9 +2394,9 @@ astro\erfa\eraEpj(input_dj1 input_dj2)
 void eraEpj2jd ( double epj , double * djm0 , double * djm )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraEpj2jd`](../astro.lm2#L3543):**
+**Форма вызова [`eraEpj2jd`](../astro.lm2#L3578):**
 
 ```lm2
 astro\erfa\eraEpj2jd(input_epj input_djm0 input_djm)
@@ -2368,8 +2416,10 @@ astro\erfa\eraEpj2jd(input_epj input_djm0 input_djm)
 |---|---|---|
 | `date1` | `double` | [in] Дата по шкале TDB (см. примечание 1 в исходнике); 1-й параметр группы `date1, date2` |
 | `date2` | `double` | [in] Дата по шкале TDB (см. примечание 1 в исходнике); 2-й параметр группы `date1, date2` |
-| `pvh` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Гелиоцентрические положение и скорость Земли |
-| `pvb` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Барицентрические положение и скорость Земли |
+| `pvh` | `double_array_2_by_3_parameter` | [out] Гелиоцентрические положение и скорость Земли |
+| `pvb` | `double_array_2_by_3_parameter` | [out] Барицентрические положение и скорость Земли |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int eraEpv00 ( double date1 , double date2 , double pvh [ 2 ] [ 3 ] , double pvb [ 2 ] [ 3 ] )
@@ -2377,9 +2427,9 @@ int eraEpv00 ( double date1 , double date2 , double pvh [ 2 ] [ 3 ] , double pvb
 
 Астрономия/Эфемериды
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraEpv00`](../astro.lm2#L1266):**
+**Форма вызова [`eraEpv00`](../astro.lm2#L1315):**
 
 ```lm2
 astro\erfa\eraEpv00(input_date1 input_date2 input_pvh input_pvb)
@@ -2408,9 +2458,9 @@ astro\erfa\eraEpv00(input_date1 input_date2 input_pvh input_pvb)
 void eraEqec06 ( double date1 , double date2 , double dr , double dd , double * dl , double * db )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraEqec06`](../astro.lm2#L2571):**
+**Форма вызова [`eraEqec06`](../astro.lm2#L2611):**
 
 ```lm2
 astro\erfa\eraEqec06(input_date1 input_date2 input_dr input_dd input_dl input_db)
@@ -2431,13 +2481,15 @@ astro\erfa\eraEqec06(input_date1 input_date2 input_dr input_dd input_dl input_db
 | `date1` | `double` | [in] Дата по шкале TDB (см. примечание 1 в исходнике); 1-й параметр группы `date1, date2` |
 | `date2` | `double` | [in] Дата по шкале TDB (см. примечание 1 в исходнике); 2-й параметр группы `date1, date2` |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraEqeq94 ( double date1 , double date2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraEqeq94`](../astro.lm2#L274):**
+**Форма вызова [`eraEqeq94`](../astro.lm2#L81):**
 
 ```lm2
 astro\erfa\eraEqeq94(input_date1 input_date2)
@@ -2458,13 +2510,15 @@ astro\erfa\eraEqeq94(input_date1 input_date2)
 | `dj1` | `double` | [in] Первая часть юлианской даты по шкале UT1; полная дата равна `dj1 + dj2`. (см. примечание в исходнике) |
 | `dj2` | `double` | [in] Вторая часть юлианской даты по шкале UT1; полная дата равна `dj1 + dj2`. (см. примечание в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraEra00 ( double dj1 , double dj2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraEra00`](../astro.lm2#L391):**
+**Форма вызова [`eraEra00`](../astro.lm2#L198):**
 
 ```lm2
 astro\erfa\eraEra00(input_dj1 input_dj2)
@@ -2484,15 +2538,17 @@ astro\erfa\eraEra00(input_dj1 input_dj2)
 |---|---|---|
 | `t` | `double` | [in] Время TDB в юлианских столетиях от J2000.0 (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraFad03 ( double t )
 ```
 
 Astronomy/FundamentalArgs
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraFad03`](../astro.lm2#L420):**
+**Форма вызова [`eraFad03`](../astro.lm2#L227):**
 
 ```lm2
 astro\erfa\eraFad03(input_t)
@@ -2512,13 +2568,15 @@ astro\erfa\eraFad03(input_t)
 |---|---|---|
 | `t` | `double` | [in] Время TDB в юлианских столетиях от J2000.0 (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraFae03 ( double t )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraFae03`](../astro.lm2#L425):**
+**Форма вызова [`eraFae03`](../astro.lm2#L232):**
 
 ```lm2
 astro\erfa\eraFae03(input_t)
@@ -2538,13 +2596,15 @@ astro\erfa\eraFae03(input_t)
 |---|---|---|
 | `t` | `double` | [in] Время TDB в юлианских столетиях от J2000.0 (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraFaf03 ( double t )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraFaf03`](../astro.lm2#L430):**
+**Форма вызова [`eraFaf03`](../astro.lm2#L237):**
 
 ```lm2
 astro\erfa\eraFaf03(input_t)
@@ -2564,13 +2624,15 @@ astro\erfa\eraFaf03(input_t)
 |---|---|---|
 | `t` | `double` | [in] Время TDB в юлианских столетиях от J2000.0 (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraFaju03 ( double t )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraFaju03`](../astro.lm2#L435):**
+**Форма вызова [`eraFaju03`](../astro.lm2#L242):**
 
 ```lm2
 astro\erfa\eraFaju03(input_t)
@@ -2590,13 +2652,15 @@ astro\erfa\eraFaju03(input_t)
 |---|---|---|
 | `t` | `double` | [in] Время TDB в юлианских столетиях от J2000.0 (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraFal03 ( double t )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraFal03`](../astro.lm2#L440):**
+**Форма вызова [`eraFal03`](../astro.lm2#L247):**
 
 ```lm2
 astro\erfa\eraFal03(input_t)
@@ -2616,13 +2680,15 @@ astro\erfa\eraFal03(input_t)
 |---|---|---|
 | `t` | `double` | [in] Время TDB в юлианских столетиях от J2000.0 (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraFalp03 ( double t )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraFalp03`](../astro.lm2#L445):**
+**Форма вызова [`eraFalp03`](../astro.lm2#L252):**
 
 ```lm2
 astro\erfa\eraFalp03(input_t)
@@ -2642,13 +2708,15 @@ astro\erfa\eraFalp03(input_t)
 |---|---|---|
 | `t` | `double` | [in] Время TDB в юлианских столетиях от J2000.0 (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraFama03 ( double t )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraFama03`](../astro.lm2#L450):**
+**Форма вызова [`eraFama03`](../astro.lm2#L257):**
 
 ```lm2
 astro\erfa\eraFama03(input_t)
@@ -2668,13 +2736,15 @@ astro\erfa\eraFama03(input_t)
 |---|---|---|
 | `t` | `double` | [in] Время TDB в юлианских столетиях от J2000.0 (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraFame03 ( double t )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraFame03`](../astro.lm2#L455):**
+**Форма вызова [`eraFame03`](../astro.lm2#L262):**
 
 ```lm2
 astro\erfa\eraFame03(input_t)
@@ -2694,13 +2764,15 @@ astro\erfa\eraFame03(input_t)
 |---|---|---|
 | `t` | `double` | [in] Время TDB в юлианских столетиях от J2000.0 (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraFane03 ( double t )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraFane03`](../astro.lm2#L460):**
+**Форма вызова [`eraFane03`](../astro.lm2#L267):**
 
 ```lm2
 astro\erfa\eraFane03(input_t)
@@ -2720,13 +2792,15 @@ astro\erfa\eraFane03(input_t)
 |---|---|---|
 | `t` | `double` | [in] Время TDB в юлианских столетиях от J2000.0 (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraFaom03 ( double t )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraFaom03`](../astro.lm2#L465):**
+**Форма вызова [`eraFaom03`](../astro.lm2#L272):**
 
 ```lm2
 astro\erfa\eraFaom03(input_t)
@@ -2746,13 +2820,15 @@ astro\erfa\eraFaom03(input_t)
 |---|---|---|
 | `t` | `double` | [in] Время TDB в юлианских столетиях от J2000.0 (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraFapa03 ( double t )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraFapa03`](../astro.lm2#L470):**
+**Форма вызова [`eraFapa03`](../astro.lm2#L277):**
 
 ```lm2
 astro\erfa\eraFapa03(input_t)
@@ -2772,13 +2848,15 @@ astro\erfa\eraFapa03(input_t)
 |---|---|---|
 | `t` | `double` | [in] Время TDB в юлианских столетиях от J2000.0 (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraFasa03 ( double t )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraFasa03`](../astro.lm2#L475):**
+**Форма вызова [`eraFasa03`](../astro.lm2#L282):**
 
 ```lm2
 astro\erfa\eraFasa03(input_t)
@@ -2798,13 +2876,15 @@ astro\erfa\eraFasa03(input_t)
 |---|---|---|
 | `t` | `double` | [in] Время TDB в юлианских столетиях от J2000.0 (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraFaur03 ( double t )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraFaur03`](../astro.lm2#L480):**
+**Форма вызова [`eraFaur03`](../astro.lm2#L287):**
 
 ```lm2
 astro\erfa\eraFaur03(input_t)
@@ -2824,13 +2904,15 @@ astro\erfa\eraFaur03(input_t)
 |---|---|---|
 | `t` | `double` | [in] Время TDB в юлианских столетиях от J2000.0 (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraFave03 ( double t )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraFave03`](../astro.lm2#L485):**
+**Форма вызова [`eraFave03`](../astro.lm2#L292):**
 
 ```lm2
 astro\erfa\eraFave03(input_t)
@@ -2867,9 +2949,9 @@ void eraFk425 ( double r1950 , double d1950 , double dr1950 , double dd1950 , do
 
 Astronomy/StarCatalogs
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraFk425`](../astro.lm2#L2383):**
+**Форма вызова [`eraFk425`](../astro.lm2#L2339):**
 
 ```lm2
 astro\erfa\eraFk425(input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950 input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000)
@@ -2897,9 +2979,9 @@ astro\erfa\eraFk425(input_r1950 input_d1950 input_dr1950 input_dd1950 input_p195
 void eraFk45z ( double r1950 , double d1950 , double bepoch , double * r2000 , double * d2000 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraFk45z`](../astro.lm2#L2813):**
+**Форма вызова [`eraFk45z`](../astro.lm2#L2857):**
 
 ```lm2
 astro\erfa\eraFk45z(input_r1950 input_d1950 input_bepoch input_r2000 input_d2000)
@@ -2934,9 +3016,9 @@ astro\erfa\eraFk45z(input_r1950 input_d1950 input_bepoch input_r2000 input_d2000
 void eraFk524 ( double r2000 , double d2000 , double dr2000 , double dd2000 , double p2000 , double v2000 , double * r1950 , double * d1950 , double * dr1950 , double * dd1950 , double * p1950 , double * v1950 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraFk524`](../astro.lm2#L2413):**
+**Форма вызова [`eraFk524`](../astro.lm2#L2373):**
 
 ```lm2
 astro\erfa\eraFk524(input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000 input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950)
@@ -2971,9 +3053,9 @@ astro\erfa\eraFk524(input_r2000 input_d2000 input_dr2000 input_dd2000 input_p200
 void eraFk52h ( double r5 , double d5 , double dr5 , double dd5 , double px5 , double rv5 , double * rh , double * dh , double * drh , double * ddh , double * pxh , double * rvh )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraFk52h`](../astro.lm2#L2443):**
+**Форма вызова [`eraFk52h`](../astro.lm2#L2403):**
 
 ```lm2
 astro\erfa\eraFk52h(input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5 input_rh input_dh input_drh input_ddh input_pxh input_rvh)
@@ -3003,9 +3085,9 @@ astro\erfa\eraFk52h(input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5 in
 void eraFk54z ( double r2000 , double d2000 , double bepoch , double * r1950 , double * d1950 , double * dr1950 , double * dd1950 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraFk54z`](../astro.lm2#L2970):**
+**Форма вызова [`eraFk54z`](../astro.lm2#L3016):**
 
 ```lm2
 astro\erfa\eraFk54z(input_r2000 input_d2000 input_bepoch input_r1950 input_d1950 input_dr1950 input_dd1950)
@@ -3023,16 +3105,16 @@ astro\erfa\eraFk54z(input_r2000 input_d2000 input_bepoch input_r1950 input_d1950
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r5h` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица поворота FK5 относительно системы Hipparcos (см. примечание 2 в исходнике) |
-| `s5h` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Вектор вращения FK5 относительно системы Hipparcos (см. примечание 3 в исходнике) |
+| `r5h` | `double_array_3_by_3_parameter` | [out] Матрица поворота FK5 относительно системы Hipparcos (см. примечание 2 в исходнике) |
+| `s5h` | `double_array_3_parameter` | [out] Вектор вращения FK5 относительно системы Hipparcos (см. примечание 3 в исходнике) |
 
 ```c
 void eraFk5hip ( double r5h [ 3 ] [ 3 ] , double s5h [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraFk5hip`](../astro.lm2#L632):**
+**Форма вызова [`eraFk5hip`](../astro.lm2#L904):**
 
 ```lm2
 astro\erfa\eraFk5hip(input_r5h input_s5h)
@@ -3061,9 +3143,9 @@ astro\erfa\eraFk5hip(input_r5h input_s5h)
 void eraFk5hz ( double r5 , double d5 , double date1 , double date2 , double * rh , double * dh )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraFk5hz`](../astro.lm2#L2625):**
+**Форма вызова [`eraFk5hz`](../astro.lm2#L2665):**
 
 ```lm2
 astro\erfa\eraFk5hz(input_r5 input_d5 input_date1 input_date2 input_rh input_dh)
@@ -3085,15 +3167,15 @@ astro\erfa\eraFk5hz(input_r5 input_d5 input_date1 input_date2 input_rh input_dh)
 | `phib` | `double` | [in] Угол Фукусимы—Уильямса phi_bar (радианы) |
 | `psi` | `double` | [in] Угол Фукусимы—Уильямса psi (радианы) |
 | `eps` | `double` | [in] Угол Фукусимы—Уильямса epsilon (радианы) |
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] матрица вращения |
+| `r` | `double_array_3_by_3_parameter` | [out] матрица вращения |
 
 ```c
 void eraFw2m ( double gamb , double phib , double psi , double eps , double r [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraFw2m`](../astro.lm2#L1739):**
+**Форма вызова [`eraFw2m`](../astro.lm2#L1769):**
 
 ```lm2
 astro\erfa\eraFw2m(input_gamb input_phib input_psi input_eps input_r)
@@ -3122,9 +3204,9 @@ astro\erfa\eraFw2m(input_gamb input_phib input_psi input_eps input_r)
 void eraFw2xy ( double gamb , double phib , double psi , double eps , double * x , double * y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraFw2xy`](../astro.lm2#L2589):**
+**Форма вызова [`eraFw2xy`](../astro.lm2#L2629):**
 
 ```lm2
 astro\erfa\eraFw2xy(input_gamb input_phib input_psi input_eps input_x input_y)
@@ -3153,9 +3235,9 @@ void eraG2icrs ( double dl , double db , double * dr , double * dd )
 
 Astronomy/GalacticCoordinates
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraG2icrs`](../astro.lm2#L3185):**
+**Форма вызова [`eraG2icrs`](../astro.lm2#L3114):**
 
 ```lm2
 astro\erfa\eraG2icrs(input_dl input_db input_dr input_dd)
@@ -3174,18 +3256,20 @@ astro\erfa\eraG2icrs(input_dl input_db input_dr input_dd)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Идентификатор эллипсоида (см. примечание 1 в исходнике) |
-| `xyz` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Геоцентрический вектор (см. примечание 2 в исходнике) |
+| `xyz` | `double_array_3_parameter` | [in] Геоцентрический вектор (см. примечание 2 в исходнике) |
 | `elong` | `@double` | [out] Долгота (радианы, восточная долгота положительна, см. примечание 3 в исходнике) |
 | `phi` | `@double` | [out] Широта (геодезическая величина, радианы, см. примечание 3 в исходнике) |
 | `height` | `@double` | [out] Высота над эллипсоидом (геодезическая величина, см. примечания 2,3 в исходнике) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int eraGc2gd ( int n , double xyz [ 3 ] , double * elong , double * phi , double * height )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraGc2gd`](../astro.lm2#L3561):**
+**Форма вызова [`eraGc2gd`](../astro.lm2#L3607):**
 
 ```lm2
 astro\erfa\eraGc2gd(input_n input_xyz input_elong input_phi input_height)
@@ -3205,18 +3289,20 @@ astro\erfa\eraGc2gd(input_n input_xyz input_elong input_phi input_height)
 |---|---|---|
 | `a` | `double` | [in] Экваториальный радиус (см. примечания 2,4 в исходнике) |
 | `f` | `double` | [in] Сжатие эллипсоида (см. примечание 3 в исходнике) |
-| `xyz` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Геоцентрический вектор (см. примечание 4 в исходнике) |
+| `xyz` | `double_array_3_parameter` | [in] Геоцентрический вектор (см. примечание 4 в исходнике) |
 | `elong` | `@double` | [out] Долгота (радианы, восточная долгота положительна) |
 | `phi` | `@double` | [out] Широта (геодезическая величина, радианы) |
 | `height` | `@double` | [out] Высота над эллипсоидом (геодезическая величина, см. примечание 4 в исходнике) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int eraGc2gde ( double a , double f , double xyz [ 3 ] , double * elong , double * phi , double * height )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraGc2gde`](../astro.lm2#L1648):**
+**Форма вызова [`eraGc2gde`](../astro.lm2#L1678):**
 
 ```lm2
 astro\erfa\eraGc2gde(input_a input_f input_xyz input_elong input_phi input_height)
@@ -3238,15 +3324,17 @@ astro\erfa\eraGc2gde(input_a input_f input_xyz input_elong input_phi input_heigh
 | `elong` | `double` | [in] Долгота (радианы, восточная долгота положительна, см. примечание 3 в исходнике) |
 | `phi` | `double` | [in] Широта (геодезическая величина, радианы, см. примечание 3 в исходнике) |
 | `height` | `double` | [in] Высота над эллипсоидом (геодезическая величина, см. примечания 2,3 в исходнике) |
-| `xyz` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Геоцентрический вектор (см. примечание 2 в исходнике) |
+| `xyz` | `double_array_3_parameter` | [out] Геоцентрический вектор (см. примечание 2 в исходнике) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int eraGd2gc ( int n , double elong , double phi , double height , double xyz [ 3 ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraGd2gc`](../astro.lm2#L3612):**
+**Форма вызова [`eraGd2gc`](../astro.lm2#L3625):**
 
 ```lm2
 astro\erfa\eraGd2gc(input_n input_elong input_phi input_height input_xyz)
@@ -3269,15 +3357,17 @@ astro\erfa\eraGd2gc(input_n input_elong input_phi input_height input_xyz)
 | `elong` | `double` | [in] Долгота (радианы, восточная долгота положительна, см. примечание 4 в исходнике) |
 | `phi` | `double` | [in] Широта (геодезическая величина, радианы, см. примечание 4 в исходнике) |
 | `height` | `double` | [in] Высота над эллипсоидом (геодезическая величина, см. примечания 3,4 в исходнике) |
-| `xyz` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Геоцентрический вектор (см. примечание 3 в исходнике) |
+| `xyz` | `double_array_3_parameter` | [out] Геоцентрический вектор (см. примечание 3 в исходнике) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int eraGd2gce ( double a , double f , double elong , double phi , double height , double xyz [ 3 ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraGd2gce`](../astro.lm2#L1776):**
+**Форма вызова [`eraGd2gce`](../astro.lm2#L1806):**
 
 ```lm2
 astro\erfa\eraGd2gce(input_a input_f input_elong input_phi input_height input_xyz)
@@ -3295,15 +3385,17 @@ astro\erfa\eraGd2gce(input_a input_f input_elong input_phi input_height input_xy
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `leapseconds` | `@@c.eraLEAPSECOND` | [out] Массив записей с годом, месяцем и разностью TAI − UTC |
+| `leapseconds` | `@@eraLEAPSECOND` | [out] Массив записей с годом, месяцем и разностью TAI − UTC |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int eraGetLeapSeconds ( eraLEAPSECOND * * leapseconds )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraGetLeapSeconds`](../astro.lm2#L3780):**
+**Форма вызова [`eraGetLeapSeconds`](../astro.lm2#L3826):**
 
 ```lm2
 astro\erfa\eraGetLeapSeconds(input_leapseconds)
@@ -3326,13 +3418,15 @@ astro\erfa\eraGetLeapSeconds(input_leapseconds)
 | `tta` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `tta + ttb`. (см. примечания 1,2 в исходнике) |
 | `ttb` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `tta + ttb`. (см. примечания 1,2 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraGmst00 ( double uta , double utb , double tta , double ttb )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraGmst00`](../astro.lm2#L517):**
+**Форма вызова [`eraGmst00`](../astro.lm2#L324):**
 
 ```lm2
 astro\erfa\eraGmst00(input_uta input_utb input_tta input_ttb)
@@ -3355,13 +3449,15 @@ astro\erfa\eraGmst00(input_uta input_utb input_tta input_ttb)
 | `tta` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `tta + ttb`. (см. примечания 1,2 в исходнике) |
 | `ttb` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `tta + ttb`. (см. примечания 1,2 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraGmst06 ( double uta , double utb , double tta , double ttb )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraGmst06`](../astro.lm2#L525):**
+**Форма вызова [`eraGmst06`](../astro.lm2#L332):**
 
 ```lm2
 astro\erfa\eraGmst06(input_uta input_utb input_tta input_ttb)
@@ -3382,13 +3478,15 @@ astro\erfa\eraGmst06(input_uta input_utb input_tta input_ttb)
 | `dj1` | `double` | [in] Юлианская дата по шкале UT1 (см. примечание в исходнике); 1-й параметр группы `dj1, dj2` |
 | `dj2` | `double` | [in] Юлианская дата по шкале UT1 (см. примечание в исходнике); 2-й параметр группы `dj1, dj2` |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraGmst82 ( double dj1 , double dj2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraGmst82`](../astro.lm2#L397):**
+**Форма вызова [`eraGmst82`](../astro.lm2#L204):**
 
 ```lm2
 astro\erfa\eraGmst82(input_dj1 input_dj2)
@@ -3411,13 +3509,15 @@ astro\erfa\eraGmst82(input_dj1 input_dj2)
 | `tta` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `tta + ttb`. (см. примечания 1,2 в исходнике) |
 | `ttb` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `tta + ttb`. (см. примечания 1,2 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraGst00a ( double uta , double utb , double tta , double ttb )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraGst00a`](../astro.lm2#L533):**
+**Форма вызова [`eraGst00a`](../astro.lm2#L340):**
 
 ```lm2
 astro\erfa\eraGst00a(input_uta input_utb input_tta input_ttb)
@@ -3438,13 +3538,15 @@ astro\erfa\eraGst00a(input_uta input_utb input_tta input_ttb)
 | `uta` | `double` | [in] Первая часть юлианской даты по шкале UT1; полная дата равна `uta + utb`. (см. примечания 1,2 в исходнике) |
 | `utb` | `double` | [in] Вторая часть юлианской даты по шкале UT1; полная дата равна `uta + utb`. (см. примечания 1,2 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraGst00b ( double uta , double utb )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraGst00b`](../astro.lm2#L496):**
+**Форма вызова [`eraGst00b`](../astro.lm2#L303):**
 
 ```lm2
 astro\erfa\eraGst00b(input_uta input_utb)
@@ -3466,15 +3568,17 @@ astro\erfa\eraGst00b(input_uta input_utb)
 | `utb` | `double` | [in] Вторая часть юлианской даты по шкале UT1; полная дата равна `uta + utb`. (см. примечания 1,2 в исходнике) |
 | `tta` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `tta + ttb`. (см. примечания 1,2 в исходнике) |
 | `ttb` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `tta + ttb`. (см. примечания 1,2 в исходнике) |
-| `rnpb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Матрица нутации × прецессии × смещения системы отсчёта |
+| `rnpb` | `double_array_3_by_3_parameter` | [in] Матрица нутации × прецессии × смещения системы отсчёта |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double eraGst06 ( double uta , double utb , double tta , double ttb , double rnpb [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraGst06`](../astro.lm2#L1756):**
+**Форма вызова [`eraGst06`](../astro.lm2#L1786):**
 
 ```lm2
 astro\erfa\eraGst06(input_uta input_utb input_tta input_ttb input_rnpb)
@@ -3497,13 +3601,15 @@ astro\erfa\eraGst06(input_uta input_utb input_tta input_ttb input_rnpb)
 | `tta` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `tta + ttb`. (см. примечания 1,2 в исходнике) |
 | `ttb` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `tta + ttb`. (см. примечания 1,2 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraGst06a ( double uta , double utb , double tta , double ttb )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraGst06a`](../astro.lm2#L541):**
+**Форма вызова [`eraGst06a`](../astro.lm2#L348):**
 
 ```lm2
 astro\erfa\eraGst06a(input_uta input_utb input_tta input_ttb)
@@ -3524,13 +3630,15 @@ astro\erfa\eraGst06a(input_uta input_utb input_tta input_ttb)
 | `uta` | `double` | [in] Первая часть юлианской даты по шкале UT1; полная дата равна `uta + utb`. (см. примечания 1,2 в исходнике) |
 | `utb` | `double` | [in] Вторая часть юлианской даты по шкале UT1; полная дата равна `uta + utb`. (см. примечания 1,2 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraGst94 ( double uta , double utb )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraGst94`](../astro.lm2#L502):**
+**Форма вызова [`eraGst94`](../astro.lm2#L309):**
 
 ```lm2
 astro\erfa\eraGst94(input_uta input_utb)
@@ -3565,9 +3673,9 @@ astro\erfa\eraGst94(input_uta input_utb)
 void eraH2fk5 ( double rh , double dh , double drh , double ddh , double pxh , double rvh , double * r5 , double * d5 , double * dr5 , double * dd5 , double * px5 , double * rv5 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraH2fk5`](../astro.lm2#L2473):**
+**Форма вызова [`eraH2fk5`](../astro.lm2#L2433):**
 
 ```lm2
 astro\erfa\eraH2fk5(input_rh input_dh input_drh input_ddh input_pxh input_rvh input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5)
@@ -3595,9 +3703,9 @@ astro\erfa\eraH2fk5(input_rh input_dh input_drh input_ddh input_pxh input_rvh in
 void eraHd2ae ( double ha , double dec , double phi , double * az , double * el )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraHd2ae`](../astro.lm2#L2797):**
+**Форма вызова [`eraHd2ae`](../astro.lm2#L2841):**
 
 ```lm2
 astro\erfa\eraHd2ae(input_ha input_dec input_phi input_az input_el)
@@ -3619,13 +3727,15 @@ astro\erfa\eraHd2ae(input_ha input_dec input_phi input_az input_el)
 | `dec` | `double` | [in] Склонение (радианы) |
 | `phi` | `double` | [in] Широта места наблюдения (радианы) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraHd2pa ( double ha , double dec , double phi )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraHd2pa`](../astro.lm2#L410):**
+**Форма вызова [`eraHd2pa`](../astro.lm2#L217):**
 
 ```lm2
 astro\erfa\eraHd2pa(input_ha input_dec input_phi)
@@ -3656,9 +3766,9 @@ astro\erfa\eraHd2pa(input_ha input_dec input_phi)
 void eraHfk5z ( double rh , double dh , double date1 , double date2 , double * r5 , double * d5 , double * dr5 , double * dd5 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraHfk5z`](../astro.lm2#L2707):**
+**Форма вызова [`eraHfk5z`](../astro.lm2#L2747):**
 
 ```lm2
 astro\erfa\eraHfk5z(input_rh input_dh input_date1 input_date2 input_r5 input_d5 input_dr5 input_dd5)
@@ -3685,9 +3795,9 @@ astro\erfa\eraHfk5z(input_rh input_dh input_date1 input_date2 input_r5 input_d5 
 void eraIcrs2g ( double dr , double dd , double * dl , double * db )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraIcrs2g`](../astro.lm2#L3199):**
+**Форма вызова [`eraIcrs2g`](../astro.lm2#L3128):**
 
 ```lm2
 astro\erfa\eraIcrs2g(input_dr input_dd input_dl input_db)
@@ -3705,7 +3815,7 @@ astro\erfa\eraIcrs2g(input_dr input_dd input_dl input_db)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица поворота |
+| `r` | `double_array_3_by_3_parameter` | [out] Матрица поворота |
 
 ```c
 void eraIr ( double r [ 3 ] [ 3 ] )
@@ -3713,9 +3823,9 @@ void eraIr ( double r [ 3 ] [ 3 ] )
 
 VectorMatrix/Initialization
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraIr`](../astro.lm2#L90):**
+**Форма вызова [`eraIr`](../astro.lm2#L436):**
 
 ```lm2
 astro\erfa\eraIr(input_r)
@@ -3740,13 +3850,15 @@ astro\erfa\eraIr(input_r)
 | `id` | `@int` | [out] День |
 | `fd` | `@double` | [out] Дробная часть суток |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraJd2cal ( double dj1 , double dj2 , int * iy , int * im , int * id , double * fd )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraJd2cal`](../astro.lm2#L3507):**
+**Форма вызова [`eraJd2cal`](../astro.lm2#L3553):**
 
 ```lm2
 astro\erfa\eraJd2cal(input_dj1 input_dj2 input_iy input_im input_id input_fd)
@@ -3767,15 +3879,17 @@ astro\erfa\eraJd2cal(input_dj1 input_dj2 input_iy input_im input_id input_fd)
 | `ndp` | `int` | [in] Число десятичных знаков дробной части суток |
 | `dj1` | `double` | [in] Две части юлианской даты: dj1 + dj2 (см. примечание 1 в исходнике); 1-й параметр группы `dj1, dj2` |
 | `dj2` | `double` | [in] Две части юлианской даты: dj1 + dj2 (см. примечание 1 в исходнике); 2-й параметр группы `dj1, dj2` |
-| `iymdf` | `c.lmx_science_extra_erfa_int_4_fff91b6e71` | [out] Год, месяц, день и дробная часть суток по григорианскому календарю |
+| `iymdf` | `int_array_4_parameter` | [out] Год, месяц, день и дробная часть суток по григорианскому календарю |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int eraJdcalf ( int ndp , double dj1 , double dj2 , int iymdf [ 4 ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraJdcalf`](../astro.lm2#L3594):**
+**Форма вызова [`eraJdcalf`](../astro.lm2#L3641):**
 
 ```lm2
 astro\erfa\eraJdcalf(input_ndp input_dj1 input_dj2 input_iymdf)
@@ -3794,20 +3908,20 @@ astro\erfa\eraJdcalf(input_ndp input_dj1 input_dj2 input_iymdf)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bm` | `double` | [in] Масса тела, вызывающего гравитационное отклонение (массы Солнца) |
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Направление от наблюдателя к источнику (единичный вектор) |
-| `q` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Направление от тела к источнику (единичный вектор) |
-| `e` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Направление от тела к наблюдателю (единичный вектор) |
+| `p` | `double_array_3_parameter` | [in] Направление от наблюдателя к источнику (единичный вектор) |
+| `q` | `double_array_3_parameter` | [in] Направление от тела к источнику (единичный вектор) |
+| `e` | `double_array_3_parameter` | [in] Направление от тела к наблюдателю (единичный вектор) |
 | `em` | `double` | [in] Расстояние от тела до наблюдателя (а.е.) |
 | `dlim` | `double` | [in] Ограничитель гравитационного отклонения света (см. примечание 4 в исходнике) |
-| `p1` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Направление от наблюдателя на источник с учётом отклонения света (единичный вектор) |
+| `p1` | `double_array_3_parameter` | [out] Направление от наблюдателя на источник с учётом отклонения света (единичный вектор) |
 
 ```c
 void eraLd ( double bm , double p [ 3 ] , double q [ 3 ] , double e [ 3 ] , double em , double dlim , double p1 [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraLd`](../astro.lm2#L1223):**
+**Форма вызова [`eraLd`](../astro.lm2#L1266):**
 
 ```lm2
 astro\erfa\eraLd(input_bm input_p input_q input_e input_em input_dlim input_p1)
@@ -3826,18 +3940,18 @@ astro\erfa\eraLd(input_bm input_p input_q input_e input_em input_dlim input_p1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Количество тел (см. примечание 1 в исходнике) |
-| `b` | `c.lmx_science_extra_erfa_eraLDBODY_6042e8b6d2` | [in] Данные для каждого из n тел (см. примечания 1,2 в исходнике) |
-| `ob` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Барицентрическое положение наблюдателя (а.е.) |
-| `sc` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Координатное направление от наблюдателя к звезде (единичный вектор) |
-| `sn` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Направление от наблюдателя на звезду с учётом отклонения света (единичный вектор) |
+| `b` | `eraLDBODY_array` | [in] Данные для каждого из n тел (см. примечания 1,2 в исходнике) |
+| `ob` | `double_array_3_parameter` | [in] Барицентрическое положение наблюдателя (а.е.) |
+| `sc` | `double_array_3_parameter` | [in] Координатное направление от наблюдателя к звезде (единичный вектор) |
+| `sn` | `double_array_3_parameter` | [out] Направление от наблюдателя на звезду с учётом отклонения света (единичный вектор) |
 
 ```c
 void eraLdn ( int n , eraLDBODY b [ ] , double ob [ 3 ] , double sc [ 3 ] , double sn [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraLdn`](../astro.lm2#L3578):**
+**Форма вызова [`eraLdn`](../astro.lm2#L3702):**
 
 ```lm2
 astro\erfa\eraLdn(input_n input_b input_ob input_sc input_sn)
@@ -3855,18 +3969,18 @@ astro\erfa\eraLdn(input_n input_b input_ob input_sc input_sn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Направление от наблюдателя к звезде (единичный вектор) |
-| `e` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Направление от Солнца к наблюдателю (единичный вектор) |
+| `p` | `double_array_3_parameter` | [in] Направление от наблюдателя к звезде (единичный вектор) |
+| `e` | `double_array_3_parameter` | [in] Направление от Солнца к наблюдателю (единичный вектор) |
 | `em` | `double` | [in] Расстояние от Солнца до наблюдателя (а.е.) |
-| `p1` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Направление от наблюдателя на звезду с учётом отклонения света (единичный вектор) |
+| `p1` | `double_array_3_parameter` | [out] Направление от наблюдателя на звезду с учётом отклонения света (единичный вектор) |
 
 ```c
 void eraLdsun ( double p [ 3 ] , double e [ 3 ] , double em , double p1 [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraLdsun`](../astro.lm2#L792):**
+**Форма вызова [`eraLdsun`](../astro.lm2#L1038):**
 
 ```lm2
 astro\erfa\eraLdsun(input_p input_e input_em input_p1)
@@ -3894,9 +4008,9 @@ astro\erfa\eraLdsun(input_p input_e input_em input_p1)
 void eraLteceq ( double epj , double dl , double db , double * dr , double * dd )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraLteceq`](../astro.lm2#L2765):**
+**Форма вызова [`eraLteceq`](../astro.lm2#L2809):**
 
 ```lm2
 astro\erfa\eraLteceq(input_epj input_dl input_db input_dr input_dd)
@@ -3915,15 +4029,15 @@ astro\erfa\eraLteceq(input_epj input_dl input_db input_dr input_dd)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `epj` | `double` | [in] Юлианская эпоха (TT) |
-| `rm` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица поворота из ICRS в эклиптическую систему координат |
+| `rm` | `double_array_3_by_3_parameter` | [out] Матрица поворота из ICRS в эклиптическую систему координат |
 
 ```c
 void eraLtecm ( double epj , double rm [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraLtecm`](../astro.lm2#L1130):**
+**Форма вызова [`eraLtecm`](../astro.lm2#L1160):**
 
 ```lm2
 astro\erfa\eraLtecm(input_epj input_rm)
@@ -3951,9 +4065,9 @@ astro\erfa\eraLtecm(input_epj input_rm)
 void eraLteqec ( double epj , double dr , double dd , double * dl , double * db )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraLteqec`](../astro.lm2#L2781):**
+**Форма вызова [`eraLteqec`](../astro.lm2#L2825):**
 
 ```lm2
 astro\erfa\eraLteqec(input_epj input_dr input_dd input_dl input_db)
@@ -3972,15 +4086,15 @@ astro\erfa\eraLteqec(input_epj input_dr input_dd input_dl input_db)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `epj` | `double` | [in] Юлианская эпоха (TT) |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица прецессии от J2000.0 к указанной дате |
+| `rp` | `double_array_3_by_3_parameter` | [out] Матрица прецессии от J2000.0 к указанной дате |
 
 ```c
 void eraLtp ( double epj , double rp [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraLtp`](../astro.lm2#L1140):**
+**Форма вызова [`eraLtp`](../astro.lm2#L1170):**
 
 ```lm2
 astro\erfa\eraLtp(input_epj input_rp)
@@ -3999,15 +4113,15 @@ astro\erfa\eraLtp(input_epj input_rp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `epj` | `double` | [in] Юлианская эпоха (TT) |
-| `rpb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица прецессии и смещения системы отсчёта от J2000.0 к указанной дате |
+| `rpb` | `double_array_3_by_3_parameter` | [out] Матрица прецессии и смещения системы отсчёта от J2000.0 к указанной дате |
 
 ```c
 void eraLtpb ( double epj , double rpb [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraLtpb`](../astro.lm2#L1150):**
+**Форма вызова [`eraLtpb`](../astro.lm2#L1180):**
 
 ```lm2
 astro\erfa\eraLtpb(input_epj input_rpb)
@@ -4026,15 +4140,15 @@ astro\erfa\eraLtpb(input_epj input_rpb)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `epj` | `double` | [in] Юлианская эпоха (TT) |
-| `vec` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Единичный вектор полюса эклиптики |
+| `vec` | `double_array_3_parameter` | [out] Единичный вектор полюса эклиптики |
 
 ```c
 void eraLtpecl ( double epj , double vec [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraLtpecl`](../astro.lm2#L1192):**
+**Форма вызова [`eraLtpecl`](../astro.lm2#L1222):**
 
 ```lm2
 astro\erfa\eraLtpecl(input_epj input_vec)
@@ -4053,15 +4167,15 @@ astro\erfa\eraLtpecl(input_epj input_vec)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `epj` | `double` | [in] Юлианская эпоха (TT) |
-| `veq` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Единичный вектор полюса экватора |
+| `veq` | `double_array_3_parameter` | [out] Единичный вектор полюса экватора |
 
 ```c
 void eraLtpequ ( double epj , double veq [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraLtpequ`](../astro.lm2#L1202):**
+**Форма вызова [`eraLtpequ`](../astro.lm2#L1232):**
 
 ```lm2
 astro\erfa\eraLtpequ(input_epj input_veq)
@@ -4081,15 +4195,15 @@ astro\erfa\eraLtpequ(input_epj input_veq)
 |---|---|---|
 | `date1` | `double` | [in] Часть A даты по шкале TT (см. примечания 1,4 в исходнике) |
 | `date2` | `double` | [in] Часть B даты по шкале TT (см. примечания 1,4 в исходнике) |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Положение и скорость Луны в GCRS (а.е., а.е./сут, см. примечание 5 в исходнике) |
+| `pv` | `double_array_2_by_3_parameter` | [out] Положение и скорость Луны в GCRS (а.е., а.е./сут, см. примечание 5 в исходнике) |
 
 ```c
 void eraMoon98 ( double date1 , double date2 , double pv [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraMoon98`](../astro.lm2#L1249):**
+**Форма вызова [`eraMoon98`](../astro.lm2#L1279):**
 
 ```lm2
 astro\erfa\eraMoon98(input_date1 input_date2 input_pv)
@@ -4109,15 +4223,15 @@ astro\erfa\eraMoon98(input_date1 input_date2 input_pv)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rmatn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица нутации |
+| `rmatn` | `double_array_3_by_3_parameter` | [out] Матрица нутации |
 
 ```c
 void eraNum00a ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraNum00a`](../astro.lm2#L1484):**
+**Форма вызова [`eraNum00a`](../astro.lm2#L1514):**
 
 ```lm2
 astro\erfa\eraNum00a(input_date1 input_date2 input_rmatn)
@@ -4137,15 +4251,15 @@ astro\erfa\eraNum00a(input_date1 input_date2 input_rmatn)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rmatn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица нутации |
+| `rmatn` | `double_array_3_by_3_parameter` | [out] Матрица нутации |
 
 ```c
 void eraNum00b ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraNum00b`](../astro.lm2#L1491):**
+**Форма вызова [`eraNum00b`](../astro.lm2#L1521):**
 
 ```lm2
 astro\erfa\eraNum00b(input_date1 input_date2 input_rmatn)
@@ -4165,15 +4279,15 @@ astro\erfa\eraNum00b(input_date1 input_date2 input_rmatn)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rmatn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица нутации |
+| `rmatn` | `double_array_3_by_3_parameter` | [out] Матрица нутации |
 
 ```c
 void eraNum06a ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraNum06a`](../astro.lm2#L1498):**
+**Форма вызова [`eraNum06a`](../astro.lm2#L1528):**
 
 ```lm2
 astro\erfa\eraNum06a(input_date1 input_date2 input_rmatn)
@@ -4194,15 +4308,15 @@ astro\erfa\eraNum06a(input_date1 input_date2 input_rmatn)
 | `epsa` | `double` | [in] Средний наклон эклиптики на указанную дату (см. примечание 1 в исходнике) |
 | `dpsi` | `double` | [in] Компоненты нутации (см. примечание 2 в исходнике); 1-й параметр группы `dpsi, deps` |
 | `deps` | `double` | [in] Компоненты нутации (см. примечание 2 в исходнике); 2-й параметр группы `dpsi, deps` |
-| `rmatn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица нутации (см. примечание 3 в исходнике) |
+| `rmatn` | `double_array_3_by_3_parameter` | [out] Матрица нутации (см. примечание 3 в исходнике) |
 
 ```c
 void eraNumat ( double epsa , double dpsi , double deps , double rmatn [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraNumat`](../astro.lm2#L1663):**
+**Форма вызова [`eraNumat`](../astro.lm2#L1693):**
 
 ```lm2
 astro\erfa\eraNumat(input_epsa input_dpsi input_deps input_rmatn)
@@ -4229,9 +4343,9 @@ astro\erfa\eraNumat(input_epsa input_dpsi input_deps input_rmatn)
 void eraNut00a ( double date1 , double date2 , double * dpsi , double * deps )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraNut00a`](../astro.lm2#L3118):**
+**Форма вызова [`eraNut00a`](../astro.lm2#L3047):**
 
 ```lm2
 astro\erfa\eraNut00a(input_date1 input_date2 input_dpsi input_deps)
@@ -4258,9 +4372,9 @@ astro\erfa\eraNut00a(input_date1 input_date2 input_dpsi input_deps)
 void eraNut00b ( double date1 , double date2 , double * dpsi , double * deps )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraNut00b`](../astro.lm2#L3126):**
+**Форма вызова [`eraNut00b`](../astro.lm2#L3055):**
 
 ```lm2
 astro\erfa\eraNut00b(input_date1 input_date2 input_dpsi input_deps)
@@ -4287,9 +4401,9 @@ astro\erfa\eraNut00b(input_date1 input_date2 input_dpsi input_deps)
 void eraNut06a ( double date1 , double date2 , double * dpsi , double * deps )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraNut06a`](../astro.lm2#L3134):**
+**Форма вызова [`eraNut06a`](../astro.lm2#L3063):**
 
 ```lm2
 astro\erfa\eraNut06a(input_date1 input_date2 input_dpsi input_deps)
@@ -4316,9 +4430,9 @@ astro\erfa\eraNut06a(input_date1 input_date2 input_dpsi input_deps)
 void eraNut80 ( double date1 , double date2 , double * dpsi , double * deps )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraNut80`](../astro.lm2#L3142):**
+**Форма вызова [`eraNut80`](../astro.lm2#L3071):**
 
 ```lm2
 astro\erfa\eraNut80(input_date1 input_date2 input_dpsi input_deps)
@@ -4338,15 +4452,15 @@ astro\erfa\eraNut80(input_date1 input_date2 input_dpsi input_deps)
 |---|---|---|
 | `date1` | `double` | [in] Дата по шкале TDB (см. примечание 1 в исходнике); 1-й параметр группы `date1, date2` |
 | `date2` | `double` | [in] Дата по шкале TDB (см. примечание 1 в исходнике); 2-й параметр группы `date1, date2` |
-| `rmatn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица нутации |
+| `rmatn` | `double_array_3_by_3_parameter` | [out] Матрица нутации |
 
 ```c
 void eraNutm80 ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraNutm80`](../astro.lm2#L1505):**
+**Форма вызова [`eraNutm80`](../astro.lm2#L1535):**
 
 ```lm2
 astro\erfa\eraNutm80(input_date1 input_date2 input_rmatn)
@@ -4367,13 +4481,15 @@ astro\erfa\eraNutm80(input_date1 input_date2 input_rmatn)
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraObl06 ( double date1 , double date2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraObl06`](../astro.lm2#L280):**
+**Форма вызова [`eraObl06`](../astro.lm2#L87):**
 
 ```lm2
 astro\erfa\eraObl06(input_date1 input_date2)
@@ -4394,13 +4510,15 @@ astro\erfa\eraObl06(input_date1 input_date2)
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraObl80 ( double date1 , double date2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraObl80`](../astro.lm2#L286):**
+**Форма вызова [`eraObl80`](../astro.lm2#L93):**
 
 ```lm2
 astro\erfa\eraObl80(input_date1 input_date2)
@@ -4441,9 +4559,9 @@ astro\erfa\eraObl80(input_date1 input_date2)
 void eraP06e ( double date1 , double date2 , double * eps0 , double * psia , double * oma , double * bpa , double * bqa , double * pia , double * bpia , double * epsa , double * chia , double * za , double * zetaa , double * thetaa , double * pa , double * gam , double * phi , double * psi )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraP06e`](../astro.lm2#L3487):**
+**Форма вызова [`eraP06e`](../astro.lm2#L3416):**
 
 ```lm2
 astro\erfa\eraP06e(input_date1 input_date2 input_eps0 input_psia input_oma input_bpa input_bqa input_pia input_bpia input_epsa input_chia input_za input_zetaa input_thetaa input_pa input_gam input_phi input_psi)
@@ -4461,16 +4579,16 @@ astro\erfa\eraP06e(input_date1 input_date2 input_eps0 input_psia input_oma input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Вектор положения |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Вектор положения и скорости |
+| `p` | `double_array_3_parameter` | [in] Вектор положения |
+| `pv` | `double_array_2_by_3_parameter` | [out] Вектор положения и скорости |
 
 ```c
 void eraP2pv ( double p [ 3 ] , double pv [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraP2pv`](../astro.lm2#L819):**
+**Форма вызова [`eraP2pv`](../astro.lm2#L994):**
 
 ```lm2
 astro\erfa\eraP2pv(input_p input_pv)
@@ -4488,7 +4606,7 @@ astro\erfa\eraP2pv(input_p input_pv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Вектор положения |
+| `p` | `double_array_3_parameter` | [in] Вектор положения |
 | `theta` | `@double` | [out] Угол долготы (радианы) |
 | `phi` | `@double` | [out] Угол широты (радианы) |
 | `r` | `@double` | [out] Радиальное расстояние |
@@ -4497,9 +4615,9 @@ astro\erfa\eraP2pv(input_p input_pv)
 void eraP2s ( double p [ 3 ] , double * theta , double * phi , double * r )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraP2s`](../astro.lm2#L876):**
+**Форма вызова [`eraP2s`](../astro.lm2#L1111):**
 
 ```lm2
 astro\erfa\eraP2s(input_p input_theta input_phi input_r)
@@ -4517,8 +4635,10 @@ astro\erfa\eraP2s(input_p input_theta input_phi input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Направление на опорную точку |
-| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Направление на точку, позиционный угол которой нужно определить |
+| `a` | `double_array_3_parameter` | [in] Направление на опорную точку |
+| `b` | `double_array_3_parameter` | [in] Направление на точку, позиционный угол которой нужно определить |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double eraPap ( double a [ 3 ] , double b [ 3 ] )
@@ -4526,9 +4646,9 @@ double eraPap ( double a [ 3 ] , double b [ 3 ] )
 
 VectorMatrix/SeparationAndAngle
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraPap`](../astro.lm2#L154):**
+**Форма вызова [`eraPap`](../astro.lm2#L500):**
 
 ```lm2
 astro\erfa\eraPap(input_a input_b)
@@ -4551,13 +4671,15 @@ astro\erfa\eraPap(input_a input_b)
 | `bl` | `double` | [in] Долгота точки B |
 | `bp` | `double` | [in] Широта точки B |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraPas ( double al , double ap , double bl , double bp )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraPas`](../astro.lm2#L225):**
+**Форма вызова [`eraPas`](../astro.lm2#L32):**
 
 ```lm2
 astro\erfa\eraPas(input_al input_ap input_bl input_bp)
@@ -4585,9 +4707,9 @@ astro\erfa\eraPas(input_al input_ap input_bl input_bp)
 void eraPb06 ( double date1 , double date2 , double * bzeta , double * bz , double * btheta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPb06`](../astro.lm2#L3336):**
+**Форма вызова [`eraPb06`](../astro.lm2#L3265):**
 
 ```lm2
 astro\erfa\eraPb06(input_date1 input_date2 input_bzeta input_bz input_btheta)
@@ -4605,8 +4727,10 @@ astro\erfa\eraPb06(input_date1 input_date2 input_bzeta input_bz input_btheta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Первый вектор положения |
-| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Второй вектор положения |
+| `a` | `double_array_3_parameter` | [in] Первый вектор положения |
+| `b` | `double_array_3_parameter` | [in] Второй вектор положения |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double eraPdp ( double a [ 3 ] , double b [ 3 ] )
@@ -4614,9 +4738,9 @@ double eraPdp ( double a [ 3 ] , double b [ 3 ] )
 
 VectorMatrix/VectorOps
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraPdp`](../astro.lm2#L161):**
+**Форма вызова [`eraPdp`](../astro.lm2#L507):**
 
 ```lm2
 astro\erfa\eraPdp(input_a input_b)
@@ -4645,9 +4769,9 @@ astro\erfa\eraPdp(input_a input_b)
 void eraPfw06 ( double date1 , double date2 , double * gamb , double * phib , double * psib , double * epsa )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPfw06`](../astro.lm2#L3444):**
+**Форма вызова [`eraPfw06`](../astro.lm2#L3373):**
 
 ```lm2
 astro\erfa\eraPfw06(input_date1 input_date2 input_gamb input_phib input_psib input_epsa)
@@ -4668,15 +4792,17 @@ astro\erfa\eraPfw06(input_date1 input_date2 input_gamb input_phib input_psib inp
 | `date1` | `double` | [in] Часть A даты по шкале TDB (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Часть B даты по шкале TDB (см. примечание 1 в исходнике) |
 | `np` | `int` | [in] Номер планеты (1 = Меркурий, 2 = Венера, 3 = барицентр Земля—Луна (EMB), 4 = Марс, 5 = Юпитер, 6 = Сатурн, 7 = Уран, 8 = Нептун) |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Положение и скорость планеты (гелиоцентрические, J2000.0, а.е.,а.е./сут) |
+| `pv` | `double_array_2_by_3_parameter` | [out] Положение и скорость планеты (гелиоцентрические, J2000.0, а.е.,а.е./сут) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int eraPlan94 ( double date1 , double date2 , int np , double pv [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraPlan94`](../astro.lm2#L2986):**
+**Форма вызова [`eraPlan94`](../astro.lm2#L3032):**
 
 ```lm2
 astro\erfa\eraPlan94(input_date1 input_date2 input_np input_pv)
@@ -4694,15 +4820,17 @@ astro\erfa\eraPlan94(input_date1 input_date2 input_np input_pv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Вектор положения |
+| `p` | `double_array_3_parameter` | [in] Вектор положения |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double eraPm ( double p [ 3 ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraPm`](../astro.lm2#L176):**
+**Форма вызова [`eraPm`](../astro.lm2#L522):**
 
 ```lm2
 astro\erfa\eraPm(input_p)
@@ -4722,15 +4850,15 @@ astro\erfa\eraPm(input_p)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 2 в исходнике) |
+| `rbp` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 2 в исходнике) |
 
 ```c
 void eraPmat00 ( double date1 , double date2 , double rbp [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPmat00`](../astro.lm2#L1408):**
+**Форма вызова [`eraPmat00`](../astro.lm2#L1438):**
 
 ```lm2
 astro\erfa\eraPmat00(input_date1 input_date2 input_rbp)
@@ -4750,15 +4878,15 @@ astro\erfa\eraPmat00(input_date1 input_date2 input_rbp)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 2 в исходнике) |
+| `rbp` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 2 в исходнике) |
 
 ```c
 void eraPmat06 ( double date1 , double date2 , double rbp [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPmat06`](../astro.lm2#L1415):**
+**Форма вызова [`eraPmat06`](../astro.lm2#L1445):**
 
 ```lm2
 astro\erfa\eraPmat06(input_date1 input_date2 input_rbp)
@@ -4778,15 +4906,15 @@ astro\erfa\eraPmat06(input_date1 input_date2 input_rbp)
 |---|---|---|
 | `date1` | `double` | [in] Конечная дата по шкале TT (см. примечание 1 в исходнике); 1-й параметр группы `date1, date2` |
 | `date2` | `double` | [in] Конечная дата по шкале TT (см. примечание 1 в исходнике); 2-й параметр группы `date1, date2` |
-| `rmatp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица прецессии от J2000.0 к дате date1 + date2 |
+| `rmatp` | `double_array_3_by_3_parameter` | [out] Матрица прецессии от J2000.0 к дате date1 + date2 |
 
 ```c
 void eraPmat76 ( double date1 , double date2 , double rmatp [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPmat76`](../astro.lm2#L1517):**
+**Форма вызова [`eraPmat76`](../astro.lm2#L1547):**
 
 ```lm2
 astro\erfa\eraPmat76(input_date1 input_date2 input_rmatp)
@@ -4804,17 +4932,17 @@ astro\erfa\eraPmat76(input_date1 input_date2 input_rmatp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Первый вектор положения |
-| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Второй вектор положения |
-| `amb` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Разность a и b |
+| `a` | `double_array_3_parameter` | [in] Первый вектор положения |
+| `b` | `double_array_3_parameter` | [in] Второй вектор положения |
+| `amb` | `double_array_3_parameter` | [out] Разность a и b |
 
 ```c
 void eraPmp ( double a [ 3 ] , double b [ 3 ] , double amb [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPmp`](../astro.lm2#L118):**
+**Форма вызова [`eraPmp`](../astro.lm2#L464):**
 
 ```lm2
 astro\erfa\eraPmp(input_a input_b input_amb)
@@ -4839,16 +4967,16 @@ astro\erfa\eraPmp(input_a input_b input_amb)
 | `px` | `double` | [in] Параллакс (угловые секунды) |
 | `rv` | `double` | [in] Лучевая скорость (км/с, положительное значение при удалении) |
 | `pmt` | `double` | [in] Интервал времени для учёта собственного движения (относительно барицентра Солнечной системы, юлианские годы) |
-| `pob` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Вектор от барицентра Солнечной системы к наблюдателю (а.е.) |
-| `pco` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Координатное направление (единичный вектор в BCRS) |
+| `pob` | `double_array_3_parameter` | [in] Вектор от барицентра Солнечной системы к наблюдателю (а.е.) |
+| `pco` | `double_array_3_parameter` | [out] Координатное направление (единичный вектор в BCRS) |
 
 ```c
 void eraPmpx ( double rc , double dc , double pr , double pd , double px , double rv , double pmt , double pob [ 3 ] , double pco [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPmpx`](../astro.lm2#L1909):**
+**Форма вызова [`eraPmpx`](../astro.lm2#L1939):**
 
 ```lm2
 astro\erfa\eraPmpx(input_rc input_dc input_pr input_pd input_px input_rv input_pmt input_pob input_pco)
@@ -4883,13 +5011,15 @@ astro\erfa\eraPmpx(input_rc input_dc input_pr input_pd input_px input_rv input_p
 | `px2` | `@double` | [out] Параллакс на конечную эпоху (угловые секунды) |
 | `rv2` | `@double` | [out] Лучевая скорость на конечную эпоху (км/с, положительное значение означает удаление) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraPmsafe ( double ra1 , double dec1 , double pmr1 , double pmd1 , double px1 , double rv1 , double ep1a , double ep1b , double ep2a , double ep2b , double * ra2 , double * dec2 , double * pmr2 , double * pmd2 , double * px2 , double * rv2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraPmsafe`](../astro.lm2#L2034):**
+**Форма вызова [`eraPmsafe`](../astro.lm2#L2028):**
 
 ```lm2
 astro\erfa\eraPmsafe(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
@@ -4907,17 +5037,17 @@ astro\erfa\eraPmsafe(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Вектор положения |
+| `p` | `double_array_3_parameter` | [in] Вектор положения |
 | `r` | `@double` | [out] Модуль вектора |
-| `u` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Единичный вектор |
+| `u` | `double_array_3_parameter` | [out] Единичный вектор |
 
 ```c
 void eraPn ( double p [ 3 ] , double * r , double u [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPn`](../astro.lm2#L847):**
+**Форма вызова [`eraPn`](../astro.lm2#L1082):**
 
 ```lm2
 astro\erfa\eraPn(input_p input_r input_u)
@@ -4940,19 +5070,19 @@ astro\erfa\eraPn(input_p input_r input_u)
 | `dpsi` | `double` | [in] Компоненты нутации (см. примечание 2 в исходнике); 1-й параметр группы `dpsi, deps` |
 | `deps` | `double` | [in] Компоненты нутации (см. примечание 2 в исходнике); 2-й параметр группы `dpsi, deps` |
 | `epsa` | `@double` | [out] Средний наклон эклиптики (см. примечание 3 в исходнике) |
-| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта (см. примечание 4 в исходнике) |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица прецессии (см. примечание 5 в исходнике) |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 6 в исходнике) |
-| `rn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица нутации (см. примечание 7 в исходнике) |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из GCRS в истинную систему координат (см. примечание 8 в исходнике) |
+| `rb` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта (см. примечание 4 в исходнике) |
+| `rp` | `double_array_3_by_3_parameter` | [out] Матрица прецессии (см. примечание 5 в исходнике) |
+| `rbp` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 6 в исходнике) |
+| `rn` | `double_array_3_by_3_parameter` | [out] Матрица нутации (см. примечание 7 в исходнике) |
+| `rbpn` | `double_array_3_by_3_parameter` | [out] Матрица перехода из GCRS в истинную систему координат (см. примечание 8 в исходнике) |
 
 ```c
 void eraPn00 ( double date1 , double date2 , double dpsi , double deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPn00`](../astro.lm2#L2500):**
+**Форма вызова [`eraPn00`](../astro.lm2#L2538):**
 
 ```lm2
 astro\erfa\eraPn00(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
@@ -4975,19 +5105,19 @@ astro\erfa\eraPn00(input_date1 input_date2 input_dpsi input_deps input_epsa inpu
 | `dpsi` | `@double` | [out] Компоненты нутации (см. примечание 2 в исходнике); 1-й параметр группы `dpsi, deps` |
 | `deps` | `@double` | [out] Компоненты нутации (см. примечание 2 в исходнике); 2-й параметр группы `dpsi, deps` |
 | `epsa` | `@double` | [out] Средний наклон эклиптики (см. примечание 3 в исходнике) |
-| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта (см. примечание 4 в исходнике) |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица прецессии (см. примечание 5 в исходнике) |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 6 в исходнике) |
-| `rn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица нутации (см. примечание 7 в исходнике) |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из GCRS в истинную систему координат (см. примечания 8,9 в исходнике) |
+| `rb` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта (см. примечание 4 в исходнике) |
+| `rp` | `double_array_3_by_3_parameter` | [out] Матрица прецессии (см. примечание 5 в исходнике) |
+| `rbp` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 6 в исходнике) |
+| `rn` | `double_array_3_by_3_parameter` | [out] Матрица нутации (см. примечание 7 в исходнике) |
+| `rbpn` | `double_array_3_by_3_parameter` | [out] Матрица перехода из GCRS в истинную систему координат (см. примечания 8,9 в исходнике) |
 
 ```c
 void eraPn00a ( double date1 , double date2 , double * dpsi , double * deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPn00a`](../astro.lm2#L3397):**
+**Форма вызова [`eraPn00a`](../astro.lm2#L3326):**
 
 ```lm2
 astro\erfa\eraPn00a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
@@ -5010,19 +5140,19 @@ astro\erfa\eraPn00a(input_date1 input_date2 input_dpsi input_deps input_epsa inp
 | `dpsi` | `@double` | [out] Компоненты нутации (см. примечание 2 в исходнике); 1-й параметр группы `dpsi, deps` |
 | `deps` | `@double` | [out] Компоненты нутации (см. примечание 2 в исходнике); 2-й параметр группы `dpsi, deps` |
 | `epsa` | `@double` | [out] Средний наклон эклиптики (см. примечание 3 в исходнике) |
-| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта (см. примечание 4 в исходнике) |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица прецессии (см. примечание 5 в исходнике) |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 6 в исходнике) |
-| `rn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица нутации (см. примечание 7 в исходнике) |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из GCRS в истинную систему координат (см. примечания 8,9 в исходнике) |
+| `rb` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта (см. примечание 4 в исходнике) |
+| `rp` | `double_array_3_by_3_parameter` | [out] Матрица прецессии (см. примечание 5 в исходнике) |
+| `rbp` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 6 в исходнике) |
+| `rn` | `double_array_3_by_3_parameter` | [out] Матрица нутации (см. примечание 7 в исходнике) |
+| `rbpn` | `double_array_3_by_3_parameter` | [out] Матрица перехода из GCRS в истинную систему координат (см. примечания 8,9 в исходнике) |
 
 ```c
 void eraPn00b ( double date1 , double date2 , double * dpsi , double * deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPn00b`](../astro.lm2#L3411):**
+**Форма вызова [`eraPn00b`](../astro.lm2#L3340):**
 
 ```lm2
 astro\erfa\eraPn00b(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
@@ -5045,19 +5175,19 @@ astro\erfa\eraPn00b(input_date1 input_date2 input_dpsi input_deps input_epsa inp
 | `dpsi` | `double` | [in] Компоненты нутации (см. примечание 2 в исходнике); 1-й параметр группы `dpsi, deps` |
 | `deps` | `double` | [in] Компоненты нутации (см. примечание 2 в исходнике); 2-й параметр группы `dpsi, deps` |
 | `epsa` | `@double` | [out] Средний наклон эклиптики (см. примечание 3 в исходнике) |
-| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта (см. примечание 4 в исходнике) |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица прецессии (см. примечание 5 в исходнике) |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 6 в исходнике) |
-| `rn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица нутации (см. примечание 7 в исходнике) |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из GCRS в истинную систему координат (см. примечания 8,9 в исходнике) |
+| `rb` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта (см. примечание 4 в исходнике) |
+| `rp` | `double_array_3_by_3_parameter` | [out] Матрица прецессии (см. примечание 5 в исходнике) |
+| `rbp` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 6 в исходнике) |
+| `rn` | `double_array_3_by_3_parameter` | [out] Матрица нутации (см. примечание 7 в исходнике) |
+| `rbpn` | `double_array_3_by_3_parameter` | [out] Матрица перехода из GCRS в истинную систему координат (см. примечания 8,9 в исходнике) |
 
 ```c
 void eraPn06 ( double date1 , double date2 , double dpsi , double deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPn06`](../astro.lm2#L2514):**
+**Форма вызова [`eraPn06`](../astro.lm2#L2552):**
 
 ```lm2
 astro\erfa\eraPn06(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
@@ -5080,19 +5210,19 @@ astro\erfa\eraPn06(input_date1 input_date2 input_dpsi input_deps input_epsa inpu
 | `dpsi` | `@double` | [out] Компоненты нутации (см. примечание 2 в исходнике); 1-й параметр группы `dpsi, deps` |
 | `deps` | `@double` | [out] Компоненты нутации (см. примечание 2 в исходнике); 2-й параметр группы `dpsi, deps` |
 | `epsa` | `@double` | [out] Средний наклон эклиптики (см. примечание 3 в исходнике) |
-| `rb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта (см. примечание 4 в исходнике) |
-| `rp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица прецессии (см. примечание 5 в исходнике) |
-| `rbp` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 6 в исходнике) |
-| `rn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица нутации (см. примечание 7 в исходнике) |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица перехода из GCRS в истинную систему координат (см. примечания 8,9 в исходнике) |
+| `rb` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта (см. примечание 4 в исходнике) |
+| `rp` | `double_array_3_by_3_parameter` | [out] Матрица прецессии (см. примечание 5 в исходнике) |
+| `rbp` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта и прецессии (см. примечание 6 в исходнике) |
+| `rn` | `double_array_3_by_3_parameter` | [out] Матрица нутации (см. примечание 7 в исходнике) |
+| `rbpn` | `double_array_3_by_3_parameter` | [out] Матрица перехода из GCRS в истинную систему координат (см. примечания 8,9 в исходнике) |
 
 ```c
 void eraPn06a ( double date1 , double date2 , double * dpsi , double * deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPn06a`](../astro.lm2#L3425):**
+**Форма вызова [`eraPn06a`](../astro.lm2#L3354):**
 
 ```lm2
 astro\erfa\eraPn06a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
@@ -5112,15 +5242,15 @@ astro\erfa\eraPn06a(input_date1 input_date2 input_dpsi input_deps input_epsa inp
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта, прецессии и нутации (см. примечание 2 в исходнике) |
+| `rbpn` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта, прецессии и нутации (см. примечание 2 в исходнике) |
 
 ```c
 void eraPnm00a ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPnm00a`](../astro.lm2#L1427):**
+**Форма вызова [`eraPnm00a`](../astro.lm2#L1457):**
 
 ```lm2
 astro\erfa\eraPnm00a(input_date1 input_date2 input_rbpn)
@@ -5140,15 +5270,15 @@ astro\erfa\eraPnm00a(input_date1 input_date2 input_rbpn)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rbpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта, прецессии и нутации (см. примечание 2 в исходнике) |
+| `rbpn` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта, прецессии и нутации (см. примечание 2 в исходнике) |
 
 ```c
 void eraPnm00b ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPnm00b`](../astro.lm2#L1434):**
+**Форма вызова [`eraPnm00b`](../astro.lm2#L1464):**
 
 ```lm2
 astro\erfa\eraPnm00b(input_date1 input_date2 input_rbpn)
@@ -5168,15 +5298,15 @@ astro\erfa\eraPnm00b(input_date1 input_date2 input_rbpn)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rnpb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица смещения системы отсчёта, прецессии и нутации (см. примечание 2 в исходнике) |
+| `rnpb` | `double_array_3_by_3_parameter` | [out] Матрица смещения системы отсчёта, прецессии и нутации (см. примечание 2 в исходнике) |
 
 ```c
 void eraPnm06a ( double date1 , double date2 , double rnpb [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPnm06a`](../astro.lm2#L1541):**
+**Форма вызова [`eraPnm06a`](../astro.lm2#L1571):**
 
 ```lm2
 astro\erfa\eraPnm06a(input_date1 input_date2 input_rnpb)
@@ -5196,15 +5326,15 @@ astro\erfa\eraPnm06a(input_date1 input_date2 input_rnpb)
 |---|---|---|
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
-| `rmatpn` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Совместная матрица прецессии и нутации |
+| `rmatpn` | `double_array_3_by_3_parameter` | [out] Совместная матрица прецессии и нутации |
 
 ```c
 void eraPnm80 ( double date1 , double date2 , double rmatpn [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPnm80`](../astro.lm2#L1529):**
+**Форма вызова [`eraPnm80`](../astro.lm2#L1559):**
 
 ```lm2
 astro\erfa\eraPnm80(input_date1 input_date2 input_rmatpn)
@@ -5225,15 +5355,15 @@ astro\erfa\eraPnm80(input_date1 input_date2 input_rmatpn)
 | `xp` | `double` | [in] Координаты полюса (радианы, см. примечание 1 в исходнике); 1-й параметр группы `xp, yp` |
 | `yp` | `double` | [in] Координаты полюса (радианы, см. примечание 1 в исходнике); 2-й параметр группы `xp, yp` |
 | `sp` | `double` | [in] Локатор s' земного промежуточного начала TIO (радианы, см. примечание 2 в исходнике) |
-| `rpom` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица движения полюса (см. примечание 3 в исходнике) |
+| `rpom` | `double_array_3_by_3_parameter` | [out] Матрица движения полюса (см. примечание 3 в исходнике) |
 
 ```c
 void eraPom00 ( double xp , double yp , double sp , double rpom [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPom00`](../astro.lm2#L1691):**
+**Форма вызова [`eraPom00`](../astro.lm2#L1721):**
 
 ```lm2
 astro\erfa\eraPom00(input_xp input_yp input_sp input_rpom)
@@ -5251,17 +5381,17 @@ astro\erfa\eraPom00(input_xp input_yp input_sp input_rpom)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Первый вектор положения |
-| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Второй вектор положения |
-| `apb` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Сумма a и b |
+| `a` | `double_array_3_parameter` | [in] Первый вектор положения |
+| `b` | `double_array_3_parameter` | [in] Второй вектор положения |
+| `apb` | `double_array_3_parameter` | [out] Сумма a и b |
 
 ```c
 void eraPpp ( double a [ 3 ] , double b [ 3 ] , double apb [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPpp`](../astro.lm2#L130):**
+**Форма вызова [`eraPpp`](../astro.lm2#L476):**
 
 ```lm2
 astro\erfa\eraPpp(input_a input_b input_apb)
@@ -5279,18 +5409,18 @@ astro\erfa\eraPpp(input_a input_b input_apb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Первый вектор положения |
+| `a` | `double_array_3_parameter` | [in] Первый вектор положения |
 | `s` | `double` | [in] Скаляр (множитель для b) |
-| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Второй вектор положения |
-| `apsb` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Сумма a и произведения s*b |
+| `b` | `double_array_3_parameter` | [in] Второй вектор положения |
+| `apsb` | `double_array_3_parameter` | [out] Сумма a и произведения s*b |
 
 ```c
 void eraPpsp ( double a [ 3 ] , double s , double b [ 3 ] , double apsb [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPpsp`](../astro.lm2#L834):**
+**Форма вызова [`eraPpsp`](../astro.lm2#L1069):**
 
 ```lm2
 astro\erfa\eraPpsp(input_a input_s input_b input_apsb)
@@ -5317,9 +5447,9 @@ astro\erfa\eraPpsp(input_a input_s input_b input_apsb)
 void eraPr00 ( double date1 , double date2 , double * dpsipr , double * depspr )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPr00`](../astro.lm2#L3156):**
+**Форма вызова [`eraPr00`](../astro.lm2#L3085):**
 
 ```lm2
 astro\erfa\eraPr00(input_date1 input_date2 input_dpsipr input_depspr)
@@ -5349,9 +5479,9 @@ astro\erfa\eraPr00(input_date1 input_date2 input_dpsipr input_depspr)
 void eraPrec76 ( double date01 , double date02 , double date11 , double date12 , double * zeta , double * z , double * theta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPrec76`](../astro.lm2#L2664):**
+**Форма вызова [`eraPrec76`](../astro.lm2#L2704):**
 
 ```lm2
 astro\erfa\eraPrec76(input_date01 input_date02 input_date11 input_date12 input_zeta input_z input_theta)
@@ -5369,16 +5499,16 @@ astro\erfa\eraPrec76(input_date01 input_date02 input_date11 input_date12 input_z
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Вектор положения и скорости |
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Вектор положения |
+| `pv` | `double_array_2_by_3_parameter` | [in] Вектор положения и скорости |
+| `p` | `double_array_3_parameter` | [out] Вектор положения |
 
 ```c
 void eraPv2p ( double pv [ 2 ] [ 3 ] , double p [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPv2p`](../astro.lm2#L552):**
+**Форма вызова [`eraPv2p`](../astro.lm2#L800):**
 
 ```lm2
 astro\erfa\eraPv2p(input_pv input_p)
@@ -5396,7 +5526,7 @@ astro\erfa\eraPv2p(input_pv input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Вектор положения и скорости |
+| `pv` | `double_array_2_by_3_parameter` | [in] Вектор положения и скорости |
 | `theta` | `@double` | [out] Угол долготы (радианы) |
 | `phi` | `@double` | [out] Угол широты (радианы) |
 | `r` | `@double` | [out] Радиальное расстояние |
@@ -5408,9 +5538,9 @@ astro\erfa\eraPv2p(input_pv input_p)
 void eraPv2s ( double pv [ 2 ] [ 3 ] , double * theta , double * phi , double * r , double * td , double * pd , double * rd )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPv2s`](../astro.lm2#L608):**
+**Форма вызова [`eraPv2s`](../astro.lm2#L856):**
 
 ```lm2
 astro\erfa\eraPv2s(input_pv input_theta input_phi input_r input_td input_pd input_rd)
@@ -5428,17 +5558,17 @@ astro\erfa\eraPv2s(input_pv input_theta input_phi input_r input_td input_pd inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Первый вектор положения и скорости |
-| `b` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Второй вектор положения и скорости |
-| `adb` | `c.lmx_science_extra_erfa_double_2_94299801b3` | [out] Скалярное произведение a и b (см. примечание в исходнике) |
+| `a` | `double_array_2_by_3_parameter` | [in] Первый вектор положения и скорости |
+| `b` | `double_array_2_by_3_parameter` | [in] Второй вектор положения и скорости |
+| `adb` | `double_array_2_parameter` | [out] Скалярное произведение a и b (см. примечание в исходнике) |
 
 ```c
 void eraPvdpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double adb [ 2 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPvdpv`](../astro.lm2#L565):**
+**Форма вызова [`eraPvdpv`](../astro.lm2#L789):**
 
 ```lm2
 astro\erfa\eraPvdpv(input_a input_b input_adb)
@@ -5456,7 +5586,7 @@ astro\erfa\eraPvdpv(input_a input_b input_adb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Вектор положения и скорости |
+| `pv` | `double_array_2_by_3_parameter` | [in] Вектор положения и скорости |
 | `r` | `@double` | [out] Модуль компоненты положения |
 | `s` | `@double` | [out] Модуль компоненты скорости |
 
@@ -5464,9 +5594,9 @@ astro\erfa\eraPvdpv(input_a input_b input_adb)
 void eraPvm ( double pv [ 2 ] [ 3 ] , double * r , double * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPvm`](../astro.lm2#L621):**
+**Форма вызова [`eraPvm`](../astro.lm2#L813):**
 
 ```lm2
 astro\erfa\eraPvm(input_pv input_r input_s)
@@ -5484,17 +5614,17 @@ astro\erfa\eraPvm(input_pv input_r input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Первый вектор положения и скорости |
-| `b` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Второй вектор положения и скорости |
-| `amb` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Разность a и b |
+| `a` | `double_array_2_by_3_parameter` | [in] Первый вектор положения и скорости |
+| `b` | `double_array_2_by_3_parameter` | [in] Второй вектор положения и скорости |
+| `amb` | `double_array_2_by_3_parameter` | [out] Разность a и b |
 
 ```c
 void eraPvmpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double amb [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPvmpv`](../astro.lm2#L15):**
+**Форма вызова [`eraPvmpv`](../astro.lm2#L361):**
 
 ```lm2
 astro\erfa\eraPvmpv(input_a input_b input_amb)
@@ -5512,17 +5642,17 @@ astro\erfa\eraPvmpv(input_a input_b input_amb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Первый вектор положения и скорости |
-| `b` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Второй вектор положения и скорости |
-| `apb` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Сумма a и b |
+| `a` | `double_array_2_by_3_parameter` | [in] Первый вектор положения и скорости |
+| `b` | `double_array_2_by_3_parameter` | [in] Второй вектор положения и скорости |
+| `apb` | `double_array_2_by_3_parameter` | [out] Сумма a и b |
 
 ```c
 void eraPvppv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double apb [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPvppv`](../astro.lm2#L27):**
+**Форма вызова [`eraPvppv`](../astro.lm2#L373):**
 
 ```lm2
 astro\erfa\eraPvppv(input_a input_b input_apb)
@@ -5540,7 +5670,7 @@ astro\erfa\eraPvppv(input_a input_b input_apb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Вектор положения и скорости (а.е., а.е./сут) |
+| `pv` | `double_array_2_by_3_parameter` | [in] Вектор положения и скорости (а.е., а.е./сут) |
 | `ra` | `@double` | [out] Прямое восхождение (радианы) |
 | `dec` | `@double` | [out] Склонение (радианы) |
 | `pmr` | `@double` | [out] Собственное движение по прямому восхождению (рад/год) |
@@ -5548,15 +5678,17 @@ astro\erfa\eraPvppv(input_a input_b input_apb)
 | `px` | `@double` | [out] Параллакс (угловые секунды) |
 | `rv` | `@double` | [out] Лучевая скорость (км/с, положительное значение означает удаление) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraPvstar ( double pv [ 2 ] [ 3 ] , double * ra , double * dec , double * pmr , double * pmd , double * px , double * rv )
 ```
 
 Astronomy/SpaceMotion
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraPvstar`](../astro.lm2#L588):**
+**Форма вызова [`eraPvstar`](../astro.lm2#L836):**
 
 ```lm2
 astro\erfa\eraPvstar(input_pv input_ra input_dec input_pmr input_pmd input_px input_rv)
@@ -5581,15 +5713,15 @@ astro\erfa\eraPvstar(input_pv input_ra input_dec input_pmr input_pmd input_px in
 | `yp` | `double` | [in] Координаты полюса (радианы, см. примечание 2 в исходнике); 2-й параметр группы `xp, yp` |
 | `sp` | `double` | [in] Локатор s' земного промежуточного начала TIO (радианы, см. примечание 2 в исходнике) |
 | `theta` | `double` | [in] Угол вращения Земли (радианы, см. примечание 3 в исходнике) |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Вектор положения и скорости (м, м/с, CIRS) |
+| `pv` | `double_array_2_by_3_parameter` | [out] Вектор положения и скорости (м, м/с, CIRS) |
 
 ```c
 void eraPvtob ( double elong , double phi , double height , double xp , double yp , double sp , double theta , double pv [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPvtob`](../astro.lm2#L1884):**
+**Форма вызова [`eraPvtob`](../astro.lm2#L1914):**
 
 ```lm2
 astro\erfa\eraPvtob(input_elong input_phi input_height input_xp input_yp input_sp input_theta input_pv)
@@ -5608,16 +5740,16 @@ astro\erfa\eraPvtob(input_elong input_phi input_height input_xp input_yp input_s
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dt` | `double` | [in] Интервал времени |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Вектор положения и скорости |
-| `upv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Обновлённое положение p; скорость v сохранена |
+| `pv` | `double_array_2_by_3_parameter` | [in] Вектор положения и скорости |
+| `upv` | `double_array_2_by_3_parameter` | [out] Обновлённое положение p; скорость v сохранена |
 
 ```c
 void eraPvu ( double dt , double pv [ 2 ] [ 3 ] , double upv [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPvu`](../astro.lm2#L1107):**
+**Форма вызова [`eraPvu`](../astro.lm2#L1124):**
 
 ```lm2
 astro\erfa\eraPvu(input_dt input_pv input_upv)
@@ -5636,16 +5768,16 @@ astro\erfa\eraPvu(input_dt input_pv input_upv)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dt` | `double` | [in] Интервал времени |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Вектор положения и скорости |
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Вектор положения |
+| `pv` | `double_array_2_by_3_parameter` | [in] Вектор положения и скорости |
+| `p` | `double_array_3_parameter` | [out] Вектор положения |
 
 ```c
 void eraPvup ( double dt , double pv [ 2 ] [ 3 ] , double p [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPvup`](../astro.lm2#L1094):**
+**Форма вызова [`eraPvup`](../astro.lm2#L1149):**
 
 ```lm2
 astro\erfa\eraPvup(input_dt input_pv input_p)
@@ -5663,17 +5795,17 @@ astro\erfa\eraPvup(input_dt input_pv input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Первый вектор положения и скорости |
-| `b` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Второй вектор положения и скорости |
-| `axb` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Векторное произведение a и b |
+| `a` | `double_array_2_by_3_parameter` | [in] Первый вектор положения и скорости |
+| `b` | `double_array_2_by_3_parameter` | [in] Второй вектор положения и скорости |
+| `axb` | `double_array_2_by_3_parameter` | [out] Векторное произведение a и b |
 
 ```c
 void eraPvxpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double axb [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPvxpv`](../astro.lm2#L39):**
+**Форма вызова [`eraPvxpv`](../astro.lm2#L385):**
 
 ```lm2
 astro\erfa\eraPvxpv(input_a input_b input_axb)
@@ -5691,17 +5823,17 @@ astro\erfa\eraPvxpv(input_a input_b input_axb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Первый вектор положения |
-| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Второй вектор положения |
-| `axb` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Векторное произведение a и b |
+| `a` | `double_array_3_parameter` | [in] Первый вектор положения |
+| `b` | `double_array_3_parameter` | [in] Второй вектор положения |
+| `axb` | `double_array_3_parameter` | [out] Векторное произведение a и b |
 
 ```c
 void eraPxp ( double a [ 3 ] , double b [ 3 ] , double axb [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraPxp`](../astro.lm2#L142):**
+**Форма вызова [`eraPxp`](../astro.lm2#L488):**
 
 ```lm2
 astro\erfa\eraPxp(input_a input_b input_axb)
@@ -5730,9 +5862,9 @@ astro\erfa\eraPxp(input_a input_b input_axb)
 void eraRefco ( double phpa , double tc , double rh , double wl , double * refa , double * refb )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraRefco`](../astro.lm2#L2607):**
+**Форма вызова [`eraRefco`](../astro.lm2#L2647):**
 
 ```lm2
 astro\erfa\eraRefco(input_phpa input_tc input_rh input_wl input_refa input_refb)
@@ -5750,8 +5882,8 @@ astro\erfa\eraRefco(input_phpa input_tc input_rh input_wl input_refa input_refb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] матрица вращения |
-| `w` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Вектор вращения (см. примечание 1 в исходнике) |
+| `r` | `double_array_3_by_3_parameter` | [in] матрица вращения |
+| `w` | `double_array_3_parameter` | [out] Вектор вращения (см. примечание 1 в исходнике) |
 
 ```c
 void eraRm2v ( double r [ 3 ] [ 3 ] , double w [ 3 ] )
@@ -5759,9 +5891,9 @@ void eraRm2v ( double r [ 3 ] [ 3 ] , double w [ 3 ] )
 
 VectorMatrix/RotationVectors
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraRm2v`](../astro.lm2#L643):**
+**Форма вызова [`eraRm2v`](../astro.lm2#L915):**
 
 ```lm2
 astro\erfa\eraRm2v(input_r input_w)
@@ -5779,16 +5911,16 @@ astro\erfa\eraRm2v(input_r input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `w` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Вектор вращения (см. примечание 1 в исходнике) |
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] матрица вращения |
+| `w` | `double_array_3_parameter` | [in] Вектор вращения (см. примечание 1 в исходнике) |
+| `r` | `double_array_3_by_3_parameter` | [out] матрица вращения |
 
 ```c
 void eraRv2m ( double w [ 3 ] , double r [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraRv2m`](../astro.lm2#L759):**
+**Форма вызова [`eraRv2m`](../astro.lm2#L1005):**
 
 ```lm2
 astro\erfa\eraRv2m(input_w input_r)
@@ -5807,7 +5939,7 @@ astro\erfa\eraRv2m(input_w input_r)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `phi` | `double` | [in] Угол (радианы) |
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in,out] Матрица с применённым поворотом |
+| `r` | `double_array_3_by_3_parameter` | [in,out] Матрица с применённым поворотом |
 
 ```c
 void eraRx ( double phi , double r [ 3 ] [ 3 ] )
@@ -5815,9 +5947,9 @@ void eraRx ( double phi , double r [ 3 ] [ 3 ] )
 
 VectorMatrix/BuildRotations
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraRx`](../astro.lm2#L1161):**
+**Форма вызова [`eraRx`](../astro.lm2#L1191):**
 
 ```lm2
 astro\erfa\eraRx(input_phi input_r)
@@ -5835,9 +5967,9 @@ astro\erfa\eraRx(input_phi input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Матрица поворота |
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Вектор положения |
-| `rp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Произведение матрицы r на вектор положения p |
+| `r` | `double_array_3_by_3_parameter` | [in] Матрица поворота |
+| `p` | `double_array_3_parameter` | [in] Вектор положения |
+| `rp` | `double_array_3_parameter` | [out] Произведение матрицы r на вектор положения p |
 
 ```c
 void eraRxp ( double r [ 3 ] [ 3 ] , double p [ 3 ] , double rp [ 3 ] )
@@ -5845,9 +5977,9 @@ void eraRxp ( double r [ 3 ] [ 3 ] , double p [ 3 ] , double rp [ 3 ] )
 
 VectorMatrix/MatrixVectorProducts
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraRxp`](../astro.lm2#L682):**
+**Форма вызова [`eraRxp`](../astro.lm2#L929):**
 
 ```lm2
 astro\erfa\eraRxp(input_r input_p input_rp)
@@ -5865,17 +5997,17 @@ astro\erfa\eraRxp(input_r input_p input_rp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Матрица поворота |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Вектор положения и скорости |
-| `rpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Результат применения матрицы r к вектору положения и скорости pv |
+| `r` | `double_array_3_by_3_parameter` | [in] Матрица поворота |
+| `pv` | `double_array_2_by_3_parameter` | [in] Вектор положения и скорости |
+| `rpv` | `double_array_2_by_3_parameter` | [out] Результат применения матрицы r к вектору положения и скорости pv |
 
 ```c
 void eraRxpv ( double r [ 3 ] [ 3 ] , double pv [ 2 ] [ 3 ] , double rpv [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraRxpv`](../astro.lm2#L656):**
+**Форма вызова [`eraRxpv`](../astro.lm2#L881):**
 
 ```lm2
 astro\erfa\eraRxpv(input_r input_pv input_rpv)
@@ -5893,9 +6025,9 @@ astro\erfa\eraRxpv(input_r input_pv input_rpv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Первая матрица поворота |
-| `b` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Вторая матрица поворота |
-| `atb` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Произведение a и b |
+| `a` | `double_array_3_by_3_parameter` | [in] Первая матрица поворота |
+| `b` | `double_array_3_by_3_parameter` | [in] Вторая матрица поворота |
+| `atb` | `double_array_3_by_3_parameter` | [out] Произведение a и b |
 
 ```c
 void eraRxr ( double a [ 3 ] [ 3 ] , double b [ 3 ] [ 3 ] , double atb [ 3 ] [ 3 ] )
@@ -5903,9 +6035,9 @@ void eraRxr ( double a [ 3 ] [ 3 ] , double b [ 3 ] [ 3 ] , double atb [ 3 ] [ 3
 
 VectorMatrix/MatrixOps
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraRxr`](../astro.lm2#L71):**
+**Форма вызова [`eraRxr`](../astro.lm2#L417):**
 
 ```lm2
 astro\erfa\eraRxr(input_a input_b input_atb)
@@ -5924,15 +6056,15 @@ astro\erfa\eraRxr(input_a input_b input_atb)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `theta` | `double` | [in] Угол (радианы) |
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in,out] Матрица с применённым поворотом |
+| `r` | `double_array_3_by_3_parameter` | [in,out] Матрица с применённым поворотом |
 
 ```c
 void eraRy ( double theta , double r [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraRy`](../astro.lm2#L1181):**
+**Форма вызова [`eraRy`](../astro.lm2#L1211):**
 
 ```lm2
 astro\erfa\eraRy(input_theta input_r)
@@ -5951,15 +6083,15 @@ astro\erfa\eraRy(input_theta input_r)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `psi` | `double` | [in] Угол (радианы) |
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in,out] Матрица с применённым поворотом |
+| `r` | `double_array_3_by_3_parameter` | [in,out] Матрица с применённым поворотом |
 
 ```c
 void eraRz ( double psi , double r [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraRz`](../astro.lm2#L1171):**
+**Форма вызова [`eraRz`](../astro.lm2#L1201):**
 
 ```lm2
 astro\erfa\eraRz(input_psi input_r)
@@ -5982,13 +6114,15 @@ astro\erfa\eraRz(input_psi input_r)
 | `x` | `double` | [in] Координаты небесного промежуточного полюса CIP (см. примечание 3 в исходнике); 1-й параметр группы `x, y` |
 | `y` | `double` | [in] Координаты небесного промежуточного полюса CIP (см. примечание 3 в исходнике); 2-й параметр группы `x, y` |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraS00 ( double date1 , double date2 , double x , double y )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraS00`](../astro.lm2#L360):**
+**Форма вызова [`eraS00`](../astro.lm2#L167):**
 
 ```lm2
 astro\erfa\eraS00(input_date1 input_date2 input_x input_y)
@@ -6009,13 +6143,15 @@ astro\erfa\eraS00(input_date1 input_date2 input_x input_y)
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraS00a ( double date1 , double date2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraS00a`](../astro.lm2#L292):**
+**Форма вызова [`eraS00a`](../astro.lm2#L99):**
 
 ```lm2
 astro\erfa\eraS00a(input_date1 input_date2)
@@ -6036,13 +6172,15 @@ astro\erfa\eraS00a(input_date1 input_date2)
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraS00b ( double date1 , double date2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraS00b`](../astro.lm2#L298):**
+**Форма вызова [`eraS00b`](../astro.lm2#L105):**
 
 ```lm2
 astro\erfa\eraS00b(input_date1 input_date2)
@@ -6065,13 +6203,15 @@ astro\erfa\eraS00b(input_date1 input_date2)
 | `x` | `double` | [in] Координаты небесного промежуточного полюса CIP (см. примечание 3 в исходнике); 1-й параметр группы `x, y` |
 | `y` | `double` | [in] Координаты небесного промежуточного полюса CIP (см. примечание 3 в исходнике); 2-й параметр группы `x, y` |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraS06 ( double date1 , double date2 , double x , double y )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraS06`](../astro.lm2#L368):**
+**Форма вызова [`eraS06`](../astro.lm2#L175):**
 
 ```lm2
 astro\erfa\eraS06(input_date1 input_date2 input_x input_y)
@@ -6092,13 +6232,15 @@ astro\erfa\eraS06(input_date1 input_date2 input_x input_y)
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraS06a ( double date1 , double date2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraS06a`](../astro.lm2#L304):**
+**Форма вызова [`eraS06a`](../astro.lm2#L111):**
 
 ```lm2
 astro\erfa\eraS06a(input_date1 input_date2)
@@ -6118,15 +6260,15 @@ astro\erfa\eraS06a(input_date1 input_date2)
 |---|---|---|
 | `theta` | `double` | [in] Угол долготы (радианы) |
 | `phi` | `double` | [in] Угол широты (радианы) |
-| `c` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Направляющие косинусы |
+| `c` | `double_array_3_parameter` | [out] Направляющие косинусы |
 
 ```c
 void eraS2c ( double theta , double phi , double c [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraS2c`](../astro.lm2#L1595):**
+**Форма вызова [`eraS2c`](../astro.lm2#L1625):**
 
 ```lm2
 astro\erfa\eraS2c(input_theta input_phi input_c)
@@ -6147,15 +6289,15 @@ astro\erfa\eraS2c(input_theta input_phi input_c)
 | `theta` | `double` | [in] Угол долготы (радианы) |
 | `phi` | `double` | [in] Угол широты (радианы) |
 | `r` | `double` | [in] Радиальное расстояние |
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Декартовы координаты |
+| `p` | `double_array_3_parameter` | [out] Декартовы координаты |
 
 ```c
 void eraS2p ( double theta , double phi , double r , double p [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraS2p`](../astro.lm2#L1706):**
+**Форма вызова [`eraS2p`](../astro.lm2#L1736):**
 
 ```lm2
 astro\erfa\eraS2p(input_theta input_phi input_r input_p)
@@ -6179,15 +6321,15 @@ astro\erfa\eraS2p(input_theta input_phi input_r input_p)
 | `td` | `double` | [in] Скорость изменения theta |
 | `pd` | `double` | [in] Скорость изменения phi |
 | `rd` | `double` | [in] Скорость изменения r |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Вектор положения и скорости |
+| `pv` | `double_array_2_by_3_parameter` | [out] Вектор положения и скорости |
 
 ```c
 void eraS2pv ( double theta , double phi , double r , double td , double pd , double rd , double pv [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraS2pv`](../astro.lm2#L1818):**
+**Форма вызова [`eraS2pv`](../astro.lm2#L1848):**
 
 ```lm2
 astro\erfa\eraS2pv(input_theta input_phi input_r input_td input_pd input_rd input_pv)
@@ -6207,16 +6349,16 @@ astro\erfa\eraS2pv(input_theta input_phi input_r input_td input_pd input_rd inpu
 |---|---|---|
 | `s1` | `double` | [in] Скалярный множитель для компоненты положения |
 | `s2` | `double` | [in] Скалярный множитель для компоненты скорости |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Вектор положения и скорости |
-| `spv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Вектор положения и скорости: p умножен на s1, v умножен на s2 |
+| `pv` | `double_array_2_by_3_parameter` | [in] Вектор положения и скорости |
+| `spv` | `double_array_2_by_3_parameter` | [out] Вектор положения и скорости: p умножен на s1, v умножен на s2 |
 
 ```c
 void eraS2xpv ( double s1 , double s2 , double pv [ 2 ] [ 3 ] , double spv [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraS2xpv`](../astro.lm2#L1280):**
+**Форма вызова [`eraS2xpv`](../astro.lm2#L1329):**
 
 ```lm2
 astro\erfa\eraS2xpv(input_s1 input_s2 input_pv input_spv)
@@ -6234,16 +6376,18 @@ astro\erfa\eraS2xpv(input_s1 input_s2 input_pv input_spv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Первый вектор положения (не обязательно единичной длины) |
-| `b` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Второй вектор положения (не обязательно единичной длины) |
+| `a` | `double_array_3_parameter` | [in] Первый вектор положения (не обязательно единичной длины) |
+| `b` | `double_array_3_parameter` | [in] Второй вектор положения (не обязательно единичной длины) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double eraSepp ( double a [ 3 ] , double b [ 3 ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraSepp`](../astro.lm2#L167):**
+**Форма вызова [`eraSepp`](../astro.lm2#L513):**
 
 ```lm2
 astro\erfa\eraSepp(input_a input_b)
@@ -6266,13 +6410,15 @@ astro\erfa\eraSepp(input_a input_b)
 | `bl` | `double` | [in] Вторая долгота (радианы) |
 | `bp` | `double` | [in] Вторая широта (радианы) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraSeps ( double al , double ap , double bl , double bp )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraSeps`](../astro.lm2#L233):**
+**Форма вызова [`eraSeps`](../astro.lm2#L40):**
 
 ```lm2
 astro\erfa\eraSeps(input_al input_ap input_bl input_bp)
@@ -6290,16 +6436,16 @@ astro\erfa\eraSeps(input_al input_ap input_bl input_bp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `leapseconds` | `@c.eraLEAPSECOND` | [in] Массив записей с годом, месяцем и разностью TAI − UTC |
+| `leapseconds` | `@eraLEAPSECOND` | [in] Массив записей с годом, месяцем и разностью TAI − UTC |
 | `count` | `int` | [in] Число записей. При значении <= 0 таблица сбрасывается к встроенной версии. |
 
 ```c
 void eraSetLeapSeconds ( eraLEAPSECOND * leapseconds , int count )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraSetLeapSeconds`](../astro.lm2#L3719):**
+**Форма вызова [`eraSetLeapSeconds`](../astro.lm2#L3765):**
 
 ```lm2
 astro\erfa\eraSetLeapSeconds(input_leapseconds input_count)
@@ -6317,15 +6463,17 @@ astro\erfa\eraSetLeapSeconds(input_leapseconds input_count)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 const char * eraSofaVersion ( void )
 ```
 
 * Возвращает соответствующую версию SOFA, * как определено в configure.ac * в строковом format.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`eraSofaVersion`](../astro.lm2#L3729):**
+**Форма вызова [`eraSofaVersion`](../astro.lm2#L3775):**
 
 ```lm2
 astro\erfa\eraSofaVersion()
@@ -6346,13 +6494,15 @@ astro\erfa\eraSofaVersion()
 | `date1` | `double` | [in] Первая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 | `date2` | `double` | [in] Вторая часть юлианской даты по шкале TT; полная дата равна `date1 + date2`. (см. примечание 1 в исходнике) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double eraSp00 ( double date1 , double date2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`eraSp00`](../astro.lm2#L310):**
+**Форма вызова [`eraSp00`](../astro.lm2#L117):**
 
 ```lm2
 astro\erfa\eraSp00(input_date1 input_date2)
@@ -6387,13 +6537,15 @@ astro\erfa\eraSp00(input_date1 input_date2)
 | `px2` | `@double` | [out] Параллакс на конечную эпоху (угловые секунды) |
 | `rv2` | `@double` | [out] Лучевая скорость на конечную эпоху (км/с, положительное значение означает удаление) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraStarpm ( double ra1 , double dec1 , double pmr1 , double pmd1 , double px1 , double rv1 , double ep1a , double ep1b , double ep2a , double ep2b , double * ra2 , double * dec2 , double * pmr2 , double * pmd2 , double * px2 , double * rv2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraStarpm`](../astro.lm2#L2054):**
+**Форма вызова [`eraStarpm`](../astro.lm2#L2048):**
 
 ```lm2
 astro\erfa\eraStarpm(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
@@ -6417,15 +6569,17 @@ astro\erfa\eraStarpm(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_
 | `pmd` | `double` | [in] Собственное движение по склонению (рад/год) |
 | `px` | `double` | [in] Параллакс (угловые секунды) |
 | `rv` | `double` | [in] Лучевая скорость (км/с, положительное значение означает удаление) |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Вектор положения и скорости (а.е., а.е./сут) |
+| `pv` | `double_array_2_by_3_parameter` | [out] Вектор положения и скорости (а.е., а.е./сут) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int eraStarpv ( double ra , double dec , double pmr , double pmd , double px , double rv , double pv [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraStarpv`](../astro.lm2#L1798):**
+**Форма вызова [`eraStarpv`](../astro.lm2#L1828):**
 
 ```lm2
 astro\erfa\eraStarpv(input_ra input_dec input_pmr input_pmd input_px input_rv input_pv)
@@ -6444,16 +6598,16 @@ astro\erfa\eraStarpv(input_ra input_dec input_pmr input_pmd input_px input_rv in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `double` | [in] Скаляр |
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Вектор положения |
-| `sp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Вектор положения p, умноженный на скаляр s |
+| `p` | `double_array_3_parameter` | [in] Вектор положения |
+| `sp` | `double_array_3_parameter` | [out] Вектор положения p, умноженный на скаляр s |
 
 ```c
 void eraSxp ( double s , double p [ 3 ] , double sp [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraSxp`](../astro.lm2#L1236):**
+**Форма вызова [`eraSxp`](../astro.lm2#L1245):**
 
 ```lm2
 astro\erfa\eraSxp(input_s input_p input_sp)
@@ -6472,16 +6626,16 @@ astro\erfa\eraSxp(input_s input_p input_sp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `double` | [in] Скаляр |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Вектор положения и скорости |
-| `spv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Вектор положения и скорости pv, умноженный на скаляр s |
+| `pv` | `double_array_2_by_3_parameter` | [in] Вектор положения и скорости |
+| `spv` | `double_array_2_by_3_parameter` | [out] Вектор положения и скорости pv, умноженный на скаляр s |
 
 ```c
 void eraSxpv ( double s , double pv [ 2 ] [ 3 ] , double spv [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraSxpv`](../astro.lm2#L1119):**
+**Форма вызова [`eraSxpv`](../astro.lm2#L1136):**
 
 ```lm2
 astro\erfa\eraSxpv(input_s input_pv input_spv)
@@ -6504,13 +6658,15 @@ astro\erfa\eraSxpv(input_s input_pv input_spv)
 | `tt1` | `@double` | [out] Первая часть юлианской даты по шкале TT; полная дата равна `tt1 + tt2`. |
 | `tt2` | `@double` | [out] Вторая часть юлианской даты по шкале TT; полная дата равна `tt1 + tt2`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraTaitt ( double tai1 , double tai2 , double * tt1 , double * tt2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTaitt`](../astro.lm2#L3214):**
+**Форма вызова [`eraTaitt`](../astro.lm2#L3143):**
 
 ```lm2
 astro\erfa\eraTaitt(input_tai1 input_tai2 input_tt1 input_tt2)
@@ -6534,13 +6690,15 @@ astro\erfa\eraTaitt(input_tai1 input_tai2 input_tt1 input_tt2)
 | `ut11` | `@double` | [out] Первая часть юлианской даты по шкале UT1; полная дата равна `ut11 + ut12`. |
 | `ut12` | `@double` | [out] Вторая часть юлианской даты по шкале UT1; полная дата равна `ut11 + ut12`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraTaiut1 ( double tai1 , double tai2 , double dta , double * ut11 , double * ut12 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTaiut1`](../astro.lm2#L2830):**
+**Форма вызова [`eraTaiut1`](../astro.lm2#L2874):**
 
 ```lm2
 astro\erfa\eraTaiut1(input_tai1 input_tai2 input_dta input_ut11 input_ut12)
@@ -6563,13 +6721,15 @@ astro\erfa\eraTaiut1(input_tai1 input_tai2 input_dta input_ut11 input_ut12)
 | `utc1` | `@double` | [out] Первая часть квазиюлианской даты по шкале UTC; полная дата равна `utc1 + utc2`. (см. примечания 1-3 в исходнике) |
 | `utc2` | `@double` | [out] Вторая часть квазиюлианской даты по шкале UTC; полная дата равна `utc1 + utc2`. (см. примечания 1-3 в исходнике) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraTaiutc ( double tai1 , double tai2 , double * utc1 , double * utc2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTaiutc`](../astro.lm2#L3229):**
+**Форма вызова [`eraTaiutc`](../astro.lm2#L3158):**
 
 ```lm2
 astro\erfa\eraTaiutc(input_tai1 input_tai2 input_utc1 input_utc2)
@@ -6592,13 +6752,15 @@ astro\erfa\eraTaiutc(input_tai1 input_tai2 input_utc1 input_utc2)
 | `tdb1` | `@double` | [out] Первая часть юлианской даты по шкале TDB; полная дата равна `tdb1 + tdb2`. |
 | `tdb2` | `@double` | [out] Вторая часть юлианской даты по шкале TDB; полная дата равна `tdb1 + tdb2`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraTcbtdb ( double tcb1 , double tcb2 , double * tdb1 , double * tdb2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTcbtdb`](../astro.lm2#L3244):**
+**Форма вызова [`eraTcbtdb`](../astro.lm2#L3173):**
 
 ```lm2
 astro\erfa\eraTcbtdb(input_tcb1 input_tcb2 input_tdb1 input_tdb2)
@@ -6621,13 +6783,15 @@ astro\erfa\eraTcbtdb(input_tcb1 input_tcb2 input_tdb1 input_tdb2)
 | `tt1` | `@double` | [out] Первая часть юлианской даты по шкале TT; полная дата равна `tt1 + tt2`. |
 | `tt2` | `@double` | [out] Вторая часть юлианской даты по шкале TT; полная дата равна `tt1 + tt2`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraTcgtt ( double tcg1 , double tcg2 , double * tt1 , double * tt2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTcgtt`](../astro.lm2#L3259):**
+**Форма вызова [`eraTcgtt`](../astro.lm2#L3188):**
 
 ```lm2
 astro\erfa\eraTcgtt(input_tcg1 input_tcg2 input_tt1 input_tt2)
@@ -6650,13 +6814,15 @@ astro\erfa\eraTcgtt(input_tcg1 input_tcg2 input_tt1 input_tt2)
 | `tcb1` | `@double` | [out] Первая часть юлианской даты по шкале TCB; полная дата равна `tcb1 + tcb2`. |
 | `tcb2` | `@double` | [out] Вторая часть юлианской даты по шкале TCB; полная дата равна `tcb1 + tcb2`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraTdbtcb ( double tdb1 , double tdb2 , double * tcb1 , double * tcb2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTdbtcb`](../astro.lm2#L3274):**
+**Форма вызова [`eraTdbtcb`](../astro.lm2#L3203):**
 
 ```lm2
 astro\erfa\eraTdbtcb(input_tdb1 input_tdb2 input_tcb1 input_tcb2)
@@ -6680,13 +6846,15 @@ astro\erfa\eraTdbtcb(input_tdb1 input_tdb2 input_tcb1 input_tcb2)
 | `tt1` | `@double` | [out] Первая часть юлианской даты по шкале TT; полная дата равна `tt1 + tt2`. |
 | `tt2` | `@double` | [out] Вторая часть юлианской даты по шкале TT; полная дата равна `tt1 + tt2`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraTdbtt ( double tdb1 , double tdb2 , double dtr , double * tt1 , double * tt2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTdbtt`](../astro.lm2#L2847):**
+**Форма вызова [`eraTdbtt`](../astro.lm2#L2891):**
 
 ```lm2
 astro\erfa\eraTdbtt(input_tdb1 input_tdb2 input_dtr input_tt1 input_tt2)
@@ -6710,13 +6878,15 @@ astro\erfa\eraTdbtt(input_tdb1 input_tdb2 input_dtr input_tt1 input_tt2)
 | `sec` | `double` | [in] Секунды |
 | `rad` | `@double` | [out] Угол в радианах |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraTf2a ( char s , int ihour , int imin , double sec , double * rad )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTf2a`](../astro.lm2#L1081):**
+**Форма вызова [`eraTf2a`](../astro.lm2#L623):**
 
 ```lm2
 astro\erfa\eraTf2a(input_s input_ihour input_imin input_sec input_rad)
@@ -6740,13 +6910,15 @@ astro\erfa\eraTf2a(input_s input_ihour input_imin input_sec input_rad)
 | `sec` | `double` | [in] Секунды |
 | `days` | `@double` | [out] Интервал в сутках |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraTf2d ( char s , int ihour , int imin , double sec , double * days )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTf2d`](../astro.lm2#L1064):**
+**Форма вызова [`eraTf2d`](../astro.lm2#L606):**
 
 ```lm2
 astro\erfa\eraTf2d(input_s input_ihour input_imin input_sec input_days)
@@ -6773,15 +6945,17 @@ astro\erfa\eraTf2d(input_s input_ihour input_imin input_sec input_days)
 | `a02` | `@double` | [out] Сферические координаты точки касания, решение 2 (радианы); 1-й параметр группы `a02, b02` |
 | `b02` | `@double` | [out] Сферические координаты точки касания, решение 2 (радианы); 2-й параметр группы `a02, b02` |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraTpors ( double xi , double eta , double a , double b , double * a01 , double * b01 , double * a02 , double * b02 )
 ```
 
 Астрономия/Гномоника
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTpors`](../astro.lm2#L2731):**
+**Форма вызова [`eraTpors`](../astro.lm2#L2775):**
 
 ```lm2
 astro\erfa\eraTpors(input_xi input_eta input_a input_b input_a01 input_b01 input_a02 input_b02)
@@ -6801,17 +6975,19 @@ astro\erfa\eraTpors(input_xi input_eta input_a input_b input_a01 input_b01 input
 |---|---|---|
 | `xi` | `double` | [in] Прямоугольные координаты изображения звезды (см. примечание 2 в исходнике); 1-й параметр группы `xi, eta` |
 | `eta` | `double` | [in] Прямоугольные координаты изображения звезды (см. примечание 2 в исходнике); 2-й параметр группы `xi, eta` |
-| `v` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Направляющие косинусы направления на звезду (см. примечание 3 в исходнике) |
-| `v01` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Направляющие косинусы точки касания, решение 1 |
-| `v02` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Направляющие косинусы точки касания, решение 2 |
+| `v` | `double_array_3_parameter` | [in] Направляющие косинусы направления на звезду (см. примечание 3 в исходнике) |
+| `v01` | `double_array_3_parameter` | [out] Направляющие косинусы точки касания, решение 1 |
+| `v02` | `double_array_3_parameter` | [out] Направляющие косинусы точки касания, решение 2 |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int eraTporv ( double xi , double eta , double v [ 3 ] , double v01 [ 3 ] , double v02 [ 3 ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTporv`](../astro.lm2#L1613):**
+**Форма вызова [`eraTporv`](../astro.lm2#L1643):**
 
 ```lm2
 astro\erfa\eraTporv(input_xi input_eta input_v input_v01 input_v02)
@@ -6840,9 +7016,9 @@ astro\erfa\eraTporv(input_xi input_eta input_v input_v01 input_v02)
 void eraTpsts ( double xi , double eta , double a0 , double b0 , double * a , double * b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraTpsts`](../astro.lm2#L2643):**
+**Форма вызова [`eraTpsts`](../astro.lm2#L2683):**
 
 ```lm2
 astro\erfa\eraTpsts(input_xi input_eta input_a0 input_b0 input_a input_b)
@@ -6862,16 +7038,16 @@ astro\erfa\eraTpsts(input_xi input_eta input_a0 input_b0 input_a input_b)
 |---|---|---|
 | `xi` | `double` | [in] Прямоугольные координаты изображения звезды (см. примечание 2 в исходнике); 1-й параметр группы `xi, eta` |
 | `eta` | `double` | [in] Прямоугольные координаты изображения звезды (см. примечание 2 в исходнике); 2-й параметр группы `xi, eta` |
-| `v0` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Направляющие косинусы точки касания |
-| `v` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Направляющие косинусы направления на звезду |
+| `v0` | `double_array_3_parameter` | [in] Направляющие косинусы точки касания |
+| `v` | `double_array_3_parameter` | [out] Направляющие косинусы направления на звезду |
 
 ```c
 void eraTpstv ( double xi , double eta , double v0 [ 3 ] , double v [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraTpstv`](../astro.lm2#L1628):**
+**Форма вызова [`eraTpstv`](../astro.lm2#L1658):**
 
 ```lm2
 astro\erfa\eraTpstv(input_xi input_eta input_v0 input_v)
@@ -6896,13 +7072,15 @@ astro\erfa\eraTpstv(input_xi input_eta input_v0 input_v)
 | `xi` | `@double` | [out] Прямоугольные координаты изображения звезды (см. примечание 2 в исходнике; радианы); 1-й параметр группы `xi, eta` |
 | `eta` | `@double` | [out] Прямоугольные координаты изображения звезды (см. примечание 2 в исходнике; радианы); 2-й параметр группы `xi, eta` |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraTpxes ( double a , double b , double a0 , double b0 , double * xi , double * eta )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTpxes`](../astro.lm2#L2534):**
+**Форма вызова [`eraTpxes`](../astro.lm2#L2574):**
 
 ```lm2
 astro\erfa\eraTpxes(input_a input_b input_a0 input_b0 input_xi input_eta)
@@ -6920,18 +7098,20 @@ astro\erfa\eraTpxes(input_a input_b input_a0 input_b0 input_xi input_eta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Направляющие косинусы направления на звезду (см. примечание 4 в исходнике) |
-| `v0` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Направляющие косинусы точки касания (см. примечание 4 в исходнике) |
+| `v` | `double_array_3_parameter` | [in] Направляющие косинусы направления на звезду (см. примечание 4 в исходнике) |
+| `v0` | `double_array_3_parameter` | [in] Направляющие косинусы точки касания (см. примечание 4 в исходнике) |
 | `xi` | `@double` | [out] Координаты звезды на касательной плоскости; 1-й параметр группы `xi, eta` |
 | `eta` | `@double` | [out] Координаты звезды на касательной плоскости; 2-й параметр группы `xi, eta` |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int eraTpxev ( double v [ 3 ] , double v0 [ 3 ] , double * xi , double * eta )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTpxev`](../astro.lm2#L808):**
+**Форма вызова [`eraTpxev`](../astro.lm2#L1054):**
 
 ```lm2
 astro\erfa\eraTpxev(input_v input_v0 input_xi input_eta)
@@ -6949,16 +7129,16 @@ astro\erfa\eraTpxev(input_v input_v0 input_xi input_eta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Матрица поворота |
-| `rt` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Транспонированная матрица |
+| `r` | `double_array_3_by_3_parameter` | [in] Матрица поворота |
+| `rt` | `double_array_3_by_3_parameter` | [out] Транспонированная матрица |
 
 ```c
 void eraTr ( double r [ 3 ] [ 3 ] , double rt [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraTr`](../astro.lm2#L81):**
+**Форма вызова [`eraTr`](../astro.lm2#L427):**
 
 ```lm2
 astro\erfa\eraTr(input_r input_rt)
@@ -6976,17 +7156,17 @@ astro\erfa\eraTr(input_r input_rt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Матрица поворота |
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [in] Вектор положения |
-| `trp` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Произведение транспонированной матрицы r на вектор положения p |
+| `r` | `double_array_3_by_3_parameter` | [in] Матрица поворота |
+| `p` | `double_array_3_parameter` | [in] Вектор положения |
+| `trp` | `double_array_3_parameter` | [out] Произведение транспонированной матрицы r на вектор положения p |
 
 ```c
 void eraTrxp ( double r [ 3 ] [ 3 ] , double p [ 3 ] , double trp [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraTrxp`](../astro.lm2#L694):**
+**Форма вызова [`eraTrxp`](../astro.lm2#L941):**
 
 ```lm2
 astro\erfa\eraTrxp(input_r input_p input_trp)
@@ -7004,17 +7184,17 @@ astro\erfa\eraTrxp(input_r input_p input_trp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [in] Матрица поворота |
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [in] Вектор положения и скорости |
-| `trpv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Результат применения транспонированной матрицы r к вектору положения и скорости pv |
+| `r` | `double_array_3_by_3_parameter` | [in] Матрица поворота |
+| `pv` | `double_array_2_by_3_parameter` | [in] Вектор положения и скорости |
+| `trpv` | `double_array_2_by_3_parameter` | [out] Результат применения транспонированной матрицы r к вектору положения и скорости pv |
 
 ```c
 void eraTrxpv ( double r [ 3 ] [ 3 ] , double pv [ 2 ] [ 3 ] , double trpv [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraTrxpv`](../astro.lm2#L668):**
+**Форма вызова [`eraTrxpv`](../astro.lm2#L893):**
 
 ```lm2
 astro\erfa\eraTrxpv(input_r input_pv input_trpv)
@@ -7037,13 +7217,15 @@ astro\erfa\eraTrxpv(input_r input_pv input_trpv)
 | `tai1` | `@double` | [out] Первая часть юлианской даты по шкале TAI; полная дата равна `tai1 + tai2`. |
 | `tai2` | `@double` | [out] Вторая часть юлианской даты по шкале TAI; полная дата равна `tai1 + tai2`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraTttai ( double tt1 , double tt2 , double * tai1 , double * tai2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTttai`](../astro.lm2#L3289):**
+**Форма вызова [`eraTttai`](../astro.lm2#L3218):**
 
 ```lm2
 astro\erfa\eraTttai(input_tt1 input_tt2 input_tai1 input_tai2)
@@ -7066,13 +7248,15 @@ astro\erfa\eraTttai(input_tt1 input_tt2 input_tai1 input_tai2)
 | `tcg1` | `@double` | [out] Первая часть юлианской даты по шкале TCG; полная дата равна `tcg1 + tcg2`. |
 | `tcg2` | `@double` | [out] Вторая часть юлианской даты по шкале TCG; полная дата равна `tcg1 + tcg2`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraTttcg ( double tt1 , double tt2 , double * tcg1 , double * tcg2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTttcg`](../astro.lm2#L3304):**
+**Форма вызова [`eraTttcg`](../astro.lm2#L3233):**
 
 ```lm2
 astro\erfa\eraTttcg(input_tt1 input_tt2 input_tcg1 input_tcg2)
@@ -7096,13 +7280,15 @@ astro\erfa\eraTttcg(input_tt1 input_tt2 input_tcg1 input_tcg2)
 | `tdb1` | `@double` | [out] Первая часть юлианской даты по шкале TDB; полная дата равна `tdb1 + tdb2`. |
 | `tdb2` | `@double` | [out] Вторая часть юлианской даты по шкале TDB; полная дата равна `tdb1 + tdb2`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraTttdb ( double tt1 , double tt2 , double dtr , double * tdb1 , double * tdb2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTttdb`](../astro.lm2#L2881):**
+**Форма вызова [`eraTttdb`](../astro.lm2#L2925):**
 
 ```lm2
 astro\erfa\eraTttdb(input_tt1 input_tt2 input_dtr input_tdb1 input_tdb2)
@@ -7126,13 +7312,15 @@ astro\erfa\eraTttdb(input_tt1 input_tt2 input_dtr input_tdb1 input_tdb2)
 | `ut11` | `@double` | [out] Первая часть юлианской даты по шкале UT1; полная дата равна `ut11 + ut12`. |
 | `ut12` | `@double` | [out] Вторая часть юлианской даты по шкале UT1; полная дата равна `ut11 + ut12`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraTtut1 ( double tt1 , double tt2 , double dt , double * ut11 , double * ut12 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraTtut1`](../astro.lm2#L2864):**
+**Форма вызова [`eraTtut1`](../astro.lm2#L2908):**
 
 ```lm2
 astro\erfa\eraTtut1(input_tt1 input_tt2 input_dt input_ut11 input_ut12)
@@ -7156,13 +7344,15 @@ astro\erfa\eraTtut1(input_tt1 input_tt2 input_dt input_ut11 input_ut12)
 | `tai1` | `@double` | [out] Первая часть юлианской даты по шкале TAI; полная дата равна `tai1 + tai2`. |
 | `tai2` | `@double` | [out] Вторая часть юлианской даты по шкале TAI; полная дата равна `tai1 + tai2`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraUt1tai ( double ut11 , double ut12 , double dta , double * tai1 , double * tai2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraUt1tai`](../astro.lm2#L2915):**
+**Форма вызова [`eraUt1tai`](../astro.lm2#L2959):**
 
 ```lm2
 astro\erfa\eraUt1tai(input_ut11 input_ut12 input_dta input_tai1 input_tai2)
@@ -7186,13 +7376,15 @@ astro\erfa\eraUt1tai(input_ut11 input_ut12 input_dta input_tai1 input_tai2)
 | `tt1` | `@double` | [out] Первая часть юлианской даты по шкале TT; полная дата равна `tt1 + tt2`. |
 | `tt2` | `@double` | [out] Вторая часть юлианской даты по шкале TT; полная дата равна `tt1 + tt2`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraUt1tt ( double ut11 , double ut12 , double dt , double * tt1 , double * tt2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraUt1tt`](../astro.lm2#L2898):**
+**Форма вызова [`eraUt1tt`](../astro.lm2#L2942):**
 
 ```lm2
 astro\erfa\eraUt1tt(input_ut11 input_ut12 input_dt input_tt1 input_tt2)
@@ -7216,13 +7408,15 @@ astro\erfa\eraUt1tt(input_ut11 input_ut12 input_dt input_tt1 input_tt2)
 | `utc1` | `@double` | [out] Первая часть квазиюлианской даты по шкале UTC; полная дата равна `utc1 + utc2`. (см. примечания 3,4 в исходнике) |
 | `utc2` | `@double` | [out] Вторая часть квазиюлианской даты по шкале UTC; полная дата равна `utc1 + utc2`. (см. примечания 3,4 в исходнике) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraUt1utc ( double ut11 , double ut12 , double dut1 , double * utc1 , double * utc2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraUt1utc`](../astro.lm2#L2932):**
+**Форма вызова [`eraUt1utc`](../astro.lm2#L2976):**
 
 ```lm2
 astro\erfa\eraUt1utc(input_ut11 input_ut12 input_dut1 input_utc1 input_utc2)
@@ -7245,13 +7439,15 @@ astro\erfa\eraUt1utc(input_ut11 input_ut12 input_dut1 input_utc1 input_utc2)
 | `tai1` | `@double` | [out] Первая часть юлианской даты по шкале TAI; полная дата равна `tai1 + tai2`. (см. примечание 5 в исходнике) |
 | `tai2` | `@double` | [out] Вторая часть юлианской даты по шкале TAI; полная дата равна `tai1 + tai2`. (см. примечание 5 в исходнике) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraUtctai ( double utc1 , double utc2 , double * tai1 , double * tai2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraUtctai`](../astro.lm2#L3319):**
+**Форма вызова [`eraUtctai`](../astro.lm2#L3248):**
 
 ```lm2
 astro\erfa\eraUtctai(input_utc1 input_utc2 input_tai1 input_tai2)
@@ -7275,13 +7471,15 @@ astro\erfa\eraUtctai(input_utc1 input_utc2 input_tai1 input_tai2)
 | `ut11` | `@double` | [out] Первая часть юлианской даты по шкале UT1; полная дата равна `ut11 + ut12`. (см. примечание 6 в исходнике) |
 | `ut12` | `@double` | [out] Вторая часть юлианской даты по шкале UT1; полная дата равна `ut11 + ut12`. (см. примечание 6 в исходнике) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraUtcut1 ( double utc1 , double utc2 , double dut1 , double * ut11 , double * ut12 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraUtcut1`](../astro.lm2#L2949):**
+**Форма вызова [`eraUtcut1`](../astro.lm2#L2993):**
 
 ```lm2
 astro\erfa\eraUtcut1(input_utc1 input_utc2 input_dut1 input_ut11 input_ut12)
@@ -7299,6 +7497,8 @@ astro\erfa\eraUtcut1(input_utc1 input_utc2 input_dut1 input_ut11 input_ut12)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 const char * eraVersion ( void )
 ```
@@ -7308,9 +7508,9 @@ const char * eraVersion ( void )
 config.h определяет макросы информации о версии; он автоматически генерируется в процессе сборки autotools.
 без него макросы придется определять явно при вызове compiler.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`eraVersion`](../astro.lm2#L3735):**
+**Форма вызова [`eraVersion`](../astro.lm2#L3781):**
 
 ```lm2
 astro\erfa\eraVersion()
@@ -7328,15 +7528,17 @@ astro\erfa\eraVersion()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraVersionMajor ( void )
 ```
 
 * Возвращает основную версию пакета, * как определено в configure.ac * как integer.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraVersionMajor`](../astro.lm2#L3744):**
+**Форма вызова [`eraVersionMajor`](../astro.lm2#L3790):**
 
 ```lm2
 astro\erfa\eraVersionMajor()
@@ -7354,15 +7556,17 @@ astro\erfa\eraVersionMajor()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraVersionMicro ( void )
 ```
 
 * Возвращает микроверсию пакета * как определено в configure.ac * как integer
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraVersionMicro`](../astro.lm2#L3750):**
+**Форма вызова [`eraVersionMicro`](../astro.lm2#L3796):**
 
 ```lm2
 astro\erfa\eraVersionMicro()
@@ -7380,15 +7584,17 @@ astro\erfa\eraVersionMicro()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int eraVersionMinor ( void )
 ```
 
 * Возвращает дополнительную версию пакета, * как определено в configure.ac * как integer.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`eraVersionMinor`](../astro.lm2#L3756):**
+**Форма вызова [`eraVersionMinor`](../astro.lm2#L3802):**
 
 ```lm2
 astro\erfa\eraVersionMinor()
@@ -7415,9 +7621,9 @@ astro\erfa\eraVersionMinor()
 void eraXy06 ( double date1 , double date2 , double * x , double * y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraXy06`](../astro.lm2#L3170):**
+**Форма вызова [`eraXy06`](../astro.lm2#L3099):**
 
 ```lm2
 astro\erfa\eraXy06(input_date1 input_date2 input_x input_y)
@@ -7445,9 +7651,9 @@ astro\erfa\eraXy06(input_date1 input_date2 input_x input_y)
 void eraXys00a ( double date1 , double date2 , double * x , double * y , double * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraXys00a`](../astro.lm2#L3352):**
+**Форма вызова [`eraXys00a`](../astro.lm2#L3281):**
 
 ```lm2
 astro\erfa\eraXys00a(input_date1 input_date2 input_x input_y input_s)
@@ -7475,9 +7681,9 @@ astro\erfa\eraXys00a(input_date1 input_date2 input_x input_y input_s)
 void eraXys00b ( double date1 , double date2 , double * x , double * y , double * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraXys00b`](../astro.lm2#L3361):**
+**Форма вызова [`eraXys00b`](../astro.lm2#L3290):**
 
 ```lm2
 astro\erfa\eraXys00b(input_date1 input_date2 input_x input_y input_s)
@@ -7505,9 +7711,9 @@ astro\erfa\eraXys00b(input_date1 input_date2 input_x input_y input_s)
 void eraXys06a ( double date1 , double date2 , double * x , double * y , double * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraXys06a`](../astro.lm2#L3370):**
+**Форма вызова [`eraXys06a`](../astro.lm2#L3299):**
 
 ```lm2
 astro\erfa\eraXys06a(input_date1 input_date2 input_x input_y input_s)
@@ -7525,15 +7731,15 @@ astro\erfa\eraXys06a(input_date1 input_date2 input_x input_y input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_science_extra_erfa_double_3_76a2e11537` | [out] Нулевой вектор положения |
+| `p` | `double_array_3_parameter` | [out] Нулевой вектор положения |
 
 ```c
 void eraZp ( double p [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraZp`](../astro.lm2#L184):**
+**Форма вызова [`eraZp`](../astro.lm2#L530):**
 
 ```lm2
 astro\erfa\eraZp(input_p)
@@ -7551,15 +7757,15 @@ astro\erfa\eraZp(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pv` | `c.lmx_science_extra_erfa_double_2_3_63cc005da6` | [out] Нулевой вектор положения и скорости |
+| `pv` | `double_array_2_by_3_parameter` | [out] Нулевой вектор положения и скорости |
 
 ```c
 void eraZpv ( double pv [ 2 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraZpv`](../astro.lm2#L57):**
+**Форма вызова [`eraZpv`](../astro.lm2#L403):**
 
 ```lm2
 astro\erfa\eraZpv(input_pv)
@@ -7577,15 +7783,15 @@ astro\erfa\eraZpv(input_pv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5` | [out] Матрица поворота |
+| `r` | `double_array_3_by_3_parameter` | [out] Матрица поворота |
 
 ```c
 void eraZr ( double r [ 3 ] [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`eraZr`](../astro.lm2#L95):**
+**Форма вызова [`eraZr`](../astro.lm2#L441):**
 
 ```lm2
 astro\erfa\eraZr(input_r)

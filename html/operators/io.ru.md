@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/io.lm2#L3681) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/io.lm2#L4221) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Связанные группы
 
@@ -38,13 +38,13 @@
 | `value` | Выход для одного числа. Суффикс U/S задаёт знак, число — разрядность, BE/LE — порядок байтов входа. |
 | `queue`, `userdata` | Queue получает результат асинхронной операции вместе с userdata; выходной буфер сохраняют до завершения операции. |
 
-- [`io\ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3868)
+- [`io\ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4548)
 
   Запустите асинхронное чтение.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3868):**
+  **Форма вызова [`SDL_ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4548):**
 
   ```lm2
   io\sdl\ReadAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
@@ -56,13 +56,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_11cc620499327d45).
 
-- [`io\ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4125)
+- [`io\ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4965)
 
   Чтение из источника данных.
 
   **Результат:** количество прочитанных byte или 0 при конце файла или другом сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4125):**
+  **Форма вызова [`SDL_ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4965):**
 
   ```lm2
   io\sdl\ReadIO(input_context input_ptr input_size)
@@ -74,13 +74,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dedba7e0bab4929f).
 
-- [`io\ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4139)
+- [`io\ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4802)
 
   Используйте эту function для чтения 16 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4139):**
+  **Форма вызова [`SDL_ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4802):**
 
   ```lm2
   io\sdl\ReadS16BE(input_src input_value)
@@ -92,13 +92,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fd037440135c9859).
 
-- [`io\ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4147)
+- [`io\ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4810)
 
   Используйте эту function для чтения 16 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4147):**
+  **Форма вызова [`SDL_ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4810):**
 
   ```lm2
   io\sdl\ReadS16LE(input_src input_value)
@@ -110,13 +110,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d68c60bf8f91db9c).
 
-- [`io\ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4161)
+- [`io\ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4824)
 
   Используйте эту function для чтения 32 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4161):**
+  **Форма вызова [`SDL_ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4824):**
 
   ```lm2
   io\sdl\ReadS32BE(input_src input_value)
@@ -128,13 +128,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5c720c815ef896f8).
 
-- [`io\ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4169)
+- [`io\ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4832)
 
   Используйте эту function для чтения 32 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4169):**
+  **Форма вызова [`SDL_ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4832):**
 
   ```lm2
   io\sdl\ReadS32LE(input_src input_value)
@@ -146,13 +146,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_86b992e9f88aa2de).
 
-- [`io\ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4183)
+- [`io\ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4846)
 
   Используйте эту function для чтения 64 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4183):**
+  **Форма вызова [`SDL_ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4846):**
 
   ```lm2
   io\sdl\ReadS64BE(input_src input_value)
@@ -164,13 +164,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c1f3ddc584bb9621).
 
-- [`io\ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4191)
+- [`io\ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4854)
 
   Используйте эту function для чтения 64 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4191):**
+  **Форма вызова [`SDL_ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4854):**
 
   ```lm2
   io\sdl\ReadS64LE(input_src input_value)
@@ -182,13 +182,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_649f94bfa68e4eac).
 
-- [`io\ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4205)
+- [`io\ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4868)
 
   Используйте эту function для чтения подписанного byte из SDL_IOStream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4205):**
+  **Форма вызова [`SDL_ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4868):**
 
   ```lm2
   io\sdl\ReadS8(input_src input_value)
@@ -200,13 +200,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_88633d986700ea3c).
 
-- [`io\ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4219)
+- [`io\ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4882)
 
   Используйте эту function для чтения 16 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4219):**
+  **Форма вызова [`SDL_ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4882):**
 
   ```lm2
   io\sdl\ReadU16BE(input_src input_value)
@@ -218,13 +218,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_94624282ec7bc239).
 
-- [`io\ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4227)
+- [`io\ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4890)
 
   Используйте эту function для чтения 16 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4227):**
+  **Форма вызова [`SDL_ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4890):**
 
   ```lm2
   io\sdl\ReadU16LE(input_src input_value)
@@ -236,13 +236,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4bbed713f68a7d61).
 
-- [`io\ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4241)
+- [`io\ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4904)
 
   Используйте эту function для чтения 32 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4241):**
+  **Форма вызова [`SDL_ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4904):**
 
   ```lm2
   io\sdl\ReadU32BE(input_src input_value)
@@ -254,13 +254,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8c0d467cfcd67a76).
 
-- [`io\ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4249)
+- [`io\ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4912)
 
   Используйте эту function для чтения 32 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4249):**
+  **Форма вызова [`SDL_ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4912):**
 
   ```lm2
   io\sdl\ReadU32LE(input_src input_value)
@@ -272,13 +272,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_37193cbd9f7fc12c).
 
-- [`io\ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4263)
+- [`io\ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4926)
 
   Используйте эту function для чтения 64 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4263):**
+  **Форма вызова [`SDL_ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4926):**
 
   ```lm2
   io\sdl\ReadU64BE(input_src input_value)
@@ -290,13 +290,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_43b21d739d06e989).
 
-- [`io\ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4271)
+- [`io\ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4934)
 
   Используйте эту function для чтения 64 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
   **Результат:** true в случае успешного чтения или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4271):**
+  **Форма вызова [`SDL_ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4934):**
 
   ```lm2
   io\sdl\ReadU64LE(input_src input_value)
@@ -308,13 +308,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2caa22f9a1394211).
 
-- [`io\ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4285)
+- [`io\ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4948)
 
   Используйте эту function для чтения byte из SDL_IOStream.
 
   **Результат:** true в случае успеха или false в случае неудачи или EOF; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4285):**
+  **Форма вызова [`SDL_ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4948):**
 
   ```lm2
   io\sdl\ReadU8(input_src input_value)
@@ -338,13 +338,13 @@
 | `value` | Записываемое число передаётся значением; U/S, разрядность и BE/LE в имени выбирают его двоичное представление. |
 | `queue`, `userdata` | Queue получает результат и userdata. Буфер ptr сохраняют до завершения асинхронной записи. |
 
-- [`io\FlushIO`](../../docs/core_catalog/bindings/io.lm2#L4411)
+- [`io\FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5121)
 
   Очистите все буферизованные данные в stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_FlushIO`](../../docs/core_catalog/bindings/io.lm2#L4411):**
+  **Форма вызова [`SDL_FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5121):**
 
   ```lm2
   io\sdl\FlushIO(input_context)
@@ -356,13 +356,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4ab739bef53a8ca6).
 
-- [`io\WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3880)
+- [`io\WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4560)
 
   Запустите асинхронную запись.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3880):**
+  **Форма вызова [`SDL_WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4560):**
 
   ```lm2
   io\sdl\WriteAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
@@ -374,13 +374,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_52b4af241f4bee64).
 
-- [`io\WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4090)
+- [`io\WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4754)
 
   Запись в stream данных SDL_IOStream.
 
   **Результат:** количество записанных byte, которое в случае сбоя будет меньше `size`; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4090):**
+  **Форма вызова [`SDL_WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4754):**
 
   ```lm2
   io\sdl\WriteIO(input_context input_ptr input_size)
@@ -392,13 +392,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a7a2c024a8dd7a77).
 
-- [`io\WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L3894)
+- [`io\WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4574)
 
   Используйте эту function для записи bit 16 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L3894):**
+  **Форма вызова [`SDL_WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4574):**
 
   ```lm2
   io\sdl\WriteS16BE(input_dst input_value)
@@ -410,13 +410,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8518e7b86c48efd8).
 
-- [`io\WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L3902)
+- [`io\WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4582)
 
   Используйте эту function для записи bit 16 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L3902):**
+  **Форма вызова [`SDL_WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4582):**
 
   ```lm2
   io\sdl\WriteS16LE(input_dst input_value)
@@ -428,13 +428,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_87fa3289010eeea2).
 
-- [`io\WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L3916)
+- [`io\WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4596)
 
   Используйте эту function для записи bit 32 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L3916):**
+  **Форма вызова [`SDL_WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4596):**
 
   ```lm2
   io\sdl\WriteS32BE(input_dst input_value)
@@ -446,13 +446,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_46c12011a1ad195d).
 
-- [`io\WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L3924)
+- [`io\WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4604)
 
   Используйте эту function для записи bit 32 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L3924):**
+  **Форма вызова [`SDL_WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4604):**
 
   ```lm2
   io\sdl\WriteS32LE(input_dst input_value)
@@ -464,13 +464,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0b53546b00ac1af6).
 
-- [`io\WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L3938)
+- [`io\WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4618)
 
   Используйте эту function для записи bit 64 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L3938):**
+  **Форма вызова [`SDL_WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4618):**
 
   ```lm2
   io\sdl\WriteS64BE(input_dst input_value)
@@ -482,13 +482,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7afe0cb5cb3b31f8).
 
-- [`io\WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L3946)
+- [`io\WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4626)
 
   Используйте эту function для записи bit 64 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L3946):**
+  **Форма вызова [`SDL_WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4626):**
 
   ```lm2
   io\sdl\WriteS64LE(input_dst input_value)
@@ -500,13 +500,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_80c80556ccff45f8).
 
-- [`io\WriteS8`](../../docs/core_catalog/bindings/io.lm2#L3977)
+- [`io\WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4657)
 
   Используйте эту function для записи подписанного byte в SDL_IOStream.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteS8`](../../docs/core_catalog/bindings/io.lm2#L3977):**
+  **Форма вызова [`SDL_WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4657):**
 
   ```lm2
   io\sdl\WriteS8(input_dst input_value)
@@ -518,13 +518,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c919777218a34b19).
 
-- [`io\WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L3991)
+- [`io\WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4671)
 
   Используйте эту function для записи bit 16 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L3991):**
+  **Форма вызова [`SDL_WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4671):**
 
   ```lm2
   io\sdl\WriteU16BE(input_dst input_value)
@@ -536,13 +536,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_454dd80b3b660f6c).
 
-- [`io\WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L3999)
+- [`io\WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4679)
 
   Используйте эту function для записи bit 16 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L3999):**
+  **Форма вызова [`SDL_WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4679):**
 
   ```lm2
   io\sdl\WriteU16LE(input_dst input_value)
@@ -554,13 +554,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3099b9412f0c01f5).
 
-- [`io\WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4013)
+- [`io\WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4693)
 
   Используйте эту function для записи bit 32 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4013):**
+  **Форма вызова [`SDL_WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4693):**
 
   ```lm2
   io\sdl\WriteU32BE(input_dst input_value)
@@ -572,13 +572,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f65ea4d2c6d3d241).
 
-- [`io\WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4021)
+- [`io\WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4701)
 
   Используйте эту function для записи bit 32 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4021):**
+  **Форма вызова [`SDL_WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4701):**
 
   ```lm2
   io\sdl\WriteU32LE(input_dst input_value)
@@ -590,13 +590,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_57eb469431f940ad).
 
-- [`io\WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4035)
+- [`io\WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4715)
 
   Используйте эту function для записи bit 64 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4035):**
+  **Форма вызова [`SDL_WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4715):**
 
   ```lm2
   io\sdl\WriteU64BE(input_dst input_value)
@@ -608,13 +608,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e6010b3f05944bf7).
 
-- [`io\WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4043)
+- [`io\WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4723)
 
   Используйте эту function для записи bit 64 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4043):**
+  **Форма вызова [`SDL_WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4723):**
 
   ```lm2
   io\sdl\WriteU64LE(input_dst input_value)
@@ -626,13 +626,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_90d504700062861e).
 
-- [`io\WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4057)
+- [`io\WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4737)
 
   Используйте эту function для записи byte в SDL_IOStream.
 
   **Результат:** true в случае успешной записи или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4057):**
+  **Форма вызова [`SDL_WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4737):**
 
   ```lm2
   io\sdl\WriteU8(input_dst input_value)
@@ -656,13 +656,13 @@
 | `offset`, `whence` | SeekIO перемещает позицию на offset байтов относительно начала, текущей позиции или конца, выбранных whence. |
 | `flush`, `queue` | CloseAsyncIO отправляет результат закрытия в queue; flush включает сброс данных на постоянное хранение перед закрытием. |
 
-- [`io\CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3846)
+- [`io\CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4526)
 
   Закройте и освободите все выделенные ресурсы для object асинхронного ввода-вывода.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3846):**
+  **Форма вызова [`SDL_CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4526):**
 
   ```lm2
   io\sdl\CloseAsyncIO(input_asyncio input_flush input_queue input_userdata)
@@ -674,13 +674,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ad3e9ba91043c221).
 
-- [`io\CloseIO`](../../docs/core_catalog/bindings/io.lm2#L4404)
+- [`io\CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5114)
 
   Закройте и освободите выделенную structure SDL_IOStream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CloseIO`](../../docs/core_catalog/bindings/io.lm2#L4404):**
+  **Форма вызова [`SDL_CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5114):**
 
   ```lm2
   io\sdl\CloseIO(input_context)
@@ -692,13 +692,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2891f35ac4ebef56).
 
-- [`io\GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4335)
+- [`io\GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L5045)
 
   Используйте эту function, чтобы получить размер stream данных в SDL_AsyncIO.
 
   **Результат:** размер stream данных в SDL_IOStream в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4335):**
+  **Форма вызова [`SDL_GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L5045):**
 
   ```lm2
   io\sdl\GetAsyncIOSize(input_asyncio)
@@ -710,13 +710,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_36eb2ae2a864f6af).
 
-- [`io\GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L4386)
+- [`io\GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5096)
 
   Используйте эту function, чтобы получить размер stream данных в SDL_IOStream.
 
   **Результат:** размер stream данных в SDL_IOStream в случае успеха или отрицательный error code в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L4386):**
+  **Форма вызова [`SDL_GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5096):**
 
   ```lm2
   io\sdl\GetIOSize(input_context)
@@ -728,13 +728,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f9582f3383d9db7d).
 
-- [`io\OpenIO`](../../docs/core_catalog/bindings/io.lm2#L3724)
+- [`io\OpenIO`](../../docs/core_catalog/bindings/io.lm2#L5011)
 
   Создайте собственный SDL_IOStream.
 
   **Результат:** pointer на выделенную memory в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenIO`](../../docs/core_catalog/bindings/io.lm2#L3724):**
+  **Форма вызова [`SDL_OpenIO`](../../docs/core_catalog/bindings/io.lm2#L5011):**
 
   ```lm2
   io\sdl\OpenIO(input_iface input_userdata)
@@ -746,13 +746,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8d90f2b80ca07355).
 
-- [`io\SeekIO`](../../docs/core_catalog/bindings/io.lm2#L3963)
+- [`io\SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4643)
 
   Поиск в stream данных SDL_IOStream.
 
   **Результат:** окончательное offset в stream данных после поиска или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_SeekIO`](../../docs/core_catalog/bindings/io.lm2#L3963):**
+  **Форма вызова [`SDL_SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4643):**
 
   ```lm2
   io\sdl\SeekIO(input_context input_offset input_whence)
@@ -764,13 +764,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fee001105d4a0842).
 
-- [`io\TellIO`](../../docs/core_catalog/bindings/io.lm2#L4393)
+- [`io\TellIO`](../../docs/core_catalog/bindings/io.lm2#L5103)
 
   Определите текущее offset чтения/записи в stream данных SDL_IOStream.
 
   **Результат:** текущее offset в stream или -1, если информацию определить невозможно.
 
-  **Форма вызова [`SDL_TellIO`](../../docs/core_catalog/bindings/io.lm2#L4393):**
+  **Форма вызова [`SDL_TellIO`](../../docs/core_catalog/bindings/io.lm2#L5103):**
 
   ```lm2
   io\sdl\TellIO(input_context)
@@ -800,13 +800,13 @@
 | `datasize`, `data` | В SaveFile data и datasize задают входные байты и их число. В LoadFile datasize — выходной указатель, получающий длину нового буфера. |
 | `queue`, `userdata`, `outcome`, `timeoutMS` | Очередь получает асинхронные операции; outcome принимает результат ожидания, включая userdata. TimeoutMS задаёт миллисекунды; -1 — ожидание без предела. SignalAsyncIOQueue прерывает ожидание. |
 
-- [`io\AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L3694)
+- [`io\AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4404)
 
   Используйте эту function для создания нового object SDL_AsyncIO для чтения и/или записи в указанный файл.
 
   **Результат:** pointer на созданную structure SDL_AsyncIO или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L3694):**
+  **Форма вызова [`SDL_AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4404):**
 
   ```lm2
   io\sdl\AsyncIOFromFile(input_file input_mode)
@@ -818,13 +818,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_57c4c4a7748c39e1).
 
-- [`io\IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L3784)
+- [`io\IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4478)
 
   Используйте эту function, чтобы подготовить buffer постоянной memory для использования с SDL_IOStream.
 
   **Результат:** pointer на новую structure SDL_IOStream или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L3784):**
+  **Форма вызова [`SDL_IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4478):**
 
   ```lm2
   io\sdl\IOFromConstMem(input_mem input_size)
@@ -836,13 +836,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_17c9c5cb28f93785).
 
-- [`io\IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4322)
+- [`io\IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L5032)
 
   Используйте эту function для создания SDL_IOStream, поддерживаемого динамически выделяемой memory.
 
   **Результат:** pointer на новую structure SDL_IOStream или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4322):**
+  **Форма вызова [`SDL_IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L5032):**
 
   ```lm2
   io\sdl\IOFromDynamicMem()
@@ -854,13 +854,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9318dfcf68c9ca56).
 
-- [`io\IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L3708)
+- [`io\IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4418)
 
   Используйте эту function для создания новой structure SDL_IOStream для чтения и/или записи в указанный файл.
 
   **Результат:** pointer на созданную structure SDL_IOStream или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L3708):**
+  **Форма вызова [`SDL_IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4418):**
 
   ```lm2
   io\sdl\IOFromFile(input_file input_mode)
@@ -872,13 +872,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_32e1add7349b3f3d).
 
-- [`io\IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L3798)
+- [`io\IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4995)
 
   Используйте эту function, чтобы подготовить buffer memory read-write для использования с SDL_IOStream.
 
   **Результат:** pointer на новую structure SDL_IOStream или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L3798):**
+  **Форма вызова [`SDL_IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4995):**
 
   ```lm2
   io\sdl\IOFromMem(input_mem input_size)
@@ -902,13 +902,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5abb5d2c85545e9f).
 
-- [`io\IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4073)
+- [`io\IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4788)
 
   Печать в stream данных SDL_IOStream.
 
   **Результат:** количество записанных byte или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4073):**
+  **Форма вызова [`SDL_IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4788):**
 
   ```lm2
   io\sdl\IOvprintf(input_context input_fmt input_ap)
@@ -920,13 +920,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4e52326aac0c4136).
 
-- [`io\LoadFile`](../../docs/core_catalog/bindings/io.lm2#L3770)
+- [`io\LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4464)
 
   Загрузите все данные из пути к файлу.
 
   **Результат:** данные или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_LoadFile`](../../docs/core_catalog/bindings/io.lm2#L3770):**
+  **Форма вызова [`SDL_LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4464):**
 
   ```lm2
   io\sdl\LoadFile(input_file input_datasize)
@@ -938,13 +938,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d06c86e278006736).
 
-- [`io\LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L3756)
+- [`io\LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4450)
 
   Загрузите все данные из пути к файлу асинхронно.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L3756):**
+  **Форма вызова [`SDL_LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4450):**
 
   ```lm2
   io\sdl\LoadFileAsync(input_file input_queue input_userdata)
@@ -956,13 +956,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_427e13d6d7ec9b70).
 
-- [`io\LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4301)
+- [`io\LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4981)
 
   Загрузите все данные из stream данных SDL.
 
   **Результат:** данные или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4301):**
+  **Форма вызова [`SDL_LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4981):**
 
   ```lm2
   io\sdl\LoadFile_IO(input_src input_datasize input_closeio)
@@ -974,13 +974,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9f5f4773057cae72).
 
-- [`io\SaveFile`](../../docs/core_catalog/bindings/io.lm2#L3740)
+- [`io\SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4434)
 
   Сохраните все данные в путь к файлу.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SaveFile`](../../docs/core_catalog/bindings/io.lm2#L3740):**
+  **Форма вызова [`SDL_SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4434):**
 
   ```lm2
   io\sdl\SaveFile(input_file input_data input_datasize)
@@ -992,13 +992,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e68a64e18b96cb39).
 
-- [`io\SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4108)
+- [`io\SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4772)
 
   Сохраните все данные в stream данных SDL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4108):**
+  **Форма вызова [`SDL_SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4772):**
 
   ```lm2
   io\sdl\SaveFile_IO(input_src input_data input_datasize input_closeio)
@@ -1010,11 +1010,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f3bde34c37628f5b).
 
-- [`io\SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4351)
+- [`io\SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5061)
 
   Разбудите все thread, которые блокируются в SDL_WaitAsyncIOResult().
 
-  **Форма вызова [`SDL_SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4351):**
+  **Форма вызова [`SDL_SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5061):**
 
   ```lm2
   io\sdl\SignalAsyncIOQueue(input_queue)
@@ -1026,13 +1026,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_340ba8b975637818).
 
-- [`io\WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L3828)
+- [`io\WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4508)
 
   Блокировать до тех пор, пока в queue задач асинхронного ввода-вывода не появится завершенная задача.
 
   **Результат:** true, если задача завершена, в противном случае — false.
 
-  **Форма вызова [`SDL_WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L3828):**
+  **Форма вызова [`SDL_WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4508):**
 
   ```lm2
   io\sdl\WaitAsyncIOResult(input_queue input_outcome input_timeoutMS)
@@ -1050,13 +1050,13 @@
 
 Без аргументов. Создаёт очередь AsyncIO для отправки операций и получения их результатов.
 
-- [`io\CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4312)
+- [`io\CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5022)
 
   Создайте queue задач для отслеживания нескольких операций ввода-вывода.
 
   **Результат:** новый object queue задач или NULL, если произошла ошибка; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4312):**
+  **Форма вызова [`SDL_CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5022):**
 
   ```lm2
   io\sdl\CreateAsyncIOQueue()
@@ -1074,11 +1074,11 @@
 
 Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyncIOQueue освобождает её.
 
-- [`io\DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4345)
+- [`io\DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5055)
 
   Уничтожьте ранее созданную queue задач асинхронного ввода-вывода.
 
-  **Форма вызова [`SDL_DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4345):**
+  **Форма вызова [`SDL_DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5055):**
 
   ```lm2
   io\sdl\DestroyAsyncIOQueue(input_queue)
@@ -1099,13 +1099,13 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 | `context` | IOStream, у которого запрашиваются свойства или состояние последней операции. |
 | `queue`, `outcome` | GetAsyncIOResult без ожидания извлекает готовый результат из queue и записывает его в outcome; результат bool сообщает, получен ли он. |
 
-- [`io\GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L3812)
+- [`io\GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4492)
 
   Запросите queue задач асинхронного ввода-вывода на наличие завершенных задач.
 
   **Результат:** true, если задача завершена, в противном случае — false.
 
-  **Форма вызова [`SDL_GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L3812):**
+  **Форма вызова [`SDL_GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4492):**
 
   ```lm2
   io\sdl\GetAsyncIOResult(input_queue input_outcome)
@@ -1117,13 +1117,13 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_518a57dd33e01ea1).
 
-- [`io\GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L4374)
+- [`io\GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5084)
 
   Получите свойства, связанные с SDL_IOStream.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L4374):**
+  **Форма вызова [`SDL_GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5084):**
 
   ```lm2
   io\sdl\GetIOProperties(input_context)
@@ -1135,13 +1135,13 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1bc748c494dd7282).
 
-- [`io\GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L4363)
+- [`io\GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5073)
 
   Запросите статус stream SDL_IOStream.
 
   **Результат:** перечисление SDL_IOStatus с текущим состоянием.
 
-  **Форма вызова [`SDL_GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L4363):**
+  **Форма вызова [`SDL_GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5073):**
 
   ```lm2
   io\sdl\GetIOStatus(input_context)

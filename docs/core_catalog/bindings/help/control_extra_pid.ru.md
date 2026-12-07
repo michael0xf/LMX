@@ -13,15 +13,15 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pid` | `@c.PIDController` | — |
+| `pid` | `@PIDController` | — |
 
 ```c
 void PIDController_Init ( PIDController * pid )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PIDController_Init`](../control.lm2#L25):**
+**Форма вызова [`PIDController_Init`](../control.lm2#L35):**
 
 ```lm2
 control\pid\PIDController_Init(input_pid)
@@ -41,17 +41,19 @@ control\pid\PIDController_Init(input_pid)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pid` | `@c.PIDController` | — |
+| `pid` | `@PIDController` | — |
 | `setpoint` | `float` | — |
 | `measurement` | `float` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float PIDController_Update ( PIDController * pid , float setpoint , float measurement )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`PIDController_Update`](../control.lm2#L16):**
+**Форма вызова [`PIDController_Update`](../control.lm2#L26):**
 
 ```lm2
 control\pid\PIDController_Update(input_pid input_setpoint input_measurement)

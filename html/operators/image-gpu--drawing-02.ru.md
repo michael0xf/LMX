@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L50695) | Окно приложения, ввод, графика и загрузка ресурсов. |
+| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L56595) | Окно приложения, ввод, графика и загрузка ресурсов. |
 
 <a id="purpose-drawing"></a>
 ## Рисование и dispatch
@@ -28,9 +28,9 @@
 | `desc` | Описание создаваемого pipeline и его состояние. |
 | `ctx` | Контекст/командный буфер либо проход, в котором pipeline станет текущим. |
 
-- [`image\gpu\sg_alloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54307)
+- [`image\gpu\sg_alloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59265)
 
-  **Форма вызова [`sg_alloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54307):**
+  **Форма вызова [`sg_alloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59265):**
 
   ```lm2
   image\gpu\sokol\sg_alloc_pipeline()
@@ -42,9 +42,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_1f290f1c1e6f4239).
 
-- [`image\gpu\sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51807)
+- [`image\gpu\sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61076)
 
-  **Форма вызова [`sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51807):**
+  **Форма вызова [`sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61076):**
 
   ```lm2
   image\gpu\sokol\sg_apply_pipeline(input_pip)
@@ -56,9 +56,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_087c95bdd70e1fc1).
 
-- [`image\gpu\sg_dealloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51812)
+- [`image\gpu\sg_dealloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61081)
 
-  **Форма вызова [`sg_dealloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51812):**
+  **Форма вызова [`sg_dealloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61081):**
 
   ```lm2
   image\gpu\sokol\sg_dealloc_pipeline(input_pip)
@@ -70,9 +70,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_a1a2599832a1157c).
 
-- [`image\gpu\sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51817)
+- [`image\gpu\sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61086)
 
-  **Форма вызова [`sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51817):**
+  **Форма вызова [`sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61086):**
 
   ```lm2
   image\gpu\sokol\sg_destroy_pipeline(input_pip)
@@ -84,9 +84,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_626ef9fba6e99613).
 
-- [`image\gpu\sg_fail_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51822)
+- [`image\gpu\sg_fail_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61091)
 
-  **Форма вызова [`sg_fail_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51822):**
+  **Форма вызова [`sg_fail_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61091):**
 
   ```lm2
   image\gpu\sokol\sg_fail_pipeline(input_pip)
@@ -98,9 +98,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_2d100f4f909997ac).
 
-- [`image\gpu\sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53313)
+- [`image\gpu\sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L58553)
 
-  **Форма вызова [`sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53313):**
+  **Форма вызова [`sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L58553):**
 
   ```lm2
   image\gpu\sokol\sg_init_pipeline(input_pip input_desc)
@@ -112,9 +112,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_c0710656402da259).
 
-- [`image\gpu\sg_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51085)
+- [`image\gpu\sg_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59824)
 
-  **Форма вызова [`sg_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51085):**
+  **Форма вызова [`sg_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59824):**
 
   ```lm2
   image\gpu\sokol\sg_make_pipeline(input_desc)
@@ -126,9 +126,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_b63352b3c89bbde6).
 
-- [`image\gpu\sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51827)
+- [`image\gpu\sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61096)
 
-  **Форма вызова [`sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51827):**
+  **Форма вызова [`sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61096):**
 
   ```lm2
   image\gpu\sokol\sg_uninit_pipeline(input_pip)
@@ -140,9 +140,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_9dec7817e6c0bcc3).
 
-- [`image\gpu\sgl_context_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53399)
+- [`image\gpu\sgl_context_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L58650)
 
-  **Форма вызова [`sgl_context_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53399):**
+  **Форма вызова [`sgl_context_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L58650):**
 
   ```lm2
   image\gpu\sokol\sgl_context_make_pipeline(input_ctx input_desc)
@@ -154,9 +154,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_25fb5c8f94cf28c3).
 
-- [`image\gpu\sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L52164)
+- [`image\gpu\sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61723)
 
-  **Форма вызова [`sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L52164):**
+  **Форма вызова [`sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61723):**
 
   ```lm2
   image\gpu\sokol\sgl_destroy_pipeline(input_pip)
@@ -168,11 +168,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_38ca8a850fa82d96).
 
-- [`image\gpu\sgl_load_default_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54687)
+- [`image\gpu\sgl_load_default_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59532)
 
   function stack конвейера
 
-  **Форма вызова [`sgl_load_default_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54687):**
+  **Форма вызова [`sgl_load_default_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59532):**
 
   ```lm2
   image\gpu\sokol\sgl_load_default_pipeline()
@@ -184,9 +184,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_42c7fa91916ee927).
 
-- [`image\gpu\sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L52169)
+- [`image\gpu\sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61728)
 
-  **Форма вызова [`sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L52169):**
+  **Форма вызова [`sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61728):**
 
   ```lm2
   image\gpu\sokol\sgl_load_pipeline(input_pip)
@@ -198,11 +198,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_bfa25dc48b097ed2).
 
-- [`image\gpu\sgl_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51104)
+- [`image\gpu\sgl_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59843)
 
   создавать и уничтожать object конвейера
 
-  **Форма вызова [`sgl_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51104):**
+  **Форма вызова [`sgl_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59843):**
 
   ```lm2
   image\gpu\sokol\sgl_make_pipeline(input_desc)
@@ -214,9 +214,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_4e0c25d81ab4eef2).
 
-- [`image\gpu\sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54718)
+- [`image\gpu\sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59563)
 
-  **Форма вызова [`sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54718):**
+  **Форма вызова [`sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59563):**
 
   ```lm2
   image\gpu\sokol\sgl_pop_pipeline()
@@ -228,9 +228,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_8529810bf5c52993).
 
-- [`image\gpu\sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54728)
+- [`image\gpu\sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59573)
 
-  **Форма вызова [`sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54728):**
+  **Форма вызова [`sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59573):**
 
   ```lm2
   image\gpu\sokol\sgl_push_pipeline()
@@ -252,9 +252,9 @@
 | `num_groups_x`, `num_groups_y`, `num_groups_z` | Количество рабочих групп по каждой оси. |
 | `buf`, `offset` | Буфер indirect-команды и её байтовое смещение. При indirect размеры запуска читаются из этого буфера. |
 
-- [`image\gpu\sg_dispatch`](../../docs/core_catalog/bindings/image.lm2#L52937)
+- [`image\gpu\sg_dispatch`](../../docs/core_catalog/bindings/image.lm2#L57748)
 
-  **Форма вызова [`sg_dispatch`](../../docs/core_catalog/bindings/image.lm2#L52937):**
+  **Форма вызова [`sg_dispatch`](../../docs/core_catalog/bindings/image.lm2#L57748):**
 
   ```lm2
   image\gpu\sokol\sg_dispatch(input_num_groups_x input_num_groups_y input_num_groups_z)
@@ -266,9 +266,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_56f13cf1957ec1e6).
 
-- [`image\gpu\sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L53285)
+- [`image\gpu\sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L58514)
 
-  **Форма вызова [`sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L53285):**
+  **Форма вызова [`sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L58514):**
 
   ```lm2
   image\gpu\sokol\sg_dispatch_indirect(input_buf input_offset)
@@ -289,9 +289,9 @@
 | --- | --- |
 | `buf`, `offset` | Командный буфер и адрес/смещение массива indirect-команд в байтах. |
 
-- [`image\gpu\sg_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L53291)
+- [`image\gpu\sg_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L58520)
 
-  **Форма вызова [`sg_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L53291):**
+  **Форма вызова [`sg_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L58520):**
 
   ```lm2
   image\gpu\sokol\sg_draw_indirect(input_buf input_offset)
@@ -315,9 +315,9 @@
 | `base_vertex`, `base_instance`, `num_instances` | Смещение индексов вершин, первый экземпляр и число экземпляров. |
 | `s` | Источник/назначение пикселей, формат, выбранное состояние и маски очистки/сохранения; s задаёт общее масштабирование в Sokol. |
 
-- [`image\gpu\sg_draw`](../../docs/core_catalog/bindings/image.lm2#L52860)
+- [`image\gpu\sg_draw`](../../docs/core_catalog/bindings/image.lm2#L57671)
 
-  **Форма вызова [`sg_draw`](../../docs/core_catalog/bindings/image.lm2#L52860):**
+  **Форма вызова [`sg_draw`](../../docs/core_catalog/bindings/image.lm2#L57671):**
 
   ```lm2
   image\gpu\sokol\sg_draw(input_base_element input_num_elements input_num_instances)
@@ -329,9 +329,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_04b22cb3e6c17b60).
 
-- [`image\gpu\sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L52848)
+- [`image\gpu\sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L57659)
 
-  **Форма вызова [`sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L52848):**
+  **Форма вызова [`sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L57659):**
 
   ```lm2
   image\gpu\sokol\sg_draw_ex(input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
@@ -343,11 +343,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_51f83e33ee2361ae).
 
-- [`image\gpu\sg_mtl_render_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L54080)
+- [`image\gpu\sg_mtl_render_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L58858)
 
   Metal: возвращает преобразованный __bridge MTLRenderCommandEncoder при внутреннем проходе рендеринга (в противном случае — ноль)
 
-  **Форма вызова [`sg_mtl_render_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L54080):**
+  **Форма вызова [`sg_mtl_render_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L58858):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_render_command_encoder()
@@ -359,9 +359,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_25f96e04dc0d3def).
 
-- [`image\gpu\sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L54628)
+- [`image\gpu\sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L59473)
 
-  **Форма вызова [`sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L54628):**
+  **Форма вызова [`sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L59473):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_line_strip()
@@ -373,9 +373,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_fb695e57fb81b6d4).
 
-- [`image\gpu\sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L54633)
+- [`image\gpu\sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L59478)
 
-  **Форма вызова [`sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L54633):**
+  **Форма вызова [`sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L59478):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_lines()
@@ -387,11 +387,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_98db00389677cf27).
 
-- [`image\gpu\sgl_begin_points`](../../docs/core_catalog/bindings/image.lm2#L54639)
+- [`image\gpu\sgl_begin_points`](../../docs/core_catalog/bindings/image.lm2#L59484)
 
   определить примитивы, каждое начало/конец — это одна команда рисования
 
-  **Форма вызова [`sgl_begin_points`](../../docs/core_catalog/bindings/image.lm2#L54639):**
+  **Форма вызова [`sgl_begin_points`](../../docs/core_catalog/bindings/image.lm2#L59484):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_points()
@@ -403,9 +403,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_204c33df1aeea532).
 
-- [`image\gpu\sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L54644)
+- [`image\gpu\sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L59489)
 
-  **Форма вызова [`sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L54644):**
+  **Форма вызова [`sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L59489):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_quads()
@@ -417,9 +417,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_14de6b79ade390bd).
 
-- [`image\gpu\sgl_begin_triangle_strip`](../../docs/core_catalog/bindings/image.lm2#L54649)
+- [`image\gpu\sgl_begin_triangle_strip`](../../docs/core_catalog/bindings/image.lm2#L59494)
 
-  **Форма вызова [`sgl_begin_triangle_strip`](../../docs/core_catalog/bindings/image.lm2#L54649):**
+  **Форма вызова [`sgl_begin_triangle_strip`](../../docs/core_catalog/bindings/image.lm2#L59494):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_triangle_strip()
@@ -431,9 +431,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_6a7e834834804c21).
 
-- [`image\gpu\sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L54654)
+- [`image\gpu\sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L59499)
 
-  **Форма вызова [`sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L54654):**
+  **Форма вызова [`sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L59499):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_triangles()
@@ -445,9 +445,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_4677b5059928f731).
 
-- [`image\gpu\sgl_context_draw`](../../docs/core_catalog/bindings/image.lm2#L52145)
+- [`image\gpu\sgl_context_draw`](../../docs/core_catalog/bindings/image.lm2#L61684)
 
-  **Форма вызова [`sgl_context_draw`](../../docs/core_catalog/bindings/image.lm2#L52145):**
+  **Форма вызова [`sgl_context_draw`](../../docs/core_catalog/bindings/image.lm2#L61684):**
 
   ```lm2
   image\gpu\sokol\sgl_context_draw(input_ctx)
@@ -459,9 +459,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_049504034cdcbdf7).
 
-- [`image\gpu\sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L53410)
+- [`image\gpu\sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L58638)
 
-  **Форма вызова [`sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L53410):**
+  **Форма вызова [`sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L58638):**
 
   ```lm2
   image\gpu\sokol\sgl_context_draw_layer(input_ctx input_layer_id)
@@ -473,11 +473,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_6c02092d90a094f4).
 
-- [`image\gpu\sgl_draw`](../../docs/core_catalog/bindings/image.lm2#L54671)
+- [`image\gpu\sgl_draw`](../../docs/core_catalog/bindings/image.lm2#L59516)
 
   рисовать записанные команды (вызов внутри прохода рендеринга sokol-gfx)
 
-  **Форма вызова [`sgl_draw`](../../docs/core_catalog/bindings/image.lm2#L54671):**
+  **Форма вызова [`sgl_draw`](../../docs/core_catalog/bindings/image.lm2#L59516):**
 
   ```lm2
   image\gpu\sokol\sgl_draw()
@@ -489,9 +489,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_5048fe8a00160d67).
 
-- [`image\gpu\sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L52920)
+- [`image\gpu\sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L57731)
 
-  **Форма вызова [`sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L52920):**
+  **Форма вызова [`sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L57731):**
 
   ```lm2
   image\gpu\sokol\sgl_draw_layer(input_layer_id)
@@ -503,9 +503,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_1a739532b9e0943e).
 
-- [`image\gpu\sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L52553)
+- [`image\gpu\sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L57364)
 
-  **Форма вызова [`sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L52553):**
+  **Форма вызова [`sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L57364):**
 
   ```lm2
   image\gpu\sokol\sgl_point_size(input_s)
@@ -527,9 +527,9 @@
 | `listener` | Командный буфер и обработчик уведомления о завершении commit. |
 | `x`, `y`, `w`, `h`, `width`, `height`, `origin_top_left` | Координаты/размеры прямоугольника и положение начала координат. |
 
-- [`image\gpu\sg_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53827)
+- [`image\gpu\sg_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L58132)
 
-  **Форма вызова [`sg_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53827):**
+  **Форма вызова [`sg_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L58132):**
 
   ```lm2
   image\gpu\sokol\sg_apply_scissor_rect(input_x input_y input_width input_height input_origin_top_left)
@@ -541,9 +541,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_86db32f9d39f32da).
 
-- [`image\gpu\sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53609)
+- [`image\gpu\sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L57903)
 
-  **Форма вызова [`sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53609):**
+  **Форма вызова [`sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L57903):**
 
   ```lm2
   image\gpu\sokol\sg_apply_scissor_rectf(input_x input_y input_width input_height input_origin_top_left)
@@ -555,9 +555,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_a2b04e4f0e06e0de).
 
-- [`image\gpu\sg_remove_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L51589)
+- [`image\gpu\sg_remove_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L60588)
 
-  **Форма вызова [`sg_remove_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L51589):**
+  **Форма вызова [`sg_remove_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L60588):**
 
   ```lm2
   image\gpu\sokol\sg_remove_commit_listener(input_listener)
@@ -569,9 +569,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_31aaf36b0a60203d).
 
-- [`image\gpu\sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53802)
+- [`image\gpu\sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L58107)
 
-  **Форма вызова [`sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53802):**
+  **Форма вызова [`sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L58107):**
 
   ```lm2
   image\gpu\sokol\sgl_scissor_rect(input_x input_y input_w input_h input_origin_top_left)
@@ -583,9 +583,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_b35f951c7a46b327).
 
-- [`image\gpu\sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53584)
+- [`image\gpu\sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L57878)
 
-  **Форма вызова [`sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53584):**
+  **Форма вызова [`sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L57878):**
 
   ```lm2
   image\gpu\sokol\sgl_scissor_rectf(input_x input_y input_w input_h input_origin_top_left)

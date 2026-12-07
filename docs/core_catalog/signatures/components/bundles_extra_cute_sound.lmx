@@ -152,68 +152,68 @@ C99SignatureData_bundles_extra_cute_sound:
 
 C99Signatures_bundles_extra_cute_sound:
     Facades:
-        cs_error_as_string :: audio\cute_sound\c_cs_error_t\error_to_c_lmx_bundles_extra_cute_sound_readonly_char_a18d2df7aa
-        cs_free_audio_source :: audio\cute_sound\ref_c_cs_audio_source_t\audio_to_void
-        cs_get_channel_count :: audio\cute_sound\c_lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11\audio_to_int
-        cs_get_sample_count :: audio\cute_sound\c_lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11\audio_to_int
-        cs_get_sample_rate :: audio\cute_sound\c_lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11\audio_to_int
-        cs_init :: audio\cute_sound\mixed_unsigned_ref_\play_frequency_in_Hz_user_allocator_context_to_c_cs_error_t
-        cs_load_ogg :: audio\cute_sound\mixed_c_lmx_bundles_extra_cute_sound_readonly_char_c49aef2e7b_ref_c_cs_error_t\path_err_to_ref_c_cs_audio_source_t
-        cs_load_ogg_rw :: audio\cute_sound\mixed_ref_c_SDL_RWops_ref_c_cs_error_t\rw_err_to_ref_c_cs_audio_source_t
-        cs_load_wav :: audio\cute_sound\mixed_c_lmx_bundles_extra_cute_sound_readonly_char_c49aef2e7b_ref_c_cs_error_t\path_err_to_ref_c_cs_audio_source_t
-        cs_load_wav_rw :: audio\cute_sound\mixed_ref_c_SDL_RWops_ref_c_cs_error_t\context_err_to_ref_c_cs_audio_source_t
-        cs_music_crossfade :: audio\cute_sound\mixed_ref_c_cs_audio_source_t_float\audio_cross_fade_time_to_void
-        cs_music_play :: audio\cute_sound\mixed_ref_c_cs_audio_source_t_float\audio_fade_in_time_to_void
-        cs_music_set_loop :: audio\cute_sound\c_bool\true_to_loop_to_void
+        cs_error_as_string :: audio\cute_sound\cs_error_t_arguments\error_to_const_char_ptr
+        cs_free_audio_source :: audio\cute_sound\ref_cs_audio_source_t\audio_to_void
+        cs_get_channel_count :: audio\cute_sound\ref_const_cs_audio_source_t\audio_to_int
+        cs_get_sample_count :: audio\cute_sound\ref_const_cs_audio_source_t\audio_to_int
+        cs_get_sample_rate :: audio\cute_sound\ref_const_cs_audio_source_t\audio_to_int
+        cs_init :: audio\cute_sound\mixed_uint_ref_\play_frequency_in_Hz_user_allocator_context_to_cs_error_t
+        cs_load_ogg :: audio\cute_sound\mixed_const_char_ptr_ref_cs_error_t\path_err_to_ref_cs_audio_source_t
+        cs_load_ogg_rw :: audio\cute_sound\mixed_ref_SDL_RWops_ref_cs_error_t\rw_err_to_ref_cs_audio_source_t
+        cs_load_wav :: audio\cute_sound\mixed_const_char_ptr_ref_cs_error_t\path_err_to_ref_cs_audio_source_t
+        cs_load_wav_rw :: audio\cute_sound\mixed_ref_SDL_RWops_ref_cs_error_t\context_err_to_ref_cs_audio_source_t
+        cs_music_crossfade :: audio\cute_sound\mixed_ref_cs_audio_source_t_float\audio_cross_fade_time_to_void
+        cs_music_play :: audio\cute_sound\mixed_ref_cs_audio_source_t_float\audio_fade_in_time_to_void
+        cs_music_set_loop :: audio\cute_sound\native_bool\true_to_loop_to_void
         cs_music_set_pitch :: audio\cute_sound\float\pitch_to_void
-        cs_music_set_time :: audio\cute_sound\double\time_in_seconds_to_c_cs_error_t
+        cs_music_set_time :: audio\cute_sound\double\time_in_seconds_to_cs_error_t
         cs_music_set_volume :: audio\cute_sound\float\volume_0_to_1_to_void
         cs_music_stop :: audio\cute_sound\float\fade_out_time_to_void
-        cs_music_switch_to :: audio\cute_sound\mixed_ref_c_cs_audio_source_t_float_float\audio_fade_out_time_fade_in_time_to_void
-        cs_on_music_finished_callback :: audio\cute_sound\mixed_c_lmx_bundles_extra_cute_sound_void_void_d90dfaf04b_ref_\on_finish_udata_to_void
-        cs_on_sound_finished_callback :: audio\cute_sound\mixed_c_lmx_bundles_extra_cute_sound_void_cs_playing_sound_t_void_acdde46711_ref_\on_finish_udata_to_void
-        cs_play_sound :: audio\cute_sound\mixed_ref_c_cs_audio_source_t_c_cs_sound_params_t\audio_params_to_c_cs_playing_sound_t
-        cs_read_mem_ogg :: audio\cute_sound\mixed_c_lmx_bundles_extra_cute_sound_readonly_void_b65f214c75_size_t_ref_c_cs_error_t\memory_size_err_to_ref_c_cs_audio_source_t
-        cs_read_mem_wav :: audio\cute_sound\mixed_c_lmx_bundles_extra_cute_sound_readonly_void_b65f214c75_size_t_ref_c_cs_error_t\memory_size_err_to_ref_c_cs_audio_source_t
+        cs_music_switch_to :: audio\cute_sound\mixed_ref_cs_audio_source_t_float_float\audio_fade_out_time_fade_in_time_to_void
+        cs_on_music_finished_callback :: audio\cute_sound\mixed_cs_on_music_finished_callback_on_finish_callback_ref_\on_finish_udata_to_void
+        cs_on_sound_finished_callback :: audio\cute_sound\mixed_cs_on_sound_finished_callback_on_finish_callback_ref_\on_finish_udata_to_void
+        cs_play_sound :: audio\cute_sound\mixed_ref_cs_audio_source_t_cs_sound_params_t\audio_params_to_cs_playing_sound_t
+        cs_read_mem_ogg :: audio\cute_sound\mixed_const_void_ptr_size_t_ref_cs_error_t\memory_size_err_to_ref_cs_audio_source_t
+        cs_read_mem_wav :: audio\cute_sound\mixed_const_void_ptr_size_t_ref_cs_error_t\memory_size_err_to_ref_cs_audio_source_t
         cs_set_context_ptr :: audio\cute_sound\ref_\ctx_to_void
         cs_set_global_context :: audio\cute_sound\ref_\context_to_void
         cs_set_global_pan :: audio\cute_sound\float\pan_0_to_1_to_void
-        cs_set_global_pause :: audio\cute_sound\c_bool\true_for_paused_to_void
+        cs_set_global_pause :: audio\cute_sound\native_bool\true_for_paused_to_void
         cs_set_global_user_allocator_context :: audio\cute_sound\ref_\user_allocator_context_to_void
         cs_set_global_volume :: audio\cute_sound\float\volume_0_to_1_to_void
         cs_set_playing_sounds_volume :: audio\cute_sound\float\volume_0_to_1_to_void
-        cs_sound_get_is_looped :: audio\cute_sound\c_cs_playing_sound_t\sound_to_c_bool
-        cs_sound_get_is_paused :: audio\cute_sound\c_cs_playing_sound_t\sound_to_c_bool
-        cs_sound_get_pan :: audio\cute_sound\c_cs_playing_sound_t\sound_to_float
-        cs_sound_get_pitch :: audio\cute_sound\c_cs_playing_sound_t\sound_to_float
-        cs_sound_get_time :: audio\cute_sound\c_cs_playing_sound_t\sound_to_double
-        cs_sound_get_volume :: audio\cute_sound\c_cs_playing_sound_t\sound_to_float
-        cs_sound_is_active :: audio\cute_sound\c_cs_playing_sound_t\sound_to_c_bool
-        cs_sound_set_is_looped :: audio\cute_sound\mixed_c_cs_playing_sound_t_c_bool\sound_true_for_looped_to_void
-        cs_sound_set_is_paused :: audio\cute_sound\mixed_c_cs_playing_sound_t_c_bool\sound_true_for_paused_to_void
-        cs_sound_set_pan :: audio\cute_sound\mixed_c_cs_playing_sound_t_float\sound_pan_0_to_1_to_void
-        cs_sound_set_pitch :: audio\cute_sound\mixed_c_cs_playing_sound_t_float\sound_pitch_to_void
-        cs_sound_set_time :: audio\cute_sound\mixed_c_cs_playing_sound_t_double\sound_time_in_seconds_to_c_cs_error_t
-        cs_sound_set_volume :: audio\cute_sound\mixed_c_cs_playing_sound_t_float\sound_volume_0_to_1_to_void
-        cs_sound_stop :: audio\cute_sound\c_cs_playing_sound_t\sound_to_void
+        cs_sound_get_is_looped :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_native_bool
+        cs_sound_get_is_paused :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_native_bool
+        cs_sound_get_pan :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_float
+        cs_sound_get_pitch :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_float
+        cs_sound_get_time :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_double
+        cs_sound_get_volume :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_float
+        cs_sound_is_active :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_native_bool
+        cs_sound_set_is_looped :: audio\cute_sound\mixed_cs_playing_sound_t_native_bool\sound_true_for_looped_to_void
+        cs_sound_set_is_paused :: audio\cute_sound\mixed_cs_playing_sound_t_native_bool\sound_true_for_paused_to_void
+        cs_sound_set_pan :: audio\cute_sound\mixed_cs_playing_sound_t_float\sound_pan_0_to_1_to_void
+        cs_sound_set_pitch :: audio\cute_sound\mixed_cs_playing_sound_t_float\sound_pitch_to_void
+        cs_sound_set_time :: audio\cute_sound\mixed_cs_playing_sound_t_double\sound_time_in_seconds_to_cs_error_t
+        cs_sound_set_volume :: audio\cute_sound\mixed_cs_playing_sound_t_float\sound_volume_0_to_1_to_void
+        cs_sound_stop :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_void
         cs_update :: audio\cute_sound\float\dt_to_void
     Native:
         cs_calc_volume :: C99SignatureData_bundles_extra_cute_sound\d_4f96f9f8a7c401d02671
-        cs_error_as_string :: audio\cute_sound\c_cs_error_t\error_to_c_lmx_bundles_extra_cute_sound_readonly_char_a18d2df7aa
+        cs_error_as_string :: audio\cute_sound\cs_error_t_arguments\error_to_const_char_ptr
         cs_float32_to_float :: C99SignatureData_bundles_extra_cute_sound\d_6899a554504f38493284
         cs_float64_to_float :: C99SignatureData_bundles_extra_cute_sound\d_1ea3f9b76306c8fdf5db
         cs_four_cc :: C99SignatureData_bundles_extra_cute_sound\d_6a91354778245414ca72
         cs_free16 :: C99SignatureData_bundles_extra_cute_sound\d_8a58e86b3523fc2561cb
-        cs_free_audio_source :: audio\cute_sound\ref_c_cs_audio_source_t\audio_to_void
-        cs_get_channel_count :: audio\cute_sound\c_lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11\audio_to_int
-        cs_get_sample_count :: audio\cute_sound\c_lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11\audio_to_int
-        cs_get_sample_rate :: audio\cute_sound\c_lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11\audio_to_int
-        cs_init :: audio\cute_sound\mixed_unsigned_ref_\play_frequency_in_Hz_user_allocator_context_to_c_cs_error_t
+        cs_free_audio_source :: audio\cute_sound\ref_cs_audio_source_t\audio_to_void
+        cs_get_channel_count :: audio\cute_sound\ref_const_cs_audio_source_t\audio_to_int
+        cs_get_sample_count :: audio\cute_sound\ref_const_cs_audio_source_t\audio_to_int
+        cs_get_sample_rate :: audio\cute_sound\ref_const_cs_audio_source_t\audio_to_int
+        cs_init :: audio\cute_sound\mixed_uint_ref_\play_frequency_in_Hz_user_allocator_context_to_cs_error_t
         cs_last_element :: C99SignatureData_bundles_extra_cute_sound\d_777e45bd30188a2a9a67
-        cs_load_ogg :: audio\cute_sound\mixed_c_lmx_bundles_extra_cute_sound_readonly_char_c49aef2e7b_ref_c_cs_error_t\path_err_to_ref_c_cs_audio_source_t
-        cs_load_ogg_rw :: audio\cute_sound\mixed_ref_c_SDL_RWops_ref_c_cs_error_t\rw_err_to_ref_c_cs_audio_source_t
-        cs_load_wav :: audio\cute_sound\mixed_c_lmx_bundles_extra_cute_sound_readonly_char_c49aef2e7b_ref_c_cs_error_t\path_err_to_ref_c_cs_audio_source_t
-        cs_load_wav_rw :: audio\cute_sound\mixed_ref_c_SDL_RWops_ref_c_cs_error_t\context_err_to_ref_c_cs_audio_source_t
+        cs_load_ogg :: audio\cute_sound\mixed_const_char_ptr_ref_cs_error_t\path_err_to_ref_cs_audio_source_t
+        cs_load_ogg_rw :: audio\cute_sound\mixed_ref_SDL_RWops_ref_cs_error_t\rw_err_to_ref_cs_audio_source_t
+        cs_load_wav :: audio\cute_sound\mixed_const_char_ptr_ref_cs_error_t\path_err_to_ref_cs_audio_source_t
+        cs_load_wav_rw :: audio\cute_sound\mixed_ref_SDL_RWops_ref_cs_error_t\context_err_to_ref_cs_audio_source_t
         cs_malloc16 :: C99SignatureData_bundles_extra_cute_sound\d_e74799e42d4b63abe491
         cs_map_clear :: C99SignatureData_bundles_extra_cute_sound\d_9e777b2432b1ec33adf5
         cs_map_find :: C99SignatureData_bundles_extra_cute_sound\d_6851c5f07dc0282432a7
@@ -243,25 +243,25 @@ C99Signatures_bundles_extra_cute_sound:
         cs_mm_sub_ps_5e3338ab3312fd19 :: C99SignatureData_bundles_extra_cute_sound\d_9f4498bc2be76c8df98c
         cs_mm_unpackhi_epi32_6e6474e318f6c938 :: C99SignatureData_bundles_extra_cute_sound\d_9f4498bc2be76c8df98c
         cs_mm_unpacklo_epi32_bf73d49dff5d6904 :: C99SignatureData_bundles_extra_cute_sound\d_9f4498bc2be76c8df98c
-        cs_music_crossfade :: audio\cute_sound\mixed_ref_c_cs_audio_source_t_float\audio_cross_fade_time_to_void
-        cs_music_play :: audio\cute_sound\mixed_ref_c_cs_audio_source_t_float\audio_fade_in_time_to_void
-        cs_music_set_loop :: audio\cute_sound\c_bool\true_to_loop_to_void
+        cs_music_crossfade :: audio\cute_sound\mixed_ref_cs_audio_source_t_float\audio_cross_fade_time_to_void
+        cs_music_play :: audio\cute_sound\mixed_ref_cs_audio_source_t_float\audio_fade_in_time_to_void
+        cs_music_set_loop :: audio\cute_sound\native_bool\true_to_loop_to_void
         cs_music_set_pitch :: audio\cute_sound\float\pitch_to_void
-        cs_music_set_time :: audio\cute_sound\double\time_in_seconds_to_c_cs_error_t
+        cs_music_set_time :: audio\cute_sound\double\time_in_seconds_to_cs_error_t
         cs_music_set_volume :: audio\cute_sound\float\volume_0_to_1_to_void
         cs_music_stop :: audio\cute_sound\float\fade_out_time_to_void
-        cs_music_switch_to :: audio\cute_sound\mixed_ref_c_cs_audio_source_t_float_float\audio_fade_out_time_fade_in_time_to_void
+        cs_music_switch_to :: audio\cute_sound\mixed_ref_cs_audio_source_t_float_float\audio_fade_out_time_fade_in_time_to_void
         cs_next :: C99SignatureData_bundles_extra_cute_sound\d_fffd60c0a7670734e79e
-        cs_on_music_finished_callback :: audio\cute_sound\mixed_c_lmx_bundles_extra_cute_sound_void_void_d90dfaf04b_ref_\on_finish_udata_to_void
-        cs_on_sound_finished_callback :: audio\cute_sound\mixed_c_lmx_bundles_extra_cute_sound_void_cs_playing_sound_t_void_acdde46711_ref_\on_finish_udata_to_void
+        cs_on_music_finished_callback :: audio\cute_sound\mixed_cs_on_music_finished_callback_on_finish_callback_ref_\on_finish_udata_to_void
+        cs_on_sound_finished_callback :: audio\cute_sound\mixed_cs_on_sound_finished_callback_on_finish_callback_ref_\on_finish_udata_to_void
         cs_pcm16_to_float :: C99SignatureData_bundles_extra_cute_sound\d_275eda875533e1733976
         cs_pcm24_to_float :: C99SignatureData_bundles_extra_cute_sound\d_383c4422d3c2c55863b0
         cs_pcm32_to_float :: C99SignatureData_bundles_extra_cute_sound\d_ad2b44086606f0493200
         cs_pcm8_to_float :: C99SignatureData_bundles_extra_cute_sound\d_ff5bfe0f4e87a35b0308
-        cs_play_sound :: audio\cute_sound\mixed_ref_c_cs_audio_source_t_c_cs_sound_params_t\audio_params_to_c_cs_playing_sound_t
+        cs_play_sound :: audio\cute_sound\mixed_ref_cs_audio_source_t_cs_sound_params_t\audio_params_to_cs_playing_sound_t
         cs_read_file_to_memory :: C99SignatureData_bundles_extra_cute_sound\d_9c134330efa22cfbe92d
-        cs_read_mem_ogg :: audio\cute_sound\mixed_c_lmx_bundles_extra_cute_sound_readonly_void_b65f214c75_size_t_ref_c_cs_error_t\memory_size_err_to_ref_c_cs_audio_source_t
-        cs_read_mem_wav :: audio\cute_sound\mixed_c_lmx_bundles_extra_cute_sound_readonly_void_b65f214c75_size_t_ref_c_cs_error_t\memory_size_err_to_ref_c_cs_audio_source_t
+        cs_read_mem_ogg :: audio\cute_sound\mixed_const_void_ptr_size_t_ref_cs_error_t\memory_size_err_to_ref_cs_audio_source_t
+        cs_read_mem_wav :: audio\cute_sound\mixed_const_void_ptr_size_t_ref_cs_error_t\memory_size_err_to_ref_cs_audio_source_t
         cs_read_rw_to_memory :: C99SignatureData_bundles_extra_cute_sound\d_3dafb6a408cc63752b60
         cs_sample_float32 :: C99SignatureData_bundles_extra_cute_sound\d_7961d92acbcc31f4c8ce
         cs_sample_float64 :: C99SignatureData_bundles_extra_cute_sound\d_7961d92acbcc31f4c8ce
@@ -273,24 +273,24 @@ C99Signatures_bundles_extra_cute_sound:
         cs_set_context_ptr :: audio\cute_sound\ref_\ctx_to_void
         cs_set_global_context :: audio\cute_sound\ref_\context_to_void
         cs_set_global_pan :: audio\cute_sound\float\pan_0_to_1_to_void
-        cs_set_global_pause :: audio\cute_sound\c_bool\true_for_paused_to_void
+        cs_set_global_pause :: audio\cute_sound\native_bool\true_for_paused_to_void
         cs_set_global_user_allocator_context :: audio\cute_sound\ref_\user_allocator_context_to_void
         cs_set_global_volume :: audio\cute_sound\float\volume_0_to_1_to_void
         cs_set_playing_sounds_volume :: audio\cute_sound\float\volume_0_to_1_to_void
-        cs_sound_get_is_looped :: audio\cute_sound\c_cs_playing_sound_t\sound_to_c_bool
-        cs_sound_get_is_paused :: audio\cute_sound\c_cs_playing_sound_t\sound_to_c_bool
-        cs_sound_get_pan :: audio\cute_sound\c_cs_playing_sound_t\sound_to_float
-        cs_sound_get_pitch :: audio\cute_sound\c_cs_playing_sound_t\sound_to_float
-        cs_sound_get_time :: audio\cute_sound\c_cs_playing_sound_t\sound_to_double
-        cs_sound_get_volume :: audio\cute_sound\c_cs_playing_sound_t\sound_to_float
-        cs_sound_is_active :: audio\cute_sound\c_cs_playing_sound_t\sound_to_c_bool
-        cs_sound_set_is_looped :: audio\cute_sound\mixed_c_cs_playing_sound_t_c_bool\sound_true_for_looped_to_void
-        cs_sound_set_is_paused :: audio\cute_sound\mixed_c_cs_playing_sound_t_c_bool\sound_true_for_paused_to_void
-        cs_sound_set_pan :: audio\cute_sound\mixed_c_cs_playing_sound_t_float\sound_pan_0_to_1_to_void
-        cs_sound_set_pitch :: audio\cute_sound\mixed_c_cs_playing_sound_t_float\sound_pitch_to_void
-        cs_sound_set_time :: audio\cute_sound\mixed_c_cs_playing_sound_t_double\sound_time_in_seconds_to_c_cs_error_t
-        cs_sound_set_volume :: audio\cute_sound\mixed_c_cs_playing_sound_t_float\sound_volume_0_to_1_to_void
-        cs_sound_stop :: audio\cute_sound\c_cs_playing_sound_t\sound_to_void
+        cs_sound_get_is_looped :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_native_bool
+        cs_sound_get_is_paused :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_native_bool
+        cs_sound_get_pan :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_float
+        cs_sound_get_pitch :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_float
+        cs_sound_get_time :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_double
+        cs_sound_get_volume :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_float
+        cs_sound_is_active :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_native_bool
+        cs_sound_set_is_looped :: audio\cute_sound\mixed_cs_playing_sound_t_native_bool\sound_true_for_looped_to_void
+        cs_sound_set_is_paused :: audio\cute_sound\mixed_cs_playing_sound_t_native_bool\sound_true_for_paused_to_void
+        cs_sound_set_pan :: audio\cute_sound\mixed_cs_playing_sound_t_float\sound_pan_0_to_1_to_void
+        cs_sound_set_pitch :: audio\cute_sound\mixed_cs_playing_sound_t_float\sound_pitch_to_void
+        cs_sound_set_time :: audio\cute_sound\mixed_cs_playing_sound_t_double\sound_time_in_seconds_to_cs_error_t
+        cs_sound_set_volume :: audio\cute_sound\mixed_cs_playing_sound_t_float\sound_volume_0_to_1_to_void
+        cs_sound_stop :: audio\cute_sound\cs_playing_sound_t_arguments\sound_to_void
         cs_stop_sound_internal :: C99SignatureData_bundles_extra_cute_sound\d_2fb4111224463c1ce9e4
         cs_update :: audio\cute_sound\float\dt_to_void
         cs_wrap_index :: C99SignatureData_bundles_extra_cute_sound\d_1bf164e92ac041d191cf

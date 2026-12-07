@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.mt_tensor` | — |
+| `x` | `@mt_tensor` | — |
 | `out_h` | `int` | — |
 | `out_w` | `int` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_adaptive_avg_pool_2d ( mt_tensor * x , int out_h , int out_w )
@@ -30,7 +32,7 @@ Adaptive version of average pooling. This typically allows the use of any arbitr
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_adaptive_avg_pool_2d`](../tensor.lm2#L280):**
+**Call shape [`mt_adaptive_avg_pool_2d`](../tensor.lm2#L316):**
 
 ```lm2
 tensor\mint\mt_adaptive_avg_pool_2d(input_x input_out_h input_out_w)
@@ -48,8 +50,10 @@ Source: [mint.h:216](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `a` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_add ( mt_tensor * a , mt_tensor * b )
@@ -64,7 +68,7 @@ Element-wise addition
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_add`](../tensor.lm2#L640):**
+**Call shape [`mt_add`](../tensor.lm2#L727):**
 
 ```lm2
 tensor\mint\mt_add(input_a input_b)
@@ -82,9 +86,11 @@ Source: [mint.h:220](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.mt_tensor` | — |
-| `w` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `x` | `@mt_tensor` | — |
+| `w` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_affine ( mt_tensor * x , mt_tensor * w , mt_tensor * b )
@@ -99,7 +105,7 @@ Affine transformation, i.e., matmul(x, w) + b. Tensor b needs to have one dimens
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_affine`](../tensor.lm2#L822):**
+**Call shape [`mt_affine`](../tensor.lm2#L909):**
 
 ```lm2
 tensor\mint\mt_affine(input_x input_w input_b)
@@ -117,10 +123,12 @@ Source: [mint.h:222](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.mt_tensor` | — |
+| `x` | `@mt_tensor` | — |
 | `kernel_size` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `@int` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_avg_pool_2d ( mt_tensor * x , int kernel_size , int stride , int * pad )
@@ -135,7 +143,7 @@ Average pooling
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_avg_pool_2d`](../tensor.lm2#L302):**
+**Call shape [`mt_avg_pool_2d`](../tensor.lm2#L338):**
 
 ```lm2
 tensor\mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
@@ -153,9 +161,11 @@ Source: [mint.h:226](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `inputs` | `@@c.mt_tensor` | — |
+| `inputs` | `@@mt_tensor` | — |
 | `num_inputs` | `int` | — |
 | `axis` | `int` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_concat ( mt_tensor * * inputs , int num_inputs , int axis )
@@ -170,7 +180,7 @@ Concatenate several tensors at a certain axis
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_concat`](../tensor.lm2#L589):**
+**Call shape [`mt_concat`](../tensor.lm2#L579):**
 
 ```lm2
 tensor\mint\mt_concat(input_inputs input_num_inputs input_axis)
@@ -188,13 +198,15 @@ Source: [mint.h:229](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.mt_tensor` | — |
-| `w` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `x` | `@mt_tensor` | — |
+| `w` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
 | `stride` | `int` | — |
 | `pads` | `@int` | — |
 | `dilations` | `@int` | — |
 | `group` | `int` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_convolve_2d ( mt_tensor * x , mt_tensor * w , mt_tensor * b , int stride , int * pads , int * dilations , int group )
@@ -209,7 +221,7 @@ Convolution 2d
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_convolve_2d`](../tensor.lm2#L397):**
+**Call shape [`mt_convolve_2d`](../tensor.lm2#L559):**
 
 ```lm2
 tensor\mint\mt_convolve_2d(input_x input_w input_b input_stride input_pads input_dilations input_group)
@@ -227,8 +239,10 @@ Source: [mint.h:231](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `a` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_div ( mt_tensor * a , mt_tensor * b )
@@ -243,7 +257,7 @@ Element-wise division
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_div`](../tensor.lm2#L652):**
+**Call shape [`mt_div`](../tensor.lm2#L739):**
 
 ```lm2
 tensor\mint\mt_div(input_a input_b)
@@ -261,7 +275,9 @@ Source: [mint.h:235](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mt_tensor` | — |
+| `a` | `@mt_tensor` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_exp ( mt_tensor * a )
@@ -276,7 +292,7 @@ Element-wise exponentiation
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_exp`](../tensor.lm2#L623):**
+**Call shape [`mt_exp`](../tensor.lm2#L710):**
 
 ```lm2
 tensor\mint\mt_exp(input_a)
@@ -294,7 +310,9 @@ Source: [mint.h:237](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.mt_tensor` | — |
+| `x` | `@mt_tensor` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_global_avg_pool_2d ( mt_tensor * x )
@@ -309,7 +327,7 @@ Pooling by taking average of each channel, reducing each channel's matrix into a
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_global_avg_pool_2d`](../tensor.lm2#L802):**
+**Call shape [`mt_global_avg_pool_2d`](../tensor.lm2#L889):**
 
 ```lm2
 tensor\mint\mt_global_avg_pool_2d(input_x)
@@ -327,9 +345,11 @@ Source: [mint.h:239](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `target_height` | `int` | — |
 | `target_width` | `int` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_image_resize ( mt_tensor * t , int target_height , int target_width )
@@ -344,7 +364,7 @@ Resize image to a certain target using bilinear interpolation
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_image_resize`](../tensor.lm2#L260):**
+**Call shape [`mt_image_resize`](../tensor.lm2#L296):**
 
 ```lm2
 tensor\mint\mt_image_resize(input_t input_target_height input_target_width)
@@ -362,7 +382,7 @@ Source: [mint.h:242](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `mu` | `@float` | — |
 | `std` | `@float` | — |
 
@@ -379,7 +399,7 @@ Standardize tensor RGB image. Both mu and std must have 3 elements.
 
 **Native result:** `void`.
 
-**Call shape [`mt_image_standardize`](../tensor.lm2#L416):**
+**Call shape [`mt_image_standardize`](../tensor.lm2#L426):**
 
 ```lm2
 tensor\mint\mt_image_standardize(input_t input_mu input_std)
@@ -397,10 +417,12 @@ Source: [mint.h:245](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
-| `scale` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
+| `scale` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
 | `epsilon` | `float` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_instance_normalize ( mt_tensor * t , mt_tensor * scale , mt_tensor * b , float epsilon )
@@ -415,7 +437,7 @@ Perform instance normalization
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_instance_normalize`](../tensor.lm2#L369):**
+**Call shape [`mt_instance_normalize`](../tensor.lm2#L531):**
 
 ```lm2
 tensor\mint\mt_instance_normalize(input_t input_scale input_b input_epsilon)
@@ -433,7 +455,7 @@ Source: [mint.h:247](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.mt_layer` | — |
+| `l` | `@mt_layer` | — |
 
 ```c
 static inline void mt_layer_debug_info ( mt_layer * l )
@@ -441,7 +463,7 @@ static inline void mt_layer_debug_info ( mt_layer * l )
 
 **Native result:** `void`.
 
-**Call shape [`mt_layer_debug_info`](../tensor.lm2#L598):**
+**Call shape [`mt_layer_debug_info`](../tensor.lm2#L685):**
 
 ```lm2
 tensor\mint\mt_layer_debug_info(input_l)
@@ -461,7 +483,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kind` | `c.mt_layer_kind` | — |
+| `kind` | `mt_layer_kind` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 static inline const char * mt_layer_kind_to_string ( mt_layer_kind kind )
@@ -469,7 +493,7 @@ static inline const char * mt_layer_kind_to_string ( mt_layer_kind kind )
 
 **Native result:** `const char *`.
 
-**Call shape [`mt_layer_kind_to_string`](../tensor.lm2#L23):**
+**Call shape [`mt_layer_kind_to_string`](../tensor.lm2#L609):**
 
 ```lm2
 tensor\mint\mt_layer_kind_to_string(input_kind)
@@ -489,7 +513,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `alpha` | `float` | — |
 
 ```c
@@ -505,7 +529,7 @@ Leaky relu
 
 **Native result:** `void`.
 
-**Call shape [`mt_leaky_relu_inplace`](../tensor.lm2#L78):**
+**Call shape [`mt_leaky_relu_inplace`](../tensor.lm2#L138):**
 
 ```lm2
 tensor\mint\mt_leaky_relu_inplace(input_t input_alpha)
@@ -523,11 +547,13 @@ Source: [mint.h:250](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `size` | `int` | — |
 | `alpha` | `float` | — |
 | `beta` | `float` | — |
 | `k` | `float` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_local_response_norm ( mt_tensor * t , int size , float alpha , float beta , float k )
@@ -542,7 +568,7 @@ Local response norm, as introduced in AlexNet paper
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_local_response_norm`](../tensor.lm2#L182):**
+**Call shape [`mt_local_response_norm`](../tensor.lm2#L218):**
 
 ```lm2
 tensor\mint\mt_local_response_norm(input_t input_size input_alpha input_beta input_k)
@@ -560,8 +586,10 @@ Source: [mint.h:252](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `a` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_matmul ( mt_tensor * a , mt_tensor * b )
@@ -576,7 +604,7 @@ Matrix multiplication. Both a and b must have 2 dimensions.
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_matmul`](../tensor.lm2#L664):**
+**Call shape [`mt_matmul`](../tensor.lm2#L751):**
 
 ```lm2
 tensor\mint\mt_matmul(input_a input_b)
@@ -594,9 +622,11 @@ Source: [mint.h:255](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@c.mt_tensor` | — |
+| `input` | `@mt_tensor` | — |
 | `axis` | `int` | — |
 | `keep_dims` | `int` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_max ( mt_tensor * input , int axis , int keep_dims )
@@ -611,7 +641,7 @@ Find maximum values along dimensions
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_max`](../tensor.lm2#L202):**
+**Call shape [`mt_max`](../tensor.lm2#L238):**
 
 ```lm2
 tensor\mint\mt_max(input_input input_axis input_keep_dims)
@@ -629,10 +659,12 @@ Source: [mint.h:260](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.mt_tensor` | Input tensor in NCHW format (Batch, Channels, Height, Width) |
+| `x` | `@mt_tensor` | Input tensor in NCHW format (Batch, Channels, Height, Width) |
 | `kernel_size` | `int` | Size of the pooling window (assumed square) |
 | `stride` | `int` | Step size of the kernel |
 | `pads` | `@int` | Array of padding values [pad_top, pad_left, pad_bottom, pad_right] |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_maxpool_2d ( mt_tensor * x , int kernel_size , int stride , int * pads )
@@ -647,7 +679,7 @@ This function performs 2D max pooling on a 4D input tensor (NCHW format). It sli
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_maxpool_2d`](../tensor.lm2#L324):**
+**Call shape [`mt_maxpool_2d`](../tensor.lm2#L360):**
 
 ```lm2
 tensor\mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
@@ -665,9 +697,11 @@ Source: [mint.h:2195](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b188
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@c.mt_tensor` | — |
+| `input` | `@mt_tensor` | — |
 | `axis` | `int` | — |
 | `keep_dims` | `int` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_mean ( mt_tensor * input , int axis , int keep_dims )
@@ -682,7 +716,7 @@ Find mean values along dimensions
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_mean`](../tensor.lm2#L215):**
+**Call shape [`mt_mean`](../tensor.lm2#L251):**
 
 ```lm2
 tensor\mint\mt_mean(input_input input_axis input_keep_dims)
@@ -700,9 +734,11 @@ Source: [mint.h:262](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@c.mt_tensor` | — |
+| `input` | `@mt_tensor` | — |
 | `axis` | `int` | — |
 | `keep_dims` | `int` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_min ( mt_tensor * input , int axis , int keep_dims )
@@ -717,7 +753,7 @@ Find minimum values along dimensions
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_min`](../tensor.lm2#L228):**
+**Call shape [`mt_min`](../tensor.lm2#L264):**
 
 ```lm2
 tensor\mint\mt_min(input_input input_axis input_keep_dims)
@@ -735,7 +771,7 @@ Source: [mint.h:264](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `model` | `@c.mt_model` | — |
+| `model` | `@mt_model` | — |
 
 ```c
 static inline void mt_model_free ( mt_model * model )
@@ -743,7 +779,7 @@ static inline void mt_model_free ( mt_model * model )
 
 **Native result:** `void`.
 
-**Call shape [`mt_model_free`](../tensor.lm2#L607):**
+**Call shape [`mt_model_free`](../tensor.lm2#L694):**
 
 ```lm2
 tensor\mint\mt_model_free(input_model)
@@ -763,8 +799,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `model` | `@c.mt_model` | — |
-| `name` | `c.lmx_tensors_mint_readonly_char_8a1b7be62e` | — |
+| `model` | `@mt_model` | — |
+| `name` | `const_char_ptr` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_model_get_output ( mt_model * model , const char * name )
@@ -772,7 +810,7 @@ static inline mt_tensor * mt_model_get_output ( mt_model * model , const char * 
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_model_get_output`](../tensor.lm2#L35):**
+**Call shape [`mt_model_get_output`](../tensor.lm2#L95):**
 
 ```lm2
 tensor\mint\mt_model_get_output(input_model input_name)
@@ -792,7 +830,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_tensors_mint_readonly_char_8a1b7be62e` | — |
+| `filename` | `const_char_ptr` | — |
+
+**LMX result type:** `@mt_model`.
 
 ```c
 static inline mt_model * mt_model_load ( const char * filename )
@@ -820,8 +860,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `model` | `@c.mt_model` | — |
-| `callbak` | `c.lmx_tensors_mint_void_int_layer_index_int_layer_count_void_data_c60c95261e` | — |
+| `model` | `@mt_model` | — |
+| `callbak` | `mt_model_run_callbak_callback` | — |
 | `data` | `@` | — |
 
 ```c
@@ -830,7 +870,7 @@ static inline void mt_model_run ( mt_model * model , void ( * callbak ) ( int la
 
 **Native result:** `void`.
 
-**Call shape [`mt_model_run`](../tensor.lm2#L61):**
+**Call shape [`mt_model_run`](../tensor.lm2#L121):**
 
 ```lm2
 tensor\mint\mt_model_run(input_model input_callbak input_data)
@@ -850,9 +890,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `model` | `@c.mt_model` | — |
-| `name` | `c.lmx_tensors_mint_readonly_char_8a1b7be62e` | — |
-| `t` | `@c.mt_tensor` | — |
+| `model` | `@mt_model` | — |
+| `name` | `const_char_ptr` | — |
+| `t` | `@mt_tensor` | — |
 
 ```c
 static inline void mt_model_set_input ( mt_model * model , const char * name , mt_tensor * t )
@@ -860,7 +900,7 @@ static inline void mt_model_set_input ( mt_model * model , const char * name , m
 
 **Native result:** `void`.
 
-**Call shape [`mt_model_set_input`](../tensor.lm2#L48):**
+**Call shape [`mt_model_set_input`](../tensor.lm2#L108):**
 
 ```lm2
 tensor\mint\mt_model_set_input(input_model input_name input_t)
@@ -880,8 +920,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `a` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_mul ( mt_tensor * a , mt_tensor * b )
@@ -896,7 +938,7 @@ Element-wise multiplication
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_mul`](../tensor.lm2#L676):**
+**Call shape [`mt_mul`](../tensor.lm2#L763):**
 
 ```lm2
 tensor\mint\mt_mul(input_a input_b)
@@ -914,11 +956,13 @@ Source: [mint.h:266](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `axis` | `int` | — |
-| `reduce_op` | `c.mt_reduce_func` | — |
+| `reduce_op` | `mt_reduce_func` | — |
 | `init_val` | `float` | — |
 | `keep_dims` | `int` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_reduce ( mt_tensor * t , int axis , mt_reduce_func reduce_op , float init_val , int keep_dims )
@@ -933,7 +977,7 @@ Generic reduce function
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_reduce`](../tensor.lm2#L158):**
+**Call shape [`mt_reduce`](../tensor.lm2#L384):**
 
 ```lm2
 tensor\mint\mt_reduce(input_t input_axis input_reduce_op input_init_val input_keep_dims)
@@ -951,7 +995,7 @@ Source: [mint.h:268](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 
 ```c
 static inline void mt_relu_inplace ( mt_tensor * t )
@@ -966,7 +1010,7 @@ Relu activation function, in-place version.
 
 **Native result:** `void`.
 
-**Call shape [`mt_relu_inplace`](../tensor.lm2#L732):**
+**Call shape [`mt_relu_inplace`](../tensor.lm2#L819):**
 
 ```lm2
 tensor\mint\mt_relu_inplace(input_t)
@@ -984,7 +1028,7 @@ Source: [mint.h:271](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 
 ```c
 static inline void mt_sigmoid_inplace ( mt_tensor * t )
@@ -999,7 +1043,7 @@ Sigmoid activation function, in-place version.
 
 **Native result:** `void`.
 
-**Call shape [`mt_sigmoid_inplace`](../tensor.lm2#L743):**
+**Call shape [`mt_sigmoid_inplace`](../tensor.lm2#L830):**
 
 ```lm2
 tensor\mint\mt_sigmoid_inplace(input_t)
@@ -1017,8 +1061,10 @@ Source: [mint.h:273](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@c.mt_tensor` | — |
+| `input` | `@mt_tensor` | — |
 | `axis` | `int` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_softmax ( mt_tensor * input , int axis )
@@ -1033,7 +1079,7 @@ softmax
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_softmax`](../tensor.lm2#L118):**
+**Call shape [`mt_softmax`](../tensor.lm2#L178):**
 
 ```lm2
 tensor\mint\mt_softmax(input_input input_axis)
@@ -1051,8 +1097,10 @@ Source: [mint.h:275](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `a` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_sub ( mt_tensor * a , mt_tensor * b )
@@ -1067,7 +1115,7 @@ Element-wise subtraction
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_sub`](../tensor.lm2#L688):**
+**Call shape [`mt_sub`](../tensor.lm2#L775):**
 
 ```lm2
 tensor\mint\mt_sub(input_a input_b)
@@ -1085,9 +1133,11 @@ Source: [mint.h:277](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@c.mt_tensor` | — |
+| `input` | `@mt_tensor` | — |
 | `axis` | `int` | — |
 | `keep_dims` | `int` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_sum ( mt_tensor * input , int axis , int keep_dims )
@@ -1102,7 +1152,7 @@ Find sum values along dimensions
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_sum`](../tensor.lm2#L241):**
+**Call shape [`mt_sum`](../tensor.lm2#L277):**
 
 ```lm2
 tensor\mint\mt_sum(input_input input_axis input_keep_dims)
@@ -1123,6 +1173,8 @@ Source: [mint.h:279](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | `shape` | `@int` | — |
 | `ndim` | `int` | — |
 
+**LMX result type:** `@mt_tensor`.
+
 ```c
 static inline mt_tensor * mt_tensor_alloc ( int * shape , int ndim )
 ```
@@ -1136,7 +1188,7 @@ Allocate tensor without value initialization
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_tensor_alloc`](../tensor.lm2#L517):**
+**Call shape [`mt_tensor_alloc`](../tensor.lm2#L31):**
 
 ```lm2
 tensor\mint\mt_tensor_alloc(input_shape input_ndim)
@@ -1158,6 +1210,8 @@ Source: [mint.h:289](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | `ndim` | `int` | — |
 | `value` | `float` | — |
 
+**LMX result type:** `@mt_tensor`.
+
 ```c
 static inline mt_tensor * mt_tensor_alloc_fill ( int * shape , int ndim , float value )
 ```
@@ -1171,7 +1225,7 @@ Allocate tensor and fill the data with a consant value
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_tensor_alloc_fill`](../tensor.lm2#L549):**
+**Call shape [`mt_tensor_alloc_fill`](../tensor.lm2#L63):**
 
 ```lm2
 tensor\mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
@@ -1192,6 +1246,8 @@ Source: [mint.h:291](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | `shape` | `@int` | — |
 | `ndim` | `int` | — |
 
+**LMX result type:** `@mt_tensor`.
+
 ```c
 static inline mt_tensor * mt_tensor_alloc_random ( int * shape , int ndim )
 ```
@@ -1205,7 +1261,7 @@ Allocate tensor and fill the data with random values, ranging from 0 to 1
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_tensor_alloc_random`](../tensor.lm2#L529):**
+**Call shape [`mt_tensor_alloc_random`](../tensor.lm2#L43):**
 
 ```lm2
 tensor\mint\mt_tensor_alloc_random(input_shape input_ndim)
@@ -1227,6 +1283,8 @@ Source: [mint.h:295](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 | `ndim` | `int` | — |
 | `values` | `@float` | — |
 
+**LMX result type:** `@mt_tensor`.
+
 ```c
 static inline mt_tensor * mt_tensor_alloc_values ( int * shape , int ndim , float * values )
 ```
@@ -1240,7 +1298,7 @@ Allocate tensor and fill the data with a specified array of values
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_tensor_alloc_values`](../tensor.lm2#L569):**
+**Call shape [`mt_tensor_alloc_values`](../tensor.lm2#L83):**
 
 ```lm2
 tensor\mint\mt_tensor_alloc_values(input_shape input_ndim input_values)
@@ -1258,7 +1316,9 @@ Source: [mint.h:293](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_tensor_clone ( mt_tensor * t )
@@ -1273,7 +1333,7 @@ Clone a tensor. The new tensor will manage its own memory region for its data.
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_tensor_clone`](../tensor.lm2#L703):**
+**Call shape [`mt_tensor_clone`](../tensor.lm2#L790):**
 
 ```lm2
 tensor\mint\mt_tensor_clone(input_t)
@@ -1291,7 +1351,9 @@ Source: [mint.h:297](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mt_tensor_count_element ( mt_tensor * t )
@@ -1306,7 +1368,7 @@ Get the number of elements of a tensor
 
 **Native result:** `int`.
 
-**Call shape [`mt_tensor_count_element`](../tensor.lm2#L718):**
+**Call shape [`mt_tensor_count_element`](../tensor.lm2#L805):**
 
 ```lm2
 tensor\mint\mt_tensor_count_element(input_t)
@@ -1324,7 +1386,7 @@ Source: [mint.h:300](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 
 ```c
 static inline void mt_tensor_debug_info ( mt_tensor * t )
@@ -1339,7 +1401,7 @@ Helper function to print tensor summary
 
 **Native result:** `void`.
 
-**Call shape [`mt_tensor_debug_info`](../tensor.lm2#L754):**
+**Call shape [`mt_tensor_debug_info`](../tensor.lm2#L841):**
 
 ```lm2
 tensor\mint\mt_tensor_debug_info(input_t)
@@ -1357,7 +1419,7 @@ Source: [mint.h:302](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 
 ```c
 static inline void mt_tensor_free ( mt_tensor * t )
@@ -1372,7 +1434,7 @@ Free tensor
 
 **Native result:** `void`.
 
-**Call shape [`mt_tensor_free`](../tensor.lm2#L765):**
+**Call shape [`mt_tensor_free`](../tensor.lm2#L852):**
 
 ```lm2
 tensor\mint\mt_tensor_free(input_t)
@@ -1392,6 +1454,8 @@ Source: [mint.h:304](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 |---|---|---|
 | `filename` | `@char` | — |
 
+**LMX result type:** `@mt_tensor`.
+
 ```c
 mt_tensor * mt_tensor_load_image ( char * filename )
 ```
@@ -1405,7 +1469,7 @@ Load image as a tensor with shape of CxHxW. C is the number of channel, H is the
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_tensor_load_image`](../tensor.lm2#L839):**
+**Call shape [`mt_tensor_load_image`](../tensor.lm2#L676):**
 
 ```lm2
 tensor\mint\mt_tensor_load_image(input_filename)
@@ -1423,9 +1487,11 @@ Source: [mint.h:306](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | Input tensor to be padded |
+| `t` | `@mt_tensor` | Input tensor to be padded |
 | `pads` | `@int` | Array specifying padding for each dimension (before and after) |
-| `mode` | `c.mt_pad_mode` | Padding mode (only MT_PAD_REFLECT is implemented for now) |
+| `mode` | `mt_pad_mode` | Padding mode (only MT_PAD_REFLECT is implemented for now) |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_tensor_pad ( mt_tensor * t , int * pads , mt_pad_mode mode )
@@ -1442,7 +1508,7 @@ constant_val: Value for constant padding (unused in reflect mode)
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_tensor_pad`](../tensor.lm2#L454):**
+**Call shape [`mt_tensor_pad`](../tensor.lm2#L483):**
 
 ```lm2
 tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
@@ -1460,8 +1526,10 @@ Source: [mint.h:2264](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b188
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `dims` | `@int` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_tensor_permute_dims ( mt_tensor * t , int * dims )
@@ -1476,7 +1544,7 @@ Main permute function that selects the appropriate implementation
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_tensor_permute_dims`](../tensor.lm2#L434):**
+**Call shape [`mt_tensor_permute_dims`](../tensor.lm2#L444):**
 
 ```lm2
 tensor\mint\mt_tensor_permute_dims(input_t input_dims)
@@ -1494,7 +1562,7 @@ Source: [mint.h:2659](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b188
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 
 ```c
 static inline void mt_tensor_print ( mt_tensor * t )
@@ -1509,7 +1577,7 @@ Print tensor content representation
 
 **Native result:** `void`.
 
-**Call shape [`mt_tensor_print`](../tensor.lm2#L776):**
+**Call shape [`mt_tensor_print`](../tensor.lm2#L863):**
 
 ```lm2
 tensor\mint\mt_tensor_print(input_t)
@@ -1527,7 +1595,7 @@ Source: [mint.h:313](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `new_shape` | `@int` | — |
 | `new_ndim` | `int` | — |
 
@@ -1544,7 +1612,7 @@ Reshape tensor in-place. The old and new shape should be compatible.
 
 **Native result:** `void`.
 
-**Call shape [`mt_tensor_reshape_inplace`](../tensor.lm2#L473):**
+**Call shape [`mt_tensor_reshape_inplace`](../tensor.lm2#L463):**
 
 ```lm2
 tensor\mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
@@ -1562,12 +1630,14 @@ Source: [mint.h:315](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `starts` | `@int` | — |
 | `ends` | `@int` | — |
 | `axes` | `@int` | — |
 | `steps` | `@int` | — |
 | `num_axes` | `int` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_tensor_slice ( mt_tensor * t , int * starts , int * ends , int * axes , int * steps , int num_axes )
@@ -1582,7 +1652,7 @@ Tensor slice
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_tensor_slice`](../tensor.lm2#L499):**
+**Call shape [`mt_tensor_slice`](../tensor.lm2#L509):**
 
 ```lm2
 tensor\mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_steps input_num_axes)
@@ -1600,11 +1670,11 @@ Source: [mint.h:318](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `axis` | `int` | — |
 | `splits` | `@int` | — |
 | `n_split` | `int` | — |
-| `out` | `@@c.mt_tensor` | — |
+| `out` | `@@mt_tensor` | — |
 
 ```c
 static inline void mt_tensor_split ( mt_tensor * t , int axis , int * splits , int n_split , mt_tensor * * out )
@@ -1619,7 +1689,7 @@ Split tensor into `n_split` parts
 
 **Native result:** `void`.
 
-**Call shape [`mt_tensor_split`](../tensor.lm2#L347):**
+**Call shape [`mt_tensor_split`](../tensor.lm2#L407):**
 
 ```lm2
 tensor\mint\mt_tensor_split(input_t input_axis input_splits input_n_split input_out)
@@ -1637,7 +1707,7 @@ Source: [mint.h:321](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 
 ```c
 static inline void mt_tensor_squeeze_inplace ( mt_tensor * t )
@@ -1652,7 +1722,7 @@ Squeeze tensor at given axis
 
 **Native result:** `void`.
 
-**Call shape [`mt_tensor_squeeze_inplace`](../tensor.lm2#L787):**
+**Call shape [`mt_tensor_squeeze_inplace`](../tensor.lm2#L874):**
 
 ```lm2
 tensor\mint\mt_tensor_squeeze_inplace(input_t)
@@ -1670,7 +1740,7 @@ Source: [mint.h:326](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `axis` | `int` | — |
 
 ```c
@@ -1686,7 +1756,7 @@ Unsqueeze at given axis
 
 **Native result:** `void`.
 
-**Call shape [`mt_tensor_unsqueeze_inplace`](../tensor.lm2#L134):**
+**Call shape [`mt_tensor_unsqueeze_inplace`](../tensor.lm2#L194):**
 
 ```lm2
 tensor\mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
@@ -1704,10 +1774,12 @@ Source: [mint.h:324](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@c.mt_tensor` | — |
+| `input` | `@mt_tensor` | — |
 | `x_scale` | `float` | — |
 | `y_scale` | `float` | — |
 | `mode` | `int` | — |
+
+**LMX result type:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_upsample ( mt_tensor * input , float x_scale , float y_scale , int mode )
@@ -1722,7 +1794,7 @@ Upsample 4D tensor (NCHW, a batch of images). The scaling mode 0: nearest, 1: bi
 
 **Native result:** `mt_tensor *`.
 
-**Call shape [`mt_upsample`](../tensor.lm2#L100):**
+**Call shape [`mt_upsample`](../tensor.lm2#L160):**
 
 ```lm2
 tensor\mint\mt_upsample(input_input input_x_scale input_y_scale input_mode)

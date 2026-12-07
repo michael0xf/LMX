@@ -10,14 +10,14 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67935) | Image loading and processing, fonts, geometry and utility containers. |
-| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1977) | PNG processing and DEFLATE decompression. |
-| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L63513) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
-| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L64743) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
-| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L64831) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
-| tPNG | [Help](../../docs/core_catalog/bindings/graphics_tpng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73401) | Decode a PNG byte buffer into allocated RGBA pixels with explicit width and height outputs. |
-| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L61013) | WebP encoding and decoding, color conversion and animation containers. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L66063) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L77065) | Image loading and processing, fonts, geometry and utility containers. |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2337) | PNG processing and DEFLATE decompression. |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L71783) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
+| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73183) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
+| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73281) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
+| tPNG | [Help](../../docs/core_catalog/bindings/graphics_tpng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L83291) | Decode a PNG byte buffer into allocated RGBA pixels with explicit width and height outputs. |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68633) | WebP encoding and decoding, color conversion and animation containers. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L74883) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-colors"></a>
 ## Colors, palettes and pixel formats
@@ -43,7 +43,7 @@ Red:
 | `colors`, `firstcolor`, `ncolors` | Color array, first modified index and number of colors to write. |
 | `r`, `g`, `b`, `a` | A color or its components. Separate channels and packed colors use the representation specified by the method signature. |
 
-- [`image\CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L66201)
+- [`image\CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L75145)
 
   Create a palette structure with the specified number of color entries.
 
@@ -51,7 +51,7 @@ Red:
   there wasn't enough memory); call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L66201):**
+  **Call shape [`SDL_CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L75145):**
 
   ```lm2
   image\sdl\CreatePalette(input_ncolors)
@@ -63,7 +63,7 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7dda4db35d658cee).
 
-- [`image\CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67478)
+- [`image\CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L76422)
 
   Create a palette and associate it with a surface.
 
@@ -71,7 +71,7 @@ Red:
   the surface didn't have an index format); call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67478):**
+  **Call shape [`SDL_CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L76422):**
 
   ```lm2
   image\sdl\CreateSurfacePalette(input_surface)
@@ -83,11 +83,11 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d04bb859fa5eb67b).
 
-- [`image\DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L67387)
+- [`image\DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L76331)
 
   Free a palette created with SDL_CreatePalette().
 
-  **Call shape [`SDL_DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L67387):**
+  **Call shape [`SDL_DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L76331):**
 
   ```lm2
   image\sdl\DestroyPalette(input_palette)
@@ -99,14 +99,14 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4959884ef39a8f6f).
 
-- [`image\GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67485)
+- [`image\GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L76429)
 
   Get the palette used by a surface.
 
   **Result:** a pointer to the palette used by the surface, or NULL if there is
   no palette used.
 
-  **Call shape [`SDL_GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67485):**
+  **Call shape [`SDL_GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L76429):**
 
   ```lm2
   image\sdl\GetSurfacePalette(input_surface)
@@ -118,14 +118,14 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6b04dc56627df119).
 
-- [`image\SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L66685)
+- [`image\SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L75405)
 
   Set a range of colors in a palette.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L66685):**
+  **Call shape [`SDL_SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L75405):**
 
   ```lm2
   image\sdl\SetPaletteColors(input_palette input_colors input_firstcolor input_ncolors)
@@ -137,14 +137,14 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc593b0ce3b0ddad).
 
-- [`image\SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67302)
+- [`image\SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L75823)
 
   Set the palette used by a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67302):**
+  **Call shape [`SDL_SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L75823):**
 
   ```lm2
   image\sdl\SetSurfacePalette(input_surface input_palette)
@@ -156,11 +156,11 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eaf1c6c6cb2a0346).
 
-- [`image\cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2166)
+- [`image\cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2586)
 
   converts paletted image into a standard RGBA image call free on cp_image_t::pix when done
 
-  **Call shape [`cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2166):**
+  **Call shape [`cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2586):**
 
   ```lm2
   image\cute_png\cp_depallete_indexed_image(input_img)
@@ -172,11 +172,11 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_97f6352b0124b7f7).
 
-- [`image\lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L63545)
+- [`image\lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L72839)
 
   only returns true if there is a palette and there is a value in the palette with alpha < 255. Loops through the palette to check this.
 
-  **Call shape [`lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L63545):**
+  **Call shape [`lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L72839):**
 
   ```lm2
   image\lodepng\lodepng_has_palette_alpha(input_info)
@@ -188,11 +188,11 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_6e0d2b2b7b32df77).
 
-- [`image\lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L63563)
+- [`image\lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L72857)
 
   has it got a palette? (only colortype 3)
 
-  **Call shape [`lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L63563):**
+  **Call shape [`lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L72857):**
 
   ```lm2
   image\lodepng\lodepng_is_palette_type(input_info)
@@ -204,11 +204,11 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_e83b982bac299758).
 
-- [`image\lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L64177)
+- [`image\lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L72143)
 
   add 1 color to the palette
 
-  **Call shape [`lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L64177):**
+  **Call shape [`lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L72143):**
 
   ```lm2
   image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
@@ -220,9 +220,9 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_88412c455afefd04).
 
-- [`image\lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L64381)
+- [`image\lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L72704)
 
-  **Call shape [`lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L64381):**
+  **Call shape [`lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L72704):**
 
   ```lm2
   image\lodepng\lodepng_palette_clear(input_info)
@@ -246,14 +246,14 @@ Red:
 | `info`, `color`, `source`, `dest` | Color-mode description; source/dest select the source and destination descriptions when copying. |
 | `w`, `h` | Width and height in pixels. A conversion specifies its input and output dimensions separately. |
 
-- [`image\GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L66223)
+- [`image\GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L75167)
 
   Convert one of the enumerated pixel formats to a bpp value and RGBA masks.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L66223):**
+  **Call shape [`SDL_GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L75167):**
 
   ```lm2
   image\sdl\GetMasksForPixelFormat(input_format input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
@@ -265,14 +265,14 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_26c17346633e4a81).
 
-- [`image\GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L66074)
+- [`image\GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L74976)
 
   Create an SDL_PixelFormatDetails structure corresponding to a pixel format.
 
   **Result:** a pointer to a SDL_PixelFormatDetails structure or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L66074):**
+  **Call shape [`SDL_GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L74976):**
 
   ```lm2
   image\sdl\GetPixelFormatDetails(input_format)
@@ -284,14 +284,14 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e495d56dd825924f).
 
-- [`image\GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L66510)
+- [`image\GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L75230)
 
   Convert a bpp value and RGBA masks to an enumerated pixel format.
 
   **Result:** the SDL_PixelFormat value corresponding to the format masks, or
   SDL_PIXELFORMAT_UNKNOWN if there isn't a match.
 
-  **Call shape [`SDL_GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L66510):**
+  **Call shape [`SDL_GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L75230):**
 
   ```lm2
   image\sdl\GetPixelFormatForMasks(input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
@@ -303,14 +303,14 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a43aebb44abde1e0).
 
-- [`image\GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L66086)
+- [`image\GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L74964)
 
   Get the human readable name of a pixel format.
 
   **Result:** the human readable name of the specified pixel format or
   "SDL_PIXELFORMAT_UNKNOWN" if the format isn't recognized.
 
-  **Call shape [`SDL_GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L66086):**
+  **Call shape [`SDL_GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L74964):**
 
   ```lm2
   image\sdl\GetPixelFormatName(input_format)
@@ -322,9 +322,9 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_008137ac04619b58).
 
-- [`image\lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L64370)
+- [`image\lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L72693)
 
-  **Call shape [`lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L64370):**
+  **Call shape [`lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L72693):**
 
   ```lm2
   image\lodepng\lodepng_color_mode_cleanup(input_info)
@@ -336,11 +336,11 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_fc57ef08b0f98dba).
 
-- [`image\lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L64158)
+- [`image\lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L72124)
 
   return value is error code (0 means no error)
 
-  **Call shape [`lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L64158):**
+  **Call shape [`lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L72124):**
 
   ```lm2
   image\lodepng\lodepng_color_mode_copy(input_dest input_source)
@@ -352,11 +352,11 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_18d4416629671d8e).
 
-- [`image\lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L64376)
+- [`image\lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L72699)
 
   init, cleanup and copy functions to use with this struct
 
-  **Call shape [`lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L64376):**
+  **Call shape [`lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L72699):**
 
   ```lm2
   image\lodepng\lodepng_color_mode_init(input_info)
@@ -368,11 +368,11 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_55414170957336cc).
 
-- [`image\lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L63671)
+- [`image\lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L71994)
 
   Makes a temporary LodePNGColorMode that does not need cleanup (no palette)
 
-  **Call shape [`lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L63671):**
+  **Call shape [`lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L71994):**
 
   ```lm2
   image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
@@ -384,11 +384,11 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_e327dbdff60bc235).
 
-- [`image\lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L63531)
+- [`image\lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L72825)
 
   get the total amount of bits per pixel, based on colortype and bitdepth in the struct
 
-  **Call shape [`lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L63531):**
+  **Call shape [`lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L72825):**
 
   ```lm2
   image\lodepng\lodepng_get_bpp(input_info)
@@ -400,11 +400,11 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_40c443e47b01356f).
 
-- [`image\lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L63538)
+- [`image\lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L72832)
 
   get the amount of color channels used, based on colortype in the struct. If a palette is used, it counts as 1 channel.
 
-  **Call shape [`lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L63538):**
+  **Call shape [`lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L72832):**
 
   ```lm2
   image\lodepng\lodepng_get_channels(input_info)
@@ -416,11 +416,11 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_37cb345e892fbf98).
 
-- [`image\lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L64361)
+- [`image\lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L72684)
 
   Returns the byte size of a raw image buffer with given width, height and color mode
 
-  **Call shape [`lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L64361):**
+  **Call shape [`lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L72684):**
 
   ```lm2
   image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
@@ -442,8 +442,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3: info
-        return: unsigned
+        @image\lodepng\const_LodePNGColorMode: info
+        return: uint
         run:
             return: image\lodepng_get_bpp(info)
 ```
@@ -460,7 +460,7 @@ Conditions of this example:
 
 The check expects the native result: `32`.
 
-[LMX example](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -482,14 +482,14 @@ Test execution status: `NOT_RUN`.
 | `rawSize`, `r_ptr`, `g_ptr`, `b_ptr`, `y_ptr`, `u_ptr`, `v_ptr`, `rgb_stride`, `rgb_step`, `y_stride`, `u_stride`, `v_stride`, `bufferlen` | Input and output storage. RGB/YUV planes are separate; stride is row spacing and rgb_step is spacing between consecutive samples of one channel. |
 | `pixelvalue`, `palette`, `gamma`, `linear`, `flag_true_if_should_convert` | Packed pixel and palette for component extraction, or conversion coefficients and an enable flag. |
 
-- [`image\ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L66616)
+- [`image\ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L75307)
 
   Copy a block of pixels of one format to another format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L66616):**
+  **Call shape [`SDL_ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L75307):**
 
   ```lm2
   image\sdl\ConvertPixels(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch)
@@ -501,14 +501,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe149d9bb052e4a7).
 
-- [`image\ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L66561)
+- [`image\ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L75281)
 
   Copy a block of pixels of one format and colorspace to another format and colorspace.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L66561):**
+  **Call shape [`SDL_ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L75281):**
 
   ```lm2
   image\sdl\ConvertPixelsAndColorspace(input_width input_height input_src_format input_src_colorspace input_src_properties input_src input_src_pitch input_dst_format input_dst_colorspace input_dst_properties input_dst input_dst_pitch)
@@ -520,14 +520,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a81003e6ab2cf3c9).
 
-- [`image\ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L66742)
+- [`image\ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L75462)
 
   Copy an existing surface to a new surface of the specified format.
 
   **Result:** the new SDL_Surface structure that is created or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L66742):**
+  **Call shape [`SDL_ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L75462):**
 
   ```lm2
   image\sdl\ConvertSurface(input_surface input_format)
@@ -539,14 +539,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ce4c5477724a807).
 
-- [`image\ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L66763)
+- [`image\ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L75483)
 
   Copy an existing surface to a new surface of the specified format and colorspace.
 
   **Result:** the new SDL_Surface structure that is created or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L66763):**
+  **Call shape [`SDL_ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L75483):**
 
   ```lm2
   image\sdl\ConvertSurfaceAndColorspace(input_surface input_format input_palette input_colorspace input_props)
@@ -558,11 +558,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_283ca5c4b407141f).
 
-- [`image\GetRGB`](../../docs/core_catalog/bindings/image.lm2#L66243)
+- [`image\GetRGB`](../../docs/core_catalog/bindings/image.lm2#L75209)
 
   Get RGB values from a pixel in the specified format.
 
-  **Call shape [`SDL_GetRGB`](../../docs/core_catalog/bindings/image.lm2#L66243):**
+  **Call shape [`SDL_GetRGB`](../../docs/core_catalog/bindings/image.lm2#L75209):**
 
   ```lm2
   image\sdl\GetRGB(input_pixelvalue input_format input_palette input_r input_g input_b)
@@ -574,11 +574,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f68912f09d1ab75).
 
-- [`image\GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L66265)
+- [`image\GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L75189)
 
   Get RGBA values from a pixel in the specified format.
 
-  **Call shape [`SDL_GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L66265):**
+  **Call shape [`SDL_GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L75189):**
 
   ```lm2
   image\sdl\GetRGBA(input_pixelvalue input_format input_palette input_r input_g input_b input_a)
@@ -590,14 +590,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_826202c117b8e394).
 
-- [`image\GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L67344)
+- [`image\GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L75865)
 
   Get the additional alpha value used in blit operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L67344):**
+  **Call shape [`SDL_GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L75865):**
 
   ```lm2
   image\sdl\GetSurfaceAlphaMod(input_surface input_alpha)
@@ -609,13 +609,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0e652e8a40cc5f4f).
 
-- [`image\MapRGB`](../../docs/core_catalog/bindings/image.lm2#L66378)
+- [`image\MapRGB`](../../docs/core_catalog/bindings/image.lm2#L76210)
 
   Map an RGB triple to an opaque pixel value for a given pixel format.
 
   **Result:** a pixel value.
 
-  **Call shape [`SDL_MapRGB`](../../docs/core_catalog/bindings/image.lm2#L66378):**
+  **Call shape [`SDL_MapRGB`](../../docs/core_catalog/bindings/image.lm2#L76210):**
 
   ```lm2
   image\sdl\MapRGB(input_format input_palette input_r input_g input_b)
@@ -627,13 +627,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b8f5135dfe28497).
 
-- [`image\MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L66400)
+- [`image\MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L76232)
 
   Map an RGBA quadruple to a pixel value for a given pixel format.
 
   **Result:** a pixel value.
 
-  **Call shape [`SDL_MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L66400):**
+  **Call shape [`SDL_MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L76232):**
 
   ```lm2
   image\sdl\MapRGBA(input_format input_palette input_r input_g input_b input_a)
@@ -645,13 +645,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d3f241d5ad0b7d0).
 
-- [`image\MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L66795)
+- [`image\MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L75515)
 
   Map an RGB triple to an opaque pixel value for a surface.
 
   **Result:** a pixel value.
 
-  **Call shape [`SDL_MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L66795):**
+  **Call shape [`SDL_MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L75515):**
 
   ```lm2
   image\sdl\MapSurfaceRGB(input_surface input_r input_g input_b)
@@ -663,13 +663,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e602f718773fd47).
 
-- [`image\MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L66832)
+- [`image\MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L75552)
 
   Map an RGBA quadruple to a pixel value for a surface.
 
   **Result:** a pixel value.
 
-  **Call shape [`SDL_MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L66832):**
+  **Call shape [`SDL_MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L75552):**
 
   ```lm2
   image\sdl\MapSurfaceRGBA(input_surface input_r input_g input_b input_a)
@@ -681,14 +681,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79d8e5a08e1d55f9).
 
-- [`image\PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L66590)
+- [`image\PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L75336)
 
   Premultiply the alpha on a block of pixels.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L66590):**
+  **Call shape [`SDL_PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L75336):**
 
   ```lm2
   image\sdl\PremultiplyAlpha(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch input_linear)
@@ -700,14 +700,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b87bf489a29ced97).
 
-- [`image\PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L66860)
+- [`image\PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L75754)
 
   Premultiply the alpha in a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L66860):**
+  **Call shape [`SDL_PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L75754):**
 
   ```lm2
   image\sdl\PremultiplySurfaceAlpha(input_surface input_linear)
@@ -719,14 +719,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_04f73bf5d9c2c249).
 
-- [`image\SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L66777)
+- [`image\SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L75497)
 
   Set an additional alpha value used in blit operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L66777):**
+  **Call shape [`SDL_SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L75497):**
 
   ```lm2
   image\sdl\SetSurfaceAlphaMod(input_surface input_alpha)
@@ -738,11 +738,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61457c8ba6505295).
 
-- [`image\SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L61161)
+- [`image\SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L70466)
 
   Fills in 'matrix' for the given YUVColorSpace.
 
-  **Call shape [`SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L61161):**
+  **Call shape [`SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L70466):**
 
   ```lm2
   image\libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix)
@@ -754,11 +754,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_17429466862cc877).
 
-- [`image\SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L62179)
+- [`image\SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L69821)
 
   Converts RGB to YUV420 using a downsampling algorithm that minimizes artefacts caused by chroma subsampling. This is slower than standard downsampling (averaging of 4 UV values). Assumes that the image will be upsampled using a bilinear filter. If nearest neighbor is used instead, the upsampled image might look worse than with standard downsampling. r_ptr, g_ptr, b_ptr: pointers to the source r, g and b channels. Should point to uint8_t buffers if rgb_bit_depth is 8, or uint16_t buffers otherwise. r, g and b channels. If rgb_bit_depth is > 8, it should be a multiple of 2. r, g, and b channels. If rgb_bit_depth is > 8, it should be a multiple of 2. Note: 16 bit input is truncated to 14 bits before conversion to yuv. y_ptr, u_ptr, v_ptr: pointers to the destination y, u and v channels. Should point to uint8_t buffers if yuv_bit_depth is 8, or uint16_t buffers otherwise. y_stride, u_stride, v_stride: distance in bytes between two vertically adjacent pixels on the y, u and v channels. If yuv_bit_depth > 8, they should be multiples of 2. width, height: width and height of the image in pixels depend on the input's rgb_bit_depth. This function calls SharpYuvConvertWithOptions with a default transfer function of kSharpYuvTransferFunctionSrgb.
 
-  **Call shape [`SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L62179):**
+  **Call shape [`SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L69821):**
 
   ```lm2
   image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
@@ -770,9 +770,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_aa936809a761bd06).
 
-- [`image\SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L62219)
+- [`image\SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L69861)
 
-  **Call shape [`SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L62219):**
+  **Call shape [`SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L69861):**
 
   ```lm2
   image\libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_options)
@@ -784,11 +784,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_a3f16b6895972261).
 
-- [`image\SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L61022)
+- [`image\SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L68662)
 
   Returns a pointer to a matrix for one of the predefined colorspaces.
 
-  **Call shape [`SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L61022):**
+  **Call shape [`SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L68662):**
 
   ```lm2
   image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
@@ -800,11 +800,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_5306b2a0a522c21d).
 
-- [`image\SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L62882)
+- [`image\SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L71056)
 
   Returns the library's version number, packed in hexadecimal. See SHARPYUV_VERSION.
 
-  **Call shape [`SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L62882):**
+  **Call shape [`SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L71056):**
 
   ```lm2
   image\libwebp\SharpYuvGetVersion()
@@ -816,11 +816,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_923c374bd2f7b612).
 
-- [`image\SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L61190)
+- [`image\SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L70480)
 
   Should always be called, to initialize a fresh SharpYuvOptions structure before modification. SharpYuvOptionsInit() must have succeeded before using the 'options' object.
 
-  **Call shape [`SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L61190):**
+  **Call shape [`SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L70480):**
 
   ```lm2
   image\libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
@@ -832,11 +832,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_59aa25eea6cdbcaa).
 
-- [`image\SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L61176)
+- [`image\SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L70495)
 
   Internal, version-checked, entry point
 
-  **Call shape [`SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L61176):**
+  **Call shape [`SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L70495):**
 
   ```lm2
   image\libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
@@ -848,11 +848,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_ec3ae1364141ef06).
 
-- [`image\cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2155)
+- [`image\cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2575)
 
   Pre-process the pixels to transform the image data to a premultiplied alpha format. Resource: http://www.essentialmath.com/GDC2015/VanVerth_Jim_DoingMathwRGB.pdf
 
-  **Call shape [`cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2155):**
+  **Call shape [`cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2575):**
 
   ```lm2
   image\cute_png\cp_premultiply(input_img)
@@ -864,11 +864,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_1a750512c208ee2c).
 
-- [`image\lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L63525)
+- [`image\lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L72819)
 
   Check if the given color info indicates the possibility of having non-opaque pixels in the PNG image. Returns true if the image can have translucent or invisible pixels (it still be opaque if it doesn't use such pixels). Returns false if the image can only have opaque pixels. In detail, it returns true only if it's a color type with alpha, or has a palette with non-opaque values, or if "key_defined" is true.
 
-  **Call shape [`lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L63525):**
+  **Call shape [`lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L72819):**
 
   ```lm2
   image\lodepng\lodepng_can_have_alpha(input_info)
@@ -880,11 +880,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_c16e3d5f567de123).
 
-- [`image\lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L63827)
+- [`image\lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L72616)
 
   Converts raw buffer from one color type to another color type, based on LodePNGColorMode structs to describe the input and output color type. See the reference manual at the end of this header file to see which color conversions are supported. return value = LodePNG error code (0 if all went ok, an error if the conversion isn't supported) The out buffer must have size (w * h * bpp + 7) / 8, where bpp is the bits per pixel of the output color type (lodepng_get_bpp). For < 8 bpp images, there should not be padding bits at the end of scanlines. For 16-bit per channel colors, uses big endian format like PNG does. Return value is LodePNG error code
 
-  **Call shape [`lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L63827):**
+  **Call shape [`lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L72616):**
 
   ```lm2
   image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
@@ -896,11 +896,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_332d60c1ae3fab47).
 
-- [`image\lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L63551)
+- [`image\lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L72845)
 
   has it got an alpha channel? (only colortype 2 or 6)
 
-  **Call shape [`lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L63551):**
+  **Call shape [`lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L72845):**
 
   ```lm2
   image\lodepng\lodepng_is_alpha_type(input_info)
@@ -912,11 +912,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_30f6ba5737c95875).
 
-- [`image\stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L67994)
+- [`image\stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L77244)
 
   indicate whether we should process iphone images back to canonical format, or just pass them through "as-is"
 
-  **Call shape [`stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L67994):**
+  **Call shape [`stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L77244):**
 
   ```lm2
   image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
@@ -928,9 +928,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0648a58f911d6bc7).
 
-- [`image\stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70167)
+- [`image\stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L78273)
 
-  **Call shape [`stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70167):**
+  **Call shape [`stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L78273):**
 
   ```lm2
   image\stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
@@ -942,9 +942,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_da7cb34b0f3634d0).
 
-- [`image\stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67966)
+- [`image\stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L77216)
 
-  **Call shape [`stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67966):**
+  **Call shape [`stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L77216):**
 
   ```lm2
   image\stb\stbi_hdr_to_ldr_gamma(input_gamma)
@@ -956,9 +956,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_b1abc6016d0def3c).
 
-- [`image\stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67971)
+- [`image\stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L77221)
 
-  **Call shape [`stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67971):**
+  **Call shape [`stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L77221):**
 
   ```lm2
   image\stb\stbi_ldr_to_hdr_gamma(input_gamma)
@@ -970,11 +970,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e788f47e5c5540ce).
 
-- [`image\stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L70238)
+- [`image\stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L79502)
 
   Returns the (currently GLSL-only) fragment shader. You can override the lighting and fogging calculations by appending data to the end of these; see the #define documentation for more information.
 
-  **Call shape [`stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L70238):**
+  **Call shape [`stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L79502):**
 
   ```lm2
   image\stb\stbvox_get_fragment_shader_alpha_only()
@@ -986,11 +986,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6e1739c7604a1c10).
 
-- [`image\tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L73416)
+- [`image\tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L83306)
 
   Returns a raw data buffer containing 32-bit RGBA data buffer. Must be freed.
 
-  **Call shape [`tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L73416):**
+  **Call shape [`tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L83306):**
 
   ```lm2
   image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
@@ -1002,9 +1002,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_tpng.md#method-capi_fccffc9fb2add23b).
 
-- [`image\stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L67999)
+- [`image\stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L77249)
 
-  **Call shape [`stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L67999):**
+  **Call shape [`stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L77249):**
 
   ```lm2
   image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
@@ -1026,11 +1026,11 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_graphics_tpng_readonly_uint8_t_6b56843431: rawData
-        c.uint32_t: rawSize
-        @c.uint32_t: w
-        @c.uint32_t: h
-        return: @c.uint8_t
+        const_uint8_t_ptr: rawData
+        uint32_t: rawSize
+        @uint32_t: w
+        @uint32_t: h
+        return: @uint8_t
         run:
             return: image\tpng_get_rgba(rawData rawSize w h)
 ```
@@ -1053,7 +1053,7 @@ The check observes the result and output data:
 | Observe *w after rejection. | `0` |
 | Observe *h after rejection. | `0` |
 
-[LMX example](../../docs/core_catalog/bindings/graphics_tpng.help.lm2#L64) · [LMX test](../../docs/core_catalog/bindings/graphics_tpng.help.lm2#L92)
+[LMX example](../../docs/core_catalog/bindings/graphics_tpng.help.lm2#L65) · [LMX test](../../docs/core_catalog/bindings/graphics_tpng.help.lm2#L93)
 
 Test execution status: `NOT_RUN`.
 
@@ -1069,14 +1069,14 @@ Test execution status: `NOT_RUN`.
 | `key`, `enabled` | Color key and its enable flag: pixels of that color are skipped during blitting. |
 | `colorspace` | Surface color-space identifier. |
 
-- [`image\GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L67330)
+- [`image\GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L75851)
 
   Get the color key (transparent pixel) for a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L67330):**
+  **Call shape [`SDL_GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L75851):**
 
   ```lm2
   image\sdl\GetSurfaceColorKey(input_surface input_key)
@@ -1088,14 +1088,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5e96ff883299726).
 
-- [`image\GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L67362)
+- [`image\GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L75883)
 
   Get the additional color value multiplied into blit operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L67362):**
+  **Call shape [`SDL_GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L75883):**
 
   ```lm2
   image\sdl\GetSurfaceColorMod(input_surface input_r input_g input_b)
@@ -1107,14 +1107,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6939738bc43bed99).
 
-- [`image\GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L67423)
+- [`image\GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L76367)
 
   Get the colorspace used by a surface.
 
   **Result:** the colorspace used by the surface, or SDL_COLORSPACE_UNKNOWN if
   the surface is NULL.
 
-  **Call shape [`SDL_GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L67423):**
+  **Call shape [`SDL_GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L76367):**
 
   ```lm2
   image\sdl\GetSurfaceColorspace(input_surface)
@@ -1126,14 +1126,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c3ab4c95a4639b4).
 
-- [`image\SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L66876)
+- [`image\SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L75770)
 
   Set the color key (transparent pixel) in a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L66876):**
+  **Call shape [`SDL_SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L75770):**
 
   ```lm2
   image\sdl\SetSurfaceColorKey(input_surface input_enabled input_key)
@@ -1145,14 +1145,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_083bae8c26e20b08).
 
-- [`image\SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L66812)
+- [`image\SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L75532)
 
   Set an additional color value multiplied into blit operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L66812):**
+  **Call shape [`SDL_SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L75532):**
 
   ```lm2
   image\sdl\SetSurfaceColorMod(input_surface input_r input_g input_b)
@@ -1164,14 +1164,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e859034e21feb6a8).
 
-- [`image\SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L66713)
+- [`image\SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L75433)
 
   Set the colorspace used by a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L66713):**
+  **Call shape [`SDL_SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L75433):**
 
   ```lm2
   image\sdl\SetSurfaceColorspace(input_surface input_colorspace)
@@ -1183,13 +1183,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aebb3ef3ec4d3d37).
 
-- [`image\SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L67459)
+- [`image\SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L76403)
 
   Returns whether the surface has a color key.
 
   **Result:** true if the surface has a color key, false otherwise.
 
-  **Call shape [`SDL_SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L67459):**
+  **Call shape [`SDL_SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L76403):**
 
   ```lm2
   image\sdl\SurfaceHasColorKey(input_surface)
@@ -1212,9 +1212,9 @@ Test execution status: `NOT_RUN`.
 | `info`, `mode_in` | Color-mode description used to read pixels or test a color type. |
 | `stats` | Mutable color statistics accumulated while analyzing the image. |
 
-- [`image\lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L64390)
+- [`image\lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L72713)
 
-  **Call shape [`lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L64390):**
+  **Call shape [`lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L72713):**
 
   ```lm2
   image\lodepng\lodepng_color_stats_init(input_stats)
@@ -1226,11 +1226,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_9d4781193cb53721).
 
-- [`image\lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L64197)
+- [`image\lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L72163)
 
   Get a LodePNGColorStats of the image. The stats must already have been inited. Returns error code (e.g. alloc fail) or 0 if ok.
 
-  **Call shape [`lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L64197):**
+  **Call shape [`lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L72163):**
 
   ```lm2
   image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_h input_mode_in)
@@ -1242,11 +1242,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_e1ee1c6a5ff07ba3).
 
-- [`image\njIsColor`](../../docs/core_catalog/bindings/image.lm2#L64800)
+- [`image\njIsColor`](../../docs/core_catalog/bindings/image.lm2#L73238)
 
   njIsColor: Return 1 if the most recently decoded image is a color image (RGB) or 0 if it is a grayscale image. If njDecode() failed, the result of njGetWidth() is undefined.
 
-  **Call shape [`njIsColor`](../../docs/core_catalog/bindings/image.lm2#L64800):**
+  **Call shape [`njIsColor`](../../docs/core_catalog/bindings/image.lm2#L73238):**
 
   ```lm2
   image\nanojpeg\njIsColor()
@@ -1258,11 +1258,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#method-capi_782971db28315e2c).
 
-- [`image\lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L63557)
+- [`image\lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L72851)
 
   is it a grayscale type? (only colortype 0 or 4)
 
-  **Call shape [`lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L63557):**
+  **Call shape [`lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L72851):**
 
   ```lm2
   image\lodepng\lodepng_is_greyscale_type(input_info)
@@ -1284,7 +1284,7 @@ Test execution status: `NOT_RUN`.
 | `c1` | Address of the packed color to modify; blending writes its result here. |
 | `c2` | Overlay color including its alpha. |
 
-- [`image\olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L65252)
+- [`image\olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L73748)
 
   TODO: custom pixel formats Maybe we can store pixel format info in Olivec_Canvas
 
@@ -1307,7 +1307,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
-  **Call shape [`olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L65252):**
+  **Call shape [`olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L73748):**
 
   ```lm2
   image\olive\olivec_blend_color(input_c1 input_c2)

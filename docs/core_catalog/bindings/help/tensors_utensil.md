@@ -14,8 +14,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
-| `b` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
+| `b` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -29,7 +29,7 @@ static void ew_add ( float * out , const float * a , const float * b , int n )
 
 **Native result:** `void`.
 
-**Call shape [`ew_add`](../tensor.lm2#L1935):**
+**Call shape [`ew_add`](../tensor.lm2#L1293):**
 
 ```lm2
 tensor\utensil\ew_add(input_out input_a input_b input_n)
@@ -49,10 +49,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `b` | `@c.ut_tensor` | — |
-| `kern` | `c.lmx_tensors_utensil_readonly_char_190e369cec` | — |
-| `fn` | `c.lmx_tensors_utensil_void_float_readonly_float_readonly_float_int_709ccae4b6` | — |
+| `a` | `@ut_tensor` | — |
+| `b` | `@ut_tensor` | — |
+| `kern` | `const_char_ptr` | — |
+| `fn` | `ew_binary_fn_callback` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 static ut_tensor * ew_binary ( ut_tensor * a , ut_tensor * b , const char * kern , void ( * fn ) ( float * , const float * , const float * , int ) )
@@ -65,7 +67,7 @@ static ut_tensor * ew_binary ( ut_tensor * a , ut_tensor * b , const char * kern
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ew_binary`](../tensor.lm2#L1916):**
+**Call shape [`ew_binary`](../tensor.lm2#L2150):**
 
 ```lm2
 tensor\utensil\ew_binary(input_a input_b input_kern input_fn)
@@ -86,8 +88,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
-| `b` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
+| `b` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -101,7 +103,7 @@ static void ew_div ( float * out , const float * a , const float * b , int n )
 
 **Native result:** `void`.
 
-**Call shape [`ew_div`](../tensor.lm2#L1947):**
+**Call shape [`ew_div`](../tensor.lm2#L1305):**
 
 ```lm2
 tensor\utensil\ew_div(input_out input_a input_b input_n)
@@ -122,7 +124,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -136,7 +138,7 @@ static void ew_exp ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape [`ew_exp`](../tensor.lm2#L1988):**
+**Call shape [`ew_exp`](../tensor.lm2#L1346):**
 
 ```lm2
 tensor\utensil\ew_exp(input_out input_a input_n)
@@ -157,7 +159,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -171,7 +173,7 @@ static void ew_hardsigmoid ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape [`ew_hardsigmoid`](../tensor.lm2#L1999):**
+**Call shape [`ew_hardsigmoid`](../tensor.lm2#L1357):**
 
 ```lm2
 tensor\utensil\ew_hardsigmoid(input_out input_a input_n)
@@ -192,7 +194,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -206,7 +208,7 @@ static void ew_hardswish ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape [`ew_hardswish`](../tensor.lm2#L2010):**
+**Call shape [`ew_hardswish`](../tensor.lm2#L1368):**
 
 ```lm2
 tensor\utensil\ew_hardswish(input_out input_a input_n)
@@ -227,8 +229,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
-| `b` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
+| `b` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -242,7 +244,7 @@ static void ew_mul ( float * out , const float * a , const float * b , int n )
 
 **Native result:** `void`.
 
-**Call shape [`ew_mul`](../tensor.lm2#L1959):**
+**Call shape [`ew_mul`](../tensor.lm2#L1317):**
 
 ```lm2
 tensor\utensil\ew_mul(input_out input_a input_b input_n)
@@ -263,7 +265,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -277,7 +279,7 @@ static void ew_neg ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape [`ew_neg`](../tensor.lm2#L2021):**
+**Call shape [`ew_neg`](../tensor.lm2#L1379):**
 
 ```lm2
 tensor\utensil\ew_neg(input_out input_a input_n)
@@ -298,7 +300,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -312,7 +314,7 @@ static void ew_relu ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape [`ew_relu`](../tensor.lm2#L2032):**
+**Call shape [`ew_relu`](../tensor.lm2#L1390):**
 
 ```lm2
 tensor\utensil\ew_relu(input_out input_a input_n)
@@ -333,7 +335,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -347,7 +349,7 @@ static void ew_relu6 ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape [`ew_relu6`](../tensor.lm2#L2043):**
+**Call shape [`ew_relu6`](../tensor.lm2#L1401):**
 
 ```lm2
 tensor\utensil\ew_relu6(input_out input_a input_n)
@@ -368,7 +370,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -382,7 +384,7 @@ static void ew_sigmoid ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape [`ew_sigmoid`](../tensor.lm2#L2054):**
+**Call shape [`ew_sigmoid`](../tensor.lm2#L1412):**
 
 ```lm2
 tensor\utensil\ew_sigmoid(input_out input_a input_n)
@@ -403,8 +405,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
-| `b` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
+| `b` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -418,7 +420,7 @@ static void ew_sub ( float * out , const float * a , const float * b , int n )
 
 **Native result:** `void`.
 
-**Call shape [`ew_sub`](../tensor.lm2#L1971):**
+**Call shape [`ew_sub`](../tensor.lm2#L1329):**
 
 ```lm2
 tensor\utensil\ew_sub(input_out input_a input_b input_n)
@@ -439,7 +441,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -453,7 +455,7 @@ static void ew_tanh ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape [`ew_tanh`](../tensor.lm2#L2065):**
+**Call shape [`ew_tanh`](../tensor.lm2#L1423):**
 
 ```lm2
 tensor\utensil\ew_tanh(input_out input_a input_n)
@@ -473,9 +475,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `kern` | `c.lmx_tensors_utensil_readonly_char_190e369cec` | — |
-| `fn` | `c.lmx_tensors_utensil_void_float_readonly_float_int_e4d1db4454` | — |
+| `a` | `@ut_tensor` | — |
+| `kern` | `const_char_ptr` | — |
+| `fn` | `ew_unary_fn_callback` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 static ut_tensor * ew_unary ( ut_tensor * a , const char * kern , void ( * fn ) ( float * , const float * , int ) )
@@ -488,7 +492,7 @@ static ut_tensor * ew_unary ( ut_tensor * a , const char * kern , void ( * fn ) 
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ew_unary`](../tensor.lm2#L1623):**
+**Call shape [`ew_unary`](../tensor.lm2#L1892):**
 
 ```lm2
 tensor\utensil\ew_unary(input_a input_kern input_fn)
@@ -508,14 +512,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
-| `b` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
+| `b` | `const_float_ptr` | — |
 | `c` | `@float` | — |
 | `m` | `int` | — |
 | `n` | `int` | — |
 | `k` | `int` | — |
-| `ta` | `c.bool` | — |
-| `tb` | `c.bool` | — |
+| `ta` | `native_bool` | — |
+| `tb` | `native_bool` | — |
 
 ```c
 static void gemm ( const float * a , const float * b , float * c , int m , int n , int k , bool ta , bool tb )
@@ -528,7 +532,7 @@ static void gemm ( const float * a , const float * b , float * c , int m , int n
 
 **Native result:** `void`.
 
-**Call shape [`gemm`](../tensor.lm2#L956):**
+**Call shape [`gemm`](../tensor.lm2#L1046):**
 
 ```lm2
 tensor\utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta input_tb)
@@ -548,13 +552,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `@@c.ut_tensor` | — |
+| `params` | `@@ut_tensor` | — |
 | `n` | `int` | — |
 | `lr` | `float` | — |
 | `beta1` | `float` | — |
 | `beta2` | `float` | — |
 | `eps` | `float` | — |
 | `wd` | `float` | — |
+
+**LMX result type:** `ut_adam`.
 
 ```c
 ut_adam ut_adam_alloc ( ut_tensor * * params , int n , float lr , float beta1 , float beta2 , float eps , float wd )
@@ -567,7 +573,7 @@ ut_adam ut_adam_alloc ( ut_tensor * * params , int n , float lr , float beta1 , 
 
 **Native result:** `ut_adam`.
 
-**Call shape [`ut_adam_alloc`](../tensor.lm2#L2111):**
+**Call shape [`ut_adam_alloc`](../tensor.lm2#L1469):**
 
 ```lm2
 tensor\utensil\ut_adam_alloc(input_params input_n input_lr input_beta1 input_beta2 input_eps input_wd)
@@ -587,7 +593,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `o` | `@c.ut_adam` | — |
+| `o` | `@ut_adam` | — |
 
 ```c
 void ut_adam_free ( ut_adam * o )
@@ -600,7 +606,7 @@ void ut_adam_free ( ut_adam * o )
 
 **Native result:** `void`.
 
-**Call shape [`ut_adam_free`](../tensor.lm2#L2133):**
+**Call shape [`ut_adam_free`](../tensor.lm2#L2223):**
 
 ```lm2
 tensor\utensil\ut_adam_free(input_o)
@@ -620,7 +626,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `o` | `@c.ut_adam` | — |
+| `o` | `@ut_adam` | — |
 | `clip` | `float` | — |
 
 ```c
@@ -634,7 +640,7 @@ void ut_adam_step ( ut_adam * o , float clip )
 
 **Native result:** `void`.
 
-**Call shape [`ut_adam_step`](../tensor.lm2#L1215):**
+**Call shape [`ut_adam_step`](../tensor.lm2#L1484):**
 
 ```lm2
 tensor\utensil\ut_adam_step(input_o input_clip)
@@ -654,8 +660,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `b` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+| `b` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_add ( ut_tensor * a , ut_tensor * b )
@@ -668,7 +676,7 @@ ut_tensor * ut_add ( ut_tensor * a , ut_tensor * b )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_add`](../tensor.lm2#L2442):**
+**Call shape [`ut_add`](../tensor.lm2#L2532):**
 
 ```lm2
 tensor\utensil\ut_add(input_a input_b)
@@ -689,8 +697,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ndim` | `int` | — |
-| `dim` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
-| `dev` | `c.ut_dev` | — |
+| `dim` | `const_int_ptr` | — |
+| `dev` | `ut_dev` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_alloc ( int ndim , const int * dim , ut_dev dev )
@@ -703,7 +713,7 @@ ut_tensor * ut_alloc ( int ndim , const int * dim , ut_dev dev )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_alloc`](../tensor.lm2#L1026):**
+**Call shape [`ut_alloc`](../tensor.lm2#L1100):**
 
 ```lm2
 tensor\utensil\ut_alloc(input_ndim input_dim input_dev)
@@ -723,11 +733,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], mean over each kh x kw window per channel |
+| `x` | `@ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], mean over each kh x kw window per channel |
 | `kh` | `int` | — |
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_avgpool2d ( ut_tensor * x , int kh , int kw , int stride , int pad )
@@ -742,7 +754,7 @@ ut_tensor * ut_avgpool2d ( ut_tensor * x , int kh , int kw , int stride , int pa
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_avgpool2d`](../tensor.lm2#L1780):**
+**Call shape [`ut_avgpool2d`](../tensor.lm2#L2034):**
 
 ```lm2
 tensor\utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
@@ -760,7 +772,7 @@ Source: [utensil.h:2689](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `grad_out` | `@c.ut_tensor` | — |
+| `grad_out` | `@ut_tensor` | — |
 | `N` | `int` | — |
 | `C` | `int` | — |
 | `H` | `int` | — |
@@ -769,6 +781,8 @@ Source: [utensil.h:2689](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_avgpool2d_backward ( ut_tensor * grad_out , int N , int C , int H , int W , int kh , int kw , int stride , int pad )
@@ -781,7 +795,7 @@ ut_tensor * ut_avgpool2d_backward ( ut_tensor * grad_out , int N , int C , int H
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_avgpool2d_backward`](../tensor.lm2#L1852):**
+**Call shape [`ut_avgpool2d_backward`](../tensor.lm2#L2106):**
 
 ```lm2
 tensor\utensil\ut_avgpool2d_backward(input_grad_out input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
@@ -802,7 +816,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `c` | `int` | — |
-| `dev` | `c.ut_dev` | — |
+| `dev` | `ut_dev` | — |
+
+**LMX result type:** `ut_batchnorm2d`.
 
 ```c
 ut_batchnorm2d ut_batchnorm2d_alloc ( int c , ut_dev dev )
@@ -815,7 +831,7 @@ ut_batchnorm2d ut_batchnorm2d_alloc ( int c , ut_dev dev )
 
 **Native result:** `ut_batchnorm2d`.
 
-**Call shape [`ut_batchnorm2d_alloc`](../tensor.lm2#L1042):**
+**Call shape [`ut_batchnorm2d_alloc`](../tensor.lm2#L1259):**
 
 ```lm2
 tensor\utensil\ut_batchnorm2d_alloc(input_c input_dev)
@@ -835,11 +851,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_batchnorm2d` | — |
-| `cache` | `@c.ut_batchnorm2d_cache` | — |
-| `grad_out` | `@c.ut_tensor` | — |
-| `dW` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
+| `l` | `@ut_batchnorm2d` | — |
+| `cache` | `@ut_batchnorm2d_cache` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `dW` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_batchnorm2d_backward ( ut_batchnorm2d * l , ut_batchnorm2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -852,7 +870,7 @@ ut_tensor * ut_batchnorm2d_backward ( ut_batchnorm2d * l , ut_batchnorm2d_cache 
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_batchnorm2d_backward`](../tensor.lm2#L1237):**
+**Call shape [`ut_batchnorm2d_backward`](../tensor.lm2#L1506):**
 
 ```lm2
 tensor\utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_dW input_db)
@@ -872,7 +890,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.ut_batchnorm2d_cache` | — |
+| `c` | `@ut_batchnorm2d_cache` | — |
 
 ```c
 void ut_batchnorm2d_cache_free ( ut_batchnorm2d_cache * c )
@@ -885,7 +903,7 @@ void ut_batchnorm2d_cache_free ( ut_batchnorm2d_cache * c )
 
 **Native result:** `void`.
 
-**Call shape [`ut_batchnorm2d_cache_free`](../tensor.lm2#L2159):**
+**Call shape [`ut_batchnorm2d_cache_free`](../tensor.lm2#L2249):**
 
 ```lm2
 tensor\utensil\ut_batchnorm2d_cache_free(input_c)
@@ -905,10 +923,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_batchnorm2d` | — |
-| `x` | `@c.ut_tensor` | [N,C,H,W] — normalises each channel over N,H,W. training=true uses batch |
-| `training` | `c.bool` | — |
-| `cache` | `@c.ut_batchnorm2d_cache` | — |
+| `l` | `@ut_batchnorm2d` | — |
+| `x` | `@ut_tensor` | [N,C,H,W] — normalises each channel over N,H,W. training=true uses batch |
+| `training` | `native_bool` | — |
+| `cache` | `@ut_batchnorm2d_cache` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_batchnorm2d_forward ( ut_batchnorm2d * l , ut_tensor * x , bool training , ut_batchnorm2d_cache * cache )
@@ -923,7 +943,7 @@ stats and updates running_mean/running_var (EMA); training=false normalises with
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_batchnorm2d_forward`](../tensor.lm2#L1259):**
+**Call shape [`ut_batchnorm2d_forward`](../tensor.lm2#L1528):**
 
 ```lm2
 tensor\utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache)
@@ -941,7 +961,7 @@ Source: [utensil.h:2389](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_batchnorm2d` | — |
+| `l` | `@ut_batchnorm2d` | — |
 
 ```c
 void ut_batchnorm2d_free ( ut_batchnorm2d * l )
@@ -954,7 +974,7 @@ void ut_batchnorm2d_free ( ut_batchnorm2d * l )
 
 **Native result:** `void`.
 
-**Call shape [`ut_batchnorm2d_free`](../tensor.lm2#L2146):**
+**Call shape [`ut_batchnorm2d_free`](../tensor.lm2#L2236):**
 
 ```lm2
 tensor\utensil\ut_batchnorm2d_free(input_l)
@@ -974,7 +994,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_clone ( ut_tensor * t )
@@ -987,7 +1009,7 @@ ut_tensor * ut_clone ( ut_tensor * t )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_clone`](../tensor.lm2#L2537):**
+**Call shape [`ut_clone`](../tensor.lm2#L2627):**
 
 ```lm2
 tensor\utensil\ut_clone(input_t)
@@ -1007,7 +1029,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `@c.ut_tensor` | — |
+| `col` | `@ut_tensor` | — |
 | `N` | `int` | — |
 | `C` | `int` | — |
 | `H` | `int` | — |
@@ -1016,6 +1038,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_col2im ( ut_tensor * col , int N , int C , int H , int W , int kh , int kw , int stride , int pad )
@@ -1028,7 +1052,7 @@ ut_tensor * ut_col2im ( ut_tensor * col , int N , int C , int H , int W , int kh
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_col2im`](../tensor.lm2#L1823):**
+**Call shape [`ut_col2im`](../tensor.lm2#L2077):**
 
 ```lm2
 tensor\utensil\ut_col2im(input_col input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
@@ -1053,8 +1077,10 @@ The retained source has no individual prose comment for this declaration. The si
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
-| `bias` | `c.bool` | — |
-| `dev` | `c.ut_dev` | — |
+| `bias` | `native_bool` | — |
+| `dev` | `ut_dev` | — |
+
+**LMX result type:** `ut_conv1d`.
 
 ```c
 ut_conv1d ut_conv1d_alloc ( int in_c , int out_c , int kw , int stride , int pad , bool bias , ut_dev dev )
@@ -1067,7 +1093,7 @@ ut_conv1d ut_conv1d_alloc ( int in_c , int out_c , int kw , int stride , int pad
 
 **Native result:** `ut_conv1d`.
 
-**Call shape [`ut_conv1d_alloc`](../tensor.lm2#L1150):**
+**Call shape [`ut_conv1d_alloc`](../tensor.lm2#L1179):**
 
 ```lm2
 tensor\utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride input_pad input_bias input_dev)
@@ -1087,11 +1113,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_conv1d` | — |
-| `cache` | `@c.ut_conv1d_cache` | — |
-| `grad_out` | `@c.ut_tensor` | — |
-| `dW` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
+| `l` | `@ut_conv1d` | — |
+| `cache` | `@ut_conv1d_cache` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `dW` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_conv1d_backward ( ut_conv1d * l , ut_conv1d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -1104,7 +1132,7 @@ ut_tensor * ut_conv1d_backward ( ut_conv1d * l , ut_conv1d_cache * cache , ut_te
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_conv1d_backward`](../tensor.lm2#L1281):**
+**Call shape [`ut_conv1d_backward`](../tensor.lm2#L1550):**
 
 ```lm2
 tensor\utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW input_db)
@@ -1124,7 +1152,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.ut_conv1d_cache` | — |
+| `c` | `@ut_conv1d_cache` | — |
 
 ```c
 void ut_conv1d_cache_free ( ut_conv1d_cache * c )
@@ -1137,7 +1165,7 @@ void ut_conv1d_cache_free ( ut_conv1d_cache * c )
 
 **Native result:** `void`.
 
-**Call shape [`ut_conv1d_cache_free`](../tensor.lm2#L2185):**
+**Call shape [`ut_conv1d_cache_free`](../tensor.lm2#L2275):**
 
 ```lm2
 tensor\utensil\ut_conv1d_cache_free(input_c)
@@ -1157,9 +1185,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_conv1d` | — |
-| `x` | `@c.ut_tensor` | [N, C, L] — treat as [N, C, 1, L] for conv2d im2col |
-| `cache` | `@c.ut_conv1d_cache` | — |
+| `l` | `@ut_conv1d` | — |
+| `x` | `@ut_tensor` | [N, C, L] — treat as [N, C, 1, L] for conv2d im2col |
+| `cache` | `@ut_conv1d_cache` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_conv1d_forward ( ut_conv1d * l , ut_tensor * x , ut_conv1d_cache * cache )
@@ -1172,7 +1202,7 @@ ut_tensor * ut_conv1d_forward ( ut_conv1d * l , ut_tensor * x , ut_conv1d_cache 
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_conv1d_forward`](../tensor.lm2#L1299):**
+**Call shape [`ut_conv1d_forward`](../tensor.lm2#L1568):**
 
 ```lm2
 tensor\utensil\ut_conv1d_forward(input_l input_x input_cache)
@@ -1190,7 +1220,7 @@ Source: [utensil.h:1684](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_conv1d` | — |
+| `l` | `@ut_conv1d` | — |
 
 ```c
 void ut_conv1d_free ( ut_conv1d * l )
@@ -1203,7 +1233,7 @@ void ut_conv1d_free ( ut_conv1d * l )
 
 **Native result:** `void`.
 
-**Call shape [`ut_conv1d_free`](../tensor.lm2#L2172):**
+**Call shape [`ut_conv1d_free`](../tensor.lm2#L2262):**
 
 ```lm2
 tensor\utensil\ut_conv1d_free(input_l)
@@ -1229,8 +1259,10 @@ The retained source has no individual prose comment for this declaration. The si
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
-| `bias` | `c.bool` | — |
-| `dev` | `c.ut_dev` | — |
+| `bias` | `native_bool` | — |
+| `dev` | `ut_dev` | — |
+
+**LMX result type:** `ut_conv2d`.
 
 ```c
 ut_conv2d ut_conv2d_alloc ( int in_c , int out_c , int kh , int kw , int stride , int pad , bool bias , ut_dev dev )
@@ -1243,7 +1275,7 @@ ut_conv2d ut_conv2d_alloc ( int in_c , int out_c , int kh , int kw , int stride 
 
 **Native result:** `ut_conv2d`.
 
-**Call shape [`ut_conv2d_alloc`](../tensor.lm2#L1178):**
+**Call shape [`ut_conv2d_alloc`](../tensor.lm2#L1128):**
 
 ```lm2
 tensor\utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_stride input_pad input_bias input_dev)
@@ -1263,11 +1295,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_conv2d` | — |
-| `cache` | `@c.ut_conv2d_cache` | — |
-| `grad_out` | `@c.ut_tensor` | — |
-| `dW` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
+| `l` | `@ut_conv2d` | — |
+| `cache` | `@ut_conv2d_cache` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `dW` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_conv2d_backward ( ut_conv2d * l , ut_conv2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -1280,7 +1314,7 @@ ut_tensor * ut_conv2d_backward ( ut_conv2d * l , ut_conv2d_cache * cache , ut_te
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_conv2d_backward`](../tensor.lm2#L1321):**
+**Call shape [`ut_conv2d_backward`](../tensor.lm2#L1590):**
 
 ```lm2
 tensor\utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW input_db)
@@ -1300,7 +1334,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.ut_conv2d_cache` | — |
+| `c` | `@ut_conv2d_cache` | — |
 
 ```c
 void ut_conv2d_cache_free ( ut_conv2d_cache * c )
@@ -1313,7 +1347,7 @@ void ut_conv2d_cache_free ( ut_conv2d_cache * c )
 
 **Native result:** `void`.
 
-**Call shape [`ut_conv2d_cache_free`](../tensor.lm2#L2211):**
+**Call shape [`ut_conv2d_cache_free`](../tensor.lm2#L2301):**
 
 ```lm2
 tensor\utensil\ut_conv2d_cache_free(input_c)
@@ -1333,9 +1367,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_conv2d` | — |
-| `x` | `@c.ut_tensor` | [N, in_c, H, W] |
-| `cache` | `@c.ut_conv2d_cache` | — |
+| `l` | `@ut_conv2d` | — |
+| `x` | `@ut_tensor` | [N, in_c, H, W] |
+| `cache` | `@ut_conv2d_cache` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_conv2d_forward ( ut_conv2d * l , ut_tensor * x , ut_conv2d_cache * cache )
@@ -1348,7 +1384,7 @@ ut_tensor * ut_conv2d_forward ( ut_conv2d * l , ut_tensor * x , ut_conv2d_cache 
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_conv2d_forward`](../tensor.lm2#L1339):**
+**Call shape [`ut_conv2d_forward`](../tensor.lm2#L1608):**
 
 ```lm2
 tensor\utensil\ut_conv2d_forward(input_l input_x input_cache)
@@ -1366,7 +1402,7 @@ Source: [utensil.h:2032](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_conv2d` | — |
+| `l` | `@ut_conv2d` | — |
 
 ```c
 void ut_conv2d_free ( ut_conv2d * l )
@@ -1379,7 +1415,7 @@ void ut_conv2d_free ( ut_conv2d * l )
 
 **Native result:** `void`.
 
-**Call shape [`ut_conv2d_free`](../tensor.lm2#L2198):**
+**Call shape [`ut_conv2d_free`](../tensor.lm2#L2288):**
 
 ```lm2
 tensor\utensil\ut_conv2d_free(input_l)
@@ -1399,9 +1435,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `logits` | `@c.ut_tensor` | — |
-| `labels` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
-| `grad_in` | `@c.ut_tensor` | — |
+| `logits` | `@ut_tensor` | — |
+| `labels` | `const_int_ptr` | — |
+| `grad_in` | `@ut_tensor` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float ut_cross_entropy ( ut_tensor * logits , const int * labels , ut_tensor * grad_in )
@@ -1414,7 +1452,7 @@ float ut_cross_entropy ( ut_tensor * logits , const int * labels , ut_tensor * g
 
 **Native result:** `float`.
 
-**Call shape [`ut_cross_entropy`](../tensor.lm2#L1641):**
+**Call shape [`ut_cross_entropy`](../tensor.lm2#L1910):**
 
 ```lm2
 tensor\utensil\ut_cross_entropy(input_logits input_labels input_grad_in)
@@ -1434,8 +1472,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `b` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+| `b` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_div ( ut_tensor * a , ut_tensor * b )
@@ -1448,7 +1488,7 @@ ut_tensor * ut_div ( ut_tensor * a , ut_tensor * b )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_div`](../tensor.lm2#L2452):**
+**Call shape [`ut_div`](../tensor.lm2#L2542):**
 
 ```lm2
 tensor\utensil\ut_div(input_a input_b)
@@ -1473,8 +1513,10 @@ The retained source has no individual prose comment for this declaration. The si
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
-| `bias` | `c.bool` | — |
-| `dev` | `c.ut_dev` | — |
+| `bias` | `native_bool` | — |
+| `dev` | `ut_dev` | — |
+
+**LMX result type:** `ut_dwconv2d`.
 
 ```c
 ut_dwconv2d ut_dwconv2d_alloc ( int c , int kh , int kw , int stride , int pad , bool bias , ut_dev dev )
@@ -1487,7 +1529,7 @@ ut_dwconv2d ut_dwconv2d_alloc ( int c , int kh , int kw , int stride , int pad ,
 
 **Native result:** `ut_dwconv2d`.
 
-**Call shape [`ut_dwconv2d_alloc`](../tensor.lm2#L1125):**
+**Call shape [`ut_dwconv2d_alloc`](../tensor.lm2#L1154):**
 
 ```lm2
 tensor\utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pad input_bias input_dev)
@@ -1507,11 +1549,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_dwconv2d` | — |
-| `cache` | `@c.ut_dwconv2d_cache` | — |
-| `grad_out` | `@c.ut_tensor` | — |
-| `dW` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
+| `l` | `@ut_dwconv2d` | — |
+| `cache` | `@ut_dwconv2d_cache` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `dW` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_dwconv2d_backward ( ut_dwconv2d * l , ut_dwconv2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -1524,7 +1568,7 @@ ut_tensor * ut_dwconv2d_backward ( ut_dwconv2d * l , ut_dwconv2d_cache * cache ,
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_dwconv2d_backward`](../tensor.lm2#L1361):**
+**Call shape [`ut_dwconv2d_backward`](../tensor.lm2#L1630):**
 
 ```lm2
 tensor\utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW input_db)
@@ -1544,7 +1588,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.ut_dwconv2d_cache` | — |
+| `c` | `@ut_dwconv2d_cache` | — |
 
 ```c
 void ut_dwconv2d_cache_free ( ut_dwconv2d_cache * c )
@@ -1557,7 +1601,7 @@ void ut_dwconv2d_cache_free ( ut_dwconv2d_cache * c )
 
 **Native result:** `void`.
 
-**Call shape [`ut_dwconv2d_cache_free`](../tensor.lm2#L2237):**
+**Call shape [`ut_dwconv2d_cache_free`](../tensor.lm2#L2327):**
 
 ```lm2
 tensor\utensil\ut_dwconv2d_cache_free(input_c)
@@ -1577,9 +1621,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_dwconv2d` | — |
-| `x` | `@c.ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], each channel convolved with its own kh x kw |
-| `cache` | `@c.ut_dwconv2d_cache` | — |
+| `l` | `@ut_dwconv2d` | — |
+| `x` | `@ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], each channel convolved with its own kh x kw |
+| `cache` | `@ut_dwconv2d_cache` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_dwconv2d_forward ( ut_dwconv2d * l , ut_tensor * x , ut_dwconv2d_cache * cache )
@@ -1594,7 +1640,7 @@ filter (no cross-channel mixing) -- the depthwise half of a depthwise- separable
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_dwconv2d_forward`](../tensor.lm2#L1381):**
+**Call shape [`ut_dwconv2d_forward`](../tensor.lm2#L1650):**
 
 ```lm2
 tensor\utensil\ut_dwconv2d_forward(input_l input_x input_cache)
@@ -1612,7 +1658,7 @@ Source: [utensil.h:2221](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_dwconv2d` | — |
+| `l` | `@ut_dwconv2d` | — |
 
 ```c
 void ut_dwconv2d_free ( ut_dwconv2d * l )
@@ -1625,7 +1671,7 @@ void ut_dwconv2d_free ( ut_dwconv2d * l )
 
 **Native result:** `void`.
 
-**Call shape [`ut_dwconv2d_free`](../tensor.lm2#L2224):**
+**Call shape [`ut_dwconv2d_free`](../tensor.lm2#L2314):**
 
 ```lm2
 tensor\utensil\ut_dwconv2d_free(input_l)
@@ -1645,7 +1691,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_exp ( ut_tensor * a )
@@ -1658,7 +1706,7 @@ ut_tensor * ut_exp ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_exp`](../tensor.lm2#L2364):**
+**Call shape [`ut_exp`](../tensor.lm2#L2454):**
 
 ```lm2
 tensor\utensil\ut_exp(input_a)
@@ -1678,7 +1726,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
 
 ```c
 void ut_free ( ut_tensor * t )
@@ -1691,7 +1739,7 @@ void ut_free ( ut_tensor * t )
 
 **Native result:** `void`.
 
-**Call shape [`ut_free`](../tensor.lm2#L2558):**
+**Call shape [`ut_free`](../tensor.lm2#L2648):**
 
 ```lm2
 tensor\utensil\ut_free(input_t)
@@ -1712,9 +1760,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ndim` | `int` | — |
-| `dim` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
-| `data` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
-| `dev` | `c.ut_dev` | — |
+| `dim` | `const_int_ptr` | — |
+| `data` | `const_float_ptr` | — |
+| `dev` | `ut_dev` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_from_data ( int ndim , const int * dim , const float * data , ut_dev dev )
@@ -1727,7 +1777,7 @@ ut_tensor * ut_from_data ( int ndim , const int * dim , const float * data , ut_
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_from_data`](../tensor.lm2#L1008):**
+**Call shape [`ut_from_data`](../tensor.lm2#L1082):**
 
 ```lm2
 tensor\utensil\ut_from_data(input_ndim input_dim input_data input_dev)
@@ -1747,7 +1797,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.ut_tensor` | [N,C,H,W] -> [N,C], averaging each channel over H,W. No cache: backward |
+| `x` | `@ut_tensor` | [N,C,H,W] -> [N,C], averaging each channel over H,W. No cache: backward |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_global_avgpool2d ( ut_tensor * x )
@@ -1764,7 +1816,7 @@ only needs H,W, which the caller already has from x's own shape.
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_global_avgpool2d`](../tensor.lm2#L2591):**
+**Call shape [`ut_global_avgpool2d`](../tensor.lm2#L2681):**
 
 ```lm2
 tensor\utensil\ut_global_avgpool2d(input_x)
@@ -1782,9 +1834,11 @@ Source: [utensil.h:2582](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `grad_out` | `@c.ut_tensor` | — |
+| `grad_out` | `@ut_tensor` | — |
 | `H` | `int` | — |
 | `W` | `int` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_global_avgpool2d_backward ( ut_tensor * grad_out , int H , int W )
@@ -1797,7 +1851,7 @@ ut_tensor * ut_global_avgpool2d_backward ( ut_tensor * grad_out , int H , int W 
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_global_avgpool2d_backward`](../tensor.lm2#L1740):**
+**Call shape [`ut_global_avgpool2d_backward`](../tensor.lm2#L1994):**
 
 ```lm2
 tensor\utensil\ut_global_avgpool2d_backward(input_grad_out input_H input_W)
@@ -1817,7 +1871,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_hardsigmoid ( ut_tensor * a )
@@ -1830,7 +1886,7 @@ ut_tensor * ut_hardsigmoid ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_hardsigmoid`](../tensor.lm2#L2373):**
+**Call shape [`ut_hardsigmoid`](../tensor.lm2#L2463):**
 
 ```lm2
 tensor\utensil\ut_hardsigmoid(input_a)
@@ -1850,7 +1906,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_hardswish ( ut_tensor * a )
@@ -1863,7 +1921,7 @@ ut_tensor * ut_hardswish ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_hardswish`](../tensor.lm2#L2382):**
+**Call shape [`ut_hardswish`](../tensor.lm2#L2472):**
 
 ```lm2
 tensor\utensil\ut_hardswish(input_a)
@@ -1883,11 +1941,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.ut_tensor` | — |
+| `x` | `@ut_tensor` | — |
 | `kh` | `int` | — |
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_im2col ( ut_tensor * x , int kh , int kw , int stride , int pad )
@@ -1900,7 +1960,7 @@ ut_tensor * ut_im2col ( ut_tensor * x , int kh , int kw , int stride , int pad )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_im2col`](../tensor.lm2#L1793):**
+**Call shape [`ut_im2col`](../tensor.lm2#L2047):**
 
 ```lm2
 tensor\utensil\ut_im2col(input_x input_kh input_kw input_stride input_pad)
@@ -1920,8 +1980,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.ut_shape` | — |
-| `idx` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
+| `s` | `ut_shape` | — |
+| `idx` | `const_int_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int ut_index ( ut_shape s , const int * idx )
@@ -1934,7 +1996,7 @@ int ut_index ( ut_shape s , const int * idx )
 
 **Native result:** `int`.
 
-**Call shape [`ut_index`](../tensor.lm2#L972):**
+**Call shape [`ut_index`](../tensor.lm2#L2201):**
 
 ```lm2
 tensor\utensil\ut_index(input_s input_idx)
@@ -1955,7 +2017,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `d` | `int` | — |
-| `dev` | `c.ut_dev` | — |
+| `dev` | `ut_dev` | — |
+
+**LMX result type:** `ut_layernorm`.
 
 ```c
 ut_layernorm ut_layernorm_alloc ( int d , ut_dev dev )
@@ -1968,7 +2032,7 @@ ut_layernorm ut_layernorm_alloc ( int d , ut_dev dev )
 
 **Native result:** `ut_layernorm`.
 
-**Call shape [`ut_layernorm_alloc`](../tensor.lm2#L1057):**
+**Call shape [`ut_layernorm_alloc`](../tensor.lm2#L1274):**
 
 ```lm2
 tensor\utensil\ut_layernorm_alloc(input_d input_dev)
@@ -1988,11 +2052,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_layernorm` | — |
-| `cache` | `@c.ut_layernorm_cache` | — |
-| `grad_out` | `@c.ut_tensor` | — |
-| `dW` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
+| `l` | `@ut_layernorm` | — |
+| `cache` | `@ut_layernorm_cache` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `dW` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_layernorm_backward ( ut_layernorm * l , ut_layernorm_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -2005,7 +2071,7 @@ ut_tensor * ut_layernorm_backward ( ut_layernorm * l , ut_layernorm_cache * cach
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_layernorm_backward`](../tensor.lm2#L1403):**
+**Call shape [`ut_layernorm_backward`](../tensor.lm2#L1672):**
 
 ```lm2
 tensor\utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW input_db)
@@ -2025,7 +2091,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.ut_layernorm_cache` | — |
+| `c` | `@ut_layernorm_cache` | — |
 
 ```c
 void ut_layernorm_cache_free ( ut_layernorm_cache * c )
@@ -2038,7 +2104,7 @@ void ut_layernorm_cache_free ( ut_layernorm_cache * c )
 
 **Native result:** `void`.
 
-**Call shape [`ut_layernorm_cache_free`](../tensor.lm2#L2263):**
+**Call shape [`ut_layernorm_cache_free`](../tensor.lm2#L2353):**
 
 ```lm2
 tensor\utensil\ut_layernorm_cache_free(input_c)
@@ -2058,9 +2124,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_layernorm` | — |
-| `x` | `@c.ut_tensor` | [..., d]  — normalises the last dimension |
-| `cache` | `@c.ut_layernorm_cache` | — |
+| `l` | `@ut_layernorm` | — |
+| `x` | `@ut_tensor` | [..., d]  — normalises the last dimension |
+| `cache` | `@ut_layernorm_cache` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_layernorm_forward ( ut_layernorm * l , ut_tensor * x , ut_layernorm_cache * cache )
@@ -2073,7 +2141,7 @@ ut_tensor * ut_layernorm_forward ( ut_layernorm * l , ut_tensor * x , ut_layerno
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_layernorm_forward`](../tensor.lm2#L1421):**
+**Call shape [`ut_layernorm_forward`](../tensor.lm2#L1690):**
 
 ```lm2
 tensor\utensil\ut_layernorm_forward(input_l input_x input_cache)
@@ -2091,7 +2159,7 @@ Source: [utensil.h:1445](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_layernorm` | — |
+| `l` | `@ut_layernorm` | — |
 
 ```c
 void ut_layernorm_free ( ut_layernorm * l )
@@ -2104,7 +2172,7 @@ void ut_layernorm_free ( ut_layernorm * l )
 
 **Native result:** `void`.
 
-**Call shape [`ut_layernorm_free`](../tensor.lm2#L2250):**
+**Call shape [`ut_layernorm_free`](../tensor.lm2#L2340):**
 
 ```lm2
 tensor\utensil\ut_layernorm_free(input_l)
@@ -2126,8 +2194,10 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `in` | `int` | — |
 | `out` | `int` | — |
-| `bias` | `c.bool` | — |
-| `dev` | `c.ut_dev` | — |
+| `bias` | `native_bool` | — |
+| `dev` | `ut_dev` | — |
+
+**LMX result type:** `ut_linear`.
 
 ```c
 ut_linear ut_linear_alloc ( int in , int out , bool bias , ut_dev dev )
@@ -2140,7 +2210,7 @@ ut_linear ut_linear_alloc ( int in , int out , bool bias , ut_dev dev )
 
 **Native result:** `ut_linear`.
 
-**Call shape [`ut_linear_alloc`](../tensor.lm2#L1077):**
+**Call shape [`ut_linear_alloc`](../tensor.lm2#L1199):**
 
 ```lm2
 tensor\utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
@@ -2160,11 +2230,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_linear` | — |
-| `x` | `@c.ut_tensor` | — |
-| `grad_out` | `@c.ut_tensor` | — |
-| `dW` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
+| `l` | `@ut_linear` | — |
+| `x` | `@ut_tensor` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `dW` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_linear_backward ( ut_linear * l , ut_tensor * x , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -2177,7 +2249,7 @@ ut_tensor * ut_linear_backward ( ut_linear * l , ut_tensor * x , ut_tensor * gra
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_linear_backward`](../tensor.lm2#L1460):**
+**Call shape [`ut_linear_backward`](../tensor.lm2#L1729):**
 
 ```lm2
 tensor\utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_db)
@@ -2197,8 +2269,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_linear` | — |
-| `x` | `@c.ut_tensor` | [B,in], W:[in,out] → out:[B,out] |
+| `l` | `@ut_linear` | — |
+| `x` | `@ut_tensor` | [B,in], W:[in,out] → out:[B,out] |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_linear_forward ( ut_linear * l , ut_tensor * x )
@@ -2213,7 +2287,7 @@ out = x @ W + bias
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_linear_forward`](../tensor.lm2#L1438):**
+**Call shape [`ut_linear_forward`](../tensor.lm2#L1707):**
 
 ```lm2
 tensor\utensil\ut_linear_forward(input_l input_x)
@@ -2231,7 +2305,7 @@ Source: [utensil.h:1337](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_linear` | — |
+| `l` | `@ut_linear` | — |
 
 ```c
 void ut_linear_free ( ut_linear * l )
@@ -2244,7 +2318,7 @@ void ut_linear_free ( ut_linear * l )
 
 **Native result:** `void`.
 
-**Call shape [`ut_linear_free`](../tensor.lm2#L2276):**
+**Call shape [`ut_linear_free`](../tensor.lm2#L2366):**
 
 ```lm2
 tensor\utensil\ut_linear_free(input_l)
@@ -2266,7 +2340,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `in` | `int` | — |
 | `hidden` | `int` | — |
-| `dev` | `c.ut_dev` | — |
+| `dev` | `ut_dev` | — |
+
+**LMX result type:** `ut_lstm`.
 
 ```c
 ut_lstm ut_lstm_alloc ( int in , int hidden , ut_dev dev )
@@ -2281,7 +2357,7 @@ ut_lstm ut_lstm_alloc ( int in , int hidden , ut_dev dev )
 
 **Native result:** `ut_lstm`.
 
-**Call shape [`ut_lstm_alloc`](../tensor.lm2#L1099):**
+**Call shape [`ut_lstm_alloc`](../tensor.lm2#L1221):**
 
 ```lm2
 tensor\utensil\ut_lstm_alloc(input_in input_hidden input_dev)
@@ -2299,16 +2375,16 @@ Source: [utensil.h:1777](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_lstm` | — |
-| `c` | `@c.ut_lstm_cache` | — |
-| `dh` | `@c.ut_tensor` | gradient w.r.t. this step's h (recurrent + any direct consumer). |
-| `dc` | `@c.ut_tensor` | gradient w.r.t. this step's c flowing in from the next step (pass a |
-| `dW_ih` | `@c.ut_tensor` | — |
-| `dW_hh` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
-| `dx` | `@@c.ut_tensor` | — |
-| `dh_prev` | `@@c.ut_tensor` | — |
-| `dc_prev` | `@@c.ut_tensor` | — |
+| `l` | `@ut_lstm` | — |
+| `c` | `@ut_lstm_cache` | — |
+| `dh` | `@ut_tensor` | gradient w.r.t. this step's h (recurrent + any direct consumer). |
+| `dc` | `@ut_tensor` | gradient w.r.t. this step's c flowing in from the next step (pass a |
+| `dW_ih` | `@ut_tensor` | — |
+| `dW_hh` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+| `dx` | `@@ut_tensor` | — |
+| `dh_prev` | `@@ut_tensor` | — |
+| `dc_prev` | `@@ut_tensor` | — |
 
 ```c
 void ut_lstm_backward ( ut_lstm * l , ut_lstm_cache * c , ut_tensor * dh , ut_tensor * dc , ut_tensor * dW_ih , ut_tensor * dW_hh , ut_tensor * db , ut_tensor * * dx , ut_tensor * * dh_prev , ut_tensor * * dc_prev )
@@ -2323,7 +2399,7 @@ zeroed [B,hidden] tensor at the last step of a sequence). Accumulates into dW_ih
 
 **Native result:** `void`.
 
-**Call shape [`ut_lstm_backward`](../tensor.lm2#L1493):**
+**Call shape [`ut_lstm_backward`](../tensor.lm2#L1762):**
 
 ```lm2
 tensor\utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih input_dW_hh input_db input_dx input_dh_prev input_dc_prev)
@@ -2341,12 +2417,14 @@ Source: [utensil.h:1859](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_lstm` | — |
-| `cache` | `@c.ut_lstm_seq_cache` | — |
-| `grad_h_seq` | `@c.ut_tensor` | [T,B,hidden], the external gradient contribution to h at each |
-| `dW_ih` | `@c.ut_tensor` | — |
-| `dW_hh` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
+| `l` | `@ut_lstm` | — |
+| `cache` | `@ut_lstm_seq_cache` | — |
+| `grad_h_seq` | `@ut_tensor` | [T,B,hidden], the external gradient contribution to h at each |
+| `dW_ih` | `@ut_tensor` | — |
+| `dW_hh` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_lstm_backward_seq ( ut_lstm * l , ut_lstm_seq_cache * cache , ut_tensor * grad_h_seq , ut_tensor * dW_ih , ut_tensor * dW_hh , ut_tensor * db )
@@ -2361,7 +2439,7 @@ timestep (zero everywhere except where h_t is actually consumed — e.g. only th
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_lstm_backward_seq`](../tensor.lm2#L1519):**
+**Call shape [`ut_lstm_backward_seq`](../tensor.lm2#L1788):**
 
 ```lm2
 tensor\utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_dW_ih input_dW_hh input_db)
@@ -2379,7 +2457,7 @@ Source: [utensil.h:1981](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.ut_lstm_cache` | — |
+| `c` | `@ut_lstm_cache` | — |
 
 ```c
 void ut_lstm_cache_free ( ut_lstm_cache * c )
@@ -2392,7 +2470,7 @@ void ut_lstm_cache_free ( ut_lstm_cache * c )
 
 **Native result:** `void`.
 
-**Call shape [`ut_lstm_cache_free`](../tensor.lm2#L2302):**
+**Call shape [`ut_lstm_cache_free`](../tensor.lm2#L2392):**
 
 ```lm2
 tensor\utensil\ut_lstm_cache_free(input_c)
@@ -2412,13 +2490,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_lstm` | — |
-| `x_seq` | `@c.ut_tensor` | [T,B,in]. h0/c0: [B,hidden], or NULL for a zero initial state. |
-| `h0` | `@c.ut_tensor` | — |
-| `c0` | `@c.ut_tensor` | — |
-| `cache` | `@c.ut_lstm_seq_cache` | — |
-| `h_n` | `@@c.ut_tensor` | — |
-| `c_n` | `@@c.ut_tensor` | — |
+| `l` | `@ut_lstm` | — |
+| `x_seq` | `@ut_tensor` | [T,B,in]. h0/c0: [B,hidden], or NULL for a zero initial state. |
+| `h0` | `@ut_tensor` | — |
+| `c0` | `@ut_tensor` | — |
+| `cache` | `@ut_lstm_seq_cache` | — |
+| `h_n` | `@@ut_tensor` | — |
+| `c_n` | `@@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_lstm_forward_seq ( ut_lstm * l , ut_tensor * x_seq , ut_tensor * h0 , ut_tensor * c0 , ut_lstm_seq_cache * cache , ut_tensor * * h_n , ut_tensor * * c_n )
@@ -2433,7 +2513,7 @@ cache may be NULL for an inference-only pass (no per-step gate state is kept, sa
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_lstm_forward_seq`](../tensor.lm2#L1548):**
+**Call shape [`ut_lstm_forward_seq`](../tensor.lm2#L1843):**
 
 ```lm2
 tensor\utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_cache input_h_n input_c_n)
@@ -2451,7 +2531,7 @@ Source: [utensil.h:1941](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_lstm` | — |
+| `l` | `@ut_lstm` | — |
 
 ```c
 void ut_lstm_free ( ut_lstm * l )
@@ -2464,7 +2544,7 @@ void ut_lstm_free ( ut_lstm * l )
 
 **Native result:** `void`.
 
-**Call shape [`ut_lstm_free`](../tensor.lm2#L2289):**
+**Call shape [`ut_lstm_free`](../tensor.lm2#L2379):**
 
 ```lm2
 tensor\utensil\ut_lstm_free(input_l)
@@ -2484,7 +2564,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.ut_lstm_seq_cache` | — |
+| `c` | `@ut_lstm_seq_cache` | — |
 
 ```c
 void ut_lstm_seq_cache_free ( ut_lstm_seq_cache * c )
@@ -2497,7 +2577,7 @@ void ut_lstm_seq_cache_free ( ut_lstm_seq_cache * c )
 
 **Native result:** `void`.
 
-**Call shape [`ut_lstm_seq_cache_free`](../tensor.lm2#L2315):**
+**Call shape [`ut_lstm_seq_cache_free`](../tensor.lm2#L2405):**
 
 ```lm2
 tensor\utensil\ut_lstm_seq_cache_free(input_c)
@@ -2517,12 +2597,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@c.ut_lstm` | — |
-| `x` | `@c.ut_tensor` | [B,in], h_prev/c_prev:[B,hidden] -> returns h:[B,hidden], writes new cell |
-| `h_prev` | `@c.ut_tensor` | — |
-| `c_prev` | `@c.ut_tensor` | — |
-| `c_out` | `@@c.ut_tensor` | — |
-| `cache` | `@c.ut_lstm_cache` | — |
+| `l` | `@ut_lstm` | — |
+| `x` | `@ut_tensor` | [B,in], h_prev/c_prev:[B,hidden] -> returns h:[B,hidden], writes new cell |
+| `h_prev` | `@ut_tensor` | — |
+| `c_prev` | `@ut_tensor` | — |
+| `c_out` | `@@ut_tensor` | — |
+| `cache` | `@ut_lstm_cache` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_lstm_step ( ut_lstm * l , ut_tensor * x , ut_tensor * h_prev , ut_tensor * c_prev , ut_tensor * * c_out , ut_lstm_cache * cache )
@@ -2537,7 +2619,7 @@ state into *c_out:[B,hidden] (required; caller owns the returned tensor and typi
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_lstm_step`](../tensor.lm2#L1574):**
+**Call shape [`ut_lstm_step`](../tensor.lm2#L1814):**
 
 ```lm2
 tensor\utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_out input_cache)
@@ -2555,8 +2637,10 @@ Source: [utensil.h:1801](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `b` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+| `b` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_matmul ( ut_tensor * a , ut_tensor * b )
@@ -2569,7 +2653,7 @@ ut_tensor * ut_matmul ( ut_tensor * a , ut_tensor * b )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_matmul`](../tensor.lm2#L2462):**
+**Call shape [`ut_matmul`](../tensor.lm2#L2552):**
 
 ```lm2
 tensor\utensil\ut_matmul(input_a input_b)
@@ -2589,10 +2673,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `b` | `@c.ut_tensor` | — |
-| `ta` | `c.bool` | — |
-| `tb` | `c.bool` | — |
+| `a` | `@ut_tensor` | — |
+| `b` | `@ut_tensor` | — |
+| `ta` | `native_bool` | — |
+| `tb` | `native_bool` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 static ut_tensor * ut_matmul_t ( ut_tensor * a , ut_tensor * b , bool ta , bool tb )
@@ -2605,7 +2691,7 @@ static ut_tensor * ut_matmul_t ( ut_tensor * a , ut_tensor * b , bool ta , bool 
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_matmul_t`](../tensor.lm2#L1896):**
+**Call shape [`ut_matmul_t`](../tensor.lm2#L2170):**
 
 ```lm2
 tensor\utensil\ut_matmul_t(input_a input_b input_ta input_tb)
@@ -2625,12 +2711,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], max over each kh x kw window per channel |
+| `x` | `@ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], max over each kh x kw window per channel |
 | `kh` | `int` | — |
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
-| `cache` | `@c.ut_maxpool2d_cache` | — |
+| `cache` | `@ut_maxpool2d_cache` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_maxpool2d ( ut_tensor * x , int kh , int kw , int stride , int pad , ut_maxpool2d_cache * cache )
@@ -2643,7 +2731,7 @@ ut_tensor * ut_maxpool2d ( ut_tensor * x , int kh , int kw , int stride , int pa
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_maxpool2d`](../tensor.lm2#L1876):**
+**Call shape [`ut_maxpool2d`](../tensor.lm2#L2130):**
 
 ```lm2
 tensor\utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad input_cache)
@@ -2661,8 +2749,10 @@ Source: [utensil.h:2642](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cache` | `@c.ut_maxpool2d_cache` | — |
-| `grad_out` | `@c.ut_tensor` | — |
+| `cache` | `@ut_maxpool2d_cache` | — |
+| `grad_out` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_maxpool2d_backward ( ut_maxpool2d_cache * cache , ut_tensor * grad_out )
@@ -2675,7 +2765,7 @@ ut_tensor * ut_maxpool2d_backward ( ut_maxpool2d_cache * cache , ut_tensor * gra
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_maxpool2d_backward`](../tensor.lm2#L1590):**
+**Call shape [`ut_maxpool2d_backward`](../tensor.lm2#L1859):**
 
 ```lm2
 tensor\utensil\ut_maxpool2d_backward(input_cache input_grad_out)
@@ -2695,7 +2785,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.ut_maxpool2d_cache` | — |
+| `c` | `@ut_maxpool2d_cache` | — |
 
 ```c
 void ut_maxpool2d_cache_free ( ut_maxpool2d_cache * c )
@@ -2708,7 +2798,7 @@ void ut_maxpool2d_cache_free ( ut_maxpool2d_cache * c )
 
 **Native result:** `void`.
 
-**Call shape [`ut_maxpool2d_cache_free`](../tensor.lm2#L2328):**
+**Call shape [`ut_maxpool2d_cache_free`](../tensor.lm2#L2418):**
 
 ```lm2
 tensor\utensil\ut_maxpool2d_cache_free(input_c)
@@ -2728,13 +2818,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@`.
+
 ```c
 void * ut_metal_ctx ( void )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`ut_metal_ctx`](../tensor.lm2#L2120):**
+**Call shape [`ut_metal_ctx`](../tensor.lm2#L2210):**
 
 ```lm2
 tensor\utensil\ut_metal_ctx()
@@ -2754,9 +2846,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pred` | `@c.ut_tensor` | — |
-| `target` | `@c.ut_tensor` | — |
-| `grad_in` | `@c.ut_tensor` | — |
+| `pred` | `@ut_tensor` | — |
+| `target` | `@ut_tensor` | — |
+| `grad_in` | `@ut_tensor` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float ut_mse ( ut_tensor * pred , ut_tensor * target , ut_tensor * grad_in )
@@ -2769,7 +2863,7 @@ float ut_mse ( ut_tensor * pred , ut_tensor * target , ut_tensor * grad_in )
 
 **Native result:** `float`.
 
-**Call shape [`ut_mse`](../tensor.lm2#L2524):**
+**Call shape [`ut_mse`](../tensor.lm2#L2614):**
 
 ```lm2
 tensor\utensil\ut_mse(input_pred input_target input_grad_in)
@@ -2789,8 +2883,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `b` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+| `b` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_mul ( ut_tensor * a , ut_tensor * b )
@@ -2803,7 +2899,7 @@ ut_tensor * ut_mul ( ut_tensor * a , ut_tensor * b )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_mul`](../tensor.lm2#L2472):**
+**Call shape [`ut_mul`](../tensor.lm2#L2562):**
 
 ```lm2
 tensor\utensil\ut_mul(input_a input_b)
@@ -2823,7 +2919,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_neg ( ut_tensor * a )
@@ -2836,7 +2934,7 @@ ut_tensor * ut_neg ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_neg`](../tensor.lm2#L2391):**
+**Call shape [`ut_neg`](../tensor.lm2#L2481):**
 
 ```lm2
 tensor\utensil\ut_neg(input_a)
@@ -2860,7 +2958,9 @@ The retained source has no individual prose comment for this declaration. The si
 | `dim` | `@int` | — |
 | `mean` | `float` | — |
 | `stddev` | `float` | — |
-| `dev` | `c.ut_dev` | — |
+| `dev` | `ut_dev` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_randn ( int ndim , int * dim , float mean , float stddev , ut_dev dev )
@@ -2873,7 +2973,7 @@ ut_tensor * ut_randn ( int ndim , int * dim , float mean , float stddev , ut_dev
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_randn`](../tensor.lm2#L1200):**
+**Call shape [`ut_randn`](../tensor.lm2#L1243):**
 
 ```lm2
 tensor\utensil\ut_randn(input_ndim input_dim input_mean input_stddev input_dev)
@@ -2893,7 +2993,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_relu ( ut_tensor * a )
@@ -2906,7 +3008,7 @@ ut_tensor * ut_relu ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_relu`](../tensor.lm2#L2400):**
+**Call shape [`ut_relu`](../tensor.lm2#L2490):**
 
 ```lm2
 tensor\utensil\ut_relu(input_a)
@@ -2926,7 +3028,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_relu6 ( ut_tensor * a )
@@ -2939,7 +3043,7 @@ ut_tensor * ut_relu6 ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_relu6`](../tensor.lm2#L2409):**
+**Call shape [`ut_relu6`](../tensor.lm2#L2499):**
 
 ```lm2
 tensor\utensil\ut_relu6(input_a)
@@ -2959,8 +3063,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `grad_out` | `@c.ut_tensor` | — |
-| `fwd_input` | `@c.ut_tensor` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `fwd_input` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_relu6_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
@@ -2973,7 +3079,7 @@ ut_tensor * ut_relu6_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_relu6_backward`](../tensor.lm2#L2497):**
+**Call shape [`ut_relu6_backward`](../tensor.lm2#L2587):**
 
 ```lm2
 tensor\utensil\ut_relu6_backward(input_grad_out input_fwd_input)
@@ -2993,8 +3099,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `grad_out` | `@c.ut_tensor` | — |
-| `fwd_input` | `@c.ut_tensor` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `fwd_input` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_relu_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
@@ -3007,7 +3115,7 @@ ut_tensor * ut_relu_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_relu_backward`](../tensor.lm2#L2507):**
+**Call shape [`ut_relu_backward`](../tensor.lm2#L2597):**
 
 ```lm2
 tensor\utensil\ut_relu_backward(input_grad_out input_fwd_input)
@@ -3027,9 +3135,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
 | `ndim` | `int` | — |
-| `dims` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
+| `dims` | `const_int_ptr` | — |
 
 ```c
 void ut_reshape ( ut_tensor * t , int ndim , const int * dims )
@@ -3042,7 +3150,7 @@ void ut_reshape ( ut_tensor * t , int ndim , const int * dims )
 
 **Native result:** `void`.
 
-**Call shape [`ut_reshape`](../tensor.lm2#L1722):**
+**Call shape [`ut_reshape`](../tensor.lm2#L1976):**
 
 ```lm2
 tensor\utensil\ut_reshape(input_t input_ndim input_dims)
@@ -3062,7 +3170,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_retain ( ut_tensor * t )
@@ -3075,7 +3185,7 @@ ut_tensor * ut_retain ( ut_tensor * t )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_retain`](../tensor.lm2#L2546):**
+**Call shape [`ut_retain`](../tensor.lm2#L2636):**
 
 ```lm2
 tensor\utensil\ut_retain(input_t)
@@ -3095,8 +3205,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
 | `s` | `float` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_scale ( ut_tensor * a , float s )
@@ -3109,7 +3221,7 @@ ut_tensor * ut_scale ( ut_tensor * a , float s )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_scale`](../tensor.lm2#L1672):**
+**Call shape [`ut_scale`](../tensor.lm2#L1926):**
 
 ```lm2
 tensor\utensil\ut_scale(input_a input_s)
@@ -3129,10 +3241,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `@@c.ut_tensor` | — |
+| `params` | `@@ut_tensor` | — |
 | `n` | `int` | — |
 | `lr` | `float` | — |
 | `mom` | `float` | — |
+
+**LMX result type:** `ut_sgd`.
 
 ```c
 ut_sgd ut_sgd_alloc ( ut_tensor * * params , int n , float lr , float mom )
@@ -3145,7 +3259,7 @@ ut_sgd ut_sgd_alloc ( ut_tensor * * params , int n , float lr , float mom )
 
 **Native result:** `ut_sgd`.
 
-**Call shape [`ut_sgd_alloc`](../tensor.lm2#L2085):**
+**Call shape [`ut_sgd_alloc`](../tensor.lm2#L1443):**
 
 ```lm2
 tensor\utensil\ut_sgd_alloc(input_params input_n input_lr input_mom)
@@ -3165,7 +3279,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `o` | `@c.ut_sgd` | — |
+| `o` | `@ut_sgd` | — |
 
 ```c
 void ut_sgd_free ( ut_sgd * o )
@@ -3178,7 +3292,7 @@ void ut_sgd_free ( ut_sgd * o )
 
 **Native result:** `void`.
 
-**Call shape [`ut_sgd_free`](../tensor.lm2#L2341):**
+**Call shape [`ut_sgd_free`](../tensor.lm2#L2431):**
 
 ```lm2
 tensor\utensil\ut_sgd_free(input_o)
@@ -3198,7 +3312,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `o` | `@c.ut_sgd` | — |
+| `o` | `@ut_sgd` | — |
 | `clip` | `float` | — |
 
 ```c
@@ -3212,7 +3326,7 @@ void ut_sgd_step ( ut_sgd * o , float clip )
 
 **Native result:** `void`.
 
-**Call shape [`ut_sgd_step`](../tensor.lm2#L1605):**
+**Call shape [`ut_sgd_step`](../tensor.lm2#L1874):**
 
 ```lm2
 tensor\utensil\ut_sgd_step(input_o input_clip)
@@ -3232,7 +3346,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `o` | `@c.ut_sgd` | — |
+| `o` | `@ut_sgd` | — |
 
 ```c
 void ut_sgd_zero ( ut_sgd * o )
@@ -3245,7 +3359,7 @@ void ut_sgd_zero ( ut_sgd * o )
 
 **Native result:** `void`.
 
-**Call shape [`ut_sgd_zero`](../tensor.lm2#L2350):**
+**Call shape [`ut_sgd_zero`](../tensor.lm2#L2440):**
 
 ```lm2
 tensor\utensil\ut_sgd_zero(input_o)
@@ -3266,7 +3380,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ndim` | `int` | — |
-| `dim` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
+| `dim` | `const_int_ptr` | — |
+
+**LMX result type:** `ut_shape`.
 
 ```c
 ut_shape ut_shape_new ( int ndim , const int * dim )
@@ -3279,7 +3395,7 @@ ut_shape ut_shape_new ( int ndim , const int * dim )
 
 **Native result:** `ut_shape`.
 
-**Call shape [`ut_shape_new`](../tensor.lm2#L988):**
+**Call shape [`ut_shape_new`](../tensor.lm2#L1062):**
 
 ```lm2
 tensor\utensil\ut_shape_new(input_ndim input_dim)
@@ -3299,7 +3415,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_sigmoid ( ut_tensor * a )
@@ -3312,7 +3430,7 @@ ut_tensor * ut_sigmoid ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_sigmoid`](../tensor.lm2#L2418):**
+**Call shape [`ut_sigmoid`](../tensor.lm2#L2508):**
 
 ```lm2
 tensor\utensil\ut_sigmoid(input_a)
@@ -3332,8 +3450,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
 | `dim` | `int` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_softmax ( ut_tensor * t , int dim )
@@ -3346,7 +3466,7 @@ ut_tensor * ut_softmax ( ut_tensor * t , int dim )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_softmax`](../tensor.lm2#L1688):**
+**Call shape [`ut_softmax`](../tensor.lm2#L1942):**
 
 ```lm2
 tensor\utensil\ut_softmax(input_t input_dim)
@@ -3366,8 +3486,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `b` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+| `b` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_sub ( ut_tensor * a , ut_tensor * b )
@@ -3380,7 +3502,7 @@ ut_tensor * ut_sub ( ut_tensor * a , ut_tensor * b )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_sub`](../tensor.lm2#L2482):**
+**Call shape [`ut_sub`](../tensor.lm2#L2572):**
 
 ```lm2
 tensor\utensil\ut_sub(input_a input_b)
@@ -3400,7 +3522,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
 
 ```c
 void ut_sync_cpu ( ut_tensor * t )
@@ -3413,7 +3535,7 @@ void ut_sync_cpu ( ut_tensor * t )
 
 **Native result:** `void`.
 
-**Call shape [`ut_sync_cpu`](../tensor.lm2#L2567):**
+**Call shape [`ut_sync_cpu`](../tensor.lm2#L2657):**
 
 ```lm2
 tensor\utensil\ut_sync_cpu(input_t)
@@ -3433,7 +3555,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
 
 ```c
 void ut_sync_gpu ( ut_tensor * t )
@@ -3446,7 +3568,7 @@ void ut_sync_gpu ( ut_tensor * t )
 
 **Native result:** `void`.
 
-**Call shape [`ut_sync_gpu`](../tensor.lm2#L2576):**
+**Call shape [`ut_sync_gpu`](../tensor.lm2#L2666):**
 
 ```lm2
 tensor\utensil\ut_sync_gpu(input_t)
@@ -3466,7 +3588,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_tanh ( ut_tensor * a )
@@ -3479,7 +3603,7 @@ ut_tensor * ut_tanh ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_tanh`](../tensor.lm2#L2427):**
+**Call shape [`ut_tanh`](../tensor.lm2#L2517):**
 
 ```lm2
 tensor\utensil\ut_tanh(input_a)
@@ -3499,8 +3623,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
-| `dev` | `c.ut_dev` | — |
+| `t` | `@ut_tensor` | — |
+| `dev` | `ut_dev` | — |
 
 ```c
 void ut_to_device ( ut_tensor * t , ut_dev dev )
@@ -3513,7 +3637,7 @@ void ut_to_device ( ut_tensor * t , ut_dev dev )
 
 **Native result:** `void`.
 
-**Call shape [`ut_to_device`](../tensor.lm2#L1656):**
+**Call shape [`ut_to_device`](../tensor.lm2#L2185):**
 
 ```lm2
 tensor\utensil\ut_to_device(input_t input_dev)
@@ -3533,9 +3657,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
 | `dim0` | `int` | — |
 | `dim1` | `int` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_transpose ( ut_tensor * t , int dim0 , int dim1 )
@@ -3548,7 +3674,7 @@ ut_tensor * ut_transpose ( ut_tensor * t , int dim0 , int dim1 )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_transpose`](../tensor.lm2#L1757):**
+**Call shape [`ut_transpose`](../tensor.lm2#L2011):**
 
 ```lm2
 tensor\utensil\ut_transpose(input_t input_dim0 input_dim1)
@@ -3568,9 +3694,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
 | `ndim` | `int` | — |
-| `dim` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
+| `dim` | `const_int_ptr` | — |
+
+**LMX result type:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_view ( ut_tensor * t , int ndim , const int * dim )
@@ -3583,7 +3711,7 @@ ut_tensor * ut_view ( ut_tensor * t , int ndim , const int * dim )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape [`ut_view`](../tensor.lm2#L1706):**
+**Call shape [`ut_view`](../tensor.lm2#L1960):**
 
 ```lm2
 tensor\utensil\ut_view(input_t input_ndim input_dim)

@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.yxml_t` | — |
+| `arg1` | `@yxml_t` | — |
+
+**Тип результата LMX:** `yxml_ret_t`.
 
 ```c
 yxml_ret_t yxml_eof ( yxml_t * )
@@ -21,9 +23,9 @@ yxml_ret_t yxml_eof ( yxml_t * )
 
 Может вызываться после того, как в yxml_parse() был передан последний символ. Возвращает YXML_OK, если документ XML действителен, и YXML_EEOF в противном случае. Использование этой function на самом деле не обязательно, но ее можно использовать для обнаружения документов, которые заканчиваются неправильно. В частности, возвращается ошибка, когда документ XML не содержит (полный) корневой элемент или когда документ заканчивается в комментарии или инструкции обработки.
 
-**Native result:** `yxml_ret_t`.
+**Нативный результат:** `yxml_ret_t`.
 
-**Форма вызова [`yxml_eof`](../document.lm2#L62396):**
+**Форма вызова [`yxml_eof`](../document.lm2#L68797):**
 
 ```lm2
 document\markup\yxml\yxml_eof(input_arg1)
@@ -41,7 +43,7 @@ document\markup\yxml\yxml_eof(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.yxml_t` | — |
+| `arg1` | `@yxml_t` | — |
 | `arg2` | `@` | — |
 | `arg3` | `size_t` | — |
 
@@ -49,9 +51,9 @@ document\markup\yxml\yxml_eof(input_arg1)
 void yxml_init ( yxml_t * , void * , size_t )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`yxml_init`](../document.lm2#L62382):**
+**Форма вызова [`yxml_init`](../document.lm2#L68783):**
 
 ```lm2
 document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
@@ -71,16 +73,18 @@ document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.yxml_t` | — |
+| `arg1` | `@yxml_t` | — |
 | `arg2` | `int` | — |
+
+**Тип результата LMX:** `yxml_ret_t`.
 
 ```c
 yxml_ret_t yxml_parse ( yxml_t * , int )
 ```
 
-**Native result:** `yxml_ret_t`.
+**Нативный результат:** `yxml_ret_t`.
 
-**Форма вызова [`yxml_parse`](../document.lm2#L62369):**
+**Форма вызова [`yxml_parse`](../document.lm2#L68770):**
 
 ```lm2
 document\markup\yxml\yxml_parse(input_arg1 input_arg2)
@@ -100,8 +104,10 @@ document\markup\yxml\yxml_parse(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.yxml_t` | — |
-| `s` | `c.lmx_documents_yxml_readonly_char_ab82662916` | — |
+| `x` | `@yxml_t` | — |
+| `s` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static inline size_t yxml_symlen ( yxml_t * x , const char * s )
@@ -109,9 +115,9 @@ static inline size_t yxml_symlen ( yxml_t * x , const char * s )
 
 Возвращает длину имени элемента (x->elem), имени атрибута (x->attr) или имени PI (x->pi). Эту function следует использовать только непосредственно после того, как token YXML_ELEMSTART, YXML_ATTRSTART  или YXML_PISTART (соответственно) были возвращены function yxml_parse(), вызов ее в любое другое время может не дать правильных результатов. Эту function также не следует использовать для string, отличных от x->elem, x->attr или x->pi.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`yxml_symlen`](../document.lm2#L62357):**
+**Форма вызова [`yxml_symlen`](../document.lm2#L68758):**
 
 ```lm2
 document\markup\yxml\yxml_symlen(input_x input_s)

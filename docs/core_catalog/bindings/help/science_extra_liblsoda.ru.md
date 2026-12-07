@@ -13,10 +13,12 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
+| `ctx` | `@struct_lsoda_context_t` | — |
 | `y` | `@double` | — |
 | `t` | `@double` | — |
 | `tout` | `double` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout )
@@ -24,9 +26,9 @@ int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout
 
 интегрировать от t к tout в context ctx.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lsoda`](../math.lm2#L34932):**
+**Форма вызова [`lsoda`](../math.lm2#L37582):**
 
 ```lm2
 math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
@@ -44,11 +46,13 @@ math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `@struct_lsoda_context_t`.
+
 ```c
 struct lsoda_context_t * lsoda_create_ctx ( )
 ```
 
-**Native result:** `struct lsoda_context_t *`.
+**Нативный результат:** `struct lsoda_context_t *`.
 
 **Форма вызова `lsoda_create_ctx`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -64,11 +68,13 @@ struct lsoda_context_t * lsoda_create_ctx ( )
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `@struct_lsoda_opt_t`.
+
 ```c
 struct lsoda_opt_t * lsoda_create_opt ( )
 ```
 
-**Native result:** `struct lsoda_opt_t *`.
+**Нативный результат:** `struct lsoda_opt_t *`.
 
 **Форма вызова `lsoda_create_opt`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -84,7 +90,7 @@ struct lsoda_opt_t * lsoda_create_opt ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
+| `ctx` | `@struct_lsoda_context_t` | — |
 
 ```c
 void lsoda_free ( struct lsoda_context_t * ctx )
@@ -92,9 +98,9 @@ void lsoda_free ( struct lsoda_context_t * ctx )
 
 Уничтожьте context, обратите внимание, что memory, содержащая context, не освобождается, поскольку это может быть автоматическая переменная в stack вызывающего объекта.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lsoda_free`](../math.lm2#L34900):**
+**Форма вызова [`lsoda_free`](../math.lm2#L37606):**
 
 ```lm2
 math\ode\liblsoda\lsoda_free(input_ctx)
@@ -112,15 +118,15 @@ math\ode\liblsoda\lsoda_free(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `c.lmx_science_extra_liblsoda_struct_lsoda_opt_t_8f30ed7455` | — |
+| `opt` | `@struct_lsoda_opt_t` | — |
 
 ```c
 void lsoda_free_opt ( struct lsoda_opt_t * opt )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lsoda_free_opt`](../math.lm2#L34915):**
+**Форма вызова [`lsoda_free_opt`](../math.lm2#L37621):**
 
 ```lm2
 math\ode\liblsoda\lsoda_free_opt(input_opt)
@@ -140,8 +146,10 @@ math\ode\liblsoda\lsoda_free_opt(input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
-| `opt` | `c.lmx_science_extra_liblsoda_struct_lsoda_opt_t_8f30ed7455` | — |
+| `ctx` | `@struct_lsoda_context_t` | — |
+| `opt` | `@struct_lsoda_opt_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lsoda_prepare ( struct lsoda_context_t * ctx , struct lsoda_opt_t * opt )
@@ -151,9 +159,9 @@ int lsoda_prepare ( struct lsoda_context_t * ctx , struct lsoda_opt_t * opt )
 
 обратите внимание, что context можно повторно использовать для решения различных проблем, в этом случае вызовите lsoda_reset, прежде чем начинать решать новую проблему с помощью lsoda.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lsoda_prepare`](../math.lm2#L34945):**
+**Форма вызова [`lsoda_prepare`](../math.lm2#L37595):**
 
 ```lm2
 math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
@@ -171,7 +179,7 @@ math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
+| `ctx` | `@struct_lsoda_context_t` | — |
 
 ```c
 void lsoda_reset ( struct lsoda_context_t * ctx )
@@ -182,9 +190,9 @@ void lsoda_reset ( struct lsoda_context_t * ctx )
 Все параметры сохраняются, новое memory allocation не производится.
 эта function просто сбрасывает все внутренние переменные к значениям по умолчанию.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lsoda_reset`](../math.lm2#L34906):**
+**Форма вызова [`lsoda_reset`](../math.lm2#L37612):**
 
 ```lm2
 math\ode\liblsoda\lsoda_reset(input_ctx)

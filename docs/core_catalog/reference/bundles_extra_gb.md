@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/bundles_extra_gb.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\config](../bindings/document.lm2#L21187) · [fs](../bindings/fs.lm2#L1674) · [hash](../bindings/hash.lm2#L413) · [os](../bindings/os.lm2#L1564) · [os\memory](../bindings/os.lm2#L3702) · [os\path](../bindings/os.lm2#L5204) · [os\thread](../bindings/os.lm2#L9024) · [os\time](../bindings/os.lm2#L11347) · [random](../bindings/random.lm2#L225) · [seq](../bindings/seq.lm2#L2022) · [text](../bindings/text.lm2#L2955) · [text\unicode](../bindings/text.lm2#L8579).
+Адаптеры: [document\config](../bindings/document.lm2#L22619) · [fs](../bindings/fs.lm2#L2044) · [hash](../bindings/hash.lm2#L533) · [os](../bindings/os.lm2#L2014) · [os\memory](../bindings/os.lm2#L4681) · [os\path](../bindings/os.lm2#L6423) · [os\thread](../bindings/os.lm2#L11163) · [os\time](../bindings/os.lm2#L14016) · [random](../bindings/random.lm2#L315) · [seq](../bindings/seq.lm2#L2383) · [text](../bindings/text.lm2#L3224) · [text\unicode](../bindings/text.lm2#L9930).
 
 Версия: `gb.h 0.33 + gb_ini.h 0.93`.
 Записей: **585**; кандидатов вызова: **294**; scalar prototypes: **0**.

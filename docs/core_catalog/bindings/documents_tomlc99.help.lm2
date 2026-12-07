@@ -4,6 +4,7 @@ C99Help_documents_tomlc99:
     []char: component "documents:tomlc99"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/documents_tomlc99.lmx"
     []char: methodGuide "help/documents_tomlc99.md#method-capi_f17a05b71ce615c8"
     Brief:
@@ -41,7 +42,7 @@ C99Help_documents_tomlc99:
     ---
     Examples:
         usage:
-            c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e: arr
+            @document\config\tomlc99\const_toml_array_t: arr
             return: int
             run:
                 return: document\config\toml_array_nelem(arr)
@@ -54,10 +55,10 @@ C99Help_documents_tomlc99:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Count the three elements in values = [1, 2, 3]."
         behavior:
-            c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e: arr
+            @document\config\tomlc99\const_toml_array_t: arr
             return: int
             check:
-                c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e: input00_00 arr
+                @document\config\tomlc99\const_toml_array_t: input00_00 arr
                 int: actual00 C99Help_documents_tomlc99\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0

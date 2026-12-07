@@ -13,17 +13,19 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `@c.sqlite3` | — |
+| `db` | `@sqlite3` | — |
 | `pzErrMsg` | `@@char` | — |
-| `pApi` | `c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2` | — |
+| `pApi` | `@const_sqlite3_api_routines` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SQLITE_VEC_API int sqlite3_vec_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vec_init`](../db.lm2#L26082):**
+**Форма вызова [`sqlite3_vec_init`](../db.lm2#L31556):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
@@ -43,17 +45,19 @@ db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `@c.sqlite3` | — |
+| `db` | `@sqlite3` | — |
 | `pzErrMsg` | `@@char` | — |
-| `pApi` | `c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2` | — |
+| `pApi` | `@const_sqlite3_api_routines` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SQLITE_VEC_API int sqlite3_vec_numpy_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vec_numpy_init`](../db.lm2#L26089):**
+**Форма вызова [`sqlite3_vec_numpy_init`](../db.lm2#L31563):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
@@ -73,17 +77,19 @@ db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pA
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `@c.sqlite3` | — |
+| `db` | `@sqlite3` | — |
 | `pzErrMsg` | `@@char` | — |
-| `pApi` | `c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2` | — |
+| `pApi` | `@const_sqlite3_api_routines` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SQLITE_VEC_API int sqlite3_vec_static_blobs_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vec_static_blobs_init`](../db.lm2#L26096):**
+**Форма вызова [`sqlite3_vec_static_blobs_init`](../db.lm2#L31570):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)

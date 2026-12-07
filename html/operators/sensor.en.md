@@ -13,7 +13,7 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
 | Fusion | [Help](../../docs/core_catalog/bindings/control_extra_fusion.help.lm2) | [Adapters](../../docs/core_catalog/bindings/sensor.lm2#L5) | Inertial-sensor orientation estimation and vector/quaternion math. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/sensor.lm2#L745) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/sensor.lm2#L915) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Contents
 
@@ -31,11 +31,11 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 | `data`, `num_values` | Output float array and its capacity in elements. |
 | `count` | Destination for the device count in the returned list. |
 
-- [`sensor\CloseSensor`](../../docs/core_catalog/bindings/sensor.lm2#L885)
+- [`sensor\CloseSensor`](../../docs/core_catalog/bindings/sensor.lm2#L1095)
 
   Close a sensor previously opened with SDL_OpenSensor().
 
-  **Call shape [`SDL_CloseSensor`](../../docs/core_catalog/bindings/sensor.lm2#L885):**
+  **Call shape [`SDL_CloseSensor`](../../docs/core_catalog/bindings/sensor.lm2#L1095):**
 
   ```lm2
   sensor\sdl\CloseSensor(input_sensor)
@@ -47,14 +47,14 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6550226b781facf6).
 
-- [`sensor\GetSensorData`](../../docs/core_catalog/bindings/sensor.lm2#L811)
+- [`sensor\GetSensorData`](../../docs/core_catalog/bindings/sensor.lm2#L1021)
 
   Get the current state of an opened sensor.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetSensorData`](../../docs/core_catalog/bindings/sensor.lm2#L811):**
+  **Call shape [`SDL_GetSensorData`](../../docs/core_catalog/bindings/sensor.lm2#L1021):**
 
   ```lm2
   sensor\sdl\GetSensorData(input_sensor input_data input_num_values)
@@ -66,14 +66,14 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_35fbd87682928b01).
 
-- [`sensor\GetSensorFromID`](../../docs/core_catalog/bindings/sensor.lm2#L788)
+- [`sensor\GetSensorFromID`](../../docs/core_catalog/bindings/sensor.lm2#L988)
 
   Return the SDL_Sensor associated with an instance ID.
 
   **Result:** an SDL_Sensor object or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_GetSensorFromID`](../../docs/core_catalog/bindings/sensor.lm2#L788):**
+  **Call shape [`SDL_GetSensorFromID`](../../docs/core_catalog/bindings/sensor.lm2#L988):**
 
   ```lm2
   sensor\sdl\GetSensorFromID(input_instance_id)
@@ -85,14 +85,14 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_950165937fc50292).
 
-- [`sensor\GetSensorID`](../../docs/core_catalog/bindings/sensor.lm2#L843)
+- [`sensor\GetSensorID`](../../docs/core_catalog/bindings/sensor.lm2#L1053)
 
   Get the instance ID of a sensor.
 
   **Result:** the sensor instance ID, or 0 on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_GetSensorID`](../../docs/core_catalog/bindings/sensor.lm2#L843):**
+  **Call shape [`SDL_GetSensorID`](../../docs/core_catalog/bindings/sensor.lm2#L1053):**
 
   ```lm2
   sensor\sdl\GetSensorID(input_sensor)
@@ -104,14 +104,14 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a17c09194c9795fe).
 
-- [`sensor\GetSensorName`](../../docs/core_catalog/bindings/sensor.lm2#L865)
+- [`sensor\GetSensorName`](../../docs/core_catalog/bindings/sensor.lm2#L1075)
 
   Get the implementation dependent name of a sensor.
 
   **Result:** the sensor name or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetSensorName`](../../docs/core_catalog/bindings/sensor.lm2#L865):**
+  **Call shape [`SDL_GetSensorName`](../../docs/core_catalog/bindings/sensor.lm2#L1075):**
 
   ```lm2
   sensor\sdl\GetSensorName(input_sensor)
@@ -123,13 +123,13 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4a8f8ae1dc5b9b3f).
 
-- [`sensor\GetSensorNameForID`](../../docs/core_catalog/bindings/sensor.lm2#L766)
+- [`sensor\GetSensorNameForID`](../../docs/core_catalog/bindings/sensor.lm2#L966)
 
   Get the implementation dependent name of a sensor.
 
   **Result:** the sensor name, or NULL if `instance_id` is not valid.
 
-  **Call shape [`SDL_GetSensorNameForID`](../../docs/core_catalog/bindings/sensor.lm2#L766):**
+  **Call shape [`SDL_GetSensorNameForID`](../../docs/core_catalog/bindings/sensor.lm2#L966):**
 
   ```lm2
   sensor\sdl\GetSensorNameForID(input_instance_id)
@@ -141,13 +141,13 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8966b99c8352ffa6).
 
-- [`sensor\GetSensorNonPortableType`](../../docs/core_catalog/bindings/sensor.lm2#L876)
+- [`sensor\GetSensorNonPortableType`](../../docs/core_catalog/bindings/sensor.lm2#L1086)
 
   Get the platform dependent type of a sensor.
 
   **Result:** the sensor platform dependent type, or -1 if `sensor` is NULL.
 
-  **Call shape [`SDL_GetSensorNonPortableType`](../../docs/core_catalog/bindings/sensor.lm2#L876):**
+  **Call shape [`SDL_GetSensorNonPortableType`](../../docs/core_catalog/bindings/sensor.lm2#L1086):**
 
   ```lm2
   sensor\sdl\GetSensorNonPortableType(input_sensor)
@@ -159,14 +159,14 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7b5a7a1707768e01).
 
-- [`sensor\GetSensorNonPortableTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L777)
+- [`sensor\GetSensorNonPortableTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L977)
 
   Get the platform dependent type of a sensor.
 
   **Result:** the sensor platform dependent type, or -1 if `instance_id` is not
   valid.
 
-  **Call shape [`SDL_GetSensorNonPortableTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L777):**
+  **Call shape [`SDL_GetSensorNonPortableTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L977):**
 
   ```lm2
   sensor\sdl\GetSensorNonPortableTypeForID(input_instance_id)
@@ -178,14 +178,14 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79f4dfc052322398).
 
-- [`sensor\GetSensorProperties`](../../docs/core_catalog/bindings/sensor.lm2#L832)
+- [`sensor\GetSensorProperties`](../../docs/core_catalog/bindings/sensor.lm2#L1042)
 
   Get the properties associated with a sensor.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetSensorProperties`](../../docs/core_catalog/bindings/sensor.lm2#L832):**
+  **Call shape [`SDL_GetSensorProperties`](../../docs/core_catalog/bindings/sensor.lm2#L1042):**
 
   ```lm2
   sensor\sdl\GetSensorProperties(input_sensor)
@@ -197,14 +197,14 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f36eeb82a091742d).
 
-- [`sensor\GetSensorType`](../../docs/core_catalog/bindings/sensor.lm2#L854)
+- [`sensor\GetSensorType`](../../docs/core_catalog/bindings/sensor.lm2#L1064)
 
   Get the type of a sensor.
 
   **Result:** the SDL_SensorType type, or `SDL_SENSOR_INVALID` if `sensor` is
   NULL.
 
-  **Call shape [`SDL_GetSensorType`](../../docs/core_catalog/bindings/sensor.lm2#L854):**
+  **Call shape [`SDL_GetSensorType`](../../docs/core_catalog/bindings/sensor.lm2#L1064):**
 
   ```lm2
   sensor\sdl\GetSensorType(input_sensor)
@@ -216,14 +216,14 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cc37b95b3eb3c10d).
 
-- [`sensor\GetSensorTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L755)
+- [`sensor\GetSensorTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L955)
 
   Get the type of a sensor.
 
   **Result:** the SDL_SensorType, or `SDL_SENSOR_INVALID` if `instance_id` is
   not valid.
 
-  **Call shape [`SDL_GetSensorTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L755):**
+  **Call shape [`SDL_GetSensorTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L955):**
 
   ```lm2
   sensor\sdl\GetSensorTypeForID(input_instance_id)
@@ -235,7 +235,7 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00f401ece934abd5).
 
-- [`sensor\GetSensors`](../../docs/core_catalog/bindings/sensor.lm2#L898)
+- [`sensor\GetSensors`](../../docs/core_catalog/bindings/sensor.lm2#L1108)
 
   Get a list of currently connected sensors.
 
@@ -243,7 +243,7 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetSensors`](../../docs/core_catalog/bindings/sensor.lm2#L898):**
+  **Call shape [`SDL_GetSensors`](../../docs/core_catalog/bindings/sensor.lm2#L1108):**
 
   ```lm2
   sensor\sdl\GetSensors(input_count)
@@ -255,14 +255,14 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b052d524ffee5cf5).
 
-- [`sensor\OpenSensor`](../../docs/core_catalog/bindings/sensor.lm2#L795)
+- [`sensor\OpenSensor`](../../docs/core_catalog/bindings/sensor.lm2#L995)
 
   Open a sensor for use.
 
   **Result:** an SDL_Sensor object or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_OpenSensor`](../../docs/core_catalog/bindings/sensor.lm2#L795):**
+  **Call shape [`SDL_OpenSensor`](../../docs/core_catalog/bindings/sensor.lm2#L995):**
 
   ```lm2
   sensor\sdl\OpenSensor(input_instance_id)
@@ -274,11 +274,11 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e1136487c5b20fe1).
 
-- [`sensor\UpdateSensors`](../../docs/core_catalog/bindings/sensor.lm2#L820)
+- [`sensor\UpdateSensors`](../../docs/core_catalog/bindings/sensor.lm2#L1030)
 
   Update the current state of the open sensors.
 
-  **Call shape [`SDL_UpdateSensors`](../../docs/core_catalog/bindings/sensor.lm2#L820):**
+  **Call shape [`SDL_UpdateSensors`](../../docs/core_catalog/bindings/sensor.lm2#L1030):**
 
   ```lm2
   sensor\sdl\UpdateSensors()
@@ -303,13 +303,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 | `uncalibrated`, `misalignment`, `sensitivity`, `offset`, `softIronMatrix`, `hardIronOffset` | Raw vector and calibration parameters: misalignment/soft-iron matrices, sensitivity and offsets. |
 | `convention` | NWU, ENU or NED coordinate convention. |
 
-- [`sensor\FusionAhrsGetEarthAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L81)
+- [`sensor\FusionAhrsGetEarthAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L181)
 
   Returns the earth acceleration.
 
   **Result:** Earth acceleration in g.
 
-  **Call shape [`FusionAhrsGetEarthAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L81):**
+  **Call shape [`FusionAhrsGetEarthAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L181):**
 
   ```lm2
   sensor\fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
@@ -321,13 +321,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_42ea576fdd179681).
 
-- [`sensor\FusionAhrsGetFlags`](../../docs/core_catalog/bindings/sensor.lm2#L48)
+- [`sensor\FusionAhrsGetFlags`](../../docs/core_catalog/bindings/sensor.lm2#L148)
 
   Returns the flags.
 
   **Result:** Flags.
 
-  **Call shape [`FusionAhrsGetFlags`](../../docs/core_catalog/bindings/sensor.lm2#L48):**
+  **Call shape [`FusionAhrsGetFlags`](../../docs/core_catalog/bindings/sensor.lm2#L148):**
 
   ```lm2
   sensor\fusion\FusionAhrsGetFlags(input_ahrs)
@@ -339,13 +339,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_8e43735e0344f0a3).
 
-- [`sensor\FusionAhrsGetGravity`](../../docs/core_catalog/bindings/sensor.lm2#L88)
+- [`sensor\FusionAhrsGetGravity`](../../docs/core_catalog/bindings/sensor.lm2#L188)
 
   Returns the direction of gravity.
 
   **Result:** Direction of gravity as a unit vector.
 
-  **Call shape [`FusionAhrsGetGravity`](../../docs/core_catalog/bindings/sensor.lm2#L88):**
+  **Call shape [`FusionAhrsGetGravity`](../../docs/core_catalog/bindings/sensor.lm2#L188):**
 
   ```lm2
   sensor\fusion\FusionAhrsGetGravity(input_ahrs)
@@ -357,13 +357,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be1318cb7cc1a833).
 
-- [`sensor\FusionAhrsGetInternalStates`](../../docs/core_catalog/bindings/sensor.lm2#L59)
+- [`sensor\FusionAhrsGetInternalStates`](../../docs/core_catalog/bindings/sensor.lm2#L159)
 
   Returns the internal states.
 
   **Result:** Internal states.
 
-  **Call shape [`FusionAhrsGetInternalStates`](../../docs/core_catalog/bindings/sensor.lm2#L59):**
+  **Call shape [`FusionAhrsGetInternalStates`](../../docs/core_catalog/bindings/sensor.lm2#L159):**
 
   ```lm2
   sensor\fusion\FusionAhrsGetInternalStates(input_ahrs)
@@ -375,13 +375,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_31623832b395a578).
 
-- [`sensor\FusionAhrsGetLinearAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L95)
+- [`sensor\FusionAhrsGetLinearAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L195)
 
   Returns the linear acceleration.
 
   **Result:** Linear acceleration in g.
 
-  **Call shape [`FusionAhrsGetLinearAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L95):**
+  **Call shape [`FusionAhrsGetLinearAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L195):**
 
   ```lm2
   sensor\fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
@@ -393,13 +393,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_3271a64aea65db7a).
 
-- [`sensor\FusionAhrsGetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L70)
+- [`sensor\FusionAhrsGetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L170)
 
   Returns the quaternion.
 
   **Result:** Quaternion.
 
-  **Call shape [`FusionAhrsGetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L70):**
+  **Call shape [`FusionAhrsGetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L170):**
 
   ```lm2
   sensor\fusion\FusionAhrsGetQuaternion(input_ahrs)
@@ -411,11 +411,11 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_5e37f6e3b0ff843b).
 
-- [`sensor\FusionAhrsInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L13)
+- [`sensor\FusionAhrsInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L43)
 
   Initialises the AHRS structure.
 
-  **Call shape [`FusionAhrsInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L13):**
+  **Call shape [`FusionAhrsInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L43):**
 
   ```lm2
   sensor\fusion\FusionAhrsInitialise(input_ahrs)
@@ -427,11 +427,11 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_c67c71481b79fcca).
 
-- [`sensor\FusionAhrsRestart`](../../docs/core_catalog/bindings/sensor.lm2#L19)
+- [`sensor\FusionAhrsRestart`](../../docs/core_catalog/bindings/sensor.lm2#L49)
 
   Restarts the AHRS algorithm.
 
-  **Call shape [`FusionAhrsRestart`](../../docs/core_catalog/bindings/sensor.lm2#L19):**
+  **Call shape [`FusionAhrsRestart`](../../docs/core_catalog/bindings/sensor.lm2#L49):**
 
   ```lm2
   sensor\fusion\FusionAhrsRestart(input_ahrs)
@@ -443,11 +443,11 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_7ff3f79cec07aebb).
 
-- [`sensor\FusionAhrsSetHeading`](../../docs/core_catalog/bindings/sensor.lm2#L446)
+- [`sensor\FusionAhrsSetHeading`](../../docs/core_catalog/bindings/sensor.lm2#L628)
 
   Sets the heading.
 
-  **Call shape [`FusionAhrsSetHeading`](../../docs/core_catalog/bindings/sensor.lm2#L446):**
+  **Call shape [`FusionAhrsSetHeading`](../../docs/core_catalog/bindings/sensor.lm2#L628):**
 
   ```lm2
   sensor\fusion\FusionAhrsSetHeading(input_ahrs input_heading)
@@ -459,11 +459,11 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_f5c7bea81bbc53e6).
 
-- [`sensor\FusionAhrsSetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L470)
+- [`sensor\FusionAhrsSetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L570)
 
   Sets the quaternion.
 
-  **Call shape [`FusionAhrsSetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L470):**
+  **Call shape [`FusionAhrsSetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L570):**
 
   ```lm2
   sensor\fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
@@ -475,11 +475,11 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_9fa27daae68e38bf).
 
-- [`sensor\FusionAhrsSetSamplePeriod`](../../docs/core_catalog/bindings/sensor.lm2#L458)
+- [`sensor\FusionAhrsSetSamplePeriod`](../../docs/core_catalog/bindings/sensor.lm2#L640)
 
   Sets the sample period. The sample period must be approximately equal to the current settings. This function is intended to be called before each algorithm update to compensate for gyroscope sample clock errors.
 
-  **Call shape [`FusionAhrsSetSamplePeriod`](../../docs/core_catalog/bindings/sensor.lm2#L458):**
+  **Call shape [`FusionAhrsSetSamplePeriod`](../../docs/core_catalog/bindings/sensor.lm2#L640):**
 
   ```lm2
   sensor\fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
@@ -491,11 +491,11 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_e44944b8c962200d).
 
-- [`sensor\FusionAhrsSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L388)
+- [`sensor\FusionAhrsSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L558)
 
   Sets the settings.
 
-  **Call shape [`FusionAhrsSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L388):**
+  **Call shape [`FusionAhrsSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L558):**
 
   ```lm2
   sensor\fusion\FusionAhrsSetSettings(input_ahrs input_settings)
@@ -507,11 +507,11 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_59fca9fc6c8a3e2f).
 
-- [`sensor\FusionAhrsSkipStartup`](../../docs/core_catalog/bindings/sensor.lm2#L26)
+- [`sensor\FusionAhrsSkipStartup`](../../docs/core_catalog/bindings/sensor.lm2#L56)
 
   Skips startup. This function is intended to be called before the first algorithm update when the initial orientation is already known.
 
-  **Call shape [`FusionAhrsSkipStartup`](../../docs/core_catalog/bindings/sensor.lm2#L26):**
+  **Call shape [`FusionAhrsSkipStartup`](../../docs/core_catalog/bindings/sensor.lm2#L56):**
 
   ```lm2
   sensor\fusion\FusionAhrsSkipStartup(input_ahrs)
@@ -523,11 +523,11 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_78a42c12935d4572).
 
-- [`sensor\FusionAhrsUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L404)
+- [`sensor\FusionAhrsUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L600)
 
   Updates the AHRS algorithm using the gyroscope, accelerometer, and magnetometer.
 
-  **Call shape [`FusionAhrsUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L404):**
+  **Call shape [`FusionAhrsUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L600):**
 
   ```lm2
   sensor\fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer input_magnetometer)
@@ -539,11 +539,11 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_1cd9124b3ec908f2).
 
-- [`sensor\FusionAhrsUpdateExternalHeading`](../../docs/core_catalog/bindings/sensor.lm2#L420)
+- [`sensor\FusionAhrsUpdateExternalHeading`](../../docs/core_catalog/bindings/sensor.lm2#L616)
 
   Updates the AHRS algorithm using the gyroscope, accelerometer, and an external measurement of heading.
 
-  **Call shape [`FusionAhrsUpdateExternalHeading`](../../docs/core_catalog/bindings/sensor.lm2#L420):**
+  **Call shape [`FusionAhrsUpdateExternalHeading`](../../docs/core_catalog/bindings/sensor.lm2#L616):**
 
   ```lm2
   sensor\fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_accelerometer input_heading)
@@ -555,11 +555,11 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_8c2330c4add6a873).
 
-- [`sensor\FusionAhrsUpdateNoMagnetometer`](../../docs/core_catalog/bindings/sensor.lm2#L434)
+- [`sensor\FusionAhrsUpdateNoMagnetometer`](../../docs/core_catalog/bindings/sensor.lm2#L584)
 
   Updates the AHRS algorithm using the gyroscope and accelerometer.
 
-  **Call shape [`FusionAhrsUpdateNoMagnetometer`](../../docs/core_catalog/bindings/sensor.lm2#L434):**
+  **Call shape [`FusionAhrsUpdateNoMagnetometer`](../../docs/core_catalog/bindings/sensor.lm2#L584):**
 
   ```lm2
   sensor\fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_accelerometer)
@@ -571,13 +571,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_54055d5cdb39db85).
 
-- [`sensor\FusionBiasGetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L107)
+- [`sensor\FusionBiasGetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L227)
 
   Returns the gyroscope offset.
 
   **Result:** Gyroscope offset in degrees per second.
 
-  **Call shape [`FusionBiasGetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L107):**
+  **Call shape [`FusionBiasGetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L227):**
 
   ```lm2
   sensor\fusion\FusionBiasGetOffset(input_bias)
@@ -589,11 +589,11 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be0112f7c0cc6633).
 
-- [`sensor\FusionBiasInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L36)
+- [`sensor\FusionBiasInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L76)
 
   Initialises the bias structure.
 
-  **Call shape [`FusionBiasInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L36):**
+  **Call shape [`FusionBiasInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L76):**
 
   ```lm2
   sensor\fusion\FusionBiasInitialise(input_bias)
@@ -605,11 +605,11 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_34fbc5f6932b6c23).
 
-- [`sensor\FusionBiasSetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L497)
+- [`sensor\FusionBiasSetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L679)
 
   Sets the gyroscope offset.
 
-  **Call shape [`FusionBiasSetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L497):**
+  **Call shape [`FusionBiasSetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L679):**
 
   ```lm2
   sensor\fusion\FusionBiasSetOffset(input_bias input_offset)
@@ -621,11 +621,11 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_9162f777b693ce80).
 
-- [`sensor\FusionBiasSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L509)
+- [`sensor\FusionBiasSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L667)
 
   Sets the settings.
 
-  **Call shape [`FusionBiasSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L509):**
+  **Call shape [`FusionBiasSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L667):**
 
   ```lm2
   sensor\fusion\FusionBiasSetSettings(input_bias input_settings)
@@ -637,13 +637,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_dbfb7945985828c5).
 
-- [`sensor\FusionBiasUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L485)
+- [`sensor\FusionBiasUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L655)
 
   Updates the bias algorithm and returns the offset-corrected gyroscope. This function must be called for every gyroscope sample at the configured sample rate.
 
   **Result:** Offset-corrected gyroscope in degrees per second.
 
-  **Call shape [`FusionBiasUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L485):**
+  **Call shape [`FusionBiasUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L655):**
 
   ```lm2
   sensor\fusion\FusionBiasUpdate(input_bias input_gyroscope)
@@ -655,13 +655,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_59c9f5d3e31cdfd0).
 
-- [`sensor\FusionCompass`](../../docs/core_catalog/bindings/sensor.lm2#L643)
+- [`sensor\FusionCompass`](../../docs/core_catalog/bindings/sensor.lm2#L799)
 
   Calculates magnetic heading.
 
   **Result:** Magnetic heading in degrees.
 
-  **Call shape [`FusionCompass`](../../docs/core_catalog/bindings/sensor.lm2#L643):**
+  **Call shape [`FusionCompass`](../../docs/core_catalog/bindings/sensor.lm2#L799):**
 
   ```lm2
   sensor\fusion\FusionCompass(input_accelerometer input_magnetometer input_convention)
@@ -673,13 +673,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_6a728d8d6d52e9bc).
 
-- [`sensor\FusionModelInertial`](../../docs/core_catalog/bindings/sensor.lm2#L599)
+- [`sensor\FusionModelInertial`](../../docs/core_catalog/bindings/sensor.lm2#L769)
 
   Gyroscope and accelerometer sensor model.
 
   **Result:** Calibrated gyroscope or accelerometer.
 
-  **Call shape [`FusionModelInertial`](../../docs/core_catalog/bindings/sensor.lm2#L599):**
+  **Call shape [`FusionModelInertial`](../../docs/core_catalog/bindings/sensor.lm2#L769):**
 
   ```lm2
   sensor\fusion\FusionModelInertial(input_uncalibrated input_misalignment input_sensitivity input_offset)
@@ -691,13 +691,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_aa61c5d1e387690f).
 
-- [`sensor\FusionModelMagnetic`](../../docs/core_catalog/bindings/sensor.lm2#L581)
+- [`sensor\FusionModelMagnetic`](../../docs/core_catalog/bindings/sensor.lm2#L751)
 
   Magnetometer sensor model.
 
   **Result:** Calibrated magnetometer.
 
-  **Call shape [`FusionModelMagnetic`](../../docs/core_catalog/bindings/sensor.lm2#L581):**
+  **Call shape [`FusionModelMagnetic`](../../docs/core_catalog/bindings/sensor.lm2#L751):**
 
   ```lm2
   sensor\fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_hardIronOffset)
@@ -718,13 +718,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 | `s`, `value`, `x` | Scalar multiplier or numeric-operation input. |
 | `degrees`, `radians` | Angle in degrees/radians for explicit unit conversion. |
 
-- [`sensor\FusionArcSin`](../../docs/core_catalog/bindings/sensor.lm2#L364)
+- [`sensor\FusionArcSin`](../../docs/core_catalog/bindings/sensor.lm2#L534)
 
   Returns the arc sine of a value. Out of range values are clamped to avoid a NaN result.
 
   **Result:** Arc sine of the value.
 
-  **Call shape [`FusionArcSin`](../../docs/core_catalog/bindings/sensor.lm2#L364):**
+  **Call shape [`FusionArcSin`](../../docs/core_catalog/bindings/sensor.lm2#L534):**
 
   ```lm2
   sensor\fusion\FusionArcSin(input_value)
@@ -736,7 +736,7 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_b18000eeb1985988).
 
-- [`sensor\FusionDegreesToRadians`](../../docs/core_catalog/bindings/sensor.lm2#L342)
+- [`sensor\FusionDegreesToRadians`](../../docs/core_catalog/bindings/sensor.lm2#L512)
 
   Converts degrees to radians.
 
@@ -750,7 +750,7 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   Source-grounded example from the component help. Expected result: 3.141592653589793. Execution: NOT_RUN.
 
-  **Call shape [`FusionDegreesToRadians`](../../docs/core_catalog/bindings/sensor.lm2#L342):**
+  **Call shape [`FusionDegreesToRadians`](../../docs/core_catalog/bindings/sensor.lm2#L512):**
 
   ```lm2
   sensor\fusion\FusionDegreesToRadians(input_degrees)
@@ -762,13 +762,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_dfee8ba25a523c7d).
 
-- [`sensor\FusionFastInverseSqrt`](../../docs/core_catalog/bindings/sensor.lm2#L376)
+- [`sensor\FusionFastInverseSqrt`](../../docs/core_catalog/bindings/sensor.lm2#L546)
 
   Calculates the reciprocal of the square root. See https://pizer.wordpress.com/2008/10/12/fast-inverse-square-root/
 
   **Result:** Reciprocal of the square root of x.
 
-  **Call shape [`FusionFastInverseSqrt`](../../docs/core_catalog/bindings/sensor.lm2#L376):**
+  **Call shape [`FusionFastInverseSqrt`](../../docs/core_catalog/bindings/sensor.lm2#L546):**
 
   ```lm2
   sensor\fusion\FusionFastInverseSqrt(input_x)
@@ -780,13 +780,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_ec8de1bb8135359f).
 
-- [`sensor\FusionMatrixMultiply`](../../docs/core_catalog/bindings/sensor.lm2#L523)
+- [`sensor\FusionMatrixMultiply`](../../docs/core_catalog/bindings/sensor.lm2#L693)
 
   Returns the multiplication of a matrix and a vector: M * v.
 
   **Result:** Multiplication of a matrix and a vector.
 
-  **Call shape [`FusionMatrixMultiply`](../../docs/core_catalog/bindings/sensor.lm2#L523):**
+  **Call shape [`FusionMatrixMultiply`](../../docs/core_catalog/bindings/sensor.lm2#L693):**
 
   ```lm2
   sensor\fusion\FusionMatrixMultiply(input_m input_v)
@@ -798,13 +798,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_759132bf635fd23f).
 
-- [`sensor\FusionMatrixScale`](../../docs/core_catalog/bindings/sensor.lm2#L537)
+- [`sensor\FusionMatrixScale`](../../docs/core_catalog/bindings/sensor.lm2#L707)
 
   Returns a scaled matrix.
 
   **Result:** Scaled matrix.
 
-  **Call shape [`FusionMatrixScale`](../../docs/core_catalog/bindings/sensor.lm2#L537):**
+  **Call shape [`FusionMatrixScale`](../../docs/core_catalog/bindings/sensor.lm2#L707):**
 
   ```lm2
   sensor\fusion\FusionMatrixScale(input_m input_s)
@@ -816,13 +816,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_4d7830d7412f265f).
 
-- [`sensor\FusionQuaternionAdd`](../../docs/core_catalog/bindings/sensor.lm2#L133)
+- [`sensor\FusionQuaternionAdd`](../../docs/core_catalog/bindings/sensor.lm2#L283)
 
   Returns the sum of two quaternions.
 
   **Result:** Sum of two quaternions.
 
-  **Call shape [`FusionQuaternionAdd`](../../docs/core_catalog/bindings/sensor.lm2#L133):**
+  **Call shape [`FusionQuaternionAdd`](../../docs/core_catalog/bindings/sensor.lm2#L283):**
 
   ```lm2
   sensor\fusion\FusionQuaternionAdd(input_a input_b)
@@ -834,13 +834,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_b4c472f1e46a1b36).
 
-- [`sensor\FusionQuaternionHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L141)
+- [`sensor\FusionQuaternionHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L291)
 
   Returns the Hadamard (element-wise) product.
 
   **Result:** Hadamard (element-wise) product.
 
-  **Call shape [`FusionQuaternionHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L141):**
+  **Call shape [`FusionQuaternionHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L291):**
 
   ```lm2
   sensor\fusion\FusionQuaternionHadamard(input_a input_b)
@@ -852,13 +852,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_72c8501d62a919ac).
 
-- [`sensor\FusionQuaternionNorm`](../../docs/core_catalog/bindings/sensor.lm2#L193)
+- [`sensor\FusionQuaternionNorm`](../../docs/core_catalog/bindings/sensor.lm2#L343)
 
   Returns the quaternion norm.
 
   **Result:** Quaternion norm.
 
-  **Call shape [`FusionQuaternionNorm`](../../docs/core_catalog/bindings/sensor.lm2#L193):**
+  **Call shape [`FusionQuaternionNorm`](../../docs/core_catalog/bindings/sensor.lm2#L343):**
 
   ```lm2
   sensor\fusion\FusionQuaternionNorm(input_q)
@@ -870,13 +870,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_201b67b38aa81548).
 
-- [`sensor\FusionQuaternionNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L200)
+- [`sensor\FusionQuaternionNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L350)
 
   Returns the quaternion norm squared.
 
   **Result:** Quaternion norm squared.
 
-  **Call shape [`FusionQuaternionNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L200):**
+  **Call shape [`FusionQuaternionNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L350):**
 
   ```lm2
   sensor\fusion\FusionQuaternionNormSquared(input_q)
@@ -888,13 +888,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_75befd6da64c69ed).
 
-- [`sensor\FusionQuaternionNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L182)
+- [`sensor\FusionQuaternionNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L332)
 
   Returns the normalised quaternion.
 
   **Result:** Normalised quaternion.
 
-  **Call shape [`FusionQuaternionNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L182):**
+  **Call shape [`FusionQuaternionNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L332):**
 
   ```lm2
   sensor\fusion\FusionQuaternionNormalise(input_q)
@@ -906,13 +906,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_57cacfb8e74f78b1).
 
-- [`sensor\FusionQuaternionProduct`](../../docs/core_catalog/bindings/sensor.lm2#L149)
+- [`sensor\FusionQuaternionProduct`](../../docs/core_catalog/bindings/sensor.lm2#L299)
 
   Returns the quaternion product: a * b.
 
   **Result:** Quaternion product.
 
-  **Call shape [`FusionQuaternionProduct`](../../docs/core_catalog/bindings/sensor.lm2#L149):**
+  **Call shape [`FusionQuaternionProduct`](../../docs/core_catalog/bindings/sensor.lm2#L299):**
 
   ```lm2
   sensor\fusion\FusionQuaternionProduct(input_a input_b)
@@ -924,13 +924,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_6ae9c3e734513099).
 
-- [`sensor\FusionQuaternionScale`](../../docs/core_catalog/bindings/sensor.lm2#L565)
+- [`sensor\FusionQuaternionScale`](../../docs/core_catalog/bindings/sensor.lm2#L735)
 
   Returns a scaled quaternion.
 
   **Result:** Scaled quaternion.
 
-  **Call shape [`FusionQuaternionScale`](../../docs/core_catalog/bindings/sensor.lm2#L565):**
+  **Call shape [`FusionQuaternionScale`](../../docs/core_catalog/bindings/sensor.lm2#L735):**
 
   ```lm2
   sensor\fusion\FusionQuaternionScale(input_q input_s)
@@ -942,13 +942,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_9555842eeb11ffbf).
 
-- [`sensor\FusionQuaternionSum`](../../docs/core_catalog/bindings/sensor.lm2#L207)
+- [`sensor\FusionQuaternionSum`](../../docs/core_catalog/bindings/sensor.lm2#L357)
 
   Returns the sum of the elements.
 
   **Result:** Sum of the elements.
 
-  **Call shape [`FusionQuaternionSum`](../../docs/core_catalog/bindings/sensor.lm2#L207):**
+  **Call shape [`FusionQuaternionSum`](../../docs/core_catalog/bindings/sensor.lm2#L357):**
 
   ```lm2
   sensor\fusion\FusionQuaternionSum(input_q)
@@ -960,13 +960,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_2cf6f6c42310e9ac).
 
-- [`sensor\FusionQuaternionToEuler`](../../docs/core_catalog/bindings/sensor.lm2#L160)
+- [`sensor\FusionQuaternionToEuler`](../../docs/core_catalog/bindings/sensor.lm2#L310)
 
   Converts a quaternion to Euler angles.
 
   **Result:** Euler angles.
 
-  **Call shape [`FusionQuaternionToEuler`](../../docs/core_catalog/bindings/sensor.lm2#L160):**
+  **Call shape [`FusionQuaternionToEuler`](../../docs/core_catalog/bindings/sensor.lm2#L310):**
 
   ```lm2
   sensor\fusion\FusionQuaternionToEuler(input_q)
@@ -978,13 +978,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_03c4e193bdcaf6ff).
 
-- [`sensor\FusionQuaternionToMatrix`](../../docs/core_catalog/bindings/sensor.lm2#L171)
+- [`sensor\FusionQuaternionToMatrix`](../../docs/core_catalog/bindings/sensor.lm2#L321)
 
   Converts a quaternion to a rotation matrix.
 
   **Result:** Rotation matrix.
 
-  **Call shape [`FusionQuaternionToMatrix`](../../docs/core_catalog/bindings/sensor.lm2#L171):**
+  **Call shape [`FusionQuaternionToMatrix`](../../docs/core_catalog/bindings/sensor.lm2#L321):**
 
   ```lm2
   sensor\fusion\FusionQuaternionToMatrix(input_q)
@@ -996,13 +996,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_e0e0ed3c0b0faf65).
 
-- [`sensor\FusionQuaternionVectorProduct`](../../docs/core_catalog/bindings/sensor.lm2#L551)
+- [`sensor\FusionQuaternionVectorProduct`](../../docs/core_catalog/bindings/sensor.lm2#L721)
 
   Returns the quaternion-vector product: q * v. The vector is treated as a quaternion with w = 0.
 
   **Result:** Quaternion-vector product.
 
-  **Call shape [`FusionQuaternionVectorProduct`](../../docs/core_catalog/bindings/sensor.lm2#L551):**
+  **Call shape [`FusionQuaternionVectorProduct`](../../docs/core_catalog/bindings/sensor.lm2#L721):**
 
   ```lm2
   sensor\fusion\FusionQuaternionVectorProduct(input_q input_v)
@@ -1014,13 +1014,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be35048c3fefb59e).
 
-- [`sensor\FusionRadiansToDegrees`](../../docs/core_catalog/bindings/sensor.lm2#L353)
+- [`sensor\FusionRadiansToDegrees`](../../docs/core_catalog/bindings/sensor.lm2#L523)
 
   Converts radians to degrees.
 
   **Result:** Degrees.
 
-  **Call shape [`FusionRadiansToDegrees`](../../docs/core_catalog/bindings/sensor.lm2#L353):**
+  **Call shape [`FusionRadiansToDegrees`](../../docs/core_catalog/bindings/sensor.lm2#L523):**
 
   ```lm2
   sensor\fusion\FusionRadiansToDegrees(input_radians)
@@ -1032,13 +1032,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_35c7a1c25d1d4f6d).
 
-- [`sensor\FusionVectorAdd`](../../docs/core_catalog/bindings/sensor.lm2#L233)
+- [`sensor\FusionVectorAdd`](../../docs/core_catalog/bindings/sensor.lm2#L403)
 
   Returns the sum of two vectors.
 
   **Result:** Sum of two vectors.
 
-  **Call shape [`FusionVectorAdd`](../../docs/core_catalog/bindings/sensor.lm2#L233):**
+  **Call shape [`FusionVectorAdd`](../../docs/core_catalog/bindings/sensor.lm2#L403):**
 
   ```lm2
   sensor\fusion\FusionVectorAdd(input_a input_b)
@@ -1050,13 +1050,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_c7ea014fad2437f9).
 
-- [`sensor\FusionVectorCross`](../../docs/core_catalog/bindings/sensor.lm2#L241)
+- [`sensor\FusionVectorCross`](../../docs/core_catalog/bindings/sensor.lm2#L411)
 
   Returns the cross product: a cross b.
 
   **Result:** Cross product.
 
-  **Call shape [`FusionVectorCross`](../../docs/core_catalog/bindings/sensor.lm2#L241):**
+  **Call shape [`FusionVectorCross`](../../docs/core_catalog/bindings/sensor.lm2#L411):**
 
   ```lm2
   sensor\fusion\FusionVectorCross(input_a input_b)
@@ -1068,13 +1068,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_7889087a92396a4d).
 
-- [`sensor\FusionVectorDot`](../../docs/core_catalog/bindings/sensor.lm2#L283)
+- [`sensor\FusionVectorDot`](../../docs/core_catalog/bindings/sensor.lm2#L440)
 
   Returns the dot product.
 
   **Result:** Dot product.
 
-  **Call shape [`FusionVectorDot`](../../docs/core_catalog/bindings/sensor.lm2#L283):**
+  **Call shape [`FusionVectorDot`](../../docs/core_catalog/bindings/sensor.lm2#L440):**
 
   ```lm2
   sensor\fusion\FusionVectorDot(input_a input_b)
@@ -1086,13 +1086,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_b6b28cbf2b9567e5).
 
-- [`sensor\FusionVectorEqual`](../../docs/core_catalog/bindings/sensor.lm2#L270)
+- [`sensor\FusionVectorEqual`](../../docs/core_catalog/bindings/sensor.lm2#L453)
 
   Returns true if the vectors are equal.
 
   **Result:** True if the vectors are equal.
 
-  **Call shape [`FusionVectorEqual`](../../docs/core_catalog/bindings/sensor.lm2#L270):**
+  **Call shape [`FusionVectorEqual`](../../docs/core_catalog/bindings/sensor.lm2#L453):**
 
   ```lm2
   sensor\fusion\FusionVectorEqual(input_a input_b)
@@ -1104,13 +1104,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_44f740c921eef6bc).
 
-- [`sensor\FusionVectorHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L249)
+- [`sensor\FusionVectorHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L419)
 
   Returns the Hadamard (element-wise) product.
 
   **Result:** Hadamard (element-wise) product.
 
-  **Call shape [`FusionVectorHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L249):**
+  **Call shape [`FusionVectorHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L419):**
 
   ```lm2
   sensor\fusion\FusionVectorHadamard(input_a input_b)
@@ -1122,13 +1122,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_20d9d586701c5734).
 
-- [`sensor\FusionVectorIsZero`](../../docs/core_catalog/bindings/sensor.lm2#L305)
+- [`sensor\FusionVectorIsZero`](../../docs/core_catalog/bindings/sensor.lm2#L500)
 
   Returns true if the vector is zero.
 
   **Result:** True if the vector is zero.
 
-  **Call shape [`FusionVectorIsZero`](../../docs/core_catalog/bindings/sensor.lm2#L305):**
+  **Call shape [`FusionVectorIsZero`](../../docs/core_catalog/bindings/sensor.lm2#L500):**
 
   ```lm2
   sensor\fusion\FusionVectorIsZero(input_v)
@@ -1140,13 +1140,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_dae2363464d74ddf).
 
-- [`sensor\FusionVectorNorm`](../../docs/core_catalog/bindings/sensor.lm2#L316)
+- [`sensor\FusionVectorNorm`](../../docs/core_catalog/bindings/sensor.lm2#L475)
 
   Returns the vector magnitude.
 
   **Result:** Vector magnitude.
 
-  **Call shape [`FusionVectorNorm`](../../docs/core_catalog/bindings/sensor.lm2#L316):**
+  **Call shape [`FusionVectorNorm`](../../docs/core_catalog/bindings/sensor.lm2#L475):**
 
   ```lm2
   sensor\fusion\FusionVectorNorm(input_v)
@@ -1158,13 +1158,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_a9bea39014c06d51).
 
-- [`sensor\FusionVectorNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L323)
+- [`sensor\FusionVectorNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L482)
 
   Returns the vector magnitude squared.
 
   **Result:** Vector magnitude squared.
 
-  **Call shape [`FusionVectorNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L323):**
+  **Call shape [`FusionVectorNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L482):**
 
   ```lm2
   sensor\fusion\FusionVectorNormSquared(input_v)
@@ -1176,13 +1176,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_a94df8d27e4f179c).
 
-- [`sensor\FusionVectorNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L294)
+- [`sensor\FusionVectorNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L464)
 
   Returns the normalised vector.
 
   **Result:** Normalised vector.
 
-  **Call shape [`FusionVectorNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L294):**
+  **Call shape [`FusionVectorNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L464):**
 
   ```lm2
   sensor\fusion\FusionVectorNormalise(input_v)
@@ -1194,13 +1194,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_0b84d7006acb1d6e).
 
-- [`sensor\FusionVectorScale`](../../docs/core_catalog/bindings/sensor.lm2#L627)
+- [`sensor\FusionVectorScale`](../../docs/core_catalog/bindings/sensor.lm2#L813)
 
   Returns a scaled vector.
 
   **Result:** Scaled vector.
 
-  **Call shape [`FusionVectorScale`](../../docs/core_catalog/bindings/sensor.lm2#L627):**
+  **Call shape [`FusionVectorScale`](../../docs/core_catalog/bindings/sensor.lm2#L813):**
 
   ```lm2
   sensor\fusion\FusionVectorScale(input_v input_s)
@@ -1212,13 +1212,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be8af8241c0f719e).
 
-- [`sensor\FusionVectorSubtract`](../../docs/core_catalog/bindings/sensor.lm2#L257)
+- [`sensor\FusionVectorSubtract`](../../docs/core_catalog/bindings/sensor.lm2#L427)
 
   Returns the subtraction of two vectors: a - b.
 
   **Result:** Subtraction of two vectors.
 
-  **Call shape [`FusionVectorSubtract`](../../docs/core_catalog/bindings/sensor.lm2#L257):**
+  **Call shape [`FusionVectorSubtract`](../../docs/core_catalog/bindings/sensor.lm2#L427):**
 
   ```lm2
   sensor\fusion\FusionVectorSubtract(input_a input_b)
@@ -1230,13 +1230,13 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_76a3850b6af6b646).
 
-- [`sensor\FusionVectorSum`](../../docs/core_catalog/bindings/sensor.lm2#L330)
+- [`sensor\FusionVectorSum`](../../docs/core_catalog/bindings/sensor.lm2#L489)
 
   Returns the sum of the elements.
 
   **Result:** Sum of the elements.
 
-  **Call shape [`FusionVectorSum`](../../docs/core_catalog/bindings/sensor.lm2#L330):**
+  **Call shape [`FusionVectorSum`](../../docs/core_catalog/bindings/sensor.lm2#L489):**
 
   ```lm2
   sensor\fusion\FusionVectorSum(input_v)
@@ -1256,7 +1256,7 @@ Convert 180 degrees to radians.
 ```lm2
 Examples:
     usage:
-        c.lmx_control_extra_fusion_readonly_float_b970c677c6: degrees 180.0
+        const_float: degrees 180.0
         return: float
         run:
             return: sensor\FusionDegreesToRadians(degrees)
@@ -1270,7 +1270,7 @@ C99Help_control_extra_fusion\Examples\usage\run()
 
 The check expects the native result: `3.141592653589793 ± 0.000001`.
 
-[LMX example](../../docs/core_catalog/bindings/control_extra_fusion.help.lm2#L41) · [LMX test](../../docs/core_catalog/bindings/control_extra_fusion.help.lm2#L53)
+[LMX example](../../docs/core_catalog/bindings/control_extra_fusion.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/control_extra_fusion.help.lm2#L54)
 
 Test execution status: `NOT_RUN`.
 
@@ -1282,13 +1282,13 @@ Test execution status: `NOT_RUN`.
 | `alignment`, `convention` | Sensor axis permutation/directions and coordinate convention; `ToString` functions return their names. |
 | `sensor` | Three-component Fusion measurement vector; `FusionRemap` returns it with the selected axis permutation and signs. |
 
-- [`sensor\FusionConventionToString`](../../docs/core_catalog/bindings/sensor.lm2#L119)
+- [`sensor\FusionConventionToString`](../../docs/core_catalog/bindings/sensor.lm2#L249)
 
   Returns a string representation of the earth axes convention.
 
   **Result:** String representation of the earth axes convention.
 
-  **Call shape [`FusionConventionToString`](../../docs/core_catalog/bindings/sensor.lm2#L119):**
+  **Call shape [`FusionConventionToString`](../../docs/core_catalog/bindings/sensor.lm2#L249):**
 
   ```lm2
   sensor\fusion\FusionConventionToString(input_convention)
@@ -1300,13 +1300,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_05764c99e17b0f39).
 
-- [`sensor\FusionRemap`](../../docs/core_catalog/bindings/sensor.lm2#L613)
+- [`sensor\FusionRemap`](../../docs/core_catalog/bindings/sensor.lm2#L783)
 
   Remaps the sensor axes to the body frame.
 
   **Result:** Sensor remapped to the body frame.
 
-  **Call shape [`FusionRemap`](../../docs/core_catalog/bindings/sensor.lm2#L613):**
+  **Call shape [`FusionRemap`](../../docs/core_catalog/bindings/sensor.lm2#L783):**
 
   ```lm2
   sensor\fusion\FusionRemap(input_sensor input_alignment)
@@ -1318,13 +1318,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_2f13d24f58d1e3fa).
 
-- [`sensor\FusionRemapAlignmentToString`](../../docs/core_catalog/bindings/sensor.lm2#L219)
+- [`sensor\FusionRemapAlignmentToString`](../../docs/core_catalog/bindings/sensor.lm2#L379)
 
   Returns a string representation of the alignment.
 
   **Result:** String representation of the alignment.
 
-  **Call shape [`FusionRemapAlignmentToString`](../../docs/core_catalog/bindings/sensor.lm2#L219):**
+  **Call shape [`FusionRemapAlignmentToString`](../../docs/core_catalog/bindings/sensor.lm2#L379):**
 
   ```lm2
   sensor\fusion\FusionRemapAlignmentToString(input_alignment)

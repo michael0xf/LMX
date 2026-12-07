@@ -10,8 +10,8 @@ Group: `document\sheet`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxls | [Help](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L94572) | Read legacy XLS workbooks and interpret their formatting and cell data. |
-| XLSX I/O | [Help](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L94979) | Reading and writing XLSX worksheets, rows and cells. |
+| libxls | [Help](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L105108) | Read legacy XLS workbooks and interpret their formatting and cell data. |
+| XLSX I/O | [Help](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L105695) | Reading and writing XLSX worksheets, rows and cells. |
 
 ## Contents
 
@@ -29,9 +29,9 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 | `handle`, `sheethandle`, `pWS`, `pWB` | An open workbook, worksheet or sheet list; a name selects a sheet/file. Each handle is used with its own library’s operations. |
 | `value`, `pvalue`, `cellRow`, `cell`, `row`, `col`, `cellCol`, `label` | Cell coordinates, value or label; pvalue receives read data. Width/height sets column/row dimensions in writing APIs. |
 
-- [`document\sheet\xls_cell`](../../docs/core_catalog/bindings/document.lm2#L94807)
+- [`document\sheet\xls_cell`](../../docs/core_catalog/bindings/document.lm2#L105339)
 
-  **Call shape [`xls_cell`](../../docs/core_catalog/bindings/document.lm2#L94807):**
+  **Call shape [`xls_cell`](../../docs/core_catalog/bindings/document.lm2#L105339):**
 
   ```lm2
   document\sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
@@ -43,9 +43,9 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_1f58092a9bb2c740).
 
-- [`document\sheet\xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L94669)
+- [`document\sheet\xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L105201)
 
-  **Call shape [`xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L94669):**
+  **Call shape [`xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L105201):**
 
   ```lm2
   document\sheet\libxls\xls_getColor(input_color input_def)
@@ -57,9 +57,9 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_ae34785fdcd44863).
 
-- [`document\sheet\xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L94768)
+- [`document\sheet\xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L105312)
 
-  **Call shape [`xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L94768):**
+  **Call shape [`xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L105312):**
 
   ```lm2
   document\sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
@@ -71,11 +71,11 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_6cfd47a35de98340).
 
-- [`document\sheet\xls_row`](../../docs/core_catalog/bindings/document.lm2#L94793)
+- [`document\sheet\xls_row`](../../docs/core_catalog/bindings/document.lm2#L105325)
 
   utility function
 
-  **Call shape [`xls_row`](../../docs/core_catalog/bindings/document.lm2#L94793):**
+  **Call shape [`xls_row`](../../docs/core_catalog/bindings/document.lm2#L105325):**
 
   ```lm2
   document\sheet\libxls\xls_row(input_pWS input_cellRow)
@@ -87,9 +87,9 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_57b635c37b2d674b).
 
-- [`document\sheet\xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L94592)
+- [`document\sheet\xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L105385)
 
-  **Call shape [`xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L94592):**
+  **Call shape [`xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L105385):**
 
   ```lm2
   document\sheet\libxls\xls_showCell(input_cell)
@@ -101,9 +101,9 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_c7c4829f272a522e).
 
-- [`document\sheet\xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L94601)
+- [`document\sheet\xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L105394)
 
-  **Call shape [`xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L94601):**
+  **Call shape [`xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L105394):**
 
   ```lm2
   document\sheet\libxls\xls_showColinfo(input_col)
@@ -115,9 +115,9 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_51680f100faddefa).
 
-- [`document\sheet\xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L94628)
+- [`document\sheet\xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L105421)
 
-  **Call shape [`xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L94628):**
+  **Call shape [`xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L105421):**
 
   ```lm2
   document\sheet\libxls\xls_showROW(input_row)
@@ -129,11 +129,11 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_b1c61a26b91b3cbd).
 
-- [`document\sheet\xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L95057)
+- [`document\sheet\xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L106210)
 
   get index of last column read from current row in worksheet (returns 0 if no column was read yet)
 
-  **Call shape [`xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L95057):**
+  **Call shape [`xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L106210):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
@@ -145,11 +145,11 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_85ce5360743d7f46).
 
-- [`document\sheet\xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L95063)
+- [`document\sheet\xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L106216)
 
   get index of last row read from worksheet (returns 0 if no row was read yet)
 
-  **Call shape [`xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L95063):**
+  **Call shape [`xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L106216):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
@@ -161,13 +161,13 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_cf1e0de7a69dedbd).
 
-- [`document\sheet\xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L95036)
+- [`document\sheet\xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L106248)
 
   get next cell from worksheet
 
   **Result:** value (caller must free the result using xlsxioread_free()) or NULL if no more cells are available in the current row
 
-  **Call shape [`xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L95036):**
+  **Call shape [`xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L106248):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
@@ -179,13 +179,13 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_c33f072b8320031d).
 
-- [`document\sheet\xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95220)
+- [`document\sheet\xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L105987)
 
   get next cell from worksheet as date and time data
 
   **Result:** non-zero if a new cell was available in the current row
 
-  **Call shape [`xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95220):**
+  **Call shape [`xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L105987):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
@@ -197,13 +197,13 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_78083f17b8e27f2e).
 
-- [`document\sheet\xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95234)
+- [`document\sheet\xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L105944)
 
   get next cell from worksheet as a floating point value
 
   **Result:** non-zero if a new cell was available in the current row
 
-  **Call shape [`xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95234):**
+  **Call shape [`xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L105944):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
@@ -215,13 +215,13 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_f6720120dacee81d).
 
-- [`document\sheet\xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95206)
+- [`document\sheet\xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L105958)
 
   get next cell from worksheet as an integer
 
   **Result:** non-zero if a new cell was available in the current row
 
-  **Call shape [`xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95206):**
+  **Call shape [`xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L105958):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
@@ -233,13 +233,13 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_c91a313c73523c8a).
 
-- [`document\sheet\xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95249)
+- [`document\sheet\xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L105973)
 
   get next cell from worksheet as a string
 
   **Result:** non-zero if a new cell was available in the current row
 
-  **Call shape [`xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95249):**
+  **Call shape [`xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L105973):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
@@ -251,13 +251,13 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_47be77d0787c74b8).
 
-- [`document\sheet\xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L95047)
+- [`document\sheet\xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L106200)
 
   get next row from worksheet (to be called before each row)
 
   **Result:** non-zero if a new row is available
 
-  **Call shape [`xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L95047):**
+  **Call shape [`xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L106200):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
@@ -269,11 +269,11 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_93109e54cdf2bc27).
 
-- [`document\sheet\xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95305)
+- [`document\sheet\xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L106083)
 
   add a cell with date and time data
 
-  **Call shape [`xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95305):**
+  **Call shape [`xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L106083):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
@@ -285,11 +285,11 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_a4b155b0a97fc12b).
 
-- [`document\sheet\xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95318)
+- [`document\sheet\xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L106030)
 
   add a cell with floating point data
 
-  **Call shape [`xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95318):**
+  **Call shape [`xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L106030):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
@@ -301,11 +301,11 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_a01ed746aff697cb).
 
-- [`document\sheet\xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95262)
+- [`document\sheet\xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L106043)
 
   add a cell with integer data
 
-  **Call shape [`xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95262):**
+  **Call shape [`xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L106043):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
@@ -317,11 +317,11 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_941cc99e6c74759c).
 
-- [`document\sheet\xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95275)
+- [`document\sheet\xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L106000)
 
   add a cell with string data
 
-  **Call shape [`xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95275):**
+  **Call shape [`xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L106000):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
@@ -333,11 +333,11 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_b8cc93078719cbc4).
 
-- [`document\sheet\xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L95292)
+- [`document\sheet\xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L106017)
 
   add a column cell
 
-  **Call shape [`xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L95292):**
+  **Call shape [`xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L106017):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
@@ -349,11 +349,11 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_ab90d0aeee5f2d07).
 
-- [`document\sheet\xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L95127)
+- [`document\sheet\xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L106312)
 
   mark the end of a row (next cell will start on a new row)
 
-  **Call shape [`xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L95127):**
+  **Call shape [`xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L106312):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
@@ -365,11 +365,11 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_08dda6b982f5c8e4).
 
-- [`document\sheet\xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L95345)
+- [`document\sheet\xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L106070)
 
   specify how many initial rows will be buffered in memory to determine column widths
 
-  **Call shape [`xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L95345):**
+  **Call shape [`xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L106070):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
@@ -381,11 +381,11 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_9607109599d02be9).
 
-- [`document\sheet\xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L95332)
+- [`document\sheet\xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L106057)
 
   specify the row height to use for the current and next rows
 
-  **Call shape [`xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L95332):**
+  **Call shape [`xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L106057):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_set_row_height(input_handle input_height)
@@ -407,9 +407,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_knowledge_extra_libxls_readonly_WORD_c32c966980: color
-        c.WORD: def
-        return: c.DWORD
+        document\sheet\libxls\const_WORD: color
+        document\sheet\libxls\WORD: def
+        return: document\sheet\libxls\DWORD
         run:
             return: document\sheet\xls_getColor(color def)
 ```
@@ -423,7 +423,7 @@ Native inputs of this example:
 
 The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L65)
+[LMX example](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L66)
 
 Test execution status: `NOT_RUN`.
 
@@ -437,8 +437,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.xlsxioreadersheet: sheethandle
-        return: c.lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_size_t_8e8b186669
+        document\sheet\xlsxio\xlsxioreadersheet: sheethandle
+        return: document\sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t
         run:
             return: document\sheet\xlsxioread_sheet_last_column_index(sheethandle)
 ```
@@ -457,7 +457,7 @@ Conditions of this example:
 
 The check expects the native result: `2`.
 
-[LMX example](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L61)
+[LMX example](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L49) · [LMX test](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L62)
 
 Test execution status: `NOT_RUN`.
 
@@ -471,9 +471,9 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
 | `handle`, `sheethandle`, `sheetlisthandle`, `pWB`, `pWS`, `sheetname` | An open workbook, worksheet or sheet list; a name selects a sheet/file. Each handle is used with its own library’s operations. |
 | `callback`, `callbackdata`, `flags` | Row/cell callbacks with user state, an in-memory source and its length/encoding. OutError receives open/parse errors; freedata controls buffer ownership. |
 
-- [`document\sheet\xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94780)
+- [`document\sheet\xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L105298)
 
-  **Call shape [`xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94780):**
+  **Call shape [`xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L105298):**
 
   ```lm2
   document\sheet\libxls\xls_getWorkSheet(input_pWB input_num)
@@ -485,9 +485,9 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_ebc55cf8cb3dc39b).
 
-- [`document\sheet\xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94896)
+- [`document\sheet\xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L105491)
 
-  **Call shape [`xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94896):**
+  **Call shape [`xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L105491):**
 
   ```lm2
   document\sheet\libxls\xls_parseWorkSheet(input_pWS)
@@ -499,11 +499,11 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_3dc46c6009dda7cf).
 
-- [`document\sheet\xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L95192)
+- [`document\sheet\xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L105930)
 
   list worksheets in .xlsx file
 
-  **Call shape [`xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L95192):**
+  **Call shape [`xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L105930):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
@@ -515,11 +515,11 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_e87ef7dcf5091c48).
 
-- [`document\sheet\xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L95083)
+- [`document\sheet\xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L106236)
 
   close worksheet
 
-  **Call shape [`xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L95083):**
+  **Call shape [`xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L106236):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
@@ -531,11 +531,11 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_d8589d412f9b74a6).
 
-- [`document\sheet\xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L95073)
+- [`document\sheet\xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L106226)
 
   get flags used to open worksheet
 
-  **Call shape [`xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L95073):**
+  **Call shape [`xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L106226):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
@@ -547,13 +547,13 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_df3a4842457b8333).
 
-- [`document\sheet\xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L95155)
+- [`document\sheet\xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L105893)
 
   open worksheet
 
   **Result:** read handle for worksheet object or NULL in case of error
 
-  **Call shape [`xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L95155):**
+  **Call shape [`xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L105893):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
@@ -565,11 +565,11 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_dba8273eb57c1e31).
 
-- [`document\sheet\xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L95105)
+- [`document\sheet\xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L106269)
 
   close worksheet
 
-  **Call shape [`xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L95105):**
+  **Call shape [`xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L106269):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
@@ -581,13 +581,13 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_9d6dda828b04ad51).
 
-- [`document\sheet\xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L95095)
+- [`document\sheet\xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L106280)
 
   get next worksheet name
 
   **Result:** name of worksheet or NULL if no more worksheets are available
 
-  **Call shape [`xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L95095):**
+  **Call shape [`xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L106280):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheetlist_next(input_sheetlisthandle)
@@ -599,11 +599,11 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_a10b1e417d45444b).
 
-- [`document\sheet\xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L95023)
+- [`document\sheet\xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L106178)
 
   open list of worksheet names
 
-  **Call shape [`xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L95023):**
+  **Call shape [`xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L106178):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
@@ -625,11 +625,11 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 | `pWB`, `handle`, `sheetname`, `filename`, `pWS`, `filehandle` | An open workbook, worksheet or sheet list; a name selects a sheet/file. Each handle is used with its own library’s operations. |
 | `len`, `data`, `charset`, `outError`, `callbackdata`, `cell_callback`, `row_callback`, `handler` | Row/cell callbacks with user state, an in-memory source and its length/encoding. OutError receives open/parse errors; freedata controls buffer ownership. |
 
-- [`document\sheet\codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L94730)
+- [`document\sheet\codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L105262)
 
   Convert BIFF5 string or compressed BIFF8 string to the encoding desired by the workbook. Returns a NUL-terminated string
 
-  **Call shape [`codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L94730):**
+  **Call shape [`codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L105262):**
 
   ```lm2
   document\sheet\libxls\codepage_decode(input_s input_len input_pWB)
@@ -641,11 +641,11 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_f91225f3e3679465).
 
-- [`document\sheet\get_string`](../../docs/core_catalog/bindings/document.lm2#L94714)
+- [`document\sheet\get_string`](../../docs/core_catalog/bindings/document.lm2#L105246)
 
   Read and decode string
 
-  **Call shape [`get_string`](../../docs/core_catalog/bindings/document.lm2#L94714):**
+  **Call shape [`get_string`](../../docs/core_catalog/bindings/document.lm2#L105246):**
 
   ```lm2
   document\sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
@@ -657,11 +657,11 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_4d6e3214891075f1).
 
-- [`document\sheet\transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L94697)
+- [`document\sheet\transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L105229)
 
   Convert unicode string to UTF-8
 
-  **Call shape [`transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L94697):**
+  **Call shape [`transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L105229):**
 
   ```lm2
   document\sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
@@ -673,11 +673,11 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_01b131cd2962fa7a).
 
-- [`document\sheet\unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L94738)
+- [`document\sheet\unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L105270)
 
   Convert unicode string to the encoding desired by the workbook
 
-  **Call shape [`unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L94738):**
+  **Call shape [`unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L105270):**
 
   ```lm2
   document\sheet\libxls\unicode_decode(input_s input_len input_pWB)
@@ -689,11 +689,11 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_be2c6a85a71d6ef9).
 
-- [`document\sheet\verbose`](../../docs/core_catalog/bindings/document.lm2#L94914)
+- [`document\sheet\verbose`](../../docs/core_catalog/bindings/document.lm2#L105376)
 
   Display string if in debug mode
 
-  **Call shape [`verbose`](../../docs/core_catalog/bindings/document.lm2#L94914):**
+  **Call shape [`verbose`](../../docs/core_catalog/bindings/document.lm2#L105376):**
 
   ```lm2
   document\sheet\libxls\verbose(input_str)
@@ -705,9 +705,9 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_7c4fafdf5f185b00).
 
-- [`document\sheet\xls`](../../docs/core_catalog/bindings/document.lm2#L94657)
+- [`document\sheet\xls`](../../docs/core_catalog/bindings/document.lm2#L105189)
 
-  **Call shape [`xls`](../../docs/core_catalog/bindings/document.lm2#L94657):**
+  **Call shape [`xls`](../../docs/core_catalog/bindings/document.lm2#L105189):**
 
   ```lm2
   document\sheet\libxls\xls(input_debug)
@@ -719,9 +719,9 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_98e5bc973eafaddd).
 
-- [`document\sheet\xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L94881)
+- [`document\sheet\xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L105459)
 
-  **Call shape [`xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L94881):**
+  **Call shape [`xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L105459):**
 
   ```lm2
   document\sheet\libxls\xls_close_WB(input_pWB)
@@ -733,9 +733,9 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_d67d553341954d94).
 
-- [`document\sheet\xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L94904)
+- [`document\sheet\xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L105482)
 
-  **Call shape [`xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L94904):**
+  **Call shape [`xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L105482):**
 
   ```lm2
   document\sheet\libxls\xls_close_WS(input_pWS)
@@ -747,9 +747,9 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_1821ddb66162cc4a).
 
-- [`document\sheet\xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94843)
+- [`document\sheet\xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L105430)
 
-  **Call shape [`xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94843):**
+  **Call shape [`xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L105430):**
 
   ```lm2
   document\sheet\libxls\xls_close_summaryInfo(input_pSI)
@@ -761,9 +761,9 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_bea9aa3ea4ae67f0).
 
-- [`document\sheet\xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L94873)
+- [`document\sheet\xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L105440)
 
-  **Call shape [`xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L94873):**
+  **Call shape [`xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L105440):**
 
   ```lm2
   document\sheet\libxls\xls_getCSS(input_pWB)
@@ -775,9 +775,9 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_d84bf9d1ce5965e3).
 
-- [`document\sheet\xls_getError`](../../docs/core_catalog/bindings/document.lm2#L94638)
+- [`document\sheet\xls_getError`](../../docs/core_catalog/bindings/document.lm2#L105611)
 
-  **Call shape [`xls_getError`](../../docs/core_catalog/bindings/document.lm2#L94638):**
+  **Call shape [`xls_getError`](../../docs/core_catalog/bindings/document.lm2#L105611):**
 
   ```lm2
   document\sheet\libxls\xls_getError(input_code)
@@ -789,9 +789,9 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_2cacd2a0f64e557d).
 
-- [`document\sheet\xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L94816)
+- [`document\sheet\xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L105348)
 
-  **Call shape [`xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L94816):**
+  **Call shape [`xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L105348):**
 
   ```lm2
   document\sheet\libxls\xls_getVersion()
@@ -803,11 +803,11 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_30011475b41714eb).
 
-- [`document\sheet\xls_open`](../../docs/core_catalog/bindings/document.lm2#L94583)
+- [`document\sheet\xls_open`](../../docs/core_catalog/bindings/document.lm2#L105179)
 
   Historical API
 
-  **Call shape [`xls_open`](../../docs/core_catalog/bindings/document.lm2#L94583):**
+  **Call shape [`xls_open`](../../docs/core_catalog/bindings/document.lm2#L105179):**
 
   ```lm2
   document\sheet\libxls\xls_open(input_file input_charset)
@@ -819,9 +819,9 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_522df0bb30c79432).
 
-- [`document\sheet\xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L94754)
+- [`document\sheet\xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L105286)
 
-  **Call shape [`xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L94754):**
+  **Call shape [`xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L105286):**
 
   ```lm2
   document\sheet\libxls\xls_open_buffer(input_data input_data_len input_charset input_outError)
@@ -833,11 +833,11 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_fd9de24b3fa4b246).
 
-- [`document\sheet\xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L94684)
+- [`document\sheet\xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L105216)
 
   Preferred API charset - convert 16bit strings within the spread sheet to this 8-bit encoding (UTF-8 default)
 
-  **Call shape [`xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L94684):**
+  **Call shape [`xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L105216):**
 
   ```lm2
   document\sheet\libxls\xls_open_file(input_file input_charset input_outError)
@@ -849,9 +849,9 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_c3173d4f986fb965).
 
-- [`document\sheet\xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L94853)
+- [`document\sheet\xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L105473)
 
-  **Call shape [`xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L94853):**
+  **Call shape [`xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L105473):**
 
   ```lm2
   document\sheet\libxls\xls_parseWorkBook(input_pWB)
@@ -863,9 +863,9 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_cb8934b986ec8584).
 
-- [`document\sheet\xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L94647)
+- [`document\sheet\xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L105630)
 
-  **Call shape [`xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L94647):**
+  **Call shape [`xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L105630):**
 
   ```lm2
   document\sheet\libxls\xls_set_formula_hander(input_handler)
@@ -877,9 +877,9 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_4a03f59f5356a653).
 
-- [`document\sheet\xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L94825)
+- [`document\sheet\xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L105357)
 
-  **Call shape [`xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L94825):**
+  **Call shape [`xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L105357):**
 
   ```lm2
   document\sheet\libxls\xls_showBOF(input_bof)
@@ -891,9 +891,9 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_8a0df3afbdacee4a).
 
-- [`document\sheet\xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L94886)
+- [`document\sheet\xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L105464)
 
-  **Call shape [`xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L94886):**
+  **Call shape [`xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L105464):**
 
   ```lm2
   document\sheet\libxls\xls_showBookInfo(input_pWB)
@@ -905,9 +905,9 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_b918a3a435f86934).
 
-- [`document\sheet\xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L94610)
+- [`document\sheet\xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L105403)
 
-  **Call shape [`xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L94610):**
+  **Call shape [`xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L105403):**
 
   ```lm2
   document\sheet\libxls\xls_showFont(input_font)
@@ -919,9 +919,9 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_350c63804c7d8663).
 
-- [`document\sheet\xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L94619)
+- [`document\sheet\xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L105412)
 
-  **Call shape [`xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L94619):**
+  **Call shape [`xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L105412):**
 
   ```lm2
   document\sheet\libxls\xls_showFormat(input_format)
@@ -933,9 +933,9 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_61d28ee1b1af92fa).
 
-- [`document\sheet\xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L94834)
+- [`document\sheet\xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L105366)
 
-  **Call shape [`xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L94834):**
+  **Call shape [`xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L105366):**
 
   ```lm2
   document\sheet\libxls\xls_showXF(input_xf)
@@ -947,11 +947,11 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_dedeebe76c3fb80a).
 
-- [`document\sheet\xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94864)
+- [`document\sheet\xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L105451)
 
   http://poi.apache.org/hpsf/internals.html or google "DocumentSummaryInformation and UserDefined Property Sets" and look for MSDN hits
 
-  **Call shape [`xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94864):**
+  **Call shape [`xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L105451):**
 
   ```lm2
   document\sheet\libxls\xls_summaryInfo(input_pWB)
@@ -963,11 +963,11 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_530214781561285b).
 
-- [`document\sheet\xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L95013)
+- [`document\sheet\xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L106168)
 
   close .xlsx file
 
-  **Call shape [`xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L95013):**
+  **Call shape [`xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L106168):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_close(input_handle)
@@ -979,11 +979,11 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_11a525c6caed3e82).
 
-- [`document\sheet\xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L95373)
+- [`document\sheet\xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L106094)
 
   free memory allocated by the library
 
-  **Call shape [`xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L95373):**
+  **Call shape [`xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L106094):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_free(input_data)
@@ -995,11 +995,11 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_2eb5cd088f181547).
 
-- [`document\sheet\xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L95388)
+- [`document\sheet\xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L106109)
 
   get xlsxio_write version
 
-  **Call shape [`xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L95388):**
+  **Call shape [`xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L106109):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
@@ -1023,13 +1023,13 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_1c4ef32bf739d583).
 
-- [`document\sheet\xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L95002)
+- [`document\sheet\xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L105848)
 
   open .xlsx file
 
   **Result:** read handle for .xlsx object or NULL on error
 
-  **Call shape [`xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L95002):**
+  **Call shape [`xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L105848):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_open(input_filename)
@@ -1041,13 +1041,13 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_210bdec5f25235a8).
 
-- [`document\sheet\xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L95139)
+- [`document\sheet\xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L105860)
 
   open .xlsx file
 
   **Result:** read handle for .xlsx object or NULL on error
 
-  **Call shape [`xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L95139):**
+  **Call shape [`xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L105860):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
@@ -1059,13 +1059,13 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_c8d6d5641837eaad).
 
-- [`document\sheet\xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L95362)
+- [`document\sheet\xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L105877)
 
   open .xlsx from memory buffer
 
   **Result:** read handle for .xlsx object or NULL on error
 
-  **Call shape [`xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L95362):**
+  **Call shape [`xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L105877):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
@@ -1077,13 +1077,13 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_107dec41e596c56e).
 
-- [`document\sheet\xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L95177)
+- [`document\sheet\xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L105915)
 
   process all rows and columns of a worksheet in an .xlsx file
 
   **Result:** zero on success, non-zero on error
 
-  **Call shape [`xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L95177):**
+  **Call shape [`xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L105915):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
@@ -1095,13 +1095,13 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_849fdb384d78db55).
 
-- [`document\sheet\xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L95117)
+- [`document\sheet\xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L106302)
 
   close .xlsx file
 
   **Result:** zero on success, non-zero on error
 
-  **Call shape [`xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L95117):**
+  **Call shape [`xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L106302):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_close(input_handle)
@@ -1113,11 +1113,11 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_c7dab37e1f0e013c).
 
-- [`document\sheet\xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L95396)
+- [`document\sheet\xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L106117)
 
   get xlsxio_write version
 
-  **Call shape [`xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L95396):**
+  **Call shape [`xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L106117):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
@@ -1141,13 +1141,13 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_17dde5691e77b755).
 
-- [`document\sheet\xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L94991)
+- [`document\sheet\xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L105837)
 
   create and open .xlsx file
 
   **Result:** write handle for .xlsx object or NULL on error
 
-  **Call shape [`xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L94991):**
+  **Call shape [`xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L105837):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)

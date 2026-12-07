@@ -4,6 +4,7 @@ C99Help_extras_whereami:
     []char: component "extras:whereami"
     []char: revision "2026-12-06"
     []char: adapterFile "os.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/extras_whereami.lmx"
     []char: methodGuide "help/extras_whereami.md#method-capi_5f8b741ff264264e"
     Brief:

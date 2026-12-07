@@ -10,7 +10,7 @@ DTD и проверка документа — библиотека libxml2.
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96317) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L107393) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 <a id="purpose-validation"></a>
 ## DTD и проверка документа
@@ -25,13 +25,13 @@ DTD задаёт объявления элементов, атрибутов и 
 | `name`, `pubid`, `sysid`, `content` | Имя и содержимое объявления DTD: элемент, атрибут, сущность или notation. Type/defaultValue задают тип и значение по умолчанию; public/system ID выбирают внешний ресурс. |
 | `writer`, `format`, `pe`, `varargs`, `argptr`, `ndataid`, `subset` | Writer и формат объявления; pe выбирает parameter entity, ndataid задаёт notation внешней неразобранной сущности, subset — текст DTD. |
 
-- [`document\xml\xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L108955)
+- [`document\xml\xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L120315)
 
   Завершите XML-файл DTD.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L108955):**
+  **Форма вызова [`xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L120315):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndDTD(input_writer)
@@ -43,13 +43,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6bfb57516dce31b2).
 
-- [`document\xml\xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L108962)
+- [`document\xml\xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L120322)
 
   Завершите список атрибутов xml DTD.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L108962):**
+  **Форма вызова [`xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L120322):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndDTDAttlist(input_writer)
@@ -61,13 +61,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a61c66b5c43f7542).
 
-- [`document\xml\xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L108969)
+- [`document\xml\xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L120329)
 
   Завершите элемент xml DTD.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L108969):**
+  **Форма вызова [`xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L120329):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndDTDElement(input_writer)
@@ -79,13 +79,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_026b7e57b1db7507).
 
-- [`document\xml\xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L108976)
+- [`document\xml\xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L120336)
 
   Завершите объект xml DTD.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L108976):**
+  **Форма вызова [`xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L120336):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndDTDEntity(input_writer)
@@ -97,13 +97,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5df57ce24fac0a23).
 
-- [`document\xml\xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L105103)
+- [`document\xml\xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L116164)
 
   DTD
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L105103):**
+  **Форма вызова [`xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L116164):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartDTD(input_writer input_name input_pubid input_sysid)
@@ -115,13 +115,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9c8bd681fe778d17).
 
-- [`document\xml\xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105551)
+- [`document\xml\xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L115860)
 
   Определение списка атрибутов DTD
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105551):**
+  **Форма вызова [`xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L115860):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartDTDAttlist(input_writer input_name)
@@ -133,13 +133,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_158b5d4c447ff4a3).
 
-- [`document\xml\xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105559)
+- [`document\xml\xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L115868)
 
   Определение элемента DTD
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105559):**
+  **Форма вызова [`xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L115868):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartDTDElement(input_writer input_name)
@@ -151,13 +151,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9d9cd1b14cc5b1c4).
 
-- [`document\xml\xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L105637)
+- [`document\xml\xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L115717)
 
   Определение сущности DTD
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L105637):**
+  **Форма вызова [`xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L115717):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartDTDEntity(input_writer input_pe input_name)
@@ -169,13 +169,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_da31f2a133cb9acf).
 
-- [`document\xml\xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L105177)
+- [`document\xml\xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L116116)
 
   Напишите DTD.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L105177):**
+  **Форма вызова [`xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L116116):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTD(input_writer input_name input_pubid input_sysid input_subset)
@@ -187,13 +187,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_718acdb1b7d1f13c).
 
-- [`document\xml\xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105232)
+- [`document\xml\xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L116008)
 
   Напишите DTD ATTLIST.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105232):**
+  **Форма вызова [`xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L116008):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDAttlist(input_writer input_name input_content)
@@ -205,13 +205,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4fe6d907f2dcf766).
 
-- [`document\xml\xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105241)
+- [`document\xml\xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L116017)
 
   Напишите элемент DTD.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105241):**
+  **Форма вызова [`xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L116017):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDElement(input_writer input_name input_content)
@@ -223,13 +223,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3a048fa0eb5007e1).
 
-- [`document\xml\xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L105661)
+- [`document\xml\xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L115779)
 
   Напишите сущность DTD.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L105661):**
+  **Форма вызова [`xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L115779):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid input_content)
@@ -241,13 +241,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_df084bc4133e66ff).
 
-- [`document\xml\xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105721)
+- [`document\xml\xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L115801)
 
   Напишите внешнюю сущность DTD. Объект должен быть запущен с #xmlTextWriterStartDTDEntity.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105721):**
+  **Форма вызова [`xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L115801):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDExternalEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid)
@@ -259,13 +259,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f3a93dcb4c4b2463).
 
-- [`document\xml\xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L105157)
+- [`document\xml\xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L116218)
 
   Запишите содержимое внешнего объекта DTD.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L105157):**
+  **Форма вызова [`xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L116218):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDExternalEntityContents(input_writer input_pubid input_sysid input_ndataid)
@@ -277,13 +277,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_16b402ee722004bc).
 
-- [`document\xml\xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105679)
+- [`document\xml\xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L115755)
 
   Напишите внутреннюю сущность DTD.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105679):**
+  **Форма вызова [`xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L115755):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDInternalEntity(input_writer input_pe input_name input_content)
@@ -295,13 +295,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5b80508aa1d4120a).
 
-- [`document\xml\xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L105113)
+- [`document\xml\xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L116174)
 
   Определение обозначения DTD
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L105113):**
+  **Форма вызова [`xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L116174):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDNotation(input_writer input_name input_pubid input_sysid)
@@ -353,13 +353,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cd4c6b18ab159777).
 
-- [`document\xml\xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L105346)
+- [`document\xml\xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L116063)
 
   Напишите DTD с форматированной частью объявлений разметки.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L105346):**
+  **Форма вызова [`xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L116063):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatDTD(input_writer input_name input_pubid input_sysid input_format input_argptr)
@@ -371,13 +371,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dcc8d03ee95773e1).
 
-- [`document\xml\xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105437)
+- [`document\xml\xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L115930)
 
   Напишите отформатированный DTD ATTLIST..
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105437):**
+  **Форма вызова [`xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L115930):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatDTDAttlist(input_writer input_name input_format input_argptr)
@@ -389,13 +389,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a4fe618a16f0a6b0).
 
-- [`document\xml\xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105447)
+- [`document\xml\xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L115940)
 
   Напишите отформатированный элемент DTD.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105447):**
+  **Форма вызова [`xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L115940):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatDTDElement(input_writer input_name input_format input_argptr)
@@ -407,13 +407,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c92e99246467268a).
 
-- [`document\xml\xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105699)
+- [`document\xml\xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L115737)
 
   Запишите отформатированный внутренний объект DTD.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105699):**
+  **Форма вызова [`xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L115737):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatDTDInternalEntity(input_writer input_pe input_name input_format input_argptr)
@@ -433,11 +433,11 @@ DTD задаёт объявления элементов, атрибутов и 
 | `value`, `elem`, `attr`, `name`, `dtd`, `type` | Имя и содержимое объявления DTD: элемент, атрибут, сущность или notation. Type/defaultValue задают тип и значение по умолчанию; public/system ID выбирают внешний ресурс. |
 | `doc`, `value`, `elem`, `attr`, `reader`, `options`, `qname`, `rng` | Проверяемый документ, узел или текстовое значение с длиной, а также DTD/Relax NG/XSD-модель. QName/namespace задают имя проверяемого элемента. |
 
-- [`document\xml\xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L108238)
+- [`document\xml\xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L119586)
 
   **Результат:** context проверки.
 
-  **Форма вызова [`xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L108238):**
+  **Форма вызова [`xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L119586):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetValidCtxt(input_ctxt)
@@ -449,13 +449,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2ec2ebaa42c89d1e).
 
-- [`document\xml\xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L103714)
+- [`document\xml\xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L114236)
 
   Подтвердить документ.
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L103714):**
+  **Форма вызова [`xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L114236):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtValidateDocument(input_ctxt input_doc)
@@ -467,13 +467,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b217c1560f490885).
 
-- [`document\xml\xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L103730)
+- [`document\xml\xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L114252)
 
   Проверьте документ на соответствие DTD.
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L103730):**
+  **Форма вызова [`xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L114252):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtValidateDtd(input_ctxt input_doc input_dtd)
@@ -485,11 +485,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9504dafc05a868de).
 
-- [`document\xml\xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L109065)
+- [`document\xml\xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L120425)
 
   Освободите structure context проверки.
 
-  **Форма вызова [`xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L109065):**
+  **Форма вызова [`xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L120425):**
 
   ```lm2
   document\xml\libxml2\xmlFreeValidCtxt(input_arg1)
@@ -501,11 +501,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9663ba690f3ce2e9).
 
-- [`document\xml\xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L109131)
+- [`document\xml\xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L120499)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
-  **Форма вызова [`xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L109131):**
+  **Форма вызова [`xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L120499):**
 
   ```lm2
   document\xml\libxml2\xmlIsBaseChar(input_ch)
@@ -517,11 +517,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0a660bfa071fdc92).
 
-- [`document\xml\xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L109137)
+- [`document\xml\xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L120505)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
-  **Форма вызова [`xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L109137):**
+  **Форма вызова [`xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L120505):**
 
   ```lm2
   document\xml\libxml2\xmlIsBlank(input_ch)
@@ -533,11 +533,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_66ca1f3c23b7103c).
 
-- [`document\xml\xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L109143)
+- [`document\xml\xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L120511)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
-  **Форма вызова [`xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L109143):**
+  **Форма вызова [`xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L120511):**
 
   ```lm2
   document\xml\libxml2\xmlIsChar(input_ch)
@@ -549,11 +549,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_546903b7b98feb45).
 
-- [`document\xml\xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L109149)
+- [`document\xml\xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L120517)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
-  **Форма вызова [`xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L109149):**
+  **Форма вызова [`xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L120517):**
 
   ```lm2
   document\xml\libxml2\xmlIsCombining(input_ch)
@@ -565,11 +565,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b78bfcc1fa497252).
 
-- [`document\xml\xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L109155)
+- [`document\xml\xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L120523)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
-  **Форма вызова [`xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L109155):**
+  **Форма вызова [`xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L120523):**
 
   ```lm2
   document\xml\libxml2\xmlIsDigit(input_ch)
@@ -581,11 +581,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cf9aa9c3346a9041).
 
-- [`document\xml\xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L109161)
+- [`document\xml\xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L120529)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
-  **Форма вызова [`xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L109161):**
+  **Форма вызова [`xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L120529):**
 
   ```lm2
   document\xml\libxml2\xmlIsExtender(input_ch)
@@ -597,13 +597,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ae6146a8c138b3f8).
 
-- [`document\xml\xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L101705)
+- [`document\xml\xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L112253)
 
   Определите, имеет ли атрибут type ID. Если у нас есть DTD(s), то это делается, если была запрошена загрузка DTD. В случае документов HTML, анализируемых с помощью анализатора HTML, обнаружение ID выполняется систематически.
 
   **Результат:** 0 или 1 в зависимости от результата поиска или -1, если memory allocation не удалось.
 
-  **Форма вызова [`xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L101705):**
+  **Форма вызова [`xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L112253):**
 
   ```lm2
   document\xml\libxml2\xmlIsID(input_doc input_elem input_attr)
@@ -615,11 +615,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_63fafcd16ed9c0b8).
 
-- [`document\xml\xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L109167)
+- [`document\xml\xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L120535)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
-  **Форма вызова [`xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L109167):**
+  **Форма вызова [`xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L120535):**
 
   ```lm2
   document\xml\libxml2\xmlIsIdeographic(input_ch)
@@ -631,13 +631,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_644171fc08bb8b74).
 
-- [`document\xml\xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L101117)
+- [`document\xml\xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L111709)
 
   Найдите в DTD, принимает ли элемент смешанный контент или ANY (в основном, если он должен принимать дочерние элементы текста).
 
   **Результат:** 0, если нет, 1, если да, и -1, если описание элемента недоступно.
 
-  **Форма вызова [`xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L101117):**
+  **Форма вызова [`xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L111709):**
 
   ```lm2
   document\xml\libxml2\xmlIsMixedElement(input_doc input_name)
@@ -649,11 +649,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d52c3619d8d23a13).
 
-- [`document\xml\xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L109173)
+- [`document\xml\xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L120541)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
-  **Форма вызова [`xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L109173):**
+  **Форма вызова [`xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L120541):**
 
   ```lm2
   document\xml\libxml2\xmlIsPubidChar(input_ch)
@@ -665,13 +665,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_977e5959e439679b).
 
-- [`document\xml\xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L101689)
+- [`document\xml\xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L112237)
 
   Определите, имеет ли атрибут type Ref. В случае, если у нас есть DTD(s), тогда это просто, в противном случае мы используем эвристику: имя Ref (прописные или строчные буквы).
 
   **Результат:** 0 или 1 в зависимости от результата поиска.
 
-  **Форма вызова [`xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L101689):**
+  **Форма вызова [`xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L112237):**
 
   ```lm2
   document\xml\libxml2\xmlIsRef(input_doc input_elem input_attr)
@@ -683,13 +683,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7a4c3d2b329b3b8d).
 
-- [`document\xml\xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L106575)
+- [`document\xml\xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L117230)
 
   Выделить/освободить context проверки
 
   **Результат:** новый context проверки или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L106575):**
+  **Форма вызова [`xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L117230):**
 
   ```lm2
   document\xml\libxml2\xmlNewValidCtxt()
@@ -701,13 +701,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_74805546136987d9).
 
-- [`document\xml\xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L104706)
+- [`document\xml\xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L115141)
 
   Используйте схему RelaxNG для проверки документа во время его обработки. Активация возможна только до первого Read(). Если `rng` — NULL, то проверка схемы RelaxNG деактивируется.
 
   **Результат:** 0 в случае, если проверка схем может быть (де)активирована, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L104706):**
+  **Форма вызова [`xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L115141):**
 
   ```lm2
   document\xml\libxml2\xmlTextReaderRelaxNGValidate(input_reader input_rng)
@@ -719,13 +719,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a8b8c49d21d9449f).
 
-- [`document\xml\xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L105026)
+- [`document\xml\xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L115470)
 
   Используйте context схемы RelaxNG для проверки документа во время его обработки. Активация возможна только до первого Read(). Если `ctxt` — NULL, то проверка схемы RelaxNG деактивируется.
 
   **Результат:** 0 в случае, если проверка схем может быть (де)активирована, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L105026):**
+  **Форма вызова [`xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L115470):**
 
   ```lm2
   document\xml\libxml2\xmlTextReaderRelaxNGValidateCtxt(input_reader input_ctxt input_options)
@@ -737,13 +737,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_297e212b4f9b914c).
 
-- [`document\xml\xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L104720)
+- [`document\xml\xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L115155)
 
   Используйте W3C XSD schema для проверки документа во время его обработки. Активация возможна только до первого Read(). Если `xsd` — NULL, то проверка схемы XML деактивируется.
 
   **Результат:** 0 в случае, если проверка схем может быть (де)активирована, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L104720):**
+  **Форма вызова [`xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L115155):**
 
   ```lm2
   document\xml\libxml2\xmlTextReaderSchemaValidate(input_reader input_xsd)
@@ -755,13 +755,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c1147984bfecf67c).
 
-- [`document\xml\xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L105059)
+- [`document\xml\xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L115503)
 
   Используйте context W3C XSD schema для проверки документа во время его обработки. Активация возможна только до первого Read(). Если `ctxt` — NULL, то проверка схемы XML деактивируется.
 
   **Результат:** 0 в случае, если проверка схем может быть (де)активирована, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L105059):**
+  **Форма вызова [`xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L115503):**
 
   ```lm2
   document\xml\libxml2\xmlTextReaderSchemaValidateCtxt(input_reader input_ctxt input_options)
@@ -773,13 +773,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ddbfcca0964dfb19).
 
-- [`document\xml\xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L105948)
+- [`document\xml\xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L116508)
 
   Выполняет связанный с проверкой дополнительный шаг нормализации значений атрибутов:
 
   **Результат:** новая нормализованная string, если нормализация необходима, в противном случае NULL. Вызывающий должен освободить возвращаемое значение.
 
-  **Форма вызова [`xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L105948):**
+  **Форма вызова [`xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L116508):**
 
   ```lm2
   document\xml\libxml2\xmlValidCtxtNormalizeAttributeValue(input_ctxt input_doc input_elem input_name input_value)
@@ -791,13 +791,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fd8c1c7c57d3606e).
 
-- [`document\xml\xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L105862)
+- [`document\xml\xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L116373)
 
   Попробуйте проверить определение одного атрибута. Выполняет следующие проверки, как описано в рекомендации XML-1.0 :
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L105862):**
+  **Форма вызова [`xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L116373):**
 
   ```lm2
   document\xml\libxml2\xmlValidateAttributeDecl(input_ctxt input_doc input_attr)
@@ -809,13 +809,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9ff46f37155dadb7).
 
-- [`document\xml\xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L99013)
+- [`document\xml\xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L116732)
 
   Убедитесь, что данное значение атрибута соответствует правильному производству.
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L99013):**
+  **Форма вызова [`xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L116732):**
 
   ```lm2
   document\xml\libxml2\xmlValidateAttributeValue(input_type input_value)
@@ -827,13 +827,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_797deeff265b4d61).
 
-- [`document\xml\xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L105794)
+- [`document\xml\xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L116305)
 
   Попробуйте проверить instance документа.
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L105794):**
+  **Форма вызова [`xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L116305):**
 
   ```lm2
   document\xml\libxml2\xmlValidateDocument(input_ctxt input_doc)
@@ -845,13 +845,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d381f041796c030c).
 
-- [`document\xml\xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L105765)
+- [`document\xml\xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L116276)
 
   Выполняет последний этап проверки документа после завершения всех этапов дополнительной проверки.
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L105765):**
+  **Форма вызова [`xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L116276):**
 
   ```lm2
   document\xml\libxml2\xmlValidateDocumentFinal(input_ctxt input_doc)
@@ -863,13 +863,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_288ec1be5dfaddb6).
 
-- [`document\xml\xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L105878)
+- [`document\xml\xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L116389)
 
   Попробуйте проверить документ на instance DTD.
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L105878):**
+  **Форма вызова [`xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L116389):**
 
   ```lm2
   document\xml\libxml2\xmlValidateDtd(input_ctxt input_doc input_dtd)
@@ -881,13 +881,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb5688a264e7da97).
 
-- [`document\xml\xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L105773)
+- [`document\xml\xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L116284)
 
   Выполняет заключительные этапы проверки содержимого DTD после анализа всех подмножеств.
 
   **Результат:** 1, если он действителен, или 0, если он недействителен, и -1, если он неправильно сформирован.
 
-  **Форма вызова [`xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L105773):**
+  **Форма вызова [`xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L116284):**
 
   ```lm2
   document\xml\libxml2\xmlValidateDtdFinal(input_ctxt input_doc)
@@ -899,13 +899,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f49028a4af8ad6f9).
 
-- [`document\xml\xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L105927)
+- [`document\xml\xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L116438)
 
   Попробуйте проверить поддерево под элементом.
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L105927):**
+  **Форма вызова [`xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L116438):**
 
   ```lm2
   document\xml\libxml2\xmlValidateElement(input_ctxt input_doc input_elem)
@@ -917,13 +917,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cc1ecf5eaa3aed25).
 
-- [`document\xml\xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L105895)
+- [`document\xml\xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116406)
 
   Попробуйте проверить определение одного элемента. Выполняет следующие проверки, как описано в рекомендации XML-1.0 :
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L105895):**
+  **Форма вызова [`xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116406):**
 
   ```lm2
   document\xml\libxml2\xmlValidateElementDecl(input_ctxt input_doc input_elem)
@@ -935,13 +935,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_08a57dc09b51598d).
 
-- [`document\xml\xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L98547)
+- [`document\xml\xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L110006)
 
   Некоторые вспомогательные function
 
   **Результат:** 0, если это подтверждается, в противном случае положительный error code и -1 в случае внутренней ошибки или ошибки API.
 
-  **Форма вызова [`xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L98547):**
+  **Форма вызова [`xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L110006):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNCName(input_value input_space)
@@ -953,13 +953,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6dff3e929aeedc61).
 
-- [`document\xml\xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L98555)
+- [`document\xml\xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L110014)
 
   Убедитесь, что значение соответствует лексическому пространству NMToken.
 
   **Результат:** 0, если это подтверждается, в противном случае положительный error code и -1 в случае внутренней ошибки или ошибки API.
 
-  **Форма вызова [`xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L98555):**
+  **Форма вызова [`xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L110014):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNMToken(input_value input_space)
@@ -971,13 +971,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_98484020db25d502).
 
-- [`document\xml\xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L98563)
+- [`document\xml\xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L110022)
 
   Убедитесь, что значение соответствует лексическому пространству имени.
 
   **Результат:** 0, если это подтверждается, в противном случае положительный error code и -1 в случае внутренней ошибки или ошибки API.
 
-  **Форма вызова [`xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L98563):**
+  **Форма вызова [`xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L110022):**
 
   ```lm2
   document\xml\libxml2\xmlValidateName(input_value input_space)
@@ -989,13 +989,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aefecff9b0ae97b6).
 
-- [`document\xml\xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L97096)
+- [`document\xml\xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L118036)
 
   Убедитесь, что данное значение соответствует значению Name.
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L97096):**
+  **Форма вызова [`xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L118036):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNameValue(input_value)
@@ -1007,13 +1007,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_03844ef054e50807).
 
-- [`document\xml\xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L97103)
+- [`document\xml\xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L118043)
 
   Убедитесь, что данное значение соответствует продукции Names.
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L97103):**
+  **Форма вызова [`xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L118043):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNamesValue(input_value)
@@ -1025,13 +1025,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4343db7ce5d44817).
 
-- [`document\xml\xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L97110)
+- [`document\xml\xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L118050)
 
   Убедитесь, что данное значение соответствует производству Nmtoken.
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L97110):**
+  **Форма вызова [`xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L118050):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNmtokenValue(input_value)
@@ -1043,13 +1043,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fddbddf739579c24).
 
-- [`document\xml\xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L97117)
+- [`document\xml\xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L118057)
 
   Убедитесь, что данное значение соответствует производству Nmtokens.
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L97117):**
+  **Форма вызова [`xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L118057):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNmtokensValue(input_value)
@@ -1061,9 +1061,9 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f6cf43b6327e21f2).
 
-- [`document\xml\xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L106032)
+- [`document\xml\xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116543)
 
-  **Форма вызова [`xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L106032):**
+  **Форма вызова [`xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116543):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNotationDecl(input_ctxt input_doc input_nota)
@@ -1075,13 +1075,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5f670b24fae27ee9).
 
-- [`document\xml\xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L105845)
+- [`document\xml\xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L116321)
 
   Убедитесь, что данное имя соответствует объявлению нотации. [ VC: Обозначение объявлено ]
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L105845):**
+  **Форма вызова [`xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L116321):**
 
   ```lm2
   document\xml\libxml2\xmlValidateNotationUse(input_ctxt input_doc input_notationName)
@@ -1093,13 +1093,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4efc2377ccfd03b9).
 
-- [`document\xml\xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L106018)
+- [`document\xml\xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L116529)
 
   Попробуйте проверить один атрибут элемента. Выполняет следующие проверки, как описано в рекомендации XML-1.0 :
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L106018):**
+  **Форма вызова [`xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L116529):**
 
   ```lm2
   document\xml\libxml2\xmlValidateOneAttribute(input_ctxt input_doc input_elem input_attr input_value)
@@ -1111,13 +1111,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_536ee64d58f86173).
 
-- [`document\xml\xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L105912)
+- [`document\xml\xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L116423)
 
   Попробуйте проверить один элемент и его атрибуты. Выполняет следующие проверки, как описано в рекомендации XML-1.0 :
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L105912):**
+  **Форма вызова [`xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L116423):**
 
   ```lm2
   document\xml\libxml2\xmlValidateOneElement(input_ctxt input_doc input_elem)
@@ -1129,13 +1129,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_611084e0ec20e5ff).
 
-- [`document\xml\xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L105971)
+- [`document\xml\xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L116487)
 
   Попробуйте проверить одно объявление namespace для элемента. Выполняет следующие проверки, как описано в рекомендации XML-1.0 :
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L105971):**
+  **Форма вызова [`xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L116487):**
 
   ```lm2
   document\xml\libxml2\xmlValidateOneNamespace(input_ctxt input_doc input_elem input_prefix input_ns input_value)
@@ -1147,9 +1147,9 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_67f2dc13b0c54c47).
 
-- [`document\xml\xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L105987)
+- [`document\xml\xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L116454)
 
-  **Форма вызова [`xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L105987):**
+  **Форма вызова [`xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L116454):**
 
   ```lm2
   document\xml\libxml2\xmlValidatePopElement(input_ctxt input_doc input_elem input_qname)
@@ -1161,13 +1161,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3ef6d032787434a5).
 
-- [`document\xml\xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L105751)
+- [`document\xml\xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L116262)
 
   Проверьте CData, проанализированную на предмет проверки, в текущем stack.
 
   **Результат:** 1, если проблем с проверкой не обнаружено, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L105751):**
+  **Форма вызова [`xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L116262):**
 
   ```lm2
   document\xml\libxml2\xmlValidatePushCData(input_ctxt input_data input_len)
@@ -1179,13 +1179,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_845b73372ab2b7ad).
 
-- [`document\xml\xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L105997)
+- [`document\xml\xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L116464)
 
   Поместите начало нового элемента в stack проверки.
 
   **Результат:** 1, если проблем с проверкой не обнаружено, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L105997):**
+  **Форма вызова [`xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L116464):**
 
   ```lm2
   document\xml\libxml2\xmlValidatePushElement(input_ctxt input_doc input_elem input_qname)
@@ -1197,13 +1197,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9c6ebabe7da6e363).
 
-- [`document\xml\xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L98571)
+- [`document\xml\xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L110030)
 
   Убедитесь, что значение соответствует лексическому пространству QName.
 
   **Результат:** 0, если это подтверждается, в противном случае положительный error code и -1 в случае внутренней ошибки или ошибки API.
 
-  **Форма вызова [`xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L98571):**
+  **Форма вызова [`xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L110030):**
 
   ```lm2
   document\xml\libxml2\xmlValidateQName(input_value input_space)
@@ -1215,13 +1215,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e842b43d81287ebd).
 
-- [`document\xml\xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L105781)
+- [`document\xml\xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L116292)
 
   Попробуйте проверить корневой элемент. Выполняет следующую проверку, как описано в рекомендации XML-1.0 :
 
   **Результат:** 1, если он действителен, или 0 в противном случае.
 
-  **Форма вызова [`xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L105781):**
+  **Форма вызова [`xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L116292):**
 
   ```lm2
   document\xml\libxml2\xmlValidateRoot(input_ctxt input_doc)
@@ -1240,13 +1240,13 @@ DTD задаёт объявления элементов, атрибутов и 
 | `doc`, `ctxt`, `elem`, `cur`, `ctx`, `reader` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `name`, `table`, `dtd`, `publicId`, `systemId`, `content`, `attr`, `elem` | Имя и содержимое объявления DTD: элемент, атрибут, сущность или notation. Type/defaultValue задают тип и значение по умолчанию; public/system ID выбирают внешний ресурс. |
 
-- [`document\xml\xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L106060)
+- [`document\xml\xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L116571)
 
   Атрибут
 
   **Результат:** атрибут decl или NULL в случае ошибки.
 
-  **Форма вызова [`xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L106060):**
+  **Форма вызова [`xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L116571):**
 
   ```lm2
   document\xml\libxml2\xmlAddAttributeDecl(input_ctxt input_dtd input_elem input_name input_ns input_type input_def input_defaultValue input_tree)
@@ -1258,13 +1258,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_91fb2a9233db601a).
 
-- [`document\xml\xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L101210)
+- [`document\xml\xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L111802)
 
   Добавьте новую сущность во внешнее подмножество документа.
 
   **Результат:** pointer на сущность или NULL в случае ошибки
 
-  **Форма вызова [`xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L101210):**
+  **Форма вызова [`xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L111802):**
 
   ```lm2
   document\xml\libxml2\xmlAddDtdEntity(input_doc input_name input_type input_publicId input_systemId input_content)
@@ -1276,13 +1276,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5d421e366c4a2670).
 
-- [`document\xml\xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L106100)
+- [`document\xml\xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116611)
 
   Элемент
 
   **Результат:** сущность или NULL в случае ошибки.
 
-  **Форма вызова [`xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L106100):**
+  **Форма вызова [`xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116611):**
 
   ```lm2
   document\xml\libxml2\xmlAddElementDecl(input_ctxt input_dtd input_name input_type input_content)
@@ -1294,13 +1294,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1972206efd2a2ca0).
 
-- [`document\xml\xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L105829)
+- [`document\xml\xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L116356)
 
   Добавьте атрибут в таблицу ID документа.
 
   **Результат:** новый xmlID или NULL при ошибке.
 
-  **Форма вызова [`xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L105829):**
+  **Форма вызова [`xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L116356):**
 
   ```lm2
   document\xml\libxml2\xmlAddID(input_ctxt input_doc input_value input_attr)
@@ -1312,13 +1312,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bc6c5b4eab203ae8).
 
-- [`document\xml\xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L100089)
+- [`document\xml\xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L110600)
 
   IDs
 
   **Результат:** 1 в случае успеха, 0, если ID уже существует, -1, если memory allocation не удалось.
 
-  **Форма вызова [`xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L100089):**
+  **Форма вызова [`xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L110600):**
 
   ```lm2
   document\xml\libxml2\xmlAddIDSafe(input_attr input_value)
@@ -1330,13 +1330,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9ec29c264d270ac1).
 
-- [`document\xml\xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L106080)
+- [`document\xml\xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116591)
 
   Обозначения
 
   **Результат:** обозначение или NULL в случае ошибки.
 
-  **Форма вызова [`xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L106080):**
+  **Форма вызова [`xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116591):**
 
   ```lm2
   document\xml\libxml2\xmlAddNotationDecl(input_ctxt input_dtd input_name input_publicId input_systemId)
@@ -1348,13 +1348,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b8cb82640e93408a).
 
-- [`document\xml\xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L105812)
+- [`document\xml\xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L116339)
 
   IDREF-ы
 
   **Результат:** новая ошибка xmlRef или NULL.
 
-  **Форма вызова [`xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L105812):**
+  **Форма вызова [`xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L116339):**
 
   ```lm2
   document\xml\libxml2\xmlAddRef(input_ctxt input_doc input_value input_attr)
@@ -1366,13 +1366,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_588c29c6d4013795).
 
-- [`document\xml\xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L106252)
+- [`document\xml\xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L116718)
 
   Процедура проверки диапазона
 
   **Результат:** true, если символ действителен, в противном случае false
 
-  **Форма вызова [`xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L106252):**
+  **Форма вызова [`xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L116718):**
 
   ```lm2
   document\xml\libxml2\xmlCharInRange(input_val input_group)
@@ -1384,13 +1384,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_92b086f98320c12e).
 
-- [`document\xml\xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L106901)
+- [`document\xml\xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L118261)
 
   Создайте копию таблицы атрибутов.
 
   **Результат:** новый xmlAttributeTable или NULL в случае ошибки.
 
-  **Форма вызова [`xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L106901):**
+  **Форма вызова [`xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L118261):**
 
   ```lm2
   document\xml\libxml2\xmlCopyAttributeTable(input_table)
@@ -1402,13 +1402,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0c2a318ce38917ca).
 
-- [`document\xml\xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101463)
+- [`document\xml\xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L112011)
 
   Создайте копию описания содержимого элемента.
 
   **Результат:** новый xmlElementContent или NULL в случае ошибки.
 
-  **Форма вызова [`xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101463):**
+  **Форма вызова [`xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L112011):**
 
   ```lm2
   document\xml\libxml2\xmlCopyDocElementContent(input_doc input_content)
@@ -1420,13 +1420,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9eba0a1fa54191ed).
 
-- [`document\xml\xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L107200)
+- [`document\xml\xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L118560)
 
   Скопируйте DTD.
 
   **Результат:** скопированный DTD или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L107200):**
+  **Форма вызова [`xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L118560):**
 
   ```lm2
   document\xml\libxml2\xmlCopyDtd(input_dtd)
@@ -1438,13 +1438,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d068c026176ebce6).
 
-- [`document\xml\xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L107212)
+- [`document\xml\xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L118572)
 
   Создайте копию описания содержимого элемента. Устарело, вместо этого используйте #xmlCopyDocElementContent.
 
   **Результат:** новый xmlElementContent или NULL в случае ошибки.
 
-  **Форма вызова [`xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L107212):**
+  **Форма вызова [`xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L118572):**
 
   ```lm2
   document\xml\libxml2\xmlCopyElementContent(input_content)
@@ -1456,13 +1456,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cde7102bcda324f6).
 
-- [`document\xml\xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L107245)
+- [`document\xml\xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L118605)
 
   Создайте копию таблицы элементов.
 
   **Результат:** новый xmlElementTable или NULL в случае ошибки.
 
-  **Форма вызова [`xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L107245):**
+  **Форма вызова [`xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L118605):**
 
   ```lm2
   document\xml\libxml2\xmlCopyElementTable(input_table)
@@ -1474,13 +1474,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1e240510e4390922).
 
-- [`document\xml\xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L107289)
+- [`document\xml\xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L118649)
 
   Скопируйте узел атрибута перечисления (рекурсивно).
 
   **Результат:** только что созданный xmlEnumeration или NULL в случае ошибки.
 
-  **Форма вызова [`xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L107289):**
+  **Форма вызова [`xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L118649):**
 
   ```lm2
   document\xml\libxml2\xmlCopyEnumeration(input_cur)
@@ -1492,13 +1492,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_924af4708d558290).
 
-- [`document\xml\xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L107685)
+- [`document\xml\xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L119045)
 
   Создайте копию таблицы обозначений.
 
   **Результат:** новый xmlNotationTable или NULL в случае ошибки.
 
-  **Форма вызова [`xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L107685):**
+  **Форма вызова [`xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L119045):**
 
   ```lm2
   document\xml\libxml2\xmlCopyNotationTable(input_table)
@@ -1510,13 +1510,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a0887b42f4925913).
 
-- [`document\xml\xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L96781)
+- [`document\xml\xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L117721)
 
   Перечисление
 
   **Результат:** только что созданный xmlEnumeration или NULL в случае ошибки.
 
-  **Форма вызова [`xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L96781):**
+  **Форма вызова [`xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L117721):**
 
   ```lm2
   document\xml\libxml2\xmlCreateEnumeration(input_name)
@@ -1528,11 +1528,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d3008629552ed819).
 
-- [`document\xml\xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L108076)
+- [`document\xml\xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L119510)
 
   **Результат:** кодировка из объявления кодировки. Это может отличаться от фактической кодировки.
 
-  **Форма вызова [`xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L108076):**
+  **Форма вызова [`xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L119510):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetDeclaredEncoding(input_ctxt)
@@ -1544,14 +1544,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8ff146de47d138eb).
 
-- [`document\xml\xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L103843)
+- [`document\xml\xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L114365)
 
   Разберите DTD.
 
   **Результат:** результирующий xmlDtd или NULL в случае ошибки.
   `input` в любом случае будет освобожден function.
 
-  **Форма вызова [`xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L103843):**
+  **Форма вызова [`xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L114365):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtParseDtd(input_ctxt input_input input_publicId input_systemId)
@@ -1563,11 +1563,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_acd8b5e33404b46e).
 
-- [`document\xml\xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L100021)
+- [`document\xml\xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L109293)
 
   Выводит отладочную информацию для DTD.
 
-  **Форма вызова [`xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L100021):**
+  **Форма вызова [`xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L109293):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpDTD(input_output input_dtd)
@@ -1579,11 +1579,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d1e63310542f0dc5).
 
-- [`document\xml\xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L100525)
+- [`document\xml\xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L111025)
 
   Это приведет к сбросу содержимого объявления атрибута как определения XML DTD .
 
-  **Форма вызова [`xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L100525):**
+  **Форма вызова [`xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L111025):**
 
   ```lm2
   document\xml\libxml2\xmlDumpAttributeDecl(input_buf input_attr)
@@ -1595,11 +1595,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_50d6a9ead9dc45bf).
 
-- [`document\xml\xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L100538)
+- [`document\xml\xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L111038)
 
   При этом содержимое таблицы атрибутов будет выгружено как определение XML DTD .
 
-  **Форма вызова [`xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L100538):**
+  **Форма вызова [`xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L111038):**
 
   ```lm2
   document\xml\libxml2\xmlDumpAttributeTable(input_buf input_table)
@@ -1611,11 +1611,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0e45abf2558a1de0).
 
-- [`document\xml\xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L100600)
+- [`document\xml\xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L111100)
 
   Это приведет к сбросу содержимого объявления элемента как определения XML DTD .
 
-  **Форма вызова [`xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L100600):**
+  **Форма вызова [`xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L111100):**
 
   ```lm2
   document\xml\libxml2\xmlDumpElementDecl(input_buf input_elem)
@@ -1627,11 +1627,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_990b6527305c671c).
 
-- [`document\xml\xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L100613)
+- [`document\xml\xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L111113)
 
   При этом содержимое таблицы элементов будет выгружено как определение XML DTD .
 
-  **Форма вызова [`xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L100613):**
+  **Форма вызова [`xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L111113):**
 
   ```lm2
   document\xml\libxml2\xmlDumpElementTable(input_buf input_table)
@@ -1643,11 +1643,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ebd4de52e8170e32).
 
-- [`document\xml\xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L100652)
+- [`document\xml\xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L111152)
 
   Это приведет к сбросу содержимого объявления нотации как определения XML DTD .
 
-  **Форма вызова [`xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L100652):**
+  **Форма вызова [`xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L111152):**
 
   ```lm2
   document\xml\libxml2\xmlDumpNotationDecl(input_buf input_nota)
@@ -1659,11 +1659,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3ebfddefe57af592).
 
-- [`document\xml\xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L100664)
+- [`document\xml\xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L111164)
 
   XML_DEPRECATED, все еще используется в lxml.
 
-  **Форма вызова [`xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L100664):**
+  **Форма вызова [`xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L111164):**
 
   ```lm2
   document\xml\libxml2\xmlDumpNotationTable(input_buf input_table)
@@ -1675,11 +1675,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5e78000ce0eeafc7).
 
-- [`document\xml\xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L106890)
+- [`document\xml\xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L118250)
 
   Освободите memory, используемую hash table объектов.
 
-  **Форма вызова [`xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L106890):**
+  **Форма вызова [`xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L118250):**
 
   ```lm2
   document\xml\libxml2\xmlFreeAttributeTable(input_table)
@@ -1691,11 +1691,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e1a5c77d1a71e6e6).
 
-- [`document\xml\xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101475)
+- [`document\xml\xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L112023)
 
   Освободите structure содержимого элемента. Все поддерево удаляется.
 
-  **Форма вызова [`xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101475):**
+  **Форма вызова [`xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L112023):**
 
   ```lm2
   document\xml\libxml2\xmlFreeDocElementContent(input_doc input_cur)
@@ -1707,11 +1707,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ac9c33ea162244f0).
 
-- [`document\xml\xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L107189)
+- [`document\xml\xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L118549)
 
   Освободите structure DTD.
 
-  **Форма вызова [`xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L107189):**
+  **Форма вызова [`xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L118549):**
 
   ```lm2
   document\xml\libxml2\xmlFreeDtd(input_cur)
@@ -1723,11 +1723,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_96ce7b7d99cc694e).
 
-- [`document\xml\xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L107223)
+- [`document\xml\xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L118583)
 
   Освободите structure содержимого элемента. Все поддерево удаляется. Устарело, вместо этого используйте #xmlFreeDocElementContent.
 
-  **Форма вызова [`xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L107223):**
+  **Форма вызова [`xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L118583):**
 
   ```lm2
   document\xml\libxml2\xmlFreeElementContent(input_cur)
@@ -1739,11 +1739,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0e2bacfb694b6a90).
 
-- [`document\xml\xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L107234)
+- [`document\xml\xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L118594)
 
   Освободите memory, используемую hash table элементов.
 
-  **Форма вызова [`xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L107234):**
+  **Форма вызова [`xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L118594):**
 
   ```lm2
   document\xml\libxml2\xmlFreeElementTable(input_table)
@@ -1755,11 +1755,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_97c72168d0a38b28).
 
-- [`document\xml\xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L107298)
+- [`document\xml\xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L118658)
 
   XML_DEPRECATED, необходим для кастомного attributeDecl SAX handler
 
-  **Форма вызова [`xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L107298):**
+  **Форма вызова [`xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L118658):**
 
   ```lm2
   document\xml\libxml2\xmlFreeEnumeration(input_cur)
@@ -1771,11 +1771,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5eb0309bddfafa22).
 
-- [`document\xml\xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L107330)
+- [`document\xml\xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L118690)
 
   Освободите memory, используемую hash table ID.
 
-  **Форма вызова [`xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L107330):**
+  **Форма вызова [`xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L118690):**
 
   ```lm2
   document\xml\libxml2\xmlFreeIDTable(input_table)
@@ -1787,11 +1787,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_56ee4800bb3558f2).
 
-- [`document\xml\xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L107674)
+- [`document\xml\xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L119034)
 
   Освободите memory, используемую hash table объектов.
 
-  **Форма вызова [`xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L107674):**
+  **Форма вызова [`xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L119034):**
 
   ```lm2
   document\xml\libxml2\xmlFreeNotationTable(input_table)
@@ -1803,11 +1803,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ddf47dfb471428ac).
 
-- [`document\xml\xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L108410)
+- [`document\xml\xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L119770)
 
   Освободите memory, используемую hash table Ref.
 
-  **Форма вызова [`xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L108410):**
+  **Форма вызова [`xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L119770):**
 
   ```lm2
   document\xml\libxml2\xmlFreeRefTable(input_table)
@@ -1819,13 +1819,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4d4927e91f671660).
 
-- [`document\xml\xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L101964)
+- [`document\xml\xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L112457)
 
   Найдите DTD для описания этого атрибута этого элемента.
 
   **Результат:** xmlAttribute или NULL, если не найден.
 
-  **Форма вызова [`xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L101964):**
+  **Форма вызова [`xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L112457):**
 
   ```lm2
   document\xml\libxml2\xmlGetDtdAttrDesc(input_dtd input_elem input_name)
@@ -1837,13 +1837,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f2d32d81c1de8016).
 
-- [`document\xml\xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L101917)
+- [`document\xml\xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L112428)
 
   Найдите описание этого элемента по DTD.
 
   **Результат:** xmlElement или NULL, если не найден.
 
-  **Форма вызова [`xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L101917):**
+  **Форма вызова [`xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L112428):**
 
   ```lm2
   document\xml\libxml2\xmlGetDtdElementDesc(input_dtd input_name)
@@ -1855,13 +1855,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_80d20bda7190e2e7).
 
-- [`document\xml\xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L101130)
+- [`document\xml\xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L111722)
 
   Найдите общую сущность во внешнем подмножестве `doc`.
 
   **Результат:** pointer на сущность или NULL, если не найден.
 
-  **Форма вызова [`xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L101130):**
+  **Форма вызова [`xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L111722):**
 
   ```lm2
   document\xml\libxml2\xmlGetDtdEntity(input_doc input_name)
@@ -1873,13 +1873,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_59b7335254944443).
 
-- [`document\xml\xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L101930)
+- [`document\xml\xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L112441)
 
   Найдите DTD для описания этого обозначения.
 
   **Результат:** xmlNotation или NULL, если не найден.
 
-  **Форма вызова [`xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L101930):**
+  **Форма вызова [`xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L112441):**
 
   ```lm2
   document\xml\libxml2\xmlGetDtdNotationDesc(input_dtd input_name)
@@ -1891,13 +1891,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_40aabe17a237c206).
 
-- [`document\xml\xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L101948)
+- [`document\xml\xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L112490)
 
   Найдите в DTD описание квалифицированного атрибута этого элемента.
 
   **Результат:** xmlAttribute или NULL, если не найден.
 
-  **Форма вызова [`xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L101948):**
+  **Форма вызова [`xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L112490):**
 
   ```lm2
   document\xml\libxml2\xmlGetDtdQAttrDesc(input_dtd input_elem input_name input_prefix)
@@ -1909,13 +1909,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b7bdb58f951474c2).
 
-- [`document\xml\xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L101979)
+- [`document\xml\xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L112472)
 
   Найдите описание этого элемента по DTD.
 
   **Результат:** xmlElement или NULL, если не найден.
 
-  **Форма вызова [`xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L101979):**
+  **Форма вызова [`xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L112472):**
 
   ```lm2
   document\xml\libxml2\xmlGetDtdQElementDesc(input_dtd input_name input_prefix)
@@ -1927,13 +1927,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e198299448f99fc8).
 
-- [`document\xml\xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L101077)
+- [`document\xml\xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L111669)
 
   Найдите в таблице ID документа атрибут с заданным ID.
 
   **Результат:** атрибут или NULL, если не найден.
 
-  **Форма вызова [`xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L101077):**
+  **Форма вызова [`xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L111669):**
 
   ```lm2
   document\xml\libxml2\xmlGetID(input_doc input_ID)
@@ -1945,13 +1945,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d77fc92b47fa72d3).
 
-- [`document\xml\xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L101064)
+- [`document\xml\xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L111656)
 
   Найдите набор каталожных номеров для прилагаемого ID.
 
   **Результат:** список узлов, соответствующих ID или NULL в случае ошибки.
 
-  **Форма вызова [`xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L101064):**
+  **Форма вызова [`xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L111656):**
 
   ```lm2
   document\xml\libxml2\xmlGetRefs(input_doc input_ID)
@@ -1963,14 +1963,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d24ae257883b0736).
 
-- [`document\xml\xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L104504)
+- [`document\xml\xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L115015)
 
   Загрузите и проанализируйте DTD.
 
   **Результат:** результирующий xmlDtd или NULL в случае ошибки.
   `input` в любом случае будет освобожден function.
 
-  **Форма вызова [`xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L104504):**
+  **Форма вызова [`xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L115015):**
 
   ```lm2
   document\xml\libxml2\xmlIOParseDTD(input_sax input_input input_enc)
@@ -1982,13 +1982,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3a9fa810b59d59e4).
 
-- [`document\xml\xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101298)
+- [`document\xml\xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L111890)
 
   Выделите structure содержимого элемента для документа.
 
   **Результат:** новая structure содержимого элемента или NULL в случае ошибки.
 
-  **Форма вызова [`xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101298):**
+  **Форма вызова [`xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L111890):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocElementContent(input_doc input_name input_type)
@@ -2000,13 +2000,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_17455cf6f6336e6c).
 
-- [`document\xml\xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L101251)
+- [`document\xml\xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L111874)
 
   Создайте узел DTD.
 
   **Результат:** pointer на новый object DTD или NULL, если argument недопустимы или memory allocation не удалось.
 
-  **Форма вызова [`xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L101251):**
+  **Форма вызова [`xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L111874):**
 
   ```lm2
   document\xml\libxml2\xmlNewDtd(input_doc input_name input_publicId input_systemId)
@@ -2018,13 +2018,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e8feff7aff7bcd4a).
 
-- [`document\xml\xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L98454)
+- [`document\xml\xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L110258)
 
   Содержимое элемента
 
   **Результат:** новая structure содержимого элемента или NULL в случае ошибки.
 
-  **Форма вызова [`xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L98454):**
+  **Форма вызова [`xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L110258):**
 
   ```lm2
   document\xml\libxml2\xmlNewElementContent(input_name input_type)
@@ -2036,13 +2036,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_62b8cf8f1d21a52c).
 
-- [`document\xml\xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L96885)
+- [`document\xml\xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L117825)
 
   Загрузите и проанализируйте внешнее подмножество.
 
   **Результат:** результирующий xmlDtd или NULL в случае ошибки.
 
-  **Форма вызова [`xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L96885):**
+  **Форма вызова [`xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L117825):**
 
   ```lm2
   document\xml\libxml2\xmlParseDTD(input_publicId input_systemId)
@@ -2054,11 +2054,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_05b0ba6d58181955).
 
-- [`document\xml\xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L107936)
+- [`document\xml\xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L119264)
 
   Разберите объявление нотации. Всегда потребляет '<!'.
 
-  **Форма вызова [`xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L107936):**
+  **Форма вызова [`xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L119264):**
 
   ```lm2
   document\xml\libxml2\xmlParseNotationDecl(input_ctxt)
@@ -2070,13 +2070,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_52088940d4b447db).
 
-- [`document\xml\xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L108066)
+- [`document\xml\xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L119500)
 
   Анализ type атрибута Notation.
 
   **Результат:** дерево атрибутов нотации, построенное при анализе
 
-  **Форма вызова [`xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L108066):**
+  **Форма вызова [`xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L119500):**
 
   ```lm2
   document\xml\libxml2\xmlParseNotationType(input_ctxt)
@@ -2104,13 +2104,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_44bfd6f6e786babb).
 
-- [`document\xml\xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L101449)
+- [`document\xml\xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L111997)
 
   Удалите данный атрибут из таблицы ID документа.
 
   **Результат:** -1, если поиск не удался, и 0 в противном случае.
 
-  **Форма вызова [`xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L101449):**
+  **Форма вызова [`xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L111997):**
 
   ```lm2
   document\xml\libxml2\xmlRemoveID(input_doc input_attr)
@@ -2122,13 +2122,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7a222dd0bc0519ae).
 
-- [`document\xml\xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L101436)
+- [`document\xml\xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L111984)
 
   Удалите данный атрибут из таблицы Ref, поддерживаемой внутри.
 
   **Результат:** -1, если поиск не удался, и 0 в противном случае.
 
-  **Форма вызова [`xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L101436):**
+  **Форма вызова [`xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L111984):**
 
   ```lm2
   document\xml\libxml2\xmlRemoveRef(input_doc input_attr)
@@ -2140,11 +2140,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ef22999403e11e0b).
 
-- [`document\xml\xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L99496)
+- [`document\xml\xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L109684)
 
   Что делать, если объявление нотации было проанализировано.
 
-  **Форма вызова [`xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L99496):**
+  **Форма вызова [`xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L109684):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2NotationDecl(input_ctx input_name input_publicId input_systemId)
@@ -2156,13 +2156,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_69c77bfd4146912b).
 
-- [`document\xml\xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L104276)
+- [`document\xml\xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L114999)
 
   Загрузите и проанализируйте внешнее подмножество.
 
   **Результат:** результирующий xmlDtd или NULL в случае ошибки.
 
-  **Форма вызова [`xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L104276):**
+  **Форма вызова [`xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L114999):**
 
   ```lm2
   document\xml\libxml2\xmlSAXParseDTD(input_sax input_publicId input_systemId)
@@ -2174,11 +2174,11 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_91fce35a17373938).
 
-- [`document\xml\xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L106189)
+- [`document\xml\xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L109877)
 
   Это приведет к сбросу содержимого определения содержимого элемента. Предназначено только для процедуры отладки.
 
-  **Форма вызова [`xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L106189):**
+  **Форма вызова [`xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L109877):**
 
   ```lm2
   document\xml\libxml2\xmlSnprintfElementContent(input_buf input_size input_content input_englob)
@@ -2190,9 +2190,9 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8ea2527d2141e380).
 
-- [`document\xml\xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L106203)
+- [`document\xml\xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L109891)
 
-  **Форма вызова [`xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L106203):**
+  **Форма вызова [`xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L109891):**
 
   ```lm2
   document\xml\libxml2\xmlSprintfElementContent(input_buf input_content input_englob)
@@ -2204,13 +2204,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9a58efbd621692e0).
 
-- [`document\xml\xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L108686)
+- [`document\xml\xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L119956)
 
   Получить статус достоверности из context parser
 
   **Результат:** значение flag 1, если оно действительно, 0, если нет, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L108686):**
+  **Форма вызова [`xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L119956):**
 
   ```lm2
   document\xml\libxml2\xmlTextReaderIsValid(input_reader)
@@ -2222,13 +2222,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d8f7bfd51e23ef8e).
 
-- [`document\xml\xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97535)
+- [`document\xml\xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108220)
 
   Установите значение по умолчанию для каждого thread.
 
   **Результат:** старое значение
 
-  **Форма вызова [`xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97535):**
+  **Форма вызова [`xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108220):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefDoValidityCheckingDefaultValue(input_v)
@@ -2240,13 +2240,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_962e810c6d3a30d2).
 
-- [`document\xml\xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97568)
+- [`document\xml\xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108253)
 
   Установите значение по умолчанию для каждого thread.
 
   **Результат:** старое значение
 
-  **Форма вызова [`xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97568):**
+  **Форма вызова [`xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108253):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefLoadExtDtdDefaultValue(input_v)
@@ -2258,13 +2258,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e28977792512ab6d).
 
-- [`document\xml\xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L106114)
+- [`document\xml\xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L116625)
 
   Проверка на основе поддержки регулярных выражений
 
   **Результат:** 1 в случае успеха, 0 в случае ошибки.
 
-  **Форма вызова [`xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L106114):**
+  **Форма вызова [`xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L116625):**
 
   ```lm2
   document\xml\libxml2\xmlValidBuildContentModel(input_ctxt input_elem)
@@ -2276,13 +2276,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ea5ae671f30e91b6).
 
-- [`document\xml\xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L101997)
+- [`document\xml\xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L112508)
 
   Создайте/расширьте список потенциальных дочерних элементов, разрешенных деревом контента.
 
   **Результат:** номер элемента в списке или -1 в случае ошибки.
 
-  **Форма вызова [`xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L101997):**
+  **Форма вызова [`xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L112508):**
 
   ```lm2
   document\xml\libxml2\xmlValidGetPotentialChildren(input_ctree input_names input_len input_max)
@@ -2294,13 +2294,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1d19851a0f102a6).
 
-- [`document\xml\xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L102897)
+- [`document\xml\xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L113408)
 
   нужен только для `xmllint --insert`
 
   **Результат:** номер элемента в списке или -1 в случае ошибки. Если function возвращает значение `max`, вызывающей стороне предлагается увеличить принимающий array и повторить попытку.
 
-  **Форма вызова [`xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L102897):**
+  **Форма вызова [`xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L113408):**
 
   ```lm2
   document\xml\libxml2\xmlValidGetValidElements(input_prev input_next input_names input_max)
@@ -2312,13 +2312,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_96b95b90fd4e63b9).
 
-- [`document\xml\xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L101656)
+- [`document\xml\xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L112220)
 
   Выполняет связанный с проверкой дополнительный шаг нормализации значений атрибутов:
 
   **Результат:** новая нормализованная string, если нормализация необходима, в противном случае NULL. Вызывающий должен освободить возвращаемое значение.
 
-  **Форма вызова [`xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L101656):**
+  **Форма вызова [`xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L112220):**
 
   ```lm2
   document\xml\libxml2\xmlValidNormalizeAttributeValue(input_doc input_elem input_name input_value)

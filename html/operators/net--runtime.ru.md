@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L2784) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L15240) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
-| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L6434) | Надёжная передача пакетов по UDP и управление соединениями. |
+| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L3604) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L18800) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L8214) | Надёжная передача пакетов по UDP и управление соединениями. |
 
 <a id="purpose-runtime"></a>
 ## Буферы, таймеры и системные службы
@@ -25,9 +25,9 @@
 
 `details`, `result`, `err` — Details задаёт сообщение Cute Net failure; result проверяется через is_error. Err — код lwIP для преобразования в errno или текст. Success и запрос версии ENet аргументов не принимают.
 
-- [`net\cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L2834)
+- [`net\cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L3754)
 
-  **Форма вызова [`cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L2834):**
+  **Форма вызова [`cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L3754):**
 
   ```lm2
   net\cute_net\cn_error_failure(input_details)
@@ -39,9 +39,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_819d63a9f80afa8d).
 
-- [`net\cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L3201)
+- [`net\cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L4151)
 
-  **Форма вызова [`cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L3201):**
+  **Форма вызова [`cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L4151):**
 
   ```lm2
   net\cute_net\cn_error_success()
@@ -53,9 +53,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_06b89b8b3690784a).
 
-- [`net\cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L2814)
+- [`net\cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L3704)
 
-  **Форма вызова [`cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L2814):**
+  **Форма вызова [`cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L3704):**
 
   ```lm2
   net\cute_net\cn_is_error(input_result)
@@ -67,13 +67,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_53e1bb4634ea748a).
 
-- [`net\enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L7135)
+- [`net\enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L9185)
 
   Предоставляет связанную версию библиотеки ENet.
 
   **Результат:** номер версии
 
-  **Форма вызова [`enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L7135):**
+  **Форма вызова [`enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L9185):**
 
   ```lm2
   net\enet\enet_linked_version()
@@ -85,9 +85,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_e9f8f3732a9cfb93).
 
-- [`net\err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L15257)
+- [`net\err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L19221)
 
-  **Форма вызова [`err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L15257):**
+  **Форма вызова [`err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L19221):**
 
   ```lm2
   net\lwip\err_to_errno(input_err)
@@ -99,9 +99,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3e31f01f279eae09).
 
-- [`net\lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L15248)
+- [`net\lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L19212)
 
-  **Форма вызова [`lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L15248):**
+  **Форма вызова [`lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L19212):**
 
   ```lm2
   net\lwip\lwip_strerr(input_err)
@@ -125,11 +125,11 @@
 | `proto`, `name`, `sys` | Proto/sys содержит выводимые счётчики; name задаёт подпись группы протокола. |
 | `sem`, `mutex`, `count`, `timeout`, `ms`, `pval` | Sem/mutex — объект синхронизации; count задаёт начальное состояние semaphore. Timeout и ms измеряются в миллисекундах; нулевой timeout ждёт без ограничения. Unprotect восстанавливает состояние pval, полученное от protect. |
 
-- [`net\enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L7175)
+- [`net\enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L9225)
 
   Отключает ENet глобально. Должен вызываться при выходе из программы, инициализировавшей ENet.
 
-  **Форма вызова [`enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L7175):**
+  **Форма вызова [`enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L9225):**
 
   ```lm2
   net\enet\enet_deinitialize()
@@ -141,13 +141,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_d687bcd92a334e83).
 
-- [`net\enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L7159)
+- [`net\enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L9209)
 
   Инициализирует ENet глобально. Должен быть вызван перед использованием любых function в ENet.
 
   **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-  **Форма вызова [`enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L7159):**
+  **Форма вызова [`enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L9209):**
 
   ```lm2
   net\enet\enet_initialize()
@@ -159,13 +159,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_0999b4a7787886f9).
 
-- [`net\enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L6679)
+- [`net\enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8729)
 
   Инициализирует ENet глобально и предоставляет переопределяемые пользователем callback. Должен быть вызван перед использованием любых function в ENet. Не используйте enet_initialize(), если вы используете этот вариант. Убедитесь, что structure ENetCallbacks обнулена, чтобы любые дополнительные callback, добавленные в будущих версиях, были правильно проигнорированы.
 
   **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-  **Форма вызова [`enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L6679):**
+  **Форма вызова [`enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8729):**
 
   ```lm2
   net\enet\enet_initialize_with_callbacks(input_version input_inits)
@@ -177,11 +177,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_f2b4f130166b8ba7).
 
-- [`net\lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L20675)
+- [`net\lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L23739)
 
   Использовать специальную воспроизводимую версию rand() для нечетких тестов?
 
-  **Форма вызова [`lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L20675):**
+  **Форма вызова [`lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L23739):**
 
   ```lm2
   net\lwip\lwip_fuzz_rand()
@@ -193,9 +193,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9c006489c5b24766).
 
-- [`net\lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L20612)
+- [`net\lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L23568)
 
-  **Форма вызова [`lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L20612):**
+  **Форма вызова [`lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L23568):**
 
   ```lm2
   net\lwip\lwip_if_indextoname(input_ifindex input_ifname)
@@ -207,9 +207,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fe891894cfd73e9e).
 
-- [`net\lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L15289)
+- [`net\lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L18899)
 
-  **Форма вызова [`lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L15289):**
+  **Форма вызова [`lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L18899):**
 
   ```lm2
   net\lwip\lwip_if_nametoindex(input_ifname)
@@ -221,11 +221,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d280d3375f0e4b2d).
 
-- [`net\lwip_init`](../../docs/core_catalog/bindings/net.lm2#L20793)
+- [`net\lwip_init`](../../docs/core_catalog/bindings/net.lm2#L23849)
 
   Инициализация модулей
 
-  **Форма вызова [`lwip_init`](../../docs/core_catalog/bindings/net.lm2#L20793):**
+  **Форма вызова [`lwip_init`](../../docs/core_catalog/bindings/net.lm2#L23849):**
 
   ```lm2
   net\lwip\lwip_init()
@@ -237,11 +237,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7a3848ee657db89c).
 
-- [`net\lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L20582)
+- [`net\lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L20200)
 
   Это может быть #определено для itoa() или snprintf(result, bufsize, "%d", Number) в зависимости от вашей платформы.
 
-  **Форма вызова [`lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L20582):**
+  **Форма вызова [`lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L20200):**
 
   ```lm2
   net\lwip\lwip_itoa(input_result input_bufsize input_number)
@@ -253,11 +253,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a5ff621174d189d5).
 
-- [`net\lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L16485)
+- [`net\lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L19414)
 
   Это может быть #определено для strnistr() в зависимости от вашей платформы.
 
-  **Форма вызова [`lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L16485):**
+  **Форма вызова [`lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L19414):**
 
   ```lm2
   net\lwip\lwip_strnistr(input_buffer input_token input_n)
@@ -269,11 +269,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b7f012a70b2ead63).
 
-- [`net\lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L16493)
+- [`net\lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L19422)
 
   Это может быть #определено для strnstr() в зависимости от вашей платформы.
 
-  **Форма вызова [`lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L16493):**
+  **Форма вызова [`lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L19422):**
 
   ```lm2
   net\lwip\lwip_strnstr(input_buffer input_token input_n)
@@ -285,9 +285,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_53dca5ee3d28554f).
 
-- [`net\netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15681)
+- [`net\netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L24385)
 
-  **Форма вызова [`netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15681):**
+  **Форма вызова [`netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L24385):**
 
   ```lm2
   net\lwip\netbuf_chain(input_head input_tail)
@@ -299,9 +299,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_eca6672811c8f4e1).
 
-- [`net\netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L17368)
+- [`net\netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L20828)
 
-  **Форма вызова [`netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L17368):**
+  **Форма вызова [`netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L20828):**
 
   ```lm2
   net\lwip\netbuf_data(input_buf input_dataptr input_len)
@@ -313,9 +313,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_962fee5476d1c7ff).
 
-- [`net\netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L15661)
+- [`net\netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L24365)
 
-  **Форма вызова [`netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L15661):**
+  **Форма вызова [`netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L24365):**
 
   ```lm2
   net\lwip\netbuf_delete(input_buf)
@@ -327,9 +327,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b6580e29311a747d).
 
-- [`net\netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L15666)
+- [`net\netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L24370)
 
-  **Форма вызова [`netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L15666):**
+  **Форма вызова [`netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L24370):**
 
   ```lm2
   net\lwip\netbuf_first(input_buf)
@@ -341,11 +341,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_075ad22dedd9fce6).
 
-- [`net\netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L20622)
+- [`net\netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L23694)
 
   function сетевого buffer:
 
-  **Форма вызова [`netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L20622):**
+  **Форма вызова [`netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L23694):**
 
   ```lm2
   net\lwip\netbuf_new()
@@ -357,9 +357,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f21d2c06975cb73a).
 
-- [`net\netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L15653)
+- [`net\netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L24357)
 
-  **Форма вызова [`netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L15653):**
+  **Форма вызова [`netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L24357):**
 
   ```lm2
   net\lwip\netbuf_next(input_buf)
@@ -371,9 +371,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ec275e8d8faa3d80).
 
-- [`net\netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L17342)
+- [`net\netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L20814)
 
-  **Форма вызова [`netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L17342):**
+  **Форма вызова [`netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L20814):**
 
   ```lm2
   net\lwip\netbuf_ref(input_buf input_dataptr input_size)
@@ -385,11 +385,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f685b13f3d0e5a82).
 
-- [`net\stats_display`](../../docs/core_catalog/bindings/net.lm2#L20868)
+- [`net\stats_display`](../../docs/core_catalog/bindings/net.lm2#L23924)
 
   Отображение статистики
 
-  **Форма вызова [`stats_display`](../../docs/core_catalog/bindings/net.lm2#L20868):**
+  **Форма вызова [`stats_display`](../../docs/core_catalog/bindings/net.lm2#L23924):**
 
   ```lm2
   net\lwip\stats_display()
@@ -401,9 +401,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_bd7f92798e4874c1).
 
-- [`net\stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L19265)
+- [`net\stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L22737)
 
-  **Форма вызова [`stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L19265):**
+  **Форма вызова [`stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L22737):**
 
   ```lm2
   net\lwip\stats_display_proto(input_proto input_name)
@@ -415,9 +415,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d20c7c752dc413df).
 
-- [`net\stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L16065)
+- [`net\stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L24769)
 
-  **Форма вызова [`stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L16065):**
+  **Форма вызова [`stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L24769):**
 
   ```lm2
   net\lwip\stats_display_sys(input_sys)
@@ -429,11 +429,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9a20318f3b938bea).
 
-- [`net\stats_init`](../../docs/core_catalog/bindings/net.lm2#L20874)
+- [`net\stats_init`](../../docs/core_catalog/bindings/net.lm2#L23930)
 
   Статистика инициализации
 
-  **Форма вызова [`stats_init`](../../docs/core_catalog/bindings/net.lm2#L20874):**
+  **Форма вызова [`stats_init`](../../docs/core_catalog/bindings/net.lm2#L23930):**
 
   ```lm2
   net\lwip\stats_init()
@@ -445,11 +445,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f3748e20a5b3694e).
 
-- [`net\sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L20666)
+- [`net\sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L23730)
 
   sys_prot_t sys_arch_protect(void)
 
-  **Форма вызова [`sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L20666):**
+  **Форма вызова [`sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L23730):**
 
   ```lm2
   net\lwip\sys_arch_protect()
@@ -461,13 +461,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b01eb6845331da9e).
 
-- [`net\sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L20555)
+- [`net\sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L23270)
 
   semaphore основаны на 1, поскольку RAM инициализируется как 0, что будет допустимо.
 
   **Результат:** SYS_ARCH_TIMEOUT при timeout, любое другое значение при успехе
 
-  **Форма вызова [`sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L20555):**
+  **Форма вызова [`sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L23270):**
 
   ```lm2
   net\lwip\sys_arch_sem_wait(input_sem input_timeout)
@@ -479,11 +479,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_24ff033e527926f4).
 
-- [`net\sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L16232)
+- [`net\sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L25397)
 
   void sys_arch_unprotect(sys_prot_t pval)
 
-  **Форма вызова [`sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L16232):**
+  **Форма вызова [`sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L25397):**
 
   ```lm2
   net\lwip\sys_arch_unprotect(input_pval)
@@ -495,9 +495,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5e558bcc9f8ac685).
 
-- [`net\sys_init`](../../docs/core_catalog/bindings/net.lm2#L20879)
+- [`net\sys_init`](../../docs/core_catalog/bindings/net.lm2#L23935)
 
-  **Форма вызова [`sys_init`](../../docs/core_catalog/bindings/net.lm2#L20879):**
+  **Форма вызова [`sys_init`](../../docs/core_catalog/bindings/net.lm2#L23935):**
 
   ```lm2
   net\lwip\sys_init()
@@ -519,11 +519,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_db6dc9cb9846d4fb).
 
-- [`net\sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L16254)
+- [`net\sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L25549)
 
   Поспать несколько мс. timeout не обрабатываются во время сна.
 
-  **Форма вызова [`sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L16254):**
+  **Форма вызова [`sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L25549):**
 
   ```lm2
   net\lwip\sys_msleep(input_ms)
@@ -535,9 +535,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_80bd15115e920c42).
 
-- [`net\sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L21006)
+- [`net\sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L24929)
 
-  **Форма вызова [`sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L21006):**
+  **Форма вызова [`sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L24929):**
 
   ```lm2
   net\lwip\sys_mutex_lock(input_mutex)
@@ -549,13 +549,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3a1a17bd4483e701).
 
-- [`net\sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L20984)
+- [`net\sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L24907)
 
   Создать новый mutex
 
   **Результат:** ERR_OK в случае успеха, в противном случае еще один err_t.
 
-  **Форма вызова [`sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L20984):**
+  **Форма вызова [`sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L24907):**
 
   ```lm2
   net\lwip\sys_mutex_new(input_mutex)
@@ -567,9 +567,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_99239eb2c34ee346).
 
-- [`net\sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L21011)
+- [`net\sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24934)
 
-  **Форма вызова [`sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L21011):**
+  **Форма вызова [`sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24934):**
 
   ```lm2
   net\lwip\sys_mutex_set_invalid(input_mutex)
@@ -581,9 +581,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_52b65579d984d10b).
 
-- [`net\sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L21016)
+- [`net\sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L24939)
 
-  **Форма вызова [`sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L21016):**
+  **Форма вызова [`sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L24939):**
 
   ```lm2
   net\lwip\sys_mutex_unlock(input_mutex)
@@ -595,9 +595,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a72fac059250d58a).
 
-- [`net\sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L20993)
+- [`net\sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L24916)
 
-  **Форма вызова [`sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L20993):**
+  **Форма вызова [`sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L24916):**
 
   ```lm2
   net\lwip\sys_mutex_valid(input_mutex)
@@ -619,11 +619,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a863350c59bb80f6).
 
-- [`net\sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L20568)
+- [`net\sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L23283)
 
   **Результат:** ERR_OK в случае успеха, в противном случае еще один err_t.
 
-  **Форма вызова [`sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L20568):**
+  **Форма вызова [`sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L23283):**
 
   ```lm2
   net\lwip\sys_sem_new(input_sem input_count)
@@ -635,9 +635,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2def166d35437e7a).
 
-- [`net\sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L21039)
+- [`net\sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24962)
 
-  **Форма вызова [`sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L21039):**
+  **Форма вызова [`sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24962):**
 
   ```lm2
   net\lwip\sys_sem_set_invalid(input_sem)
@@ -649,9 +649,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e1d0ceb7cdca95fa).
 
-- [`net\sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L21044)
+- [`net\sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L24967)
 
-  **Форма вызова [`sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L21044):**
+  **Форма вызова [`sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L24967):**
 
   ```lm2
   net\lwip\sys_sem_signal(input_sem)
@@ -663,9 +663,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5053e23d837036d9).
 
-- [`net\sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L21026)
+- [`net\sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L24949)
 
-  **Форма вызова [`sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L21026):**
+  **Форма вызова [`sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L24949):**
 
   ```lm2
   net\lwip\sys_sem_valid(input_sem)
@@ -688,9 +688,9 @@
 | `buf`, `mutex`, `sem` | Buf — netbuf, для которого alloc/free создаёт/освобождает payload. Mutex/sem — освобождаемый объект синхронизации. |
 | `name`, `index` | Stats_display читает статистику mem; name подписывает память, index выбирает номер pool. |
 
-- [`net\enet_free`](../../docs/core_catalog/bindings/net.lm2#L7184)
+- [`net\enet_free`](../../docs/core_catalog/bindings/net.lm2#L9234)
 
-  **Форма вызова [`enet_free`](../../docs/core_catalog/bindings/net.lm2#L7184):**
+  **Форма вызова [`enet_free`](../../docs/core_catalog/bindings/net.lm2#L9234):**
 
   ```lm2
   net\enet\enet_free(input_arg1)
@@ -702,9 +702,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_d538aad89a218910).
 
-- [`net\enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L7311)
+- [`net\enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L9361)
 
-  **Форма вызова [`enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L7311):**
+  **Форма вызова [`enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L9361):**
 
   ```lm2
   net\enet\enet_malloc(input_arg1)
@@ -716,13 +716,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_6934a297d9649cfd).
 
-- [`net\mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L16183)
+- [`net\mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L19354)
 
   Непрерывно выделяет достаточно места для object-счетчиков, размер каждого из которых составляет byte memory, и возвращает pointer на выделенную memory.
 
   **Результат:** pointer на выделенную memory/pointer NULL в случае ошибки
 
-  **Форма вызова [`mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L16183):**
+  **Форма вызова [`mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L19354):**
 
   ```lm2
   net\lwip\mem_calloc(input_count input_size)
@@ -734,9 +734,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c6d6a60caddff84e).
 
-- [`net\mem_free`](../../docs/core_catalog/bindings/net.lm2#L20925)
+- [`net\mem_free`](../../docs/core_catalog/bindings/net.lm2#L24011)
 
-  **Форма вызова [`mem_free`](../../docs/core_catalog/bindings/net.lm2#L20925):**
+  **Форма вызова [`mem_free`](../../docs/core_catalog/bindings/net.lm2#L24011):**
 
   ```lm2
   net\lwip\mem_free(input_mem)
@@ -748,9 +748,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_439a7381a42e9d3b).
 
-- [`net\mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L20917)
+- [`net\mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L24003)
 
-  **Форма вызова [`mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L20917):**
+  **Форма вызова [`mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L24003):**
 
   ```lm2
   net\lwip\mem_free_callback(input_m)
@@ -762,9 +762,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e4f0f881c014efef).
 
-- [`net\mem_init`](../../docs/core_catalog/bindings/net.lm2#L20810)
+- [`net\mem_init`](../../docs/core_catalog/bindings/net.lm2#L23866)
 
-  **Форма вызова [`mem_init`](../../docs/core_catalog/bindings/net.lm2#L20810):**
+  **Форма вызова [`mem_init`](../../docs/core_catalog/bindings/net.lm2#L23866):**
 
   ```lm2
   net\lwip\mem_init()
@@ -776,9 +776,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a865ab7c4b82827b).
 
-- [`net\mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L16192)
+- [`net\mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L19363)
 
-  **Форма вызова [`mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L16192):**
+  **Форма вызова [`mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L19363):**
 
   ```lm2
   net\lwip\mem_malloc(input_size)
@@ -790,9 +790,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_cbe7736a80237456).
 
-- [`net\mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20409)
+- [`net\mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20114)
 
-  **Форма вызова [`mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20409):**
+  **Форма вызова [`mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20114):**
 
   ```lm2
   net\lwip\mem_trim(input_mem input_size)
@@ -804,11 +804,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1643c0af6b43b612).
 
-- [`net\memp_free`](../../docs/core_catalog/bindings/net.lm2#L19741)
+- [`net\memp_free`](../../docs/core_catalog/bindings/net.lm2#L20023)
 
   Поместите элемент обратно в его пул.
 
-  **Форма вызова [`memp_free`](../../docs/core_catalog/bindings/net.lm2#L19741):**
+  **Форма вызова [`memp_free`](../../docs/core_catalog/bindings/net.lm2#L20023):**
 
   ```lm2
   net\lwip\memp_free(input_type input_mem)
@@ -820,11 +820,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1ee5a71cf5d3ada7).
 
-- [`net\memp_init`](../../docs/core_catalog/bindings/net.lm2#L20816)
+- [`net\memp_init`](../../docs/core_catalog/bindings/net.lm2#L23872)
 
   Инициализирует встроенные пулы lwIP. Связанные function: memp_malloc, memp_free
 
-  **Форма вызова [`memp_init`](../../docs/core_catalog/bindings/net.lm2#L20816):**
+  **Форма вызова [`memp_init`](../../docs/core_catalog/bindings/net.lm2#L23872):**
 
   ```lm2
   net\lwip\memp_init()
@@ -836,9 +836,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0752c30bcd369819).
 
-- [`net\memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L16202)
+- [`net\memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L19383)
 
-  **Форма вызова [`memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L16202):**
+  **Форма вызова [`memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L19383):**
 
   ```lm2
   net\lwip\memp_malloc(input_type)
@@ -850,9 +850,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3c6ce8233a3e4a1c).
 
-- [`net\memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L19729)
+- [`net\memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L20011)
 
-  **Форма вызова [`memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L19729):**
+  **Форма вызова [`memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L20011):**
 
   ```lm2
   net\lwip\memp_malloc_fn(input_type input_file input_line)
@@ -864,9 +864,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c34b2a1a395fafed).
 
-- [`net\netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L17354)
+- [`net\netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L20840)
 
-  **Форма вызова [`netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L17354):**
+  **Форма вызова [`netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L20840):**
 
   ```lm2
   net\lwip\netbuf_alloc(input_buf input_size)
@@ -878,9 +878,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7bd11d13b0541704).
 
-- [`net\netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L15671)
+- [`net\netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L24375)
 
-  **Форма вызова [`netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L15671):**
+  **Форма вызова [`netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L24375):**
 
   ```lm2
   net\lwip\netbuf_free(input_buf)
@@ -892,9 +892,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3d15ad666277e384).
 
-- [`net\stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L19243)
+- [`net\stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L22715)
 
-  **Форма вызова [`stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L19243):**
+  **Форма вызова [`stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L22715):**
 
   ```lm2
   net\lwip\stats_display_mem(input_mem input_name)
@@ -906,9 +906,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2c2cc174bd8ab8bc).
 
-- [`net\stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L19254)
+- [`net\stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L22726)
 
-  **Форма вызова [`stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L19254):**
+  **Форма вызова [`stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L22726):**
 
   ```lm2
   net\lwip\stats_display_memp(input_mem input_index)
@@ -920,9 +920,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3e1c0bbbca1f3803).
 
-- [`net\sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L21001)
+- [`net\sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L24924)
 
-  **Форма вызова [`sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L21001):**
+  **Форма вызова [`sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L24924):**
 
   ```lm2
   net\lwip\sys_mutex_free(input_mutex)
@@ -934,9 +934,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_49382c0187396a41).
 
-- [`net\sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L21034)
+- [`net\sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L24957)
 
-  **Форма вызова [`sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L21034):**
+  **Форма вызова [`sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L24957):**
 
   ```lm2
   net\lwip\sys_sem_free(input_sem)
@@ -957,9 +957,9 @@
 | `list`, `position`, `data`, `dataFirst`, `dataLast` | List — ENet-список. Insert помещает data перед position; move переносит диапазон dataFirst…dataLast перед position. Remove удаляет элемент position. |
 | `mbox`, `size`, `msg`, `timeout` | Mbox — очередь сообщений ёмкостью size элементов. Post передаёт указатель msg; fetch возвращает его через msg. Timeout — миллисекунды ожидания, ноль означает неограниченное ожидание. |
 
-- [`net\enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L7248)
+- [`net\enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L9298)
 
-  **Форма вызова [`enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L7248):**
+  **Форма вызова [`enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L9298):**
 
   ```lm2
   net\enet\enet_list_clear(input_arg1)
@@ -971,9 +971,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_d53b4e0c569f3d19).
 
-- [`net\enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L6493)
+- [`net\enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L8543)
 
-  **Форма вызова [`enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L6493):**
+  **Форма вызова [`enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L8543):**
 
   ```lm2
   net\enet\enet_list_insert(input_arg1 input_arg2)
@@ -985,9 +985,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_a4023ab55bfbac26).
 
-- [`net\enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L6507)
+- [`net\enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L8557)
 
-  **Форма вызова [`enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L6507):**
+  **Форма вызова [`enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L8557):**
 
   ```lm2
   net\enet\enet_list_move(input_arg1 input_arg2 input_arg3)
@@ -999,9 +999,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_12239a8a449f4f6a).
 
-- [`net\enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L6442)
+- [`net\enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L8312)
 
-  **Форма вызова [`enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L6442):**
+  **Форма вызова [`enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L8312):**
 
   ```lm2
   net\enet\enet_list_remove(input_arg1)
@@ -1013,9 +1013,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_a378d1f975619f59).
 
-- [`net\enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L7240)
+- [`net\enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L9290)
 
-  **Форма вызова [`enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L7240):**
+  **Форма вызова [`enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L9290):**
 
   ```lm2
   net\enet\enet_list_size(input_arg1)
@@ -1027,11 +1027,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_7c035c48814806b1).
 
-- [`net\sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L20541)
+- [`net\sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L23256)
 
   **Результат:** SYS_ARCH_TIMEOUT по timeout, любое другое значение, если сообщение было получено
 
-  **Форма вызова [`sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L20541):**
+  **Форма вызова [`sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L23256):**
 
   ```lm2
   net\lwip\sys_arch_mbox_fetch(input_mbox input_msg input_timeout)
@@ -1043,11 +1043,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_98852c67b43f6429).
 
-- [`net\sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L20526)
+- [`net\sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L23241)
 
   **Результат:** 0 (миллисекунды), если сообщение получено, или SYS_MBOX_EMPTY, если почтовый ящик пуст.
 
-  **Форма вызова [`sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L20526):**
+  **Форма вызова [`sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L23241):**
 
   ```lm2
   net\lwip\sys_arch_mbox_tryfetch(input_mbox input_msg)
@@ -1059,9 +1059,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_38419793c2274e7f).
 
-- [`net\sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L20967)
+- [`net\sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L24890)
 
-  **Форма вызова [`sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L20967):**
+  **Форма вызова [`sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L24890):**
 
   ```lm2
   net\lwip\sys_mbox_free(input_mbox)
@@ -1073,11 +1073,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c2f3868ad2a59d53).
 
-- [`net\sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L20485)
+- [`net\sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L23200)
 
   **Результат:** ERR_OK в случае успеха, в противном случае еще один err_t.
 
-  **Форма вызова [`sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L20485):**
+  **Форма вызова [`sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L23200):**
 
   ```lm2
   net\lwip\sys_mbox_new(input_mbox input_size)
@@ -1089,9 +1089,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f37375bafa236685).
 
-- [`net\sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L20513)
+- [`net\sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L23228)
 
-  **Форма вызова [`sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L20513):**
+  **Форма вызова [`sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L23228):**
 
   ```lm2
   net\lwip\sys_mbox_post(input_mbox input_msg)
@@ -1103,9 +1103,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a6990bc9af7d707d).
 
-- [`net\sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L20972)
+- [`net\sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24895)
 
-  **Форма вызова [`sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L20972):**
+  **Форма вызова [`sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24895):**
 
   ```lm2
   net\lwip\sys_mbox_set_invalid(input_mbox)
@@ -1117,9 +1117,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5afab5e4af7617e0).
 
-- [`net\sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L20497)
+- [`net\sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L23212)
 
-  **Форма вызова [`sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L20497):**
+  **Форма вызова [`sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L23212):**
 
   ```lm2
   net\lwip\sys_mbox_trypost(input_mbox input_msg)
@@ -1131,9 +1131,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1e72565c69fbb3e9).
 
-- [`net\sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L20503)
+- [`net\sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L23218)
 
-  **Форма вызова [`sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L20503):**
+  **Форма вызова [`sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L23218):**
 
   ```lm2
   net\lwip\sys_mbox_trypost_fromisr(input_mbox input_msg)
@@ -1145,9 +1145,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_cf19824a7ab09058).
 
-- [`net\sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L20959)
+- [`net\sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L24882)
 
-  **Форма вызова [`sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L20959):**
+  **Форма вызова [`sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L24882):**
 
   ```lm2
   net\lwip\sys_mbox_valid(input_mbox)
@@ -1169,7 +1169,7 @@
 ```lm2
 Examples:
     usage:
-        @c.ENetList: arg1
+        @net\enet\ENetList: arg1
         return: size_t
         run:
             return: net\enet_list_size(arg1)
@@ -1188,7 +1188,7 @@ Examples:
 
 Проверка ожидает нативный результат: `3`.
 
-[Пример LMX](../../docs/core_catalog/bindings/systems_enet.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/systems_enet.help.lm2#L60)
+[Пример LMX](../../docs/core_catalog/bindings/systems_enet.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/systems_enet.help.lm2#L61)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1201,11 +1201,11 @@ Examples:
 | `newTimeBase`, `msecs`, `handler`, `arg`, `handler_name` | NewTimeBase задаёт часы ENet в миллисекундах. Timeout назначает handler(arg) через msecs миллисекунд; untimeout отменяет ту же пару. Handler_name — диагностическое имя; cyclic_timer получает описание циклического таймера как arg. |
 | `s1`, `s2`, `len` | Memcmp_consttime сравнивает len байтов двух участков s1/s2. |
 
-- [`net\enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L7149)
+- [`net\enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L9199)
 
   Возвращает время стены в миллисекундах. Его начальное значение не указано, если не установлено иное.
 
-  **Форма вызова [`enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L7149):**
+  **Форма вызова [`enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L9199):**
 
   ```lm2
   net\enet\enet_time_get()
@@ -1217,11 +1217,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_ba04ff619bdb43b3).
 
-- [`net\enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L6471)
+- [`net\enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L8511)
 
   Устанавливает текущее время стены в миллисекундах.
 
-  **Форма вызова [`enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L6471):**
+  **Форма вызова [`enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L8511):**
 
   ```lm2
   net\enet\enet_time_set(input_arg1)
@@ -1233,11 +1233,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_c7933224b6c69530).
 
-- [`net\lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L20908)
+- [`net\lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L23994)
 
   callback таймера, которая вызывает cycl->handler() и перепланирует себя.
 
-  **Форма вызова [`lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L20908):**
+  **Форма вызова [`lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L23994):**
 
   ```lm2
   net\lwip\lwip_cyclic_timer(input_arg)
@@ -1249,11 +1249,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_928f37af39f05c8d).
 
-- [`net\lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L17013)
+- [`net\lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L19654)
 
   Это может быть #определено для чего-то, существующего на вашей платформе. Цель этой function — сравнить memory с постоянным временем выполнения, чтобы предотвратить атаки по времени на различные части stack. Для этого, в отличие от memcmp(), она возвращает только: 0: равно!= 0: не равно.
 
-  **Форма вызова [`lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L17013):**
+  **Форма вызова [`lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L19654):**
 
   ```lm2
   net\lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
@@ -1265,9 +1265,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5225f3cc3b280df5).
 
-- [`net\sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L20680)
+- [`net\sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23744)
 
-  **Форма вызова [`sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L20680):**
+  **Форма вызова [`sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23744):**
 
   ```lm2
   net\lwip\sys_check_timeouts()
@@ -1279,11 +1279,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_25626c6cddee5a1d).
 
-- [`net\sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L20886)
+- [`net\sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23942)
 
   Перебазируйте время timeout на текущее время. Это необходимо, если sys_check_timeouts() не вызывалась в течение длительного времени (например, в целях экономии энергии), чтобы предотвратить вызов всех таймерных function этого периода.
 
-  **Форма вызова [`sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L20886):**
+  **Форма вызова [`sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23942):**
 
   ```lm2
   net\lwip\sys_restart_timeouts()
@@ -1295,9 +1295,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fd04b7af1384e231).
 
-- [`net\sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L19956)
+- [`net\sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L23453)
 
-  **Форма вызова [`sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L19956):**
+  **Форма вызова [`sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L23453):**
 
   ```lm2
   net\lwip\sys_timeout(input_msecs input_handler input_arg)
@@ -1309,9 +1309,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3d6ab7288210ac79).
 
-- [`net\sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L19971)
+- [`net\sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L23468)
 
-  **Форма вызова [`sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L19971):**
+  **Форма вызова [`sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L23468):**
 
   ```lm2
   net\lwip\sys_timeout_debug(input_msecs input_handler input_arg input_handler_name)
@@ -1323,9 +1323,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5e2f5a19580707ce).
 
-- [`net\sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L20638)
+- [`net\sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L23685)
 
-  **Форма вызова [`sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L20638):**
+  **Форма вызова [`sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L23685):**
 
   ```lm2
   net\lwip\sys_timeouts_get_next_timeout()
@@ -1337,11 +1337,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b3ff98232ccc4863).
 
-- [`net\sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L20892)
+- [`net\sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L23948)
 
   Инициализируйте этот модуль
 
-  **Форма вызова [`sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L20892):**
+  **Форма вызова [`sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L23948):**
 
   ```lm2
   net\lwip\sys_timeouts_init()
@@ -1353,11 +1353,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e561a089aebeabfd).
 
-- [`net\sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L20686)
+- [`net\sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L23750)
 
   Возвращает время, оставшееся до наступления следующего timeout. Если timeout не поставлены в очередь, возвращается 0xffffffff.
 
-  **Форма вызова [`sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L20686):**
+  **Форма вызова [`sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L23750):**
 
   ```lm2
   net\lwip\sys_timeouts_sleeptime()
@@ -1369,11 +1369,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1c1b01f223e6cbe1).
 
-- [`net\sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L19870)
+- [`net\sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L23367)
 
   Просмотрите список timeout (только для этой задачи) и удалите первую соответствующую запись (последующие записи остаются нетронутыми), даже если timeout еще не сработал.
 
-  **Форма вызова [`sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L19870):**
+  **Форма вызова [`sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L23367):**
 
   ```lm2
   net\lwip\sys_untimeout(input_handler input_arg)
@@ -1391,13 +1391,13 @@ Examples:
 
 `x` — Целое слово для преобразования между host и network byte order; htons обрабатывает 16 бит, htonl — 32.
 
-- [`net\lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L16276)
+- [`net\lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L25571)
 
   Преобразуйте u32_t из хостового в сетевой byte order.
 
   **Результат:** n в сетевом byte order
 
-  **Форма вызова [`lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L16276):**
+  **Форма вызова [`lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L25571):**
 
   ```lm2
   net\lwip\lwip_htonl(input_x)
@@ -1409,13 +1409,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d95e7e07688ff430).
 
-- [`net\lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L16244)
+- [`net\lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L25529)
 
   Преобразуйте u16_t из хостового в сетевой byte order.
 
   **Результат:** n в сетевом byte order
 
-  **Форма вызова [`lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L16244):**
+  **Форма вызова [`lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L25529):**
 
   ```lm2
   net\lwip\lwip_htons(input_x)

@@ -13,7 +13,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@c.gd_GIF` | — |
+| `gif` | `@gd_GIF` | — |
 
 ```c
 void gd_close_gif ( gd_GIF * gif )
@@ -21,7 +21,7 @@ void gd_close_gif ( gd_GIF * gif )
 
 **Native result:** `void`.
 
-**Call shape [`gd_close_gif`](../image.lm2#L2257):**
+**Call shape [`gd_close_gif`](../image.lm2#L2687):**
 
 ```lm2
 image\gifdec\gd_close_gif(input_gif)
@@ -41,7 +41,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@c.gd_GIF` | — |
+| `gif` | `@gd_GIF` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int gd_get_frame ( gd_GIF * gif )
@@ -51,7 +53,7 @@ Return 1 if got a frame; 0 if got GIF trailer; -1 if error.
 
 **Native result:** `int`.
 
-**Call shape [`gd_get_frame`](../image.lm2#L2249):**
+**Call shape [`gd_get_frame`](../image.lm2#L2679):**
 
 ```lm2
 image\gifdec\gd_get_frame(input_gif)
@@ -69,8 +71,10 @@ Source: [gifdec.c:484](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@c.gd_GIF` | — |
-| `color` | `c.lmx_graphics_gifdec_uint8_t_3_e57197659a` | — |
+| `gif` | `@gd_GIF` | — |
+| `color` | `uint8_t_array_3_parameter` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int gd_is_bgcolor ( gd_GIF * gif , uint8_t color [ 3 ] )
@@ -78,7 +82,7 @@ int gd_is_bgcolor ( gd_GIF * gif , uint8_t color [ 3 ] )
 
 **Native result:** `int`.
 
-**Call shape [`gd_is_bgcolor`](../image.lm2#L2227):**
+**Call shape [`gd_is_bgcolor`](../image.lm2#L2668):**
 
 ```lm2
 image\gifdec\gd_is_bgcolor(input_gif input_color)
@@ -98,7 +102,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `c.lmx_graphics_gifdec_readonly_char_f527171bd6` | — |
+| `fname` | `const_char_ptr` | — |
+
+**LMX result type:** `@gd_GIF`.
 
 ```c
 gd_GIF * gd_open_gif ( const char * fname )
@@ -106,7 +112,7 @@ gd_GIF * gd_open_gif ( const char * fname )
 
 **Native result:** `gd_GIF *`.
 
-**Call shape [`gd_open_gif`](../image.lm2#L2215):**
+**Call shape [`gd_open_gif`](../image.lm2#L2635):**
 
 ```lm2
 image\gifdec\gd_open_gif(input_fname)
@@ -126,8 +132,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@c.gd_GIF` | — |
-| `buffer` | `@c.uint8_t` | — |
+| `gif` | `@gd_GIF` | — |
+| `buffer` | `@uint8_t` | — |
 
 ```c
 void gd_render_frame ( gd_GIF * gif , uint8_t * buffer )
@@ -135,7 +141,7 @@ void gd_render_frame ( gd_GIF * gif , uint8_t * buffer )
 
 **Native result:** `void`.
 
-**Call shape [`gd_render_frame`](../image.lm2#L2238):**
+**Call shape [`gd_render_frame`](../image.lm2#L2656):**
 
 ```lm2
 image\gifdec\gd_render_frame(input_gif input_buffer)
@@ -155,7 +161,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@c.gd_GIF` | — |
+| `gif` | `@gd_GIF` | — |
 
 ```c
 void gd_rewind ( gd_GIF * gif )
@@ -163,7 +169,7 @@ void gd_rewind ( gd_GIF * gif )
 
 **Native result:** `void`.
 
-**Call shape [`gd_rewind`](../image.lm2#L2262):**
+**Call shape [`gd_rewind`](../image.lm2#L2692):**
 
 ```lm2
 image\gifdec\gd_rewind(input_gif)

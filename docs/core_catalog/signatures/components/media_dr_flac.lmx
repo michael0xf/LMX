@@ -531,37 +531,37 @@ C99SignatureData_media_dr_flac:
 
 C99Signatures_media_dr_flac:
     Facades:
-        drflac_close :: audio\dr_flac\ref_c_drflac\pFlac_to_void
-        drflac_free :: audio\dr_flac\mixed_ref__c_lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6\p_pAllocationCallbacks_to_void
-        drflac_init_cuesheet_track_iterator :: audio\dr_flac\mixed_ref_c_drflac_cuesheet_track_iterator_c_drflac_uint32_c_lmx_med_0585d3647c4c\pIter_trackCount_pTrackData_to_void
-        drflac_init_vorbis_comment_iterator :: audio\dr_flac\mixed_ref_c_drflac_vorbis_comment_iterator_c_drflac_uint32_c_lmx_med_5ffd810f0508\pIter_commentCount_pComments_to_void
-        drflac_next_cuesheet_track :: audio\dr_flac\mixed_ref_c_drflac_cuesheet_track_iterator_ref_c_drflac_cuesheet_track\pIter_pCuesheetTrack_to_c_drflac_bool32
-        drflac_next_vorbis_comment :: audio\dr_flac\mixed_ref_c_drflac_vorbis_comment_iterator_ref_c_drflac_uint32\pIter_pCommentLengthOut_to_c_lmx_media_dr_flac_readonly_char_fa8f365748
-        drflac_open :: audio\dr_flac\mixed_c_drflac_read_proc_c_drflac_seek_proc_c_drflac_tell_proc_ref_c7bdae6e41ce\onRead_onSeek_onTell_pUserData_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_and_read_pcm_frames_f32 :: audio\dr_flac\mixed_c_drflac_read_proc_c_drflac_seek_proc_c_drflac_tell_proc_ref_ddf87e4d9ea2\onRead_onSeek_onTell_pUserData_channels_sampleRate_totalPCMFrameCoun_bd2f8c679d6f
-        drflac_open_and_read_pcm_frames_s16 :: audio\dr_flac\mixed_c_drflac_read_proc_c_drflac_seek_proc_c_drflac_tell_proc_ref_ddf87e4d9ea2\onRead_onSeek_onTell_pUserData_channels_sampleRate_totalPCMFrameCoun_766fffdbe2b6
-        drflac_open_and_read_pcm_frames_s32 :: audio\dr_flac\mixed_c_drflac_read_proc_c_drflac_seek_proc_c_drflac_tell_proc_ref_ddf87e4d9ea2\onRead_onSeek_onTell_pUserData_channels_sampleRate_totalPCMFrameCoun_481ee760fead
-        drflac_open_file :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_char_53e4f8d975_c_lmx_media_dr_fl_c0a4f178d25f\pFileName_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_file_and_read_pcm_frames_f32 :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_char_53e4f8d975_c_lmx_media_dr_fl_ea1a18cd3eaf\filename_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_to_ref_float
-        drflac_open_file_and_read_pcm_frames_s16 :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_char_53e4f8d975_c_lmx_media_dr_fl_ea1a18cd3eaf\filename_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_b3b57950f796
-        drflac_open_file_and_read_pcm_frames_s32 :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_char_53e4f8d975_c_lmx_media_dr_fl_ea1a18cd3eaf\filename_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_eb3ca9997de2
-        drflac_open_file_w :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_wchar_t_178d570dfd_c_lmx_media_dr_6c5253d5ca84\pFileName_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_file_with_metadata :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_char_53e4f8d975_c_drflac_meta_pro_ec02e135ae59\pFileName_onMeta_pUserData_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_file_with_metadata_w :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_wchar_t_178d570dfd_c_drflac_meta_6b667e56995b\pFileName_onMeta_pUserData_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_memory :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_void_83c71ecff1_size_t_c_lmx_medi_247077ab7920\pData_dataSize_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_memory_and_read_pcm_frames_f32 :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_void_83c71ecff1_size_t_c_lmx_medi_3bce9d749b63\data_dataSize_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_to_ref_float
-        drflac_open_memory_and_read_pcm_frames_s16 :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_void_83c71ecff1_size_t_c_lmx_medi_3bce9d749b63\data_dataSize_channels_sampleRate_totalPCMFrameCount_pAllocationCall_b52c9a23a1f0
-        drflac_open_memory_and_read_pcm_frames_s32 :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_void_83c71ecff1_size_t_c_lmx_medi_3bce9d749b63\data_dataSize_channels_sampleRate_totalPCMFrameCount_pAllocationCall_dbd48aa8b7d3
-        drflac_open_memory_with_metadata :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_void_83c71ecff1_size_t_c_drflac_m_cdc528f6e0f9\pData_dataSize_onMeta_pUserData_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_relaxed :: audio\dr_flac\mixed_c_drflac_read_proc_c_drflac_seek_proc_c_drflac_tell_proc_c_drf_4acf62cb146a\onRead_onSeek_onTell_container_pUserData_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_with_metadata :: audio\dr_flac\mixed_c_drflac_read_proc_c_drflac_seek_proc_c_drflac_tell_proc_c_drf_2b248b49293a\onRead_onSeek_onTell_onMeta_pUserData_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_with_metadata_relaxed :: audio\dr_flac\mixed_c_drflac_read_proc_c_drflac_seek_proc_c_drflac_tell_proc_c_drf_0ee4912338ba\onRead_onSeek_onTell_onMeta_container_pUserData_pAllocationCallbacks_to_ref_c_drflac
-        drflac_read_pcm_frames_f32 :: audio\dr_flac\mixed_ref_c_drflac_c_drflac_uint64_ref_float\pFlac_framesToRead_pBufferOut_to_c_drflac_uint64
-        drflac_read_pcm_frames_s16 :: audio\dr_flac\mixed_ref_c_drflac_c_drflac_uint64_ref_c_drflac_int16\pFlac_framesToRead_pBufferOut_to_c_drflac_uint64
-        drflac_read_pcm_frames_s32 :: audio\dr_flac\mixed_ref_c_drflac_c_drflac_uint64_ref_c_drflac_int32\pFlac_framesToRead_pBufferOut_to_c_drflac_uint64
-        drflac_seek_to_pcm_frame :: audio\dr_flac\mixed_ref_c_drflac_c_drflac_uint64\pFlac_pcmFrameIndex_to_c_drflac_bool32
-        drflac_version :: audio\dr_flac\ref_c_drflac_uint32\pMajor_pMinor_pRevision_to_void
-        drflac_version_string :: audio\dr_flac\none\empty_to_c_lmx_media_dr_flac_readonly_char_fa8f365748
+        drflac_close :: audio\dr_flac\ref_drflac\pFlac_to_void
+        drflac_free :: audio\dr_flac\mixed_ref__ref_const_drflac_allocation_callbacks\p_pAllocationCallbacks_to_void
+        drflac_init_cuesheet_track_iterator :: audio\dr_flac\mixed_ref_drflac_cuesheet_track_iterator_drflac_uint32_const_void_ptr\pIter_trackCount_pTrackData_to_void
+        drflac_init_vorbis_comment_iterator :: audio\dr_flac\mixed_ref_drflac_vorbis_comment_iterator_drflac_uint32_const_void_ptr\pIter_commentCount_pComments_to_void
+        drflac_next_cuesheet_track :: audio\dr_flac\mixed_ref_drflac_cuesheet_track_iterator_ref_drflac_cuesheet_track\pIter_pCuesheetTrack_to_drflac_bool32
+        drflac_next_vorbis_comment :: audio\dr_flac\mixed_ref_drflac_vorbis_comment_iterator_ref_drflac_uint32\pIter_pCommentLengthOut_to_const_char_ptr
+        drflac_open :: audio\dr_flac\mixed_drflac_read_proc_drflac_seek_proc_drflac_tell_proc_ref__ref_co_26929d2bb95d\onRead_onSeek_onTell_pUserData_pAllocationCallbacks_to_ref_drflac
+        drflac_open_and_read_pcm_frames_f32 :: audio\dr_flac\mixed_drflac_read_proc_drflac_seek_proc_drflac_tell_proc_ref__ref_ui_e9f59016470f\onRead_onSeek_onTell_pUserData_channels_sampleRate_totalPCMFrameCoun_bd2f8c679d6f
+        drflac_open_and_read_pcm_frames_s16 :: audio\dr_flac\mixed_drflac_read_proc_drflac_seek_proc_drflac_tell_proc_ref__ref_ui_e9f59016470f\onRead_onSeek_onTell_pUserData_channels_sampleRate_totalPCMFrameCoun_7a408c2bc2cf
+        drflac_open_and_read_pcm_frames_s32 :: audio\dr_flac\mixed_drflac_read_proc_drflac_seek_proc_drflac_tell_proc_ref__ref_ui_e9f59016470f\onRead_onSeek_onTell_pUserData_channels_sampleRate_totalPCMFrameCoun_bb2416232e16
+        drflac_open_file :: audio\dr_flac\mixed_const_char_ptr_ref_const_drflac_allocation_callbacks\pFileName_pAllocationCallbacks_to_ref_drflac
+        drflac_open_file_and_read_pcm_frames_f32 :: audio\dr_flac\mixed_const_char_ptr_ref_uint_ref_uint_ref_drflac_uint64_ref_const_d_d92bd1773129\filename_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_to_ref_float
+        drflac_open_file_and_read_pcm_frames_s16 :: audio\dr_flac\mixed_const_char_ptr_ref_uint_ref_uint_ref_drflac_uint64_ref_const_d_d92bd1773129\filename_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_to_ref_drflac_int16
+        drflac_open_file_and_read_pcm_frames_s32 :: audio\dr_flac\mixed_const_char_ptr_ref_uint_ref_uint_ref_drflac_uint64_ref_const_d_d92bd1773129\filename_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_to_ref_drflac_int32
+        drflac_open_file_w :: audio\dr_flac\mixed_const_wchar_t_ptr_ref_const_drflac_allocation_callbacks\pFileName_pAllocationCallbacks_to_ref_drflac
+        drflac_open_file_with_metadata :: audio\dr_flac\mixed_const_char_ptr_drflac_meta_proc_ref__ref_const_drflac_allocation_callbacks\pFileName_onMeta_pUserData_pAllocationCallbacks_to_ref_drflac
+        drflac_open_file_with_metadata_w :: audio\dr_flac\mixed_const_wchar_t_ptr_drflac_meta_proc_ref__ref_const_drflac_allocation_callbacks\pFileName_onMeta_pUserData_pAllocationCallbacks_to_ref_drflac
+        drflac_open_memory :: audio\dr_flac\mixed_const_void_ptr_size_t_ref_const_drflac_allocation_callbacks\pData_dataSize_pAllocationCallbacks_to_ref_drflac
+        drflac_open_memory_and_read_pcm_frames_f32 :: audio\dr_flac\mixed_const_void_ptr_size_t_ref_uint_ref_uint_ref_drflac_uint64_ref_9a353645b80c\data_dataSize_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_to_ref_float
+        drflac_open_memory_and_read_pcm_frames_s16 :: audio\dr_flac\mixed_const_void_ptr_size_t_ref_uint_ref_uint_ref_drflac_uint64_ref_9a353645b80c\data_dataSize_channels_sampleRate_totalPCMFrameCount_pAllocationCall_70f75f968d4c
+        drflac_open_memory_and_read_pcm_frames_s32 :: audio\dr_flac\mixed_const_void_ptr_size_t_ref_uint_ref_uint_ref_drflac_uint64_ref_9a353645b80c\data_dataSize_channels_sampleRate_totalPCMFrameCount_pAllocationCall_e7d6e8392a18
+        drflac_open_memory_with_metadata :: audio\dr_flac\mixed_const_void_ptr_size_t_drflac_meta_proc_ref__ref_const_drflac_allocation_callbacks\pData_dataSize_onMeta_pUserData_pAllocationCallbacks_to_ref_drflac
+        drflac_open_relaxed :: audio\dr_flac\mixed_drflac_read_proc_drflac_seek_proc_drflac_tell_proc_drflac_cont_71b39d97079c\onRead_onSeek_onTell_container_pUserData_pAllocationCallbacks_to_ref_drflac
+        drflac_open_with_metadata :: audio\dr_flac\mixed_drflac_read_proc_drflac_seek_proc_drflac_tell_proc_drflac_meta_8f4e480e94ad\onRead_onSeek_onTell_onMeta_pUserData_pAllocationCallbacks_to_ref_drflac
+        drflac_open_with_metadata_relaxed :: audio\dr_flac\mixed_drflac_read_proc_drflac_seek_proc_drflac_tell_proc_drflac_meta_a8a4264133d7\onRead_onSeek_onTell_onMeta_container_pUserData_pAllocationCallbacks_to_ref_drflac
+        drflac_read_pcm_frames_f32 :: audio\dr_flac\mixed_ref_drflac_drflac_uint64_ref_float\pFlac_framesToRead_pBufferOut_to_drflac_uint64
+        drflac_read_pcm_frames_s16 :: audio\dr_flac\mixed_ref_drflac_drflac_uint64_ref_drflac_int16\pFlac_framesToRead_pBufferOut_to_drflac_uint64
+        drflac_read_pcm_frames_s32 :: audio\dr_flac\mixed_ref_drflac_drflac_uint64_ref_drflac_int32\pFlac_framesToRead_pBufferOut_to_drflac_uint64
+        drflac_seek_to_pcm_frame :: audio\dr_flac\mixed_ref_drflac_drflac_uint64\pFlac_pcmFrameIndex_to_drflac_bool32
+        drflac_version :: audio\dr_flac\ref_drflac_uint32\pMajor_pMinor_pRevision_to_void
+        drflac_version_string :: audio\dr_flac\none\empty_to_const_char_ptr
     Native:
         _watcom_bswap16 :: C99SignatureData_media_dr_flac\d_7529ed086c8b31998c33
         _watcom_bswap32 :: C99SignatureData_media_dr_flac\d_12084cdf54be7dbb3adf
@@ -695,7 +695,7 @@ C99Signatures_media_dr_flac:
         drflac__vst2q_s32 :: C99SignatureData_media_dr_flac\d_d0b491e478fc30c8bf51
         drflac__vst2q_u16 :: C99SignatureData_media_dr_flac\d_d0b491e478fc30c8bf51
         drflac__vst2q_u32 :: C99SignatureData_media_dr_flac\d_d0b491e478fc30c8bf51
-        drflac_close :: audio\dr_flac\ref_c_drflac\pFlac_to_void
+        drflac_close :: audio\dr_flac\ref_drflac\pFlac_to_void
         drflac_crc16 :: C99SignatureData_media_dr_flac\d_6ec5ded23cae5210776a
         drflac_crc16__32bit :: C99SignatureData_media_dr_flac\d_d5b0cd3ead1c031f8ff4
         drflac_crc16__64bit :: C99SignatureData_media_dr_flac\d_6ec5ded23cae5210776a
@@ -709,13 +709,13 @@ C99Signatures_media_dr_flac:
         drflac_crc8 :: C99SignatureData_media_dr_flac\d_c96debc7eccc34411b2f
         drflac_crc8_byte :: C99SignatureData_media_dr_flac\d_99d23af2d56eb96d1400
         drflac_fopen :: C99SignatureData_media_dr_flac\d_263b30af9556bf83cc6c
-        drflac_free :: audio\dr_flac\mixed_ref__c_lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6\p_pAllocationCallbacks_to_void
+        drflac_free :: audio\dr_flac\mixed_ref__ref_const_drflac_allocation_callbacks\p_pAllocationCallbacks_to_void
         drflac_has_sse2 :: C99SignatureData_media_dr_flac\d_08896be2c6da41363a8c
         drflac_has_sse41 :: C99SignatureData_media_dr_flac\d_08896be2c6da41363a8c
-        drflac_init_cuesheet_track_iterator :: audio\dr_flac\mixed_ref_c_drflac_cuesheet_track_iterator_c_drflac_uint32_c_lmx_med_0585d3647c4c\pIter_trackCount_pTrackData_to_void
-        drflac_init_vorbis_comment_iterator :: audio\dr_flac\mixed_ref_c_drflac_vorbis_comment_iterator_c_drflac_uint32_c_lmx_med_5ffd810f0508\pIter_commentCount_pComments_to_void
-        drflac_next_cuesheet_track :: audio\dr_flac\mixed_ref_c_drflac_cuesheet_track_iterator_ref_c_drflac_cuesheet_track\pIter_pCuesheetTrack_to_c_drflac_bool32
-        drflac_next_vorbis_comment :: audio\dr_flac\mixed_ref_c_drflac_vorbis_comment_iterator_ref_c_drflac_uint32\pIter_pCommentLengthOut_to_c_lmx_media_dr_flac_readonly_char_fa8f365748
+        drflac_init_cuesheet_track_iterator :: audio\dr_flac\mixed_ref_drflac_cuesheet_track_iterator_drflac_uint32_const_void_ptr\pIter_trackCount_pTrackData_to_void
+        drflac_init_vorbis_comment_iterator :: audio\dr_flac\mixed_ref_drflac_vorbis_comment_iterator_drflac_uint32_const_void_ptr\pIter_commentCount_pComments_to_void
+        drflac_next_cuesheet_track :: audio\dr_flac\mixed_ref_drflac_cuesheet_track_iterator_ref_drflac_cuesheet_track\pIter_pCuesheetTrack_to_drflac_bool32
+        drflac_next_vorbis_comment :: audio\dr_flac\mixed_ref_drflac_vorbis_comment_iterator_ref_drflac_uint32\pIter_pCommentLengthOut_to_const_char_ptr
         drflac_ogg__get_page_body_size :: C99SignatureData_media_dr_flac\d_5a340ad877ae63da8453
         drflac_ogg__get_page_header_size :: C99SignatureData_media_dr_flac\d_5a340ad877ae63da8453
         drflac_ogg__is_capture_pattern :: C99SignatureData_media_dr_flac\d_c0040e8126fcddd639dc
@@ -728,27 +728,27 @@ C99Signatures_media_dr_flac:
         drflac_oggbs__seek_physical :: C99SignatureData_media_dr_flac\d_6e290f44ec0b443c9eaa
         drflac_oggbs__seek_to_next_frame :: C99SignatureData_media_dr_flac\d_2e17f171e1f32d6ad489
         drflac_oggbs__seek_to_next_packet :: C99SignatureData_media_dr_flac\d_2e17f171e1f32d6ad489
-        drflac_open :: audio\dr_flac\mixed_c_drflac_read_proc_c_drflac_seek_proc_c_drflac_tell_proc_ref_c7bdae6e41ce\onRead_onSeek_onTell_pUserData_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_and_read_pcm_frames_f32 :: audio\dr_flac\mixed_c_drflac_read_proc_c_drflac_seek_proc_c_drflac_tell_proc_ref_ddf87e4d9ea2\onRead_onSeek_onTell_pUserData_channels_sampleRate_totalPCMFrameCoun_bd2f8c679d6f
-        drflac_open_and_read_pcm_frames_s16 :: audio\dr_flac\mixed_c_drflac_read_proc_c_drflac_seek_proc_c_drflac_tell_proc_ref_ddf87e4d9ea2\onRead_onSeek_onTell_pUserData_channels_sampleRate_totalPCMFrameCoun_766fffdbe2b6
-        drflac_open_and_read_pcm_frames_s32 :: audio\dr_flac\mixed_c_drflac_read_proc_c_drflac_seek_proc_c_drflac_tell_proc_ref_ddf87e4d9ea2\onRead_onSeek_onTell_pUserData_channels_sampleRate_totalPCMFrameCoun_481ee760fead
-        drflac_open_file :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_char_53e4f8d975_c_lmx_media_dr_fl_c0a4f178d25f\pFileName_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_file_and_read_pcm_frames_f32 :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_char_53e4f8d975_c_lmx_media_dr_fl_ea1a18cd3eaf\filename_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_to_ref_float
-        drflac_open_file_and_read_pcm_frames_s16 :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_char_53e4f8d975_c_lmx_media_dr_fl_ea1a18cd3eaf\filename_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_b3b57950f796
-        drflac_open_file_and_read_pcm_frames_s32 :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_char_53e4f8d975_c_lmx_media_dr_fl_ea1a18cd3eaf\filename_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_eb3ca9997de2
-        drflac_open_file_w :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_wchar_t_178d570dfd_c_lmx_media_dr_6c5253d5ca84\pFileName_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_file_with_metadata :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_char_53e4f8d975_c_drflac_meta_pro_ec02e135ae59\pFileName_onMeta_pUserData_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_file_with_metadata_w :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_wchar_t_178d570dfd_c_drflac_meta_6b667e56995b\pFileName_onMeta_pUserData_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_memory :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_void_83c71ecff1_size_t_c_lmx_medi_247077ab7920\pData_dataSize_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_memory_and_read_pcm_frames_f32 :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_void_83c71ecff1_size_t_c_lmx_medi_3bce9d749b63\data_dataSize_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_to_ref_float
-        drflac_open_memory_and_read_pcm_frames_s16 :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_void_83c71ecff1_size_t_c_lmx_medi_3bce9d749b63\data_dataSize_channels_sampleRate_totalPCMFrameCount_pAllocationCall_b52c9a23a1f0
-        drflac_open_memory_and_read_pcm_frames_s32 :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_void_83c71ecff1_size_t_c_lmx_medi_3bce9d749b63\data_dataSize_channels_sampleRate_totalPCMFrameCount_pAllocationCall_dbd48aa8b7d3
-        drflac_open_memory_with_metadata :: audio\dr_flac\mixed_c_lmx_media_dr_flac_readonly_void_83c71ecff1_size_t_c_drflac_m_cdc528f6e0f9\pData_dataSize_onMeta_pUserData_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_relaxed :: audio\dr_flac\mixed_c_drflac_read_proc_c_drflac_seek_proc_c_drflac_tell_proc_c_drf_4acf62cb146a\onRead_onSeek_onTell_container_pUserData_pAllocationCallbacks_to_ref_c_drflac
-        drflac_open_with_metadata :: audio\dr_flac\mixed_c_drflac_read_proc_c_drflac_seek_proc_c_drflac_tell_proc_c_drf_2b248b49293a\onRead_onSeek_onTell_onMeta_pUserData_pAllocationCallbacks_to_ref_c_drflac
+        drflac_open :: audio\dr_flac\mixed_drflac_read_proc_drflac_seek_proc_drflac_tell_proc_ref__ref_co_26929d2bb95d\onRead_onSeek_onTell_pUserData_pAllocationCallbacks_to_ref_drflac
+        drflac_open_and_read_pcm_frames_f32 :: audio\dr_flac\mixed_drflac_read_proc_drflac_seek_proc_drflac_tell_proc_ref__ref_ui_e9f59016470f\onRead_onSeek_onTell_pUserData_channels_sampleRate_totalPCMFrameCoun_bd2f8c679d6f
+        drflac_open_and_read_pcm_frames_s16 :: audio\dr_flac\mixed_drflac_read_proc_drflac_seek_proc_drflac_tell_proc_ref__ref_ui_e9f59016470f\onRead_onSeek_onTell_pUserData_channels_sampleRate_totalPCMFrameCoun_7a408c2bc2cf
+        drflac_open_and_read_pcm_frames_s32 :: audio\dr_flac\mixed_drflac_read_proc_drflac_seek_proc_drflac_tell_proc_ref__ref_ui_e9f59016470f\onRead_onSeek_onTell_pUserData_channels_sampleRate_totalPCMFrameCoun_bb2416232e16
+        drflac_open_file :: audio\dr_flac\mixed_const_char_ptr_ref_const_drflac_allocation_callbacks\pFileName_pAllocationCallbacks_to_ref_drflac
+        drflac_open_file_and_read_pcm_frames_f32 :: audio\dr_flac\mixed_const_char_ptr_ref_uint_ref_uint_ref_drflac_uint64_ref_const_d_d92bd1773129\filename_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_to_ref_float
+        drflac_open_file_and_read_pcm_frames_s16 :: audio\dr_flac\mixed_const_char_ptr_ref_uint_ref_uint_ref_drflac_uint64_ref_const_d_d92bd1773129\filename_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_to_ref_drflac_int16
+        drflac_open_file_and_read_pcm_frames_s32 :: audio\dr_flac\mixed_const_char_ptr_ref_uint_ref_uint_ref_drflac_uint64_ref_const_d_d92bd1773129\filename_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_to_ref_drflac_int32
+        drflac_open_file_w :: audio\dr_flac\mixed_const_wchar_t_ptr_ref_const_drflac_allocation_callbacks\pFileName_pAllocationCallbacks_to_ref_drflac
+        drflac_open_file_with_metadata :: audio\dr_flac\mixed_const_char_ptr_drflac_meta_proc_ref__ref_const_drflac_allocation_callbacks\pFileName_onMeta_pUserData_pAllocationCallbacks_to_ref_drflac
+        drflac_open_file_with_metadata_w :: audio\dr_flac\mixed_const_wchar_t_ptr_drflac_meta_proc_ref__ref_const_drflac_allocation_callbacks\pFileName_onMeta_pUserData_pAllocationCallbacks_to_ref_drflac
+        drflac_open_memory :: audio\dr_flac\mixed_const_void_ptr_size_t_ref_const_drflac_allocation_callbacks\pData_dataSize_pAllocationCallbacks_to_ref_drflac
+        drflac_open_memory_and_read_pcm_frames_f32 :: audio\dr_flac\mixed_const_void_ptr_size_t_ref_uint_ref_uint_ref_drflac_uint64_ref_9a353645b80c\data_dataSize_channels_sampleRate_totalPCMFrameCount_pAllocationCallbacks_to_ref_float
+        drflac_open_memory_and_read_pcm_frames_s16 :: audio\dr_flac\mixed_const_void_ptr_size_t_ref_uint_ref_uint_ref_drflac_uint64_ref_9a353645b80c\data_dataSize_channels_sampleRate_totalPCMFrameCount_pAllocationCall_70f75f968d4c
+        drflac_open_memory_and_read_pcm_frames_s32 :: audio\dr_flac\mixed_const_void_ptr_size_t_ref_uint_ref_uint_ref_drflac_uint64_ref_9a353645b80c\data_dataSize_channels_sampleRate_totalPCMFrameCount_pAllocationCall_e7d6e8392a18
+        drflac_open_memory_with_metadata :: audio\dr_flac\mixed_const_void_ptr_size_t_drflac_meta_proc_ref__ref_const_drflac_allocation_callbacks\pData_dataSize_onMeta_pUserData_pAllocationCallbacks_to_ref_drflac
+        drflac_open_relaxed :: audio\dr_flac\mixed_drflac_read_proc_drflac_seek_proc_drflac_tell_proc_drflac_cont_71b39d97079c\onRead_onSeek_onTell_container_pUserData_pAllocationCallbacks_to_ref_drflac
+        drflac_open_with_metadata :: audio\dr_flac\mixed_drflac_read_proc_drflac_seek_proc_drflac_tell_proc_drflac_meta_8f4e480e94ad\onRead_onSeek_onTell_onMeta_pUserData_pAllocationCallbacks_to_ref_drflac
         drflac_open_with_metadata_private :: C99SignatureData_media_dr_flac\d_48a966ca584af45cda5d
-        drflac_open_with_metadata_relaxed :: audio\dr_flac\mixed_c_drflac_read_proc_c_drflac_seek_proc_c_drflac_tell_proc_c_drf_0ee4912338ba\onRead_onSeek_onTell_onMeta_container_pUserData_pAllocationCallbacks_to_ref_c_drflac
-        drflac_read_pcm_frames_f32 :: audio\dr_flac\mixed_ref_c_drflac_c_drflac_uint64_ref_float\pFlac_framesToRead_pBufferOut_to_c_drflac_uint64
+        drflac_open_with_metadata_relaxed :: audio\dr_flac\mixed_drflac_read_proc_drflac_seek_proc_drflac_tell_proc_drflac_meta_a8a4264133d7\onRead_onSeek_onTell_onMeta_container_pUserData_pAllocationCallbacks_to_ref_drflac
+        drflac_read_pcm_frames_f32 :: audio\dr_flac\mixed_ref_drflac_drflac_uint64_ref_float\pFlac_framesToRead_pBufferOut_to_drflac_uint64
         drflac_read_pcm_frames_f32__decode :: C99SignatureData_media_dr_flac\d_81a3062d2b55069df8c5
         drflac_read_pcm_frames_f32__decode_duplicate_mono :: C99SignatureData_media_dr_flac\d_3389ddb9d1f4ba5bb7bf
         drflac_read_pcm_frames_f32__decode_independent_stereo :: C99SignatureData_media_dr_flac\d_21fcbcd30f035b73483f
@@ -772,7 +772,7 @@ C99Signatures_media_dr_flac:
         drflac_read_pcm_frames_f32__decode_right_side__scalar :: C99SignatureData_media_dr_flac\d_21fcbcd30f035b73483f
         drflac_read_pcm_frames_f32__decode_right_side__sse2 :: C99SignatureData_media_dr_flac\d_21fcbcd30f035b73483f
         drflac_read_pcm_frames_f32__decode_s64 :: C99SignatureData_media_dr_flac\d_20750a74bee9cbddae9e
-        drflac_read_pcm_frames_s16 :: audio\dr_flac\mixed_ref_c_drflac_c_drflac_uint64_ref_c_drflac_int16\pFlac_framesToRead_pBufferOut_to_c_drflac_uint64
+        drflac_read_pcm_frames_s16 :: audio\dr_flac\mixed_ref_drflac_drflac_uint64_ref_drflac_int16\pFlac_framesToRead_pBufferOut_to_drflac_uint64
         drflac_read_pcm_frames_s16__decode :: C99SignatureData_media_dr_flac\d_81a3062d2b55069df8c5
         drflac_read_pcm_frames_s16__decode_duplicate_mono :: C99SignatureData_media_dr_flac\d_3389ddb9d1f4ba5bb7bf
         drflac_read_pcm_frames_s16__decode_independent_stereo :: C99SignatureData_media_dr_flac\d_21fcbcd30f035b73483f
@@ -796,7 +796,7 @@ C99Signatures_media_dr_flac:
         drflac_read_pcm_frames_s16__decode_right_side__scalar :: C99SignatureData_media_dr_flac\d_21fcbcd30f035b73483f
         drflac_read_pcm_frames_s16__decode_right_side__sse2 :: C99SignatureData_media_dr_flac\d_21fcbcd30f035b73483f
         drflac_read_pcm_frames_s16__decode_s64 :: C99SignatureData_media_dr_flac\d_20750a74bee9cbddae9e
-        drflac_read_pcm_frames_s32 :: audio\dr_flac\mixed_ref_c_drflac_c_drflac_uint64_ref_c_drflac_int32\pFlac_framesToRead_pBufferOut_to_c_drflac_uint64
+        drflac_read_pcm_frames_s32 :: audio\dr_flac\mixed_ref_drflac_drflac_uint64_ref_drflac_int32\pFlac_framesToRead_pBufferOut_to_drflac_uint64
         drflac_read_pcm_frames_s32__decode :: C99SignatureData_media_dr_flac\d_81a3062d2b55069df8c5
         drflac_read_pcm_frames_s32__decode_duplicate_mono :: C99SignatureData_media_dr_flac\d_3389ddb9d1f4ba5bb7bf
         drflac_read_pcm_frames_s32__decode_independent_stereo :: C99SignatureData_media_dr_flac\d_21fcbcd30f035b73483f
@@ -821,9 +821,9 @@ C99Signatures_media_dr_flac:
         drflac_read_pcm_frames_s32__decode_right_side__sse2 :: C99SignatureData_media_dr_flac\d_21fcbcd30f035b73483f
         drflac_read_pcm_frames_s32__decode_s64 :: C99SignatureData_media_dr_flac\d_20750a74bee9cbddae9e
         drflac_result_from_errno :: C99SignatureData_media_dr_flac\d_d962e40dd6e8c60dd5c2
-        drflac_seek_to_pcm_frame :: audio\dr_flac\mixed_ref_c_drflac_c_drflac_uint64\pFlac_pcmFrameIndex_to_c_drflac_bool32
-        drflac_version :: audio\dr_flac\ref_c_drflac_uint32\pMajor_pMinor_pRevision_to_void
-        drflac_version_string :: audio\dr_flac\none\empty_to_c_lmx_media_dr_flac_readonly_char_fa8f365748
+        drflac_seek_to_pcm_frame :: audio\dr_flac\mixed_ref_drflac_drflac_uint64\pFlac_pcmFrameIndex_to_drflac_bool32
+        drflac_version :: audio\dr_flac\ref_drflac_uint32\pMajor_pMinor_pRevision_to_void
+        drflac_version_string :: audio\dr_flac\none\empty_to_const_char_ptr
         drflac_wfopen :: C99SignatureData_media_dr_flac\d_f825059e3d98268ad07e
     Callbacks:
         drflac_meta_proc :: C99SignatureData_media_dr_flac\d_615307bee6083f24bc3c

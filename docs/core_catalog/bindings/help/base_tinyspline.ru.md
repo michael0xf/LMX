@@ -13,9 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `@c.tsReal` | [in] array, который необходимо заполнить. |
+| `arr` | `@tsReal` | [in] array, который необходимо заполнить. |
 | `num` | `size_t` | [in] Длина заполнения. |
-| `val` | `c.tsReal` | [in] Значение для заполнения в `arr.`. |
+| `val` | `tsReal` | [in] Значение для заполнения в `arr.`. |
 
 ```c
 void TINYSPLINE_API ts_arr_fill ( tsReal * arr , size_t num , tsReal val )
@@ -23,9 +23,9 @@ void TINYSPLINE_API ts_arr_fill ( tsReal * arr , size_t num , tsReal val )
 
 Заполняет заданный array `arr` `val.`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ts_arr_fill`](../math.lm2#L36913):**
+**Форма вызова [`ts_arr_fill`](../math.lm2#L39426):**
 
 ```lm2
 math\spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
@@ -43,12 +43,14 @@ math\spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, который необходимо совместить с `s2.`. |
-| `s2` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, который необходимо совместить с `s1.`. |
-| `epsilon` | `c.tsReal` | [in] alignment сплайна зависит от угла наклона. Этот parameter используется в ::ts_bspline_elevate_degree для проверки того, являются ли две контрольные точки, `p1` и `p2`, "equal", то есть расстояние между `p1` и `p2` меньше или равно `epsilon.`. Допустимое значение по умолчанию: ::TS_POINT_EPSILON. |
-| `s1_out` | `@c.tsBSpline` | [out] Согласованная версия `s1.`. |
-| `s2_out` | `@c.tsBSpline` | [out] Согласованная версия `s2.`. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `s1` | `@const_tsBSpline` | [in] Сплайн, который необходимо совместить с `s2.`. |
+| `s2` | `@const_tsBSpline` | [in] Сплайн, который необходимо совместить с `s1.`. |
+| `epsilon` | `tsReal` | [in] alignment сплайна зависит от угла наклона. Этот parameter используется в ::ts_bspline_elevate_degree для проверки того, являются ли две контрольные точки, `p1` и `p2`, "equal", то есть расстояние между `p1` и `p2` меньше или равно `epsilon.`. Допустимое значение по умолчанию: ::TS_POINT_EPSILON. |
+| `s1_out` | `@tsBSpline` | [out] Согласованная версия `s1.`. |
+| `s2_out` | `@tsBSpline` | [out] Согласованная версия `s2.`. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_align ( const tsBSpline * s1 , const tsBSpline * s2 , tsReal epsilon , tsBSpline * s1_out , tsBSpline * s2_out , tsStatus * status )
@@ -59,7 +61,7 @@ tsError TINYSPLINE_API ts_bspline_align ( const tsBSpline * s1 , const tsBSpline
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_align`](../math.lm2#L36030):**
+**Форма вызова [`ts_bspline_align`](../math.lm2#L38490):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
@@ -77,15 +79,17 @@ math\spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для оценки |
-| `value` | `c.tsReal` | [in] Значение (укажите на компонент `index`), которое нужно найти. |
-| `epsilon` | `c.tsReal` | [in] Максимальное расстояние (включительно). |
+| `spline` | `@const_tsBSpline` | [in] Сплайн для оценки |
+| `value` | `tsReal` | [in] Значение (укажите на компонент `index`), которое нужно найти. |
+| `epsilon` | `tsReal` | [in] Максимальное расстояние (включительно). |
 | `persnickety` | `int` | [in] Указывает, следует ли возвращать TS_NO_RESULT, если нет точки P, удовлетворяющей условию расстояния (!= 0 для включения, == 0 для отключения). Если отключено, возвращается лучшая точка подгонки. |
 | `index` | `size_t` | [in] Компонент точки. |
 | `ascending` | `int` | [in] Указывает, сортируются ли контрольные точки `spline` в восходящем (!= 0) или в нисходящем (== 0) порядке в компоненте `index.`. |
 | `max_iter` | `size_t` | [in] Максимальное количество итераций (30 — разумное значение по умолчанию). |
-| `net` | `@c.tsDeBoorNet` | [out] Выходной parameter. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `net` | `@tsDeBoorNet` | [out] Выходной parameter. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_bisect ( const tsBSpline * spline , tsReal value , tsReal epsilon , int persnickety , size_t index , int ascending , size_t max_iter , tsDeBoorNet * net , tsStatus * status )
@@ -107,7 +111,7 @@ TS_NO_RESULT
 Если `persnickety` включен (!= 0) и нет точки P, удовлетворяющей условию расстояния.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_bisect`](../math.lm2#L36062):**
+**Форма вызова [`ts_bspline_bisect`](../math.lm2#L38971):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
@@ -125,11 +129,13 @@ math\spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для запроса. |
-| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Узлы для оценки `spline`. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн для запроса. |
+| `knots` | `@const_tsReal` | [in] Узлы для оценки `spline`. |
 | `num` | `size_t` | [in] Количество узлов в `knots.` |
-| `lengths` | `@c.tsReal` | [out] Суммарная длина хорд. <tt>lengths[i]</tt> — длина \p сплайна в узле <tt>i</tt> (<tt>knots[i]</tt>). |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `lengths` | `@tsReal` | [out] Суммарная длина хорд. <tt>lengths[i]</tt> — длина \p сплайна в узле <tt>i</tt> (<tt>knots[i]</tt>). |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_chord_lengths ( const tsBSpline * spline , const tsReal * knots , size_t num , tsReal * lengths , tsStatus * status )
@@ -145,7 +151,7 @@ TS_MALLOC Если не удалось выделить memory.
 
 pre: `knots` и `lengths` имеют длину `num.`.
 
-**Форма вызова [`ts_bspline_chord_lengths`](../math.lm2#L36002):**
+**Форма вызова [`ts_bspline_chord_lengths`](../math.lm2#L38591):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
@@ -163,12 +169,14 @@ math\spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для запроса. |
-| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Узлы для запроса `spline`. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн для запроса. |
+| `knots` | `@const_tsReal` | [in] Узлы для запроса `spline`. |
 | `num` | `size_t` | [in] Количество элементов в `knots` и `frames.` Может быть `0.` |
 | `has_first_normal` | `int` | [in] Указывает, следует ли использовать нормаль первого элемента `frames` в качестве начального значения для алгоритма. Если `0`, начальная нормаль определяется на основе тангенса `spline` к `knots`[0]. . Обратите внимание, что если значение argument не `0`, то вызывающий объект должен убедиться, что предоставленная нормаль действительна. function только нормализует предоставленное значение. |
-| `frames` | `@c.tsFrame` | [in, out] Сохраняет вычисленные frame. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `frames` | `@tsFrame` | [in, out] Сохраняет вычисленные frame. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_compute_rmf ( const tsBSpline * spline , const tsReal * knots , size_t num , int has_first_normal , tsFrame * frames , tsStatus * status )
@@ -185,7 +193,7 @@ TS_MALLOC Если не удалось выделить memory.
 
 pre: `knots` и `frames` имеют записи `num`.
 
-**Форма вызова [`ts_bspline_compute_rmf`](../math.lm2#L35937):**
+**Форма вызова [`ts_bspline_compute_rmf`](../math.lm2#L38543):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
@@ -203,10 +211,12 @@ math\spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, возвращающий pointer на контрольную точку `index`. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, возвращающий pointer на контрольную точку `index`. |
 | `index` | `size_t` | [in] index возвращаемой контрольной точки, отсчитываемый от нуля. |
-| `ctrlp` | `c.lmx_base_tinyspline_readonly_tsReal_cca051a663` | [out] pointer на контрольную точку `spline` по адресу `index.`. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `ctrlp` | `@@const_tsReal` | [out] pointer на контрольную точку `spline` по адресу `index.`. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_control_point_at_ptr ( const tsBSpline * spline , size_t index , const tsReal * * ctrlp , tsStatus * status )
@@ -217,7 +227,7 @@ tsError TINYSPLINE_API ts_bspline_control_point_at_ptr ( const tsBSpline * splin
 **Результат:** TS_SUCCESS Об успехе.
 TS_INDEX_ERROR Если `index` находится вне диапазона.
 
-**Форма вызова [`ts_bspline_control_point_at_ptr`](../math.lm2#L36310):**
+**Форма вызова [`ts_bspline_control_point_at_ptr`](../math.lm2#L38707):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
@@ -235,9 +245,11 @@ math\spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, контрольные точки которого считываются. |
-| `ctrlp` | `@@c.tsReal` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, контрольные точки которого считываются. |
+| `ctrlp` | `@@tsReal` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_control_points ( const tsBSpline * spline , tsReal * * ctrlp , tsStatus * status )
@@ -248,7 +260,7 @@ tsError TINYSPLINE_API ts_bspline_control_points ( const tsBSpline * spline , ts
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_control_points`](../math.lm2#L36258):**
+**Форма вызова [`ts_bspline_control_points`](../math.lm2#L38624):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
@@ -266,7 +278,9 @@ math\spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, для которого возвращается pointer на array контрольных точек. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, для которого возвращается pointer на array контрольных точек. |
+
+**Тип результата LMX:** `@const_tsReal`.
 
 ```c
 const tsReal TINYSPLINE_API * ts_bspline_control_points_ptr ( const tsBSpline * spline )
@@ -276,7 +290,7 @@ const tsReal TINYSPLINE_API * ts_bspline_control_points_ptr ( const tsBSpline * 
 
 **Результат:** pointer на array контрольных точек `spline.`.
 
-**Форма вызова [`ts_bspline_control_points_ptr`](../math.lm2#L35643):**
+**Форма вызова [`ts_bspline_control_points_ptr`](../math.lm2#L39534):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
@@ -294,9 +308,11 @@ math\spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для глубокого копирования. |
-| `dest` | `@c.tsBSpline` | [out] Выходной сплайн. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `src` | `@const_tsBSpline` | [in] Сплайн для глубокого копирования. |
+| `dest` | `@tsBSpline` | [out] Выходной сплайн. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_copy ( const tsBSpline * src , tsBSpline * dest , tsStatus * status )
@@ -309,7 +325,7 @@ tsError TINYSPLINE_API ts_bspline_copy ( const tsBSpline * src , tsBSpline * des
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_copy`](../math.lm2#L36227):**
+**Форма вызова [`ts_bspline_copy`](../math.lm2#L38673):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
@@ -327,7 +343,9 @@ math\spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, степень которого считывается. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, степень которого считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_degree ( const tsBSpline * spline )
@@ -337,7 +355,7 @@ size_t TINYSPLINE_API ts_bspline_degree ( const tsBSpline * spline )
 
 **Результат:** Степень `spline.`
 
-**Форма вызова [`ts_bspline_degree`](../math.lm2#L35663):**
+**Форма вызова [`ts_bspline_degree`](../math.lm2#L39554):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_degree(input_spline)
@@ -355,11 +373,13 @@ math\spline\tinyspline\ts_bspline_degree(input_spline)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, который необходимо вывести. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, который необходимо вывести. |
 | `n` | `size_t` | [in] Количество дериваций. |
-| `epsilon` | `c.tsReal` | [in] Максимальное расстояние между точками разрыва. Если отрицательное значение, разрыв игнорируется и производная вычисляется на основе первого результата соответствующего ::tsDeBoorNet. |
-| `deriv` | `@c.tsBSpline` | [out] Производное от `spline.` |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `epsilon` | `tsReal` | [in] Максимальное расстояние между точками разрыва. Если отрицательное значение, разрыв игнорируется и производная вычисляется на основе первого результата соответствующего ::tsDeBoorNet. |
+| `deriv` | `@tsBSpline` | [out] Производное от `spline.` |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_derive ( const tsBSpline * spline , size_t n , tsReal epsilon , tsBSpline * deriv , tsStatus * status )
@@ -384,7 +404,7 @@ TS_UNDERIVABLE Если `spline` разрывается во внутренне�
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_derive`](../math.lm2#L36358):**
+**Форма вызова [`ts_bspline_derive`](../math.lm2#L38832):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
@@ -402,7 +422,9 @@ math\spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, размер которого считывается. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, размер которого считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_dimension ( const tsBSpline * spline )
@@ -412,7 +434,7 @@ size_t TINYSPLINE_API ts_bspline_dimension ( const tsBSpline * spline )
 
 **Результат:** Размер `spline` (>= 1).
 
-**Форма вызова [`ts_bspline_dimension`](../math.lm2#L35671):**
+**Форма вызова [`ts_bspline_dimension`](../math.lm2#L39562):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_dimension(input_spline)
@@ -430,9 +452,9 @@ math\spline\tinyspline\ts_bspline_dimension(input_spline)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для запроса. |
-| `min` | `@c.tsReal` | [out] Нижняя граница домена `spline.`. |
-| `max` | `@c.tsReal` | [out] Верхняя граница домена `spline.`. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн для запроса. |
+| `min` | `@tsReal` | [out] Нижняя граница домена `spline.`. |
+| `max` | `@tsReal` | [out] Верхняя граница домена `spline.`. |
 
 ```c
 void TINYSPLINE_API ts_bspline_domain ( const tsBSpline * spline , tsReal * min , tsReal * max )
@@ -440,9 +462,9 @@ void TINYSPLINE_API ts_bspline_domain ( const tsBSpline * spline , tsReal * min 
 
 Возвращает домен `spline.`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ts_bspline_domain`](../math.lm2#L36241):**
+**Форма вызова [`ts_bspline_domain`](../math.lm2#L38687):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
@@ -460,11 +482,13 @@ math\spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, который необходимо поднять. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, который необходимо поднять. |
 | `amount` | `size_t` | [in] Как часто повышать градус `spline.` |
-| `epsilon` | `c.tsReal` | [in] Чтобы повысить степень сплайна, его необходимо разложить на последовательность кривых Безье (см. ::ts_bspline_to_beziers). После повышения уровня точки разделения кривых Безье снова объединяются. Этот parameter используется для различения точек разделения процесса декомпозиции и точек разрыва, которые следует сохранить. Подходящим значением по умолчанию является::TS_POINT_EPSILON. Если значение отрицательное, результирующий сплайн `elevated` образует последовательность кривых Безье. |
-| `elevated` | `@c.tsBSpline` | [out] Приподнятый сплайн. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `epsilon` | `tsReal` | [in] Чтобы повысить степень сплайна, его необходимо разложить на последовательность кривых Безье (см. ::ts_bspline_to_beziers). После повышения уровня точки разделения кривых Безье снова объединяются. Этот parameter используется для различения точек разделения процесса декомпозиции и точек разрыва, которые следует сохранить. Подходящим значением по умолчанию является::TS_POINT_EPSILON. Если значение отрицательное, результирующий сплайн `elevated` образует последовательность кривых Безье. |
+| `elevated` | `@tsBSpline` | [out] Приподнятый сплайн. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_elevate_degree ( const tsBSpline * spline , size_t amount , tsReal epsilon , tsBSpline * elevated , tsStatus * status )
@@ -475,7 +499,7 @@ tsError TINYSPLINE_API ts_bspline_elevate_degree ( const tsBSpline * spline , si
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_elevate_degree`](../math.lm2#L36335):**
+**Форма вызова [`ts_bspline_elevate_degree`](../math.lm2#L38809):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
@@ -493,11 +517,13 @@ math\spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для запроса. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн для запроса. |
 | `num` | `size_t` | [in] Количество узлов в `knots.` |
-| `knots` | `@c.tsReal` | [out] Сохраняет сгенерированную последовательность узлов. |
+| `knots` | `@tsReal` | [out] Сохраняет сгенерированную последовательность узлов. |
 | `num_samples` | `size_t` | [in] Количество узлов, подлежащих выборке для «перепараметризации по длине дуги». |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_equidistant_knot_seq ( const tsBSpline * spline , size_t num , tsReal * knots , size_t num_samples , tsStatus * status )
@@ -510,7 +536,7 @@ function быстрого доступа для ::ts_chord_lengths_equidistant_k
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_equidistant_knot_seq`](../math.lm2#L36435):**
+**Форма вызова [`ts_bspline_equidistant_knot_seq`](../math.lm2#L38784):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
@@ -528,10 +554,12 @@ math\spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для оценки. |
-| `knot` | `c.tsReal` | [in] Узел для оценки `spline`. |
-| `net` | `@c.tsDeBoorNet` | [out] Сохраняет результат оценки. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн для оценки. |
+| `knot` | `tsReal` | [in] Узел для оценки `spline`. |
+| `net` | `@tsDeBoorNet` | [out] Сохраняет результат оценки. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_eval ( const tsBSpline * spline , tsReal knot , tsDeBoorNet * net , tsStatus * status )
@@ -544,7 +572,7 @@ TS_U_UNDEFINED Если `spline` не определен в `knot.`
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_eval`](../math.lm2#L36126):**
+**Форма вызова [`ts_bspline_eval`](../math.lm2#L38913):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
@@ -562,11 +590,13 @@ math\spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для оценки. |
-| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Значения узла для оценки. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн для оценки. |
+| `knots` | `@const_tsReal` | [in] Значения узла для оценки. |
 | `num` | `size_t` | [in] Количество узлов в `us.` |
-| `points` | `@@c.tsReal` | [out] Выходной parameter. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `points` | `@@tsReal` | [out] Выходной parameter. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_eval_all ( const tsBSpline * spline , const tsReal * knots , size_t num , tsReal * * points , tsStatus * status )
@@ -581,7 +611,7 @@ TS_U_UNDEFINED Если `spline` не определен ни в одном из
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_eval_all`](../math.lm2#L35960):**
+**Форма вызова [`ts_bspline_eval_all`](../math.lm2#L38566):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
@@ -599,7 +629,7 @@ math\spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `@c.tsBSpline` | [out] Сплайн, который будет выпущен. |
+| `spline` | `@tsBSpline` | [out] Сплайн, который будет выпущен. |
 
 ```c
 void TINYSPLINE_API ts_bspline_free ( tsBSpline * spline )
@@ -607,9 +637,9 @@ void TINYSPLINE_API ts_bspline_free ( tsBSpline * spline )
 
 Освобождает данные `spline.`. После вызова этой function данные сплайна \p указывают на NULL.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ts_bspline_free`](../math.lm2#L36968):**
+**Форма вызова [`ts_bspline_free`](../math.lm2#L39729):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_free(input_spline)
@@ -627,6 +657,8 @@ math\spline\tinyspline\ts_bspline_free(input_spline)
 
 Без аргументов.
 
+**Тип результата LMX:** `tsBSpline`.
+
 ```c
 tsBSpline TINYSPLINE_API ts_bspline_init ( void )
 ```
@@ -635,7 +667,7 @@ tsBSpline TINYSPLINE_API ts_bspline_init ( void )
 
 **Результат:** Новый сплайн, данные которого указывают на NULL.
 
-**Форма вызова [`ts_bspline_init`](../math.lm2#L36948):**
+**Форма вызова [`ts_bspline_init`](../math.lm2#L39509):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_init()
@@ -653,12 +685,14 @@ math\spline\tinyspline\ts_bspline_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, в который `knot` вставлен `num` раз. |
-| `knot` | `c.tsReal` | [in] Узел, который нужно вставить. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, в который `knot` вставлен `num` раз. |
+| `knot` | `tsReal` | [in] Узел, который нужно вставить. |
 | `num` | `size_t` | [in] Количество вставок. |
-| `result` | `@c.tsBSpline` | [out] Выходной сплайн. |
+| `result` | `@tsBSpline` | [out] Выходной сплайн. |
 | `k` | `@size_t` | [out] Сохраняет последний index `knot` в `result.`. |
-| `status` | `@c.tsStatus` | Статус этой function. Может быть NULL. |
+| `status` | `@tsStatus` | Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_insert_knot ( const tsBSpline * spline , tsReal knot , size_t num , tsBSpline * result , size_t * k , tsStatus * status )
@@ -673,7 +707,7 @@ TS_MULTIPLICITY
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_insert_knot`](../math.lm2#L36194):**
+**Форма вызова [`ts_bspline_insert_knot`](../math.lm2#L38939):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
@@ -691,15 +725,17 @@ math\spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `points` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Точки для интерполяции. |
+| `points` | `@const_tsReal` | [in] Точки для интерполяции. |
 | `num_points` | `size_t` | [in] Число точек в `points.`. Если `1`, создается кубическая точка (т. е. сплайн с четырьмя одинаковыми контрольными точками). |
 | `dimension` | `size_t` | [in] Размерность точек. |
-| `alpha` | `c.tsReal` | [in] Параметризация узла: 0 => равномерный, 0.5 => центростремительный, 1 => хордальный. Входное значение ограничено доменом [0, 1]. |
-| `first` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Первая контрольная точка последовательности catmull-rom. Если NULL, соответствующая точка создается на основе первых двух точек в |
-| `last` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Последняя контрольная точка последовательности catmull-rom. Если NULL, соответствующая точка создается на основе двух последних точек в |
-| `epsilon` | `c.tsReal` | [in] Максимальное расстояние между точками с координатами "same". То есть, если расстояние между соседними точками меньше или равно |
-| `spline` | `@c.tsBSpline` | [out] Интерполированный сплайн. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `alpha` | `tsReal` | [in] Параметризация узла: 0 => равномерный, 0.5 => центростремительный, 1 => хордальный. Входное значение ограничено доменом [0, 1]. |
+| `first` | `@const_tsReal` | [in] Первая контрольная точка последовательности catmull-rom. Если NULL, соответствующая точка создается на основе первых двух точек в |
+| `last` | `@const_tsReal` | [in] Последняя контрольная точка последовательности catmull-rom. Если NULL, соответствующая точка создается на основе двух последних точек в |
+| `epsilon` | `tsReal` | [in] Максимальное расстояние между точками с координатами "same". То есть, если расстояние между соседними точками меньше или равно |
+| `spline` | `@tsBSpline` | [out] Интерполированный сплайн. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_interpolate_catmull_rom ( const tsReal * points , size_t num_points , size_t dimension , tsReal alpha , const tsReal * first , const tsReal * last , tsReal epsilon , tsBSpline * spline , tsStatus * status )
@@ -718,7 +754,7 @@ TS_NUM_POINTS
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_interpolate_catmull_rom`](../math.lm2#L36723):**
+**Форма вызова [`ts_bspline_interpolate_catmull_rom`](../math.lm2#L39290):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
@@ -736,11 +772,13 @@ math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `points` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Точки для интерполяции. |
+| `points` | `@const_tsReal` | [in] Точки для интерполяции. |
 | `num_points` | `size_t` | [in] Число точек в `points.`. Если `1`, создается кубическая точка (т. е. сплайн с четырьмя одинаковыми контрольными точками). |
 | `dimension` | `size_t` | [in] Размерность точек. |
-| `spline` | `@c.tsBSpline` | [out] Интерполированный сплайн. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `@tsBSpline` | [out] Интерполированный сплайн. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_interpolate_cubic_natural ( const tsReal * points , size_t num_points , size_t dimension , tsBSpline * spline , tsStatus * status )
@@ -767,7 +805,7 @@ TS_NUM_POINTS
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_interpolate_cubic_natural`](../math.lm2#L36745):**
+**Форма вызова [`ts_bspline_interpolate_cubic_natural`](../math.lm2#L39253):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
@@ -785,10 +823,12 @@ math\spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для запроса. |
-| `epsilon` | `c.tsReal` | [in] Максимальное расстояние. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн для запроса. |
+| `epsilon` | `tsReal` | [in] Максимальное расстояние. |
 | `closed` | `@int` | [out] Выходной parameter. 1, если истинно, 0 в противном случае. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_is_closed ( const tsBSpline * spline , tsReal epsilon , int * closed , tsStatus * status )
@@ -799,7 +839,7 @@ tsError TINYSPLINE_API ts_bspline_is_closed ( const tsBSpline * spline , tsReal 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_is_closed`](../math.lm2#L36168):**
+**Форма вызова [`ts_bspline_is_closed`](../math.lm2#L38851):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
@@ -817,10 +857,12 @@ math\spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_clo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, узел которого читается по адресу `index.`. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, узел которого читается по адресу `index.`. |
 | `index` | `size_t` | [in] Нулевой index считываемого узла. |
-| `knot` | `@c.tsReal` | [out] Выходное значение. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `knot` | `@tsReal` | [out] Выходное значение. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_knot_at ( const tsBSpline * spline , size_t index , tsReal * knot , tsStatus * status )
@@ -831,7 +873,7 @@ tsError TINYSPLINE_API ts_bspline_knot_at ( const tsBSpline * spline , size_t in
 **Результат:** TS_SUCCESS Об успехе.
 TS_INDEX_ERROR Если `index` находится вне диапазона.
 
-**Форма вызова [`ts_bspline_knot_at`](../math.lm2#L36413):**
+**Форма вызова [`ts_bspline_knot_at`](../math.lm2#L38762):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
@@ -849,9 +891,11 @@ math\spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, узлы которого считываются. |
-| `knots` | `@@c.tsReal` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, узлы которого считываются. |
+| `knots` | `@@tsReal` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_knots ( const tsBSpline * spline , tsReal * * knots , tsStatus * status )
@@ -862,7 +906,7 @@ tsError TINYSPLINE_API ts_bspline_knots ( const tsBSpline * spline , tsReal * * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_knots`](../math.lm2#L36274):**
+**Форма вызова [`ts_bspline_knots`](../math.lm2#L38640):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
@@ -880,7 +924,9 @@ math\spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, для которого возвращается pointer на вектор узла. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, для которого возвращается pointer на вектор узла. |
+
+**Тип результата LMX:** `@const_tsReal`.
 
 ```c
 const tsReal TINYSPLINE_API * ts_bspline_knots_ptr ( const tsBSpline * spline )
@@ -890,7 +936,7 @@ const tsReal TINYSPLINE_API * ts_bspline_knots_ptr ( const tsBSpline * spline )
 
 **Результат:** pointer на вектор узла `spline.`
 
-**Форма вызова [`ts_bspline_knots_ptr`](../math.lm2#L35652):**
+**Форма вызова [`ts_bspline_knots_ptr`](../math.lm2#L39543):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_knots_ptr(input_spline)
@@ -908,7 +954,9 @@ math\spline\tinyspline\ts_bspline_knots_ptr(input_spline)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, длина которого считывается из array контрольных точек. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, длина которого считывается из array контрольных точек. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_len_control_points ( const tsBSpline * spline )
@@ -918,7 +966,7 @@ size_t TINYSPLINE_API ts_bspline_len_control_points ( const tsBSpline * spline )
 
 **Результат:** Длина array контрольных точек `spline.`.
 
-**Форма вызова [`ts_bspline_len_control_points`](../math.lm2#L35678):**
+**Форма вызова [`ts_bspline_len_control_points`](../math.lm2#L39569):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_len_control_points(input_spline)
@@ -936,9 +984,11 @@ math\spline\tinyspline\ts_bspline_len_control_points(input_spline)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_base_tinyspline_readonly_char_dc91cf4635` | [in] Путь к файлу JSON, который необходимо загрузить. |
-| `spline` | `@c.tsBSpline` | [out] Выходной сплайн. |
-| `status` | `@c.tsStatus` | [ou] Статус этой function. Может быть NULL. |
+| `path` | `const_char_ptr` | [in] Путь к файлу JSON, который необходимо загрузить. |
+| `spline` | `@tsBSpline` | [out] Выходной сплайн. |
+| `status` | `@tsStatus` | [ou] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_load ( const char * path , tsBSpline * spline , tsStatus * status )
@@ -960,7 +1010,7 @@ TS_KNOTS_DECR Если вектор узла уменьшается.
 TS_MULTIPLICITY Если имеется узел кратностью больше порядка.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_load`](../math.lm2#L35884):**
+**Форма вызова [`ts_bspline_load`](../math.lm2#L38445):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
@@ -978,12 +1028,14 @@ math\spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Исходный сплайн. |
-| `target` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Целевой сплайн. |
-| `t` | `c.tsReal` | [in] parameter времени. Если 0, `out`  становится `origin.` Если 1, `out`  становится |
-| `epsilon` | `c.tsReal` | [in] Если `origin` и `target` должны быть выровнены, этот parameter передается ::ts_bspline_elevate_degree, чтобы проверить, являются ли две контрольные точки, `p1` и `p2`, "equal", то есть расстоянием между `p1` и `p2` меньше или равен `epsilon.`. Подходящим значением по умолчанию является::TS_POINT_EPSILON. |
-| `out` | `@c.tsBSpline` | [out] Полученный сплайн. |
-| `status` | `@c.tsStatus` | — |
+| `origin` | `@const_tsBSpline` | [in] Исходный сплайн. |
+| `target` | `@const_tsBSpline` | [in] Целевой сплайн. |
+| `t` | `tsReal` | [in] parameter времени. Если 0, `out`  становится `origin.` Если 1, `out`  становится |
+| `epsilon` | `tsReal` | [in] Если `origin` и `target` должны быть выровнены, этот parameter передается ::ts_bspline_elevate_degree, чтобы проверить, являются ли две контрольные точки, `p1` и `p2`, "equal", то есть расстоянием между `p1` и `p2` меньше или равен `epsilon.`. Подходящим значением по умолчанию является::TS_POINT_EPSILON. |
+| `out` | `@tsBSpline` | [out] Полученный сплайн. |
+| `status` | `@tsStatus` | — |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_morph ( const tsBSpline * origin , const tsBSpline * target , tsReal t , tsReal epsilon , tsBSpline * out , tsStatus * status )
@@ -1004,7 +1056,7 @@ ts_bspline_morph(&origin, &target, t, ..., &morph, ...); ts_bspline_free(&morph)
 Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_morph`](../math.lm2#L35911):**
+**Форма вызова [`ts_bspline_morph`](../math.lm2#L38517):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
@@ -1022,8 +1074,8 @@ math\spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@c.tsBSpline` | [in, out] Сплайн, данные которого перемещаются в `dest.`. |
-| `dest` | `@c.tsBSpline` | [out] Сплайн, получающий данные `src.`. |
+| `src` | `@tsBSpline` | [in, out] Сплайн, данные которого перемещаются в `dest.`. |
+| `dest` | `@tsBSpline` | [out] Сплайн, получающий данные `src.`. |
 
 ```c
 void TINYSPLINE_API ts_bspline_move ( tsBSpline * src , tsBSpline * dest )
@@ -1031,9 +1083,9 @@ void TINYSPLINE_API ts_bspline_move ( tsBSpline * src , tsBSpline * dest )
 
 Переносит право собственности на данные `src` на `dest.`. После вызова этой function данные `src` указывают на NULL. Не освобождает данные \p dest. `src` и `dest` могут быть одним и тем же instance (в этом случае данные src остаются).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ts_bspline_move`](../math.lm2#L36981):**
+**Форма вызова [`ts_bspline_move`](../math.lm2#L39742):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_move(input_src input_dest)
@@ -1054,9 +1106,11 @@ math\spline\tinyspline\ts_bspline_move(input_src input_dest)
 | `num_control_points` | `size_t` | [in] Количество точек управления `spline.` |
 | `dimension` | `size_t` | [in] Размер контрольных точек `spline.` |
 | `degree` | `size_t` | [in] Степень `spline.` |
-| `type` | `c.tsBSplineType` | [in] Как настроить вектор узла `spline.` |
-| `spline` | `@c.tsBSpline` | [out] Выходной сплайн. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `type` | `tsBSplineType` | [in] Как настроить вектор узла `spline.` |
+| `spline` | `@tsBSpline` | [out] Выходной сплайн. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_new ( size_t num_control_points , size_t dimension , size_t degree , tsBSplineType type , tsBSpline * spline , tsStatus * status )
@@ -1073,7 +1127,7 @@ TS_NUM_KNOTS
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_new`](../math.lm2#L36937):**
+**Форма вызова [`ts_bspline_new`](../math.lm2#L39498):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
@@ -1094,13 +1148,15 @@ math\spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension i
 | `num_control_points` | `size_t` | [in] Количество точек управления `spline.` |
 | `dimension` | `size_t` | [in] Размер контрольных точек `spline.` |
 | `degree` | `size_t` | [in] Степень `spline.` |
-| `type` | `c.tsBSplineType` | [in] Как настроить вектор узла `spline.` |
-| `spline` | `@c.tsBSpline` | [out] Выходной сплайн. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `type` | `tsBSplineType` | [in] Как настроить вектор узла `spline.` |
+| `spline` | `@tsBSpline` | [out] Выходной сплайн. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
 | `first` | `double` | [in] Первый компонент первой контрольной точки. |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_new_with_control_points ( size_t num_control_points , size_t dimension , size_t degree , tsBSplineType type , tsBSpline * spline , tsStatus * status , double first , ... )
@@ -1132,7 +1188,9 @@ TS_MALLOC
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, количество контрольных точек которого считывается. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, количество контрольных точек которого считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_num_control_points ( const tsBSpline * spline )
@@ -1142,7 +1200,7 @@ size_t TINYSPLINE_API ts_bspline_num_control_points ( const tsBSpline * spline )
 
 **Результат:** Количество точек управления `spline.`
 
-**Форма вызова [`ts_bspline_num_control_points`](../math.lm2#L35685):**
+**Форма вызова [`ts_bspline_num_control_points`](../math.lm2#L39576):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_num_control_points(input_spline)
@@ -1160,7 +1218,9 @@ math\spline\tinyspline\ts_bspline_num_control_points(input_spline)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, количество узлов которого считывается. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, количество узлов которого считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_num_knots ( const tsBSpline * spline )
@@ -1170,7 +1230,7 @@ size_t TINYSPLINE_API ts_bspline_num_knots ( const tsBSpline * spline )
 
 **Результат:** Количество узлов `spline.`
 
-**Форма вызова [`ts_bspline_num_knots`](../math.lm2#L35692):**
+**Форма вызова [`ts_bspline_num_knots`](../math.lm2#L39583):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_num_knots(input_spline)
@@ -1188,7 +1248,9 @@ math\spline\tinyspline\ts_bspline_num_knots(input_spline)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, порядок которого считывается. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, порядок которого считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_order ( const tsBSpline * spline )
@@ -1198,7 +1260,7 @@ size_t TINYSPLINE_API ts_bspline_order ( const tsBSpline * spline )
 
 **Результат:** Заказ `spline.`
 
-**Форма вызова [`ts_bspline_order`](../math.lm2#L35699):**
+**Форма вызова [`ts_bspline_order`](../math.lm2#L39590):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_order(input_spline)
@@ -1216,9 +1278,11 @@ math\spline\tinyspline\ts_bspline_order(input_spline)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `c.lmx_base_tinyspline_readonly_char_dc91cf4635` | [in] string JSON, подлежащая анализу. |
-| `spline` | `@c.tsBSpline` | [out] Выходной сплайн. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `json` | `const_char_ptr` | [in] string JSON, подлежащая анализу. |
+| `spline` | `@tsBSpline` | [out] Выходной сплайн. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_parse_json ( const char * json , tsBSpline * spline , tsStatus * status )
@@ -1239,7 +1303,7 @@ TS_KNOTS_DECR Если вектор узла уменьшается.
 TS_MULTIPLICITY Если имеется узел кратностью больше порядка.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_parse_json`](../math.lm2#L35864):**
+**Форма вызова [`ts_bspline_parse_json`](../math.lm2#L38425):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
@@ -1257,11 +1321,13 @@ math\spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_statu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для оценки. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн для оценки. |
 | `num` | `size_t` | [in] Количество узлов, которые необходимо сгенерировать. |
-| `points` | `@@c.tsReal` | [out] Выходной parameter. |
+| `points` | `@@tsReal` | [out] Выходной parameter. |
 | `actual_num` | `@size_t` | [out] Фактическое количество сгенерированных узлов. Отличается от `num` только в том случае, если |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_sample ( const tsBSpline * spline , size_t num , tsReal * * points , size_t * actual_num , tsStatus * status )
@@ -1276,7 +1342,7 @@ tsError TINYSPLINE_API ts_bspline_sample ( const tsBSpline * spline , size_t num
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_sample`](../math.lm2#L36380):**
+**Форма вызова [`ts_bspline_sample`](../math.lm2#L38729):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
@@ -1294,9 +1360,11 @@ math\spline\tinyspline\ts_bspline_sample(input_spline input_num input_points inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, который необходимо сохранить. |
-| `path` | `c.lmx_base_tinyspline_readonly_char_dc91cf4635` | [in] Путь к файлу JSON. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, который необходимо сохранить. |
+| `path` | `const_char_ptr` | [in] Путь к файлу JSON. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_save ( const tsBSpline * spline , const char * path , tsStatus * status )
@@ -1309,7 +1377,7 @@ TS_IO_ERROR Если при сохранении произошла ошибка
 TS_MALLOC
 Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_save`](../math.lm2#L35977):**
+**Форма вызова [`ts_bspline_save`](../math.lm2#L38462):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
@@ -1327,10 +1395,12 @@ math\spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `@c.tsBSpline` | [out] Сплайн, контрольная точка которого установлена в `index.`. |
+| `spline` | `@tsBSpline` | [out] Сплайн, контрольная точка которого установлена в `index.`. |
 | `index` | `size_t` | [in] Нулевой index устанавливаемой контрольной точки. |
-| `ctrlp` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Значение. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `ctrlp` | `@const_tsReal` | [in] Значение. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_set_control_point_at ( tsBSpline * spline , size_t index , const tsReal * ctrlp , tsStatus * status )
@@ -1345,7 +1415,7 @@ TS_INDEX_ERROR Если `index` находится вне диапазона.
 
 предварительно:
 
-**Форма вызова [`ts_bspline_set_control_point_at`](../math.lm2#L36795):**
+**Форма вызова [`ts_bspline_set_control_point_at`](../math.lm2#L39356):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
@@ -1363,9 +1433,11 @@ math\spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `@c.tsBSpline` | [out] Сплайн, для которого заданы контрольные точки. |
-| `ctrlp` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Значение. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `@tsBSpline` | [out] Сплайн, для которого заданы контрольные точки. |
+| `ctrlp` | `@const_tsReal` | [in] Значение. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_set_control_points ( tsBSpline * spline , const tsReal * ctrlp , tsStatus * status )
@@ -1379,7 +1451,7 @@ ctrlp имеет длину ::ts_bspline_len_control_points.
 
 предварительно:
 
-**Форма вызова [`ts_bspline_set_control_points`](../math.lm2#L36761):**
+**Форма вызова [`ts_bspline_set_control_points`](../math.lm2#L39322):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
@@ -1397,10 +1469,12 @@ math\spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `@c.tsBSpline` | [in] Сплайн, узел которого установлен на `index.`. |
+| `spline` | `@tsBSpline` | [in] Сплайн, узел которого установлен на `index.`. |
 | `index` | `size_t` | [in] Нулевой index узла, который необходимо установить. |
-| `knot` | `c.tsReal` | [in] Значение. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `knot` | `tsReal` | [in] Значение. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_set_knot_at ( tsBSpline * spline , size_t index , tsReal knot , tsStatus * status )
@@ -1415,7 +1489,7 @@ TS_INDEX_ERROR Если `index` находится вне диапазона.
 TS_KNOTS_DECR Если установка узла `index` приводит к уменьшению вектора узла.
 TS_MULTIPLICITY Если установка узла по адресу `index` приводит к получению вектора узла, содержащего
 
-**Форма вызова [`ts_bspline_set_knot_at`](../math.lm2#L36815):**
+**Форма вызова [`ts_bspline_set_knot_at`](../math.lm2#L39376):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
@@ -1433,9 +1507,11 @@ math\spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_kno
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `@c.tsBSpline` | [out] Сплайн, узлы которого установлены. |
-| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Значение. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `@tsBSpline` | [out] Сплайн, узлы которого установлены. |
+| `knots` | `@const_tsReal` | [in] Значение. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_set_knots ( tsBSpline * spline , const tsReal * knots , tsStatus * status )
@@ -1451,7 +1527,7 @@ TS_MULTIPLICITY Если есть узел с кратностью > заказ�
 
 предварительно:
 
-**Форма вызова [`ts_bspline_set_knots`](../math.lm2#L36777):**
+**Форма вызова [`ts_bspline_set_knots`](../math.lm2#L39338):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
@@ -1469,13 +1545,15 @@ math\spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_statu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `@c.tsBSpline` | [out] Сплайн, узлы которого установлены. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
-| `knot0` | `c.tsReal` | [in] Первый узел. |
+| `spline` | `@tsBSpline` | [out] Сплайн, узлы которого установлены. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `knot0` | `tsReal` | [in] Первый узел. |
 | `knot1` | `double` | [in] второй узел. |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_set_knots_varargs ( tsBSpline * spline , tsStatus * status , tsReal knot0 , double knot1 , ... )
@@ -1506,7 +1584,9 @@ TS_MULTIPLICITY Если есть узел с кратностью > заказ�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, размер array контрольных точек которого считывается. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, размер array контрольных точек которого считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_sof_control_points ( const tsBSpline * spline )
@@ -1516,7 +1596,7 @@ size_t TINYSPLINE_API ts_bspline_sof_control_points ( const tsBSpline * spline )
 
 **Результат:** Размер array контрольных точек `spline.`.
 
-**Форма вызова [`ts_bspline_sof_control_points`](../math.lm2#L35707):**
+**Форма вызова [`ts_bspline_sof_control_points`](../math.lm2#L39598):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_sof_control_points(input_spline)
@@ -1534,7 +1614,9 @@ math\spline\tinyspline\ts_bspline_sof_control_points(input_spline)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, размер array узлов которого считывается. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, размер array узлов которого считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_bspline_sof_knots ( const tsBSpline * spline )
@@ -1544,7 +1626,7 @@ size_t TINYSPLINE_API ts_bspline_sof_knots ( const tsBSpline * spline )
 
 **Результат:** TS_SUCCESS Размер узла array `spline.`
 
-**Форма вызова [`ts_bspline_sof_knots`](../math.lm2#L35715):**
+**Форма вызова [`ts_bspline_sof_knots`](../math.lm2#L39606):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_sof_knots(input_spline)
@@ -1562,11 +1644,13 @@ math\spline\tinyspline\ts_bspline_sof_knots(input_spline)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, который нужно разделить. |
-| `knot` | `c.tsReal` | [in] Точка разделения (узел). |
-| `split` | `@c.tsBSpline` | [out] Разъемный сплайн. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, который нужно разделить. |
+| `knot` | `tsReal` | [in] Точка разделения (узел). |
+| `split` | `@tsBSpline` | [out] Разъемный сплайн. |
 | `k` | `@size_t` | [out] Сохраняет последний index `knot` в `split.`. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_split ( const tsBSpline * spline , tsReal knot , tsBSpline * split , size_t * k , tsStatus * status )
@@ -1579,7 +1663,7 @@ TS_U_UNDEFINED Если `spline` не определен в `knot.`
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_split`](../math.lm2#L36149):**
+**Форма вызова [`ts_bspline_split`](../math.lm2#L38874):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
@@ -1597,11 +1681,13 @@ math\spline\tinyspline\ts_bspline_split(input_spline input_knot input_split inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для запроса. |
-| `knot0` | `c.tsReal` | [in] Нижняя граница области запрашиваемого субсплайна, если `knot0` меньше `knot1.` Верхняя граница в противном случае. |
-| `knot1` | `c.tsReal` | [in] Верхняя граница области запрашиваемого субсплайна, если `knot1` больше, чем `knot0.`. Нижняя граница в противном случае. |
-| `sub` | `@c.tsBSpline` | [out] Запрошенный субсплайн. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн для запроса. |
+| `knot0` | `tsReal` | [in] Нижняя граница области запрашиваемого субсплайна, если `knot0` меньше `knot1.` Верхняя граница в противном случае. |
+| `knot1` | `tsReal` | [in] Верхняя граница области запрашиваемого субсплайна, если `knot1` больше, чем `knot0.`. Нижняя граница в противном случае. |
+| `sub` | `@tsBSpline` | [out] Запрошенный субсплайн. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_sub_spline ( const tsBSpline * spline , tsReal knot0 , tsReal knot1 , tsBSpline * sub , tsStatus * status )
@@ -1616,7 +1702,7 @@ TS_NO_RESULT
 TS_MALLOC
 Если memory allocation не удалось.
 
-**Форма вызова [`ts_bspline_sub_spline`](../math.lm2#L36087):**
+**Форма вызова [`ts_bspline_sub_spline`](../math.lm2#L38996):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
@@ -1634,10 +1720,12 @@ math\spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Шлица, которую необходимо выпрямить. |
-| `beta` | `c.tsReal` | [in] Коэффициент выпрямления. Значение привязано к домену [0, 1]. |
-| `out` | `@c.tsBSpline` | [out] Выпрямленный шлиц. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `@const_tsBSpline` | [in] Шлица, которую необходимо выпрямить. |
+| `beta` | `tsReal` | [in] Коэффициент выпрямления. Значение привязано к домену [0, 1]. |
+| `out` | `@tsBSpline` | [out] Выпрямленный шлиц. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_tension ( const tsBSpline * spline , tsReal beta , tsBSpline * out , tsStatus * status )
@@ -1655,7 +1743,7 @@ author = {Холтен, Дэнни}, журнал = {IEEE Транзакции �
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_tension`](../math.lm2#L36107):**
+**Форма вызова [`ts_bspline_tension`](../math.lm2#L38894):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
@@ -1673,9 +1761,11 @@ math\spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн, который необходимо разложить. |
-| `beziers` | `@c.tsBSpline` | [out] Разложение Безье `spline.` |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн, который необходимо разложить. |
+| `beziers` | `@tsBSpline` | [out] Разложение Безье `spline.` |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_to_beziers ( const tsBSpline * spline , tsBSpline * beziers , tsStatus * status )
@@ -1686,7 +1776,7 @@ tsError TINYSPLINE_API ts_bspline_to_beziers ( const tsBSpline * spline , tsBSpl
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_to_beziers`](../math.lm2#L36212):**
+**Форма вызова [`ts_bspline_to_beziers`](../math.lm2#L38658):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
@@ -1704,9 +1794,11 @@ math\spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_st
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для сериализации. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн для сериализации. |
 | `json` | `@@char` | [out] Сериализованная string JSON. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_bspline_to_json ( const tsBSpline * spline , char * * json , tsStatus * status )
@@ -1717,7 +1809,7 @@ tsError TINYSPLINE_API ts_bspline_to_json ( const tsBSpline * spline , char * * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_to_json`](../math.lm2#L36290):**
+**Форма вызова [`ts_bspline_to_json`](../math.lm2#L38607):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
@@ -1735,9 +1827,9 @@ math\spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spline` | `c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578` | [in] Сплайн для запроса. |
+| `spline` | `@const_tsBSpline` | [in] Сплайн для запроса. |
 | `num` | `size_t` | [in] Количество узлов в `knots.` |
-| `knots` | `@c.tsReal` | [out] Сохраняет сгенерированную последовательность узлов. |
+| `knots` | `@tsReal` | [out] Сохраняет сгенерированную последовательность узлов. |
 
 ```c
 void TINYSPLINE_API ts_bspline_uniform_knot_seq ( const tsBSpline * spline , size_t num , tsReal * knots )
@@ -1745,9 +1837,9 @@ void TINYSPLINE_API ts_bspline_uniform_knot_seq ( const tsBSpline * spline , siz
 
 Генерирует последовательность узлов `num` с равномерным распределением. `Uniform` означает, что последовательные узлы в `knots` имеют одинаковое расстояние.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ts_bspline_uniform_knot_seq`](../math.lm2#L36395):**
+**Форма вызова [`ts_bspline_uniform_knot_seq`](../math.lm2#L38744):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
@@ -1765,12 +1857,14 @@ math\spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Узлы, которые были переданы в ::ts_bspline_chord_lengths. |
-| `lengths` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Суммарная длина хорд, вычисленная ::ts_bspline_chord_lengths. |
+| `knots` | `@const_tsReal` | [in] Узлы, которые были переданы в ::ts_bspline_chord_lengths. |
+| `lengths` | `@const_tsReal` | [in] Суммарная длина хорд, вычисленная ::ts_bspline_chord_lengths. |
 | `num` | `size_t` | [in] Количество значений в `knots` и `lengths.` |
 | `num_knot_seq` | `size_t` | [in] Количество узлов в `knot_seq.` |
-| `knot_seq` | `@c.tsReal` | [out] Сохраняет сгенерированную последовательность узлов. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `knot_seq` | `@tsReal` | [out] Сохраняет сгенерированную последовательность узлов. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_chord_lengths_equidistant_knot_seq ( const tsReal * knots , const tsReal * lengths , size_t num , size_t num_knot_seq , tsReal * knot_seq , tsStatus * status )
@@ -1785,7 +1879,7 @@ TS_NO_RESULT Если `num` — `0.`
 
 предварительно:
 
-**Форма вызова [`ts_chord_lengths_equidistant_knot_seq`](../math.lm2#L36543):**
+**Форма вызова [`ts_chord_lengths_equidistant_knot_seq`](../math.lm2#L39154):**
 
 ```lm2
 math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
@@ -1803,12 +1897,14 @@ math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_l
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Узлы, которые были переданы в ::ts_bspline_chord_lengths. |
-| `lengths` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Суммарная длина хорд, вычисленная ::ts_bspline_chord_lengths. |
+| `knots` | `@const_tsReal` | [in] Узлы, которые были переданы в ::ts_bspline_chord_lengths. |
+| `lengths` | `@const_tsReal` | [in] Суммарная длина хорд, вычисленная ::ts_bspline_chord_lengths. |
 | `num` | `size_t` | [in] Количество значений в `knots` и `lengths.` |
-| `len` | `c.tsReal` | [in] Длина для сопоставления. Прижат к домену `lengths.` |
-| `knot` | `@c.tsReal` | [out] Узел такой, что <tt>ts_bspline_eval(..., knot ...)</tt> дает точку, длина которой относительно <tt>knots[0]</tt>,  близка к \p len. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `len` | `tsReal` | [in] Длина для сопоставления. Прижат к домену `lengths.` |
+| `knot` | `@tsReal` | [out] Узел такой, что <tt>ts_bspline_eval(..., knot ...)</tt> дает точку, длина которой относительно <tt>knots[0]</tt>,  близка к \p len. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError ts_chord_lengths_length_to_knot ( const tsReal * knots , const tsReal * lengths , size_t num , tsReal len , tsReal * knot , tsStatus * status )
@@ -1828,7 +1924,7 @@ TS_NO_RESULT Если `num` — `0.`
 
 предварительно:
 
-**Форма вызова [`ts_chord_lengths_length_to_knot`](../math.lm2#L36618):**
+**Форма вызова [`ts_chord_lengths_length_to_knot`](../math.lm2#L39179):**
 
 ```lm2
 math\spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
@@ -1846,12 +1942,14 @@ math\spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `knots` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Узлы, которые были переданы в ::ts_bspline_chord_lengths. |
-| `lengths` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Суммарная длина хорд, вычисленная ::ts_bspline_chord_lengths. |
+| `knots` | `@const_tsReal` | [in] Узлы, которые были переданы в ::ts_bspline_chord_lengths. |
+| `lengths` | `@const_tsReal` | [in] Суммарная длина хорд, вычисленная ::ts_bspline_chord_lengths. |
 | `num` | `size_t` | [in] Количество значений в `knots` и `lengths.` |
-| `t` | `c.tsReal` | [in] parameter длины хорды (относительная доля общей длины). Прижат к домену [0, 1]. |
-| `knot` | `@c.tsReal` | [out] Узел такой, что <tt>ts_bspline_eval(..., knot ...)</tt> дает точку, длина которой относительно <tt>knots[0]</tt>, близка к <tt>t * lengths[num-1]<tt> |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `t` | `tsReal` | [in] parameter длины хорды (относительная доля общей длины). Прижат к домену [0, 1]. |
+| `knot` | `@tsReal` | [out] Узел такой, что <tt>ts_bspline_eval(..., knot ...)</tt> дает точку, длина которой относительно <tt>knots[0]</tt>, близка к <tt>t * lengths[num-1]<tt> |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_chord_lengths_t_to_knot ( const tsReal * knots , const tsReal * lengths , size_t num , tsReal t , tsReal * knot , tsStatus * status )
@@ -1866,7 +1964,7 @@ TS_NO_RESULT Если `num` — `0.`
 
 предварительно:
 
-**Форма вызова [`ts_chord_lengths_t_to_knot`](../math.lm2#L36643):**
+**Форма вызова [`ts_chord_lengths_t_to_knot`](../math.lm2#L39204):**
 
 ```lm2
 math\spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
@@ -1884,9 +1982,11 @@ math\spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть для глубокого копирования. |
-| `dest` | `@c.tsDeBoorNet` | [out] Выходная сеть. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `src` | `@const_tsDeBoorNet` | [in] Сеть для глубокого копирования. |
+| `dest` | `@tsDeBoorNet` | [out] Выходная сеть. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_deboornet_copy ( const tsDeBoorNet * src , tsDeBoorNet * dest , tsStatus * status )
@@ -1899,7 +1999,7 @@ tsError TINYSPLINE_API ts_deboornet_copy ( const tsDeBoorNet * src , tsDeBoorNet
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_deboornet_copy`](../math.lm2#L36451):**
+**Форма вызова [`ts_deboornet_copy`](../math.lm2#L39045):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
@@ -1917,7 +2017,9 @@ math\spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, размер которой считывается. |
+| `net` | `@const_tsDeBoorNet` | [in] Сеть, размер которой считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_dimension ( const tsDeBoorNet * net )
@@ -1927,7 +2029,7 @@ size_t TINYSPLINE_API ts_deboornet_dimension ( const tsDeBoorNet * net )
 
 **Результат:** Размерность `net` (>= 1).
 
-**Форма вызова [`ts_deboornet_dimension`](../math.lm2#L35763):**
+**Форма вызова [`ts_deboornet_dimension`](../math.lm2#L39643):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_dimension(input_net)
@@ -1945,7 +2047,7 @@ math\spline\tinyspline\ts_deboornet_dimension(input_net)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `@c.tsDeBoorNet` | [out] Сеть, которая будет выпущена. |
+| `net` | `@tsDeBoorNet` | [out] Сеть, которая будет выпущена. |
 
 ```c
 void TINYSPLINE_API ts_deboornet_free ( tsDeBoorNet * net )
@@ -1953,9 +2055,9 @@ void TINYSPLINE_API ts_deboornet_free ( tsDeBoorNet * net )
 
 Освобождает данные `net.`. После вызова этой function данные `net` указывают на NULL.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ts_deboornet_free`](../math.lm2#L36991):**
+**Форма вызова [`ts_deboornet_free`](../math.lm2#L39752):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_free(input_net)
@@ -1973,7 +2075,9 @@ math\spline\tinyspline\ts_deboornet_free(input_net)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, index которой считывается. |
+| `net` | `@const_tsDeBoorNet` | [in] Сеть, index которой считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_index ( const tsDeBoorNet * net )
@@ -1983,7 +2087,7 @@ size_t TINYSPLINE_API ts_deboornet_index ( const tsDeBoorNet * net )
 
 **Результат:** index [u_k, u_k+1) , где `u` является узлом `net.`.
 
-**Форма вызова [`ts_deboornet_index`](../math.lm2#L35770):**
+**Форма вызова [`ts_deboornet_index`](../math.lm2#L39650):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_index(input_net)
@@ -2001,6 +2105,8 @@ math\spline\tinyspline\ts_deboornet_index(input_net)
 
 Без аргументов.
 
+**Тип результата LMX:** `tsDeBoorNet`.
+
 ```c
 tsDeBoorNet TINYSPLINE_API ts_deboornet_init ( void )
 ```
@@ -2009,7 +2115,7 @@ tsDeBoorNet TINYSPLINE_API ts_deboornet_init ( void )
 
 **Результат:** Новая сеть, данные которой указывают на NULL.
 
-**Форма вызова [`ts_deboornet_init`](../math.lm2#L36958):**
+**Форма вызова [`ts_deboornet_init`](../math.lm2#L39519):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_init()
@@ -2027,7 +2133,9 @@ math\spline\tinyspline\ts_deboornet_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, узел которой считывается. |
+| `net` | `@const_tsDeBoorNet` | [in] Сеть, узел которой считывается. |
+
+**Тип результата LMX:** `tsReal`.
 
 ```c
 tsReal TINYSPLINE_API ts_deboornet_knot ( const tsDeBoorNet * net )
@@ -2037,7 +2145,7 @@ tsReal TINYSPLINE_API ts_deboornet_knot ( const tsDeBoorNet * net )
 
 **Результат:** Узел `net.`
 
-**Форма вызова [`ts_deboornet_knot`](../math.lm2#L35751):**
+**Форма вызова [`ts_deboornet_knot`](../math.lm2#L39719):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_knot(input_net)
@@ -2055,7 +2163,9 @@ math\spline\tinyspline\ts_deboornet_knot(input_net)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Цепь, длина array точек которой считывается. |
+| `net` | `@const_tsDeBoorNet` | [in] Цепь, длина array точек которой считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_len_points ( const tsDeBoorNet * net )
@@ -2065,7 +2175,7 @@ size_t TINYSPLINE_API ts_deboornet_len_points ( const tsDeBoorNet * net )
 
 **Результат:** Длина array точек `net.`
 
-**Форма вызова [`ts_deboornet_len_points`](../math.lm2#L35777):**
+**Форма вызова [`ts_deboornet_len_points`](../math.lm2#L39657):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_len_points(input_net)
@@ -2083,7 +2193,9 @@ math\spline\tinyspline\ts_deboornet_len_points(input_net)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, длина результирующего array которой считывается. |
+| `net` | `@const_tsDeBoorNet` | [in] Сеть, длина результирующего array которой считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_len_result ( const tsDeBoorNet * net )
@@ -2093,7 +2205,7 @@ size_t TINYSPLINE_API ts_deboornet_len_result ( const tsDeBoorNet * net )
 
 **Результат:** Длина результирующего array `net.`
 
-**Форма вызова [`ts_deboornet_len_result`](../math.lm2#L35784):**
+**Форма вызова [`ts_deboornet_len_result`](../math.lm2#L39664):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_len_result(input_net)
@@ -2111,8 +2223,8 @@ math\spline\tinyspline\ts_deboornet_len_result(input_net)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@c.tsDeBoorNet` | [out] Сеть, данные которой перемещены в `dest.`. |
-| `dest` | `@c.tsDeBoorNet` | [out] Сеть, получающая данные `src.`. |
+| `src` | `@tsDeBoorNet` | [out] Сеть, данные которой перемещены в `dest.`. |
+| `dest` | `@tsDeBoorNet` | [out] Сеть, получающая данные `src.`. |
 
 ```c
 void TINYSPLINE_API ts_deboornet_move ( tsDeBoorNet * src , tsDeBoorNet * dest )
@@ -2120,9 +2232,9 @@ void TINYSPLINE_API ts_deboornet_move ( tsDeBoorNet * src , tsDeBoorNet * dest )
 
 Переносит право собственности на данные `src` на `dest.`. После вызова этой function данные `src` указывают на NULL. Не освобождает данные \p dest. `src` и `dest` могут быть одним и тем же instance (в этом случае данные src остаются).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ts_deboornet_move`](../math.lm2#L37004):**
+**Форма вызова [`ts_deboornet_move`](../math.lm2#L39765):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_move(input_src input_dest)
@@ -2140,7 +2252,9 @@ math\spline\tinyspline\ts_deboornet_move(input_src input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, кратность которой считывается. |
+| `net` | `@const_tsDeBoorNet` | [in] Сеть, кратность которой считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_multiplicity ( const tsDeBoorNet * net )
@@ -2150,7 +2264,7 @@ size_t TINYSPLINE_API ts_deboornet_multiplicity ( const tsDeBoorNet * net )
 
 **Результат:** Кратность узла `net.`
 
-**Форма вызова [`ts_deboornet_multiplicity`](../math.lm2#L35791):**
+**Форма вызова [`ts_deboornet_multiplicity`](../math.lm2#L39671):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_multiplicity(input_net)
@@ -2168,7 +2282,9 @@ math\spline\tinyspline\ts_deboornet_multiplicity(input_net)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, количество вставок узла которой считывается. |
+| `net` | `@const_tsDeBoorNet` | [in] Сеть, количество вставок узла которой считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_num_insertions ( const tsDeBoorNet * net )
@@ -2178,7 +2294,7 @@ size_t TINYSPLINE_API ts_deboornet_num_insertions ( const tsDeBoorNet * net )
 
 **Результат:** Число вставок, необходимых для оценки узла сети \p.
 
-**Форма вызова [`ts_deboornet_num_insertions`](../math.lm2#L35798):**
+**Форма вызова [`ts_deboornet_num_insertions`](../math.lm2#L39678):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_num_insertions(input_net)
@@ -2196,7 +2312,9 @@ math\spline\tinyspline\ts_deboornet_num_insertions(input_net)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, количество точек которой считывается. |
+| `net` | `@const_tsDeBoorNet` | [in] Сеть, количество точек которой считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_num_points ( const tsDeBoorNet * net )
@@ -2206,7 +2324,7 @@ size_t TINYSPLINE_API ts_deboornet_num_points ( const tsDeBoorNet * net )
 
 **Результат:** Количество баллов `net.`
 
-**Форма вызова [`ts_deboornet_num_points`](../math.lm2#L35805):**
+**Форма вызова [`ts_deboornet_num_points`](../math.lm2#L39685):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_num_points(input_net)
@@ -2224,7 +2342,9 @@ math\spline\tinyspline\ts_deboornet_num_points(input_net)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, количество точек в array результатов которой считывается. |
+| `net` | `@const_tsDeBoorNet` | [in] Сеть, количество точек в array результатов которой считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_num_result ( const tsDeBoorNet * net )
@@ -2234,7 +2354,7 @@ size_t TINYSPLINE_API ts_deboornet_num_result ( const tsDeBoorNet * net )
 
 **Результат:** Количество точек в array результатов `net.`
 
-**Форма вызова [`ts_deboornet_num_result`](../math.lm2#L35812):**
+**Форма вызова [`ts_deboornet_num_result`](../math.lm2#L39692):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_num_result(input_net)
@@ -2252,9 +2372,11 @@ math\spline\tinyspline\ts_deboornet_num_result(input_net)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, точки которой считываются. |
-| `points` | `@@c.tsReal` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `net` | `@const_tsDeBoorNet` | [in] Сеть, точки которой считываются. |
+| `points` | `@@tsReal` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_deboornet_points ( const tsDeBoorNet * net , tsReal * * points , tsStatus * status )
@@ -2265,7 +2387,7 @@ tsError TINYSPLINE_API ts_deboornet_points ( const tsDeBoorNet * net , tsReal * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_deboornet_points`](../math.lm2#L36468):**
+**Форма вызова [`ts_deboornet_points`](../math.lm2#L39013):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
@@ -2283,7 +2405,9 @@ math\spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, pointer которой возвращается на array точек. |
+| `net` | `@const_tsDeBoorNet` | [in] Сеть, pointer которой возвращается на array точек. |
+
+**Тип результата LMX:** `@const_tsReal`.
 
 ```c
 const tsReal TINYSPLINE_API * ts_deboornet_points_ptr ( const tsDeBoorNet * net )
@@ -2293,7 +2417,7 @@ const tsReal TINYSPLINE_API * ts_deboornet_points_ptr ( const tsDeBoorNet * net 
 
 **Результат:** pointer на array точек `net.`
 
-**Форма вызова [`ts_deboornet_points_ptr`](../math.lm2#L35730):**
+**Форма вызова [`ts_deboornet_points_ptr`](../math.lm2#L39621):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_points_ptr(input_net)
@@ -2311,9 +2435,11 @@ math\spline\tinyspline\ts_deboornet_points_ptr(input_net)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, результат которой считывается. |
-| `result` | `@@c.tsReal` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
-| `status` | `@c.tsStatus` | [out] Статус этой function. Может быть NULL. |
+| `net` | `@const_tsDeBoorNet` | [in] Сеть, результат которой считывается. |
+| `result` | `@@tsReal` | [out] Выходной array. `Note`: Клиент несет ответственность за освобождение выделенной memory после использования. |
+| `status` | `@tsStatus` | [out] Статус этой function. Может быть NULL. |
+
+**Тип результата LMX:** `tsError`.
 
 ```c
 tsError TINYSPLINE_API ts_deboornet_result ( const tsDeBoorNet * net , tsReal * * result , tsStatus * status )
@@ -2324,7 +2450,7 @@ tsError TINYSPLINE_API ts_deboornet_result ( const tsDeBoorNet * net , tsReal * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_deboornet_result`](../math.lm2#L36484):**
+**Форма вызова [`ts_deboornet_result`](../math.lm2#L39029):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
@@ -2342,7 +2468,9 @@ math\spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, pointer которой на array результатов возвращается. |
+| `net` | `@const_tsDeBoorNet` | [in] Сеть, pointer которой на array результатов возвращается. |
+
+**Тип результата LMX:** `@const_tsReal`.
 
 ```c
 const tsReal TINYSPLINE_API * ts_deboornet_result_ptr ( const tsDeBoorNet * net )
@@ -2352,7 +2480,7 @@ const tsReal TINYSPLINE_API * ts_deboornet_result_ptr ( const tsDeBoorNet * net 
 
 **Результат:** pointer на array результатов `net.`
 
-**Форма вызова [`ts_deboornet_result_ptr`](../math.lm2#L35740):**
+**Форма вызова [`ts_deboornet_result_ptr`](../math.lm2#L39631):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_result_ptr(input_net)
@@ -2370,7 +2498,9 @@ math\spline\tinyspline\ts_deboornet_result_ptr(input_net)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, размер array точек которой считывается. |
+| `net` | `@const_tsDeBoorNet` | [in] Сеть, размер array точек которой считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_sof_points ( const tsDeBoorNet * net )
@@ -2380,7 +2510,7 @@ size_t TINYSPLINE_API ts_deboornet_sof_points ( const tsDeBoorNet * net )
 
 **Результат:** Размер array точек `net.`
 
-**Форма вызова [`ts_deboornet_sof_points`](../math.lm2#L35820):**
+**Форма вызова [`ts_deboornet_sof_points`](../math.lm2#L39700):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_sof_points(input_net)
@@ -2398,7 +2528,9 @@ math\spline\tinyspline\ts_deboornet_sof_points(input_net)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `net` | `c.lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a` | [in] Сеть, размер результирующего array которой считывается. |
+| `net` | `@const_tsDeBoorNet` | [in] Сеть, размер результирующего array которой считывается. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t TINYSPLINE_API ts_deboornet_sof_result ( const tsDeBoorNet * net )
@@ -2408,7 +2540,7 @@ size_t TINYSPLINE_API ts_deboornet_sof_result ( const tsDeBoorNet * net )
 
 **Результат:** TS_SUCCESS Размер результирующего array `net.`.
 
-**Форма вызова [`ts_deboornet_sof_result`](../math.lm2#L35828):**
+**Форма вызова [`ts_deboornet_sof_result`](../math.lm2#L39708):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_sof_result(input_net)
@@ -2426,9 +2558,11 @@ math\spline\tinyspline\ts_deboornet_sof_result(input_net)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Первый пункт. |
-| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Второй пункт. |
+| `x` | `@const_tsReal` | [in] Первый пункт. |
+| `y` | `@const_tsReal` | [in] Второй пункт. |
 | `dim` | `size_t` | [in] Размерность `x` и `y.` |
+
+**Тип результата LMX:** `tsReal`.
 
 ```c
 tsReal TINYSPLINE_API ts_distance ( const tsReal * x , const tsReal * y , size_t dim )
@@ -2438,7 +2572,7 @@ tsReal TINYSPLINE_API ts_distance ( const tsReal * x , const tsReal * y , size_t
 
 **Результат:** Евклидово расстояние точек `x` и `y.`
 
-**Форма вызова [`ts_distance`](../math.lm2#L36559):**
+**Форма вызова [`ts_distance`](../math.lm2#L39096):**
 
 ```lm2
 math\spline\tinyspline\ts_distance(input_x input_y input_dim)
@@ -2456,8 +2590,10 @@ math\spline\tinyspline\ts_distance(input_x input_y input_dim)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.tsReal` | [in] Первый узел. |
-| `y` | `c.tsReal` | [in] Второй узел. |
+| `x` | `tsReal` | [in] Первый узел. |
+| `y` | `tsReal` | [in] Второй узел. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int TINYSPLINE_API ts_knots_equal ( tsReal x , tsReal y )
@@ -2468,7 +2604,7 @@ int TINYSPLINE_API ts_knots_equal ( tsReal x , tsReal y )
 **Результат:** 1 Если `x` и `y` равны.
 0 Если `x` и `y` не равны.
 
-**Форма вызова [`ts_knots_equal`](../math.lm2#L35843):**
+**Форма вызова [`ts_knots_equal`](../math.lm2#L39840):**
 
 ```lm2
 math\spline\tinyspline\ts_knots_equal(input_x input_y)
@@ -2486,9 +2622,9 @@ math\spline\tinyspline\ts_knots_equal(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@c.tsReal` | [out] Целевой вектор. |
-| `x` | `c.tsReal` | [in] Значение x. |
-| `y` | `c.tsReal` | [in] Значение y. |
+| `out` | `@tsReal` | [out] Целевой вектор. |
+| `x` | `tsReal` | [in] Значение x. |
+| `y` | `tsReal` | [in] Значение y. |
 
 ```c
 void TINYSPLINE_API ts_vec2_init ( tsReal * out , tsReal x , tsReal y )
@@ -2498,11 +2634,11 @@ void TINYSPLINE_API ts_vec2_init ( tsReal * out , tsReal x , tsReal y )
 
 out имеет размерность `2.`
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 предварительно:
 
-**Форма вызова [`ts_vec2_init`](../math.lm2#L36865):**
+**Форма вызова [`ts_vec2_init`](../math.lm2#L39440):**
 
 ```lm2
 math\spline\tinyspline\ts_vec2_init(input_out input_x input_y)
@@ -2520,8 +2656,8 @@ math\spline\tinyspline\ts_vec2_init(input_out input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@c.tsReal` | [out] Целевой вектор. |
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Вектор для чтения значений. |
+| `out` | `@tsReal` | [out] Целевой вектор. |
+| `x` | `@const_tsReal` | [in] Вектор для чтения значений. |
 | `dim` | `size_t` | [in] Размерность `x.` |
 
 ```c
@@ -2532,11 +2668,11 @@ void TINYSPLINE_API ts_vec2_set ( tsReal * out , const tsReal * x , size_t dim )
 
 out имеет размерность `2.`
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 предварительно:
 
-**Форма вызова [`ts_vec2_set`](../math.lm2#L36831):**
+**Форма вызова [`ts_vec2_set`](../math.lm2#L39392):**
 
 ```lm2
 math\spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
@@ -2554,9 +2690,9 @@ math\spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Первый вектор. |
-| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Второй вектор. |
-| `out` | `@c.tsReal` | [out] Вектор результата. Может быть таким же, как `x` или `y`, т. е. результат можно сохранить на месте. |
+| `x` | `@const_tsReal` | [in] Первый вектор. |
+| `y` | `@const_tsReal` | [in] Второй вектор. |
+| `out` | `@tsReal` | [out] Вектор результата. Может быть таким же, как `x` или `y`, т. е. результат можно сохранить на месте. |
 
 ```c
 void TINYSPLINE_API ts_vec3_cross ( const tsReal * x , const tsReal * y , tsReal * out )
@@ -2564,11 +2700,11 @@ void TINYSPLINE_API ts_vec3_cross ( const tsReal * x , const tsReal * y , tsReal
 
 Вычисляет векторное произведение (также известное как векторное произведение или произведение направленной площади) векторов `x` и `y.`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 до: `x` и `y` имеют размерность `3.`.
 
-**Форма вызова [`ts_vec3_cross`](../math.lm2#L36498):**
+**Форма вызова [`ts_vec3_cross`](../math.lm2#L39059):**
 
 ```lm2
 math\spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
@@ -2586,10 +2722,10 @@ math\spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@c.tsReal` | [out] Целевой вектор. |
-| `x` | `c.tsReal` | [in] Значение x. |
-| `y` | `c.tsReal` | [in] Значение y. |
-| `z` | `c.tsReal` | [in] Значение z. |
+| `out` | `@tsReal` | [out] Целевой вектор. |
+| `x` | `tsReal` | [in] Значение x. |
+| `y` | `tsReal` | [in] Значение y. |
+| `z` | `tsReal` | [in] Значение z. |
 
 ```c
 void TINYSPLINE_API ts_vec3_init ( tsReal * out , tsReal x , tsReal y , tsReal z )
@@ -2599,11 +2735,11 @@ void TINYSPLINE_API ts_vec3_init ( tsReal * out , tsReal x , tsReal y , tsReal z
 
 out имеет размерность `3.`
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 предварительно:
 
-**Форма вызова [`ts_vec3_init`](../math.lm2#L36881):**
+**Форма вызова [`ts_vec3_init`](../math.lm2#L39456):**
 
 ```lm2
 math\spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
@@ -2621,8 +2757,8 @@ math\spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@c.tsReal` | [out] Целевой вектор. |
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Вектор для чтения значений. |
+| `out` | `@tsReal` | [out] Целевой вектор. |
+| `x` | `@const_tsReal` | [in] Вектор для чтения значений. |
 | `dim` | `size_t` | [in] Размерность `x.` |
 
 ```c
@@ -2633,11 +2769,11 @@ void TINYSPLINE_API ts_vec3_set ( tsReal * out , const tsReal * x , size_t dim )
 
 out имеет размерность `3.`
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 предварительно:
 
-**Форма вызова [`ts_vec3_set`](../math.lm2#L36841):**
+**Форма вызова [`ts_vec3_set`](../math.lm2#L39402):**
 
 ```lm2
 math\spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
@@ -2655,11 +2791,11 @@ math\spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@c.tsReal` | [out] Целевой вектор. |
-| `x` | `c.tsReal` | [in] Значение x. |
-| `y` | `c.tsReal` | [in] Значение y. |
-| `z` | `c.tsReal` | [in] Значение z. |
-| `w` | `c.tsReal` | [in] Значение w. |
+| `out` | `@tsReal` | [out] Целевой вектор. |
+| `x` | `tsReal` | [in] Значение x. |
+| `y` | `tsReal` | [in] Значение y. |
+| `z` | `tsReal` | [in] Значение z. |
+| `w` | `tsReal` | [in] Значение w. |
 
 ```c
 void TINYSPLINE_API ts_vec4_init ( tsReal * out , tsReal x , tsReal y , tsReal z , tsReal w )
@@ -2669,11 +2805,11 @@ void TINYSPLINE_API ts_vec4_init ( tsReal * out , tsReal x , tsReal y , tsReal z
 
 out имеет размерность `4.`
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 предварительно:
 
-**Форма вызова [`ts_vec4_init`](../math.lm2#L36899):**
+**Форма вызова [`ts_vec4_init`](../math.lm2#L39474):**
 
 ```lm2
 math\spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
@@ -2691,8 +2827,8 @@ math\spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@c.tsReal` | [out] Целевой вектор. |
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Вектор для чтения значений. |
+| `out` | `@tsReal` | [out] Целевой вектор. |
+| `x` | `@const_tsReal` | [in] Вектор для чтения значений. |
 | `dim` | `size_t` | [in] Размерность `x.` |
 
 ```c
@@ -2703,11 +2839,11 @@ void TINYSPLINE_API ts_vec4_set ( tsReal * out , const tsReal * x , size_t dim )
 
 out имеет размерность `4.`
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 предварительно:
 
-**Форма вызова [`ts_vec4_set`](../math.lm2#L36851):**
+**Форма вызова [`ts_vec4_set`](../math.lm2#L39412):**
 
 ```lm2
 math\spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
@@ -2725,10 +2861,10 @@ math\spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Первый вектор. |
-| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Второй вектор. |
+| `x` | `@const_tsReal` | [in] Первый вектор. |
+| `y` | `@const_tsReal` | [in] Второй вектор. |
 | `dim` | `size_t` | [in] Размерность `x`, `y`,  и `out.` |
-| `out` | `@c.tsReal` | [out] Вектор результата. Может быть таким же, как `x` или `y`, т. е. результат можно сохранить на месте. |
+| `out` | `@tsReal` | [out] Вектор результата. Может быть таким же, как `x` или `y`, т. е. результат можно сохранить на месте. |
 
 ```c
 void TINYSPLINE_API ts_vec_add ( const tsReal * x , const tsReal * y , size_t dim , tsReal * out )
@@ -2736,9 +2872,9 @@ void TINYSPLINE_API ts_vec_add ( const tsReal * x , const tsReal * y , size_t di
 
 Добавляет вектор `y` к вектору `x` и сохраняет результат в векторе `out.`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec_add`](../math.lm2#L36584):**
+**Форма вызова [`ts_vec_add`](../math.lm2#L39121):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
@@ -2756,10 +2892,12 @@ math\spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Первый вектор. |
-| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Второй вектор. |
-| `buf` | `@c.tsReal` | [out] buffer, в котором хранятся нормализованные векторы `x` и \y. Если |
+| `x` | `@const_tsReal` | [in] Первый вектор. |
+| `y` | `@const_tsReal` | [in] Второй вектор. |
+| `buf` | `@tsReal` | [out] buffer, в котором хранятся нормализованные векторы `x` и \y. Если |
 | `dim` | `size_t` | [in] Размерность `x` и `y.` |
+
+**Тип результата LMX:** `tsReal`.
 
 ```c
 tsReal TINYSPLINE_API ts_vec_angle ( const tsReal * x , const tsReal * y , tsReal * buf , size_t dim )
@@ -2774,7 +2912,7 @@ NULL, . Ожидается, что `x` и `y` уже нормализованы.
 
 предварительно:
 
-**Форма вызова [`ts_vec_angle`](../math.lm2#L36519):**
+**Форма вызова [`ts_vec_angle`](../math.lm2#L39080):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
@@ -2792,9 +2930,11 @@ math\spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Первый вектор. |
-| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Второй вектор. |
+| `x` | `@const_tsReal` | [in] Первый вектор. |
+| `y` | `@const_tsReal` | [in] Второй вектор. |
 | `dim` | `size_t` | [in] Размерность `x` и `y.` |
+
+**Тип результата LMX:** `tsReal`.
 
 ```c
 tsReal TINYSPLINE_API ts_vec_dot ( const tsReal * x , const tsReal * y , size_t dim )
@@ -2808,7 +2948,7 @@ tsReal TINYSPLINE_API ts_vec_dot ( const tsReal * x , const tsReal * y , size_t 
 
 сообщение:
 
-**Форма вызова [`ts_vec_dot`](../math.lm2#L36568):**
+**Форма вызова [`ts_vec_dot`](../math.lm2#L39105):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
@@ -2826,8 +2966,10 @@ math\spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Вектор. |
+| `x` | `@const_tsReal` | [in] Вектор. |
 | `dim` | `size_t` | [in] Размерность `x.` |
+
+**Тип результата LMX:** `tsReal`.
 
 ```c
 tsReal TINYSPLINE_API ts_vec_mag ( const tsReal * x , size_t dim )
@@ -2837,11 +2979,11 @@ tsReal TINYSPLINE_API ts_vec_mag ( const tsReal * x , size_t dim )
 
 0, если `dim` равен `0.`
 
-**Native result:** `tsReal`.
+**Нативный результат:** `tsReal`.
 
 сообщение:
 
-**Форма вызова [`ts_vec_mag`](../math.lm2#L36656):**
+**Форма вызова [`ts_vec_mag`](../math.lm2#L39217):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_mag(input_x input_dim)
@@ -2859,10 +3001,10 @@ math\spline\tinyspline\ts_vec_mag(input_x input_dim)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Вектор. |
+| `x` | `@const_tsReal` | [in] Вектор. |
 | `dim` | `size_t` | [in] Размерность `x.` |
-| `val` | `c.tsReal` | [in] Скалярное значение. |
-| `out` | `@c.tsReal` | [out] Вектор результата. Может быть таким же, как `x`, т. е. результат можно сохранить на месте. |
+| `val` | `tsReal` | [in] Скалярное значение. |
+| `out` | `@tsReal` | [out] Вектор результата. Может быть таким же, как `x`, т. е. результат можно сохранить на месте. |
 
 ```c
 void TINYSPLINE_API ts_vec_mul ( const tsReal * x , size_t dim , tsReal val , tsReal * out )
@@ -2870,9 +3012,9 @@ void TINYSPLINE_API ts_vec_mul ( const tsReal * x , size_t dim , tsReal val , ts
 
 Умножает вектор `x` на скаляр `val` и сохраняет результат в векторе \p out.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec_mul`](../math.lm2#L36672):**
+**Форма вызова [`ts_vec_mul`](../math.lm2#L39306):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
@@ -2890,9 +3032,9 @@ math\spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Вектор. |
+| `x` | `@const_tsReal` | [in] Вектор. |
 | `dim` | `size_t` | [in] Размерность `x.` |
-| `out` | `@c.tsReal` | [out] Вектор результата. Может быть таким же, как `x`, т. е. результат можно сохранить на месте. |
+| `out` | `@tsReal` | [out] Вектор результата. Может быть таким же, как `x`, т. е. результат можно сохранить на месте. |
 
 ```c
 void TINYSPLINE_API ts_vec_norm ( const tsReal * x , size_t dim , tsReal * out )
@@ -2902,11 +3044,11 @@ void TINYSPLINE_API ts_vec_norm ( const tsReal * x , size_t dim , tsReal * out )
 
 0, если длина `x` (см. ::ts_vec_mag) меньше ::TS_LENGTH_ZERO.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 сообщение:
 
-**Форма вызова [`ts_vec_norm`](../math.lm2#L36686):**
+**Форма вызова [`ts_vec_norm`](../math.lm2#L39231):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
@@ -2924,10 +3066,10 @@ math\spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Первый вектор. |
-| `y` | `c.lmx_base_tinyspline_readonly_tsReal_8648134a41` | [in] Второй вектор. |
+| `x` | `@const_tsReal` | [in] Первый вектор. |
+| `y` | `@const_tsReal` | [in] Второй вектор. |
 | `dim` | `size_t` | [in] Размерность `x`, `y`,  и `out.` |
-| `out` | `@c.tsReal` | [out] Вектор результата. Может быть таким же, как `x` или `y`, т. е. результат можно сохранить на месте. |
+| `out` | `@tsReal` | [out] Вектор результата. Может быть таким же, как `x` или `y`, т. е. результат можно сохранить на месте. |
 
 ```c
 void TINYSPLINE_API ts_vec_sub ( const tsReal * x , const tsReal * y , size_t dim , tsReal * out )
@@ -2935,9 +3077,9 @@ void TINYSPLINE_API ts_vec_sub ( const tsReal * x , const tsReal * y , size_t di
 
 Вычитает вектор `y` из вектора `x` и сохраняет результат в векторе \p out.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec_sub`](../math.lm2#L36593):**
+**Форма вызова [`ts_vec_sub`](../math.lm2#L39130):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)

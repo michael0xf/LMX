@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
+| `data` | `@XXH_NOESCAPE_const_void` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
 | `len` | `size_t` | Длина `data` в byte. |
-| `seed` | `c.XXH64_hash_t` | Битовое начальное значение 64 для предсказуемого изменения вывода хеша. |
+| `seed` | `XXH64_hash_t` | Битовое начальное значение 64 для предсказуемого изменения вывода хеша. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH128 ( XXH_NOESCAPE const void * data , size_t len , XXH64_hash_t seed )
@@ -30,7 +32,7 @@ memory между `data` и `data` + `len`  должна быть допусти
 
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова [`XXH128`](../hash.lm2#L1186):**
+**Форма вызова [`XXH128`](../hash.lm2#L2021):**
 
 ```lm2
 hash\xxhash_modern\XXH128(input_data input_len input_seed)
@@ -48,8 +50,8 @@ hash\xxhash_modern\XXH128(input_data input_len input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH128_canonical_t_1b52ffc280` | pointer `XXH128_canonical_t`, который необходимо сохранить. |
-| `hash` | `c.XXH128_hash_t` | `XXH128_hash_t`, который необходимо преобразовать. |
+| `dst` | `@XXH_NOESCAPE_XXH128_canonical_t` | pointer `XXH128_canonical_t`, который необходимо сохранить. |
+| `hash` | `XXH128_hash_t` | `XXH128_hash_t`, который необходимо преобразовать. |
 
 ```c
 XXH_PUBLIC_API void XXH128_canonicalFromHash ( XXH_NOESCAPE XXH128_canonical_t * dst , XXH128_hash_t hash )
@@ -59,12 +61,12 @@ XXH_PUBLIC_API void XXH128_canonicalFromHash ( XXH_NOESCAPE XXH128_canonical_t *
 
 dst не должен быть `NULL`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 предварительно:
 см.: `canonical_representation_example` "Canonical Representation Example"
 
-**Форма вызова [`XXH128_canonicalFromHash`](../hash.lm2#L892):**
+**Форма вызова [`XXH128_canonicalFromHash`](../hash.lm2#L1793):**
 
 ```lm2
 hash\xxhash_modern\XXH128_canonicalFromHash(input_dst input_hash)
@@ -82,8 +84,10 @@ hash\xxhash_modern\XXH128_canonicalFromHash(input_dst input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h128_1` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Левое значение |
-| `h128_2` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Значение правой стороны |
+| `h128_1` | `@XXH_NOESCAPE_const_void` | Левое значение |
+| `h128_2` | `@XXH_NOESCAPE_const_void` | Значение правой стороны |
+
+**Тип результата LMX:** `XXH_PUREF_int`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF int XXH128_cmp ( XXH_NOESCAPE const void * h128_1 , XXH_NOESCAPE const void * h128_2 )
@@ -97,7 +101,7 @@ XXH_PUBLIC_API XXH_PUREF int XXH128_cmp ( XXH_NOESCAPE const void * h128_1 , XXH
 =0 if `h128_1` == `h128_2`
 <0 if `h128_1`  < `h128_2`
 
-**Форма вызова [`XXH128_cmp`](../hash.lm2#L683):**
+**Форма вызова [`XXH128_cmp`](../hash.lm2#L2856):**
 
 ```lm2
 hash\xxhash_modern\XXH128_cmp(input_h128_1 input_h128_2)
@@ -115,7 +119,9 @@ hash\xxhash_modern\XXH128_cmp(input_h128_1 input_h128_2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH128_canonical_t_e5ecab91e8` | `XXH128_canonical_t` для конвертации. |
+| `src` | `@XXH_NOESCAPE_const_XXH128_canonical_t` | `XXH128_canonical_t` для конвертации. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH128_hashFromCanonical ( XXH_NOESCAPE const XXH128_canonical_t * src )
@@ -130,7 +136,7 @@ src не должен быть `NULL`.
 предварительно:
 см.: `canonical_representation_example` "Canonical Representation Example"
 
-**Форма вызова [`XXH128_hashFromCanonical`](../hash.lm2#L622):**
+**Форма вызова [`XXH128_hashFromCanonical`](../hash.lm2#L2795):**
 
 ```lm2
 hash\xxhash_modern\XXH128_hashFromCanonical(input_src)
@@ -148,8 +154,10 @@ hash\xxhash_modern\XXH128_hashFromCanonical(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h1` | `c.XXH128_hash_t` | Битовое хеш-значение 128. |
-| `h2` | `c.XXH128_hash_t` | Еще одно битовое хеш-значение 128. |
+| `h1` | `XXH128_hash_t` | Битовое хеш-значение 128. |
+| `h2` | `XXH128_hash_t` | Еще одно битовое хеш-значение 128. |
+
+**Тип результата LMX:** `XXH_PUREF_int`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF int XXH128_isEqual ( XXH128_hash_t h1 , XXH128_hash_t h2 )
@@ -160,7 +168,7 @@ XXH_PUBLIC_API XXH_PUREF int XXH128_isEqual ( XXH128_hash_t h1 , XXH128_hash_t h
 **Результат:** `1`, если `h1` и `h2` равны.
 `0`, если это не так.
 
-**Форма вызова [`XXH128_isEqual`](../hash.lm2#L591):**
+**Форма вызова [`XXH128_isEqual`](../hash.lm2#L771):**
 
 ```lm2
 hash\xxhash_modern\XXH128_isEqual(input_h1 input_h2)
@@ -178,11 +186,13 @@ hash\xxhash_modern\XXH128_isEqual(input_h1 input_h2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.XXH128_hash_t` | — |
-| `input_1` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `input_2` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `acc` | `XXH128_hash_t` | — |
+| `input_1` | `@const_xxh_u8` | — |
+| `input_2` | `@const_xxh_u8` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**Тип результата LMX:** `XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH128_mix32B ( XXH128_hash_t acc , const xxh_u8 * input_1 , const xxh_u8 * input_2 , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -190,9 +200,9 @@ XXH_FORCE_INLINE XXH128_hash_t XXH128_mix32B ( XXH128_hash_t acc , const xxh_u8 
 
 Немного медленнее, чем XXH3_mix16B, но лучше обрабатывает умножение на ноль.
 
-**Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Форма вызова [`XXH128_mix32B`](../hash.lm2#L859):**
+**Форма вызова [`XXH128_mix32B`](../hash.lm2#L1331):**
 
 ```lm2
 hash\xxhash_modern\XXH128_mix32B(input_acc input_input_1 input_input_2 input_secret input_seed)
@@ -210,9 +220,11 @@ hash\xxhash_modern\XXH128_mix32B(input_acc input_input_1 input_input_2 input_sec
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `input` | `const_void_ptr` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
-| `seed` | `c.XXH32_hash_t` | Битовое начальное значение 32 для предсказуемого изменения вывода хеша. |
+| `seed` | `XXH32_hash_t` | Битовое начальное значение 32 для предсказуемого изменения вывода хеша. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH32_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32 ( const void * input , size_t length , XXH32_hash_t seed )
@@ -227,7 +239,7 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова [`XXH32`](../hash.lm2#L1563):**
+**Форма вызова [`XXH32`](../hash.lm2#L1569):**
 
 ```lm2
 hash\xxhash_modern\XXH32(input_input input_length input_seed)
@@ -245,8 +257,8 @@ hash\xxhash_modern\XXH32(input_input input_length input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `@c.XXH32_canonical_t` | pointer `XXH32_canonical_t`, который необходимо сохранить. |
-| `hash` | `c.XXH32_hash_t` | `XXH32_hash_t`, который необходимо преобразовать. |
+| `dst` | `@XXH32_canonical_t` | pointer `XXH32_canonical_t`, который необходимо сохранить. |
+| `hash` | `XXH32_hash_t` | `XXH32_hash_t`, который необходимо преобразовать. |
 
 ```c
 XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_hash_t hash )
@@ -256,12 +268,12 @@ XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_ha
 
 dst не должен быть `NULL`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 предварительно:
 см.: `canonical_representation_example` "Canonical Representation Example"
 
-**Форма вызова [`XXH32_canonicalFromHash`](../hash.lm2#L2140):**
+**Форма вызова [`XXH32_canonicalFromHash`](../hash.lm2#L1726):**
 
 ```lm2
 hash\xxhash_modern\XXH32_canonicalFromHash(input_dst input_hash)
@@ -279,10 +291,12 @@ hash\xxhash_modern\XXH32_canonicalFromHash(input_dst input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u32_XXH_RESTRICT_7bbe9339e4` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u8_readonly_XXH_RESTRICT_525552151e` | — |
+| `acc` | `xxh_u32_ptr_XXH_RESTRICT` | — |
+| `input` | `xxh_u8_const_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `align` | `c.XXH_alignment` | — |
+| `align` | `XXH_alignment` | — |
+
+**Тип результата LMX:** `@const_xxh_u8`.
 
 ```c
 XXH_FORCE_INLINE const xxh_u8 * XXH32_consumeLong ( xxh_u32 * XXH_RESTRICT acc , xxh_u8 const * XXH_RESTRICT input , size_t len , XXH_alignment align )
@@ -292,7 +306,7 @@ XXH_FORCE_INLINE const xxh_u8 * XXH32_consumeLong ( xxh_u32 * XXH_RESTRICT acc ,
 
 **Результат:** конечный pointer ввода.
 
-**Форма вызова [`XXH32_consumeLong`](../hash.lm2#L1970):**
+**Форма вызова [`XXH32_consumeLong`](../hash.lm2#L2578):**
 
 ```lm2
 hash\xxhash_modern\XXH32_consumeLong(input_acc input_input input_len input_align)
@@ -310,8 +324,8 @@ hash\xxhash_modern\XXH32_consumeLong(input_acc input_input input_len input_align
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst_state` | `@c.XXH32_state_t` | Состояние, в которое необходимо скопировать. |
-| `src_state` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH32_state_t_6c4eefc4cf` | Штат, из которого осуществляется копирование. |
+| `dst_state` | `@XXH32_state_t` | Состояние, в которое необходимо скопировать. |
+| `src_state` | `@const_XXH32_state_t` | Штат, из которого осуществляется копирование. |
 
 ```c
 XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_state_t * src_state )
@@ -321,11 +335,11 @@ XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_st
 
 dst_state и `src_state` не должны быть `NULL` и не должны перекрываться.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 предварительно:
 
-**Форма вызова [`XXH32_copyState`](../hash.lm2#L2182):**
+**Форма вызова [`XXH32_copyState`](../hash.lm2#L1768):**
 
 ```lm2
 hash\xxhash_modern\XXH32_copyState(input_dst_state input_src_state)
@@ -343,6 +357,8 @@ hash\xxhash_modern\XXH32_copyState(input_dst_state input_src_state)
 
 Без аргументов.
 
+**Тип результата LMX:** `@XXH_MALLOCF_XXH32_state_t`.
+
 ```c
 XXH_PUBLIC_API XXH_MALLOCF XXH32_state_t * XXH32_createState ( void )
 ```
@@ -356,7 +372,7 @@ XXH_PUBLIC_API XXH_MALLOCF XXH32_state_t * XXH32_createState ( void )
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH32_createState`](../hash.lm2#L2240):**
+**Форма вызова [`XXH32_createState`](../hash.lm2#L2712):**
 
 ```lm2
 hash\xxhash_modern\XXH32_createState()
@@ -374,7 +390,9 @@ hash\xxhash_modern\XXH32_createState()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH32_state_t_6c4eefc4cf` | Структура состояния, на основе которой вычисляется хэш. |
+| `statePtr` | `@const_XXH32_state_t` | Структура состояния, на основе которой вычисляется хэш. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH32_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )
@@ -392,7 +410,7 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH32_digest`](../hash.lm2#L707):**
+**Форма вызова [`XXH32_digest`](../hash.lm2#L2880):**
 
 ```lm2
 hash\xxhash_modern\XXH32_digest(input_statePtr)
@@ -410,18 +428,20 @@ hash\xxhash_modern\XXH32_digest(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `seed` | `c.xxh_u32` | — |
-| `align` | `c.XXH_alignment` | — |
+| `seed` | `xxh_u32` | — |
+| `align` | `XXH_alignment` | — |
+
+**Тип результата LMX:** `XXH_PUREF_xxh_u32`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_endian_align ( const xxh_u8 * input , size_t len , xxh_u32 seed , XXH_alignment align )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH_PUREF xxh_u32`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF xxh_u32`.
 
-**Форма вызова [`XXH32_endian_align`](../hash.lm2#L1681):**
+**Форма вызова [`XXH32_endian_align`](../hash.lm2#L2308):**
 
 ```lm2
 hash\xxhash_modern\XXH32_endian_align(input_input input_len input_seed input_align)
@@ -441,7 +461,9 @@ hash\xxhash_modern\XXH32_endian_align(input_input input_len input_seed input_ali
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@c.XXH32_state_t` | pointer на `XXH32_state_t`, выделенный с помощью `XXH32_createState`(). |
+| `statePtr` | `@XXH32_state_t` | pointer на `XXH32_state_t`, выделенный с помощью `XXH32_createState`(). |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
@@ -455,7 +477,7 @@ XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH32_freeState`](../hash.lm2#L2270):**
+**Форма вызова [`XXH32_freeState`](../hash.lm2#L2742):**
 
 ```lm2
 hash\xxhash_modern\XXH32_freeState(input_statePtr)
@@ -473,7 +495,9 @@ hash\xxhash_modern\XXH32_freeState(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH32_canonical_t_eb204a1660` | `XXH32_canonical_t` для конвертации. |
+| `src` | `@const_XXH32_canonical_t` | `XXH32_canonical_t` для конвертации. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH32_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * src )
@@ -488,7 +512,7 @@ src не должен быть `NULL`.
 предварительно:
 см.: `canonical_representation_example` "Canonical Representation Example"
 
-**Форма вызова [`XXH32_hashFromCanonical`](../hash.lm2#L695):**
+**Форма вызова [`XXH32_hashFromCanonical`](../hash.lm2#L2868):**
 
 ```lm2
 hash\xxhash_modern\XXH32_hashFromCanonical(input_src)
@@ -506,8 +530,8 @@ hash\xxhash_modern\XXH32_hashFromCanonical(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `@c.xxh_u32` | — |
-| `seed` | `c.xxh_u32` | — |
+| `acc` | `@xxh_u32` | — |
+| `seed` | `xxh_u32` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH32_initAccs ( xxh_u32 * acc , xxh_u32 seed )
@@ -515,9 +539,9 @@ XXH_FORCE_INLINE void XXH32_initAccs ( xxh_u32 * acc , xxh_u32 seed )
 
 Устанавливает начальное состояние аккумулятора для XXH32().
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH32_initAccs`](../hash.lm2#L2207):**
+**Форма вызова [`XXH32_initAccs`](../hash.lm2#L2338):**
 
 ```lm2
 hash\xxhash_modern\XXH32_initAccs(input_acc input_seed)
@@ -535,7 +559,9 @@ hash\xxhash_modern\XXH32_initAccs(input_acc input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u32_a178787333` | — |
+| `acc` | `@const_xxh_u32` | — |
+
+**Тип результата LMX:** `XXH_PUREF_xxh_u32`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_mergeAccs ( const xxh_u32 * acc )
@@ -543,9 +569,9 @@ XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_mergeAccs ( const xxh_u32 * acc )
 
 Объединяет дорожки аккумулятора для XXH32().
 
-**Native result:** `XXH_FORCE_INLINE XXH_PUREF xxh_u32`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF xxh_u32`.
 
-**Форма вызова [`XXH32_mergeAccs`](../hash.lm2#L759):**
+**Форма вызова [`XXH32_mergeAccs`](../hash.lm2#L2891):**
 
 ```lm2
 hash\xxhash_modern\XXH32_mergeAccs(input_acc)
@@ -563,8 +589,10 @@ hash\xxhash_modern\XXH32_mergeAccs(input_acc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@c.XXH32_state_t` | Структура состояния для сброса. |
-| `seed` | `c.XXH32_hash_t` | Начальное значение 32 для предсказуемого изменения результата хеширования. |
+| `statePtr` | `@XXH32_state_t` | Структура состояния для сброса. |
+| `seed` | `XXH32_hash_t` | Начальное значение 32 для предсказуемого изменения результата хеширования. |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , XXH32_hash_t seed )
@@ -582,7 +610,7 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH32_reset`](../hash.lm2#L2154):**
+**Форма вызова [`XXH32_reset`](../hash.lm2#L1740):**
 
 ```lm2
 hash\xxhash_modern\XXH32_reset(input_statePtr input_seed)
@@ -600,9 +628,11 @@ hash\xxhash_modern\XXH32_reset(input_statePtr input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@c.XXH32_state_t` | Структура состояния, которую необходимо обновить. |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `statePtr` | `@XXH32_state_t` | Структура состояния, которую необходимо обновить. |
+| `input` | `const_void_ptr` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_update ( XXH32_state_t * statePtr , const void * input , size_t length )
@@ -623,7 +653,7 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH32_update`](../hash.lm2#L2170):**
+**Форма вызова [`XXH32_update`](../hash.lm2#L1756):**
 
 ```lm2
 hash\xxhash_modern\XXH32_update(input_statePtr input_input input_length)
@@ -641,8 +671,10 @@ hash\xxhash_modern\XXH32_update(input_statePtr input_input input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `data` | `@XXH_NOESCAPE_const_void` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `len` | `size_t` | Длина `data` в byte. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits ( XXH_NOESCAPE const void * data , size_t len )
@@ -659,7 +691,7 @@ XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits ( XXH_NOESCAPE const void * 
 см.: XXH3_128bits_withSeed(), XXH3_128bits_withSecret(): Другие варианты посева
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова [`XXH3_128bits`](../hash.lm2#L1235):**
+**Форма вызова [`XXH3_128bits`](../hash.lm2#L1992):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits(input_data input_len)
@@ -677,7 +709,9 @@ hash\xxhash_modern\XXH3_128bits(input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df` | Структура состояния, на основе которой вычисляется хэш. |
+| `statePtr` | `@XXH_NOESCAPE_const_XXH3_state_t` | Структура состояния, на основе которой вычисляется хэш. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_digest ( XXH_NOESCAPE const XXH3_state_t * statePtr )
@@ -693,7 +727,7 @@ statePtr не должен быть `NULL`.
 примечание:
 Вызов XXH3_128bits_digest() не повлияет на `statePtr`, поэтому вы можете обновить, переварить и обновить снова.
 
-**Форма вызова [`XXH3_128bits_digest`](../hash.lm2#L634):**
+**Форма вызова [`XXH3_128bits_digest`](../hash.lm2#L2807):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_digest(input_statePtr)
@@ -711,20 +745,22 @@ hash\xxhash_modern\XXH3_128bits_digest(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `input` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
-| `f_hl128` | `c.XXH3_hashLong128_f` | — |
+| `f_hl128` | `XXH3_hashLong128_f` | — |
+
+**Тип результата LMX:** `XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH3_128bits_internal ( const void * input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen , XXH3_hashLong128_f f_hl128 )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Форма вызова [`XXH3_128bits_internal`](../hash.lm2#L1547):**
+**Форма вызова [`XXH3_128bits_internal`](../hash.lm2#L1611):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hl128)
@@ -744,7 +780,9 @@ hash\xxhash_modern\XXH3_128bits_internal(input_input input_len input_seed64 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния для сброса. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | Структура состояния для сброса. |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset ( XXH_NOESCAPE XXH3_state_t * statePtr )
@@ -765,7 +803,7 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH3_128bits_reset`](../hash.lm2#L603):**
+**Форма вызова [`XXH3_128bits_reset`](../hash.lm2#L2776):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_reset(input_statePtr)
@@ -783,9 +821,11 @@ hash\xxhash_modern\XXH3_128bits_reset(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния для сброса. |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секретные данные. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | Структура состояния для сброса. |
+| `secret` | `@XXH_NOESCAPE_const_void` | Секретные данные. |
 | `secretSize` | `size_t` | Длина `secret` в byte. |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSecret ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize )
@@ -805,7 +845,7 @@ statePtr не должен быть `NULL`.
 предварительно:
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH3_128bits_reset_withSecret`](../hash.lm2#L998):**
+**Форма вызова [`XXH3_128bits_reset_withSecret`](../hash.lm2#L1871):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_reset_withSecret(input_statePtr input_secret input_secretSize)
@@ -823,10 +863,12 @@ hash\xxhash_modern\XXH3_128bits_reset_withSecret(input_statePtr input_secret inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | pointer на `XXH3_state_t`, выделенный с помощью `XXH3_createState`(). |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секретные данные. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | pointer на `XXH3_state_t`, выделенный с помощью `XXH3_createState`(). |
+| `secret` | `@XXH_NOESCAPE_const_void` | Секретные данные. |
 | `secretSize` | `size_t` | Длина `secret` в byte. |
-| `seed64` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `seed64` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSecretandSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )
@@ -844,7 +886,7 @@ XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSecretandSeed ( XXH_NOESCAPE
 Как указано в контракте, правильный результат хэширования должен быть таким же, как у XXH3_128bits_withSeed(), если результаты `length` <= XXH3_MIDSIZE_MAX.
 , сгенерированные этой старой версией, неверны и, следовательно, несопоставимы.
 
-**Форма вызова [`XXH3_128bits_reset_withSecretandSeed`](../hash.lm2#L922):**
+**Форма вызова [`XXH3_128bits_reset_withSecretandSeed`](../hash.lm2#L1912):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
@@ -862,8 +904,10 @@ hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(input_statePtr input_sec
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния для сброса. |
-| `seed` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | Структура состояния для сброса. |
+| `seed` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH64_hash_t seed )
@@ -884,7 +928,7 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH3_128bits_reset_withSeed`](../hash.lm2#L946):**
+**Форма вызова [`XXH3_128bits_reset_withSeed`](../hash.lm2#L1807):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
@@ -902,9 +946,11 @@ hash\xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния, которую необходимо обновить. |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | Структура состояния, которую необходимо обновить. |
+| `input` | `@XXH_NOESCAPE_const_void` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_update ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * input , size_t length )
@@ -923,7 +969,7 @@ statePtr не должен быть `NULL`.
 примечание:
 memory между `input` и `input` + `length`  должна быть допустимой, читаемой и непрерывной. Однако если `length` — это `0`, `input` , может быть `NULL`. В C++ это также должно быть *TriviallyCopyable*.
 
-**Форма вызова [`XXH3_128bits_update`](../hash.lm2#L970):**
+**Форма вызова [`XXH3_128bits_update`](../hash.lm2#L1843):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_update(input_statePtr input_input input_length)
@@ -941,10 +987,12 @@ hash\xxhash_modern\XXH3_128bits_update(input_statePtr input_input input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
+| `data` | `@XXH_NOESCAPE_const_void` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
 | `len` | `size_t` | Длина `data` в byte. |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секретные данные. |
+| `secret` | `@XXH_NOESCAPE_const_void` | Секретные данные. |
 | `secretSize` | `size_t` | Длина `secret` в byte. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSecret ( XXH_NOESCAPE const void * data , size_t len , XXH_NOESCAPE const void * secret , size_t secretSize )
@@ -967,7 +1015,7 @@ XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSecret ( XXH_NOESCAPE co
 
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова [`XXH3_128bits_withSecret`](../hash.lm2#L1170):**
+**Форма вызова [`XXH3_128bits_withSecret`](../hash.lm2#L2081):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_withSecret(input_data input_len input_secret input_secretSize)
@@ -985,11 +1033,13 @@ hash\xxhash_modern\XXH3_128bits_withSecret(input_data input_len input_secret inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Сегмент memory, подлежащий хешированию, размером не менее `len` byte. |
+| `input` | `@XXH_NOESCAPE_const_void` | Сегмент memory, подлежащий хешированию, размером не менее `len` byte. |
 | `length` | `size_t` | Длина `data` в byte. |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секрет, используемый для предсказуемого изменения результата хеширования. |
+| `secret` | `@XXH_NOESCAPE_const_void` | Секрет, используемый для предсказуемого изменения результата хеширования. |
 | `secretSize` | `size_t` | Длина `secret` в byte (должна быть >= XXH3_SECRET_SIZE_MIN) |
-| `seed64` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `seed64` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSecretandSeed ( XXH_NOESCAPE const void * input , size_t length , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )
@@ -1002,7 +1052,7 @@ XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSecretandSeed ( XXH_NOES
 
 см.: XXH3_64bits_withSecretandSeed(): контракт тот же.
 
-**Форма вызова [`XXH3_128bits_withSecretandSeed`](../hash.lm2#L1126):**
+**Форма вызова [`XXH3_128bits_withSecretandSeed`](../hash.lm2#L2149):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input_input input_length input_secret input_secretSize input_seed64)
@@ -1020,9 +1070,11 @@ hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input_input input_length input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `data` | `@XXH_NOESCAPE_const_void` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `len` | `size_t` | Длина `data` в byte. |
-| `seed` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `seed` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSeed ( XXH_NOESCAPE const void * data , size_t len , XXH64_hash_t seed )
@@ -1042,7 +1094,7 @@ XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSeed ( XXH_NOESCAPE cons
 см.: XXH3_128bits(), XXH3_128bits_withSecret(): Другие варианты посева
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова [`XXH3_128bits_withSeed`](../hash.lm2#L1195):**
+**Форма вызова [`XXH3_128bits_withSeed`](../hash.lm2#L2030):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
@@ -1060,8 +1112,10 @@ hash\xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `input` | `@XXH_NOESCAPE_const_void` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits ( XXH_NOESCAPE const void * input , size_t length )
@@ -1081,7 +1135,7 @@ memory между `input` и `input` + `length`  должна быть допу�
 XXH3_64bits_withSeed(), XXH3_64bits_withSecret(): Другие варианты посева
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова [`XXH3_64bits`](../hash.lm2#L1248):**
+**Форма вызова [`XXH3_64bits`](../hash.lm2#L2005):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits(input_input input_length)
@@ -1099,7 +1153,9 @@ hash\xxhash_modern\XXH3_64bits(input_input input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df` | Структура состояния, на основе которой вычисляется хэш. |
+| `statePtr` | `@XXH_NOESCAPE_const_XXH3_state_t` | Структура состояния, на основе которой вычисляется хэш. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_digest ( XXH_NOESCAPE const XXH3_state_t * statePtr )
@@ -1117,7 +1173,7 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH3_64bits_digest`](../hash.lm2#L645):**
+**Форма вызова [`XXH3_64bits_digest`](../hash.lm2#L2818):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_digest(input_statePtr)
@@ -1135,20 +1191,22 @@ hash\xxhash_modern\XXH3_64bits_digest(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
-| `f_hashLong` | `c.XXH3_hashLong64_f` | — |
+| `f_hashLong` | `XXH3_hashLong64_f` | — |
+
+**Тип результата LMX:** `XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH64_hash_t XXH3_64bits_internal ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen , XXH3_hashLong64_f f_hashLong )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH64_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH64_hash_t`.
 
-**Форма вызова [`XXH3_64bits_internal`](../hash.lm2#L1305):**
+**Форма вызова [`XXH3_64bits_internal`](../hash.lm2#L1430):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hashLong)
@@ -1168,7 +1226,9 @@ hash\xxhash_modern\XXH3_64bits_internal(input_input input_len input_seed64 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния для сброса. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | Структура состояния для сброса. |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset ( XXH_NOESCAPE XXH3_state_t * statePtr )
@@ -1189,7 +1249,7 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH3_64bits_reset`](../hash.lm2#L610):**
+**Форма вызова [`XXH3_64bits_reset`](../hash.lm2#L2783):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_reset(input_statePtr)
@@ -1207,9 +1267,11 @@ hash\xxhash_modern\XXH3_64bits_reset(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния для сброса. |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секретные данные. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | Структура состояния для сброса. |
+| `secret` | `@XXH_NOESCAPE_const_void` | Секретные данные. |
 | `secretSize` | `size_t` | Длина `secret` в byte. |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSecret ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize )
@@ -1231,7 +1293,7 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH3_64bits_reset_withSecret`](../hash.lm2#L1007):**
+**Форма вызова [`XXH3_64bits_reset_withSecret`](../hash.lm2#L1880):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_reset_withSecret(input_statePtr input_secret input_secretSize)
@@ -1249,10 +1311,12 @@ hash\xxhash_modern\XXH3_64bits_reset_withSecret(input_statePtr input_secret inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | pointer на `XXH3_state_t`, выделенный с помощью `XXH3_createState`(). |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секретные данные. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | pointer на `XXH3_state_t`, выделенный с помощью `XXH3_createState`(). |
+| `secret` | `@XXH_NOESCAPE_const_void` | Секретные данные. |
 | `secretSize` | `size_t` | Длина `secret` в byte. |
-| `seed64` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `seed64` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSecretandSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )
@@ -1265,7 +1329,7 @@ XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSecretandSeed ( XXH_NOESCAPE 
 
 см.: XXH3_64bits_withSecretandSeed(). Контракт идентичен.
 
-**Форма вызова [`XXH3_64bits_reset_withSecretandSeed`](../hash.lm2#L932):**
+**Форма вызова [`XXH3_64bits_reset_withSecretandSeed`](../hash.lm2#L1922):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
@@ -1283,8 +1347,10 @@ hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(input_statePtr input_secr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния для сброса. |
-| `seed` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | Структура состояния для сброса. |
+| `seed` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH64_hash_t seed )
@@ -1305,7 +1371,7 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH3_64bits_reset_withSeed`](../hash.lm2#L954):**
+**Форма вызова [`XXH3_64bits_reset_withSeed`](../hash.lm2#L1815):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
@@ -1323,9 +1389,11 @@ hash\xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Структура состояния, которую необходимо обновить. |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | Структура состояния, которую необходимо обновить. |
+| `input` | `@XXH_NOESCAPE_const_void` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_update ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * input , size_t length )
@@ -1346,7 +1414,7 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH3_64bits_update`](../hash.lm2#L979):**
+**Форма вызова [`XXH3_64bits_update`](../hash.lm2#L1852):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
@@ -1364,10 +1432,12 @@ hash\xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
+| `data` | `@XXH_NOESCAPE_const_void` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
 | `len` | `size_t` | Длина `data` в byte. |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секретные данные. |
+| `secret` | `@XXH_NOESCAPE_const_void` | Секретные данные. |
 | `secretSize` | `size_t` | Длина `secret` в byte. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSecret ( XXH_NOESCAPE const void * data , size_t len , XXH_NOESCAPE const void * secret , size_t secretSize )
@@ -1393,7 +1463,7 @@ memory между `data` и `data` + `len`  должна быть допусти
 
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова [`XXH3_64bits_withSecret`](../hash.lm2#L1144):**
+**Форма вызова [`XXH3_64bits_withSecret`](../hash.lm2#L2098):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_withSecret(input_data input_len input_secret input_secretSize)
@@ -1411,11 +1481,13 @@ hash\xxhash_modern\XXH3_64bits_withSecret(input_data input_len input_secret inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
+| `data` | `@XXH_NOESCAPE_const_void` | Блок данных, подлежащий хешированию, размером не менее `len` byte. |
 | `len` | `size_t` | Длина `data` в byte. |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Секретные данные. |
+| `secret` | `@XXH_NOESCAPE_const_void` | Секретные данные. |
 | `secretSize` | `size_t` | Длина `secret` в byte. |
-| `seed` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования.  Эти варианты генерируют хеш-значения, используя: - `seed` для ключей "short" (< `XXH3_MIDSIZE_MAX` = 240 bytes) - `secret` для ключей "large" (>= `XXH3_MIDSIZE_MAX`).  Как правило, это повышает скорость по сравнению с `_withSeed()` или `_withSecret()`. `_withSeed()` , которые генерируют секрет на лету для ключей "large". Это быстро, но может быть заметно для ключей "not so large" (< 1 KB). `_withSecret()`  должен генерировать mask на лету для ключей "small", что требует больше инструкций, чем варианты _withSeed(). Таким образом, вариант _withSecretandSeed сочетает в себе лучшее из обоих миров.  Когда `secret` был сгенерирован с помощью XXH3_generateSecret_fromSeed(), этот вариант дает *точно* те же результаты, что и вариант `_withSeed()`, следовательно, предлагая только чистое преимущество в скорости на входе "large", пропуская необходимость заново генерировать секрет для каждого большого ввода.  Другой сценарий использования — хэшировать секрет с битовым хэш-значением 64, например, с помощью XXH3_64bits(), который затем становится начальным значением, а затем использовать как начальное значение, так и секрет в _withSecretandSeed(). Помимо скорости, дополнительным преимуществом является то, что каждый bit в секрете имеет вероятность 50% поменять местами каждый bit в выходных данных за счет его воздействия на начальное число.  Это не гарантируется при использовании секрета непосредственно в сценариях "small data", поскольку для небольших данных используются только части секрета. |
+| `seed` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования.  Эти варианты генерируют хеш-значения, используя: - `seed` для ключей "short" (< `XXH3_MIDSIZE_MAX` = 240 bytes) - `secret` для ключей "large" (>= `XXH3_MIDSIZE_MAX`).  Как правило, это повышает скорость по сравнению с `_withSeed()` или `_withSecret()`. `_withSeed()` , которые генерируют секрет на лету для ключей "large". Это быстро, но может быть заметно для ключей "not so large" (< 1 KB). `_withSecret()`  должен генерировать mask на лету для ключей "small", что требует больше инструкций, чем варианты _withSeed(). Таким образом, вариант _withSecretandSeed сочетает в себе лучшее из обоих миров.  Когда `secret` был сгенерирован с помощью XXH3_generateSecret_fromSeed(), этот вариант дает *точно* те же результаты, что и вариант `_withSeed()`, следовательно, предлагая только чистое преимущество в скорости на входе "large", пропуская необходимость заново генерировать секрет для каждого большого ввода.  Другой сценарий использования — хэшировать секрет с битовым хэш-значением 64, например, с помощью XXH3_64bits(), который затем становится начальным значением, а затем использовать как начальное значение, так и секрет в _withSecretandSeed(). Помимо скорости, дополнительным преимуществом является то, что каждый bit в секрете имеет вероятность 50% поменять местами каждый bit в выходных данных за счет его воздействия на начальное число.  Это не гарантируется при использовании секрета непосредственно в сценариях "small data", поскольку для небольших данных используются только части секрета. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSecretandSeed ( XXH_NOESCAPE const void * data , size_t len , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed )
@@ -1423,9 +1495,9 @@ XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSecretandSeed ( XXH_NOESCA
 
 Вычисляет 64/128-битовый вариант хэша XXH3 `data.`.
 
-**Native result:** `XXH_PUREF XXH64_hash_t`.
+**Нативный результат:** `XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова [`XXH3_64bits_withSecretandSeed`](../hash.lm2#L1107):**
+**Форма вызова [`XXH3_64bits_withSecretandSeed`](../hash.lm2#L2130):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_withSecretandSeed(input_data input_len input_secret input_secretSize input_seed)
@@ -1443,9 +1515,11 @@ hash\xxhash_modern\XXH3_64bits_withSecretandSeed(input_data input_len input_secr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `input` | `@XXH_NOESCAPE_const_void` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
-| `seed` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `seed` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSeed ( XXH_NOESCAPE const void * input , size_t length , XXH64_hash_t seed )
@@ -1467,7 +1541,7 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова [`XXH3_64bits_withSeed`](../hash.lm2#L1210):**
+**Форма вызова [`XXH3_64bits_withSeed`](../hash.lm2#L2045):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_withSeed(input_input input_length input_seed)
@@ -1485,17 +1559,19 @@ hash\xxhash_modern\XXH3_64bits_withSeed(input_input input_length input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+
+**Тип результата LMX:** `XXH_TARGET_AVX2_void`.
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_accumulate_512_avx2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX2 void`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_TARGET_AVX2 void`.
 
-**Форма вызова [`XXH3_accumulate_512_avx2`](../hash.lm2#L1858):**
+**Форма вызова [`XXH3_accumulate_512_avx2`](../hash.lm2#L2399):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_avx2(input_acc input_input input_secret)
@@ -1515,17 +1591,19 @@ hash\xxhash_modern\XXH3_accumulate_512_avx2(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+
+**Тип результата LMX:** `XXH_TARGET_AVX512_void`.
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_accumulate_512_avx512 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
 
-**Форма вызова [`XXH3_accumulate_512_avx512`](../hash.lm2#L1871):**
+**Форма вызова [`XXH3_accumulate_512_avx512`](../hash.lm2#L2412):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_avx512(input_acc input_input input_secret)
@@ -1545,17 +1623,17 @@ hash\xxhash_modern\XXH3_accumulate_512_avx512(input_acc input_input input_secret
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_lasx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH3_accumulate_512_lasx`](../hash.lm2#L1896):**
+**Форма вызова [`XXH3_accumulate_512_lasx`](../hash.lm2#L2437):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_lasx(input_acc input_input input_secret)
@@ -1575,17 +1653,17 @@ hash\xxhash_modern\XXH3_accumulate_512_lasx(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_lsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH3_accumulate_512_lsx`](../hash.lm2#L1903):**
+**Форма вызова [`XXH3_accumulate_512_lsx`](../hash.lm2#L2444):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_lsx(input_acc input_input input_secret)
@@ -1605,9 +1683,9 @@ hash\xxhash_modern\XXH3_accumulate_512_lsx(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_neon ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1617,7 +1695,7 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_neon ( void * XXH_RESTRICT acc , const
 
 Путь кода NEON на самом деле частично скалярен при работе на AArch64. Это сделано для оптимизации конвейерной обработки и может обеспечить ускорение до 15% в зависимости от CPU, а также устраняет некоторые проблемы с генерацией кода GCC.
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
 см.: XXH3_NEON_LANES для настройки и подробностей об этой оптимизации.
 
@@ -1629,7 +1707,7 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_neon ( void * XXH_RESTRICT acc , const
 
 SIMD128 из WASM использует полифил arm_neon.h от SIMDe, поскольку внутренние функции почти идеально перекрываются.
 
-**Форма вызова [`XXH3_accumulate_512_neon`](../hash.lm2#L1911):**
+**Форма вызова [`XXH3_accumulate_512_neon`](../hash.lm2#L2452):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_neon(input_acc input_input input_secret)
@@ -1647,17 +1725,17 @@ hash\xxhash_modern\XXH3_accumulate_512_neon(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_rvv ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH3_accumulate_512_rvv`](../hash.lm2#L1918):**
+**Форма вызова [`XXH3_accumulate_512_rvv`](../hash.lm2#L2459):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_rvv(input_acc input_input input_secret)
@@ -1677,9 +1755,9 @@ hash\xxhash_modern\XXH3_accumulate_512_rvv(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1687,9 +1765,9 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_scalar ( void * XXH_RESTRICT acc , con
 
 Обрабатывает блок byte данных 64, используя скалярный путь.
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH3_accumulate_512_scalar`](../hash.lm2#L1926):**
+**Форма вызова [`XXH3_accumulate_512_scalar`](../hash.lm2#L2467):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_scalar(input_acc input_input input_secret)
@@ -1707,17 +1785,19 @@ hash\xxhash_modern\XXH3_accumulate_512_scalar(input_acc input_input input_secret
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+
+**Тип результата LMX:** `XXH_TARGET_SSE2_void`.
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_accumulate_512_sse2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH_TARGET_SSE2 void`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_TARGET_SSE2 void`.
 
-**Форма вызова [`XXH3_accumulate_512_sse2`](../hash.lm2#L1884):**
+**Форма вызова [`XXH3_accumulate_512_sse2`](../hash.lm2#L2425):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_sse2(input_acc input_input input_secret)
@@ -1737,17 +1817,17 @@ hash\xxhash_modern\XXH3_accumulate_512_sse2(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_sve ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH3_accumulate_512_sve`](../hash.lm2#L1933):**
+**Форма вызова [`XXH3_accumulate_512_sve`](../hash.lm2#L2474):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_sve(input_acc input_input input_secret)
@@ -1767,17 +1847,17 @@ hash\xxhash_modern\XXH3_accumulate_512_sve(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_vsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH3_accumulate_512_vsx`](../hash.lm2#L1940):**
+**Форма вызова [`XXH3_accumulate_512_vsx`](../hash.lm2#L2481):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_vsx(input_acc input_input input_secret)
@@ -1797,18 +1877,18 @@ hash\xxhash_modern\XXH3_accumulate_512_vsx(input_acc input_input input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `nbStripes` | `size_t` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_sve ( xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT input , const xxh_u8 * XXH_RESTRICT secret , size_t nbStripes )
 ```
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH3_accumulate_sve`](../hash.lm2#L2031):**
+**Форма вызова [`XXH3_accumulate_sve`](../hash.lm2#L2606):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_sve(input_acc input_input input_secret input_nbStripes)
@@ -1829,15 +1909,15 @@ hash\xxhash_modern\XXH3_accumulate_sve(input_acc input_input input_secret input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dst` | `@` | — |
-| `h128` | `c.XXH128_hash_t` | — |
+| `h128` | `XXH128_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_combine16 ( void * dst , XXH128_hash_t h128 )
 ```
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH3_combine16`](../hash.lm2#L2117):**
+**Форма вызова [`XXH3_combine16`](../hash.lm2#L2197):**
 
 ```lm2
 hash\xxhash_modern\XXH3_combine16(input_dst input_h128)
@@ -1857,15 +1937,17 @@ hash\xxhash_modern\XXH3_combine16(input_dst input_h128)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | pointer на дорожки аккумулятора 8 |
-| `nbStripesSoFarPtr` | `c.lmx_text_hash_extra_xxhash_modern_size_t_XXH_RESTRICT_863a72fae1` | pointer входа/выхода на количество оставшихся полос в блоке* |
+| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | pointer на дорожки аккумулятора 8 |
+| `nbStripesSoFarPtr` | `size_t_ptr_XXH_RESTRICT` | pointer входа/выхода на количество оставшихся полос в блоке* |
 | `nbStripesPerBlock` | `size_t` | Количество полос в блоке |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | pointer ввода |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | pointer ввода |
 | `nbStripes` | `size_t` | Количество полос для обработки |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | Секретный pointer |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Секретный pointer |
 | `secretLimit` | `size_t` | offset последнего блока в `secret` |
-| `f_acc` | `c.XXH3_f_accumulate` | pointer на реализацию XXH3_accumulate |
-| `f_scramble` | `c.XXH3_f_scrambleAcc` | pointer на реализацию XXH3_scrambleAcc |
+| `f_acc` | `XXH3_f_accumulate` | pointer на реализацию XXH3_accumulate |
+| `f_scramble` | `XXH3_f_scrambleAcc` | pointer на реализацию XXH3_scrambleAcc |
+
+**Тип результата LMX:** `@const_xxh_u8`.
 
 ```c
 XXH_FORCE_INLINE const xxh_u8 * XXH3_consumeStripes ( xxh_u64 * XXH_RESTRICT acc , size_t * XXH_RESTRICT nbStripesSoFarPtr , size_t nbStripesPerBlock , const xxh_u8 * XXH_RESTRICT input , size_t nbStripes , const xxh_u8 * XXH_RESTRICT secret , size_t secretLimit , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -1877,7 +1959,7 @@ XXH_FORCE_INLINE const xxh_u8 * XXH3_consumeStripes ( xxh_u64 * XXH_RESTRICT acc
 
 **Результат:** pointer за концом `input` после обработки
 
-**Форма вызова [`XXH3_consumeStripes`](../hash.lm2#L2016):**
+**Форма вызова [`XXH3_consumeStripes`](../hash.lm2#L2655):**
 
 ```lm2
 hash\xxhash_modern\XXH3_consumeStripes(input_acc input_nbStripesSoFarPtr input_nbStripesPerBlock input_input input_nbStripes input_secret input_secretLimit input_f_acc input_f_scramble)
@@ -1895,8 +1977,8 @@ hash\xxhash_modern\XXH3_consumeStripes(input_acc input_nbStripesSoFarPtr input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst_state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | Состояние, в которое необходимо скопировать. |
-| `src_state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df` | Штат, из которого осуществляется копирование. |
+| `dst_state` | `@XXH_NOESCAPE_XXH3_state_t` | Состояние, в которое необходимо скопировать. |
+| `src_state` | `@XXH_NOESCAPE_const_XXH3_state_t` | Штат, из которого осуществляется копирование. |
 
 ```c
 XXH_PUBLIC_API void XXH3_copyState ( XXH_NOESCAPE XXH3_state_t * dst_state , XXH_NOESCAPE const XXH3_state_t * src_state )
@@ -1906,11 +1988,11 @@ XXH_PUBLIC_API void XXH3_copyState ( XXH_NOESCAPE XXH3_state_t * dst_state , XXH
 
 dst_state и `src_state` не должны быть `NULL` и не должны перекрываться.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 предварительно:
 
-**Форма вызова [`XXH3_copyState`](../hash.lm2#L904):**
+**Форма вызова [`XXH3_copyState`](../hash.lm2#L1827):**
 
 ```lm2
 hash\xxhash_modern\XXH3_copyState(input_dst_state input_src_state)
@@ -1928,13 +2010,15 @@ hash\xxhash_modern\XXH3_copyState(input_dst_state input_src_state)
 
 Без аргументов.
 
+**Тип результата LMX:** `@XXH_MALLOCF_XXH3_state_t`.
+
 ```c
 XXH_PUBLIC_API XXH_MALLOCF XXH3_state_t * XXH3_createState ( void )
 ```
 
-**Native result:** `XXH_MALLOCF XXH3_state_t *`.
+**Нативный результат:** `XXH_MALLOCF XXH3_state_t *`.
 
-**Форма вызова [`XXH3_createState`](../hash.lm2#L2248):**
+**Форма вызова [`XXH3_createState`](../hash.lm2#L2720):**
 
 ```lm2
 hash\xxhash_modern\XXH3_createState()
@@ -1954,17 +2038,17 @@ hash\xxhash_modern\XXH3_createState()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `@c.XXH64_hash_t` | — |
-| `state` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH3_state_t_198776a194` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_unsigned_char_96da4e3411` | — |
+| `acc` | `@XXH64_hash_t` | — |
+| `state` | `@const_XXH3_state_t` | — |
+| `secret` | `const_uchar_ptr` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_digest_long ( XXH64_hash_t * acc , const XXH3_state_t * state , const unsigned char * secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH3_digest_long`](../hash.lm2#L2195):**
+**Форма вызова [`XXH3_digest_long`](../hash.lm2#L1781):**
 
 ```lm2
 hash\xxhash_modern\XXH3_digest_long(input_acc input_state input_secret)
@@ -1984,15 +2068,17 @@ hash\xxhash_modern\XXH3_digest_long(input_acc input_state input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@c.XXH3_state_t` | pointer на `XXH3_state_t`, выделенный с помощью `XXH3_createState`(). |
+| `statePtr` | `@XXH3_state_t` | pointer на `XXH3_state_t`, выделенный с помощью `XXH3_createState`(). |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_freeState ( XXH3_state_t * statePtr )
 ```
 
-**Native result:** `XXH_errorcode`.
+**Нативный результат:** `XXH_errorcode`.
 
-**Форма вызова [`XXH3_freeState`](../hash.lm2#L2280):**
+**Форма вызова [`XXH3_freeState`](../hash.lm2#L2752):**
 
 ```lm2
 hash\xxhash_modern\XXH3_freeState(input_statePtr)
@@ -2010,10 +2096,12 @@ hash\xxhash_modern\XXH3_freeState(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `secretBuffer` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_void_1dd09539a9` | Записываемый buffer для производных секретных данных с высокой энтропией. |
+| `secretBuffer` | `@XXH_NOESCAPE_void` | Записываемый buffer для производных секретных данных с высокой энтропией. |
 | `secretSize` | `size_t` | Размер secretBuffer в byte.  Должно быть >= XXH3_SECRET_SIZE_MIN. |
-| `customSeed` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Пользовательский контент. |
+| `customSeed` | `@XXH_NOESCAPE_const_void` | Пользовательский контент. |
 | `customSeedSize` | `size_t` | Размер customSeed в byte. |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_generateSecret ( XXH_NOESCAPE void * secretBuffer , size_t secretSize , XXH_NOESCAPE const void * customSeed , size_t customSeedSize )
@@ -2068,7 +2156,7 @@ function `XXH3_128bits_withSecret`(), `XXH3_64bits_withSecret`(),
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`XXH3_generateSecret`](../hash.lm2#L1272):**
+**Форма вызова [`XXH3_generateSecret`](../hash.lm2#L2186):**
 
 ```lm2
 hash\xxhash_modern\XXH3_generateSecret(input_secretBuffer input_secretSize input_customSeed input_customSeedSize)
@@ -2086,8 +2174,8 @@ hash\xxhash_modern\XXH3_generateSecret(input_secretBuffer input_secretSize input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `secretBuffer` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_void_1dd09539a9` | Записываемый buffer размером `XXH3_SECRET_DEFAULT_SIZE` byte. |
-| `seed` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования.  Сгенерированный секрет можно использовать в сочетании с вариантами `*_withSecret()` и `_withSecretandSeed()`.  Пример хэш-class C++ `std::string`: |
+| `secretBuffer` | `@XXH_NOESCAPE_void` | Записываемый buffer размером `XXH3_SECRET_DEFAULT_SIZE` byte. |
+| `seed` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования.  Сгенерированный секрет можно использовать в сочетании с вариантами `*_withSecret()` и `_withSecretandSeed()`.  Пример хэш-class C++ `std::string`: |
 
 ```c
 XXH_PUBLIC_API void XXH3_generateSecret_fromSeed ( XXH_NOESCAPE void * secretBuffer , XXH64_hash_t seed )
@@ -2095,7 +2183,7 @@ XXH_PUBLIC_API void XXH3_generateSecret_fromSeed ( XXH_NOESCAPE void * secretBuf
 
 Создайте тот же секрет, что и варианты _withSeed().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Пример из документации:**
 
@@ -2129,7 +2217,7 @@ XXH_PUBLIC_API void XXH3_generateSecret_fromSeed ( XXH_NOESCAPE void * secretBuf
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`XXH3_generateSecret_fromSeed`](../hash.lm2#L1285):**
+**Форма вызова [`XXH3_generateSecret_fromSeed`](../hash.lm2#L2162):**
 
 ```lm2
 hash\xxhash_modern\XXH3_generateSecret_fromSeed(input_secretBuffer input_seed)
@@ -2147,11 +2235,13 @@ hash\xxhash_modern\XXH3_generateSecret_fromSeed(input_secretBuffer input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
+
+**Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_hashLong_128b_default ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )
@@ -2159,9 +2249,9 @@ XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_hashLong_128b_default ( const void * 
 
 Для производительности важно, чтобы XXH3_hashLong() не был встроенным.
 
-**Native result:** `XXH_NO_INLINE XXH_PUREF XXH128_hash_t`.
+**Нативный результат:** `XXH_NO_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Форма вызова [`XXH3_hashLong_128b_default`](../hash.lm2#L1343):**
+**Форма вызова [`XXH3_hashLong_128b_default`](../hash.lm2#L1410):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_128b_default(input_input input_len input_seed64 input_secret input_secretLen)
@@ -2179,20 +2269,22 @@ hash\xxhash_modern\XXH3_hashLong_128b_default(input_input input_len input_seed64
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretSize` | `size_t` | — |
-| `f_acc` | `c.XXH3_f_accumulate` | — |
-| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
+| `f_acc` | `XXH3_f_accumulate` | — |
+| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+
+**Тип результата LMX:** `XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_internal ( const void * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Форма вызова [`XXH3_hashLong_128b_internal`](../hash.lm2#L1443):**
+**Форма вызова [`XXH3_hashLong_128b_internal`](../hash.lm2#L1530):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_128b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
@@ -2212,11 +2304,13 @@ hash\xxhash_modern\XXH3_hashLong_128b_internal(input_input input_len input_secre
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
+
+**Тип результата LMX:** `XXH128_hash_t`.
 
 ```c
 XXH3_WITH_SECRET_INLINE XXH128_hash_t XXH3_hashLong_128b_withSecret ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )
@@ -2226,9 +2320,9 @@ XXH3_WITH_SECRET_INLINE XXH128_hash_t XXH3_hashLong_128b_withSecret ( const void
 
 Когда размер секрета неизвестен или на GCC 12 , где смесь NO_INLINE и FORCE_INLINE ломается -Ог, это XXH_NO_INLINE.
 
-**Native result:** `XXH3_WITH_SECRET_INLINE XXH128_hash_t`.
+**Нативный результат:** `XXH3_WITH_SECRET_INLINE XXH128_hash_t`.
 
-**Форма вызова [`XXH3_hashLong_128b_withSecret`](../hash.lm2#L1325):**
+**Форма вызова [`XXH3_hashLong_128b_withSecret`](../hash.lm2#L1392):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
@@ -2246,11 +2340,13 @@ hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input_input input_len input_see
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `input` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
+
+**Тип результата LMX:** `XXH128_hash_t`.
 
 ```c
 XXH_NO_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed ( const void * input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )
@@ -2258,9 +2354,9 @@ XXH_NO_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed ( const void * input , s
 
 Для производительности важно, чтобы XXH3_hashLong не был встроенным.
 
-**Native result:** `XXH_NO_INLINE XXH128_hash_t`.
+**Нативный результат:** `XXH_NO_INLINE XXH128_hash_t`.
 
-**Форма вызова [`XXH3_hashLong_128b_withSeed`](../hash.lm2#L1505):**
+**Форма вызова [`XXH3_hashLong_128b_withSeed`](../hash.lm2#L1630):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_128b_withSeed(input_input input_len input_seed64 input_secret input_secretLen)
@@ -2278,20 +2374,22 @@ hash\xxhash_modern\XXH3_hashLong_128b_withSeed(input_input input_len input_seed6
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `f_acc` | `c.XXH3_f_accumulate` | — |
-| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
-| `f_initSec` | `c.XXH3_f_initCustomSecret` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `f_acc` | `XXH3_f_accumulate` | — |
+| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+| `f_initSec` | `XXH3_f_initCustomSecret` | — |
+
+**Тип результата LMX:** `XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed_internal ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble , XXH3_f_initCustomSecret f_initSec )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Форма вызова [`XXH3_hashLong_128b_withSeed_internal`](../hash.lm2#L1463):**
+**Форма вызова [`XXH3_hashLong_128b_withSeed_internal`](../hash.lm2#L1372):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input_input input_len input_seed64 input_f_acc input_f_scramble input_f_initSec)
@@ -2311,11 +2409,13 @@ hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input_input input_len in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
+
+**Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_hashLong_64b_default ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )
@@ -2323,9 +2423,9 @@ XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_hashLong_64b_default ( const void * XX
 
 С точки зрения производительности предпочтительно, чтобы XXH3_hashLong не был встроенным, поскольку это приводит к уменьшению размера function для небольших данных и упрощению кэширования инструкций. Обратите внимание, что внутри этой function no_inline мы встраиваем внутренний цикл и предоставляем статически определенный секретный размер, позволяющий оптимизировать векторный цикл.
 
-**Native result:** `XXH_NO_INLINE XXH_PUREF XXH64_hash_t`.
+**Нативный результат:** `XXH_NO_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова [`XXH3_hashLong_64b_default`](../hash.lm2#L1385):**
+**Форма вызова [`XXH3_hashLong_64b_default`](../hash.lm2#L1472):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_64b_default(input_input input_len input_seed64 input_secret input_secretLen)
@@ -2343,20 +2443,22 @@ hash\xxhash_modern\XXH3_hashLong_64b_default(input_input input_len input_seed64 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 | `secretSize` | `size_t` | — |
-| `f_acc` | `c.XXH3_f_accumulate` | — |
-| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
+| `f_acc` | `XXH3_f_accumulate` | — |
+| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+
+**Тип результата LMX:** `XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_internal ( const void * XXH_RESTRICT input , size_t len , const void * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH64_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH64_hash_t`.
 
-**Форма вызова [`XXH3_hashLong_64b_internal`](../hash.lm2#L1423):**
+**Форма вызова [`XXH3_hashLong_64b_internal`](../hash.lm2#L1510):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_64b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
@@ -2376,11 +2478,13 @@ hash\xxhash_modern\XXH3_hashLong_64b_internal(input_input input_len input_secret
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
+
+**Тип результата LMX:** `XXH64_hash_t`.
 
 ```c
 XXH3_WITH_SECRET_INLINE XXH64_hash_t XXH3_hashLong_64b_withSecret ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )
@@ -2388,9 +2492,9 @@ XXH3_WITH_SECRET_INLINE XXH64_hash_t XXH3_hashLong_64b_withSecret ( const void *
 
 Для производительности важно передавать размер секрета (когда он статический), чтобы compiler мог правильно оптимизировать векторизованный цикл. Это существенно влияет на производительность ключей "medium" (<1 KB)  при использовании набора инструкций AVX. Когда размер секрета неизвестен или на GCC 12 , где сочетание NO_INLINE и FORCE_INLINE нарушается - да, это XXH_NO_INLINE.
 
-**Native result:** `XXH3_WITH_SECRET_INLINE XXH64_hash_t`.
+**Нативный результат:** `XXH3_WITH_SECRET_INLINE XXH64_hash_t`.
 
-**Форма вызова [`XXH3_hashLong_64b_withSecret`](../hash.lm2#L1365):**
+**Форма вызова [`XXH3_hashLong_64b_withSecret`](../hash.lm2#L1452):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
@@ -2408,11 +2512,13 @@ hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input_input input_len input_seed
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `seed` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `seed` | `XXH64_hash_t` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
+
+**Тип результата LMX:** `XXH64_hash_t`.
 
 ```c
 XXH_NO_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )
@@ -2420,9 +2526,9 @@ XXH_NO_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed ( const void * XXH_RESTRIC
 
 Для производительности важно, чтобы XXH3_hashLong не был встроенным.
 
-**Native result:** `XXH_NO_INLINE XXH64_hash_t`.
+**Нативный результат:** `XXH_NO_INLINE XXH64_hash_t`.
 
-**Форма вызова [`XXH3_hashLong_64b_withSeed`](../hash.lm2#L1403):**
+**Форма вызова [`XXH3_hashLong_64b_withSeed`](../hash.lm2#L1490):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input_input input_len input_seed input_secret input_secretLen)
@@ -2440,12 +2546,14 @@ hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input_input input_len input_seed i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `input` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
-| `seed` | `c.XXH64_hash_t` | — |
-| `f_acc` | `c.XXH3_f_accumulate` | — |
-| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
-| `f_initSec` | `c.XXH3_f_initCustomSecret` | — |
+| `seed` | `XXH64_hash_t` | — |
+| `f_acc` | `XXH3_f_accumulate` | — |
+| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+| `f_initSec` | `XXH3_f_initCustomSecret` | — |
+
+**Тип результата LMX:** `XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed_internal ( const void * input , size_t len , XXH64_hash_t seed , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble , XXH3_f_initCustomSecret f_initSec )
@@ -2458,9 +2566,9 @@ XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed_internal ( const void *
 
 Для производительности важно, чтобы XXH3_hashLong не был встроенным. Не знаю почему (может быть, cache-память?), но разница большая и легко измеримая.
 
-**Native result:** `XXH_FORCE_INLINE XXH64_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH64_hash_t`.
 
-**Форма вызова [`XXH3_hashLong_64b_withSeed_internal`](../hash.lm2#L1527):**
+**Форма вызова [`XXH3_hashLong_64b_withSeed_internal`](../hash.lm2#L1591):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input_input input_len input_seed input_f_acc input_f_scramble input_f_initSec)
@@ -2478,21 +2586,21 @@ hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input_input input_len inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretSize` | `size_t` | — |
-| `f_acc` | `c.XXH3_f_accumulate` | — |
-| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
+| `f_acc` | `XXH3_f_accumulate` | — |
+| `f_scramble` | `XXH3_f_scrambleAcc` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_hashLong_internal_loop ( xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
 ```
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH3_hashLong_internal_loop`](../hash.lm2#L2052):**
+**Форма вызова [`XXH3_hashLong_internal_loop`](../hash.lm2#L2627):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_internal_loop(input_acc input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
@@ -2512,16 +2620,18 @@ hash\xxhash_modern\XXH3_hashLong_internal_loop(input_acc input_input input_len i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `seed64` | `c.xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
+| `seed64` | `xxh_u64` | — |
+
+**Тип результата LMX:** `XXH_TARGET_AVX2_void`.
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_initCustomSecret_avx2 ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX2 void`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_TARGET_AVX2 void`.
 
-**Форма вызова [`XXH3_initCustomSecret_avx2`](../hash.lm2#L1788):**
+**Форма вызова [`XXH3_initCustomSecret_avx2`](../hash.lm2#L2522):**
 
 ```lm2
 hash\xxhash_modern\XXH3_initCustomSecret_avx2(input_customSecret input_seed64)
@@ -2541,16 +2651,18 @@ hash\xxhash_modern\XXH3_initCustomSecret_avx2(input_customSecret input_seed64)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `seed64` | `c.xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
+| `seed64` | `xxh_u64` | — |
+
+**Тип результата LMX:** `XXH_TARGET_AVX512_void`.
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_initCustomSecret_avx512 ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
 
-**Форма вызова [`XXH3_initCustomSecret_avx512`](../hash.lm2#L1799):**
+**Форма вызова [`XXH3_initCustomSecret_avx512`](../hash.lm2#L2533):**
 
 ```lm2
 hash\xxhash_modern\XXH3_initCustomSecret_avx512(input_customSecret input_seed64)
@@ -2570,16 +2682,16 @@ hash\xxhash_modern\XXH3_initCustomSecret_avx512(input_customSecret input_seed64)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `seed64` | `c.xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
+| `seed64` | `xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_initCustomSecret_rvv ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
 ```
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH3_initCustomSecret_rvv`](../hash.lm2#L1809):**
+**Форма вызова [`XXH3_initCustomSecret_rvv`](../hash.lm2#L2554):**
 
 ```lm2
 hash\xxhash_modern\XXH3_initCustomSecret_rvv(input_customSecret input_seed64)
@@ -2599,16 +2711,16 @@ hash\xxhash_modern\XXH3_initCustomSecret_rvv(input_customSecret input_seed64)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `seed64` | `c.xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
+| `seed64` | `xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_initCustomSecret_scalar ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
 ```
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH3_initCustomSecret_scalar`](../hash.lm2#L1815):**
+**Форма вызова [`XXH3_initCustomSecret_scalar`](../hash.lm2#L2560):**
 
 ```lm2
 hash\xxhash_modern\XXH3_initCustomSecret_scalar(input_customSecret input_seed64)
@@ -2628,16 +2740,18 @@ hash\xxhash_modern\XXH3_initCustomSecret_scalar(input_customSecret input_seed64)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `seed64` | `c.xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
+| `seed64` | `xxh_u64` | — |
+
+**Тип результата LMX:** `XXH_TARGET_SSE2_void`.
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_initCustomSecret_sse2 ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH_TARGET_SSE2 void`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_TARGET_SSE2 void`.
 
-**Форма вызова [`XXH3_initCustomSecret_sse2`](../hash.lm2#L1777):**
+**Форма вызова [`XXH3_initCustomSecret_sse2`](../hash.lm2#L2544):**
 
 ```lm2
 hash\xxhash_modern\XXH3_initCustomSecret_sse2(input_customSecret input_seed64)
@@ -2657,10 +2771,12 @@ hash\xxhash_modern\XXH3_initCustomSecret_sse2(input_customSecret input_seed64)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_0to16_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2668,9 +2784,9 @@ XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_0to16_128b ( const xxh_u8 * in
 
 Допущение: размер `secret` >= XXH3_SECRET_SIZE_MIN.
 
-**Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Форма вызова [`XXH3_len_0to16_128b`](../hash.lm2#L1698):**
+**Форма вызова [`XXH3_len_0to16_128b`](../hash.lm2#L2225):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_0to16_128b(input_input input_len input_secret input_seed)
@@ -2688,18 +2804,20 @@ hash\xxhash_modern\XXH3_len_0to16_128b(input_input input_len input_secret input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_0to16_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова [`XXH3_len_0to16_64b`](../hash.lm2#L1740):**
+**Форма вызова [`XXH3_len_0to16_64b`](../hash.lm2#L2267):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_0to16_64b(input_input input_len input_secret input_seed)
@@ -2719,19 +2837,21 @@ hash\xxhash_modern\XXH3_len_0to16_64b(input_input input_len input_secret input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretSize` | `size_t` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_len_129to240_128b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
 ```
 
-**Native result:** `XXH_NO_INLINE XXH_PUREF XXH128_hash_t`.
+**Нативный результат:** `XXH_NO_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Форма вызова [`XXH3_len_129to240_128b`](../hash.lm2#L1638):**
+**Форма вызова [`XXH3_len_129to240_128b`](../hash.lm2#L1678):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_129to240_128b(input_input input_len input_secret input_secretSize input_seed)
@@ -2751,19 +2871,21 @@ hash\xxhash_modern\XXH3_len_129to240_128b(input_input input_len input_secret inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretSize` | `size_t` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_len_129to240_64b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
 ```
 
-**Native result:** `XXH_NO_INLINE XXH_PUREF XXH64_hash_t`.
+**Нативный результат:** `XXH_NO_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова [`XXH3_len_129to240_64b`](../hash.lm2#L1611):**
+**Форма вызова [`XXH3_len_129to240_64b`](../hash.lm2#L1704):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_129to240_64b(input_input input_len input_secret input_secretSize input_seed)
@@ -2783,19 +2905,21 @@ hash\xxhash_modern\XXH3_len_129to240_64b(input_input input_len input_secret inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretSize` | `size_t` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_17to128_128b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Форма вызова [`XXH3_len_17to128_128b`](../hash.lm2#L1647):**
+**Форма вызова [`XXH3_len_17to128_128b`](../hash.lm2#L1687):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_17to128_128b(input_input input_len input_secret input_secretSize input_seed)
@@ -2815,11 +2939,13 @@ hash\xxhash_modern\XXH3_len_17to128_128b(input_input input_len input_secret inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretSize` | `size_t` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_17to128_64b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
@@ -2827,9 +2953,9 @@ XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_17to128_64b ( const xxh_u8 * XX
 
 Для ключей среднего диапазона XXH3 использует вариант Mum-hash.
 
-**Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова [`XXH3_len_17to128_64b`](../hash.lm2#L1621):**
+**Форма вызова [`XXH3_len_17to128_64b`](../hash.lm2#L1714):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_17to128_64b(input_input input_len input_secret input_secretSize input_seed)
@@ -2847,10 +2973,12 @@ hash\xxhash_modern\XXH3_len_17to128_64b(input_input input_len input_secret input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_1to3_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2864,9 +2992,9 @@ XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_1to3_128b ( const xxh_u8 * inp
 
 XXH128 также больше ориентирован на битовые машины 64. Для хэша _128-bit_ на bit 32 это по-прежнему очень быстро (обычно он очищает XXH64).
 
-**Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Форма вызова [`XXH3_len_1to3_128b`](../hash.lm2#L1709):**
+**Форма вызова [`XXH3_len_1to3_128b`](../hash.lm2#L2236):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_1to3_128b(input_input input_len input_secret input_seed)
@@ -2884,10 +3012,12 @@ hash\xxhash_modern\XXH3_len_1to3_128b(input_input input_len input_secret input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_1to3_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2903,9 +3033,9 @@ XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_1to3_64b ( const xxh_u8 * input
 
 Это добавляет дополнительный уровень прочности для пользовательских секретов.
 
-**Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова [`XXH3_len_1to3_64b`](../hash.lm2#L1749):**
+**Форма вызова [`XXH3_len_1to3_64b`](../hash.lm2#L2276):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_1to3_64b(input_input input_len input_secret input_seed)
@@ -2923,18 +3053,20 @@ hash\xxhash_modern\XXH3_len_1to3_64b(input_input input_len input_secret input_se
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_4to8_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Форма вызова [`XXH3_len_4to8_128b`](../hash.lm2#L1717):**
+**Форма вызова [`XXH3_len_4to8_128b`](../hash.lm2#L2244):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_4to8_128b(input_input input_len input_secret input_seed)
@@ -2954,18 +3086,20 @@ hash\xxhash_modern\XXH3_len_4to8_128b(input_input input_len input_secret input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_4to8_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова [`XXH3_len_4to8_64b`](../hash.lm2#L1757):**
+**Форма вызова [`XXH3_len_4to8_64b`](../hash.lm2#L2284):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_4to8_64b(input_input input_len input_secret input_seed)
@@ -2985,18 +3119,20 @@ hash\xxhash_modern\XXH3_len_4to8_64b(input_input input_len input_secret input_se
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**Тип результата LMX:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_9to16_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Форма вызова [`XXH3_len_9to16_128b`](../hash.lm2#L1725):**
+**Форма вызова [`XXH3_len_9to16_128b`](../hash.lm2#L2252):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_9to16_128b(input_input input_len input_secret input_seed)
@@ -3016,18 +3152,20 @@ hash\xxhash_modern\XXH3_len_9to16_128b(input_input input_len input_secret input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_9to16_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Форма вызова [`XXH3_len_9to16_64b`](../hash.lm2#L1765):**
+**Форма вызова [`XXH3_len_9to16_64b`](../hash.lm2#L2292):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_9to16_64b(input_input input_len input_secret input_seed)
@@ -3047,9 +3185,11 @@ hash\xxhash_modern\XXH3_len_9to16_64b(input_input input_len input_secret input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
-| `seed64` | `c.xxh_u64` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `seed64` | `xxh_u64` | — |
+
+**Тип результата LMX:** `xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH3_mix16B ( const xxh_u8 * XXH_RESTRICT input , const xxh_u8 * XXH_RESTRICT secret , xxh_u64 seed64 )
@@ -3077,9 +3217,9 @@ DISCLAIMER: путь кода среднего размера, построен�
 
 Ничто из вышеперечисленного не может быть исправлено без изменения XXH3_mix16B(), которое изменит каждое значение хеш-function в диапазоне [17, 240] range], а выходные значения XXH3 теперь заморожены. Поэтому, если для вашего варианта использования важна устойчивость к состязательным столкновениям, используйте вместо этого криптографический хэш или MAC.
 
-**Native result:** `XXH_FORCE_INLINE xxh_u64`.
+**Нативный результат:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Форма вызова [`XXH3_mix16B`](../hash.lm2#L1593):**
+**Форма вызова [`XXH3_mix16B`](../hash.lm2#L1660):**
 
 ```lm2
 hash\xxhash_modern\XXH3_mix16B(input_input input_secret input_seed64)
@@ -3097,16 +3237,18 @@ hash\xxhash_modern\XXH3_mix16B(input_input input_secret input_seed64)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u64_XXH_RESTRICT_53363e2673` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `acc` | `const_xxh_u64_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+
+**Тип результата LMX:** `xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH3_mix2Accs ( const xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE xxh_u64`.
+**Нативный результат:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Форма вызова [`XXH3_mix2Accs`](../hash.lm2#L1575):**
+**Форма вызова [`XXH3_mix2Accs`](../hash.lm2#L1642):**
 
 ```lm2
 hash\xxhash_modern\XXH3_mix2Accs(input_acc input_secret)
@@ -3126,9 +3268,9 @@ hash\xxhash_modern\XXH3_mix2Accs(input_acc input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_void_readonly_XXH_RESTRICT_0bae068627` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_void_readonly_XXH_RESTRICT_0bae068627` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `void_const_ptr_XXH_RESTRICT` | — |
+| `secret` | `void_const_ptr_XXH_RESTRICT` | — |
 | `lane` | `size_t` | — |
 
 ```c
@@ -3139,9 +3281,9 @@ XXH_FORCE_INLINE void XXH3_scalarRound ( void * XXH_RESTRICT acc , void const * 
 
 Это извлекается в отдельную function, поскольку путь NEON использует комбинацию NEON и скаляра.
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH3_scalarRound`](../hash.lm2#L1844):**
+**Форма вызова [`XXH3_scalarRound`](../hash.lm2#L2510):**
 
 ```lm2
 hash\xxhash_modern\XXH3_scalarRound(input_acc input_input input_secret input_lane)
@@ -3159,17 +3301,17 @@ hash\xxhash_modern\XXH3_scalarRound(input_acc input_input input_secret input_lan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_void_readonly_XXH_RESTRICT_0bae068627` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `void_const_ptr_XXH_RESTRICT` | — |
 | `lane` | `size_t` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_scalarScrambleRound ( void * XXH_RESTRICT acc , void const * XXH_RESTRICT secret , size_t lane )
 ```
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH3_scalarScrambleRound`](../hash.lm2#L1828):**
+**Форма вызова [`XXH3_scalarScrambleRound`](../hash.lm2#L2494):**
 
 ```lm2
 hash\xxhash_modern\XXH3_scalarScrambleRound(input_acc input_secret input_lane)
@@ -3189,14 +3331,14 @@ hash\xxhash_modern\XXH3_scalarScrambleRound(input_acc input_secret input_lane)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_scrambleAcc_avx2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INLINE XXH_TARGET_AVX2 void`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INLINE XXH_TARGET_AVX2 void`.
 
 **Форма вызова `XXH3_scrambleAcc_avx2`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3212,8 +3354,8 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX512 XXH3_ACCUMULATE_TEMPLATE ( avx512 ) XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_scrambleAcc_avx512 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3234,7 +3376,7 @@ XXH3_scrambleAcc: шифрует аккумуляторы для улучшен�
 
 Эту подпрограмму используют как XXH3_64bits, так и XXH3_128bits.
 
-**Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 XXH3_ACCUMULATE_TEMPLATE ( avx512 ) XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 XXH3_ACCUMULATE_TEMPLATE ( avx512 ) XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
 
 **Форма вызова `XXH3_scrambleAcc_avx512`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3248,14 +3390,14 @@ XXH3_scrambleAcc: шифрует аккумуляторы для улучшен�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_lasx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void`.
 
 **Форма вызова `XXH3_scrambleAcc_lasx`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3271,14 +3413,14 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void XXH3_sc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_lsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void`.
 
 **Форма вызова `XXH3_scrambleAcc_lsx`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3294,14 +3436,14 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void XXH3_scr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void XXH3_scrambleAcc_neon ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void`.
 
 **Форма вызова `XXH3_scrambleAcc_neon`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3317,14 +3459,14 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void XXH3_sc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scrambleAcc_rvv ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void`.
 
 **Форма вызова `XXH3_scrambleAcc_rvv`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3340,8 +3482,8 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_scrambleAcc_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3349,9 +3491,9 @@ XXH_FORCE_INLINE void XXH3_scrambleAcc_scalar ( void * XXH_RESTRICT acc , const 
 
 Перемешивает аккумуляторы после прочтения большого фрагмента.
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH3_scrambleAcc_scalar`](../hash.lm2#L1952):**
+**Форма вызова [`XXH3_scrambleAcc_scalar`](../hash.lm2#L2385):**
 
 ```lm2
 hash\xxhash_modern\XXH3_scrambleAcc_scalar(input_acc input_secret)
@@ -3369,14 +3511,14 @@ hash\xxhash_modern\XXH3_scrambleAcc_scalar(input_acc input_secret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_scrambleAcc_sse2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INLINE XXH_TARGET_SSE2 void`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INLINE XXH_TARGET_SSE2 void`.
 
 **Форма вызова `XXH3_scrambleAcc_sse2`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3392,14 +3534,14 @@ XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_vsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
 ```
 
-**Native result:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void`.
 
 **Форма вызова `XXH3_scrambleAcc_vsx`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3415,11 +3557,13 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_text_hash_extra_xxhash_modern_XXH3_state_t_XXH_RESTRICT_const_73b90bd9f1` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `state` | `XXH3_state_t_ptr_XXH_RESTRICT_const` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `f_acc` | `c.XXH3_f_accumulate` | — |
-| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
+| `f_acc` | `XXH3_f_accumulate` | — |
+| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_FORCE_INLINE XXH_errorcode XXH3_update ( XXH3_state_t * XXH_RESTRICT const state , const xxh_u8 * XXH_RESTRICT input , size_t len , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -3427,9 +3571,9 @@ XXH_FORCE_INLINE XXH_errorcode XXH3_update ( XXH3_state_t * XXH_RESTRICT const s
 
 Эта function принимает f_acc и f_scramble в качестве function pointer, что позволяет реализовать несколько вариантов с разными этапами ускорения и скремблирования. Это особенно полезно для реализации нескольких вариантов векторов с разными внутренними function.
 
-**Native result:** `XXH_FORCE_INLINE XXH_errorcode`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_errorcode`.
 
-**Форма вызова [`XXH3_update`](../hash.lm2#L880):**
+**Форма вызова [`XXH3_update`](../hash.lm2#L1352):**
 
 ```lm2
 hash\xxhash_modern\XXH3_update(input_state input_input input_len input_f_acc input_f_scramble)
@@ -3447,9 +3591,11 @@ hash\xxhash_modern\XXH3_update(input_state input_input input_len input_f_acc inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | — |
+| `state` | `@XXH_NOESCAPE_XXH3_state_t` | — |
+| `input` | `@XXH_NOESCAPE_const_void` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_NO_INLINE XXH_errorcode XXH3_update_regular ( XXH_NOESCAPE XXH3_state_t * state , XXH_NOESCAPE const void * input , size_t len )
@@ -3457,9 +3603,9 @@ XXH_NO_INLINE XXH_errorcode XXH3_update_regular ( XXH_NOESCAPE XXH3_state_t * st
 
 Эту процедуру используют как XXH3_64bits_update, так и XXH3_128bits_update.
 
-**Native result:** `XXH_NO_INLINE XXH_errorcode`.
+**Нативный результат:** `XXH_NO_INLINE XXH_errorcode`.
 
-**Форма вызова [`XXH3_update_regular`](../hash.lm2#L1021):**
+**Форма вызова [`XXH3_update_regular`](../hash.lm2#L1894):**
 
 ```lm2
 hash\xxhash_modern\XXH3_update_regular(input_state input_input input_len)
@@ -3477,9 +3623,11 @@ hash\xxhash_modern\XXH3_update_regular(input_state input_input input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `input` | `@XXH_NOESCAPE_const_void` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
-| `seed` | `c.XXH64_hash_t` | Битовое начальное значение 64 для предсказуемого изменения вывода хеша. |
+| `seed` | `XXH64_hash_t` | Битовое начальное значение 64 для предсказуемого изменения вывода хеша. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64 ( XXH_NOESCAPE const void * input , size_t length , XXH64_hash_t seed )
@@ -3494,7 +3642,7 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова [`XXH64`](../hash.lm2#L1219):**
+**Форма вызова [`XXH64`](../hash.lm2#L2054):**
 
 ```lm2
 hash\xxhash_modern\XXH64(input_input input_length input_seed)
@@ -3512,8 +3660,8 @@ hash\xxhash_modern\XXH64(input_input input_length input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_canonical_t_1127ca4a77` | pointer `XXH64_canonical_t`, который необходимо сохранить. |
-| `hash` | `c.XXH64_hash_t` | `XXH64_hash_t`, который необходимо преобразовать. |
+| `dst` | `@XXH_NOESCAPE_XXH64_canonical_t` | pointer `XXH64_canonical_t`, который необходимо сохранить. |
+| `hash` | `XXH64_hash_t` | `XXH64_hash_t`, который необходимо преобразовать. |
 
 ```c
 XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH_NOESCAPE XXH64_canonical_t * dst , XXH64_hash_t hash )
@@ -3523,12 +3671,12 @@ XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH_NOESCAPE XXH64_canonical_t * d
 
 dst не должен быть `NULL`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 предварительно:
 см.: `canonical_representation_example` "Canonical Representation Example"
 
-**Форма вызова [`XXH64_canonicalFromHash`](../hash.lm2#L1033):**
+**Форма вызова [`XXH64_canonicalFromHash`](../hash.lm2#L1934):**
 
 ```lm2
 hash\xxhash_modern\XXH64_canonicalFromHash(input_dst input_hash)
@@ -3546,10 +3694,12 @@ hash\xxhash_modern\XXH64_canonicalFromHash(input_dst input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u8_readonly_XXH_RESTRICT_525552151e` | — |
+| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | — |
+| `input` | `xxh_u8_const_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `align` | `c.XXH_alignment` | — |
+| `align` | `XXH_alignment` | — |
+
+**Тип результата LMX:** `@const_xxh_u8`.
 
 ```c
 XXH_FORCE_INLINE const xxh_u8 * XXH64_consumeLong ( xxh_u64 * XXH_RESTRICT acc , xxh_u8 const * XXH_RESTRICT input , size_t len , XXH_alignment align )
@@ -3559,7 +3709,7 @@ XXH_FORCE_INLINE const xxh_u8 * XXH64_consumeLong ( xxh_u64 * XXH_RESTRICT acc ,
 
 **Результат:** конечный pointer ввода.
 
-**Форма вызова [`XXH64_consumeLong`](../hash.lm2#L1988):**
+**Форма вызова [`XXH64_consumeLong`](../hash.lm2#L2673):**
 
 ```lm2
 hash\xxhash_modern\XXH64_consumeLong(input_acc input_input input_len input_align)
@@ -3577,8 +3727,8 @@ hash\xxhash_modern\XXH64_consumeLong(input_acc input_input input_len input_align
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst_state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4` | Состояние, в которое необходимо скопировать. |
-| `src_state` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH64_state_t_0a8cf01f33` | Штат, из которого осуществляется копирование. |
+| `dst_state` | `@XXH_NOESCAPE_XXH64_state_t` | Состояние, в которое необходимо скопировать. |
+| `src_state` | `@const_XXH64_state_t` | Штат, из которого осуществляется копирование. |
 
 ```c
 XXH_PUBLIC_API void XXH64_copyState ( XXH_NOESCAPE XXH64_state_t * dst_state , const XXH64_state_t * src_state )
@@ -3588,11 +3738,11 @@ XXH_PUBLIC_API void XXH64_copyState ( XXH_NOESCAPE XXH64_state_t * dst_state , c
 
 dst_state и `src_state` не должны быть `NULL` и не должны перекрываться.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 предварительно:
 
-**Форма вызова [`XXH64_copyState`](../hash.lm2#L1075):**
+**Форма вызова [`XXH64_copyState`](../hash.lm2#L1976):**
 
 ```lm2
 hash\xxhash_modern\XXH64_copyState(input_dst_state input_src_state)
@@ -3610,6 +3760,8 @@ hash\xxhash_modern\XXH64_copyState(input_dst_state input_src_state)
 
 Без аргументов.
 
+**Тип результата LMX:** `@XXH_MALLOCF_XXH64_state_t`.
+
 ```c
 XXH_PUBLIC_API XXH_MALLOCF XXH64_state_t * XXH64_createState ( void )
 ```
@@ -3623,7 +3775,7 @@ XXH_PUBLIC_API XXH_MALLOCF XXH64_state_t * XXH64_createState ( void )
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH64_createState`](../hash.lm2#L2258):**
+**Форма вызова [`XXH64_createState`](../hash.lm2#L2730):**
 
 ```lm2
 hash\xxhash_modern\XXH64_createState()
@@ -3641,7 +3793,9 @@ hash\xxhash_modern\XXH64_createState()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH64_state_t_eebc905978` | Структура состояния, на основе которой вычисляется хэш. |
+| `statePtr` | `@XXH_NOESCAPE_const_XXH64_state_t` | Структура состояния, на основе которой вычисляется хэш. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64_digest ( XXH_NOESCAPE const XXH64_state_t * statePtr )
@@ -3659,7 +3813,7 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH64_digest`](../hash.lm2#L669):**
+**Форма вызова [`XXH64_digest`](../hash.lm2#L2842):**
 
 ```lm2
 hash\xxhash_modern\XXH64_digest(input_statePtr)
@@ -3677,10 +3831,12 @@ hash\xxhash_modern\XXH64_digest(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | , len ,seed Передается непосредственно из `XXH64`(). |
+| `input` | `@const_xxh_u8` | , len ,seed Передается непосредственно из `XXH64`(). |
 | `len` | `size_t` | Передаётся напрямую из `XXH64`(): argument 2 исходной группы `input, len, seed`. |
-| `seed` | `c.xxh_u64` | Передаётся напрямую из `XXH64`(): argument 3 исходной группы `input, len, seed`. |
-| `align` | `c.XXH_alignment` | Выровнен ли `input`. |
+| `seed` | `xxh_u64` | Передаётся напрямую из `XXH64`(): argument 3 исходной группы `input, len, seed`. |
+| `align` | `XXH_alignment` | Выровнен ли `input`. |
+
+**Тип результата LMX:** `XXH_PUREF_xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_endian_align ( const xxh_u8 * input , size_t len , xxh_u64 seed , XXH_alignment align )
@@ -3690,7 +3846,7 @@ XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_endian_align ( const xxh_u8 * input , s
 
 **Результат:** Рассчитанный хэш.
 
-**Форма вызова [`XXH64_endian_align`](../hash.lm2#L1665):**
+**Форма вызова [`XXH64_endian_align`](../hash.lm2#L2326):**
 
 ```lm2
 hash\xxhash_modern\XXH64_endian_align(input_input input_len input_seed input_align)
@@ -3708,10 +3864,12 @@ hash\xxhash_modern\XXH64_endian_align(input_input input_len input_seed input_ali
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hash` | `c.xxh_u64` | Хэш для завершения. |
-| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | pointer на оставшийся ввод. |
+| `hash` | `xxh_u64` | Хэш для завершения. |
+| `ptr` | `@const_xxh_u8` | pointer на оставшийся ввод. |
 | `len` | `size_t` | Оставшаяся длина по модулю 32. |
-| `align` | `c.XXH_alignment` | Выровнен ли `ptr`. |
+| `align` | `XXH_alignment` | Выровнен ли `ptr`. |
+
+**Тип результата LMX:** `XXH_STATIC_XXH_PUREF_xxh_u64`.
 
 ```c
 XXH_STATIC XXH_PUREF xxh_u64 XXH64_finalize ( xxh_u64 hash , const xxh_u8 * ptr , size_t len , XXH_alignment align )
@@ -3726,7 +3884,7 @@ XXH_STATIC XXH_PUREF xxh_u64 XXH64_finalize ( xxh_u64 hash , const xxh_u8 * ptr 
 
 см.: XXH32_finalize().
 
-**Форма вызова [`XXH64_finalize`](../hash.lm2#L2093):**
+**Форма вызова [`XXH64_finalize`](../hash.lm2#L2691):**
 
 ```lm2
 hash\xxhash_modern\XXH64_finalize(input_hash input_ptr input_len input_align)
@@ -3744,7 +3902,9 @@ hash\xxhash_modern\XXH64_finalize(input_hash input_ptr input_len input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `@c.XXH64_state_t` | pointer на `XXH64_state_t`, выделенный с помощью `XXH64_createState`(). |
+| `statePtr` | `@XXH64_state_t` | pointer на `XXH64_state_t`, выделенный с помощью `XXH64_createState`(). |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
@@ -3758,7 +3918,7 @@ XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH64_freeState`](../hash.lm2#L2292):**
+**Форма вызова [`XXH64_freeState`](../hash.lm2#L2764):**
 
 ```lm2
 hash\xxhash_modern\XXH64_freeState(input_statePtr)
@@ -3776,7 +3936,9 @@ hash\xxhash_modern\XXH64_freeState(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH64_canonical_t_7293e8857c` | `XXH64_canonical_t` для конвертации. |
+| `src` | `@XXH_NOESCAPE_const_XXH64_canonical_t` | `XXH64_canonical_t` для конвертации. |
+
+**Тип результата LMX:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64_hashFromCanonical ( XXH_NOESCAPE const XXH64_canonical_t * src )
@@ -3791,7 +3953,7 @@ src не должен быть `NULL`.
 предварительно:
 см.: `canonical_representation_example` "Canonical Representation Example"
 
-**Форма вызова [`XXH64_hashFromCanonical`](../hash.lm2#L657):**
+**Форма вызова [`XXH64_hashFromCanonical`](../hash.lm2#L2830):**
 
 ```lm2
 hash\xxhash_modern\XXH64_hashFromCanonical(input_src)
@@ -3809,8 +3971,8 @@ hash\xxhash_modern\XXH64_hashFromCanonical(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `@c.xxh_u64` | — |
-| `seed` | `c.xxh_u64` | — |
+| `acc` | `@xxh_u64` | — |
+| `seed` | `xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH64_initAccs ( xxh_u64 * acc , xxh_u64 seed )
@@ -3818,9 +3980,9 @@ XXH_FORCE_INLINE void XXH64_initAccs ( xxh_u64 * acc , xxh_u64 seed )
 
 Устанавливает начальное состояние аккумулятора для XXH64().
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH64_initAccs`](../hash.lm2#L2219):**
+**Форма вызова [`XXH64_initAccs`](../hash.lm2#L2350):**
 
 ```lm2
 hash\xxhash_modern\XXH64_initAccs(input_acc input_seed)
@@ -3838,7 +4000,9 @@ hash\xxhash_modern\XXH64_initAccs(input_acc input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u64_40217537e2` | — |
+| `acc` | `@const_xxh_u64` | — |
+
+**Тип результата LMX:** `XXH_PUREF_xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_mergeAccs ( const xxh_u64 * acc )
@@ -3846,9 +4010,9 @@ XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_mergeAccs ( const xxh_u64 * acc )
 
 Объединяет дорожки аккумулятора для XXH64().
 
-**Native result:** `XXH_FORCE_INLINE XXH_PUREF xxh_u64`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF xxh_u64`.
 
-**Форма вызова [`XXH64_mergeAccs`](../hash.lm2#L770):**
+**Форма вызова [`XXH64_mergeAccs`](../hash.lm2#L2902):**
 
 ```lm2
 hash\xxhash_modern\XXH64_mergeAccs(input_acc)
@@ -3866,8 +4030,10 @@ hash\xxhash_modern\XXH64_mergeAccs(input_acc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4` | Структура состояния для сброса. |
-| `seed` | `c.XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+| `statePtr` | `@XXH_NOESCAPE_XXH64_state_t` | Структура состояния для сброса. |
+| `seed` | `XXH64_hash_t` | Начальное значение 64 для предсказуемого изменения результата хеширования. |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH_NOESCAPE XXH64_state_t * statePtr , XXH64_hash_t seed )
@@ -3885,7 +4051,7 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH64_reset`](../hash.lm2#L1047):**
+**Форма вызова [`XXH64_reset`](../hash.lm2#L1948):**
 
 ```lm2
 hash\xxhash_modern\XXH64_reset(input_statePtr input_seed)
@@ -3903,9 +4069,11 @@ hash\xxhash_modern\XXH64_reset(input_statePtr input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4` | Структура состояния, которую необходимо обновить. |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
+| `statePtr` | `@XXH_NOESCAPE_XXH64_state_t` | Структура состояния, которую необходимо обновить. |
+| `input` | `@XXH_NOESCAPE_const_void` | Блок данных, подлежащий хешированию, размером не менее `length` byte. |
 | `length` | `size_t` | Длина `input` в byte. |
+
+**Тип результата LMX:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_update ( XXH_NOESCAPE XXH64_state_t * statePtr , XXH_NOESCAPE const void * input , size_t length )
@@ -3926,7 +4094,7 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH64_update`](../hash.lm2#L1063):**
+**Форма вызова [`XXH64_update`](../hash.lm2#L1964):**
 
 ```lm2
 hash\xxhash_modern\XXH64_update(input_statePtr input_input input_length)
@@ -3944,8 +4112,10 @@ hash\xxhash_modern\XXH64_update(input_statePtr input_input input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.xxh_u64` | , y Числа, которые нужно умножить |
-| `y` | `c.xxh_u64` | Перемножаемые числа: argument 2 исходной группы `x, y`. |
+| `x` | `xxh_u64` | , y Числа, которые нужно умножить |
+| `y` | `xxh_u64` | Перемножаемые числа: argument 2 исходной группы `x, y`. |
+
+**Тип результата LMX:** `xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_mult32to64 ( xxh_u64 x , xxh_u64 y )
@@ -3961,7 +4131,7 @@ XXH_FORCE_INLINE xxh_u64 XXH_mult32to64 ( xxh_u64 x , xxh_u64 y )
 
 **Результат:** 64-битовое произведение младших bit 32 `x` и `y.`
 
-**Форма вызова [`XXH_mult32to64`](../hash.lm2#L829):**
+**Форма вызова [`XXH_mult32to64`](../hash.lm2#L3040):**
 
 ```lm2
 hash\xxhash_modern\XXH_mult32to64(input_x input_y)
@@ -3979,9 +4149,11 @@ hash\xxhash_modern\XXH_mult32to64(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lhs` | `c.xxh_u64` | — |
-| `rhs` | `c.xxh_u64` | — |
-| `acc` | `c.xxh_u64` | — |
+| `lhs` | `xxh_u64` | — |
+| `rhs` | `xxh_u64` | — |
+| `acc` | `xxh_u64` | — |
+
+**Тип результата LMX:** `xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_mult32to64_add64 ( xxh_u64 lhs , xxh_u64 rhs , xxh_u64 acc )
@@ -3995,9 +4167,9 @@ XXH_FORCE_INLINE xxh_u64 XXH_mult32to64_add64 ( xxh_u64 lhs , xxh_u64 rhs , xxh_
 
 К счастью, AArch64 по-прежнему предоставляет длинное сложение умножения 32 (UMADDL), которое не имеет этого недостатка и автоматически выполняет mask.
 
-**Native result:** `XXH_FORCE_INLINE xxh_u64`.
+**Нативный результат:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Форма вызова [`XXH_mult32to64_add64`](../hash.lm2#L816):**
+**Форма вызова [`XXH_mult32to64_add64`](../hash.lm2#L3027):**
 
 ```lm2
 hash\xxhash_modern\XXH_mult32to64_add64(input_lhs input_rhs input_acc)
@@ -4015,15 +4187,17 @@ hash\xxhash_modern\XXH_mult32to64_add64(input_lhs input_rhs input_acc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `memPtr` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `xxh_u32`.
 
 ```c
 XXH_FORCE_INLINE xxh_u32 XXH_readBE32 ( const void * memPtr )
 ```
 
-**Native result:** `XXH_FORCE_INLINE xxh_u32`.
+**Нативный результат:** `XXH_FORCE_INLINE xxh_u32`.
 
-**Форма вызова [`XXH_readBE32`](../hash.lm2#L717):**
+**Форма вызова [`XXH_readBE32`](../hash.lm2#L1211):**
 
 ```lm2
 hash\xxhash_modern\XXH_readBE32(input_memPtr)
@@ -4043,15 +4217,17 @@ hash\xxhash_modern\XXH_readBE32(input_memPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `memPtr` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_readBE64 ( const void * memPtr )
 ```
 
-**Native result:** `XXH_FORCE_INLINE xxh_u64`.
+**Нативный результат:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Форма вызова [`XXH_readBE64`](../hash.lm2#L732):**
+**Форма вызова [`XXH_readBE64`](../hash.lm2#L1226):**
 
 ```lm2
 hash\xxhash_modern\XXH_readBE64(input_memPtr)
@@ -4071,7 +4247,9 @@ hash\xxhash_modern\XXH_readBE64(input_memPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `memPtr` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `xxh_u32`.
 
 ```c
 XXH_FORCE_INLINE xxh_u32 XXH_readLE32 ( const void * memPtr )
@@ -4081,9 +4259,9 @@ XXH_FORCE_MEMORY_ACCESS==3  — это загрузка со сдвигом ба
 
 Это идеально подходит для старых compiler, которые не встраивают memcpy.
 
-**Native result:** `XXH_FORCE_INLINE xxh_u32`.
+**Нативный результат:** `XXH_FORCE_INLINE xxh_u32`.
 
-**Форма вызова [`XXH_readLE32`](../hash.lm2#L723):**
+**Форма вызова [`XXH_readLE32`](../hash.lm2#L1217):**
 
 ```lm2
 hash\xxhash_modern\XXH_readLE32(input_memPtr)
@@ -4101,16 +4279,18 @@ hash\xxhash_modern\XXH_readLE32(input_memPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
-| `align` | `c.XXH_alignment` | — |
+| `ptr` | `const_void_ptr` | — |
+| `align` | `XXH_alignment` | — |
+
+**Тип результата LMX:** `xxh_u32`.
 
 ```c
 XXH_FORCE_INLINE xxh_u32 XXH_readLE32_align ( const void * ptr , XXH_alignment align )
 ```
 
-**Native result:** `XXH_FORCE_INLINE xxh_u32`.
+**Нативный результат:** `XXH_FORCE_INLINE xxh_u32`.
 
-**Форма вызова [`XXH_readLE32_align`](../hash.lm2#L1475):**
+**Форма вызова [`XXH_readLE32_align`](../hash.lm2#L1542):**
 
 ```lm2
 hash\xxhash_modern\XXH_readLE32_align(input_ptr input_align)
@@ -4130,7 +4310,9 @@ hash\xxhash_modern\XXH_readLE32_align(input_ptr input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `memPtr` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_readLE64 ( const void * memPtr )
@@ -4138,9 +4320,9 @@ XXH_FORCE_INLINE xxh_u64 XXH_readLE64 ( const void * memPtr )
 
 XXH_FORCE_MEMORY_ACCESS==3  — это загрузка со сдвигом байтов, не зависящая от порядка байтов.
 
-**Native result:** `XXH_FORCE_INLINE xxh_u64`.
+**Нативный результат:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Форма вызова [`XXH_readLE64`](../hash.lm2#L738):**
+**Форма вызова [`XXH_readLE64`](../hash.lm2#L1232):**
 
 ```lm2
 hash\xxhash_modern\XXH_readLE64(input_memPtr)
@@ -4158,16 +4340,18 @@ hash\xxhash_modern\XXH_readLE64(input_memPtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
-| `align` | `c.XXH_alignment` | — |
+| `ptr` | `const_void_ptr` | — |
+| `align` | `XXH_alignment` | — |
+
+**Тип результата LMX:** `xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_readLE64_align ( const void * ptr , XXH_alignment align )
 ```
 
-**Native result:** `XXH_FORCE_INLINE xxh_u64`.
+**Нативный результат:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Форма вызова [`XXH_readLE64_align`](../hash.lm2#L1486):**
+**Форма вызова [`XXH_readLE64_align`](../hash.lm2#L1553):**
 
 ```lm2
 hash\xxhash_modern\XXH_readLE64_align(input_ptr input_align)
@@ -4187,7 +4371,9 @@ hash\xxhash_modern\XXH_readLE64_align(input_ptr input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `ptr` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `xxh_u64x2`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_loadu ( const void * ptr )
@@ -4195,9 +4381,9 @@ XXH_FORCE_INLINE xxh_u64x2 XXH_vec_loadu ( const void * ptr )
 
 Выполняет невыровненную векторную загрузку и меняет местами ее byte с прямым порядком byte.
 
-**Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
+**Нативный результат:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Форма вызова [`XXH_vec_loadu`](../hash.lm2#L748):**
+**Форма вызова [`XXH_vec_loadu`](../hash.lm2#L1252):**
 
 ```lm2
 hash\xxhash_modern\XXH_vec_loadu(input_ptr)
@@ -4215,16 +4401,18 @@ hash\xxhash_modern\XXH_vec_loadu(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.xxh_u32x4` | — |
-| `b` | `c.xxh_u32x4` | — |
+| `a` | `xxh_u32x4` | — |
+| `b` | `xxh_u32x4` | — |
+
+**Тип результата LMX:** `xxh_u64x2`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mule ( xxh_u32x4 a , xxh_u32x4 b )
 ```
 
-**Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
+**Нативный результат:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Форма вызова [`XXH_vec_mule`](../hash.lm2#L793):**
+**Форма вызова [`XXH_vec_mule`](../hash.lm2#L2994):**
 
 ```lm2
 hash\xxhash_modern\XXH_vec_mule(input_a input_b)
@@ -4244,8 +4432,10 @@ hash\xxhash_modern\XXH_vec_mule(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.xxh_u32x4` | — |
-| `b` | `c.xxh_u32x4` | — |
+| `a` | `xxh_u32x4` | — |
+| `b` | `xxh_u32x4` | — |
+
+**Тип результата LMX:** `xxh_u64x2`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mulo ( xxh_u32x4 a , xxh_u32x4 b )
@@ -4253,9 +4443,9 @@ XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mulo ( xxh_u32x4 a , xxh_u32x4 b )
 
 Адаптировано из https://github.com/google/highwayhash/blob/master/highwayhash/hh_vsx.h.
 
-**Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
+**Нативный результат:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Форма вызова [`XXH_vec_mulo`](../hash.lm2#L800):**
+**Форма вызова [`XXH_vec_mulo`](../hash.lm2#L3001):**
 
 ```lm2
 hash\xxhash_modern\XXH_vec_mulo(input_a input_b)
@@ -4273,7 +4463,9 @@ hash\xxhash_modern\XXH_vec_mulo(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `val` | `c.xxh_u64x2` | — |
+| `val` | `xxh_u64x2` | — |
+
+**Тип результата LMX:** `xxh_u64x2`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_revb ( xxh_u64x2 val )
@@ -4281,9 +4473,9 @@ XXH_FORCE_INLINE xxh_u64x2 XXH_vec_revb ( xxh_u64x2 val )
 
 Полифилл для POWER9() из vec_revb().
 
-**Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
+**Нативный результат:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Форма вызова [`XXH_vec_revb`](../hash.lm2#L840):**
+**Форма вызова [`XXH_vec_revb`](../hash.lm2#L3071):**
 
 ```lm2
 hash\xxhash_modern\XXH_vec_revb(input_val)
@@ -4301,6 +4493,8 @@ hash\xxhash_modern\XXH_vec_revb(input_val)
 
 Без аргументов.
 
+**Тип результата LMX:** `XXH_CONSTF_unsigned`.
+
 ```c
 XXH_PUBLIC_API XXH_CONSTF unsigned XXH_versionNumber ( void )
 ```
@@ -4311,7 +4505,7 @@ XXH_PUBLIC_API XXH_CONSTF unsigned XXH_versionNumber ( void )
 
 **Результат:** `XXH_VERSION_NUMBER` вызываемой библиотеки.
 
-**Форма вызова [`XXH_versionNumber`](../hash.lm2#L2230):**
+**Форма вызова [`XXH_versionNumber`](../hash.lm2#L2702):**
 
 ```lm2
 hash\xxhash_modern\XXH_versionNumber()
@@ -4329,7 +4523,9 @@ hash\xxhash_modern\XXH_versionNumber()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_void_const_e6a0983c88` | — |
+| `ptr` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `uint64x2_t`.
 
 ```c
 XXH_FORCE_INLINE uint64x2_t XXH_vld1q_u64 ( void const * ptr )
@@ -4344,9 +4540,9 @@ GCC для AArch64 рассматривает `vld1q_u8` как встроенн
 
 В противном случае `vld1q_u8` используется с `vreinterpretq_u8_u64` для безопасной невыровненной нагрузки.
 
-**Native result:** `XXH_FORCE_INLINE uint64x2_t`.
+**Нативный результат:** `XXH_FORCE_INLINE uint64x2_t`.
 
-**Форма вызова [`XXH_vld1q_u64`](../hash.lm2#L781):**
+**Форма вызова [`XXH_vld1q_u64`](../hash.lm2#L1242):**
 
 ```lm2
 hash\xxhash_modern\XXH_vld1q_u64(input_ptr)
@@ -4364,9 +4560,11 @@ hash\xxhash_modern\XXH_vld1q_u64(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.uint64x2_t` | — |
-| `lhs` | `c.uint32x4_t` | — |
-| `rhs` | `c.uint32x4_t` | — |
+| `acc` | `uint64x2_t` | — |
+| `lhs` | `uint32x4_t` | — |
+| `rhs` | `uint32x4_t` | — |
+
+**Тип результата LMX:** `uint64x2_t`.
 
 ```c
 XXH_FORCE_INLINE uint64x2_t XXH_vmlal_high_u32 ( uint64x2_t acc , uint32x4_t lhs , uint32x4_t rhs )
@@ -4374,9 +4572,9 @@ XXH_FORCE_INLINE uint64x2_t XXH_vmlal_high_u32 ( uint64x2_t acc , uint32x4_t lhs
 
 XXH_vmlal_low_u32 Предположим, что compiler преобразует это в vmlal_high_u32 на aarch64.
 
-**Native result:** `XXH_FORCE_INLINE uint64x2_t`.
+**Нативный результат:** `XXH_FORCE_INLINE uint64x2_t`.
 
-**Форма вызова [`XXH_vmlal_high_u32`](../hash.lm2#L2067):**
+**Форма вызова [`XXH_vmlal_high_u32`](../hash.lm2#L2365):**
 
 ```lm2
 hash\xxhash_modern\XXH_vmlal_high_u32(input_acc input_lhs input_rhs)
@@ -4394,9 +4592,11 @@ hash\xxhash_modern\XXH_vmlal_high_u32(input_acc input_lhs input_rhs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `acc` | `c.uint64x2_t` | — |
-| `lhs` | `c.uint32x4_t` | — |
-| `rhs` | `c.uint32x4_t` | — |
+| `acc` | `uint64x2_t` | — |
+| `lhs` | `uint32x4_t` | — |
+| `rhs` | `uint32x4_t` | — |
+
+**Тип результата LMX:** `uint64x2_t`.
 
 ```c
 XXH_FORCE_INLINE uint64x2_t XXH_vmlal_low_u32 ( uint64x2_t acc , uint32x4_t lhs , uint32x4_t rhs )
@@ -4406,9 +4606,9 @@ XXH_FORCE_INLINE uint64x2_t XXH_vmlal_low_u32 ( uint64x2_t acc , uint32x4_t lhs 
 
 Это обходной путь для AArch64 GCC < 11 , который реализовал arm_neon.h с помощью встроенной сборки и поэтому не мог объединить `vget_{low, high}_u32` с `vmlal_u32`.
 
-**Native result:** `XXH_FORCE_INLINE uint64x2_t`.
+**Нативный результат:** `XXH_FORCE_INLINE uint64x2_t`.
 
-**Форма вызова [`XXH_vmlal_low_u32`](../hash.lm2#L2075):**
+**Форма вызова [`XXH_vmlal_low_u32`](../hash.lm2#L2373):**
 
 ```lm2
 hash\xxhash_modern\XXH_vmlal_low_u32(input_acc input_lhs input_rhs)
@@ -4427,15 +4627,15 @@ hash\xxhash_modern\XXH_vmlal_low_u32(input_acc input_lhs input_rhs)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dst` | `@` | — |
-| `v64` | `c.xxh_u64` | — |
+| `v64` | `xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH_writeLE64 ( void * dst , xxh_u64 v64 )
 ```
 
-**Native result:** `XXH_FORCE_INLINE void`.
+**Нативный результат:** `XXH_FORCE_INLINE void`.
 
-**Форма вызова [`XXH_writeLE64`](../hash.lm2#L2128):**
+**Форма вызова [`XXH_writeLE64`](../hash.lm2#L2208):**
 
 ```lm2
 hash\xxhash_modern\XXH_writeLE64(input_dst input_v64)
@@ -4455,8 +4655,10 @@ hash\xxhash_modern\XXH_writeLE64(input_dst input_v64)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v64` | `c.xxh_u64` | — |
+| `v64` | `xxh_u64` | — |
 | `shift` | `int` | — |
+
+**Тип результата LMX:** `XXH_CONSTF_xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE XXH_CONSTF xxh_u64 XXH_xorshift64 ( xxh_u64 v64 , int shift )
@@ -4464,9 +4666,9 @@ XXH_FORCE_INLINE XXH_CONSTF xxh_u64 XXH_xorshift64 ( xxh_u64 v64 , int shift )
 
 Кажется, по какой-то причине код на GCC получается немного лучше.
 
-**Native result:** `XXH_FORCE_INLINE XXH_CONSTF xxh_u64`.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_CONSTF xxh_u64`.
 
-**Форма вызова [`XXH_xorshift64`](../hash.lm2#L2106):**
+**Форма вызова [`XXH_xorshift64`](../hash.lm2#L2591):**
 
 ```lm2
 hash\xxhash_modern\XXH_xorshift64(input_v64 input_shift)

@@ -4,6 +4,7 @@ C99Help_extras_cglm:
     []char: component "extras:cglm"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/extras_cglm.lmx"
     []char: methodGuide "help/extras_cglm.md#method-capi_849d06d403a165fa"
     Brief:

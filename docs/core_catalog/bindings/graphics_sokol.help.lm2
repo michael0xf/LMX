@@ -4,6 +4,7 @@ C99Help_graphics_sokol:
     []char: component "graphics:sokol"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/graphics_sokol.lmx"
     []char: methodGuide "help/graphics_sokol.md#method-capi_e48bd3f1f2923583"
     Brief:

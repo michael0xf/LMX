@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bitmap_vt` | `c.lmx_netsurf_extra_libnsgif_readonly_nsgif_bitmap_cb_vt_485ab6a214` | [in] Bitmap operation functions v-table. |
-| `bitmap_fmt` | `c.nsgif_bitmap_fmt_t` | [in] Bitmap pixel format specification. |
-| `gif_out` | `@@c.nsgif_t` | [out] Return `nsgif_t` object on success. |
+| `bitmap_vt` | `@const_nsgif_bitmap_cb_vt` | [in] Bitmap operation functions v-table. |
+| `bitmap_fmt` | `nsgif_bitmap_fmt_t` | [in] Bitmap pixel format specification. |
+| `gif_out` | `@@nsgif_t` | [out] Return `nsgif_t` object on success. |
+
+**LMX result type:** `nsgif_error`.
 
 ```c
 nsgif_error nsgif_create ( const nsgif_bitmap_cb_vt * bitmap_vt , nsgif_bitmap_fmt_t bitmap_fmt , nsgif_t * * gif_out )
@@ -27,7 +29,7 @@ exported function documented in nsgif.h
 
 **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-**Call shape [`nsgif_create`](../image.lm2#L60010):**
+**Call shape [`nsgif_create`](../image.lm2#L67336):**
 
 ```lm2
 image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
@@ -45,7 +47,7 @@ Source: [gif.c:1491](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@c.nsgif_t` | [in] The `nsgif_t` object. |
+| `gif` | `@nsgif_t` | [in] The `nsgif_t` object. |
 
 ```c
 void nsgif_data_complete ( nsgif_t * gif )
@@ -67,7 +69,7 @@ exported function documented in nsgif.h
 
 **Native result:** `void`.
 
-**Call shape [`nsgif_data_complete`](../image.lm2#L60142):**
+**Call shape [`nsgif_data_complete`](../image.lm2#L67542):**
 
 ```lm2
 image\libnsgif\nsgif_data_complete(input_gif)
@@ -85,9 +87,11 @@ Source: [gif.c:1766](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@c.nsgif_t` | [in] The `nsgif_t` object. |
+| `gif` | `@nsgif_t` | [in] The `nsgif_t` object. |
 | `size` | `size_t` | [in] Number of bytes in data. |
-| `data` | `c.lmx_netsurf_extra_libnsgif_readonly_uint8_t_73908ccc10` | [in] Raw source GIF data. |
+| `data` | `const_uint8_t_ptr` | [in] Raw source GIF data. |
+
+**LMX result type:** `nsgif_error`.
 
 ```c
 nsgif_error nsgif_data_scan ( nsgif_t * gif , size_t size , const uint8_t * data )
@@ -119,7 +123,7 @@ exported function documented in nsgif.h
 
 **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-**Call shape [`nsgif_data_scan`](../image.lm2#L60121):**
+**Call shape [`nsgif_data_scan`](../image.lm2#L67416):**
 
 ```lm2
 image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
@@ -137,7 +141,7 @@ Source: [gif.c:1611](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@c.nsgif_t` | [in] The NSGIF to free. |
+| `gif` | `@nsgif_t` | [in] The NSGIF to free. |
 
 ```c
 void nsgif_destroy ( nsgif_t * gif )
@@ -149,7 +153,7 @@ exported function documented in nsgif.h
 
 **Native result:** `void`.
 
-**Call shape [`nsgif_destroy`](../image.lm2#L60148):**
+**Call shape [`nsgif_destroy`](../image.lm2#L67548):**
 
 ```lm2
 image\libnsgif\nsgif_destroy(input_gif)
@@ -167,9 +171,11 @@ Source: [gif.c:1386](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@c.nsgif_t` | [in] The `nsgif_t` object. |
-| `frame` | `c.uint32_t` | [in] The frame number to decode. |
-| `bitmap` | `@@c.nsgif_bitmap_t` | [out] On success, returns pointer to the client-allocated, nsgif-owned client bitmap structure. |
+| `gif` | `@nsgif_t` | [in] The `nsgif_t` object. |
+| `frame` | `uint32_t` | [in] The frame number to decode. |
+| `bitmap` | `@@nsgif_bitmap_t` | [out] On success, returns pointer to the client-allocated, nsgif-owned client bitmap structure. |
+
+**LMX result type:** `nsgif_error`.
 
 ```c
 nsgif_error nsgif_frame_decode ( nsgif_t * gif , uint32_t frame , nsgif_bitmap_t * * bitmap )
@@ -181,7 +187,7 @@ exported function documented in nsgif.h
 
 **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-**Call shape [`nsgif_frame_decode`](../image.lm2#L60087):**
+**Call shape [`nsgif_frame_decode`](../image.lm2#L67447):**
 
 ```lm2
 image\libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
@@ -199,10 +205,12 @@ Source: [gif.c:1950](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@c.nsgif_t` | [in] The `nsgif_t` object. |
-| `area` | `@c.nsgif_rect_t` | [out] The area in pixels that must be redrawn. |
-| `delay_cs` | `@c.uint32_t` | [out] Time to wait after frame_new before next frame in cs. |
-| `frame_new` | `@c.uint32_t` | [out] The frame to decode. |
+| `gif` | `@nsgif_t` | [in] The `nsgif_t` object. |
+| `area` | `@nsgif_rect_t` | [out] The area in pixels that must be redrawn. |
+| `delay_cs` | `@uint32_t` | [out] Time to wait after frame_new before next frame in cs. |
+| `frame_new` | `@uint32_t` | [out] The frame to decode. |
+
+**LMX result type:** `nsgif_error`.
 
 ```c
 nsgif_error nsgif_frame_prepare ( nsgif_t * gif , nsgif_rect_t * area , uint32_t * delay_cs , uint32_t * frame_new )
@@ -222,7 +230,7 @@ exported function documented in nsgif.h
 
 **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-**Call shape [`nsgif_frame_prepare`](../image.lm2#L60105):**
+**Call shape [`nsgif_frame_prepare`](../image.lm2#L67400):**
 
 ```lm2
 image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
@@ -240,8 +248,10 @@ Source: [gif.c:1876](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850` | [in] The `nsgif_t` object to get frame info for. |
-| `frame` | `c.uint32_t` | [in] The frame number to get info for. |
+| `gif` | `@const_nsgif_t` | [in] The `nsgif_t` object to get frame info for. |
+| `frame` | `uint32_t` | [in] The frame number to get info for. |
+
+**LMX result type:** `@const_nsgif_frame_info_t`.
 
 ```c
 const nsgif_frame_info_t * nsgif_get_frame_info ( const nsgif_t * gif , uint32_t frame )
@@ -253,7 +263,7 @@ exported function documented in nsgif.h
 
 **Result:** The gif frame info, or NULL on error.
 
-**Call shape [`nsgif_get_frame_info`](../image.lm2#L60056):**
+**Call shape [`nsgif_get_frame_info`](../image.lm2#L67350):**
 
 ```lm2
 image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
@@ -271,7 +281,9 @@ Source: [gif.c:1993](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850` | [in] The `nsgif_t` object to get info for. |
+| `gif` | `@const_nsgif_t` | [in] The `nsgif_t` object to get info for. |
+
+**LMX result type:** `@const_nsgif_info_t`.
 
 ```c
 const nsgif_info_t * nsgif_get_info ( const nsgif_t * gif )
@@ -283,7 +295,7 @@ exported function documented in nsgif.h
 
 **Result:** The gif info, or NULL on error.
 
-**Call shape [`nsgif_get_info`](../image.lm2#L59982):**
+**Call shape [`nsgif_get_info`](../image.lm2#L67521):**
 
 ```lm2
 image\libnsgif\nsgif_get_info(input_gif)
@@ -301,8 +313,8 @@ Source: [gif.c:1987](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850` | [in] The `nsgif_t` object. |
-| `table` | `c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0` | [out] Client buffer to hold the colour table. |
+| `gif` | `@const_nsgif_t` | [in] The `nsgif_t` object. |
+| `table` | `uint32_t_array_NSGIF_MAX_COLOURS` | [out] Client buffer to hold the colour table. |
 | `entries` | `@size_t` | [out] The number of used entries in the colour table. |
 
 ```c
@@ -320,7 +332,7 @@ exported function documented in nsgif.h
 
 **Native result:** `void`.
 
-**Call shape [`nsgif_global_palette`](../image.lm2#L60024):**
+**Call shape [`nsgif_global_palette`](../image.lm2#L67364):**
 
 ```lm2
 image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
@@ -338,10 +350,12 @@ Source: [gif.c:2005](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850` | [in] The `nsgif_t` object. |
-| `frame` | `c.uint32_t` | [in] The frame to get the palette for. |
-| `table` | `c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0` | [out] Client buffer to hold the colour table. |
+| `gif` | `@const_nsgif_t` | [in] The `nsgif_t` object. |
+| `frame` | `uint32_t` | [in] The frame to get the palette for. |
+| `table` | `uint32_t_array_NSGIF_MAX_COLOURS` | [out] Client buffer to hold the colour table. |
 | `entries` | `@size_t` | [out] The number of used entries in the colour table. |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )
@@ -358,7 +372,7 @@ exported function documented in nsgif.h
 
 **Result:** true if a palette is returned, false otherwise.
 
-**Call shape [`nsgif_local_palette`](../image.lm2#L60042):**
+**Call shape [`nsgif_local_palette`](../image.lm2#L67382):**
 
 ```lm2
 image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
@@ -376,7 +390,9 @@ Source: [gif.c:2017](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@c.nsgif_t` | [in] A `nsgif_t` object. |
+| `gif` | `@nsgif_t` | [in] A `nsgif_t` object. |
+
+**LMX result type:** `nsgif_error`.
 
 ```c
 nsgif_error nsgif_reset ( nsgif_t * gif )
@@ -391,7 +407,7 @@ the `nsgif_t` object and rescanning the raw data.
 
 **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-**Call shape [`nsgif_reset`](../image.lm2#L60133):**
+**Call shape [`nsgif_reset`](../image.lm2#L67533):**
 
 ```lm2
 image\libnsgif\nsgif_reset(input_gif)
@@ -409,9 +425,9 @@ Source: [nsgif.h:363](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@c.nsgif_t` | [in] The `nsgif_t` object to configure. |
-| `delay_min` | `c.uint16_t` | [in] The minimum frame delay in centiseconds. |
-| `delay_default` | `c.uint16_t` | [in] The delay to use if a frame delay is less than `delay_min`. |
+| `gif` | `@nsgif_t` | [in] The `nsgif_t` object to configure. |
+| `delay_min` | `uint16_t` | [in] The minimum frame delay in centiseconds. |
+| `delay_default` | `uint16_t` | [in] The delay to use if a frame delay is less than `delay_min`. |
 
 ```c
 void nsgif_set_frame_delay_behaviour ( nsgif_t * gif , uint16_t delay_min , uint16_t delay_default )
@@ -441,7 +457,7 @@ exported function documented in nsgif.h
 
 **Native result:** `void`.
 
-**Call shape [`nsgif_set_frame_delay_behaviour`](../image.lm2#L60070):**
+**Call shape [`nsgif_set_frame_delay_behaviour`](../image.lm2#L67430):**
 
 ```lm2
 image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
@@ -459,7 +475,9 @@ Source: [gif.c:1517](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `disposal` | `c.lmx_netsurf_extra_libnsgif_enum_nsgif_disposal_9f6d655df3` | [in] The disposal method to convert. |
+| `disposal` | `enum_nsgif_disposal` | [in] The disposal method to convert. |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * nsgif_str_disposal ( enum nsgif_disposal disposal )
@@ -471,7 +489,7 @@ exported function documented in nsgif.h
 
 **Result:** String representation of given disposal method.
 
-**Call shape [`nsgif_str_disposal`](../image.lm2#L59970):**
+**Call shape [`nsgif_str_disposal`](../image.lm2#L67320):**
 
 ```lm2
 image\libnsgif\nsgif_str_disposal(input_disposal)
@@ -489,7 +507,9 @@ Source: [gif.c:2064](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `c.nsgif_error` | [in] The error code to convert. |
+| `err` | `nsgif_error` | [in] The error code to convert. |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * nsgif_strerror ( nsgif_error err )
@@ -501,7 +521,7 @@ exported function documented in nsgif.h
 
 **Result:** String representation of given error code.
 
-**Call shape [`nsgif_strerror`](../image.lm2#L59994):**
+**Call shape [`nsgif_strerror`](../image.lm2#L67489):**
 
 ```lm2
 image\libnsgif\nsgif_strerror(input_err)

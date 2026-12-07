@@ -4,6 +4,7 @@ C99Help_systems_tinydir:
     []char: component "systems:tinydir"
     []char: revision "2026-12-06"
     []char: adapterFile "os.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/systems_tinydir.lmx"
     []char: methodGuide "help/systems_tinydir.md#method-capi_a1cfc64ca51a6dae"
     Brief:
@@ -45,8 +46,8 @@ C99Help_systems_tinydir:
     ---
     Examples:
         usage:
-            @c.tinydir_dir: dir
-            c.lmx_systems_tinydir_readonly_char_aecdf12d32: path
+            @os\path\tinydir\tinydir_dir: dir
+            const_char_ptr: path
             return: int
             run:
                 return: os\path\tinydir_open(dir path)
@@ -59,12 +60,12 @@ C99Help_systems_tinydir:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Reject the empty directory path with return value -1."
         behavior:
-            @c.tinydir_dir: dir
-            c.lmx_systems_tinydir_readonly_char_aecdf12d32: path
+            @os\path\tinydir\tinydir_dir: dir
+            const_char_ptr: path
             return: int
             check:
-                @c.tinydir_dir: input00_00 dir
-                c.lmx_systems_tinydir_readonly_char_aecdf12d32: input00_01 path
+                @os\path\tinydir\tinydir_dir: input00_00 dir
+                const_char_ptr: input00_01 path
                 int: actual00 C99Help_systems_tinydir\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-1)
                     return: 0

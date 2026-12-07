@@ -10,7 +10,7 @@ Group: `db\document`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| MongoDB C Driver | [Help](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L769) | BSON document construction plus MongoDB client APIs. |
+| MongoDB C Driver | [Help](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L959) | BSON document construction plus MongoDB client APIs. |
 
 <a id="purpose-protocol"></a>
 ## Protocol and network streams
@@ -25,11 +25,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 | `data`, `length`, `data_end` | Message bytes or a BSON sequence with explicit length/boundary. A compressed payload is separate from the original message size. |
 | `op_code`, `message_length`, `request_id`, `response_to` | RPC header/section fields: operation type, length, request/response identifiers, flags and the selected section index. |
 
-- [`db\document\mcd_rpc_header_get_message_length`](../../docs/core_catalog/bindings/db.lm2#L1022)
+- [`db\document\mcd_rpc_header_get_message_length`](../../docs/core_catalog/bindings/db.lm2#L10288)
 
   Get the msgHeader.messageLength field.
 
-  **Call shape [`mcd_rpc_header_get_message_length`](../../docs/core_catalog/bindings/db.lm2#L1022):**
+  **Call shape [`mcd_rpc_header_get_message_length`](../../docs/core_catalog/bindings/db.lm2#L10288):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_header_get_message_length(input_rpc)
@@ -41,11 +41,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9d335bcc48452874).
 
-- [`db\document\mcd_rpc_header_get_op_code`](../../docs/core_catalog/bindings/db.lm2#L1028)
+- [`db\document\mcd_rpc_header_get_op_code`](../../docs/core_catalog/bindings/db.lm2#L10294)
 
   Get the msgHeader.opCode field.
 
-  **Call shape [`mcd_rpc_header_get_op_code`](../../docs/core_catalog/bindings/db.lm2#L1028):**
+  **Call shape [`mcd_rpc_header_get_op_code`](../../docs/core_catalog/bindings/db.lm2#L10294):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_header_get_op_code(input_rpc)
@@ -57,11 +57,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8c28ffc060025f44).
 
-- [`db\document\mcd_rpc_header_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L1034)
+- [`db\document\mcd_rpc_header_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L10300)
 
   Get the msgHeader.requestId field.
 
-  **Call shape [`mcd_rpc_header_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L1034):**
+  **Call shape [`mcd_rpc_header_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L10300):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_header_get_request_id(input_rpc)
@@ -73,11 +73,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b6925fe5e7056540).
 
-- [`db\document\mcd_rpc_header_get_response_to`](../../docs/core_catalog/bindings/db.lm2#L1040)
+- [`db\document\mcd_rpc_header_get_response_to`](../../docs/core_catalog/bindings/db.lm2#L10306)
 
   Get the msgHeader.responseTo field.
 
-  **Call shape [`mcd_rpc_header_get_response_to`](../../docs/core_catalog/bindings/db.lm2#L1040):**
+  **Call shape [`mcd_rpc_header_get_response_to`](../../docs/core_catalog/bindings/db.lm2#L10306):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_header_get_response_to(input_rpc)
@@ -89,11 +89,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b2dbcd58b7798553).
 
-- [`db\document\mcd_rpc_header_set_message_length`](../../docs/core_catalog/bindings/db.lm2#L4300)
+- [`db\document\mcd_rpc_header_set_message_length`](../../docs/core_catalog/bindings/db.lm2#L3271)
 
   Set the msgHeader.messageLength field.
 
-  **Call shape [`mcd_rpc_header_set_message_length`](../../docs/core_catalog/bindings/db.lm2#L4300):**
+  **Call shape [`mcd_rpc_header_set_message_length`](../../docs/core_catalog/bindings/db.lm2#L3271):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_header_set_message_length(input_rpc input_message_length)
@@ -105,11 +105,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_74085047935bf3f0).
 
-- [`db\document\mcd_rpc_header_set_op_code`](../../docs/core_catalog/bindings/db.lm2#L4355)
+- [`db\document\mcd_rpc_header_set_op_code`](../../docs/core_catalog/bindings/db.lm2#L3326)
 
   Set the msgHeader.opCode field.
 
-  **Call shape [`mcd_rpc_header_set_op_code`](../../docs/core_catalog/bindings/db.lm2#L4355):**
+  **Call shape [`mcd_rpc_header_set_op_code`](../../docs/core_catalog/bindings/db.lm2#L3326):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_header_set_op_code(input_rpc input_op_code)
@@ -121,11 +121,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_953e059d7c6e6d15).
 
-- [`db\document\mcd_rpc_header_set_request_id`](../../docs/core_catalog/bindings/db.lm2#L4379)
+- [`db\document\mcd_rpc_header_set_request_id`](../../docs/core_catalog/bindings/db.lm2#L3350)
 
   Set the msgHeader.requestId field.
 
-  **Call shape [`mcd_rpc_header_set_request_id`](../../docs/core_catalog/bindings/db.lm2#L4379):**
+  **Call shape [`mcd_rpc_header_set_request_id`](../../docs/core_catalog/bindings/db.lm2#L3350):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_header_set_request_id(input_rpc input_request_id)
@@ -137,11 +137,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3153448baa82d22a).
 
-- [`db\document\mcd_rpc_header_set_response_to`](../../docs/core_catalog/bindings/db.lm2#L4403)
+- [`db\document\mcd_rpc_header_set_response_to`](../../docs/core_catalog/bindings/db.lm2#L3374)
 
   Set the msgHeader.responseTo field.
 
-  **Call shape [`mcd_rpc_header_set_response_to`](../../docs/core_catalog/bindings/db.lm2#L4403):**
+  **Call shape [`mcd_rpc_header_set_response_to`](../../docs/core_catalog/bindings/db.lm2#L3374):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_header_set_response_to(input_rpc input_response_to)
@@ -153,11 +153,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c9efb365e613ea63).
 
-- [`db\document\mcd_rpc_message_destroy`](../../docs/core_catalog/bindings/db.lm2#L9682)
+- [`db\document\mcd_rpc_message_destroy`](../../docs/core_catalog/bindings/db.lm2#L12212)
 
   Destroy the given RPC message object.
 
-  **Call shape [`mcd_rpc_message_destroy`](../../docs/core_catalog/bindings/db.lm2#L9682):**
+  **Call shape [`mcd_rpc_message_destroy`](../../docs/core_catalog/bindings/db.lm2#L12212):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_message_destroy(input_rpc)
@@ -169,11 +169,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_df1f6deaee02a757).
 
-- [`db\document\mcd_rpc_message_from_data`](../../docs/core_catalog/bindings/db.lm2#L3955)
+- [`db\document\mcd_rpc_message_from_data`](../../docs/core_catalog/bindings/db.lm2#L2161)
 
   Convert the given array of bytes into an RPC message object. The RPC message object must be freed by `mcd_rpc_message_destroy`.
 
-  **Call shape [`mcd_rpc_message_from_data`](../../docs/core_catalog/bindings/db.lm2#L3955):**
+  **Call shape [`mcd_rpc_message_from_data`](../../docs/core_catalog/bindings/db.lm2#L2161):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_message_from_data(input_data input_length input_data_end)
@@ -185,11 +185,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8862386962221155).
 
-- [`db\document\mcd_rpc_message_from_data_in_place`](../../docs/core_catalog/bindings/db.lm2#L4476)
+- [`db\document\mcd_rpc_message_from_data_in_place`](../../docs/core_catalog/bindings/db.lm2#L3225)
 
   The in-place version of `mcd_rpc_message_from_data`.
 
-  **Call shape [`mcd_rpc_message_from_data_in_place`](../../docs/core_catalog/bindings/db.lm2#L4476):**
+  **Call shape [`mcd_rpc_message_from_data_in_place`](../../docs/core_catalog/bindings/db.lm2#L3225):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_message_from_data_in_place(input_rpc input_data input_length input_data_end)
@@ -201,11 +201,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5de83f5890a6eb80).
 
-- [`db\document\mcd_rpc_message_new`](../../docs/core_catalog/bindings/db.lm2#L9317)
+- [`db\document\mcd_rpc_message_new`](../../docs/core_catalog/bindings/db.lm2#L9816)
 
   Return an RPC message object in an initialized state whose fields will be set manually. The return value must be freed by `mcd_rpc_message_destroy`.
 
-  **Call shape [`mcd_rpc_message_new`](../../docs/core_catalog/bindings/db.lm2#L9317):**
+  **Call shape [`mcd_rpc_message_new`](../../docs/core_catalog/bindings/db.lm2#L9816):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_message_new()
@@ -217,11 +217,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d6524081d4ae553a).
 
-- [`db\document\mcd_rpc_message_reset`](../../docs/core_catalog/bindings/db.lm2#L9688)
+- [`db\document\mcd_rpc_message_reset`](../../docs/core_catalog/bindings/db.lm2#L12218)
 
   Restore the given RPC message object to an initialized state.
 
-  **Call shape [`mcd_rpc_message_reset`](../../docs/core_catalog/bindings/db.lm2#L9688):**
+  **Call shape [`mcd_rpc_message_reset`](../../docs/core_catalog/bindings/db.lm2#L12218):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_message_reset(input_rpc)
@@ -233,11 +233,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1a5dc86266cdb730).
 
-- [`db\document\mcd_rpc_message_set_length`](../../docs/core_catalog/bindings/db.lm2#L4439)
+- [`db\document\mcd_rpc_message_set_length`](../../docs/core_catalog/bindings/db.lm2#L3410)
 
   Set the message length for the given RPC message object. Expected to be used in conjunction with the return values of setters.
 
-  **Call shape [`mcd_rpc_message_set_length`](../../docs/core_catalog/bindings/db.lm2#L4439):**
+  **Call shape [`mcd_rpc_message_set_length`](../../docs/core_catalog/bindings/db.lm2#L3410):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_message_set_length(input_rpc input_value)
@@ -249,11 +249,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2ba7b666dc1612ed).
 
-- [`db\document\mcd_rpc_message_to_iovecs`](../../docs/core_catalog/bindings/db.lm2#L4677)
+- [`db\document\mcd_rpc_message_to_iovecs`](../../docs/core_catalog/bindings/db.lm2#L3444)
 
   Convert the given RPC message object into an array of iovec structures, putting the RPC message object in an iovecs state. The return value must be freed by `bson_free`.
 
-  **Call shape [`mcd_rpc_message_to_iovecs`](../../docs/core_catalog/bindings/db.lm2#L4677):**
+  **Call shape [`mcd_rpc_message_to_iovecs`](../../docs/core_catalog/bindings/db.lm2#L3444):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_message_to_iovecs(input_rpc input_count)
@@ -273,11 +273,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 | `documents`, `documents_len`, `length`, `body`, `document_sequence`, `document_sequence_length`, `compressed_message`, `compressed_message_length` | Message bytes or a BSON sequence with explicit length/boundary. A compressed payload is separate from the original message size. |
 | `index`, `flags`, `flag_bits`, `kind`, `section_count`, `number_returned`, `starting_from`, `checksum` | RPC header/section fields: operation type, length, request/response identifiers, flags and the selected section index. |
 
-- [`db\document\mcd_rpc_op_compressed_get_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L1198)
+- [`db\document\mcd_rpc_op_compressed_get_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L10236)
 
   Get the OP_COMPRESSED compressedMessage field.
 
-  **Call shape [`mcd_rpc_op_compressed_get_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L1198):**
+  **Call shape [`mcd_rpc_op_compressed_get_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L10236):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message(input_rpc)
@@ -289,11 +289,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8567c6972d2e0ad0).
 
-- [`db\document\mcd_rpc_op_compressed_get_compressed_message_length`](../../docs/core_catalog/bindings/db.lm2#L1270)
+- [`db\document\mcd_rpc_op_compressed_get_compressed_message_length`](../../docs/core_catalog/bindings/db.lm2#L10410)
 
   Get the length of the OP_COMPRESSED compressedMessage field.
 
-  **Call shape [`mcd_rpc_op_compressed_get_compressed_message_length`](../../docs/core_catalog/bindings/db.lm2#L1270):**
+  **Call shape [`mcd_rpc_op_compressed_get_compressed_message_length`](../../docs/core_catalog/bindings/db.lm2#L10410):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message_length(input_rpc)
@@ -305,11 +305,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a5025e5a724541a5).
 
-- [`db\document\mcd_rpc_op_compressed_get_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L1260)
+- [`db\document\mcd_rpc_op_compressed_get_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L10448)
 
   Get the OP_COMPRESSED compressorId field.
 
-  **Call shape [`mcd_rpc_op_compressed_get_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L1260):**
+  **Call shape [`mcd_rpc_op_compressed_get_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L10448):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressor_id(input_rpc)
@@ -321,11 +321,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6e2127204b6c1eb4).
 
-- [`db\document\mcd_rpc_op_compressed_get_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L1046)
+- [`db\document\mcd_rpc_op_compressed_get_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L10312)
 
   Get the OP_COMPRESSED originalOpcode field.
 
-  **Call shape [`mcd_rpc_op_compressed_get_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L1046):**
+  **Call shape [`mcd_rpc_op_compressed_get_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L10312):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_get_original_opcode(input_rpc)
@@ -337,11 +337,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_eb0c3aa4bf82b688).
 
-- [`db\document\mcd_rpc_op_compressed_get_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L1052)
+- [`db\document\mcd_rpc_op_compressed_get_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L10318)
 
   Get the OP_COMPRESSED uncompressedSize field.
 
-  **Call shape [`mcd_rpc_op_compressed_get_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L1052):**
+  **Call shape [`mcd_rpc_op_compressed_get_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L10318):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_get_uncompressed_size(input_rpc)
@@ -353,11 +353,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7bc1c0f8d9d9ec77).
 
-- [`db\document\mcd_rpc_op_compressed_set_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L4547)
+- [`db\document\mcd_rpc_op_compressed_set_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L3186)
 
   Set the OP_COMPRESSED compressedMessage field.
 
-  **Call shape [`mcd_rpc_op_compressed_set_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L4547):**
+  **Call shape [`mcd_rpc_op_compressed_set_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L3186):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressed_message(input_rpc input_compressed_message input_compressed_message_length)
@@ -369,11 +369,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6307eddbd24914f0).
 
-- [`db\document\mcd_rpc_op_compressed_set_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L4663)
+- [`db\document\mcd_rpc_op_compressed_set_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L3571)
 
   Set the OP_COMPRESSED compressorId field.
 
-  **Call shape [`mcd_rpc_op_compressed_set_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L4663):**
+  **Call shape [`mcd_rpc_op_compressed_set_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L3571):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressor_id(input_rpc input_compressor_id)
@@ -385,11 +385,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ac7c282ae40d5bc1).
 
-- [`db\document\mcd_rpc_op_compressed_set_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L4367)
+- [`db\document\mcd_rpc_op_compressed_set_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L3338)
 
   Set the OP_COMPRESSED originalOpcode field.
 
-  **Call shape [`mcd_rpc_op_compressed_set_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L4367):**
+  **Call shape [`mcd_rpc_op_compressed_set_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L3338):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_set_original_opcode(input_rpc input_original_opcode)
@@ -401,11 +401,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a6c800eefc3d8486).
 
-- [`db\document\mcd_rpc_op_compressed_set_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L4427)
+- [`db\document\mcd_rpc_op_compressed_set_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L3398)
 
   Set the OP_COMPRESSED uncompressedSize field.
 
-  **Call shape [`mcd_rpc_op_compressed_set_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L4427):**
+  **Call shape [`mcd_rpc_op_compressed_set_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L3398):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_set_uncompressed_size(input_rpc input_uncompressed_size)
@@ -417,11 +417,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8c8bc8debbf707be).
 
-- [`db\document\mcd_rpc_op_delete_get_flags`](../../docs/core_catalog/bindings/db.lm2#L1058)
+- [`db\document\mcd_rpc_op_delete_get_flags`](../../docs/core_catalog/bindings/db.lm2#L10324)
 
   Get the OP_DELETE flags field.
 
-  **Call shape [`mcd_rpc_op_delete_get_flags`](../../docs/core_catalog/bindings/db.lm2#L1058):**
+  **Call shape [`mcd_rpc_op_delete_get_flags`](../../docs/core_catalog/bindings/db.lm2#L10324):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_delete_get_flags(input_rpc)
@@ -433,11 +433,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fdd9c3fe25bfad07).
 
-- [`db\document\mcd_rpc_op_delete_get_selector`](../../docs/core_catalog/bindings/db.lm2#L1204)
+- [`db\document\mcd_rpc_op_delete_get_selector`](../../docs/core_catalog/bindings/db.lm2#L10242)
 
   Get the OP_DELETE selector field.
 
-  **Call shape [`mcd_rpc_op_delete_get_selector`](../../docs/core_catalog/bindings/db.lm2#L1204):**
+  **Call shape [`mcd_rpc_op_delete_get_selector`](../../docs/core_catalog/bindings/db.lm2#L10242):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_delete_get_selector(input_rpc)
@@ -449,11 +449,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f5e6727df1217596).
 
-- [`db\document\mcd_rpc_op_delete_set_flags`](../../docs/core_catalog/bindings/db.lm2#L4267)
+- [`db\document\mcd_rpc_op_delete_set_flags`](../../docs/core_catalog/bindings/db.lm2#L3238)
 
   Set the OP_DELETE flags field.
 
-  **Call shape [`mcd_rpc_op_delete_set_flags`](../../docs/core_catalog/bindings/db.lm2#L4267):**
+  **Call shape [`mcd_rpc_op_delete_set_flags`](../../docs/core_catalog/bindings/db.lm2#L3238):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_delete_set_flags(input_rpc input_flags)
@@ -465,11 +465,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_eeabcaad3fada0e8).
 
-- [`db\document\mcd_rpc_op_delete_set_selector`](../../docs/core_catalog/bindings/db.lm2#L4606)
+- [`db\document\mcd_rpc_op_delete_set_selector`](../../docs/core_catalog/bindings/db.lm2#L3152)
 
   Set the OP_DELETE selector field.
 
-  **Call shape [`mcd_rpc_op_delete_set_selector`](../../docs/core_catalog/bindings/db.lm2#L4606):**
+  **Call shape [`mcd_rpc_op_delete_set_selector`](../../docs/core_catalog/bindings/db.lm2#L3152):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_delete_set_selector(input_rpc input_selector)
@@ -481,11 +481,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e8af4fafe6b3ea9d).
 
-- [`db\document\mcd_rpc_op_get_more_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L1064)
+- [`db\document\mcd_rpc_op_get_more_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L10330)
 
   Get the OP_GET_MORE numberToReturn field.
 
-  **Call shape [`mcd_rpc_op_get_more_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L1064):**
+  **Call shape [`mcd_rpc_op_get_more_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L10330):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_get_more_get_number_to_return(input_rpc)
@@ -497,11 +497,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d0c6b98f3bd60a10).
 
-- [`db\document\mcd_rpc_op_get_more_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L4324)
+- [`db\document\mcd_rpc_op_get_more_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L3295)
 
   Set the OP_GET_MORE numberToReturn field.
 
-  **Call shape [`mcd_rpc_op_get_more_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L4324):**
+  **Call shape [`mcd_rpc_op_get_more_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L3295):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_get_more_set_number_to_return(input_rpc input_number_to_return)
@@ -513,11 +513,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_193c275ade91b400).
 
-- [`db\document\mcd_rpc_op_insert_get_documents`](../../docs/core_catalog/bindings/db.lm2#L1210)
+- [`db\document\mcd_rpc_op_insert_get_documents`](../../docs/core_catalog/bindings/db.lm2#L10248)
 
   Get a pointer to the beginning of the OP_INSERT documents array.
 
-  **Call shape [`mcd_rpc_op_insert_get_documents`](../../docs/core_catalog/bindings/db.lm2#L1210):**
+  **Call shape [`mcd_rpc_op_insert_get_documents`](../../docs/core_catalog/bindings/db.lm2#L10248):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents(input_rpc)
@@ -529,11 +529,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fc28d2abc1e4609c).
 
-- [`db\document\mcd_rpc_op_insert_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L1276)
+- [`db\document\mcd_rpc_op_insert_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L10416)
 
   Get the length of the OP_INSERT documents array.
 
-  **Call shape [`mcd_rpc_op_insert_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L1276):**
+  **Call shape [`mcd_rpc_op_insert_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L10416):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents_len(input_rpc)
@@ -545,11 +545,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8d6a4ef4c18438a1).
 
-- [`db\document\mcd_rpc_op_insert_get_flags`](../../docs/core_catalog/bindings/db.lm2#L1070)
+- [`db\document\mcd_rpc_op_insert_get_flags`](../../docs/core_catalog/bindings/db.lm2#L10336)
 
   Get the OP_INSERT flags field.
 
-  **Call shape [`mcd_rpc_op_insert_get_flags`](../../docs/core_catalog/bindings/db.lm2#L1070):**
+  **Call shape [`mcd_rpc_op_insert_get_flags`](../../docs/core_catalog/bindings/db.lm2#L10336):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_insert_get_flags(input_rpc)
@@ -561,11 +561,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f02b955386543a87).
 
-- [`db\document\mcd_rpc_op_insert_set_documents`](../../docs/core_catalog/bindings/db.lm2#L4561)
+- [`db\document\mcd_rpc_op_insert_set_documents`](../../docs/core_catalog/bindings/db.lm2#L3200)
 
   Set the OP_INSERT documents array.
 
-  **Call shape [`mcd_rpc_op_insert_set_documents`](../../docs/core_catalog/bindings/db.lm2#L4561):**
+  **Call shape [`mcd_rpc_op_insert_set_documents`](../../docs/core_catalog/bindings/db.lm2#L3200):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_insert_set_documents(input_rpc input_documents input_documents_len)
@@ -577,11 +577,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bd90bdfdf1f4763f).
 
-- [`db\document\mcd_rpc_op_insert_set_flags`](../../docs/core_catalog/bindings/db.lm2#L4274)
+- [`db\document\mcd_rpc_op_insert_set_flags`](../../docs/core_catalog/bindings/db.lm2#L3245)
 
   Set the OP_INSERT flags field.
 
-  **Call shape [`mcd_rpc_op_insert_set_flags`](../../docs/core_catalog/bindings/db.lm2#L4274):**
+  **Call shape [`mcd_rpc_op_insert_set_flags`](../../docs/core_catalog/bindings/db.lm2#L3245):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_insert_set_flags(input_rpc input_flags)
@@ -593,11 +593,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c69c64131b6fbd4f).
 
-- [`db\document\mcd_rpc_op_msg_get_checksum`](../../docs/core_catalog/bindings/db.lm2#L1188)
+- [`db\document\mcd_rpc_op_msg_get_checksum`](../../docs/core_catalog/bindings/db.lm2#L10226)
 
   Get the OP_MSG checksum field.
 
-  **Call shape [`mcd_rpc_op_msg_get_checksum`](../../docs/core_catalog/bindings/db.lm2#L1188):**
+  **Call shape [`mcd_rpc_op_msg_get_checksum`](../../docs/core_catalog/bindings/db.lm2#L10226):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_get_checksum(input_rpc)
@@ -609,11 +609,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7356ce29d073f9cf).
 
-- [`db\document\mcd_rpc_op_msg_get_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L1250)
+- [`db\document\mcd_rpc_op_msg_get_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L10438)
 
   Get the OP_MSG flagBits field.
 
-  **Call shape [`mcd_rpc_op_msg_get_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L1250):**
+  **Call shape [`mcd_rpc_op_msg_get_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L10438):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_get_flag_bits(input_rpc)
@@ -625,11 +625,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_46aafd756982ddba).
 
-- [`db\document\mcd_rpc_op_msg_get_sections_count`](../../docs/core_catalog/bindings/db.lm2#L1282)
+- [`db\document\mcd_rpc_op_msg_get_sections_count`](../../docs/core_catalog/bindings/db.lm2#L10422)
 
   Get the number of sections in the OP_MSG sections array.
 
-  **Call shape [`mcd_rpc_op_msg_get_sections_count`](../../docs/core_catalog/bindings/db.lm2#L1282):**
+  **Call shape [`mcd_rpc_op_msg_get_sections_count`](../../docs/core_catalog/bindings/db.lm2#L10422):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(input_rpc)
@@ -641,11 +641,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_45ffb66debdd6411).
 
-- [`db\document\mcd_rpc_op_msg_section_get_body`](../../docs/core_catalog/bindings/db.lm2#L3373)
+- [`db\document\mcd_rpc_op_msg_section_get_body`](../../docs/core_catalog/bindings/db.lm2#L2322)
 
   Get a pointer to the beginning of the single BSON object of the OP_MSG body section at the given index.
 
-  **Call shape [`mcd_rpc_op_msg_section_get_body`](../../docs/core_catalog/bindings/db.lm2#L3373):**
+  **Call shape [`mcd_rpc_op_msg_section_get_body`](../../docs/core_catalog/bindings/db.lm2#L2322):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_body(input_rpc input_index)
@@ -657,11 +657,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ab9df2accc42a0e3).
 
-- [`db\document\mcd_rpc_op_msg_section_get_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L3381)
+- [`db\document\mcd_rpc_op_msg_section_get_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L2330)
 
   Get a pointer to the beginning of the document sequence of the OP_MSG document sequence section at the given index.
 
-  **Call shape [`mcd_rpc_op_msg_section_get_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L3381):**
+  **Call shape [`mcd_rpc_op_msg_section_get_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L2330):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence(input_rpc input_index)
@@ -673,11 +673,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0c245fe2bbc40d05).
 
-- [`db\document\mcd_rpc_op_msg_section_get_document_sequence_length`](../../docs/core_catalog/bindings/db.lm2#L3405)
+- [`db\document\mcd_rpc_op_msg_section_get_document_sequence_length`](../../docs/core_catalog/bindings/db.lm2#L2354)
 
   Get the length of the document sequence of the OP_MSG document sequence section at the given index.
 
-  **Call shape [`mcd_rpc_op_msg_section_get_document_sequence_length`](../../docs/core_catalog/bindings/db.lm2#L3405):**
+  **Call shape [`mcd_rpc_op_msg_section_get_document_sequence_length`](../../docs/core_catalog/bindings/db.lm2#L2354):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence_length(input_rpc input_index)
@@ -689,11 +689,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f6ad89c881658dad).
 
-- [`db\document\mcd_rpc_op_msg_section_get_identifier`](../../docs/core_catalog/bindings/db.lm2#L3361)
+- [`db\document\mcd_rpc_op_msg_section_get_identifier`](../../docs/core_catalog/bindings/db.lm2#L2310)
 
   Get the document sequence identifier of the OP_MSG document sequence section at the given index.
 
-  **Call shape [`mcd_rpc_op_msg_section_get_identifier`](../../docs/core_catalog/bindings/db.lm2#L3361):**
+  **Call shape [`mcd_rpc_op_msg_section_get_identifier`](../../docs/core_catalog/bindings/db.lm2#L2310):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_identifier(input_rpc input_index)
@@ -705,11 +705,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9e7025ec7e151e73).
 
-- [`db\document\mcd_rpc_op_msg_section_get_kind`](../../docs/core_catalog/bindings/db.lm2#L3393)
+- [`db\document\mcd_rpc_op_msg_section_get_kind`](../../docs/core_catalog/bindings/db.lm2#L2366)
 
   Get the kind byte for the OP_MSG section at the given index.
 
-  **Call shape [`mcd_rpc_op_msg_section_get_kind`](../../docs/core_catalog/bindings/db.lm2#L3393):**
+  **Call shape [`mcd_rpc_op_msg_section_get_kind`](../../docs/core_catalog/bindings/db.lm2#L2366):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_kind(input_rpc input_index)
@@ -721,11 +721,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_df246187cc8a0e9f).
 
-- [`db\document\mcd_rpc_op_msg_section_get_length`](../../docs/core_catalog/bindings/db.lm2#L3349)
+- [`db\document\mcd_rpc_op_msg_section_get_length`](../../docs/core_catalog/bindings/db.lm2#L2342)
 
   Get the length of the OP_MSG section at the given index.
 
-  **Call shape [`mcd_rpc_op_msg_section_get_length`](../../docs/core_catalog/bindings/db.lm2#L3349):**
+  **Call shape [`mcd_rpc_op_msg_section_get_length`](../../docs/core_catalog/bindings/db.lm2#L2342):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_length(input_rpc input_index)
@@ -737,11 +737,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b5d4644142f8f2b5).
 
-- [`db\document\mcd_rpc_op_msg_section_set_body`](../../docs/core_catalog/bindings/db.lm2#L4751)
+- [`db\document\mcd_rpc_op_msg_section_set_body`](../../docs/core_catalog/bindings/db.lm2#L3486)
 
   Set the BSON object for the OP_MSG body section at the given index.
 
-  **Call shape [`mcd_rpc_op_msg_section_set_body`](../../docs/core_catalog/bindings/db.lm2#L4751):**
+  **Call shape [`mcd_rpc_op_msg_section_set_body`](../../docs/core_catalog/bindings/db.lm2#L3486):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(input_rpc input_index input_body)
@@ -753,11 +753,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_36b596fc2d4c0738).
 
-- [`db\document\mcd_rpc_op_msg_section_set_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L4736)
+- [`db\document\mcd_rpc_op_msg_section_set_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L3503)
 
   Set the document sequence for the OP_MSG document sequence section at the given index.
 
-  **Call shape [`mcd_rpc_op_msg_section_set_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L4736):**
+  **Call shape [`mcd_rpc_op_msg_section_set_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L3503):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(input_rpc input_index input_document_sequence input_document_sequence_length)
@@ -769,11 +769,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_15ad42c5f81826a5).
 
-- [`db\document\mcd_rpc_op_msg_section_set_identifier`](../../docs/core_catalog/bindings/db.lm2#L4719)
+- [`db\document\mcd_rpc_op_msg_section_set_identifier`](../../docs/core_catalog/bindings/db.lm2#L3471)
 
   Set the document sequence identifier of the OP_MSG document sequence section at the given index.
 
-  **Call shape [`mcd_rpc_op_msg_section_set_identifier`](../../docs/core_catalog/bindings/db.lm2#L4719):**
+  **Call shape [`mcd_rpc_op_msg_section_set_identifier`](../../docs/core_catalog/bindings/db.lm2#L3471):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_identifier(input_rpc input_index input_identifier)
@@ -785,11 +785,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_93e59fd8fbe0fb78).
 
-- [`db\document\mcd_rpc_op_msg_section_set_kind`](../../docs/core_catalog/bindings/db.lm2#L4766)
+- [`db\document\mcd_rpc_op_msg_section_set_kind`](../../docs/core_catalog/bindings/db.lm2#L3533)
 
   Set the kind byte for the OP_MSG section at the given index.
 
-  **Call shape [`mcd_rpc_op_msg_section_set_kind`](../../docs/core_catalog/bindings/db.lm2#L4766):**
+  **Call shape [`mcd_rpc_op_msg_section_set_kind`](../../docs/core_catalog/bindings/db.lm2#L3533):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_kind(input_rpc input_index input_kind)
@@ -801,11 +801,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c94e609ab60334b3).
 
-- [`db\document\mcd_rpc_op_msg_section_set_length`](../../docs/core_catalog/bindings/db.lm2#L4704)
+- [`db\document\mcd_rpc_op_msg_section_set_length`](../../docs/core_catalog/bindings/db.lm2#L3518)
 
   Set the length of the OP_MSG document sequence section at the given index.
 
-  **Call shape [`mcd_rpc_op_msg_section_set_length`](../../docs/core_catalog/bindings/db.lm2#L4704):**
+  **Call shape [`mcd_rpc_op_msg_section_set_length`](../../docs/core_catalog/bindings/db.lm2#L3518):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(input_rpc input_index input_length)
@@ -817,11 +817,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_491073dd0c358ae3).
 
-- [`db\document\mcd_rpc_op_msg_set_checksum`](../../docs/core_catalog/bindings/db.lm2#L4638)
+- [`db\document\mcd_rpc_op_msg_set_checksum`](../../docs/core_catalog/bindings/db.lm2#L3546)
 
   Set the OP_MSG checksum field.
 
-  **Call shape [`mcd_rpc_op_msg_set_checksum`](../../docs/core_catalog/bindings/db.lm2#L4638):**
+  **Call shape [`mcd_rpc_op_msg_set_checksum`](../../docs/core_catalog/bindings/db.lm2#L3546):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_set_checksum(input_rpc input_checksum)
@@ -833,11 +833,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_303cfd512de544a7).
 
-- [`db\document\mcd_rpc_op_msg_set_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L4650)
+- [`db\document\mcd_rpc_op_msg_set_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L3558)
 
   Set the OP_MSG flagBits field.
 
-  **Call shape [`mcd_rpc_op_msg_set_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L4650):**
+  **Call shape [`mcd_rpc_op_msg_set_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L3558):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_set_flag_bits(input_rpc input_flag_bits)
@@ -849,11 +849,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4d2809e7294c99d6).
 
-- [`db\document\mcd_rpc_op_msg_set_sections_count`](../../docs/core_catalog/bindings/db.lm2#L4689)
+- [`db\document\mcd_rpc_op_msg_set_sections_count`](../../docs/core_catalog/bindings/db.lm2#L3456)
 
   Set the number of sections in the OP_MSG section array.
 
-  **Call shape [`mcd_rpc_op_msg_set_sections_count`](../../docs/core_catalog/bindings/db.lm2#L4689):**
+  **Call shape [`mcd_rpc_op_msg_set_sections_count`](../../docs/core_catalog/bindings/db.lm2#L3456):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_set_sections_count(input_rpc input_section_count)
@@ -865,11 +865,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f77f604e78b45c7d).
 
-- [`db\document\mcd_rpc_op_reply_get_documents`](../../docs/core_catalog/bindings/db.lm2#L1228)
+- [`db\document\mcd_rpc_op_reply_get_documents`](../../docs/core_catalog/bindings/db.lm2#L10266)
 
   Get a pointer to the beginning of the OP_REPLY documents array.
 
-  **Call shape [`mcd_rpc_op_reply_get_documents`](../../docs/core_catalog/bindings/db.lm2#L1228):**
+  **Call shape [`mcd_rpc_op_reply_get_documents`](../../docs/core_catalog/bindings/db.lm2#L10266):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents(input_rpc)
@@ -881,11 +881,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_509a57a35bc6f932).
 
-- [`db\document\mcd_rpc_op_reply_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L1288)
+- [`db\document\mcd_rpc_op_reply_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L10428)
 
   Get the length of the OP_REPLY documents array.
 
-  **Call shape [`mcd_rpc_op_reply_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L1288):**
+  **Call shape [`mcd_rpc_op_reply_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L10428):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents_len(input_rpc)
@@ -897,11 +897,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b7599a0d9799cb1a).
 
-- [`db\document\mcd_rpc_op_reply_get_number_returned`](../../docs/core_catalog/bindings/db.lm2#L1100)
+- [`db\document\mcd_rpc_op_reply_get_number_returned`](../../docs/core_catalog/bindings/db.lm2#L10366)
 
   Get the OP_REPLY numberReturned field.
 
-  **Call shape [`mcd_rpc_op_reply_get_number_returned`](../../docs/core_catalog/bindings/db.lm2#L1100):**
+  **Call shape [`mcd_rpc_op_reply_get_number_returned`](../../docs/core_catalog/bindings/db.lm2#L10366):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_number_returned(input_rpc)
@@ -913,11 +913,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ba0623de858e6c48).
 
-- [`db\document\mcd_rpc_op_reply_get_response_flags`](../../docs/core_catalog/bindings/db.lm2#L1106)
+- [`db\document\mcd_rpc_op_reply_get_response_flags`](../../docs/core_catalog/bindings/db.lm2#L10372)
 
   Get the OP_REPLY responseFlags field.
 
-  **Call shape [`mcd_rpc_op_reply_get_response_flags`](../../docs/core_catalog/bindings/db.lm2#L1106):**
+  **Call shape [`mcd_rpc_op_reply_get_response_flags`](../../docs/core_catalog/bindings/db.lm2#L10372):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_response_flags(input_rpc)
@@ -929,11 +929,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cb2aef9e3bedbaa3).
 
-- [`db\document\mcd_rpc_op_reply_get_starting_from`](../../docs/core_catalog/bindings/db.lm2#L1112)
+- [`db\document\mcd_rpc_op_reply_get_starting_from`](../../docs/core_catalog/bindings/db.lm2#L10378)
 
   Get the OP_REPLY startingFrom field.
 
-  **Call shape [`mcd_rpc_op_reply_get_starting_from`](../../docs/core_catalog/bindings/db.lm2#L1112):**
+  **Call shape [`mcd_rpc_op_reply_get_starting_from`](../../docs/core_catalog/bindings/db.lm2#L10378):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_starting_from(input_rpc)
@@ -945,11 +945,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a7ffe1799db08df0).
 
-- [`db\document\mcd_rpc_op_reply_set_documents`](../../docs/core_catalog/bindings/db.lm2#L4569)
+- [`db\document\mcd_rpc_op_reply_set_documents`](../../docs/core_catalog/bindings/db.lm2#L3208)
 
   Set the OP_REPLY documents field.
 
-  **Call shape [`mcd_rpc_op_reply_set_documents`](../../docs/core_catalog/bindings/db.lm2#L4569):**
+  **Call shape [`mcd_rpc_op_reply_set_documents`](../../docs/core_catalog/bindings/db.lm2#L3208):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_documents(input_rpc input_documents input_documents_len)
@@ -961,11 +961,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0901af67c4cc6d94).
 
-- [`db\document\mcd_rpc_op_reply_set_number_returned`](../../docs/core_catalog/bindings/db.lm2#L4312)
+- [`db\document\mcd_rpc_op_reply_set_number_returned`](../../docs/core_catalog/bindings/db.lm2#L3283)
 
   Set the OP_REPLY numberReturned field.
 
-  **Call shape [`mcd_rpc_op_reply_set_number_returned`](../../docs/core_catalog/bindings/db.lm2#L4312):**
+  **Call shape [`mcd_rpc_op_reply_set_number_returned`](../../docs/core_catalog/bindings/db.lm2#L3283):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_number_returned(input_rpc input_number_returned)
@@ -977,11 +977,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f6397ca7ca96cfba).
 
-- [`db\document\mcd_rpc_op_reply_set_response_flags`](../../docs/core_catalog/bindings/db.lm2#L4391)
+- [`db\document\mcd_rpc_op_reply_set_response_flags`](../../docs/core_catalog/bindings/db.lm2#L3362)
 
   Set the OP_REPLY responseFlags field.
 
-  **Call shape [`mcd_rpc_op_reply_set_response_flags`](../../docs/core_catalog/bindings/db.lm2#L4391):**
+  **Call shape [`mcd_rpc_op_reply_set_response_flags`](../../docs/core_catalog/bindings/db.lm2#L3362):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_response_flags(input_rpc input_response_flags)
@@ -993,11 +993,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fbb33686292842de).
 
-- [`db\document\mcd_rpc_op_reply_set_starting_from`](../../docs/core_catalog/bindings/db.lm2#L4415)
+- [`db\document\mcd_rpc_op_reply_set_starting_from`](../../docs/core_catalog/bindings/db.lm2#L3386)
 
   Set the OP_REPLY startingFrom field.
 
-  **Call shape [`mcd_rpc_op_reply_set_starting_from`](../../docs/core_catalog/bindings/db.lm2#L4415):**
+  **Call shape [`mcd_rpc_op_reply_set_starting_from`](../../docs/core_catalog/bindings/db.lm2#L3386):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_starting_from(input_rpc input_starting_from)
@@ -1009,11 +1009,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_054b4703a6003627).
 
-- [`db\document\mcd_rpc_op_update_get_flags`](../../docs/core_catalog/bindings/db.lm2#L1118)
+- [`db\document\mcd_rpc_op_update_get_flags`](../../docs/core_catalog/bindings/db.lm2#L10384)
 
   Get the OP_UPDATE flags field.
 
-  **Call shape [`mcd_rpc_op_update_get_flags`](../../docs/core_catalog/bindings/db.lm2#L1118):**
+  **Call shape [`mcd_rpc_op_update_get_flags`](../../docs/core_catalog/bindings/db.lm2#L10384):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_get_flags(input_rpc)
@@ -1025,11 +1025,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c63c1ce6af420225).
 
-- [`db\document\mcd_rpc_op_update_get_selector`](../../docs/core_catalog/bindings/db.lm2#L1234)
+- [`db\document\mcd_rpc_op_update_get_selector`](../../docs/core_catalog/bindings/db.lm2#L10272)
 
   Get the OP_UPDATE selector field.
 
-  **Call shape [`mcd_rpc_op_update_get_selector`](../../docs/core_catalog/bindings/db.lm2#L1234):**
+  **Call shape [`mcd_rpc_op_update_get_selector`](../../docs/core_catalog/bindings/db.lm2#L10272):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_get_selector(input_rpc)
@@ -1041,11 +1041,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_537fef85174662dd).
 
-- [`db\document\mcd_rpc_op_update_get_update`](../../docs/core_catalog/bindings/db.lm2#L1240)
+- [`db\document\mcd_rpc_op_update_get_update`](../../docs/core_catalog/bindings/db.lm2#L10278)
 
   Get the OP_UPDATE update field.
 
-  **Call shape [`mcd_rpc_op_update_get_update`](../../docs/core_catalog/bindings/db.lm2#L1240):**
+  **Call shape [`mcd_rpc_op_update_get_update`](../../docs/core_catalog/bindings/db.lm2#L10278):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_get_update(input_rpc)
@@ -1057,11 +1057,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c0ca6d7e4694bb4c).
 
-- [`db\document\mcd_rpc_op_update_set_flags`](../../docs/core_catalog/bindings/db.lm2#L4288)
+- [`db\document\mcd_rpc_op_update_set_flags`](../../docs/core_catalog/bindings/db.lm2#L3259)
 
   Set the OP_UPDATE flags field.
 
-  **Call shape [`mcd_rpc_op_update_set_flags`](../../docs/core_catalog/bindings/db.lm2#L4288):**
+  **Call shape [`mcd_rpc_op_update_set_flags`](../../docs/core_catalog/bindings/db.lm2#L3259):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_set_flags(input_rpc input_flags)
@@ -1073,11 +1073,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_905adad63c0e71b7).
 
-- [`db\document\mcd_rpc_op_update_set_selector`](../../docs/core_catalog/bindings/db.lm2#L4613)
+- [`db\document\mcd_rpc_op_update_set_selector`](../../docs/core_catalog/bindings/db.lm2#L3159)
 
   Set the OP_UPDATE selector field.
 
-  **Call shape [`mcd_rpc_op_update_set_selector`](../../docs/core_catalog/bindings/db.lm2#L4613):**
+  **Call shape [`mcd_rpc_op_update_set_selector`](../../docs/core_catalog/bindings/db.lm2#L3159):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_set_selector(input_rpc input_selector)
@@ -1089,11 +1089,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fc03a319a7940979).
 
-- [`db\document\mcd_rpc_op_update_set_update`](../../docs/core_catalog/bindings/db.lm2#L4625)
+- [`db\document\mcd_rpc_op_update_set_update`](../../docs/core_catalog/bindings/db.lm2#L3171)
 
   Set the OP_UPDATE update field.
 
-  **Call shape [`mcd_rpc_op_update_set_update`](../../docs/core_catalog/bindings/db.lm2#L4625):**
+  **Call shape [`mcd_rpc_op_update_set_update`](../../docs/core_catalog/bindings/db.lm2#L3171):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_set_update(input_rpc input_update)
@@ -1115,9 +1115,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 | `expire_at`, `buf`, `buflen`, `iov`, `iovcnt`, `timeoutms` | A buffer/buffer array, transfer size and wait limit. Names ending in msec/ms use milliseconds; expire_at is the absolute deadline defined by the socket API. |
 | `level`, `optname`, `optval`, `optlen` | Socket-option level/name, value and its size; initiator creates a stream using user_data, while events selects awaited events. |
 
-- [`db\document\mongoc_client_set_sockettimeoutms`](../../docs/core_catalog/bindings/db.lm2#L6533)
+- [`db\document\mongoc_client_set_sockettimeoutms`](../../docs/core_catalog/bindings/db.lm2#L5729)
 
-  **Call shape [`mongoc_client_set_sockettimeoutms`](../../docs/core_catalog/bindings/db.lm2#L6533):**
+  **Call shape [`mongoc_client_set_sockettimeoutms`](../../docs/core_catalog/bindings/db.lm2#L5729):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_set_sockettimeoutms(input_client input_timeoutms)
@@ -1125,13 +1125,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-client.h:115](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L115)
+  Source: [mongoc-client.h:115](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L115) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_256da4c7fa4f0bed).
 
-- [`db\document\mongoc_socket_accept`](../../docs/core_catalog/bindings/db.lm2#L8534)
+- [`db\document\mongoc_socket_accept`](../../docs/core_catalog/bindings/db.lm2#L7852)
 
-  **Call shape [`mongoc_socket_accept`](../../docs/core_catalog/bindings/db.lm2#L8534):**
+  **Call shape [`mongoc_socket_accept`](../../docs/core_catalog/bindings/db.lm2#L7852):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_accept(input_sock input_expire_at)
@@ -1143,9 +1143,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_14ef4ae79714c700).
 
-- [`db\document\mongoc_socket_bind`](../../docs/core_catalog/bindings/db.lm2#L8580)
+- [`db\document\mongoc_socket_bind`](../../docs/core_catalog/bindings/db.lm2#L7902)
 
-  **Call shape [`mongoc_socket_bind`](../../docs/core_catalog/bindings/db.lm2#L8580):**
+  **Call shape [`mongoc_socket_bind`](../../docs/core_catalog/bindings/db.lm2#L7902):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_bind(input_sock input_addr input_addrlen)
@@ -1157,9 +1157,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_373a5604f9fdd8bb).
 
-- [`db\document\mongoc_socket_check_closed`](../../docs/core_catalog/bindings/db.lm2#L10333)
+- [`db\document\mongoc_socket_check_closed`](../../docs/core_catalog/bindings/db.lm2#L12898)
 
-  **Call shape [`mongoc_socket_check_closed`](../../docs/core_catalog/bindings/db.lm2#L10333):**
+  **Call shape [`mongoc_socket_check_closed`](../../docs/core_catalog/bindings/db.lm2#L12898):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_check_closed(input_sock)
@@ -1171,9 +1171,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f1318cc6d8a1348d).
 
-- [`db\document\mongoc_socket_close`](../../docs/core_catalog/bindings/db.lm2#L10368)
+- [`db\document\mongoc_socket_close`](../../docs/core_catalog/bindings/db.lm2#L12924)
 
-  **Call shape [`mongoc_socket_close`](../../docs/core_catalog/bindings/db.lm2#L10368):**
+  **Call shape [`mongoc_socket_close`](../../docs/core_catalog/bindings/db.lm2#L12924):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_close(input_socket)
@@ -1185,9 +1185,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f398889238e31a09).
 
-- [`db\document\mongoc_socket_connect`](../../docs/core_catalog/bindings/db.lm2#L8550)
+- [`db\document\mongoc_socket_connect`](../../docs/core_catalog/bindings/db.lm2#L7918)
 
-  **Call shape [`mongoc_socket_connect`](../../docs/core_catalog/bindings/db.lm2#L8550):**
+  **Call shape [`mongoc_socket_connect`](../../docs/core_catalog/bindings/db.lm2#L7918):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_connect(input_sock input_addr input_addrlen input_expire_at)
@@ -1199,9 +1199,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a0da628b8187a3e0).
 
-- [`db\document\mongoc_socket_destroy`](../../docs/core_catalog/bindings/db.lm2#L10359)
+- [`db\document\mongoc_socket_destroy`](../../docs/core_catalog/bindings/db.lm2#L12915)
 
-  **Call shape [`mongoc_socket_destroy`](../../docs/core_catalog/bindings/db.lm2#L10359):**
+  **Call shape [`mongoc_socket_destroy`](../../docs/core_catalog/bindings/db.lm2#L12915):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_destroy(input_sock)
@@ -1213,9 +1213,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_76b0c6453a0845f3).
 
-- [`db\document\mongoc_socket_errno`](../../docs/core_catalog/bindings/db.lm2#L10342)
+- [`db\document\mongoc_socket_errno`](../../docs/core_catalog/bindings/db.lm2#L12889)
 
-  **Call shape [`mongoc_socket_errno`](../../docs/core_catalog/bindings/db.lm2#L10342):**
+  **Call shape [`mongoc_socket_errno`](../../docs/core_catalog/bindings/db.lm2#L12889):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_errno(input_sock)
@@ -1227,9 +1227,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3a8ee6d7f888d645).
 
-- [`db\document\mongoc_socket_getnameinfo`](../../docs/core_catalog/bindings/db.lm2#L10351)
+- [`db\document\mongoc_socket_getnameinfo`](../../docs/core_catalog/bindings/db.lm2#L12907)
 
-  **Call shape [`mongoc_socket_getnameinfo`](../../docs/core_catalog/bindings/db.lm2#L10351):**
+  **Call shape [`mongoc_socket_getnameinfo`](../../docs/core_catalog/bindings/db.lm2#L12907):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_getnameinfo(input_sock)
@@ -1241,9 +1241,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0b25d3a543f254ba).
 
-- [`db\document\mongoc_socket_getsockname`](../../docs/core_catalog/bindings/db.lm2#L8594)
+- [`db\document\mongoc_socket_getsockname`](../../docs/core_catalog/bindings/db.lm2#L7948)
 
-  **Call shape [`mongoc_socket_getsockname`](../../docs/core_catalog/bindings/db.lm2#L8594):**
+  **Call shape [`mongoc_socket_getsockname`](../../docs/core_catalog/bindings/db.lm2#L7948):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_getsockname(input_sock input_addr input_addrlen)
@@ -1255,9 +1255,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ec28b4a52c8c2216).
 
-- [`db\document\mongoc_socket_inet_ntop`](../../docs/core_catalog/bindings/db.lm2#L3982)
+- [`db\document\mongoc_socket_inet_ntop`](../../docs/core_catalog/bindings/db.lm2#L8570)
 
-  **Call shape [`mongoc_socket_inet_ntop`](../../docs/core_catalog/bindings/db.lm2#L3982):**
+  **Call shape [`mongoc_socket_inet_ntop`](../../docs/core_catalog/bindings/db.lm2#L8570):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_inet_ntop(input_rp input_buf input_buflen)
@@ -1269,9 +1269,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_708cea12f2e8657c).
 
-- [`db\document\mongoc_socket_listen`](../../docs/core_catalog/bindings/db.lm2#L8658)
+- [`db\document\mongoc_socket_listen`](../../docs/core_catalog/bindings/db.lm2#L7960)
 
-  **Call shape [`mongoc_socket_listen`](../../docs/core_catalog/bindings/db.lm2#L8658):**
+  **Call shape [`mongoc_socket_listen`](../../docs/core_catalog/bindings/db.lm2#L7960):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_listen(input_sock input_backlog)
@@ -1283,9 +1283,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d8fb372e75dcc5b4).
 
-- [`db\document\mongoc_socket_new`](../../docs/core_catalog/bindings/db.lm2#L3142)
+- [`db\document\mongoc_socket_new`](../../docs/core_catalog/bindings/db.lm2#L1952)
 
-  **Call shape [`mongoc_socket_new`](../../docs/core_catalog/bindings/db.lm2#L3142):**
+  **Call shape [`mongoc_socket_new`](../../docs/core_catalog/bindings/db.lm2#L1952):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_new(input_domain input_type input_protocol)
@@ -1297,9 +1297,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fc5ac73e84445caa).
 
-- [`db\document\mongoc_socket_poll`](../../docs/core_catalog/bindings/db.lm2#L8522)
+- [`db\document\mongoc_socket_poll`](../../docs/core_catalog/bindings/db.lm2#L7824)
 
-  **Call shape [`mongoc_socket_poll`](../../docs/core_catalog/bindings/db.lm2#L8522):**
+  **Call shape [`mongoc_socket_poll`](../../docs/core_catalog/bindings/db.lm2#L7824):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_poll(input_sds input_nsds input_timeout)
@@ -1311,9 +1311,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b20f3530cb438d0d).
 
-- [`db\document\mongoc_socket_recv`](../../docs/core_catalog/bindings/db.lm2#L8630)
+- [`db\document\mongoc_socket_recv`](../../docs/core_catalog/bindings/db.lm2#L7888)
 
-  **Call shape [`mongoc_socket_recv`](../../docs/core_catalog/bindings/db.lm2#L8630):**
+  **Call shape [`mongoc_socket_recv`](../../docs/core_catalog/bindings/db.lm2#L7888):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_recv(input_sock input_buf input_buflen input_flags input_expire_at)
@@ -1325,9 +1325,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a6bb2f853cc2f4d2).
 
-- [`db\document\mongoc_socket_send`](../../docs/core_catalog/bindings/db.lm2#L8566)
+- [`db\document\mongoc_socket_send`](../../docs/core_catalog/bindings/db.lm2#L7840)
 
-  **Call shape [`mongoc_socket_send`](../../docs/core_catalog/bindings/db.lm2#L8566):**
+  **Call shape [`mongoc_socket_send`](../../docs/core_catalog/bindings/db.lm2#L7840):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_send(input_sock input_buf input_buflen input_expire_at)
@@ -1339,9 +1339,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_54f7d12408bb2999).
 
-- [`db\document\mongoc_socket_sendv`](../../docs/core_catalog/bindings/db.lm2#L8646)
+- [`db\document\mongoc_socket_sendv`](../../docs/core_catalog/bindings/db.lm2#L7934)
 
-  **Call shape [`mongoc_socket_sendv`](../../docs/core_catalog/bindings/db.lm2#L8646):**
+  **Call shape [`mongoc_socket_sendv`](../../docs/core_catalog/bindings/db.lm2#L7934):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_sendv(input_sock input_iov input_iovcnt input_expire_at)
@@ -1353,9 +1353,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_749190dce0ad60ba).
 
-- [`db\document\mongoc_socket_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L8612)
+- [`db\document\mongoc_socket_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L7870)
 
-  **Call shape [`mongoc_socket_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L8612):**
+  **Call shape [`mongoc_socket_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L7870):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_socket_setsockopt(input_sock input_level input_optname input_optval input_optlen)
@@ -1367,9 +1367,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d852689b28afac91).
 
-- [`db\document\mongoc_stream_socket_get_socket`](../../docs/core_catalog/bindings/db.lm2#L10397)
+- [`db\document\mongoc_stream_socket_get_socket`](../../docs/core_catalog/bindings/db.lm2#L12953)
 
-  **Call shape [`mongoc_stream_socket_get_socket`](../../docs/core_catalog/bindings/db.lm2#L10397):**
+  **Call shape [`mongoc_stream_socket_get_socket`](../../docs/core_catalog/bindings/db.lm2#L12953):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_socket_get_socket(input_stream)
@@ -1381,9 +1381,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_beb268dd898aabae).
 
-- [`db\document\mongoc_stream_socket_new`](../../docs/core_catalog/bindings/db.lm2#L10377)
+- [`db\document\mongoc_stream_socket_new`](../../docs/core_catalog/bindings/db.lm2#L12933)
 
-  **Call shape [`mongoc_stream_socket_new`](../../docs/core_catalog/bindings/db.lm2#L10377):**
+  **Call shape [`mongoc_stream_socket_new`](../../docs/core_catalog/bindings/db.lm2#L12933):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_socket_new(input_socket)
@@ -1406,9 +1406,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 | `timeout_msec`, `buf`, `count`, `iov`, `iovcnt`, `min_bytes`, `timeout_ms` | A buffer/buffer array, transfer size and wait limit. Names ending in msec/ms use milliseconds; expire_at is the absolute deadline defined by the socket API. |
 | `level`, `optname`, `optval`, `optlen`, `initiator`, `user_data`, `events` | Socket-option level/name, value and its size; initiator creates a stream using user_data, while events selects awaited events. |
 
-- [`db\document\mongoc_client_get_handshake_description`](../../docs/core_catalog/bindings/db.lm2#L6927)
+- [`db\document\mongoc_client_get_handshake_description`](../../docs/core_catalog/bindings/db.lm2#L6017)
 
-  **Call shape [`mongoc_client_get_handshake_description`](../../docs/core_catalog/bindings/db.lm2#L6927):**
+  **Call shape [`mongoc_client_get_handshake_description`](../../docs/core_catalog/bindings/db.lm2#L6017):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_handshake_description(input_client input_server_id input_opts input_error)
@@ -1416,13 +1416,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-client.h:277](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L277)
+  Source: [mongoc-client.h:277](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L277) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_757cf63add125718).
 
-- [`db\document\mongoc_client_set_stream_initiator`](../../docs/core_catalog/bindings/db.lm2#L6886)
+- [`db\document\mongoc_client_set_stream_initiator`](../../docs/core_catalog/bindings/db.lm2#L5755)
 
-  **Call shape [`mongoc_client_set_stream_initiator`](../../docs/core_catalog/bindings/db.lm2#L6886):**
+  **Call shape [`mongoc_client_set_stream_initiator`](../../docs/core_catalog/bindings/db.lm2#L5755):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_set_stream_initiator(input_client input_initiator input_user_data)
@@ -1430,7 +1430,7 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-client.h:121](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L121)
+  Source: [mongoc-client.h:121](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L121) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f56d9c528973eacb).
 
@@ -1452,9 +1452,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_05035cc02f2de152).
 
-- [`db\document\mongoc_stream_check_closed`](../../docs/core_catalog/bindings/db.lm2#L10426)
+- [`db\document\mongoc_stream_check_closed`](../../docs/core_catalog/bindings/db.lm2#L13000)
 
-  **Call shape [`mongoc_stream_check_closed`](../../docs/core_catalog/bindings/db.lm2#L10426):**
+  **Call shape [`mongoc_stream_check_closed`](../../docs/core_catalog/bindings/db.lm2#L13000):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_check_closed(input_stream)
@@ -1466,13 +1466,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_45b83623a749cb91).
 
-- [`db\document\mongoc_stream_close`](../../docs/core_catalog/bindings/db.lm2#L10447)
+- [`db\document\mongoc_stream_close`](../../docs/core_catalog/bindings/db.lm2#L12979)
 
   mongoc_stream_close:
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`mongoc_stream_close`](../../docs/core_catalog/bindings/db.lm2#L10447):**
+  **Call shape [`mongoc_stream_close`](../../docs/core_catalog/bindings/db.lm2#L12979):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_close(input_stream)
@@ -1484,11 +1484,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_007c555a6672ac0a).
 
-- [`db\document\mongoc_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L10464)
+- [`db\document\mongoc_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L13020)
 
   mongoc_stream_destroy:
 
-  **Call shape [`mongoc_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L10464):**
+  **Call shape [`mongoc_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L13020):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_destroy(input_stream)
@@ -1500,11 +1500,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9858a54ecd60c858).
 
-- [`db\document\mongoc_stream_failed`](../../docs/core_catalog/bindings/db.lm2#L10472)
+- [`db\document\mongoc_stream_failed`](../../docs/core_catalog/bindings/db.lm2#L13028)
 
   mongoc_stream_failed:
 
-  **Call shape [`mongoc_stream_failed`](../../docs/core_catalog/bindings/db.lm2#L10472):**
+  **Call shape [`mongoc_stream_failed`](../../docs/core_catalog/bindings/db.lm2#L13028):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_failed(input_stream)
@@ -1516,9 +1516,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b1445432eb2e2514).
 
-- [`db\document\mongoc_stream_file_get_fd`](../../docs/core_catalog/bindings/db.lm2#L10387)
+- [`db\document\mongoc_stream_file_get_fd`](../../docs/core_catalog/bindings/db.lm2#L12943)
 
-  **Call shape [`mongoc_stream_file_get_fd`](../../docs/core_catalog/bindings/db.lm2#L10387):**
+  **Call shape [`mongoc_stream_file_get_fd`](../../docs/core_catalog/bindings/db.lm2#L12943):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_file_get_fd(input_stream)
@@ -1530,9 +1530,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9b36b478530fd412).
 
-- [`db\document\mongoc_stream_file_new`](../../docs/core_catalog/bindings/db.lm2#L3151)
+- [`db\document\mongoc_stream_file_new`](../../docs/core_catalog/bindings/db.lm2#L1961)
 
-  **Call shape [`mongoc_stream_file_new`](../../docs/core_catalog/bindings/db.lm2#L3151):**
+  **Call shape [`mongoc_stream_file_new`](../../docs/core_catalog/bindings/db.lm2#L1961):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_file_new(input_fd)
@@ -1544,9 +1544,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_315802806209df26).
 
-- [`db\document\mongoc_stream_file_new_for_path`](../../docs/core_catalog/bindings/db.lm2#L3275)
+- [`db\document\mongoc_stream_file_new_for_path`](../../docs/core_catalog/bindings/db.lm2#L2071)
 
-  **Call shape [`mongoc_stream_file_new_for_path`](../../docs/core_catalog/bindings/db.lm2#L3275):**
+  **Call shape [`mongoc_stream_file_new_for_path`](../../docs/core_catalog/bindings/db.lm2#L2071):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_file_new_for_path(input_path input_flags input_mode)
@@ -1558,13 +1558,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_39b284c1c6723f47).
 
-- [`db\document\mongoc_stream_flush`](../../docs/core_catalog/bindings/db.lm2#L10454)
+- [`db\document\mongoc_stream_flush`](../../docs/core_catalog/bindings/db.lm2#L12986)
 
   mongoc_stream_flush:
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`mongoc_stream_flush`](../../docs/core_catalog/bindings/db.lm2#L10454):**
+  **Call shape [`mongoc_stream_flush`](../../docs/core_catalog/bindings/db.lm2#L12986):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_flush(input_stream)
@@ -1576,9 +1576,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_96ed72cf085d70a2).
 
-- [`db\document\mongoc_stream_get_base_stream`](../../docs/core_catalog/bindings/db.lm2#L10407)
+- [`db\document\mongoc_stream_get_base_stream`](../../docs/core_catalog/bindings/db.lm2#L12963)
 
-  **Call shape [`mongoc_stream_get_base_stream`](../../docs/core_catalog/bindings/db.lm2#L10407):**
+  **Call shape [`mongoc_stream_get_base_stream`](../../docs/core_catalog/bindings/db.lm2#L12963):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_get_base_stream(input_stream)
@@ -1590,9 +1590,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_81dff6b6e4744a91).
 
-- [`db\document\mongoc_stream_get_tls_stream`](../../docs/core_catalog/bindings/db.lm2#L10412)
+- [`db\document\mongoc_stream_get_tls_stream`](../../docs/core_catalog/bindings/db.lm2#L12968)
 
-  **Call shape [`mongoc_stream_get_tls_stream`](../../docs/core_catalog/bindings/db.lm2#L10412):**
+  **Call shape [`mongoc_stream_get_tls_stream`](../../docs/core_catalog/bindings/db.lm2#L12968):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_get_tls_stream(input_stream)
@@ -1604,9 +1604,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dd208adee074b314).
 
-- [`db\document\mongoc_stream_poll`](../../docs/core_catalog/bindings/db.lm2#L8672)
+- [`db\document\mongoc_stream_poll`](../../docs/core_catalog/bindings/db.lm2#L7974)
 
-  **Call shape [`mongoc_stream_poll`](../../docs/core_catalog/bindings/db.lm2#L8672):**
+  **Call shape [`mongoc_stream_poll`](../../docs/core_catalog/bindings/db.lm2#L7974):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_poll(input_streams input_nstreams input_timeout_ms)
@@ -1618,13 +1618,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_638f5fb1c7eaf09b).
 
-- [`db\document\mongoc_stream_read`](../../docs/core_catalog/bindings/db.lm2#L8783)
+- [`db\document\mongoc_stream_read`](../../docs/core_catalog/bindings/db.lm2#L8089)
 
   mongoc_stream_read:
 
   **Result:** -1 on failure, otherwise the number of bytes read.
 
-  **Call shape [`mongoc_stream_read`](../../docs/core_catalog/bindings/db.lm2#L8783):**
+  **Call shape [`mongoc_stream_read`](../../docs/core_catalog/bindings/db.lm2#L8089):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_read(input_stream input_buf input_count input_min_bytes input_timeout_msec)
@@ -1636,13 +1636,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c44f81b93fff1c36).
 
-- [`db\document\mongoc_stream_readv`](../../docs/core_catalog/bindings/db.lm2#L8835)
+- [`db\document\mongoc_stream_readv`](../../docs/core_catalog/bindings/db.lm2#L8142)
 
   mongoc_stream_readv:
 
   **Result:** the number of bytes read or -1 on failure.
 
-  **Call shape [`mongoc_stream_readv`](../../docs/core_catalog/bindings/db.lm2#L8835):**
+  **Call shape [`mongoc_stream_readv`](../../docs/core_catalog/bindings/db.lm2#L8142):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_readv(input_stream input_iov input_iovcnt input_min_bytes input_timeout_msec)
@@ -1654,9 +1654,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c1f77bd7e501e69f).
 
-- [`db\document\mongoc_stream_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L8742)
+- [`db\document\mongoc_stream_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L8048)
 
-  **Call shape [`mongoc_stream_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L8742):**
+  **Call shape [`mongoc_stream_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L8048):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_setsockopt(input_stream input_level input_optname input_optval input_optlen)
@@ -1668,9 +1668,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fcc7826f50bd2fc3).
 
-- [`db\document\mongoc_stream_should_retry`](../../docs/core_catalog/bindings/db.lm2#L10431)
+- [`db\document\mongoc_stream_should_retry`](../../docs/core_catalog/bindings/db.lm2#L13005)
 
-  **Call shape [`mongoc_stream_should_retry`](../../docs/core_catalog/bindings/db.lm2#L10431):**
+  **Call shape [`mongoc_stream_should_retry`](../../docs/core_catalog/bindings/db.lm2#L13005):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_should_retry(input_stream)
@@ -1682,9 +1682,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bd5edff7af94fea6).
 
-- [`db\document\mongoc_stream_timed_out`](../../docs/core_catalog/bindings/db.lm2#L10436)
+- [`db\document\mongoc_stream_timed_out`](../../docs/core_catalog/bindings/db.lm2#L13010)
 
-  **Call shape [`mongoc_stream_timed_out`](../../docs/core_catalog/bindings/db.lm2#L10436):**
+  **Call shape [`mongoc_stream_timed_out`](../../docs/core_catalog/bindings/db.lm2#L13010):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_timed_out(input_stream)
@@ -1696,11 +1696,11 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7f7e6e7d75228f1c).
 
-- [`db\document\mongoc_stream_tls_handshake`](../../docs/core_catalog/bindings/db.lm2#L8707)
+- [`db\document\mongoc_stream_tls_handshake`](../../docs/core_catalog/bindings/db.lm2#L8011)
 
   mongoc_stream_tls_handshake:
 
-  **Call shape [`mongoc_stream_tls_handshake`](../../docs/core_catalog/bindings/db.lm2#L8707):**
+  **Call shape [`mongoc_stream_tls_handshake`](../../docs/core_catalog/bindings/db.lm2#L8011):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_tls_handshake(input_stream input_host input_timeout_msec input_events input_error)
@@ -1712,9 +1712,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e4c0f0934d894425).
 
-- [`db\document\mongoc_stream_tls_handshake_block`](../../docs/core_catalog/bindings/db.lm2#L8688)
+- [`db\document\mongoc_stream_tls_handshake_block`](../../docs/core_catalog/bindings/db.lm2#L7991)
 
-  **Call shape [`mongoc_stream_tls_handshake_block`](../../docs/core_catalog/bindings/db.lm2#L8688):**
+  **Call shape [`mongoc_stream_tls_handshake_block`](../../docs/core_catalog/bindings/db.lm2#L7991):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_tls_handshake_block(input_stream input_host input_timeout_msec input_error)
@@ -1722,15 +1722,15 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-stream-tls.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.h#L38)
+  Source: [mongoc-stream-tls.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.h#L38) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d8204866ae1e07ee).
 
-- [`db\document\mongoc_stream_tls_new_with_hostname`](../../docs/core_catalog/bindings/db.lm2#L8724)
+- [`db\document\mongoc_stream_tls_new_with_hostname`](../../docs/core_catalog/bindings/db.lm2#L8030)
 
   mongoc_stream_tls_new_with_hostname creates a TLS stream.
 
-  **Call shape [`mongoc_stream_tls_new_with_hostname`](../../docs/core_catalog/bindings/db.lm2#L8724):**
+  **Call shape [`mongoc_stream_tls_new_with_hostname`](../../docs/core_catalog/bindings/db.lm2#L8030):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_tls_new_with_hostname(input_base_stream input_host input_opt input_client)
@@ -1775,13 +1775,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_164493795b1450b5).
 
-- [`db\document\mongoc_stream_write`](../../docs/core_catalog/bindings/db.lm2#L8761)
+- [`db\document\mongoc_stream_write`](../../docs/core_catalog/bindings/db.lm2#L8067)
 
   mongoc_stream_write:
 
   **Result:** -1 on failure, otherwise the number of bytes written.
 
-  **Call shape [`mongoc_stream_write`](../../docs/core_catalog/bindings/db.lm2#L8761):**
+  **Call shape [`mongoc_stream_write`](../../docs/core_catalog/bindings/db.lm2#L8067):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_write(input_stream input_buf input_count input_timeout_msec)
@@ -1793,13 +1793,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_575286f2fe6c729f).
 
-- [`db\document\mongoc_stream_writev`](../../docs/core_catalog/bindings/db.lm2#L8813)
+- [`db\document\mongoc_stream_writev`](../../docs/core_catalog/bindings/db.lm2#L8120)
 
   mongoc_stream_writev:
 
   **Result:** the number of bytes written, or -1 upon failure.
 
-  **Call shape [`mongoc_stream_writev`](../../docs/core_catalog/bindings/db.lm2#L8813):**
+  **Call shape [`mongoc_stream_writev`](../../docs/core_catalog/bindings/db.lm2#L8120):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_stream_writev(input_stream input_iov input_iovcnt input_timeout_msec)

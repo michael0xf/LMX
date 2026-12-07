@@ -14,17 +14,19 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `vit` | `@` | — |
-| `decoded` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
-| `n_decoded_bits` | `unsigned` | — |
-| `_mystery` | `unsigned` | — |
+| `decoded` | `@uchar` | — |
+| `n_decoded_bits` | `uint` | — |
+| `_mystery` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int chainback_viterbi27 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`chainback_viterbi27`](../code.lm2#L152):**
+**Форма вызова [`chainback_viterbi27`](../code.lm2#L214):**
 
 ```lm2
 code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -45,17 +47,19 @@ code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_deco
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `vit` | `@` | — |
-| `decoded` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
-| `n_decoded_bits` | `unsigned` | — |
-| `_mystery` | `unsigned` | — |
+| `decoded` | `@uchar` | — |
+| `n_decoded_bits` | `uint` | — |
+| `_mystery` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int chainback_viterbi29 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`chainback_viterbi29`](../code.lm2#L160):**
+**Форма вызова [`chainback_viterbi29`](../code.lm2#L222):**
 
 ```lm2
 code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -76,17 +80,19 @@ code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_deco
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `vit` | `@` | — |
-| `decoded` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
-| `n_decoded_bits` | `unsigned` | — |
-| `_mystery` | `unsigned` | — |
+| `decoded` | `@uchar` | — |
+| `n_decoded_bits` | `uint` | — |
+| `_mystery` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int chainback_viterbi39 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`chainback_viterbi39`](../code.lm2#L168):**
+**Форма вызова [`chainback_viterbi39`](../code.lm2#L230):**
 
 ```lm2
 code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -107,17 +113,19 @@ code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_deco
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `vit` | `@` | — |
-| `decoded` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
-| `n_decoded_bits` | `unsigned` | — |
-| `_mystery` | `unsigned` | — |
+| `decoded` | `@uchar` | — |
+| `n_decoded_bits` | `uint` | — |
+| `_mystery` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int chainback_viterbi615 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`chainback_viterbi615`](../code.lm2#L176):**
+**Форма вызова [`chainback_viterbi615`](../code.lm2#L238):**
 
 ```lm2
 code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -139,7 +147,9 @@ code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_dec
 |---|---|---|
 | `inv_rate` | `size_t` | — |
 | `order` | `size_t` | — |
-| `poly` | `c.lmx_channel_codes_libcorrect_readonly_correct_convolutional_polynomial_t_abd0186d0f` | — |
+| `poly` | `@const_correct_convolutional_polynomial_t` | — |
+
+**Тип результата LMX:** `@correct_convolutional`.
 
 ```c
 correct_convolutional * correct_convolutional_create ( size_t inv_rate , size_t order , const correct_convolutional_polynomial_t * poly )
@@ -149,9 +159,9 @@ correct_convolutional_create выделяет и инициализирует к
 
 Если этот вызов успешен, он возвращает pointer, отличный от NULL.
 
-**Native result:** `correct_convolutional *`.
+**Нативный результат:** `correct_convolutional *`.
 
-**Форма вызова [`correct_convolutional_create`](../code.lm2#L414):**
+**Форма вызова [`correct_convolutional_create`](../code.lm2#L446):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
@@ -169,10 +179,12 @@ code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@c.correct_convolutional` | — |
-| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `conv` | `@correct_convolutional` | — |
+| `encoded` | `const_uint8_t_ptr` | — |
 | `num_encoded_bits` | `size_t` | — |
-| `msg` | `@c.uint8_t` | — |
+| `msg` | `@uint8_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t correct_convolutional_decode ( correct_convolutional * conv , const uint8_t * encoded , size_t num_encoded_bits , uint8_t * msg )
@@ -189,9 +201,9 @@ num_encoded_bits должен содержать длину, закодиров�
 
 выполнить декодирование Витерби с помощью жесткого декодера
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`correct_convolutional_decode`](../code.lm2#L226):**
+**Форма вызова [`correct_convolutional_decode`](../code.lm2#L258):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -209,10 +221,12 @@ code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@c.correct_convolutional` | — |
-| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_correct_convolutional_soft_t_d05e451b20` | — |
+| `conv` | `@correct_convolutional` | — |
+| `encoded` | `@const_correct_convolutional_soft_t` | — |
 | `num_encoded_bits` | `size_t` | — |
-| `msg` | `@c.uint8_t` | — |
+| `msg` | `@uint8_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t correct_convolutional_decode_soft ( correct_convolutional * conv , const correct_convolutional_soft_t * encoded , size_t num_encoded_bits , uint8_t * msg )
@@ -227,9 +241,9 @@ num_encoded_bits должен содержать длину, закодиров�
 
 Эта function возвращает количество byte, записанных в msg. В случае неудачи возвращается -1.
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`correct_convolutional_decode_soft`](../code.lm2#L263):**
+**Форма вызова [`correct_convolutional_decode_soft`](../code.lm2#L295):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -247,7 +261,7 @@ code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@c.correct_convolutional` | — |
+| `conv` | `@correct_convolutional` | — |
 
 ```c
 void correct_convolutional_destroy ( correct_convolutional * conv )
@@ -255,9 +269,9 @@ void correct_convolutional_destroy ( correct_convolutional * conv )
 
 correct_convolutional_destroy освобождает все ресурсы, связанные с конв. Этот pointer не следует использовать для дальнейших вызовов после вызова уничтожения.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`correct_convolutional_destroy`](../code.lm2#L472):**
+**Форма вызова [`correct_convolutional_destroy`](../code.lm2#L522):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_destroy(input_conv)
@@ -275,10 +289,12 @@ code\channel\libcorrect\correct_convolutional_destroy(input_conv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@c.correct_convolutional` | — |
-| `msg` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `conv` | `@correct_convolutional` | — |
+| `msg` | `const_uint8_t_ptr` | — |
 | `msg_len` | `size_t` | — |
-| `encoded` | `@c.uint8_t` | — |
+| `encoded` | `@uint8_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t correct_convolutional_encode ( correct_convolutional * conv , const uint8_t * msg , size_t msg_len , uint8_t * encoded )
@@ -292,9 +308,9 @@ correct_convolutional_encode использует данный instance conv д�
 
 предположим, что закодированная длина достаточно велика?
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`correct_convolutional_encode`](../code.lm2#L244):**
+**Форма вызова [`correct_convolutional_encode`](../code.lm2#L276):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
@@ -312,8 +328,10 @@ code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@c.correct_convolutional` | — |
+| `conv` | `@correct_convolutional` | — |
 | `msg_len` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t correct_convolutional_encode_len ( correct_convolutional * conv , size_t msg_len )
@@ -321,9 +339,9 @@ size_t correct_convolutional_encode_len ( correct_convolutional * conv , size_t 
 
 correct_convolutional_encode_len возвращает количество *bit* в msg_len заданного размера в *byte*. Чтобы преобразовать полученную длину в byte, сохраните результат длины по модулю 8. Если оно не равно нулю, то длина в byte равна длине/8 + 1. . Если оно равно нулю, то длина равна просто длине/8.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`correct_convolutional_encode_len`](../code.lm2#L278):**
+**Форма вызова [`correct_convolutional_encode_len`](../code.lm2#L310):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
@@ -343,7 +361,9 @@ code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_le
 |---|---|---|
 | `rate` | `size_t` | — |
 | `order` | `size_t` | — |
-| `poly` | `c.lmx_channel_codes_libcorrect_readonly_correct_convolutional_polynomial_t_abd0186d0f` | — |
+| `poly` | `@const_correct_convolutional_polynomial_t` | — |
+
+**Тип результата LMX:** `@correct_convolutional_sse`.
 
 ```c
 correct_convolutional_sse * correct_convolutional_sse_create ( size_t rate , size_t order , const correct_convolutional_polynomial_t * poly )
@@ -351,9 +371,9 @@ correct_convolutional_sse * correct_convolutional_sse_create ( size_t rate , siz
 
 SSE версии сверточного кодера/декодера libcorrect. Эти instance не следует использовать с function, отличными от sse, а instance, отличные от sse, не следует использовать с function sse.
 
-**Native result:** `correct_convolutional_sse *`.
+**Нативный результат:** `correct_convolutional_sse *`.
 
-**Форма вызова [`correct_convolutional_sse_create`](../code.lm2#L429):**
+**Форма вызова [`correct_convolutional_sse_create`](../code.lm2#L461):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
@@ -371,18 +391,20 @@ code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@c.correct_convolutional_sse` | — |
-| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `conv` | `@correct_convolutional_sse` | — |
+| `encoded` | `const_uint8_t_ptr` | — |
 | `num_encoded_bits` | `size_t` | — |
-| `msg` | `@c.uint8_t` | — |
+| `msg` | `@uint8_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t correct_convolutional_sse_decode ( correct_convolutional_sse * conv , const uint8_t * encoded , size_t num_encoded_bits , uint8_t * msg )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`correct_convolutional_sse_decode`](../code.lm2#L310):**
+**Форма вызова [`correct_convolutional_sse_decode`](../code.lm2#L326):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -402,18 +424,20 @@ code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encode
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@c.correct_convolutional_sse` | — |
-| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_correct_convolutional_soft_t_d05e451b20` | — |
+| `conv` | `@correct_convolutional_sse` | — |
+| `encoded` | `@const_correct_convolutional_soft_t` | — |
 | `num_encoded_bits` | `size_t` | — |
-| `msg` | `@c.uint8_t` | — |
+| `msg` | `@uint8_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t correct_convolutional_sse_decode_soft ( correct_convolutional_sse * conv , const correct_convolutional_soft_t * encoded , size_t num_encoded_bits , uint8_t * msg )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`correct_convolutional_sse_decode_soft`](../code.lm2#L294):**
+**Форма вызова [`correct_convolutional_sse_decode_soft`](../code.lm2#L357):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -433,15 +457,15 @@ code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_e
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@c.correct_convolutional_sse` | — |
+| `conv` | `@correct_convolutional_sse` | — |
 
 ```c
 void correct_convolutional_sse_destroy ( correct_convolutional_sse * conv )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`correct_convolutional_sse_destroy`](../code.lm2#L481):**
+**Форма вызова [`correct_convolutional_sse_destroy`](../code.lm2#L531):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
@@ -461,18 +485,20 @@ code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@c.correct_convolutional_sse` | — |
-| `msg` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `conv` | `@correct_convolutional_sse` | — |
+| `msg` | `const_uint8_t_ptr` | — |
 | `msg_len` | `size_t` | — |
-| `encoded` | `@c.uint8_t` | — |
+| `encoded` | `@uint8_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t correct_convolutional_sse_encode ( correct_convolutional_sse * conv , const uint8_t * msg , size_t msg_len , uint8_t * encoded )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`correct_convolutional_sse_encode`](../code.lm2#L325):**
+**Форма вызова [`correct_convolutional_sse_encode`](../code.lm2#L341):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
@@ -492,16 +518,18 @@ code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conv` | `@c.correct_convolutional_sse` | — |
+| `conv` | `@correct_convolutional_sse` | — |
 | `msg_len` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t correct_convolutional_sse_encode_len ( correct_convolutional_sse * conv , size_t msg_len )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`correct_convolutional_sse_encode_len`](../code.lm2#L337):**
+**Форма вызова [`correct_convolutional_sse_encode_len`](../code.lm2#L369):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
@@ -521,10 +549,12 @@ code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_ms
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `primitive_polynomial` | `c.uint16_t` | — |
-| `first_consecutive_root` | `c.uint8_t` | — |
-| `generator_root_gap` | `c.uint8_t` | — |
+| `primitive_polynomial` | `uint16_t` | — |
+| `first_consecutive_root` | `uint8_t` | — |
+| `generator_root_gap` | `uint8_t` | — |
 | `num_roots` | `size_t` | — |
+
+**Тип результата LMX:** `@correct_reed_solomon`.
 
 ```c
 correct_reed_solomon * correct_reed_solomon_create ( uint16_t primitive_polynomial , uint8_t first_consecutive_root , uint8_t generator_root_gap , size_t num_roots )
@@ -536,9 +566,9 @@ correct_reed_solomon_create выделяет и инициализирует к�
 
 primitive_polynomial должно быть одним из заданных значений в этом файле. Разумные значения для first_consecutive_root и generator_root_gap — 1 и 1. Не все комбинации значений создают действительные коды.
 
-**Native result:** `correct_reed_solomon *`.
+**Нативный результат:** `correct_reed_solomon *`.
 
-**Форма вызова [`correct_reed_solomon_create`](../code.lm2#L52):**
+**Форма вызова [`correct_reed_solomon_create`](../code.lm2#L479):**
 
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
@@ -556,10 +586,12 @@ code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `@c.correct_reed_solomon` | — |
-| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `rs` | `@correct_reed_solomon` | — |
+| `encoded` | `const_uint8_t_ptr` | — |
 | `encoded_length` | `size_t` | — |
-| `msg` | `@c.uint8_t` | — |
+| `msg` | `@uint8_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t correct_reed_solomon_decode ( correct_reed_solomon * rs , const uint8_t * encoded , size_t encoded_length , uint8_t * msg )
@@ -573,9 +605,9 @@ msg должно быть достаточно длинным, чтобы сод
 
 Эта function возвращает положительное количество byte, записанных в msg, если оно декодировано, или -1, если произошла ошибка.
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`correct_reed_solomon_decode`](../code.lm2#L355):**
+**Форма вызова [`correct_reed_solomon_decode`](../code.lm2#L411):**
 
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
@@ -593,12 +625,14 @@ code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `@c.correct_reed_solomon` | — |
-| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `rs` | `@correct_reed_solomon` | — |
+| `encoded` | `const_uint8_t_ptr` | — |
 | `encoded_length` | `size_t` | — |
-| `erasure_locations` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `erasure_locations` | `const_uint8_t_ptr` | — |
 | `erasure_length` | `size_t` | — |
-| `msg` | `@c.uint8_t` | — |
+| `msg` | `@uint8_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t correct_reed_solomon_decode_with_erasures ( correct_reed_solomon * rs , const uint8_t * encoded , size_t encoded_length , const uint8_t * erasure_locations , size_t erasure_length , uint8_t * msg )
@@ -617,9 +651,9 @@ msg должно быть достаточно длинным, чтобы сод
 
 Эта function возвращает положительное количество byte, записанных в msg, если оно декодировалось, или -1, если произошла ошибка.
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L397):**
+**Форма вызова [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L393):**
 
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
@@ -637,7 +671,7 @@ code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `@c.correct_reed_solomon` | — |
+| `rs` | `@correct_reed_solomon` | — |
 
 ```c
 void correct_reed_solomon_destroy ( correct_reed_solomon * rs )
@@ -645,9 +679,9 @@ void correct_reed_solomon_destroy ( correct_reed_solomon * rs )
 
 correct_reed_solomon_destroy освобождает ресурсы, связанные с rs. Этот pointer не следует использовать ни для каких function после этого вызова.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`correct_reed_solomon_destroy`](../code.lm2#L492):**
+**Форма вызова [`correct_reed_solomon_destroy`](../code.lm2#L542):**
 
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)
@@ -665,10 +699,12 @@ code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `@c.correct_reed_solomon` | — |
-| `msg` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `rs` | `@correct_reed_solomon` | — |
+| `msg` | `const_uint8_t_ptr` | — |
 | `msg_length` | `size_t` | — |
-| `encoded` | `@c.uint8_t` | — |
+| `encoded` | `@uint8_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t correct_reed_solomon_encode ( correct_reed_solomon * rs , const uint8_t * msg , size_t msg_length , uint8_t * encoded )
@@ -682,9 +718,9 @@ correct_reed_solomon_encode использует instance rs для кодиро
 
 Эта function возвращает количество записанных в закодированные byte.
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`correct_reed_solomon_encode`](../code.lm2#L373):**
+**Форма вызова [`correct_reed_solomon_encode`](../code.lm2#L429):**
 
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
@@ -704,6 +740,8 @@ code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg
 |---|---|---|
 | `num_decoded_bits` | `int` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * create_viterbi27 ( int num_decoded_bits )
 ```
@@ -712,9 +750,9 @@ void * create_viterbi27 ( int num_decoded_bits )
 
 Курс 1/2, k = 7
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`create_viterbi27`](../code.lm2#L16):**
+**Форма вызова [`create_viterbi27`](../code.lm2#L66):**
 
 ```lm2
 code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
@@ -734,15 +772,17 @@ code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
 |---|---|---|
 | `num_decoded_bits` | `int` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * create_viterbi29 ( int num_decoded_bits )
 ```
 
 Курс 1/2, k = 9
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`create_viterbi29`](../code.lm2#L22):**
+**Форма вызова [`create_viterbi29`](../code.lm2#L72):**
 
 ```lm2
 code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
@@ -762,15 +802,17 @@ code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
 |---|---|---|
 | `num_decoded_bits` | `int` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * create_viterbi39 ( int num_decoded_bits )
 ```
 
 Курс 1/3, k = 9
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`create_viterbi39`](../code.lm2#L28):**
+**Форма вызова [`create_viterbi39`](../code.lm2#L78):**
 
 ```lm2
 code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
@@ -790,15 +832,17 @@ code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
 |---|---|---|
 | `num_decoded_bits` | `int` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * create_viterbi615 ( int num_decoded_bits )
 ```
 
 Курс 1/6, k = 15
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`create_viterbi615`](../code.lm2#L34):**
+**Форма вызова [`create_viterbi615`](../code.lm2#L84):**
 
 ```lm2
 code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
@@ -817,7 +861,7 @@ code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rs` | `@` | — |
-| `block` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `block` | `@uchar` | — |
 | `erasure_locations` | `@int` | — |
 | `num_erasures` | `int` | — |
 
@@ -825,9 +869,9 @@ code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
 void decode_rs_char ( void * rs , unsigned char * block , int * erasure_locations , int num_erasures )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`decode_rs_char`](../code.lm2#L136):**
+**Форма вызова [`decode_rs_char`](../code.lm2#L198):**
 
 ```lm2
 code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
@@ -853,9 +897,9 @@ code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locati
 void delete_viterbi27 ( void * vit )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`delete_viterbi27`](../code.lm2#L446):**
+**Форма вызова [`delete_viterbi27`](../code.lm2#L496):**
 
 ```lm2
 code\channel\libcorrect\delete_viterbi27(input_vit)
@@ -881,9 +925,9 @@ code\channel\libcorrect\delete_viterbi27(input_vit)
 void delete_viterbi29 ( void * vit )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`delete_viterbi29`](../code.lm2#L451):**
+**Форма вызова [`delete_viterbi29`](../code.lm2#L501):**
 
 ```lm2
 code\channel\libcorrect\delete_viterbi29(input_vit)
@@ -909,9 +953,9 @@ code\channel\libcorrect\delete_viterbi29(input_vit)
 void delete_viterbi39 ( void * vit )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`delete_viterbi39`](../code.lm2#L456):**
+**Форма вызова [`delete_viterbi39`](../code.lm2#L506):**
 
 ```lm2
 code\channel\libcorrect\delete_viterbi39(input_vit)
@@ -937,9 +981,9 @@ code\channel\libcorrect\delete_viterbi39(input_vit)
 void delete_viterbi615 ( void * vit )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`delete_viterbi615`](../code.lm2#L461):**
+**Форма вызова [`delete_viterbi615`](../code.lm2#L511):**
 
 ```lm2
 code\channel\libcorrect\delete_viterbi615(input_vit)
@@ -960,16 +1004,16 @@ code\channel\libcorrect\delete_viterbi615(input_vit)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rs` | `@` | — |
-| `msg` | `c.lmx_channel_codes_libcorrect_readonly_unsigned_char_d07518cf1a` | — |
-| `parity` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `msg` | `const_uchar_ptr` | — |
+| `parity` | `@uchar` | — |
 
 ```c
 void encode_rs_char ( void * rs , const unsigned char * msg , unsigned char * parity )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`encode_rs_char`](../code.lm2#L86):**
+**Форма вызова [`encode_rs_char`](../code.lm2#L118):**
 
 ```lm2
 code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
@@ -995,9 +1039,9 @@ code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
 void free_rs_char ( void * rs )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`free_rs_char`](../code.lm2#L438):**
+**Форма вызова [`free_rs_char`](../code.lm2#L488):**
 
 ```lm2
 code\channel\libcorrect\free_rs_char(input_rs)
@@ -1022,7 +1066,9 @@ code\channel\libcorrect\free_rs_char(input_rs)
 | `first_consecutive_root` | `int` | — |
 | `root_gap` | `int` | — |
 | `number_roots` | `int` | — |
-| `pad` | `unsigned` | — |
+| `pad` | `uint` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * init_rs_char ( int symbol_size , int primitive_polynomial , int first_consecutive_root , int root_gap , int number_roots , unsigned int pad )
@@ -1030,9 +1076,9 @@ void * init_rs_char ( int symbol_size , int primitive_polynomial , int first_con
 
 Рид-Соломон
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`init_rs_char`](../code.lm2#L73):**
+**Форма вызова [`init_rs_char`](../code.lm2#L105):**
 
 ```lm2
 code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
@@ -1053,13 +1099,15 @@ code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomia
 | `vit` | `@` | — |
 | `_mystery` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int init_viterbi27 ( void * vit , int _mystery )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`init_viterbi27`](../code.lm2#L188):**
+**Форма вызова [`init_viterbi27`](../code.lm2#L130):**
 
 ```lm2
 code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
@@ -1082,13 +1130,15 @@ code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
 | `vit` | `@` | — |
 | `_mystery` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int init_viterbi29 ( void * vit , int _mystery )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`init_viterbi29`](../code.lm2#L194):**
+**Форма вызова [`init_viterbi29`](../code.lm2#L136):**
 
 ```lm2
 code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
@@ -1111,13 +1161,15 @@ code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
 | `vit` | `@` | — |
 | `_mystery` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int init_viterbi39 ( void * vit , int _mystery )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`init_viterbi39`](../code.lm2#L200):**
+**Форма вызова [`init_viterbi39`](../code.lm2#L142):**
 
 ```lm2
 code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
@@ -1140,13 +1192,15 @@ code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
 | `vit` | `@` | — |
 | `_mystery` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int init_viterbi615 ( void * vit , int _mystery )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`init_viterbi615`](../code.lm2#L206):**
+**Форма вызова [`init_viterbi615`](../code.lm2#L148):**
 
 ```lm2
 code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
@@ -1166,7 +1220,9 @@ code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `unsigned` | — |
+| `x` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int parity ( unsigned int x )
@@ -1174,7 +1230,7 @@ static inline int parity ( unsigned int x )
 
 Разное другое
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Пример LMX:**
 
@@ -1184,7 +1240,7 @@ code\channel\libcorrect\parity(7)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 1. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`parity`](../code.lm2#L503):**
+**Форма вызова [`parity`](../code.lm2#L553):**
 
 ```lm2
 code\channel\libcorrect\parity(input_x)
@@ -1203,16 +1259,18 @@ code\channel\libcorrect\parity(input_x)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `vit` | `@` | — |
-| `encoded_soft` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `encoded_soft` | `@uchar` | — |
 | `n_encoded_groups` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int update_viterbi27_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`update_viterbi27_blk`](../code.lm2#L100):**
+**Форма вызова [`update_viterbi27_blk`](../code.lm2#L162):**
 
 ```lm2
 code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1233,16 +1291,18 @@ code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `vit` | `@` | — |
-| `encoded_soft` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `encoded_soft` | `@uchar` | — |
 | `n_encoded_groups` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int update_viterbi29_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`update_viterbi29_blk`](../code.lm2#L107):**
+**Форма вызова [`update_viterbi29_blk`](../code.lm2#L169):**
 
 ```lm2
 code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1263,16 +1323,18 @@ code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `vit` | `@` | — |
-| `encoded_soft` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `encoded_soft` | `@uchar` | — |
 | `n_encoded_groups` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int update_viterbi39_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`update_viterbi39_blk`](../code.lm2#L114):**
+**Форма вызова [`update_viterbi39_blk`](../code.lm2#L176):**
 
 ```lm2
 code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1293,16 +1355,18 @@ code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `vit` | `@` | — |
-| `encoded_soft` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `encoded_soft` | `@uchar` | — |
 | `n_encoded_groups` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int update_viterbi615_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`update_viterbi615_blk`](../code.lm2#L121):**
+**Форма вызова [`update_viterbi615_blk`](../code.lm2#L183):**
 
 ```lm2
 code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)

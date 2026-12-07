@@ -13,7 +13,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.jsmn_parser` | — |
+| `parser` | `@jsmn_parser` | — |
 
 ```c
 JSMN_API void jsmn_init ( jsmn_parser * parser )
@@ -21,9 +21,9 @@ JSMN_API void jsmn_init ( jsmn_parser * parser )
 
 Создайте parser JSON для array token.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`jsmn_init`](../document.lm2#L60162):**
+**Форма вызова [`jsmn_init`](../document.lm2#L66013):**
 
 ```lm2
 document\json\jsmn\jsmn_init(input_parser)
@@ -41,11 +41,13 @@ document\json\jsmn\jsmn_init(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.jsmn_parser` | — |
-| `js` | `c.lmx_systems_jsmn_readonly_char_ce5e7b48c5` | — |
-| `len` | `c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c` | — |
-| `tokens` | `@c.jsmntok_t` | — |
-| `num_tokens` | `c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd` | — |
+| `parser` | `@jsmn_parser` | — |
+| `js` | `const_char_ptr` | — |
+| `len` | `const_size_t` | — |
+| `tokens` | `@jsmntok_t` | — |
+| `num_tokens` | `const_uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 JSMN_API int jsmn_parse ( jsmn_parser * parser , const char * js , const size_t len , jsmntok_t * tokens , const unsigned int num_tokens )
@@ -53,9 +55,9 @@ JSMN_API int jsmn_parse ( jsmn_parser * parser , const char * js , const size_t 
 
 Запустите parser JSON. Он анализирует string данных JSON и формирует array token, каждый из которых описывает один object JSON.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`jsmn_parse`](../document.lm2#L60152):**
+**Форма вызова [`jsmn_parse`](../document.lm2#L66003):**
 
 ```lm2
 document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)

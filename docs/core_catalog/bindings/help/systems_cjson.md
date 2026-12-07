@@ -13,10 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `operation` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
-| `path` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
-| `value` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `array` | `cJSON_ptr_const` | — |
+| `operation` | `const_char_ptr_const` | — |
+| `path` | `const_char_ptr_const` | — |
+| `value` | `const_cJSON_ptr_const` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_AddPatchToArray ( cJSON * const array , const char * const operation , const char * const path , const cJSON * const value )
@@ -26,7 +26,7 @@ Utility for generating patch array entries.
 
 **Native result:** `void`.
 
-**Call shape [`cJSONUtils_AddPatchToArray`](../document.lm2#L58245):**
+**Call shape [`cJSONUtils_AddPatchToArray`](../document.lm2#L64022):**
 
 ```lm2
 document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
@@ -44,8 +44,10 @@ Source: [cJSON_Utils.h:41](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `patches` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `patches` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatches ( cJSON * const object , const cJSON * const patches )
@@ -55,7 +57,7 @@ Returns 0 for success.
 
 **Native result:** `int`.
 
-**Call shape [`cJSONUtils_ApplyPatches`](../document.lm2#L58310):**
+**Call shape [`cJSONUtils_ApplyPatches`](../document.lm2#L63902):**
 
 ```lm2
 document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
@@ -73,8 +75,10 @@ Source: [cJSON_Utils.h:43](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `patches` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `patches` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatchesCaseSensitive ( cJSON * const object , const cJSON * const patches )
@@ -82,7 +86,7 @@ CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatchesCaseSensitive ( cJSON * const object
 
 **Native result:** `int`.
 
-**Call shape [`cJSONUtils_ApplyPatchesCaseSensitive`](../document.lm2#L58316):**
+**Call shape [`cJSONUtils_ApplyPatchesCaseSensitive`](../document.lm2#L63908):**
 
 ```lm2
 document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
@@ -102,8 +106,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
-| `target` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `object` | `const_cJSON_ptr_const` | — |
+| `target` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 CJSON_PUBLIC ( char * ) cJSONUtils_FindPointerFromObjectTo ( const cJSON * const object , const cJSON * const target )
@@ -113,7 +119,7 @@ Given a root object and a target object, construct a pointer from one to the oth
 
 **Native result:** `char *`.
 
-**Call shape [`cJSONUtils_FindPointerFromObjectTo`](../document.lm2#L58150):**
+**Call shape [`cJSONUtils_FindPointerFromObjectTo`](../document.lm2#L63829):**
 
 ```lm2
 document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
@@ -131,8 +137,10 @@ Source: [cJSON_Utils.h:77](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `from` | `cJSON_ptr_const` | — |
+| `to` | `cJSON_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatch ( cJSON * const from , cJSON * const to )
@@ -142,7 +150,7 @@ NOTE: This modifies objects in 'from' and 'to' by sorting the elements by their 
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_GenerateMergePatch`](../document.lm2#L57988):**
+**Call shape [`cJSONUtils_GenerateMergePatch`](../document.lm2#L63679):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
@@ -160,8 +168,10 @@ Source: [cJSON_Utils.h:73](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `from` | `cJSON_ptr_const` | — |
+| `to` | `cJSON_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatchCaseSensitive ( cJSON * const from , cJSON * const to )
@@ -169,7 +179,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatchCaseSensitive ( cJSON * co
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_GenerateMergePatchCaseSensitive`](../document.lm2#L57994):**
+**Call shape [`cJSONUtils_GenerateMergePatchCaseSensitive`](../document.lm2#L63685):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
@@ -189,8 +199,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `from` | `cJSON_ptr_const` | — |
+| `to` | `cJSON_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatches ( cJSON * const from , cJSON * const to )
@@ -200,7 +212,7 @@ NOTE: This modifies objects in 'from' and 'to' by sorting the elements by their 
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_GeneratePatches`](../document.lm2#L58001):**
+**Call shape [`cJSONUtils_GeneratePatches`](../document.lm2#L63692):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
@@ -218,8 +230,10 @@ Source: [cJSON_Utils.h:38](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `from` | `cJSON_ptr_const` | — |
+| `to` | `cJSON_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatchesCaseSensitive ( cJSON * const from , cJSON * const to )
@@ -227,7 +241,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatchesCaseSensitive ( cJSON * const
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_GeneratePatchesCaseSensitive`](../document.lm2#L58007):**
+**Call shape [`cJSONUtils_GeneratePatchesCaseSensitive`](../document.lm2#L63698):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
@@ -247,8 +261,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `pointer` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `pointer` | `const_char_ptr` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointer ( cJSON * const object , const char * pointer )
@@ -258,7 +274,7 @@ Implement RFC6901 (https://tools.ietf.org/html/rfc6901) JSON Pointer spec.
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_GetPointer`](../document.lm2#L58209):**
+**Call shape [`cJSONUtils_GetPointer`](../document.lm2#L63921):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
@@ -276,8 +292,10 @@ Source: [cJSON_Utils.h:33](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `pointer` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `pointer` | `const_char_ptr` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointerCaseSensitive ( cJSON * const object , const char * pointer )
@@ -285,7 +303,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointerCaseSensitive ( cJSON * const obje
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_GetPointerCaseSensitive`](../document.lm2#L58215):**
+**Call shape [`cJSONUtils_GetPointerCaseSensitive`](../document.lm2#L63927):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
@@ -305,8 +323,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `target` | `@c.cJSON` | — |
-| `patch` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `target` | `@cJSON` | — |
+| `patch` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatch ( cJSON * target , const cJSON * const patch )
@@ -316,7 +336,7 @@ target will be modified by patch. return value is new ptr for target.
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_MergePatch`](../document.lm2#L58566):**
+**Call shape [`cJSONUtils_MergePatch`](../document.lm2#L64191):**
 
 ```lm2
 document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
@@ -334,8 +354,10 @@ Source: [cJSON_Utils.h:69](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `target` | `@c.cJSON` | — |
-| `patch` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `target` | `@cJSON` | — |
+| `patch` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatchCaseSensitive ( cJSON * target , const cJSON * const patch )
@@ -343,7 +365,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatchCaseSensitive ( cJSON * target , c
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_MergePatchCaseSensitive`](../document.lm2#L58572):**
+**Call shape [`cJSONUtils_MergePatchCaseSensitive`](../document.lm2#L64197):**
 
 ```lm2
 document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
@@ -363,7 +385,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `object` | `cJSON_ptr_const` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObject ( cJSON * const object )
@@ -373,7 +395,7 @@ Sorts the members of the object into alphabetical order.
 
 **Native result:** `void`.
 
-**Call shape [`cJSONUtils_SortObject`](../document.lm2#L58016):**
+**Call shape [`cJSONUtils_SortObject`](../document.lm2#L63707):**
 
 ```lm2
 document\json\cjson\cJSONUtils_SortObject(input_object)
@@ -391,7 +413,7 @@ Source: [cJSON_Utils.h:80](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `object` | `cJSON_ptr_const` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObjectCaseSensitive ( cJSON * const object )
@@ -399,7 +421,7 @@ CJSON_PUBLIC ( void ) cJSONUtils_SortObjectCaseSensitive ( cJSON * const object 
 
 **Native result:** `void`.
 
-**Call shape [`cJSONUtils_SortObjectCaseSensitive`](../document.lm2#L58021):**
+**Call shape [`cJSONUtils_SortObjectCaseSensitive`](../document.lm2#L63712):**
 
 ```lm2
 document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
@@ -419,8 +441,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddArrayToObject ( cJSON * const object , const char * const name )
@@ -428,7 +452,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddArrayToObject ( cJSON * const object , const c
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_AddArrayToObject`](../document.lm2#L58257):**
+**Call shape [`cJSON_AddArrayToObject`](../document.lm2#L63939):**
 
 ```lm2
 document\json\cjson\AddArrayToObject(input_object input_name)
@@ -448,9 +472,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
-| `boolean` | `c.lmx_systems_cjson_readonly_cJSON_bool_65627fd002` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+| `boolean` | `const_cJSON_bool` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddBoolToObject ( cJSON * const object , const char * const name , const cJSON_bool boolean )
@@ -458,7 +484,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddBoolToObject ( cJSON * const object , const ch
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_AddBoolToObject`](../document.lm2#L58229):**
+**Call shape [`cJSON_AddBoolToObject`](../document.lm2#L63979):**
 
 ```lm2
 document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
@@ -478,8 +504,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddFalseToObject ( cJSON * const object , const char * const name )
@@ -507,7 +535,7 @@ if (print_preallocated(root) != 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`cJSON_AddFalseToObject`](../document.lm2#L58263):**
+**Call shape [`cJSON_AddFalseToObject`](../document.lm2#L63945):**
 
 ```lm2
 document\json\cjson\AddFalseToObject(input_object input_name)
@@ -527,8 +555,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@c.cJSON` | — |
-| `item` | `@c.cJSON` | — |
+| `array` | `@cJSON` | — |
+| `item` | `@cJSON` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToArray ( cJSON * array , cJSON * item )
@@ -538,7 +568,7 @@ Append reference to item to the specified array/object. Use this when you want t
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_AddItemReferenceToArray`](../document.lm2#L58813):**
+**Call shape [`cJSON_AddItemReferenceToArray`](../document.lm2#L64492):**
 
 ```lm2
 document\json\cjson\AddItemReferenceToArray(input_array input_item)
@@ -556,9 +586,11 @@ Source: [cJSON.h:234](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
-| `item` | `@c.cJSON` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
+| `item` | `@cJSON` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToObject ( cJSON * object , const char * string , cJSON * item )
@@ -566,7 +598,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToObject ( cJSON * object , co
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_AddItemReferenceToObject`](../document.lm2#L58632):**
+**Call shape [`cJSON_AddItemReferenceToObject`](../document.lm2#L64257):**
 
 ```lm2
 document\json\cjson\AddItemReferenceToObject(input_object input_string input_item)
@@ -586,8 +618,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@c.cJSON` | — |
-| `item` | `@c.cJSON` | — |
+| `array` | `@cJSON` | — |
+| `item` | `@cJSON` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToArray ( cJSON * array , cJSON * item )
@@ -617,7 +651,7 @@ if (print_preallocated(root) != 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`cJSON_AddItemToArray`](../document.lm2#L58820):**
+**Call shape [`cJSON_AddItemToArray`](../document.lm2#L64499):**
 
 ```lm2
 document\json\cjson\AddItemToArray(input_array input_item)
@@ -635,9 +669,11 @@ Source: [cJSON.h:227](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
-| `item` | `@c.cJSON` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
+| `item` | `@cJSON` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObject ( cJSON * object , const char * string , cJSON * item )
@@ -665,7 +701,7 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`cJSON_AddItemToObject`](../document.lm2#L58639):**
+**Call shape [`cJSON_AddItemToObject`](../document.lm2#L64264):**
 
 ```lm2
 document\json\cjson\AddItemToObject(input_object input_string input_item)
@@ -685,9 +721,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
-| `item` | `@c.cJSON` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
+| `item` | `@cJSON` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObjectCS ( cJSON * object , const char * string , cJSON * item )
@@ -697,7 +735,7 @@ Use this when string is definitely const (i.e. a literal, or as good as), and wi
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_AddItemToObjectCS`](../document.lm2#L58649):**
+**Call shape [`cJSON_AddItemToObjectCS`](../document.lm2#L64274):**
 
 ```lm2
 document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
@@ -715,8 +753,10 @@ Source: [cJSON.h:230](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddNullToObject ( cJSON * const object , const char * const name )
@@ -726,7 +766,7 @@ Helper functions for creating and adding items to an object at the same time. Th
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_AddNullToObject`](../document.lm2#L58271):**
+**Call shape [`cJSON_AddNullToObject`](../document.lm2#L63953):**
 
 ```lm2
 document\json\cjson\AddNullToObject(input_object input_name)
@@ -744,9 +784,11 @@ Source: [cJSON.h:268](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
-| `number` | `c.lmx_systems_cjson_readonly_double_7d5280293d` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+| `number` | `const_double` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddNumberToObject ( cJSON * const object , const char * const name , const double number )
@@ -774,7 +816,7 @@ if (print_preallocated(root) != 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`cJSON_AddNumberToObject`](../document.lm2#L58297):**
+**Call shape [`cJSON_AddNumberToObject`](../document.lm2#L64036):**
 
 ```lm2
 document\json\cjson\AddNumberToObject(input_object input_name input_number)
@@ -794,8 +836,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddObjectToObject ( cJSON * const object , const char * const name )
@@ -803,7 +847,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddObjectToObject ( cJSON * const object , const 
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_AddObjectToObject`](../document.lm2#L58277):**
+**Call shape [`cJSON_AddObjectToObject`](../document.lm2#L63959):**
 
 ```lm2
 document\json\cjson\AddObjectToObject(input_object input_name)
@@ -823,9 +867,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
-| `raw` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+| `raw` | `const_char_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddRawToObject ( cJSON * const object , const char * const name , const char * const raw )
@@ -833,7 +879,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddRawToObject ( cJSON * const object , const cha
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_AddRawToObject`](../document.lm2#L58344):**
+**Call shape [`cJSON_AddRawToObject`](../document.lm2#L63993):**
 
 ```lm2
 document\json\cjson\AddRawToObject(input_object input_name input_raw)
@@ -853,9 +899,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+| `string` | `const_char_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddStringToObject ( cJSON * const object , const char * const name , const char * const string )
@@ -883,7 +931,7 @@ if (print_preallocated(root) != 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`cJSON_AddStringToObject`](../document.lm2#L58357):**
+**Call shape [`cJSON_AddStringToObject`](../document.lm2#L64006):**
 
 ```lm2
 document\json\cjson\AddStringToObject(input_object input_name input_string)
@@ -903,8 +951,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddTrueToObject ( cJSON * const object , const char * const name )
@@ -912,7 +962,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddTrueToObject ( cJSON * const object , const ch
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_AddTrueToObject`](../document.lm2#L58283):**
+**Call shape [`cJSON_AddTrueToObject`](../document.lm2#L63965):**
 
 ```lm2
 document\json\cjson\AddTrueToObject(input_object input_name)
@@ -932,9 +982,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
-| `b` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
-| `case_sensitive` | `c.lmx_systems_cjson_readonly_cJSON_bool_65627fd002` | — |
+| `a` | `const_cJSON_ptr_const` | — |
+| `b` | `const_cJSON_ptr_const` | — |
+| `case_sensitive` | `const_cJSON_bool` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_Compare ( const cJSON * const a , const cJSON * const b , const cJSON_bool case_sensitive )
@@ -944,7 +996,7 @@ Recursively compare two cJSON items for equality. If either a or b is NULL or in
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_Compare`](../document.lm2#L58427):**
+**Call shape [`cJSON_Compare`](../document.lm2#L64052):**
 
 ```lm2
 document\json\cjson\Compare(input_a input_b input_case_sensitive)
@@ -961,6 +1013,8 @@ Source: [cJSON.h:259](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateArray ( void )
@@ -988,7 +1042,7 @@ for (i = 0; i < 3; i++)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`cJSON_CreateArray`](../document.lm2#L58769):**
+**Call shape [`cJSON_CreateArray`](../document.lm2#L64448):**
 
 ```lm2
 document\json\cjson\CreateArray()
@@ -1008,7 +1062,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `child` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `child` | `@const_cJSON` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateArrayReference ( const cJSON * child )
@@ -1016,7 +1072,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateArrayReference ( const cJSON * child )
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateArrayReference`](../document.lm2#L58041):**
+**Call shape [`cJSON_CreateArrayReference`](../document.lm2#L64550):**
 
 ```lm2
 document\json\cjson\CreateArrayReference(input_child)
@@ -1036,7 +1092,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `boolean` | `c.cJSON_bool` | — |
+| `boolean` | `cJSON_bool` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateBool ( cJSON_bool boolean )
@@ -1044,7 +1102,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateBool ( cJSON_bool boolean )
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateBool`](../document.lm2#L57975):**
+**Call shape [`cJSON_CreateBool`](../document.lm2#L63656):**
 
 ```lm2
 document\json\cjson\CreateBool(input_boolean)
@@ -1064,8 +1122,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `numbers` | `c.lmx_systems_cjson_readonly_double_a0eee36a03` | — |
+| `numbers` | `const_double_ptr` | — |
 | `count` | `int` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateDoubleArray ( const double * numbers , int count )
@@ -1073,7 +1133,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateDoubleArray ( const double * numbers , int 
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateDoubleArray`](../document.lm2#L58514):**
+**Call shape [`cJSON_CreateDoubleArray`](../document.lm2#L64139):**
 
 ```lm2
 document\json\cjson\CreateDoubleArray(input_numbers input_count)
@@ -1093,13 +1153,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@cJSON`.
+
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateFalse ( void )
 ```
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateFalse`](../document.lm2#L58774):**
+**Call shape [`cJSON_CreateFalse`](../document.lm2#L64453):**
 
 ```lm2
 document\json\cjson\CreateFalse()
@@ -1119,8 +1181,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `numbers` | `c.lmx_systems_cjson_readonly_float_427b5c73c8` | — |
+| `numbers` | `const_float_ptr` | — |
 | `count` | `int` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateFloatArray ( const float * numbers , int count )
@@ -1128,7 +1192,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateFloatArray ( const float * numbers , int co
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateFloatArray`](../document.lm2#L58526):**
+**Call shape [`cJSON_CreateFloatArray`](../document.lm2#L64151):**
 
 ```lm2
 document\json\cjson\CreateFloatArray(input_numbers input_count)
@@ -1148,8 +1212,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `numbers` | `c.lmx_systems_cjson_readonly_int_81d686fd1e` | — |
+| `numbers` | `const_int_ptr` | — |
 | `count` | `int` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateIntArray ( const int * numbers , int count )
@@ -1179,7 +1245,7 @@ if (print_preallocated(root) != 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`cJSON_CreateIntArray`](../document.lm2#L58540):**
+**Call shape [`cJSON_CreateIntArray`](../document.lm2#L64165):**
 
 ```lm2
 document\json\cjson\CreateIntArray(input_numbers input_count)
@@ -1197,6 +1263,8 @@ Source: [cJSON.h:220](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 No arguments.
 
+**LMX result type:** `@cJSON`.
+
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateNull ( void )
 ```
@@ -1205,7 +1273,7 @@ These calls create a cJSON item of the appropriate type.
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateNull`](../document.lm2#L58780):**
+**Call shape [`cJSON_CreateNull`](../document.lm2#L64459):**
 
 ```lm2
 document\json\cjson\CreateNull()
@@ -1225,13 +1293,15 @@ Source: [cJSON.h:200](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 |---|---|---|
 | `num` | `double` | — |
 
+**LMX result type:** `@cJSON`.
+
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateNumber ( double num )
 ```
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateNumber`](../document.lm2#L58196):**
+**Call shape [`cJSON_CreateNumber`](../document.lm2#L63875):**
 
 ```lm2
 document\json\cjson\CreateNumber(input_num)
@@ -1250,6 +1320,8 @@ The retained source has no individual prose comment for this declaration. The si
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateObject ( void )
@@ -1277,7 +1349,7 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`cJSON_CreateObject`](../document.lm2#L58785):**
+**Call shape [`cJSON_CreateObject`](../document.lm2#L64464):**
 
 ```lm2
 document\json\cjson\CreateObject()
@@ -1297,7 +1369,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `child` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `child` | `@const_cJSON` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateObjectReference ( const cJSON * child )
@@ -1307,7 +1381,7 @@ Create an object/array that only references it's elements so they will not be fr
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateObjectReference`](../document.lm2#L58047):**
+**Call shape [`cJSON_CreateObjectReference`](../document.lm2#L64556):**
 
 ```lm2
 document\json\cjson\CreateObjectReference(input_child)
@@ -1325,7 +1399,9 @@ Source: [cJSON.h:215](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `raw` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `raw` | `const_char_ptr` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateRaw ( const char * raw )
@@ -1335,7 +1411,7 @@ raw json
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateRaw`](../document.lm2#L58161):**
+**Call shape [`cJSON_CreateRaw`](../document.lm2#L63840):**
 
 ```lm2
 document\json\cjson\CreateRaw(input_raw)
@@ -1353,7 +1429,9 @@ Source: [cJSON.h:207](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `string` | `const_char_ptr` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateString ( const char * string )
@@ -1381,7 +1459,7 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`cJSON_CreateString`](../document.lm2#L58170):**
+**Call shape [`cJSON_CreateString`](../document.lm2#L63849):**
 
 ```lm2
 document\json\cjson\CreateString(input_string)
@@ -1401,8 +1479,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strings` | `c.lmx_systems_cjson_readonly_char_const_3ca6505563` | — |
+| `strings` | `const_char_ptr_const_ptr` | — |
 | `count` | `int` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringArray ( const char * const * strings , int count )
@@ -1430,7 +1510,7 @@ cJSON_Delete(root);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`cJSON_CreateStringArray`](../document.lm2#L58502):**
+**Call shape [`cJSON_CreateStringArray`](../document.lm2#L64099):**
 
 ```lm2
 document\json\cjson\CreateStringArray(input_strings input_count)
@@ -1450,7 +1530,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `string` | `const_char_ptr` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringReference ( const char * string )
@@ -1460,7 +1542,7 @@ Create a string where valuestring references a string so it will not be freed by
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateStringReference`](../document.lm2#L58176):**
+**Call shape [`cJSON_CreateStringReference`](../document.lm2#L63855):**
 
 ```lm2
 document\json\cjson\CreateStringReference(input_string)
@@ -1478,13 +1560,15 @@ Source: [cJSON.h:212](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 No arguments.
 
+**LMX result type:** `@cJSON`.
+
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateTrue ( void )
 ```
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateTrue`](../document.lm2#L58790):**
+**Call shape [`cJSON_CreateTrue`](../document.lm2#L64469):**
 
 ```lm2
 document\json\cjson\CreateTrue()
@@ -1504,7 +1588,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `@c.cJSON` | — |
+| `item` | `@cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_Delete ( cJSON * item )
@@ -1534,7 +1618,7 @@ root = cJSON_CreateStringArray(strings, 7);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`cJSON_Delete`](../document.lm2#L58829):**
+**Call shape [`cJSON_Delete`](../document.lm2#L64508):**
 
 ```lm2
 document\json\cjson\Delete(input_item)
@@ -1552,7 +1636,7 @@ Source: [cJSON.h:170](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@c.cJSON` | — |
+| `array` | `@cJSON` | — |
 | `which` | `int` | — |
 
 ```c
@@ -1561,7 +1645,7 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromArray ( cJSON * array , int which )
 
 **Native result:** `void`.
 
-**Call shape [`cJSON_DeleteItemFromArray`](../document.lm2#L58704):**
+**Call shape [`cJSON_DeleteItemFromArray`](../document.lm2#L64329):**
 
 ```lm2
 document\json\cjson\DeleteItemFromArray(input_array input_which)
@@ -1581,8 +1665,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObject ( cJSON * object , const char * string )
@@ -1590,7 +1674,7 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObject ( cJSON * object , const char *
 
 **Native result:** `void`.
 
-**Call shape [`cJSON_DeleteItemFromObject`](../document.lm2#L58600):**
+**Call shape [`cJSON_DeleteItemFromObject`](../document.lm2#L64225):**
 
 ```lm2
 document\json\cjson\DeleteItemFromObject(input_object input_string)
@@ -1610,8 +1694,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObjectCaseSensitive ( cJSON * object , const char * string )
@@ -1619,7 +1703,7 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObjectCaseSensitive ( cJSON * object ,
 
 **Native result:** `void`.
 
-**Call shape [`cJSON_DeleteItemFromObjectCaseSensitive`](../document.lm2#L58606):**
+**Call shape [`cJSON_DeleteItemFromObjectCaseSensitive`](../document.lm2#L64231):**
 
 ```lm2
 document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
@@ -1639,8 +1723,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@c.cJSON` | — |
+| `array` | `@cJSON` | — |
 | `which` | `int` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromArray ( cJSON * array , int which )
@@ -1648,7 +1734,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromArray ( cJSON * array , int which )
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_DetachItemFromArray`](../document.lm2#L58694):**
+**Call shape [`cJSON_DetachItemFromArray`](../document.lm2#L64319):**
 
 ```lm2
 document\json\cjson\DetachItemFromArray(input_array input_which)
@@ -1668,8 +1754,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObject ( cJSON * object , const char * string )
@@ -1677,7 +1765,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObject ( cJSON * object , const cha
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_DetachItemFromObject`](../document.lm2#L58584):**
+**Call shape [`cJSON_DetachItemFromObject`](../document.lm2#L64209):**
 
 ```lm2
 document\json\cjson\DetachItemFromObject(input_object input_string)
@@ -1697,8 +1785,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObjectCaseSensitive ( cJSON * object , const char * string )
@@ -1706,7 +1796,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObjectCaseSensitive ( cJSON * objec
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_DetachItemFromObjectCaseSensitive`](../document.lm2#L58590):**
+**Call shape [`cJSON_DetachItemFromObjectCaseSensitive`](../document.lm2#L64215):**
 
 ```lm2
 document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
@@ -1726,8 +1816,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parent` | `@c.cJSON` | — |
-| `item` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `parent` | `@cJSON` | — |
+| `item` | `cJSON_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemViaPointer ( cJSON * parent , cJSON * const item )
@@ -1737,7 +1829,7 @@ Remove/Detach items from Arrays/Objects.
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_DetachItemViaPointer`](../document.lm2#L58553):**
+**Call shape [`cJSON_DetachItemViaPointer`](../document.lm2#L64178):**
 
 ```lm2
 document\json\cjson\DetachItemViaPointer(input_parent input_item)
@@ -1755,8 +1847,10 @@ Source: [cJSON.h:238](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
-| `recurse` | `c.cJSON_bool` | — |
+| `item` | `@const_cJSON` | — |
+| `recurse` | `cJSON_bool` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_Duplicate ( const cJSON * item , cJSON_bool recurse )
@@ -1766,7 +1860,7 @@ Duplicate a cJSON item
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_Duplicate`](../document.lm2#L58370):**
+**Call shape [`cJSON_Duplicate`](../document.lm2#L64382):**
 
 ```lm2
 document\json\cjson\Duplicate(input_item input_recurse)
@@ -1784,8 +1878,10 @@ Source: [cJSON.h:254](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `array` | `@const_cJSON` | — |
 | `index` | `int` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetArrayItem ( const cJSON * array , int index )
@@ -1795,7 +1891,7 @@ Retrieve item number "index" from array "array". Returns NULL if unsuccessful.
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_GetArrayItem`](../document.lm2#L58395):**
+**Call shape [`cJSON_GetArrayItem`](../document.lm2#L64407):**
 
 ```lm2
 document\json\cjson\GetArrayItem(input_array input_index)
@@ -1813,7 +1909,9 @@ Source: [cJSON.h:175](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `array` | `@const_cJSON` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CJSON_PUBLIC ( int ) cJSON_GetArraySize ( const cJSON * array )
@@ -1823,7 +1921,7 @@ Returns the number of items in an array (or object).
 
 **Native result:** `int`.
 
-**Call shape [`cJSON_GetArraySize`](../document.lm2#L58032):**
+**Call shape [`cJSON_GetArraySize`](../document.lm2#L64541):**
 
 ```lm2
 document\json\cjson\GetArraySize(input_array)
@@ -1841,6 +1939,8 @@ Source: [cJSON.h:173](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 CJSON_PUBLIC ( const char * ) cJSON_GetErrorPtr ( void )
 ```
@@ -1849,7 +1949,7 @@ For analysing failed parses. This returns a pointer to the parse error. You'll p
 
 **Native result:** `const char *`.
 
-**Call shape [`cJSON_GetErrorPtr`](../document.lm2#L58755):**
+**Call shape [`cJSON_GetErrorPtr`](../document.lm2#L64434):**
 
 ```lm2
 document\json\cjson\GetErrorPtr()
@@ -1867,7 +1967,9 @@ Source: [cJSON.h:181](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `double`.
 
 ```c
 CJSON_PUBLIC ( double ) cJSON_GetNumberValue ( const cJSON * const item )
@@ -1875,7 +1977,7 @@ CJSON_PUBLIC ( double ) cJSON_GetNumberValue ( const cJSON * const item )
 
 **Native result:** `double`.
 
-**Call shape [`cJSON_GetNumberValue`](../document.lm2#L58128):**
+**Call shape [`cJSON_GetNumberValue`](../document.lm2#L63807):**
 
 ```lm2
 document\json\cjson\GetNumberValue(input_item)
@@ -1895,8 +1997,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `const_cJSON_ptr_const` | — |
+| `string` | `const_char_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItem ( const cJSON * const object , const char * const string )
@@ -1906,7 +2010,7 @@ Get item "string" from object. Case insensitive.
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_GetObjectItem`](../document.lm2#L58440):**
+**Call shape [`cJSON_GetObjectItem`](../document.lm2#L64065):**
 
 ```lm2
 document\json\cjson\GetObjectItem(input_object input_string)
@@ -1924,8 +2028,10 @@ Source: [cJSON.h:177](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `const_cJSON_ptr_const` | — |
+| `string` | `const_char_ptr_const` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItemCaseSensitive ( const cJSON * const object , const char * const string )
@@ -1933,7 +2039,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItemCaseSensitive ( const cJSON * const 
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_GetObjectItemCaseSensitive`](../document.lm2#L58446):**
+**Call shape [`cJSON_GetObjectItemCaseSensitive`](../document.lm2#L64071):**
 
 ```lm2
 document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
@@ -1953,7 +2059,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_GetStringValue ( const cJSON * const item )
@@ -1963,7 +2071,7 @@ Check item type and return its value
 
 **Native result:** `char *`.
 
-**Call shape [`cJSON_GetStringValue`](../document.lm2#L58138):**
+**Call shape [`cJSON_GetStringValue`](../document.lm2#L63817):**
 
 ```lm2
 document\json\cjson\GetStringValue(input_item)
@@ -1981,8 +2089,10 @@ Source: [cJSON.h:184](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `@const_cJSON` | — |
+| `string` | `const_char_ptr` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_HasObjectItem ( const cJSON * object , const char * string )
@@ -1990,7 +2100,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_HasObjectItem ( const cJSON * object , const c
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_HasObjectItem`](../document.lm2#L58382):**
+**Call shape [`cJSON_HasObjectItem`](../document.lm2#L64394):**
 
 ```lm2
 document\json\cjson\HasObjectItem(input_object input_string)
@@ -2010,7 +2120,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hooks` | `@c.cJSON_Hooks` | — |
+| `hooks` | `@cJSON_Hooks` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_InitHooks ( cJSON_Hooks * hooks )
@@ -2020,7 +2130,7 @@ Supply malloc, realloc and free functions to cJSON
 
 **Native result:** `void`.
 
-**Call shape [`cJSON_InitHooks`](../document.lm2#L58839):**
+**Call shape [`cJSON_InitHooks`](../document.lm2#L64518):**
 
 ```lm2
 document\json\cjson\InitHooks(input_hooks)
@@ -2038,9 +2148,11 @@ Source: [cJSON.h:149](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@c.cJSON` | — |
+| `array` | `@cJSON` | — |
 | `which` | `int` | — |
-| `newitem` | `@c.cJSON` | — |
+| `newitem` | `@cJSON` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_InsertItemInArray ( cJSON * array , int which , cJSON * newitem )
@@ -2050,7 +2162,7 @@ Update array items.
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_InsertItemInArray`](../document.lm2#L58719):**
+**Call shape [`cJSON_InsertItemInArray`](../document.lm2#L64344):**
 
 ```lm2
 document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
@@ -2068,7 +2180,9 @@ Source: [cJSON.h:247](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsArray ( const cJSON * const item )
@@ -2076,7 +2190,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsArray ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsArray`](../document.lm2#L58073):**
+**Call shape [`cJSON_IsArray`](../document.lm2#L63752):**
 
 ```lm2
 document\json\cjson\IsArray(input_item)
@@ -2096,7 +2210,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsBool ( const cJSON * const item )
@@ -2104,7 +2220,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsBool ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsBool`](../document.lm2#L58078):**
+**Call shape [`cJSON_IsBool`](../document.lm2#L63757):**
 
 ```lm2
 document\json\cjson\IsBool(input_item)
@@ -2124,7 +2240,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsFalse ( const cJSON * const item )
@@ -2132,7 +2250,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsFalse ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsFalse`](../document.lm2#L58083):**
+**Call shape [`cJSON_IsFalse`](../document.lm2#L63762):**
 
 ```lm2
 document\json\cjson\IsFalse(input_item)
@@ -2152,7 +2270,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsInvalid ( const cJSON * const item )
@@ -2162,7 +2282,7 @@ These functions check the type of an item
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsInvalid`](../document.lm2#L58089):**
+**Call shape [`cJSON_IsInvalid`](../document.lm2#L63768):**
 
 ```lm2
 document\json\cjson\IsInvalid(input_item)
@@ -2180,7 +2300,9 @@ Source: [cJSON.h:188](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNull ( const cJSON * const item )
@@ -2188,7 +2310,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNull ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsNull`](../document.lm2#L58094):**
+**Call shape [`cJSON_IsNull`](../document.lm2#L63773):**
 
 ```lm2
 document\json\cjson\IsNull(input_item)
@@ -2208,7 +2330,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNumber ( const cJSON * const item )
@@ -2216,7 +2340,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNumber ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsNumber`](../document.lm2#L58099):**
+**Call shape [`cJSON_IsNumber`](../document.lm2#L63778):**
 
 ```lm2
 document\json\cjson\IsNumber(input_item)
@@ -2236,7 +2360,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsObject ( const cJSON * const item )
@@ -2244,7 +2370,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsObject ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsObject`](../document.lm2#L58104):**
+**Call shape [`cJSON_IsObject`](../document.lm2#L63783):**
 
 ```lm2
 document\json\cjson\IsObject(input_item)
@@ -2264,7 +2390,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsRaw ( const cJSON * const item )
@@ -2272,7 +2400,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsRaw ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsRaw`](../document.lm2#L58109):**
+**Call shape [`cJSON_IsRaw`](../document.lm2#L63788):**
 
 ```lm2
 document\json\cjson\IsRaw(input_item)
@@ -2292,7 +2420,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsString ( const cJSON * const item )
@@ -2300,7 +2430,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsString ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsString`](../document.lm2#L58114):**
+**Call shape [`cJSON_IsString`](../document.lm2#L63793):**
 
 ```lm2
 document\json\cjson\IsString(input_item)
@@ -2320,7 +2450,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsTrue ( const cJSON * const item )
@@ -2328,7 +2460,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsTrue ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsTrue`](../document.lm2#L58119):**
+**Call shape [`cJSON_IsTrue`](../document.lm2#L63798):**
 
 ```lm2
 document\json\cjson\IsTrue(input_item)
@@ -2358,7 +2490,7 @@ Minify a strings, remove blank characters(such as ' ', '\t', '\r', '\n') from st
 
 **Native result:** `void`.
 
-**Call shape [`cJSON_Minify`](../document.lm2#L58851):**
+**Call shape [`cJSON_Minify`](../document.lm2#L64530):**
 
 ```lm2
 document\json\cjson\Minify(input_json)
@@ -2376,7 +2508,9 @@ Source: [cJSON.h:263](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `value` | `const_char_ptr` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_Parse ( const char * value )
@@ -2386,7 +2520,7 @@ Supply a block of JSON, and this returns a cJSON object you can interrogate.
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_Parse`](../document.lm2#L58186):**
+**Call shape [`cJSON_Parse`](../document.lm2#L63865):**
 
 ```lm2
 document\json\cjson\Parse(input_value)
@@ -2404,8 +2538,10 @@ Source: [cJSON.h:153](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `value` | `const_char_ptr` | — |
 | `buffer_length` | `size_t` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLength ( const char * value , size_t buffer_length )
@@ -2413,7 +2549,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLength ( const char * value , size_t buf
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_ParseWithLength`](../document.lm2#L58474):**
+**Call shape [`cJSON_ParseWithLength`](../document.lm2#L64111):**
 
 ```lm2
 document\json\cjson\ParseWithLength(input_value input_buffer_length)
@@ -2433,10 +2569,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `value` | `const_char_ptr` | — |
 | `buffer_length` | `size_t` | — |
-| `return_parse_end` | `c.lmx_systems_cjson_readonly_char_e9f0fed220` | — |
-| `require_null_terminated` | `c.cJSON_bool` | — |
+| `return_parse_end` | `const_char_ptr_ptr` | — |
+| `require_null_terminated` | `cJSON_bool` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLengthOpts ( const char * value , size_t buffer_length , const char * * return_parse_end , cJSON_bool require_null_terminated )
@@ -2444,7 +2582,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLengthOpts ( const char * value , size_t
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_ParseWithLengthOpts`](../document.lm2#L58490):**
+**Call shape [`cJSON_ParseWithLengthOpts`](../document.lm2#L64127):**
 
 ```lm2
 document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
@@ -2464,9 +2602,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
-| `return_parse_end` | `c.lmx_systems_cjson_readonly_char_e9f0fed220` | — |
-| `require_null_terminated` | `c.cJSON_bool` | — |
+| `value` | `const_char_ptr` | — |
+| `return_parse_end` | `const_char_ptr_ptr` | — |
+| `require_null_terminated` | `cJSON_bool` | — |
+
+**LMX result type:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithOpts ( const char * value , const char * * return_parse_end , cJSON_bool require_null_terminated )
@@ -2476,7 +2616,7 @@ If you supply a ptr in return_parse_end and parsing fails, then return_parse_end
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_ParseWithOpts`](../document.lm2#L58462):**
+**Call shape [`cJSON_ParseWithOpts`](../document.lm2#L64087):**
 
 ```lm2
 document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
@@ -2494,7 +2634,9 @@ Source: [cJSON.h:157](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `item` | `@const_cJSON` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_Print ( const cJSON * item )
@@ -2524,7 +2666,7 @@ if (buf == NULL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`cJSON_Print`](../document.lm2#L58057):**
+**Call shape [`cJSON_Print`](../document.lm2#L64566):**
 
 ```lm2
 document\json\cjson\Print(input_item)
@@ -2542,9 +2684,11 @@ Source: [cJSON.h:161](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `item` | `@const_cJSON` | — |
 | `prebuffer` | `int` | — |
-| `fmt` | `c.cJSON_bool` | — |
+| `fmt` | `cJSON_bool` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_PrintBuffered ( const cJSON * item , int prebuffer , cJSON_bool fmt )
@@ -2554,7 +2698,7 @@ Render a cJSON entity to text using a buffered strategy. prebuffer is a guess at
 
 **Native result:** `char *`.
 
-**Call shape [`cJSON_PrintBuffered`](../document.lm2#L58411):**
+**Call shape [`cJSON_PrintBuffered`](../document.lm2#L64423):**
 
 ```lm2
 document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
@@ -2572,10 +2716,12 @@ Source: [cJSON.h:165](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `@c.cJSON` | — |
+| `item` | `@cJSON` | — |
 | `buffer` | `@char` | — |
-| `length` | `c.lmx_systems_cjson_readonly_int_90e8d7dc8c` | — |
-| `format` | `c.lmx_systems_cjson_readonly_cJSON_bool_65627fd002` | — |
+| `length` | `const_int` | — |
+| `format` | `const_cJSON_bool` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_PrintPreallocated ( cJSON * item , char * buffer , const int length , const cJSON_bool format )
@@ -2605,7 +2751,7 @@ if (!cJSON_PrintPreallocated(root, buf, (int)len, 1)) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`cJSON_PrintPreallocated`](../document.lm2#L58744):**
+**Call shape [`cJSON_PrintPreallocated`](../document.lm2#L64369):**
 
 ```lm2
 document\json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
@@ -2623,7 +2769,9 @@ Source: [cJSON.h:168](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `item` | `@const_cJSON` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_PrintUnformatted ( const cJSON * item )
@@ -2633,7 +2781,7 @@ Render a cJSON entity to text for transfer/storage without any formatting.
 
 **Native result:** `char *`.
 
-**Call shape [`cJSON_PrintUnformatted`](../document.lm2#L58063):**
+**Call shape [`cJSON_PrintUnformatted`](../document.lm2#L64572):**
 
 ```lm2
 document\json\cjson\PrintUnformatted(input_item)
@@ -2651,9 +2799,11 @@ Source: [cJSON.h:163](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@c.cJSON` | — |
+| `array` | `@cJSON` | — |
 | `which` | `int` | — |
-| `newitem` | `@c.cJSON` | — |
+| `newitem` | `@cJSON` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInArray ( cJSON * array , int which , cJSON * newitem )
@@ -2661,7 +2811,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInArray ( cJSON * array , int which
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_ReplaceItemInArray`](../document.lm2#L58726):**
+**Call shape [`cJSON_ReplaceItemInArray`](../document.lm2#L64351):**
 
 ```lm2
 document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
@@ -2681,9 +2831,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
-| `newitem` | `@c.cJSON` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
+| `newitem` | `@cJSON` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObject ( cJSON * object , const char * string , cJSON * newitem )
@@ -2691,7 +2843,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObject ( cJSON * object , const c
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_ReplaceItemInObject`](../document.lm2#L58662):**
+**Call shape [`cJSON_ReplaceItemInObject`](../document.lm2#L64287):**
 
 ```lm2
 document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
@@ -2711,9 +2863,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
-| `newitem` | `@c.cJSON` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
+| `newitem` | `@cJSON` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObjectCaseSensitive ( cJSON * object , const char * string , cJSON * newitem )
@@ -2721,7 +2875,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObjectCaseSensitive ( cJSON * obj
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_ReplaceItemInObjectCaseSensitive`](../document.lm2#L58669):**
+**Call shape [`cJSON_ReplaceItemInObjectCaseSensitive`](../document.lm2#L64294):**
 
 ```lm2
 document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
@@ -2741,9 +2895,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parent` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `item` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `replacement` | `@c.cJSON` | — |
+| `parent` | `cJSON_ptr_const` | — |
+| `item` | `cJSON_ptr_const` | — |
+| `replacement` | `@cJSON` | — |
+
+**LMX result type:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemViaPointer ( cJSON * const parent , cJSON * const item , cJSON * replacement )
@@ -2751,7 +2907,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemViaPointer ( cJSON * const parent ,
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_ReplaceItemViaPointer`](../document.lm2#L58330):**
+**Call shape [`cJSON_ReplaceItemViaPointer`](../document.lm2#L63889):**
 
 ```lm2
 document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
@@ -2771,8 +2927,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
+| `object` | `@cJSON` | — |
 | `number` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 CJSON_PUBLIC ( double ) cJSON_SetNumberHelper ( cJSON * object , double number )
@@ -2782,7 +2940,7 @@ helper for the cJSON_SetNumberValue macro
 
 **Native result:** `double`.
 
-**Call shape [`cJSON_SetNumberHelper`](../document.lm2#L58682):**
+**Call shape [`cJSON_SetNumberHelper`](../document.lm2#L64307):**
 
 ```lm2
 document\json\cjson\SetNumberHelper(input_object input_number)
@@ -2800,8 +2958,10 @@ Source: [cJSON.h:282](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `valuestring` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `@cJSON` | — |
+| `valuestring` | `const_char_ptr` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_SetValuestring ( cJSON * object , const char * valuestring )
@@ -2811,7 +2971,7 @@ Change the valuestring of a cJSON_String object, only takes effect when type of 
 
 **Native result:** `char *`.
 
-**Call shape [`cJSON_SetValuestring`](../document.lm2#L58618):**
+**Call shape [`cJSON_SetValuestring`](../document.lm2#L64243):**
 
 ```lm2
 document\json\cjson\SetValuestring(input_object input_valuestring)
@@ -2828,6 +2988,8 @@ Source: [cJSON.h:285](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 CJSON_PUBLIC ( const char * ) cJSON_Version ( void )
@@ -2856,7 +3018,7 @@ int CJSON_CDECL main(void)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`cJSON_Version`](../document.lm2#L58761):**
+**Call shape [`cJSON_Version`](../document.lm2#L64440):**
 
 ```lm2
 document\json\cjson\Version()
@@ -2882,7 +3044,7 @@ CJSON_PUBLIC ( void ) cJSON_free ( void * object )
 
 **Native result:** `void`.
 
-**Call shape [`cJSON_free`](../document.lm2#L58799):**
+**Call shape [`cJSON_free`](../document.lm2#L64478):**
 
 ```lm2
 document\json\cjson\free(input_object)
@@ -2904,6 +3066,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 CJSON_PUBLIC ( void * ) cJSON_malloc ( size_t size )
 ```
@@ -2912,7 +3076,7 @@ malloc/free objects using the malloc/free functions that have been set with cJSO
 
 **Native result:** `void *`.
 
-**Call shape [`cJSON_malloc`](../document.lm2#L58862):**
+**Call shape [`cJSON_malloc`](../document.lm2#L64583):**
 
 ```lm2
 document\json\cjson\malloc(input_size)

@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | AHRS structure. |
+| `ahrs` | `const_FusionAhrs_ptr_const` | AHRS structure. |
+
+**LMX result type:** `FusionVector`.
 
 ```c
 FusionVector FusionAhrsGetEarthAcceleration ( const FusionAhrs * const ahrs )
@@ -23,7 +25,7 @@ Returns the earth acceleration.
 
 **Result:** Earth acceleration in g.
 
-**Call shape [`FusionAhrsGetEarthAcceleration`](../sensor.lm2#L81):**
+**Call shape [`FusionAhrsGetEarthAcceleration`](../sensor.lm2#L181):**
 
 ```lm2
 sensor\fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
@@ -41,7 +43,9 @@ Source: [FusionAhrs.c:506](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | AHRS structure. |
+| `ahrs` | `const_FusionAhrs_ptr_const` | AHRS structure. |
+
+**LMX result type:** `FusionAhrsFlags`.
 
 ```c
 FusionAhrsFlags FusionAhrsGetFlags ( const FusionAhrs * const ahrs )
@@ -51,7 +55,7 @@ Returns the flags.
 
 **Result:** Flags.
 
-**Call shape [`FusionAhrsGetFlags`](../sensor.lm2#L48):**
+**Call shape [`FusionAhrsGetFlags`](../sensor.lm2#L148):**
 
 ```lm2
 sensor\fusion\FusionAhrsGetFlags(input_ahrs)
@@ -69,7 +73,9 @@ Source: [FusionAhrs.c:553](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | AHRS structure. |
+| `ahrs` | `const_FusionAhrs_ptr_const` | AHRS structure. |
+
+**LMX result type:** `FusionVector`.
 
 ```c
 FusionVector FusionAhrsGetGravity ( const FusionAhrs * const ahrs )
@@ -79,7 +85,7 @@ Returns the direction of gravity.
 
 **Result:** Direction of gravity as a unit vector.
 
-**Call shape [`FusionAhrsGetGravity`](../sensor.lm2#L88):**
+**Call shape [`FusionAhrsGetGravity`](../sensor.lm2#L188):**
 
 ```lm2
 sensor\fusion\FusionAhrsGetGravity(input_ahrs)
@@ -97,7 +103,9 @@ Source: [FusionAhrs.c:488](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | AHRS structure. |
+| `ahrs` | `const_FusionAhrs_ptr_const` | AHRS structure. |
+
+**LMX result type:** `FusionAhrsInternalStates`.
 
 ```c
 FusionAhrsInternalStates FusionAhrsGetInternalStates ( const FusionAhrs * const ahrs )
@@ -107,7 +115,7 @@ Returns the internal states.
 
 **Result:** Internal states.
 
-**Call shape [`FusionAhrsGetInternalStates`](../sensor.lm2#L59):**
+**Call shape [`FusionAhrsGetInternalStates`](../sensor.lm2#L159):**
 
 ```lm2
 sensor\fusion\FusionAhrsGetInternalStates(input_ahrs)
@@ -125,7 +133,9 @@ Source: [FusionAhrs.c:536](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | AHRS structure. |
+| `ahrs` | `const_FusionAhrs_ptr_const` | AHRS structure. |
+
+**LMX result type:** `FusionVector`.
 
 ```c
 FusionVector FusionAhrsGetLinearAcceleration ( const FusionAhrs * const ahrs )
@@ -135,7 +145,7 @@ Returns the linear acceleration.
 
 **Result:** Linear acceleration in g.
 
-**Call shape [`FusionAhrsGetLinearAcceleration`](../sensor.lm2#L95):**
+**Call shape [`FusionAhrsGetLinearAcceleration`](../sensor.lm2#L195):**
 
 ```lm2
 sensor\fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
@@ -153,7 +163,9 @@ Source: [FusionAhrs.c:497](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | AHRS structure. |
+| `ahrs` | `const_FusionAhrs_ptr_const` | AHRS structure. |
+
+**LMX result type:** `FusionQuaternion`.
 
 ```c
 FusionQuaternion FusionAhrsGetQuaternion ( const FusionAhrs * const ahrs )
@@ -163,7 +175,7 @@ Returns the quaternion.
 
 **Result:** Quaternion.
 
-**Call shape [`FusionAhrsGetQuaternion`](../sensor.lm2#L70):**
+**Call shape [`FusionAhrsGetQuaternion`](../sensor.lm2#L170):**
 
 ```lm2
 sensor\fusion\FusionAhrsGetQuaternion(input_ahrs)
@@ -181,7 +193,7 @@ Source: [FusionAhrs.c:470](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
+| `ahrs` | `FusionAhrs_ptr_const` | AHRS structure. |
 
 ```c
 void FusionAhrsInitialise ( FusionAhrs * const ahrs )
@@ -191,7 +203,7 @@ Initialises the AHRS structure.
 
 **Native result:** `void`.
 
-**Call shape [`FusionAhrsInitialise`](../sensor.lm2#L13):**
+**Call shape [`FusionAhrsInitialise`](../sensor.lm2#L43):**
 
 ```lm2
 sensor\fusion\FusionAhrsInitialise(input_ahrs)
@@ -209,7 +221,7 @@ Source: [FusionAhrs.c:65](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
+| `ahrs` | `FusionAhrs_ptr_const` | AHRS structure. |
 
 ```c
 void FusionAhrsRestart ( FusionAhrs * const ahrs )
@@ -219,7 +231,7 @@ Restarts the AHRS algorithm.
 
 **Native result:** `void`.
 
-**Call shape [`FusionAhrsRestart`](../sensor.lm2#L19):**
+**Call shape [`FusionAhrsRestart`](../sensor.lm2#L49):**
 
 ```lm2
 sensor\fusion\FusionAhrsRestart(input_ahrs)
@@ -237,8 +249,8 @@ Source: [FusionAhrs.c:113](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
-| `heading` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Heading in degrees. |
+| `ahrs` | `FusionAhrs_ptr_const` | AHRS structure. |
+| `heading` | `const_float` | Heading in degrees. |
 
 ```c
 void FusionAhrsSetHeading ( FusionAhrs * const ahrs , const float heading )
@@ -248,7 +260,7 @@ Sets the heading.
 
 **Native result:** `void`.
 
-**Call shape [`FusionAhrsSetHeading`](../sensor.lm2#L446):**
+**Call shape [`FusionAhrsSetHeading`](../sensor.lm2#L628):**
 
 ```lm2
 sensor\fusion\FusionAhrsSetHeading(input_ahrs input_heading)
@@ -266,8 +278,8 @@ Source: [FusionAhrs.c:568](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
-| `quaternion` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
+| `ahrs` | `FusionAhrs_ptr_const` | AHRS structure. |
+| `quaternion` | `const_FusionQuaternion` | Quaternion. |
 
 ```c
 void FusionAhrsSetQuaternion ( FusionAhrs * const ahrs , const FusionQuaternion quaternion )
@@ -277,7 +289,7 @@ Sets the quaternion.
 
 **Native result:** `void`.
 
-**Call shape [`FusionAhrsSetQuaternion`](../sensor.lm2#L470):**
+**Call shape [`FusionAhrsSetQuaternion`](../sensor.lm2#L570):**
 
 ```lm2
 sensor\fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
@@ -295,8 +307,8 @@ Source: [FusionAhrs.c:479](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
-| `samplePeriod` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Sample period in seconds. |
+| `ahrs` | `FusionAhrs_ptr_const` | AHRS structure. |
+| `samplePeriod` | `const_float` | Sample period in seconds. |
 
 ```c
 void FusionAhrsSetSamplePeriod ( FusionAhrs * const ahrs , const float samplePeriod )
@@ -306,7 +318,7 @@ Sets the sample period. The sample period must be approximately equal to the cur
 
 **Native result:** `void`.
 
-**Call shape [`FusionAhrsSetSamplePeriod`](../sensor.lm2#L458):**
+**Call shape [`FusionAhrsSetSamplePeriod`](../sensor.lm2#L640):**
 
 ```lm2
 sensor\fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
@@ -324,8 +336,8 @@ Source: [FusionAhrs.c:102](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
-| `settings` | `c.lmx_control_extra_fusion_readonly_FusionAhrsSettings_const_71a079b46e` | Settings. |
+| `ahrs` | `FusionAhrs_ptr_const` | AHRS structure. |
+| `settings` | `const_FusionAhrsSettings_ptr_const` | Settings. |
 
 ```c
 void FusionAhrsSetSettings ( FusionAhrs * const ahrs , const FusionAhrsSettings * const settings )
@@ -335,7 +347,7 @@ Sets the settings.
 
 **Native result:** `void`.
 
-**Call shape [`FusionAhrsSetSettings`](../sensor.lm2#L388):**
+**Call shape [`FusionAhrsSetSettings`](../sensor.lm2#L558):**
 
 ```lm2
 sensor\fusion\FusionAhrsSetSettings(input_ahrs input_settings)
@@ -353,7 +365,7 @@ Source: [FusionAhrs.c:74](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
+| `ahrs` | `FusionAhrs_ptr_const` | AHRS structure. |
 
 ```c
 void FusionAhrsSkipStartup ( FusionAhrs * const ahrs )
@@ -363,7 +375,7 @@ Skips startup. This function is intended to be called before the first algorithm
 
 **Native result:** `void`.
 
-**Call shape [`FusionAhrsSkipStartup`](../sensor.lm2#L26):**
+**Call shape [`FusionAhrsSkipStartup`](../sensor.lm2#L56):**
 
 ```lm2
 sensor\fusion\FusionAhrsSkipStartup(input_ahrs)
@@ -381,10 +393,10 @@ Source: [FusionAhrs.c:137](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
-| `gyroscope` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Gyroscope in degrees per second. |
-| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Accelerometer in g. |
-| `magnetometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Magnetometer in any calibrated units. |
+| `ahrs` | `FusionAhrs_ptr_const` | AHRS structure. |
+| `gyroscope` | `const_FusionVector` | Gyroscope in degrees per second. |
+| `accelerometer` | `const_FusionVector` | Accelerometer in g. |
+| `magnetometer` | `const_FusionVector` | Magnetometer in any calibrated units. |
 
 ```c
 void FusionAhrsUpdate ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer , const FusionVector magnetometer )
@@ -394,7 +406,7 @@ Updates the AHRS algorithm using the gyroscope, accelerometer, and magnetometer.
 
 **Native result:** `void`.
 
-**Call shape [`FusionAhrsUpdate`](../sensor.lm2#L404):**
+**Call shape [`FusionAhrsUpdate`](../sensor.lm2#L600):**
 
 ```lm2
 sensor\fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer input_magnetometer)
@@ -412,10 +424,10 @@ Source: [FusionAhrs.c:147](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
-| `gyroscope` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Gyroscope in degrees per second. |
-| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Accelerometer in g. |
-| `heading` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Heading in degrees. |
+| `ahrs` | `FusionAhrs_ptr_const` | AHRS structure. |
+| `gyroscope` | `const_FusionVector` | Gyroscope in degrees per second. |
+| `accelerometer` | `const_FusionVector` | Accelerometer in g. |
+| `heading` | `const_float` | Heading in degrees. |
 
 ```c
 void FusionAhrsUpdateExternalHeading ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer , const float heading )
@@ -425,7 +437,7 @@ Updates the AHRS algorithm using the gyroscope, accelerometer, and an external m
 
 **Native result:** `void`.
 
-**Call shape [`FusionAhrsUpdateExternalHeading`](../sensor.lm2#L420):**
+**Call shape [`FusionAhrsUpdateExternalHeading`](../sensor.lm2#L616):**
 
 ```lm2
 sensor\fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_accelerometer input_heading)
@@ -443,9 +455,9 @@ Source: [FusionAhrs.c:442](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
-| `gyroscope` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Gyroscope in degrees per second. |
-| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Accelerometer in g. |
+| `ahrs` | `FusionAhrs_ptr_const` | AHRS structure. |
+| `gyroscope` | `const_FusionVector` | Gyroscope in degrees per second. |
+| `accelerometer` | `const_FusionVector` | Accelerometer in g. |
 
 ```c
 void FusionAhrsUpdateNoMagnetometer ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer )
@@ -455,7 +467,7 @@ Updates the AHRS algorithm using the gyroscope and accelerometer.
 
 **Native result:** `void`.
 
-**Call shape [`FusionAhrsUpdateNoMagnetometer`](../sensor.lm2#L434):**
+**Call shape [`FusionAhrsUpdateNoMagnetometer`](../sensor.lm2#L584):**
 
 ```lm2
 sensor\fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_accelerometer)
@@ -473,7 +485,9 @@ Source: [FusionAhrs.c:427](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Value. |
+| `value` | `const_float` | Value. |
+
+**LMX result type:** `float`.
 
 ```c
 static FUSION_INLINE float FusionArcSin ( const float value )
@@ -483,7 +497,7 @@ Returns the arc sine of a value. Out of range values are clamped to avoid a NaN 
 
 **Result:** Arc sine of the value.
 
-**Call shape [`FusionArcSin`](../sensor.lm2#L364):**
+**Call shape [`FusionArcSin`](../sensor.lm2#L534):**
 
 ```lm2
 sensor\fusion\FusionArcSin(input_value)
@@ -501,7 +515,9 @@ Source: [FusionMath.h:139](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bias` | `c.lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931` | Bias structure. |
+| `bias` | `const_FusionBias_ptr_const` | Bias structure. |
+
+**LMX result type:** `FusionVector`.
 
 ```c
 FusionVector FusionBiasGetOffset ( const FusionBias * const bias )
@@ -511,7 +527,7 @@ Returns the gyroscope offset.
 
 **Result:** Gyroscope offset in degrees per second.
 
-**Call shape [`FusionBiasGetOffset`](../sensor.lm2#L107):**
+**Call shape [`FusionBiasGetOffset`](../sensor.lm2#L227):**
 
 ```lm2
 sensor\fusion\FusionBiasGetOffset(input_bias)
@@ -529,7 +545,7 @@ Source: [FusionBias.c:85](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | Bias structure. |
+| `bias` | `FusionBias_ptr_const` | Bias structure. |
 
 ```c
 void FusionBiasInitialise ( FusionBias * const bias )
@@ -539,7 +555,7 @@ Initialises the bias structure.
 
 **Native result:** `void`.
 
-**Call shape [`FusionBiasInitialise`](../sensor.lm2#L36):**
+**Call shape [`FusionBiasInitialise`](../sensor.lm2#L76):**
 
 ```lm2
 sensor\fusion\FusionBiasInitialise(input_bias)
@@ -557,8 +573,8 @@ Source: [FusionBias.c:33](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | Bias structure. |
-| `offset` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Gyroscope offset in degrees per second. |
+| `bias` | `FusionBias_ptr_const` | Bias structure. |
+| `offset` | `const_FusionVector` | Gyroscope offset in degrees per second. |
 
 ```c
 void FusionBiasSetOffset ( FusionBias * const bias , const FusionVector offset )
@@ -568,7 +584,7 @@ Sets the gyroscope offset.
 
 **Native result:** `void`.
 
-**Call shape [`FusionBiasSetOffset`](../sensor.lm2#L497):**
+**Call shape [`FusionBiasSetOffset`](../sensor.lm2#L679):**
 
 ```lm2
 sensor\fusion\FusionBiasSetOffset(input_bias input_offset)
@@ -586,8 +602,8 @@ Source: [FusionBias.c:94](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | Bias structure. |
-| `settings` | `c.lmx_control_extra_fusion_readonly_FusionBiasSettings_const_959e74f37f` | Settings. |
+| `bias` | `FusionBias_ptr_const` | Bias structure. |
+| `settings` | `const_FusionBiasSettings_ptr_const` | Settings. |
 
 ```c
 void FusionBiasSetSettings ( FusionBias * const bias , const FusionBiasSettings * const settings )
@@ -597,7 +613,7 @@ Sets the settings.
 
 **Native result:** `void`.
 
-**Call shape [`FusionBiasSetSettings`](../sensor.lm2#L509):**
+**Call shape [`FusionBiasSetSettings`](../sensor.lm2#L667):**
 
 ```lm2
 sensor\fusion\FusionBiasSetSettings(input_bias input_settings)
@@ -615,8 +631,10 @@ Source: [FusionBias.c:43](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | Bias structure. |
-| `gyroscope` | `c.FusionVector` | Gyroscope in degrees per second. |
+| `bias` | `FusionBias_ptr_const` | Bias structure. |
+| `gyroscope` | `FusionVector` | Gyroscope in degrees per second. |
+
+**LMX result type:** `FusionVector`.
 
 ```c
 FusionVector FusionBiasUpdate ( FusionBias * const bias , FusionVector gyroscope )
@@ -626,7 +644,7 @@ Updates the bias algorithm and returns the offset-corrected gyroscope. This func
 
 **Result:** Offset-corrected gyroscope in degrees per second.
 
-**Call shape [`FusionBiasUpdate`](../sensor.lm2#L485):**
+**Call shape [`FusionBiasUpdate`](../sensor.lm2#L655):**
 
 ```lm2
 sensor\fusion\FusionBiasUpdate(input_bias input_gyroscope)
@@ -644,9 +662,11 @@ Source: [FusionBias.c:54](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Accelerometer in any calibrated units. |
-| `magnetometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Magnetometer in any calibrated units. |
-| `convention` | `c.lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a` | Earth axes convention. |
+| `accelerometer` | `const_FusionVector` | Accelerometer in any calibrated units. |
+| `magnetometer` | `const_FusionVector` | Magnetometer in any calibrated units. |
+| `convention` | `const_FusionConvention` | Earth axes convention. |
+
+**LMX result type:** `float`.
 
 ```c
 float FusionCompass ( const FusionVector accelerometer , const FusionVector magnetometer , const FusionConvention convention )
@@ -656,7 +676,7 @@ Calculates magnetic heading.
 
 **Result:** Magnetic heading in degrees.
 
-**Call shape [`FusionCompass`](../sensor.lm2#L643):**
+**Call shape [`FusionCompass`](../sensor.lm2#L799):**
 
 ```lm2
 sensor\fusion\FusionCompass(input_accelerometer input_magnetometer input_convention)
@@ -674,7 +694,9 @@ Source: [FusionCompass.c:16](https://github.com/xioTechnologies/Fusion/blob/a8d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `convention` | `c.lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a` | Earth axes convention. |
+| `convention` | `const_FusionConvention` | Earth axes convention. |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * FusionConventionToString ( const FusionConvention convention )
@@ -684,7 +706,7 @@ Returns a string representation of the earth axes convention.
 
 **Result:** String representation of the earth axes convention.
 
-**Call shape [`FusionConventionToString`](../sensor.lm2#L119):**
+**Call shape [`FusionConventionToString`](../sensor.lm2#L249):**
 
 ```lm2
 sensor\fusion\FusionConventionToString(input_convention)
@@ -702,7 +724,9 @@ Source: [FusionConvention.c:15](https://github.com/xioTechnologies/Fusion/blob/a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `degrees` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Degrees. |
+| `degrees` | `const_float` | Degrees. |
+
+**LMX result type:** `float`.
 
 ```c
 static FUSION_INLINE float FusionDegreesToRadians ( const float degrees )
@@ -720,7 +744,7 @@ sensor\fusion\FusionDegreesToRadians(180.0)
 
 Source-grounded example from the component help. Expected result: 3.141592653589793. Execution: NOT_RUN.
 
-**Call shape [`FusionDegreesToRadians`](../sensor.lm2#L342):**
+**Call shape [`FusionDegreesToRadians`](../sensor.lm2#L512):**
 
 ```lm2
 sensor\fusion\FusionDegreesToRadians(input_degrees)
@@ -738,7 +762,9 @@ Source: [FusionMath.h:118](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Operand. |
+| `x` | `const_float` | Operand. |
+
+**LMX result type:** `float`.
 
 ```c
 static FUSION_INLINE float FusionFastInverseSqrt ( const float x )
@@ -748,7 +774,7 @@ Calculates the reciprocal of the square root. See https://pizer.wordpress.com/20
 
 **Result:** Reciprocal of the square root of x.
 
-**Call shape [`FusionFastInverseSqrt`](../sensor.lm2#L376):**
+**Call shape [`FusionFastInverseSqrt`](../sensor.lm2#L546):**
 
 ```lm2
 sensor\fusion\FusionFastInverseSqrt(input_x)
@@ -766,8 +792,10 @@ Source: [FusionMath.h:160](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Matrix. |
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
+| `m` | `const_FusionMatrix` | Matrix. |
+| `v` | `const_FusionVector` | Vector. |
+
+**LMX result type:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionMatrixMultiply ( const FusionMatrix m , const FusionVector v )
@@ -777,7 +805,7 @@ Returns the multiplication of a matrix and a vector: M * v.
 
 **Result:** Multiplication of a matrix and a vector.
 
-**Call shape [`FusionMatrixMultiply`](../sensor.lm2#L523):**
+**Call shape [`FusionMatrixMultiply`](../sensor.lm2#L693):**
 
 ```lm2
 sensor\fusion\FusionMatrixMultiply(input_m input_v)
@@ -795,8 +823,10 @@ Source: [FusionMath.h:506](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Matrix. |
-| `s` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Scalar. |
+| `m` | `const_FusionMatrix` | Matrix. |
+| `s` | `const_float` | Scalar. |
+
+**LMX result type:** `FusionMatrix`.
 
 ```c
 static FUSION_INLINE FusionMatrix FusionMatrixScale ( const FusionMatrix m , const float s )
@@ -806,7 +836,7 @@ Returns a scaled matrix.
 
 **Result:** Scaled matrix.
 
-**Call shape [`FusionMatrixScale`](../sensor.lm2#L537):**
+**Call shape [`FusionMatrixScale`](../sensor.lm2#L707):**
 
 ```lm2
 sensor\fusion\FusionMatrixScale(input_m input_s)
@@ -824,10 +854,12 @@ Source: [FusionMath.h:483](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uncalibrated` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Uncalibrated gyroscope or accelerometer. |
-| `misalignment` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Misalignment matrix. |
-| `sensitivity` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Sensitivity. |
-| `offset` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Offset. |
+| `uncalibrated` | `const_FusionVector` | Uncalibrated gyroscope or accelerometer. |
+| `misalignment` | `const_FusionMatrix` | Misalignment matrix. |
+| `sensitivity` | `const_FusionVector` | Sensitivity. |
+| `offset` | `const_FusionVector` | Offset. |
+
+**LMX result type:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionModelInertial ( const FusionVector uncalibrated , const FusionMatrix misalignment , const FusionVector sensitivity , const FusionVector offset )
@@ -837,7 +869,7 @@ Gyroscope and accelerometer sensor model.
 
 **Result:** Calibrated gyroscope or accelerometer.
 
-**Call shape [`FusionModelInertial`](../sensor.lm2#L599):**
+**Call shape [`FusionModelInertial`](../sensor.lm2#L769):**
 
 ```lm2
 sensor\fusion\FusionModelInertial(input_uncalibrated input_misalignment input_sensitivity input_offset)
@@ -855,9 +887,11 @@ Source: [FusionModel.h:19](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uncalibrated` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Uncalibrated magnetometer. |
-| `softIronMatrix` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Soft-iron matrix. |
-| `hardIronOffset` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Hard-iron offset. |
+| `uncalibrated` | `const_FusionVector` | Uncalibrated magnetometer. |
+| `softIronMatrix` | `const_FusionMatrix` | Soft-iron matrix. |
+| `hardIronOffset` | `const_FusionVector` | Hard-iron offset. |
+
+**LMX result type:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionModelMagnetic ( const FusionVector uncalibrated , const FusionMatrix softIronMatrix , const FusionVector hardIronOffset )
@@ -867,7 +901,7 @@ Magnetometer sensor model.
 
 **Result:** Calibrated magnetometer.
 
-**Call shape [`FusionModelMagnetic`](../sensor.lm2#L581):**
+**Call shape [`FusionModelMagnetic`](../sensor.lm2#L751):**
 
 ```lm2
 sensor\fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_hardIronOffset)
@@ -885,8 +919,10 @@ Source: [FusionModel.h:31](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion a. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion b. |
+| `a` | `const_FusionQuaternion` | Quaternion a. |
+| `b` | `const_FusionQuaternion` | Quaternion b. |
+
+**LMX result type:** `FusionQuaternion`.
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionAdd ( const FusionQuaternion a , const FusionQuaternion b )
@@ -896,7 +932,7 @@ Returns the sum of two quaternions.
 
 **Result:** Sum of two quaternions.
 
-**Call shape [`FusionQuaternionAdd`](../sensor.lm2#L133):**
+**Call shape [`FusionQuaternionAdd`](../sensor.lm2#L283):**
 
 ```lm2
 sensor\fusion\FusionQuaternionAdd(input_a input_b)
@@ -914,8 +950,10 @@ Source: [FusionMath.h:341](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion a. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion b. |
+| `a` | `const_FusionQuaternion` | Quaternion a. |
+| `b` | `const_FusionQuaternion` | Quaternion b. |
+
+**LMX result type:** `FusionQuaternion`.
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionHadamard ( const FusionQuaternion a , const FusionQuaternion b )
@@ -925,7 +963,7 @@ Returns the Hadamard (element-wise) product.
 
 **Result:** Hadamard (element-wise) product.
 
-**Call shape [`FusionQuaternionHadamard`](../sensor.lm2#L141):**
+**Call shape [`FusionQuaternionHadamard`](../sensor.lm2#L291):**
 
 ```lm2
 sensor\fusion\FusionQuaternionHadamard(input_a input_b)
@@ -943,7 +981,9 @@ Source: [FusionMath.h:386](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
+| `q` | `const_FusionQuaternion` | Quaternion. |
+
+**LMX result type:** `float`.
 
 ```c
 static FUSION_INLINE float FusionQuaternionNorm ( const FusionQuaternion q )
@@ -953,7 +993,7 @@ Returns the quaternion norm.
 
 **Result:** Quaternion norm.
 
-**Call shape [`FusionQuaternionNorm`](../sensor.lm2#L193):**
+**Call shape [`FusionQuaternionNorm`](../sensor.lm2#L343):**
 
 ```lm2
 sensor\fusion\FusionQuaternionNorm(input_q)
@@ -971,7 +1011,9 @@ Source: [FusionMath.h:458](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
+| `q` | `const_FusionQuaternion` | Quaternion. |
+
+**LMX result type:** `float`.
 
 ```c
 static FUSION_INLINE float FusionQuaternionNormSquared ( const FusionQuaternion q )
@@ -981,7 +1023,7 @@ Returns the quaternion norm squared.
 
 **Result:** Quaternion norm squared.
 
-**Call shape [`FusionQuaternionNormSquared`](../sensor.lm2#L200):**
+**Call shape [`FusionQuaternionNormSquared`](../sensor.lm2#L350):**
 
 ```lm2
 sensor\fusion\FusionQuaternionNormSquared(input_q)
@@ -999,7 +1041,9 @@ Source: [FusionMath.h:449](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
+| `q` | `const_FusionQuaternion` | Quaternion. |
+
+**LMX result type:** `FusionQuaternion`.
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionNormalise ( const FusionQuaternion q )
@@ -1009,7 +1053,7 @@ Returns the normalised quaternion.
 
 **Result:** Normalised quaternion.
 
-**Call shape [`FusionQuaternionNormalise`](../sensor.lm2#L182):**
+**Call shape [`FusionQuaternionNormalise`](../sensor.lm2#L332):**
 
 ```lm2
 sensor\fusion\FusionQuaternionNormalise(input_q)
@@ -1027,8 +1071,10 @@ Source: [FusionMath.h:467](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion a. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion b. |
+| `a` | `const_FusionQuaternion` | Quaternion a. |
+| `b` | `const_FusionQuaternion` | Quaternion b. |
+
+**LMX result type:** `FusionQuaternion`.
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionProduct ( const FusionQuaternion a , const FusionQuaternion b )
@@ -1038,7 +1084,7 @@ Returns the quaternion product: a * b.
 
 **Result:** Quaternion product.
 
-**Call shape [`FusionQuaternionProduct`](../sensor.lm2#L149):**
+**Call shape [`FusionQuaternionProduct`](../sensor.lm2#L299):**
 
 ```lm2
 sensor\fusion\FusionQuaternionProduct(input_a input_b)
@@ -1056,8 +1102,10 @@ Source: [FusionMath.h:404](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
-| `s` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Scalar. |
+| `q` | `const_FusionQuaternion` | Quaternion. |
+| `s` | `const_float` | Scalar. |
+
+**LMX result type:** `FusionQuaternion`.
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionScale ( const FusionQuaternion q , const float s )
@@ -1067,7 +1115,7 @@ Returns a scaled quaternion.
 
 **Result:** Scaled quaternion.
 
-**Call shape [`FusionQuaternionScale`](../sensor.lm2#L565):**
+**Call shape [`FusionQuaternionScale`](../sensor.lm2#L735):**
 
 ```lm2
 sensor\fusion\FusionQuaternionScale(input_q input_s)
@@ -1085,7 +1133,9 @@ Source: [FusionMath.h:359](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
+| `q` | `const_FusionQuaternion` | Quaternion. |
+
+**LMX result type:** `float`.
 
 ```c
 static FUSION_INLINE float FusionQuaternionSum ( const FusionQuaternion q )
@@ -1095,7 +1145,7 @@ Returns the sum of the elements.
 
 **Result:** Sum of the elements.
 
-**Call shape [`FusionQuaternionSum`](../sensor.lm2#L207):**
+**Call shape [`FusionQuaternionSum`](../sensor.lm2#L357):**
 
 ```lm2
 sensor\fusion\FusionQuaternionSum(input_q)
@@ -1113,7 +1163,9 @@ Source: [FusionMath.h:377](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
+| `q` | `const_FusionQuaternion` | Quaternion. |
+
+**LMX result type:** `FusionEuler`.
 
 ```c
 static FUSION_INLINE FusionEuler FusionQuaternionToEuler ( const FusionQuaternion q )
@@ -1126,7 +1178,7 @@ Page 168.
 
 **Result:** Euler angles.
 
-**Call shape [`FusionQuaternionToEuler`](../sensor.lm2#L160):**
+**Call shape [`FusionQuaternionToEuler`](../sensor.lm2#L310):**
 
 ```lm2
 sensor\fusion\FusionQuaternionToEuler(input_q)
@@ -1144,7 +1196,9 @@ Source: [FusionMath.h:562](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
+| `q` | `const_FusionQuaternion` | Quaternion. |
+
+**LMX result type:** `FusionMatrix`.
 
 ```c
 static FUSION_INLINE FusionMatrix FusionQuaternionToMatrix ( const FusionQuaternion q )
@@ -1157,7 +1211,7 @@ Page 168. The matrix is the transpose of that shown in the book.
 
 **Result:** Rotation matrix.
 
-**Call shape [`FusionQuaternionToMatrix`](../sensor.lm2#L171):**
+**Call shape [`FusionQuaternionToMatrix`](../sensor.lm2#L321):**
 
 ```lm2
 sensor\fusion\FusionQuaternionToMatrix(input_q)
@@ -1175,8 +1229,10 @@ Source: [FusionMath.h:530](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
+| `q` | `const_FusionQuaternion` | Quaternion. |
+| `v` | `const_FusionVector` | Vector. |
+
+**LMX result type:** `FusionQuaternion`.
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionVectorProduct ( const FusionQuaternion q , const FusionVector v )
@@ -1186,7 +1242,7 @@ Returns the quaternion-vector product: q * v. The vector is treated as a quatern
 
 **Result:** Quaternion-vector product.
 
-**Call shape [`FusionQuaternionVectorProduct`](../sensor.lm2#L551):**
+**Call shape [`FusionQuaternionVectorProduct`](../sensor.lm2#L721):**
 
 ```lm2
 sensor\fusion\FusionQuaternionVectorProduct(input_q input_v)
@@ -1204,7 +1260,9 @@ Source: [FusionMath.h:426](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `radians` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Radians. |
+| `radians` | `const_float` | Radians. |
+
+**LMX result type:** `float`.
 
 ```c
 static FUSION_INLINE float FusionRadiansToDegrees ( const float radians )
@@ -1214,7 +1272,7 @@ Converts radians to degrees.
 
 **Result:** Degrees.
 
-**Call shape [`FusionRadiansToDegrees`](../sensor.lm2#L353):**
+**Call shape [`FusionRadiansToDegrees`](../sensor.lm2#L523):**
 
 ```lm2
 sensor\fusion\FusionRadiansToDegrees(input_radians)
@@ -1232,8 +1290,10 @@ Source: [FusionMath.h:127](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sensor` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Sensor. |
-| `alignment` | `c.lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98` | Alignment. |
+| `sensor` | `const_FusionVector` | Sensor. |
+| `alignment` | `const_FusionRemapAlignment` | Alignment. |
+
+**LMX result type:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionRemap ( const FusionVector sensor , const FusionRemapAlignment alignment )
@@ -1243,7 +1303,7 @@ Remaps the sensor axes to the body frame.
 
 **Result:** Sensor remapped to the body frame.
 
-**Call shape [`FusionRemap`](../sensor.lm2#L613):**
+**Call shape [`FusionRemap`](../sensor.lm2#L783):**
 
 ```lm2
 sensor\fusion\FusionRemap(input_sensor input_alignment)
@@ -1261,7 +1321,9 @@ Source: [FusionRemap.h:60](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `alignment` | `c.lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98` | Alignment. |
+| `alignment` | `const_FusionRemapAlignment` | Alignment. |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * FusionRemapAlignmentToString ( const FusionRemapAlignment alignment )
@@ -1271,7 +1333,7 @@ Returns a string representation of the alignment.
 
 **Result:** String representation of the alignment.
 
-**Call shape [`FusionRemapAlignmentToString`](../sensor.lm2#L219):**
+**Call shape [`FusionRemapAlignmentToString`](../sensor.lm2#L379):**
 
 ```lm2
 sensor\fusion\FusionRemapAlignmentToString(input_alignment)
@@ -1289,8 +1351,10 @@ Source: [FusionRemap.c:15](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector a. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector b. |
+| `a` | `const_FusionVector` | Vector a. |
+| `b` | `const_FusionVector` | Vector b. |
+
+**LMX result type:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorAdd ( const FusionVector a , const FusionVector b )
@@ -1300,7 +1364,7 @@ Returns the sum of two vectors.
 
 **Result:** Sum of two vectors.
 
-**Call shape [`FusionVectorAdd`](../sensor.lm2#L233):**
+**Call shape [`FusionVectorAdd`](../sensor.lm2#L403):**
 
 ```lm2
 sensor\fusion\FusionVectorAdd(input_a input_b)
@@ -1318,8 +1382,10 @@ Source: [FusionMath.h:203](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector a. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector b. |
+| `a` | `const_FusionVector` | Vector a. |
+| `b` | `const_FusionVector` | Vector b. |
+
+**LMX result type:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorCross ( const FusionVector a , const FusionVector b )
@@ -1329,7 +1395,7 @@ Returns the cross product: a cross b.
 
 **Result:** Cross product.
 
-**Call shape [`FusionVectorCross`](../sensor.lm2#L241):**
+**Call shape [`FusionVectorCross`](../sensor.lm2#L411):**
 
 ```lm2
 sensor\fusion\FusionVectorCross(input_a input_b)
@@ -1347,8 +1413,10 @@ Source: [FusionMath.h:280](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector a. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector b. |
+| `a` | `const_FusionVector` | Vector a. |
+| `b` | `const_FusionVector` | Vector b. |
+
+**LMX result type:** `float`.
 
 ```c
 static FUSION_INLINE float FusionVectorDot ( const FusionVector a , const FusionVector b )
@@ -1358,7 +1426,7 @@ Returns the dot product.
 
 **Result:** Dot product.
 
-**Call shape [`FusionVectorDot`](../sensor.lm2#L283):**
+**Call shape [`FusionVectorDot`](../sensor.lm2#L440):**
 
 ```lm2
 sensor\fusion\FusionVectorDot(input_a input_b)
@@ -1376,8 +1444,10 @@ Source: [FusionMath.h:297](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector a. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector b. |
+| `a` | `const_FusionVector` | Vector a. |
+| `b` | `const_FusionVector` | Vector b. |
+
+**LMX result type:** `native_bool`.
 
 ```c
 static FUSION_INLINE bool FusionVectorEqual ( const FusionVector a , const FusionVector b )
@@ -1387,7 +1457,7 @@ Returns true if the vectors are equal.
 
 **Result:** True if the vectors are equal.
 
-**Call shape [`FusionVectorEqual`](../sensor.lm2#L270):**
+**Call shape [`FusionVectorEqual`](../sensor.lm2#L453):**
 
 ```lm2
 sensor\fusion\FusionVectorEqual(input_a input_b)
@@ -1405,8 +1475,10 @@ Source: [FusionMath.h:191](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector a. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector b. |
+| `a` | `const_FusionVector` | Vector a. |
+| `b` | `const_FusionVector` | Vector b. |
+
+**LMX result type:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorHadamard ( const FusionVector a , const FusionVector b )
@@ -1416,7 +1488,7 @@ Returns the Hadamard (element-wise) product.
 
 **Result:** Hadamard (element-wise) product.
 
-**Call shape [`FusionVectorHadamard`](../sensor.lm2#L249):**
+**Call shape [`FusionVectorHadamard`](../sensor.lm2#L419):**
 
 ```lm2
 sensor\fusion\FusionVectorHadamard(input_a input_b)
@@ -1434,7 +1506,9 @@ Source: [FusionMath.h:263](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
+| `v` | `const_FusionVector` | Vector. |
+
+**LMX result type:** `native_bool`.
 
 ```c
 static FUSION_INLINE bool FusionVectorIsZero ( const FusionVector v )
@@ -1444,7 +1518,7 @@ Returns true if the vector is zero.
 
 **Result:** True if the vector is zero.
 
-**Call shape [`FusionVectorIsZero`](../sensor.lm2#L305):**
+**Call shape [`FusionVectorIsZero`](../sensor.lm2#L500):**
 
 ```lm2
 sensor\fusion\FusionVectorIsZero(input_v)
@@ -1462,7 +1536,9 @@ Source: [FusionMath.h:182](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
+| `v` | `const_FusionVector` | Vector. |
+
+**LMX result type:** `float`.
 
 ```c
 static FUSION_INLINE float FusionVectorNorm ( const FusionVector v )
@@ -1472,7 +1548,7 @@ Returns the vector magnitude.
 
 **Result:** Vector magnitude.
 
-**Call shape [`FusionVectorNorm`](../sensor.lm2#L316):**
+**Call shape [`FusionVectorNorm`](../sensor.lm2#L475):**
 
 ```lm2
 sensor\fusion\FusionVectorNorm(input_v)
@@ -1490,7 +1566,9 @@ Source: [FusionMath.h:316](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
+| `v` | `const_FusionVector` | Vector. |
+
+**LMX result type:** `float`.
 
 ```c
 static FUSION_INLINE float FusionVectorNormSquared ( const FusionVector v )
@@ -1500,7 +1578,7 @@ Returns the vector magnitude squared.
 
 **Result:** Vector magnitude squared.
 
-**Call shape [`FusionVectorNormSquared`](../sensor.lm2#L323):**
+**Call shape [`FusionVectorNormSquared`](../sensor.lm2#L482):**
 
 ```lm2
 sensor\fusion\FusionVectorNormSquared(input_v)
@@ -1518,7 +1596,9 @@ Source: [FusionMath.h:307](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
+| `v` | `const_FusionVector` | Vector. |
+
+**LMX result type:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorNormalise ( const FusionVector v )
@@ -1528,7 +1608,7 @@ Returns the normalised vector.
 
 **Result:** Normalised vector.
 
-**Call shape [`FusionVectorNormalise`](../sensor.lm2#L294):**
+**Call shape [`FusionVectorNormalise`](../sensor.lm2#L464):**
 
 ```lm2
 sensor\fusion\FusionVectorNormalise(input_v)
@@ -1546,8 +1626,10 @@ Source: [FusionMath.h:325](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
-| `s` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Scalar. |
+| `v` | `const_FusionVector` | Vector. |
+| `s` | `const_float` | Scalar. |
+
+**LMX result type:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorScale ( const FusionVector v , const float s )
@@ -1557,7 +1639,7 @@ Returns a scaled vector.
 
 **Result:** Scaled vector.
 
-**Call shape [`FusionVectorScale`](../sensor.lm2#L627):**
+**Call shape [`FusionVectorScale`](../sensor.lm2#L813):**
 
 ```lm2
 sensor\fusion\FusionVectorScale(input_v input_s)
@@ -1575,8 +1657,10 @@ Source: [FusionMath.h:237](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector a. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector b. |
+| `a` | `const_FusionVector` | Vector a. |
+| `b` | `const_FusionVector` | Vector b. |
+
+**LMX result type:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorSubtract ( const FusionVector a , const FusionVector b )
@@ -1586,7 +1670,7 @@ Returns the subtraction of two vectors: a - b.
 
 **Result:** Subtraction of two vectors.
 
-**Call shape [`FusionVectorSubtract`](../sensor.lm2#L257):**
+**Call shape [`FusionVectorSubtract`](../sensor.lm2#L427):**
 
 ```lm2
 sensor\fusion\FusionVectorSubtract(input_a input_b)
@@ -1604,7 +1688,9 @@ Source: [FusionMath.h:220](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
+| `v` | `const_FusionVector` | Vector. |
+
+**LMX result type:** `float`.
 
 ```c
 static FUSION_INLINE float FusionVectorSum ( const FusionVector v )
@@ -1614,7 +1700,7 @@ Returns the sum of the elements.
 
 **Result:** Sum of the elements.
 
-**Call shape [`FusionVectorSum`](../sensor.lm2#L330):**
+**Call shape [`FusionVectorSum`](../sensor.lm2#L489):**
 
 ```lm2
 sensor\fusion\FusionVectorSum(input_v)

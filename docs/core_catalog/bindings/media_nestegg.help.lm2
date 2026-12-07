@@ -4,6 +4,7 @@ C99Help_media_nestegg:
     []char: component "media:nestegg"
     []char: revision "2026-12-06"
     []char: adapterFile "video.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/media_nestegg.lmx"
     []char: methodGuide "help/media_nestegg.md#method-capi_10edd758cdb5fa82"
     Brief:
@@ -44,7 +45,7 @@ C99Help_media_nestegg:
     ---
     Examples:
         usage:
-            c.lmx_media_nestegg_unsigned_char_const_8f1b2a25b8: buffer
+            const_uchar_ptr: buffer
             size_t: length
             return: int
             run:
@@ -58,11 +59,11 @@ C99Help_media_nestegg:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Four zero bytes do not begin a WebM EBML header."
         behavior:
-            c.lmx_media_nestegg_unsigned_char_const_8f1b2a25b8: buffer
+            const_uchar_ptr: buffer
             size_t: length
             return: int
             check:
-                c.lmx_media_nestegg_unsigned_char_const_8f1b2a25b8: input00_00 buffer
+                const_uchar_ptr: input00_00 buffer
                 size_t: input00_01 length
                 int: actual00 C99Help_media_nestegg\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (0)

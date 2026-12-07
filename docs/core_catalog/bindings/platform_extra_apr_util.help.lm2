@@ -4,6 +4,7 @@ C99Help_platform_extra_apr_util:
     []char: component "platform_extra:apr_util"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/platform_extra_apr_util.lmx"
     []char: methodGuide "help/platform_extra_apr_util.md#method-capi_4995926417c4fdcd"
     Brief:

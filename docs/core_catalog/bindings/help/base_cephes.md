@@ -15,6 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_acos ( double x )
 ```
@@ -42,6 +44,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_acosh ( double x )
@@ -75,13 +79,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `bi` | `@double` | — |
 | `bip` | `@double` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int lmx_cephes_airy ( double x , double * ai , double * aip , double * bi , double * bip )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_cephes_airy`](../math.lm2#L683):**
+**Call shape [`lmx_cephes_airy`](../math.lm2#L693):**
 
 ```lm2
 math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
@@ -102,6 +108,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_asin ( double x )
@@ -131,6 +139,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `xx` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_asinh ( double xx )
 ```
@@ -158,6 +168,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_atan ( double x )
@@ -188,6 +200,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `y` | `double` | — |
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_atan2 ( double y , double x )
 ```
@@ -215,6 +229,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_atanh ( double x )
@@ -246,13 +262,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `n` | `int` | — |
 | `p` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_bdtr ( int k , int n , double p )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_bdtr`](../math.lm2#L843):**
+**Call shape [`lmx_cephes_bdtr`](../math.lm2#L853):**
 
 ```lm2
 math\cephes\bdtr(input_k input_n input_p)
@@ -276,13 +294,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `n` | `int` | — |
 | `p` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_bdtrc ( int k , int n , double p )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_bdtrc`](../math.lm2#L850):**
+**Call shape [`lmx_cephes_bdtrc`](../math.lm2#L860):**
 
 ```lm2
 math\cephes\bdtrc(input_k input_n input_p)
@@ -306,13 +326,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `n` | `int` | — |
 | `y` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_bdtri ( int k , int n , double y )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_bdtri`](../math.lm2#L884):**
+**Call shape [`lmx_cephes_bdtri`](../math.lm2#L894):**
 
 ```lm2
 math\cephes\bdtri(input_k input_n input_y)
@@ -334,6 +356,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `a` | `double` | — |
 | `b` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_beta ( double a , double b )
@@ -365,6 +389,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `b` | `double` | — |
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_btdtr ( double a , double b , double x )
 ```
@@ -391,7 +417,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_cabs ( lmx_cephes_complex * z )
@@ -399,7 +427,7 @@ extern double lmx_cephes_cabs ( lmx_cephes_complex * z )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_cabs`](../math.lm2#L970):**
+**Call shape [`lmx_cephes_cabs`](../math.lm2#L990):**
 
 ```lm2
 math\cephes\cabs(input_z)
@@ -419,8 +447,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cacos ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -428,7 +456,7 @@ extern void lmx_cephes_cacos ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cacos`](../math.lm2#L980):**
+**Call shape [`lmx_cephes_cacos`](../math.lm2#L1000):**
 
 ```lm2
 math\cephes\cacos(input_z input_w)
@@ -448,8 +476,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cacosh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -457,7 +485,7 @@ extern void lmx_cephes_cacosh ( lmx_cephes_complex * z , lmx_cephes_complex * w 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cacosh`](../math.lm2#L986):**
+**Call shape [`lmx_cephes_cacosh`](../math.lm2#L1006):**
 
 ```lm2
 math\cephes\cacosh(input_z input_w)
@@ -477,9 +505,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.lmx_cephes_complex` | — |
-| `b` | `@c.lmx_cephes_complex` | — |
-| `c` | `@c.lmx_cephes_complex` | — |
+| `a` | `@lmx_cephes_complex` | — |
+| `b` | `@lmx_cephes_complex` | — |
+| `c` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cadd ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )
@@ -487,7 +515,7 @@ extern void lmx_cephes_cadd ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cadd`](../math.lm2#L928):**
+**Call shape [`lmx_cephes_cadd`](../math.lm2#L948):**
 
 ```lm2
 math\cephes\cadd(input_a input_b input_c)
@@ -507,8 +535,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_casin ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -516,7 +544,7 @@ extern void lmx_cephes_casin ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_casin`](../math.lm2#L992):**
+**Call shape [`lmx_cephes_casin`](../math.lm2#L1012):**
 
 ```lm2
 math\cephes\casin(input_z input_w)
@@ -536,8 +564,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_casinh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -545,7 +573,7 @@ extern void lmx_cephes_casinh ( lmx_cephes_complex * z , lmx_cephes_complex * w 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_casinh`](../math.lm2#L998):**
+**Call shape [`lmx_cephes_casinh`](../math.lm2#L1018):**
 
 ```lm2
 math\cephes\casinh(input_z input_w)
@@ -565,8 +593,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_catan ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -574,7 +602,7 @@ extern void lmx_cephes_catan ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_catan`](../math.lm2#L1004):**
+**Call shape [`lmx_cephes_catan`](../math.lm2#L1024):**
 
 ```lm2
 math\cephes\catan(input_z input_w)
@@ -594,8 +622,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_catanh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -603,7 +631,7 @@ extern void lmx_cephes_catanh ( lmx_cephes_complex * z , lmx_cephes_complex * w 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_catanh`](../math.lm2#L1010):**
+**Call shape [`lmx_cephes_catanh`](../math.lm2#L1030):**
 
 ```lm2
 math\cephes\catanh(input_z input_w)
@@ -624,6 +652,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_cbrt ( double x )
@@ -651,8 +681,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_ccos ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -660,7 +690,7 @@ extern void lmx_cephes_ccos ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_ccos`](../math.lm2#L1016):**
+**Call shape [`lmx_cephes_ccos`](../math.lm2#L1036):**
 
 ```lm2
 math\cephes\ccos(input_z input_w)
@@ -680,8 +710,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_ccosh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -689,7 +719,7 @@ extern void lmx_cephes_ccosh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_ccosh`](../math.lm2#L1022):**
+**Call shape [`lmx_cephes_ccosh`](../math.lm2#L1042):**
 
 ```lm2
 math\cephes\ccosh(input_z input_w)
@@ -709,8 +739,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_ccot ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -718,7 +748,7 @@ extern void lmx_cephes_ccot ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_ccot`](../math.lm2#L1028):**
+**Call shape [`lmx_cephes_ccot`](../math.lm2#L1048):**
 
 ```lm2
 math\cephes\ccot(input_z input_w)
@@ -738,9 +768,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.lmx_cephes_complex` | — |
-| `b` | `@c.lmx_cephes_complex` | — |
-| `c` | `@c.lmx_cephes_complex` | — |
+| `a` | `@lmx_cephes_complex` | — |
+| `b` | `@lmx_cephes_complex` | — |
+| `c` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cdiv ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )
@@ -748,7 +778,7 @@ extern void lmx_cephes_cdiv ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cdiv`](../math.lm2#L935):**
+**Call shape [`lmx_cephes_cdiv`](../math.lm2#L955):**
 
 ```lm2
 math\cephes\cdiv(input_a input_b input_c)
@@ -769,6 +799,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_ceil ( double x )
@@ -796,8 +828,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cexp ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -805,7 +837,7 @@ extern void lmx_cephes_cexp ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cexp`](../math.lm2#L1034):**
+**Call shape [`lmx_cephes_cexp`](../math.lm2#L1054):**
 
 ```lm2
 math\cephes\cexp(input_z input_w)
@@ -829,13 +861,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `array` | `@double` | — |
 | `n` | `int` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_chbevl ( double x , double * array , int n )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_chbevl`](../math.lm2#L645):**
+**Call shape [`lmx_cephes_chbevl`](../math.lm2#L655):**
 
 ```lm2
 math\cephes\chbevl(input_x input_array input_n)
@@ -857,6 +891,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `df` | `double` | — |
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_chdtr ( double df , double x )
@@ -887,6 +923,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `df` | `double` | — |
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_chdtrc ( double df , double x )
 ```
@@ -916,6 +954,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `df` | `double` | — |
 | `y` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_chdtri ( double df , double y )
 ```
@@ -942,8 +982,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_clog ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -951,7 +991,7 @@ extern void lmx_cephes_clog ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_clog`](../math.lm2#L1040):**
+**Call shape [`lmx_cephes_clog`](../math.lm2#L1060):**
 
 ```lm2
 math\cephes\clog(input_z input_w)
@@ -980,7 +1020,7 @@ extern void lmx_cephes_cmov ( void * a , void * b )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cmov`](../math.lm2#L907):**
+**Call shape [`lmx_cephes_cmov`](../math.lm2#L917):**
 
 ```lm2
 math\cephes\cmov(input_a input_b)
@@ -1000,9 +1040,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.lmx_cephes_complex` | — |
-| `b` | `@c.lmx_cephes_complex` | — |
-| `c` | `@c.lmx_cephes_complex` | — |
+| `a` | `@lmx_cephes_complex` | — |
+| `b` | `@lmx_cephes_complex` | — |
+| `c` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cmul ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )
@@ -1010,7 +1050,7 @@ extern void lmx_cephes_cmul ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cmul`](../math.lm2#L942):**
+**Call shape [`lmx_cephes_cmul`](../math.lm2#L962):**
 
 ```lm2
 math\cephes\cmul(input_a input_b input_c)
@@ -1030,7 +1070,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.lmx_cephes_complex` | — |
+| `a` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cneg ( lmx_cephes_complex * a )
@@ -1038,7 +1078,7 @@ extern void lmx_cephes_cneg ( lmx_cephes_complex * a )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cneg`](../math.lm2#L916):**
+**Call shape [`lmx_cephes_cneg`](../math.lm2#L936):**
 
 ```lm2
 math\cephes\cneg(input_a)
@@ -1059,6 +1099,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_cos ( double x )
@@ -1088,6 +1130,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_cosdg ( double x )
 ```
@@ -1115,6 +1159,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_cosh ( double x )
@@ -1144,6 +1190,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_cosm1 ( double x )
 ```
@@ -1171,6 +1219,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_cot ( double x )
@@ -1200,6 +1250,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_cotdg ( double x )
 ```
@@ -1226,9 +1278,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.lmx_cephes_complex` | — |
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `a` | `@lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cpow ( lmx_cephes_complex * a , lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -1236,7 +1288,7 @@ extern void lmx_cephes_cpow ( lmx_cephes_complex * a , lmx_cephes_complex * z , 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cpow`](../math.lm2#L961):**
+**Call shape [`lmx_cephes_cpow`](../math.lm2#L981):**
 
 ```lm2
 math\cephes\cpow(input_a input_z input_w)
@@ -1256,8 +1308,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_csin ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -1265,7 +1317,7 @@ extern void lmx_cephes_csin ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_csin`](../math.lm2#L1046):**
+**Call shape [`lmx_cephes_csin`](../math.lm2#L1066):**
 
 ```lm2
 math\cephes\csin(input_z input_w)
@@ -1285,8 +1337,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_csinh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -1294,7 +1346,7 @@ extern void lmx_cephes_csinh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_csinh`](../math.lm2#L1052):**
+**Call shape [`lmx_cephes_csinh`](../math.lm2#L1072):**
 
 ```lm2
 math\cephes\csinh(input_z input_w)
@@ -1314,8 +1366,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_csqrt ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -1323,7 +1375,7 @@ extern void lmx_cephes_csqrt ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_csqrt`](../math.lm2#L1058):**
+**Call shape [`lmx_cephes_csqrt`](../math.lm2#L1078):**
 
 ```lm2
 math\cephes\csqrt(input_z input_w)
@@ -1343,9 +1395,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.lmx_cephes_complex` | — |
-| `b` | `@c.lmx_cephes_complex` | — |
-| `c` | `@c.lmx_cephes_complex` | — |
+| `a` | `@lmx_cephes_complex` | — |
+| `b` | `@lmx_cephes_complex` | — |
+| `c` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_csub ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )
@@ -1353,7 +1405,7 @@ extern void lmx_cephes_csub ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_csub`](../math.lm2#L949):**
+**Call shape [`lmx_cephes_csub`](../math.lm2#L969):**
 
 ```lm2
 math\cephes\csub(input_a input_b input_c)
@@ -1373,8 +1425,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_ctan ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -1382,7 +1434,7 @@ extern void lmx_cephes_ctan ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_ctan`](../math.lm2#L1064):**
+**Call shape [`lmx_cephes_ctan`](../math.lm2#L1084):**
 
 ```lm2
 math\cephes\ctan(input_z input_w)
@@ -1402,8 +1454,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_ctanh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -1411,7 +1463,7 @@ extern void lmx_cephes_ctanh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_ctanh`](../math.lm2#L1070):**
+**Call shape [`lmx_cephes_ctanh`](../math.lm2#L1090):**
 
 ```lm2
 math\cephes\ctanh(input_z input_w)
@@ -1433,13 +1485,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `a` | `@double` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int lmx_cephes_drand ( double * a )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_cephes_drand`](../math.lm2#L1080):**
+**Call shape [`lmx_cephes_drand`](../math.lm2#L927):**
 
 ```lm2
 math\cephes\drand(input_a)
@@ -1460,6 +1514,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_erf ( double x )
@@ -1497,6 +1553,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `a` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_erfc ( double a )
 ```
@@ -1524,6 +1582,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_exp ( double x )
@@ -1553,6 +1613,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_exp10 ( double x )
 ```
@@ -1581,6 +1643,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_exp2 ( double x )
 ```
@@ -1608,6 +1672,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_expm1 ( double x )
@@ -1638,13 +1704,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `x` | `double` | — |
 | `sign` | `int` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_expx2 ( double x , int sign )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_expx2`](../math.lm2#L631):**
+**Call shape [`lmx_cephes_expx2`](../math.lm2#L641):**
 
 ```lm2
 math\cephes\expx2(input_x input_sign)
@@ -1665,6 +1733,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_fabs ( double x )
@@ -1696,13 +1766,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `ib` | `int` | — |
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_fdtr ( int ia , int ib , double x )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_fdtr`](../math.lm2#L810):**
+**Call shape [`lmx_cephes_fdtr`](../math.lm2#L820):**
 
 ```lm2
 math\cephes\fdtr(input_ia input_ib input_x)
@@ -1726,13 +1798,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `ib` | `int` | — |
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_fdtrc ( int ia , int ib , double x )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_fdtrc`](../math.lm2#L817):**
+**Call shape [`lmx_cephes_fdtrc`](../math.lm2#L827):**
 
 ```lm2
 math\cephes\fdtrc(input_ia input_ib input_x)
@@ -1756,13 +1830,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `ib` | `int` | — |
 | `y` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_fdtri ( int ia , int ib , double y )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_fdtri`](../math.lm2#L830):**
+**Call shape [`lmx_cephes_fdtri`](../math.lm2#L840):**
 
 ```lm2
 math\cephes\fdtri(input_ia input_ib input_y)
@@ -1783,6 +1859,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_floor ( double x )
@@ -1813,13 +1891,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `x` | `double` | — |
 | `pw2` | `@int` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_frexp ( double x , int * pw2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_frexp`](../math.lm2#L695):**
+**Call shape [`lmx_cephes_frexp`](../math.lm2#L705):**
 
 ```lm2
 math\cephes\frexp(input_x input_pw2)
@@ -1840,6 +1920,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_gamma ( double x )
@@ -1871,6 +1953,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `b` | `double` | — |
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_gdtr ( double a , double b , double x )
 ```
@@ -1900,6 +1984,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_gdtrc ( double a , double b , double x )
@@ -1933,13 +2019,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `type` | `int` | — |
 | `err` | `@double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_hyp2f0 ( double a , double b , double x , int type , double * err )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_hyp2f0`](../math.lm2#L597):**
+**Call shape [`lmx_cephes_hyp2f0`](../math.lm2#L607):**
 
 ```lm2
 math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
@@ -1963,6 +2051,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `b` | `double` | — |
 | `c` | `double` | — |
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_hyp2f1 ( double a , double b , double c , double x )
@@ -1994,6 +2084,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `b` | `double` | — |
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_hyperg ( double a , double b , double x )
 ```
@@ -2023,6 +2115,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `x` | `double` | — |
 | `y` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_hypot ( double x , double y )
 ```
@@ -2050,6 +2144,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_i0 ( double x )
@@ -2079,6 +2175,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_i0e ( double x )
 ```
@@ -2107,6 +2205,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_i1 ( double x )
 ```
@@ -2134,6 +2234,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_i1e ( double x )
@@ -2164,6 +2266,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `a` | `double` | — |
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_igam ( double a , double x )
 ```
@@ -2193,6 +2297,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `a` | `double` | — |
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_igamc ( double a , double x )
 ```
@@ -2221,6 +2327,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `a` | `double` | — |
 | `y0` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_igami ( double a , double y0 )
@@ -2252,6 +2360,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `bb` | `double` | — |
 | `xx` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_incbet ( double aa , double bb , double xx )
 ```
@@ -2282,6 +2392,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `bb` | `double` | — |
 | `yy0` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_incbi ( double aa , double bb , double yy0 )
 ```
@@ -2310,6 +2422,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int lmx_cephes_isfinite ( double x )
 ```
@@ -2337,6 +2451,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int lmx_cephes_isnan ( double x )
@@ -2367,6 +2483,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `v` | `double` | — |
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_iv ( double v , double x )
 ```
@@ -2395,6 +2513,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_j0 ( double x )
 ```
@@ -2422,6 +2542,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_j1 ( double x )
@@ -2452,13 +2574,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `n` | `int` | — |
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_jn ( int n , double x )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_jn`](../math.lm2#L790):**
+**Call shape [`lmx_cephes_jn`](../math.lm2#L800):**
 
 ```lm2
 math\cephes\jn(input_n input_x)
@@ -2480,6 +2604,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `n` | `double` | — |
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_jv ( double n , double x )
@@ -2509,6 +2635,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_k0 ( double x )
 ```
@@ -2536,6 +2664,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_k0e ( double x )
@@ -2565,6 +2695,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_k1 ( double x )
 ```
@@ -2592,6 +2724,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_k1e ( double x )
@@ -2622,13 +2756,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `nn` | `int` | — |
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_kn ( int nn , double x )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_kn`](../math.lm2#L768):**
+**Call shape [`lmx_cephes_kn`](../math.lm2#L778):**
 
 ```lm2
 math\cephes\kn(input_nn input_x)
@@ -2649,6 +2785,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_kolmogi ( double p )
@@ -2677,6 +2815,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `y` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_kolmogorov ( double y )
@@ -2707,6 +2847,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `a` | `double` | — |
 | `b` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_lbeta ( double a , double b )
 ```
@@ -2736,13 +2878,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `x` | `double` | — |
 | `pw2` | `int` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_ldexp ( double x , int pw2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_ldexp`](../math.lm2#L620):**
+**Call shape [`lmx_cephes_ldexp`](../math.lm2#L630):**
 
 ```lm2
 math\cephes\ldexp(input_x input_pw2)
@@ -2763,6 +2907,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_lgam ( double x )
@@ -2792,6 +2938,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_log ( double x )
 ```
@@ -2819,6 +2967,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_log10 ( double x )
@@ -2848,6 +2998,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_log1p ( double x )
 ```
@@ -2875,6 +3027,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_log2 ( double x )
@@ -2905,13 +3059,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `name` | `@char` | — |
 | `code` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int lmx_cephes_mtherr ( char * name , int code )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_cephes_mtherr`](../math.lm2#L896):**
+**Call shape [`lmx_cephes_mtherr`](../math.lm2#L906):**
 
 ```lm2
 math\cephes\mtherr(input_name input_code)
@@ -2935,13 +3091,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `n` | `int` | — |
 | `p` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_nbdtr ( int k , int n , double p )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_nbdtr`](../math.lm2#L857):**
+**Call shape [`lmx_cephes_nbdtr`](../math.lm2#L867):**
 
 ```lm2
 math\cephes\nbdtr(input_k input_n input_p)
@@ -2965,13 +3123,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `n` | `int` | — |
 | `p` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_nbdtrc ( int k , int n , double p )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_nbdtrc`](../math.lm2#L864):**
+**Call shape [`lmx_cephes_nbdtrc`](../math.lm2#L874):**
 
 ```lm2
 math\cephes\nbdtrc(input_k input_n input_p)
@@ -2995,13 +3155,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `n` | `int` | — |
 | `p` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_nbdtri ( int k , int n , double p )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_nbdtri`](../math.lm2#L871):**
+**Call shape [`lmx_cephes_nbdtri`](../math.lm2#L881):**
 
 ```lm2
 math\cephes\nbdtri(input_k input_n input_p)
@@ -3022,6 +3184,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_ndtr ( double a )
@@ -3050,6 +3214,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `y0` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_ndtri ( double y0 )
@@ -3083,13 +3249,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `x` | `double` | — |
 | `err` | `@double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_onef2 ( double a , double b , double c , double x , double * err )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_onef2`](../math.lm2#L570):**
+**Call shape [`lmx_cephes_onef2`](../math.lm2#L580):**
 
 ```lm2
 math\cephes\onef2(input_a input_b input_c input_x input_err)
@@ -3113,13 +3281,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `coef` | `@double` | — |
 | `N` | `int` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_p1evl ( double x , double * coef , int N )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_p1evl`](../math.lm2#L658):**
+**Call shape [`lmx_cephes_p1evl`](../math.lm2#L668):**
 
 ```lm2
 math\cephes\p1evl(input_x input_coef input_N)
@@ -3142,13 +3312,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `k` | `int` | — |
 | `m` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_pdtr ( int k , double m )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_pdtr`](../math.lm2#L707):**
+**Call shape [`lmx_cephes_pdtr`](../math.lm2#L717):**
 
 ```lm2
 math\cephes\pdtr(input_k input_m)
@@ -3171,13 +3343,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `k` | `int` | — |
 | `m` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_pdtrc ( int k , double m )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_pdtrc`](../math.lm2#L713):**
+**Call shape [`lmx_cephes_pdtrc`](../math.lm2#L723):**
 
 ```lm2
 math\cephes\pdtrc(input_k input_m)
@@ -3200,13 +3374,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `k` | `int` | — |
 | `y` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_pdtri ( int k , double y )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_pdtri`](../math.lm2#L746):**
+**Call shape [`lmx_cephes_pdtri`](../math.lm2#L756):**
 
 ```lm2
 math\cephes\pdtri(input_k input_y)
@@ -3230,13 +3406,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `coef` | `@double` | — |
 | `N` | `int` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_polevl ( double x , double * coef , int N )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_polevl`](../math.lm2#L665):**
+**Call shape [`lmx_cephes_polevl`](../math.lm2#L675):**
 
 ```lm2
 math\cephes\polevl(input_x input_coef input_N)
@@ -3258,6 +3436,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 | `y` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_pow ( double x , double y )
@@ -3288,13 +3468,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `x` | `double` | — |
 | `nn` | `int` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_powi ( double x , int nn )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_powi`](../math.lm2#L609):**
+**Call shape [`lmx_cephes_powi`](../math.lm2#L619):**
 
 ```lm2
 math\cephes\powi(input_x input_nn)
@@ -3315,6 +3497,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_psi ( double x )
@@ -3346,6 +3530,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `m` | `double` | — |
 | `s` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_radian ( double d , double m , double s )
 ```
@@ -3373,6 +3559,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_round ( double x )
@@ -3402,6 +3590,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int lmx_cephes_signbit ( double x )
 ```
@@ -3429,6 +3619,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_sin ( double x )
@@ -3458,6 +3650,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_sindg ( double x )
 ```
@@ -3485,6 +3679,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_sinh ( double x )
@@ -3515,13 +3711,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `n` | `int` | — |
 | `e` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_smirnov ( int n , double e )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_smirnov`](../math.lm2#L757):**
+**Call shape [`lmx_cephes_smirnov`](../math.lm2#L767):**
 
 ```lm2
 math\cephes\smirnov(input_n input_e)
@@ -3544,13 +3742,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `n` | `int` | — |
 | `p` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_smirnovi ( int n , double p )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_smirnovi`](../math.lm2#L779):**
+**Call shape [`lmx_cephes_smirnovi`](../math.lm2#L789):**
 
 ```lm2
 math\cephes\smirnovi(input_n input_p)
@@ -3571,6 +3771,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_sqrt ( double x )
@@ -3601,13 +3803,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `k` | `int` | — |
 | `t` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_stdtr ( int k , double t )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_stdtr`](../math.lm2#L735):**
+**Call shape [`lmx_cephes_stdtr`](../math.lm2#L745):**
 
 ```lm2
 math\cephes\stdtr(input_k input_t)
@@ -3630,13 +3834,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `k` | `int` | — |
 | `p` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_stdtri ( int k , double p )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_stdtri`](../math.lm2#L724):**
+**Call shape [`lmx_cephes_stdtri`](../math.lm2#L734):**
 
 ```lm2
 math\cephes\stdtri(input_k input_p)
@@ -3658,6 +3864,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `v` | `double` | — |
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_struve ( double v , double x )
@@ -3687,6 +3895,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_tan ( double x )
 ```
@@ -3715,6 +3925,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_tandg ( double x )
 ```
@@ -3742,6 +3954,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_tanh ( double x )
@@ -3775,13 +3989,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `x` | `double` | — |
 | `err` | `@double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_threef0 ( double a , double b , double c , double x , double * err )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_threef0`](../math.lm2#L579):**
+**Call shape [`lmx_cephes_threef0`](../math.lm2#L589):**
 
 ```lm2
 math\cephes\threef0(input_a input_b input_c input_x input_err)
@@ -3802,6 +4018,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_y0 ( double x )
@@ -3830,6 +4048,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_y1 ( double x )
@@ -3860,13 +4080,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `n` | `int` | — |
 | `x` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 extern double lmx_cephes_yn ( int n , double x )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_yn`](../math.lm2#L796):**
+**Call shape [`lmx_cephes_yn`](../math.lm2#L806):**
 
 ```lm2
 math\cephes\yn(input_n input_x)
@@ -3888,6 +4110,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `v` | `double` | — |
 | `x` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double lmx_cephes_yv ( double v , double x )

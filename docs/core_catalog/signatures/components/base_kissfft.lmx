@@ -4,38 +4,38 @@
 C99Signatures_base_kissfft:
     Facades:
         kfc_cleanup :: math\transform\kissfft\none\empty_to_void
-        kfc_fft :: math\transform\kissfft\mixed_int_c_lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77_ref_c_kiss_fft_cpx\nfft_fin_fout_to_void
-        kfc_ifft :: math\transform\kissfft\mixed_int_c_lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77_ref_c_kiss_fft_cpx\nfft_fin_fout_to_void
-        kiss_fft :: math\transform\kissfft\mixed_c_kiss_fft_cfg_c_lmx_base_kissfft_readonly_kiss_fft_cpx_f68f83_2206efb4d030\cfg_fin_fout_to_void
-        kiss_fft_alloc :: math\transform\kissfft\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_c_kiss_fft_cfg
+        kfc_fft :: math\transform\kissfft\mixed_int_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\nfft_fin_fout_to_void
+        kfc_ifft :: math\transform\kissfft\mixed_int_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\nfft_fin_fout_to_void
+        kiss_fft :: math\transform\kissfft\mixed_kiss_fft_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\cfg_fin_fout_to_void
+        kiss_fft_alloc :: math\transform\kissfft\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_kiss_fft_cfg
         kiss_fft_cleanup :: math\transform\kissfft\none\empty_to_void
         kiss_fft_next_fast_size :: math\transform\kissfft\int\n
-        kiss_fft_stride :: math\transform\kissfft\mixed_c_kiss_fft_cfg_c_lmx_base_kissfft_readonly_kiss_fft_cpx_f68f83_b777951eb79e\cfg_fin_fout_fin_stride_to_void
-        kiss_fftnd :: math\transform\kissfft\mixed_c_kiss_fftnd_cfg_c_lmx_base_kissfft_readonly_kiss_fft_cpx_f68f_ea2e8257cbbf\cfg_fin_fout_to_void
-        kiss_fftnd_alloc :: math\transform\kissfft\mixed_c_lmx_base_kissfft_readonly_int_a8f883e564_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_c_kiss_fftnd_cfg
-        kiss_fftndr :: math\transform\kissfft\mixed_c_kiss_fftndr_cfg_c_lmx_base_kissfft_readonly_kiss_fft_scalar_18e1d8c46c51\cfg_timedata_freqdata_to_void
-        kiss_fftndr_alloc :: math\transform\kissfft\mixed_c_lmx_base_kissfft_readonly_int_a8f883e564_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_c_kiss_fftndr_cfg
-        kiss_fftndri :: math\transform\kissfft\mixed_c_kiss_fftndr_cfg_c_lmx_base_kissfft_readonly_kiss_fft_cpx_f68_ecefe53d9700\cfg_freqdata_timedata_to_void
-        kiss_fftr :: math\transform\kissfft\mixed_c_kiss_fftr_cfg_c_lmx_base_kissfft_readonly_kiss_fft_scalar_8d_e6ef236a3b3f\cfg_timedata_freqdata_to_void
-        kiss_fftr_alloc :: math\transform\kissfft\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_c_kiss_fftr_cfg
-        kiss_fftri :: math\transform\kissfft\mixed_c_kiss_fftr_cfg_c_lmx_base_kissfft_readonly_kiss_fft_cpx_f68f8_4bdcffcff4d3\cfg_freqdata_timedata_to_void
+        kiss_fft_stride :: math\transform\kissfft\mixed_kiss_fft_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx_int\cfg_fin_fout_fin_stride_to_void
+        kiss_fftnd :: math\transform\kissfft\mixed_kiss_fftnd_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\cfg_fin_fout_to_void
+        kiss_fftnd_alloc :: math\transform\kissfft\mixed_const_int_ptr_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_kiss_fftnd_cfg
+        kiss_fftndr :: math\transform\kissfft\mixed_kiss_fftndr_cfg_ref_const_kiss_fft_scalar_ref_kiss_fft_cpx\cfg_timedata_freqdata_to_void
+        kiss_fftndr_alloc :: math\transform\kissfft\mixed_const_int_ptr_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_kiss_fftndr_cfg
+        kiss_fftndri :: math\transform\kissfft\mixed_kiss_fftndr_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_scalar\cfg_freqdata_timedata_to_void
+        kiss_fftr :: math\transform\kissfft\mixed_kiss_fftr_cfg_ref_const_kiss_fft_scalar_ref_kiss_fft_cpx\cfg_timedata_freqdata_to_void
+        kiss_fftr_alloc :: math\transform\kissfft\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_kiss_fftr_cfg
+        kiss_fftri :: math\transform\kissfft\mixed_kiss_fftr_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_scalar\cfg_freqdata_timedata_to_void
     Native:
         kfc_cleanup :: math\transform\kissfft\none\empty_to_void
-        kfc_fft :: math\transform\kissfft\mixed_int_c_lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77_ref_c_kiss_fft_cpx\nfft_fin_fout_to_void
-        kfc_ifft :: math\transform\kissfft\mixed_int_c_lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77_ref_c_kiss_fft_cpx\nfft_fin_fout_to_void
-        kiss_fft :: math\transform\kissfft\mixed_c_kiss_fft_cfg_c_lmx_base_kissfft_readonly_kiss_fft_cpx_f68f83_2206efb4d030\cfg_fin_fout_to_void
-        kiss_fft_alloc :: math\transform\kissfft\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_c_kiss_fft_cfg
+        kfc_fft :: math\transform\kissfft\mixed_int_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\nfft_fin_fout_to_void
+        kfc_ifft :: math\transform\kissfft\mixed_int_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\nfft_fin_fout_to_void
+        kiss_fft :: math\transform\kissfft\mixed_kiss_fft_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\cfg_fin_fout_to_void
+        kiss_fft_alloc :: math\transform\kissfft\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_kiss_fft_cfg
         kiss_fft_cleanup :: math\transform\kissfft\none\empty_to_void
         kiss_fft_next_fast_size :: math\transform\kissfft\int\n
-        kiss_fft_stride :: math\transform\kissfft\mixed_c_kiss_fft_cfg_c_lmx_base_kissfft_readonly_kiss_fft_cpx_f68f83_b777951eb79e\cfg_fin_fout_fin_stride_to_void
-        kiss_fftnd :: math\transform\kissfft\mixed_c_kiss_fftnd_cfg_c_lmx_base_kissfft_readonly_kiss_fft_cpx_f68f_ea2e8257cbbf\cfg_fin_fout_to_void
-        kiss_fftnd_alloc :: math\transform\kissfft\mixed_c_lmx_base_kissfft_readonly_int_a8f883e564_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_c_kiss_fftnd_cfg
-        kiss_fftndr :: math\transform\kissfft\mixed_c_kiss_fftndr_cfg_c_lmx_base_kissfft_readonly_kiss_fft_scalar_18e1d8c46c51\cfg_timedata_freqdata_to_void
-        kiss_fftndr_alloc :: math\transform\kissfft\mixed_c_lmx_base_kissfft_readonly_int_a8f883e564_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_c_kiss_fftndr_cfg
-        kiss_fftndri :: math\transform\kissfft\mixed_c_kiss_fftndr_cfg_c_lmx_base_kissfft_readonly_kiss_fft_cpx_f68_ecefe53d9700\cfg_freqdata_timedata_to_void
-        kiss_fftr :: math\transform\kissfft\mixed_c_kiss_fftr_cfg_c_lmx_base_kissfft_readonly_kiss_fft_scalar_8d_e6ef236a3b3f\cfg_timedata_freqdata_to_void
-        kiss_fftr_alloc :: math\transform\kissfft\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_c_kiss_fftr_cfg
-        kiss_fftri :: math\transform\kissfft\mixed_c_kiss_fftr_cfg_c_lmx_base_kissfft_readonly_kiss_fft_cpx_f68f8_4bdcffcff4d3\cfg_freqdata_timedata_to_void
+        kiss_fft_stride :: math\transform\kissfft\mixed_kiss_fft_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx_int\cfg_fin_fout_fin_stride_to_void
+        kiss_fftnd :: math\transform\kissfft\mixed_kiss_fftnd_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\cfg_fin_fout_to_void
+        kiss_fftnd_alloc :: math\transform\kissfft\mixed_const_int_ptr_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_kiss_fftnd_cfg
+        kiss_fftndr :: math\transform\kissfft\mixed_kiss_fftndr_cfg_ref_const_kiss_fft_scalar_ref_kiss_fft_cpx\cfg_timedata_freqdata_to_void
+        kiss_fftndr_alloc :: math\transform\kissfft\mixed_const_int_ptr_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_kiss_fftndr_cfg
+        kiss_fftndri :: math\transform\kissfft\mixed_kiss_fftndr_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_scalar\cfg_freqdata_timedata_to_void
+        kiss_fftr :: math\transform\kissfft\mixed_kiss_fftr_cfg_ref_const_kiss_fft_scalar_ref_kiss_fft_cpx\cfg_timedata_freqdata_to_void
+        kiss_fftr_alloc :: math\transform\kissfft\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_kiss_fftr_cfg
+        kiss_fftri :: math\transform\kissfft\mixed_kiss_fftr_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_scalar\cfg_freqdata_timedata_to_void
 
 C99SignatureIndex_base_kissfft:
     []char: format "lmx.named-c-contracts.v1"

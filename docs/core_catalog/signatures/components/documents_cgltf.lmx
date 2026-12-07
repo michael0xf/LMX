@@ -607,72 +607,72 @@ C99SignatureData_documents_cgltf:
 
 C99Signatures_documents_cgltf:
     Facades:
-        cgltf_accessor_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_d0bb274e6467\data_object_to_c_cgltf_size
-        cgltf_accessor_read_float :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42_c_cgl_9ef81e989e8f\accessor_index_out_element_size_to_c_cgltf_bool
-        cgltf_accessor_read_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42_c_cgltf_size\accessor_index_to_c_cgltf_size
-        cgltf_accessor_read_uint :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42_c_cgl_4f97bcd3471c\accessor_index_out_element_size_to_c_cgltf_bool
-        cgltf_accessor_unpack_floats :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42_ref_c_394fbb3ea1a1\accessor_out_float_count_to_c_cgltf_size
-        cgltf_accessor_unpack_indices :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42_ref_2d63d933827b\accessor_out_out_component_size_index_count_to_c_cgltf_size
-        cgltf_animation_channel_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba_c_lm_389fa60dabea\animation_object_to_c_cgltf_size
-        cgltf_animation_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_c8e473ff393c\data_object_to_c_cgltf_size
-        cgltf_animation_sampler_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba_c_lm_b699be6c8f1a\animation_object_to_c_cgltf_size
-        cgltf_buffer_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_9292c3b444cf\data_object_to_c_cgltf_size
-        cgltf_buffer_view_data :: image\scene\cgltf\c_lmx_documents_cgltf_readonly_cgltf_buffer_view_2ac8d75065\view_to_c_lmx_documents_cgltf_readonly_uint8_t_3db4d76d34
-        cgltf_buffer_view_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_7939ca3bbba2\data_object_to_c_cgltf_size
-        cgltf_calc_size :: image\scene\cgltf\mixed_c_cgltf_type_c_cgltf_component_type\type_component_type_to_c_cgltf_size
-        cgltf_camera_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_a2a3cc564542\data_object_to_c_cgltf_size
-        cgltf_component_size :: image\scene\cgltf\c_cgltf_component_type\component_type_to_c_cgltf_size
-        cgltf_copy_extras_json :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_18dcd5900165\data_extras_dest_dest_size_to_c_cgltf_result
-        cgltf_decode_string :: image\scene\cgltf\ref_char\string_to_c_cgltf_size
-        cgltf_decode_uri :: image\scene\cgltf\ref_char\uri_to_c_cgltf_size
-        cgltf_find_accessor :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_primitive_6f80614091_c_cg_ce138ba4768c\prim_type_index_to_c_lmx_documents_cgltf_readonly_cgltf_accessor_57cac4f47f
-        cgltf_free :: image\scene\cgltf\ref_c_cgltf_data\data_to_void
-        cgltf_image_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_6344ba481993\data_object_to_c_cgltf_size
-        cgltf_light_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_aecee8ef105d\data_object_to_c_cgltf_size
-        cgltf_load_buffer_base64 :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_options_1a79f93886_c_cglt_5cbe62d78c02\options_size_base64_out_data_to_c_cgltf_result
-        cgltf_load_buffers :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_options_1a79f93886_ref_c_f1d50388580e\options_data_gltf_path_to_c_cgltf_result
-        cgltf_material_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_910661eccc26\data_object_to_c_cgltf_size
-        cgltf_mesh_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_114f7aa77df9\data_object_to_c_cgltf_size
-        cgltf_node_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_625c59a0d6a4\data_object_to_c_cgltf_size
-        cgltf_node_transform_local :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_node_21a1443267_ref_c_cgltf_float\node_out_matrix_to_void
-        cgltf_node_transform_world :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_node_21a1443267_ref_c_cgltf_float\node_out_matrix_to_void
-        cgltf_num_components :: image\scene\cgltf\c_cgltf_type\type_to_c_cgltf_size
-        cgltf_parse :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_options_1a79f93886_c_lmx_451f2df3450e\options_data_size_out_data_to_c_cgltf_result
-        cgltf_parse_file :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_options_1a79f93886_c_lmx_72f11d95b30d\options_path_out_data_to_c_cgltf_result
-        cgltf_sampler_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_0958ed097468\data_object_to_c_cgltf_size
-        cgltf_scene_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_fad01d718c05\data_object_to_c_cgltf_size
-        cgltf_skin_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_7673c27866d4\data_object_to_c_cgltf_size
-        cgltf_texture_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_39e8e67e2890\data_object_to_c_cgltf_size
-        cgltf_validate :: image\scene\cgltf\ref_c_cgltf_data\data_to_c_cgltf_result
-        cgltf_write :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_options_1a79f93886_ref_ch_b8eec4b856bb\options_buffer_size_data_to_c_cgltf_size
-        cgltf_write_file :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_options_1a79f93886_c_lmx_d4b0da05497b\options_path_data_to_c_cgltf_result
+        cgltf_accessor_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_accessor\data_object_to_cgltf_size
+        cgltf_accessor_read_float :: image\scene\cgltf\mixed_ref_const_cgltf_accessor_cgltf_size_ref_cgltf_float_cgltf_size\accessor_index_out_element_size_to_cgltf_bool
+        cgltf_accessor_read_index :: image\scene\cgltf\mixed_ref_const_cgltf_accessor_cgltf_size\accessor_index_to_cgltf_size
+        cgltf_accessor_read_uint :: image\scene\cgltf\mixed_ref_const_cgltf_accessor_cgltf_size_ref_cgltf_uint_cgltf_size\accessor_index_out_element_size_to_cgltf_bool
+        cgltf_accessor_unpack_floats :: image\scene\cgltf\mixed_ref_const_cgltf_accessor_ref_cgltf_float_cgltf_size\accessor_out_float_count_to_cgltf_size
+        cgltf_accessor_unpack_indices :: image\scene\cgltf\mixed_ref_const_cgltf_accessor_ref__cgltf_size_cgltf_size\accessor_out_out_component_size_index_count_to_cgltf_size
+        cgltf_animation_channel_index :: image\scene\cgltf\mixed_ref_const_cgltf_animation_ref_const_cgltf_animation_channel\animation_object_to_cgltf_size
+        cgltf_animation_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_animation\data_object_to_cgltf_size
+        cgltf_animation_sampler_index :: image\scene\cgltf\mixed_ref_const_cgltf_animation_ref_const_cgltf_animation_sampler\animation_object_to_cgltf_size
+        cgltf_buffer_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_buffer\data_object_to_cgltf_size
+        cgltf_buffer_view_data :: image\scene\cgltf\ref_const_cgltf_buffer_view\view_to_const_uint8_t_ptr
+        cgltf_buffer_view_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_buffer_view\data_object_to_cgltf_size
+        cgltf_calc_size :: image\scene\cgltf\mixed_cgltf_type_cgltf_component_type\type_component_type_to_cgltf_size
+        cgltf_camera_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_camera\data_object_to_cgltf_size
+        cgltf_component_size :: image\scene\cgltf\cgltf_component_type_arguments\component_type_to_cgltf_size
+        cgltf_copy_extras_json :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_extras_ref_char_ref_cgltf_size\data_extras_dest_dest_size_to_cgltf_result
+        cgltf_decode_string :: image\scene\cgltf\ref_char\string_to_cgltf_size
+        cgltf_decode_uri :: image\scene\cgltf\ref_char\uri_to_cgltf_size
+        cgltf_find_accessor :: image\scene\cgltf\mixed_ref_const_cgltf_primitive_cgltf_attribute_type_cgltf_int\prim_type_index_to_ref_const_cgltf_accessor
+        cgltf_free :: image\scene\cgltf\ref_cgltf_data\data_to_void
+        cgltf_image_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_image\data_object_to_cgltf_size
+        cgltf_light_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_light\data_object_to_cgltf_size
+        cgltf_load_buffer_base64 :: image\scene\cgltf\mixed_ref_const_cgltf_options_cgltf_size_const_char_ptr_ref_ref_\options_size_base64_out_data_to_cgltf_result
+        cgltf_load_buffers :: image\scene\cgltf\mixed_ref_const_cgltf_options_ref_cgltf_data_const_char_ptr\options_data_gltf_path_to_cgltf_result
+        cgltf_material_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_material\data_object_to_cgltf_size
+        cgltf_mesh_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_mesh\data_object_to_cgltf_size
+        cgltf_node_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_node\data_object_to_cgltf_size
+        cgltf_node_transform_local :: image\scene\cgltf\mixed_ref_const_cgltf_node_ref_cgltf_float\node_out_matrix_to_void
+        cgltf_node_transform_world :: image\scene\cgltf\mixed_ref_const_cgltf_node_ref_cgltf_float\node_out_matrix_to_void
+        cgltf_num_components :: image\scene\cgltf\cgltf_type_arguments\type_to_cgltf_size
+        cgltf_parse :: image\scene\cgltf\mixed_ref_const_cgltf_options_const_void_ptr_cgltf_size_ref_ref_cgltf_data\options_data_size_out_data_to_cgltf_result
+        cgltf_parse_file :: image\scene\cgltf\mixed_ref_const_cgltf_options_const_char_ptr_ref_ref_cgltf_data\options_path_out_data_to_cgltf_result
+        cgltf_sampler_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_sampler\data_object_to_cgltf_size
+        cgltf_scene_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_scene\data_object_to_cgltf_size
+        cgltf_skin_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_skin\data_object_to_cgltf_size
+        cgltf_texture_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_texture\data_object_to_cgltf_size
+        cgltf_validate :: image\scene\cgltf\ref_cgltf_data\data_to_cgltf_result
+        cgltf_write :: image\scene\cgltf\mixed_ref_const_cgltf_options_ref_char_cgltf_size_ref_const_cgltf_data\options_buffer_size_data_to_cgltf_size
+        cgltf_write_file :: image\scene\cgltf\mixed_ref_const_cgltf_options_const_char_ptr_ref_const_cgltf_data\options_path_data_to_cgltf_result
     Native:
-        cgltf_accessor_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_d0bb274e6467\data_object_to_c_cgltf_size
-        cgltf_accessor_read_float :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42_c_cgl_9ef81e989e8f\accessor_index_out_element_size_to_c_cgltf_bool
-        cgltf_accessor_read_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42_c_cgltf_size\accessor_index_to_c_cgltf_size
-        cgltf_accessor_read_uint :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42_c_cgl_4f97bcd3471c\accessor_index_out_element_size_to_c_cgltf_bool
-        cgltf_accessor_unpack_floats :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42_ref_c_394fbb3ea1a1\accessor_out_float_count_to_c_cgltf_size
-        cgltf_accessor_unpack_indices :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42_ref_2d63d933827b\accessor_out_out_component_size_index_count_to_c_cgltf_size
-        cgltf_animation_channel_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba_c_lm_389fa60dabea\animation_object_to_c_cgltf_size
-        cgltf_animation_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_c8e473ff393c\data_object_to_c_cgltf_size
-        cgltf_animation_sampler_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba_c_lm_b699be6c8f1a\animation_object_to_c_cgltf_size
-        cgltf_buffer_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_9292c3b444cf\data_object_to_c_cgltf_size
-        cgltf_buffer_view_data :: image\scene\cgltf\c_lmx_documents_cgltf_readonly_cgltf_buffer_view_2ac8d75065\view_to_c_lmx_documents_cgltf_readonly_uint8_t_3db4d76d34
-        cgltf_buffer_view_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_7939ca3bbba2\data_object_to_c_cgltf_size
+        cgltf_accessor_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_accessor\data_object_to_cgltf_size
+        cgltf_accessor_read_float :: image\scene\cgltf\mixed_ref_const_cgltf_accessor_cgltf_size_ref_cgltf_float_cgltf_size\accessor_index_out_element_size_to_cgltf_bool
+        cgltf_accessor_read_index :: image\scene\cgltf\mixed_ref_const_cgltf_accessor_cgltf_size\accessor_index_to_cgltf_size
+        cgltf_accessor_read_uint :: image\scene\cgltf\mixed_ref_const_cgltf_accessor_cgltf_size_ref_cgltf_uint_cgltf_size\accessor_index_out_element_size_to_cgltf_bool
+        cgltf_accessor_unpack_floats :: image\scene\cgltf\mixed_ref_const_cgltf_accessor_ref_cgltf_float_cgltf_size\accessor_out_float_count_to_cgltf_size
+        cgltf_accessor_unpack_indices :: image\scene\cgltf\mixed_ref_const_cgltf_accessor_ref__cgltf_size_cgltf_size\accessor_out_out_component_size_index_count_to_cgltf_size
+        cgltf_animation_channel_index :: image\scene\cgltf\mixed_ref_const_cgltf_animation_ref_const_cgltf_animation_channel\animation_object_to_cgltf_size
+        cgltf_animation_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_animation\data_object_to_cgltf_size
+        cgltf_animation_sampler_index :: image\scene\cgltf\mixed_ref_const_cgltf_animation_ref_const_cgltf_animation_sampler\animation_object_to_cgltf_size
+        cgltf_buffer_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_buffer\data_object_to_cgltf_size
+        cgltf_buffer_view_data :: image\scene\cgltf\ref_const_cgltf_buffer_view\view_to_const_uint8_t_ptr
+        cgltf_buffer_view_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_buffer_view\data_object_to_cgltf_size
         cgltf_calc_index_bound :: C99SignatureData_documents_cgltf\d_7099dc4ffbfcd9a97480
-        cgltf_calc_size :: image\scene\cgltf\mixed_c_cgltf_type_c_cgltf_component_type\type_component_type_to_c_cgltf_size
+        cgltf_calc_size :: image\scene\cgltf\mixed_cgltf_type_cgltf_component_type\type_component_type_to_cgltf_size
         cgltf_calloc :: C99SignatureData_documents_cgltf\d_9ae3b25a4b34598a4f6e
-        cgltf_camera_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_a2a3cc564542\data_object_to_c_cgltf_size
+        cgltf_camera_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_camera\data_object_to_cgltf_size
         cgltf_check_floatarray :: C99SignatureData_documents_cgltf\d_7982c7c4306ca3558f45
         cgltf_combine_paths :: C99SignatureData_documents_cgltf\d_c7ad0fea45e8021debe6
         cgltf_component_read_float :: C99SignatureData_documents_cgltf\d_00fbf692359a1c782712
         cgltf_component_read_index :: C99SignatureData_documents_cgltf\d_7a9e57adf54d73e7c91f
         cgltf_component_read_integer :: C99SignatureData_documents_cgltf\d_e336211ae191a5324b3f
         cgltf_component_read_uint :: C99SignatureData_documents_cgltf\d_b7d6624909c58224b881
-        cgltf_component_size :: image\scene\cgltf\c_cgltf_component_type\component_type_to_c_cgltf_size
-        cgltf_copy_extras_json :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_18dcd5900165\data_extras_dest_dest_size_to_c_cgltf_result
-        cgltf_decode_string :: image\scene\cgltf\ref_char\string_to_c_cgltf_size
-        cgltf_decode_uri :: image\scene\cgltf\ref_char\uri_to_c_cgltf_size
+        cgltf_component_size :: image\scene\cgltf\cgltf_component_type_arguments\component_type_to_cgltf_size
+        cgltf_copy_extras_json :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_extras_ref_char_ref_cgltf_size\data_extras_dest_dest_size_to_cgltf_result
+        cgltf_decode_string :: image\scene\cgltf\ref_char\string_to_cgltf_size
+        cgltf_decode_uri :: image\scene\cgltf\ref_char\uri_to_cgltf_size
         cgltf_default_alloc :: C99SignatureData_documents_cgltf\d_f9df8566c40ad7fd7f9d
         cgltf_default_file_read :: C99SignatureData_documents_cgltf\d_578af15273251d79dc76
         cgltf_default_file_release :: C99SignatureData_documents_cgltf\d_73cedde135f4a9eda0fb
@@ -681,11 +681,11 @@ C99Signatures_documents_cgltf:
         cgltf_element_read_float :: C99SignatureData_documents_cgltf\d_0cdc7871b56a7acd5411
         cgltf_element_read_uint :: C99SignatureData_documents_cgltf\d_01c2d9e5d94f8ab020a2
         cgltf_fill_float_array :: C99SignatureData_documents_cgltf\d_830994d82d44c86239c0
-        cgltf_find_accessor :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_primitive_6f80614091_c_cg_ce138ba4768c\prim_type_index_to_c_lmx_documents_cgltf_readonly_cgltf_accessor_57cac4f47f
-        cgltf_free :: image\scene\cgltf\ref_c_cgltf_data\data_to_void
+        cgltf_find_accessor :: image\scene\cgltf\mixed_ref_const_cgltf_primitive_cgltf_attribute_type_cgltf_int\prim_type_index_to_ref_const_cgltf_accessor
+        cgltf_free :: image\scene\cgltf\ref_cgltf_data\data_to_void
         cgltf_free_extensions :: C99SignatureData_documents_cgltf\d_7317ba74b396780598f3
         cgltf_free_extras :: C99SignatureData_documents_cgltf\d_526213b16de735ef2b4f
-        cgltf_image_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_6344ba481993\data_object_to_c_cgltf_size
+        cgltf_image_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_image\data_object_to_cgltf_size
         cgltf_int_from_component_type :: C99SignatureData_documents_cgltf\d_f77479820deae1e2ced5
         cgltf_int_from_primitive_type :: C99SignatureData_documents_cgltf\d_f77479820deae1e2ced5
         cgltf_json_strcmp :: C99SignatureData_documents_cgltf\d_5765af18cf70b229a8bd
@@ -695,19 +695,19 @@ C99Signatures_documents_cgltf:
         cgltf_json_to_int :: C99SignatureData_documents_cgltf\d_3069d25cc2fab384b59d
         cgltf_json_to_primitive_type :: C99SignatureData_documents_cgltf\d_73fa721b2f01c3fc62c6
         cgltf_json_to_size :: C99SignatureData_documents_cgltf\d_be0a00dd2a088b5df144
-        cgltf_light_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_aecee8ef105d\data_object_to_c_cgltf_size
-        cgltf_load_buffer_base64 :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_options_1a79f93886_c_cglt_5cbe62d78c02\options_size_base64_out_data_to_c_cgltf_result
+        cgltf_light_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_light\data_object_to_cgltf_size
+        cgltf_load_buffer_base64 :: image\scene\cgltf\mixed_ref_const_cgltf_options_cgltf_size_const_char_ptr_ref_ref_\options_size_base64_out_data_to_cgltf_result
         cgltf_load_buffer_file :: C99SignatureData_documents_cgltf\d_c9e00fac47b93094fc1b
-        cgltf_load_buffers :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_options_1a79f93886_ref_c_f1d50388580e\options_data_gltf_path_to_c_cgltf_result
-        cgltf_material_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_910661eccc26\data_object_to_c_cgltf_size
-        cgltf_mesh_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_114f7aa77df9\data_object_to_c_cgltf_size
-        cgltf_node_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_625c59a0d6a4\data_object_to_c_cgltf_size
-        cgltf_node_transform_local :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_node_21a1443267_ref_c_cgltf_float\node_out_matrix_to_void
-        cgltf_node_transform_world :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_node_21a1443267_ref_c_cgltf_float\node_out_matrix_to_void
-        cgltf_num_components :: image\scene\cgltf\c_cgltf_type\type_to_c_cgltf_size
-        cgltf_parse :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_options_1a79f93886_c_lmx_451f2df3450e\options_data_size_out_data_to_c_cgltf_result
+        cgltf_load_buffers :: image\scene\cgltf\mixed_ref_const_cgltf_options_ref_cgltf_data_const_char_ptr\options_data_gltf_path_to_cgltf_result
+        cgltf_material_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_material\data_object_to_cgltf_size
+        cgltf_mesh_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_mesh\data_object_to_cgltf_size
+        cgltf_node_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_node\data_object_to_cgltf_size
+        cgltf_node_transform_local :: image\scene\cgltf\mixed_ref_const_cgltf_node_ref_cgltf_float\node_out_matrix_to_void
+        cgltf_node_transform_world :: image\scene\cgltf\mixed_ref_const_cgltf_node_ref_cgltf_float\node_out_matrix_to_void
+        cgltf_num_components :: image\scene\cgltf\cgltf_type_arguments\type_to_cgltf_size
+        cgltf_parse :: image\scene\cgltf\mixed_ref_const_cgltf_options_const_void_ptr_cgltf_size_ref_ref_cgltf_data\options_data_size_out_data_to_cgltf_result
         cgltf_parse_attribute_type :: C99SignatureData_documents_cgltf\d_24169415075810d77171
-        cgltf_parse_file :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_options_1a79f93886_c_lmx_72f11d95b30d\options_path_out_data_to_c_cgltf_result
+        cgltf_parse_file :: image\scene\cgltf\mixed_ref_const_cgltf_options_const_char_ptr_ref_ref_cgltf_data\options_path_out_data_to_cgltf_result
         cgltf_parse_json_accessor :: C99SignatureData_documents_cgltf\d_9a0150eb2b5ce8314e6e
         cgltf_parse_json_accessor_sparse :: C99SignatureData_documents_cgltf\d_e3ac4ef8b5bee14539d0
         cgltf_parse_json_accessors :: C99SignatureData_documents_cgltf\d_8038f542ea6720f4f3d2
@@ -772,18 +772,18 @@ C99Signatures_documents_cgltf:
         cgltf_parse_json_variant :: C99SignatureData_documents_cgltf\d_05ac11881284fe20bff9
         cgltf_parse_json_variants :: C99SignatureData_documents_cgltf\d_8038f542ea6720f4f3d2
         cgltf_parse_json_volume :: C99SignatureData_documents_cgltf\d_93a1a748c753ddf78b50
-        cgltf_sampler_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_0958ed097468\data_object_to_c_cgltf_size
-        cgltf_scene_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_fad01d718c05\data_object_to_c_cgltf_size
-        cgltf_skin_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_7673c27866d4\data_object_to_c_cgltf_size
+        cgltf_sampler_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_sampler\data_object_to_cgltf_size
+        cgltf_scene_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_scene\data_object_to_cgltf_size
+        cgltf_skin_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_skin\data_object_to_cgltf_size
         cgltf_skip_json :: C99SignatureData_documents_cgltf\d_238f273f107d99ac03c5
         cgltf_str_from_alpha_mode :: C99SignatureData_documents_cgltf\d_2504127a9f712cae9d82
         cgltf_str_from_camera_type :: C99SignatureData_documents_cgltf\d_09489b259e025ec7aad3
         cgltf_str_from_light_type :: C99SignatureData_documents_cgltf\d_2d2db46b22c9a034c59f
         cgltf_str_from_type :: C99SignatureData_documents_cgltf\d_eba73475ab2ffd3b2580
-        cgltf_texture_index :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_data_52c867423e_c_lmx_doc_39e8e67e2890\data_object_to_c_cgltf_size
+        cgltf_texture_index :: image\scene\cgltf\mixed_ref_const_cgltf_data_ref_const_cgltf_texture\data_object_to_cgltf_size
         cgltf_unhex :: C99SignatureData_documents_cgltf\d_026e0c24a4170e5e22b4
-        cgltf_validate :: image\scene\cgltf\ref_c_cgltf_data\data_to_c_cgltf_result
-        cgltf_write :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_options_1a79f93886_ref_ch_b8eec4b856bb\options_buffer_size_data_to_c_cgltf_size
+        cgltf_validate :: image\scene\cgltf\ref_cgltf_data\data_to_cgltf_result
+        cgltf_write :: image\scene\cgltf\mixed_ref_const_cgltf_options_ref_char_cgltf_size_ref_const_cgltf_data\options_buffer_size_data_to_cgltf_size
         cgltf_write_accessor :: C99SignatureData_documents_cgltf\d_a7c59bf1f01f43ebc694
         cgltf_write_animation :: C99SignatureData_documents_cgltf\d_6af5eb05f74382edf959
         cgltf_write_animation_channel :: C99SignatureData_documents_cgltf\d_27ce354375fc4937a1fb
@@ -795,7 +795,7 @@ C99Signatures_documents_cgltf:
         cgltf_write_camera :: C99SignatureData_documents_cgltf\d_1f039ada4b6f00c4a9bd
         cgltf_write_extensions :: C99SignatureData_documents_cgltf\d_c47b39d9433c00754de0
         cgltf_write_extras :: C99SignatureData_documents_cgltf\d_2db3c02ed33c92530147
-        cgltf_write_file :: image\scene\cgltf\mixed_c_lmx_documents_cgltf_readonly_cgltf_options_1a79f93886_c_lmx_d4b0da05497b\options_path_data_to_c_cgltf_result
+        cgltf_write_file :: image\scene\cgltf\mixed_ref_const_cgltf_options_const_char_ptr_ref_const_cgltf_data\options_path_data_to_cgltf_result
         cgltf_write_floatarrayprop :: C99SignatureData_documents_cgltf\d_b799ba867ab9f2ee838c
         cgltf_write_floatprop :: C99SignatureData_documents_cgltf\d_81a9a6061e249f25c65e
         cgltf_write_glb :: C99SignatureData_documents_cgltf\d_061eed91abc5a14a8b07

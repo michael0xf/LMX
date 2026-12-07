@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L12196) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L14261) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -37,13 +37,13 @@
 | `props` | Набор свойств для CreateWindowWithProperties. |
 | `window` | Окно, для которого создаётся OpenGL context. |
 
-- [`ui\window\CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L12904)
+- [`ui\window\CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L15032)
 
   Создать дочернее всплывающее окно указанного родительского окна.
 
   **Результат:** Созданное окно или NULL при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L12904):**
+  **Форма вызова [`SDL_CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L15032):**
 
   ```lm2
   ui\window\sdl\CreatePopupWindow(input_parent input_offset_x input_offset_y input_w input_h input_flags)
@@ -55,13 +55,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b4a398f50981b274).
 
-- [`ui\window\CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L12520)
+- [`ui\window\CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L14809)
 
   Создать окно с указанными размерами и flag.
 
   **Результат:** Созданное окно или NULL при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L12520):**
+  **Форма вызова [`SDL_CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L14809):**
 
   ```lm2
   ui\window\sdl\CreateWindow(input_title input_w input_h input_flags)
@@ -73,13 +73,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_023dfde9080721a9).
 
-- [`ui\window\CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L12290)
+- [`ui\window\CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L14515)
 
   Создайте окно с указанными свойствами.
 
   **Результат:** Созданное окно или NULL при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L12290):**
+  **Форма вызова [`SDL_CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L14515):**
 
   ```lm2
   ui\window\sdl\CreateWindowWithProperties(input_props)
@@ -91,13 +91,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_de01ce8c18a99101).
 
-- [`ui\window\GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L13257)
+- [`ui\window\GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L15546)
 
   Создайте context OpenGL для окна OpenGL и сделайте его текущим.
 
   **Результат:** context OpenGL, связанный с `window` или NULL, в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L13257):**
+  **Форма вызова [`SDL_GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L15546):**
 
   ```lm2
   ui\window\sdl\GL_CreateContext(input_window)
@@ -118,11 +118,11 @@
 | `window`, `context` | Окно, его surface либо OpenGL context, освобождаемые соответствующей Destroy-функцией. |
 | `displayID`, `w`, `h`, `refresh_rate`, `include_high_density_modes`, `closest` | Запрос ближайшего fullscreen-режима: монитор, размеры и частота в герцах. Флаг включает режимы высокой плотности; closest — выходное описание найденного режима. |
 
-- [`ui\window\DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L13496)
+- [`ui\window\DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L15785)
 
   Уничтожить окно.
 
-  **Форма вызова [`SDL_DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L13496):**
+  **Форма вызова [`SDL_DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L15785):**
 
   ```lm2
   ui\window\sdl\DestroyWindow(input_window)
@@ -134,13 +134,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff413660a8ba1d71).
 
-- [`ui\window\DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13325)
+- [`ui\window\DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15659)
 
   Уничтожьте поверхность, связанную с окном.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13325):**
+  **Форма вызова [`SDL_DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15659):**
 
   ```lm2
   ui\window\sdl\DestroyWindowSurface(input_window)
@@ -152,13 +152,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1e7403f779159b36).
 
-- [`ui\window\GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L12278)
+- [`ui\window\GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L14463)
 
   Удалить context OpenGL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L12278):**
+  **Форма вызова [`SDL_GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L14463):**
 
   ```lm2
   ui\window\sdl\GL_DestroyContext(input_context)
@@ -170,13 +170,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_841dc1780a6cd5c1).
 
-- [`ui\window\GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L12418)
+- [`ui\window\GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14707)
 
   Получите максимальное соответствие запрошенному режиму отображения.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L12418):**
+  **Форма вызова [`SDL_GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14707):**
 
   ```lm2
   ui\window\sdl\GetClosestFullscreenDisplayMode(input_displayID input_w input_h input_refresh_rate input_include_high_density_modes input_closest)
@@ -194,13 +194,13 @@
 
 Window выбирает окно для запроса захвата клавиатуры/мыши или родителя. GetGrabbedWindow вызывается без аргументов и возвращает окно с захватом.
 
-- [`ui\window\GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L13183)
+- [`ui\window\GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L15472)
 
   Получите окно, в котором в данный момент включен захват ввода.
 
   **Результат:** окно, если ввод захвачен, или NULL в противном случае.
 
-  **Форма вызова [`SDL_GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L13183):**
+  **Форма вызова [`SDL_GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L15472):**
 
   ```lm2
   ui\window\sdl\GetGrabbedWindow()
@@ -212,13 +212,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0b5eaa71ae5abe42).
 
-- [`ui\window\GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L13339)
+- [`ui\window\GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15673)
 
   Получить режим захвата клавиатуры окна.
 
   **Результат:** true, если клавиатура схвачена, и false в противном случае.
 
-  **Форма вызова [`SDL_GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L13339):**
+  **Форма вызова [`SDL_GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15673):**
 
   ```lm2
   ui\window\sdl\GetWindowKeyboardGrab(input_window)
@@ -230,13 +230,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3e246742a18fbcf4).
 
-- [`ui\window\GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L13346)
+- [`ui\window\GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15680)
 
   Получить режим захвата окна мышью.
 
   **Результат:** true, если мышь схвачена, и false в противном случае.
 
-  **Форма вызова [`SDL_GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L13346):**
+  **Форма вызова [`SDL_GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15680):**
 
   ```lm2
   ui\window\sdl\GetWindowMouseGrab(input_window)
@@ -248,13 +248,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_337f2c18ea84971a).
 
-- [`ui\window\GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L13209)
+- [`ui\window\GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15498)
 
   Получить родителя окна.
 
   **Результат:** родительский элемент окна в случае успеха или NULL, если у окна нет родительского элемента.
 
-  **Форма вызова [`SDL_GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L13209):**
+  **Форма вызова [`SDL_GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15498):**
 
   ```lm2
   ui\window\sdl\GetWindowParent(input_window)
@@ -275,13 +275,13 @@ Window выбирает окно для запроса захвата клави
 | `window` | Окно для показа, скрытия, сворачивания, разворачивания или поднятия. |
 | `x`, `y` | Входное положение системного меню в координатах клиентской области окна. |
 
-- [`ui\window\HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L13353)
+- [`ui\window\HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L15687)
 
   Скрыть окно.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L13353):**
+  **Форма вызова [`SDL_HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L15687):**
 
   ```lm2
   ui\window\sdl\HideWindow(input_window)
@@ -293,13 +293,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_42b9e9b998bc06d6).
 
-- [`ui\window\MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L13360)
+- [`ui\window\MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15694)
 
   Попросите сделать окно как можно больше.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L13360):**
+  **Форма вызова [`SDL_MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15694):**
 
   ```lm2
   ui\window\sdl\MaximizeWindow(input_window)
@@ -311,13 +311,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1e9fe59da07f791d).
 
-- [`ui\window\MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L13367)
+- [`ui\window\MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15701)
 
   Попросите свернуть окно до пиктограммы.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L13367):**
+  **Форма вызова [`SDL_MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15701):**
 
   ```lm2
   ui\window\sdl\MinimizeWindow(input_window)
@@ -329,13 +329,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c9718a8ab7633345).
 
-- [`ui\window\RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L13374)
+- [`ui\window\RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L15708)
 
   Запросите, чтобы окно было поднято над другими окнами и получило фокус ввода.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L13374):**
+  **Форма вызова [`SDL_RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L15708):**
 
   ```lm2
   ui\window\sdl\RaiseWindow(input_window)
@@ -347,13 +347,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e38566175c5660fc).
 
-- [`ui\window\RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L13381)
+- [`ui\window\RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L15715)
 
   Запросить восстановление размера и положения свернутого или развернутого окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L13381):**
+  **Форма вызова [`SDL_RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L15715):**
 
   ```lm2
   ui\window\sdl\RestoreWindow(input_window)
@@ -365,13 +365,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d09e807a252ac5c0).
 
-- [`ui\window\ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L13388)
+- [`ui\window\ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L15722)
 
   Покажите окно.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L13388):**
+  **Форма вызова [`SDL_ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L15722):**
 
   ```lm2
   ui\window\sdl\ShowWindow(input_window)
@@ -383,13 +383,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f52ea02984bb1240).
 
-- [`ui\window\ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L12881)
+- [`ui\window\ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L15009)
 
   Отображение меню окна системного уровня.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L12881):**
+  **Форма вызова [`SDL_ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L15009):**
 
   ```lm2
   ui\window\sdl\ShowWindowSystemMenu(input_window input_x input_y)
@@ -411,13 +411,13 @@ Window выбирает окно для запроса захвата клави
 | `focusable`, `grabbed`, `modal` | Включение возможности фокуса, захвата ввода или модальности окна. |
 | `parent` | Новое родительское окно. |
 
-- [`ui\window\SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L12618)
+- [`ui\window\SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L15072)
 
   Установите, может ли окно иметь фокус ввода.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L12618):**
+  **Форма вызова [`SDL_SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L15072):**
 
   ```lm2
   ui\window\sdl\SetWindowFocusable(input_window input_focusable)
@@ -429,13 +429,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6e6043d29c43f9a9).
 
-- [`ui\window\SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L12644)
+- [`ui\window\SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15098)
 
   Установите режим захвата клавиатуры окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L12644):**
+  **Форма вызова [`SDL_SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15098):**
 
   ```lm2
   ui\window\sdl\SetWindowKeyboardGrab(input_window input_grabbed)
@@ -447,13 +447,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b7bc6ee5f30ebef7).
 
-- [`ui\window\SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L12665)
+- [`ui\window\SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L15119)
 
   Переключить состояние окна на модальное.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L12665):**
+  **Форма вызова [`SDL_SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L15119):**
 
   ```lm2
   ui\window\sdl\SetWindowModal(input_window input_modal)
@@ -465,13 +465,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0d2e4dc0d4be9370).
 
-- [`ui\window\SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L12652)
+- [`ui\window\SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15106)
 
   Установите режим захвата окна мышью.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L12652):**
+  **Форма вызова [`SDL_SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15106):**
 
   ```lm2
   ui\window\sdl\SetWindowMouseGrab(input_window input_grabbed)
@@ -483,13 +483,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_69342061965229f2).
 
-- [`ui\window\SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L13222)
+- [`ui\window\SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15511)
 
   Установите окно как дочернее по отношению к родительскому окну.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L13222):**
+  **Форма вызова [`SDL_SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15511):**
 
   ```lm2
   ui\window\sdl\SetWindowParent(input_window input_parent)
@@ -519,13 +519,13 @@ Window выбирает окно для запроса захвата клави
 | `top`, `left`, `bottom`, `right` | Выходные размеры рамки окна по четырём сторонам. |
 | `min_aspect`, `max_aspect` | Выходные минимальное/максимальное отношение ширины к высоте. |
 
-- [`ui\window\EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L13101)
+- [`ui\window\EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L15390)
 
   Получите текущий активный дисплей EGL.
 
   **Результат:** текущий активный дисплей EGL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L13101):**
+  **Форма вызова [`SDL_EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L15390):**
 
   ```lm2
   ui\window\sdl\EGL_GetCurrentDisplay()
@@ -537,13 +537,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_72faf260f4486b90).
 
-- [`ui\window\GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L12237)
+- [`ui\window\GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14334)
 
   Получить информацию о текущем режиме отображения.
 
   **Результат:** pointer на режим отображения рабочего стола или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L12237):**
+  **Форма вызова [`SDL_GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14334):**
 
   ```lm2
   ui\window\sdl\GetCurrentDisplayMode(input_displayID)
@@ -555,13 +555,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e8b9fbc9d4969798).
 
-- [`ui\window\GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L12207)
+- [`ui\window\GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14282)
 
   Получите ориентацию дисплея.
 
   **Результат:** значение перечисления SDL_DisplayOrientation для отображения или `SDL_ORIENTATION_UNKNOWN`, если оно недоступно.
 
-  **Форма вызова [`SDL_GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L12207):**
+  **Форма вызова [`SDL_GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14282):**
 
   ```lm2
   ui\window\sdl\GetCurrentDisplayOrientation(input_displayID)
@@ -573,13 +573,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_06e9a7ceab845cc1).
 
-- [`ui\window\GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L12244)
+- [`ui\window\GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14341)
 
   Получите информацию о режиме отображения рабочего стола.
 
   **Результат:** pointer на режим отображения рабочего стола или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L12244):**
+  **Форма вызова [`SDL_GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14341):**
 
   ```lm2
   ui\window\sdl\GetDesktopDisplayMode(input_displayID)
@@ -591,13 +591,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c700ef21b03addd8).
 
-- [`ui\window\GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L12432)
+- [`ui\window\GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L14721)
 
   Получите область рабочего стола, представленную дисплеем.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L12432):**
+  **Форма вызова [`SDL_GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L14721):**
 
   ```lm2
   ui\window\sdl\GetDisplayBounds(input_displayID input_rect)
@@ -609,13 +609,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1b8672daaaf9e86b).
 
-- [`ui\window\GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L12266)
+- [`ui\window\GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L14323)
 
   Получите масштаб содержимого дисплея.
 
   **Результат:** масштаб содержимого дисплея или 0.0f в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L12266):**
+  **Форма вызова [`SDL_GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L14323):**
 
   ```lm2
   ui\window\sdl\GetDisplayContentScale(input_displayID)
@@ -627,13 +627,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_30355be41360f7d8).
 
-- [`ui\window\GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L12315)
+- [`ui\window\GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L15798)
 
   Получите отображение, содержащее точку.
 
   **Результат:** instance ID отображения, содержащего точку, или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L12315):**
+  **Форма вызова [`SDL_GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L15798):**
 
   ```lm2
   ui\window\sdl\GetDisplayForPoint(input_point)
@@ -645,13 +645,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8cdd8d01abcbd90c).
 
-- [`ui\window\GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L12328)
+- [`ui\window\GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L15811)
 
   Получите дисплей, в основном содержащий прямоугольник.
 
   **Результат:** instance ID отображения, полностью содержащий прямоугольник или ближайший к центру прямоугольника в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L12328):**
+  **Форма вызова [`SDL_GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L15811):**
 
   ```lm2
   ui\window\sdl\GetDisplayForRect(input_rect)
@@ -663,13 +663,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b97440953db9e8dd).
 
-- [`ui\window\GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L13234)
+- [`ui\window\GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L15523)
 
   Получите отображение, связанное с окном.
 
   **Результат:** instance ID дисплея, содержащий центр окна в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L13234):**
+  **Форма вызова [`SDL_GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L15523):**
 
   ```lm2
   ui\window\sdl\GetDisplayForWindow(input_window)
@@ -681,13 +681,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d616e9acb36dbb47).
 
-- [`ui\window\GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L12255)
+- [`ui\window\GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L14312)
 
   Получите имя дисплея в UTF-8 encoding.
 
   **Результат:** имя дисплея или NULL в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L12255):**
+  **Форма вызова [`SDL_GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L14312):**
 
   ```lm2
   ui\window\sdl\GetDisplayName(input_displayID)
@@ -699,13 +699,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2a51d626bfb83376).
 
-- [`ui\window\GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L12226)
+- [`ui\window\GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L14301)
 
   Получите свойства, связанные с отображением.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L12226):**
+  **Форма вызова [`SDL_GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L14301):**
 
   ```lm2
   ui\window\sdl\GetDisplayProperties(input_displayID)
@@ -717,13 +717,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8f6bd8ae3306c463).
 
-- [`ui\window\GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L12440)
+- [`ui\window\GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L14729)
 
   Получите полезную область рабочего стола, представленную дисплеем, в координатах экрана.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L12440):**
+  **Форма вызова [`SDL_GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L14729):**
 
   ```lm2
   ui\window\sdl\GetDisplayUsableBounds(input_displayID input_rect)
@@ -735,13 +735,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f84fa401fe090958).
 
-- [`ui\window\GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L13509)
+- [`ui\window\GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L15824)
 
   Получите список подключенных в данный момент дисплеев.
 
   **Результат:** array display instance IDs, завершающийся 0, либо NULL при ошибке; подробности даёт SDL_GetError(). Когда array больше не нужен, его следует освободить вызовом SDL_free().
 
-  **Форма вызова [`SDL_GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L13509):**
+  **Форма вызова [`SDL_GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L15824):**
 
   ```lm2
   ui\window\sdl\GetDisplays(input_count)
@@ -753,13 +753,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c2a5ec93014679e4).
 
-- [`ui\window\GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L12455)
+- [`ui\window\GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L14744)
 
   Получите список полноэкранных режимов отображения, доступных на дисплее.
 
   **Результат:** завершенный array pointer режима отображения NULL или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L12455):**
+  **Форма вызова [`SDL_GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L14744):**
 
   ```lm2
   ui\window\sdl\GetFullscreenDisplayModes(input_displayID input_count)
@@ -771,13 +771,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_491e4f3223c407fd).
 
-- [`ui\window\GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L12215)
+- [`ui\window\GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14290)
 
   Получите ориентацию дисплея, когда он не повернут.
 
   **Результат:** значение перечисления SDL_DisplayOrientation для отображения или `SDL_ORIENTATION_UNKNOWN`, если оно недоступно.
 
-  **Форма вызова [`SDL_GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L12215):**
+  **Форма вызова [`SDL_GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14290):**
 
   ```lm2
   ui\window\sdl\GetNaturalDisplayOrientation(input_displayID)
@@ -789,13 +789,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a592e68b39b081f0).
 
-- [`ui\window\GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L13081)
+- [`ui\window\GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L15370)
 
   Верните основной дисплей.
 
   **Результат:** instance ID основного дисплея в случае успеха или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L13081):**
+  **Форма вызова [`SDL_GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L15370):**
 
   ```lm2
   ui\window\sdl\GetPrimaryDisplay()
@@ -807,13 +807,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a746365da23e44b7).
 
-- [`ui\window\GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L12961)
+- [`ui\window\GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L15250)
 
   Получите соотношение сторон клиентской области окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L12961):**
+  **Форма вызова [`SDL_GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L15250):**
 
   ```lm2
   ui\window\sdl\GetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
@@ -825,13 +825,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7db6c8d5bdb4fee9).
 
-- [`ui\window\GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L13054)
+- [`ui\window\GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L15343)
 
   Получить размер границ окна (декораций) вокруг клиентской области.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L13054):**
+  **Форма вызова [`SDL_GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L15343):**
 
   ```lm2
   ui\window\sdl\GetWindowBordersSize(input_window input_top input_left input_bottom input_right)
@@ -843,13 +843,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_77717943efe3a5b3).
 
-- [`ui\window\GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L13453)
+- [`ui\window\GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L15625)
 
   Получите масштаб отображения контента относительно размера пикселя окна.
 
   **Результат:** масштаб дисплея или 0.0f в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L13453):**
+  **Форма вызова [`SDL_GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L15625):**
 
   ```lm2
   ui\window\sdl\GetWindowDisplayScale(input_window)
@@ -861,13 +861,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4ff2bc7f845bb541).
 
-- [`ui\window\GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L13420)
+- [`ui\window\GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15765)
 
   Запросите режим отображения, который будет использоваться, когда окно отображается в полноэкранном режиме.
 
   **Результат:** pointer на эксклюзивный полноэкранный режим для использования или NULL для полноэкранного режима рабочего стола без полей.
 
-  **Форма вызова [`SDL_GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L13420):**
+  **Форма вызова [`SDL_GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15765):**
 
   ```lm2
   ui\window\sdl\GetWindowFullscreenMode(input_window)
@@ -879,13 +879,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b12e3e45816fdc97).
 
-- [`ui\window\GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L12992)
+- [`ui\window\GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L15281)
 
   Получите максимальный размер клиентской области окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L12992):**
+  **Форма вызова [`SDL_GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L15281):**
 
   ```lm2
   ui\window\sdl\GetWindowMaximumSize(input_window input_w input_h)
@@ -897,13 +897,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce42093aaeb7f826).
 
-- [`ui\window\GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L13001)
+- [`ui\window\GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L15290)
 
   Получите минимальный размер клиентской области окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L13001):**
+  **Форма вызова [`SDL_GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L15290):**
 
   ```lm2
   ui\window\sdl\GetWindowMinimumSize(input_window input_w input_h)
@@ -915,13 +915,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6904f77eef42e31e).
 
-- [`ui\window\GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L13468)
+- [`ui\window\GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L15640)
 
   Получите плотность пикселей окна.
 
   **Результат:** плотность пикселей или 0.0f в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L13468):**
+  **Форма вызова [`SDL_GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L15640):**
 
   ```lm2
   ui\window\sdl\GetWindowPixelDensity(input_window)
@@ -933,13 +933,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_65e799da9737669e).
 
-- [`ui\window\GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L13269)
+- [`ui\window\GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L15558)
 
   Получите format пикселей, связанный с окном.
 
   **Результат:** format пикселей окна в случае успеха или SDL_PIXELFORMAT_UNKNOWN в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L13269):**
+  **Форма вызова [`SDL_GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L15558):**
 
   ```lm2
   ui\window\sdl\GetWindowPixelFormat(input_window)
@@ -951,13 +951,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aba345eda646e2f8).
 
-- [`ui\window\GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L13034)
+- [`ui\window\GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L15323)
 
   Получите положение окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L13034):**
+  **Форма вызова [`SDL_GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L15323):**
 
   ```lm2
   ui\window\sdl\GetWindowPosition(input_window input_x input_y)
@@ -969,13 +969,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d821793db4a89fb9).
 
-- [`ui\window\GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L13010)
+- [`ui\window\GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L15299)
 
   Получите размер клиентской области окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L13010):**
+  **Форма вызова [`SDL_GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L15299):**
 
   ```lm2
   ui\window\sdl\GetWindowSize(input_window input_w input_h)
@@ -987,13 +987,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5fe9df4ba01957f).
 
-- [`ui\window\GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L13019)
+- [`ui\window\GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L15308)
 
   Получите размер клиентской области окна в пикселях.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L13019):**
+  **Форма вызова [`SDL_GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L15308):**
 
   ```lm2
   ui\window\sdl\GetWindowSizeInPixels(input_window input_w input_h)
@@ -1016,13 +1016,13 @@ Window выбирает окно для запроса захвата клави
 | `min_aspect`, `max_aspect` | Границы отношения ширины к высоте; 0 снимает соответствующее ограничение. |
 | `bordered`, `fullscreen`, `mode`, `resizable` | Флаги рамки, изменения размеров и fullscreen. Mode выбирает fullscreen-режим монитора, NULL — режим рабочего стола. |
 
-- [`ui\window\SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L12797)
+- [`ui\window\SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14925)
 
   Запросите установку соотношения сторон клиентской области окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L12797):**
+  **Форма вызова [`SDL_SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14925):**
 
   ```lm2
   ui\window\sdl\SetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
@@ -1034,13 +1034,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b05f5e9aa2251169).
 
-- [`ui\window\SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L12592)
+- [`ui\window\SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L15046)
 
   Установите состояние границы окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L12592):**
+  **Форма вызова [`SDL_SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L15046):**
 
   ```lm2
   ui\window\sdl\SetWindowBordered(input_window input_bordered)
@@ -1052,13 +1052,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9ee2552cbd3a9129).
 
-- [`ui\window\SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L12631)
+- [`ui\window\SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L15085)
 
   Запросите изменение полноэкранного состояния окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L12631):**
+  **Форма вызова [`SDL_SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L15085):**
 
   ```lm2
   ui\window\sdl\SetWindowFullscreen(input_window input_fullscreen)
@@ -1070,13 +1070,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c9eb72915c3d087f).
 
-- [`ui\window\SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L12707)
+- [`ui\window\SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15202)
 
   Установите режим отображения, который будет использоваться, когда окно видимо и в полноэкранном режиме.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L12707):**
+  **Форма вызова [`SDL_SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15202):**
 
   ```lm2
   ui\window\sdl\SetWindowFullscreenMode(input_window input_mode)
@@ -1088,13 +1088,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_266fbb9e25c78513).
 
-- [`ui\window\SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L12827)
+- [`ui\window\SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14955)
 
   Установите максимальный размер клиентской области окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L12827):**
+  **Форма вызова [`SDL_SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14955):**
 
   ```lm2
   ui\window\sdl\SetWindowMaximumSize(input_window input_max_w input_max_h)
@@ -1106,13 +1106,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8df228192c58f725).
 
-- [`ui\window\SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L12842)
+- [`ui\window\SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14970)
 
   Установите минимальный размер клиентской области окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L12842):**
+  **Форма вызова [`SDL_SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14970):**
 
   ```lm2
   ui\window\sdl\SetWindowMinimumSize(input_window input_min_w input_min_h)
@@ -1124,13 +1124,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5fdd4c63733202b4).
 
-- [`ui\window\SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L12872)
+- [`ui\window\SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L15000)
 
   Запросите установку положения окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L12872):**
+  **Форма вызова [`SDL_SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L15000):**
 
   ```lm2
   ui\window\sdl\SetWindowPosition(input_window input_x input_y)
@@ -1142,13 +1142,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c898a040f733c627).
 
-- [`ui\window\SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L12691)
+- [`ui\window\SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L15145)
 
   Установите состояние окна, размер которого может изменяться пользователем.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L12691):**
+  **Форма вызова [`SDL_SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L15145):**
 
   ```lm2
   ui\window\sdl\SetWindowResizable(input_window input_resizable)
@@ -1160,13 +1160,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_21ed464e78fa040d).
 
-- [`ui\window\SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L12857)
+- [`ui\window\SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14985)
 
   Запросите установку размера клиентской области окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L12857):**
+  **Форма вызова [`SDL_SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14985):**
 
   ```lm2
   ui\window\sdl\SetWindowSize(input_window input_w input_h)
@@ -1192,13 +1192,13 @@ Window выбирает окно для запроса захвата клави
 | `window` | Окно для запроса флагов, заголовка, прозрачности, progress или surface. GetSystemTheme вызывается без аргументов. |
 | `vsync` | Выходной интервал вертикальной синхронизации surface. |
 
-- [`ui\window\EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13245)
+- [`ui\window\EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15534)
 
   Получите поверхность EGL, связанную с окном.
 
   **Результат:** pointer EGLSurface, связанный с окном, или NULL в случае сбоя.
 
-  **Форма вызова [`SDL_EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13245):**
+  **Форма вызова [`SDL_EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15534):**
 
   ```lm2
   ui\window\sdl\EGL_GetWindowSurface(input_window)
@@ -1210,13 +1210,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0a1b1b4ad2988a0b).
 
-- [`ui\window\GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L13121)
+- [`ui\window\GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L15410)
 
   Получить текущую системную тему.
 
   **Результат:** текущая системная тема: светлая, темная или неизвестная.
 
-  **Форма вызова [`SDL_GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L13121):**
+  **Форма вызова [`SDL_GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L15410):**
 
   ```lm2
   ui\window\sdl\GetSystemTheme()
@@ -1228,13 +1228,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_90e5604348a9e346).
 
-- [`ui\window\GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L13303)
+- [`ui\window\GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L15592)
 
   Получите flag окон.
 
   **Результат:** mask SDL_WindowFlags, связанная с `window`.
 
-  **Форма вызова [`SDL_GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L13303):**
+  **Форма вызова [`SDL_GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L15592):**
 
   ```lm2
   ui\window\sdl\GetWindowFlags(input_window)
@@ -1246,13 +1246,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8584ef9c2878d3fc).
 
-- [`ui\window\GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L13461)
+- [`ui\window\GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L15633)
 
   Получите непрозрачность окна.
 
   **Результат:** непрозрачность (0.0f — прозрачный, 1.0f — непрозрачный) или -1.0f в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L13461):**
+  **Форма вызова [`SDL_GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L15633):**
 
   ```lm2
   ui\window\sdl\GetWindowOpacity(input_window)
@@ -1264,13 +1264,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6f8234fb42b6b755).
 
-- [`ui\window\GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L13281)
+- [`ui\window\GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L15570)
 
   Получите состояние индикатора выполнения для значка панели задач данного окна.
 
   **Результат:** состояние прогресса или `SDL_PROGRESS_STATE_INVALID` в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L13281):**
+  **Форма вызова [`SDL_GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L15570):**
 
   ```lm2
   ui\window\sdl\GetWindowProgressState(input_window)
@@ -1282,13 +1282,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_826320b2e9fe1c91).
 
-- [`ui\window\GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L13476)
+- [`ui\window\GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L15648)
 
   Получите значение индикатора выполнения для значка панели задач данного окна.
 
   **Результат:** значение прогресса в диапазоне [0.0f - 1.0f], или -1.0f в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L13476):**
+  **Форма вызова [`SDL_GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L15648):**
 
   ```lm2
   ui\window\sdl\GetWindowProgressValue(input_window)
@@ -1300,13 +1300,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dcb5a97fd6a402fa).
 
-- [`ui\window\GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L13292)
+- [`ui\window\GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L15581)
 
   Получите свойства, связанные с окном.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L13292):**
+  **Форма вызова [`SDL_GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L15581):**
 
   ```lm2
   ui\window\sdl\GetWindowProperties(input_window)
@@ -1318,13 +1318,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bef16e475916e914).
 
-- [`ui\window\GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13487)
+- [`ui\window\GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15754)
 
   Получите поверхность SDL, связанную с окном.
 
   **Результат:** поверхность, связанная с окном, или NULL в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13487):**
+  **Форма вызова [`SDL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15754):**
 
   ```lm2
   ui\window\sdl\GetWindowSurface(input_window)
@@ -1336,13 +1336,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_27279b020fe1b8e5).
 
-- [`ui\window\GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L12976)
+- [`ui\window\GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L15265)
 
   Получите VSync для поверхности окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L12976):**
+  **Форма вызова [`SDL_GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L15265):**
 
   ```lm2
   ui\window\sdl\GetWindowSurfaceVSync(input_window input_vsync)
@@ -1354,13 +1354,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ebc3e4c6c462dd1).
 
-- [`ui\window\GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L13442)
+- [`ui\window\GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L15614)
 
   Получите заголовок окна.
 
   **Результат:** заголовок окна в format UTF-8  или "", если заголовка нет.
 
-  **Форма вызова [`SDL_GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L13442):**
+  **Форма вызова [`SDL_GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L15614):**
 
   ```lm2
   ui\window\sdl\GetWindowTitle(input_window)
@@ -1383,13 +1383,13 @@ Window выбирает окно для запроса захвата клави
 | `state`, `value` | SDL_ProgressState выбирает состояние системного индикатора задачи; value задаёт прогресс от 0 до 1. |
 | `vsync` | Интервал вертикальной синхронизации surface: 0 отключает ожидание, 1 обновляет каждый цикл. |
 
-- [`ui\window\SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L12932)
+- [`ui\window\SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L15173)
 
   Установите значок для окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L12932):**
+  **Форма вызова [`SDL_SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L15173):**
 
   ```lm2
   ui\window\sdl\SetWindowIcon(input_window input_icon)
@@ -1401,13 +1401,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_44eebe73bcbbbac0).
 
-- [`ui\window\SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L12767)
+- [`ui\window\SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L14895)
 
   Установите непрозрачность окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L12767):**
+  **Форма вызова [`SDL_SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L14895):**
 
   ```lm2
   ui\window\sdl\SetWindowOpacity(input_window input_opacity)
@@ -1419,13 +1419,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_891b9ba628659153).
 
-- [`ui\window\SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L12578)
+- [`ui\window\SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L14867)
 
   Устанавливает состояние индикатора выполнения для значка панели задач данного окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L12578):**
+  **Форма вызова [`SDL_SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L14867):**
 
   ```lm2
   ui\window\sdl\SetWindowProgressState(input_window input_state)
@@ -1437,13 +1437,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dc31e7632f2bc450).
 
-- [`ui\window\SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L12781)
+- [`ui\window\SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L14909)
 
   Устанавливает значение индикатора выполнения для значка панели задач данного окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L12781):**
+  **Форма вызова [`SDL_SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L14909):**
 
   ```lm2
   ui\window\sdl\SetWindowProgressValue(input_window input_value)
@@ -1455,13 +1455,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9350cb957ccaf223).
 
-- [`ui\window\SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L12945)
+- [`ui\window\SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L15186)
 
   Установите форму прозрачного окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L12945):**
+  **Форма вызова [`SDL_SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L15186):**
 
   ```lm2
   ui\window\sdl\SetWindowShape(input_window input_shape)
@@ -1473,13 +1473,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_38c675e045efb8d0).
 
-- [`ui\window\SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L12811)
+- [`ui\window\SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14939)
 
   Переключите VSync для поверхности окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L12811):**
+  **Форма вызова [`SDL_SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14939):**
 
   ```lm2
   ui\window\sdl\SetWindowSurfaceVSync(input_window input_vsync)
@@ -1491,13 +1491,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4b964f5595c0ea8a).
 
-- [`ui\window\SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L12753)
+- [`ui\window\SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L14881)
 
   Установите заголовок окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L12753):**
+  **Форма вызова [`SDL_SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L14881):**
 
   ```lm2
   ui\window\sdl\SetWindowTitle(input_window input_title)
@@ -1518,13 +1518,13 @@ Window выбирает окно для запроса захвата клави
 | `window` | Окно с программным surface для обновления или проверки его наличия. |
 | `rects`, `numrects` | Входной массив из numrects изменённых прямоугольников surface. |
 
-- [`ui\window\UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13402)
+- [`ui\window\UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15736)
 
   Скопируйте поверхность окна на экран.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13402):**
+  **Форма вызова [`SDL_UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15736):**
 
   ```lm2
   ui\window\sdl\UpdateWindowSurface(input_window)
@@ -1536,13 +1536,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1a3a37802ea5bbb2).
 
-- [`ui\window\UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L12739)
+- [`ui\window\UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L15234)
 
   Копирование участков поверхности окна на экран.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L12739):**
+  **Форма вызова [`SDL_UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L15234):**
 
   ```lm2
   ui\window\sdl\UpdateWindowSurfaceRects(input_window input_rects input_numrects)
@@ -1554,13 +1554,13 @@ Window выбирает окно для запроса захвата клави
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_66b7a3606367d4e8).
 
-- [`ui\window\WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L13409)
+- [`ui\window\WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L15743)
 
   Возвращает значение, имеет ли окно связанную с ним поверхность.
 
   **Результат:** true, если с окном связана поверхность, или false в противном случае.
 
-  **Форма вызова [`SDL_WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L13409):**
+  **Форма вызова [`SDL_WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L15743):**
 
   ```lm2
   ui\window\sdl\WindowHasSurface(input_window)
@@ -1591,13 +1591,13 @@ Window выбирает окно для запроса захвата клави
 
 EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают аргументов и управляют системной заставкой.
 
-- [`ui\window\DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L13131)
+- [`ui\window\DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L15440)
 
   Предотвратите погасание экрана с помощью заставки.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L13131):**
+  **Форма вызова [`SDL_DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L15440):**
 
   ```lm2
   ui\window\sdl\DisableScreenSaver()
@@ -1609,11 +1609,11 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5f7e30298aff23c2).
 
-- [`ui\window\EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12474)
+- [`ui\window\EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L14763)
 
   Устанавливает callback для определения пользовательских array EGLAttrib для инициализации EGL.
 
-  **Форма вызова [`SDL_EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12474):**
+  **Форма вызова [`SDL_EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L14763):**
 
   ```lm2
   ui\window\sdl\EGL_SetAttributeCallbacks(input_platformAttribCallback input_surfaceAttribCallback input_contextAttribCallback input_userdata)
@@ -1625,13 +1625,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_609bf7c5e3fe44b2).
 
-- [`ui\window\EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L13138)
+- [`ui\window\EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L15447)
 
   Разрешить закрытие экрана с помощью заставки.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L13138):**
+  **Форма вызова [`SDL_EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L15447):**
 
   ```lm2
   ui\window\sdl\EnableScreenSaver()
@@ -1643,13 +1643,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58bc677efcf4c2a1).
 
-- [`ui\window\GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L12488)
+- [`ui\window\GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14777)
 
   Установите атрибут окна OpenGL перед созданием окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L12488):**
+  **Форма вызова [`SDL_GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14777):**
 
   ```lm2
   ui\window\sdl\GL_SetAttribute(input_attr input_value)
@@ -1661,13 +1661,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ded2a9d2bd1e1228).
 
-- [`ui\window\GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L12395)
+- [`ui\window\GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L14684)
 
   Установите интервал замены для текущего context OpenGL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L12395):**
+  **Форма вызова [`SDL_GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L14684):**
 
   ```lm2
   ui\window\sdl\GL_SetSwapInterval(input_interval)
@@ -1679,13 +1679,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0b81c4a5c435e9ca).
 
-- [`ui\window\ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L13145)
+- [`ui\window\ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L15454)
 
   Проверьте, включена ли в данный момент заставка.
 
   **Результат:** true, если заставка включена, false, если она отключена.
 
-  **Форма вызова [`SDL_ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L13145):**
+  **Форма вызова [`SDL_ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L15454):**
 
   ```lm2
   ui\window\sdl\ScreenSaverEnabled()
@@ -1697,13 +1697,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_11554770d5bea874).
 
-- [`ui\window\SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L12678)
+- [`ui\window\SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L15132)
 
   Установите окно так, чтобы оно всегда было выше других.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L12678):**
+  **Форма вызова [`SDL_SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L15132):**
 
   ```lm2
   ui\window\sdl\SetWindowAlwaysOnTop(input_window input_on_top)
@@ -1715,13 +1715,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8002cd5e2b4fe0c8).
 
-- [`ui\window\SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L12605)
+- [`ui\window\SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L15059)
 
   Установите окно для заполнения текущего пространства документа (только Emscripten).
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L12605):**
+  **Форма вызова [`SDL_SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L15059):**
 
   ```lm2
   ui\window\sdl\SetWindowFillDocument(input_window input_fill)
@@ -1733,13 +1733,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_104edc2e65daf1c1).
 
-- [`ui\window\SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L12564)
+- [`ui\window\SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L14853)
 
   Обеспечьте callback, который определяет, имеет ли область окна специальные свойства.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L12564):**
+  **Форма вызова [`SDL_SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L14853):**
 
   ```lm2
   ui\window\sdl\SetWindowHitTest(input_window input_callback input_callback_data)
@@ -1751,13 +1751,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d1177b1ff1001b4c).
 
-- [`ui\window\SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L12722)
+- [`ui\window\SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15217)
 
   Ограничивает курсор указанной областью окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L12722):**
+  **Форма вызова [`SDL_SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15217):**
 
   ```lm2
   ui\window\sdl\SetWindowMouseRect(input_window input_rect)
@@ -1780,13 +1780,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 | `index`, `id`, `window` | Index выбирает видеодрайвер; id — SDL_WindowID для поиска окна. Window выбирает окно для остальных запросов. |
 | `size`, `rect`, `count` | ICCProfile записывает длину возвращённого профиля в байтах через size. SafeArea заполняет rect, GetWindows — число окон через count. |
 
-- [`ui\window\EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L13091)
+- [`ui\window\EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L15380)
 
   Получите текущую активную конфигурацию EGL.
 
   **Результат:** текущая активная конфигурация EGL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L13091):**
+  **Форма вызова [`SDL_EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L15380):**
 
   ```lm2
   ui\window\sdl\EGL_GetCurrentConfig()
@@ -1798,13 +1798,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2c6d1553b07caaba).
 
-- [`ui\window\EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L12363)
+- [`ui\window\EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14652)
 
   Получите библиотечную function EGL по имени.
 
   **Результат:** pointer на именованную function EGL. Возвращенный pointer должен быть приведен к соответствующей signature function.
 
-  **Форма вызова [`SDL_EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L12363):**
+  **Форма вызова [`SDL_EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14652):**
 
   ```lm2
   ui\window\sdl\EGL_GetProcAddress(input_proc)
@@ -1816,13 +1816,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8628d86f9a1f5105).
 
-- [`ui\window\GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L12502)
+- [`ui\window\GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14791)
 
   Получите фактическое значение атрибута из текущего context.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L12502):**
+  **Форма вызова [`SDL_GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14791):**
 
   ```lm2
   ui\window\sdl\GL_GetAttribute(input_attr input_value)
@@ -1834,13 +1834,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_90a4b122207659ea).
 
-- [`ui\window\GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L13111)
+- [`ui\window\GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L15400)
 
   Получите текущий активный context OpenGL.
 
   **Результат:** текущий активный context OpenGL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L13111):**
+  **Форма вызова [`SDL_GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L15400):**
 
   ```lm2
   ui\window\sdl\GL_GetCurrentContext()
@@ -1852,13 +1852,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0169c8e48f0b40a4).
 
-- [`ui\window\GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L13176)
+- [`ui\window\GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L15465)
 
   Получите текущее активное окно OpenGL.
 
   **Результат:** текущее активное окно OpenGL в случае успеха или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L13176):**
+  **Форма вызова [`SDL_GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L15465):**
 
   ```lm2
   ui\window\sdl\GL_GetCurrentWindow()
@@ -1870,13 +1870,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce73d5d4f9e35ceb).
 
-- [`ui\window\GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L12371)
+- [`ui\window\GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14660)
 
   Получите function OpenGL по имени.
 
   **Результат:** pointer на именованную function OpenGL. Возвращенный pointer должен быть приведен к соответствующей signature function.
 
-  **Форма вызова [`SDL_GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L12371):**
+  **Форма вызова [`SDL_GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14660):**
 
   ```lm2
   ui\window\sdl\GL_GetProcAddress(input_proc)
@@ -1888,13 +1888,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c3c4f5754bc13823).
 
-- [`ui\window\GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L13534)
+- [`ui\window\GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L15849)
 
   Получите интервал подкачки для текущего context OpenGL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L13534):**
+  **Форма вызова [`SDL_GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L15849):**
 
   ```lm2
   ui\window\sdl\GL_GetSwapInterval(input_interval)
@@ -1906,13 +1906,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5b1d698fc2d70a54).
 
-- [`ui\window\GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L13155)
+- [`ui\window\GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L15420)
 
   Получите имя инициализированного в данный момент видеодрайвера.
 
   **Результат:** имя текущего видеодрайвера или NULL, если драйвер не был инициализирован.
 
-  **Форма вызова [`SDL_GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L13155):**
+  **Форма вызова [`SDL_GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L15420):**
 
   ```lm2
   ui\window\sdl\GetCurrentVideoDriver()
@@ -1924,13 +1924,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_36829273fa2d2295).
 
-- [`ui\window\GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L13165)
+- [`ui\window\GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L15430)
 
   Получите количество видеодрайверов, скомпилированных в SDL.
 
   **Результат:** количество встроенных видеодрайверов.
 
-  **Форма вызова [`SDL_GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L13165):**
+  **Форма вызова [`SDL_GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L15430):**
 
   ```lm2
   ui\window\sdl\GetNumVideoDrivers()
@@ -1942,13 +1942,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c5fc7f2d9f847bd3).
 
-- [`ui\window\GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L12383)
+- [`ui\window\GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14672)
 
   Получите имя встроенного видеодрайвера.
 
   **Результат:** имя видеодрайвера с заданным **index** или NULL, если index выходит за пределы.
 
-  **Форма вызова [`SDL_GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L12383):**
+  **Форма вызова [`SDL_GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14672):**
 
   ```lm2
   ui\window\sdl\GetVideoDriver(input_index)
@@ -1960,13 +1960,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_84f28b5566501b4a).
 
-- [`ui\window\GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L12302)
+- [`ui\window\GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L14587)
 
   Получите окно из сохраненного ID.
 
   **Результат:** окно, связанное с `id` или NULL, если оно не существует; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L12302):**
+  **Форма вызова [`SDL_GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L14587):**
 
   ```lm2
   ui\window\sdl\GetWindowFromID(input_id)
@@ -1978,13 +1978,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6d24cf13e5e7c14b).
 
-- [`ui\window\GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L13069)
+- [`ui\window\GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L15358)
 
   Получите необработанные данные профиля ICC для экрана, на котором в данный момент открыто окно.
 
   **Результат:** необработанные данные профиля ICC в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L13069):**
+  **Форма вызова [`SDL_GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L15358):**
 
   ```lm2
   ui\window\sdl\GetWindowICCProfile(input_window input_size)
@@ -1996,13 +1996,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_877ea54c41c6826c).
 
-- [`ui\window\GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L13314)
+- [`ui\window\GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L15603)
 
   Получите числовой ID окна.
 
   **Результат:** ID окна в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L13314):**
+  **Форма вызова [`SDL_GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L15603):**
 
   ```lm2
   ui\window\sdl\GetWindowID(input_window)
@@ -2014,13 +2014,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b663f1d6ea172c94).
 
-- [`ui\window\GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L13431)
+- [`ui\window\GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15776)
 
   Получите прямоугольник ограничения мыши окна.
 
   **Результат:** pointer на прямоугольник ограничения мыши окна или NULL, если его нет.
 
-  **Форма вызова [`SDL_GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L13431):**
+  **Форма вызова [`SDL_GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15776):**
 
   ```lm2
   ui\window\sdl\GetWindowMouseRect(input_window)
@@ -2032,13 +2032,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_02f0415607aac07e).
 
-- [`ui\window\GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L12918)
+- [`ui\window\GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L15159)
 
   Найдите безопасную зону для этого окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L12918):**
+  **Форма вызова [`SDL_GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L15159):**
 
   ```lm2
   ui\window\sdl\GetWindowSafeArea(input_window input_rect)
@@ -2050,13 +2050,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6348dcd7e8ad8df5).
 
-- [`ui\window\GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L13521)
+- [`ui\window\GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L15836)
 
   Получите список допустимых окон.
 
   **Результат:** завершенный array pointer NULL SDL_Window или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L13521):**
+  **Форма вызова [`SDL_GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L15836):**
 
   ```lm2
   ui\window\sdl\GetWindows(input_count)
@@ -2078,13 +2078,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 | `operation` | SDL_FlashOperation выбирает, как привлекать внимание к окну. |
 | `extension`, `path` | Extension — проверяемое имя расширения OpenGL; path — библиотека для загрузки, NULL выбирает системную. |
 
-- [`ui\window\FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L12534)
+- [`ui\window\FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L14823)
 
   Запросите окно, чтобы привлечь внимание пользователя.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L12534):**
+  **Форма вызова [`SDL_FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L14823):**
 
   ```lm2
   ui\window\sdl\FlashWindow(input_window input_operation)
@@ -2096,13 +2096,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_12e29b306a54150f).
 
-- [`ui\window\GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L12340)
+- [`ui\window\GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L14629)
 
   Проверьте, поддерживается ли расширение OpenGL для текущего context.
 
   **Результат:** true, если расширение поддерживается, в противном случае — false.
 
-  **Форма вызова [`SDL_GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L12340):**
+  **Форма вызова [`SDL_GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L14629):**
 
   ```lm2
   ui\window\sdl\GL_ExtensionSupported(input_extension)
@@ -2114,13 +2114,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_becfacc3e4b47719).
 
-- [`ui\window\GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L12351)
+- [`ui\window\GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14640)
 
   Динамически загружать библиотеку OpenGL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L12351):**
+  **Форма вызова [`SDL_GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14640):**
 
   ```lm2
   ui\window\sdl\GL_LoadLibrary(input_path)
@@ -2132,13 +2132,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bee34dcccf7ecdf6).
 
-- [`ui\window\GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L12548)
+- [`ui\window\GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L14837)
 
   Настройте context OpenGL для рендеринга в окно OpenGL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L12548):**
+  **Форма вызова [`SDL_GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L14837):**
 
   ```lm2
   ui\window\sdl\GL_MakeCurrent(input_window input_context)
@@ -2150,13 +2150,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6a0e855ab20ac364).
 
-- [`ui\window\GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L13332)
+- [`ui\window\GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L15666)
 
   Обновите окно с помощью рендеринга OpenGL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L13332):**
+  **Форма вызова [`SDL_GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L15666):**
 
   ```lm2
   ui\window\sdl\GL_SwapWindow(input_window)
@@ -2168,13 +2168,13 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a39e7e961937190).
 
-- [`ui\window\SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L13395)
+- [`ui\window\SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L15729)
 
   Блокировать до тех пор, пока не будет завершено любое ожидающее состояние окна.
 
   **Результат:** true в случае успеха или false, если время ожидания операции истекло до того, как окно перешло в запрошенное состояние.
 
-  **Форма вызова [`SDL_SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L13395):**
+  **Форма вызова [`SDL_SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L15729):**
 
   ```lm2
   ui\window\sdl\SyncWindow(input_window)
@@ -2192,11 +2192,11 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
 Без аргументов. Возвращает атрибуты создаваемого OpenGL context к значениям по умолчанию.
 
-- [`ui\window\GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L13191)
+- [`ui\window\GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L15480)
 
   Сбросьте все ранее установленные атрибуты context OpenGL к значениям по умолчанию.
 
-  **Форма вызова [`SDL_GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L13191):**
+  **Форма вызова [`SDL_GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L15480):**
 
   ```lm2
   ui\window\sdl\GL_ResetAttributes()
@@ -2214,11 +2214,11 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
 Без аргументов. Освобождает библиотеку OpenGL, загруженную SDL_GL_LoadLibrary.
 
-- [`ui\window\GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L13197)
+- [`ui\window\GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L15486)
 
   Выгрузите библиотеку OpenGL, ранее загруженную функцией SDL_GL_LoadLibrary().
 
-  **Форма вызова [`SDL_GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L13197):**
+  **Форма вызова [`SDL_GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L15486):**
 
   ```lm2
   ui\window\sdl\GL_UnloadLibrary()

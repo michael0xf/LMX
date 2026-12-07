@@ -10,14 +10,14 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L67935) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1977) | Работа с PNG и распаковка DEFLATE. |
-| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L63513) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
-| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L64743) | Декодирование baseline JPEG в буферы библиотеки. |
-| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L64831) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
-| tPNG | [Справка](../../docs/core_catalog/bindings/graphics_tpng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73401) | Декодирование PNG из буфера байтов в выделенную память RGBA с отдельными выходами ширины и высоты. |
-| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L61013) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L66063) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L77065) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2337) | Работа с PNG и распаковка DEFLATE. |
+| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L71783) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
+| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73183) | Декодирование baseline JPEG в буферы библиотеки. |
+| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73281) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
+| tPNG | [Справка](../../docs/core_catalog/bindings/graphics_tpng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L83291) | Декодирование PNG из буфера байтов в выделенную память RGBA с отдельными выходами ширины и высоты. |
+| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L68633) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L74883) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-colors"></a>
 ## Цвета, палитры и форматы пикселей
@@ -43,13 +43,13 @@ Red:
 | `colors`, `firstcolor`, `ncolors` | Массив цветов, первый изменяемый индекс и число записываемых цветов. |
 | `r`, `g`, `b`, `a` | Цвет или его компоненты. Отдельные каналы и упакованный цвет передаются в представлении, указанном в сигнатуре метода. |
 
-- [`image\CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L66201)
+- [`image\CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L75145)
 
   Создайте structure палитры с указанным количеством записей цвета.
 
   **Результат:** новая structure SDL_Palette в случае успеха или NULL в случае неудачи (например, если не хватило memory); позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L66201):**
+  **Форма вызова [`SDL_CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L75145):**
 
   ```lm2
   image\sdl\CreatePalette(input_ncolors)
@@ -61,13 +61,13 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7dda4db35d658cee).
 
-- [`image\CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67478)
+- [`image\CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L76422)
 
   Создайте палитру и свяжите ее с поверхностью.
 
   **Результат:** новая structure SDL_Palette в случае успеха или NULL в случае неудачи (например, если поверхность не имела индексного format); позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67478):**
+  **Форма вызова [`SDL_CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L76422):**
 
   ```lm2
   image\sdl\CreateSurfacePalette(input_surface)
@@ -79,11 +79,11 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d04bb859fa5eb67b).
 
-- [`image\DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L67387)
+- [`image\DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L76331)
 
   Освободите палитру, созданную с помощью SDL_CreatePalette().
 
-  **Форма вызова [`SDL_DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L67387):**
+  **Форма вызова [`SDL_DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L76331):**
 
   ```lm2
   image\sdl\DestroyPalette(input_palette)
@@ -95,13 +95,13 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4959884ef39a8f6f).
 
-- [`image\GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67485)
+- [`image\GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L76429)
 
   Получите палитру, используемую поверхностью.
 
   **Результат:** pointer на палитру, используемую поверхностью, или NULL, если палитра не используется.
 
-  **Форма вызова [`SDL_GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67485):**
+  **Форма вызова [`SDL_GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L76429):**
 
   ```lm2
   image\sdl\GetSurfacePalette(input_surface)
@@ -113,13 +113,13 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6b04dc56627df119).
 
-- [`image\SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L66685)
+- [`image\SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L75405)
 
   Установите диапазон цветов в палитре.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L66685):**
+  **Форма вызова [`SDL_SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L75405):**
 
   ```lm2
   image\sdl\SetPaletteColors(input_palette input_colors input_firstcolor input_ncolors)
@@ -131,13 +131,13 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dc593b0ce3b0ddad).
 
-- [`image\SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67302)
+- [`image\SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L75823)
 
   Установите палитру, используемую поверхностью.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67302):**
+  **Форма вызова [`SDL_SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L75823):**
 
   ```lm2
   image\sdl\SetSurfacePalette(input_surface input_palette)
@@ -149,11 +149,11 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eaf1c6c6cb2a0346).
 
-- [`image\cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2166)
+- [`image\cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2586)
 
   конвертирует изображение из палитры в стандартное изображение RGBA, бесплатно вызывая cp_image_t::pix после завершения
 
-  **Форма вызова [`cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2166):**
+  **Форма вызова [`cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2586):**
 
   ```lm2
   image\cute_png\cp_depallete_indexed_image(input_img)
@@ -165,11 +165,11 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_97f6352b0124b7f7).
 
-- [`image\lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L63545)
+- [`image\lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L72839)
 
   возвращает true только в том случае, если существует палитра и в палитре есть значение с альфа < 255. Просматривает палитру, чтобы проверить это.
 
-  **Форма вызова [`lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L63545):**
+  **Форма вызова [`lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L72839):**
 
   ```lm2
   image\lodepng\lodepng_has_palette_alpha(input_info)
@@ -181,11 +181,11 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_6e0d2b2b7b32df77).
 
-- [`image\lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L63563)
+- [`image\lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L72857)
 
   у него есть палитра? (только цветотип 3)
 
-  **Форма вызова [`lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L63563):**
+  **Форма вызова [`lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L72857):**
 
   ```lm2
   image\lodepng\lodepng_is_palette_type(input_info)
@@ -197,11 +197,11 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_e83b982bac299758).
 
-- [`image\lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L64177)
+- [`image\lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L72143)
 
   добавить цвет 1 в палитру
 
-  **Форма вызова [`lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L64177):**
+  **Форма вызова [`lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L72143):**
 
   ```lm2
   image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
@@ -213,9 +213,9 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_88412c455afefd04).
 
-- [`image\lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L64381)
+- [`image\lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L72704)
 
-  **Форма вызова [`lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L64381):**
+  **Форма вызова [`lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L72704):**
 
   ```lm2
   image\lodepng\lodepng_palette_clear(input_info)
@@ -239,13 +239,13 @@ Red:
 | `info`, `color`, `source`, `dest` | Описание цветового режима; source/dest задают исходное и целевое описание при копировании. |
 | `w`, `h` | Ширина и высота в пикселях. Для преобразования отдельно задаются размеры входного и выходного изображения. |
 
-- [`image\GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L66223)
+- [`image\GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L75167)
 
   Преобразуйте один из перечисленных format пикселей в значение bpp и mask RGBA.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L66223):**
+  **Форма вызова [`SDL_GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L75167):**
 
   ```lm2
   image\sdl\GetMasksForPixelFormat(input_format input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
@@ -257,13 +257,13 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_26c17346633e4a81).
 
-- [`image\GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L66074)
+- [`image\GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L74976)
 
   Создайте structure SDL_PixelFormatDetails, соответствующую format пикселей.
 
   **Результат:** pointer на structure SDL_PixelFormatDetails или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L66074):**
+  **Форма вызова [`SDL_GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L74976):**
 
   ```lm2
   image\sdl\GetPixelFormatDetails(input_format)
@@ -275,13 +275,13 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e495d56dd825924f).
 
-- [`image\GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L66510)
+- [`image\GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L75230)
 
   Преобразуйте значение bpp и mask RGBA в перечислимый format пикселей.
 
   **Результат:** значение SDL_PixelFormat, соответствующее mask format, или SDL_PIXELFORMAT_UNKNOWN, если совпадений нет.
 
-  **Форма вызова [`SDL_GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L66510):**
+  **Форма вызова [`SDL_GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L75230):**
 
   ```lm2
   image\sdl\GetPixelFormatForMasks(input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
@@ -293,13 +293,13 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a43aebb44abde1e0).
 
-- [`image\GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L66086)
+- [`image\GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L74964)
 
   Получите удобочитаемое имя format пикселей.
 
   **Результат:** удобочитаемое имя указанного format пикселей или "SDL_PIXELFORMAT_UNKNOWN", если format не распознается.
 
-  **Форма вызова [`SDL_GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L66086):**
+  **Форма вызова [`SDL_GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L74964):**
 
   ```lm2
   image\sdl\GetPixelFormatName(input_format)
@@ -311,9 +311,9 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_008137ac04619b58).
 
-- [`image\lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L64370)
+- [`image\lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L72693)
 
-  **Форма вызова [`lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L64370):**
+  **Форма вызова [`lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L72693):**
 
   ```lm2
   image\lodepng\lodepng_color_mode_cleanup(input_info)
@@ -325,11 +325,11 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_fc57ef08b0f98dba).
 
-- [`image\lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L64158)
+- [`image\lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L72124)
 
   return value — это error code (0 означает отсутствие ошибки)
 
-  **Форма вызова [`lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L64158):**
+  **Форма вызова [`lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L72124):**
 
   ```lm2
   image\lodepng\lodepng_color_mode_copy(input_dest input_source)
@@ -341,11 +341,11 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_18d4416629671d8e).
 
-- [`image\lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L64376)
+- [`image\lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L72699)
 
   function инициализации, очистки и копирования для использования с этой структурой
 
-  **Форма вызова [`lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L64376):**
+  **Форма вызова [`lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L72699):**
 
   ```lm2
   image\lodepng\lodepng_color_mode_init(input_info)
@@ -357,11 +357,11 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_55414170957336cc).
 
-- [`image\lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L63671)
+- [`image\lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L71994)
 
   Создает временный LodePNGColorMode, который не требует очистки (без палитры).
 
-  **Форма вызова [`lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L63671):**
+  **Форма вызова [`lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L71994):**
 
   ```lm2
   image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
@@ -373,11 +373,11 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_e327dbdff60bc235).
 
-- [`image\lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L63531)
+- [`image\lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L72825)
 
   получить общее количество bit на пиксель на основе типа цвета и глубины цвета в структуре
 
-  **Форма вызова [`lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L63531):**
+  **Форма вызова [`lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L72825):**
 
   ```lm2
   image\lodepng\lodepng_get_bpp(input_info)
@@ -389,11 +389,11 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_40c443e47b01356f).
 
-- [`image\lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L63538)
+- [`image\lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L72832)
 
   получить количество используемых цветовых каналов на основе типа цвета в структуре. Если используется палитра, она считается каналом 1.
 
-  **Форма вызова [`lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L63538):**
+  **Форма вызова [`lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L72832):**
 
   ```lm2
   image\lodepng\lodepng_get_channels(input_info)
@@ -405,11 +405,11 @@ Red:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_37cb345e892fbf98).
 
-- [`image\lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L64361)
+- [`image\lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L72684)
 
   Возвращает размер в byte buffer необработанного изображения с заданной шириной, высотой и цветовым режимом.
 
-  **Форма вызова [`lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L64361):**
+  **Форма вызова [`lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L72684):**
 
   ```lm2
   image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
@@ -431,8 +431,8 @@ RGBA с 8 битами на канал занимает 32 бита на пик�
 ```lm2
 Examples:
     usage:
-        c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3: info
-        return: unsigned
+        @image\lodepng\const_LodePNGColorMode: info
+        return: uint
         run:
             return: image\lodepng_get_bpp(info)
 ```
@@ -449,7 +449,7 @@ Examples:
 
 Проверка ожидает нативный результат: `32`.
 
-[Пример LMX](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -471,13 +471,13 @@ Examples:
 | `rawSize`, `r_ptr`, `g_ptr`, `b_ptr`, `y_ptr`, `u_ptr`, `v_ptr`, `rgb_stride`, `rgb_step`, `y_stride`, `u_stride`, `v_stride`, `bufferlen` | Входная и выходная память. Плоскости RGB/YUV задаются отдельно; stride измеряет шаг строки, rgb_step — расстояние между соседними значениями одного канала. |
 | `pixelvalue`, `palette`, `gamma`, `linear`, `flag_true_if_should_convert` | Упакованный пиксель и палитра для извлечения компонентов либо коэффициенты и переключатель преобразования. |
 
-- [`image\ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L66616)
+- [`image\ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L75307)
 
   Скопируйте блок пикселей одного format в другой format.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L66616):**
+  **Форма вызова [`SDL_ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L75307):**
 
   ```lm2
   image\sdl\ConvertPixels(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch)
@@ -489,13 +489,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fe149d9bb052e4a7).
 
-- [`image\ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L66561)
+- [`image\ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L75281)
 
   Скопируйте блок пикселей одного format и цветового пространства в другой format и цветовое пространство.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L66561):**
+  **Форма вызова [`SDL_ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L75281):**
 
   ```lm2
   image\sdl\ConvertPixelsAndColorspace(input_width input_height input_src_format input_src_colorspace input_src_properties input_src input_src_pitch input_dst_format input_dst_colorspace input_dst_properties input_dst input_dst_pitch)
@@ -507,13 +507,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a81003e6ab2cf3c9).
 
-- [`image\ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L66742)
+- [`image\ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L75462)
 
   Скопируйте существующую поверхность на новую поверхность указанного format.
 
   **Результат:** новая structure SDL_Surface, которая создается, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L66742):**
+  **Форма вызова [`SDL_ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L75462):**
 
   ```lm2
   image\sdl\ConvertSurface(input_surface input_format)
@@ -525,13 +525,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ce4c5477724a807).
 
-- [`image\ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L66763)
+- [`image\ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L75483)
 
   Скопируйте существующую поверхность на новую поверхность указанного format и цветового пространства.
 
   **Результат:** новая structure SDL_Surface, которая создается, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L66763):**
+  **Форма вызова [`SDL_ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L75483):**
 
   ```lm2
   image\sdl\ConvertSurfaceAndColorspace(input_surface input_format input_palette input_colorspace input_props)
@@ -543,11 +543,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_283ca5c4b407141f).
 
-- [`image\GetRGB`](../../docs/core_catalog/bindings/image.lm2#L66243)
+- [`image\GetRGB`](../../docs/core_catalog/bindings/image.lm2#L75209)
 
   Получите значения RGB из пикселя в указанном format.
 
-  **Форма вызова [`SDL_GetRGB`](../../docs/core_catalog/bindings/image.lm2#L66243):**
+  **Форма вызова [`SDL_GetRGB`](../../docs/core_catalog/bindings/image.lm2#L75209):**
 
   ```lm2
   image\sdl\GetRGB(input_pixelvalue input_format input_palette input_r input_g input_b)
@@ -559,11 +559,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8f68912f09d1ab75).
 
-- [`image\GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L66265)
+- [`image\GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L75189)
 
   Получите значения RGBA из пикселя в указанном format.
 
-  **Форма вызова [`SDL_GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L66265):**
+  **Форма вызова [`SDL_GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L75189):**
 
   ```lm2
   image\sdl\GetRGBA(input_pixelvalue input_format input_palette input_r input_g input_b input_a)
@@ -575,13 +575,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_826202c117b8e394).
 
-- [`image\GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L67344)
+- [`image\GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L75865)
 
   Получите дополнительное значение альфа, используемое в операциях блитирования.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L67344):**
+  **Форма вызова [`SDL_GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L75865):**
 
   ```lm2
   image\sdl\GetSurfaceAlphaMod(input_surface input_alpha)
@@ -593,13 +593,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0e652e8a40cc5f4f).
 
-- [`image\MapRGB`](../../docs/core_catalog/bindings/image.lm2#L66378)
+- [`image\MapRGB`](../../docs/core_catalog/bindings/image.lm2#L76210)
 
   Сопоставьте тройку RGB со значением непрозрачного пикселя для данного format пикселей.
 
   **Результат:** значение пикселя.
 
-  **Форма вызова [`SDL_MapRGB`](../../docs/core_catalog/bindings/image.lm2#L66378):**
+  **Форма вызова [`SDL_MapRGB`](../../docs/core_catalog/bindings/image.lm2#L76210):**
 
   ```lm2
   image\sdl\MapRGB(input_format input_palette input_r input_g input_b)
@@ -611,13 +611,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4b8f5135dfe28497).
 
-- [`image\MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L66400)
+- [`image\MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L76232)
 
   Сопоставьте четверку RGBA со значением пикселя для данного format пикселей.
 
   **Результат:** значение пикселя.
 
-  **Форма вызова [`SDL_MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L66400):**
+  **Форма вызова [`SDL_MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L76232):**
 
   ```lm2
   image\sdl\MapRGBA(input_format input_palette input_r input_g input_b input_a)
@@ -629,13 +629,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6d3f241d5ad0b7d0).
 
-- [`image\MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L66795)
+- [`image\MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L75515)
 
   Сопоставьте тройку RGB со значением непрозрачного пикселя поверхности.
 
   **Результат:** значение пикселя.
 
-  **Форма вызова [`SDL_MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L66795):**
+  **Форма вызова [`SDL_MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L75515):**
 
   ```lm2
   image\sdl\MapSurfaceRGB(input_surface input_r input_g input_b)
@@ -647,13 +647,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9e602f718773fd47).
 
-- [`image\MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L66832)
+- [`image\MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L75552)
 
   Сопоставьте четверку RGBA со значением пикселя поверхности.
 
   **Результат:** значение пикселя.
 
-  **Форма вызова [`SDL_MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L66832):**
+  **Форма вызова [`SDL_MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L75552):**
 
   ```lm2
   image\sdl\MapSurfaceRGBA(input_surface input_r input_g input_b input_a)
@@ -665,13 +665,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_79d8e5a08e1d55f9).
 
-- [`image\PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L66590)
+- [`image\PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L75336)
 
   Предварительно умножьте альфу на блок пикселей.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L66590):**
+  **Форма вызова [`SDL_PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L75336):**
 
   ```lm2
   image\sdl\PremultiplyAlpha(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch input_linear)
@@ -683,13 +683,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b87bf489a29ced97).
 
-- [`image\PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L66860)
+- [`image\PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L75754)
 
   Предварительно умножьте альфу на поверхности.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L66860):**
+  **Форма вызова [`SDL_PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L75754):**
 
   ```lm2
   image\sdl\PremultiplySurfaceAlpha(input_surface input_linear)
@@ -701,13 +701,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_04f73bf5d9c2c249).
 
-- [`image\SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L66777)
+- [`image\SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L75497)
 
   Установите дополнительное значение альфа, используемое в операциях копирования.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L66777):**
+  **Форма вызова [`SDL_SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L75497):**
 
   ```lm2
   image\sdl\SetSurfaceAlphaMod(input_surface input_alpha)
@@ -719,11 +719,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_61457c8ba6505295).
 
-- [`image\SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L61161)
+- [`image\SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L70466)
 
   Заполняет 'matrix' для данного YUVColorSpace.
 
-  **Форма вызова [`SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L61161):**
+  **Форма вызова [`SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L70466):**
 
   ```lm2
   image\libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix)
@@ -735,11 +735,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_17429466862cc877).
 
-- [`image\SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L62179)
+- [`image\SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L69821)
 
   Преобразует RGB в YUV420 с использованием алгоритма понижающей дискретизации, который минимизирует артефакты, вызванные субдискретизацией цветности. Это медленнее, чем стандартная понижающая дискретизация (усреднение значений 4 UV ). Предполагается, что изображение будет подвергнуто повышению дискретизации с использованием билинейного фильтра. Если вместо этого используется ближайший сосед, изображение с повышенным разрешением может выглядеть хуже, чем при стандартном понижении разрешения. r_ptr, g_ptr, b_ptr:  pointer на исходные каналы r, g и b. Должен указывать на buffer uint8_t, если rgb_bit_depth — это 8, или на buffer uint16_t в противном случае. каналы r, g и b. Если rgb_bit_depth > 8, оно должно быть кратно 2. каналы r, g и b. Если rgb_bit_depth > 8, оно должно быть кратно 2. Примечание. Входной bit 16 усекается до bit 14 перед преобразованием в yuv. y_ptr, u_ptr, v_ptr: pointer на каналы назначения y, u и v. Должен указывать на buffer uint8_t, если yuv_bit_depth — это 8, или на buffer uint16_t в противном случае. y_stride, u_stride, v_stride: Расстояние в byte между двумя соседними по вертикали пикселями в каналах y, u и v. Если yuv_bit_depth > 8, , они должны быть кратны 2. ширина, высота: ширина и высота изображения в пикселях зависят от входного rgb_bit_depth. Эта function вызывает SharpYuvConvertWithOptions с function передачи по умолчанию kSharpYuvTransferFunctionSrgb.
 
-  **Форма вызова [`SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L62179):**
+  **Форма вызова [`SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L69821):**
 
   ```lm2
   image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
@@ -751,9 +751,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_aa936809a761bd06).
 
-- [`image\SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L62219)
+- [`image\SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L69861)
 
-  **Форма вызова [`SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L62219):**
+  **Форма вызова [`SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L69861):**
 
   ```lm2
   image\libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_options)
@@ -765,11 +765,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_a3f16b6895972261).
 
-- [`image\SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L61022)
+- [`image\SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L68662)
 
   Возвращает pointer на матрицу для одного из предопределенных цветовых пространств.
 
-  **Форма вызова [`SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L61022):**
+  **Форма вызова [`SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L68662):**
 
   ```lm2
   image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
@@ -781,11 +781,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_5306b2a0a522c21d).
 
-- [`image\SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L62882)
+- [`image\SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L71056)
 
   Возвращает номер версии библиотеки, упакованный в шестнадцатеричном формате. См. SHARPYUV_VERSION.
 
-  **Форма вызова [`SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L62882):**
+  **Форма вызова [`SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L71056):**
 
   ```lm2
   image\libwebp\SharpYuvGetVersion()
@@ -797,11 +797,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_923c374bd2f7b612).
 
-- [`image\SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L61190)
+- [`image\SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L70480)
 
   Всегда следует вызывать для инициализации новой structure SharpYuvOptions перед изменением. Перед использованием object 'options' необходимо, чтобы функция SharpYuvOptionsInit() завершилась успешно.
 
-  **Форма вызова [`SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L61190):**
+  **Форма вызова [`SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L70480):**
 
   ```lm2
   image\libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
@@ -813,11 +813,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_59aa25eea6cdbcaa).
 
-- [`image\SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L61176)
+- [`image\SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L70495)
 
   Внутренняя, с проверкой версии, точка входа
 
-  **Форма вызова [`SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L61176):**
+  **Форма вызова [`SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L70495):**
 
   ```lm2
   image\libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
@@ -829,11 +829,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_ec3ae1364141ef06).
 
-- [`image\cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2155)
+- [`image\cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2575)
 
   Предварительно обработайте пиксели, чтобы преобразовать данные изображения в предварительно умноженный альфа-format. Ресурс: http://www.essentialmath.com/GDC2015/VanVerth_Jim_DoingMathwRGB.pdf
 
-  **Форма вызова [`cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2155):**
+  **Форма вызова [`cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2575):**
 
   ```lm2
   image\cute_png\cp_premultiply(input_img)
@@ -845,11 +845,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_1a750512c208ee2c).
 
-- [`image\lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L63525)
+- [`image\lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L72819)
 
   Проверьте, указывает ли данная информация о цвете на возможность наличия непрозрачных пикселей в изображении PNG. Возвращает true, если изображение может иметь полупрозрачные или невидимые пиксели (оно все равно будет непрозрачным, если такие пиксели не используются). Возвращает false, если изображение может иметь только непрозрачные пиксели. Более подробно, он возвращает true только в том случае, если это type цвета с альфа-каналом или палитра с непрозрачными значениями, или если "key_defined" имеет значение true.
 
-  **Форма вызова [`lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L63525):**
+  **Форма вызова [`lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L72819):**
 
   ```lm2
   image\lodepng\lodepng_can_have_alpha(input_info)
@@ -861,11 +861,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_c16e3d5f567de123).
 
-- [`image\lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L63827)
+- [`image\lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L72616)
 
   Преобразует необработанный buffer из одного type цвета в другой type цвета на основе структур LodePNGColorMode для описания type входного и выходного цвета. См. справочное руководство в конце этого заголовочного файла, чтобы узнать, какие преобразования цветов поддерживаются. return value = error code LodePNG (0, если все прошло нормально, ошибка, если преобразование не поддерживается). Выходной buffer должен иметь размер (w * h * bpp + 7) / 8, , где bpp — это количество bit на пиксель выходного цветового type (lodepng_get_bpp). Для изображений < 8 bpp в конце не должно быть bit заполнения. Для 16-bit на цвет канала используется format с прямым порядком байтов, как это делает PNG. return value — это error code LodePNG.
 
-  **Форма вызова [`lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L63827):**
+  **Форма вызова [`lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L72616):**
 
   ```lm2
   image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
@@ -877,11 +877,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_332d60c1ae3fab47).
 
-- [`image\lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L63551)
+- [`image\lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L72845)
 
   у него есть альфа-канал? (только цветотип 2 или 6)
 
-  **Форма вызова [`lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L63551):**
+  **Форма вызова [`lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L72845):**
 
   ```lm2
   image\lodepng\lodepng_is_alpha_type(input_info)
@@ -893,11 +893,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_30f6ba5737c95875).
 
-- [`image\stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L67994)
+- [`image\stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L77244)
 
   указать, следует ли нам обрабатывать изображения iPhone обратно в канонический format или просто передавать их через "as-is"
 
-  **Форма вызова [`stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L67994):**
+  **Форма вызова [`stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L77244):**
 
   ```lm2
   image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
@@ -909,9 +909,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0648a58f911d6bc7).
 
-- [`image\stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70167)
+- [`image\stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L78273)
 
-  **Форма вызова [`stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70167):**
+  **Форма вызова [`stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L78273):**
 
   ```lm2
   image\stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
@@ -923,9 +923,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_da7cb34b0f3634d0).
 
-- [`image\stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67966)
+- [`image\stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L77216)
 
-  **Форма вызова [`stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67966):**
+  **Форма вызова [`stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L77216):**
 
   ```lm2
   image\stb\stbi_hdr_to_ldr_gamma(input_gamma)
@@ -937,9 +937,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_b1abc6016d0def3c).
 
-- [`image\stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67971)
+- [`image\stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L77221)
 
-  **Форма вызова [`stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67971):**
+  **Форма вызова [`stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L77221):**
 
   ```lm2
   image\stb\stbi_ldr_to_hdr_gamma(input_gamma)
@@ -951,11 +951,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_e788f47e5c5540ce).
 
-- [`image\stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L70238)
+- [`image\stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L79502)
 
   Возвращает фрагментный shader (в настоящее время только для GLSL). Вы можете переопределить расчеты освещения и запотевания, добавив данные в конец этих расчетов; дополнительную информацию см. в документации #define.
 
-  **Форма вызова [`stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L70238):**
+  **Форма вызова [`stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L79502):**
 
   ```lm2
   image\stb\stbvox_get_fragment_shader_alpha_only()
@@ -967,11 +967,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_6e1739c7604a1c10).
 
-- [`image\tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L73416)
+- [`image\tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L83306)
 
   Возвращает buffer необработанных данных, содержащий 32-битный buffer данных RGBA. Должно быть освобождено.
 
-  **Форма вызова [`tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L73416):**
+  **Форма вызова [`tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L83306):**
 
   ```lm2
   image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
@@ -983,9 +983,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_tpng.ru.md#method-capi_fccffc9fb2add23b).
 
-- [`image\stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L67999)
+- [`image\stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L77249)
 
-  **Форма вызова [`stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L67999):**
+  **Форма вызова [`stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L77249):**
 
   ```lm2
   image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
@@ -1007,11 +1007,11 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_graphics_tpng_readonly_uint8_t_6b56843431: rawData
-        c.uint32_t: rawSize
-        @c.uint32_t: w
-        @c.uint32_t: h
-        return: @c.uint8_t
+        const_uint8_t_ptr: rawData
+        uint32_t: rawSize
+        @uint32_t: w
+        @uint32_t: h
+        return: @uint8_t
         run:
             return: image\tpng_get_rgba(rawData rawSize w h)
 ```
@@ -1034,7 +1034,7 @@ Examples:
 | Observe *w after rejection. | `0` |
 | Observe *h after rejection. | `0` |
 
-[Пример LMX](../../docs/core_catalog/bindings/graphics_tpng.help.lm2#L64) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_tpng.help.lm2#L92)
+[Пример LMX](../../docs/core_catalog/bindings/graphics_tpng.help.lm2#L65) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_tpng.help.lm2#L93)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1050,13 +1050,13 @@ Examples:
 | `key`, `enabled` | Цветовой ключ и его включение: пиксели выбранного цвета исключаются при переносе. |
 | `colorspace` | Идентификатор цветового пространства поверхности. |
 
-- [`image\GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L67330)
+- [`image\GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L75851)
 
   Получите ключ цвета (прозрачный пиксель) для поверхности.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L67330):**
+  **Форма вызова [`SDL_GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L75851):**
 
   ```lm2
   image\sdl\GetSurfaceColorKey(input_surface input_key)
@@ -1068,13 +1068,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5e96ff883299726).
 
-- [`image\GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L67362)
+- [`image\GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L75883)
 
   Получите дополнительное значение цвета, умноженное на операции блитирования.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L67362):**
+  **Форма вызова [`SDL_GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L75883):**
 
   ```lm2
   image\sdl\GetSurfaceColorMod(input_surface input_r input_g input_b)
@@ -1086,13 +1086,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6939738bc43bed99).
 
-- [`image\GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L67423)
+- [`image\GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L76367)
 
   Получите цветовое пространство, используемое поверхностью.
 
   **Результат:** цветовое пространство, используемое поверхностью, или SDL_COLORSPACE_UNKNOWN, если поверхность — NULL.
 
-  **Форма вызова [`SDL_GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L67423):**
+  **Форма вызова [`SDL_GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L76367):**
 
   ```lm2
   image\sdl\GetSurfaceColorspace(input_surface)
@@ -1104,13 +1104,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6c3ab4c95a4639b4).
 
-- [`image\SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L66876)
+- [`image\SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L75770)
 
   Установите цветовой ключ (прозрачный пиксель) на поверхности.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L66876):**
+  **Форма вызова [`SDL_SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L75770):**
 
   ```lm2
   image\sdl\SetSurfaceColorKey(input_surface input_enabled input_key)
@@ -1122,13 +1122,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_083bae8c26e20b08).
 
-- [`image\SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L66812)
+- [`image\SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L75532)
 
   Установите дополнительное значение цвета, умноженное на операции блитирования.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L66812):**
+  **Форма вызова [`SDL_SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L75532):**
 
   ```lm2
   image\sdl\SetSurfaceColorMod(input_surface input_r input_g input_b)
@@ -1140,13 +1140,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e859034e21feb6a8).
 
-- [`image\SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L66713)
+- [`image\SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L75433)
 
   Установите цветовое пространство, используемое поверхностью.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L66713):**
+  **Форма вызова [`SDL_SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L75433):**
 
   ```lm2
   image\sdl\SetSurfaceColorspace(input_surface input_colorspace)
@@ -1158,13 +1158,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aebb3ef3ec4d3d37).
 
-- [`image\SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L67459)
+- [`image\SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L76403)
 
   Возвращает, имеет ли поверхность цветовой ключ.
 
   **Результат:** true, если поверхность имеет цветовой ключ, в противном случае — false.
 
-  **Форма вызова [`SDL_SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L67459):**
+  **Форма вызова [`SDL_SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L76403):**
 
   ```lm2
   image\sdl\SurfaceHasColorKey(input_surface)
@@ -1187,9 +1187,9 @@ Examples:
 | `info`, `mode_in` | Описание цветового режима, по которому читаются пиксели или проверяется тип цвета. |
 | `stats` | Изменяемая статистика цветов, накапливаемая при анализе изображения. |
 
-- [`image\lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L64390)
+- [`image\lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L72713)
 
-  **Форма вызова [`lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L64390):**
+  **Форма вызова [`lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L72713):**
 
   ```lm2
   image\lodepng\lodepng_color_stats_init(input_stats)
@@ -1201,11 +1201,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_9d4781193cb53721).
 
-- [`image\lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L64197)
+- [`image\lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L72163)
 
   Получите LodePNGColorStats изображения. Статистика уже должна быть запущена. Возвращает error code (например, сбой выделения) или 0, если все в порядке.
 
-  **Форма вызова [`lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L64197):**
+  **Форма вызова [`lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L72163):**
 
   ```lm2
   image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_h input_mode_in)
@@ -1217,11 +1217,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_e1ee1c6a5ff07ba3).
 
-- [`image\njIsColor`](../../docs/core_catalog/bindings/image.lm2#L64800)
+- [`image\njIsColor`](../../docs/core_catalog/bindings/image.lm2#L73238)
 
   njIsColor: Возвращает 1, если последнее декодированное изображение является цветным (RGB), или 0, если это изображение в оттенках серого. Если njDecode() завершился неудачно, результат njGetWidth() не определен.
 
-  **Форма вызова [`njIsColor`](../../docs/core_catalog/bindings/image.lm2#L64800):**
+  **Форма вызова [`njIsColor`](../../docs/core_catalog/bindings/image.lm2#L73238):**
 
   ```lm2
   image\nanojpeg\njIsColor()
@@ -1233,11 +1233,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#method-capi_782971db28315e2c).
 
-- [`image\lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L63557)
+- [`image\lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L72851)
 
   это type оттенков серого? (только цветотип 0 или 4)
 
-  **Форма вызова [`lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L63557):**
+  **Форма вызова [`lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L72851):**
 
   ```lm2
   image\lodepng\lodepng_is_greyscale_type(input_info)
@@ -1259,7 +1259,7 @@ Examples:
 | `c1` | Адрес изменяемого упакованного цвета. Результат смешивания записывается сюда. |
 | `c2` | Накладываемый цвет вместе с его alpha. |
 
-- [`image\olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L65252)
+- [`image\olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L73748)
 
   TODO: пользовательские format пикселей. Возможно, мы сможем хранить информацию о format пикселей в Olivec_Canvas.
 
@@ -1282,7 +1282,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-  **Форма вызова [`olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L65252):**
+  **Форма вызова [`olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L73748):**
 
   ```lm2
   image\olive\olivec_blend_color(input_c1 input_c2)

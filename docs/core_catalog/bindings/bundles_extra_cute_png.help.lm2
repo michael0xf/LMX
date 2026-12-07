@@ -4,6 +4,7 @@ C99Help_bundles_extra_cute_png:
     []char: component "bundles_extra:cute_png"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/bundles_extra_cute_png.lmx"
     []char: methodGuide "help/bundles_extra_cute_png.md#method-capi_aaeba1d4aaa853bc"
     Brief:
@@ -53,7 +54,7 @@ C99Help_bundles_extra_cute_png:
             []char: valueNotation "3"
     ---
     Contracts:
-        ObserveOutputBytes :: (@: input0; int: input1; @: input2; int: input3; int: nativeResult; return: []u8)
+        ObserveOutputBytes :: (@: input0; int: input1; @: input2; int: input3; int: nativeResult; return: []uint8_t)
     ---
     Examples:
         usage:
@@ -75,7 +76,7 @@ C99Help_bundles_extra_cute_png:
         observationOutputBytes:
             []char: argument "observeOutputBytes"
             []char: meaning "Read the bytes produced in out. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-            []char: resultType "[]u8"
+            []char: resultType "[]uint8_t"
             []char: expected "[97, 98, 99]"
         behavior:
             @: in
@@ -94,7 +95,7 @@ C99Help_bundles_extra_cute_png:
                 int: actual00 C99Help_bundles_extra_cute_png\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (1)
                     return: 0
-                []u8: observed0OutputBytes savedOutputBytes(input00_00 input00_01 input00_02 input00_03 actual00)
+                []uint8_t: observed0OutputBytes savedOutputBytes(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: length(observed0OutputBytes) != 3
                     return: 0
                 if: observed0OutputBytes[0] != 97

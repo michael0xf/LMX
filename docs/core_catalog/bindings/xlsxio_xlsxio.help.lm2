@@ -4,6 +4,7 @@ C99Help_xlsxio_xlsxio:
     []char: component "xlsxio:xlsxio"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/xlsxio_xlsxio.lmx"
     []char: methodGuide "help/xlsxio_xlsxio.md#method-capi_85ce5360743d7f46"
     Brief:
@@ -13,8 +14,8 @@ C99Help_xlsxio_xlsxio:
         []char: nativeSymbol "xlsxioread_sheet_last_column_index"
         []char: cDeclaration "DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_column_index ( xlsxioreadersheet sheethandle )"
         []char: nativeResult "DLL_EXPORT_XLSXIO size_t"
-        []char: resultModel "c.lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_size_t_8e8b186669"
-        []char: adapterResult "c.lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_size_t_8e8b186669"
+        []char: resultModel "DLL_EXPORT_XLSXIO_size_t"
+        []char: adapterResult "DLL_EXPORT_XLSXIO_size_t"
         []char: version "0.2.37"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -43,8 +44,8 @@ C99Help_xlsxio_xlsxio:
     ---
     Examples:
         usage:
-            c.xlsxioreadersheet: sheethandle
-            return: c.lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_size_t_8e8b186669
+            document\sheet\xlsxio\xlsxioreadersheet: sheethandle
+            return: document\sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t
             run:
                 return: document\sheet\xlsxioread_sheet_last_column_index(sheethandle)
     ---
@@ -56,11 +57,11 @@ C99Help_xlsxio_xlsxio:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Read two present cells A1 and B1 from the first row of a small workbook, then report current column 2."
         behavior:
-            c.xlsxioreadersheet: sheethandle
+            document\sheet\xlsxio\xlsxioreadersheet: sheethandle
             return: int
             check:
-                c.xlsxioreadersheet: input00_00 sheethandle
-                c.lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_size_t_8e8b186669: actual00 C99Help_xlsxio_xlsxio\Examples\usage\run(input00_00)
+                document\sheet\xlsxio\xlsxioreadersheet: input00_00 sheethandle
+                document\sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t: actual00 C99Help_xlsxio_xlsxio\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0
                 return: 1

@@ -10,7 +10,7 @@ Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2277) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2707) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-image-processing"></a>
 ## Pixel processing and convolution
@@ -31,9 +31,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 | `bufSize`, `rowBufSize`, `columnBufSize` | Output-array capacities in bytes. |
 | `pname`, `param`, `params` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
 
-- [`image\gpu\glConvolutionFilter1D`](../../docs/core_catalog/bindings/image.lm2#L14049)
+- [`image\gpu\glConvolutionFilter1D`](../../docs/core_catalog/bindings/image.lm2#L16247)
 
-  **Call shape [`glConvolutionFilter1D`](../../docs/core_catalog/bindings/image.lm2#L14049):**
+  **Call shape [`glConvolutionFilter1D`](../../docs/core_catalog/bindings/image.lm2#L16247):**
 
   ```lm2
   image\gpu\sdl\glConvolutionFilter1D(input_target input_internalformat input_width input_format input_type input_image)
@@ -45,9 +45,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_40aff3262b07d807).
 
-- [`image\gpu\glConvolutionFilter1DEXT`](../../docs/core_catalog/bindings/image.lm2#L14108)
+- [`image\gpu\glConvolutionFilter1DEXT`](../../docs/core_catalog/bindings/image.lm2#L16181)
 
-  **Call shape [`glConvolutionFilter1DEXT`](../../docs/core_catalog/bindings/image.lm2#L14108):**
+  **Call shape [`glConvolutionFilter1DEXT`](../../docs/core_catalog/bindings/image.lm2#L16181):**
 
   ```lm2
   image\gpu\sdl\glConvolutionFilter1DEXT(input_target input_internalformat input_width input_format input_type input_image)
@@ -59,9 +59,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d65286cf25187603).
 
-- [`image\gpu\glConvolutionFilter2D`](../../docs/core_catalog/bindings/image.lm2#L14215)
+- [`image\gpu\glConvolutionFilter2D`](../../docs/core_catalog/bindings/image.lm2#L16437)
 
-  **Call shape [`glConvolutionFilter2D`](../../docs/core_catalog/bindings/image.lm2#L14215):**
+  **Call shape [`glConvolutionFilter2D`](../../docs/core_catalog/bindings/image.lm2#L16437):**
 
   ```lm2
   image\gpu\sdl\glConvolutionFilter2D(input_target input_internalformat input_width input_height input_format input_type input_image)
@@ -73,9 +73,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d04013a81cce44bf).
 
-- [`image\gpu\glConvolutionFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L14193)
+- [`image\gpu\glConvolutionFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L16362)
 
-  **Call shape [`glConvolutionFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L14193):**
+  **Call shape [`glConvolutionFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L16362):**
 
   ```lm2
   image\gpu\sdl\glConvolutionFilter2DEXT(input_target input_internalformat input_width input_height input_format input_type input_image)
@@ -87,9 +87,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_92ddceb37c936c81).
 
-- [`image\gpu\glConvolutionParameterf`](../../docs/core_catalog/bindings/image.lm2#L13139)
+- [`image\gpu\glConvolutionParameterf`](../../docs/core_catalog/bindings/image.lm2#L15136)
 
-  **Call shape [`glConvolutionParameterf`](../../docs/core_catalog/bindings/image.lm2#L13139):**
+  **Call shape [`glConvolutionParameterf`](../../docs/core_catalog/bindings/image.lm2#L15136):**
 
   ```lm2
   image\gpu\sdl\glConvolutionParameterf(input_target input_pname input_params)
@@ -101,9 +101,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f84a7c2d36311dde).
 
-- [`image\gpu\glConvolutionParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L13126)
+- [`image\gpu\glConvolutionParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L15117)
 
-  **Call shape [`glConvolutionParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L13126):**
+  **Call shape [`glConvolutionParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L15117):**
 
   ```lm2
   image\gpu\sdl\glConvolutionParameterfEXT(input_target input_pname input_params)
@@ -115,9 +115,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_705e18a3c1f06665).
 
-- [`image\gpu\glConvolutionParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15056)
+- [`image\gpu\glConvolutionParameterfv`](../../docs/core_catalog/bindings/image.lm2#L18448)
 
-  **Call shape [`glConvolutionParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15056):**
+  **Call shape [`glConvolutionParameterfv`](../../docs/core_catalog/bindings/image.lm2#L18448):**
 
   ```lm2
   image\gpu\sdl\glConvolutionParameterfv(input_target input_pname input_params)
@@ -129,9 +129,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cb9e343117bffb09).
 
-- [`image\gpu\glConvolutionParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15015)
+- [`image\gpu\glConvolutionParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L18399)
 
-  **Call shape [`glConvolutionParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15015):**
+  **Call shape [`glConvolutionParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L18399):**
 
   ```lm2
   image\gpu\sdl\glConvolutionParameterfvEXT(input_target input_pname input_params)
@@ -143,9 +143,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_929e63f51f3db604).
 
-- [`image\gpu\glConvolutionParameteri`](../../docs/core_catalog/bindings/image.lm2#L13305)
+- [`image\gpu\glConvolutionParameteri`](../../docs/core_catalog/bindings/image.lm2#L15334)
 
-  **Call shape [`glConvolutionParameteri`](../../docs/core_catalog/bindings/image.lm2#L13305):**
+  **Call shape [`glConvolutionParameteri`](../../docs/core_catalog/bindings/image.lm2#L15334):**
 
   ```lm2
   image\gpu\sdl\glConvolutionParameteri(input_target input_pname input_params)
@@ -157,9 +157,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fc403473f719fa17).
 
-- [`image\gpu\glConvolutionParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L13292)
+- [`image\gpu\glConvolutionParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L15315)
 
-  **Call shape [`glConvolutionParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L13292):**
+  **Call shape [`glConvolutionParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L15315):**
 
   ```lm2
   image\gpu\sdl\glConvolutionParameteriEXT(input_target input_pname input_params)
@@ -171,9 +171,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e976906f544e5f71).
 
-- [`image\gpu\glConvolutionParameteriv`](../../docs/core_catalog/bindings/image.lm2#L15211)
+- [`image\gpu\glConvolutionParameteriv`](../../docs/core_catalog/bindings/image.lm2#L18656)
 
-  **Call shape [`glConvolutionParameteriv`](../../docs/core_catalog/bindings/image.lm2#L15211):**
+  **Call shape [`glConvolutionParameteriv`](../../docs/core_catalog/bindings/image.lm2#L18656):**
 
   ```lm2
   image\gpu\sdl\glConvolutionParameteriv(input_target input_pname input_params)
@@ -185,9 +185,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d4072e58145085c).
 
-- [`image\gpu\glConvolutionParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L15156)
+- [`image\gpu\glConvolutionParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L18577)
 
-  **Call shape [`glConvolutionParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L15156):**
+  **Call shape [`glConvolutionParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L18577):**
 
   ```lm2
   image\gpu\sdl\glConvolutionParameterivEXT(input_target input_pname input_params)
@@ -199,9 +199,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6289c0a44c065b7a).
 
-- [`image\gpu\glConvolutionParameterxOES`](../../docs/core_catalog/bindings/image.lm2#L12993)
+- [`image\gpu\glConvolutionParameterxOES`](../../docs/core_catalog/bindings/image.lm2#L14958)
 
-  **Call shape [`glConvolutionParameterxOES`](../../docs/core_catalog/bindings/image.lm2#L12993):**
+  **Call shape [`glConvolutionParameterxOES`](../../docs/core_catalog/bindings/image.lm2#L14958):**
 
   ```lm2
   image\gpu\sdl\glConvolutionParameterxOES(input_target input_pname input_param)
@@ -213,9 +213,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7e8352fe355c8975).
 
-- [`image\gpu\glConvolutionParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L14902)
+- [`image\gpu\glConvolutionParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L18267)
 
-  **Call shape [`glConvolutionParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L14902):**
+  **Call shape [`glConvolutionParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L18267):**
 
   ```lm2
   image\gpu\sdl\glConvolutionParameterxvOES(input_target input_pname input_params)
@@ -227,9 +227,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e8840d4e7a087860).
 
-- [`image\gpu\glCopyConvolutionFilter1D`](../../docs/core_catalog/bindings/image.lm2#L13712)
+- [`image\gpu\glCopyConvolutionFilter1D`](../../docs/core_catalog/bindings/image.lm2#L15797)
 
-  **Call shape [`glCopyConvolutionFilter1D`](../../docs/core_catalog/bindings/image.lm2#L13712):**
+  **Call shape [`glCopyConvolutionFilter1D`](../../docs/core_catalog/bindings/image.lm2#L15797):**
 
   ```lm2
   image\gpu\sdl\glCopyConvolutionFilter1D(input_target input_internalformat input_x input_y input_width)
@@ -241,9 +241,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9cbd3a49d973ca3f).
 
-- [`image\gpu\glCopyConvolutionFilter1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13738)
+- [`image\gpu\glCopyConvolutionFilter1DEXT`](../../docs/core_catalog/bindings/image.lm2#L15756)
 
-  **Call shape [`glCopyConvolutionFilter1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13738):**
+  **Call shape [`glCopyConvolutionFilter1DEXT`](../../docs/core_catalog/bindings/image.lm2#L15756):**
 
   ```lm2
   image\gpu\sdl\glCopyConvolutionFilter1DEXT(input_target input_internalformat input_x input_y input_width)
@@ -255,9 +255,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d446edd8910c021).
 
-- [`image\gpu\glCopyConvolutionFilter2D`](../../docs/core_catalog/bindings/image.lm2#L13832)
+- [`image\gpu\glCopyConvolutionFilter2D`](../../docs/core_catalog/bindings/image.lm2#L15922)
 
-  **Call shape [`glCopyConvolutionFilter2D`](../../docs/core_catalog/bindings/image.lm2#L13832):**
+  **Call shape [`glCopyConvolutionFilter2D`](../../docs/core_catalog/bindings/image.lm2#L15922):**
 
   ```lm2
   image\gpu\sdl\glCopyConvolutionFilter2D(input_target input_internalformat input_x input_y input_width input_height)
@@ -269,9 +269,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ed0726e09e321f76).
 
-- [`image\gpu\glCopyConvolutionFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13851)
+- [`image\gpu\glCopyConvolutionFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15897)
 
-  **Call shape [`glCopyConvolutionFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13851):**
+  **Call shape [`glCopyConvolutionFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15897):**
 
   ```lm2
   image\gpu\sdl\glCopyConvolutionFilter2DEXT(input_target input_internalformat input_x input_y input_width input_height)
@@ -283,9 +283,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_849f3295877aab55).
 
-- [`image\gpu\glGetConvolutionFilter`](../../docs/core_catalog/bindings/image.lm2#L12898)
+- [`image\gpu\glGetConvolutionFilter`](../../docs/core_catalog/bindings/image.lm2#L14698)
 
-  **Call shape [`glGetConvolutionFilter`](../../docs/core_catalog/bindings/image.lm2#L12898):**
+  **Call shape [`glGetConvolutionFilter`](../../docs/core_catalog/bindings/image.lm2#L14698):**
 
   ```lm2
   image\gpu\sdl\glGetConvolutionFilter(input_target input_format input_type input_image)
@@ -297,9 +297,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_768535b0256e78aa).
 
-- [`image\gpu\glGetConvolutionFilterEXT`](../../docs/core_catalog/bindings/image.lm2#L12676)
+- [`image\gpu\glGetConvolutionFilterEXT`](../../docs/core_catalog/bindings/image.lm2#L14488)
 
-  **Call shape [`glGetConvolutionFilterEXT`](../../docs/core_catalog/bindings/image.lm2#L12676):**
+  **Call shape [`glGetConvolutionFilterEXT`](../../docs/core_catalog/bindings/image.lm2#L14488):**
 
   ```lm2
   image\gpu\sdl\glGetConvolutionFilterEXT(input_target input_format input_type input_image)
@@ -311,9 +311,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a17e5ea4ac650c63).
 
-- [`image\gpu\glGetConvolutionParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15759)
+- [`image\gpu\glGetConvolutionParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17566)
 
-  **Call shape [`glGetConvolutionParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15759):**
+  **Call shape [`glGetConvolutionParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17566):**
 
   ```lm2
   image\gpu\sdl\glGetConvolutionParameterfv(input_target input_pname input_params)
@@ -325,9 +325,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bc9cdc7cd83845ed).
 
-- [`image\gpu\glGetConvolutionParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15704)
+- [`image\gpu\glGetConvolutionParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17503)
 
-  **Call shape [`glGetConvolutionParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15704):**
+  **Call shape [`glGetConvolutionParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17503):**
 
   ```lm2
   image\gpu\sdl\glGetConvolutionParameterfvEXT(input_target input_pname input_params)
@@ -339,9 +339,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1c7cb6367c3cd4ee).
 
-- [`image\gpu\glGetConvolutionParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16077)
+- [`image\gpu\glGetConvolutionParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17960)
 
-  **Call shape [`glGetConvolutionParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16077):**
+  **Call shape [`glGetConvolutionParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17960):**
 
   ```lm2
   image\gpu\sdl\glGetConvolutionParameteriv(input_target input_pname input_params)
@@ -353,9 +353,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5986d1467c9de350).
 
-- [`image\gpu\glGetConvolutionParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L15959)
+- [`image\gpu\glGetConvolutionParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17803)
 
-  **Call shape [`glGetConvolutionParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L15959):**
+  **Call shape [`glGetConvolutionParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17803):**
 
   ```lm2
   image\gpu\sdl\glGetConvolutionParameterivEXT(input_target input_pname input_params)
@@ -367,9 +367,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d166008647256215).
 
-- [`image\gpu\glGetConvolutionParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L15525)
+- [`image\gpu\glGetConvolutionParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L17312)
 
-  **Call shape [`glGetConvolutionParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L15525):**
+  **Call shape [`glGetConvolutionParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L17312):**
 
   ```lm2
   image\gpu\sdl\glGetConvolutionParameterxvOES(input_target input_pname input_params)
@@ -381,9 +381,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9a32c7f1052fbf2b).
 
-- [`image\gpu\glGetSeparableFilter`](../../docs/core_catalog/bindings/image.lm2#L12933)
+- [`image\gpu\glGetSeparableFilter`](../../docs/core_catalog/bindings/image.lm2#L14745)
 
-  **Call shape [`glGetSeparableFilter`](../../docs/core_catalog/bindings/image.lm2#L12933):**
+  **Call shape [`glGetSeparableFilter`](../../docs/core_catalog/bindings/image.lm2#L14745):**
 
   ```lm2
   image\gpu\sdl\glGetSeparableFilter(input_target input_format input_type input_row input_column input_span)
@@ -395,9 +395,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7266c7cf7b9aa8d0).
 
-- [`image\gpu\glGetSeparableFilterEXT`](../../docs/core_catalog/bindings/image.lm2#L12711)
+- [`image\gpu\glGetSeparableFilterEXT`](../../docs/core_catalog/bindings/image.lm2#L14765)
 
-  **Call shape [`glGetSeparableFilterEXT`](../../docs/core_catalog/bindings/image.lm2#L12711):**
+  **Call shape [`glGetSeparableFilterEXT`](../../docs/core_catalog/bindings/image.lm2#L14765):**
 
   ```lm2
   image\gpu\sdl\glGetSeparableFilterEXT(input_target input_format input_type input_row input_column input_span)
@@ -409,9 +409,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_84cf2b8988aae0a7).
 
-- [`image\gpu\glGetnConvolutionFilter`](../../docs/core_catalog/bindings/image.lm2#L12205)
+- [`image\gpu\glGetnConvolutionFilter`](../../docs/core_catalog/bindings/image.lm2#L14064)
 
-  **Call shape [`glGetnConvolutionFilter`](../../docs/core_catalog/bindings/image.lm2#L12205):**
+  **Call shape [`glGetnConvolutionFilter`](../../docs/core_catalog/bindings/image.lm2#L14064):**
 
   ```lm2
   image\gpu\sdl\glGetnConvolutionFilter(input_target input_format input_type input_bufSize input_image)
@@ -423,9 +423,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_09287445bf02503e).
 
-- [`image\gpu\glGetnConvolutionFilterARB`](../../docs/core_catalog/bindings/image.lm2#L12214)
+- [`image\gpu\glGetnConvolutionFilterARB`](../../docs/core_catalog/bindings/image.lm2#L14073)
 
-  **Call shape [`glGetnConvolutionFilterARB`](../../docs/core_catalog/bindings/image.lm2#L12214):**
+  **Call shape [`glGetnConvolutionFilterARB`](../../docs/core_catalog/bindings/image.lm2#L14073):**
 
   ```lm2
   image\gpu\sdl\glGetnConvolutionFilterARB(input_target input_format input_type input_bufSize input_image)
@@ -437,9 +437,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e978c02a04888c77).
 
-- [`image\gpu\glGetnSeparableFilter`](../../docs/core_catalog/bindings/image.lm2#L12264)
+- [`image\gpu\glGetnSeparableFilter`](../../docs/core_catalog/bindings/image.lm2#L14167)
 
-  **Call shape [`glGetnSeparableFilter`](../../docs/core_catalog/bindings/image.lm2#L12264):**
+  **Call shape [`glGetnSeparableFilter`](../../docs/core_catalog/bindings/image.lm2#L14167):**
 
   ```lm2
   image\gpu\sdl\glGetnSeparableFilter(input_target input_format input_type input_rowBufSize input_row input_columnBufSize input_column input_span)
@@ -451,9 +451,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_05bcda8aa4c316a6).
 
-- [`image\gpu\glGetnSeparableFilterARB`](../../docs/core_catalog/bindings/image.lm2#L12276)
+- [`image\gpu\glGetnSeparableFilterARB`](../../docs/core_catalog/bindings/image.lm2#L14179)
 
-  **Call shape [`glGetnSeparableFilterARB`](../../docs/core_catalog/bindings/image.lm2#L12276):**
+  **Call shape [`glGetnSeparableFilterARB`](../../docs/core_catalog/bindings/image.lm2#L14179):**
 
   ```lm2
   image\gpu\sdl\glGetnSeparableFilterARB(input_target input_format input_type input_rowBufSize input_row input_columnBufSize input_column input_span)
@@ -465,9 +465,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7c8d229ab5d70f9).
 
-- [`image\gpu\glSeparableFilter2D`](../../docs/core_catalog/bindings/image.lm2#L14263)
+- [`image\gpu\glSeparableFilter2D`](../../docs/core_catalog/bindings/image.lm2#L16477)
 
-  **Call shape [`glSeparableFilter2D`](../../docs/core_catalog/bindings/image.lm2#L14263):**
+  **Call shape [`glSeparableFilter2D`](../../docs/core_catalog/bindings/image.lm2#L16477):**
 
   ```lm2
   image\gpu\sdl\glSeparableFilter2D(input_target input_internalformat input_width input_height input_format input_type input_row input_column)
@@ -479,9 +479,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_313fef4d55f82327).
 
-- [`image\gpu\glSeparableFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L14239)
+- [`image\gpu\glSeparableFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L16402)
 
-  **Call shape [`glSeparableFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L14239):**
+  **Call shape [`glSeparableFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L16402):**
 
   ```lm2
   image\gpu\sdl\glSeparableFilter2DEXT(input_target input_internalformat input_width input_height input_format input_type input_row input_column)
@@ -507,9 +507,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 | `values`, `bufSize` | Output counts/minima/maxima and array capacity in bytes. |
 | `pname`, `params` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
 
-- [`image\gpu\glGetHistogram`](../../docs/core_catalog/bindings/image.lm2#L11443)
+- [`image\gpu\glGetHistogram`](../../docs/core_catalog/bindings/image.lm2#L13270)
 
-  **Call shape [`glGetHistogram`](../../docs/core_catalog/bindings/image.lm2#L11443):**
+  **Call shape [`glGetHistogram`](../../docs/core_catalog/bindings/image.lm2#L13270):**
 
   ```lm2
   image\gpu\sdl\glGetHistogram(input_target input_reset input_format input_type input_values)
@@ -521,9 +521,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_939bea9051aaa795).
 
-- [`image\gpu\glGetHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L11416)
+- [`image\gpu\glGetHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L13236)
 
-  **Call shape [`glGetHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L11416):**
+  **Call shape [`glGetHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L13236):**
 
   ```lm2
   image\gpu\sdl\glGetHistogramEXT(input_target input_reset input_format input_type input_values)
@@ -535,9 +535,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4f5069c7c43b3b0e).
 
-- [`image\gpu\glGetHistogramParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15766)
+- [`image\gpu\glGetHistogramParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17575)
 
-  **Call shape [`glGetHistogramParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15766):**
+  **Call shape [`glGetHistogramParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17575):**
 
   ```lm2
   image\gpu\sdl\glGetHistogramParameterfv(input_target input_pname input_params)
@@ -549,9 +549,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c17ee84cddc64b60).
 
-- [`image\gpu\glGetHistogramParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15711)
+- [`image\gpu\glGetHistogramParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17510)
 
-  **Call shape [`glGetHistogramParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15711):**
+  **Call shape [`glGetHistogramParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17510):**
 
   ```lm2
   image\gpu\sdl\glGetHistogramParameterfvEXT(input_target input_pname input_params)
@@ -563,9 +563,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_41f3625c54cead90).
 
-- [`image\gpu\glGetHistogramParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16084)
+- [`image\gpu\glGetHistogramParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17969)
 
-  **Call shape [`glGetHistogramParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16084):**
+  **Call shape [`glGetHistogramParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17969):**
 
   ```lm2
   image\gpu\sdl\glGetHistogramParameteriv(input_target input_pname input_params)
@@ -577,9 +577,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4fe47eaa352910d1).
 
-- [`image\gpu\glGetHistogramParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L15980)
+- [`image\gpu\glGetHistogramParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17825)
 
-  **Call shape [`glGetHistogramParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L15980):**
+  **Call shape [`glGetHistogramParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17825):**
 
   ```lm2
   image\gpu\sdl\glGetHistogramParameterivEXT(input_target input_pname input_params)
@@ -591,9 +591,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bb9cc84a91766b04).
 
-- [`image\gpu\glGetHistogramParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L15532)
+- [`image\gpu\glGetHistogramParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L17319)
 
-  **Call shape [`glGetHistogramParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L15532):**
+  **Call shape [`glGetHistogramParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L17319):**
 
   ```lm2
   image\gpu\sdl\glGetHistogramParameterxvOES(input_target input_pname input_params)
@@ -605,9 +605,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bb7077d2a8c88bba).
 
-- [`image\gpu\glGetnHistogram`](../../docs/core_catalog/bindings/image.lm2#L11368)
+- [`image\gpu\glGetnHistogram`](../../docs/core_catalog/bindings/image.lm2#L13188)
 
-  **Call shape [`glGetnHistogram`](../../docs/core_catalog/bindings/image.lm2#L11368):**
+  **Call shape [`glGetnHistogram`](../../docs/core_catalog/bindings/image.lm2#L13188):**
 
   ```lm2
   image\gpu\sdl\glGetnHistogram(input_target input_reset input_format input_type input_bufSize input_values)
@@ -619,9 +619,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7172b5d1641f9bb5).
 
-- [`image\gpu\glGetnHistogramARB`](../../docs/core_catalog/bindings/image.lm2#L11378)
+- [`image\gpu\glGetnHistogramARB`](../../docs/core_catalog/bindings/image.lm2#L13198)
 
-  **Call shape [`glGetnHistogramARB`](../../docs/core_catalog/bindings/image.lm2#L11378):**
+  **Call shape [`glGetnHistogramARB`](../../docs/core_catalog/bindings/image.lm2#L13198):**
 
   ```lm2
   image\gpu\sdl\glGetnHistogramARB(input_target input_reset input_format input_type input_bufSize input_values)
@@ -633,9 +633,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57b9f7c7f5b17350).
 
-- [`image\gpu\glHistogram`](../../docs/core_catalog/bindings/image.lm2#L19338)
+- [`image\gpu\glHistogram`](../../docs/core_catalog/bindings/image.lm2#L22391)
 
-  **Call shape [`glHistogram`](../../docs/core_catalog/bindings/image.lm2#L19338):**
+  **Call shape [`glHistogram`](../../docs/core_catalog/bindings/image.lm2#L22391):**
 
   ```lm2
   image\gpu\sdl\glHistogram(input_target input_width input_internalformat input_sink)
@@ -647,9 +647,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2fe9615a59bc5cb2).
 
-- [`image\gpu\glHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L19353)
+- [`image\gpu\glHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L22370)
 
-  **Call shape [`glHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L19353):**
+  **Call shape [`glHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L22370):**
 
   ```lm2
   image\gpu\sdl\glHistogramEXT(input_target input_width input_internalformat input_sink)
@@ -661,9 +661,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ea3dfdc3552995d).
 
-- [`image\gpu\glMinmax`](../../docs/core_catalog/bindings/image.lm2#L11947)
+- [`image\gpu\glMinmax`](../../docs/core_catalog/bindings/image.lm2#L13851)
 
-  **Call shape [`glMinmax`](../../docs/core_catalog/bindings/image.lm2#L11947):**
+  **Call shape [`glMinmax`](../../docs/core_catalog/bindings/image.lm2#L13851):**
 
   ```lm2
   image\gpu\sdl\glMinmax(input_target input_internalformat input_sink)
@@ -675,9 +675,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a0f256639ddb9fbe).
 
-- [`image\gpu\glMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L11934)
+- [`image\gpu\glMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L13833)
 
-  **Call shape [`glMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L11934):**
+  **Call shape [`glMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L13833):**
 
   ```lm2
   image\gpu\sdl\glMinmaxEXT(input_target input_internalformat input_sink)
@@ -689,9 +689,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61398d2bfaa869c9).
 
-- [`image\gpu\glResetHistogram`](../../docs/core_catalog/bindings/image.lm2#L3936)
+- [`image\gpu\glResetHistogram`](../../docs/core_catalog/bindings/image.lm2#L5497)
 
-  **Call shape [`glResetHistogram`](../../docs/core_catalog/bindings/image.lm2#L3936):**
+  **Call shape [`glResetHistogram`](../../docs/core_catalog/bindings/image.lm2#L5497):**
 
   ```lm2
   image\gpu\sdl\glResetHistogram(input_target)
@@ -703,9 +703,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4210f0808a6fbf7e).
 
-- [`image\gpu\glResetHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L3922)
+- [`image\gpu\glResetHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L5483)
 
-  **Call shape [`glResetHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L3922):**
+  **Call shape [`glResetHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L5483):**
 
   ```lm2
   image\gpu\sdl\glResetHistogramEXT(input_target)
@@ -717,9 +717,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae788baa96c3548b).
 
-- [`image\gpu\glResetMinmax`](../../docs/core_catalog/bindings/image.lm2#L3941)
+- [`image\gpu\glResetMinmax`](../../docs/core_catalog/bindings/image.lm2#L5502)
 
-  **Call shape [`glResetMinmax`](../../docs/core_catalog/bindings/image.lm2#L3941):**
+  **Call shape [`glResetMinmax`](../../docs/core_catalog/bindings/image.lm2#L5502):**
 
   ```lm2
   image\gpu\sdl\glResetMinmax(input_target)
@@ -731,9 +731,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bb0959f3bb3cfce5).
 
-- [`image\gpu\glResetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L3927)
+- [`image\gpu\glResetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L5488)
 
-  **Call shape [`glResetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L3927):**
+  **Call shape [`glResetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L5488):**
 
   ```lm2
   image\gpu\sdl\glResetMinmaxEXT(input_target)
@@ -756,9 +756,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 | `values`, `mapsize`, `size`, `bufSize` | Value array and element count; bufSize bounds output storage in bytes. |
 | `pname`, `param` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
 
-- [`image\gpu\glGetPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L24195)
+- [`image\gpu\glGetPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L26437)
 
-  **Call shape [`glGetPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L24195):**
+  **Call shape [`glGetPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L26437):**
 
   ```lm2
   image\gpu\sdl\glGetPixelMapfv(input_map input_values)
@@ -770,9 +770,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_45c673fec975d461).
 
-- [`image\gpu\glGetPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L24354)
+- [`image\gpu\glGetPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L26603)
 
-  **Call shape [`glGetPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L24354):**
+  **Call shape [`glGetPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L26603):**
 
   ```lm2
   image\gpu\sdl\glGetPixelMapuiv(input_map input_values)
@@ -784,9 +784,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8700688760903394).
 
-- [`image\gpu\glGetPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L24378)
+- [`image\gpu\glGetPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L26629)
 
-  **Call shape [`glGetPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L24378):**
+  **Call shape [`glGetPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L26629):**
 
   ```lm2
   image\gpu\sdl\glGetPixelMapusv(input_map input_values)
@@ -798,9 +798,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98aec06c4b3813ff).
 
-- [`image\gpu\glGetPixelMapxv`](../../docs/core_catalog/bindings/image.lm2#L18895)
+- [`image\gpu\glGetPixelMapxv`](../../docs/core_catalog/bindings/image.lm2#L21790)
 
-  **Call shape [`glGetPixelMapxv`](../../docs/core_catalog/bindings/image.lm2#L18895):**
+  **Call shape [`glGetPixelMapxv`](../../docs/core_catalog/bindings/image.lm2#L21790):**
 
   ```lm2
   image\gpu\sdl\glGetPixelMapxv(input_map input_size input_values)
@@ -812,9 +812,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d1e8290b500a2a44).
 
-- [`image\gpu\glGetnPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L20513)
+- [`image\gpu\glGetnPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L23418)
 
-  **Call shape [`glGetnPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L20513):**
+  **Call shape [`glGetnPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L23418):**
 
   ```lm2
   image\gpu\sdl\glGetnPixelMapfv(input_map input_bufSize input_values)
@@ -826,9 +826,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ec15b63cadc7905b).
 
-- [`image\gpu\glGetnPixelMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L20520)
+- [`image\gpu\glGetnPixelMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L23425)
 
-  **Call shape [`glGetnPixelMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L20520):**
+  **Call shape [`glGetnPixelMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L23425):**
 
   ```lm2
   image\gpu\sdl\glGetnPixelMapfvARB(input_map input_bufSize input_values)
@@ -840,9 +840,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1307e4bea448ae19).
 
-- [`image\gpu\glGetnPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L20534)
+- [`image\gpu\glGetnPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L23439)
 
-  **Call shape [`glGetnPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L20534):**
+  **Call shape [`glGetnPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L23439):**
 
   ```lm2
   image\gpu\sdl\glGetnPixelMapuiv(input_map input_bufSize input_values)
@@ -854,9 +854,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7bef97d82982a826).
 
-- [`image\gpu\glGetnPixelMapuivARB`](../../docs/core_catalog/bindings/image.lm2#L20541)
+- [`image\gpu\glGetnPixelMapuivARB`](../../docs/core_catalog/bindings/image.lm2#L23446)
 
-  **Call shape [`glGetnPixelMapuivARB`](../../docs/core_catalog/bindings/image.lm2#L20541):**
+  **Call shape [`glGetnPixelMapuivARB`](../../docs/core_catalog/bindings/image.lm2#L23446):**
 
   ```lm2
   image\gpu\sdl\glGetnPixelMapuivARB(input_map input_bufSize input_values)
@@ -868,9 +868,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_54e6af7a3ad66d25).
 
-- [`image\gpu\glGetnPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L20581)
+- [`image\gpu\glGetnPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L23486)
 
-  **Call shape [`glGetnPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L20581):**
+  **Call shape [`glGetnPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L23486):**
 
   ```lm2
   image\gpu\sdl\glGetnPixelMapusv(input_map input_bufSize input_values)
@@ -882,9 +882,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b3d4dd8be23b211e).
 
-- [`image\gpu\glGetnPixelMapusvARB`](../../docs/core_catalog/bindings/image.lm2#L20588)
+- [`image\gpu\glGetnPixelMapusvARB`](../../docs/core_catalog/bindings/image.lm2#L23493)
 
-  **Call shape [`glGetnPixelMapusvARB`](../../docs/core_catalog/bindings/image.lm2#L20588):**
+  **Call shape [`glGetnPixelMapusvARB`](../../docs/core_catalog/bindings/image.lm2#L23493):**
 
   ```lm2
   image\gpu\sdl\glGetnPixelMapusvARB(input_map input_bufSize input_values)
@@ -896,9 +896,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_efaa756d2519c1ab).
 
-- [`image\gpu\glPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L20308)
+- [`image\gpu\glPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L23572)
 
-  **Call shape [`glPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L20308):**
+  **Call shape [`glPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L23572):**
 
   ```lm2
   image\gpu\sdl\glPixelMapfv(input_map input_mapsize input_values)
@@ -910,9 +910,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bcb0527f88e3bab6).
 
-- [`image\gpu\glPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L20356)
+- [`image\gpu\glPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L23622)
 
-  **Call shape [`glPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L20356):**
+  **Call shape [`glPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L23622):**
 
   ```lm2
   image\gpu\sdl\glPixelMapuiv(input_map input_mapsize input_values)
@@ -924,9 +924,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c38cc7f025dd3a6).
 
-- [`image\gpu\glPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L20396)
+- [`image\gpu\glPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L23667)
 
-  **Call shape [`glPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L20396):**
+  **Call shape [`glPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L23667):**
 
   ```lm2
   image\gpu\sdl\glPixelMapusv(input_map input_mapsize input_values)
@@ -938,9 +938,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b54218d1b1750353).
 
-- [`image\gpu\glPixelMapx`](../../docs/core_catalog/bindings/image.lm2#L18793)
+- [`image\gpu\glPixelMapx`](../../docs/core_catalog/bindings/image.lm2#L21858)
 
-  **Call shape [`glPixelMapx`](../../docs/core_catalog/bindings/image.lm2#L18793):**
+  **Call shape [`glPixelMapx`](../../docs/core_catalog/bindings/image.lm2#L21858):**
 
   ```lm2
   image\gpu\sdl\glPixelMapx(input_map input_size input_values)
@@ -952,9 +952,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c9a92b29c4c85b5f).
 
-- [`image\gpu\glPixelTransferf`](../../docs/core_catalog/bindings/image.lm2#L16549)
+- [`image\gpu\glPixelTransferf`](../../docs/core_catalog/bindings/image.lm2#L19119)
 
-  **Call shape [`glPixelTransferf`](../../docs/core_catalog/bindings/image.lm2#L16549):**
+  **Call shape [`glPixelTransferf`](../../docs/core_catalog/bindings/image.lm2#L19119):**
 
   ```lm2
   image\gpu\sdl\glPixelTransferf(input_pname input_param)
@@ -966,9 +966,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_639f962e5343818d).
 
-- [`image\gpu\glPixelTransferi`](../../docs/core_catalog/bindings/image.lm2#L17016)
+- [`image\gpu\glPixelTransferi`](../../docs/core_catalog/bindings/image.lm2#L19655)
 
-  **Call shape [`glPixelTransferi`](../../docs/core_catalog/bindings/image.lm2#L17016):**
+  **Call shape [`glPixelTransferi`](../../docs/core_catalog/bindings/image.lm2#L19655):**
 
   ```lm2
   image\gpu\sdl\glPixelTransferi(input_pname input_param)
@@ -980,9 +980,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f52509aa5460466).
 
-- [`image\gpu\glPixelTransferxOES`](../../docs/core_catalog/bindings/image.lm2#L16335)
+- [`image\gpu\glPixelTransferxOES`](../../docs/core_catalog/bindings/image.lm2#L18889)
 
-  **Call shape [`glPixelTransferxOES`](../../docs/core_catalog/bindings/image.lm2#L16335):**
+  **Call shape [`glPixelTransferxOES`](../../docs/core_catalog/bindings/image.lm2#L18889):**
 
   ```lm2
   image\gpu\sdl\glPixelTransferxOES(input_pname input_param)
@@ -1008,9 +1008,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 | `first`, `count`, `maxCount`, `index`, `entry`, `viewport`, `samples`, `locations`, `location`, `order` | Rate/sample-position table range, viewport, sample count and processing order. |
 | `pname`, `param`, `params`, `synchronize` | Selected parameter/value or request to synchronize a shading-rate change. |
 
-- [`image\gpu\glBindShadingRateImageNV`](../../docs/core_catalog/bindings/image.lm2#L7529)
+- [`image\gpu\glBindShadingRateImageNV`](../../docs/core_catalog/bindings/image.lm2#L9498)
 
-  **Call shape [`glBindShadingRateImageNV`](../../docs/core_catalog/bindings/image.lm2#L7529):**
+  **Call shape [`glBindShadingRateImageNV`](../../docs/core_catalog/bindings/image.lm2#L9498):**
 
   ```lm2
   image\gpu\sdl\glBindShadingRateImageNV(input_texture)
@@ -1022,9 +1022,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b982f68bbef9f9a7).
 
-- [`image\gpu\glCombinerInputNV`](../../docs/core_catalog/bindings/image.lm2#L3758)
+- [`image\gpu\glCombinerInputNV`](../../docs/core_catalog/bindings/image.lm2#L5298)
 
-  **Call shape [`glCombinerInputNV`](../../docs/core_catalog/bindings/image.lm2#L3758):**
+  **Call shape [`glCombinerInputNV`](../../docs/core_catalog/bindings/image.lm2#L5298):**
 
   ```lm2
   image\gpu\sdl\glCombinerInputNV(input_stage input_portion input_variable input_input input_mapping input_componentUsage)
@@ -1036,9 +1036,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_62d183c7a2e39294).
 
-- [`image\gpu\glCombinerOutputNV`](../../docs/core_catalog/bindings/image.lm2#L12006)
+- [`image\gpu\glCombinerOutputNV`](../../docs/core_catalog/bindings/image.lm2#L13912)
 
-  **Call shape [`glCombinerOutputNV`](../../docs/core_catalog/bindings/image.lm2#L12006):**
+  **Call shape [`glCombinerOutputNV`](../../docs/core_catalog/bindings/image.lm2#L13912):**
 
   ```lm2
   image\gpu\sdl\glCombinerOutputNV(input_stage input_portion input_abOutput input_cdOutput input_sumOutput input_scale input_bias input_abDotProduct input_cdDotProduct input_muxSum)
@@ -1050,9 +1050,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b1fd5cb6d9c29467).
 
-- [`image\gpu\glCombinerParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L16465)
+- [`image\gpu\glCombinerParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L19021)
 
-  **Call shape [`glCombinerParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L16465):**
+  **Call shape [`glCombinerParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L19021):**
 
   ```lm2
   image\gpu\sdl\glCombinerParameterfNV(input_pname input_param)
@@ -1064,9 +1064,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_64e9b6a94049f8ad).
 
-- [`image\gpu\glCombinerParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L23285)
+- [`image\gpu\glCombinerParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L27010)
 
-  **Call shape [`glCombinerParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L23285):**
+  **Call shape [`glCombinerParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L27010):**
 
   ```lm2
   image\gpu\sdl\glCombinerParameterfvNV(input_pname input_params)
@@ -1078,9 +1078,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9643569bac36c28c).
 
-- [`image\gpu\glCombinerParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L16927)
+- [`image\gpu\glCombinerParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L19554)
 
-  **Call shape [`glCombinerParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L16927):**
+  **Call shape [`glCombinerParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L19554):**
 
   ```lm2
   image\gpu\sdl\glCombinerParameteriNV(input_pname input_param)
@@ -1092,9 +1092,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_840088f3f84e6c0b).
 
-- [`image\gpu\glCombinerParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L23496)
+- [`image\gpu\glCombinerParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L27258)
 
-  **Call shape [`glCombinerParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L23496):**
+  **Call shape [`glCombinerParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L27258):**
 
   ```lm2
   image\gpu\sdl\glCombinerParameterivNV(input_pname input_params)
@@ -1106,9 +1106,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b50d6fc8c9590903).
 
-- [`image\gpu\glCombinerStageParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L14995)
+- [`image\gpu\glCombinerStageParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L18371)
 
-  **Call shape [`glCombinerStageParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L14995):**
+  **Call shape [`glCombinerStageParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L18371):**
 
   ```lm2
   image\gpu\sdl\glCombinerStageParameterfvNV(input_stage input_pname input_params)
@@ -1120,9 +1120,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f1a858cfaa05ed5a).
 
-- [`image\gpu\glFinalCombinerInputNV`](../../docs/core_catalog/bindings/image.lm2#L4053)
+- [`image\gpu\glFinalCombinerInputNV`](../../docs/core_catalog/bindings/image.lm2#L5624)
 
-  **Call shape [`glFinalCombinerInputNV`](../../docs/core_catalog/bindings/image.lm2#L4053):**
+  **Call shape [`glFinalCombinerInputNV`](../../docs/core_catalog/bindings/image.lm2#L5624):**
 
   ```lm2
   image\gpu\sdl\glFinalCombinerInputNV(input_variable input_input input_mapping input_componentUsage)
@@ -1134,9 +1134,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_be47580ac1a5841b).
 
-- [`image\gpu\glFramebufferShadingRateEXT`](../../docs/core_catalog/bindings/image.lm2#L14753)
+- [`image\gpu\glFramebufferShadingRateEXT`](../../docs/core_catalog/bindings/image.lm2#L16975)
 
-  **Call shape [`glFramebufferShadingRateEXT`](../../docs/core_catalog/bindings/image.lm2#L14753):**
+  **Call shape [`glFramebufferShadingRateEXT`](../../docs/core_catalog/bindings/image.lm2#L16975):**
 
   ```lm2
   image\gpu\sdl\glFramebufferShadingRateEXT(input_target input_attachment input_texture input_baseLayer input_numLayers input_texelWidth input_texelHeight)
@@ -1148,9 +1148,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af708810269fcf8b).
 
-- [`image\gpu\glGetCombinerInputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L12042)
+- [`image\gpu\glGetCombinerInputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L13950)
 
-  **Call shape [`glGetCombinerInputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L12042):**
+  **Call shape [`glGetCombinerInputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L13950):**
 
   ```lm2
   image\gpu\sdl\glGetCombinerInputParameterfvNV(input_stage input_portion input_variable input_pname input_params)
@@ -1162,9 +1162,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65527b1e15a0f5f2).
 
-- [`image\gpu\glGetCombinerInputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L12060)
+- [`image\gpu\glGetCombinerInputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L13968)
 
-  **Call shape [`glGetCombinerInputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L12060):**
+  **Call shape [`glGetCombinerInputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L13968):**
 
   ```lm2
   image\gpu\sdl\glGetCombinerInputParameterivNV(input_stage input_portion input_variable input_pname input_params)
@@ -1176,9 +1176,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_71fdaccbf436811b).
 
-- [`image\gpu\glGetCombinerOutputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L12743)
+- [`image\gpu\glGetCombinerOutputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L14535)
 
-  **Call shape [`glGetCombinerOutputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L12743):**
+  **Call shape [`glGetCombinerOutputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L14535):**
 
   ```lm2
   image\gpu\sdl\glGetCombinerOutputParameterfvNV(input_stage input_portion input_pname input_params)
@@ -1190,9 +1190,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_477800a4ae851fe7).
 
-- [`image\gpu\glGetCombinerOutputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L12797)
+- [`image\gpu\glGetCombinerOutputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L14589)
 
-  **Call shape [`glGetCombinerOutputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L12797):**
+  **Call shape [`glGetCombinerOutputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L14589):**
 
   ```lm2
   image\gpu\sdl\glGetCombinerOutputParameterivNV(input_stage input_portion input_pname input_params)
@@ -1204,9 +1204,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5fe6c3136cc2555).
 
-- [`image\gpu\glGetCombinerStageParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L15664)
+- [`image\gpu\glGetCombinerStageParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L17458)
 
-  **Call shape [`glGetCombinerStageParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L15664):**
+  **Call shape [`glGetCombinerStageParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L17458):**
 
   ```lm2
   image\gpu\sdl\glGetCombinerStageParameterfvNV(input_stage input_pname input_params)
@@ -1218,9 +1218,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_05416912b76b5760).
 
-- [`image\gpu\glGetFinalCombinerInputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L15826)
+- [`image\gpu\glGetFinalCombinerInputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L17656)
 
-  **Call shape [`glGetFinalCombinerInputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L15826):**
+  **Call shape [`glGetFinalCombinerInputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L17656):**
 
   ```lm2
   image\gpu\sdl\glGetFinalCombinerInputParameterfvNV(input_variable input_pname input_params)
@@ -1232,9 +1232,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a7fb044682ef5b3).
 
-- [`image\gpu\glGetFinalCombinerInputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L16164)
+- [`image\gpu\glGetFinalCombinerInputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L18081)
 
-  **Call shape [`glGetFinalCombinerInputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L16164):**
+  **Call shape [`glGetFinalCombinerInputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L18081):**
 
   ```lm2
   image\gpu\sdl\glGetFinalCombinerInputParameterivNV(input_variable input_pname input_params)
@@ -1246,9 +1246,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61feee5aa2ba2947).
 
-- [`image\gpu\glGetFragmentShadingRatesEXT`](../../docs/core_catalog/bindings/image.lm2#L26919)
+- [`image\gpu\glGetFragmentShadingRatesEXT`](../../docs/core_catalog/bindings/image.lm2#L30511)
 
-  **Call shape [`glGetFragmentShadingRatesEXT`](../../docs/core_catalog/bindings/image.lm2#L26919):**
+  **Call shape [`glGetFragmentShadingRatesEXT`](../../docs/core_catalog/bindings/image.lm2#L30511):**
 
   ```lm2
   image\gpu\sdl\glGetFragmentShadingRatesEXT(input_samples input_maxCount input_count input_shadingRates)
@@ -1260,9 +1260,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9894eda024408d28).
 
-- [`image\gpu\glGetShadingRateImagePaletteNV`](../../docs/core_catalog/bindings/image.lm2#L40027)
+- [`image\gpu\glGetShadingRateImagePaletteNV`](../../docs/core_catalog/bindings/image.lm2#L44310)
 
-  **Call shape [`glGetShadingRateImagePaletteNV`](../../docs/core_catalog/bindings/image.lm2#L40027):**
+  **Call shape [`glGetShadingRateImagePaletteNV`](../../docs/core_catalog/bindings/image.lm2#L44310):**
 
   ```lm2
   image\gpu\sdl\glGetShadingRateImagePaletteNV(input_viewport input_entry input_rate)
@@ -1274,9 +1274,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_561bc821ce1409b0).
 
-- [`image\gpu\glGetShadingRateSampleLocationivNV`](../../docs/core_catalog/bindings/image.lm2#L22411)
+- [`image\gpu\glGetShadingRateSampleLocationivNV`](../../docs/core_catalog/bindings/image.lm2#L25576)
 
-  **Call shape [`glGetShadingRateSampleLocationivNV`](../../docs/core_catalog/bindings/image.lm2#L22411):**
+  **Call shape [`glGetShadingRateSampleLocationivNV`](../../docs/core_catalog/bindings/image.lm2#L25576):**
 
   ```lm2
   image\gpu\sdl\glGetShadingRateSampleLocationivNV(input_rate input_samples input_index input_location)
@@ -1288,9 +1288,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_26255f9ccbabb0ff).
 
-- [`image\gpu\glShadingRateCombinerOpsEXT`](../../docs/core_catalog/bindings/image.lm2#L3261)
+- [`image\gpu\glShadingRateCombinerOpsEXT`](../../docs/core_catalog/bindings/image.lm2#L4729)
 
-  **Call shape [`glShadingRateCombinerOpsEXT`](../../docs/core_catalog/bindings/image.lm2#L3261):**
+  **Call shape [`glShadingRateCombinerOpsEXT`](../../docs/core_catalog/bindings/image.lm2#L4729):**
 
   ```lm2
   image\gpu\sdl\glShadingRateCombinerOpsEXT(input_combinerOp0 input_combinerOp1)
@@ -1302,9 +1302,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6a149192578203b6).
 
-- [`image\gpu\glShadingRateEXT`](../../docs/core_catalog/bindings/image.lm2#L3674)
+- [`image\gpu\glShadingRateEXT`](../../docs/core_catalog/bindings/image.lm2#L5195)
 
-  **Call shape [`glShadingRateEXT`](../../docs/core_catalog/bindings/image.lm2#L3674):**
+  **Call shape [`glShadingRateEXT`](../../docs/core_catalog/bindings/image.lm2#L5195):**
 
   ```lm2
   image\gpu\sdl\glShadingRateEXT(input_rate)
@@ -1316,9 +1316,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6bccf0425a7f1d97).
 
-- [`image\gpu\glShadingRateImageBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L2536)
+- [`image\gpu\glShadingRateImageBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L3873)
 
-  **Call shape [`glShadingRateImageBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L2536):**
+  **Call shape [`glShadingRateImageBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L3873):**
 
   ```lm2
   image\gpu\sdl\glShadingRateImageBarrierNV(input_synchronize)
@@ -1330,9 +1330,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eb19b50f5ad21e88).
 
-- [`image\gpu\glShadingRateImagePaletteNV`](../../docs/core_catalog/bindings/image.lm2#L39336)
+- [`image\gpu\glShadingRateImagePaletteNV`](../../docs/core_catalog/bindings/image.lm2#L43838)
 
-  **Call shape [`glShadingRateImagePaletteNV`](../../docs/core_catalog/bindings/image.lm2#L39336):**
+  **Call shape [`glShadingRateImagePaletteNV`](../../docs/core_catalog/bindings/image.lm2#L43838):**
 
   ```lm2
   image\gpu\sdl\glShadingRateImagePaletteNV(input_viewport input_first input_count input_rates)
@@ -1344,9 +1344,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c018dd4d1ecd9026).
 
-- [`image\gpu\glShadingRateQCOM`](../../docs/core_catalog/bindings/image.lm2#L3679)
+- [`image\gpu\glShadingRateQCOM`](../../docs/core_catalog/bindings/image.lm2#L5200)
 
-  **Call shape [`glShadingRateQCOM`](../../docs/core_catalog/bindings/image.lm2#L3679):**
+  **Call shape [`glShadingRateQCOM`](../../docs/core_catalog/bindings/image.lm2#L5200):**
 
   ```lm2
   image\gpu\sdl\glShadingRateQCOM(input_rate)
@@ -1358,9 +1358,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7b24c7880724e3f2).
 
-- [`image\gpu\glShadingRateSampleOrderCustomNV`](../../docs/core_catalog/bindings/image.lm2#L22519)
+- [`image\gpu\glShadingRateSampleOrderCustomNV`](../../docs/core_catalog/bindings/image.lm2#L26045)
 
-  **Call shape [`glShadingRateSampleOrderCustomNV`](../../docs/core_catalog/bindings/image.lm2#L22519):**
+  **Call shape [`glShadingRateSampleOrderCustomNV`](../../docs/core_catalog/bindings/image.lm2#L26045):**
 
   ```lm2
   image\gpu\sdl\glShadingRateSampleOrderCustomNV(input_rate input_samples input_locations)
@@ -1372,9 +1372,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0e87cb3adc043e94).
 
-- [`image\gpu\glShadingRateSampleOrderNV`](../../docs/core_catalog/bindings/image.lm2#L3592)
+- [`image\gpu\glShadingRateSampleOrderNV`](../../docs/core_catalog/bindings/image.lm2#L5111)
 
-  **Call shape [`glShadingRateSampleOrderNV`](../../docs/core_catalog/bindings/image.lm2#L3592):**
+  **Call shape [`glShadingRateSampleOrderNV`](../../docs/core_catalog/bindings/image.lm2#L5111):**
 
   ```lm2
   image\gpu\sdl\glShadingRateSampleOrderNV(input_order)
@@ -1399,9 +1399,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 | `x`, `y`, `width`, `height` | Source framebuffer region. |
 | `pixels`, `data`, `pointer`, `bufSize`, `length` | Pixel storage or buffer address and available size in bytes. Read fills the destination; PixelDataRange describes a client-memory range. |
 
-- [`image\gpu\glCopyPixels`](../../docs/core_catalog/bindings/image.lm2#L25379)
+- [`image\gpu\glCopyPixels`](../../docs/core_catalog/bindings/image.lm2#L28820)
 
-  **Call shape [`glCopyPixels`](../../docs/core_catalog/bindings/image.lm2#L25379):**
+  **Call shape [`glCopyPixels`](../../docs/core_catalog/bindings/image.lm2#L28820):**
 
   ```lm2
   image\gpu\sdl\glCopyPixels(input_x input_y input_width input_height input_type)
@@ -1413,9 +1413,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ddd7d7463f7e591e).
 
-- [`image\gpu\glPixelDataRangeNV`](../../docs/core_catalog/bindings/image.lm2#L20444)
+- [`image\gpu\glPixelDataRangeNV`](../../docs/core_catalog/bindings/image.lm2#L23349)
 
-  **Call shape [`glPixelDataRangeNV`](../../docs/core_catalog/bindings/image.lm2#L20444):**
+  **Call shape [`glPixelDataRangeNV`](../../docs/core_catalog/bindings/image.lm2#L23349):**
 
   ```lm2
   image\gpu\sdl\glPixelDataRangeNV(input_target input_length input_pointer)
@@ -1427,9 +1427,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_993043cf9982003b).
 
-- [`image\gpu\glPixelStoref`](../../docs/core_catalog/bindings/image.lm2#L16543)
+- [`image\gpu\glPixelStoref`](../../docs/core_catalog/bindings/image.lm2#L19110)
 
-  **Call shape [`glPixelStoref`](../../docs/core_catalog/bindings/image.lm2#L16543):**
+  **Call shape [`glPixelStoref`](../../docs/core_catalog/bindings/image.lm2#L19110):**
 
   ```lm2
   image\gpu\sdl\glPixelStoref(input_pname input_param)
@@ -1441,9 +1441,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9876334cf0c2d219).
 
-- [`image\gpu\glPixelStorei`](../../docs/core_catalog/bindings/image.lm2#L17010)
+- [`image\gpu\glPixelStorei`](../../docs/core_catalog/bindings/image.lm2#L19646)
 
-  **Call shape [`glPixelStorei`](../../docs/core_catalog/bindings/image.lm2#L17010):**
+  **Call shape [`glPixelStorei`](../../docs/core_catalog/bindings/image.lm2#L19646):**
 
   ```lm2
   image\gpu\sdl\glPixelStorei(input_pname input_param)
@@ -1455,9 +1455,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c8c9a7d05d8bd2d).
 
-- [`image\gpu\glPixelStorex`](../../docs/core_catalog/bindings/image.lm2#L16329)
+- [`image\gpu\glPixelStorex`](../../docs/core_catalog/bindings/image.lm2#L18883)
 
-  **Call shape [`glPixelStorex`](../../docs/core_catalog/bindings/image.lm2#L16329):**
+  **Call shape [`glPixelStorex`](../../docs/core_catalog/bindings/image.lm2#L18883):**
 
   ```lm2
   image\gpu\sdl\glPixelStorex(input_pname input_param)
@@ -1469,9 +1469,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_41b219d463ccaf39).
 
-- [`image\gpu\glReadPixels`](../../docs/core_catalog/bindings/image.lm2#L25472)
+- [`image\gpu\glReadPixels`](../../docs/core_catalog/bindings/image.lm2#L28973)
 
-  **Call shape [`glReadPixels`](../../docs/core_catalog/bindings/image.lm2#L25472):**
+  **Call shape [`glReadPixels`](../../docs/core_catalog/bindings/image.lm2#L28973):**
 
   ```lm2
   image\gpu\sdl\glReadPixels(input_x input_y input_width input_height input_format input_type input_pixels)
@@ -1483,9 +1483,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_86d327e64961b097).
 
-- [`image\gpu\glReadnPixels`](../../docs/core_catalog/bindings/image.lm2#L25403)
+- [`image\gpu\glReadnPixels`](../../docs/core_catalog/bindings/image.lm2#L28856)
 
-  **Call shape [`glReadnPixels`](../../docs/core_catalog/bindings/image.lm2#L25403):**
+  **Call shape [`glReadnPixels`](../../docs/core_catalog/bindings/image.lm2#L28856):**
 
   ```lm2
   image\gpu\sdl\glReadnPixels(input_x input_y input_width input_height input_format input_type input_bufSize input_data)
@@ -1497,9 +1497,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6875f23c624c554a).
 
-- [`image\gpu\glReadnPixelsARB`](../../docs/core_catalog/bindings/image.lm2#L25415)
+- [`image\gpu\glReadnPixelsARB`](../../docs/core_catalog/bindings/image.lm2#L28880)
 
-  **Call shape [`glReadnPixelsARB`](../../docs/core_catalog/bindings/image.lm2#L25415):**
+  **Call shape [`glReadnPixelsARB`](../../docs/core_catalog/bindings/image.lm2#L28880):**
 
   ```lm2
   image\gpu\sdl\glReadnPixelsARB(input_x input_y input_width input_height input_format input_type input_bufSize input_data)
@@ -1511,9 +1511,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_abd22a11d5ddb20d).
 
-- [`image\gpu\glReadnPixelsEXT`](../../docs/core_catalog/bindings/image.lm2#L25438)
+- [`image\gpu\glReadnPixelsEXT`](../../docs/core_catalog/bindings/image.lm2#L28915)
 
-  **Call shape [`glReadnPixelsEXT`](../../docs/core_catalog/bindings/image.lm2#L25438):**
+  **Call shape [`glReadnPixelsEXT`](../../docs/core_catalog/bindings/image.lm2#L28915):**
 
   ```lm2
   image\gpu\sdl\glReadnPixelsEXT(input_x input_y input_width input_height input_format input_type input_bufSize input_data)
@@ -1525,9 +1525,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_66af7b5d8741ccd1).
 
-- [`image\gpu\glReadnPixelsKHR`](../../docs/core_catalog/bindings/image.lm2#L25450)
+- [`image\gpu\glReadnPixelsKHR`](../../docs/core_catalog/bindings/image.lm2#L28939)
 
-  **Call shape [`glReadnPixelsKHR`](../../docs/core_catalog/bindings/image.lm2#L25450):**
+  **Call shape [`glReadnPixelsKHR`](../../docs/core_catalog/bindings/image.lm2#L28939):**
 
   ```lm2
   image\gpu\sdl\glReadnPixelsKHR(input_x input_y input_width input_height input_format input_type input_bufSize input_data)
@@ -1550,9 +1550,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 | `pname`, `param`, `params` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
 | `factor`, `xfactor`, `yfactor` | Component-transfer factor or independent per-axis pixel zoom. |
 
-- [`image\gpu\glFrameZoomSGIX`](../../docs/core_catalog/bindings/image.lm2#L5496)
+- [`image\gpu\glFrameZoomSGIX`](../../docs/core_catalog/bindings/image.lm2#L7211)
 
-  **Call shape [`glFrameZoomSGIX`](../../docs/core_catalog/bindings/image.lm2#L5496):**
+  **Call shape [`glFrameZoomSGIX`](../../docs/core_catalog/bindings/image.lm2#L7211):**
 
   ```lm2
   image\gpu\sdl\glFrameZoomSGIX(input_factor)
@@ -1564,9 +1564,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0dd99b4e16c8c64a).
 
-- [`image\gpu\glGetPixelTransformParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15739)
+- [`image\gpu\glGetPixelTransformParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17538)
 
-  **Call shape [`glGetPixelTransformParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15739):**
+  **Call shape [`glGetPixelTransformParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17538):**
 
   ```lm2
   image\gpu\sdl\glGetPixelTransformParameterfvEXT(input_target input_pname input_params)
@@ -1578,9 +1578,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55daccdc90d9ab30).
 
-- [`image\gpu\glGetPixelTransformParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16008)
+- [`image\gpu\glGetPixelTransformParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17853)
 
-  **Call shape [`glGetPixelTransformParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16008):**
+  **Call shape [`glGetPixelTransformParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17853):**
 
   ```lm2
   image\gpu\sdl\glGetPixelTransformParameterivEXT(input_target input_pname input_params)
@@ -1592,9 +1592,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e89b2421ef0e9eaa).
 
-- [`image\gpu\glPixelTransformParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L13093)
+- [`image\gpu\glPixelTransformParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L15066)
 
-  **Call shape [`glPixelTransformParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L13093):**
+  **Call shape [`glPixelTransformParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L15066):**
 
   ```lm2
   image\gpu\sdl\glPixelTransformParameterfEXT(input_target input_pname input_param)
@@ -1606,9 +1606,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_25a7fe56e5a9e1a7).
 
-- [`image\gpu\glPixelTransformParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15036)
+- [`image\gpu\glPixelTransformParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L18420)
 
-  **Call shape [`glPixelTransformParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15036):**
+  **Call shape [`glPixelTransformParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L18420):**
 
   ```lm2
   image\gpu\sdl\glPixelTransformParameterfvEXT(input_target input_pname input_params)
@@ -1620,9 +1620,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76a84020b9e8c75f).
 
-- [`image\gpu\glPixelTransformParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L13246)
+- [`image\gpu\glPixelTransformParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L15251)
 
-  **Call shape [`glPixelTransformParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L13246):**
+  **Call shape [`glPixelTransformParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L15251):**
 
   ```lm2
   image\gpu\sdl\glPixelTransformParameteriEXT(input_target input_pname input_param)
@@ -1634,9 +1634,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8c5afae256bc4a8c).
 
-- [`image\gpu\glPixelTransformParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L15177)
+- [`image\gpu\glPixelTransformParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L18598)
 
-  **Call shape [`glPixelTransformParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L15177):**
+  **Call shape [`glPixelTransformParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L18598):**
 
   ```lm2
   image\gpu\sdl\glPixelTransformParameterivEXT(input_target input_pname input_params)
@@ -1648,11 +1648,11 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b37831c45480ef1).
 
-- [`image\gpu\glPixelZoom`](../../docs/core_catalog/bindings/image.lm2#L5102)
+- [`image\gpu\glPixelZoom`](../../docs/core_catalog/bindings/image.lm2#L6758)
 
   Raster functions
 
-  **Call shape [`glPixelZoom`](../../docs/core_catalog/bindings/image.lm2#L5102):**
+  **Call shape [`glPixelZoom`](../../docs/core_catalog/bindings/image.lm2#L6758):**
 
   ```lm2
   image\gpu\sdl\glPixelZoom(input_xfactor input_yfactor)
@@ -1664,9 +1664,9 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7f39706bcc5ff65).
 
-- [`image\gpu\glPixelZoomxOES`](../../docs/core_catalog/bindings/image.lm2#L4333)
+- [`image\gpu\glPixelZoomxOES`](../../docs/core_catalog/bindings/image.lm2#L5926)
 
-  **Call shape [`glPixelZoomxOES`](../../docs/core_catalog/bindings/image.lm2#L4333):**
+  **Call shape [`glPixelZoomxOES`](../../docs/core_catalog/bindings/image.lm2#L5926):**
 
   ```lm2
   image\gpu\sdl\glPixelZoomxOES(input_xfactor input_yfactor)

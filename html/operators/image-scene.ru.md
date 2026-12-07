@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cgltf | [Справка](../../docs/core_catalog/bindings/documents_cgltf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L65420) | Разбор и проверка glTF 2, операции доступа к данным. |
-| fast_obj | [Справка](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L65981) | Загрузка сеток и материалов Wavefront OBJ через стандартные или пользовательские файловые обработчики. |
+| cgltf | [Справка](../../docs/core_catalog/bindings/documents_cgltf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73920) | Разбор и проверка glTF 2, операции доступа к данным. |
+| fast_obj | [Справка](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L74781) | Загрузка сеток и материалов Wavefront OBJ через стандартные или пользовательские файловые обработчики. |
 
 ## Содержание
 
@@ -35,9 +35,9 @@
 | `path`, `gltf_path`, `data`, `base64` | Путь документа или входные байты и длина. gltf_path задаёт базу для поиска внешних ресурсов glTF. |
 | `accessor` | Описание доступа, номер элемента и размер элемента при чтении структурированных данных. |
 
-- [`image\scene\cgltf_accessor_read_float`](../../docs/core_catalog/bindings/image.lm2#L65492)
+- [`image\scene\cgltf_accessor_read_float`](../../docs/core_catalog/bindings/image.lm2#L74278)
 
-  **Форма вызова [`cgltf_accessor_read_float`](../../docs/core_catalog/bindings/image.lm2#L65492):**
+  **Форма вызова [`cgltf_accessor_read_float`](../../docs/core_catalog/bindings/image.lm2#L74278):**
 
   ```lm2
   image\scene\cgltf\cgltf_accessor_read_float(input_accessor input_index input_out input_element_size)
@@ -49,9 +49,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_1a7cf4ba615bf17a).
 
-- [`image\scene\cgltf_accessor_read_index`](../../docs/core_catalog/bindings/image.lm2#L65504)
+- [`image\scene\cgltf_accessor_read_index`](../../docs/core_catalog/bindings/image.lm2#L74262)
 
-  **Форма вызова [`cgltf_accessor_read_index`](../../docs/core_catalog/bindings/image.lm2#L65504):**
+  **Форма вызова [`cgltf_accessor_read_index`](../../docs/core_catalog/bindings/image.lm2#L74262):**
 
   ```lm2
   image\scene\cgltf\cgltf_accessor_read_index(input_accessor input_index)
@@ -63,9 +63,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_bfbd00176ce64d81).
 
-- [`image\scene\cgltf_accessor_read_uint`](../../docs/core_catalog/bindings/image.lm2#L65476)
+- [`image\scene\cgltf_accessor_read_uint`](../../docs/core_catalog/bindings/image.lm2#L74294)
 
-  **Форма вызова [`cgltf_accessor_read_uint`](../../docs/core_catalog/bindings/image.lm2#L65476):**
+  **Форма вызова [`cgltf_accessor_read_uint`](../../docs/core_catalog/bindings/image.lm2#L74294):**
 
   ```lm2
   image\scene\cgltf\cgltf_accessor_read_uint(input_accessor input_index input_out input_element_size)
@@ -77,9 +77,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_b0d34facfba52ca6).
 
-- [`image\scene\cgltf_load_buffer_base64`](../../docs/core_catalog/bindings/image.lm2#L65776)
+- [`image\scene\cgltf_load_buffer_base64`](../../docs/core_catalog/bindings/image.lm2#L74566)
 
-  **Форма вызова [`cgltf_load_buffer_base64`](../../docs/core_catalog/bindings/image.lm2#L65776):**
+  **Форма вызова [`cgltf_load_buffer_base64`](../../docs/core_catalog/bindings/image.lm2#L74566):**
 
   ```lm2
   image\scene\cgltf\cgltf_load_buffer_base64(input_options input_size input_base64 input_out_data)
@@ -91,9 +91,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_3ecfdbde1ed5c3ff).
 
-- [`image\scene\cgltf_load_buffers`](../../docs/core_catalog/bindings/image.lm2#L65834)
+- [`image\scene\cgltf_load_buffers`](../../docs/core_catalog/bindings/image.lm2#L74624)
 
-  **Форма вызова [`cgltf_load_buffers`](../../docs/core_catalog/bindings/image.lm2#L65834):**
+  **Форма вызова [`cgltf_load_buffers`](../../docs/core_catalog/bindings/image.lm2#L74624):**
 
   ```lm2
   image\scene\cgltf\cgltf_load_buffers(input_options input_data input_gltf_path)
@@ -105,9 +105,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_d5ade72101be0f63).
 
-- [`image\scene\cgltf_parse`](../../docs/core_catalog/bindings/image.lm2#L65792)
+- [`image\scene\cgltf_parse`](../../docs/core_catalog/bindings/image.lm2#L74610)
 
-  **Форма вызова [`cgltf_parse`](../../docs/core_catalog/bindings/image.lm2#L65792):**
+  **Форма вызова [`cgltf_parse`](../../docs/core_catalog/bindings/image.lm2#L74610):**
 
   ```lm2
   image\scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data)
@@ -119,9 +119,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_638011558c3e39a9).
 
-- [`image\scene\cgltf_parse_file`](../../docs/core_catalog/bindings/image.lm2#L65806)
+- [`image\scene\cgltf_parse_file`](../../docs/core_catalog/bindings/image.lm2#L74594)
 
-  **Форма вызова [`cgltf_parse_file`](../../docs/core_catalog/bindings/image.lm2#L65806):**
+  **Форма вызова [`cgltf_parse_file`](../../docs/core_catalog/bindings/image.lm2#L74594):**
 
   ```lm2
   image\scene\cgltf\cgltf_parse_file(input_options input_path input_out_data)
@@ -133,9 +133,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_0e31ea90af83e755).
 
-- [`image\scene\fast_obj_read`](../../docs/core_catalog/bindings/image.lm2#L65989)
+- [`image\scene\fast_obj_read`](../../docs/core_catalog/bindings/image.lm2#L74789)
 
-  **Форма вызова [`fast_obj_read`](../../docs/core_catalog/bindings/image.lm2#L65989):**
+  **Форма вызова [`fast_obj_read`](../../docs/core_catalog/bindings/image.lm2#L74789):**
 
   ```lm2
   image\scene\fast_obj\fast_obj_read(input_path)
@@ -147,9 +147,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_fast_obj.ru.md#method-capi_41fe1c6e5be4d9fe).
 
-- [`image\scene\fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/image.lm2#L66003)
+- [`image\scene\fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74823)
 
-  **Форма вызова [`fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/image.lm2#L66003):**
+  **Форма вызова [`fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74823):**
 
   ```lm2
   image\scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks input_user_data)
@@ -171,10 +171,10 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_documents_fast_obj_readonly_char_e97410b82a: path
-        c.lmx_documents_fast_obj_readonly_fastObjCallbacks_8af222888f: callbacks
+        const_char_ptr: path
+        @image\scene\fast_obj\const_fastObjCallbacks: callbacks
         @: user_data
-        return: @c.fastObjMesh
+        return: @image\scene\fast_obj\fastObjMesh
         run:
             return: image\scene\fast_obj_read_with_callbacks(path callbacks user_data)
 ```
@@ -189,7 +189,7 @@ Examples:
 
 Проверка ожидает нативный результат: `NULL`.
 
-[Пример LMX](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L71)
+[Пример LMX](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L57) · [Проверка LMX](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L72)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -206,9 +206,9 @@ Examples:
 | `node`, `object`, `animation` | Узел либо объект документа, положение которого запрашивается. |
 | `out_matrix` | Массив из 16 чисел для локальной или мировой матрицы узла. |
 
-- [`image\scene\cgltf_animation_channel_index`](../../docs/core_catalog/bindings/image.lm2#L65546)
+- [`image\scene\cgltf_animation_channel_index`](../../docs/core_catalog/bindings/image.lm2#L74336)
 
-  **Форма вызова [`cgltf_animation_channel_index`](../../docs/core_catalog/bindings/image.lm2#L65546):**
+  **Форма вызова [`cgltf_animation_channel_index`](../../docs/core_catalog/bindings/image.lm2#L74336):**
 
   ```lm2
   image\scene\cgltf\cgltf_animation_channel_index(input_animation input_object)
@@ -220,9 +220,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_9ca5b42c229447fc).
 
-- [`image\scene\cgltf_animation_index`](../../docs/core_catalog/bindings/image.lm2#L65719)
+- [`image\scene\cgltf_animation_index`](../../docs/core_catalog/bindings/image.lm2#L74372)
 
-  **Форма вызова [`cgltf_animation_index`](../../docs/core_catalog/bindings/image.lm2#L65719):**
+  **Форма вызова [`cgltf_animation_index`](../../docs/core_catalog/bindings/image.lm2#L74372):**
 
   ```lm2
   image\scene\cgltf\cgltf_animation_index(input_data input_object)
@@ -234,9 +234,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_f6fdee61f769c570).
 
-- [`image\scene\cgltf_animation_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L65558)
+- [`image\scene\cgltf_animation_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L74348)
 
-  **Форма вызова [`cgltf_animation_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L65558):**
+  **Форма вызова [`cgltf_animation_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L74348):**
 
   ```lm2
   image\scene\cgltf\cgltf_animation_sampler_index(input_animation input_object)
@@ -248,9 +248,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_eb2e8ffe4929340e).
 
-- [`image\scene\cgltf_material_index`](../../docs/core_catalog/bindings/image.lm2#L65671)
+- [`image\scene\cgltf_material_index`](../../docs/core_catalog/bindings/image.lm2#L74461)
 
-  **Форма вызова [`cgltf_material_index`](../../docs/core_catalog/bindings/image.lm2#L65671):**
+  **Форма вызова [`cgltf_material_index`](../../docs/core_catalog/bindings/image.lm2#L74461):**
 
   ```lm2
   image\scene\cgltf\cgltf_material_index(input_data input_object)
@@ -262,9 +262,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_7279770fd6922458).
 
-- [`image\scene\cgltf_mesh_index`](../../docs/core_catalog/bindings/image.lm2#L65582)
+- [`image\scene\cgltf_mesh_index`](../../docs/core_catalog/bindings/image.lm2#L74473)
 
-  **Форма вызова [`cgltf_mesh_index`](../../docs/core_catalog/bindings/image.lm2#L65582):**
+  **Форма вызова [`cgltf_mesh_index`](../../docs/core_catalog/bindings/image.lm2#L74473):**
 
   ```lm2
   image\scene\cgltf\cgltf_mesh_index(input_data input_object)
@@ -276,9 +276,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_6fd247c65a86bf2c).
 
-- [`image\scene\cgltf_node_index`](../../docs/core_catalog/bindings/image.lm2#L65623)
+- [`image\scene\cgltf_node_index`](../../docs/core_catalog/bindings/image.lm2#L74485)
 
-  **Форма вызова [`cgltf_node_index`](../../docs/core_catalog/bindings/image.lm2#L65623):**
+  **Форма вызова [`cgltf_node_index`](../../docs/core_catalog/bindings/image.lm2#L74485):**
 
   ```lm2
   image\scene\cgltf\cgltf_node_index(input_data input_object)
@@ -290,9 +290,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_6765d7f87c6fcb47).
 
-- [`image\scene\cgltf_node_transform_local`](../../docs/core_catalog/bindings/image.lm2#L65754)
+- [`image\scene\cgltf_node_transform_local`](../../docs/core_catalog/bindings/image.lm2#L74544)
 
-  **Форма вызова [`cgltf_node_transform_local`](../../docs/core_catalog/bindings/image.lm2#L65754):**
+  **Форма вызова [`cgltf_node_transform_local`](../../docs/core_catalog/bindings/image.lm2#L74544):**
 
   ```lm2
   image\scene\cgltf\cgltf_node_transform_local(input_node input_out_matrix)
@@ -304,9 +304,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_943678db7a8db365).
 
-- [`image\scene\cgltf_node_transform_world`](../../docs/core_catalog/bindings/image.lm2#L65760)
+- [`image\scene\cgltf_node_transform_world`](../../docs/core_catalog/bindings/image.lm2#L74550)
 
-  **Форма вызова [`cgltf_node_transform_world`](../../docs/core_catalog/bindings/image.lm2#L65760):**
+  **Форма вызова [`cgltf_node_transform_world`](../../docs/core_catalog/bindings/image.lm2#L74550):**
 
   ```lm2
   image\scene\cgltf\cgltf_node_transform_world(input_node input_out_matrix)
@@ -318,9 +318,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_fc4a7701e044c46e).
 
-- [`image\scene\cgltf_skin_index`](../../docs/core_catalog/bindings/image.lm2#L65647)
+- [`image\scene\cgltf_skin_index`](../../docs/core_catalog/bindings/image.lm2#L74521)
 
-  **Форма вызова [`cgltf_skin_index`](../../docs/core_catalog/bindings/image.lm2#L65647):**
+  **Форма вызова [`cgltf_skin_index`](../../docs/core_catalog/bindings/image.lm2#L74521):**
 
   ```lm2
   image\scene\cgltf\cgltf_skin_index(input_data input_object)
@@ -332,9 +332,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_05c1d324e7c8a5c5).
 
-- [`image\scene\cgltf_texture_index`](../../docs/core_catalog/bindings/image.lm2#L65611)
+- [`image\scene\cgltf_texture_index`](../../docs/core_catalog/bindings/image.lm2#L74533)
 
-  **Форма вызова [`cgltf_texture_index`](../../docs/core_catalog/bindings/image.lm2#L65611):**
+  **Форма вызова [`cgltf_texture_index`](../../docs/core_catalog/bindings/image.lm2#L74533):**
 
   ```lm2
   image\scene\cgltf\cgltf_texture_index(input_data input_object)
@@ -362,9 +362,9 @@ Accessor определяет тип элемента, число компоне
 | `out`, `dest` | Выходной массив или место для прочитанного значения. |
 | `path`, `uri`, `string` | Путь, URI или строка и доступный размер её буфера. |
 
-- [`image\scene\cgltf_accessor_index`](../../docs/core_catalog/bindings/image.lm2#L65731)
+- [`image\scene\cgltf_accessor_index`](../../docs/core_catalog/bindings/image.lm2#L74360)
 
-  **Форма вызова [`cgltf_accessor_index`](../../docs/core_catalog/bindings/image.lm2#L65731):**
+  **Форма вызова [`cgltf_accessor_index`](../../docs/core_catalog/bindings/image.lm2#L74360):**
 
   ```lm2
   image\scene\cgltf\cgltf_accessor_index(input_data input_object)
@@ -376,9 +376,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_26bdbde06744c159).
 
-- [`image\scene\cgltf_accessor_unpack_floats`](../../docs/core_catalog/bindings/image.lm2#L65534)
+- [`image\scene\cgltf_accessor_unpack_floats`](../../docs/core_catalog/bindings/image.lm2#L74324)
 
-  **Форма вызова [`cgltf_accessor_unpack_floats`](../../docs/core_catalog/bindings/image.lm2#L65534):**
+  **Форма вызова [`cgltf_accessor_unpack_floats`](../../docs/core_catalog/bindings/image.lm2#L74324):**
 
   ```lm2
   image\scene\cgltf\cgltf_accessor_unpack_floats(input_accessor input_out input_float_count)
@@ -390,9 +390,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_d8b78ada0ce5b661).
 
-- [`image\scene\cgltf_accessor_unpack_indices`](../../docs/core_catalog/bindings/image.lm2#L65520)
+- [`image\scene\cgltf_accessor_unpack_indices`](../../docs/core_catalog/bindings/image.lm2#L74310)
 
-  **Форма вызова [`cgltf_accessor_unpack_indices`](../../docs/core_catalog/bindings/image.lm2#L65520):**
+  **Форма вызова [`cgltf_accessor_unpack_indices`](../../docs/core_catalog/bindings/image.lm2#L74310):**
 
   ```lm2
   image\scene\cgltf\cgltf_accessor_unpack_indices(input_accessor input_out input_out_component_size input_index_count)
@@ -404,9 +404,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_1b650f772050df3e).
 
-- [`image\scene\cgltf_buffer_index`](../../docs/core_catalog/bindings/image.lm2#L65683)
+- [`image\scene\cgltf_buffer_index`](../../docs/core_catalog/bindings/image.lm2#L74384)
 
-  **Форма вызова [`cgltf_buffer_index`](../../docs/core_catalog/bindings/image.lm2#L65683):**
+  **Форма вызова [`cgltf_buffer_index`](../../docs/core_catalog/bindings/image.lm2#L74384):**
 
   ```lm2
   image\scene\cgltf\cgltf_buffer_index(input_data input_object)
@@ -418,9 +418,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_db2f8b5a4264cf92).
 
-- [`image\scene\cgltf_buffer_view_data`](../../docs/core_catalog/bindings/image.lm2#L65448)
+- [`image\scene\cgltf_buffer_view_data`](../../docs/core_catalog/bindings/image.lm2#L74701)
 
-  **Форма вызова [`cgltf_buffer_view_data`](../../docs/core_catalog/bindings/image.lm2#L65448):**
+  **Форма вызова [`cgltf_buffer_view_data`](../../docs/core_catalog/bindings/image.lm2#L74701):**
 
   ```lm2
   image\scene\cgltf\cgltf_buffer_view_data(input_view)
@@ -432,9 +432,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_7334e23afc76799c).
 
-- [`image\scene\cgltf_buffer_view_index`](../../docs/core_catalog/bindings/image.lm2#L65659)
+- [`image\scene\cgltf_buffer_view_index`](../../docs/core_catalog/bindings/image.lm2#L74396)
 
-  **Форма вызова [`cgltf_buffer_view_index`](../../docs/core_catalog/bindings/image.lm2#L65659):**
+  **Форма вызова [`cgltf_buffer_view_index`](../../docs/core_catalog/bindings/image.lm2#L74396):**
 
   ```lm2
   image\scene\cgltf\cgltf_buffer_view_index(input_data input_object)
@@ -446,9 +446,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_fe3ca672e21d7856).
 
-- [`image\scene\cgltf_calc_size`](../../docs/core_catalog/bindings/image.lm2#L65460)
+- [`image\scene\cgltf_calc_size`](../../docs/core_catalog/bindings/image.lm2#L74250)
 
-  **Форма вызова [`cgltf_calc_size`](../../docs/core_catalog/bindings/image.lm2#L65460):**
+  **Форма вызова [`cgltf_calc_size`](../../docs/core_catalog/bindings/image.lm2#L74250):**
 
   ```lm2
   image\scene\cgltf\cgltf_calc_size(input_type input_component_type)
@@ -460,9 +460,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_528a5e1b0c4c5d28).
 
-- [`image\scene\cgltf_camera_index`](../../docs/core_catalog/bindings/image.lm2#L65695)
+- [`image\scene\cgltf_camera_index`](../../docs/core_catalog/bindings/image.lm2#L74408)
 
-  **Форма вызова [`cgltf_camera_index`](../../docs/core_catalog/bindings/image.lm2#L65695):**
+  **Форма вызова [`cgltf_camera_index`](../../docs/core_catalog/bindings/image.lm2#L74408):**
 
   ```lm2
   image\scene\cgltf\cgltf_camera_index(input_data input_object)
@@ -474,9 +474,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_0876fd4ae0781d18).
 
-- [`image\scene\cgltf_component_size`](../../docs/core_catalog/bindings/image.lm2#L65428)
+- [`image\scene\cgltf_component_size`](../../docs/core_catalog/bindings/image.lm2#L73958)
 
-  **Форма вызова [`cgltf_component_size`](../../docs/core_catalog/bindings/image.lm2#L65428):**
+  **Форма вызова [`cgltf_component_size`](../../docs/core_catalog/bindings/image.lm2#L73958):**
 
   ```lm2
   image\scene\cgltf\cgltf_component_size(input_component_type)
@@ -488,11 +488,11 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_02de531a783504ac).
 
-- [`image\scene\cgltf_copy_extras_json`](../../docs/core_catalog/bindings/image.lm2#L65599)
+- [`image\scene\cgltf_copy_extras_json`](../../docs/core_catalog/bindings/image.lm2#L74425)
 
   эта function устарела и будет удалена в будущем; вместо этого используйте cgltf_extras::data
 
-  **Форма вызова [`cgltf_copy_extras_json`](../../docs/core_catalog/bindings/image.lm2#L65599):**
+  **Форма вызова [`cgltf_copy_extras_json`](../../docs/core_catalog/bindings/image.lm2#L74425):**
 
   ```lm2
   image\scene\cgltf\cgltf_copy_extras_json(input_data input_extras input_dest input_dest_size)
@@ -504,9 +504,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_ec5d557425e57217).
 
-- [`image\scene\cgltf_decode_string`](../../docs/core_catalog/bindings/image.lm2#L65892)
+- [`image\scene\cgltf_decode_string`](../../docs/core_catalog/bindings/image.lm2#L74682)
 
-  **Форма вызова [`cgltf_decode_string`](../../docs/core_catalog/bindings/image.lm2#L65892):**
+  **Форма вызова [`cgltf_decode_string`](../../docs/core_catalog/bindings/image.lm2#L74682):**
 
   ```lm2
   image\scene\cgltf\cgltf_decode_string(input_string)
@@ -518,9 +518,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_4b7ac177013ac904).
 
-- [`image\scene\cgltf_decode_uri`](../../docs/core_catalog/bindings/image.lm2#L65901)
+- [`image\scene\cgltf_decode_uri`](../../docs/core_catalog/bindings/image.lm2#L74691)
 
-  **Форма вызова [`cgltf_decode_uri`](../../docs/core_catalog/bindings/image.lm2#L65901):**
+  **Форма вызова [`cgltf_decode_uri`](../../docs/core_catalog/bindings/image.lm2#L74691):**
 
   ```lm2
   image\scene\cgltf\cgltf_decode_uri(input_uri)
@@ -532,9 +532,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_50c98a9ff743973d).
 
-- [`image\scene\cgltf_find_accessor`](../../docs/core_catalog/bindings/image.lm2#L65864)
+- [`image\scene\cgltf_find_accessor`](../../docs/core_catalog/bindings/image.lm2#L74654)
 
-  **Форма вызова [`cgltf_find_accessor`](../../docs/core_catalog/bindings/image.lm2#L65864):**
+  **Форма вызова [`cgltf_find_accessor`](../../docs/core_catalog/bindings/image.lm2#L74654):**
 
   ```lm2
   image\scene\cgltf\cgltf_find_accessor(input_prim input_type input_index)
@@ -546,9 +546,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_171cc78049b42f77).
 
-- [`image\scene\cgltf_free`](../../docs/core_catalog/bindings/image.lm2#L65882)
+- [`image\scene\cgltf_free`](../../docs/core_catalog/bindings/image.lm2#L74672)
 
-  **Форма вызова [`cgltf_free`](../../docs/core_catalog/bindings/image.lm2#L65882):**
+  **Форма вызова [`cgltf_free`](../../docs/core_catalog/bindings/image.lm2#L74672):**
 
   ```lm2
   image\scene\cgltf\cgltf_free(input_data)
@@ -560,9 +560,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_3584c5cfd7558263).
 
-- [`image\scene\cgltf_image_index`](../../docs/core_catalog/bindings/image.lm2#L65635)
+- [`image\scene\cgltf_image_index`](../../docs/core_catalog/bindings/image.lm2#L74437)
 
-  **Форма вызова [`cgltf_image_index`](../../docs/core_catalog/bindings/image.lm2#L65635):**
+  **Форма вызова [`cgltf_image_index`](../../docs/core_catalog/bindings/image.lm2#L74437):**
 
   ```lm2
   image\scene\cgltf\cgltf_image_index(input_data input_object)
@@ -574,9 +574,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_1e9d0f5097a81139).
 
-- [`image\scene\cgltf_light_index`](../../docs/core_catalog/bindings/image.lm2#L65707)
+- [`image\scene\cgltf_light_index`](../../docs/core_catalog/bindings/image.lm2#L74449)
 
-  **Форма вызова [`cgltf_light_index`](../../docs/core_catalog/bindings/image.lm2#L65707):**
+  **Форма вызова [`cgltf_light_index`](../../docs/core_catalog/bindings/image.lm2#L74449):**
 
   ```lm2
   image\scene\cgltf\cgltf_light_index(input_data input_object)
@@ -588,9 +588,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_fc6b95275a286c3b).
 
-- [`image\scene\cgltf_num_components`](../../docs/core_catalog/bindings/image.lm2#L65438)
+- [`image\scene\cgltf_num_components`](../../docs/core_catalog/bindings/image.lm2#L74028)
 
-  **Форма вызова [`cgltf_num_components`](../../docs/core_catalog/bindings/image.lm2#L65438):**
+  **Форма вызова [`cgltf_num_components`](../../docs/core_catalog/bindings/image.lm2#L74028):**
 
   ```lm2
   image\scene\cgltf\cgltf_num_components(input_type)
@@ -602,9 +602,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_0e4d6da9bdb099c2).
 
-- [`image\scene\cgltf_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L65570)
+- [`image\scene\cgltf_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L74497)
 
-  **Форма вызова [`cgltf_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L65570):**
+  **Форма вызова [`cgltf_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L74497):**
 
   ```lm2
   image\scene\cgltf\cgltf_sampler_index(input_data input_object)
@@ -616,9 +616,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_11b85207d942ff09).
 
-- [`image\scene\cgltf_scene_index`](../../docs/core_catalog/bindings/image.lm2#L65743)
+- [`image\scene\cgltf_scene_index`](../../docs/core_catalog/bindings/image.lm2#L74509)
 
-  **Форма вызова [`cgltf_scene_index`](../../docs/core_catalog/bindings/image.lm2#L65743):**
+  **Форма вызова [`cgltf_scene_index`](../../docs/core_catalog/bindings/image.lm2#L74509):**
 
   ```lm2
   image\scene\cgltf\cgltf_scene_index(input_data input_object)
@@ -630,9 +630,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_6aae2e916ef147b3).
 
-- [`image\scene\cgltf_validate`](../../docs/core_catalog/bindings/image.lm2#L65874)
+- [`image\scene\cgltf_validate`](../../docs/core_catalog/bindings/image.lm2#L74664)
 
-  **Форма вызова [`cgltf_validate`](../../docs/core_catalog/bindings/image.lm2#L65874):**
+  **Форма вызова [`cgltf_validate`](../../docs/core_catalog/bindings/image.lm2#L74664):**
 
   ```lm2
   image\scene\cgltf\cgltf_validate(input_data)
@@ -644,9 +644,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_fba943c21f20a301).
 
-- [`image\scene\cgltf_write`](../../docs/core_catalog/bindings/image.lm2#L65850)
+- [`image\scene\cgltf_write`](../../docs/core_catalog/bindings/image.lm2#L74640)
 
-  **Форма вызова [`cgltf_write`](../../docs/core_catalog/bindings/image.lm2#L65850):**
+  **Форма вызова [`cgltf_write`](../../docs/core_catalog/bindings/image.lm2#L74640):**
 
   ```lm2
   image\scene\cgltf\cgltf_write(input_options input_buffer input_size input_data)
@@ -658,9 +658,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_f19bd2a52afdf8d9).
 
-- [`image\scene\cgltf_write_file`](../../docs/core_catalog/bindings/image.lm2#L65820)
+- [`image\scene\cgltf_write_file`](../../docs/core_catalog/bindings/image.lm2#L74580)
 
-  **Форма вызова [`cgltf_write_file`](../../docs/core_catalog/bindings/image.lm2#L65820):**
+  **Форма вызова [`cgltf_write_file`](../../docs/core_catalog/bindings/image.lm2#L74580):**
 
   ```lm2
   image\scene\cgltf\cgltf_write_file(input_options input_path input_data)
@@ -672,9 +672,9 @@ Accessor определяет тип элемента, число компоне
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_f9bda05ccc3cd4b0).
 
-- [`image\scene\fast_obj_destroy`](../../docs/core_catalog/bindings/image.lm2#L66012)
+- [`image\scene\fast_obj_destroy`](../../docs/core_catalog/bindings/image.lm2#L74832)
 
-  **Форма вызова [`fast_obj_destroy`](../../docs/core_catalog/bindings/image.lm2#L66012):**
+  **Форма вызова [`fast_obj_destroy`](../../docs/core_catalog/bindings/image.lm2#L74832):**
 
   ```lm2
   image\scene\fast_obj\fast_obj_destroy(input_mesh)
@@ -696,8 +696,8 @@ Accessor определяет тип элемента, число компоне
 ```lm2
 Examples:
     usage:
-        c.cgltf_type: type
-        return: c.cgltf_size
+        image\scene\cgltf\cgltf_type: type
+        return: image\scene\cgltf\cgltf_size
         run:
             return: image\scene\cgltf_num_components(type)
 ```
@@ -710,6 +710,6 @@ Examples:
 
 Проверка ожидает нативный результат: `3`.
 
-[Пример LMX](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L45) · [Проверка LMX](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L58)
+[Пример LMX](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L59)
 
 Статус исполнения проверок: `NOT_RUN`.

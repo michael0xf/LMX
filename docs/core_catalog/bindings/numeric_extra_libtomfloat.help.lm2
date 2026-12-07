@@ -4,6 +4,7 @@ C99Help_numeric_extra_libtomfloat:
     []char: component "numeric_extra:libtomfloat"
     []char: revision "2026-12-06"
     []char: adapterFile "number.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/numeric_extra_libtomfloat.lmx"
     []char: methodGuide "help/numeric_extra_libtomfloat.md#method-capi_48095c3c0ba9665c"
     Brief:
@@ -45,8 +46,8 @@ C99Help_numeric_extra_libtomfloat:
     ---
     Examples:
         usage:
-            @c.mp_float: a
-            @c.mp_float: b
+            @number\real\libtomfloat\mp_float: a
+            @number\real\libtomfloat\mp_float: b
             return: int
             run:
                 return: number\real\mpf_cmp(a b)
@@ -59,12 +60,12 @@ C99Help_numeric_extra_libtomfloat:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compare normalized finite mp_float values 1 and 2 at the same precision."
         behavior:
-            @c.mp_float: a
-            @c.mp_float: b
+            @number\real\libtomfloat\mp_float: a
+            @number\real\libtomfloat\mp_float: b
             return: int
             check:
-                @c.mp_float: input00_00 a
-                @c.mp_float: input00_01 b
+                @number\real\libtomfloat\mp_float: input00_00 a
+                @number\real\libtomfloat\mp_float: input00_01 b
                 int: actual00 C99Help_numeric_extra_libtomfloat\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-1)
                     return: 0

@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L63551) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
-| PnetCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L72608) | Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI. |
+| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L70192) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
+| PnetCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L79789) | Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI. |
 
 ## Операции по назначению
 
@@ -45,13 +45,13 @@
 | `name`, `path`, `full_name`, `grp_name` | Имя объекта/атрибута или путь к файлу. При inq имя используется для поиска либо заполняется результатом, как указано в сигнатуре метода. |
 | `dirs`, `pathlen`, `sep`, `lenp`, `numgrps`, `ncids`, `new_ncid`, `grpid` | Места для идентификаторов групп и их числа или длины полного имени; path/dirs-помощники разбирают компоненты пути с заданным разделителем. |
 
-- [`document\netcdf\NC_NOTNC4_def_grp`](../../docs/core_catalog/bindings/document.lm2#L64889)
+- [`document\netcdf\NC_NOTNC4_def_grp`](../../docs/core_catalog/bindings/document.lm2#L71486)
 
   Не допускается для классической модели.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_def_grp`](../../docs/core_catalog/bindings/document.lm2#L64889):**
+  **Форма вызова [`NC_NOTNC4_def_grp`](../../docs/core_catalog/bindings/document.lm2#L71486):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_grp(input_arg1 input_arg2 input_arg3)
@@ -63,13 +63,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_44b1de52e0b98cd2).
 
-- [`document\netcdf\NC_NOTNC4_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L64898)
+- [`document\netcdf\NC_NOTNC4_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L71495)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L64898):**
+  **Форма вызова [`NC_NOTNC4_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L71495):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_grp_full_ncid(input_arg1 input_arg2 input_arg3)
@@ -81,13 +81,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_05d74f994fee11ac).
 
-- [`document\netcdf\NC_NOTNC4_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L70692)
+- [`document\netcdf\NC_NOTNC4_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L77721)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L70692):**
+  **Форма вызова [`NC_NOTNC4_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L77721):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_grp_parent(input_arg1 input_arg2)
@@ -99,13 +99,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_aedc5d43267e906f).
 
-- [`document\netcdf\NC_NOTNC4_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L70651)
+- [`document\netcdf\NC_NOTNC4_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L77680)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L70651):**
+  **Форма вызова [`NC_NOTNC4_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L77680):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_grpname(input_arg1 input_arg2)
@@ -117,13 +117,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_1f280f2b70f77a9d).
 
-- [`document\netcdf\NC_NOTNC4_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L71075)
+- [`document\netcdf\NC_NOTNC4_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L78104)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L71075):**
+  **Форма вызова [`NC_NOTNC4_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L78104):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_grpname_full(input_arg1 input_arg2 input_arg3)
@@ -135,13 +135,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_f45c5427ba04ff01).
 
-- [`document\netcdf\NC_NOTNC4_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L70817)
+- [`document\netcdf\NC_NOTNC4_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L77846)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L70817):**
+  **Форма вызова [`NC_NOTNC4_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L77846):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_grps(input_arg1 input_arg2 input_arg3)
@@ -153,13 +153,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_7810f125bc9826db).
 
-- [`document\netcdf\NC_NOTNC4_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L64660)
+- [`document\netcdf\NC_NOTNC4_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L71289)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L64660):**
+  **Форма вызова [`NC_NOTNC4_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L71289):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_rename_grp(input_arg1 input_arg2)
@@ -171,7 +171,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_480f0ae1e09540e4).
 
-- [`document\netcdf\nc_def_grp`](../../docs/core_catalog/bindings/document.lm2#L65004)
+- [`document\netcdf\nc_def_grp`](../../docs/core_catalog/bindings/document.lm2#L71601)
 
   Создайте группу. его ncid возвращается в pointer new_ncid.
 
@@ -202,7 +202,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`nc_def_grp`](../../docs/core_catalog/bindings/document.lm2#L65004):**
+  **Форма вызова [`nc_def_grp`](../../docs/core_catalog/bindings/document.lm2#L71601):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
@@ -224,7 +224,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_9a4e5a4e9ba3f22d).
 
-- [`document\netcdf\nc_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L64923)
+- [`document\netcdf\nc_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L71520)
 
   По полному имени и ncid найдите группу ncid.
 
@@ -234,7 +234,7 @@
   ::NC_ENOMEM Недостаточно memory.
   ::NC_EINVAL Требуется имя.
 
-  **Форма вызова [`nc_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L64923):**
+  **Форма вызова [`nc_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L71520):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_grp_full_ncid(input_ncid input_full_name input_grp_ncid)
@@ -246,7 +246,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_27ff7e229bf19c25).
 
-- [`document\netcdf\nc_inq_grp_ncid`](../../docs/core_catalog/bindings/document.lm2#L64939)
+- [`document\netcdf\nc_inq_grp_ncid`](../../docs/core_catalog/bindings/document.lm2#L71536)
 
   Учитывая имя и родительский ncid, найдите группу ncid.
 
@@ -255,7 +255,7 @@
   ::NC_ENOTNC4 Это не файл netCDF-4 .
   ::NC_ENOGRP Группа не найдена.
 
-  **Форма вызова [`nc_inq_grp_ncid`](../../docs/core_catalog/bindings/document.lm2#L64939):**
+  **Форма вызова [`nc_inq_grp_ncid`](../../docs/core_catalog/bindings/document.lm2#L71536):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
@@ -267,7 +267,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_44e1c8ab7609fc43).
 
-- [`document\netcdf\nc_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L70773)
+- [`document\netcdf\nc_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L77802)
 
   Учитывая ncid, найдите ncid его родительской группы.
 
@@ -275,7 +275,7 @@
   ::NC_EBADID Неверный NCID.
   ::NC_ENOGRP Родительская группа отсутствует (т. е. задана корневая группа).
 
-  **Форма вызова [`nc_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L70773):**
+  **Форма вызова [`nc_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L77802):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_grp_parent(input_ncid input_parent_ncid)
@@ -287,14 +287,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_d9ad510360e74f23).
 
-- [`document\netcdf\nc_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L70664)
+- [`document\netcdf\nc_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L77693)
 
   Учитывая лоцид, найдите название группы. (Корневая группа называется "/".)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EBADID Неверный NCID.
 
-  **Форма вызова [`nc_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L70664):**
+  **Форма вызова [`nc_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L77693):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_grpname(input_ncid input_name)
@@ -306,7 +306,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_ef1978ed25729772).
 
-- [`document\netcdf\nc_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L71090)
+- [`document\netcdf\nc_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L78119)
 
   Учитывая ncid, найдите полное имя и длину полного имени. (Корневая группа называется "/" и имеет длину 1.)
 
@@ -314,7 +314,7 @@
   ::NC_EBADID Неверный NCID.
   ::NC_ENOMEM Недостаточно memory.
 
-  **Форма вызова [`nc_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L71090):**
+  **Форма вызова [`nc_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L78119):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_grpname_full(input_ncid input_lenp input_full_name)
@@ -326,7 +326,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_b1d5cb444dbbd452).
 
-- [`document\netcdf\nc_inq_grpname_len`](../../docs/core_catalog/bindings/document.lm2#L71059)
+- [`document\netcdf\nc_inq_grpname_len`](../../docs/core_catalog/bindings/document.lm2#L78088)
 
   Учитывая ncid, найдите len полного имени.
 
@@ -334,7 +334,7 @@
   ::NC_EBADID Неверный NCID.
   ::NC_ENOMEM Недостаточно memory.
 
-  **Форма вызова [`nc_inq_grpname_len`](../../docs/core_catalog/bindings/document.lm2#L71059):**
+  **Форма вызова [`nc_inq_grpname_len`](../../docs/core_catalog/bindings/document.lm2#L78088):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_grpname_len(input_ncid input_lenp)
@@ -346,14 +346,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_5907fcd5bdcf6aaa).
 
-- [`document\netcdf\nc_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L70881)
+- [`document\netcdf\nc_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L77910)
 
   Учитывая идентификатор местоположения, верните количество содержащихся в нем групп и array их лоцидов.
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EBADID Неверный NCID.
 
-  **Форма вызова [`nc_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L70881):**
+  **Форма вызова [`nc_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L77910):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_grps(input_ncid input_numgrps input_ncids)
@@ -365,7 +365,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_d5e7218152d80b23).
 
-- [`document\netcdf\nc_inq_path`](../../docs/core_catalog/bindings/document.lm2#L71105)
+- [`document\netcdf\nc_inq_path`](../../docs/core_catalog/bindings/document.lm2#L78134)
 
   Узнайте путь, используемый для открытия/создания файла.
 
@@ -373,7 +373,7 @@
 
   ::NC_EBADID Передан неверный ncid.
 
-  **Форма вызова [`nc_inq_path`](../../docs/core_catalog/bindings/document.lm2#L71105):**
+  **Форма вызова [`nc_inq_path`](../../docs/core_catalog/bindings/document.lm2#L78134):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_path(input_ncid input_pathlen input_path)
@@ -385,13 +385,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_29f5874b337031ef).
 
-- [`document\netcdf\nc_plugin_path_get`](../../docs/core_catalog/bindings/document.lm2#L71583)
+- [`document\netcdf\nc_plugin_path_get`](../../docs/core_catalog/bindings/document.lm2#L78713)
 
   Возвращает текущую последовательность каталогов во внутреннем глобальном списке путей плагина. Поскольку эта function не изменяет путь к плагину, ее можно вызвать в любое время.
 
   **Результат:** NC_NOERR | NC_EXXX
 
-  **Форма вызова [`nc_plugin_path_get`](../../docs/core_catalog/bindings/document.lm2#L71583):**
+  **Форма вызова [`nc_plugin_path_get`](../../docs/core_catalog/bindings/document.lm2#L78713):**
 
   ```lm2
   document\netcdf\netcdf\nc_plugin_path_get(input_dirs)
@@ -403,13 +403,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_32e8f265188f9575).
 
-- [`document\netcdf\nc_plugin_path_ndirs`](../../docs/core_catalog/bindings/document.lm2#L71688)
+- [`document\netcdf\nc_plugin_path_ndirs`](../../docs/core_catalog/bindings/document.lm2#L78818)
 
   Возвращает длину текущей последовательности каталогов во внутреннем глобальном списке путей плагина.
 
   **Результат:** NC_NOERR | NC_EXXX
 
-  **Форма вызова [`nc_plugin_path_ndirs`](../../docs/core_catalog/bindings/document.lm2#L71688):**
+  **Форма вызова [`nc_plugin_path_ndirs`](../../docs/core_catalog/bindings/document.lm2#L78818):**
 
   ```lm2
   document\netcdf\netcdf\nc_plugin_path_ndirs(input_ndirsp)
@@ -421,13 +421,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_ddc57a2346b53e77).
 
-- [`document\netcdf\nc_plugin_path_set`](../../docs/core_catalog/bindings/document.lm2#L71590)
+- [`document\netcdf\nc_plugin_path_set`](../../docs/core_catalog/bindings/document.lm2#L78720)
 
   Очистите текущую последовательность внутренних путей и замените argument последовательности каталогов.
 
   **Результат:** NC_NOERR | NC_EXXX
 
-  **Форма вызова [`nc_plugin_path_set`](../../docs/core_catalog/bindings/document.lm2#L71590):**
+  **Форма вызова [`nc_plugin_path_set`](../../docs/core_catalog/bindings/document.lm2#L78720):**
 
   ```lm2
   document\netcdf\netcdf\nc_plugin_path_set(input_dirs)
@@ -439,7 +439,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_1de7e09f1ec9d46a).
 
-- [`document\netcdf\nc_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L64674)
+- [`document\netcdf\nc_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L71303)
 
   Переименование группы
 
@@ -450,7 +450,7 @@
   ::NC_EBADNAME Плохое имя.
   ::NC_ENAMEINUSE Имя уже используется.
 
-  **Форма вызова [`nc_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L64674):**
+  **Форма вызова [`nc_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L71303):**
 
   ```lm2
   document\netcdf\netcdf\nc_rename_grp(input_grpid input_name)
@@ -462,7 +462,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_fc3a4c535165e382).
 
-- [`document\netcdf\ncaux_plugin_path_append`](../../docs/core_catalog/bindings/document.lm2#L64622)
+- [`document\netcdf\ncaux_plugin_path_append`](../../docs/core_catalog/bindings/document.lm2#L78484)
 
   Измените набор путей плагина, чтобы добавить в конец новый каталог.
 
@@ -471,7 +471,7 @@
 
   Автор: Деннис Хаймбигнер
 
-  **Форма вызова [`ncaux_plugin_path_append`](../../docs/core_catalog/bindings/document.lm2#L64622):**
+  **Форма вызова [`ncaux_plugin_path_append`](../../docs/core_catalog/bindings/document.lm2#L78484):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_append(input_dirs input_dir)
@@ -483,7 +483,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_201c4d43a5a744e1).
 
-- [`document\netcdf\ncaux_plugin_path_clear`](../../docs/core_catalog/bindings/document.lm2#L63597)
+- [`document\netcdf\ncaux_plugin_path_clear`](../../docs/core_catalog/bindings/document.lm2#L78843)
 
   Очистите содержимое object NCPluginList.
 
@@ -492,7 +492,7 @@
 
   Автор: Деннис Хаймбигнер
 
-  **Форма вызова [`ncaux_plugin_path_clear`](../../docs/core_catalog/bindings/document.lm2#L63597):**
+  **Форма вызова [`ncaux_plugin_path_clear`](../../docs/core_catalog/bindings/document.lm2#L78843):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_clear(input_dirs)
@@ -504,7 +504,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e515e7ece6d394b3).
 
-- [`document\netcdf\ncaux_plugin_path_parse`](../../docs/core_catalog/bindings/document.lm2#L64070)
+- [`document\netcdf\ncaux_plugin_path_parse`](../../docs/core_catalog/bindings/document.lm2#L70737)
 
   Разберите string, завершающуюся нулем, в последовательность каталогов путей.
 
@@ -512,7 +512,7 @@
   Смотрите также комментарии к ncaux_plugin_path_parsen
   Автор: Деннис Хаймбигнер
 
-  **Форма вызова [`ncaux_plugin_path_parse`](../../docs/core_catalog/bindings/document.lm2#L64070):**
+  **Форма вызова [`ncaux_plugin_path_parse`](../../docs/core_catalog/bindings/document.lm2#L70737):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_parse(input_pathlist input_sep input_dirs)
@@ -524,7 +524,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_beffc9ebcf54b58a).
 
-- [`document\netcdf\ncaux_plugin_path_parsen`](../../docs/core_catalog/bindings/document.lm2#L71458)
+- [`document\netcdf\ncaux_plugin_path_parsen`](../../docs/core_catalog/bindings/document.lm2#L78529)
 
   Разберите посчитанную string в последовательность каталогов путей.
 
@@ -535,7 +535,7 @@
 
   Автор: Деннис Хаймбигнер
 
-  **Форма вызова [`ncaux_plugin_path_parsen`](../../docs/core_catalog/bindings/document.lm2#L71458):**
+  **Форма вызова [`ncaux_plugin_path_parsen`](../../docs/core_catalog/bindings/document.lm2#L78529):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist input_sep input_dirs)
@@ -547,7 +547,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_437aad0891875a8a).
 
-- [`document\netcdf\ncaux_plugin_path_prepend`](../../docs/core_catalog/bindings/document.lm2#L64632)
+- [`document\netcdf\ncaux_plugin_path_prepend`](../../docs/core_catalog/bindings/document.lm2#L78494)
 
   Измените набор путей плагина, чтобы добавить новый каталог вперед.
 
@@ -563,7 +563,7 @@
 
   Автор: Деннис Хаймбигнер
 
-  **Форма вызова [`ncaux_plugin_path_prepend`](../../docs/core_catalog/bindings/document.lm2#L64632):**
+  **Форма вызова [`ncaux_plugin_path_prepend`](../../docs/core_catalog/bindings/document.lm2#L78494):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_prepend(input_dirs input_dir)
@@ -575,7 +575,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_6f5c4a664aa2cc0b).
 
-- [`document\netcdf\ncaux_plugin_path_reclaim`](../../docs/core_catalog/bindings/document.lm2#L63606)
+- [`document\netcdf\ncaux_plugin_path_reclaim`](../../docs/core_catalog/bindings/document.lm2#L78852)
 
   Восстановите object NCPluginList, возможно, созданный function ncaux_plugin_parse. предупреждение: не вызывайте статический object или object, выделенный в stack.
 
@@ -584,7 +584,7 @@
 
   Автор: Деннис Хаймбигнер
 
-  **Форма вызова [`ncaux_plugin_path_reclaim`](../../docs/core_catalog/bindings/document.lm2#L63606):**
+  **Форма вызова [`ncaux_plugin_path_reclaim`](../../docs/core_catalog/bindings/document.lm2#L78852):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_reclaim(input_dirs)
@@ -596,13 +596,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_c967ac9f980ee3d7).
 
-- [`document\netcdf\ncaux_plugin_path_stringget`](../../docs/core_catalog/bindings/document.lm2#L70678)
+- [`document\netcdf\ncaux_plugin_path_stringget`](../../docs/core_catalog/bindings/document.lm2#L77707)
 
   Возвращает текущую последовательность каталогов во внутреннем глобальном списке путей плагина, закодированную как строковый путь, используя ';' в качестве разделителя путей.
 
   **Результат:** NC_NOERR | NC_EXXX
 
-  **Форма вызова [`ncaux_plugin_path_stringget`](../../docs/core_catalog/bindings/document.lm2#L70678):**
+  **Форма вызова [`ncaux_plugin_path_stringget`](../../docs/core_catalog/bindings/document.lm2#L77707):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_stringget(input_pathlen input_path)
@@ -614,7 +614,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_a77d01cf8e3b8ba1).
 
-- [`document\netcdf\ncaux_plugin_path_stringlen`](../../docs/core_catalog/bindings/document.lm2#L71536)
+- [`document\netcdf\ncaux_plugin_path_stringlen`](../../docs/core_catalog/bindings/document.lm2#L78666)
 
   Возвращает длину (как в strlen) текущих каталогов пути плагина, закодированную в виде string.
 
@@ -622,7 +622,7 @@
 
   длина пути к плагину в строковом кодировании или -1 в случае неудачи.
 
-  **Форма вызова [`ncaux_plugin_path_stringlen`](../../docs/core_catalog/bindings/document.lm2#L71536):**
+  **Форма вызова [`ncaux_plugin_path_stringlen`](../../docs/core_catalog/bindings/document.lm2#L78666):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_stringlen()
@@ -634,13 +634,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_0a93cb48c4b246cc).
 
-- [`document\netcdf\ncaux_plugin_path_stringset`](../../docs/core_catalog/bindings/document.lm2#L64707)
+- [`document\netcdf\ncaux_plugin_path_stringset`](../../docs/core_catalog/bindings/document.lm2#L71336)
 
   Установите текущую последовательность каталогов во внутреннем глобальном списке путей плагина на последовательность каталогов, закодированную как строковый путь, используя ';' в качестве разделителя путей.
 
   **Результат:** NC_NOERR | NC_EXXX
 
-  **Форма вызова [`ncaux_plugin_path_stringset`](../../docs/core_catalog/bindings/document.lm2#L64707):**
+  **Форма вызова [`ncaux_plugin_path_stringset`](../../docs/core_catalog/bindings/document.lm2#L71336):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_stringset(input_pathlen input_path)
@@ -652,7 +652,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_4ee186aa57537b40).
 
-- [`document\netcdf\ncaux_plugin_path_tostring`](../../docs/core_catalog/bindings/document.lm2#L64607)
+- [`document\netcdf\ncaux_plugin_path_tostring`](../../docs/core_catalog/bindings/document.lm2#L78453)
 
   Объедините вектор каталогов с разделителем между ними. Это более или менее обратная function ncaux_plugin_path_parse.
 
@@ -664,7 +664,7 @@
 
   Автор: Деннис Хаймбигнер
 
-  **Форма вызова [`ncaux_plugin_path_tostring`](../../docs/core_catalog/bindings/document.lm2#L64607):**
+  **Форма вызова [`ncaux_plugin_path_tostring`](../../docs/core_catalog/bindings/document.lm2#L78453):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_catp)
@@ -676,9 +676,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_f3f41bd215d6c6b1).
 
-- [`document\netcdf\ncmpi_inq_path`](../../docs/core_catalog/bindings/document.lm2#L86529)
+- [`document\netcdf\ncmpi_inq_path`](../../docs/core_catalog/bindings/document.lm2#L96424)
 
-  **Форма вызова [`ncmpi_inq_path`](../../docs/core_catalog/bindings/document.lm2#L86529):**
+  **Форма вызова [`ncmpi_inq_path`](../../docs/core_catalog/bindings/document.lm2#L96424):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_path(input_ncid input_pathlen input_path)
@@ -690,11 +690,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_38c63cb5ea014fc3).
 
-- [`document\netcdf\ncvarrename`](../../docs/core_catalog/bindings/document.lm2#L66554)
+- [`document\netcdf\ncvarrename`](../../docs/core_catalog/bindings/document.lm2#L71773)
 
   **Результат:** varid или -1 в случае сбоя.
 
-  **Форма вызова [`ncvarrename`](../../docs/core_catalog/bindings/document.lm2#L66554):**
+  **Форма вызова [`ncvarrename`](../../docs/core_catalog/bindings/document.lm2#L71773):**
 
   ```lm2
   document\netcdf\netcdf\ncvarrename(input_ncid input_varid input_name)
@@ -717,13 +717,13 @@
 | `name` | Имя объекта/атрибута или путь к файлу. При inq имя используется для поиска либо заполняется результатом, как указано в сигнатуре метода. |
 | `dimid`, `lenp`, `idp`, `len`, `dimidsp`, `unlimdimidp`, `dimids`, `ndims` | Измерение и его длина; переменная получает массив dimids из ndims элементов. Include_parents включает измерения родительских групп в запрос. |
 
-- [`document\netcdf\NC_NOTNC4_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L70936)
+- [`document\netcdf\NC_NOTNC4_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L77965)
 
   Не реализовано для таблицы отправки.
 
   **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-  **Форма вызова [`NC_NOTNC4_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L70936):**
+  **Форма вызова [`NC_NOTNC4_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L77965):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_dimids(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -735,13 +735,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_af37fe006abf7a3c).
 
-- [`document\netcdf\NC_RO_def_dim`](../../docs/core_catalog/bindings/document.lm2#L65022)
+- [`document\netcdf\NC_RO_def_dim`](../../docs/core_catalog/bindings/document.lm2#L71651)
 
   Запрещен доступ read-only.
 
   **Результат:** ::NC_EPERM Не разрешено.
 
-  **Форма вызова [`NC_RO_def_dim`](../../docs/core_catalog/bindings/document.lm2#L65022):**
+  **Форма вызова [`NC_RO_def_dim`](../../docs/core_catalog/bindings/document.lm2#L71651):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_def_dim(input_ncid input_name input_len input_idp)
@@ -753,13 +753,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_9447a924fe72ca1d).
 
-- [`document\netcdf\NC_RO_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L66463)
+- [`document\netcdf\NC_RO_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L71682)
 
   Запрещен доступ read-only.
 
   **Результат:** ::NC_EPERM Не разрешено.
 
-  **Форма вызова [`NC_RO_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L66463):**
+  **Форма вызова [`NC_RO_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L71682):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_rename_dim(input_ncid input_dimid input_name)
@@ -771,11 +771,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_507b30d7d43f08ce).
 
-- [`document\netcdf\cdl_hdr_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L86249)
+- [`document\netcdf\cdl_hdr_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L95906)
 
   Возвращает метаданные данного измерения, указанные его ID, 'dimid', , включая его имя и размер. Примечание. Пользователи не должны изменять содержимое string символов, указанной 'name'.
 
-  **Форма вызова [`cdl_hdr_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L86249):**
+  **Форма вызова [`cdl_hdr_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L95906):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_inq_dim(input_hid input_dimid input_name input_size)
@@ -787,7 +787,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_d217e7ccc79f85f5).
 
-- [`document\netcdf\nc_def_dim`](../../docs/core_catalog/bindings/document.lm2#L65037)
+- [`document\netcdf\nc_def_dim`](../../docs/core_catalog/bindings/document.lm2#L71666)
 
   Начать _dim
 
@@ -819,7 +819,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`nc_def_dim`](../../docs/core_catalog/bindings/document.lm2#L65037):**
+  **Форма вызова [`nc_def_dim`](../../docs/core_catalog/bindings/document.lm2#L71666):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
@@ -831,7 +831,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_8e5e7d16ab9e1475).
 
-- [`document\netcdf\nc_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L69985)
+- [`document\netcdf\nc_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L76040)
 
   Найдите имя и длину измерения.
 
@@ -864,7 +864,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`nc_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L69985):**
+  **Форма вызова [`nc_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L76040):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
@@ -876,7 +876,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_1ff737fffd18c663).
 
-- [`document\netcdf\nc_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L64971)
+- [`document\netcdf\nc_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L71568)
 
   Найдите ID размера по названию.
 
@@ -884,7 +884,7 @@
   ::NC_EBADID Недопустимый ID.
   ::NC_EBADDIM Недопустимый размер ID.
 
-  **Форма вызова [`nc_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L64971):**
+  **Форма вызова [`nc_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L71568):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
@@ -896,14 +896,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_f95cea5fd37bbe92).
 
-- [`document\netcdf\nc_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L70953)
+- [`document\netcdf\nc_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L77982)
 
   Найдите все димиды для локации. При этом будут найдены все измерения в группе или любом из ее родителей.
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EBADID Неверный NCID.
 
-  **Форма вызова [`nc_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L70953):**
+  **Форма вызова [`nc_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L77982):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_dimids(input_ncid input_ndims input_dimids input_include_parents)
@@ -915,7 +915,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_acfc975fd2a3b7f1).
 
-- [`document\netcdf\nc_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L70353)
+- [`document\netcdf\nc_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L76489)
 
   Найдите длину измерения.
 
@@ -948,7 +948,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`nc_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L70353):**
+  **Форма вызова [`nc_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L76489):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_dimlen(input_ncid input_dimid input_lenp)
@@ -960,7 +960,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_23dfbdd1c1a18237).
 
-- [`document\netcdf\nc_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L69879)
+- [`document\netcdf\nc_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L75933)
 
   Узнайте название измерения.
 
@@ -993,7 +993,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`nc_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L69879):**
+  **Форма вызова [`nc_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L75933):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
@@ -1005,14 +1005,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_b5ac0c795e290872).
 
-- [`document\netcdf\nc_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L70801)
+- [`document\netcdf\nc_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L77830)
 
   Найдите ID неограниченного измерения.
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EBADID Недействительный ID.
 
-  **Форма вызова [`nc_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L70801):**
+  **Форма вызова [`nc_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L77830):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
@@ -1024,7 +1024,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_5a931a36b0346fd9).
 
-- [`document\netcdf\nc_inq_unlimdims`](../../docs/core_catalog/bindings/document.lm2#L70903)
+- [`document\netcdf\nc_inq_unlimdims`](../../docs/core_catalog/bindings/document.lm2#L77932)
 
   Следующая function предназначена только для NetCDF-4.
 
@@ -1060,7 +1060,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`nc_inq_unlimdims`](../../docs/core_catalog/bindings/document.lm2#L70903):**
+  **Форма вызова [`nc_inq_unlimdims`](../../docs/core_catalog/bindings/document.lm2#L77932):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlimdimidsp)
@@ -1072,7 +1072,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_10452ccd88de5671).
 
-- [`document\netcdf\nc_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L70058)
+- [`document\netcdf\nc_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L76115)
 
   Узнайте dimension IDs, связанные с переменной.
 
@@ -1080,7 +1080,7 @@
   ::NC_EBADID Неверный NCID.
   ::NC_ENOTVAR Недопустимая переменная ID.
 
-  **Форма вызова [`nc_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L70058):**
+  **Форма вызова [`nc_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L76115):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_vardimid(input_ncid input_varid input_dimidsp)
@@ -1092,7 +1092,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_d7116352207c3952).
 
-- [`document\netcdf\nc_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L66476)
+- [`document\netcdf\nc_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L71695)
 
   Переименуйте измерение.
 
@@ -1123,7 +1123,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`nc_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L66476):**
+  **Форма вызова [`nc_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L71695):**
 
   ```lm2
   document\netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
@@ -1135,11 +1135,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_340875e933582206).
 
-- [`document\netcdf\ncdimdef`](../../docs/core_catalog/bindings/document.lm2#L64824)
+- [`document\netcdf\ncdimdef`](../../docs/core_catalog/bindings/document.lm2#L71368)
 
   **Результат:** dimid или -1 в случае сбоя.
 
-  **Форма вызова [`ncdimdef`](../../docs/core_catalog/bindings/document.lm2#L64824):**
+  **Форма вызова [`ncdimdef`](../../docs/core_catalog/bindings/document.lm2#L71368):**
 
   ```lm2
   document\netcdf\netcdf\ncdimdef(input_ncid input_name input_len)
@@ -1151,11 +1151,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_76001eb823c0d983).
 
-- [`document\netcdf\ncdimid`](../../docs/core_catalog/bindings/document.lm2#L64686)
+- [`document\netcdf\ncdimid`](../../docs/core_catalog/bindings/document.lm2#L71315)
 
   **Результат:** dimid или -1 в случае сбоя.
 
-  **Форма вызова [`ncdimid`](../../docs/core_catalog/bindings/document.lm2#L64686):**
+  **Форма вызова [`ncdimid`](../../docs/core_catalog/bindings/document.lm2#L71315):**
 
   ```lm2
   document\netcdf\netcdf\ncdimid(input_ncid input_name)
@@ -1167,11 +1167,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_da7b0194b430fe69).
 
-- [`document\netcdf\ncdiminq`](../../docs/core_catalog/bindings/document.lm2#L69925)
+- [`document\netcdf\ncdiminq`](../../docs/core_catalog/bindings/document.lm2#L75980)
 
   **Результат:** dimid или -1 в случае сбоя.
 
-  **Форма вызова [`ncdiminq`](../../docs/core_catalog/bindings/document.lm2#L69925):**
+  **Форма вызова [`ncdiminq`](../../docs/core_catalog/bindings/document.lm2#L75980):**
 
   ```lm2
   document\netcdf\netcdf\ncdiminq(input_ncid input_dimid input_name input_lenp)
@@ -1183,11 +1183,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_db0ec307a8912372).
 
-- [`document\netcdf\ncdimrename`](../../docs/core_catalog/bindings/document.lm2#L66484)
+- [`document\netcdf\ncdimrename`](../../docs/core_catalog/bindings/document.lm2#L71703)
 
   **Результат:** dimid или -1 в случае сбоя.
 
-  **Форма вызова [`ncdimrename`](../../docs/core_catalog/bindings/document.lm2#L66484):**
+  **Форма вызова [`ncdimrename`](../../docs/core_catalog/bindings/document.lm2#L71703):**
 
   ```lm2
   document\netcdf\netcdf\ncdimrename(input_ncid input_dimid input_name)
@@ -1199,11 +1199,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_f899902f4a83870e).
 
-- [`document\netcdf\ncmpi_def_dim`](../../docs/core_catalog/bindings/document.lm2#L72840)
+- [`document\netcdf\ncmpi_def_dim`](../../docs/core_catalog/bindings/document.lm2#L80083)
 
   Начало определения function режима
 
-  **Форма вызова [`ncmpi_def_dim`](../../docs/core_catalog/bindings/document.lm2#L72840):**
+  **Форма вызова [`ncmpi_def_dim`](../../docs/core_catalog/bindings/document.lm2#L80083):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_def_dim(input_ncid input_name input_len input_idp)
@@ -1215,9 +1215,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_9c4267a96b0062c6).
 
-- [`document\netcdf\ncmpi_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L82024)
+- [`document\netcdf\ncmpi_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L83475)
 
-  **Форма вызова [`ncmpi_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L82024):**
+  **Форма вызова [`ncmpi_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L83475):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_dim(input_ncid input_dimid input_name input_lenp)
@@ -1229,9 +1229,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_bac128a63afcf374).
 
-- [`document\netcdf\ncmpi_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L72854)
+- [`document\netcdf\ncmpi_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L80118)
 
-  **Форма вызова [`ncmpi_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L72854):**
+  **Форма вызова [`ncmpi_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L80118):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_dimid(input_ncid input_name input_idp)
@@ -1243,11 +1243,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_d2045b7890a80e19).
 
-- [`document\netcdf\ncmpi_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L81860)
+- [`document\netcdf\ncmpi_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L83345)
 
   Это независимая подпрограмма.
 
-  **Форма вызова [`ncmpi_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L81860):**
+  **Форма вызова [`ncmpi_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L83345):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_dimlen(input_ncid input_dimid input_lenp)
@@ -1259,9 +1259,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_d735dc383d14dcd4).
 
-- [`document\netcdf\ncmpi_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L81975)
+- [`document\netcdf\ncmpi_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L83426)
 
-  **Форма вызова [`ncmpi_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L81975):**
+  **Форма вызова [`ncmpi_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L83426):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_dimname(input_ncid input_dimid input_name)
@@ -1273,11 +1273,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_a9c22d12ff2728bb).
 
-- [`document\netcdf\ncmpi_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L86515)
+- [`document\netcdf\ncmpi_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L96409)
 
   ----< ncmpi_inq_unlimdim() >-----------------------------------------------
 
-  **Форма вызова [`ncmpi_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L86515):**
+  **Форма вызова [`ncmpi_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L96409):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_unlimdim(input_ncid input_unlimdimidp)
@@ -1289,9 +1289,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ea91c410cd862f36).
 
-- [`document\netcdf\ncmpi_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L82177)
+- [`document\netcdf\ncmpi_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L90551)
 
-  **Форма вызова [`ncmpi_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L82177):**
+  **Форма вызова [`ncmpi_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L90551):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_vardimid(input_ncid input_varid input_dimidsp)
@@ -1303,9 +1303,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ed6b17b4bb4922af).
 
-- [`document\netcdf\ncmpi_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L79227)
+- [`document\netcdf\ncmpi_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L80233)
 
-  **Форма вызова [`ncmpi_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L79227):**
+  **Форма вызова [`ncmpi_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L80233):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_rename_dim(input_ncid input_dimid input_name)
@@ -1329,13 +1329,13 @@
 | `size`, `sizep`, `id`, `nelems`, `nelemsp`, `preemption`, `preemptionp`, `threshold` | Ёмкость и число элементов chunk cache, политика вытеснения, выравнивание или фильтр с массивом параметров. Inq получает текущие настройки, set/def задаёт новые. |
 | `info`, `thresholdp`, `alignmentp`, `mode`, `ncidp`, `mem` | Места для текущих параметров выравнивания, режим открытия и получаемый ID файла; mem описывает источник в памяти, info — дополнительные параметры параллельного открытия. |
 
-- [`document\netcdf\NC_NOOP_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L71221)
+- [`document\netcdf\NC_NOOP_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L78250)
 
   Не работает проверка доступности фильтра. Всегда возвращает NC_ENOFILTER.
 
   **Результат:** ::NC_ENOFILTER Фильтр отсутствует.
 
-  **Форма вызова [`NC_NOOP_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L71221):**
+  **Форма вызова [`NC_NOOP_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L78250):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOOP_inq_filter_avail(input_ncid input_id)
@@ -1347,7 +1347,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_feeadc2aedcec297).
 
-- [`document\netcdf\nc_close_memio`](../../docs/core_catalog/bindings/document.lm2#L70637)
+- [`document\netcdf\nc_close_memio`](../../docs/core_catalog/bindings/document.lm2#L77666)
 
   Закройте файл memory и верните окончательное состояние memory.
 
@@ -1384,7 +1384,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`nc_close_memio`](../../docs/core_catalog/bindings/document.lm2#L70637):**
+  **Форма вызова [`nc_close_memio`](../../docs/core_catalog/bindings/document.lm2#L77666):**
 
   ```lm2
   document\netcdf\netcdf\nc_close_memio(input_ncid input_info)
@@ -1396,14 +1396,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_d08bc35e06f48d4e).
 
-- [`document\netcdf\nc_get_alignment`](../../docs/core_catalog/bindings/document.lm2#L71676)
+- [`document\netcdf\nc_get_alignment`](../../docs/core_catalog/bindings/document.lm2#L78794)
 
   Получить свойство глобального alignment
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EINVAL Неверный ввод.
 
-  **Форма вызова [`nc_get_alignment`](../../docs/core_catalog/bindings/document.lm2#L71676):**
+  **Форма вызова [`nc_get_alignment`](../../docs/core_catalog/bindings/document.lm2#L78794):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
@@ -1415,13 +1415,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_0588944245a3d8da).
 
-- [`document\netcdf\nc_get_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L71420)
+- [`document\netcdf\nc_get_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L78469)
 
   Получите размер cache, нелемы и политику вытеснения.
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
-  **Форма вызова [`nc_get_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L71420):**
+  **Форма вызова [`nc_get_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L78469):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemptionp)
@@ -1433,13 +1433,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_2a6fb5f72a644fa5).
 
-- [`document\netcdf\nc_get_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L71700)
+- [`document\netcdf\nc_get_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L78830)
 
   Получите глобальное свойство минимального размера блока метаданных HDF5.
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
-  **Форма вызова [`nc_get_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L71700):**
+  **Форма вызова [`nc_get_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L78830):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
@@ -1451,14 +1451,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_509d295909f9df1d).
 
-- [`document\netcdf\nc_inq_base_pe`](../../docs/core_catalog/bindings/document.lm2#L70786)
+- [`document\netcdf\nc_inq_base_pe`](../../docs/core_catalog/bindings/document.lm2#L77815)
 
   Изучите базу PE.
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EBADID Передан неверный ncid.
 
-  **Форма вызова [`nc_inq_base_pe`](../../docs/core_catalog/bindings/document.lm2#L70786):**
+  **Форма вызова [`nc_inq_base_pe`](../../docs/core_catalog/bindings/document.lm2#L77815):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
@@ -1470,13 +1470,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_8827463b4d15fc24).
 
-- [`document\netcdf\nc_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L71230)
+- [`document\netcdf\nc_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L78259)
 
   Посмотрите, доступен ли фильтр
 
   **Результат:** NC_NOERR, если фильтр доступен. NC_EBADID, если ncid недействителен. NC_ENOFILTER, если фильтр недоступен.
 
-  **Форма вызова [`nc_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L71230):**
+  **Форма вызова [`nc_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L78259):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
@@ -1488,7 +1488,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_cff2cfe399a5d19a).
 
-- [`document\netcdf\nc_open_memio`](../../docs/core_catalog/bindings/document.lm2#L64254)
+- [`document\netcdf\nc_open_memio`](../../docs/core_catalog/bindings/document.lm2#L70921)
 
   Альтернатива nc_open_mem с расширенными возможностями См. docs/inmemory.md
 
@@ -1524,7 +1524,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`nc_open_memio`](../../docs/core_catalog/bindings/document.lm2#L64254):**
+  **Форма вызова [`nc_open_memio`](../../docs/core_catalog/bindings/document.lm2#L70921):**
 
   ```lm2
   document\netcdf\netcdf\nc_open_memio(input_path input_mode input_info input_ncidp)
@@ -1536,14 +1536,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_84d78c272ed4270f).
 
-- [`document\netcdf\nc_set_alignment`](../../docs/core_catalog/bindings/document.lm2#L64032)
+- [`document\netcdf\nc_set_alignment`](../../docs/core_catalog/bindings/document.lm2#L70720)
 
   Установите свойство глобального alignment
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EINVAL Неверный ввод.
 
-  **Форма вызова [`nc_set_alignment`](../../docs/core_catalog/bindings/document.lm2#L64032):**
+  **Форма вызова [`nc_set_alignment`](../../docs/core_catalog/bindings/document.lm2#L70720):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
@@ -1555,14 +1555,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_fac1dc020b16d9c4).
 
-- [`document\netcdf\nc_set_base_pe`](../../docs/core_catalog/bindings/document.lm2#L63846)
+- [`document\netcdf\nc_set_base_pe`](../../docs/core_catalog/bindings/document.lm2#L70534)
 
   Устанавливает базовый элемент обработки (игнорируется).
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EBADID Передан неверный ncid.
 
-  **Форма вызова [`nc_set_base_pe`](../../docs/core_catalog/bindings/document.lm2#L63846):**
+  **Форма вызова [`nc_set_base_pe`](../../docs/core_catalog/bindings/document.lm2#L70534):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
@@ -1574,14 +1574,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_24a55a77eead9bfb).
 
-- [`document\netcdf\nc_set_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L71501)
+- [`document\netcdf\nc_set_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L78589)
 
   Установите размер cache, нелемы и политику вытеснения.
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EINVAL Плохое упреждение.
 
-  **Форма вызова [`nc_set_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L71501):**
+  **Форма вызова [`nc_set_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L78589):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preemption)
@@ -1593,13 +1593,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_a5e31e3fae1c95fd).
 
-- [`document\netcdf\nc_set_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L71712)
+- [`document\netcdf\nc_set_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L78873)
 
   Установите свойство глобального минимального размера блока метаданных HDF5.
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
-  **Форма вызова [`nc_set_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L71712):**
+  **Форма вызова [`nc_set_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L78873):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_meta_block_size(input_size)
@@ -1611,14 +1611,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_9d464f50b7e6f1ea).
 
-- [`document\netcdf\nc_show_metadata`](../../docs/core_catalog/bindings/document.lm2#L63768)
+- [`document\netcdf\nc_show_metadata`](../../docs/core_catalog/bindings/document.lm2#L70456)
 
   Показать метаданные библиотеки netCDF для файла в memory.
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EBADID Неверный NCID.
 
-  **Форма вызова [`nc_show_metadata`](../../docs/core_catalog/bindings/document.lm2#L63768):**
+  **Форма вызова [`nc_show_metadata`](../../docs/core_catalog/bindings/document.lm2#L70456):**
 
   ```lm2
   document\netcdf\netcdf\nc_show_metadata(input_ncid)
@@ -1630,9 +1630,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_c4d7a645dd224365).
 
-- [`document\netcdf\ncaux_class_alignment`](../../docs/core_catalog/bindings/document.lm2#L71046)
+- [`document\netcdf\ncaux_class_alignment`](../../docs/core_catalog/bindings/document.lm2#L78075)
 
-  **Форма вызова [`ncaux_class_alignment`](../../docs/core_catalog/bindings/document.lm2#L71046):**
+  **Форма вызова [`ncaux_class_alignment`](../../docs/core_catalog/bindings/document.lm2#L78075):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_class_alignment(input_ncclass input_alignp)
@@ -1644,11 +1644,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_72273e0825b2e34f).
 
-- [`document\netcdf\ncaux_h5filterspec_fix8`](../../docs/core_catalog/bindings/document.lm2#L64646)
+- [`document\netcdf\ncaux_h5filterspec_fix8`](../../docs/core_catalog/bindings/document.lm2#L78508)
 
   Эта function реализует алгоритмы преобразования byte 8 для HDF5. Перед вызовом *nc_def_var_filter* (если не использовалось *NC_parsefilterspec*) клиент должен вызвать эту function с argument декодирования, установленным в 0. Внутри кода фильтра эту function следует вызывать с argument декодирования, установленным на 1.
 
-  **Форма вызова [`ncaux_h5filterspec_fix8`](../../docs/core_catalog/bindings/document.lm2#L64646):**
+  **Форма вызова [`ncaux_h5filterspec_fix8`](../../docs/core_catalog/bindings/document.lm2#L78508):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_h5filterspec_fix8(input_mem input_decode)
@@ -1660,9 +1660,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_42104e179737e248).
 
-- [`document\netcdf\ncaux_h5filterspec_free`](../../docs/core_catalog/bindings/document.lm2#L63615)
+- [`document\netcdf\ncaux_h5filterspec_free`](../../docs/core_catalog/bindings/document.lm2#L78861)
 
-  **Форма вызова [`ncaux_h5filterspec_free`](../../docs/core_catalog/bindings/document.lm2#L63615):**
+  **Форма вызова [`ncaux_h5filterspec_free`](../../docs/core_catalog/bindings/document.lm2#L78861):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_h5filterspec_free(input_f)
@@ -1694,9 +1694,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_3f0e83a88e0a1a8b).
 
-- [`document\netcdf\ncaux_add_field`](../../docs/core_catalog/bindings/document.lm2#L71248)
+- [`document\netcdf\ncaux_add_field`](../../docs/core_catalog/bindings/document.lm2#L78421)
 
-  **Форма вызова [`ncaux_add_field`](../../docs/core_catalog/bindings/document.lm2#L71248):**
+  **Форма вызова [`ncaux_add_field`](../../docs/core_catalog/bindings/document.lm2#L78421):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_add_field(input_tag input_name input_field_type input_ndims input_dimsizes)
@@ -1708,9 +1708,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_19e39dddf48a17da).
 
-- [`document\netcdf\ncaux_dump_data`](../../docs/core_catalog/bindings/document.lm2#L65605)
+- [`document\netcdf\ncaux_dump_data`](../../docs/core_catalog/bindings/document.lm2#L77399)
 
-  **Форма вызова [`ncaux_dump_data`](../../docs/core_catalog/bindings/document.lm2#L65605):**
+  **Форма вызова [`ncaux_dump_data`](../../docs/core_catalog/bindings/document.lm2#L77399):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_dump_data(input_ncid input_xtypeid input_memory input_count input_buf)
@@ -1722,11 +1722,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_a5f90b7e05bef961).
 
-- [`document\netcdf\ncaux_readfile`](../../docs/core_catalog/bindings/document.lm2#L64573)
+- [`document\netcdf\ncaux_readfile`](../../docs/core_catalog/bindings/document.lm2#L71224)
 
   Обертки для экспорта выбранных function из libnetcdf
 
-  **Форма вызова [`ncaux_readfile`](../../docs/core_catalog/bindings/document.lm2#L64573):**
+  **Форма вызова [`ncaux_readfile`](../../docs/core_catalog/bindings/document.lm2#L71224):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_readfile(input_filename input_sizep input_content)
@@ -1738,9 +1738,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_14f2615eb49721b1).
 
-- [`document\netcdf\ncaux_writefile`](../../docs/core_catalog/bindings/document.lm2#L64587)
+- [`document\netcdf\ncaux_writefile`](../../docs/core_catalog/bindings/document.lm2#L71275)
 
-  **Форма вызова [`ncaux_writefile`](../../docs/core_catalog/bindings/document.lm2#L64587):**
+  **Форма вызова [`ncaux_writefile`](../../docs/core_catalog/bindings/document.lm2#L71275):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_writefile(input_filename input_size input_content)
@@ -1752,9 +1752,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_c76db778a1f93c33).
 
-- [`document\netcdf\vlistexpand`](../../docs/core_catalog/bindings/document.lm2#L71608)
+- [`document\netcdf\vlistexpand`](../../docs/core_catalog/bindings/document.lm2#L78738)
 
-  **Форма вызова [`vlistexpand`](../../docs/core_catalog/bindings/document.lm2#L71608):**
+  **Форма вызова [`vlistexpand`](../../docs/core_catalog/bindings/document.lm2#L78738):**
 
   ```lm2
   document\netcdf\netcdf\vlistexpand(input_l)
@@ -1766,9 +1766,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_5719671dd8dbbeed).
 
-- [`document\netcdf\vlistfirst`](../../docs/core_catalog/bindings/document.lm2#L71600)
+- [`document\netcdf\vlistfirst`](../../docs/core_catalog/bindings/document.lm2#L78730)
 
-  **Форма вызова [`vlistfirst`](../../docs/core_catalog/bindings/document.lm2#L71600):**
+  **Форма вызова [`vlistfirst`](../../docs/core_catalog/bindings/document.lm2#L78730):**
 
   ```lm2
   document\netcdf\netcdf\vlistfirst(input_l)
@@ -1780,9 +1780,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_c6c2856cbdb1fcd5).
 
-- [`document\netcdf\vlistfree`](../../docs/core_catalog/bindings/document.lm2#L71613)
+- [`document\netcdf\vlistfree`](../../docs/core_catalog/bindings/document.lm2#L78743)
 
-  **Форма вызова [`vlistfree`](../../docs/core_catalog/bindings/document.lm2#L71613):**
+  **Форма вызова [`vlistfree`](../../docs/core_catalog/bindings/document.lm2#L78743):**
 
   ```lm2
   document\netcdf\netcdf\vlistfree(input_l)
@@ -1794,9 +1794,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_4b8583f265ae9656).
 
-- [`document\netcdf\vlistfreeall`](../../docs/core_catalog/bindings/document.lm2#L71618)
+- [`document\netcdf\vlistfreeall`](../../docs/core_catalog/bindings/document.lm2#L78748)
 
-  **Форма вызова [`vlistfreeall`](../../docs/core_catalog/bindings/document.lm2#L71618):**
+  **Форма вызова [`vlistfreeall`](../../docs/core_catalog/bindings/document.lm2#L78748):**
 
   ```lm2
   document\netcdf\netcdf\vlistfreeall(input_l)
@@ -1808,9 +1808,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_b9a04dabbb2dc566).
 
-- [`document\netcdf\vlistget`](../../docs/core_catalog/bindings/document.lm2#L71283)
+- [`document\netcdf\vlistget`](../../docs/core_catalog/bindings/document.lm2#L78282)
 
-  **Форма вызова [`vlistget`](../../docs/core_catalog/bindings/document.lm2#L71283):**
+  **Форма вызова [`vlistget`](../../docs/core_catalog/bindings/document.lm2#L78282):**
 
   ```lm2
   document\netcdf\netcdf\vlistget(input_l input_index)
@@ -1822,9 +1822,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_c3dc5c0526ad8445).
 
-- [`document\netcdf\vlistinsert`](../../docs/core_catalog/bindings/document.lm2#L71307)
+- [`document\netcdf\vlistinsert`](../../docs/core_catalog/bindings/document.lm2#L78306)
 
-  **Форма вызова [`vlistinsert`](../../docs/core_catalog/bindings/document.lm2#L71307):**
+  **Форма вызова [`vlistinsert`](../../docs/core_catalog/bindings/document.lm2#L78306):**
 
   ```lm2
   document\netcdf\netcdf\vlistinsert(input_l input_pos input_elem)
@@ -1836,11 +1836,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_ea16cc0be2a84f21).
 
-- [`document\netcdf\vlistnew`](../../docs/core_catalog/bindings/document.lm2#L71545)
+- [`document\netcdf\vlistnew`](../../docs/core_catalog/bindings/document.lm2#L78675)
 
   Вперед
 
-  **Форма вызова [`vlistnew`](../../docs/core_catalog/bindings/document.lm2#L71545):**
+  **Форма вызова [`vlistnew`](../../docs/core_catalog/bindings/document.lm2#L78675):**
 
   ```lm2
   document\netcdf\netcdf\vlistnew()
@@ -1852,9 +1852,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_24dd40c8bff6cc62).
 
-- [`document\netcdf\vlistpush`](../../docs/core_catalog/bindings/document.lm2#L71271)
+- [`document\netcdf\vlistpush`](../../docs/core_catalog/bindings/document.lm2#L78270)
 
-  **Форма вызова [`vlistpush`](../../docs/core_catalog/bindings/document.lm2#L71271):**
+  **Форма вызова [`vlistpush`](../../docs/core_catalog/bindings/document.lm2#L78270):**
 
   ```lm2
   document\netcdf\netcdf\vlistpush(input_l input_elem)
@@ -1866,9 +1866,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_926620eb57bfc2e1).
 
-- [`document\netcdf\vlistremove`](../../docs/core_catalog/bindings/document.lm2#L71294)
+- [`document\netcdf\vlistremove`](../../docs/core_catalog/bindings/document.lm2#L78293)
 
-  **Форма вызова [`vlistremove`](../../docs/core_catalog/bindings/document.lm2#L71294):**
+  **Форма вызова [`vlistremove`](../../docs/core_catalog/bindings/document.lm2#L78293):**
 
   ```lm2
   document\netcdf\netcdf\vlistremove(input_l input_pos)
@@ -1880,9 +1880,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_13977f82cee124a3).
 
-- [`document\netcdf\vsappend`](../../docs/core_catalog/bindings/document.lm2#L71331)
+- [`document\netcdf\vsappend`](../../docs/core_catalog/bindings/document.lm2#L78317)
 
-  **Форма вызова [`vsappend`](../../docs/core_catalog/bindings/document.lm2#L71331):**
+  **Форма вызова [`vsappend`](../../docs/core_catalog/bindings/document.lm2#L78317):**
 
   ```lm2
   document\netcdf\netcdf\vsappend(input_vs input_elem)
@@ -1894,9 +1894,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_fd9e4e78ff86de1e).
 
-- [`document\netcdf\vsappendn`](../../docs/core_catalog/bindings/document.lm2#L71320)
+- [`document\netcdf\vsappendn`](../../docs/core_catalog/bindings/document.lm2#L78330)
 
-  **Форма вызова [`vsappendn`](../../docs/core_catalog/bindings/document.lm2#L71320):**
+  **Форма вызова [`vsappendn`](../../docs/core_catalog/bindings/document.lm2#L78330):**
 
   ```lm2
   document\netcdf\netcdf\vsappendn(input_vs input_elem input_n)
@@ -1908,9 +1908,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_87ea651f35fc039f).
 
-- [`document\netcdf\vsclone`](../../docs/core_catalog/bindings/document.lm2#L71628)
+- [`document\netcdf\vsclone`](../../docs/core_catalog/bindings/document.lm2#L78758)
 
-  **Форма вызова [`vsclone`](../../docs/core_catalog/bindings/document.lm2#L71628):**
+  **Форма вызова [`vsclone`](../../docs/core_catalog/bindings/document.lm2#L78758):**
 
   ```lm2
   document\netcdf\netcdf\vsclone(input_vs)
@@ -1922,9 +1922,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_6270f0a19da664c1).
 
-- [`document\netcdf\vsexpand`](../../docs/core_catalog/bindings/document.lm2#L71645)
+- [`document\netcdf\vsexpand`](../../docs/core_catalog/bindings/document.lm2#L78775)
 
-  **Форма вызова [`vsexpand`](../../docs/core_catalog/bindings/document.lm2#L71645):**
+  **Форма вызова [`vsexpand`](../../docs/core_catalog/bindings/document.lm2#L78775):**
 
   ```lm2
   document\netcdf\netcdf\vsexpand(input_vs)
@@ -1936,9 +1936,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_882244810747fdac).
 
-- [`document\netcdf\vsextract`](../../docs/core_catalog/bindings/document.lm2#L71637)
+- [`document\netcdf\vsextract`](../../docs/core_catalog/bindings/document.lm2#L78767)
 
-  **Форма вызова [`vsextract`](../../docs/core_catalog/bindings/document.lm2#L71637):**
+  **Форма вызова [`vsextract`](../../docs/core_catalog/bindings/document.lm2#L78767):**
 
   ```lm2
   document\netcdf\netcdf\vsextract(input_vs)
@@ -1950,9 +1950,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_2d8a083a160de61b).
 
-- [`document\netcdf\vsfree`](../../docs/core_catalog/bindings/document.lm2#L71650)
+- [`document\netcdf\vsfree`](../../docs/core_catalog/bindings/document.lm2#L78780)
 
-  **Форма вызова [`vsfree`](../../docs/core_catalog/bindings/document.lm2#L71650):**
+  **Форма вызова [`vsfree`](../../docs/core_catalog/bindings/document.lm2#L78780):**
 
   ```lm2
   document\netcdf\netcdf\vsfree(input_vs)
@@ -1964,9 +1964,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_180b42b8c2548ae1).
 
-- [`document\netcdf\vsgetp`](../../docs/core_catalog/bindings/document.lm2#L71356)
+- [`document\netcdf\vsgetp`](../../docs/core_catalog/bindings/document.lm2#L78355)
 
-  **Форма вызова [`vsgetp`](../../docs/core_catalog/bindings/document.lm2#L71356):**
+  **Форма вызова [`vsgetp`](../../docs/core_catalog/bindings/document.lm2#L78355):**
 
   ```lm2
   document\netcdf\netcdf\vsgetp(input_vs input_index)
@@ -1978,9 +1978,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_db764dd8d4e55a47).
 
-- [`document\netcdf\vsinsertn`](../../docs/core_catalog/bindings/document.lm2#L71391)
+- [`document\netcdf\vsinsertn`](../../docs/core_catalog/bindings/document.lm2#L78390)
 
-  **Форма вызова [`vsinsertn`](../../docs/core_catalog/bindings/document.lm2#L71391):**
+  **Форма вызова [`vsinsertn`](../../docs/core_catalog/bindings/document.lm2#L78390):**
 
   ```lm2
   document\netcdf\netcdf\vsinsertn(input_vs input_pos input_s input_slen)
@@ -1992,9 +1992,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_0ac1f4db248178f0).
 
-- [`document\netcdf\vsnew`](../../docs/core_catalog/bindings/document.lm2#L71553)
+- [`document\netcdf\vsnew`](../../docs/core_catalog/bindings/document.lm2#L78683)
 
-  **Форма вызова [`vsnew`](../../docs/core_catalog/bindings/document.lm2#L71553):**
+  **Форма вызова [`vsnew`](../../docs/core_catalog/bindings/document.lm2#L78683):**
 
   ```lm2
   document\netcdf\netcdf\vsnew()
@@ -2006,9 +2006,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_373ec333ed3118bf).
 
-- [`document\netcdf\vsremoven`](../../docs/core_catalog/bindings/document.lm2#L71404)
+- [`document\netcdf\vsremoven`](../../docs/core_catalog/bindings/document.lm2#L78403)
 
-  **Форма вызова [`vsremoven`](../../docs/core_catalog/bindings/document.lm2#L71404):**
+  **Форма вызова [`vsremoven`](../../docs/core_catalog/bindings/document.lm2#L78403):**
 
   ```lm2
   document\netcdf\netcdf\vsremoven(input_vs input_pos input_elide)
@@ -2020,9 +2020,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_bc7e778c59af9dc7).
 
-- [`document\netcdf\vssetalloc`](../../docs/core_catalog/bindings/document.lm2#L71366)
+- [`document\netcdf\vssetalloc`](../../docs/core_catalog/bindings/document.lm2#L78365)
 
-  **Форма вызова [`vssetalloc`](../../docs/core_catalog/bindings/document.lm2#L71366):**
+  **Форма вызова [`vssetalloc`](../../docs/core_catalog/bindings/document.lm2#L78365):**
 
   ```lm2
   document\netcdf\netcdf\vssetalloc(input_vs input_newalloc)
@@ -2034,9 +2034,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_8f4e0e45c56aebfe).
 
-- [`document\netcdf\vssetcontents`](../../docs/core_catalog/bindings/document.lm2#L71344)
+- [`document\netcdf\vssetcontents`](../../docs/core_catalog/bindings/document.lm2#L78343)
 
-  **Форма вызова [`vssetcontents`](../../docs/core_catalog/bindings/document.lm2#L71344):**
+  **Форма вызова [`vssetcontents`](../../docs/core_catalog/bindings/document.lm2#L78343):**
 
   ```lm2
   document\netcdf\netcdf\vssetcontents(input_vs input_contents input_length)
@@ -2048,9 +2048,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_fb4d22ed06793bf1).
 
-- [`document\netcdf\vssetlength`](../../docs/core_catalog/bindings/document.lm2#L71376)
+- [`document\netcdf\vssetlength`](../../docs/core_catalog/bindings/document.lm2#L78375)
 
-  **Форма вызова [`vssetlength`](../../docs/core_catalog/bindings/document.lm2#L71376):**
+  **Форма вызова [`vssetlength`](../../docs/core_catalog/bindings/document.lm2#L78375):**
 
   ```lm2
   document\netcdf\netcdf\vssetlength(input_vs input_newlen)

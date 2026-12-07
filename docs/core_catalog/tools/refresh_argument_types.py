@@ -275,6 +275,7 @@ def prepare(root):
             for key in ("native_gate", "native_symbol", "native_header", "native_prototype", "native_status", "native_resolution", "native_return_source", "native_implementation", "native_build_requirements", "return", "requirements"):
                 row[key] = described[key]
             row.update(id=eid, symbol=entry["name"], native_aliases=described["aliases"],
+                       native_types=described["native_types"],
                        data=[{key: field[key] for key in ("name", "type")} for field in described["data"]],
                        parameter_mapping=[{key: field[key] for key in ("name", "c_name", "c_type")} for field in described["data"]],
                        type_resolution=described["type_resolution"])
@@ -282,9 +283,11 @@ def prepare(root):
                 for position in selected:
                     parameter = entry["parameters"][position]
                     field = next(f for f in described["data"] if f["c_name"] == parameter["name"])
-                    row["type_resolution"][parameter["name"]] = resolution.contract(parameter, entry, field["type"], project=project)
+                    native_type = native.backend_requirement(described, field["type"], parameter_name=field["name"])
+                    row["type_resolution"][parameter["name"]] = resolution.contract(parameter, entry, native_type, project=project)
                     row["type_resolution"][parameter["name"]]["evidence"].append(entry["source_correction"])
-                row["type_resolution"]["return"] = resolution.contract({"name": "return", "c_type": entry["return_type"]}, entry, row["return"], project=project)
+                native_return = native.backend_requirement(described, row["return"])
+                row["type_resolution"]["return"] = resolution.contract({"name": "return", "c_type": entry["return_type"]}, entry, native_return, project=project)
             if oldid != eid:
                 row.update(help_anchor="method-" + eid, public_path=row["library_path"] + "\\" + adapters.operation_name(entry),
                            alias_path=row["library_path"] + "\\" + adapters.operation_name(entry),
@@ -295,7 +298,10 @@ def prepare(root):
             old_help = helps["entries"].pop(oldid)
             help_row = deepcopy(old_help)
             help_row.update(id=eid, symbol=entry["name"], help_anchor=row["help_anchor"],
-                            limitations=row["requirements"], lmx_return_type=row["return"], return_type=entry["return_type"],
+                            limitations=row["requirements"],
+                            lmx_return_type=row["return"] or ("void" if entry["return_type"] == "void"
+                                                             else old_help.get("lmx_return_type")),
+                            return_type=entry["return_type"],
                             type_resolution=row["type_resolution"])
             fields = {field["c_name"]: field for field in described["data"]}
             parameters = {parameter["name"]: parameter for parameter in entry["parameters"]}
@@ -376,7 +382,8 @@ def prepare(root):
                             "native_body_files_sha256": body_hashes},
               "native_admission": "UNCHANGED", "native_compilation": "NOT_RUN", "runtime": "NOT_RUN"}
     report["inputs_sha256"] = {"tools/" + name: sha(Path(__file__).with_name(name).read_bytes())
-                              for name in (Path(__file__).name, "native_type_resolution.py", "native_bindings.py", "extract_inventory.py", "build_adapter_drafts.py", "build_c_catalog.py")}
+                              for name in (Path(__file__).name, "native_type_resolution.py", "native_bindings.py", "native_type_table.py", "extract_inventory.py", "build_adapter_drafts.py", "build_c_catalog.py")}
+    report["inputs_sha256"]["types/type_table.lmx"] = sha((root / "types/type_table.lmx").read_bytes())
     outputs[REPORT] = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True).encode() + b"\n"
     if any(sha((root / name).read_bytes()) != digest for name, digest in body_hashes.items()):
         raise ValueError("Native bodies changed during migration preparation")

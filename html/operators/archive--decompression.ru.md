@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L2748) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
-| Zstandard | [Справка](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L11280) | Быстрое сжатие без потерь с однократными и потоковыми операциями. |
-| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L9878) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
+| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L3208) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
+| Zstandard | [Справка](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L13589) | Быстрое сжатие без потерь с однократными и потоковыми операциями. |
+| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L12007) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
 | heatshrink | [Справка](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L12) | Потоковое сжатие для ограниченных систем с состояниями sink, poll и finish. |
-| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L838) | Быстрое сжатие блоков без потерь. |
-| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L6768) | Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм. |
+| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L958) | Быстрое сжатие блоков без потерь. |
+| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L8372) | Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм. |
 
 <a id="purpose-decompression"></a>
 ## Распаковка
@@ -32,9 +32,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `data`, `numBlocks`, `state`, `delta`, `size` | AES изменяет `data` на месте, `numBlocks` считает 16-байтовые блоки. Delta также изменяет `data` на месте: `size` — число байтов, `delta` — расстояние до предыдущего байта, `state` сохраняет историю между порциями. |
 | `p` | Состояние BCJ2: содержит позиции его входных и выходных потоков. `Init` подготавливает состояние, `Encode` или `Decode` обрабатывает доступные данные. |
 
-- [`archive\AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5085)
+- [`archive\AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6337)
 
-  **Форма вызова [`AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5085):**
+  **Форма вызова [`AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6337):**
 
   ```lm2
   archive\lzma_sdk\AesCbc_Decode(input_ivAes input_data input_numBlocks)
@@ -46,9 +46,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_2ad73c6d2b3f9ad9).
 
-- [`archive\AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L5092)
+- [`archive\AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6344)
 
-  **Форма вызова [`AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L5092):**
+  **Форма вызова [`AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6344):**
 
   ```lm2
   archive\lzma_sdk\AesCbc_Decode_HW(input_ivAes input_data input_numBlocks)
@@ -60,9 +60,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_942b95dff400e6b2).
 
-- [`archive\AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L5099)
+- [`archive\AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6351)
 
-  **Форма вызова [`AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L5099):**
+  **Форма вызова [`AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6351):**
 
   ```lm2
   archive\lzma_sdk\AesCbc_Decode_HW_256(input_ivAes input_data input_numBlocks)
@@ -74,12 +74,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_7a269f099b0dce42).
 
-- [`archive\Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5399)
+- [`archive\Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6879)
 
   **Результат:** SZ_OK
   SZ_ERROR_DATA : if данные в стартовых byte 5 stream BCJ2_STREAM_RC неверны.
 
-  **Форма вызова [`Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5399):**
+  **Форма вызова [`Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6879):**
 
   ```lm2
   archive\lzma_sdk\Bcj2Dec_Decode(input_p)
@@ -91,11 +91,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a7fbb0305abbd0f6).
 
-- [`archive\Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5409)
+- [`archive\Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6889)
 
   Примечание. Bcj2Dec_Init() устанавливает (CBcj2Dec::ip = 0), если требуется свойство (ip != 0), вызывающая сторона должна установить CBcj2Dec::ip после Bcj2Dec_Init().
 
-  **Форма вызова [`Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5409):**
+  **Форма вызова [`Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6889):**
 
   ```lm2
   archive\lzma_sdk\Bcj2Dec_Init(input_p)
@@ -107,9 +107,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_3e211903061412d0).
 
-- [`archive\Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3995)
+- [`archive\Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5270)
 
-  **Форма вызова [`Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3995):**
+  **Форма вызова [`Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5270):**
 
   ```lm2
   archive\lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
@@ -130,13 +130,13 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `unpackSize`, `folderIndex` | `Lzma86_GetUnpackSize` записывает распакованный размер в `unpackSize`. `folderIndex` выбирает блок архива 7z, размер которого требуется узнать. |
 | `maxBlockSize`, `windowSize`, `frameContentSize` | Размер максимального блока LZ4, окна Zstandard и распакованного кадра — в байтах. По ним вычисляется требуемая ёмкость буфера декодирования. |
 
-- [`archive\decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L971)
+- [`archive\decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L1358)
 
   v1.8.2+ Примечание: в сценарии ring buffer (optional) предполагается, что блоки распаковываются рядом друг с другом до того момента, пока не станет недостаточно свободного места для следующего блока (remainingSize < maxBlockSize), , на каком этапе он возобновляется с начала ring buffer. При установке такого ring buffer для потоковой декомпрессии обеспечивается минимальный размер этого ring buffer, чтобы он был совместим с любым источником с учетом Состояние maxBlockSize.
 
   **Результат:** : минимальный размер ring buffer или 0 в случае ошибки (недопустимый maxBlockSize).
 
-  **Форма вызова [`LZ4_decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L971):**
+  **Форма вызова [`LZ4_decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L1358):**
 
   ```lm2
   archive\lz4\decoderRingBufferSize(input_maxBlockSize)
@@ -148,11 +148,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_f34b805dd3ae6eeb).
 
-- [`archive\Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5550)
+- [`archive\Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7030)
 
   инициализация в однопоточном режиме
 
-  **Форма вызова [`Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5550):**
+  **Форма вызова [`Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7030):**
 
   ```lm2
   archive\lzma_sdk\Lzma2DecMtProps_Init(input_p)
@@ -164,11 +164,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_2564707aa1fc50d4).
 
-- [`archive\Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L3500)
+- [`archive\Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6470)
 
   Lzma86_GetUnpackSize: In: src - входные данные srcLen - размер входных данных Out: unpackSize - размер несжатого stream Код возврата: SZ_OK - OK SZ_ERROR_INPUT_EOF - Ошибка в заголовках
 
-  **Форма вызова [`Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L3500):**
+  **Форма вызова [`Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6470):**
 
   ```lm2
   archive\lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
@@ -180,14 +180,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_41feba63899392cc).
 
-- [`archive\LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4272)
+- [`archive\LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5552)
 
   LzmaProps_Decode — декодирует свойства
 
   **Результат:** SZ_OK
   SZ_ERROR_UNSUPPORTED - Неподдерживаемые свойства
 
-  **Форма вызова [`LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4272):**
+  **Форма вызова [`LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5552):**
 
   ```lm2
   archive\lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
@@ -199,9 +199,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_cba760168e78c782).
 
-- [`archive\SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L3573)
+- [`archive\SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6543)
 
-  **Форма вызова [`SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L3573):**
+  **Форма вызова [`SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6543):**
 
   ```lm2
   archive\lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
@@ -213,9 +213,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_67e42cf1bc4e0005).
 
-- [`archive\XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5952)
+- [`archive\XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7432)
 
-  **Форма вызова [`XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5952):**
+  **Форма вызова [`XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7432):**
 
   ```lm2
   archive\lzma_sdk\XzDecMtProps_Init(input_p)
@@ -227,11 +227,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_71aa1a68b1dac5df).
 
-- [`archive\XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L2958)
+- [`archive\XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L7578)
 
   XzUnpacker_GetExtraSize() возвращает количество неподтвержденных byte, если он находится в состоянии (XZ_STATE_STREAM_HEADER) или в состоянии (XZ_STATE_STREAM_PADDING). Эти byte могут быть какими-то данными после архива xz или началом нового stream xz.
 
-  **Форма вызова [`XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L2958):**
+  **Форма вызова [`XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L7578):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_GetExtraSize(input_p)
@@ -243,9 +243,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_cb841abc19aaeba2).
 
-- [`archive\Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L2929)
+- [`archive\Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7549)
 
-  **Форма вызова [`Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L2929):**
+  **Форма вызова [`Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7549):**
 
   ```lm2
   archive\lzma_sdk\Xz_GetUnpackSize(input_p)
@@ -257,9 +257,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_9c9a3171f7884100).
 
-- [`archive\Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L2973)
+- [`archive\Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7593)
 
-  **Форма вызова [`Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L2973):**
+  **Форма вызова [`Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7593):**
 
   ```lm2
   archive\lzma_sdk\Xzs_GetUnpackSize(input_p)
@@ -271,11 +271,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a4f6d97e7e1ed5b9).
 
-- [`archive\decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L11506)
+- [`archive\decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L16321)
 
   < если размер содержимого фрейма неизвестен, введите frameContentSize == ZSTD_CONTENTSIZE_UNKNOWN
 
-  **Форма вызова [`ZSTD_decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L11506):**
+  **Форма вызова [`ZSTD_decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L16321):**
 
   ```lm2
   archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
@@ -287,7 +287,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_2cf106090bb714d1).
 
-- [`archive\decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L11679)
+- [`archive\decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L14316)
 
   `src` должен указывать на начало серии ZSTD закодированных и/или пропускаемых frame. `srcSize` должен быть размером _exact_ этой серии (т. е. на `src + srcSize` должна быть граница frame).
 
@@ -300,7 +300,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   примечание 3: если field размера в распакованном виде недоступно, верхняя граница для этого frame рассчитывается по формуле:
   верхняя граница = # блоков * мин(128 KB, Window_Size)
 
-  **Форма вызова [`ZSTD_decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L11679):**
+  **Форма вызова [`ZSTD_decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L14316):**
 
   ```lm2
   archive\zstd\decompressBound(input_src input_srcSize)
@@ -312,7 +312,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_1f25ccb11bc703ff).
 
-- [`archive\findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L11699)
+- [`archive\findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14336)
 
   `src` должен указывать на начало серии ZSTD закодированных и/или пропускаемых frame. `srcSize` должен быть размером _exact_ этой серии (т. е. на `src + srcSize` должна быть граница frame).
 
@@ -330,7 +330,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   Каждое приложение может устанавливать свои собственные ограничения.
   Примечание. 5 : ZSTD_findDecompressedSize  обрабатывает несколько frame, поэтому он должен пройти через вход, чтобы прочитать каждый содержащийся заголовок frame.  Это быстро, поскольку большая часть данных пропускается, однако это означает, что все данные frame должны присутствовать и действительны.
 
-  **Форма вызова [`ZSTD_findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L11699):**
+  **Форма вызова [`ZSTD_findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14336):**
 
   ```lm2
   archive\zstd\findDecompressedSize(input_src input_srcSize)
@@ -350,9 +350,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_a30eb585b0e111be).
 
-- [`archive\nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L13453)
+- [`archive\nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L16070)
 
-  **Форма вызова [`ZSTD_nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L13453):**
+  **Форма вызова [`ZSTD_nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L16070):**
 
   ```lm2
   archive\zstd\nextSrcSizeToDecompress(input_dctx)
@@ -377,13 +377,13 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `dctxPtr`, `version`, `stream_size`, `window` | `dctxPtr` принимает новый контекст LZ4F, `version` передаёт `LZ4F_VERSION`. В zlib `version` — `ZLIB_VERSION`, `stream_size` — размер `z_stream`; `inflateBackInit_` получает готовое окно `window`. |
 | `pp`, `t`, `LZ4_stream`, `pDecomp` | Состояния LZMA2, рабочего потока LZMA, LZ4 и miniz соответственно; передают объект, созданный для того же семейства методов. |
 
-- [`archive\LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2185)
+- [`archive\LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2572)
 
   Создайте object LZ4F_dctx для отслеживания всех операций распаковки. предоставленный код должен быть LZ4F_VERSION. должно быть действительным. function заполняет @dctxPtr значением pointer на выделенный и инициализированный object LZ4F_dctx. @return — это errorCode, который можно протестировать с помощью LZ4F_isError(). memory dctx можно освободить с помощью LZ4F_freeDecompressionContext(); Результат LZ4F_freeDecompressionContext() указывает текущее состояние decompressionContext при выпуске. То есть должно быть == 0, если распаковка была завершена полностью и правильно.
 
   **Результат:** : если != 0, при создании context произошла ошибка.
 
-  **Форма вызова [`LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2185):**
+  **Форма вызова [`LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2572):**
 
   ```lm2
   archive\lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
@@ -395,9 +395,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_8b2d0118f6b5ca8a).
 
-- [`archive\LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1011)
+- [`archive\LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1398)
 
-  **Форма вызова [`LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1011):**
+  **Форма вызова [`LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1398):**
 
   ```lm2
   archive\lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_version)
@@ -409,9 +409,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_1576e5d628e1ea65).
 
-- [`archive\LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2433)
+- [`archive\LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2820)
 
-  **Форма вызова [`LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2433):**
+  **Форма вызова [`LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2820):**
 
   ```lm2
   archive\lz4\LZ4F_freeDecompressionContext(input_dctx)
@@ -423,11 +423,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_350600653c9f475d).
 
-- [`archive\LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2444)
+- [`archive\LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2831)
 
   добавлено в v1.8.0. В случае ошибки context остается в состоянии "undefined". В этом случае необходимо сбросить его перед повторным использованием. Этот method также можно использовать для резкой остановки любой незавершенной распаковки и запуска новой, используя те же ресурсы context.
 
-  **Форма вызова [`LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2444):**
+  **Форма вызова [`LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2831):**
 
   ```lm2
   archive\lz4\LZ4F_resetDecompressionContext(input_dctx)
@@ -439,11 +439,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_832e0ca9a0a112cb).
 
-- [`archive\createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2343)
+- [`archive\createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2730)
 
   ===== function потоковой декомпрессии =====
 
-  **Форма вызова [`LZ4_createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2343):**
+  **Форма вызова [`LZ4_createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2730):**
 
   ```lm2
   archive\lz4\createStreamDecode()
@@ -455,9 +455,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_439c57dd8c21b6ec).
 
-- [`archive\freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2465)
+- [`archive\freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2852)
 
-  **Форма вызова [`LZ4_freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2465):**
+  **Форма вызова [`LZ4_freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2852):**
 
   ```lm2
   archive\lz4\freeStreamDecode(input_LZ4_stream)
@@ -469,11 +469,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_6d91a69eb6b9cacf).
 
-- [`archive\Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L2868)
+- [`archive\Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4088)
 
   Z7_DECLARE_HANDLE(CLzma2DecMtHandle)
 
-  **Форма вызова [`Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L2868):**
+  **Форма вызова [`Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4088):**
 
   ```lm2
   archive\lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
@@ -485,9 +485,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_74f1966981851baf).
 
-- [`archive\Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2755)
+- [`archive\Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3395)
 
-  **Форма вызова [`Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2755):**
+  **Форма вызова [`Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3395):**
 
   ```lm2
   archive\lzma_sdk\Lzma2DecMt_Destroy(input_p)
@@ -499,9 +499,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c6cceee999a5a539).
 
-- [`archive\Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L2993)
+- [`archive\Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L4477)
 
-  **Форма вызова [`Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L2993):**
+  **Форма вызова [`Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L4477):**
 
   ```lm2
   archive\lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSize input_finishMode input_inStream)
@@ -513,9 +513,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c7421b40f79c0dbc).
 
-- [`archive\Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L4092)
+- [`archive\Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5367)
 
-  **Форма вызова [`Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L4092):**
+  **Форма вызова [`Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5367):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
@@ -527,9 +527,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_4215bfaa6c8fa089).
 
-- [`archive\Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L4099)
+- [`archive\Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5374)
 
-  **Форма вызова [`Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L4099):**
+  **Форма вызова [`Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5374):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
@@ -541,9 +541,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_8e732bab9cfc1b56).
 
-- [`archive\Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5540)
+- [`archive\Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7020)
 
-  **Форма вызова [`Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5540):**
+  **Форма вызова [`Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7020):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Dec_Init(input_p)
@@ -555,9 +555,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_4454b1bca4fa2361).
 
-- [`archive\LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L4220)
+- [`archive\LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5525)
 
-  **Форма вызова [`LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L4220):**
+  **Форма вызова [`LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5525):**
 
   ```lm2
   archive\lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_alloc)
@@ -569,11 +569,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_38050a1c80788e0f).
 
-- [`archive\LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L4231)
+- [`archive\LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5536)
 
   Существует два варианта выделения состояния для интерфейса словаря: 1) LzmaDec_Allocate / LzmaDec_Free 2) LzmaDec_AllocateProbs / LzmaDec_FreeProbs . Вы можете использовать вариант 2, если вы устанавливаете buffer словаря вручную. Для буферного интерфейса всегда необходимо использовать вариант 1.
 
-  **Форма вызова [`LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L4231):**
+  **Форма вызова [`LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5536):**
 
   ```lm2
   archive\lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input_alloc)
@@ -585,9 +585,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_bfa5133ef6dbb568).
 
-- [`archive\LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L4174)
+- [`archive\LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L5451)
 
-  **Форма вызова [`LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L4174):**
+  **Форма вызова [`LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L5451):**
 
   ```lm2
   archive\lzma_sdk\LzmaDec_Free(input_p input_alloc)
@@ -599,9 +599,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_5a1efea6cb596ca7).
 
-- [`archive\LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L4180)
+- [`archive\LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L5457)
 
-  **Форма вызова [`LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L4180):**
+  **Форма вызова [`LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L5457):**
 
   ```lm2
   archive\lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
@@ -613,9 +613,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_0d7cab883232dacf).
 
-- [`archive\LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5573)
+- [`archive\LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7053)
 
-  **Форма вызова [`LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5573):**
+  **Форма вызова [`LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7053):**
 
   ```lm2
   archive\lzma_sdk\LzmaDec_Init(input_p)
@@ -627,9 +627,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_f0a58eb6bf2125ca).
 
-- [`archive\MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L5743)
+- [`archive\MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L7223)
 
-  **Форма вызова [`MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L5743):**
+  **Форма вызова [`MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L7223):**
 
   ```lm2
   archive\lzma_sdk\MtDecThread_FreeInBufs(input_t)
@@ -641,11 +641,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a1105c1c6b05ecb5).
 
-- [`archive\Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5829)
+- [`archive\Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7309)
 
   Ppmd7a_* : исходный PPMdH
 
-  **Форма вызова [`Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5829):**
+  **Форма вызова [`Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7309):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
@@ -657,11 +657,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_8db2325d20765e99).
 
-- [`archive\Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5835)
+- [`archive\Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7315)
 
   Ppmd7z_*: модифицированный PPMdH с кодером диапазона 7z.
 
-  **Форма вызова [`Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5835):**
+  **Форма вызова [`Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7315):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
@@ -673,9 +673,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_95482de3e29f1f83).
 
-- [`archive\XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L2879)
+- [`archive\XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4099)
 
-  **Форма вызова [`XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L2879):**
+  **Форма вызова [`XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4099):**
 
   ```lm2
   archive\lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
@@ -687,9 +687,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_7670cfae59085ab3).
 
-- [`archive\XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2792)
+- [`archive\XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3742)
 
-  **Форма вызова [`XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2792):**
+  **Форма вызова [`XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3742):**
 
   ```lm2
   archive\lzma_sdk\XzDecMt_Destroy(input_p)
@@ -701,9 +701,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a231f06416bea8dc).
 
-- [`archive\XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L5997)
+- [`archive\XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L7477)
 
-  **Форма вызова [`XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L5997):**
+  **Форма вызова [`XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L7477):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_Free(input_p)
@@ -715,9 +715,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_98d916c80bdb3d6b).
 
-- [`archive\XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L6002)
+- [`archive\XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L7482)
 
-  **Форма вызова [`XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L6002):**
+  **Форма вызова [`XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L7482):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_Init(input_p)
@@ -729,11 +729,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_6571961d03f23f20).
 
-- [`archive\heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L40)
+- [`archive\heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L177)
 
   Выделите декодер с input buffer размером INPUT_BUFFER_SIZE byte, размером buffer расширения 2^WINDOW_SZ2 и размером упреждающего просмотра 2^lookahead_sz2. (Размеры оконного buffer и опережающего просмотра должны соответствовать настройкам, использованным при сжатии данных.) В случае ошибки возвращает NULL.
 
-  **Форма вызова [`heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L40):**
+  **Форма вызова [`heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L177):**
 
   ```lm2
   archive\heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expansion_buffer_sz2 input_lookahead_sz2)
@@ -745,11 +745,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_480f41f89effe56e).
 
-- [`archive\heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L131)
+- [`archive\heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L198)
 
   Бесплатный декодер.
 
-  **Форма вызова [`heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L131):**
+  **Форма вызова [`heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L198):**
 
   ```lm2
   archive\heatshrink\heatshrink_decoder_free(input_hsd)
@@ -761,11 +761,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_2da6e039ce6421d0).
 
-- [`archive\heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L137)
+- [`archive\heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L204)
 
   Сбросьте декодер.
 
-  **Форма вызова [`heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L137):**
+  **Форма вызова [`heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L204):**
 
   ```lm2
   archive\heatshrink\heatshrink_decoder_reset(input_hsd)
@@ -777,11 +777,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_b285215ebad18dbd).
 
-- [`archive\inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L10772)
+- [`archive\inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L12980)
 
   strm предоставляет function распределения memory в zalloc и zfree или Z_NULL для использования function распределения memory библиотеки.
 
-  **Форма вызова [`inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L10772):**
+  **Форма вызова [`inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L12980):**
 
   ```lm2
   archive\zlib\inflateBackInit_(input_strm input_windowBits input_window input_version input_stream_size)
@@ -793,11 +793,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_9953739ba03a2b26).
 
-- [`archive\inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L6792)
+- [`archive\inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9987)
 
   Совместимость с zlib API. См. вызываемые function для документации.
 
-  **Форма вызова [`inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L6792):**
+  **Форма вызова [`inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9987):**
 
   ```lm2
   archive\miniz\inflateInit(input_pStream)
@@ -809,9 +809,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_3cf9c1a34b51209b).
 
-- [`archive\inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7285)
+- [`archive\inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8760)
 
-  **Форма вызова [`inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7285):**
+  **Форма вызова [`inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8760):**
 
   ```lm2
   archive\miniz\inflateInit2(input_pStream input_window_bits)
@@ -823,9 +823,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_5b4ec32cbf080efb).
 
-- [`archive\inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L10752)
+- [`archive\inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12871)
 
-  **Форма вызова [`inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L10752):**
+  **Форма вызова [`inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12871):**
 
   ```lm2
   archive\zlib\inflateInit2_(input_strm input_windowBits input_version input_stream_size)
@@ -837,9 +837,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_16a6e3d99ab36f24).
 
-- [`archive\inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L10623)
+- [`archive\inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12727)
 
-  **Форма вызова [`inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L10623):**
+  **Форма вызова [`inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12727):**
 
   ```lm2
   archive\zlib\inflateInit_(input_strm input_version input_stream_size)
@@ -851,11 +851,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_621ee93a0b2addcd).
 
-- [`archive\inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L10720)
+- [`archive\inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L12839)
 
   Эта function эквивалентна inflateEnd, за которым следует inflateInit, но не освобождает и не перераспределяет внутреннее состояние декомпрессии. stream сохранит атрибуты, которые могли быть установлены inflateInit2. total_in, total_out, adler, и инициализируются сообщения.
 
-  **Форма вызова [`inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L10720):**
+  **Форма вызова [`inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L12839):**
 
   ```lm2
   archive\zlib\inflateReset2(input_strm input_windowBits)
@@ -867,9 +867,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_b46cc13a6d16ac72).
 
-- [`archive\inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L10086)
+- [`archive\inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13320)
 
-  **Форма вызова [`inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L10086):**
+  **Форма вызова [`inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13320):**
 
   ```lm2
   archive\zlib\inflateResetKeep(input_arg1)
@@ -881,9 +881,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_8e2859bd4f74975b).
 
-- [`archive\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6797)
+- [`archive\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9992)
 
-  **Форма вызова [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6797):**
+  **Форма вызова [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9992):**
 
   ```lm2
   archive\miniz\inflateReset(input_pStream)
@@ -895,11 +895,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_c59fc88027dc901d).
 
-- [`archive\mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L6822)
+- [`archive\mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L10017)
 
   Инициализирует декомпрессор.
 
-  **Форма вызова [`mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L6822):**
+  **Форма вызова [`mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L10017):**
 
   ```lm2
   archive\miniz\mz_inflateInit(input_pStream)
@@ -911,11 +911,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_213613305d65ad73).
 
-- [`archive\mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7293)
+- [`archive\mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8768)
 
   window_bits должен быть MZ_DEFAULT_WINDOW_BITS (для анализа верхнего и нижнего колонтитула zlib) или -MZ_DEFAULT_WINDOW_BITS (необработанное выкачивание).
 
-  **Форма вызова [`mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7293):**
+  **Форма вызова [`mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8768):**
 
   ```lm2
   archive\miniz\mz_inflateInit2(input_pStream input_window_bits)
@@ -927,11 +927,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_fbbab96256893106).
 
-- [`archive\mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6829)
+- [`archive\mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10024)
 
   Быстро сбрасывает компрессор без необходимости ничего перераспределять. То же, что вызов mz_inflateEnd() с последующим mz_inflateInit()/mz_inflateInit2()..
 
-  **Форма вызова [`mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6829):**
+  **Форма вызова [`mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10024):**
 
   ```lm2
   archive\miniz\mz_inflateReset(input_pStream)
@@ -943,11 +943,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_6fd6c34ea861706f).
 
-- [`archive\tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8359)
+- [`archive\tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L10199)
 
   размер structure и механизм распределения.
 
-  **Форма вызова [`tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8359):**
+  **Форма вызова [`tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L10199):**
 
   ```lm2
   archive\miniz\tinfl_decompressor_alloc()
@@ -959,9 +959,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_1e8a58f36d12c21b).
 
-- [`archive\tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L8554)
+- [`archive\tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10394)
 
-  **Форма вызова [`tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L8554):**
+  **Форма вызова [`tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10394):**
 
   ```lm2
   archive\miniz\tinfl_decompressor_free(input_pDecomp)
@@ -973,11 +973,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_c8dfb5b4d6412cfc).
 
-- [`archive\zlib\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10172)
+- [`archive\zlib\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13402)
 
   Устанавливает stream назначения как полную копию исходного stream.
 
-  **Форма вызова [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10172):**
+  **Форма вызова [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13402):**
 
   ```lm2
   archive\zlib\inflateReset(input_strm)
@@ -1001,11 +1001,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `originalSize`, `targetOutputSize`, `maxOutputSize`, `compressedSize` | В LZ4 `originalSize` — точный распакованный размер; `compressedSize` — размер сжатого входа. Частичные формы отдельно принимают желаемый выход `targetOutputSize` и его предел `maxOutputSize`. Все размеры — в байтах. |
 | `decompressOptionsPtr` | Настройки текущего вызова LZ4F, включая обещание сохранять выходной буфер между вызовами при `stableDst`. |
 
-- [`archive\LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1663)
+- [`archive\LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1888)
 
   стабильно с версии 1.10 То же, что и LZ4F_decompress(), с использованием предопределенного словаря. Используется словарь "in place", без какой-либо предварительной обработки. * Он должен оставаться доступным на протяжении всего декодирования frame.
 
-  **Форма вызова [`LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1663):**
+  **Форма вызова [`LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1888):**
 
   ```lm2
   archive\lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dict input_dictSize input_decompressOptionsPtr)
@@ -1025,11 +1025,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_413c69d70ce27de1).
 
-- [`archive\decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1110)
+- [`archive\decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1572)
 
   Ведет себя так же, как LZ4_decompress_safe_partial(), с добавленной возможностью указать сегмент memory для прошлых данных. Совет по повышению производительности: скорость декомпрессии можно существенно увеличить, если dst == dictStart + dictSize..
 
-  **Форма вызова [`LZ4_decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1110):**
+  **Форма вызова [`LZ4_decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1572):**
 
   ```lm2
   archive\lz4\decompress_safe_partial_usingDict(input_src input_dst input_compressedSize input_targetOutputSize input_maxOutputSize input_dictStart input_dictSize)
@@ -1041,11 +1041,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_fdb66a6865f2b666).
 
-- [`archive\decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1086)
+- [`archive\decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1473)
 
   Работает так же, как комбинация LZ4_setStreamDecode() с последующим LZ4_decompress_safe_continue(). Однако он не имеет состояния: ему не требуется никакого состояния LZ4_streamDecode_t. Словарь считается стабильным: он должен оставаться доступным и неизмененным во время распаковки. Совет по производительности: скорость декомпрессии можно существенно увеличить, если dst == dictStart + dictSize..
 
-  **Форма вызова [`LZ4_decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1086):**
+  **Форма вызова [`LZ4_decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1473):**
 
   ```lm2
   archive\lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_dstCapacity input_dictStart input_dictSize)
@@ -1057,9 +1057,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_be7ef5ae67e767e7).
 
-- [`archive\decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L12886)
+- [`archive\decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15325)
 
-  **Форма вызова [`ZSTD_decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L12886):**
+  **Форма вызова [`ZSTD_decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15325):**
 
   ```lm2
   archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
@@ -1071,9 +1071,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_3820e06f91e5ef2a).
 
-- [`archive\decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L12966)
+- [`archive\decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L15133)
 
-  **Форма вызова [`ZSTD_decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L12966):**
+  **Форма вызова [`ZSTD_decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L15133):**
 
   ```lm2
   archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
@@ -1085,7 +1085,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_a3ef8128b5314c9a).
 
-- [`archive\decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L13072)
+- [`archive\decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15278)
 
   Распаковка с использованием переваренного словаря. Рекомендуется, когда один и тот же словарь используется несколько раз. Использует предоставленный DDict независимо от словарей, на которые есть ссылки в dctx. Сначала сбрасывается сеанс потоковой передачи @dctx, как и в случае с ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only).
 
@@ -1109,7 +1109,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L13072):**
+  **Форма вызова [`ZSTD_decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15278):**
 
   ```lm2
   archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_ddict)
@@ -1121,11 +1121,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9300c14320bcd1df).
 
-- [`archive\decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L13016)
+- [`archive\decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L15255)
 
   Распаковка с использованием известного словаря. Словарь должен быть идентичен тому, который использовался при сжатии. Примечание. Эта function загружает словарь, что приводит к значительной задержке запуска. Он предназначен для словаря, используемого только один раз. Примечание. При `dict == NULL || dictSize < 8` словарь не используется. Примечание. Сначала сеанс потоковой передачи @dctx сбрасывается, как и в случае с ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only).
 
-  **Форма вызова [`ZSTD_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L13016):**
+  **Форма вызова [`ZSTD_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L15255):**
 
   ```lm2
   archive\zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize)
@@ -1137,11 +1137,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_b3552a02896e9e53).
 
-- [`archive\inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10889)
+- [`archive\inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13008)
 
   Инициализирует словарь распаковки из заданной несжатой последовательности byte. Эту function необходимо вызывать сразу после вызова inflate, если этот вызов вернул Z_NEED_DICT. Словарь, выбранный компрессором, можно определить по значению Adler-32, возвращаемому этим вызовом инфляции. Компрессор и декомпрессор должны использовать один и тот же словарь (см. deflateSetDictionary). Для необработанного расширения эту function можно вызвать в любое время для установки словаря. Если предоставленный словарь меньше окна и в окне уже есть данные, то предоставленный словарь исправит то, что там есть. Приложение должно убедиться, что предоставлен словарь, который использовался для сжатия.
 
-  **Форма вызова [`inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10889):**
+  **Форма вызова [`inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13008):**
 
   ```lm2
   archive\zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
@@ -1153,11 +1153,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_0d3f0be93261f3f3).
 
-- [`archive\inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10609)
+- [`archive\inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13032)
 
   ZEXTERN int ZEXPORT inflateInit2(z_streamp стрм, int windowBits);
 
-  **Форма вызова [`inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10609):**
+  **Форма вызова [`inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13032):**
 
   ```lm2
   archive\zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
@@ -1191,7 +1191,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_03c649b8bd70e8f7).
 
-- [`archive\decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L1817)
+- [`archive\decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L2040)
 
   Эта function декодирования позволяет распаковывать последовательные блоки в режиме "streaming". Отличие от обычных независимых блоков состоит в том, что новым блокам разрешено находить ссылки на предыдущие блоки. Блок представляет собой неделимый объект и должен быть полностью представлен function декомпрессии. LZ4_decompress_safe_continue() принимает только один блок за раз. Он создан по образцу `LZ4_decompress_safe()` и ведет себя аналогично.
 
@@ -1212,7 +1212,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   ). Если эти условия невозможны, сохраните последние 64 КБ декодированных данных в безопасный buffer, где они не могут быть изменены во время распаковки, а затем укажите, где эти данные сохраняются с помощью LZ4_setStreamDecode(), перед распаковкой следующего блока.
 
-  **Форма вызова [`LZ4_decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L1817):**
+  **Форма вызова [`LZ4_decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L2040):**
 
   ```lm2
   archive\lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst input_srcSize input_dstCapacity)
@@ -1224,13 +1224,13 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_b7771acf889e315b).
 
-- [`archive\setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L1779)
+- [`archive\setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2002)
 
   context LZ4_streamDecode_t можно выделить один раз и повторно использовать несколько раз. Используйте эту function, чтобы начать распаковку нового stream блоков. При желании можно установить словарь. Используйте NULL или размер 0 для сброса заказа. Словарь считается стабильным: он должен оставаться доступным и неизмененным во время следующей распаковки.
 
   **Результат:** : 1, если ошибка OK, 0 .
 
-  **Форма вызова [`LZ4_setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L1779):**
+  **Форма вызова [`LZ4_setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2002):**
 
   ```lm2
   archive\lz4\setStreamDecode(input_LZ4_streamDecode input_dictionary input_dictSize)
@@ -1242,7 +1242,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_33fee554de88eff4).
 
-- [`archive\XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L4943)
+- [`archive\XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L6250)
 
   finishMode: имеет смысл только в том случае, если декодирование достигает предела вывода (*destLen). CODER_FINISH_ANY - используйте наименьшее количество входных byte CODER_FINISH_END - читайте маркер EndOfStream после декодирования
 
@@ -1261,7 +1261,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   — Размер заполнения stream не кратен четырем byte.
   Эту ошибку можно получить, если stream xz был завершен и stream содержит другие данные. В этом случае вы можете вызвать function XzUnpacker_GetExtraSize(), чтобы получить реальный размер stream xz.
 
-  **Форма вызова [`XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L4943):**
+  **Форма вызова [`XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L6250):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src input_srcLen input_srcFinished input_finishMode input_status)
@@ -1273,9 +1273,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ac9a919122bc76ea).
 
-- [`archive\XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L4965)
+- [`archive\XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L6209)
 
-  **Форма вызова [`XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L4965):**
+  **Форма вызова [`XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L6209):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -1287,9 +1287,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_9ed6eba5267164cc).
 
-- [`archive\XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L4907)
+- [`archive\XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6187)
 
-  **Форма вызова [`XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L4907):**
+  **Форма вызова [`XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6187):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
@@ -1301,9 +1301,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_adaa4ce9b72ea487).
 
-- [`archive\XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L2939)
+- [`archive\XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L7559)
 
-  **Форма вызова [`XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L2939):**
+  **Форма вызова [`XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L7559):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
@@ -1315,11 +1315,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_8d2bb4d4b69f56ca).
 
-- [`archive\XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L2946)
+- [`archive\XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L7566)
 
   Если вы декодируете полный stream(и) xz, то вы можете вызвать XzUnpacker_IsStreamWasFinished() после успешного XzUnpacker_CodeFull() или после последнего вызова XzUnpacker_Code().
 
-  **Форма вызова [`XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L2946):**
+  **Форма вызова [`XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L7566):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
@@ -1331,11 +1331,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_623bf777b5095345).
 
-- [`archive\XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L6009)
+- [`archive\XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L7489)
 
   для случайного декодирования блоков: XzUnpacker_Init(); установите CXzUnpacker::streamFlags XzUnpacker_PrepareToRandomBlockDecoding() loop { XzUnpacker_Code() XzUnpacker_IsBlockFinished() }
 
-  **Форма вызова [`XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L6009):**
+  **Форма вызова [`XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L7489):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
@@ -1347,9 +1347,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_d97732b5346d8643).
 
-- [`archive\XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L4978)
+- [`archive\XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L6263)
 
-  **Форма вызова [`XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L4978):**
+  **Форма вызова [`XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L6263):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_SetOutBuf(input_p input_outBuf input_outBufSize)
@@ -1361,11 +1361,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_36030e45b47d0a6a).
 
-- [`archive\decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L13442)
+- [`archive\decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L16059)
 
   Инициализируйте безбуферный декодер, чтобы начать новый frame без словаря. parameter декомпрессии необходимо настроить перед вызовом этой function. Вызовите эту function ZSTD_decompressBegin_usingDict() или ZSTD_decompressBegin_usingDDict() перед первым вызовом ZSTD_decompressContinue() для каждого frame, в том числе после ZSTD_DCtx_reset(). Используйте варианты использования словаря, когда фрейму требуется словарь.
 
-  **Форма вызова [`ZSTD_decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L13442):**
+  **Форма вызова [`ZSTD_decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L16059):**
 
   ```lm2
   archive\zstd\decompressBegin(input_dctx)
@@ -1377,11 +1377,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_5274d213365784b7).
 
-- [`archive\decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L13037)
+- [`archive\decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L15218)
 
   Декодируйте следующую часть frame, инициализированного с помощью ZSTD_decompressBegin() или одного из его вариантов использования словаря. Эта function не инициализирует декодер. После завершения frame или сброса сеанса снова инициализируйте декодер, прежде чем вызывать эту function для нового frame.
 
-  **Форма вызова [`ZSTD_decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L13037):**
+  **Форма вызова [`ZSTD_decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L15218):**
 
   ```lm2
   archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -1393,7 +1393,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9c211fad7df28e49).
 
-- [`archive\decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L13138)
+- [`archive\decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L15367)
 
   function потоковой декомпрессии. Вызовите повторно, чтобы использовать весь ввод, обновляя его по мере необходимости. function обновит как входные, так и выходные field `pos`, раскрывая текущее состояние через эти field: - `input.pos < input.size`, остается некоторый ввод, и вызывающий абонент должен предоставить оставшийся ввод при следующем вызове. - `output.pos < output.size`, декодер очищает внутренний output buffer. - `output.pos == output.size`, несброшенные данные потенциально присутствуют во внутренних buffer, проверьте return value ZSTD_decompressStream(), если > 0, вызовите его снова, чтобы сбросить оставшиеся данные на вывод. Примечание. Без дополнительного ввода объем сбрасываемых данных <= ZSTD_BLOCKSIZE_MAX.
 
@@ -1425,7 +1425,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L13138):**
+  **Форма вызова [`ZSTD_decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L15367):**
 
   ```lm2
   archive\zstd\decompressStream(input_zds input_output input_input)
@@ -1437,11 +1437,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_679d14c1ce5224b2).
 
-- [`archive\decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L13096)
+- [`archive\decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L15302)
 
   То же, что ZSTD_decompressStream(), но использует в качестве argument только целочисленные type. Это может быть полезно для связующих из динамических языков, у которых возникают проблемы с обработкой structure, содержащих pointer на memory.
 
-  **Форма вызова [`ZSTD_decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L13096):**
+  **Форма вызова [`ZSTD_decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L15302):**
 
   ```lm2
   archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos)
@@ -1453,11 +1453,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_de82321fd284fd28).
 
-- [`archive\heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L122)
+- [`archive\heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L189)
 
   Сообщите декодеру, что input stream завершен. Если return value — HSDR_FINISH_MORE, выходных данных все равно больше, поэтому вызовите heatshrink_decoder_poll и повторите.
 
-  **Форма вызова [`heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L122):**
+  **Форма вызова [`heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L189):**
 
   ```lm2
   archive\heatshrink\heatshrink_decoder_finish(input_hsd)
@@ -1469,11 +1469,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_0789c79a656d9661).
 
-- [`archive\heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L75)
+- [`archive\heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L125)
 
   Опрос выходных данных декодера, копирование не более byte OUT_BUF_SIZE в OUT_BUF (установка *OUTPUT_SIZE для фактического скопированного объема).
 
-  **Форма вызова [`heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L75):**
+  **Форма вызова [`heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L125):**
 
   ```lm2
   archive\heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf_size input_output_size)
@@ -1485,11 +1485,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_e0f2a470998dfc9c).
 
-- [`archive\heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L58)
+- [`archive\heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L108)
 
   Погрузить не более SIZE byte из IN_BUF в декодер. *INPUT_SIZE указывает, сколько byte было фактически упущено (в случае, если buffer был заполнен).
 
-  **Форма вызова [`heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L58):**
+  **Форма вызова [`heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L108):**
 
   ```lm2
   archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size input_input_size)
@@ -1501,11 +1501,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_91ccb88d82ec9ee1).
 
-- [`archive\inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L10158)
+- [`archive\inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L13388)
 
   inflateBack() выполняет raw inflate с помощью одного вызова, используя интерфейс обратного вызова для ввода и вывода. Это потенциально более эффективно, чем inflate() для приложений файлового ввода-вывода, поскольку позволяет избежать копирования между выводом и скользящим окном, просто делая само окно output buffer. inflate() может работать быстрее на современных CPUs при использовании с большими buffer. inflateBack() доверяет приложению не изменять output buffer, переданный function вывода, по крайней мере, до тех пор, пока inflateBack() не вернет результат.
 
-  **Форма вызова [`inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L10158):**
+  **Форма вызова [`inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L13388):**
 
   ```lm2
   archive\zlib\inflateBackEnd(input_strm)
@@ -1517,9 +1517,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_4a01498f10b76792).
 
-- [`archive\inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L10072)
+- [`archive\inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L13338)
 
-  **Форма вызова [`inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L10072):**
+  **Форма вызова [`inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L13338):**
 
   ```lm2
   archive\zlib\inflateCodesUsed(input_arg1)
@@ -1531,11 +1531,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_d23ff18223153a5e).
 
-- [`archive\inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L10118)
+- [`archive\inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13361)
 
   Пропускает недействительные сжатые данные до тех пор, пока не будет найдена возможная точка полной очистки (см. выше описание дефляции с помощью Z_FULL_FLUSH) или пока не будут пропущены все доступные входные данные. Выход не предусмотрен.
 
-  **Форма вызова [`inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L10118):**
+  **Форма вызова [`inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13361):**
 
   ```lm2
   archive\zlib\inflateCopy(input_dest input_source)
@@ -1547,11 +1547,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_664606b37b67bffc).
 
-- [`archive\inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L10799)
+- [`archive\inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12898)
 
   Эта function аналогична inflateReset, но она также позволяет изменять запросы на перенос и размер окна. parameter windowBits интерпретируется так же, как и для inflateInit2. Если размер окна изменен, то memory, выделенная для окна, освобождается, и при необходимости окно будет перераспределено с помощью function inflate().
 
-  **Форма вызова [`inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L10799):**
+  **Форма вызова [`inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12898):**
 
   ```lm2
   archive\zlib\inflatePrime(input_strm input_bits input_value)
@@ -1563,9 +1563,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_cf96981af11e46b2).
 
-- [`archive\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6786)
+- [`archive\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9981)
 
-  **Форма вызова [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6786):**
+  **Форма вызова [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9981):**
 
   ```lm2
   archive\miniz\inflateEnd(input_pStream)
@@ -1577,11 +1577,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_623881289b95a8ec).
 
-- [`archive\mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6816)
+- [`archive\mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L10011)
 
   Деинициализирует декомпрессор.
 
-  **Форма вызова [`mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6816):**
+  **Форма вызова [`mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L10011):**
 
   ```lm2
   archive\miniz\mz_inflateEnd(input_pStream)
@@ -1593,11 +1593,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_9709811cc931661c).
 
-- [`archive\zlib\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L10166)
+- [`archive\zlib\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13396)
 
   inflate распаковывает как можно больше данных и останавливается, когда input buffer становится пустым или output buffer заполняется. Это может привести к некоторой задержке вывода (чтение входных данных без создания каких-либо выходных данных), за исключением случаев принудительной очистки.
 
-  **Форма вызова [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L10166):**
+  **Форма вызова [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13396):**
 
   ```lm2
   archive\zlib\inflateEnd(input_strm)
@@ -1619,8 +1619,8 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 ```lm2
 Examples:
     usage:
-        @c.heatshrink_decoder: hsd
-        return: c.HSD_finish_res
+        @archive\heatshrink\heatshrink_decoder: hsd
+        return: archive\heatshrink\HSD_finish_res
         run:
             return: archive\heatshrink_decoder_finish(hsd)
 ```
@@ -1646,7 +1646,7 @@ Examples:
 | After the pending-result assertion, synchronously poll and drain the SAME decoder used by this request, respecting produced and consumed byte counts. Publish the resulting one-byte output as a live LMX []u8 array and retain the final finish status for the next observer. Do not poll before the selected finish call. | `[65]` |
 | Read the actual final HSDR_FINISH_DONE result after the preceding drain observer has consumed the pending stream; 0 is the pinned enum ordinal. | `0` |
 
-[Пример LMX](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2#L54) · [Проверка LMX](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2#L79)
+[Пример LMX](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2#L55) · [Проверка LMX](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2#L80)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1661,7 +1661,7 @@ Examples:
 | `srcLen`, `finishMode`, `destLen`, `status`, `flush`, `srcSizePtr`, `dstSizePtr` | Указатели размеров сначала задают доступный вход и выходную ёмкость, затем получают использованные и записанные байты. `finishMode` задаёт требование завершения LZMA, `status` принимает состояние декодера; `flush` выбирает режим обработки zlib/miniz. |
 | `alloc`, `progress`, `pPut_buf_func`, `pPut_buf_user` | Аллокаторы, обработчик прогресса или callback передачи данных. Пользовательское состояние callback передают вместе с обработчиком. |
 
-- [`archive\LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1697)
+- [`archive\LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1922)
 
   Постепенно распаковывает frame LZ4 в предоставленные пользователем buffer.
 
@@ -1674,7 +1674,7 @@ Examples:
   error error code; протестируйте с LZ4F_isError(ret). pointer размера по-прежнему сообщают о byte, израсходованных и произведенных до возникновения ошибки, но созданные byte могут быть недействительными.
   После ошибки dctx не возобновляется: перед повторным использованием вызовите LZ4F_resetDecompressionContext().
 
-  **Форма вызова [`LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1697):**
+  **Форма вызова [`LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1922):**
 
   ```lm2
   archive\lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dOptPtr)
@@ -1694,7 +1694,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_20884cc781464c6c).
 
-- [`archive\decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1040)
+- [`archive\decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1427)
 
   : точный полный размер сжатого блока. : размер buffer назначения (который должен быть уже выделен), предполагается верхняя граница распакованного размера.
 
@@ -1707,7 +1707,7 @@ Examples:
   Реализация может свободно отправлять/хранить/извлекать эту информацию любым наиболее выгодным способом.
   Если вам нужен другой format, объединяющий как сжатые данные, так и их метаданные, рассмотрите возможность использования lz4frame.h.
 
-  **Форма вызова [`LZ4_decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1040):**
+  **Форма вызова [`LZ4_decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1427):**
 
   ```lm2
   archive\lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCapacity)
@@ -1719,7 +1719,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_2624c67b655554ba).
 
-- [`archive\decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1185)
+- [`archive\decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1548)
 
   Распакуйте сжатый блок LZ4 размером 'srcSize' в позиции 'src' в целевой buffer 'dst' размера 'dstCapacity'. Будет декодировано до 'targetOutputSize' byte. function прекращает декодирование при достижении этой цели. Это может быть полезно для повышения производительности, когда требуется только начало блока.
 
@@ -1744,7 +1744,7 @@ Examples:
   Примечание 5: если srcSize равен _larger_, чем сжатый размер блока, то targetOutputSize **должен** быть <= распакованный размер блока.
   В противном случае *произойдет тихое повреждение*.
 
-  **Форма вызова [`LZ4_decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1185):**
+  **Форма вызова [`LZ4_decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1548):**
 
   ```lm2
   archive\lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targetOutputSize input_dstCapacity)
@@ -1756,11 +1756,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_7805f144f9e885f8).
 
-- [`archive\favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L1911)
+- [`archive\favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L2122)
 
   v1.8.2+ (экспериментальная) Опц. parser отдает предпочтение скорости распаковки над степенью сжатия. Применимо только к уровням >= LZ4HC_CLEVEL_OPT_MIN. Настройка сохраняется с помощью LZ4_resetStreamHC_fast() и LZ4_loadDictHC(), а сбрасывается с помощью LZ4_initStreamHC().
 
-  **Форма вызова [`LZ4_favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L1911):**
+  **Форма вызова [`LZ4_favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L2122):**
 
   ```lm2
   archive\lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
@@ -1772,9 +1772,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_191e3f77f1311bfb).
 
-- [`archive\Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3021)
+- [`archive\Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4457)
 
-  **Форма вызова [`Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3021):**
+  **Форма вызова [`Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4457):**
 
   ```lm2
   archive\lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStream input_outDataSize input_finishMode input_inStream input_inProcessed input_isMT input_progress)
@@ -1786,9 +1786,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_69d76e2ac2570be0).
 
-- [`archive\Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L3037)
+- [`archive\Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L4493)
 
-  **Форма вызова [`Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L3037):**
+  **Форма вызова [`Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L4493):**
 
   ```lm2
   archive\lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStreamProcessed)
@@ -1800,9 +1800,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_f776b3e127290b3f).
 
-- [`archive\Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L4163)
+- [`archive\Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5440)
 
-  **Форма вызова [`Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L4163):**
+  **Форма вызова [`Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5440):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -1814,7 +1814,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ad8be639ead7ed24).
 
-- [`archive\Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L4123)
+- [`archive\Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5399)
 
   finishMode: имеет смысл только в том случае, если декодирование достигает предела вывода (*destLen или dicLimit). LZMA_FINISH_ANY -  используйте наименьшее количество входных byte LZMA_FINISH_END - прочтите маркер EndOfStream после декодирования
 
@@ -1825,7 +1825,7 @@ Examples:
   LZMA_STATUS_NEEDS_MORE_INPUT
   SZ_ERROR_DATA - Ошибка данных
 
-  **Форма вызова [`Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L4123):**
+  **Форма вызова [`Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5399):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
@@ -1837,9 +1837,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_33284b84197f5bcf).
 
-- [`archive\Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L4141)
+- [`archive\Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5418)
 
-  **Форма вызова [`Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L4141):**
+  **Форма вызова [`Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5418):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen input_checkFinishBlock)
@@ -1851,7 +1851,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_af80a79fc8a3bcc2).
 
-- [`archive\Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L3897)
+- [`archive\Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L5200)
 
   finishMode: имеет смысл только в том случае, если декодирование достигает предела вывода (*destLen). LZMA_FINISH_ANY - используйте наименьшее количество входных byte LZMA_FINISH_END - читайте маркер EndOfStream после декодирования
 
@@ -1861,7 +1861,7 @@ Examples:
   LZMA_STATUS_NOT_FINISHED
   SZ_ERROR_DATA - Ошибка данных SZ_ERROR_MEM — Ошибка memory allocation SZ_ERROR_UNSUPPORTED — Неподдерживаемые свойства SZ_ERROR_INPUT_EOF — Требуется больше byte во input buffer (src).
 
-  **Форма вызова [`Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L3897):**
+  **Форма вызова [`Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L5200):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen input_prop input_finishMode input_status input_alloc)
@@ -1873,11 +1873,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b8abfc8ac2ef4898).
 
-- [`archive\Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3868)
+- [`archive\Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5170)
 
   Lzma86_Decode: In: dest — выходные данные destLen — размер выходных данных src — входные данные srcLen — размер входных данных Out: destLen — размер обработанных выходных данных srcLen — размер обработанных входных данных Код возврата: SZ_OK - OK SZ_ERROR_DATA - Ошибка данных SZ_ERROR_MEM — memory allocation ошибка SZ_ERROR_UNSUPPORTED - неподдерживаемый файл SZ_ERROR_INPUT_EOF - ему нужно больше byte во input buffer
 
-  **Форма вызова [`Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3868):**
+  **Форма вызова [`Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5170):**
 
   ```lm2
   archive\lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
@@ -1889,11 +1889,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b1342c6a681d7eaa).
 
-- [`archive\LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L4256)
+- [`archive\LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5509)
 
   Это zlib-подобный интерфейс. См. описание LzmaDec_DecodeToDic для получения информации о STEPS и возвращаемых результатах, но вы должны использовать LzmaDec_DecodeToBuf вместо LzmaDec_DecodeToDic, и вам не нужно работать с переменными CLzmaDec вручную.
 
-  **Форма вызова [`LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L4256):**
+  **Форма вызова [`LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5509):**
 
   ```lm2
   archive\lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -1905,7 +1905,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ee6c3eba5faf4fa7).
 
-- [`archive\LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L4204)
+- [`archive\LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5483)
 
   LzmaDec_DecodeToDic
 
@@ -1917,7 +1917,7 @@ Examples:
   LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK
   SZ_ERROR_DATA - Ошибка данных SZ_ERROR_FAIL — некоторая непредвиденная ошибка: внутренняя ошибка кода, повреждение memory или аппаратный сбой.
 
-  **Форма вызова [`LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L4204):**
+  **Форма вызова [`LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5483):**
 
   ```lm2
   archive\lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
@@ -1929,7 +1929,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ab84a067825a1aa5).
 
-- [`archive\LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L3928)
+- [`archive\LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L5233)
 
   LzmaDecode
 
@@ -1941,7 +1941,7 @@ Examples:
   SZ_ERROR_DATA - Ошибка данных SZ_ERROR_MEM — Ошибка memory allocation SZ_ERROR_UNSUPPORTED — Неподдерживаемые свойства SZ_ERROR_INPUT_EOF — Требуется больше byte во input buffer (src).
   SZ_ERROR_FAIL — некоторая непредвиденная ошибка: внутренняя ошибка кода, повреждение memory или аппаратный сбой.
 
-  **Форма вызова [`LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L3928):**
+  **Форма вызова [`LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L5233):**
 
   ```lm2
   archive\lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen input_propData input_propSize input_finishMode input_status input_alloc)
@@ -1953,11 +1953,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_10053ab7084b6456).
 
-- [`archive\MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L5703)
+- [`archive\MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L7183)
 
   MtDec_Code() возвращает: SZ_OK - в большинстве случаев MY_SRes_HRESULT_FROM_WRes(WRes_error) - в случае неожиданной ошибки в function обработки потоков.
 
-  **Форма вызова [`MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L5703):**
+  **Форма вызова [`MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L7183):**
 
   ```lm2
   archive\lzma_sdk\MtDec_Code(input_p)
@@ -1969,9 +1969,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_53230e60128dc070).
 
-- [`archive\MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5729)
+- [`archive\MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7209)
 
-  **Форма вызова [`MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5729):**
+  **Форма вызова [`MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7209):**
 
   ```lm2
   archive\lzma_sdk\MtDec_Construct(input_p)
@@ -1983,9 +1983,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_721336b99185d769).
 
-- [`archive\MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5734)
+- [`archive\MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7214)
 
-  **Форма вызова [`MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5734):**
+  **Форма вызова [`MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7214):**
 
   ```lm2
   archive\lzma_sdk\MtDec_Destruct(input_p)
@@ -1997,9 +1997,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_75ecb90ac962c66b).
 
-- [`archive\MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L5721)
+- [`archive\MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L7201)
 
-  **Форма вызова [`MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L5721):**
+  **Форма вызова [`MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L7201):**
 
   ```lm2
   archive\lzma_sdk\MtDec_GetCrossBuff(input_p)
@@ -2011,9 +2011,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_756fca6f956a5b3c).
 
-- [`archive\MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L5712)
+- [`archive\MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L7192)
 
-  **Форма вызова [`MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L5712):**
+  **Форма вызова [`MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L7192):**
 
   ```lm2
   archive\lzma_sdk\MtDec_PrepareRead(input_p)
@@ -2025,9 +2025,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_bf4c6e3472bfa8b7).
 
-- [`archive\MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L4415)
+- [`archive\MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L5695)
 
-  **Форма вызова [`MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L4415):**
+  **Форма вызова [`MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L5695):**
 
   ```lm2
   archive\lzma_sdk\MtDec_Read(input_p input_inLim)
@@ -2039,9 +2039,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_288615ba6cf109fe).
 
-- [`archive\Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L5777)
+- [`archive\Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7257)
 
-  **Форма вызова [`Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L5777):**
+  **Форма вызова [`Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7257):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
@@ -2053,11 +2053,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_245f2256db21757c).
 
-- [`archive\Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L5783)
+- [`archive\Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7263)
 
   Z7_FORCE_INLINE статический
 
-  **Форма вызова [`Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L5783):**
+  **Форма вызова [`Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7263):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
@@ -2069,9 +2069,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_85c270961063ece7).
 
-- [`archive\SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L3595)
+- [`archive\SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L6565)
 
-  **Форма вызова [`SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L3595):**
+  **Форма вызова [`SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L6565):**
 
   ```lm2
   archive\lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_startPos input_outBuffer input_outSize input_allocMain)
@@ -2083,11 +2083,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_370a7833effae010).
 
-- [`archive\XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3207)
+- [`archive\XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4664)
 
   XzDecMt_Decode() SRes: это комбинированный результат декодирования. Он также равен stat->CombinedRes.
 
-  **Форма вызова [`XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3207):**
+  **Форма вызова [`XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4664):**
 
   ```lm2
   archive\lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_finishMode input_outStream input_inStream input_stat input_isMT input_progress)
@@ -2099,7 +2099,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_299ee1d125f40022).
 
-- [`archive\decompress`](../../docs/core_catalog/bindings/archive.lm2#L12174)
+- [`archive\decompress`](../../docs/core_catalog/bindings/archive.lm2#L15636)
 
   `compressedSize` : должен иметь размер _exact_ некоторого количества сжатых и/или пропускаемых frame. С помощью этого method можно одновременно распаковать несколько сжатых frame. Результатом будет объединение всех распакованных frame подряд. `dstCapacity` — это верхняя граница originalSize для регенерации. Распакованный размер первого frame можно извлечь с помощью ZSTD_getFrameContentSize(). Если максимальная верхняя граница неизвестна, лучше использовать потоковый режим для распаковки данных.
 
@@ -2126,7 +2126,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_decompress`](../../docs/core_catalog/bindings/archive.lm2#L12174):**
+  **Форма вызова [`ZSTD_decompress`](../../docs/core_catalog/bindings/archive.lm2#L15636):**
 
   ```lm2
   archive\zstd\decompress(input_dst input_dstCapacity input_src input_compressedSize)
@@ -2146,11 +2146,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_bf8b1a4f34d984b4).
 
-- [`archive\decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13049)
+- [`archive\decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15230)
 
   То же, что и ZSTD_decompress(), требует выделенного ZSTD_DCtx. Совместим с липкими parameter (см. ниже). Сначала сбрасывается сеанс потоковой передачи @dctx, как и в случае с ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only). См. ZSTD_DCtx_refPrefix(), чтобы узнать о влиянии на ссылочный префикс.
 
-  **Форма вызова [`ZSTD_decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13049):**
+  **Форма вызова [`ZSTD_decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15230):**
 
   ```lm2
   archive\zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -2162,13 +2162,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_bfaccc708e5dbecf).
 
-- [`archive\decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L11725)
+- [`archive\decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L14254)
 
   Zstd поддерживает декомпрессию на месте, при которой входной и output buffer перекрываются. В этом случае размер output buffer должен быть не менее (Margin + Output_Size) byte, а input buffer должен находиться в конце output buffer.
 
   **Результат:** Запас декомпрессии или ошибка, которую можно проверить с помощью ZSTD_isError().
 
-  **Форма вызова [`ZSTD_decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L11725):**
+  **Форма вызова [`ZSTD_decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L14254):**
 
   ```lm2
   archive\zstd\decompressionMargin(input_src input_srcSize)
@@ -2180,11 +2180,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_e6c5d428dab7e149).
 
-- [`archive\inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L10585)
+- [`archive\inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L12773)
 
   strm предоставляет function распределения memory и оконный buffer при вводе, а также предоставляет информацию о неиспользуемом вводе при возврате. Для возврата Z_DATA_ERROR strm также выдаст сообщение об ошибке.
 
-  **Форма вызова [`inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L10585):**
+  **Форма вызова [`inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L12773):**
 
   ```lm2
   archive\zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
@@ -2196,11 +2196,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_57021f75b7730042).
 
-- [`archive\inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L10565)
+- [`archive\inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12753)
 
   Эта function возвращает два значения: одно в младших bit 16 return value, а другое в оставшихся старших bit, полученных путем сдвига return value вниз по bit 16. Если верхнее значение — -1, а нижнее — ноль, то inflate() в данный момент декодирует информацию за пределами блока. Если верхнее значение равно -1, а нижнее значение не равно нулю, то inflate находится в середине сохраненного блока, при этом нижнее значение равно количеству byte из входных данных, оставшихся для копирования. Если верхнее значение не -1, то это количество bit назад от текущей позиции bit на входе кода (литерала или пары длина/расстояние), обрабатываемого в данный момент. В этом случае нижнее значение — это количество byte, уже отправленных для этого кода.
 
-  **Форма вызова [`inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L10565):**
+  **Форма вызова [`inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12753):**
 
   ```lm2
   archive\zlib\inflateGetHeader(input_strm input_head)
@@ -2212,11 +2212,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_05da648a2748092c).
 
-- [`archive\inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L10131)
+- [`archive\inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L13424)
 
   Эта function вставляет bit во input stream инфляции. Цель состоит в том, чтобы использовать inflatePrime(), чтобы начать раздувание с битовой позиции в середине byte. Предоставленные bit будут использоваться до использования любых byte из next_in. Эту function следует использовать с необработанным выполнением инфляции перед первым вызовом function inflate(), после inflateInit2() или inflateReset(). Его также можно использовать после того, как возврат inflate() указывает на конец блока или заголовка deflate при использовании Z_BLOCK. bit должны быть меньше или равны 16, и что многие из младших bit значения будут вставлены во входные данные. Остальные bit значения могут быть ненулевыми и будут игнорироваться.
 
-  **Форма вызова [`inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L10131):**
+  **Форма вызова [`inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L13424):**
 
   ```lm2
   archive\zlib\inflateMark(input_strm)
@@ -2228,11 +2228,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_b68b4064ff145a96).
 
-- [`archive\inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L10181)
+- [`archive\inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L13411)
 
   Возвращает скользящий словарь, поддерживаемый функцией инфляции. dictLength установлено на количество byte в словаре, и это количество byte копируется в словарь. словарь должен иметь достаточно места, где byte 32768 всегда достаточно. Если inflateGetDictionary() вызывается со словарем, равным Z_NULL, то возвращается только длина словаря и ничего не копируется. Аналогично, если dictLength равен Z_NULL, то он не установлен.
 
-  **Форма вызова [`inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L10181):**
+  **Форма вызова [`inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L13411):**
 
   ```lm2
   archive\zlib\inflateSync(input_strm)
@@ -2244,11 +2244,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_ee375976dbb4d324).
 
-- [`archive\inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L10095)
+- [`archive\inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L13329)
 
   Возвращает true, если function inflate в данный момент находится в конце блока, сгенерированного Z_SYNC_FLUSH или Z_FULL_FLUSH. Эта function используется одной реализацией PPP для обеспечения дополнительной проверки безопасности. PPP использует Z_SYNC_FLUSH, но удаляет byte длины результирующего пустого сохраненного блока. При распаковке PPP проверяет, что в конце входного packet inflate ожидает byte этой длины.
 
-  **Форма вызова [`inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L10095):**
+  **Форма вызова [`inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L13329):**
 
   ```lm2
   archive\zlib\inflateSyncPoint(input_arg1)
@@ -2260,9 +2260,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_3278cf11cf1a5cda).
 
-- [`archive\inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L10666)
+- [`archive\inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L12785)
 
-  **Форма вызова [`inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L10666):**
+  **Форма вызова [`inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L12785):**
 
   ```lm2
   archive\zlib\inflateUndermine(input_arg1 input_arg2)
@@ -2274,9 +2274,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_9bb0967a4b8064e8).
 
-- [`archive\inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L10672)
+- [`archive\inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L12791)
 
-  **Форма вызова [`inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L10672):**
+  **Форма вызова [`inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L12791):**
 
   ```lm2
   archive\zlib\inflateValidate(input_arg1 input_arg2)
@@ -2288,9 +2288,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_473ff69ba9e1e63f).
 
-- [`archive\inflate`](../../docs/core_catalog/bindings/archive.lm2#L7239)
+- [`archive\inflate`](../../docs/core_catalog/bindings/archive.lm2#L8703)
 
-  **Форма вызова [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L7239):**
+  **Форма вызова [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L8703):**
 
   ```lm2
   archive\miniz\inflate(input_pStream input_flush)
@@ -2302,11 +2302,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_cd94906b923cea9d).
 
-- [`archive\mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L7255)
+- [`archive\mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L8726)
 
   с большим количеством входных данных или с большим количеством места в output buffer (кроме случаев использования декомпрессии однократного вызова, описанной выше).
 
-  **Форма вызова [`mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L7255):**
+  **Форма вызова [`mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L8726):**
 
   ```lm2
   archive\miniz\mz_inflate(input_pStream input_flush)
@@ -2318,11 +2318,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_0a7f37cc739377f8).
 
-- [`archive\tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L8331)
+- [`archive\tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L9828)
 
   Это универсальный API, т. е. его можно использовать в качестве строительного блока для создания любого желаемого более высокого уровня декомпрессии API. В предельном случае его можно вызывать один раз для каждого ввода или вывода byte.
 
-  **Форма вызова [`tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L8331):**
+  **Форма вызова [`tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L9828):**
 
   ```lm2
   archive\miniz\tinfl_decompress(input_r input_pIn_buf_next input_pIn_buf_size input_pOut_buf_start input_pOut_buf_next input_pOut_buf_size input_decomp_flags)
@@ -2334,9 +2334,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_226335b40e2a1184).
 
-- [`archive\tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7045)
+- [`archive\tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L8610)
 
-  **Форма вызова [`tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7045):**
+  **Форма вызова [`tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L8610):**
 
   ```lm2
   archive\miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -2348,11 +2348,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_b0f0f190f13e9c21).
 
-- [`archive\tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7108)
+- [`archive\tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8658)
 
   Вызывающий должен вызвать mz_free() для возвращенного блока, когда он больше не нужен.
 
-  **Форма вызова [`tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7108):**
+  **Форма вызова [`tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8658):**
 
   ```lm2
   archive\miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
@@ -2364,11 +2364,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_09ce39c7fe43d743).
 
-- [`archive\tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7412)
+- [`archive\tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8907)
 
   Возвращает TINFL_DECOMPRESS_MEM_TO_MEM_FAILED в случае неудачи или количество byte, записанных в случае успеха.
 
-  **Форма вызова [`tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7412):**
+  **Форма вызова [`tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8907):**
 
   ```lm2
   archive\miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
@@ -2380,7 +2380,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_5dc36e2519671f9d).
 
-- [`archive\zlib\inflate`](../../docs/core_catalog/bindings/archive.lm2#L10706)
+- [`archive\zlib\inflate`](../../docs/core_catalog/bindings/archive.lm2#L12825)
 
   ZEXTERN int ZEXPORT inflateInit(z_streamp стрм);
 
@@ -2407,7 +2407,7 @@ Examples:
   обеспечивает эффект, описанный в zlib.h для Z_FINISH, когда доступен весь input stream.  Таким образом, единственное, что на самом деле делает parameter flush:
   если для flush установлено значение Z_FINISH, функция inflate() не может вернуть Z_OK.  Вместо этого он вернет Z_BUF_ERROR, если он не достиг конца stream.
 
-  **Форма вызова [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L10706):**
+  **Форма вызова [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L12825):**
 
   ```lm2
   archive\zlib\inflate(input_strm input_flush)
@@ -2419,14 +2419,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_a554bff72fc1c357).
 
-- [`archive\LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L3658)
+- [`archive\LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L6589)
 
   LzmaUncompress -------------- In: dest - buffer выходных данных destLen - размер buffer выходных данных src - входные данные srcLen - размер входных данных Out: destLen - размер обработанных выходных данных srcLen - размер обработанных входных данных
 
   **Результат:** SZ_OK                - OK
   SZ_ERROR_DATA        - Ошибка данных SZ_ERROR_MEM — ошибка memory allocation SZ_ERROR_UNSUPPORTED — неподдерживаемые свойства SZ_ERROR_INPUT_EOF — требуется больше byte во input buffer (src)
 
-  **Форма вызова [`LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L3658):**
+  **Форма вызова [`LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L6589):**
 
   ```lm2
   archive\lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen input_props input_propsSize)

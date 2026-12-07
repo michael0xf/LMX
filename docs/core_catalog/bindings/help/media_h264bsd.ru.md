@@ -13,15 +13,17 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.i32` | — |
+| `a` | `i32` | — |
+
+**Тип результата LMX:** `i32`.
 
 ```c
 i32 abs ( i32 a )
 ```
 
-**Native result:** `i32`.
+**Нативный результат:** `i32`.
 
-**Форма вызова [`abs`](../video.lm2#L16):**
+**Форма вызова [`abs`](../video.lm2#L96):**
 
 ```lm2
 video\h264bsd\abs(input_a)
@@ -41,17 +43,19 @@ video\h264bsd\abs(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.i32` | — |
-| `y` | `c.i32` | — |
-| `z` | `c.i32` | — |
+| `x` | `i32` | — |
+| `y` | `i32` | — |
+| `z` | `i32` | — |
+
+**Тип результата LMX:** `i32`.
 
 ```c
 i32 clip ( i32 x , i32 y , i32 z )
 ```
 
-**Native result:** `i32`.
+**Нативный результат:** `i32`.
 
-**Форма вызова [`clip`](../video.lm2#L29):**
+**Форма вызова [`clip`](../video.lm2#L109):**
 
 ```lm2
 video\h264bsd\clip(input_x input_y input_z)
@@ -71,9 +75,11 @@ video\h264bsd\clip(input_x input_y input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `ppsId` | `c.u32` | — |
-| `isIdr` | `c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `ppsId` | `u32` | — |
+| `isIdr` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdActivateParamSets ( storage_t * pStorage , u32 ppsId , u32 isIdr )
@@ -99,7 +105,7 @@ isIdr           , указывающий, является ли изображе
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdActivateParamSets`](../video.lm2#L644):**
+**Форма вызова [`h264bsdActivateParamSets`](../video.lm2#L838):**
 
 ```lm2
 video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
@@ -117,11 +123,13 @@ video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `@storage_t`.
+
 ```c
 storage_t * h264bsdAlloc ( )
 ```
 
-**Native result:** `storage_t *`.
+**Нативный результат:** `storage_t *`.
 
 **Форма вызова `h264bsdAlloc`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -137,7 +145,9 @@ storage_t * h264bsdAlloc ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | — |
+
+**Тип результата LMX:** `@u8`.
 
 ```c
 u8 * h264bsdAllocateDpbImage ( dpbStorage_t * dpb )
@@ -154,7 +164,7 @@ function выделения memory для изображения. Эта functio
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdAllocateDpbImage`](../video.lm2#L1596):**
+**Форма вызова [`h264bsdAllocateDpbImage`](../video.lm2#L1734):**
 
 ```lm2
 video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
@@ -172,10 +182,12 @@ video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `@c.strmData_t` | — |
-| `nuNext` | `@c.nalUnit_t` | — |
-| `storage` | `@c.storage_t` | — |
-| `accessUnitBoundaryFlag` | `@c.u32` | — |
+| `strm` | `@strmData_t` | — |
+| `nuNext` | `@nalUnit_t` | — |
+| `storage` | `@storage_t` | — |
+| `accessUnitBoundaryFlag` | `@u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdCheckAccessUnitBoundary ( strmData_t * strm , nalUnit_t * nuNext , storage_t * storage , u32 * accessUnitBoundaryFlag )
@@ -208,7 +220,7 @@ accessUnitBoundaryFlag здесь сохраняется результат, TRU
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckAccessUnitBoundary`](../video.lm2#L957):**
+**Форма вызова [`h264bsdCheckAccessUnitBoundary`](../video.lm2#L928):**
 
 ```lm2
 video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
@@ -226,11 +238,13 @@ video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_stora
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
-| `nalUnitType` | `c.nalUnitType_e` | — |
-| `picOrderPresentFlag` | `c.u32` | — |
-| `deltaPicOrderCnt` | `@c.i32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `nalUnitType` | `nalUnitType_e` | — |
+| `picOrderPresentFlag` | `u32` | — |
+| `deltaPicOrderCnt` | `@i32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdCheckDeltaPicOrderCnt ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , u32 picOrderPresentFlag , i32 * deltaPicOrderCnt )
@@ -256,7 +270,7 @@ nalUnitType             type текущего модуля NAL picOrderPresentFl
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckDeltaPicOrderCnt`](../video.lm2#L1008):**
+**Форма вызова [`h264bsdCheckDeltaPicOrderCnt`](../video.lm2#L1017):**
 
 ```lm2
 video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
@@ -274,10 +288,12 @@ video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
-| `nalUnitType` | `c.nalUnitType_e` | — |
-| `deltaPicOrderCntBottom` | `@c.i32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `nalUnitType` | `nalUnitType_e` | — |
+| `deltaPicOrderCntBottom` | `@i32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdCheckDeltaPicOrderCntBottom ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , i32 * deltaPicOrderCntBottom )
@@ -302,7 +318,7 @@ nalUnitType      текущего модуля NAL.
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckDeltaPicOrderCntBottom`](../video.lm2#L1027):**
+**Форма вызова [`h264bsdCheckDeltaPicOrderCntBottom`](../video.lm2#L977):**
 
 ```lm2
 video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
@@ -320,9 +336,11 @@ video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParam
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `maxFrameNum` | `c.u32` | — |
-| `frameNum` | `@c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `maxFrameNum` | `u32` | — |
+| `frameNum` | `@u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdCheckFrameNum ( strmData_t * pStrmData , u32 maxFrameNum , u32 * frameNum )
@@ -345,7 +363,7 @@ pStrmData pointer на structure данных stream maxFrameNum
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckFrameNum`](../video.lm2#L867):**
+**Форма вызова [`h264bsdCheckFrameNum`](../video.lm2#L1232):**
 
 ```lm2
 video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
@@ -363,10 +381,12 @@ video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frame
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
-| `frameNum` | `c.u32` | — |
-| `isRefPic` | `c.u32` | — |
-| `gapsAllowed` | `c.u32` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `frameNum` | `u32` | — |
+| `isRefPic` | `u32` | — |
+| `gapsAllowed` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdCheckGapsInFrameNum ( dpbStorage_t * dpb , u32 frameNum , u32 isRefPic , u32 gapsAllowed )
@@ -389,7 +409,7 @@ dpb 'buffer', возможно, изменен путем вставки нес�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckGapsInFrameNum`](../video.lm2#L200):**
+**Форма вызова [`h264bsdCheckGapsInFrameNum`](../video.lm2#L277):**
 
 ```lm2
 video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
@@ -407,10 +427,12 @@ video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `maxFrameNum` | `c.u32` | — |
-| `nalUnitType` | `c.nalUnitType_e` | — |
-| `idrPicId` | `@c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `maxFrameNum` | `u32` | — |
+| `nalUnitType` | `nalUnitType_e` | — |
+| `idrPicId` | `@u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdCheckIdrPicId ( strmData_t * pStrmData , u32 maxFrameNum , nalUnitType_e nalUnitType , u32 * idrPicId )
@@ -434,7 +456,7 @@ nalUnitType     type текущего модуля NAL
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckIdrPicId`](../video.lm2#L850):**
+**Форма вызова [`h264bsdCheckIdrPicId`](../video.lm2#L1215):**
 
 ```lm2
 video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
@@ -452,10 +474,12 @@ video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUn
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
-| `nalUnitType` | `c.nalUnitType_e` | — |
-| `picOrderCntLsb` | `@c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `nalUnitType` | `nalUnitType_e` | — |
+| `picOrderCntLsb` | `@u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdCheckPicOrderCntLsb ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , u32 * picOrderCntLsb )
@@ -479,7 +503,7 @@ nalUnitType      текущего модуля NAL.
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckPicOrderCntLsb`](../video.lm2#L1046):**
+**Форма вызова [`h264bsdCheckPicOrderCntLsb`](../video.lm2#L996):**
 
 ```lm2
 video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
@@ -497,8 +521,10 @@ video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `ppsId` | `@c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `ppsId` | `@u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdCheckPpsId ( strmData_t * pStrmData , u32 * ppsId )
@@ -521,7 +547,7 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckPpsId`](../video.lm2#L1139):**
+**Форма вызова [`h264bsdCheckPpsId`](../video.lm2#L1110):**
 
 ```lm2
 video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
@@ -539,11 +565,13 @@ video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `noOutputOfPriorPicsFlag` | `@c.u32` | — |
-| `pStrmData` | `c.lmx_media_h264bsd_readonly_strmData_t_2afada3e0c` | — |
-| `pSeqParamSet` | `c.lmx_media_h264bsd_readonly_seqParamSet_t_3352924985` | — |
-| `pPicParamSet` | `c.lmx_media_h264bsd_readonly_picParamSet_t_fd5f30836e` | — |
-| `nalUnitType` | `c.nalUnitType_e` | — |
+| `noOutputOfPriorPicsFlag` | `@u32` | — |
+| `pStrmData` | `@const_strmData_t` | — |
+| `pSeqParamSet` | `@const_seqParamSet_t` | — |
+| `pPicParamSet` | `@const_picParamSet_t` | — |
+| `nalUnitType` | `nalUnitType_e` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdCheckPriorPicsFlag ( u32 * noOutputOfPriorPicsFlag , const strmData_t * pStrmData , const seqParamSet_t * pSeqParamSet , const picParamSet_t * pPicParamSet , nalUnitType_e nalUnitType )
@@ -551,9 +579,9 @@ u32 h264bsdCheckPriorPicsFlag ( u32 * noOutputOfPriorPicsFlag , const strmData_t
 
 lint -e715 отключить информацию о lint nalUnitType не упоминается
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdCheckPriorPicsFlag`](../video.lm2#L1220):**
+**Форма вызова [`h264bsdCheckPriorPicsFlag`](../video.lm2#L1251):**
 
 ```lm2
 video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
@@ -571,11 +599,13 @@ video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
-| `pPicParamSet` | `@c.picParamSet_t` | — |
-| `nalUnitType` | `c.nalUnitType_e` | — |
-| `redundantPicCnt` | `@c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `pPicParamSet` | `@picParamSet_t` | — |
+| `nalUnitType` | `nalUnitType_e` | — |
+| `redundantPicCnt` | `@u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdCheckRedundantPicCnt ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , picParamSet_t * pPicParamSet , nalUnitType_e nalUnitType , u32 * redundantPicCnt )
@@ -601,7 +631,7 @@ redundantPicCnt — сюда записывается значение.
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckRedundantPicCnt`](../video.lm2#L1067):**
+**Форма вызова [`h264bsdCheckRedundantPicCnt`](../video.lm2#L1038):**
 
 ```lm2
 video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
@@ -619,7 +649,9 @@ video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdCheckValidParamSets ( storage_t * pStorage )
@@ -639,7 +671,7 @@ pStorage pointer на structure хранения
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckValidParamSets`](../video.lm2#L1659):**
+**Форма вызова [`h264bsdCheckValidParamSets`](../video.lm2#L1797):**
 
 ```lm2
 video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
@@ -657,16 +689,18 @@ video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMbLayer` | `@c.macroblockLayer_t` | — |
-| `size` | `c.u32` | — |
+| `pMbLayer` | `@macroblockLayer_t` | — |
+| `size` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdClearMbLayer ( macroblockLayer_t * pMbLayer , u32 size )
 ```
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdClearMbLayer`](../video.lm2#L402):**
+**Форма вызова [`h264bsdClearMbLayer`](../video.lm2#L433):**
 
 ```lm2
 video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
@@ -686,8 +720,10 @@ video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSps1` | `@c.seqParamSet_t` | — |
-| `pSps2` | `@c.seqParamSet_t` | — |
+| `pSps1` | `@seqParamSet_t` | — |
+| `pSps2` | `@seqParamSet_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdCompareSeqParamSets ( seqParamSet_t * pSps1 , seqParamSet_t * pSps2 )
@@ -708,9 +744,9 @@ pSps1 pointer на набор parameter последовательности pSp
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdCompareSeqParamSets`](../video.lm2#L1646):**
+**Форма вызова [`h264bsdCompareSeqParamSets`](../video.lm2#L1784):**
 
 ```lm2
 video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
@@ -728,8 +764,8 @@ video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `sliceGroupChangeCycle` | `c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `sliceGroupChangeCycle` | `u32` | — |
 
 ```c
 void h264bsdComputeSliceGroupMap ( storage_t * pStorage , u32 sliceGroupChangeCycle )
@@ -752,7 +788,7 @@ pStorage pointer на structure хранения sliceGroupChangeCycle
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdComputeSliceGroupMap`](../video.lm2#L626):**
+**Форма вызова [`h264bsdComputeSliceGroupMap`](../video.lm2#L820):**
 
 ```lm2
 video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
@@ -770,9 +806,11 @@ video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeC
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `currImage` | `@c.image_t` | — |
-| `sliceType` | `c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `currImage` | `@image_t` | — |
+| `sliceType` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdConceal ( storage_t * pStorage , image_t * currImage , u32 sliceType )
@@ -814,7 +852,7 @@ pStorage pointer на structure хранения currImage pointer на теку
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdConceal`](../video.lm2#L660):**
+**Форма вызова [`h264bsdConceal`](../video.lm2#L635):**
 
 ```lm2
 video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
@@ -832,10 +870,10 @@ video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `data` | `@c.u8` | — |
-| `pOutput` | `@c.u32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `data` | `@u8` | — |
+| `pOutput` | `@u32` | — |
 
 ```c
 void h264bsdConvertToBGRA ( u32 width , u32 height , u8 * data , u32 * pOutput )
@@ -863,7 +901,7 @@ pOutput pointer на buffer, куда будут записаны данные B
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdConvertToBGRA`](../video.lm2#L145):**
+**Форма вызова [`h264bsdConvertToBGRA`](../video.lm2#L1619):**
 
 ```lm2
 video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
@@ -881,10 +919,10 @@ video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `data` | `@c.u8` | — |
-| `pOutput` | `@c.u32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `data` | `@u8` | — |
+| `pOutput` | `@u32` | — |
 
 ```c
 void h264bsdConvertToRGBA ( u32 width , u32 height , u8 * data , u32 * pOutput )
@@ -912,7 +950,7 @@ pOutput pointer на buffer, куда будут записаны данные R
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdConvertToRGBA`](../video.lm2#L155):**
+**Форма вызова [`h264bsdConvertToRGBA`](../video.lm2#L1629):**
 
 ```lm2
 video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
@@ -930,10 +968,10 @@ video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `data` | `@c.u8` | — |
-| `pOutput` | `@c.u32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `data` | `@u8` | — |
+| `pOutput` | `@u32` | — |
 
 ```c
 void h264bsdConvertToYCbCrA ( u32 width , u32 height , u8 * data , u32 * pOutput )
@@ -960,7 +998,7 @@ pOutput pointer на buffer, куда будут записаны данные Y
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdConvertToYCbCrA`](../video.lm2#L165):**
+**Форма вызова [`h264bsdConvertToYCbCrA`](../video.lm2#L1639):**
 
 ```lm2
 video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
@@ -978,8 +1016,10 @@ video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.u32` | — |
-| `length` | `c.u32` | — |
+| `value` | `u32` | — |
+| `length` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdCountLeadingZeros ( u32 value , u32 length )
@@ -1002,7 +1042,7 @@ u32 h264bsdCountLeadingZeros ( u32 value , u32 length )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCountLeadingZeros`](../video.lm2#L128):**
+**Форма вызова [`h264bsdCountLeadingZeros`](../video.lm2#L2088):**
 
 ```lm2
 video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
@@ -1020,12 +1060,12 @@ video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `croppingFlag` | `@c.u32` | — |
-| `left` | `@c.u32` | — |
-| `width` | `@c.u32` | — |
-| `top` | `@c.u32` | — |
-| `height` | `@c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `croppingFlag` | `@u32` | — |
+| `left` | `@u32` | — |
+| `width` | `@u32` | — |
+| `top` | `@u32` | — |
+| `height` | `@u32` | — |
 
 ```c
 void h264bsdCroppingParams ( storage_t * pStorage , u32 * croppingFlag , u32 * left , u32 * width , u32 * top , u32 * height )
@@ -1048,7 +1088,7 @@ croppingFlag flag, указывающий, присутствуют ли зде�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCroppingParams`](../video.lm2#L784):**
+**Форма вызова [`h264bsdCroppingParams`](../video.lm2#L759):**
 
 ```lm2
 video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
@@ -1066,11 +1106,13 @@ video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `byteStrm` | `@c.u8` | — |
-| `len` | `c.u32` | — |
-| `picId` | `c.u32` | — |
-| `readBytes` | `@c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `byteStrm` | `@u8` | — |
+| `len` | `u32` | — |
+| `picId` | `u32` | — |
+| `readBytes` | `@u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdDecode ( storage_t * pStorage , u8 * byteStrm , u32 len , u32 picId , u32 * readBytes )
@@ -1095,7 +1137,7 @@ readBytes Здесь хранится количество byte, прочита�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecode`](../video.lm2#L807):**
+**Форма вызова [`h264bsdDecode`](../video.lm2#L782):**
 
 ```lm2
 video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
@@ -1113,9 +1155,11 @@ video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `value` | `@c.u32` | — |
-| `isIntra` | `c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `value` | `@u32` | — |
+| `isIntra` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdDecodeExpGolombMapped ( strmData_t * pStrmData , u32 * value , u32 isIntra )
@@ -1138,7 +1182,7 @@ pStrmData pointer на structure данных stream. isIntra flag, указыв
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeExpGolombMapped`](../video.lm2#L1186):**
+**Форма вызова [`h264bsdDecodeExpGolombMapped`](../video.lm2#L1157):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
@@ -1156,8 +1200,10 @@ video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `value` | `@c.i32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `value` | `@i32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdDecodeExpGolombSigned ( strmData_t * pStrmData , i32 * value )
@@ -1184,7 +1230,7 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeExpGolombSigned`](../video.lm2#L882):**
+**Форма вызова [`h264bsdDecodeExpGolombSigned`](../video.lm2#L853):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
@@ -1202,9 +1248,11 @@ video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `value` | `@c.u32` | — |
-| `greaterThanOne` | `c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `value` | `@u32` | — |
+| `greaterThanOne` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdDecodeExpGolombTruncated ( strmData_t * pStrmData , u32 * value , u32 greaterThanOne )
@@ -1233,7 +1281,7 @@ Outputs:
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeExpGolombTruncated`](../video.lm2#L1170):**
+**Форма вызова [`h264bsdDecodeExpGolombTruncated`](../video.lm2#L1141):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
@@ -1251,8 +1299,10 @@ video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `value` | `@c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `value` | `@u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdDecodeExpGolombUnsigned ( strmData_t * pStrmData , u32 * value )
@@ -1282,7 +1332,7 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeExpGolombUnsigned`](../video.lm2#L1153):**
+**Форма вызова [`h264bsdDecodeExpGolombUnsigned`](../video.lm2#L1124):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
@@ -1300,14 +1350,16 @@ video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `pMbLayer` | `@c.macroblockLayer_t` | — |
-| `currImage` | `@c.image_t` | — |
-| `dpb` | `@c.dpbStorage_t` | — |
-| `qpY` | `@c.i32` | — |
-| `mbNum` | `c.u32` | — |
-| `constrainedIntraPredFlag` | `c.u32` | — |
-| `data` | `@c.u8` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `pMbLayer` | `@macroblockLayer_t` | — |
+| `currImage` | `@image_t` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `qpY` | `@i32` | — |
+| `mbNum` | `u32` | — |
+| `constrainedIntraPredFlag` | `u32` | — |
+| `data` | `@u8` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdDecodeMacroblock ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer , image_t * currImage , dpbStorage_t * dpb , i32 * qpY , u32 mbNum , u32 constrainedIntraPredFlag , u8 * data )
@@ -1331,7 +1383,7 @@ structure pMb обновляется текущим макроблоком. Де
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeMacroblock`](../video.lm2#L505):**
+**Форма вызова [`h264bsdDecodeMacroblock`](../video.lm2#L498):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
@@ -1349,11 +1401,13 @@ video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pMbLayer` | `@c.macroblockLayer_t` | — |
-| `pMb` | `@c.mbStorage_t` | — |
-| `sliceType` | `c.u32` | — |
-| `numRefIdxActive` | `c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pMbLayer` | `@macroblockLayer_t` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `sliceType` | `u32` | — |
+| `numRefIdxActive` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdDecodeMacroblockLayer ( strmData_t * pStrmData , macroblockLayer_t * pMbLayer , mbStorage_t * pMb , u32 sliceType , u32 numRefIdxActive )
@@ -1376,7 +1430,7 @@ pMbLayer хранит данные макроблока, проанализир�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeMacroblockLayer`](../video.lm2#L923):**
+**Форма вызова [`h264bsdDecodeMacroblockLayer`](../video.lm2#L894):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
@@ -1394,8 +1448,10 @@ video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pNalUnit` | `@c.nalUnit_t` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pNalUnit` | `@nalUnit_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdDecodeNalUnit ( strmData_t * pStrmData , nalUnit_t * pNalUnit )
@@ -1418,7 +1474,7 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeNalUnit`](../video.lm2#L938):**
+**Форма вызова [`h264bsdDecodeNalUnit`](../video.lm2#L909):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
@@ -1436,10 +1492,12 @@ video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `poc` | `@c.pocStorage_t` | — |
-| `sps` | `@c.seqParamSet_t` | — |
-| `sliceHeader` | `@c.sliceHeader_t` | — |
-| `pNalUnit` | `@c.nalUnit_t` | — |
+| `poc` | `@pocStorage_t` | — |
+| `sps` | `@seqParamSet_t` | — |
+| `sliceHeader` | `@sliceHeader_t` | — |
+| `pNalUnit` | `@nalUnit_t` | — |
+
+**Тип результата LMX:** `i32`.
 
 ```c
 i32 h264bsdDecodePicOrderCnt ( pocStorage_t * poc , seqParamSet_t * sps , sliceHeader_t * sliceHeader , nalUnit_t * pNalUnit )
@@ -1464,7 +1522,7 @@ pointer poc на предыдущие результаты pointer sps на на
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodePicOrderCnt`](../video.lm2#L588):**
+**Форма вызова [`h264bsdDecodePicOrderCnt`](../video.lm2#L619):**
 
 ```lm2
 video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
@@ -1482,8 +1540,10 @@ video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pPicParamSet` | `@c.picParamSet_t` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pPicParamSet` | `@picParamSet_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdDecodePicParamSet ( strmData_t * pStrmData , picParamSet_t * pPicParamSet )
@@ -1513,7 +1573,7 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodePicParamSet`](../video.lm2#L972):**
+**Форма вызова [`h264bsdDecodePicParamSet`](../video.lm2#L943):**
 
 ```lm2
 video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
@@ -1531,10 +1591,12 @@ video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `coeffLevel` | `@c.i32` | — |
-| `nc` | `c.i32` | — |
-| `maxNumCoeff` | `c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `coeffLevel` | `@i32` | — |
+| `nc` | `i32` | — |
+| `maxNumCoeff` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdDecodeResidualBlockCavlc ( strmData_t * pStrmData , i32 * coeffLevel , i32 nc , u32 maxNumCoeff )
@@ -1558,7 +1620,7 @@ HANTRO_NOK            end stream или ошибкой в stream)
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeResidualBlockCavlc`](../video.lm2#L902):**
+**Форма вызова [`h264bsdDecodeResidualBlockCavlc`](../video.lm2#L873):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
@@ -1576,10 +1638,12 @@ video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
-| `pSeiMessage` | `@c.seiMessage_t` | — |
-| `numSliceGroups` | `c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `pSeiMessage` | `@seiMessage_t` | — |
+| `numSliceGroups` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdDecodeSeiMessage ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , seiMessage_t * pSeiMessage , u32 numSliceGroups )
@@ -1598,9 +1662,9 @@ function: h264bsdDecodeSeiMessage
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdDecodeSeiMessage`](../video.lm2#L1084):**
+**Форма вызова [`h264bsdDecodeSeiMessage`](../video.lm2#L1055):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
@@ -1618,8 +1682,10 @@ video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdDecodeSeqParamSet ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet )
@@ -1644,7 +1710,7 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeSeqParamSet`](../video.lm2#L987):**
+**Форма вызова [`h264bsdDecodeSeqParamSet`](../video.lm2#L958):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
@@ -1662,10 +1728,12 @@ video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pStorage` | `@c.storage_t` | — |
-| `currImage` | `@c.image_t` | — |
-| `pSliceHeader` | `@c.sliceHeader_t` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pStorage` | `@storage_t` | — |
+| `currImage` | `@image_t` | — |
+| `pSliceHeader` | `@sliceHeader_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdDecodeSliceData ( strmData_t * pStrmData , storage_t * pStorage , image_t * currImage , sliceHeader_t * pSliceHeader )
@@ -1690,7 +1758,7 @@ currImage Обработанные макроблоки записываются
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeSliceData`](../video.lm2#L1124):**
+**Форма вызова [`h264bsdDecodeSliceData`](../video.lm2#L1095):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
@@ -1708,11 +1776,11 @@ video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currIm
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map` | `@c.u32` | — |
-| `pps` | `@c.picParamSet_t` | — |
-| `sliceGroupChangeCycle` | `c.u32` | — |
-| `picWidth` | `c.u32` | — |
-| `picHeight` | `c.u32` | — |
+| `map` | `@u32` | — |
+| `pps` | `@picParamSet_t` | — |
+| `sliceGroupChangeCycle` | `u32` | — |
+| `picWidth` | `u32` | — |
+| `picHeight` | `u32` | — |
 
 ```c
 void h264bsdDecodeSliceGroupMap ( u32 * map , picParamSet_t * pps , u32 sliceGroupChangeCycle , u32 picWidth , u32 picHeight )
@@ -1736,7 +1804,7 @@ picWidth                 ширина изображения в макробло
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeSliceGroupMap`](../video.lm2#L1256):**
+**Форма вызова [`h264bsdDecodeSliceGroupMap`](../video.lm2#L1270):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
@@ -1754,11 +1822,13 @@ video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupCha
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pSliceHeader` | `@c.sliceHeader_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
-| `pPicParamSet` | `@c.picParamSet_t` | — |
-| `pNalUnit` | `@c.nalUnit_t` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pSliceHeader` | `@sliceHeader_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `pPicParamSet` | `@picParamSet_t` | — |
+| `pNalUnit` | `@nalUnit_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdDecodeSliceHeader ( strmData_t * pStrmData , sliceHeader_t * pSliceHeader , seqParamSet_t * pSeqParamSet , picParamSet_t * pPicParamSet , nalUnit_t * pNalUnit )
@@ -1781,7 +1851,7 @@ pStrmData pointer на structure данных stream pSeqParamSet pointer на �
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeSliceHeader`](../video.lm2#L1105):**
+**Форма вызова [`h264bsdDecodeSliceHeader`](../video.lm2#L1076):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
@@ -1799,8 +1869,10 @@ video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pVuiParameters` | `@c.vuiParameters_t` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pVuiParameters` | `@vuiParameters_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdDecodeVuiParameters ( strmData_t * pStrmData , vuiParameters_t * pVuiParameters )
@@ -1823,7 +1895,7 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeVuiParameters`](../video.lm2#L1201):**
+**Форма вызова [`h264bsdDecodeVuiParameters`](../video.lm2#L1172):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
@@ -1841,7 +1913,9 @@ video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | — |
+
+**Тип результата LMX:** `@dpbOutPicture_t`.
 
 ```c
 dpbOutPicture_t * h264bsdDpbOutputPicture ( dpbStorage_t * dpb )
@@ -1858,7 +1932,7 @@ function получения изображения следующего поря
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDpbOutputPicture`](../video.lm2#L1584):**
+**Форма вызова [`h264bsdDpbOutputPicture`](../video.lm2#L1722):**
 
 ```lm2
 video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
@@ -1876,10 +1950,12 @@ video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pByteStream` | `@c.u8` | — |
-| `len` | `c.u32` | — |
-| `pStrmData` | `@c.strmData_t` | — |
-| `readBytes` | `@c.u32` | — |
+| `pByteStream` | `@u8` | — |
+| `len` | `u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `readBytes` | `@u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdExtractNalUnit ( u8 * pByteStream , u32 len , strmData_t * pStrmData , u32 * readBytes )
@@ -1904,7 +1980,7 @@ pByteStream pointer на buffer stream byte. Длина buffer stream (в byte).
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdExtractNalUnit`](../video.lm2#L1275):**
+**Форма вызова [`h264bsdExtractNalUnit`](../video.lm2#L1602):**
 
 ```lm2
 video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
@@ -1922,15 +1998,15 @@ video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `fill` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `blockWidth` | `c.u32` | — |
-| `blockHeight` | `c.u32` | — |
-| `fillScanLength` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `fill` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `blockWidth` | `u32` | — |
+| `blockHeight` | `u32` | — |
+| `fillScanLength` | `u32` | — |
 
 ```c
 void h264bsdFillBlock ( u8 * ref , u8 * fill , i32 x0 , i32 y0 , u32 width , u32 height , u32 blockWidth , u32 blockHeight , u32 fillScanLength )
@@ -1949,9 +2025,9 @@ ref pointer на опорный frame x0 координата x для блок�
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdFillBlock`](../video.lm2#L1445):**
+**Форма вызова [`h264bsdFillBlock`](../video.lm2#L1457):**
 
 ```lm2
 video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
@@ -1969,11 +2045,11 @@ video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_widt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `fill` | `@c.u8` | — |
-| `left` | `c.i32` | — |
-| `center` | `c.i32` | — |
-| `right` | `c.i32` | — |
+| `ref` | `@u8` | — |
+| `fill` | `@u8` | — |
+| `left` | `i32` | — |
+| `center` | `i32` | — |
+| `right` | `i32` | — |
 
 ```c
 void h264bsdFillRow7 ( u8 * ref , u8 * fill , i32 left , i32 center , i32 right )
@@ -1992,9 +2068,9 @@ pointer заполнения, где хранятся образцы
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdFillRow7`](../video.lm2#L1319):**
+**Форма вызова [`h264bsdFillRow7`](../video.lm2#L1331):**
 
 ```lm2
 video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
@@ -2012,16 +2088,16 @@ video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.image_t` | — |
-| `mb` | `@c.mbStorage_t` | — |
+| `image` | `@image_t` | — |
+| `mb` | `@mbStorage_t` | — |
 
 ```c
 void h264bsdFilterPicture ( image_t * image , mbStorage_t * mb )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdFilterPicture`](../video.lm2#L361):**
+**Форма вызова [`h264bsdFilterPicture`](../video.lm2#L362):**
 
 ```lm2
 video\h264bsd\h264bsdFilterPicture(input_image input_mb)
@@ -2041,8 +2117,10 @@ video\h264bsd\h264bsdFilterPicture(input_image input_mb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `numBits` | `c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `numBits` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdFlushBits ( strmData_t * pStrmData , u32 numBits )
@@ -2065,7 +2143,7 @@ pStrmData pointer на structure данных stream numBits количеств�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdFlushBits`](../video.lm2#L822):**
+**Форма вызова [`h264bsdFlushBits`](../video.lm2#L1187):**
 
 ```lm2
 video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
@@ -2083,7 +2161,7 @@ video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
 
 ```c
 void h264bsdFlushBuffer ( storage_t * pStorage )
@@ -2101,9 +2179,9 @@ pStorage pointer на structure данных storage
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdFlushBuffer`](../video.lm2#L1726):**
+**Форма вызова [`h264bsdFlushBuffer`](../video.lm2#L1864):**
 
 ```lm2
 video\h264bsd\h264bsdFlushBuffer(input_pStorage)
@@ -2121,7 +2199,7 @@ video\h264bsd\h264bsdFlushBuffer(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | — |
 
 ```c
 void h264bsdFlushDpb ( dpbStorage_t * dpb )
@@ -2136,9 +2214,9 @@ function для очистки DPB. function помещает все изобр�
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdFlushDpb`](../video.lm2#L1605):**
+**Форма вызова [`h264bsdFlushDpb`](../video.lm2#L1743):**
 
 ```lm2
 video\h264bsd\h264bsdFlushDpb(input_dpb)
@@ -2156,7 +2234,7 @@ video\h264bsd\h264bsdFlushDpb(input_dpb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
 
 ```c
 void h264bsdFree ( storage_t * pStorage )
@@ -2179,7 +2257,7 @@ pStorage pointer на structure хранения
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdFree`](../video.lm2#L1733):**
+**Форма вызова [`h264bsdFree`](../video.lm2#L1871):**
 
 ```lm2
 video\h264bsd\h264bsdFree(input_pStorage)
@@ -2197,7 +2275,7 @@ video\h264bsd\h264bsdFree(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | — |
 
 ```c
 void h264bsdFreeDpb ( dpbStorage_t * dpb )
@@ -2212,9 +2290,9 @@ function освобождения памяти, зарезервированно
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdFreeDpb`](../video.lm2#L1611):**
+**Форма вызова [`h264bsdFreeDpb`](../video.lm2#L1749):**
 
 ```lm2
 video\h264bsd\h264bsdFreeDpb(input_dpb)
@@ -2232,8 +2310,10 @@ video\h264bsd\h264bsdFreeDpb(input_dpb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `numBits` | `c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `numBits` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdGetBits ( strmData_t * pStrmData , u32 numBits )
@@ -2256,7 +2336,7 @@ pStrmData pointer на structure потоковых данных numBits кол�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdGetBits`](../video.lm2#L831):**
+**Форма вызова [`h264bsdGetBits`](../video.lm2#L1196):**
 
 ```lm2
 video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
@@ -2274,8 +2354,10 @@ video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `neighbour` | `c.neighbourMb_e` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `neighbour` | `neighbourMb_e` | — |
+
+**Тип результата LMX:** `@mbStorage_t`.
 
 ```c
 mbStorage_t * h264bsdGetNeighbourMb ( mbStorage_t * pMb , neighbourMb_e neighbour )
@@ -2298,7 +2380,7 @@ pMb pointer на structure макроблока макроблока, сосед
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdGetNeighbourMb`](../video.lm2#L417):**
+**Форма вызова [`h264bsdGetNeighbourMb`](../video.lm2#L448):**
 
 ```lm2
 video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
@@ -2316,10 +2398,10 @@ video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.image_t` | — |
-| `above` | `@c.u8` | — |
-| `left` | `@c.u8` | — |
-| `mbNum` | `c.u32` | — |
+| `image` | `@image_t` | — |
+| `above` | `@u8` | — |
+| `left` | `@u8` | — |
+| `mbNum` | `u32` | — |
 
 ```c
 void h264bsdGetNeighbourPels ( image_t * image , u8 * above , u8 * left , u32 mbNum )
@@ -2334,9 +2416,9 @@ function: h264bsdGetNeighbourPels
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdGetNeighbourPels`](../video.lm2#L390):**
+**Форма вызова [`h264bsdGetNeighbourPels`](../video.lm2#L391):**
 
 ```lm2
 video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
@@ -2354,8 +2436,10 @@ video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
-| `index` | `c.u32` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `index` | `u32` | — |
+
+**Тип результата LMX:** `@u8`.
 
 ```c
 u8 * h264bsdGetRefPicData ( dpbStorage_t * dpb , u32 index )
@@ -2372,7 +2456,7 @@ function для получения данных опорного изображ�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdGetRefPicData`](../video.lm2#L180):**
+**Форма вызова [`h264bsdGetRefPicData`](../video.lm2#L257):**
 
 ```lm2
 video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
@@ -2390,8 +2474,10 @@ video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `noOutputReordering` | `c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `noOutputReordering` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdInit ( storage_t * pStorage , u32 noOutputReordering )
@@ -2414,7 +2500,7 @@ pStorage pointer на инициализированную structure хране�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdInit`](../video.lm2#L614):**
+**Форма вызова [`h264bsdInit`](../video.lm2#L808):**
 
 ```lm2
 video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
@@ -2432,12 +2518,14 @@ video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
-| `picSizeInMbs` | `c.u32` | — |
-| `dpbSize` | `c.u32` | — |
-| `numRefFrames` | `c.u32` | — |
-| `maxFrameNum` | `c.u32` | — |
-| `noReordering` | `c.u32` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `picSizeInMbs` | `u32` | — |
+| `dpbSize` | `u32` | — |
+| `numRefFrames` | `u32` | — |
+| `maxFrameNum` | `u32` | — |
+| `noReordering` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdInitDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 numRefFrames , u32 maxFrameNum , u32 noReordering )
@@ -2462,7 +2550,7 @@ pointer dpb на storage данных dpb
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdInitDpb`](../video.lm2#L223):**
+**Форма вызова [`h264bsdInitDpb`](../video.lm2#L300):**
 
 ```lm2
 video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
@@ -2480,9 +2568,9 @@ video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_nu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMbStorage` | `@c.mbStorage_t` | — |
-| `picWidth` | `c.u32` | — |
-| `picSizeInMbs` | `c.u32` | — |
+| `pMbStorage` | `@mbStorage_t` | — |
+| `picWidth` | `u32` | — |
+| `picSizeInMbs` | `u32` | — |
 
 ```c
 void h264bsdInitMbNeighbours ( mbStorage_t * pMbStorage , u32 picWidth , u32 picSizeInMbs )
@@ -2506,7 +2594,7 @@ picWidth ширина картинки в макроблоках picSizeInMbs у
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdInitMbNeighbours`](../video.lm2#L432):**
+**Форма вызова [`h264bsdInitMbNeighbours`](../video.lm2#L601):**
 
 ```lm2
 video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
@@ -2524,7 +2612,7 @@ video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picS
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | — |
 
 ```c
 void h264bsdInitRefPicList ( dpbStorage_t * dpb )
@@ -2548,7 +2636,7 @@ field dpb 'list' инициализировано
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdInitRefPicList`](../video.lm2#L1618):**
+**Форма вызова [`h264bsdInitRefPicList`](../video.lm2#L1756):**
 
 ```lm2
 video\h264bsd\h264bsdInitRefPicList(input_dpb)
@@ -2566,7 +2654,7 @@ video\h264bsd\h264bsdInitRefPicList(input_dpb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
 
 ```c
 void h264bsdInitStorage ( storage_t * pStorage )
@@ -2588,7 +2676,7 @@ void h264bsdInitStorage ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdInitStorage`](../video.lm2#L1740):**
+**Форма вызова [`h264bsdInitStorage`](../video.lm2#L1878):**
 
 ```lm2
 video\h264bsd\h264bsdInitStorage(input_pStorage)
@@ -2606,12 +2694,14 @@ video\h264bsd\h264bsdInitStorage(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `pMbLayer` | `@c.macroblockLayer_t` | — |
-| `dpb` | `@c.dpbStorage_t` | — |
-| `mbNum` | `c.u32` | — |
-| `image` | `@c.image_t` | — |
-| `data` | `@c.u8` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `pMbLayer` | `@macroblockLayer_t` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `mbNum` | `u32` | — |
+| `image` | `@image_t` | — |
+| `data` | `@u8` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdInterPrediction ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer , dpbStorage_t * dpb , u32 mbNum , image_t * image , u8 * data )
@@ -2635,7 +2725,7 @@ structure pMb обновляется текущим макроблоком. curr
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdInterPrediction`](../video.lm2#L455):**
+**Форма вызова [`h264bsdInterPrediction`](../video.lm2#L471):**
 
 ```lm2
 video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
@@ -2653,15 +2743,15 @@ video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mb
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pRef` | `@c.u8` | — |
-| `predPartChroma` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `xFrac` | `c.u32` | — |
-| `chromaPartWidth` | `c.u32` | — |
-| `chromaPartHeight` | `c.u32` | — |
+| `pRef` | `@u8` | — |
+| `predPartChroma` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `xFrac` | `u32` | — |
+| `chromaPartWidth` | `u32` | — |
+| `chromaPartHeight` | `u32` | — |
 
 ```c
 void h264bsdInterpolateChromaHor ( u8 * pRef , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 xFrac , u32 chromaPartWidth , u32 chromaPartHeight )
@@ -2681,9 +2771,9 @@ predPartChroma pointer, куда записывается предсказанн
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateChromaHor`](../video.lm2#L1395):**
+**Форма вызова [`h264bsdInterpolateChromaHor`](../video.lm2#L1407):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
@@ -2701,16 +2791,16 @@ video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `predPartChroma` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `xFrac` | `c.u32` | — |
-| `yFrac` | `c.u32` | — |
-| `chromaPartWidth` | `c.u32` | — |
-| `chromaPartHeight` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `predPartChroma` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `xFrac` | `u32` | — |
+| `yFrac` | `u32` | — |
+| `chromaPartWidth` | `u32` | — |
+| `chromaPartHeight` | `u32` | — |
 
 ```c
 void h264bsdInterpolateChromaHorVer ( u8 * ref , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 xFrac , u32 yFrac , u32 chromaPartWidth , u32 chromaPartHeight )
@@ -2725,9 +2815,9 @@ function: h264bsdInterpolateChromaHorVer
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateChromaHorVer`](../video.lm2#L1571):**
+**Форма вызова [`h264bsdInterpolateChromaHorVer`](../video.lm2#L1583):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
@@ -2745,15 +2835,15 @@ video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pRef` | `@c.u8` | — |
-| `predPartChroma` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `yFrac` | `c.u32` | — |
-| `chromaPartWidth` | `c.u32` | — |
-| `chromaPartHeight` | `c.u32` | — |
+| `pRef` | `@u8` | — |
+| `predPartChroma` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `yFrac` | `u32` | — |
+| `chromaPartWidth` | `u32` | — |
+| `chromaPartHeight` | `u32` | — |
 
 ```c
 void h264bsdInterpolateChromaVer ( u8 * pRef , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 yFrac , u32 chromaPartWidth , u32 chromaPartHeight )
@@ -2769,9 +2859,9 @@ function: h264bsdInterpolateChromaVer
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateChromaVer`](../video.lm2#L1420):**
+**Форма вызова [`h264bsdInterpolateChromaVer`](../video.lm2#L1432):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
@@ -2789,14 +2879,14 @@ video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
 
 ```c
 void h264bsdInterpolateHorHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
@@ -2811,9 +2901,9 @@ function для выполнения горизонтальной интерпо
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateHorHalf`](../video.lm2#L1343):**
+**Форма вызова [`h264bsdInterpolateHorHalf`](../video.lm2#L1355):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -2831,23 +2921,23 @@ video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
-| `horOffset` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
+| `horOffset` | `u32` | — |
 
 ```c
 void h264bsdInterpolateHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 horOffset )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateHorQuarter`](../video.lm2#L1469):**
+**Форма вызова [`h264bsdInterpolateHorQuarter`](../video.lm2#L1481):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
@@ -2867,23 +2957,23 @@ video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
-| `horVerOffset` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
+| `horVerOffset` | `u32` | — |
 
 ```c
 void h264bsdInterpolateHorVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 horVerOffset )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateHorVerQuarter`](../video.lm2#L1506):**
+**Форма вызова [`h264bsdInterpolateHorVerQuarter`](../video.lm2#L1518):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
@@ -2903,14 +2993,14 @@ video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
 
 ```c
 void h264bsdInterpolateMidHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
@@ -2926,9 +3016,9 @@ function для выполнения горизонтальной и верти�
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateMidHalf`](../video.lm2#L1356):**
+**Форма вызова [`h264bsdInterpolateMidHalf`](../video.lm2#L1368):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -2946,23 +3036,23 @@ video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
-| `horOffset` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
+| `horOffset` | `u32` | — |
 
 ```c
 void h264bsdInterpolateMidHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 horOffset )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateMidHorQuarter`](../video.lm2#L1482):**
+**Форма вызова [`h264bsdInterpolateMidHorQuarter`](../video.lm2#L1494):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
@@ -2982,23 +3072,23 @@ video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
-| `verOffset` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
+| `verOffset` | `u32` | — |
 
 ```c
 void h264bsdInterpolateMidVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 verOffset )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateMidVerQuarter`](../video.lm2#L1530):**
+**Форма вызова [`h264bsdInterpolateMidVerQuarter`](../video.lm2#L1542):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
@@ -3018,14 +3108,14 @@ video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
 
 ```c
 void h264bsdInterpolateVerHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
@@ -3040,9 +3130,9 @@ function для выполнения вертикальной интерполя
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateVerHalf`](../video.lm2#L1369):**
+**Форма вызова [`h264bsdInterpolateVerHalf`](../video.lm2#L1381):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3060,23 +3150,23 @@ video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
-| `verOffset` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
+| `verOffset` | `u32` | — |
 
 ```c
 void h264bsdInterpolateVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 verOffset )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateVerQuarter`](../video.lm2#L1543):**
+**Форма вызова [`h264bsdInterpolateVerQuarter`](../video.lm2#L1555):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
@@ -3096,12 +3186,14 @@ video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `data` | `@c.u8` | — |
-| `residual` | `c.lmx_media_h264bsd_i32_16_9667daccb5` | — |
-| `above` | `@c.u8` | — |
-| `left` | `@c.u8` | — |
-| `constrainedIntraPred` | `c.u32` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `data` | `@u8` | — |
+| `residual` | `i32_array_array_16` | — |
+| `above` | `@u8` | — |
+| `left` | `@u8` | — |
+| `constrainedIntraPred` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdIntra16x16Prediction ( mbStorage_t * pMb , u8 * data , i32 residual [ ] [ 16 ] , u8 * above , u8 * left , u32 constrainedIntraPred )
@@ -3116,9 +3208,9 @@ function: Intra16x16Prediction
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdIntra16x16Prediction`](../video.lm2#L549):**
+**Форма вызова [`h264bsdIntra16x16Prediction`](../video.lm2#L542):**
 
 ```lm2
 video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
@@ -3136,12 +3228,14 @@ video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `data` | `@c.u8` | — |
-| `mbLayer` | `@c.macroblockLayer_t` | — |
-| `above` | `@c.u8` | — |
-| `left` | `@c.u8` | — |
-| `constrainedIntraPred` | `c.u32` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `data` | `@u8` | — |
+| `mbLayer` | `@macroblockLayer_t` | — |
+| `above` | `@u8` | — |
+| `left` | `@u8` | — |
+| `constrainedIntraPred` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdIntra4x4Prediction ( mbStorage_t * pMb , u8 * data , macroblockLayer_t * mbLayer , u8 * above , u8 * left , u32 constrainedIntraPred )
@@ -3156,9 +3250,9 @@ function: Intra4x4Prediction
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdIntra4x4Prediction`](../video.lm2#L570):**
+**Форма вызова [`h264bsdIntra4x4Prediction`](../video.lm2#L586):**
 
 ```lm2
 video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
@@ -3176,13 +3270,15 @@ video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `data` | `@c.u8` | — |
-| `residual` | `c.lmx_media_h264bsd_i32_16_9667daccb5` | — |
-| `above` | `@c.u8` | — |
-| `left` | `@c.u8` | — |
-| `predMode` | `c.u32` | — |
-| `constrainedIntraPred` | `c.u32` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `data` | `@u8` | — |
+| `residual` | `i32_array_array_16` | — |
+| `above` | `@u8` | — |
+| `left` | `@u8` | — |
+| `predMode` | `u32` | — |
+| `constrainedIntraPred` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdIntraChromaPrediction ( mbStorage_t * pMb , u8 * data , i32 residual [ ] [ 16 ] , u8 * above , u8 * left , u32 predMode , u32 constrainedIntraPred )
@@ -3197,9 +3293,9 @@ function: IntraChromaPrediction
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdIntraChromaPrediction`](../video.lm2#L528):**
+**Форма вызова [`h264bsdIntraChromaPrediction`](../video.lm2#L565):**
 
 ```lm2
 video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
@@ -3217,12 +3313,14 @@ video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `mbLayer` | `@c.macroblockLayer_t` | — |
-| `image` | `@c.image_t` | — |
-| `mbNum` | `c.u32` | — |
-| `constrainedIntraPred` | `c.u32` | — |
-| `data` | `@c.u8` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `mbLayer` | `@macroblockLayer_t` | — |
+| `image` | `@image_t` | — |
+| `mbNum` | `u32` | — |
+| `constrainedIntraPred` | `u32` | — |
+| `data` | `@u8` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdIntraPrediction ( mbStorage_t * pMb , macroblockLayer_t * mbLayer , image_t * image , u32 mbNum , u32 constrainedIntraPred , u8 * data )
@@ -3245,7 +3343,7 @@ structure pMb обновляется с использованием текущ�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdIntraPrediction`](../video.lm2#L478):**
+**Форма вызова [`h264bsdIntraPrediction`](../video.lm2#L521):**
 
 ```lm2
 video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
@@ -3263,7 +3361,9 @@ video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.strmData_t` | — |
+| `arg1` | `@strmData_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdIsByteAligned ( strmData_t * )
@@ -3286,7 +3386,7 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdIsByteAligned`](../video.lm2#L1767):**
+**Форма вызова [`h264bsdIsByteAligned`](../video.lm2#L1905):**
 
 ```lm2
 video\h264bsd\h264bsdIsByteAligned(input_arg1)
@@ -3304,7 +3404,9 @@ video\h264bsd\h264bsdIsByteAligned(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdIsEndOfPicture ( storage_t * pStorage )
@@ -3329,7 +3431,7 @@ pStorage pointer на structure хранения
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdIsEndOfPicture`](../video.lm2#L1667):**
+**Форма вызова [`h264bsdIsEndOfPicture`](../video.lm2#L1805):**
 
 ```lm2
 video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
@@ -3347,8 +3449,10 @@ video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `pNeighbour` | `@c.mbStorage_t` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `pNeighbour` | `@mbStorage_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdIsNeighbourAvailable ( mbStorage_t * pMb , mbStorage_t * pNeighbour )
@@ -3371,7 +3475,7 @@ pMb pointer на текущий макроблок pNeighbour pointer на со�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdIsNeighbourAvailable`](../video.lm2#L1633):**
+**Форма вызова [`h264bsdIsNeighbourAvailable`](../video.lm2#L1771):**
 
 ```lm2
 video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
@@ -3389,7 +3493,9 @@ video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdIsStartOfPicture ( storage_t * pStorage )
@@ -3412,7 +3518,7 @@ pStorage pointer на structure хранения
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdIsStartOfPicture`](../video.lm2#L1675):**
+**Форма вызова [`h264bsdIsStartOfPicture`](../video.lm2#L1813):**
 
 ```lm2
 video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
@@ -3430,14 +3536,16 @@ video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
-| `mark` | `@c.decRefPicMarking_t` | — |
-| `image` | `@c.image_t` | — |
-| `frameNum` | `c.u32` | — |
-| `picOrderCnt` | `c.i32` | — |
-| `isIdr` | `c.u32` | — |
-| `picId` | `c.u32` | — |
-| `numErrMbs` | `c.u32` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `mark` | `@decRefPicMarking_t` | — |
+| `image` | `@image_t` | — |
+| `frameNum` | `u32` | — |
+| `picOrderCnt` | `i32` | — |
+| `isIdr` | `u32` | — |
+| `picId` | `u32` | — |
+| `numErrMbs` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdMarkDecRefPic ( dpbStorage_t * dpb , decRefPicMarking_t * mark , image_t * image , u32 frameNum , i32 picOrderCnt , u32 isIdr , u32 picId , u32 numErrMbs )
@@ -3460,7 +3568,7 @@ dpb 'buffer' изменен, возможные выходные frame поме�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdMarkDecRefPic`](../video.lm2#L261):**
+**Форма вызова [`h264bsdMarkDecRefPic`](../video.lm2#L223):**
 
 ```lm2
 video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
@@ -3478,8 +3586,8 @@ video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameN
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `firstMbInSlice` | `c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `firstMbInSlice` | `u32` | — |
 
 ```c
 void h264bsdMarkSliceCorrupted ( storage_t * pStorage , u32 firstMbInSlice )
@@ -3502,7 +3610,7 @@ pStorage        mbStorage  для поврежденных макроблоко�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdMarkSliceCorrupted`](../video.lm2#L601):**
+**Форма вызова [`h264bsdMarkSliceCorrupted`](../video.lm2#L795):**
 
 ```lm2
 video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
@@ -3520,7 +3628,9 @@ video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdMatrixCoefficients ( storage_t * pStorage )
@@ -3541,9 +3651,9 @@ pStorage pointer на structure хранения
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdMatrixCoefficients`](../video.lm2#L1681):**
+**Форма вызова [`h264bsdMatrixCoefficients`](../video.lm2#L1819):**
 
 ```lm2
 video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
@@ -3561,7 +3671,9 @@ video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbType` | `c.mbType_e` | — |
+| `mbType` | `mbType_e` | — |
+
+**Тип результата LMX:** `mbPartPredMode_e`.
 
 ```c
 mbPartPredMode_e h264bsdMbPartPredMode ( mbType_e mbType )
@@ -3576,9 +3688,9 @@ function: h264bsdMbPartPredMode
 
 ------------------------------------------------------------------------------
 
-**Native result:** `mbPartPredMode_e`.
+**Нативный результат:** `mbPartPredMode_e`.
 
-**Форма вызова [`h264bsdMbPartPredMode`](../video.lm2#L40):**
+**Форма вызова [`h264bsdMbPartPredMode`](../video.lm2#L180):**
 
 ```lm2
 video\h264bsd\h264bsdMbPartPredMode(input_mbType)
@@ -3596,7 +3708,9 @@ video\h264bsd\h264bsdMbPartPredMode(input_mbType)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strmData` | `@c.strmData_t` | — |
+| `strmData` | `@strmData_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdMoreRbspData ( strmData_t * strmData )
@@ -3621,7 +3735,7 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdMoreRbspData`](../video.lm2#L1790):**
+**Форма вызова [`h264bsdMoreRbspData`](../video.lm2#L1928):**
 
 ```lm2
 video\h264bsd\h264bsdMoreRbspData(input_strmData)
@@ -3639,7 +3753,9 @@ video\h264bsd\h264bsdMoreRbspData(input_strmData)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blockIndex` | `c.u32` | — |
+| `blockIndex` | `u32` | — |
+
+**Тип результата LMX:** `@const_neighbour_t`.
 
 ```c
 const neighbour_t * h264bsdNeighbour4x4BlockA ( u32 blockIndex )
@@ -3661,7 +3777,7 @@ blockIndex указывает блок, соседи которого нужны
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNeighbour4x4BlockA`](../video.lm2#L90):**
+**Форма вызова [`h264bsdNeighbour4x4BlockA`](../video.lm2#L2050):**
 
 ```lm2
 video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
@@ -3679,7 +3795,9 @@ video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blockIndex` | `c.u32` | — |
+| `blockIndex` | `u32` | — |
+
+**Тип результата LMX:** `@const_neighbour_t`.
 
 ```c
 const neighbour_t * h264bsdNeighbour4x4BlockB ( u32 blockIndex )
@@ -3701,7 +3819,7 @@ blockIndex указывает блок, соседи которого нужны
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNeighbour4x4BlockB`](../video.lm2#L98):**
+**Форма вызова [`h264bsdNeighbour4x4BlockB`](../video.lm2#L2058):**
 
 ```lm2
 video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
@@ -3719,7 +3837,9 @@ video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blockIndex` | `c.u32` | — |
+| `blockIndex` | `u32` | — |
+
+**Тип результата LMX:** `@const_neighbour_t`.
 
 ```c
 const neighbour_t * h264bsdNeighbour4x4BlockC ( u32 blockIndex )
@@ -3741,7 +3861,7 @@ blockIndex указывает блок, соседи которого нужны
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNeighbour4x4BlockC`](../video.lm2#L106):**
+**Форма вызова [`h264bsdNeighbour4x4BlockC`](../video.lm2#L2066):**
 
 ```lm2
 video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
@@ -3759,7 +3879,9 @@ video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blockIndex` | `c.u32` | — |
+| `blockIndex` | `u32` | — |
+
+**Тип результата LMX:** `@const_neighbour_t`.
 
 ```c
 const neighbour_t * h264bsdNeighbour4x4BlockD ( u32 blockIndex )
@@ -3781,7 +3903,7 @@ blockIndex указывает блок, соседи которого нужны
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNeighbour4x4BlockD`](../video.lm2#L114):**
+**Форма вызова [`h264bsdNeighbour4x4BlockD`](../video.lm2#L2074):**
 
 ```lm2
 video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
@@ -3799,9 +3921,11 @@ video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSliceGroupMap` | `@c.u32` | — |
-| `picSizeInMbs` | `c.u32` | — |
-| `currMbAddr` | `c.u32` | — |
+| `pSliceGroupMap` | `@u32` | — |
+| `picSizeInMbs` | `u32` | — |
+| `currMbAddr` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdNextMbAddress ( u32 * pSliceGroupMap , u32 picSizeInMbs , u32 currMbAddr )
@@ -3824,7 +3948,7 @@ pSliceGroupMap Группа слайсов для каждого макробл�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNextMbAddress`](../video.lm2#L1237):**
+**Форма вызова [`h264bsdNextMbAddress`](../video.lm2#L1287):**
 
 ```lm2
 video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
@@ -3842,10 +3966,12 @@ video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `picId` | `@c.u32` | — |
-| `isIdrPic` | `@c.u32` | — |
-| `numErrMbs` | `@c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `picId` | `@u32` | — |
+| `isIdrPic` | `@u32` | — |
+| `numErrMbs` | `@u32` | — |
+
+**Тип результата LMX:** `@u8`.
 
 ```c
 u8 * h264bsdNextOutputPicture ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
@@ -3868,7 +3994,7 @@ picId Здесь будет храниться идентификатор изо
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNextOutputPicture`](../video.lm2#L763):**
+**Форма вызова [`h264bsdNextOutputPicture`](../video.lm2#L738):**
 
 ```lm2
 video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -3886,10 +4012,12 @@ video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `picId` | `@c.u32` | — |
-| `isIdrPic` | `@c.u32` | — |
-| `numErrMbs` | `@c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `picId` | `@u32` | — |
+| `isIdrPic` | `@u32` | — |
+| `numErrMbs` | `@u32` | — |
+
+**Тип результата LMX:** `@u32`.
 
 ```c
 u32 * h264bsdNextOutputPictureBGRA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
@@ -3913,7 +4041,7 @@ picId Здесь будет храниться идентификатор изо
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNextOutputPictureBGRA`](../video.lm2#L723):**
+**Форма вызова [`h264bsdNextOutputPictureBGRA`](../video.lm2#L698):**
 
 ```lm2
 video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -3931,10 +4059,12 @@ video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isId
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `picId` | `@c.u32` | — |
-| `isIdrPic` | `@c.u32` | — |
-| `numErrMbs` | `@c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `picId` | `@u32` | — |
+| `isIdrPic` | `@u32` | — |
+| `numErrMbs` | `@u32` | — |
+
+**Тип результата LMX:** `@u32`.
 
 ```c
 u32 * h264bsdNextOutputPictureRGBA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
@@ -3958,7 +4088,7 @@ picId Здесь будет храниться идентификатор изо
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNextOutputPictureRGBA`](../video.lm2#L734):**
+**Форма вызова [`h264bsdNextOutputPictureRGBA`](../video.lm2#L709):**
 
 ```lm2
 video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -3976,10 +4106,12 @@ video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isId
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `picId` | `@c.u32` | — |
-| `isIdrPic` | `@c.u32` | — |
-| `numErrMbs` | `@c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `picId` | `@u32` | — |
+| `isIdrPic` | `@u32` | — |
+| `numErrMbs` | `@u32` | — |
+
+**Тип результата LMX:** `@u32`.
 
 ```c
 u32 * h264bsdNextOutputPictureYCbCrA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
@@ -4003,7 +4135,7 @@ picId Здесь будет храниться идентификатор изо
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNextOutputPictureYCbCrA`](../video.lm2#L745):**
+**Форма вызова [`h264bsdNextOutputPictureYCbCrA`](../video.lm2#L720):**
 
 ```lm2
 video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -4021,7 +4153,9 @@ video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_is
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbType` | `c.mbType_e` | — |
+| `mbType` | `mbType_e` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdNumMbPart ( mbType_e mbType )
@@ -4036,9 +4170,9 @@ function: h264bsdNumMbPart
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdNumMbPart`](../video.lm2#L50):**
+**Форма вызова [`h264bsdNumMbPart`](../video.lm2#L190):**
 
 ```lm2
 video\h264bsd\h264bsdNumMbPart(input_mbType)
@@ -4056,7 +4190,9 @@ video\h264bsd\h264bsdNumMbPart(input_mbType)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `subMbType` | `c.subMbType_e` | — |
+| `subMbType` | `subMbType_e` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdNumSubMbPart ( subMbType_e subMbType )
@@ -4071,9 +4207,9 @@ function: h264bsdNumSubMbPart
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdNumSubMbPart`](../video.lm2#L77):**
+**Форма вызова [`h264bsdNumSubMbPart`](../video.lm2#L2027):**
 
 ```lm2
 video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
@@ -4091,7 +4227,9 @@ video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdPicHeight ( storage_t * pStorage )
@@ -4114,7 +4252,7 @@ pStorage pointer на structure данных storage
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdPicHeight`](../video.lm2#L1689):**
+**Форма вызова [`h264bsdPicHeight`](../video.lm2#L1827):**
 
 ```lm2
 video\h264bsd\h264bsdPicHeight(input_pStorage)
@@ -4132,7 +4270,9 @@ video\h264bsd\h264bsdPicHeight(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdPicWidth ( storage_t * pStorage )
@@ -4155,7 +4295,7 @@ pStorage pointer на structure данных storage
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdPicWidth`](../video.lm2#L1697):**
+**Форма вызова [`h264bsdPicWidth`](../video.lm2#L1835):**
 
 ```lm2
 video\h264bsd\h264bsdPicWidth(input_pStorage)
@@ -4173,7 +4313,9 @@ video\h264bsd\h264bsdPicWidth(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbType` | `c.mbType_e` | — |
+| `mbType` | `mbType_e` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdPredModeIntra16x16 ( mbType_e mbType )
@@ -4188,9 +4330,9 @@ function: h264bsdPredModeIntra16x16
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdPredModeIntra16x16`](../video.lm2#L56):**
+**Форма вызова [`h264bsdPredModeIntra16x16`](../video.lm2#L196):**
 
 ```lm2
 video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
@@ -4208,15 +4350,15 @@ video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.u8` | — |
-| `mv` | `@c.mv_t` | — |
-| `refPic` | `@c.image_t` | — |
-| `xA` | `c.u32` | — |
-| `yA` | `c.u32` | — |
-| `partX` | `c.u32` | — |
-| `partY` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
+| `data` | `@u8` | — |
+| `mv` | `@mv_t` | — |
+| `refPic` | `@image_t` | — |
+| `xA` | `u32` | — |
+| `yA` | `u32` | — |
+| `partX` | `u32` | — |
+| `partY` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
 
 ```c
 void h264bsdPredictSamples ( u8 * data , mv_t * mv , image_t * refPic , u32 xA , u32 yA , u32 partX , u32 partY , u32 partWidth , u32 partHeight )
@@ -4236,9 +4378,9 @@ array макроблоков данных (16x16+8x8+8x8), где прогноз
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdPredictSamples`](../video.lm2#L1301):**
+**Форма вызова [`h264bsdPredictSamples`](../video.lm2#L1313):**
 
 ```lm2
 video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
@@ -4256,10 +4398,12 @@ video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.i32` | — |
-| `qp` | `c.u32` | — |
-| `skip` | `c.u32` | — |
-| `coeffMap` | `c.u32` | — |
+| `data` | `@i32` | — |
+| `qp` | `u32` | — |
+| `skip` | `u32` | — |
+| `coeffMap` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdProcessBlock ( i32 * data , u32 qp , u32 skip , u32 coeffMap )
@@ -4282,7 +4426,7 @@ pointer данных на данные, подлежащие обработке.
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdProcessBlock`](../video.lm2#L320):**
+**Форма вызова [`h264bsdProcessBlock`](../video.lm2#L351):**
 
 ```lm2
 video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
@@ -4300,8 +4444,8 @@ video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.i32` | — |
-| `qp` | `c.u32` | — |
+| `data` | `@i32` | — |
+| `qp` | `u32` | — |
 
 ```c
 void h264bsdProcessChromaDc ( i32 * data , u32 qp )
@@ -4324,7 +4468,7 @@ pointer данных на данные, подлежащие обработке,
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdProcessChromaDc`](../video.lm2#L293):**
+**Форма вызова [`h264bsdProcessChromaDc`](../video.lm2#L324):**
 
 ```lm2
 video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
@@ -4342,8 +4486,8 @@ video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.i32` | — |
-| `qp` | `c.u32` | — |
+| `data` | `@i32` | — |
+| `qp` | `u32` | — |
 
 ```c
 void h264bsdProcessLumaDc ( i32 * data , u32 qp )
@@ -4366,7 +4510,7 @@ pointer данных на данные, подлежащие обработке,
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdProcessLumaDc`](../video.lm2#L301):**
+**Форма вызова [`h264bsdProcessLumaDc`](../video.lm2#L332):**
 
 ```lm2
 video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
@@ -4384,7 +4528,9 @@ video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdProfile ( storage_t * pStorage )
@@ -4405,9 +4551,9 @@ profile — текущий profile
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdProfile`](../video.lm2#L1703):**
+**Форма вызова [`h264bsdProfile`](../video.lm2#L1841):**
 
 ```lm2
 video\h264bsd\h264bsdProfile(input_pStorage)
@@ -4425,7 +4571,9 @@ video\h264bsd\h264bsdProfile(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strmData` | `@c.strmData_t` | — |
+| `strmData` | `@strmData_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdRbspTrailingBits ( strmData_t * strmData )
@@ -4449,7 +4597,7 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdRbspTrailingBits`](../video.lm2#L1798):**
+**Форма вызова [`h264bsdRbspTrailingBits`](../video.lm2#L1936):**
 
 ```lm2
 video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
@@ -4467,10 +4615,12 @@ video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
-| `order` | `@c.refPicListReordering_t` | — |
-| `currFrameNum` | `c.u32` | — |
-| `numRefIdxActive` | `c.u32` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `order` | `@refPicListReordering_t` | — |
+| `currFrameNum` | `u32` | — |
+| `numRefIdxActive` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdReorderRefPicList ( dpbStorage_t * dpb , refPicListReordering_t * order , u32 currFrameNum , u32 numRefIdxActive )
@@ -4493,7 +4643,7 @@ dpb 'list' field structure переупорядочено
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdReorderRefPicList`](../video.lm2#L280):**
+**Форма вызова [`h264bsdReorderRefPicList`](../video.lm2#L242):**
 
 ```lm2
 video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
@@ -4511,12 +4661,14 @@ video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
-| `picSizeInMbs` | `c.u32` | — |
-| `dpbSize` | `c.u32` | — |
-| `numRefFrames` | `c.u32` | — |
-| `maxFrameNum` | `c.u32` | — |
-| `noReordering` | `c.u32` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `picSizeInMbs` | `u32` | — |
+| `dpbSize` | `u32` | — |
+| `numRefFrames` | `u32` | — |
+| `maxFrameNum` | `u32` | — |
+| `noReordering` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdResetDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 numRefFrames , u32 maxFrameNum , u32 noReordering )
@@ -4532,9 +4684,9 @@ function вызывает h264bsdFreeDpb для освобождения ста�
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdResetDpb`](../video.lm2#L234):**
+**Форма вызова [`h264bsdResetDpb`](../video.lm2#L311):**
 
 ```lm2
 video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
@@ -4552,7 +4704,7 @@ video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
 
 ```c
 void h264bsdResetStorage ( storage_t * pStorage )
@@ -4575,7 +4727,7 @@ pStorage pointer на structure хранения
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdResetStorage`](../video.lm2#L1747):**
+**Форма вызова [`h264bsdResetStorage`](../video.lm2#L1885):**
 
 ```lm2
 video\h264bsd\h264bsdResetStorage(input_pStorage)
@@ -4593,9 +4745,9 @@ video\h264bsd\h264bsdResetStorage(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `sarWidth` | `@c.u32` | — |
-| `sarHeight` | `@c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `sarWidth` | `@u32` | — |
+| `sarHeight` | `@u32` | — |
 
 ```c
 void h264bsdSampleAspectRatio ( storage_t * pStorage , u32 * sarWidth , u32 * sarHeight )
@@ -4616,9 +4768,9 @@ sarWidth образец соотношения сторон, высота sarHei
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdSampleAspectRatio`](../video.lm2#L704):**
+**Форма вызова [`h264bsdSampleAspectRatio`](../video.lm2#L679):**
 
 ```lm2
 video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
@@ -4636,8 +4788,8 @@ video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.image_t` | — |
-| `mbNum` | `c.u32` | — |
+| `image` | `@image_t` | — |
+| `mbNum` | `u32` | — |
 
 ```c
 void h264bsdSetCurrImageMbPointers ( image_t * image , u32 mbNum )
@@ -4659,7 +4811,7 @@ void h264bsdSetCurrImageMbPointers ( image_t * image , u32 mbNum )
 **Результат:** нет
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdSetCurrImageMbPointers`](../video.lm2#L333):**
+**Форма вызова [`h264bsdSetCurrImageMbPointers`](../video.lm2#L404):**
 
 ```lm2
 video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
@@ -4677,7 +4829,9 @@ video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
+| `pStrmData` | `@strmData_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdShowBits32 ( strmData_t * pStrmData )
@@ -4701,7 +4855,7 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdShowBits32`](../video.lm2#L1778):**
+**Форма вызова [`h264bsdShowBits32`](../video.lm2#L1916):**
 
 ```lm2
 video\h264bsd\h264bsdShowBits32(input_pStrmData)
@@ -4719,7 +4873,7 @@ video\h264bsd\h264bsdShowBits32(input_pStrmData)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
 
 ```c
 void h264bsdShutdown ( storage_t * pStorage )
@@ -4739,7 +4893,7 @@ pStorage pointer на structure данных storage
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdShutdown`](../video.lm2#L1754):**
+**Форма вызова [`h264bsdShutdown`](../video.lm2#L1892):**
 
 ```lm2
 video\h264bsd\h264bsdShutdown(input_pStorage)
@@ -4757,8 +4911,10 @@ video\h264bsd\h264bsdShutdown(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `pPicParamSet` | `@c.picParamSet_t` | — |
+| `pStorage` | `@storage_t` | — |
+| `pPicParamSet` | `@picParamSet_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdStorePicParamSet ( storage_t * pStorage , picParamSet_t * pPicParamSet )
@@ -4781,7 +4937,7 @@ pStorage pointer на structure хранения pPicParamSet pointer на на�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdStorePicParamSet`](../video.lm2#L675):**
+**Форма вызова [`h264bsdStorePicParamSet`](../video.lm2#L650):**
 
 ```lm2
 video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
@@ -4799,8 +4955,10 @@ video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
+| `pStorage` | `@storage_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdStoreSeqParamSet ( storage_t * pStorage , seqParamSet_t * pSeqParamSet )
@@ -4823,7 +4981,7 @@ pStorage pointer на structure хранения pSeqParamSet pointer на на�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdStoreSeqParamSet`](../video.lm2#L690):**
+**Форма вызова [`h264bsdStoreSeqParamSet`](../video.lm2#L665):**
 
 ```lm2
 video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
@@ -4841,7 +4999,9 @@ video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `subMbType` | `c.subMbType_e` | — |
+| `subMbType` | `subMbType_e` | — |
+
+**Тип результата LMX:** `subMbPartMode_e`.
 
 ```c
 subMbPartMode_e h264bsdSubMbPartMode ( subMbType_e subMbType )
@@ -4856,9 +5016,9 @@ function: h264bsdSubMbPartMode
 
 ------------------------------------------------------------------------------
 
-**Native result:** `subMbPartMode_e`.
+**Нативный результат:** `subMbPartMode_e`.
 
-**Форма вызова [`h264bsdSubMbPartMode`](../video.lm2#L67):**
+**Форма вызова [`h264bsdSubMbPartMode`](../video.lm2#L2017):**
 
 ```lm2
 video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
@@ -4876,7 +5036,9 @@ video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdValidParamSets ( storage_t * pStorage )
@@ -4898,9 +5060,9 @@ HANTRO_OK есть хотя бы одна допустимая комбинац�
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdValidParamSets`](../video.lm2#L1709):**
+**Форма вызова [`h264bsdValidParamSets`](../video.lm2#L1847):**
 
 ```lm2
 video\h264bsd\h264bsdValidParamSets(input_pStorage)
@@ -4918,7 +5080,9 @@ video\h264bsd\h264bsdValidParamSets(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 u32 h264bsdVideoRange ( storage_t * pStorage )
@@ -4939,7 +5103,7 @@ pStorage pointer на structure хранения
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdVideoRange`](../video.lm2#L1717):**
+**Форма вызова [`h264bsdVideoRange`](../video.lm2#L1855):**
 
 ```lm2
 video\h264bsd\h264bsdVideoRange(input_pStorage)
@@ -4957,8 +5121,8 @@ video\h264bsd\h264bsdVideoRange(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.image_t` | — |
-| `data` | `@c.u8` | — |
+| `image` | `@image_t` | — |
+| `data` | `@u8` | — |
 
 ```c
 void h264bsdWriteMacroblock ( image_t * image , u8 * data )
@@ -4981,7 +5145,7 @@ pointer изображения на изображение, куда будет 
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdWriteMacroblock`](../video.lm2#L374):**
+**Форма вызова [`h264bsdWriteMacroblock`](../video.lm2#L375):**
 
 ```lm2
 video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
@@ -4999,10 +5163,10 @@ video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.image_t` | — |
-| `mbNum` | `c.u32` | — |
-| `data` | `@c.u8` | — |
-| `residual` | `c.lmx_media_h264bsd_i32_16_9667daccb5` | — |
+| `image` | `@image_t` | — |
+| `mbNum` | `u32` | — |
+| `data` | `@u8` | — |
+| `residual` | `i32_array_array_16` | — |
 
 ```c
 void h264bsdWriteOutputBlocks ( image_t * image , u32 mbNum , u8 * data , i32 residual [ ] [ 16 ] )
@@ -5025,7 +5189,7 @@ pointer изображения на изображение, куда будут 
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdWriteOutputBlocks`](../video.lm2#L350):**
+**Форма вызова [`h264bsdWriteOutputBlocks`](../video.lm2#L421):**
 
 ```lm2
 video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)

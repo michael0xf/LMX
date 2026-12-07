@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96102) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96317) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L107068) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L107393) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 <a id="purpose-tree"></a>
 ## Узлы, атрибуты и дерево
@@ -26,13 +26,13 @@
 | `name`, `content`, `ns`, `value`, `len`, `parent`, `target`, `prefix` | Имя, текст и namespace узла/атрибута; len ограничивает текст в байтах. Parent/target задаёт место нового узла или processing instruction. |
 | `recursive` | Источник и назначение переноса/копирования дерева, место получаемого клона и глубина копии. Old выбирает заменяемый узел, list — цепочку добавляемых узлов. |
 
-- [`document\xml\xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L101379)
+- [`document\xml\xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L111599)
 
   Скопируйте документ. Если рекурсивно, дерево содержимого также будет скопировано, а также DTD, namespace и объекты.
 
   **Результат:** скопированный документ или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L101379):**
+  **Форма вызова [`xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L111599):**
 
   ```lm2
   document\xml\libxml2\xmlCopyDoc(input_doc input_recursive)
@@ -44,13 +44,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_362d2ee17578207c).
 
-- [`document\xml\xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L107697)
+- [`document\xml\xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L119057)
 
   Скопируйте namespace.
 
   **Результат:** скопированное namespace или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L107697):**
+  **Форма вызова [`xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L119057):**
 
   ```lm2
   document\xml\libxml2\xmlCopyNamespace(input_cur)
@@ -62,13 +62,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9b007b1501d98a2a).
 
-- [`document\xml\xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L107704)
+- [`document\xml\xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L119064)
 
   Скопируйте список namespace.
 
   **Результат:** заголовок скопированного списка или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L107704):**
+  **Форма вызова [`xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L119064):**
 
   ```lm2
   document\xml\libxml2\xmlCopyNamespaceList(input_cur)
@@ -80,13 +80,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a687f9584769418f).
 
-- [`document\xml\xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L102778)
+- [`document\xml\xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L113135)
 
   Скопируйте узел.
 
   **Результат:** скопированный узел или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L102778):**
+  **Форма вызова [`xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L113135):**
 
   ```lm2
   document\xml\libxml2\xmlCopyNode(input_node input_recursive)
@@ -98,13 +98,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f6b30f8cf82abf26).
 
-- [`document\xml\xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L107574)
+- [`document\xml\xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L118934)
 
   Скопируйте список узлов и всех дочерних узлов.
 
   **Результат:** заголовок скопированного списка или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L107574):**
+  **Форма вызова [`xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L118934):**
 
   ```lm2
   document\xml\libxml2\xmlCopyNodeList(input_node)
@@ -116,13 +116,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cbfff7a2776f7d24).
 
-- [`document\xml\xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L102824)
+- [`document\xml\xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L113335)
 
   Создайте копию атрибута. Эта function устанавливает родительский pointer копии на `target`, но не устанавливает атрибут целевого элемента. Пользователям следует рассмотреть возможность установки атрибута путем последующего вызова #xmlAddChild или сброса родительского pointer на NULL.
 
   **Результат:** скопированный атрибут или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L102824):**
+  **Форма вызова [`xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L113335):**
 
   ```lm2
   document\xml\libxml2\xmlCopyProp(input_target input_cur)
@@ -134,13 +134,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a1a3aab78f856a88).
 
-- [`document\xml\xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L102833)
+- [`document\xml\xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L113344)
 
   Создайте копию списка атрибутов. Эта function устанавливает родительские pointer скопированных атрибутов на `target`, но не устанавливает атрибуты в целевом элементе.
 
   **Результат:** заголовок скопированного списка или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L102833):**
+  **Форма вызова [`xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L113344):**
 
   ```lm2
   document\xml\libxml2\xmlCopyPropList(input_target input_cur)
@@ -152,11 +152,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_decbb92826787090).
 
-- [`document\xml\xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L107135)
+- [`document\xml\xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L118495)
 
   Освободите документ, включая все дочерние элементы и связанные DTD.
 
-  **Форма вызова [`xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L107135):**
+  **Форма вызова [`xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L118495):**
 
   ```lm2
   document\xml\libxml2\xmlFreeDoc(input_cur)
@@ -168,11 +168,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_58eee0b058b54235).
 
-- [`document\xml\xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L107537)
+- [`document\xml\xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L118897)
 
   Освободите узел, включая всех дочерних элементов.
 
-  **Форма вызова [`xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L107537):**
+  **Форма вызова [`xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L118897):**
 
   ```lm2
   document\xml\libxml2\xmlFreeNode(input_cur)
@@ -184,11 +184,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cf6bdbf4393c2e37).
 
-- [`document\xml\xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L107543)
+- [`document\xml\xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L118903)
 
   Освободите список узлов, включая всех дочерних узлов.
 
-  **Форма вызова [`xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L107543):**
+  **Форма вызова [`xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L118903):**
 
   ```lm2
   document\xml\libxml2\xmlFreeNodeList(input_cur)
@@ -200,11 +200,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_210620a1046dbd97).
 
-- [`document\xml\xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L107713)
+- [`document\xml\xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L119073)
 
   Освободите object xmlNs.
 
-  **Форма вызова [`xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L107713):**
+  **Форма вызова [`xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L119073):**
 
   ```lm2
   document\xml\libxml2\xmlFreeNs(input_cur)
@@ -216,11 +216,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fa34eab07bf93660).
 
-- [`document\xml\xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L107719)
+- [`document\xml\xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L119079)
 
   Освободите список object xmlNs.
 
-  **Форма вызова [`xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L107719):**
+  **Форма вызова [`xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L119079):**
 
   ```lm2
   document\xml\libxml2\xmlFreeNsList(input_cur)
@@ -232,11 +232,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_810a66e05e377a6c).
 
-- [`document\xml\xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L106873)
+- [`document\xml\xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L118233)
 
   Освободите атрибут, включая всех дочерних элементов.
 
-  **Форма вызова [`xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L106873):**
+  **Форма вызова [`xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L118233):**
 
   ```lm2
   document\xml\libxml2\xmlFreeProp(input_cur)
@@ -248,11 +248,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7c60e24626d7b66a).
 
-- [`document\xml\xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L106879)
+- [`document\xml\xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L118239)
 
   Освободите список атрибутов, включая всех дочерних элементов.
 
-  **Форма вызова [`xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L106879):**
+  **Форма вызова [`xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L118239):**
 
   ```lm2
   document\xml\libxml2\xmlFreePropList(input_cur)
@@ -264,13 +264,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fc5fa3e0cde695c5).
 
-- [`document\xml\xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L101167)
+- [`document\xml\xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L111759)
 
   Создайте узел раздела CDATA.
 
   **Результат:** pointer на новый object узла или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L101167):**
+  **Форма вызова [`xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L111759):**
 
   ```lm2
   document\xml\libxml2\xmlNewCDataBlock(input_doc input_content input_len)
@@ -282,13 +282,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_643fd01d692fad97).
 
-- [`document\xml\xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L101151)
+- [`document\xml\xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L111743)
 
   Создайте пустой узел ссылки на объект.
 
   **Результат:** pointer на новый object узла или NULL, если argument недопустимы или memory allocation не удалось.
 
-  **Форма вызова [`xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L101151):**
+  **Форма вызова [`xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L111743):**
 
   ```lm2
   document\xml\libxml2\xmlNewCharRef(input_doc input_name)
@@ -300,13 +300,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6910af5cb1030580).
 
-- [`document\xml\xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L102970)
+- [`document\xml\xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L113481)
 
   Создайте новый дочерний элемент и добавьте его к родительскому элементу.
 
   **Результат:** pointer на новый object узла или NULL, если argument недопустимы или memory allocation не удалось.
 
-  **Форма вызова [`xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L102970):**
+  **Форма вызова [`xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L113481):**
 
   ```lm2
   document\xml\libxml2\xmlNewChild(input_parent input_ns input_name input_content)
@@ -318,13 +318,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_233de1a197a957ff).
 
-- [`document\xml\xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L96695)
+- [`document\xml\xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L117635)
 
   Использование этой function — DISCOURAGED в пользу #xmlNewDocComment.
 
   **Результат:** pointer на новый object узла или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L96695):**
+  **Форма вызова [`xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L117635):**
 
   ```lm2
   document\xml\libxml2\xmlNewComment(input_content)
@@ -336,13 +336,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a4f77305ad0a6b04).
 
-- [`document\xml\xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L97128)
+- [`document\xml\xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L118068)
 
   Создает новый документ XML. Если используется версия NULL, `"1.0"` .
 
   **Результат:** новый документ или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L97128):**
+  **Форма вызова [`xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L118068):**
 
   ```lm2
   document\xml\libxml2\xmlNewDoc(input_version)
@@ -354,13 +354,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_612297b875ffd79a).
 
-- [`document\xml\xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L101090)
+- [`document\xml\xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L111682)
 
   Создайте узел комментариев.
 
   **Результат:** pointer на новый object узла или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L101090):**
+  **Форма вызова [`xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L111682):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocComment(input_doc input_content)
@@ -372,13 +372,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bfc52e4f8a7ce335).
 
-- [`document\xml\xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L107157)
+- [`document\xml\xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L118517)
 
   Создайте узел фрагмента документа.
 
   **Результат:** pointer на новый object узла или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L107157):**
+  **Форма вызова [`xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L118517):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocFragment(input_doc)
@@ -390,13 +390,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_945ac14c1292e53b).
 
-- [`document\xml\xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L101739)
+- [`document\xml\xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L112287)
 
   Создание новых узлов.
 
   **Результат:** pointer на новый object узла или NULL, если argument недопустимы или memory allocation не удалось.
 
-  **Форма вызова [`xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L101739):**
+  **Форма вызова [`xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L112287):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocNode(input_doc input_ns input_name input_content)
@@ -408,13 +408,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_117267ba699ea44c).
 
-- [`document\xml\xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L101767)
+- [`document\xml\xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L112315)
 
   Создайте узел элемента.
 
   **Результат:** pointer на новый object узла или NULL, если argument недопустимы или memory allocation не удалось.
 
-  **Форма вызова [`xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L101767):**
+  **Форма вызова [`xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L112315):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocNodeEatName(input_doc input_ns input_name input_content)
@@ -426,13 +426,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_623c92447acb685b).
 
-- [`document\xml\xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L101267)
+- [`document\xml\xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L111830)
 
   Создайте object инструкции обработки.
 
   **Результат:** pointer на новый object узла или NULL, если argument недопустимы или memory allocation не удалось.
 
-  **Форма вызова [`xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L101267):**
+  **Форма вызова [`xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L111830):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocPI(input_doc input_name input_content)
@@ -444,13 +444,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aa7c61aad075ca7d).
 
-- [`document\xml\xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L101282)
+- [`document\xml\xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L111845)
 
   Создайте узел атрибута.
 
   **Результат:** pointer на атрибут или NULL, если argument недопустимы или memory allocation не выполнено.
 
-  **Форма вызова [`xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L101282):**
+  **Форма вызова [`xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L111845):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocProp(input_doc input_name input_value)
@@ -462,13 +462,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8368aa78900eeb54).
 
-- [`document\xml\xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L101749)
+- [`document\xml\xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L112297)
 
   Создайте узел элемента.
 
   **Результат:** pointer на новый object узла или NULL, если argument недопустимы или memory allocation не удалось.
 
-  **Форма вызова [`xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L101749):**
+  **Форма вызова [`xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L112297):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocRawNode(input_doc input_ns input_name input_content)
@@ -480,13 +480,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_026fec5d18c4ade0).
 
-- [`document\xml\xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L98728)
+- [`document\xml\xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L110272)
 
   Создайте новый текстовый узел.
 
   **Результат:** pointer на новый object узла или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L98728):**
+  **Форма вызова [`xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L110272):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocText(input_doc input_content)
@@ -498,13 +498,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e3e60398fafe5fec).
 
-- [`document\xml\xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L101176)
+- [`document\xml\xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L111768)
 
   Создайте новый текстовый узел.
 
   **Результат:** pointer на новый object узла или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L101176):**
+  **Форма вызова [`xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L111768):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocTextLen(input_doc input_content input_len)
@@ -516,13 +516,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4806befefb8d720c).
 
-- [`document\xml\xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L103012)
+- [`document\xml\xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L113523)
 
   Создайте узел элемента.
 
   **Результат:** pointer на новый object узла или NULL, если argument недопустимы или memory allocation не удалось.
 
-  **Форма вызова [`xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L103012):**
+  **Форма вызова [`xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L113523):**
 
   ```lm2
   document\xml\libxml2\xmlNewNode(input_ns input_name)
@@ -534,13 +534,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_de4d722575bfbf6d).
 
-- [`document\xml\xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L103026)
+- [`document\xml\xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L113537)
 
   Создайте узел элемента.
 
   **Результат:** pointer на новый object узла или NULL, если argument недопустимы или memory allocation не удалось.
 
-  **Форма вызова [`xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L103026):**
+  **Форма вызова [`xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L113537):**
 
   ```lm2
   document\xml\libxml2\xmlNewNodeEatName(input_ns input_name)
@@ -552,13 +552,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_81da2fd7c7441b17).
 
-- [`document\xml\xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L102615)
+- [`document\xml\xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L113295)
 
   Создайте новое namespace. Для namespace по умолчанию `prefix` должно быть NULL. namespace URI в `href` не проверяется. Вы должны обязательно передать действительный URI.
 
   **Результат:** новый pointer namespace или NULL, если argument недопустимы, префикс уже используется или не удалось выделить memory.
 
-  **Форма вызова [`xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L102615):**
+  **Форма вызова [`xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L113295):**
 
   ```lm2
   document\xml\libxml2\xmlNewNs(input_node input_href input_prefix)
@@ -570,13 +570,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_85ce1f72e8fc56ca).
 
-- [`document\xml\xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L102943)
+- [`document\xml\xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L113454)
 
   Создайте узел атрибута.
 
   **Результат:** pointer на атрибут или NULL, если argument недопустимы или memory allocation не выполнено.
 
-  **Форма вызова [`xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L102943):**
+  **Форма вызова [`xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L113454):**
 
   ```lm2
   document\xml\libxml2\xmlNewNsProp(input_node input_ns input_name input_value)
@@ -588,13 +588,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4ae9c86d7615a1b5).
 
-- [`document\xml\xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L102998)
+- [`document\xml\xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L113509)
 
   Создайте узел атрибута.
 
   **Результат:** pointer на атрибут или NULL, если argument недопустимы или memory allocation не выполнено.
 
-  **Форма вызова [`xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L102998):**
+  **Форма вызова [`xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L113509):**
 
   ```lm2
   document\xml\libxml2\xmlNewNsPropEatName(input_node input_ns input_name input_value)
@@ -606,13 +606,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1a6ab7d1dfb54753).
 
-- [`document\xml\xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L96770)
+- [`document\xml\xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L117710)
 
   Создайте узел инструкций обработки.
 
   **Результат:** pointer на новый object узла или NULL, если argument недопустимы или memory allocation не удалось.
 
-  **Форма вызова [`xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L96770):**
+  **Форма вызова [`xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L117710):**
 
   ```lm2
   document\xml\libxml2\xmlNewPI(input_name input_content)
@@ -624,13 +624,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fbca59987603ebe6).
 
-- [`document\xml\xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L102630)
+- [`document\xml\xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L113310)
 
   Создайте узел атрибута.
 
   **Результат:** pointer на атрибут или NULL, если argument недопустимы или memory allocation не выполнено.
 
-  **Форма вызова [`xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L102630):**
+  **Форма вызова [`xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L113310):**
 
   ```lm2
   document\xml\libxml2\xmlNewProp(input_node input_name input_value)
@@ -642,13 +642,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e591237b2c542fda).
 
-- [`document\xml\xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L98765)
+- [`document\xml\xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L110309)
 
   Создайте новый узел ссылки на объект, связав результат с объектом в `doc`, если он найден.
 
   **Результат:** pointer на новый object узла или NULL, если argument недопустимы или memory allocation не удалось.
 
-  **Форма вызова [`xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L98765):**
+  **Форма вызова [`xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L110309):**
 
   ```lm2
   document\xml\libxml2\xmlNewReference(input_doc input_name)
@@ -660,13 +660,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7e8d4021d11e9c26).
 
-- [`document\xml\xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L96702)
+- [`document\xml\xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L117642)
 
   Создайте текстовый узел.
 
   **Результат:** pointer на новый object узла или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L96702):**
+  **Форма вызова [`xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L117642):**
 
   ```lm2
   document\xml\libxml2\xmlNewText(input_content)
@@ -678,13 +678,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7aa8315f405f0aaa).
 
-- [`document\xml\xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L102980)
+- [`document\xml\xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L113491)
 
   Создайте новый дочерний элемент и добавьте его к родительскому элементу.
 
   **Результат:** pointer на новый object узла или NULL, если argument недопустимы или memory allocation не удалось.
 
-  **Форма вызова [`xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L102980):**
+  **Форма вызова [`xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L113491):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextChild(input_parent input_ns input_name input_content)
@@ -696,13 +696,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4896354661031693).
 
-- [`document\xml\xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L98482)
+- [`document\xml\xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L109941)
 
   Создайте новый текстовый узел.
 
   **Результат:** pointer на новый object узла или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L98482):**
+  **Форма вызова [`xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L109941):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextLen(input_content input_len)
@@ -722,13 +722,13 @@
 | `parent` | Имя, текст и namespace узла/атрибута; len ограничивает текст в байтах. Parent/target задаёт место нового узла или processing instruction. |
 | `options`, `sourceDoc`, `destDoc`, `destParent`, `tree`, `clonedNode`, `deep`, `old` | Источник и назначение переноса/копирования дерева, место получаемого клона и глубина копии. Old выбирает заменяемый узел, list — цепочку добавляемых узлов. |
 
-- [`document\xml\xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L107633)
+- [`document\xml\xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L118993)
 
   Отсоедините `cur` и добавьте его к дочерним элементам `parent`.
 
   **Результат:** `cur` или родственный, если `cur` был объединен. Возвращает NULL, если argument недопустимы или не удалось выделить memory.
 
-  **Форма вызова [`xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L107633):**
+  **Форма вызова [`xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L118993):**
 
   ```lm2
   document\xml\libxml2\xmlAddChild(input_parent input_cur)
@@ -740,13 +740,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e810c89c2d8f8eed).
 
-- [`document\xml\xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L107641)
+- [`document\xml\xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L119001)
 
   Добавьте список узлов к другому узлу.
 
   **Результат:** последний дочерний элемент или NULL в случае ошибки.
 
-  **Форма вызова [`xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L107641):**
+  **Форма вызова [`xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L119001):**
 
   ```lm2
   document\xml\libxml2\xmlAddChildList(input_parent input_cur)
@@ -758,13 +758,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a3b623e67a4d18fe).
 
-- [`document\xml\xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L107510)
+- [`document\xml\xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L118870)
 
   Отключает `cur` и вставляет его как следующего родственного элемента после `prev`.
 
   **Результат:** `cur` или родственный, если `cur` был объединен. Возвращает NULL, если argument недопустимы или не удалось выделить memory.
 
-  **Форма вызова [`xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L107510):**
+  **Форма вызова [`xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L118870):**
 
   ```lm2
   document\xml\libxml2\xmlAddNextSibling(input_cur input_elem)
@@ -776,13 +776,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3d022b4a751bace1).
 
-- [`document\xml\xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L107519)
+- [`document\xml\xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L118879)
 
   Отключает `cur` и вставляет его как предыдущий одноуровневый элемент перед `next`.
 
   **Результат:** `cur` или родственный, если `cur` был объединен. Возвращает NULL, если argument недопустимы или не удалось выделить memory.
 
-  **Форма вызова [`xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L107519):**
+  **Форма вызова [`xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L118879):**
 
   ```lm2
   document\xml\libxml2\xmlAddPrevSibling(input_cur input_elem)
@@ -794,13 +794,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8a7fc318d1ffc2d3).
 
-- [`document\xml\xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L107528)
+- [`document\xml\xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L118888)
 
   Отключает `cur` и вставляет его как последний родственный элемент `node`.
 
   **Результат:** `cur` или родственный, если `cur` был объединен. Возвращает NULL, если argument недопустимы или не удалось выделить memory.
 
-  **Форма вызова [`xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L107528):**
+  **Форма вызова [`xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L118888):**
 
   ```lm2
   document\xml\libxml2\xmlAddSibling(input_cur input_elem)
@@ -812,13 +812,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_82ef6d6387bca684).
 
-- [`document\xml\xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L100943)
+- [`document\xml\xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L111478)
 
   Исправьте namespace перед перемещением узла.
 
   **Результат:** 0, если операция прошла успешно, 1, если указан узел неподдерживаемого type, 2, если указан узел еще не поддерживаемого type, и -1, если указан API/внутренние ошибки.
 
-  **Форма вызова [`xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L100943):**
+  **Форма вызова [`xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L111478):**
 
   ```lm2
   document\xml\libxml2\xmlDOMWrapAdoptNode(input_ctxt input_sourceDoc input_node input_destDoc input_destParent input_options)
@@ -830,9 +830,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f431d60a2e69a6d4).
 
-- [`document\xml\xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L100967)
+- [`document\xml\xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L111455)
 
-  **Форма вызова [`xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L100967):**
+  **Форма вызова [`xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L111455):**
 
   ```lm2
   document\xml\libxml2\xmlDOMWrapCloneNode(input_ctxt input_sourceDoc input_node input_clonedNode input_destDoc input_destParent input_deep input_options)
@@ -844,9 +844,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0a45bf50ceda98da).
 
-- [`document\xml\xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L100981)
+- [`document\xml\xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L111492)
 
-  **Форма вызова [`xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L100981):**
+  **Форма вызова [`xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L111492):**
 
   ```lm2
   document\xml\libxml2\xmlDOMWrapReconcileNamespaces(input_ctxt input_elem input_options)
@@ -858,9 +858,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cf53da052fbdc93f).
 
-- [`document\xml\xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L100920)
+- [`document\xml\xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L111431)
 
-  **Форма вызова [`xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L100920):**
+  **Форма вызова [`xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L111431):**
 
   ```lm2
   document\xml\libxml2\xmlDOMWrapRemoveNode(input_ctxt input_doc input_node input_options)
@@ -872,13 +872,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2d270488828b092c).
 
-- [`document\xml\xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L101529)
+- [`document\xml\xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L112077)
 
   Обработка namespace.
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова [`xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L101529):**
+  **Форма вызова [`xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L112077):**
 
   ```lm2
   document\xml\libxml2\xmlReconciliateNs(input_doc input_tree)
@@ -890,13 +890,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_154a0b6a8da96057).
 
-- [`document\xml\xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L107601)
+- [`document\xml\xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L118961)
 
   Отсоедините старый узел. Если указан `cur`, он отсоединяется и вставляется вместо `old`.
 
   **Результат:** `old` или NULL, если argument недопустимы или при memory allocation произошел сбой.
 
-  **Форма вызова [`xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L107601):**
+  **Форма вызова [`xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L118961):**
 
   ```lm2
   document\xml\libxml2\xmlReplaceNode(input_old input_cur)
@@ -908,14 +908,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3e14a8dc91065243).
 
-- [`document\xml\xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L102848)
+- [`document\xml\xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L113359)
 
   Свяжите все поддеревья в `list` с новым документом.
 
   **Результат:** 0 об успехе. Если при memory allocation произошел сбой, возвращается -1.
   В случае сбоя все поддеревья будут обновлены, но некоторые string могут быть потеряны.
 
-  **Форма вызова [`xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L102848):**
+  **Форма вызова [`xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L113359):**
 
   ```lm2
   document\xml\libxml2\xmlSetListDoc(input_list input_doc)
@@ -927,14 +927,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_33d3de11931247e3).
 
-- [`document\xml\xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L102862)
+- [`document\xml\xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L113373)
 
   Свяжите все узлы дерева с новым документом.
 
   **Результат:** 0 об успехе. Если при memory allocation произошел сбой, возвращается -1.
   В случае сбоя будет обновлено все дерево, но некоторые string могут быть потеряны.
 
-  **Форма вызова [`xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L102862):**
+  **Форма вызова [`xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L113373):**
 
   ```lm2
   document\xml\libxml2\xmlSetTreeDoc(input_tree input_doc)
@@ -946,11 +946,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e58a70a53e13e6f5).
 
-- [`document\xml\xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L107549)
+- [`document\xml\xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L118909)
 
   Отсоединить узел от его дерева.
 
-  **Форма вызова [`xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L107549):**
+  **Форма вызова [`xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L118909):**
 
   ```lm2
   document\xml\libxml2\xmlUnlinkNode(input_cur)
@@ -970,9 +970,9 @@
 | `name`, `content`, `len`, `ns`, `nameSpace`, `value`, `prefix`, `href` | Имя, текст и namespace узла/атрибута; len ограничивает текст в байтах. Parent/target задаёт место нового узла или processing instruction. |
 | `buf`, `buffer`, `data`, `string`, `l` | Буфер текста либо список узлов/данных. Walker/func обслуживает обход, compare задаёт порядок, deallocator освобождает содержимое списка. |
 
-- [`document\xml\xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L100567)
+- [`document\xml\xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L111067)
 
-  **Форма вызова [`xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L100567):**
+  **Форма вызова [`xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L111067):**
 
   ```lm2
   document\xml\libxml2\xmlAttrSerializeTxtContent(input_buf input_doc input_attr input_string)
@@ -984,13 +984,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_10b95cb24a3d620a).
 
-- [`document\xml\xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L96611)
+- [`document\xml\xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L117551)
 
   Несколько общедоступных процедур для xmlBuf. Поскольку предполагается, что они будут использоваться в основном внутри компании, большая часть процедур находится внутри buf.h.
 
   **Результат:** внутреннее содержимое или NULL в случае ошибки
 
-  **Форма вызова [`xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L96611):**
+  **Форма вызова [`xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L117551):**
 
   ```lm2
   document\xml\libxml2\xmlBufContent(input_buf)
@@ -1002,13 +1002,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4a27e3ad0e5b2275).
 
-- [`document\xml\xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L100342)
+- [`document\xml\xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L110853)
 
   Добавьте строковое значение узла к `buf`. Для текстовых узлов строковое значение представляет собой текстовое содержимое. В противном случае строковое значение представляет собой объединение строковых значений потомков узла.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L100342):**
+  **Форма вызова [`xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L110853):**
 
   ```lm2
   document\xml\libxml2\xmlBufGetNodeContent(input_buf input_cur)
@@ -1020,13 +1020,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_38c358ab9c666103).
 
-- [`document\xml\xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L96623)
+- [`document\xml\xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L117574)
 
   Получить pointer на содержимое buffer.
 
   **Результат:** внутреннее содержание
 
-  **Форма вызова [`xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L96623):**
+  **Форма вызова [`xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L117574):**
 
   ```lm2
   document\xml\libxml2\xmlBufferContent(input_buf)
@@ -1038,9 +1038,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c9c1519b020cc15a).
 
-- [`document\xml\xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L100500)
+- [`document\xml\xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L111210)
 
-  **Форма вызова [`xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L100500):**
+  **Форма вызова [`xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L111210):**
 
   ```lm2
   document\xml\libxml2\xmlBufferSetAllocationScheme(input_buf input_scheme)
@@ -1052,13 +1052,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_06d777ba0c1ebf75).
 
-- [`document\xml\xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L98363)
+- [`document\xml\xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L110148)
 
   Создайте QName из префикса и локального имени.
 
   **Результат:** новая string, которая должна быть освобождена вызывающей стороной, если она отличается от `memory` и `ncname` или NULL в случае ошибки.
 
-  **Форма вызова [`xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L98363):**
+  **Форма вызова [`xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L110148):**
 
   ```lm2
   document\xml\libxml2\xmlBuildQName(input_ncname input_prefix input_memory input_len)
@@ -1070,13 +1070,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_31a3ba2f5777c1fb).
 
-- [`document\xml\xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L106405)
+- [`document\xml\xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L117070)
 
   Получите схему распределения buffer.
 
   **Результат:** текущая схема распределения
 
-  **Форма вызова [`xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L106405):**
+  **Форма вызова [`xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L117070):**
 
   ```lm2
   document\xml\libxml2\xmlGetBufferAllocationScheme()
@@ -1088,13 +1088,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a1ad5f505f91d61f).
 
-- [`document\xml\xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L98930)
+- [`document\xml\xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L110471)
 
   Найдите значение атрибута элемента.
 
   **Результат:** значение атрибута или NULL, если он не найден или не удалось выделить memory.
 
-  **Форма вызова [`xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L98930):**
+  **Форма вызова [`xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L110471):**
 
   ```lm2
   document\xml\libxml2\xmlGetNoNsProp(input_node input_name)
@@ -1106,13 +1106,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f13a976b1f496095).
 
-- [`document\xml\xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L97234)
+- [`document\xml\xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L118174)
 
   Создайте путь на основе structure для данного узла.
 
   **Результат:** новый путь или NULL в случае ошибки. Вызывающий должен освободить возвращаемую string
 
-  **Форма вызова [`xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L97234):**
+  **Форма вызова [`xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L118174):**
 
   ```lm2
   document\xml\libxml2\xmlGetNodePath(input_node)
@@ -1124,13 +1124,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_20fe6e352dc588d8).
 
-- [`document\xml\xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L98714)
+- [`document\xml\xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L110368)
 
   Найдите все namespace узла в scope.
 
   **Результат:** завершающийся array pointer namespace NULL, который должен быть освобожден вызывающим объектом, или NULL, если namespace не найдены или memory allocation не выполнено.
 
-  **Форма вызова [`xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L98714):**
+  **Форма вызова [`xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L110368):**
 
   ```lm2
   document\xml\libxml2\xmlGetNsList(input_doc input_node)
@@ -1142,9 +1142,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a080036cde7666a3).
 
-- [`document\xml\xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L98828)
+- [`document\xml\xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L110396)
 
-  **Форма вызова [`xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L98828):**
+  **Форма вызова [`xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L110396):**
 
   ```lm2
   document\xml\libxml2\xmlGetNsListSafe(input_doc input_node input_out)
@@ -1156,13 +1156,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d2b41c5357b82bf4).
 
-- [`document\xml\xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L98902)
+- [`document\xml\xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110511)
 
   Найдите значение атрибута элемента.
 
   **Результат:** значение атрибута или NULL, если он не найден или не удалось выделить memory.
 
-  **Форма вызова [`xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L98902):**
+  **Форма вызова [`xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110511):**
 
   ```lm2
   document\xml\libxml2\xmlGetNsProp(input_node input_name input_nameSpace)
@@ -1174,13 +1174,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c8281eaee4990e73).
 
-- [`document\xml\xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L98938)
+- [`document\xml\xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L110479)
 
   Найдите значение атрибута элемента.
 
   **Результат:** значение атрибута или NULL, если он не найден или не удалось выделить memory.
 
-  **Форма вызова [`xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L98938):**
+  **Форма вызова [`xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L110479):**
 
   ```lm2
   document\xml\libxml2\xmlGetProp(input_node input_name)
@@ -1192,13 +1192,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eda37b504d2f9dd3).
 
-- [`document\xml\xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L98887)
+- [`document\xml\xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L110496)
 
   Поиск атрибута элемента.
 
   **Результат:** атрибут или объявление атрибута или NULL, если ни один из них не найден. Также возвращает NULL, если при memory allocation произошел сбой, что сделало эту function ненадежной.
 
-  **Форма вызова [`xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L98887):**
+  **Форма вызова [`xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L110496):**
 
   ```lm2
   document\xml\libxml2\xmlHasNsProp(input_node input_name input_nameSpace)
@@ -1210,13 +1210,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b21980932d1a9fcd).
 
-- [`document\xml\xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L98917)
+- [`document\xml\xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L110458)
 
   Поиск атрибута элемента.
 
   **Результат:** атрибут или объявление атрибута или NULL, если ни один из них не найден. Также возвращает NULL, если memory allocation не удалось, что делает эту function ненадежной.
 
-  **Форма вызова [`xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L98917):**
+  **Форма вызова [`xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L110458):**
 
   ```lm2
   document\xml\libxml2\xmlHasProp(input_node input_name)
@@ -1228,13 +1228,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3af0b5befaa7e28a).
 
-- [`document\xml\xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L102500)
+- [`document\xml\xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L112989)
 
   Вставьте данные в упорядоченный список в начале для этого значения.
 
   **Результат:** 0 в случае успеха, 1 в случае неудачи.
 
-  **Форма вызова [`xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L102500):**
+  **Форма вызова [`xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L112989):**
 
   ```lm2
   document\xml\libxml2\xmlListInsert(input_l input_data)
@@ -1246,13 +1246,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8bdb11ba485aaa1c).
 
-- [`document\xml\xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L102653)
+- [`document\xml\xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L113179)
 
   Добавьте дополнительную подстроку к содержимому узла.
 
   **Результат:** 0 в случае успеха, 1 в случае ошибки, -1, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L102653):**
+  **Форма вызова [`xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L113179):**
 
   ```lm2
   document\xml\libxml2\xmlNodeAddContent(input_cur input_content)
@@ -1264,13 +1264,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bc0583d9d7c5b24a).
 
-- [`document\xml\xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L102727)
+- [`document\xml\xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L113253)
 
   Добавьте дополнительную подстроку к содержимому узла.
 
   **Результат:** 0 в случае успеха, 1 в случае ошибки, -1, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L102727):**
+  **Форма вызова [`xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L113253):**
 
   ```lm2
   document\xml\libxml2\xmlNodeAddContentLen(input_cur input_content input_len)
@@ -1282,13 +1282,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c1a29d6c5171b1e0).
 
-- [`document\xml\xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L100489)
+- [`document\xml\xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L111012)
 
   Добавьте строковое значение узла к `buffer`. Для текстовых узлов строковое значение представляет собой текстовое содержимое. В противном случае строковое значение представляет собой объединение строковых значений потомков узла.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L100489):**
+  **Форма вызова [`xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L111012):**
 
   ```lm2
   document\xml\libxml2\xmlNodeBufGetContent(input_buffer input_cur)
@@ -1300,13 +1300,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e27155650db86d27).
 
-- [`document\xml\xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L98700)
+- [`document\xml\xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L110354)
 
   См. #xmlNodeGetBaseSafe. Эта function не позволяет отличить ошибки memory allocation от несуществующей базы.
 
   **Результат:** pointer на базу URL или NULL, если не найден. Вызывающий объект должен освободить memory с помощью #xmlFree.
 
-  **Форма вызова [`xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L98700):**
+  **Форма вызова [`xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L110354):**
 
   ```lm2
   document\xml\libxml2\xmlNodeGetBase(input_doc input_cur)
@@ -1318,13 +1318,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_68bf15bda58e9a97).
 
-- [`document\xml\xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L98814)
+- [`document\xml\xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L110415)
 
   Ищет базу URI. Код должен работать как с документами XML, так и с HTML, даже если базовые механизмы совершенно разные. Он возвращает базу, определенную в разделах RFC 2396  "5.1.1. Base URI within Document Content" и "5.1.2. Base URI from the Encapsulating Entity". Однако он не возвращает базу документов (в данном случае 5.1.3),  используйте `doc->URL`.
 
   **Результат:** 0 в случае успеха, 1, если URI или argument недействителен, -1, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L98814):**
+  **Форма вызова [`xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L110415):**
 
   ```lm2
   document\xml\libxml2\xmlNodeGetBaseSafe(input_doc input_cur input_baseOut)
@@ -1336,13 +1336,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3ddc52ad64555798).
 
-- [`document\xml\xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L97186)
+- [`document\xml\xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L118126)
 
   Возвращает строковое значение узла. Для текстовых узлов строковое значение представляет собой текстовое содержимое. В противном случае строковое значение представляет собой объединение строковых значений потомков узла.
 
   **Результат:** новая string или NULL, если argument недопустимы или memory allocation не выполнено.
 
-  **Форма вызова [`xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L97186):**
+  **Форма вызова [`xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L118126):**
 
   ```lm2
   document\xml\libxml2\xmlNodeGetContent(input_cur)
@@ -1354,13 +1354,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_207febc115002191).
 
-- [`document\xml\xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L97194)
+- [`document\xml\xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L118134)
 
   Найдите `xml:lang` узла.
 
   **Результат:** pointer на значение языка или NULL, если он не найден. Вызывающий объект должен освободить memory с помощью #xmlFree.
 
-  **Форма вызова [`xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L97194):**
+  **Форма вызова [`xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L118134):**
 
   ```lm2
   document\xml\libxml2\xmlNodeGetLang(input_cur)
@@ -1372,13 +1372,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9652c9315852e7e5).
 
-- [`document\xml\xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L97174)
+- [`document\xml\xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L118114)
 
   Найдите `xml:space` узла.
 
   **Результат:** -1, если xml:space не наследуется, 0, если "default", 1 , если "preserve"
 
-  **Форма вызова [`xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L97174):**
+  **Форма вызова [`xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L118114):**
 
   ```lm2
   document\xml\libxml2\xmlNodeGetSpacePreserve(input_cur)
@@ -1390,13 +1390,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b0e69b27be3bec73).
 
-- [`document\xml\xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L97223)
+- [`document\xml\xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L118152)
 
   Проверьте, является ли узел текстовым узлом.
 
   **Результат:** 1, если да, 0, если нет.
 
-  **Форма вызова [`xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L97223):**
+  **Форма вызова [`xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L118152):**
 
   ```lm2
   document\xml\libxml2\xmlNodeIsText(input_node)
@@ -1408,13 +1408,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d34cc029fb98d2ef).
 
-- [`document\xml\xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L102698)
+- [`document\xml\xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L113224)
 
   Установите (или сбросьте) базовый URI узла, т.е. значение атрибута `xml:base`.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова [`xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L102698):**
+  **Форма вызова [`xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L113224):**
 
   ```lm2
   document\xml\libxml2\xmlNodeSetBase(input_cur input_uri)
@@ -1426,13 +1426,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c788e92078ff3b15).
 
-- [`document\xml\xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L102661)
+- [`document\xml\xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L113187)
 
   Замените текстовое содержимое узла.
 
   **Результат:** 0 в случае успеха, 1 в случае ошибки, -1, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L102661):**
+  **Форма вызова [`xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L113187):**
 
   ```lm2
   document\xml\libxml2\xmlNodeSetContent(input_cur input_content)
@@ -1444,13 +1444,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_24e421ca2ac13082).
 
-- [`document\xml\xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L102736)
+- [`document\xml\xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L113262)
 
   См. #xmlNodeSetContent.
 
   **Результат:** 0 в случае успеха, 1 в случае ошибки, -1, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L102736):**
+  **Форма вызова [`xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L113262):**
 
   ```lm2
   document\xml\libxml2\xmlNodeSetContentLen(input_cur input_content input_len)
@@ -1462,13 +1462,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4e56e5d873457238).
 
-- [`document\xml\xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L102674)
+- [`document\xml\xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L113200)
 
   Установите атрибут `xml:lang` узла.
 
   **Результат:** 0 в случае успеха, 1, если argument недействительны, -1, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L102674):**
+  **Форма вызова [`xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L113200):**
 
   ```lm2
   document\xml\libxml2\xmlNodeSetLang(input_cur input_lang)
@@ -1480,11 +1480,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4874c81071585da8).
 
-- [`document\xml\xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L102685)
+- [`document\xml\xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L113211)
 
   Установите (или сбросьте) имя узла.
 
-  **Форма вызова [`xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L102685):**
+  **Форма вызова [`xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L113211):**
 
   ```lm2
   document\xml\libxml2\xmlNodeSetName(input_cur input_name)
@@ -1496,13 +1496,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8aa0507e42beaf94).
 
-- [`document\xml\xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L102765)
+- [`document\xml\xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L113122)
 
   Установите атрибут `xml:space` узла.
 
   **Результат:** 0 в случае успеха, 1, если argument недействительны, -1, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L102765):**
+  **Форма вызова [`xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L113122):**
 
   ```lm2
   document\xml\libxml2\xmlNodeSetSpacePreserve(input_cur input_val)
@@ -1514,11 +1514,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_983d8bc87ba74f8c).
 
-- [`document\xml\xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L96802)
+- [`document\xml\xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L117742)
 
   **Результат:** копия пути.
 
-  **Форма вызова [`xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L96802):**
+  **Форма вызова [`xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L117742):**
 
   ```lm2
   document\xml\libxml2\xmlNormalizeWindowsPath(input_path)
@@ -1530,13 +1530,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a0931b0b4a8b8168).
 
-- [`document\xml\xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L106864)
+- [`document\xml\xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L118224)
 
   Удаление контента.
 
   **Результат:** 0 в случае успеха или -1, если атрибут не найден или argument недействительны.
 
-  **Форма вызова [`xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L106864):**
+  **Форма вызова [`xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L118224):**
 
   ```lm2
   document\xml\libxml2\xmlRemoveProp(input_cur)
@@ -1548,11 +1548,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5887a685a9d9afe4).
 
-- [`document\xml\xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L101637)
+- [`document\xml\xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L112201)
 
   namespace.
 
-  **Форма вызова [`xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L101637):**
+  **Форма вызова [`xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L112201):**
 
   ```lm2
   document\xml\libxml2\xmlSearchNs(input_doc input_node input_nameSpace)
@@ -1564,9 +1564,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0d30f49e006b02e6).
 
-- [`document\xml\xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L101623)
+- [`document\xml\xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L112187)
 
-  **Форма вызова [`xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L101623):**
+  **Форма вызова [`xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L112187):**
 
   ```lm2
   document\xml\libxml2\xmlSearchNsByHref(input_doc input_node input_href)
@@ -1578,11 +1578,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9b55b33478962373).
 
-- [`document\xml\xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L97283)
+- [`document\xml\xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L120683)
 
   Обрабатывая buffer, старые видят `xmlBuf` для новых.
 
-  **Форма вызова [`xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L97283):**
+  **Форма вызова [`xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L120683):**
 
   ```lm2
   document\xml\libxml2\xmlSetBufferAllocationScheme(input_scheme)
@@ -1594,11 +1594,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1823b9ed6107343a).
 
-- [`document\xml\xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L102909)
+- [`document\xml\xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L113420)
 
   Установите namespace элемента или узла атрибута. Передача namespace NULL сбрасывает namespace.
 
-  **Форма вызова [`xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L102909):**
+  **Форма вызова [`xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L113420):**
 
   ```lm2
   document\xml\libxml2\xmlSetNs(input_node input_ns)
@@ -1610,13 +1610,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a7edda7f0eedad58).
 
-- [`document\xml\xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L102953)
+- [`document\xml\xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L113464)
 
   Установите (или сбросьте) атрибут элемента.
 
   **Результат:** pointer атрибута.
 
-  **Форма вызова [`xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L102953):**
+  **Форма вызова [`xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L113464):**
 
   ```lm2
   document\xml\libxml2\xmlSetNsProp(input_node input_ns input_name input_value)
@@ -1628,13 +1628,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_255eeb24fa1a7c95).
 
-- [`document\xml\xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L102639)
+- [`document\xml\xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L113319)
 
   Изменение контента.
 
   **Результат:** pointer атрибута.
 
-  **Форма вызова [`xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L102639):**
+  **Форма вызова [`xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L113319):**
 
   ```lm2
   document\xml\libxml2\xmlSetProp(input_node input_name input_value)
@@ -1646,13 +1646,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bfed8d67ea5aea2a).
 
-- [`document\xml\xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L98685)
+- [`document\xml\xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L110178)
 
   Разберите полное имя XML.
 
   **Результат:** NULL, если имя не имеет префикса. В противном случае возвращается локальная часть, а префикс обновляется для получения префикса. И return value, и префикс должны быть освобождены вызывающей стороной.
 
-  **Форма вызова [`xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L98685):**
+  **Форма вызова [`xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L110178):**
 
   ```lm2
   document\xml\libxml2\xmlSplitQName2(input_name input_prefix)
@@ -1664,13 +1664,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eac9586dfbb34768).
 
-- [`document\xml\xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L98670)
+- [`document\xml\xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L110163)
 
   Разберите полное имя XML.
 
   **Результат:** NULL, если это не полное имя, в противном случае обновите len, указав длину префикса в byte, и верните pointer на начало имени без префикса.
 
-  **Форма вызова [`xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L98670):**
+  **Форма вызова [`xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L110163):**
 
   ```lm2
   document\xml\libxml2\xmlSplitQName3(input_name input_len)
@@ -1682,13 +1682,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c75fcd53c857967b).
 
-- [`document\xml\xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L102751)
+- [`document\xml\xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L113277)
 
   Соедините данную string в конце существующего содержимого узла.
 
   **Результат:** -1 в случае ошибки, 0 в противном случае.
 
-  **Форма вызова [`xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L102751):**
+  **Форма вызова [`xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L113277):**
 
   ```lm2
   document\xml\libxml2\xmlTextConcat(input_node input_content input_len)
@@ -1700,13 +1700,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a324026620d48ad4).
 
-- [`document\xml\xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L107563)
+- [`document\xml\xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L118923)
 
   Объедините второй текстовый узел с первым. Если `first` — это NULL, `second` , возвращается. В противном случае второй узел отключается и освобождается.
 
   **Результат:** первый текстовый узел дополнен или NULL в случае ошибки.
 
-  **Форма вызова [`xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L107563):**
+  **Форма вызова [`xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L118923):**
 
   ```lm2
   document\xml\libxml2\xmlTextMerge(input_first input_second)
@@ -1718,13 +1718,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2da667415b690500).
 
-- [`document\xml\xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L102925)
+- [`document\xml\xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L113436)
 
   Удалить атрибут элемента.
 
   **Результат:** 0 в случае успеха, -1, если не найден.
 
-  **Форма вызова [`xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L102925):**
+  **Форма вызова [`xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L113436):**
 
   ```lm2
   document\xml\libxml2\xmlUnsetNsProp(input_node input_ns input_name)
@@ -1736,13 +1736,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6345106a7104f26b).
 
-- [`document\xml\xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L102711)
+- [`document\xml\xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L113237)
 
   Удалить атрибут элемента. Это обрабатывает только атрибуты без namespace.
 
   **Результат:** 0 в случае успеха, -1, если не найден.
 
-  **Форма вызова [`xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L102711):**
+  **Форма вызова [`xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L113237):**
 
   ```lm2
   document\xml\libxml2\xmlUnsetProp(input_node input_name)
@@ -1762,13 +1762,13 @@
 | `len`, `parent`, `name` | Имя, текст и namespace узла/атрибута; len ограничивает текст в байтах. Parent/target задаёт место нового узла или processing instruction. |
 | `l`, `buf`, `data`, `str`, `func`, `size`, `string`, `list` | Буфер текста либо список узлов/данных. Walker/func обслуживает обход, compare задаёт порядок, deallocator освобождает содержимое списка. |
 
-- [`document\xml\xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L96152)
+- [`document\xml\xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L107262)
 
   пустой элемент XML
 
   **Результат:** string, которая хранилась в элементе XML
 
-  **Форма вызова [`apr_xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L96152):**
+  **Форма вызова [`apr_xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L107262):**
 
   ```lm2
   document\xml\apr_util\xml_empty_elem(input_p input_elem)
@@ -1780,13 +1780,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_e46d889bb6962659).
 
-- [`document\xml\xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L106964)
+- [`document\xml\xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L118324)
 
   Возвращает pointer на конец содержимого buffer.
 
   **Результат:** конец внутреннего содержимого или NULL в случае ошибки
 
-  **Форма вызова [`xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L106964):**
+  **Форма вызова [`xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L118324):**
 
   ```lm2
   document\xml\libxml2\xmlBufEnd(input_buf)
@@ -1798,13 +1798,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_37fe281ae9d9b916).
 
-- [`document\xml\xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L100376)
+- [`document\xml\xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L110887)
 
   Отбросить byte в начале buffer.
 
   **Результат:** количество удаленных byte или 0 в случае сбоя
 
-  **Форма вызова [`xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L100376):**
+  **Форма вызова [`xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L110887):**
 
   ```lm2
   document\xml\libxml2\xmlBufShrink(input_buf input_len)
@@ -1816,13 +1816,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9fe41b7e9098ea75).
 
-- [`document\xml\xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L106975)
+- [`document\xml\xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L118335)
 
   Возвращает размер содержимого buffer.
 
   **Результат:** размер содержимого buffer в byte
 
-  **Форма вызова [`xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L106975):**
+  **Форма вызова [`xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L118335):**
 
   ```lm2
   document\xml\libxml2\xmlBufUse(input_buf)
@@ -1834,13 +1834,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ac33e5f686318138).
 
-- [`document\xml\xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L100465)
+- [`document\xml\xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L110988)
 
   Добавить byte в buffer.
 
   **Результат:** код xmlParserErrors.
 
-  **Форма вызова [`xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L100465):**
+  **Форма вызова [`xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L110988):**
 
   ```lm2
   document\xml\libxml2\xmlBufferAdd(input_buf input_str input_len)
@@ -1852,13 +1852,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3fce3b12059354f7).
 
-- [`document\xml\xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L100474)
+- [`document\xml\xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L110997)
 
   Добавлять byte в buffer.
 
   **Результат:** код xmlParserErrors.
 
-  **Форма вызова [`xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L100474):**
+  **Форма вызова [`xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L110997):**
 
   ```lm2
   document\xml\libxml2\xmlBufferAddHead(input_buf input_str input_len)
@@ -1870,13 +1870,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7caff9283cb21a3f).
 
-- [`document\xml\xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L100390)
+- [`document\xml\xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L110901)
 
   Добавьте string C с нулевым завершением в buffer.
 
   **Результат:** код xmlParserErrors.
 
-  **Форма вызова [`xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L100390):**
+  **Форма вызова [`xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L110901):**
 
   ```lm2
   document\xml\libxml2\xmlBufferCCat(input_buf input_str)
@@ -1888,13 +1888,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fdd9f8997ebce483).
 
-- [`document\xml\xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L100431)
+- [`document\xml\xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L110954)
 
   Добавить string с нулевым завершением в buffer.
 
   **Результат:** код xmlParserErrors.
 
-  **Форма вызова [`xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L100431):**
+  **Форма вызова [`xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L110954):**
 
   ```lm2
   document\xml\libxml2\xmlBufferCat(input_buf input_str)
@@ -1906,13 +1906,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7cf899629239825b).
 
-- [`document\xml\xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L106504)
+- [`document\xml\xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L117159)
 
   Создайте buffer.
 
   **Результат:** новая structure.
 
-  **Форма вызова [`xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L106504):**
+  **Форма вызова [`xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L117159):**
 
   ```lm2
   document\xml\libxml2\xmlBufferCreate()
@@ -1924,13 +1924,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5ec3676a55289b06).
 
-- [`document\xml\xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L109120)
+- [`document\xml\xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L120468)
 
   Создайте buffer с начальным размером.
 
   **Результат:** новая structure.
 
-  **Форма вызова [`xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L109120):**
+  **Форма вызова [`xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L120468):**
 
   ```lm2
   document\xml\libxml2\xmlBufferCreateSize(input_size)
@@ -1942,13 +1942,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_35caf0a3dea541df).
 
-- [`document\xml\xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L99797)
+- [`document\xml\xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L109769)
 
   Создайте статический buffer.
 
   **Результат:** новый buffer
 
-  **Форма вызова [`xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L99797):**
+  **Форма вызова [`xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L109769):**
 
   ```lm2
   document\xml\libxml2\xmlBufferCreateStatic(input_mem input_size)
@@ -1960,13 +1960,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_798ecfcbac03192f).
 
-- [`document\xml\xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L106987)
+- [`document\xml\xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L118347)
 
   Извлечь содержимое buffer.
 
   **Результат:** содержимое buffer
 
-  **Форма вызова [`xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L106987):**
+  **Форма вызова [`xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L118347):**
 
   ```lm2
   document\xml\libxml2\xmlBufferDetach(input_buf)
@@ -1978,11 +1978,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6d3082f9daf68cf8).
 
-- [`document\xml\xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L106996)
+- [`document\xml\xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L118356)
 
   Очистить buffer.
 
-  **Форма вызова [`xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L106996):**
+  **Форма вызова [`xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L118356):**
 
   ```lm2
   document\xml\libxml2\xmlBufferEmpty(input_buf)
@@ -1994,11 +1994,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f94a80a391745223).
 
-- [`document\xml\xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L107002)
+- [`document\xml\xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L118362)
 
   Освободите buffer.
 
-  **Форма вызова [`xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L107002):**
+  **Форма вызова [`xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L118362):**
 
   ```lm2
   document\xml\libxml2\xmlBufferFree(input_buf)
@@ -2010,13 +2010,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_77e0e4a8d590a5da).
 
-- [`document\xml\xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L100678)
+- [`document\xml\xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L111178)
 
   Вырастить buffer.
 
   **Результат:** новое доступное пространство или -1 в случае ошибки
 
-  **Форма вызова [`xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L100678):**
+  **Форма вызова [`xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L111178):**
 
   ```lm2
   document\xml\libxml2\xmlBufferGrow(input_buf input_len)
@@ -2028,13 +2028,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ca9a772d45800c93).
 
-- [`document\xml\xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L96634)
+- [`document\xml\xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L117563)
 
   Получите размер содержимого buffer.
 
   **Результат:** размер содержимого buffer в byte
 
-  **Форма вызова [`xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L96634):**
+  **Форма вызова [`xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L117563):**
 
   ```lm2
   document\xml\libxml2\xmlBufferLength(input_buf)
@@ -2046,13 +2046,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b8bb7fb377a45fe1).
 
-- [`document\xml\xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L100699)
+- [`document\xml\xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L111199)
 
   Измените размер buffer до минимального размера.
 
   **Результат:** 1 в случае успеха, 0 в случае ошибки.
 
-  **Форма вызова [`xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L100699):**
+  **Форма вызова [`xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L111199):**
 
   ```lm2
   document\xml\libxml2\xmlBufferResize(input_buf input_size)
@@ -2064,13 +2064,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c4d4505d4304f7ab).
 
-- [`document\xml\xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L100686)
+- [`document\xml\xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L111186)
 
   Отбросить byte в начале buffer.
 
   **Результат:** количество удаленных byte или -1 в случае сбоя.
 
-  **Форма вызова [`xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L100686):**
+  **Форма вызова [`xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L111186):**
 
   ```lm2
   document\xml\libxml2\xmlBufferShrink(input_buf input_len)
@@ -2082,11 +2082,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8100bc4227b5dd4f).
 
-- [`document\xml\xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L100442)
+- [`document\xml\xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L110965)
 
   Добавьте в buffer string `xmlChar` с нулевым завершением.
 
-  **Форма вызова [`xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L100442):**
+  **Форма вызова [`xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L110965):**
 
   ```lm2
   document\xml\libxml2\xmlBufferWriteCHAR(input_buf input_string)
@@ -2098,11 +2098,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_df1ac4c71d490c73).
 
-- [`document\xml\xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L100401)
+- [`document\xml\xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L110912)
 
   Добавьте string C с нулевым завершением в buffer.
 
-  **Форма вызова [`xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L100401):**
+  **Форма вызова [`xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L110912):**
 
   ```lm2
   document\xml\libxml2\xmlBufferWriteChar(input_buf input_string)
@@ -2114,11 +2114,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_af2df7785542db3f).
 
-- [`document\xml\xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L100449)
+- [`document\xml\xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L110972)
 
   Добавить string в кавычках в buffer.
 
-  **Форма вызова [`xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L100449):**
+  **Форма вызова [`xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L110972):**
 
   ```lm2
   document\xml\libxml2\xmlBufferWriteQuotedString(input_buf input_string)
@@ -2130,13 +2130,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_33d0d91c021e0d75).
 
-- [`document\xml\xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L107652)
+- [`document\xml\xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L119012)
 
   Интерфейсы 5 от DOM ElementTraversal, но отличаются обходом сущностей.
 
   **Результат:** количество дочерних элементов или 0, если argument недопустимы.
 
-  **Форма вызова [`xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L107652):**
+  **Форма вызова [`xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L119012):**
 
   ```lm2
   document\xml\libxml2\xmlChildElementCount(input_parent)
@@ -2148,13 +2148,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f945f92604669908).
 
-- [`document\xml\xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L101241)
+- [`document\xml\xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L111864)
 
   Создание/освобождение новых structure.
 
   **Результат:** pointer на новый или существующий object DTD или NULL, если argument недопустимы или memory allocation завершилось неудачно.
 
-  **Форма вызова [`xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L101241):**
+  **Форма вызова [`xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L111864):**
 
   ```lm2
   document\xml\libxml2\xmlCreateIntSubset(input_doc input_name input_publicId input_systemId)
@@ -2166,13 +2166,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0e9995ed59ef22fc).
 
-- [`document\xml\xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L99954)
+- [`document\xml\xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L109226)
 
   ********************************************************** * Проверка процедур * * *************************************************************
 
   **Результат:** количество найденных ошибок
 
-  **Форма вызова [`xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L99954):**
+  **Форма вызова [`xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L109226):**
 
   ```lm2
   document\xml\libxml2\xmlDebugCheckDocument(input_output input_doc)
@@ -2184,13 +2184,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b97a4c3b8556d9d3).
 
-- [`document\xml\xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97352)
+- [`document\xml\xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L120902)
 
   Регистрирует callback для уничтожения узла
 
   **Результат:** предыдущее значение function отмены регистрации
 
-  **Форма вызова [`xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97352):**
+  **Форма вызова [`xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L120902):**
 
   ```lm2
   document\xml\libxml2\xmlDeregisterNodeDefault(input_func)
@@ -2202,13 +2202,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d30e1ca0408e3caf).
 
-- [`document\xml\xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L102878)
+- [`document\xml\xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L113389)
 
   Скопируйте узел в другой документ.
 
   **Результат:** скопированный узел или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L102878):**
+  **Форма вызова [`xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L113389):**
 
   ```lm2
   document\xml\libxml2\xmlDocCopyNode(input_node input_doc input_recursive)
@@ -2220,13 +2220,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efa3a17c9bbc8fd1).
 
-- [`document\xml\xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L101502)
+- [`document\xml\xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L112050)
 
   Скопируйте список узлов и всех дочерних узлов в новый документ.
 
   **Результат:** заголовок скопированного списка или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L101502):**
+  **Форма вызова [`xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L112050):**
 
   ```lm2
   document\xml\libxml2\xmlDocCopyNodeList(input_doc input_node)
@@ -2238,13 +2238,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_46d8362b7bc42e26).
 
-- [`document\xml\xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L97162)
+- [`document\xml\xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L118102)
 
   Получите корневой элемент документа.
 
   **Результат:** корневой элемент или NULL, если элемент не найден.
 
-  **Форма вызова [`xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L97162):**
+  **Форма вызова [`xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L118102):**
 
   ```lm2
   document\xml\libxml2\xmlDocGetRootElement(input_doc)
@@ -2256,13 +2256,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efcca4a5c796efa5).
 
-- [`document\xml\xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L101516)
+- [`document\xml\xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L112064)
 
   Изменение structure.
 
   **Результат:** несвязанный старый корневой элемент или NULL, если в документе не было корневого элемента или не удалось выделить memory.
 
-  **Форма вызова [`xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L101516):**
+  **Форма вызова [`xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L112064):**
 
   ```lm2
   document\xml\libxml2\xmlDocSetRootElement(input_doc input_root)
@@ -2274,13 +2274,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_edb4b4a158c953f3).
 
-- [`document\xml\xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L107612)
+- [`document\xml\xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L118972)
 
   Найдите первый дочерний узел, который является элементом.
 
   **Результат:** первый элемент или NULL, если у родителя нет дочерних элементов.
 
-  **Форма вызова [`xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L107612):**
+  **Форма вызова [`xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L118972):**
 
   ```lm2
   document\xml\libxml2\xmlFirstElementChild(input_parent)
@@ -2292,13 +2292,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a85d53356e05ce59).
 
-- [`document\xml\xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L106270)
+- [`document\xml\xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L116955)
 
   Получите глобальный уровень сжатия на основе ZLIB.
 
   **Результат:** От 0 (без сжатия) до 9 (максимальное сжатие)
 
-  **Форма вызова [`xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L106270):**
+  **Форма вызова [`xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L116955):**
 
   ```lm2
   document\xml\libxml2\xmlGetCompressMode()
@@ -2310,13 +2310,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d3b4bb3fcec33fc7).
 
-- [`document\xml\xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L97140)
+- [`document\xml\xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L118080)
 
   Сжатие.
 
   **Результат:** От 0 (без сжатия) до 9 (максимальное сжатие)
 
-  **Форма вызова [`xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L97140):**
+  **Форма вызова [`xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L118080):**
 
   ```lm2
   document\xml\libxml2\xmlGetDocCompressMode(input_doc)
@@ -2328,13 +2328,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_de56f59d945a0b40).
 
-- [`document\xml\xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L97151)
+- [`document\xml\xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L118091)
 
   Получить внутреннюю часть документа.
 
   **Результат:** pointer на object DTD или NULL, если он не найден.
 
-  **Форма вызова [`xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L97151):**
+  **Форма вызова [`xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L118091):**
 
   ```lm2
   document\xml\libxml2\xmlGetIntSubset(input_doc)
@@ -2346,13 +2346,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7abab45e48a83dc3).
 
-- [`document\xml\xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L97245)
+- [`document\xml\xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L118185)
 
   Найдите последнего дочернего элемента узла.
 
   **Результат:** последний дочерний элемент или NULL, если у родителя нет дочерних элементов.
 
-  **Форма вызова [`xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L97245):**
+  **Форма вызова [`xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L118185):**
 
   ```lm2
   document\xml\libxml2\xmlGetLastChild(input_parent)
@@ -2364,13 +2364,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bc5622246e128726).
 
-- [`document\xml\xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L97205)
+- [`document\xml\xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L118163)
 
   Навигация.
 
   **Результат:** номер строки в случае успеха, -1 в противном случае
 
-  **Форма вызова [`xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L97205):**
+  **Форма вызова [`xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L118163):**
 
   ```lm2
   document\xml\libxml2\xmlGetLineNo(input_node)
@@ -2382,13 +2382,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2ac751e8234a0dff).
 
-- [`document\xml\xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L97216)
+- [`document\xml\xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L118145)
 
   Проверяет, является ли этот узел пустым или текстовым узлом, содержащим только пробелы.
 
   **Результат:** 1, если да, 0, если нет.
 
-  **Форма вызова [`xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L97216):**
+  **Форма вызова [`xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L118145):**
 
   ```lm2
   document\xml\libxml2\xmlIsBlankNode(input_node)
@@ -2400,13 +2400,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7359481f57609280).
 
-- [`document\xml\xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L97018)
+- [`document\xml\xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L117958)
 
   XHTML
 
   **Результат:** 1, если истинно, 0, если нет, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L97018):**
+  **Форма вызова [`xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L117958):**
 
   ```lm2
   document\xml\libxml2\xmlIsXHTML(input_systemID input_publicID)
@@ -2418,13 +2418,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ce1d550483d97bfb).
 
-- [`document\xml\xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L107619)
+- [`document\xml\xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L118979)
 
   Найдите последний дочерний узел, который является элементом.
 
   **Результат:** последний элемент или NULL, если у родителя нет дочерних элементов.
 
-  **Форма вызова [`xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L107619):**
+  **Форма вызова [`xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L118979):**
 
   ```lm2
   document\xml\libxml2\xmlLastElementChild(input_parent)
@@ -2436,13 +2436,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fcd0b9f31fb59b31).
 
-- [`document\xml\xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L107342)
+- [`document\xml\xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L118702)
 
   operator связи
 
   **Результат:** pointer на данные, на которые есть ссылка по этой ссылке
 
-  **Форма вызова [`xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L107342):**
+  **Форма вызова [`xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L118702):**
 
   ```lm2
   document\xml\libxml2\xmlLinkGetData(input_lk)
@@ -2454,13 +2454,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25ba63f15b6abe4b).
 
-- [`document\xml\xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L102492)
+- [`document\xml\xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L112981)
 
   Вставьте данные в упорядоченный список в конце для этого значения.
 
   **Результат:** 0 в случае успеха, 1 в случае неудачи.
 
-  **Форма вызова [`xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L102492):**
+  **Форма вызова [`xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L112981):**
 
   ```lm2
   document\xml\libxml2\xmlListAppend(input_l input_data)
@@ -2472,11 +2472,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d9c1511116b8a62a).
 
-- [`document\xml\xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L107412)
+- [`document\xml\xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L118772)
 
   Удалить все данные в списке
 
-  **Форма вызова [`xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L107412):**
+  **Форма вызова [`xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L118772):**
 
   ```lm2
   document\xml\libxml2\xmlListClear(input_l)
@@ -2488,13 +2488,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e517b3bfd524ba4b).
 
-- [`document\xml\xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L107356)
+- [`document\xml\xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L118716)
 
   Переместить все элементы из старого списка в новый список
 
   **Результат:** 0 в случае успеха 1 в случае ошибки
 
-  **Форма вызова [`xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L107356):**
+  **Форма вызова [`xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L118716):**
 
   ```lm2
   document\xml\libxml2\xmlListCopy(input_cur input_old)
@@ -2506,13 +2506,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d2915a8b2e0be1ae).
 
-- [`document\xml\xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L99162)
+- [`document\xml\xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L116881)
 
   Создание/Удаление
 
   **Результат:** новый список или NULL в случае ошибки
 
-  **Форма вызова [`xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L99162):**
+  **Форма вызова [`xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L116881):**
 
   ```lm2
   document\xml\libxml2\xmlListCreate(input_deallocator input_compare)
@@ -2524,11 +2524,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b1cdb64d6e074ee3).
 
-- [`document\xml\xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L107418)
+- [`document\xml\xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L118778)
 
   Удаляет список и связанные с ним данные
 
-  **Форма вызова [`xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L107418):**
+  **Форма вызова [`xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L118778):**
 
   ```lm2
   document\xml\libxml2\xmlListDelete(input_l)
@@ -2540,13 +2540,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3ddf02709b68228b).
 
-- [`document\xml\xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L107453)
+- [`document\xml\xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L118813)
 
   Дублировать список
 
   **Результат:** новая копия списка или NULL в случае ошибки
 
-  **Форма вызова [`xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L107453):**
+  **Форма вызова [`xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L118813):**
 
   ```lm2
   document\xml\libxml2\xmlListDup(input_old)
@@ -2558,13 +2558,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b05e23c503bb82f7).
 
-- [`document\xml\xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L107378)
+- [`document\xml\xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L118738)
 
   Список пуст?
 
   **Результат:** 1, если список пуст, 0, если не пуст, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L107378):**
+  **Форма вызова [`xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L118738):**
 
   ```lm2
   document\xml\libxml2\xmlListEmpty(input_l)
@@ -2576,13 +2576,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2a928c05878d4772).
 
-- [`document\xml\xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L107396)
+- [`document\xml\xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L118756)
 
   Получить последний элемент в списке
 
   **Результат:** последний элемент в списке или NULL
 
-  **Форма вызова [`xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L107396):**
+  **Форма вызова [`xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L118756):**
 
   ```lm2
   document\xml\libxml2\xmlListEnd(input_l)
@@ -2594,13 +2594,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_44f8253e70013515).
 
-- [`document\xml\xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L107403)
+- [`document\xml\xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L118763)
 
   Получить первый элемент в списке
 
   **Результат:** первый элемент в списке или NULL
 
-  **Форма вызова [`xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L107403):**
+  **Форма вызова [`xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L118763):**
 
   ```lm2
   document\xml\libxml2\xmlListFront(input_l)
@@ -2612,11 +2612,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b8a2bca09bc70f6f).
 
-- [`document\xml\xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L107367)
+- [`document\xml\xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L118727)
 
   включить все элементы второго списка в первый и очистить второй список
 
-  **Форма вызова [`xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L107367):**
+  **Форма вызова [`xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L118727):**
 
   ```lm2
   document\xml\libxml2\xmlListMerge(input_l1 input_l2)
@@ -2628,11 +2628,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aa0c8dcd62ab022b).
 
-- [`document\xml\xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L107424)
+- [`document\xml\xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L118784)
 
   Удаляет последний элемент в списке
 
-  **Форма вызова [`xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L107424):**
+  **Форма вызова [`xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L118784):**
 
   ```lm2
   document\xml\libxml2\xmlListPopBack(input_l)
@@ -2644,11 +2644,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9bb4819c59764b94).
 
-- [`document\xml\xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L107430)
+- [`document\xml\xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L118790)
 
   Удаляет первый элемент в списке
 
-  **Форма вызова [`xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L107430):**
+  **Форма вызова [`xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L118790):**
 
   ```lm2
   document\xml\libxml2\xmlListPopFront(input_l)
@@ -2660,13 +2660,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1d151ff89bdc870e).
 
-- [`document\xml\xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L102508)
+- [`document\xml\xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L112997)
 
   добавить новые данные в конец списка
 
   **Результат:** 1 в случае успеха, 0 в противном случае.
 
-  **Форма вызова [`xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L102508):**
+  **Форма вызова [`xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L112997):**
 
   ```lm2
   document\xml\libxml2\xmlListPushBack(input_l input_data)
@@ -2678,13 +2678,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d66b6b366bd8ac57).
 
-- [`document\xml\xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L102516)
+- [`document\xml\xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L113005)
 
   добавить новые данные в начало списка
 
   **Результат:** 1 в случае успеха, 0 в противном случае.
 
-  **Форма вызова [`xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L102516):**
+  **Форма вызова [`xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L113005):**
 
   ```lm2
   document\xml\libxml2\xmlListPushFront(input_l input_data)
@@ -2696,13 +2696,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_53fe4fdaf0d80857).
 
-- [`document\xml\xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L102524)
+- [`document\xml\xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L113013)
 
   Удалить все instance, связанные с данными в списке.
 
   **Результат:** номер освобождения или 0, если не найден
 
-  **Форма вызова [`xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L102524):**
+  **Форма вызова [`xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L113013):**
 
   ```lm2
   document\xml\libxml2\xmlListRemoveAll(input_l input_data)
@@ -2714,13 +2714,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9964e6832b790735).
 
-- [`document\xml\xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L102532)
+- [`document\xml\xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L113021)
 
   Удалить первый instance, связанный с данными в списке.
 
   **Результат:** 1, если произошло освобождение, или 0, если не найдено.
 
-  **Форма вызова [`xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L102532):**
+  **Форма вызова [`xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L113021):**
 
   ```lm2
   document\xml\libxml2\xmlListRemoveFirst(input_l input_data)
@@ -2732,13 +2732,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_07fa8117a66ff0ef).
 
-- [`document\xml\xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L102540)
+- [`document\xml\xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L113029)
 
   Удалить последний instance, связанный с данными в списке.
 
   **Результат:** 1, если произошло освобождение, или 0, если не найдено.
 
-  **Форма вызова [`xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L102540):**
+  **Форма вызова [`xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L113029):**
 
   ```lm2
   document\xml\libxml2\xmlListRemoveLast(input_l input_data)
@@ -2750,11 +2750,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aff2217952b0ae4e).
 
-- [`document\xml\xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L107436)
+- [`document\xml\xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L118796)
 
   Продвинутые operator
 
-  **Форма вызова [`xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L107436):**
+  **Форма вызова [`xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L118796):**
 
   ```lm2
   document\xml\libxml2\xmlListReverse(input_l)
@@ -2766,13 +2766,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c3d0263c692fface).
 
-- [`document\xml\xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L102553)
+- [`document\xml\xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L113042)
 
   Найдите в списке в обратном порядке существующее значение `data`.
 
   **Результат:** значение, связанное с `data` или NULL в случае ошибки
 
-  **Форма вызова [`xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L102553):**
+  **Форма вызова [`xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L113042):**
 
   ```lm2
   document\xml\libxml2\xmlListReverseSearch(input_l input_data)
@@ -2784,11 +2784,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_84c5fd96decfcd75).
 
-- [`document\xml\xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L102470)
+- [`document\xml\xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L113064)
 
   Пройдитесь по всему элементу списка в обратном порядке и примените к нему function walker.
 
-  **Форма вызова [`xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L102470):**
+  **Форма вызова [`xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L113064):**
 
   ```lm2
   document\xml\libxml2\xmlListReverseWalk(input_l input_walker input_user)
@@ -2800,13 +2800,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bebdd7bae9e56a3d).
 
-- [`document\xml\xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L102561)
+- [`document\xml\xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L113050)
 
   Основные operator
 
   **Результат:** значение, связанное с `data` или NULL в случае ошибки
 
-  **Форма вызова [`xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L102561):**
+  **Форма вызова [`xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L113050):**
 
   ```lm2
   document\xml\libxml2\xmlListSearch(input_l input_data)
@@ -2818,13 +2818,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4e62dc7e33ef2e39).
 
-- [`document\xml\xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L107385)
+- [`document\xml\xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L118745)
 
   Получить количество элементов в списке
 
   **Результат:** количество элементов в списке или -1 в случае ошибки
 
-  **Форма вызова [`xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L107385):**
+  **Форма вызова [`xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L118745):**
 
   ```lm2
   document\xml\libxml2\xmlListSize(input_l)
@@ -2836,11 +2836,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e298523fd350acf0).
 
-- [`document\xml\xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L107442)
+- [`document\xml\xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L118802)
 
   Сортировка всех элементов в списке
 
-  **Форма вызова [`xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L107442):**
+  **Форма вызова [`xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L118802):**
 
   ```lm2
   document\xml\libxml2\xmlListSort(input_l)
@@ -2852,11 +2852,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c5071cd40d29234a).
 
-- [`document\xml\xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L102478)
+- [`document\xml\xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L113072)
 
   Пройдитесь по всему элементу первого от первого до последнего и примените к нему function walker
 
-  **Форма вызова [`xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L102478):**
+  **Форма вызова [`xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L113072):**
 
   ```lm2
   document\xml\libxml2\xmlListWalk(input_l input_walker input_user)
@@ -2868,13 +2868,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f889536a71a16cb6).
 
-- [`document\xml\xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L107581)
+- [`document\xml\xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L118941)
 
   Найдите ближайшего следующего родственного элемента, который является элементом.
 
   **Результат:** родственный или NULL, если родственный брат не найден.
 
-  **Форма вызова [`xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L107581):**
+  **Форма вызова [`xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L118941):**
 
   ```lm2
   document\xml\libxml2\xmlNextElementSibling(input_node)
@@ -2886,13 +2886,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_11d076afb9fd2934).
 
-- [`document\xml\xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L98956)
+- [`document\xml\xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L110529)
 
   Найдите значение атрибута элемента.
 
   **Результат:** 0 в случае успеха, 1, если атрибут не найден, -1, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L98956):**
+  **Форма вызова [`xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L110529):**
 
   ```lm2
   document\xml\libxml2\xmlNodeGetAttrValue(input_node input_name input_nsUri input_out)
@@ -2904,9 +2904,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_58a3c5d2c8e46b7b).
 
-- [`document\xml\xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L98842)
+- [`document\xml\xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L110382)
 
-  **Форма вызова [`xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L98842):**
+  **Форма вызова [`xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L110382):**
 
   ```lm2
   document\xml\libxml2\xmlNodeListGetRawString(input_doc input_list input_inLine)
@@ -2918,13 +2918,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1b99f6d78876c52c).
 
-- [`document\xml\xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L101314)
+- [`document\xml\xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L111906)
 
   Сериализует дочерние элементы атрибутов (текстовые узлы и узлы ссылок на сущности) в string.
 
   **Результат:** string или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L101314):**
+  **Форма вызова [`xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L111906):**
 
   ```lm2
   document\xml\libxml2\xmlNodeListGetString(input_doc input_list input_inLine)
@@ -2936,13 +2936,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b2c0f8e199313aa7).
 
-- [`document\xml\xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L107588)
+- [`document\xml\xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L118948)
 
   Найдите ближайшего предыдущего брата, который является элементом.
 
   **Результат:** родственный или NULL, если родственный брат не найден.
 
-  **Форма вызова [`xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L107588):**
+  **Форма вызова [`xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L118948):**
 
   ```lm2
   document\xml\libxml2\xmlPreviousElementSibling(input_node)
@@ -2954,13 +2954,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_05f5caae212c3efe).
 
-- [`document\xml\xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97439)
+- [`document\xml\xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L121629)
 
   Регистрирует callback для создания узла
 
   **Результат:** старое значение function регистрации
 
-  **Форма вызова [`xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97439):**
+  **Форма вызова [`xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L121629):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterNodeDefault(input_func)
@@ -2972,11 +2972,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9c320ab06c29508f).
 
-- [`document\xml\xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L97502)
+- [`document\xml\xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L108187)
 
   Установите глобальный уровень сжатия на основе ZLIB.
 
-  **Форма вызова [`xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L97502):**
+  **Форма вызова [`xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L108187):**
 
   ```lm2
   document\xml\libxml2\xmlSetCompressMode(input_mode)
@@ -2988,11 +2988,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_758a2676e851b5fe).
 
-- [`document\xml\xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L101366)
+- [`document\xml\xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L111586)
 
   Установите уровень сжатия документа на основе ZLIB.
 
-  **Форма вызова [`xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L101366):**
+  **Форма вызова [`xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L111586):**
 
   ```lm2
   document\xml\libxml2\xmlSetDocCompressMode(input_doc input_mode)
@@ -3004,13 +3004,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1c5b10f7c878c64a).
 
-- [`document\xml\xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97359)
+- [`document\xml\xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L120909)
 
   Установите значение по умолчанию для каждого thread.
 
   **Результат:** старое значение
 
-  **Форма вызова [`xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97359):**
+  **Форма вызова [`xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L120909):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefDeregisterNodeDefault(input_func)
@@ -3022,13 +3022,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_902b576e1bd8f084).
 
-- [`document\xml\xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97446)
+- [`document\xml\xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L121636)
 
   Установите значение по умолчанию для каждого thread.
 
   **Результат:** старое значение
 
-  **Форма вызова [`xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97446):**
+  **Форма вызова [`xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L121636):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefRegisterNodeDefault(input_func)

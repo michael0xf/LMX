@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96317) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L107393) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 <a id="purpose-utilities"></a>
 ## Память, ошибки и параметры
@@ -23,11 +23,11 @@
 | --- | --- |
 | `dict`, `name`, `len`, `sub`, `prefix`, `str`, `limit` | Словарь интернированных строк, имя с длиной и необязательным префиксом. Sub задаёт родительский словарь для нового дочернего, limit ограничивает занимаемую память. |
 
-- [`document\xml\xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L106328)
+- [`document\xml\xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L117013)
 
   function очистки
 
-  **Форма вызова [`xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L106328):**
+  **Форма вызова [`xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L117013):**
 
   ```lm2
   document\xml\libxml2\xmlDictCleanup()
@@ -39,13 +39,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_77bac484c83577c8).
 
-- [`document\xml\xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L106524)
+- [`document\xml\xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L117179)
 
   Конструктор и деструктор.
 
   **Результат:** вновь созданный словарь или NULL, если произошла ошибка.
 
-  **Форма вызова [`xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L106524):**
+  **Форма вызова [`xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L117179):**
 
   ```lm2
   document\xml\libxml2\xmlDictCreate()
@@ -57,13 +57,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4c74524d1eb921fd).
 
-- [`document\xml\xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L107125)
+- [`document\xml\xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L118485)
 
   Создайте новый словарь, наследующий string из словаря read-only `sub`. При поиске string сначала ищутся в новом словаре, затем в `sub`, а если не найдены, то создаются в новом словаре.
 
   **Результат:** вновь созданный словарь или NULL, если произошла ошибка.
 
-  **Форма вызова [`xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L107125):**
+  **Форма вызова [`xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L118485):**
 
   ```lm2
   document\xml\libxml2\xmlDictCreateSub(input_sub)
@@ -75,13 +75,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0ada64be3e683c12).
 
-- [`document\xml\xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L101027)
+- [`document\xml\xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L111522)
 
   Проверьте, существует ли string в словаре.
 
   **Результат:** внутренняя копия имени или NULL, если не найдена.
 
-  **Форма вызова [`xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L101027):**
+  **Форма вызова [`xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L111522):**
 
   ```lm2
   document\xml\libxml2\xmlDictExists(input_dict input_name input_len)
@@ -93,11 +93,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4344b38b29bf944a).
 
-- [`document\xml\xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L107113)
+- [`document\xml\xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L118473)
 
   Освободите хэш `dict` и его содержимое. Пользовательские данные освобождаются с помощью `f`, если они предусмотрены.
 
-  **Форма вызова [`xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L107113):**
+  **Форма вызова [`xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L118473):**
 
   ```lm2
   document\xml\libxml2\xmlDictFree(input_dict)
@@ -109,13 +109,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8eacc44a6dd3ce9d).
 
-- [`document\xml\xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L107104)
+- [`document\xml\xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L118464)
 
   Узнайте, сколько memory использует словарь для string. Добавлено в 2.9.0.
 
   **Результат:** количество выделенных string
 
-  **Форма вызова [`xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L107104):**
+  **Форма вызова [`xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L118464):**
 
   ```lm2
   document\xml\libxml2\xmlDictGetUsage(input_dict)
@@ -127,13 +127,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7808f043e1e507e9).
 
-- [`document\xml\xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L101036)
+- [`document\xml\xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L111531)
 
   Поиск записи в словаре.
 
   **Результат:** внутренняя копия string или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L101036):**
+  **Форма вызова [`xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L111531):**
 
   ```lm2
   document\xml\libxml2\xmlDictLookup(input_dict input_name input_len)
@@ -145,13 +145,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_51bea1f72a3034e7).
 
-- [`document\xml\xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L101011)
+- [`document\xml\xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L111506)
 
   проверить, принадлежит ли string словарю
 
   **Результат:** 1, если истинно, 0, если ложно, и -1 в случае ошибки, -1 в случае ошибки.
 
-  **Форма вызова [`xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L101011):**
+  **Форма вызова [`xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L111506):**
 
   ```lm2
   document\xml\libxml2\xmlDictOwns(input_dict input_str)
@@ -163,13 +163,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d9876cd827ac023c).
 
-- [`document\xml\xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L100997)
+- [`document\xml\xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L111547)
 
   Найдите QName `prefix:name` и добавьте его в словарь, если оно не найдено.
 
   **Результат:** внутренняя копия string или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L100997):**
+  **Форма вызова [`xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L111547):**
 
   ```lm2
   document\xml\libxml2\xmlDictQLookup(input_dict input_prefix input_name)
@@ -181,13 +181,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_21f12af44723fda1).
 
-- [`document\xml\xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L107086)
+- [`document\xml\xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L118446)
 
   Увеличить счетчик ссылок словаря.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L107086):**
+  **Форма вызова [`xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L118446):**
 
   ```lm2
   document\xml\libxml2\xmlDictReference(input_dict)
@@ -199,13 +199,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ca831124f85d1bcd).
 
-- [`document\xml\xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L101050)
+- [`document\xml\xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L111561)
 
   Установить ограничение размера словаря. Добавлено в 2.9.0.
 
   **Результат:** предыдущий предел словаря или 0
 
-  **Форма вызова [`xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L101050):**
+  **Форма вызова [`xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L111561):**
 
   ```lm2
   document\xml\libxml2\xmlDictSetLimit(input_dict input_limit)
@@ -217,13 +217,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e5d8f7577d5b56b9).
 
-- [`document\xml\xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L107093)
+- [`document\xml\xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L118453)
 
   Запросите количество элементов, установленных в хеше `dict`.
 
   **Результат:** количество элементов в словаре или -1 в случае ошибки
 
-  **Форма вызова [`xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L107093):**
+  **Форма вызова [`xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L118453):**
 
   ```lm2
   document\xml\libxml2\xmlDictSize(input_dict)
@@ -241,13 +241,13 @@
 | --- | --- |
 | `hash`, `name`, `name2`, `userdata`, `name3`, `dealloc`, `data`, `scan` | Хеш-таблица с составным ключом из одного–трёх имён и значением. Scan/dealloc/copy задают обход, освобождение и копирование значений. |
 
-- [`document\xml\xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L102210)
+- [`document\xml\xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L112577)
 
   Добавьте новую запись в hash table.
 
   **Результат:** 1 в случае успеха, 0, если запись существует, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L102210):**
+  **Форма вызова [`xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L112577):**
 
   ```lm2
   document\xml\libxml2\xmlHashAdd(input_hash input_name input_userdata)
@@ -259,13 +259,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e98aeac219b9fa05).
 
-- [`document\xml\xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L102239)
+- [`document\xml\xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L112656)
 
   Добавьте запись hash table с двумя string в качестве ключа.
 
   **Результат:** 1 в случае успеха, 0, если запись существует, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L102239):**
+  **Форма вызова [`xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L112656):**
 
   ```lm2
   document\xml\libxml2\xmlHashAdd2(input_hash input_name input_name2 input_userdata)
@@ -277,13 +277,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e4a686026d4b57ed).
 
-- [`document\xml\xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L102143)
+- [`document\xml\xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L112852)
 
   Добавьте запись hash table с тремя string в качестве ключа.
 
   **Результат:** 1 в случае успеха, 0, если запись существует, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L102143):**
+  **Форма вызова [`xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L112852):**
 
   ```lm2
   document\xml\libxml2\xmlHashAdd3(input_hash input_name input_name2 input_name3 input_userdata)
@@ -295,13 +295,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_172df206d7790fe2).
 
-- [`document\xml\xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L102221)
+- [`document\xml\xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L112588)
 
   Добавьте запись hash table. Если запись с этим ключом уже существует, payload не будут обновлены и будет возвращен -1. Это return value нельзя отличить от ошибок нехватки memory, поэтому эту function следует использовать с осторожностью.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L102221):**
+  **Форма вызова [`xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L112588):**
 
   ```lm2
   document\xml\libxml2\xmlHashAddEntry(input_hash input_name input_userdata)
@@ -313,13 +313,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_574834059f679550).
 
-- [`document\xml\xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L102249)
+- [`document\xml\xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L112666)
 
   Добавьте запись hash table с двумя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L102249):**
+  **Форма вызова [`xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L112666):**
 
   ```lm2
   document\xml\libxml2\xmlHashAddEntry2(input_hash input_name input_name2 input_userdata)
@@ -331,13 +331,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5df800638bc2afc4).
 
-- [`document\xml\xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L102154)
+- [`document\xml\xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L112863)
 
   Добавьте запись hash table с тремя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L102154):**
+  **Форма вызова [`xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L112863):**
 
   ```lm2
   document\xml\libxml2\xmlHashAddEntry3(input_hash input_name input_name2 input_name3 input_userdata)
@@ -349,11 +349,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_341c4269c8e5b101).
 
-- [`document\xml\xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L102399)
+- [`document\xml\xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L112910)
 
   **Результат:** новую таблицу или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L102399):**
+  **Форма вызова [`xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L112910):**
 
   ```lm2
   document\xml\libxml2\xmlHashCopy(input_hash input_copy)
@@ -365,13 +365,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1e05033c9bfb69f).
 
-- [`document\xml\xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L102416)
+- [`document\xml\xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L112927)
 
   Помощники.
 
   **Результат:** новую таблицу или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L102416):**
+  **Форма вызова [`xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L112927):**
 
   ```lm2
   document\xml\libxml2\xmlHashCopySafe(input_hash input_copy input_dealloc)
@@ -383,13 +383,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_771a8c8a7c48a0f2).
 
-- [`document\xml\xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L97524)
+- [`document\xml\xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L108209)
 
   Конструктор и деструктор.
 
   **Результат:** вновь созданный object или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L97524):**
+  **Форма вызова [`xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L108209):**
 
   ```lm2
   document\xml\libxml2\xmlHashCreate(input_size)
@@ -401,13 +401,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_71fbdccae17b3fd1).
 
-- [`document\xml\xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L99327)
+- [`document\xml\xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L109098)
 
   Создайте новую hash table, поддерживаемую словарем. Это может значительно сократить использование ресурсов, если большинство ключей, передаваемых function API, происходят из этого словаря.
 
   **Результат:** вновь созданный object или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L99327):**
+  **Форма вызова [`xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L109098):**
 
   ```lm2
   document\xml\libxml2\xmlHashCreateDict(input_size input_dict)
@@ -419,9 +419,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_92d7f3499865ad62).
 
-- [`document\xml\xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L99640)
+- [`document\xml\xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L109500)
 
-  **Форма вызова [`xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L99640):**
+  **Форма вызова [`xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L109500):**
 
   ```lm2
   document\xml\libxml2\xmlHashDefaultDeallocator(input_entry input_name)
@@ -433,11 +433,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c2a50b0c1ac33f0).
 
-- [`document\xml\xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L102428)
+- [`document\xml\xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L112939)
 
   Освободите хеш и его содержимое. payload освобождается с помощью `dealloc`, если она предусмотрена.
 
-  **Форма вызова [`xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L102428):**
+  **Форма вызова [`xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L112939):**
 
   ```lm2
   document\xml\libxml2\xmlHashFree(input_hash input_dealloc)
@@ -449,13 +449,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a5a40e0fe0ef99eb).
 
-- [`document\xml\xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L102386)
+- [`document\xml\xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L112561)
 
   Получите payload.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова [`xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L102386):**
+  **Форма вызова [`xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L112561):**
 
   ```lm2
   document\xml\libxml2\xmlHashLookup(input_hash input_name)
@@ -467,13 +467,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_95bfb46660a7642e).
 
-- [`document\xml\xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L102088)
+- [`document\xml\xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L112623)
 
   Найдите payload, указанную в файле (`key`, `key2`) tuple.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова [`xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L102088):**
+  **Форма вызова [`xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L112623):**
 
   ```lm2
   document\xml\libxml2\xmlHashLookup2(input_hash input_name input_name2)
@@ -485,13 +485,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_080778255b48bea0).
 
-- [`document\xml\xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L102372)
+- [`document\xml\xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L112832)
 
   Найдите payload, указанную в файле (`key`, `key2`, `key3`) tuple.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова [`xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L102372):**
+  **Форма вызова [`xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L112832):**
 
   ```lm2
   document\xml\libxml2\xmlHashLookup3(input_hash input_name input_name2 input_name3)
@@ -503,13 +503,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_84cafdb671adc108).
 
-- [`document\xml\xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L102103)
+- [`document\xml\xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L112638)
 
   Найдите payload, указанную QName `prefix:name` или `name`.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова [`xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L102103):**
+  **Форма вызова [`xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L112638):**
 
   ```lm2
   document\xml\libxml2\xmlHashQLookup(input_hash input_prefix input_name)
@@ -521,13 +521,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2e2ce14033ca1f69).
 
-- [`document\xml\xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L102056)
+- [`document\xml\xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L112706)
 
   Найдите payload, указанную кортежем QNames.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова [`xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L102056):**
+  **Форма вызова [`xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L112706):**
 
   ```lm2
   document\xml\libxml2\xmlHashQLookup2(input_hash input_prefix input_name input_prefix2 input_name2)
@@ -539,13 +539,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_46be4481bd4c4bff).
 
-- [`document\xml\xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L102315)
+- [`document\xml\xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L112771)
 
   Найдите payload, указанную кортежем QNames.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова [`xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L102315):**
+  **Форма вызова [`xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L112771):**
 
   ```lm2
   document\xml\libxml2\xmlHashQLookup3(input_hash input_prefix input_name input_prefix2 input_name2 input_prefix3 input_name3)
@@ -557,13 +557,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ebfc0c6d2a15d6c7).
 
-- [`document\xml\xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L102072)
+- [`document\xml\xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L112897)
 
   Удалить запись из hash table.
 
   **Результат:** 0 в случае успеха и -1, если запись не найдена.
 
-  **Форма вызова [`xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L102072):**
+  **Форма вызова [`xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L112897):**
 
   ```lm2
   document\xml\libxml2\xmlHashRemoveEntry(input_hash input_name input_dealloc)
@@ -575,13 +575,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aa5991c1f2fc9169).
 
-- [`document\xml\xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L102194)
+- [`document\xml\xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L112881)
 
   Удалите запись с двумя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L102194):**
+  **Форма вызова [`xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L112881):**
 
   ```lm2
   document\xml\libxml2\xmlHashRemoveEntry2(input_hash input_name input_name2 input_dealloc)
@@ -593,13 +593,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_717f924e298fc815).
 
-- [`document\xml\xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L102354)
+- [`document\xml\xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L112747)
 
   Удалите запись с тремя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L102354):**
+  **Форма вызова [`xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L112747):**
 
   ```lm2
   document\xml\libxml2\xmlHashRemoveEntry3(input_hash input_name input_name2 input_name3 input_dealloc)
@@ -611,11 +611,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fe3fe45814e7141d).
 
-- [`document\xml\xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L102456)
+- [`document\xml\xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L112967)
 
   Сканируйте хэш `table` и примените `scan` к каждому значению.
 
-  **Форма вызова [`xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L102456):**
+  **Форма вызова [`xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L112967):**
 
   ```lm2
   document\xml\libxml2\xmlHashScan(input_hash input_scan input_data)
@@ -627,11 +627,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e0083b1af1cf559f).
 
-- [`document\xml\xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L102291)
+- [`document\xml\xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L112792)
 
   Отсканируйте хэш `table` и примените `scan` к каждому совпадению значений (`key`, `key2`, `key3`) tuple). Если один из ключей имеет значение null, сравнение считается совпадающим.
 
-  **Форма вызова [`xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L102291):**
+  **Форма вызова [`xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L112792):**
 
   ```lm2
   document\xml\libxml2\xmlHashScan3(input_hash input_name input_name2 input_name3 input_scan input_data)
@@ -643,11 +643,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e51f3242a0b0f433).
 
-- [`document\xml\xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L102442)
+- [`document\xml\xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L112953)
 
   Сканируйте хэш `table` и примените `scan` к каждому значению.
 
-  **Форма вызова [`xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L102442):**
+  **Форма вызова [`xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L112953):**
 
   ```lm2
   document\xml\libxml2\xmlHashScanFull(input_hash input_scan input_data)
@@ -659,11 +659,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_065a7c0b414d554e).
 
-- [`document\xml\xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L102270)
+- [`document\xml\xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L112727)
 
   Отсканируйте хэш `table` и примените `scan` к каждому совпадению значений (`key`, `key2`, `key3`) tuple). Если один из ключей имеет значение null, сравнение считается совпадающим.
 
-  **Форма вызова [`xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L102270):**
+  **Форма вызова [`xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L112727):**
 
   ```lm2
   document\xml\libxml2\xmlHashScanFull3(input_hash input_name input_name2 input_name3 input_scan input_data)
@@ -675,13 +675,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e148024f064e89dc).
 
-- [`document\xml\xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L107320)
+- [`document\xml\xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L118680)
 
   Запросите количество элементов в hash table.
 
   **Результат:** количество элементов в hash table или -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L107320):**
+  **Форма вызова [`xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L118680):**
 
   ```lm2
   document\xml\libxml2\xmlHashSize(input_hash)
@@ -693,13 +693,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b9bfdc7ea780998a).
 
-- [`document\xml\xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L102334)
+- [`document\xml\xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L112607)
 
   Добавьте запись hash table. Если запись с этим ключом уже существует, старая payload будет освобождена и обновлена ​​новым значением.
 
   **Результат:** 0 в случае успеха, -1, если memory allocation не удалось.
 
-  **Форма вызова [`xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L102334):**
+  **Форма вызова [`xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L112607):**
 
   ```lm2
   document\xml\libxml2\xmlHashUpdateEntry(input_hash input_name input_userdata input_dealloc)
@@ -711,13 +711,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ff190d810b3faf79).
 
-- [`document\xml\xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L102123)
+- [`document\xml\xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L112686)
 
   Добавьте запись hash table с двумя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L102123):**
+  **Форма вызова [`xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L112686):**
 
   ```lm2
   document\xml\libxml2\xmlHashUpdateEntry2(input_hash input_name input_name2 input_userdata input_dealloc)
@@ -729,13 +729,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7ac8310bc4afbc4b).
 
-- [`document\xml\xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L102176)
+- [`document\xml\xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L112814)
 
   Добавьте запись hash table с тремя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L102176):**
+  **Форма вызова [`xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L112814):**
 
   ```lm2
   document\xml\libxml2\xmlHashUpdateEntry3(input_hash input_name input_name2 input_name3 input_userdata input_dealloc)
@@ -753,11 +753,11 @@
 | --- | --- |
 | `size`, `ptr`, `freeFunc`, `mallocFunc`, `reallocFunc`, `strdupFunc`, `file`, `line` | Размер/адрес выделения и согласованный набор аллокаторов. File/line задают место выделения для учёта памяти. |
 
-- [`document\xml\xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L106311)
+- [`document\xml\xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L116996)
 
   Очистка слоя memory.
 
-  **Форма вызова [`xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L106311):**
+  **Форма вызова [`xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L116996):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupMemory()
@@ -769,13 +769,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_01424376bd35b49c).
 
-- [`document\xml\xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L102018)
+- [`document\xml\xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L112529)
 
   Предоставляет набор function доступа к memory, которые используются в настоящее время. mallocAtomicFunc специализируется на распределении atomic блоков (т. е. областей, полезных для memory allocator со сборкой мусора).
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L102018):**
+  **Форма вызова [`xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L112529):**
 
   ```lm2
   document\xml\libxml2\xmlGcMemGet(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
@@ -787,13 +787,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e243184961eda2a2).
 
-- [`document\xml\xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L99049)
+- [`document\xml\xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116768)
 
   Переопределить function доступа к memory по умолчанию, добавив новый набор. Эту function необходимо вызывать перед любыми другими процедурами libxml! mallocAtomicFunc специализируется на распределении atomic блоков (т. е. областей, полезных для memory allocator со сборкой мусора).
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L99049):**
+  **Форма вызова [`xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116768):**
 
   ```lm2
   document\xml\libxml2\xmlGcMemSetup(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
@@ -805,13 +805,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_38cc8fbce8220f1f).
 
-- [`document\xml\xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L106277)
+- [`document\xml\xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L116962)
 
   Инициализация слоя memory.
 
   **Результат:** 0.
 
-  **Форма вызова [`xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L106277):**
+  **Форма вызова [`xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L116962):**
 
   ```lm2
   document\xml\libxml2\xmlInitMemory()
@@ -823,9 +823,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2813001eb4d3ea17).
 
-- [`document\xml\xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L106231)
+- [`document\xml\xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L116697)
 
-  **Форма вызова [`xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L106231):**
+  **Форма вызова [`xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L116697):**
 
   ```lm2
   document\xml\libxml2\xmlMallocAtomicLoc(input_size input_file input_line)
@@ -837,9 +837,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7f0c7a33cf0352c7).
 
-- [`document\xml\xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L106238)
+- [`document\xml\xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L116704)
 
-  **Форма вызова [`xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L106238):**
+  **Форма вызова [`xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L116704):**
 
   ```lm2
   document\xml\libxml2\xmlMallocLoc(input_size input_file input_line)
@@ -851,13 +851,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0d5822a6d3ccbc5b).
 
-- [`document\xml\xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L106473)
+- [`document\xml\xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L117088)
 
   Предоставляет количество областей memory, выделенных в данный момент.
 
   **Результат:** int, представляющий количество блоков
 
-  **Форма вызова [`xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L106473):**
+  **Форма вызова [`xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L117088):**
 
   ```lm2
   document\xml\libxml2\xmlMemBlocks()
@@ -869,9 +869,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7a6f2fef2d2e026c).
 
-- [`document\xml\xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L106832)
+- [`document\xml\xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L117517)
 
-  **Форма вызова [`xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L106832):**
+  **Форма вызова [`xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L117517):**
 
   ```lm2
   document\xml\libxml2\xmlMemDisplay(input_fp)
@@ -883,9 +883,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb161ff40b106261).
 
-- [`document\xml\xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L99850)
+- [`document\xml\xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L109136)
 
-  **Форма вызова [`xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L99850):**
+  **Форма вызова [`xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L109136):**
 
   ```lm2
   document\xml\libxml2\xmlMemDisplayLast(input_fp input_nbBytes)
@@ -897,11 +897,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c7fdb579a54caa7).
 
-- [`document\xml\xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L106822)
+- [`document\xml\xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L117507)
 
   эквивалент free() с проверкой ошибок.
 
-  **Форма вызова [`xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L106822):**
+  **Форма вызова [`xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L117507):**
 
   ```lm2
   document\xml\libxml2\xmlMemFree(input_ptr)
@@ -913,13 +913,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_813ea9d5d61cb980).
 
-- [`document\xml\xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L102036)
+- [`document\xml\xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L112547)
 
   Предоставляет function доступа к memory, которые используются в данный момент.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L102036):**
+  **Форма вызова [`xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L112547):**
 
   ```lm2
   document\xml\libxml2\xmlMemGet(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
@@ -931,13 +931,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b4f15af6e4d1b62b).
 
-- [`document\xml\xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L109109)
+- [`document\xml\xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L120457)
 
   эквивалент malloc() с регистрацией информации о распределении.
 
   **Результат:** pointer на выделенную область или NULL в случае нехватки memory.
 
-  **Форма вызова [`xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L109109):**
+  **Форма вызова [`xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L120457):**
 
   ```lm2
   document\xml\libxml2\xmlMemMalloc(input_size)
@@ -949,13 +949,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5134e70d49ea3c32).
 
-- [`document\xml\xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L99810)
+- [`document\xml\xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L109782)
 
   эквивалент realloc() с регистрацией информации о распределении.
 
   **Результат:** pointer на выделенную область или NULL в случае нехватки memory.
 
-  **Форма вызова [`xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L99810):**
+  **Форма вызова [`xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L109782):**
 
   ```lm2
   document\xml\libxml2\xmlMemRealloc(input_ptr input_size)
@@ -967,13 +967,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_45796312e8a24ef2).
 
-- [`document\xml\xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L99068)
+- [`document\xml\xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116787)
 
   Способ перегрузки существующих function. function xmlGc имеет дополнительную запись для распределения atomic блоков, полезную для memory allocator со сборкой мусора.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L99068):**
+  **Форма вызова [`xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116787):**
 
   ```lm2
   document\xml\libxml2\xmlMemSetup(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
@@ -985,9 +985,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_16575edb95920a18).
 
-- [`document\xml\xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L99876)
+- [`document\xml\xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L109124)
 
-  **Форма вызова [`xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L99876):**
+  **Форма вызова [`xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L109124):**
 
   ```lm2
   document\xml\libxml2\xmlMemShow(input_fp input_nr)
@@ -999,13 +999,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efa75a0fe7dba515).
 
-- [`document\xml\xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L106813)
+- [`document\xml\xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L117498)
 
   Они специфичны для оболочки отладочной memory XML.
 
   **Результат:** размер memory allocation.
 
-  **Форма вызова [`xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L106813):**
+  **Форма вызова [`xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L117498):**
 
   ```lm2
   document\xml\libxml2\xmlMemSize(input_ptr)
@@ -1017,9 +1017,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_537591d3550a8c0a).
 
-- [`document\xml\xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L97826)
+- [`document\xml\xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L108430)
 
-  **Форма вызова [`xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L97826):**
+  **Форма вызова [`xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L108430):**
 
   ```lm2
   document\xml\libxml2\xmlMemStrdupLoc(input_str input_file input_line)
@@ -1031,13 +1031,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4e0200ba4edd65ff).
 
-- [`document\xml\xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L106480)
+- [`document\xml\xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L117095)
 
   Предоставляет объем memory, выделенный в данный момент
 
   **Результат:** int, представляющий объем выделенной memory.
 
-  **Форма вызова [`xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L106480):**
+  **Форма вызова [`xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L117095):**
 
   ```lm2
   document\xml\libxml2\xmlMemUsed()
@@ -1049,13 +1049,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2fdfd7eefc2fc7d0).
 
-- [`document\xml\xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L96572)
+- [`document\xml\xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L108037)
 
   эквивалент strdup() с протоколированием информации о выделении.
 
   **Результат:** pointer на новую string или NULL, если произошла ошибка выделения.
 
-  **Форма вызова [`xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L96572):**
+  **Форма вызова [`xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L108037):**
 
   ```lm2
   document\xml\libxml2\xmlMemoryStrdup(input_str)
@@ -1067,13 +1067,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_11a6d2d8e5a43151).
 
-- [`document\xml\xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L107473)
+- [`document\xml\xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L118833)
 
   Операции освобождения освобождают данные, связанные с модулем, но не выгружают связанную общую библиотеку, которая, возможно, все еще используется.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки argument.
 
-  **Форма вызова [`xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L107473):**
+  **Форма вызова [`xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L118833):**
 
   ```lm2
   document\xml\libxml2\xmlModuleFree(input_module)
@@ -1085,9 +1085,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7e04a226cc0bb608).
 
-- [`document\xml\xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L99826)
+- [`document\xml\xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L109798)
 
-  **Форма вызова [`xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L99826):**
+  **Форма вызова [`xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L109798):**
 
   ```lm2
   document\xml\libxml2\xmlReallocLoc(input_ptr input_size input_file input_line)
@@ -1106,13 +1106,13 @@
 | `ctx` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `handler`, `ctx`, `err`, `module`, `data`, `channel`, `from`, `to` | Ошибка, место копирования/результата и обработчик диагностики с пользовательским состоянием. Module выбирает загруженный модуль для служебных операций. |
 
-- [`document\xml\xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L98870)
+- [`document\xml\xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L110429)
 
   Скопируйте ошибку.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L98870):**
+  **Форма вызова [`xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L110429):**
 
   ```lm2
   document\xml\libxml2\xmlCopyError(input_from input_to)
@@ -1124,11 +1124,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cafdd1f0e693c195).
 
-- [`document\xml\xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L98856)
+- [`document\xml\xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L110443)
 
   Сообщите об ошибке форматирования в callback, подобный printf.
 
-  **Форма вызова [`xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L98856):**
+  **Форма вызова [`xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L110443):**
 
   ```lm2
   document\xml\libxml2\xmlFormatError(input_err input_channel input_data)
@@ -1140,13 +1140,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_76af3a167cd41727).
 
-- [`document\xml\xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L106425)
+- [`document\xml\xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117149)
 
   Расширенные процедуры получения информации об ошибках
 
   **Результат:** pointer на ошибку
 
-  **Форма вызова [`xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L106425):**
+  **Форма вызова [`xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117149):**
 
   ```lm2
   document\xml\libxml2\xmlGetLastError()
@@ -1158,13 +1158,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d784b11b457f2f3d).
 
-- [`document\xml\xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L106284)
+- [`document\xml\xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L116969)
 
   Инициализатор
 
   **Результат:** 0.
 
-  **Форма вызова [`xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L106284):**
+  **Форма вызова [`xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L116969):**
 
   ```lm2
   document\xml\libxml2\xmlInitializeDict()
@@ -1176,13 +1176,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f9c56c86cb417668).
 
-- [`document\xml\xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L107465)
+- [`document\xml\xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L118825)
 
   Операции закрытия выгружают связанный модуль и освобождают данные, связанные с модулем.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки argument и -2, если модуль не удалось закрыть/выгрузить.
 
-  **Форма вызова [`xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L107465):**
+  **Форма вызова [`xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L118825):**
 
   ```lm2
   document\xml\libxml2\xmlModuleClose(input_module)
@@ -1194,9 +1194,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_64b11b8f440a9881).
 
-- [`document\xml\xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L98002)
+- [`document\xml\xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L108577)
 
-  **Форма вызова [`xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L98002):**
+  **Форма вызова [`xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L108577):**
 
   ```lm2
   document\xml\libxml2\xmlModuleOpen(input_filename input_options)
@@ -1208,13 +1208,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_72f5c0b40cd9a106).
 
-- [`document\xml\xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L102577)
+- [`document\xml\xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L113088)
 
   Поиск адреса символа в данном модуле
 
   **Результат:** 0, если символ был найден, или -1, в случае ошибки.
 
-  **Форма вызова [`xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L102577):**
+  **Форма вызова [`xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L113088):**
 
   ```lm2
   document\xml\libxml2\xmlModuleSymbol(input_module input_name input_result)
@@ -1226,11 +1226,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3e27f93c04bd8282).
 
-- [`document\xml\xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L107308)
+- [`document\xml\xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L118668)
 
   Сбросьте ошибку до успеха.
 
-  **Форма вызова [`xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L107308):**
+  **Форма вызова [`xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L118668):**
 
   ```lm2
   document\xml\libxml2\xmlResetError(input_err)
@@ -1242,11 +1242,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_64209555d8cd6819).
 
-- [`document\xml\xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L106637)
+- [`document\xml\xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L117292)
 
   Сбросить последнюю ошибку до успеха.
 
-  **Форма вызова [`xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L106637):**
+  **Форма вызова [`xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L117292):**
 
   ```lm2
   document\xml\libxml2\xmlResetLastError()
@@ -1258,11 +1258,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8aa0495ad4205140).
 
-- [`document\xml\xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99712)
+- [`document\xml\xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109836)
 
   Локальная переменная thread, содержащая пользовательские данные для структурированного обработчика ошибок.
 
-  **Форма вызова [`xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99712):**
+  **Форма вызова [`xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109836):**
 
   ```lm2
   document\xml\libxml2\xmlSetGenericErrorFunc(input_ctx input_handler)
@@ -1274,11 +1274,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cbfddf91f0b145ae).
 
-- [`document\xml\xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99736)
+- [`document\xml\xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109860)
 
   Установите локальный для thread обработчик "structured" и context для сообщений об ошибках.
 
-  **Форма вызова [`xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99736):**
+  **Форма вызова [`xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109860):**
 
   ```lm2
   document\xml\libxml2\xmlSetStructuredErrorFunc(input_ctx input_handler)
@@ -1290,11 +1290,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5327ae164aefb627).
 
-- [`document\xml\xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99701)
+- [`document\xml\xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109825)
 
   Установите значение по умолчанию для каждого thread.
 
-  **Форма вызова [`xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99701):**
+  **Форма вызова [`xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109825):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefSetGenericErrorFunc(input_ctx input_handler)
@@ -1306,11 +1306,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_688e371aa47cbe99).
 
-- [`document\xml\xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99725)
+- [`document\xml\xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109849)
 
   Установите значение по умолчанию для каждого thread.
 
-  **Форма вызова [`xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99725):**
+  **Форма вызова [`xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109849):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefSetStructuredErrorFunc(input_ctx input_handler)

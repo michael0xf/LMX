@@ -4,6 +4,7 @@ C99Help_knowledge_extra_libdmtx:
     []char: component "knowledge_extra:libdmtx"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/knowledge_extra_libdmtx.lmx"
     []char: methodGuide "help/knowledge_extra_libdmtx.md#method-capi_8ce0865f63ab68ef"
     Brief:
@@ -40,7 +41,7 @@ C99Help_knowledge_extra_libdmtx:
     ---
     Examples:
         usage:
-            c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d: v
+            @image\barcode\libdmtx\const_DmtxVector2: v
             return: double
             run:
                 return: image\barcode\dmtxVector2Mag(v)
@@ -53,10 +54,10 @@ C99Help_knowledge_extra_libdmtx:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "The magnitude of vector (3,4) is 5."
         behavior:
-            c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d: v
+            @image\barcode\libdmtx\const_DmtxVector2: v
             return: int
             check:
-                c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d: input00_00 v
+                @image\barcode\libdmtx\const_DmtxVector2: input00_00 v
                 double: actual00 C99Help_knowledge_extra_libdmtx\Examples\usage\run(input00_00)
                 if: actual00 != (5.0)
                     return: 0

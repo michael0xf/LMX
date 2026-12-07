@@ -4,6 +4,7 @@ C99Help_bundles_extra_cute_aseprite:
     []char: component "bundles_extra:cute_aseprite"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/bundles_extra_cute_aseprite.lmx"
     []char: methodGuide "help/bundles_extra_cute_aseprite.md#method-capi_b2567857a78fadec"
     Brief:
@@ -13,8 +14,8 @@ C99Help_bundles_extra_cute_aseprite:
         []char: nativeSymbol "cute_aseprite_load_from_file"
         []char: cDeclaration "ase_t * cute_aseprite_load_from_file ( const char * path , void * mem_ctx )"
         []char: nativeResult "ase_t *"
-        []char: resultModel "@c.ase_t"
-        []char: adapterResult "@c.ase_t"
+        []char: resultModel "@ase_t"
+        []char: adapterResult "@ase_t"
         []char: version "1.04"
         []char: license "zlib (selected alternative; public-domain alternative also retained)"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -45,9 +46,9 @@ C99Help_bundles_extra_cute_aseprite:
     ---
     Examples:
         usage:
-            c.lmx_bundles_extra_cute_aseprite_readonly_char_c40be75f2c: path
+            const_char_ptr: path
             @: mem_ctx
-            return: @c.ase_t
+            return: @image\sprite\cute_aseprite\ase_t
             run:
                 return: image\sprite\cute_aseprite_load_from_file(path mem_ctx)
     ---
@@ -59,13 +60,13 @@ C99Help_bundles_extra_cute_aseprite:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Verify that a guaranteed absent input file returns a native null document."
         behavior:
-            c.lmx_bundles_extra_cute_aseprite_readonly_char_c40be75f2c: path
+            const_char_ptr: path
             @: mem_ctx
             return: int
             check:
-                c.lmx_bundles_extra_cute_aseprite_readonly_char_c40be75f2c: input00_00 path
+                const_char_ptr: input00_00 path
                 @: input00_01 mem_ctx
-                @c.ase_t: actual00 C99Help_bundles_extra_cute_aseprite\Examples\usage\run(input00_00 input00_01)
+                @image\sprite\cute_aseprite\ase_t: actual00 C99Help_bundles_extra_cute_aseprite\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != 0
                     return: 0
                 return: 1

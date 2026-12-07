@@ -19,7 +19,7 @@ void tinyfd_beep ( void )
 
 если вы передадите "tinyfd_query" как aTitle, function не будут отображать диалоговые окна, но вернут 0 для консольного режима, 1 для графического режима. Затем tinyfd_response заполняется удерживающим раствором. возможные значения для tinyfd_response (все строчные) для графического режима: windows_wchar windows applescript kdialog zenity zenity3 yad matedialog shelementary qarma shanty boxer python2-tkinter python3-tkinter python-dbus perl-dbus gxmessage gmessage xmessage xdialog gdialog dunst для режима консоли: диалог Whiptail базовый ввод no_solution
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -41,7 +41,7 @@ wcscat(lBuffer, lWcharBuff);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова [`tinyfd_beep`](../ui.lm2#L12145):**
+**Форма вызова [`tinyfd_beep`](../ui.lm2#L14210):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_beep()
@@ -59,10 +59,12 @@ ui\tinyfiledialogs\tinyfd_beep()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
-| `aDefaultHexRGB` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Начальный цвет в hexadecimal RGB string, например "#FF0000"; при её отсутствии начальный цвет задаёт aDefaultRGB. |
-| `aDefaultRGB` | `c.lmx_extras_tinyfiledialogs_unsigned_char_readonly_3_d24c71477d` | [in] Три bytes начального цвета в порядке red, green, blue, используемые при отсутствии aDefaultHexRGB. Этот array может одновременно служить aoResultRGB. |
-| `aoResultRGB` | `c.lmx_extras_tinyfiledialogs_unsigned_char_3_fa1e07b7b1` | [out] Выходной array из трёх bytes для выбранного и подтверждённого цвета в порядке red, green, blue. |
+| `aTitle` | `const_char_ptr` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aDefaultHexRGB` | `const_char_ptr` | [in] Начальный цвет в hexadecimal RGB string, например "#FF0000"; при её отсутствии начальный цвет задаёт aDefaultRGB. |
+| `aDefaultRGB` | `const_uchar_array_3_parameter` | [in] Три bytes начального цвета в порядке red, green, blue, используемые при отсутствии aDefaultHexRGB. Этот array может одновременно служить aoResultRGB. |
+| `aoResultRGB` | `uchar_array_3_parameter` | [out] Выходной array из трёх bytes для выбранного и подтверждённого цвета в порядке red, green, blue. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * tinyfd_colorChooser ( char const * aTitle , char const * aDefaultHexRGB , unsigned char const aDefaultRGB [ 3 ] , unsigned char aoResultRGB [ 3 ] )
@@ -70,7 +72,7 @@ char * tinyfd_colorChooser ( char const * aTitle , char const * aDefaultHexRGB ,
 
 возвращает NULL при отмене
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
 **Фрагмент исходного примера:**
 
@@ -92,7 +94,7 @@ if (!lTheHexColor)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова [`tinyfd_colorChooser`](../ui.lm2#L12044):**
+**Форма вызова [`tinyfd_colorChooser`](../ui.lm2#L14044):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
@@ -110,10 +112,12 @@ ui\tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Параметр заголовка dialog; этот Windows color dialog его не отображает. "tinyfd_query" по-прежнему запрашивает сведения о backend. |
-| `aDefaultHexRGB` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Начальный цвет в hexadecimal RGB string, например "#FF0000"; при её отсутствии начальный цвет задаёт aDefaultRGB. |
-| `aDefaultRGB` | `c.lmx_extras_tinyfiledialogs_unsigned_char_readonly_3_d24c71477d` | [in] Три bytes начального цвета в порядке red, green, blue, используемые при отсутствии aDefaultHexRGB. Этот array может одновременно служить aoResultRGB. |
-| `aoResultRGB` | `c.lmx_extras_tinyfiledialogs_unsigned_char_3_fa1e07b7b1` | [out] Выходной array из трёх bytes для выбранного и подтверждённого цвета в порядке red, green, blue. |
+| `aTitle` | `const_wchar_t_ptr` | [in] Параметр заголовка dialog; этот Windows color dialog его не отображает. "tinyfd_query" по-прежнему запрашивает сведения о backend. |
+| `aDefaultHexRGB` | `const_wchar_t_ptr` | [in] Начальный цвет в hexadecimal RGB string, например "#FF0000"; при её отсутствии начальный цвет задаёт aDefaultRGB. |
+| `aDefaultRGB` | `const_uchar_array_3_parameter` | [in] Три bytes начального цвета в порядке red, green, blue, используемые при отсутствии aDefaultHexRGB. Этот array может одновременно служить aoResultRGB. |
+| `aoResultRGB` | `uchar_array_3_parameter` | [out] Выходной array из трёх bytes для выбранного и подтверждённого цвета в порядке red, green, blue. |
+
+**Тип результата LMX:** `@wchar_t`.
 
 ```c
 wchar_t * tinyfd_colorChooserW ( wchar_t const * aTitle , wchar_t const * aDefaultHexRGB , unsigned char const aDefaultRGB [ 3 ] , unsigned char aoResultRGB [ 3 ] )
@@ -121,7 +125,7 @@ wchar_t * tinyfd_colorChooserW ( wchar_t const * aTitle , wchar_t const * aDefau
 
 только для Windows — версия utf-16
 
-**Native result:** `wchar_t *`.
+**Нативный результат:** `wchar_t *`.
 
 **Фрагмент исходного примера:**
 
@@ -143,7 +147,7 @@ if (!lTheHexColor)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова [`tinyfd_colorChooserW`](../ui.lm2#L12133):**
+**Форма вызова [`tinyfd_colorChooserW`](../ui.lm2#L14128):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
@@ -161,7 +165,9 @@ ui\tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aCharVariableName` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Имя читаемой global string: "tinyfd_version", "tinyfd_needs" или "tinyfd_response". |
+| `aCharVariableName` | `const_char_ptr` | [in] Имя читаемой global string: "tinyfd_version", "tinyfd_needs" или "tinyfd_response". |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 char const * tinyfd_getGlobalChar ( char const * aCharVariableName )
@@ -169,9 +175,9 @@ char const * tinyfd_getGlobalChar ( char const * aCharVariableName )
 
 ********** Функции 3 для C# (вам это не нужно в C или C++):
 
-**Native result:** `char const *`.
+**Нативный результат:** `char const *`.
 
-**Форма вызова [`tinyfd_getGlobalChar`](../ui.lm2#L11826):**
+**Форма вызова [`tinyfd_getGlobalChar`](../ui.lm2#L13851):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
@@ -189,7 +195,9 @@ ui\tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aIntVariableName` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Имя global integer setting: "tinyfd_verbose", "tinyfd_silent", "tinyfd_allowCursesDialogs", "tinyfd_forceConsole" или, на Windows, "tinyfd_winUtf8". |
+| `aIntVariableName` | `const_char_ptr` | [in] Имя global integer setting: "tinyfd_verbose", "tinyfd_silent", "tinyfd_allowCursesDialogs", "tinyfd_forceConsole" или, на Windows, "tinyfd_winUtf8". |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int tinyfd_getGlobalInt ( char const * aIntVariableName )
@@ -197,9 +205,9 @@ int tinyfd_getGlobalInt ( char const * aIntVariableName )
 
 возвращает -1 при ошибке
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`tinyfd_getGlobalInt`](../ui.lm2#L11836):**
+**Форма вызова [`tinyfd_getGlobalInt`](../ui.lm2#L13862):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
@@ -217,9 +225,11 @@ ui\tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
-| `aMessage` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Текст message или prompt, отображаемый пользователю. |
-| `aDefaultInput` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Начальный текст input field. NULL выбирает password field; пустая string — пустой обычный input field. |
+| `aTitle` | `const_char_ptr` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aMessage` | `const_char_ptr` | [in] Текст message или prompt, отображаемый пользователю. |
+| `aDefaultInput` | `const_char_ptr` | [in] Начальный текст input field. NULL выбирает password field; пустая string — пустой обычный input field. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * tinyfd_inputBox ( char const * aTitle , char const * aMessage , char const * aDefaultInput )
@@ -227,7 +237,7 @@ char * tinyfd_inputBox ( char const * aTitle , char const * aMessage , char cons
 
 0 для отмены/нет, 1 для ок/да, 2 для нет в YesnoCancel
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
 **Фрагмент исходного примера:**
 
@@ -249,7 +259,7 @@ char * tinyfd_inputBox ( char const * aTitle , char const * aMessage , char cons
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова [`tinyfd_inputBox`](../ui.lm2#L11880):**
+**Форма вызова [`tinyfd_inputBox`](../ui.lm2#L13909):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInput)
@@ -267,9 +277,11 @@ ui\tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
-| `aMessage` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Текст message или prompt, отображаемый пользователю. |
-| `aDefaultInput` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Начальный текст input field. NULL выбирает password field; пустая string — пустой обычный input field. |
+| `aTitle` | `const_wchar_t_ptr` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aMessage` | `const_wchar_t_ptr` | [in] Текст message или prompt, отображаемый пользователю. |
+| `aDefaultInput` | `const_wchar_t_ptr` | [in] Начальный текст input field. NULL выбирает password field; пустая string — пустой обычный input field. |
+
+**Тип результата LMX:** `@wchar_t`.
 
 ```c
 wchar_t * tinyfd_inputBoxW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aDefaultInput )
@@ -277,7 +289,7 @@ wchar_t * tinyfd_inputBoxW ( wchar_t const * aTitle , wchar_t const * aMessage ,
 
 только для Windows — версия utf-16
 
-**Native result:** `wchar_t *`.
+**Нативный результат:** `wchar_t *`.
 
 **Фрагмент исходного примера:**
 
@@ -299,7 +311,7 @@ if (lWillBeGraphicMode)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова [`tinyfd_inputBoxW`](../ui.lm2#L11940):**
+**Форма вызова [`tinyfd_inputBoxW`](../ui.lm2#L13973):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultInput)
@@ -317,15 +329,17 @@ ui\tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultIn
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aMbcsString` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Исходная string с нулевым завершением в Windows MBCS для преобразования в UTF-16. |
+| `aMbcsString` | `const_char_ptr` | [in] Исходная string с нулевым завершением в Windows MBCS для преобразования в UTF-16. |
+
+**Тип результата LMX:** `@wchar_t`.
 
 ```c
 wchar_t * tinyfd_mbcsTo16 ( char const * aMbcsString )
 ```
 
-**Native result:** `wchar_t *`.
+**Нативный результат:** `wchar_t *`.
 
-**Форма вызова [`tinyfd_mbcsTo16`](../ui.lm2#L11845):**
+**Форма вызова [`tinyfd_mbcsTo16`](../ui.lm2#L13880):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
@@ -343,15 +357,17 @@ ui\tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aMbcsString` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Исходная string с нулевым завершением в Windows MBCS для преобразования в UTF-8. |
+| `aMbcsString` | `const_char_ptr` | [in] Исходная string с нулевым завершением в Windows MBCS для преобразования в UTF-8. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * tinyfd_mbcsTo8 ( char const * aMbcsString )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`tinyfd_mbcsTo8`](../ui.lm2#L11854):**
+**Форма вызова [`tinyfd_mbcsTo8`](../ui.lm2#L13871):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
@@ -369,11 +385,13 @@ ui\tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
-| `aMessage` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Текст message или prompt, отображаемый пользователю. |
-| `aDialogType` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Набор buttons: "ok", "okcancel", "yesno" или "yesnocancel". |
-| `aIconType` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Icon сообщения: "info", "warning", "error" или "question". |
+| `aTitle` | `const_char_ptr` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aMessage` | `const_char_ptr` | [in] Текст message или prompt, отображаемый пользователю. |
+| `aDialogType` | `const_char_ptr` | [in] Набор buttons: "ok", "okcancel", "yesno" или "yesnocancel". |
+| `aIconType` | `const_char_ptr` | [in] Icon сообщения: "info", "warning", "error" или "question". |
 | `aDefaultButton` | `int` | [in] Изначально выбранный button: 1 выбирает OK/Yes, 0 — Cancel/No; в dialog yesnocancel значение 0 выбирает Cancel, а 2 — No. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int tinyfd_messageBox ( char const * aTitle , char const * aMessage , char const * aDialogType , char const * aIconType , int aDefaultButton )
@@ -381,7 +399,7 @@ int tinyfd_messageBox ( char const * aTitle , char const * aMessage , char const
 
 return имеет значение только для tinyfd_query
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -403,7 +421,7 @@ return имеет значение только для tinyfd_query
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова [`tinyfd_messageBox`](../ui.lm2#L12006):**
+**Форма вызова [`tinyfd_messageBox`](../ui.lm2#L14023):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
@@ -421,11 +439,13 @@ ui\tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogTy
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
-| `aMessage` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Текст message или prompt, отображаемый пользователю. |
-| `aDialogType` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Набор buttons: "ok", "okcancel", "yesno" или "yesnocancel". |
-| `aIconType` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Icon сообщения: "info", "warning", "error" или "question". |
+| `aTitle` | `const_wchar_t_ptr` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aMessage` | `const_wchar_t_ptr` | [in] Текст message или prompt, отображаемый пользователю. |
+| `aDialogType` | `const_wchar_t_ptr` | [in] Набор buttons: "ok", "okcancel", "yesno" или "yesnocancel". |
+| `aIconType` | `const_wchar_t_ptr` | [in] Icon сообщения: "info", "warning", "error" или "question". |
 | `aDefaultButton` | `int` | [in] Изначально выбранный button: 1 выбирает OK/Yes, 0 — Cancel/No; в dialog yesnocancel значение 0 выбирает Cancel, а 2 — No. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int tinyfd_messageBoxW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aDialogType , wchar_t const * aIconType , int aDefaultButton )
@@ -433,7 +453,7 @@ int tinyfd_messageBoxW ( wchar_t const * aTitle , wchar_t const * aMessage , wch
 
 только для Windows — версия utf-16
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -455,7 +475,7 @@ if (!lPassword) return 1;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова [`tinyfd_messageBoxW`](../ui.lm2#L12076):**
+**Форма вызова [`tinyfd_messageBoxW`](../ui.lm2#L14149):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
@@ -473,9 +493,11 @@ ui\tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogT
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
-| `aMessage` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Текст message или prompt, отображаемый пользователю. |
-| `aIconType` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Icon уведомления: "info", "warning" или "error". |
+| `aTitle` | `const_char_ptr` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aMessage` | `const_char_ptr` | [in] Текст message или prompt, отображаемый пользователю. |
+| `aIconType` | `const_char_ptr` | [in] Icon уведомления: "info", "warning" или "error". |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int tinyfd_notifyPopup ( char const * aTitle , char const * aMessage , char const * aIconType )
@@ -483,7 +505,7 @@ int tinyfd_notifyPopup ( char const * aTitle , char const * aMessage , char cons
 
 "info" "warning" "error"
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -505,7 +527,7 @@ console mode [No]\n\
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова [`tinyfd_notifyPopup`](../ui.lm2#L11894):**
+**Форма вызова [`tinyfd_notifyPopup`](../ui.lm2#L13924):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconType)
@@ -523,9 +545,11 @@ ui\tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconTyp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
-| `aMessage` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Текст message или prompt, отображаемый пользователю. |
-| `aIconType` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Icon уведомления: "info", "warning" или "error". |
+| `aTitle` | `const_wchar_t_ptr` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aMessage` | `const_wchar_t_ptr` | [in] Текст message или prompt, отображаемый пользователю. |
+| `aIconType` | `const_wchar_t_ptr` | [in] Icon уведомления: "info", "warning" или "error". |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int tinyfd_notifyPopupW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aIconType )
@@ -533,7 +557,7 @@ int tinyfd_notifyPopupW ( wchar_t const * aTitle , wchar_t const * aMessage , wc
 
 только для Windows — версия utf-16
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -555,7 +579,7 @@ lTheSaveFileName = tinyfd_saveFileDialogW(
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова [`tinyfd_notifyPopupW`](../ui.lm2#L11954):**
+**Форма вызова [`tinyfd_notifyPopupW`](../ui.lm2#L13988):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconType)
@@ -573,12 +597,14 @@ ui\tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconTy
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
-| `aDefaultPathAndOrFile` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Начальные directory и/или filename в file dialog. Завершающий / задаёт только directory. |
+| `aTitle` | `const_char_ptr` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aDefaultPathAndOrFile` | `const_char_ptr` | [in] Начальные directory и/или filename в file dialog. Завершающий / задаёт только directory. |
 | `aNumOfFilterPatterns` | `int` | [in] Число filename patterns в aFilterPatterns; 0 означает отсутствие заданных patterns. |
-| `aFilterPatterns` | `c.lmx_extras_tinyfiledialogs_char_readonly_const_65b8f0a84a` | [in] Array filename patterns для фильтрации отображаемых файлов, например "*.png" и "*.jpg". |
-| `aSingleFilterDescription` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Понятная пользователю подпись заданной группы filename patterns. |
+| `aFilterPatterns` | `const_char_ptr_const_ptr` | [in] Array filename patterns для фильтрации отображаемых файлов, например "*.png" и "*.jpg". |
+| `aSingleFilterDescription` | `const_char_ptr` | [in] Понятная пользователю подпись заданной группы filename patterns. |
 | `aAllowMultipleSelects` | `int` | [in] Разрешает ли dialog выбор нескольких файлов: 0 — один файл, 1 — несколько. Несколько возвращаемых paths разделены \|. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * tinyfd_openFileDialog ( char const * aTitle , char const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , char const * const * aFilterPatterns , char const * aSingleFilterDescription , int aAllowMultipleSelects )
@@ -586,7 +612,7 @@ char * tinyfd_openFileDialog ( char const * aTitle , char const * aDefaultPathAn
 
 возвращает NULL при отмене
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
 **Фрагмент исходного примера:**
 
@@ -608,7 +634,7 @@ lTheOpenFileName = tinyfd_openFileDialog(
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова [`tinyfd_openFileDialog`](../ui.lm2#L12027):**
+**Форма вызова [`tinyfd_openFileDialog`](../ui.lm2#L14093):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
@@ -626,12 +652,14 @@ ui\tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFil
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
-| `aDefaultPathAndOrFile` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Начальные directory и/или filename в file dialog. Завершающий / задаёт только directory. |
+| `aTitle` | `const_wchar_t_ptr` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aDefaultPathAndOrFile` | `const_wchar_t_ptr` | [in] Начальные directory и/или filename в file dialog. Завершающий / задаёт только directory. |
 | `aNumOfFilterPatterns` | `int` | [in] Число filename patterns в aFilterPatterns; 0 означает отсутствие заданных patterns. |
-| `aFilterPatterns` | `c.lmx_extras_tinyfiledialogs_wchar_t_readonly_const_e6ed2b7c8a` | [in] Array filename patterns для фильтрации отображаемых файлов, например "*.png" и "*.jpg". |
-| `aSingleFilterDescription` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Понятная пользователю подпись заданной группы filename patterns. |
+| `aFilterPatterns` | `const_wchar_t_ptr_const_ptr` | [in] Array filename patterns для фильтрации отображаемых файлов, например "*.png" и "*.jpg". |
+| `aSingleFilterDescription` | `const_wchar_t_ptr` | [in] Понятная пользователю подпись заданной группы filename patterns. |
 | `aAllowMultipleSelects` | `int` | [in] Разрешает ли dialog выбор нескольких файлов: 0 — один файл, 1 — несколько. Несколько возвращаемых paths разделены \|. |
+
+**Тип результата LMX:** `@wchar_t`.
 
 ```c
 wchar_t * tinyfd_openFileDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , wchar_t const * const * aFilterPatterns , wchar_t const * aSingleFilterDescription , int aAllowMultipleSelects )
@@ -639,7 +667,7 @@ wchar_t * tinyfd_openFileDialogW ( wchar_t const * aTitle , wchar_t const * aDef
 
 только для Windows — версия utf-16
 
-**Native result:** `wchar_t *`.
+**Нативный результат:** `wchar_t *`.
 
 **Фрагмент исходного примера:**
 
@@ -661,7 +689,7 @@ lTheOpenFileName = tinyfd_openFileDialogW(
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова [`tinyfd_openFileDialogW`](../ui.lm2#L12116):**
+**Форма вызова [`tinyfd_openFileDialogW`](../ui.lm2#L14175):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
@@ -679,11 +707,13 @@ ui\tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
-| `aDefaultPathAndOrFile` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Начальные directory и/или filename в file dialog. Завершающий / задаёт только directory. |
+| `aTitle` | `const_char_ptr` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aDefaultPathAndOrFile` | `const_char_ptr` | [in] Начальные directory и/или filename в file dialog. Завершающий / задаёт только directory. |
 | `aNumOfFilterPatterns` | `int` | [in] Число filename patterns в aFilterPatterns; 0 означает отсутствие заданных patterns. |
-| `aFilterPatterns` | `c.lmx_extras_tinyfiledialogs_char_readonly_const_65b8f0a84a` | [in] Array filename patterns для фильтрации отображаемых файлов, например "*.png" и "*.jpg". |
-| `aSingleFilterDescription` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Понятная пользователю подпись заданной группы filename patterns. |
+| `aFilterPatterns` | `const_char_ptr_const_ptr` | [in] Array filename patterns для фильтрации отображаемых файлов, например "*.png" и "*.jpg". |
+| `aSingleFilterDescription` | `const_char_ptr` | [in] Понятная пользователю подпись заданной группы filename patterns. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * tinyfd_saveFileDialog ( char const * aTitle , char const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , char const * const * aFilterPatterns , char const * aSingleFilterDescription )
@@ -691,7 +721,7 @@ char * tinyfd_saveFileDialog ( char const * aTitle , char const * aDefaultPathAn
 
 возвращает NULL при отмене
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
 **Фрагмент исходного примера:**
 
@@ -713,7 +743,7 @@ if (! lTheSaveFileName)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова [`tinyfd_saveFileDialog`](../ui.lm2#L11987):**
+**Форма вызова [`tinyfd_saveFileDialog`](../ui.lm2#L14067):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
@@ -731,11 +761,13 @@ ui\tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFil
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
-| `aDefaultPathAndOrFile` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Начальные directory и/или filename в file dialog. Завершающий / задаёт только directory. |
+| `aTitle` | `const_wchar_t_ptr` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aDefaultPathAndOrFile` | `const_wchar_t_ptr` | [in] Начальные directory и/или filename в file dialog. Завершающий / задаёт только directory. |
 | `aNumOfFilterPatterns` | `int` | [in] Число filename patterns в aFilterPatterns; 0 означает отсутствие заданных patterns. |
-| `aFilterPatterns` | `c.lmx_extras_tinyfiledialogs_wchar_t_readonly_const_e6ed2b7c8a` | [in] Array filename patterns для фильтрации отображаемых файлов, например "*.png" и "*.jpg". |
-| `aSingleFilterDescription` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Понятная пользователю подпись заданной группы filename patterns. |
+| `aFilterPatterns` | `const_wchar_t_ptr_const_ptr` | [in] Array filename patterns для фильтрации отображаемых файлов, например "*.png" и "*.jpg". |
+| `aSingleFilterDescription` | `const_wchar_t_ptr` | [in] Понятная пользователю подпись заданной группы filename patterns. |
+
+**Тип результата LMX:** `@wchar_t`.
 
 ```c
 wchar_t * tinyfd_saveFileDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , wchar_t const * const * aFilterPatterns , wchar_t const * aSingleFilterDescription )
@@ -743,7 +775,7 @@ wchar_t * tinyfd_saveFileDialogW ( wchar_t const * aTitle , wchar_t const * aDef
 
 только для Windows — версия utf-16
 
-**Native result:** `wchar_t *`.
+**Нативный результат:** `wchar_t *`.
 
 **Фрагмент исходного примера:**
 
@@ -765,7 +797,7 @@ if (! lTheSaveFileName)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова [`tinyfd_saveFileDialogW`](../ui.lm2#L12095):**
+**Форма вызова [`tinyfd_saveFileDialogW`](../ui.lm2#L14198):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
@@ -783,8 +815,10 @@ ui\tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
-| `aDefaultPath` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Начальная directory в dialog выбора folder. |
+| `aTitle` | `const_char_ptr` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aDefaultPath` | `const_char_ptr` | [in] Начальная directory в dialog выбора folder. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * tinyfd_selectFolderDialog ( char const * aTitle , char const * aDefaultPath )
@@ -792,7 +826,7 @@ char * tinyfd_selectFolderDialog ( char const * aTitle , char const * aDefaultPa
 
 возвращает NULL при отмене
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
 **Фрагмент исходного примера:**
 
@@ -814,7 +848,7 @@ if (!lTheSelectFolderName)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова [`tinyfd_selectFolderDialog`](../ui.lm2#L11866):**
+**Форма вызова [`tinyfd_selectFolderDialog`](../ui.lm2#L13893):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
@@ -832,8 +866,10 @@ ui\tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
-| `aDefaultPath` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Начальная directory в dialog выбора folder. |
+| `aTitle` | `const_wchar_t_ptr` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aDefaultPath` | `const_wchar_t_ptr` | [in] Начальная directory в dialog выбора folder. |
+
+**Тип результата LMX:** `@wchar_t`.
 
 ```c
 wchar_t * tinyfd_selectFolderDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPath )
@@ -841,7 +877,7 @@ wchar_t * tinyfd_selectFolderDialogW ( wchar_t const * aTitle , wchar_t const * 
 
 только для Windows — версия utf-16
 
-**Native result:** `wchar_t *`.
+**Нативный результат:** `wchar_t *`.
 
 **Фрагмент исходного примера:**
 
@@ -863,7 +899,7 @@ if (!lTheSelectFolderName)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова [`tinyfd_selectFolderDialogW`](../ui.lm2#L11926):**
+**Форма вызова [`tinyfd_selectFolderDialogW`](../ui.lm2#L13957):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
@@ -881,8 +917,10 @@ ui\tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aIntVariableName` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Имя global integer setting: "tinyfd_verbose", "tinyfd_silent", "tinyfd_allowCursesDialogs", "tinyfd_forceConsole" или, на Windows, "tinyfd_winUtf8". |
+| `aIntVariableName` | `const_char_ptr` | [in] Имя global integer setting: "tinyfd_verbose", "tinyfd_silent", "tinyfd_allowCursesDialogs", "tinyfd_forceConsole" или, на Windows, "tinyfd_winUtf8". |
 | `aValue` | `int` | [in] Новое integer значение для setting, указанного в aIntVariableName. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int tinyfd_setGlobalInt ( char const * aIntVariableName , int aValue )
@@ -890,9 +928,9 @@ int tinyfd_setGlobalInt ( char const * aIntVariableName , int aValue )
 
 возвращает -1 при ошибке
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`tinyfd_setGlobalInt`](../ui.lm2#L12057):**
+**Форма вызова [`tinyfd_setGlobalInt`](../ui.lm2#L14107):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_setGlobalInt(input_aIntVariableName input_aValue)
@@ -910,15 +948,17 @@ ui\tinyfiledialogs\tinyfd_setGlobalInt(input_aIntVariableName input_aValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aUtf16string` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Исходная string с нулевым завершением в UTF-16 для преобразования в UTF-8. |
+| `aUtf16string` | `const_wchar_t_ptr` | [in] Исходная string с нулевым завершением в UTF-16 для преобразования в UTF-8. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * tinyfd_utf16to8 ( wchar_t const * aUtf16string )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`tinyfd_utf16to8`](../ui.lm2#L11963):**
+**Форма вызова [`tinyfd_utf16to8`](../ui.lm2#L13997):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
@@ -936,15 +976,17 @@ ui\tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aUtf16string` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Исходная string с нулевым завершением в UTF-16 для преобразования в Windows MBCS. |
+| `aUtf16string` | `const_wchar_t_ptr` | [in] Исходная string с нулевым завершением в UTF-16 для преобразования в Windows MBCS. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * tinyfd_utf16toMbcs ( wchar_t const * aUtf16string )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`tinyfd_utf16toMbcs`](../ui.lm2#L11968):**
+**Форма вызова [`tinyfd_utf16toMbcs`](../ui.lm2#L14002):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
@@ -962,13 +1004,15 @@ ui\tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aUtf8string` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Исходная string с нулевым завершением в UTF-8 для преобразования в UTF-16. |
+| `aUtf8string` | `const_char_ptr` | [in] Исходная string с нулевым завершением в UTF-8 для преобразования в UTF-16. |
+
+**Тип результата LMX:** `@wchar_t`.
 
 ```c
 wchar_t * tinyfd_utf8to16 ( char const * aUtf8string )
 ```
 
-**Native result:** `wchar_t *`.
+**Нативный результат:** `wchar_t *`.
 
 **Фрагмент исходного примера:**
 
@@ -990,7 +1034,7 @@ wchar_t * tinyfd_utf8to16 ( char const * aUtf8string )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова [`tinyfd_utf8to16`](../ui.lm2#L11903):**
+**Форма вызова [`tinyfd_utf8to16`](../ui.lm2#L13943):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
@@ -1008,7 +1052,9 @@ ui\tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aUtf8string` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Исходная string с нулевым завершением в UTF-8 для преобразования в Windows MBCS. |
+| `aUtf8string` | `const_char_ptr` | [in] Исходная string с нулевым завершением в UTF-8 для преобразования в Windows MBCS. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * tinyfd_utf8toMbcs ( char const * aUtf8string )
@@ -1016,9 +1062,9 @@ char * tinyfd_utf8toMbcs ( char const * aUtf8string )
 
 Вот несколько function, которые помогут вам конвертировать UTF-16 UTF-8 MBSC
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`tinyfd_utf8toMbcs`](../ui.lm2#L11913):**
+**Форма вызова [`tinyfd_utf8toMbcs`](../ui.lm2#L13934):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_utf8toMbcs(input_aUtf8string)

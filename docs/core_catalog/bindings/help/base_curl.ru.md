@@ -17,7 +17,7 @@
 static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to " "'struct curl_certinfo *'" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_curl_certinfo ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_getinfo_err_curl_certinfo`:** Результат: несбалансированное объявление C
 
@@ -37,7 +37,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to curl_off_t" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_curl_off_t ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_getinfo_err_curl_off_t`:** Результат: несбалансированное объявление C
 
@@ -57,7 +57,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to 'struct curl_slist *'" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_curl_slist ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_getinfo_err_curl_slist`:** Результат: несбалансированное объявление C
 
@@ -77,7 +77,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to curl_socket_t" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_curl_socket ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_getinfo_err_curl_socket`:** Результат: несбалансированное объявление C
 
@@ -97,7 +97,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to " "'struct curl_tlssessioninfo *'" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_curl_tlssessioninfo ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_getinfo_err_curl_tlssessioninfo`:** Результат: несбалансированное объявление C
 
@@ -117,7 +117,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to double" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_double ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_getinfo_err_double`:** Результат: несбалансированное объявление C
 
@@ -137,7 +137,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to long" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_long ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_getinfo_err_long`:** Результат: несбалансированное объявление C
 
@@ -157,7 +157,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to 'char *'" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_string ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_getinfo_err_string`:** Результат: несбалансированное объявление C
 
@@ -177,7 +177,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a CURLSH* argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_CURLSH ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_CURLSH`:** Результат: несбалансированное объявление C
 
@@ -197,7 +197,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a CURLSH* 
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'FILE *' argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_FILE ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_FILE`:** Результат: несбалансированное объявление C
 
@@ -217,7 +217,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'FILE *'
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "private data pointer as argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_cb_data ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_cb_data`:** Результат: несбалансированное объявление C
 
@@ -237,7 +237,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "priva
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_chunk_bgn_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_chunk_bgn_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_chunk_bgn_cb`:** Результат: несбалансированное объявление C
 
@@ -257,7 +257,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_chu
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_chunk_end_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_chunk_end_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_chunk_end_cb`:** Результат: несбалансированное объявление C
 
@@ -277,7 +277,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_chu
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_closesocket_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_close_socket_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_close_socket_cb`:** Результат: несбалансированное объявление C
 
@@ -297,7 +297,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_clo
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_conv_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_conv_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_conv_cb`:** Результат: несбалансированное объявление C
 
@@ -317,7 +317,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_con
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'CURL *' argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curl ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_curl`:** Результат: несбалансированное объявление C
 
@@ -337,7 +337,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'CURL *'
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'struct curl_httppost *' " "argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curl_httpost ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_curl_httpost`:** Результат: несбалансированное объявление C
 
@@ -357,7 +357,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'struct 
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'curl_mime *' " "argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curl_mimepost ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_curl_mimepost`:** Результат: несбалансированное объявление C
 
@@ -377,7 +377,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'curl_mi
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_off_t argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curl_off_t ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_curl_off_t`:** Результат: несбалансированное объявление C
 
@@ -397,7 +397,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_off
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'struct curl_slist *' argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curl_slist ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_curl_slist`:** Результат: несбалансированное объявление C
 
@@ -417,7 +417,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'struct 
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'CURLU *' argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curlu ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_curlu`:** Результат: несбалансированное объявление C
 
@@ -437,7 +437,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'CURLU *
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_debug_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_debug_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_debug_cb`:** Результат: несбалансированное объявление C
 
@@ -457,7 +457,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_deb
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "char buffer of CURL_ERROR_SIZE as argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_error_buffer ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_error_buffer`:** Результат: несбалансированное объявление C
 
@@ -477,7 +477,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "char 
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_fnmatch_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_fnmatch_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_fnmatch_cb`:** Результат: несбалансированное объявление C
 
@@ -497,7 +497,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_fnm
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_hstsread_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_hstsread_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_hstsread_cb`:** Результат: несбалансированное объявление C
 
@@ -517,7 +517,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_hst
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_hstswrite_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_hstswrite_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_hstswrite_cb`:** Результат: несбалансированное объявление C
 
@@ -537,7 +537,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_hst
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_interleave_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_interleave_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_interleave_cb`:** Результат: несбалансированное объявление C
 
@@ -557,7 +557,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_int
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_ioctl_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_ioctl_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_ioctl_cb`:** Результат: несбалансированное объявление C
 
@@ -577,7 +577,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_ioc
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a long argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_long ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_long`:** Результат: несбалансированное объявление C
 
@@ -597,7 +597,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a long arg
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "curl_opensocket_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_opensocket_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_opensocket_cb`:** Результат: несбалансированное объявление C
 
@@ -617,7 +617,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "curl_
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'void *' or 'char *' argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_postfields ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_postfields`:** Результат: несбалансированное объявление C
 
@@ -637,7 +637,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'void *'
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_prereq_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_prereq_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_prereq_cb`:** Результат: несбалансированное объявление C
 
@@ -657,7 +657,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_pre
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_progress_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_progress_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_progress_cb`:** Результат: несбалансированное объявление C
 
@@ -677,7 +677,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_pro
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_read_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_read_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_read_cb`:** Результат: несбалансированное объявление C
 
@@ -697,7 +697,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_rea
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "curl_resolver_start_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_resolver_start_callback ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_resolver_start_callback`:** Результат: несбалансированное объявление C
 
@@ -717,7 +717,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "curl_
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_seek_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_seek_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_seek_cb`:** Результат: несбалансированное объявление C
 
@@ -737,7 +737,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_see
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_sockopt_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_sockopt_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_sockopt_cb`:** Результат: несбалансированное объявление C
 
@@ -757,7 +757,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_soc
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_sshhostkeycallback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_ssh_hostkey_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_ssh_hostkey_cb`:** Результат: несбалансированное объявление C
 
@@ -777,7 +777,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_ssh
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_sshkeycallback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_ssh_key_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_ssh_key_cb`:** Результат: несбалансированное объявление C
 
@@ -797,7 +797,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_ssh
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_ssl_ctx_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_ssl_ctx_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_ssl_ctx_cb`:** Результат: несбалансированное объявление C
 
@@ -817,7 +817,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_ssl
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "string ('char *' or []char) argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_string ( void )
 ```
 
-**Native result:** `void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "string ('char *' or []char) argument" ) ) )`.
+**Нативный результат:** `void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "string ('char *' or []char) argument" ) ) )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_string`:** Результат: для type C необходимо определить соответствующее объявление
 
@@ -837,7 +837,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "strin
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_trailerfunc_ok argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_trailer_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_trailer_cb`:** Результат: несбалансированное объявление C
 
@@ -857,7 +857,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_tra
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_write_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_write_callback ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_write_callback`:** Результат: несбалансированное объявление C
 
@@ -877,7 +877,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_wri
 static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_xferinfo_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_xferinfo_cb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_easy_setopt_err_xferinfo_cb`:** Результат: несбалансированное объявление C
 
@@ -897,7 +897,7 @@ static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_xfe
 static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a 'void *' argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_cb_data ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_multi_setopt_err_cb_data`:** Результат: несбалансированное объявление C
 
@@ -917,7 +917,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a 'void *
 static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a 'char **' argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_charpp ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_multi_setopt_err_charpp`:** Результат: несбалансированное объявление C
 
@@ -937,7 +937,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a 'char *
 static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_off_t argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_curl_off_t ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_multi_setopt_err_curl_off_t`:** Результат: несбалансированное объявление C
 
@@ -957,7 +957,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_of
 static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a long argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_long ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_multi_setopt_err_long`:** Результат: несбалансированное объявление C
 
@@ -977,7 +977,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a long ar
 static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_notify_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_notifycb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_multi_setopt_err_notifycb`:** Результат: несбалансированное объявление C
 
@@ -997,7 +997,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_no
 static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_push_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_pushcb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_multi_setopt_err_pushcb`:** Результат: несбалансированное объявление C
 
@@ -1017,7 +1017,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_pu
 static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_socket_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_socketcb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_multi_setopt_err_socketcb`:** Результат: несбалансированное объявление C
 
@@ -1037,7 +1037,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_so
 static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_multi_timer_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_timercb ( void )
 ```
 
-**Native result:** `void )`.
+**Нативный результат:** `void )`.
 
 **Форма вызова `Wcurl_multi_setopt_err_timercb`:** Результат: несбалансированное объявление C
 
@@ -1053,7 +1053,7 @@ static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_mu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
 
 ```c
 CURL_EXTERN void curl_easy_cleanup ( CURL * curl )
@@ -1061,7 +1061,7 @@ CURL_EXTERN void curl_easy_cleanup ( CURL * curl )
 
 curl_easy_cleanup() — это внешний интерфейс для очистки/освобождения данного простого handle.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -1080,7 +1080,7 @@ curl_easy_cleanup() — это внешний интерфейс для очис
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-**Форма вызова [`curl_easy_cleanup`](../net.lm2#L2522):**
+**Форма вызова [`curl_easy_cleanup`](../net.lm2#L3249):**
 
 ```lm2
 net\curl\curl_easy_cleanup(input_curl)
@@ -1098,7 +1098,9 @@ net\curl\curl_easy_cleanup(input_curl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
+
+**Тип результата LMX:** `@CURL`.
 
 ```c
 CURL_EXTERN CURL * curl_easy_duphandle ( CURL * curl )
@@ -1113,9 +1115,9 @@ NAME curl_easy_duphandle()
 curl_easy_duphandle() — это внешний интерфейс, позволяющий дублировать
 данный входной простой handle. Возвращенный handle будет новым рабочим handle со всеми параметрами, установленными точно так же, как и handle источника входных данных.
 
-**Native result:** `CURL *`.
+**Нативный результат:** `CURL *`.
 
-**Форма вызова [`curl_easy_duphandle`](../net.lm2#L2487):**
+**Форма вызова [`curl_easy_duphandle`](../net.lm2#L3214):**
 
 ```lm2
 net\curl\curl_easy_duphandle(input_curl)
@@ -1133,9 +1135,11 @@ net\curl\curl_easy_duphandle(input_curl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `string` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `curl` | `@CURL` | — |
+| `string` | `const_char_ptr` | — |
 | `length` | `int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_easy_escape ( CURL * curl , const char * string , int length )
@@ -1150,9 +1154,9 @@ NAME curl_easy_escape()
 Экранирует для URL заданную неэкранированную string заданной длины.
 'data' игнорируется, поскольку 7.82.0.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`curl_easy_escape`](../net.lm2#L2075):**
+**Форма вызова [`curl_easy_escape`](../net.lm2#L2730):**
 
 ```lm2
 net\curl\curl_easy_escape(input_curl input_string input_length)
@@ -1170,11 +1174,13 @@ net\curl\curl_easy_escape(input_curl input_string input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `info` | `c.CURLINFO` | — |
+| `curl` | `@CURL` | — |
+| `info` | `CURLINFO` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_getinfo ( CURL * curl , CURLINFO info , ... )
@@ -1187,7 +1193,7 @@ NAME curl_easy_getinfo()
 Запросите внутреннюю информацию из сеанса Curl с помощью этой function.
 Третий argument должен указывать на конкретный type используемой опции, который документирован на каждой странице руководства этой опции. Указанные данные заполняются соответствующим образом, и на них можно полагаться только в том случае, если function возвращает CURLE_OK. Эта function предназначена для использования *после* выполненной передачи; все результаты этой function не определены до завершения передачи.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
 **Форма вызова `curl_easy_getinfo`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1221,12 +1227,14 @@ NAME curl_easy_getinfo()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `name` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `curl` | `@CURL` | — |
+| `name` | `const_char_ptr` | — |
 | `nameindex` | `size_t` | — |
-| `origin` | `unsigned` | — |
+| `origin` | `uint` | — |
 | `request` | `int` | — |
-| `hout` | `c.lmx_base_curl_struct_curl_header_6805ff294d` | — |
+| `hout` | `@@struct_curl_header` | — |
+
+**Тип результата LMX:** `CURLHcode`.
 
 ```c
 CURL_EXTERN CURLHcode curl_easy_header ( CURL * curl , const char * name , size_t nameindex , unsigned int origin , int request , struct curl_header * * hout )
@@ -1234,7 +1242,7 @@ CURL_EXTERN CURLHcode curl_easy_header ( CURL * curl , const char * name , size_
 
 общедоступный API
 
-**Native result:** `CURLHcode`.
+**Нативный результат:** `CURLHcode`.
 
 **Фрагмент исходного примера:**
 
@@ -1256,7 +1264,7 @@ printf("All server headers:\n");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова [`curl_easy_header`](../net.lm2#L2113):**
+**Форма вызова [`curl_easy_header`](../net.lm2#L2768):**
 
 ```lm2
 net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
@@ -1274,13 +1282,15 @@ net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin inp
 
 Без аргументов.
 
+**Тип результата LMX:** `@CURL`.
+
 ```c
 CURL_EXTERN CURL * curl_easy_init ( void )
 ```
 
 curl_easy_init() — это внешний интерфейс для выделения, настройки и инициализации возвращаемого простого handle. Если что-то пойдет не так, возвращается NULL.
 
-**Native result:** `CURL *`.
+**Нативный результат:** `CURL *`.
 
 **Фрагмент исходного примера:**
 
@@ -1302,7 +1312,7 @@ if(curl) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-**Форма вызова [`curl_easy_init`](../net.lm2#L2422):**
+**Форма вызова [`curl_easy_init`](../net.lm2#L3149):**
 
 ```lm2
 net\curl\curl_easy_init()
@@ -1320,10 +1330,12 @@ net\curl\curl_easy_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `origin` | `unsigned` | — |
+| `curl` | `@CURL` | — |
+| `origin` | `uint` | — |
 | `request` | `int` | — |
-| `prev` | `c.lmx_base_curl_struct_curl_header_d592d278ff` | — |
+| `prev` | `@struct_curl_header` | — |
+
+**Тип результата LMX:** `@struct_curl_header`.
 
 ```c
 CURL_EXTERN struct curl_header * curl_easy_nextheader ( CURL * curl , unsigned int origin , int request , struct curl_header * prev )
@@ -1331,7 +1343,7 @@ CURL_EXTERN struct curl_header * curl_easy_nextheader ( CURL * curl , unsigned i
 
 общедоступный API
 
-**Native result:** `struct curl_header *`.
+**Нативный результат:** `struct curl_header *`.
 
 **Фрагмент исходного примера:**
 
@@ -1353,7 +1365,7 @@ curl_easy_cleanup(curl);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова [`curl_easy_nextheader`](../net.lm2#L2247):**
+**Форма вызова [`curl_easy_nextheader`](../net.lm2#L2902):**
 
 ```lm2
 net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
@@ -1371,15 +1383,17 @@ net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `id` | `c.CURLoption` | — |
+| `id` | `CURLoption` | — |
+
+**Тип результата LMX:** `@const_struct_curl_easyoption`.
 
 ```c
 CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_id ( CURLoption id )
 ```
 
-**Native result:** `const struct curl_easyoption *`.
+**Нативный результат:** `const struct curl_easyoption *`.
 
-**Форма вызова [`curl_easy_option_by_id`](../net.lm2#L1505):**
+**Форма вызова [`curl_easy_option_by_id`](../net.lm2#L2035):**
 
 ```lm2
 net\curl\curl_easy_option_by_id(input_id)
@@ -1399,15 +1413,17 @@ net\curl\curl_easy_option_by_id(input_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@const_struct_curl_easyoption`.
 
 ```c
 CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_name ( const char * name )
 ```
 
-**Native result:** `const struct curl_easyoption *`.
+**Нативный результат:** `const struct curl_easyoption *`.
 
-**Форма вызова [`curl_easy_option_by_name`](../net.lm2#L1559):**
+**Форма вызова [`curl_easy_option_by_name`](../net.lm2#L2107):**
 
 ```lm2
 net\curl\curl_easy_option_by_name(input_name)
@@ -1427,7 +1443,9 @@ net\curl\curl_easy_option_by_name(input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prev` | `c.lmx_base_curl_readonly_struct_curl_easyoption_faa879b00c` | — |
+| `prev` | `@const_struct_curl_easyoption` | — |
+
+**Тип результата LMX:** `@const_struct_curl_easyoption`.
 
 ```c
 CURL_EXTERN const struct curl_easyoption * curl_easy_option_next ( const struct curl_easyoption * prev )
@@ -1435,9 +1453,9 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_next ( const struct 
 
 Перебирает доступные параметры
 
-**Native result:** `const struct curl_easyoption *`.
+**Нативный результат:** `const struct curl_easyoption *`.
 
-**Форма вызова [`curl_easy_option_next`](../net.lm2#L1592):**
+**Форма вызова [`curl_easy_option_next`](../net.lm2#L3339):**
 
 ```lm2
 net\curl\curl_easy_option_next(input_prev)
@@ -1455,8 +1473,10 @@ net\curl\curl_easy_option_next(input_prev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
 | `action` | `int` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_pause ( CURL * curl , int action )
@@ -1476,9 +1496,9 @@ curl_easy_pause() позволяет приложению приостанавл
 
 Примечание. Это одна из немногих function API, которую можно вызывать из callback.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_pause`](../net.lm2#L2164):**
+**Форма вызова [`curl_easy_pause`](../net.lm2#L2819):**
 
 ```lm2
 net\curl\curl_easy_pause(input_curl input_action)
@@ -1496,7 +1516,9 @@ net\curl\curl_easy_pause(input_curl input_action)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_perform ( CURL * curl )
@@ -1504,7 +1526,7 @@ CURL_EXTERN CURLcode curl_easy_perform ( CURL * curl )
 
 curl_easy_perform() — это внешний интерфейс, который выполняет блокирующую передачу, как было настроено ранее.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
 **Фрагмент исходного примера:**
 
@@ -1526,7 +1548,7 @@ curl_easy_cleanup(curl);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-**Форма вызова [`curl_easy_perform`](../net.lm2#L2497):**
+**Форма вызова [`curl_easy_perform`](../net.lm2#L3224):**
 
 ```lm2
 net\curl\curl_easy_perform(input_curl)
@@ -1544,10 +1566,12 @@ net\curl\curl_easy_perform(input_curl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
 | `buffer` | `@` | — |
 | `buflen` | `size_t` | — |
 | `n` | `@size_t` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_recv ( CURL * curl , void * buffer , size_t buflen , size_t * n )
@@ -1559,9 +1583,9 @@ NAME curl_easy_recv()
 
 Получает данные из подключенного socket. Используйте после успешного выполнения curl_easy_perform() с опцией CURLOPT_CONNECT_ONLY.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_recv`](../net.lm2#L2181):**
+**Форма вызова [`curl_easy_recv`](../net.lm2#L2836):**
 
 ```lm2
 net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
@@ -1579,7 +1603,7 @@ net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
 
 ```c
 CURL_EXTERN void curl_easy_reset ( CURL * curl )
@@ -1595,9 +1619,9 @@ NAME curl_easy_reset()
 
 curl_easy_reset() — это внешний интерфейс, который позволяет приложению повторно инициализировать handle сеанса, используя значения по умолчанию.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`curl_easy_reset`](../net.lm2#L2528):**
+**Форма вызова [`curl_easy_reset`](../net.lm2#L3255):**
 
 ```lm2
 net\curl\curl_easy_reset(input_curl)
@@ -1615,10 +1639,12 @@ net\curl\curl_easy_reset(input_curl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `buffer` | `c.lmx_base_curl_readonly_void_5f66b5ad98` | — |
+| `curl` | `@CURL` | — |
+| `buffer` | `const_void_ptr` | — |
 | `buflen` | `size_t` | — |
 | `n` | `@size_t` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_send ( CURL * curl , const void * buffer , size_t buflen , size_t * n )
@@ -1632,9 +1658,9 @@ NAME curl_easy_send()
 
 Отправляет данные через подключенный socket. Используйте после успешного выполнения curl_easy_perform() с опцией CURLOPT_CONNECT_ONLY.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_send`](../net.lm2#L2151):**
+**Форма вызова [`curl_easy_send`](../net.lm2#L2785):**
 
 ```lm2
 net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
@@ -1652,17 +1678,19 @@ net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `option` | `c.CURLoption` | — |
+| `curl` | `@CURL` | — |
+| `option` | `CURLoption` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_setopt ( CURL * curl , CURLoption option , ... )
 ```
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
 **Форма вызова `curl_easy_setopt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1698,9 +1726,11 @@ if(curl) {
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `export_fn` | `@c.curl_ssls_export_cb` | — |
+| `curl` | `@CURL` | — |
+| `export_fn` | `@curl_ssls_export_cb` | — |
 | `userptr` | `@` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_ssls_export ( CURL * curl , curl_ssls_export_cb * export_fn , void * userptr )
@@ -1712,9 +1742,9 @@ NAME curl_easy_ssls_export()
 
 function curl_easy_ssls_export перебирает все сеансы SSL, хранящиеся в простом handle (или базовом общем ресурсе), и вызывает переданный callback.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_ssls_export`](../net.lm2#L2215):**
+**Форма вызова [`curl_easy_ssls_export`](../net.lm2#L2870):**
 
 ```lm2
 net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
@@ -1732,12 +1762,14 @@ net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `session_key` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `shmac` | `c.lmx_base_curl_readonly_unsigned_char_566653906f` | — |
+| `curl` | `@CURL` | — |
+| `session_key` | `const_char_ptr` | — |
+| `shmac` | `const_uchar_ptr` | — |
 | `shmac_len` | `size_t` | — |
-| `sdata` | `c.lmx_base_curl_readonly_unsigned_char_566653906f` | — |
+| `sdata` | `const_uchar_ptr` | — |
 | `sdata_len` | `size_t` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_ssls_import ( CURL * curl , const char * session_key , const unsigned char * shmac , size_t shmac_len , const unsigned char * sdata , size_t sdata_len )
@@ -1749,9 +1781,9 @@ NAME curl_easy_ssls_import()
 
 function curl_easy_ssls_import добавляет ранее экспортированный сеанс SSL в cache сеансов SSL простого handle (или базового общего ресурса).
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_ssls_import`](../net.lm2#L2060):**
+**Форма вызова [`curl_easy_ssls_import`](../net.lm2#L2715):**
 
 ```lm2
 net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
@@ -1769,7 +1801,9 @@ net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_sh
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `c.CURLcode` | — |
+| `error` | `CURLcode` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 CURL_EXTERN const char * curl_easy_strerror ( CURLcode error )
@@ -1781,7 +1815,7 @@ NAME curl_easy_strerror()
 
 function curl_easy_strerror можно использовать для преобразования значения CURLcode в эквивалентную удобочитаемую string ошибки. Это полезно для печати значимых сообщений об ошибках.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
 **Фрагмент исходного примера:**
 
@@ -1803,7 +1837,7 @@ function curl_easy_strerror можно использовать для прео�
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-**Форма вызова [`curl_easy_strerror`](../net.lm2#L1495):**
+**Форма вызова [`curl_easy_strerror`](../net.lm2#L2015):**
 
 ```lm2
 net\curl\curl_easy_strerror(input_error)
@@ -1821,10 +1855,12 @@ net\curl\curl_easy_strerror(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `string` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `curl` | `@CURL` | — |
+| `string` | `const_char_ptr` | — |
 | `inlength` | `int` | — |
 | `outlength` | `@int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_easy_unescape ( CURL * curl , const char * string , int inlength , int * outlength )
@@ -1842,9 +1878,9 @@ NAME curl_easy_unescape()
 Если olen == NULL, длина вывода не сохраняется.
 'data' игнорируется, поскольку 7.82.0.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`curl_easy_unescape`](../net.lm2#L2092):**
+**Форма вызова [`curl_easy_unescape`](../net.lm2#L2747):**
 
 ```lm2
 net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
@@ -1862,7 +1898,9 @@ net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outleng
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_upkeep ( CURL * curl )
@@ -1876,9 +1914,9 @@ NAME curl_easy_upkeep()
 
 Выполняет поддержку соединения для данного handle сеанса.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_upkeep`](../net.lm2#L2503):**
+**Форма вызова [`curl_easy_upkeep`](../net.lm2#L3230):**
 
 ```lm2
 net\curl\curl_easy_upkeep(input_curl)
@@ -1896,8 +1934,10 @@ net\curl\curl_easy_upkeep(input_curl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `string` | `const_char_ptr` | — |
 | `length` | `int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_escape ( const char * string , int length )
@@ -1907,9 +1947,9 @@ CURL_EXTERN char * curl_escape ( const char * string , int length )
 
 для ABI-совместимость с предыдущими версиями
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`curl_escape`](../net.lm2#L1723):**
+**Форма вызова [`curl_escape`](../net.lm2#L2381):**
 
 ```lm2
 net\curl\curl_escape(input_string input_length)
@@ -1927,8 +1967,8 @@ net\curl\curl_escape(input_string input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `httppost` | `c.lmx_base_curl_struct_curl_httppost_9799bb5e1d` | — |
-| `last_post` | `c.lmx_base_curl_struct_curl_httppost_9799bb5e1d` | — |
+| `httppost` | `@@struct_curl_httppost` | — |
+| `last_post` | `@@struct_curl_httppost` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -1937,7 +1977,7 @@ net\curl\curl_escape(input_string input_length)
 CURL_EXTERN CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" ) curl_formadd ( struct curl_httppost * * httppost , struct curl_httppost * * last_post , ... )
 ```
 
-**Native result:** `CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" )`.
+**Нативный результат:** `CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" )`.
 
 **Форма вызова `curl_formadd`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1953,7 +1993,7 @@ CURL_EXTERN CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" ) c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `form` | `c.lmx_base_curl_struct_curl_httppost_8ffc7efa88` | — |
+| `form` | `@struct_curl_httppost` | — |
 
 ```c
 CURL_EXTERN void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" ) curl_formfree ( struct curl_httppost * form )
@@ -1961,7 +2001,7 @@ CURL_EXTERN void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" ) curl_form
 
 curl_formfree() — это внешняя function, позволяющая освободить всю цепочку сообщений формы.
 
-**Native result:** `void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" )`.
+**Нативный результат:** `void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" )`.
 
 **Форма вызова `curl_formfree`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1975,9 +2015,9 @@ curl_formfree() — это внешняя function, позволяющая ос�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `form` | `c.lmx_base_curl_struct_curl_httppost_8ffc7efa88` | — |
+| `form` | `@struct_curl_httppost` | — |
 | `arg` | `@` | — |
-| `append` | `c.curl_formget_callback` | — |
+| `append` | `curl_formget_callback` | — |
 
 ```c
 CURL_EXTERN int CURL_DEPRECATED ( 7.56 . 0 , "" ) curl_formget ( struct curl_httppost * form , void * arg , curl_formget_callback append )
@@ -1985,7 +2025,7 @@ CURL_EXTERN int CURL_DEPRECATED ( 7.56 . 0 , "" ) curl_formget ( struct curl_htt
 
 curl_formget() Сериализуйте структуру curl_httppost. В случае успеха возвращает 0.
 
-**Native result:** `int CURL_DEPRECATED ( 7.56 . 0 , "" )`.
+**Нативный результат:** `int CURL_DEPRECATED ( 7.56 . 0 , "" )`.
 
 **Форма вызова `curl_formget`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -2013,9 +2053,9 @@ NAME curl_free()
 
 Для операционных систем/сред, которые используют разные системы malloc/free для приложения и этой библиотеки, мы предоставляем бесплатную версию, использующую систему memory библиотеки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`curl_free`](../net.lm2#L2476):**
+**Форма вызова [`curl_free`](../net.lm2#L3203):**
 
 ```lm2
 net\curl\curl_free(input_p)
@@ -2033,8 +2073,10 @@ net\curl\curl_free(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `unused` | `c.lmx_base_curl_readonly_time_t_205809c5f8` | — |
+| `p` | `const_char_ptr` | — |
+| `unused` | `@const_time_t` | — |
+
+**Тип результата LMX:** `time_t`.
 
 ```c
 CURL_EXTERN time_t curl_getdate ( const char * p , const time_t * unused )
@@ -2046,9 +2088,9 @@ NAME curl_getdate()
 
 Возвращает время в секундах с момента 1 января 1970 string времени, указанной в первом argument. argument времени во втором parameter не используется и должен быть установлен на NULL.
 
-**Native result:** `time_t`.
+**Нативный результат:** `time_t`.
 
-**Форма вызова [`curl_getdate`](../net.lm2#L1687):**
+**Форма вызова [`curl_getdate`](../net.lm2#L2401):**
 
 ```lm2
 net\curl\curl_getdate(input_p input_unused)
@@ -2066,7 +2108,9 @@ net\curl\curl_getdate(input_p input_unused)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `variable` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `variable` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_getenv ( const char * variable )
@@ -2078,9 +2122,9 @@ NAME curl_getenv()
 
 Возвращает string с malloc(), которая должна быть обработана с помощью curl_free() после завершения использования. устарел - см. lib/README.curlx
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`curl_getenv`](../net.lm2#L1581):**
+**Форма вызова [`curl_getenv`](../net.lm2#L2129):**
 
 ```lm2
 net\curl\curl_getenv(input_variable)
@@ -2110,7 +2154,7 @@ curl_global_cleanup() следует вызывать ровно один раз
 
 curl_global_cleanup() глобально очищает завиток.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -2127,7 +2171,7 @@ curl_global_cleanup() глобально очищает завиток.
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-**Форма вызова [`curl_global_cleanup`](../net.lm2#L2466):**
+**Форма вызова [`curl_global_cleanup`](../net.lm2#L3193):**
 
 ```lm2
 net\curl\curl_global_cleanup()
@@ -2145,7 +2189,9 @@ net\curl\curl_global_cleanup()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flags` | `c.long` | — |
+| `flags` | `long` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_global_init ( long flags )
@@ -2161,7 +2207,7 @@ curl_global_init() следует вызывать ровно один раз д
 
 curl_global_init()  глобально инициализирует Curl с учетом побитового набора различных function того, что инициализировать.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
 **Фрагмент исходного примера:**
 
@@ -2183,7 +2229,7 @@ curl_global_init()  глобально инициализирует Curl с уч
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
 
-**Форма вызова [`curl_global_init`](../net.lm2#L1613):**
+**Форма вызова [`curl_global_init`](../net.lm2#L2340):**
 
 ```lm2
 net\curl\curl_global_init(input_flags)
@@ -2201,12 +2247,14 @@ net\curl\curl_global_init(input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flags` | `c.long` | — |
-| `m` | `c.curl_malloc_callback` | — |
-| `f` | `c.curl_free_callback` | — |
-| `r` | `c.curl_realloc_callback` | — |
-| `s` | `c.curl_strdup_callback` | — |
-| `c` | `c.curl_calloc_callback` | — |
+| `flags` | `long` | — |
+| `m` | `curl_malloc_callback` | — |
+| `f` | `curl_free_callback` | — |
+| `r` | `curl_realloc_callback` | — |
+| `s` | `curl_strdup_callback` | — |
+| `c` | `curl_calloc_callback` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_global_init_mem ( long flags , curl_malloc_callback m , curl_free_callback f , curl_realloc_callback r , curl_strdup_callback s , curl_calloc_callback c )
@@ -2220,9 +2268,9 @@ curl_global_init() или curl_global_init_mem() следует вызывать
 
 curl_global_init_mem() глобально инициализирует Curl, а также регистрирует предоставленные пользователем процедуры callback.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_global_init_mem`](../net.lm2#L1805):**
+**Форма вызова [`curl_global_init_mem`](../net.lm2#L2476):**
 
 ```lm2
 net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
@@ -2240,9 +2288,11 @@ net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `id` | `c.curl_sslbackend` | — |
-| `name` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `avail` | `c.lmx_base_curl_readonly_curl_ssl_backend_756940aa38` | — |
+| `id` | `curl_sslbackend` | — |
+| `name` | `const_char_ptr` | — |
+| `avail` | `@@@const_curl_ssl_backend` | — |
+
+**Тип результата LMX:** `CURLsslset`.
 
 ```c
 CURL_EXTERN CURLsslset curl_global_sslset ( curl_sslbackend id , const char * name , const curl_ssl_backend * * * avail )
@@ -2250,9 +2300,9 @@ CURL_EXTERN CURLsslset curl_global_sslset ( curl_sslbackend id , const char * na
 
 curl_global_sslset() глобально инициализирует используемый бэкэнд SSL.
 
-**Native result:** `CURLsslset`.
+**Нативный результат:** `CURLsslset`.
 
-**Форма вызова [`curl_global_sslset`](../net.lm2#L1628):**
+**Форма вызова [`curl_global_sslset`](../net.lm2#L2455):**
 
 ```lm2
 net\curl\curl_global_sslset(input_id input_name input_avail)
@@ -2270,7 +2320,9 @@ net\curl\curl_global_sslset(input_id input_name input_avail)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `config` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_global_trace ( const char * config )
@@ -2286,9 +2338,9 @@ curl_global_trace() можно вызвать при запуске прилож
 
 curl_global_trace()  глобально инициализирует ведение журнала Curl.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_global_trace`](../net.lm2#L1550):**
+**Форма вызова [`curl_global_trace`](../net.lm2#L2098):**
 
 ```lm2
 net\curl\curl_global_trace(input_config)
@@ -2306,16 +2358,18 @@ net\curl\curl_global_trace(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_maprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 , 2 )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
 **Форма вызова `curl_maprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -2331,17 +2385,19 @@ CURL_EXTERN char * curl_maprintf ( const char * format , ... ) CURL_TEMP_PRINTF 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `@c.FILE` | — |
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `fd` | `@FILE` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 CURL_EXTERN int curl_mfprintf ( FILE * fd , const char * format , ... ) CURL_TEMP_PRINTF ( 2 , 3 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `curl_mfprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -2357,7 +2413,9 @@ CURL_EXTERN int curl_mfprintf ( FILE * fd , const char * format , ... ) CURL_TEM
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mime` | `@c.curl_mime` | — |
+| `mime` | `@curl_mime` | — |
+
+**Тип результата LMX:** `@curl_mimepart`.
 
 ```c
 CURL_EXTERN curl_mimepart * curl_mime_addpart ( curl_mime * mime )
@@ -2371,9 +2429,9 @@ NAME curl_mime_addpart()
 
 Создайте часть mime и добавьте ее в список частей handle mime.
 
-**Native result:** `curl_mimepart *`.
+**Нативный результат:** `curl_mimepart *`.
 
-**Форма вызова [`curl_mime_addpart`](../net.lm2#L2600):**
+**Форма вызова [`curl_mime_addpart`](../net.lm2#L3350):**
 
 ```lm2
 net\curl\curl_mime_addpart(input_mime)
@@ -2391,9 +2449,11 @@ net\curl\curl_mime_addpart(input_mime)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `data` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `part` | `@curl_mimepart` | — |
+| `data` | `const_char_ptr` | — |
 | `datasize` | `size_t` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_data ( curl_mimepart * part , const char * data , size_t datasize )
@@ -2407,9 +2467,9 @@ NAME curl_mime_data()
 
 Установите содержимое части mime из данных memory.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_data`](../net.lm2#L2353):**
+**Форма вызова [`curl_mime_data`](../net.lm2#L3051):**
 
 ```lm2
 net\curl\curl_mime_data(input_part input_data input_datasize)
@@ -2427,12 +2487,14 @@ net\curl\curl_mime_data(input_part input_data input_datasize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `datasize` | `c.curl_off_t` | — |
-| `readfunc` | `c.curl_read_callback` | — |
-| `seekfunc` | `c.curl_seek_callback` | — |
-| `freefunc` | `c.curl_free_callback` | — |
+| `part` | `@curl_mimepart` | — |
+| `datasize` | `curl_off_t` | — |
+| `readfunc` | `curl_read_callback` | — |
+| `seekfunc` | `curl_seek_callback` | — |
+| `freefunc` | `curl_free_callback` | — |
 | `arg` | `@` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_data_cb ( curl_mimepart * part , curl_off_t datasize , curl_read_callback readfunc , curl_seek_callback seekfunc , curl_free_callback freefunc , void * arg )
@@ -2446,9 +2508,9 @@ NAME curl_mime_data_cb()
 
 Установите содержимое части mime из callback.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_data_cb`](../net.lm2#L2282):**
+**Форма вызова [`curl_mime_data_cb`](../net.lm2#L3072):**
 
 ```lm2
 net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
@@ -2466,8 +2528,10 @@ net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `encoding` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `part` | `@curl_mimepart` | — |
+| `encoding` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_encoder ( curl_mimepart * part , const char * encoding )
@@ -2481,9 +2545,9 @@ NAME curl_mime_encoder()
 
 Установите кодер передачи mime-данных.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_encoder`](../net.lm2#L2295):**
+**Форма вызова [`curl_mime_encoder`](../net.lm2#L2993):**
 
 ```lm2
 net\curl\curl_mime_encoder(input_part input_encoding)
@@ -2501,8 +2565,10 @@ net\curl\curl_mime_encoder(input_part input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `filename` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `part` | `@curl_mimepart` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_filedata ( curl_mimepart * part , const char * filename )
@@ -2516,9 +2582,9 @@ NAME curl_mime_filedata()
 
 Установите содержимое mime-части из именованного локального файла.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_filedata`](../net.lm2#L2307):**
+**Форма вызова [`curl_mime_filedata`](../net.lm2#L3005):**
 
 ```lm2
 net\curl\curl_mime_filedata(input_part input_filename)
@@ -2536,8 +2602,10 @@ net\curl\curl_mime_filedata(input_part input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `filename` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `part` | `@curl_mimepart` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_filename ( curl_mimepart * part , const char * filename )
@@ -2551,9 +2619,9 @@ NAME curl_mime_filename()
 
 Установите имя удаленного файла части mime.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_filename`](../net.lm2#L2314):**
+**Форма вызова [`curl_mime_filename`](../net.lm2#L3012):**
 
 ```lm2
 net\curl\curl_mime_filename(input_part input_filename)
@@ -2571,7 +2639,7 @@ net\curl\curl_mime_filename(input_part input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mime` | `@c.curl_mime` | — |
+| `mime` | `@curl_mime` | — |
 
 ```c
 CURL_EXTERN void curl_mime_free ( curl_mime * mime )
@@ -2585,9 +2653,9 @@ NAME curl_mime_free()
 
 Нерекурсивно удалите handle mime и его части.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`curl_mime_free`](../net.lm2#L2609):**
+**Форма вызова [`curl_mime_free`](../net.lm2#L3359):**
 
 ```lm2
 net\curl\curl_mime_free(input_mime)
@@ -2605,9 +2673,11 @@ net\curl\curl_mime_free(input_mime)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `headers` | `c.lmx_base_curl_struct_curl_slist_d3d27200ad` | — |
+| `part` | `@curl_mimepart` | — |
+| `headers` | `@struct_curl_slist` | — |
 | `take_ownership` | `int` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_headers ( curl_mimepart * part , struct curl_slist * headers , int take_ownership )
@@ -2621,9 +2691,9 @@ NAME curl_mime_headers()
 
 Установите заголовки частей mime.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_headers`](../net.lm2#L2368):**
+**Форма вызова [`curl_mime_headers`](../net.lm2#L3100):**
 
 ```lm2
 net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
@@ -2641,7 +2711,9 @@ net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `easy` | `@c.CURL` | — |
+| `easy` | `@CURL` | — |
+
+**Тип результата LMX:** `@curl_mime`.
 
 ```c
 CURL_EXTERN curl_mime * curl_mime_init ( CURL * easy )
@@ -2655,9 +2727,9 @@ NAME curl_mime_init()
 
 Mime не скомпилирован: определите заглушки для function, на которые ссылаются извне.
 
-**Native result:** `curl_mime *`.
+**Нативный результат:** `curl_mime *`.
 
-**Форма вызова [`curl_mime_init`](../net.lm2#L2538):**
+**Форма вызова [`curl_mime_init`](../net.lm2#L3265):**
 
 ```lm2
 net\curl\curl_mime_init(input_easy)
@@ -2675,8 +2747,10 @@ net\curl\curl_mime_init(input_easy)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `name` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `part` | `@curl_mimepart` | — |
+| `name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_name ( curl_mimepart * part , const char * name )
@@ -2690,9 +2764,9 @@ NAME curl_mime_name()
 
 Установите имя части mime.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_name`](../net.lm2#L2338):**
+**Форма вызова [`curl_mime_name`](../net.lm2#L3036):**
 
 ```lm2
 net\curl\curl_mime_name(input_part input_name)
@@ -2710,8 +2784,10 @@ net\curl\curl_mime_name(input_part input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `subparts` | `@c.curl_mime` | — |
+| `part` | `@curl_mimepart` | — |
+| `subparts` | `@curl_mime` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_subparts ( curl_mimepart * part , curl_mime * subparts )
@@ -2723,9 +2799,9 @@ NAME curl_mime_subparts()
 
 Установите источник данных части mime из подчастей.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_subparts`](../net.lm2#L2381):**
+**Форма вызова [`curl_mime_subparts`](../net.lm2#L3085):**
 
 ```lm2
 net\curl\curl_mime_subparts(input_part input_subparts)
@@ -2743,8 +2819,10 @@ net\curl\curl_mime_subparts(input_part input_subparts)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `mimetype` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `part` | `@curl_mimepart` | — |
+| `mimetype` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_type ( curl_mimepart * part , const char * mimetype )
@@ -2758,9 +2836,9 @@ NAME curl_mime_type()
 
 Установите type части пантомимы.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_type`](../net.lm2#L2326):**
+**Форма вызова [`curl_mime_type`](../net.lm2#L3024):**
 
 ```lm2
 net\curl\curl_mime_type(input_part input_mimetype)
@@ -2778,16 +2856,18 @@ net\curl\curl_mime_type(input_part input_mimetype)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 CURL_EXTERN int curl_mprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 , 2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `curl_mprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -2805,16 +2885,18 @@ CURL_EXTERN int curl_mprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 
 |---|---|---|
 | `buffer` | `@char` | — |
 | `maxlength` | `size_t` | — |
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 CURL_EXTERN int curl_msnprintf ( char * buffer , size_t maxlength , const char * format , ... ) CURL_TEMP_PRINTF ( 3 , 4 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `curl_msnprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -2831,16 +2913,18 @@ CURL_EXTERN int curl_msnprintf ( char * buffer , size_t maxlength , const char *
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buffer` | `@char` | — |
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 CURL_EXTERN int curl_msprintf ( char * buffer , const char * format , ... ) CURL_TEMP_PRINTF ( 2 , 3 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `curl_msprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -2856,8 +2940,10 @@ CURL_EXTERN int curl_msprintf ( char * buffer , const char * format , ... ) CURL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `curl` | `@c.CURL` | — |
+| `m` | `@CURLM` | — |
+| `curl` | `@CURL` | — |
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_add_handle ( CURLM * m , CURL * curl )
@@ -2889,7 +2975,7 @@ if(multi) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова [`curl_multi_add_handle`](../net.lm2#L1932):**
+**Форма вызова [`curl_multi_add_handle`](../net.lm2#L2538):**
 
 ```lm2
 net\curl\curl_multi_add_handle(input_m input_curl)
@@ -2907,9 +2993,11 @@ net\curl\curl_multi_add_handle(input_m input_curl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `sockfd` | `c.curl_socket_t` | — |
+| `m` | `@CURLM` | — |
+| `sockfd` | `curl_socket_t` | — |
 | `sockp` | `@` | — |
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_assign ( CURLM * m , curl_socket_t sockfd , void * sockp )
@@ -2921,7 +3009,7 @@ CURL_EXTERN CURLMcode curl_multi_assign ( CURLM * m , curl_socket_t sockfd , voi
 
 **Результат:** error code CURLM.
 
-**Форма вызова [`curl_multi_assign`](../net.lm2#L1869):**
+**Форма вызова [`curl_multi_assign`](../net.lm2#L2524):**
 
 ```lm2
 net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
@@ -2939,7 +3027,9 @@ net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
+| `m` | `@CURLM` | — |
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_cleanup ( CURLM * m )
@@ -2971,7 +3061,7 @@ curl_global_cleanup();
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова [`curl_multi_cleanup`](../net.lm2#L2550):**
+**Форма вызова [`curl_multi_cleanup`](../net.lm2#L3277):**
 
 ```lm2
 net\curl\curl_multi_cleanup(input_m)
@@ -2989,11 +3079,13 @@ net\curl\curl_multi_cleanup(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `read_fd_set` | `@c.fd_set` | — |
-| `write_fd_set` | `@c.fd_set` | — |
-| `exc_fd_set` | `@c.fd_set` | — |
+| `m` | `@CURLM` | — |
+| `read_fd_set` | `@fd_set` | — |
+| `write_fd_set` | `@fd_set` | — |
+| `exc_fd_set` | `@fd_set` | — |
 | `max_fd` | `@int` | — |
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_fdset ( CURLM * m , fd_set * read_fd_set , fd_set * write_fd_set , fd_set * exc_fd_set , int * max_fd )
@@ -3005,7 +3097,7 @@ CURL_EXTERN CURLMcode curl_multi_fdset ( CURLM * m , fd_set * read_fd_set , fd_s
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова [`curl_multi_fdset`](../net.lm2#L1960):**
+**Форма вызова [`curl_multi_fdset`](../net.lm2#L2566):**
 
 ```lm2
 net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
@@ -3023,7 +3115,9 @@ net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
+| `m` | `@CURLM` | — |
+
+**Тип результата LMX:** `@@CURL`.
 
 ```c
 CURL_EXTERN CURL * * curl_multi_get_handles ( CURLM * m )
@@ -3035,7 +3129,7 @@ CURL_EXTERN CURL * * curl_multi_get_handles ( CURLM * m )
 
 **Результат:** NULL при ошибке; иначе — pointer типа CURL ** на array.
 
-**Форма вызова [`curl_multi_get_handles`](../net.lm2#L2568):**
+**Форма вызова [`curl_multi_get_handles`](../net.lm2#L3295):**
 
 ```lm2
 net\curl\curl_multi_get_handles(input_m)
@@ -3053,9 +3147,11 @@ net\curl\curl_multi_get_handles(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `info` | `c.CURLMinfo_offt` | — |
-| `pvalue` | `@c.curl_off_t` | — |
+| `m` | `@CURLM` | — |
+| `info` | `CURLMinfo_offt` | — |
+| `pvalue` | `@curl_off_t` | — |
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_get_offt ( CURLM * m , CURLMinfo_offt info , curl_off_t * pvalue )
@@ -3067,7 +3163,7 @@ CURL_EXTERN CURLMcode curl_multi_get_offt ( CURLM * m , CURLMinfo_offt info , cu
 
 **Результат:** CULRM_OK или ошибка, когда значение невозможно получить.
 
-**Форма вызова [`curl_multi_get_offt`](../net.lm2#L1837):**
+**Форма вызова [`curl_multi_get_offt`](../net.lm2#L2492):**
 
 ```lm2
 net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
@@ -3085,8 +3181,10 @@ net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
+| `m` | `@CURLM` | — |
 | `msgs_in_queue` | `@int` | — |
+
+**Тип результата LMX:** `@CURLMsg`.
 
 ```c
 CURL_EXTERN CURLMsg * curl_multi_info_read ( CURLM * m , int * msgs_in_queue )
@@ -3115,7 +3213,7 @@ curl_multi_info_read()
 
 **Результат:** pointer на заполненную структуру или NULL, если она не удалась или структуры закончились. Он также записывает количество сообщений, оставшихся в queue (после этого чтения) в виде integer, на которое указывает второй argument.
 
-**Форма вызова [`curl_multi_info_read`](../net.lm2#L1989):**
+**Форма вызова [`curl_multi_info_read`](../net.lm2#L2581):**
 
 ```lm2
 net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
@@ -3132,6 +3230,8 @@ net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
 ### Аргументы
 
 Без аргументов.
+
+**Тип результата LMX:** `@CURLM`.
 
 ```c
 CURL_EXTERN CURLM * curl_multi_init ( void )
@@ -3163,7 +3263,7 @@ if(multi) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова [`curl_multi_init`](../net.lm2#L2432):**
+**Форма вызова [`curl_multi_init`](../net.lm2#L3159):**
 
 ```lm2
 net\curl\curl_multi_init()
@@ -3181,16 +3281,18 @@ net\curl\curl_multi_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `notification` | `unsigned` | — |
+| `m` | `@CURLM` | — |
+| `notification` | `uint` | — |
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_notify_disable ( CURLM * m , unsigned int notification )
 ```
 
-**Native result:** `CURLMcode`.
+**Нативный результат:** `CURLMcode`.
 
-**Форма вызова [`curl_multi_notify_disable`](../net.lm2#L2015):**
+**Форма вызова [`curl_multi_notify_disable`](../net.lm2#L2670):**
 
 ```lm2
 net\curl\curl_multi_notify_disable(input_m input_notification)
@@ -3210,16 +3312,18 @@ net\curl\curl_multi_notify_disable(input_m input_notification)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `notification` | `unsigned` | — |
+| `m` | `@CURLM` | — |
+| `notification` | `uint` | — |
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_notify_enable ( CURLM * m , unsigned int notification )
 ```
 
-**Native result:** `CURLMcode`.
+**Нативный результат:** `CURLMcode`.
 
-**Форма вызова [`curl_multi_notify_enable`](../net.lm2#L2021):**
+**Форма вызова [`curl_multi_notify_enable`](../net.lm2#L2676):**
 
 ```lm2
 net\curl\curl_multi_notify_enable(input_m input_notification)
@@ -3239,8 +3343,10 @@ net\curl\curl_multi_notify_enable(input_m input_notification)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
+| `m` | `@CURLM` | — |
 | `running_handles` | `@int` | — |
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_perform ( CURLM * m , int * running_handles )
@@ -3272,7 +3378,7 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова [`curl_multi_perform`](../net.lm2#L2003):**
+**Форма вызова [`curl_multi_perform`](../net.lm2#L2595):**
 
 ```lm2
 net\curl\curl_multi_perform(input_m input_running_handles)
@@ -3290,11 +3396,13 @@ net\curl\curl_multi_perform(input_m input_running_handles)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `extra_fds` | `c.lmx_base_curl_struct_curl_waitfd_d133c0aabf` | — |
-| `extra_nfds` | `unsigned` | — |
+| `m` | `@CURLM` | — |
+| `extra_fds` | `struct_curl_waitfd_array` | — |
+| `extra_nfds` | `uint` | — |
 | `timeout_ms` | `int` | — |
 | `ret` | `@int` | — |
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_poll ( CURLM * m , struct curl_waitfd extra_fds [ ] , unsigned int extra_nfds , int timeout_ms , int * ret )
@@ -3326,7 +3434,7 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова [`curl_multi_poll`](../net.lm2#L1889):**
+**Форма вызова [`curl_multi_poll`](../net.lm2#L2647):**
 
 ```lm2
 net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -3344,8 +3452,10 @@ net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `curl` | `@c.CURL` | — |
+| `m` | `@CURLM` | — |
+| `curl` | `@CURL` | — |
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_remove_handle ( CURLM * m , CURL * curl )
@@ -3377,7 +3487,7 @@ CURL_EXTERN CURLMcode curl_multi_remove_handle ( CURLM * m , CURL * curl )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова [`curl_multi_remove_handle`](../net.lm2#L1940):**
+**Форма вызова [`curl_multi_remove_handle`](../net.lm2#L2546):**
 
 ```lm2
 net\curl\curl_multi_remove_handle(input_m input_curl)
@@ -3395,11 +3505,13 @@ net\curl\curl_multi_remove_handle(input_m input_curl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `option` | `c.CURLMoption` | — |
+| `m` | `@CURLM` | — |
+| `option` | `CURLMoption` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_setopt ( CURLM * m , CURLMoption option , ... )
@@ -3423,8 +3535,8 @@ CURL_EXTERN CURLMcode curl_multi_setopt ( CURLM * m , CURLMoption option , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `s` | `c.curl_socket_t` | — |
+| `m` | `@CURLM` | — |
+| `s` | `curl_socket_t` | — |
 | `running_handles` | `@int` | — |
 
 ```c
@@ -3433,7 +3545,7 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 
 мы определяем curl_multi_socket() в общедоступном заголовке multi.h
 
-**Native result:** `CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" )`.
+**Нативный результат:** `CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" )`.
 
 **Форма вызова `curl_multi_socket`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -3447,18 +3559,20 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `s` | `c.curl_socket_t` | — |
+| `m` | `@CURLM` | — |
+| `s` | `curl_socket_t` | — |
 | `ev_bitmask` | `int` | — |
 | `running_handles` | `@int` | — |
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_socket_action ( CURLM * m , curl_socket_t s , int ev_bitmask , int * running_handles )
 ```
 
-**Native result:** `CURLMcode`.
+**Нативный результат:** `CURLMcode`.
 
-**Форма вызова [`curl_multi_socket_action`](../net.lm2#L1853):**
+**Форма вызова [`curl_multi_socket_action`](../net.lm2#L2508):**
 
 ```lm2
 net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
@@ -3478,14 +3592,14 @@ net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
+| `m` | `@CURLM` | — |
 | `running_handles` | `@int` | — |
 
 ```c
 CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" ) curl_multi_socket_all ( CURLM * m , int * running_handles )
 ```
 
-**Native result:** `CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" )`.
+**Нативный результат:** `CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" )`.
 
 **Форма вызова `curl_multi_socket_all`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -3501,7 +3615,9 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `c.CURLMcode` | — |
+| `error` | `CURLMcode` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 CURL_EXTERN const char * curl_multi_strerror ( CURLMcode error )
@@ -3513,7 +3629,7 @@ CURL_EXTERN const char * curl_multi_strerror ( CURLMcode error )
 
 **Результат:** pointer на сообщение об ошибке, завершающееся нулем.
 
-**Форма вызова [`curl_multi_strerror`](../net.lm2#L1461):**
+**Форма вызова [`curl_multi_strerror`](../net.lm2#L1881):**
 
 ```lm2
 net\curl\curl_multi_strerror(input_error)
@@ -3531,8 +3647,10 @@ net\curl\curl_multi_strerror(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `timeout_ms` | `@c.long` | — |
+| `m` | `@CURLM` | — |
+| `timeout_ms` | `@long` | — |
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_timeout ( CURLM * m , long * timeout_ms )
@@ -3544,7 +3662,7 @@ CURL_EXTERN CURLMcode curl_multi_timeout ( CURLM * m , long * timeout_ms )
 
 **Результат:** error code CURLM.
 
-**Форма вызова [`curl_multi_timeout`](../net.lm2#L1974):**
+**Форма вызова [`curl_multi_timeout`](../net.lm2#L2609):**
 
 ```lm2
 net\curl\curl_multi_timeout(input_m input_timeout_ms)
@@ -3562,11 +3680,13 @@ net\curl\curl_multi_timeout(input_m input_timeout_ms)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `extra_fds` | `c.lmx_base_curl_struct_curl_waitfd_d133c0aabf` | — |
-| `extra_nfds` | `unsigned` | — |
+| `m` | `@CURLM` | — |
+| `extra_fds` | `struct_curl_waitfd_array` | — |
+| `extra_nfds` | `uint` | — |
 | `timeout_ms` | `int` | — |
 | `ret` | `@int` | — |
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_wait ( CURLM * m , struct curl_waitfd extra_fds [ ] , unsigned int extra_nfds , int timeout_ms , int * ret )
@@ -3578,7 +3698,7 @@ CURL_EXTERN CURLMcode curl_multi_wait ( CURLM * m , struct curl_waitfd extra_fds
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова [`curl_multi_wait`](../net.lm2#L1900):**
+**Форма вызова [`curl_multi_wait`](../net.lm2#L2658):**
 
 ```lm2
 net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -3596,10 +3716,12 @@ net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `ufds` | `c.lmx_base_curl_struct_curl_waitfd_da8fd6cc8f` | — |
-| `size` | `unsigned` | — |
-| `fd_count` | `c.lmx_base_curl_unsigned_int_52ec9e52b0` | — |
+| `m` | `@CURLM` | — |
+| `ufds` | `@struct_curl_waitfd` | — |
+| `size` | `uint` | — |
+| `fd_count` | `@uint` | — |
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_waitfds ( CURLM * m , struct curl_waitfd * ufds , unsigned int size , unsigned int * fd_count )
@@ -3612,7 +3734,7 @@ CURL_EXTERN CURLMcode curl_multi_waitfds ( CURLM * m , struct curl_waitfd * ufds
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова [`curl_multi_waitfds`](../net.lm2#L1918):**
+**Форма вызова [`curl_multi_waitfds`](../net.lm2#L2627):**
 
 ```lm2
 net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
@@ -3630,7 +3752,9 @@ net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
+| `m` | `@CURLM` | — |
+
+**Тип результата LMX:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_wakeup ( CURLM * m )
@@ -3642,7 +3766,7 @@ CURL_EXTERN CURLMcode curl_multi_wakeup ( CURLM * m )
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова [`curl_multi_wakeup`](../net.lm2#L2557):**
+**Форма вызова [`curl_multi_wakeup`](../net.lm2#L3284):**
 
 ```lm2
 net\curl\curl_multi_wakeup(input_m)
@@ -3660,16 +3784,18 @@ net\curl\curl_multi_wakeup(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `args` | `c.va_list` | — |
+| `format` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_mvaprintf ( const char * format , va_list args ) CURL_TEMP_PRINTF ( 1 , 0 )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`curl_mvaprintf`](../net.lm2#L1710):**
+**Форма вызова [`curl_mvaprintf`](../net.lm2#L2424):**
 
 ```lm2
 net\curl\curl_mvaprintf(input_format input_args)
@@ -3689,17 +3815,19 @@ net\curl\curl_mvaprintf(input_format input_args)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `@c.FILE` | — |
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `args` | `c.va_list` | — |
+| `fd` | `@FILE` | — |
+| `format` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CURL_EXTERN int curl_mvfprintf ( FILE * fd , const char * format , va_list args ) CURL_TEMP_PRINTF ( 2 , 0 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`curl_mvfprintf`](../net.lm2#L2261):**
+**Форма вызова [`curl_mvfprintf`](../net.lm2#L2916):**
 
 ```lm2
 net\curl\curl_mvfprintf(input_fd input_format input_args)
@@ -3719,16 +3847,18 @@ net\curl\curl_mvfprintf(input_fd input_format input_args)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `args` | `c.va_list` | — |
+| `format` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CURL_EXTERN int curl_mvprintf ( const char * format , va_list args ) CURL_TEMP_PRINTF ( 1 , 0 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`curl_mvprintf`](../net.lm2#L1699):**
+**Форма вызова [`curl_mvprintf`](../net.lm2#L2413):**
 
 ```lm2
 net\curl\curl_mvprintf(input_format input_args)
@@ -3750,16 +3880,18 @@ net\curl\curl_mvprintf(input_format input_args)
 |---|---|---|
 | `buffer` | `@char` | — |
 | `maxlength` | `size_t` | — |
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `args` | `c.va_list` | — |
+| `format` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CURL_EXTERN int curl_mvsnprintf ( char * buffer , size_t maxlength , const char * format , va_list args ) CURL_TEMP_PRINTF ( 3 , 0 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`curl_mvsnprintf`](../net.lm2#L2411):**
+**Форма вызова [`curl_mvsnprintf`](../net.lm2#L2962):**
 
 ```lm2
 net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
@@ -3780,16 +3912,18 @@ net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buffer` | `@char` | — |
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `args` | `c.va_list` | — |
+| `format` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CURL_EXTERN int curl_mvsprintf ( char * buffer , const char * format , va_list args ) CURL_TEMP_PRINTF ( 2 , 0 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`curl_mvsprintf`](../net.lm2#L2395):**
+**Форма вызова [`curl_mvsprintf`](../net.lm2#L2946):**
 
 ```lm2
 net\curl\curl_mvsprintf(input_buffer input_format input_args)
@@ -3809,8 +3943,10 @@ net\curl\curl_mvsprintf(input_buffer input_format input_args)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.lmx_base_curl_struct_curl_pushheaders_a473d806e4` | — |
-| `name` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `h` | `@struct_curl_pushheaders` | — |
+| `name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_pushheader_byname ( struct curl_pushheaders * h , const char * name )
@@ -3818,9 +3954,9 @@ CURL_EXTERN char * curl_pushheader_byname ( struct curl_pushheaders * h , const 
 
 function доступа к заголовку push. Используется только из callback push
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`curl_pushheader_byname`](../net.lm2#L1759):**
+**Форма вызова [`curl_pushheader_byname`](../net.lm2#L3113):**
 
 ```lm2
 net\curl\curl_pushheader_byname(input_h input_name)
@@ -3838,16 +3974,18 @@ net\curl\curl_pushheader_byname(input_h input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.lmx_base_curl_struct_curl_pushheaders_a473d806e4` | — |
+| `h` | `@struct_curl_pushheaders` | — |
 | `num` | `size_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_pushheader_bynum ( struct curl_pushheaders * h , size_t num )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`curl_pushheader_bynum`](../net.lm2#L1771):**
+**Форма вызова [`curl_pushheader_bynum`](../net.lm2#L3125):**
 
 ```lm2
 net\curl\curl_pushheader_bynum(input_h input_num)
@@ -3867,15 +4005,17 @@ net\curl\curl_pushheader_bynum(input_h input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sh` | `@c.CURLSH` | — |
+| `sh` | `@CURLSH` | — |
+
+**Тип результата LMX:** `CURLSHcode`.
 
 ```c
 CURL_EXTERN CURLSHcode curl_share_cleanup ( CURLSH * sh )
 ```
 
-**Native result:** `CURLSHcode`.
+**Нативный результат:** `CURLSHcode`.
 
-**Форма вызова [`curl_share_cleanup`](../net.lm2#L2578):**
+**Форма вызова [`curl_share_cleanup`](../net.lm2#L3305):**
 
 ```lm2
 net\curl\curl_share_cleanup(input_sh)
@@ -3895,13 +4035,15 @@ net\curl\curl_share_cleanup(input_sh)
 
 Без аргументов.
 
+**Тип результата LMX:** `@CURLSH`.
+
 ```c
 CURL_EXTERN CURLSH * curl_share_init ( void )
 ```
 
-**Native result:** `CURLSH *`.
+**Нативный результат:** `CURLSH *`.
 
-**Форма вызова [`curl_share_init`](../net.lm2#L2440):**
+**Форма вызова [`curl_share_init`](../net.lm2#L3167):**
 
 ```lm2
 net\curl\curl_share_init()
@@ -3921,17 +4063,19 @@ net\curl\curl_share_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sh` | `@c.CURLSH` | — |
-| `option` | `c.CURLSHoption` | — |
+| `sh` | `@CURLSH` | — |
+| `option` | `CURLSHoption` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `CURLSHcode`.
 
 ```c
 CURL_EXTERN CURLSHcode curl_share_setopt ( CURLSH * sh , CURLSHoption option , ... )
 ```
 
-**Native result:** `CURLSHcode`.
+**Нативный результат:** `CURLSHcode`.
 
 **Форма вызова `curl_share_setopt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3947,7 +4091,9 @@ CURL_EXTERN CURLSHcode curl_share_setopt ( CURLSH * sh , CURLSHoption option , .
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `c.CURLSHcode` | — |
+| `error` | `CURLSHcode` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 CURL_EXTERN const char * curl_share_strerror ( CURLSHcode error )
@@ -3959,9 +4105,9 @@ NAME curl_share_strerror()
 
 function curl_share_strerror можно использовать для преобразования значения CURLSHcode в эквивалентную удобочитаемую string ошибки. Это полезно для печати значимых сообщений об ошибках.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`curl_share_strerror`](../net.lm2#L1472):**
+**Форма вызова [`curl_share_strerror`](../net.lm2#L1942):**
 
 ```lm2
 net\curl\curl_share_strerror(input_error)
@@ -3979,8 +4125,10 @@ net\curl\curl_share_strerror(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `c.lmx_base_curl_struct_curl_slist_d3d27200ad` | — |
-| `data` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `list` | `@struct_curl_slist` | — |
+| `data` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@struct_curl_slist`.
 
 ```c
 CURL_EXTERN struct curl_slist * curl_slist_append ( struct curl_slist * list , const char * data )
@@ -3995,7 +4143,7 @@ NAME curl_slist_append()
 
 curl_slist_append() добавляет string в связанный список. Она всегда возвращает адрес первой record, поэтому вы можете использовать эту function как function инициализации, а также function добавления. Если вас это раздражает, создайте отдельную function _init и вызывайте ее соответствующим образом из программы.
 
-**Native result:** `struct curl_slist *`.
+**Нативный результат:** `struct curl_slist *`.
 
 **Фрагмент исходного примера:**
 
@@ -4017,7 +4165,7 @@ if(curl) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Локальный HTTP-сервер либо заменённый адрес localhost.
 
-**Форма вызова [`curl_slist_append`](../net.lm2#L1784):**
+**Форма вызова [`curl_slist_append`](../net.lm2#L3138):**
 
 ```lm2
 net\curl\curl_slist_append(input_list input_data)
@@ -4035,7 +4183,7 @@ net\curl\curl_slist_append(input_list input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `c.lmx_base_curl_struct_curl_slist_d3d27200ad` | — |
+| `list` | `@struct_curl_slist` | — |
 
 ```c
 CURL_EXTERN void curl_slist_free_all ( struct curl_slist * list )
@@ -4049,7 +4197,7 @@ NAME curl_slist_free_all()
 
 будь милым и очисти ресурсы
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -4068,7 +4216,7 @@ NAME curl_slist_free_all()
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Локальный HTTP-сервер либо заменённый адрес localhost.
 
-**Форма вызова [`curl_slist_free_all`](../net.lm2#L1602):**
+**Форма вызова [`curl_slist_free_all`](../net.lm2#L3369):**
 
 ```lm2
 net\curl\curl_slist_free_all(input_list)
@@ -4086,8 +4234,10 @@ net\curl\curl_slist_free_all(input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `s2` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `s1` | `const_char_ptr` | — |
+| `s2` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CURL_EXTERN int curl_strequal ( const char * s1 , const char * s2 )
@@ -4097,9 +4247,9 @@ curl_strequal() и curl_strnequal() подлежат удалению в буд�
 
 --- общественная function ---
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`curl_strequal`](../net.lm2#L1571):**
+**Форма вызова [`curl_strequal`](../net.lm2#L2119):**
 
 ```lm2
 net\curl\curl_strequal(input_s1 input_s2)
@@ -4117,9 +4267,11 @@ net\curl\curl_strequal(input_s1 input_s2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `s2` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `s1` | `const_char_ptr` | — |
+| `s2` | `const_char_ptr` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CURL_EXTERN int curl_strnequal ( const char * s1 , const char * s2 , size_t n )
@@ -4127,9 +4279,9 @@ CURL_EXTERN int curl_strnequal ( const char * s1 , const char * s2 , size_t n )
 
 --- общественная function ---
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`curl_strnequal`](../net.lm2#L1674):**
+**Форма вызова [`curl_strnequal`](../net.lm2#L2368):**
 
 ```lm2
 net\curl\curl_strnequal(input_s1 input_s2 input_n)
@@ -4147,8 +4299,10 @@ net\curl\curl_strnequal(input_s1 input_s2 input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `string` | `const_char_ptr` | — |
 | `length` | `int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_unescape ( const char * string , int length )
@@ -4158,9 +4312,9 @@ CURL_EXTERN char * curl_unescape ( const char * string , int length )
 
 для ABI-совместимость с предыдущими версиями
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`curl_unescape`](../net.lm2#L1730):**
+**Форма вызова [`curl_unescape`](../net.lm2#L2388):**
 
 ```lm2
 net\curl\curl_unescape(input_string input_length)
@@ -4178,13 +4332,15 @@ net\curl\curl_unescape(input_string input_length)
 
 Без аргументов.
 
+**Тип результата LMX:** `@CURLU`.
+
 ```c
 CURL_EXTERN CURLU * curl_url ( void )
 ```
 
 curl_url() создает новый handle CURLU и возвращает pointer на него. Должен быть освобожден с помощью curl_url_cleanup().
 
-**Native result:** `CURLU *`.
+**Нативный результат:** `CURLU *`.
 
 **Фрагмент исходного примера:**
 
@@ -4206,7 +4362,7 @@ if(uc) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова [`curl_url`](../net.lm2#L2449):**
+**Форма вызова [`curl_url`](../net.lm2#L3176):**
 
 ```lm2
 net\curl\curl_url()
@@ -4224,7 +4380,7 @@ net\curl\curl_url()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `u` | `@c.CURLU` | — |
+| `u` | `@CURLU` | — |
 
 ```c
 CURL_EXTERN void curl_url_cleanup ( CURLU * u )
@@ -4232,7 +4388,7 @@ CURL_EXTERN void curl_url_cleanup ( CURLU * u )
 
 curl_url_cleanup() освобождает handle CURLU и связанные с ним ресурсы, используемые для анализа URL. Он не освобождает string, ранее возвращенные с помощью URL API..
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -4251,7 +4407,7 @@ cleanup:
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова [`curl_url_cleanup`](../net.lm2#L2589):**
+**Форма вызова [`curl_url_cleanup`](../net.lm2#L3316):**
 
 ```lm2
 net\curl\curl_url_cleanup(input_u)
@@ -4269,7 +4425,9 @@ net\curl\curl_url_cleanup(input_u)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `c.lmx_base_curl_readonly_CURLU_d5b7994d5a` | — |
+| `in` | `@const_CURLU` | — |
+
+**Тип результата LMX:** `@CURLU`.
 
 ```c
 CURL_EXTERN CURLU * curl_url_dup ( const CURLU * in )
@@ -4277,9 +4435,9 @@ CURL_EXTERN CURLU * curl_url_dup ( const CURLU * in )
 
 curl_url_dup() дублирует handle CURLU и возвращает новую копию. Новый handle также необходимо освободить с помощью curl_url_cleanup().
 
-**Native result:** `CURLU *`.
+**Нативный результат:** `CURLU *`.
 
-**Форма вызова [`curl_url_dup`](../net.lm2#L1528):**
+**Форма вызова [`curl_url_dup`](../net.lm2#L3328):**
 
 ```lm2
 net\curl\curl_url_dup(input_in)
@@ -4297,10 +4455,12 @@ net\curl\curl_url_dup(input_in)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `u` | `c.lmx_base_curl_readonly_CURLU_d5b7994d5a` | — |
-| `what` | `c.CURLUPart` | — |
+| `u` | `@const_CURLU` | — |
+| `what` | `CURLUPart` | — |
 | `part` | `@@char` | — |
-| `flags` | `unsigned` | — |
+| `flags` | `uint` | — |
+
+**Тип результата LMX:** `CURLUcode`.
 
 ```c
 CURL_EXTERN CURLUcode curl_url_get ( const CURLU * u , CURLUPart what , char * * part , unsigned int flags )
@@ -4308,9 +4468,9 @@ CURL_EXTERN CURLUcode curl_url_get ( const CURLU * u , CURLUPart what , char * *
 
 curl_url_get() извлекает определенную часть URL из handle CURLU. Возвращает error code. Возвращенный pointer впоследствии необходимо освободить с помощью curl_free().
 
-**Native result:** `CURLUcode`.
+**Нативный результат:** `CURLUcode`.
 
-**Форма вызова [`curl_url_get`](../net.lm2#L1646):**
+**Форма вызова [`curl_url_get`](../net.lm2#L2980):**
 
 ```lm2
 net\curl\curl_url_get(input_u input_what input_part input_flags)
@@ -4328,10 +4488,12 @@ net\curl\curl_url_get(input_u input_what input_part input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `u` | `@c.CURLU` | — |
-| `what` | `c.CURLUPart` | — |
-| `part` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `flags` | `unsigned` | — |
+| `u` | `@CURLU` | — |
+| `what` | `CURLUPart` | — |
+| `part` | `const_char_ptr` | — |
+| `flags` | `uint` | — |
+
+**Тип результата LMX:** `CURLUcode`.
 
 ```c
 CURL_EXTERN CURLUcode curl_url_set ( CURLU * u , CURLUPart what , const char * part , unsigned int flags )
@@ -4339,7 +4501,7 @@ CURL_EXTERN CURLUcode curl_url_set ( CURLU * u , CURLUPart what , const char * p
 
 curl_url_set() устанавливает определенную часть URL в handle CURLU. Возвращает error code. Переданная string копируется. Передача NULL вместо string части очищает эту часть.
 
-**Native result:** `CURLUcode`.
+**Нативный результат:** `CURLUcode`.
 
 **Фрагмент исходного примера:**
 
@@ -4361,7 +4523,7 @@ if(uc) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова [`curl_url_set`](../net.lm2#L2039):**
+**Форма вызова [`curl_url_set`](../net.lm2#L2694):**
 
 ```lm2
 net\curl\curl_url_set(input_u input_what input_part input_flags)
@@ -4379,7 +4541,9 @@ net\curl\curl_url_set(input_u input_what input_part input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `c.CURLUcode` | — |
+| `error` | `CURLUcode` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 CURL_EXTERN const char * curl_url_strerror ( CURLUcode error )
@@ -4387,7 +4551,7 @@ CURL_EXTERN const char * curl_url_strerror ( CURLUcode error )
 
 curl_url_strerror() превращает значение CURLUcode в эквивалентную удобочитаемую string ошибки. Это полезно для печати значимых сообщений об ошибках.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
 **Фрагмент исходного примера:**
 
@@ -4409,7 +4573,7 @@ if(curl) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
 
-**Форма вызова [`curl_url_strerror`](../net.lm2#L1484):**
+**Форма вызова [`curl_url_strerror`](../net.lm2#L1994):**
 
 ```lm2
 net\curl\curl_url_strerror(input_error)
@@ -4427,6 +4591,8 @@ net\curl\curl_url_strerror(input_error)
 
 Без аргументов.
 
+**Тип результата LMX:** `@char`.
+
 ```c
 CURL_EXTERN char * curl_version ( void )
 ```
@@ -4441,9 +4607,9 @@ curl_version() возвращает pointer на статический buffer.
 
 Он реализован для многопоточной работы, гарантируя, что повторные вызовы генерируют одну и ту же string и никогда не записывают в данные временные данные, такие как нули.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`curl_version`](../net.lm2#L2458):**
+**Форма вызова [`curl_version`](../net.lm2#L3185):**
 
 ```lm2
 net\curl\curl_version()
@@ -4461,7 +4627,9 @@ net\curl\curl_version()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stamp` | `c.CURLversion` | — |
+| `stamp` | `CURLversion` | — |
+
+**Тип результата LMX:** `@curl_version_info_data`.
 
 ```c
 CURL_EXTERN curl_version_info_data * curl_version_info ( CURLversion stamp )
@@ -4473,9 +4641,9 @@ NAME curl_version_info()
 
 Эта function возвращает pointer на статическую копию структуры информации о версии. См. выше.
 
-**Native result:** `curl_version_info_data *`.
+**Нативный результат:** `curl_version_info_data *`.
 
-**Форма вызова [`curl_version_info`](../net.lm2#L1516):**
+**Форма вызова [`curl_version_info`](../net.lm2#L2066):**
 
 ```lm2
 net\curl\curl_version_info(input_stamp)
@@ -4493,7 +4661,9 @@ net\curl\curl_version_info(input_stamp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
+
+**Тип результата LMX:** `@const_struct_curl_ws_frame`.
 
 ```c
 CURL_EXTERN const struct curl_ws_frame * curl_ws_meta ( CURL * curl )
@@ -4501,9 +4671,9 @@ CURL_EXTERN const struct curl_ws_frame * curl_ws_meta ( CURL * curl )
 
 bit для bitmask CURLOPT_WS_OPTIONS:
 
-**Native result:** `const struct curl_ws_frame *`.
+**Нативный результат:** `const struct curl_ws_frame *`.
 
-**Форма вызова [`curl_ws_meta`](../net.lm2#L2513):**
+**Форма вызова [`curl_ws_meta`](../net.lm2#L3240):**
 
 ```lm2
 net\curl\curl_ws_meta(input_curl)
@@ -4521,11 +4691,13 @@ net\curl\curl_ws_meta(input_curl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
 | `buffer` | `@` | — |
 | `buflen` | `size_t` | — |
 | `recv` | `@size_t` | — |
-| `metap` | `c.lmx_base_curl_readonly_struct_curl_ws_frame_34ff3d8d57` | — |
+| `metap` | `@@const_struct_curl_ws_frame` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_ws_recv ( CURL * curl , void * buffer , size_t buflen , size_t * recv , const struct curl_ws_frame * * metap )
@@ -4537,9 +4709,9 @@ NAME curl_ws_recv()
 
 Получает данные от соединения через веб-сокет. Используйте после успешного выполнения curl_easy_perform() с опцией CURLOPT_CONNECT_ONLY.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_ws_recv`](../net.lm2#L2200):**
+**Форма вызова [`curl_ws_recv`](../net.lm2#L2855):**
 
 ```lm2
 net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
@@ -4557,12 +4729,14 @@ net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_meta
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `buffer_arg` | `c.lmx_base_curl_readonly_void_5f66b5ad98` | — |
+| `curl` | `@CURL` | — |
+| `buffer_arg` | `const_void_ptr` | — |
 | `buflen` | `size_t` | — |
 | `sent` | `@size_t` | — |
-| `fragsize` | `c.curl_off_t` | — |
-| `flags` | `unsigned` | — |
+| `fragsize` | `curl_off_t` | — |
+| `flags` | `uint` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_ws_send ( CURL * curl , const void * buffer_arg , size_t buflen , size_t * sent , curl_off_t fragsize , unsigned int flags )
@@ -4574,9 +4748,9 @@ NAME curl_ws_send()
 
 Отправляет данные через соединение через веб-сокет. Используйте после успешного выполнения curl_easy_perform() с опцией CURLOPT_CONNECT_ONLY.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_ws_send`](../net.lm2#L2134):**
+**Форма вызова [`curl_ws_send`](../net.lm2#L2806):**
 
 ```lm2
 net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
@@ -4594,9 +4768,11 @@ net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `flags` | `unsigned` | — |
-| `frame_len` | `c.curl_off_t` | — |
+| `curl` | `@CURL` | — |
+| `flags` | `uint` | — |
+| `frame_len` | `curl_off_t` | — |
+
+**Тип результата LMX:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_ws_start_frame ( CURL * curl , unsigned int flags , curl_off_t frame_len )
@@ -4609,9 +4785,9 @@ NAME curl_ws_start_frame()
 Буферизирует заголовок frame веб-сокета с заданными flag и длиной.
 Ошибки, когда предыдущий frame не завершен, например. добавлена ​​не вся payload.
 
-**Native result:** `CURLcode`.
+**Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_ws_start_frame`](../net.lm2#L2230):**
+**Форма вызова [`curl_ws_start_frame`](../net.lm2#L2885):**
 
 ```lm2
 net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
@@ -4632,15 +4808,17 @@ net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
 | `arg1` | `@` | — |
 | `arg2` | `size_t` | — |
 | `arg3` | `size_t` | — |
-| `arg4` | `@c.FILE` | — |
+| `arg4` | `@FILE` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t fread ( void * , size_t , size_t , FILE * )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`fread`](../net.lm2#L1821):**
+**Форма вызова [`fread`](../net.lm2#L2932):**
 
 ```lm2
 net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4660,16 +4838,18 @@ net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_curl_readonly_void_5f66b5ad98` | — |
+| `arg1` | `const_void_ptr` | — |
 | `arg2` | `size_t` | — |
 | `arg3` | `size_t` | — |
-| `arg4` | `@c.FILE` | — |
+| `arg4` | `@FILE` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t fwrite ( const void * , size_t , size_t , FILE * )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Фрагмент исходного примера:**
 
@@ -4691,7 +4871,7 @@ int main(void)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный SSH/SFTP-сервер, учётная запись и SSH-agent с ключом, поддерживаемым libssh2.
 
-**Форма вызова [`fwrite`](../net.lm2#L1746):**
+**Форма вызова [`fwrite`](../net.lm2#L2440):**
 
 ```lm2
 net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4711,16 +4891,18 @@ net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `arg2` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int strcasecmp ( const char * , const char * )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`strcasecmp`](../net.lm2#L1540):**
+**Форма вызова [`strcasecmp`](../net.lm2#L2088):**
 
 ```lm2
 net\curl\strcasecmp(input_arg1 input_arg2)
@@ -4740,17 +4922,19 @@ net\curl\strcasecmp(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `arg2` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
 | `arg3` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int strncasecmp ( const char * , const char * , size_t )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`strncasecmp`](../net.lm2#L1660):**
+**Форма вызова [`strncasecmp`](../net.lm2#L2354):**
 
 ```lm2
 net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)

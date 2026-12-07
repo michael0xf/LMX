@@ -12,16 +12,16 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L325) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L442) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
-| Sobol | [Справка](../../docs/core_catalog/bindings/base_sobol.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L2897) | Последовательности Соболя и целочисленные операции в пространстве имён коллекции. |
-| xoshiro / xoroshiro | [Справка](../../docs/core_catalog/bindings/base_xoshiro.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L3121) | Псевдослучайный генератор с состоянием вызывающего, детерминированным шагом и переходами jump. |
-| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L190) | Строки, память и переносимые операции стандартной библиотеки. |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L225) | Память, строки, контейнеры, файлы и системные службы. |
-| PCG | [Справка](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L592) | Воспроизводимые генераторы с явным состоянием и преобразованиями выходных значений. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L475) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L612) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| Sobol | [Справка](../../docs/core_catalog/bindings/base_sobol.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L3227) | Последовательности Соболя и целочисленные операции в пространстве имён коллекции. |
+| xoshiro / xoroshiro | [Справка](../../docs/core_catalog/bindings/base_xoshiro.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L3454) | Псевдослучайный генератор с состоянием вызывающего, детерминированным шагом и переходами jump. |
+| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L280) | Строки, память и переносимые операции стандартной библиотеки. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L315) | Память, строки, контейнеры, файлы и системные службы. |
+| PCG | [Справка](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L782) | Воспроизводимые генераторы с явным состоянием и преобразованиями выходных значений. |
 | Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L13) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L147) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L2802) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L207) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/random.lm2#L3102) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="adapter-examples"></a>
 ## Примеры адаптеров на LMX
@@ -59,11 +59,11 @@ HighestBitExample:
 | `initstate`, `seed` | Начальные данные состояния; одинаковые seed и параметры потока воспроизводят последовательность. |
 | `initseq`, `seq` | Идентификатор потока PCG для форм с выбором потока. |
 
-- [`random\srand`](../../docs/core_catalog/bindings/random.lm2#L2822)
+- [`random\srand`](../../docs/core_catalog/bindings/random.lm2#L3152)
 
   Заполняет генератор псевдослучайных чисел.
 
-  **Форма вызова [`SDL_srand`](../../docs/core_catalog/bindings/random.lm2#L2822):**
+  **Форма вызова [`SDL_srand`](../../docs/core_catalog/bindings/random.lm2#L3152):**
 
   ```lm2
   random\sdl\srand(input_seed)
@@ -75,11 +75,11 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67a88708949a8190).
 
-- [`random\gb\random_init`](../../docs/core_catalog/bindings/random.lm2#L307)
+- [`random\gb\random_init`](../../docs/core_catalog/bindings/random.lm2#L437)
 
   Генерируется из многочисленных источников для создания приличного псевдослучайного начального числа.
 
-  **Форма вызова [`gb_random_init`](../../docs/core_catalog/bindings/random.lm2#L307):**
+  **Форма вызова [`gb_random_init`](../../docs/core_catalog/bindings/random.lm2#L437):**
 
   ```lm2
   random\gb\random_init(input_r)
@@ -91,9 +91,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f6763c5bd52734f8).
 
-- [`random\lmx_ea_srand`](../../docs/core_catalog/bindings/random.lm2#L216)
+- [`random\lmx_ea_srand`](../../docs/core_catalog/bindings/random.lm2#L306)
 
-  **Форма вызова [`lmx_ea_srand`](../../docs/core_catalog/bindings/random.lm2#L216):**
+  **Форма вызова [`lmx_ea_srand`](../../docs/core_catalog/bindings/random.lm2#L306):**
 
   ```lm2
   random\ea_libc\lmx_ea_srand(input_seed)
@@ -105,11 +105,11 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_477788641df03cf1).
 
-- [`random\lmx_rng_seed`](../../docs/core_catalog/bindings/random.lm2#L3142)
+- [`random\lmx_rng_seed`](../../docs/core_catalog/bindings/random.lm2#L3485)
 
   Семена перед первым использованием; SplitMix64 расширяет любое начальное значение 64 до допустимого состояния.
 
-  **Форма вызова [`lmx_rng_seed`](../../docs/core_catalog/bindings/random.lm2#L3142):**
+  **Форма вызова [`lmx_rng_seed`](../../docs/core_catalog/bindings/random.lm2#L3485):**
 
   ```lm2
   random\xoshiro\lmx_rng_seed(input_rng input_seed)
@@ -121,9 +121,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_xoshiro.ru.md#method-capi_57e95fda36331ea3).
 
-- [`random\pcg32_srandom`](../../docs/core_catalog/bindings/random.lm2#L1393)
+- [`random\pcg32_srandom`](../../docs/core_catalog/bindings/random.lm2#L2672)
 
-  **Форма вызова [`pcg32_srandom`](../../docs/core_catalog/bindings/random.lm2#L1393):**
+  **Форма вызова [`pcg32_srandom`](../../docs/core_catalog/bindings/random.lm2#L2672):**
 
   ```lm2
   random\pcg_c\pcg32_srandom(input_seed input_seq)
@@ -135,9 +135,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_5971cc980d84298c).
 
-- [`random\pcg64_srandom`](../../docs/core_catalog/bindings/random.lm2#L1210)
+- [`random\pcg64_srandom`](../../docs/core_catalog/bindings/random.lm2#L1788)
 
-  **Форма вызова [`pcg64_srandom`](../../docs/core_catalog/bindings/random.lm2#L1210):**
+  **Форма вызова [`pcg64_srandom`](../../docs/core_catalog/bindings/random.lm2#L1788):**
 
   ```lm2
   random\pcg_c\pcg64_srandom(input_seed input_seq)
@@ -149,9 +149,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_f92079e77ad6691a).
 
-- [`random\pcg_mcg_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1538)
+- [`random\pcg_mcg_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L854)
 
-  **Форма вызова [`pcg_mcg_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1538):**
+  **Форма вызова [`pcg_mcg_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L854):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_srandom_r(input_rng input_initstate)
@@ -163,9 +163,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_485f42077a7dbeab).
 
-- [`random\pcg_mcg_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1678)
+- [`random\pcg_mcg_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L994)
 
-  **Форма вызова [`pcg_mcg_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1678):**
+  **Форма вызова [`pcg_mcg_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L994):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_srandom_r(input_rng input_initstate)
@@ -177,9 +177,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_fb07d877f4d21bae).
 
-- [`random\pcg_mcg_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1860)
+- [`random\pcg_mcg_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1176)
 
-  **Форма вызова [`pcg_mcg_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1860):**
+  **Форма вызова [`pcg_mcg_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1176):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_srandom_r(input_rng input_initstate)
@@ -191,9 +191,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_ddf27cf90bccb526).
 
-- [`random\pcg_mcg_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2012)
+- [`random\pcg_mcg_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1328)
 
-  **Форма вызова [`pcg_mcg_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2012):**
+  **Форма вызова [`pcg_mcg_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1328):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_srandom_r(input_rng input_initstate)
@@ -205,9 +205,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_a5e7d24f6efa6373).
 
-- [`random\pcg_mcg_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2068)
+- [`random\pcg_mcg_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1384)
 
-  **Форма вызова [`pcg_mcg_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2068):**
+  **Форма вызова [`pcg_mcg_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1384):**
 
   ```lm2
   random\pcg_c\pcg_mcg_8_srandom_r(input_rng input_initstate)
@@ -219,9 +219,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_a56651c32f65409a).
 
-- [`random\pcg_oneseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1544)
+- [`random\pcg_oneseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L860)
 
-  **Форма вызова [`pcg_oneseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1544):**
+  **Форма вызова [`pcg_oneseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L860):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_srandom_r(input_rng input_initstate)
@@ -233,9 +233,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_ee8ebedc76a2be7b).
 
-- [`random\pcg_oneseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1684)
+- [`random\pcg_oneseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1000)
 
-  **Форма вызова [`pcg_oneseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1684):**
+  **Форма вызова [`pcg_oneseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1000):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_srandom_r(input_rng input_initstate)
@@ -247,9 +247,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_75e3764763cf19fa).
 
-- [`random\pcg_oneseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1866)
+- [`random\pcg_oneseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1182)
 
-  **Форма вызова [`pcg_oneseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1866):**
+  **Форма вызова [`pcg_oneseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1182):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_srandom_r(input_rng input_initstate)
@@ -261,9 +261,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_6399f7e6ea7875bd).
 
-- [`random\pcg_oneseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2018)
+- [`random\pcg_oneseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1334)
 
-  **Форма вызова [`pcg_oneseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2018):**
+  **Форма вызова [`pcg_oneseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1334):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_srandom_r(input_rng input_initstate)
@@ -275,11 +275,11 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_e769c4bdb43fd285).
 
-- [`random\pcg_oneseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2076)
+- [`random\pcg_oneseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1392)
 
   function для заполнения состояния RNG, по одной версии для каждого размера и каждого стиля. В отличие от пошаговых function, эти function могут и должны вызывать обычные пользователи.
 
-  **Форма вызова [`pcg_oneseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2076):**
+  **Форма вызова [`pcg_oneseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1392):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_8_srandom_r(input_rng input_initstate)
@@ -291,9 +291,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_93920cefc66320a8).
 
-- [`random\pcg_setseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2153)
+- [`random\pcg_setseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1439)
 
-  **Форма вызова [`pcg_setseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2153):**
+  **Форма вызова [`pcg_setseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1439):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_srandom_r(input_rng input_initstate input_initseq)
@@ -305,9 +305,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_4345d1718715cb60).
 
-- [`random\pcg_setseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2166)
+- [`random\pcg_setseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1504)
 
-  **Форма вызова [`pcg_setseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2166):**
+  **Форма вызова [`pcg_setseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1504):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_srandom_r(input_rng input_initstate input_initseq)
@@ -319,9 +319,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_9666adc5c84cba8f).
 
-- [`random\pcg_setseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2271)
+- [`random\pcg_setseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1587)
 
-  **Форма вызова [`pcg_setseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2271):**
+  **Форма вызова [`pcg_setseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1587):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_srandom_r(input_rng input_initstate input_initseq)
@@ -333,9 +333,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_f18e28abf138b9db).
 
-- [`random\pcg_setseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2342)
+- [`random\pcg_setseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1658)
 
-  **Форма вызова [`pcg_setseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2342):**
+  **Форма вызова [`pcg_setseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1658):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_srandom_r(input_rng input_initstate input_initseq)
@@ -347,9 +347,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_46c6b8f65765acb1).
 
-- [`random\pcg_setseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2377)
+- [`random\pcg_setseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1693)
 
-  **Форма вызова [`pcg_setseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2377):**
+  **Форма вызова [`pcg_setseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1693):**
 
   ```lm2
   random\pcg_c\pcg_setseq_8_srandom_r(input_rng input_initstate input_initseq)
@@ -361,9 +361,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_d93c106b0cf1558c).
 
-- [`random\pcg_unique_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1550)
+- [`random\pcg_unique_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L866)
 
-  **Форма вызова [`pcg_unique_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1550):**
+  **Форма вызова [`pcg_unique_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L866):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_srandom_r(input_rng input_initstate)
@@ -375,9 +375,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_7f19bad2b739a529).
 
-- [`random\pcg_unique_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1690)
+- [`random\pcg_unique_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1006)
 
-  **Форма вызова [`pcg_unique_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1690):**
+  **Форма вызова [`pcg_unique_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1006):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_srandom_r(input_rng input_initstate)
@@ -389,9 +389,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_73398861602c3366).
 
-- [`random\pcg_unique_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1872)
+- [`random\pcg_unique_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1188)
 
-  **Форма вызова [`pcg_unique_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1872):**
+  **Форма вызова [`pcg_unique_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1188):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_srandom_r(input_rng input_initstate)
@@ -403,9 +403,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_2f9e73c4eb0ba821).
 
-- [`random\pcg_unique_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2024)
+- [`random\pcg_unique_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1340)
 
-  **Форма вызова [`pcg_unique_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2024):**
+  **Форма вызова [`pcg_unique_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1340):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_srandom_r(input_rng input_initstate)
@@ -417,9 +417,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_2701047ef2719977).
 
-- [`random\pcg_unique_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2082)
+- [`random\pcg_unique_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1398)
 
-  **Форма вызова [`pcg_unique_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2082):**
+  **Форма вызова [`pcg_unique_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1398):**
 
   ```lm2
   random\pcg_c\pcg_unique_8_srandom_r(input_rng input_initstate)
@@ -444,13 +444,13 @@ HighestBitExample:
 | `n` | В `SDL_rand`/`SDL_rand_r` верхняя исключённая граница: результат от 0 до n−1. |
 | `uuid`, `buffer`, `uuid_str` | UUID для генерации/разбора, выходной текстовый буфер или исходная строка UUID. |
 
-- [`random\rand`](../../docs/core_catalog/bindings/random.lm2#L2812)
+- [`random\rand`](../../docs/core_catalog/bindings/random.lm2#L3122)
 
   Сгенерируйте псевдослучайное число меньше n для положительного n
 
   **Результат:** случайное значение в диапазоне [0 .. n-1].
 
-  **Форма вызова [`SDL_rand`](../../docs/core_catalog/bindings/random.lm2#L2812):**
+  **Форма вызова [`SDL_rand`](../../docs/core_catalog/bindings/random.lm2#L3122):**
 
   ```lm2
   random\sdl\rand(input_n)
@@ -462,13 +462,13 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_76264f2094f6e424).
 
-- [`random\rand_bits`](../../docs/core_catalog/bindings/random.lm2#L2847)
+- [`random\rand_bits`](../../docs/core_catalog/bindings/random.lm2#L3177)
 
   Сгенерируйте псевдослучайные bit 32.
 
   **Результат:** случайное значение в диапазоне [0-SDL_MAX_UINT32].
 
-  **Форма вызова [`SDL_rand_bits`](../../docs/core_catalog/bindings/random.lm2#L2847):**
+  **Форма вызова [`SDL_rand_bits`](../../docs/core_catalog/bindings/random.lm2#L3177):**
 
   ```lm2
   random\sdl\rand_bits()
@@ -480,13 +480,13 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d0eed45122ffbd8a).
 
-- [`random\rand_bits_r`](../../docs/core_catalog/bindings/random.lm2#L2869)
+- [`random\rand_bits_r`](../../docs/core_catalog/bindings/random.lm2#L3199)
 
   Сгенерируйте псевдослучайные bit 32.
 
   **Результат:** случайное значение в диапазоне [0-SDL_MAX_UINT32].
 
-  **Форма вызова [`SDL_rand_bits_r`](../../docs/core_catalog/bindings/random.lm2#L2869):**
+  **Форма вызова [`SDL_rand_bits_r`](../../docs/core_catalog/bindings/random.lm2#L3199):**
 
   ```lm2
   random\sdl\rand_bits_r(input_state)
@@ -498,13 +498,13 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8fb16c0c8b340b66).
 
-- [`random\rand_r`](../../docs/core_catalog/bindings/random.lm2#L2836)
+- [`random\rand_r`](../../docs/core_catalog/bindings/random.lm2#L3166)
 
   Сгенерируйте псевдослучайное число меньше n для положительного n
 
   **Результат:** случайное значение в диапазоне [0 .. n-1].
 
-  **Форма вызова [`SDL_rand_r`](../../docs/core_catalog/bindings/random.lm2#L2836):**
+  **Форма вызова [`SDL_rand_r`](../../docs/core_catalog/bindings/random.lm2#L3166):**
 
   ```lm2
   random\sdl\rand_r(input_state input_n)
@@ -516,11 +516,11 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_544f262ba894999e).
 
-- [`random\uuid_format`](../../docs/core_catalog/bindings/random.lm2#L171)
+- [`random\uuid_format`](../../docs/core_catalog/bindings/random.lm2#L261)
 
   Отформатируйте UUID в string, следуя стандартному format.
 
-  **Форма вызова [`apr_uuid_format`](../../docs/core_catalog/bindings/random.lm2#L171):**
+  **Форма вызова [`apr_uuid_format`](../../docs/core_catalog/bindings/random.lm2#L261):**
 
   ```lm2
   random\apr_util\uuid_format(input_buffer input_uuid)
@@ -532,11 +532,11 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_fbe994e41d96a8ff).
 
-- [`random\uuid_get`](../../docs/core_catalog/bindings/random.lm2#L181)
+- [`random\uuid_get`](../../docs/core_catalog/bindings/random.lm2#L271)
 
   Создайте и верните (новый) UUID.
 
-  **Форма вызова [`apr_uuid_get`](../../docs/core_catalog/bindings/random.lm2#L181):**
+  **Форма вызова [`apr_uuid_get`](../../docs/core_catalog/bindings/random.lm2#L271):**
 
   ```lm2
   random\apr_util\uuid_get(input_uuid)
@@ -548,11 +548,11 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_87c7ce6e046291dd).
 
-- [`random\uuid_parse`](../../docs/core_catalog/bindings/random.lm2#L158)
+- [`random\uuid_parse`](../../docs/core_catalog/bindings/random.lm2#L248)
 
   Разобрать string стандартного format в UUID.
 
-  **Форма вызова [`apr_uuid_parse`](../../docs/core_catalog/bindings/random.lm2#L158):**
+  **Форма вызова [`apr_uuid_parse`](../../docs/core_catalog/bindings/random.lm2#L248):**
 
   ```lm2
   random\apr_util\uuid_parse(input_uuid input_uuid_str)
@@ -564,9 +564,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_34b97f96923644e7).
 
-- [`random\random_gen_isize`](../../docs/core_catalog/bindings/random.lm2#L275)
+- [`random\random_gen_isize`](../../docs/core_catalog/bindings/random.lm2#L405)
 
-  **Форма вызова [`gb_random_gen_isize`](../../docs/core_catalog/bindings/random.lm2#L275):**
+  **Форма вызова [`gb_random_gen_isize`](../../docs/core_catalog/bindings/random.lm2#L405):**
 
   ```lm2
   random\gb\random_gen_isize(input_r)
@@ -578,9 +578,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_bb1d9da401702747).
 
-- [`random\random_gen_u32`](../../docs/core_catalog/bindings/random.lm2#L284)
+- [`random\random_gen_u32`](../../docs/core_catalog/bindings/random.lm2#L414)
 
-  **Форма вызова [`gb_random_gen_u32`](../../docs/core_catalog/bindings/random.lm2#L284):**
+  **Форма вызова [`gb_random_gen_u32`](../../docs/core_catalog/bindings/random.lm2#L414):**
 
   ```lm2
   random\gb\random_gen_u32(input_r)
@@ -592,9 +592,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_1540cbcf7135fecc).
 
-- [`random\random_gen_u32_unique`](../../docs/core_catalog/bindings/random.lm2#L289)
+- [`random\random_gen_u32_unique`](../../docs/core_catalog/bindings/random.lm2#L419)
 
-  **Форма вызова [`gb_random_gen_u32_unique`](../../docs/core_catalog/bindings/random.lm2#L289):**
+  **Форма вызова [`gb_random_gen_u32_unique`](../../docs/core_catalog/bindings/random.lm2#L419):**
 
   ```lm2
   random\gb\random_gen_u32_unique(input_r)
@@ -606,9 +606,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_dabe801b69efbeef).
 
-- [`random\random_gen_u64`](../../docs/core_catalog/bindings/random.lm2#L298)
+- [`random\random_gen_u64`](../../docs/core_catalog/bindings/random.lm2#L428)
 
-  **Форма вызова [`gb_random_gen_u64`](../../docs/core_catalog/bindings/random.lm2#L298):**
+  **Форма вызова [`gb_random_gen_u64`](../../docs/core_catalog/bindings/random.lm2#L428):**
 
   ```lm2
   random\gb\random_gen_u64(input_r)
@@ -620,9 +620,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_078870cb0b0e5d2a).
 
-- [`random\lmx_ea_rand`](../../docs/core_catalog/bindings/random.lm2#L207)
+- [`random\lmx_ea_rand`](../../docs/core_catalog/bindings/random.lm2#L287)
 
-  **Форма вызова [`lmx_ea_rand`](../../docs/core_catalog/bindings/random.lm2#L207):**
+  **Форма вызова [`lmx_ea_rand`](../../docs/core_catalog/bindings/random.lm2#L287):**
 
   ```lm2
   random\ea_libc\lmx_ea_rand()
@@ -634,9 +634,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_8a0f7e5dfb168d21).
 
-- [`random\lmx_ea_rand_r`](../../docs/core_catalog/bindings/random.lm2#L198)
+- [`random\lmx_ea_rand_r`](../../docs/core_catalog/bindings/random.lm2#L297)
 
-  **Форма вызова [`lmx_ea_rand_r`](../../docs/core_catalog/bindings/random.lm2#L198):**
+  **Форма вызова [`lmx_ea_rand_r`](../../docs/core_catalog/bindings/random.lm2#L297):**
 
   ```lm2
   random\ea_libc\lmx_ea_rand_r(input_state)
@@ -648,9 +648,9 @@ HighestBitExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_7f214dd7071225bf).
 
-- [`random\lmx_rng_next`](../../docs/core_catalog/bindings/random.lm2#L3165)
+- [`random\lmx_rng_next`](../../docs/core_catalog/bindings/random.lm2#L3525)
 
-  **Форма вызова [`lmx_rng_next`](../../docs/core_catalog/bindings/random.lm2#L3165):**
+  **Форма вызова [`lmx_rng_next`](../../docs/core_catalog/bindings/random.lm2#L3525):**
 
   ```lm2
   random\xoshiro\lmx_rng_next(input_rng)
@@ -672,8 +672,8 @@ HighestBitExample:
 ```lm2
 Examples:
     usage:
-        @c.lmx_rng: rng
-        return: c.uint64_t
+        @random\xoshiro\lmx_rng: rng
+        return: uint64_t
         run:
             return: random\lmx_rng_next(rng)
 ```
@@ -690,7 +690,7 @@ Examples:
 
 Проверка ожидает нативный результат: `11520`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_xoshiro.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/base_xoshiro.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/base_xoshiro.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/base_xoshiro.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -699,9 +699,9 @@ Examples:
 
 Аргументов нет: `pcg32_random` и `pcg64_random` возвращают следующее 32- или 64-битное число общего генератора и продвигают его состояние.
 
-- [`random\pcg32_random`](../../docs/core_catalog/bindings/random.lm2#L2447)
+- [`random\pcg32_random`](../../docs/core_catalog/bindings/random.lm2#L1751)
 
-  **Форма вызова [`pcg32_random`](../../docs/core_catalog/bindings/random.lm2#L2447):**
+  **Форма вызова [`pcg32_random`](../../docs/core_catalog/bindings/random.lm2#L1751):**
 
   ```lm2
   random\pcg_c\pcg32_random()
@@ -713,9 +713,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_6cacf3f78955b313).
 
-- [`random\pcg64_random`](../../docs/core_catalog/bindings/random.lm2#L2455)
+- [`random\pcg64_random`](../../docs/core_catalog/bindings/random.lm2#L1759)
 
-  **Форма вызова [`pcg64_random`](../../docs/core_catalog/bindings/random.lm2#L2455):**
+  **Форма вызова [`pcg64_random`](../../docs/core_catalog/bindings/random.lm2#L1759):**
 
   ```lm2
   random\pcg_c\pcg64_random()
@@ -732,9 +732,9 @@ Examples:
 
 **Аргументы:** `rng` — Состояние выбранного варианта PCG; вызов возвращает очередное число и обновляет состояние. Разрядности состояния/результата указаны в имени метода.
 
-- [`random\pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L624)
+- [`random\pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1875)
 
-  **Форма вызова [`pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L624):**
+  **Форма вызова [`pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1875):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_rxs_m_64_random_r(input_rng)
@@ -746,9 +746,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_77d9402eeed530c2).
 
-- [`random\pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L629)
+- [`random\pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1880)
 
-  **Форма вызова [`pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L629):**
+  **Форма вызова [`pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1880):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_xsh_rr_64_random_r(input_rng)
@@ -760,9 +760,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_0aa19787a855ab51).
 
-- [`random\pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L634)
+- [`random\pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1885)
 
-  **Форма вызова [`pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L634):**
+  **Форма вызова [`pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1885):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_xsh_rs_64_random_r(input_rng)
@@ -774,9 +774,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_2d7001d0e0bceea0).
 
-- [`random\pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L639)
+- [`random\pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1890)
 
-  **Форма вызова [`pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L639):**
+  **Форма вызова [`pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1890):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_xsl_rr_64_random_r(input_rng)
@@ -788,9 +788,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_0898f8b101e7f21f).
 
-- [`random\pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L721)
+- [`random\pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1972)
 
-  **Форма вызова [`pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L721):**
+  **Форма вызова [`pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1972):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
@@ -802,9 +802,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_4a0d30f716c037cc).
 
-- [`random\pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L726)
+- [`random\pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1977)
 
-  **Форма вызова [`pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L726):**
+  **Форма вызова [`pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1977):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_xsh_rr_8_random_r(input_rng)
@@ -816,9 +816,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_abea6e4544cb03d8).
 
-- [`random\pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L731)
+- [`random\pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1982)
 
-  **Форма вызова [`pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L731):**
+  **Форма вызова [`pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1982):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_xsh_rs_8_random_r(input_rng)
@@ -830,9 +830,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_533d0776b7e6f1a2).
 
-- [`random\pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L792)
+- [`random\pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2043)
 
-  **Форма вызова [`pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L792):**
+  **Форма вызова [`pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2043):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_rxs_m_16_random_r(input_rng)
@@ -844,9 +844,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_0ca0c5a6a34aeb81).
 
-- [`random\pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L797)
+- [`random\pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2048)
 
-  **Форма вызова [`pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L797):**
+  **Форма вызова [`pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2048):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_xsh_rr_16_random_r(input_rng)
@@ -858,9 +858,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_277c72e356ecdca0).
 
-- [`random\pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L802)
+- [`random\pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2053)
 
-  **Форма вызова [`pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L802):**
+  **Форма вызова [`pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2053):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_xsh_rs_16_random_r(input_rng)
@@ -872,9 +872,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_8e0a5d2e735bb2ae).
 
-- [`random\pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L874)
+- [`random\pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2125)
 
-  **Форма вызова [`pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L874):**
+  **Форма вызова [`pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2125):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_rxs_m_32_random_r(input_rng)
@@ -886,9 +886,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_4eabf1e7d5578f80).
 
-- [`random\pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L879)
+- [`random\pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2130)
 
-  **Форма вызова [`pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L879):**
+  **Форма вызова [`pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2130):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_xsh_rr_32_random_r(input_rng)
@@ -900,9 +900,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_0af115dece32ab23).
 
-- [`random\pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L884)
+- [`random\pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2135)
 
-  **Форма вызова [`pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L884):**
+  **Форма вызова [`pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2135):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_xsh_rs_32_random_r(input_rng)
@@ -914,9 +914,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_c16a08d7e41b3471).
 
-- [`random\pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L889)
+- [`random\pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2140)
 
-  **Форма вызова [`pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L889):**
+  **Форма вызова [`pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2140):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_xsl_rr_32_random_r(input_rng)
@@ -933,9 +933,9 @@ Examples:
 
 **Аргументы:** `rng` — Состояние выбранного варианта PCG; вызов возвращает очередное число и обновляет состояние. Разрядности состояния/результата указаны в имени метода.
 
-- [`random\pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L644)
+- [`random\pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1895)
 
-  **Форма вызова [`pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L644):**
+  **Форма вызова [`pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1895):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_rxs_m_64_random_r(input_rng)
@@ -947,9 +947,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_f2900f5154f6f48d).
 
-- [`random\pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L600)
+- [`random\pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1851)
 
-  **Форма вызова [`pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L600):**
+  **Форма вызова [`pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1851):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(input_rng)
@@ -961,9 +961,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_9e567e940e19edf3).
 
-- [`random\pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L649)
+- [`random\pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1900)
 
-  **Форма вызова [`pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L649):**
+  **Форма вызова [`pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1900):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(input_rng)
@@ -975,9 +975,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_b6bec9dc7cf062b1).
 
-- [`random\pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L654)
+- [`random\pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1905)
 
-  **Форма вызова [`pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L654):**
+  **Форма вызова [`pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1905):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(input_rng)
@@ -989,9 +989,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_2fb1a8894ec065ae).
 
-- [`random\pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L659)
+- [`random\pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1910)
 
-  **Форма вызова [`pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L659):**
+  **Форма вызова [`pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1910):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(input_rng)
@@ -1003,9 +1003,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_fde3e0f255b24e15).
 
-- [`random\pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L605)
+- [`random\pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1856)
 
-  **Форма вызова [`pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L605):**
+  **Форма вызова [`pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1856):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(input_rng)
@@ -1017,11 +1017,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_de869eca00a8218c).
 
-- [`random\pcg_oneseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L737)
+- [`random\pcg_oneseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1988)
 
   function генерации для RXS M
 
-  **Форма вызова [`pcg_oneseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L737):**
+  **Форма вызова [`pcg_oneseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1988):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
@@ -1033,9 +1033,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_501cd816b56f49a3).
 
-- [`random\pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L707)
+- [`random\pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1958)
 
-  **Форма вызова [`pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L707):**
+  **Форма вызова [`pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1958):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(input_rng)
@@ -1047,11 +1047,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_69c1e0ffad3a33d4).
 
-- [`random\pcg_oneseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L743)
+- [`random\pcg_oneseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1994)
 
   function генерации для XSH RR
 
-  **Форма вызова [`pcg_oneseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L743):**
+  **Форма вызова [`pcg_oneseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1994):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(input_rng)
@@ -1063,11 +1063,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_2c3feb7e0607a66a).
 
-- [`random\pcg_oneseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L749)
+- [`random\pcg_oneseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2000)
 
   function генерации для XSH RS
 
-  **Форма вызова [`pcg_oneseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L749):**
+  **Форма вызова [`pcg_oneseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2000):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(input_rng)
@@ -1079,9 +1079,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_fd3bdc617da22ae2).
 
-- [`random\pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L807)
+- [`random\pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2058)
 
-  **Форма вызова [`pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L807):**
+  **Форма вызова [`pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2058):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_rxs_m_16_random_r(input_rng)
@@ -1093,9 +1093,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_bde30eabd2d27980).
 
-- [`random\pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L841)
+- [`random\pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2092)
 
-  **Форма вызова [`pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L841):**
+  **Форма вызова [`pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2092):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(input_rng)
@@ -1107,9 +1107,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_71be1db371407af7).
 
-- [`random\pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L812)
+- [`random\pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2063)
 
-  **Форма вызова [`pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L812):**
+  **Форма вызова [`pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2063):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(input_rng)
@@ -1121,9 +1121,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_ecbe551e0259cbd6).
 
-- [`random\pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L817)
+- [`random\pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2068)
 
-  **Форма вызова [`pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L817):**
+  **Форма вызова [`pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2068):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(input_rng)
@@ -1135,9 +1135,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_764b87aac1d83311).
 
-- [`random\pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L894)
+- [`random\pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2145)
 
-  **Форма вызова [`pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L894):**
+  **Форма вызова [`pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2145):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_rxs_m_32_random_r(input_rng)
@@ -1149,9 +1149,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_9847527ac1a0e84e).
 
-- [`random\pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L939)
+- [`random\pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2190)
 
-  **Форма вызова [`pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L939):**
+  **Форма вызова [`pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2190):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(input_rng)
@@ -1163,9 +1163,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_ea996d9a1817be5d).
 
-- [`random\pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L899)
+- [`random\pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2150)
 
-  **Форма вызова [`pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L899):**
+  **Форма вызова [`pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2150):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(input_rng)
@@ -1177,9 +1177,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_a77e639a6f13317a).
 
-- [`random\pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L904)
+- [`random\pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2155)
 
-  **Форма вызова [`pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L904):**
+  **Форма вызова [`pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2155):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(input_rng)
@@ -1191,11 +1191,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_0da45422c6fc092c).
 
-- [`random\pcg_oneseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L910)
+- [`random\pcg_oneseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2161)
 
   function генерации для XSL RR ( определены только для type "large")
 
-  **Форма вызова [`pcg_oneseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L910):**
+  **Форма вызова [`pcg_oneseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2161):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(input_rng)
@@ -1207,11 +1207,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_0f87796dc209ed7c).
 
-- [`random\pcg_oneseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L945)
+- [`random\pcg_oneseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2196)
 
   function генерации для XSL RR RR ( определены только для type "large")
 
-  **Форма вызова [`pcg_oneseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L945):**
+  **Форма вызова [`pcg_oneseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2196):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(input_rng)
@@ -1223,11 +1223,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_77a2737c374e2d80).
 
-- [`random\pcg_oneseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L985)
+- [`random\pcg_oneseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2236)
 
   function генерации для RXS M XS (нет версий MCG, поскольку они не имеют смысла, если вы хотите использовать все состояние)
 
-  **Форма вызова [`pcg_oneseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L985):**
+  **Форма вызова [`pcg_oneseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2236):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(input_rng)
@@ -1244,9 +1244,9 @@ Examples:
 
 **Аргументы:** `rng` — Состояние выбранного варианта PCG; вызов возвращает очередное число и обновляет состояние. Разрядности состояния/результата указаны в имени метода.
 
-- [`random\pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1029)
+- [`random\pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2280)
 
-  **Форма вызова [`pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1029):**
+  **Форма вызова [`pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2280):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_rxs_m_64_random_r(input_rng)
@@ -1258,9 +1258,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_1e3ad047327b06f9).
 
-- [`random\pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1015)
+- [`random\pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L2266)
 
-  **Форма вызова [`pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1015):**
+  **Форма вызова [`pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L2266):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(input_rng)
@@ -1272,9 +1272,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_d6593826ea017c60).
 
-- [`random\pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1034)
+- [`random\pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2285)
 
-  **Форма вызова [`pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1034):**
+  **Форма вызова [`pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2285):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsh_rr_64_random_r(input_rng)
@@ -1286,9 +1286,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_d9da785e03a8d3d0).
 
-- [`random\pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1039)
+- [`random\pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2290)
 
-  **Форма вызова [`pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1039):**
+  **Форма вызова [`pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2290):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsh_rs_64_random_r(input_rng)
@@ -1300,9 +1300,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_7bb626169480575f).
 
-- [`random\pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1044)
+- [`random\pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2295)
 
-  **Форма вызова [`pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1044):**
+  **Форма вызова [`pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2295):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsl_rr_64_random_r(input_rng)
@@ -1314,9 +1314,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_c7a03c1ec5b081a6).
 
-- [`random\pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1020)
+- [`random\pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L2271)
 
-  **Форма вызова [`pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1020):**
+  **Форма вызова [`pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L2271):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(input_rng)
@@ -1328,9 +1328,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_1ce9daa6b8d090b5).
 
-- [`random\pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1071)
+- [`random\pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2322)
 
-  **Форма вызова [`pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1071):**
+  **Форма вызова [`pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2322):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
@@ -1342,9 +1342,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_db8d67e833c630e5).
 
-- [`random\pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1062)
+- [`random\pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2313)
 
-  **Форма вызова [`pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1062):**
+  **Форма вызова [`pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2313):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(input_rng)
@@ -1356,9 +1356,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_9917aa21848abd92).
 
-- [`random\pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1076)
+- [`random\pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2327)
 
-  **Форма вызова [`pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1076):**
+  **Форма вызова [`pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2327):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_xsh_rr_8_random_r(input_rng)
@@ -1370,9 +1370,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_36c6e3955e48cd84).
 
-- [`random\pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1081)
+- [`random\pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2332)
 
-  **Форма вызова [`pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1081):**
+  **Форма вызова [`pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2332):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_xsh_rs_8_random_r(input_rng)
@@ -1384,9 +1384,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_828aa695ecd56059).
 
-- [`random\pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1099)
+- [`random\pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2350)
 
-  **Форма вызова [`pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1099):**
+  **Форма вызова [`pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2350):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_rxs_m_16_random_r(input_rng)
@@ -1398,9 +1398,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_1aae5abebec41f39).
 
-- [`random\pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1118)
+- [`random\pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2369)
 
-  **Форма вызова [`pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1118):**
+  **Форма вызова [`pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2369):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(input_rng)
@@ -1412,9 +1412,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_f8b5b23420d6496a).
 
-- [`random\pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1104)
+- [`random\pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2355)
 
-  **Форма вызова [`pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1104):**
+  **Форма вызова [`pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2355):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_xsh_rr_16_random_r(input_rng)
@@ -1426,9 +1426,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_be263e99412a18e7).
 
-- [`random\pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1109)
+- [`random\pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2360)
 
-  **Форма вызова [`pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1109):**
+  **Форма вызова [`pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2360):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_xsh_rs_16_random_r(input_rng)
@@ -1440,9 +1440,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_9758ef78d9119c61).
 
-- [`random\pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1136)
+- [`random\pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2387)
 
-  **Форма вызова [`pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1136):**
+  **Форма вызова [`pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2387):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_rxs_m_32_random_r(input_rng)
@@ -1454,9 +1454,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_1e892625cefd4c06).
 
-- [`random\pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1160)
+- [`random\pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2411)
 
-  **Форма вызова [`pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1160):**
+  **Форма вызова [`pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2411):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(input_rng)
@@ -1468,9 +1468,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_0f124a7d240347c6).
 
-- [`random\pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1141)
+- [`random\pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2392)
 
-  **Форма вызова [`pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1141):**
+  **Форма вызова [`pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2392):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(input_rng)
@@ -1482,9 +1482,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_7f3ece29f5af3379).
 
-- [`random\pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1146)
+- [`random\pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2397)
 
-  **Форма вызова [`pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1146):**
+  **Форма вызова [`pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2397):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsh_rs_32_random_r(input_rng)
@@ -1496,9 +1496,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_42ab6e6f1c355ff0).
 
-- [`random\pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1151)
+- [`random\pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2402)
 
-  **Форма вызова [`pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1151):**
+  **Форма вызова [`pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2402):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsl_rr_32_random_r(input_rng)
@@ -1510,9 +1510,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_29ca632a6853e939).
 
-- [`random\pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1165)
+- [`random\pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2416)
 
-  **Форма вызова [`pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1165):**
+  **Форма вызова [`pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2416):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(input_rng)
@@ -1524,9 +1524,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_598626ceda32126a).
 
-- [`random\pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1183)
+- [`random\pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2434)
 
-  **Форма вызова [`pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1183):**
+  **Форма вызова [`pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2434):**
 
   ```lm2
   random\pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(input_rng)
@@ -1543,9 +1543,9 @@ Examples:
 
 **Аргументы:** `rng` — Состояние выбранного варианта PCG; вызов возвращает очередное число и обновляет состояние. Разрядности состояния/результата указаны в имени метода.
 
-- [`random\pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L664)
+- [`random\pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1915)
 
-  **Форма вызова [`pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L664):**
+  **Форма вызова [`pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1915):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_rxs_m_64_random_r(input_rng)
@@ -1557,9 +1557,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_ace26f722be6be78).
 
-- [`random\pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L610)
+- [`random\pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1861)
 
-  **Форма вызова [`pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L610):**
+  **Форма вызова [`pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1861):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(input_rng)
@@ -1571,9 +1571,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_687725c376c067dd).
 
-- [`random\pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L669)
+- [`random\pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1920)
 
-  **Форма вызова [`pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L669):**
+  **Форма вызова [`pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1920):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsh_rr_64_random_r(input_rng)
@@ -1585,9 +1585,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_a2a3164ab737df18).
 
-- [`random\pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L674)
+- [`random\pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1925)
 
-  **Форма вызова [`pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L674):**
+  **Форма вызова [`pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1925):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsh_rs_64_random_r(input_rng)
@@ -1599,9 +1599,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_343d22021f071ed6).
 
-- [`random\pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L679)
+- [`random\pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1930)
 
-  **Форма вызова [`pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L679):**
+  **Форма вызова [`pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1930):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsl_rr_64_random_r(input_rng)
@@ -1613,9 +1613,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_21f5ebf28e82bc49).
 
-- [`random\pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L615)
+- [`random\pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1866)
 
-  **Форма вызова [`pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L615):**
+  **Форма вызова [`pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1866):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(input_rng)
@@ -1627,9 +1627,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_41b45c27e0f3708b).
 
-- [`random\pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L754)
+- [`random\pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2005)
 
-  **Форма вызова [`pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L754):**
+  **Форма вызова [`pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2005):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
@@ -1641,9 +1641,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_0fb0e028e13e6874).
 
-- [`random\pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L712)
+- [`random\pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1963)
 
-  **Форма вызова [`pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L712):**
+  **Форма вызова [`pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1963):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(input_rng)
@@ -1655,9 +1655,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_7fd1b4c759f962f3).
 
-- [`random\pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L759)
+- [`random\pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2010)
 
-  **Форма вызова [`pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L759):**
+  **Форма вызова [`pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2010):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_xsh_rr_8_random_r(input_rng)
@@ -1669,9 +1669,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_41925012425037b2).
 
-- [`random\pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L764)
+- [`random\pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2015)
 
-  **Форма вызова [`pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L764):**
+  **Форма вызова [`pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2015):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_xsh_rs_8_random_r(input_rng)
@@ -1683,9 +1683,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_b253331a369dae01).
 
-- [`random\pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L822)
+- [`random\pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2073)
 
-  **Форма вызова [`pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L822):**
+  **Форма вызова [`pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2073):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_rxs_m_16_random_r(input_rng)
@@ -1697,9 +1697,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_5ffe36aabe0f37a9).
 
-- [`random\pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L846)
+- [`random\pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2097)
 
-  **Форма вызова [`pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L846):**
+  **Форма вызова [`pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2097):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(input_rng)
@@ -1711,9 +1711,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_200e15fa28cc0978).
 
-- [`random\pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L827)
+- [`random\pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2078)
 
-  **Форма вызова [`pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L827):**
+  **Форма вызова [`pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2078):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_xsh_rr_16_random_r(input_rng)
@@ -1725,9 +1725,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_c754f0c1421617b6).
 
-- [`random\pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L832)
+- [`random\pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2083)
 
-  **Форма вызова [`pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L832):**
+  **Форма вызова [`pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2083):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_xsh_rs_16_random_r(input_rng)
@@ -1739,9 +1739,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_0003c362653ff32c).
 
-- [`random\pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L915)
+- [`random\pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2166)
 
-  **Форма вызова [`pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L915):**
+  **Форма вызова [`pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2166):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_rxs_m_32_random_r(input_rng)
@@ -1753,9 +1753,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_a0e836d96266bb17).
 
-- [`random\pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L950)
+- [`random\pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2201)
 
-  **Форма вызова [`pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L950):**
+  **Форма вызова [`pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2201):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(input_rng)
@@ -1767,9 +1767,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_2ed62443c2af5792).
 
-- [`random\pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L920)
+- [`random\pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2171)
 
-  **Форма вызова [`pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L920):**
+  **Форма вызова [`pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2171):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsh_rr_32_random_r(input_rng)
@@ -1781,9 +1781,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_f6085746025dfd64).
 
-- [`random\pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L925)
+- [`random\pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2176)
 
-  **Форма вызова [`pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L925):**
+  **Форма вызова [`pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2176):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsh_rs_32_random_r(input_rng)
@@ -1795,9 +1795,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_dfb0c29775d6ec81).
 
-- [`random\pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L930)
+- [`random\pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2181)
 
-  **Форма вызова [`pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L930):**
+  **Форма вызова [`pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2181):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsl_rr_32_random_r(input_rng)
@@ -1809,9 +1809,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_492c61ae407faf76).
 
-- [`random\pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L955)
+- [`random\pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2206)
 
-  **Форма вызова [`pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L955):**
+  **Форма вызова [`pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2206):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(input_rng)
@@ -1837,13 +1837,13 @@ Examples:
 | `r`, `rng`, `state` | Изменяемое состояние генератора; формы без аргумента используют общее состояние. |
 | `lower_inc`, `higher_inc` | Нижняя и верхняя границы `gb_random_range_*`. Формы uniform/SDL_randf возвращают число в [0, 1). |
 
-- [`random\randf`](../../docs/core_catalog/bindings/random.lm2#L2857)
+- [`random\randf`](../../docs/core_catalog/bindings/random.lm2#L3187)
 
   Сгенерируйте однородное псевдослучайное число с плавающей запятой меньше 1.0.
 
   **Результат:** случайное значение в диапазоне [0.0, 1.0).
 
-  **Форма вызова [`SDL_randf`](../../docs/core_catalog/bindings/random.lm2#L2857):**
+  **Форма вызова [`SDL_randf`](../../docs/core_catalog/bindings/random.lm2#L3187):**
 
   ```lm2
   random\sdl\randf()
@@ -1855,13 +1855,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fa146755d939bb57).
 
-- [`random\randf_r`](../../docs/core_catalog/bindings/random.lm2#L2880)
+- [`random\randf_r`](../../docs/core_catalog/bindings/random.lm2#L3210)
 
   Сгенерируйте однородное псевдослучайное число с плавающей запятой меньше 1.0.
 
   **Результат:** случайное значение в диапазоне [0.0, 1.0).
 
-  **Форма вызова [`SDL_randf_r`](../../docs/core_catalog/bindings/random.lm2#L2880):**
+  **Форма вызова [`SDL_randf_r`](../../docs/core_catalog/bindings/random.lm2#L3210):**
 
   ```lm2
   random\sdl\randf_r(input_state)
@@ -1873,11 +1873,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7795d9c5525cde1).
 
-- [`random\c99_gsl_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3176)
+- [`random\c99_gsl_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3510)
 
   Включено по умолчанию в полной математической цели. При этом используются текущие разрешающие реализации, выбранные вместо GPL Cubature.
 
-  **Форма вызова [`c99_gsl_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3176):**
+  **Форма вызова [`c99_gsl_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3510):**
 
   ```lm2
   random\xoshiro\c99_gsl_rng_uniform(input_rng)
@@ -1889,9 +1889,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_xoshiro.ru.md#method-capi_f2f92e1e72142ad3).
 
-- [`random\random_range_f64`](../../docs/core_catalog/bindings/random.lm2#L237)
+- [`random\random_range_f64`](../../docs/core_catalog/bindings/random.lm2#L367)
 
-  **Форма вызова [`gb_random_range_f64`](../../docs/core_catalog/bindings/random.lm2#L237):**
+  **Форма вызова [`gb_random_range_f64`](../../docs/core_catalog/bindings/random.lm2#L367):**
 
   ```lm2
   random\gb\random_range_f64(input_r input_lower_inc input_higher_inc)
@@ -1903,9 +1903,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ccf0940d17054247).
 
-- [`random\random_range_i64`](../../docs/core_catalog/bindings/random.lm2#L251)
+- [`random\random_range_i64`](../../docs/core_catalog/bindings/random.lm2#L381)
 
-  **Форма вызова [`gb_random_range_i64`](../../docs/core_catalog/bindings/random.lm2#L251):**
+  **Форма вызова [`gb_random_range_i64`](../../docs/core_catalog/bindings/random.lm2#L381):**
 
   ```lm2
   random\gb\random_range_i64(input_r input_lower_inc input_higher_inc)
@@ -1917,9 +1917,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_278c8e3b0a9f02d2).
 
-- [`random\random_range_isize`](../../docs/core_catalog/bindings/random.lm2#L265)
+- [`random\random_range_isize`](../../docs/core_catalog/bindings/random.lm2#L395)
 
-  **Форма вызова [`gb_random_range_isize`](../../docs/core_catalog/bindings/random.lm2#L265):**
+  **Форма вызова [`gb_random_range_isize`](../../docs/core_catalog/bindings/random.lm2#L395):**
 
   ```lm2
   random\gb\random_range_isize(input_r input_lower_inc input_higher_inc)
@@ -1931,11 +1931,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_532176c5187f581a).
 
-- [`random\lmx_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3182)
+- [`random\lmx_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3516)
 
   Равномерный двоичный double в [0, 1),  с использованием старших bit 53.
 
-  **Форма вызова [`lmx_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3182):**
+  **Форма вызова [`lmx_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3516):**
 
   ```lm2
   random\xoshiro\lmx_rng_uniform(input_rng)
@@ -1952,9 +1952,9 @@ Examples:
 
 **Аргументы:** `bound` — Положительная верхняя граница: результат принадлежит [0, bound). Используется общее состояние PCG.
 
-- [`random\pcg32_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1321)
+- [`random\pcg32_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L2600)
 
-  **Форма вызова [`pcg32_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1321):**
+  **Форма вызова [`pcg32_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L2600):**
 
   ```lm2
   random\pcg_c\pcg32_boundedrand(input_bound)
@@ -1966,9 +1966,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_e504df620dea81e7).
 
-- [`random\pcg64_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1375)
+- [`random\pcg64_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L2654)
 
-  **Форма вызова [`pcg64_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1375):**
+  **Форма вызова [`pcg64_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L2654):**
 
   ```lm2
   random\pcg_c\pcg64_boundedrand(input_bound)
@@ -1988,9 +1988,9 @@ Examples:
 | `rng` | Изменяемое состояние выбранного генератора PCG. |
 | `bound` | Положительная верхняя исключённая граница результата [0, bound). |
 
-- [`random\pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1562)
+- [`random\pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L878)
 
-  **Форма вызова [`pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1562):**
+  **Форма вызова [`pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L878):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(input_rng input_bound)
@@ -2002,9 +2002,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_4e620ae50ec0a2a3).
 
-- [`random\pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1568)
+- [`random\pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L884)
 
-  **Форма вызова [`pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1568):**
+  **Форма вызова [`pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L884):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
@@ -2016,9 +2016,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_e011c8c5d78fca7c).
 
-- [`random\pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1574)
+- [`random\pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L890)
 
-  **Форма вызова [`pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1574):**
+  **Форма вызова [`pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L890):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
@@ -2030,9 +2030,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_481a05759909255e).
 
-- [`random\pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1580)
+- [`random\pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L896)
 
-  **Форма вызова [`pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1580):**
+  **Форма вызова [`pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L896):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
@@ -2044,9 +2044,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_a09850d8391e1f73).
 
-- [`random\pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1702)
+- [`random\pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1018)
 
-  **Форма вызова [`pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1702):**
+  **Форма вызова [`pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1018):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
@@ -2058,9 +2058,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_384b5e895951fe18).
 
-- [`random\pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1708)
+- [`random\pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1024)
 
-  **Форма вызова [`pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1708):**
+  **Форма вызова [`pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1024):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
@@ -2072,9 +2072,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_58a5d7e9a6f8b73b).
 
-- [`random\pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1714)
+- [`random\pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1030)
 
-  **Форма вызова [`pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1714):**
+  **Форма вызова [`pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1030):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
@@ -2086,9 +2086,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_1253f0c848c86fef).
 
-- [`random\pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1762)
+- [`random\pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1078)
 
-  **Форма вызова [`pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1762):**
+  **Форма вызова [`pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1078):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(input_rng input_bound)
@@ -2100,9 +2100,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_c2232d81c13ec2d6).
 
-- [`random\pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1768)
+- [`random\pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1084)
 
-  **Форма вызова [`pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1768):**
+  **Форма вызова [`pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1084):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
@@ -2114,9 +2114,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_f2a5d2e6d270736a).
 
-- [`random\pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1774)
+- [`random\pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1090)
 
-  **Форма вызова [`pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1774):**
+  **Форма вызова [`pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1090):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
@@ -2128,9 +2128,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_87bc803d70e66f80).
 
-- [`random\pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1884)
+- [`random\pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1200)
 
-  **Форма вызова [`pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1884):**
+  **Форма вызова [`pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1200):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(input_rng input_bound)
@@ -2142,9 +2142,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_bb976145bbab438d).
 
-- [`random\pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1890)
+- [`random\pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1206)
 
-  **Форма вызова [`pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1890):**
+  **Форма вызова [`pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1206):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
@@ -2156,9 +2156,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_71d47cccf9a07b6f).
 
-- [`random\pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1896)
+- [`random\pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1212)
 
-  **Форма вызова [`pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1896):**
+  **Форма вызова [`pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1212):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
@@ -2170,9 +2170,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_f11aa83b64a612f3).
 
-- [`random\pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1902)
+- [`random\pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1218)
 
-  **Форма вызова [`pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1902):**
+  **Форма вызова [`pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1218):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
@@ -2192,9 +2192,9 @@ Examples:
 | `rng` | Изменяемое состояние выбранного генератора PCG. |
 | `bound` | Положительная верхняя исключённая граница результата [0, bound). |
 
-- [`random\pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1586)
+- [`random\pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L902)
 
-  **Форма вызова [`pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1586):**
+  **Форма вызова [`pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L902):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
@@ -2206,9 +2206,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_4b06a58d11c610b5).
 
-- [`random\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1488)
+- [`random\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L804)
 
-  **Форма вызова [`pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1488):**
+  **Форма вызова [`pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L804):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
@@ -2220,9 +2220,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_d1e139d4cafa5abb).
 
-- [`random\pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1592)
+- [`random\pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L908)
 
-  **Форма вызова [`pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1592):**
+  **Форма вызова [`pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L908):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
@@ -2234,9 +2234,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_41828eb97a01a35d).
 
-- [`random\pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1598)
+- [`random\pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L914)
 
-  **Форма вызова [`pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1598):**
+  **Форма вызова [`pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L914):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
@@ -2248,9 +2248,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_9e4a0170375de54b).
 
-- [`random\pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1604)
+- [`random\pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L920)
 
-  **Форма вызова [`pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1604):**
+  **Форма вызова [`pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L920):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
@@ -2262,9 +2262,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_39f119b0afdb77f5).
 
-- [`random\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1494)
+- [`random\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L810)
 
-  **Форма вызова [`pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1494):**
+  **Форма вызова [`pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L810):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
@@ -2276,9 +2276,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_f3ca2055211e8cd1).
 
-- [`random\pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1720)
+- [`random\pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1036)
 
-  **Форма вызова [`pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1720):**
+  **Форма вызова [`pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1036):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
@@ -2290,9 +2290,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_97bfb1fd1d0e92c1).
 
-- [`random\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1640)
+- [`random\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L956)
 
-  **Форма вызова [`pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1640):**
+  **Форма вызова [`pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L956):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
@@ -2304,9 +2304,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_98df24e0a4a0672a).
 
-- [`random\pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1726)
+- [`random\pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1042)
 
-  **Форма вызова [`pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1726):**
+  **Форма вызова [`pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1042):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
@@ -2318,9 +2318,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_4edc5709be983b83).
 
-- [`random\pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1732)
+- [`random\pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1048)
 
-  **Форма вызова [`pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1732):**
+  **Форма вызова [`pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1048):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
@@ -2332,9 +2332,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_34f7bac947f1ce0b).
 
-- [`random\pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1780)
+- [`random\pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1096)
 
-  **Форма вызова [`pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1780):**
+  **Форма вызова [`pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1096):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
@@ -2346,9 +2346,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_caf983b07d91275e).
 
-- [`random\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1822)
+- [`random\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1138)
 
-  **Форма вызова [`pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1822):**
+  **Форма вызова [`pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1138):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
@@ -2360,9 +2360,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_06cb0d49ee1593be).
 
-- [`random\pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1786)
+- [`random\pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1102)
 
-  **Форма вызова [`pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1786):**
+  **Форма вызова [`pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1102):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
@@ -2374,9 +2374,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_1ddc73ea577e45cc).
 
-- [`random\pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1792)
+- [`random\pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1108)
 
-  **Форма вызова [`pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1792):**
+  **Форма вызова [`pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1108):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
@@ -2388,9 +2388,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_3f367bcec7a5febd).
 
-- [`random\pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1908)
+- [`random\pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1224)
 
-  **Форма вызова [`pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1908):**
+  **Форма вызова [`pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1224):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
@@ -2402,9 +2402,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_94c4431a0cbfb22a).
 
-- [`random\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1962)
+- [`random\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1278)
 
-  **Форма вызова [`pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1962):**
+  **Форма вызова [`pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1278):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
@@ -2416,9 +2416,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_976f47f7cd46e142).
 
-- [`random\pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1914)
+- [`random\pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1230)
 
-  **Форма вызова [`pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1914):**
+  **Форма вызова [`pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1230):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
@@ -2430,9 +2430,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_a02c6db75b7a7d7d).
 
-- [`random\pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1920)
+- [`random\pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1236)
 
-  **Форма вызова [`pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1920):**
+  **Форма вызова [`pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1236):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
@@ -2444,9 +2444,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_cdb85f61eb9afb9b).
 
-- [`random\pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1926)
+- [`random\pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1242)
 
-  **Форма вызова [`pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1926):**
+  **Форма вызова [`pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1242):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
@@ -2458,9 +2458,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_8f02453f3820eabd).
 
-- [`random\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1968)
+- [`random\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1284)
 
-  **Форма вызова [`pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1968):**
+  **Форма вызова [`pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1284):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
@@ -2472,9 +2472,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_90e6cf3d9c7d4335).
 
-- [`random\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2036)
+- [`random\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1352)
 
-  **Форма вызова [`pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2036):**
+  **Форма вызова [`pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1352):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
@@ -2494,9 +2494,9 @@ Examples:
 | `rng` | Изменяемое состояние выбранного генератора PCG. |
 | `bound` | Положительная верхняя исключённая граница результата [0, bound). |
 
-- [`random\pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2122)
+- [`random\pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1451)
 
-  **Форма вызова [`pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2122):**
+  **Форма вызова [`pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1451):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
@@ -2508,9 +2508,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_1074f7f1a48f2ea6).
 
-- [`random\pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2094)
+- [`random\pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1410)
 
-  **Форма вызова [`pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2094):**
+  **Форма вызова [`pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1410):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
@@ -2522,9 +2522,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_36fe166bf0766b61).
 
-- [`random\pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2128)
+- [`random\pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1457)
 
-  **Форма вызова [`pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2128):**
+  **Форма вызова [`pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1457):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
@@ -2536,9 +2536,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_44af70dac4e90a67).
 
-- [`random\pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2134)
+- [`random\pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1463)
 
-  **Форма вызова [`pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2134):**
+  **Форма вызова [`pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1463):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
@@ -2550,9 +2550,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_7310bb1a8058bac8).
 
-- [`random\pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2140)
+- [`random\pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1469)
 
-  **Форма вызова [`pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2140):**
+  **Форма вызова [`pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1469):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
@@ -2564,9 +2564,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_c58a2a71bd63f583).
 
-- [`random\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2100)
+- [`random\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1416)
 
-  **Форма вызова [`pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2100):**
+  **Форма вызова [`pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1416):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
@@ -2578,9 +2578,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_a7f1ebc8b6bea40a).
 
-- [`random\pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2200)
+- [`random\pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1516)
 
-  **Форма вызова [`pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2200):**
+  **Форма вызова [`pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1516):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
@@ -2592,9 +2592,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_0f74905c382ddc8b).
 
-- [`random\pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2178)
+- [`random\pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1481)
 
-  **Форма вызова [`pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2178):**
+  **Форма вызова [`pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1481):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
@@ -2606,9 +2606,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_3cc90009c1248fae).
 
-- [`random\pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2206)
+- [`random\pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1522)
 
-  **Форма вызова [`pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2206):**
+  **Форма вызова [`pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1522):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
@@ -2620,9 +2620,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_d8c302c078c50d78).
 
-- [`random\pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2212)
+- [`random\pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1528)
 
-  **Форма вызова [`pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2212):**
+  **Форма вызова [`pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1528):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
@@ -2634,9 +2634,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_1115b67dc4f4daf6).
 
-- [`random\pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2224)
+- [`random\pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1540)
 
-  **Форма вызова [`pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2224):**
+  **Форма вызова [`pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1540):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
@@ -2648,9 +2648,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_0977ea334dbdc8bf).
 
-- [`random\pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2248)
+- [`random\pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1564)
 
-  **Форма вызова [`pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2248):**
+  **Форма вызова [`pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1564):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
@@ -2662,9 +2662,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_e60e5e0bff393dff).
 
-- [`random\pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2230)
+- [`random\pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1546)
 
-  **Форма вызова [`pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2230):**
+  **Форма вызова [`pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1546):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
@@ -2676,9 +2676,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_c5525100d130cb68).
 
-- [`random\pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2236)
+- [`random\pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1552)
 
-  **Форма вызова [`pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2236):**
+  **Форма вызова [`pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1552):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
@@ -2690,9 +2690,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_c515d2fbd2c59c89).
 
-- [`random\pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2283)
+- [`random\pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1599)
 
-  **Форма вызова [`pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2283):**
+  **Форма вызова [`pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1599):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
@@ -2704,9 +2704,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_de7fbee6a5ef8cb0).
 
-- [`random\pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2313)
+- [`random\pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1629)
 
-  **Форма вызова [`pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2313):**
+  **Форма вызова [`pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1629):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
@@ -2718,9 +2718,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_7f160badbf351733).
 
-- [`random\pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2289)
+- [`random\pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1605)
 
-  **Форма вызова [`pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2289):**
+  **Форма вызова [`pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1605):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
@@ -2732,9 +2732,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_f0d444d7d4a762b2).
 
-- [`random\pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2295)
+- [`random\pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1611)
 
-  **Форма вызова [`pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2295):**
+  **Форма вызова [`pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1611):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
@@ -2746,9 +2746,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_9ecd49ff11f185a4).
 
-- [`random\pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2301)
+- [`random\pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1617)
 
-  **Форма вызова [`pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2301):**
+  **Форма вызова [`pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1617):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
@@ -2760,9 +2760,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_1187d13081d675ec).
 
-- [`random\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2319)
+- [`random\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1635)
 
-  **Форма вызова [`pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2319):**
+  **Форма вызова [`pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1635):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
@@ -2774,9 +2774,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_6522081f0390abed).
 
-- [`random\pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2354)
+- [`random\pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1670)
 
-  **Форма вызова [`pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2354):**
+  **Форма вызова [`pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1670):**
 
   ```lm2
   random\pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
@@ -2796,9 +2796,9 @@ Examples:
 | `rng` | Изменяемое состояние выбранного генератора PCG. |
 | `bound` | Положительная верхняя исключённая граница результата [0, bound). |
 
-- [`random\pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1610)
+- [`random\pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L926)
 
-  **Форма вызова [`pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1610):**
+  **Форма вызова [`pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L926):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(input_rng input_bound)
@@ -2810,9 +2810,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_b3926941df6583a1).
 
-- [`random\pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1500)
+- [`random\pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L816)
 
-  **Форма вызова [`pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1500):**
+  **Форма вызова [`pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L816):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
@@ -2824,9 +2824,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_b1749c95b267bf05).
 
-- [`random\pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1616)
+- [`random\pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L932)
 
-  **Форма вызова [`pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1616):**
+  **Форма вызова [`pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L932):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
@@ -2838,9 +2838,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_48953b1ad160dd24).
 
-- [`random\pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1622)
+- [`random\pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L938)
 
-  **Форма вызова [`pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1622):**
+  **Форма вызова [`pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L938):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
@@ -2852,9 +2852,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_07f0d0750f8328ef).
 
-- [`random\pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1628)
+- [`random\pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L944)
 
-  **Форма вызова [`pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1628):**
+  **Форма вызова [`pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L944):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
@@ -2866,9 +2866,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_e125e4e3b8c89c8c).
 
-- [`random\pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1506)
+- [`random\pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L822)
 
-  **Форма вызова [`pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1506):**
+  **Форма вызова [`pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L822):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
@@ -2880,9 +2880,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_4a766cefb7bebd84).
 
-- [`random\pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1738)
+- [`random\pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1054)
 
-  **Форма вызова [`pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1738):**
+  **Форма вызова [`pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1054):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
@@ -2894,9 +2894,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_1e5d955c16e22d2a).
 
-- [`random\pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1646)
+- [`random\pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L962)
 
-  **Форма вызова [`pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1646):**
+  **Форма вызова [`pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L962):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
@@ -2908,9 +2908,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_5aa23bf7b163f1ea).
 
-- [`random\pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1744)
+- [`random\pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1060)
 
-  **Форма вызова [`pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1744):**
+  **Форма вызова [`pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1060):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
@@ -2922,9 +2922,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_606957d4d1bf22b4).
 
-- [`random\pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1750)
+- [`random\pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1066)
 
-  **Форма вызова [`pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1750):**
+  **Форма вызова [`pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1066):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
@@ -2936,9 +2936,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_4231db207c6da996).
 
-- [`random\pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1798)
+- [`random\pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1114)
 
-  **Форма вызова [`pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1798):**
+  **Форма вызова [`pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1114):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(input_rng input_bound)
@@ -2950,9 +2950,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_d305b0cbd0455956).
 
-- [`random\pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1828)
+- [`random\pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1144)
 
-  **Форма вызова [`pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1828):**
+  **Форма вызова [`pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1144):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
@@ -2964,9 +2964,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_668eda75048321f9).
 
-- [`random\pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1804)
+- [`random\pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1120)
 
-  **Форма вызова [`pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1804):**
+  **Форма вызова [`pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1120):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
@@ -2978,9 +2978,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_d41b02514baf51e7).
 
-- [`random\pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1810)
+- [`random\pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1126)
 
-  **Форма вызова [`pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1810):**
+  **Форма вызова [`pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1126):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
@@ -2992,9 +2992,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_81d93aa7abd3d269).
 
-- [`random\pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1932)
+- [`random\pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1248)
 
-  **Форма вызова [`pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1932):**
+  **Форма вызова [`pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1248):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(input_rng input_bound)
@@ -3006,9 +3006,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_181149d1bb34a207).
 
-- [`random\pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1974)
+- [`random\pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1290)
 
-  **Форма вызова [`pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1974):**
+  **Форма вызова [`pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1290):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
@@ -3020,9 +3020,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_bccbdb40d991011f).
 
-- [`random\pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1938)
+- [`random\pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1254)
 
-  **Форма вызова [`pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1938):**
+  **Форма вызова [`pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1254):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
@@ -3034,9 +3034,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_20bf3fc909614362).
 
-- [`random\pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1944)
+- [`random\pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1260)
 
-  **Форма вызова [`pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1944):**
+  **Форма вызова [`pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1260):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
@@ -3048,9 +3048,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_eab368e6577f7a93).
 
-- [`random\pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1950)
+- [`random\pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1266)
 
-  **Форма вызова [`pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1950):**
+  **Форма вызова [`pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1266):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
@@ -3062,9 +3062,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_daea004da0a17b21).
 
-- [`random\pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1980)
+- [`random\pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1296)
 
-  **Форма вызова [`pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1980):**
+  **Форма вызова [`pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1296):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
@@ -3086,9 +3086,9 @@ Examples:
 | `cur_mult`, `cur_plus` | Множитель и прибавляемая константа линейного перехода состояния. |
 | `jump` | Полином перехода xoshiro для выбора далёкого участка последовательности. |
 
-- [`random\lmx_rng_jump`](../../docs/core_catalog/bindings/random.lm2#L3190)
+- [`random\lmx_rng_jump`](../../docs/core_catalog/bindings/random.lm2#L3533)
 
-  **Форма вызова [`lmx_rng_jump`](../../docs/core_catalog/bindings/random.lm2#L3190):**
+  **Форма вызова [`lmx_rng_jump`](../../docs/core_catalog/bindings/random.lm2#L3533):**
 
   ```lm2
   random\xoshiro\lmx_rng_jump(input_rng)
@@ -3100,9 +3100,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_xoshiro.ru.md#method-capi_f2777f54811d33f3).
 
-- [`random\lmx_rng_jump_ce`](../../docs/core_catalog/bindings/random.lm2#L3155)
+- [`random\lmx_rng_jump_ce`](../../docs/core_catalog/bindings/random.lm2#L3498)
 
-  **Форма вызова [`lmx_rng_jump_ce`](../../docs/core_catalog/bindings/random.lm2#L3155):**
+  **Форма вызова [`lmx_rng_jump_ce`](../../docs/core_catalog/bindings/random.lm2#L3498):**
 
   ```lm2
   random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
@@ -3114,9 +3114,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_xoshiro.ru.md#method-capi_00e5ef6fcc01711f).
 
-- [`random\lmx_rng_jump_n`](../../docs/core_catalog/bindings/random.lm2#L3130)
+- [`random\lmx_rng_jump_n`](../../docs/core_catalog/bindings/random.lm2#L3473)
 
-  **Форма вызова [`lmx_rng_jump_n`](../../docs/core_catalog/bindings/random.lm2#L3130):**
+  **Форма вызова [`lmx_rng_jump_n`](../../docs/core_catalog/bindings/random.lm2#L3473):**
 
   ```lm2
   random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
@@ -3128,9 +3128,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_xoshiro.ru.md#method-capi_6c3cf423212f5210).
 
-- [`random\lmx_rng_long_jump`](../../docs/core_catalog/bindings/random.lm2#L3195)
+- [`random\lmx_rng_long_jump`](../../docs/core_catalog/bindings/random.lm2#L3538)
 
-  **Форма вызова [`lmx_rng_long_jump`](../../docs/core_catalog/bindings/random.lm2#L3195):**
+  **Форма вызова [`lmx_rng_long_jump`](../../docs/core_catalog/bindings/random.lm2#L3538):**
 
   ```lm2
   random\xoshiro\lmx_rng_long_jump(input_rng)
@@ -3142,9 +3142,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_xoshiro.ru.md#method-capi_ad1bf3aec6be9f2e).
 
-- [`random\pcg32_advance`](../../docs/core_catalog/bindings/random.lm2#L1383)
+- [`random\pcg32_advance`](../../docs/core_catalog/bindings/random.lm2#L2662)
 
-  **Форма вызова [`pcg32_advance`](../../docs/core_catalog/bindings/random.lm2#L1383):**
+  **Форма вызова [`pcg32_advance`](../../docs/core_catalog/bindings/random.lm2#L2662):**
 
   ```lm2
   random\pcg_c\pcg32_advance(input_delta)
@@ -3156,9 +3156,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_a81c2d614052124c).
 
-- [`random\pcg64_advance`](../../docs/core_catalog/bindings/random.lm2#L1200)
+- [`random\pcg64_advance`](../../docs/core_catalog/bindings/random.lm2#L1778)
 
-  **Форма вызова [`pcg64_advance`](../../docs/core_catalog/bindings/random.lm2#L1200):**
+  **Форма вызова [`pcg64_advance`](../../docs/core_catalog/bindings/random.lm2#L1778):**
 
   ```lm2
   random\pcg_c\pcg64_advance(input_delta)
@@ -3170,9 +3170,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_74bbb2706c65b166).
 
-- [`random\pcg_advance_lcg_128`](../../docs/core_catalog/bindings/random.lm2#L1239)
+- [`random\pcg_advance_lcg_128`](../../docs/core_catalog/bindings/random.lm2#L1817)
 
-  **Форма вызова [`pcg_advance_lcg_128`](../../docs/core_catalog/bindings/random.lm2#L1239):**
+  **Форма вызова [`pcg_advance_lcg_128`](../../docs/core_catalog/bindings/random.lm2#L1817):**
 
   ```lm2
   random\pcg_c\pcg_advance_lcg_128(input_state input_delta input_cur_mult input_cur_plus)
@@ -3184,11 +3184,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_6ccb3ebc25abf562).
 
-- [`random\pcg_advance_lcg_16`](../../docs/core_catalog/bindings/random.lm2#L1289)
+- [`random\pcg_advance_lcg_16`](../../docs/core_catalog/bindings/random.lm2#L2568)
 
   Многоступенчатые function продвижения (переход вперед, возврат назад)
 
-  **Форма вызова [`pcg_advance_lcg_16`](../../docs/core_catalog/bindings/random.lm2#L1289):**
+  **Форма вызова [`pcg_advance_lcg_16`](../../docs/core_catalog/bindings/random.lm2#L2568):**
 
   ```lm2
   random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur_plus)
@@ -3200,11 +3200,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_952fea5211ca5731).
 
-- [`random\pcg_advance_lcg_32`](../../docs/core_catalog/bindings/random.lm2#L1346)
+- [`random\pcg_advance_lcg_32`](../../docs/core_catalog/bindings/random.lm2#L2625)
 
   Многоступенчатые function продвижения (переход вперед, возврат назад)
 
-  **Форма вызова [`pcg_advance_lcg_32`](../../docs/core_catalog/bindings/random.lm2#L1346):**
+  **Форма вызова [`pcg_advance_lcg_32`](../../docs/core_catalog/bindings/random.lm2#L2625):**
 
   ```lm2
   random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur_plus)
@@ -3216,11 +3216,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_e000c6683127fa83).
 
-- [`random\pcg_advance_lcg_64`](../../docs/core_catalog/bindings/random.lm2#L1424)
+- [`random\pcg_advance_lcg_64`](../../docs/core_catalog/bindings/random.lm2#L2703)
 
   Многоступенчатые function продвижения (переход вперед, возврат назад)
 
-  **Форма вызова [`pcg_advance_lcg_64`](../../docs/core_catalog/bindings/random.lm2#L1424):**
+  **Форма вызова [`pcg_advance_lcg_64`](../../docs/core_catalog/bindings/random.lm2#L2703):**
 
   ```lm2
   random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur_plus)
@@ -3232,11 +3232,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_ca9649cb98eec0d8).
 
-- [`random\pcg_advance_lcg_8`](../../docs/core_catalog/bindings/random.lm2#L1476)
+- [`random\pcg_advance_lcg_8`](../../docs/core_catalog/bindings/random.lm2#L2755)
 
   Многоступенчатые function продвижения (переход вперед, возврат назад)
 
-  **Форма вызова [`pcg_advance_lcg_8`](../../docs/core_catalog/bindings/random.lm2#L1476):**
+  **Форма вызова [`pcg_advance_lcg_8`](../../docs/core_catalog/bindings/random.lm2#L2755):**
 
   ```lm2
   random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_plus)
@@ -3248,9 +3248,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_99c5fdabb60cd9ad).
 
-- [`random\pcg_mcg_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1516)
+- [`random\pcg_mcg_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L832)
 
-  **Форма вызова [`pcg_mcg_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1516):**
+  **Форма вызова [`pcg_mcg_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L832):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_advance_r(input_rng input_delta)
@@ -3262,9 +3262,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_315539de2b3d6c0e).
 
-- [`random\pcg_mcg_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1656)
+- [`random\pcg_mcg_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L972)
 
-  **Форма вызова [`pcg_mcg_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1656):**
+  **Форма вызова [`pcg_mcg_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L972):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_advance_r(input_rng input_delta)
@@ -3276,9 +3276,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_8b99675462eb5062).
 
-- [`random\pcg_mcg_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1838)
+- [`random\pcg_mcg_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1154)
 
-  **Форма вызова [`pcg_mcg_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1838):**
+  **Форма вызова [`pcg_mcg_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1154):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_advance_r(input_rng input_delta)
@@ -3290,9 +3290,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_4ba60886e68d39f8).
 
-- [`random\pcg_mcg_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1990)
+- [`random\pcg_mcg_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1306)
 
-  **Форма вызова [`pcg_mcg_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1990):**
+  **Форма вызова [`pcg_mcg_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1306):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_advance_r(input_rng input_delta)
@@ -3304,9 +3304,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_20d8d9d15e88695b).
 
-- [`random\pcg_mcg_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2046)
+- [`random\pcg_mcg_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1362)
 
-  **Форма вызова [`pcg_mcg_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2046):**
+  **Форма вызова [`pcg_mcg_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1362):**
 
   ```lm2
   random\pcg_c\pcg_mcg_8_advance_r(input_rng input_delta)
@@ -3318,9 +3318,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_deffe3a4bada7f8c).
 
-- [`random\pcg_oneseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1522)
+- [`random\pcg_oneseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L838)
 
-  **Форма вызова [`pcg_oneseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1522):**
+  **Форма вызова [`pcg_oneseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L838):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_advance_r(input_rng input_delta)
@@ -3332,9 +3332,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_d897b771ec04af1f).
 
-- [`random\pcg_oneseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1662)
+- [`random\pcg_oneseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L978)
 
-  **Форма вызова [`pcg_oneseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1662):**
+  **Форма вызова [`pcg_oneseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L978):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_advance_r(input_rng input_delta)
@@ -3346,9 +3346,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_e53e067c7ea173f5).
 
-- [`random\pcg_oneseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1844)
+- [`random\pcg_oneseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1160)
 
-  **Форма вызова [`pcg_oneseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1844):**
+  **Форма вызова [`pcg_oneseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1160):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_advance_r(input_rng input_delta)
@@ -3360,9 +3360,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_bb4ecf84019e8676).
 
-- [`random\pcg_oneseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1996)
+- [`random\pcg_oneseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1312)
 
-  **Форма вызова [`pcg_oneseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1996):**
+  **Форма вызова [`pcg_oneseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1312):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_advance_r(input_rng input_delta)
@@ -3374,9 +3374,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_96fbdbd062a37cb8).
 
-- [`random\pcg_oneseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2052)
+- [`random\pcg_oneseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1368)
 
-  **Форма вызова [`pcg_oneseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2052):**
+  **Форма вызова [`pcg_oneseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1368):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_8_advance_r(input_rng input_delta)
@@ -3388,9 +3388,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_12f80f2164a8f7ef).
 
-- [`random\pcg_setseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2110)
+- [`random\pcg_setseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1426)
 
-  **Форма вызова [`pcg_setseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2110):**
+  **Форма вызова [`pcg_setseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1426):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_advance_r(input_rng input_delta)
@@ -3402,9 +3402,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_fb6f0fc357e43c28).
 
-- [`random\pcg_setseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2188)
+- [`random\pcg_setseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1491)
 
-  **Форма вызова [`pcg_setseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2188):**
+  **Форма вызова [`pcg_setseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1491):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_advance_r(input_rng input_delta)
@@ -3416,9 +3416,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_f3b806ff95a1aed8).
 
-- [`random\pcg_setseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2258)
+- [`random\pcg_setseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1574)
 
-  **Форма вызова [`pcg_setseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2258):**
+  **Форма вызова [`pcg_setseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1574):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_advance_r(input_rng input_delta)
@@ -3430,9 +3430,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_f6815fc60ccf204c).
 
-- [`random\pcg_setseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2329)
+- [`random\pcg_setseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1645)
 
-  **Форма вызова [`pcg_setseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2329):**
+  **Форма вызова [`pcg_setseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1645):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_advance_r(input_rng input_delta)
@@ -3444,9 +3444,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_567e0a12ff144f9b).
 
-- [`random\pcg_setseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2364)
+- [`random\pcg_setseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1680)
 
-  **Форма вызова [`pcg_setseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2364):**
+  **Форма вызова [`pcg_setseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1680):**
 
   ```lm2
   random\pcg_c\pcg_setseq_8_advance_r(input_rng input_delta)
@@ -3458,9 +3458,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_ba3a420e673fe4d9).
 
-- [`random\pcg_unique_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1528)
+- [`random\pcg_unique_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L844)
 
-  **Форма вызова [`pcg_unique_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1528):**
+  **Форма вызова [`pcg_unique_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L844):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_advance_r(input_rng input_delta)
@@ -3472,9 +3472,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_69deb3aedcc47a74).
 
-- [`random\pcg_unique_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1668)
+- [`random\pcg_unique_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L984)
 
-  **Форма вызова [`pcg_unique_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1668):**
+  **Форма вызова [`pcg_unique_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L984):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_advance_r(input_rng input_delta)
@@ -3486,9 +3486,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_c1e9a8ea276336ee).
 
-- [`random\pcg_unique_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1850)
+- [`random\pcg_unique_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1166)
 
-  **Форма вызова [`pcg_unique_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1850):**
+  **Форма вызова [`pcg_unique_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1166):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_advance_r(input_rng input_delta)
@@ -3500,9 +3500,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_f540f6cf940007db).
 
-- [`random\pcg_unique_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2002)
+- [`random\pcg_unique_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1318)
 
-  **Форма вызова [`pcg_unique_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2002):**
+  **Форма вызова [`pcg_unique_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1318):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_advance_r(input_rng input_delta)
@@ -3514,9 +3514,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_39209439ad62d786).
 
-- [`random\pcg_unique_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2058)
+- [`random\pcg_unique_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1374)
 
-  **Форма вызова [`pcg_unique_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2058):**
+  **Форма вызова [`pcg_unique_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1374):**
 
   ```lm2
   random\pcg_c\pcg_unique_8_advance_r(input_rng input_delta)
@@ -3540,7 +3540,7 @@ Examples:
 | `n`, `table` | Число точек и таблица результата размерности dim×n. |
 | `i1`, `i2`, `b`, `c` | Целые аргументы вспомогательных битовых/арифметических операций. |
 
-- [`random\lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L2992)
+- [`random\lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L3291)
 
   **Пример LMX:**
 
@@ -3550,7 +3550,7 @@ Examples:
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 11. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L2992):**
+  **Форма вызова [`lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L3291):**
 
   ```lm2
   random\sobol\lmx_sobol_i4_bit_hi1(input_n)
@@ -3562,9 +3562,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_e2f2b23ce8df5e52).
 
-- [`random\lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2997)
+- [`random\lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L3296)
 
-  **Форма вызова [`lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2997):**
+  **Форма вызова [`lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L3296):**
 
   ```lm2
   random\sobol\lmx_sobol_i4_bit_lo0(input_n)
@@ -3576,9 +3576,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_4293619bb2990ed0).
 
-- [`random\lmx_sobol_i4_sobol`](../../docs/core_catalog/bindings/random.lm2#L3066)
+- [`random\lmx_sobol_i4_sobol`](../../docs/core_catalog/bindings/random.lm2#L3370)
 
-  **Форма вызова [`lmx_sobol_i4_sobol`](../../docs/core_catalog/bindings/random.lm2#L3066):**
+  **Форма вызова [`lmx_sobol_i4_sobol`](../../docs/core_catalog/bindings/random.lm2#L3370):**
 
   ```lm2
   random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
@@ -3590,9 +3590,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_21a3a5887bf50a42).
 
-- [`random\lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2983)
+- [`random\lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3281)
 
-  **Форма вызова [`lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2983):**
+  **Форма вызова [`lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3281):**
 
   ```lm2
   random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
@@ -3604,9 +3604,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_eaecd999e5c8238f).
 
-- [`random\lmx_sobol_i4_uniform`](../../docs/core_catalog/bindings/random.lm2#L3053)
+- [`random\lmx_sobol_i4_uniform`](../../docs/core_catalog/bindings/random.lm2#L3357)
 
-  **Форма вызова [`lmx_sobol_i4_uniform`](../../docs/core_catalog/bindings/random.lm2#L3053):**
+  **Форма вызова [`lmx_sobol_i4_uniform`](../../docs/core_catalog/bindings/random.lm2#L3357):**
 
   ```lm2
   random\sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
@@ -3618,9 +3618,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_1bb9e7eb8ef21eb4).
 
-- [`random\lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L2922)
+- [`random\lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L3323)
 
-  **Форма вызова [`lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L2922):**
+  **Форма вызова [`lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L3323):**
 
   ```lm2
   random\sobol\lmx_sobol_i8_bit_hi1(input_n)
@@ -3632,9 +3632,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_4bf5803722066863).
 
-- [`random\lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2927)
+- [`random\lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L3328)
 
-  **Форма вызова [`lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2927):**
+  **Форма вызова [`lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L3328):**
 
   ```lm2
   random\sobol\lmx_sobol_i8_bit_lo0(input_n)
@@ -3646,9 +3646,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_6aec9f78144493d4).
 
-- [`random\lmx_sobol_i8_max`](../../docs/core_catalog/bindings/random.lm2#L2907)
+- [`random\lmx_sobol_i8_max`](../../docs/core_catalog/bindings/random.lm2#L3308)
 
-  **Форма вызова [`lmx_sobol_i8_max`](../../docs/core_catalog/bindings/random.lm2#L2907):**
+  **Форма вызова [`lmx_sobol_i8_max`](../../docs/core_catalog/bindings/random.lm2#L3308):**
 
   ```lm2
   random\sobol\lmx_sobol_i8_max(input_i1 input_i2)
@@ -3660,9 +3660,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_5d89d35b53330372).
 
-- [`random\lmx_sobol_i8_min`](../../docs/core_catalog/bindings/random.lm2#L2913)
+- [`random\lmx_sobol_i8_min`](../../docs/core_catalog/bindings/random.lm2#L3314)
 
-  **Форма вызова [`lmx_sobol_i8_min`](../../docs/core_catalog/bindings/random.lm2#L2913):**
+  **Форма вызова [`lmx_sobol_i8_min`](../../docs/core_catalog/bindings/random.lm2#L3314):**
 
   ```lm2
   random\sobol\lmx_sobol_i8_min(input_i1 input_i2)
@@ -3674,9 +3674,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_c7432dabe4d0b62b).
 
-- [`random\lmx_sobol_i8_sobol`](../../docs/core_catalog/bindings/random.lm2#L3039)
+- [`random\lmx_sobol_i8_sobol`](../../docs/core_catalog/bindings/random.lm2#L3383)
 
-  **Форма вызова [`lmx_sobol_i8_sobol`](../../docs/core_catalog/bindings/random.lm2#L3039):**
+  **Форма вызова [`lmx_sobol_i8_sobol`](../../docs/core_catalog/bindings/random.lm2#L3383):**
 
   ```lm2
   random\sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
@@ -3688,9 +3688,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_ecc1af41f18c7ad4).
 
-- [`random\lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2970)
+- [`random\lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3268)
 
-  **Форма вызова [`lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2970):**
+  **Форма вызова [`lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3268):**
 
   ```lm2
   random\sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
@@ -3702,9 +3702,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_a3d3f56dd0689856).
 
-- [`random\lmx_sobol_i8_uniform`](../../docs/core_catalog/bindings/random.lm2#L3011)
+- [`random\lmx_sobol_i8_uniform`](../../docs/core_catalog/bindings/random.lm2#L3397)
 
-  **Форма вызова [`lmx_sobol_i8_uniform`](../../docs/core_catalog/bindings/random.lm2#L3011):**
+  **Форма вызова [`lmx_sobol_i8_uniform`](../../docs/core_catalog/bindings/random.lm2#L3397):**
 
   ```lm2
   random\sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
@@ -3716,9 +3716,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_1fb22e8da2737599).
 
-- [`random\lmx_sobol_r4_nint`](../../docs/core_catalog/bindings/random.lm2#L2947)
+- [`random\lmx_sobol_r4_nint`](../../docs/core_catalog/bindings/random.lm2#L3245)
 
-  **Форма вызова [`lmx_sobol_r4_nint`](../../docs/core_catalog/bindings/random.lm2#L2947):**
+  **Форма вызова [`lmx_sobol_r4_nint`](../../docs/core_catalog/bindings/random.lm2#L3245):**
 
   ```lm2
   random\sobol\lmx_sobol_r4_nint(input_x)
@@ -3730,9 +3730,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_ee6516435c4caafb).
 
-- [`random\lmx_sobol_r4_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3085)
+- [`random\lmx_sobol_r4_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3418)
 
-  **Форма вызова [`lmx_sobol_r4_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3085):**
+  **Форма вызова [`lmx_sobol_r4_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3418):**
 
   ```lm2
   random\sobol\lmx_sobol_r4_uniform_01(input_seed)
@@ -3744,9 +3744,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_7b372a982e3c3a3b).
 
-- [`random\lmx_sobol_r8_nint`](../../docs/core_catalog/bindings/random.lm2#L2937)
+- [`random\lmx_sobol_r8_nint`](../../docs/core_catalog/bindings/random.lm2#L3235)
 
-  **Форма вызова [`lmx_sobol_r8_nint`](../../docs/core_catalog/bindings/random.lm2#L2937):**
+  **Форма вызова [`lmx_sobol_r8_nint`](../../docs/core_catalog/bindings/random.lm2#L3235):**
 
   ```lm2
   random\sobol\lmx_sobol_r8_nint(input_x)
@@ -3758,9 +3758,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_9703ea58babe1d68).
 
-- [`random\lmx_sobol_r8_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3076)
+- [`random\lmx_sobol_r8_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3408)
 
-  **Форма вызова [`lmx_sobol_r8_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3076):**
+  **Форма вызова [`lmx_sobol_r8_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3408):**
 
   ```lm2
   random\sobol\lmx_sobol_r8_uniform_01(input_seed)
@@ -3772,9 +3772,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_0de5ce3d6c26ad63).
 
-- [`random\lmx_sobol_r8mat_write`](../../docs/core_catalog/bindings/random.lm2#L3026)
+- [`random\lmx_sobol_r8mat_write`](../../docs/core_catalog/bindings/random.lm2#L3343)
 
-  **Форма вызова [`lmx_sobol_r8mat_write`](../../docs/core_catalog/bindings/random.lm2#L3026):**
+  **Форма вызова [`lmx_sobol_r8mat_write`](../../docs/core_catalog/bindings/random.lm2#L3343):**
 
   ```lm2
   random\sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_table)
@@ -3786,9 +3786,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_31fbb99a05d7ccf8).
 
-- [`random\lmx_sobol_tau_sobol`](../../docs/core_catalog/bindings/random.lm2#L2957)
+- [`random\lmx_sobol_tau_sobol`](../../docs/core_catalog/bindings/random.lm2#L3255)
 
-  **Форма вызова [`lmx_sobol_tau_sobol`](../../docs/core_catalog/bindings/random.lm2#L2957):**
+  **Форма вызова [`lmx_sobol_tau_sobol`](../../docs/core_catalog/bindings/random.lm2#L3255):**
 
   ```lm2
   random\sobol\lmx_sobol_tau_sobol(input_dim_num)
@@ -3822,7 +3822,7 @@ C99Help_base_sobol\Examples\usage\run()
 
 Проверка ожидает нативный результат: `11`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_sobol.help.lm2#L41) · [Проверка LMX](../../docs/core_catalog/bindings/base_sobol.help.lm2#L53)
+[Пример LMX](../../docs/core_catalog/bindings/base_sobol.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/base_sobol.help.lm2#L54)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -3843,11 +3843,11 @@ C99Help_base_sobol\Examples\usage\run()
 | `f_source`, `p_source`, `threshold` | Callback источника энтропии, его данные и минимальное требуемое число байтов. |
 | `path` | Файл для сохранения/обновления seed генератора. |
 
-- [`random\crypto_sha256_new`](../../docs/core_catalog/bindings/random.lm2#L77)
+- [`random\crypto_sha256_new`](../../docs/core_catalog/bindings/random.lm2#L137)
 
   Выделите и инициализируйте context SHA-256 .
 
-  **Форма вызова [`apr_crypto_sha256_new`](../../docs/core_catalog/bindings/random.lm2#L77):**
+  **Форма вызова [`apr_crypto_sha256_new`](../../docs/core_catalog/bindings/random.lm2#L137):**
 
   ```lm2
   random\apr\crypto_sha256_new(input_p)
@@ -3859,11 +3859,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2138d1aa91721d2c).
 
-- [`random\random_add_entropy`](../../docs/core_catalog/bindings/random.lm2#L25)
+- [`random\random_add_entropy`](../../docs/core_catalog/bindings/random.lm2#L85)
 
   Смешайте пулы случайностей.
 
-  **Форма вызова [`apr_random_add_entropy`](../../docs/core_catalog/bindings/random.lm2#L25):**
+  **Форма вызова [`apr_random_add_entropy`](../../docs/core_catalog/bindings/random.lm2#L85):**
 
   ```lm2
   random\apr\random_add_entropy(input_g input_entropy_ input_bytes)
@@ -3875,11 +3875,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4a8a1d1159d364bb).
 
-- [`random\random_after_fork`](../../docs/core_catalog/bindings/random.lm2#L100)
+- [`random\random_after_fork`](../../docs/core_catalog/bindings/random.lm2#L160)
 
   Смешайте пулы случайностей после разветвления. Вызовите это в дочернем элементе после разветвления, чтобы смешать пулы случайности. Обратите внимание, что, как правило, плохая идея разветвлять процесс с настоящим PRNG — лучше иметь PRNG снаружи и получать случайность оттуда. Однако, если вам действительно необходимо это сделать, вам следует передать всю свою энтропию всем PRNG — не волнуйтесь, они не будут давать одинаковый результат. Обратите внимание, что apr_proc_fork() вызывает это за вас, поэтому только странные приложения могут вызывать его сами.
 
-  **Форма вызова [`apr_random_after_fork`](../../docs/core_catalog/bindings/random.lm2#L100):**
+  **Форма вызова [`apr_random_after_fork`](../../docs/core_catalog/bindings/random.lm2#L160):**
 
   ```lm2
   random\apr\random_after_fork(input_proc)
@@ -3891,11 +3891,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2a4868e783cf5acd).
 
-- [`random\random_barrier`](../../docs/core_catalog/bindings/random.lm2#L110)
+- [`random\random_barrier`](../../docs/core_catalog/bindings/random.lm2#L170)
 
   Гарантирует, что E bit условной энтропии смешиваются с PRNG перед извлечением дальнейшей случайности.
 
-  **Форма вызова [`apr_random_barrier`](../../docs/core_catalog/bindings/random.lm2#L110):**
+  **Форма вызова [`apr_random_barrier`](../../docs/core_catalog/bindings/random.lm2#L170):**
 
   ```lm2
   random\apr\random_barrier(input_g)
@@ -3907,11 +3907,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8359bf13a12286fe).
 
-- [`random\random_init`](../../docs/core_catalog/bindings/random.lm2#L66)
+- [`random\random_init`](../../docs/core_catalog/bindings/random.lm2#L126)
 
   Инициализируйте состояние PRNG.
 
-  **Форма вызова [`apr_random_init`](../../docs/core_catalog/bindings/random.lm2#L66):**
+  **Форма вызова [`apr_random_init`](../../docs/core_catalog/bindings/random.lm2#L126):**
 
   ```lm2
   random\apr\random_init(input_g input_p input_pool_hash input_key_hash input_prng_hash)
@@ -3923,11 +3923,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9d1d43dd36251ef3).
 
-- [`random\random_insecure_bytes`](../../docs/core_catalog/bindings/random.lm2#L40)
+- [`random\random_insecure_bytes`](../../docs/core_catalog/bindings/random.lm2#L100)
 
   Генерировать криптографически небезопасные случайные byte.
 
-  **Форма вызова [`apr_random_insecure_bytes`](../../docs/core_catalog/bindings/random.lm2#L40):**
+  **Форма вызова [`apr_random_insecure_bytes`](../../docs/core_catalog/bindings/random.lm2#L100):**
 
   ```lm2
   random\apr\random_insecure_bytes(input_g input_random input_bytes)
@@ -3939,11 +3939,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_943dbc67fa2274c0).
 
-- [`random\random_insecure_ready`](../../docs/core_catalog/bindings/random.lm2#L120)
+- [`random\random_insecure_ready`](../../docs/core_catalog/bindings/random.lm2#L180)
 
   Верните APR_SUCCESS, если PRNG заполнен достаточным количеством данных, и APR_ENOTENOUGHENTROPY в противном случае.
 
-  **Форма вызова [`apr_random_insecure_ready`](../../docs/core_catalog/bindings/random.lm2#L120):**
+  **Форма вызова [`apr_random_insecure_ready`](../../docs/core_catalog/bindings/random.lm2#L180):**
 
   ```lm2
   random\apr\random_insecure_ready(input_r)
@@ -3955,11 +3955,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7097c4b924104409).
 
-- [`random\random_secure_bytes`](../../docs/core_catalog/bindings/random.lm2#L48)
+- [`random\random_secure_bytes`](../../docs/core_catalog/bindings/random.lm2#L108)
 
   Генерируйте криптографически безопасные случайные byte.
 
-  **Форма вызова [`apr_random_secure_bytes`](../../docs/core_catalog/bindings/random.lm2#L48):**
+  **Форма вызова [`apr_random_secure_bytes`](../../docs/core_catalog/bindings/random.lm2#L108):**
 
   ```lm2
   random\apr\random_secure_bytes(input_g input_random input_bytes)
@@ -3971,11 +3971,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7326c957fecf2a12).
 
-- [`random\random_secure_ready`](../../docs/core_catalog/bindings/random.lm2#L126)
+- [`random\random_secure_ready`](../../docs/core_catalog/bindings/random.lm2#L186)
 
   Верните APR_SUCCESS, если криптографический PRNG заполнен достаточным количеством данных, в противном случае — APR_ENOTENOUGHENTROPY.
 
-  **Форма вызова [`apr_random_secure_ready`](../../docs/core_catalog/bindings/random.lm2#L126):**
+  **Форма вызова [`apr_random_secure_ready`](../../docs/core_catalog/bindings/random.lm2#L186):**
 
   ```lm2
   random\apr\random_secure_ready(input_r)
@@ -3987,11 +3987,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_17be0c1ef0ac75b6).
 
-- [`random\random_standard_new`](../../docs/core_catalog/bindings/random.lm2#L87)
+- [`random\random_standard_new`](../../docs/core_catalog/bindings/random.lm2#L147)
 
   Выделите и инициализируйте (apr_crypto_sha256_new) новое состояние PRNG.
 
-  **Форма вызова [`apr_random_standard_new`](../../docs/core_catalog/bindings/random.lm2#L87):**
+  **Форма вызова [`apr_random_standard_new`](../../docs/core_catalog/bindings/random.lm2#L147):**
 
   ```lm2
   random\apr\random_standard_new(input_p)
@@ -4003,13 +4003,13 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f4ea98b6c7ecb778).
 
-- [`random\mbedtls_entropy_add_source`](../../docs/core_catalog/bindings/random.lm2#L537)
+- [`random\mbedtls_entropy_add_source`](../../docs/core_catalog/bindings/random.lm2#L727)
 
   Добавляет источник энтропии в опрос (thread-safe, если включен MBEDTLS_THREADING_C)
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_ENTROPY_MAX_SOURCES.
 
-  **Форма вызова [`mbedtls_entropy_add_source`](../../docs/core_catalog/bindings/random.lm2#L537):**
+  **Форма вызова [`mbedtls_entropy_add_source`](../../docs/core_catalog/bindings/random.lm2#L727):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_add_source(input_ctx input_f_source input_p_source input_threshold input_strong)
@@ -4021,7 +4021,7 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d3d17acfdede26c4).
 
-- [`random\mbedtls_entropy_free`](../../docs/core_catalog/bindings/random.lm2#L565)
+- [`random\mbedtls_entropy_free`](../../docs/core_catalog/bindings/random.lm2#L755)
 
   Освободите данные в context
 
@@ -4042,7 +4042,7 @@ C99Help_base_sobol\Examples\usage\run()
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Форма вызова [`mbedtls_entropy_free`](../../docs/core_catalog/bindings/random.lm2#L565):**
+  **Форма вызова [`mbedtls_entropy_free`](../../docs/core_catalog/bindings/random.lm2#L755):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_free(input_ctx)
@@ -4054,13 +4054,13 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ec8c19fe5c92e88d).
 
-- [`random\mbedtls_entropy_func`](../../docs/core_catalog/bindings/random.lm2#L476)
+- [`random\mbedtls_entropy_func`](../../docs/core_catalog/bindings/random.lm2#L666)
 
   Извлечение энтропии из аккумулятора (максимальная длина: MBEDTLS_ENTROPY_BLOCK_SIZE) (thread-safe, если MBEDTLS_THREADING_C включен)
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_ENTROPY_SOURCE_FAILED.
 
-  **Форма вызова [`mbedtls_entropy_func`](../../docs/core_catalog/bindings/random.lm2#L476):**
+  **Форма вызова [`mbedtls_entropy_func`](../../docs/core_catalog/bindings/random.lm2#L666):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_func(input_data input_output input_len)
@@ -4072,13 +4072,13 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_97ebd74f82ebc8e2).
 
-- [`random\mbedtls_entropy_gather`](../../docs/core_catalog/bindings/random.lm2#L549)
+- [`random\mbedtls_entropy_gather`](../../docs/core_catalog/bindings/random.lm2#L739)
 
   Запустить дополнительный опрос сбора данных для аккумулятора (thread-safe, если включен MBEDTLS_THREADING_C)
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_ENTROPY_SOURCE_FAILED.
 
-  **Форма вызова [`mbedtls_entropy_gather`](../../docs/core_catalog/bindings/random.lm2#L549):**
+  **Форма вызова [`mbedtls_entropy_gather`](../../docs/core_catalog/bindings/random.lm2#L739):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_gather(input_ctx)
@@ -4090,7 +4090,7 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_50add35ac93435e8).
 
-- [`random\mbedtls_entropy_init`](../../docs/core_catalog/bindings/random.lm2#L571)
+- [`random\mbedtls_entropy_init`](../../docs/core_catalog/bindings/random.lm2#L761)
 
   Инициализируйте context
 
@@ -4114,7 +4114,7 @@ C99Help_base_sobol\Examples\usage\run()
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Форма вызова [`mbedtls_entropy_init`](../../docs/core_catalog/bindings/random.lm2#L571):**
+  **Форма вызова [`mbedtls_entropy_init`](../../docs/core_catalog/bindings/random.lm2#L761):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_init(input_ctx)
@@ -4126,13 +4126,13 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_966a304ceb121f16).
 
-- [`random\mbedtls_entropy_self_test`](../../docs/core_catalog/bindings/random.lm2#L452)
+- [`random\mbedtls_entropy_self_test`](../../docs/core_catalog/bindings/random.lm2#L622)
 
   План осмотра
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова [`mbedtls_entropy_self_test`](../../docs/core_catalog/bindings/random.lm2#L452):**
+  **Форма вызова [`mbedtls_entropy_self_test`](../../docs/core_catalog/bindings/random.lm2#L622):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_self_test(input_verbose)
@@ -4144,13 +4144,13 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_568c5855cf473421).
 
-- [`random\mbedtls_entropy_source_self_test`](../../docs/core_catalog/bindings/random.lm2#L459)
+- [`random\mbedtls_entropy_source_self_test`](../../docs/core_catalog/bindings/random.lm2#L629)
 
   План осмотра
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова [`mbedtls_entropy_source_self_test`](../../docs/core_catalog/bindings/random.lm2#L459):**
+  **Форма вызова [`mbedtls_entropy_source_self_test`](../../docs/core_catalog/bindings/random.lm2#L629):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_source_self_test(input_verbose)
@@ -4162,13 +4162,13 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_579e218801dfb961).
 
-- [`random\mbedtls_entropy_update_manual`](../../docs/core_catalog/bindings/random.lm2#L515)
+- [`random\mbedtls_entropy_update_manual`](../../docs/core_catalog/bindings/random.lm2#L705)
 
   Добавьте данные в аккумулятор вручную (thread-safe, если включен MBEDTLS_THREADING_C)
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова [`mbedtls_entropy_update_manual`](../../docs/core_catalog/bindings/random.lm2#L515):**
+  **Форма вызова [`mbedtls_entropy_update_manual`](../../docs/core_catalog/bindings/random.lm2#L705):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_update_manual(input_ctx input_data input_len)
@@ -4180,13 +4180,13 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_089ed8b52c65daa4).
 
-- [`random\mbedtls_entropy_update_nv_seed`](../../docs/core_catalog/bindings/random.lm2#L556)
+- [`random\mbedtls_entropy_update_nv_seed`](../../docs/core_catalog/bindings/random.lm2#L746)
 
   Запустите обновление начального файла в NV, используя текущий пул энтропии.
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова [`mbedtls_entropy_update_nv_seed`](../../docs/core_catalog/bindings/random.lm2#L556):**
+  **Форма вызова [`mbedtls_entropy_update_nv_seed`](../../docs/core_catalog/bindings/random.lm2#L746):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_update_nv_seed(input_ctx)
@@ -4198,13 +4198,13 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0a373dd05bf750d8).
 
-- [`random\mbedtls_entropy_update_seed_file`](../../docs/core_catalog/bindings/random.lm2#L491)
+- [`random\mbedtls_entropy_update_seed_file`](../../docs/core_catalog/bindings/random.lm2#L681)
 
   Прочитайте и обновите исходный файл. К этому instance добавляется начальное значение. Из исходного файла считывается не более MBEDTLS_ENTROPY_MAX_SEED_SIZE byte. Остальное игнорируется.
 
   **Результат:** 0 в случае успеха, MBEDTLS_ERR_ENTROPY_FILE_IO_ERROR в случае ошибки файла, MBEDTLS_ERR_ENTROPY_SOURCE_FAILED
 
-  **Форма вызова [`mbedtls_entropy_update_seed_file`](../../docs/core_catalog/bindings/random.lm2#L491):**
+  **Форма вызова [`mbedtls_entropy_update_seed_file`](../../docs/core_catalog/bindings/random.lm2#L681):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_update_seed_file(input_ctx input_path)
@@ -4216,13 +4216,13 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_12f632056d46028a).
 
-- [`random\mbedtls_entropy_write_seed_file`](../../docs/core_catalog/bindings/random.lm2#L499)
+- [`random\mbedtls_entropy_write_seed_file`](../../docs/core_catalog/bindings/random.lm2#L689)
 
   Написать исходный файл
 
   **Результат:** 0 в случае успеха, MBEDTLS_ERR_ENTROPY_FILE_IO_ERROR в случае ошибки файла или MBEDTLS_ERR_ENTROPY_SOURCE_FAILED.
 
-  **Форма вызова [`mbedtls_entropy_write_seed_file`](../../docs/core_catalog/bindings/random.lm2#L499):**
+  **Форма вызова [`mbedtls_entropy_write_seed_file`](../../docs/core_catalog/bindings/random.lm2#L689):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_write_seed_file(input_ctx input_path)
@@ -4234,11 +4234,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e23c84f9aa8139a6).
 
-- [`random\randombytes`](../../docs/core_catalog/bindings/random.lm2#L355)
+- [`random\randombytes`](../../docs/core_catalog/bindings/random.lm2#L515)
 
   -- Интерфейс совместимости с NaCl --
 
-  **Форма вызова [`randombytes`](../../docs/core_catalog/bindings/random.lm2#L355):**
+  **Форма вызова [`randombytes`](../../docs/core_catalog/bindings/random.lm2#L515):**
 
   ```lm2
   random\libsodium\randombytes(input_buf input_buf_len)
@@ -4250,9 +4250,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7b510d3d3aada5a0).
 
-- [`random\randombytes_buf`](../../docs/core_catalog/bindings/random.lm2#L366)
+- [`random\randombytes_buf`](../../docs/core_catalog/bindings/random.lm2#L526)
 
-  **Форма вызова [`randombytes_buf`](../../docs/core_catalog/bindings/random.lm2#L366):**
+  **Форма вызова [`randombytes_buf`](../../docs/core_catalog/bindings/random.lm2#L526):**
 
   ```lm2
   random\libsodium\randombytes_buf(input_buf input_size)
@@ -4264,9 +4264,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_74b85365313baa3d).
 
-- [`random\randombytes_buf_deterministic`](../../docs/core_catalog/bindings/random.lm2#L379)
+- [`random\randombytes_buf_deterministic`](../../docs/core_catalog/bindings/random.lm2#L539)
 
-  **Форма вызова [`randombytes_buf_deterministic`](../../docs/core_catalog/bindings/random.lm2#L379):**
+  **Форма вызова [`randombytes_buf_deterministic`](../../docs/core_catalog/bindings/random.lm2#L539):**
 
   ```lm2
   random\libsodium\randombytes_buf_deterministic(input_buf input_size input_seed)
@@ -4278,9 +4278,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_fc17fa4684b3cc68).
 
-- [`random\randombytes_close`](../../docs/core_catalog/bindings/random.lm2#L404)
+- [`random\randombytes_close`](../../docs/core_catalog/bindings/random.lm2#L556)
 
-  **Форма вызова [`randombytes_close`](../../docs/core_catalog/bindings/random.lm2#L404):**
+  **Форма вызова [`randombytes_close`](../../docs/core_catalog/bindings/random.lm2#L556):**
 
   ```lm2
   random\libsodium\randombytes_close()
@@ -4292,9 +4292,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b7ffeccd4b7a8b99).
 
-- [`random\randombytes_implementation_name`](../../docs/core_catalog/bindings/random.lm2#L388)
+- [`random\randombytes_implementation_name`](../../docs/core_catalog/bindings/random.lm2#L548)
 
-  **Форма вызова [`randombytes_implementation_name`](../../docs/core_catalog/bindings/random.lm2#L388):**
+  **Форма вызова [`randombytes_implementation_name`](../../docs/core_catalog/bindings/random.lm2#L548):**
 
   ```lm2
   random\libsodium\randombytes_implementation_name()
@@ -4306,9 +4306,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_cb11e2acdde2aa59).
 
-- [`random\randombytes_random`](../../docs/core_catalog/bindings/random.lm2#L396)
+- [`random\randombytes_random`](../../docs/core_catalog/bindings/random.lm2#L572)
 
-  **Форма вызова [`randombytes_random`](../../docs/core_catalog/bindings/random.lm2#L396):**
+  **Форма вызова [`randombytes_random`](../../docs/core_catalog/bindings/random.lm2#L572):**
 
   ```lm2
   random\libsodium\randombytes_random()
@@ -4320,9 +4320,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7bc7907883e6a844).
 
-- [`random\randombytes_seedbytes`](../../docs/core_catalog/bindings/random.lm2#L412)
+- [`random\randombytes_seedbytes`](../../docs/core_catalog/bindings/random.lm2#L564)
 
-  **Форма вызова [`randombytes_seedbytes`](../../docs/core_catalog/bindings/random.lm2#L412):**
+  **Форма вызова [`randombytes_seedbytes`](../../docs/core_catalog/bindings/random.lm2#L564):**
 
   ```lm2
   random\libsodium\randombytes_seedbytes()
@@ -4334,9 +4334,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f32bb24173b1fc87).
 
-- [`random\randombytes_set_implementation`](../../docs/core_catalog/bindings/random.lm2#L333)
+- [`random\randombytes_set_implementation`](../../docs/core_catalog/bindings/random.lm2#L589)
 
-  **Форма вызова [`randombytes_set_implementation`](../../docs/core_catalog/bindings/random.lm2#L333):**
+  **Форма вызова [`randombytes_set_implementation`](../../docs/core_catalog/bindings/random.lm2#L589):**
 
   ```lm2
   random\libsodium\randombytes_set_implementation(input_impl)
@@ -4348,9 +4348,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f6d31744785b325a).
 
-- [`random\randombytes_stir`](../../docs/core_catalog/bindings/random.lm2#L419)
+- [`random\randombytes_stir`](../../docs/core_catalog/bindings/random.lm2#L579)
 
-  **Форма вызова [`randombytes_stir`](../../docs/core_catalog/bindings/random.lm2#L419):**
+  **Форма вызова [`randombytes_stir`](../../docs/core_catalog/bindings/random.lm2#L579):**
 
   ```lm2
   random\libsodium\randombytes_stir()
@@ -4362,9 +4362,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_48a83c6137a1c246).
 
-- [`random\randombytes_uniform`](../../docs/core_catalog/bindings/random.lm2#L343)
+- [`random\randombytes_uniform`](../../docs/core_catalog/bindings/random.lm2#L493)
 
-  **Форма вызова [`randombytes_uniform`](../../docs/core_catalog/bindings/random.lm2#L343):**
+  **Форма вызова [`randombytes_uniform`](../../docs/core_catalog/bindings/random.lm2#L493):**
 
   ```lm2
   random\libsodium\randombytes_uniform(input_upper_bound)
@@ -4387,9 +4387,9 @@ C99Help_base_sobol\Examples\usage\run()
 
 **Аргументы:** `rng` — Состояние PCG; `_step_r` выполняет один переход состояния без выдачи случайного результата.
 
-- [`random\pcg_mcg_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L687)
+- [`random\pcg_mcg_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1938)
 
-  **Форма вызова [`pcg_mcg_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L687):**
+  **Форма вызова [`pcg_mcg_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1938):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_step_r(input_rng)
@@ -4401,9 +4401,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_2ea24c83e6ecc7c5).
 
-- [`random\pcg_mcg_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L772)
+- [`random\pcg_mcg_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2023)
 
-  **Форма вызова [`pcg_mcg_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L772):**
+  **Форма вызова [`pcg_mcg_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2023):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_step_r(input_rng)
@@ -4415,9 +4415,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_cf7c92c6cc9c9138).
 
-- [`random\pcg_mcg_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L854)
+- [`random\pcg_mcg_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2105)
 
-  **Форма вызова [`pcg_mcg_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L854):**
+  **Форма вызова [`pcg_mcg_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2105):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_step_r(input_rng)
@@ -4429,9 +4429,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_d590edc412813fd1).
 
-- [`random\pcg_mcg_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L963)
+- [`random\pcg_mcg_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2214)
 
-  **Форма вызова [`pcg_mcg_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L963):**
+  **Форма вызова [`pcg_mcg_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2214):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_step_r(input_rng)
@@ -4443,9 +4443,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_af098140c81eb9d2).
 
-- [`random\pcg_mcg_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L993)
+- [`random\pcg_mcg_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2244)
 
-  **Форма вызова [`pcg_mcg_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L993):**
+  **Форма вызова [`pcg_mcg_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2244):**
 
   ```lm2
   random\pcg_c\pcg_mcg_8_step_r(input_rng)
@@ -4462,9 +4462,9 @@ C99Help_base_sobol\Examples\usage\run()
 
 **Аргументы:** `rng` — Состояние PCG; `_step_r` выполняет один переход состояния без выдачи случайного результата.
 
-- [`random\pcg_oneseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L692)
+- [`random\pcg_oneseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1943)
 
-  **Форма вызова [`pcg_oneseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L692):**
+  **Форма вызова [`pcg_oneseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1943):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_step_r(input_rng)
@@ -4476,9 +4476,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_271d42e3b592bafb).
 
-- [`random\pcg_oneseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L777)
+- [`random\pcg_oneseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2028)
 
-  **Форма вызова [`pcg_oneseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L777):**
+  **Форма вызова [`pcg_oneseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2028):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_step_r(input_rng)
@@ -4490,9 +4490,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_0560a6c6972facd6).
 
-- [`random\pcg_oneseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L859)
+- [`random\pcg_oneseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2110)
 
-  **Форма вызова [`pcg_oneseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L859):**
+  **Форма вызова [`pcg_oneseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2110):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_step_r(input_rng)
@@ -4504,9 +4504,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_40441bda36c931a8).
 
-- [`random\pcg_oneseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L968)
+- [`random\pcg_oneseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2219)
 
-  **Форма вызова [`pcg_oneseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L968):**
+  **Форма вызова [`pcg_oneseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2219):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_step_r(input_rng)
@@ -4518,11 +4518,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_9aab5cfec310b5c3).
 
-- [`random\pcg_oneseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1000)
+- [`random\pcg_oneseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2251)
 
   function для развития базового LCG, по одной версии для каждого размера и каждого стиля. Эти function считаются получастными. Редко есть веская причина позвонить им напрямую.
 
-  **Форма вызова [`pcg_oneseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1000):**
+  **Форма вызова [`pcg_oneseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2251):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_8_step_r(input_rng)
@@ -4542,9 +4542,9 @@ C99Help_base_sobol\Examples\usage\run()
 | `state` | Числовое состояние, преобразуемое output-функцией PCG; оно передаётся значением. |
 | `value`, `rot` | Битовое слово и число позиций циклического вращения. |
 
-- [`random\pcg_output_rxs_m_128_64`](../../docs/core_catalog/bindings/random.lm2#L1248)
+- [`random\pcg_output_rxs_m_128_64`](../../docs/core_catalog/bindings/random.lm2#L1826)
 
-  **Форма вызова [`pcg_output_rxs_m_128_64`](../../docs/core_catalog/bindings/random.lm2#L1248):**
+  **Форма вызова [`pcg_output_rxs_m_128_64`](../../docs/core_catalog/bindings/random.lm2#L1826):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_128_64(input_state)
@@ -4556,11 +4556,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_18c52caf12dae04a).
 
-- [`random\pcg_output_rxs_m_16_8`](../../docs/core_catalog/bindings/random.lm2#L1299)
+- [`random\pcg_output_rxs_m_16_8`](../../docs/core_catalog/bindings/random.lm2#L2578)
 
   RXS М
 
-  **Форма вызова [`pcg_output_rxs_m_16_8`](../../docs/core_catalog/bindings/random.lm2#L1299):**
+  **Форма вызова [`pcg_output_rxs_m_16_8`](../../docs/core_catalog/bindings/random.lm2#L2578):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_16_8(input_state)
@@ -4572,9 +4572,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_91cf6ca547688e22).
 
-- [`random\pcg_output_rxs_m_32_16`](../../docs/core_catalog/bindings/random.lm2#L1355)
+- [`random\pcg_output_rxs_m_32_16`](../../docs/core_catalog/bindings/random.lm2#L2634)
 
-  **Форма вызова [`pcg_output_rxs_m_32_16`](../../docs/core_catalog/bindings/random.lm2#L1355):**
+  **Форма вызова [`pcg_output_rxs_m_32_16`](../../docs/core_catalog/bindings/random.lm2#L2634):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_32_16(input_state)
@@ -4586,9 +4586,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_7100709028e7f878).
 
-- [`random\pcg_output_rxs_m_64_32`](../../docs/core_catalog/bindings/random.lm2#L1433)
+- [`random\pcg_output_rxs_m_64_32`](../../docs/core_catalog/bindings/random.lm2#L2712)
 
-  **Форма вызова [`pcg_output_rxs_m_64_32`](../../docs/core_catalog/bindings/random.lm2#L1433):**
+  **Форма вызова [`pcg_output_rxs_m_64_32`](../../docs/core_catalog/bindings/random.lm2#L2712):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_64_32(input_state)
@@ -4600,9 +4600,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_c37a96102b2e7d45).
 
-- [`random\pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/bindings/random.lm2#L1219)
+- [`random\pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/bindings/random.lm2#L1797)
 
-  **Форма вызова [`pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/bindings/random.lm2#L1219):**
+  **Форма вызова [`pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/bindings/random.lm2#L1797):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_xs_128_128(input_state)
@@ -4614,9 +4614,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_76431fc0c0fa7b9e).
 
-- [`random\pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/bindings/random.lm2#L1273)
+- [`random\pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/bindings/random.lm2#L2552)
 
-  **Форма вызова [`pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/bindings/random.lm2#L1273):**
+  **Форма вызова [`pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/bindings/random.lm2#L2552):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_xs_16_16(input_state)
@@ -4628,9 +4628,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_9ededd30c47967fe).
 
-- [`random\pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/random.lm2#L1330)
+- [`random\pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/random.lm2#L2609)
 
-  **Форма вызова [`pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/random.lm2#L1330):**
+  **Форма вызова [`pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/random.lm2#L2609):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_xs_32_32(input_state)
@@ -4642,9 +4642,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_29228789d5154372).
 
-- [`random\pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/bindings/random.lm2#L1402)
+- [`random\pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/bindings/random.lm2#L2681)
 
-  **Форма вызова [`pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/bindings/random.lm2#L1402):**
+  **Форма вызова [`pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/bindings/random.lm2#L2681):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_xs_64_64(input_state)
@@ -4656,11 +4656,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_f3bd9cf6d602ee7f).
 
-- [`random\pcg_output_rxs_m_xs_8_8`](../../docs/core_catalog/bindings/random.lm2#L1460)
+- [`random\pcg_output_rxs_m_xs_8_8`](../../docs/core_catalog/bindings/random.lm2#L2739)
 
   RXS М XS
 
-  **Форма вызова [`pcg_output_rxs_m_xs_8_8`](../../docs/core_catalog/bindings/random.lm2#L1460):**
+  **Форма вызова [`pcg_output_rxs_m_xs_8_8`](../../docs/core_catalog/bindings/random.lm2#L2739):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_xs_8_8(input_state)
@@ -4672,9 +4672,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_cbf4b3b1f4a1a21c).
 
-- [`random\pcg_output_xsh_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1253)
+- [`random\pcg_output_xsh_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1831)
 
-  **Форма вызова [`pcg_output_xsh_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1253):**
+  **Форма вызова [`pcg_output_xsh_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1831):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rr_128_64(input_state)
@@ -4686,11 +4686,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_626247e930ffe1e3).
 
-- [`random\pcg_output_xsh_rr_16_8`](../../docs/core_catalog/bindings/random.lm2#L1305)
+- [`random\pcg_output_xsh_rr_16_8`](../../docs/core_catalog/bindings/random.lm2#L2584)
 
   XSH RR
 
-  **Форма вызова [`pcg_output_xsh_rr_16_8`](../../docs/core_catalog/bindings/random.lm2#L1305):**
+  **Форма вызова [`pcg_output_xsh_rr_16_8`](../../docs/core_catalog/bindings/random.lm2#L2584):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rr_16_8(input_state)
@@ -4702,9 +4702,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_8b03f2d50c489aff).
 
-- [`random\pcg_output_xsh_rr_32_16`](../../docs/core_catalog/bindings/random.lm2#L1360)
+- [`random\pcg_output_xsh_rr_32_16`](../../docs/core_catalog/bindings/random.lm2#L2639)
 
-  **Форма вызова [`pcg_output_xsh_rr_32_16`](../../docs/core_catalog/bindings/random.lm2#L1360):**
+  **Форма вызова [`pcg_output_xsh_rr_32_16`](../../docs/core_catalog/bindings/random.lm2#L2639):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rr_32_16(input_state)
@@ -4716,9 +4716,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_3db0da1708211245).
 
-- [`random\pcg_output_xsh_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L1438)
+- [`random\pcg_output_xsh_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L2717)
 
-  **Форма вызова [`pcg_output_xsh_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L1438):**
+  **Форма вызова [`pcg_output_xsh_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L2717):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rr_64_32(input_state)
@@ -4730,9 +4730,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_08b3bd63c21be8b8).
 
-- [`random\pcg_output_xsh_rs_128_64`](../../docs/core_catalog/bindings/random.lm2#L1258)
+- [`random\pcg_output_xsh_rs_128_64`](../../docs/core_catalog/bindings/random.lm2#L1836)
 
-  **Форма вызова [`pcg_output_xsh_rs_128_64`](../../docs/core_catalog/bindings/random.lm2#L1258):**
+  **Форма вызова [`pcg_output_xsh_rs_128_64`](../../docs/core_catalog/bindings/random.lm2#L1836):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rs_128_64(input_state)
@@ -4744,11 +4744,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_939e7300341cad1b).
 
-- [`random\pcg_output_xsh_rs_16_8`](../../docs/core_catalog/bindings/random.lm2#L1311)
+- [`random\pcg_output_xsh_rs_16_8`](../../docs/core_catalog/bindings/random.lm2#L2590)
 
   XSH RS
 
-  **Форма вызова [`pcg_output_xsh_rs_16_8`](../../docs/core_catalog/bindings/random.lm2#L1311):**
+  **Форма вызова [`pcg_output_xsh_rs_16_8`](../../docs/core_catalog/bindings/random.lm2#L2590):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rs_16_8(input_state)
@@ -4760,9 +4760,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_da6e315c62fef63b).
 
-- [`random\pcg_output_xsh_rs_32_16`](../../docs/core_catalog/bindings/random.lm2#L1365)
+- [`random\pcg_output_xsh_rs_32_16`](../../docs/core_catalog/bindings/random.lm2#L2644)
 
-  **Форма вызова [`pcg_output_xsh_rs_32_16`](../../docs/core_catalog/bindings/random.lm2#L1365):**
+  **Форма вызова [`pcg_output_xsh_rs_32_16`](../../docs/core_catalog/bindings/random.lm2#L2644):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rs_32_16(input_state)
@@ -4774,9 +4774,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_defddfcd18dc2c4f).
 
-- [`random\pcg_output_xsh_rs_64_32`](../../docs/core_catalog/bindings/random.lm2#L1443)
+- [`random\pcg_output_xsh_rs_64_32`](../../docs/core_catalog/bindings/random.lm2#L2722)
 
-  **Форма вызова [`pcg_output_xsh_rs_64_32`](../../docs/core_catalog/bindings/random.lm2#L1443):**
+  **Форма вызова [`pcg_output_xsh_rs_64_32`](../../docs/core_catalog/bindings/random.lm2#L2722):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rs_64_32(input_state)
@@ -4788,9 +4788,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_db76e632941d62d6).
 
-- [`random\pcg_output_xsl_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1263)
+- [`random\pcg_output_xsl_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1841)
 
-  **Форма вызова [`pcg_output_xsl_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1263):**
+  **Форма вызова [`pcg_output_xsl_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1841):**
 
   ```lm2
   random\pcg_c\pcg_output_xsl_rr_128_64(input_state)
@@ -4802,11 +4802,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_e2eb4f9fe839ea5a).
 
-- [`random\pcg_output_xsl_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L1449)
+- [`random\pcg_output_xsl_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L2728)
 
   XSL RR (определен только для >= bit 64)
 
-  **Форма вызова [`pcg_output_xsl_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L1449):**
+  **Форма вызова [`pcg_output_xsl_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L2728):**
 
   ```lm2
   random\pcg_c\pcg_output_xsl_rr_64_32(input_state)
@@ -4818,9 +4818,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_465cc051c3a7faf9).
 
-- [`random\pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/bindings/random.lm2#L1224)
+- [`random\pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/bindings/random.lm2#L1802)
 
-  **Форма вызова [`pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/bindings/random.lm2#L1224):**
+  **Форма вызова [`pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/bindings/random.lm2#L1802):**
 
   ```lm2
   random\pcg_c\pcg_output_xsl_rr_rr_128_128(input_state)
@@ -4832,11 +4832,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_df650bdff5ac8312).
 
-- [`random\pcg_output_xsl_rr_rr_64_64`](../../docs/core_catalog/bindings/random.lm2#L1408)
+- [`random\pcg_output_xsl_rr_rr_64_64`](../../docs/core_catalog/bindings/random.lm2#L2687)
 
   XSL RR RR (определен только для >= bit 64)
 
-  **Форма вызова [`pcg_output_xsl_rr_rr_64_64`](../../docs/core_catalog/bindings/random.lm2#L1408):**
+  **Форма вызова [`pcg_output_xsl_rr_rr_64_64`](../../docs/core_catalog/bindings/random.lm2#L2687):**
 
   ```lm2
   random\pcg_c\pcg_output_xsl_rr_rr_64_64(input_state)
@@ -4848,9 +4848,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_26d668aa85cf7482).
 
-- [`random\pcg_rotr_128`](../../docs/core_catalog/bindings/random.lm2#L2389)
+- [`random\pcg_rotr_128`](../../docs/core_catalog/bindings/random.lm2#L792)
 
-  **Форма вызова [`pcg_rotr_128`](../../docs/core_catalog/bindings/random.lm2#L2389):**
+  **Форма вызова [`pcg_rotr_128`](../../docs/core_catalog/bindings/random.lm2#L792):**
 
   ```lm2
   random\pcg_c\pcg_rotr_128(input_value input_rot)
@@ -4862,9 +4862,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_9c57dc7331564dea).
 
-- [`random\pcg_rotr_16`](../../docs/core_catalog/bindings/random.lm2#L2401)
+- [`random\pcg_rotr_16`](../../docs/core_catalog/bindings/random.lm2#L1705)
 
-  **Форма вызова [`pcg_rotr_16`](../../docs/core_catalog/bindings/random.lm2#L2401):**
+  **Форма вызова [`pcg_rotr_16`](../../docs/core_catalog/bindings/random.lm2#L1705):**
 
   ```lm2
   random\pcg_c\pcg_rotr_16(input_value input_rot)
@@ -4876,9 +4876,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_62d6371796764174).
 
-- [`random\pcg_rotr_32`](../../docs/core_catalog/bindings/random.lm2#L2413)
+- [`random\pcg_rotr_32`](../../docs/core_catalog/bindings/random.lm2#L1717)
 
-  **Форма вызова [`pcg_rotr_32`](../../docs/core_catalog/bindings/random.lm2#L2413):**
+  **Форма вызова [`pcg_rotr_32`](../../docs/core_catalog/bindings/random.lm2#L1717):**
 
   ```lm2
   random\pcg_c\pcg_rotr_32(input_value input_rot)
@@ -4890,9 +4890,9 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_4f29a9cd2f2ca546).
 
-- [`random\pcg_rotr_64`](../../docs/core_catalog/bindings/random.lm2#L2425)
+- [`random\pcg_rotr_64`](../../docs/core_catalog/bindings/random.lm2#L1729)
 
-  **Форма вызова [`pcg_rotr_64`](../../docs/core_catalog/bindings/random.lm2#L2425):**
+  **Форма вызова [`pcg_rotr_64`](../../docs/core_catalog/bindings/random.lm2#L1729):**
 
   ```lm2
   random\pcg_c\pcg_rotr_64(input_value input_rot)
@@ -4904,11 +4904,11 @@ C99Help_base_sobol\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_7249e14e362ba561).
 
-- [`random\pcg_rotr_8`](../../docs/core_catalog/bindings/random.lm2#L2438)
+- [`random\pcg_rotr_8`](../../docs/core_catalog/bindings/random.lm2#L1742)
 
   Поворот вспомогательных function.
 
-  **Форма вызова [`pcg_rotr_8`](../../docs/core_catalog/bindings/random.lm2#L2438):**
+  **Форма вызова [`pcg_rotr_8`](../../docs/core_catalog/bindings/random.lm2#L1742):**
 
   ```lm2
   random\pcg_c\pcg_rotr_8(input_value input_rot)
@@ -4930,8 +4930,8 @@ C99Help_base_sobol\Examples\usage\run()
 ```lm2
 Examples:
     usage:
-        c.uint32_t: state
-        return: c.uint32_t
+        uint32_t: state
+        return: uint32_t
         run:
             return: random\pcg_output_rxs_m_xs_32_32(state)
 ```
@@ -4944,7 +4944,7 @@ Examples:
 
 Проверка ожидает нативный результат: `2522215345`.
 
-[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -4953,9 +4953,9 @@ Examples:
 
 **Аргументы:** `rng` — Состояние PCG; `_step_r` выполняет один переход состояния без выдачи случайного результата.
 
-- [`random\pcg_setseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1052)
+- [`random\pcg_setseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L2303)
 
-  **Форма вызова [`pcg_setseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1052):**
+  **Форма вызова [`pcg_setseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L2303):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_step_r(input_rng)
@@ -4967,9 +4967,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_386edb8b2808683a).
 
-- [`random\pcg_setseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1089)
+- [`random\pcg_setseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2340)
 
-  **Форма вызова [`pcg_setseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1089):**
+  **Форма вызова [`pcg_setseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2340):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_step_r(input_rng)
@@ -4981,9 +4981,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_2dbdcb9375b0cf96).
 
-- [`random\pcg_setseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L1126)
+- [`random\pcg_setseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2377)
 
-  **Форма вызова [`pcg_setseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L1126):**
+  **Форма вызова [`pcg_setseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2377):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_step_r(input_rng)
@@ -4995,9 +4995,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_3c8105777190659a).
 
-- [`random\pcg_setseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L1173)
+- [`random\pcg_setseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2424)
 
-  **Форма вызова [`pcg_setseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L1173):**
+  **Форма вызова [`pcg_setseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2424):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_step_r(input_rng)
@@ -5009,9 +5009,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_e232ab3a1ce16dd6).
 
-- [`random\pcg_setseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1191)
+- [`random\pcg_setseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2442)
 
-  **Форма вызова [`pcg_setseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1191):**
+  **Форма вызова [`pcg_setseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2442):**
 
   ```lm2
   random\pcg_c\pcg_setseq_8_step_r(input_rng)
@@ -5028,9 +5028,9 @@ Examples:
 
 **Аргументы:** `rng` — Состояние PCG; `_step_r` выполняет один переход состояния без выдачи случайного результата.
 
-- [`random\pcg_unique_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L697)
+- [`random\pcg_unique_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1948)
 
-  **Форма вызова [`pcg_unique_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L697):**
+  **Форма вызова [`pcg_unique_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1948):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_step_r(input_rng)
@@ -5042,9 +5042,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_c2fffa71ec2e9b86).
 
-- [`random\pcg_unique_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L782)
+- [`random\pcg_unique_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2033)
 
-  **Форма вызова [`pcg_unique_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L782):**
+  **Форма вызова [`pcg_unique_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2033):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_step_r(input_rng)
@@ -5056,9 +5056,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_6a256a82f3f2c9d2).
 
-- [`random\pcg_unique_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L864)
+- [`random\pcg_unique_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2115)
 
-  **Форма вызова [`pcg_unique_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L864):**
+  **Форма вызова [`pcg_unique_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2115):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_step_r(input_rng)
@@ -5070,9 +5070,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_f3043c8df4332114).
 
-- [`random\pcg_unique_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L973)
+- [`random\pcg_unique_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2224)
 
-  **Форма вызова [`pcg_unique_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L973):**
+  **Форма вызова [`pcg_unique_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2224):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_step_r(input_rng)
@@ -5084,9 +5084,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_231b7725c74f1aaf).
 
-- [`random\pcg_unique_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1005)
+- [`random\pcg_unique_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2256)
 
-  **Форма вызова [`pcg_unique_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1005):**
+  **Форма вызова [`pcg_unique_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2256):**
 
   ```lm2
   random\pcg_c\pcg_unique_8_step_r(input_rng)

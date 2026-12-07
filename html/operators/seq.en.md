@@ -10,15 +10,15 @@ Group: `seq`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| klib | [Help](../../docs/core_catalog/bindings/base_klib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L2101) | Containers, hash tables, strings, sorting and numerical utilities. |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L4679) | Image loading and processing, fonts, geometry and utility containers. |
-| STC | [Help](../../docs/core_catalog/bindings/base_stc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L4910) | Typed containers, strings, views and regular expressions. |
-| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L1929) | Strings, memory and portable standard-library operations. |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L2022) | Memory, strings, containers, files and system services. |
+| klib | [Help](../../docs/core_catalog/bindings/base_klib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L2522) | Containers, hash tables, strings, sorting and numerical utilities. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L5560) | Image loading and processing, fonts, geometry and utility containers. |
+| STC | [Help](../../docs/core_catalog/bindings/base_stc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L5801) | Typed containers, strings, views and regular expressions. |
+| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L2290) | Strings, memory and portable standard-library operations. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L2383) | Memory, strings, containers, files and system services. |
 | Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L12) | Arrays, tables and hash tables associated with APR memory pools. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L710) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L4269) | Typed property tables, sorting and element lookup. |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L4103) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L841) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L5080) | Typed property tables, sorting and element lookup. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L4884) | Reading and writing scientific arrays, dimensions, variables and metadata. |
 
 ## Standard methods
 
@@ -182,14 +182,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 | `key`, `name`, `val`, `default_value` | A key/property name, value and fallback for a missing key. In APR hash, klen specifies key length; hi is the current iterator position. |
 | `p`, `src`, `dst`, `nelts`, `first`, `second`, `overlay`, `base` | Copy/merge source and destination, array dimensions and comparison/merge/cleanup callbacks. Pool controls APR-container lifetime. |
 
-- [`seq\ClearProperty`](../../docs/core_catalog/bindings/seq.lm2#L4350)
+- [`seq\ClearProperty`](../../docs/core_catalog/bindings/seq.lm2#L5231)
 
   Clear a property from a group of properties.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ClearProperty`](../../docs/core_catalog/bindings/seq.lm2#L4350):**
+  **Call shape [`SDL_ClearProperty`](../../docs/core_catalog/bindings/seq.lm2#L5231):**
 
   ```lm2
   seq\sdl\ClearProperty(input_props input_name)
@@ -201,14 +201,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c164360972172d71).
 
-- [`seq\CopyProperties`](../../docs/core_catalog/bindings/seq.lm2#L4307)
+- [`seq\CopyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5168)
 
   Copy a group of properties.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CopyProperties`](../../docs/core_catalog/bindings/seq.lm2#L4307):**
+  **Call shape [`SDL_CopyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5168):**
 
   ```lm2
   seq\sdl\CopyProperties(input_src input_dst)
@@ -220,14 +220,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_886bf223744e56fb).
 
-- [`seq\CreateProperties`](../../docs/core_catalog/bindings/seq.lm2#L4622)
+- [`seq\CreateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5503)
 
   Create a group of properties.
 
   **Result:** an ID for a new group of properties, or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateProperties`](../../docs/core_catalog/bindings/seq.lm2#L4622):**
+  **Call shape [`SDL_CreateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5503):**
 
   ```lm2
   seq\sdl\CreateProperties()
@@ -239,11 +239,11 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_904be658aca3f19d).
 
-- [`seq\DestroyProperties`](../../docs/core_catalog/bindings/seq.lm2#L4288)
+- [`seq\DestroyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5149)
 
   Destroy a group of properties.
 
-  **Call shape [`SDL_DestroyProperties`](../../docs/core_catalog/bindings/seq.lm2#L4288):**
+  **Call shape [`SDL_DestroyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5149):**
 
   ```lm2
   seq\sdl\DestroyProperties(input_props)
@@ -255,14 +255,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d714b83cbbedec7).
 
-- [`seq\EnumerateProperties`](../../docs/core_catalog/bindings/seq.lm2#L4323)
+- [`seq\EnumerateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5204)
 
   Enumerate the properties contained in a group of properties.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_EnumerateProperties`](../../docs/core_catalog/bindings/seq.lm2#L4323):**
+  **Call shape [`SDL_EnumerateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5204):**
 
   ```lm2
   seq\sdl\EnumerateProperties(input_props input_callback input_userdata)
@@ -274,14 +274,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8190e5286692f2db).
 
-- [`seq\GetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L4405)
+- [`seq\GetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5348)
 
   Get a boolean property from a group of properties.
 
   **Result:** the value of the property, or `default_value` if it is not set or
   not a boolean property.
 
-  **Call shape [`SDL_GetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L4405):**
+  **Call shape [`SDL_GetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5348):**
 
   ```lm2
   seq\sdl\GetBooleanProperty(input_props input_name input_default_value)
@@ -293,14 +293,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6ee594c3da79c2b).
 
-- [`seq\GetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L4436)
+- [`seq\GetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5317)
 
   Get a floating point property from a group of properties.
 
   **Result:** the value of the property, or `default_value` if it is not set or
   not a float property.
 
-  **Call shape [`SDL_GetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L4436):**
+  **Call shape [`SDL_GetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5317):**
 
   ```lm2
   seq\sdl\GetFloatProperty(input_props input_name input_default_value)
@@ -312,14 +312,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_23d0705623d0841a).
 
-- [`seq\GetGlobalProperties`](../../docs/core_catalog/bindings/seq.lm2#L4629)
+- [`seq\GetGlobalProperties`](../../docs/core_catalog/bindings/seq.lm2#L5510)
 
   Get the global SDL properties.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetGlobalProperties`](../../docs/core_catalog/bindings/seq.lm2#L4629):**
+  **Call shape [`SDL_GetGlobalProperties`](../../docs/core_catalog/bindings/seq.lm2#L5510):**
 
   ```lm2
   seq\sdl\GetGlobalProperties()
@@ -331,14 +331,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bef45b345cdc9803).
 
-- [`seq\GetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L4374)
+- [`seq\GetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5255)
 
   Get a number property from a group of properties.
 
   **Result:** the value of the property, or `default_value` if it is not set or
   not a number property.
 
-  **Call shape [`SDL_GetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L4374):**
+  **Call shape [`SDL_GetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5255):**
 
   ```lm2
   seq\sdl\GetNumberProperty(input_props input_name input_default_value)
@@ -350,14 +350,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49639e86b91acb45).
 
-- [`seq\GetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L4467)
+- [`seq\GetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5379)
 
   Get a pointer property from a group of properties.
 
   **Result:** the value of the property, or `default_value` if it is not set or
   not a pointer property.
 
-  **Call shape [`SDL_GetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L4467):**
+  **Call shape [`SDL_GetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5379):**
 
   ```lm2
   seq\sdl\GetPointerProperty(input_props input_name input_default_value)
@@ -369,14 +369,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_487a4063721ab5d7).
 
-- [`seq\GetPropertyType`](../../docs/core_catalog/bindings/seq.lm2#L4337)
+- [`seq\GetPropertyType`](../../docs/core_catalog/bindings/seq.lm2#L5218)
 
   Get the type of a property in a group of properties.
 
   **Result:** the type of the property, or SDL_PROPERTY_TYPE_INVALID if it is
   not set.
 
-  **Call shape [`SDL_GetPropertyType`](../../docs/core_catalog/bindings/seq.lm2#L4337):**
+  **Call shape [`SDL_GetPropertyType`](../../docs/core_catalog/bindings/seq.lm2#L5218):**
 
   ```lm2
   seq\sdl\GetPropertyType(input_props input_name)
@@ -388,13 +388,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e00a8ba6c3d0a9cd).
 
-- [`seq\HasProperty`](../../docs/core_catalog/bindings/seq.lm2#L4358)
+- [`seq\HasProperty`](../../docs/core_catalog/bindings/seq.lm2#L5239)
 
   Return whether a property exists in a group of properties.
 
   **Result:** true if the property exists, or false if it doesn't.
 
-  **Call shape [`SDL_HasProperty`](../../docs/core_catalog/bindings/seq.lm2#L4358):**
+  **Call shape [`SDL_HasProperty`](../../docs/core_catalog/bindings/seq.lm2#L5239):**
 
   ```lm2
   seq\sdl\HasProperty(input_props input_name)
@@ -406,14 +406,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_41335ad8b39f8ea0).
 
-- [`seq\LockProperties`](../../docs/core_catalog/bindings/seq.lm2#L4279)
+- [`seq\LockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5140)
 
   Lock a group of properties.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_LockProperties`](../../docs/core_catalog/bindings/seq.lm2#L4279):**
+  **Call shape [`SDL_LockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5140):**
 
   ```lm2
   seq\sdl\LockProperties(input_props)
@@ -425,11 +425,11 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_adcd3ba84df2fdbb).
 
-- [`seq\UnlockProperties`](../../docs/core_catalog/bindings/seq.lm2#L4294)
+- [`seq\UnlockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5155)
 
   Unlock a group of properties.
 
-  **Call shape [`SDL_UnlockProperties`](../../docs/core_catalog/bindings/seq.lm2#L4294):**
+  **Call shape [`SDL_UnlockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5155):**
 
   ```lm2
   seq\sdl\UnlockProperties(input_props)
@@ -441,13 +441,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d75e0e3ad3d4acc5).
 
-- [`seq\array_append`](../../docs/core_catalog/bindings/seq.lm2#L181)
+- [`seq\array_append`](../../docs/core_catalog/bindings/seq.lm2#L351)
 
   Append one array to the end of another, creating a new array in the process.
 
   **Result:** A new array containing the data from the two arrays passed in.
 
-  **Call shape [`apr_array_append`](../../docs/core_catalog/bindings/seq.lm2#L181):**
+  **Call shape [`apr_array_append`](../../docs/core_catalog/bindings/seq.lm2#L351):**
 
   ```lm2
   seq\apr\array_append(input_p input_first input_second)
@@ -459,11 +459,11 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_12f730edb47f9831).
 
-- [`seq\array_cat`](../../docs/core_catalog/bindings/seq.lm2#L84)
+- [`seq\array_cat`](../../docs/core_catalog/bindings/seq.lm2#L165)
 
   Concatenate two arrays together.
 
-  **Call shape [`apr_array_cat`](../../docs/core_catalog/bindings/seq.lm2#L84):**
+  **Call shape [`apr_array_cat`](../../docs/core_catalog/bindings/seq.lm2#L165):**
 
   ```lm2
   seq\apr\array_cat(input_dst input_src)
@@ -475,11 +475,11 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a806ec14dcd21d8c).
 
-- [`seq\array_clear`](../../docs/core_catalog/bindings/seq.lm2#L535)
+- [`seq\array_clear`](../../docs/core_catalog/bindings/seq.lm2#L631)
 
   Remove all elements from an array. As the underlying storage is allocated from a pool, no memory is freed by this operation, but is available for reuse.
 
-  **Call shape [`apr_array_clear`](../../docs/core_catalog/bindings/seq.lm2#L535):**
+  **Call shape [`apr_array_clear`](../../docs/core_catalog/bindings/seq.lm2#L631):**
 
   ```lm2
   seq\apr\array_clear(input_arr)
@@ -491,13 +491,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d8495f5f495dc06a).
 
-- [`seq\array_copy`](../../docs/core_catalog/bindings/seq.lm2#L214)
+- [`seq\array_copy`](../../docs/core_catalog/bindings/seq.lm2#L308)
 
   Copy the entire array. The alternate apr_array_copy_hdr() copies only the header, and arranges for the elements to be copied if (and only if) the code subsequently does a push or arraycat.
 
   **Result:** An exact copy of the array passed in
 
-  **Call shape [`apr_array_copy`](../../docs/core_catalog/bindings/seq.lm2#L214):**
+  **Call shape [`apr_array_copy`](../../docs/core_catalog/bindings/seq.lm2#L308):**
 
   ```lm2
   seq\apr\array_copy(input_p input_arr)
@@ -509,13 +509,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6ce4f2cbf944e471).
 
-- [`seq\array_copy_hdr`](../../docs/core_catalog/bindings/seq.lm2#L223)
+- [`seq\array_copy_hdr`](../../docs/core_catalog/bindings/seq.lm2#L317)
 
   Copy the headers of the array, and arrange for the elements to be copied if and only if the code subsequently does a push or arraycat. The alternate apr_array_copy() copies the *entire* array.
 
   **Result:** An exact copy of the array passed in
 
-  **Call shape [`apr_array_copy_hdr`](../../docs/core_catalog/bindings/seq.lm2#L223):**
+  **Call shape [`apr_array_copy_hdr`](../../docs/core_catalog/bindings/seq.lm2#L317):**
 
   ```lm2
   seq\apr\array_copy_hdr(input_p input_arr)
@@ -527,13 +527,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f93fd254360b10e0).
 
-- [`seq\array_make`](../../docs/core_catalog/bindings/seq.lm2#L364)
+- [`seq\array_make`](../../docs/core_catalog/bindings/seq.lm2#L276)
 
   Create an array.
 
   **Result:** The new array
 
-  **Call shape [`apr_array_make`](../../docs/core_catalog/bindings/seq.lm2#L364):**
+  **Call shape [`apr_array_make`](../../docs/core_catalog/bindings/seq.lm2#L276):**
 
   ```lm2
   seq\apr\array_make(input_p input_nelts input_elt_size)
@@ -545,13 +545,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ec8178bedba39003).
 
-- [`seq\array_pop`](../../docs/core_catalog/bindings/seq.lm2#L517)
+- [`seq\array_pop`](../../docs/core_catalog/bindings/seq.lm2#L613)
 
   Remove an element from an array (as a first-in, last-out stack). If there are no elements in the array, NULL is returned.
 
   **Result:** Location of the element in the array.
 
-  **Call shape [`apr_array_pop`](../../docs/core_catalog/bindings/seq.lm2#L517):**
+  **Call shape [`apr_array_pop`](../../docs/core_catalog/bindings/seq.lm2#L613):**
 
   ```lm2
   seq\apr\array_pop(input_arr)
@@ -563,13 +563,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_08bc17debf0c4d3b).
 
-- [`seq\array_push`](../../docs/core_catalog/bindings/seq.lm2#L525)
+- [`seq\array_push`](../../docs/core_catalog/bindings/seq.lm2#L621)
 
   Add a new element to an array (as a first-in, last-out stack). If there are no free spots in the array, then this function will allocate new space for the new element.
 
   **Result:** Location for the new element in the array.
 
-  **Call shape [`apr_array_push`](../../docs/core_catalog/bindings/seq.lm2#L525):**
+  **Call shape [`apr_array_push`](../../docs/core_catalog/bindings/seq.lm2#L621):**
 
   ```lm2
   seq\apr\array_push(input_arr)
@@ -581,13 +581,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a65f7b06606b0c65).
 
-- [`seq\is_empty_array`](../../docs/core_catalog/bindings/seq.lm2#L22)
+- [`seq\is_empty_array`](../../docs/core_catalog/bindings/seq.lm2#L731)
 
   Determine if the array is empty (either NULL or having no elements).
 
   **Result:** True if empty, False otherwise
 
-  **Call shape [`apr_is_empty_array`](../../docs/core_catalog/bindings/seq.lm2#L22):**
+  **Call shape [`apr_is_empty_array`](../../docs/core_catalog/bindings/seq.lm2#L731):**
 
   ```lm2
   seq\apr\is_empty_array(input_a)
@@ -599,13 +599,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_694533da2ba3c66f).
 
-- [`seq\is_empty_table`](../../docs/core_catalog/bindings/seq.lm2#L45)
+- [`seq\is_empty_table`](../../docs/core_catalog/bindings/seq.lm2#L743)
 
   Determine if the table is empty (either NULL or having no elements).
 
   **Result:** True if empty, False otherwise
 
-  **Call shape [`apr_is_empty_table`](../../docs/core_catalog/bindings/seq.lm2#L45):**
+  **Call shape [`apr_is_empty_table`](../../docs/core_catalog/bindings/seq.lm2#L743):**
 
   ```lm2
   seq\apr\is_empty_table(input_t)
@@ -617,11 +617,11 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4a9e6d7a999572b9).
 
-- [`seq\table_add`](../../docs/core_catalog/bindings/seq.lm2#L443)
+- [`seq\table_add`](../../docs/core_catalog/bindings/seq.lm2#L510)
 
   Add data to a table, regardless of whether there is another element with the same key. When adding data, this function makes a copy of both the key and the value.
 
-  **Call shape [`apr_table_add`](../../docs/core_catalog/bindings/seq.lm2#L443):**
+  **Call shape [`apr_table_add`](../../docs/core_catalog/bindings/seq.lm2#L510):**
 
   ```lm2
   seq\apr\table_add(input_t input_key input_val)
@@ -633,11 +633,11 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0b186a7aa0028107).
 
-- [`seq\table_addn`](../../docs/core_catalog/bindings/seq.lm2#L453)
+- [`seq\table_addn`](../../docs/core_catalog/bindings/seq.lm2#L520)
 
   Add data to a table, regardless of whether there is another element with the same key. When adding data, this function does not make a copy of the key or the value, so care should be taken to ensure that the values will not change after they have been added.
 
-  **Call shape [`apr_table_addn`](../../docs/core_catalog/bindings/seq.lm2#L453):**
+  **Call shape [`apr_table_addn`](../../docs/core_catalog/bindings/seq.lm2#L520):**
 
   ```lm2
   seq\apr\table_addn(input_t input_key input_val)
@@ -649,11 +649,11 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1d86e2408ff87add).
 
-- [`seq\table_clear`](../../docs/core_catalog/bindings/seq.lm2#L623)
+- [`seq\table_clear`](../../docs/core_catalog/bindings/seq.lm2#L719)
 
   Delete all of the elements from a table.
 
-  **Call shape [`apr_table_clear`](../../docs/core_catalog/bindings/seq.lm2#L623):**
+  **Call shape [`apr_table_clear`](../../docs/core_catalog/bindings/seq.lm2#L719):**
 
   ```lm2
   seq\apr\table_clear(input_t)
@@ -665,13 +665,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dc7a9d5abbebe46a).
 
-- [`seq\table_clone`](../../docs/core_catalog/bindings/seq.lm2#L293)
+- [`seq\table_clone`](../../docs/core_catalog/bindings/seq.lm2#L421)
 
   Create a new table whose contents are deep copied from the given table. A deep copy operation copies all fields, and makes copies of dynamically allocated memory pointed to by the fields.
 
   **Result:** A deep copy of the table passed in
 
-  **Call shape [`apr_table_clone`](../../docs/core_catalog/bindings/seq.lm2#L293):**
+  **Call shape [`apr_table_clone`](../../docs/core_catalog/bindings/seq.lm2#L421):**
 
   ```lm2
   seq\apr\table_clone(input_p input_t)
@@ -683,11 +683,11 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_baf2ce631863eb23).
 
-- [`seq\table_compress`](../../docs/core_catalog/bindings/seq.lm2#L504)
+- [`seq\table_compress`](../../docs/core_catalog/bindings/seq.lm2#L586)
 
   Eliminate redundant entries in a table by either overwriting or merging duplicates.
 
-  **Call shape [`apr_table_compress`](../../docs/core_catalog/bindings/seq.lm2#L504):**
+  **Call shape [`apr_table_compress`](../../docs/core_catalog/bindings/seq.lm2#L586):**
 
   ```lm2
   seq\apr\table_compress(input_t input_flags)
@@ -699,13 +699,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c9b8fa503766bb28).
 
-- [`seq\table_copy`](../../docs/core_catalog/bindings/seq.lm2#L301)
+- [`seq\table_copy`](../../docs/core_catalog/bindings/seq.lm2#L429)
 
   Create a new table and copy another table into it.
 
   **Result:** A copy of the table passed in
 
-  **Call shape [`apr_table_copy`](../../docs/core_catalog/bindings/seq.lm2#L301):**
+  **Call shape [`apr_table_copy`](../../docs/core_catalog/bindings/seq.lm2#L429):**
 
   ```lm2
   seq\apr\table_copy(input_p input_t)
@@ -730,13 +730,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bd5e5f28cadf9be7).
 
-- [`seq\table_elts`](../../docs/core_catalog/bindings/seq.lm2#L34)
+- [`seq\table_elts`](../../docs/core_catalog/bindings/seq.lm2#L754)
 
   Get the elements from a table.
 
   **Result:** An array containing the contents of the table
 
-  **Call shape [`apr_table_elts`](../../docs/core_catalog/bindings/seq.lm2#L34):**
+  **Call shape [`apr_table_elts`](../../docs/core_catalog/bindings/seq.lm2#L754):**
 
   ```lm2
   seq\apr\table_elts(input_t)
@@ -748,13 +748,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_23f6e39c03c5bfdf).
 
-- [`seq\table_get`](../../docs/core_catalog/bindings/seq.lm2#L59)
+- [`seq\table_get`](../../docs/core_catalog/bindings/seq.lm2#L600)
 
   Get the value associated with a given key from the table. After this call, the data is still in the table.
 
   **Result:** The value associated with the key, or NULL if the key does not exist.
 
-  **Call shape [`apr_table_get`](../../docs/core_catalog/bindings/seq.lm2#L59):**
+  **Call shape [`apr_table_get`](../../docs/core_catalog/bindings/seq.lm2#L600):**
 
   ```lm2
   seq\apr\table_get(input_t input_key)
@@ -766,13 +766,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a57c5c75fb227616).
 
-- [`seq\table_getm`](../../docs/core_catalog/bindings/seq.lm2#L318)
+- [`seq\table_getm`](../../docs/core_catalog/bindings/seq.lm2#L446)
 
   Get values associated with a given key from the table. If more than one value exists, return a comma separated list of values. After this call, the data is still in the table.
 
   **Result:** The value associated with the key, or NULL if the key does not exist.
 
-  **Call shape [`apr_table_getm`](../../docs/core_catalog/bindings/seq.lm2#L318):**
+  **Call shape [`apr_table_getm`](../../docs/core_catalog/bindings/seq.lm2#L446):**
 
   ```lm2
   seq\apr\table_getm(input_p input_t input_key)
@@ -784,13 +784,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_156197f95e4362cc).
 
-- [`seq\table_make`](../../docs/core_catalog/bindings/seq.lm2#L348)
+- [`seq\table_make`](../../docs/core_catalog/bindings/seq.lm2#L260)
 
   Make a new table.
 
   **Result:** The new table.
 
-  **Call shape [`apr_table_make`](../../docs/core_catalog/bindings/seq.lm2#L348):**
+  **Call shape [`apr_table_make`](../../docs/core_catalog/bindings/seq.lm2#L260):**
 
   ```lm2
   seq\apr\table_make(input_p input_nelts)
@@ -802,11 +802,11 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_87a7fbc53448997b).
 
-- [`seq\table_merge`](../../docs/core_catalog/bindings/seq.lm2#L463)
+- [`seq\table_merge`](../../docs/core_catalog/bindings/seq.lm2#L530)
 
   Add data to a table by merging the value with data that has already been stored. The merging is done by concatenating the two values, separated by the string ", ". If the key is not found, then this function acts like apr_table_add()
 
-  **Call shape [`apr_table_merge`](../../docs/core_catalog/bindings/seq.lm2#L463):**
+  **Call shape [`apr_table_merge`](../../docs/core_catalog/bindings/seq.lm2#L530):**
 
   ```lm2
   seq\apr\table_merge(input_t input_key input_val)
@@ -818,11 +818,11 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_01847e0abbc1806d).
 
-- [`seq\table_mergen`](../../docs/core_catalog/bindings/seq.lm2#L473)
+- [`seq\table_mergen`](../../docs/core_catalog/bindings/seq.lm2#L540)
 
   Add data to a table by merging the value with data that has already been stored. The merging is done by concatenating the two values, separated by the string ", ". If the key is not found, then this function acts like apr_table_addn()
 
-  **Call shape [`apr_table_mergen`](../../docs/core_catalog/bindings/seq.lm2#L473):**
+  **Call shape [`apr_table_mergen`](../../docs/core_catalog/bindings/seq.lm2#L540):**
 
   ```lm2
   seq\apr\table_mergen(input_t input_key input_val)
@@ -834,11 +834,11 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_97036fed819452a9).
 
-- [`seq\table_overlap`](../../docs/core_catalog/bindings/seq.lm2#L416)
+- [`seq\table_overlap`](../../docs/core_catalog/bindings/seq.lm2#L573)
 
   Conceptually, apr_table_overlap does this:
 
-  **Call shape [`apr_table_overlap`](../../docs/core_catalog/bindings/seq.lm2#L416):**
+  **Call shape [`apr_table_overlap`](../../docs/core_catalog/bindings/seq.lm2#L573):**
 
   ```lm2
   seq\apr\table_overlap(input_a input_b input_flags)
@@ -850,13 +850,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b6d9e668c8bd83cb).
 
-- [`seq\table_overlay`](../../docs/core_catalog/bindings/seq.lm2#L334)
+- [`seq\table_overlay`](../../docs/core_catalog/bindings/seq.lm2#L462)
 
   Merge two tables into one new table.
 
   **Result:** A new table containing all of the data from the two passed in
 
-  **Call shape [`apr_table_overlay`](../../docs/core_catalog/bindings/seq.lm2#L334):**
+  **Call shape [`apr_table_overlay`](../../docs/core_catalog/bindings/seq.lm2#L462):**
 
   ```lm2
   seq\apr\table_overlay(input_p input_overlay input_base)
@@ -868,11 +868,11 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3d45fa020f8cf79a).
 
-- [`seq\table_set`](../../docs/core_catalog/bindings/seq.lm2#L482)
+- [`seq\table_set`](../../docs/core_catalog/bindings/seq.lm2#L549)
 
   Add a key/value pair to a table. If another element already exists with the same key, this will overwrite the old data. When adding data, this function makes a copy of both the key and the value.
 
-  **Call shape [`apr_table_set`](../../docs/core_catalog/bindings/seq.lm2#L482):**
+  **Call shape [`apr_table_set`](../../docs/core_catalog/bindings/seq.lm2#L549):**
 
   ```lm2
   seq\apr\table_set(input_t input_key input_val)
@@ -884,11 +884,11 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_456a6b06fd8aa13f).
 
-- [`seq\table_setn`](../../docs/core_catalog/bindings/seq.lm2#L491)
+- [`seq\table_setn`](../../docs/core_catalog/bindings/seq.lm2#L558)
 
   Add a key/value pair to a table. If another element already exists with the same key, this will overwrite the old data.
 
-  **Call shape [`apr_table_setn`](../../docs/core_catalog/bindings/seq.lm2#L491):**
+  **Call shape [`apr_table_setn`](../../docs/core_catalog/bindings/seq.lm2#L558):**
 
   ```lm2
   seq\apr\table_setn(input_t input_key input_val)
@@ -900,11 +900,11 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9ab1abdeab615ef7).
 
-- [`seq\table_unset`](../../docs/core_catalog/bindings/seq.lm2#L428)
+- [`seq\table_unset`](../../docs/core_catalog/bindings/seq.lm2#L495)
 
   Remove data from the table.
 
-  **Call shape [`apr_table_unset`](../../docs/core_catalog/bindings/seq.lm2#L428):**
+  **Call shape [`apr_table_unset`](../../docs/core_catalog/bindings/seq.lm2#L495):**
 
   ```lm2
   seq\apr\table_unset(input_t input_key)
@@ -916,14 +916,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6464c2e6aeb95325).
 
-- [`seq\table_vdo`](../../docs/core_catalog/bindings/seq.lm2#L402)
+- [`seq\table_vdo`](../../docs/core_catalog/bindings/seq.lm2#L483)
 
   Iterate over a table running the provided function once for every element in the table. The `vp` varargs parameter must be a list of zero or more (char *) keys followed by a NULL pointer. If zero keys are given, the `comp` function will be invoked for every element in the table. Otherwise, the function is invoked only for those elements matching the keys specified.
 
   **Result:** FALSE if one of the comp() iterations returned zero; TRUE if all
   iterations returned non-zero
 
-  **Call shape [`apr_table_vdo`](../../docs/core_catalog/bindings/seq.lm2#L402):**
+  **Call shape [`apr_table_vdo`](../../docs/core_catalog/bindings/seq.lm2#L483):**
 
   ```lm2
   seq\apr\table_vdo(input_comp input_rec input_t input_vp)
@@ -946,14 +946,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 | `name`, `value`, `key`, `ke`, `hi`, `klen`, `len`, `val` | A key/property name, value and fallback for a missing key. In APR hash, klen specifies key length; hi is the current iterator position. |
 | `p`, `pool`, `size`, `overlay`, `base`, `hash_func`, `merger`, `cleanup` | Copy/merge source and destination, array dimensions and comparison/merge/cleanup callbacks. Pool controls APR-container lifetime. |
 
-- [`seq\SetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L4420)
+- [`seq\SetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5363)
 
   Set a boolean property in a group of properties.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L4420):**
+  **Call shape [`SDL_SetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5363):**
 
   ```lm2
   seq\sdl\SetBooleanProperty(input_props input_name input_value)
@@ -965,14 +965,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d62ff2c14628e7f9).
 
-- [`seq\SetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L4451)
+- [`seq\SetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5332)
 
   Set a floating point property in a group of properties.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L4451):**
+  **Call shape [`SDL_SetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5332):**
 
   ```lm2
   seq\sdl\SetFloatProperty(input_props input_name input_value)
@@ -984,14 +984,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f0d57304edf41b3).
 
-- [`seq\SetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L4389)
+- [`seq\SetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5270)
 
   Set an integer property in a group of properties.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L4389):**
+  **Call shape [`SDL_SetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5270):**
 
   ```lm2
   seq\sdl\SetNumberProperty(input_props input_name input_value)
@@ -1003,14 +1003,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_453eeb780529228d).
 
-- [`seq\SetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L4482)
+- [`seq\SetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5394)
 
   Set a pointer property in a group of properties.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L4482):**
+  **Call shape [`SDL_SetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5394):**
 
   ```lm2
   seq\sdl\SetPointerProperty(input_props input_name input_value)
@@ -1022,14 +1022,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b705258b5d0e42d).
 
-- [`seq\SetPointerPropertyWithCleanup`](../../docs/core_catalog/bindings/seq.lm2#L4504)
+- [`seq\SetPointerPropertyWithCleanup`](../../docs/core_catalog/bindings/seq.lm2#L5416)
 
   Set a pointer property in a group of properties with a cleanup function that is called when the property is deleted.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetPointerPropertyWithCleanup`](../../docs/core_catalog/bindings/seq.lm2#L4504):**
+  **Call shape [`SDL_SetPointerPropertyWithCleanup`](../../docs/core_catalog/bindings/seq.lm2#L5416):**
 
   ```lm2
   seq\sdl\SetPointerPropertyWithCleanup(input_props input_name input_value input_cleanup input_userdata)
@@ -1041,14 +1041,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e8f06e1bf0c2fd07).
 
-- [`seq\SetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L4535)
+- [`seq\SetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L5301)
 
   Set a string property in a group of properties.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L4535):**
+  **Call shape [`SDL_SetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L5301):**
 
   ```lm2
   seq\sdl\SetStringProperty(input_props input_name input_value)
@@ -1060,13 +1060,13 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_46eac1d90749d2e4).
 
-- [`seq\bucket_file_set_buf_size`](../../docs/core_catalog/bindings/seq.lm2#L1112)
+- [`seq\bucket_file_set_buf_size`](../../docs/core_catalog/bindings/seq.lm2#L1191)
 
   Set the size of the read buffer allocated by a FILE bucket (default is `APR_BUCKET_BUFF_SIZE`) memory-mapping is disabled only) Relevant/used only when memory-mapping is disabled (@see apr_bucket_file_enable_mmap)
 
   **Result:** APR_SUCCESS normally, or an error code if the operation fails
 
-  **Call shape [`apr_bucket_file_set_buf_size`](../../docs/core_catalog/bindings/seq.lm2#L1112):**
+  **Call shape [`apr_bucket_file_set_buf_size`](../../docs/core_catalog/bindings/seq.lm2#L1191):**
 
   ```lm2
   seq\apr_util\bucket_file_set_buf_size(input_b input_size)
@@ -1078,11 +1078,11 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_58719e0168f97e21).
 
-- [`seq\hash_clear`](../../docs/core_catalog/bindings/seq.lm2#L601)
+- [`seq\hash_clear`](../../docs/core_catalog/bindings/seq.lm2#L697)
 
   Clear any key/value pairs in the hash table.
 
-  **Call shape [`apr_hash_clear`](../../docs/core_catalog/bindings/seq.lm2#L601):**
+  **Call shape [`apr_hash_clear`](../../docs/core_catalog/bindings/seq.lm2#L697):**
 
   ```lm2
   seq\apr\hash_clear(input_ht)
@@ -1094,13 +1094,13 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ae0e1cb0f7483546).
 
-- [`seq\hash_copy`](../../docs/core_catalog/bindings/seq.lm2#L237)
+- [`seq\hash_copy`](../../docs/core_catalog/bindings/seq.lm2#L365)
 
   Make a copy of a hash table Makes a shallow copy
 
   **Result:** The hash table just created
 
-  **Call shape [`apr_hash_copy`](../../docs/core_catalog/bindings/seq.lm2#L237):**
+  **Call shape [`apr_hash_copy`](../../docs/core_catalog/bindings/seq.lm2#L365):**
 
   ```lm2
   seq\apr\hash_copy(input_pool input_h)
@@ -1112,13 +1112,13 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8040cde72831c5c5).
 
-- [`seq\hash_count`](../../docs/core_catalog/bindings/seq.lm2#L592)
+- [`seq\hash_count`](../../docs/core_catalog/bindings/seq.lm2#L688)
 
   Get the number of key/value pairs in the hash table.
 
   **Result:** The number of key/value pairs in the hash table.
 
-  **Call shape [`apr_hash_count`](../../docs/core_catalog/bindings/seq.lm2#L592):**
+  **Call shape [`apr_hash_count`](../../docs/core_catalog/bindings/seq.lm2#L688):**
 
   ```lm2
   seq\apr\hash_count(input_ht)
@@ -1130,14 +1130,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3abbbeae1e474cb4).
 
-- [`seq\hash_do`](../../docs/core_catalog/bindings/seq.lm2#L101)
+- [`seq\hash_do`](../../docs/core_catalog/bindings/seq.lm2#L182)
 
   Iterate over a hash table running the provided function once for every element in the hash table. The `comp` function will be invoked for every element in the hash table.
 
   **Result:** FALSE if one of the comp() iterations returned zero; TRUE if all
   iterations returned non-zero
 
-  **Call shape [`apr_hash_do`](../../docs/core_catalog/bindings/seq.lm2#L101):**
+  **Call shape [`apr_hash_do`](../../docs/core_catalog/bindings/seq.lm2#L182):**
 
   ```lm2
   seq\apr\hash_do(input_comp input_rec input_ht)
@@ -1149,7 +1149,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_72cffc27c1115af5).
 
-- [`seq\hash_first`](../../docs/core_catalog/bindings/seq.lm2#L381)
+- [`seq\hash_first`](../../docs/core_catalog/bindings/seq.lm2#L293)
 
   Start iterating over the entries in a hash table. There is no restriction on adding or deleting hash entries during an iteration (although the results may be unpredictable unless all you do is delete the current entry) and multiple iterations can be in progress at the same time.
 
@@ -1173,7 +1173,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`apr_hash_first`](../../docs/core_catalog/bindings/seq.lm2#L381):**
+  **Call shape [`apr_hash_first`](../../docs/core_catalog/bindings/seq.lm2#L293):**
 
   ```lm2
   seq\apr\hash_first(input_p input_ht)
@@ -1185,13 +1185,13 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4d92d2fd83c6a60e).
 
-- [`seq\hash_get`](../../docs/core_catalog/bindings/seq.lm2#L134)
+- [`seq\hash_get`](../../docs/core_catalog/bindings/seq.lm2#L215)
 
   Look up the value associated with a key in a hash table.
 
   **Result:** Returns NULL if the key is not present.
 
-  **Call shape [`apr_hash_get`](../../docs/core_catalog/bindings/seq.lm2#L134):**
+  **Call shape [`apr_hash_get`](../../docs/core_catalog/bindings/seq.lm2#L215):**
 
   ```lm2
   seq\apr\hash_get(input_ht input_key input_klen)
@@ -1203,13 +1203,13 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ca121922ef57bf4f).
 
-- [`seq\hash_make`](../../docs/core_catalog/bindings/seq.lm2#L613)
+- [`seq\hash_make`](../../docs/core_catalog/bindings/seq.lm2#L709)
 
   Create a hash table.
 
   **Result:** The hash table just created
 
-  **Call shape [`apr_hash_make`](../../docs/core_catalog/bindings/seq.lm2#L613):**
+  **Call shape [`apr_hash_make`](../../docs/core_catalog/bindings/seq.lm2#L709):**
 
   ```lm2
   seq\apr\hash_make(input_pool)
@@ -1221,13 +1221,13 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_beac14c3a147531e).
 
-- [`seq\hash_make_custom`](../../docs/core_catalog/bindings/seq.lm2#L165)
+- [`seq\hash_make_custom`](../../docs/core_catalog/bindings/seq.lm2#L246)
 
   Create a hash table with a custom hash function
 
   **Result:** The hash table just created
 
-  **Call shape [`apr_hash_make_custom`](../../docs/core_catalog/bindings/seq.lm2#L165):**
+  **Call shape [`apr_hash_make_custom`](../../docs/core_catalog/bindings/seq.lm2#L246):**
 
   ```lm2
   seq\apr\hash_make_custom(input_pool input_hash_func)
@@ -1239,13 +1239,13 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f5b411137a6b1ad1).
 
-- [`seq\hash_merge`](../../docs/core_catalog/bindings/seq.lm2#L261)
+- [`seq\hash_merge`](../../docs/core_catalog/bindings/seq.lm2#L406)
 
   Merge two hash tables into one new hash table. If the same key is present in both tables, call the supplied merge function to produce a merged value for the key in the new table. Both hash tables must use the same hash function.
 
   **Result:** A new hash table containing all of the data from the two passed in
 
-  **Call shape [`apr_hash_merge`](../../docs/core_catalog/bindings/seq.lm2#L261):**
+  **Call shape [`apr_hash_merge`](../../docs/core_catalog/bindings/seq.lm2#L406):**
 
   ```lm2
   seq\apr\hash_merge(input_p input_h1 input_h2 input_merger input_data)
@@ -1257,14 +1257,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_54ec0da7d783f923).
 
-- [`seq\hash_next`](../../docs/core_catalog/bindings/seq.lm2#L547)
+- [`seq\hash_next`](../../docs/core_catalog/bindings/seq.lm2#L643)
 
   Continue iterating over the entries in a hash table.
 
   **Result:** a pointer to the updated iteration state.  NULL if there are no more
   entries.
 
-  **Call shape [`apr_hash_next`](../../docs/core_catalog/bindings/seq.lm2#L547):**
+  **Call shape [`apr_hash_next`](../../docs/core_catalog/bindings/seq.lm2#L643):**
 
   ```lm2
   seq\apr\hash_next(input_hi)
@@ -1276,13 +1276,13 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ed19e17ca820ddc0).
 
-- [`seq\hash_overlay`](../../docs/core_catalog/bindings/seq.lm2#L278)
+- [`seq\hash_overlay`](../../docs/core_catalog/bindings/seq.lm2#L382)
 
   Merge two hash tables into one new hash table. The values of the overlay hash override the values of the base if both have the same key. Both hash tables must use the same hash function.
 
   **Result:** A new hash table containing all of the data from the two passed in
 
-  **Call shape [`apr_hash_overlay`](../../docs/core_catalog/bindings/seq.lm2#L278):**
+  **Call shape [`apr_hash_overlay`](../../docs/core_catalog/bindings/seq.lm2#L382):**
 
   ```lm2
   seq\apr\hash_overlay(input_p input_overlay input_base)
@@ -1294,11 +1294,11 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f9f4864d3b10d2f9).
 
-- [`seq\hash_set`](../../docs/core_catalog/bindings/seq.lm2#L151)
+- [`seq\hash_set`](../../docs/core_catalog/bindings/seq.lm2#L232)
 
   Associate a value with a key in a hash table. If the value is NULL the hash entry is deleted. The key is stored as is, and so must have a lifetime at least as long as the hash table's pool.
 
-  **Call shape [`apr_hash_set`](../../docs/core_catalog/bindings/seq.lm2#L151):**
+  **Call shape [`apr_hash_set`](../../docs/core_catalog/bindings/seq.lm2#L232):**
 
   ```lm2
   seq\apr\hash_set(input_ht input_key input_klen input_val)
@@ -1310,11 +1310,11 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7b5b408b917fc627).
 
-- [`seq\hash_this`](../../docs/core_catalog/bindings/seq.lm2#L118)
+- [`seq\hash_this`](../../docs/core_catalog/bindings/seq.lm2#L199)
 
   Get the current entry's details from the iteration state. The return pointers should point to a variable that will be set to the corresponding data, or they may be NULL if the data isn't interesting.
 
-  **Call shape [`apr_hash_this`](../../docs/core_catalog/bindings/seq.lm2#L118):**
+  **Call shape [`apr_hash_this`](../../docs/core_catalog/bindings/seq.lm2#L199):**
 
   ```lm2
   seq\apr\hash_this(input_hi input_key input_klen input_val)
@@ -1326,13 +1326,13 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_169e0646294fbf4d).
 
-- [`seq\hash_this_key`](../../docs/core_catalog/bindings/seq.lm2#L569)
+- [`seq\hash_this_key`](../../docs/core_catalog/bindings/seq.lm2#L665)
 
   Get the current entry's key from the iteration state.
 
   **Result:** The pointer to the key
 
-  **Call shape [`apr_hash_this_key`](../../docs/core_catalog/bindings/seq.lm2#L569):**
+  **Call shape [`apr_hash_this_key`](../../docs/core_catalog/bindings/seq.lm2#L665):**
 
   ```lm2
   seq\apr\hash_this_key(input_hi)
@@ -1344,13 +1344,13 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_45b03df6b0cd8b54).
 
-- [`seq\hash_this_key_len`](../../docs/core_catalog/bindings/seq.lm2#L558)
+- [`seq\hash_this_key_len`](../../docs/core_catalog/bindings/seq.lm2#L654)
 
   Get the current entry's key length from the iteration state.
 
   **Result:** The key length
 
-  **Call shape [`apr_hash_this_key_len`](../../docs/core_catalog/bindings/seq.lm2#L558):**
+  **Call shape [`apr_hash_this_key_len`](../../docs/core_catalog/bindings/seq.lm2#L654):**
 
   ```lm2
   seq\apr\hash_this_key_len(input_hi)
@@ -1362,13 +1362,13 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7c0ae68a74e0cf63).
 
-- [`seq\hash_this_val`](../../docs/core_catalog/bindings/seq.lm2#L580)
+- [`seq\hash_this_val`](../../docs/core_catalog/bindings/seq.lm2#L676)
 
   Get the current entry's value from the iteration state.
 
   **Result:** The pointer to the value
 
-  **Call shape [`apr_hash_this_val`](../../docs/core_catalog/bindings/seq.lm2#L580):**
+  **Call shape [`apr_hash_this_val`](../../docs/core_catalog/bindings/seq.lm2#L676):**
 
   ```lm2
   seq\apr\hash_this_val(input_hi)
@@ -1380,11 +1380,11 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e08e2974b22f92b6).
 
-- [`seq\hashfunc_default`](../../docs/core_catalog/bindings/seq.lm2#L72)
+- [`seq\hashfunc_default`](../../docs/core_catalog/bindings/seq.lm2#L153)
 
   The default hash function.
 
-  **Call shape [`apr_hashfunc_default`](../../docs/core_catalog/bindings/seq.lm2#L72):**
+  **Call shape [`apr_hashfunc_default`](../../docs/core_catalog/bindings/seq.lm2#L153):**
 
   ```lm2
   seq\apr\hashfunc_default(input_key input_klen)
@@ -1396,11 +1396,11 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d934674398779f9b).
 
-- [`seq\bgzf_set_cache_size`](../../docs/core_catalog/bindings/seq.lm2#L3214)
+- [`seq\bgzf_set_cache_size`](../../docs/core_catalog/bindings/seq.lm2#L3545)
 
   Set the cache size. Only effective when compiled with -DBGZF_CACHE.
 
-  **Call shape [`bgzf_set_cache_size`](../../docs/core_catalog/bindings/seq.lm2#L3214):**
+  **Call shape [`bgzf_set_cache_size`](../../docs/core_catalog/bindings/seq.lm2#L3545):**
 
   ```lm2
   seq\klib\bgzf_set_cache_size(input_fp input_size)
@@ -1412,11 +1412,11 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_c133e6ae9c5c5404).
 
-- [`seq\c_basehash_n`](../../docs/core_catalog/bindings/seq.lm2#L5778)
+- [`seq\c_basehash_n`](../../docs/core_catalog/bindings/seq.lm2#L6363)
 
   General functions
 
-  **Call shape [`c_basehash_n`](../../docs/core_catalog/bindings/seq.lm2#L5778):**
+  **Call shape [`c_basehash_n`](../../docs/core_catalog/bindings/seq.lm2#L6363):**
 
   ```lm2
   seq\stc\c_basehash_n(input_key input_len)
@@ -1428,9 +1428,9 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_38783cc945abaa7f).
 
-- [`seq\c_hash_n`](../../docs/core_catalog/bindings/seq.lm2#L5784)
+- [`seq\c_hash_n`](../../docs/core_catalog/bindings/seq.lm2#L6369)
 
-  **Call shape [`c_hash_n`](../../docs/core_catalog/bindings/seq.lm2#L5784):**
+  **Call shape [`c_hash_n`](../../docs/core_catalog/bindings/seq.lm2#L6369):**
 
   ```lm2
   seq\stc\c_hash_n(input_key input_len)
@@ -1442,9 +1442,9 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_51fdf6d81b52c5ca).
 
-- [`seq\c_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L5091)
+- [`seq\c_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L5890)
 
-  **Call shape [`c_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L5091):**
+  **Call shape [`c_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L5890):**
 
   ```lm2
   seq\stc\c_hash_str(input_str)
@@ -1456,9 +1456,9 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_df58763885a12638).
 
-- [`seq\cbits_set_all`](../../docs/core_catalog/bindings/seq.lm2#L5963)
+- [`seq\cbits_set_all`](../../docs/core_catalog/bindings/seq.lm2#L6579)
 
-  **Call shape [`cbits_set_all`](../../docs/core_catalog/bindings/seq.lm2#L5963):**
+  **Call shape [`cbits_set_all`](../../docs/core_catalog/bindings/seq.lm2#L6579):**
 
   ```lm2
   seq\stc\cbits_set_all(input_self input_value)
@@ -1470,9 +1470,9 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_fdef4e120a886653).
 
-- [`seq\cbits_set_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6000)
+- [`seq\cbits_set_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6590)
 
-  **Call shape [`cbits_set_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6000):**
+  **Call shape [`cbits_set_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6590):**
 
   ```lm2
   seq\stc\cbits_set_pattern(input_self input_pattern)
@@ -1484,9 +1484,9 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_15f6c44e5086d162).
 
-- [`seq\csview_hash`](../../docs/core_catalog/bindings/seq.lm2#L5127)
+- [`seq\csview_hash`](../../docs/core_catalog/bindings/seq.lm2#L7173)
 
-  **Call shape [`csview_hash`](../../docs/core_catalog/bindings/seq.lm2#L5127):**
+  **Call shape [`csview_hash`](../../docs/core_catalog/bindings/seq.lm2#L7173):**
 
   ```lm2
   seq\stc\csview_hash(input_self)
@@ -1498,11 +1498,11 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_9ca189933ffa8260).
 
-- [`seq\ke_set_default_func`](../../docs/core_catalog/bindings/seq.lm2#L3711)
+- [`seq\ke_set_default_func`](../../docs/core_catalog/bindings/seq.lm2#L4473)
 
   set default math functions
 
-  **Call shape [`ke_set_default_func`](../../docs/core_catalog/bindings/seq.lm2#L3711):**
+  **Call shape [`ke_set_default_func`](../../docs/core_catalog/bindings/seq.lm2#L4473):**
 
   ```lm2
   seq\klib\ke_set_default_func(input_ke)
@@ -1514,11 +1514,11 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_c079b72b7b7175ba).
 
-- [`seq\ke_set_int`](../../docs/core_catalog/bindings/seq.lm2#L3284)
+- [`seq\ke_set_int`](../../docs/core_catalog/bindings/seq.lm2#L3983)
 
   set a variable to integer value and return the occurrence of the variable
 
-  **Call shape [`ke_set_int`](../../docs/core_catalog/bindings/seq.lm2#L3284):**
+  **Call shape [`ke_set_int`](../../docs/core_catalog/bindings/seq.lm2#L3983):**
 
   ```lm2
   seq\klib\ke_set_int(input_ke input_var input_x)
@@ -1530,11 +1530,11 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_c7f2bd29dd19f81a).
 
-- [`seq\ke_set_real`](../../docs/core_catalog/bindings/seq.lm2#L3343)
+- [`seq\ke_set_real`](../../docs/core_catalog/bindings/seq.lm2#L3968)
 
   set a variable to real value and return the occurrence of the variable
 
-  **Call shape [`ke_set_real`](../../docs/core_catalog/bindings/seq.lm2#L3343):**
+  **Call shape [`ke_set_real`](../../docs/core_catalog/bindings/seq.lm2#L3968):**
 
   ```lm2
   seq\klib\ke_set_real(input_ke input_var input_x)
@@ -1546,11 +1546,11 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_2152d7fcafceb936).
 
-- [`seq\ke_set_real_func1`](../../docs/core_catalog/bindings/seq.lm2#L3314)
+- [`seq\ke_set_real_func1`](../../docs/core_catalog/bindings/seq.lm2#L3998)
 
   set a user-defined function
 
-  **Call shape [`ke_set_real_func1`](../../docs/core_catalog/bindings/seq.lm2#L3314):**
+  **Call shape [`ke_set_real_func1`](../../docs/core_catalog/bindings/seq.lm2#L3998):**
 
   ```lm2
   seq\klib\ke_set_real_func1(input_ke input_name input_func)
@@ -1562,9 +1562,9 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d01f5fe0eed0132d).
 
-- [`seq\ke_set_real_func2`](../../docs/core_catalog/bindings/seq.lm2#L3328)
+- [`seq\ke_set_real_func2`](../../docs/core_catalog/bindings/seq.lm2#L4012)
 
-  **Call shape [`ke_set_real_func2`](../../docs/core_catalog/bindings/seq.lm2#L3328):**
+  **Call shape [`ke_set_real_func2`](../../docs/core_catalog/bindings/seq.lm2#L4012):**
 
   ```lm2
   seq\klib\ke_set_real_func2(input_ke input_name input_func)
@@ -1576,11 +1576,11 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_17fe4aa4dcc1f7e2).
 
-- [`seq\ke_set_str`](../../docs/core_catalog/bindings/seq.lm2#L3299)
+- [`seq\ke_set_str`](../../docs/core_catalog/bindings/seq.lm2#L3953)
 
   set a variable to string value and return the occurrence of the variable
 
-  **Call shape [`ke_set_str`](../../docs/core_catalog/bindings/seq.lm2#L3299):**
+  **Call shape [`ke_set_str`](../../docs/core_catalog/bindings/seq.lm2#L3953):**
 
   ```lm2
   seq\klib\ke_set_str(input_ke input_var input_x)
@@ -1592,9 +1592,9 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_2801ef6b87b2af61).
 
-- [`seq\kh_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L2946)
+- [`seq\kh_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L3346)
 
-  **Call shape [`kh_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L2946):**
+  **Call shape [`kh_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L3346):**
 
   ```lm2
   seq\klib\kh_hash_bytes(input_len input_s)
@@ -1606,9 +1606,9 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_c84aa7525d610f03).
 
-- [`seq\kh_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L2109)
+- [`seq\kh_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L2891)
 
-  **Call shape [`kh_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L2109):**
+  **Call shape [`kh_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L2891):**
 
   ```lm2
   seq\klib\kh_hash_str(input_s)
@@ -1620,11 +1620,11 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_fb4d44cf84051e59).
 
-- [`seq\kh_hash_uint32`](../../docs/core_catalog/bindings/seq.lm2#L2130)
+- [`seq\kh_hash_uint32`](../../docs/core_catalog/bindings/seq.lm2#L2942)
 
   *********************************** Common hash and equality functions * ************************************
 
-  **Call shape [`kh_hash_uint32`](../../docs/core_catalog/bindings/seq.lm2#L2130):**
+  **Call shape [`kh_hash_uint32`](../../docs/core_catalog/bindings/seq.lm2#L2942):**
 
   ```lm2
   seq\klib\kh_hash_uint32(input_x)
@@ -1636,9 +1636,9 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_595e61d227a3a7d0).
 
-- [`seq\kh_hash_uint64`](../../docs/core_catalog/bindings/seq.lm2#L2119)
+- [`seq\kh_hash_uint64`](../../docs/core_catalog/bindings/seq.lm2#L2921)
 
-  **Call shape [`kh_hash_uint64`](../../docs/core_catalog/bindings/seq.lm2#L2119):**
+  **Call shape [`kh_hash_uint64`](../../docs/core_catalog/bindings/seq.lm2#L2921):**
 
   ```lm2
   seq\klib\kh_hash_uint64(input_x)
@@ -1650,11 +1650,11 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_59fb101745a9a391).
 
-- [`seq\stbds_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L4787)
+- [`seq\stbds_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L5668)
 
   these are the hash functions used internally if you want to test them or use them for other purposes
 
-  **Call shape [`stbds_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L4787):**
+  **Call shape [`stbds_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L5668):**
 
   ```lm2
   seq\stb\stbds_hash_bytes(input_p input_len input_seed)
@@ -1666,9 +1666,9 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6211526ca91c9657).
 
-- [`seq\stbds_hash_string`](../../docs/core_catalog/bindings/seq.lm2#L4828)
+- [`seq\stbds_hash_string`](../../docs/core_catalog/bindings/seq.lm2#L5697)
 
-  **Call shape [`stbds_hash_string`](../../docs/core_catalog/bindings/seq.lm2#L4828):**
+  **Call shape [`stbds_hash_string`](../../docs/core_catalog/bindings/seq.lm2#L5697):**
 
   ```lm2
   seq\stb\stbds_hash_string(input_str input_seed)
@@ -1680,11 +1680,11 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_bcca1658f75dc7f9).
 
-- [`seq\zsview_hash`](../../docs/core_catalog/bindings/seq.lm2#L5188)
+- [`seq\zsview_hash`](../../docs/core_catalog/bindings/seq.lm2#L7219)
 
   ---- Container helper functions ----
 
-  **Call shape [`zsview_hash`](../../docs/core_catalog/bindings/seq.lm2#L5188):**
+  **Call shape [`zsview_hash`](../../docs/core_catalog/bindings/seq.lm2#L7219):**
 
   ```lm2
   seq\stc\zsview_hash(input_self)
@@ -1706,8 +1706,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.apr_hash_t: ht
-        return: unsigned
+        @seq\apr\apr_hash_t: ht
+        return: uint
         run:
             return: seq\hash_count(ht)
 ```
@@ -1725,7 +1725,7 @@ Conditions of this example:
 
 The check expects the native result: `2`.
 
-[LMX example](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2#L60)
+[LMX example](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2#L61)
 
 Test execution status: `NOT_RUN`.
 
@@ -1740,13 +1740,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 | `data`, `resource`, `pool`, `free_func`, `datap`, `queue_capacity`, `min`, `smax` | The transferred item/resource, queue/pool capacity and wait time. Con/de creates and destroys a resource using params. |
 | `buf`, `key`, `mp`, `nbyte`, `length`, `size`, `sizep`, `p` | A buffer/memory pool with its size, list key/value or clone source item. Sizep/keyp/valuep receive the corresponding container item information. |
 
-- [`seq\bucket_heap_create`](../../docs/core_catalog/bindings/seq.lm2#L742)
+- [`seq\bucket_heap_create`](../../docs/core_catalog/bindings/seq.lm2#L1093)
 
   Create a bucket referring to memory on the heap. If the caller asks for the data to be copied, this function always allocates 4K of memory so that more data can be added to the bucket without requiring another allocation. Therefore not all the data may be put into the bucket. If copying is not requested then the bucket takes over responsibility for free()ing the memory.
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape [`apr_bucket_heap_create`](../../docs/core_catalog/bindings/seq.lm2#L742):**
+  **Call shape [`apr_bucket_heap_create`](../../docs/core_catalog/bindings/seq.lm2#L1093):**
 
   ```lm2
   seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list)
@@ -1758,13 +1758,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_bb4b1b2cbd3241ef).
 
-- [`seq\bucket_heap_make`](../../docs/core_catalog/bindings/seq.lm2#L1144)
+- [`seq\bucket_heap_make`](../../docs/core_catalog/bindings/seq.lm2#L1520)
 
   Make the bucket passed in a bucket refer to heap data
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape [`apr_bucket_heap_make`](../../docs/core_catalog/bindings/seq.lm2#L1144):**
+  **Call shape [`apr_bucket_heap_make`](../../docs/core_catalog/bindings/seq.lm2#L1520):**
 
   ```lm2
   seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
@@ -1776,13 +1776,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_28aed4ba2b764747).
 
-- [`seq\bucket_pool_create`](../../docs/core_catalog/bindings/seq.lm2#L760)
+- [`seq\bucket_pool_create`](../../docs/core_catalog/bindings/seq.lm2#L1136)
 
   Create a bucket referring to memory allocated from a pool.
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape [`apr_bucket_pool_create`](../../docs/core_catalog/bindings/seq.lm2#L760):**
+  **Call shape [`apr_bucket_pool_create`](../../docs/core_catalog/bindings/seq.lm2#L1136):**
 
   ```lm2
   seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
@@ -1794,13 +1794,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_5238a5162854a807).
 
-- [`seq\bucket_pool_make`](../../docs/core_catalog/bindings/seq.lm2#L1162)
+- [`seq\bucket_pool_make`](../../docs/core_catalog/bindings/seq.lm2#L1538)
 
   Make the bucket passed in a bucket refer to pool data
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape [`apr_bucket_pool_make`](../../docs/core_catalog/bindings/seq.lm2#L1162):**
+  **Call shape [`apr_bucket_pool_make`](../../docs/core_catalog/bindings/seq.lm2#L1538):**
 
   ```lm2
   seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
@@ -1812,11 +1812,11 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_5d399f3896f3f0c7).
 
-- [`seq\queue_create`](../../docs/core_catalog/bindings/seq.lm2#L1560)
+- [`seq\queue_create`](../../docs/core_catalog/bindings/seq.lm2#L1911)
 
   create a FIFO queue
 
-  **Call shape [`apr_queue_create`](../../docs/core_catalog/bindings/seq.lm2#L1560):**
+  **Call shape [`apr_queue_create`](../../docs/core_catalog/bindings/seq.lm2#L1911):**
 
   ```lm2
   seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
@@ -1828,11 +1828,11 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_878aec08cbfda9c7).
 
-- [`seq\queue_interrupt_all`](../../docs/core_catalog/bindings/seq.lm2#L1742)
+- [`seq\queue_interrupt_all`](../../docs/core_catalog/bindings/seq.lm2#L2093)
 
   interrupt all the threads blocking on this queue.
 
-  **Call shape [`apr_queue_interrupt_all`](../../docs/core_catalog/bindings/seq.lm2#L1742):**
+  **Call shape [`apr_queue_interrupt_all`](../../docs/core_catalog/bindings/seq.lm2#L2093):**
 
   ```lm2
   seq\apr_util\queue_interrupt_all(input_queue)
@@ -1844,7 +1844,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ccd478834ba21042).
 
-- [`seq\queue_pop`](../../docs/core_catalog/bindings/seq.lm2#L1460)
+- [`seq\queue_pop`](../../docs/core_catalog/bindings/seq.lm2#L1811)
 
   pop/get an object from the queue, blocking if the queue is already empty
 
@@ -1852,7 +1852,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   APR_EOF if the queue has been terminated
   APR_SUCCESS on a successful pop
 
-  **Call shape [`apr_queue_pop`](../../docs/core_catalog/bindings/seq.lm2#L1460):**
+  **Call shape [`apr_queue_pop`](../../docs/core_catalog/bindings/seq.lm2#L1811):**
 
   ```lm2
   seq\apr_util\queue_pop(input_queue input_data)
@@ -1864,7 +1864,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_cdbe1f6b87177fbf).
 
-- [`seq\queue_push`](../../docs/core_catalog/bindings/seq.lm2#L1436)
+- [`seq\queue_push`](../../docs/core_catalog/bindings/seq.lm2#L1787)
 
   push/add an object to the queue, blocking if the queue is already full
 
@@ -1872,7 +1872,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   APR_EOF the queue has been terminated
   APR_SUCCESS on a successful push
 
-  **Call shape [`apr_queue_push`](../../docs/core_catalog/bindings/seq.lm2#L1436):**
+  **Call shape [`apr_queue_push`](../../docs/core_catalog/bindings/seq.lm2#L1787):**
 
   ```lm2
   seq\apr_util\queue_push(input_queue input_data)
@@ -1884,13 +1884,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1b945eb1c646749e).
 
-- [`seq\queue_size`](../../docs/core_catalog/bindings/seq.lm2#L1759)
+- [`seq\queue_size`](../../docs/core_catalog/bindings/seq.lm2#L2110)
 
   returns the size of the queue.
 
   **Result:** the size of the queue
 
-  **Call shape [`apr_queue_size`](../../docs/core_catalog/bindings/seq.lm2#L1759):**
+  **Call shape [`apr_queue_size`](../../docs/core_catalog/bindings/seq.lm2#L2110):**
 
   ```lm2
   seq\apr_util\queue_size(input_queue)
@@ -1902,11 +1902,11 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_abec617f584ee888).
 
-- [`seq\queue_term`](../../docs/core_catalog/bindings/seq.lm2#L1748)
+- [`seq\queue_term`](../../docs/core_catalog/bindings/seq.lm2#L2099)
 
   terminate the queue, sending an interrupt to all the blocking threads
 
-  **Call shape [`apr_queue_term`](../../docs/core_catalog/bindings/seq.lm2#L1748):**
+  **Call shape [`apr_queue_term`](../../docs/core_catalog/bindings/seq.lm2#L2099):**
 
   ```lm2
   seq\apr_util\queue_term(input_queue)
@@ -1918,7 +1918,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ac23af31f64b6cf7).
 
-- [`seq\queue_trypop`](../../docs/core_catalog/bindings/seq.lm2#L1469)
+- [`seq\queue_trypop`](../../docs/core_catalog/bindings/seq.lm2#L1820)
 
   pop/get an object to the queue, returning immediately if the queue is empty
 
@@ -1927,7 +1927,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   APR_EOF the queue has been terminated
   APR_SUCCESS on a successful pop
 
-  **Call shape [`apr_queue_trypop`](../../docs/core_catalog/bindings/seq.lm2#L1469):**
+  **Call shape [`apr_queue_trypop`](../../docs/core_catalog/bindings/seq.lm2#L1820):**
 
   ```lm2
   seq\apr_util\queue_trypop(input_queue input_data)
@@ -1939,7 +1939,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6a50a9805998f358).
 
-- [`seq\queue_trypush`](../../docs/core_catalog/bindings/seq.lm2#L1445)
+- [`seq\queue_trypush`](../../docs/core_catalog/bindings/seq.lm2#L1796)
 
   push/add an object to the queue, returning immediately if the queue is full
 
@@ -1948,7 +1948,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   APR_EOF the queue has been terminated
   APR_SUCCESS on a successful push
 
-  **Call shape [`apr_queue_trypush`](../../docs/core_catalog/bindings/seq.lm2#L1445):**
+  **Call shape [`apr_queue_trypush`](../../docs/core_catalog/bindings/seq.lm2#L1796):**
 
   ```lm2
   seq\apr_util\queue_trypush(input_queue input_data)
@@ -1960,11 +1960,11 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1db793b2cc6401a6).
 
-- [`seq\reslist_acquire`](../../docs/core_catalog/bindings/seq.lm2#L1531)
+- [`seq\reslist_acquire`](../../docs/core_catalog/bindings/seq.lm2#L1882)
 
   Retrieve a resource from the list, creating a new one if necessary. If we have met our maximum number of resources, we will block until one becomes available.
 
-  **Call shape [`apr_reslist_acquire`](../../docs/core_catalog/bindings/seq.lm2#L1531):**
+  **Call shape [`apr_reslist_acquire`](../../docs/core_catalog/bindings/seq.lm2#L1882):**
 
   ```lm2
   seq\apr_util\reslist_acquire(input_reslist input_resource)
@@ -1976,11 +1976,11 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7721f189dbafa6bc).
 
-- [`seq\reslist_acquired_count`](../../docs/core_catalog/bindings/seq.lm2#L1790)
+- [`seq\reslist_acquired_count`](../../docs/core_catalog/bindings/seq.lm2#L2141)
 
   Return the number of outstanding resources.
 
-  **Call shape [`apr_reslist_acquired_count`](../../docs/core_catalog/bindings/seq.lm2#L1790):**
+  **Call shape [`apr_reslist_acquired_count`](../../docs/core_catalog/bindings/seq.lm2#L2141):**
 
   ```lm2
   seq\apr_util\reslist_acquired_count(input_reslist)
@@ -1992,11 +1992,11 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4d40a2e59ee3ad70).
 
-- [`seq\reslist_cleanup_order_set`](../../docs/core_catalog/bindings/seq.lm2#L1496)
+- [`seq\reslist_cleanup_order_set`](../../docs/core_catalog/bindings/seq.lm2#L1847)
 
   Set reslist cleanup order. If APR_RESLIST_CLEANUP_FIRST is used the destructors will be called before child pools of the pool used to create the reslist are destroyed. This allows to explicitly destroy the child pools inside reslist destructors.
 
-  **Call shape [`apr_reslist_cleanup_order_set`](../../docs/core_catalog/bindings/seq.lm2#L1496):**
+  **Call shape [`apr_reslist_cleanup_order_set`](../../docs/core_catalog/bindings/seq.lm2#L1847):**
 
   ```lm2
   seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
@@ -2008,11 +2008,11 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0c984ed69b916d02).
 
-- [`seq\reslist_create`](../../docs/core_catalog/bindings/seq.lm2#L1592)
+- [`seq\reslist_create`](../../docs/core_catalog/bindings/seq.lm2#L1943)
 
   Create a new resource list with the following parameters: If APR has been compiled without thread support, hmax will be automatically set to 1 and values of min and smax will be forced to 1 for any non-zero value.
 
-  **Call shape [`apr_reslist_create`](../../docs/core_catalog/bindings/seq.lm2#L1592):**
+  **Call shape [`apr_reslist_create`](../../docs/core_catalog/bindings/seq.lm2#L1943):**
 
   ```lm2
   seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_ttl input_con input_de input_params input_pool)
@@ -2024,11 +2024,11 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ae5ebb2e4509d7b5).
 
-- [`seq\reslist_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1773)
+- [`seq\reslist_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2124)
 
   Destroy the given resource list and all resources controlled by this list. FIXME: Should this block until all resources become available, or maybe just destroy all the free ones, or maybe destroy them even though they might be in use by something else? Currently it will abort if there are resources that haven't been released, so there is an assumption that all resources have been released to the list before calling this function.
 
-  **Call shape [`apr_reslist_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1773):**
+  **Call shape [`apr_reslist_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2124):**
 
   ```lm2
   seq\apr_util\reslist_destroy(input_reslist)
@@ -2040,11 +2040,11 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d49dd64f5abbecab).
 
-- [`seq\reslist_invalidate`](../../docs/core_catalog/bindings/seq.lm2#L1510)
+- [`seq\reslist_invalidate`](../../docs/core_catalog/bindings/seq.lm2#L1861)
 
   Invalidate a resource in the pool - e.g. a database connection that returns a "lost connection" error and can't be restored. Use this instead of apr_reslist_release if the resource is bad.
 
-  **Call shape [`apr_reslist_invalidate`](../../docs/core_catalog/bindings/seq.lm2#L1510):**
+  **Call shape [`apr_reslist_invalidate`](../../docs/core_catalog/bindings/seq.lm2#L1861):**
 
   ```lm2
   seq\apr_util\reslist_invalidate(input_reslist input_resource)
@@ -2056,11 +2056,11 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6a292ae0fc583572).
 
-- [`seq\reslist_maintain`](../../docs/core_catalog/bindings/seq.lm2#L1780)
+- [`seq\reslist_maintain`](../../docs/core_catalog/bindings/seq.lm2#L2131)
 
   Perform routine maintenance on the resource list. This call may instantiate new resources or expire old resources.
 
-  **Call shape [`apr_reslist_maintain`](../../docs/core_catalog/bindings/seq.lm2#L1780):**
+  **Call shape [`apr_reslist_maintain`](../../docs/core_catalog/bindings/seq.lm2#L2131):**
 
   ```lm2
   seq\apr_util\reslist_maintain(input_reslist)
@@ -2072,11 +2072,11 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_07e13cec6174dec1).
 
-- [`seq\reslist_release`](../../docs/core_catalog/bindings/seq.lm2#L1517)
+- [`seq\reslist_release`](../../docs/core_catalog/bindings/seq.lm2#L1868)
 
   Return a resource back to the list of available resources.
 
-  **Call shape [`apr_reslist_release`](../../docs/core_catalog/bindings/seq.lm2#L1517):**
+  **Call shape [`apr_reslist_release`](../../docs/core_catalog/bindings/seq.lm2#L1868):**
 
   ```lm2
   seq\apr_util\reslist_release(input_reslist input_resource)
@@ -2088,11 +2088,11 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0c913bd736cb83e6).
 
-- [`seq\reslist_timeout_set`](../../docs/core_catalog/bindings/seq.lm2#L1481)
+- [`seq\reslist_timeout_set`](../../docs/core_catalog/bindings/seq.lm2#L1832)
 
   Set the timeout the acquire will wait for a free resource when the maximum number of resources is exceeded.
 
-  **Call shape [`apr_reslist_timeout_set`](../../docs/core_catalog/bindings/seq.lm2#L1481):**
+  **Call shape [`apr_reslist_timeout_set`](../../docs/core_catalog/bindings/seq.lm2#L1832):**
 
   ```lm2
   seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
@@ -2104,9 +2104,9 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_5fe60ccf3a413a16).
 
-- [`seq\kmp_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3602)
+- [`seq\kmp_alloc`](../../docs/core_catalog/bindings/seq.lm2#L4294)
 
-  **Call shape [`kmp_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3602):**
+  **Call shape [`kmp_alloc`](../../docs/core_catalog/bindings/seq.lm2#L4294):**
 
   ```lm2
   seq\klib\kmp_alloc(input_mp)
@@ -2118,9 +2118,9 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_6443aff1768f9e84).
 
-- [`seq\kmp_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3620)
+- [`seq\kmp_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4312)
 
-  **Call shape [`kmp_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3620):**
+  **Call shape [`kmp_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4312):**
 
   ```lm2
   seq\klib\kmp_destroy(input_mp)
@@ -2132,9 +2132,9 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_e8c7a248698c2b49).
 
-- [`seq\kmp_free`](../../docs/core_catalog/bindings/seq.lm2#L3612)
+- [`seq\kmp_free`](../../docs/core_catalog/bindings/seq.lm2#L4304)
 
-  **Call shape [`kmp_free`](../../docs/core_catalog/bindings/seq.lm2#L3612):**
+  **Call shape [`kmp_free`](../../docs/core_catalog/bindings/seq.lm2#L4304):**
 
   ```lm2
   seq\klib\kmp_free(input_mp input_p)
@@ -2146,9 +2146,9 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_e12d0dc607dc2dd2).
 
-- [`seq\kmp_init`](../../docs/core_catalog/bindings/seq.lm2#L3824)
+- [`seq\kmp_init`](../../docs/core_catalog/bindings/seq.lm2#L4586)
 
-  **Call shape [`kmp_init`](../../docs/core_catalog/bindings/seq.lm2#L3824):**
+  **Call shape [`kmp_init`](../../docs/core_catalog/bindings/seq.lm2#L4586):**
 
   ```lm2
   seq\klib\kmp_init(input_sz)
@@ -2160,9 +2160,9 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_ac11ad4c97cc8455).
 
-- [`seq\kt_forpool`](../../docs/core_catalog/bindings/seq.lm2#L3077)
+- [`seq\kt_forpool`](../../docs/core_catalog/bindings/seq.lm2#L3621)
 
-  **Call shape [`kt_forpool`](../../docs/core_catalog/bindings/seq.lm2#L3077):**
+  **Call shape [`kt_forpool`](../../docs/core_catalog/bindings/seq.lm2#L3621):**
 
   ```lm2
   seq\klib\kt_forpool(input__fp input_func input_data input_n)
@@ -2174,9 +2174,9 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_78ce89e770030eef).
 
-- [`seq\kt_forpool_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3541)
+- [`seq\kt_forpool_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4233)
 
-  **Call shape [`kt_forpool_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3541):**
+  **Call shape [`kt_forpool_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4233):**
 
   ```lm2
   seq\klib\kt_forpool_destroy(input__fp)
@@ -2188,9 +2188,9 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_747c463067d38bd6).
 
-- [`seq\kt_forpool_init`](../../docs/core_catalog/bindings/seq.lm2#L2390)
+- [`seq\kt_forpool_init`](../../docs/core_catalog/bindings/seq.lm2#L2821)
 
-  **Call shape [`kt_forpool_init`](../../docs/core_catalog/bindings/seq.lm2#L2390):**
+  **Call shape [`kt_forpool_init`](../../docs/core_catalog/bindings/seq.lm2#L2821):**
 
   ```lm2
   seq\klib\kt_forpool_init(input_n_threads)
@@ -2202,13 +2202,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_070b45324d58ab3a).
 
-- [`seq\ncproplistadd`](../../docs/core_catalog/bindings/seq.lm2#L4225)
+- [`seq\ncproplistadd`](../../docs/core_catalog/bindings/seq.lm2#L4984)
 
   Insert properties
 
   **Result:** >= 0 if succeed, < 0 if fail
 
-  **Call shape [`ncproplistadd`](../../docs/core_catalog/bindings/seq.lm2#L4225):**
+  **Call shape [`ncproplistadd`](../../docs/core_catalog/bindings/seq.lm2#L4984):**
 
   ```lm2
   seq\netcdf\ncproplistadd(input_plist input_key input_value)
@@ -2220,13 +2220,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_131c08cf61302f81).
 
-- [`seq\ncproplistaddbytes`](../../docs/core_catalog/bindings/seq.lm2#L4171)
+- [`seq\ncproplistaddbytes`](../../docs/core_catalog/bindings/seq.lm2#L4946)
 
   Insert an instance of type NCP_BYTES
 
   **Result:** >= 0 if succeed, < 0 if fail
 
-  **Call shape [`ncproplistaddbytes`](../../docs/core_catalog/bindings/seq.lm2#L4171):**
+  **Call shape [`ncproplistaddbytes`](../../docs/core_catalog/bindings/seq.lm2#L4946):**
 
   ```lm2
   seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
@@ -2238,13 +2238,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e69dc69d7ab0bd27).
 
-- [`seq\ncproplistaddx`](../../docs/core_catalog/bindings/seq.lm2#L4193)
+- [`seq\ncproplistaddx`](../../docs/core_catalog/bindings/seq.lm2#L4968)
 
   Add instance of a complex type
 
   **Result:** >= 0 if succeed, < 0 otherwise.
 
-  **Call shape [`ncproplistaddx`](../../docs/core_catalog/bindings/seq.lm2#L4193):**
+  **Call shape [`ncproplistaddx`](../../docs/core_catalog/bindings/seq.lm2#L4968):**
 
   ```lm2
   seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_userdata input_typefcn)
@@ -2256,11 +2256,11 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4479b77529462f0c).
 
-- [`seq\ncproplistclone`](../../docs/core_catalog/bindings/seq.lm2#L4153)
+- [`seq\ncproplistclone`](../../docs/core_catalog/bindings/seq.lm2#L5016)
 
   clone; keys are copies and values are copied using the NCPtypefcn
 
-  **Call shape [`ncproplistclone`](../../docs/core_catalog/bindings/seq.lm2#L4153):**
+  **Call shape [`ncproplistclone`](../../docs/core_catalog/bindings/seq.lm2#L5016):**
 
   ```lm2
   seq\netcdf\ncproplistclone(input_src input_clone)
@@ -2272,13 +2272,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d95d211b6bf80eba).
 
-- [`seq\ncproplistfree`](../../docs/core_catalog/bindings/seq.lm2#L4248)
+- [`seq\ncproplistfree`](../../docs/core_catalog/bindings/seq.lm2#L5059)
 
   Reclaim memory used by a property list
 
   **Result:** >= 0 if succeed, < 0 if fail
 
-  **Call shape [`ncproplistfree`](../../docs/core_catalog/bindings/seq.lm2#L4248):**
+  **Call shape [`ncproplistfree`](../../docs/core_catalog/bindings/seq.lm2#L5059):**
 
   ```lm2
   seq\netcdf\ncproplistfree(input_arg1)
@@ -2290,7 +2290,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2cbf45b1a479efe5).
 
-- [`seq\ncproplistget`](../../docs/core_catalog/bindings/seq.lm2#L4120)
+- [`seq\ncproplistget`](../../docs/core_catalog/bindings/seq.lm2#L5003)
 
   Lookup key and return value.
 
@@ -2298,7 +2298,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   NC_NOERR if key found, NC_ENOOBJECT if key not found; NC_EXXX otherwise
 
-  **Call shape [`ncproplistget`](../../docs/core_catalog/bindings/seq.lm2#L4120):**
+  **Call shape [`ncproplistget`](../../docs/core_catalog/bindings/seq.lm2#L5003):**
 
   ```lm2
   seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
@@ -2310,13 +2310,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ee0fd6dc1ce5c0a1).
 
-- [`seq\ncproplistith`](../../docs/core_catalog/bindings/seq.lm2#L4140)
+- [`seq\ncproplistith`](../../docs/core_catalog/bindings/seq.lm2#L5036)
 
   get the ith key+value
 
   **Result:** NC_NOERR if success, NC_EINVAL otherwise
 
-  **Call shape [`ncproplistith`](../../docs/core_catalog/bindings/seq.lm2#L4140):**
+  **Call shape [`ncproplistith`](../../docs/core_catalog/bindings/seq.lm2#L5036):**
 
   ```lm2
   seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
@@ -2328,13 +2328,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_20e5392d6fbe37a6).
 
-- [`seq\ncproplistnew`](../../docs/core_catalog/bindings/seq.lm2#L4236)
+- [`seq\ncproplistnew`](../../docs/core_catalog/bindings/seq.lm2#L5047)
 
   Create, free, etc.
 
   **Result:** pointer to the created property list.
 
-  **Call shape [`ncproplistnew`](../../docs/core_catalog/bindings/seq.lm2#L4236):**
+  **Call shape [`ncproplistnew`](../../docs/core_catalog/bindings/seq.lm2#L5047):**
 
   ```lm2
   seq\netcdf\ncproplistnew()
@@ -2355,14 +2355,14 @@ Sorting orders elements through comparison or key digits. Binary search requires
 | --- | --- |
 | `base`, `count`, `size`, `compare`, `items`, `temp`, `nmemb`, `key` | An array, element count/size, workspace and comparison with user context. Key is the search value in an ordered array. |
 
-- [`seq\bsearch`](../../docs/core_catalog/bindings/seq.lm2#L4555)
+- [`seq\bsearch`](../../docs/core_catalog/bindings/seq.lm2#L5436)
 
   Perform a binary search on a previously sorted array.
 
   **Result:** a pointer to the matching element in the array, or NULL if not
   found.
 
-  **Call shape [`SDL_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L4555):**
+  **Call shape [`SDL_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L5436):**
 
   ```lm2
   seq\sdl\bsearch(input_key input_base input_nmemb input_size input_compare)
@@ -2374,14 +2374,14 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bac64a8eef051d64).
 
-- [`seq\bsearch_r`](../../docs/core_catalog/bindings/seq.lm2#L4577)
+- [`seq\bsearch_r`](../../docs/core_catalog/bindings/seq.lm2#L5458)
 
   Perform a binary search on a previously sorted array, passing a userdata pointer to the compare function.
 
   **Result:** a pointer to the matching element in the array, or NULL if not
   found.
 
-  **Call shape [`SDL_bsearch_r`](../../docs/core_catalog/bindings/seq.lm2#L4577):**
+  **Call shape [`SDL_bsearch_r`](../../docs/core_catalog/bindings/seq.lm2#L5458):**
 
   ```lm2
   seq\sdl\bsearch_r(input_key input_base input_nmemb input_size input_compare input_userdata)
@@ -2393,11 +2393,11 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7e89d77f2bc56972).
 
-- [`seq\qsort`](../../docs/core_catalog/bindings/seq.lm2#L4593)
+- [`seq\qsort`](../../docs/core_catalog/bindings/seq.lm2#L5474)
 
   Sort an array.
 
-  **Call shape [`SDL_qsort`](../../docs/core_catalog/bindings/seq.lm2#L4593):**
+  **Call shape [`SDL_qsort`](../../docs/core_catalog/bindings/seq.lm2#L5474):**
 
   ```lm2
   seq\sdl\qsort(input_base input_nmemb input_size input_compare)
@@ -2409,11 +2409,11 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6a204ba3f61235ee).
 
-- [`seq\qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L4611)
+- [`seq\qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L5492)
 
   Sort an array, passing a userdata pointer to the compare function.
 
-  **Call shape [`SDL_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L4611):**
+  **Call shape [`SDL_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L5492):**
 
   ```lm2
   seq\sdl\qsort_r(input_base input_nmemb input_size input_compare input_userdata)
@@ -2425,9 +2425,9 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a08d2eedce8698a0).
 
-- [`seq\radix_sort_u16`](../../docs/core_catalog/bindings/seq.lm2#L2049)
+- [`seq\radix_sort_u16`](../../docs/core_catalog/bindings/seq.lm2#L2430)
 
-  **Call shape [`gb_radix_sort_u16`](../../docs/core_catalog/bindings/seq.lm2#L2049):**
+  **Call shape [`gb_radix_sort_u16`](../../docs/core_catalog/bindings/seq.lm2#L2430):**
 
   ```lm2
   seq\gb\radix_sort_u16(input_items input_temp input_count)
@@ -2439,9 +2439,9 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_499c875eab45e1ac).
 
-- [`seq\radix_sort_u32`](../../docs/core_catalog/bindings/seq.lm2#L2062)
+- [`seq\radix_sort_u32`](../../docs/core_catalog/bindings/seq.lm2#L2443)
 
-  **Call shape [`gb_radix_sort_u32`](../../docs/core_catalog/bindings/seq.lm2#L2062):**
+  **Call shape [`gb_radix_sort_u32`](../../docs/core_catalog/bindings/seq.lm2#L2443):**
 
   ```lm2
   seq\gb\radix_sort_u32(input_items input_temp input_count)
@@ -2453,9 +2453,9 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_607f282d424fad30).
 
-- [`seq\radix_sort_u64`](../../docs/core_catalog/bindings/seq.lm2#L2075)
+- [`seq\radix_sort_u64`](../../docs/core_catalog/bindings/seq.lm2#L2456)
 
-  **Call shape [`gb_radix_sort_u64`](../../docs/core_catalog/bindings/seq.lm2#L2075):**
+  **Call shape [`gb_radix_sort_u64`](../../docs/core_catalog/bindings/seq.lm2#L2456):**
 
   ```lm2
   seq\gb\radix_sort_u64(input_items input_temp input_count)
@@ -2467,9 +2467,9 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_525271138957a106).
 
-- [`seq\radix_sort_u8`](../../docs/core_catalog/bindings/seq.lm2#L2088)
+- [`seq\radix_sort_u8`](../../docs/core_catalog/bindings/seq.lm2#L2469)
 
-  **Call shape [`gb_radix_sort_u8`](../../docs/core_catalog/bindings/seq.lm2#L2088):**
+  **Call shape [`gb_radix_sort_u8`](../../docs/core_catalog/bindings/seq.lm2#L2469):**
 
   ```lm2
   seq\gb\radix_sort_u8(input_items input_temp input_count)
@@ -2481,11 +2481,11 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8c185bfe8960a726).
 
-- [`seq\sort`](../../docs/core_catalog/bindings/seq.lm2#L2036)
+- [`seq\sort`](../../docs/core_catalog/bindings/seq.lm2#L2417)
 
   Better sorting algorithms NOTE(bill): Uses quick sort for large arrays but insertion sort for small
 
-  **Call shape [`gb_sort`](../../docs/core_catalog/bindings/seq.lm2#L2036):**
+  **Call shape [`gb_sort`](../../docs/core_catalog/bindings/seq.lm2#L2417):**
 
   ```lm2
   seq\gb\sort(input_base input_count input_size input_compare_proc)
@@ -2497,9 +2497,9 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3010a1a4b04d877e).
 
-- [`seq\kson_by_index`](../../docs/core_catalog/bindings/seq.lm2#L2765)
+- [`seq\kson_by_index`](../../docs/core_catalog/bindings/seq.lm2#L3915)
 
-  **Call shape [`kson_by_index`](../../docs/core_catalog/bindings/seq.lm2#L2765):**
+  **Call shape [`kson_by_index`](../../docs/core_catalog/bindings/seq.lm2#L3915):**
 
   ```lm2
   seq\klib\kson_by_index(input_p input_i)
@@ -2511,9 +2511,9 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d6d933ac736dd654).
 
-- [`seq\kson_by_key`](../../docs/core_catalog/bindings/seq.lm2#L2753)
+- [`seq\kson_by_key`](../../docs/core_catalog/bindings/seq.lm2#L3903)
 
-  **Call shape [`kson_by_key`](../../docs/core_catalog/bindings/seq.lm2#L2753):**
+  **Call shape [`kson_by_key`](../../docs/core_catalog/bindings/seq.lm2#L3903):**
 
   ```lm2
   seq\klib\kson_by_key(input_p input_key)
@@ -2533,9 +2533,9 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_6a6994a7b0ac0713).
 
-- [`seq\kson_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3766)
+- [`seq\kson_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4528)
 
-  **Call shape [`kson_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3766):**
+  **Call shape [`kson_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4528):**
 
   ```lm2
   seq\klib\kson_destroy(input_kson)
@@ -2547,9 +2547,9 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_bc0a0cca7795359b).
 
-- [`seq\kson_format`](../../docs/core_catalog/bindings/seq.lm2#L2227)
+- [`seq\kson_format`](../../docs/core_catalog/bindings/seq.lm2#L4391)
 
-  **Call shape [`kson_format`](../../docs/core_catalog/bindings/seq.lm2#L2227):**
+  **Call shape [`kson_format`](../../docs/core_catalog/bindings/seq.lm2#L4391):**
 
   ```lm2
   seq\klib\kson_format(input_root)
@@ -2561,9 +2561,9 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_65c59da2d3e09df6).
 
-- [`seq\kson_parse`](../../docs/core_catalog/bindings/seq.lm2#L2163)
+- [`seq\kson_parse`](../../docs/core_catalog/bindings/seq.lm2#L2573)
 
-  **Call shape [`kson_parse`](../../docs/core_catalog/bindings/seq.lm2#L2163):**
+  **Call shape [`kson_parse`](../../docs/core_catalog/bindings/seq.lm2#L2573):**
 
   ```lm2
   seq\klib\kson_parse(input_json)
@@ -2575,9 +2575,9 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_0425f146f2569bbb).
 
-- [`seq\lmx_ea_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L1945)
+- [`seq\lmx_ea_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L2306)
 
-  **Call shape [`lmx_ea_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L1945):**
+  **Call shape [`lmx_ea_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L2306):**
 
   ```lm2
   seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_compare)
@@ -2589,9 +2589,9 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_582f7d6d42446691).
 
-- [`seq\lmx_ea_heapsort`](../../docs/core_catalog/bindings/seq.lm2#L1961)
+- [`seq\lmx_ea_heapsort`](../../docs/core_catalog/bindings/seq.lm2#L2322)
 
-  **Call shape [`lmx_ea_heapsort`](../../docs/core_catalog/bindings/seq.lm2#L1961):**
+  **Call shape [`lmx_ea_heapsort`](../../docs/core_catalog/bindings/seq.lm2#L2322):**
 
   ```lm2
   seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
@@ -2603,9 +2603,9 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_5469bac945ea6632).
 
-- [`seq\lmx_ea_heapsort_r`](../../docs/core_catalog/bindings/seq.lm2#L1993)
+- [`seq\lmx_ea_heapsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2354)
 
-  **Call shape [`lmx_ea_heapsort_r`](../../docs/core_catalog/bindings/seq.lm2#L1993):**
+  **Call shape [`lmx_ea_heapsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2354):**
 
   ```lm2
   seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context input_compare)
@@ -2617,9 +2617,9 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_4c1457398634b472).
 
-- [`seq\lmx_ea_qsort`](../../docs/core_catalog/bindings/seq.lm2#L1975)
+- [`seq\lmx_ea_qsort`](../../docs/core_catalog/bindings/seq.lm2#L2336)
 
-  **Call shape [`lmx_ea_qsort`](../../docs/core_catalog/bindings/seq.lm2#L1975):**
+  **Call shape [`lmx_ea_qsort`](../../docs/core_catalog/bindings/seq.lm2#L2336):**
 
   ```lm2
   seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
@@ -2631,9 +2631,9 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_2b8cc9503a024faf).
 
-- [`seq\lmx_ea_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2009)
+- [`seq\lmx_ea_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2370)
 
-  **Call shape [`lmx_ea_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2009):**
+  **Call shape [`lmx_ea_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2370):**
 
   ```lm2
   seq\ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input_compare)
@@ -2656,9 +2656,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 | `ku`, `ke`, `err`, `n`, `_s`, `b`, `q`, `y` | A parsed expression and its value/type, or numeric arrays and algorithm settings. Eps/max_iter specifies tolerance/iteration limit; err receives a parse error. |
 | `fd`, `url`, `buf`, `nbytes`, `offset`, `whence` | A stream source, byte buffer and length for support I/O; offset/whence sets the read position. |
 
-- [`seq\cco_make_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L5347)
+- [`seq\cco_make_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L6167)
 
-  **Call shape [`cco_make_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L5347):**
+  **Call shape [`cco_make_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L6167):**
 
   ```lm2
   seq\stc\cco_make_timer_sec(input_sec)
@@ -2670,9 +2670,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_ea927c0bef9072f1).
 
-- [`seq\kbi_DNAcount64`](../../docs/core_catalog/bindings/seq.lm2#L2892)
+- [`seq\kbi_DNAcount64`](../../docs/core_catalog/bindings/seq.lm2#L4188)
 
-  **Call shape [`kbi_DNAcount64`](../../docs/core_catalog/bindings/seq.lm2#L2892):**
+  **Call shape [`kbi_DNAcount64`](../../docs/core_catalog/bindings/seq.lm2#L4188):**
 
   ```lm2
   seq\klib\kbi_DNAcount64(input_y input_c)
@@ -2684,9 +2684,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_7df32c931ac1efdd).
 
-- [`seq\kbi_popcount64`](../../docs/core_catalog/bindings/seq.lm2#L2294)
+- [`seq\kbi_popcount64`](../../docs/core_catalog/bindings/seq.lm2#L4605)
 
-  **Call shape [`kbi_popcount64`](../../docs/core_catalog/bindings/seq.lm2#L2294):**
+  **Call shape [`kbi_popcount64`](../../docs/core_catalog/bindings/seq.lm2#L4605):**
 
   ```lm2
   seq\klib\kbi_popcount64(input_y)
@@ -2698,13 +2698,13 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_b4d0dbe3a1b44fd8).
 
-- [`seq\ke_core_sstq`](../../docs/core_catalog/bindings/seq.lm2#L3062)
+- [`seq\ke_core_sstq`](../../docs/core_catalog/bindings/seq.lm2#L3438)
 
   Compute eigenvalues and eigenvectors for a tridiagonal matrix
 
   **Result:** 0 on success; KE_EXCESS_ITER if too many iterations
 
-  **Call shape [`ke_core_sstq`](../../docs/core_catalog/bindings/seq.lm2#L3062):**
+  **Call shape [`ke_core_sstq`](../../docs/core_catalog/bindings/seq.lm2#L3438):**
 
   ```lm2
   seq\klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps input_l)
@@ -2716,11 +2716,11 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_bb652c4c124466ac).
 
-- [`seq\ke_core_strq`](../../docs/core_catalog/bindings/seq.lm2#L3038)
+- [`seq\ke_core_strq`](../../docs/core_catalog/bindings/seq.lm2#L3414)
 
   Transform a real symmetric matrix to a tridiagonal matrix
 
-  **Call shape [`ke_core_strq`](../../docs/core_catalog/bindings/seq.lm2#L3038):**
+  **Call shape [`ke_core_strq`](../../docs/core_catalog/bindings/seq.lm2#L3414):**
 
   ```lm2
   seq\klib\ke_core_strq(input_n input_q input_b input_c)
@@ -2732,11 +2732,11 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_151dd692a6911762).
 
-- [`seq\ke_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3720)
+- [`seq\ke_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4482)
 
   free memory allocated during parsing
 
-  **Call shape [`ke_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3720):**
+  **Call shape [`ke_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4482):**
 
   ```lm2
   seq\klib\ke_destroy(input_ke)
@@ -2748,13 +2748,13 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_7a7904e9de8bd086).
 
-- [`seq\ke_eigen_sd`](../../docs/core_catalog/bindings/seq.lm2#L3022)
+- [`seq\ke_eigen_sd`](../../docs/core_catalog/bindings/seq.lm2#L3398)
 
   Compute eigenvalues/vectors for a dense symmetric matrix
 
   **Result:** 0 on success; KE_EXCESS_ITER if too many iterations
 
-  **Call shape [`ke_eigen_sd`](../../docs/core_catalog/bindings/seq.lm2#L3022):**
+  **Call shape [`ke_eigen_sd`](../../docs/core_catalog/bindings/seq.lm2#L3398):**
 
   ```lm2
   seq\klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_iter)
@@ -2766,11 +2766,11 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_dfbe229775c63c57).
 
-- [`seq\ke_eval`](../../docs/core_catalog/bindings/seq.lm2#L2705)
+- [`seq\ke_eval`](../../docs/core_catalog/bindings/seq.lm2#L3878)
 
   evaluate expression; return error code; final value is returned via pointers
 
-  **Call shape [`ke_eval`](../../docs/core_catalog/bindings/seq.lm2#L2705):**
+  **Call shape [`ke_eval`](../../docs/core_catalog/bindings/seq.lm2#L3878):**
 
   ```lm2
   seq\klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
@@ -2782,9 +2782,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_54aa953f83028ec5).
 
-- [`seq\ke_eval_int`](../../docs/core_catalog/bindings/seq.lm2#L2717)
+- [`seq\ke_eval_int`](../../docs/core_catalog/bindings/seq.lm2#L3859)
 
-  **Call shape [`ke_eval_int`](../../docs/core_catalog/bindings/seq.lm2#L2717):**
+  **Call shape [`ke_eval_int`](../../docs/core_catalog/bindings/seq.lm2#L3859):**
 
   ```lm2
   seq\klib\ke_eval_int(input_ke input_err)
@@ -2796,9 +2796,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_204bff263cf8d2cf).
 
-- [`seq\ke_eval_real`](../../docs/core_catalog/bindings/seq.lm2#L2728)
+- [`seq\ke_eval_real`](../../docs/core_catalog/bindings/seq.lm2#L3848)
 
-  **Call shape [`ke_eval_real`](../../docs/core_catalog/bindings/seq.lm2#L2728):**
+  **Call shape [`ke_eval_real`](../../docs/core_catalog/bindings/seq.lm2#L3848):**
 
   ```lm2
   seq\klib\ke_eval_real(input_ke input_err)
@@ -2810,11 +2810,11 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_c4c2774230082fc6).
 
-- [`seq\ke_parse`](../../docs/core_catalog/bindings/seq.lm2#L2543)
+- [`seq\ke_parse`](../../docs/core_catalog/bindings/seq.lm2#L3168)
 
   parse an expression and return errors in $err
 
-  **Call shape [`ke_parse`](../../docs/core_catalog/bindings/seq.lm2#L2543):**
+  **Call shape [`ke_parse`](../../docs/core_catalog/bindings/seq.lm2#L3168):**
 
   ```lm2
   seq\klib\ke_parse(input__s input_err)
@@ -2826,11 +2826,11 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_fad7a63f20eb6de0).
 
-- [`seq\ke_print`](../../docs/core_catalog/bindings/seq.lm2#L2218)
+- [`seq\ke_print`](../../docs/core_catalog/bindings/seq.lm2#L4382)
 
   print the expression in Reverse Polish notation (RPN)
 
-  **Call shape [`ke_print`](../../docs/core_catalog/bindings/seq.lm2#L2218):**
+  **Call shape [`ke_print`](../../docs/core_catalog/bindings/seq.lm2#L4382):**
 
   ```lm2
   seq\klib\ke_print(input_ke)
@@ -2842,11 +2842,11 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_3315d02ab00bf953).
 
-- [`seq\ke_unset`](../../docs/core_catalog/bindings/seq.lm2#L3701)
+- [`seq\ke_unset`](../../docs/core_catalog/bindings/seq.lm2#L4463)
 
   mark all variable as unset
 
-  **Call shape [`ke_unset`](../../docs/core_catalog/bindings/seq.lm2#L3701):**
+  **Call shape [`ke_unset`](../../docs/core_catalog/bindings/seq.lm2#L4463):**
 
   ```lm2
   seq\klib\ke_unset(input_e)
@@ -2858,9 +2858,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_02e4f818aba28355).
 
-- [`seq\kurl_buflen`](../../docs/core_catalog/bindings/seq.lm2#L3465)
+- [`seq\kurl_buflen`](../../docs/core_catalog/bindings/seq.lm2#L4120)
 
-  **Call shape [`kurl_buflen`](../../docs/core_catalog/bindings/seq.lm2#L3465):**
+  **Call shape [`kurl_buflen`](../../docs/core_catalog/bindings/seq.lm2#L4120):**
 
   ```lm2
   seq\klib\kurl_buflen(input_ku input_len)
@@ -2872,9 +2872,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_561dd46dd2579bcd).
 
-- [`seq\kurl_close`](../../docs/core_catalog/bindings/seq.lm2#L3803)
+- [`seq\kurl_close`](../../docs/core_catalog/bindings/seq.lm2#L4565)
 
-  **Call shape [`kurl_close`](../../docs/core_catalog/bindings/seq.lm2#L3803):**
+  **Call shape [`kurl_close`](../../docs/core_catalog/bindings/seq.lm2#L4565):**
 
   ```lm2
   seq\klib\kurl_close(input_ku)
@@ -2886,9 +2886,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_419fcb1ef4a5e3a0).
 
-- [`seq\kurl_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3532)
+- [`seq\kurl_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4224)
 
-  **Call shape [`kurl_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3532):**
+  **Call shape [`kurl_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4224):**
 
   ```lm2
   seq\klib\kurl_destroy()
@@ -2900,9 +2900,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_4939f5d3b5eb24e3).
 
-- [`seq\kurl_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2356)
+- [`seq\kurl_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2787)
 
-  **Call shape [`kurl_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2356):**
+  **Call shape [`kurl_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2787):**
 
   ```lm2
   seq\klib\kurl_dopen(input_fd)
@@ -2914,9 +2914,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_641b0b47e6c3d65c).
 
-- [`seq\kurl_eof`](../../docs/core_catalog/bindings/seq.lm2#L2246)
+- [`seq\kurl_eof`](../../docs/core_catalog/bindings/seq.lm2#L4401)
 
-  **Call shape [`kurl_eof`](../../docs/core_catalog/bindings/seq.lm2#L2246):**
+  **Call shape [`kurl_eof`](../../docs/core_catalog/bindings/seq.lm2#L4401):**
 
   ```lm2
   seq\klib\kurl_eof(input_ku)
@@ -2928,9 +2928,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_f8e0bd2d1d84c821).
 
-- [`seq\kurl_error`](../../docs/core_catalog/bindings/seq.lm2#L2251)
+- [`seq\kurl_error`](../../docs/core_catalog/bindings/seq.lm2#L4406)
 
-  **Call shape [`kurl_error`](../../docs/core_catalog/bindings/seq.lm2#L2251):**
+  **Call shape [`kurl_error`](../../docs/core_catalog/bindings/seq.lm2#L4406):**
 
   ```lm2
   seq\klib\kurl_error(input_ku)
@@ -2942,9 +2942,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_75a1e06a63d62b87).
 
-- [`seq\kurl_fileno`](../../docs/core_catalog/bindings/seq.lm2#L2256)
+- [`seq\kurl_fileno`](../../docs/core_catalog/bindings/seq.lm2#L4411)
 
-  **Call shape [`kurl_fileno`](../../docs/core_catalog/bindings/seq.lm2#L2256):**
+  **Call shape [`kurl_fileno`](../../docs/core_catalog/bindings/seq.lm2#L4411):**
 
   ```lm2
   seq\klib\kurl_fileno(input_ku)
@@ -2956,9 +2956,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_bd8691a0e231a6d6).
 
-- [`seq\kurl_init`](../../docs/core_catalog/bindings/seq.lm2#L3517)
+- [`seq\kurl_init`](../../docs/core_catalog/bindings/seq.lm2#L4209)
 
-  **Call shape [`kurl_init`](../../docs/core_catalog/bindings/seq.lm2#L3517):**
+  **Call shape [`kurl_init`](../../docs/core_catalog/bindings/seq.lm2#L4209):**
 
   ```lm2
   seq\klib\kurl_init()
@@ -2970,9 +2970,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_7a4ddbf7679d72cd).
 
-- [`seq\kurl_open`](../../docs/core_catalog/bindings/seq.lm2#L2530)
+- [`seq\kurl_open`](../../docs/core_catalog/bindings/seq.lm2#L3217)
 
-  **Call shape [`kurl_open`](../../docs/core_catalog/bindings/seq.lm2#L2530):**
+  **Call shape [`kurl_open`](../../docs/core_catalog/bindings/seq.lm2#L3217):**
 
   ```lm2
   seq\klib\kurl_open(input_url input_opt)
@@ -2984,9 +2984,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_0cca500a4b08c221).
 
-- [`seq\kurl_read`](../../docs/core_catalog/bindings/seq.lm2#L3479)
+- [`seq\kurl_read`](../../docs/core_catalog/bindings/seq.lm2#L4148)
 
-  **Call shape [`kurl_read`](../../docs/core_catalog/bindings/seq.lm2#L3479):**
+  **Call shape [`kurl_read`](../../docs/core_catalog/bindings/seq.lm2#L4148):**
 
   ```lm2
   seq\klib\kurl_read(input_ku input_buf input_nbytes)
@@ -2998,9 +2998,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_b90ee98781deacbf).
 
-- [`seq\kurl_seek`](../../docs/core_catalog/bindings/seq.lm2#L3453)
+- [`seq\kurl_seek`](../../docs/core_catalog/bindings/seq.lm2#L4134)
 
-  **Call shape [`kurl_seek`](../../docs/core_catalog/bindings/seq.lm2#L3453):**
+  **Call shape [`kurl_seek`](../../docs/core_catalog/bindings/seq.lm2#L4134):**
 
   ```lm2
   seq\klib\kurl_seek(input_ku input_offset input_whence)
@@ -3012,9 +3012,9 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_23c9c8d4325d88b7).
 
-- [`seq\kurl_tell`](../../docs/core_catalog/bindings/seq.lm2#L2237)
+- [`seq\kurl_tell`](../../docs/core_catalog/bindings/seq.lm2#L4420)
 
-  **Call shape [`kurl_tell`](../../docs/core_catalog/bindings/seq.lm2#L2237):**
+  **Call shape [`kurl_tell`](../../docs/core_catalog/bindings/seq.lm2#L4420):**
 
   ```lm2
   seq\klib\kurl_tell(input_ku)
@@ -3035,9 +3035,9 @@ Generators retain state between samples, distributions transform random values, 
 | --- | --- |
 | `hp`, `rng`, `seed`, `hd`, `stream`, `d`, `r`, `he` | Generator/distribution state and seed, or HMM parameters and an observation sequence. Low/high sets the sampling range; matrix dimensions are separate arguments. |
 
-- [`seq\calloc2`](../../docs/core_catalog/bindings/seq.lm2#L2381)
+- [`seq\calloc2`](../../docs/core_catalog/bindings/seq.lm2#L2812)
 
-  **Call shape [`calloc2`](../../docs/core_catalog/bindings/seq.lm2#L2381):**
+  **Call shape [`calloc2`](../../docs/core_catalog/bindings/seq.lm2#L2812):**
 
   ```lm2
   seq\klib\calloc2(input_n_row input_n_col input_size)
@@ -3049,9 +3049,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_97684286baa2bfe7).
 
-- [`seq\crand32_from`](../../docs/core_catalog/bindings/seq.lm2#L5262)
+- [`seq\crand32_from`](../../docs/core_catalog/bindings/seq.lm2#L7394)
 
-  **Call shape [`crand32_from`](../../docs/core_catalog/bindings/seq.lm2#L5262):**
+  **Call shape [`crand32_from`](../../docs/core_catalog/bindings/seq.lm2#L7394):**
 
   ```lm2
   seq\stc\crand32_from(input_seed)
@@ -3063,9 +3063,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_588cc6a864b59ec6).
 
-- [`seq\crand32_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5007)
+- [`seq\crand32_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6187)
 
-  **Call shape [`crand32_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5007):**
+  **Call shape [`crand32_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6187):**
 
   ```lm2
   seq\stc\crand32_make_uniform(input_low input_high)
@@ -3077,9 +3077,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_ba45c3005f8eb2ca).
 
-- [`seq\crand32_real`](../../docs/core_catalog/bindings/seq.lm2#L6207)
+- [`seq\crand32_real`](../../docs/core_catalog/bindings/seq.lm2#L7056)
 
-  **Call shape [`crand32_real`](../../docs/core_catalog/bindings/seq.lm2#L6207):**
+  **Call shape [`crand32_real`](../../docs/core_catalog/bindings/seq.lm2#L7056):**
 
   ```lm2
   seq\stc\crand32_real()
@@ -3091,9 +3091,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_69c44d1a57682945).
 
-- [`seq\crand32_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6065)
+- [`seq\crand32_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6762)
 
-  **Call shape [`crand32_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6065):**
+  **Call shape [`crand32_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6762):**
 
   ```lm2
   seq\stc\crand32_real_r(input_rng input_stream)
@@ -3105,9 +3105,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_a1d020e6e48bc2c1).
 
-- [`seq\crand32_seed`](../../docs/core_catalog/bindings/seq.lm2#L5270)
+- [`seq\crand32_seed`](../../docs/core_catalog/bindings/seq.lm2#L7402)
 
-  **Call shape [`crand32_seed`](../../docs/core_catalog/bindings/seq.lm2#L5270):**
+  **Call shape [`crand32_seed`](../../docs/core_catalog/bindings/seq.lm2#L7402):**
 
   ```lm2
   seq\stc\crand32_seed(input_seed)
@@ -3119,9 +3119,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_a502f5810dcd5c8a).
 
-- [`seq\crand32_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6042)
+- [`seq\crand32_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6751)
 
-  **Call shape [`crand32_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6042):**
+  **Call shape [`crand32_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6751):**
 
   ```lm2
   seq\stc\crand32_seed_r(input_rng input_seed)
@@ -3133,9 +3133,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_2db2a89c1ea677e6).
 
-- [`seq\crand32_uint`](../../docs/core_catalog/bindings/seq.lm2#L6185)
+- [`seq\crand32_uint`](../../docs/core_catalog/bindings/seq.lm2#L7069)
 
-  **Call shape [`crand32_uint`](../../docs/core_catalog/bindings/seq.lm2#L6185):**
+  **Call shape [`crand32_uint`](../../docs/core_catalog/bindings/seq.lm2#L7069):**
 
   ```lm2
   seq\stc\crand32_uint()
@@ -3147,11 +3147,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_dada9cb43f6a0463).
 
-- [`seq\crand32_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6054)
+- [`seq\crand32_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6774)
 
   Minimum period length 2^32 per stream. 2^31 streams (odd numbers only)
 
-  **Call shape [`crand32_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6054):**
+  **Call shape [`crand32_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6774):**
 
   ```lm2
   seq\stc\crand32_uint_r(input_rng input_stream)
@@ -3163,9 +3163,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_077602592beeda33).
 
-- [`seq\crand32_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6272)
+- [`seq\crand32_uniform`](../../docs/core_catalog/bindings/seq.lm2#L7278)
 
-  **Call shape [`crand32_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6272):**
+  **Call shape [`crand32_uniform`](../../docs/core_catalog/bindings/seq.lm2#L7278):**
 
   ```lm2
   seq\stc\crand32_uniform(input_d)
@@ -3177,9 +3177,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_434330eb371ca80d).
 
-- [`seq\crand32_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6079)
+- [`seq\crand32_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6788)
 
-  **Call shape [`crand32_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6079):**
+  **Call shape [`crand32_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6788):**
 
   ```lm2
   seq\stc\crand32_uniform_r(input_rng input_stream input_d)
@@ -3191,9 +3191,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_e0ff6eab63085cf2).
 
-- [`seq\crand64_from`](../../docs/core_catalog/bindings/seq.lm2#L5280)
+- [`seq\crand64_from`](../../docs/core_catalog/bindings/seq.lm2#L7412)
 
-  **Call shape [`crand64_from`](../../docs/core_catalog/bindings/seq.lm2#L5280):**
+  **Call shape [`crand64_from`](../../docs/core_catalog/bindings/seq.lm2#L7412):**
 
   ```lm2
   seq\stc\crand64_from(input_seed)
@@ -3205,9 +3205,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_baf3789147a850db).
 
-- [`seq\crand64_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5019)
+- [`seq\crand64_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6199)
 
-  **Call shape [`crand64_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5019):**
+  **Call shape [`crand64_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6199):**
 
   ```lm2
   seq\stc\crand64_make_uniform(input_low input_high)
@@ -3219,9 +3219,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_97f2b1aa7b0b2db4).
 
-- [`seq\crand64_normal`](../../docs/core_catalog/bindings/seq.lm2#L6282)
+- [`seq\crand64_normal`](../../docs/core_catalog/bindings/seq.lm2#L7288)
 
-  **Call shape [`crand64_normal`](../../docs/core_catalog/bindings/seq.lm2#L6282):**
+  **Call shape [`crand64_normal`](../../docs/core_catalog/bindings/seq.lm2#L7288):**
 
   ```lm2
   seq\stc\crand64_normal(input_d)
@@ -3233,9 +3233,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_79bc13c6d1ef2fbe).
 
-- [`seq\crand64_normal_r`](../../docs/core_catalog/bindings/seq.lm2#L6127)
+- [`seq\crand64_normal_r`](../../docs/core_catalog/bindings/seq.lm2#L6836)
 
-  **Call shape [`crand64_normal_r`](../../docs/core_catalog/bindings/seq.lm2#L6127):**
+  **Call shape [`crand64_normal_r`](../../docs/core_catalog/bindings/seq.lm2#L6836):**
 
   ```lm2
   seq\stc\crand64_normal_r(input_rng input_stream input_d)
@@ -3247,9 +3247,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_0dd2972a7f0ae055).
 
-- [`seq\crand64_real`](../../docs/core_catalog/bindings/seq.lm2#L6212)
+- [`seq\crand64_real`](../../docs/core_catalog/bindings/seq.lm2#L7061)
 
-  **Call shape [`crand64_real`](../../docs/core_catalog/bindings/seq.lm2#L6212):**
+  **Call shape [`crand64_real`](../../docs/core_catalog/bindings/seq.lm2#L7061):**
 
   ```lm2
   seq\stc\crand64_real()
@@ -3261,9 +3261,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_7aff763c7397aa02).
 
-- [`seq\crand64_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6113)
+- [`seq\crand64_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6810)
 
-  **Call shape [`crand64_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6113):**
+  **Call shape [`crand64_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6810):**
 
   ```lm2
   seq\stc\crand64_real_r(input_rng input_stream)
@@ -3275,9 +3275,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_94196b470a5677e0).
 
-- [`seq\crand64_seed`](../../docs/core_catalog/bindings/seq.lm2#L5288)
+- [`seq\crand64_seed`](../../docs/core_catalog/bindings/seq.lm2#L7420)
 
-  **Call shape [`crand64_seed`](../../docs/core_catalog/bindings/seq.lm2#L5288):**
+  **Call shape [`crand64_seed`](../../docs/core_catalog/bindings/seq.lm2#L7420):**
 
   ```lm2
   seq\stc\crand64_seed(input_seed)
@@ -3289,9 +3289,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_6e08cc81b5c9709b).
 
-- [`seq\crand64_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6090)
+- [`seq\crand64_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6799)
 
-  **Call shape [`crand64_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6090):**
+  **Call shape [`crand64_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6799):**
 
   ```lm2
   seq\stc\crand64_seed_r(input_rng input_seed)
@@ -3303,9 +3303,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_42d1258d700e3319).
 
-- [`seq\crand64_uint`](../../docs/core_catalog/bindings/seq.lm2#L6193)
+- [`seq\crand64_uint`](../../docs/core_catalog/bindings/seq.lm2#L7077)
 
-  **Call shape [`crand64_uint`](../../docs/core_catalog/bindings/seq.lm2#L6193):**
+  **Call shape [`crand64_uint`](../../docs/core_catalog/bindings/seq.lm2#L7077):**
 
   ```lm2
   seq\stc\crand64_uint()
@@ -3317,11 +3317,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_705e426e5cdd70df).
 
-- [`seq\crand64_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6102)
+- [`seq\crand64_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6822)
 
   Minimum period length 2^64 per stream. 2^63 streams (odd numbers only)
 
-  **Call shape [`crand64_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6102):**
+  **Call shape [`crand64_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6822):**
 
   ```lm2
   seq\stc\crand64_uint_r(input_rng input_stream)
@@ -3333,9 +3333,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_0453ddda334a88dd).
 
-- [`seq\crand64_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6292)
+- [`seq\crand64_uniform`](../../docs/core_catalog/bindings/seq.lm2#L7298)
 
-  **Call shape [`crand64_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6292):**
+  **Call shape [`crand64_uniform`](../../docs/core_catalog/bindings/seq.lm2#L7298):**
 
   ```lm2
   seq\stc\crand64_uniform(input_d)
@@ -3347,9 +3347,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_011466c0fa53977e).
 
-- [`seq\crand64_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6141)
+- [`seq\crand64_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6850)
 
-  **Call shape [`crand64_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6141):**
+  **Call shape [`crand64_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6850):**
 
   ```lm2
   seq\stc\crand64_uniform_r(input_rng input_stream input_d)
@@ -3361,11 +3361,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_e00bcec216e13b67).
 
-- [`seq\hmm_Q`](../../docs/core_catalog/bindings/seq.lm2#L2623)
+- [`seq\hmm_Q`](../../docs/core_catalog/bindings/seq.lm2#L3786)
 
   the Q function that should be maximized in EM
 
-  **Call shape [`hmm_Q`](../../docs/core_catalog/bindings/seq.lm2#L2623):**
+  **Call shape [`hmm_Q`](../../docs/core_catalog/bindings/seq.lm2#L3786):**
 
   ```lm2
   seq\klib\hmm_Q(input_hp input_he)
@@ -3377,9 +3377,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_38d28ecff2186262).
 
-- [`seq\hmm_Q0`](../../docs/core_catalog/bindings/seq.lm2#L2686)
+- [`seq\hmm_Q0`](../../docs/core_catalog/bindings/seq.lm2#L3836)
 
-  **Call shape [`hmm_Q0`](../../docs/core_catalog/bindings/seq.lm2#L2686):**
+  **Call shape [`hmm_Q0`](../../docs/core_catalog/bindings/seq.lm2#L3836):**
 
   ```lm2
   seq\klib\hmm_Q0(input_hp input_he)
@@ -3391,11 +3391,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_8ab9b8dd7b27c47c).
 
-- [`seq\hmm_Viterbi`](../../docs/core_catalog/bindings/seq.lm2#L2649)
+- [`seq\hmm_Viterbi`](../../docs/core_catalog/bindings/seq.lm2#L3799)
 
   Viterbi, forward and backward algorithms
 
-  **Call shape [`hmm_Viterbi`](../../docs/core_catalog/bindings/seq.lm2#L2649):**
+  **Call shape [`hmm_Viterbi`](../../docs/core_catalog/bindings/seq.lm2#L3799):**
 
   ```lm2
   seq\klib\hmm_Viterbi(input_hp input_hd)
@@ -3407,11 +3407,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_4d0108a8a1c8b39a).
 
-- [`seq\hmm_add_expect`](../../docs/core_catalog/bindings/seq.lm2#L2580)
+- [`seq\hmm_add_expect`](../../docs/core_catalog/bindings/seq.lm2#L3730)
 
   add he0 counts to he1 counts
 
-  **Call shape [`hmm_add_expect`](../../docs/core_catalog/bindings/seq.lm2#L2580):**
+  **Call shape [`hmm_add_expect`](../../docs/core_catalog/bindings/seq.lm2#L3730):**
 
   ```lm2
   seq\klib\hmm_add_expect(input_he0 input_he1)
@@ -3423,11 +3423,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_cdb1f0d3d77383c2).
 
-- [`seq\hmm_backward`](../../docs/core_catalog/bindings/seq.lm2#L2660)
+- [`seq\hmm_backward`](../../docs/core_catalog/bindings/seq.lm2#L3810)
 
   backward algorithm
 
-  **Call shape [`hmm_backward`](../../docs/core_catalog/bindings/seq.lm2#L2660):**
+  **Call shape [`hmm_backward`](../../docs/core_catalog/bindings/seq.lm2#L3810):**
 
   ```lm2
   seq\klib\hmm_backward(input_hp input_hd)
@@ -3439,9 +3439,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_0606e983e49f42ba).
 
-- [`seq\hmm_delete_data`](../../docs/core_catalog/bindings/seq.lm2#L3667)
+- [`seq\hmm_delete_data`](../../docs/core_catalog/bindings/seq.lm2#L4429)
 
-  **Call shape [`hmm_delete_data`](../../docs/core_catalog/bindings/seq.lm2#L3667):**
+  **Call shape [`hmm_delete_data`](../../docs/core_catalog/bindings/seq.lm2#L4429):**
 
   ```lm2
   seq\klib\hmm_delete_data(input_hd)
@@ -3453,9 +3453,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_a34e58252f35fa8b).
 
-- [`seq\hmm_delete_exp`](../../docs/core_catalog/bindings/seq.lm2#L3676)
+- [`seq\hmm_delete_exp`](../../docs/core_catalog/bindings/seq.lm2#L4438)
 
-  **Call shape [`hmm_delete_exp`](../../docs/core_catalog/bindings/seq.lm2#L3676):**
+  **Call shape [`hmm_delete_exp`](../../docs/core_catalog/bindings/seq.lm2#L4438):**
 
   ```lm2
   seq\klib\hmm_delete_exp(input_he)
@@ -3467,9 +3467,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_b4ecf8377bdac2a5).
 
-- [`seq\hmm_delete_par`](../../docs/core_catalog/bindings/seq.lm2#L3685)
+- [`seq\hmm_delete_par`](../../docs/core_catalog/bindings/seq.lm2#L4447)
 
-  **Call shape [`hmm_delete_par`](../../docs/core_catalog/bindings/seq.lm2#L3685):**
+  **Call shape [`hmm_delete_par`](../../docs/core_catalog/bindings/seq.lm2#L4447):**
 
   ```lm2
   seq\klib\hmm_delete_par(input_hp)
@@ -3481,11 +3481,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_7fcbac7ebdf22e16).
 
-- [`seq\hmm_expect`](../../docs/core_catalog/bindings/seq.lm2#L2610)
+- [`seq\hmm_expect`](../../docs/core_catalog/bindings/seq.lm2#L3756)
 
   expected counts of transitions and emissions
 
-  **Call shape [`hmm_expect`](../../docs/core_catalog/bindings/seq.lm2#L2610):**
+  **Call shape [`hmm_expect`](../../docs/core_catalog/bindings/seq.lm2#L3756):**
 
   ```lm2
   seq\klib\hmm_expect(input_hp input_hd)
@@ -3497,11 +3497,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_52e3a753c87ca7f4).
 
-- [`seq\hmm_forward`](../../docs/core_catalog/bindings/seq.lm2#L2667)
+- [`seq\hmm_forward`](../../docs/core_catalog/bindings/seq.lm2#L3817)
 
   forward algorithm
 
-  **Call shape [`hmm_forward`](../../docs/core_catalog/bindings/seq.lm2#L2667):**
+  **Call shape [`hmm_forward`](../../docs/core_catalog/bindings/seq.lm2#L3817):**
 
   ```lm2
   seq\klib\hmm_forward(input_hp input_hd)
@@ -3513,11 +3513,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_8389c1ec5280e5e2).
 
-- [`seq\hmm_lk`](../../docs/core_catalog/bindings/seq.lm2#L2197)
+- [`seq\hmm_lk`](../../docs/core_catalog/bindings/seq.lm2#L4361)
 
   log-likelihood of the observations (natural based)
 
-  **Call shape [`hmm_lk`](../../docs/core_catalog/bindings/seq.lm2#L2197):**
+  **Call shape [`hmm_lk`](../../docs/core_catalog/bindings/seq.lm2#L4361):**
 
   ```lm2
   seq\klib\hmm_lk(input_hd)
@@ -3529,11 +3529,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_f29b7270c41e4a0e).
 
-- [`seq\hmm_new_data`](../../docs/core_catalog/bindings/seq.lm2#L2934)
+- [`seq\hmm_new_data`](../../docs/core_catalog/bindings/seq.lm2#L3334)
 
   initialize and destroy hmm_data_t
 
-  **Call shape [`hmm_new_data`](../../docs/core_catalog/bindings/seq.lm2#L2934):**
+  **Call shape [`hmm_new_data`](../../docs/core_catalog/bindings/seq.lm2#L3334):**
 
   ```lm2
   seq\klib\hmm_new_data(input_L input_seq input_hp)
@@ -3545,11 +3545,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_56c17ecfddd8f7d6).
 
-- [`seq\hmm_new_exp`](../../docs/core_catalog/bindings/seq.lm2#L2208)
+- [`seq\hmm_new_exp`](../../docs/core_catalog/bindings/seq.lm2#L4372)
 
   initialize and destroy hmm_exp_t
 
-  **Call shape [`hmm_new_exp`](../../docs/core_catalog/bindings/seq.lm2#L2208):**
+  **Call shape [`hmm_new_exp`](../../docs/core_catalog/bindings/seq.lm2#L4372):**
 
   ```lm2
   seq\klib\hmm_new_exp(input_hp)
@@ -3561,11 +3561,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_eef47ff45daf158f).
 
-- [`seq\hmm_new_par`](../../docs/core_catalog/bindings/seq.lm2#L2368)
+- [`seq\hmm_new_par`](../../docs/core_catalog/bindings/seq.lm2#L2799)
 
   initialize and destroy hmm_par_t
 
-  **Call shape [`hmm_new_par`](../../docs/core_catalog/bindings/seq.lm2#L2368):**
+  **Call shape [`hmm_new_par`](../../docs/core_catalog/bindings/seq.lm2#L2799):**
 
   ```lm2
   seq\klib\hmm_new_par(input_m input_n)
@@ -3577,11 +3577,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_146269dc5da7c7de).
 
-- [`seq\hmm_post_decode`](../../docs/core_catalog/bindings/seq.lm2#L2674)
+- [`seq\hmm_post_decode`](../../docs/core_catalog/bindings/seq.lm2#L3824)
 
   posterior decoding
 
-  **Call shape [`hmm_post_decode`](../../docs/core_catalog/bindings/seq.lm2#L2674):**
+  **Call shape [`hmm_post_decode`](../../docs/core_catalog/bindings/seq.lm2#L3824):**
 
   ```lm2
   seq\klib\hmm_post_decode(input_hp input_hd)
@@ -3593,11 +3593,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_896d6db68f4a1387).
 
-- [`seq\hmm_post_state`](../../docs/core_catalog/bindings/seq.lm2#L2597)
+- [`seq\hmm_post_state`](../../docs/core_catalog/bindings/seq.lm2#L3773)
 
   posterior probability at the position on the sequence
 
-  **Call shape [`hmm_post_state`](../../docs/core_catalog/bindings/seq.lm2#L2597):**
+  **Call shape [`hmm_post_state`](../../docs/core_catalog/bindings/seq.lm2#L3773):**
 
   ```lm2
   seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
@@ -3609,11 +3609,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d49a601b24731755).
 
-- [`seq\hmm_pre_backward`](../../docs/core_catalog/bindings/seq.lm2#L3691)
+- [`seq\hmm_pre_backward`](../../docs/core_catalog/bindings/seq.lm2#L4453)
 
   precalculate hp->ae
 
-  **Call shape [`hmm_pre_backward`](../../docs/core_catalog/bindings/seq.lm2#L3691):**
+  **Call shape [`hmm_pre_backward`](../../docs/core_catalog/bindings/seq.lm2#L4453):**
 
   ```lm2
   seq\klib\hmm_pre_backward(input_hp)
@@ -3625,11 +3625,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_4fb2bac07983c619).
 
-- [`seq\hmm_simulate`](../../docs/core_catalog/bindings/seq.lm2#L2636)
+- [`seq\hmm_simulate`](../../docs/core_catalog/bindings/seq.lm2#L3743)
 
   simulate sequences
 
-  **Call shape [`hmm_simulate`](../../docs/core_catalog/bindings/seq.lm2#L2636):**
+  **Call shape [`hmm_simulate`](../../docs/core_catalog/bindings/seq.lm2#L3743):**
 
   ```lm2
   seq\klib\hmm_simulate(input_hp input_L)
@@ -3641,9 +3641,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d936d36d9ec5b7c2).
 
-- [`seq\kr_drand_r`](../../docs/core_catalog/bindings/seq.lm2#L3749)
+- [`seq\kr_drand_r`](../../docs/core_catalog/bindings/seq.lm2#L4502)
 
-  **Call shape [`kr_drand_r`](../../docs/core_catalog/bindings/seq.lm2#L3749):**
+  **Call shape [`kr_drand_r`](../../docs/core_catalog/bindings/seq.lm2#L4502):**
 
   ```lm2
   seq\klib\kr_drand_r(input_r)
@@ -3655,9 +3655,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_e04f1401b500c272).
 
-- [`seq\kr_rand_r`](../../docs/core_catalog/bindings/seq.lm2#L3740)
+- [`seq\kr_rand_r`](../../docs/core_catalog/bindings/seq.lm2#L4511)
 
-  **Call shape [`kr_rand_r`](../../docs/core_catalog/bindings/seq.lm2#L3740):**
+  **Call shape [`kr_rand_r`](../../docs/core_catalog/bindings/seq.lm2#L4511):**
 
   ```lm2
   seq\klib\kr_rand_r(input_r)
@@ -3669,9 +3669,9 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_4bd0f812a24298f5).
 
-- [`seq\kr_srand_r`](../../docs/core_catalog/bindings/seq.lm2#L3384)
+- [`seq\kr_srand_r`](../../docs/core_catalog/bindings/seq.lm2#L4053)
 
-  **Call shape [`kr_srand_r`](../../docs/core_catalog/bindings/seq.lm2#L3384):**
+  **Call shape [`kr_srand_r`](../../docs/core_catalog/bindings/seq.lm2#L4053):**
 
   ```lm2
   seq\klib\kr_srand_r(input_r input_seed)
@@ -3683,11 +3683,11 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_876368020a19db7b).
 
-- [`seq\stbds_rand_seed`](../../docs/core_catalog/bindings/seq.lm2#L4877)
+- [`seq\stbds_rand_seed`](../../docs/core_catalog/bindings/seq.lm2#L5758)
 
   for security against attackers, seed the library with a random number, at least time() but stronger is better
 
-  **Call shape [`stbds_rand_seed`](../../docs/core_catalog/bindings/seq.lm2#L4877):**
+  **Call shape [`stbds_rand_seed`](../../docs/core_catalog/bindings/seq.lm2#L5758):**
 
   ```lm2
   seq\stb\stbds_rand_seed(input_seed)

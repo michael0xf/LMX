@@ -4,6 +4,7 @@ C99Help_network_extra_libevent:
     []char: component "network_extra:libevent"
     []char: revision "2026-12-06"
     []char: adapterFile "net.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/network_extra_libevent.lmx"
     []char: methodGuide "help/network_extra_libevent.md#method-capi_72cf4e02aeee7df6"
     Brief:
@@ -42,7 +43,7 @@ C99Help_network_extra_libevent:
     ---
     Examples:
         usage:
-            c.lmx_network_extra_libevent_readonly_struct_evbuffer_d8de71bd36: buf
+            @net\event\libevent\const_struct_evbuffer: buf
             return: size_t
             run:
                 return: net\event\evbuffer_get_length(buf)
@@ -55,10 +56,10 @@ C99Help_network_extra_libevent:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Count three bytes queued in an evbuffer without opening a network connection."
         behavior:
-            c.lmx_network_extra_libevent_readonly_struct_evbuffer_d8de71bd36: buf
+            @net\event\libevent\const_struct_evbuffer: buf
             return: int
             check:
-                c.lmx_network_extra_libevent_readonly_struct_evbuffer_d8de71bd36: input00_00 buf
+                @net\event\libevent\const_struct_evbuffer: input00_00 buf
                 size_t: actual00 C99Help_network_extra_libevent\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0

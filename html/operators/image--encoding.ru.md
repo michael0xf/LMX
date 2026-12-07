@@ -10,13 +10,13 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L67935) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1977) | Работа с PNG и распаковка DEFLATE. |
-| libspng | [Справка](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L60178) | Декодирование и кодирование PNG с явными контекстами и проверкой выходных размеров. |
-| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L63513) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
-| QOI | [Справка](../../docs/core_catalog/bindings/graphics_qoi.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L65346) | Кодирование и декодирование Quite OK Image. |
-| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L61013) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L66063) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L77065) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2337) | Работа с PNG и распаковка DEFLATE. |
+| libspng | [Справка](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L67588) | Декодирование и кодирование PNG с явными контекстами и проверкой выходных размеров. |
+| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L71783) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
+| QOI | [Справка](../../docs/core_catalog/bindings/graphics_qoi.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73826) | Кодирование и декодирование Quite OK Image. |
+| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L68633) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L74883) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-encoding"></a>
 ## Кодирование и запись
@@ -41,11 +41,11 @@
 | `preset`, `quality`, `level` | Набор настроек, качество WebP от 0 до 100 и уровень lossless-предустановки от 0 до 9. |
 | `arg1`, `arg2`, `arg3`, `arg4` | WebPConfigInitInternal: config, preset, quality, версия ABI. У WebPAnimEncoderOptionsInitInternal/WebPPictureInitInternal arg1 — описание для инициализации, arg2 — версия ABI. |
 
-- [`image\WebPAnimEncoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L62986)
+- [`image\WebPAnimEncoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L71170)
 
   Всегда следует вызывать для инициализации новой structure WebPAnimEncoderOptions перед изменением. Возвращает false в случае несоответствия версий. Прежде чем использовать object 'enc_options', WebPAnimEncoderOptionsInit() должен завершиться успешно.
 
-  **Форма вызова [`WebPAnimEncoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L62986):**
+  **Форма вызова [`WebPAnimEncoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L71170):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderOptionsInit(input_enc_options)
@@ -57,11 +57,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_1f31a2390d092af0).
 
-- [`image\WebPAnimEncoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62299)
+- [`image\WebPAnimEncoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L69942)
 
   Внутренняя точка входа с проверкой версии.
 
-  **Форма вызова [`WebPAnimEncoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62299):**
+  **Форма вызова [`WebPAnimEncoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L69942):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
@@ -73,11 +73,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_a11af4e57cb8981c).
 
-- [`image\WebPConfigInit`](../../docs/core_catalog/bindings/image.lm2#L63026)
+- [`image\WebPConfigInit`](../../docs/core_catalog/bindings/image.lm2#L71210)
 
   Всегда следует вызывать для инициализации новой structure WebPConfig перед изменением. Возвращает false в случае несоответствия версий. WebPConfigInit() должен завершиться успешно, прежде чем использовать object 'config'. Обратите внимание, что значения по умолчанию — без потерь = 0 и качество = 75.
 
-  **Форма вызова [`WebPConfigInit`](../../docs/core_catalog/bindings/image.lm2#L63026):**
+  **Форма вызова [`WebPConfigInit`](../../docs/core_catalog/bindings/image.lm2#L71210):**
 
   ```lm2
   image\libwebp\WebPConfigInit(input_config)
@@ -89,11 +89,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_bcedf8aa6239e448).
 
-- [`image\WebPConfigInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62407)
+- [`image\WebPConfigInitInternal`](../../docs/core_catalog/bindings/image.lm2#L70056)
 
   Внутренняя, с проверкой версии, точка входа
 
-  **Форма вызова [`WebPConfigInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62407):**
+  **Форма вызова [`WebPConfigInitInternal`](../../docs/core_catalog/bindings/image.lm2#L70056):**
 
   ```lm2
   image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -105,11 +105,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_6ff3241037a0669c).
 
-- [`image\WebPConfigLosslessPreset`](../../docs/core_catalog/bindings/image.lm2#L62423)
+- [`image\WebPConfigLosslessPreset`](../../docs/core_catalog/bindings/image.lm2#L70072)
 
   Активируйте режим сжатия без потерь с желаемым уровнем эффективности между 0 (самое быстрое, самое низкое сжатие) и 9 (медленное, лучшее сжатие). Хорошим уровнем по умолчанию является '6', обеспечивающий справедливый компромисс между скоростью сжатия и конечным размером сжатого файла. Эта function перезапишет несколько field из конфигурации: 'method', 'quality'  и 'lossless'. Возвращает false в случае ошибки parameter.
 
-  **Форма вызова [`WebPConfigLosslessPreset`](../../docs/core_catalog/bindings/image.lm2#L62423):**
+  **Форма вызова [`WebPConfigLosslessPreset`](../../docs/core_catalog/bindings/image.lm2#L70072):**
 
   ```lm2
   image\libwebp\WebPConfigLosslessPreset(input_config input_level)
@@ -121,11 +121,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_282e1e9e6eda26bd).
 
-- [`image\WebPConfigPreset`](../../docs/core_catalog/bindings/image.lm2#L62390)
+- [`image\WebPConfigPreset`](../../docs/core_catalog/bindings/image.lm2#L70039)
 
   Эта function инициализирует конфигурацию в соответствии с заранее определенным набором parameter (обозначаемых 'preset') и заданным коэффициентом качества. Эту function можно вызвать как замену WebPConfigInit(). Вернет false в случае ошибки.
 
-  **Форма вызова [`WebPConfigPreset`](../../docs/core_catalog/bindings/image.lm2#L62390):**
+  **Форма вызова [`WebPConfigPreset`](../../docs/core_catalog/bindings/image.lm2#L70039):**
 
   ```lm2
   image\libwebp\WebPConfigPreset(input_config input_preset input_quality)
@@ -137,11 +137,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_3645636bbc685ea3).
 
-- [`image\WebPMemoryWriterInit`](../../docs/core_catalog/bindings/image.lm2#L63153)
+- [`image\WebPMemoryWriterInit`](../../docs/core_catalog/bindings/image.lm2#L71337)
 
   Перед любым использованием необходимо сначала вызвать следующее.
 
-  **Форма вызова [`WebPMemoryWriterInit`](../../docs/core_catalog/bindings/image.lm2#L63153):**
+  **Форма вызова [`WebPMemoryWriterInit`](../../docs/core_catalog/bindings/image.lm2#L71337):**
 
   ```lm2
   image\libwebp\WebPMemoryWriterInit(input_writer)
@@ -153,11 +153,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_d1f8d903f7ae051a).
 
-- [`image\WebPPictureAlloc`](../../docs/core_catalog/bindings/image.lm2#L63186)
+- [`image\WebPPictureAlloc`](../../docs/core_catalog/bindings/image.lm2#L71370)
 
   ------------------------------------------------------------------------------ Утилиты WebPPicture
 
-  **Форма вызова [`WebPPictureAlloc`](../../docs/core_catalog/bindings/image.lm2#L63186):**
+  **Форма вызова [`WebPPictureAlloc`](../../docs/core_catalog/bindings/image.lm2#L71370):**
 
   ```lm2
   image\libwebp\WebPPictureAlloc(input_picture)
@@ -169,11 +169,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_c6293a0054d472f3).
 
-- [`image\WebPPictureCopy`](../../docs/core_catalog/bindings/image.lm2#L61673)
+- [`image\WebPPictureCopy`](../../docs/core_catalog/bindings/image.lm2#L70964)
 
   Скопируйте пиксели из *src в *dst, используя WebPPictureAlloc. По возвращении *dst будет полностью владеть скопированными пикселями (это не представление). Изображение 'dst' не нужно инициализировать, поскольку его содержимое перезаписывается. Возвращает false в случае ошибки memory allocation.
 
-  **Форма вызова [`WebPPictureCopy`](../../docs/core_catalog/bindings/image.lm2#L61673):**
+  **Форма вызова [`WebPPictureCopy`](../../docs/core_catalog/bindings/image.lm2#L70964):**
 
   ```lm2
   image\libwebp\WebPPictureCopy(input_src input_dst)
@@ -185,11 +185,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_b0af5fbd0891501e).
 
-- [`image\WebPPictureCrop`](../../docs/core_catalog/bindings/image.lm2#L62800)
+- [`image\WebPPictureCrop`](../../docs/core_catalog/bindings/image.lm2#L70441)
 
   самостоятельно обрезает изображение до прямоугольника, определяемого параметрами сверху/слева/ширины/высоты. Возвращает false в случае ошибки распределения memory или если прямоугольник находится за пределами исходного изображения. Прямоугольник представления определяется координатами пикселя верхнего левого угла (слева, сверху), а также его шириной и высотой. Этот прямоугольник должен полностью находиться внутри исходного изображения 'src'. Если исходное изображение использует цветовое пространство YUV420, верхняя и левая координаты будут привязаны к четным значениям.
 
-  **Форма вызова [`WebPPictureCrop`](../../docs/core_catalog/bindings/image.lm2#L62800):**
+  **Форма вызова [`WebPPictureCrop`](../../docs/core_catalog/bindings/image.lm2#L70441):**
 
   ```lm2
   image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width input_height)
@@ -201,11 +201,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_554798a652cb77cd).
 
-- [`image\WebPPictureImportBGR`](../../docs/core_catalog/bindings/image.lm2#L62665)
+- [`image\WebPPictureImportBGR`](../../docs/core_catalog/bindings/image.lm2#L70319)
 
   Варианты вышеописанного, но с входом BGR(A|X).
 
-  **Форма вызова [`WebPPictureImportBGR`](../../docs/core_catalog/bindings/image.lm2#L62665):**
+  **Форма вызова [`WebPPictureImportBGR`](../../docs/core_catalog/bindings/image.lm2#L70319):**
 
   ```lm2
   image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
@@ -217,9 +217,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_9b6600820a66fa70).
 
-- [`image\WebPPictureImportBGRA`](../../docs/core_catalog/bindings/image.lm2#L62678)
+- [`image\WebPPictureImportBGRA`](../../docs/core_catalog/bindings/image.lm2#L70332)
 
-  **Форма вызова [`WebPPictureImportBGRA`](../../docs/core_catalog/bindings/image.lm2#L62678):**
+  **Форма вызова [`WebPPictureImportBGRA`](../../docs/core_catalog/bindings/image.lm2#L70332):**
 
   ```lm2
   image\libwebp\WebPPictureImportBGRA(input_picture input_bgra input_bgra_stride)
@@ -231,9 +231,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_3fabaaadcf2b9009).
 
-- [`image\WebPPictureImportBGRX`](../../docs/core_catalog/bindings/image.lm2#L62691)
+- [`image\WebPPictureImportBGRX`](../../docs/core_catalog/bindings/image.lm2#L70345)
 
-  **Форма вызова [`WebPPictureImportBGRX`](../../docs/core_catalog/bindings/image.lm2#L62691):**
+  **Форма вызова [`WebPPictureImportBGRX`](../../docs/core_catalog/bindings/image.lm2#L70345):**
 
   ```lm2
   image\libwebp\WebPPictureImportBGRX(input_picture input_bgrx input_bgrx_stride)
@@ -245,11 +245,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_0b4ffb27024b6476).
 
-- [`image\WebPPictureImportRGB`](../../docs/core_catalog/bindings/image.lm2#L62706)
+- [`image\WebPPictureImportRGB`](../../docs/core_catalog/bindings/image.lm2#L70360)
 
   function преобразования цветового пространства для импорта образцов RGB. Предыдущий buffer будет освобожден, если таковой имеется. *buffer RGB должен иметь размер не менее высоты * rgb_stride. Возвращает false в случае ошибки memory.
 
-  **Форма вызова [`WebPPictureImportRGB`](../../docs/core_catalog/bindings/image.lm2#L62706):**
+  **Форма вызова [`WebPPictureImportRGB`](../../docs/core_catalog/bindings/image.lm2#L70360):**
 
   ```lm2
   image\libwebp\WebPPictureImportRGB(input_picture input_rgb input_rgb_stride)
@@ -261,11 +261,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_ef4ae24ae06a305d).
 
-- [`image\WebPPictureImportRGBA`](../../docs/core_catalog/bindings/image.lm2#L62720)
+- [`image\WebPPictureImportRGBA`](../../docs/core_catalog/bindings/image.lm2#L70374)
 
   То же, но для buffer RGBA.
 
-  **Форма вызова [`WebPPictureImportRGBA`](../../docs/core_catalog/bindings/image.lm2#L62720):**
+  **Форма вызова [`WebPPictureImportRGBA`](../../docs/core_catalog/bindings/image.lm2#L70374):**
 
   ```lm2
   image\libwebp\WebPPictureImportRGBA(input_picture input_rgba input_rgba_stride)
@@ -277,11 +277,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_46fff7a4c70ddf21).
 
-- [`image\WebPPictureImportRGBX`](../../docs/core_catalog/bindings/image.lm2#L62735)
+- [`image\WebPPictureImportRGBX`](../../docs/core_catalog/bindings/image.lm2#L70389)
 
   То же, но для buffer RGBA. Импортирует RGB напрямую из input buffer битового format 32, игнорируя альфа-канал. Избегает необходимости копировать данные во временный 24-битовый buffer RGB для импорта только RGB.
 
-  **Форма вызова [`WebPPictureImportRGBX`](../../docs/core_catalog/bindings/image.lm2#L62735):**
+  **Форма вызова [`WebPPictureImportRGBX`](../../docs/core_catalog/bindings/image.lm2#L70389):**
 
   ```lm2
   image\libwebp\WebPPictureImportRGBX(input_picture input_rgbx input_rgbx_stride)
@@ -293,11 +293,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_a920d631d26adc6b).
 
-- [`image\WebPPictureInit`](../../docs/core_catalog/bindings/image.lm2#L63176)
+- [`image\WebPPictureInit`](../../docs/core_catalog/bindings/image.lm2#L71360)
 
   Всегда следует вызывать для инициализации structure. Возвращает false в случае несоответствия версий. Прежде чем использовать object 'picture', WebPPictureInit() должен завершиться успешно. Обратите внимание, что по умолчанию use_argb имеет значение false, а цветовое пространство — WEBP_YUV420.
 
-  **Форма вызова [`WebPPictureInit`](../../docs/core_catalog/bindings/image.lm2#L63176):**
+  **Форма вызова [`WebPPictureInit`](../../docs/core_catalog/bindings/image.lm2#L71360):**
 
   ```lm2
   image\libwebp\WebPPictureInit(input_picture)
@@ -309,11 +309,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_363ed8a9161e8e96).
 
-- [`image\WebPPictureInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62761)
+- [`image\WebPPictureInitInternal`](../../docs/core_catalog/bindings/image.lm2#L70402)
 
   Внутренняя, с проверкой версии, точка входа
 
-  **Форма вызова [`WebPPictureInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62761):**
+  **Форма вызова [`WebPPictureInitInternal`](../../docs/core_catalog/bindings/image.lm2#L70402):**
 
   ```lm2
   image\libwebp\WebPPictureInitInternal(input_arg1 input_arg2)
@@ -325,11 +325,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_e5338d740ac471af).
 
-- [`image\WebPPictureRescale`](../../docs/core_catalog/bindings/image.lm2#L62778)
+- [`image\WebPPictureRescale`](../../docs/core_catalog/bindings/image.lm2#L70419)
 
   Измените масштаб изображения до нового размера по ширине x высоте. Если 'width' или 'height' (но не оба) равны 0, соответствующий размер будет рассчитан с сохранением соотношения сторон. Гамма-коррекция не применяется. Возвращает false в случае ошибки (неверный parameter или недостаточно memory).
 
-  **Форма вызова [`WebPPictureRescale`](../../docs/core_catalog/bindings/image.lm2#L62778):**
+  **Форма вызова [`WebPPictureRescale`](../../docs/core_catalog/bindings/image.lm2#L70419):**
 
   ```lm2
   image\libwebp\WebPPictureRescale(input_picture input_width input_height)
@@ -341,11 +341,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_26c23d0e50a69b94).
 
-- [`image\WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L61658)
+- [`image\WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L70949)
 
   Извлекает вид из изображения 'src' в 'dst'. Прямоугольник представления определяется координатами пикселя верхнего левого угла (слева, сверху), а также его шириной и высотой. Этот прямоугольник должен полностью находиться внутри исходного изображения 'src'. Если исходное изображение использует цветовое пространство YUV420, верхняя и левая координаты будут привязаны к четным значениям. Изображение 'src' должно пережить изображение 'dst'. Допускается самоизвлечение изображения ('src' равно 'dst') как средство быстрого кадрирования (но учтите, что при этом исходный размер будет потерян). Изображение 'dst' не нужно инициализировать с помощью WebPPictureInit(), если оно отличается от 'src', поскольку его содержимое будет перезаписано. Возвращает false в случае недопустимых parameter.
 
-  **Форма вызова [`WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L61658):**
+  **Форма вызова [`WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L70949):**
 
   ```lm2
   image\libwebp\WebPPictureView(input_src input_left input_top input_width input_height input_dst)
@@ -357,11 +357,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_21241bef99fb79c2).
 
-- [`image\WebPValidateConfig`](../../docs/core_catalog/bindings/image.lm2#L61078)
+- [`image\WebPValidateConfig`](../../docs/core_catalog/bindings/image.lm2#L71446)
 
   Возвращает true, если 'config' не NULL и все parameter конфигурации находятся в допустимых диапазонах.
 
-  **Форма вызова [`WebPValidateConfig`](../../docs/core_catalog/bindings/image.lm2#L61078):**
+  **Форма вызова [`WebPValidateConfig`](../../docs/core_catalog/bindings/image.lm2#L71446):**
 
   ```lm2
   image\libwebp\WebPValidateConfig(input_config)
@@ -373,9 +373,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_c415a924a107d3a6).
 
-- [`image\lodepng_compress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64399)
+- [`image\lodepng_compress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72722)
 
-  **Форма вызова [`lodepng_compress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64399):**
+  **Форма вызова [`lodepng_compress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72722):**
 
   ```lm2
   image\lodepng\lodepng_compress_settings_init(input_settings)
@@ -387,9 +387,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_58558a2265a70e46).
 
-- [`image\lodepng_decompress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64417)
+- [`image\lodepng_decompress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72740)
 
-  **Форма вызова [`lodepng_decompress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64417):**
+  **Форма вызова [`lodepng_decompress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72740):**
 
   ```lm2
   image\lodepng\lodepng_decompress_settings_init(input_settings)
@@ -401,9 +401,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_a68ef3d835bd314a).
 
-- [`image\lodepng_encoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64426)
+- [`image\lodepng_encoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72749)
 
-  **Форма вызова [`lodepng_encoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64426):**
+  **Форма вызова [`lodepng_encoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72749):**
 
   ```lm2
   image\lodepng\lodepng_encoder_settings_init(input_settings)
@@ -429,14 +429,14 @@
 | `fourcc`, `chunk_data`, `copy_data` | Код части контейнера, её байты и выбор копирования. При copy_data = 0 исходная память остаётся доступной контейнеру. |
 | `arg1`, `arg2`, `arg3`, `arg4` | У WebPAnimEncoderNewInternal: ширина, высота, настройки анимации и версия ABI. |
 
-- [`image\WebPAnimEncoderAdd`](../../docs/core_catalog/bindings/image.lm2#L62356)
+- [`image\WebPAnimEncoderAdd`](../../docs/core_catalog/bindings/image.lm2#L70022)
 
   Оптимизируйте данный frame для WebP, закодируйте его и добавьте в object WebPAnimEncoder. Последний вызов 'WebPAnimEncoderAdd' должен иметь значение Frame = NULL, что указывает на то, что больше фреймы добавляться не будут. Этот вызов также используется для определения продолжительности последнего frame. parameter: enc - (входной/выходной) object, к которому должен быть добавлен frame. frame - (входящие/исходящие) данные frame в format ARGB или YUV(A). Если он имеет format YUV(A), он будет преобразован в ARGB, что приведет к небольшой потере. timestamp_ms - (in) timestamp этого frame в миллисекундах. Продолжительность frame будет рассчитываться как "timestamp of next frame - timestamp of this frame". Следовательно, timestamp должны быть в неубывающем порядке. config — parameter кодировки (in); можно передать NULL, чтобы выбрать разумные значения по умолчанию.
 
   **Результат:** В случае ошибки возвращается false, и frame->error_code устанавливается соответствующим образом.
   В противном случае возвращает true.
 
-  **Форма вызова [`WebPAnimEncoderAdd`](../../docs/core_catalog/bindings/image.lm2#L62356):**
+  **Форма вызова [`WebPAnimEncoderAdd`](../../docs/core_catalog/bindings/image.lm2#L70022):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_config)
@@ -448,13 +448,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_8ac153563341d092).
 
-- [`image\WebPAnimEncoderAssemble`](../../docs/core_catalog/bindings/image.lm2#L62373)
+- [`image\WebPAnimEncoderAssemble`](../../docs/core_catalog/bindings/image.lm2#L69999)
 
   Соберите все добавленные frame в битовый поток WebP. Этому вызову должен предшествовать вызов 'WebPAnimEncoderAdd' с фреймом = NULL; в противном случае продолжительность последнего frame будет оценена внутренне. parameter: enc - (входной/выходной) object, из которого собираются frame. webp_data - (out)  сгенерировал битовый поток WebP.
 
   **Результат:** Правда об успехе.
 
-  **Форма вызова [`WebPAnimEncoderAssemble`](../../docs/core_catalog/bindings/image.lm2#L62373):**
+  **Форма вызова [`WebPAnimEncoderAssemble`](../../docs/core_catalog/bindings/image.lm2#L69999):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderAssemble(input_enc input_webp_data)
@@ -466,11 +466,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_331ec3ec049d6de6).
 
-- [`image\WebPAnimEncoderDelete`](../../docs/core_catalog/bindings/image.lm2#L62973)
+- [`image\WebPAnimEncoderDelete`](../../docs/core_catalog/bindings/image.lm2#L71157)
 
   Удаляет object WebPAnimEncoder. parameter: enc - (входной/выходной) object, который необходимо удалить.
 
-  **Форма вызова [`WebPAnimEncoderDelete`](../../docs/core_catalog/bindings/image.lm2#L62973):**
+  **Форма вызова [`WebPAnimEncoderDelete`](../../docs/core_catalog/bindings/image.lm2#L71157):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderDelete(input_enc)
@@ -482,7 +482,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_77e7f4934113d429).
 
-- [`image\WebPAnimEncoderDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L62335)
+- [`image\WebPAnimEncoderDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L69960)
 
   Удаляет чанк с заданным 'fourcc' из object enc. parameter: enc - object (входной/выходной), из которого необходимо удалить чанк. fourcc - (in) array символов, содержащий Fourcc чанка; например, "ICCP", "XMP ", "EXIF", и т. д.
 
@@ -490,7 +490,7 @@
   WEBP_MUX_NOT_FOUND - , если enc не содержит чанка с заданным fourcc.
   WEBP_MUX_OK - об успехе.
 
-  **Форма вызова [`WebPAnimEncoderDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L62335):**
+  **Форма вызова [`WebPAnimEncoderDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L69960):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderDeleteChunk(input_enc input_fourcc)
@@ -502,7 +502,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_dc7c09c5d15e6571).
 
-- [`image\WebPAnimEncoderGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61225)
+- [`image\WebPAnimEncoderGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70531)
 
   Получает ссылку на данные чанка с идентификатором 'fourcc' в object enc. Вызывающая сторона не должна освобождать возвращенные данные. parameter: enc — object (in), из которого должны быть извлечены данные чанка; fourcc — (in) array символов, содержащий Fourcc чанка; например, "ICCP", "XMP ", "EXIF", и т. д. chunk_data - (out)  вернул данные фрагмента
 
@@ -510,7 +510,7 @@
   WEBP_MUX_NOT_FOUND - , если enc не содержит чанка с заданным идентификатором.
   WEBP_MUX_OK - об успехе.
 
-  **Форма вызова [`WebPAnimEncoderGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61225):**
+  **Форма вызова [`WebPAnimEncoderGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70531):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderGetChunk(input_enc input_fourcc input_chunk_data)
@@ -522,13 +522,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_47df5d34aefabc8f).
 
-- [`image\WebPAnimEncoderGetError`](../../docs/core_catalog/bindings/image.lm2#L62964)
+- [`image\WebPAnimEncoderGetError`](../../docs/core_catalog/bindings/image.lm2#L71148)
 
   Получите string ошибки, соответствующую самому последнему вызову, используя 'enc'. Возвращенная string принадлежит 'enc' и действительна только до следующего вызова WebPAnimEncoderAdd(), WebPAnimEncoderAssemble() или WebPAnimEncoderDelete(). parameter: enc - object (вход/выход), из которого должна быть получена string ошибки.
 
   **Результат:** NULL, если 'enc' равен NULL. В противном случае возвращается string ошибки, если при последнем вызове 'enc' произошла ошибка, или пустая string, если последний вызов был успешным.
 
-  **Форма вызова [`WebPAnimEncoderGetError`](../../docs/core_catalog/bindings/image.lm2#L62964):**
+  **Форма вызова [`WebPAnimEncoderGetError`](../../docs/core_catalog/bindings/image.lm2#L71148):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderGetError(input_enc)
@@ -540,14 +540,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_32e7b163ed690ccb).
 
-- [`image\WebPAnimEncoderNew`](../../docs/core_catalog/bindings/image.lm2#L62236)
+- [`image\WebPAnimEncoderNew`](../../docs/core_catalog/bindings/image.lm2#L69879)
 
   Создает и инициализирует object WebPAnimEncoder. parameter: ширина/высота - ширина холста (in) и высота анимации. enc_options - (in) parameter кодирования; можно передать NULL, чтобы выбрать разумные значения по умолчанию.
 
   **Результат:** pointer на вновь созданный object WebPAnimEncoder.
   Или NULL в случае ошибки memory.
 
-  **Форма вызова [`WebPAnimEncoderNew`](../../docs/core_catalog/bindings/image.lm2#L62236):**
+  **Форма вызова [`WebPAnimEncoderNew`](../../docs/core_catalog/bindings/image.lm2#L69879):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderNew(input_width input_height input_enc_options)
@@ -559,11 +559,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_eddeea7843a4610a).
 
-- [`image\WebPAnimEncoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L62253)
+- [`image\WebPAnimEncoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L69896)
 
   Внутренняя точка входа с проверкой версии.
 
-  **Форма вызова [`WebPAnimEncoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L62253):**
+  **Форма вызова [`WebPAnimEncoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L69896):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderNewInternal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -575,7 +575,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_d730e3cbc79234f2).
 
-- [`image\WebPAnimEncoderSetChunk`](../../docs/core_catalog/bindings/image.lm2#L62318)
+- [`image\WebPAnimEncoderSetChunk`](../../docs/core_catalog/bindings/image.lm2#L69982)
 
   ------------------------------------------------------------------------------ Фрагменты, не являющиеся изображениями.
 
@@ -583,7 +583,7 @@
   WEBP_MUX_MEMORY_ERROR - on.
   WEBP_MUX_OK - об успехе.
 
-  **Форма вызова [`WebPAnimEncoderSetChunk`](../../docs/core_catalog/bindings/image.lm2#L62318):**
+  **Форма вызова [`WebPAnimEncoderSetChunk`](../../docs/core_catalog/bindings/image.lm2#L69982):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data input_copy_data)
@@ -613,11 +613,11 @@
 | `filename` | Имя файла для вариантов lodepng с окончанием _file. |
 | `quality_factor`, `bitdepth`, `colortype`, `alpha`, `mode` | Качество WebP 0…100, тип/разрядность PNG или режим/наличие alpha для block-компрессора. |
 
-- [`image\WebPEncode`](../../docs/core_catalog/bindings/image.lm2#L61238)
+- [`image\WebPEncode`](../../docs/core_catalog/bindings/image.lm2#L70544)
 
   ------------------------------------------------------------------------------ Главный вызов
 
-  **Форма вызова [`WebPEncode`](../../docs/core_catalog/bindings/image.lm2#L61238):**
+  **Форма вызова [`WebPEncode`](../../docs/core_catalog/bindings/image.lm2#L70544):**
 
   ```lm2
   image\libwebp\WebPEncode(input_config input_picture)
@@ -629,9 +629,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_3a66edfca53c289c).
 
-- [`image\WebPEncodeBGR`](../../docs/core_catalog/bindings/image.lm2#L61693)
+- [`image\WebPEncodeBGR`](../../docs/core_catalog/bindings/image.lm2#L69323)
 
-  **Форма вызова [`WebPEncodeBGR`](../../docs/core_catalog/bindings/image.lm2#L61693):**
+  **Форма вызова [`WebPEncodeBGR`](../../docs/core_catalog/bindings/image.lm2#L69323):**
 
   ```lm2
   image\libwebp\WebPEncodeBGR(input_bgr input_width input_height input_stride input_quality_factor input_output)
@@ -643,9 +643,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_11353bcd24426031).
 
-- [`image\WebPEncodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L61712)
+- [`image\WebPEncodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L69342)
 
-  **Форма вызова [`WebPEncodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L61712):**
+  **Форма вызова [`WebPEncodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L69342):**
 
   ```lm2
   image\libwebp\WebPEncodeBGRA(input_bgra input_width input_height input_stride input_quality_factor input_output)
@@ -657,9 +657,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_21425cae84b9447b).
 
-- [`image\WebPEncodeLosslessBGR`](../../docs/core_catalog/bindings/image.lm2#L61770)
+- [`image\WebPEncodeLosslessBGR`](../../docs/core_catalog/bindings/image.lm2#L69400)
 
-  **Форма вызова [`WebPEncodeLosslessBGR`](../../docs/core_catalog/bindings/image.lm2#L61770):**
+  **Форма вызова [`WebPEncodeLosslessBGR`](../../docs/core_catalog/bindings/image.lm2#L69400):**
 
   ```lm2
   image\libwebp\WebPEncodeLosslessBGR(input_bgr input_width input_height input_stride input_output)
@@ -671,9 +671,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_a034e6bffe8912dd).
 
-- [`image\WebPEncodeLosslessBGRA`](../../docs/core_catalog/bindings/image.lm2#L61787)
+- [`image\WebPEncodeLosslessBGRA`](../../docs/core_catalog/bindings/image.lm2#L69417)
 
-  **Форма вызова [`WebPEncodeLosslessBGRA`](../../docs/core_catalog/bindings/image.lm2#L61787):**
+  **Форма вызова [`WebPEncodeLosslessBGRA`](../../docs/core_catalog/bindings/image.lm2#L69417):**
 
   ```lm2
   image\libwebp\WebPEncodeLosslessBGRA(input_bgra input_width input_height input_stride input_output)
@@ -685,11 +685,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_e5a390aaaab8bf80).
 
-- [`image\WebPEncodeLosslessRGB`](../../docs/core_catalog/bindings/image.lm2#L61807)
+- [`image\WebPEncodeLosslessRGB`](../../docs/core_catalog/bindings/image.lm2#L69437)
 
   Эти function эквивалентны вышеописанным, но сжимают без потерь. Файлы обычно больше format с потерями, но не страдают от потерь при сжатии. Обратите внимание, что эти function, как и версии с потерями, используют настройки библиотеки по умолчанию. Для режима без потерь это означает, что 'exact' отключен. Значения RGB в прозрачных областях будут изменены для улучшения сжатия. Чтобы избежать этого, используйте WebPEncode() и установите для WebPConfig::exact значение 1.
 
-  **Форма вызова [`WebPEncodeLosslessRGB`](../../docs/core_catalog/bindings/image.lm2#L61807):**
+  **Форма вызова [`WebPEncodeLosslessRGB`](../../docs/core_catalog/bindings/image.lm2#L69437):**
 
   ```lm2
   image\libwebp\WebPEncodeLosslessRGB(input_rgb input_width input_height input_stride input_output)
@@ -701,9 +701,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_8f3f71e28ae90bc4).
 
-- [`image\WebPEncodeLosslessRGBA`](../../docs/core_catalog/bindings/image.lm2#L61824)
+- [`image\WebPEncodeLosslessRGBA`](../../docs/core_catalog/bindings/image.lm2#L69454)
 
-  **Форма вызова [`WebPEncodeLosslessRGBA`](../../docs/core_catalog/bindings/image.lm2#L61824):**
+  **Форма вызова [`WebPEncodeLosslessRGBA`](../../docs/core_catalog/bindings/image.lm2#L69454):**
 
   ```lm2
   image\libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_stride input_output)
@@ -715,11 +715,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_9c0f880d78e94f4e).
 
-- [`image\WebPEncodeRGB`](../../docs/core_catalog/bindings/image.lm2#L61733)
+- [`image\WebPEncodeRGB`](../../docs/core_catalog/bindings/image.lm2#L69363)
 
   ------------------------------------------------------------------------------ Звонок из одного окна! Без вопросов:
 
-  **Форма вызова [`WebPEncodeRGB`](../../docs/core_catalog/bindings/image.lm2#L61733):**
+  **Форма вызова [`WebPEncodeRGB`](../../docs/core_catalog/bindings/image.lm2#L69363):**
 
   ```lm2
   image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride input_quality_factor input_output)
@@ -731,9 +731,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_4e3a9aecffd47348).
 
-- [`image\WebPEncodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L61752)
+- [`image\WebPEncodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L69382)
 
-  **Форма вызова [`WebPEncodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L61752):**
+  **Форма вызова [`WebPEncodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L69382):**
 
   ```lm2
   image\libwebp\WebPEncodeRGBA(input_rgba input_width input_height input_stride input_quality_factor input_output)
@@ -745,11 +745,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_7a9b281277c1c9f6).
 
-- [`image\WebPGetEncoderVersion`](../../docs/core_catalog/bindings/image.lm2#L62902)
+- [`image\WebPGetEncoderVersion`](../../docs/core_catalog/bindings/image.lm2#L71076)
 
   Возвращает номер версии кодировщика, упакованный в шестнадцатеричном формате с использованием 8 бит для каждой основной/вспомогательной/версии. Например: v2.5.7 — 0x020507.
 
-  **Форма вызова [`WebPGetEncoderVersion`](../../docs/core_catalog/bindings/image.lm2#L62902):**
+  **Форма вызова [`WebPGetEncoderVersion`](../../docs/core_catalog/bindings/image.lm2#L71076):**
 
   ```lm2
   image\libwebp\WebPGetEncoderVersion()
@@ -761,7 +761,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_c90284965b3412c7).
 
-- [`image\lodepng_encode`](../../docs/core_catalog/bindings/image.lm2#L63848)
+- [`image\lodepng_encode`](../../docs/core_catalog/bindings/image.lm2#L72445)
 
   Эта function выделяет выходной buffer с помощью стандартного malloc и сохраняет размер в *outsize.
 
@@ -785,7 +785,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-  **Форма вызова [`lodepng_encode`](../../docs/core_catalog/bindings/image.lm2#L63848):**
+  **Форма вызова [`lodepng_encode`](../../docs/core_catalog/bindings/image.lm2#L72445):**
 
   ```lm2
   image\lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h input_state)
@@ -797,11 +797,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_ed4873d25120d1e5).
 
-- [`image\lodepng_encode24`](../../docs/core_catalog/bindings/image.lm2#L63988)
+- [`image\lodepng_encode24`](../../docs/core_catalog/bindings/image.lm2#L72388)
 
   То же, что lodepng_encode_memory, но всегда кодирует необработанное изображение 24-bit RGB.
 
-  **Форма вызова [`lodepng_encode24`](../../docs/core_catalog/bindings/image.lm2#L63988):**
+  **Форма вызова [`lodepng_encode24`](../../docs/core_catalog/bindings/image.lm2#L72388):**
 
   ```lm2
   image\lodepng\lodepng_encode24(input_out input_outsize input_image input_w input_h)
@@ -813,11 +813,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_0c064af48e4e2820).
 
-- [`image\lodepng_encode24_file`](../../docs/core_catalog/bindings/image.lm2#L63722)
+- [`image\lodepng_encode24_file`](../../docs/core_catalog/bindings/image.lm2#L72023)
 
   То же, что lodepng_encode_file, но всегда кодирует необработанное изображение 24-bit RGB.
 
-  **Форма вызова [`lodepng_encode24_file`](../../docs/core_catalog/bindings/image.lm2#L63722):**
+  **Форма вызова [`lodepng_encode24_file`](../../docs/core_catalog/bindings/image.lm2#L72023):**
 
   ```lm2
   image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
@@ -829,7 +829,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_408cd4b16bc67690).
 
-- [`image\lodepng_encode32`](../../docs/core_catalog/bindings/image.lm2#L63998)
+- [`image\lodepng_encode32`](../../docs/core_catalog/bindings/image.lm2#L72398)
 
   То же, что lodepng_encode_memory, но всегда кодирует необработанное изображение 32-bit RGBA.
 
@@ -853,7 +853,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-  **Форма вызова [`lodepng_encode32`](../../docs/core_catalog/bindings/image.lm2#L63998):**
+  **Форма вызова [`lodepng_encode32`](../../docs/core_catalog/bindings/image.lm2#L72398):**
 
   ```lm2
   image\lodepng\lodepng_encode32(input_out input_outsize input_image input_w input_h)
@@ -865,7 +865,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_15df76dd4fba9072).
 
-- [`image\lodepng_encode32_file`](../../docs/core_catalog/bindings/image.lm2#L63731)
+- [`image\lodepng_encode32_file`](../../docs/core_catalog/bindings/image.lm2#L72032)
 
   То же, что lodepng_encode_file, но всегда кодирует необработанное изображение 32-bit RGBA.
 
@@ -889,7 +889,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-  **Форма вызова [`lodepng_encode32_file`](../../docs/core_catalog/bindings/image.lm2#L63731):**
+  **Форма вызова [`lodepng_encode32_file`](../../docs/core_catalog/bindings/image.lm2#L72032):**
 
   ```lm2
   image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
@@ -901,11 +901,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_83cc33ae18519da7).
 
-- [`image\lodepng_encode_file`](../../docs/core_catalog/bindings/image.lm2#L63705)
+- [`image\lodepng_encode_file`](../../docs/core_catalog/bindings/image.lm2#L72054)
 
   Преобразует необработанные данные пикселей в файл PNG на диске. То же, что и другие function кодирования, но вместо этого в качестве вывода принимает имя файла.
 
-  **Форма вызова [`lodepng_encode_file`](../../docs/core_catalog/bindings/image.lm2#L63705):**
+  **Форма вызова [`lodepng_encode_file`](../../docs/core_catalog/bindings/image.lm2#L72054):**
 
   ```lm2
   image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h input_colortype input_bitdepth)
@@ -917,13 +917,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_da57b44af1e26f1d).
 
-- [`image\lodepng_encode_memory`](../../docs/core_catalog/bindings/image.lm2#L63905)
+- [`image\lodepng_encode_memory`](../../docs/core_catalog/bindings/image.lm2#L72424)
 
   Преобразует необработанные данные пикселей в изображение PNG в memory. Тип цвета и разрядность выходного изображения PNG выбрать нельзя, они автоматически определяются типом цвета, разрядностью и содержанием входных пиксельных данных. Примечание. Для 16-bit на цвет канала необходим format с прямым порядком byte, как это делает PNG. Должен быть освобожден после использования с free(*out). w * h * (byte на пиксель), количество byte на пиксель зависит от типа цвета и битовой глубины.
 
   **Результат:** error code LodePNG (0 означает отсутствие ошибки).
 
-  **Форма вызова [`lodepng_encode_memory`](../../docs/core_catalog/bindings/image.lm2#L63905):**
+  **Форма вызова [`lodepng_encode_memory`](../../docs/core_catalog/bindings/image.lm2#L72424):**
 
   ```lm2
   image\lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w input_h input_colortype input_bitdepth)
@@ -935,11 +935,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_91bd9cc5e98c4bfb).
 
-- [`image\lodepng_zlib_compress`](../../docs/core_catalog/bindings/image.lm2#L63969)
+- [`image\lodepng_zlib_compress`](../../docs/core_catalog/bindings/image.lm2#L72338)
 
   Сжимает данные с помощью Zlib. Перераспределяет выходной buffer и добавляет данные. Zlib добавляет небольшой заголовок и трейлер вокруг данных выкачивания. Данные выводятся в format спецификации zlib. Либо *out должен быть NULL, а *outsize должен быть 0, либо *out должен быть допустимым buffer и *outsize его размера в byte. out должен быть освобожден пользователем после использования.
 
-  **Форма вызова [`lodepng_zlib_compress`](../../docs/core_catalog/bindings/image.lm2#L63969):**
+  **Форма вызова [`lodepng_zlib_compress`](../../docs/core_catalog/bindings/image.lm2#L72338):**
 
   ```lm2
   image\lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insize input_settings)
@@ -951,11 +951,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_1deed667362136f4).
 
-- [`image\lodepng_zlib_decompress`](../../docs/core_catalog/bindings/image.lm2#L63879)
+- [`image\lodepng_zlib_decompress`](../../docs/core_catalog/bindings/image.lm2#L72369)
 
   Распаковывает данные Zlib. Перераспределяет выходной buffer и добавляет данные. Данные должны соответствовать спецификации zlib. Либо *out должен быть NULL, а *outsize должен быть 0, либо *out должен быть допустимым buffer и *outsize его размера в byte. out должен быть освобожден пользователем после использования.
 
-  **Форма вызова [`lodepng_zlib_decompress`](../../docs/core_catalog/bindings/image.lm2#L63879):**
+  **Форма вызова [`lodepng_zlib_decompress`](../../docs/core_catalog/bindings/image.lm2#L72369):**
 
   ```lm2
   image\lodepng\lodepng_zlib_decompress(input_out input_outsize input_in input_insize input_settings)
@@ -967,11 +967,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_f23d619238289cc6).
 
-- [`image\qoi_encode`](../../docs/core_catalog/bindings/image.lm2#L65391)
+- [`image\qoi_encode`](../../docs/core_catalog/bindings/image.lm2#L73898)
 
   Закодируйте необработанные пиксели RGB или RGBA в изображение QOI в memory.
 
-  **Форма вызова [`qoi_encode`](../../docs/core_catalog/bindings/image.lm2#L65391):**
+  **Форма вызова [`qoi_encode`](../../docs/core_catalog/bindings/image.lm2#L73898):**
 
   ```lm2
   image\qoi\qoi_encode(input_data input_desc input_out_len)
@@ -983,9 +983,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_qoi.ru.md#method-capi_de18374fa8b80584).
 
-- [`image\spng_encode_chunks`](../../docs/core_catalog/bindings/image.lm2#L60889)
+- [`image\spng_encode_chunks`](../../docs/core_catalog/bindings/image.lm2#L68309)
 
-  **Форма вызова [`spng_encode_chunks`](../../docs/core_catalog/bindings/image.lm2#L60889):**
+  **Форма вызова [`spng_encode_chunks`](../../docs/core_catalog/bindings/image.lm2#L68309):**
 
   ```lm2
   image\libspng\spng_encode_chunks(input_ctx)
@@ -997,7 +997,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_e8f0e78507f64cd6).
 
-- [`image\spng_encode_image`](../../docs/core_catalog/bindings/image.lm2#L60295)
+- [`image\spng_encode_image`](../../docs/core_catalog/bindings/image.lm2#L67675)
 
   Кодировать
 
@@ -1021,7 +1021,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-  **Форма вызова [`spng_encode_image`](../../docs/core_catalog/bindings/image.lm2#L60295):**
+  **Форма вызова [`spng_encode_image`](../../docs/core_catalog/bindings/image.lm2#L67675):**
 
   ```lm2
   image\libspng\spng_encode_image(input_ctx input_img input_len input_fmt input_flags)
@@ -1033,9 +1033,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_07743c075eb49b7e).
 
-- [`image\spng_encode_row`](../../docs/core_catalog/bindings/image.lm2#L60262)
+- [`image\spng_encode_row`](../../docs/core_catalog/bindings/image.lm2#L67642)
 
-  **Форма вызова [`spng_encode_row`](../../docs/core_catalog/bindings/image.lm2#L60262):**
+  **Форма вызова [`spng_encode_row`](../../docs/core_catalog/bindings/image.lm2#L67642):**
 
   ```lm2
   image\libspng\spng_encode_row(input_ctx input_row input_len)
@@ -1047,11 +1047,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_05ef9982c7700f1a).
 
-- [`image\spng_encode_scanline`](../../docs/core_catalog/bindings/image.lm2#L60276)
+- [`image\spng_encode_scanline`](../../docs/core_catalog/bindings/image.lm2#L67656)
 
   Прогрессивное кодирование
 
-  **Форма вызова [`spng_encode_scanline`](../../docs/core_catalog/bindings/image.lm2#L60276):**
+  **Форма вызова [`spng_encode_scanline`](../../docs/core_catalog/bindings/image.lm2#L67656):**
 
   ```lm2
   image\libspng\spng_encode_scanline(input_ctx input_scanline input_len)
@@ -1063,9 +1063,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_200cb244074c7024).
 
-- [`image\stb_compress_bc4_block`](../../docs/core_catalog/bindings/image.lm2#L68835)
+- [`image\stb_compress_bc4_block`](../../docs/core_catalog/bindings/image.lm2#L79414)
 
-  **Форма вызова [`stb_compress_bc4_block`](../../docs/core_catalog/bindings/image.lm2#L68835):**
+  **Форма вызова [`stb_compress_bc4_block`](../../docs/core_catalog/bindings/image.lm2#L79414):**
 
   ```lm2
   image\stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
@@ -1077,9 +1077,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_53676c15ead4d085).
 
-- [`image\stb_compress_bc5_block`](../../docs/core_catalog/bindings/image.lm2#L68846)
+- [`image\stb_compress_bc5_block`](../../docs/core_catalog/bindings/image.lm2#L79425)
 
-  **Форма вызова [`stb_compress_bc5_block`](../../docs/core_catalog/bindings/image.lm2#L68846):**
+  **Форма вызова [`stb_compress_bc5_block`](../../docs/core_catalog/bindings/image.lm2#L79425):**
 
   ```lm2
   image\stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
@@ -1091,9 +1091,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8e54211c2571b933).
 
-- [`image\stb_compress_dxt_block`](../../docs/core_catalog/bindings/image.lm2#L68862)
+- [`image\stb_compress_dxt_block`](../../docs/core_catalog/bindings/image.lm2#L79441)
 
-  **Форма вызова [`stb_compress_dxt_block`](../../docs/core_catalog/bindings/image.lm2#L68862):**
+  **Форма вызова [`stb_compress_dxt_block`](../../docs/core_catalog/bindings/image.lm2#L79441):**
 
   ```lm2
   image\stb\stb_compress_dxt_block(input_dest input_src_rgba_four_bytes_per_pixel input_alpha input_mode)
@@ -1125,13 +1125,13 @@
 | `comp`, `quality`, `flip_boolean` | Число каналов, качество JPEG и включение вертикального отражения перед записью. |
 | `out_path_image`, `out_path_atlas_txt`, `atlas`, `imgs`, `img_count`, `names` | Файлы изображения/описания атласа, пиксели атласа и массив описаний спрайтов с их количеством и именами. |
 
-- [`image\SaveBMP`](../../docs/core_catalog/bindings/image.lm2#L67089)
+- [`image\SaveBMP`](../../docs/core_catalog/bindings/image.lm2#L75566)
 
   Сохраните поверхность в файл format BMP.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SaveBMP`](../../docs/core_catalog/bindings/image.lm2#L67089):**
+  **Форма вызова [`SDL_SaveBMP`](../../docs/core_catalog/bindings/image.lm2#L75566):**
 
   ```lm2
   image\sdl\SaveBMP(input_surface input_file)
@@ -1143,13 +1143,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f79eab64b1311f46).
 
-- [`image\SaveBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L67279)
+- [`image\SaveBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L75800)
 
   Сохраните поверхность в доступном для поиска stream данных SDL в format BMP.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SaveBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L67279):**
+  **Форма вызова [`SDL_SaveBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L75800):**
 
   ```lm2
   image\sdl\SaveBMP_IO(input_surface input_dst input_closeio)
@@ -1161,13 +1161,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7afedbc6933c8b51).
 
-- [`image\SavePNG`](../../docs/core_catalog/bindings/image.lm2#L67097)
+- [`image\SavePNG`](../../docs/core_catalog/bindings/image.lm2#L75574)
 
   Сохраните поверхность в файл format PNG.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SavePNG`](../../docs/core_catalog/bindings/image.lm2#L67097):**
+  **Форма вызова [`SDL_SavePNG`](../../docs/core_catalog/bindings/image.lm2#L75574):**
 
   ```lm2
   image\sdl\SavePNG(input_surface input_file)
@@ -1179,13 +1179,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a6b72834e54a8247).
 
-- [`image\SavePNG_IO`](../../docs/core_catalog/bindings/image.lm2#L67288)
+- [`image\SavePNG_IO`](../../docs/core_catalog/bindings/image.lm2#L75809)
 
   Сохраните поверхность в доступном для поиска stream данных SDL в format PNG.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SavePNG_IO`](../../docs/core_catalog/bindings/image.lm2#L67288):**
+  **Форма вызова [`SDL_SavePNG_IO`](../../docs/core_catalog/bindings/image.lm2#L75809):**
 
   ```lm2
   image\sdl\SavePNG_IO(input_surface input_dst input_closeio)
@@ -1197,13 +1197,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e4fbf337035cd760).
 
-- [`image\WriteSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L67173)
+- [`image\WriteSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L75650)
 
   Записывает один пиксель на поверхность.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_WriteSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L67173):**
+  **Форма вызова [`SDL_WriteSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L75650):**
 
   ```lm2
   image\sdl\WriteSurfacePixel(input_surface input_x input_y input_r input_g input_b input_a)
@@ -1215,13 +1215,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_42b1c98d7e3dedd5).
 
-- [`image\WriteSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L67197)
+- [`image\WriteSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L75674)
 
   Записывает один пиксель на поверхность.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_WriteSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L67197):**
+  **Форма вызова [`SDL_WriteSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L75674):**
 
   ```lm2
   image\sdl\WriteSurfacePixelFloat(input_surface input_x input_y input_r input_g input_b input_a)
@@ -1233,11 +1233,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_81995cd50ea221f0).
 
-- [`image\WebPMemoryWrite`](../../docs/core_catalog/bindings/image.lm2#L61872)
+- [`image\WebPMemoryWrite`](../../docs/core_catalog/bindings/image.lm2#L69571)
 
   Пользовательский модуль записи, который будет использоваться с WebPMemoryWriter, как custom_ptr. По завершении write.mem и write.size будут хранить закодированные данные. write.mem необходимо освободить, вызвав WebPMemoryWriterClear.
 
-  **Форма вызова [`WebPMemoryWrite`](../../docs/core_catalog/bindings/image.lm2#L61872):**
+  **Форма вызова [`WebPMemoryWrite`](../../docs/core_catalog/bindings/image.lm2#L69571):**
 
   ```lm2
   image\libwebp\WebPMemoryWrite(input_data input_data_size input_picture)
@@ -1249,11 +1249,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_338aa5b20e2e9a84).
 
-- [`image\WebPMemoryWriterClear`](../../docs/core_catalog/bindings/image.lm2#L63147)
+- [`image\WebPMemoryWriterClear`](../../docs/core_catalog/bindings/image.lm2#L71331)
 
   Для освобождения memory write->mem необходимо вызвать следующую команду. Сам object 'writer' не освобождается.
 
-  **Форма вызова [`WebPMemoryWriterClear`](../../docs/core_catalog/bindings/image.lm2#L63147):**
+  **Форма вызова [`WebPMemoryWriterClear`](../../docs/core_catalog/bindings/image.lm2#L71331):**
 
   ```lm2
   image\libwebp\WebPMemoryWriterClear(input_writer)
@@ -1265,11 +1265,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_112432d11545be18).
 
-- [`image\cp_default_save_atlas`](../../docs/core_catalog/bindings/image.lm2#L2056)
+- [`image\cp_default_save_atlas`](../../docs/core_catalog/bindings/image.lm2#L2453)
 
   Достойная function "default", готовая к использованию «из коробки». Сохраняет удобный для анализа текстовый информационный файл вместе с изображением атласа. Параметр `names` может быть опционально NULL.
 
-  **Форма вызова [`cp_default_save_atlas`](../../docs/core_catalog/bindings/image.lm2#L2056):**
+  **Форма вызова [`cp_default_save_atlas`](../../docs/core_catalog/bindings/image.lm2#L2453):**
 
   ```lm2
   image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_txt input_atlas input_imgs input_img_count input_names)
@@ -1281,9 +1281,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_9686327f68b1fc15).
 
-- [`image\cp_save_png`](../../docs/core_catalog/bindings/image.lm2#L2034)
+- [`image\cp_save_png`](../../docs/core_catalog/bindings/image.lm2#L2465)
 
-  **Форма вызова [`cp_save_png`](../../docs/core_catalog/bindings/image.lm2#L2034):**
+  **Форма вызова [`cp_save_png`](../../docs/core_catalog/bindings/image.lm2#L2465):**
 
   ```lm2
   image\cute_png\cp_save_png(input_file_name input_img)
@@ -1295,11 +1295,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_37079dffbc2f0d45).
 
-- [`image\cp_save_png_to_memory`](../../docs/core_catalog/bindings/image.lm2#L2010)
+- [`image\cp_save_png_to_memory`](../../docs/core_catalog/bindings/image.lm2#L2554)
 
   Сохраняет файл PNG в memory. Когда закончите, вызовите CUTE_PNG_FREE в .data.
 
-  **Форма вызова [`cp_save_png_to_memory`](../../docs/core_catalog/bindings/image.lm2#L2010):**
+  **Форма вызова [`cp_save_png_to_memory`](../../docs/core_catalog/bindings/image.lm2#L2554):**
 
   ```lm2
   image\cute_png\cp_save_png_to_memory(input_img)
@@ -1311,7 +1311,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_6e4e61fa1afc35de).
 
-- [`image\lodepng_save_file`](../../docs/core_catalog/bindings/image.lm2#L63775)
+- [`image\lodepng_save_file`](../../docs/core_catalog/bindings/image.lm2#L72111)
 
   Сохраните файл из buffer на диск. Внимание, если он существует, эта function перезаписывает файл без предупреждения!
 
@@ -1339,7 +1339,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-  **Форма вызова [`lodepng_save_file`](../../docs/core_catalog/bindings/image.lm2#L63775):**
+  **Форма вызова [`lodepng_save_file`](../../docs/core_catalog/bindings/image.lm2#L72111):**
 
   ```lm2
   image\lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
@@ -1351,7 +1351,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_cb9fea4228524dbd).
 
-- [`image\qoi_write`](../../docs/core_catalog/bindings/image.lm2#L65360)
+- [`image\qoi_write`](../../docs/core_catalog/bindings/image.lm2#L73850)
 
   Закодируйте необработанные пиксели RGB или RGBA в изображение QOI и запишите его в файловую систему. Структура qoi_desc должна быть заполнена шириной, высотой изображения, количеством каналов (3 = RGB, 4 = RGBA)  и цветовым пространством.
 
@@ -1375,7 +1375,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Входной PNG/QOI и имя выходного файла с расширением .png либо .qoi.
 
-  **Форма вызова [`qoi_write`](../../docs/core_catalog/bindings/image.lm2#L65360):**
+  **Форма вызова [`qoi_write`](../../docs/core_catalog/bindings/image.lm2#L73850):**
 
   ```lm2
   image\qoi\qoi_write(input_filename input_data input_desc)
@@ -1387,9 +1387,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_qoi.ru.md#method-capi_fcd773a6b86139d2).
 
-- [`image\stbi_flip_vertically_on_write`](../../docs/core_catalog/bindings/image.lm2#L68039)
+- [`image\stbi_flip_vertically_on_write`](../../docs/core_catalog/bindings/image.lm2#L77289)
 
-  **Форма вызова [`stbi_flip_vertically_on_write`](../../docs/core_catalog/bindings/image.lm2#L68039):**
+  **Форма вызова [`stbi_flip_vertically_on_write`](../../docs/core_catalog/bindings/image.lm2#L77289):**
 
   ```lm2
   image\stb\stbi_flip_vertically_on_write(input_flip_boolean)
@@ -1401,9 +1401,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_07b5de06ebbabf2a).
 
-- [`image\stbi_write_bmp`](../../docs/core_catalog/bindings/image.lm2#L68176)
+- [`image\stbi_write_bmp`](../../docs/core_catalog/bindings/image.lm2#L77481)
 
-  **Форма вызова [`stbi_write_bmp`](../../docs/core_catalog/bindings/image.lm2#L68176):**
+  **Форма вызова [`stbi_write_bmp`](../../docs/core_catalog/bindings/image.lm2#L77481):**
 
   ```lm2
   image\stb\stbi_write_bmp(input_filename input_w input_h input_comp input_data)
@@ -1415,9 +1415,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_e7dac00cd0de75cd).
 
-- [`image\stbi_write_bmp_strided`](../../docs/core_catalog/bindings/image.lm2#L68223)
+- [`image\stbi_write_bmp_strided`](../../docs/core_catalog/bindings/image.lm2#L77530)
 
-  **Форма вызова [`stbi_write_bmp_strided`](../../docs/core_catalog/bindings/image.lm2#L68223):**
+  **Форма вызова [`stbi_write_bmp_strided`](../../docs/core_catalog/bindings/image.lm2#L77530):**
 
   ```lm2
   image\stb\stbi_write_bmp_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1429,9 +1429,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_fe87935f800455ea).
 
-- [`image\stbi_write_bmp_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69502)
+- [`image\stbi_write_bmp_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78845)
 
-  **Форма вызова [`stbi_write_bmp_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69502):**
+  **Форма вызова [`stbi_write_bmp_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78845):**
 
   ```lm2
   image\stb\stbi_write_bmp_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1443,9 +1443,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_196ddfa85b99d7ce).
 
-- [`image\stbi_write_bmp_to_func`](../../docs/core_catalog/bindings/image.lm2#L69586)
+- [`image\stbi_write_bmp_to_func`](../../docs/core_catalog/bindings/image.lm2#L78791)
 
-  **Форма вызова [`stbi_write_bmp_to_func`](../../docs/core_catalog/bindings/image.lm2#L69586):**
+  **Форма вызова [`stbi_write_bmp_to_func`](../../docs/core_catalog/bindings/image.lm2#L78791):**
 
   ```lm2
   image\stb\stbi_write_bmp_to_func(input_func input_context input_w input_h input_comp input_data)
@@ -1457,9 +1457,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_135b6d9467943518).
 
-- [`image\stbi_write_hdr`](../../docs/core_catalog/bindings/image.lm2#L68203)
+- [`image\stbi_write_hdr`](../../docs/core_catalog/bindings/image.lm2#L77443)
 
-  **Форма вызова [`stbi_write_hdr`](../../docs/core_catalog/bindings/image.lm2#L68203):**
+  **Форма вызова [`stbi_write_hdr`](../../docs/core_catalog/bindings/image.lm2#L77443):**
 
   ```lm2
   image\stb\stbi_write_hdr(input_filename input_w input_h input_comp input_data)
@@ -1471,9 +1471,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_3abea94ea4efe8b4).
 
-- [`image\stbi_write_hdr_strided`](../../docs/core_catalog/bindings/image.lm2#L68263)
+- [`image\stbi_write_hdr_strided`](../../docs/core_catalog/bindings/image.lm2#L77463)
 
-  **Форма вызова [`stbi_write_hdr_strided`](../../docs/core_catalog/bindings/image.lm2#L68263):**
+  **Форма вызова [`stbi_write_hdr_strided`](../../docs/core_catalog/bindings/image.lm2#L77463):**
 
   ```lm2
   image\stb\stbi_write_hdr_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1485,9 +1485,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_2150fc436d2c35e5).
 
-- [`image\stbi_write_hdr_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69546)
+- [`image\stbi_write_hdr_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78771)
 
-  **Форма вызова [`stbi_write_hdr_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69546):**
+  **Форма вызова [`stbi_write_hdr_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78771):**
 
   ```lm2
   image\stb\stbi_write_hdr_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1499,9 +1499,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_168e7d846adbfff3).
 
-- [`image\stbi_write_hdr_to_func`](../../docs/core_catalog/bindings/image.lm2#L69566)
+- [`image\stbi_write_hdr_to_func`](../../docs/core_catalog/bindings/image.lm2#L78749)
 
-  **Форма вызова [`stbi_write_hdr_to_func`](../../docs/core_catalog/bindings/image.lm2#L69566):**
+  **Форма вызова [`stbi_write_hdr_to_func`](../../docs/core_catalog/bindings/image.lm2#L78749):**
 
   ```lm2
   image\stb\stbi_write_hdr_to_func(input_func input_context input_w input_h input_comp input_data)
@@ -1513,9 +1513,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_10df3bd1855df4b9).
 
-- [`image\stbi_write_jpg`](../../docs/core_catalog/bindings/image.lm2#L68158)
+- [`image\stbi_write_jpg`](../../docs/core_catalog/bindings/image.lm2#L77510)
 
-  **Форма вызова [`stbi_write_jpg`](../../docs/core_catalog/bindings/image.lm2#L68158):**
+  **Форма вызова [`stbi_write_jpg`](../../docs/core_catalog/bindings/image.lm2#L77510):**
 
   ```lm2
   image\stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data input_quality)
@@ -1527,9 +1527,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4ce20466e35d80b5).
 
-- [`image\stbi_write_jpg_strided`](../../docs/core_catalog/bindings/image.lm2#L68285)
+- [`image\stbi_write_jpg_strided`](../../docs/core_catalog/bindings/image.lm2#L77572)
 
-  **Форма вызова [`stbi_write_jpg_strided`](../../docs/core_catalog/bindings/image.lm2#L68285):**
+  **Форма вызова [`stbi_write_jpg_strided`](../../docs/core_catalog/bindings/image.lm2#L77572):**
 
   ```lm2
   image\stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input_data input_stride_in_bytes input_quality)
@@ -1541,9 +1541,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_51941b5f51f8bb98).
 
-- [`image\stbi_write_jpg_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69480)
+- [`image\stbi_write_jpg_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78891)
 
-  **Форма вызова [`stbi_write_jpg_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69480):**
+  **Форма вызова [`stbi_write_jpg_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78891):**
 
   ```lm2
   image\stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_y input_comp input_data input_stride_in_bytes input_quality)
@@ -1555,9 +1555,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a74df54f1ea5e88f).
 
-- [`image\stbi_write_jpg_to_func`](../../docs/core_catalog/bindings/image.lm2#L69618)
+- [`image\stbi_write_jpg_to_func`](../../docs/core_catalog/bindings/image.lm2#L78823)
 
-  **Форма вызова [`stbi_write_jpg_to_func`](../../docs/core_catalog/bindings/image.lm2#L69618):**
+  **Форма вызова [`stbi_write_jpg_to_func`](../../docs/core_catalog/bindings/image.lm2#L78823):**
 
   ```lm2
   image\stb\stbi_write_jpg_to_func(input_func input_context input_x input_y input_comp input_data input_quality)
@@ -1569,9 +1569,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0882fbcc24af6f94).
 
-- [`image\stbi_write_png`](../../docs/core_catalog/bindings/image.lm2#L68233)
+- [`image\stbi_write_png`](../../docs/core_catalog/bindings/image.lm2#L77540)
 
-  **Форма вызова [`stbi_write_png`](../../docs/core_catalog/bindings/image.lm2#L68233):**
+  **Форма вызова [`stbi_write_png`](../../docs/core_catalog/bindings/image.lm2#L77540):**
 
   ```lm2
   image\stb\stbi_write_png(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1583,9 +1583,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_76cc157f49b4c6ed).
 
-- [`image\stbi_write_png_to_func`](../../docs/core_catalog/bindings/image.lm2#L69513)
+- [`image\stbi_write_png_to_func`](../../docs/core_catalog/bindings/image.lm2#L78856)
 
-  **Форма вызова [`stbi_write_png_to_func`](../../docs/core_catalog/bindings/image.lm2#L69513):**
+  **Форма вызова [`stbi_write_png_to_func`](../../docs/core_catalog/bindings/image.lm2#L78856):**
 
   ```lm2
   image\stb\stbi_write_png_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1597,9 +1597,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_cd058da881dd03c8).
 
-- [`image\stbi_write_tga`](../../docs/core_catalog/bindings/image.lm2#L68185)
+- [`image\stbi_write_tga`](../../docs/core_catalog/bindings/image.lm2#L77490)
 
-  **Форма вызова [`stbi_write_tga`](../../docs/core_catalog/bindings/image.lm2#L68185):**
+  **Форма вызова [`stbi_write_tga`](../../docs/core_catalog/bindings/image.lm2#L77490):**
 
   ```lm2
   image\stb\stbi_write_tga(input_filename input_w input_h input_comp input_data)
@@ -1611,9 +1611,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0148f501eb511ee9).
 
-- [`image\stbi_write_tga_strided`](../../docs/core_catalog/bindings/image.lm2#L68243)
+- [`image\stbi_write_tga_strided`](../../docs/core_catalog/bindings/image.lm2#L77550)
 
-  **Форма вызова [`stbi_write_tga_strided`](../../docs/core_catalog/bindings/image.lm2#L68243):**
+  **Форма вызова [`stbi_write_tga_strided`](../../docs/core_catalog/bindings/image.lm2#L77550):**
 
   ```lm2
   image\stb\stbi_write_tga_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1625,9 +1625,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_2f0fb5a827958057).
 
-- [`image\stbi_write_tga_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69524)
+- [`image\stbi_write_tga_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78867)
 
-  **Форма вызова [`stbi_write_tga_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69524):**
+  **Форма вызова [`stbi_write_tga_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78867):**
 
   ```lm2
   image\stb\stbi_write_tga_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1639,9 +1639,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4ab832acd61d92df).
 
-- [`image\stbi_write_tga_to_func`](../../docs/core_catalog/bindings/image.lm2#L69596)
+- [`image\stbi_write_tga_to_func`](../../docs/core_catalog/bindings/image.lm2#L78801)
 
-  **Форма вызова [`stbi_write_tga_to_func`](../../docs/core_catalog/bindings/image.lm2#L69596):**
+  **Форма вызова [`stbi_write_tga_to_func`](../../docs/core_catalog/bindings/image.lm2#L78801):**
 
   ```lm2
   image\stb\stbi_write_tga_to_func(input_func input_context input_w input_h input_comp input_data)
@@ -1666,11 +1666,11 @@
 | `background_rgb`, `colorspace`, `arg2`, `dithering` | Фоновый RGB для смешивания alpha, формат YUVA и степень dithering. У WebPPictureARGBToYUVA формат называется arg2. |
 | `src`, `ref`, `src_stride`, `ref_stride`, `width`, `height` | Проверяемые и эталонные пиксели, их byte stride, размеры и расстояние между сравниваемыми отсчётами. |
 
-- [`image\WebPBlendAlpha`](../../docs/core_catalog/bindings/image.lm2#L62748)
+- [`image\WebPBlendAlpha`](../../docs/core_catalog/bindings/image.lm2#L70454)
 
   Удалите информацию о прозрачности (если она присутствует), смешав цвет с цветом фона 'background_rgb' (указанным как 24-битный триплет RGB). После этого вызова все альфа-значения сбрасываются на 0xff.
 
-  **Форма вызова [`WebPBlendAlpha`](../../docs/core_catalog/bindings/image.lm2#L62748):**
+  **Форма вызова [`WebPBlendAlpha`](../../docs/core_catalog/bindings/image.lm2#L70454):**
 
   ```lm2
   image\libwebp\WebPBlendAlpha(input_picture input_background_rgb)
@@ -1682,11 +1682,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_9f8553d3d6c17151).
 
-- [`image\WebPCleanupTransparentArea`](../../docs/core_catalog/bindings/image.lm2#L63219)
+- [`image\WebPCleanupTransparentArea`](../../docs/core_catalog/bindings/image.lm2#L71403)
 
   Вспомогательная function: учитывая плоскость ширины x высоты образцов RGBA или YUV(A), очищайте или сглаживайте образцы YUV или RGB в полностью прозрачной области, чтобы улучшить сжимаемость (хотя никаких гарантий нет).
 
-  **Форма вызова [`WebPCleanupTransparentArea`](../../docs/core_catalog/bindings/image.lm2#L63219):**
+  **Форма вызова [`WebPCleanupTransparentArea`](../../docs/core_catalog/bindings/image.lm2#L71403):**
 
   ```lm2
   image\libwebp\WebPCleanupTransparentArea(input_picture)
@@ -1698,11 +1698,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_0660ce97ef65a01f).
 
-- [`image\WebPPictureARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L62634)
+- [`image\WebPPictureARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L70288)
 
   Преобразует данные изображения->argb в format YUV420A. parameter 'colorspace' устарел и должен быть равен WEBP_YUV420. По возвращении для Picture->use_argb устанавливается значение false. Обнаруживается наличие реальных непрозрачных прозрачных значений, и 'colorspace' будет соответствующим образом скорректирован. Обратите внимание, что этот method является method с потерями. Возвращает false в случае ошибки.
 
-  **Форма вызова [`WebPPictureARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L62634):**
+  **Форма вызова [`WebPPictureARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L70288):**
 
   ```lm2
   image\libwebp\WebPPictureARGBToYUVA(input_picture input_arg2)
@@ -1714,11 +1714,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_3855bbfb12460cb1).
 
-- [`image\WebPPictureARGBToYUVADithered`](../../docs/core_catalog/bindings/image.lm2#L62650)
+- [`image\WebPPictureARGBToYUVADithered`](../../docs/core_catalog/bindings/image.lm2#L70304)
 
   То же, что и WebPPictureARGBToYUVA(), но преобразование выполняется с использованием псевдослучайного сглаживания с силой 'dithering' между 0.0 (без сглаживания) и 1.0 (максимальное сглаживание). Это полезно для фотографического изображения.
 
-  **Форма вызова [`WebPPictureARGBToYUVADithered`](../../docs/core_catalog/bindings/image.lm2#L62650):**
+  **Форма вызова [`WebPPictureARGBToYUVADithered`](../../docs/core_catalog/bindings/image.lm2#L70304):**
 
   ```lm2
   image\libwebp\WebPPictureARGBToYUVADithered(input_picture input_colorspace input_dithering)
@@ -1730,11 +1730,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_efc7ce8b34c5de44).
 
-- [`image\WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L61634)
+- [`image\WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L70984)
 
   Вычислите метрику искажения PSNR, SSIM  или LSIM между двумя изображениями. Результаты находятся в dB и сохраняются в result[] в порядке B/G/R/A/All. Искажение всегда выполняется с использованием сэмплов ARGB. Следовательно, если на входе YUV(A), изображение будет внутренне преобразовано в ARGB (только для измерения). Внимание: эта function довольно требовательна к CPU.
 
-  **Форма вызова [`WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L61634):**
+  **Форма вызова [`WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L70984):**
 
   ```lm2
   image\libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_result)
@@ -1746,11 +1746,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_2e616f07a958eee0).
 
-- [`image\WebPPictureFree`](../../docs/core_catalog/bindings/image.lm2#L63227)
+- [`image\WebPPictureFree`](../../docs/core_catalog/bindings/image.lm2#L71411)
 
   Освободите memory, выделенную function WebPPictureAlloc() или WebPPictureImport*(). Обратите внимание, что эта function _not_ освобождает memory, используемую самим object 'picture'. Помимо memory (которая освобождается), все остальные field 'picture' сохраняются.
 
-  **Форма вызова [`WebPPictureFree`](../../docs/core_catalog/bindings/image.lm2#L63227):**
+  **Форма вызова [`WebPPictureFree`](../../docs/core_catalog/bindings/image.lm2#L71411):**
 
   ```lm2
   image\libwebp\WebPPictureFree(input_picture)
@@ -1762,11 +1762,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_d68dbbff80857238).
 
-- [`image\WebPPictureHasTransparency`](../../docs/core_catalog/bindings/image.lm2#L61113)
+- [`image\WebPPictureHasTransparency`](../../docs/core_catalog/bindings/image.lm2#L71481)
 
   Сканируйте изображение 'picture' на наличие не полностью непрозрачных значений альфа. В таком случае возвращает true. В противном случае возвращается false (указывая, что альфа-плоскость можно вообще игнорировать, например).
 
-  **Форма вызова [`WebPPictureHasTransparency`](../../docs/core_catalog/bindings/image.lm2#L61113):**
+  **Форма вызова [`WebPPictureHasTransparency`](../../docs/core_catalog/bindings/image.lm2#L71481):**
 
   ```lm2
   image\libwebp\WebPPictureHasTransparency(input_picture)
@@ -1778,11 +1778,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_82525eb4e2140649).
 
-- [`image\WebPPictureIsView`](../../docs/core_catalog/bindings/image.lm2#L61119)
+- [`image\WebPPictureIsView`](../../docs/core_catalog/bindings/image.lm2#L71487)
 
   Возвращает true, если 'picture' на самом деле является представлением и, следовательно, не владеет memory для пикселей.
 
-  **Форма вызова [`WebPPictureIsView`](../../docs/core_catalog/bindings/image.lm2#L61119):**
+  **Форма вызова [`WebPPictureIsView`](../../docs/core_catalog/bindings/image.lm2#L71487):**
 
   ```lm2
   image\libwebp\WebPPictureIsView(input_picture)
@@ -1794,11 +1794,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_b0d4e07f72c1625e).
 
-- [`image\WebPPictureSharpARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L63194)
+- [`image\WebPPictureSharpARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L71378)
 
   Выполняет понижающую дискретизацию 'sharp' RGBA->YUVA420  и преобразование цветового пространства. В случае обрезки цвета понижающая дискретизация выполняется с особой осторожностью. Этот method примерно в 2 раза медленнее, чем WebPPictureARGBToYUVA(), но обеспечивает лучшее и четкое представление YUV. Возвращает false в случае ошибки.
 
-  **Форма вызова [`WebPPictureSharpARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L63194):**
+  **Форма вызова [`WebPPictureSharpARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L71378):**
 
   ```lm2
   image\libwebp\WebPPictureSharpARGBToYUVA(input_picture)
@@ -1810,11 +1810,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_fadabf15267dc761).
 
-- [`image\WebPPictureSmartARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L63200)
+- [`image\WebPPictureSmartARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L71384)
 
   сохранено для обратной совместимости:
 
-  **Форма вызова [`WebPPictureSmartARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L63200):**
+  **Форма вызова [`WebPPictureSmartARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L71384):**
 
   ```lm2
   image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
@@ -1826,11 +1826,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_6dde8040c7426fc4).
 
-- [`image\WebPPictureYUVAToARGB`](../../docs/core_catalog/bindings/image.lm2#L63209)
+- [`image\WebPPictureYUVAToARGB`](../../docs/core_catalog/bindings/image.lm2#L71393)
 
   Преобразует изображение->yuv в изображение->argb и устанавливает для изображения->use_argb значение true. format ввода должен быть YUV_420 или YUV_420A. Преобразование из YUV420 в ARGB также несет небольшие потери. Обратите внимание, что использование этого цветового пространства не рекомендуется, если у вас есть доступ к необработанным образцам ARGB, поскольку использование YUV420 приводит к сравнительно большим потерям. Возвращает false в случае ошибки.
 
-  **Форма вызова [`WebPPictureYUVAToARGB`](../../docs/core_catalog/bindings/image.lm2#L63209):**
+  **Форма вызова [`WebPPictureYUVAToARGB`](../../docs/core_catalog/bindings/image.lm2#L71393):**
 
   ```lm2
   image\libwebp\WebPPictureYUVAToARGB(input_picture)
@@ -1842,11 +1842,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_d49fe368a3e3a503).
 
-- [`image\WebPPlaneDistortion`](../../docs/core_catalog/bindings/image.lm2#L61856)
+- [`image\WebPPlaneDistortion`](../../docs/core_catalog/bindings/image.lm2#L69486)
 
   Вычислите одиночное искажение для упакованных плоскостей образцов. 'src' будет сравниваться с 'ref', а необработанное искажение будет сохранено в «*distortion». Уточненная метрика (log(MSE), log(1 - ssim),...» будет сохранена в «*result». 'x_step' — это горизонтальный stride (в byte) между выборками. «src/ref_stride» — расстояние в byte между строками. Возвращает false в случае ошибки (неправильный parameter, ошибка memory allocation, ...).
 
-  **Форма вызова [`WebPPlaneDistortion`](../../docs/core_catalog/bindings/image.lm2#L61856):**
+  **Форма вызова [`WebPPlaneDistortion`](../../docs/core_catalog/bindings/image.lm2#L69486):**
 
   ```lm2
   image\libwebp\WebPPlaneDistortion(input_src input_src_stride input_ref input_ref_stride input_width input_height input_x_step input_type input_distortion input_result)
@@ -1869,11 +1869,11 @@
 | `out`, `outsize` | Адреса указателя на выходной буфер и его размера. |
 | `frequencies`, `numcodes`, `lengths`, `maxbitlen` | Частоты символов, число кодов, выходные длины кодов и максимальная допустимая длина в битах. |
 
-- [`image\lodepng_deflate`](../../docs/core_catalog/bindings/image.lm2#L63957)
+- [`image\lodepng_deflate`](../../docs/core_catalog/bindings/image.lm2#L72326)
 
   Сжать buffer алгоритмом deflate. См. RFC 1951. Выходной buffer необходимо освободить после использования.
 
-  **Форма вызова [`lodepng_deflate`](../../docs/core_catalog/bindings/image.lm2#L63957):**
+  **Форма вызова [`lodepng_deflate`](../../docs/core_catalog/bindings/image.lm2#L72326):**
 
   ```lm2
   image\lodepng\lodepng_deflate(input_out input_outsize input_in input_insize input_settings)
@@ -1885,11 +1885,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_b7e11434f67873aa).
 
-- [`image\lodepng_huffman_code_lengths`](../../docs/core_catalog/bindings/image.lm2#L64326)
+- [`image\lodepng_huffman_code_lengths`](../../docs/core_catalog/bindings/image.lm2#L72649)
 
   Найдите ограниченный по длине код Хаффмана для заданных частот. Эта function присутствует в общедоступном интерфейсе только для тестов, она используется внутри lodepng_deflate.
 
-  **Форма вызова [`lodepng_huffman_code_lengths`](../../docs/core_catalog/bindings/image.lm2#L64326):**
+  **Форма вызова [`lodepng_huffman_code_lengths`](../../docs/core_catalog/bindings/image.lm2#L72649):**
 
   ```lm2
   image\lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input_numcodes input_maxbitlen)
@@ -1911,9 +1911,9 @@
 | `input` | Исходная строка wchar_t. |
 | `buffer`, `bufferlen` | Выходной буфер UTF-8 и его ёмкость в байтах. |
 
-- [`image\stbiw_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70174)
+- [`image\stbiw_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L78280)
 
-  **Форма вызова [`stbiw_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70174):**
+  **Форма вызова [`stbiw_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L78280):**
 
   ```lm2
   image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)

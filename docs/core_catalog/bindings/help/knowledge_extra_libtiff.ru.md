@@ -16,13 +16,15 @@
 | `arg1` | `double` | — |
 | `arg2` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int LogL10fromY ( double , int )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LogL10fromY`](../image.lm2#L71182):**
+**Форма вызова [`LogL10fromY`](../image.lm2#L80873):**
 
 ```lm2
 image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
@@ -44,11 +46,13 @@ image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
 |---|---|---|
 | `arg1` | `int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double LogL10toY ( int )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Пример LMX:**
 
@@ -58,7 +62,7 @@ image\tiff\libtiff\LogL10toY(0)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 0.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`LogL10toY`](../image.lm2#L71021):**
+**Форма вызова [`LogL10toY`](../image.lm2#L80743):**
 
 ```lm2
 image\tiff\libtiff\LogL10toY(input_arg1)
@@ -81,13 +85,15 @@ image\tiff\libtiff\LogL10toY(input_arg1)
 | `arg1` | `double` | — |
 | `arg2` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int LogL16fromY ( double , int )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`LogL16fromY`](../image.lm2#L71188):**
+**Форма вызова [`LogL16fromY`](../image.lm2#L80879):**
 
 ```lm2
 image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
@@ -109,13 +115,15 @@ image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
 |---|---|---|
 | `arg1` | `int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double LogL16toY ( int )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`LogL16toY`](../image.lm2#L71026):**
+**Форма вызова [`LogL16toY`](../image.lm2#L80748):**
 
 ```lm2
 image\tiff\libtiff\LogL16toY(input_arg1)
@@ -138,13 +146,15 @@ image\tiff\libtiff\LogL16toY(input_arg1)
 | `arg1` | `@float` | — |
 | `arg2` | `int` | — |
 
+**Тип результата LMX:** `uint32_t`.
+
 ```c
 extern uint32_t LogLuv24fromXYZ ( float * , int )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`LogLuv24fromXYZ`](../image.lm2#L72339):**
+**Форма вызова [`LogLuv24fromXYZ`](../image.lm2#L81965):**
 
 ```lm2
 image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
@@ -164,16 +174,16 @@ image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
+| `arg1` | `uint32_t` | — |
 | `arg2` | `@float` | — |
 
 ```c
 extern void LogLuv24toXYZ ( uint32_t , float * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LogLuv24toXYZ`](../image.lm2#L71150):**
+**Форма вызова [`LogLuv24toXYZ`](../image.lm2#L82072):**
 
 ```lm2
 image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
@@ -196,13 +206,15 @@ image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
 | `arg1` | `@float` | — |
 | `arg2` | `int` | — |
 
+**Тип результата LMX:** `uint32_t`.
+
 ```c
 extern uint32_t LogLuv32fromXYZ ( float * , int )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`LogLuv32fromXYZ`](../image.lm2#L72345):**
+**Форма вызова [`LogLuv32fromXYZ`](../image.lm2#L81971):**
 
 ```lm2
 image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
@@ -222,16 +234,16 @@ image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
+| `arg1` | `uint32_t` | — |
 | `arg2` | `@float` | — |
 
 ```c
 extern void LogLuv32toXYZ ( uint32_t , float * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LogLuv32toXYZ`](../image.lm2#L71156):**
+**Форма вызова [`LogLuv32toXYZ`](../image.lm2#L82078):**
 
 ```lm2
 image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
@@ -251,7 +263,9 @@ image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `@TIFFTagMethods`.
 
 ```c
 extern TIFFTagMethods * TIFFAccessTagMethods ( TIFF * )
@@ -259,9 +273,9 @@ extern TIFFTagMethods * TIFFAccessTagMethods ( TIFF * )
 
 * Это обеспечивает доступ для чтения/записи к TIFFTagMethods в structure TIFF * для кода приложения без предоставления доступа к частной * structure TIFF.
 
-**Native result:** `TIFFTagMethods *`.
+**Нативный результат:** `TIFFTagMethods *`.
 
-**Форма вызова [`TIFFAccessTagMethods`](../image.lm2#L72662):**
+**Форма вызова [`TIFFAccessTagMethods`](../image.lm2#L82320):**
 
 ```lm2
 image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
@@ -279,9 +293,11 @@ image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFFCIELabToRGB` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFDisplay_dba51d2b66` | — |
+| `arg1` | `@TIFFCIELabToRGB` | — |
+| `arg2` | `@const_TIFFDisplay` | — |
 | `arg3` | `@float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFCIELabToRGBInit ( TIFFCIELabToRGB * , const TIFFDisplay * , float * )
@@ -289,9 +305,9 @@ extern int TIFFCIELabToRGBInit ( TIFFCIELabToRGB * , const TIFFDisplay * , float
 
 Выделите structure состояний преобразования и создайте таблицы look_up для преобразований Yr,Yb,Yg <=> r,g,b.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFCIELabToRGBInit`](../image.lm2#L71233):**
+**Форма вызова [`TIFFCIELabToRGBInit`](../image.lm2#L80946):**
 
 ```lm2
 image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
@@ -309,10 +325,10 @@ image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFFCIELabToRGB` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.int32_t` | — |
-| `arg4` | `c.int32_t` | — |
+| `arg1` | `@TIFFCIELabToRGB` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `int32_t` | — |
+| `arg4` | `int32_t` | — |
 | `arg5` | `@float` | — |
 | `arg6` | `@float` | — |
 | `arg7` | `@float` | — |
@@ -323,9 +339,9 @@ extern void TIFFCIELabToXYZ ( TIFFCIELabToRGB * , uint32_t , int32_t , int32_t ,
 
 Преобразование значения цвета из пространства CIE L*a*b* 1976 в CIE XYZ..
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFCIELabToXYZ`](../image.lm2#L71255):**
+**Форма вызова [`TIFFCIELabToXYZ`](../image.lm2#L80968):**
 
 ```lm2
 image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -343,11 +359,13 @@ image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `x` | `c.uint32_t` | — |
-| `y` | `c.uint32_t` | — |
-| `z` | `c.uint32_t` | — |
-| `s` | `c.uint16_t` | — |
+| `tif` | `@TIFF` | — |
+| `x` | `uint32_t` | — |
+| `y` | `uint32_t` | — |
+| `z` | `uint32_t` | — |
+| `s` | `uint16_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFCheckTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
@@ -355,9 +373,9 @@ extern int TIFFCheckTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , u
 
 Проверьте координату (x,y,z,s) по границам изображения.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFCheckTile`](../image.lm2#L71744):**
+**Форма вызова [`TIFFCheckTile`](../image.lm2#L81857):**
 
 ```lm2
 image\tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
@@ -375,7 +393,9 @@ image\tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFCheckpointDirectory ( TIFF * )
@@ -383,9 +403,9 @@ extern int TIFFCheckpointDirectory ( TIFF * )
 
 Подобно TIFFWriteDirectory(), записывает каталог, но оставляет все structure данных в memory, чтобы их можно было записать снова. Это сделает частично записанный файл TIFF доступным для чтения до его успешного завершения/закрытия.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFCheckpointDirectory`](../image.lm2#L72537):**
+**Форма вызова [`TIFFCheckpointDirectory`](../image.lm2#L82195):**
 
 ```lm2
 image\tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
@@ -403,7 +423,7 @@ image\tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | pointer TIFF. |
+| `tif` | `@TIFF` | pointer TIFF. |
 
 ```c
 extern void TIFFCleanup ( TIFF * tif )
@@ -411,9 +431,9 @@ extern void TIFFCleanup ( TIFF * tif )
 
 Вспомогательная function для освобождения structure TIFF. Данная structure будет полностью освобождена, поэтому вам следует сохранить handle открытого файла и pointer на процедуру закрытия во внешних переменных перед вызовом _TIFFCleanup(), если они вам понадобятся для закрытия файла.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFCleanup`](../image.lm2#L72787):**
+**Форма вызова [`TIFFCleanup`](../image.lm2#L82509):**
 
 ```lm2
 image\tiff\libtiff\TIFFCleanup(input_tif)
@@ -431,24 +451,26 @@ image\tiff\libtiff\TIFFCleanup(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.thandle_t` | — |
-| `arg4` | `c.TIFFReadWriteProc` | — |
-| `arg5` | `c.TIFFReadWriteProc` | — |
-| `arg6` | `c.TIFFSeekProc` | — |
-| `arg7` | `c.TIFFCloseProc` | — |
-| `arg8` | `c.TIFFSizeProc` | — |
-| `arg9` | `c.TIFFMapFileProc` | — |
-| `arg10` | `c.TIFFUnmapFileProc` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `thandle_t` | — |
+| `arg4` | `TIFFReadWriteProc` | — |
+| `arg5` | `TIFFReadWriteProc` | — |
+| `arg6` | `TIFFSeekProc` | — |
+| `arg7` | `TIFFCloseProc` | — |
+| `arg8` | `TIFFSizeProc` | — |
+| `arg9` | `TIFFMapFileProc` | — |
+| `arg10` | `TIFFUnmapFileProc` | — |
+
+**Тип результата LMX:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFClientOpen ( const char * , const char * , thandle_t , TIFFReadWriteProc , TIFFReadWriteProc , TIFFSeekProc , TIFFCloseProc , TIFFSizeProc , TIFFMapFileProc , TIFFUnmapFileProc )
 ```
 
-**Native result:** `TIFF *`.
+**Нативный результат:** `TIFF *`.
 
-**Форма вызова [`TIFFClientOpen`](../image.lm2#L71054):**
+**Форма вызова [`TIFFClientOpen`](../image.lm2#L80790):**
 
 ```lm2
 image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10)
@@ -468,25 +490,27 @@ image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.thandle_t` | — |
-| `arg4` | `c.TIFFReadWriteProc` | — |
-| `arg5` | `c.TIFFReadWriteProc` | — |
-| `arg6` | `c.TIFFSeekProc` | — |
-| `arg7` | `c.TIFFCloseProc` | — |
-| `arg8` | `c.TIFFSizeProc` | — |
-| `arg9` | `c.TIFFMapFileProc` | — |
-| `arg10` | `c.TIFFUnmapFileProc` | — |
-| `opts` | `@c.TIFFOpenOptions` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `thandle_t` | — |
+| `arg4` | `TIFFReadWriteProc` | — |
+| `arg5` | `TIFFReadWriteProc` | — |
+| `arg6` | `TIFFSeekProc` | — |
+| `arg7` | `TIFFCloseProc` | — |
+| `arg8` | `TIFFSizeProc` | — |
+| `arg9` | `TIFFMapFileProc` | — |
+| `arg10` | `TIFFUnmapFileProc` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+
+**Тип результата LMX:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFClientOpenExt ( const char * , const char * , thandle_t , TIFFReadWriteProc , TIFFReadWriteProc , TIFFSeekProc , TIFFCloseProc , TIFFSizeProc , TIFFMapFileProc , TIFFUnmapFileProc , TIFFOpenOptions * opts )
 ```
 
-**Native result:** `TIFF *`.
+**Нативный результат:** `TIFF *`.
 
-**Форма вызова [`TIFFClientOpenExt`](../image.lm2#L71084):**
+**Форма вызова [`TIFFClientOpenExt`](../image.lm2#L80820):**
 
 ```lm2
 image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_opts)
@@ -506,7 +530,9 @@ image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `thandle_t`.
 
 ```c
 extern thandle_t TIFFClientdata ( TIFF * )
@@ -514,9 +540,9 @@ extern thandle_t TIFFClientdata ( TIFF * )
 
 Вернуть клиентские данные открытого файла.
 
-**Native result:** `thandle_t`.
+**Нативный результат:** `thandle_t`.
 
-**Форма вызова [`TIFFClientdata`](../image.lm2#L72487):**
+**Форма вызова [`TIFFClientdata`](../image.lm2#L82346):**
 
 ```lm2
 image\tiff\libtiff\TIFFClientdata(input_arg1)
@@ -534,7 +560,7 @@ image\tiff\libtiff\TIFFClientdata(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | pointer TIFF. |
+| `tif` | `@TIFF` | pointer TIFF. |
 
 ```c
 extern void TIFFClose ( TIFF * tif )
@@ -545,9 +571,9 @@ extern void TIFFClose ( TIFF * tif )
 TIFFClose закрывает файл, который ранее был открыт с помощью TIFFOpen().
 Все буферизованные данные сбрасываются в файл, включая содержимое текущего каталога (если оно изменено); и все ресурсы будут восстановлены.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFClose`](../image.lm2#L72793):**
+**Форма вызова [`TIFFClose`](../image.lm2#L82515):**
 
 ```lm2
 image\tiff\libtiff\TIFFClose(input_tif)
@@ -565,9 +591,11 @@ image\tiff\libtiff\TIFFClose(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.uint16_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFComputeStrip ( TIFF * , uint32_t , uint16_t )
@@ -575,9 +603,9 @@ extern uint32_t TIFFComputeStrip ( TIFF * , uint32_t , uint16_t )
 
 Вычислите, в какой полосе находится значение (строка, выборка).
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`TIFFComputeStrip`](../image.lm2#L71707):**
+**Форма вызова [`TIFFComputeStrip`](../image.lm2#L81763):**
 
 ```lm2
 image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
@@ -595,11 +623,13 @@ image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `x` | `c.uint32_t` | — |
-| `y` | `c.uint32_t` | — |
-| `z` | `c.uint32_t` | — |
-| `s` | `c.uint16_t` | — |
+| `tif` | `@TIFF` | — |
+| `x` | `uint32_t` | — |
+| `y` | `uint32_t` | — |
+| `z` | `uint32_t` | — |
+| `s` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFComputeTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
@@ -607,9 +637,9 @@ extern uint32_t TIFFComputeTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_
 
 Вычислите, в какой плитке находится значение (x,y,z,s).
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`TIFFComputeTile`](../image.lm2#L71726):**
+**Форма вызова [`TIFFComputeTile`](../image.lm2#L81875):**
 
 ```lm2
 image\tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
@@ -627,16 +657,18 @@ image\tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFFieldArray_f60bcc592c` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `@const_TIFFFieldArray` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFCreateCustomDirectory ( TIFF * , const TIFFFieldArray * )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFCreateCustomDirectory`](../image.lm2#L71433):**
+**Форма вызова [`TIFFCreateCustomDirectory`](../image.lm2#L81328):**
 
 ```lm2
 image\tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
@@ -656,7 +688,9 @@ image\tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFCreateDirectory ( TIFF * )
@@ -666,9 +700,9 @@ extern int TIFFCreateDirectory ( TIFF * )
 
 Вновь созданный каталог не будет существовать в файле до тех пор, пока не будет вызвана TIFFWriteDirectory(), TIFFFlush() или TIFFClose().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFCreateDirectory`](../image.lm2#L72543):**
+**Форма вызова [`TIFFCreateDirectory`](../image.lm2#L82201):**
 
 ```lm2
 image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
@@ -686,15 +720,17 @@ image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFCreateEXIFDirectory ( TIFF * )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFCreateEXIFDirectory`](../image.lm2#L72548):**
+**Форма вызова [`TIFFCreateEXIFDirectory`](../image.lm2#L82206):**
 
 ```lm2
 image\tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
@@ -714,7 +750,9 @@ image\tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFCreateGPSDirectory ( TIFF * )
@@ -722,9 +760,9 @@ extern int TIFFCreateGPSDirectory ( TIFF * )
 
 Создает каталог EXIF GPS custom.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFCreateGPSDirectory`](../image.lm2#L72554):**
+**Форма вызова [`TIFFCreateGPSDirectory`](../image.lm2#L82212):**
 
 ```lm2
 image\tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
@@ -742,7 +780,9 @@ image\tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFCurrentDirOffset ( TIFF * )
@@ -750,9 +790,9 @@ extern uint64_t TIFFCurrentDirOffset ( TIFF * )
 
 Возвращает offset файла текущего каталога.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`TIFFCurrentDirOffset`](../image.lm2#L72525):**
+**Форма вызова [`TIFFCurrentDirOffset`](../image.lm2#L82384):**
 
 ```lm2
 image\tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
@@ -770,7 +810,9 @@ image\tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `tdir_t`.
 
 ```c
 extern tdir_t TIFFCurrentDirectory ( TIFF * )
@@ -778,9 +820,9 @@ extern tdir_t TIFFCurrentDirectory ( TIFF * )
 
 Возвращает index текущего каталога.
 
-**Native result:** `tdir_t`.
+**Нативный результат:** `tdir_t`.
 
-**Форма вызова [`TIFFCurrentDirectory`](../image.lm2#L72471):**
+**Форма вызова [`TIFFCurrentDirectory`](../image.lm2#L82330):**
 
 ```lm2
 image\tiff\libtiff\TIFFCurrentDirectory(input_arg1)
@@ -798,7 +840,9 @@ image\tiff\libtiff\TIFFCurrentDirectory(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFCurrentRow ( TIFF * )
@@ -806,9 +850,9 @@ extern uint32_t TIFFCurrentRow ( TIFF * )
 
 Возвращает текущую строку, читаемую/записываемую.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`TIFFCurrentRow`](../image.lm2#L72497):**
+**Форма вызова [`TIFFCurrentRow`](../image.lm2#L82356):**
 
 ```lm2
 image\tiff\libtiff\TIFFCurrentRow(input_arg1)
@@ -826,7 +870,9 @@ image\tiff\libtiff\TIFFCurrentRow(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFCurrentStrip ( TIFF * )
@@ -834,9 +880,9 @@ extern uint32_t TIFFCurrentStrip ( TIFF * )
 
 Возвратная токовая полоса.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`TIFFCurrentStrip`](../image.lm2#L72503):**
+**Форма вызова [`TIFFCurrentStrip`](../image.lm2#L82362):**
 
 ```lm2
 image\tiff\libtiff\TIFFCurrentStrip(input_arg1)
@@ -854,7 +900,9 @@ image\tiff\libtiff\TIFFCurrentStrip(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFCurrentTile ( TIFF * tif )
@@ -862,9 +910,9 @@ extern uint32_t TIFFCurrentTile ( TIFF * tif )
 
 Вернуть текущую плитку.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`TIFFCurrentTile`](../image.lm2#L72710):**
+**Форма вызова [`TIFFCurrentTile`](../image.lm2#L82455):**
 
 ```lm2
 image\tiff\libtiff\TIFFCurrentTile(input_tif)
@@ -882,7 +930,9 @@ image\tiff\libtiff\TIFFCurrentTile(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.TIFFDataType` | — |
+| `arg1` | `TIFFDataType` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFDataWidth ( TIFFDataType )
@@ -892,9 +942,9 @@ extern int TIFFDataWidth ( TIFFDataType )
 
 Возвращаемый размер TIFFDataType в файле TIFF в byte
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFDataWidth`](../image.lm2#L70861):**
+**Форма вызова [`TIFFDataWidth`](../image.lm2#L80481):**
 
 ```lm2
 image\tiff\libtiff\TIFFDataWidth(input_arg1)
@@ -912,8 +962,10 @@ image\tiff\libtiff\TIFFDataWidth(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `request` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `request` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFDefaultStripSize ( TIFF * tif , uint32_t request )
@@ -921,9 +973,9 @@ extern uint32_t TIFFDefaultStripSize ( TIFF * tif , uint32_t request )
 
 Вычислите размер полосы по умолчанию на основе характеристик изображения и запрошенного значения. Если запрос <1, то размер полосы выбираем согласно определенной эвристике.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`TIFFDefaultStripSize`](../image.lm2#L71636):**
+**Форма вызова [`TIFFDefaultStripSize`](../image.lm2#L81509):**
 
 ```lm2
 image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
@@ -941,9 +993,9 @@ image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `@c.uint32_t` | — |
-| `arg3` | `@c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `@uint32_t` | — |
+| `arg3` | `@uint32_t` | — |
 
 ```c
 extern void TIFFDefaultTileSize ( TIFF * , uint32_t * , uint32_t * )
@@ -951,9 +1003,9 @@ extern void TIFFDefaultTileSize ( TIFF * , uint32_t * , uint32_t * )
 
 Вычислите размер плитки по умолчанию на основе характеристик изображения и запрошенного значения. Если запрос <1, то мы выбираем размер согласно определенной эвристике.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFDefaultTileSize`](../image.lm2#L72225):**
+**Форма вызова [`TIFFDefaultTileSize`](../image.lm2#L81343):**
 
 ```lm2
 image\tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
@@ -971,7 +1023,9 @@ image\tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFDeferStrileArrayWriting ( TIFF * )
@@ -986,9 +1040,9 @@ TIFFOpen() [ TIFFCreateDirectory(tif) ] Установить field с вызов
 
 Возвращает 1 в случае успеха и 0 в противном случае.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFDeferStrileArrayWriting`](../image.lm2#L72563):**
+**Форма вызова [`TIFFDeferStrileArrayWriting`](../image.lm2#L82221):**
 
 ```lm2
 image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
@@ -1006,8 +1060,8 @@ image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -1016,7 +1070,7 @@ image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
 extern void TIFFError ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 2 , 3 ) ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `TIFFError`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1032,9 +1086,9 @@ extern void TIFFError ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( _
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.thandle_t` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `thandle_t` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -1043,7 +1097,7 @@ extern void TIFFError ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( _
 extern void TIFFErrorExt ( thandle_t , const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 3 , 4 ) ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `TIFFErrorExt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1059,9 +1113,9 @@ extern void TIFFErrorExt ( thandle_t , const char * , const char * , ... ) TIFF_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -1070,7 +1124,7 @@ extern void TIFFErrorExt ( thandle_t , const char * , const char * , ... ) TIFF_
 extern void TIFFErrorExtR ( TIFF * , const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 3 , 4 ) ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `TIFFErrorExtR`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1087,16 +1141,18 @@ extern void TIFFErrorExtR ( TIFF * , const char * , const char * , ... ) TIFF_AT
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFFdOpen ( int , const char * , const char * )
 ```
 
-**Native result:** `TIFF *`.
+**Нативный результат:** `TIFF *`.
 
-**Форма вызова [`TIFFFdOpen`](../image.lm2#L71202):**
+**Форма вызова [`TIFFFdOpen`](../image.lm2#L80893):**
 
 ```lm2
 image\tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
@@ -1117,17 +1173,19 @@ image\tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `opts` | `@c.TIFFOpenOptions` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `const_char_ptr` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+
+**Тип результата LMX:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFFdOpenExt ( int , const char * , const char * , TIFFOpenOptions * opts )
 ```
 
-**Native result:** `TIFF *`.
+**Нативный результат:** `TIFF *`.
 
-**Форма вызова [`TIFFFdOpenExt`](../image.lm2#L71218):**
+**Форма вызова [`TIFFFdOpenExt`](../image.lm2#L80909):**
 
 ```lm2
 image\tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
@@ -1147,15 +1205,17 @@ image\tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**Тип результата LMX:** `TIFFDataType`.
 
 ```c
 extern TIFFDataType TIFFFieldDataType ( const TIFFField * )
 ```
 
-**Native result:** `TIFFDataType`.
+**Нативный результат:** `TIFFDataType`.
 
-**Форма вызова [`TIFFFieldDataType`](../image.lm2#L70911):**
+**Форма вызова [`TIFFFieldDataType`](../image.lm2#L82552):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldDataType(input_arg1)
@@ -1175,15 +1235,17 @@ image\tiff\libtiff\TIFFFieldDataType(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFFieldIsAnonymous ( const TIFFField * )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFFieldIsAnonymous`](../image.lm2#L70938):**
+**Форма вызова [`TIFFFieldIsAnonymous`](../image.lm2#L82570):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
@@ -1203,15 +1265,17 @@ image\tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * TIFFFieldName ( const TIFFField * )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`TIFFFieldName`](../image.lm2#L70920):**
+**Форма вызова [`TIFFFieldName`](../image.lm2#L82561):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldName(input_arg1)
@@ -1231,15 +1295,17 @@ image\tiff\libtiff\TIFFFieldName(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFFieldPassCount ( const TIFFField * )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFFieldPassCount`](../image.lm2#L70943):**
+**Форма вызова [`TIFFFieldPassCount`](../image.lm2#L82575):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldPassCount(input_arg1)
@@ -1259,15 +1325,17 @@ image\tiff\libtiff\TIFFFieldPassCount(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFFieldReadCount ( const TIFFField * )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFFieldReadCount`](../image.lm2#L70948):**
+**Форма вызова [`TIFFFieldReadCount`](../image.lm2#L82580):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldReadCount(input_arg1)
@@ -1287,7 +1355,9 @@ image\tiff\libtiff\TIFFFieldReadCount(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFFieldSetGetCountSize ( const TIFFField * )
@@ -1295,9 +1365,9 @@ extern int TIFFFieldSetGetCountSize ( const TIFFField * )
 
 Возвращает размер parameter count функций TIFFSetField() и TIFFGetField(), а также, если это необходимо: 0=none, 2=uint16_t, 4=uint32_t
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFFieldSetGetCountSize`](../image.lm2#L70955):**
+**Форма вызова [`TIFFFieldSetGetCountSize`](../image.lm2#L82587):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
@@ -1315,7 +1385,9 @@ image\tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFFieldSetGetSize ( const TIFFField * )
@@ -1323,9 +1395,9 @@ extern int TIFFFieldSetGetSize ( const TIFFField * )
 
 Возвращает размер внутренней памяти TIFFSetGetFieldType в byte. TIFFSetField() и TIFFGetField() должны предоставить соответствующий parameter. Заменяет внутренние function _TIFFDataSize() и _TIFFSetGetFieldSize() на доступную теперь внешнюю function TIFFFieldSetGetSize().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFFieldSetGetSize`](../image.lm2#L70963):**
+**Форма вызова [`TIFFFieldSetGetSize`](../image.lm2#L82595):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
@@ -1343,15 +1415,17 @@ image\tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFFieldTag ( const TIFFField * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`TIFFFieldTag`](../image.lm2#L70929):**
+**Форма вызова [`TIFFFieldTag`](../image.lm2#L82609):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldTag(input_arg1)
@@ -1371,16 +1445,18 @@ image\tiff\libtiff\TIFFFieldTag(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@const_TIFFField`.
 
 ```c
 extern const TIFFField * TIFFFieldWithName ( TIFF * , const char * )
 ```
 
-**Native result:** `const TIFFField *`.
+**Нативный результат:** `const TIFFField *`.
 
-**Форма вызова [`TIFFFieldWithName`](../image.lm2#L71459):**
+**Форма вызова [`TIFFFieldWithName`](../image.lm2#L81161):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
@@ -1400,16 +1476,18 @@ image\tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+
+**Тип результата LMX:** `@const_TIFFField`.
 
 ```c
 extern const TIFFField * TIFFFieldWithTag ( TIFF * , uint32_t )
 ```
 
-**Native result:** `const TIFFField *`.
+**Нативный результат:** `const TIFFField *`.
 
-**Форма вызова [`TIFFFieldWithTag`](../image.lm2#L71575):**
+**Форма вызова [`TIFFFieldWithTag`](../image.lm2#L81460):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
@@ -1429,15 +1507,17 @@ image\tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
+| `arg1` | `@const_TIFFField` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFFieldWriteCount ( const TIFFField * )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFFieldWriteCount`](../image.lm2#L70968):**
+**Форма вызова [`TIFFFieldWriteCount`](../image.lm2#L82600):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldWriteCount(input_arg1)
@@ -1457,7 +1537,9 @@ image\tiff\libtiff\TIFFFieldWriteCount(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * TIFFFileName ( TIFF * )
@@ -1465,9 +1547,9 @@ extern const char * TIFFFileName ( TIFF * )
 
 Вернуть имя открытого файла.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`TIFFFileName`](../image.lm2#L72461):**
+**Форма вызова [`TIFFFileName`](../image.lm2#L82183):**
 
 ```lm2
 image\tiff\libtiff\TIFFFileName(input_arg1)
@@ -1485,7 +1567,9 @@ image\tiff\libtiff\TIFFFileName(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFFileno ( TIFF * )
@@ -1493,9 +1577,9 @@ extern int TIFFFileno ( TIFF * )
 
 Возвращает descriptor ввода-вывода открытого файла.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFFileno`](../image.lm2#L72569):**
+**Форма вызова [`TIFFFileno`](../image.lm2#L82227):**
 
 ```lm2
 image\tiff\libtiff\TIFFFileno(input_arg1)
@@ -1513,15 +1597,17 @@ image\tiff\libtiff\TIFFFileno(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint16_t` | — |
+| `arg1` | `uint16_t` | — |
+
+**Тип результата LMX:** `@const_TIFFCodec`.
 
 ```c
 extern const TIFFCodec * TIFFFindCODEC ( uint16_t )
 ```
 
-**Native result:** `const TIFFCodec *`.
+**Нативный результат:** `const TIFFCodec *`.
 
-**Форма вызова [`TIFFFindCODEC`](../image.lm2#L70991):**
+**Форма вызова [`TIFFFindCODEC`](../image.lm2#L82716):**
 
 ```lm2
 image\tiff\libtiff\TIFFFindCODEC(input_arg1)
@@ -1541,17 +1627,19 @@ image\tiff\libtiff\TIFFFindCODEC(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.TIFFDataType` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `TIFFDataType` | — |
+
+**Тип результата LMX:** `@const_TIFFField`.
 
 ```c
 extern const TIFFField * TIFFFindField ( TIFF * , uint32_t , TIFFDataType )
 ```
 
-**Native result:** `const TIFFField *`.
+**Нативный результат:** `const TIFFField *`.
 
-**Форма вызова [`TIFFFindField`](../image.lm2#L71692):**
+**Форма вызова [`TIFFFindField`](../image.lm2#L81565):**
 
 ```lm2
 image\tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
@@ -1571,7 +1659,9 @@ image\tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFFlush ( TIFF * tif )
@@ -1579,9 +1669,9 @@ extern int TIFFFlush ( TIFF * tif )
 
 Библиотека TIFF.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFFlush`](../image.lm2#L72763):**
+**Форма вызова [`TIFFFlush`](../image.lm2#L82403):**
 
 ```lm2
 image\tiff\libtiff\TIFFFlush(input_tif)
@@ -1599,7 +1689,9 @@ image\tiff\libtiff\TIFFFlush(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFFlushData ( TIFF * tif )
@@ -1610,9 +1702,9 @@ extern int TIFFFlushData ( TIFF * tif )
 Фрэнк Вармердам'2000: Я изменил это, чтобы возвращать 1, если TIFF_BEENWRITING не установлен, так что TIFFFlush() продолжит запись каталога.
 В документации говорится, что возврат 1 является индикатором ошибки, но отсутствие записи не является ошибкой.  Надеюсь, это не создаст проблем для других людей.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFFlushData`](../image.lm2#L72769):**
+**Форма вызова [`TIFFFlushData`](../image.lm2#L82409):**
 
 ```lm2
 image\tiff\libtiff\TIFFFlushData(input_tif)
@@ -1630,7 +1722,9 @@ image\tiff\libtiff\TIFFFlushData(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFForceStrileArrayWriting ( TIFF * )
@@ -1643,9 +1737,9 @@ TIFFOpen() [ TIFFCreateDirectory(tif) ] Установить field с вызов
 
 Возвращает 1 в случае успеха и 0 в противном случае.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFForceStrileArrayWriting`](../image.lm2#L72577):**
+**Форма вызова [`TIFFForceStrileArrayWriting`](../image.lm2#L82235):**
 
 ```lm2
 image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
@@ -1663,7 +1757,7 @@ image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
 
 ```c
 extern void TIFFFreeDirectory ( TIFF * )
@@ -1671,9 +1765,9 @@ extern void TIFFFreeDirectory ( TIFF * )
 
 Освободите storage, связанное с каталогом.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFFreeDirectory`](../image.lm2#L72671):**
+**Форма вызова [`TIFFFreeDirectory`](../image.lm2#L82393):**
 
 ```lm2
 image\tiff\libtiff\TIFFFreeDirectory(input_arg1)
@@ -1693,13 +1787,15 @@ image\tiff\libtiff\TIFFFreeDirectory(input_arg1)
 |---|---|---|
 | `arg1` | `int` | — |
 
+**Тип результата LMX:** `const_uchar_ptr`.
+
 ```c
 extern const unsigned char * TIFFGetBitRevTable ( int )
 ```
 
-**Native result:** `const unsigned char *`.
+**Нативный результат:** `const unsigned char *`.
 
-**Форма вызова [`TIFFGetBitRevTable`](../image.lm2#L71012):**
+**Форма вызова [`TIFFGetBitRevTable`](../image.lm2#L80734):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
@@ -1719,16 +1815,18 @@ image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * TIFFGetClientInfo ( TIFF * , const char * )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`TIFFGetClientInfo`](../image.lm2#L71482):**
+**Форма вызова [`TIFFGetClientInfo`](../image.lm2#L81150):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
@@ -1748,7 +1846,9 @@ image\tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `TIFFCloseProc`.
 
 ```c
 extern TIFFCloseProc TIFFGetCloseProc ( TIFF * )
@@ -1756,9 +1856,9 @@ extern TIFFCloseProc TIFFGetCloseProc ( TIFF * )
 
 Возвращает pointer на method закрытия файла.
 
-**Native result:** `TIFFCloseProc`.
+**Нативный результат:** `TIFFCloseProc`.
 
-**Форма вызова [`TIFFGetCloseProc`](../image.lm2#L72395):**
+**Форма вызова [`TIFFGetCloseProc`](../image.lm2#L82117):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetCloseProc(input_arg1)
@@ -1776,6 +1876,8 @@ image\tiff\libtiff\TIFFGetCloseProc(input_arg1)
 
 Без аргументов.
 
+**Тип результата LMX:** `@TIFFCodec`.
+
 ```c
 extern TIFFCodec * TIFFGetConfiguredCODECs ( void )
 ```
@@ -1784,7 +1886,7 @@ extern TIFFCodec * TIFFGetConfiguredCODECs ( void )
 
 **Результат:** возвращает array record TIFFCodec (последняя record должна быть NULL) или NULL, если function не удалась.
 
-**Форма вызова [`TIFFGetConfiguredCODECs`](../image.lm2#L72376):**
+**Форма вызова [`TIFFGetConfiguredCODECs`](../image.lm2#L82098):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetConfiguredCODECs()
@@ -1802,17 +1904,19 @@ image\tiff\libtiff\TIFFGetConfiguredCODECs()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tag` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `tag` | `uint32_t` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFGetField ( TIFF * tif , uint32_t tag , ... )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `TIFFGetField`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1828,17 +1932,19 @@ extern int TIFFGetField ( TIFF * tif , uint32_t tag , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tag` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `tag` | `uint32_t` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFGetFieldDefaulted ( TIFF * tif , uint32_t tag , ... )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `TIFFGetFieldDefaulted`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1854,7 +1960,9 @@ extern int TIFFGetFieldDefaulted ( TIFF * tif , uint32_t tag , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `TIFFMapFileProc`.
 
 ```c
 extern TIFFMapFileProc TIFFGetMapFileProc ( TIFF * )
@@ -1862,9 +1970,9 @@ extern TIFFMapFileProc TIFFGetMapFileProc ( TIFF * )
 
 Возвращает pointer на method отображения memory.
 
-**Native result:** `TIFFMapFileProc`.
+**Нативный результат:** `TIFFMapFileProc`.
 
-**Форма вызова [`TIFFGetMapFileProc`](../image.lm2#L72405):**
+**Форма вызова [`TIFFGetMapFileProc`](../image.lm2#L82127):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetMapFileProc(input_arg1)
@@ -1882,15 +1990,17 @@ image\tiff\libtiff\TIFFGetMapFileProc(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFGetMaxCompressionRatio ( TIFF * tif )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`TIFFGetMaxCompressionRatio`](../image.lm2#L72719):**
+**Форма вызова [`TIFFGetMaxCompressionRatio`](../image.lm2#L82464):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
@@ -1910,7 +2020,9 @@ image\tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFGetMode ( TIFF * )
@@ -1918,9 +2030,9 @@ extern int TIFFGetMode ( TIFF * )
 
 Вернитесь в режим чтения/записи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFGetMode`](../image.lm2#L72583):**
+**Форма вызова [`TIFFGetMode`](../image.lm2#L82241):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetMode(input_arg1)
@@ -1938,7 +2050,9 @@ image\tiff\libtiff\TIFFGetMode(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `TIFFReadWriteProc`.
 
 ```c
 extern TIFFReadWriteProc TIFFGetReadProc ( TIFF * )
@@ -1946,9 +2060,9 @@ extern TIFFReadWriteProc TIFFGetReadProc ( TIFF * )
 
 Возвращает pointer на method чтения файла.
 
-**Native result:** `TIFFReadWriteProc`.
+**Нативный результат:** `TIFFReadWriteProc`.
 
-**Форма вызова [`TIFFGetReadProc`](../image.lm2#L72415):**
+**Форма вызова [`TIFFGetReadProc`](../image.lm2#L82137):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetReadProc(input_arg1)
@@ -1966,7 +2080,9 @@ image\tiff\libtiff\TIFFGetReadProc(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `TIFFSeekProc`.
 
 ```c
 extern TIFFSeekProc TIFFGetSeekProc ( TIFF * )
@@ -1974,9 +2090,9 @@ extern TIFFSeekProc TIFFGetSeekProc ( TIFF * )
 
 Возвращает pointer на method поиска файла.
 
-**Native result:** `TIFFSeekProc`.
+**Нативный результат:** `TIFFSeekProc`.
 
-**Форма вызова [`TIFFGetSeekProc`](../image.lm2#L72431):**
+**Форма вызова [`TIFFGetSeekProc`](../image.lm2#L82153):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetSeekProc(input_arg1)
@@ -1994,7 +2110,9 @@ image\tiff\libtiff\TIFFGetSeekProc(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `TIFFSizeProc`.
 
 ```c
 extern TIFFSizeProc TIFFGetSizeProc ( TIFF * )
@@ -2002,9 +2120,9 @@ extern TIFFSizeProc TIFFGetSizeProc ( TIFF * )
 
 Возвращает pointer на method запроса размера файла.
 
-**Native result:** `TIFFSizeProc`.
+**Нативный результат:** `TIFFSizeProc`.
 
-**Форма вызова [`TIFFGetSizeProc`](../image.lm2#L72441):**
+**Форма вызова [`TIFFGetSizeProc`](../image.lm2#L82163):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
@@ -2022,8 +2140,10 @@ image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strile` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFGetStrileByteCount ( TIFF * tif , uint32_t strile )
@@ -2031,9 +2151,9 @@ extern uint64_t TIFFGetStrileByteCount ( TIFF * tif , uint32_t strile )
 
 Возвращает значение array TileByteCounts/StripByteCounts для указанного тайла/строки.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`TIFFGetStrileByteCount`](../image.lm2#L71648):**
+**Форма вызова [`TIFFGetStrileByteCount`](../image.lm2#L81521):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
@@ -2051,9 +2171,11 @@ image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strile` | `uint32_t` | — |
 | `pbErr` | `@int` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFGetStrileByteCountWithErr ( TIFF * tif , uint32_t strile , int * pbErr )
@@ -2061,9 +2183,9 @@ extern uint64_t TIFFGetStrileByteCountWithErr ( TIFF * tif , uint32_t strile , i
 
 Возвращает значение array TileByteCounts/StripByteCounts для указанного тайла/строки.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`TIFFGetStrileByteCountWithErr`](../image.lm2#L72033):**
+**Форма вызова [`TIFFGetStrileByteCountWithErr`](../image.lm2#L81707):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pbErr)
@@ -2081,8 +2203,10 @@ image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pb
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strile` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFGetStrileOffset ( TIFF * tif , uint32_t strile )
@@ -2090,9 +2214,9 @@ extern uint64_t TIFFGetStrileOffset ( TIFF * tif , uint32_t strile )
 
 Возвращает значение array TileOffsets/StripOffsets для указанного тайла/полосы.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`TIFFGetStrileOffset`](../image.lm2#L71655):**
+**Форма вызова [`TIFFGetStrileOffset`](../image.lm2#L81528):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
@@ -2110,9 +2234,11 @@ image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strile` | `uint32_t` | — |
 | `pbErr` | `@int` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFGetStrileOffsetWithErr ( TIFF * tif , uint32_t strile , int * pbErr )
@@ -2120,9 +2246,9 @@ extern uint64_t TIFFGetStrileOffsetWithErr ( TIFF * tif , uint32_t strile , int 
 
 Возвращает значение array TileOffsets/StripOffsets для указанного тайла/полосы.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`TIFFGetStrileOffsetWithErr`](../image.lm2#L72041):**
+**Форма вызова [`TIFFGetStrileOffsetWithErr`](../image.lm2#L81715):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr)
@@ -2140,7 +2266,9 @@ image\tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFGetTagListCount ( TIFF * )
@@ -2152,9 +2280,9 @@ extern int TIFFGetTagListCount ( TIFF * )
 
 Различные процедуры поддерживают внешнее расширение набора тегов и другие возможности расширения приложения.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFGetTagListCount`](../image.lm2#L72589):**
+**Форма вызова [`TIFFGetTagListCount`](../image.lm2#L82247):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetTagListCount(input_arg1)
@@ -2172,16 +2300,18 @@ image\tiff\libtiff\TIFFGetTagListCount(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
 | `tag_index` | `int` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFGetTagListEntry ( TIFF * , int tag_index )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`TIFFGetTagListEntry`](../image.lm2#L72086):**
+**Форма вызова [`TIFFGetTagListEntry`](../image.lm2#L81192):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
@@ -2201,7 +2331,9 @@ image\tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `TIFFUnmapFileProc`.
 
 ```c
 extern TIFFUnmapFileProc TIFFGetUnmapFileProc ( TIFF * )
@@ -2209,9 +2341,9 @@ extern TIFFUnmapFileProc TIFFGetUnmapFileProc ( TIFF * )
 
 Возвращает pointer на method разображения memory.
 
-**Native result:** `TIFFUnmapFileProc`.
+**Нативный результат:** `TIFFUnmapFileProc`.
 
-**Форма вызова [`TIFFGetUnmapFileProc`](../image.lm2#L72451):**
+**Форма вызова [`TIFFGetUnmapFileProc`](../image.lm2#L82173):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
@@ -2229,13 +2361,15 @@ image\tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 extern const char * TIFFGetVersion ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`TIFFGetVersion`](../image.lm2#L72365):**
+**Форма вызова [`TIFFGetVersion`](../image.lm2#L82087):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetVersion()
@@ -2255,7 +2389,9 @@ image\tiff\libtiff\TIFFGetVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `TIFFReadWriteProc`.
 
 ```c
 extern TIFFReadWriteProc TIFFGetWriteProc ( TIFF * )
@@ -2263,9 +2399,9 @@ extern TIFFReadWriteProc TIFFGetWriteProc ( TIFF * )
 
 Возвращает pointer на method записи файла.
 
-**Native result:** `TIFFReadWriteProc`.
+**Нативный результат:** `TIFFReadWriteProc`.
 
-**Форма вызова [`TIFFGetWriteProc`](../image.lm2#L72421):**
+**Форма вызова [`TIFFGetWriteProc`](../image.lm2#L82143):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetWriteProc(input_arg1)
@@ -2283,7 +2419,9 @@ image\tiff\libtiff\TIFFGetWriteProc(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFIsBigEndian ( TIFF * )
@@ -2291,9 +2429,9 @@ extern int TIFFIsBigEndian ( TIFF * )
 
 Возвращает ненулевое значение, если данный файл был записан в порядке обратного байта.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFIsBigEndian`](../image.lm2#L72595):**
+**Форма вызова [`TIFFIsBigEndian`](../image.lm2#L82253):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsBigEndian(input_arg1)
@@ -2311,7 +2449,9 @@ image\tiff\libtiff\TIFFIsBigEndian(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFIsBigTIFF ( TIFF * )
@@ -2319,9 +2459,9 @@ extern int TIFFIsBigTIFF ( TIFF * )
 
 Возвращает ненулевое значение, если данный файл имеет стиль BigTIFF.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFIsBigTIFF`](../image.lm2#L72601):**
+**Форма вызова [`TIFFIsBigTIFF`](../image.lm2#L82259):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsBigTIFF(input_arg1)
@@ -2339,7 +2479,9 @@ image\tiff\libtiff\TIFFIsBigTIFF(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFIsByteSwapped ( TIFF * )
@@ -2347,9 +2489,9 @@ extern int TIFFIsByteSwapped ( TIFF * )
 
 Возвращайте ненулевое значение, если в файле есть данные с перестановкой byte.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFIsByteSwapped`](../image.lm2#L72607):**
+**Форма вызова [`TIFFIsByteSwapped`](../image.lm2#L82265):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
@@ -2367,7 +2509,9 @@ image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint16_t` | — |
+| `arg1` | `uint16_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFIsCODECConfigured ( uint16_t )
@@ -2377,7 +2521,7 @@ extern int TIFFIsCODECConfigured ( uint16_t )
 
 **Результат:** возвращает 1, если кодек настроен и работает. В противном случае будет возвращен 0.
 
-**Форма вызова [`TIFFIsCODECConfigured`](../image.lm2#L71002):**
+**Форма вызова [`TIFFIsCODECConfigured`](../image.lm2#L82707):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
@@ -2395,7 +2539,9 @@ image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFIsMSB2LSB ( TIFF * )
@@ -2403,9 +2549,9 @@ extern int TIFFIsMSB2LSB ( TIFF * )
 
 Возвращает ненулевое значение, если данные возвращаются в порядке bit от MSB до LSB.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFIsMSB2LSB`](../image.lm2#L72613):**
+**Форма вызова [`TIFFIsMSB2LSB`](../image.lm2#L82271):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
@@ -2423,7 +2569,9 @@ image\tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFIsTiled ( TIFF * )
@@ -2431,9 +2579,9 @@ extern int TIFFIsTiled ( TIFF * )
 
 Возвращает ненулевое значение, если файл организован в виде плиток; ноль, если они организованы в виде полос.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFIsTiled`](../image.lm2#L72619):**
+**Форма вызова [`TIFFIsTiled`](../image.lm2#L82277):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsTiled(input_arg1)
@@ -2451,7 +2599,9 @@ image\tiff\libtiff\TIFFIsTiled(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFIsUpSampled ( TIFF * )
@@ -2459,9 +2609,9 @@ extern int TIFFIsUpSampled ( TIFF * )
 
 Возвращайте ненулевое значение, если данные возвращаются с повышенной выборкой.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFIsUpSampled`](../image.lm2#L72625):**
+**Форма вызова [`TIFFIsUpSampled`](../image.lm2#L82283):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsUpSampled(input_arg1)
@@ -2479,7 +2629,9 @@ image\tiff\libtiff\TIFFIsUpSampled(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFLastDirectory ( TIFF * )
@@ -2487,9 +2639,9 @@ extern int TIFFLastDirectory ( TIFF * )
 
 Возвращает указание того, находимся ли мы в последнем каталоге файла.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFLastDirectory`](../image.lm2#L72631):**
+**Форма вызова [`TIFFLastDirectory`](../image.lm2#L82289):**
 
 ```lm2
 image\tiff\libtiff\TIFFLastDirectory(input_arg1)
@@ -2507,17 +2659,19 @@ image\tiff\libtiff\TIFFLastDirectory(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFFieldInfo_1f27288140` | — |
-| `arg3` | `c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `const_TIFFFieldInfo_array` | — |
+| `arg3` | `uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFMergeFieldInfo ( TIFF * , const TIFFFieldInfo [ ] , uint32_t )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFMergeFieldInfo`](../image.lm2#L71447):**
+**Форма вызова [`TIFFMergeFieldInfo`](../image.lm2#L81126):**
 
 ```lm2
 image\tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
@@ -2537,7 +2691,9 @@ image\tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `tdir_t`.
 
 ```c
 extern tdir_t TIFFNumberOfDirectories ( TIFF * )
@@ -2545,9 +2701,9 @@ extern tdir_t TIFFNumberOfDirectories ( TIFF * )
 
 Подсчитайте количество каталогов в файле.
 
-**Native result:** `tdir_t`.
+**Нативный результат:** `tdir_t`.
 
-**Форма вызова [`TIFFNumberOfDirectories`](../image.lm2#L72477):**
+**Форма вызова [`TIFFNumberOfDirectories`](../image.lm2#L82336):**
 
 ```lm2
 image\tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
@@ -2565,7 +2721,9 @@ image\tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFNumberOfStrips ( TIFF * )
@@ -2573,9 +2731,9 @@ extern uint32_t TIFFNumberOfStrips ( TIFF * )
 
 Вычислите, сколько полосок в изображении.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`TIFFNumberOfStrips`](../image.lm2#L72509):**
+**Форма вызова [`TIFFNumberOfStrips`](../image.lm2#L82368):**
 
 ```lm2
 image\tiff\libtiff\TIFFNumberOfStrips(input_arg1)
@@ -2593,7 +2751,9 @@ image\tiff\libtiff\TIFFNumberOfStrips(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t TIFFNumberOfTiles ( TIFF * )
@@ -2601,9 +2761,9 @@ extern uint32_t TIFFNumberOfTiles ( TIFF * )
 
 Вычислите, сколько плиток в изображении.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`TIFFNumberOfTiles`](../image.lm2#L72515):**
+**Форма вызова [`TIFFNumberOfTiles`](../image.lm2#L82374):**
 
 ```lm2
 image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
@@ -2621,8 +2781,10 @@ image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFOpen ( const char * , const char * )
@@ -2630,9 +2792,9 @@ extern TIFF * TIFFOpen ( const char * , const char * )
 
 Откройте файл TIFF для чтения/записи.
 
-**Native result:** `TIFF *`.
+**Нативный результат:** `TIFF *`.
 
-**Форма вызова [`TIFFOpen`](../image.lm2#L70981):**
+**Форма вызова [`TIFFOpen`](../image.lm2#L80724):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
@@ -2650,17 +2812,19 @@ image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `opts` | `@c.TIFFOpenOptions` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+
+**Тип результата LMX:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFOpenExt ( const char * , const char * , TIFFOpenOptions * opts )
 ```
 
-**Native result:** `TIFF *`.
+**Нативный результат:** `TIFF *`.
 
-**Форма вызова [`TIFFOpenExt`](../image.lm2#L71098):**
+**Форма вызова [`TIFFOpenExt`](../image.lm2#L80762):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
@@ -2680,13 +2844,15 @@ image\tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
 
 Без аргументов.
 
+**Тип результата LMX:** `@TIFFOpenOptions`.
+
 ```c
 extern TIFFOpenOptions * TIFFOpenOptionsAlloc ( void )
 ```
 
-**Native result:** `TIFFOpenOptions *`.
+**Нативный результат:** `TIFFOpenOptions *`.
 
-**Форма вызова [`TIFFOpenOptionsAlloc`](../image.lm2#L72384):**
+**Форма вызова [`TIFFOpenOptionsAlloc`](../image.lm2#L82106):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsAlloc()
@@ -2706,15 +2872,15 @@ image\tiff\libtiff\TIFFOpenOptionsAlloc()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFFOpenOptions` | — |
+| `arg1` | `@TIFFOpenOptions` | — |
 
 ```c
 extern void TIFFOpenOptionsFree ( TIFFOpenOptions * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFOpenOptionsFree`](../image.lm2#L72811):**
+**Форма вызова [`TIFFOpenOptionsFree`](../image.lm2#L82533):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
@@ -2734,17 +2900,17 @@ image\tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opts` | `@c.TIFFOpenOptions` | — |
-| `handler` | `c.TIFFErrorHandlerExtR` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+| `handler` | `TIFFErrorHandlerExtR` | — |
 | `errorhandler_user_data` | `@` | — |
 
 ```c
 extern void TIFFOpenOptionsSetErrorHandlerExtR ( TIFFOpenOptions * opts , TIFFErrorHandlerExtR handler , void * errorhandler_user_data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFOpenOptionsSetErrorHandlerExtR`](../image.lm2#L71290):**
+**Форма вызова [`TIFFOpenOptionsSetErrorHandlerExtR`](../image.lm2#L80981):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler input_errorhandler_user_data)
@@ -2764,8 +2930,8 @@ image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opts` | `@c.TIFFOpenOptions` | — |
-| `max_cumulated_mem_alloc` | `c.tmsize_t` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+| `max_cumulated_mem_alloc` | `tmsize_t` | — |
 
 ```c
 extern void TIFFOpenOptionsSetMaxCumulatedMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_cumulated_mem_alloc )
@@ -2773,9 +2939,9 @@ extern void TIFFOpenOptionsSetMaxCumulatedMemAlloc ( TIFFOpenOptions * opts , tm
 
 Определите ограничение в byte для совокупного выделения memory, выполняемого libtiff для данного handle TIFF. Если для max_cumulated_mem_alloc установлено значение 0, которое является значением по умолчанию, никакие другие ограничения базового _TIFFmalloc() или TIFFOpenOptionsSetMaxSingleMemAlloc() не будут применяться.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../image.lm2#L71316):**
+**Форма вызова [`TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../image.lm2#L81019):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_cumulated_mem_alloc)
@@ -2793,8 +2959,8 @@ image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opts` | `@c.TIFFOpenOptions` | — |
-| `max_single_mem_alloc` | `c.tmsize_t` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+| `max_single_mem_alloc` | `tmsize_t` | — |
 
 ```c
 extern void TIFFOpenOptionsSetMaxSingleMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_single_mem_alloc )
@@ -2802,9 +2968,9 @@ extern void TIFFOpenOptionsSetMaxSingleMemAlloc ( TIFFOpenOptions * opts , tmsiz
 
 Определите ограничение в byte для одного memory allocation, выполняемого libtiff. Если для max_single_mem_alloc установлено значение 0, которое является значением по умолчанию, никакие другие ограничения базового _TIFFmalloc() или TIFFOpenOptionsSetMaxCumulatedMemAlloc() применяться не будут.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFOpenOptionsSetMaxSingleMemAlloc`](../image.lm2#L71329):**
+**Форма вызова [`TIFFOpenOptionsSetMaxSingleMemAlloc`](../image.lm2#L81032):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_single_mem_alloc)
@@ -2822,7 +2988,7 @@ image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_sing
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opts` | `@c.TIFFOpenOptions` | — |
+| `opts` | `@TIFFOpenOptions` | — |
 | `warn_about_unknown_tags` | `int` | — |
 
 ```c
@@ -2831,9 +2997,9 @@ extern void TIFFOpenOptionsSetWarnAboutUnknownTags ( TIFFOpenOptions * opts , in
 
 Должно ли выдаваться предупреждение при обнаружении неизвестного тега. По умолчанию — FALSE, поскольку libtiff 4.7.1.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFOpenOptionsSetWarnAboutUnknownTags`](../image.lm2#L71341):**
+**Форма вызова [`TIFFOpenOptionsSetWarnAboutUnknownTags`](../image.lm2#L81005):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_about_unknown_tags)
@@ -2851,17 +3017,17 @@ image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opts` | `@c.TIFFOpenOptions` | — |
-| `handler` | `c.TIFFErrorHandlerExtR` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+| `handler` | `TIFFErrorHandlerExtR` | — |
 | `warnhandler_user_data` | `@` | — |
 
 ```c
 extern void TIFFOpenOptionsSetWarningHandlerExtR ( TIFFOpenOptions * opts , TIFFErrorHandlerExtR handler , void * warnhandler_user_data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFOpenOptionsSetWarningHandlerExtR`](../image.lm2#L71302):**
+**Форма вызова [`TIFFOpenOptionsSetWarningHandlerExtR`](../image.lm2#L80993):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler input_warnhandler_user_data)
@@ -2881,8 +3047,10 @@ image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_wchar_t_4dd29b6e23` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `const_wchar_t_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFOpenW ( const wchar_t * , const char * )
@@ -2890,9 +3058,9 @@ extern TIFF * TIFFOpenW ( const wchar_t * , const char * )
 
 Откройте файл TIFF с именем файла в Юникоде для чтения/записи.
 
-**Native result:** `TIFF *`.
+**Нативный результат:** `TIFF *`.
 
-**Форма вызова [`TIFFOpenW`](../image.lm2#L71111):**
+**Форма вызова [`TIFFOpenW`](../image.lm2#L80833):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
@@ -2910,17 +3078,19 @@ image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_wchar_t_4dd29b6e23` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `opts` | `@c.TIFFOpenOptions` | — |
+| `arg1` | `const_wchar_t_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+| `opts` | `@TIFFOpenOptions` | — |
+
+**Тип результата LMX:** `@TIFF`.
 
 ```c
 extern TIFF * TIFFOpenWExt ( const wchar_t * , const char * , TIFFOpenOptions * opts )
 ```
 
-**Native result:** `TIFF *`.
+**Нативный результат:** `TIFF *`.
 
-**Форма вызова [`TIFFOpenWExt`](../image.lm2#L71125):**
+**Форма вызова [`TIFFOpenWExt`](../image.lm2#L80847):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
@@ -2940,9 +3110,9 @@ image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `@c.FILE` | — |
-| `arg3` | `c.long` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `@FILE` | — |
+| `arg3` | `long` | — |
 
 ```c
 extern void TIFFPrintDirectory ( TIFF * , FILE * , long )
@@ -2950,9 +3120,9 @@ extern void TIFFPrintDirectory ( TIFF * , FILE * , long )
 
 Распечатайте содержимое текущего каталога в указанный файловый stream stdio.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFPrintDirectory`](../image.lm2#L72210):**
+**Форма вызова [`TIFFPrintDirectory`](../image.lm2#L81222):**
 
 ```lm2
 image\tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
@@ -2970,18 +3140,20 @@ image\tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFFRGBAImage` | — |
-| `arg2` | `@c.TIFF` | — |
+| `arg1` | `@TIFFRGBAImage` | — |
+| `arg2` | `@TIFF` | — |
 | `arg3` | `int` | — |
-| `arg4` | `c.lmx_knowledge_extra_libtiff_char_1024_2c57204fe6` | — |
+| `arg4` | `char_array_1024_parameter` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFRGBAImageBegin ( TIFFRGBAImage * , TIFF * , int , char [ 1024 ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFRGBAImageBegin`](../image.lm2#L71357):**
+**Форма вызова [`TIFFRGBAImageBegin`](../image.lm2#L81048):**
 
 ```lm2
 image\tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3001,15 +3173,15 @@ image\tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFFRGBAImage` | — |
+| `arg1` | `@TIFFRGBAImage` | — |
 
 ```c
 extern void TIFFRGBAImageEnd ( TIFFRGBAImage * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFRGBAImageEnd`](../image.lm2#L72820):**
+**Форма вызова [`TIFFRGBAImageEnd`](../image.lm2#L82542):**
 
 ```lm2
 image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
@@ -3029,18 +3201,20 @@ image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFFRGBAImage` | — |
-| `arg2` | `@c.uint32_t` | — |
-| `arg3` | `c.uint32_t` | — |
-| `arg4` | `c.uint32_t` | — |
+| `arg1` | `@TIFFRGBAImage` | — |
+| `arg2` | `@uint32_t` | — |
+| `arg3` | `uint32_t` | — |
+| `arg4` | `uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFRGBAImageGet ( TIFFRGBAImage * , uint32_t * , uint32_t , uint32_t )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFRGBAImageGet`](../image.lm2#L71373):**
+**Форма вызова [`TIFFRGBAImageGet`](../image.lm2#L81064):**
 
 ```lm2
 image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3060,16 +3234,18 @@ image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_char_1024_2c57204fe6` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `char_array_1024_parameter` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFRGBAImageOK ( TIFF * , char [ 1024 ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFRGBAImageOK`](../image.lm2#L71421):**
+**Форма вызова [`TIFFRGBAImageOK`](../image.lm2#L81112):**
 
 ```lm2
 image\tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
@@ -3089,15 +3265,17 @@ image\tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFRasterScanlineSize ( TIFF * tif )
 ```
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFRasterScanlineSize`](../image.lm2#L72680):**
+**Форма вызова [`TIFFRasterScanlineSize`](../image.lm2#L82425):**
 
 ```lm2
 image\tiff\libtiff\TIFFRasterScanlineSize(input_tif)
@@ -3117,7 +3295,9 @@ image\tiff\libtiff\TIFFRasterScanlineSize(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFRasterScanlineSize64 ( TIFF * tif )
@@ -3125,9 +3305,9 @@ extern uint64_t TIFFRasterScanlineSize64 ( TIFF * tif )
 
 Возвращает количество byte, необходимое для хранения полной декодированной и упакованной растровой строки (в отличие от размера ввода-вывода, возвращаемого TIFFScanlineSize, который может быть меньше, если данные хранятся в отдельных плоскостях).
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`TIFFRasterScanlineSize64`](../image.lm2#L72726):**
+**Форма вызова [`TIFFRasterScanlineSize64`](../image.lm2#L82471):**
 
 ```lm2
 image\tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
@@ -3145,16 +3325,18 @@ image\tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strip` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strip` | `uint32_t` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFRawStripSize ( TIFF * tif , uint32_t strip )
 ```
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFRawStripSize`](../image.lm2#L71666):**
+**Форма вызова [`TIFFRawStripSize`](../image.lm2#L81539):**
 
 ```lm2
 image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
@@ -3174,8 +3356,10 @@ image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strip` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strip` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFRawStripSize64 ( TIFF * tif , uint32_t strip )
@@ -3183,9 +3367,9 @@ extern uint64_t TIFFRawStripSize64 ( TIFF * tif , uint32_t strip )
 
 Вычислите # byte в необработанной полосе.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`TIFFRawStripSize64`](../image.lm2#L71678):**
+**Форма вызова [`TIFFRawStripSize64`](../image.lm2#L81551):**
 
 ```lm2
 image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
@@ -3203,9 +3387,11 @@ image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
 | `bp` | `@` | — |
-| `size` | `c.tmsize_t` | — |
+| `size` | `tmsize_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFReadBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
@@ -3213,9 +3399,9 @@ extern int TIFFReadBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
 
 Настройте buffer необработанных данных для подготовки к чтению полосы необработанных данных. Если buffer указан как ноль, то библиотека выделяет buffer соответствующего размера. В противном случае клиент должен гарантировать, что buffer достаточно велик для хранения любой отдельной полосы необработанных данных.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFReadBufferSetup`](../image.lm2#L72132):**
+**Форма вызова [`TIFFReadBufferSetup`](../image.lm2#L81252):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
@@ -3233,9 +3419,11 @@ image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `diroff` | `c.toff_t` | — |
-| `infoarray` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFFieldArray_f60bcc592c` | — |
+| `tif` | `@TIFF` | — |
+| `diroff` | `toff_t` | — |
+| `infoarray` | `@const_TIFFFieldArray` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFReadCustomDirectory ( TIFF * tif , toff_t diroff , const TIFFFieldArray * infoarray )
@@ -3243,9 +3431,9 @@ extern int TIFFReadCustomDirectory ( TIFF * tif , toff_t diroff , const TIFFFiel
 
 Считайте пользовательский каталог по произвольному offset. Код очень похож на TIFFReadDirectory().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFReadCustomDirectory`](../image.lm2#L71563):**
+**Форма вызова [`TIFFReadCustomDirectory`](../image.lm2#L81436):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarray)
@@ -3263,7 +3451,9 @@ image\tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarra
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFReadDirectory ( TIFF * tif )
@@ -3271,9 +3461,9 @@ extern int TIFFReadDirectory ( TIFF * tif )
 
 Считайте следующий каталог TIFF из файла и преобразуйте его во внутренний format. Читаем каталоги последовательно.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFReadDirectory`](../image.lm2#L72776):**
+**Форма вызова [`TIFFReadDirectory`](../image.lm2#L82416):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadDirectory(input_tif)
@@ -3291,8 +3481,10 @@ image\tiff\libtiff\TIFFReadDirectory(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `diroff` | `c.toff_t` | — |
+| `tif` | `@TIFF` | — |
+| `diroff` | `toff_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFReadEXIFDirectory ( TIFF * tif , toff_t diroff )
@@ -3300,9 +3492,9 @@ extern int TIFFReadEXIFDirectory ( TIFF * tif , toff_t diroff )
 
 EXIF — это важный частный случай пользовательского IFD, поэтому у нас есть специальная function для его чтения.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFReadEXIFDirectory`](../image.lm2#L71529):**
+**Форма вызова [`TIFFReadEXIFDirectory`](../image.lm2#L81402):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
@@ -3320,10 +3512,12 @@ image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strip` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strip` | `uint32_t` | — |
 | `buf` | `@` | — |
-| `size` | `c.tmsize_t` | — |
+| `size` | `tmsize_t` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFReadEncodedStrip ( TIFF * tif , uint32_t strip , void * buf , tmsize_t size )
@@ -3331,9 +3525,9 @@ extern tmsize_t TIFFReadEncodedStrip ( TIFF * tif , uint32_t strip , void * buf 
 
 Считайте полосу данных и распакуйте указанный объем в предоставленный пользователем buffer.
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFReadEncodedStrip`](../image.lm2#L71875):**
+**Форма вызова [`TIFFReadEncodedStrip`](../image.lm2#L81582):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_size)
@@ -3351,10 +3545,12 @@ image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_si
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `tile` | `uint32_t` | — |
 | `buf` | `@` | — |
-| `size` | `c.tmsize_t` | — |
+| `size` | `tmsize_t` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFReadEncodedTile ( TIFF * tif , uint32_t tile , void * buf , tmsize_t size )
@@ -3362,9 +3558,9 @@ extern tmsize_t TIFFReadEncodedTile ( TIFF * tif , uint32_t tile , void * buf , 
 
 Считайте фрагмент данных и распакуйте указанный объем в предоставленный пользователем buffer.
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFReadEncodedTile`](../image.lm2#L71925):**
+**Форма вызова [`TIFFReadEncodedTile`](../image.lm2#L81632):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size)
@@ -3382,12 +3578,14 @@ image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strile` | `uint32_t` | — |
 | `inbuf` | `@` | — |
-| `insize` | `c.tmsize_t` | — |
+| `insize` | `tmsize_t` | — |
 | `outbuf` | `@` | — |
-| `outsize` | `c.tmsize_t` | — |
+| `outsize` | `tmsize_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFReadFromUserBuffer ( TIFF * tif , uint32_t strile , void * inbuf , tmsize_t insize , void * outbuf , tmsize_t outsize )
@@ -3395,9 +3593,9 @@ extern int TIFFReadFromUserBuffer ( TIFF * tif , uint32_t strile , void * inbuf 
 
 Используйте предоставленный input buffer (inbuf, insize) и распакуйте его в (outbuf, outsize). Эта function заменяет использование TIFFReadEncodedStrip()/TIFFReadEncodedTile(), когда пользователь может предоставить buffer для входных данных, например, когда он хочет избежать чтения libtiff значений offset/счета строк из array [Strip|Tile][Offsets/ByteCounts]. Содержимое inbuf должно быть доступно для записи (если требуется перестановка bit). Возвращает 1 в случае успеха, 0 в противном случае.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFReadFromUserBuffer`](../image.lm2#L71985):**
+**Форма вызова [`TIFFReadFromUserBuffer`](../image.lm2#L81692):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf input_insize input_outbuf input_outsize)
@@ -3415,8 +3613,10 @@ image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `diroff` | `c.toff_t` | — |
+| `tif` | `@TIFF` | — |
+| `diroff` | `toff_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFReadGPSDirectory ( TIFF * tif , toff_t diroff )
@@ -3424,9 +3624,9 @@ extern int TIFFReadGPSDirectory ( TIFF * tif , toff_t diroff )
 
 --: EXIF-GPS Чтение пользовательского каталога как еще один частный случай пользовательского IFD.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFReadGPSDirectory`](../image.lm2#L71536):**
+**Форма вызова [`TIFFReadGPSDirectory`](../image.lm2#L81409):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
@@ -3444,11 +3644,13 @@ image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.uint32_t` | — |
-| `arg4` | `@c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `uint32_t` | — |
+| `arg4` | `@uint32_t` | — |
 | `arg5` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFReadRGBAImage ( TIFF * , uint32_t , uint32_t , uint32_t * , int )
@@ -3456,9 +3658,9 @@ extern int TIFFReadRGBAImage ( TIFF * , uint32_t , uint32_t , uint32_t * , int )
 
 Считайте указанное изображение в растр format ABGR. По умолчанию используйте нижнее левое начало координат для растра.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFReadRGBAImage`](../image.lm2#L71781):**
+**Форма вызова [`TIFFReadRGBAImage`](../image.lm2#L81800):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -3476,12 +3678,14 @@ image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.uint32_t` | — |
-| `arg4` | `@c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `uint32_t` | — |
+| `arg4` | `@uint32_t` | — |
 | `arg5` | `int` | — |
 | `arg6` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFReadRGBAImageOriented ( TIFF * , uint32_t , uint32_t , uint32_t * , int , int )
@@ -3489,9 +3693,9 @@ extern int TIFFReadRGBAImageOriented ( TIFF * , uint32_t , uint32_t , uint32_t *
 
 Считайте указанное изображение в растр format ABGR с учетом указанной ориентации.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFReadRGBAImageOriented`](../image.lm2#L71819):**
+**Форма вызова [`TIFFReadRGBAImageOriented`](../image.lm2#L81838):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -3509,9 +3713,11 @@ image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `@c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `@uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFReadRGBAStrip ( TIFF * , uint32_t , uint32_t * )
@@ -3519,9 +3725,9 @@ extern int TIFFReadRGBAStrip ( TIFF * , uint32_t , uint32_t * )
 
 Считайте все данные из файла и преобразуйте их в форму RGBA. Если это последняя полоса, то она будет содержать только ту часть полосы, которая фактически находится в пространстве изображения. Результат организован снизу вверх.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFReadRGBAStrip`](../image.lm2#L72002):**
+**Форма вызова [`TIFFReadRGBAStrip`](../image.lm2#L81732):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
@@ -3539,18 +3745,20 @@ image\tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `@c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `@uint32_t` | — |
 | `stop_on_error` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFReadRGBAStripExt ( TIFF * , uint32_t , uint32_t * , int stop_on_error )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFReadRGBAStripExt`](../image.lm2#L72018):**
+**Форма вызова [`TIFFReadRGBAStripExt`](../image.lm2#L81748):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_stop_on_error)
@@ -3570,10 +3778,12 @@ image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.uint32_t` | — |
-| `arg4` | `@c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `uint32_t` | — |
+| `arg4` | `@uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFReadRGBATile ( TIFF * , uint32_t , uint32_t , uint32_t * )
@@ -3581,9 +3791,9 @@ extern int TIFFReadRGBATile ( TIFF * , uint32_t , uint32_t , uint32_t * )
 
 Считайте данные из файла целиком и преобразуйте их в форму RGBA. Возвращенные данные RGBA организованы снизу вверх по плитке и могут включать обнуленные области, если плитка выходит за пределы изображения.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFReadRGBATile`](../image.lm2#L71762):**
+**Форма вызова [`TIFFReadRGBATile`](../image.lm2#L81781):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3601,19 +3811,21 @@ image\tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.uint32_t` | — |
-| `arg4` | `@c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `uint32_t` | — |
+| `arg4` | `@uint32_t` | — |
 | `stop_on_error` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFReadRGBATileExt ( TIFF * , uint32_t , uint32_t , uint32_t * , int stop_on_error )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFReadRGBATileExt`](../image.lm2#L71798):**
+**Форма вызова [`TIFFReadRGBATileExt`](../image.lm2#L81817):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_arg4 input_stop_on_error)
@@ -3633,10 +3845,12 @@ image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strip` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strip` | `uint32_t` | — |
 | `buf` | `@` | — |
-| `size` | `c.tmsize_t` | — |
+| `size` | `tmsize_t` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFReadRawStrip ( TIFF * tif , uint32_t strip , void * buf , tmsize_t size )
@@ -3644,9 +3858,9 @@ extern tmsize_t TIFFReadRawStrip ( TIFF * tif , uint32_t strip , void * buf , tm
 
 Прочитайте полосу данных из файла.
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFReadRawStrip`](../image.lm2#L71884):**
+**Форма вызова [`TIFFReadRawStrip`](../image.lm2#L81591):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
@@ -3664,10 +3878,12 @@ image\tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `tile` | `uint32_t` | — |
 | `buf` | `@` | — |
-| `size` | `c.tmsize_t` | — |
+| `size` | `tmsize_t` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFReadRawTile ( TIFF * tif , uint32_t tile , void * buf , tmsize_t size )
@@ -3675,9 +3891,9 @@ extern tmsize_t TIFFReadRawTile ( TIFF * tif , uint32_t tile , void * buf , tmsi
 
 Считайте фрагмент данных из файла.
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFReadRawTile`](../image.lm2#L71934):**
+**Форма вызова [`TIFFReadRawTile`](../image.lm2#L81641):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
@@ -3695,18 +3911,20 @@ image\tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
 | `buf` | `@` | — |
-| `row` | `c.uint32_t` | — |
-| `sample` | `c.uint16_t` | — |
+| `row` | `uint32_t` | — |
+| `sample` | `uint16_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFReadScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t sample )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFReadScanline`](../image.lm2#L72156):**
+**Форма вызова [`TIFFReadScanline`](../image.lm2#L81276):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
@@ -3726,12 +3944,14 @@ image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
 | `buf` | `@` | — |
-| `x` | `c.uint32_t` | — |
-| `y` | `c.uint32_t` | — |
-| `z` | `c.uint32_t` | — |
-| `s` | `c.uint16_t` | — |
+| `x` | `uint32_t` | — |
+| `y` | `uint32_t` | — |
+| `z` | `uint32_t` | — |
+| `s` | `uint16_t` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFReadTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
@@ -3739,9 +3959,9 @@ extern tmsize_t TIFFReadTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y
 
 Прочитайте и распакуйте фрагмент данных. Плитка выбирается по координатам (x,y,z,s).
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFReadTile`](../image.lm2#L72185):**
+**Форма вызова [`TIFFReadTile`](../image.lm2#L81305):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z input_s)
@@ -3759,17 +3979,19 @@ image\tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint16_t` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.TIFFInitMethod` | — |
+| `arg1` | `uint16_t` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `TIFFInitMethod` | — |
+
+**Тип результата LMX:** `@TIFFCodec`.
 
 ```c
 extern TIFFCodec * TIFFRegisterCODEC ( uint16_t , const char * , TIFFInitMethod )
 ```
 
-**Native result:** `TIFFCodec *`.
+**Нативный результат:** `TIFFCodec *`.
 
-**Форма вызова [`TIFFRegisterCODEC`](../image.lm2#L71139):**
+**Форма вызова [`TIFFRegisterCODEC`](../image.lm2#L82061):**
 
 ```lm2
 image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
@@ -3789,16 +4011,16 @@ image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `@c.uint8_t` | — |
-| `n` | `c.tmsize_t` | — |
+| `cp` | `@uint8_t` | — |
+| `n` | `tmsize_t` | — |
 
 ```c
 extern void TIFFReverseBits ( uint8_t * cp , tmsize_t n )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFReverseBits`](../image.lm2#L72281):**
+**Форма вызова [`TIFFReverseBits`](../image.lm2#L82037):**
 
 ```lm2
 image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
@@ -3818,7 +4040,9 @@ image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFRewriteDirectory ( TIFF * )
@@ -3826,9 +4050,9 @@ extern int TIFFRewriteDirectory ( TIFF * )
 
 Аналогично TIFFWriteDirectory(), но если каталог уже был записан один раз, он перемещается в конец файла, если его размер изменился. Обратите внимание, что это приведет к потере ранее использованного пространства каталога.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFRewriteDirectory`](../image.lm2#L72639):**
+**Форма вызова [`TIFFRewriteDirectory`](../image.lm2#L82297):**
 
 ```lm2
 image\tiff\libtiff\TIFFRewriteDirectory(input_arg1)
@@ -3846,15 +4070,17 @@ image\tiff\libtiff\TIFFRewriteDirectory(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFScanlineSize ( TIFF * tif )
 ```
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFScanlineSize`](../image.lm2#L72685):**
+**Форма вызова [`TIFFScanlineSize`](../image.lm2#L82430):**
 
 ```lm2
 image\tiff\libtiff\TIFFScanlineSize(input_tif)
@@ -3874,7 +4100,9 @@ image\tiff\libtiff\TIFFScanlineSize(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFScanlineSize64 ( TIFF * tif )
@@ -3882,9 +4110,9 @@ extern uint64_t TIFFScanlineSize64 ( TIFF * tif )
 
 Возвращает количество byte для чтения/записи при вызове одной из процедур ввода-вывода, ориентированных на строку сканирования. Обратите внимание, что это число может быть 1/выборок на пиксель, если данные хранятся в виде отдельных плоскостей. ScanlineSize в случае YCbCrSubsampling определяется как размер полосы, разделенный на высоту полосы, т. е. размер пакета вертикальных строк подвыборки, разделенный на вертикальную подвыборку. Таким образом, это должно иметь смысл при умножении на кратное значение вертикальной подвыборки.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`TIFFScanlineSize64`](../image.lm2#L72735):**
+**Форма вызова [`TIFFScanlineSize64`](../image.lm2#L82480):**
 
 ```lm2
 image\tiff\libtiff\TIFFScanlineSize64(input_tif)
@@ -3902,17 +4130,17 @@ image\tiff\libtiff\TIFFScanlineSize64(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
 | `arg2` | `@` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg3` | `const_char_ptr` | — |
 
 ```c
 extern void TIFFSetClientInfo ( TIFF * , void * , const char * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFSetClientInfo`](../image.lm2#L72115):**
+**Форма вызова [`TIFFSetClientInfo`](../image.lm2#L81235):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
@@ -3932,8 +4160,10 @@ image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.thandle_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `thandle_t` | — |
+
+**Тип результата LMX:** `thandle_t`.
 
 ```c
 extern thandle_t TIFFSetClientdata ( TIFF * , thandle_t )
@@ -3941,9 +4171,9 @@ extern thandle_t TIFFSetClientdata ( TIFF * , thandle_t )
 
 Установите клиентские данные открытого файла и верните предыдущее значение.
 
-**Native result:** `thandle_t`.
+**Нативный результат:** `thandle_t`.
 
-**Форма вызова [`TIFFSetClientdata`](../image.lm2#L71516):**
+**Форма вызова [`TIFFSetClientdata`](../image.lm2#L81389):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
@@ -3961,8 +4191,10 @@ image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.tdir_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `tdir_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFSetDirectory ( TIFF * , tdir_t )
@@ -3970,9 +4202,9 @@ extern int TIFFSetDirectory ( TIFF * , tdir_t )
 
 Установите n-й каталог в качестве текущего каталога. NB: Номера каталогов начинаются с 0.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFSetDirectory`](../image.lm2#L71495):**
+**Форма вызова [`TIFFSetDirectory`](../image.lm2#L81368):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
@@ -3990,15 +4222,17 @@ image\tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.TIFFErrorHandler` | — |
+| `arg1` | `TIFFErrorHandler` | — |
+
+**Тип результата LMX:** `TIFFErrorHandler`.
 
 ```c
 extern TIFFErrorHandler TIFFSetErrorHandler ( TIFFErrorHandler )
 ```
 
-**Native result:** `TIFFErrorHandler`.
+**Нативный результат:** `TIFFErrorHandler`.
 
-**Форма вызова [`TIFFSetErrorHandler`](../image.lm2#L70871):**
+**Форма вызова [`TIFFSetErrorHandler`](../image.lm2#L80536):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
@@ -4018,15 +4252,17 @@ image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.TIFFErrorHandlerExt` | — |
+| `arg1` | `TIFFErrorHandlerExt` | — |
+
+**Тип результата LMX:** `TIFFErrorHandlerExt`.
 
 ```c
 extern TIFFErrorHandlerExt TIFFSetErrorHandlerExt ( TIFFErrorHandlerExt )
 ```
 
-**Native result:** `TIFFErrorHandlerExt`.
+**Нативный результат:** `TIFFErrorHandlerExt`.
 
-**Форма вызова [`TIFFSetErrorHandlerExt`](../image.lm2#L70886):**
+**Форма вызова [`TIFFSetErrorHandlerExt`](../image.lm2#L80521):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
@@ -4046,17 +4282,19 @@ image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFSetField ( TIFF * , uint32_t , ... )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `TIFFSetField`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -4072,8 +4310,10 @@ extern int TIFFSetField ( TIFF * , uint32_t , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * TIFFSetFileName ( TIFF * , const char * )
@@ -4081,9 +4321,9 @@ extern const char * TIFFSetFileName ( TIFF * , const char * )
 
 Установите имя файла.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`TIFFSetFileName`](../image.lm2#L71471):**
+**Форма вызова [`TIFFSetFileName`](../image.lm2#L81139):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
@@ -4101,8 +4341,10 @@ image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
 | `arg2` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFSetFileno ( TIFF * , int )
@@ -4110,9 +4352,9 @@ extern int TIFFSetFileno ( TIFF * , int )
 
 Установите descriptor ввода-вывода открытого файла и верните предыдущее значение.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFSetFileno`](../image.lm2#L72068):**
+**Форма вызова [`TIFFSetFileno`](../image.lm2#L81174):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
@@ -4130,8 +4372,10 @@ image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
 | `arg2` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFSetMode ( TIFF * , int )
@@ -4139,9 +4383,9 @@ extern int TIFFSetMode ( TIFF * , int )
 
 Вернитесь в режим чтения/записи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFSetMode`](../image.lm2#L72075):**
+**Форма вызова [`TIFFSetMode`](../image.lm2#L81181):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
@@ -4159,8 +4403,10 @@ image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint64_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint64_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFSetSubDirectory ( TIFF * , uint64_t )
@@ -4168,9 +4414,9 @@ extern int TIFFSetSubDirectory ( TIFF * , uint64_t )
 
 Установите текущий каталог как каталог, расположенный по указанному offset файла. Этот интерфейс используется в основном для доступа к каталогам, связанным с тегом SubIFD (например, миниатюрам изображений).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFSetSubDirectory`](../image.lm2#L72055):**
+**Форма вызова [`TIFFSetSubDirectory`](../image.lm2#L81928):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
@@ -4188,15 +4434,17 @@ image\tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.TIFFExtendProc` | — |
+| `arg1` | `TIFFExtendProc` | — |
+
+**Тип результата LMX:** `TIFFExtendProc`.
 
 ```c
 extern TIFFExtendProc TIFFSetTagExtender ( TIFFExtendProc )
 ```
 
-**Native result:** `TIFFExtendProc`.
+**Нативный результат:** `TIFFExtendProc`.
 
-**Форма вызова [`TIFFSetTagExtender`](../image.lm2#L70901):**
+**Форма вызова [`TIFFSetTagExtender`](../image.lm2#L80561):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
@@ -4216,15 +4464,17 @@ image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.TIFFErrorHandler` | — |
+| `arg1` | `TIFFErrorHandler` | — |
+
+**Тип результата LMX:** `TIFFErrorHandler`.
 
 ```c
 extern TIFFErrorHandler TIFFSetWarningHandler ( TIFFErrorHandler )
 ```
 
-**Native result:** `TIFFErrorHandler`.
+**Нативный результат:** `TIFFErrorHandler`.
 
-**Форма вызова [`TIFFSetWarningHandler`](../image.lm2#L70876):**
+**Форма вызова [`TIFFSetWarningHandler`](../image.lm2#L80541):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
@@ -4244,15 +4494,17 @@ image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.TIFFErrorHandlerExt` | — |
+| `arg1` | `TIFFErrorHandlerExt` | — |
+
+**Тип результата LMX:** `TIFFErrorHandlerExt`.
 
 ```c
 extern TIFFErrorHandlerExt TIFFSetWarningHandlerExt ( TIFFErrorHandlerExt )
 ```
 
-**Native result:** `TIFFErrorHandlerExt`.
+**Нативный результат:** `TIFFErrorHandlerExt`.
 
-**Форма вызова [`TIFFSetWarningHandlerExt`](../image.lm2#L70891):**
+**Форма вызова [`TIFFSetWarningHandlerExt`](../image.lm2#L80526):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
@@ -4272,8 +4524,8 @@ image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `off` | `c.toff_t` | — |
+| `tif` | `@TIFF` | — |
+| `off` | `toff_t` | — |
 
 ```c
 extern void TIFFSetWriteOffset ( TIFF * tif , toff_t off )
@@ -4281,9 +4533,9 @@ extern void TIFFSetWriteOffset ( TIFF * tif , toff_t off )
 
 Установите текущее offset записи. Это следует использовать только для установки offset к известному предыдущему местоположению (очень осторожно) или к 0, чтобы следующая запись добавлялась в конец файла.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFSetWriteOffset`](../image.lm2#L71548):**
+**Форма вызова [`TIFFSetWriteOffset`](../image.lm2#L81421):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
@@ -4301,15 +4553,17 @@ image\tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFSetupStrips ( TIFF * )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFSetupStrips`](../image.lm2#L72644):**
+**Форма вызова [`TIFFSetupStrips`](../image.lm2#L82302):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetupStrips(input_arg1)
@@ -4329,15 +4583,17 @@ image\tiff\libtiff\TIFFSetupStrips(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFStripSize ( TIFF * tif )
 ```
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFStripSize`](../image.lm2#L72690):**
+**Форма вызова [`TIFFStripSize`](../image.lm2#L82435):**
 
 ```lm2
 image\tiff\libtiff\TIFFStripSize(input_tif)
@@ -4357,7 +4613,9 @@ image\tiff\libtiff\TIFFStripSize(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFStripSize64 ( TIFF * tif )
@@ -4367,9 +4625,9 @@ extern uint64_t TIFFStripSize64 ( TIFF * tif )
 
 Обратите внимание: если RowsPerStrip больше, чем записанное ImageLength, размер полосы усекается, чтобы отразить фактическое пространство, необходимое для хранения полосы.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`TIFFStripSize64`](../image.lm2#L72741):**
+**Форма вызова [`TIFFStripSize64`](../image.lm2#L82486):**
 
 ```lm2
 image\tiff\libtiff\TIFFStripSize64(input_tif)
@@ -4388,15 +4646,15 @@ image\tiff\libtiff\TIFFStripSize64(input_tif)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dp` | `@double` | — |
-| `n` | `c.tmsize_t` | — |
+| `n` | `tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfDouble ( double * dp , tmsize_t n )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFSwabArrayOfDouble`](../image.lm2#L72302):**
+**Форма вызова [`TIFFSwabArrayOfDouble`](../image.lm2#L81953):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
@@ -4417,15 +4675,15 @@ image\tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fp` | `@float` | — |
-| `n` | `c.tmsize_t` | — |
+| `n` | `tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfFloat ( float * fp , tmsize_t n )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFSwabArrayOfFloat`](../image.lm2#L72327):**
+**Форма вызова [`TIFFSwabArrayOfFloat`](../image.lm2#L81993):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
@@ -4445,16 +4703,16 @@ image\tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lp` | `@c.uint32_t` | — |
-| `n` | `c.tmsize_t` | — |
+| `lp` | `@uint32_t` | — |
+| `n` | `tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfLong ( uint32_t * lp , tmsize_t n )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFSwabArrayOfLong`](../image.lm2#L72259):**
+**Форма вызова [`TIFFSwabArrayOfLong`](../image.lm2#L82015):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
@@ -4474,16 +4732,16 @@ image\tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lp` | `@c.uint64_t` | — |
-| `n` | `c.tmsize_t` | — |
+| `lp` | `@uint64_t` | — |
+| `n` | `tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfLong8 ( uint64_t * lp , tmsize_t n )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFSwabArrayOfLong8`](../image.lm2#L72270):**
+**Форма вызова [`TIFFSwabArrayOfLong8`](../image.lm2#L82026):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
@@ -4503,16 +4761,16 @@ image\tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wp` | `@c.uint16_t` | — |
-| `n` | `c.tmsize_t` | — |
+| `wp` | `@uint16_t` | — |
+| `n` | `tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfShort ( uint16_t * wp , tmsize_t n )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFSwabArrayOfShort`](../image.lm2#L72248):**
+**Форма вызова [`TIFFSwabArrayOfShort`](../image.lm2#L82004):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
@@ -4532,16 +4790,16 @@ image\tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tp` | `@c.uint8_t` | — |
-| `n` | `c.tmsize_t` | — |
+| `tp` | `@uint8_t` | — |
+| `n` | `tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfTriples ( uint8_t * tp , tmsize_t n )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFSwabArrayOfTriples`](../image.lm2#L72291):**
+**Форма вызова [`TIFFSwabArrayOfTriples`](../image.lm2#L82047):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
@@ -4567,9 +4825,9 @@ image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
 extern void TIFFSwabDouble ( double * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFSwabDouble`](../image.lm2#L72857):**
+**Форма вызова [`TIFFSwabDouble`](../image.lm2#L82618):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabDouble(input_arg1)
@@ -4595,9 +4853,9 @@ image\tiff\libtiff\TIFFSwabDouble(input_arg1)
 extern void TIFFSwabFloat ( float * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFSwabFloat`](../image.lm2#L72866):**
+**Форма вызова [`TIFFSwabFloat`](../image.lm2#L82627):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabFloat(input_arg1)
@@ -4617,15 +4875,15 @@ image\tiff\libtiff\TIFFSwabFloat(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.uint32_t` | — |
+| `arg1` | `@uint32_t` | — |
 
 ```c
 extern void TIFFSwabLong ( uint32_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFSwabLong`](../image.lm2#L72839):**
+**Форма вызова [`TIFFSwabLong`](../image.lm2#L82646):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabLong(input_arg1)
@@ -4645,15 +4903,15 @@ image\tiff\libtiff\TIFFSwabLong(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.uint64_t` | — |
+| `arg1` | `@uint64_t` | — |
 
 ```c
 extern void TIFFSwabLong8 ( uint64_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFSwabLong8`](../image.lm2#L72848):**
+**Форма вызова [`TIFFSwabLong8`](../image.lm2#L82655):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabLong8(input_arg1)
@@ -4673,7 +4931,7 @@ image\tiff\libtiff\TIFFSwabLong8(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.uint16_t` | — |
+| `arg1` | `@uint16_t` | — |
 
 ```c
 extern void TIFFSwabShort ( uint16_t * )
@@ -4683,9 +4941,9 @@ TIFF Поддержка замены bit и byte библиотеки.
 
 XXX Предположим, короткие = 16-bit и длинные = 32-bit XXX.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFSwabShort`](../image.lm2#L72830):**
+**Форма вызова [`TIFFSwabShort`](../image.lm2#L82637):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabShort(input_arg1)
@@ -4703,15 +4961,17 @@ image\tiff\libtiff\TIFFSwabShort(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFTileRowSize ( TIFF * tif )
 ```
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFTileRowSize`](../image.lm2#L72695):**
+**Форма вызова [`TIFFTileRowSize`](../image.lm2#L82440):**
 
 ```lm2
 image\tiff\libtiff\TIFFTileRowSize(input_tif)
@@ -4731,7 +4991,9 @@ image\tiff\libtiff\TIFFTileRowSize(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFTileRowSize64 ( TIFF * tif )
@@ -4739,9 +5001,9 @@ extern uint64_t TIFFTileRowSize64 ( TIFF * tif )
 
 Вычислите # byte в каждой строке плитки.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`TIFFTileRowSize64`](../image.lm2#L72747):**
+**Форма вызова [`TIFFTileRowSize64`](../image.lm2#L82492):**
 
 ```lm2
 image\tiff\libtiff\TIFFTileRowSize64(input_tif)
@@ -4759,15 +5021,17 @@ image\tiff\libtiff\TIFFTileRowSize64(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFTileSize ( TIFF * tif )
 ```
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFTileSize`](../image.lm2#L72700):**
+**Форма вызова [`TIFFTileSize`](../image.lm2#L82445):**
 
 ```lm2
 image\tiff\libtiff\TIFFTileSize(input_tif)
@@ -4787,7 +5051,9 @@ image\tiff\libtiff\TIFFTileSize(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFTileSize64 ( TIFF * tif )
@@ -4795,9 +5061,9 @@ extern uint64_t TIFFTileSize64 ( TIFF * tif )
 
 Вычислите # byte в плитке, выровненной по строкам.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`TIFFTileSize64`](../image.lm2#L72753):**
+**Форма вызова [`TIFFTileSize64`](../image.lm2#L82498):**
 
 ```lm2
 image\tiff\libtiff\TIFFTileSize64(input_tif)
@@ -4815,15 +5081,15 @@ image\tiff\libtiff\TIFFTileSize64(input_tif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFFCodec` | — |
+| `arg1` | `@TIFFCodec` | — |
 
 ```c
 extern void TIFFUnRegisterCODEC ( TIFFCodec * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFUnRegisterCODEC`](../image.lm2#L72802):**
+**Форма вызова [`TIFFUnRegisterCODEC`](../image.lm2#L82524):**
 
 ```lm2
 image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
@@ -4843,8 +5109,10 @@ image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.tdir_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `tdir_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFUnlinkDirectory ( TIFF * , tdir_t )
@@ -4852,9 +5120,9 @@ extern int TIFFUnlinkDirectory ( TIFF * , tdir_t )
 
 Отсоедините указанный каталог от цепочки каталогов. Примечание. Первый каталог начинается с номера dirn=1. Это отличается от TIFFSetDirectory(), где первый каталог начинается с нуля.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFUnlinkDirectory`](../image.lm2#L71503):**
+**Форма вызова [`TIFFUnlinkDirectory`](../image.lm2#L81376):**
 
 ```lm2
 image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
@@ -4872,8 +5140,10 @@ image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFUnsetField ( TIFF * , uint32_t )
@@ -4881,9 +5151,9 @@ extern int TIFFUnsetField ( TIFF * , uint32_t )
 
 Очистите содержимое field во внутренней structure.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFUnsetField`](../image.lm2#L71587):**
+**Форма вызова [`TIFFUnsetField`](../image.lm2#L81449):**
 
 ```lm2
 image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
@@ -4901,9 +5171,11 @@ image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tag` | `c.uint32_t` | — |
-| `ap` | `c.va_list` | — |
+| `tif` | `@TIFF` | — |
+| `tag` | `uint32_t` | — |
+| `ap` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFVGetField ( TIFF * tif , uint32_t tag , va_list ap )
@@ -4911,9 +5183,9 @@ extern int TIFFVGetField ( TIFF * tif , uint32_t tag , va_list ap )
 
 Как TIFFGetField, но принимает список parameter с переменным числом аргументов. Эта процедура полезна для создания интерфейсов более высокого уровня поверх библиотеки.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFVGetField`](../image.lm2#L71850):**
+**Форма вызова [`TIFFVGetField`](../image.lm2#L81906):**
 
 ```lm2
 image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
@@ -4931,9 +5203,11 @@ image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tag` | `c.uint32_t` | — |
-| `ap` | `c.va_list` | — |
+| `tif` | `@TIFF` | — |
+| `tag` | `uint32_t` | — |
+| `ap` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFVGetFieldDefaulted ( TIFF * tif , uint32_t tag , va_list ap )
@@ -4943,9 +5217,9 @@ extern int TIFFVGetFieldDefaulted ( TIFF * tif , uint32_t tag , va_list ap )
 
 NB: Мы используем значение в каталоге, а не явные значения, поэтому значения по умолчанию существуют только в одном месте в библиотеке — в TIFFDefaultDirectory.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFVGetFieldDefaulted`](../image.lm2#L71858):**
+**Форма вызова [`TIFFVGetFieldDefaulted`](../image.lm2#L81914):**
 
 ```lm2
 image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
@@ -4963,9 +5237,11 @@ image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.va_list` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFVSetField ( TIFF * , uint32_t , va_list )
@@ -4973,9 +5249,9 @@ extern int TIFFVSetField ( TIFF * , uint32_t , va_list )
 
 Подобно TIFFSetField, но принимает список parameter с переменным числом аргументов. Эта процедура полезна для создания интерфейсов более высокого уровня поверх библиотеки.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFVSetField`](../image.lm2#L71835):**
+**Форма вызова [`TIFFVSetField`](../image.lm2#L81891):**
 
 ```lm2
 image\tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
@@ -4993,16 +5269,18 @@ image\tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `nrows` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `nrows` | `uint32_t` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFVStripSize ( TIFF * tif , uint32_t nrows )
 ```
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFVStripSize`](../image.lm2#L71598):**
+**Форма вызова [`TIFFVStripSize`](../image.lm2#L81471):**
 
 ```lm2
 image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
@@ -5022,8 +5300,10 @@ image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `nrows` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `nrows` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFVStripSize64 ( TIFF * tif , uint32_t nrows )
@@ -5031,9 +5311,9 @@ extern uint64_t TIFFVStripSize64 ( TIFF * tif , uint32_t nrows )
 
 Вычислите # byte в полосе переменной высоты с выравниванием по строкам.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`TIFFVStripSize64`](../image.lm2#L71616):**
+**Форма вызова [`TIFFVStripSize64`](../image.lm2#L81489):**
 
 ```lm2
 image\tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
@@ -5051,16 +5331,18 @@ image\tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `nrows` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `nrows` | `uint32_t` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFVTileSize ( TIFF * tif , uint32_t nrows )
 ```
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFVTileSize`](../image.lm2#L71604):**
+**Форма вызова [`TIFFVTileSize`](../image.lm2#L81477):**
 
 ```lm2
 image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
@@ -5080,8 +5362,10 @@ image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `nrows` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `nrows` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t TIFFVTileSize64 ( TIFF * tif , uint32_t nrows )
@@ -5089,9 +5373,9 @@ extern uint64_t TIFFVTileSize64 ( TIFF * tif , uint32_t nrows )
 
 Вычислите # byte в плитке переменной длины с выравниванием по строкам.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`TIFFVTileSize64`](../image.lm2#L71623):**
+**Форма вызова [`TIFFVTileSize64`](../image.lm2#L81496):**
 
 ```lm2
 image\tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
@@ -5109,8 +5393,8 @@ image\tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -5119,7 +5403,7 @@ image\tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
 extern void TIFFWarning ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 2 , 3 ) ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `TIFFWarning`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -5135,9 +5419,9 @@ extern void TIFFWarning ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( (
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.thandle_t` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `thandle_t` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -5146,7 +5430,7 @@ extern void TIFFWarning ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( (
 extern void TIFFWarningExt ( thandle_t , const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 3 , 4 ) ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `TIFFWarningExt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -5162,9 +5446,9 @@ extern void TIFFWarningExt ( thandle_t , const char * , const char * , ... ) TIF
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -5173,7 +5457,7 @@ extern void TIFFWarningExt ( thandle_t , const char * , const char * , ... ) TIF
 extern void TIFFWarningExtR ( TIFF * , const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 3 , 4 ) ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `TIFFWarningExtR`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -5189,9 +5473,11 @@ extern void TIFFWarningExtR ( TIFF * , const char * , const char * , ... ) TIFF_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
 | `bp` | `@` | — |
-| `size` | `c.tmsize_t` | — |
+| `size` | `tmsize_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFWriteBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
@@ -5199,9 +5485,9 @@ extern int TIFFWriteBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
 
 Настройте buffer необработанных данных, используемый для кодирования.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFWriteBufferSetup`](../image.lm2#L72140):**
+**Форма вызова [`TIFFWriteBufferSetup`](../image.lm2#L81260):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
@@ -5219,9 +5505,11 @@ image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
 | `arg2` | `int` | — |
-| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg3` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFWriteCheck ( TIFF * , int , const char * )
@@ -5229,9 +5517,9 @@ extern int TIFFWriteCheck ( TIFF * , int , const char * )
 
 Убедитесь, что файл доступен для записи и что информация о каталоге настроена правильно. При выполнении последнего мы также "freeze" состояние каталога, чтобы важная информация не менялась.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFWriteCheck`](../image.lm2#L72102):**
+**Форма вызова [`TIFFWriteCheck`](../image.lm2#L81208):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
@@ -5249,16 +5537,18 @@ image\tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
-| `arg2` | `@c.uint64_t` | — |
+| `arg1` | `@TIFF` | — |
+| `arg2` | `@uint64_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFWriteCustomDirectory ( TIFF * , uint64_t * )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFWriteCustomDirectory`](../image.lm2#L72237):**
+**Форма вызова [`TIFFWriteCustomDirectory`](../image.lm2#L81355):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
@@ -5278,7 +5568,9 @@ image\tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFF` | — |
+| `arg1` | `@TIFF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFWriteDirectory ( TIFF * )
@@ -5286,9 +5578,9 @@ extern int TIFFWriteDirectory ( TIFF * )
 
 Записать содержимое текущего каталога в указанный файл. Эта процедура не обрабатывает перезапись каталога с измененной дополнительной памятью.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFWriteDirectory`](../image.lm2#L72651):**
+**Форма вызова [`TIFFWriteDirectory`](../image.lm2#L82309):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteDirectory(input_arg1)
@@ -5306,10 +5598,12 @@ image\tiff\libtiff\TIFFWriteDirectory(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strip` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strip` | `uint32_t` | — |
 | `data` | `@` | — |
-| `cc` | `c.tmsize_t` | — |
+| `cc` | `tmsize_t` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFWriteEncodedStrip ( TIFF * tif , uint32_t strip , void * data , tmsize_t cc )
@@ -5319,9 +5613,9 @@ extern tmsize_t TIFFWriteEncodedStrip ( TIFF * tif , uint32_t strip , void * dat
 
 NB: длину изображения необходимо настроить перед записью.
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFWriteEncodedStrip`](../image.lm2#L71900):**
+**Форма вызова [`TIFFWriteEncodedStrip`](../image.lm2#L81607):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
@@ -5339,10 +5633,12 @@ image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `tile` | `uint32_t` | — |
 | `data` | `@` | — |
-| `cc` | `c.tmsize_t` | — |
+| `cc` | `tmsize_t` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFWriteEncodedTile ( TIFF * tif , uint32_t tile , void * data , tmsize_t cc )
@@ -5352,9 +5648,9 @@ extern tmsize_t TIFFWriteEncodedTile ( TIFF * tif , uint32_t tile , void * data 
 
 NB: длина изображения должна быть установлена перед записью; этот интерфейс не поддерживает автоматическое увеличение изображения при каждой записи (как это делает TIFFWriteScanline).
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFWriteEncodedTile`](../image.lm2#L71952):**
+**Форма вызова [`TIFFWriteEncodedTile`](../image.lm2#L81659):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
@@ -5372,10 +5668,12 @@ image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `strip` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `strip` | `uint32_t` | — |
 | `data` | `@` | — |
-| `cc` | `c.tmsize_t` | — |
+| `cc` | `tmsize_t` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFWriteRawStrip ( TIFF * tif , uint32_t strip , void * data , tmsize_t cc )
@@ -5385,9 +5683,9 @@ extern tmsize_t TIFFWriteRawStrip ( TIFF * tif , uint32_t strip , void * data , 
 
 NB: длину изображения необходимо настроить перед записью.
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFWriteRawStrip`](../image.lm2#L71909):**
+**Форма вызова [`TIFFWriteRawStrip`](../image.lm2#L81616):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
@@ -5405,10 +5703,12 @@ image\tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
-| `tile` | `c.uint32_t` | — |
+| `tif` | `@TIFF` | — |
+| `tile` | `uint32_t` | — |
 | `data` | `@` | — |
-| `cc` | `c.tmsize_t` | — |
+| `cc` | `tmsize_t` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFWriteRawTile ( TIFF * tif , uint32_t tile , void * data , tmsize_t cc )
@@ -5418,9 +5718,9 @@ extern tmsize_t TIFFWriteRawTile ( TIFF * tif , uint32_t tile , void * data , tm
 
 NB: длина изображения должна быть установлена перед записью; этот интерфейс не поддерживает автоматическое увеличение изображения при каждой записи (как это делает TIFFWriteScanline).
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFWriteRawTile`](../image.lm2#L71962):**
+**Форма вызова [`TIFFWriteRawTile`](../image.lm2#L81669):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
@@ -5438,18 +5738,20 @@ image\tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
 | `buf` | `@` | — |
-| `row` | `c.uint32_t` | — |
-| `sample` | `c.uint16_t` | — |
+| `row` | `uint32_t` | — |
+| `sample` | `uint16_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFWriteScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t sample )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFWriteScanline`](../image.lm2#L72164):**
+**Форма вызова [`TIFFWriteScanline`](../image.lm2#L81284):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
@@ -5469,12 +5771,14 @@ image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `@c.TIFF` | — |
+| `tif` | `@TIFF` | — |
 | `buf` | `@` | — |
-| `x` | `c.uint32_t` | — |
-| `y` | `c.uint32_t` | — |
-| `z` | `c.uint32_t` | — |
-| `s` | `c.uint16_t` | — |
+| `x` | `uint32_t` | — |
+| `y` | `uint32_t` | — |
+| `z` | `uint32_t` | — |
+| `s` | `uint16_t` | — |
+
+**Тип результата LMX:** `tmsize_t`.
 
 ```c
 extern tmsize_t TIFFWriteTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
@@ -5482,9 +5786,9 @@ extern tmsize_t TIFFWriteTile ( TIFF * tif , void * buf , uint32_t x , uint32_t 
 
 Запишите и сжимайте фрагмент данных. Плитка выбирается по координатам (x,y,z,s).
 
-**Native result:** `tmsize_t`.
+**Нативный результат:** `tmsize_t`.
 
-**Форма вызова [`TIFFWriteTile`](../image.lm2#L72196):**
+**Форма вызова [`TIFFWriteTile`](../image.lm2#L81316):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z input_s)
@@ -5502,13 +5806,13 @@ image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFFCIELabToRGB` | — |
+| `arg1` | `@TIFFCIELabToRGB` | — |
 | `arg2` | `float` | — |
 | `arg3` | `float` | — |
 | `arg4` | `float` | — |
-| `arg5` | `@c.uint32_t` | — |
-| `arg6` | `@c.uint32_t` | — |
-| `arg7` | `@c.uint32_t` | — |
+| `arg5` | `@uint32_t` | — |
+| `arg6` | `@uint32_t` | — |
+| `arg7` | `@uint32_t` | — |
 
 ```c
 extern void TIFFXYZToRGB ( TIFFCIELabToRGB * , float , float , float , uint32_t * , uint32_t * , uint32_t * )
@@ -5516,9 +5820,9 @@ extern void TIFFXYZToRGB ( TIFFCIELabToRGB * , float , float , float , uint32_t 
 
 Преобразуйте значение цвета из пространства XYZ в RGB.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFXYZToRGB`](../image.lm2#L71277):**
+**Форма вызова [`TIFFXYZToRGB`](../image.lm2#L80931):**
 
 ```lm2
 image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -5536,9 +5840,11 @@ image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFFYCbCrToRGB` | — |
+| `arg1` | `@TIFFYCbCrToRGB` | — |
 | `arg2` | `@float` | — |
 | `arg3` | `@float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int TIFFYCbCrToRGBInit ( TIFFYCbCrToRGB * , float * , float * )
@@ -5552,9 +5858,9 @@ R = Y + Cr*(2 - 2*LumaRed) B = Y + Cb*(2 - 2*LumaBlue) G = Y
 
 Чтобы избежать арифметики с плавающей запятой, дробные константы, выходящие из уравнений, представлены в виде значений с фиксированной запятой в диапазоне 0...2^16.  Мы также устраняем умножения, предварительно вычисляя возможные значения, индексированные Cb и Cr (в этом коде предполагается, что преобразование выполняется для выборок bit 8).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`TIFFYCbCrToRGBInit`](../image.lm2#L71409):**
+**Форма вызова [`TIFFYCbCrToRGBInit`](../image.lm2#L81079):**
 
 ```lm2
 image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
@@ -5572,21 +5878,21 @@ image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.TIFFYCbCrToRGB` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.int32_t` | — |
-| `arg4` | `c.int32_t` | — |
-| `arg5` | `@c.uint32_t` | — |
-| `arg6` | `@c.uint32_t` | — |
-| `arg7` | `@c.uint32_t` | — |
+| `arg1` | `@TIFFYCbCrToRGB` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `int32_t` | — |
+| `arg4` | `int32_t` | — |
+| `arg5` | `@uint32_t` | — |
+| `arg6` | `@uint32_t` | — |
+| `arg7` | `@uint32_t` | — |
 
 ```c
 extern void TIFFYCbCrtoRGB ( TIFFYCbCrToRGB * , uint32_t , int32_t , int32_t , uint32_t * , uint32_t * , uint32_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`TIFFYCbCrtoRGB`](../image.lm2#L71394):**
+**Форма вызова [`TIFFYCbCrtoRGB`](../image.lm2#L81100):**
 
 ```lm2
 image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -5607,15 +5913,15 @@ image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@float` | — |
-| `arg2` | `@c.uint8_t` | — |
+| `arg2` | `@uint8_t` | — |
 
 ```c
 extern void XYZtoRGB24 ( float * , uint8_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XYZtoRGB24`](../image.lm2#L72356):**
+**Форма вызова [`XYZtoRGB24`](../image.lm2#L81982):**
 
 ```lm2
 image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
@@ -5639,13 +5945,15 @@ image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
 | `arg2` | `@double` | — |
 | `arg3` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int uv_decode ( double * , double * , int )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`uv_decode`](../image.lm2#L72316):**
+**Форма вызова [`uv_decode`](../image.lm2#L81942):**
 
 ```lm2
 image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
@@ -5669,13 +5977,15 @@ image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
 | `arg2` | `double` | — |
 | `arg3` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int uv_encode ( double , double , int )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`uv_encode`](../image.lm2#L71170):**
+**Форма вызова [`uv_encode`](../image.lm2#L80861):**
 
 ```lm2
 image\tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)

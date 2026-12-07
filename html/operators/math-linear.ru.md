@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L7752) | Векторы, матрицы, кватернионы и преобразования для графики. |
-| libfixmatrix | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L30890) | Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16. |
+| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L8980) | Векторы, матрицы, кватернионы и преобразования для графики. |
+| libfixmatrix | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L33366) | Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16. |
 
 <a id="adapter-examples"></a>
 ## Примеры адаптеров на LMX
@@ -44,7 +44,7 @@ MatrixProduct:
 
 Шаблон передаёт указатели и размеры непосредственно в DATA адаптера и возвращает его нативный `int`; буферы здесь не выделяются. Статус исполнения: `NOT_RUN`.
 
-[`audio\dsp\liquid_dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L27108) · [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87521c170ed40a54).
+[`audio\dsp\liquid_dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21330) · [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87521c170ed40a54).
 
 ## Матричные методы
 
@@ -108,11 +108,11 @@ MatrixProduct:
 
 **Аргументы:** `rgb` — Три компонента RGB; функция возвращает скалярную яркость.
 
-- [`math\linear\luminance`](../../docs/core_catalog/bindings/math.lm2#L13016)
+- [`math\linear\luminance`](../../docs/core_catalog/bindings/math.lm2#L27185)
 
   усредняет цветовые каналы в одно значение
 
-  **Форма вызова [`glm_luminance`](../../docs/core_catalog/bindings/math.lm2#L13016):**
+  **Форма вызова [`glm_luminance`](../../docs/core_catalog/bindings/math.lm2#L27185):**
 
   ```lm2
   math\linear\cglm\luminance(input_rgb)
@@ -124,11 +124,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_16b5adbc4650f446).
 
-- [`math\linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L13964)
+- [`math\linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L28169)
 
   усредняет цветовые каналы в одно значение
 
-  **Форма вызова [`glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L13964):**
+  **Форма вызова [`glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L28169):**
 
   ```lm2
   math\linear\cglm\glms_luminance(input_rgb)
@@ -150,11 +150,11 @@ MatrixProduct:
 | `from`, `to`, `current`, `minVal`, `maxVal`, `edge`, `value` | Границы интервала, текущее значение или порог выбранной операции. |
 | `vector`, `matrix`, `quat`, `stream`, `ostream`, `width`, `decimals` | Объект и поток для печати; у Q16.16 `width` задаёт ширину поля, `decimals` — число десятичных знаков. |
 
-- [`math\linear\arch_print`](../../docs/core_catalog/bindings/math.lm2#L9499)
+- [`math\linear\arch_print`](../../docs/core_catalog/bindings/math.lm2#L8998)
 
   печатает текущий путь SIMD в целом
 
-  **Форма вызова [`glm_arch_print`](../../docs/core_catalog/bindings/math.lm2#L9499):**
+  **Форма вызова [`glm_arch_print`](../../docs/core_catalog/bindings/math.lm2#L8998):**
 
   ```lm2
   math\linear\cglm\arch_print(input_ostream)
@@ -166,11 +166,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4369e74c7573a9c1).
 
-- [`math\linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L9505)
+- [`math\linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L9004)
 
   печатает текущий путь SIMD в целом
 
-  **Форма вызова [`glm_arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L9505):**
+  **Форма вызова [`glm_arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L9004):**
 
   ```lm2
   math\linear\cglm\arch_print_name(input_ostream)
@@ -182,11 +182,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7ea3957ebcddba47).
 
-- [`math\linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L16673)
+- [`math\linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L10172)
 
   зафиксировать число между минимумом и максимумом
 
-  **Форма вызова [`glm_clamp`](../../docs/core_catalog/bindings/math.lm2#L16673):**
+  **Форма вызова [`glm_clamp`](../../docs/core_catalog/bindings/math.lm2#L10172):**
 
   ```lm2
   math\linear\cglm\clamp(input_val input_minVal input_maxVal)
@@ -198,11 +198,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6b9c75118d6b4929).
 
-- [`math\linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L16653)
+- [`math\linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L10152)
 
   закрепить число до нуля и единицы
 
-  **Форма вызова [`glm_clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L16653):**
+  **Форма вызова [`glm_clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L10152):**
 
   ```lm2
   math\linear\cglm\clamp_zo(input_val)
@@ -214,11 +214,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_eb5cb30a5258e6fa).
 
-- [`math\linear\deg`](../../docs/core_catalog/bindings/math.lm2#L16224)
+- [`math\linear\deg`](../../docs/core_catalog/bindings/math.lm2#L9712)
 
   перевести радианы в градусы
 
-  **Форма вызова [`glm_deg`](../../docs/core_catalog/bindings/math.lm2#L16224):**
+  **Форма вызова [`glm_deg`](../../docs/core_catalog/bindings/math.lm2#L9712):**
 
   ```lm2
   math\linear\cglm\deg(input_rad)
@@ -230,11 +230,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_aa2c1a7627ff263c).
 
-- [`math\linear\eq`](../../docs/core_catalog/bindings/math.lm2#L15748)
+- [`math\linear\eq`](../../docs/core_catalog/bindings/math.lm2#L9236)
 
   проверьте, равны ли два float с помощью EPSILON
 
-  **Форма вызова [`glm_eq`](../../docs/core_catalog/bindings/math.lm2#L15748):**
+  **Форма вызова [`glm_eq`](../../docs/core_catalog/bindings/math.lm2#L9236):**
 
   ```lm2
   math\linear\cglm\eq(input_a input_b)
@@ -246,13 +246,13 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ea397df27d00e438).
 
-- [`math\linear\imax`](../../docs/core_catalog/bindings/math.lm2#L16749)
+- [`math\linear\imax`](../../docs/core_catalog/bindings/math.lm2#L10296)
 
   найти максимум из заданных двух значений
 
   **Результат:** наибольшее из двух значений
 
-  **Форма вызова [`glm_imax`](../../docs/core_catalog/bindings/math.lm2#L16749):**
+  **Форма вызова [`glm_imax`](../../docs/core_catalog/bindings/math.lm2#L10296):**
 
   ```lm2
   math\linear\cglm\imax(input_a input_b)
@@ -264,13 +264,13 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3041c9f6ae823a45).
 
-- [`math\linear\imin`](../../docs/core_catalog/bindings/math.lm2#L16757)
+- [`math\linear\imin`](../../docs/core_catalog/bindings/math.lm2#L10304)
 
   найти минимум из заданных двух значений
 
   **Результат:** наименьшее из двух значений
 
-  **Форма вызова [`glm_imin`](../../docs/core_catalog/bindings/math.lm2#L16757):**
+  **Форма вызова [`glm_imin`](../../docs/core_catalog/bindings/math.lm2#L10304):**
 
   ```lm2
   math\linear\cglm\imin(input_a input_b)
@@ -282,11 +282,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c08bf4a226025e09).
 
-- [`math\linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L27823)
+- [`math\linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L25053)
 
   преобразовать существующие радианы в градусы. это переопределит значение радиан
 
-  **Форма вызова [`glm_make_deg`](../../docs/core_catalog/bindings/math.lm2#L27823):**
+  **Форма вызова [`glm_make_deg`](../../docs/core_catalog/bindings/math.lm2#L25053):**
 
   ```lm2
   math\linear\cglm\make_deg(input_rad)
@@ -298,11 +298,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1e365e07fc78c2c1).
 
-- [`math\linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L27814)
+- [`math\linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L25044)
 
   преобразовать существующие степени в радианы. это переопределит значение градусов
 
-  **Форма вызова [`glm_make_rad`](../../docs/core_catalog/bindings/math.lm2#L27814):**
+  **Форма вызова [`glm_make_rad`](../../docs/core_catalog/bindings/math.lm2#L25044):**
 
   ```lm2
   math\linear\cglm\make_rad(input_deg)
@@ -314,11 +314,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d35a809b957ef7b7).
 
-- [`math\linear\max`](../../docs/core_catalog/bindings/math.lm2#L15729)
+- [`math\linear\max`](../../docs/core_catalog/bindings/math.lm2#L9217)
 
   найти максимум из заданных двух значений
 
-  **Форма вызова [`glm_max`](../../docs/core_catalog/bindings/math.lm2#L15729):**
+  **Форма вызова [`glm_max`](../../docs/core_catalog/bindings/math.lm2#L9217):**
 
   ```lm2
   math\linear\cglm\max(input_a input_b)
@@ -330,11 +330,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4655a1a723e649f8).
 
-- [`math\linear\min`](../../docs/core_catalog/bindings/math.lm2#L15736)
+- [`math\linear\min`](../../docs/core_catalog/bindings/math.lm2#L9224)
 
   найти минимум из заданных двух значений
 
-  **Форма вызова [`glm_min`](../../docs/core_catalog/bindings/math.lm2#L15736):**
+  **Форма вызова [`glm_min`](../../docs/core_catalog/bindings/math.lm2#L9224):**
 
   ```lm2
   math\linear\cglm\min(input_a input_b)
@@ -346,11 +346,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ba1f1e5c7bb04976).
 
-- [`math\linear\percent`](../../docs/core_catalog/bindings/math.lm2#L16011)
+- [`math\linear\percent`](../../docs/core_catalog/bindings/math.lm2#L9499)
 
   процент текущего значения между начальным и конечным значением
 
-  **Форма вызова [`glm_percent`](../../docs/core_catalog/bindings/math.lm2#L16011):**
+  **Форма вызова [`glm_percent`](../../docs/core_catalog/bindings/math.lm2#L9499):**
 
   ```lm2
   math\linear\cglm\percent(input_from input_to input_current)
@@ -362,11 +362,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_db998023a8d4af9b).
 
-- [`math\linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L16019)
+- [`math\linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L9507)
 
   фиксированный процент текущего значения между начальным и конечным значением
 
-  **Форма вызова [`glm_percentc`](../../docs/core_catalog/bindings/math.lm2#L16019):**
+  **Форма вызова [`glm_percentc`](../../docs/core_catalog/bindings/math.lm2#L9507):**
 
   ```lm2
   math\linear\cglm\percentc(input_from input_to input_current)
@@ -378,11 +378,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b3c8f7775dde7b04).
 
-- [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L16720)
+- [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L10219)
 
   умножает заданный parameter на самого себя = x * x или powf(x, 2)
 
-  **Форма вызова [`glm_pow2`](../../docs/core_catalog/bindings/math.lm2#L16720):**
+  **Форма вызова [`glm_pow2`](../../docs/core_catalog/bindings/math.lm2#L10219):**
 
   ```lm2
   math\linear\cglm\pow2(input_x)
@@ -394,11 +394,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_79a6696ba8eccf8f).
 
-- [`math\linear\rad`](../../docs/core_catalog/bindings/math.lm2#L15913)
+- [`math\linear\rad`](../../docs/core_catalog/bindings/math.lm2#L9401)
 
   перевести градусы в радианы
 
-  **Форма вызова [`glm_rad`](../../docs/core_catalog/bindings/math.lm2#L15913):**
+  **Форма вызова [`glm_rad`](../../docs/core_catalog/bindings/math.lm2#L9401):**
 
   ```lm2
   math\linear\cglm\rad(input_deg)
@@ -410,11 +410,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c92b1e964bf1b08f).
 
-- [`math\linear\sign`](../../docs/core_catalog/bindings/math.lm2#L16767)
+- [`math\linear\sign`](../../docs/core_catalog/bindings/math.lm2#L10314)
 
   получить знак битового integer 32 как +1, -1, 0
 
-  **Форма вызова [`glm_sign`](../../docs/core_catalog/bindings/math.lm2#L16767):**
+  **Форма вызова [`glm_sign`](../../docs/core_catalog/bindings/math.lm2#L10314):**
 
   ```lm2
   math\linear\cglm\sign(input_val)
@@ -426,11 +426,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e6a42943e1541c55).
 
-- [`math\linear\signf`](../../docs/core_catalog/bindings/math.lm2#L16659)
+- [`math\linear\signf`](../../docs/core_catalog/bindings/math.lm2#L10158)
 
   получить знак bit 32 float как +1, -1, 0
 
-  **Форма вызова [`glm_signf`](../../docs/core_catalog/bindings/math.lm2#L16659):**
+  **Форма вызова [`glm_signf`](../../docs/core_catalog/bindings/math.lm2#L10158):**
 
   ```lm2
   math\linear\cglm\signf(input_val)
@@ -442,13 +442,13 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f804af333bd69550).
 
-- [`math\linear\step`](../../docs/core_catalog/bindings/math.lm2#L15940)
+- [`math\linear\step`](../../docs/core_catalog/bindings/math.lm2#L9428)
 
   пороговая function
 
   **Результат:** возвращает 0.0, если x < ребро, иначе 1.0
 
-  **Форма вызова [`glm_step`](../../docs/core_catalog/bindings/math.lm2#L15940):**
+  **Форма вызова [`glm_step`](../../docs/core_catalog/bindings/math.lm2#L9428):**
 
   ```lm2
   math\linear\cglm\step(input_edge input_x)
@@ -460,11 +460,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6e36f5d7584ee4b2).
 
-- [`math\linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L9517)
+- [`math\linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L10250)
 
   поменять местами два значения float
 
-  **Форма вызова [`glm_swapf`](../../docs/core_catalog/bindings/math.lm2#L9517):**
+  **Форма вызова [`glm_swapf`](../../docs/core_catalog/bindings/math.lm2#L10250):**
 
   ```lm2
   math\linear\cglm\swapf(input_a input_b)
@@ -476,11 +476,11 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_271834d97495eeef).
 
-- [`math\linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L31026)
+- [`math\linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L33450)
 
   Все function print_*() имеют интерфейс, аналогичный fprintf().
 
-  **Форма вызова [`print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L31026):**
+  **Форма вызова [`print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L33450):**
 
   ```lm2
   math\linear\libfixmatrix\print_fix16_t(input_stream input_value input_width input_decimals)
@@ -492,9 +492,9 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_53fa2f5972d1b2e0).
 
-- [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L31037)
+- [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L33461)
 
-  **Форма вызова [`print_mf16`](../../docs/core_catalog/bindings/math.lm2#L31037):**
+  **Форма вызова [`print_mf16`](../../docs/core_catalog/bindings/math.lm2#L33461):**
 
   ```lm2
   math\linear\libfixmatrix\print_mf16(input_stream input_matrix)
@@ -506,9 +506,9 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_a489ae06ca7ad3c9).
 
-- [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L31048)
+- [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L33472)
 
-  **Форма вызова [`print_qf16`](../../docs/core_catalog/bindings/math.lm2#L31048):**
+  **Форма вызова [`print_qf16`](../../docs/core_catalog/bindings/math.lm2#L33472):**
 
   ```lm2
   math\linear\libfixmatrix\print_qf16(input_stream input_quat)
@@ -520,9 +520,9 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_2025b4c3e6e2cbd4).
 
-- [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L31059)
+- [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L33483)
 
-  **Форма вызова [`print_v2d`](../../docs/core_catalog/bindings/math.lm2#L31059):**
+  **Форма вызова [`print_v2d`](../../docs/core_catalog/bindings/math.lm2#L33483):**
 
   ```lm2
   math\linear\libfixmatrix\print_v2d(input_stream input_vector)
@@ -534,9 +534,9 @@ MatrixProduct:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_c621a06c648f2082).
 
-- [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L31070)
+- [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L33494)
 
-  **Форма вызова [`print_v3d`](../../docs/core_catalog/bindings/math.lm2#L31070):**
+  **Форма вызова [`print_v3d`](../../docs/core_catalog/bindings/math.lm2#L33494):**
 
   ```lm2
   math\linear\libfixmatrix\print_v3d(input_stream input_vector)

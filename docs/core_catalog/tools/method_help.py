@@ -575,7 +575,10 @@ def enrich_binding_contracts(records, bindings):
             raise ValueError("Method-help parameters do not cover native DATA: " + eid)
         if admitted and [a["name"] for a in arguments] != [a["name"] for a in data]:
             raise ValueError("Method-help parameter order differs from native DATA: " + eid)
-        record = dict(original, arguments=arguments)
+        record = dict(original, arguments=arguments,
+                      lmx_return_type=binding.get("return") or
+                      ("void" if binding.get("native_return_source", original.get("return_type")) == "void"
+                       else original.get("lmx_return_type", "unknown")))
         record.pop("adapter_source", None)
         if admitted:
             path, line, body = (binding.get(key) for key in ("adapter_file", "body_line", "body_path"))
@@ -586,6 +589,29 @@ def enrich_binding_contracts(records, bindings):
             record["adapter_source"] = {"path": path, "line": line, "body_path": body}
         result[eid] = record
     return result
+
+
+def source_comment_lines(record):
+    """Render a retained method record without re-reading its C headers."""
+    lines = ["# Arguments:"]
+    for arg in record["arguments"]:
+        text = arg["name"] + " (" + arg["c_type"] + ")"
+        if arg["description"]:
+            text += ": " + re.sub(r"\s+", " ", arg["description"])
+        lines.extend("#   " + part for part in textwrap.wrap(text, 110))
+    if not record["arguments"]:
+        lines.append("#   Unspecified C prototype." if record["argument_contract"] == "unspecified" else "#   None.")
+    for requirement in record["native_build_requirements"]:
+        lines.extend("# " + part for part in textwrap.wrap("Native build: " + requirement, 112))
+    if record["summary"]:
+        summary = record["summary"]
+        if len(summary) > 340:
+            summary = summary[:337].rsplit(" ", 1)[0] + "..."
+        lines.extend("# " + part for part in textwrap.wrap(summary, 112))
+    if record["returns"]:
+        lines.extend("# " + part for part in textwrap.wrap("Result: " + re.sub(r"\s+", " ", record["returns"]), 112))
+    lines.append("# Usage and sources: help/" + ident(record["component"]) + ".md#" + record["help_anchor"])
+    return lines
 
 
 def adapter_method_link(record, compact=False):
@@ -624,6 +650,9 @@ def render_markdown(record, language="en", compact=False, translations=None):
         if record.get("argument_contract") == "variadic":
             lines += ["", "Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs)." if ru else "The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs)."]
         lines.append("")
+        if record.get("lmx_return_type") not in (None, "", "void", "unknown"):
+            lines += [("**Тип результата LMX:** `" if ru else "**LMX result type:** `") +
+                      _md(record["lmx_return_type"]) + "`.", ""]
         lines += ["```c", record["signature"], "```", ""]
     if record.get("native_build_requirements"):
         lines += ["**Native build profile:**", ""]
@@ -636,7 +665,7 @@ def render_markdown(record, language="en", compact=False, translations=None):
     if record["returns"]:
         lines += [("**Результат:** " if ru else "**Result:** ") + translate(record["returns"]), ""]
     elif not compact:
-        lines += ["**Native result:** `" + record["return_type"] + "`.", ""]
+        lines += [("**Нативный результат:** `" if ru else "**Native result:** `") + record["return_type"] + "`.", ""]
     if record.get("notes") and not compact:
         lines += [translate(record["notes"]), ""]
     if not record["available"]:
@@ -691,6 +720,30 @@ def render_help_pages(records, components, languages=("en", "ru"), translations=
             path = localized_help_file("bindings/help/" + ident(component) + ".md", language)
             outputs[path] = "\n".join(lines).rstrip("\n") + "\n"
     return outputs
+
+
+def help_coverage(records, source_revision, evidence_issues=()):
+    """Count the explanations actually rendered, including reviewed additions."""
+    counts, kinds = Counter(), Counter()
+    components = set()
+    for record in records.values():
+        components.add(record["component"])
+        counts[record["documentation"]] += 1
+        counts["available" if record["available"] else "unavailable"] += 1
+        counts["arguments"] += len(record["arguments"])
+        counts["arguments_with_source_prose"] += sum(bool(a["description"]) for a in record["arguments"])
+        counts["arguments_with_lmx_types"] += sum(bool(a.get("type")) for a in record["arguments"])
+        counts["arguments_with_reviewed_meaning"] += sum(bool(a.get("meaning_sources")) for a in record["arguments"])
+        counts["upstream_examples"] += sum(x["kind"] == "upstream_documentation" for x in record["examples"])
+        counts["upstream_usage_excerpts"] += sum(x["kind"] == "upstream_excerpt" for x in record["examples"])
+        counts["written_examples"] += sum(x["kind"].startswith("written_") for x in record["examples"])
+        kinds.update(a.get("meaning_kind", "declaration_documentation") for a in record["arguments"] if a["description"])
+    counts["arguments_without_meaning"] = counts["arguments"] - counts["arguments_with_source_prose"]
+    return {"format": FORMAT, "methods": len(records), "components": len(components),
+            "counts": dict(counts), "meaning_kinds": dict(sorted(kinds.items())), "execution": "NOT_RUN",
+            "source_revision": source_revision, "evidence_issues": list(evidence_issues),
+            "definition": "Source prose coverage counts exact declaration comments or reviewed source-based explanations. Prepared-object contents describe the information held by a value; they do not infer ownership or pointer direction. Generated call shapes are not argument meanings.",
+            "gaps": [eid for eid, row in sorted(records.items()) if row["documentation"] == "declaration_only"]}
 
 
 class MethodHelp:
@@ -895,25 +948,7 @@ class MethodHelp:
 
     def comment_lines(self, entry, binding):
         record = self.register(entry, binding)
-        lines = ["# Arguments:"]
-        for arg in record["arguments"]:
-            text = arg["name"] + " (" + arg["c_type"] + ")"
-            if arg["description"]:
-                text += ": " + re.sub(r"\s+", " ", arg["description"])
-            lines.extend("#   " + part for part in textwrap.wrap(text, 110))
-        if not record["arguments"]:
-            lines.append("#   Unspecified C prototype." if record["argument_contract"] == "unspecified" else "#   None.")
-        for requirement in record["native_build_requirements"]:
-            lines.extend("# " + part for part in textwrap.wrap("Native build: " + requirement, 112))
-        if record["summary"]:
-            summary = record["summary"]
-            if len(summary) > 340:
-                summary = summary[:337].rsplit(" ", 1)[0] + "..."
-            lines.extend("# " + part for part in textwrap.wrap(summary, 112))
-        if record["returns"]:
-            lines.extend("# " + part for part in textwrap.wrap("Result: " + re.sub(r"\s+", " ", record["returns"]), 112))
-        lines.append("# Usage and sources: help/" + ident(record["component"]) + ".md#" + record["help_anchor"])
-        return lines
+        return source_comment_lines(record)
 
     def add_unavailable(self, entry, binding):
         return self.register(entry, binding, available=False)
@@ -921,22 +956,7 @@ class MethodHelp:
     def output_files(self, languages=("en", "ru"), translations=None):
         from argument_help import enrich_argument_meanings, load_argument_help
         self.records = enrich_argument_meanings(self.records, load_argument_help(self.root))
-        grouped = defaultdict(list)
-        counts = Counter()
-        for record in self.records.values():
-            grouped[record["component"]].append(record)
-            counts[record["documentation"]] += 1
-            counts["available" if record["available"] else "unavailable"] += 1
-            counts["arguments"] += len(record["arguments"])
-            counts["arguments_with_source_prose"] += sum(bool(a["description"]) for a in record["arguments"])
-            counts["upstream_examples"] += sum(x["kind"] == "upstream_documentation" for x in record["examples"])
-            counts["upstream_usage_excerpts"] += sum(x["kind"] == "upstream_excerpt" for x in record["examples"])
-            counts["written_examples"] += sum(x["kind"].startswith("written_") for x in record["examples"])
-        coverage = {"format": FORMAT, "methods": len(self.records), "components": len(grouped),
-                    "counts": dict(counts), "execution": "NOT_RUN",
-                    "source_revision": self.revision, "evidence_issues": self.evidence_issues,
-                    "definition": "Source prose coverage counts exact declaration comments or individually reviewed supplements, never a generated call shape.",
-                    "gaps": [eid for eid, row in sorted(self.records.items()) if row["documentation"] == "declaration_only"]}
+        coverage = help_coverage(self.records, self.revision, self.evidence_issues)
         if any(language.lower().startswith("ru") for language in languages) and translations is None:
             translations = load_translations(self.root / "bindings/method_help.ru.json")
         outputs = render_help_pages(self.records, self.components, languages, translations)

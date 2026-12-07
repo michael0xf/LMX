@@ -39,11 +39,11 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 | `pathname`, `type`, `flags` | Store name/type, open mode and permissions. In memcache, timeout/ttl controls item expiry or connection lifetime according to the operation. |
 | `host`, `port`, `errcode`, `errbuf`, `errbufsize` | Server address and connection-pool limits; stats receives statistics. Diagnostics use an error code and a text buffer with explicit capacity. |
 
-- [`db\dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L112)
+- [`db\dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L302)
 
   Fetch a dbm record value by key
 
-  **Call shape [`apr_dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L112):**
+  **Call shape [`apr_dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L302):**
 
   ```lm2
   db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
@@ -55,11 +55,11 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7f2bb196cb2228e3).
 
-- [`db\dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L125)
+- [`db\dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L315)
 
   Retrieve the first record key from a dbm
 
-  **Call shape [`apr_dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L125):**
+  **Call shape [`apr_dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L315):**
 
   ```lm2
   db\apr_util\dbm_firstkey(input_dbm input_pkey)
@@ -71,11 +71,11 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_512008832dec1efe).
 
-- [`db\dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L489)
+- [`db\dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L665)
 
   If the specified file/path were passed to apr_dbm_open(), return the actual file/path names which would be (created and) used. At most, two files may be used; used2 may be NULL if only one file is used. The dbm file(s) don't need to exist. This function only manipulates the pathnames.
 
-  **Call shape [`apr_dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L489):**
+  **Call shape [`apr_dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L665):**
 
   ```lm2
   db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
@@ -87,13 +87,13 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d05e60315cfecc43).
 
-- [`db\dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L445)
+- [`db\dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L646)
 
   If the specified file/path were passed to apr_dbm_open(), return the actual file/path names which would be (created and) used. At most, two files may be used; used2 may be NULL if only one file is used. The dbm file(s) don't need to exist. This function only manipulates the pathnames.
 
   **Result:** An error if the specified type is invalid.
 
-  **Call shape [`apr_dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L445):**
+  **Call shape [`apr_dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L646):**
 
   ```lm2
   db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used1 input_used2)
@@ -105,13 +105,13 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_97f5c7a50d6273a9).
 
-- [`db\dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L150)
+- [`db\dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L340)
 
   Report more information when an apr_dbm function fails.
 
   **Result:** The errbuf parameter, for convenience.
 
-  **Call shape [`apr_dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L150):**
+  **Call shape [`apr_dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L340):**
 
   ```lm2
   db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
@@ -123,11 +123,11 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0f108be064c1a753).
 
-- [`db\dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L132)
+- [`db\dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L322)
 
   Retrieve the next record key from a dbm
 
-  **Call shape [`apr_dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L132):**
+  **Call shape [`apr_dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L322):**
 
   ```lm2
   db\apr_util\dbm_nextkey(input_dbm input_pkey)
@@ -139,11 +139,11 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0e2e91b990ac8996).
 
-- [`db\memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L422)
+- [`db\memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L679)
 
   Add a key to a hash for a multiget query if the hash (*value) is NULL it will be created
 
-  **Call shape [`apr_memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L422):**
+  **Call shape [`apr_memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L679):**
 
   ```lm2
   db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
@@ -155,13 +155,13 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_dc65b67bace5e8c0).
 
-- [`db\memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L305)
+- [`db\memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L433)
 
   Finds a Server object based on a hostname/port pair
 
   **Result:** Server with matching Hostname and Port, or NULL if none was found.
 
-  **Call shape [`apr_memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L305):**
+  **Call shape [`apr_memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L433):**
 
   ```lm2
   db\apr_util\memcache_find_server(input_mc input_host input_port)
@@ -173,13 +173,13 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_456f4df0fd1e0324).
 
-- [`db\memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L194)
+- [`db\memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L384)
 
   Picks a server based on a hash
 
   **Result:** server that controls specified hash
 
-  **Call shape [`apr_memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L194):**
+  **Call shape [`apr_memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L384):**
 
   ```lm2
   db\apr_util\memcache_find_server_hash(input_mc input_hash)
@@ -191,11 +191,11 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2b6d3fc64f9f5bce).
 
-- [`db\memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L46)
+- [`db\memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L236)
 
   server selection compatible with the standard Perl Client.
 
-  **Call shape [`apr_memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L46):**
+  **Call shape [`apr_memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L236):**
 
   ```lm2
   db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
@@ -207,11 +207,11 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_9d170f44d549ae52).
 
-- [`db\memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L373)
+- [`db\memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L563)
 
   Gets a value from the server, allocating the value out of p
 
-  **Call shape [`apr_memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L373):**
+  **Call shape [`apr_memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L563):**
 
   ```lm2
   db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input_flags)
@@ -223,11 +223,11 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7faa0608d08e93a9).
 
-- [`db\memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L391)
+- [`db\memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L581)
 
   Gets multiple values from the server, allocating the values out of p
 
-  **Call shape [`apr_memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L391):**
+  **Call shape [`apr_memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L581):**
 
   ```lm2
   db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_values)
@@ -239,11 +239,11 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b2fee75698c739e2).
 
-- [`db\sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L573)
+- [`db\sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L763)
 
   Fetch an sdbm record value by key
 
-  **Call shape [`apr_sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L573):**
+  **Call shape [`apr_sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L763):**
 
   ```lm2
   db\apr_util\sdbm_fetch(input_db input_value input_key)
@@ -255,11 +255,11 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_03c75b7017e169b0).
 
-- [`db\sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L551)
+- [`db\sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L741)
 
   Retrieve the first record key from a dbm The keys returned are not ordered. To traverse the list of keys for an sdbm opened with APR_SHARELOCK, the caller must use apr_sdbm_lock prior to retrieving the first record, and hold the lock until after the last call to apr_sdbm_nextkey.
 
-  **Call shape [`apr_sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L551):**
+  **Call shape [`apr_sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L741):**
 
   ```lm2
   db\apr_util\sdbm_firstkey(input_db input_key)
@@ -271,11 +271,11 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_95d188689366ea65).
 
-- [`db\sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L558)
+- [`db\sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L748)
 
   Retrieve the next record key from an sdbm
 
-  **Call shape [`apr_sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L558):**
+  **Call shape [`apr_sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L748):**
 
   ```lm2
   db\apr_util\sdbm_nextkey(input_db input_key)
@@ -299,11 +299,11 @@ Writing associates a key with a value; deletion removes that association. Local 
 | `baton` | A pool determines allocated-object lifetime; baton/cntxt passes user state to callbacks. |
 | `timeout`, `flags` | Store name/type, open mode and permissions. In memcache, timeout/ttl controls item expiry or connection lifetime according to the operation. |
 
-- [`db\dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L70)
+- [`db\dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L260)
 
   Delete a dbm record value by key It is not an error to delete a non-existent record.
 
-  **Call shape [`apr_dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L70):**
+  **Call shape [`apr_dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L260):**
 
   ```lm2
   db\apr_util\dbm_delete(input_dbm input_key)
@@ -315,11 +315,11 @@ Writing associates a key with a value; deletion removes that association. Local 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_24b7bb54c796a78b).
 
-- [`db\memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L320)
+- [`db\memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L448)
 
   Deletes a key from a server
 
-  **Call shape [`apr_memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L320):**
+  **Call shape [`apr_memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L448):**
 
   ```lm2
   db\apr_util\memcache_delete(input_mc input_key input_timeout)
@@ -331,11 +331,11 @@ Writing associates a key with a value; deletion removes that association. Local 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7da03f3e2e1c21e3).
 
-- [`db\memcache_set`](../../docs/core_catalog/bindings/db.lm2#L289)
+- [`db\memcache_set`](../../docs/core_catalog/bindings/db.lm2#L510)
 
   Sets a value by key on the server
 
-  **Call shape [`apr_memcache_set`](../../docs/core_catalog/bindings/db.lm2#L289):**
+  **Call shape [`apr_memcache_set`](../../docs/core_catalog/bindings/db.lm2#L510):**
 
   ```lm2
   db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_timeout input_flags)
@@ -347,11 +347,11 @@ Writing associates a key with a value; deletion removes that association. Local 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7c4ba6470f4f3f72).
 
-- [`db\sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L520)
+- [`db\sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L710)
 
   Delete an sdbm record value by key It is not an error to delete a non-existent record.
 
-  **Call shape [`apr_sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L520):**
+  **Call shape [`apr_sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L710):**
 
   ```lm2
   db\apr_util\sdbm_delete(input_db input_key)
@@ -376,11 +376,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 | `name`, `mode`, `flags`, `type`, `perm`, `timeout`, `perms`, `ttl` | Store name/type, open mode and permissions. In memcache, timeout/ttl controls item expiry or connection lifetime according to the operation. |
 | `n`, `host`, `port`, `min`, `smax`, `max`, `max_servers`, `stats` | Server address and connection-pool limits; stats receives statistics. Diagnostics use an error code and a text buffer with explicit capacity. |
 
-- [`db\dbm_close`](../../docs/core_catalog/bindings/db.lm2#L655)
+- [`db\dbm_close`](../../docs/core_catalog/bindings/db.lm2#L845)
 
   Close a dbm file previously opened by apr_dbm_open
 
-  **Call shape [`apr_dbm_close`](../../docs/core_catalog/bindings/db.lm2#L655):**
+  **Call shape [`apr_dbm_close`](../../docs/core_catalog/bindings/db.lm2#L845):**
 
   ```lm2
   db\apr_util\dbm_close(input_dbm)
@@ -392,11 +392,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7026fee57f8e0ae9).
 
-- [`db\dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L82)
+- [`db\dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L272)
 
   Search for a key within the dbm
 
-  **Call shape [`apr_dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L82):**
+  **Call shape [`apr_dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L272):**
 
   ```lm2
   db\apr_util\dbm_exists(input_dbm input_key)
@@ -408,11 +408,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_edb335f19c671368).
 
-- [`db\dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L58)
+- [`db\dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L248)
 
   Proactively toss any memory associated with the apr_datum_t.
 
-  **Call shape [`apr_dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L58):**
+  **Call shape [`apr_dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L248):**
 
   ```lm2
   db\apr_util\dbm_freedatum(input_dbm input_data)
@@ -424,11 +424,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_606fbf4113556aaa).
 
-- [`db\dbm_open`](../../docs/core_catalog/bindings/db.lm2#L622)
+- [`db\dbm_open`](../../docs/core_catalog/bindings/db.lm2#L785)
 
   Open a dbm file by file name The dbm name may not be a true file name, as many dbm packages append suffixes for seperate data and index files.
 
-  **Call shape [`apr_dbm_open`](../../docs/core_catalog/bindings/db.lm2#L622):**
+  **Call shape [`apr_dbm_open`](../../docs/core_catalog/bindings/db.lm2#L785):**
 
   ```lm2
   db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
@@ -440,11 +440,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_fdf570a0e1102c99).
 
-- [`db\dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L600)
+- [`db\dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L812)
 
   Open a dbm file by file name and type of DBM The dbm name may not be a true file name, as many dbm packages append suffixes for seperate data and index files. In apr-util 0.9 and 1.x, the type arg was case insensitive. This was highly inefficient, and as of 2.x the dbm name must be provided in the correct case (lower case for all bundled providers)
 
-  **Call shape [`apr_dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L600):**
+  **Call shape [`apr_dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L812):**
 
   ```lm2
   db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm input_cntxt)
@@ -456,11 +456,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_44e6098ad66969fb).
 
-- [`db\dbm_store`](../../docs/core_catalog/bindings/db.lm2#L97)
+- [`db\dbm_store`](../../docs/core_catalog/bindings/db.lm2#L287)
 
   Store a dbm record value by key
 
-  **Call shape [`apr_dbm_store`](../../docs/core_catalog/bindings/db.lm2#L97):**
+  **Call shape [`apr_dbm_store`](../../docs/core_catalog/bindings/db.lm2#L287):**
 
   ```lm2
   db\apr_util\dbm_store(input_dbm input_key input_value)
@@ -472,14 +472,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_759a2985990f25c3).
 
-- [`db\memcache_add`](../../docs/core_catalog/bindings/db.lm2#L266)
+- [`db\memcache_add`](../../docs/core_catalog/bindings/db.lm2#L487)
 
   Adds value by key on the server
 
   **Result:** APR_SUCCESS if the key was added, APR_EEXIST if the key
   already exists on the server.
 
-  **Call shape [`apr_memcache_add`](../../docs/core_catalog/bindings/db.lm2#L266):**
+  **Call shape [`apr_memcache_add`](../../docs/core_catalog/bindings/db.lm2#L487):**
 
   ```lm2
   db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_timeout input_flags)
@@ -491,11 +491,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_95b2ceac299340d7).
 
-- [`db\memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L352)
+- [`db\memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L542)
 
   Adds a server to a client object Adding servers is not thread safe, and should be done once at startup.
 
-  **Call shape [`apr_memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L352):**
+  **Call shape [`apr_memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L542):**
 
   ```lm2
   db\apr_util\memcache_add_server(input_mc input_server)
@@ -507,11 +507,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_92aa75cf9e6612c8).
 
-- [`db\memcache_create`](../../docs/core_catalog/bindings/db.lm2#L408)
+- [`db\memcache_create`](../../docs/core_catalog/bindings/db.lm2#L598)
 
   Creates a new memcached client object
 
-  **Call shape [`apr_memcache_create`](../../docs/core_catalog/bindings/db.lm2#L408):**
+  **Call shape [`apr_memcache_create`](../../docs/core_catalog/bindings/db.lm2#L598):**
 
   ```lm2
   db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
@@ -523,11 +523,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_64982c7826ce7213).
 
-- [`db\memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L228)
+- [`db\memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L401)
 
   Decrements a value
 
-  **Call shape [`apr_memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L228):**
+  **Call shape [`apr_memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L401):**
 
   ```lm2
   db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
@@ -539,11 +539,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_603189dd797aa704).
 
-- [`db\memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L333)
+- [`db\memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L523)
 
   Disable a Server
 
-  **Call shape [`apr_memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L333):**
+  **Call shape [`apr_memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L523):**
 
   ```lm2
   db\apr_util\memcache_disable_server(input_mc input_ms)
@@ -555,11 +555,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_77abd9a50fb77688).
 
-- [`db\memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L340)
+- [`db\memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L530)
 
   Enables a Server for use again
 
-  **Call shape [`apr_memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L340):**
+  **Call shape [`apr_memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L530):**
 
   ```lm2
   db\apr_util\memcache_enable_server(input_mc input_ms)
@@ -571,13 +571,13 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_29c17075638c577f).
 
-- [`db\memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L211)
+- [`db\memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L465)
 
   Creates a crc32 hash used to split keys between servers The crc32 hash is not compatible with old memcached clients.
 
   **Result:** crc32 hash of data
 
-  **Call shape [`apr_memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L211):**
+  **Call shape [`apr_memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L465):**
 
   ```lm2
   db\apr_util\memcache_hash(input_mc input_data input_data_len)
@@ -589,11 +589,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_8c3eacb21d55add6).
 
-- [`db\memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L23)
+- [`db\memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L213)
 
   Pure CRC32 Hash. Used by some clients.
 
-  **Call shape [`apr_memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L23):**
+  **Call shape [`apr_memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L213):**
 
   ```lm2
   db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
@@ -605,11 +605,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_794037e333283ba7).
 
-- [`db\memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L31)
+- [`db\memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L221)
 
   hash compatible with the standard Perl Client.
 
-  **Call shape [`apr_memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L31):**
+  **Call shape [`apr_memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L221):**
 
   ```lm2
   db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
@@ -621,11 +621,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f9653edc442fba7e).
 
-- [`db\memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L244)
+- [`db\memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L417)
 
   Increments a value
 
-  **Call shape [`apr_memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L244):**
+  **Call shape [`apr_memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L417):**
 
   ```lm2
   db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
@@ -637,14 +637,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_85cb906e34078fa8).
 
-- [`db\memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L278)
+- [`db\memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L499)
 
   Replaces value by key on the server
 
   **Result:** APR_SUCCESS if the key was added, APR_EEXIST if the key
   did not exist on the server.
 
-  **Call shape [`apr_memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L278):**
+  **Call shape [`apr_memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L499):**
 
   ```lm2
   db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size input_timeout input_flags)
@@ -656,11 +656,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_72ee629275c2064b).
 
-- [`db\memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L470)
+- [`db\memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L623)
 
   Creates a new Server Object min, smax, and max are only used when APR_HAS_THREADS
 
-  **Call shape [`apr_memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L470):**
+  **Call shape [`apr_memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L623):**
 
   ```lm2
   db\apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
@@ -672,11 +672,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6b395613eb883ed7).
 
-- [`db\memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L165)
+- [`db\memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L355)
 
   Query a server for statistics
 
-  **Call shape [`apr_memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L165):**
+  **Call shape [`apr_memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L355):**
 
   ```lm2
   db\apr_util\memcache_stats(input_ms input_p input_stats)
@@ -688,11 +688,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_8980fbd56ecd6fa2).
 
-- [`db\memcache_version`](../../docs/core_catalog/bindings/db.lm2#L180)
+- [`db\memcache_version`](../../docs/core_catalog/bindings/db.lm2#L370)
 
   Query a server's version
 
-  **Call shape [`apr_memcache_version`](../../docs/core_catalog/bindings/db.lm2#L180):**
+  **Call shape [`apr_memcache_version`](../../docs/core_catalog/bindings/db.lm2#L370):**
 
   ```lm2
   db\apr_util\memcache_version(input_ms input_p input_baton)
@@ -704,11 +704,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_04c4c2555bbefdf2).
 
-- [`db\sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L666)
+- [`db\sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L856)
 
   Close an sdbm file previously opened by apr_sdbm_open
 
-  **Call shape [`apr_sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L666):**
+  **Call shape [`apr_sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L856):**
 
   ```lm2
   db\apr_util\sdbm_close(input_db)
@@ -720,11 +720,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b3631c9a235488a1).
 
-- [`db\sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L536)
+- [`db\sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L726)
 
   Lock an sdbm database for concurency of multiple operations Calls to apr_sdbm_lock may be nested. All apr_sdbm functions perform implicit locking. Since an APR_FLOCK_SHARED lock cannot be portably promoted to an APR_FLOCK_EXCLUSIVE lock, apr_sdbm_store and apr_sdbm_delete calls will fail if an APR_FLOCK_SHARED lock is held. The apr_sdbm_lock call requires the database to be opened with the APR_SHARELOCK mode value.
 
-  **Call shape [`apr_sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L536):**
+  **Call shape [`apr_sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L726):**
 
   ```lm2
   db\apr_util\sdbm_lock(input_db input_type)
@@ -736,11 +736,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1a689573b3ef2860).
 
-- [`db\sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L645)
+- [`db\sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L835)
 
   Open an sdbm database by file name The sdbm name is not a true file name, as sdbm appends suffixes for seperate data and index files.
 
-  **Call shape [`apr_sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L645):**
+  **Call shape [`apr_sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L835):**
 
   ```lm2
   db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
@@ -752,11 +752,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6bb49cc1a685f934).
 
-- [`db\sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L682)
+- [`db\sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L872)
 
   Returns true if the sdbm database opened for read-only access
 
-  **Call shape [`apr_sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L682):**
+  **Call shape [`apr_sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L872):**
 
   ```lm2
   db\apr_util\sdbm_rdonly(input_db)
@@ -768,11 +768,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_abf2b51056f12322).
 
-- [`db\sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L507)
+- [`db\sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L697)
 
   Store an sdbm record value by key
 
-  **Call shape [`apr_sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L507):**
+  **Call shape [`apr_sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L697):**
 
   ```lm2
   db\apr_util\sdbm_store(input_db input_key input_value input_opt)
@@ -784,11 +784,11 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_eef53e8a725c1929).
 
-- [`db\sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L672)
+- [`db\sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L862)
 
   Release an sdbm lock previously aquired by apr_sdbm_lock
 
-  **Call shape [`apr_sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L672):**
+  **Call shape [`apr_sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L862):**
 
   ```lm2
   db\apr_util\sdbm_unlock(input_db)

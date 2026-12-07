@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.parserutils_buffer` | buffer, к которому нужно добавить |
-| `data` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | Данные для добавления |
+| `buffer` | `@parserutils_buffer` | buffer, к которому нужно добавить |
+| `data` | `const_uint8_t_ptr` | Данные для добавления |
 | `len` | `size_t` | Длина добавляемых данных в byte. |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_buffer_append ( parserutils_buffer * buffer , const uint8_t * data , size_t len )
@@ -25,7 +27,7 @@ parserutils_error parserutils_buffer_append ( parserutils_buffer * buffer , cons
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_buffer_append`](../text.lm2#L8998):**
+**Форма вызова [`parserutils_buffer_append`](../text.lm2#L10342):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
@@ -43,17 +45,19 @@ text\unicode\libparserutils\parserutils_buffer_append(input_buffer input_data in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.parserutils_buffer` | buffer, к которому нужно добавить |
+| `buffer` | `@parserutils_buffer` | buffer, к которому нужно добавить |
 | `count` | `size_t` | Число data blocks, которые требуется добавить. |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
+**Тип результата LMX:** `parserutils_error`.
+
 ```c
 parserutils_error parserutils_buffer_appendv ( parserutils_buffer * buffer , size_t count , ... )
 ```
 
-**Native result:** `parserutils_error`.
+**Нативный результат:** `parserutils_error`.
 
 **Форма вызова `parserutils_buffer_appendv`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -67,7 +71,9 @@ parserutils_error parserutils_buffer_appendv ( parserutils_buffer * buffer , siz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@@c.parserutils_buffer` | pointer на место для получения buffer memory |
+| `buffer` | `@@parserutils_buffer` | pointer на место для получения buffer memory |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_buffer_create ( parserutils_buffer * * buffer )
@@ -77,7 +83,7 @@ parserutils_error parserutils_buffer_create ( parserutils_buffer * * buffer )
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неправильных parameter, PARSERUTILS_NOMEM при нехватке memory.
 
-**Форма вызова [`parserutils_buffer_create`](../text.lm2#L9392):**
+**Форма вызова [`parserutils_buffer_create`](../text.lm2#L10870):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_buffer_create(input_buffer)
@@ -95,7 +101,9 @@ text\unicode\libparserutils\parserutils_buffer_create(input_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.parserutils_buffer` | buffer для уничтожения |
+| `buffer` | `@parserutils_buffer` | buffer для уничтожения |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_buffer_destroy ( parserutils_buffer * buffer )
@@ -105,7 +113,7 @@ parserutils_error parserutils_buffer_destroy ( parserutils_buffer * buffer )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_buffer_destroy`](../text.lm2#L9288):**
+**Форма вызова [`parserutils_buffer_destroy`](../text.lm2#L10766):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
@@ -123,9 +131,11 @@ text\unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.parserutils_buffer` | buffer, из которого удаляются данные |
+| `buffer` | `@parserutils_buffer` | buffer, из которого удаляются данные |
 | `offset` | `size_t` | offset в buffer начала раздела |
 | `len` | `size_t` | Количество byte, которые нужно отбросить |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_buffer_discard ( parserutils_buffer * buffer , size_t offset , size_t len )
@@ -135,7 +145,7 @@ parserutils_error parserutils_buffer_discard ( parserutils_buffer * buffer , siz
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_buffer_discard`](../text.lm2#L9032):**
+**Форма вызова [`parserutils_buffer_discard`](../text.lm2#L10376):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
@@ -153,7 +163,9 @@ text\unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.parserutils_buffer` | buffer для расширения |
+| `buffer` | `@parserutils_buffer` | buffer для расширения |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_buffer_grow ( parserutils_buffer * buffer )
@@ -163,7 +175,7 @@ parserutils_error parserutils_buffer_grow ( parserutils_buffer * buffer )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_buffer_grow`](../text.lm2#L9295):**
+**Форма вызова [`parserutils_buffer_grow`](../text.lm2#L10773):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
@@ -181,10 +193,12 @@ text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.parserutils_buffer` | buffer для вставки |
+| `buffer` | `@parserutils_buffer` | buffer для вставки |
 | `offset` | `size_t` | offset в buffer для вставки. |
-| `data` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | Данные для вставки |
+| `data` | `const_uint8_t_ptr` | Данные для вставки |
 | `len` | `size_t` | Длина в byte данных для вставки. |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_buffer_insert ( parserutils_buffer * buffer , size_t offset , const uint8_t * data , size_t len )
@@ -194,7 +208,7 @@ parserutils_error parserutils_buffer_insert ( parserutils_buffer * buffer , size
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_buffer_insert`](../text.lm2#L9016):**
+**Форма вызова [`parserutils_buffer_insert`](../text.lm2#L10360):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
@@ -212,15 +226,17 @@ text\unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.parserutils_buffer` | — |
+| `buffer` | `@parserutils_buffer` | — |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_buffer_randomise ( parserutils_buffer * buffer )
 ```
 
-**Native result:** `parserutils_error`.
+**Нативный результат:** `parserutils_error`.
 
-**Форма вызова [`parserutils_buffer_randomise`](../text.lm2#L9300):**
+**Форма вызова [`parserutils_buffer_randomise`](../text.lm2#L10778):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
@@ -240,8 +256,10 @@ text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `charset` | `c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8` | Целевая кодировка |
-| `codec` | `@@c.parserutils_charset_codec` | pointer на место для получения instance кодека |
+| `charset` | `const_char_ptr` | Целевая кодировка |
+| `codec` | `@@parserutils_charset_codec` | pointer на место для получения instance кодека |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_codec_create ( const char * charset , parserutils_charset_codec * * codec )
@@ -251,7 +269,7 @@ parserutils_error parserutils_charset_codec_create ( const char * charset , pars
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неверных parameter, PARSERUTILS_NOMEM при нехватке memory, PARSERUTILS_BADENCODING при неподдерживаемой кодировке
 
-**Форма вызова [`parserutils_charset_codec_create`](../text.lm2#L8747):**
+**Форма вызова [`parserutils_charset_codec_create`](../text.lm2#L10102):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
@@ -269,11 +287,13 @@ text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codec` | `@c.parserutils_charset_codec` | Кодек, который нужно использовать |
-| `source` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_3e4dbf13c3` | pointer на pointer на исходные данные |
+| `codec` | `@parserutils_charset_codec` | Кодек, который нужно использовать |
+| `source` | `const_uint8_t_ptr_ptr` | pointer на pointer на исходные данные |
 | `sourcelen` | `@size_t` | pointer на длину (в byte) исходных данных |
-| `dest` | `@@c.uint8_t` | pointer на pointer на output buffer |
+| `dest` | `@@uint8_t` | pointer на pointer на output buffer |
 | `destlen` | `@size_t` | pointer на длину (в byte) output buffer |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_codec_decode ( parserutils_charset_codec * codec , const uint8_t * * source , size_t * sourcelen , uint8_t * * dest , size_t * destlen )
@@ -287,7 +307,7 @@ source, sourcelen, dest и destlen будут соответствующим о�
 
 Вызовите это с исходной длиной 0, чтобы очистить все buffer.
 
-**Форма вызова [`parserutils_charset_codec_decode`](../text.lm2#L9053):**
+**Форма вызова [`parserutils_charset_codec_decode`](../text.lm2#L10397):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
@@ -305,7 +325,9 @@ text\unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codec` | `@c.parserutils_charset_codec` | Кодек для уничтожения |
+| `codec` | `@parserutils_charset_codec` | Кодек для уничтожения |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_codec_destroy ( parserutils_charset_codec * codec )
@@ -315,7 +337,7 @@ parserutils_error parserutils_charset_codec_destroy ( parserutils_charset_codec 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_codec_destroy`](../text.lm2#L9312):**
+**Форма вызова [`parserutils_charset_codec_destroy`](../text.lm2#L10790):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
@@ -333,11 +355,13 @@ text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codec` | `@c.parserutils_charset_codec` | Кодек, который нужно использовать |
-| `source` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_3e4dbf13c3` | pointer на pointer на исходные данные |
+| `codec` | `@parserutils_charset_codec` | Кодек, который нужно использовать |
+| `source` | `const_uint8_t_ptr_ptr` | pointer на pointer на исходные данные |
 | `sourcelen` | `@size_t` | pointer на длину (в byte) исходных данных |
-| `dest` | `@@c.uint8_t` | pointer на pointer на output buffer |
+| `dest` | `@@uint8_t` | pointer на pointer на output buffer |
 | `destlen` | `@size_t` | pointer на длину (в byte) output buffer |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_codec_encode ( parserutils_charset_codec * codec , const uint8_t * * source , size_t * sourcelen , uint8_t * * dest , size_t * destlen )
@@ -349,7 +373,7 @@ parserutils_error parserutils_charset_codec_encode ( parserutils_charset_codec *
 
 source, sourcelen, dest и destlen будут соответствующим образом обновлены при выходе
 
-**Форма вызова [`parserutils_charset_codec_encode`](../text.lm2#L9065):**
+**Форма вызова [`parserutils_charset_codec_encode`](../text.lm2#L10409):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
@@ -367,7 +391,9 @@ text\unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codec` | `@c.parserutils_charset_codec` | Кодек для сброса |
+| `codec` | `@parserutils_charset_codec` | Кодек для сброса |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_codec_reset ( parserutils_charset_codec * codec )
@@ -379,7 +405,7 @@ parserutils_error parserutils_charset_codec_reset ( parserutils_charset_codec * 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_codec_reset`](../text.lm2#L9319):**
+**Форма вызова [`parserutils_charset_codec_reset`](../text.lm2#L10797):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
@@ -397,9 +423,11 @@ text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codec` | `@c.parserutils_charset_codec` | Кодек для настройки |
-| `type` | `c.parserutils_charset_codec_opttype` | type опции кодека для настройки |
-| `params` | `@c.parserutils_charset_codec_optparams` | parameter, специфичные для опции |
+| `codec` | `@parserutils_charset_codec` | Кодек для настройки |
+| `type` | `parserutils_charset_codec_opttype` | type опции кодека для настройки |
+| `params` | `@parserutils_charset_codec_optparams` | parameter, специфичные для опции |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_codec_setopt ( parserutils_charset_codec * codec , parserutils_charset_codec_opttype type , parserutils_charset_codec_optparams * params )
@@ -409,7 +437,7 @@ parserutils_error parserutils_charset_codec_setopt ( parserutils_charset_codec *
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_codec_setopt`](../text.lm2#L9081):**
+**Форма вызова [`parserutils_charset_codec_setopt`](../text.lm2#L10425):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
@@ -427,8 +455,10 @@ text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_t
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alias` | `c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8` | Псевдоним для поиска |
+| `alias` | `const_char_ptr` | Псевдоним для поиска |
 | `len` | `size_t` | Длина string псевдонима |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 uint16_t parserutils_charset_mibenum_from_name ( const char * alias , size_t len )
@@ -440,7 +470,7 @@ uint16_t parserutils_charset_mibenum_from_name ( const char * alias , size_t len
 
 **Результат:** Значение перечисления MIB или 0, если не найдено.
 
-**Форма вызова [`parserutils_charset_mibenum_from_name`](../text.lm2#L8761):**
+**Форма вызова [`parserutils_charset_mibenum_from_name`](../text.lm2#L10116):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
@@ -458,7 +488,9 @@ text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mibenum` | `c.uint16_t` | Перечисление MIB, которое следует учитывать. |
+| `mibenum` | `uint16_t` | Перечисление MIB, которое следует учитывать. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool parserutils_charset_mibenum_is_unicode ( uint16_t mibenum )
@@ -470,7 +502,7 @@ bool parserutils_charset_mibenum_is_unicode ( uint16_t mibenum )
 
 **Результат:** true, если вариант Unicode, и false в противном случае
 
-**Форма вызова [`parserutils_charset_mibenum_is_unicode`](../text.lm2#L8700):**
+**Форма вызова [`parserutils_charset_mibenum_is_unicode`](../text.lm2#L10893):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
@@ -488,7 +520,9 @@ text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mibenum` | `c.uint16_t` | Значение перечисления MIB |
+| `mibenum` | `uint16_t` | Значение перечисления MIB |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * parserutils_charset_mibenum_to_name ( uint16_t mibenum )
@@ -500,7 +534,7 @@ const char * parserutils_charset_mibenum_to_name ( uint16_t mibenum )
 
 **Результат:** pointer на каноническое имя или NULL, если не найден.
 
-**Форма вызова [`parserutils_charset_mibenum_to_name`](../text.lm2#L8711):**
+**Форма вызова [`parserutils_charset_mibenum_to_name`](../text.lm2#L10882):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
@@ -518,8 +552,10 @@ text\unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | pointer на начало символа |
+| `s` | `const_uint8_t_ptr` | pointer на начало символа |
 | `len` | `@size_t` | pointer на местоположение для получения длины |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_utf16_char_byte_length ( const uint8_t * s , size_t * len )
@@ -529,7 +565,7 @@ parserutils_error parserutils_charset_utf16_char_byte_length ( const uint8_t * s
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_char_byte_length`](../text.lm2#L8917):**
+**Форма вызова [`parserutils_charset_utf16_char_byte_length`](../text.lm2#L10164):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
@@ -547,9 +583,11 @@ text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ucs4` | `c.uint32_t` | Символ для обработки (0 <= c <= 0x7FFFFFFF) (порядок байтов хоста) |
-| `s` | `@c.uint8_t` | pointer на output buffer длиной 4 byte |
+| `ucs4` | `uint32_t` | Символ для обработки (0 <= c <= 0x7FFFFFFF) (порядок байтов хоста) |
+| `s` | `@uint8_t` | pointer на output buffer длиной 4 byte |
 | `len` | `@size_t` | pointer на местоположение для получения длины многобайтовой последовательности |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_utf16_from_ucs4 ( uint32_t ucs4 , uint8_t * s , size_t * len )
@@ -559,7 +597,7 @@ parserutils_error parserutils_charset_utf16_from_ucs4 ( uint32_t ucs4 , uint8_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_from_ucs4`](../text.lm2#L8966):**
+**Форма вызова [`parserutils_charset_utf16_from_ucs4`](../text.lm2#L10652):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
@@ -577,9 +615,11 @@ text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string |
+| `s` | `const_uint8_t_ptr` | string |
 | `max` | `size_t` | Максимальная длина |
 | `len` | `@size_t` | pointer на местоположение для получения длины string |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_utf16_length ( const uint8_t * s , size_t max , size_t * len )
@@ -589,7 +629,7 @@ parserutils_error parserutils_charset_utf16_length ( const uint8_t * s , size_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_length`](../text.lm2#L8941):**
+**Форма вызова [`parserutils_charset_utf16_length`](../text.lm2#L10188):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
@@ -607,10 +647,12 @@ text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string (предполагается допустимой) |
-| `len` | `c.uint32_t` | Максимальное offset в string |
-| `off` | `c.uint32_t` | offset в string, с которой она начинается |
-| `nextoff` | `@c.uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
+| `s` | `const_uint8_t_ptr` | string (предполагается допустимой) |
+| `len` | `uint32_t` | Максимальное offset в string |
+| `off` | `uint32_t` | offset в string, с которой она начинается |
+| `nextoff` | `@uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_utf16_next ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
@@ -620,7 +662,7 @@ parserutils_error parserutils_charset_utf16_next ( const uint8_t * s , uint32_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_next`](../text.lm2#L8873):**
+**Форма вызова [`parserutils_charset_utf16_next`](../text.lm2#L10268):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
@@ -638,10 +680,12 @@ text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string (предположительно имеет сомнительную достоверность) |
-| `len` | `c.uint32_t` | Максимальное offset в string |
-| `off` | `c.uint32_t` | offset в string, с которой она начинается |
-| `nextoff` | `@c.uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
+| `s` | `const_uint8_t_ptr` | string (предположительно имеет сомнительную достоверность) |
+| `len` | `uint32_t` | Максимальное offset в string |
+| `off` | `uint32_t` | offset в string, с которой она начинается |
+| `nextoff` | `@uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_utf16_next_paranoid ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
@@ -651,7 +695,7 @@ parserutils_error parserutils_charset_utf16_next_paranoid ( const uint8_t * s , 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_next_paranoid`](../text.lm2#L8883):**
+**Форма вызова [`parserutils_charset_utf16_next_paranoid`](../text.lm2#L10278):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
@@ -669,9 +713,11 @@ text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string |
-| `off` | `c.uint32_t` | offset в string, с которой она начинается |
-| `prevoff` | `@c.uint32_t` | pointer на место для получения offset первого byte предыдущего допустимого символа. |
+| `s` | `const_uint8_t_ptr` | string |
+| `off` | `uint32_t` | offset в string, с которой она начинается |
+| `prevoff` | `@uint32_t` | pointer на место для получения offset первого byte предыдущего допустимого символа. |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_utf16_prev ( const uint8_t * s , uint32_t off , uint32_t * prevoff )
@@ -681,7 +727,7 @@ parserutils_error parserutils_charset_utf16_prev ( const uint8_t * s , uint32_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_prev`](../text.lm2#L8818):**
+**Форма вызова [`parserutils_charset_utf16_prev`](../text.lm2#L10241):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
@@ -699,10 +745,12 @@ text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | Последовательность обработки |
+| `s` | `const_uint8_t_ptr` | Последовательность обработки |
 | `len` | `size_t` | Длина последовательности в byte |
-| `ucs4` | `@c.uint32_t` | pointer на местоположение для получения символа UCS-4  (порядок байтов хоста) |
+| `ucs4` | `@uint32_t` | pointer на местоположение для получения символа UCS-4  (порядок байтов хоста) |
 | `clen` | `@size_t` | pointer на место для получения байтовой длины последовательности UTF-16 |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_utf16_to_ucs4 ( const uint8_t * s , size_t len , uint32_t * ucs4 , size_t * clen )
@@ -712,7 +760,7 @@ parserutils_error parserutils_charset_utf16_to_ucs4 ( const uint8_t * s , size_t
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_to_ucs4`](../text.lm2#L8845):**
+**Форма вызова [`parserutils_charset_utf16_to_ucs4`](../text.lm2#L10215):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
@@ -730,8 +778,10 @@ text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | pointer на начало символа |
+| `s` | `const_uint8_t_ptr` | pointer на начало символа |
 | `len` | `@size_t` | pointer на местоположение для получения длины |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_utf8_char_byte_length ( const uint8_t * s , size_t * len )
@@ -741,7 +791,7 @@ parserutils_error parserutils_charset_utf8_char_byte_length ( const uint8_t * s 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_char_byte_length`](../text.lm2#L8925):**
+**Форма вызова [`parserutils_charset_utf8_char_byte_length`](../text.lm2#L10172):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
@@ -759,9 +809,11 @@ text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ucs4` | `c.uint32_t` | Символ для обработки (0 <= c <= 0x7FFFFFFF) (порядок байтов хоста) |
-| `s` | `@@c.uint8_t` | pointer на pointer на output buffer, обновляемый при выходе |
+| `ucs4` | `uint32_t` | Символ для обработки (0 <= c <= 0x7FFFFFFF) (порядок байтов хоста) |
+| `s` | `@@uint8_t` | pointer на pointer на output buffer, обновляемый при выходе |
 | `len` | `@size_t` | pointer на длину output buffer в byte, обновляемый при выходе |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_utf8_from_ucs4 ( uint32_t ucs4 , uint8_t * * s , size_t * len )
@@ -773,7 +825,7 @@ parserutils_error parserutils_charset_utf8_from_ucs4 ( uint32_t ucs4 , uint8_t *
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_from_ucs4`](../text.lm2#L8982):**
+**Форма вызова [`parserutils_charset_utf8_from_ucs4`](../text.lm2#L10636):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
@@ -791,9 +843,11 @@ text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string |
+| `s` | `const_uint8_t_ptr` | string |
 | `max` | `size_t` | Максимальная длина |
 | `len` | `@size_t` | pointer на местоположение для получения длины string |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_utf8_length ( const uint8_t * s , size_t max , size_t * len )
@@ -803,7 +857,7 @@ parserutils_error parserutils_charset_utf8_length ( const uint8_t * s , size_t m
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_length`](../text.lm2#L8950):**
+**Форма вызова [`parserutils_charset_utf8_length`](../text.lm2#L10197):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
@@ -821,10 +875,12 @@ text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string (предполагается допустимой) |
-| `len` | `c.uint32_t` | Максимальное offset в string |
-| `off` | `c.uint32_t` | offset в string, с которой она начинается |
-| `nextoff` | `@c.uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
+| `s` | `const_uint8_t_ptr` | string (предполагается допустимой) |
+| `len` | `uint32_t` | Максимальное offset в string |
+| `off` | `uint32_t` | offset в string, с которой она начинается |
+| `nextoff` | `@uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_utf8_next ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
@@ -834,7 +890,7 @@ parserutils_error parserutils_charset_utf8_next ( const uint8_t * s , uint32_t l
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_next`](../text.lm2#L8893):**
+**Форма вызова [`parserutils_charset_utf8_next`](../text.lm2#L10288):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
@@ -852,10 +908,12 @@ text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string (предположительно имеет сомнительную достоверность) |
-| `len` | `c.uint32_t` | Максимальное offset в string |
-| `off` | `c.uint32_t` | offset в string, с которой она начинается |
-| `nextoff` | `@c.uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
+| `s` | `const_uint8_t_ptr` | string (предположительно имеет сомнительную достоверность) |
+| `len` | `uint32_t` | Максимальное offset в string |
+| `off` | `uint32_t` | offset в string, с которой она начинается |
+| `nextoff` | `@uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_utf8_next_paranoid ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
@@ -865,7 +923,7 @@ parserutils_error parserutils_charset_utf8_next_paranoid ( const uint8_t * s , u
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_next_paranoid`](../text.lm2#L8903):**
+**Форма вызова [`parserutils_charset_utf8_next_paranoid`](../text.lm2#L10298):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
@@ -883,9 +941,11 @@ text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string |
-| `off` | `c.uint32_t` | offset в string, с которой она начинается |
-| `prevoff` | `@c.uint32_t` | pointer на место для получения offset первого byte предыдущего допустимого символа. |
+| `s` | `const_uint8_t_ptr` | string |
+| `off` | `uint32_t` | offset в string, с которой она начинается |
+| `prevoff` | `@uint32_t` | pointer на место для получения offset первого byte предыдущего допустимого символа. |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_utf8_prev ( const uint8_t * s , uint32_t off , uint32_t * prevoff )
@@ -895,7 +955,7 @@ parserutils_error parserutils_charset_utf8_prev ( const uint8_t * s , uint32_t o
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_prev`](../text.lm2#L8827):**
+**Форма вызова [`parserutils_charset_utf8_prev`](../text.lm2#L10250):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
@@ -913,10 +973,12 @@ text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | Последовательность обработки |
+| `s` | `const_uint8_t_ptr` | Последовательность обработки |
 | `len` | `size_t` | Длина последовательности |
-| `ucs4` | `@c.uint32_t` | pointer на местоположение для получения символа UCS-4  (порядок байтов хоста) |
+| `ucs4` | `@uint32_t` | pointer на местоположение для получения символа UCS-4  (порядок байтов хоста) |
 | `clen` | `@size_t` | pointer на место для получения байтовой длины последовательности UTF-8 |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_charset_utf8_to_ucs4 ( const uint8_t * s , size_t len , uint32_t * ucs4 , size_t * clen )
@@ -928,7 +990,7 @@ parserutils_error parserutils_charset_utf8_to_ucs4 ( const uint8_t * s , size_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_to_ucs4`](../text.lm2#L8855):**
+**Форма вызова [`parserutils_charset_utf8_to_ucs4`](../text.lm2#L10225):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
@@ -946,8 +1008,10 @@ text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8` | string, содержащая имя ошибки |
+| `str` | `const_char_ptr` | string, содержащая имя ошибки |
 | `len` | `size_t` | Длина string (byte) |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_error_from_string ( const char * str , size_t len )
@@ -959,7 +1023,7 @@ parserutils_error parserutils_error_from_string ( const char * str , size_t len 
 
 **Результат:** error code или PARSERUTILS_OK, если неизвестен.
 
-**Форма вызова [`parserutils_error_from_string`](../text.lm2#L8774):**
+**Форма вызова [`parserutils_error_from_string`](../text.lm2#L10129):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
@@ -977,7 +1041,9 @@ text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `c.parserutils_error` | error code для преобразования |
+| `error` | `parserutils_error` | error code для преобразования |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * parserutils_error_to_string ( parserutils_error error )
@@ -989,7 +1055,7 @@ const char * parserutils_error_to_string ( parserutils_error error )
 
 **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
-**Форма вызова [`parserutils_error_to_string`](../text.lm2#L8688):**
+**Форма вызова [`parserutils_error_to_string`](../text.lm2#L10724):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_error_to_string(input_error)
@@ -1007,7 +1073,7 @@ text\unicode\libparserutils\parserutils_error_to_string(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.parserutils_inputstream` | stream, позицию которого продвигать |
+| `stream` | `@parserutils_inputstream` | stream, позицию которого продвигать |
 | `bytes` | `size_t` | Количество byte для продвижения |
 
 ```c
@@ -1016,9 +1082,9 @@ static inline void parserutils_inputstream_advance ( parserutils_inputstream * s
 
 Переместить текущую позицию stream
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`parserutils_inputstream_advance`](../text.lm2#L9150):**
+**Форма вызова [`parserutils_inputstream_advance`](../text.lm2#L10494):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
@@ -1036,9 +1102,11 @@ text\unicode\libparserutils\parserutils_inputstream_advance(input_stream input_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.parserutils_inputstream` | input stream для добавления данных |
-| `data` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | Данные для добавления (в кодировке документа) или NULL для flag EOF. |
+| `stream` | `@parserutils_inputstream` | input stream для добавления данных |
+| `data` | `const_uint8_t_ptr` | Данные для добавления (в кодировке документа) или NULL для flag EOF. |
 | `len` | `size_t` | Длина данных в byte |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_inputstream_append ( parserutils_inputstream * stream , const uint8_t * data , size_t len )
@@ -1048,7 +1116,7 @@ parserutils_error parserutils_inputstream_append ( parserutils_inputstream * str
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_inputstream_append`](../text.lm2#L9097):**
+**Форма вызова [`parserutils_inputstream_append`](../text.lm2#L10459):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
@@ -1066,9 +1134,11 @@ text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_da
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.parserutils_inputstream` | input stream для изменения |
-| `enc` | `c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8` | Имя кодировки |
-| `source` | `c.uint32_t` | Идентификатор источника кодировки |
+| `stream` | `@parserutils_inputstream` | input stream для изменения |
+| `enc` | `const_char_ptr` | Имя кодировки |
+| `source` | `uint32_t` | Идентификатор источника кодировки |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_inputstream_change_charset ( parserutils_inputstream * stream , const char * enc , uint32_t source )
@@ -1080,7 +1150,7 @@ parserutils_error parserutils_inputstream_change_charset ( parserutils_inputstre
 
 **Результат:** PARSERUTILS_OK в случае успеха, PARSERUTILS_BADPARM в случае неверных parameter, PARSERUTILS_INVALID, если вызывается после чтения данных из stream, PARSERUTILS_BADENCODING, если кодировка не поддерживается, PARSERUTILS_NOMEM в случае исчерпания memory.
 
-**Форма вызова [`parserutils_inputstream_change_charset`](../text.lm2#L9124):**
+**Форма вызова [`parserutils_inputstream_change_charset`](../text.lm2#L10443):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
@@ -1098,10 +1168,12 @@ text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8` | Кодировка документа или NULL для автоматического определения |
-| `encsrc` | `c.uint32_t` | Значение источника кодирования, если указано, или 0. |
-| `csdetect` | `c.parserutils_charset_detect_func` | function определения кодировки или NULL |
-| `stream` | `@@c.parserutils_inputstream` | pointer на место для получения instance stream |
+| `enc` | `const_char_ptr` | Кодировка документа или NULL для автоматического определения |
+| `encsrc` | `uint32_t` | Значение источника кодирования, если указано, или 0. |
+| `csdetect` | `parserutils_charset_detect_func` | function определения кодировки или NULL |
+| `stream` | `@@parserutils_inputstream` | pointer на место для получения instance stream |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_inputstream_create ( const char * enc , uint32_t encsrc , parserutils_charset_detect_func csdetect , parserutils_inputstream * * stream )
@@ -1113,7 +1185,7 @@ parserutils_error parserutils_inputstream_create ( const char * enc , uint32_t e
 
 Значение 0 определяется как источник кодирования с самым низким приоритетом (т. е. резервная кодировка по умолчанию). Помимо этого, никакая дальнейшая интерпретация источника кодирования не производится.
 
-**Форма вызова [`parserutils_inputstream_create`](../text.lm2#L8732):**
+**Форма вызова [`parserutils_inputstream_create`](../text.lm2#L10150):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
@@ -1131,7 +1203,9 @@ text\unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.parserutils_inputstream` | input stream для уничтожения |
+| `stream` | `@parserutils_inputstream` | input stream для уничтожения |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_inputstream_destroy ( parserutils_inputstream * stream )
@@ -1141,7 +1215,7 @@ parserutils_error parserutils_inputstream_destroy ( parserutils_inputstream * st
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_inputstream_destroy`](../text.lm2#L9331):**
+**Форма вызова [`parserutils_inputstream_destroy`](../text.lm2#L10809):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
@@ -1159,9 +1233,11 @@ text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.parserutils_inputstream` | input stream для вставки в |
-| `data` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | Данные для вставки (UTF-8 encoded) |
+| `stream` | `@parserutils_inputstream` | input stream для вставки в |
+| `data` | `const_uint8_t_ptr` | Данные для вставки (UTF-8 encoded) |
 | `len` | `size_t` | Длина данных в byte |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_inputstream_insert ( parserutils_inputstream * stream , const uint8_t * data , size_t len )
@@ -1171,7 +1247,7 @@ parserutils_error parserutils_inputstream_insert ( parserutils_inputstream * str
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_inputstream_insert`](../text.lm2#L9106):**
+**Форма вызова [`parserutils_inputstream_insert`](../text.lm2#L10468):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
@@ -1189,10 +1265,12 @@ text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_da
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.parserutils_inputstream` | Стрим для просмотра |
+| `stream` | `@parserutils_inputstream` | Стрим для просмотра |
 | `offset` | `size_t` | Байтовое offset начала символа |
-| `ptr` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_3e4dbf13c3` | pointer на местоположение для получения pointer на символьные данные |
+| `ptr` | `const_uint8_t_ptr_ptr` | pointer на местоположение для получения pointer на символьные данные |
 | `length` | `@size_t` | pointer на место для получения длины символа (в byte) |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 static inline parserutils_error parserutils_inputstream_peek ( parserutils_inputstream * stream , size_t offset , const uint8_t * * ptr , size_t * length )
@@ -1209,7 +1287,7 @@ _BADPARM — при неверных parameter.
 
 После того как курсор stream пройдёт символ, на который указывает результат этого вызова (то есть parserutils_inputstream_advance передвинет курсор за этот символ), действительность данных по возвращённому pointer больше не гарантируется. Поэтому разыменовывать pointer после того, как курсор прошёл соответствующие данные, — ошибка.
 
-**Форма вызова [`parserutils_inputstream_peek`](../text.lm2#L9173):**
+**Форма вызова [`parserutils_inputstream_peek`](../text.lm2#L10517):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
@@ -1227,10 +1305,12 @@ text\unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offs
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.parserutils_inputstream` | Стрим для просмотра |
+| `stream` | `@parserutils_inputstream` | Стрим для просмотра |
 | `offset` | `size_t` | Байтовое offset начала символа |
-| `ptr` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_3e4dbf13c3` | pointer на местоположение для получения pointer на символьные данные |
+| `ptr` | `const_uint8_t_ptr_ptr` | pointer на местоположение для получения pointer на символьные данные |
 | `length` | `@size_t` | pointer на место для получения длины символа (в byte) |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_inputstream_peek_slow ( parserutils_inputstream * stream , size_t offset , const uint8_t * * ptr , size_t * length )
@@ -1249,7 +1329,7 @@ _BADPARM — при неверных parameter.
 
 После того как курсор stream пройдёт символ, на который указывает результат этого вызова (то есть parserutils_inputstream_advance передвинет курсор за этот символ), действительность данных по возвращённому pointer больше не гарантируется. Поэтому разыменовывать pointer после того, как курсор прошёл соответствующие данные, — ошибка.
 
-**Форма вызова [`parserutils_inputstream_peek_slow`](../text.lm2#L9188):**
+**Форма вызова [`parserutils_inputstream_peek_slow`](../text.lm2#L10532):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
@@ -1267,8 +1347,10 @@ text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.parserutils_inputstream` | input stream для запроса |
-| `source` | `@c.uint32_t` | pointer на местоположение для получения идентификатора источника кодировки |
+| `stream` | `@parserutils_inputstream` | input stream для запроса |
+| `source` | `@uint32_t` | pointer на местоположение для получения идентификатора источника кодировки |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * parserutils_inputstream_read_charset ( parserutils_inputstream * stream , uint32_t * source )
@@ -1280,7 +1362,7 @@ const char * parserutils_inputstream_read_charset ( parserutils_inputstream * st
 
 **Результат:** pointer на имя кодировки (постоянный; не освобождать)
 
-**Форма вызова [`parserutils_inputstream_read_charset`](../text.lm2#L9138):**
+**Форма вызова [`parserutils_inputstream_read_charset`](../text.lm2#L10482):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
@@ -1300,7 +1382,9 @@ text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream in
 |---|---|---|
 | `item_size` | `size_t` | Длина в byte элемента в stack |
 | `chunk_size` | `size_t` | Количество слотов stack в чанке |
-| `stack` | `@@c.parserutils_stack` | pointer на место для получения instance stack |
+| `stack` | `@@parserutils_stack` | pointer на место для получения instance stack |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_stack_create ( size_t item_size , size_t chunk_size , parserutils_stack * * stack )
@@ -1310,7 +1394,7 @@ parserutils_error parserutils_stack_create ( size_t item_size , size_t chunk_siz
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неправильных parameter PARSERUTILS_NOMEM при нехватке memory
 
-**Форма вызова [`parserutils_stack_create`](../text.lm2#L9260):**
+**Форма вызова [`parserutils_stack_create`](../text.lm2#L10604):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
@@ -1328,7 +1412,9 @@ text\unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stack` | `@c.parserutils_stack` | stack, который нужно уничтожить |
+| `stack` | `@parserutils_stack` | stack, который нужно уничтожить |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_stack_destroy ( parserutils_stack * stack )
@@ -1338,7 +1424,7 @@ parserutils_error parserutils_stack_destroy ( parserutils_stack * stack )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_stack_destroy`](../text.lm2#L9343):**
+**Форма вызова [`parserutils_stack_destroy`](../text.lm2#L10821):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_stack_destroy(input_stack)
@@ -1356,7 +1442,9 @@ text\unicode\libparserutils\parserutils_stack_destroy(input_stack)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stack` | `@c.parserutils_stack` | stack для проверки |
+| `stack` | `@parserutils_stack` | stack для проверки |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * parserutils_stack_get_current ( parserutils_stack * stack )
@@ -1366,7 +1454,7 @@ void * parserutils_stack_get_current ( parserutils_stack * stack )
 
 **Результат:** pointer на элемент в stack или NULL, если его нет.
 
-**Форма вызова [`parserutils_stack_get_current`](../text.lm2#L9354):**
+**Форма вызова [`parserutils_stack_get_current`](../text.lm2#L10832):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_stack_get_current(input_stack)
@@ -1384,8 +1472,10 @@ text\unicode\libparserutils\parserutils_stack_get_current(input_stack)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stack` | `@c.parserutils_stack` | stack, из которого нужно извлечь |
+| `stack` | `@parserutils_stack` | stack, из которого нужно извлечь |
 | `item` | `@` | pointer на место для получения выскочившего предмета или NULL |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_stack_pop ( parserutils_stack * stack , void * item )
@@ -1395,7 +1485,7 @@ parserutils_error parserutils_stack_pop ( parserutils_stack * stack , void * ite
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_stack_pop`](../text.lm2#L9216):**
+**Форма вызова [`parserutils_stack_pop`](../text.lm2#L10560):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
@@ -1413,8 +1503,10 @@ text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stack` | `@c.parserutils_stack` | stack, в который нужно вставить |
-| `item` | `c.lmx_netsurf_extra_libparserutils_readonly_void_6c6be85fbc` | Элемент, который нужно нажать |
+| `stack` | `@parserutils_stack` | stack, в который нужно вставить |
+| `item` | `const_void_ptr` | Элемент, который нужно нажать |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_stack_push ( parserutils_stack * stack , const void * item )
@@ -1424,7 +1516,7 @@ parserutils_error parserutils_stack_push ( parserutils_stack * stack , const voi
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_stack_push`](../text.lm2#L9202):**
+**Форма вызова [`parserutils_stack_push`](../text.lm2#L10546):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_stack_push(input_stack input_item)
@@ -1442,8 +1534,10 @@ text\unicode\libparserutils\parserutils_stack_push(input_stack input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `@c.parserutils_vector` | Вектор, к которому нужно добавить |
+| `vector` | `@parserutils_vector` | Вектор, к которому нужно добавить |
 | `item` | `@` | Элемент для добавления |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_vector_append ( parserutils_vector * vector , void * item )
@@ -1453,7 +1547,7 @@ parserutils_error parserutils_vector_append ( parserutils_vector * vector , void
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_vector_append`](../text.lm2#L9230):**
+**Форма вызова [`parserutils_vector_append`](../text.lm2#L10574):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_append(input_vector input_item)
@@ -1471,7 +1565,9 @@ text\unicode\libparserutils\parserutils_vector_append(input_vector input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `@c.parserutils_vector` | Вектор для очистки |
+| `vector` | `@parserutils_vector` | Вектор для очистки |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_vector_clear ( parserutils_vector * vector )
@@ -1481,7 +1577,7 @@ parserutils_error parserutils_vector_clear ( parserutils_vector * vector )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_vector_clear`](../text.lm2#L9366):**
+**Форма вызова [`parserutils_vector_clear`](../text.lm2#L10844):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_clear(input_vector)
@@ -1501,7 +1597,9 @@ text\unicode\libparserutils\parserutils_vector_clear(input_vector)
 |---|---|---|
 | `item_size` | `size_t` | Длина в byte элемента вектора |
 | `chunk_size` | `size_t` | Количество векторных слотов в фрагменте |
-| `vector` | `@@c.parserutils_vector` | pointer на местоположение для получения instance вектора |
+| `vector` | `@@parserutils_vector` | pointer на местоположение для получения instance вектора |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_vector_create ( size_t item_size , size_t chunk_size , parserutils_vector * * vector )
@@ -1511,7 +1609,7 @@ parserutils_error parserutils_vector_create ( size_t item_size , size_t chunk_si
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неверных parameter, PARSERUTILS_NOMEM при нехватке memory
 
-**Форма вызова [`parserutils_vector_create`](../text.lm2#L9276):**
+**Форма вызова [`parserutils_vector_create`](../text.lm2#L10620):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
@@ -1529,7 +1627,9 @@ text\unicode\libparserutils\parserutils_vector_create(input_item_size input_chun
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `@c.parserutils_vector` | Вектор разрушения |
+| `vector` | `@parserutils_vector` | Вектор разрушения |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_vector_destroy ( parserutils_vector * vector )
@@ -1539,7 +1639,7 @@ parserutils_error parserutils_vector_destroy ( parserutils_vector * vector )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_vector_destroy`](../text.lm2#L9373):**
+**Форма вызова [`parserutils_vector_destroy`](../text.lm2#L10851):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_destroy(input_vector)
@@ -1557,8 +1657,10 @@ text\unicode\libparserutils\parserutils_vector_destroy(input_vector)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `@c.parserutils_vector` | Вектор для допроса. |
+| `vector` | `@parserutils_vector` | Вектор для допроса. |
 | `length` | `@size_t` | pointer на местоположение для получения информации о длине. |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_vector_get_length ( parserutils_vector * vector , size_t * length )
@@ -1568,7 +1670,7 @@ parserutils_error parserutils_vector_get_length ( parserutils_vector * vector , 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_vector_get_length`](../text.lm2#L9244):**
+**Форма вызова [`parserutils_vector_get_length`](../text.lm2#L10588):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
@@ -1586,8 +1688,10 @@ text\unicode\libparserutils\parserutils_vector_get_length(input_vector input_len
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `c.lmx_netsurf_extra_libparserutils_readonly_parserutils_vector_e8f6544983` | Вектор для перебора |
-| `ctx` | `@c.int32_t` | pointer на integer, которое iterator будет использовать в качестве context. |
+| `vector` | `@const_parserutils_vector` | Вектор для перебора |
+| `ctx` | `@int32_t` | pointer на integer, которое iterator будет использовать в качестве context. |
+
+**Тип результата LMX:** `const_void_ptr`.
 
 ```c
 const void * parserutils_vector_iterate ( const parserutils_vector * vector , int32_t * ctx )
@@ -1599,7 +1703,7 @@ const void * parserutils_vector_iterate ( const parserutils_vector * vector , in
 
 Примечание. Чтобы начать итерацию, значение, указанное `ctx`, должно быть равно нулю.
 
-**Форма вызова [`parserutils_vector_iterate`](../text.lm2#L8802):**
+**Форма вызова [`parserutils_vector_iterate`](../text.lm2#L10326):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
@@ -1617,8 +1721,10 @@ text\unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `c.lmx_netsurf_extra_libparserutils_readonly_parserutils_vector_e8f6544983` | Вектор для перебора |
-| `ctx` | `c.int32_t` | integer, которое iterator будет использовать в качестве context. |
+| `vector` | `@const_parserutils_vector` | Вектор для перебора |
+| `ctx` | `int32_t` | integer, которое iterator будет использовать в качестве context. |
+
+**Тип результата LMX:** `const_void_ptr`.
 
 ```c
 const void * parserutils_vector_peek ( const parserutils_vector * vector , int32_t ctx )
@@ -1628,7 +1734,7 @@ const void * parserutils_vector_peek ( const parserutils_vector * vector , int32
 
 **Результат:** pointer на элемент или NULL, если его больше нет.
 
-**Форма вызова [`parserutils_vector_peek`](../text.lm2#L8788):**
+**Форма вызова [`parserutils_vector_peek`](../text.lm2#L10312):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
@@ -1646,7 +1752,9 @@ text\unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `@c.parserutils_vector` | Вектор, из которого нужно удалить |
+| `vector` | `@parserutils_vector` | Вектор, из которого нужно удалить |
+
+**Тип результата LMX:** `parserutils_error`.
 
 ```c
 parserutils_error parserutils_vector_remove_last ( parserutils_vector * vector )
@@ -1656,7 +1764,7 @@ parserutils_error parserutils_vector_remove_last ( parserutils_vector * vector )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_vector_remove_last`](../text.lm2#L9380):**
+**Форма вызова [`parserutils_vector_remove_last`](../text.lm2#L10858):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_remove_last(input_vector)

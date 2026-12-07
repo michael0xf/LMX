@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601` | — |
+| `pattern` | `const_char_ptr` | — |
+
+**LMX result type:** `re_t`.
 
 ```c
 re_t re_compile ( const char * pattern )
@@ -23,7 +25,7 @@ Compile regex string pattern to a regex_t-array.
 
 **Native result:** `re_t`.
 
-**Call shape [`re_compile`](../text.lm2#L8313):**
+**Call shape [`re_compile`](../text.lm2#L9574):**
 
 ```lm2
 text\tiny_regex_c\re_compile(input_pattern)
@@ -41,9 +43,11 @@ Source: [re.h:49](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601` | — |
-| `text` | `c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601` | — |
+| `pattern` | `const_char_ptr` | — |
+| `text` | `const_char_ptr` | — |
 | `matchlength` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int re_match ( const char * pattern , const char * text , int * matchlength )
@@ -55,7 +59,7 @@ Public functions:
 
 **Native result:** `int`.
 
-**Call shape [`re_match`](../text.lm2#L8328):**
+**Call shape [`re_match`](../text.lm2#L9589):**
 
 ```lm2
 text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
@@ -73,9 +77,11 @@ Source: [re.c:72](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `c.re_t` | — |
-| `text` | `c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601` | — |
+| `pattern` | `re_t` | — |
+| `text` | `const_char_ptr` | — |
 | `matchlength` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int re_matchp ( re_t pattern , const char * text , int * matchlength )
@@ -85,7 +91,7 @@ Find matches of the compiled pattern inside text.
 
 **Native result:** `int`.
 
-**Call shape [`re_matchp`](../text.lm2#L8343):**
+**Call shape [`re_matchp`](../text.lm2#L9604):**
 
 ```lm2
 text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)

@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/archives_kuba_zip.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L189).
+Адаптеры: [archive](../bindings/archive.lm2#L269).
 
 Версия: `v0.3.15+miniz.3.1.2`.
 Записей: **43**; кандидатов вызова: **43**; scalar prototypes: **0**.

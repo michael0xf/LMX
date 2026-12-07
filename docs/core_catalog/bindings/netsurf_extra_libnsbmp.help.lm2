@@ -4,6 +4,7 @@ C99Help_netsurf_extra_libnsbmp:
     []char: component "netsurf_extra:libnsbmp"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/netsurf_extra_libnsbmp.lmx"
     []char: methodGuide "help/netsurf_extra_libnsbmp.md#method-capi_f7586062245cbde5"
     Brief:
@@ -13,8 +14,8 @@ C99Help_netsurf_extra_libnsbmp:
         []char: nativeSymbol "ico_find"
         []char: cDeclaration "bmp_image * ico_find ( ico_collection * ico , uint16_t width , uint16_t height )"
         []char: nativeResult "bmp_image *"
-        []char: resultModel "@c.bmp_image"
-        []char: adapterResult "@c.bmp_image"
+        []char: resultModel "@bmp_image"
+        []char: adapterResult "@bmp_image"
         []char: version "0.1.7"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -50,15 +51,15 @@ C99Help_netsurf_extra_libnsbmp:
             []char: valueNotation "32"
     ---
     Contracts:
-        ObserveSelectedWidth :: (@c.ico_collection: input0; c.uint16_t: input1; c.uint16_t: input2; @c.bmp_image: nativeResult; return: int)
-        ObserveSelectedHeight :: (@c.ico_collection: input0; c.uint16_t: input1; c.uint16_t: input2; @c.bmp_image: nativeResult; return: int)
+        ObserveSelectedWidth :: (@image\libnsbmp\ico_collection: input0; uint16_t: input1; uint16_t: input2; @image\libnsbmp\bmp_image: nativeResult; return: int)
+        ObserveSelectedHeight :: (@image\libnsbmp\ico_collection: input0; uint16_t: input1; uint16_t: input2; @image\libnsbmp\bmp_image: nativeResult; return: int)
     ---
     Examples:
         usage:
-            @c.ico_collection: ico
-            c.uint16_t: width
-            c.uint16_t: height
-            return: @c.bmp_image
+            @image\libnsbmp\ico_collection: ico
+            uint16_t: width
+            uint16_t: height
+            return: @image\libnsbmp\bmp_image
             run:
                 return: image\ico_find(ico width height)
     ---
@@ -80,9 +81,9 @@ C99Help_netsurf_extra_libnsbmp:
             []char: resultType "int"
             []char: expected "32"
         behavior:
-            @c.ico_collection: ico
-            c.uint16_t: width
-            c.uint16_t: height
+            @image\libnsbmp\ico_collection: ico
+            uint16_t: width
+            uint16_t: height
             @C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedWidth: observeSelectedWidth
             @C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedHeight: observeSelectedHeight
             return: int
@@ -90,10 +91,10 @@ C99Help_netsurf_extra_libnsbmp:
                 throws: copy(@observeSelectedWidth\throws) copy(@observeSelectedHeight\throws)
                 @C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedWidth: savedSelectedWidth observeSelectedWidth
                 @C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedHeight: savedSelectedHeight observeSelectedHeight
-                @c.ico_collection: input00_00 ico
-                c.uint16_t: input00_01 width
-                c.uint16_t: input00_02 height
-                @c.bmp_image: actual00 C99Help_netsurf_extra_libnsbmp\Examples\usage\run(input00_00 input00_01 input00_02)
+                @image\libnsbmp\ico_collection: input00_00 ico
+                uint16_t: input00_01 width
+                uint16_t: input00_02 height
+                @image\libnsbmp\bmp_image: actual00 C99Help_netsurf_extra_libnsbmp\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 = 0
                     return: 0
                 int: observed0SelectedWidth savedSelectedWidth(input00_00 input00_01 input00_02 actual00)

@@ -10,8 +10,8 @@ Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L50695) | Application windows, input, graphics and resource loading. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2277) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L56595) | Application windows, input, graphics and resource loading. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2707) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-commands"></a>
 ## Commands and graphics pipelines
@@ -29,9 +29,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 | `cb`, `command_buffer`, `desc` | Command buffer or creation/submission description. |
 | `state`, `states`, `n`, `size`, `tokenID`, `mode` | State object/array, entry count, command size and command token/mode. |
 
-- [`image\gpu\glCreateStatesNV`](../../docs/core_catalog/bindings/image.lm2#L27973)
+- [`image\gpu\glCreateStatesNV`](../../docs/core_catalog/bindings/image.lm2#L30966)
 
-  **Call shape [`glCreateStatesNV`](../../docs/core_catalog/bindings/image.lm2#L27973):**
+  **Call shape [`glCreateStatesNV`](../../docs/core_catalog/bindings/image.lm2#L30966):**
 
   ```lm2
   image\gpu\sdl\glCreateStatesNV(input_n input_states)
@@ -43,9 +43,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61504481a477b1fc).
 
-- [`image\gpu\glDeleteStatesNV`](../../docs/core_catalog/bindings/image.lm2#L27300)
+- [`image\gpu\glDeleteStatesNV`](../../docs/core_catalog/bindings/image.lm2#L31376)
 
-  **Call shape [`glDeleteStatesNV`](../../docs/core_catalog/bindings/image.lm2#L27300):**
+  **Call shape [`glDeleteStatesNV`](../../docs/core_catalog/bindings/image.lm2#L31376):**
 
   ```lm2
   image\gpu\sdl\glDeleteStatesNV(input_n input_states)
@@ -57,9 +57,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1bee1c983f9a3a29).
 
-- [`image\gpu\glGetCommandHeaderNV`](../../docs/core_catalog/bindings/image.lm2#L21043)
+- [`image\gpu\glGetCommandHeaderNV`](../../docs/core_catalog/bindings/image.lm2#L24212)
 
-  **Call shape [`glGetCommandHeaderNV`](../../docs/core_catalog/bindings/image.lm2#L21043):**
+  **Call shape [`glGetCommandHeaderNV`](../../docs/core_catalog/bindings/image.lm2#L24212):**
 
   ```lm2
   image\gpu\sdl\glGetCommandHeaderNV(input_tokenID input_size)
@@ -71,9 +71,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1c596e1873e1dff2).
 
-- [`image\gpu\glIsStateNV`](../../docs/core_catalog/bindings/image.lm2#L7451)
+- [`image\gpu\glIsStateNV`](../../docs/core_catalog/bindings/image.lm2#L9420)
 
-  **Call shape [`glIsStateNV`](../../docs/core_catalog/bindings/image.lm2#L7451):**
+  **Call shape [`glIsStateNV`](../../docs/core_catalog/bindings/image.lm2#L9420):**
 
   ```lm2
   image\gpu\sdl\glIsStateNV(input_state)
@@ -85,9 +85,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0bf4aec05381329b).
 
-- [`image\gpu\glStateCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L28912)
+- [`image\gpu\glStateCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L32585)
 
-  **Call shape [`glStateCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L28912):**
+  **Call shape [`glStateCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L32585):**
 
   ```lm2
   image\gpu\sdl\glStateCaptureNV(input_state input_mode)
@@ -99,11 +99,11 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8636e275507803aa).
 
-- [`image\gpu\scb_destroy_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L51336)
+- [`image\gpu\scb_destroy_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L60145)
 
   destroy cmdbuf object
 
-  **Call shape [`scb_destroy_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L51336):**
+  **Call shape [`scb_destroy_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L60145):**
 
   ```lm2
   image\gpu\sokol\scb_destroy_cmdbuf(input_cb)
@@ -115,11 +115,11 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_62571f3d562178bd).
 
-- [`image\gpu\scb_make_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L50906)
+- [`image\gpu\scb_make_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L59645)
 
   create a cmdbuf object
 
-  **Call shape [`scb_make_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L50906):**
+  **Call shape [`scb_make_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L59645):**
 
   ```lm2
   image\gpu\sokol\scb_make_cmdbuf(input_desc)
@@ -131,9 +131,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6dbac76ff62de967).
 
-- [`image\gpu\sg_commit`](../../docs/core_catalog/bindings/image.lm2#L54592)
+- [`image\gpu\sg_commit`](../../docs/core_catalog/bindings/image.lm2#L59437)
 
-  **Call shape [`sg_commit`](../../docs/core_catalog/bindings/image.lm2#L54592):**
+  **Call shape [`sg_commit`](../../docs/core_catalog/bindings/image.lm2#L59437):**
 
   ```lm2
   image\gpu\sokol\sg_commit()
@@ -145,11 +145,11 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e1680854d18b5ae7).
 
-- [`image\gpu\sg_mtl_command_queue`](../../docs/core_catalog/bindings/image.lm2#L54062)
+- [`image\gpu\sg_mtl_command_queue`](../../docs/core_catalog/bindings/image.lm2#L58840)
 
   Metal: return __bridge-casted MTLCommandQueue
 
-  **Call shape [`sg_mtl_command_queue`](../../docs/core_catalog/bindings/image.lm2#L54062):**
+  **Call shape [`sg_mtl_command_queue`](../../docs/core_catalog/bindings/image.lm2#L58840):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_command_queue()
@@ -161,11 +161,11 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d13017f1192edad6).
 
-- [`image\gpu\sg_mtl_compute_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L54068)
+- [`image\gpu\sg_mtl_compute_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L58846)
 
   Metal: return __bridge-casted MTLComputeCommandEncoder when inside compute pass (otherwise zero)
 
-  **Call shape [`sg_mtl_compute_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L54068):**
+  **Call shape [`sg_mtl_compute_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L58846):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_compute_command_encoder()
@@ -177,9 +177,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_53d1e166447e156b).
 
-- [`image\gpu\sg_reset_state_cache`](../../docs/core_catalog/bindings/image.lm2#L54618)
+- [`image\gpu\sg_reset_state_cache`](../../docs/core_catalog/bindings/image.lm2#L59463)
 
-  **Call shape [`sg_reset_state_cache`](../../docs/core_catalog/bindings/image.lm2#L54618):**
+  **Call shape [`sg_reset_state_cache`](../../docs/core_catalog/bindings/image.lm2#L59463):**
 
   ```lm2
   image\gpu\sokol\sg_reset_state_cache()
@@ -191,11 +191,11 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b34ef914245948fc).
 
-- [`image\gpu\sg_wgpu_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L54086)
+- [`image\gpu\sg_wgpu_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L58864)
 
   WebGPU: return this frame's WGPUCommandEncoder
 
-  **Call shape [`sg_wgpu_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L54086):**
+  **Call shape [`sg_wgpu_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L58864):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_command_encoder()
@@ -207,9 +207,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_522afd885b313bbe).
 
-- [`image\gpu\sgl_end`](../../docs/core_catalog/bindings/image.lm2#L54681)
+- [`image\gpu\sgl_end`](../../docs/core_catalog/bindings/image.lm2#L59526)
 
-  **Call shape [`sgl_end`](../../docs/core_catalog/bindings/image.lm2#L54681):**
+  **Call shape [`sgl_end`](../../docs/core_catalog/bindings/image.lm2#L59526):**
 
   ```lm2
   image\gpu\sokol\sgl_end()
@@ -221,9 +221,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ede828c53c755b2d).
 
-- [`image\gpu\sgl_num_commands`](../../docs/core_catalog/bindings/image.lm2#L54488)
+- [`image\gpu\sgl_num_commands`](../../docs/core_catalog/bindings/image.lm2#L58986)
 
-  **Call shape [`sgl_num_commands`](../../docs/core_catalog/bindings/image.lm2#L54488):**
+  **Call shape [`sgl_num_commands`](../../docs/core_catalog/bindings/image.lm2#L58986):**
 
   ```lm2
   image\gpu\sokol\sgl_num_commands()
@@ -235,14 +235,14 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a6dc6bb289b51c75).
 
-- [`image\gpu\AcquireGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L44620)
+- [`image\gpu\AcquireGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L49077)
 
   Acquire a command buffer.
 
   **Result:** a command buffer, or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_AcquireGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L44620):**
+  **Call shape [`SDL_AcquireGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L49077):**
 
   ```lm2
   image\gpu\sdl\AcquireGPUCommandBuffer(input_device)
@@ -254,14 +254,14 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4f819a397c0fc9d2).
 
-- [`image\gpu\CancelGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L44504)
+- [`image\gpu\CancelGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L48961)
 
   Cancels a command buffer.
 
   **Result:** true on success, false on error; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CancelGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L44504):**
+  **Call shape [`SDL_CancelGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L48961):**
 
   ```lm2
   image\gpu\sdl\CancelGPUCommandBuffer(input_command_buffer)
@@ -273,14 +273,14 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3164a13a9eee4575).
 
-- [`image\gpu\SubmitGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L44511)
+- [`image\gpu\SubmitGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L48968)
 
   Submits a command buffer so its commands can be processed on the GPU.
 
   **Result:** true on success, false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SubmitGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L44511):**
+  **Call shape [`SDL_SubmitGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L48968):**
 
   ```lm2
   image\gpu\sdl\SubmitGPUCommandBuffer(input_command_buffer)
@@ -301,9 +301,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 | --- | --- |
 | `cb`, `bindings` | Command buffer and description of vertex/index buffers, images and samplers to bind. |
 
-- [`image\gpu\glGetGraphicsResetStatus`](../../docs/core_catalog/bindings/image.lm2#L44088)
+- [`image\gpu\glGetGraphicsResetStatus`](../../docs/core_catalog/bindings/image.lm2#L48534)
 
-  **Call shape [`glGetGraphicsResetStatus`](../../docs/core_catalog/bindings/image.lm2#L44088):**
+  **Call shape [`glGetGraphicsResetStatus`](../../docs/core_catalog/bindings/image.lm2#L48534):**
 
   ```lm2
   image\gpu\sdl\glGetGraphicsResetStatus()
@@ -315,9 +315,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_209741b799e677d0).
 
-- [`image\gpu\glGetGraphicsResetStatusARB`](../../docs/core_catalog/bindings/image.lm2#L44093)
+- [`image\gpu\glGetGraphicsResetStatusARB`](../../docs/core_catalog/bindings/image.lm2#L48539)
 
-  **Call shape [`glGetGraphicsResetStatusARB`](../../docs/core_catalog/bindings/image.lm2#L44093):**
+  **Call shape [`glGetGraphicsResetStatusARB`](../../docs/core_catalog/bindings/image.lm2#L48539):**
 
   ```lm2
   image\gpu\sdl\glGetGraphicsResetStatusARB()
@@ -329,9 +329,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b418ebf97445fa19).
 
-- [`image\gpu\glGetGraphicsResetStatusEXT`](../../docs/core_catalog/bindings/image.lm2#L44390)
+- [`image\gpu\glGetGraphicsResetStatusEXT`](../../docs/core_catalog/bindings/image.lm2#L48836)
 
-  **Call shape [`glGetGraphicsResetStatusEXT`](../../docs/core_catalog/bindings/image.lm2#L44390):**
+  **Call shape [`glGetGraphicsResetStatusEXT`](../../docs/core_catalog/bindings/image.lm2#L48836):**
 
   ```lm2
   image\gpu\sdl\glGetGraphicsResetStatusEXT()
@@ -343,9 +343,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_330a09c7b2109ea6).
 
-- [`image\gpu\glGetGraphicsResetStatusKHR`](../../docs/core_catalog/bindings/image.lm2#L44395)
+- [`image\gpu\glGetGraphicsResetStatusKHR`](../../docs/core_catalog/bindings/image.lm2#L48841)
 
-  **Call shape [`glGetGraphicsResetStatusKHR`](../../docs/core_catalog/bindings/image.lm2#L44395):**
+  **Call shape [`glGetGraphicsResetStatusKHR`](../../docs/core_catalog/bindings/image.lm2#L48841):**
 
   ```lm2
   image\gpu\sdl\glGetGraphicsResetStatusKHR()
@@ -357,11 +357,11 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6ffa7bd32f5000a3).
 
-- [`image\gpu\scb_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L53041)
+- [`image\gpu\scb_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L58408)
 
   record apply bindings command
 
-  **Call shape [`scb_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L53041):**
+  **Call shape [`scb_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L58408):**
 
   ```lm2
   image\gpu\sokol\scb_apply_bindings(input_cb input_bindings)
@@ -373,11 +373,11 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_00feed6ad57d195a).
 
-- [`image\gpu\scb_reset`](../../docs/core_catalog/bindings/image.lm2#L51342)
+- [`image\gpu\scb_reset`](../../docs/core_catalog/bindings/image.lm2#L60151)
 
   reset a recorded command buffer, discarding its content
 
-  **Call shape [`scb_reset`](../../docs/core_catalog/bindings/image.lm2#L51342):**
+  **Call shape [`scb_reset`](../../docs/core_catalog/bindings/image.lm2#L60151):**
 
   ```lm2
   image\gpu\sokol\scb_reset(input_cb)
@@ -389,9 +389,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f70805c15cb5d53d).
 
-- [`image\gpu\sg_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L50988)
+- [`image\gpu\sg_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L59727)
 
-  **Call shape [`sg_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L50988):**
+  **Call shape [`sg_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L59727):**
 
   ```lm2
   image\gpu\sokol\sg_apply_bindings(input_bindings)
@@ -416,9 +416,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 | `counterOffset`, `counterDataSize`, `counterTypeEnum`, `counterDataTypeEnum`, `rawCounterMaxValue` | Counter description outputs: record offset/size, kind, data type and maximum raw value. |
 | `reset` | Whether accumulated data should be reset after reading. |
 
-- [`image\gpu\glGetBooleanIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L22605)
+- [`image\gpu\glGetBooleanIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L25627)
 
-  **Call shape [`glGetBooleanIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L22605):**
+  **Call shape [`glGetBooleanIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L25627):**
 
   ```lm2
   image\gpu\sdl\glGetBooleanIndexedvEXT(input_target input_index input_data)
@@ -430,9 +430,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a89499e7f98a1bbd).
 
-- [`image\gpu\glGetBooleani_v`](../../docs/core_catalog/bindings/image.lm2#L22612)
+- [`image\gpu\glGetBooleani_v`](../../docs/core_catalog/bindings/image.lm2#L25635)
 
-  **Call shape [`glGetBooleani_v`](../../docs/core_catalog/bindings/image.lm2#L22612):**
+  **Call shape [`glGetBooleani_v`](../../docs/core_catalog/bindings/image.lm2#L25635):**
 
   ```lm2
   image\gpu\sdl\glGetBooleani_v(input_target input_index input_data)
@@ -444,9 +444,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a74944d99a68efc).
 
-- [`image\gpu\glGetBooleanv`](../../docs/core_catalog/bindings/image.lm2#L24126)
+- [`image\gpu\glGetBooleanv`](../../docs/core_catalog/bindings/image.lm2#L26362)
 
-  **Call shape [`glGetBooleanv`](../../docs/core_catalog/bindings/image.lm2#L24126):**
+  **Call shape [`glGetBooleanv`](../../docs/core_catalog/bindings/image.lm2#L26362):**
 
   ```lm2
   image\gpu\sdl\glGetBooleanv(input_pname input_params)
@@ -458,9 +458,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b785777db3c81cc5).
 
-- [`image\gpu\glGetDoubleIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L22639)
+- [`image\gpu\glGetDoubleIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L25664)
 
-  **Call shape [`glGetDoubleIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L22639):**
+  **Call shape [`glGetDoubleIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L25664):**
 
   ```lm2
   image\gpu\sdl\glGetDoubleIndexedvEXT(input_target input_index input_data)
@@ -472,9 +472,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_24399e151d394652).
 
-- [`image\gpu\glGetDoublei_v`](../../docs/core_catalog/bindings/image.lm2#L22646)
+- [`image\gpu\glGetDoublei_v`](../../docs/core_catalog/bindings/image.lm2#L25672)
 
-  **Call shape [`glGetDoublei_v`](../../docs/core_catalog/bindings/image.lm2#L22646):**
+  **Call shape [`glGetDoublei_v`](../../docs/core_catalog/bindings/image.lm2#L25672):**
 
   ```lm2
   image\gpu\sdl\glGetDoublei_v(input_target input_index input_data)
@@ -486,9 +486,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a9d91bb1db21a9b8).
 
-- [`image\gpu\glGetDoublei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L22626)
+- [`image\gpu\glGetDoublei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L25650)
 
-  **Call shape [`glGetDoublei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L22626):**
+  **Call shape [`glGetDoublei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L25650):**
 
   ```lm2
   image\gpu\sdl\glGetDoublei_vEXT(input_pname input_index input_params)
@@ -500,9 +500,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d728b30c36e0806c).
 
-- [`image\gpu\glGetDoublev`](../../docs/core_catalog/bindings/image.lm2#L24160)
+- [`image\gpu\glGetDoublev`](../../docs/core_catalog/bindings/image.lm2#L26400)
 
-  **Call shape [`glGetDoublev`](../../docs/core_catalog/bindings/image.lm2#L24160):**
+  **Call shape [`glGetDoublev`](../../docs/core_catalog/bindings/image.lm2#L26400):**
 
   ```lm2
   image\gpu\sdl\glGetDoublev(input_pname input_params)
@@ -514,9 +514,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a51ed5aee7bd4d70).
 
-- [`image\gpu\glGetFixedvOES`](../../docs/core_catalog/bindings/image.lm2#L24183)
+- [`image\gpu\glGetFixedvOES`](../../docs/core_catalog/bindings/image.lm2#L26423)
 
-  **Call shape [`glGetFixedvOES`](../../docs/core_catalog/bindings/image.lm2#L24183):**
+  **Call shape [`glGetFixedvOES`](../../docs/core_catalog/bindings/image.lm2#L26423):**
 
   ```lm2
   image\gpu\sdl\glGetFixedvOES(input_pname input_params)
@@ -528,9 +528,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4589fe4bfd740e82).
 
-- [`image\gpu\glGetFloatIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L22713)
+- [`image\gpu\glGetFloatIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L25741)
 
-  **Call shape [`glGetFloatIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L22713):**
+  **Call shape [`glGetFloatIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L25741):**
 
   ```lm2
   image\gpu\sdl\glGetFloatIndexedvEXT(input_target input_index input_data)
@@ -542,9 +542,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_39c5b7df00d330ea).
 
-- [`image\gpu\glGetFloati_v`](../../docs/core_catalog/bindings/image.lm2#L22720)
+- [`image\gpu\glGetFloati_v`](../../docs/core_catalog/bindings/image.lm2#L25749)
 
-  **Call shape [`glGetFloati_v`](../../docs/core_catalog/bindings/image.lm2#L22720):**
+  **Call shape [`glGetFloati_v`](../../docs/core_catalog/bindings/image.lm2#L25749):**
 
   ```lm2
   image\gpu\sdl\glGetFloati_v(input_target input_index input_data)
@@ -556,9 +556,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aa86b8bf00dc24e9).
 
-- [`image\gpu\glGetFloati_vEXT`](../../docs/core_catalog/bindings/image.lm2#L22680)
+- [`image\gpu\glGetFloati_vEXT`](../../docs/core_catalog/bindings/image.lm2#L25707)
 
-  **Call shape [`glGetFloati_vEXT`](../../docs/core_catalog/bindings/image.lm2#L22680):**
+  **Call shape [`glGetFloati_vEXT`](../../docs/core_catalog/bindings/image.lm2#L25707):**
 
   ```lm2
   image\gpu\sdl\glGetFloati_vEXT(input_pname input_index input_params)
@@ -570,9 +570,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fcce6350b55086a0).
 
-- [`image\gpu\glGetFloati_vNV`](../../docs/core_catalog/bindings/image.lm2#L22733)
+- [`image\gpu\glGetFloati_vNV`](../../docs/core_catalog/bindings/image.lm2#L25763)
 
-  **Call shape [`glGetFloati_vNV`](../../docs/core_catalog/bindings/image.lm2#L22733):**
+  **Call shape [`glGetFloati_vNV`](../../docs/core_catalog/bindings/image.lm2#L25763):**
 
   ```lm2
   image\gpu\sdl\glGetFloati_vNV(input_target input_index input_data)
@@ -584,9 +584,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4cb6a29ded258858).
 
-- [`image\gpu\glGetFloati_vOES`](../../docs/core_catalog/bindings/image.lm2#L22740)
+- [`image\gpu\glGetFloati_vOES`](../../docs/core_catalog/bindings/image.lm2#L25771)
 
-  **Call shape [`glGetFloati_vOES`](../../docs/core_catalog/bindings/image.lm2#L22740):**
+  **Call shape [`glGetFloati_vOES`](../../docs/core_catalog/bindings/image.lm2#L25771):**
 
   ```lm2
   image\gpu\sdl\glGetFloati_vOES(input_target input_index input_data)
@@ -598,9 +598,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a3659b6f73140ec).
 
-- [`image\gpu\glGetFloatv`](../../docs/core_catalog/bindings/image.lm2#L24245)
+- [`image\gpu\glGetFloatv`](../../docs/core_catalog/bindings/image.lm2#L26488)
 
-  **Call shape [`glGetFloatv`](../../docs/core_catalog/bindings/image.lm2#L24245):**
+  **Call shape [`glGetFloatv`](../../docs/core_catalog/bindings/image.lm2#L26488):**
 
   ```lm2
   image\gpu\sdl\glGetFloatv(input_pname input_params)
@@ -612,9 +612,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f52d410ffbd24d7).
 
-- [`image\gpu\glGetFragDataIndex`](../../docs/core_catalog/bindings/image.lm2#L40112)
+- [`image\gpu\glGetFragDataIndex`](../../docs/core_catalog/bindings/image.lm2#L44566)
 
-  **Call shape [`glGetFragDataIndex`](../../docs/core_catalog/bindings/image.lm2#L40112):**
+  **Call shape [`glGetFragDataIndex`](../../docs/core_catalog/bindings/image.lm2#L44566):**
 
   ```lm2
   image\gpu\sdl\glGetFragDataIndex(input_program input_name)
@@ -626,9 +626,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_78bd1a6eb729b93c).
 
-- [`image\gpu\glGetFragDataIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L40158)
+- [`image\gpu\glGetFragDataIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L44613)
 
-  **Call shape [`glGetFragDataIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L40158):**
+  **Call shape [`glGetFragDataIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L44613):**
 
   ```lm2
   image\gpu\sdl\glGetFragDataIndexEXT(input_program input_name)
@@ -640,9 +640,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f24e0e99b0a47c6).
 
-- [`image\gpu\glGetHandleARB`](../../docs/core_catalog/bindings/image.lm2#L3637)
+- [`image\gpu\glGetHandleARB`](../../docs/core_catalog/bindings/image.lm2#L5158)
 
-  **Call shape [`glGetHandleARB`](../../docs/core_catalog/bindings/image.lm2#L3637):**
+  **Call shape [`glGetHandleARB`](../../docs/core_catalog/bindings/image.lm2#L5158):**
 
   ```lm2
   image\gpu\sdl\glGetHandleARB(input_pname)
@@ -654,9 +654,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cfa098b432ccc1ea).
 
-- [`image\gpu\glGetInfoLogARB`](../../docs/core_catalog/bindings/image.lm2#L24550)
+- [`image\gpu\glGetInfoLogARB`](../../docs/core_catalog/bindings/image.lm2#L27929)
 
-  **Call shape [`glGetInfoLogARB`](../../docs/core_catalog/bindings/image.lm2#L24550):**
+  **Call shape [`glGetInfoLogARB`](../../docs/core_catalog/bindings/image.lm2#L27929):**
 
   ```lm2
   image\gpu\sdl\glGetInfoLogARB(input_obj input_maxLength input_length input_infoLog)
@@ -668,9 +668,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2bea27df27f6578e).
 
-- [`image\gpu\glGetInteger64i_v`](../../docs/core_catalog/bindings/image.lm2#L22828)
+- [`image\gpu\glGetInteger64i_v`](../../docs/core_catalog/bindings/image.lm2#L25862)
 
-  **Call shape [`glGetInteger64i_v`](../../docs/core_catalog/bindings/image.lm2#L22828):**
+  **Call shape [`glGetInteger64i_v`](../../docs/core_catalog/bindings/image.lm2#L25862):**
 
   ```lm2
   image\gpu\sdl\glGetInteger64i_v(input_target input_index input_data)
@@ -682,9 +682,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_75d5434c2729a1d5).
 
-- [`image\gpu\glGetInteger64v`](../../docs/core_catalog/bindings/image.lm2#L24308)
+- [`image\gpu\glGetInteger64v`](../../docs/core_catalog/bindings/image.lm2#L26553)
 
-  **Call shape [`glGetInteger64v`](../../docs/core_catalog/bindings/image.lm2#L24308):**
+  **Call shape [`glGetInteger64v`](../../docs/core_catalog/bindings/image.lm2#L26553):**
 
   ```lm2
   image\gpu\sdl\glGetInteger64v(input_pname input_data)
@@ -696,9 +696,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5653ecf5db8fa12).
 
-- [`image\gpu\glGetInteger64vAPPLE`](../../docs/core_catalog/bindings/image.lm2#L24330)
+- [`image\gpu\glGetInteger64vAPPLE`](../../docs/core_catalog/bindings/image.lm2#L26577)
 
-  **Call shape [`glGetInteger64vAPPLE`](../../docs/core_catalog/bindings/image.lm2#L24330):**
+  **Call shape [`glGetInteger64vAPPLE`](../../docs/core_catalog/bindings/image.lm2#L26577):**
 
   ```lm2
   image\gpu\sdl\glGetInteger64vAPPLE(input_pname input_params)
@@ -710,9 +710,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_27fc76203dc0b3e9).
 
-- [`image\gpu\glGetInteger64vEXT`](../../docs/core_catalog/bindings/image.lm2#L24319)
+- [`image\gpu\glGetInteger64vEXT`](../../docs/core_catalog/bindings/image.lm2#L26565)
 
-  **Call shape [`glGetInteger64vEXT`](../../docs/core_catalog/bindings/image.lm2#L24319):**
+  **Call shape [`glGetInteger64vEXT`](../../docs/core_catalog/bindings/image.lm2#L26565):**
 
   ```lm2
   image\gpu\sdl\glGetInteger64vEXT(input_pname input_data)
@@ -724,9 +724,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6ea739eb0be3aae6).
 
-- [`image\gpu\glGetIntegerIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L22774)
+- [`image\gpu\glGetIntegerIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L25806)
 
-  **Call shape [`glGetIntegerIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L22774):**
+  **Call shape [`glGetIntegerIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L25806):**
 
   ```lm2
   image\gpu\sdl\glGetIntegerIndexedvEXT(input_target input_index input_data)
@@ -738,9 +738,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4268b7ffdb7c75d8).
 
-- [`image\gpu\glGetIntegeri_v`](../../docs/core_catalog/bindings/image.lm2#L22781)
+- [`image\gpu\glGetIntegeri_v`](../../docs/core_catalog/bindings/image.lm2#L25814)
 
-  **Call shape [`glGetIntegeri_v`](../../docs/core_catalog/bindings/image.lm2#L22781):**
+  **Call shape [`glGetIntegeri_v`](../../docs/core_catalog/bindings/image.lm2#L25814):**
 
   ```lm2
   image\gpu\sdl\glGetIntegeri_v(input_target input_index input_data)
@@ -752,9 +752,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6edb090d87855b2f).
 
-- [`image\gpu\glGetIntegeri_vEXT`](../../docs/core_catalog/bindings/image.lm2#L22794)
+- [`image\gpu\glGetIntegeri_vEXT`](../../docs/core_catalog/bindings/image.lm2#L25827)
 
-  **Call shape [`glGetIntegeri_vEXT`](../../docs/core_catalog/bindings/image.lm2#L22794):**
+  **Call shape [`glGetIntegeri_vEXT`](../../docs/core_catalog/bindings/image.lm2#L25827):**
 
   ```lm2
   image\gpu\sdl\glGetIntegeri_vEXT(input_target input_index input_data)
@@ -766,9 +766,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_86b7fe368634c3d8).
 
-- [`image\gpu\glGetIntegerui64i_vNV`](../../docs/core_catalog/bindings/image.lm2#L22903)
+- [`image\gpu\glGetIntegerui64i_vNV`](../../docs/core_catalog/bindings/image.lm2#L25937)
 
-  **Call shape [`glGetIntegerui64i_vNV`](../../docs/core_catalog/bindings/image.lm2#L22903):**
+  **Call shape [`glGetIntegerui64i_vNV`](../../docs/core_catalog/bindings/image.lm2#L25937):**
 
   ```lm2
   image\gpu\sdl\glGetIntegerui64i_vNV(input_value input_index input_result)
@@ -780,9 +780,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c007a7505aafd70).
 
-- [`image\gpu\glGetIntegerui64vNV`](../../docs/core_catalog/bindings/image.lm2#L24366)
+- [`image\gpu\glGetIntegerui64vNV`](../../docs/core_catalog/bindings/image.lm2#L26615)
 
-  **Call shape [`glGetIntegerui64vNV`](../../docs/core_catalog/bindings/image.lm2#L24366):**
+  **Call shape [`glGetIntegerui64vNV`](../../docs/core_catalog/bindings/image.lm2#L26615):**
 
   ```lm2
   image\gpu\sdl\glGetIntegerui64vNV(input_value input_result)
@@ -794,9 +794,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_692c02be82fb0035).
 
-- [`image\gpu\glGetIntegerv`](../../docs/core_catalog/bindings/image.lm2#L24296)
+- [`image\gpu\glGetIntegerv`](../../docs/core_catalog/bindings/image.lm2#L26540)
 
-  **Call shape [`glGetIntegerv`](../../docs/core_catalog/bindings/image.lm2#L24296):**
+  **Call shape [`glGetIntegerv`](../../docs/core_catalog/bindings/image.lm2#L26540):**
 
   ```lm2
   image\gpu\sdl\glGetIntegerv(input_pname input_params)
@@ -808,9 +808,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e59f2ac1ea2fe3fc).
 
-- [`image\gpu\glGetInternalformati64v`](../../docs/core_catalog/bindings/image.lm2#L12312)
+- [`image\gpu\glGetInternalformati64v`](../../docs/core_catalog/bindings/image.lm2#L14143)
 
-  **Call shape [`glGetInternalformati64v`](../../docs/core_catalog/bindings/image.lm2#L12312):**
+  **Call shape [`glGetInternalformati64v`](../../docs/core_catalog/bindings/image.lm2#L14143):**
 
   ```lm2
   image\gpu\sdl\glGetInternalformati64v(input_target input_internalformat input_pname input_count input_params)
@@ -822,9 +822,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a120f37fe03c960b).
 
-- [`image\gpu\glGetInternalformativ`](../../docs/core_catalog/bindings/image.lm2#L12294)
+- [`image\gpu\glGetInternalformativ`](../../docs/core_catalog/bindings/image.lm2#L14121)
 
-  **Call shape [`glGetInternalformativ`](../../docs/core_catalog/bindings/image.lm2#L12294):**
+  **Call shape [`glGetInternalformativ`](../../docs/core_catalog/bindings/image.lm2#L14121):**
 
   ```lm2
   image\gpu\sdl\glGetInternalformativ(input_target input_internalformat input_pname input_count input_params)
@@ -836,9 +836,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f93326311622dc9).
 
-- [`image\gpu\glGetMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L15725)
+- [`image\gpu\glGetMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L17524)
 
-  **Call shape [`glGetMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L15725):**
+  **Call shape [`glGetMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L17524):**
 
   ```lm2
   image\gpu\sdl\glGetMapParameterfvNV(input_target input_pname input_params)
@@ -850,9 +850,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_70e407c056276ac2).
 
-- [`image\gpu\glGetMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L15994)
+- [`image\gpu\glGetMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L17839)
 
-  **Call shape [`glGetMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L15994):**
+  **Call shape [`glGetMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L17839):**
 
   ```lm2
   image\gpu\sdl\glGetMapParameterivNV(input_target input_pname input_params)
@@ -864,9 +864,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d2ec76366a54ce35).
 
-- [`image\gpu\glGetMapdv`](../../docs/core_catalog/bindings/image.lm2#L15485)
+- [`image\gpu\glGetMapdv`](../../docs/core_catalog/bindings/image.lm2#L17272)
 
-  **Call shape [`glGetMapdv`](../../docs/core_catalog/bindings/image.lm2#L15485):**
+  **Call shape [`glGetMapdv`](../../docs/core_catalog/bindings/image.lm2#L17272):**
 
   ```lm2
   image\gpu\sdl\glGetMapdv(input_target input_query input_v)
@@ -878,9 +878,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_59869dbff33b80c2).
 
-- [`image\gpu\glGetMapfv`](../../docs/core_catalog/bindings/image.lm2#L15800)
+- [`image\gpu\glGetMapfv`](../../docs/core_catalog/bindings/image.lm2#L17630)
 
-  **Call shape [`glGetMapfv`](../../docs/core_catalog/bindings/image.lm2#L15800):**
+  **Call shape [`glGetMapfv`](../../docs/core_catalog/bindings/image.lm2#L17630):**
 
   ```lm2
   image\gpu\sdl\glGetMapfv(input_target input_query input_v)
@@ -892,9 +892,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_53a78ea1c4db4c9c).
 
-- [`image\gpu\glGetMapiv`](../../docs/core_catalog/bindings/image.lm2#L16138)
+- [`image\gpu\glGetMapiv`](../../docs/core_catalog/bindings/image.lm2#L18055)
 
-  **Call shape [`glGetMapiv`](../../docs/core_catalog/bindings/image.lm2#L16138):**
+  **Call shape [`glGetMapiv`](../../docs/core_catalog/bindings/image.lm2#L18055):**
 
   ```lm2
   image\gpu\sdl\glGetMapiv(input_target input_query input_v)
@@ -906,9 +906,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_184e9a5efd320591).
 
-- [`image\gpu\glGetMapxvOES`](../../docs/core_catalog/bindings/image.lm2#L15559)
+- [`image\gpu\glGetMapxvOES`](../../docs/core_catalog/bindings/image.lm2#L17346)
 
-  **Call shape [`glGetMapxvOES`](../../docs/core_catalog/bindings/image.lm2#L15559):**
+  **Call shape [`glGetMapxvOES`](../../docs/core_catalog/bindings/image.lm2#L17346):**
 
   ```lm2
   image\gpu\sdl\glGetMapxvOES(input_target input_query input_v)
@@ -920,9 +920,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_53175003e11fc451).
 
-- [`image\gpu\glGetMinmax`](../../docs/core_catalog/bindings/image.lm2#L11460)
+- [`image\gpu\glGetMinmax`](../../docs/core_catalog/bindings/image.lm2#L13294)
 
-  **Call shape [`glGetMinmax`](../../docs/core_catalog/bindings/image.lm2#L11460):**
+  **Call shape [`glGetMinmax`](../../docs/core_catalog/bindings/image.lm2#L13294):**
 
   ```lm2
   image\gpu\sdl\glGetMinmax(input_target input_reset input_format input_types input_values)
@@ -934,9 +934,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b448011cdbb7c9ef).
 
-- [`image\gpu\glGetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L11425)
+- [`image\gpu\glGetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L13245)
 
-  **Call shape [`glGetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L11425):**
+  **Call shape [`glGetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L13245):**
 
   ```lm2
   image\gpu\sdl\glGetMinmaxEXT(input_target input_reset input_format input_type input_values)
@@ -948,9 +948,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bde0f2d8816c239b).
 
-- [`image\gpu\glGetMinmaxParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15773)
+- [`image\gpu\glGetMinmaxParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17582)
 
-  **Call shape [`glGetMinmaxParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15773):**
+  **Call shape [`glGetMinmaxParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17582):**
 
   ```lm2
   image\gpu\sdl\glGetMinmaxParameterfv(input_target input_pname input_params)
@@ -962,9 +962,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad167bcf914e6d95).
 
-- [`image\gpu\glGetMinmaxParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15732)
+- [`image\gpu\glGetMinmaxParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17531)
 
-  **Call shape [`glGetMinmaxParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15732):**
+  **Call shape [`glGetMinmaxParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17531):**
 
   ```lm2
   image\gpu\sdl\glGetMinmaxParameterfvEXT(input_target input_pname input_params)
@@ -976,9 +976,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5f38e407db84aa35).
 
-- [`image\gpu\glGetMinmaxParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16091)
+- [`image\gpu\glGetMinmaxParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17976)
 
-  **Call shape [`glGetMinmaxParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16091):**
+  **Call shape [`glGetMinmaxParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17976):**
 
   ```lm2
   image\gpu\sdl\glGetMinmaxParameteriv(input_target input_pname input_params)
@@ -990,9 +990,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_395f06c24952bdd8).
 
-- [`image\gpu\glGetMinmaxParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16001)
+- [`image\gpu\glGetMinmaxParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17846)
 
-  **Call shape [`glGetMinmaxParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16001):**
+  **Call shape [`glGetMinmaxParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17846):**
 
   ```lm2
   image\gpu\sdl\glGetMinmaxParameterivEXT(input_target input_pname input_params)
@@ -1004,9 +1004,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76ec04a4df6fd07b).
 
-- [`image\gpu\glGetObjectParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L24476)
+- [`image\gpu\glGetObjectParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L27871)
 
-  **Call shape [`glGetObjectParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L24476):**
+  **Call shape [`glGetObjectParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L27871):**
 
   ```lm2
   image\gpu\sdl\glGetObjectParameterfvARB(input_obj input_pname input_params)
@@ -1018,9 +1018,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ef74ff3b93dc5823).
 
-- [`image\gpu\glGetObjectParameterivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L21332)
+- [`image\gpu\glGetObjectParameterivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L24501)
 
-  **Call shape [`glGetObjectParameterivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L21332):**
+  **Call shape [`glGetObjectParameterivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L24501):**
 
   ```lm2
   image\gpu\sdl\glGetObjectParameterivAPPLE(input_objectType input_name input_pname input_params)
@@ -1032,9 +1032,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d02211b8814166c0).
 
-- [`image\gpu\glGetObjectParameterivARB`](../../docs/core_catalog/bindings/image.lm2#L24490)
+- [`image\gpu\glGetObjectParameterivARB`](../../docs/core_catalog/bindings/image.lm2#L27885)
 
-  **Call shape [`glGetObjectParameterivARB`](../../docs/core_catalog/bindings/image.lm2#L24490):**
+  **Call shape [`glGetObjectParameterivARB`](../../docs/core_catalog/bindings/image.lm2#L27885):**
 
   ```lm2
   image\gpu\sdl\glGetObjectParameterivARB(input_obj input_pname input_params)
@@ -1046,9 +1046,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ac79d96647af90b2).
 
-- [`image\gpu\glGetPerfCounterInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L39896)
+- [`image\gpu\glGetPerfCounterInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L44205)
 
-  **Call shape [`glGetPerfCounterInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L39896):**
+  **Call shape [`glGetPerfCounterInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L44205):**
 
   ```lm2
   image\gpu\sdl\glGetPerfCounterInfoINTEL(input_queryId input_counterId input_counterNameLength input_counterName input_counterDescLength input_counterDesc input_counterOffset input_counterDataSize input_counterTypeEnum input_counterDataTypeEnum input_rawCounterMaxValue)
@@ -1060,9 +1060,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f21b57ff3483819f).
 
-- [`image\gpu\glGetStageIndexNV`](../../docs/core_catalog/bindings/image.lm2#L3739)
+- [`image\gpu\glGetStageIndexNV`](../../docs/core_catalog/bindings/image.lm2#L5279)
 
-  **Call shape [`glGetStageIndexNV`](../../docs/core_catalog/bindings/image.lm2#L3739):**
+  **Call shape [`glGetStageIndexNV`](../../docs/core_catalog/bindings/image.lm2#L5279):**
 
   ```lm2
   image\gpu\sdl\glGetStageIndexNV(input_shadertype)
@@ -1074,9 +1074,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e98c9e850ec58a53).
 
-- [`image\gpu\glGetUnsignedBytei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L22842)
+- [`image\gpu\glGetUnsignedBytei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L25876)
 
-  **Call shape [`glGetUnsignedBytei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L22842):**
+  **Call shape [`glGetUnsignedBytei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L25876):**
 
   ```lm2
   image\gpu\sdl\glGetUnsignedBytei_vEXT(input_target input_index input_data)
@@ -1088,9 +1088,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90eb663c9feb25de).
 
-- [`image\gpu\glGetUnsignedBytevEXT`](../../docs/core_catalog/bindings/image.lm2#L24342)
+- [`image\gpu\glGetUnsignedBytevEXT`](../../docs/core_catalog/bindings/image.lm2#L26589)
 
-  **Call shape [`glGetUnsignedBytevEXT`](../../docs/core_catalog/bindings/image.lm2#L24342):**
+  **Call shape [`glGetUnsignedBytevEXT`](../../docs/core_catalog/bindings/image.lm2#L26589):**
 
   ```lm2
   image\gpu\sdl\glGetUnsignedBytevEXT(input_pname input_data)
@@ -1102,9 +1102,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4f15e21583c74f26).
 
-- [`image\gpu\glGetVideoi64vNV`](../../docs/core_catalog/bindings/image.lm2#L32735)
+- [`image\gpu\glGetVideoi64vNV`](../../docs/core_catalog/bindings/image.lm2#L36350)
 
-  **Call shape [`glGetVideoi64vNV`](../../docs/core_catalog/bindings/image.lm2#L32735):**
+  **Call shape [`glGetVideoi64vNV`](../../docs/core_catalog/bindings/image.lm2#L36350):**
 
   ```lm2
   image\gpu\sdl\glGetVideoi64vNV(input_video_slot input_pname input_params)
@@ -1116,9 +1116,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_60223b5561a83f7a).
 
-- [`image\gpu\glGetVideoivNV`](../../docs/core_catalog/bindings/image.lm2#L32661)
+- [`image\gpu\glGetVideoivNV`](../../docs/core_catalog/bindings/image.lm2#L36264)
 
-  **Call shape [`glGetVideoivNV`](../../docs/core_catalog/bindings/image.lm2#L32661):**
+  **Call shape [`glGetVideoivNV`](../../docs/core_catalog/bindings/image.lm2#L36264):**
 
   ```lm2
   image\gpu\sdl\glGetVideoivNV(input_video_slot input_pname input_params)
@@ -1130,9 +1130,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ead5e78a8955e0a).
 
-- [`image\gpu\glGetVideoui64vNV`](../../docs/core_catalog/bindings/image.lm2#L32950)
+- [`image\gpu\glGetVideoui64vNV`](../../docs/core_catalog/bindings/image.lm2#L36606)
 
-  **Call shape [`glGetVideoui64vNV`](../../docs/core_catalog/bindings/image.lm2#L32950):**
+  **Call shape [`glGetVideoui64vNV`](../../docs/core_catalog/bindings/image.lm2#L36606):**
 
   ```lm2
   image\gpu\sdl\glGetVideoui64vNV(input_video_slot input_pname input_params)
@@ -1144,9 +1144,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d7d6acf832acd06).
 
-- [`image\gpu\glGetVideouivNV`](../../docs/core_catalog/bindings/image.lm2#L32869)
+- [`image\gpu\glGetVideouivNV`](../../docs/core_catalog/bindings/image.lm2#L36517)
 
-  **Call shape [`glGetVideouivNV`](../../docs/core_catalog/bindings/image.lm2#L32869):**
+  **Call shape [`glGetVideouivNV`](../../docs/core_catalog/bindings/image.lm2#L36517):**
 
   ```lm2
   image\gpu\sdl\glGetVideouivNV(input_video_slot input_pname input_params)
@@ -1158,9 +1158,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e26051c6b747af55).
 
-- [`image\gpu\glGetVkProcAddrNV`](../../docs/core_catalog/bindings/image.lm2#L8073)
+- [`image\gpu\glGetVkProcAddrNV`](../../docs/core_catalog/bindings/image.lm2#L49458)
 
-  **Call shape [`glGetVkProcAddrNV`](../../docs/core_catalog/bindings/image.lm2#L8073):**
+  **Call shape [`glGetVkProcAddrNV`](../../docs/core_catalog/bindings/image.lm2#L49458):**
 
   ```lm2
   image\gpu\sdl\glGetVkProcAddrNV(input_name)
@@ -1172,9 +1172,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2fe065a8399d5f68).
 
-- [`image\gpu\glGetnMapdv`](../../docs/core_catalog/bindings/image.lm2#L14351)
+- [`image\gpu\glGetnMapdv`](../../docs/core_catalog/bindings/image.lm2#L16531)
 
-  **Call shape [`glGetnMapdv`](../../docs/core_catalog/bindings/image.lm2#L14351):**
+  **Call shape [`glGetnMapdv`](../../docs/core_catalog/bindings/image.lm2#L16531):**
 
   ```lm2
   image\gpu\sdl\glGetnMapdv(input_target input_query input_bufSize input_v)
@@ -1186,9 +1186,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_549289d9cf88a044).
 
-- [`image\gpu\glGetnMapdvARB`](../../docs/core_catalog/bindings/image.lm2#L14359)
+- [`image\gpu\glGetnMapdvARB`](../../docs/core_catalog/bindings/image.lm2#L16539)
 
-  **Call shape [`glGetnMapdvARB`](../../docs/core_catalog/bindings/image.lm2#L14359):**
+  **Call shape [`glGetnMapdvARB`](../../docs/core_catalog/bindings/image.lm2#L16539):**
 
   ```lm2
   image\gpu\sdl\glGetnMapdvARB(input_target input_query input_bufSize input_v)
@@ -1200,9 +1200,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5dd8429a27e5f220).
 
-- [`image\gpu\glGetnMapfv`](../../docs/core_catalog/bindings/image.lm2#L14375)
+- [`image\gpu\glGetnMapfv`](../../docs/core_catalog/bindings/image.lm2#L16555)
 
-  **Call shape [`glGetnMapfv`](../../docs/core_catalog/bindings/image.lm2#L14375):**
+  **Call shape [`glGetnMapfv`](../../docs/core_catalog/bindings/image.lm2#L16555):**
 
   ```lm2
   image\gpu\sdl\glGetnMapfv(input_target input_query input_bufSize input_v)
@@ -1214,9 +1214,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4c452aaa87db29c).
 
-- [`image\gpu\glGetnMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L14383)
+- [`image\gpu\glGetnMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L16563)
 
-  **Call shape [`glGetnMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L14383):**
+  **Call shape [`glGetnMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L16563):**
 
   ```lm2
   image\gpu\sdl\glGetnMapfvARB(input_target input_query input_bufSize input_v)
@@ -1228,9 +1228,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fea42da6e1a3ca73).
 
-- [`image\gpu\glGetnMapiv`](../../docs/core_catalog/bindings/image.lm2#L14399)
+- [`image\gpu\glGetnMapiv`](../../docs/core_catalog/bindings/image.lm2#L16579)
 
-  **Call shape [`glGetnMapiv`](../../docs/core_catalog/bindings/image.lm2#L14399):**
+  **Call shape [`glGetnMapiv`](../../docs/core_catalog/bindings/image.lm2#L16579):**
 
   ```lm2
   image\gpu\sdl\glGetnMapiv(input_target input_query input_bufSize input_v)
@@ -1242,9 +1242,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f3f19c3d89a6af7).
 
-- [`image\gpu\glGetnMapivARB`](../../docs/core_catalog/bindings/image.lm2#L14407)
+- [`image\gpu\glGetnMapivARB`](../../docs/core_catalog/bindings/image.lm2#L16587)
 
-  **Call shape [`glGetnMapivARB`](../../docs/core_catalog/bindings/image.lm2#L14407):**
+  **Call shape [`glGetnMapivARB`](../../docs/core_catalog/bindings/image.lm2#L16587):**
 
   ```lm2
   image\gpu\sdl\glGetnMapivARB(input_target input_query input_bufSize input_v)
@@ -1256,9 +1256,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f6c8f6c9ce896898).
 
-- [`image\gpu\glGetnMinmax`](../../docs/core_catalog/bindings/image.lm2#L11388)
+- [`image\gpu\glGetnMinmax`](../../docs/core_catalog/bindings/image.lm2#L13208)
 
-  **Call shape [`glGetnMinmax`](../../docs/core_catalog/bindings/image.lm2#L11388):**
+  **Call shape [`glGetnMinmax`](../../docs/core_catalog/bindings/image.lm2#L13208):**
 
   ```lm2
   image\gpu\sdl\glGetnMinmax(input_target input_reset input_format input_type input_bufSize input_values)
@@ -1270,9 +1270,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d30e321c933474f9).
 
-- [`image\gpu\glGetnMinmaxARB`](../../docs/core_catalog/bindings/image.lm2#L11398)
+- [`image\gpu\glGetnMinmaxARB`](../../docs/core_catalog/bindings/image.lm2#L13218)
 
-  **Call shape [`glGetnMinmaxARB`](../../docs/core_catalog/bindings/image.lm2#L11398):**
+  **Call shape [`glGetnMinmaxARB`](../../docs/core_catalog/bindings/image.lm2#L13218):**
 
   ```lm2
   image\gpu\sdl\glGetnMinmaxARB(input_target input_reset input_format input_type input_bufSize input_values)
@@ -1284,9 +1284,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe7ae71d09c90c70).
 
-- [`image\gpu\glIsNameAMD`](../../docs/core_catalog/bindings/image.lm2#L20730)
+- [`image\gpu\glIsNameAMD`](../../docs/core_catalog/bindings/image.lm2#L23881)
 
-  **Call shape [`glIsNameAMD`](../../docs/core_catalog/bindings/image.lm2#L20730):**
+  **Call shape [`glIsNameAMD`](../../docs/core_catalog/bindings/image.lm2#L23881):**
 
   ```lm2
   image\gpu\sdl\glIsNameAMD(input_identifier input_name)
@@ -1298,9 +1298,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2197c95ff40548af).
 
-- [`image\gpu\sgl_get_context`](../../docs/core_catalog/bindings/image.lm2#L54360)
+- [`image\gpu\sgl_get_context`](../../docs/core_catalog/bindings/image.lm2#L59318)
 
-  **Call shape [`sgl_get_context`](../../docs/core_catalog/bindings/image.lm2#L54360):**
+  **Call shape [`sgl_get_context`](../../docs/core_catalog/bindings/image.lm2#L59318):**
 
   ```lm2
   image\gpu\sokol\sgl_get_context()
@@ -1321,11 +1321,11 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 | --- | --- |
 | `ctx`, `desc`, `view` | Graphics context, its configuration or resource view. Setup/Make takes a description; Destroy/Shutdown ends the corresponding state. |
 
-- [`image\gpu\scb_setup`](../../docs/core_catalog/bindings/image.lm2#L50916)
+- [`image\gpu\scb_setup`](../../docs/core_catalog/bindings/image.lm2#L59655)
 
   setup sokol-cmdbuf
 
-  **Call shape [`scb_setup`](../../docs/core_catalog/bindings/image.lm2#L50916):**
+  **Call shape [`scb_setup`](../../docs/core_catalog/bindings/image.lm2#L59655):**
 
   ```lm2
   image\gpu\sokol\scb_setup(input_desc)
@@ -1337,11 +1337,11 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f2d045ae349cc935).
 
-- [`image\gpu\scb_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54547)
+- [`image\gpu\scb_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59392)
 
   shutdown sokol-cmdbuf
 
-  **Call shape [`scb_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54547):**
+  **Call shape [`scb_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59392):**
 
   ```lm2
   image\gpu\sokol\scb_shutdown()
@@ -1353,9 +1353,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_2688487161835955).
 
-- [`image\gpu\sg_alloc_view`](../../docs/core_catalog/bindings/image.lm2#L54347)
+- [`image\gpu\sg_alloc_view`](../../docs/core_catalog/bindings/image.lm2#L59305)
 
-  **Call shape [`sg_alloc_view`](../../docs/core_catalog/bindings/image.lm2#L54347):**
+  **Call shape [`sg_alloc_view`](../../docs/core_catalog/bindings/image.lm2#L59305):**
 
   ```lm2
   image\gpu\sokol\sg_alloc_view()
@@ -1367,9 +1367,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_20c05f0bb70312b2).
 
-- [`image\gpu\sg_dealloc_view`](../../docs/core_catalog/bindings/image.lm2#L52112)
+- [`image\gpu\sg_dealloc_view`](../../docs/core_catalog/bindings/image.lm2#L61551)
 
-  **Call shape [`sg_dealloc_view`](../../docs/core_catalog/bindings/image.lm2#L52112):**
+  **Call shape [`sg_dealloc_view`](../../docs/core_catalog/bindings/image.lm2#L61551):**
 
   ```lm2
   image\gpu\sokol\sg_dealloc_view(input_view)
@@ -1381,9 +1381,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_549f65daf73ae24c).
 
-- [`image\gpu\sg_destroy_view`](../../docs/core_catalog/bindings/image.lm2#L52117)
+- [`image\gpu\sg_destroy_view`](../../docs/core_catalog/bindings/image.lm2#L61556)
 
-  **Call shape [`sg_destroy_view`](../../docs/core_catalog/bindings/image.lm2#L52117):**
+  **Call shape [`sg_destroy_view`](../../docs/core_catalog/bindings/image.lm2#L61556):**
 
   ```lm2
   image\gpu\sokol\sg_destroy_view(input_view)
@@ -1395,9 +1395,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_fef051df395644fd).
 
-- [`image\gpu\sg_fail_view`](../../docs/core_catalog/bindings/image.lm2#L52122)
+- [`image\gpu\sg_fail_view`](../../docs/core_catalog/bindings/image.lm2#L61561)
 
-  **Call shape [`sg_fail_view`](../../docs/core_catalog/bindings/image.lm2#L52122):**
+  **Call shape [`sg_fail_view`](../../docs/core_catalog/bindings/image.lm2#L61561):**
 
   ```lm2
   image\gpu\sokol\sg_fail_view(input_view)
@@ -1409,9 +1409,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c95080c32278c875).
 
-- [`image\gpu\sg_init_view`](../../docs/core_catalog/bindings/image.lm2#L53376)
+- [`image\gpu\sg_init_view`](../../docs/core_catalog/bindings/image.lm2#L58616)
 
-  **Call shape [`sg_init_view`](../../docs/core_catalog/bindings/image.lm2#L53376):**
+  **Call shape [`sg_init_view`](../../docs/core_catalog/bindings/image.lm2#L58616):**
 
   ```lm2
   image\gpu\sokol\sg_init_view(input_view input_desc)
@@ -1423,9 +1423,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_500ff17eb1bddbbf).
 
-- [`image\gpu\sg_make_view`](../../docs/core_catalog/bindings/image.lm2#L51162)
+- [`image\gpu\sg_make_view`](../../docs/core_catalog/bindings/image.lm2#L59901)
 
-  **Call shape [`sg_make_view`](../../docs/core_catalog/bindings/image.lm2#L51162):**
+  **Call shape [`sg_make_view`](../../docs/core_catalog/bindings/image.lm2#L59901):**
 
   ```lm2
   image\gpu\sokol\sg_make_view(input_desc)
@@ -1437,11 +1437,11 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c9ca93e6bdaa04fd).
 
-- [`image\gpu\sg_setup`](../../docs/core_catalog/bindings/image.lm2#L51046)
+- [`image\gpu\sg_setup`](../../docs/core_catalog/bindings/image.lm2#L59785)
 
   setup and misc functions
 
-  **Call shape [`sg_setup`](../../docs/core_catalog/bindings/image.lm2#L51046):**
+  **Call shape [`sg_setup`](../../docs/core_catalog/bindings/image.lm2#L59785):**
 
   ```lm2
   image\gpu\sokol\sg_setup(input_desc)
@@ -1453,9 +1453,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5ba4459c1b7e019e).
 
-- [`image\gpu\sg_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54623)
+- [`image\gpu\sg_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59468)
 
-  **Call shape [`sg_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54623):**
+  **Call shape [`sg_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59468):**
 
   ```lm2
   image\gpu\sokol\sg_shutdown()
@@ -1467,9 +1467,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_09a464e7d00e3bb1).
 
-- [`image\gpu\sg_uninit_view`](../../docs/core_catalog/bindings/image.lm2#L52127)
+- [`image\gpu\sg_uninit_view`](../../docs/core_catalog/bindings/image.lm2#L61566)
 
-  **Call shape [`sg_uninit_view`](../../docs/core_catalog/bindings/image.lm2#L52127):**
+  **Call shape [`sg_uninit_view`](../../docs/core_catalog/bindings/image.lm2#L61566):**
 
   ```lm2
   image\gpu\sokol\sg_uninit_view(input_view)
@@ -1481,9 +1481,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b2fa4220d459b45c).
 
-- [`image\gpu\sgl_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L52150)
+- [`image\gpu\sgl_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L61689)
 
-  **Call shape [`sgl_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L52150):**
+  **Call shape [`sgl_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L61689):**
 
   ```lm2
   image\gpu\sokol\sgl_destroy_context(input_ctx)
@@ -1495,11 +1495,11 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1b036cec16ffaf27).
 
-- [`image\gpu\sgl_make_context`](../../docs/core_catalog/bindings/image.lm2#L51211)
+- [`image\gpu\sgl_make_context`](../../docs/core_catalog/bindings/image.lm2#L59950)
 
   context functions
 
-  **Call shape [`sgl_make_context`](../../docs/core_catalog/bindings/image.lm2#L51211):**
+  **Call shape [`sgl_make_context`](../../docs/core_catalog/bindings/image.lm2#L59950):**
 
   ```lm2
   image\gpu\sokol\sgl_make_context(input_desc)
@@ -1511,11 +1511,11 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_2424232952d893dd).
 
-- [`image\gpu\sgl_setup`](../../docs/core_catalog/bindings/image.lm2#L51221)
+- [`image\gpu\sgl_setup`](../../docs/core_catalog/bindings/image.lm2#L59960)
 
   setup/shutdown/misc
 
-  **Call shape [`sgl_setup`](../../docs/core_catalog/bindings/image.lm2#L51221):**
+  **Call shape [`sgl_setup`](../../docs/core_catalog/bindings/image.lm2#L59960):**
 
   ```lm2
   image\gpu\sokol\sgl_setup(input_desc)
@@ -1527,9 +1527,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a220f83c6ade6f9e).
 
-- [`image\gpu\sgl_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54733)
+- [`image\gpu\sgl_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59578)
 
-  **Call shape [`sgl_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54733):**
+  **Call shape [`sgl_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59578):**
 
   ```lm2
   image\gpu\sokol\sgl_shutdown()
@@ -1551,9 +1551,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 | `objectType`, `name` | Object kind and ID. |
 | `option` | Option allowing backing storage to be discarded or requesting its recovery. The returned state reports whether contents survived. |
 
-- [`image\gpu\glObjectPurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L21189)
+- [`image\gpu\glObjectPurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L24358)
 
-  **Call shape [`glObjectPurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L21189):**
+  **Call shape [`glObjectPurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L24358):**
 
   ```lm2
   image\gpu\sdl\glObjectPurgeableAPPLE(input_objectType input_name input_option)
@@ -1565,9 +1565,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2e67777a98137c46).
 
-- [`image\gpu\glObjectUnpurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L21196)
+- [`image\gpu\glObjectUnpurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L24365)
 
-  **Call shape [`glObjectUnpurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L21196):**
+  **Call shape [`glObjectUnpurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L24365):**
 
   ```lm2
   image\gpu\sdl\glObjectUnpurgeableAPPLE(input_objectType input_name input_option)
@@ -1588,11 +1588,11 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 | --- | --- |
 | `cb` | Previously recorded command buffer to submit to the GPU. |
 
-- [`image\gpu\scb_submit`](../../docs/core_catalog/bindings/image.lm2#L51348)
+- [`image\gpu\scb_submit`](../../docs/core_catalog/bindings/image.lm2#L60157)
 
   submit command buffer to sokol-gfx and rewind the command buffer (call inside a sokol-gfx pass)
 
-  **Call shape [`scb_submit`](../../docs/core_catalog/bindings/image.lm2#L51348):**
+  **Call shape [`scb_submit`](../../docs/core_catalog/bindings/image.lm2#L60157):**
 
   ```lm2
   image\gpu\sokol\scb_submit(input_cb)
@@ -1613,9 +1613,9 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 | --- | --- |
 | `trace_hooks` | Sokol call-tracing callbacks. Installation returns the previous callback set. |
 
-- [`image\gpu\sg_install_trace_hooks`](../../docs/core_catalog/bindings/image.lm2#L51152)
+- [`image\gpu\sg_install_trace_hooks`](../../docs/core_catalog/bindings/image.lm2#L59891)
 
-  **Call shape [`sg_install_trace_hooks`](../../docs/core_catalog/bindings/image.lm2#L51152):**
+  **Call shape [`sg_install_trace_hooks`](../../docs/core_catalog/bindings/image.lm2#L59891):**
 
   ```lm2
   image\gpu\sokol\sg_install_trace_hooks(input_trace_hooks)
@@ -1634,11 +1634,11 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
 No arguments: these methods return the WebGPU queue or current compute-pass encoder from the active Sokol context.
 
-- [`image\gpu\sg_wgpu_compute_pass_encoder`](../../docs/core_catalog/bindings/image.lm2#L54092)
+- [`image\gpu\sg_wgpu_compute_pass_encoder`](../../docs/core_catalog/bindings/image.lm2#L58870)
 
   WebGPU: return WGPUComputePassEncoder of current pass (returns 0 when outside pass or in a render pass)
 
-  **Call shape [`sg_wgpu_compute_pass_encoder`](../../docs/core_catalog/bindings/image.lm2#L54092):**
+  **Call shape [`sg_wgpu_compute_pass_encoder`](../../docs/core_catalog/bindings/image.lm2#L58870):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_compute_pass_encoder()
@@ -1650,11 +1650,11 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b441dc324649bf94).
 
-- [`image\gpu\sg_wgpu_queue`](../../docs/core_catalog/bindings/image.lm2#L54104)
+- [`image\gpu\sg_wgpu_queue`](../../docs/core_catalog/bindings/image.lm2#L58882)
 
   WebGPU: return WGPUQueue object
 
-  **Call shape [`sg_wgpu_queue`](../../docs/core_catalog/bindings/image.lm2#L54104):**
+  **Call shape [`sg_wgpu_queue`](../../docs/core_catalog/bindings/image.lm2#L58882):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_queue()
@@ -1675,9 +1675,9 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
 | --- | --- |
 | `ctx`, `layer_id` | Context or layer index whose queue state is queried or drawing is performed. |
 
-- [`image\gpu\sgl_default_context`](../../docs/core_catalog/bindings/image.lm2#L54355)
+- [`image\gpu\sgl_default_context`](../../docs/core_catalog/bindings/image.lm2#L59313)
 
-  **Call shape [`sgl_default_context`](../../docs/core_catalog/bindings/image.lm2#L54355):**
+  **Call shape [`sgl_default_context`](../../docs/core_catalog/bindings/image.lm2#L59313):**
 
   ```lm2
   image\gpu\sokol\sgl_default_context()
@@ -1689,11 +1689,11 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1df259ab971c3aaa).
 
-- [`image\gpu\sgl_defaults`](../../docs/core_catalog/bindings/image.lm2#L54660)
+- [`image\gpu\sgl_defaults`](../../docs/core_catalog/bindings/image.lm2#L59505)
 
   render state functions
 
-  **Call shape [`sgl_defaults`](../../docs/core_catalog/bindings/image.lm2#L54660):**
+  **Call shape [`sgl_defaults`](../../docs/core_catalog/bindings/image.lm2#L59505):**
 
   ```lm2
   image\gpu\sokol\sgl_defaults()
@@ -1705,9 +1705,9 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ff35791416f95e1d).
 
-- [`image\gpu\sgl_layer`](../../docs/core_catalog/bindings/image.lm2#L52925)
+- [`image\gpu\sgl_layer`](../../docs/core_catalog/bindings/image.lm2#L57736)
 
-  **Call shape [`sgl_layer`](../../docs/core_catalog/bindings/image.lm2#L52925):**
+  **Call shape [`sgl_layer`](../../docs/core_catalog/bindings/image.lm2#L57736):**
 
   ```lm2
   image\gpu\sokol\sgl_layer(input_layer_id)
@@ -1719,11 +1719,11 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e7867dcf1ed726f9).
 
-- [`image\gpu\sgl_num_vertices`](../../docs/core_catalog/bindings/image.lm2#L54494)
+- [`image\gpu\sgl_num_vertices`](../../docs/core_catalog/bindings/image.lm2#L58992)
 
   get information about recorded vertices and commands in current context
 
-  **Call shape [`sgl_num_vertices`](../../docs/core_catalog/bindings/image.lm2#L54494):**
+  **Call shape [`sgl_num_vertices`](../../docs/core_catalog/bindings/image.lm2#L58992):**
 
   ```lm2
   image\gpu\sokol\sgl_num_vertices()
@@ -1735,9 +1735,9 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1f329286b6de9c34).
 
-- [`image\gpu\sgl_set_context`](../../docs/core_catalog/bindings/image.lm2#L52155)
+- [`image\gpu\sgl_set_context`](../../docs/core_catalog/bindings/image.lm2#L61694)
 
-  **Call shape [`sgl_set_context`](../../docs/core_catalog/bindings/image.lm2#L52155):**
+  **Call shape [`sgl_set_context`](../../docs/core_catalog/bindings/image.lm2#L61694):**
 
   ```lm2
   image\gpu\sokol\sgl_set_context(input_ctx)

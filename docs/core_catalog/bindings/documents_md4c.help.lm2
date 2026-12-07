@@ -4,6 +4,7 @@ C99Help_documents_md4c:
     []char: component "documents:md4c"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/documents_md4c.lmx"
     []char: methodGuide "help/documents_md4c.md#method-capi_30bf1b1fd3228f1f"
     Brief:
@@ -53,16 +54,16 @@ C99Help_documents_md4c:
             []char: meaning "A live callback collector recording block/span/text events."
     ---
     Contracts:
-        ObserveEventCount :: (c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: input0; c.MD_SIZE: input1; c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: input2; @: input3; int: nativeResult; return: size_t)
-        ObserveHeadingLevel :: (c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: input0; c.MD_SIZE: input1; c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: input2; @: input3; int: nativeResult; return: unsigned)
-        ObserveHeadingText :: (c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: input0; c.MD_SIZE: input1; c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: input2; @: input3; int: nativeResult; return: []u8)
-        ObserveBalancedHeadingEvents :: (c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: input0; c.MD_SIZE: input1; c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: input2; @: input3; int: nativeResult; return: int)
+        ObserveEventCount :: (@document\markup\md4c\const_MD_CHAR: input0; document\markup\md4c\MD_SIZE: input1; @document\markup\md4c\const_MD_PARSER: input2; @: input3; int: nativeResult; return: size_t)
+        ObserveHeadingLevel :: (@document\markup\md4c\const_MD_CHAR: input0; document\markup\md4c\MD_SIZE: input1; @document\markup\md4c\const_MD_PARSER: input2; @: input3; int: nativeResult; return: uint)
+        ObserveHeadingText :: (@document\markup\md4c\const_MD_CHAR: input0; document\markup\md4c\MD_SIZE: input1; @document\markup\md4c\const_MD_PARSER: input2; @: input3; int: nativeResult; return: []uint8_t)
+        ObserveBalancedHeadingEvents :: (@document\markup\md4c\const_MD_CHAR: input0; document\markup\md4c\MD_SIZE: input1; @document\markup\md4c\const_MD_PARSER: input2; @: input3; int: nativeResult; return: int)
     ---
     Examples:
         usage:
-            c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: text
-            c.MD_SIZE: size
-            c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: parser
+            @document\markup\md4c\const_MD_CHAR: text
+            document\markup\md4c\MD_SIZE: size
+            @document\markup\md4c\const_MD_PARSER: parser
             @: userdata
             return: int
             run:
@@ -83,12 +84,12 @@ C99Help_documents_md4c:
         observationHeadingLevel:
             []char: argument "observeHeadingLevel"
             []char: meaning "Read the level of the single entered MD_BLOCK_H event."
-            []char: resultType "unsigned"
+            []char: resultType "uint"
             []char: expected "1"
         observationHeadingText:
             []char: argument "observeHeadingText"
             []char: meaning "Read the concatenated MD_TEXT_NORMAL bytes inside the heading. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-            []char: resultType "[]u8"
+            []char: resultType "[]uint8_t"
             []char: expected "[72]"
         observationBalancedHeadingEvents:
             []char: argument "observeBalancedHeadingEvents"
@@ -96,9 +97,9 @@ C99Help_documents_md4c:
             []char: resultType "int"
             []char: expected "1"
         behavior:
-            c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: text
-            c.MD_SIZE: size
-            c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: parser
+            @document\markup\md4c\const_MD_CHAR: text
+            document\markup\md4c\MD_SIZE: size
+            @document\markup\md4c\const_MD_PARSER: parser
             @: userdata
             @C99Help_documents_md4c\Contracts\ObserveEventCount: observeEventCount
             @C99Help_documents_md4c\Contracts\ObserveHeadingLevel: observeHeadingLevel
@@ -111,9 +112,9 @@ C99Help_documents_md4c:
                 @C99Help_documents_md4c\Contracts\ObserveHeadingLevel: savedHeadingLevel observeHeadingLevel
                 @C99Help_documents_md4c\Contracts\ObserveHeadingText: savedHeadingText observeHeadingText
                 @C99Help_documents_md4c\Contracts\ObserveBalancedHeadingEvents: savedBalancedHeadingEvents observeBalancedHeadingEvents
-                c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: input00_00 text
-                c.MD_SIZE: input00_01 size
-                c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: input00_02 parser
+                @document\markup\md4c\const_MD_CHAR: input00_00 text
+                document\markup\md4c\MD_SIZE: input00_01 size
+                @document\markup\md4c\const_MD_PARSER: input00_02 parser
                 @: input00_03 userdata
                 int: actual00 C99Help_documents_md4c\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (0)
@@ -121,10 +122,10 @@ C99Help_documents_md4c:
                 size_t: observed0EventCount savedEventCount(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: observed0EventCount != (5)
                     return: 0
-                unsigned: observed0HeadingLevel savedHeadingLevel(input00_00 input00_01 input00_02 input00_03 actual00)
+                uint: observed0HeadingLevel savedHeadingLevel(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: observed0HeadingLevel != (1)
                     return: 0
-                []u8: observed0HeadingText savedHeadingText(input00_00 input00_01 input00_02 input00_03 actual00)
+                []uint8_t: observed0HeadingText savedHeadingText(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: length(observed0HeadingText) != 1
                     return: 0
                 if: observed0HeadingText[0] != 72

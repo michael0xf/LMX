@@ -23,17 +23,17 @@ C99SignatureData_media_jo_gif:
 
 C99Signatures_media_jo_gif:
     Facades:
-        jo_gif_end :: image\jo_gif\ref_c_jo_gif_t\gif_to_void
-        jo_gif_frame :: image\jo_gif\mixed_ref_c_jo_gif_t_c_lmx_media_jo_gif_unsigned_char_7868052dbf_c_short_c_bool\gif_rgba_delayCsec_localPalette_to_void
-        jo_gif_start :: image\jo_gif\mixed_c_lmx_media_jo_gif_readonly_char_ba6cb8fedb_c_short_c_short_c_short_int\filename_width_height_repeat_palSize_to_c_jo_gif_t
+        jo_gif_end :: image\jo_gif\ref_jo_gif_t\gif_to_void
+        jo_gif_frame :: image\jo_gif\mixed_ref_jo_gif_t_ref_uchar_short_native_bool\gif_rgba_delayCsec_localPalette_to_void
+        jo_gif_start :: image\jo_gif\mixed_const_char_ptr_short_short_short_int\filename_width_height_repeat_palSize_to_jo_gif_t
     Native:
         jo_gif_clamp :: C99SignatureData_media_jo_gif\d_cd6c9b862cd56c7d72b2
-        jo_gif_end :: image\jo_gif\ref_c_jo_gif_t\gif_to_void
-        jo_gif_frame :: image\jo_gif\mixed_ref_c_jo_gif_t_c_lmx_media_jo_gif_unsigned_char_7868052dbf_c_short_c_bool\gif_rgba_delayCsec_localPalette_to_void
+        jo_gif_end :: image\jo_gif\ref_jo_gif_t\gif_to_void
+        jo_gif_frame :: image\jo_gif\mixed_ref_jo_gif_t_ref_uchar_short_native_bool\gif_rgba_delayCsec_localPalette_to_void
         jo_gif_lzw_encode :: C99SignatureData_media_jo_gif\d_bc7b2680b2403b7e40db
         jo_gif_lzw_write :: C99SignatureData_media_jo_gif\d_974cc55f6b9f7f7db171
         jo_gif_quantize :: C99SignatureData_media_jo_gif\d_a5fd741a0471d9b94737
-        jo_gif_start :: image\jo_gif\mixed_c_lmx_media_jo_gif_readonly_char_ba6cb8fedb_c_short_c_short_c_short_int\filename_width_height_repeat_palSize_to_c_jo_gif_t
+        jo_gif_start :: image\jo_gif\mixed_const_char_ptr_short_short_short_int\filename_width_height_repeat_palSize_to_jo_gif_t
 
 C99SignatureIndex_media_jo_gif:
     []char: format "lmx.named-c-contracts.v1"

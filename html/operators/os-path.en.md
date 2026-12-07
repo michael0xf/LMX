@@ -12,10 +12,10 @@ A path can be split into a root, directory and name, joined with another part or
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5204) | Memory, strings, containers, files and system services. |
-| whereami | [Help](../../docs/core_catalog/bindings/extras_whereami.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5363) | Discover the current executable or module path using the selected host implementation. |
-| tinydir | [Help](../../docs/core_catalog/bindings/systems_tinydir.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5260) | Directory traversal and file-property queries. |
-| cwalk | [Help](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L4820) | Filesystem-independent path manipulation handles roots, separators and dot segments without opening files. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6423) | Memory, strings, containers, files and system services. |
+| whereami | [Help](../../docs/core_catalog/bindings/extras_whereami.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6632) | Discover the current executable or module path using the selected host implementation. |
+| tinydir | [Help](../../docs/core_catalog/bindings/systems_tinydir.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6499) | Directory traversal and file-property queries. |
+| cwalk | [Help](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5999) | Filesystem-independent path manipulation handles roots, separators and dot segments without opening files. |
 
 ## Contents
 
@@ -36,14 +36,14 @@ Parsing extracts the root, directory, name and extension without reading file co
 | `basename`, `extension`, `length` | basename and extension receive a pointer into path; length receives the matched portion's byte length. A cwalk extension starts with the dot; use its outputs only when true is returned. get_dirname and get_root write the length of a leading path portion to length. The extracted portion is not necessarily NUL-terminated at its boundary. |
 | `segment` | The cwalk traversal structure: get_first_segment/get_last_segment fill it from path; get_next_segment/get_previous_segment advance its position. get_segment_type reads the selected segment; change_segment uses its source path and selected portion. |
 
-- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L4989)
+- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6196)
 
   Changes the basename of a file path.
 
   **Result:** Returns the size which the complete new path would have if it was
   not truncated.
 
-  **Call shape [`cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L4989):**
+  **Call shape [`cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6196):**
 
   ```lm2
   os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
@@ -55,14 +55,14 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_69c121dbf7dbe341).
 
-- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L5006)
+- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6213)
 
   Changes the extension of a file path.
 
   **Result:** Returns the total size which the output would have if it was not
   truncated.
 
-  **Call shape [`cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L5006):**
+  **Call shape [`cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6213):**
 
   ```lm2
   os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
@@ -74,13 +74,13 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_a8bd7373d7c02b53).
 
-- [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L5023)
+- [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6230)
 
   Changes the root of a path.
 
   **Result:** Returns the total amount of characters of the new path.
 
-  **Call shape [`cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L5023):**
+  **Call shape [`cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6230):**
 
   ```lm2
   os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
@@ -92,14 +92,14 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_723ee1a29966d7d8).
 
-- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L5143)
+- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6321)
 
   Changes the content of a segment.
 
   **Result:** Returns the total size which would have been written if the output
   was not truncated.
 
-  **Call shape [`cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L5143):**
+  **Call shape [`cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6321):**
 
   ```lm2
   os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
@@ -111,11 +111,11 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_8ee943a741172dff).
 
-- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L5059)
+- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6112)
 
   Gets the basename of a file path.
 
-  **Call shape [`cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L5059):**
+  **Call shape [`cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6112):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
@@ -127,11 +127,11 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_f6ccd4486c2de713).
 
-- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L5102)
+- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6274)
 
   Gets the dirname of a file path.
 
-  **Call shape [`cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L5102):**
+  **Call shape [`cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6274):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_dirname(input_path input_length)
@@ -143,13 +143,13 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_1c7dbb91c503421f).
 
-- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L5074)
+- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6127)
 
   Gets the extension of a file path.
 
   **Result:** Returns true if an extension is found or false otherwise.
 
-  **Call shape [`cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L5074):**
+  **Call shape [`cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6127):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
@@ -161,13 +161,13 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_490390dac14bebc0).
 
-- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L5037)
+- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6295)
 
   Gets the first segment of a path.
 
   **Result:** Returns true if there is a segment or false if there is none.
 
-  **Call shape [`cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L5037):**
+  **Call shape [`cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6295):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
@@ -179,13 +179,13 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_a3ed9c04ac6e8da5).
 
-- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L5045)
+- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6303)
 
   Gets the last segment of the path.
 
   **Result:** Returns true if there is a segment or false if there is none.
 
-  **Call shape [`cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L5045):**
+  **Call shape [`cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6303):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
@@ -197,13 +197,13 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_d21933e8977a4e19).
 
-- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L4913)
+- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6356)
 
   Advances to the next segment.
 
   **Result:** Returns true if another segment was found or false otherwise.
 
-  **Call shape [`cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L4913):**
+  **Call shape [`cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6356):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_next_segment(input_segment)
@@ -215,14 +215,14 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_6cdac48814727d0f).
 
-- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L4920)
+- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6363)
 
   Moves to the previous segment.
 
   **Result:** Returns true if there is a segment before this one or false
   otherwise.
 
-  **Call shape [`cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L4920):**
+  **Call shape [`cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6363):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_previous_segment(input_segment)
@@ -234,11 +234,11 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_a367a53e0140b6f9).
 
-- [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L5109)
+- [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6281)
 
   Determines the root of a path.
 
-  **Call shape [`cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L5109):**
+  **Call shape [`cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6281):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_root(input_path input_length)
@@ -250,13 +250,13 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_ca73545fb5618350).
 
-- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L4901)
+- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6344)
 
   Gets the type of the submitted path segment.
 
   **Result:** Returns the type of the segment.
 
-  **Call shape [`cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L4901):**
+  **Call shape [`cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6344):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_segment_type(input_segment)
@@ -268,13 +268,13 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_ba6c3f7205f18531).
 
-- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L4853)
+- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L6033)
 
   Determines whether the file path has an extension.
 
   **Result:** Returns true if the path has an extension or false otherwise.
 
-  **Call shape [`cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L4853):**
+  **Call shape [`cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L6033):**
 
   ```lm2
   os\path\cwalk\cwk_path_has_extension(input_path)
@@ -286,9 +286,9 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_3b21db6a7aba0a1a).
 
-- [`os\path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L5236)
+- [`os\path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L6446)
 
-  **Call shape [`gb_path_extension`](../../docs/core_catalog/bindings/os.lm2#L5236):**
+  **Call shape [`gb_path_extension`](../../docs/core_catalog/bindings/os.lm2#L6446):**
 
   ```lm2
   os\path\gb\path_extension(input_path)
@@ -300,9 +300,9 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_59646a54d139ce76).
 
-- [`os\path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L5222)
+- [`os\path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6465)
 
-  **Call shape [`gb_path_is_root`](../../docs/core_catalog/bindings/os.lm2#L5222):**
+  **Call shape [`gb_path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6465):**
 
   ```lm2
   os\path\gb\path_is_root(input_path)
@@ -325,13 +325,13 @@ Joining respects a path root, while normalization simplifies its textual compone
 | `path_a`, `path_b`, `paths` | join combines the two strings path_a and path_b; join_multiple takes a paths array terminated by a NULL pointer. Each path string is NUL-terminated. |
 | `buffer`, `buffer_size` | The output buffer and its byte capacity including room for NUL. The return value is the complete result length excluding NUL; compare it with buffer_size to detect truncation. Storing the complete result requires one byte more than the returned length. |
 
-- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L4955)
+- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6162)
 
   Generates an absolute path based on a base.
 
   **Result:** Returns the total amount of characters of the new absolute path.
 
-  **Call shape [`cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L4955):**
+  **Call shape [`cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6162):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
@@ -343,13 +343,13 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_216201e0298dc98c).
 
-- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L4938)
+- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6145)
 
   Generates a relative path based on a base.
 
   **Result:** Returns the total amount of characters of the full path.
 
-  **Call shape [`cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L4938):**
+  **Call shape [`cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6145):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
@@ -361,13 +361,13 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_8bdafbb7f8f05bcb).
 
-- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L4860)
+- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6040)
 
   Determine whether the path is absolute or not.
 
   **Result:** Returns true if the path is absolute or false otherwise.
 
-  **Call shape [`cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L4860):**
+  **Call shape [`cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6040):**
 
   ```lm2
   os\path\cwalk\cwk_path_is_absolute(input_path)
@@ -379,13 +379,13 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_57429dc8c975e83d).
 
-- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L4867)
+- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6047)
 
   Determine whether the path is relative or not.
 
   **Result:** Returns true if the path is relative or false otherwise.
 
-  **Call shape [`cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L4867):**
+  **Call shape [`cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6047):**
 
   ```lm2
   os\path\cwalk\cwk_path_is_relative(input_path)
@@ -397,13 +397,13 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_373e6cb7184a409a).
 
-- [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L4972)
+- [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6179)
 
   Joins two paths together.
 
   **Result:** Returns the total amount of characters of the full, combined path.
 
-  **Call shape [`cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L4972):**
+  **Call shape [`cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6179):**
 
   ```lm2
   os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
@@ -415,13 +415,13 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_56b69d2109e12f89).
 
-- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L5125)
+- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6246)
 
   Joins multiple paths together.
 
   **Result:** Returns the total amount of characters of the full, combined path.
 
-  **Call shape [`cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L5125):**
+  **Call shape [`cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6246):**
 
   ```lm2
   os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
@@ -433,14 +433,14 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_981e5c75a2c15d7d).
 
-- [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L5090)
+- [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6262)
 
   Creates a normalized version of the path.
 
   **Result:** The size which the complete normalized path has if it was not
   truncated.
 
-  **Call shape [`cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L5090):**
+  **Call shape [`cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6262):**
 
   ```lm2
   os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
@@ -452,9 +452,9 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_1470bbef0221734d).
 
-- [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L5212)
+- [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6455)
 
-  **Call shape [`gb_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L5212):**
+  **Call shape [`gb_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6455):**
 
   ```lm2
   os\path\gb\path_is_absolute(input_path)
@@ -466,9 +466,9 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c9b0aa026bb86e6c).
 
-- [`os\path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L5217)
+- [`os\path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6460)
 
-  **Call shape [`gb_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L5217):**
+  **Call shape [`gb_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6460):**
 
   ```lm2
   os\path\gb\path_is_relative(input_path)
@@ -490,7 +490,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_text_paths_cwalk_readonly_char_32b77d4d53: path
+        const_char_ptr: path
         @char: buffer
         size_t: buffer_size
         return: size_t
@@ -520,7 +520,7 @@ The check observes the result and output data:
 | --- | --- |
 | The normalized NUL-terminated path /a/c. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[47, 97, 47, 99, 0]` |
 
-[LMX example](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2#L66) · [LMX test](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2#L87)
+[LMX example](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2#L67) · [LMX test](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2#L88)
 
 Test execution status: `NOT_RUN`.
 
@@ -540,13 +540,13 @@ This group combines path comparison with queries about actual files or directori
 | `out`, `capacity` | The whereami buffer and its byte capacity. First call with out = NULL and capacity = 0 to obtain the path length; allocate length + 1 bytes, call again, and append NUL yourself. whereami does not append NUL. The return value is the length excluding NUL, or -1 on failure. |
 | `dirname_length` | An optional whereami output pointer for the directory portion's length. It is filled only when capacity is sufficient; NULL means the length is not needed. |
 
-- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L4842)
+- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L6011)
 
   Finds common portions in two paths.
 
   **Result:** Returns the number of characters which are common in the base path.
 
-  **Call shape [`cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L4842):**
+  **Call shape [`cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L6011):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
@@ -558,13 +558,13 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_4a01ef7cfcfaeab9).
 
-- [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L5154)
+- [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6332)
 
   Gets the path style configuration.
 
   **Result:** Returns the current path style configuration.
 
-  **Call shape [`cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L5154):**
+  **Call shape [`cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6332):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_style()
@@ -576,13 +576,13 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_825eaee5cbc088aa).
 
-- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L4878)
+- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L6022)
 
   Guesses the path style.
 
   **Result:** Returns the style which is most likely used for the path.
 
-  **Call shape [`cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L4878):**
+  **Call shape [`cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L6022):**
 
   ```lm2
   os\path\cwalk\cwk_path_guess_style(input_path)
@@ -594,13 +594,13 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_3c35b8300cc05418).
 
-- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L4889)
+- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L6058)
 
   Checks whether the submitted pointer points to a separator.
 
   **Result:** Returns true if it is a separator, or false otherwise.
 
-  **Call shape [`cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L4889):**
+  **Call shape [`cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L6058):**
 
   ```lm2
   os\path\cwalk\cwk_path_is_separator(input_str)
@@ -612,11 +612,11 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_670ea66024d36ce0).
 
-- [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L4828)
+- [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6088)
 
   Configures which path style is used.
 
-  **Call shape [`cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L4828):**
+  **Call shape [`cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6088):**
 
   ```lm2
   os\path\cwalk\cwk_path_set_style(input_style)
@@ -628,9 +628,9 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_037b944d5b838ad2).
 
-- [`os\path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L5231)
+- [`os\path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6441)
 
-  **Call shape [`gb_path_base_name`](../../docs/core_catalog/bindings/os.lm2#L5231):**
+  **Call shape [`gb_path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6441):**
 
   ```lm2
   os\path\gb\path_base_name(input_path)
@@ -642,9 +642,9 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_cef96ba1ccdeae90).
 
-- [`os\path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L5248)
+- [`os\path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6487)
 
-  **Call shape [`gb_path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L5248):**
+  **Call shape [`gb_path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6487):**
 
   ```lm2
   os\path\gb\path_get_full_name(input_a input_path)
@@ -656,7 +656,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_cf6a39c5d0630973).
 
-- [`os\path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L5345)
+- [`os\path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6594)
 
   **Upstream usage excerpt:**
 
@@ -673,7 +673,7 @@ This group combines path comparison with queries about actual files or directori
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-  **Call shape [`tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L5345):**
+  **Call shape [`tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6594):**
 
   ```lm2
   os\path\tinydir\tinydir_close(input_dir)
@@ -685,7 +685,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_2585a83e8ccbd515).
 
-- [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L5327)
+- [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6576)
 
   **Upstream usage excerpt:**
 
@@ -707,7 +707,7 @@ This group combines path comparison with queries about actual files or directori
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-  **Call shape [`tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L5327):**
+  **Call shape [`tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6576):**
 
   ```lm2
   os\path\tinydir\tinydir_file_open(input_file input_path)
@@ -719,7 +719,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_e12a950a0a52ddda).
 
-- [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L5337)
+- [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6586)
 
   **Upstream usage excerpt:**
 
@@ -741,7 +741,7 @@ This group combines path comparison with queries about actual files or directori
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-  **Call shape [`tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L5337):**
+  **Call shape [`tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6586):**
 
   ```lm2
   os\path\tinydir\tinydir_next(input_dir)
@@ -753,7 +753,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_9bd6fd5a2929cd21).
 
-- [`os\path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L5297)
+- [`os\path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6546)
 
   declarations
 
@@ -777,7 +777,7 @@ This group combines path comparison with queries about actual files or directori
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-  **Call shape [`tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L5297):**
+  **Call shape [`tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6546):**
 
   ```lm2
   os\path\tinydir\tinydir_open(input_dir input_path)
@@ -789,7 +789,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_a1cfc64ca51a6dae).
 
-- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L5303)
+- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6552)
 
   **Upstream usage excerpt:**
 
@@ -811,7 +811,7 @@ This group combines path comparison with queries about actual files or directori
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-  **Call shape [`tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L5303):**
+  **Call shape [`tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6552):**
 
   ```lm2
   os\path\tinydir\tinydir_open_sorted(input_dir input_path)
@@ -823,9 +823,9 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_01d45144eb37c616).
 
-- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L5315)
+- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6564)
 
-  **Call shape [`tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L5315):**
+  **Call shape [`tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6564):**
 
   ```lm2
   os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
@@ -837,7 +837,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_816347a61128c803).
 
-- [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L5270)
+- [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6519)
 
   **Upstream usage excerpt:**
 
@@ -859,7 +859,7 @@ This group combines path comparison with queries about actual files or directori
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-  **Call shape [`tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L5270):**
+  **Call shape [`tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6519):**
 
   ```lm2
   os\path\tinydir\tinydir_readfile(input_dir input_file)
@@ -871,7 +871,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_9bd92f3e865d3c91).
 
-- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L5284)
+- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6533)
 
   **Upstream usage excerpt:**
 
@@ -893,7 +893,7 @@ This group combines path comparison with queries about actual files or directori
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-  **Call shape [`tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L5284):**
+  **Call shape [`tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6533):**
 
   ```lm2
   os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
@@ -905,7 +905,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_07a7326bf829b13b).
 
-- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L5375)
+- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6644)
 
   **Upstream usage excerpt:**
 
@@ -927,7 +927,7 @@ This group combines path comparison with queries about actual files or directori
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L5375):**
+  **Call shape [`wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6644):**
 
   ```lm2
   os\path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
@@ -939,7 +939,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_whereami.md#method-capi_5f8b741ff264264e).
 
-- [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L5382)
+- [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6651)
 
   **Upstream usage excerpt:**
 
@@ -961,7 +961,7 @@ This group combines path comparison with queries about actual files or directori
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L5382):**
+  **Call shape [`wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6651):**
 
   ```lm2
   os\path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)
@@ -1008,7 +1008,7 @@ The check expects the native result: `expectedPathLength`.
 
 `expectedPathLength`: Byte length of the exact executable path recorded independently by the host test harness; excludes NUL. Reject negative or zero expectations.
 
-[LMX example](../../docs/core_catalog/bindings/extras_whereami.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/extras_whereami.help.lm2#L73)
+[LMX example](../../docs/core_catalog/bindings/extras_whereami.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/extras_whereami.help.lm2#L74)
 
 Test execution status: `NOT_RUN`.
 
@@ -1022,8 +1022,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.tinydir_dir: dir
-        c.lmx_systems_tinydir_readonly_char_aecdf12d32: path
+        @os\path\tinydir\tinydir_dir: dir
+        const_char_ptr: path
         return: int
         run:
             return: os\path\tinydir_open(dir path)
@@ -1042,6 +1042,6 @@ Conditions of this example:
 
 The check expects the native result: `-1`.
 
-[LMX example](../../docs/core_catalog/bindings/systems_tinydir.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/systems_tinydir.help.lm2#L65)
+[LMX example](../../docs/core_catalog/bindings/systems_tinydir.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/systems_tinydir.help.lm2#L66)
 
 Test execution status: `NOT_RUN`.

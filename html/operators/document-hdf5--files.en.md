@@ -10,7 +10,7 @@ Group: `document\hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L36115) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L39436) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
 
 <a id="purpose-files"></a>
 ## Files and drivers
@@ -27,7 +27,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 | `es_id` | An event set or asynchronous request; wait/cancel reports state and counts of pending/not-cancelled operations. Timeout bounds the wait as specified by HDF5. |
 | `flags`, `scope`, `file_info`, `config_ptr`, `intent`, `buf_ptr`, `buf_len` | Open/flush mode, file information and cache settings. A file-image buffer is accompanied by its length. |
 
-- [`document\hdf5\H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L36753)
+- [`document\hdf5\H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L41996)
 
   ------------------------------------------------------------------------- Function: H5Fclear_elink_file_cache
 
@@ -35,7 +35,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L36753):**
+  **Call shape [`H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L41996):**
 
   ```lm2
   document\hdf5\hdf5\H5Fclear_elink_file_cache(input_file_id)
@@ -47,7 +47,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2b44b6325e8a2c0d).
 
-- [`document\hdf5\H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L36761)
+- [`document\hdf5\H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L42004)
 
   file_id) by flushing all data to storage.
 
@@ -55,7 +55,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L36761):**
+  **Call shape [`H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L42004):**
 
   ```lm2
   document\hdf5\hdf5\H5Fclose(input_file_id)
@@ -67,7 +67,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0179c80ef62e70c2).
 
-- [`document\hdf5\H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L50994)
+- [`document\hdf5\H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L44859)
 
   ------------------------------------------------------------------------- Function: H5Fclose_async
 
@@ -75,7 +75,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L50994):**
+  **Call shape [`H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L44859):**
 
   ```lm2
   document\hdf5\hdf5\H5Fclose_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
@@ -87,7 +87,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5aa970d2990ba3d1).
 
-- [`document\hdf5\H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L51375)
+- [`document\hdf5\H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L45686)
 
   H5Fcreate() is the primary function for creating HDF5 files; it creates a new HDF5 file with the specified name and property lists.
 
@@ -99,7 +99,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L51375):**
+  **Call shape [`H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L45686):**
 
   ```lm2
   document\hdf5\hdf5\H5Fcreate(input_filename input_flags input_fcpl_id input_fapl_id)
@@ -111,7 +111,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f5e10402092aaacd).
 
-- [`document\hdf5\H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L49618)
+- [`document\hdf5\H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43798)
 
   ------------------------------------------------------------------------- Function: H5Fcreate_async
 
@@ -119,7 +119,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    H5I_INVALID_HID
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L49618):**
+  **Call shape [`H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43798):**
 
   ```lm2
   document\hdf5\hdf5\H5Fcreate_async(input_app_file input_app_func input_app_line input_filename input_flags input_fcpl_id input_fapl_id input_es_id)
@@ -131,7 +131,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_90c3074b6fc58128).
 
-- [`document\hdf5\H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L38998)
+- [`document\hdf5\H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L46225)
 
   H5Fflush() causes all buffers associated with a file to be immediately flushed to storage without removing the data from the cache.
 
@@ -141,7 +141,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L38998):**
+  **Call shape [`H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L46225):**
 
   ```lm2
   document\hdf5\hdf5\H5Fflush(input_object_id input_scope)
@@ -153,7 +153,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bf28aff92288c49d).
 
-- [`document\hdf5\H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L50342)
+- [`document\hdf5\H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L43824)
 
   ------------------------------------------------------------------------- Function: H5Fflush_async
 
@@ -162,7 +162,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L50342):**
+  **Call shape [`H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L43824):**
 
   ```lm2
   document\hdf5\hdf5\H5Fflush_async(input_app_file input_app_func input_app_line input_object_id input_scope input_es_id)
@@ -174,7 +174,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_095c461150917489).
 
-- [`document\hdf5\H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L36711)
+- [`document\hdf5\H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41954)
 
   Internal API routines
 
@@ -182,7 +182,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L36711):**
+  **Call shape [`H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41954):**
 
   ```lm2
   document\hdf5\hdf5\H5Fformat_convert(input_fid)
@@ -194,7 +194,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f21d069568a1b6fd).
 
-- [`document\hdf5\H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L36723)
+- [`document\hdf5\H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41966)
 
   ------------------------------------------------------------------------- Function: H5Fget_access_plist
 
@@ -205,7 +205,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L36723):**
+  **Call shape [`H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41966):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_access_plist(input_file_id)
@@ -217,7 +217,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_54b1e1963ed19e3d).
 
-- [`document\hdf5\H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36731)
+- [`document\hdf5\H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41974)
 
   ------------------------------------------------------------------------- Function: H5Fget_create_plist
 
@@ -228,7 +228,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36731):**
+  **Call shape [`H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41974):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_create_plist(input_file_id)
@@ -240,13 +240,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c4ac45640f56b4e6).
 
-- [`document\hdf5\H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L46494)
+- [`document\hdf5\H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L54252)
 
   H5Fget_dset_no_attrs_hint() retrieves the no dataset attributes hint setting for the file specified by the file identifier \p file_id. This setting is used to inform the library to create minimized dataset object headers when `true.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L46494):**
+  **Call shape [`H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L54252):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_dset_no_attrs_hint(input_file_id input_minimize)
@@ -258,13 +258,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_96dfa0f0d2d037a9).
 
-- [`document\hdf5\H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L46715)
+- [`document\hdf5\H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L53857)
 
   H5Fget_eoa() retrieves the file's EOA and returns it in the parameter eoa.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L46715):**
+  **Call shape [`H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L53857):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_eoa(input_file_id input_eoa)
@@ -276,13 +276,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a1ebf2a970d08f18).
 
-- [`document\hdf5\H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L45528)
+- [`document\hdf5\H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L53368)
 
   H5Fget_file_image() retrieves a copy of the image of an existing, open file. This routine can be used with files opened using the SEC2 (or POSIX), STDIO, and Core (or Memory) virtual file drivers (VFDs).
 
   **Result:** ssize_t
 
-  **Call shape [`H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L45528):**
+  **Call shape [`H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L53368):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_file_image(input_file_id input_buf_ptr input_buf_len)
@@ -294,13 +294,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_eb92882fddcbd555).
 
-- [`document\hdf5\H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L45227)
+- [`document\hdf5\H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L55309)
 
   H5Fget_fileno() retrieves a file number for a file specified by the file identifier `file_id` and the pointer `fnumber` to the file number.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L45227):**
+  **Call shape [`H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L55309):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_fileno(input_file_id input_fileno)
@@ -312,13 +312,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7b5991f02a95d264).
 
-- [`document\hdf5\H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L46829)
+- [`document\hdf5\H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L53971)
 
   H5Fget_filesize() returns the size of the HDF5 file specified by file_id.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L46829):**
+  **Call shape [`H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L53971):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_filesize(input_file_id input_size)
@@ -330,14 +330,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a1c158e948175af0).
 
-- [`document\hdf5\H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L38982)
+- [`document\hdf5\H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L46209)
 
   H5Fget_free_sections() retrieves free-space section information for the free-space manager with type that is associated with file file_id. If type is #H5FD_MEM_DEFAULT, this routine retrieves free-space section information for all the free-space managers in the file.
 
   **Result:** Returns the number of free-space sections for the specified
   free-space manager in the file; otherwise returns a negative value.
 
-  **Call shape [`H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L38982):**
+  **Call shape [`H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L46209):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_free_sections(input_file_id input_type input_nsects input_sect_info)
@@ -349,7 +349,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6d0414ea3de0a5f3).
 
-- [`document\hdf5\H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L36817)
+- [`document\hdf5\H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L42060)
 
   ------------------------------------------------------------------------- Function: H5Fget_freespace
 
@@ -357,7 +357,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    -1
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L36817):**
+  **Call shape [`H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L42060):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_freespace(input_file_id)
@@ -369,13 +369,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a7c1eedb96395364).
 
-- [`document\hdf5\H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L46127)
+- [`document\hdf5\H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L52963)
 
   H5Fget_info1() returns global information for the file associated with the object identifier `obj_id` in the H5F_info1_t `struct` named `file_info.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L46127):**
+  **Call shape [`H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L52963):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_info1(input_obj_id input_file_info)
@@ -387,13 +387,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_978780a7ee6f913d).
 
-- [`document\hdf5\H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L46142)
+- [`document\hdf5\H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L52979)
 
   H5Fget_info2() returns global information for the file associated with the object identifier `obj_id` in the H5F_info2_t `struct` named `file_info.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L46142):**
+  **Call shape [`H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L52979):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_info2(input_obj_id input_file_info)
@@ -405,13 +405,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f31808ec218a2b06).
 
-- [`document\hdf5\H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L47811)
+- [`document\hdf5\H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L54907)
 
   Given the identifier of an open file, `file_id`, H5Fget_intent() retrieves the intended access mode" flag passed with H5Fopen() when the file was opened.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L47811):**
+  **Call shape [`H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L54907):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_intent(input_file_id input_intent)
@@ -423,13 +423,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_293099838c7f0f79).
 
-- [`document\hdf5\H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L45562)
+- [`document\hdf5\H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L52397)
 
   H5AC-cache-config-t "here". H5Fget_mdc_config() loads the current metadata cache configuration into the instance of H5AC_cache_config_t pointed to by the `config_ptr` parameter.\n The fields of the H5AC_cache_config_t structure are shown below: H5ACpublic.h H5AC_cache_config_t_snip \click4more
 
   **Result:** \herr_t
 
-  **Call shape [`H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L45562):**
+  **Call shape [`H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L52397):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_mdc_config(input_file_id input_config_ptr)
@@ -441,13 +441,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5b17ea7bb213051c).
 
-- [`document\hdf5\H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L47304)
+- [`document\hdf5\H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L53825)
 
   hit_rate_ptr is undefined if the API call fails H5Fget_mdc_hit_rate() queries the metadata cache of the target file to obtain its hit rate {(cache hits / (cache hits + cache misses))} since the last time hit rate statistics were reset. If the cache has not been accessed since the last time the hit rate stats were reset, the hit rate is defined to be 0.0.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L47304):**
+  **Call shape [`H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L53825):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_mdc_hit_rate(input_file_id input_hit_rate_ptr)
@@ -459,13 +459,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0732832a0de3447a).
 
-- [`document\hdf5\H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L46731)
+- [`document\hdf5\H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L53873)
 
   H5Fget_mdc_image_info() returns information about a cache image if it exists.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L46731):**
+  **Call shape [`H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L53873):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_mdc_image_info(input_file_id input_image_addr input_image_size)
@@ -477,13 +477,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a83e1f550ec89891).
 
-- [`document\hdf5\H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L46662)
+- [`document\hdf5\H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L54443)
 
   The metadata cache is a central part of the HDF5 library through which all \Emph{file metadata} reads and writes take place. File metadata is normally invisible to the user and is used by the library for purposes such as locating and indexing data. File metadata should not be confused with user metadata, which consists of attributes created by users and attached to HDF5 objects such as datasets via H5A API calls.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L46662):**
+  **Call shape [`H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L54443):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_mdc_logging_status(input_file_id input_is_enabled input_is_currently_logging)
@@ -495,13 +495,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_21a02e824fb35fe2).
 
-- [`document\hdf5\H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L47718)
+- [`document\hdf5\H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L54814)
 
   H5Fget_mdc_size() queries the metadata cache of the target file for the desired size information, and returns this information in the locations indicated by the pointer parameters. If any pointer parameter is NULL, the associated data is not returned.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L47718):**
+  **Call shape [`H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L54814):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_mdc_size(input_file_id input_max_size_ptr input_min_clean_size_ptr input_cur_size_ptr input_cur_num_entries_ptr)
@@ -513,13 +513,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b5561c4998af8dfa).
 
-- [`document\hdf5\H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L46175)
+- [`document\hdf5\H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L53012)
 
   \Bold{Failure Modes:} When the input identifier is not a file identifier. When the pointer to the output structure is NULL. When the memory allocation for `retries` failed.
 
   **Result:** \herr_t\n
 
-  **Call shape [`H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L46175):**
+  **Call shape [`H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L53012):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_metadata_read_retry_info(input_file_id input_info)
@@ -531,13 +531,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_82c3c8e2c791a08d).
 
-- [`document\hdf5\H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L46478)
+- [`document\hdf5\H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L54236)
 
   1 -- MPI file access is set to atomic mode. 0 -- MPI file access is set to nonatomic mode. H5Fget_mpi_atomicity() retrieves the current consistency semantics mode for data access for the file `file_id.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L46478):**
+  **Call shape [`H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L54236):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_mpi_atomicity(input_file_id input_flag)
@@ -549,14 +549,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d73e42eaccf71cb5).
 
-- [`document\hdf5\H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L47255)
+- [`document\hdf5\H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L53538)
 
   H5Fget_name() retrieves the name of the file to which the object \p obj_id belongs. The object can be a file, group, dataset, attribute, or named datatype.
 
   **Result:** Returns the length of the file name if successful; otherwise returns
   a negative value.
 
-  **Call shape [`H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L47255):**
+  **Call shape [`H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L53538):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_name(input_obj_id input_name input_size)
@@ -568,7 +568,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4ef7a37741466731).
 
-- [`document\hdf5\H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L48730)
+- [`document\hdf5\H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L55965)
 
   Given the identifier of an open file, file_id, and the desired object types, types, H5Fget_obj_count() returns the number of open object identifiers for the file.
 
@@ -581,7 +581,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L48730):**
+  **Call shape [`H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L55965):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_obj_count(input_file_id input_types)
@@ -593,14 +593,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_548dcee9e495addc).
 
-- [`document\hdf5\H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L49238)
+- [`document\hdf5\H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L56562)
 
   ------------------------------------------------------------------------- obj_id_list Given the file identifier `file_id` and the type of objects to be identified, types, H5Fget_obj_ids() returns the list of identifiers for all open HDF5 objects fitting the specified criteria.
 
   **Result:** Returns number of objects placed into `obj_id_list` if successful;
   otherwise returns a negative value.
 
-  **Call shape [`H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L49238):**
+  **Call shape [`H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L56562):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_obj_ids(input_file_id input_types input_max_objs input_obj_id_list)
@@ -612,13 +612,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7be5834c5b4abfc2).
 
-- [`document\hdf5\H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L45198)
+- [`document\hdf5\H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L56303)
 
   H5Fget_page_buffering_stats() retrieves page buffering statistics such as the number of metadata and raw data accesses (`accesses`), hits (`hits`), misses (`misses`), evictions (`evictions`), and accesses that bypass the page buffer (`bypasses`).
 
   **Result:** \herr_t
 
-  **Call shape [`H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L45198):**
+  **Call shape [`H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L56303):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_page_buffering_stats(input_file_id input_accesses input_hits input_misses input_evictions input_bypasses)
@@ -630,13 +630,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_24277aa8f56d16e5).
 
-- [`document\hdf5\H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L40863)
+- [`document\hdf5\H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L51482)
 
   Given the file identifier `file_id` and the file access property list `fapl_id`, H5Fget_vfd_handle() returns a pointer to the file handle from the low-level file driver currently being used by the HDF5 library for file I/O.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L40863):**
+  **Call shape [`H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L51482):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_vfd_handle(input_file_id input_fapl input_file_handle)
@@ -648,7 +648,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_87c9fbbf74e7ac55).
 
-- [`document\hdf5\H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L41059)
+- [`document\hdf5\H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L51727)
 
   H5Fincrement_filesize() sets the file's EOA to the maximum of (EOA, EOF) + `increment.` The EOA is the end-of-file address stored in the file's superblock while EOF is the file's actual end-of-file.
 
@@ -658,7 +658,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L41059):**
+  **Call shape [`H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L51727):**
 
   ```lm2
   document\hdf5\hdf5\H5Fincrement_filesize(input_file_id input_increment)
@@ -670,7 +670,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0edb165397e99a80).
 
-- [`document\hdf5\H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L49510)
+- [`document\hdf5\H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L45514)
 
   H5Fis_accessible() checks if the file specified by \p container_name can be opened with the file access property list fapl_id.
 
@@ -681,7 +681,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L49510):**
+  **Call shape [`H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L45514):**
 
   ```lm2
   document\hdf5\hdf5\H5Fis_accessible(input_container_name input_fapl_id)
@@ -693,7 +693,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3a7da4f202853f2c).
 
-- [`document\hdf5\H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L38120)
+- [`document\hdf5\H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L41350)
 
   H5Fis_hdf5() determines whether a file is in the HDF5 format.
 
@@ -703,7 +703,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L38120):**
+  **Call shape [`H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L41350):**
 
   ```lm2
   document\hdf5\hdf5\H5Fis_hdf5(input_file_name)
@@ -715,7 +715,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b98dd3332971455f).
 
-- [`document\hdf5\H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L44064)
+- [`document\hdf5\H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L49558)
 
   H5Fmount() mounts the file specified by `child` onto the object specified by `loc` and `name` using the mount properties `plist` If the object specified by `loc` is a dataset, named datatype or attribute, then the file will be mounted at the location where the attribute, dataset, or named datatype is attached.
 
@@ -725,7 +725,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L44064):**
+  **Call shape [`H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L49558):**
 
   ```lm2
   document\hdf5\hdf5\H5Fmount(input_loc_id input_name input_child input_plist)
@@ -737,7 +737,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ef3ff4d8979966b3).
 
-- [`document\hdf5\H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L51334)
+- [`document\hdf5\H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L45645)
 
   {it is neither tested nor supported} for use in applications. \fapl_id H5Fopen() is the primary function for accessing existing HDF5 files. This function opens the named file in the specified access mode and with the specified access property list.
 
@@ -749,7 +749,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L51334):**
+  **Call shape [`H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L45645):**
 
   ```lm2
   document\hdf5\hdf5\H5Fopen(input_filename input_flags input_fapl_id)
@@ -761,7 +761,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8e666fdf2acb650f).
 
-- [`document\hdf5\H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L50100)
+- [`document\hdf5\H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L43768)
 
   ------------------------------------------------------------------------- Function: H5Fopen_async
 
@@ -770,7 +770,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L50100):**
+  **Call shape [`H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L43768):**
 
   ```lm2
   document\hdf5\hdf5\H5Fopen_async(input_app_file input_app_func input_app_line input_filename input_flags input_access_plist input_es_id)
@@ -782,7 +782,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c2aab4eb3725b1b4).
 
-- [`document\hdf5\H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L36741)
+- [`document\hdf5\H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L41984)
 
   H5Freopen() returns a new file identifier for an already-open HDF5 file, as specified by `file_id.` Both identifiers share caches and other information. The only difference between the identifiers is that the new identifier is not mounted anywhere and no files are mounted on it.
 
@@ -794,7 +794,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L36741):**
+  **Call shape [`H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L41984):**
 
   ```lm2
   document\hdf5\hdf5\H5Freopen(input_file_id)
@@ -806,7 +806,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e8707c2b8d3af2ce).
 
-- [`document\hdf5\H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L51014)
+- [`document\hdf5\H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L44882)
 
   ------------------------------------------------------------------------- Function: H5Freopen_async
 
@@ -815,7 +815,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L51014):**
+  **Call shape [`H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L44882):**
 
   ```lm2
   document\hdf5\hdf5\H5Freopen_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
@@ -827,7 +827,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_23c8460eff981adf).
 
-- [`document\hdf5\H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L36770)
+- [`document\hdf5\H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L42013)
 
   H5Freset_mdc_hit_rate_stats() resets the hit rate statistics counters in the metadata cache associated with the specified file.
 
@@ -835,7 +835,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L36770):**
+  **Call shape [`H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L42013):**
 
   ```lm2
   document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(input_file_id)
@@ -847,7 +847,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_32ea39a0d9208496).
 
-- [`document\hdf5\H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L36779)
+- [`document\hdf5\H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L42022)
 
   ------------------------------------------------------------------------- Function: H5Freset_page_buffering_stats
 
@@ -855,7 +855,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L36779):**
+  **Call shape [`H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L42022):**
 
   ```lm2
   document\hdf5\hdf5\H5Freset_page_buffering_stats(input_file_id)
@@ -867,7 +867,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9041e9f960c041f7).
 
-- [`document\hdf5\H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L40050)
+- [`document\hdf5\H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L52200)
 
   H5Fset_dset_no_attrs_hint() sets the no dataset attributes hint setting for the file specified by the file identifier `file_id.` If the boolean flag `minimize` is set to `true`, then the library will create minimized dataset object headers in the file. {All} files that refer to the same file-on-disk will be affected by the most recent setting, regardless of the file identifier/handle (e.g., as returned by H5Fopen()). By setting the minimize flag to `true`, the library expects that no attributes will be added to the dataset - attributes can be added, but they are appended with a continuation message, which can reduce performance.
 
@@ -877,7 +877,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L40050):**
+  **Call shape [`H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L52200):**
 
   ```lm2
   document\hdf5\hdf5\H5Fset_dset_no_attrs_hint(input_file_id input_minimize)
@@ -889,7 +889,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cda2da06944673d4).
 
-- [`document\hdf5\H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L40032)
+- [`document\hdf5\H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L52182)
 
   ------------------------------------------------------------------------- Function: H5Fset_latest_format
 
@@ -899,7 +899,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L40032):**
+  **Call shape [`H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L52182):**
 
   ```lm2
   document\hdf5\hdf5\H5Fset_latest_format(input_file_id input_latest_format)
@@ -911,7 +911,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1783cf5d672cd339).
 
-- [`document\hdf5\H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L38942)
+- [`document\hdf5\H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L46169)
 
   H5Fset_libver_bounds() enables the switch of version bounds setting for an open file associated with `file_id.`
 
@@ -921,7 +921,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L38942):**
+  **Call shape [`H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L46169):**
 
   ```lm2
   document\hdf5\hdf5\H5Fset_libver_bounds(input_file_id input_low input_high)
@@ -933,7 +933,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_656ec2b81e9be546).
 
-- [`document\hdf5\H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L41345)
+- [`document\hdf5\H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L53587)
 
   H5AC-cache-config-t "here". H5Fset_mdc_config() attempts to configure the file's metadata cache according configuration supplied in `config_ptr.` H5ACpublic.h H5AC_cache_config_t_snip \click4more
 
@@ -943,7 +943,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L41345):**
+  **Call shape [`H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L53587):**
 
   ```lm2
   document\hdf5\hdf5\H5Fset_mdc_config(input_file_id input_config_ptr)
@@ -955,7 +955,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a41738113054e937).
 
-- [`document\hdf5\H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L40018)
+- [`document\hdf5\H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L52168)
 
   `1` -- Sets MPI file access to atomic mode. `0` -- Sets MPI file access to nonatomic mode. Motivation H5Fset_mpi_atomicity() is applicable only in parallel environments using MPI I/O. The function is one of the tools used to ensure sequential consistency. This means that a set of operations will behave as though they were performed in a serial order consistent with the program order.
 
@@ -966,7 +966,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L40018):**
+  **Call shape [`H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L52168):**
 
   ```lm2
   document\hdf5\hdf5\H5Fset_mpi_atomicity(input_file_id input_flag)
@@ -978,7 +978,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6dcfc9f4334ee38d).
 
-- [`document\hdf5\H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L36787)
+- [`document\hdf5\H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L42030)
 
   ------------------------------------------------------------------------- Function: H5Fstart_mdc_logging
 
@@ -986,7 +986,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L36787):**
+  **Call shape [`H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L42030):**
 
   ```lm2
   document\hdf5\hdf5\H5Fstart_mdc_logging(input_file_id)
@@ -998,7 +998,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4391d80aec1cb003).
 
-- [`document\hdf5\H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L36797)
+- [`document\hdf5\H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L42040)
 
   Check that the file is opened with write access (#H5F_ACC_RDWR). Check that the file is opened with the latest library format to ensure data structures with check-summed metadata are used. Check that the file is not already marked in SWMR writing mode. Enable reading retries for check-summed metadata to remedy possible checksum failures from reading inconsistent metadata on a system that is not atomic. Turn off usage of the library's accumulator to avoid possible ordering problem on a system that is not atomic. Perform a flush of the file's data buffers and metadata to set a consistent state for starting SWMR write operations.
 
@@ -1006,7 +1006,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L36797):**
+  **Call shape [`H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L42040):**
 
   ```lm2
   document\hdf5\hdf5\H5Fstart_swmr_write(input_file_id)
@@ -1018,7 +1018,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3c70323210d5de4d).
 
-- [`document\hdf5\H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L36805)
+- [`document\hdf5\H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L42048)
 
   ------------------------------------------------------------------------- Function: H5Fstop_mdc_logging
 
@@ -1026,7 +1026,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L36805):**
+  **Call shape [`H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L42048):**
 
   ```lm2
   document\hdf5\hdf5\H5Fstop_mdc_logging(input_file_id)
@@ -1038,7 +1038,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b8fb12453a6f20c7).
 
-- [`document\hdf5\H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L41642)
+- [`document\hdf5\H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L47395)
 
   Given a mount point, H5Funmount() dissociates the mount point's file from the file mounted there. This function does not close either file.
 
@@ -1048,7 +1048,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L41642):**
+  **Call shape [`H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L47395):**
 
   ```lm2
   document\hdf5\hdf5\H5Funmount(input_loc_id input_name)
@@ -1060,7 +1060,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ac96a1295b377f36).
 
-- [`document\hdf5\H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L53593)
+- [`document\hdf5\H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L58883)
 
   H5free_memory() frees the memory that has been allocated by the caller with H5allocate_memory() or by the HDF5 library on behalf of the caller.
 
@@ -1070,7 +1070,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L53593):**
+  **Call shape [`H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L58883):**
 
   ```lm2
   document\hdf5\hdf5\H5free_memory(input_mem)
@@ -1091,7 +1091,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 | `dxpl_id`, `fapl_id` | Property lists for creation, access and data transfer. Supply the class required by the argument: for example, fapl controls file access and dxpl dataset transfer. |
 | `file`, `bufs`, `count`, `offsets`, `element_sizes`, `size`, `addr`, `buf` | A file-driver object and physical I/O ranges. Vector variants take parallel address, size and buffer arrays with a shared count. |
 
-- [`document\hdf5\H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L52861)
+- [`document\hdf5\H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L56841)
 
   ------------------------------------------------------------------------- Function: H5FDalloc
 
@@ -1101,7 +1101,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L52861):**
+  **Call shape [`H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L56841):**
 
   ```lm2
   document\hdf5\hdf5\H5FDalloc(input_file input_type input_dxpl_id input_size)
@@ -1113,7 +1113,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8d72f55d46fa088f).
 
-- [`document\hdf5\H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L53634)
+- [`document\hdf5\H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L58924)
 
   ------------------------------------------------------------------------- Function: H5FDclose
 
@@ -1121,7 +1121,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L53634):**
+  **Call shape [`H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L58924):**
 
   ```lm2
   document\hdf5\hdf5\H5FDclose(input_file)
@@ -1133,7 +1133,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_89439e4e14e4e91a).
 
-- [`document\hdf5\H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L38031)
+- [`document\hdf5\H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L58977)
 
   ------------------------------------------------------------------------- Function: H5FDcmp
 
@@ -1149,7 +1149,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L38031):**
+  **Call shape [`H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L58977):**
 
   ```lm2
   document\hdf5\hdf5\H5FDcmp(input_f1 input_f2)
@@ -1161,7 +1161,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_73579fbfae4b5cb4).
 
-- [`document\hdf5\H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L53126)
+- [`document\hdf5\H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L57106)
 
   ------------------------------------------------------------------------- Function: H5FDctl
 
@@ -1169,7 +1169,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L53126):**
+  **Call shape [`H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L57106):**
 
   ```lm2
   document\hdf5\hdf5\H5FDctl(input_file input_op_code input_flags input_input input_output)
@@ -1181,7 +1181,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c4480abfd5fdf4fc).
 
-- [`document\hdf5\H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L49538)
+- [`document\hdf5\H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L45542)
 
   ------------------------------------------------------------------------- Function: H5FDdelete
 
@@ -1189,7 +1189,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L49538):**
+  **Call shape [`H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L45542):**
 
   ```lm2
   document\hdf5\hdf5\H5FDdelete(input_name input_fapl_id)
@@ -1201,13 +1201,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_236b9e2e48942316).
 
-- [`document\hdf5\H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L45213)
+- [`document\hdf5\H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L55295)
 
   Queries a virtual file driver (VFD) for feature flags. Takes a VFD hid_t so it can be used before the file is opened. For example, this could be used to check if a VFD supports SWMR.
 
   **Result:** \herr_t
 
-  **Call shape [`H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L45213):**
+  **Call shape [`H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L55295):**
 
   ```lm2
   document\hdf5\hdf5\H5FDdriver_query(input_driver_id input_flags)
@@ -1219,7 +1219,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_22058ec1ade45192).
 
-- [`document\hdf5\H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L53037)
+- [`document\hdf5\H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L57002)
 
   ------------------------------------------------------------------------- Function: H5FDflush
 
@@ -1227,7 +1227,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L53037):**
+  **Call shape [`H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L57002):**
 
   ```lm2
   document\hdf5\hdf5\H5FDflush(input_file input_dxpl_id input_closing)
@@ -1239,7 +1239,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_048870132a5527bd).
 
-- [`document\hdf5\H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L52799)
+- [`document\hdf5\H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L56779)
 
   ------------------------------------------------------------------------- Function: H5FDfree
 
@@ -1247,7 +1247,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L52799):**
+  **Call shape [`H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L56779):**
 
   ```lm2
   document\hdf5\hdf5\H5FDfree(input_file input_type input_dxpl_id input_addr input_size)
@@ -1259,7 +1259,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f85278d81a2f60b7).
 
-- [`document\hdf5\H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L52752)
+- [`document\hdf5\H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L56732)
 
   ------------------------------------------------------------------------- Function: H5FDget_eoa
 
@@ -1268,7 +1268,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L52752):**
+  **Call shape [`H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L56732):**
 
   ```lm2
   document\hdf5\hdf5\H5FDget_eoa(input_file input_type)
@@ -1280,7 +1280,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ced0e1a0ed05cfe4).
 
-- [`document\hdf5\H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L52761)
+- [`document\hdf5\H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L56741)
 
   ------------------------------------------------------------------------- Function: H5FDget_eof
 
@@ -1290,7 +1290,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L52761):**
+  **Call shape [`H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L56741):**
 
   ```lm2
   document\hdf5\hdf5\H5FDget_eof(input_file input_type)
@@ -1302,9 +1302,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c6edc12effab3793).
 
-- [`document\hdf5\H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L53105)
+- [`document\hdf5\H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L57026)
 
-  **Call shape [`H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L53105):**
+  **Call shape [`H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L57026):**
 
   ```lm2
   document\hdf5\hdf5\H5FDget_vfd_handle(input_file input_fapl input_file_handle)
@@ -1316,7 +1316,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d9ae5c7b7af512ca).
 
-- [`document\hdf5\H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L38109)
+- [`document\hdf5\H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41339)
 
   ------------------------------------------------------------------------- Function: H5FDis_driver_registered_by_name
 
@@ -1326,7 +1326,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L38109):**
+  **Call shape [`H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41339):**
 
   ```lm2
   document\hdf5\hdf5\H5FDis_driver_registered_by_name(input_driver_name)
@@ -1338,7 +1338,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8855a0a3fa85d7c4).
 
-- [`document\hdf5\H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L36155)
+- [`document\hdf5\H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L39806)
 
   ------------------------------------------------------------------------- Function: H5FDis_driver_registered_by_value
 
@@ -1348,7 +1348,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L36155):**
+  **Call shape [`H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L39806):**
 
   ```lm2
   document\hdf5\hdf5\H5FDis_driver_registered_by_value(input_driver_value)
@@ -1360,7 +1360,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_43746ce6bc63729f).
 
-- [`document\hdf5\H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L53020)
+- [`document\hdf5\H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L57085)
 
   ------------------------------------------------------------------------- Function: H5FDlock
 
@@ -1368,7 +1368,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L53020):**
+  **Call shape [`H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L57085):**
 
   ```lm2
   document\hdf5\hdf5\H5FDlock(input_file input_rw)
@@ -1380,13 +1380,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2bba198e8043c43f).
 
-- [`document\hdf5\H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L49577)
+- [`document\hdf5\H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L45596)
 
   -------------------------------------------------------------------------- H5FDonion_get_revision_count() returns the number of revisions for an onion file. It takes the file name and file access property list that is set for the onion VFD driver.
 
   **Result:** \herr_t
 
-  **Call shape [`H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L49577):**
+  **Call shape [`H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L45596):**
 
   ```lm2
   document\hdf5\hdf5\H5FDonion_get_revision_count(input_filename input_fapl_id input_revision_count)
@@ -1398,7 +1398,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9c739aa2e1a64c96).
 
-- [`document\hdf5\H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L51353)
+- [`document\hdf5\H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L45664)
 
   ------------------------------------------------------------------------- Function: H5FDopen
 
@@ -1408,7 +1408,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L51353):**
+  **Call shape [`H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L45664):**
 
   ```lm2
   document\hdf5\hdf5\H5FDopen(input_name input_flags input_fapl_id input_maxaddr)
@@ -1420,9 +1420,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_46ea8d48865d8beb).
 
-- [`document\hdf5\H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L49396)
+- [`document\hdf5\H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L58466)
 
-  **Call shape [`H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L49396):**
+  **Call shape [`H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L58466):**
 
   ```lm2
   document\hdf5\hdf5\H5FDquery(input_f input_flags)
@@ -1434,9 +1434,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_883daabd2fdc78ad).
 
-- [`document\hdf5\H5FDread`](../../docs/core_catalog/bindings/document.lm2#L52842)
+- [`document\hdf5\H5FDread`](../../docs/core_catalog/bindings/document.lm2#L56822)
 
-  **Call shape [`H5FDread`](../../docs/core_catalog/bindings/document.lm2#L52842):**
+  **Call shape [`H5FDread`](../../docs/core_catalog/bindings/document.lm2#L56822):**
 
   ```lm2
   document\hdf5\hdf5\H5FDread(input_file input_type input_dxpl_id input_addr input_size input_buf)
@@ -1448,7 +1448,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e78ecf989b7b253a).
 
-- [`document\hdf5\H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52967)
+- [`document\hdf5\H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56947)
 
   ------------------------------------------------------------------------- Purpose: This is similar to H5FDread_selection() with the exception noted below.
 
@@ -1462,7 +1462,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52967):**
+  **Call shape [`H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56947):**
 
   ```lm2
   document\hdf5\hdf5\H5FDread_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
@@ -1474,9 +1474,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_592c8ef2157c1ea5).
 
-- [`document\hdf5\H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L52992)
+- [`document\hdf5\H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L56972)
 
-  **Call shape [`H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L52992):**
+  **Call shape [`H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L56972):**
 
   ```lm2
   document\hdf5\hdf5\H5FDread_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
@@ -1488,9 +1488,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9acd78d64188d345).
 
-- [`document\hdf5\H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L53091)
+- [`document\hdf5\H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L57048)
 
-  **Call shape [`H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L53091):**
+  **Call shape [`H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L57048):**
 
   ```lm2
   document\hdf5\hdf5\H5FDread_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
@@ -1502,9 +1502,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_910504f3e5520467).
 
-- [`document\hdf5\H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L53005)
+- [`document\hdf5\H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56985)
 
-  **Call shape [`H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L53005):**
+  **Call shape [`H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56985):**
 
   ```lm2
   document\hdf5\hdf5\H5FDread_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
@@ -1516,7 +1516,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6ab947ea5525b738).
 
-- [`document\hdf5\H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L38014)
+- [`document\hdf5\H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L58960)
 
   ------------------------------------------------------------------------- Function: H5FDregister
 
@@ -1528,7 +1528,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L38014):**
+  **Call shape [`H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L58960):**
 
   ```lm2
   document\hdf5\hdf5\H5FDregister(input_cls)
@@ -1540,7 +1540,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_db2f14d7e345ba5f).
 
-- [`document\hdf5\H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L52778)
+- [`document\hdf5\H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L56758)
 
   ------------------------------------------------------------------------- Function: H5FDset_eoa
 
@@ -1549,7 +1549,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L52778):**
+  **Call shape [`H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L56758):**
 
   ```lm2
   document\hdf5\hdf5\H5FDset_eoa(input_file input_type input_eoa)
@@ -1561,7 +1561,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b72f079d62fd78ef).
 
-- [`document\hdf5\H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L47455)
+- [`document\hdf5\H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L54551)
 
   H5FDsubfiling_get_file_mapping() retrieves the names of all physical subfiles that collectively make up a logical HDF5 file using the subfiling Virtual File Driver (VFD). The subfiling VFD distributes file data across multiple subfiles to improve parallel I/O performance, particularly systems where metadata operations can become a bottleneck.
 
@@ -1578,7 +1578,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L47455):**
+  **Call shape [`H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L54551):**
 
   ```lm2
   document\hdf5\hdf5\H5FDsubfiling_get_file_mapping(input_file_id input_filenames input_len)
@@ -1590,7 +1590,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_326f1b882268d986).
 
-- [`document\hdf5\H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L53047)
+- [`document\hdf5\H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L57012)
 
   ------------------------------------------------------------------------- Function: H5FDtruncate
 
@@ -1598,7 +1598,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L53047):**
+  **Call shape [`H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L57012):**
 
   ```lm2
   document\hdf5\hdf5\H5FDtruncate(input_file input_dxpl_id input_closing)
@@ -1610,7 +1610,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_057798cd6caf3c27).
 
-- [`document\hdf5\H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L53642)
+- [`document\hdf5\H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L58932)
 
   ------------------------------------------------------------------------- Function: H5FDunlock
 
@@ -1618,7 +1618,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L53642):**
+  **Call shape [`H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L58932):**
 
   ```lm2
   document\hdf5\hdf5\H5FDunlock(input_file)
@@ -1630,7 +1630,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a21d64def91eb1fc).
 
-- [`document\hdf5\H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L36483)
+- [`document\hdf5\H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L41726)
 
   ------------------------------------------------------------------------- Function: H5FDunregister
 
@@ -1638,7 +1638,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L36483):**
+  **Call shape [`H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L41726):**
 
   ```lm2
   document\hdf5\hdf5\H5FDunregister(input_driver_id)
@@ -1650,7 +1650,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e6173d185b0b6991).
 
-- [`document\hdf5\H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L52822)
+- [`document\hdf5\H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L56802)
 
   ------------------------------------------------------------------------- Function: H5FDwrite
 
@@ -1658,7 +1658,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L52822):**
+  **Call shape [`H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L56802):**
 
   ```lm2
   document\hdf5\hdf5\H5FDwrite(input_file input_type input_dxpl_id input_addr input_size input_buf)
@@ -1670,7 +1670,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7f520bd8a62d2c30).
 
-- [`document\hdf5\H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52891)
+- [`document\hdf5\H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56871)
 
   ------------------------------------------------------------------------- Purpose: This is similar to H5FDwrite_selection() with the exception noted below.
 
@@ -1682,7 +1682,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52891):**
+  **Call shape [`H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56871):**
 
   ```lm2
   document\hdf5\hdf5\H5FDwrite_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
@@ -1694,7 +1694,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_08ef8ad352e33f12).
 
-- [`document\hdf5\H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L52919)
+- [`document\hdf5\H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L56899)
 
   ------------------------------------------------------------------------- Function: H5FDwrite_selection
 
@@ -1706,7 +1706,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L52919):**
+  **Call shape [`H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L56899):**
 
   ```lm2
   document\hdf5\hdf5\H5FDwrite_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
@@ -1718,9 +1718,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a7cad08330af53f8).
 
-- [`document\hdf5\H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L53069)
+- [`document\hdf5\H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L57070)
 
-  **Call shape [`H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L53069):**
+  **Call shape [`H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L57070):**
 
   ```lm2
   document\hdf5\hdf5\H5FDwrite_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
@@ -1732,7 +1732,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8e999d714d25a40b).
 
-- [`document\hdf5\H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52936)
+- [`document\hdf5\H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56916)
 
   ------------------------------------------------------------------------- Purpose: This is similar to H5FDwrite_selection() with the exception noted below.
 
@@ -1744,7 +1744,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52936):**
+  **Call shape [`H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56916):**
 
   ```lm2
   document\hdf5\hdf5\H5FDwrite_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
@@ -1756,7 +1756,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e78c44f68bfae609).
 
-- [`document\hdf5\H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L49524)
+- [`document\hdf5\H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L45528)
 
   H5Fdelete() deletes an HDF5 file `filename` with a file access property list `fapl_id.` The `fapl_id` should be configured with the same VOL connector or VFD that was used to open the file.
 
@@ -1766,7 +1766,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L49524):**
+  **Call shape [`H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L45528):**
 
   ```lm2
   document\hdf5\hdf5\H5Fdelete(input_filename input_fapl_id)
@@ -1791,9 +1791,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 | `req`, `es_id` | An event set or asynchronous request; wait/cancel reports state and counts of pending/not-cancelled operations. Timeout bounds the wait as specified by HDF5. |
 | `connector_id`, `req`, `obj`, `args`, `loc_params`, `dset`, `attr`, `dt` | A VOL connector, its object and operation arguments. Loc_params selects an object by the connector’s addressing mode; req receives an asynchronous request where one is created. |
 
-- [`document\hdf5\H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L51766)
+- [`document\hdf5\H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L57564)
 
-  **Call shape [`H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L51766):**
+  **Call shape [`H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L57564):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_close(input_attr input_connector_id input_dxpl_id input_req)
@@ -1805,11 +1805,11 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_16f2938b032b2e8c).
 
-- [`document\hdf5\H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L52656)
+- [`document\hdf5\H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L58114)
 
   Public wrappers for attribute callbacks
 
-  **Call shape [`H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L52656):**
+  **Call shape [`H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L58114):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_create(input_obj input_loc_params input_connector_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_dxpl_id input_req)
@@ -1821,9 +1821,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_80a4f9ff660220dd).
 
-- [`document\hdf5\H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L51984)
+- [`document\hdf5\H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L57642)
 
-  **Call shape [`H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L51984):**
+  **Call shape [`H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L57642):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_get(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -1835,9 +1835,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2028bfb99efc3f68).
 
-- [`document\hdf5\H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L52484)
+- [`document\hdf5\H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L58164)
 
-  **Call shape [`H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L52484):**
+  **Call shape [`H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L58164):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_open(input_obj input_loc_params input_connector_id input_name input_aapl_id input_dxpl_id input_req)
@@ -1849,9 +1849,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4d26d1dac746dfac).
 
-- [`document\hdf5\H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L52173)
+- [`document\hdf5\H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L57831)
 
-  **Call shape [`H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L52173):**
+  **Call shape [`H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L57831):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -1863,7 +1863,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_008c4943c8cc8156).
 
-- [`document\hdf5\H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50455)
+- [`document\hdf5\H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45244)
 
   ------------------------------------------------------------------------- Function: H5VLattr_optional_op
 
@@ -1872,7 +1872,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50455):**
+  **Call shape [`H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45244):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_optional_op(input_app_file input_app_func input_app_line input_attr_id input_args input_dxpl_id input_es_id)
@@ -1884,9 +1884,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_988e3a5f46a37257).
 
-- [`document\hdf5\H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L51750)
+- [`document\hdf5\H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L57548)
 
-  **Call shape [`H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L51750):**
+  **Call shape [`H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L57548):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_read(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
@@ -1898,9 +1898,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8b5250a9003afb85).
 
-- [`document\hdf5\H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L52352)
+- [`document\hdf5\H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L58268)
 
-  **Call shape [`H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L52352):**
+  **Call shape [`H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L58268):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
@@ -1912,9 +1912,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9c89752ae5eb321d).
 
-- [`document\hdf5\H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L51730)
+- [`document\hdf5\H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L57528)
 
-  **Call shape [`H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L51730):**
+  **Call shape [`H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L57528):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_write(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
@@ -1926,9 +1926,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5151426a08b28962).
 
-- [`document\hdf5\H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L51891)
+- [`document\hdf5\H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L57444)
 
-  **Call shape [`H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L51891):**
+  **Call shape [`H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L57444):**
 
   ```lm2
   document\hdf5\hdf5\H5VLblob_get(input_obj input_connector_id input_blob_id input_buf input_size input_ctx)
@@ -1940,7 +1940,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a80559f02fda19df).
 
-- [`document\hdf5\H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L51966)
+- [`document\hdf5\H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L57944)
 
   ------------------------------------------------------------------------- Function: H5VLblob_optional
 
@@ -1948,7 +1948,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L51966):**
+  **Call shape [`H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L57944):**
 
   ```lm2
   document\hdf5\hdf5\H5VLblob_optional(input_obj input_connector_id input_blob_id input_args)
@@ -1960,7 +1960,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dda2e41447b4a1c3).
 
-- [`document\hdf5\H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L51913)
+- [`document\hdf5\H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L57466)
 
   Public wrappers for blob callbacks
 
@@ -1968,7 +1968,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L51913):**
+  **Call shape [`H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L57466):**
 
   ```lm2
   document\hdf5\hdf5\H5VLblob_put(input_obj input_connector_id input_buf input_size input_blob_id input_ctx)
@@ -1980,7 +1980,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_703478808f3ca8eb).
 
-- [`document\hdf5\H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L51948)
+- [`document\hdf5\H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L57926)
 
   ------------------------------------------------------------------------- Function: H5VLblob_specific
 
@@ -1988,7 +1988,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L51948):**
+  **Call shape [`H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L57926):**
 
   ```lm2
   document\hdf5\hdf5\H5VLblob_specific(input_obj input_connector_id input_blob_id input_args)
@@ -2000,9 +2000,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6beabd0d4531427a).
 
-- [`document\hdf5\H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L51781)
+- [`document\hdf5\H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L57579)
 
-  **Call shape [`H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L51781):**
+  **Call shape [`H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L57579):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_close(input_dset input_connector_id input_dxpl_id input_req)
@@ -2014,11 +2014,11 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c11a254bdf6cddf9).
 
-- [`document\hdf5\H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L52422)
+- [`document\hdf5\H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L58058)
 
   Public wrappers for dataset callbacks
 
-  **Call shape [`H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L52422):**
+  **Call shape [`H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L58058):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_type_id input_space_id input_dcpl_id input_dapl_id input_dxpl_id input_req)
@@ -2030,9 +2030,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d049685aa3d907a2).
 
-- [`document\hdf5\H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L52002)
+- [`document\hdf5\H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L57660)
 
-  **Call shape [`H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L52002):**
+  **Call shape [`H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L57660):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_get(input_dset input_connector_id input_args input_dxpl_id input_req)
@@ -2044,9 +2044,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b312ac7a2a8152ff).
 
-- [`document\hdf5\H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L52505)
+- [`document\hdf5\H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L58185)
 
-  **Call shape [`H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L52505):**
+  **Call shape [`H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L58185):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_open(input_obj input_loc_params input_connector_id input_name input_dapl_id input_dxpl_id input_req)
@@ -2058,9 +2058,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f4aadce73a8a414b).
 
-- [`document\hdf5\H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L52182)
+- [`document\hdf5\H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L57840)
 
-  **Call shape [`H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L52182):**
+  **Call shape [`H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L57840):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2072,7 +2072,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6ac77dfd80656afa).
 
-- [`document\hdf5\H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50479)
+- [`document\hdf5\H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45268)
 
   ------------------------------------------------------------------------- Function: H5VLdataset_optional_op
 
@@ -2081,7 +2081,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50479):**
+  **Call shape [`H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45268):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_optional_op(input_app_file input_app_func input_app_line input_dset_id input_args input_dxpl_id input_es_id)
@@ -2093,9 +2093,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a6aa9e9744c9e12f).
 
-- [`document\hdf5\H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L53413)
+- [`document\hdf5\H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L58720)
 
-  **Call shape [`H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L53413):**
+  **Call shape [`H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L58720):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_read(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
@@ -2107,9 +2107,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_20fc279d7082dd23).
 
-- [`document\hdf5\H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L52020)
+- [`document\hdf5\H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L57678)
 
-  **Call shape [`H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L52020):**
+  **Call shape [`H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L57678):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2121,9 +2121,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8d1e72dc69b3c77e).
 
-- [`document\hdf5\H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L53387)
+- [`document\hdf5\H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L58694)
 
-  **Call shape [`H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L53387):**
+  **Call shape [`H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L58694):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_write(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
@@ -2135,9 +2135,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d8871261f657a035).
 
-- [`document\hdf5\H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L51796)
+- [`document\hdf5\H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L57594)
 
-  **Call shape [`H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L51796):**
+  **Call shape [`H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L57594):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_close(input_dt input_connector_id input_dxpl_id input_req)
@@ -2149,11 +2149,11 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_56a9532cd2c2d501).
 
-- [`document\hdf5\H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L52684)
+- [`document\hdf5\H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L58142)
 
   Public wrappers for named datatype callbacks
 
-  **Call shape [`H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L52684):**
+  **Call shape [`H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L58142):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_commit(input_obj input_loc_params input_connector_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_dxpl_id input_req)
@@ -2165,9 +2165,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e90b8f7f0868318a).
 
-- [`document\hdf5\H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L52038)
+- [`document\hdf5\H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L57696)
 
-  **Call shape [`H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L52038):**
+  **Call shape [`H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L57696):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_get(input_dt input_connector_id input_args input_dxpl_id input_req)
@@ -2179,9 +2179,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b7634c69313d77f5).
 
-- [`document\hdf5\H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L52547)
+- [`document\hdf5\H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L58227)
 
-  **Call shape [`H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L52547):**
+  **Call shape [`H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L58227):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_open(input_obj input_loc_params input_connector_id input_name input_tapl_id input_dxpl_id input_req)
@@ -2193,9 +2193,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_45c8981a7d2d22b3).
 
-- [`document\hdf5\H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L52191)
+- [`document\hdf5\H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L57849)
 
-  **Call shape [`H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L52191):**
+  **Call shape [`H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L57849):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2207,7 +2207,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9ad45cb88129047a).
 
-- [`document\hdf5\H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50551)
+- [`document\hdf5\H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45340)
 
   ------------------------------------------------------------------------- Function: H5VLdatatype_optional_op
 
@@ -2216,7 +2216,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50551):**
+  **Call shape [`H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45340):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_optional_op(input_app_file input_app_func input_app_line input_type_id input_args input_dxpl_id input_es_id)
@@ -2228,9 +2228,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8a225dce1d247a98).
 
-- [`document\hdf5\H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L52056)
+- [`document\hdf5\H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L57714)
 
-  **Call shape [`H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L52056):**
+  **Call shape [`H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L57714):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2252,9 +2252,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 | `req`, `es_id` | An event set or asynchronous request; wait/cancel reports state and counts of pending/not-cancelled operations. Timeout bounds the wait as specified by HDF5. |
 | `req`, `connector_id`, `args`, `obj`, `loc_params`, `file`, `grp` | A VOL connector, its object and operation arguments. Loc_params selects an object by the connector’s addressing mode; req receives an asynchronous request where one is created. |
 
-- [`document\hdf5\H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L51811)
+- [`document\hdf5\H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L57609)
 
-  **Call shape [`H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L51811):**
+  **Call shape [`H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L57609):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfile_close(input_file input_connector_id input_dxpl_id input_req)
@@ -2266,11 +2266,11 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c6b444feb6cd4609).
 
-- [`document\hdf5\H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L51285)
+- [`document\hdf5\H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L45707)
 
   Public wrappers for file callbacks
 
-  **Call shape [`H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L51285):**
+  **Call shape [`H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L45707):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfile_create(input_name input_flags input_fcpl_id input_fapl_id input_dxpl_id input_req)
@@ -2282,9 +2282,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bd0e7cc1d19e085e).
 
-- [`document\hdf5\H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L52074)
+- [`document\hdf5\H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L57732)
 
-  **Call shape [`H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L52074):**
+  **Call shape [`H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L57732):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfile_get(input_file input_connector_id input_args input_dxpl_id input_req)
@@ -2296,9 +2296,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6e30359949e3d5c0).
 
-- [`document\hdf5\H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L51264)
+- [`document\hdf5\H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L45725)
 
-  **Call shape [`H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L51264):**
+  **Call shape [`H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L45725):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfile_open(input_name input_flags input_fapl_id input_dxpl_id input_req)
@@ -2310,9 +2310,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a5c8f0516319148f).
 
-- [`document\hdf5\H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L52200)
+- [`document\hdf5\H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L57858)
 
-  **Call shape [`H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L52200):**
+  **Call shape [`H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L57858):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfile_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2324,7 +2324,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e5a8633e8522b655).
 
-- [`document\hdf5\H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50503)
+- [`document\hdf5\H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45292)
 
   ------------------------------------------------------------------------- Function: H5VLfile_optional_op
 
@@ -2333,7 +2333,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50503):**
+  **Call shape [`H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45292):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfile_optional_op(input_app_file input_app_func input_app_line input_file_id input_args input_dxpl_id input_es_id)
@@ -2345,9 +2345,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c75d0431f650dcd6).
 
-- [`document\hdf5\H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L52092)
+- [`document\hdf5\H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L57750)
 
-  **Call shape [`H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L52092):**
+  **Call shape [`H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L57750):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfile_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2359,9 +2359,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f6106258e6a5d91c).
 
-- [`document\hdf5\H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L51826)
+- [`document\hdf5\H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L57624)
 
-  **Call shape [`H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L51826):**
+  **Call shape [`H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L57624):**
 
   ```lm2
   document\hdf5\hdf5\H5VLgroup_close(input_grp input_connector_id input_dxpl_id input_req)
@@ -2373,11 +2373,11 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d0d8a50fba89d752).
 
-- [`document\hdf5\H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L52291)
+- [`document\hdf5\H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L58085)
 
   Public wrappers for group callbacks
 
-  **Call shape [`H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L52291):**
+  **Call shape [`H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L58085):**
 
   ```lm2
   document\hdf5\hdf5\H5VLgroup_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_dxpl_id input_req)
@@ -2389,9 +2389,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_00b8c9d9b071fa72).
 
-- [`document\hdf5\H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L52110)
+- [`document\hdf5\H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L57768)
 
-  **Call shape [`H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L52110):**
+  **Call shape [`H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L57768):**
 
   ```lm2
   document\hdf5\hdf5\H5VLgroup_get(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2403,9 +2403,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_33d8c79328ad73b5).
 
-- [`document\hdf5\H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L52526)
+- [`document\hdf5\H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L58206)
 
-  **Call shape [`H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L52526):**
+  **Call shape [`H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L58206):**
 
   ```lm2
   document\hdf5\hdf5\H5VLgroup_open(input_obj input_loc_params input_connector_id input_name input_gapl_id input_dxpl_id input_req)
@@ -2417,9 +2417,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_04acf8f6a76e2a3b).
 
-- [`document\hdf5\H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L52209)
+- [`document\hdf5\H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L57867)
 
-  **Call shape [`H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L52209):**
+  **Call shape [`H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L57867):**
 
   ```lm2
   document\hdf5\hdf5\H5VLgroup_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2431,7 +2431,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_55bd20f41a78305f).
 
-- [`document\hdf5\H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50527)
+- [`document\hdf5\H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45316)
 
   ------------------------------------------------------------------------- Function: H5VLgroup_optional_op
 
@@ -2440,7 +2440,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50527):**
+  **Call shape [`H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45316):**
 
   ```lm2
   document\hdf5\hdf5\H5VLgroup_optional_op(input_app_file input_app_func input_app_line input_group_id input_args input_dxpl_id input_es_id)
@@ -2452,9 +2452,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_321107113d5f9211).
 
-- [`document\hdf5\H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L52128)
+- [`document\hdf5\H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L57786)
 
-  **Call shape [`H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L52128):**
+  **Call shape [`H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L57786):**
 
   ```lm2
   document\hdf5\hdf5\H5VLgroup_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2466,9 +2466,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_da6239835f488c0e).
 
-- [`document\hdf5\H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L52378)
+- [`document\hdf5\H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L58404)
 
-  **Call shape [`H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L52378):**
+  **Call shape [`H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L58404):**
 
   ```lm2
   document\hdf5\hdf5\H5VLlink_copy(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
@@ -2480,11 +2480,11 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d53a895324236cd5).
 
-- [`document\hdf5\H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L53238)
+- [`document\hdf5\H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L57218)
 
   Public wrappers for link callbacks
 
-  **Call shape [`H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L53238):**
+  **Call shape [`H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L57218):**
 
   ```lm2
   document\hdf5\hdf5\H5VLlink_create(input_args input_obj input_loc_params input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
@@ -2496,9 +2496,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d871fff29ab39b01).
 
-- [`document\hdf5\H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L52442)
+- [`document\hdf5\H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L58288)
 
-  **Call shape [`H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L52442):**
+  **Call shape [`H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L58288):**
 
   ```lm2
   document\hdf5\hdf5\H5VLlink_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
@@ -2510,9 +2510,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_53f909a00e432d00).
 
-- [`document\hdf5\H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L52391)
+- [`document\hdf5\H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L58417)
 
-  **Call shape [`H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L52391):**
+  **Call shape [`H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L58417):**
 
   ```lm2
   document\hdf5\hdf5\H5VLlink_move(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
@@ -2524,9 +2524,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cf6529924ec851a8).
 
-- [`document\hdf5\H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L52587)
+- [`document\hdf5\H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L58368)
 
-  **Call shape [`H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L52587):**
+  **Call shape [`H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L58368):**
 
   ```lm2
   document\hdf5\hdf5\H5VLlink_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
@@ -2538,7 +2538,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_380c397aaaf9f143).
 
-- [`document\hdf5\H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50816)
+- [`document\hdf5\H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44262)
 
   ------------------------------------------------------------------------- Function: H5VLlink_optional_op
 
@@ -2547,7 +2547,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50816):**
+  **Call shape [`H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44262):**
 
   ```lm2
   document\hdf5\hdf5\H5VLlink_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
@@ -2559,9 +2559,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e186570c77d33711).
 
-- [`document\hdf5\H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L52462)
+- [`document\hdf5\H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L58308)
 
-  **Call shape [`H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L52462):**
+  **Call shape [`H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L58308):**
 
   ```lm2
   document\hdf5\hdf5\H5VLlink_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
@@ -2573,7 +2573,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_950952943543010c).
 
-- [`document\hdf5\H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L37143)
+- [`document\hdf5\H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L42389)
 
   --------------------------------------------------------------------------- Function: H5VLobject
 
@@ -2582,7 +2582,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L37143):**
+  **Call shape [`H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L42389):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject(input_obj_id)
@@ -2594,9 +2594,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d60bf58590b56047).
 
-- [`document\hdf5\H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L52627)
+- [`document\hdf5\H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L58027)
 
-  **Call shape [`H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L52627):**
+  **Call shape [`H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L58027):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject_copy(input_src_obj input_loc_params1 input_src_name input_dst_obj input_loc_params2 input_dst_name input_connector_id input_ocpypl_id input_lcpl_id input_dxpl_id input_req)
@@ -2608,9 +2608,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3f4c1536116a69d4).
 
-- [`document\hdf5\H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L52311)
+- [`document\hdf5\H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L58328)
 
-  **Call shape [`H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L52311):**
+  **Call shape [`H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L58328):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
@@ -2622,7 +2622,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d2189270d026e88d).
 
-- [`document\hdf5\H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L46508)
+- [`document\hdf5\H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L54266)
 
   --------------------------------------------------------------------------- Function: H5VLobject_is_native
 
@@ -2632,7 +2632,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L46508):**
+  **Call shape [`H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L54266):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject_is_native(input_obj_id input_is_native)
@@ -2644,11 +2644,11 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4463cb4502488f4c).
 
-- [`document\hdf5\H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L52332)
+- [`document\hdf5\H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L58248)
 
   Public wrappers for object callbacks
 
-  **Call shape [`H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L52332):**
+  **Call shape [`H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L58248):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject_open(input_obj input_loc_params input_connector_id input_opened_type input_dxpl_id input_req)
@@ -2660,9 +2660,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3a433bfdf96f90b9).
 
-- [`document\hdf5\H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L52597)
+- [`document\hdf5\H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L58378)
 
-  **Call shape [`H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L52597):**
+  **Call shape [`H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L58378):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
@@ -2674,7 +2674,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_150506db8a612b6f).
 
-- [`document\hdf5\H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50832)
+- [`document\hdf5\H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44278)
 
   ------------------------------------------------------------------------- Function: H5VLobject_optional_op
 
@@ -2683,7 +2683,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50832):**
+  **Call shape [`H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44278):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
@@ -2695,9 +2695,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9e85cccf1939f8b0).
 
-- [`document\hdf5\H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L52567)
+- [`document\hdf5\H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L58348)
 
-  **Call shape [`H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L52567):**
+  **Call shape [`H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L58348):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
@@ -2722,7 +2722,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 | `connector_id`, `obj`, `req`, `args` | A VOL connector, its object and operation arguments. Loc_params selects an object by the connector’s addressing mode; req receives an asynchronous request where one is created. |
 | `subcls`, `token`, `info`, `state`, `wrap_ctx`, `op_name`, `context`, `token_str` | Connector information/state, wrapping context and an object token. Cap_flags describes capabilities; op_name/op_val registers or locates an optional operation. |
 
-- [`document\hdf5\H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L36427)
+- [`document\hdf5\H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L41670)
 
   H5VLclose() closes a VOL connector identifier. This does not affect the file access property lists which have been defined to use this VOL connector or files which are already opened under this connector.
 
@@ -2733,7 +2733,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L36427):**
+  **Call shape [`H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L41670):**
 
   ```lm2
   document\hdf5\hdf5\H5VLclose(input_connector_id)
@@ -2745,13 +2745,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_340b47b3322d3a91).
 
-- [`document\hdf5\H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L53581)
+- [`document\hdf5\H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58871)
 
   Closes the internal state of the HDF5 library, undoing the effects of H5VLopen_lib_context(). This function must be called as a \em pair with H5VLopen_lib_context(). It can be invoked before, after, or independently of H5VLfree_lib_state().
 
   **Result:** \herr_t
 
-  **Call shape [`H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L53581):**
+  **Call shape [`H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58871):**
 
   ```lm2
   document\hdf5\hdf5\H5VLclose_lib_context(input_context)
@@ -2763,7 +2763,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_170a8f1cca9eec08).
 
-- [`document\hdf5\H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L53255)
+- [`document\hdf5\H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L58565)
 
   Helper routines for VOL connector authors
 
@@ -2773,7 +2773,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L53255):**
+  **Call shape [`H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L58565):**
 
   ```lm2
   document\hdf5\hdf5\H5VLcmp_connector_cls(input_cmp input_connector_id1 input_connector_id2)
@@ -2785,7 +2785,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a89a5e23fff8f692).
 
-- [`document\hdf5\H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L53275)
+- [`document\hdf5\H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L58548)
 
   --------------------------------------------------------------------------- Function: H5VLcmp_connector_info
 
@@ -2797,7 +2797,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L53275):**
+  **Call shape [`H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L58548):**
 
   ```lm2
   document\hdf5\hdf5\H5VLcmp_connector_info(input_cmp input_connector_id input_info1 input_info2)
@@ -2809,7 +2809,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fc3c08e8e3b7af88).
 
-- [`document\hdf5\H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L51428)
+- [`document\hdf5\H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L45764)
 
   --------------------------------------------------------------------------- Function: H5VLconnector_info_to_str
 
@@ -2818,7 +2818,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L51428):**
+  **Call shape [`H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L45764):**
 
   ```lm2
   document\hdf5\hdf5\H5VLconnector_info_to_str(input_info input_connector_id input_str)
@@ -2830,9 +2830,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_971a3283d2fb0df8).
 
-- [`document\hdf5\H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L49591)
+- [`document\hdf5\H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L45578)
 
-  **Call shape [`H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L49591):**
+  **Call shape [`H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L45578):**
 
   ```lm2
   document\hdf5\hdf5\H5VLconnector_str_to_info(input_str input_connector_id input_info)
@@ -2844,7 +2844,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1b9094ce595d98a5).
 
-- [`document\hdf5\H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L47395)
+- [`document\hdf5\H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L54491)
 
   Public wrappers for info fields and callbacks
 
@@ -2853,7 +2853,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L47395):**
+  **Call shape [`H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L54491):**
 
   ```lm2
   document\hdf5\hdf5\H5VLcopy_connector_info(input_connector_id input_dst_vol_info input_src_vol_info)
@@ -2865,9 +2865,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dd7e744ab216a22a).
 
-- [`document\hdf5\H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38551)
+- [`document\hdf5\H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43599)
 
-  **Call shape [`H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38551):**
+  **Call shape [`H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43599):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfind_opt_operation(input_subcls input_op_name input_op_val)
@@ -2879,7 +2879,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_05458e8fe6b81755).
 
-- [`document\hdf5\H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L45403)
+- [`document\hdf5\H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L52363)
 
   --------------------------------------------------------------------------- Function: H5VLfree_connector_info
 
@@ -2888,7 +2888,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L45403):**
+  **Call shape [`H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L52363):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfree_connector_info(input_connector_id input_vol_info)
@@ -2900,7 +2900,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7ffb249cc68fd3b3).
 
-- [`document\hdf5\H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L53605)
+- [`document\hdf5\H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58895)
 
   --------------------------------------------------------------------------- Function: H5VLfree_lib_state
 
@@ -2909,7 +2909,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L53605):**
+  **Call shape [`H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58895):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfree_lib_state(input_state)
@@ -2921,7 +2921,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6b19e082e7a2df48).
 
-- [`document\hdf5\H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L51614)
+- [`document\hdf5\H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57347)
 
   --------------------------------------------------------------------------- Function: H5VLfree_wrap_ctx
 
@@ -2930,7 +2930,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L51614):**
+  **Call shape [`H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57347):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfree_wrap_ctx(input_wrap_ctx input_connector_id)
@@ -2942,9 +2942,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ee2331546198ffc7).
 
-- [`document\hdf5\H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L47043)
+- [`document\hdf5\H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L55114)
 
-  **Call shape [`H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L47043):**
+  **Call shape [`H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L55114):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_cap_flags(input_connector_id input_cap_flags)
@@ -2956,7 +2956,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c53b4b517fe62a1d).
 
-- [`document\hdf5\H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L37119)
+- [`document\hdf5\H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L42364)
 
   ------------------------------------------------------------------------- Function: H5VLget_connector_id
 
@@ -2967,7 +2967,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L37119):**
+  **Call shape [`H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L42364):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_connector_id(input_obj_id)
@@ -2979,7 +2979,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b8519af9c2a2e174).
 
-- [`document\hdf5\H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L38134)
+- [`document\hdf5\H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L41364)
 
   H5VLget_connector_id_by_name() retrieves the identifier for a registered VOL connector with the name `name.` The identifier must be closed with H5VLclose() when no longer in use.
 
@@ -2994,7 +2994,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L38134):**
+  **Call shape [`H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L41364):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_connector_id_by_name(input_name)
@@ -3006,7 +3006,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_623068519831a2b7).
 
-- [`document\hdf5\H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L36266)
+- [`document\hdf5\H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L40857)
 
   H5VLget_connector_id_by_value() retrieves the identifier for a registered VOL connector with the value `connector_value.` The identifier will need to be closed by H5VLclose().
 
@@ -3021,7 +3021,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L36266):**
+  **Call shape [`H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L40857):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_connector_id_by_value(input_connector_value)
@@ -3033,13 +3033,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_904bcaf1d3e946f7).
 
-- [`document\hdf5\H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L47220)
+- [`document\hdf5\H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L53502)
 
   H5VLget_connector_name() retrieves up to `size` elements of the VOL name `name` associated with the object or file identifier \p id.
 
   **Result:** Returns the length of the connector name on success, and a negative value on failure.
 
-  **Call shape [`H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L47220):**
+  **Call shape [`H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L53502):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_connector_name(input_id input_name input_size)
@@ -3051,7 +3051,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_21116e635348ebd3).
 
-- [`document\hdf5\H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L51685)
+- [`document\hdf5\H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L57483)
 
   ------------------------------------------------------------------------- Function: H5VLget_file_type
 
@@ -3059,7 +3059,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L51685):**
+  **Call shape [`H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L57483):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_file_type(input_file_obj input_connector_id input_dtype_id)
@@ -3071,7 +3071,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_26c57f408071e417).
 
-- [`document\hdf5\H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L51577)
+- [`document\hdf5\H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L57310)
 
   Pass-through callbacks
 
@@ -3080,7 +3080,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L51577):**
+  **Call shape [`H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L57310):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_object(input_obj input_connector_id)
@@ -3092,9 +3092,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1429d40b95d78bed).
 
-- [`document\hdf5\H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L46375)
+- [`document\hdf5\H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L53217)
 
-  **Call shape [`H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L46375):**
+  **Call shape [`H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L53217):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_value(input_connector_id input_conn_value)
@@ -3106,9 +3106,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_038e0a8074554e1a).
 
-- [`document\hdf5\H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L52264)
+- [`document\hdf5\H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57980)
 
-  **Call shape [`H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L52264):**
+  **Call shape [`H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57980):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_wrap_ctx(input_obj input_connector_id input_wrap_ctx)
@@ -3120,7 +3120,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5c53aaa4b64fc292).
 
-- [`document\hdf5\H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L36459)
+- [`document\hdf5\H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L41702)
 
   Public wrappers for generic callbacks
 
@@ -3129,7 +3129,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L36459):**
+  **Call shape [`H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L41702):**
 
   ```lm2
   document\hdf5\hdf5\H5VLinitialize(input_connector_id input_vipl_id)
@@ -3141,9 +3141,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a4b9713f5b5f5a2d).
 
-- [`document\hdf5\H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L51411)
+- [`document\hdf5\H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L45778)
 
-  **Call shape [`H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L51411):**
+  **Call shape [`H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L45778):**
 
   ```lm2
   document\hdf5\hdf5\H5VLintrospect_get_cap_flags(input_info input_connector_id input_cap_flags)
@@ -3155,11 +3155,11 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f8b20924e4a56ba8).
 
-- [`document\hdf5\H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L51631)
+- [`document\hdf5\H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L57364)
 
   Public wrappers for connector/container introspection callbacks
 
-  **Call shape [`H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L51631):**
+  **Call shape [`H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L57364):**
 
   ```lm2
   document\hdf5\hdf5\H5VLintrospect_get_conn_cls(input_obj input_connector_id input_lvl input_conn_cls)
@@ -3171,9 +3171,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1aaf9802687b600a).
 
-- [`document\hdf5\H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L51668)
+- [`document\hdf5\H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L57401)
 
-  **Call shape [`H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L51668):**
+  **Call shape [`H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L57401):**
 
   ```lm2
   document\hdf5\hdf5\H5VLintrospect_opt_query(input_obj input_connector_id input_subcls input_opt_type input_flags)
@@ -3185,7 +3185,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_039ba775c3e05f39).
 
-- [`document\hdf5\H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L38147)
+- [`document\hdf5\H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41377)
 
   H5VLis_connector_registered_by_name() tests whether a VOL class has been registered or not, according to the supplied connector name name.
 
@@ -3197,7 +3197,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L38147):**
+  **Call shape [`H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41377):**
 
   ```lm2
   document\hdf5\hdf5\H5VLis_connector_registered_by_name(input_name)
@@ -3209,7 +3209,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5de20a957a495a65).
 
-- [`document\hdf5\H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L36279)
+- [`document\hdf5\H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L40870)
 
   H5VLis_connector_registered_by_value() tests whether a VOL class has been registered, according to the supplied connector value \p connector_value.
 
@@ -3221,7 +3221,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L36279):**
+  **Call shape [`H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L40870):**
 
   ```lm2
   document\hdf5\hdf5\H5VLis_connector_registered_by_value(input_connector_value)
@@ -3233,7 +3233,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_458f19376f78f04a).
 
-- [`document\hdf5\H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L40233)
+- [`document\hdf5\H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L50901)
 
   This API call maps pre-VOL haddr_t native file format addresses to the more generic H5O_token_t tokens used by the VOL.
 
@@ -3243,7 +3243,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L40233):**
+  **Call shape [`H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L50901):**
 
   ```lm2
   document\hdf5\hdf5\H5VLnative_addr_to_token(input_loc_id input_addr input_token)
@@ -3255,7 +3255,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b55270eda753ab14).
 
-- [`document\hdf5\H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L39139)
+- [`document\hdf5\H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L46367)
 
   This API call maps generic H5O_token_t tokens used by the VOL to pre-VOL haddr_t native file format addresses.
 
@@ -3265,7 +3265,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L39139):**
+  **Call shape [`H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L46367):**
 
   ```lm2
   document\hdf5\hdf5\H5VLnative_token_to_addr(input_loc_id input_token input_addr)
@@ -3277,14 +3277,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dbab92bf890a4b57).
 
-- [`document\hdf5\H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L53699)
+- [`document\hdf5\H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L59063)
 
   Opens a new internal context for the HDF5 library. The context returned (via the OUT parameter) must be passed to H5VLclose_lib_context() to conclude the library's context and release resources.
 
   **Result:** Returns a non-negative value if `*context` is set; otherwise returns
   negative value if `*context` is unset.
 
-  **Call shape [`H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L53699):**
+  **Call shape [`H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L59063):**
 
   ```lm2
   document\hdf5\hdf5\H5VLopen_lib_context(input_context)
@@ -3296,11 +3296,11 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3a16f740cf733839).
 
-- [`document\hdf5\H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L52219)
+- [`document\hdf5\H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L57877)
 
   Public wrappers for generic 'optional' callback
 
-  **Call shape [`H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L52219):**
+  **Call shape [`H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L57877):**
 
   ```lm2
   document\hdf5\hdf5\H5VLoptional(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -3312,11 +3312,11 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_adff6db7a7872294).
 
-- [`document\hdf5\H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L39534)
+- [`document\hdf5\H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L46762)
 
   **Result:** \herr_t
 
-  **Call shape [`H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L39534):**
+  **Call shape [`H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L46762):**
 
   ```lm2
   document\hdf5\hdf5\H5VLquery_optional(input_obj_id input_subcls input_opt_type input_flags)
@@ -3328,7 +3328,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fd3d3a959690a51a).
 
-- [`document\hdf5\H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L49458)
+- [`document\hdf5\H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L58528)
 
   H5VLregister_connector() registers a new VOL connector as a member of the virtual object layer class. This VOL connector identifier is good until the library is closed or the connector is unregistered.
 
@@ -3342,7 +3342,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L49458):**
+  **Call shape [`H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L58528):**
 
   ```lm2
   document\hdf5\hdf5\H5VLregister_connector(input_cls input_vipl_id)
@@ -3354,7 +3354,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4d0f7d179939ac33).
 
-- [`document\hdf5\H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L49495)
+- [`document\hdf5\H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L45499)
 
   H5VLregister_connector_by_name() registers a new VOL connector with the name `connector_name` as a member of the virtual object layer class. This VOL connector identifier is good until the library is closed or the connector is unregistered.
 
@@ -3368,7 +3368,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L49495):**
+  **Call shape [`H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L45499):**
 
   ```lm2
   document\hdf5\hdf5\H5VLregister_connector_by_name(input_connector_name input_vipl_id)
@@ -3380,7 +3380,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_29659db6af07c781).
 
-- [`document\hdf5\H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L38521)
+- [`document\hdf5\H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L43569)
 
   H5VLregister_connector_by_value() registers a new VOL connector with value connector_value as a member of the virtual object layer class. This VOL connector identifier is good until the library is closed or the connector is unregistered.
 
@@ -3394,7 +3394,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L38521):**
+  **Call shape [`H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L43569):**
 
   ```lm2
   document\hdf5\hdf5\H5VLregister_connector_by_value(input_connector_value input_vipl_id)
@@ -3406,11 +3406,11 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d7c2a4585359b4d6).
 
-- [`document\hdf5\H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38559)
+- [`document\hdf5\H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43607)
 
   User-defined optional operations
 
-  **Call shape [`H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38559):**
+  **Call shape [`H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43607):**
 
   ```lm2
   document\hdf5\hdf5\H5VLregister_opt_operation(input_subcls input_op_name input_op_val)
@@ -3422,9 +3422,9 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b727a36656908094).
 
-- [`document\hdf5\H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L52250)
+- [`document\hdf5\H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L57908)
 
-  **Call shape [`H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L52250):**
+  **Call shape [`H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L57908):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrequest_cancel(input_req input_connector_id input_status)
@@ -3436,7 +3436,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_970628f2909d23b6).
 
-- [`document\hdf5\H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L51600)
+- [`document\hdf5\H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L57333)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_free
 
@@ -3445,7 +3445,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L51600):**
+  **Call shape [`H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L57333):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrequest_free(input_req input_connector_id)
@@ -3457,7 +3457,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1b322478f7c98fd4).
 
-- [`document\hdf5\H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L51650)
+- [`document\hdf5\H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L57383)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_notify
 
@@ -3466,7 +3466,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L51650):**
+  **Call shape [`H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L57383):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrequest_notify(input_req input_connector_id input_cb input_ctx)
@@ -3478,7 +3478,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3679b139f6876464).
 
-- [`document\hdf5\H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L52145)
+- [`document\hdf5\H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L57803)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_optional
 
@@ -3487,7 +3487,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L52145):**
+  **Call shape [`H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L57803):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrequest_optional(input_req input_connector_id input_args)
@@ -3499,7 +3499,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ec990e05324bf7b1).
 
-- [`document\hdf5\H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L52155)
+- [`document\hdf5\H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L57813)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_optional_op
 
@@ -3508,7 +3508,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L52155):**
+  **Call shape [`H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L57813):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrequest_optional_op(input_req input_connector_id input_args)
@@ -3520,7 +3520,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e4d2b70f5f53ae22).
 
-- [`document\hdf5\H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L52236)
+- [`document\hdf5\H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L57894)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_specific
 
@@ -3529,7 +3529,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L52236):**
+  **Call shape [`H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L57894):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrequest_specific(input_req input_connector_id input_args)
@@ -3541,11 +3541,11 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_08e962ef855897f1).
 
-- [`document\hdf5\H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L51930)
+- [`document\hdf5\H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L57997)
 
   Public wrappers for asynchronous request callbacks
 
-  **Call shape [`H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L51930):**
+  **Call shape [`H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L57997):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrequest_wait(input_req input_connector_id input_timeout input_status)
@@ -3557,7 +3557,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c54658e396da73e8).
 
-- [`document\hdf5\H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L38226)
+- [`document\hdf5\H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L41506)
 
   --------------------------------------------------------------------------- Function: H5VLrestore_lib_state
 
@@ -3566,7 +3566,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L38226):**
+  **Call shape [`H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L41506):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrestore_lib_state(input_state)
@@ -3578,11 +3578,11 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d9bdbe075cb01e88).
 
-- [`document\hdf5\H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L53709)
+- [`document\hdf5\H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L59073)
 
   Library context and state routines
 
-  **Call shape [`H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L53709):**
+  **Call shape [`H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L59073):**
 
   ```lm2
   document\hdf5\hdf5\H5VLretrieve_lib_state(input_state)
@@ -3594,7 +3594,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4044df973c9eacfb).
 
-- [`document\hdf5\H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L36435)
+- [`document\hdf5\H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L41678)
 
   ------------------------------------------------------------------------- Function: H5VLterminate
 
@@ -3603,7 +3603,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L36435):**
+  **Call shape [`H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L41678):**
 
   ```lm2
   document\hdf5\hdf5\H5VLterminate(input_connector_id)
@@ -3615,7 +3615,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5f6ee55e9c7bb960).
 
-- [`document\hdf5\H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L51848)
+- [`document\hdf5\H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L57966)
 
   Public wrappers for token callbacks
 
@@ -3627,7 +3627,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L51848):**
+  **Call shape [`H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L57966):**
 
   ```lm2
   document\hdf5\hdf5\H5VLtoken_cmp(input_obj input_connector_id input_token1 input_token2 input_cmp_value)
@@ -3639,7 +3639,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_31ec4095d362f7c3).
 
-- [`document\hdf5\H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L51522)
+- [`document\hdf5\H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L57255)
 
   --------------------------------------------------------------------------- Function: H5VLtoken_from_str
 
@@ -3648,7 +3648,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L51522):**
+  **Call shape [`H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L57255):**
 
   ```lm2
   document\hdf5\hdf5\H5VLtoken_from_str(input_obj input_obj_type input_connector_id input_token_str input_token)
@@ -3660,7 +3660,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a8364e4429c2c005).
 
-- [`document\hdf5\H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L51543)
+- [`document\hdf5\H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L57295)
 
   --------------------------------------------------------------------------- Function: H5VLtoken_to_str
 
@@ -3669,7 +3669,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L51543):**
+  **Call shape [`H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L57295):**
 
   ```lm2
   document\hdf5\hdf5\H5VLtoken_to_str(input_obj input_obj_type input_connector_id input_token input_token_str)
@@ -3681,7 +3681,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9c63fa14770b6340).
 
-- [`document\hdf5\H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L36445)
+- [`document\hdf5\H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L41688)
 
   H5VLunregister_connector() removes a VOL connector identifier from the library. This does not affect the file access property lists which have been defined to use the VOL connector or any files which are already opened with this connector.
 
@@ -3692,7 +3692,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L36445):**
+  **Call shape [`H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L41688):**
 
   ```lm2
   document\hdf5\hdf5\H5VLunregister_connector(input_connector_id)
@@ -3704,7 +3704,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3f096d714f712483).
 
-- [`document\hdf5\H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38537)
+- [`document\hdf5\H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43585)
 
   --------------------------------------------------------------------------- Function: H5VLunregister_opt_operation
 
@@ -3713,7 +3713,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38537):**
+  **Call shape [`H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43585):**
 
   ```lm2
   document\hdf5\hdf5\H5VLunregister_opt_operation(input_subcls input_op_name)
@@ -3725,7 +3725,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1638030b9a4816a6).
 
-- [`document\hdf5\H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L51586)
+- [`document\hdf5\H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L57319)
 
   --------------------------------------------------------------------------- Function: H5VLunwrap_object
 
@@ -3734,7 +3734,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L51586):**
+  **Call shape [`H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L57319):**
 
   ```lm2
   document\hdf5\hdf5\H5VLunwrap_object(input_obj input_connector_id)
@@ -3746,7 +3746,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e1919e81e65ac535).
 
-- [`document\hdf5\H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L51562)
+- [`document\hdf5\H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L57274)
 
   --------------------------------------------------------------------------- Function: H5VLwrap_object
 
@@ -3755,7 +3755,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L51562):**
+  **Call shape [`H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L57274):**
 
   ```lm2
   document\hdf5\hdf5\H5VLwrap_object(input_obj input_obj_type input_connector_id input_wrap_ctx)
@@ -3767,7 +3767,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b82158e12984eabd).
 
-- [`document\hdf5\H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L51501)
+- [`document\hdf5\H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L57234)
 
   --------------------------------------------------------------------------- Function: H5VLwrap_register
 
@@ -3778,7 +3778,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L51501):**
+  **Call shape [`H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L57234):**
 
   ```lm2
   document\hdf5\hdf5\H5VLwrap_register(input_obj input_type)

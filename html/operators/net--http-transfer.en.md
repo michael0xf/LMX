@@ -12,9 +12,9 @@ A transfer begins with a URL, data callbacks and request options. The easy inter
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libcurl | [Help](../../docs/core_catalog/bindings/base_curl.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L1451) | URL transfers, protocol helpers and easy/multi handles. |
-| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L15240) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L802) | Additional APR services: encoding, containers, XML and data access. |
+| libcurl | [Help](../../docs/core_catalog/bindings/base_curl.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L1821) | URL transfers, protocol helpers and easy/multi handles. |
+| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L18800) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L992) | Additional APR services: encoding, containers, XML and data access. |
 
 <a id="purpose-http-transfer"></a>
 ## Data transfers and requests
@@ -458,13 +458,13 @@ Supporting functions compare and convert textual values.
 | `s1`, `s2`, `n`, `variable`, `unused` | S1/s2 are strings to compare; n limits comparison length. Variable names an environment variable. Getdate unused is reserved and passed as NULL. |
 | `arg1`, `arg2`, `arg3`, `arg4` | For fread/fwrite, arg1 is the output/input buffer, arg2 the element size in bytes, arg3 the element count, and arg4 the stream. For strcasecmp/strncasecmp, arg1/arg2 are strings and arg3 is the comparison limit. |
 
-- [`net\uri_parse`](../../docs/core_catalog/bindings/net.lm2#L865)
+- [`net\uri_parse`](../../docs/core_catalog/bindings/net.lm2#L1085)
 
   Parse a given URI, fill in all supplied fields of a apr_uri_t structure. This eliminates the necessity of extracting host, port, path, query info repeatedly in the modules.
 
   **Result:** APR_SUCCESS for success or error code
 
-  **Call shape [`apr_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L865):**
+  **Call shape [`apr_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L1085):**
 
   ```lm2
   net\apr_util\uri_parse(input_p input_uri input_uptr)
@@ -476,13 +476,13 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3e5d83a8f4dbb99d).
 
-- [`net\uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L849)
+- [`net\uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L1069)
 
   Special case for CONNECT parsing: it comes with the hostinfo part only
 
   **Result:** APR_SUCCESS for success or error code
 
-  **Call shape [`apr_uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L849):**
+  **Call shape [`apr_uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L1069):**
 
   ```lm2
   net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
@@ -494,13 +494,13 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_91c7f4fd77a10eaf).
 
-- [`net\uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L813)
+- [`net\uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L1053)
 
   Return the default port for a given scheme. The schemes recognized are http, ftp, https, gopher, wais, nntp, snews, and prospero
 
   **Result:** The default port for this scheme
 
-  **Call shape [`apr_uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L813):**
+  **Call shape [`apr_uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L1053):**
 
   ```lm2
   net\apr_util\uri_port_of_scheme(input_scheme_str)
@@ -512,13 +512,13 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_83d297b6a90ebddd).
 
-- [`net\uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L833)
+- [`net\uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L1105)
 
   Unparse a apr_uri_t structure to an URI string. Optionally suppress the password for security reasons.
 
   **Result:** The uri as a string
 
-  **Call shape [`apr_uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L833):**
+  **Call shape [`apr_uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L1105):**
 
   ```lm2
   net\apr_util\uri_unparse(input_p input_uptr input_flags)
@@ -530,11 +530,11 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_264d6a2fe0d67480).
 
-- [`net\curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L1687)
+- [`net\curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L2401)
 
   NAME curl_getdate()
 
-  **Call shape [`curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L1687):**
+  **Call shape [`curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L2401):**
 
   ```lm2
   net\curl\curl_getdate(input_p input_unused)
@@ -546,11 +546,11 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_025e62202beef778).
 
-- [`net\curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L1581)
+- [`net\curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L2129)
 
   NAME curl_getenv()
 
-  **Call shape [`curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L1581):**
+  **Call shape [`curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L2129):**
 
   ```lm2
   net\curl\curl_getenv(input_variable)
@@ -602,9 +602,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_33c81082a283eab3).
 
-- [`net\curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L1710)
+- [`net\curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L2424)
 
-  **Call shape [`curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L1710):**
+  **Call shape [`curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L2424):**
 
   ```lm2
   net\curl\curl_mvaprintf(input_format input_args)
@@ -616,9 +616,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b6cb9c4558a62f17).
 
-- [`net\curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2261)
+- [`net\curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2916)
 
-  **Call shape [`curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2261):**
+  **Call shape [`curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2916):**
 
   ```lm2
   net\curl\curl_mvfprintf(input_fd input_format input_args)
@@ -630,9 +630,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2c55277186ea4d38).
 
-- [`net\curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L1699)
+- [`net\curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L2413)
 
-  **Call shape [`curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L1699):**
+  **Call shape [`curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L2413):**
 
   ```lm2
   net\curl\curl_mvprintf(input_format input_args)
@@ -644,9 +644,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b47b652328fdee2b).
 
-- [`net\curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2411)
+- [`net\curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2962)
 
-  **Call shape [`curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2411):**
+  **Call shape [`curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2962):**
 
   ```lm2
   net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
@@ -658,9 +658,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d2cc9e88a0d69e8e).
 
-- [`net\curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2395)
+- [`net\curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2946)
 
-  **Call shape [`curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2395):**
+  **Call shape [`curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2946):**
 
   ```lm2
   net\curl\curl_mvsprintf(input_buffer input_format input_args)
@@ -672,11 +672,11 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_57feed99c313c3b5).
 
-- [`net\curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L1571)
+- [`net\curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L2119)
 
   curl_strequal() and curl_strnequal() are subject for removal in a future release
 
-  **Call shape [`curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L1571):**
+  **Call shape [`curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L2119):**
 
   ```lm2
   net\curl\curl_strequal(input_s1 input_s2)
@@ -688,11 +688,11 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_24a6fc47304e058f).
 
-- [`net\curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L1674)
+- [`net\curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L2368)
 
   --- public function ---
 
-  **Call shape [`curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L1674):**
+  **Call shape [`curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L2368):**
 
   ```lm2
   net\curl\curl_strnequal(input_s1 input_s2 input_n)
@@ -704,9 +704,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fbbdc53a0aa06eeb).
 
-- [`net\fread`](../../docs/core_catalog/bindings/net.lm2#L1821)
+- [`net\fread`](../../docs/core_catalog/bindings/net.lm2#L2932)
 
-  **Call shape [`fread`](../../docs/core_catalog/bindings/net.lm2#L1821):**
+  **Call shape [`fread`](../../docs/core_catalog/bindings/net.lm2#L2932):**
 
   ```lm2
   net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -718,7 +718,7 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0163eb10f6af60f4).
 
-- [`net\fwrite`](../../docs/core_catalog/bindings/net.lm2#L1746)
+- [`net\fwrite`](../../docs/core_catalog/bindings/net.lm2#L2440)
 
   **Upstream usage excerpt:**
 
@@ -740,7 +740,7 @@ Supporting functions compare and convert textual values.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный SSH/SFTP-сервер, учётная запись и SSH-agent с поддерживаемым libssh2 ключом.
 
-  **Call shape [`fwrite`](../../docs/core_catalog/bindings/net.lm2#L1746):**
+  **Call shape [`fwrite`](../../docs/core_catalog/bindings/net.lm2#L2440):**
 
   ```lm2
   net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -752,9 +752,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_91398fd9669fc0ef).
 
-- [`net\strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L1540)
+- [`net\strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L2088)
 
-  **Call shape [`strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L1540):**
+  **Call shape [`strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L2088):**
 
   ```lm2
   net\curl\strcasecmp(input_arg1 input_arg2)
@@ -766,9 +766,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1899621977d001ce).
 
-- [`net\strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L1660)
+- [`net\strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L2354)
 
-  **Call shape [`strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L1660):**
+  **Call shape [`strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L2354):**
 
   ```lm2
   net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)
@@ -790,8 +790,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_base_curl_readonly_char_2eaabb6ce7: s1
-        c.lmx_base_curl_readonly_char_2eaabb6ce7: s2
+        const_char_ptr: s1
+        const_char_ptr: s2
         return: int
         run:
             return: net\curl_strequal(s1 s2)
@@ -810,7 +810,7 @@ Conditions of this example:
 
 The check expects the native result: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/base_curl.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/base_curl.help.lm2#L70)
+[LMX example](../../docs/core_catalog/bindings/base_curl.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/base_curl.help.lm2#L71)
 
 Test execution status: `NOT_RUN`.
 
@@ -825,7 +825,7 @@ Create an easy object, set options, perform the transfer and query its result.
 | `buffer`, `buflen`, `n` | Send reads buffer; recv fills it; buflen is the available byte count. N receives the number of bytes actually transferred. |
 | `export_fn`, `userptr`, `session_key`, `shmac`, `shmac_len`, `sdata`, `sdata_len` | Export_fn receives cached TLS sessions with userptr. Import takes previously exported session_key, shmac, and sdata; both lengths are byte counts. |
 
-- [`net\curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2522)
+- [`net\curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3249)
 
   curl_easy_cleanup() is the external interface to cleaning/freeing the given easy handle.
 
@@ -846,7 +846,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
-  **Call shape [`curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2522):**
+  **Call shape [`curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3249):**
 
   ```lm2
   net\curl\curl_easy_cleanup(input_curl)
@@ -858,11 +858,11 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_225046a52fbf3ea1).
 
-- [`net\curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L2487)
+- [`net\curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L3214)
 
   NAME curl_easy_duphandle()
 
-  **Call shape [`curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L2487):**
+  **Call shape [`curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L3214):**
 
   ```lm2
   net\curl\curl_easy_duphandle(input_curl)
@@ -904,7 +904,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_64e04b4d26bae66b).
 
-- [`net\curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L2422)
+- [`net\curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L3149)
 
   curl_easy_init() is the external interface to alloc, setup and init an easy handle that is returned. If anything goes wrong, NULL is returned.
 
@@ -928,7 +928,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
-  **Call shape [`curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L2422):**
+  **Call shape [`curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L3149):**
 
   ```lm2
   net\curl\curl_easy_init()
@@ -940,9 +940,9 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_bb3a1e7def17c747).
 
-- [`net\curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L1505)
+- [`net\curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L2035)
 
-  **Call shape [`curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L1505):**
+  **Call shape [`curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L2035):**
 
   ```lm2
   net\curl\curl_easy_option_by_id(input_id)
@@ -954,9 +954,9 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d83f346608fa9c1c).
 
-- [`net\curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L1559)
+- [`net\curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L2107)
 
-  **Call shape [`curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L1559):**
+  **Call shape [`curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L2107):**
 
   ```lm2
   net\curl\curl_easy_option_by_name(input_name)
@@ -968,11 +968,11 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_aaf3d553857445ad).
 
-- [`net\curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L1592)
+- [`net\curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L3339)
 
   Iterates over available options
 
-  **Call shape [`curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L1592):**
+  **Call shape [`curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L3339):**
 
   ```lm2
   net\curl\curl_easy_option_next(input_prev)
@@ -984,11 +984,11 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_3631c6d89d8fbb87).
 
-- [`net\curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2164)
+- [`net\curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2819)
 
   NAME curl_easy_pause()
 
-  **Call shape [`curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2164):**
+  **Call shape [`curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2819):**
 
   ```lm2
   net\curl\curl_easy_pause(input_curl input_action)
@@ -1000,11 +1000,11 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ab559074f9c3151d).
 
-- [`net\curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2181)
+- [`net\curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2836)
 
   NAME curl_easy_recv()
 
-  **Call shape [`curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2181):**
+  **Call shape [`curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2836):**
 
   ```lm2
   net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
@@ -1016,11 +1016,11 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_92223f22e4fb4985).
 
-- [`net\curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L2528)
+- [`net\curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L3255)
 
   NAME curl_easy_reset()
 
-  **Call shape [`curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L2528):**
+  **Call shape [`curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L3255):**
 
   ```lm2
   net\curl\curl_easy_reset(input_curl)
@@ -1032,11 +1032,11 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_3a658951007c2916).
 
-- [`net\curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2151)
+- [`net\curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2785)
 
   NAME curl_easy_send()
 
-  **Call shape [`curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2151):**
+  **Call shape [`curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2785):**
 
   ```lm2
   net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
@@ -1076,11 +1076,11 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0aa67a0801ca23dc).
 
-- [`net\curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2215)
+- [`net\curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2870)
 
   NAME curl_easy_ssls_export()
 
-  **Call shape [`curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2215):**
+  **Call shape [`curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2870):**
 
   ```lm2
   net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
@@ -1092,11 +1092,11 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fbe67489847645ac).
 
-- [`net\curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2060)
+- [`net\curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2715)
 
   NAME curl_easy_ssls_import()
 
-  **Call shape [`curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2060):**
+  **Call shape [`curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2715):**
 
   ```lm2
   net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
@@ -1108,7 +1108,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b214fdcd95bfb5d9).
 
-- [`net\curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L1495)
+- [`net\curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L2015)
 
   NAME curl_easy_strerror()
 
@@ -1132,7 +1132,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
-  **Call shape [`curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L1495):**
+  **Call shape [`curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L2015):**
 
   ```lm2
   net\curl\curl_easy_strerror(input_error)
@@ -1144,11 +1144,11 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2f7fae68b63fb233).
 
-- [`net\curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L2503)
+- [`net\curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L3230)
 
   NAME curl_easy_upkeep()
 
-  **Call shape [`curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L2503):**
+  **Call shape [`curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L3230):**
 
   ```lm2
   net\curl\curl_easy_upkeep(input_curl)
@@ -1171,11 +1171,11 @@ URL parsing and encoding are separate from constructing and reading request head
 | `list`, `data`, `u`, `in`, `what`, `part`, `flags`, `error` | Slist_append adds string data to list. U/in is a URL object; what selects a URL part. Set reads part; get returns an allocated string through part; flags controls behavior. Error selects an error description. |
 | `p`, `q`, `header_size_increment`, `header_size`, `size` | P/q is a pbuf. Add_header reserves header_size_increment bytes before the payload; remove/free_header removes the specified bytes. Positive pbuf_header header_size adds space; negative values remove it. |
 
-- [`net\curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2075)
+- [`net\curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2730)
 
   NAME curl_easy_escape()
 
-  **Call shape [`curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2075):**
+  **Call shape [`curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2730):**
 
   ```lm2
   net\curl\curl_easy_escape(input_curl input_string input_length)
@@ -1187,7 +1187,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d906f296f48c763b).
 
-- [`net\curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2113)
+- [`net\curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2768)
 
   public API
 
@@ -1211,7 +1211,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-  **Call shape [`curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2113):**
+  **Call shape [`curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2768):**
 
   ```lm2
   net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
@@ -1223,7 +1223,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d0c2ec1b38c6544e).
 
-- [`net\curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2247)
+- [`net\curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2902)
 
   public API
 
@@ -1247,7 +1247,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-  **Call shape [`curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2247):**
+  **Call shape [`curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2902):**
 
   ```lm2
   net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
@@ -1259,11 +1259,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2a234657cd441322).
 
-- [`net\curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2092)
+- [`net\curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2747)
 
   NAME curl_easy_unescape()
 
-  **Call shape [`curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2092):**
+  **Call shape [`curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2747):**
 
   ```lm2
   net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
@@ -1275,11 +1275,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_31b6df92ceabde26).
 
-- [`net\curl_escape`](../../docs/core_catalog/bindings/net.lm2#L1723)
+- [`net\curl_escape`](../../docs/core_catalog/bindings/net.lm2#L2381)
 
   the previous version:
 
-  **Call shape [`curl_escape`](../../docs/core_catalog/bindings/net.lm2#L1723):**
+  **Call shape [`curl_escape`](../../docs/core_catalog/bindings/net.lm2#L2381):**
 
   ```lm2
   net\curl\curl_escape(input_string input_length)
@@ -1291,11 +1291,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_da64c0f3926c796e).
 
-- [`net\curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L1759)
+- [`net\curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L3113)
 
   push header access function. Only to be used from within the push callback
 
-  **Call shape [`curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L1759):**
+  **Call shape [`curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L3113):**
 
   ```lm2
   net\curl\curl_pushheader_byname(input_h input_name)
@@ -1307,9 +1307,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_3f88402d7ade763e).
 
-- [`net\curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L1771)
+- [`net\curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L3125)
 
-  **Call shape [`curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L1771):**
+  **Call shape [`curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L3125):**
 
   ```lm2
   net\curl\curl_pushheader_bynum(input_h input_num)
@@ -1321,7 +1321,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_51bbd504ea7aa380).
 
-- [`net\curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L1784)
+- [`net\curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L3138)
 
   NAME curl_slist_append()
 
@@ -1345,7 +1345,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Локальный HTTP-сервер либо заменённый адрес localhost.
 
-  **Call shape [`curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L1784):**
+  **Call shape [`curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L3138):**
 
   ```lm2
   net\curl\curl_slist_append(input_list input_data)
@@ -1357,7 +1357,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_77ed6ee7f7815598).
 
-- [`net\curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L1602)
+- [`net\curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L3369)
 
   NAME curl_slist_free_all()
 
@@ -1378,7 +1378,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Локальный HTTP-сервер либо заменённый адрес localhost.
 
-  **Call shape [`curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L1602):**
+  **Call shape [`curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L3369):**
 
   ```lm2
   net\curl\curl_slist_free_all(input_list)
@@ -1390,11 +1390,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_92dbb5fb8e17cde2).
 
-- [`net\curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L1730)
+- [`net\curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L2388)
 
   the previous version
 
-  **Call shape [`curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L1730):**
+  **Call shape [`curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L2388):**
 
   ```lm2
   net\curl\curl_unescape(input_string input_length)
@@ -1406,7 +1406,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_9c8f34182d0750e1).
 
-- [`net\curl_url`](../../docs/core_catalog/bindings/net.lm2#L2449)
+- [`net\curl_url`](../../docs/core_catalog/bindings/net.lm2#L3176)
 
   curl_url() creates a new CURLU handle and returns a pointer to it. Must be freed with curl_url_cleanup().
 
@@ -1430,7 +1430,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-  **Call shape [`curl_url`](../../docs/core_catalog/bindings/net.lm2#L2449):**
+  **Call shape [`curl_url`](../../docs/core_catalog/bindings/net.lm2#L3176):**
 
   ```lm2
   net\curl\curl_url()
@@ -1442,7 +1442,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c6d8a63c6aafabe5).
 
-- [`net\curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2589)
+- [`net\curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3316)
 
   curl_url_cleanup() frees the CURLU handle and related resources used for the URL parsing. It does not free strings previously returned with the URL API.
 
@@ -1463,7 +1463,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-  **Call shape [`curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2589):**
+  **Call shape [`curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3316):**
 
   ```lm2
   net\curl\curl_url_cleanup(input_u)
@@ -1475,11 +1475,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4c6a748e9b425ef1).
 
-- [`net\curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L1528)
+- [`net\curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L3328)
 
   curl_url_dup() duplicates a CURLU handle and returns a new copy. The new handle must also be freed with curl_url_cleanup().
 
-  **Call shape [`curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L1528):**
+  **Call shape [`curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L3328):**
 
   ```lm2
   net\curl\curl_url_dup(input_in)
@@ -1491,11 +1491,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d77164632747734a).
 
-- [`net\curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L1646)
+- [`net\curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L2980)
 
   curl_url_get() extracts a specific part of the URL from a CURLU handle. Returns error code. The returned pointer MUST be freed with curl_free() afterwards.
 
-  **Call shape [`curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L1646):**
+  **Call shape [`curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L2980):**
 
   ```lm2
   net\curl\curl_url_get(input_u input_what input_part input_flags)
@@ -1507,7 +1507,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_9361f87c1683fde4).
 
-- [`net\curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2039)
+- [`net\curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2694)
 
   curl_url_set() sets a specific part of the URL in a CURLU handle. Returns error code. The passed in string is copied. Passing a NULL instead of a part string, clears that part.
 
@@ -1531,7 +1531,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-  **Call shape [`curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2039):**
+  **Call shape [`curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2694):**
 
   ```lm2
   net\curl\curl_url_set(input_u input_what input_part input_flags)
@@ -1543,7 +1543,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f5e5d0ca05df4fe6).
 
-- [`net\curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L1484)
+- [`net\curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L1994)
 
   curl_url_strerror() turns a CURLUcode value into the equivalent human readable error string. This is useful for printing meaningful error messages.
 
@@ -1567,7 +1567,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-  **Call shape [`curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L1484):**
+  **Call shape [`curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L1994):**
 
   ```lm2
   net\curl\curl_url_strerror(input_error)
@@ -1579,13 +1579,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f8fddac1b197a527).
 
-- [`net\pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L19096)
+- [`net\pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L22336)
 
   Adjusts the payload pointer to reveal headers in the payload.
 
   **Result:** non-zero on failure, zero on success.
 
-  **Call shape [`pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L19096):**
+  **Call shape [`pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L22336):**
 
   ```lm2
   net\lwip\pbuf_add_header(input_p input_header_size_increment)
@@ -1597,11 +1597,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3673f12eb7816299).
 
-- [`net\pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L19104)
+- [`net\pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L22344)
 
   Same as `pbuf_add_header` but does not check if 'header_size > 0' is allowed. This is used internally only, to allow PBUF_REF for RX.
 
-  **Call shape [`pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L19104):**
+  **Call shape [`pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L22344):**
 
   ```lm2
   net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
@@ -1613,13 +1613,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f8a1dfc1fd2cd4bb).
 
-- [`net\pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L18874)
+- [`net\pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L22385)
 
   Similar to pbuf_header(-size) but de-refs header pbufs for (size >= p->len)
 
   **Result:** the new head pbuf
 
-  **Call shape [`pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L18874):**
+  **Call shape [`pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L22385):**
 
   ```lm2
   net\lwip\pbuf_free_header(input_q input_size)
@@ -1631,13 +1631,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fa7f683291442755).
 
-- [`net\pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L18839)
+- [`net\pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L22311)
 
   Adjusts the payload pointer to hide or reveal headers in the payload.
 
   **Result:** non-zero on failure, zero on success.
 
-  **Call shape [`pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L18839):**
+  **Call shape [`pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L22311):**
 
   ```lm2
   net\lwip\pbuf_header(input_p input_header_size)
@@ -1649,11 +1649,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_893076b6f59346b4).
 
-- [`net\pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L18847)
+- [`net\pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L22319)
 
   Same as pbuf_header but does not check if 'header_size > 0' is allowed. This is used internally only, to allow PBUF_REF for RX.
 
-  **Call shape [`pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L18847):**
+  **Call shape [`pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L22319):**
 
   ```lm2
   net\lwip\pbuf_header_force(input_p input_header_size)
@@ -1665,13 +1665,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5c1d7fd536950af0).
 
-- [`net\pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L19118)
+- [`net\pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L22358)
 
   Adjusts the payload pointer to hide headers in the payload.
 
   **Result:** non-zero on failure, zero on success.
 
-  **Call shape [`pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L19118):**
+  **Call shape [`pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L22358):**
 
   ```lm2
   net\lwip\pbuf_remove_header(input_p input_header_size)
@@ -1694,7 +1694,7 @@ Multipart parts specify data, field names and associated request-body headers.
 | `readfunc`, `seekfunc`, `freefunc`, `append`, `arg`, `varargs` | Data_cb takes read, seek, and release callbacks with shared arg. Formget passes serialized chunks to append with arg. Formadd varargs supplies properties of the new part. |
 | `headers`, `take_ownership` | Headers is the part-header list; take_ownership determines whether the MIME object frees it. |
 
-- [`net\curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L2497)
+- [`net\curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L3224)
 
   curl_easy_perform() is the external interface that performs a blocking transfer as previously setup.
 
@@ -1718,7 +1718,7 @@ Multipart parts specify data, field names and associated request-body headers.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
-  **Call shape [`curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L2497):**
+  **Call shape [`curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L3224):**
 
   ```lm2
   net\curl\curl_easy_perform(input_curl)
@@ -1758,11 +1758,11 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5d96da4dee86cf7b).
 
-- [`net\curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L2600)
+- [`net\curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L3350)
 
   NAME curl_mime_addpart()
 
-  **Call shape [`curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L2600):**
+  **Call shape [`curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L3350):**
 
   ```lm2
   net\curl\curl_mime_addpart(input_mime)
@@ -1774,11 +1774,11 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_9b1e48e1140819a7).
 
-- [`net\curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L2353)
+- [`net\curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L3051)
 
   NAME curl_mime_data()
 
-  **Call shape [`curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L2353):**
+  **Call shape [`curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L3051):**
 
   ```lm2
   net\curl\curl_mime_data(input_part input_data input_datasize)
@@ -1790,11 +1790,11 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6cc3058b3d13ee35).
 
-- [`net\curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L2282)
+- [`net\curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L3072)
 
   NAME curl_mime_data_cb()
 
-  **Call shape [`curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L2282):**
+  **Call shape [`curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L3072):**
 
   ```lm2
   net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
@@ -1806,11 +1806,11 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_91ae41d0baab0760).
 
-- [`net\curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L2295)
+- [`net\curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L2993)
 
   NAME curl_mime_encoder()
 
-  **Call shape [`curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L2295):**
+  **Call shape [`curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L2993):**
 
   ```lm2
   net\curl\curl_mime_encoder(input_part input_encoding)
@@ -1822,11 +1822,11 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_930fa55d6f440a7f).
 
-- [`net\curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L2307)
+- [`net\curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L3005)
 
   NAME curl_mime_filedata()
 
-  **Call shape [`curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L2307):**
+  **Call shape [`curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L3005):**
 
   ```lm2
   net\curl\curl_mime_filedata(input_part input_filename)
@@ -1838,11 +1838,11 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_09ee675dbb504652).
 
-- [`net\curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L2314)
+- [`net\curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L3012)
 
   NAME curl_mime_filename()
 
-  **Call shape [`curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L2314):**
+  **Call shape [`curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L3012):**
 
   ```lm2
   net\curl\curl_mime_filename(input_part input_filename)
@@ -1854,11 +1854,11 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_702a710aae35a2f4).
 
-- [`net\curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L2609)
+- [`net\curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L3359)
 
   NAME curl_mime_free()
 
-  **Call shape [`curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L2609):**
+  **Call shape [`curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L3359):**
 
   ```lm2
   net\curl\curl_mime_free(input_mime)
@@ -1870,11 +1870,11 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b481787d032f339a).
 
-- [`net\curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L2368)
+- [`net\curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L3100)
 
   NAME curl_mime_headers()
 
-  **Call shape [`curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L2368):**
+  **Call shape [`curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L3100):**
 
   ```lm2
   net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
@@ -1886,11 +1886,11 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_830f31febd312f8f).
 
-- [`net\curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L2538)
+- [`net\curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L3265)
 
   NAME curl_mime_init()
 
-  **Call shape [`curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L2538):**
+  **Call shape [`curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L3265):**
 
   ```lm2
   net\curl\curl_mime_init(input_easy)
@@ -1902,11 +1902,11 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_3632f1ce8af6a479).
 
-- [`net\curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L2338)
+- [`net\curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L3036)
 
   NAME curl_mime_name()
 
-  **Call shape [`curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L2338):**
+  **Call shape [`curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L3036):**
 
   ```lm2
   net\curl\curl_mime_name(input_part input_name)
@@ -1918,11 +1918,11 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e64a5792f2125256).
 
-- [`net\curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L2381)
+- [`net\curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L3085)
 
   NAME curl_mime_subparts()
 
-  **Call shape [`curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L2381):**
+  **Call shape [`curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L3085):**
 
   ```lm2
   net\curl\curl_mime_subparts(input_part input_subparts)
@@ -1934,11 +1934,11 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_af47510b16345f1c).
 
-- [`net\curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L2326)
+- [`net\curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L3024)
 
   NAME curl_mime_type()
 
-  **Call shape [`curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L2326):**
+  **Call shape [`curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L3024):**
 
   ```lm2
   net\curl\curl_mime_type(input_part input_mimetype)
@@ -1956,11 +1956,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `p` is memory returned by a libcurl allocation-producing function; curl_free releases that allocation.
 
-- [`net\curl_free`](../../docs/core_catalog/bindings/net.lm2#L2476)
+- [`net\curl_free`](../../docs/core_catalog/bindings/net.lm2#L3203)
 
   NAME curl_free()
 
-  **Call shape [`curl_free`](../../docs/core_catalog/bindings/net.lm2#L2476):**
+  **Call shape [`curl_free`](../../docs/core_catalog/bindings/net.lm2#L3203):**
 
   ```lm2
   net\curl\curl_free(input_p)
@@ -1982,7 +1982,7 @@ Creation and initialization prepare working state; reset returns it to the start
 | `id`, `name`, `avail` | Sslset selects a TLS backend by id or name; avail returns the available backends. |
 | `config`, `stamp` | Config selects trace categories. Stamp identifies the version-information structure requested by version_info. |
 
-- [`net\curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2466)
+- [`net\curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3193)
 
   NAME curl_global_cleanup()
 
@@ -2001,7 +2001,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
-  **Call shape [`curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2466):**
+  **Call shape [`curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3193):**
 
   ```lm2
   net\curl\curl_global_cleanup()
@@ -2013,7 +2013,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_393d7668044fb391).
 
-- [`net\curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L1613)
+- [`net\curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L2340)
 
   NAME curl_global_init()
 
@@ -2037,7 +2037,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
-  **Call shape [`curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L1613):**
+  **Call shape [`curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L2340):**
 
   ```lm2
   net\curl\curl_global_init(input_flags)
@@ -2049,11 +2049,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0f3b55fc07f96b64).
 
-- [`net\curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L1805)
+- [`net\curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L2476)
 
   NAME curl_global_init_mem()
 
-  **Call shape [`curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L1805):**
+  **Call shape [`curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L2476):**
 
   ```lm2
   net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
@@ -2065,11 +2065,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_963668ef3b257294).
 
-- [`net\curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L1628)
+- [`net\curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L2455)
 
   curl_global_sslset() globally initializes the SSL backend to use.
 
-  **Call shape [`curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L1628):**
+  **Call shape [`curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L2455):**
 
   ```lm2
   net\curl\curl_global_sslset(input_id input_name input_avail)
@@ -2081,11 +2081,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a4f0df4269109bcd).
 
-- [`net\curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L1550)
+- [`net\curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L2098)
 
   NAME curl_global_trace()
 
-  **Call shape [`curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L1550):**
+  **Call shape [`curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L2098):**
 
   ```lm2
   net\curl\curl_global_trace(input_config)
@@ -2097,11 +2097,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_9b1e58ae188d4e29).
 
-- [`net\curl_version`](../../docs/core_catalog/bindings/net.lm2#L2458)
+- [`net\curl_version`](../../docs/core_catalog/bindings/net.lm2#L3185)
 
   NAME curl_version()
 
-  **Call shape [`curl_version`](../../docs/core_catalog/bindings/net.lm2#L2458):**
+  **Call shape [`curl_version`](../../docs/core_catalog/bindings/net.lm2#L3185):**
 
   ```lm2
   net\curl\curl_version()
@@ -2113,11 +2113,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_73b66e32017748d9).
 
-- [`net\curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L1516)
+- [`net\curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L2066)
 
   NAME curl_version_info()
 
-  **Call shape [`curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L1516):**
+  **Call shape [`curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L2066):**
 
   ```lm2
   net\curl\curl_version_info(input_stamp)
@@ -2141,7 +2141,7 @@ Multi combines transfers and reports socket, timer and completion work.
 | `extra_fds`, `extra_nfds`, `timeout_ms`, `ret` | Poll/wait includes extra_nfds extra descriptors in extra_fds, waits up to timeout_ms milliseconds, and returns the ready count through ret. Multi_timeout writes the recommended delay to timeout_ms. |
 | `ufds`, `size`, `fd_count` | Waitfds fills ufds with capacity size entries; fd_count reports the required descriptor count. |
 
-- [`net\curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L1932)
+- [`net\curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L2538)
 
   Name: curl_multi_add_handle()
 
@@ -2167,7 +2167,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-  **Call shape [`curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L1932):**
+  **Call shape [`curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L2538):**
 
   ```lm2
   net\curl\curl_multi_add_handle(input_m input_curl)
@@ -2179,13 +2179,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6221abd410beecac).
 
-- [`net\curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L1869)
+- [`net\curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L2524)
 
   Name: curl_multi_assign()
 
   **Result:** CURLM error code.
 
-  **Call shape [`curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L1869):**
+  **Call shape [`curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L2524):**
 
   ```lm2
   net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
@@ -2197,7 +2197,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cb05bf14aa944f2f).
 
-- [`net\curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2550)
+- [`net\curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3277)
 
   Name: curl_multi_cleanup()
 
@@ -2223,7 +2223,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-  **Call shape [`curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2550):**
+  **Call shape [`curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3277):**
 
   ```lm2
   net\curl\curl_multi_cleanup(input_m)
@@ -2235,13 +2235,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2b628589caaae459).
 
-- [`net\curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L1960)
+- [`net\curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L2566)
 
   Name: curl_multi_fdset()
 
   **Result:** CURLMcode type, general multi error code.
 
-  **Call shape [`curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L1960):**
+  **Call shape [`curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L2566):**
 
   ```lm2
   net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
@@ -2253,13 +2253,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6894d80b99b9bf51).
 
-- [`net\curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L2568)
+- [`net\curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L3295)
 
   Name: curl_multi_get_handles()
 
   **Result:** NULL on failure, otherwise a CURL **array pointer
 
-  **Call shape [`curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L2568):**
+  **Call shape [`curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L3295):**
 
   ```lm2
   net\curl\curl_multi_get_handles(input_m)
@@ -2271,13 +2271,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_8a04cab82b5f6cf5).
 
-- [`net\curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L1837)
+- [`net\curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L2492)
 
   Name: curl_multi_get_offt()
 
   **Result:** CULRM_OK or error when value could not be obtained.
 
-  **Call shape [`curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L1837):**
+  **Call shape [`curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L2492):**
 
   ```lm2
   net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
@@ -2289,7 +2289,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_76cacf19caab702f).
 
-- [`net\curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L1989)
+- [`net\curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L2581)
 
   Name: curl_multi_info_read()
 
@@ -2298,7 +2298,7 @@ Multi combines transfers and reports socket, timer and completion work.
   queue (after this read) in the integer the second argument points
   to.
 
-  **Call shape [`curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L1989):**
+  **Call shape [`curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L2581):**
 
   ```lm2
   net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
@@ -2310,7 +2310,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4f4cb555673f7a53).
 
-- [`net\curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L2432)
+- [`net\curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L3159)
 
   Name: curl_multi_init()
 
@@ -2336,7 +2336,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-  **Call shape [`curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L2432):**
+  **Call shape [`curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L3159):**
 
   ```lm2
   net\curl\curl_multi_init()
@@ -2348,9 +2348,9 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_75f95689eb694736).
 
-- [`net\curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2015)
+- [`net\curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2670)
 
-  **Call shape [`curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2015):**
+  **Call shape [`curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2670):**
 
   ```lm2
   net\curl\curl_multi_notify_disable(input_m input_notification)
@@ -2362,9 +2362,9 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cbe9e8522921dcf7).
 
-- [`net\curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2021)
+- [`net\curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2676)
 
-  **Call shape [`curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2021):**
+  **Call shape [`curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2676):**
 
   ```lm2
   net\curl\curl_multi_notify_enable(input_m input_notification)
@@ -2376,7 +2376,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c0f53e28574d6bb9).
 
-- [`net\curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2003)
+- [`net\curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2595)
 
   Name: curl_multi_perform()
 
@@ -2405,7 +2405,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-  **Call shape [`curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2003):**
+  **Call shape [`curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2595):**
 
   ```lm2
   net\curl\curl_multi_perform(input_m input_running_handles)
@@ -2417,7 +2417,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_eaefb387b512de84).
 
-- [`net\curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L1889)
+- [`net\curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L2647)
 
   Name: curl_multi_poll()
 
@@ -2443,7 +2443,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-  **Call shape [`curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L1889):**
+  **Call shape [`curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L2647):**
 
   ```lm2
   net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -2455,7 +2455,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d0627e579b718477).
 
-- [`net\curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L1940)
+- [`net\curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L2546)
 
   Name: curl_multi_remove_handle()
 
@@ -2481,7 +2481,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-  **Call shape [`curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L1940):**
+  **Call shape [`curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L2546):**
 
   ```lm2
   net\curl\curl_multi_remove_handle(input_m input_curl)
@@ -2515,9 +2515,9 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_dcd9e803d8780000).
 
-- [`net\curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L1853)
+- [`net\curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L2508)
 
-  **Call shape [`curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L1853):**
+  **Call shape [`curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L2508):**
 
   ```lm2
   net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
@@ -2537,13 +2537,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2f751f4889c267db).
 
-- [`net\curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L1461)
+- [`net\curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L1881)
 
   Name: curl_multi_strerror()
 
   **Result:** A pointer to a null-terminated error message.
 
-  **Call shape [`curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L1461):**
+  **Call shape [`curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L1881):**
 
   ```lm2
   net\curl\curl_multi_strerror(input_error)
@@ -2555,13 +2555,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_27f1032fcae3c447).
 
-- [`net\curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L1974)
+- [`net\curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L2609)
 
   Name: curl_multi_timeout()
 
   **Result:** CURLM error code.
 
-  **Call shape [`curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L1974):**
+  **Call shape [`curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L2609):**
 
   ```lm2
   net\curl\curl_multi_timeout(input_m input_timeout_ms)
@@ -2573,13 +2573,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5ce1f93c1fee37d8).
 
-- [`net\curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L1900)
+- [`net\curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L2658)
 
   Name: curl_multi_wait()
 
   **Result:** CURLMcode type, general multi error code.
 
-  **Call shape [`curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L1900):**
+  **Call shape [`curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L2658):**
 
   ```lm2
   net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -2591,13 +2591,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ba9e42482d3e61cd).
 
-- [`net\curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L1918)
+- [`net\curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L2627)
 
   Name: curl_multi_waitfds()
 
   **Result:** CURLMcode type, general multi error code.
 
-  **Call shape [`curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L1918):**
+  **Call shape [`curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L2627):**
 
   ```lm2
   net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
@@ -2609,13 +2609,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b5834e5ab3ef66e6).
 
-- [`net\curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L2557)
+- [`net\curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L3284)
 
   Name: curl_multi_wakeup()
 
   **Result:** CURLMcode type, general multi error code.
 
-  **Call shape [`curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L2557):**
+  **Call shape [`curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L3284):**
 
   ```lm2
   net\curl\curl_multi_wakeup(input_m)
@@ -2633,9 +2633,9 @@ A share object shares selected data between transfers and specifies locking call
 
 `sh`, `option`, `varargs`, `error` — Sh holds shared transfer data. Option selects shared data or a locking callback and determines its additional argument. Error selects an error description.
 
-- [`net\curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2578)
+- [`net\curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3305)
 
-  **Call shape [`curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L2578):**
+  **Call shape [`curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3305):**
 
   ```lm2
   net\curl\curl_share_cleanup(input_sh)
@@ -2647,9 +2647,9 @@ A share object shares selected data between transfers and specifies locking call
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_688125b227f6fc79).
 
-- [`net\curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L2440)
+- [`net\curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L3167)
 
-  **Call shape [`curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L2440):**
+  **Call shape [`curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L3167):**
 
   ```lm2
   net\curl\curl_share_init()
@@ -2669,11 +2669,11 @@ A share object shares selected data between transfers and specifies locking call
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_81698f100422a8a8).
 
-- [`net\curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L1472)
+- [`net\curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L1942)
 
   NAME curl_share_strerror()
 
-  **Call shape [`curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L1472):**
+  **Call shape [`curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L1942):**
 
   ```lm2
   net\curl\curl_share_strerror(input_error)
@@ -2694,11 +2694,11 @@ Operations transfer the next chunk or report received data; interpret the result
 | `curl`, `buffer`, `buffer_arg`, `buflen`, `recv`, `sent`, `metap` | Curl is the WebSocket connection. Recv fills buffer and returns the byte count through recv and frame metadata through metap. Send reads buflen bytes from buffer_arg and returns sent. |
 | `flags`, `fragsize`, `frame_len` | Flags selects frame type and send behavior. With CURLWS_OFFSET, fragsize declares the full frame size when sending in parts; frame_len supplies the start_frame payload size. Sizes are byte counts. |
 
-- [`net\curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L2513)
+- [`net\curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L3240)
 
   bits for the CURLOPT_WS_OPTIONS bitmask:
 
-  **Call shape [`curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L2513):**
+  **Call shape [`curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L3240):**
 
   ```lm2
   net\curl\curl_ws_meta(input_curl)
@@ -2710,11 +2710,11 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c968663621a573d8).
 
-- [`net\curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2200)
+- [`net\curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2855)
 
   NAME curl_ws_recv()
 
-  **Call shape [`curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2200):**
+  **Call shape [`curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2855):**
 
   ```lm2
   net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
@@ -2726,11 +2726,11 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7269e28ba48a2bf5).
 
-- [`net\curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2134)
+- [`net\curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2806)
 
   NAME curl_ws_send()
 
-  **Call shape [`curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2134):**
+  **Call shape [`curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2806):**
 
   ```lm2
   net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
@@ -2742,11 +2742,11 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_bf206ba5de51853b).
 
-- [`net\curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2230)
+- [`net\curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2885)
 
   NAME curl_ws_start_frame()
 
-  **Call shape [`curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2230):**
+  **Call shape [`curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2885):**
 
   ```lm2
   net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)

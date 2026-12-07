@@ -12,10 +12,10 @@ A PCM frame contains one sample per channel. Sample format, channel count and sa
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| dr_wav | [Help](../../docs/core_catalog/bindings/media_dr_wav.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L2325) | Read and write WAV audio and convert packed sample bytes independently of host byte order. |
-| jo_mp1 | [Help](../../docs/core_catalog/bindings/media_jo_mp1.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L37125) | MPEG Layer I audio decoding. |
-| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L37149) | Create audio devices and process PCM with explicit ownership; scalar gain conversion needs no audio device. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L51449) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| dr_wav | [Help](../../docs/core_catalog/bindings/media_dr_wav.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L2886) | Read and write WAV audio and convert packed sample bytes independently of host byte order. |
+| jo_mp1 | [Help](../../docs/core_catalog/bindings/media_jo_mp1.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L40053) | MPEG Layer I audio decoding. |
+| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L40077) | Create audio devices and process PCM with explicit ownership; scalar gain conversion needs no audio device. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L58342) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Related groups
 
@@ -58,11 +58,11 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 | `ppData`, `pDataSize` | Memory writers return the encoded buffer address and size here. |
 | `pMetadata`, `metadataCount` | WAV metadata array and its element count. |
 
-- [`audio\drwav_init_file_write`](../../docs/core_catalog/bindings/audio.lm2#L3019)
+- [`audio\drwav_init_file_write`](../../docs/core_catalog/bindings/audio.lm2#L3498)
 
   Helper for initializing a wave file for writing using stdio.
 
-  **Call shape [`drwav_init_file_write`](../../docs/core_catalog/bindings/audio.lm2#L3019):**
+  **Call shape [`drwav_init_file_write`](../../docs/core_catalog/bindings/audio.lm2#L3498):**
 
   ```lm2
   audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
@@ -74,9 +74,9 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_db60c6ab041f16ff).
 
-- [`audio\drwav_init_file_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3002)
+- [`audio\drwav_init_file_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3481)
 
-  **Call shape [`drwav_init_file_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3002):**
+  **Call shape [`drwav_init_file_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3481):**
 
   ```lm2
   audio\dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
@@ -88,9 +88,9 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_ac9ae8dcf2e64baf).
 
-- [`audio\drwav_init_file_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L2985)
+- [`audio\drwav_init_file_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3464)
 
-  **Call shape [`drwav_init_file_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L2985):**
+  **Call shape [`drwav_init_file_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3464):**
 
   ```lm2
   audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -102,9 +102,9 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_12e57dc248a5d080).
 
-- [`audio\drwav_init_file_write_sequential_pcm_frames_w`](../../docs/core_catalog/bindings/audio.lm2#L3228)
+- [`audio\drwav_init_file_write_sequential_pcm_frames_w`](../../docs/core_catalog/bindings/audio.lm2#L3623)
 
-  **Call shape [`drwav_init_file_write_sequential_pcm_frames_w`](../../docs/core_catalog/bindings/audio.lm2#L3228):**
+  **Call shape [`drwav_init_file_write_sequential_pcm_frames_w`](../../docs/core_catalog/bindings/audio.lm2#L3623):**
 
   ```lm2
   audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -116,9 +116,9 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_1d82ea451ad3ce6c).
 
-- [`audio\drwav_init_file_write_sequential_w`](../../docs/core_catalog/bindings/audio.lm2#L3245)
+- [`audio\drwav_init_file_write_sequential_w`](../../docs/core_catalog/bindings/audio.lm2#L3640)
 
-  **Call shape [`drwav_init_file_write_sequential_w`](../../docs/core_catalog/bindings/audio.lm2#L3245):**
+  **Call shape [`drwav_init_file_write_sequential_w`](../../docs/core_catalog/bindings/audio.lm2#L3640):**
 
   ```lm2
   audio\dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
@@ -130,9 +130,9 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_25c77a1b7346429d).
 
-- [`audio\drwav_init_file_write_w`](../../docs/core_catalog/bindings/audio.lm2#L3261)
+- [`audio\drwav_init_file_write_w`](../../docs/core_catalog/bindings/audio.lm2#L3656)
 
-  **Call shape [`drwav_init_file_write_w`](../../docs/core_catalog/bindings/audio.lm2#L3261):**
+  **Call shape [`drwav_init_file_write_w`](../../docs/core_catalog/bindings/audio.lm2#L3656):**
 
   ```lm2
   audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
@@ -144,11 +144,11 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_0b03cdc1bd25015b).
 
-- [`audio\drwav_init_memory_write`](../../docs/core_catalog/bindings/audio.lm2#L3467)
+- [`audio\drwav_init_memory_write`](../../docs/core_catalog/bindings/audio.lm2#L4212)
 
   Helper for initializing a writer which outputs data to a memory buffer.
 
-  **Call shape [`drwav_init_memory_write`](../../docs/core_catalog/bindings/audio.lm2#L3467):**
+  **Call shape [`drwav_init_memory_write`](../../docs/core_catalog/bindings/audio.lm2#L4212):**
 
   ```lm2
   audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
@@ -160,9 +160,9 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_f98514bfe0f9373f).
 
-- [`audio\drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3506)
+- [`audio\drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L4193)
 
-  **Call shape [`drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3506):**
+  **Call shape [`drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L4193):**
 
   ```lm2
   audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pDataSize input_pFormat input_totalSampleCount input_pAllocationCallbacks)
@@ -174,9 +174,9 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_73d71d2acb2d9525).
 
-- [`audio\drwav_init_memory_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3487)
+- [`audio\drwav_init_memory_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4174)
 
-  **Call shape [`drwav_init_memory_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3487):**
+  **Call shape [`drwav_init_memory_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4174):**
 
   ```lm2
   audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppData input_pDataSize input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -188,11 +188,11 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_7ab3db6729362b0e).
 
-- [`audio\drwav_init_write`](../../docs/core_catalog/bindings/audio.lm2#L3103)
+- [`audio\drwav_init_write`](../../docs/core_catalog/bindings/audio.lm2#L4129)
 
   Initializes a pre-allocated drwav object for writing.
 
-  **Call shape [`drwav_init_write`](../../docs/core_catalog/bindings/audio.lm2#L3103):**
+  **Call shape [`drwav_init_write`](../../docs/core_catalog/bindings/audio.lm2#L4129):**
 
   ```lm2
   audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
@@ -204,9 +204,9 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_1f882198d69d8dd6).
 
-- [`audio\drwav_init_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3082)
+- [`audio\drwav_init_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L4084)
 
-  **Call shape [`drwav_init_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3082):**
+  **Call shape [`drwav_init_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L4084):**
 
   ```lm2
   audio\dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSampleCount input_onWrite input_pUserData input_pAllocationCallbacks)
@@ -218,9 +218,9 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_4a9606290c578405).
 
-- [`audio\drwav_init_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3063)
+- [`audio\drwav_init_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4065)
 
-  **Call shape [`drwav_init_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3063):**
+  **Call shape [`drwav_init_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4065):**
 
   ```lm2
   audio\dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat input_totalPCMFrameCount input_onWrite input_pUserData input_pAllocationCallbacks)
@@ -232,9 +232,9 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_5d348bbd54e12a2c).
 
-- [`audio\drwav_init_write_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3043)
+- [`audio\drwav_init_write_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4108)
 
-  **Call shape [`drwav_init_write_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3043):**
+  **Call shape [`drwav_init_write_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4108):**
 
   ```lm2
   audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks input_pMetadata input_metadataCount)
@@ -246,11 +246,11 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_645be2f8bc53cf30).
 
-- [`audio\drwav_target_write_size_bytes`](../../docs/core_catalog/bindings/audio.lm2#L2553)
+- [`audio\drwav_target_write_size_bytes`](../../docs/core_catalog/bindings/audio.lm2#L3382)
 
   Utility function to determine the target size of the entire data to be written (including all headers and chunks).
 
-  **Call shape [`drwav_target_write_size_bytes`](../../docs/core_catalog/bindings/audio.lm2#L2553):**
+  **Call shape [`drwav_target_write_size_bytes`](../../docs/core_catalog/bindings/audio.lm2#L3382):**
 
   ```lm2
   audio\dr_wav\drwav_target_write_size_bytes(input_pFormat input_totalFrameCount input_pMetadata input_metadataCount)
@@ -262,11 +262,11 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_e05e581e04562fc8).
 
-- [`audio\drwav_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L2786)
+- [`audio\drwav_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3753)
 
   Writes PCM frames.
 
-  **Call shape [`drwav_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L2786):**
+  **Call shape [`drwav_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3753):**
 
   ```lm2
   audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
@@ -278,9 +278,9 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_0e5eff81e939f0e6).
 
-- [`audio\drwav_write_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L2793)
+- [`audio\drwav_write_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L3760)
 
-  **Call shape [`drwav_write_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L2793):**
+  **Call shape [`drwav_write_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L3760):**
 
   ```lm2
   audio\dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pData)
@@ -292,9 +292,9 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_938b48c63c9d3c39).
 
-- [`audio\drwav_write_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L2800)
+- [`audio\drwav_write_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L3767)
 
-  **Call shape [`drwav_write_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L2800):**
+  **Call shape [`drwav_write_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L3767):**
 
   ```lm2
   audio\dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pData)
@@ -306,11 +306,11 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_1ca2b78155888432).
 
-- [`audio\drwav_write_raw`](../../docs/core_catalog/bindings/audio.lm2#L3521)
+- [`audio\drwav_write_raw`](../../docs/core_catalog/bindings/audio.lm2#L4227)
 
   Writes raw audio data.
 
-  **Call shape [`drwav_write_raw`](../../docs/core_catalog/bindings/audio.lm2#L3521):**
+  **Call shape [`drwav_write_raw`](../../docs/core_catalog/bindings/audio.lm2#L4227):**
 
   ```lm2
   audio\dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
@@ -322,11 +322,11 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_235f8ad2d7519af8).
 
-- [`audio\jo_read_mp1`](../../docs/core_catalog/bindings/audio.lm2#L37144)
+- [`audio\jo_read_mp1`](../../docs/core_catalog/bindings/audio.lm2#L40072)
 
   public domain Simple, Minimalistic MPEG Layer 1 decoder - http://jonolick.com
 
-  **Call shape [`jo_read_mp1`](../../docs/core_catalog/bindings/audio.lm2#L37144):**
+  **Call shape [`jo_read_mp1`](../../docs/core_catalog/bindings/audio.lm2#L40072):**
 
   ```lm2
   audio\jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
@@ -338,7 +338,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_jo_mp1.md#method-capi_dd7db9a5c2d6654c).
 
-- [`audio\ma_encoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40644)
+- [`audio\ma_encoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43364)
 
   **Upstream usage excerpt:**
 
@@ -360,7 +360,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Устройство ввода; программа пишет WAV по указанному имени.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
-  **Call shape [`ma_encoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40644):**
+  **Call shape [`ma_encoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43364):**
 
   ```lm2
   audio\miniaudio\ma_encoder_config_init(input_encodingFormat input_format input_channels input_sampleRate)
@@ -372,9 +372,9 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_c462d4b4d607406a).
 
-- [`audio\ma_encoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40628)
+- [`audio\ma_encoder_init`](../../docs/core_catalog/bindings/audio.lm2#L43348)
 
-  **Call shape [`ma_encoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40628):**
+  **Call shape [`ma_encoder_init`](../../docs/core_catalog/bindings/audio.lm2#L43348):**
 
   ```lm2
   audio\miniaudio\ma_encoder_init(input_onWrite input_onSeek input_pUserData input_pConfig input_pEncoder)
@@ -382,11 +382,11 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10174)
+  Source: [miniaudio.h:10174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10174) · [miniaudio.h:10150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_524ec0ed4037943c).
 
-- [`audio\ma_encoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L38396)
+- [`audio\ma_encoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L43124)
 
   **Upstream usage excerpt:**
 
@@ -408,7 +408,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Устройство ввода; программа пишет WAV по указанному имени.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
-  **Call shape [`ma_encoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L38396):**
+  **Call shape [`ma_encoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L43124):**
 
   ```lm2
   audio\miniaudio\ma_encoder_init_file(input_pFilePath input_pConfig input_pEncoder)
@@ -420,9 +420,9 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_4660b8065af5f0f4).
 
-- [`audio\ma_encoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L40578)
+- [`audio\ma_encoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L43296)
 
-  **Call shape [`ma_encoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L40578):**
+  **Call shape [`ma_encoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L43296):**
 
   ```lm2
   audio\miniaudio\ma_encoder_init_file_w(input_pFilePath input_pConfig input_pEncoder)
@@ -430,13 +430,13 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10178)
+  Source: [miniaudio.h:10178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10178) · [miniaudio.h:10150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f0ee9436be6e1bd6).
 
-- [`audio\ma_encoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L46643)
+- [`audio\ma_encoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L52123)
 
-  **Call shape [`ma_encoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L46643):**
+  **Call shape [`ma_encoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L52123):**
 
   ```lm2
   audio\miniaudio\ma_encoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pEncoder)
@@ -444,13 +444,13 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10175)
+  Source: [miniaudio.h:10175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10175) · [miniaudio.h:10150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_10b00baaa6cc6101).
 
-- [`audio\ma_encoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L46745)
+- [`audio\ma_encoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L52216)
 
-  **Call shape [`ma_encoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L46745):**
+  **Call shape [`ma_encoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L52216):**
 
   ```lm2
   audio\miniaudio\ma_encoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pEncoder)
@@ -458,11 +458,11 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10176)
+  Source: [miniaudio.h:10176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10176) · [miniaudio.h:10150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_59bdb2bdf02bd592).
 
-- [`audio\ma_encoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47516)
+- [`audio\ma_encoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L53952)
 
   **Upstream usage excerpt:**
 
@@ -480,7 +480,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Устройство ввода; программа пишет WAV по указанному имени.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
-  **Call shape [`ma_encoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47516):**
+  **Call shape [`ma_encoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L53952):**
 
   ```lm2
   audio\miniaudio\ma_encoder_uninit(input_pEncoder)
@@ -492,7 +492,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_35d82a9322ae4866).
 
-- [`audio\ma_encoder_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42931)
+- [`audio\ma_encoder_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48052)
 
   **Upstream usage excerpt:**
 
@@ -514,7 +514,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Устройство ввода; программа пишет WAV по указанному имени.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
-  **Call shape [`ma_encoder_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42931):**
+  **Call shape [`ma_encoder_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48052):**
 
   ```lm2
   audio\miniaudio\ma_encoder_write_pcm_frames(input_pEncoder input_pFramesIn input_frameCount input_pFramesWritten)
@@ -526,11 +526,11 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_dcd35321e2d25b42).
 
-- [`audio\ma_resource_manager_register_encoded_data`](../../docs/core_catalog/bindings/audio.lm2#L44971)
+- [`audio\ma_resource_manager_register_encoded_data`](../../docs/core_catalog/bindings/audio.lm2#L50242)
 
   Does not copy. Increments the reference count if already exists and returns MA_SUCCESS.
 
-  **Call shape [`ma_resource_manager_register_encoded_data`](../../docs/core_catalog/bindings/audio.lm2#L44971):**
+  **Call shape [`ma_resource_manager_register_encoded_data`](../../docs/core_catalog/bindings/audio.lm2#L50242):**
 
   ```lm2
   audio\miniaudio\ma_resource_manager_register_encoded_data(input_pResourceManager input_pName input_pData input_sizeInBytes)
@@ -542,9 +542,9 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_2c544d5b2586ba60).
 
-- [`audio\ma_resource_manager_register_encoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L45204)
+- [`audio\ma_resource_manager_register_encoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L50391)
 
-  **Call shape [`ma_resource_manager_register_encoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L45204):**
+  **Call shape [`ma_resource_manager_register_encoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L50391):**
 
   ```lm2
   audio\miniaudio\ma_resource_manager_register_encoded_data_w(input_pResourceManager input_pName input_pData input_sizeInBytes)
@@ -552,7 +552,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10567)
+  Source: [miniaudio.h:10567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10567) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_653d9258995cd470).
 
@@ -566,13 +566,13 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_media_jo_mp1_readonly_void_076ce333ff: input
+        const_void_ptr: input
         int: inputSize
-        @@c.short: output
+        @@short: output
         @int: outputSize
         @int: hz
         @int: channels
-        return: c.bool
+        return: native_bool
         run:
             return: audio\jo_read_mp1(input inputSize output outputSize hz channels)
 ```
@@ -596,7 +596,7 @@ The check observes the result and output data:
 | --- | --- |
 | Observe the reset outputSize; no PCM samples were produced. | `0` |
 
-[LMX example](../../docs/core_catalog/bindings/media_jo_mp1.help.lm2#L71) · [LMX test](../../docs/core_catalog/bindings/media_jo_mp1.help.lm2#L95)
+[LMX example](../../docs/core_catalog/bindings/media_jo_mp1.help.lm2#L72) · [LMX test](../../docs/core_catalog/bindings/media_jo_mp1.help.lm2#L96)
 
 Test execution status: `NOT_RUN`.
 
@@ -614,9 +614,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 | `sampleRateIn`, `sampleRateOut`, `ratioInOut`, `ratio` | The rate ratio is input/output; sample rates are in Hz. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_linear_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40797)
+- [`audio\ma_linear_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43750)
 
-  **Call shape [`ma_linear_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40797):**
+  **Call shape [`ma_linear_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43750):**
 
   ```lm2
   audio\miniaudio\ma_linear_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut)
@@ -628,9 +628,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_1be87b142de3cba9).
 
-- [`audio\ma_linear_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L39569)
+- [`audio\ma_linear_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L45854)
 
-  **Call shape [`ma_linear_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L39569):**
+  **Call shape [`ma_linear_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L45854):**
 
   ```lm2
   audio\miniaudio\ma_linear_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
@@ -638,13 +638,13 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5380)
+  Source: [miniaudio.h:5380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5380) · [miniaudio.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_6659fefcdc2154da).
 
-- [`audio\ma_linear_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39622)
+- [`audio\ma_linear_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L45839)
 
-  **Call shape [`ma_linear_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39622):**
+  **Call shape [`ma_linear_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L45839):**
 
   ```lm2
   audio\miniaudio\ma_linear_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
@@ -652,13 +652,13 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5370)
+  Source: [miniaudio.h:5370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5370) · [miniaudio.h:5342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_6c62b3dbed2afdd3).
 
-- [`audio\ma_linear_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L37428)
+- [`audio\ma_linear_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L52884)
 
-  **Call shape [`ma_linear_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L37428):**
+  **Call shape [`ma_linear_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L52884):**
 
   ```lm2
   audio\miniaudio\ma_linear_resampler_get_input_latency(input_pResampler)
@@ -666,13 +666,13 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5377)
+  Source: [miniaudio.h:5377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5377) · [miniaudio.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_2bfe75c6915dcdd1).
 
-- [`audio\ma_linear_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L37433)
+- [`audio\ma_linear_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L52890)
 
-  **Call shape [`ma_linear_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L37433):**
+  **Call shape [`ma_linear_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L52890):**
 
   ```lm2
   audio\miniaudio\ma_linear_resampler_get_output_latency(input_pResampler)
@@ -680,13 +680,13 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5378)
+  Source: [miniaudio.h:5378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5378) · [miniaudio.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_adca8339abdfb5a2).
 
-- [`audio\ma_linear_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L39582)
+- [`audio\ma_linear_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L45868)
 
-  **Call shape [`ma_linear_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L39582):**
+  **Call shape [`ma_linear_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L45868):**
 
   ```lm2
   audio\miniaudio\ma_linear_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
@@ -694,13 +694,13 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5379)
+  Source: [miniaudio.h:5379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5379) · [miniaudio.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_4f97a37658c0588b).
 
-- [`audio\ma_linear_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L39596)
+- [`audio\ma_linear_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L45826)
 
-  **Call shape [`ma_linear_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L39596):**
+  **Call shape [`ma_linear_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L45826):**
 
   ```lm2
   audio\miniaudio\ma_linear_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
@@ -708,13 +708,13 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5372)
+  Source: [miniaudio.h:5372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5372) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f022f827b984079c).
 
-- [`audio\ma_linear_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39610)
+- [`audio\ma_linear_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L45809)
 
-  **Call shape [`ma_linear_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39610):**
+  **Call shape [`ma_linear_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L45809):**
 
   ```lm2
   audio\miniaudio\ma_linear_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
@@ -722,13 +722,13 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5371)
+  Source: [miniaudio.h:5371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5371) · [miniaudio.h:5342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_5e91aed1b48bb58c).
 
-- [`audio\ma_linear_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43725)
+- [`audio\ma_linear_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48894)
 
-  **Call shape [`ma_linear_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43725):**
+  **Call shape [`ma_linear_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48894):**
 
   ```lm2
   audio\miniaudio\ma_linear_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
@@ -736,13 +736,13 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5374)
+  Source: [miniaudio.h:5374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5374) · [miniaudio.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_ea312ef205935c8a).
 
-- [`audio\ma_linear_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L47706)
+- [`audio\ma_linear_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L54155)
 
-  **Call shape [`ma_linear_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L47706):**
+  **Call shape [`ma_linear_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L54155):**
 
   ```lm2
   audio\miniaudio\ma_linear_resampler_reset(input_pResampler)
@@ -750,13 +750,13 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5381)
+  Source: [miniaudio.h:5381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5381) · [miniaudio.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b94fe320c51618e3).
 
-- [`audio\ma_linear_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L43739)
+- [`audio\ma_linear_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L48922)
 
-  **Call shape [`ma_linear_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L43739):**
+  **Call shape [`ma_linear_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L48922):**
 
   ```lm2
   audio\miniaudio\ma_linear_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
@@ -764,13 +764,13 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5375)
+  Source: [miniaudio.h:5375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5375) · [miniaudio.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_03c6b49554340640).
 
-- [`audio\ma_linear_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L43751)
+- [`audio\ma_linear_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L48907)
 
-  **Call shape [`ma_linear_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L43751):**
+  **Call shape [`ma_linear_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L48907):**
 
   ```lm2
   audio\miniaudio\ma_linear_resampler_set_rate_ratio(input_pResampler input_ratioInOut)
@@ -778,13 +778,13 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5376)
+  Source: [miniaudio.h:5376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5376) · [miniaudio.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_1ad8b2ffdb94285a).
 
-- [`audio\ma_linear_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43707)
+- [`audio\ma_linear_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48935)
 
-  **Call shape [`ma_linear_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43707):**
+  **Call shape [`ma_linear_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48935):**
 
   ```lm2
   audio\miniaudio\ma_linear_resampler_uninit(input_pResampler input_pAllocationCallbacks)
@@ -792,13 +792,13 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5373)
+  Source: [miniaudio.h:5373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5373) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f86fafe8f5adde4f).
 
-- [`audio\ma_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40815)
+- [`audio\ma_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43768)
 
-  **Call shape [`ma_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40815):**
+  **Call shape [`ma_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43768):**
 
   ```lm2
   audio\miniaudio\ma_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut input_algorithm)
@@ -810,11 +810,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_dcea6d6f3f96f5c1).
 
-- [`audio\ma_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L40201)
+- [`audio\ma_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L46484)
 
   Calculates the number of whole output frames that would be output after fully reading and consuming the specified number of input frames.
 
-  **Call shape [`ma_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L40201):**
+  **Call shape [`ma_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L46484):**
 
   ```lm2
   audio\miniaudio\ma_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
@@ -826,9 +826,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_67658b1c30acad7f).
 
-- [`audio\ma_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L40185)
+- [`audio\ma_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L46467)
 
-  **Call shape [`ma_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L40185):**
+  **Call shape [`ma_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L46467):**
 
   ```lm2
   audio\miniaudio\ma_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
@@ -836,15 +836,15 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5443)
+  Source: [miniaudio.h:5443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5443) · [miniaudio.h:5407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_43b92ca383424341).
 
-- [`audio\ma_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L37613)
+- [`audio\ma_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L53084)
 
   Retrieves the latency introduced by the resampler in input frames.
 
-  **Call shape [`ma_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L37613):**
+  **Call shape [`ma_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L53084):**
 
   ```lm2
   audio\miniaudio\ma_resampler_get_input_latency(input_pResampler)
@@ -856,11 +856,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_ed4d83d5acaf8664).
 
-- [`audio\ma_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L37619)
+- [`audio\ma_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L53091)
 
   Retrieves the latency introduced by the resampler in output frames.
 
-  **Call shape [`ma_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L37619):**
+  **Call shape [`ma_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L53091):**
 
   ```lm2
   audio\miniaudio\ma_resampler_get_output_latency(input_pResampler)
@@ -872,11 +872,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_c78ea22a24b5b883).
 
-- [`audio\ma_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L40216)
+- [`audio\ma_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L46500)
 
   Calculates the number of whole input frames that would need to be read from the client in order to output the specified number of output frames.
 
-  **Call shape [`ma_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L40216):**
+  **Call shape [`ma_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L46500):**
 
   ```lm2
   audio\miniaudio\ma_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
@@ -888,11 +888,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_6f94ee09d2d4a951).
 
-- [`audio\ma_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L40173)
+- [`audio\ma_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L46454)
 
   Initializes a new resampler object from a config.
 
-  **Call shape [`ma_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L40173):**
+  **Call shape [`ma_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L46454):**
 
   ```lm2
   audio\miniaudio\ma_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
@@ -904,9 +904,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_3d4fa413603dc733).
 
-- [`audio\ma_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L40158)
+- [`audio\ma_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L46436)
 
-  **Call shape [`ma_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L40158):**
+  **Call shape [`ma_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L46436):**
 
   ```lm2
   audio\miniaudio\ma_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
@@ -914,15 +914,15 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5444)
+  Source: [miniaudio.h:5444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5444) · [miniaudio.h:5407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9f70c34483cd0408).
 
-- [`audio\ma_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44870)
+- [`audio\ma_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50127)
 
   Converts the given input data.
 
-  **Call shape [`ma_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44870):**
+  **Call shape [`ma_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50127):**
 
   ```lm2
   audio\miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
@@ -934,11 +934,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_e79ef21c7cf97927).
 
-- [`audio\ma_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L47951)
+- [`audio\ma_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L54417)
 
   Resets the resampler's timer and clears its internal cache.
 
-  **Call shape [`ma_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L47951):**
+  **Call shape [`ma_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L54417):**
 
   ```lm2
   audio\miniaudio\ma_resampler_reset(input_pResampler)
@@ -950,11 +950,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_0ba31fea64839502).
 
-- [`audio\ma_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L44885)
+- [`audio\ma_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L50157)
 
   Sets the input and output sample rate.
 
-  **Call shape [`ma_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L44885):**
+  **Call shape [`ma_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L50157):**
 
   ```lm2
   audio\miniaudio\ma_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
@@ -966,11 +966,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b63a02a194b39bff).
 
-- [`audio\ma_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L44898)
+- [`audio\ma_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L50141)
 
   Sets the input and output sample rate as a ratio.
 
-  **Call shape [`ma_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L44898):**
+  **Call shape [`ma_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L50141):**
 
   ```lm2
   audio\miniaudio\ma_resampler_set_rate_ratio(input_pResampler input_ratio)
@@ -982,11 +982,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_7bac9f5c9d6251d3).
 
-- [`audio\ma_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44851)
+- [`audio\ma_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50171)
 
   Uninitializes a resampler.
 
-  **Call shape [`ma_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44851):**
+  **Call shape [`ma_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50171):**
 
   ```lm2
   audio\miniaudio\ma_resampler_uninit(input_pResampler input_pAllocationCallbacks)
@@ -1009,14 +1009,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 | `factor`, `volume` | Amplitude multiplier; `volume` is linear gain. |
 | `format`, `len` | Sample format; `SDL_MixAudio` measures `len` in bytes. |
 
-- [`audio\MixAudio`](../../docs/core_catalog/bindings/audio.lm2#L52005)
+- [`audio\MixAudio`](../../docs/core_catalog/bindings/audio.lm2#L59001)
 
   Mix audio data in a specified format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_MixAudio`](../../docs/core_catalog/bindings/audio.lm2#L52005):**
+  **Call shape [`SDL_MixAudio`](../../docs/core_catalog/bindings/audio.lm2#L59001):**
 
   ```lm2
   audio\sdl\MixAudio(input_dst input_src input_format input_len input_volume)
@@ -1028,14 +1028,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_78eeb92716a1c752).
 
-- [`audio\SetAudioPostmixCallback`](../../docs/core_catalog/bindings/audio.lm2#L51584)
+- [`audio\SetAudioPostmixCallback`](../../docs/core_catalog/bindings/audio.lm2#L58603)
 
   Set a callback that fires when data is about to be fed to an audio device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetAudioPostmixCallback`](../../docs/core_catalog/bindings/audio.lm2#L51584):**
+  **Call shape [`SDL_SetAudioPostmixCallback`](../../docs/core_catalog/bindings/audio.lm2#L58603):**
 
   ```lm2
   audio\sdl\SetAudioPostmixCallback(input_devid input_callback input_userdata)
@@ -1047,9 +1047,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cc01db9371e6d00e).
 
-- [`audio\ma_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L47064)
+- [`audio\ma_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L46936)
 
-  **Call shape [`ma_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L47064):**
+  **Call shape [`ma_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L46936):**
 
   ```lm2
   audio\miniaudio\ma_apply_volume_factor_f32(input_pSamples input_sampleCount input_factor)
@@ -1061,9 +1061,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_d43348afe84bdb4e).
 
-- [`audio\ma_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41891)
+- [`audio\ma_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44570)
 
-  **Call shape [`ma_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41891):**
+  **Call shape [`ma_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44570):**
 
   ```lm2
   audio\miniaudio\ma_apply_volume_factor_pcm_frames(input_pFrames input_frameCount input_format input_channels input_factor)
@@ -1075,9 +1075,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_14cc1f8f5c86940a).
 
-- [`audio\ma_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L47051)
+- [`audio\ma_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L46965)
 
-  **Call shape [`ma_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L47051):**
+  **Call shape [`ma_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L46965):**
 
   ```lm2
   audio\miniaudio\ma_apply_volume_factor_pcm_frames_f32(input_pFrames input_frameCount input_channels input_factor)
@@ -1089,9 +1089,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_3753f7bef0cfa19e).
 
-- [`audio\ma_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L43559)
+- [`audio\ma_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L48690)
 
-  **Call shape [`ma_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L43559):**
+  **Call shape [`ma_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L48690):**
 
   ```lm2
   audio\miniaudio\ma_apply_volume_factor_pcm_frames_s16(input_pFrames input_frameCount input_channels input_factor)
@@ -1103,9 +1103,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_603ba38b863f8013).
 
-- [`audio\ma_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41906)
+- [`audio\ma_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L44616)
 
-  **Call shape [`ma_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41906):**
+  **Call shape [`ma_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L44616):**
 
   ```lm2
   audio\miniaudio\ma_apply_volume_factor_pcm_frames_s24(input_pFrames input_frameCount input_channels input_factor)
@@ -1117,9 +1117,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b150a33a179acd2b).
 
-- [`audio\ma_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L43647)
+- [`audio\ma_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L48778)
 
-  **Call shape [`ma_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L43647):**
+  **Call shape [`ma_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L48778):**
 
   ```lm2
   audio\miniaudio\ma_apply_volume_factor_pcm_frames_s32(input_pFrames input_frameCount input_channels input_factor)
@@ -1131,9 +1131,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_c79cdb2483b5fb2a).
 
-- [`audio\ma_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L46614)
+- [`audio\ma_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L51981)
 
-  **Call shape [`ma_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L46614):**
+  **Call shape [`ma_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L51981):**
 
   ```lm2
   audio\miniaudio\ma_apply_volume_factor_pcm_frames_u8(input_pFrames input_frameCount input_channels input_factor)
@@ -1145,9 +1145,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_ddf144c556b157da).
 
-- [`audio\ma_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L43572)
+- [`audio\ma_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L48675)
 
-  **Call shape [`ma_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L43572):**
+  **Call shape [`ma_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L48675):**
 
   ```lm2
   audio\miniaudio\ma_apply_volume_factor_s16(input_pSamples input_sampleCount input_factor)
@@ -1159,9 +1159,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_727d7114a7d74f59).
 
-- [`audio\ma_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L41919)
+- [`audio\ma_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L44521)
 
-  **Call shape [`ma_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L41919):**
+  **Call shape [`ma_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L44521):**
 
   ```lm2
   audio\miniaudio\ma_apply_volume_factor_s24(input_pSamples input_sampleCount input_factor)
@@ -1173,9 +1173,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_ab32c62af35b320b).
 
-- [`audio\ma_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L43660)
+- [`audio\ma_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L48763)
 
-  **Call shape [`ma_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L43660):**
+  **Call shape [`ma_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L48763):**
 
   ```lm2
   audio\miniaudio\ma_apply_volume_factor_s32(input_pSamples input_sampleCount input_factor)
@@ -1187,9 +1187,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_902a526673bc909a).
 
-- [`audio\ma_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L46627)
+- [`audio\ma_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L51966)
 
-  **Call shape [`ma_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L46627):**
+  **Call shape [`ma_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L51966):**
 
   ```lm2
   audio\miniaudio\ma_apply_volume_factor_u8(input_pSamples input_sampleCount input_factor)
@@ -1201,11 +1201,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_31d31c7548cc3972).
 
-- [`audio\ma_blend_f32`](../../docs/core_catalog/bindings/audio.lm2#L47082)
+- [`audio\ma_blend_f32`](../../docs/core_catalog/bindings/audio.lm2#L46983)
 
   Blends two frames in floating point format.
 
-  **Call shape [`ma_blend_f32`](../../docs/core_catalog/bindings/audio.lm2#L47082):**
+  **Call shape [`ma_blend_f32`](../../docs/core_catalog/bindings/audio.lm2#L46983):**
 
   ```lm2
   audio\miniaudio\ma_blend_f32(input_pOut input_pInA input_pInB input_factor input_channels)
@@ -1217,9 +1217,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_586cf5ba156efaab).
 
-- [`audio\ma_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41753)
+- [`audio\ma_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44394)
 
-  **Call shape [`ma_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41753):**
+  **Call shape [`ma_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44394):**
 
   ```lm2
   audio\miniaudio\ma_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels)
@@ -1231,9 +1231,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9107af57f57c7c8c).
 
-- [`audio\ma_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L46993)
+- [`audio\ma_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L46842)
 
-  **Call shape [`ma_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L46993):**
+  **Call shape [`ma_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L46842):**
 
   ```lm2
   audio\miniaudio\ma_clip_samples_f32(input_pDst input_pSrc input_count)
@@ -1245,9 +1245,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_4c4a206edcb7e00d).
 
-- [`audio\ma_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L43529)
+- [`audio\ma_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L48735)
 
-  **Call shape [`ma_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L43529):**
+  **Call shape [`ma_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L48735):**
 
   ```lm2
   audio\miniaudio\ma_clip_samples_s16(input_pDst input_pSrc input_count)
@@ -1259,9 +1259,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_94c816095de7c9b4).
 
-- [`audio\ma_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L46551)
+- [`audio\ma_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L52023)
 
-  **Call shape [`ma_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L46551):**
+  **Call shape [`ma_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L52023):**
 
   ```lm2
   audio\miniaudio\ma_clip_samples_s24(input_pDst input_pSrc input_count)
@@ -1273,9 +1273,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_e3bd1fae92bed93a).
 
-- [`audio\ma_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L43617)
+- [`audio\ma_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L48823)
 
-  **Call shape [`ma_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L43617):**
+  **Call shape [`ma_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L48823):**
 
   ```lm2
   audio\miniaudio\ma_clip_samples_s32(input_pDst input_pSrc input_count)
@@ -1287,11 +1287,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_09cb3c8ac1562c69).
 
-- [`audio\ma_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L46538)
+- [`audio\ma_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L51995)
 
   Clips samples.
 
-  **Call shape [`ma_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L46538):**
+  **Call shape [`ma_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L51995):**
 
   ```lm2
   audio\miniaudio\ma_clip_samples_u8(input_pDst input_pSrc input_count)
@@ -1303,9 +1303,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_93e3862c9610d938).
 
-- [`audio\ma_copy_and_apply_volume_and_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41701)
+- [`audio\ma_copy_and_apply_volume_and_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44413)
 
-  **Call shape [`ma_copy_and_apply_volume_and_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41701):**
+  **Call shape [`ma_copy_and_apply_volume_and_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44413):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_and_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels input_volume)
@@ -1317,9 +1317,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f4e883192ff7eaef).
 
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L47008)
+- [`audio\ma_copy_and_apply_volume_and_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L46857)
 
-  **Call shape [`ma_copy_and_apply_volume_and_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L47008):**
+  **Call shape [`ma_copy_and_apply_volume_and_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L46857):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_f32(input_pDst input_pSrc input_count input_volume)
@@ -1331,9 +1331,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_dd209c95ccc54634).
 
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L43544)
+- [`audio\ma_copy_and_apply_volume_and_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L48750)
 
-  **Call shape [`ma_copy_and_apply_volume_and_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L43544):**
+  **Call shape [`ma_copy_and_apply_volume_and_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L48750):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s16(input_pDst input_pSrc input_count input_volume)
@@ -1345,9 +1345,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_fa285b57a26604bf).
 
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L46566)
+- [`audio\ma_copy_and_apply_volume_and_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L52038)
 
-  **Call shape [`ma_copy_and_apply_volume_and_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L46566):**
+  **Call shape [`ma_copy_and_apply_volume_and_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L52038):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s24(input_pDst input_pSrc input_count input_volume)
@@ -1359,9 +1359,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_837397fd49653331).
 
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L43632)
+- [`audio\ma_copy_and_apply_volume_and_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L48838)
 
-  **Call shape [`ma_copy_and_apply_volume_and_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L43632):**
+  **Call shape [`ma_copy_and_apply_volume_and_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L48838):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s32(input_pDst input_pSrc input_count input_volume)
@@ -1373,9 +1373,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_094da7026c3d49b3).
 
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L46524)
+- [`audio\ma_copy_and_apply_volume_and_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L52010)
 
-  **Call shape [`ma_copy_and_apply_volume_and_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L46524):**
+  **Call shape [`ma_copy_and_apply_volume_and_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L52010):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_u8(input_pDst input_pSrc input_count input_volume)
@@ -1387,9 +1387,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_753e34169361abb8).
 
-- [`audio\ma_copy_and_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L47022)
+- [`audio\ma_copy_and_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L46871)
 
-  **Call shape [`ma_copy_and_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L47022):**
+  **Call shape [`ma_copy_and_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L46871):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_factor_f32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
@@ -1401,9 +1401,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_eb8e7c7639776047).
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41719)
+- [`audio\ma_copy_and_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44431)
 
-  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41719):**
+  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44431):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames(input_pFramesOut input_pFramesIn input_frameCount input_format input_channels input_factor)
@@ -1415,9 +1415,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_dbe1122eced36b96).
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L46963)
+- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L46906)
 
-  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L46963):**
+  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L46906):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
@@ -1429,9 +1429,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_70eae880bfc2ce5f).
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L43501)
+- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L48722)
 
-  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L43501):**
+  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L48722):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s16(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
@@ -1443,9 +1443,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9311eb08f9a711d5).
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41667)
+- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L44448)
 
-  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41667):**
+  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L44448):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s24(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
@@ -1457,9 +1457,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_eae510c4a937770c).
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L43589)
+- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L48810)
 
-  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L43589):**
+  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L48810):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
@@ -1471,9 +1471,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_90320e5f61aa2404).
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L46599)
+- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L52071)
 
-  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L46599):**
+  **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L52071):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_u8(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
@@ -1485,9 +1485,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b771e7100d770c2d).
 
-- [`audio\ma_copy_and_apply_volume_factor_per_channel_f32`](../../docs/core_catalog/bindings/audio.lm2#L46980)
+- [`audio\ma_copy_and_apply_volume_factor_per_channel_f32`](../../docs/core_catalog/bindings/audio.lm2#L46923)
 
-  **Call shape [`ma_copy_and_apply_volume_factor_per_channel_f32`](../../docs/core_catalog/bindings/audio.lm2#L46980):**
+  **Call shape [`ma_copy_and_apply_volume_factor_per_channel_f32`](../../docs/core_catalog/bindings/audio.lm2#L46923):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_factor_per_channel_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_pChannelGains)
@@ -1499,9 +1499,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f177fab305a0ece5).
 
-- [`audio\ma_copy_and_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L43516)
+- [`audio\ma_copy_and_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L48705)
 
-  **Call shape [`ma_copy_and_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L43516):**
+  **Call shape [`ma_copy_and_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L48705):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_factor_s16(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
@@ -1513,9 +1513,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_8e1221a49b9513ed).
 
-- [`audio\ma_copy_and_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L41682)
+- [`audio\ma_copy_and_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L44191)
 
-  **Call shape [`ma_copy_and_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L41682):**
+  **Call shape [`ma_copy_and_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L44191):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_factor_s24(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
@@ -1527,9 +1527,9 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_4cd1ebe088c75e6d).
 
-- [`audio\ma_copy_and_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L43604)
+- [`audio\ma_copy_and_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L48793)
 
-  **Call shape [`ma_copy_and_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L43604):**
+  **Call shape [`ma_copy_and_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L48793):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_factor_s32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
@@ -1541,11 +1541,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_d78417b00194e725).
 
-- [`audio\ma_copy_and_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L46582)
+- [`audio\ma_copy_and_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L52054)
 
   Helper for applying a volume factor to samples.
 
-  **Call shape [`ma_copy_and_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L46582):**
+  **Call shape [`ma_copy_and_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L52054):**
 
   ```lm2
   audio\miniaudio\ma_copy_and_apply_volume_factor_u8(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
@@ -1557,11 +1557,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_8d4b1406e10d8546).
 
-- [`audio\ma_copy_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41737)
+- [`audio\ma_copy_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44378)
 
   Copies PCM frames from one buffer to another.
 
-  **Call shape [`ma_copy_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41737):**
+  **Call shape [`ma_copy_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44378):**
 
   ```lm2
   audio\miniaudio\ma_copy_pcm_frames(input_dst input_src input_frameCount input_format input_channels)
@@ -1573,11 +1573,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_fe4f16c03a247fa1).
 
-- [`audio\ma_mix_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L46947)
+- [`audio\ma_mix_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L46890)
 
   Mixes the specified number of frames in floating point format with a volume factor.
 
-  **Call shape [`ma_mix_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L46947):**
+  **Call shape [`ma_mix_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L46890):**
 
   ```lm2
   audio\miniaudio\ma_mix_pcm_frames_f32(input_pDst input_pSrc input_frameCount input_channels input_volume)
@@ -1589,11 +1589,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_1bafa3db98fc3d6e).
 
-- [`audio\ma_volume_db_to_linear`](../../docs/core_catalog/bindings/audio.lm2#L38382)
+- [`audio\ma_volume_db_to_linear`](../../docs/core_catalog/bindings/audio.lm2#L41176)
 
   Helper for converting gain in decibels to a linear factor.
 
-  **Call shape [`ma_volume_db_to_linear`](../../docs/core_catalog/bindings/audio.lm2#L38382):**
+  **Call shape [`ma_volume_db_to_linear`](../../docs/core_catalog/bindings/audio.lm2#L41176):**
 
   ```lm2
   audio\miniaudio\ma_volume_db_to_linear(input_gain)
@@ -1605,11 +1605,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9a2f8cee60c4d8f0).
 
-- [`audio\ma_volume_linear_to_db`](../../docs/core_catalog/bindings/audio.lm2#L38372)
+- [`audio\ma_volume_linear_to_db`](../../docs/core_catalog/bindings/audio.lm2#L41166)
 
   Helper for converting a linear factor to gain in decibels.
 
-  **Call shape [`ma_volume_linear_to_db`](../../docs/core_catalog/bindings/audio.lm2#L38372):**
+  **Call shape [`ma_volume_linear_to_db`](../../docs/core_catalog/bindings/audio.lm2#L41166):**
 
   ```lm2
   audio\miniaudio\ma_volume_linear_to_db(input_factor)
@@ -1645,6 +1645,6 @@ Native inputs of this example:
 
 The check expects the native result: `1.0`.
 
-[LMX example](../../docs/core_catalog/bindings/media_miniaudio.help.lm2#L50) · [LMX test](../../docs/core_catalog/bindings/media_miniaudio.help.lm2#L63)
+[LMX example](../../docs/core_catalog/bindings/media_miniaudio.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/media_miniaudio.help.lm2#L64)
 
 Test execution status: `NOT_RUN`.

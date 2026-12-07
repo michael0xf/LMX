@@ -17,13 +17,15 @@
 | `nhid` | `int` | — |
 | `nops` | `int` | — |
 
+**Тип результата LMX:** `Tinn`.
+
 ```c
 Tinn xtbuild ( int nips , int nhid , int nops )
 ```
 
-**Native result:** `Tinn`.
+**Нативный результат:** `Tinn`.
 
-**Форма вызова [`xtbuild`](../ml.lm2#L6969):**
+**Форма вызова [`xtbuild`](../ml.lm2#L7720):**
 
 ```lm2
 ml\tinn\xtbuild(input_nips input_nhid input_nops)
@@ -43,15 +45,15 @@ ml\tinn\xtbuild(input_nips input_nhid input_nops)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.Tinn` | — |
+| `arg1` | `Tinn` | — |
 
 ```c
 void xtfree ( Tinn )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`xtfree`](../ml.lm2#L6945):**
+**Форма вызова [`xtfree`](../ml.lm2#L7696):**
 
 ```lm2
 ml\tinn\xtfree(input_arg1)
@@ -71,15 +73,17 @@ ml\tinn\xtfree(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_micro_mlp_tinn_readonly_char_a1e8ea21e9` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `Tinn`.
 
 ```c
 Tinn xtload ( const char * path )
 ```
 
-**Native result:** `Tinn`.
+**Нативный результат:** `Tinn`.
 
-**Форма вызова [`xtload`](../ml.lm2#L6955):**
+**Форма вызова [`xtload`](../ml.lm2#L7706):**
 
 ```lm2
 ml\tinn\xtload(input_path)
@@ -99,16 +103,18 @@ ml\tinn\xtload(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.Tinn` | — |
-| `in` | `c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8` | — |
+| `arg1` | `Tinn` | — |
+| `in` | `const_float_ptr` | — |
+
+**Тип результата LMX:** `@float`.
 
 ```c
 float * xtpredict ( Tinn , const float * in )
 ```
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`xtpredict`](../ml.lm2#L6992):**
+**Форма вызова [`xtpredict`](../ml.lm2#L7743):**
 
 ```lm2
 ml\tinn\xtpredict(input_arg1 input_in)
@@ -128,8 +134,8 @@ ml\tinn\xtpredict(input_arg1 input_in)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8` | — |
-| `size` | `c.lmx_micro_mlp_tinn_readonly_int_a177cf1c4d` | — |
+| `arr` | `const_float_ptr` | — |
+| `size` | `const_int` | — |
 
 ```c
 void xtprint ( const float * arr , const int size )
@@ -137,9 +143,9 @@ void xtprint ( const float * arr , const int size )
 
 Печатает array чисел с плавающей запятой. Полезно для печати прогнозов.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`xtprint`](../ml.lm2#L7020):**
+**Форма вызова [`xtprint`](../ml.lm2#L7771):**
 
 ```lm2
 ml\tinn\xtprint(input_arr input_size)
@@ -157,16 +163,16 @@ ml\tinn\xtprint(input_arr input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.Tinn` | — |
-| `path` | `c.lmx_micro_mlp_tinn_readonly_char_a1e8ea21e9` | — |
+| `arg1` | `Tinn` | — |
+| `path` | `const_char_ptr` | — |
 
 ```c
 void xtsave ( Tinn , const char * path )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`xtsave`](../ml.lm2#L6980):**
+**Форма вызова [`xtsave`](../ml.lm2#L7731):**
 
 ```lm2
 ml\tinn\xtsave(input_arg1 input_path)
@@ -186,18 +192,20 @@ ml\tinn\xtsave(input_arg1 input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.Tinn` | — |
-| `in` | `c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8` | — |
-| `tg` | `c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8` | — |
+| `arg1` | `Tinn` | — |
+| `in` | `const_float_ptr` | — |
+| `tg` | `const_float_ptr` | — |
 | `rate` | `float` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float xttrain ( Tinn , const float * in , const float * tg , float rate )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`xttrain`](../ml.lm2#L7008):**
+**Форма вызова [`xttrain`](../ml.lm2#L7759):**
 
 ```lm2
 ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)

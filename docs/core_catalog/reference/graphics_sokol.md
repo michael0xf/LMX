@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/graphics_sokol.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\gpu](../bindings/image.lm2#L50695).
+Адаптеры: [image\gpu](../bindings/image.lm2#L56595).
 
 Версия: `09558a100857`.
 Записей: **2293**; кандидатов вызова: **448**; scalar prototypes: **4**.

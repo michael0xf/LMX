@@ -4,6 +4,7 @@ C99Help_graphics_lodepng:
     []char: component "graphics:lodepng"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/graphics_lodepng.lmx"
     []char: methodGuide "help/graphics_lodepng.md#method-capi_40c443e47b01356f"
     Brief:
@@ -13,8 +14,8 @@ C99Help_graphics_lodepng:
         []char: nativeSymbol "lodepng_get_bpp"
         []char: cDeclaration "unsigned lodepng_get_bpp ( const LodePNGColorMode * info )"
         []char: nativeResult "unsigned"
-        []char: resultModel "unsigned"
-        []char: adapterResult "unsigned"
+        []char: resultModel "uint"
+        []char: adapterResult "uint"
         []char: version "7b2893e35891"
         []char: license "zlib"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -41,8 +42,8 @@ C99Help_graphics_lodepng:
     ---
     Examples:
         usage:
-            c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3: info
-            return: unsigned
+            @image\lodepng\const_LodePNGColorMode: info
+            return: uint
             run:
                 return: image\lodepng_get_bpp(info)
     ---
@@ -54,11 +55,11 @@ C99Help_graphics_lodepng:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Eight-bit RGBA has 32 bits per pixel."
         behavior:
-            c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3: info
+            @image\lodepng\const_LodePNGColorMode: info
             return: int
             check:
-                c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3: input00_00 info
-                unsigned: actual00 C99Help_graphics_lodepng\Examples\usage\run(input00_00)
+                @image\lodepng\const_LodePNGColorMode: input00_00 info
+                uint: actual00 C99Help_graphics_lodepng\Examples\usage\run(input00_00)
                 if: actual00 != (32)
                     return: 0
                 return: 1

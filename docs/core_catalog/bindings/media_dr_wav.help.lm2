@@ -4,6 +4,7 @@ C99Help_media_dr_wav:
     []char: component "media:dr_wav"
     []char: revision "2026-12-06"
     []char: adapterFile "audio.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/media_dr_wav.lmx"
     []char: methodGuide "help/media_dr_wav.md#method-capi_019ad58396e9b129"
     Brief:
@@ -13,8 +14,8 @@ C99Help_media_dr_wav:
         []char: nativeSymbol "drwav_bytes_to_s16"
         []char: cDeclaration "DRWAV_API drwav_int16 drwav_bytes_to_s16 ( const drwav_uint8 * data )"
         []char: nativeResult "drwav_int16"
-        []char: resultModel "c.drwav_int16"
-        []char: adapterResult "c.drwav_int16"
+        []char: resultModel "drwav_int16"
+        []char: adapterResult "drwav_int16"
         []char: version "0.14.7"
         []char: license "Unlicense OR MIT-0"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -40,8 +41,8 @@ C99Help_media_dr_wav:
     ---
     Examples:
         usage:
-            c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5: data
-            return: c.drwav_int16
+            @audio\dr_wav\const_drwav_uint8: data
+            return: audio\dr_wav\drwav_int16
             run:
                 return: audio\drwav_bytes_to_s16(data)
     ---
@@ -53,11 +54,11 @@ C99Help_media_dr_wav:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Convert bytes [52,18] to signed sample 4660 (0x1234)."
         behavior:
-            c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5: data
+            @audio\dr_wav\const_drwav_uint8: data
             return: int
             check:
-                c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5: input00_00 data
-                c.drwav_int16: actual00 C99Help_media_dr_wav\Examples\usage\run(input00_00)
+                @audio\dr_wav\const_drwav_uint8: input00_00 data
+                audio\dr_wav\drwav_int16: actual00 C99Help_media_dr_wav\Examples\usage\run(input00_00)
                 if: actual00 != (4660)
                     return: 0
                 return: 1

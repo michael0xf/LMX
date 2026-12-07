@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.yxml_t` | — |
+| `arg1` | `@yxml_t` | — |
+
+**LMX result type:** `yxml_ret_t`.
 
 ```c
 yxml_ret_t yxml_eof ( yxml_t * )
@@ -23,7 +25,7 @@ May be called after the last character has been given to yxml_parse(). Returns Y
 
 **Native result:** `yxml_ret_t`.
 
-**Call shape [`yxml_eof`](../document.lm2#L62396):**
+**Call shape [`yxml_eof`](../document.lm2#L68797):**
 
 ```lm2
 document\markup\yxml\yxml_eof(input_arg1)
@@ -41,7 +43,7 @@ Source: [yxml.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.yxml_t` | — |
+| `arg1` | `@yxml_t` | — |
 | `arg2` | `@` | — |
 | `arg3` | `size_t` | — |
 
@@ -51,7 +53,7 @@ void yxml_init ( yxml_t * , void * , size_t )
 
 **Native result:** `void`.
 
-**Call shape [`yxml_init`](../document.lm2#L62382):**
+**Call shape [`yxml_init`](../document.lm2#L68783):**
 
 ```lm2
 document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
@@ -71,8 +73,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.yxml_t` | — |
+| `arg1` | `@yxml_t` | — |
 | `arg2` | `int` | — |
+
+**LMX result type:** `yxml_ret_t`.
 
 ```c
 yxml_ret_t yxml_parse ( yxml_t * , int )
@@ -80,7 +84,7 @@ yxml_ret_t yxml_parse ( yxml_t * , int )
 
 **Native result:** `yxml_ret_t`.
 
-**Call shape [`yxml_parse`](../document.lm2#L62369):**
+**Call shape [`yxml_parse`](../document.lm2#L68770):**
 
 ```lm2
 document\markup\yxml\yxml_parse(input_arg1 input_arg2)
@@ -100,8 +104,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.yxml_t` | — |
-| `s` | `c.lmx_documents_yxml_readonly_char_ab82662916` | — |
+| `x` | `@yxml_t` | — |
+| `s` | `const_char_ptr` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 static inline size_t yxml_symlen ( yxml_t * x , const char * s )
@@ -111,7 +117,7 @@ Returns the length of the element name (x->elem), attribute name (x->attr), or P
 
 **Native result:** `size_t`.
 
-**Call shape [`yxml_symlen`](../document.lm2#L62357):**
+**Call shape [`yxml_symlen`](../document.lm2#L68758):**
 
 ```lm2
 document\markup\yxml\yxml_symlen(input_x input_s)

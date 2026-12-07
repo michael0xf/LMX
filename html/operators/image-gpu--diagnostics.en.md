@@ -10,8 +10,8 @@ Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L50695) | Application windows, input, graphics and resource loading. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2277) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L56595) | Application windows, input, graphics and resource loading. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2707) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-diagnostics"></a>
 ## Diagnostics and implementation information
@@ -31,11 +31,11 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 | `label`, `message`, `marker`, `string`, `text`, `length`, `len`, `bufSize` | Label/message text and length; for reads, bufSize bounds output storage and length returns actual length. |
 | `source`, `type`, `range`, `command_buffer` | Message source/type, named-object range or command buffer receiving the marker. |
 
-- [`image\gpu\InsertGPUDebugLabel`](../../docs/core_catalog/bindings/image.lm2#L41816)
+- [`image\gpu\InsertGPUDebugLabel`](../../docs/core_catalog/bindings/image.lm2#L45990)
 
   Inserts an arbitrary string label into the command buffer callstream.
 
-  **Call shape [`SDL_InsertGPUDebugLabel`](../../docs/core_catalog/bindings/image.lm2#L41816):**
+  **Call shape [`SDL_InsertGPUDebugLabel`](../../docs/core_catalog/bindings/image.lm2#L45990):**
 
   ```lm2
   image\gpu\sdl\InsertGPUDebugLabel(input_command_buffer input_text)
@@ -47,11 +47,11 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0678c502ace02201).
 
-- [`image\gpu\PopGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L44544)
+- [`image\gpu\PopGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L49001)
 
   Ends the most-recently pushed debug group.
 
-  **Call shape [`SDL_PopGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L44544):**
+  **Call shape [`SDL_PopGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L49001):**
 
   ```lm2
   image\gpu\sdl\PopGPUDebugGroup(input_command_buffer)
@@ -63,11 +63,11 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b2e4bdc5810f645).
 
-- [`image\gpu\PushGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L41805)
+- [`image\gpu\PushGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L45979)
 
   Begins a debug group with an arbitrary name.
 
-  **Call shape [`SDL_PushGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L41805):**
+  **Call shape [`SDL_PushGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L45979):**
 
   ```lm2
   image\gpu\sdl\PushGPUDebugGroup(input_command_buffer input_name)
@@ -79,9 +79,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e96422d3f2b6247).
 
-- [`image\gpu\glAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L6968)
+- [`image\gpu\glAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L8932)
 
-  **Call shape [`glAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L6968):**
+  **Call shape [`glAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L8932):**
 
   ```lm2
   image\gpu\sdl\glAsyncMarkerSGIX(input_marker)
@@ -93,9 +93,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_82d75b9c50f2de04).
 
-- [`image\gpu\glDeleteAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L36728)
+- [`image\gpu\glDeleteAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L41002)
 
-  **Call shape [`glDeleteAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L36728):**
+  **Call shape [`glDeleteAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L41002):**
 
   ```lm2
   image\gpu\sdl\glDeleteAsyncMarkersSGIX(input_marker input_range)
@@ -107,9 +107,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b0ca935efce9835).
 
-- [`image\gpu\glGenAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L6245)
+- [`image\gpu\glGenAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L8048)
 
-  **Call shape [`glGenAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L6245):**
+  **Call shape [`glGenAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L8048):**
 
   ```lm2
   image\gpu\sdl\glGenAsyncMarkersSGIX(input_range)
@@ -121,9 +121,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_665aa3e8bd97889e).
 
-- [`image\gpu\glGetObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L21755)
+- [`image\gpu\glGetObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L24661)
 
-  **Call shape [`glGetObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L21755):**
+  **Call shape [`glGetObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L24661):**
 
   ```lm2
   image\gpu\sdl\glGetObjectLabel(input_identifier input_name input_bufSize input_length input_label)
@@ -135,9 +135,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8753daf2e299660).
 
-- [`image\gpu\glGetObjectLabelEXT`](../../docs/core_catalog/bindings/image.lm2#L21772)
+- [`image\gpu\glGetObjectLabelEXT`](../../docs/core_catalog/bindings/image.lm2#L24695)
 
-  **Call shape [`glGetObjectLabelEXT`](../../docs/core_catalog/bindings/image.lm2#L21772):**
+  **Call shape [`glGetObjectLabelEXT`](../../docs/core_catalog/bindings/image.lm2#L24695):**
 
   ```lm2
   image\gpu\sdl\glGetObjectLabelEXT(input_type input_object input_bufSize input_length input_label)
@@ -149,9 +149,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5cfa8fb3fefda302).
 
-- [`image\gpu\glGetObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L21738)
+- [`image\gpu\glGetObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L24678)
 
-  **Call shape [`glGetObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L21738):**
+  **Call shape [`glGetObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L24678):**
 
   ```lm2
   image\gpu\sdl\glGetObjectLabelKHR(input_identifier input_name input_bufSize input_length input_label)
@@ -163,9 +163,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f810203c55fb3e9a).
 
-- [`image\gpu\glGetObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L41546)
+- [`image\gpu\glGetObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L45761)
 
-  **Call shape [`glGetObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L41546):**
+  **Call shape [`glGetObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L45761):**
 
   ```lm2
   image\gpu\sdl\glGetObjectPtrLabel(input_ptr input_bufSize input_length input_label)
@@ -177,9 +177,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c3a08173c9de62bf).
 
-- [`image\gpu\glGetObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L41561)
+- [`image\gpu\glGetObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L45776)
 
-  **Call shape [`glGetObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L41561):**
+  **Call shape [`glGetObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L45776):**
 
   ```lm2
   image\gpu\sdl\glGetObjectPtrLabelKHR(input_ptr input_bufSize input_length input_label)
@@ -191,9 +191,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8e59075d43de0502).
 
-- [`image\gpu\glInsertEventMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L26943)
+- [`image\gpu\glInsertEventMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L31012)
 
-  **Call shape [`glInsertEventMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L26943):**
+  **Call shape [`glInsertEventMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L31012):**
 
   ```lm2
   image\gpu\sdl\glInsertEventMarkerEXT(input_length input_marker)
@@ -205,9 +205,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_33ee9e6c298434e5).
 
-- [`image\gpu\glIsAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L6959)
+- [`image\gpu\glIsAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L8923)
 
-  **Call shape [`glIsAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L6959):**
+  **Call shape [`glIsAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L8923):**
 
   ```lm2
   image\gpu\sdl\glIsAsyncMarkerSGIX(input_marker)
@@ -219,9 +219,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9653442c48e7a59e).
 
-- [`image\gpu\glLabelObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L21563)
+- [`image\gpu\glLabelObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L24771)
 
-  **Call shape [`glLabelObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L21563):**
+  **Call shape [`glLabelObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L24771):**
 
   ```lm2
   image\gpu\sdl\glLabelObjectEXT(input_type input_object input_length input_label)
@@ -233,9 +233,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e370064ec8a28002).
 
-- [`image\gpu\glObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L21503)
+- [`image\gpu\glObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L24711)
 
-  **Call shape [`glObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L21503):**
+  **Call shape [`glObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L24711):**
 
   ```lm2
   image\gpu\sdl\glObjectLabel(input_identifier input_name input_length input_label)
@@ -247,9 +247,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_25903e32b91b893e).
 
-- [`image\gpu\glObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L21518)
+- [`image\gpu\glObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L24726)
 
-  **Call shape [`glObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L21518):**
+  **Call shape [`glObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L24726):**
 
   ```lm2
   image\gpu\sdl\glObjectLabelKHR(input_identifier input_name input_length input_label)
@@ -261,9 +261,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_70f5c6dd6fde358f).
 
-- [`image\gpu\glObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L41517)
+- [`image\gpu\glObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L45790)
 
-  **Call shape [`glObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L41517):**
+  **Call shape [`glObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L45790):**
 
   ```lm2
   image\gpu\sdl\glObjectPtrLabel(input_ptr input_length input_label)
@@ -275,9 +275,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b516d637a0b41738).
 
-- [`image\gpu\glObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L41530)
+- [`image\gpu\glObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L45803)
 
-  **Call shape [`glObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L41530):**
+  **Call shape [`glObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L45803):**
 
   ```lm2
   image\gpu\sdl\glObjectPtrLabelKHR(input_ptr input_length input_label)
@@ -289,9 +289,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56f64d2464fdcd6e).
 
-- [`image\gpu\glPopDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L44258)
+- [`image\gpu\glPopDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L48704)
 
-  **Call shape [`glPopDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L44258):**
+  **Call shape [`glPopDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L48704):**
 
   ```lm2
   image\gpu\sdl\glPopDebugGroup()
@@ -303,9 +303,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a71c71e2b97a0190).
 
-- [`image\gpu\glPopDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L44408)
+- [`image\gpu\glPopDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L48854)
 
-  **Call shape [`glPopDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L44408):**
+  **Call shape [`glPopDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L48854):**
 
   ```lm2
   image\gpu\sdl\glPopDebugGroupKHR()
@@ -317,9 +317,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a4f89d879f9c346f).
 
-- [`image\gpu\glPopGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L44263)
+- [`image\gpu\glPopGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L48709)
 
-  **Call shape [`glPopGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L44263):**
+  **Call shape [`glPopGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L48709):**
 
   ```lm2
   image\gpu\sdl\glPopGroupMarkerEXT()
@@ -331,9 +331,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c994696837fe8a6b).
 
-- [`image\gpu\glPushDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L21533)
+- [`image\gpu\glPushDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L24741)
 
-  **Call shape [`glPushDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L21533):**
+  **Call shape [`glPushDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L24741):**
 
   ```lm2
   image\gpu\sdl\glPushDebugGroup(input_source input_id input_length input_message)
@@ -345,9 +345,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_456cb9e8bb862ee4).
 
-- [`image\gpu\glPushDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L21548)
+- [`image\gpu\glPushDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L24756)
 
-  **Call shape [`glPushDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L21548):**
+  **Call shape [`glPushDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L24756):**
 
   ```lm2
   image\gpu\sdl\glPushDebugGroupKHR(input_source input_id input_length input_message)
@@ -359,9 +359,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea09c3ff0a5776d4).
 
-- [`image\gpu\glPushGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L26949)
+- [`image\gpu\glPushGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L31018)
 
-  **Call shape [`glPushGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L26949):**
+  **Call shape [`glPushGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L31018):**
 
   ```lm2
   image\gpu\sdl\glPushGroupMarkerEXT(input_length input_marker)
@@ -373,9 +373,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b119a95ca527527d).
 
-- [`image\gpu\glStringMarkerGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L27570)
+- [`image\gpu\glStringMarkerGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L30563)
 
-  **Call shape [`glStringMarkerGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L27570):**
+  **Call shape [`glStringMarkerGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L30563):**
 
   ```lm2
   image\gpu\sdl\glStringMarkerGREMEDY(input_len input_string)
@@ -387,9 +387,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_73fb423d9ea931bf).
 
-- [`image\gpu\sg_pop_debug_group`](../../docs/core_catalog/bindings/image.lm2#L54613)
+- [`image\gpu\sg_pop_debug_group`](../../docs/core_catalog/bindings/image.lm2#L59458)
 
-  **Call shape [`sg_pop_debug_group`](../../docs/core_catalog/bindings/image.lm2#L54613):**
+  **Call shape [`sg_pop_debug_group`](../../docs/core_catalog/bindings/image.lm2#L59458):**
 
   ```lm2
   image\gpu\sokol\sg_pop_debug_group()
@@ -401,9 +401,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_37265cdaeacc12d3).
 
-- [`image\gpu\sg_push_debug_group`](../../docs/core_catalog/bindings/image.lm2#L50796)
+- [`image\gpu\sg_push_debug_group`](../../docs/core_catalog/bindings/image.lm2#L56672)
 
-  **Call shape [`sg_push_debug_group`](../../docs/core_catalog/bindings/image.lm2#L50796):**
+  **Call shape [`sg_push_debug_group`](../../docs/core_catalog/bindings/image.lm2#L56672):**
 
   ```lm2
   image\gpu\sokol\sg_push_debug_group(input_name)
@@ -428,14 +428,14 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 | `renderer`, `str`, `x`, `y` | Renderer, text and screen coordinates for debug printing. |
 | `fmt`, `varargs`, `filename`, `line_nr`, `tag`, `log_item`, `log_level` | Message format/arguments, file/line, subsystem and log item/level. |
 
-- [`image\gpu\RenderDebugText`](../../docs/core_catalog/bindings/image.lm2#L43043)
+- [`image\gpu\RenderDebugText`](../../docs/core_catalog/bindings/image.lm2#L47146)
 
   Draw debug text to an SDL_Renderer.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderDebugText`](../../docs/core_catalog/bindings/image.lm2#L43043):**
+  **Call shape [`SDL_RenderDebugText`](../../docs/core_catalog/bindings/image.lm2#L47146):**
 
   ```lm2
   image\gpu\sdl\RenderDebugText(input_renderer input_x input_y input_str)
@@ -460,9 +460,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad3ee8c3b4f8cb2b).
 
-- [`image\gpu\glDebugMessageCallback`](../../docs/core_catalog/bindings/image.lm2#L11229)
+- [`image\gpu\glDebugMessageCallback`](../../docs/core_catalog/bindings/image.lm2#L13041)
 
-  **Call shape [`glDebugMessageCallback`](../../docs/core_catalog/bindings/image.lm2#L11229):**
+  **Call shape [`glDebugMessageCallback`](../../docs/core_catalog/bindings/image.lm2#L13041):**
 
   ```lm2
   image\gpu\sdl\glDebugMessageCallback(input_callback input_userParam)
@@ -474,9 +474,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8465ab63cb5faf44).
 
-- [`image\gpu\glDebugMessageCallbackAMD`](../../docs/core_catalog/bindings/image.lm2#L11193)
+- [`image\gpu\glDebugMessageCallbackAMD`](../../docs/core_catalog/bindings/image.lm2#L13005)
 
-  **Call shape [`glDebugMessageCallbackAMD`](../../docs/core_catalog/bindings/image.lm2#L11193):**
+  **Call shape [`glDebugMessageCallbackAMD`](../../docs/core_catalog/bindings/image.lm2#L13005):**
 
   ```lm2
   image\gpu\sdl\glDebugMessageCallbackAMD(input_callback input_userParam)
@@ -488,9 +488,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_43461cddb74d8aad).
 
-- [`image\gpu\glDebugMessageCallbackARB`](../../docs/core_catalog/bindings/image.lm2#L11205)
+- [`image\gpu\glDebugMessageCallbackARB`](../../docs/core_catalog/bindings/image.lm2#L13017)
 
-  **Call shape [`glDebugMessageCallbackARB`](../../docs/core_catalog/bindings/image.lm2#L11205):**
+  **Call shape [`glDebugMessageCallbackARB`](../../docs/core_catalog/bindings/image.lm2#L13017):**
 
   ```lm2
   image\gpu\sdl\glDebugMessageCallbackARB(input_callback input_userParam)
@@ -502,9 +502,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f8ee3fb86ca90e6).
 
-- [`image\gpu\glDebugMessageCallbackKHR`](../../docs/core_catalog/bindings/image.lm2#L11217)
+- [`image\gpu\glDebugMessageCallbackKHR`](../../docs/core_catalog/bindings/image.lm2#L13029)
 
-  **Call shape [`glDebugMessageCallbackKHR`](../../docs/core_catalog/bindings/image.lm2#L11217):**
+  **Call shape [`glDebugMessageCallbackKHR`](../../docs/core_catalog/bindings/image.lm2#L13029):**
 
   ```lm2
   image\gpu\sdl\glDebugMessageCallbackKHR(input_callback input_userParam)
@@ -516,9 +516,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0171df224bc5bab1).
 
-- [`image\gpu\glDebugMessageControl`](../../docs/core_catalog/bindings/image.lm2#L12177)
+- [`image\gpu\glDebugMessageControl`](../../docs/core_catalog/bindings/image.lm2#L14200)
 
-  **Call shape [`glDebugMessageControl`](../../docs/core_catalog/bindings/image.lm2#L12177):**
+  **Call shape [`glDebugMessageControl`](../../docs/core_catalog/bindings/image.lm2#L14200):**
 
   ```lm2
   image\gpu\sdl\glDebugMessageControl(input_source input_type input_severity input_count input_ids input_enabled)
@@ -530,9 +530,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d13d382c10bca226).
 
-- [`image\gpu\glDebugMessageControlARB`](../../docs/core_catalog/bindings/image.lm2#L12187)
+- [`image\gpu\glDebugMessageControlARB`](../../docs/core_catalog/bindings/image.lm2#L14211)
 
-  **Call shape [`glDebugMessageControlARB`](../../docs/core_catalog/bindings/image.lm2#L12187):**
+  **Call shape [`glDebugMessageControlARB`](../../docs/core_catalog/bindings/image.lm2#L14211):**
 
   ```lm2
   image\gpu\sdl\glDebugMessageControlARB(input_source input_type input_severity input_count input_ids input_enabled)
@@ -544,9 +544,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ecf61f198be926ee).
 
-- [`image\gpu\glDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L12158)
+- [`image\gpu\glDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L14231)
 
-  **Call shape [`glDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L12158):**
+  **Call shape [`glDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L14231):**
 
   ```lm2
   image\gpu\sdl\glDebugMessageControlKHR(input_source input_type input_severity input_count input_ids input_enabled)
@@ -558,9 +558,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b4cc2741c92c867).
 
-- [`image\gpu\glDebugMessageEnableAMD`](../../docs/core_catalog/bindings/image.lm2#L14319)
+- [`image\gpu\glDebugMessageEnableAMD`](../../docs/core_catalog/bindings/image.lm2#L16621)
 
-  **Call shape [`glDebugMessageEnableAMD`](../../docs/core_catalog/bindings/image.lm2#L14319):**
+  **Call shape [`glDebugMessageEnableAMD`](../../docs/core_catalog/bindings/image.lm2#L16621):**
 
   ```lm2
   image\gpu\sdl\glDebugMessageEnableAMD(input_category input_severity input_count input_ids input_enabled)
@@ -572,9 +572,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f2491980211e5a7).
 
-- [`image\gpu\glDebugMessageInsert`](../../docs/core_catalog/bindings/image.lm2#L14528)
+- [`image\gpu\glDebugMessageInsert`](../../docs/core_catalog/bindings/image.lm2#L16746)
 
-  **Call shape [`glDebugMessageInsert`](../../docs/core_catalog/bindings/image.lm2#L14528):**
+  **Call shape [`glDebugMessageInsert`](../../docs/core_catalog/bindings/image.lm2#L16746):**
 
   ```lm2
   image\gpu\sdl\glDebugMessageInsert(input_source input_type input_id input_severity input_length input_buf)
@@ -586,9 +586,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_37c4bacbc1125c1e).
 
-- [`image\gpu\glDebugMessageInsertAMD`](../../docs/core_catalog/bindings/image.lm2#L14815)
+- [`image\gpu\glDebugMessageInsertAMD`](../../docs/core_catalog/bindings/image.lm2#L17040)
 
-  **Call shape [`glDebugMessageInsertAMD`](../../docs/core_catalog/bindings/image.lm2#L14815):**
+  **Call shape [`glDebugMessageInsertAMD`](../../docs/core_catalog/bindings/image.lm2#L17040):**
 
   ```lm2
   image\gpu\sdl\glDebugMessageInsertAMD(input_category input_severity input_id input_length input_buf)
@@ -600,9 +600,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5ce28063105d9e6).
 
-- [`image\gpu\glDebugMessageInsertARB`](../../docs/core_catalog/bindings/image.lm2#L14538)
+- [`image\gpu\glDebugMessageInsertARB`](../../docs/core_catalog/bindings/image.lm2#L16756)
 
-  **Call shape [`glDebugMessageInsertARB`](../../docs/core_catalog/bindings/image.lm2#L14538):**
+  **Call shape [`glDebugMessageInsertARB`](../../docs/core_catalog/bindings/image.lm2#L16756):**
 
   ```lm2
   image\gpu\sdl\glDebugMessageInsertARB(input_source input_type input_id input_severity input_length input_buf)
@@ -614,9 +614,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a74c07ece553b95).
 
-- [`image\gpu\glDebugMessageInsertKHR`](../../docs/core_catalog/bindings/image.lm2#L14557)
+- [`image\gpu\glDebugMessageInsertKHR`](../../docs/core_catalog/bindings/image.lm2#L16775)
 
-  **Call shape [`glDebugMessageInsertKHR`](../../docs/core_catalog/bindings/image.lm2#L14557):**
+  **Call shape [`glDebugMessageInsertKHR`](../../docs/core_catalog/bindings/image.lm2#L16775):**
 
   ```lm2
   image\gpu\sdl\glDebugMessageInsertKHR(input_source input_type input_id input_severity input_length input_buf)
@@ -628,9 +628,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cb3de46ff5aab074).
 
-- [`image\gpu\glGetDebugMessageLog`](../../docs/core_catalog/bindings/image.lm2#L37810)
+- [`image\gpu\glGetDebugMessageLog`](../../docs/core_catalog/bindings/image.lm2#L41432)
 
-  **Call shape [`glGetDebugMessageLog`](../../docs/core_catalog/bindings/image.lm2#L37810):**
+  **Call shape [`glGetDebugMessageLog`](../../docs/core_catalog/bindings/image.lm2#L41432):**
 
   ```lm2
   image\gpu\sdl\glGetDebugMessageLog(input_count input_bufSize input_sources input_types input_ids input_severities input_lengths input_messageLog)
@@ -642,9 +642,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_84a649ea6bd4eebf).
 
-- [`image\gpu\glGetDebugMessageLogAMD`](../../docs/core_catalog/bindings/image.lm2#L37867)
+- [`image\gpu\glGetDebugMessageLogAMD`](../../docs/core_catalog/bindings/image.lm2#L41491)
 
-  **Call shape [`glGetDebugMessageLogAMD`](../../docs/core_catalog/bindings/image.lm2#L37867):**
+  **Call shape [`glGetDebugMessageLogAMD`](../../docs/core_catalog/bindings/image.lm2#L41491):**
 
   ```lm2
   image\gpu\sdl\glGetDebugMessageLogAMD(input_count input_bufSize input_categories input_severities input_ids input_lengths input_message)
@@ -652,13 +652,13 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5720)
+  Source: [SDL_opengl_glext.h:5720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5720) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ebb4fbb669750fe).
 
-- [`image\gpu\glGetDebugMessageLogARB`](../../docs/core_catalog/bindings/image.lm2#L37822)
+- [`image\gpu\glGetDebugMessageLogARB`](../../docs/core_catalog/bindings/image.lm2#L41445)
 
-  **Call shape [`glGetDebugMessageLogARB`](../../docs/core_catalog/bindings/image.lm2#L37822):**
+  **Call shape [`glGetDebugMessageLogARB`](../../docs/core_catalog/bindings/image.lm2#L41445):**
 
   ```lm2
   image\gpu\sdl\glGetDebugMessageLogARB(input_count input_bufSize input_sources input_types input_ids input_severities input_lengths input_messageLog)
@@ -670,9 +670,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8c1326e68d11e15a).
 
-- [`image\gpu\glGetDebugMessageLogKHR`](../../docs/core_catalog/bindings/image.lm2#L37845)
+- [`image\gpu\glGetDebugMessageLogKHR`](../../docs/core_catalog/bindings/image.lm2#L41469)
 
-  **Call shape [`glGetDebugMessageLogKHR`](../../docs/core_catalog/bindings/image.lm2#L37845):**
+  **Call shape [`glGetDebugMessageLogKHR`](../../docs/core_catalog/bindings/image.lm2#L41469):**
 
   ```lm2
   image\gpu\sdl\glGetDebugMessageLogKHR(input_count input_bufSize input_sources input_types input_ids input_severities input_lengths input_messageLog)
@@ -684,9 +684,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e2144c92a8341c85).
 
-- [`image\gpu\glGetError`](../../docs/core_catalog/bindings/image.lm2#L44101)
+- [`image\gpu\glGetError`](../../docs/core_catalog/bindings/image.lm2#L48547)
 
-  **Call shape [`glGetError`](../../docs/core_catalog/bindings/image.lm2#L44101):**
+  **Call shape [`glGetError`](../../docs/core_catalog/bindings/image.lm2#L48547):**
 
   ```lm2
   image\gpu\sdl\glGetError()
@@ -698,9 +698,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0bd5ca52e65cd25b).
 
-- [`image\gpu\sgl_context_error`](../../docs/core_catalog/bindings/image.lm2#L52137)
+- [`image\gpu\sgl_context_error`](../../docs/core_catalog/bindings/image.lm2#L61676)
 
-  **Call shape [`sgl_context_error`](../../docs/core_catalog/bindings/image.lm2#L52137):**
+  **Call shape [`sgl_context_error`](../../docs/core_catalog/bindings/image.lm2#L61676):**
 
   ```lm2
   image\gpu\sokol\sgl_context_error(input_ctx)
@@ -712,9 +712,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e63e39ccee0d5ee3).
 
-- [`image\gpu\sgl_error`](../../docs/core_catalog/bindings/image.lm2#L54368)
+- [`image\gpu\sgl_error`](../../docs/core_catalog/bindings/image.lm2#L59326)
 
-  **Call shape [`sgl_error`](../../docs/core_catalog/bindings/image.lm2#L54368):**
+  **Call shape [`sgl_error`](../../docs/core_catalog/bindings/image.lm2#L59326):**
 
   ```lm2
   image\gpu\sokol\sgl_error()
@@ -726,11 +726,11 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_3153398117d01318).
 
-- [`image\gpu\slog_func`](../../docs/core_catalog/bindings/image.lm2#L52960)
+- [`image\gpu\slog_func`](../../docs/core_catalog/bindings/image.lm2#L57782)
 
   Plug this function into the 'logger.func' struct item when initializing any of the sokol headers. For instance for sokol_audio.h it would look like this:
 
-  **Call shape [`slog_func`](../../docs/core_catalog/bindings/image.lm2#L52960):**
+  **Call shape [`slog_func`](../../docs/core_catalog/bindings/image.lm2#L57782):**
 
   ```lm2
   image\gpu\sokol\slog_func(input_tag input_log_level input_log_item input_message input_line_nr input_filename input_user_data)
@@ -753,13 +753,13 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 | `driverControl`, `driverControls`, `num`, `size` | Driver-control ID or output list, capacity and returned count. |
 | `driverControlString`, `bufSize`, `length` | Control-description buffer, capacity and returned string length. |
 
-- [`image\gpu\GetGPUDriver`](../../docs/core_catalog/bindings/image.lm2#L9324)
+- [`image\gpu\GetGPUDriver`](../../docs/core_catalog/bindings/image.lm2#L11120)
 
   Get the name of a built in GPU driver.
 
   **Result:** the name of the GPU driver with the given **index**.
 
-  **Call shape [`SDL_GetGPUDriver`](../../docs/core_catalog/bindings/image.lm2#L9324):**
+  **Call shape [`SDL_GetGPUDriver`](../../docs/core_catalog/bindings/image.lm2#L11120):**
 
   ```lm2
   image\gpu\sdl\GetGPUDriver(input_index)
@@ -771,13 +771,13 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b11dee73f3ca112e).
 
-- [`image\gpu\GetNumGPUDrivers`](../../docs/core_catalog/bindings/image.lm2#L44423)
+- [`image\gpu\GetNumGPUDrivers`](../../docs/core_catalog/bindings/image.lm2#L48880)
 
   Get the number of GPU drivers compiled into SDL.
 
   **Result:** the number of built in GPU drivers.
 
-  **Call shape [`SDL_GetNumGPUDrivers`](../../docs/core_catalog/bindings/image.lm2#L44423):**
+  **Call shape [`SDL_GetNumGPUDrivers`](../../docs/core_catalog/bindings/image.lm2#L48880):**
 
   ```lm2
   image\gpu\sdl\GetNumGPUDrivers()
@@ -789,13 +789,13 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_30764ace3500210b).
 
-- [`image\gpu\GetNumRenderDrivers`](../../docs/core_catalog/bindings/image.lm2#L44430)
+- [`image\gpu\GetNumRenderDrivers`](../../docs/core_catalog/bindings/image.lm2#L48887)
 
   Get the number of 2D rendering drivers available for the current display.
 
   **Result:** the number of built in render drivers.
 
-  **Call shape [`SDL_GetNumRenderDrivers`](../../docs/core_catalog/bindings/image.lm2#L44430):**
+  **Call shape [`SDL_GetNumRenderDrivers`](../../docs/core_catalog/bindings/image.lm2#L48887):**
 
   ```lm2
   image\gpu\sdl\GetNumRenderDrivers()
@@ -807,14 +807,14 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_91a2ffae1ecc01b5).
 
-- [`image\gpu\GetRenderDriver`](../../docs/core_catalog/bindings/image.lm2#L9331)
+- [`image\gpu\GetRenderDriver`](../../docs/core_catalog/bindings/image.lm2#L11127)
 
   Use this function to get the name of a built in 2D rendering driver.
 
   **Result:** the name of the rendering driver at the requested index, or NULL
   if an invalid index was specified.
 
-  **Call shape [`SDL_GetRenderDriver`](../../docs/core_catalog/bindings/image.lm2#L9331):**
+  **Call shape [`SDL_GetRenderDriver`](../../docs/core_catalog/bindings/image.lm2#L11127):**
 
   ```lm2
   image\gpu\sdl\GetRenderDriver(input_index)
@@ -826,9 +826,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c7aca7f490b0227d).
 
-- [`image\gpu\glDisableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L6568)
+- [`image\gpu\glDisableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L8527)
 
-  **Call shape [`glDisableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L6568):**
+  **Call shape [`glDisableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L8527):**
 
   ```lm2
   image\gpu\sdl\glDisableDriverControlQCOM(input_driverControl)
@@ -840,9 +840,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a8a8034f3eb4d2ef).
 
-- [`image\gpu\glEnableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L6573)
+- [`image\gpu\glEnableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L8532)
 
-  **Call shape [`glEnableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L6573):**
+  **Call shape [`glEnableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L8532):**
 
   ```lm2
   image\gpu\sdl\glEnableDriverControlQCOM(input_driverControl)
@@ -854,9 +854,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5fea27627aa57b98).
 
-- [`image\gpu\glGetDriverControlStringQCOM`](../../docs/core_catalog/bindings/image.lm2#L37883)
+- [`image\gpu\glGetDriverControlStringQCOM`](../../docs/core_catalog/bindings/image.lm2#L41507)
 
-  **Call shape [`glGetDriverControlStringQCOM`](../../docs/core_catalog/bindings/image.lm2#L37883):**
+  **Call shape [`glGetDriverControlStringQCOM`](../../docs/core_catalog/bindings/image.lm2#L41507):**
 
   ```lm2
   image\gpu\sdl\glGetDriverControlStringQCOM(input_driverControl input_bufSize input_length input_driverControlString)
@@ -868,9 +868,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_596aa07deae38a24).
 
-- [`image\gpu\glGetDriverControlsQCOM`](../../docs/core_catalog/bindings/image.lm2#L41626)
+- [`image\gpu\glGetDriverControlsQCOM`](../../docs/core_catalog/bindings/image.lm2#L45854)
 
-  **Call shape [`glGetDriverControlsQCOM`](../../docs/core_catalog/bindings/image.lm2#L41626):**
+  **Call shape [`glGetDriverControlsQCOM`](../../docs/core_catalog/bindings/image.lm2#L45854):**
 
   ```lm2
   image\gpu\sdl\glGetDriverControlsQCOM(input_num input_size input_driverControls)
@@ -882,9 +882,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e8bb992ef73f403d).
 
-- [`image\gpu\glGetString`](../../docs/core_catalog/bindings/image.lm2#L3565)
+- [`image\gpu\glGetString`](../../docs/core_catalog/bindings/image.lm2#L5081)
 
-  **Call shape [`glGetString`](../../docs/core_catalog/bindings/image.lm2#L3565):**
+  **Call shape [`glGetString`](../../docs/core_catalog/bindings/image.lm2#L5081):**
 
   ```lm2
   image\gpu\sdl\glGetString(input_name)
@@ -896,9 +896,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5005b01d03aca8f1).
 
-- [`image\gpu\glGetStringi`](../../docs/core_catalog/bindings/image.lm2#L20769)
+- [`image\gpu\glGetStringi`](../../docs/core_catalog/bindings/image.lm2#L23927)
 
-  **Call shape [`glGetStringi`](../../docs/core_catalog/bindings/image.lm2#L20769):**
+  **Call shape [`glGetStringi`](../../docs/core_catalog/bindings/image.lm2#L23927):**
 
   ```lm2
   image\gpu\sdl\glGetStringi(input_name input_index)
@@ -919,11 +919,11 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 | --- | --- |
 | `device`, `buffer`, `text` | SDL device, its buffer and debug name assigned to the buffer. |
 
-- [`image\gpu\SetGPUBufferName`](../../docs/core_catalog/bindings/image.lm2#L42244)
+- [`image\gpu\SetGPUBufferName`](../../docs/core_catalog/bindings/image.lm2#L46371)
 
   Sets an arbitrary string constant to label a buffer.
 
-  **Call shape [`SDL_SetGPUBufferName`](../../docs/core_catalog/bindings/image.lm2#L42244):**
+  **Call shape [`SDL_SetGPUBufferName`](../../docs/core_catalog/bindings/image.lm2#L46371):**
 
   ```lm2
   image\gpu\sdl\SetGPUBufferName(input_device input_buffer input_text)
@@ -942,9 +942,9 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 No arguments: sg_isvalid reports whether the current Sokol graphics subsystem is initialized.
 
-- [`image\gpu\sg_isvalid`](../../docs/core_catalog/bindings/image.lm2#L53967)
+- [`image\gpu\sg_isvalid`](../../docs/core_catalog/bindings/image.lm2#L59054)
 
-  **Call shape [`sg_isvalid`](../../docs/core_catalog/bindings/image.lm2#L53967):**
+  **Call shape [`sg_isvalid`](../../docs/core_catalog/bindings/image.lm2#L59054):**
 
   ```lm2
   image\gpu\sokol\sg_isvalid()

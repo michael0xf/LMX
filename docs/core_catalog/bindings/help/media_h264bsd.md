@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.i32` | — |
+| `a` | `i32` | — |
+
+**LMX result type:** `i32`.
 
 ```c
 i32 abs ( i32 a )
@@ -21,7 +23,7 @@ i32 abs ( i32 a )
 
 **Native result:** `i32`.
 
-**Call shape [`abs`](../video.lm2#L16):**
+**Call shape [`abs`](../video.lm2#L96):**
 
 ```lm2
 video\h264bsd\abs(input_a)
@@ -41,9 +43,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.i32` | — |
-| `y` | `c.i32` | — |
-| `z` | `c.i32` | — |
+| `x` | `i32` | — |
+| `y` | `i32` | — |
+| `z` | `i32` | — |
+
+**LMX result type:** `i32`.
 
 ```c
 i32 clip ( i32 x , i32 y , i32 z )
@@ -51,7 +55,7 @@ i32 clip ( i32 x , i32 y , i32 z )
 
 **Native result:** `i32`.
 
-**Call shape [`clip`](../video.lm2#L29):**
+**Call shape [`clip`](../video.lm2#L109):**
 
 ```lm2
 video\h264bsd\clip(input_x input_y input_z)
@@ -71,9 +75,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `ppsId` | `c.u32` | — |
-| `isIdr` | `c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `ppsId` | `u32` | — |
+| `isIdr` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdActivateParamSets ( storage_t * pStorage , u32 ppsId , u32 isIdr )
@@ -110,7 +116,7 @@ MEMORY_ALLOCATION_ERROR     failure in memory allocation
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdActivateParamSets`](../video.lm2#L644):**
+**Call shape [`h264bsdActivateParamSets`](../video.lm2#L838):**
 
 ```lm2
 video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
@@ -127,6 +133,8 @@ Source: [h264bsd_storage.c:265](https://github.com/oneam/h264bsd/blob/42bcb5d753
 ### Arguments
 
 The C declaration does not specify an argument prototype.
+
+**LMX result type:** `@storage_t`.
 
 ```c
 storage_t * h264bsdAlloc ( )
@@ -148,7 +156,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | — |
+
+**LMX result type:** `@u8`.
 
 ```c
 u8 * h264bsdAllocateDpbImage ( dpbStorage_t * dpb )
@@ -167,7 +177,7 @@ positions for decoding of current picture
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdAllocateDpbImage`](../video.lm2#L1596):**
+**Call shape [`h264bsdAllocateDpbImage`](../video.lm2#L1734):**
 
 ```lm2
 video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
@@ -185,10 +195,12 @@ Source: [h264bsd_dpb.c:863](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `@c.strmData_t` | — |
-| `nuNext` | `@c.nalUnit_t` | — |
-| `storage` | `@c.storage_t` | — |
-| `accessUnitBoundaryFlag` | `@c.u32` | — |
+| `strm` | `@strmData_t` | — |
+| `nuNext` | `@nalUnit_t` | — |
+| `storage` | `@storage_t` | — |
+| `accessUnitBoundaryFlag` | `@u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdCheckAccessUnitBoundary ( strmData_t * strm , nalUnit_t * nuNext , storage_t * storage , u32 * accessUnitBoundaryFlag )
@@ -228,7 +240,7 @@ PARAM_SET_ERROR     invalid param set usage
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckAccessUnitBoundary`](../video.lm2#L957):**
+**Call shape [`h264bsdCheckAccessUnitBoundary`](../video.lm2#L928):**
 
 ```lm2
 video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
@@ -246,11 +258,13 @@ Source: [h264bsd_storage.c:591](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
-| `nalUnitType` | `c.nalUnitType_e` | — |
-| `picOrderPresentFlag` | `c.u32` | — |
-| `deltaPicOrderCnt` | `@c.i32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `nalUnitType` | `nalUnitType_e` | — |
+| `picOrderPresentFlag` | `u32` | — |
+| `deltaPicOrderCnt` | `@i32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdCheckDeltaPicOrderCnt ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , u32 picOrderPresentFlag , i32 * deltaPicOrderCnt )
@@ -281,7 +295,7 @@ HANTRO_NOK              invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckDeltaPicOrderCnt`](../video.lm2#L1008):**
+**Call shape [`h264bsdCheckDeltaPicOrderCnt`](../video.lm2#L1017):**
 
 ```lm2
 video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
@@ -299,10 +313,12 @@ Source: [h264bsd_slice_header.c:1132](https://github.com/oneam/h264bsd/blob/42bc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
-| `nalUnitType` | `c.nalUnitType_e` | — |
-| `deltaPicOrderCntBottom` | `@c.i32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `nalUnitType` | `nalUnitType_e` | — |
+| `deltaPicOrderCntBottom` | `@i32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdCheckDeltaPicOrderCntBottom ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , i32 * deltaPicOrderCntBottom )
@@ -331,7 +347,7 @@ HANTRO_NOK      invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckDeltaPicOrderCntBottom`](../video.lm2#L1027):**
+**Call shape [`h264bsdCheckDeltaPicOrderCntBottom`](../video.lm2#L977):**
 
 ```lm2
 video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
@@ -349,9 +365,11 @@ Source: [h264bsd_slice_header.c:1027](https://github.com/oneam/h264bsd/blob/42bc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `maxFrameNum` | `c.u32` | — |
-| `frameNum` | `@c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `maxFrameNum` | `u32` | — |
+| `frameNum` | `@u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdCheckFrameNum ( strmData_t * pStrmData , u32 maxFrameNum , u32 * frameNum )
@@ -379,7 +397,7 @@ HANTRO_NOK      invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckFrameNum`](../video.lm2#L867):**
+**Call shape [`h264bsdCheckFrameNum`](../video.lm2#L1232):**
 
 ```lm2
 video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
@@ -397,10 +415,12 @@ Source: [h264bsd_slice_header.c:768](https://github.com/oneam/h264bsd/blob/42bcb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
-| `frameNum` | `c.u32` | — |
-| `isRefPic` | `c.u32` | — |
-| `gapsAllowed` | `c.u32` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `frameNum` | `u32` | — |
+| `isRefPic` | `u32` | — |
+| `gapsAllowed` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdCheckGapsInFrameNum ( dpbStorage_t * dpb , u32 frameNum , u32 isRefPic , u32 gapsAllowed )
@@ -434,7 +454,7 @@ a reference picture
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckGapsInFrameNum`](../video.lm2#L200):**
+**Call shape [`h264bsdCheckGapsInFrameNum`](../video.lm2#L277):**
 
 ```lm2
 video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
@@ -452,10 +472,12 @@ Source: [h264bsd_dpb.c:1216](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `maxFrameNum` | `c.u32` | — |
-| `nalUnitType` | `c.nalUnitType_e` | — |
-| `idrPicId` | `@c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `maxFrameNum` | `u32` | — |
+| `nalUnitType` | `nalUnitType_e` | — |
+| `idrPicId` | `@u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdCheckIdrPicId ( strmData_t * pStrmData , u32 maxFrameNum , nalUnitType_e nalUnitType , u32 * idrPicId )
@@ -484,7 +506,7 @@ HANTRO_NOK      invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckIdrPicId`](../video.lm2#L850):**
+**Call shape [`h264bsdCheckIdrPicId`](../video.lm2#L1215):**
 
 ```lm2
 video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
@@ -502,10 +524,12 @@ Source: [h264bsd_slice_header.c:842](https://github.com/oneam/h264bsd/blob/42bcb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
-| `nalUnitType` | `c.nalUnitType_e` | — |
-| `picOrderCntLsb` | `@c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `nalUnitType` | `nalUnitType_e` | — |
+| `picOrderCntLsb` | `@u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdCheckPicOrderCntLsb ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , u32 * picOrderCntLsb )
@@ -534,7 +558,7 @@ HANTRO_NOK      invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckPicOrderCntLsb`](../video.lm2#L1046):**
+**Call shape [`h264bsdCheckPicOrderCntLsb`](../video.lm2#L996):**
 
 ```lm2
 video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
@@ -552,8 +576,10 @@ Source: [h264bsd_slice_header.c:927](https://github.com/oneam/h264bsd/blob/42bcb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `ppsId` | `@c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `ppsId` | `@u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdCheckPpsId ( strmData_t * pStrmData , u32 * ppsId )
@@ -580,7 +606,7 @@ HANTRO_NOK      invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckPpsId`](../video.lm2#L1139):**
+**Call shape [`h264bsdCheckPpsId`](../video.lm2#L1110):**
 
 ```lm2
 video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
@@ -598,11 +624,13 @@ Source: [h264bsd_slice_header.c:709](https://github.com/oneam/h264bsd/blob/42bcb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `noOutputOfPriorPicsFlag` | `@c.u32` | — |
-| `pStrmData` | `c.lmx_media_h264bsd_readonly_strmData_t_2afada3e0c` | — |
-| `pSeqParamSet` | `c.lmx_media_h264bsd_readonly_seqParamSet_t_3352924985` | — |
-| `pPicParamSet` | `c.lmx_media_h264bsd_readonly_picParamSet_t_fd5f30836e` | — |
-| `nalUnitType` | `c.nalUnitType_e` | — |
+| `noOutputOfPriorPicsFlag` | `@u32` | — |
+| `pStrmData` | `@const_strmData_t` | — |
+| `pSeqParamSet` | `@const_seqParamSet_t` | — |
+| `pPicParamSet` | `@const_picParamSet_t` | — |
+| `nalUnitType` | `nalUnitType_e` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdCheckPriorPicsFlag ( u32 * noOutputOfPriorPicsFlag , const strmData_t * pStrmData , const seqParamSet_t * pSeqParamSet , const picParamSet_t * pPicParamSet , nalUnitType_e nalUnitType )
@@ -612,7 +640,7 @@ lint -e715 disable lint info nalUnitType not referenced
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdCheckPriorPicsFlag`](../video.lm2#L1220):**
+**Call shape [`h264bsdCheckPriorPicsFlag`](../video.lm2#L1251):**
 
 ```lm2
 video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
@@ -630,11 +658,13 @@ Source: [h264bsd_slice_header.c:1399](https://github.com/oneam/h264bsd/blob/42bc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
-| `pPicParamSet` | `@c.picParamSet_t` | — |
-| `nalUnitType` | `c.nalUnitType_e` | — |
-| `redundantPicCnt` | `@c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `pPicParamSet` | `@picParamSet_t` | — |
+| `nalUnitType` | `nalUnitType_e` | — |
+| `redundantPicCnt` | `@u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdCheckRedundantPicCnt ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , picParamSet_t * pPicParamSet , nalUnitType_e nalUnitType , u32 * redundantPicCnt )
@@ -664,7 +694,7 @@ HANTRO_NOK      invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckRedundantPicCnt`](../video.lm2#L1067):**
+**Call shape [`h264bsdCheckRedundantPicCnt`](../video.lm2#L1038):**
 
 ```lm2
 video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
@@ -682,7 +712,9 @@ Source: [h264bsd_slice_header.c:1237](https://github.com/oneam/h264bsd/blob/42bc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdCheckValidParamSets ( storage_t * pStorage )
@@ -703,7 +735,7 @@ pStorage    pointer to storage structure
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckValidParamSets`](../video.lm2#L1659):**
+**Call shape [`h264bsdCheckValidParamSets`](../video.lm2#L1797):**
 
 ```lm2
 video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
@@ -721,8 +753,10 @@ Source: [h264bsd_decoder.c:847](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMbLayer` | `@c.macroblockLayer_t` | — |
-| `size` | `c.u32` | — |
+| `pMbLayer` | `@macroblockLayer_t` | — |
+| `size` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdClearMbLayer ( macroblockLayer_t * pMbLayer , u32 size )
@@ -730,7 +764,7 @@ u32 h264bsdClearMbLayer ( macroblockLayer_t * pMbLayer , u32 size )
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdClearMbLayer`](../video.lm2#L402):**
+**Call shape [`h264bsdClearMbLayer`](../video.lm2#L433):**
 
 ```lm2
 video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
@@ -750,8 +784,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSps1` | `@c.seqParamSet_t` | — |
-| `pSps2` | `@c.seqParamSet_t` | — |
+| `pSps1` | `@seqParamSet_t` | — |
+| `pSps2` | `@seqParamSet_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdCompareSeqParamSets ( seqParamSet_t * pSps1 , seqParamSet_t * pSps2 )
@@ -776,7 +812,7 @@ Outputs:
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdCompareSeqParamSets`](../video.lm2#L1646):**
+**Call shape [`h264bsdCompareSeqParamSets`](../video.lm2#L1784):**
 
 ```lm2
 video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
@@ -794,8 +830,8 @@ Source: [h264bsd_seq_param_set.c:492](https://github.com/oneam/h264bsd/blob/42bc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `sliceGroupChangeCycle` | `c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `sliceGroupChangeCycle` | `u32` | — |
 
 ```c
 void h264bsdComputeSliceGroupMap ( storage_t * pStorage , u32 sliceGroupChangeCycle )
@@ -820,7 +856,7 @@ none
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdComputeSliceGroupMap`](../video.lm2#L626):**
+**Call shape [`h264bsdComputeSliceGroupMap`](../video.lm2#L820):**
 
 ```lm2
 video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
@@ -838,9 +874,11 @@ Source: [h264bsd_storage.c:556](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `currImage` | `@c.image_t` | — |
-| `sliceType` | `c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `currImage` | `@image_t` | — |
+| `sliceType` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdConceal ( storage_t * pStorage , image_t * currImage , u32 sliceType )
@@ -908,7 +946,7 @@ currImage       concealed macroblocks will be written here
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdConceal`](../video.lm2#L660):**
+**Call shape [`h264bsdConceal`](../video.lm2#L635):**
 
 ```lm2
 video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
@@ -926,10 +964,10 @@ Source: [h264bsd_conceal.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `data` | `@c.u8` | — |
-| `pOutput` | `@c.u32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `data` | `@u8` | — |
+| `pOutput` | `@u32` | — |
 
 ```c
 void h264bsdConvertToBGRA ( u32 width , u32 height , u8 * data , u32 * pOutput )
@@ -959,7 +997,7 @@ pOutput     pointer to the buffer where the BGRA data will be written
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdConvertToBGRA`](../video.lm2#L145):**
+**Call shape [`h264bsdConvertToBGRA`](../video.lm2#L1619):**
 
 ```lm2
 video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
@@ -977,10 +1015,10 @@ Source: [h264bsd_decoder.c:1219](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `data` | `@c.u8` | — |
-| `pOutput` | `@c.u32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `data` | `@u8` | — |
+| `pOutput` | `@u32` | — |
 
 ```c
 void h264bsdConvertToRGBA ( u32 width , u32 height , u8 * data , u32 * pOutput )
@@ -1010,7 +1048,7 @@ pOutput     pointer to the buffer where the RGBA data will be written
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdConvertToRGBA`](../video.lm2#L155):**
+**Call shape [`h264bsdConvertToRGBA`](../video.lm2#L1629):**
 
 ```lm2
 video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
@@ -1028,10 +1066,10 @@ Source: [h264bsd_decoder.c:1138](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `data` | `@c.u8` | — |
-| `pOutput` | `@c.u32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `data` | `@u8` | — |
+| `pOutput` | `@u32` | — |
 
 ```c
 void h264bsdConvertToYCbCrA ( u32 width , u32 height , u8 * data , u32 * pOutput )
@@ -1060,7 +1098,7 @@ pOutput     pointer to the buffer where the YCbCrA data will be written
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdConvertToYCbCrA`](../video.lm2#L165):**
+**Call shape [`h264bsdConvertToYCbCrA`](../video.lm2#L1639):**
 
 ```lm2
 video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
@@ -1078,8 +1116,10 @@ Source: [h264bsd_decoder.c:1300](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.u32` | — |
-| `length` | `c.u32` | — |
+| `value` | `u32` | — |
+| `length` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdCountLeadingZeros ( u32 value , u32 length )
@@ -1104,7 +1144,7 @@ none
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCountLeadingZeros`](../video.lm2#L128):**
+**Call shape [`h264bsdCountLeadingZeros`](../video.lm2#L2088):**
 
 ```lm2
 video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
@@ -1122,12 +1162,12 @@ Source: [h264bsd_util.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `croppingFlag` | `@c.u32` | — |
-| `left` | `@c.u32` | — |
-| `width` | `@c.u32` | — |
-| `top` | `@c.u32` | — |
-| `height` | `@c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `croppingFlag` | `@u32` | — |
+| `left` | `@u32` | — |
+| `width` | `@u32` | — |
+| `top` | `@u32` | — |
+| `height` | `@u32` | — |
 
 ```c
 void h264bsdCroppingParams ( storage_t * pStorage , u32 * croppingFlag , u32 * left , u32 * width , u32 * top , u32 * height )
@@ -1155,7 +1195,7 @@ height          height of the image after cropping is stored here
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCroppingParams`](../video.lm2#L784):**
+**Call shape [`h264bsdCroppingParams`](../video.lm2#L759):**
 
 ```lm2
 video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
@@ -1173,11 +1213,13 @@ Source: [h264bsd_decoder.c:947](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `byteStrm` | `@c.u8` | — |
-| `len` | `c.u32` | — |
-| `picId` | `c.u32` | — |
-| `readBytes` | `@c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `byteStrm` | `@u8` | — |
+| `len` | `u32` | — |
+| `picId` | `u32` | — |
+| `readBytes` | `@u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdDecode ( storage_t * pStorage , u8 * byteStrm , u32 len , u32 picId , u32 * readBytes )
@@ -1219,7 +1261,7 @@ activate param sets
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecode`](../video.lm2#L807):**
+**Call shape [`h264bsdDecode`](../video.lm2#L782):**
 
 ```lm2
 video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
@@ -1237,9 +1279,11 @@ Source: [h264bsd_decoder.c:115](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `value` | `@c.u32` | — |
-| `isIntra` | `c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `value` | `@u32` | — |
+| `isIntra` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdDecodeExpGolombMapped ( strmData_t * pStrmData , u32 * value , u32 isIntra )
@@ -1268,7 +1312,7 @@ HANTRO_NOK      failure, no valid code word found
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeExpGolombMapped`](../video.lm2#L1186):**
+**Call shape [`h264bsdDecodeExpGolombMapped`](../video.lm2#L1157):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
@@ -1286,8 +1330,10 @@ Source: [h264bsd_vlc.c:278](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `value` | `@c.i32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `value` | `@i32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdDecodeExpGolombSigned ( strmData_t * pStrmData , i32 * value )
@@ -1321,7 +1367,7 @@ HANTRO_NOK      failure, no valid code word found
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeExpGolombSigned`](../video.lm2#L882):**
+**Call shape [`h264bsdDecodeExpGolombSigned`](../video.lm2#L853):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
@@ -1339,9 +1385,11 @@ Source: [h264bsd_vlc.c:203](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `value` | `@c.u32` | — |
-| `greaterThanOne` | `c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `value` | `@u32` | — |
+| `greaterThanOne` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdDecodeExpGolombTruncated ( strmData_t * pStrmData , u32 * value , u32 greaterThanOne )
@@ -1378,7 +1426,7 @@ HANTRO_NOK      failure, no valid code word found
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeExpGolombTruncated`](../video.lm2#L1170):**
+**Call shape [`h264bsdDecodeExpGolombTruncated`](../video.lm2#L1141):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
@@ -1396,8 +1444,10 @@ Source: [h264bsd_vlc.c:333](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `value` | `@c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `value` | `@u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdDecodeExpGolombUnsigned ( strmData_t * pStrmData , u32 * value )
@@ -1436,7 +1486,7 @@ with BIG_CODE_NUM
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeExpGolombUnsigned`](../video.lm2#L1153):**
+**Call shape [`h264bsdDecodeExpGolombUnsigned`](../video.lm2#L1124):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
@@ -1454,14 +1504,16 @@ Source: [h264bsd_vlc.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `pMbLayer` | `@c.macroblockLayer_t` | — |
-| `currImage` | `@c.image_t` | — |
-| `dpb` | `@c.dpbStorage_t` | — |
-| `qpY` | `@c.i32` | — |
-| `mbNum` | `c.u32` | — |
-| `constrainedIntraPredFlag` | `c.u32` | — |
-| `data` | `@c.u8` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `pMbLayer` | `@macroblockLayer_t` | — |
+| `currImage` | `@image_t` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `qpY` | `@i32` | — |
+| `mbNum` | `u32` | — |
+| `constrainedIntraPredFlag` | `u32` | — |
+| `data` | `@u8` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdDecodeMacroblock ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer , image_t * currImage , dpbStorage_t * dpb , i32 * qpY , u32 mbNum , u32 constrainedIntraPredFlag , u8 * data )
@@ -1493,7 +1545,7 @@ HANTRO_NOK    error in macroblock decoding
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeMacroblock`](../video.lm2#L505):**
+**Call shape [`h264bsdDecodeMacroblock`](../video.lm2#L498):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
@@ -1511,11 +1563,13 @@ Source: [h264bsd_macroblock_layer.c:938](https://github.com/oneam/h264bsd/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pMbLayer` | `@c.macroblockLayer_t` | — |
-| `pMb` | `@c.mbStorage_t` | — |
-| `sliceType` | `c.u32` | — |
-| `numRefIdxActive` | `c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pMbLayer` | `@macroblockLayer_t` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `sliceType` | `u32` | — |
+| `numRefIdxActive` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdDecodeMacroblockLayer ( strmData_t * pStrmData , macroblockLayer_t * pMbLayer , mbStorage_t * pMb , u32 sliceType , u32 numRefIdxActive )
@@ -1542,7 +1596,7 @@ HANTRO_NOK        end of stream or error in stream
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeMacroblockLayer`](../video.lm2#L923):**
+**Call shape [`h264bsdDecodeMacroblockLayer`](../video.lm2#L894):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
@@ -1560,8 +1614,10 @@ Source: [h264bsd_macroblock_layer.c:112](https://github.com/oneam/h264bsd/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pNalUnit` | `@c.nalUnit_t` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pNalUnit` | `@nalUnit_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdDecodeNalUnit ( strmData_t * pStrmData , nalUnit_t * pNalUnit )
@@ -1585,7 +1641,7 @@ HANTRO_NOK      invalid NAL unit header information
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeNalUnit`](../video.lm2#L938):**
+**Call shape [`h264bsdDecodeNalUnit`](../video.lm2#L909):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
@@ -1603,10 +1659,12 @@ Source: [h264bsd_nal_unit.c:50](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `poc` | `@c.pocStorage_t` | — |
-| `sps` | `@c.seqParamSet_t` | — |
-| `sliceHeader` | `@c.sliceHeader_t` | — |
-| `pNalUnit` | `@c.nalUnit_t` | — |
+| `poc` | `@pocStorage_t` | — |
+| `sps` | `@seqParamSet_t` | — |
+| `sliceHeader` | `@sliceHeader_t` | — |
+| `pNalUnit` | `@nalUnit_t` | — |
+
+**LMX result type:** `i32`.
 
 ```c
 i32 h264bsdDecodePicOrderCnt ( pocStorage_t * poc , seqParamSet_t * sps , sliceHeader_t * sliceHeader , nalUnit_t * pNalUnit )
@@ -1641,7 +1699,7 @@ poc         results stored here for computation of next POC
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodePicOrderCnt`](../video.lm2#L588):**
+**Call shape [`h264bsdDecodePicOrderCnt`](../video.lm2#L619):**
 
 ```lm2
 video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
@@ -1659,8 +1717,10 @@ Source: [h264bsd_pic_order_cnt.c:50](https://github.com/oneam/h264bsd/blob/42bcb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pPicParamSet` | `@c.picParamSet_t` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pPicParamSet` | `@picParamSet_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdDecodePicParamSet ( strmData_t * pStrmData , picParamSet_t * pPicParamSet )
@@ -1695,7 +1755,7 @@ MEMORY_ALLOCATION_ERROR for memory allocation failure
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodePicParamSet`](../video.lm2#L972):**
+**Call shape [`h264bsdDecodePicParamSet`](../video.lm2#L943):**
 
 ```lm2
 video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
@@ -1713,10 +1773,12 @@ Source: [h264bsd_pic_param_set.c:59](https://github.com/oneam/h264bsd/blob/42bcb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `coeffLevel` | `@c.i32` | — |
-| `nc` | `c.i32` | — |
-| `maxNumCoeff` | `c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `coeffLevel` | `@i32` | — |
+| `nc` | `i32` | — |
+| `maxNumCoeff` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdDecodeResidualBlockCavlc ( strmData_t * pStrmData , i32 * coeffLevel , i32 nc , u32 maxNumCoeff )
@@ -1746,7 +1808,7 @@ HANTRO_NOK            end of stream or error in stream
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeResidualBlockCavlc`](../video.lm2#L902):**
+**Call shape [`h264bsdDecodeResidualBlockCavlc`](../video.lm2#L873):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
@@ -1764,10 +1826,12 @@ Source: [h264bsd_cavlc.c:724](https://github.com/oneam/h264bsd/blob/42bcb5d753ad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
-| `pSeiMessage` | `@c.seiMessage_t` | — |
-| `numSliceGroups` | `c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `pSeiMessage` | `@seiMessage_t` | — |
+| `numSliceGroups` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdDecodeSeiMessage ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , seiMessage_t * pSeiMessage , u32 numSliceGroups )
@@ -1788,7 +1852,7 @@ Outputs:
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdDecodeSeiMessage`](../video.lm2#L1084):**
+**Call shape [`h264bsdDecodeSeiMessage`](../video.lm2#L1055):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
@@ -1806,8 +1870,10 @@ Source: [h264bsd_sei.c:166](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdDecodeSeqParamSet ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet )
@@ -1836,7 +1902,7 @@ MEMORY_ALLOCATION_ERROR for memory allocation failure
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeSeqParamSet`](../video.lm2#L987):**
+**Call shape [`h264bsdDecodeSeqParamSet`](../video.lm2#L958):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
@@ -1854,10 +1920,12 @@ Source: [h264bsd_seq_param_set.c:60](https://github.com/oneam/h264bsd/blob/42bcb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pStorage` | `@c.storage_t` | — |
-| `currImage` | `@c.image_t` | — |
-| `pSliceHeader` | `@c.sliceHeader_t` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pStorage` | `@storage_t` | — |
+| `currImage` | `@image_t` | — |
+| `pSliceHeader` | `@sliceHeader_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdDecodeSliceData ( strmData_t * pStrmData , storage_t * pStorage , image_t * currImage , sliceHeader_t * pSliceHeader )
@@ -1892,7 +1960,7 @@ HANTRO_NOK      invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeSliceData`](../video.lm2#L1124):**
+**Call shape [`h264bsdDecodeSliceData`](../video.lm2#L1095):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
@@ -1910,11 +1978,11 @@ Source: [h264bsd_slice_data.c:56](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `@c.u32` | — |
-| `pps` | `@c.picParamSet_t` | — |
-| `sliceGroupChangeCycle` | `c.u32` | — |
-| `picWidth` | `c.u32` | — |
-| `picHeight` | `c.u32` | — |
+| `map` | `@u32` | — |
+| `pps` | `@picParamSet_t` | — |
+| `sliceGroupChangeCycle` | `u32` | — |
+| `picWidth` | `u32` | — |
+| `picHeight` | `u32` | — |
 
 ```c
 void h264bsdDecodeSliceGroupMap ( u32 * map , picParamSet_t * pps , u32 sliceGroupChangeCycle , u32 picWidth , u32 picHeight )
@@ -1943,7 +2011,7 @@ map                     slice group map is stored here
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeSliceGroupMap`](../video.lm2#L1256):**
+**Call shape [`h264bsdDecodeSliceGroupMap`](../video.lm2#L1270):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
@@ -1961,11 +2029,13 @@ Source: [h264bsd_slice_group_map.c:480](https://github.com/oneam/h264bsd/blob/42
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pSliceHeader` | `@c.sliceHeader_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
-| `pPicParamSet` | `@c.picParamSet_t` | — |
-| `pNalUnit` | `@c.nalUnit_t` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pSliceHeader` | `@sliceHeader_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `pPicParamSet` | `@picParamSet_t` | — |
+| `pNalUnit` | `@nalUnit_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdDecodeSliceHeader ( strmData_t * pStrmData , sliceHeader_t * pSliceHeader , seqParamSet_t * pSeqParamSet , picParamSet_t * pPicParamSet , nalUnit_t * pNalUnit )
@@ -1992,7 +2062,7 @@ HANTRO_NOK      invalid stream data or end of stream
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeSliceHeader`](../video.lm2#L1105):**
+**Call shape [`h264bsdDecodeSliceHeader`](../video.lm2#L1076):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
@@ -2010,8 +2080,10 @@ Source: [h264bsd_slice_header.c:74](https://github.com/oneam/h264bsd/blob/42bcb5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `pVuiParameters` | `@c.vuiParameters_t` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `pVuiParameters` | `@vuiParameters_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdDecodeVuiParameters ( strmData_t * pStrmData , vuiParameters_t * pVuiParameters )
@@ -2035,7 +2107,7 @@ HANTRO_NOK      invalid stream data or end of stream
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeVuiParameters`](../video.lm2#L1201):**
+**Call shape [`h264bsdDecodeVuiParameters`](../video.lm2#L1172):**
 
 ```lm2
 video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
@@ -2053,7 +2125,9 @@ Source: [h264bsd_vui.c:63](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | — |
+
+**LMX result type:** `@dpbOutPicture_t`.
 
 ```c
 dpbOutPicture_t * h264bsdDpbOutputPicture ( dpbStorage_t * dpb )
@@ -2071,7 +2145,7 @@ display
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDpbOutputPicture`](../video.lm2#L1584):**
+**Call shape [`h264bsdDpbOutputPicture`](../video.lm2#L1722):**
 
 ```lm2
 video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
@@ -2089,10 +2163,12 @@ Source: [h264bsd_dpb.c:1460](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pByteStream` | `@c.u8` | — |
-| `len` | `c.u32` | — |
-| `pStrmData` | `@c.strmData_t` | — |
-| `readBytes` | `@c.u32` | — |
+| `pByteStream` | `@u8` | — |
+| `len` | `u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `readBytes` | `@u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdExtractNalUnit ( u8 * pByteStream , u32 len , strmData_t * pStrmData , u32 * readBytes )
@@ -2126,7 +2202,7 @@ HANTRO_NOK      error in byte stream
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdExtractNalUnit`](../video.lm2#L1275):**
+**Call shape [`h264bsdExtractNalUnit`](../video.lm2#L1602):**
 
 ```lm2
 video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
@@ -2144,15 +2220,15 @@ Source: [h264bsd_byte_stream.c:52](https://github.com/oneam/h264bsd/blob/42bcb5d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `fill` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `blockWidth` | `c.u32` | — |
-| `blockHeight` | `c.u32` | — |
-| `fillScanLength` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `fill` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `blockWidth` | `u32` | — |
+| `blockHeight` | `u32` | — |
+| `fillScanLength` | `u32` | — |
 
 ```c
 void h264bsdFillBlock ( u8 * ref , u8 * fill , i32 x0 , i32 y0 , u32 width , u32 height , u32 blockWidth , u32 blockHeight , u32 fillScanLength )
@@ -2182,7 +2258,7 @@ fill              pointer to array where output block is written
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdFillBlock`](../video.lm2#L1445):**
+**Call shape [`h264bsdFillBlock`](../video.lm2#L1457):**
 
 ```lm2
 video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
@@ -2200,11 +2276,11 @@ Source: [h264bsd_reconstruct.c:2222](https://github.com/oneam/h264bsd/blob/42bcb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `fill` | `@c.u8` | — |
-| `left` | `c.i32` | — |
-| `center` | `c.i32` | — |
-| `right` | `c.i32` | — |
+| `ref` | `@u8` | — |
+| `fill` | `@u8` | — |
+| `left` | `i32` | — |
+| `center` | `i32` | — |
+| `right` | `i32` | — |
 
 ```c
 void h264bsdFillRow7 ( u8 * ref , u8 * fill , i32 left , i32 center , i32 right )
@@ -2230,7 +2306,7 @@ fill      pointer where samples are stored
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdFillRow7`](../video.lm2#L1319):**
+**Call shape [`h264bsdFillRow7`](../video.lm2#L1331):**
 
 ```lm2
 video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
@@ -2248,8 +2324,8 @@ Source: [h264bsd_reconstruct.c:2174](https://github.com/oneam/h264bsd/blob/42bcb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@c.image_t` | — |
-| `mb` | `@c.mbStorage_t` | — |
+| `image` | `@image_t` | — |
+| `mb` | `@mbStorage_t` | — |
 
 ```c
 void h264bsdFilterPicture ( image_t * image , mbStorage_t * mb )
@@ -2257,7 +2333,7 @@ void h264bsdFilterPicture ( image_t * image , mbStorage_t * mb )
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdFilterPicture`](../video.lm2#L361):**
+**Call shape [`h264bsdFilterPicture`](../video.lm2#L362):**
 
 ```lm2
 video\h264bsd\h264bsdFilterPicture(input_image input_mb)
@@ -2277,8 +2353,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `numBits` | `c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `numBits` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdFlushBits ( strmData_t * pStrmData , u32 numBits )
@@ -2303,7 +2381,7 @@ END_OF_STREAM   not enough bits left
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdFlushBits`](../video.lm2#L822):**
+**Call shape [`h264bsdFlushBits`](../video.lm2#L1187):**
 
 ```lm2
 video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
@@ -2321,7 +2399,7 @@ Source: [h264bsd_stream.c:169](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
 
 ```c
 void h264bsdFlushBuffer ( storage_t * pStorage )
@@ -2341,7 +2419,7 @@ pStorage    pointer to storage data structure
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdFlushBuffer`](../video.lm2#L1726):**
+**Call shape [`h264bsdFlushBuffer`](../video.lm2#L1864):**
 
 ```lm2
 video\h264bsd\h264bsdFlushBuffer(input_pStorage)
@@ -2359,7 +2437,7 @@ Source: [h264bsd_decoder.c:822](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | — |
 
 ```c
 void h264bsdFlushDpb ( dpbStorage_t * dpb )
@@ -2379,7 +2457,7 @@ re-ordering purposes.
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdFlushDpb`](../video.lm2#L1605):**
+**Call shape [`h264bsdFlushDpb`](../video.lm2#L1743):**
 
 ```lm2
 video\h264bsd\h264bsdFlushDpb(input_dpb)
@@ -2397,7 +2475,7 @@ Source: [h264bsd_dpb.c:1489](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
 
 ```c
 void h264bsdFree ( storage_t * pStorage )
@@ -2420,7 +2498,7 @@ none
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdFree`](../video.lm2#L1733):**
+**Call shape [`h264bsdFree`](../video.lm2#L1871):**
 
 ```lm2
 video\h264bsd\h264bsdFree(input_pStorage)
@@ -2438,7 +2516,7 @@ Source: [h264bsd_decoder.c:1115](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | — |
 
 ```c
 void h264bsdFreeDpb ( dpbStorage_t * dpb )
@@ -2455,7 +2533,7 @@ Function to free memories reserved for the DPB.
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdFreeDpb`](../video.lm2#L1611):**
+**Call shape [`h264bsdFreeDpb`](../video.lm2#L1749):**
 
 ```lm2
 video\h264bsd\h264bsdFreeDpb(input_dpb)
@@ -2473,8 +2551,10 @@ Source: [h264bsd_dpb.c:1515](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
-| `numBits` | `c.u32` | — |
+| `pStrmData` | `@strmData_t` | — |
+| `numBits` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdGetBits ( strmData_t * pStrmData , u32 numBits )
@@ -2499,7 +2579,7 @@ END_OF_STREAM if not enough bits left
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdGetBits`](../video.lm2#L831):**
+**Call shape [`h264bsdGetBits`](../video.lm2#L1196):**
 
 ```lm2
 video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
@@ -2517,8 +2597,10 @@ Source: [h264bsd_stream.c:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `neighbour` | `c.neighbourMb_e` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `neighbour` | `neighbourMb_e` | — |
+
+**LMX result type:** `@mbStorage_t`.
 
 ```c
 mbStorage_t * h264bsdGetNeighbourMb ( mbStorage_t * pMb , neighbourMb_e neighbour )
@@ -2544,7 +2626,7 @@ NULL if not available
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdGetNeighbourMb`](../video.lm2#L417):**
+**Call shape [`h264bsdGetNeighbourMb`](../video.lm2#L448):**
 
 ```lm2
 video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
@@ -2562,10 +2644,10 @@ Source: [h264bsd_neighbour.c:178](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@c.image_t` | — |
-| `above` | `@c.u8` | — |
-| `left` | `@c.u8` | — |
-| `mbNum` | `c.u32` | — |
+| `image` | `@image_t` | — |
+| `above` | `@u8` | — |
+| `left` | `@u8` | — |
+| `mbNum` | `u32` | — |
 
 ```c
 void h264bsdGetNeighbourPels ( image_t * image , u8 * above , u8 * left , u32 mbNum )
@@ -2583,7 +2665,7 @@ and 'left' arrays.
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdGetNeighbourPels`](../video.lm2#L390):**
+**Call shape [`h264bsdGetNeighbourPels`](../video.lm2#L391):**
 
 ```lm2
 video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
@@ -2601,8 +2683,10 @@ Source: [h264bsd_intra_prediction.c:535](https://github.com/oneam/h264bsd/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
-| `index` | `c.u32` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `index` | `u32` | — |
+
+**LMX result type:** `@u8`.
 
 ```c
 u8 * h264bsdGetRefPicData ( dpbStorage_t * dpb , u32 index )
@@ -2621,7 +2705,7 @@ NULL if invalid index or non-existing picture referred
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdGetRefPicData`](../video.lm2#L180):**
+**Call shape [`h264bsdGetRefPicData`](../video.lm2#L257):**
 
 ```lm2
 video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
@@ -2639,8 +2723,10 @@ Source: [h264bsd_dpb.c:833](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `noOutputReordering` | `c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `noOutputReordering` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdInit ( storage_t * pStorage , u32 noOutputReordering )
@@ -2664,7 +2750,7 @@ pStorage            pointer to initialized storage structure
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdInit`](../video.lm2#L614):**
+**Call shape [`h264bsdInit`](../video.lm2#L808):**
 
 ```lm2
 video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
@@ -2682,12 +2768,14 @@ Source: [h264bsd_decoder.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
-| `picSizeInMbs` | `c.u32` | — |
-| `dpbSize` | `c.u32` | — |
-| `numRefFrames` | `c.u32` | — |
-| `maxFrameNum` | `c.u32` | — |
-| `noReordering` | `c.u32` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `picSizeInMbs` | `u32` | — |
+| `dpbSize` | `u32` | — |
+| `numRefFrames` | `u32` | — |
+| `maxFrameNum` | `u32` | — |
+| `noReordering` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdInitDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 numRefFrames , u32 maxFrameNum , u32 noReordering )
@@ -2722,7 +2810,7 @@ MEMORY_ALLOCATION_ERROR if memory allocation failed
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdInitDpb`](../video.lm2#L223):**
+**Call shape [`h264bsdInitDpb`](../video.lm2#L300):**
 
 ```lm2
 video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
@@ -2740,9 +2828,9 @@ Source: [h264bsd_dpb.c:951](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMbStorage` | `@c.mbStorage_t` | — |
-| `picWidth` | `c.u32` | — |
-| `picSizeInMbs` | `c.u32` | — |
+| `pMbStorage` | `@mbStorage_t` | — |
+| `picWidth` | `u32` | — |
+| `picSizeInMbs` | `u32` | — |
 
 ```c
 void h264bsdInitMbNeighbours ( mbStorage_t * pMbStorage , u32 picWidth , u32 picSizeInMbs )
@@ -2771,7 +2859,7 @@ stored here
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdInitMbNeighbours`](../video.lm2#L432):**
+**Call shape [`h264bsdInitMbNeighbours`](../video.lm2#L601):**
 
 ```lm2
 video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
@@ -2789,7 +2877,7 @@ Source: [h264bsd_neighbour.c:104](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | — |
 
 ```c
 void h264bsdInitRefPicList ( dpbStorage_t * dpb )
@@ -2815,7 +2903,7 @@ dpb     'list' field initialized
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdInitRefPicList`](../video.lm2#L1618):**
+**Call shape [`h264bsdInitRefPicList`](../video.lm2#L1756):**
 
 ```lm2
 video\h264bsd\h264bsdInitRefPicList(input_dpb)
@@ -2833,7 +2921,7 @@ Source: [h264bsd_dpb.c:1084](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
 
 ```c
 void h264bsdInitStorage ( storage_t * pStorage )
@@ -2857,7 +2945,7 @@ pStorage    initialized data stored here
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdInitStorage`](../video.lm2#L1740):**
+**Call shape [`h264bsdInitStorage`](../video.lm2#L1878):**
 
 ```lm2
 video\h264bsd\h264bsdInitStorage(input_pStorage)
@@ -2875,12 +2963,14 @@ Source: [h264bsd_storage.c:68](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `pMbLayer` | `@c.macroblockLayer_t` | — |
-| `dpb` | `@c.dpbStorage_t` | — |
-| `mbNum` | `c.u32` | — |
-| `image` | `@c.image_t` | — |
-| `data` | `@c.u8` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `pMbLayer` | `@macroblockLayer_t` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `mbNum` | `u32` | — |
+| `image` | `@image_t` | — |
+| `data` | `@u8` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdInterPrediction ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer , dpbStorage_t * dpb , u32 mbNum , image_t * image , u8 * data )
@@ -2913,7 +3003,7 @@ HANTRO_NOK    error in motion vector prediction
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdInterPrediction`](../video.lm2#L455):**
+**Call shape [`h264bsdInterPrediction`](../video.lm2#L471):**
 
 ```lm2
 video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
@@ -2931,15 +3021,15 @@ Source: [h264bsd_inter_prediction.c:171](https://github.com/oneam/h264bsd/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pRef` | `@c.u8` | — |
-| `predPartChroma` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `xFrac` | `c.u32` | — |
-| `chromaPartWidth` | `c.u32` | — |
-| `chromaPartHeight` | `c.u32` | — |
+| `pRef` | `@u8` | — |
+| `predPartChroma` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `xFrac` | `u32` | — |
+| `chromaPartWidth` | `u32` | — |
+| `chromaPartHeight` | `u32` | — |
 
 ```c
 void h264bsdInterpolateChromaHor ( u8 * pRef , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 xFrac , u32 chromaPartWidth , u32 chromaPartHeight )
@@ -2970,7 +3060,7 @@ predPartChroma    pointer where predicted part is written
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateChromaHor`](../video.lm2#L1395):**
+**Call shape [`h264bsdInterpolateChromaHor`](../video.lm2#L1407):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
@@ -2988,16 +3078,16 @@ Source: [h264bsd_reconstruct.c:86](https://github.com/oneam/h264bsd/blob/42bcb5d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `predPartChroma` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `xFrac` | `c.u32` | — |
-| `yFrac` | `c.u32` | — |
-| `chromaPartWidth` | `c.u32` | — |
-| `chromaPartHeight` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `predPartChroma` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `xFrac` | `u32` | — |
+| `yFrac` | `u32` | — |
+| `chromaPartWidth` | `u32` | — |
+| `chromaPartHeight` | `u32` | — |
 
 ```c
 void h264bsdInterpolateChromaHorVer ( u8 * ref , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 xFrac , u32 yFrac , u32 chromaPartWidth , u32 chromaPartHeight )
@@ -3017,7 +3107,7 @@ is written to macroblock's chrominance (predPartChroma)
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateChromaHorVer`](../video.lm2#L1571):**
+**Call shape [`h264bsdInterpolateChromaHorVer`](../video.lm2#L1583):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
@@ -3035,15 +3125,15 @@ Source: [h264bsd_reconstruct.c:289](https://github.com/oneam/h264bsd/blob/42bcb5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pRef` | `@c.u8` | — |
-| `predPartChroma` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `yFrac` | `c.u32` | — |
-| `chromaPartWidth` | `c.u32` | — |
-| `chromaPartHeight` | `c.u32` | — |
+| `pRef` | `@u8` | — |
+| `predPartChroma` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `yFrac` | `u32` | — |
+| `chromaPartWidth` | `u32` | — |
+| `chromaPartHeight` | `u32` | — |
 
 ```c
 void h264bsdInterpolateChromaVer ( u8 * pRef , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 yFrac , u32 chromaPartWidth , u32 chromaPartHeight )
@@ -3063,7 +3153,7 @@ macroblock's chrominance (predPartChroma)
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateChromaVer`](../video.lm2#L1420):**
+**Call shape [`h264bsdInterpolateChromaVer`](../video.lm2#L1432):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
@@ -3081,14 +3171,14 @@ Source: [h264bsd_reconstruct.c:193](https://github.com/oneam/h264bsd/blob/42bcb5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
 
 ```c
 void h264bsdInterpolateHorHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
@@ -3108,7 +3198,7 @@ is written to macroblock array (mb)
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateHorHalf`](../video.lm2#L1343):**
+**Call shape [`h264bsdInterpolateHorHalf`](../video.lm2#L1355):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3126,15 +3216,15 @@ Source: [h264bsd_reconstruct.c:730](https://github.com/oneam/h264bsd/blob/42bcb5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
-| `horOffset` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
+| `horOffset` | `u32` | — |
 
 ```c
 void h264bsdInterpolateHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 horOffset )
@@ -3142,7 +3232,7 @@ void h264bsdInterpolateHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 w
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateHorQuarter`](../video.lm2#L1469):**
+**Call shape [`h264bsdInterpolateHorQuarter`](../video.lm2#L1481):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
@@ -3162,15 +3252,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
-| `horVerOffset` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
+| `horVerOffset` | `u32` | — |
 
 ```c
 void h264bsdInterpolateHorVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 horVerOffset )
@@ -3178,7 +3268,7 @@ void h264bsdInterpolateHorVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u3
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateHorVerQuarter`](../video.lm2#L1506):**
+**Call shape [`h264bsdInterpolateHorVerQuarter`](../video.lm2#L1518):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
@@ -3198,14 +3288,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
 
 ```c
 void h264bsdInterpolateMidHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
@@ -3225,7 +3315,7 @@ part is written to macroblock array (mb)
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateMidHalf`](../video.lm2#L1356):**
+**Call shape [`h264bsdInterpolateMidHalf`](../video.lm2#L1368):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3243,15 +3333,15 @@ Source: [h264bsd_reconstruct.c:1197](https://github.com/oneam/h264bsd/blob/42bcb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
-| `horOffset` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
+| `horOffset` | `u32` | — |
 
 ```c
 void h264bsdInterpolateMidHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 horOffset )
@@ -3259,7 +3349,7 @@ void h264bsdInterpolateMidHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u3
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateMidHorQuarter`](../video.lm2#L1482):**
+**Call shape [`h264bsdInterpolateMidHorQuarter`](../video.lm2#L1494):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
@@ -3279,15 +3369,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
-| `verOffset` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
+| `verOffset` | `u32` | — |
 
 ```c
 void h264bsdInterpolateMidVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 verOffset )
@@ -3295,7 +3385,7 @@ void h264bsdInterpolateMidVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u3
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateMidVerQuarter`](../video.lm2#L1530):**
+**Call shape [`h264bsdInterpolateMidVerQuarter`](../video.lm2#L1542):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
@@ -3315,14 +3405,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
 
 ```c
 void h264bsdInterpolateVerHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
@@ -3342,7 +3432,7 @@ is written to macroblock array (mb)
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateVerHalf`](../video.lm2#L1369):**
+**Call shape [`h264bsdInterpolateVerHalf`](../video.lm2#L1381):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3360,15 +3450,15 @@ Source: [h264bsd_reconstruct.c:478](https://github.com/oneam/h264bsd/blob/42bcb5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ref` | `@c.u8` | — |
-| `mb` | `@c.u8` | — |
-| `x0` | `c.i32` | — |
-| `y0` | `c.i32` | — |
-| `width` | `c.u32` | — |
-| `height` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
-| `verOffset` | `c.u32` | — |
+| `ref` | `@u8` | — |
+| `mb` | `@u8` | — |
+| `x0` | `i32` | — |
+| `y0` | `i32` | — |
+| `width` | `u32` | — |
+| `height` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
+| `verOffset` | `u32` | — |
 
 ```c
 void h264bsdInterpolateVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 verOffset )
@@ -3376,7 +3466,7 @@ void h264bsdInterpolateVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 w
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateVerQuarter`](../video.lm2#L1543):**
+**Call shape [`h264bsdInterpolateVerQuarter`](../video.lm2#L1555):**
 
 ```lm2
 video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
@@ -3396,12 +3486,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `data` | `@c.u8` | — |
-| `residual` | `c.lmx_media_h264bsd_i32_16_9667daccb5` | — |
-| `above` | `@c.u8` | — |
-| `left` | `@c.u8` | — |
-| `constrainedIntraPred` | `c.u32` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `data` | `@u8` | — |
+| `residual` | `i32_array_array_16` | — |
+| `above` | `@u8` | — |
+| `left` | `@u8` | — |
+| `constrainedIntraPred` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdIntra16x16Prediction ( mbStorage_t * pMb , u8 * data , i32 residual [ ] [ 16 ] , u8 * above , u8 * left , u32 constrainedIntraPred )
@@ -3420,7 +3512,7 @@ stored in macroblock array 'data'.
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdIntra16x16Prediction`](../video.lm2#L549):**
+**Call shape [`h264bsdIntra16x16Prediction`](../video.lm2#L542):**
 
 ```lm2
 video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
@@ -3438,12 +3530,14 @@ Source: [h264bsd_intra_prediction.c:616](https://github.com/oneam/h264bsd/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `data` | `@c.u8` | — |
-| `mbLayer` | `@c.macroblockLayer_t` | — |
-| `above` | `@c.u8` | — |
-| `left` | `@c.u8` | — |
-| `constrainedIntraPred` | `c.u32` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `data` | `@u8` | — |
+| `mbLayer` | `@macroblockLayer_t` | — |
+| `above` | `@u8` | — |
+| `left` | `@u8` | — |
+| `constrainedIntraPred` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdIntra4x4Prediction ( mbStorage_t * pMb , u8 * data , macroblockLayer_t * mbLayer , u8 * above , u8 * left , u32 constrainedIntraPred )
@@ -3463,7 +3557,7 @@ block is stored in 'pMb' structure.
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdIntra4x4Prediction`](../video.lm2#L570):**
+**Call shape [`h264bsdIntra4x4Prediction`](../video.lm2#L586):**
 
 ```lm2
 video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
@@ -3481,13 +3575,15 @@ Source: [h264bsd_intra_prediction.c:689](https://github.com/oneam/h264bsd/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `data` | `@c.u8` | — |
-| `residual` | `c.lmx_media_h264bsd_i32_16_9667daccb5` | — |
-| `above` | `@c.u8` | — |
-| `left` | `@c.u8` | — |
-| `predMode` | `c.u32` | — |
-| `constrainedIntraPred` | `c.u32` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `data` | `@u8` | — |
+| `residual` | `i32_array_array_16` | — |
+| `above` | `@u8` | — |
+| `left` | `@u8` | — |
+| `predMode` | `u32` | — |
+| `constrainedIntraPred` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdIntraChromaPrediction ( mbStorage_t * pMb , u8 * data , i32 residual [ ] [ 16 ] , u8 * above , u8 * left , u32 predMode , u32 constrainedIntraPred )
@@ -3505,7 +3601,7 @@ into prediction. The resulting chroma pixels are stored in 'data'.
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdIntraChromaPrediction`](../video.lm2#L528):**
+**Call shape [`h264bsdIntraChromaPrediction`](../video.lm2#L565):**
 
 ```lm2
 video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
@@ -3523,12 +3619,14 @@ Source: [h264bsd_intra_prediction.c:835](https://github.com/oneam/h264bsd/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `mbLayer` | `@c.macroblockLayer_t` | — |
-| `image` | `@c.image_t` | — |
-| `mbNum` | `c.u32` | — |
-| `constrainedIntraPred` | `c.u32` | — |
-| `data` | `@c.u8` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `mbLayer` | `@macroblockLayer_t` | — |
+| `image` | `@image_t` | — |
+| `mbNum` | `u32` | — |
+| `constrainedIntraPred` | `u32` | — |
+| `data` | `@u8` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdIntraPrediction ( mbStorage_t * pMb , macroblockLayer_t * mbLayer , image_t * image , u32 mbNum , u32 constrainedIntraPred , u8 * data )
@@ -3562,7 +3660,7 @@ HANTRO_NOK    error in intra prediction
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdIntraPrediction`](../video.lm2#L478):**
+**Call shape [`h264bsdIntraPrediction`](../video.lm2#L521):**
 
 ```lm2
 video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
@@ -3580,7 +3678,9 @@ Source: [h264bsd_intra_prediction.c:450](https://github.com/oneam/h264bsd/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.strmData_t` | — |
+| `arg1` | `@strmData_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdIsByteAligned ( strmData_t * )
@@ -3604,7 +3704,7 @@ FALSE       stream is not byte aligned
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdIsByteAligned`](../video.lm2#L1767):**
+**Call shape [`h264bsdIsByteAligned`](../video.lm2#L1905):**
 
 ```lm2
 video\h264bsd\h264bsdIsByteAligned(input_arg1)
@@ -3622,7 +3722,9 @@ Source: [h264bsd_stream.c:211](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdIsEndOfPicture ( storage_t * pStorage )
@@ -3654,7 +3756,7 @@ HANTRO_FALSE       noup
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdIsEndOfPicture`](../video.lm2#L1667):**
+**Call shape [`h264bsdIsEndOfPicture`](../video.lm2#L1805):**
 
 ```lm2
 video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
@@ -3672,8 +3774,10 @@ Source: [h264bsd_storage.c:501](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMb` | `@c.mbStorage_t` | — |
-| `pNeighbour` | `@c.mbStorage_t` | — |
+| `pMb` | `@mbStorage_t` | — |
+| `pNeighbour` | `@mbStorage_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdIsNeighbourAvailable ( mbStorage_t * pMb , mbStorage_t * pNeighbour )
@@ -3700,7 +3804,7 @@ FALSE   neighbour is not available
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdIsNeighbourAvailable`](../video.lm2#L1633):**
+**Call shape [`h264bsdIsNeighbourAvailable`](../video.lm2#L1771):**
 
 ```lm2
 video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
@@ -3718,7 +3822,9 @@ Source: [h264bsd_neighbour.c:348](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdIsStartOfPicture ( storage_t * pStorage )
@@ -3746,7 +3852,7 @@ HANTRO_FALSE       not starting
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdIsStartOfPicture`](../video.lm2#L1675):**
+**Call shape [`h264bsdIsStartOfPicture`](../video.lm2#L1813):**
 
 ```lm2
 video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
@@ -3764,14 +3870,16 @@ Source: [h264bsd_storage.c:463](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
-| `mark` | `@c.decRefPicMarking_t` | — |
-| `image` | `@c.image_t` | — |
-| `frameNum` | `c.u32` | — |
-| `picOrderCnt` | `c.i32` | — |
-| `isIdr` | `c.u32` | — |
-| `picId` | `c.u32` | — |
-| `numErrMbs` | `c.u32` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `mark` | `@decRefPicMarking_t` | — |
+| `image` | `@image_t` | — |
+| `frameNum` | `u32` | — |
+| `picOrderCnt` | `i32` | — |
+| `isIdr` | `u32` | — |
+| `picId` | `u32` | — |
+| `numErrMbs` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdMarkDecRefPic ( dpbStorage_t * dpb , decRefPicMarking_t * mark , image_t * image , u32 frameNum , i32 picOrderCnt , u32 isIdr , u32 picId , u32 numErrMbs )
@@ -3809,7 +3917,7 @@ HANTRO_NOK  failure
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdMarkDecRefPic`](../video.lm2#L261):**
+**Call shape [`h264bsdMarkDecRefPic`](../video.lm2#L223):**
 
 ```lm2
 video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
@@ -3827,8 +3935,8 @@ Source: [h264bsd_dpb.c:596](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `firstMbInSlice` | `c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `firstMbInSlice` | `u32` | — |
 
 ```c
 void h264bsdMarkSliceCorrupted ( storage_t * pStorage , u32 firstMbInSlice )
@@ -3856,7 +3964,7 @@ pStorage        mbStorage for the corrupted macroblocks updated
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdMarkSliceCorrupted`](../video.lm2#L601):**
+**Call shape [`h264bsdMarkSliceCorrupted`](../video.lm2#L795):**
 
 ```lm2
 video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
@@ -3874,7 +3982,9 @@ Source: [h264bsd_slice_data.c:275](https://github.com/oneam/h264bsd/blob/42bcb5d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdMatrixCoefficients ( storage_t * pStorage )
@@ -3898,7 +4008,7 @@ value of matrix_coefficients if received
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdMatrixCoefficients`](../video.lm2#L1681):**
+**Call shape [`h264bsdMatrixCoefficients`](../video.lm2#L1819):**
 
 ```lm2
 video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
@@ -3916,7 +4026,9 @@ Source: [h264bsd_decoder.c:912](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mbType` | `c.mbType_e` | — |
+| `mbType` | `mbType_e` | — |
+
+**LMX result type:** `mbPartPredMode_e`.
 
 ```c
 mbPartPredMode_e h264bsdMbPartPredMode ( mbType_e mbType )
@@ -3933,7 +4045,7 @@ Returns the prediction mode of a macroblock type
 
 **Native result:** `mbPartPredMode_e`.
 
-**Call shape [`h264bsdMbPartPredMode`](../video.lm2#L40):**
+**Call shape [`h264bsdMbPartPredMode`](../video.lm2#L180):**
 
 ```lm2
 video\h264bsd\h264bsdMbPartPredMode(input_mbType)
@@ -3951,7 +4063,9 @@ Source: [h264bsd_macroblock_layer.c:245](https://github.com/oneam/h264bsd/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strmData` | `@c.strmData_t` | — |
+| `strmData` | `@strmData_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdMoreRbspData ( strmData_t * strmData )
@@ -3978,7 +4092,7 @@ HANTRO_FALSE   no more data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdMoreRbspData`](../video.lm2#L1790):**
+**Call shape [`h264bsdMoreRbspData`](../video.lm2#L1928):**
 
 ```lm2
 video\h264bsd\h264bsdMoreRbspData(input_strmData)
@@ -3996,7 +4110,9 @@ Source: [h264bsd_util.c:150](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `blockIndex` | `c.u32` | — |
+| `blockIndex` | `u32` | — |
+
+**LMX result type:** `@const_neighbour_t`.
 
 ```c
 const neighbour_t * h264bsdNeighbour4x4BlockA ( u32 blockIndex )
@@ -4019,7 +4135,7 @@ Outputs:
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNeighbour4x4BlockA`](../video.lm2#L90):**
+**Call shape [`h264bsdNeighbour4x4BlockA`](../video.lm2#L2050):**
 
 ```lm2
 video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
@@ -4037,7 +4153,9 @@ Source: [h264bsd_neighbour.c:224](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `blockIndex` | `c.u32` | — |
+| `blockIndex` | `u32` | — |
+
+**LMX result type:** `@const_neighbour_t`.
 
 ```c
 const neighbour_t * h264bsdNeighbour4x4BlockB ( u32 blockIndex )
@@ -4060,7 +4178,7 @@ Outputs:
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNeighbour4x4BlockB`](../video.lm2#L98):**
+**Call shape [`h264bsdNeighbour4x4BlockB`](../video.lm2#L2058):**
 
 ```lm2
 video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
@@ -4078,7 +4196,9 @@ Source: [h264bsd_neighbour.c:255](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `blockIndex` | `c.u32` | — |
+| `blockIndex` | `u32` | — |
+
+**LMX result type:** `@const_neighbour_t`.
 
 ```c
 const neighbour_t * h264bsdNeighbour4x4BlockC ( u32 blockIndex )
@@ -4101,7 +4221,7 @@ Outputs:
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNeighbour4x4BlockC`](../video.lm2#L106):**
+**Call shape [`h264bsdNeighbour4x4BlockC`](../video.lm2#L2066):**
 
 ```lm2
 video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
@@ -4119,7 +4239,9 @@ Source: [h264bsd_neighbour.c:286](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `blockIndex` | `c.u32` | — |
+| `blockIndex` | `u32` | — |
+
+**LMX result type:** `@const_neighbour_t`.
 
 ```c
 const neighbour_t * h264bsdNeighbour4x4BlockD ( u32 blockIndex )
@@ -4142,7 +4264,7 @@ Outputs:
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNeighbour4x4BlockD`](../video.lm2#L114):**
+**Call shape [`h264bsdNeighbour4x4BlockD`](../video.lm2#L2074):**
 
 ```lm2
 video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
@@ -4160,9 +4282,11 @@ Source: [h264bsd_neighbour.c:317](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSliceGroupMap` | `@c.u32` | — |
-| `picSizeInMbs` | `c.u32` | — |
-| `currMbAddr` | `c.u32` | — |
+| `pSliceGroupMap` | `@u32` | — |
+| `picSizeInMbs` | `u32` | — |
+| `currMbAddr` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdNextMbAddress ( u32 * pSliceGroupMap , u32 picSizeInMbs , u32 currMbAddr )
@@ -4189,7 +4313,7 @@ group as currMbAddr
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNextMbAddress`](../video.lm2#L1237):**
+**Call shape [`h264bsdNextMbAddress`](../video.lm2#L1287):**
 
 ```lm2
 video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
@@ -4207,10 +4331,12 @@ Source: [h264bsd_util.c:197](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `picId` | `@c.u32` | — |
-| `isIdrPic` | `@c.u32` | — |
-| `numErrMbs` | `@c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `picId` | `@u32` | — |
+| `isIdrPic` | `@u32` | — |
+| `numErrMbs` | `@u32` | — |
+
+**LMX result type:** `@u8`.
 
 ```c
 u8 * h264bsdNextOutputPicture ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
@@ -4237,7 +4363,7 @@ NULL if no pictures available for display
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNextOutputPicture`](../video.lm2#L763):**
+**Call shape [`h264bsdNextOutputPicture`](../video.lm2#L738):**
 
 ```lm2
 video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -4255,10 +4381,12 @@ Source: [h264bsd_decoder.c:577](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `picId` | `@c.u32` | — |
-| `isIdrPic` | `@c.u32` | — |
-| `numErrMbs` | `@c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `picId` | `@u32` | — |
+| `isIdrPic` | `@u32` | — |
+| `numErrMbs` | `@u32` | — |
+
+**LMX result type:** `@u32`.
 
 ```c
 u32 * h264bsdNextOutputPictureBGRA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
@@ -4286,7 +4414,7 @@ NULL if no pictures available for display
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNextOutputPictureBGRA`](../video.lm2#L723):**
+**Call shape [`h264bsdNextOutputPictureBGRA`](../video.lm2#L698):**
 
 ```lm2
 video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -4304,10 +4432,12 @@ Source: [h264bsd_decoder.c:668](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `picId` | `@c.u32` | — |
-| `isIdrPic` | `@c.u32` | — |
-| `numErrMbs` | `@c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `picId` | `@u32` | — |
+| `isIdrPic` | `@u32` | — |
+| `numErrMbs` | `@u32` | — |
+
+**LMX result type:** `@u32`.
 
 ```c
 u32 * h264bsdNextOutputPictureRGBA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
@@ -4335,7 +4465,7 @@ NULL if no pictures available for display
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNextOutputPictureRGBA`](../video.lm2#L734):**
+**Call shape [`h264bsdNextOutputPictureRGBA`](../video.lm2#L709):**
 
 ```lm2
 video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -4353,10 +4483,12 @@ Source: [h264bsd_decoder.c:626](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `picId` | `@c.u32` | — |
-| `isIdrPic` | `@c.u32` | — |
-| `numErrMbs` | `@c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `picId` | `@u32` | — |
+| `isIdrPic` | `@u32` | — |
+| `numErrMbs` | `@u32` | — |
+
+**LMX result type:** `@u32`.
 
 ```c
 u32 * h264bsdNextOutputPictureYCbCrA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
@@ -4384,7 +4516,7 @@ NULL if no pictures available for display
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNextOutputPictureYCbCrA`](../video.lm2#L745):**
+**Call shape [`h264bsdNextOutputPictureYCbCrA`](../video.lm2#L720):**
 
 ```lm2
 video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -4402,7 +4534,9 @@ Source: [h264bsd_decoder.c:710](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mbType` | `c.mbType_e` | — |
+| `mbType` | `mbType_e` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdNumMbPart ( mbType_e mbType )
@@ -4419,7 +4553,7 @@ Returns the amount of macroblock partitions in a macroblock type
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdNumMbPart`](../video.lm2#L50):**
+**Call shape [`h264bsdNumMbPart`](../video.lm2#L190):**
 
 ```lm2
 video\h264bsd\h264bsdNumMbPart(input_mbType)
@@ -4437,7 +4571,9 @@ Source: [h264bsd_macroblock_layer.c:273](https://github.com/oneam/h264bsd/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `subMbType` | `c.subMbType_e` | — |
+| `subMbType` | `subMbType_e` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdNumSubMbPart ( subMbType_e subMbType )
@@ -4454,7 +4590,7 @@ Returns the amount of sub-partitions in a sub-macroblock type
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdNumSubMbPart`](../video.lm2#L77):**
+**Call shape [`h264bsdNumSubMbPart`](../video.lm2#L2027):**
 
 ```lm2
 video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
@@ -4472,7 +4608,9 @@ Source: [h264bsd_macroblock_layer.c:309](https://github.com/oneam/h264bsd/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdPicHeight ( storage_t * pStorage )
@@ -4496,7 +4634,7 @@ none
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdPicHeight`](../video.lm2#L1689):**
+**Call shape [`h264bsdPicHeight`](../video.lm2#L1827):**
 
 ```lm2
 video\h264bsd\h264bsdPicHeight(input_pStorage)
@@ -4514,7 +4652,9 @@ Source: [h264bsd_decoder.c:787](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdPicWidth ( storage_t * pStorage )
@@ -4538,7 +4678,7 @@ none
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdPicWidth`](../video.lm2#L1697):**
+**Call shape [`h264bsdPicWidth`](../video.lm2#L1835):**
 
 ```lm2
 video\h264bsd\h264bsdPicWidth(input_pStorage)
@@ -4556,7 +4696,9 @@ Source: [h264bsd_decoder.c:752](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mbType` | `c.mbType_e` | — |
+| `mbType` | `mbType_e` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdPredModeIntra16x16 ( mbType_e mbType )
@@ -4573,7 +4715,7 @@ Returns the prediction mode for intra 16x16 macroblock.
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdPredModeIntra16x16`](../video.lm2#L56):**
+**Call shape [`h264bsdPredModeIntra16x16`](../video.lm2#L196):**
 
 ```lm2
 video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
@@ -4591,15 +4733,15 @@ Source: [h264bsd_macroblock_layer.c:910](https://github.com/oneam/h264bsd/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.u8` | — |
-| `mv` | `@c.mv_t` | — |
-| `refPic` | `@c.image_t` | — |
-| `xA` | `c.u32` | — |
-| `yA` | `c.u32` | — |
-| `partX` | `c.u32` | — |
-| `partY` | `c.u32` | — |
-| `partWidth` | `c.u32` | — |
-| `partHeight` | `c.u32` | — |
+| `data` | `@u8` | — |
+| `mv` | `@mv_t` | — |
+| `refPic` | `@image_t` | — |
+| `xA` | `u32` | — |
+| `yA` | `u32` | — |
+| `partX` | `u32` | — |
+| `partY` | `u32` | — |
+| `partWidth` | `u32` | — |
+| `partHeight` | `u32` | — |
 
 ```c
 void h264bsdPredictSamples ( u8 * data , mv_t * mv , image_t * refPic , u32 xA , u32 yA , u32 partX , u32 partY , u32 partWidth , u32 partHeight )
@@ -4632,7 +4774,7 @@ partition is stored at correct position
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdPredictSamples`](../video.lm2#L1301):**
+**Call shape [`h264bsdPredictSamples`](../video.lm2#L1313):**
 
 ```lm2
 video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
@@ -4650,10 +4792,12 @@ Source: [h264bsd_reconstruct.c:1793](https://github.com/oneam/h264bsd/blob/42bcb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.i32` | — |
-| `qp` | `c.u32` | — |
-| `skip` | `c.u32` | — |
-| `coeffMap` | `c.u32` | — |
+| `data` | `@i32` | — |
+| `qp` | `u32` | — |
+| `skip` | `u32` | — |
+| `coeffMap` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdProcessBlock ( i32 * data , u32 qp , u32 skip , u32 coeffMap )
@@ -4683,7 +4827,7 @@ HANTRO_NOK      processed data not in valid range [-512, 511]
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdProcessBlock`](../video.lm2#L320):**
+**Call shape [`h264bsdProcessBlock`](../video.lm2#L351):**
 
 ```lm2
 video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
@@ -4701,8 +4845,8 @@ Source: [h264bsd_transform.c:73](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.i32` | — |
-| `qp` | `c.u32` | — |
+| `data` | `@i32` | — |
+| `qp` | `u32` | — |
 
 ```c
 void h264bsdProcessChromaDc ( i32 * data , u32 qp )
@@ -4727,7 +4871,7 @@ data            processed data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdProcessChromaDc`](../video.lm2#L293):**
+**Call shape [`h264bsdProcessChromaDc`](../video.lm2#L324):**
 
 ```lm2
 video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
@@ -4745,8 +4889,8 @@ Source: [h264bsd_transform.c:340](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.i32` | — |
-| `qp` | `c.u32` | — |
+| `data` | `@i32` | — |
+| `qp` | `u32` | — |
 
 ```c
 void h264bsdProcessLumaDc ( i32 * data , u32 qp )
@@ -4771,7 +4915,7 @@ data            processed data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdProcessLumaDc`](../video.lm2#L301):**
+**Call shape [`h264bsdProcessLumaDc`](../video.lm2#L332):**
 
 ```lm2
 video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
@@ -4789,7 +4933,9 @@ Source: [h264bsd_transform.c:236](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdProfile ( storage_t * pStorage )
@@ -4812,7 +4958,7 @@ profile   current profile
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdProfile`](../video.lm2#L1703):**
+**Call shape [`h264bsdProfile`](../video.lm2#L1841):**
 
 ```lm2
 video\h264bsd\h264bsdProfile(input_pStorage)
@@ -4830,7 +4976,9 @@ Source: [h264bsd_decoder.c:1070](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strmData` | `@c.strmData_t` | — |
+| `strmData` | `@strmData_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdRbspTrailingBits ( strmData_t * strmData )
@@ -4857,7 +5005,7 @@ HANTRO_NOK     otherwise
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdRbspTrailingBits`](../video.lm2#L1798):**
+**Call shape [`h264bsdRbspTrailingBits`](../video.lm2#L1936):**
 
 ```lm2
 video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
@@ -4875,10 +5023,12 @@ Source: [h264bsd_util.c:102](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
-| `order` | `@c.refPicListReordering_t` | — |
-| `currFrameNum` | `c.u32` | — |
-| `numRefIdxActive` | `c.u32` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `order` | `@refPicListReordering_t` | — |
+| `currFrameNum` | `u32` | — |
+| `numRefIdxActive` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdReorderRefPicList ( dpbStorage_t * dpb , refPicListReordering_t * order , u32 currFrameNum , u32 numRefIdxActive )
@@ -4909,7 +5059,7 @@ reordering commands
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdReorderRefPicList`](../video.lm2#L280):**
+**Call shape [`h264bsdReorderRefPicList`](../video.lm2#L242):**
 
 ```lm2
 video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
@@ -4927,12 +5077,14 @@ Source: [h264bsd_dpb.c:199](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dpb` | `@c.dpbStorage_t` | — |
-| `picSizeInMbs` | `c.u32` | — |
-| `dpbSize` | `c.u32` | — |
-| `numRefFrames` | `c.u32` | — |
-| `maxFrameNum` | `c.u32` | — |
-| `noReordering` | `c.u32` | — |
+| `dpb` | `@dpbStorage_t` | — |
+| `picSizeInMbs` | `u32` | — |
+| `dpbSize` | `u32` | — |
+| `numRefFrames` | `u32` | — |
+| `maxFrameNum` | `u32` | — |
+| `noReordering` | `u32` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdResetDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 numRefFrames , u32 maxFrameNum , u32 noReordering )
@@ -4953,7 +5105,7 @@ returns as for h264bsdInitDpb.
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdResetDpb`](../video.lm2#L234):**
+**Call shape [`h264bsdResetDpb`](../video.lm2#L311):**
 
 ```lm2
 video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
@@ -4971,7 +5123,7 @@ Source: [h264bsd_dpb.c:1048](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
 
 ```c
 void h264bsdResetStorage ( storage_t * pStorage )
@@ -4995,7 +5147,7 @@ none
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdResetStorage`](../video.lm2#L1747):**
+**Call shape [`h264bsdResetStorage`](../video.lm2#L1885):**
 
 ```lm2
 video\h264bsd\h264bsdResetStorage(input_pStorage)
@@ -5013,9 +5165,9 @@ Source: [h264bsd_storage.c:421](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `sarWidth` | `@c.u32` | — |
-| `sarHeight` | `@c.u32` | — |
+| `pStorage` | `@storage_t` | — |
+| `sarWidth` | `@u32` | — |
+| `sarHeight` | `@u32` | — |
 
 ```c
 void h264bsdSampleAspectRatio ( storage_t * pStorage , u32 * sarWidth , u32 * sarHeight )
@@ -5039,7 +5191,7 @@ sarHeight   sample aspect ratio width
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdSampleAspectRatio`](../video.lm2#L704):**
+**Call shape [`h264bsdSampleAspectRatio`](../video.lm2#L679):**
 
 ```lm2
 video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
@@ -5057,8 +5209,8 @@ Source: [h264bsd_decoder.c:1003](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@c.image_t` | — |
-| `mbNum` | `c.u32` | — |
+| `image` | `@image_t` | — |
+| `mbNum` | `u32` | — |
 
 ```c
 void h264bsdSetCurrImageMbPointers ( image_t * image , u32 mbNum )
@@ -5081,7 +5233,7 @@ none
 **Result:** none
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdSetCurrImageMbPointers`](../video.lm2#L333):**
+**Call shape [`h264bsdSetCurrImageMbPointers`](../video.lm2#L404):**
 
 ```lm2
 video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
@@ -5099,7 +5251,9 @@ Source: [h264bsd_util.c:248](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStrmData` | `@c.strmData_t` | — |
+| `pStrmData` | `@strmData_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdShowBits32 ( strmData_t * pStrmData )
@@ -5126,7 +5280,7 @@ none
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdShowBits32`](../video.lm2#L1778):**
+**Call shape [`h264bsdShowBits32`](../video.lm2#L1916):**
 
 ```lm2
 video\h264bsd\h264bsdShowBits32(input_pStrmData)
@@ -5144,7 +5298,7 @@ Source: [h264bsd_stream.c:94](https://github.com/oneam/h264bsd/blob/42bcb5d753ad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
 
 ```c
 void h264bsdShutdown ( storage_t * pStorage )
@@ -5165,7 +5319,7 @@ pStorage    pointer to storage data structure
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdShutdown`](../video.lm2#L1754):**
+**Call shape [`h264bsdShutdown`](../video.lm2#L1892):**
 
 ```lm2
 video\h264bsd\h264bsdShutdown(input_pStorage)
@@ -5183,8 +5337,10 @@ Source: [h264bsd_decoder.c:517](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `pPicParamSet` | `@c.picParamSet_t` | — |
+| `pStorage` | `@storage_t` | — |
+| `pPicParamSet` | `@picParamSet_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdStorePicParamSet ( storage_t * pStorage , picParamSet_t * pPicParamSet )
@@ -5211,7 +5367,7 @@ MEMORY_ALLOCATION_ERROR  failure in memory allocation
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdStorePicParamSet`](../video.lm2#L675):**
+**Call shape [`h264bsdStorePicParamSet`](../video.lm2#L650):**
 
 ```lm2
 video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
@@ -5229,8 +5385,10 @@ Source: [h264bsd_storage.c:188](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
-| `pSeqParamSet` | `@c.seqParamSet_t` | — |
+| `pStorage` | `@storage_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdStoreSeqParamSet ( storage_t * pStorage , seqParamSet_t * pSeqParamSet )
@@ -5257,7 +5415,7 @@ MEMORY_ALLOCATION_ERROR  failure in memory allocation
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdStoreSeqParamSet`](../video.lm2#L690):**
+**Call shape [`h264bsdStoreSeqParamSet`](../video.lm2#L665):**
 
 ```lm2
 video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
@@ -5275,7 +5433,9 @@ Source: [h264bsd_storage.c:104](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `subMbType` | `c.subMbType_e` | — |
+| `subMbType` | `subMbType_e` | — |
+
+**LMX result type:** `subMbPartMode_e`.
 
 ```c
 subMbPartMode_e h264bsdSubMbPartMode ( subMbType_e subMbType )
@@ -5292,7 +5452,7 @@ Returns the macroblock's sub-partition mode.
 
 **Native result:** `subMbPartMode_e`.
 
-**Call shape [`h264bsdSubMbPartMode`](../video.lm2#L67):**
+**Call shape [`h264bsdSubMbPartMode`](../video.lm2#L2017):**
 
 ```lm2
 video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
@@ -5310,7 +5470,9 @@ Source: [h264bsd_macroblock_layer.c:1424](https://github.com/oneam/h264bsd/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdValidParamSets ( storage_t * pStorage )
@@ -5337,7 +5499,7 @@ HANTRO_NOK  no valid combinations found
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdValidParamSets`](../video.lm2#L1709):**
+**Call shape [`h264bsdValidParamSets`](../video.lm2#L1847):**
 
 ```lm2
 video\h264bsd\h264bsdValidParamSets(input_pStorage)
@@ -5355,7 +5517,9 @@ Source: [h264bsd_storage.c:843](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStorage` | `@c.storage_t` | — |
+| `pStorage` | `@storage_t` | — |
+
+**LMX result type:** `u32`.
 
 ```c
 u32 h264bsdVideoRange ( storage_t * pStorage )
@@ -5376,7 +5540,7 @@ pStorage    pointer to storage structure
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdVideoRange`](../video.lm2#L1717):**
+**Call shape [`h264bsdVideoRange`](../video.lm2#L1855):**
 
 ```lm2
 video\h264bsd\h264bsdVideoRange(input_pStorage)
@@ -5394,8 +5558,8 @@ Source: [h264bsd_decoder.c:877](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@c.image_t` | — |
-| `data` | `@c.u8` | — |
+| `image` | `@image_t` | — |
+| `data` | `@u8` | — |
 
 ```c
 void h264bsdWriteMacroblock ( image_t * image , u8 * data )
@@ -5420,7 +5584,7 @@ image   pointer to the image where the macroblock will be written
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdWriteMacroblock`](../video.lm2#L374):**
+**Call shape [`h264bsdWriteMacroblock`](../video.lm2#L375):**
 
 ```lm2
 video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
@@ -5438,10 +5602,10 @@ Source: [h264bsd_image.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@c.image_t` | — |
-| `mbNum` | `c.u32` | — |
-| `data` | `@c.u8` | — |
-| `residual` | `c.lmx_media_h264bsd_i32_16_9667daccb5` | — |
+| `image` | `@image_t` | — |
+| `mbNum` | `u32` | — |
+| `data` | `@u8` | — |
+| `residual` | `i32_array_array_16` | — |
 
 ```c
 void h264bsdWriteOutputBlocks ( image_t * image , u32 mbNum , u8 * data , i32 residual [ ] [ 16 ] )
@@ -5471,7 +5635,7 @@ image       pointer to the image where the data will be written
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdWriteOutputBlocks`](../video.lm2#L350):**
+**Call shape [`h264bsdWriteOutputBlocks`](../video.lm2#L421):**
 
 ```lm2
 video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)

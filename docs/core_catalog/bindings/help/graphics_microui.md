@@ -13,7 +13,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 
 ```c
 void mu_begin ( mu_Context * ctx )
@@ -21,7 +21,7 @@ void mu_begin ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape [`mu_begin`](../ui.lm2#L657):**
+**Call shape [`mu_begin`](../ui.lm2#L757):**
 
 ```lm2
 ui\microui\mu_begin(input_ctx)
@@ -41,8 +41,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `name` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `ctx` | `@mu_Context` | — |
+| `name` | `const_char_ptr` | — |
 | `opt` | `int` | — |
 
 ```c
@@ -51,7 +51,7 @@ void mu_begin_panel_ex ( mu_Context * ctx , const char * name , int opt )
 
 **Native result:** `void`.
 
-**Call shape [`mu_begin_panel_ex`](../ui.lm2#L170):**
+**Call shape [`mu_begin_panel_ex`](../ui.lm2#L137):**
 
 ```lm2
 ui\microui\mu_begin_panel_ex(input_ctx input_name input_opt)
@@ -71,8 +71,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `name` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `ctx` | `@mu_Context` | — |
+| `name` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mu_begin_popup ( mu_Context * ctx , const char * name )
@@ -100,9 +102,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `label` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `ctx` | `@mu_Context` | — |
+| `label` | `const_char_ptr` | — |
 | `opt` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mu_begin_treenode_ex ( mu_Context * ctx , const char * label , int opt )
@@ -110,7 +114,7 @@ int mu_begin_treenode_ex ( mu_Context * ctx , const char * label , int opt )
 
 **Native result:** `int`.
 
-**Call shape [`mu_begin_treenode_ex`](../ui.lm2#L151):**
+**Call shape [`mu_begin_treenode_ex`](../ui.lm2#L118):**
 
 ```lm2
 ui\microui\mu_begin_treenode_ex(input_ctx input_label input_opt)
@@ -130,10 +134,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `title` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
-| `rect` | `c.mu_Rect` | — |
+| `ctx` | `@mu_Context` | — |
+| `title` | `const_char_ptr` | — |
+| `rect` | `mu_Rect` | — |
 | `opt` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mu_begin_window_ex ( mu_Context * ctx , const char * title , mu_Rect rect , int opt )
@@ -141,7 +147,7 @@ int mu_begin_window_ex ( mu_Context * ctx , const char * title , mu_Rect rect , 
 
 **Native result:** `int`.
 
-**Call shape [`mu_begin_window_ex`](../ui.lm2#L120):**
+**Call shape [`mu_begin_window_ex`](../ui.lm2#L169):**
 
 ```lm2
 ui\microui\mu_begin_window_ex(input_ctx input_title input_rect input_opt)
@@ -161,8 +167,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `cnt` | `@c.mu_Container` | — |
+| `ctx` | `@mu_Context` | — |
+| `cnt` | `@mu_Container` | — |
 
 ```c
 void mu_bring_to_front ( mu_Context * ctx , mu_Container * cnt )
@@ -170,7 +176,7 @@ void mu_bring_to_front ( mu_Context * ctx , mu_Container * cnt )
 
 **Native result:** `void`.
 
-**Call shape [`mu_bring_to_front`](../ui.lm2#L498):**
+**Call shape [`mu_bring_to_front`](../ui.lm2#L534):**
 
 ```lm2
 ui\microui\mu_bring_to_front(input_ctx input_cnt)
@@ -190,10 +196,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `label` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `ctx` | `@mu_Context` | — |
+| `label` | `const_char_ptr` | — |
 | `icon` | `int` | — |
 | `opt` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mu_button_ex ( mu_Context * ctx , const char * label , int icon , int opt )
@@ -201,7 +209,7 @@ int mu_button_ex ( mu_Context * ctx , const char * label , int icon , int opt )
 
 **Native result:** `int`.
 
-**Call shape [`mu_button_ex`](../ui.lm2#L186):**
+**Call shape [`mu_button_ex`](../ui.lm2#L153):**
 
 ```lm2
 ui\microui\mu_button_ex(input_ctx input_label input_icon input_opt)
@@ -221,8 +229,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `r` | `c.mu_Rect` | — |
+| `ctx` | `@mu_Context` | — |
+| `r` | `mu_Rect` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mu_check_clip ( mu_Context * ctx , mu_Rect r )
@@ -230,7 +240,7 @@ int mu_check_clip ( mu_Context * ctx , mu_Rect r )
 
 **Native result:** `int`.
 
-**Call shape [`mu_check_clip`](../ui.lm2#L300):**
+**Call shape [`mu_check_clip`](../ui.lm2#L427):**
 
 ```lm2
 ui\microui\mu_check_clip(input_ctx input_r)
@@ -250,9 +260,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `label` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `ctx` | `@mu_Context` | — |
+| `label` | `const_char_ptr` | — |
 | `state` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mu_checkbox ( mu_Context * ctx , const char * label , int * state )
@@ -285,6 +297,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `b` | `int` | — |
 | `a` | `int` | — |
 
+**LMX result type:** `mu_Color`.
+
 ```c
 mu_Color mu_color ( int r , int g , int b , int a )
 ```
@@ -311,9 +325,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `rect` | `c.mu_Rect` | — |
-| `color` | `c.mu_Color` | — |
+| `ctx` | `@mu_Context` | — |
+| `rect` | `mu_Rect` | — |
+| `color` | `mu_Color` | — |
 
 ```c
 void mu_draw_box ( mu_Context * ctx , mu_Rect rect , mu_Color color )
@@ -321,7 +335,7 @@ void mu_draw_box ( mu_Context * ctx , mu_Rect rect , mu_Color color )
 
 **Native result:** `void`.
 
-**Call shape [`mu_draw_box`](../ui.lm2#L340):**
+**Call shape [`mu_draw_box`](../ui.lm2#L480):**
 
 ```lm2
 ui\microui\mu_draw_box(input_ctx input_rect input_color)
@@ -341,9 +355,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `id` | `c.mu_Id` | — |
-| `rect` | `c.mu_Rect` | — |
+| `ctx` | `@mu_Context` | — |
+| `id` | `mu_Id` | — |
+| `rect` | `mu_Rect` | — |
 | `colorid` | `int` | — |
 | `opt` | `int` | — |
 
@@ -353,7 +367,7 @@ void mu_draw_control_frame ( mu_Context * ctx , mu_Id id , mu_Rect rect , int co
 
 **Native result:** `void`.
 
-**Call shape [`mu_draw_control_frame`](../ui.lm2#L288):**
+**Call shape [`mu_draw_control_frame`](../ui.lm2#L415):**
 
 ```lm2
 ui\microui\mu_draw_control_frame(input_ctx input_id input_rect input_colorid input_opt)
@@ -373,9 +387,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `str` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
-| `rect` | `c.mu_Rect` | — |
+| `ctx` | `@mu_Context` | — |
+| `str` | `const_char_ptr` | — |
+| `rect` | `mu_Rect` | — |
 | `colorid` | `int` | — |
 | `opt` | `int` | — |
 
@@ -385,7 +399,7 @@ void mu_draw_control_text ( mu_Context * ctx , const char * str , mu_Rect rect ,
 
 **Native result:** `void`.
 
-**Call shape [`mu_draw_control_text`](../ui.lm2#L137):**
+**Call shape [`mu_draw_control_text`](../ui.lm2#L186):**
 
 ```lm2
 ui\microui\mu_draw_control_text(input_ctx input_str input_rect input_colorid input_opt)
@@ -405,10 +419,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 | `id` | `int` | — |
-| `rect` | `c.mu_Rect` | — |
-| `color` | `c.mu_Color` | — |
+| `rect` | `mu_Rect` | — |
+| `color` | `mu_Color` | — |
 
 ```c
 void mu_draw_icon ( mu_Context * ctx , int id , mu_Rect rect , mu_Color color )
@@ -416,7 +430,7 @@ void mu_draw_icon ( mu_Context * ctx , int id , mu_Rect rect , mu_Color color )
 
 **Native result:** `void`.
 
-**Call shape [`mu_draw_icon`](../ui.lm2#L427):**
+**Call shape [`mu_draw_icon`](../ui.lm2#L353):**
 
 ```lm2
 ui\microui\mu_draw_icon(input_ctx input_id input_rect input_color)
@@ -436,9 +450,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `rect` | `c.mu_Rect` | — |
-| `color` | `c.mu_Color` | — |
+| `ctx` | `@mu_Context` | — |
+| `rect` | `mu_Rect` | — |
+| `color` | `mu_Color` | — |
 
 ```c
 void mu_draw_rect ( mu_Context * ctx , mu_Rect rect , mu_Color color )
@@ -446,7 +460,7 @@ void mu_draw_rect ( mu_Context * ctx , mu_Rect rect , mu_Color color )
 
 **Native result:** `void`.
 
-**Call shape [`mu_draw_rect`](../ui.lm2#L347):**
+**Call shape [`mu_draw_rect`](../ui.lm2#L487):**
 
 ```lm2
 ui\microui\mu_draw_rect(input_ctx input_rect input_color)
@@ -466,12 +480,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `font` | `c.mu_Font` | — |
-| `str` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `ctx` | `@mu_Context` | — |
+| `font` | `mu_Font` | — |
+| `str` | `const_char_ptr` | — |
 | `len` | `int` | — |
-| `pos` | `c.mu_Vec2` | — |
-| `color` | `c.mu_Color` | — |
+| `pos` | `mu_Vec2` | — |
+| `color` | `mu_Color` | — |
 
 ```c
 void mu_draw_text ( mu_Context * ctx , mu_Font font , const char * str , int len , mu_Vec2 pos , mu_Color color )
@@ -479,7 +493,7 @@ void mu_draw_text ( mu_Context * ctx , mu_Font font , const char * str , int len
 
 **Native result:** `void`.
 
-**Call shape [`mu_draw_text`](../ui.lm2#L245):**
+**Call shape [`mu_draw_text`](../ui.lm2#L372):**
 
 ```lm2
 ui\microui\mu_draw_text(input_ctx input_font input_str input_len input_pos input_color)
@@ -499,7 +513,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 
 ```c
 void mu_end ( mu_Context * ctx )
@@ -507,7 +521,7 @@ void mu_end ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape [`mu_end`](../ui.lm2#L662):**
+**Call shape [`mu_end`](../ui.lm2#L762):**
 
 ```lm2
 ui\microui\mu_end(input_ctx)
@@ -527,7 +541,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 
 ```c
 void mu_end_panel ( mu_Context * ctx )
@@ -535,7 +549,7 @@ void mu_end_panel ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape [`mu_end_panel`](../ui.lm2#L667):**
+**Call shape [`mu_end_panel`](../ui.lm2#L767):**
 
 ```lm2
 ui\microui\mu_end_panel(input_ctx)
@@ -555,7 +569,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 
 ```c
 void mu_end_popup ( mu_Context * ctx )
@@ -563,7 +577,7 @@ void mu_end_popup ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape [`mu_end_popup`](../ui.lm2#L672):**
+**Call shape [`mu_end_popup`](../ui.lm2#L772):**
 
 ```lm2
 ui\microui\mu_end_popup(input_ctx)
@@ -583,7 +597,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 
 ```c
 void mu_end_treenode ( mu_Context * ctx )
@@ -591,7 +605,7 @@ void mu_end_treenode ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape [`mu_end_treenode`](../ui.lm2#L677):**
+**Call shape [`mu_end_treenode`](../ui.lm2#L777):**
 
 ```lm2
 ui\microui\mu_end_treenode(input_ctx)
@@ -611,7 +625,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 
 ```c
 void mu_end_window ( mu_Context * ctx )
@@ -619,7 +633,7 @@ void mu_end_window ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape [`mu_end_window`](../ui.lm2#L682):**
+**Call shape [`mu_end_window`](../ui.lm2#L782):**
 
 ```lm2
 ui\microui\mu_end_window(input_ctx)
@@ -639,7 +653,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
+
+**LMX result type:** `mu_Rect`.
 
 ```c
 mu_Rect mu_get_clip_rect ( mu_Context * ctx )
@@ -647,7 +663,7 @@ mu_Rect mu_get_clip_rect ( mu_Context * ctx )
 
 **Native result:** `mu_Rect`.
 
-**Call shape [`mu_get_clip_rect`](../ui.lm2#L635):**
+**Call shape [`mu_get_clip_rect`](../ui.lm2#L735):**
 
 ```lm2
 ui\microui\mu_get_clip_rect(input_ctx)
@@ -667,8 +683,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `name` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `ctx` | `@mu_Context` | — |
+| `name` | `const_char_ptr` | — |
+
+**LMX result type:** `@mu_Container`.
 
 ```c
 mu_Container * mu_get_container ( mu_Context * ctx , const char * name )
@@ -696,7 +714,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
+
+**LMX result type:** `@mu_Container`.
 
 ```c
 mu_Container * mu_get_current_container ( mu_Context * ctx )
@@ -704,7 +724,7 @@ mu_Container * mu_get_current_container ( mu_Context * ctx )
 
 **Native result:** `mu_Container *`.
 
-**Call shape [`mu_get_current_container`](../ui.lm2#L649):**
+**Call shape [`mu_get_current_container`](../ui.lm2#L749):**
 
 ```lm2
 ui\microui\mu_get_current_container(input_ctx)
@@ -724,9 +744,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `data` | `c.lmx_graphics_microui_readonly_void_e80c4e068c` | — |
+| `ctx` | `@mu_Context` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `int` | — |
+
+**LMX result type:** `mu_Id`.
 
 ```c
 mu_Id mu_get_id ( mu_Context * ctx , const void * data , int size )
@@ -754,9 +776,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `label` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `ctx` | `@mu_Context` | — |
+| `label` | `const_char_ptr` | — |
 | `opt` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mu_header_ex ( mu_Context * ctx , const char * label , int opt )
@@ -764,7 +788,7 @@ int mu_header_ex ( mu_Context * ctx , const char * label , int opt )
 
 **Native result:** `int`.
 
-**Call shape [`mu_header_ex`](../ui.lm2#L158):**
+**Call shape [`mu_header_ex`](../ui.lm2#L125):**
 
 ```lm2
 ui\microui\mu_header_ex(input_ctx input_label input_opt)
@@ -784,7 +808,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 
 ```c
 void mu_init ( mu_Context * ctx )
@@ -792,7 +816,7 @@ void mu_init ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape [`mu_init`](../ui.lm2#L687):**
+**Call shape [`mu_init`](../ui.lm2#L787):**
 
 ```lm2
 ui\microui\mu_init(input_ctx)
@@ -812,7 +836,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 | `key` | `int` | — |
 
 ```c
@@ -821,7 +845,7 @@ void mu_input_keydown ( mu_Context * ctx , int key )
 
 **Native result:** `void`.
 
-**Call shape [`mu_input_keydown`](../ui.lm2#L381):**
+**Call shape [`mu_input_keydown`](../ui.lm2#L247):**
 
 ```lm2
 ui\microui\mu_input_keydown(input_ctx input_key)
@@ -841,7 +865,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 | `key` | `int` | — |
 
 ```c
@@ -850,7 +874,7 @@ void mu_input_keyup ( mu_Context * ctx , int key )
 
 **Native result:** `void`.
 
-**Call shape [`mu_input_keyup`](../ui.lm2#L387):**
+**Call shape [`mu_input_keyup`](../ui.lm2#L253):**
 
 ```lm2
 ui\microui\mu_input_keyup(input_ctx input_key)
@@ -870,7 +894,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `btn` | `int` | — |
@@ -881,7 +905,7 @@ void mu_input_mousedown ( mu_Context * ctx , int x , int y , int btn )
 
 **Native result:** `void`.
 
-**Call shape [`mu_input_mousedown`](../ui.lm2#L479):**
+**Call shape [`mu_input_mousedown`](../ui.lm2#L330):**
 
 ```lm2
 ui\microui\mu_input_mousedown(input_ctx input_x input_y input_btn)
@@ -901,7 +925,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 
@@ -913,7 +937,7 @@ void mu_input_mousemove ( mu_Context * ctx , int x , int y )
 
 **Native result:** `void`.
 
-**Call shape [`mu_input_mousemove`](../ui.lm2#L457):**
+**Call shape [`mu_input_mousemove`](../ui.lm2#L308):**
 
 ```lm2
 ui\microui\mu_input_mousemove(input_ctx input_x input_y)
@@ -931,7 +955,7 @@ Source: [microui.c:376](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `btn` | `int` | — |
@@ -942,7 +966,7 @@ void mu_input_mouseup ( mu_Context * ctx , int x , int y , int btn )
 
 **Native result:** `void`.
 
-**Call shape [`mu_input_mouseup`](../ui.lm2#L487):**
+**Call shape [`mu_input_mouseup`](../ui.lm2#L338):**
 
 ```lm2
 ui\microui\mu_input_mouseup(input_ctx input_x input_y input_btn)
@@ -962,7 +986,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 
@@ -972,7 +996,7 @@ void mu_input_scroll ( mu_Context * ctx , int x , int y )
 
 **Native result:** `void`.
 
-**Call shape [`mu_input_scroll`](../ui.lm2#L464):**
+**Call shape [`mu_input_scroll`](../ui.lm2#L315):**
 
 ```lm2
 ui\microui\mu_input_scroll(input_ctx input_x input_y)
@@ -992,8 +1016,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `text` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `ctx` | `@mu_Context` | — |
+| `text` | `const_char_ptr` | — |
 
 ```c
 void mu_input_text ( mu_Context * ctx , const char * text )
@@ -1021,8 +1045,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `text` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `ctx` | `@mu_Context` | — |
+| `text` | `const_char_ptr` | — |
 
 ```c
 void mu_label ( mu_Context * ctx , const char * text )
@@ -1050,7 +1074,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 
 ```c
 void mu_layout_begin_column ( mu_Context * ctx )
@@ -1058,7 +1082,7 @@ void mu_layout_begin_column ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape [`mu_layout_begin_column`](../ui.lm2#L692):**
+**Call shape [`mu_layout_begin_column`](../ui.lm2#L792):**
 
 ```lm2
 ui\microui\mu_layout_begin_column(input_ctx)
@@ -1078,7 +1102,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 
 ```c
 void mu_layout_end_column ( mu_Context * ctx )
@@ -1086,7 +1110,7 @@ void mu_layout_end_column ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape [`mu_layout_end_column`](../ui.lm2#L697):**
+**Call shape [`mu_layout_end_column`](../ui.lm2#L797):**
 
 ```lm2
 ui\microui\mu_layout_end_column(input_ctx)
@@ -1106,7 +1130,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 | `height` | `int` | — |
 
 ```c
@@ -1115,7 +1139,7 @@ void mu_layout_height ( mu_Context * ctx , int height )
 
 **Native result:** `void`.
 
-**Call shape [`mu_layout_height`](../ui.lm2#L371):**
+**Call shape [`mu_layout_height`](../ui.lm2#L237):**
 
 ```lm2
 ui\microui\mu_layout_height(input_ctx input_height)
@@ -1135,7 +1159,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
+
+**LMX result type:** `mu_Rect`.
 
 ```c
 mu_Rect mu_layout_next ( mu_Context * ctx )
@@ -1143,7 +1169,7 @@ mu_Rect mu_layout_next ( mu_Context * ctx )
 
 **Native result:** `mu_Rect`.
 
-**Call shape [`mu_layout_next`](../ui.lm2#L640):**
+**Call shape [`mu_layout_next`](../ui.lm2#L740):**
 
 ```lm2
 ui\microui\mu_layout_next(input_ctx)
@@ -1163,9 +1189,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 | `items` | `int` | — |
-| `widths` | `c.lmx_graphics_microui_readonly_int_7b6929b461` | — |
+| `widths` | `const_int_ptr` | — |
 | `height` | `int` | — |
 
 ```c
@@ -1174,7 +1200,7 @@ void mu_layout_row ( mu_Context * ctx , int items , const int * widths , int hei
 
 **Native result:** `void`.
 
-**Call shape [`mu_layout_row`](../ui.lm2#L412):**
+**Call shape [`mu_layout_row`](../ui.lm2#L278):**
 
 ```lm2
 ui\microui\mu_layout_row(input_ctx input_items input_widths input_height)
@@ -1194,8 +1220,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `r` | `c.mu_Rect` | — |
+| `ctx` | `@mu_Context` | — |
+| `r` | `mu_Rect` | — |
 | `relative` | `int` | — |
 
 ```c
@@ -1204,7 +1230,7 @@ void mu_layout_set_next ( mu_Context * ctx , mu_Rect r , int relative )
 
 **Native result:** `void`.
 
-**Call shape [`mu_layout_set_next`](../ui.lm2#L360):**
+**Call shape [`mu_layout_set_next`](../ui.lm2#L467):**
 
 ```lm2
 ui\microui\mu_layout_set_next(input_ctx input_r input_relative)
@@ -1224,7 +1250,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 | `width` | `int` | — |
 
 ```c
@@ -1233,7 +1259,7 @@ void mu_layout_width ( mu_Context * ctx , int width )
 
 **Native result:** `void`.
 
-**Call shape [`mu_layout_width`](../ui.lm2#L397):**
+**Call shape [`mu_layout_width`](../ui.lm2#L263):**
 
 ```lm2
 ui\microui\mu_layout_width(input_ctx input_width)
@@ -1253,8 +1279,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `rect` | `c.mu_Rect` | — |
+| `ctx` | `@mu_Context` | — |
+| `rect` | `mu_Rect` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mu_mouse_over ( mu_Context * ctx , mu_Rect rect )
@@ -1262,7 +1290,7 @@ int mu_mouse_over ( mu_Context * ctx , mu_Rect rect )
 
 **Native result:** `int`.
 
-**Call shape [`mu_mouse_over`](../ui.lm2#L311):**
+**Call shape [`mu_mouse_over`](../ui.lm2#L438):**
 
 ```lm2
 ui\microui\mu_mouse_over(input_ctx input_rect)
@@ -1282,8 +1310,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `cmd` | `@@c.mu_Command` | — |
+| `ctx` | `@mu_Context` | — |
+| `cmd` | `@@mu_Command` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mu_next_command ( mu_Context * ctx , mu_Command * * cmd )
@@ -1311,11 +1341,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `value` | `@c.mu_Real` | — |
-| `step` | `c.mu_Real` | — |
-| `fmt` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `ctx` | `@mu_Context` | — |
+| `value` | `@mu_Real` | — |
+| `step` | `mu_Real` | — |
+| `fmt` | `const_char_ptr` | — |
 | `opt` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mu_number_ex ( mu_Context * ctx , mu_Real * value , mu_Real step , const char * fmt , int opt )
@@ -1323,7 +1355,7 @@ int mu_number_ex ( mu_Context * ctx , mu_Real * value , mu_Real step , const cha
 
 **Native result:** `int`.
 
-**Call shape [`mu_number_ex`](../ui.lm2#L555):**
+**Call shape [`mu_number_ex`](../ui.lm2#L591):**
 
 ```lm2
 ui\microui\mu_number_ex(input_ctx input_value input_step input_fmt input_opt)
@@ -1343,8 +1375,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `name` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `ctx` | `@mu_Context` | — |
+| `name` | `const_char_ptr` | — |
 
 ```c
 void mu_open_popup ( mu_Context * ctx , const char * name )
@@ -1372,10 +1404,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `items` | `@c.mu_PoolItem` | — |
+| `ctx` | `@mu_Context` | — |
+| `items` | `@mu_PoolItem` | — |
 | `len` | `int` | — |
-| `id` | `c.mu_Id` | — |
+| `id` | `mu_Id` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mu_pool_get ( mu_Context * ctx , mu_PoolItem * items , int len , mu_Id id )
@@ -1383,7 +1417,7 @@ int mu_pool_get ( mu_Context * ctx , mu_PoolItem * items , int len , mu_Id id )
 
 **Native result:** `int`.
 
-**Call shape [`mu_pool_get`](../ui.lm2#L527):**
+**Call shape [`mu_pool_get`](../ui.lm2#L563):**
 
 ```lm2
 ui\microui\mu_pool_get(input_ctx input_items input_len input_id)
@@ -1403,10 +1437,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `items` | `@c.mu_PoolItem` | — |
+| `ctx` | `@mu_Context` | — |
+| `items` | `@mu_PoolItem` | — |
 | `len` | `int` | — |
-| `id` | `c.mu_Id` | — |
+| `id` | `mu_Id` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mu_pool_init ( mu_Context * ctx , mu_PoolItem * items , int len , mu_Id id )
@@ -1416,7 +1452,7 @@ int mu_pool_init ( mu_Context * ctx , mu_PoolItem * items , int len , mu_Id id )
 
 **Native result:** `int`.
 
-**Call shape [`mu_pool_init`](../ui.lm2#L537):**
+**Call shape [`mu_pool_init`](../ui.lm2#L573):**
 
 ```lm2
 ui\microui\mu_pool_init(input_ctx input_items input_len input_id)
@@ -1434,8 +1470,8 @@ Source: [microui.c:342](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `items` | `@c.mu_PoolItem` | — |
+| `ctx` | `@mu_Context` | — |
+| `items` | `@mu_PoolItem` | — |
 | `idx` | `int` | — |
 
 ```c
@@ -1444,7 +1480,7 @@ void mu_pool_update ( mu_Context * ctx , mu_PoolItem * items , int idx )
 
 **Native result:** `void`.
 
-**Call shape [`mu_pool_update`](../ui.lm2#L511):**
+**Call shape [`mu_pool_update`](../ui.lm2#L547):**
 
 ```lm2
 ui\microui\mu_pool_update(input_ctx input_items input_idx)
@@ -1464,7 +1500,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 
 ```c
 void mu_pop_clip_rect ( mu_Context * ctx )
@@ -1472,7 +1508,7 @@ void mu_pop_clip_rect ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape [`mu_pop_clip_rect`](../ui.lm2#L702):**
+**Call shape [`mu_pop_clip_rect`](../ui.lm2#L802):**
 
 ```lm2
 ui\microui\mu_pop_clip_rect(input_ctx)
@@ -1492,7 +1528,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 
 ```c
 void mu_pop_id ( mu_Context * ctx )
@@ -1500,7 +1536,7 @@ void mu_pop_id ( mu_Context * ctx )
 
 **Native result:** `void`.
 
-**Call shape [`mu_pop_id`](../ui.lm2#L707):**
+**Call shape [`mu_pop_id`](../ui.lm2#L807):**
 
 ```lm2
 ui\microui\mu_pop_id(input_ctx)
@@ -1520,8 +1556,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `rect` | `c.mu_Rect` | — |
+| `ctx` | `@mu_Context` | — |
+| `rect` | `mu_Rect` | — |
 
 ```c
 void mu_push_clip_rect ( mu_Context * ctx , mu_Rect rect )
@@ -1529,7 +1565,7 @@ void mu_push_clip_rect ( mu_Context * ctx , mu_Rect rect )
 
 **Native result:** `void`.
 
-**Call shape [`mu_push_clip_rect`](../ui.lm2#L321):**
+**Call shape [`mu_push_clip_rect`](../ui.lm2#L448):**
 
 ```lm2
 ui\microui\mu_push_clip_rect(input_ctx input_rect)
@@ -1549,9 +1585,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 | `type` | `int` | — |
 | `size` | `int` | — |
+
+**LMX result type:** `@mu_Command`.
 
 ```c
 mu_Command * mu_push_command ( mu_Context * ctx , int type , int size )
@@ -1561,7 +1599,7 @@ mu_Command * mu_push_command ( mu_Context * ctx , int type , int size )
 
 **Native result:** `mu_Command *`.
 
-**Call shape [`mu_push_command`](../ui.lm2#L443):**
+**Call shape [`mu_push_command`](../ui.lm2#L294):**
 
 ```lm2
 ui\microui\mu_push_command(input_ctx input_type input_size)
@@ -1579,8 +1617,8 @@ Source: [microui.c:423](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `data` | `c.lmx_graphics_microui_readonly_void_e80c4e068c` | — |
+| `ctx` | `@mu_Context` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `int` | — |
 
 ```c
@@ -1614,6 +1652,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `w` | `int` | — |
 | `h` | `int` | — |
 
+**LMX result type:** `mu_Rect`.
+
 ```c
 mu_Rect mu_rect ( int x , int y , int w , int h )
 ```
@@ -1640,8 +1680,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `rect` | `c.mu_Rect` | — |
+| `ctx` | `@mu_Context` | — |
+| `rect` | `mu_Rect` | — |
 
 ```c
 void mu_set_clip ( mu_Context * ctx , mu_Rect rect )
@@ -1649,7 +1689,7 @@ void mu_set_clip ( mu_Context * ctx , mu_Rect rect )
 
 **Native result:** `void`.
 
-**Call shape [`mu_set_clip`](../ui.lm2#L327):**
+**Call shape [`mu_set_clip`](../ui.lm2#L454):**
 
 ```lm2
 ui\microui\mu_set_clip(input_ctx input_rect)
@@ -1669,8 +1709,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `id` | `c.mu_Id` | — |
+| `ctx` | `@mu_Context` | — |
+| `id` | `mu_Id` | — |
 
 ```c
 void mu_set_focus ( mu_Context * ctx , mu_Id id )
@@ -1678,7 +1718,7 @@ void mu_set_focus ( mu_Context * ctx , mu_Id id )
 
 **Native result:** `void`.
 
-**Call shape [`mu_set_focus`](../ui.lm2#L256):**
+**Call shape [`mu_set_focus`](../ui.lm2#L383):**
 
 ```lm2
 ui\microui\mu_set_focus(input_ctx input_id)
@@ -1698,13 +1738,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `value` | `@c.mu_Real` | — |
-| `low` | `c.mu_Real` | — |
-| `high` | `c.mu_Real` | — |
-| `step` | `c.mu_Real` | — |
-| `fmt` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `ctx` | `@mu_Context` | — |
+| `value` | `@mu_Real` | — |
+| `low` | `mu_Real` | — |
+| `high` | `mu_Real` | — |
+| `step` | `mu_Real` | — |
+| `fmt` | `const_char_ptr` | — |
 | `opt` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mu_slider_ex ( mu_Context * ctx , mu_Real * value , mu_Real low , mu_Real high , mu_Real step , const char * fmt , int opt )
@@ -1712,7 +1754,7 @@ int mu_slider_ex ( mu_Context * ctx , mu_Real * value , mu_Real low , mu_Real hi
 
 **Native result:** `int`.
 
-**Call shape [`mu_slider_ex`](../ui.lm2#L577):**
+**Call shape [`mu_slider_ex`](../ui.lm2#L613):**
 
 ```lm2
 ui\microui\mu_slider_ex(input_ctx input_value input_low input_high input_step input_fmt input_opt)
@@ -1732,8 +1774,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `text` | `c.lmx_graphics_microui_readonly_char_15b1f747a3` | — |
+| `ctx` | `@mu_Context` | — |
+| `text` | `const_char_ptr` | — |
 
 ```c
 void mu_text ( mu_Context * ctx , const char * text )
@@ -1761,10 +1803,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 | `buf` | `@char` | — |
 | `bufsz` | `int` | — |
 | `opt` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mu_textbox_ex ( mu_Context * ctx , char * buf , int bufsz , int opt )
@@ -1772,7 +1816,7 @@ int mu_textbox_ex ( mu_Context * ctx , char * buf , int bufsz , int opt )
 
 **Native result:** `int`.
 
-**Call shape [`mu_textbox_ex`](../ui.lm2#L613):**
+**Call shape [`mu_textbox_ex`](../ui.lm2#L503):**
 
 ```lm2
 ui\microui\mu_textbox_ex(input_ctx input_buf input_bufsz input_opt)
@@ -1792,12 +1836,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
+| `ctx` | `@mu_Context` | — |
 | `buf` | `@char` | — |
 | `bufsz` | `int` | — |
-| `id` | `c.mu_Id` | — |
-| `r` | `c.mu_Rect` | — |
+| `id` | `mu_Id` | — |
+| `r` | `mu_Rect` | — |
 | `opt` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mu_textbox_raw ( mu_Context * ctx , char * buf , int bufsz , mu_Id id , mu_Rect r , int opt )
@@ -1805,7 +1851,7 @@ int mu_textbox_raw ( mu_Context * ctx , char * buf , int bufsz , mu_Id id , mu_R
 
 **Native result:** `int`.
 
-**Call shape [`mu_textbox_raw`](../ui.lm2#L597):**
+**Call shape [`mu_textbox_raw`](../ui.lm2#L523):**
 
 ```lm2
 ui\microui\mu_textbox_raw(input_ctx input_buf input_bufsz input_id input_r input_opt)
@@ -1825,9 +1871,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.mu_Context` | — |
-| `id` | `c.mu_Id` | — |
-| `rect` | `c.mu_Rect` | — |
+| `ctx` | `@mu_Context` | — |
+| `id` | `mu_Id` | — |
+| `rect` | `mu_Rect` | — |
 | `opt` | `int` | — |
 
 ```c
@@ -1836,7 +1882,7 @@ void mu_update_control ( mu_Context * ctx , mu_Id id , mu_Rect rect , int opt )
 
 **Native result:** `void`.
 
-**Call shape [`mu_update_control`](../ui.lm2#L271):**
+**Call shape [`mu_update_control`](../ui.lm2#L398):**
 
 ```lm2
 ui\microui\mu_update_control(input_ctx input_id input_rect input_opt)
@@ -1858,6 +1904,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `int` | — |
 | `y` | `int` | — |
+
+**LMX result type:** `mu_Vec2`.
 
 ```c
 mu_Vec2 mu_vec2 ( int x , int y )

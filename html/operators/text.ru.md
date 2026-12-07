@@ -10,15 +10,15 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L8236) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L1219) | Строки, память и переносимые операции стандартной библиотеки. |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L2955) | Память, строки, контейнеры, файлы и системные службы. |
-| Ryū | [Справка](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L7035) | Кратчайшая запись числа с плавающей точкой, восстанавливающая исходное значение, а также фиксированный и экспоненциальный форматы. |
-| tiny-regex-c | [Справка](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L8304) | Сопоставление компактного подмножества регулярных выражений с возвратом позиции и длины совпадения. |
-| LibWapcaplet | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L3502) | Интернирование строк байтов в общей таблице со счётчиками ссылок: одинаковые строки используют одну запись. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L9487) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L1358) | Строки, память и переносимые операции стандартной библиотеки. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L3224) | Память, строки, контейнеры, файлы и системные службы. |
+| Ryū | [Справка](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L8126) | Кратчайшая запись числа с плавающей точкой, восстанавливающая исходное значение, а также фиксированный и экспоненциальный форматы. |
+| tiny-regex-c | [Справка](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L9565) | Сопоставление компактного подмножества регулярных выражений с возвратом позиции и длины совпадения. |
+| LibWapcaplet | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L3891) | Интернирование строк байтов в общей таблице со счётчиками ссылок: одинаковые строки используют одну запись. |
 | Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L17) | Строки в пулах памяти, экранирование, разбиение и форматирование. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L7179) | Переносимые строковые функции, форматирование и преобразование UTF-8. |
-| utf8.h | [Справка](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L10179) | Операции строк UTF-8 учитывают кодовую точку и число байтов её кодирования как отдельные величины. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L8270) | Переносимые строковые функции, форматирование и преобразование UTF-8. |
+| utf8.h | [Справка](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L11740) | Операции строк UTF-8 учитывают кодовую точку и число байтов её кодирования как отдельные величины. |
 
 ## Связанные группы
 
@@ -82,11 +82,11 @@
 | `n`, `maxlen`, `slen`, `capacity`, `num_bytes`, `size` | Длина данных либо ёмкость назначения. Для байтовых строк единица — байт; bounded-методы читают/пишут не больше указанной границы. |
 | `a`, `p`, `guid`, `pszGUID`, `cbGUID`, `pchGUID`, `size`, `capacity` | Аллокатор/пул, место строкового результата или GUID с буфером заданной ёмкости. Callback получает пользовательское pw при обходе интернированных строк. |
 
-- [`text\GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L7411)
+- [`text\GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L8562)
 
   Получите строковое представление ASCII для данного SDL_GUID.
 
-  **Форма вызова [`SDL_GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L7411):**
+  **Форма вызова [`SDL_GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L8562):**
 
   ```lm2
   text\sdl\GUIDToString(input_guid input_pszGUID input_cbGUID)
@@ -98,13 +98,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_64fb8c7491bb3890).
 
-- [`text\GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L7770)
+- [`text\GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L8921)
 
   Сообщите предпочтительный языковой стандарт пользователя.
 
   **Результат:** завершенный array pointer локали NULL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L7770):**
+  **Форма вызова [`SDL_GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L8921):**
 
   ```lm2
   text\sdl\GetPreferredLocales(input_count)
@@ -116,13 +116,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6ce9f47b67ae0fb2).
 
-- [`text\StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L7210)
+- [`text\StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L8361)
 
   Преобразуйте string GUID в structure SDL_GUID.
 
   **Результат:** structure SDL_GUID.
 
-  **Форма вызова [`SDL_StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L7210):**
+  **Форма вызова [`SDL_StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L8361):**
 
   ```lm2
   text\sdl\StringToGUID(input_pchGUID)
@@ -134,13 +134,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a9f475d96619e219).
 
-- [`text\sdl\strlen`](../../docs/core_catalog/bindings/text.lm2#L7294)
+- [`text\sdl\strlen`](../../docs/core_catalog/bindings/text.lm2#L8445)
 
   Это работает точно так же, как strlen(), но не требует доступа к среде выполнения C.
 
   **Результат:** длина (в byte, исключая нулевой терминатор) `src`.
 
-  **Форма вызова [`SDL_strlen`](../../docs/core_catalog/bindings/text.lm2#L7294):**
+  **Форма вызова [`SDL_strlen`](../../docs/core_catalog/bindings/text.lm2#L8445):**
 
   ```lm2
   text\sdl\strlen(input_str)
@@ -152,13 +152,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5e6e3e983070e685).
 
-- [`text\strlwr`](../../docs/core_catalog/bindings/text.lm2#L7743)
+- [`text\strlwr`](../../docs/core_catalog/bindings/text.lm2#L8894)
 
   Преобразовать string в нижний регистр.
 
   **Результат:** в эту function передан pointer `str`.
 
-  **Форма вызова [`SDL_strlwr`](../../docs/core_catalog/bindings/text.lm2#L7743):**
+  **Форма вызова [`SDL_strlwr`](../../docs/core_catalog/bindings/text.lm2#L8894):**
 
   ```lm2
   text\sdl\strlwr(input_str)
@@ -170,13 +170,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ef971e09b8ea2b8).
 
-- [`text\sdl\strnlen`](../../docs/core_catalog/bindings/text.lm2#L7618)
+- [`text\sdl\strnlen`](../../docs/core_catalog/bindings/text.lm2#L8753)
 
   Это работает точно так же, как strnlen(), но не требует доступа к среде выполнения C.
 
   **Результат:** длина (в byte, исключая нулевой терминатор) `src`, но не более `maxlen`.
 
-  **Форма вызова [`SDL_strnlen`](../../docs/core_catalog/bindings/text.lm2#L7618):**
+  **Форма вызова [`SDL_strnlen`](../../docs/core_catalog/bindings/text.lm2#L8753):**
 
   ```lm2
   text\sdl\strnlen(input_str input_maxlen)
@@ -188,13 +188,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9ba9a6cc0aff561f).
 
-- [`text\strnstr`](../../docs/core_catalog/bindings/text.lm2#L7459)
+- [`text\strnstr`](../../docs/core_catalog/bindings/text.lm2#L8578)
 
   Найдите в string длиной до n byte первый instance определенной подстроки.
 
   **Результат:** pointer на первый instance `needle` в string или NULL, если он не найден.
 
-  **Форма вызова [`SDL_strnstr`](../../docs/core_catalog/bindings/text.lm2#L7459):**
+  **Форма вызова [`SDL_strnstr`](../../docs/core_catalog/bindings/text.lm2#L8578):**
 
   ```lm2
   text\sdl\strnstr(input_haystack input_needle input_maxlen)
@@ -206,13 +206,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_87cd76834fe8600b).
 
-- [`text\strpbrk`](../../docs/core_catalog/bindings/text.lm2#L7250)
+- [`text\strpbrk`](../../docs/core_catalog/bindings/text.lm2#L8401)
 
   Ищет в string первое вхождение любого символа, содержащегося в наборе разрывов, и возвращает pointer из string на этот символ.
 
   **Результат:** pointer на местоположение в строке первого появления символа, присутствующего в наборе разрывов, или NULL, если он не найден.
 
-  **Форма вызова [`SDL_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L7250):**
+  **Форма вызова [`SDL_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L8401):**
 
   ```lm2
   text\sdl\strpbrk(input_str input_breakset)
@@ -224,13 +224,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8af9146a5dc659b5).
 
-- [`text\sdl\strrev`](../../docs/core_catalog/bindings/text.lm2#L7750)
+- [`text\sdl\strrev`](../../docs/core_catalog/bindings/text.lm2#L8901)
 
   Перевернуть содержимое string.
 
   **Результат:** `str`.
 
-  **Форма вызова [`SDL_strrev`](../../docs/core_catalog/bindings/text.lm2#L7750):**
+  **Форма вызова [`SDL_strrev`](../../docs/core_catalog/bindings/text.lm2#L8901):**
 
   ```lm2
   text\sdl\strrev(input_str)
@@ -242,13 +242,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_02806256cc84c5fc).
 
-- [`text\strupr`](../../docs/core_catalog/bindings/text.lm2#L7757)
+- [`text\strupr`](../../docs/core_catalog/bindings/text.lm2#L8908)
 
   Преобразовать string в верхний регистр.
 
   **Результат:** в эту function передан pointer `str`.
 
-  **Форма вызова [`SDL_strupr`](../../docs/core_catalog/bindings/text.lm2#L7757):**
+  **Форма вызова [`SDL_strupr`](../../docs/core_catalog/bindings/text.lm2#L8908):**
 
   ```lm2
   text\sdl\strupr(input_str)
@@ -260,11 +260,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bbb5fa5fe0f3a90b).
 
-- [`text\cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L316)
+- [`text\cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L1231)
 
   Разберите string C `str` на unsigned битовое число 32 и верните его в формате `*n.`. Предположим, что число представлено в базе 10. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения).
 
-  **Форма вызова [`apr_cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L316):**
+  **Форма вызова [`apr_cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L1231):**
 
   ```lm2
   text\apr\cstr_atoui(input_n input_str)
@@ -276,11 +276,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_11cb29a87809e0b1).
 
-- [`text\cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L806)
+- [`text\cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L910)
 
   Разберите string C `str` на unsigned битовое число 64 и верните его в формате `*n.`. Предположим, что число представлено в базе 10. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения).
 
-  **Форма вызова [`apr_cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L806):**
+  **Форма вызова [`apr_cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L910):**
 
   ```lm2
   text\apr\cstr_atoui64(input_n input_str)
@@ -292,11 +292,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ccf274db4b6e1781).
 
-- [`text\cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L62)
+- [`text\cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L191)
 
   Возвращает количество разрывов строк в `msg`, допуская любой вид завершения новой строки (CR, LF, CRLF,  или LFCR), даже несовместимый.
 
-  **Форма вызова [`apr_cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L62):**
+  **Форма вызова [`apr_cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L191):**
 
   ```lm2
   text\apr\cstr_count_newlines(input_msg)
@@ -308,11 +308,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ce193ffa5ddc0802).
 
-- [`text\cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L111)
+- [`text\cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L240)
 
   Пропустите общий префикс `prefix` из string C `str` и верните pointer на следующий символ после префикса. Верните `NULL`, если `str` не начинается с `prefix.`.
 
-  **Форма вызова [`apr_cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L111):**
+  **Форма вызова [`apr_cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L240):**
 
   ```lm2
   text\apr\cstr_skip_prefix(input_str input_prefix)
@@ -324,13 +324,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_75435625dd422052).
 
-- [`text\filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L73)
+- [`text\filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L202)
 
   вернуть последний элемент пути
 
   **Результат:** последний элемент пути
 
-  **Форма вызова [`apr_filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L73):**
+  **Форма вызова [`apr_filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L202):**
 
   ```lm2
   text\apr\filepath_name_get(input_pathname)
@@ -342,13 +342,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f37ebe768a936a24).
 
-- [`text\off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L474)
+- [`text\off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L599)
 
   создать строковое представление apr_off_t, выделенное из пула
 
   **Результат:** Строковое представление числа
 
-  **Форма вызова [`apr_off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L474):**
+  **Форма вызова [`apr_off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L599):**
 
   ```lm2
   text\apr\off_t_toa(input_p input_n)
@@ -360,13 +360,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2ef87a3e55c4c66f).
 
-- [`text\strfsize`](../../docs/core_catalog/bindings/text.lm2#L127)
+- [`text\strfsize`](../../docs/core_catalog/bindings/text.lm2#L266)
 
   Отформатируйте двоичный размер (величины 2^10, а не 10^3) из apr_off_t, как byte, K, M, T и т. д., в четырехсимвольную сжатую удобочитаемую string. Обо всех отрицательных размерах сообщается '-', apr_strfsize форматирует только положительные значения.
 
   **Результат:** Буф передан в apr_strfsize().
 
-  **Форма вызова [`apr_strfsize`](../../docs/core_catalog/bindings/text.lm2#L127):**
+  **Форма вызова [`apr_strfsize`](../../docs/core_catalog/bindings/text.lm2#L266):**
 
   ```lm2
   text\apr\strfsize(input_size input_buf)
@@ -378,9 +378,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_179fb7f14ebef23d).
 
-- [`text\str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L2999)
+- [`text\str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L3265)
 
-  **Форма вызова [`gb_str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L2999):**
+  **Форма вызова [`gb_str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L3265):**
 
   ```lm2
   text\gb\str_has_prefix(input_str input_prefix)
@@ -392,9 +392,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_57ec3afb230fcc1a).
 
-- [`text\str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3010)
+- [`text\str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3276)
 
-  **Форма вызова [`gb_str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3010):**
+  **Форма вызова [`gb_str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3276):**
 
   ```lm2
   text\gb\str_has_suffix(input_str input_suffix)
@@ -406,9 +406,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8dba916a44c03beb).
 
-- [`text\str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3256)
+- [`text\str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3472)
 
-  **Форма вызова [`gb_str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3256):**
+  **Форма вызова [`gb_str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3472):**
 
   ```lm2
   text\gb\str_to_f32(input_str input_end_ptr)
@@ -420,9 +420,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e0a79d9ca70bd0e9).
 
-- [`text\str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3267)
+- [`text\str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3483)
 
-  **Форма вызова [`gb_str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3267):**
+  **Форма вызова [`gb_str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3483):**
 
   ```lm2
   text\gb\str_to_f64(input_str input_end_ptr)
@@ -434,9 +434,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_18c392bb3b23d5f9).
 
-- [`text\str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3281)
+- [`text\str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3497)
 
-  **Форма вызова [`gb_str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3281):**
+  **Форма вызова [`gb_str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3497):**
 
   ```lm2
   text\gb\str_to_i64(input_str input_end_ptr input_base)
@@ -448,11 +448,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_09c2eeffd17a9b50).
 
-- [`text\str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3295)
+- [`text\str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3511)
 
   Сделать лучше
 
-  **Форма вызова [`gb_str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3295):**
+  **Форма вызова [`gb_str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3511):**
 
   ```lm2
   text\gb\str_to_u64(input_str input_end_ptr input_base)
@@ -464,9 +464,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_33bbfba2dc5ca20f).
 
-- [`text\string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3050)
+- [`text\string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3399)
 
-  **Форма вызова [`gb_string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3050):**
+  **Форма вызова [`gb_string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3399):**
 
   ```lm2
   text\gb\string_capacity(input_str)
@@ -478,9 +478,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b8862383050ce3d6).
 
-- [`text\string_clear`](../../docs/core_catalog/bindings/text.lm2#L2971)
+- [`text\string_clear`](../../docs/core_catalog/bindings/text.lm2#L3353)
 
-  **Форма вызова [`gb_string_clear`](../../docs/core_catalog/bindings/text.lm2#L2971):**
+  **Форма вызова [`gb_string_clear`](../../docs/core_catalog/bindings/text.lm2#L3353):**
 
   ```lm2
   text\gb\string_clear(input_str)
@@ -492,9 +492,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e81e03c7f682a3b1).
 
-- [`text\string_free`](../../docs/core_catalog/bindings/text.lm2#L2976)
+- [`text\string_free`](../../docs/core_catalog/bindings/text.lm2#L3358)
 
-  **Форма вызова [`gb_string_free`](../../docs/core_catalog/bindings/text.lm2#L2976):**
+  **Форма вызова [`gb_string_free`](../../docs/core_catalog/bindings/text.lm2#L3358):**
 
   ```lm2
   text\gb\string_free(input_str)
@@ -506,9 +506,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c8e3e369da87deb5).
 
-- [`text\string_length`](../../docs/core_catalog/bindings/text.lm2#L3055)
+- [`text\string_length`](../../docs/core_catalog/bindings/text.lm2#L3404)
 
-  **Форма вызова [`gb_string_length`](../../docs/core_catalog/bindings/text.lm2#L3055):**
+  **Форма вызова [`gb_string_length`](../../docs/core_catalog/bindings/text.lm2#L3404):**
 
   ```lm2
   text\gb\string_length(input_str)
@@ -520,9 +520,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_cf1b3d794194c742).
 
-- [`text\string_make`](../../docs/core_catalog/bindings/text.lm2#L3079)
+- [`text\string_make`](../../docs/core_catalog/bindings/text.lm2#L3552)
 
-  **Форма вызова [`gb_string_make`](../../docs/core_catalog/bindings/text.lm2#L3079):**
+  **Форма вызова [`gb_string_make`](../../docs/core_catalog/bindings/text.lm2#L3552):**
 
   ```lm2
   text\gb\string_make(input_a input_str)
@@ -534,9 +534,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_49cac947d39ce7ab).
 
-- [`text\string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3105)
+- [`text\string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3566)
 
-  **Форма вызова [`gb_string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3105):**
+  **Форма вызова [`gb_string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3566):**
 
   ```lm2
   text\gb\string_make_length(input_a input_str input_num_bytes)
@@ -548,9 +548,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d98125c1d20d1e5a).
 
-- [`text\string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3067)
+- [`text\string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3590)
 
-  **Форма вызова [`gb_string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3067):**
+  **Форма вызова [`gb_string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3590):**
 
   ```lm2
   text\gb\string_make_reserve(input_a input_capacity)
@@ -562,9 +562,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a43dbb961e55faa3).
 
-- [`text\string_set`](../../docs/core_catalog/bindings/text.lm2#L3141)
+- [`text\string_set`](../../docs/core_catalog/bindings/text.lm2#L3614)
 
-  **Форма вызова [`gb_string_set`](../../docs/core_catalog/bindings/text.lm2#L3141):**
+  **Форма вызова [`gb_string_set`](../../docs/core_catalog/bindings/text.lm2#L3614):**
 
   ```lm2
   text\gb\string_set(input_str input_cstr)
@@ -576,9 +576,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d7619a4dec9efe60).
 
-- [`text\strlen`](../../docs/core_catalog/bindings/text.lm2#L3019)
+- [`text\strlen`](../../docs/core_catalog/bindings/text.lm2#L3285)
 
-  **Форма вызова [`gb_strlen`](../../docs/core_catalog/bindings/text.lm2#L3019):**
+  **Форма вызова [`gb_strlen`](../../docs/core_catalog/bindings/text.lm2#L3285):**
 
   ```lm2
   text\gb\strlen(input_str)
@@ -590,9 +590,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a6600473b2590246).
 
-- [`text\strnlen`](../../docs/core_catalog/bindings/text.lm2#L3201)
+- [`text\strnlen`](../../docs/core_catalog/bindings/text.lm2#L3460)
 
-  **Форма вызова [`gb_strnlen`](../../docs/core_catalog/bindings/text.lm2#L3201):**
+  **Форма вызова [`gb_strnlen`](../../docs/core_catalog/bindings/text.lm2#L3460):**
 
   ```lm2
   text\gb\strnlen(input_str input_max_len)
@@ -604,9 +604,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ffb6610e92d49c9f).
 
-- [`text\strrev`](../../docs/core_catalog/bindings/text.lm2#L3407)
+- [`text\strrev`](../../docs/core_catalog/bindings/text.lm2#L3786)
 
-  **Форма вызова [`gb_strrev`](../../docs/core_catalog/bindings/text.lm2#L3407):**
+  **Форма вызова [`gb_strrev`](../../docs/core_catalog/bindings/text.lm2#L3786):**
 
   ```lm2
   text\gb\strrev(input_str)
@@ -618,9 +618,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ff9f806096e28d68).
 
-- [`text\lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1235)
+- [`text\lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1374)
 
-  **Форма вызова [`lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1235):**
+  **Форма вызова [`lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1374):**
 
   ```lm2
   text\ea_libc\lmx_ea_strcoll(input_a input_b)
@@ -632,9 +632,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_b424c41a817776bd).
 
-- [`text\lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1297)
+- [`text\lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1436)
 
-  **Форма вызова [`lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1297):**
+  **Форма вызова [`lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1436):**
 
   ```lm2
   text\ea_libc\lmx_ea_strlen(input_s)
@@ -646,9 +646,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_0dafa6ac0fc5efb1).
 
-- [`text\lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1472)
+- [`text\lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1611)
 
-  **Форма вызова [`lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1472):**
+  **Форма вызова [`lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1611):**
 
   ```lm2
   text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
@@ -660,9 +660,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_b65c4b69b25773d0).
 
-- [`text\lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1409)
+- [`text\lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1548)
 
-  **Форма вызова [`lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1409):**
+  **Форма вызова [`lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1548):**
 
   ```lm2
   text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
@@ -674,9 +674,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_b87fbb57672d5fc6).
 
-- [`text\lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1246)
+- [`text\lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1385)
 
-  **Форма вызова [`lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1246):**
+  **Форма вызова [`lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1385):**
 
   ```lm2
   text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
@@ -688,13 +688,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_a052a2f5cfd18d9c).
 
-- [`text\lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3516)
+- [`text\lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3945)
 
   Интернировать string.
 
   **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
 
-  **Форма вызова [`lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3516):**
+  **Форма вызова [`lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3945):**
 
   ```lm2
   text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
@@ -706,11 +706,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#method-capi_6ed903f5d6d05d4f).
 
-- [`text\lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3528)
+- [`text\lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3957)
 
   Переберите context и верните каждую string в нем.
 
-  **Форма вызова [`lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3528):**
+  **Форма вызова [`lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3957):**
 
   ```lm2
   text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
@@ -722,11 +722,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#method-capi_e1a5f51567a009c5).
 
-- [`text\lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L3611)
+- [`text\lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L4040)
 
   Уничтожьте необработанный lwc_string.
 
-  **Форма вызова [`lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L3611):**
+  **Форма вызова [`lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L4040):**
 
   ```lm2
   text\libwapcaplet\lwc_string_destroy(input_str)
@@ -738,7 +738,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#method-capi_5c3711198e4ab1eb).
 
-- [`text\lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L3602)
+- [`text\lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L4031)
 
   Увеличьте reference count на lwc_string.
 
@@ -752,7 +752,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L3602):**
+  **Форма вызова [`lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L4031):**
 
   ```lm2
   text\libwapcaplet\lwc_string_ref(input_str)
@@ -774,10 +774,10 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_netsurf_extra_libwapcaplet_readonly_char_891b802b3e: s
+        const_char_ptr: s
         size_t: slen
-        @@c.lwc_string: ret
-        return: c.lwc_error
+        @@text\libwapcaplet\lwc_string: ret
+        return: text\libwapcaplet\lwc_error
         run:
             return: text\lwc_intern_string(s slen ret)
 ```
@@ -804,7 +804,7 @@ Examples:
 | Read the stored string length through lwc_string_length or an admitted observer. | `3` |
 | Compare the interned string data to exactly the three bytes LMX. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[76, 77, 88]` |
 
-[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2#L62) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2#L89)
+[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2#L63) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2#L90)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -818,13 +818,13 @@ Examples:
 | `str`, `src`, `haystack`, `needle` | Исходная строка или диапазон поиска. Haystack — просматриваемый текст, needle/pattern — искомая подстрока или шаблон. |
 | `ch`, `x`, `dest`, `src`, `add_len`, `hash`, `ret` | Проверяемый символ или исходная/целевая строка при изменении регистра; hash/ret получает результат соответствующего строкового запроса. |
 
-- [`text\isalnum`](../../docs/core_catalog/bindings/text.lm2#L7306)
+- [`text\isalnum`](../../docs/core_catalog/bindings/text.lm2#L8457)
 
   Запрос, является ли символ буквенным (буквой) или цифрой.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isalnum`](../../docs/core_catalog/bindings/text.lm2#L7306):**
+  **Форма вызова [`SDL_isalnum`](../../docs/core_catalog/bindings/text.lm2#L8457):**
 
   ```lm2
   text\sdl\isalnum(input_x)
@@ -836,13 +836,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a9bfb391305fb3ac).
 
-- [`text\isalpha`](../../docs/core_catalog/bindings/text.lm2#L7313)
+- [`text\isalpha`](../../docs/core_catalog/bindings/text.lm2#L8464)
 
   Запрос, является ли символ буквенным (буквой).
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isalpha`](../../docs/core_catalog/bindings/text.lm2#L7313):**
+  **Форма вызова [`SDL_isalpha`](../../docs/core_catalog/bindings/text.lm2#L8464):**
 
   ```lm2
   text\sdl\isalpha(input_x)
@@ -854,13 +854,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e645c52567fb6a75).
 
-- [`text\isblank`](../../docs/core_catalog/bindings/text.lm2#L7320)
+- [`text\isblank`](../../docs/core_catalog/bindings/text.lm2#L8471)
 
   Сообщите, если символ пуст (пробел или табуляция).
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isblank`](../../docs/core_catalog/bindings/text.lm2#L7320):**
+  **Форма вызова [`SDL_isblank`](../../docs/core_catalog/bindings/text.lm2#L8471):**
 
   ```lm2
   text\sdl\isblank(input_x)
@@ -872,13 +872,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aefc4708b2ead90a).
 
-- [`text\iscntrl`](../../docs/core_catalog/bindings/text.lm2#L7327)
+- [`text\iscntrl`](../../docs/core_catalog/bindings/text.lm2#L8478)
 
   Сообщите, является ли персонаж управляющим персонажем.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L7327):**
+  **Форма вызова [`SDL_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L8478):**
 
   ```lm2
   text\sdl\iscntrl(input_x)
@@ -890,13 +890,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8d3839f39892d142).
 
-- [`text\isdigit`](../../docs/core_catalog/bindings/text.lm2#L7334)
+- [`text\isdigit`](../../docs/core_catalog/bindings/text.lm2#L8485)
 
   Сообщите, является ли символ числовой цифрой.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isdigit`](../../docs/core_catalog/bindings/text.lm2#L7334):**
+  **Форма вызова [`SDL_isdigit`](../../docs/core_catalog/bindings/text.lm2#L8485):**
 
   ```lm2
   text\sdl\isdigit(input_x)
@@ -908,13 +908,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_49ec1769a1b6a84b).
 
-- [`text\isgraph`](../../docs/core_catalog/bindings/text.lm2#L7341)
+- [`text\isgraph`](../../docs/core_catalog/bindings/text.lm2#L8492)
 
   Сообщает, является ли символ любым "printable", кроме пробела.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isgraph`](../../docs/core_catalog/bindings/text.lm2#L7341):**
+  **Форма вызова [`SDL_isgraph`](../../docs/core_catalog/bindings/text.lm2#L8492):**
 
   ```lm2
   text\sdl\isgraph(input_x)
@@ -926,13 +926,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f69944795af7c45c).
 
-- [`text\islower`](../../docs/core_catalog/bindings/text.lm2#L7348)
+- [`text\islower`](../../docs/core_catalog/bindings/text.lm2#L8499)
 
   Сообщить, если символ в нижнем регистре.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_islower`](../../docs/core_catalog/bindings/text.lm2#L7348):**
+  **Форма вызова [`SDL_islower`](../../docs/core_catalog/bindings/text.lm2#L8499):**
 
   ```lm2
   text\sdl\islower(input_x)
@@ -944,13 +944,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dce6d7d93f491222).
 
-- [`text\isprint`](../../docs/core_catalog/bindings/text.lm2#L7355)
+- [`text\isprint`](../../docs/core_catalog/bindings/text.lm2#L8506)
 
   Сообщите, если персонаж "printable".
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isprint`](../../docs/core_catalog/bindings/text.lm2#L7355):**
+  **Форма вызова [`SDL_isprint`](../../docs/core_catalog/bindings/text.lm2#L8506):**
 
   ```lm2
   text\sdl\isprint(input_x)
@@ -962,13 +962,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0fb2598ea2d618c2).
 
-- [`text\ispunct`](../../docs/core_catalog/bindings/text.lm2#L7362)
+- [`text\ispunct`](../../docs/core_catalog/bindings/text.lm2#L8513)
 
   Сообщить, является ли символ знаком препинания.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_ispunct`](../../docs/core_catalog/bindings/text.lm2#L7362):**
+  **Форма вызова [`SDL_ispunct`](../../docs/core_catalog/bindings/text.lm2#L8513):**
 
   ```lm2
   text\sdl\ispunct(input_x)
@@ -980,13 +980,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_949dbb37f55efcb8).
 
-- [`text\isspace`](../../docs/core_catalog/bindings/text.lm2#L7369)
+- [`text\isspace`](../../docs/core_catalog/bindings/text.lm2#L8520)
 
   Сообщить, является ли символ пробелом.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isspace`](../../docs/core_catalog/bindings/text.lm2#L7369):**
+  **Форма вызова [`SDL_isspace`](../../docs/core_catalog/bindings/text.lm2#L8520):**
 
   ```lm2
   text\sdl\isspace(input_x)
@@ -998,13 +998,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_139e67dc32d16993).
 
-- [`text\isupper`](../../docs/core_catalog/bindings/text.lm2#L7376)
+- [`text\isupper`](../../docs/core_catalog/bindings/text.lm2#L8527)
 
   Сообщите, если символ находится в верхнем регистре.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isupper`](../../docs/core_catalog/bindings/text.lm2#L7376):**
+  **Форма вызова [`SDL_isupper`](../../docs/core_catalog/bindings/text.lm2#L8527):**
 
   ```lm2
   text\sdl\isupper(input_x)
@@ -1016,13 +1016,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9b75543ca3c56666).
 
-- [`text\isxdigit`](../../docs/core_catalog/bindings/text.lm2#L7383)
+- [`text\isxdigit`](../../docs/core_catalog/bindings/text.lm2#L8534)
 
   Сообщает, является ли символ шестнадцатеричной цифрой.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L7383):**
+  **Форма вызова [`SDL_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L8534):**
 
   ```lm2
   text\sdl\isxdigit(input_x)
@@ -1034,13 +1034,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b0462f057799f0c6).
 
-- [`text\strcasestr`](../../docs/core_catalog/bindings/text.lm2#L7191)
+- [`text\strcasestr`](../../docs/core_catalog/bindings/text.lm2#L8342)
 
   Найдите в string UTF-8  первый instance определенной подстроки без учета регистра.
 
   **Результат:** pointer на первый instance `needle` в string или NULL, если он не найден.
 
-  **Форма вызова [`SDL_strcasestr`](../../docs/core_catalog/bindings/text.lm2#L7191):**
+  **Форма вызова [`SDL_strcasestr`](../../docs/core_catalog/bindings/text.lm2#L8342):**
 
   ```lm2
   text\sdl\strcasestr(input_haystack input_needle)
@@ -1052,13 +1052,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e3d2b4d83ffb1f3c).
 
-- [`text\tolower`](../../docs/core_catalog/bindings/text.lm2#L7390)
+- [`text\tolower`](../../docs/core_catalog/bindings/text.lm2#L8541)
 
   Преобразуйте строчные английские буквы ASCII в строчные.
 
   **Результат:** версия x в нижнем регистре или x, если преобразование недоступно.
 
-  **Форма вызова [`SDL_tolower`](../../docs/core_catalog/bindings/text.lm2#L7390):**
+  **Форма вызова [`SDL_tolower`](../../docs/core_catalog/bindings/text.lm2#L8541):**
 
   ```lm2
   text\sdl\tolower(input_x)
@@ -1070,13 +1070,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fac8fd49f6cb5dbe).
 
-- [`text\toupper`](../../docs/core_catalog/bindings/text.lm2#L7397)
+- [`text\toupper`](../../docs/core_catalog/bindings/text.lm2#L8548)
 
   Преобразуйте строчные английские буквы ASCII в прописные.
 
   **Результат:** версия x с заглавной буквы или x, если преобразование недоступно.
 
-  **Форма вызова [`SDL_toupper`](../../docs/core_catalog/bindings/text.lm2#L7397):**
+  **Форма вызова [`SDL_toupper`](../../docs/core_catalog/bindings/text.lm2#L8548):**
 
   ```lm2
   text\sdl\toupper(input_x)
@@ -1088,13 +1088,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_46fb09b6926885c5).
 
-- [`text\collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L837)
+- [`text\collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L962)
 
   Удалить все пробелы из string
 
   **Результат:** pointer на нулевой ограничитель целевой string.
 
-  **Форма вызова [`apr_collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L837):**
+  **Форма вызова [`apr_collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L962):**
 
   ```lm2
   text\apr\collapse_spaces(input_dest input_src)
@@ -1106,11 +1106,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ac42ff0a28855383).
 
-- [`text\str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3416)
+- [`text\str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3795)
 
   Только ASCII
 
-  **Форма вызова [`gb_str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3416):**
+  **Форма вызова [`gb_str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3795):**
 
   ```lm2
   text\gb\str_to_lower(input_str)
@@ -1122,9 +1122,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ae75548ca9d4ef6b).
 
-- [`text\str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3421)
+- [`text\str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3800)
 
-  **Форма вызова [`gb_str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3421):**
+  **Форма вызова [`gb_str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3800):**
 
   ```lm2
   text\gb\str_to_upper(input_str)
@@ -1136,9 +1136,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_2aa812a11733b99e).
 
-- [`text\string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3045)
+- [`text\string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3394)
 
-  **Форма вызова [`gb_string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3045):**
+  **Форма вызова [`gb_string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3394):**
 
   ```lm2
   text\gb\string_available_space(input_str)
@@ -1150,9 +1150,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_78e6105312da72fc).
 
-- [`text\string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3129)
+- [`text\string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3674)
 
-  **Форма вызова [`gb_string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3129):**
+  **Форма вызова [`gb_string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3674):**
 
   ```lm2
   text\gb\string_make_space_for(input_str input_add_len)
@@ -1164,9 +1164,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_13fffaa52c3e8748).
 
-- [`text\lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1307)
+- [`text\lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1446)
 
-  **Форма вызова [`lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1307):**
+  **Форма вызова [`lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1446):**
 
   ```lm2
   text\ea_libc\lmx_ea_isalnum(input_ch)
@@ -1178,9 +1178,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_e5bc4b24504078cb).
 
-- [`text\lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1312)
+- [`text\lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1451)
 
-  **Форма вызова [`lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1312):**
+  **Форма вызова [`lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1451):**
 
   ```lm2
   text\ea_libc\lmx_ea_isalpha(input_ch)
@@ -1192,9 +1192,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_3b4535afa504ce1c).
 
-- [`text\lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1317)
+- [`text\lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1456)
 
-  **Форма вызова [`lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1317):**
+  **Форма вызова [`lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1456):**
 
   ```lm2
   text\ea_libc\lmx_ea_isascii(input_ch)
@@ -1206,9 +1206,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_cd2e82028847f303).
 
-- [`text\lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1322)
+- [`text\lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1461)
 
-  **Форма вызова [`lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1322):**
+  **Форма вызова [`lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1461):**
 
   ```lm2
   text\ea_libc\lmx_ea_isblank(input_ch)
@@ -1220,9 +1220,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_387a25d37a5c0768).
 
-- [`text\lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1327)
+- [`text\lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1466)
 
-  **Форма вызова [`lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1327):**
+  **Форма вызова [`lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1466):**
 
   ```lm2
   text\ea_libc\lmx_ea_iscntrl(input_ch)
@@ -1234,9 +1234,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_68c5efc446c2355c).
 
-- [`text\lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1332)
+- [`text\lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1471)
 
-  **Форма вызова [`lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1332):**
+  **Форма вызова [`lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1471):**
 
   ```lm2
   text\ea_libc\lmx_ea_isdigit(input_ch)
@@ -1248,9 +1248,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_9a2aed75c5c48fc4).
 
-- [`text\lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1337)
+- [`text\lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1476)
 
-  **Форма вызова [`lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1337):**
+  **Форма вызова [`lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1476):**
 
   ```lm2
   text\ea_libc\lmx_ea_isgraph(input_ch)
@@ -1262,9 +1262,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_88d2a49b6601dc3d).
 
-- [`text\lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1342)
+- [`text\lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1481)
 
-  **Форма вызова [`lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1342):**
+  **Форма вызова [`lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1481):**
 
   ```lm2
   text\ea_libc\lmx_ea_islower(input_ch)
@@ -1276,9 +1276,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_dae5ed49158f2718).
 
-- [`text\lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1347)
+- [`text\lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1486)
 
-  **Форма вызова [`lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1347):**
+  **Форма вызова [`lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1486):**
 
   ```lm2
   text\ea_libc\lmx_ea_isprint(input_ch)
@@ -1290,9 +1290,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_444249b92f83877b).
 
-- [`text\lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1352)
+- [`text\lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1491)
 
-  **Форма вызова [`lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1352):**
+  **Форма вызова [`lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1491):**
 
   ```lm2
   text\ea_libc\lmx_ea_ispunct(input_ch)
@@ -1304,9 +1304,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_4837bc69ae28d6db).
 
-- [`text\lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1357)
+- [`text\lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1496)
 
-  **Форма вызова [`lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1357):**
+  **Форма вызова [`lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1496):**
 
   ```lm2
   text\ea_libc\lmx_ea_isspace(input_ch)
@@ -1318,9 +1318,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_70b7e7aaec43040c).
 
-- [`text\lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1362)
+- [`text\lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1501)
 
-  **Форма вызова [`lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1362):**
+  **Форма вызова [`lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1501):**
 
   ```lm2
   text\ea_libc\lmx_ea_isupper(input_ch)
@@ -1332,9 +1332,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_c06fee2119988cf1).
 
-- [`text\lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1367)
+- [`text\lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1506)
 
-  **Форма вызова [`lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1367):**
+  **Форма вызова [`lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1506):**
 
   ```lm2
   text\ea_libc\lmx_ea_isxdigit(input_ch)
@@ -1346,9 +1346,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_a0ad1e46f99deb5a).
 
-- [`text\lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1372)
+- [`text\lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1511)
 
-  **Форма вызова [`lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1372):**
+  **Форма вызова [`lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1511):**
 
   ```lm2
   text\ea_libc\lmx_ea_toascii(input_ch)
@@ -1360,9 +1360,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_83bf3228014ee731).
 
-- [`text\lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1377)
+- [`text\lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1516)
 
-  **Форма вызова [`lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1377):**
+  **Форма вызова [`lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1516):**
 
   ```lm2
   text\ea_libc\lmx_ea_tolower(input_ch)
@@ -1374,9 +1374,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_5ade8e04ec5676be).
 
-- [`text\lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1382)
+- [`text\lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1521)
 
-  **Форма вызова [`lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1382):**
+  **Форма вызова [`lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1521):**
 
   ```lm2
   text\ea_libc\lmx_ea_toupper(input_ch)
@@ -1388,13 +1388,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_d2556c868cc855f7).
 
-- [`text\lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3542)
+- [`text\lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3971)
 
   Получите хэш-значение для безрегистрового содержимого string.
 
   **Результат:** Результат операции: если не все в порядке, то значение, указанное `ret`, не будет действительным.
 
-  **Форма вызова [`lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3542):**
+  **Форма вызова [`lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3971):**
 
   ```lm2
   text\libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
@@ -1406,13 +1406,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#method-capi_7995c4ac604c4f7b).
 
-- [`text\lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L3572)
+- [`text\lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L4001)
 
   Получите строчную букву lwc_string от заданного lwc_string.
 
   **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
 
-  **Форма вызова [`lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L3572):**
+  **Форма вызова [`lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L4001):**
 
   ```lm2
   text\libwapcaplet\lwc_string_tolower(input_str input_ret)
@@ -1435,13 +1435,13 @@ Examples:
 | `n`, `maxlen`, `len` | Длина данных либо ёмкость назначения. Для байтовых строк единица — байт; bounded-методы читают/пишут не больше указанной границы. |
 | `str1`, `str2`, `c`, `a`, `b`, `s1`, `s2`, `matchlength` | Сравниваемые строки, искомый символ или множество разрешённых/запрещённых символов. Flags выбирает режим сопоставления, matchlength получает длину найденного участка. |
 
-- [`text\strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L7224)
+- [`text\strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L8375)
 
   Сравните две string UTF-8  с нулевым завершением, без учета регистра.
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова [`SDL_strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L7224):**
+  **Форма вызова [`SDL_strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L8375):**
 
   ```lm2
   text\sdl\strcasecmp(input_str1 input_str2)
@@ -1453,13 +1453,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4c5412a4a933e780).
 
-- [`text\strchr`](../../docs/core_catalog/bindings/text.lm2#L7499)
+- [`text\strchr`](../../docs/core_catalog/bindings/text.lm2#L8618)
 
   Найдите в string первый instance определенного byte.
 
   **Результат:** pointer на первый instance `c` в string или NULL, если он не найден.
 
-  **Форма вызова [`SDL_strchr`](../../docs/core_catalog/bindings/text.lm2#L7499):**
+  **Форма вызова [`SDL_strchr`](../../docs/core_catalog/bindings/text.lm2#L8618):**
 
   ```lm2
   text\sdl\strchr(input_str input_c)
@@ -1471,13 +1471,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae8d062bc7667be0).
 
-- [`text\sdl\strcmp`](../../docs/core_catalog/bindings/text.lm2#L7233)
+- [`text\sdl\strcmp`](../../docs/core_catalog/bindings/text.lm2#L8384)
 
   Сравните две string UTF-8  с нулевым завершением.
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова [`SDL_strcmp`](../../docs/core_catalog/bindings/text.lm2#L7233):**
+  **Форма вызова [`SDL_strcmp`](../../docs/core_catalog/bindings/text.lm2#L8384):**
 
   ```lm2
   text\sdl\strcmp(input_str1 input_str2)
@@ -1489,13 +1489,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bbd3656442acc778).
 
-- [`text\strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L7475)
+- [`text\strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L8594)
 
   Сравните две string UTF-8  без учета регистра, вплоть до количества byte.
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова [`SDL_strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L7475):**
+  **Форма вызова [`SDL_strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L8594):**
 
   ```lm2
   text\sdl\strncasecmp(input_str1 input_str2 input_maxlen)
@@ -1507,13 +1507,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_562063819a1d6e7e).
 
-- [`text\sdl\strncmp`](../../docs/core_catalog/bindings/text.lm2#L7485)
+- [`text\sdl\strncmp`](../../docs/core_catalog/bindings/text.lm2#L8604)
 
   Сравните две string UTF-8  длиной до нескольких byte.
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова [`SDL_strncmp`](../../docs/core_catalog/bindings/text.lm2#L7485):**
+  **Форма вызова [`SDL_strncmp`](../../docs/core_catalog/bindings/text.lm2#L8604):**
 
   ```lm2
   text\sdl\strncmp(input_str1 input_str2 input_maxlen)
@@ -1525,13 +1525,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e444bc77700641b0).
 
-- [`text\strrchr`](../../docs/core_catalog/bindings/text.lm2#L7507)
+- [`text\strrchr`](../../docs/core_catalog/bindings/text.lm2#L8626)
 
   Найдите в string последний instance определенного byte.
 
   **Результат:** pointer на последний instance `c` в string или NULL, если он не найден.
 
-  **Форма вызова [`SDL_strrchr`](../../docs/core_catalog/bindings/text.lm2#L7507):**
+  **Форма вызова [`SDL_strrchr`](../../docs/core_catalog/bindings/text.lm2#L8626):**
 
   ```lm2
   text\sdl\strrchr(input_str input_c)
@@ -1543,13 +1543,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_37898827164a8027).
 
-- [`text\strstr`](../../docs/core_catalog/bindings/text.lm2#L7199)
+- [`text\strstr`](../../docs/core_catalog/bindings/text.lm2#L8350)
 
   Найдите в string первый instance определенной подстроки.
 
   **Результат:** pointer на первый instance `needle` в string или NULL, если он не найден.
 
-  **Форма вызова [`SDL_strstr`](../../docs/core_catalog/bindings/text.lm2#L7199):**
+  **Форма вызова [`SDL_strstr`](../../docs/core_catalog/bindings/text.lm2#L8350):**
 
   ```lm2
   text\sdl\strstr(input_haystack input_needle)
@@ -1561,11 +1561,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_abe86cc98825c506).
 
-- [`text\cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L98)
+- [`text\cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L227)
 
   Выполните сравнение двух string `atr1` и `atr2` без учета регистра, рассматривая значения верхнего и нижнего регистра буквенных символов стандарта 26 C/POSIX как эквивалентные. Расширенные латинские символы за пределами этого набора рассматриваются как уникальные октеты, независимо от текущей локали.
 
-  **Форма вызова [`apr_cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L98):**
+  **Форма вызова [`apr_cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L227):**
 
   ```lm2
   text\apr\cstr_casecmp(input_str1 input_str2)
@@ -1577,11 +1577,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_44941b95dfee448e).
 
-- [`text\cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L181)
+- [`text\cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L300)
 
   Выполните сравнение двух string `atr1` и `atr2` без учета регистра, рассматривая значения верхнего и нижнего регистра буквенных символов стандарта 26 C/POSIX как эквивалентные. Расширенные латинские символы за пределами этого набора рассматриваются как уникальные октеты, независимо от текущей локали.
 
-  **Форма вызова [`apr_cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L181):**
+  **Форма вызова [`apr_cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L300):**
 
   ```lm2
   text\apr\cstr_casecmpn(input_str1 input_str2 input_n)
@@ -1593,11 +1593,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_25c75f872f774a49).
 
-- [`text\cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L157)
+- [`text\cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L365)
 
   Возвращает `TRUE`, если `str` соответствует любому из элементов `list`, списка из нуля или более шаблонов glob.
 
-  **Форма вызова [`apr_cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L157):**
+  **Форма вызова [`apr_cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L365):**
 
   ```lm2
   text\apr\cstr_match_glob_list(input_str input_list)
@@ -1609,11 +1609,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_62136220c38a4d21).
 
-- [`text\cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L164)
+- [`text\cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L372)
 
   Возвращает `TRUE` тогда и только тогда, когда `str` точно соответствует любому из элементов `list.`.
 
-  **Форма вызова [`apr_cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L164):**
+  **Форма вызова [`apr_cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L372):**
 
   ```lm2
   text\apr\cstr_match_list(input_str input_list)
@@ -1625,11 +1625,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a7de0f68b5cca661).
 
-- [`text\fnmatch`](../../docs/core_catalog/bindings/text.lm2#L199)
+- [`text\fnmatch`](../../docs/core_catalog/bindings/text.lm2#L318)
 
   Попробуйте сопоставить string с заданным шаблоном, верните APR_SUCCESS, если соответствует, иначе верните APR_FNM_NOMATCH. Обратите внимание, что не существует такого понятия, как незаконный шаблон.
 
-  **Форма вызова [`apr_fnmatch`](../../docs/core_catalog/bindings/text.lm2#L199):**
+  **Форма вызова [`apr_fnmatch`](../../docs/core_catalog/bindings/text.lm2#L318):**
 
   ```lm2
   text\apr\fnmatch(input_pattern input_strings input_flags)
@@ -1641,13 +1641,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c503ed2843a35086).
 
-- [`text\fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L84)
+- [`text\fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L213)
 
   Определите, является ли данный шаблон регулярным выражением.
 
   **Результат:** ненулевое значение, если в шаблоне есть какие-либо символы-шарики
 
-  **Форма вызова [`apr_fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L84):**
+  **Форма вызова [`apr_fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L213):**
 
   ```lm2
   text\apr\fnmatch_test(input_pattern)
@@ -1659,13 +1659,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_02268407ea42fabc).
 
-- [`text\match_glob`](../../docs/core_catalog/bindings/text.lm2#L252)
+- [`text\match_glob`](../../docs/core_catalog/bindings/text.lm2#L391)
 
   Найдите в каталоге все файлы, соответствующие указанному шаблону. Возвращенный array может быть пустым, даже если был возвращен APR_SUCCESS.
 
   **Результат:** APR_SUCCESS, если ошибок обработки не произошло, в противном случае error code APR.
 
-  **Форма вызова [`apr_match_glob`](../../docs/core_catalog/bindings/text.lm2#L252):**
+  **Форма вызова [`apr_match_glob`](../../docs/core_catalog/bindings/text.lm2#L391):**
 
   ```lm2
   text\apr\match_glob(input_dir_pattern input_result input_p)
@@ -1677,13 +1677,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1b1e1cff6f6941f6).
 
-- [`text\strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L30)
+- [`text\strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L160)
 
   Выполните сравнение двух string в естественном порядке, игнорируя регистр string.
 
   **Результат:** Либо <0, 0, или >0.  Если первая string меньше второй, возвращается <0, если они эквивалентны, возвращается 0, а если первая string больше второй, возвращается >0.
 
-  **Форма вызова [`apr_strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L30):**
+  **Форма вызова [`apr_strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L160):**
 
   ```lm2
   text\apr\strnatcasecmp(input_a input_b)
@@ -1695,13 +1695,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_632ed7047bb42203).
 
-- [`text\strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L39)
+- [`text\strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L169)
 
   Выполните естественное сравнение двух string.
 
   **Результат:** Либо <0, 0, или >0.  Если первая string меньше второй, возвращается <0, если они эквивалентны, возвращается 0, а если первая string больше второй, возвращается >0.
 
-  **Форма вызова [`apr_strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L39):**
+  **Форма вызова [`apr_strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L169):**
 
   ```lm2
   text\apr\strnatcmp(input_a input_b)
@@ -1713,9 +1713,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f4e856cdebc56894).
 
-- [`text\strcmp`](../../docs/core_catalog/bindings/text.lm2#L2988)
+- [`text\strcmp`](../../docs/core_catalog/bindings/text.lm2#L3254)
 
-  **Форма вызова [`gb_strcmp`](../../docs/core_catalog/bindings/text.lm2#L2988):**
+  **Форма вызова [`gb_strcmp`](../../docs/core_catalog/bindings/text.lm2#L3254):**
 
   ```lm2
   text\gb\strcmp(input_s1 input_s2)
@@ -1727,9 +1727,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_1d5586ee8f9f0df3).
 
-- [`text\string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3031)
+- [`text\string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3380)
 
-  **Форма вызова [`gb_string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3031):**
+  **Форма вызова [`gb_string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3380):**
 
   ```lm2
   text\gb\string_are_equal(input_lhs input_rhs)
@@ -1741,9 +1741,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8697b21451608327).
 
-- [`text\strncmp`](../../docs/core_catalog/bindings/text.lm2#L3215)
+- [`text\strncmp`](../../docs/core_catalog/bindings/text.lm2#L3448)
 
-  **Форма вызова [`gb_strncmp`](../../docs/core_catalog/bindings/text.lm2#L3215):**
+  **Форма вызова [`gb_strncmp`](../../docs/core_catalog/bindings/text.lm2#L3448):**
 
   ```lm2
   text\gb\strncmp(input_s1 input_s2 input_len)
@@ -1755,9 +1755,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_608a47ff2673f4f5).
 
-- [`text\lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1421)
+- [`text\lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1560)
 
-  **Форма вызова [`lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1421):**
+  **Форма вызова [`lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1560):**
 
   ```lm2
   text\ea_libc\lmx_ea_strchr(input_s input_c)
@@ -1769,9 +1769,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_3a6fd19398f31ffe).
 
-- [`text\lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1427)
+- [`text\lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1566)
 
-  **Форма вызова [`lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1427):**
+  **Форма вызова [`lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1566):**
 
   ```lm2
   text\ea_libc\lmx_ea_strchrnul(input_s input_c)
@@ -1783,9 +1783,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_0d5d07337858b7a6).
 
-- [`text\lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1229)
+- [`text\lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1368)
 
-  **Форма вызова [`lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1229):**
+  **Форма вызова [`lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1368):**
 
   ```lm2
   text\ea_libc\lmx_ea_strcmp(input_a input_b)
@@ -1797,9 +1797,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_f16b3223a7de23a8).
 
-- [`text\lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1279)
+- [`text\lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1418)
 
-  **Форма вызова [`lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1279):**
+  **Форма вызова [`lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1418):**
 
   ```lm2
   text\ea_libc\lmx_ea_strcspn(input_s input_reject)
@@ -1811,9 +1811,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_4b4594aaf822e48b).
 
-- [`text\lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1396)
+- [`text\lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1535)
 
-  **Форма вызова [`lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1396):**
+  **Форма вызова [`lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1535):**
 
   ```lm2
   text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
@@ -1825,9 +1825,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_893acb003324ce93).
 
-- [`text\lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1433)
+- [`text\lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1572)
 
-  **Форма вызова [`lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1433):**
+  **Форма вызова [`lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1572):**
 
   ```lm2
   text\ea_libc\lmx_ea_strrchr(input_s input_c)
@@ -1839,9 +1839,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_fe23867f572ba5f5).
 
-- [`text\lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1257)
+- [`text\lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1396)
 
-  **Форма вызова [`lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1257):**
+  **Форма вызова [`lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1396):**
 
   ```lm2
   text\ea_libc\lmx_ea_strspn(input_s input_accept)
@@ -1853,9 +1853,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_4727878fa1459595).
 
-- [`text\lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1268)
+- [`text\lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1407)
 
-  **Форма вызова [`lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1268):**
+  **Форма вызова [`lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1407):**
 
   ```lm2
   text\ea_libc\lmx_ea_strstr(input_s input_needle)
@@ -1867,13 +1867,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_aed8f20708db2b49).
 
-- [`text\lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3558)
+- [`text\lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3987)
 
   Проверьте, равны ли две интернированные string без учета регистра.
 
   **Результат:** Результат операции: если не все в порядке, то значение, указанное `ret`, не будет действительным.
 
-  **Форма вызова [`lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3558):**
+  **Форма вызова [`lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3987):**
 
   ```lm2
   text\libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
@@ -1885,11 +1885,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#method-capi_f546403665630b2b).
 
-- [`text\re_compile`](../../docs/core_catalog/bindings/text.lm2#L8313)
+- [`text\re_compile`](../../docs/core_catalog/bindings/text.lm2#L9574)
 
   Скомпилируйте шаблон string регулярного выражения в array regex_t.
 
-  **Форма вызова [`re_compile`](../../docs/core_catalog/bindings/text.lm2#L8313):**
+  **Форма вызова [`re_compile`](../../docs/core_catalog/bindings/text.lm2#L9574):**
 
   ```lm2
   text\tiny_regex_c\re_compile(input_pattern)
@@ -1901,11 +1901,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.ru.md#method-capi_857e86208a906625).
 
-- [`text\re_match`](../../docs/core_catalog/bindings/text.lm2#L8328)
+- [`text\re_match`](../../docs/core_catalog/bindings/text.lm2#L9589)
 
   Найдите совпадения с шаблоном txt внутри текста (сначала скомпилируется автоматически).
 
-  **Форма вызова [`re_match`](../../docs/core_catalog/bindings/text.lm2#L8328):**
+  **Форма вызова [`re_match`](../../docs/core_catalog/bindings/text.lm2#L9589):**
 
   ```lm2
   text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
@@ -1917,11 +1917,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.ru.md#method-capi_25f09bf8f4ed9160).
 
-- [`text\re_matchp`](../../docs/core_catalog/bindings/text.lm2#L8343)
+- [`text\re_matchp`](../../docs/core_catalog/bindings/text.lm2#L9604)
 
   Найдите совпадения скомпилированного шаблона внутри текста.
 
-  **Форма вызова [`re_matchp`](../../docs/core_catalog/bindings/text.lm2#L8343):**
+  **Форма вызова [`re_matchp`](../../docs/core_catalog/bindings/text.lm2#L9604):**
 
   ```lm2
   text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
@@ -1943,8 +1943,8 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601: pattern
-        c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601: text
+        const_char_ptr: pattern
+        const_char_ptr: text
         @int: matchlength
         return: int
         run:
@@ -1971,7 +1971,7 @@ Examples:
 | --- | --- |
 | Observe the native int written through matchlength. | `3` |
 
-[Пример LMX](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2#L59) · [Проверка LMX](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2#L80)
+[Пример LMX](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2#L60) · [Проверка LMX](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2#L81)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1986,13 +1986,13 @@ Examples:
 | `n`, `maxlen`, `len`, `num_bytes`, `dst_size`, `dest_len` | Длина данных либо ёмкость назначения. Для байтовых строк единица — байт; bounded-методы читают/пишут не больше указанной границы. |
 | `dest`, `dst`, `src`, `other`, `src_a`, `src_a_len`, `src_b`, `src_b_len` | Назначение и источники копирования/соединения с длинами. Vec/nvec задаёт набор частей; sep_chars и chop_whitespace управляют разделением и обрезкой. |
 
-- [`text\strdup`](../../docs/core_catalog/bindings/text.lm2#L7261)
+- [`text\strdup`](../../docs/core_catalog/bindings/text.lm2#L8434)
 
   Выделить копию string.
 
   **Результат:** pointer на вновь выделенную string.
 
-  **Форма вызова [`SDL_strdup`](../../docs/core_catalog/bindings/text.lm2#L7261):**
+  **Форма вызова [`SDL_strdup`](../../docs/core_catalog/bindings/text.lm2#L8434):**
 
   ```lm2
   text\sdl\strdup(input_str)
@@ -2028,13 +2028,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6bfecf8331e20cb2).
 
-- [`text\strndup`](../../docs/core_catalog/bindings/text.lm2#L7605)
+- [`text\strndup`](../../docs/core_catalog/bindings/text.lm2#L8740)
 
   Выделите копию string длиной до n символов.
 
   **Результат:** pointer на вновь выделенную string.
 
-  **Форма вызова [`SDL_strndup`](../../docs/core_catalog/bindings/text.lm2#L7605):**
+  **Форма вызова [`SDL_strndup`](../../docs/core_catalog/bindings/text.lm2#L8740):**
 
   ```lm2
   text\sdl\strndup(input_str input_maxlen)
@@ -2046,13 +2046,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bb4b97f2346d72da).
 
-- [`text\cpystrn`](../../docs/core_catalog/bindings/text.lm2#L1002)
+- [`text\cpystrn`](../../docs/core_catalog/bindings/text.lm2#L980)
 
   Скопируйте до dst_size символов из src в dst; не копирует терминатор NUL в src, но всегда завершает dst с помощью NUL, несмотря ни на что.
 
   **Результат:** pointer на признак конца NUL string назначения, dst
 
-  **Форма вызова [`apr_cpystrn`](../../docs/core_catalog/bindings/text.lm2#L1002):**
+  **Форма вызова [`apr_cpystrn`](../../docs/core_catalog/bindings/text.lm2#L980):**
 
   ```lm2
   text\apr\cpystrn(input_dst input_src input_dst_size)
@@ -2064,11 +2064,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_19c1783d5f276695).
 
-- [`text\cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L355)
+- [`text\cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L480)
 
   Аналогично apr_cstr_split(), но добавляется к существующему `array` вместо создания нового. Выделите скопированные подстроки в `pool` (т. е. вызывающая сторона решает, передавать ли `array`->pool как `pool` или нет).
 
-  **Форма вызова [`apr_cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L355):**
+  **Форма вызова [`apr_cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L480):**
 
   ```lm2
   text\apr\cstr_split_append(input_array input_input input_sep_chars input_chop_whitespace input_pool)
@@ -2080,13 +2080,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fb196e7cfc44af2c).
 
-- [`text\pmemdup`](../../docs/core_catalog/bindings/text.lm2#L706)
+- [`text\pmemdup`](../../docs/core_catalog/bindings/text.lm2#L813)
 
   Дублировать блок memory.
 
   **Результат:** Новый блок memory или NULL, если m == NULL.
 
-  **Форма вызова [`apr_pmemdup`](../../docs/core_catalog/bindings/text.lm2#L706):**
+  **Форма вызова [`apr_pmemdup`](../../docs/core_catalog/bindings/text.lm2#L813):**
 
   ```lm2
   text\apr\pmemdup(input_p input_m input_n)
@@ -2110,13 +2110,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_57214cabfddf0ade).
 
-- [`text\pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L690)
+- [`text\pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L896)
 
   Объединить несколько string, указанных в векторе в стиле writev.
 
   **Результат:** Новая string
 
-  **Форма вызова [`apr_pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L690):**
+  **Форма вызова [`apr_pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L896):**
 
   ```lm2
   text\apr\pstrcatv(input_p input_vec input_nvec input_nbytes)
@@ -2128,13 +2128,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5d4ac8c23534e143).
 
-- [`text\pstrdup`](../../docs/core_catalog/bindings/text.lm2#L533)
+- [`text\pstrdup`](../../docs/core_catalog/bindings/text.lm2#L658)
 
   дублировать string в memory, выделенную из пула
 
   **Результат:** Новая string или NULL, если s == NULL.
 
-  **Форма вызова [`apr_pstrdup`](../../docs/core_catalog/bindings/text.lm2#L533):**
+  **Форма вызова [`apr_pstrdup`](../../docs/core_catalog/bindings/text.lm2#L658):**
 
   ```lm2
   text\apr\pstrdup(input_p input_s)
@@ -2146,13 +2146,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_10bbc57a0873c1a0).
 
-- [`text\pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L551)
+- [`text\pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L676)
 
   Создайте string с нулевым завершением, скопировав последовательность символов и добавив нулевой byte. Это более быстрая альтернатива apr_pstrndup(), которую можно использовать, когда вы знаете, что дублируемая string действительно содержит 'n' или более символов. Если string может содержать меньше символов, используйте apr_pstrndup().
 
   **Результат:** Новая string или NULL, если s == NULL.
 
-  **Форма вызова [`apr_pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L551):**
+  **Форма вызова [`apr_pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L676):**
 
   ```lm2
   text\apr\pstrmemdup(input_p input_s input_n)
@@ -2164,13 +2164,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_70c18b1ef91f5938).
 
-- [`text\pstrndup`](../../docs/core_catalog/bindings/text.lm2#L562)
+- [`text\pstrndup`](../../docs/core_catalog/bindings/text.lm2#L687)
 
   Дублировать не более n символов string в memory, выделенную из пула; новая string будет завершаться NUL. Объем memory, выделенной из пула, равен длине возвращаемой string, включая терминатор NUL.
 
   **Результат:** Новая string или NULL, если s == NULL.
 
-  **Форма вызова [`apr_pstrndup`](../../docs/core_catalog/bindings/text.lm2#L562):**
+  **Форма вызова [`apr_pstrndup`](../../docs/core_catalog/bindings/text.lm2#L687):**
 
   ```lm2
   text\apr\pstrndup(input_p input_s input_n)
@@ -2182,9 +2182,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3fc2951dc009fa86).
 
-- [`text\str_concat`](../../docs/core_catalog/bindings/text.lm2#L3328)
+- [`text\str_concat`](../../docs/core_catalog/bindings/text.lm2#L3746)
 
-  **Форма вызова [`gb_str_concat`](../../docs/core_catalog/bindings/text.lm2#L3328):**
+  **Форма вызова [`gb_str_concat`](../../docs/core_catalog/bindings/text.lm2#L3746):**
 
   ```lm2
   text\gb\str_concat(input_dest input_dest_len input_src_a input_src_a_len input_src_b input_src_b_len)
@@ -2196,9 +2196,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_767bad30d6031f5e).
 
-- [`text\strcpy`](../../docs/core_catalog/bindings/text.lm2#L3356)
+- [`text\strcpy`](../../docs/core_catalog/bindings/text.lm2#L3686)
 
-  **Форма вызова [`gb_strcpy`](../../docs/core_catalog/bindings/text.lm2#L3356):**
+  **Форма вызова [`gb_strcpy`](../../docs/core_catalog/bindings/text.lm2#L3686):**
 
   ```lm2
   text\gb\strcpy(input_dest input_source)
@@ -2210,9 +2210,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a552847d2b016ece).
 
-- [`text\string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3040)
+- [`text\string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3389)
 
-  **Форма вызова [`gb_string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3040):**
+  **Форма вызова [`gb_string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3389):**
 
   ```lm2
   text\gb\string_allocation_size(input_str)
@@ -2224,9 +2224,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7ee94d32bf1689aa).
 
-- [`text\string_append`](../../docs/core_catalog/bindings/text.lm2#L3175)
+- [`text\string_append`](../../docs/core_catalog/bindings/text.lm2#L3662)
 
-  **Форма вызова [`gb_string_append`](../../docs/core_catalog/bindings/text.lm2#L3175):**
+  **Форма вызова [`gb_string_append`](../../docs/core_catalog/bindings/text.lm2#L3662):**
 
   ```lm2
   text\gb\string_append(input_str input_other)
@@ -2246,9 +2246,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_65b4a0d41341f720).
 
-- [`text\string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3189)
+- [`text\string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3650)
 
-  **Форма вызова [`gb_string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3189):**
+  **Форма вызова [`gb_string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3650):**
 
   ```lm2
   text\gb\string_append_length(input_str input_other input_num_bytes)
@@ -2260,9 +2260,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_606c6d997b2cd81f).
 
-- [`text\string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3163)
+- [`text\string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3636)
 
-  **Форма вызова [`gb_string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3163):**
+  **Форма вызова [`gb_string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3636):**
 
   ```lm2
   text\gb\string_appendc(input_str input_other)
@@ -2274,9 +2274,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_1a8916caeac40b05).
 
-- [`text\string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3091)
+- [`text\string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3578)
 
-  **Форма вызова [`gb_string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3091):**
+  **Форма вызова [`gb_string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3578):**
 
   ```lm2
   text\gb\string_duplicate(input_a input_str)
@@ -2288,9 +2288,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f0ec5dc28dff3e1d).
 
-- [`text\string_trim`](../../docs/core_catalog/bindings/text.lm2#L3152)
+- [`text\string_trim`](../../docs/core_catalog/bindings/text.lm2#L3625)
 
-  **Форма вызова [`gb_string_trim`](../../docs/core_catalog/bindings/text.lm2#L3152):**
+  **Форма вызова [`gb_string_trim`](../../docs/core_catalog/bindings/text.lm2#L3625):**
 
   ```lm2
   text\gb\string_trim(input_str input_cut_set)
@@ -2302,9 +2302,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_12c22550d462ce20).
 
-- [`text\string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L2963)
+- [`text\string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L3345)
 
-  **Форма вызова [`gb_string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L2963):**
+  **Форма вызова [`gb_string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L3345):**
 
   ```lm2
   text\gb\string_trim_space(input_str)
@@ -2316,9 +2316,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_40565e9e92a13e7c).
 
-- [`text\strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3383)
+- [`text\strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3727)
 
-  **Форма вызова [`gb_strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3383):**
+  **Форма вызова [`gb_strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3727):**
 
   ```lm2
   text\gb\strlcpy(input_dest input_source input_len)
@@ -2330,9 +2330,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0d1429514e532727).
 
-- [`text\strncpy`](../../docs/core_catalog/bindings/text.lm2#L3370)
+- [`text\strncpy`](../../docs/core_catalog/bindings/text.lm2#L3714)
 
-  **Форма вызова [`gb_strncpy`](../../docs/core_catalog/bindings/text.lm2#L3370):**
+  **Форма вызова [`gb_strncpy`](../../docs/core_catalog/bindings/text.lm2#L3714):**
 
   ```lm2
   text\gb\strncpy(input_dest input_source input_len)
@@ -2344,9 +2344,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_6a7064eff66fc27a).
 
-- [`text\lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1288)
+- [`text\lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1427)
 
-  **Форма вызова [`lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1288):**
+  **Форма вызова [`lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1427):**
 
   ```lm2
   text\ea_libc\lmx_ea_strdup(input_s)
@@ -2358,9 +2358,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_4c096699a7ad0c90).
 
-- [`text\lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1483)
+- [`text\lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1622)
 
-  **Форма вызова [`lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1483):**
+  **Форма вызова [`lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1622):**
 
   ```lm2
   text\ea_libc\lmx_ea_strndup(input_s input_n)
@@ -2372,13 +2372,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_af70e9b7496fadeb).
 
-- [`text\lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L3590)
+- [`text\lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L4019)
 
   Интернировать подстроку.
 
   **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
 
-  **Форма вызова [`lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L3590):**
+  **Форма вызова [`lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L4019):**
 
   ```lm2
   text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
@@ -2401,11 +2401,11 @@ Examples:
 | `len`, `slen`, `srclen`, `bufsize` | Длина данных либо ёмкость назначения. Для байтовых строк единица — байт; bounded-методы читают/пишут не больше указанной границы. |
 | `escaped`, `colon`, `dest`, `quote`, `reserved`, `forbid`, `plus`, `partial` | Результат экранирования/разбора, символы и флаги выбранного формата. Sep задаёт разделитель, token_context/cont сохраняет позицию между вызовами разбиения. |
 
-- [`text\cstr_split`](../../docs/core_catalog/bindings/text.lm2#L216)
+- [`text\cstr_split`](../../docs/core_catalog/bindings/text.lm2#L335)
 
   Разделите `input` на подстроки, интерпретируя любой char из `sep` как разделитель token.
 
-  **Форма вызова [`apr_cstr_split`](../../docs/core_catalog/bindings/text.lm2#L216):**
+  **Форма вызова [`apr_cstr_split`](../../docs/core_catalog/bindings/text.lm2#L335):**
 
   ```lm2
   text\apr\cstr_split(input_input input_sep_chars input_chop_whitespace input_pool)
@@ -2417,11 +2417,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_da04f6f860128155).
 
-- [`text\cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L267)
+- [`text\cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L406)
 
   Получите следующий token из `*str`, интерпретируя любой char из `sep` как разделитель token. Разделители в начале `str` будут пропущены. Возвращает pointer на начало первого token в `*str` или NULL, если token не осталось. Изменяет `str` таким образом, что следующий вызов вернет следующий token.
 
-  **Форма вызова [`apr_cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L267):**
+  **Форма вызова [`apr_cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L406):**
 
   ```lm2
   text\apr\cstr_tokenize(input_sep input_str)
@@ -2433,13 +2433,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a61220feb4e1dbd6).
 
-- [`text\escape_echo`](../../docs/core_catalog/bindings/text.lm2#L964)
+- [`text\escape_echo`](../../docs/core_catalog/bindings/text.lm2#L1049)
 
   Экранирование управляющих символов в строке, как это выполняется командой оболочки 'echo'. Символы заменяются следующим образом: \`alert` (колокольчик), \`backspace`, \\f перевод с новой строки, \\n новая строка, \\r возврат каретки, \\t горизонтальная табуляция, \\v вертикальная табуляция, \\ обратная косая черта.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова [`apr_escape_echo`](../../docs/core_catalog/bindings/text.lm2#L964):**
+  **Форма вызова [`apr_escape_echo`](../../docs/core_catalog/bindings/text.lm2#L1049):**
 
   ```lm2
   text\apr\escape_echo(input_escaped input_str input_slen input_quote input_len)
@@ -2451,13 +2451,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c75ccc117ee11c48).
 
-- [`text\escape_entity`](../../docs/core_catalog/bindings/text.lm2#L984)
+- [`text\escape_entity`](../../docs/core_catalog/bindings/text.lm2#L1069)
 
   Примените кодировку объекта к string. Символы заменяются следующим образом: '<' становится '\<', '>'  становится '\>', '&'  становится '\&', кавычка double становится '\"", а одинарная кавычка становится '\''.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова [`apr_escape_entity`](../../docs/core_catalog/bindings/text.lm2#L984):**
+  **Форма вызова [`apr_escape_entity`](../../docs/core_catalog/bindings/text.lm2#L1069):**
 
   ```lm2
   text\apr\escape_entity(input_escaped input_str input_slen input_toasc input_len)
@@ -2469,13 +2469,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f75cd60bbac14859).
 
-- [`text\escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1040)
+- [`text\escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1165)
 
   Преобразование двоичных данных в шестнадцатеричную кодировку.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если string была NULL.
 
-  **Форма вызова [`apr_escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1040):**
+  **Форма вызова [`apr_escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1165):**
 
   ```lm2
   text\apr\escape_hex(input_dest input_src input_srclen input_colon input_len)
@@ -2487,13 +2487,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9feb97c3afad6cd3).
 
-- [`text\escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1060)
+- [`text\escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1185)
 
   Примените экранирование LDAP к двоичным данным. Символы из RFC4514 и RFC4515 экранируются своими шестнадцатеричными эквивалентами.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если string была NULL.
 
-  **Форма вызова [`apr_escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1060):**
+  **Форма вызова [`apr_escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1185):**
 
   ```lm2
   text\apr\escape_ldap(input_dest input_src input_srclen input_flags input_len)
@@ -2505,13 +2505,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ce0dbe7f794cfc9d).
 
-- [`text\escape_path`](../../docs/core_catalog/bindings/text.lm2#L943)
+- [`text\escape_path`](../../docs/core_catalog/bindings/text.lm2#L1028)
 
   Преобразует путь OS в URL зависимым от OS способом, как определено в RFC1808. Во всех случаях, если ':' встречается перед первым '/' в URL, перед URL должен быть префикс "./" (или ':' должен быть экранирован). В случае Unix это означает оставить '/' в покое, а в остальном делать то, что делает escape_path_segment(). По соображениям эффективности мы не используем escape_path_segment(), который предоставлен для справки. Опять же, RFC 1808  — это место, где этот материал определен.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова [`apr_escape_path`](../../docs/core_catalog/bindings/text.lm2#L943):**
+  **Форма вызова [`apr_escape_path`](../../docs/core_catalog/bindings/text.lm2#L1028):**
 
   ```lm2
   text\apr\escape_path(input_escaped input_path input_slen input_partial input_len)
@@ -2523,13 +2523,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1776000e12102593).
 
-- [`text\escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L880)
+- [`text\escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L1087)
 
   Выход из сегмента пути, как определено в RFC1808.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова [`apr_escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L880):**
+  **Форма вызова [`apr_escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L1087):**
 
   ```lm2
   text\apr\escape_path_segment(input_escaped input_str input_slen input_len)
@@ -2541,13 +2541,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_72e952d197f1cf64).
 
-- [`text\escape_shell`](../../docs/core_catalog/bindings/text.lm2#L890)
+- [`text\escape_shell`](../../docs/core_catalog/bindings/text.lm2#L1097)
 
   Выполните экранирование оболочки для предоставленной string.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова [`apr_escape_shell`](../../docs/core_catalog/bindings/text.lm2#L890):**
+  **Форма вызова [`apr_escape_shell`](../../docs/core_catalog/bindings/text.lm2#L1097):**
 
   ```lm2
   text\apr\escape_shell(input_escaped input_str input_slen input_len)
@@ -2559,13 +2559,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0460221c9d7632a6).
 
-- [`text\escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L900)
+- [`text\escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L1107)
 
   Урленкодируйте string, как определено в http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.1..
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или если движение было NULL.
 
-  **Форма вызова [`apr_escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L900):**
+  **Форма вызова [`apr_escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L1107):**
 
   ```lm2
   text\apr\escape_urlencoded(input_escaped input_str input_slen input_len)
@@ -2577,7 +2577,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bab85f5ed6b14f12).
 
-- [`text\getopt`](../../docs/core_catalog/bindings/text.lm2#L403)
+- [`text\getopt`](../../docs/core_catalog/bindings/text.lm2#L501)
 
   Разберите параметры, инициализированные apr_getopt_init().
 
@@ -2585,7 +2585,7 @@ Examples:
 
   APR_EOF -- Больше нет опций для анализа APR_BADCH -- Обнаружен неверный символ опции APR_BADARG -- За flag опции не следует argument APR_SUCCESS -- Найдена следующая опция.
 
-  **Форма вызова [`apr_getopt`](../../docs/core_catalog/bindings/text.lm2#L403):**
+  **Форма вызова [`apr_getopt`](../../docs/core_catalog/bindings/text.lm2#L501):**
 
   ```lm2
   text\apr\getopt(input_os input_opts input_option_ch input_option_arg)
@@ -2597,11 +2597,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cb3298ea05feb940).
 
-- [`text\getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1092)
+- [`text\getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1217)
 
   Инициализируйте argument для анализа с помощью apr_getopt(). argument 3 и 4 чаще всего представляют собой argc и argv из main(argc, argv). Параметр (*os)->errfn инициализируется значением fprintf(stderr..., но может быть переопределен.
 
-  **Форма вызова [`apr_getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1092):**
+  **Форма вызова [`apr_getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1217):**
 
   ```lm2
   text\apr\getopt_init(input_os input_cont input_argc input_argv)
@@ -2613,7 +2613,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2d9d7b53a30c3592).
 
-- [`text\getopt_long`](../../docs/core_catalog/bindings/text.lm2#L382)
+- [`text\getopt_long`](../../docs/core_catalog/bindings/text.lm2#L528)
 
   Анализируйте параметры, инициализированные функцией apr_getopt_init(), принимая длинные параметры, начинающиеся с "--", в дополнение к односимвольным параметрам, начинающимся с "-".
 
@@ -2623,7 +2623,7 @@ Examples:
 
   Когда возвращается APR_SUCCESS, os->ind возвращает index первого argument, не являющегося опцией.  В случае ошибки сообщение будет выведено на стандартный вывод, если для параметра os->err установлено значение 0.  Если для os->interleave установлено ненулевое значение, параметры могут идти после argument, а os->argv будет переставлен так, чтобы в конце оставались argument, не являющиеся параметрами (исходный argv не затрагивается).
 
-  **Форма вызова [`apr_getopt_long`](../../docs/core_catalog/bindings/text.lm2#L382):**
+  **Форма вызова [`apr_getopt_long`](../../docs/core_catalog/bindings/text.lm2#L528):**
 
   ```lm2
   text\apr\getopt_long(input_os input_opts input_option_ch input_option_arg)
@@ -2635,11 +2635,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0c1366c721fc4af2).
 
-- [`text\password_get`](../../docs/core_catalog/bindings/text.lm2#L233)
+- [`text\password_get`](../../docs/core_catalog/bindings/text.lm2#L352)
 
   Отобразите приглашение и прочитайте пароль со стандартного ввода. Если введенный пароль необходимо обрезать, чтобы он поместился в предоставленный buffer, будет возвращен APR_ENAMETOOLONG. Обратите внимание, что параметр bufsize передается по ссылке без причины; его значение никогда не будет изменено function apr_password_get().
 
-  **Форма вызова [`apr_password_get`](../../docs/core_catalog/bindings/text.lm2#L233):**
+  **Форма вызова [`apr_password_get`](../../docs/core_catalog/bindings/text.lm2#L352):**
 
   ```lm2
   text\apr\password_get(input_prompt input_pwbuf input_bufsize)
@@ -2651,13 +2651,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_08b2fd8c4cf62db8).
 
-- [`text\pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L613)
+- [`text\pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L744)
 
   Экранируйте управляющие символы в строке, как это выполняется командой оболочки 'echo', и возвращайте результаты из пула. Символы заменяются следующим образом: \`alert` (колокольчик), \`backspace`, \\f перевод с новой строки, \\n новая строка, \\r возврат каретки, \\t горизонтальная табуляция, \\v вертикальная табуляция, \\ обратная косая черта.
 
   **Результат:** string, выделяемая из пула в случае успеха, исходная string, если символы не закодированы или string имеет вид NULL.
 
-  **Форма вызова [`apr_pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L613):**
+  **Форма вызова [`apr_pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L744):**
 
   ```lm2
   text\apr\pescape_echo(input_p input_str input_quote)
@@ -2669,13 +2669,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_439c88530ec57253).
 
-- [`text\pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L631)
+- [`text\pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L762)
 
   Примените кодировку объекта к string, возвращая результат из пула. Символы заменяются следующим образом: '<' становится '\<', '>'  становится '\>', '&'  становится '\&', кавычка double становится '\"", а одинарная кавычка становится '\''.
 
   **Результат:** string, выделяемая из пула в случае успеха, исходная string, если символы не закодированы или string имеет вид NULL.
 
-  **Форма вызова [`apr_pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L631):**
+  **Форма вызова [`apr_pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L762):**
 
   ```lm2
   text\apr\pescape_entity(input_p input_str input_toasc)
@@ -2687,13 +2687,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ef04623a076492de).
 
-- [`text\pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L743)
+- [`text\pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L831)
 
   Преобразуйте двоичные данные в шестнадцатеричную кодировку и возвращайте результаты из пула.
 
   **Результат:** buffer с нулевым заполнением, выделенный из пула в случае успеха, или NULL, если src был NULL.
 
-  **Форма вызова [`apr_pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L743):**
+  **Форма вызова [`apr_pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L831):**
 
   ```lm2
   text\apr\pescape_hex(input_p input_src input_slen input_colon)
@@ -2705,13 +2705,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8026b71bc847ee57).
 
-- [`text\pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L725)
+- [`text\pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L850)
 
   Примените экранирование LDAP к двоичным данным и верните результаты из пула. Символы из RFC4514 и RFC4515 экранируются их шестнадцатеричными эквивалентами.
 
   **Результат:** buffer с нулевым заполнением, выделенный из пула в случае успеха, или NULL, если src был NULL.
 
-  **Форма вызова [`apr_pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L725):**
+  **Форма вызова [`apr_pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L850):**
 
   ```lm2
   text\apr\pescape_ldap(input_p input_src input_slen input_flags)
@@ -2723,13 +2723,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_98649d336583e089).
 
-- [`text\pescape_path`](../../docs/core_catalog/bindings/text.lm2#L595)
+- [`text\pescape_path`](../../docs/core_catalog/bindings/text.lm2#L726)
 
   Преобразует путь OS в URL зависимым от OS способом, как определено в RFC1808, возвращая результат из пула.
 
   **Результат:** string, выделенная из пула в случае успеха, исходная string, если символы не закодированы или если string была NULL.
 
-  **Форма вызова [`apr_pescape_path`](../../docs/core_catalog/bindings/text.lm2#L595):**
+  **Форма вызова [`apr_pescape_path`](../../docs/core_catalog/bindings/text.lm2#L726):**
 
   ```lm2
   text\apr\pescape_path(input_p input_str input_partial)
@@ -2741,13 +2741,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_67f6e595732efb9f).
 
-- [`text\pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L489)
+- [`text\pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L614)
 
   Выход из сегмента пути, как определено в RFC1808, с возвратом результата из пула.
 
   **Результат:** string, выделяемая из пула в случае успеха, исходная string, если символы не закодированы или string имеет вид NULL.
 
-  **Форма вызова [`apr_pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L489):**
+  **Форма вызова [`apr_pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L614):**
 
   ```lm2
   text\apr\pescape_path_segment(input_p input_str)
@@ -2759,13 +2759,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5ec4c2fc29c4905b).
 
-- [`text\pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L498)
+- [`text\pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L623)
 
   Выполните экранирование оболочки для предоставленной string, вернув результат из пула.
 
   **Результат:** закодированная string, выделенная из пула, или исходная string, если не было экранирования или string была NULL.
 
-  **Форма вызова [`apr_pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L498):**
+  **Форма вызова [`apr_pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L623):**
 
   ```lm2
   text\apr\pescape_shell(input_p input_str)
@@ -2777,13 +2777,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e3f5be933867d5a9).
 
-- [`text\pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L508)
+- [`text\pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L633)
 
   Urlencode — string, как определено в http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.1,, возвращающая результат из пула.
 
   **Результат:** string, выделенная из пула в случае успеха, исходная string, если символы не закодированы или если string была NULL.
 
-  **Форма вызова [`apr_pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L508):**
+  **Форма вызова [`apr_pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L633):**
 
   ```lm2
   text\apr\pescape_urlencoded(input_p input_str)
@@ -2795,13 +2795,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2f4f6874bb5ca484).
 
-- [`text\punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L520)
+- [`text\punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L645)
 
   Декодирует объекты HTML или ссылки на числовые символы в string. Если string, подлежащая экранированию, синтаксически некорректна, то будут внесены следующие исправления: неизвестные объекты останутся некодированными; ссылки на неиспользуемые цифровые символы будут удалены. В частности � не будет декодирован, а будет удален.
 
   **Результат:** string, выделяемая из пула в случае успеха, исходная string, если символы не закодированы или string имеет вид NULL.
 
-  **Форма вызова [`apr_punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L520):**
+  **Форма вызова [`apr_punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L645):**
 
   ```lm2
   text\apr\punescape_entity(input_p input_str)
@@ -2813,13 +2813,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_dfd8f651bff7f9bf).
 
-- [`text\punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L672)
+- [`text\punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L781)
 
   Преобразуйте шестнадцатеричную кодировку в двоичные данные и верните результаты из пула. Если между парами шестнадцатеричных цифр появляется символ двоеточия, он будет проигнорирован.
 
   **Результат:** buffer, выделенный из пула в случае успеха, или NULL, если src был NULL, или присутствовал неверный символ.
 
-  **Форма вызова [`apr_punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L672):**
+  **Форма вызова [`apr_punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L781):**
 
   ```lm2
   text\apr\punescape_hex(input_p input_str input_colon input_len)
@@ -2831,13 +2831,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4b6935b0cc14a460).
 
-- [`text\punescape_url`](../../docs/core_catalog/bindings/text.lm2#L653)
+- [`text\punescape_url`](../../docs/core_catalog/bindings/text.lm2#L709)
 
   Отменяет экранирование URL, оставляя зарезервированные символы нетронутыми и возвращая результат из пула.
 
   **Результат:** string, выделенная из пула в случае успеха, исходная string, если никакие символы не декодированы, или NULL, если найдена неверная escape-последовательность или если найден символ в запрещенном списке, или если исходная string была NULL.
 
-  **Форма вызова [`apr_punescape_url`](../../docs/core_catalog/bindings/text.lm2#L653):**
+  **Форма вызова [`apr_punescape_url`](../../docs/core_catalog/bindings/text.lm2#L709):**
 
   ```lm2
   text\apr\punescape_url(input_p input_url input_forbid input_reserved input_plus)
@@ -2849,11 +2849,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8911c3512dc69be3).
 
-- [`text\tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L302)
+- [`text\tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L441)
 
   Преобразуйте argument программы из одной string в array string, заканчивающийся pointer NULL.
 
-  **Форма вызова [`apr_tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L302):**
+  **Форма вызова [`apr_tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L441):**
 
   ```lm2
   text\apr\tokenize_to_argv(input_arg_str input_argv_out input_token_context)
@@ -2865,13 +2865,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3ee8a3f6ef50feaa).
 
-- [`text\unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L920)
+- [`text\unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L1127)
 
   Декодирует объекты HTML или ссылки на числовые символы в string. Если string, подлежащая экранированию, синтаксически некорректна, то будут внесены следующие исправления: неизвестные объекты останутся некодированными; ссылки на неиспользуемые цифровые символы будут удалены. В частности � не будет декодирован, а будет удален.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова [`apr_unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L920):**
+  **Форма вызова [`apr_unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L1127):**
 
   ```lm2
   text\apr\unescape_entity(input_unescaped input_str input_slen input_len)
@@ -2883,13 +2883,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a15ab67580cd2856).
 
-- [`text\unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L336)
+- [`text\unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L461)
 
   Преобразование шестнадцатеричной string в двоичные данные.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если string была NULL, или APR_BADCH, если присутствует нешестнадцатеричный символ.
 
-  **Форма вызова [`apr_unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L336):**
+  **Форма вызова [`apr_unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L461):**
 
   ```lm2
   text\apr\unescape_hex(input_dest input_str input_slen input_colon input_len)
@@ -2901,13 +2901,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_322dab08ab10f540).
 
-- [`text\unescape_url`](../../docs/core_catalog/bindings/text.lm2#L862)
+- [`text\unescape_url`](../../docs/core_catalog/bindings/text.lm2#L1005)
 
   Удаляет экранирование URL, оставляя зарезервированные символы нетронутыми.
 
   **Результат:** APR_SUCCESS в случае успеха, APR_NOTFOUND, если символы не декодированы или string имеет вид NULL, APR_EINVAL , если найдена неверная escape-последовательность, APR_BADCH, если найден символ в запрещенном списке.
 
-  **Форма вызова [`apr_unescape_url`](../../docs/core_catalog/bindings/text.lm2#L862):**
+  **Форма вызова [`apr_unescape_url`](../../docs/core_catalog/bindings/text.lm2#L1005):**
 
   ```lm2
   text\apr\unescape_url(input_escaped input_url input_slen input_forbid input_reserved input_plus input_len)
@@ -2932,13 +2932,13 @@ Examples:
 | `n` | Длина данных либо ёмкость назначения. Для байтовых строк единица — байт; bounded-методы читают/пишут не больше указанной границы. |
 | `base`, `endp`, `end`, `minval`, `maxval`, `delimiters`, `delim`, `saveptr` | Основание числа, место конца разбора и допустимые границы. Delim/saveptr/state обслуживают отдельные операции последовательного разбиения текста. |
 
-- [`text\atof`](../../docs/core_catalog/bindings/text.lm2#L7272)
+- [`text\atof`](../../docs/core_catalog/bindings/text.lm2#L8412)
 
   Разберите `double` из string.
 
   **Результат:** разобранный `double`.
 
-  **Форма вызова [`SDL_atof`](../../docs/core_catalog/bindings/text.lm2#L7272):**
+  **Форма вызова [`SDL_atof`](../../docs/core_catalog/bindings/text.lm2#L8412):**
 
   ```lm2
   text\sdl\atof(input_str)
@@ -2950,13 +2950,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0777016e825c90a8).
 
-- [`text\atoi`](../../docs/core_catalog/bindings/text.lm2#L7283)
+- [`text\atoi`](../../docs/core_catalog/bindings/text.lm2#L8423)
 
   Разберите `int` из string.
 
   **Результат:** разобранный `int`.
 
-  **Форма вызова [`SDL_atoi`](../../docs/core_catalog/bindings/text.lm2#L7283):**
+  **Форма вызова [`SDL_atoi`](../../docs/core_catalog/bindings/text.lm2#L8423):**
 
   ```lm2
   text\sdl\atoi(input_str)
@@ -2980,13 +2980,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6f03b9f72039052f).
 
-- [`text\strtod`](../../docs/core_catalog/bindings/text.lm2#L7522)
+- [`text\strtod`](../../docs/core_catalog/bindings/text.lm2#L8657)
 
   Разберите `double` из string.
 
   **Результат:** проанализированный `double` или 0, если число не может быть проанализировано.
 
-  **Форма вызова [`SDL_strtod`](../../docs/core_catalog/bindings/text.lm2#L7522):**
+  **Форма вызова [`SDL_strtod`](../../docs/core_catalog/bindings/text.lm2#L8657):**
 
   ```lm2
   text\sdl\strtod(input_str input_endp)
@@ -2998,13 +2998,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_afbb07ff70dd9296).
 
-- [`text\strtok_r`](../../docs/core_catalog/bindings/text.lm2#L7698)
+- [`text\strtok_r`](../../docs/core_catalog/bindings/text.lm2#L8817)
 
   Это работает точно так же, как strtok_r(), но не требует доступа к среде выполнения C.
 
   **Результат:** pointer на следующий token или NULL, если token не осталось.
 
-  **Форма вызова [`SDL_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L7698):**
+  **Форма вызова [`SDL_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L8817):**
 
   ```lm2
   text\sdl\strtok_r(input_str input_delim input_saveptr)
@@ -3016,13 +3016,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dbc7a0273498042f).
 
-- [`text\strtol`](../../docs/core_catalog/bindings/text.lm2#L7591)
+- [`text\strtol`](../../docs/core_catalog/bindings/text.lm2#L8675)
 
   Разберите `long` из string.
 
   **Результат:** проанализированный `long` или 0, если число не может быть проанализировано.
 
-  **Форма вызова [`SDL_strtol`](../../docs/core_catalog/bindings/text.lm2#L7591):**
+  **Форма вызова [`SDL_strtol`](../../docs/core_catalog/bindings/text.lm2#L8675):**
 
   ```lm2
   text\sdl\strtol(input_str input_endp input_base)
@@ -3034,13 +3034,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8a73dd07805b93c9).
 
-- [`text\strtoll`](../../docs/core_catalog/bindings/text.lm2#L7540)
+- [`text\strtoll`](../../docs/core_catalog/bindings/text.lm2#L8692)
 
   Разберите `long long` из string.
 
   **Результат:** проанализированный `long long` или 0, если число не может быть проанализировано.
 
-  **Форма вызова [`SDL_strtoll`](../../docs/core_catalog/bindings/text.lm2#L7540):**
+  **Форма вызова [`SDL_strtoll`](../../docs/core_catalog/bindings/text.lm2#L8692):**
 
   ```lm2
   text\sdl\strtoll(input_str input_endp input_base)
@@ -3052,13 +3052,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c20edce08038cb6b).
 
-- [`text\strtoul`](../../docs/core_catalog/bindings/text.lm2#L7557)
+- [`text\strtoul`](../../docs/core_catalog/bindings/text.lm2#L8709)
 
   Разберите `unsigned long` из string.
 
   **Результат:** проанализированный `unsigned long` или 0, если число не может быть проанализировано.
 
-  **Форма вызова [`SDL_strtoul`](../../docs/core_catalog/bindings/text.lm2#L7557):**
+  **Форма вызова [`SDL_strtoul`](../../docs/core_catalog/bindings/text.lm2#L8709):**
 
   ```lm2
   text\sdl\strtoul(input_str input_endp input_base)
@@ -3070,13 +3070,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_302ef9ea76893ffa).
 
-- [`text\strtoull`](../../docs/core_catalog/bindings/text.lm2#L7574)
+- [`text\strtoull`](../../docs/core_catalog/bindings/text.lm2#L8726)
 
   Разберите `unsigned long long` из string.
 
   **Результат:** проанализированный `unsigned long long` или 0, если число не может быть проанализировано.
 
-  **Форма вызова [`SDL_strtoull`](../../docs/core_catalog/bindings/text.lm2#L7574):**
+  **Форма вызова [`SDL_strtoull`](../../docs/core_catalog/bindings/text.lm2#L8726):**
 
   ```lm2
   text\sdl\strtoull(input_str input_endp input_base)
@@ -3088,13 +3088,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bfa45d3c0e5a30c).
 
-- [`text\vsscanf`](../../docs/core_catalog/bindings/text.lm2#L7443)
+- [`text\vsscanf`](../../docs/core_catalog/bindings/text.lm2#L8642)
 
   Это работает точно так же, как vsscanf(), но не требует доступа к среде выполнения C.
 
   **Результат:** количество элементов, соответствующих string format.
 
-  **Форма вызова [`SDL_vsscanf`](../../docs/core_catalog/bindings/text.lm2#L7443):**
+  **Форма вызова [`SDL_vsscanf`](../../docs/core_catalog/bindings/text.lm2#L8642):**
 
   ```lm2
   text\sdl\vsscanf(input_text input_fmt input_ap)
@@ -3106,13 +3106,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7b793038ed1152f).
 
-- [`text\atoi64`](../../docs/core_catalog/bindings/text.lm2#L51)
+- [`text\atoi64`](../../docs/core_catalog/bindings/text.lm2#L180)
 
   проанализировать числовую string по основанию 10 в числовое значение 64-bit. Эквивалент apr_strtoi64(buf, (char**)NULL, 10).
 
   **Результат:** Числовое значение string.  При переполнении errno устанавливается в ERANGE.  В случае успеха errno устанавливается на 0.
 
-  **Форма вызова [`apr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L51):**
+  **Форма вызова [`apr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L180):**
 
   ```lm2
   text\apr\atoi64(input_buf)
@@ -3124,11 +3124,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1816d53010ddb39e).
 
-- [`text\cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1074)
+- [`text\cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1199)
 
   Разберите string C `str` в битовое число 32 и верните его в `*n.`. Предположим, что число представлено в базе 10. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения).
 
-  **Форма вызова [`apr_cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1074):**
+  **Форма вызова [`apr_cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1199):**
 
   ```lm2
   text\apr\cstr_atoi(input_n input_str)
@@ -3140,11 +3140,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_34cd3dcb19149a75).
 
-- [`text\cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L417)
+- [`text\cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L542)
 
   Разберите string C `str` в битовое число 64 и верните его в `*n.`. Предположим, что число представлено в базе 10. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения).
 
-  **Форма вызова [`apr_cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L417):**
+  **Форма вызова [`apr_cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L542):**
 
   ```lm2
   text\apr\cstr_atoi64(input_n input_str)
@@ -3156,11 +3156,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cfe5c5a79504024b).
 
-- [`text\cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L438)
+- [`text\cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L563)
 
   Разберите string C `str` в битовое число 64 и верните его в формате `*n.`. Предположим, что число представлено в базе `base.`. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения), или если преобразованное число меньше, чем `minval`, или больше, чем `maxval.`
 
-  **Форма вызова [`apr_cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L438):**
+  **Форма вызова [`apr_cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L563):**
 
   ```lm2
   text\apr\cstr_strtoi64(input_n input_str input_minval input_maxval input_base)
@@ -3172,11 +3172,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_67a569395887c8c2).
 
-- [`text\cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L792)
+- [`text\cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L931)
 
   Разберите string C `str` в unsigned битовое число 64 и верните его в формате `*n.`. Предположим, что число представлено в базе `base.`. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения), или если преобразованное число меньше, чем `minval`, или больше, чем `maxval.`
 
-  **Форма вызова [`apr_cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L792):**
+  **Форма вызова [`apr_cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L931):**
 
   ```lm2
   text\apr\cstr_strtoui64(input_n input_str input_minval input_maxval input_base)
@@ -3188,11 +3188,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_edd19154dbe31d33).
 
-- [`text\strtoff`](../../docs/core_catalog/bindings/text.lm2#L460)
+- [`text\strtoff`](../../docs/core_catalog/bindings/text.lm2#L585)
 
   Преобразуйте числовую string в числовое значение apr_off_t. *безопасность type концевых разрывов; где *buf — константа, *end необходимо объявить как const в APR 2.0
 
-  **Форма вызова [`apr_strtoff`](../../docs/core_catalog/bindings/text.lm2#L460):**
+  **Форма вызова [`apr_strtoff`](../../docs/core_catalog/bindings/text.lm2#L585):**
 
   ```lm2
   text\apr\strtoff(input_offset input_buf input_end input_base)
@@ -3204,13 +3204,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3dd159736f622e34).
 
-- [`text\strtoi64`](../../docs/core_catalog/bindings/text.lm2#L287)
+- [`text\strtoi64`](../../docs/core_catalog/bindings/text.lm2#L426)
 
   проанализировать числовую string в числовое значение 64-bit
 
   **Результат:** Числовое значение string.  При переполнении errno устанавливается в ERANGE.  В случае успеха errno устанавливается на 0.
 
-  **Форма вызова [`apr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L287):**
+  **Форма вызова [`apr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L426):**
 
   ```lm2
   text\apr\strtoi64(input_buf input_end input_base)
@@ -3222,13 +3222,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_512a8872340ea112).
 
-- [`text\strtok`](../../docs/core_catalog/bindings/text.lm2#L1020)
+- [`text\strtok`](../../docs/core_catalog/bindings/text.lm2#L1145)
 
   Разделите string на отдельные token с нулевым завершением. token в string разделяются одним или несколькими символами из argument sep.
 
   **Результат:** Следующий token из string
 
-  **Форма вызова [`apr_strtok`](../../docs/core_catalog/bindings/text.lm2#L1020):**
+  **Форма вызова [`apr_strtok`](../../docs/core_catalog/bindings/text.lm2#L1145):**
 
   ```lm2
   text\apr\strtok(input_str input_sep input_last)
@@ -3240,9 +3240,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d47d5b4be968b85e).
 
-- [`text\gb\strtok`](../../docs/core_catalog/bindings/text.lm2#L3397)
+- [`text\gb\strtok`](../../docs/core_catalog/bindings/text.lm2#L3700)
 
-  **Форма вызова [`gb_strtok`](../../docs/core_catalog/bindings/text.lm2#L3397):**
+  **Форма вызова [`gb_strtok`](../../docs/core_catalog/bindings/text.lm2#L3700):**
 
   ```lm2
   text\gb\strtok(input_output input_src input_delimit)
@@ -3254,9 +3254,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_03c141618fd14d3b).
 
-- [`text\lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1495)
+- [`text\lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1634)
 
-  **Форма вызова [`lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1495):**
+  **Форма вызова [`lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1634):**
 
   ```lm2
   text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
@@ -3268,9 +3268,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_c386dfe19cc64895).
 
-- [`text\lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1509)
+- [`text\lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1648)
 
-  **Форма вызова [`lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1509):**
+  **Форма вызова [`lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1648):**
 
   ```lm2
   text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
@@ -3282,9 +3282,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_c9c6d0a2e021197d).
 
-- [`text\lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1447)
+- [`text\lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1586)
 
-  **Форма вызова [`lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1447):**
+  **Форма вызова [`lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1586):**
 
   ```lm2
   text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
@@ -3296,9 +3296,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_200a47fe616baea8).
 
-- [`text\lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1460)
+- [`text\lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1599)
 
-  **Форма вызова [`lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1460):**
+  **Форма вызова [`lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1599):**
 
   ```lm2
   text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
@@ -3316,9 +3316,9 @@ Examples:
 | --- | --- |
 | `result`, `d`, `f`, `precision` | Преобразуемое floating-point число и буфер результата Ryū. Precision задаёт число десятичных разрядов у fixed/exp-вариантов; кратчайшие варианты выбирают запись автоматически. |
 
-- [`text\d2exp`](../../docs/core_catalog/bindings/text.lm2#L7065)
+- [`text\d2exp`](../../docs/core_catalog/bindings/text.lm2#L8178)
 
-  **Форма вызова [`d2exp`](../../docs/core_catalog/bindings/text.lm2#L7065):**
+  **Форма вызова [`d2exp`](../../docs/core_catalog/bindings/text.lm2#L8178):**
 
   ```lm2
   text\ryu\d2exp(input_d input_precision)
@@ -3330,9 +3330,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_11025e2f6345f24a).
 
-- [`text\d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L7104)
+- [`text\d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L8217)
 
-  **Форма вызова [`d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L7104):**
+  **Форма вызова [`d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L8217):**
 
   ```lm2
   text\ryu\d2exp_buffered(input_d input_precision input_result)
@@ -3344,9 +3344,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_77ce8f061c5aaffe).
 
-- [`text\d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7085)
+- [`text\d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8198)
 
-  **Форма вызова [`d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7085):**
+  **Форма вызова [`d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8198):**
 
   ```lm2
   text\ryu\d2exp_buffered_n(input_d input_precision input_result)
@@ -3358,9 +3358,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_cdbcbe22a8a84fae).
 
-- [`text\d2fixed`](../../docs/core_catalog/bindings/text.lm2#L7071)
+- [`text\d2fixed`](../../docs/core_catalog/bindings/text.lm2#L8184)
 
-  **Форма вызова [`d2fixed`](../../docs/core_catalog/bindings/text.lm2#L7071):**
+  **Форма вызова [`d2fixed`](../../docs/core_catalog/bindings/text.lm2#L8184):**
 
   ```lm2
   text\ryu\d2fixed(input_d input_precision)
@@ -3372,9 +3372,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_b5fb26a82ffe72f5).
 
-- [`text\d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L7111)
+- [`text\d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L8224)
 
-  **Форма вызова [`d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L7111):**
+  **Форма вызова [`d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L8224):**
 
   ```lm2
   text\ryu\d2fixed_buffered(input_d input_precision input_result)
@@ -3386,9 +3386,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_72fc51554d93895d).
 
-- [`text\d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7092)
+- [`text\d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8205)
 
-  **Форма вызова [`d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7092):**
+  **Форма вызова [`d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8205):**
 
   ```lm2
   text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
@@ -3400,9 +3400,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_186a896bcd88ac05).
 
-- [`text\d2s`](../../docs/core_catalog/bindings/text.lm2#L7043)
+- [`text\d2s`](../../docs/core_catalog/bindings/text.lm2#L8134)
 
-  **Форма вызова [`d2s`](../../docs/core_catalog/bindings/text.lm2#L7043):**
+  **Форма вызова [`d2s`](../../docs/core_catalog/bindings/text.lm2#L8134):**
 
   ```lm2
   text\ryu\d2s(input_f)
@@ -3414,9 +3414,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_fd0a3185c5797f11).
 
-- [`text\d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7133)
+- [`text\d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8166)
 
-  **Форма вызова [`d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7133):**
+  **Форма вызова [`d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8166):**
 
   ```lm2
   text\ryu\d2s_buffered(input_f input_result)
@@ -3428,9 +3428,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_ff5cc0f5708b61df).
 
-- [`text\d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7123)
+- [`text\d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8156)
 
-  **Форма вызова [`d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7123):**
+  **Форма вызова [`d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8156):**
 
   ```lm2
   text\ryu\d2s_buffered_n(input_f input_result)
@@ -3442,9 +3442,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_03546f11cfae0158).
 
-- [`text\f2s`](../../docs/core_catalog/bindings/text.lm2#L7053)
+- [`text\f2s`](../../docs/core_catalog/bindings/text.lm2#L8144)
 
-  **Форма вызова [`f2s`](../../docs/core_catalog/bindings/text.lm2#L7053):**
+  **Форма вызова [`f2s`](../../docs/core_catalog/bindings/text.lm2#L8144):**
 
   ```lm2
   text\ryu\f2s(input_f)
@@ -3456,9 +3456,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_21c07d03e1e746aa).
 
-- [`text\f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7155)
+- [`text\f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8246)
 
-  **Форма вызова [`f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7155):**
+  **Форма вызова [`f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8246):**
 
   ```lm2
   text\ryu\f2s_buffered(input_f input_result)
@@ -3470,9 +3470,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_8caf7ed9e43a3908).
 
-- [`text\f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7145)
+- [`text\f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8236)
 
-  **Форма вызова [`f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7145):**
+  **Форма вызова [`f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8236):**
 
   ```lm2
   text\ryu\f2s_buffered_n(input_f input_result)
@@ -3516,7 +3516,7 @@ Examples:
 | --- | --- |
 | The first three bytes are ASCII 1E0; no terminator is promised by d2s_buffered_n. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[49, 69, 48]` |
 
-[Пример LMX](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2#L55) · [Проверка LMX](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2#L75)
+[Пример LMX](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2#L76)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -3540,13 +3540,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_49ce7cb7384a3cb7).
 
-- [`text\sdl\itoa`](../../docs/core_catalog/bindings/text.lm2#L7682)
+- [`text\sdl\itoa`](../../docs/core_catalog/bindings/text.lm2#L8769)
 
   Преобразовать integer в string.
 
   **Результат:** `str`.
 
-  **Форма вызова [`SDL_itoa`](../../docs/core_catalog/bindings/text.lm2#L7682):**
+  **Форма вызова [`SDL_itoa`](../../docs/core_catalog/bindings/text.lm2#L8769):**
 
   ```lm2
   text\sdl\itoa(input_value input_str input_radix)
@@ -3558,13 +3558,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4f0bee43c199ca5f).
 
-- [`text\lltoa`](../../docs/core_catalog/bindings/text.lm2#L7427)
+- [`text\lltoa`](../../docs/core_catalog/bindings/text.lm2#L8801)
 
   Преобразуйте длинное integer в string.
 
   **Результат:** `str`.
 
-  **Форма вызова [`SDL_lltoa`](../../docs/core_catalog/bindings/text.lm2#L7427):**
+  **Форма вызова [`SDL_lltoa`](../../docs/core_catalog/bindings/text.lm2#L8801):**
 
   ```lm2
   text\sdl\lltoa(input_value input_str input_radix)
@@ -3576,13 +3576,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_94acb0d997a0e048).
 
-- [`text\sdl\ltoa`](../../docs/core_catalog/bindings/text.lm2#L7666)
+- [`text\sdl\ltoa`](../../docs/core_catalog/bindings/text.lm2#L8785)
 
   Преобразуйте длинное integer в string.
 
   **Результат:** `str`.
 
-  **Форма вызова [`SDL_ltoa`](../../docs/core_catalog/bindings/text.lm2#L7666):**
+  **Форма вызова [`SDL_ltoa`](../../docs/core_catalog/bindings/text.lm2#L8785):**
 
   ```lm2
   text\sdl\ltoa(input_value input_str input_radix)
@@ -3618,13 +3618,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3d68fdac874a7683).
 
-- [`text\uitoa`](../../docs/core_catalog/bindings/text.lm2#L7731)
+- [`text\uitoa`](../../docs/core_catalog/bindings/text.lm2#L8850)
 
   Преобразуйте integer без знака в string.
 
   **Результат:** `str`.
 
-  **Форма вызова [`SDL_uitoa`](../../docs/core_catalog/bindings/text.lm2#L7731):**
+  **Форма вызова [`SDL_uitoa`](../../docs/core_catalog/bindings/text.lm2#L8850):**
 
   ```lm2
   text\sdl\uitoa(input_value input_str input_radix)
@@ -3636,13 +3636,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a733801d82d10395).
 
-- [`text\ulltoa`](../../docs/core_catalog/bindings/text.lm2#L7650)
+- [`text\ulltoa`](../../docs/core_catalog/bindings/text.lm2#L8882)
 
   Преобразуйте unsigned длинное integer в string.
 
   **Результат:** `str`.
 
-  **Форма вызова [`SDL_ulltoa`](../../docs/core_catalog/bindings/text.lm2#L7650):**
+  **Форма вызова [`SDL_ulltoa`](../../docs/core_catalog/bindings/text.lm2#L8882):**
 
   ```lm2
   text\sdl\ulltoa(input_value input_str input_radix)
@@ -3654,13 +3654,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_932f2d84567e4f19).
 
-- [`text\ultoa`](../../docs/core_catalog/bindings/text.lm2#L7634)
+- [`text\ultoa`](../../docs/core_catalog/bindings/text.lm2#L8866)
 
   Преобразуйте unsigned длинное integer в string.
 
   **Результат:** `str`.
 
-  **Форма вызова [`SDL_ultoa`](../../docs/core_catalog/bindings/text.lm2#L7634):**
+  **Форма вызова [`SDL_ultoa`](../../docs/core_catalog/bindings/text.lm2#L8866):**
 
   ```lm2
   text\sdl\ultoa(input_value input_str input_radix)
@@ -3672,13 +3672,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7b6256644deb7a31).
 
-- [`text\vasprintf`](../../docs/core_catalog/bindings/text.lm2#L7715)
+- [`text\vasprintf`](../../docs/core_catalog/bindings/text.lm2#L8834)
 
   Это работает точно так же, как vasprintf(), но не требует доступа к среде выполнения C.
 
   **Результат:** количество byte во вновь выделенной string, не считая нулевого терминатора char или отрицательного значения в случае ошибки.
 
-  **Форма вызова [`SDL_vasprintf`](../../docs/core_catalog/bindings/text.lm2#L7715):**
+  **Форма вызова [`SDL_vasprintf`](../../docs/core_catalog/bindings/text.lm2#L8834):**
 
   ```lm2
   text\sdl\vasprintf(input_strp input_fmt input_ap)
@@ -3714,13 +3714,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d5ad8b140ee8bfab).
 
-- [`text\itoa`](../../docs/core_catalog/bindings/text.lm2#L771)
+- [`text\itoa`](../../docs/core_catalog/bindings/text.lm2#L864)
 
   создать строковое представление int, выделенное из пула
 
   **Результат:** Строковое представление числа
 
-  **Форма вызова [`apr_itoa`](../../docs/core_catalog/bindings/text.lm2#L771):**
+  **Форма вызова [`apr_itoa`](../../docs/core_catalog/bindings/text.lm2#L864):**
 
   ```lm2
   text\apr\itoa(input_p input_n)
@@ -3732,13 +3732,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_169b2b30c2c15c0e).
 
-- [`text\ltoa`](../../docs/core_catalog/bindings/text.lm2#L757)
+- [`text\ltoa`](../../docs/core_catalog/bindings/text.lm2#L878)
 
   создать строковое представление длинного объекта, выделенного из пула
 
   **Результат:** Строковое представление числа
 
-  **Форма вызова [`apr_ltoa`](../../docs/core_catalog/bindings/text.lm2#L757):**
+  **Форма вызова [`apr_ltoa`](../../docs/core_catalog/bindings/text.lm2#L878):**
 
   ```lm2
   text\apr\ltoa(input_p input_n)
@@ -3762,13 +3762,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b95e6bb5770b2c3d).
 
-- [`text\pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L578)
+- [`text\pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L797)
 
   Процедура печати в стиле printf. Данные выводятся в string, выделенную из пула.
 
   **Результат:** Новая string
 
-  **Форма вызова [`apr_pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L578):**
+  **Форма вызова [`apr_pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L797):**
 
   ```lm2
   text\apr\pvsprintf(input_p input_fmt input_ap)
@@ -3790,11 +3790,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_991f4101bce15119).
 
-- [`text\vformatter`](../../docs/core_catalog/bindings/text.lm2#L144)
+- [`text\vformatter`](../../docs/core_catalog/bindings/text.lm2#L283)
 
   apr_vformatter() — это стандартная процедура форматирования в стиле printf с некоторыми расширениями.
 
-  **Форма вызова [`apr_vformatter`](../../docs/core_catalog/bindings/text.lm2#L144):**
+  **Форма вызова [`apr_vformatter`](../../docs/core_catalog/bindings/text.lm2#L283):**
 
   ```lm2
   text\apr\vformatter(input_flush_func input_c input_fmt input_ap)
@@ -3806,11 +3806,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c4088f2b6183da14).
 
-- [`text\vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L823)
+- [`text\vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L948)
 
   Процедура vsnprintf, основанная на apr_vformatter. Это означает, что он понимает те же расширения.
 
-  **Форма вызова [`apr_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L823):**
+  **Форма вызова [`apr_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L948):**
 
   ```lm2
   text\apr\vsnprintf(input_buf input_len input_format input_ap)
@@ -3830,9 +3830,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a4bd26179e4e6f15).
 
-- [`text\bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3244)
+- [`text\bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3540)
 
-  **Форма вызова [`gb_bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3244):**
+  **Форма вызова [`gb_bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3540):**
 
   ```lm2
   text\gb\bprintf_va(input_fmt input_va)
@@ -3852,9 +3852,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7948c4b2f5180726).
 
-- [`text\fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3309)
+- [`text\fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3776)
 
-  **Форма вызова [`gb_fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3309):**
+  **Форма вызова [`gb_fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3776):**
 
   ```lm2
   text\gb\fprintf_va(input_f input_fmt input_va)
@@ -3884,9 +3884,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_fb6e0e7cad74521d).
 
-- [`text\printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3227)
+- [`text\printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3523)
 
-  **Форма вызова [`gb_printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3227):**
+  **Форма вызова [`gb_printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3523):**
 
   ```lm2
   text\gb\printf_err_va(input_fmt input_va)
@@ -3898,9 +3898,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e7b0847eb18b859d).
 
-- [`text\printf_va`](../../docs/core_catalog/bindings/text.lm2#L3233)
+- [`text\printf_va`](../../docs/core_catalog/bindings/text.lm2#L3529)
 
-  **Форма вызова [`gb_printf_va`](../../docs/core_catalog/bindings/text.lm2#L3233):**
+  **Форма вызова [`gb_printf_va`](../../docs/core_catalog/bindings/text.lm2#L3529):**
 
   ```lm2
   text\gb\printf_va(input_fmt input_va)
@@ -3920,9 +3920,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_74ffa131aa7d55ca).
 
-- [`text\snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3344)
+- [`text\snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3762)
 
-  **Форма вызова [`gb_snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3344):**
+  **Форма вызова [`gb_snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3762):**
 
   ```lm2
   text\gb\snprintf_va(input_str input_n input_fmt input_va)
@@ -3934,9 +3934,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_dcc9df44a241286a).
 
-- [`text\stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L8245)
+- [`text\stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L9506)
 
-  **Форма вызова [`stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L8245):**
+  **Форма вызова [`stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L9506):**
 
   ```lm2
   text\stb\stbsp_set_separators(input_comma input_period)
@@ -3964,9 +3964,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_92920780d2264111).
 
-- [`text\stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L8293)
+- [`text\stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L9554)
 
-  **Форма вызова [`stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L8293):**
+  **Форма вызова [`stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L9554):**
 
   ```lm2
   text\stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
@@ -3978,9 +3978,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4f546e3a07ae66df).
 
-- [`text\stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L8277)
+- [`text\stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L9538)
 
-  **Форма вызова [`stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L8277):**
+  **Форма вызова [`stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L9538):**
 
   ```lm2
   text\stb\stbsp_vsprintf(input_buf input_fmt input_va)
@@ -3992,9 +3992,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_559c22560b0d2966).
 
-- [`text\stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L8263)
+- [`text\stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L9524)
 
-  **Форма вызова [`stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L8263):**
+  **Форма вызова [`stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L9524):**
 
   ```lm2
   text\stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va)
@@ -4016,9 +4016,9 @@ UTF-8 представляет кодовую точку одним или не�
 | `str`, `src`, `haystack`, `needle` | Исходная строка или диапазон поиска. Haystack — просматриваемый текст, needle/pattern — искомая подстрока или шаблон. |
 | `str`, `src`, `n`, `chr`, `src1`, `src2`, `dst`, `cp` | UTF-8, кодовая точка или строка назначения. Out_codepoint принимает декодированный символ, replacement задаёт символ/строку замены. |
 
-- [`text\string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3117)
+- [`text\string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3602)
 
-  **Форма вызова [`gb_string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3117):**
+  **Форма вызова [`gb_string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3602):**
 
   ```lm2
   text\gb\string_append_rune(input_str input_r)
@@ -4030,11 +4030,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0b53356c53fb5f1f).
 
-- [`text\utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L10209)
+- [`text\utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L12030)
 
   Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно, без учета регистра.
 
-  **Форма вызова [`utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L10209):**
+  **Форма вызова [`utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L12030):**
 
   ```lm2
   text\utf8\utf8casecmp(input_src1 input_src2)
@@ -4046,11 +4046,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_e6711380456bad58).
 
-- [`text\utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L10190)
+- [`text\utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L12011)
 
   Положение иглы string utf8 в стоге сена string utf8, без учета регистра.
 
-  **Форма вызова [`utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L10190):**
+  **Форма вызова [`utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L12011):**
 
   ```lm2
   text\utf8\utf8casestr(input_haystack input_needle)
@@ -4062,11 +4062,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_232a6c001a15f2c5).
 
-- [`text\utf8cat`](../../docs/core_catalog/bindings/text.lm2#L10560)
+- [`text\utf8cat`](../../docs/core_catalog/bindings/text.lm2#L11965)
 
   Добавьте string utf8 src к string utf8 dst.
 
-  **Форма вызова [`utf8cat`](../../docs/core_catalog/bindings/text.lm2#L10560):**
+  **Форма вызова [`utf8cat`](../../docs/core_catalog/bindings/text.lm2#L11965):**
 
   ```lm2
   text\utf8\utf8cat(input_dst input_src)
@@ -4078,11 +4078,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_2906612735113e7f).
 
-- [`text\utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10598)
+- [`text\utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11952)
 
   Запишите кодовую точку в данную string и верните адрес в следующее место после записанной кодовой точки. Передайте количество byte, оставшихся в buffer, в n. Если для кодовой точки недостаточно места, эта function возвращает значение null.
 
-  **Форма вызова [`utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10598):**
+  **Форма вызова [`utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11952):**
 
   ```lm2
   text\utf8\utf8catcodepoint(input_str input_chr input_n)
@@ -4094,11 +4094,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_4a78281581f3d204).
 
-- [`text\utf8chr`](../../docs/core_catalog/bindings/text.lm2#L10422)
+- [`text\utf8chr`](../../docs/core_catalog/bindings/text.lm2#L11905)
 
   Найдите первое совпадение кодовой точки utf8 chr в string utf8 src.
 
-  **Форма вызова [`utf8chr`](../../docs/core_catalog/bindings/text.lm2#L10422):**
+  **Форма вызова [`utf8chr`](../../docs/core_catalog/bindings/text.lm2#L11905):**
 
   ```lm2
   text\utf8\utf8chr(input_src input_chr)
@@ -4110,11 +4110,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_886733e3c7c58baf).
 
-- [`text\utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L10216)
+- [`text\utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L12037)
 
   Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно.
 
-  **Форма вызова [`utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L10216):**
+  **Форма вызова [`utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L12037):**
 
   ```lm2
   text\utf8\utf8cmp(input_src1 input_src2)
@@ -4126,11 +4126,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_35d7f1dc07c470be).
 
-- [`text\utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L10513)
+- [`text\utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L11782)
 
   Устанавливает out_codepoint в текущий код utf8 в str и возвращает адрес следующего кодового знака utf8 после текущего в str.
 
-  **Форма вызова [`utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L10513):**
+  **Форма вызова [`utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L11782):**
 
   ```lm2
   text\utf8\utf8codepoint(input_str input_out_codepoint)
@@ -4142,11 +4142,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_39a4a737ac469144).
 
-- [`text\utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L10276)
+- [`text\utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L12107)
 
   Вычисляет размер следующего кода utf8 в str.
 
-  **Форма вызова [`utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L10276):**
+  **Форма вызова [`utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L12107):**
 
   ```lm2
   text\utf8\utf8codepointcalcsize(input_str)
@@ -4158,11 +4158,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_ccb68f0c180bb2ef).
 
-- [`text\utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L10352)
+- [`text\utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L12186)
 
   Возвращает размер заданной кодовой точки в byte.
 
-  **Форма вызова [`utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L10352):**
+  **Форма вызова [`utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L12186):**
 
   ```lm2
   text\utf8\utf8codepointsize(input_chr)
@@ -4182,11 +4182,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_54e0658770c43c1e).
 
-- [`text\utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L10567)
+- [`text\utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L11972)
 
   Скопируйте string utf8 src в memory, выделенную в dst.
 
-  **Форма вызова [`utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L10567):**
+  **Форма вызова [`utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L11972):**
 
   ```lm2
   text\utf8\utf8cpy(input_dst input_src)
@@ -4198,11 +4198,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_fac68830b9d34f04).
 
-- [`text\utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L10242)
+- [`text\utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L12063)
 
   Количество кодовых точек utf8 в string utf8 src, которая полностью состоит из кодовых точек utf8, а не из отклоненной string utf8.
 
-  **Форма вызова [`utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L10242):**
+  **Форма вызова [`utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L12063):**
 
   ```lm2
   text\utf8\utf8cspn(input_src input_reject)
@@ -4214,11 +4214,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_635fb3bca4c57100).
 
-- [`text\utf8dup`](../../docs/core_catalog/bindings/text.lm2#L10253)
+- [`text\utf8dup`](../../docs/core_catalog/bindings/text.lm2#L12074)
 
   Дублируйте string utf8 src, получив ее размер, выделив новый buffer, скопировав данные, и вернув его. Или 0, если malloc не удалось.
 
-  **Форма вызова [`utf8dup`](../../docs/core_catalog/bindings/text.lm2#L10253):**
+  **Форма вызова [`utf8dup`](../../docs/core_catalog/bindings/text.lm2#L12074):**
 
   ```lm2
   text\utf8\utf8dup(input_src)
@@ -4230,11 +4230,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_02dc4a6cd8914159).
 
-- [`text\utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L10384)
+- [`text\utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L11921)
 
   Дублируйте string utf8 src, получив ее размер, вызвав alloc_func_ptr для копирования данных в новый buffer и вернув его. Или 0, если alloc_func_ptr вернул ноль.
 
-  **Форма вызова [`utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L10384):**
+  **Форма вызова [`utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L11921):**
 
   ```lm2
   text\utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
@@ -4254,11 +4254,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_dc43988428ce0c5f).
 
-- [`text\utf8islower`](../../docs/core_catalog/bindings/text.lm2#L10336)
+- [`text\utf8islower`](../../docs/core_catalog/bindings/text.lm2#L12170)
 
   Возвращает 1, если заданный символ в нижнем регистре, или 0, если это не так.
 
-  **Форма вызова [`utf8islower`](../../docs/core_catalog/bindings/text.lm2#L10336):**
+  **Форма вызова [`utf8islower`](../../docs/core_catalog/bindings/text.lm2#L12170):**
 
   ```lm2
   text\utf8\utf8islower(input_chr)
@@ -4270,11 +4270,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_6cdf68dd97272057).
 
-- [`text\utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L10342)
+- [`text\utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L12176)
 
   Возвращает 1, если заданный символ в верхнем регистре, или 0, если это не так.
 
-  **Форма вызова [`utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L10342):**
+  **Форма вызова [`utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L12176):**
 
   ```lm2
   text\utf8\utf8isupper(input_chr)
@@ -4286,11 +4286,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_b5e22c2dc6c171c2).
 
-- [`text\utf8len`](../../docs/core_catalog/bindings/text.lm2#L10286)
+- [`text\utf8len`](../../docs/core_catalog/bindings/text.lm2#L12117)
 
   Количество кодовых точек utf8 в string utf8 str, исключая нулевой завершающий byte.
 
-  **Форма вызова [`utf8len`](../../docs/core_catalog/bindings/text.lm2#L10286):**
+  **Форма вызова [`utf8len`](../../docs/core_catalog/bindings/text.lm2#L12117):**
 
   ```lm2
   text\utf8\utf8len(input_str)
@@ -4302,11 +4302,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_4fda53d8fdb7c33c).
 
-- [`text\utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L10319)
+- [`text\utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L12243)
 
   Преобразуйте данную string во все кодовые точки нижнего регистра.
 
-  **Форма вызова [`utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L10319):**
+  **Форма вызова [`utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L12243):**
 
   ```lm2
   text\utf8\utf8lwr(input_str)
@@ -4318,11 +4318,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_0e0831e3724ca341).
 
-- [`text\utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10362)
+- [`text\utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L12196)
 
   Если возможно, используйте строчные буквы кода.
 
-  **Форма вызова [`utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10362):**
+  **Форма вызова [`utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L12196):**
 
   ```lm2
   text\utf8\utf8lwrcodepoint(input_cp)
@@ -4334,11 +4334,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_e81d3fcc84c908a8).
 
-- [`text\utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L10581)
+- [`text\utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L11935)
 
   Учитывая string с нулевым завершением, делает string допустимой, заменяя недопустимые кодовые точки заменой 1-byte. В случае успеха возвращает 0.
 
-  **Форма вызова [`utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L10581):**
+  **Форма вызова [`utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L11935):**
 
   ```lm2
   text\utf8\utf8makevalid(input_str input_replacement)
@@ -4350,11 +4350,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_972e0758a5a5fff8).
 
-- [`text\utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L10400)
+- [`text\utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11819)
 
   Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно, без учета регистра. Проверка не более n byte каждой string utf8.
 
-  **Форма вызова [`utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L10400):**
+  **Форма вызова [`utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11819):**
 
   ```lm2
   text\utf8\utf8ncasecmp(input_src1 input_src2 input_n)
@@ -4366,11 +4366,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_d41ec3b26ed672ad).
 
-- [`text\utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L10537)
+- [`text\utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L11988)
 
   Добавьте string utf8 src к string utf8 dst, записав не более n+1 byte. Может создать недопустимую string utf8, если n находится на середине кодовой точки utf8.
 
-  **Форма вызова [`utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L10537):**
+  **Форма вызова [`utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L11988):**
 
   ```lm2
   text\utf8\utf8ncat(input_dst input_src input_n)
@@ -4382,11 +4382,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_9ffd9125ac9cdca7).
 
-- [`text\utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L10409)
+- [`text\utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L11828)
 
   Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно. Проверка не более n byte каждой string utf8.
 
-  **Форма вызова [`utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L10409):**
+  **Форма вызова [`utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L11828):**
 
   ```lm2
   text\utf8\utf8ncmp(input_src1 input_src2 input_n)
@@ -4398,11 +4398,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_cde14fea8273125d).
 
-- [`text\utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L10547)
+- [`text\utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L11998)
 
   Скопируйте string utf8 src в memory, выделенную в dst. Копирует не более n byte. Если n попадает в кодовую точку utf8 или если в dst недостаточно места для нулевого терминатора, последняя string будет обрезана, чтобы сохранить валидность utf8.
 
-  **Форма вызова [`utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L10547):**
+  **Форма вызова [`utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L11998):**
 
   ```lm2
   text\utf8\utf8ncpy(input_dst input_src input_n)
@@ -4414,11 +4414,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_aec90389b03506c1).
 
-- [`text\utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L10449)
+- [`text\utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L11842)
 
   Аналогично utf8dup, за исключением того, что копируется не более n byte src. Если src длиннее n, копируются только n byte и добавляется нулевой byte.
 
-  **Форма вызова [`utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L10449):**
+  **Форма вызова [`utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L11842):**
 
   ```lm2
   text\utf8\utf8ndup(input_src input_n)
@@ -4430,11 +4430,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_6b3da43c17b9d43c).
 
-- [`text\utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L10499)
+- [`text\utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L11892)
 
   Аналогично utf8dup, за исключением того, что копируется не более n byte src. Если src длиннее n, копируются только n byte и добавляется нулевой byte.
 
-  **Форма вызова [`utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L10499):**
+  **Форма вызова [`utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L11892):**
 
   ```lm2
   text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
@@ -4446,11 +4446,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_f049d65b26e393db).
 
-- [`text\utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L10461)
+- [`text\utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L11866)
 
   Аналогично utf8len, за исключением того, что просматривается не более n byte src.
 
-  **Форма вызова [`utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L10461):**
+  **Форма вызова [`utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L11866):**
 
   ```lm2
   text\utf8\utf8nlen(input_str input_n)
@@ -4462,11 +4462,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_c987edc43b55b993).
 
-- [`text\utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L10469)
+- [`text\utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L11874)
 
   Аналогично utf8size, за исключением того, что просматривается не более n byte src и исключается нулевой завершающий byte.
 
-  **Форма вызова [`utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L10469):**
+  **Форма вызова [`utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L11874):**
 
   ```lm2
   text\utf8\utf8nsize_lazy(input_str input_n)
@@ -4478,11 +4478,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_b5f9fa92914e7c0e).
 
-- [`text\utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L10481)
+- [`text\utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L11854)
 
   Аналогично utf8valid, за исключением того, что просматривается не более n byte src.
 
-  **Форма вызова [`utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L10481):**
+  **Форма вызова [`utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L11854):**
 
   ```lm2
   text\utf8\utf8nvalid(input_str input_n)
@@ -4494,11 +4494,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_1b75e8745ea98eec).
 
-- [`text\utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L10266)
+- [`text\utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L12087)
 
   Находит в utf8 string str первое вхождение любого byte из utf8 string accept, либо возвращает 0, если совпадений нет.
 
-  **Форма вызова [`utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L10266):**
+  **Форма вызова [`utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L12087):**
 
   ```lm2
   text\utf8\utf8pbrk(input_str input_accept)
@@ -4510,11 +4510,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_6d5a7259e943a550).
 
-- [`text\utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L10435)
+- [`text\utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L11803)
 
   Найдите последнее совпадение кодовой точки utf8 chr в string utf8 src.
 
-  **Форма вызова [`utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L10435):**
+  **Форма вызова [`utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L11803):**
 
   ```lm2
   text\utf8\utf8rchr(input_src input_chr)
@@ -4526,11 +4526,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_8fd7400b89d99c6b).
 
-- [`text\utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10521)
+- [`text\utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11790)
 
   Устанавливает out_codepoint в текущий код utf8 в str и возвращает адрес предыдущего кодового знака utf8 перед текущим в str.
 
-  **Форма вызова [`utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10521):**
+  **Форма вызова [`utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11790):**
 
   ```lm2
   text\utf8\utf8rcodepoint(input_str input_out_codepoint)
@@ -4542,11 +4542,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_7f0cca0d23648775).
 
-- [`text\utf8size`](../../docs/core_catalog/bindings/text.lm2#L10292)
+- [`text\utf8size`](../../docs/core_catalog/bindings/text.lm2#L12123)
 
   Количество byte в string utf8 str, включая нулевой завершающий byte.
 
-  **Форма вызова [`utf8size`](../../docs/core_catalog/bindings/text.lm2#L10292):**
+  **Форма вызова [`utf8size`](../../docs/core_catalog/bindings/text.lm2#L12123):**
 
   ```lm2
   text\utf8\utf8size(input_str)
@@ -4558,11 +4558,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_c88f69cfeff3c4d1).
 
-- [`text\utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L10298)
+- [`text\utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L12129)
 
   Аналогично utf8size, за исключением того, что нулевой завершающий byte исключается.
 
-  **Форма вызова [`utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L10298):**
+  **Форма вызова [`utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L12129):**
 
   ```lm2
   text\utf8\utf8size_lazy(input_str)
@@ -4574,11 +4574,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_1cdde520273e7e30).
 
-- [`text\utf8spn`](../../docs/core_catalog/bindings/text.lm2#L10229)
+- [`text\utf8spn`](../../docs/core_catalog/bindings/text.lm2#L12050)
 
   Количество кодовых точек utf8 в string utf8 src, которая полностью состоит из кодовых точек utf8 из string utf8 Accept.
 
-  **Форма вызова [`utf8spn`](../../docs/core_catalog/bindings/text.lm2#L10229):**
+  **Форма вызова [`utf8spn`](../../docs/core_catalog/bindings/text.lm2#L12050):**
 
   ```lm2
   text\utf8\utf8spn(input_src input_accept)
@@ -4590,11 +4590,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_2ac0db37a43cd112).
 
-- [`text\utf8str`](../../docs/core_catalog/bindings/text.lm2#L10197)
+- [`text\utf8str`](../../docs/core_catalog/bindings/text.lm2#L12018)
 
   Положение иглы string utf8 в стоге сена string utf8.
 
-  **Форма вызова [`utf8str`](../../docs/core_catalog/bindings/text.lm2#L10197):**
+  **Форма вызова [`utf8str`](../../docs/core_catalog/bindings/text.lm2#L12018):**
 
   ```lm2
   text\utf8\utf8str(input_haystack input_needle)
@@ -4606,11 +4606,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_f4cc4fb5c2d48869).
 
-- [`text\utf8upr`](../../docs/core_catalog/bindings/text.lm2#L10325)
+- [`text\utf8upr`](../../docs/core_catalog/bindings/text.lm2#L12249)
 
   Преобразуйте данную string во все кодовые точки в верхнем регистре.
 
-  **Форма вызова [`utf8upr`](../../docs/core_catalog/bindings/text.lm2#L10325):**
+  **Форма вызова [`utf8upr`](../../docs/core_catalog/bindings/text.lm2#L12249):**
 
   ```lm2
   text\utf8\utf8upr(input_str)
@@ -4622,11 +4622,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_7e21b60a12aeec03).
 
-- [`text\utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10368)
+- [`text\utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L12202)
 
   Если возможно, используйте верхний регистр кода.
 
-  **Форма вызова [`utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10368):**
+  **Форма вызова [`utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L12202):**
 
   ```lm2
   text\utf8\utf8uprcodepoint(input_cp)
@@ -4638,11 +4638,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_6a51423fc7c61027).
 
-- [`text\utf8valid`](../../docs/core_catalog/bindings/text.lm2#L10308)
+- [`text\utf8valid`](../../docs/core_catalog/bindings/text.lm2#L12097)
 
   Возвращайте 0 в случае успеха или позицию недопустимого кода utf8 в случае неудачи.
 
-  **Форма вызова [`utf8valid`](../../docs/core_catalog/bindings/text.lm2#L10308):**
+  **Форма вызова [`utf8valid`](../../docs/core_catalog/bindings/text.lm2#L12097):**
 
   ```lm2
   text\utf8\utf8valid(input_str)
@@ -4664,7 +4664,7 @@ UTF-8 представляет кодовую точку одним или не�
 ```lm2
 Examples:
     usage:
-        c.utf8_int32_t: chr
+        text\utf8\utf8_int32_t: chr
         return: size_t
         run:
             return: text\utf8codepointsize(chr)
@@ -4682,6 +4682,6 @@ Examples:
 
 Проверка ожидает нативный результат: `3`.
 
-[Пример LMX](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2#L60)
+[Пример LMX](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2#L61)
 
 Статус исполнения проверок: `NOT_RUN`.

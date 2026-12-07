@@ -14,16 +14,16 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Order rule. 1 <= N. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Абсциссы. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_sparse_cc ( int n , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_cc`](../math.lm2#L3876):**
+**Форма вызова [`lmx_sparse_cc`](../math.lm2#L4147):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_cc(input_n input_x input_w)
@@ -43,11 +43,13 @@ math\integrate\sparse_grid_hw\lmx_sparse_cc(input_n input_x input_w)
 |---|---|---|
 | `l` | `int` | [in] Уровень rule. 1 <= L. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sparse_cce_order ( int l )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Пример LMX:**
 
@@ -57,7 +59,7 @@ math\integrate\sparse_grid_hw\lmx_sparse_cce_order(3)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 5. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`lmx_sparse_cce_order`](../math.lm2#L3682):**
+**Форма вызова [`lmx_sparse_cce_order`](../math.lm2#L3992):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_cce_order(input_l)
@@ -77,13 +79,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_cce_order(input_l)
 |---|---|---|
 | `l` | `int` | [in] Уровень rule. 1 <= L. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sparse_ccl_order ( int l )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_ccl_order`](../math.lm2#L3687):**
+**Форма вызова [`lmx_sparse_ccl_order`](../math.lm2#L3997):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(input_l)
@@ -103,13 +107,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(input_l)
 |---|---|---|
 | `l` | `int` | [in] Уровень rule. 1 <= L. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sparse_ccs_order ( int l )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_ccs_order`](../math.lm2#L3692):**
+**Форма вызова [`lmx_sparse_ccs_order`](../math.lm2#L4002):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_ccs_order(input_l)
@@ -129,13 +135,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_ccs_order(input_l)
 |---|---|---|
 | `d` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_sparse_fn_integral ( int d )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_sparse_fn_integral`](../math.lm2#L3631):**
+**Форма вызова [`lmx_sparse_fn_integral`](../math.lm2#L3941):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_fn_integral(input_d)
@@ -155,15 +163,17 @@ math\integrate\sparse_grid_hw\lmx_sparse_fn_integral(input_d)
 |---|---|---|
 | `d` | `int` | [in] Размерность пространства. |
 | `n` | `int` | [in] количество очков. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Точки. |
+| `x` | `double_array_parameter` | [in] Точки. |
+
+**Тип результата LMX:** `@double`.
 
 ```c
 double * lmx_sparse_fn_value ( int d , int n , double x [ ] )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`lmx_sparse_fn_value`](../math.lm2#L4075):**
+**Форма вызова [`lmx_sparse_fn_value`](../math.lm2#L4371):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_fn_value(input_d input_n input_x)
@@ -183,13 +193,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_fn_value(input_d input_n input_x)
 |---|---|---|
 | `d` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_sparse_fu_integral ( int d )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_sparse_fu_integral`](../math.lm2#L3636):**
+**Форма вызова [`lmx_sparse_fu_integral`](../math.lm2#L3946):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_fu_integral(input_d)
@@ -209,15 +221,17 @@ math\integrate\sparse_grid_hw\lmx_sparse_fu_integral(input_d)
 |---|---|---|
 | `d` | `int` | [in] Размерность пространства. |
 | `n` | `int` | [in] количество очков. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Точки. |
+| `x` | `double_array_parameter` | [in] Точки. |
+
+**Тип результата LMX:** `@double`.
 
 ```c
 double * lmx_sparse_fu_value ( int d , int n , double x [ ] )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`lmx_sparse_fu_value`](../math.lm2#L4082):**
+**Форма вызова [`lmx_sparse_fu_value`](../math.lm2#L4378):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_fu_value(input_d input_n input_x)
@@ -239,13 +253,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_fu_value(input_d input_n input_x)
 | `norm` | `int` | [in] Значение, которому должна равняться сумма каждой row. D <= NORM. |
 | `seq_num` | `int` | [in] Число rows в FS. |
 
+**Тип результата LMX:** `@int`.
+
 ```c
 int * lmx_sparse_get_seq ( int d , int norm , int seq_num )
 ```
 
-**Native result:** `int *`.
+**Нативный результат:** `int *`.
 
-**Форма вызова [`lmx_sparse_get_seq`](../math.lm2#L3622):**
+**Форма вызова [`lmx_sparse_get_seq`](../math.lm2#L3932):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_get_seq(input_d input_norm input_seq_num)
@@ -264,16 +280,16 @@ math\integrate\sparse_grid_hw\lmx_sparse_get_seq(input_d input_norm input_seq_nu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число точек и весов. 1 <= N <= 25. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Узлы. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Узлы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_sparse_gqn ( int n , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_gqn`](../math.lm2#L3883):**
+**Форма вызова [`lmx_sparse_gqn`](../math.lm2#L4154):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_gqn(input_n input_x input_w)
@@ -293,13 +309,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_gqn(input_n input_x input_w)
 |---|---|---|
 | `l` | `int` | [in] Уровень rule. 1 <= L. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sparse_gqn2_order ( int l )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_gqn2_order`](../math.lm2#L3697):**
+**Форма вызова [`lmx_sparse_gqn2_order`](../math.lm2#L4007):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_gqn2_order(input_l)
@@ -319,13 +337,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_gqn2_order(input_l)
 |---|---|---|
 | `l` | `int` | [in] Уровень rule. 1 <= L. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sparse_gqn_order ( int l )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_gqn_order`](../math.lm2#L3702):**
+**Форма вызова [`lmx_sparse_gqn_order`](../math.lm2#L4012):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_gqn_order(input_l)
@@ -344,16 +364,16 @@ math\integrate\sparse_grid_hw\lmx_sparse_gqn_order(input_l)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число точек и весов. 1 <= N <= 25. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Узлы. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Узлы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_sparse_gqu ( int n , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_gqu`](../math.lm2#L3890):**
+**Форма вызова [`lmx_sparse_gqu`](../math.lm2#L4161):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_gqu(input_n input_x input_w)
@@ -373,13 +393,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_gqu(input_n input_x input_w)
 |---|---|---|
 | `l` | `int` | [in] Уровень rule. 1 <= L <= 25. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sparse_gqu_order ( int l )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_gqu_order`](../math.lm2#L3707):**
+**Форма вызова [`lmx_sparse_gqu_order`](../math.lm2#L4017):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_gqu_order(input_l)
@@ -400,13 +422,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_gqu_order(input_l)
 | `n` | `int` | [in] Значения N и K. (Аргумент 1 исходной группы `n, k`.) |
 | `k` | `int` | [in] Значения N и K. (Аргумент 2 исходной группы `n, k`.) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sparse_i4_choose ( int n , int k )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_i4_choose`](../math.lm2#L3737):**
+**Форма вызова [`lmx_sparse_i4_choose`](../math.lm2#L4048):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4_choose(input_n input_k)
@@ -426,13 +450,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_i4_choose(input_n input_k)
 |---|---|---|
 | `n` | `int` | [in] Аргумент функции double factorial. Если N меньше 1, I4_FACTORIAL2 возвращается как 1. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sparse_i4_factorial2 ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_i4_factorial2`](../math.lm2#L3726):**
+**Форма вызова [`lmx_sparse_i4_factorial2`](../math.lm2#L4037):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4_factorial2(input_n)
@@ -453,13 +479,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_i4_factorial2(input_n)
 | `i1` | `int` | [in] Два сравниваемых integers. (Аргумент 1 исходной группы `i1, i2`.) |
 | `i2` | `int` | [in] Два сравниваемых integers. (Аргумент 2 исходной группы `i1, i2`.) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sparse_i4_max ( int i1 , int i2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_i4_max`](../math.lm2#L3656):**
+**Форма вызова [`lmx_sparse_i4_max`](../math.lm2#L3966):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4_max(input_i1 input_i2)
@@ -480,13 +508,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_i4_max(input_i1 input_i2)
 | `i1` | `int` | [in] Два сравниваемых integers. (Аргумент 1 исходной группы `i1, i2`.) |
 | `i2` | `int` | [in] Два сравниваемых integers. (Аргумент 2 исходной группы `i1, i2`.) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sparse_i4_min ( int i1 , int i2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_i4_min`](../math.lm2#L3662):**
+**Форма вызова [`lmx_sparse_i4_min`](../math.lm2#L3972):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4_min(input_i1 input_i2)
@@ -506,13 +536,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_i4_min(input_i1 input_i2)
 |---|---|---|
 | `i` | `int` | [in] Степень -1. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sparse_i4_mop ( int i )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_i4_mop`](../math.lm2#L3645):**
+**Форма вызова [`lmx_sparse_i4_mop`](../math.lm2#L3955):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4_mop(input_i)
@@ -533,13 +565,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_i4_mop(input_i)
 | `i` | `int` | [in] Основание и степень. J должен быть неотрицательным. (Аргумент 1 исходной группы `i, j`.) |
 | `j` | `int` | [in] Основание и степень. J должен быть неотрицательным. (Аргумент 2 исходной группы `i, j`.) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sparse_i4_power ( int i , int j )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_i4_power`](../math.lm2#L3673):**
+**Форма вызова [`lmx_sparse_i4_power`](../math.lm2#L3983):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4_power(input_i input_j)
@@ -559,16 +593,16 @@ math\integrate\sparse_grid_hw\lmx_sparse_i4_power(input_i input_j)
 |---|---|---|
 | `m` | `int` | [in] Число rows в A. |
 | `n` | `int` | [in] Число columns в A. |
-| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] Матрица M на N. |
+| `a` | `int_array_parameter` | [in] Матрица M на N. |
 | `title` | `@char` | [in] Заголовок. |
 
 ```c
 void lmx_sparse_i4mat_print ( int m , int n , int a [ ] , char * title )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_i4mat_print`](../math.lm2#L4243):**
+**Форма вызова [`lmx_sparse_i4mat_print`](../math.lm2#L4543):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print(input_m input_n input_a input_title)
@@ -588,7 +622,7 @@ math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print(input_m input_n input_a inp
 |---|---|---|
 | `m` | `int` | [in] Число rows матрицы. M должен быть положительным. |
 | `n` | `int` | [in] Число columns матрицы. N должен быть положительным. |
-| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] Используемая матрица. |
+| `a` | `int_array_parameter` | [in] Используемая матрица. |
 | `ilo` | `int` | [in] Задают первые row и column, а также последние row и column для печати. (Аргумент 1 исходной группы `ilo, jlo, ihi, jhi`.) |
 | `jlo` | `int` | [in] Задают первые row и column, а также последние row и column для печати. (Аргумент 2 исходной группы `ilo, jlo, ihi, jhi`.) |
 | `ihi` | `int` | [in] Задают первые row и column, а также последние row и column для печати. (Аргумент 3 исходной группы `ilo, jlo, ihi, jhi`.) |
@@ -599,9 +633,9 @@ math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print(input_m input_n input_a inp
 void lmx_sparse_i4mat_print_some ( int m , int n , int a [ ] , int ilo , int jlo , int ihi , int jhi , char * title )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_i4mat_print_some`](../math.lm2#L4228):**
+**Форма вызова [`lmx_sparse_i4mat_print_some`](../math.lm2#L4528):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
@@ -620,15 +654,17 @@ math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print_some(input_m input_n input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число entries в vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] Суммируемый vector. |
+| `a` | `int_array_parameter` | [in] Суммируемый vector. |
+
+**Тип результата LMX:** `@int`.
 
 ```c
 int * lmx_sparse_i4vec_cum0_new ( int n , int a [ ] )
 ```
 
-**Native result:** `int *`.
+**Нативный результат:** `int *`.
 
-**Форма вызова [`lmx_sparse_i4vec_cum0_new`](../math.lm2#L4018):**
+**Форма вызова [`lmx_sparse_i4vec_cum0_new`](../math.lm2#L4314):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4vec_cum0_new(input_n input_a)
@@ -647,16 +683,16 @@ math\integrate\sparse_grid_hw\lmx_sparse_i4vec_cum0_new(input_n input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число компонентов vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] Vector для печати. |
+| `a` | `int_array_parameter` | [in] Vector для печати. |
 | `title` | `@char` | [in] Заголовок. |
 
 ```c
 void lmx_sparse_i4vec_print ( int n , int a [ ] , char * title )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_i4vec_print`](../math.lm2#L4054):**
+**Форма вызова [`lmx_sparse_i4vec_print`](../math.lm2#L4350):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4vec_print(input_n input_a input_title)
@@ -675,15 +711,17 @@ math\integrate\sparse_grid_hw\lmx_sparse_i4vec_print(input_n input_a input_title
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число entries в vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] Используемый vector |
+| `a` | `int_array_parameter` | [in] Используемый vector |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_sparse_i4vec_product ( int n , int a [ ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_i4vec_product`](../math.lm2#L4001):**
+**Форма вызова [`lmx_sparse_i4vec_product`](../math.lm2#L4297):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4vec_product(input_n input_a)
@@ -702,15 +740,17 @@ math\integrate\sparse_grid_hw\lmx_sparse_i4vec_product(input_n input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число entries в vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] Суммируемый vector. |
+| `a` | `int_array_parameter` | [in] Суммируемый vector. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_sparse_i4vec_sum ( int n , int a [ ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_i4vec_sum`](../math.lm2#L4007):**
+**Форма вызова [`lmx_sparse_i4vec_sum`](../math.lm2#L4303):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4vec_sum(input_n input_a)
@@ -729,16 +769,16 @@ math\integrate\sparse_grid_hw\lmx_sparse_i4vec_sum(input_n input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число компонентов vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] Vector для печати. |
+| `a` | `int_array_parameter` | [in] Vector для печати. |
 | `title` | `@char` | [in] Заголовок. |
 
 ```c
 void lmx_sparse_i4vec_transpose_print ( int n , int a [ ] , char * title )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_i4vec_transpose_print`](../math.lm2#L4061):**
+**Форма вызова [`lmx_sparse_i4vec_transpose_print`](../math.lm2#L4357):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_i4vec_transpose_print(input_n input_a input_title)
@@ -757,16 +797,16 @@ math\integrate\sparse_grid_hw\lmx_sparse_i4vec_transpose_print(input_n input_a i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Order rule. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Узлы. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Узлы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_sparse_kpn ( int n , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_kpn`](../math.lm2#L3897):**
+**Форма вызова [`lmx_sparse_kpn`](../math.lm2#L4168):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_kpn(input_n input_x input_w)
@@ -786,13 +826,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_kpn(input_n input_x input_w)
 |---|---|---|
 | `l` | `int` | [in] Уровень rule. 1 <= L <= 25 |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sparse_kpn_order ( int l )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_kpn_order`](../math.lm2#L3712):**
+**Форма вызова [`lmx_sparse_kpn_order`](../math.lm2#L4022):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_kpn_order(input_l)
@@ -811,16 +853,16 @@ math\integrate\sparse_grid_hw\lmx_sparse_kpn_order(input_l)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Order rule. Допустимы только следующие входные значения N: 1, 3, 7, 15, 31 и 63. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Узлы. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Узлы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_sparse_kpu ( int n , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_kpu`](../math.lm2#L3904):**
+**Форма вызова [`lmx_sparse_kpu`](../math.lm2#L4175):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_kpu(input_n input_x input_w)
@@ -840,13 +882,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_kpu(input_n input_x input_w)
 |---|---|---|
 | `l` | `int` | [in] Уровень rule. 1 <= L <= 25 |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sparse_kpu_order ( int l )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_kpu_order`](../math.lm2#L3717):**
+**Форма вызова [`lmx_sparse_kpu_order`](../math.lm2#L4027):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_kpu_order(input_l)
@@ -867,13 +911,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_kpu_order(input_l)
 | `n` | `int` | [in] Integer, для которого требуются compositions. |
 | `k` | `int` | [in] Число частей composition. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sparse_num_seq ( int n , int k )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_num_seq`](../math.lm2#L3743):**
+**Форма вызова [`lmx_sparse_num_seq`](../math.lm2#L4054):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_num_seq(input_n input_k)
@@ -891,22 +937,22 @@ math\integrate\sparse_grid_hw\lmx_sparse_num_seq(input_n input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rule` | `c.lmx_base_sparse_grid_hw_void_int_n_double_x_double_w_883e5244a1` | [in] Имя функции, которая получает order N и возвращает точки X и веса W соответствующего 1D quadrature rule. |
-| `rule_order` | `c.lmx_base_sparse_grid_hw_int_int_l_1a09cc9781` | [in] Имя функции, которая получает уровень L и возвращает order N соответствующего 1D rule. |
+| `rule` | `void_to_int_n_and_double_x_array_and_double_w_array` | [in] Имя функции, которая получает order N и возвращает точки X и веса W соответствующего 1D quadrature rule. |
+| `rule_order` | `lmx_sparse_nwspgr_rule_order_callback` | [in] Имя функции, которая получает уровень L и возвращает order N соответствующего 1D rule. |
 | `dim` | `int` | [in] Размерность пространства. |
 | `k` | `int` | [in] Уровень sparse rule. |
 | `r_size` | `int` | [in] "size" sparse rule. |
 | `s_size` | `@int` | [out] Размер sparse rule после объединения дублирующихся точек. |
-| `nodes` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Узлы sparse rule. |
-| `weights` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Веса sparse rule. |
+| `nodes` | `double_array_parameter` | [out] Узлы sparse rule. |
+| `weights` | `double_array_parameter` | [out] Веса sparse rule. |
 
 ```c
 void lmx_sparse_nwspgr ( void rule ( int n , double x [ ] , double w [ ] ) , int rule_order ( int l ) , int dim , int k , int r_size , int * s_size , double nodes [ ] , double weights [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_nwspgr`](../math.lm2#L3780):**
+**Форма вызова [`lmx_sparse_nwspgr`](../math.lm2#L4644):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_nwspgr(input_rule input_rule_order input_dim input_k input_r_size input_s_size input_nodes input_weights)
@@ -924,17 +970,19 @@ math\integrate\sparse_grid_hw\lmx_sparse_nwspgr(input_rule input_rule_order inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rule_order` | `c.lmx_base_sparse_grid_hw_int_int_l_1a09cc9781` | [in] Имя функции, которая получает уровень L и возвращает order N соответствующего rule. |
+| `rule_order` | `lmx_sparse_nwspgr_size_rule_order_callback` | [in] Имя функции, которая получает уровень L и возвращает order N соответствующего rule. |
 | `dim` | `int` | [in] Размерность задачи интегрирования. |
 | `k` | `int` | [in] Уровень. При использовании встроенных 1D rules полученная sparse grid точна для polynomials с total order до 2*K-1. Для встроенных quadrature rules максимальное доступное значение K равно 25. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_sparse_nwspgr_size ( int rule_order ( int l ) , int dim , int k )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_nwspgr_size`](../math.lm2#L3757):**
+**Форма вызова [`lmx_sparse_nwspgr_size`](../math.lm2#L4619):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(input_rule_order input_dim input_k)
@@ -954,17 +1002,17 @@ math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(input_rule_order input_dim 
 |---|---|---|
 | `m` | `int` | [in] Размерность пространства. |
 | `n` | `int` | [in] количество очков. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Абсциссы. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Веса. |
+| `x` | `double_array_parameter` | [in] Абсциссы. |
+| `w` | `double_array_parameter` | [in] Веса. |
 | `title` | `@char` | [in] Заголовок rule. |
 
 ```c
 void lmx_sparse_quad_rule_print ( int m , int n , double x [ ] , double w [ ] , char * title )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_quad_rule_print`](../math.lm2#L4114):**
+**Форма вызова [`lmx_sparse_quad_rule_print`](../math.lm2#L4426):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_quad_rule_print(input_m input_n input_x input_w input_title)
@@ -984,13 +1032,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_quad_rule_print(input_m input_n input_x
 |---|---|---|
 | `seed` | `@int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_sparse_r8_uniform_01 ( int * seed )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_sparse_r8_uniform_01`](../math.lm2#L4309):**
+**Форма вызова [`lmx_sparse_r8_uniform_01`](../math.lm2#L4654):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8_uniform_01(input_seed)
@@ -1011,15 +1061,17 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8_uniform_01(input_seed)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `int` | [in] Число rows в array. |
-| `nr` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] Размеры rows. |
+| `nr` | `int_array_parameter` | [in] Размеры rows. |
+
+**Тип результата LMX:** `@int`.
 
 ```c
 int * lmx_sparse_r8cvv_offset ( int m , int nr [ ] )
 ```
 
-**Native result:** `int *`.
+**Нативный результат:** `int *`.
 
-**Форма вызова [`lmx_sparse_r8cvv_offset`](../math.lm2#L3990):**
+**Форма вызова [`lmx_sparse_r8cvv_offset`](../math.lm2#L4286):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_offset(input_m input_nr)
@@ -1038,18 +1090,18 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_offset(input_m input_nr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mn` | `int` | [in] Размер cell array. |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Используемый cell array. |
+| `a` | `double_array_parameter` | [in] Используемый cell array. |
 | `m` | `int` | [in] Число rows в array. |
-| `roff` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] Offsets rows. |
+| `roff` | `int_array_parameter` | [in] Offsets rows. |
 | `title` | `@char` | [in] Заголовок. |
 
 ```c
 void lmx_sparse_r8cvv_print ( int mn , double a [ ] , int m , int roff [ ] , char * title )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_r8cvv_print`](../math.lm2#L3958):**
+**Форма вызова [`lmx_sparse_r8cvv_print`](../math.lm2#L4254):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_print(input_mn input_a input_m input_roff input_title)
@@ -1068,18 +1120,20 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_print(input_mn input_a input_m in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mn` | `int` | [in] Размер cell array. |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Используемый cell array. |
+| `a` | `double_array_parameter` | [in] Используемый cell array. |
 | `m` | `int` | [in] Число rows в array. |
-| `roff` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] Offsets rows. |
+| `roff` | `int_array_parameter` | [in] Offsets rows. |
 | `i` | `int` | [in] Номер row. 0 <= I < M. |
+
+**Тип результата LMX:** `@double`.
 
 ```c
 double * lmx_sparse_r8cvv_rget_new ( int mn , double a [ ] , int m , int roff [ ] , int i )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`lmx_sparse_r8cvv_rget_new`](../math.lm2#L3941):**
+**Форма вызова [`lmx_sparse_r8cvv_rget_new`](../math.lm2#L4218):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rget_new(input_mn input_a input_m input_roff input_i)
@@ -1098,19 +1152,19 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rget_new(input_mn input_a input_m
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mn` | `int` | [in] Размер cell array. |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Используемый cell array. |
+| `a` | `double_array_parameter` | [in] Используемый cell array. |
 | `m` | `int` | [in] Число rows в array. |
-| `roff` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] Offsets rows. |
+| `roff` | `int_array_parameter` | [in] Offsets rows. |
 | `i` | `int` | [in] Номер row. 0 <= I < M. |
-| `ai` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | — |
+| `ai` | `double_array_parameter` | — |
 
 ```c
 void lmx_sparse_r8cvv_rset ( int mn , double a [ ] , int m , int roff [ ] , int i , double ai [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_r8cvv_rset`](../math.lm2#L3923):**
+**Форма вызова [`lmx_sparse_r8cvv_rset`](../math.lm2#L4237):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rset(input_mn input_a input_m input_roff input_i input_ai)
@@ -1132,13 +1186,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rset(input_mn input_a input_m inp
 | `n` | `int` | [in] Число rows и columns в array. (Аргумент 2 исходной группы `m, n`.) |
 | `seed` | `@int` | [in] Значение "seed", которое НЕ должно быть 0. |
 
+**Тип результата LMX:** `@double`.
+
 ```c
 double * lmx_sparse_r8mat_normal_01_new ( int m , int n , int * seed )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`lmx_sparse_r8mat_normal_01_new`](../math.lm2#L4257):**
+**Форма вызова [`lmx_sparse_r8mat_normal_01_new`](../math.lm2#L4557):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8mat_normal_01_new(input_m input_n input_seed)
@@ -1158,16 +1214,16 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8mat_normal_01_new(input_m input_n inp
 |---|---|---|
 | `m` | `int` | [in] Число rows и columns. (Аргумент 1 исходной группы `m, n`.) |
 | `n` | `int` | [in] Число rows и columns. (Аргумент 2 исходной группы `m, n`.) |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Матрица M на N для печати. |
+| `a` | `double_array_parameter` | [in] Матрица M на N для печати. |
 | `title` | `@char` | [in] Заголовок. |
 
 ```c
 void lmx_sparse_r8mat_transpose_print ( int m , int n , double a [ ] , char * title )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_r8mat_transpose_print`](../math.lm2#L4205):**
+**Форма вызова [`lmx_sparse_r8mat_transpose_print`](../math.lm2#L4501):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print(input_m input_n input_a input_title)
@@ -1187,7 +1243,7 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print(input_m input_n i
 |---|---|---|
 | `m` | `int` | [in] Число rows и columns. (Аргумент 1 исходной группы `m, n`.) |
 | `n` | `int` | [in] Число rows и columns. (Аргумент 2 исходной группы `m, n`.) |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Матрица M на N для печати. |
+| `a` | `double_array_parameter` | [in] Матрица M на N для печати. |
 | `ilo` | `int` | [in] Первые row и column для печати. (Аргумент 1 исходной группы `ilo, jlo`.) |
 | `jlo` | `int` | [in] Первые row и column для печати. (Аргумент 2 исходной группы `ilo, jlo`.) |
 | `ihi` | `int` | [in] Последние row и column для печати. (Аргумент 1 исходной группы `ihi, jhi`.) |
@@ -1198,9 +1254,9 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print(input_m input_n i
 void lmx_sparse_r8mat_transpose_print_some ( int m , int n , double a [ ] , int ilo , int jlo , int ihi , int jhi , char * title )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_r8mat_transpose_print_some`](../math.lm2#L4190):**
+**Форма вызова [`lmx_sparse_r8mat_transpose_print_some`](../math.lm2#L4486):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
@@ -1222,13 +1278,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print_some(input_m inpu
 | `n` | `int` | [in] Число rows и columns. (Аргумент 2 исходной группы `m, n`.) |
 | `seed` | `@int` | [in] Значение "seed". |
 
+**Тип результата LMX:** `@double`.
+
 ```c
 double * lmx_sparse_r8mat_uniform_01_new ( int m , int n , int * seed )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`lmx_sparse_r8mat_uniform_01_new`](../math.lm2#L4264):**
+**Форма вызова [`lmx_sparse_r8mat_uniform_01_new`](../math.lm2#L4564):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8mat_uniform_01_new(input_m input_n input_seed)
@@ -1247,16 +1305,16 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8mat_uniform_01_new(input_m input_n in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число entries в vectors. |
-| `a1` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Копируемый vector. |
-| `a2` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Копия A1. |
+| `a1` | `double_array_parameter` | [in] Копируемый vector. |
+| `a2` | `double_array_parameter` | [in] Копия A1. |
 
 ```c
 void lmx_sparse_r8vec_copy ( int n , double a1 [ ] , double a2 [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_r8vec_copy`](../math.lm2#L3864):**
+**Форма вызова [`lmx_sparse_r8vec_copy`](../math.lm2#L4135):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_copy(input_n input_a1 input_a2)
@@ -1276,18 +1334,18 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8vec_copy(input_n input_a1 input_a2)
 |---|---|---|
 | `factor_index` | `int` | [in] Index обрабатываемого factor. Первым должен обрабатываться factor 0. |
 | `factor_order` | `int` | [in] Order factor. |
-| `factor_value` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Значения factor для FACTOR_INDEX. |
+| `factor_value` | `double_array_parameter` | [in] Значения factor для FACTOR_INDEX. |
 | `factor_num` | `int` | [in] Число factors. |
 | `point_num` | `int` | [in] Число элементов direct product. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Элементы direct product, которые строятся постепенно. |
+| `x` | `double_array_parameter` | [in] Элементы direct product, которые строятся постепенно. |
 
 ```c
 void lmx_sparse_r8vec_direct_product ( int factor_index , int factor_order , double factor_value [ ] , int factor_num , int point_num , double x [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_r8vec_direct_product`](../math.lm2#L4167):**
+**Форма вызова [`lmx_sparse_r8vec_direct_product`](../math.lm2#L4463):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_x)
@@ -1307,18 +1365,18 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product(input_factor_index
 |---|---|---|
 | `factor_index` | `int` | [in] Index обрабатываемого factor. Первым должен обрабатываться factor 0. |
 | `factor_order` | `int` | [in] Order factor. |
-| `factor_value` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Значения factor для FACTOR_INDEX. |
+| `factor_value` | `double_array_parameter` | [in] Значения factor для FACTOR_INDEX. |
 | `factor_num` | `int` | [in] Число factors. |
 | `point_num` | `int` | [in] Число элементов direct product. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Элементы direct product, которые строятся постепенно. |
+| `w` | `double_array_parameter` | [in] Элементы direct product, которые строятся постепенно. |
 
 ```c
 void lmx_sparse_r8vec_direct_product2 ( int factor_index , int factor_order , double factor_value [ ] , int factor_num , int point_num , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_r8vec_direct_product2`](../math.lm2#L4149):**
+**Форма вызова [`lmx_sparse_r8vec_direct_product2`](../math.lm2#L4445):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product2(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_w)
@@ -1337,16 +1395,18 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product2(input_factor_inde
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число entries в vectors. |
-| `a1` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Два рассматриваемых vectors. (Аргумент 1 исходной группы `a1, a2`.) |
-| `a2` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Два рассматриваемых vectors. (Аргумент 2 исходной группы `a1, a2`.) |
+| `a1` | `double_array_parameter` | [in] Два рассматриваемых vectors. (Аргумент 1 исходной группы `a1, a2`.) |
+| `a2` | `double_array_parameter` | [in] Два рассматриваемых vectors. (Аргумент 2 исходной группы `a1, a2`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_sparse_r8vec_dot_product ( int n , double a1 [ ] , double a2 [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_sparse_r8vec_dot_product`](../math.lm2#L3852):**
+**Форма вызова [`lmx_sparse_r8vec_dot_product`](../math.lm2#L4123):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_dot_product(input_n input_a1 input_a2)
@@ -1367,13 +1427,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8vec_dot_product(input_n input_a1 inpu
 | `n` | `int` | [in] Число требуемых значений. При отрицательном N код очищает внутреннюю memory; в частности, сохранённое значение для следующего call отбрасывается. Это полезно, например, если пользователь сбросил random number seed. |
 | `seed` | `@int` | [in] Seed для random number generator. |
 
+**Тип результата LMX:** `@double`.
+
 ```c
 double * lmx_sparse_r8vec_normal_01_new ( int n , int * seed )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`lmx_sparse_r8vec_normal_01_new`](../math.lm2#L4276):**
+**Форма вызова [`lmx_sparse_r8vec_normal_01_new`](../math.lm2#L4578):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_normal_01_new(input_n input_seed)
@@ -1392,16 +1454,16 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8vec_normal_01_new(input_n input_seed)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число компонентов vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Vector для печати. |
+| `a` | `double_array_parameter` | [in] Vector для печати. |
 | `title` | `@char` | [in] Заголовок. |
 
 ```c
 void lmx_sparse_r8vec_print ( int n , double a [ ] , char * title )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_r8vec_print`](../math.lm2#L3971):**
+**Форма вызова [`lmx_sparse_r8vec_print`](../math.lm2#L4267):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_print(input_n input_a input_title)
@@ -1420,15 +1482,17 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8vec_print(input_n input_a input_title
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число entries в vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Используемый vector. |
+| `a` | `double_array_parameter` | [in] Используемый vector. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_sparse_r8vec_sum ( int n , double a [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_sparse_r8vec_sum`](../math.lm2#L3813):**
+**Форма вызова [`lmx_sparse_r8vec_sum`](../math.lm2#L4109):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_sum(input_n input_a)
@@ -1447,16 +1511,16 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8vec_sum(input_n input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число компонентов vector. |
-| `a` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Vector для печати. |
+| `a` | `double_array_parameter` | [in] Vector для печати. |
 | `title` | `@char` | [in] Заголовок. |
 
 ```c
 void lmx_sparse_r8vec_transpose_print ( int n , double a [ ] , char * title )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_r8vec_transpose_print`](../math.lm2#L3978):**
+**Форма вызова [`lmx_sparse_r8vec_transpose_print`](../math.lm2#L4274):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_transpose_print(input_n input_a input_title)
@@ -1477,13 +1541,15 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8vec_transpose_print(input_n input_a i
 | `n` | `int` | [in] Число entries в vector. |
 | `seed` | `@int` | [in] Seed для random number generator. |
 
+**Тип результата LMX:** `@double`.
+
 ```c
 double * lmx_sparse_r8vec_uniform_01_new ( int n , int * seed )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`lmx_sparse_r8vec_uniform_01_new`](../math.lm2#L4282):**
+**Форма вызова [`lmx_sparse_r8vec_uniform_01_new`](../math.lm2#L4584):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_r8vec_uniform_01_new(input_n input_seed)
@@ -1506,16 +1572,16 @@ math\integrate\sparse_grid_hw\lmx_sparse_r8vec_uniform_01_new(input_n input_seed
 | `c` | `double` | [in] Левая и правая конечные точки нового interval. (Аргумент 1 исходной группы `c, d`.) |
 | `d` | `double` | [in] Левая и правая конечные точки нового interval. (Аргумент 2 исходной группы `c, d`.) |
 | `n` | `int` | [in] Order rule. 1 <= N. |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Абсциссы. |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Веса. |
+| `x` | `double_array_parameter` | [in] Абсциссы. |
+| `w` | `double_array_parameter` | [in] Веса. |
 
 ```c
 void lmx_sparse_rule_adjust ( double a , double b , double c , double d , int n , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_rule_adjust`](../math.lm2#L3801):**
+**Форма вызова [`lmx_sparse_rule_adjust`](../math.lm2#L4097):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_rule_adjust(input_a input_b input_c input_d input_n input_x input_w)
@@ -1535,16 +1601,16 @@ math\integrate\sparse_grid_hw\lmx_sparse_rule_adjust(input_a input_b input_c inp
 |---|---|---|
 | `m` | `int` | [in] Число rows и columns. (Аргумент 1 исходной группы `m, n`.) |
 | `n` | `int` | [in] Число rows и columns. (Аргумент 2 исходной группы `m, n`.) |
-| `x` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Точки и веса. (Аргумент 1 исходной группы `x, w`.) |
-| `w` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Точки и веса. (Аргумент 2 исходной группы `x, w`.) |
+| `x` | `double_array_parameter` | [in] Точки и веса. (Аргумент 1 исходной группы `x, w`.) |
+| `w` | `double_array_parameter` | [in] Точки и веса. (Аргумент 2 исходной группы `x, w`.) |
 
 ```c
 void lmx_sparse_rule_sort ( int m , int n , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_rule_sort`](../math.lm2#L4097):**
+**Форма вызова [`lmx_sparse_rule_sort`](../math.lm2#L4409):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_rule_sort(input_m input_n input_x input_w)
@@ -1572,9 +1638,9 @@ math\integrate\sparse_grid_hw\lmx_sparse_rule_sort(input_m input_n input_x input
 void lmx_sparse_sort_heap_external ( int n , int * indx , int * i , int * j , int isgn )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_sort_heap_external`](../math.lm2#L4299):**
+**Форма вызова [`lmx_sparse_sort_heap_external`](../math.lm2#L4602):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_sort_heap_external(input_n input_indx input_i input_j input_isgn)
@@ -1594,16 +1660,18 @@ math\integrate\sparse_grid_hw\lmx_sparse_sort_heap_external(input_n input_indx i
 |---|---|---|
 | `nr` | `int` | [in] Размерность rule в positive orthant. |
 | `dim` | `int` | [in] Размерность. |
-| `nodes` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Узлы для positive orthant. |
+| `nodes` | `double_array_parameter` | [in] Узлы для positive orthant. |
 | `x0` | `double` | [in] Точка симметрии 1D rule, обычно 0. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_sparse_symmetric_sparse_size ( int nr , int dim , double nodes [ ] , double x0 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sparse_symmetric_sparse_size`](../math.lm2#L4130):**
+**Форма вызова [`lmx_sparse_symmetric_sparse_size`](../math.lm2#L4394):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_symmetric_sparse_size(input_nr input_dim input_nodes input_x0)
@@ -1622,21 +1690,21 @@ math\integrate\sparse_grid_hw\lmx_sparse_symmetric_sparse_size(input_nr input_di
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `d` | `int` | [in] Размерность пространства. |
-| `order1d` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] Order каждого 1D rule. |
+| `order1d` | `int_array_parameter` | [in] Order каждого 1D rule. |
 | `n1d` | `int` | [in] Число 1D items. |
-| `x1d` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Узлы 1D. |
-| `w1d` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Веса 1D. |
+| `x1d` | `double_array_parameter` | [in] Узлы 1D. |
+| `w1d` | `double_array_parameter` | [in] Веса 1D. |
 | `n` | `int` | [in] Число N-dimensional items. |
-| `xnd` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Узлы. |
-| `wnd` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Веса. |
+| `xnd` | `double_array_parameter` | [out] Узлы. |
+| `wnd` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_sparse_tensor_product ( int d , int order1d [ ] , int n1d , double x1d [ ] , double w1d [ ] , int n , double xnd [ ] , double wnd [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_tensor_product`](../math.lm2#L4041):**
+**Форма вызова [`lmx_sparse_tensor_product`](../math.lm2#L4337):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_tensor_product(input_d input_order1d input_n1d input_x1d input_w1d input_n input_xnd input_wnd)
@@ -1655,22 +1723,22 @@ math\integrate\sparse_grid_hw\lmx_sparse_tensor_product(input_d input_order1d in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `nc` | `int` | [in] Число items в cell arrays. |
-| `xc` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Cell array с точками для 1D rules. |
-| `wc` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [in] Cell array с весами для 1D rules. |
+| `xc` | `double_array_parameter` | [in] Cell array с точками для 1D rules. |
+| `wc` | `double_array_parameter` | [in] Cell array с весами для 1D rules. |
 | `dim` | `int` | [in] Размерность пространства. |
-| `nr` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] Длина каждой row в cell array. |
-| `roff` | `c.lmx_base_sparse_grid_hw_int_710491617a` | [in] Offsets для cell arrays. |
+| `nr` | `int_array_parameter` | [in] Длина каждой row в cell array. |
+| `roff` | `int_array_parameter` | [in] Offsets для cell arrays. |
 | `np` | `int` | [in] Число точек в product rule. |
-| `xp` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Узлы. |
-| `wp` | `c.lmx_base_sparse_grid_hw_double_6ba9e5f596` | [out] Веса. |
+| `xp` | `double_array_parameter` | [out] Узлы. |
+| `wp` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_sparse_tensor_product_cell ( int nc , double xc [ ] , double wc [ ] , int dim , int nr [ ] , int roff [ ] , int np , double xp [ ] , double wp [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sparse_tensor_product_cell`](../math.lm2#L3838):**
+**Форма вызова [`lmx_sparse_tensor_product_cell`](../math.lm2#L4200):**
 
 ```lm2
 math\integrate\sparse_grid_hw\lmx_sparse_tensor_product_cell(input_nc input_xc input_wc input_dim input_nr input_roff input_np input_xp input_wp)

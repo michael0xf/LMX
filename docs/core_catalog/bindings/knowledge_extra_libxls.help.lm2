@@ -4,6 +4,7 @@ C99Help_knowledge_extra_libxls:
     []char: component "knowledge_extra:libxls"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/knowledge_extra_libxls.lmx"
     []char: methodGuide "help/knowledge_extra_libxls.md#method-capi_ae34785fdcd44863"
     Brief:
@@ -13,8 +14,8 @@ C99Help_knowledge_extra_libxls:
         []char: nativeSymbol "xls_getColor"
         []char: cDeclaration "DWORD xls_getColor ( const WORD color , WORD def )"
         []char: nativeResult "DWORD"
-        []char: resultModel "c.DWORD"
-        []char: adapterResult "c.DWORD"
+        []char: resultModel "DWORD"
+        []char: adapterResult "DWORD"
         []char: version "1.6.4"
         []char: license "BSD-2-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -45,9 +46,9 @@ C99Help_knowledge_extra_libxls:
     ---
     Examples:
         usage:
-            c.lmx_knowledge_extra_libxls_readonly_WORD_c32c966980: color
-            c.WORD: def
-            return: c.DWORD
+            document\sheet\libxls\const_WORD: color
+            document\sheet\libxls\WORD: def
+            return: document\sheet\libxls\DWORD
             run:
                 return: document\sheet\xls_getColor(color def)
     ---
@@ -59,13 +60,13 @@ C99Help_knowledge_extra_libxls:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Map palette index 8 to black RGB value 0."
         behavior:
-            c.lmx_knowledge_extra_libxls_readonly_WORD_c32c966980: color
-            c.WORD: def
+            document\sheet\libxls\const_WORD: color
+            document\sheet\libxls\WORD: def
             return: int
             check:
-                c.lmx_knowledge_extra_libxls_readonly_WORD_c32c966980: input00_00 color
-                c.WORD: input00_01 def
-                c.DWORD: actual00 C99Help_knowledge_extra_libxls\Examples\usage\run(input00_00 input00_01)
+                document\sheet\libxls\const_WORD: input00_00 color
+                document\sheet\libxls\WORD: input00_01 def
+                document\sheet\libxls\DWORD: actual00 C99Help_knowledge_extra_libxls\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (0)
                     return: 0
                 return: 1

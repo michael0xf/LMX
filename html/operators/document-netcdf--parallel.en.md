@@ -10,8 +10,8 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63551) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72608) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L70192) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L79789) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
 
 <a id="purpose-parallel"></a>
 ## Parallel operations and requests
@@ -27,7 +27,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 | `info`, `ncidp`, `comm`, `cmode`, `mode`, `omode` | Create/open mode and file-ID result storage; memory plus size supplies an in-memory source. Parallel opening takes MPI comm and info. |
 | `fillmode`, `old_modep`, `h_minfree`, `v_align`, `v_minfree`, `r_align` | Fill mode and its previous value; enddef settings reserve header/data space and align variable/record placement. |
 
-- [`document\netcdf\nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L64136)
+- [`document\netcdf\nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L70803)
 
   Create a file and enable parallel I/O.
 
@@ -76,7 +76,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L64136):**
+  **Call shape [`nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L70803):**
 
   ```lm2
   document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
@@ -88,7 +88,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1308e124b309749a).
 
-- [`document\netcdf\nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64209)
+- [`document\netcdf\nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70856)
 
   Create a netCDF file for parallel access from the Fortran API.
 
@@ -102,7 +102,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   ::NC_EFILEMETA Error writing netCDF-4 file-level metadata in
   HDF5 file. (netCDF-4 files only).
 
-  **Call shape [`nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64209):**
+  **Call shape [`nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70856):**
 
   ```lm2
   document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
@@ -114,7 +114,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3b49cefdf0a58c00).
 
-- [`document\netcdf\nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L64162)
+- [`document\netcdf\nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L70829)
 
   Open a file and enable parallel I/O.
 
@@ -148,7 +148,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L64162):**
+  **Call shape [`nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L70829):**
 
   ```lm2
   document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
@@ -160,7 +160,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6a678172f828ae2e).
 
-- [`document\netcdf\nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64232)
+- [`document\netcdf\nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70879)
 
   This is the same as nc_open_par(), but accepts the MPI comm/info as integers.
 
@@ -172,7 +172,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   ::NC_EDIMMETA Error in netCDF-4 dimension metadata. (NetCDF-4
   files only.)
 
-  **Call shape [`nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64232):**
+  **Call shape [`nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70879):**
 
   ```lm2
   document\netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm input_info input_ncidp)
@@ -184,11 +184,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_173bc46b24a3d575).
 
-- [`document\netcdf\ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L72803)
+- [`document\netcdf\ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L80066)
 
   This is a collective subroutine.
 
-  **Call shape [`ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L72803):**
+  **Call shape [`ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L80066):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
@@ -200,11 +200,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2bbe3f0a08878398).
 
-- [`document\netcdf\ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L72642)
+- [`document\netcdf\ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L79903)
 
   This is a collective subroutine.
 
-  **Call shape [`ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L72642):**
+  **Call shape [`ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L79903):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_abort(input_ncid)
@@ -216,11 +216,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7ce6807013e94c4a).
 
-- [`document\netcdf\ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72648)
+- [`document\netcdf\ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L79909)
 
   This is a collective subroutine.
 
-  **Call shape [`ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72648):**
+  **Call shape [`ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L79909):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_begin_indep_data(input_ncid)
@@ -232,11 +232,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_e79940a95be29d84).
 
-- [`document\netcdf\ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L72660)
+- [`document\netcdf\ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L79921)
 
   This is a collective subroutine.
 
-  **Call shape [`ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L72660):**
+  **Call shape [`ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L79921):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_close(input_ncid)
@@ -248,11 +248,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4b5de9baee1e4d83).
 
-- [`document\netcdf\ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L72718)
+- [`document\netcdf\ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L79979)
 
   Begin File Functions
 
-  **Call shape [`ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L72718):**
+  **Call shape [`ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L79979):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_create(input_comm input_path input_cmode input_info input_ncidp)
@@ -264,11 +264,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8b64ec608983a1a9).
 
-- [`document\netcdf\ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L72748)
+- [`document\netcdf\ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L80009)
 
   doesn't do anything to release resources. Users are advised to call ncmpi_close() before calling this function.
 
-  **Call shape [`ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L72748):**
+  **Call shape [`ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L80009):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_delete(input_filename input_info)
@@ -280,11 +280,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_160e8c675ce5e75d).
 
-- [`document\netcdf\ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72666)
+- [`document\netcdf\ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L79927)
 
   This is a collective subroutine.
 
-  **Call shape [`ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72666):**
+  **Call shape [`ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L79927):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_end_indep_data(input_ncid)
@@ -296,11 +296,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_fb21aec95c6a6c54).
 
-- [`document\netcdf\ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L72672)
+- [`document\netcdf\ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L79933)
 
   This is a collective subroutine.
 
-  **Call shape [`ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L72672):**
+  **Call shape [`ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L79933):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_enddef(input_ncid)
@@ -312,11 +312,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1961a1c7ee7c9d84).
 
-- [`document\netcdf\ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L72679)
+- [`document\netcdf\ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L79940)
 
   This API is a collective subroutine, and must be called in data mode, no matter if it is in collective or independent data mode.
 
-  **Call shape [`ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L72679):**
+  **Call shape [`ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L79940):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_flush(input_ncid)
@@ -328,9 +328,9 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_e05c2e98621bbde1).
 
-- [`document\netcdf\ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L86622)
+- [`document\netcdf\ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L96528)
 
-  **Call shape [`ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L86622):**
+  **Call shape [`ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L96528):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_files_opened(input_num input_ncids)
@@ -342,9 +342,9 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c58778f897da3b90).
 
-- [`document\netcdf\ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L72735)
+- [`document\netcdf\ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L79996)
 
-  **Call shape [`ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L72735):**
+  **Call shape [`ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L79996):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_open(input_comm input_path input_omode input_info input_ncidp)
@@ -356,11 +356,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_fd336819c4715567).
 
-- [`document\netcdf\ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L72685)
+- [`document\netcdf\ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L79946)
 
   This is a collective subroutine.
 
-  **Call shape [`ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L72685):**
+  **Call shape [`ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L79946):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_redef(input_ncid)
@@ -372,9 +372,9 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_18c3c92491a3ecb7).
 
-- [`document\netcdf\ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L82164)
+- [`document\netcdf\ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L90538)
 
-  **Call shape [`ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L82164):**
+  **Call shape [`ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L90538):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_set_fill(input_ncid input_fillmode input_old_modep)
@@ -386,11 +386,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ddd257379617587d).
 
-- [`document\netcdf\ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L72692)
+- [`document\netcdf\ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L79953)
 
   This API is a collective subroutine, and must be called in data mode, no matter if it is in collective or independent data mode.
 
-  **Call shape [`ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L72692):**
+  **Call shape [`ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L79953):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_sync(input_ncid)
@@ -402,11 +402,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_0d01c8f676031a45).
 
-- [`document\netcdf\ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L72699)
+- [`document\netcdf\ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L79960)
 
   this API is collective, but can be called in independent data mode. Note numrecs (number of records) is always sync-ed in memory and file in collective data mode.
 
-  **Call shape [`ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L72699):**
+  **Call shape [`ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L79960):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_sync_numrecs(input_ncid)
@@ -425,11 +425,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 | `ncid` | A file/group ID and, for data operations, a variable ID. In/out suffixes distinguish copy source and destination. |
 | `array_of_requests`, `array_of_statuses`, `count`, `reqs`, `statuses`, `num`, `buf_size`, `usage` | Request/status arrays and their count. Wait/cancel processes each request; buffer queries return capacity, usage or the number of pending operations. |
 
-- [`document\netcdf\ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L72654)
+- [`document\netcdf\ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L79915)
 
   This is an independent subroutine.
 
-  **Call shape [`ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L72654):**
+  **Call shape [`ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L79915):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_buffer_detach(input_ncid)
@@ -441,9 +441,9 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_fec46b6b9ebb4bb2).
 
-- [`document\netcdf\ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L86216)
+- [`document\netcdf\ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L95348)
 
-  **Call shape [`ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L86216):**
+  **Call shape [`ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L95348):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_cancel(input_ncid input_num input_reqs input_statuses)
@@ -455,9 +455,9 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_f638c16274b8b2ca).
 
-- [`document\netcdf\ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L86304)
+- [`document\netcdf\ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L96194)
 
-  **Call shape [`ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L86304):**
+  **Call shape [`ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L96194):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_buffer_size(input_ncid input_buf_size)
@@ -469,9 +469,9 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_3567e85cd8e1f8b2).
 
-- [`document\netcdf\ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L86365)
+- [`document\netcdf\ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L96259)
 
-  **Call shape [`ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L86365):**
+  **Call shape [`ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L96259):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_buffer_usage(input_ncid input_usage)
@@ -483,9 +483,9 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8b6b8f922470bd7d).
 
-- [`document\netcdf\ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L86477)
+- [`document\netcdf\ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L96371)
 
-  **Call shape [`ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L86477):**
+  **Call shape [`ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L96371):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_nreqs(input_ncid input_nreqs)
@@ -497,11 +497,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a5cbac679eab14db).
 
-- [`document\netcdf\ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L72960)
+- [`document\netcdf\ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L81497)
 
   Begin non-blocking data access functions
 
-  **Call shape [`ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L72960):**
+  **Call shape [`ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L81497):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_wait(input_ncid input_count input_array_of_requests input_array_of_statuses)
@@ -513,9 +513,9 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_91542b5e0e96406b).
 
-- [`document\netcdf\ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L72968)
+- [`document\netcdf\ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L81507)
 
-  **Call shape [`ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L72968):**
+  **Call shape [`ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L81507):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_wait_all(input_ncid input_count input_array_of_requests input_array_of_statuses)
@@ -533,14 +533,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 | --- | --- |
 | `txt`, `txt0`, `idp`, `nparamsp`, `paramsp`, `nuiparamsp`, `uiparams`, `formatp` | A textual filter/provenance description and outputs for parsed IDs, parameters or key/value pairs. Counts are returned separately from arrays. |
 
-- [`document\netcdf\ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L64053)
+- [`document\netcdf\ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L71261)
 
   Parse a filter spec string into a NC_FILTER_SPEC* Note that this differs from the usual case in that the function is called once to get both the number of parameters and the parameters themselves (hence the unsigned int** paramsp).
 
   **Result:** NC_NOERR if parse succeeded
   NC_EINVAL otherwise
 
-  **Call shape [`ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L64053):**
+  **Call shape [`ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L71261):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparamsp input_paramsp)
@@ -552,14 +552,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e6fd62d8451795de).
 
-- [`document\netcdf\ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L64558)
+- [`document\netcdf\ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L71240)
 
   Parse a filter parameter string into a sequence of unsigned ints.
 
   **Result:** NC_NOERR if parse succeeded
   NC_EINVAL otherwise
 
-  **Call shape [`ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L64558):**
+  **Call shape [`ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L71240):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuiparamsp input_uiparams)
@@ -571,9 +571,9 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_215c11ea1bcdc4d6).
 
-- [`document\netcdf\ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L64528)
+- [`document\netcdf\ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L71195)
 
-  **Call shape [`ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L64528):**
+  **Call shape [`ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L71195):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp input_nspecsp input_vectorp)
@@ -585,13 +585,13 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b30e0d5384cd0b1e).
 
-- [`document\netcdf\ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L64542)
+- [`document\netcdf\ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L71209)
 
   Provide a parser for _NCProperties attribute.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape [`ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L64542):**
+  **Call shape [`ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L71209):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
@@ -611,11 +611,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 | `filename` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `formatp`, `ndimsp`, `nvarsp`, `ngattsp`, `unlimdimidp` | File/variable information outputs: dimension, variable and attribute counts, format, type and dimension list. |
 
-- [`document\netcdf\ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L86285)
+- [`document\netcdf\ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L96173)
 
   deprecated
 
-  **Call shape [`ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L86285):**
+  **Call shape [`ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L96173):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_file_info(input_ncid input_info_used)
@@ -627,11 +627,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2f09e300b24c7e0c).
 
-- [`document\netcdf\ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L86563)
+- [`document\netcdf\ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L96459)
 
   ----< ncmpi_inq() >--------------------------------------------------------
 
-  **Call shape [`ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L86563):**
+  **Call shape [`ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L96459):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq(input_ncid input_ndimsp input_nvarsp input_ngattsp input_unlimdimidp)
@@ -643,11 +643,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ed315f25c5730b99).
 
-- [`document\netcdf\ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L86611)
+- [`document\netcdf\ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L96517)
 
   returns a value suitable for a create flag. Will return one or more of the following values OR-ed together: NC_64BIT_OFFSET, NC_CLOBBER
 
-  **Call shape [`ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L86611):**
+  **Call shape [`ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L96517):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_default_format(input_formatp)
@@ -659,9 +659,9 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1ba922bde1df651d).
 
-- [`document\netcdf\ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L72760)
+- [`document\netcdf\ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L80021)
 
-  **Call shape [`ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L72760):**
+  **Call shape [`ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L80021):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_file_format(input_filename input_formatp)
@@ -673,11 +673,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ac249dc4e75204f5).
 
-- [`document\netcdf\ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L86292)
+- [`document\netcdf\ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L96181)
 
   This is an independent subroutine.
 
-  **Call shape [`ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L86292):**
+  **Call shape [`ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L96181):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_file_info(input_ncid input_info_used)
@@ -689,11 +689,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_abb46c4380e52d0e).
 
-- [`document\netcdf\ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L86442)
+- [`document\netcdf\ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L96336)
 
   This is an independent subroutine.
 
-  **Call shape [`ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L86442):**
+  **Call shape [`ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L96336):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_format(input_ncid input_formatp)
@@ -705,11 +705,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_cefc2c7c1275c77c).
 
-- [`document\netcdf\ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L86340)
+- [`document\netcdf\ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L96232)
 
   This is an independent subroutine.
 
-  **Call shape [`ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L86340):**
+  **Call shape [`ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L96232):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_get_size(input_ncid input_size)
@@ -721,11 +721,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_cac504f901090e1a).
 
-- [`document\netcdf\ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L86316)
+- [`document\netcdf\ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L96207)
 
   This is an independent subroutine.
 
-  **Call shape [`ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L86316):**
+  **Call shape [`ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L96207):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_header_extent(input_ncid input_extent)
@@ -737,11 +737,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_02c2e6a473c0fa43).
 
-- [`document\netcdf\ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L86347)
+- [`document\netcdf\ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L96240)
 
   This is an independent subroutine.
 
-  **Call shape [`ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L86347):**
+  **Call shape [`ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L96240):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_header_size(input_ncid input_size)
@@ -753,11 +753,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_24b8824ca066c3d2).
 
-- [`document\netcdf\ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L86573)
+- [`document\netcdf\ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L96479)
 
   Begin Inquiry Functions
 
-  **Call shape [`ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L86573):**
+  **Call shape [`ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L96479):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_libvers()
@@ -769,11 +769,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_3622ae3a523dae3a).
 
-- [`document\netcdf\ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L86582)
+- [`document\netcdf\ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L96488)
 
   This is an independent subroutine. walk the malloc tree and print yet-to-be-freed malloc residues
 
-  **Call shape [`ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L86582):**
+  **Call shape [`ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L96488):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_malloc_list()
@@ -785,11 +785,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_849df90a59001b5b).
 
-- [`document\netcdf\ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L86593)
+- [`document\netcdf\ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L96499)
 
   This is an independent subroutine. get the max watermark ever researched by malloc (aggregated amount)
 
-  **Call shape [`ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L86593):**
+  **Call shape [`ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L96499):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_malloc_max_size(input_size)
@@ -801,11 +801,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8d45cd966822ed2f).
 
-- [`document\netcdf\ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L86599)
+- [`document\netcdf\ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L96505)
 
   This is an independent subroutine. report the current aggregate size allocated by malloc, yet to be freed
 
-  **Call shape [`ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L86599):**
+  **Call shape [`ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L96505):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_malloc_size(input_size)
@@ -817,11 +817,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_16d20a5122f15260).
 
-- [`document\netcdf\ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L86466)
+- [`document\netcdf\ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L96360)
 
   ----< ncmpi_inq_natts() >--------------------------------------------------
 
-  **Call shape [`ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L86466):**
+  **Call shape [`ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L96360):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_natts(input_ncid input_ngattsp)
@@ -833,11 +833,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_3d497ff322970a94).
 
-- [`document\netcdf\ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L86454)
+- [`document\netcdf\ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L96348)
 
   ----< ncmpi_inq_ndims() >--------------------------------------------------
 
-  **Call shape [`ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L86454):**
+  **Call shape [`ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L96348):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_ndims(input_ncid input_ndimsp)
@@ -849,11 +849,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_af32951d168f7039).
 
-- [`document\netcdf\ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L86503)
+- [`document\netcdf\ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L96397)
 
   ----< ncmpi_inq_nvars() >--------------------------------------------------
 
-  **Call shape [`ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L86503):**
+  **Call shape [`ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L96397):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_nvars(input_ncid input_nvarsp)
@@ -865,11 +865,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_fb32205cee139e5f).
 
-- [`document\netcdf\ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L86354)
+- [`document\netcdf\ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L96247)
 
   This is an independent subroutine.
 
-  **Call shape [`ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L86354):**
+  **Call shape [`ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L96247):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_put_size(input_ncid input_size)
@@ -881,11 +881,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_db6d702b77f77ce3).
 
-- [`document\netcdf\ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L86328)
+- [`document\netcdf\ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L96220)
 
   This is an independent subroutine.
 
-  **Call shape [`ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L86328):**
+  **Call shape [`ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L96220):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_recsize(input_ncid input_recsize)
@@ -897,11 +897,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c8cb33beb2bd2421).
 
-- [`document\netcdf\ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L86544)
+- [`document\netcdf\ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L96440)
 
   This is an independent subroutine.
 
-  **Call shape [`ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L86544):**
+  **Call shape [`ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L96440):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_striping(input_ncid input_striping_size input_striping_count)
@@ -913,11 +913,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_eab2c7f8efd5fa58).
 
-- [`document\netcdf\ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L86430)
+- [`document\netcdf\ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L96324)
 
   ----< ncmpi_inq_version() >------------------------------------------------
 
-  **Call shape [`ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L86430):**
+  **Call shape [`ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L96324):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_version(input_ncid input_NC_mode)
@@ -929,11 +929,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4e7476c06f6afe85).
 
-- [`document\netcdf\ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L86381)
+- [`document\netcdf\ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L96275)
 
   This function sets a default create file format. Valid formats are NC_FORMAT_CLASSIC, NC_FORMAT_CDF2, and NC_FORMAT_CDF5 This API is NOT collective, as there is no way to check against an MPI communicator. It should be called by all MPI processes that intend to create a file later. Consistency check will have to be done in other APIs.
 
-  **Call shape [`ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L86381):**
+  **Call shape [`ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L96275):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_set_default_format(input_format input_old_formatp)
@@ -945,11 +945,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_5f0b5510bb5ce3f3).
 
-- [`document\netcdf\ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L72617)
+- [`document\netcdf\ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L79878)
 
   print the NC error code name
 
-  **Call shape [`ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L72617):**
+  **Call shape [`ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L79878):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_strerrno(input_err)
@@ -961,11 +961,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_79f4b72fd7dcf6a1).
 
-- [`document\netcdf\ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L72623)
+- [`document\netcdf\ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L79884)
 
   Begin Prototypes
 
-  **Call shape [`ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L72623):**
+  **Call shape [`ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L79884):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_strerror(input_err)

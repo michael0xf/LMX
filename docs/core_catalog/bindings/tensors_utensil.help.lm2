@@ -4,6 +4,7 @@ C99Help_tensors_utensil:
     []char: component "tensors:utensil"
     []char: revision "2026-12-06"
     []char: adapterFile "tensor.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/tensors_utensil.lmx"
     []char: methodGuide "help/tensors_utensil.md#method-capi_39f1c95ba963d9cb"
     Brief:
@@ -51,9 +52,9 @@ C99Help_tensors_utensil:
     ---
     Examples:
         usage:
-            @c.ut_tensor: pred
-            @c.ut_tensor: target
-            @c.ut_tensor: grad_in
+            @tensor\utensil\ut_tensor: pred
+            @tensor\utensil\ut_tensor: target
+            @tensor\utensil\ut_tensor: grad_in
             return: float
             run:
                 return: tensor\ut_mse(pred target grad_in)
@@ -66,14 +67,14 @@ C99Help_tensors_utensil:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compare prediction [1,3] with target [1,1]; the mean of squared differences is 2."
         behavior:
-            @c.ut_tensor: pred
-            @c.ut_tensor: target
-            @c.ut_tensor: grad_in
+            @tensor\utensil\ut_tensor: pred
+            @tensor\utensil\ut_tensor: target
+            @tensor\utensil\ut_tensor: grad_in
             return: int
             check:
-                @c.ut_tensor: input00_00 pred
-                @c.ut_tensor: input00_01 target
-                @c.ut_tensor: input00_02 grad_in
+                @tensor\utensil\ut_tensor: input00_00 pred
+                @tensor\utensil\ut_tensor: input00_01 target
+                @tensor\utensil\ut_tensor: input00_02 grad_in
                 float: actual00 C99Help_tensors_utensil\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (2.0)
                     return: 0

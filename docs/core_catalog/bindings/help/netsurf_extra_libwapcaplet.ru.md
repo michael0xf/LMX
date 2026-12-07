@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_netsurf_extra_libwapcaplet_readonly_char_891b802b3e` | pointer на начало string для стажировки. |
+| `s` | `const_char_ptr` | pointer на начало string для стажировки. |
 | `slen` | `size_t` | Длина string в символах. (без учета терминаторов) |
-| `ret` | `@@c.lwc_string` | pointer на pointer ::lwc_string для заполнения. |
+| `ret` | `@@lwc_string` | pointer на pointer ::lwc_string для заполнения. |
+
+**Тип результата LMX:** `lwc_error`.
 
 ```c
 extern lwc_error lwc_intern_string ( const char * s , size_t slen , lwc_string * * ret )
@@ -32,7 +34,7 @@ extern lwc_error lwc_intern_string ( const char * s , size_t slen , lwc_string *
 
 примечание: возвращаемая string в настоящее время завершается NULL, но это не обязательно будет иметь место в будущем.  Постарайтесь не полагаться на это.
 
-**Форма вызова [`lwc_intern_string`](../text.lm2#L3516):**
+**Форма вызова [`lwc_intern_string`](../text.lm2#L3945):**
 
 ```lm2
 text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
@@ -50,10 +52,12 @@ text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.lwc_string` | string, из которой извлекается подстрока. |
+| `str` | `@lwc_string` | string, из которой извлекается подстрока. |
 | `ssoffset` | `size_t` | offset подстроки в `str.` |
 | `sslen` | `size_t` | Длина подстроки. |
-| `ret` | `@@c.lwc_string` | pointer на pointer на ::lwc_string для заполнения. |
+| `ret` | `@@lwc_string` | pointer на pointer на ::lwc_string для заполнения. |
+
+**Тип результата LMX:** `lwc_error`.
 
 ```c
 extern lwc_error lwc_intern_substring ( lwc_string * str , size_t ssoffset , size_t sslen , lwc_string * * ret )
@@ -65,7 +69,7 @@ extern lwc_error lwc_intern_substring ( lwc_string * str , size_t ssoffset , siz
 
 **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
 
-**Форма вызова [`lwc_intern_substring`](../text.lm2#L3590):**
+**Форма вызова [`lwc_intern_substring`](../text.lm2#L4019):**
 
 ```lm2
 text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
@@ -83,7 +87,7 @@ text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.lwc_iteration_callback_fn` | callback, которому передается string. |
+| `cb` | `lwc_iteration_callback_fn` | callback, которому передается string. |
 | `pw` | `@` | Личное слово для callback. |
 
 ```c
@@ -96,9 +100,9 @@ extern void lwc_iterate_strings ( lwc_iteration_callback_fn cb , void * pw )
 
 * Итерация ***
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lwc_iterate_strings`](../text.lm2#L3528):**
+**Форма вызова [`lwc_iterate_strings`](../text.lm2#L3957):**
 
 ```lm2
 text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
@@ -116,8 +120,10 @@ text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.lwc_string` | string, для которой нужно получить безрегистровое хеш-значение. |
-| `hash` | `@c.lwc_hash` | pointer на значение хеш-функции, которое будет заполнено результатом. |
+| `str` | `@lwc_string` | string, для которой нужно получить безрегистровое хеш-значение. |
+| `hash` | `@lwc_hash` | pointer на значение хеш-функции, которое будет заполнено результатом. |
+
+**Тип результата LMX:** `lwc_error`.
 
 ```c
 static inline lwc_error lwc_string_caseless_hash_value ( lwc_string * str , lwc_hash * hash )
@@ -127,7 +133,7 @@ static inline lwc_error lwc_string_caseless_hash_value ( lwc_string * str , lwc_
 
 **Результат:** Результат операции: если не все в порядке, то значение, указанное `ret`, не будет действительным.
 
-**Форма вызова [`lwc_string_caseless_hash_value`](../text.lm2#L3542):**
+**Форма вызова [`lwc_string_caseless_hash_value`](../text.lm2#L3971):**
 
 ```lm2
 text\libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
@@ -145,9 +151,11 @@ text\libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `@c.lwc_string` | Первая string в сравнении. |
-| `str2` | `@c.lwc_string` | Вторая string в сравнении. |
-| `ret` | `@c.bool` | pointer на boolean значение, которое будет заполнено результатом. |
+| `str1` | `@lwc_string` | Первая string в сравнении. |
+| `str2` | `@lwc_string` | Вторая string в сравнении. |
+| `ret` | `@native_bool` | pointer на boolean значение, которое будет заполнено результатом. |
+
+**Тип результата LMX:** `lwc_error`.
 
 ```c
 static inline lwc_error lwc_string_caseless_isequal ( lwc_string * str1 , lwc_string * str2 , bool * ret )
@@ -157,7 +165,7 @@ static inline lwc_error lwc_string_caseless_isequal ( lwc_string * str1 , lwc_st
 
 **Результат:** Результат операции: если не все в порядке, то значение, указанное `ret`, не будет действительным.
 
-**Форма вызова [`lwc_string_caseless_isequal`](../text.lm2#L3558):**
+**Форма вызова [`lwc_string_caseless_isequal`](../text.lm2#L3987):**
 
 ```lm2
 text\libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
@@ -175,7 +183,7 @@ text\libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.lwc_string` | string, ссылку на которую нужно отменить. |
+| `str` | `@lwc_string` | string, ссылку на которую нужно отменить. |
 
 ```c
 extern void lwc_string_destroy ( lwc_string * str )
@@ -185,9 +193,9 @@ extern void lwc_string_destroy ( lwc_string * str )
 
 Это уничтожает lwc_string, reference count которого указывает, что это должно быть так.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lwc_string_destroy`](../text.lm2#L3611):**
+**Форма вызова [`lwc_string_destroy`](../text.lm2#L4040):**
 
 ```lm2
 text\libwapcaplet\lwc_string_destroy(input_str)
@@ -205,7 +213,9 @@ text\libwapcaplet\lwc_string_destroy(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.lwc_string` | string, на которую нужно создать еще одну ссылку. |
+| `str` | `@lwc_string` | string, на которую нужно создать еще одну ссылку. |
+
+**Тип результата LMX:** `@lwc_string`.
 
 ```c
 static inline lwc_string * lwc_string_ref ( lwc_string * str )
@@ -227,7 +237,7 @@ static inline lwc_string * lwc_string_ref ( lwc_string * str )
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`lwc_string_ref`](../text.lm2#L3602):**
+**Форма вызова [`lwc_string_ref`](../text.lm2#L4031):**
 
 ```lm2
 text\libwapcaplet\lwc_string_ref(input_str)
@@ -245,8 +255,10 @@ text\libwapcaplet\lwc_string_ref(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.lwc_string` | string, из которой создается строчная string. |
-| `ret` | `@@c.lwc_string` | pointer на pointer ::lwc_string для заполнения. |
+| `str` | `@lwc_string` | string, из которой создается строчная string. |
+| `ret` | `@@lwc_string` | pointer на pointer ::lwc_string для заполнения. |
+
+**Тип результата LMX:** `lwc_error`.
 
 ```c
 extern lwc_error lwc_string_tolower ( lwc_string * str , lwc_string * * ret )
@@ -256,7 +268,7 @@ extern lwc_error lwc_string_tolower ( lwc_string * str , lwc_string * * ret )
 
 **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
 
-**Форма вызова [`lwc_string_tolower`](../text.lm2#L3572):**
+**Форма вызова [`lwc_string_tolower`](../text.lm2#L4001):**
 
 ```lm2
 text\libwapcaplet\lwc_string_tolower(input_str input_ret)

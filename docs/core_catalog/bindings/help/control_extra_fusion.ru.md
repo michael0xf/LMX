@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | structure AHRS. |
+| `ahrs` | `const_FusionAhrs_ptr_const` | structure AHRS. |
+
+**Тип результата LMX:** `FusionVector`.
 
 ```c
 FusionVector FusionAhrsGetEarthAcceleration ( const FusionAhrs * const ahrs )
@@ -23,7 +25,7 @@ FusionVector FusionAhrsGetEarthAcceleration ( const FusionAhrs * const ahrs )
 
 **Результат:** Ускорение Земли в g.
 
-**Форма вызова [`FusionAhrsGetEarthAcceleration`](../sensor.lm2#L81):**
+**Форма вызова [`FusionAhrsGetEarthAcceleration`](../sensor.lm2#L181):**
 
 ```lm2
 sensor\fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
@@ -41,7 +43,9 @@ sensor\fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | structure AHRS. |
+| `ahrs` | `const_FusionAhrs_ptr_const` | structure AHRS. |
+
+**Тип результата LMX:** `FusionAhrsFlags`.
 
 ```c
 FusionAhrsFlags FusionAhrsGetFlags ( const FusionAhrs * const ahrs )
@@ -51,7 +55,7 @@ FusionAhrsFlags FusionAhrsGetFlags ( const FusionAhrs * const ahrs )
 
 **Результат:** flag.
 
-**Форма вызова [`FusionAhrsGetFlags`](../sensor.lm2#L48):**
+**Форма вызова [`FusionAhrsGetFlags`](../sensor.lm2#L148):**
 
 ```lm2
 sensor\fusion\FusionAhrsGetFlags(input_ahrs)
@@ -69,7 +73,9 @@ sensor\fusion\FusionAhrsGetFlags(input_ahrs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | structure AHRS. |
+| `ahrs` | `const_FusionAhrs_ptr_const` | structure AHRS. |
+
+**Тип результата LMX:** `FusionVector`.
 
 ```c
 FusionVector FusionAhrsGetGravity ( const FusionAhrs * const ahrs )
@@ -79,7 +85,7 @@ FusionVector FusionAhrsGetGravity ( const FusionAhrs * const ahrs )
 
 **Результат:** Направление силы тяжести как единичный вектор.
 
-**Форма вызова [`FusionAhrsGetGravity`](../sensor.lm2#L88):**
+**Форма вызова [`FusionAhrsGetGravity`](../sensor.lm2#L188):**
 
 ```lm2
 sensor\fusion\FusionAhrsGetGravity(input_ahrs)
@@ -97,7 +103,9 @@ sensor\fusion\FusionAhrsGetGravity(input_ahrs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | structure AHRS. |
+| `ahrs` | `const_FusionAhrs_ptr_const` | structure AHRS. |
+
+**Тип результата LMX:** `FusionAhrsInternalStates`.
 
 ```c
 FusionAhrsInternalStates FusionAhrsGetInternalStates ( const FusionAhrs * const ahrs )
@@ -107,7 +115,7 @@ FusionAhrsInternalStates FusionAhrsGetInternalStates ( const FusionAhrs * const 
 
 **Результат:** Внутренние состояния.
 
-**Форма вызова [`FusionAhrsGetInternalStates`](../sensor.lm2#L59):**
+**Форма вызова [`FusionAhrsGetInternalStates`](../sensor.lm2#L159):**
 
 ```lm2
 sensor\fusion\FusionAhrsGetInternalStates(input_ahrs)
@@ -125,7 +133,9 @@ sensor\fusion\FusionAhrsGetInternalStates(input_ahrs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | structure AHRS. |
+| `ahrs` | `const_FusionAhrs_ptr_const` | structure AHRS. |
+
+**Тип результата LMX:** `FusionVector`.
 
 ```c
 FusionVector FusionAhrsGetLinearAcceleration ( const FusionAhrs * const ahrs )
@@ -135,7 +145,7 @@ FusionVector FusionAhrsGetLinearAcceleration ( const FusionAhrs * const ahrs )
 
 **Результат:** Линейное ускорение в g.
 
-**Форма вызова [`FusionAhrsGetLinearAcceleration`](../sensor.lm2#L95):**
+**Форма вызова [`FusionAhrsGetLinearAcceleration`](../sensor.lm2#L195):**
 
 ```lm2
 sensor\fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
@@ -153,7 +163,9 @@ sensor\fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | structure AHRS. |
+| `ahrs` | `const_FusionAhrs_ptr_const` | structure AHRS. |
+
+**Тип результата LMX:** `FusionQuaternion`.
 
 ```c
 FusionQuaternion FusionAhrsGetQuaternion ( const FusionAhrs * const ahrs )
@@ -163,7 +175,7 @@ FusionQuaternion FusionAhrsGetQuaternion ( const FusionAhrs * const ahrs )
 
 **Результат:** Кватернион.
 
-**Форма вызова [`FusionAhrsGetQuaternion`](../sensor.lm2#L70):**
+**Форма вызова [`FusionAhrsGetQuaternion`](../sensor.lm2#L170):**
 
 ```lm2
 sensor\fusion\FusionAhrsGetQuaternion(input_ahrs)
@@ -181,7 +193,7 @@ sensor\fusion\FusionAhrsGetQuaternion(input_ahrs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
+| `ahrs` | `FusionAhrs_ptr_const` | structure AHRS. |
 
 ```c
 void FusionAhrsInitialise ( FusionAhrs * const ahrs )
@@ -189,9 +201,9 @@ void FusionAhrsInitialise ( FusionAhrs * const ahrs )
 
 Инициализирует structure AHRS.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsInitialise`](../sensor.lm2#L13):**
+**Форма вызова [`FusionAhrsInitialise`](../sensor.lm2#L43):**
 
 ```lm2
 sensor\fusion\FusionAhrsInitialise(input_ahrs)
@@ -209,7 +221,7 @@ sensor\fusion\FusionAhrsInitialise(input_ahrs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
+| `ahrs` | `FusionAhrs_ptr_const` | structure AHRS. |
 
 ```c
 void FusionAhrsRestart ( FusionAhrs * const ahrs )
@@ -217,9 +229,9 @@ void FusionAhrsRestart ( FusionAhrs * const ahrs )
 
 Перезапускает алгоритм AHRS.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsRestart`](../sensor.lm2#L19):**
+**Форма вызова [`FusionAhrsRestart`](../sensor.lm2#L49):**
 
 ```lm2
 sensor\fusion\FusionAhrsRestart(input_ahrs)
@@ -237,8 +249,8 @@ sensor\fusion\FusionAhrsRestart(input_ahrs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
-| `heading` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Направление в градусах. |
+| `ahrs` | `FusionAhrs_ptr_const` | structure AHRS. |
+| `heading` | `const_float` | Направление в градусах. |
 
 ```c
 void FusionAhrsSetHeading ( FusionAhrs * const ahrs , const float heading )
@@ -246,9 +258,9 @@ void FusionAhrsSetHeading ( FusionAhrs * const ahrs , const float heading )
 
 Устанавливает заголовок.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsSetHeading`](../sensor.lm2#L446):**
+**Форма вызова [`FusionAhrsSetHeading`](../sensor.lm2#L628):**
 
 ```lm2
 sensor\fusion\FusionAhrsSetHeading(input_ahrs input_heading)
@@ -266,8 +278,8 @@ sensor\fusion\FusionAhrsSetHeading(input_ahrs input_heading)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
-| `quaternion` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
+| `ahrs` | `FusionAhrs_ptr_const` | structure AHRS. |
+| `quaternion` | `const_FusionQuaternion` | Кватернион. |
 
 ```c
 void FusionAhrsSetQuaternion ( FusionAhrs * const ahrs , const FusionQuaternion quaternion )
@@ -275,9 +287,9 @@ void FusionAhrsSetQuaternion ( FusionAhrs * const ahrs , const FusionQuaternion 
 
 Устанавливает кватернион.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsSetQuaternion`](../sensor.lm2#L470):**
+**Форма вызова [`FusionAhrsSetQuaternion`](../sensor.lm2#L570):**
 
 ```lm2
 sensor\fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
@@ -295,8 +307,8 @@ sensor\fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
-| `samplePeriod` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Период выборки в секундах. |
+| `ahrs` | `FusionAhrs_ptr_const` | structure AHRS. |
+| `samplePeriod` | `const_float` | Период выборки в секундах. |
 
 ```c
 void FusionAhrsSetSamplePeriod ( FusionAhrs * const ahrs , const float samplePeriod )
@@ -304,9 +316,9 @@ void FusionAhrsSetSamplePeriod ( FusionAhrs * const ahrs , const float samplePer
 
 Устанавливает период выборки. Период выборки должен быть примерно равен текущим настройкам. Эта function предназначена для вызова перед каждым обновлением алгоритма для компенсации ошибок тактовой частоты выборки гироскопа.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsSetSamplePeriod`](../sensor.lm2#L458):**
+**Форма вызова [`FusionAhrsSetSamplePeriod`](../sensor.lm2#L640):**
 
 ```lm2
 sensor\fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
@@ -324,8 +336,8 @@ sensor\fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
-| `settings` | `c.lmx_control_extra_fusion_readonly_FusionAhrsSettings_const_71a079b46e` | Настройки. |
+| `ahrs` | `FusionAhrs_ptr_const` | structure AHRS. |
+| `settings` | `const_FusionAhrsSettings_ptr_const` | Настройки. |
 
 ```c
 void FusionAhrsSetSettings ( FusionAhrs * const ahrs , const FusionAhrsSettings * const settings )
@@ -333,9 +345,9 @@ void FusionAhrsSetSettings ( FusionAhrs * const ahrs , const FusionAhrsSettings 
 
 Устанавливает настройки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsSetSettings`](../sensor.lm2#L388):**
+**Форма вызова [`FusionAhrsSetSettings`](../sensor.lm2#L558):**
 
 ```lm2
 sensor\fusion\FusionAhrsSetSettings(input_ahrs input_settings)
@@ -353,7 +365,7 @@ sensor\fusion\FusionAhrsSetSettings(input_ahrs input_settings)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
+| `ahrs` | `FusionAhrs_ptr_const` | structure AHRS. |
 
 ```c
 void FusionAhrsSkipStartup ( FusionAhrs * const ahrs )
@@ -361,9 +373,9 @@ void FusionAhrsSkipStartup ( FusionAhrs * const ahrs )
 
 Пропускает запуск. Эта function предназначена для вызова перед первым обновлением алгоритма, когда начальная ориентация уже известна.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsSkipStartup`](../sensor.lm2#L26):**
+**Форма вызова [`FusionAhrsSkipStartup`](../sensor.lm2#L56):**
 
 ```lm2
 sensor\fusion\FusionAhrsSkipStartup(input_ahrs)
@@ -381,10 +393,10 @@ sensor\fusion\FusionAhrsSkipStartup(input_ahrs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
-| `gyroscope` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Гироскоп в градусах в секунду. |
-| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Акселерометр в г. |
-| `magnetometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Магнитометр в любых калиброванных единицах измерения. |
+| `ahrs` | `FusionAhrs_ptr_const` | structure AHRS. |
+| `gyroscope` | `const_FusionVector` | Гироскоп в градусах в секунду. |
+| `accelerometer` | `const_FusionVector` | Акселерометр в г. |
+| `magnetometer` | `const_FusionVector` | Магнитометр в любых калиброванных единицах измерения. |
 
 ```c
 void FusionAhrsUpdate ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer , const FusionVector magnetometer )
@@ -392,9 +404,9 @@ void FusionAhrsUpdate ( FusionAhrs * const ahrs , const FusionVector gyroscope ,
 
 Обновляет алгоритм AHRS с использованием гироскопа, акселерометра и магнитометра.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsUpdate`](../sensor.lm2#L404):**
+**Форма вызова [`FusionAhrsUpdate`](../sensor.lm2#L600):**
 
 ```lm2
 sensor\fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer input_magnetometer)
@@ -412,10 +424,10 @@ sensor\fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
-| `gyroscope` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Гироскоп в градусах в секунду. |
-| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Акселерометр в г. |
-| `heading` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Направление в градусах. |
+| `ahrs` | `FusionAhrs_ptr_const` | structure AHRS. |
+| `gyroscope` | `const_FusionVector` | Гироскоп в градусах в секунду. |
+| `accelerometer` | `const_FusionVector` | Акселерометр в г. |
+| `heading` | `const_float` | Направление в градусах. |
 
 ```c
 void FusionAhrsUpdateExternalHeading ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer , const float heading )
@@ -423,9 +435,9 @@ void FusionAhrsUpdateExternalHeading ( FusionAhrs * const ahrs , const FusionVec
 
 Обновляет алгоритм AHRS с использованием гироскопа, акселерометра и внешнего измерения курса.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsUpdateExternalHeading`](../sensor.lm2#L420):**
+**Форма вызова [`FusionAhrsUpdateExternalHeading`](../sensor.lm2#L616):**
 
 ```lm2
 sensor\fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_accelerometer input_heading)
@@ -443,9 +455,9 @@ sensor\fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
-| `gyroscope` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Гироскоп в градусах в секунду. |
-| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Акселерометр в г. |
+| `ahrs` | `FusionAhrs_ptr_const` | structure AHRS. |
+| `gyroscope` | `const_FusionVector` | Гироскоп в градусах в секунду. |
+| `accelerometer` | `const_FusionVector` | Акселерометр в г. |
 
 ```c
 void FusionAhrsUpdateNoMagnetometer ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer )
@@ -453,9 +465,9 @@ void FusionAhrsUpdateNoMagnetometer ( FusionAhrs * const ahrs , const FusionVect
 
 Обновляет алгоритм AHRS с использованием гироскопа и акселерометра.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsUpdateNoMagnetometer`](../sensor.lm2#L434):**
+**Форма вызова [`FusionAhrsUpdateNoMagnetometer`](../sensor.lm2#L584):**
 
 ```lm2
 sensor\fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_accelerometer)
@@ -473,7 +485,9 @@ sensor\fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_ac
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Ценность. |
+| `value` | `const_float` | Ценность. |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static FUSION_INLINE float FusionArcSin ( const float value )
@@ -483,7 +497,7 @@ static FUSION_INLINE float FusionArcSin ( const float value )
 
 **Результат:** Арксинус значения.
 
-**Форма вызова [`FusionArcSin`](../sensor.lm2#L364):**
+**Форма вызова [`FusionArcSin`](../sensor.lm2#L534):**
 
 ```lm2
 sensor\fusion\FusionArcSin(input_value)
@@ -501,7 +515,9 @@ sensor\fusion\FusionArcSin(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bias` | `c.lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931` | structure смещения. |
+| `bias` | `const_FusionBias_ptr_const` | structure смещения. |
+
+**Тип результата LMX:** `FusionVector`.
 
 ```c
 FusionVector FusionBiasGetOffset ( const FusionBias * const bias )
@@ -511,7 +527,7 @@ FusionVector FusionBiasGetOffset ( const FusionBias * const bias )
 
 **Результат:** offset гироскопа в градусах в секунду.
 
-**Форма вызова [`FusionBiasGetOffset`](../sensor.lm2#L107):**
+**Форма вызова [`FusionBiasGetOffset`](../sensor.lm2#L227):**
 
 ```lm2
 sensor\fusion\FusionBiasGetOffset(input_bias)
@@ -529,7 +545,7 @@ sensor\fusion\FusionBiasGetOffset(input_bias)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | structure смещения. |
+| `bias` | `FusionBias_ptr_const` | structure смещения. |
 
 ```c
 void FusionBiasInitialise ( FusionBias * const bias )
@@ -537,9 +553,9 @@ void FusionBiasInitialise ( FusionBias * const bias )
 
 Инициализирует structure смещения.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FusionBiasInitialise`](../sensor.lm2#L36):**
+**Форма вызова [`FusionBiasInitialise`](../sensor.lm2#L76):**
 
 ```lm2
 sensor\fusion\FusionBiasInitialise(input_bias)
@@ -557,8 +573,8 @@ sensor\fusion\FusionBiasInitialise(input_bias)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | structure смещения. |
-| `offset` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | offset гироскопа в градусах в секунду. |
+| `bias` | `FusionBias_ptr_const` | structure смещения. |
+| `offset` | `const_FusionVector` | offset гироскопа в градусах в секунду. |
 
 ```c
 void FusionBiasSetOffset ( FusionBias * const bias , const FusionVector offset )
@@ -566,9 +582,9 @@ void FusionBiasSetOffset ( FusionBias * const bias , const FusionVector offset )
 
 Устанавливает offset гироскопа.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FusionBiasSetOffset`](../sensor.lm2#L497):**
+**Форма вызова [`FusionBiasSetOffset`](../sensor.lm2#L679):**
 
 ```lm2
 sensor\fusion\FusionBiasSetOffset(input_bias input_offset)
@@ -586,8 +602,8 @@ sensor\fusion\FusionBiasSetOffset(input_bias input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | structure смещения. |
-| `settings` | `c.lmx_control_extra_fusion_readonly_FusionBiasSettings_const_959e74f37f` | Настройки. |
+| `bias` | `FusionBias_ptr_const` | structure смещения. |
+| `settings` | `const_FusionBiasSettings_ptr_const` | Настройки. |
 
 ```c
 void FusionBiasSetSettings ( FusionBias * const bias , const FusionBiasSettings * const settings )
@@ -595,9 +611,9 @@ void FusionBiasSetSettings ( FusionBias * const bias , const FusionBiasSettings 
 
 Устанавливает настройки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FusionBiasSetSettings`](../sensor.lm2#L509):**
+**Форма вызова [`FusionBiasSetSettings`](../sensor.lm2#L667):**
 
 ```lm2
 sensor\fusion\FusionBiasSetSettings(input_bias input_settings)
@@ -615,8 +631,10 @@ sensor\fusion\FusionBiasSetSettings(input_bias input_settings)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | structure смещения. |
-| `gyroscope` | `c.FusionVector` | Гироскоп в градусах в секунду. |
+| `bias` | `FusionBias_ptr_const` | structure смещения. |
+| `gyroscope` | `FusionVector` | Гироскоп в градусах в секунду. |
+
+**Тип результата LMX:** `FusionVector`.
 
 ```c
 FusionVector FusionBiasUpdate ( FusionBias * const bias , FusionVector gyroscope )
@@ -626,7 +644,7 @@ FusionVector FusionBiasUpdate ( FusionBias * const bias , FusionVector gyroscope
 
 **Результат:** Гироскоп с поправкой на offset в градусах в секунду.
 
-**Форма вызова [`FusionBiasUpdate`](../sensor.lm2#L485):**
+**Форма вызова [`FusionBiasUpdate`](../sensor.lm2#L655):**
 
 ```lm2
 sensor\fusion\FusionBiasUpdate(input_bias input_gyroscope)
@@ -644,9 +662,11 @@ sensor\fusion\FusionBiasUpdate(input_bias input_gyroscope)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Акселерометр в любых калиброванных единицах измерения. |
-| `magnetometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Магнитометр в любых калиброванных единицах измерения. |
-| `convention` | `c.lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a` | Соглашение о земных осях. |
+| `accelerometer` | `const_FusionVector` | Акселерометр в любых калиброванных единицах измерения. |
+| `magnetometer` | `const_FusionVector` | Магнитометр в любых калиброванных единицах измерения. |
+| `convention` | `const_FusionConvention` | Соглашение о земных осях. |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float FusionCompass ( const FusionVector accelerometer , const FusionVector magnetometer , const FusionConvention convention )
@@ -656,7 +676,7 @@ float FusionCompass ( const FusionVector accelerometer , const FusionVector magn
 
 **Результат:** Магнитный курс в градусах.
 
-**Форма вызова [`FusionCompass`](../sensor.lm2#L643):**
+**Форма вызова [`FusionCompass`](../sensor.lm2#L799):**
 
 ```lm2
 sensor\fusion\FusionCompass(input_accelerometer input_magnetometer input_convention)
@@ -674,7 +694,9 @@ sensor\fusion\FusionCompass(input_accelerometer input_magnetometer input_convent
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `convention` | `c.lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a` | Соглашение о земных осях. |
+| `convention` | `const_FusionConvention` | Соглашение о земных осях. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * FusionConventionToString ( const FusionConvention convention )
@@ -684,7 +706,7 @@ const char * FusionConventionToString ( const FusionConvention convention )
 
 **Результат:** Строковое представление соглашения о земных осях.
 
-**Форма вызова [`FusionConventionToString`](../sensor.lm2#L119):**
+**Форма вызова [`FusionConventionToString`](../sensor.lm2#L249):**
 
 ```lm2
 sensor\fusion\FusionConventionToString(input_convention)
@@ -702,7 +724,9 @@ sensor\fusion\FusionConventionToString(input_convention)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `degrees` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Степени. |
+| `degrees` | `const_float` | Степени. |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static FUSION_INLINE float FusionDegreesToRadians ( const float degrees )
@@ -720,7 +744,7 @@ sensor\fusion\FusionDegreesToRadians(180.0)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 3.141592653589793. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`FusionDegreesToRadians`](../sensor.lm2#L342):**
+**Форма вызова [`FusionDegreesToRadians`](../sensor.lm2#L512):**
 
 ```lm2
 sensor\fusion\FusionDegreesToRadians(input_degrees)
@@ -738,7 +762,9 @@ sensor\fusion\FusionDegreesToRadians(input_degrees)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Операнд. |
+| `x` | `const_float` | Операнд. |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static FUSION_INLINE float FusionFastInverseSqrt ( const float x )
@@ -748,7 +774,7 @@ static FUSION_INLINE float FusionFastInverseSqrt ( const float x )
 
 **Результат:** Обратная величина квадратному корню из x.
 
-**Форма вызова [`FusionFastInverseSqrt`](../sensor.lm2#L376):**
+**Форма вызова [`FusionFastInverseSqrt`](../sensor.lm2#L546):**
 
 ```lm2
 sensor\fusion\FusionFastInverseSqrt(input_x)
@@ -766,8 +792,10 @@ sensor\fusion\FusionFastInverseSqrt(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Матрица. |
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
+| `m` | `const_FusionMatrix` | Матрица. |
+| `v` | `const_FusionVector` | Вектор. |
+
+**Тип результата LMX:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionMatrixMultiply ( const FusionMatrix m , const FusionVector v )
@@ -777,7 +805,7 @@ static FUSION_INLINE FusionVector FusionMatrixMultiply ( const FusionMatrix m , 
 
 **Результат:** Умножение матрицы и вектора.
 
-**Форма вызова [`FusionMatrixMultiply`](../sensor.lm2#L523):**
+**Форма вызова [`FusionMatrixMultiply`](../sensor.lm2#L693):**
 
 ```lm2
 sensor\fusion\FusionMatrixMultiply(input_m input_v)
@@ -795,8 +823,10 @@ sensor\fusion\FusionMatrixMultiply(input_m input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Матрица. |
-| `s` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Скаляр. |
+| `m` | `const_FusionMatrix` | Матрица. |
+| `s` | `const_float` | Скаляр. |
+
+**Тип результата LMX:** `FusionMatrix`.
 
 ```c
 static FUSION_INLINE FusionMatrix FusionMatrixScale ( const FusionMatrix m , const float s )
@@ -806,7 +836,7 @@ static FUSION_INLINE FusionMatrix FusionMatrixScale ( const FusionMatrix m , con
 
 **Результат:** Масштабированная матрица.
 
-**Форма вызова [`FusionMatrixScale`](../sensor.lm2#L537):**
+**Форма вызова [`FusionMatrixScale`](../sensor.lm2#L707):**
 
 ```lm2
 sensor\fusion\FusionMatrixScale(input_m input_s)
@@ -824,10 +854,12 @@ sensor\fusion\FusionMatrixScale(input_m input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uncalibrated` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Некалиброванный гироскоп или акселерометр. |
-| `misalignment` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Матрица смещения. |
-| `sensitivity` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Чувствительность. |
-| `offset` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | offset. |
+| `uncalibrated` | `const_FusionVector` | Некалиброванный гироскоп или акселерометр. |
+| `misalignment` | `const_FusionMatrix` | Матрица смещения. |
+| `sensitivity` | `const_FusionVector` | Чувствительность. |
+| `offset` | `const_FusionVector` | offset. |
+
+**Тип результата LMX:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionModelInertial ( const FusionVector uncalibrated , const FusionMatrix misalignment , const FusionVector sensitivity , const FusionVector offset )
@@ -837,7 +869,7 @@ static FUSION_INLINE FusionVector FusionModelInertial ( const FusionVector uncal
 
 **Результат:** Калиброванный гироскоп или акселерометр.
 
-**Форма вызова [`FusionModelInertial`](../sensor.lm2#L599):**
+**Форма вызова [`FusionModelInertial`](../sensor.lm2#L769):**
 
 ```lm2
 sensor\fusion\FusionModelInertial(input_uncalibrated input_misalignment input_sensitivity input_offset)
@@ -855,9 +887,11 @@ sensor\fusion\FusionModelInertial(input_uncalibrated input_misalignment input_se
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uncalibrated` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Некалиброванный магнитометр. |
-| `softIronMatrix` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Матрица из мягкого железа. |
-| `hardIronOffset` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Твердый офсет. |
+| `uncalibrated` | `const_FusionVector` | Некалиброванный магнитометр. |
+| `softIronMatrix` | `const_FusionMatrix` | Матрица из мягкого железа. |
+| `hardIronOffset` | `const_FusionVector` | Твердый офсет. |
+
+**Тип результата LMX:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionModelMagnetic ( const FusionVector uncalibrated , const FusionMatrix softIronMatrix , const FusionVector hardIronOffset )
@@ -867,7 +901,7 @@ static FUSION_INLINE FusionVector FusionModelMagnetic ( const FusionVector uncal
 
 **Результат:** Калиброванный магнитометр.
 
-**Форма вызова [`FusionModelMagnetic`](../sensor.lm2#L581):**
+**Форма вызова [`FusionModelMagnetic`](../sensor.lm2#L751):**
 
 ```lm2
 sensor\fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_hardIronOffset)
@@ -885,8 +919,10 @@ sensor\fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион а. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион б. |
+| `a` | `const_FusionQuaternion` | Кватернион а. |
+| `b` | `const_FusionQuaternion` | Кватернион б. |
+
+**Тип результата LMX:** `FusionQuaternion`.
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionAdd ( const FusionQuaternion a , const FusionQuaternion b )
@@ -896,7 +932,7 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionAdd ( const FusionQuaterni
 
 **Результат:** Сумма двух кватернионов.
 
-**Форма вызова [`FusionQuaternionAdd`](../sensor.lm2#L133):**
+**Форма вызова [`FusionQuaternionAdd`](../sensor.lm2#L283):**
 
 ```lm2
 sensor\fusion\FusionQuaternionAdd(input_a input_b)
@@ -914,8 +950,10 @@ sensor\fusion\FusionQuaternionAdd(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион а. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион б. |
+| `a` | `const_FusionQuaternion` | Кватернион а. |
+| `b` | `const_FusionQuaternion` | Кватернион б. |
+
+**Тип результата LMX:** `FusionQuaternion`.
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionHadamard ( const FusionQuaternion a , const FusionQuaternion b )
@@ -925,7 +963,7 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionHadamard ( const FusionQua
 
 **Результат:** Произведение Адамара (поэлементное).
 
-**Форма вызова [`FusionQuaternionHadamard`](../sensor.lm2#L141):**
+**Форма вызова [`FusionQuaternionHadamard`](../sensor.lm2#L291):**
 
 ```lm2
 sensor\fusion\FusionQuaternionHadamard(input_a input_b)
@@ -943,7 +981,9 @@ sensor\fusion\FusionQuaternionHadamard(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
+| `q` | `const_FusionQuaternion` | Кватернион. |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static FUSION_INLINE float FusionQuaternionNorm ( const FusionQuaternion q )
@@ -953,7 +993,7 @@ static FUSION_INLINE float FusionQuaternionNorm ( const FusionQuaternion q )
 
 **Результат:** Кватернионная норма.
 
-**Форма вызова [`FusionQuaternionNorm`](../sensor.lm2#L193):**
+**Форма вызова [`FusionQuaternionNorm`](../sensor.lm2#L343):**
 
 ```lm2
 sensor\fusion\FusionQuaternionNorm(input_q)
@@ -971,7 +1011,9 @@ sensor\fusion\FusionQuaternionNorm(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
+| `q` | `const_FusionQuaternion` | Кватернион. |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static FUSION_INLINE float FusionQuaternionNormSquared ( const FusionQuaternion q )
@@ -981,7 +1023,7 @@ static FUSION_INLINE float FusionQuaternionNormSquared ( const FusionQuaternion 
 
 **Результат:** Норма кватерниона в квадрате.
 
-**Форма вызова [`FusionQuaternionNormSquared`](../sensor.lm2#L200):**
+**Форма вызова [`FusionQuaternionNormSquared`](../sensor.lm2#L350):**
 
 ```lm2
 sensor\fusion\FusionQuaternionNormSquared(input_q)
@@ -999,7 +1041,9 @@ sensor\fusion\FusionQuaternionNormSquared(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
+| `q` | `const_FusionQuaternion` | Кватернион. |
+
+**Тип результата LMX:** `FusionQuaternion`.
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionNormalise ( const FusionQuaternion q )
@@ -1009,7 +1053,7 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionNormalise ( const FusionQu
 
 **Результат:** Нормализованный кватернион.
 
-**Форма вызова [`FusionQuaternionNormalise`](../sensor.lm2#L182):**
+**Форма вызова [`FusionQuaternionNormalise`](../sensor.lm2#L332):**
 
 ```lm2
 sensor\fusion\FusionQuaternionNormalise(input_q)
@@ -1027,8 +1071,10 @@ sensor\fusion\FusionQuaternionNormalise(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион а. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион б. |
+| `a` | `const_FusionQuaternion` | Кватернион а. |
+| `b` | `const_FusionQuaternion` | Кватернион б. |
+
+**Тип результата LMX:** `FusionQuaternion`.
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionProduct ( const FusionQuaternion a , const FusionQuaternion b )
@@ -1038,7 +1084,7 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionProduct ( const FusionQuat
 
 **Результат:** Кватернионное произведение.
 
-**Форма вызова [`FusionQuaternionProduct`](../sensor.lm2#L149):**
+**Форма вызова [`FusionQuaternionProduct`](../sensor.lm2#L299):**
 
 ```lm2
 sensor\fusion\FusionQuaternionProduct(input_a input_b)
@@ -1056,8 +1102,10 @@ sensor\fusion\FusionQuaternionProduct(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
-| `s` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Скаляр. |
+| `q` | `const_FusionQuaternion` | Кватернион. |
+| `s` | `const_float` | Скаляр. |
+
+**Тип результата LMX:** `FusionQuaternion`.
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionScale ( const FusionQuaternion q , const float s )
@@ -1067,7 +1115,7 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionScale ( const FusionQuater
 
 **Результат:** Масштабированный кватернион.
 
-**Форма вызова [`FusionQuaternionScale`](../sensor.lm2#L565):**
+**Форма вызова [`FusionQuaternionScale`](../sensor.lm2#L735):**
 
 ```lm2
 sensor\fusion\FusionQuaternionScale(input_q input_s)
@@ -1085,7 +1133,9 @@ sensor\fusion\FusionQuaternionScale(input_q input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
+| `q` | `const_FusionQuaternion` | Кватернион. |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static FUSION_INLINE float FusionQuaternionSum ( const FusionQuaternion q )
@@ -1095,7 +1145,7 @@ static FUSION_INLINE float FusionQuaternionSum ( const FusionQuaternion q )
 
 **Результат:** Сумма элементов.
 
-**Форма вызова [`FusionQuaternionSum`](../sensor.lm2#L207):**
+**Форма вызова [`FusionQuaternionSum`](../sensor.lm2#L357):**
 
 ```lm2
 sensor\fusion\FusionQuaternionSum(input_q)
@@ -1113,7 +1163,9 @@ sensor\fusion\FusionQuaternionSum(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
+| `q` | `const_FusionQuaternion` | Кватернион. |
+
+**Тип результата LMX:** `FusionEuler`.
 
 ```c
 static FUSION_INLINE FusionEuler FusionQuaternionToEuler ( const FusionQuaternion q )
@@ -1126,7 +1178,7 @@ static FUSION_INLINE FusionEuler FusionQuaternionToEuler ( const FusionQuaternio
 
 **Результат:** Углы Эйлера.
 
-**Форма вызова [`FusionQuaternionToEuler`](../sensor.lm2#L160):**
+**Форма вызова [`FusionQuaternionToEuler`](../sensor.lm2#L310):**
 
 ```lm2
 sensor\fusion\FusionQuaternionToEuler(input_q)
@@ -1144,7 +1196,9 @@ sensor\fusion\FusionQuaternionToEuler(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
+| `q` | `const_FusionQuaternion` | Кватернион. |
+
+**Тип результата LMX:** `FusionMatrix`.
 
 ```c
 static FUSION_INLINE FusionMatrix FusionQuaternionToMatrix ( const FusionQuaternion q )
@@ -1157,7 +1211,7 @@ static FUSION_INLINE FusionMatrix FusionQuaternionToMatrix ( const FusionQuatern
 
 **Результат:** Матрица вращения.
 
-**Форма вызова [`FusionQuaternionToMatrix`](../sensor.lm2#L171):**
+**Форма вызова [`FusionQuaternionToMatrix`](../sensor.lm2#L321):**
 
 ```lm2
 sensor\fusion\FusionQuaternionToMatrix(input_q)
@@ -1175,8 +1229,10 @@ sensor\fusion\FusionQuaternionToMatrix(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
+| `q` | `const_FusionQuaternion` | Кватернион. |
+| `v` | `const_FusionVector` | Вектор. |
+
+**Тип результата LMX:** `FusionQuaternion`.
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionVectorProduct ( const FusionQuaternion q , const FusionVector v )
@@ -1186,7 +1242,7 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionVectorProduct ( const Fusi
 
 **Результат:** Кватернионно-векторное произведение.
 
-**Форма вызова [`FusionQuaternionVectorProduct`](../sensor.lm2#L551):**
+**Форма вызова [`FusionQuaternionVectorProduct`](../sensor.lm2#L721):**
 
 ```lm2
 sensor\fusion\FusionQuaternionVectorProduct(input_q input_v)
@@ -1204,7 +1260,9 @@ sensor\fusion\FusionQuaternionVectorProduct(input_q input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `radians` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Радиан. |
+| `radians` | `const_float` | Радиан. |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static FUSION_INLINE float FusionRadiansToDegrees ( const float radians )
@@ -1214,7 +1272,7 @@ static FUSION_INLINE float FusionRadiansToDegrees ( const float radians )
 
 **Результат:** Степени.
 
-**Форма вызова [`FusionRadiansToDegrees`](../sensor.lm2#L353):**
+**Форма вызова [`FusionRadiansToDegrees`](../sensor.lm2#L523):**
 
 ```lm2
 sensor\fusion\FusionRadiansToDegrees(input_radians)
@@ -1232,8 +1290,10 @@ sensor\fusion\FusionRadiansToDegrees(input_radians)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sensor` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Датчик. |
-| `alignment` | `c.lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98` | alignment. |
+| `sensor` | `const_FusionVector` | Датчик. |
+| `alignment` | `const_FusionRemapAlignment` | alignment. |
+
+**Тип результата LMX:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionRemap ( const FusionVector sensor , const FusionRemapAlignment alignment )
@@ -1243,7 +1303,7 @@ static FUSION_INLINE FusionVector FusionRemap ( const FusionVector sensor , cons
 
 **Результат:** Датчик переназначен на корпус кузова.
 
-**Форма вызова [`FusionRemap`](../sensor.lm2#L613):**
+**Форма вызова [`FusionRemap`](../sensor.lm2#L783):**
 
 ```lm2
 sensor\fusion\FusionRemap(input_sensor input_alignment)
@@ -1261,7 +1321,9 @@ sensor\fusion\FusionRemap(input_sensor input_alignment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alignment` | `c.lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98` | alignment. |
+| `alignment` | `const_FusionRemapAlignment` | alignment. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * FusionRemapAlignmentToString ( const FusionRemapAlignment alignment )
@@ -1271,7 +1333,7 @@ const char * FusionRemapAlignmentToString ( const FusionRemapAlignment alignment
 
 **Результат:** Строковое представление alignment.
 
-**Форма вызова [`FusionRemapAlignmentToString`](../sensor.lm2#L219):**
+**Форма вызова [`FusionRemapAlignmentToString`](../sensor.lm2#L379):**
 
 ```lm2
 sensor\fusion\FusionRemapAlignmentToString(input_alignment)
@@ -1289,8 +1351,10 @@ sensor\fusion\FusionRemapAlignmentToString(input_alignment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор а. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор б. |
+| `a` | `const_FusionVector` | Вектор а. |
+| `b` | `const_FusionVector` | Вектор б. |
+
+**Тип результата LMX:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorAdd ( const FusionVector a , const FusionVector b )
@@ -1300,7 +1364,7 @@ static FUSION_INLINE FusionVector FusionVectorAdd ( const FusionVector a , const
 
 **Результат:** Сумма двух векторов.
 
-**Форма вызова [`FusionVectorAdd`](../sensor.lm2#L233):**
+**Форма вызова [`FusionVectorAdd`](../sensor.lm2#L403):**
 
 ```lm2
 sensor\fusion\FusionVectorAdd(input_a input_b)
@@ -1318,8 +1382,10 @@ sensor\fusion\FusionVectorAdd(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор а. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор б. |
+| `a` | `const_FusionVector` | Вектор а. |
+| `b` | `const_FusionVector` | Вектор б. |
+
+**Тип результата LMX:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorCross ( const FusionVector a , const FusionVector b )
@@ -1329,7 +1395,7 @@ static FUSION_INLINE FusionVector FusionVectorCross ( const FusionVector a , con
 
 **Результат:** Перекрестное произведение.
 
-**Форма вызова [`FusionVectorCross`](../sensor.lm2#L241):**
+**Форма вызова [`FusionVectorCross`](../sensor.lm2#L411):**
 
 ```lm2
 sensor\fusion\FusionVectorCross(input_a input_b)
@@ -1347,8 +1413,10 @@ sensor\fusion\FusionVectorCross(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор а. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор б. |
+| `a` | `const_FusionVector` | Вектор а. |
+| `b` | `const_FusionVector` | Вектор б. |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static FUSION_INLINE float FusionVectorDot ( const FusionVector a , const FusionVector b )
@@ -1358,7 +1426,7 @@ static FUSION_INLINE float FusionVectorDot ( const FusionVector a , const Fusion
 
 **Результат:** Точечное произведение.
 
-**Форма вызова [`FusionVectorDot`](../sensor.lm2#L283):**
+**Форма вызова [`FusionVectorDot`](../sensor.lm2#L440):**
 
 ```lm2
 sensor\fusion\FusionVectorDot(input_a input_b)
@@ -1376,8 +1444,10 @@ sensor\fusion\FusionVectorDot(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор а. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор б. |
+| `a` | `const_FusionVector` | Вектор а. |
+| `b` | `const_FusionVector` | Вектор б. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 static FUSION_INLINE bool FusionVectorEqual ( const FusionVector a , const FusionVector b )
@@ -1387,7 +1457,7 @@ static FUSION_INLINE bool FusionVectorEqual ( const FusionVector a , const Fusio
 
 **Результат:** Верно, если векторы равны.
 
-**Форма вызова [`FusionVectorEqual`](../sensor.lm2#L270):**
+**Форма вызова [`FusionVectorEqual`](../sensor.lm2#L453):**
 
 ```lm2
 sensor\fusion\FusionVectorEqual(input_a input_b)
@@ -1405,8 +1475,10 @@ sensor\fusion\FusionVectorEqual(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор а. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор б. |
+| `a` | `const_FusionVector` | Вектор а. |
+| `b` | `const_FusionVector` | Вектор б. |
+
+**Тип результата LMX:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorHadamard ( const FusionVector a , const FusionVector b )
@@ -1416,7 +1488,7 @@ static FUSION_INLINE FusionVector FusionVectorHadamard ( const FusionVector a , 
 
 **Результат:** Произведение Адамара (поэлементное).
 
-**Форма вызова [`FusionVectorHadamard`](../sensor.lm2#L249):**
+**Форма вызова [`FusionVectorHadamard`](../sensor.lm2#L419):**
 
 ```lm2
 sensor\fusion\FusionVectorHadamard(input_a input_b)
@@ -1434,7 +1506,9 @@ sensor\fusion\FusionVectorHadamard(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
+| `v` | `const_FusionVector` | Вектор. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 static FUSION_INLINE bool FusionVectorIsZero ( const FusionVector v )
@@ -1444,7 +1518,7 @@ static FUSION_INLINE bool FusionVectorIsZero ( const FusionVector v )
 
 **Результат:** Истинно, если вектор равен нулю.
 
-**Форма вызова [`FusionVectorIsZero`](../sensor.lm2#L305):**
+**Форма вызова [`FusionVectorIsZero`](../sensor.lm2#L500):**
 
 ```lm2
 sensor\fusion\FusionVectorIsZero(input_v)
@@ -1462,7 +1536,9 @@ sensor\fusion\FusionVectorIsZero(input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
+| `v` | `const_FusionVector` | Вектор. |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static FUSION_INLINE float FusionVectorNorm ( const FusionVector v )
@@ -1472,7 +1548,7 @@ static FUSION_INLINE float FusionVectorNorm ( const FusionVector v )
 
 **Результат:** Величина вектора.
 
-**Форма вызова [`FusionVectorNorm`](../sensor.lm2#L316):**
+**Форма вызова [`FusionVectorNorm`](../sensor.lm2#L475):**
 
 ```lm2
 sensor\fusion\FusionVectorNorm(input_v)
@@ -1490,7 +1566,9 @@ sensor\fusion\FusionVectorNorm(input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
+| `v` | `const_FusionVector` | Вектор. |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static FUSION_INLINE float FusionVectorNormSquared ( const FusionVector v )
@@ -1500,7 +1578,7 @@ static FUSION_INLINE float FusionVectorNormSquared ( const FusionVector v )
 
 **Результат:** Величина вектора в квадрате.
 
-**Форма вызова [`FusionVectorNormSquared`](../sensor.lm2#L323):**
+**Форма вызова [`FusionVectorNormSquared`](../sensor.lm2#L482):**
 
 ```lm2
 sensor\fusion\FusionVectorNormSquared(input_v)
@@ -1518,7 +1596,9 @@ sensor\fusion\FusionVectorNormSquared(input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
+| `v` | `const_FusionVector` | Вектор. |
+
+**Тип результата LMX:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorNormalise ( const FusionVector v )
@@ -1528,7 +1608,7 @@ static FUSION_INLINE FusionVector FusionVectorNormalise ( const FusionVector v )
 
 **Результат:** Нормализованный вектор.
 
-**Форма вызова [`FusionVectorNormalise`](../sensor.lm2#L294):**
+**Форма вызова [`FusionVectorNormalise`](../sensor.lm2#L464):**
 
 ```lm2
 sensor\fusion\FusionVectorNormalise(input_v)
@@ -1546,8 +1626,10 @@ sensor\fusion\FusionVectorNormalise(input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
-| `s` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Скаляр. |
+| `v` | `const_FusionVector` | Вектор. |
+| `s` | `const_float` | Скаляр. |
+
+**Тип результата LMX:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorScale ( const FusionVector v , const float s )
@@ -1557,7 +1639,7 @@ static FUSION_INLINE FusionVector FusionVectorScale ( const FusionVector v , con
 
 **Результат:** Масштабированный вектор.
 
-**Форма вызова [`FusionVectorScale`](../sensor.lm2#L627):**
+**Форма вызова [`FusionVectorScale`](../sensor.lm2#L813):**
 
 ```lm2
 sensor\fusion\FusionVectorScale(input_v input_s)
@@ -1575,8 +1657,10 @@ sensor\fusion\FusionVectorScale(input_v input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор а. |
-| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор б. |
+| `a` | `const_FusionVector` | Вектор а. |
+| `b` | `const_FusionVector` | Вектор б. |
+
+**Тип результата LMX:** `FusionVector`.
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorSubtract ( const FusionVector a , const FusionVector b )
@@ -1586,7 +1670,7 @@ static FUSION_INLINE FusionVector FusionVectorSubtract ( const FusionVector a , 
 
 **Результат:** Вычитание двух векторов.
 
-**Форма вызова [`FusionVectorSubtract`](../sensor.lm2#L257):**
+**Форма вызова [`FusionVectorSubtract`](../sensor.lm2#L427):**
 
 ```lm2
 sensor\fusion\FusionVectorSubtract(input_a input_b)
@@ -1604,7 +1688,9 @@ sensor\fusion\FusionVectorSubtract(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
+| `v` | `const_FusionVector` | Вектор. |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static FUSION_INLINE float FusionVectorSum ( const FusionVector v )
@@ -1614,7 +1700,7 @@ static FUSION_INLINE float FusionVectorSum ( const FusionVector v )
 
 **Результат:** Сумма элементов.
 
-**Форма вызова [`FusionVectorSum`](../sensor.lm2#L330):**
+**Форма вызова [`FusionVectorSum`](../sensor.lm2#L489):**
 
 ```lm2
 sensor\fusion\FusionVectorSum(input_v)

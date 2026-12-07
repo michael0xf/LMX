@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/graphics_gifdec.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L2207).
+Адаптеры: [image](../bindings/image.lm2#L2627).
 
 Версия: `1dcbae193635`.
 Записей: **9**; кандидатов вызова: **6**; scalar prototypes: **0**.

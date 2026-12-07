@@ -13,6 +13,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis128l_abytes ( void )
 ```
@@ -27,7 +29,7 @@ crypto\libsodium\crypto_aead_aegis128l_abytes()
 
 Source-grounded example from the component help. Expected result: 32. Execution: NOT_RUN.
 
-**Call shape [`crypto_aead_aegis128l_abytes`](../crypto.lm2#L6234):**
+**Call shape [`crypto_aead_aegis128l_abytes`](../crypto.lm2#L7130):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_abytes()
@@ -47,15 +49,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the recovered plaintext byte count. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext followed by the authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of input bytes in c, including the appended authentication tag. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis128l_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_aegis128l_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `mlen_p` | `@ulonglong` | [out] Optional output pointer for the recovered plaintext byte count. |
+| `nsec` | `@uchar` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext followed by the authentication tag. |
+| `clen` | `ulonglong` | [in] Number of input bytes in c, including the appended authentication tag. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis128l_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_aegis128l_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis128l_decrypt ( unsigned char * m , unsigned long long * mlen_p , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 4 , 8 , 9 ) ) )
@@ -63,7 +67,7 @@ SODIUM_EXPORT int crypto_aead_aegis128l_decrypt ( unsigned char * m , unsigned l
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aegis128l_decrypt`](../crypto.lm2#L3776):**
+**Call shape [`crypto_aead_aegis128l_decrypt`](../crypto.lm2#L6100):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
@@ -81,15 +85,17 @@ Source: [crypto_aead_aegis128l.h:48](https://github.com/michael0xf/LMX/blob/4398
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext; its authentication tag is supplied separately. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of ciphertext bytes, excluding the separately supplied tag. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Separate authentication tag to verify. Requires crypto_aead_aegis128l_ABYTES bytes. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis128l_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_aegis128l_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `nsec` | `@uchar` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext; its authentication tag is supplied separately. |
+| `clen` | `ulonglong` | [in] Number of ciphertext bytes, excluding the separately supplied tag. |
+| `mac` | `const_uchar_ptr` | [in] Separate authentication tag to verify. Requires crypto_aead_aegis128l_ABYTES bytes. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis128l_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_aegis128l_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis128l_decrypt_detached ( unsigned char * m , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * mac , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 , 8 , 9 ) ) )
@@ -97,7 +103,7 @@ SODIUM_EXPORT int crypto_aead_aegis128l_decrypt_detached ( unsigned char * m , u
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aegis128l_decrypt_detached`](../crypto.lm2#L4014):**
+**Call shape [`crypto_aead_aegis128l_decrypt_detached`](../crypto.lm2#L5578):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
@@ -115,15 +121,17 @@ Source: [crypto_aead_aegis128l.h:73](https://github.com/michael0xf/LMX/blob/4398
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the ciphertext followed by the authentication tag. |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the total ciphertext-and-tag byte count. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis128l_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_aegis128l_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the ciphertext followed by the authentication tag. |
+| `clen_p` | `@ulonglong` | [out] Optional output pointer for the total ciphertext-and-tag byte count. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `nsec` | `const_uchar_ptr` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis128l_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_aegis128l_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis128l_encrypt ( unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 8 , 9 ) ) )
@@ -131,7 +139,7 @@ SODIUM_EXPORT int crypto_aead_aegis128l_encrypt ( unsigned char * c , unsigned l
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aegis128l_encrypt`](../crypto.lm2#L4290):**
+**Call shape [`crypto_aead_aegis128l_encrypt`](../crypto.lm2#L5843):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -149,16 +157,18 @@ Source: [crypto_aead_aegis128l.h:37](https://github.com/michael0xf/LMX/blob/4398
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the ciphertext; the tag is written separately to mac. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the separate authentication tag. Requires crypto_aead_aegis128l_ABYTES bytes. |
-| `maclen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the generated authentication-tag byte count. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis128l_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_aegis128l_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the ciphertext; the tag is written separately to mac. |
+| `mac` | `@uchar` | [out] Output buffer for the separate authentication tag. Requires crypto_aead_aegis128l_ABYTES bytes. |
+| `maclen_p` | `@ulonglong` | [out] Optional output pointer for the generated authentication-tag byte count. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `nsec` | `const_uchar_ptr` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis128l_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_aegis128l_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis128l_encrypt_detached ( unsigned char * c , unsigned char * mac , unsigned long long * maclen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 9 , 10 ) ) )
@@ -166,7 +176,7 @@ SODIUM_EXPORT int crypto_aead_aegis128l_encrypt_detached ( unsigned char * c , u
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aegis128l_encrypt_detached`](../crypto.lm2#L4183):**
+**Call shape [`crypto_aead_aegis128l_encrypt_detached`](../crypto.lm2#L5691):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -184,13 +194,15 @@ Source: [crypto_aead_aegis128l.h:60](https://github.com/michael0xf/LMX/blob/4398
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis128l_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_aegis128l_keybytes`](../crypto.lm2#L6239):**
+**Call shape [`crypto_aead_aegis128l_keybytes`](../crypto.lm2#L7135):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_keybytes()
@@ -210,7 +222,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_aead_aegis128l_KEYBYTES_bbfa319e65` | [out] Output buffer for the randomly generated secret key. Requires crypto_aead_aegis128l_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_aead_aegis128l_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_aead_aegis128l_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_aead_aegis128l_keygen ( unsigned char k [ crypto_aead_aegis128l_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -218,7 +230,7 @@ SODIUM_EXPORT void crypto_aead_aegis128l_keygen ( unsigned char k [ crypto_aead_
 
 **Native result:** `void`.
 
-**Call shape [`crypto_aead_aegis128l_keygen`](../crypto.lm2#L1884):**
+**Call shape [`crypto_aead_aegis128l_keygen`](../crypto.lm2#L9086):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_keygen(input_k)
@@ -236,13 +248,15 @@ Source: [crypto_aead_aegis128l.h:85](https://github.com/michael0xf/LMX/blob/4398
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis128l_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_aegis128l_messagebytes_max`](../crypto.lm2#L6244):**
+**Call shape [`crypto_aead_aegis128l_messagebytes_max`](../crypto.lm2#L7140):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_messagebytes_max()
@@ -262,13 +276,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis128l_npubbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_aegis128l_npubbytes`](../crypto.lm2#L6249):**
+**Call shape [`crypto_aead_aegis128l_npubbytes`](../crypto.lm2#L7145):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_npubbytes()
@@ -288,13 +304,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis128l_nsecbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_aegis128l_nsecbytes`](../crypto.lm2#L6254):**
+**Call shape [`crypto_aead_aegis128l_nsecbytes`](../crypto.lm2#L7150):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_nsecbytes()
@@ -314,13 +332,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis256_abytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_aegis256_abytes`](../crypto.lm2#L6259):**
+**Call shape [`crypto_aead_aegis256_abytes`](../crypto.lm2#L7155):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_abytes()
@@ -340,15 +360,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the recovered plaintext byte count. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext followed by the authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of input bytes in c, including the appended authentication tag. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis256_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_aegis256_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `mlen_p` | `@ulonglong` | [out] Optional output pointer for the recovered plaintext byte count. |
+| `nsec` | `@uchar` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext followed by the authentication tag. |
+| `clen` | `ulonglong` | [in] Number of input bytes in c, including the appended authentication tag. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis256_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_aegis256_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis256_decrypt ( unsigned char * m , unsigned long long * mlen_p , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 4 , 8 , 9 ) ) )
@@ -356,7 +378,7 @@ SODIUM_EXPORT int crypto_aead_aegis256_decrypt ( unsigned char * m , unsigned lo
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aegis256_decrypt`](../crypto.lm2#L3789):**
+**Call shape [`crypto_aead_aegis256_decrypt`](../crypto.lm2#L6115):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
@@ -374,15 +396,17 @@ Source: [crypto_aead_aegis256.h:48](https://github.com/michael0xf/LMX/blob/43981
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext; its authentication tag is supplied separately. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of ciphertext bytes, excluding the separately supplied tag. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Separate authentication tag to verify. Requires crypto_aead_aegis256_ABYTES bytes. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis256_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_aegis256_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `nsec` | `@uchar` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext; its authentication tag is supplied separately. |
+| `clen` | `ulonglong` | [in] Number of ciphertext bytes, excluding the separately supplied tag. |
+| `mac` | `const_uchar_ptr` | [in] Separate authentication tag to verify. Requires crypto_aead_aegis256_ABYTES bytes. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis256_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_aegis256_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis256_decrypt_detached ( unsigned char * m , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * mac , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 , 8 , 9 ) ) )
@@ -390,7 +414,7 @@ SODIUM_EXPORT int crypto_aead_aegis256_decrypt_detached ( unsigned char * m , un
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aegis256_decrypt_detached`](../crypto.lm2#L4027):**
+**Call shape [`crypto_aead_aegis256_decrypt_detached`](../crypto.lm2#L5594):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
@@ -408,15 +432,17 @@ Source: [crypto_aead_aegis256.h:73](https://github.com/michael0xf/LMX/blob/43981
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the ciphertext followed by the authentication tag. |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the total ciphertext-and-tag byte count. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis256_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_aegis256_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the ciphertext followed by the authentication tag. |
+| `clen_p` | `@ulonglong` | [out] Optional output pointer for the total ciphertext-and-tag byte count. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `nsec` | `const_uchar_ptr` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis256_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_aegis256_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis256_encrypt ( unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 8 , 9 ) ) )
@@ -424,7 +450,7 @@ SODIUM_EXPORT int crypto_aead_aegis256_encrypt ( unsigned char * c , unsigned lo
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aegis256_encrypt`](../crypto.lm2#L4303):**
+**Call shape [`crypto_aead_aegis256_encrypt`](../crypto.lm2#L5859):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -442,16 +468,18 @@ Source: [crypto_aead_aegis256.h:37](https://github.com/michael0xf/LMX/blob/43981
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the ciphertext; the tag is written separately to mac. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the separate authentication tag. Requires crypto_aead_aegis256_ABYTES bytes. |
-| `maclen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the generated authentication-tag byte count. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis256_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_aegis256_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the ciphertext; the tag is written separately to mac. |
+| `mac` | `@uchar` | [out] Output buffer for the separate authentication tag. Requires crypto_aead_aegis256_ABYTES bytes. |
+| `maclen_p` | `@ulonglong` | [out] Optional output pointer for the generated authentication-tag byte count. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `nsec` | `const_uchar_ptr` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aegis256_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_aegis256_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis256_encrypt_detached ( unsigned char * c , unsigned char * mac , unsigned long long * maclen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 9 , 10 ) ) )
@@ -459,7 +487,7 @@ SODIUM_EXPORT int crypto_aead_aegis256_encrypt_detached ( unsigned char * c , un
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aegis256_encrypt_detached`](../crypto.lm2#L4197):**
+**Call shape [`crypto_aead_aegis256_encrypt_detached`](../crypto.lm2#L5710):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -477,13 +505,15 @@ Source: [crypto_aead_aegis256.h:60](https://github.com/michael0xf/LMX/blob/43981
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis256_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_aegis256_keybytes`](../crypto.lm2#L6264):**
+**Call shape [`crypto_aead_aegis256_keybytes`](../crypto.lm2#L7160):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_keybytes()
@@ -503,7 +533,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_aead_aegis256_KEYBYTES_ddba603549` | [out] Output buffer for the randomly generated secret key. Requires crypto_aead_aegis256_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_aead_aegis256_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_aead_aegis256_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_aead_aegis256_keygen ( unsigned char k [ crypto_aead_aegis256_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -511,7 +541,7 @@ SODIUM_EXPORT void crypto_aead_aegis256_keygen ( unsigned char k [ crypto_aead_a
 
 **Native result:** `void`.
 
-**Call shape [`crypto_aead_aegis256_keygen`](../crypto.lm2#L1893):**
+**Call shape [`crypto_aead_aegis256_keygen`](../crypto.lm2#L9106):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_keygen(input_k)
@@ -529,13 +559,15 @@ Source: [crypto_aead_aegis256.h:85](https://github.com/michael0xf/LMX/blob/43981
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis256_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_aegis256_messagebytes_max`](../crypto.lm2#L6269):**
+**Call shape [`crypto_aead_aegis256_messagebytes_max`](../crypto.lm2#L7165):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_messagebytes_max()
@@ -555,13 +587,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis256_npubbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_aegis256_npubbytes`](../crypto.lm2#L6274):**
+**Call shape [`crypto_aead_aegis256_npubbytes`](../crypto.lm2#L7170):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_npubbytes()
@@ -581,13 +615,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis256_nsecbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_aegis256_nsecbytes`](../crypto.lm2#L6279):**
+**Call shape [`crypto_aead_aegis256_nsecbytes`](../crypto.lm2#L7175):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_nsecbytes()
@@ -607,13 +643,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aes256gcm_abytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_aes256gcm_abytes`](../crypto.lm2#L6284):**
+**Call shape [`crypto_aead_aes256gcm_abytes`](../crypto.lm2#L7180):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_abytes()
@@ -633,8 +671,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx_` | `@c.crypto_aead_aes256gcm_state` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `ctx_` | `@crypto_aead_aes256gcm_state` | — |
+| `k` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_beforenm ( crypto_aead_aes256gcm_state * ctx_ , const unsigned char * k ) __attribute__ ( ( nonnull ) )
@@ -644,7 +684,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_beforenm ( crypto_aead_aes256gcm_state *
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aes256gcm_beforenm`](../crypto.lm2#L5112):**
+**Call shape [`crypto_aead_aes256gcm_beforenm`](../crypto.lm2#L3273):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_beforenm(input_ctx_ input_k)
@@ -662,15 +702,17 @@ Source: [crypto_aead_aes256gcm.h:115](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the recovered plaintext byte count. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext followed by the authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of input bytes in c, including the appended authentication tag. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aes256gcm_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_aes256gcm_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `mlen_p` | `@ulonglong` | [out] Optional output pointer for the recovered plaintext byte count. |
+| `nsec` | `@uchar` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext followed by the authentication tag. |
+| `clen` | `ulonglong` | [in] Number of input bytes in c, including the appended authentication tag. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aes256gcm_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_aes256gcm_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt ( unsigned char * m , unsigned long long * mlen_p , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 4 , 8 , 9 ) ) )
@@ -678,7 +720,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt ( unsigned char * m , unsigned l
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aes256gcm_decrypt`](../crypto.lm2#L3802):**
+**Call shape [`crypto_aead_aes256gcm_decrypt`](../crypto.lm2#L6130):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
@@ -696,15 +738,17 @@ Source: [crypto_aead_aes256gcm.h:79](https://github.com/michael0xf/LMX/blob/4398
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `ctx_` | `c.lmx_base_libsodium_readonly_crypto_aead_aes256gcm_state_0d6225abd4` | — |
+| `m` | `@uchar` | — |
+| `mlen_p` | `@ulonglong` | — |
+| `nsec` | `@uchar` | — |
+| `c` | `const_uchar_ptr` | — |
+| `clen` | `ulonglong` | — |
+| `ad` | `const_uchar_ptr` | — |
+| `adlen` | `ulonglong` | — |
+| `npub` | `const_uchar_ptr` | — |
+| `ctx_` | `@const_crypto_aead_aes256gcm_state` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt_afternm ( unsigned char * m , unsigned long long * mlen_p , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const crypto_aead_aes256gcm_state * ctx_ ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 4 , 8 , 9 ) ) )
@@ -712,7 +756,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt_afternm ( unsigned char * m , un
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aes256gcm_decrypt_afternm`](../crypto.lm2#L2599):**
+**Call shape [`crypto_aead_aes256gcm_decrypt_afternm`](../crypto.lm2#L6072):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_decrypt_afternm(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_ctx_)
@@ -732,15 +776,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext; its authentication tag is supplied separately. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of ciphertext bytes, excluding the separately supplied tag. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Separate authentication tag to verify. Requires crypto_aead_aes256gcm_ABYTES bytes. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aes256gcm_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_aes256gcm_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `nsec` | `@uchar` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext; its authentication tag is supplied separately. |
+| `clen` | `ulonglong` | [in] Number of ciphertext bytes, excluding the separately supplied tag. |
+| `mac` | `const_uchar_ptr` | [in] Separate authentication tag to verify. Requires crypto_aead_aes256gcm_ABYTES bytes. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aes256gcm_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_aes256gcm_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt_detached ( unsigned char * m , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * mac , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 , 8 , 9 ) ) )
@@ -748,7 +794,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt_detached ( unsigned char * m , u
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aes256gcm_decrypt_detached`](../crypto.lm2#L4040):**
+**Call shape [`crypto_aead_aes256gcm_decrypt_detached`](../crypto.lm2#L5610):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
@@ -766,15 +812,17 @@ Source: [crypto_aead_aes256gcm.h:104](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `ctx_` | `c.lmx_base_libsodium_readonly_crypto_aead_aes256gcm_state_0d6225abd4` | — |
+| `m` | `@uchar` | — |
+| `nsec` | `@uchar` | — |
+| `c` | `const_uchar_ptr` | — |
+| `clen` | `ulonglong` | — |
+| `mac` | `const_uchar_ptr` | — |
+| `ad` | `const_uchar_ptr` | — |
+| `adlen` | `ulonglong` | — |
+| `npub` | `const_uchar_ptr` | — |
+| `ctx_` | `@const_crypto_aead_aes256gcm_state` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt_detached_afternm ( unsigned char * m , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * mac , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const crypto_aead_aes256gcm_state * ctx_ ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 , 8 , 9 ) ) )
@@ -782,7 +830,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt_detached_afternm ( unsigned char
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aes256gcm_decrypt_detached_afternm`](../crypto.lm2#L4105):**
+**Call shape [`crypto_aead_aes256gcm_decrypt_detached_afternm`](../crypto.lm2#L5490):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached_afternm(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_ctx_)
@@ -802,15 +850,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the ciphertext followed by the authentication tag. |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the total ciphertext-and-tag byte count. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aes256gcm_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_aes256gcm_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the ciphertext followed by the authentication tag. |
+| `clen_p` | `@ulonglong` | [out] Optional output pointer for the total ciphertext-and-tag byte count. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `nsec` | `const_uchar_ptr` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aes256gcm_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_aes256gcm_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt ( unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 8 , 9 ) ) )
@@ -818,7 +868,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt ( unsigned char * c , unsigned l
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aes256gcm_encrypt`](../crypto.lm2#L4316):**
+**Call shape [`crypto_aead_aes256gcm_encrypt`](../crypto.lm2#L5875):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -836,15 +886,17 @@ Source: [crypto_aead_aes256gcm.h:67](https://github.com/michael0xf/LMX/blob/4398
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `ctx_` | `c.lmx_base_libsodium_readonly_crypto_aead_aes256gcm_state_0d6225abd4` | — |
+| `c` | `@uchar` | — |
+| `clen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `ad` | `const_uchar_ptr` | — |
+| `adlen` | `ulonglong` | — |
+| `nsec` | `const_uchar_ptr` | — |
+| `npub` | `const_uchar_ptr` | — |
+| `ctx_` | `@const_crypto_aead_aes256gcm_state` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt_afternm ( unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const crypto_aead_aes256gcm_state * ctx_ ) __attribute__ ( ( nonnull ( 1 , 8 , 9 ) ) )
@@ -852,7 +904,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt_afternm ( unsigned char * c , un
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aes256gcm_encrypt_afternm`](../crypto.lm2#L3368):**
+**Call shape [`crypto_aead_aes256gcm_encrypt_afternm`](../crypto.lm2#L5949):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_encrypt_afternm(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
@@ -872,16 +924,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the ciphertext; the tag is written separately to mac. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the separate authentication tag. Requires crypto_aead_aes256gcm_ABYTES bytes. |
-| `maclen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the generated authentication-tag byte count. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aes256gcm_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_aes256gcm_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the ciphertext; the tag is written separately to mac. |
+| `mac` | `@uchar` | [out] Output buffer for the separate authentication tag. Requires crypto_aead_aes256gcm_ABYTES bytes. |
+| `maclen_p` | `@ulonglong` | [out] Optional output pointer for the generated authentication-tag byte count. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `nsec` | `const_uchar_ptr` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_aes256gcm_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_aes256gcm_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt_detached ( unsigned char * c , unsigned char * mac , unsigned long long * maclen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 9 , 10 ) ) )
@@ -889,7 +943,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt_detached ( unsigned char * c , u
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aes256gcm_encrypt_detached`](../crypto.lm2#L4211):**
+**Call shape [`crypto_aead_aes256gcm_encrypt_detached`](../crypto.lm2#L5729):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -907,16 +961,18 @@ Source: [crypto_aead_aes256gcm.h:91](https://github.com/michael0xf/LMX/blob/4398
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `maclen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `ctx_` | `c.lmx_base_libsodium_readonly_crypto_aead_aes256gcm_state_0d6225abd4` | — |
+| `c` | `@uchar` | — |
+| `mac` | `@uchar` | — |
+| `maclen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `ad` | `const_uchar_ptr` | — |
+| `adlen` | `ulonglong` | — |
+| `nsec` | `const_uchar_ptr` | — |
+| `npub` | `const_uchar_ptr` | — |
+| `ctx_` | `@const_crypto_aead_aes256gcm_state` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt_detached_afternm ( unsigned char * c , unsigned char * mac , unsigned long long * maclen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const crypto_aead_aes256gcm_state * ctx_ ) __attribute__ ( ( nonnull ( 1 , 2 , 9 , 10 ) ) )
@@ -924,7 +980,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt_detached_afternm ( unsigned char
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aes256gcm_encrypt_detached_afternm`](../crypto.lm2#L3396):**
+**Call shape [`crypto_aead_aes256gcm_encrypt_detached_afternm`](../crypto.lm2#L5814):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached_afternm(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
@@ -944,13 +1000,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_is_available ( void )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_aes256gcm_is_available`](../crypto.lm2#L6196):**
+**Call shape [`crypto_aead_aes256gcm_is_available`](../crypto.lm2#L7092):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_is_available()
@@ -970,13 +1028,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aes256gcm_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_aes256gcm_keybytes`](../crypto.lm2#L6289):**
+**Call shape [`crypto_aead_aes256gcm_keybytes`](../crypto.lm2#L7185):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_keybytes()
@@ -996,7 +1056,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_aead_aes256gcm_KEYBYTES_ba1f5bb2d8` | [out] Output buffer for the randomly generated secret key. Requires crypto_aead_aes256gcm_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_aead_aes256gcm_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_aead_aes256gcm_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_aead_aes256gcm_keygen ( unsigned char k [ crypto_aead_aes256gcm_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -1004,7 +1064,7 @@ SODIUM_EXPORT void crypto_aead_aes256gcm_keygen ( unsigned char k [ crypto_aead_
 
 **Native result:** `void`.
 
-**Call shape [`crypto_aead_aes256gcm_keygen`](../crypto.lm2#L1902):**
+**Call shape [`crypto_aead_aes256gcm_keygen`](../crypto.lm2#L9126):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_keygen(input_k)
@@ -1022,13 +1082,15 @@ Source: [crypto_aead_aes256gcm.h:172](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aes256gcm_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_aes256gcm_messagebytes_max`](../crypto.lm2#L6294):**
+**Call shape [`crypto_aead_aes256gcm_messagebytes_max`](../crypto.lm2#L7190):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_messagebytes_max()
@@ -1048,13 +1110,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aes256gcm_npubbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_aes256gcm_npubbytes`](../crypto.lm2#L6299):**
+**Call shape [`crypto_aead_aes256gcm_npubbytes`](../crypto.lm2#L7195):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_npubbytes()
@@ -1074,13 +1138,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aes256gcm_nsecbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_aes256gcm_nsecbytes`](../crypto.lm2#L6304):**
+**Call shape [`crypto_aead_aes256gcm_nsecbytes`](../crypto.lm2#L7200):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_nsecbytes()
@@ -1100,13 +1166,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aes256gcm_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_aes256gcm_statebytes`](../crypto.lm2#L6309):**
+**Call shape [`crypto_aead_aes256gcm_statebytes`](../crypto.lm2#L7205):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_statebytes()
@@ -1126,13 +1194,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_abytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_chacha20poly1305_abytes`](../crypto.lm2#L6314):**
+**Call shape [`crypto_aead_chacha20poly1305_abytes`](../crypto.lm2#L7210):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_abytes()
@@ -1152,15 +1222,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the recovered plaintext byte count. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext followed by the authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of input bytes in c, including the appended authentication tag. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `mlen_p` | `@ulonglong` | [out] Optional output pointer for the recovered plaintext byte count. |
+| `nsec` | `@uchar` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext followed by the authentication tag. |
+| `clen` | `ulonglong` | [in] Number of input bytes in c, including the appended authentication tag. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_decrypt ( unsigned char * m , unsigned long long * mlen_p , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 4 , 8 , 9 ) ) )
@@ -1168,7 +1240,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_decrypt ( unsigned char * m , uns
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_chacha20poly1305_decrypt`](../crypto.lm2#L3815):**
+**Call shape [`crypto_aead_chacha20poly1305_decrypt`](../crypto.lm2#L6145):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
@@ -1186,15 +1258,17 @@ Source: [crypto_aead_chacha20poly1305.h:128](https://github.com/michael0xf/LMX/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext; its authentication tag is supplied separately. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of ciphertext bytes, excluding the separately supplied tag. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Separate authentication tag to verify. Requires crypto_aead_chacha20poly1305_ABYTES bytes. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `nsec` | `@uchar` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext; its authentication tag is supplied separately. |
+| `clen` | `ulonglong` | [in] Number of ciphertext bytes, excluding the separately supplied tag. |
+| `mac` | `const_uchar_ptr` | [in] Separate authentication tag to verify. Requires crypto_aead_chacha20poly1305_ABYTES bytes. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_decrypt_detached ( unsigned char * m , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * mac , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 , 8 , 9 ) ) )
@@ -1202,7 +1276,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_decrypt_detached ( unsigned char 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_chacha20poly1305_decrypt_detached`](../crypto.lm2#L4053):**
+**Call shape [`crypto_aead_chacha20poly1305_decrypt_detached`](../crypto.lm2#L5626):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
@@ -1220,15 +1294,17 @@ Source: [crypto_aead_chacha20poly1305.h:153](https://github.com/michael0xf/LMX/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the ciphertext followed by the authentication tag. |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the total ciphertext-and-tag byte count. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the ciphertext followed by the authentication tag. |
+| `clen_p` | `@ulonglong` | [out] Optional output pointer for the total ciphertext-and-tag byte count. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `nsec` | `const_uchar_ptr` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_encrypt ( unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 8 , 9 ) ) )
@@ -1236,7 +1312,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_encrypt ( unsigned char * c , uns
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_chacha20poly1305_encrypt`](../crypto.lm2#L4329):**
+**Call shape [`crypto_aead_chacha20poly1305_encrypt`](../crypto.lm2#L5891):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -1254,16 +1330,18 @@ Source: [crypto_aead_chacha20poly1305.h:116](https://github.com/michael0xf/LMX/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the ciphertext; the tag is written separately to mac. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the separate authentication tag. Requires crypto_aead_chacha20poly1305_ABYTES bytes. |
-| `maclen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the generated authentication-tag byte count. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the ciphertext; the tag is written separately to mac. |
+| `mac` | `@uchar` | [out] Output buffer for the separate authentication tag. Requires crypto_aead_chacha20poly1305_ABYTES bytes. |
+| `maclen_p` | `@ulonglong` | [out] Optional output pointer for the generated authentication-tag byte count. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `nsec` | `const_uchar_ptr` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_encrypt_detached ( unsigned char * c , unsigned char * mac , unsigned long long * maclen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 9 , 10 ) ) )
@@ -1271,7 +1349,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_encrypt_detached ( unsigned char 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_chacha20poly1305_encrypt_detached`](../crypto.lm2#L4225):**
+**Call shape [`crypto_aead_chacha20poly1305_encrypt_detached`](../crypto.lm2#L5748):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -1289,13 +1367,15 @@ Source: [crypto_aead_chacha20poly1305.h:140](https://github.com/michael0xf/LMX/b
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_abytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_chacha20poly1305_ietf_abytes`](../crypto.lm2#L6319):**
+**Call shape [`crypto_aead_chacha20poly1305_ietf_abytes`](../crypto.lm2#L7215):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_abytes()
@@ -1315,15 +1395,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the recovered plaintext byte count. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext followed by the authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of input bytes in c, including the appended authentication tag. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `mlen_p` | `@ulonglong` | [out] Optional output pointer for the recovered plaintext byte count. |
+| `nsec` | `@uchar` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext followed by the authentication tag. |
+| `clen` | `ulonglong` | [in] Number of input bytes in c, including the appended authentication tag. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_decrypt ( unsigned char * m , unsigned long long * mlen_p , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 4 , 8 , 9 ) ) )
@@ -1331,7 +1413,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_decrypt ( unsigned char * m 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_chacha20poly1305_ietf_decrypt`](../crypto.lm2#L3828):**
+**Call shape [`crypto_aead_chacha20poly1305_ietf_decrypt`](../crypto.lm2#L6160):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
@@ -1349,15 +1431,17 @@ Source: [crypto_aead_chacha20poly1305.h:52](https://github.com/michael0xf/LMX/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext; its authentication tag is supplied separately. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of ciphertext bytes, excluding the separately supplied tag. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Separate authentication tag to verify. Requires crypto_aead_chacha20poly1305_ietf_ABYTES bytes. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `nsec` | `@uchar` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext; its authentication tag is supplied separately. |
+| `clen` | `ulonglong` | [in] Number of ciphertext bytes, excluding the separately supplied tag. |
+| `mac` | `const_uchar_ptr` | [in] Separate authentication tag to verify. Requires crypto_aead_chacha20poly1305_ietf_ABYTES bytes. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_decrypt_detached ( unsigned char * m , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * mac , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 , 8 , 9 ) ) )
@@ -1365,7 +1449,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_decrypt_detached ( unsigned 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_chacha20poly1305_ietf_decrypt_detached`](../crypto.lm2#L4066):**
+**Call shape [`crypto_aead_chacha20poly1305_ietf_decrypt_detached`](../crypto.lm2#L5642):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
@@ -1383,15 +1467,17 @@ Source: [crypto_aead_chacha20poly1305.h:77](https://github.com/michael0xf/LMX/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the ciphertext followed by the authentication tag. |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the total ciphertext-and-tag byte count. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the ciphertext followed by the authentication tag. |
+| `clen_p` | `@ulonglong` | [out] Optional output pointer for the total ciphertext-and-tag byte count. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `nsec` | `const_uchar_ptr` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_encrypt ( unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 8 , 9 ) ) )
@@ -1399,7 +1485,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_encrypt ( unsigned char * c 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_chacha20poly1305_ietf_encrypt`](../crypto.lm2#L4342):**
+**Call shape [`crypto_aead_chacha20poly1305_ietf_encrypt`](../crypto.lm2#L5907):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -1417,16 +1503,18 @@ Source: [crypto_aead_chacha20poly1305.h:40](https://github.com/michael0xf/LMX/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the ciphertext; the tag is written separately to mac. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the separate authentication tag. Requires crypto_aead_chacha20poly1305_ietf_ABYTES bytes. |
-| `maclen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the generated authentication-tag byte count. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the ciphertext; the tag is written separately to mac. |
+| `mac` | `@uchar` | [out] Output buffer for the separate authentication tag. Requires crypto_aead_chacha20poly1305_ietf_ABYTES bytes. |
+| `maclen_p` | `@ulonglong` | [out] Optional output pointer for the generated authentication-tag byte count. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `nsec` | `const_uchar_ptr` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_encrypt_detached ( unsigned char * c , unsigned char * mac , unsigned long long * maclen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 9 , 10 ) ) )
@@ -1434,7 +1522,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_encrypt_detached ( unsigned 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_chacha20poly1305_ietf_encrypt_detached`](../crypto.lm2#L4239):**
+**Call shape [`crypto_aead_chacha20poly1305_ietf_encrypt_detached`](../crypto.lm2#L5767):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -1452,6 +1540,8 @@ Source: [crypto_aead_chacha20poly1305.h:64](https://github.com/michael0xf/LMX/bl
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_keybytes ( void )
 ```
@@ -1460,7 +1550,7 @@ SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_keybytes ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_chacha20poly1305_ietf_keybytes`](../crypto.lm2#L6325):**
+**Call shape [`crypto_aead_chacha20poly1305_ietf_keybytes`](../crypto.lm2#L7221):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keybytes()
@@ -1478,7 +1568,7 @@ Source: [crypto_aead_chacha20poly1305.h:14](https://github.com/michael0xf/LMX/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_aead_chacha20poly1305_ietf__dd6e575922` | [out] Output buffer for the randomly generated secret key. Requires crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_aead_chacha20poly1305_ietf_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_aead_chacha20poly1305_ietf_keygen ( unsigned char k [ crypto_aead_chacha20poly1305_ietf_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -1486,7 +1576,7 @@ SODIUM_EXPORT void crypto_aead_chacha20poly1305_ietf_keygen ( unsigned char k [ 
 
 **Native result:** `void`.
 
-**Call shape [`crypto_aead_chacha20poly1305_ietf_keygen`](../crypto.lm2#L1920):**
+**Call shape [`crypto_aead_chacha20poly1305_ietf_keygen`](../crypto.lm2#L9166):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keygen(input_k)
@@ -1504,13 +1594,15 @@ Source: [crypto_aead_chacha20poly1305.h:89](https://github.com/michael0xf/LMX/bl
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_chacha20poly1305_ietf_messagebytes_max`](../crypto.lm2#L6330):**
+**Call shape [`crypto_aead_chacha20poly1305_ietf_messagebytes_max`](../crypto.lm2#L7226):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_messagebytes_max()
@@ -1530,13 +1622,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_npubbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_chacha20poly1305_ietf_npubbytes`](../crypto.lm2#L6335):**
+**Call shape [`crypto_aead_chacha20poly1305_ietf_npubbytes`](../crypto.lm2#L7231):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_npubbytes()
@@ -1556,13 +1650,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_nsecbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_chacha20poly1305_ietf_nsecbytes`](../crypto.lm2#L6340):**
+**Call shape [`crypto_aead_chacha20poly1305_ietf_nsecbytes`](../crypto.lm2#L7236):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_nsecbytes()
@@ -1582,6 +1678,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_keybytes ( void )
 ```
@@ -1590,7 +1688,7 @@ SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_keybytes ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_chacha20poly1305_keybytes`](../crypto.lm2#L6346):**
+**Call shape [`crypto_aead_chacha20poly1305_keybytes`](../crypto.lm2#L7242):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
@@ -1608,7 +1706,7 @@ Source: [crypto_aead_chacha20poly1305.h:92](https://github.com/michael0xf/LMX/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_aead_chacha20poly1305_KEYBY_a203832fc7` | [out] Output buffer for the randomly generated secret key. Requires crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_aead_chacha20poly1305_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_aead_chacha20poly1305_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_aead_chacha20poly1305_keygen ( unsigned char k [ crypto_aead_chacha20poly1305_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -1616,7 +1714,7 @@ SODIUM_EXPORT void crypto_aead_chacha20poly1305_keygen ( unsigned char k [ crypt
 
 **Native result:** `void`.
 
-**Call shape [`crypto_aead_chacha20poly1305_keygen`](../crypto.lm2#L1911):**
+**Call shape [`crypto_aead_chacha20poly1305_keygen`](../crypto.lm2#L9146):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_keygen(input_k)
@@ -1634,13 +1732,15 @@ Source: [crypto_aead_chacha20poly1305.h:165](https://github.com/michael0xf/LMX/b
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_chacha20poly1305_messagebytes_max`](../crypto.lm2#L6351):**
+**Call shape [`crypto_aead_chacha20poly1305_messagebytes_max`](../crypto.lm2#L7247):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_messagebytes_max()
@@ -1660,13 +1760,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_npubbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_chacha20poly1305_npubbytes`](../crypto.lm2#L6356):**
+**Call shape [`crypto_aead_chacha20poly1305_npubbytes`](../crypto.lm2#L7252):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_npubbytes()
@@ -1686,13 +1788,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_nsecbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_chacha20poly1305_nsecbytes`](../crypto.lm2#L6361):**
+**Call shape [`crypto_aead_chacha20poly1305_nsecbytes`](../crypto.lm2#L7257):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_nsecbytes()
@@ -1712,13 +1816,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_xchacha20poly1305_ietf_abytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_xchacha20poly1305_ietf_abytes`](../crypto.lm2#L6366):**
+**Call shape [`crypto_aead_xchacha20poly1305_ietf_abytes`](../crypto.lm2#L7262):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_abytes()
@@ -1738,15 +1844,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the recovered plaintext byte count. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext followed by the authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of input bytes in c, including the appended authentication tag. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `mlen_p` | `@ulonglong` | [out] Optional output pointer for the recovered plaintext byte count. |
+| `nsec` | `@uchar` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext followed by the authentication tag. |
+| `clen` | `ulonglong` | [in] Number of input bytes in c, including the appended authentication tag. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_decrypt ( unsigned char * m , unsigned long long * mlen_p , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 4 , 8 , 9 ) ) )
@@ -1754,7 +1862,7 @@ SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_decrypt ( unsigned char * m
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_xchacha20poly1305_ietf_decrypt`](../crypto.lm2#L3841):**
+**Call shape [`crypto_aead_xchacha20poly1305_ietf_decrypt`](../crypto.lm2#L6175):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
@@ -1772,15 +1880,17 @@ Source: [crypto_aead_xchacha20poly1305.h:48](https://github.com/michael0xf/LMX/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext; its authentication tag is supplied separately. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of ciphertext bytes, excluding the separately supplied tag. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Separate authentication tag to verify. Requires crypto_aead_xchacha20poly1305_ietf_ABYTES bytes. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `nsec` | `@uchar` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext; its authentication tag is supplied separately. |
+| `clen` | `ulonglong` | [in] Number of ciphertext bytes, excluding the separately supplied tag. |
+| `mac` | `const_uchar_ptr` | [in] Separate authentication tag to verify. Requires crypto_aead_xchacha20poly1305_ietf_ABYTES bytes. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_decrypt_detached ( unsigned char * m , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * mac , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 , 8 , 9 ) ) )
@@ -1788,7 +1898,7 @@ SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_decrypt_detached ( unsigned
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_xchacha20poly1305_ietf_decrypt_detached`](../crypto.lm2#L4079):**
+**Call shape [`crypto_aead_xchacha20poly1305_ietf_decrypt_detached`](../crypto.lm2#L5658):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
@@ -1806,15 +1916,17 @@ Source: [crypto_aead_xchacha20poly1305.h:73](https://github.com/michael0xf/LMX/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the ciphertext followed by the authentication tag. |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the total ciphertext-and-tag byte count. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the ciphertext followed by the authentication tag. |
+| `clen_p` | `@ulonglong` | [out] Optional output pointer for the total ciphertext-and-tag byte count. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `nsec` | `const_uchar_ptr` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_encrypt ( unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 8 , 9 ) ) )
@@ -1822,7 +1934,7 @@ SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_encrypt ( unsigned char * c
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_xchacha20poly1305_ietf_encrypt`](../crypto.lm2#L4355):**
+**Call shape [`crypto_aead_xchacha20poly1305_ietf_encrypt`](../crypto.lm2#L5923):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -1840,16 +1952,18 @@ Source: [crypto_aead_xchacha20poly1305.h:36](https://github.com/michael0xf/LMX/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the ciphertext; the tag is written separately to mac. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the separate authentication tag. Requires crypto_aead_xchacha20poly1305_ietf_ABYTES bytes. |
-| `maclen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Optional output pointer for the generated authentication-tag byte count. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Additional data to authenticate without encrypting it. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of additional-data bytes in ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the ciphertext; the tag is written separately to mac. |
+| `mac` | `@uchar` | [out] Output buffer for the separate authentication tag. Requires crypto_aead_xchacha20poly1305_ietf_ABYTES bytes. |
+| `maclen_p` | `@ulonglong` | [out] Optional output pointer for the generated authentication-tag byte count. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `ad` | `const_uchar_ptr` | [in] Additional data to authenticate without encrypting it. |
+| `adlen` | `ulonglong` | [in] Number of additional-data bytes in ad. |
+| `nsec` | `const_uchar_ptr` | Unused secret-nonce parameter; this implementation ignores it and it may be NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce used for this authenticated-encryption operation. Requires crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_encrypt_detached ( unsigned char * c , unsigned char * mac , unsigned long long * maclen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 9 , 10 ) ) )
@@ -1857,7 +1971,7 @@ SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_encrypt_detached ( unsigned
 
 **Native result:** `int`.
 
-**Call shape [`crypto_aead_xchacha20poly1305_ietf_encrypt_detached`](../crypto.lm2#L4253):**
+**Call shape [`crypto_aead_xchacha20poly1305_ietf_encrypt_detached`](../crypto.lm2#L5786):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -1875,13 +1989,15 @@ Source: [crypto_aead_xchacha20poly1305.h:60](https://github.com/michael0xf/LMX/b
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_xchacha20poly1305_ietf_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_xchacha20poly1305_ietf_keybytes`](../crypto.lm2#L6371):**
+**Call shape [`crypto_aead_xchacha20poly1305_ietf_keybytes`](../crypto.lm2#L7267):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keybytes()
@@ -1901,7 +2017,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_aead_xchacha20poly1305_ietf_ba18b0a38b` | [out] Output buffer for the randomly generated secret key. Requires crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_aead_xchacha20poly1305_ietf_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_aead_xchacha20poly1305_ietf_keygen ( unsigned char k [ crypto_aead_xchacha20poly1305_ietf_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -1909,7 +2025,7 @@ SODIUM_EXPORT void crypto_aead_xchacha20poly1305_ietf_keygen ( unsigned char k [
 
 **Native result:** `void`.
 
-**Call shape [`crypto_aead_xchacha20poly1305_ietf_keygen`](../crypto.lm2#L1929):**
+**Call shape [`crypto_aead_xchacha20poly1305_ietf_keygen`](../crypto.lm2#L9186):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keygen(input_k)
@@ -1927,13 +2043,15 @@ Source: [crypto_aead_xchacha20poly1305.h:85](https://github.com/michael0xf/LMX/b
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_xchacha20poly1305_ietf_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_xchacha20poly1305_ietf_messagebytes_max`](../crypto.lm2#L6376):**
+**Call shape [`crypto_aead_xchacha20poly1305_ietf_messagebytes_max`](../crypto.lm2#L7272):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_messagebytes_max()
@@ -1953,13 +2071,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_xchacha20poly1305_ietf_npubbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_xchacha20poly1305_ietf_npubbytes`](../crypto.lm2#L6381):**
+**Call shape [`crypto_aead_xchacha20poly1305_ietf_npubbytes`](../crypto.lm2#L7277):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_npubbytes()
@@ -1979,13 +2099,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_xchacha20poly1305_ietf_nsecbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_aead_xchacha20poly1305_ietf_nsecbytes`](../crypto.lm2#L6386):**
+**Call shape [`crypto_aead_xchacha20poly1305_ietf_nsecbytes`](../crypto.lm2#L7282):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_nsecbytes()
@@ -2005,10 +2127,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag. Requires crypto_auth_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_auth_KEYBYTES bytes. |
+| `out` | `@uchar` | [out] Output buffer for the authentication tag. Requires crypto_auth_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_auth_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -2016,7 +2140,7 @@ SODIUM_EXPORT int crypto_auth ( unsigned char * out , const unsigned char * in ,
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth`](../crypto.lm2#L3666):**
+**Call shape [`crypto_auth`](../crypto.lm2#L4769):**
 
 ```lm2
 crypto\libsodium\crypto_auth(input_out input_in input_inlen input_k)
@@ -2034,13 +2158,15 @@ Source: [crypto_auth.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_auth_bytes`](../crypto.lm2#L6391):**
+**Call shape [`crypto_auth_bytes`](../crypto.lm2#L7287):**
 
 ```lm2
 crypto\libsodium\crypto_auth_bytes()
@@ -2060,10 +2186,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag. Requires crypto_auth_hmacsha256_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_auth_hmacsha256_KEYBYTES bytes. |
+| `out` | `@uchar` | [out] Output buffer for the authentication tag. Requires crypto_auth_hmacsha256_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_auth_hmacsha256_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha256 ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -2071,7 +2199,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha256 ( unsigned char * out , const unsigned 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_hmacsha256`](../crypto.lm2#L3674):**
+**Call shape [`crypto_auth_hmacsha256`](../crypto.lm2#L4779):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256(input_out input_in input_inlen input_k)
@@ -2089,13 +2217,15 @@ Source: [crypto_auth_hmacsha256.h:24](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha256_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_auth_hmacsha256_bytes`](../crypto.lm2#L6396):**
+**Call shape [`crypto_auth_hmacsha256_bytes`](../crypto.lm2#L7292):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_bytes()
@@ -2115,8 +2245,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha256_state` | [inout] Incremental authentication state finalized to produce the tag. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag. Requires crypto_auth_hmacsha256_BYTES bytes. |
+| `state` | `@crypto_auth_hmacsha256_state` | [inout] Incremental authentication state finalized to produce the tag. |
+| `out` | `@uchar` | [out] Output buffer for the authentication tag. Requires crypto_auth_hmacsha256_BYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha256_final ( crypto_auth_hmacsha256_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
@@ -2124,7 +2256,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha256_final ( crypto_auth_hmacsha256_state * 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_hmacsha256_final`](../crypto.lm2#L5152):**
+**Call shape [`crypto_auth_hmacsha256_final`](../crypto.lm2#L3316):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_final(input_state input_out)
@@ -2142,9 +2274,11 @@ Source: [crypto_auth_hmacsha256.h:58](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha256_state` | [out] State object initialized for a new incremental authentication calculation. |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key bytes used to initialize the authentication state. |
+| `state` | `@crypto_auth_hmacsha256_state` | [out] State object initialized for a new incremental authentication calculation. |
+| `key` | `const_uchar_ptr` | [in] Secret key bytes used to initialize the authentication state. |
 | `keylen` | `size_t` | [in] Number of bytes in key. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha256_init ( crypto_auth_hmacsha256_state * state , const unsigned char * key , size_t keylen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -2152,7 +2286,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha256_init ( crypto_auth_hmacsha256_state * s
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_hmacsha256_init`](../crypto.lm2#L5126):**
+**Call shape [`crypto_auth_hmacsha256_init`](../crypto.lm2#L3288):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_init(input_state input_key input_keylen)
@@ -2170,13 +2304,15 @@ Source: [crypto_auth_hmacsha256.h:47](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha256_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_auth_hmacsha256_keybytes`](../crypto.lm2#L6401):**
+**Call shape [`crypto_auth_hmacsha256_keybytes`](../crypto.lm2#L7297):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_keybytes()
@@ -2196,7 +2332,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_auth_hmacsha256_KEYBYTES_acd4aee9d5` | [out] Output buffer for the randomly generated secret key. Requires crypto_auth_hmacsha256_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_auth_hmacsha256_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_auth_hmacsha256_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_auth_hmacsha256_keygen ( unsigned char k [ crypto_auth_hmacsha256_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -2204,7 +2340,7 @@ SODIUM_EXPORT void crypto_auth_hmacsha256_keygen ( unsigned char k [ crypto_auth
 
 **Native result:** `void`.
 
-**Call shape [`crypto_auth_hmacsha256_keygen`](../crypto.lm2#L1947):**
+**Call shape [`crypto_auth_hmacsha256_keygen`](../crypto.lm2#L9226):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_keygen(input_k)
@@ -2222,13 +2358,15 @@ Source: [crypto_auth_hmacsha256.h:63](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha256_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_auth_hmacsha256_statebytes`](../crypto.lm2#L6406):**
+**Call shape [`crypto_auth_hmacsha256_statebytes`](../crypto.lm2#L7302):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_statebytes()
@@ -2248,9 +2386,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha256_state` | [inout] Incremental calculation state updated with the next message bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
+| `state` | `@crypto_auth_hmacsha256_state` | [inout] Incremental calculation state updated with the next message bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha256_update ( crypto_auth_hmacsha256_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -2258,7 +2398,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha256_update ( crypto_auth_hmacsha256_state *
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_hmacsha256_update`](../crypto.lm2#L5140):**
+**Call shape [`crypto_auth_hmacsha256_update`](../crypto.lm2#L3303):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_update(input_state input_in input_inlen)
@@ -2276,10 +2416,12 @@ Source: [crypto_auth_hmacsha256.h:52](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Expected authentication tag to compare with the tag calculated from the message. Requires crypto_auth_hmacsha256_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_auth_hmacsha256_KEYBYTES bytes. |
+| `h` | `const_uchar_ptr` | [in] Expected authentication tag to compare with the tag calculated from the message. Requires crypto_auth_hmacsha256_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_auth_hmacsha256_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha256_verify ( const unsigned char * h , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -2287,7 +2429,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha256_verify ( const unsigned char * h , cons
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_hmacsha256_verify`](../crypto.lm2#L2451):**
+**Call shape [`crypto_auth_hmacsha256_verify`](../crypto.lm2#L3117):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_verify(input_h input_in input_inlen input_k)
@@ -2305,10 +2447,12 @@ Source: [crypto_auth_hmacsha256.h:30](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag. Requires crypto_auth_hmacsha512_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_auth_hmacsha512_KEYBYTES bytes. |
+| `out` | `@uchar` | [out] Output buffer for the authentication tag. Requires crypto_auth_hmacsha512_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_auth_hmacsha512_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512 ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -2316,7 +2460,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512 ( unsigned char * out , const unsigned 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_hmacsha512`](../crypto.lm2#L3682):**
+**Call shape [`crypto_auth_hmacsha512`](../crypto.lm2#L4789):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512(input_out input_in input_inlen input_k)
@@ -2334,10 +2478,12 @@ Source: [crypto_auth_hmacsha512.h:24](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag. Requires crypto_auth_hmacsha512256_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_auth_hmacsha512256_KEYBYTES bytes. |
+| `out` | `@uchar` | [out] Output buffer for the authentication tag. Requires crypto_auth_hmacsha512256_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_auth_hmacsha512256_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512256 ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -2345,7 +2491,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512256 ( unsigned char * out , const unsign
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_hmacsha512256`](../crypto.lm2#L3690):**
+**Call shape [`crypto_auth_hmacsha512256`](../crypto.lm2#L4799):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256(input_out input_in input_inlen input_k)
@@ -2363,13 +2509,15 @@ Source: [crypto_auth_hmacsha512256.h:24](https://github.com/michael0xf/LMX/blob/
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha512256_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_auth_hmacsha512256_bytes`](../crypto.lm2#L6411):**
+**Call shape [`crypto_auth_hmacsha512256_bytes`](../crypto.lm2#L7307):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_bytes()
@@ -2389,8 +2537,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha512256_state` | [inout] Incremental authentication state finalized to produce the tag. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag. Requires crypto_auth_hmacsha512256_BYTES bytes. |
+| `state` | `@crypto_auth_hmacsha512256_state` | [inout] Incremental authentication state finalized to produce the tag. |
+| `out` | `@uchar` | [out] Output buffer for the authentication tag. Requires crypto_auth_hmacsha512256_BYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512256_final ( crypto_auth_hmacsha512256_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
@@ -2398,7 +2548,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512256_final ( crypto_auth_hmacsha512256_st
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_hmacsha512256_final`](../crypto.lm2#L5192):**
+**Call shape [`crypto_auth_hmacsha512256_final`](../crypto.lm2#L3360):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_final(input_state input_out)
@@ -2416,9 +2566,11 @@ Source: [crypto_auth_hmacsha512256.h:54](https://github.com/michael0xf/LMX/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha512256_state` | [out] State object initialized for a new incremental authentication calculation. |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key bytes used to initialize the authentication state. |
+| `state` | `@crypto_auth_hmacsha512256_state` | [out] State object initialized for a new incremental authentication calculation. |
+| `key` | `const_uchar_ptr` | [in] Secret key bytes used to initialize the authentication state. |
 | `keylen` | `size_t` | [in] Number of bytes in key. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512256_init ( crypto_auth_hmacsha512256_state * state , const unsigned char * key , size_t keylen ) __attribute__ ( ( nonnull ) )
@@ -2426,7 +2578,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512256_init ( crypto_auth_hmacsha512256_sta
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_hmacsha512256_init`](../crypto.lm2#L5166):**
+**Call shape [`crypto_auth_hmacsha512256_init`](../crypto.lm2#L3331):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_init(input_state input_key input_keylen)
@@ -2444,13 +2596,15 @@ Source: [crypto_auth_hmacsha512256.h:44](https://github.com/michael0xf/LMX/blob/
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha512256_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_auth_hmacsha512256_keybytes`](../crypto.lm2#L6416):**
+**Call shape [`crypto_auth_hmacsha512256_keybytes`](../crypto.lm2#L7312):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_keybytes()
@@ -2470,7 +2624,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_auth_hmacsha512256_KEYBYTES_feacfdeb76` | [out] Output buffer for the randomly generated secret key. Requires crypto_auth_hmacsha512256_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_auth_hmacsha512256_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_auth_hmacsha512256_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_auth_hmacsha512256_keygen ( unsigned char k [ crypto_auth_hmacsha512256_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -2478,7 +2632,7 @@ SODIUM_EXPORT void crypto_auth_hmacsha512256_keygen ( unsigned char k [ crypto_a
 
 **Native result:** `void`.
 
-**Call shape [`crypto_auth_hmacsha512256_keygen`](../crypto.lm2#L1956):**
+**Call shape [`crypto_auth_hmacsha512256_keygen`](../crypto.lm2#L9246):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_keygen(input_k)
@@ -2496,13 +2650,15 @@ Source: [crypto_auth_hmacsha512256.h:58](https://github.com/michael0xf/LMX/blob/
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha512256_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_auth_hmacsha512256_statebytes`](../crypto.lm2#L6421):**
+**Call shape [`crypto_auth_hmacsha512256_statebytes`](../crypto.lm2#L7317):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_statebytes()
@@ -2522,9 +2678,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha512256_state` | [inout] Incremental calculation state updated with the next message bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
+| `state` | `@crypto_auth_hmacsha512256_state` | [inout] Incremental calculation state updated with the next message bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512256_update ( crypto_auth_hmacsha512256_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -2532,7 +2690,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512256_update ( crypto_auth_hmacsha512256_s
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_hmacsha512256_update`](../crypto.lm2#L5180):**
+**Call shape [`crypto_auth_hmacsha512256_update`](../crypto.lm2#L3346):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_update(input_state input_in input_inlen)
@@ -2550,10 +2708,12 @@ Source: [crypto_auth_hmacsha512256.h:49](https://github.com/michael0xf/LMX/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Expected authentication tag to compare with the tag calculated from the message. Requires crypto_auth_hmacsha512256_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_auth_hmacsha512256_KEYBYTES bytes. |
+| `h` | `const_uchar_ptr` | [in] Expected authentication tag to compare with the tag calculated from the message. Requires crypto_auth_hmacsha512256_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_auth_hmacsha512256_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512256_verify ( const unsigned char * h , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -2561,7 +2721,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512256_verify ( const unsigned char * h , c
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_hmacsha512256_verify`](../crypto.lm2#L2459):**
+**Call shape [`crypto_auth_hmacsha512256_verify`](../crypto.lm2#L3127):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_verify(input_h input_in input_inlen input_k)
@@ -2579,13 +2739,15 @@ Source: [crypto_auth_hmacsha512256.h:30](https://github.com/michael0xf/LMX/blob/
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha512_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_auth_hmacsha512_bytes`](../crypto.lm2#L6426):**
+**Call shape [`crypto_auth_hmacsha512_bytes`](../crypto.lm2#L7322):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_bytes()
@@ -2605,8 +2767,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha512_state` | [inout] Incremental authentication state finalized to produce the tag. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag. Requires crypto_auth_hmacsha512_BYTES bytes. |
+| `state` | `@crypto_auth_hmacsha512_state` | [inout] Incremental authentication state finalized to produce the tag. |
+| `out` | `@uchar` | [out] Output buffer for the authentication tag. Requires crypto_auth_hmacsha512_BYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512_final ( crypto_auth_hmacsha512_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
@@ -2614,7 +2778,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512_final ( crypto_auth_hmacsha512_state * 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_hmacsha512_final`](../crypto.lm2#L5232):**
+**Call shape [`crypto_auth_hmacsha512_final`](../crypto.lm2#L3403):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_final(input_state input_out)
@@ -2632,9 +2796,11 @@ Source: [crypto_auth_hmacsha512.h:57](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha512_state` | [out] State object initialized for a new incremental authentication calculation. |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key bytes used to initialize the authentication state. |
+| `state` | `@crypto_auth_hmacsha512_state` | [out] State object initialized for a new incremental authentication calculation. |
+| `key` | `const_uchar_ptr` | [in] Secret key bytes used to initialize the authentication state. |
 | `keylen` | `size_t` | [in] Number of bytes in key. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512_init ( crypto_auth_hmacsha512_state * state , const unsigned char * key , size_t keylen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -2642,7 +2808,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512_init ( crypto_auth_hmacsha512_state * s
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_hmacsha512_init`](../crypto.lm2#L5206):**
+**Call shape [`crypto_auth_hmacsha512_init`](../crypto.lm2#L3375):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_init(input_state input_key input_keylen)
@@ -2660,13 +2826,15 @@ Source: [crypto_auth_hmacsha512.h:47](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha512_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_auth_hmacsha512_keybytes`](../crypto.lm2#L6431):**
+**Call shape [`crypto_auth_hmacsha512_keybytes`](../crypto.lm2#L7327):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_keybytes()
@@ -2686,7 +2854,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_auth_hmacsha512_KEYBYTES_f47ad1db3c` | [out] Output buffer for the randomly generated secret key. Requires crypto_auth_hmacsha512_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_auth_hmacsha512_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_auth_hmacsha512_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_auth_hmacsha512_keygen ( unsigned char k [ crypto_auth_hmacsha512_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -2694,7 +2862,7 @@ SODIUM_EXPORT void crypto_auth_hmacsha512_keygen ( unsigned char k [ crypto_auth
 
 **Native result:** `void`.
 
-**Call shape [`crypto_auth_hmacsha512_keygen`](../crypto.lm2#L1965):**
+**Call shape [`crypto_auth_hmacsha512_keygen`](../crypto.lm2#L9266):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_keygen(input_k)
@@ -2712,13 +2880,15 @@ Source: [crypto_auth_hmacsha512.h:61](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha512_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_auth_hmacsha512_statebytes`](../crypto.lm2#L6436):**
+**Call shape [`crypto_auth_hmacsha512_statebytes`](../crypto.lm2#L7332):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_statebytes()
@@ -2738,9 +2908,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha512_state` | [inout] Incremental calculation state updated with the next message bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
+| `state` | `@crypto_auth_hmacsha512_state` | [inout] Incremental calculation state updated with the next message bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512_update ( crypto_auth_hmacsha512_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -2748,7 +2920,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512_update ( crypto_auth_hmacsha512_state *
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_hmacsha512_update`](../crypto.lm2#L5220):**
+**Call shape [`crypto_auth_hmacsha512_update`](../crypto.lm2#L3390):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_update(input_state input_in input_inlen)
@@ -2766,10 +2938,12 @@ Source: [crypto_auth_hmacsha512.h:52](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Expected authentication tag to compare with the tag calculated from the message. Requires crypto_auth_hmacsha512_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_auth_hmacsha512_KEYBYTES bytes. |
+| `h` | `const_uchar_ptr` | [in] Expected authentication tag to compare with the tag calculated from the message. Requires crypto_auth_hmacsha512_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_auth_hmacsha512_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512_verify ( const unsigned char * h , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -2777,7 +2951,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512_verify ( const unsigned char * h , cons
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_hmacsha512_verify`](../crypto.lm2#L2467):**
+**Call shape [`crypto_auth_hmacsha512_verify`](../crypto.lm2#L3137):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_verify(input_h input_in input_inlen input_k)
@@ -2795,13 +2969,15 @@ Source: [crypto_auth_hmacsha512.h:30](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_auth_keybytes`](../crypto.lm2#L6441):**
+**Call shape [`crypto_auth_keybytes`](../crypto.lm2#L7337):**
 
 ```lm2
 crypto\libsodium\crypto_auth_keybytes()
@@ -2821,7 +2997,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_auth_KEYBYTES_18a62e6db3` | [out] Output buffer for the randomly generated secret key. Requires crypto_auth_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_auth_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_auth_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_auth_keygen ( unsigned char k [ crypto_auth_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -2829,7 +3005,7 @@ SODIUM_EXPORT void crypto_auth_keygen ( unsigned char k [ crypto_auth_KEYBYTES ]
 
 **Native result:** `void`.
 
-**Call shape [`crypto_auth_keygen`](../crypto.lm2#L1938):**
+**Call shape [`crypto_auth_keygen`](../crypto.lm2#L9206):**
 
 ```lm2
 crypto\libsodium\crypto_auth_keygen(input_k)
@@ -2847,13 +3023,15 @@ Source: [crypto_auth.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_auth_primitive ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_auth_primitive`](../crypto.lm2#L6060):**
+**Call shape [`crypto_auth_primitive`](../crypto.lm2#L6999):**
 
 ```lm2
 crypto\libsodium\crypto_auth_primitive()
@@ -2873,10 +3051,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Expected authentication tag to compare with the tag calculated from the message. Requires crypto_auth_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_auth_KEYBYTES bytes. |
+| `h` | `const_uchar_ptr` | [in] Expected authentication tag to compare with the tag calculated from the message. Requires crypto_auth_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_auth_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_verify ( const unsigned char * h , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -2884,7 +3064,7 @@ SODIUM_EXPORT int crypto_auth_verify ( const unsigned char * h , const unsigned 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_auth_verify`](../crypto.lm2#L2475):**
+**Call shape [`crypto_auth_verify`](../crypto.lm2#L3146):**
 
 ```lm2
 crypto\libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
@@ -2902,12 +3082,14 @@ Source: [crypto_auth.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output padded ciphertext buffer; the leading BOXZEROBYTES bytes are zero, followed by the authentication tag and encrypted data. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext buffer with the required leading ZEROBYTES zero padding. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total byte count of m, including its required leading zero padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Recipient's public key used to encrypt the message. Requires crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Sender's own secret key used to authenticate the message. Requires crypto_box_SECRETKEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output padded ciphertext buffer; the leading BOXZEROBYTES bytes are zero, followed by the authentication tag and encrypted data. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext buffer with the required leading ZEROBYTES zero padding. |
+| `mlen` | `ulonglong` | [in] Total byte count of m, including its required leading zero padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Recipient's public key used to encrypt the message. Requires crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Sender's own secret key used to authenticate the message. Requires crypto_box_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 , 5 , 6 ) ) )
@@ -2915,7 +3097,7 @@ SODIUM_EXPORT int crypto_box ( unsigned char * c , const unsigned char * m , uns
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box`](../crypto.lm2#L2995):**
+**Call shape [`crypto_box`](../crypto.lm2#L4866):**
 
 ```lm2
 crypto\libsodium\crypto_box(input_c input_m input_mlen input_n input_pk input_sk)
@@ -2933,11 +3115,13 @@ Source: [crypto_box.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output padded ciphertext buffer; the leading BOXZEROBYTES bytes are zero, followed by the authentication tag and encrypted data. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext buffer with the required leading ZEROBYTES zero padding. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total byte count of m, including its required leading zero padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_BEFORENMBYTES bytes. |
+| `c` | `@uchar` | [out] Output padded ciphertext buffer; the leading BOXZEROBYTES bytes are zero, followed by the authentication tag and encrypted data. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext buffer with the required leading ZEROBYTES zero padding. |
+| `mlen` | `ulonglong` | [in] Total byte count of m, including its required leading zero padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_BEFORENMBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_afternm ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -2945,7 +3129,7 @@ SODIUM_EXPORT int crypto_box_afternm ( unsigned char * c , const unsigned char *
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_afternm`](../crypto.lm2#L2617):**
+**Call shape [`crypto_box_afternm`](../crypto.lm2#L4988):**
 
 ```lm2
 crypto\libsodium\crypto_box_afternm(input_c input_m input_mlen input_n input_k)
@@ -2963,9 +3147,11 @@ Source: [crypto_box.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the precomputed shared key used by the afternm operations. Requires crypto_box_BEFORENMBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Peer public key used to derive the shared key. Requires crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Own secret key used to derive the shared key. Requires crypto_box_SECRETKEYBYTES bytes. |
+| `k` | `@uchar` | [out] Output buffer for the precomputed shared key used by the afternm operations. Requires crypto_box_BEFORENMBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Peer public key used to derive the shared key. Requires crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Own secret key used to derive the shared key. Requires crypto_box_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_beforenm ( unsigned char * k , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -2973,7 +3159,7 @@ SODIUM_EXPORT int crypto_box_beforenm ( unsigned char * k , const unsigned char 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_beforenm`](../crypto.lm2#L3188):**
+**Call shape [`crypto_box_beforenm`](../crypto.lm2#L4381):**
 
 ```lm2
 crypto\libsodium\crypto_box_beforenm(input_k input_pk input_sk)
@@ -2991,6 +3177,8 @@ Source: [crypto_box.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_beforenmbytes ( void )
 ```
@@ -2999,7 +3187,7 @@ SODIUM_EXPORT size_t crypto_box_beforenmbytes ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_beforenmbytes`](../crypto.lm2#L6447):**
+**Call shape [`crypto_box_beforenmbytes`](../crypto.lm2#L7343):**
 
 ```lm2
 crypto\libsodium\crypto_box_beforenmbytes()
@@ -3017,13 +3205,15 @@ Source: [crypto_box.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_boxzerobytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_boxzerobytes`](../crypto.lm2#L6452):**
+**Call shape [`crypto_box_boxzerobytes`](../crypto.lm2#L7348):**
 
 ```lm2
 crypto\libsodium\crypto_box_boxzerobytes()
@@ -3043,9 +3233,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the precomputed shared key used by the afternm operations. Requires crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Peer public key used to derive the shared key. Requires crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Own secret key used to derive the shared key. Requires crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+| `k` | `@uchar` | [out] Output buffer for the precomputed shared key used by the afternm operations. Requires crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Peer public key used to derive the shared key. Requires crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Own secret key used to derive the shared key. Requires crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_beforenm ( unsigned char * k , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -3055,7 +3247,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_beforenm ( unsigned cha
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_beforenm`](../crypto.lm2#L3196):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_beforenm`](../crypto.lm2#L4392):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenm(input_k input_pk input_sk)
@@ -3073,13 +3265,15 @@ Source: [crypto_box_curve25519xchacha20poly1305.h:94](https://github.com/michael
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_beforenmbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../crypto.lm2#L6457):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../crypto.lm2#L7353):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenmbytes()
@@ -3099,13 +3293,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for ciphertext; the tag is written separately. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the separate authentication tag. Requires crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext bytes to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Recipient's public key used to encrypt the message. Requires crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Sender's own secret key used to authenticate the message. Requires crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for ciphertext; the tag is written separately. |
+| `mac` | `@uchar` | [out] Output buffer for the separate authentication tag. Requires crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext bytes to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Recipient's public key used to encrypt the message. Requires crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Sender's own secret key used to authenticate the message. Requires crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_detached ( unsigned char * c , unsigned char * mac , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 2 , 5 , 6 , 7 ) ) )
@@ -3113,7 +3309,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_detached ( unsigned cha
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_detached`](../crypto.lm2#L3418):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_detached`](../crypto.lm2#L5450):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_pk input_sk)
@@ -3131,12 +3327,14 @@ Source: [crypto_box_curve25519xchacha20poly1305.h:75](https://github.com/michael
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for ciphertext; the tag is written separately. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the separate authentication tag. Requires crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext bytes to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for ciphertext; the tag is written separately. |
+| `mac` | `@uchar` | [out] Output buffer for the separate authentication tag. Requires crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext bytes to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_detached_afternm ( unsigned char * c , unsigned char * mac , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 5 , 6 ) ) )
@@ -3144,7 +3342,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_detached_afternm ( unsi
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_detached_afternm`](../crypto.lm2#L4125):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_detached_afternm`](../crypto.lm2#L5513):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached_afternm(input_c input_mac input_m input_mlen input_n input_k)
@@ -3162,12 +3360,14 @@ Source: [crypto_box_curve25519xchacha20poly1305.h:119](https://github.com/michae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag followed by ciphertext. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext bytes to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Recipient's public key used to encrypt the message. Requires crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Sender's own secret key used to authenticate the message. Requires crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the authentication tag followed by ciphertext. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext bytes to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Recipient's public key used to encrypt the message. Requires crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Sender's own secret key used to authenticate the message. Requires crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_easy ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 , 5 , 6 ) ) )
@@ -3175,7 +3375,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_easy ( unsigned char * 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_easy`](../crypto.lm2#L3005):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_easy`](../crypto.lm2#L4879):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy(input_c input_m input_mlen input_n input_pk input_sk)
@@ -3193,11 +3393,13 @@ Source: [crypto_box_curve25519xchacha20poly1305.h:57](https://github.com/michael
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag followed by ciphertext. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext bytes to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the authentication tag followed by ciphertext. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext bytes to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_easy_afternm ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -3205,7 +3407,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_easy_afternm ( unsigned
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_easy_afternm`](../crypto.lm2#L2626):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_easy_afternm`](../crypto.lm2#L4999):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy_afternm(input_c input_m input_mlen input_n input_k)
@@ -3223,8 +3425,10 @@ Source: [crypto_box_curve25519xchacha20poly1305.h:103](https://github.com/michae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the generated public key. Requires crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the generated secret key. Requires crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+| `pk` | `@uchar` | [out] Output buffer for the generated public key. Requires crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `@uchar` | [out] Output buffer for the generated secret key. Requires crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( nonnull ) )
@@ -3232,7 +3436,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_keypair ( unsigned char
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_keypair`](../crypto.lm2#L1825):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_keypair`](../crypto.lm2#L8979):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_keypair(input_pk input_sk)
@@ -3250,13 +3454,15 @@ Source: [crypto_box_curve25519xchacha20poly1305.h:52](https://github.com/michael
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_macbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_macbytes`](../crypto.lm2#L6462):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_macbytes`](../crypto.lm2#L7358):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_macbytes()
@@ -3276,13 +3482,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../crypto.lm2#L6467):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../crypto.lm2#L7363):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_messagebytes_max()
@@ -3302,13 +3510,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_noncebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_noncebytes`](../crypto.lm2#L6472):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_noncebytes`](../crypto.lm2#L7368):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_noncebytes()
@@ -3328,13 +3538,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext; the tag is supplied separately. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Separate authentication tag to verify. Requires crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of ciphertext bytes, excluding the separate tag. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Sender's public key used to authenticate the message. Requires crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Recipient's own secret key used to decrypt the message. Requires crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext; the tag is supplied separately. |
+| `mac` | `const_uchar_ptr` | [in] Separate authentication tag to verify. Requires crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
+| `clen` | `ulonglong` | [in] Number of ciphertext bytes, excluding the separate tag. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Sender's public key used to authenticate the message. Requires crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Recipient's own secret key used to decrypt the message. Requires crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_detached ( unsigned char * m , const unsigned char * c , const unsigned char * mac , unsigned long long clen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 3 , 5 , 6 , 7 ) ) )
@@ -3342,7 +3554,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_detached ( unsigne
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_open_detached`](../crypto.lm2#L4377):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_open_detached`](../crypto.lm2#L4675):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_pk input_sk)
@@ -3360,12 +3572,14 @@ Source: [crypto_box_curve25519xchacha20poly1305.h:85](https://github.com/michael
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext; the tag is supplied separately. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Separate authentication tag to verify. Requires crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of ciphertext bytes, excluding the separate tag. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext; the tag is supplied separately. |
+| `mac` | `const_uchar_ptr` | [in] Separate authentication tag to verify. Requires crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
+| `clen` | `ulonglong` | [in] Number of ciphertext bytes, excluding the separate tag. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_detached_afternm ( unsigned char * m , const unsigned char * c , const unsigned char * mac , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 3 , 5 , 6 ) ) )
@@ -3373,7 +3587,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_detached_afternm (
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../crypto.lm2#L3144):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../crypto.lm2#L4614):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached_afternm(input_m input_c input_mac input_clen input_n input_k)
@@ -3391,12 +3605,14 @@ Source: [crypto_box_curve25519xchacha20poly1305.h:128](https://github.com/michae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input authentication tag followed by ciphertext. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total input byte count, including the authentication tag before the ciphertext. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Sender's public key used to authenticate the message. Requires crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Recipient's own secret key used to decrypt the message. Requires crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `c` | `const_uchar_ptr` | [in] Input authentication tag followed by ciphertext. |
+| `clen` | `ulonglong` | [in] Total input byte count, including the authentication tag before the ciphertext. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Sender's public key used to authenticate the message. Requires crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Recipient's own secret key used to decrypt the message. Requires crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_easy ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 , 6 ) ) )
@@ -3404,7 +3620,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_easy ( unsigned ch
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_open_easy`](../crypto.lm2#L3044):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_open_easy`](../crypto.lm2#L4928):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_pk input_sk)
@@ -3422,11 +3638,13 @@ Source: [crypto_box_curve25519xchacha20poly1305.h:66](https://github.com/michael
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input authentication tag followed by ciphertext. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total input byte count, including the authentication tag before the ciphertext. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `c` | `const_uchar_ptr` | [in] Input authentication tag followed by ciphertext. |
+| `clen` | `ulonglong` | [in] Total input byte count, including the authentication tag before the ciphertext. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_easy_afternm ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
@@ -3434,7 +3652,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_easy_afternm ( uns
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../crypto.lm2#L2769):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../crypto.lm2#L5169):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy_afternm(input_m input_c input_clen input_n input_k)
@@ -3452,13 +3670,15 @@ Source: [crypto_box_curve25519xchacha20poly1305.h:111](https://github.com/michae
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_publickeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_publickeybytes`](../crypto.lm2#L6477):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_publickeybytes`](../crypto.lm2#L7373):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_publickeybytes()
@@ -3478,10 +3698,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `c` | `@uchar` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_seal ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * pk ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -3489,7 +3711,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_seal ( unsigned char * 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_seal`](../crypto.lm2#L3643):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_seal`](../crypto.lm2#L4746):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal(input_c input_m input_mlen input_pk)
@@ -3509,11 +3731,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `m` | `@uchar` | — |
+| `c` | `const_uchar_ptr` | — |
+| `clen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_seal_open ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
@@ -3521,7 +3745,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_seal_open ( unsigned ch
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_seal_open`](../crypto.lm2#L2849):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_seal_open`](../crypto.lm2#L5264):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal_open(input_m input_c input_clen input_pk input_sk)
@@ -3541,13 +3765,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_sealbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_sealbytes`](../crypto.lm2#L6482):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_sealbytes`](../crypto.lm2#L7378):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_sealbytes()
@@ -3567,13 +3793,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_secretkeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../crypto.lm2#L6487):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../crypto.lm2#L7383):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_secretkeybytes()
@@ -3593,9 +3821,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the generated public key. Requires crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the generated secret key. Requires crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Seed from which the same key pair is deterministically derived. Requires crypto_box_curve25519xchacha20poly1305_SEEDBYTES bytes. |
+| `pk` | `@uchar` | [out] Output buffer for the generated public key. Requires crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `@uchar` | [out] Output buffer for the generated secret key. Requires crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+| `seed` | `const_uchar_ptr` | [in] Seed from which the same key pair is deterministically derived. Requires crypto_box_curve25519xchacha20poly1305_SEEDBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_seed_keypair ( unsigned char * pk , unsigned char * sk , const unsigned char * seed ) __attribute__ ( ( nonnull ) )
@@ -3603,7 +3833,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_seed_keypair ( unsigned
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_seed_keypair`](../crypto.lm2#L4415):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_seed_keypair`](../crypto.lm2#L5383):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seed_keypair(input_pk input_sk input_seed)
@@ -3621,13 +3851,15 @@ Source: [crypto_box_curve25519xchacha20poly1305.h:46](https://github.com/michael
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_seedbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xchacha20poly1305_seedbytes`](../crypto.lm2#L6492):**
+**Call shape [`crypto_box_curve25519xchacha20poly1305_seedbytes`](../crypto.lm2#L7388):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seedbytes()
@@ -3647,12 +3879,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output padded ciphertext buffer; the leading BOXZEROBYTES bytes are zero, followed by the authentication tag and encrypted data. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext buffer with the required leading ZEROBYTES zero padding. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total byte count of m, including its required leading zero padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Recipient's public key used to encrypt the message. Requires crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Sender's own secret key used to authenticate the message. Requires crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output padded ciphertext buffer; the leading BOXZEROBYTES bytes are zero, followed by the authentication tag and encrypted data. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext buffer with the required leading ZEROBYTES zero padding. |
+| `mlen` | `ulonglong` | [in] Total byte count of m, including its required leading zero padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Recipient's public key used to encrypt the message. Requires crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Sender's own secret key used to authenticate the message. Requires crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305 ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 , 5 , 6 ) ) )
@@ -3660,7 +3894,7 @@ SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305 ( unsigned char * c , co
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305`](../crypto.lm2#L3015):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305`](../crypto.lm2#L4893):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305(input_c input_m input_mlen input_n input_pk input_sk)
@@ -3678,11 +3912,13 @@ Source: [crypto_box_curve25519xsalsa20poly1305.h:75](https://github.com/michael0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output padded ciphertext buffer; the leading BOXZEROBYTES bytes are zero, followed by the authentication tag and encrypted data. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext buffer with the required leading ZEROBYTES zero padding. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total byte count of m, including its required leading zero padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES bytes. |
+| `c` | `@uchar` | [out] Output padded ciphertext buffer; the leading BOXZEROBYTES bytes are zero, followed by the authentication tag and encrypted data. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext buffer with the required leading ZEROBYTES zero padding. |
+| `mlen` | `ulonglong` | [in] Total byte count of m, including its required leading zero padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_afternm ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -3690,7 +3926,7 @@ SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_afternm ( unsigned char 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305_afternm`](../crypto.lm2#L2635):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305_afternm`](../crypto.lm2#L5011):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_afternm(input_c input_m input_mlen input_n input_k)
@@ -3708,9 +3944,11 @@ Source: [crypto_box_curve25519xsalsa20poly1305.h:93](https://github.com/michael0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the precomputed shared key used by the afternm operations. Requires crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Peer public key used to derive the shared key. Requires crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Own secret key used to derive the shared key. Requires crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+| `k` | `@uchar` | [out] Output buffer for the precomputed shared key used by the afternm operations. Requires crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Peer public key used to derive the shared key. Requires crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Own secret key used to derive the shared key. Requires crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_beforenm ( unsigned char * k , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -3718,7 +3956,7 @@ SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_beforenm ( unsigned char
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305_beforenm`](../crypto.lm2#L3203):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305_beforenm`](../crypto.lm2#L4402):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenm(input_k input_pk input_sk)
@@ -3736,13 +3974,15 @@ Source: [crypto_box_curve25519xsalsa20poly1305.h:57](https://github.com/michael0
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_beforenmbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../crypto.lm2#L6497):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../crypto.lm2#L7393):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenmbytes()
@@ -3762,6 +4002,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_boxzerobytes ( void )
 ```
@@ -3770,7 +4012,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_boxzerobytes ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../crypto.lm2#L6503):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../crypto.lm2#L7399):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
@@ -3788,8 +4030,10 @@ Source: [crypto_box_curve25519xsalsa20poly1305.h:62](https://github.com/michael0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the generated public key. Requires crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the generated secret key. Requires crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+| `pk` | `@uchar` | [out] Output buffer for the generated public key. Requires crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `@uchar` | [out] Output buffer for the generated secret key. Requires crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( nonnull ) )
@@ -3797,7 +4041,7 @@ SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_keypair ( unsigned char 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305_keypair`](../crypto.lm2#L1831):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305_keypair`](../crypto.lm2#L8987):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_keypair(input_pk input_sk)
@@ -3815,13 +4059,15 @@ Source: [crypto_box_curve25519xsalsa20poly1305.h:52](https://github.com/michael0
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_macbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305_macbytes`](../crypto.lm2#L6508):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305_macbytes`](../crypto.lm2#L7404):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_macbytes()
@@ -3841,13 +4087,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../crypto.lm2#L6513):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../crypto.lm2#L7409):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_messagebytes_max()
@@ -3867,13 +4115,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_noncebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305_noncebytes`](../crypto.lm2#L6518):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305_noncebytes`](../crypto.lm2#L7414):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_noncebytes()
@@ -3893,12 +4143,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output plaintext buffer with the leading ZEROBYTES zero padding preserved. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input padded ciphertext buffer, including the leading BOXZEROBYTES zero bytes and authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total byte count of the padded ciphertext buffer c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Sender's public key used to authenticate the message. Requires crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Recipient's own secret key used to decrypt the message. Requires crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output plaintext buffer with the leading ZEROBYTES zero padding preserved. |
+| `c` | `const_uchar_ptr` | [in] Input padded ciphertext buffer, including the leading BOXZEROBYTES zero bytes and authentication tag. |
+| `clen` | `ulonglong` | [in] Total byte count of the padded ciphertext buffer c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Sender's public key used to authenticate the message. Requires crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Recipient's own secret key used to decrypt the message. Requires crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_open ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 , 6 ) ) )
@@ -3906,7 +4158,7 @@ SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_open ( unsigned char * m
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305_open`](../crypto.lm2#L3054):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305_open`](../crypto.lm2#L4942):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open(input_m input_c input_clen input_n input_pk input_sk)
@@ -3924,11 +4176,13 @@ Source: [crypto_box_curve25519xsalsa20poly1305.h:84](https://github.com/michael0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output plaintext buffer with the leading ZEROBYTES zero padding preserved. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input padded ciphertext buffer, including the leading BOXZEROBYTES zero bytes and authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total byte count of the padded ciphertext buffer c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES bytes. |
+| `m` | `@uchar` | [out] Output plaintext buffer with the leading ZEROBYTES zero padding preserved. |
+| `c` | `const_uchar_ptr` | [in] Input padded ciphertext buffer, including the leading BOXZEROBYTES zero bytes and authentication tag. |
+| `clen` | `ulonglong` | [in] Total byte count of the padded ciphertext buffer c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_open_afternm ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
@@ -3936,7 +4190,7 @@ SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_open_afternm ( unsigned 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305_open_afternm`](../crypto.lm2#L2778):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305_open_afternm`](../crypto.lm2#L5181):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open_afternm(input_m input_c input_clen input_n input_k)
@@ -3954,13 +4208,15 @@ Source: [crypto_box_curve25519xsalsa20poly1305.h:101](https://github.com/michael
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_publickeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../crypto.lm2#L6523):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../crypto.lm2#L7419):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_publickeybytes()
@@ -3980,13 +4236,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_secretkeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../crypto.lm2#L6528):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../crypto.lm2#L7424):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_secretkeybytes()
@@ -4006,9 +4264,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the generated public key. Requires crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the generated secret key. Requires crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Seed from which the same key pair is deterministically derived. Requires crypto_box_curve25519xsalsa20poly1305_SEEDBYTES bytes. |
+| `pk` | `@uchar` | [out] Output buffer for the generated public key. Requires crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `@uchar` | [out] Output buffer for the generated secret key. Requires crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+| `seed` | `const_uchar_ptr` | [in] Seed from which the same key pair is deterministically derived. Requires crypto_box_curve25519xsalsa20poly1305_SEEDBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_seed_keypair ( unsigned char * pk , unsigned char * sk , const unsigned char * seed ) __attribute__ ( ( nonnull ) )
@@ -4016,7 +4276,7 @@ SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_seed_keypair ( unsigned 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../crypto.lm2#L4422):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../crypto.lm2#L5393):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seed_keypair(input_pk input_sk input_seed)
@@ -4034,13 +4294,15 @@ Source: [crypto_box_curve25519xsalsa20poly1305.h:46](https://github.com/michael0
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_seedbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305_seedbytes`](../crypto.lm2#L6533):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305_seedbytes`](../crypto.lm2#L7429):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seedbytes()
@@ -4060,13 +4322,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_zerobytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_curve25519xsalsa20poly1305_zerobytes`](../crypto.lm2#L6538):**
+**Call shape [`crypto_box_curve25519xsalsa20poly1305_zerobytes`](../crypto.lm2#L7434):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_zerobytes()
@@ -4086,13 +4350,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for ciphertext; the tag is written separately. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the separate authentication tag. Requires crypto_box_MACBYTES bytes. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext bytes to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Recipient's public key used to encrypt the message. Requires crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Sender's own secret key used to authenticate the message. Requires crypto_box_SECRETKEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for ciphertext; the tag is written separately. |
+| `mac` | `@uchar` | [out] Output buffer for the separate authentication tag. Requires crypto_box_MACBYTES bytes. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext bytes to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Recipient's public key used to encrypt the message. Requires crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Sender's own secret key used to authenticate the message. Requires crypto_box_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_detached ( unsigned char * c , unsigned char * mac , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 2 , 5 , 6 , 7 ) ) )
@@ -4100,7 +4366,7 @@ SODIUM_EXPORT int crypto_box_detached ( unsigned char * c , unsigned char * mac 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_detached`](../crypto.lm2#L3429):**
+**Call shape [`crypto_box_detached`](../crypto.lm2#L5464):**
 
 ```lm2
 crypto\libsodium\crypto_box_detached(input_c input_mac input_m input_mlen input_n input_pk input_sk)
@@ -4118,12 +4384,14 @@ Source: [crypto_box.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for ciphertext; the tag is written separately. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the separate authentication tag. Requires crypto_box_MACBYTES bytes. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext bytes to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_BEFORENMBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for ciphertext; the tag is written separately. |
+| `mac` | `@uchar` | [out] Output buffer for the separate authentication tag. Requires crypto_box_MACBYTES bytes. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext bytes to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_BEFORENMBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_detached_afternm ( unsigned char * c , unsigned char * mac , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 5 , 6 ) ) )
@@ -4131,7 +4399,7 @@ SODIUM_EXPORT int crypto_box_detached_afternm ( unsigned char * c , unsigned cha
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_detached_afternm`](../crypto.lm2#L4135):**
+**Call shape [`crypto_box_detached_afternm`](../crypto.lm2#L5525):**
 
 ```lm2
 crypto\libsodium\crypto_box_detached_afternm(input_c input_mac input_m input_mlen input_n input_k)
@@ -4149,12 +4417,14 @@ Source: [crypto_box.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag followed by ciphertext. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext bytes to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Recipient's public key used to encrypt the message. Requires crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Sender's own secret key used to authenticate the message. Requires crypto_box_SECRETKEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the authentication tag followed by ciphertext. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext bytes to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Recipient's public key used to encrypt the message. Requires crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Sender's own secret key used to authenticate the message. Requires crypto_box_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_easy ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 , 5 , 6 ) ) )
@@ -4162,7 +4432,7 @@ SODIUM_EXPORT int crypto_box_easy ( unsigned char * c , const unsigned char * m 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_easy`](../crypto.lm2#L3025):**
+**Call shape [`crypto_box_easy`](../crypto.lm2#L4905):**
 
 ```lm2
 crypto\libsodium\crypto_box_easy(input_c input_m input_mlen input_n input_pk input_sk)
@@ -4180,11 +4450,13 @@ Source: [crypto_box.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag followed by ciphertext. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext bytes to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_BEFORENMBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the authentication tag followed by ciphertext. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext bytes to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_BEFORENMBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_easy_afternm ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -4192,7 +4464,7 @@ SODIUM_EXPORT int crypto_box_easy_afternm ( unsigned char * c , const unsigned c
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_easy_afternm`](../crypto.lm2#L2644):**
+**Call shape [`crypto_box_easy_afternm`](../crypto.lm2#L5021):**
 
 ```lm2
 crypto\libsodium\crypto_box_easy_afternm(input_c input_m input_mlen input_n input_k)
@@ -4210,8 +4482,10 @@ Source: [crypto_box.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the generated public key. Requires crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the generated secret key. Requires crypto_box_SECRETKEYBYTES bytes. |
+| `pk` | `@uchar` | [out] Output buffer for the generated public key. Requires crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `@uchar` | [out] Output buffer for the generated secret key. Requires crypto_box_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( nonnull ) )
@@ -4219,7 +4493,7 @@ SODIUM_EXPORT int crypto_box_keypair ( unsigned char * pk , unsigned char * sk )
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_keypair`](../crypto.lm2#L1837):**
+**Call shape [`crypto_box_keypair`](../crypto.lm2#L8995):**
 
 ```lm2
 crypto\libsodium\crypto_box_keypair(input_pk input_sk)
@@ -4237,13 +4511,15 @@ Source: [crypto_box.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_macbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_macbytes`](../crypto.lm2#L6543):**
+**Call shape [`crypto_box_macbytes`](../crypto.lm2#L7439):**
 
 ```lm2
 crypto\libsodium\crypto_box_macbytes()
@@ -4263,13 +4539,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_messagebytes_max`](../crypto.lm2#L6548):**
+**Call shape [`crypto_box_messagebytes_max`](../crypto.lm2#L7444):**
 
 ```lm2
 crypto\libsodium\crypto_box_messagebytes_max()
@@ -4289,13 +4567,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_noncebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_noncebytes`](../crypto.lm2#L6553):**
+**Call shape [`crypto_box_noncebytes`](../crypto.lm2#L7449):**
 
 ```lm2
 crypto\libsodium\crypto_box_noncebytes()
@@ -4315,12 +4595,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output plaintext buffer with the leading ZEROBYTES zero padding preserved. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input padded ciphertext buffer, including the leading BOXZEROBYTES zero bytes and authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total byte count of the padded ciphertext buffer c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Sender's public key used to authenticate the message. Requires crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Recipient's own secret key used to decrypt the message. Requires crypto_box_SECRETKEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output plaintext buffer with the leading ZEROBYTES zero padding preserved. |
+| `c` | `const_uchar_ptr` | [in] Input padded ciphertext buffer, including the leading BOXZEROBYTES zero bytes and authentication tag. |
+| `clen` | `ulonglong` | [in] Total byte count of the padded ciphertext buffer c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Sender's public key used to authenticate the message. Requires crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Recipient's own secret key used to decrypt the message. Requires crypto_box_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_open ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 , 6 ) ) )
@@ -4328,7 +4610,7 @@ SODIUM_EXPORT int crypto_box_open ( unsigned char * m , const unsigned char * c 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_open`](../crypto.lm2#L3064):**
+**Call shape [`crypto_box_open`](../crypto.lm2#L4955):**
 
 ```lm2
 crypto\libsodium\crypto_box_open(input_m input_c input_clen input_n input_pk input_sk)
@@ -4346,11 +4628,13 @@ Source: [crypto_box.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output plaintext buffer with the leading ZEROBYTES zero padding preserved. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input padded ciphertext buffer, including the leading BOXZEROBYTES zero bytes and authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total byte count of the padded ciphertext buffer c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_BEFORENMBYTES bytes. |
+| `m` | `@uchar` | [out] Output plaintext buffer with the leading ZEROBYTES zero padding preserved. |
+| `c` | `const_uchar_ptr` | [in] Input padded ciphertext buffer, including the leading BOXZEROBYTES zero bytes and authentication tag. |
+| `clen` | `ulonglong` | [in] Total byte count of the padded ciphertext buffer c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_BEFORENMBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_open_afternm ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
@@ -4358,7 +4642,7 @@ SODIUM_EXPORT int crypto_box_open_afternm ( unsigned char * m , const unsigned c
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_open_afternm`](../crypto.lm2#L2787):**
+**Call shape [`crypto_box_open_afternm`](../crypto.lm2#L5192):**
 
 ```lm2
 crypto\libsodium\crypto_box_open_afternm(input_m input_c input_clen input_n input_k)
@@ -4376,13 +4660,15 @@ Source: [crypto_box.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext; the tag is supplied separately. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Separate authentication tag to verify. Requires crypto_box_MACBYTES bytes. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of ciphertext bytes, excluding the separate tag. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Sender's public key used to authenticate the message. Requires crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Recipient's own secret key used to decrypt the message. Requires crypto_box_SECRETKEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext; the tag is supplied separately. |
+| `mac` | `const_uchar_ptr` | [in] Separate authentication tag to verify. Requires crypto_box_MACBYTES bytes. |
+| `clen` | `ulonglong` | [in] Number of ciphertext bytes, excluding the separate tag. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Sender's public key used to authenticate the message. Requires crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Recipient's own secret key used to decrypt the message. Requires crypto_box_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_open_detached ( unsigned char * m , const unsigned char * c , const unsigned char * mac , unsigned long long clen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 3 , 5 , 6 , 7 ) ) )
@@ -4390,7 +4676,7 @@ SODIUM_EXPORT int crypto_box_open_detached ( unsigned char * m , const unsigned 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_open_detached`](../crypto.lm2#L4388):**
+**Call shape [`crypto_box_open_detached`](../crypto.lm2#L4688):**
 
 ```lm2
 crypto\libsodium\crypto_box_open_detached(input_m input_c input_mac input_clen input_n input_pk input_sk)
@@ -4408,12 +4694,14 @@ Source: [crypto_box.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext; the tag is supplied separately. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Separate authentication tag to verify. Requires crypto_box_MACBYTES bytes. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of ciphertext bytes, excluding the separate tag. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_BEFORENMBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext; the tag is supplied separately. |
+| `mac` | `const_uchar_ptr` | [in] Separate authentication tag to verify. Requires crypto_box_MACBYTES bytes. |
+| `clen` | `ulonglong` | [in] Number of ciphertext bytes, excluding the separate tag. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_BEFORENMBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_open_detached_afternm ( unsigned char * m , const unsigned char * c , const unsigned char * mac , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 3 , 5 , 6 ) ) )
@@ -4421,7 +4709,7 @@ SODIUM_EXPORT int crypto_box_open_detached_afternm ( unsigned char * m , const u
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_open_detached_afternm`](../crypto.lm2#L3154):**
+**Call shape [`crypto_box_open_detached_afternm`](../crypto.lm2#L4625):**
 
 ```lm2
 crypto\libsodium\crypto_box_open_detached_afternm(input_m input_c input_mac input_clen input_n input_k)
@@ -4439,12 +4727,14 @@ Source: [crypto_box.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input authentication tag followed by ciphertext. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total input byte count, including the authentication tag before the ciphertext. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Sender's public key used to authenticate the message. Requires crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Recipient's own secret key used to decrypt the message. Requires crypto_box_SECRETKEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `c` | `const_uchar_ptr` | [in] Input authentication tag followed by ciphertext. |
+| `clen` | `ulonglong` | [in] Total input byte count, including the authentication tag before the ciphertext. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Sender's public key used to authenticate the message. Requires crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Recipient's own secret key used to decrypt the message. Requires crypto_box_SECRETKEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_open_easy ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 , 6 ) ) )
@@ -4452,7 +4742,7 @@ SODIUM_EXPORT int crypto_box_open_easy ( unsigned char * m , const unsigned char
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_open_easy`](../crypto.lm2#L3074):**
+**Call shape [`crypto_box_open_easy`](../crypto.lm2#L4968):**
 
 ```lm2
 crypto\libsodium\crypto_box_open_easy(input_m input_c input_clen input_n input_pk input_sk)
@@ -4470,11 +4760,13 @@ Source: [crypto_box.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input authentication tag followed by ciphertext. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total input byte count, including the authentication tag before the ciphertext. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_BEFORENMBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `c` | `const_uchar_ptr` | [in] Input authentication tag followed by ciphertext. |
+| `clen` | `ulonglong` | [in] Total input byte count, including the authentication tag before the ciphertext. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_box_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key previously computed by the corresponding beforenm operation. Requires crypto_box_BEFORENMBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_open_easy_afternm ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
@@ -4482,7 +4774,7 @@ SODIUM_EXPORT int crypto_box_open_easy_afternm ( unsigned char * m , const unsig
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_open_easy_afternm`](../crypto.lm2#L2796):**
+**Call shape [`crypto_box_open_easy_afternm`](../crypto.lm2#L5203):**
 
 ```lm2
 crypto\libsodium\crypto_box_open_easy_afternm(input_m input_c input_clen input_n input_k)
@@ -4500,13 +4792,15 @@ Source: [crypto_box.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_box_primitive ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_box_primitive`](../crypto.lm2#L6065):**
+**Call shape [`crypto_box_primitive`](../crypto.lm2#L7004):**
 
 ```lm2
 crypto\libsodium\crypto_box_primitive()
@@ -4526,13 +4820,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_publickeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_publickeybytes`](../crypto.lm2#L6558):**
+**Call shape [`crypto_box_publickeybytes`](../crypto.lm2#L7454):**
 
 ```lm2
 crypto\libsodium\crypto_box_publickeybytes()
@@ -4552,10 +4848,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `c` | `@uchar` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_seal ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * pk ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -4563,7 +4861,7 @@ SODIUM_EXPORT int crypto_box_seal ( unsigned char * c , const unsigned char * m 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_seal`](../crypto.lm2#L3651):**
+**Call shape [`crypto_box_seal`](../crypto.lm2#L4754):**
 
 ```lm2
 crypto\libsodium\crypto_box_seal(input_c input_m input_mlen input_pk)
@@ -4583,11 +4881,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `m` | `@uchar` | — |
+| `c` | `const_uchar_ptr` | — |
+| `clen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_seal_open ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
@@ -4595,7 +4895,7 @@ SODIUM_EXPORT int crypto_box_seal_open ( unsigned char * m , const unsigned char
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_seal_open`](../crypto.lm2#L2858):**
+**Call shape [`crypto_box_seal_open`](../crypto.lm2#L5273):**
 
 ```lm2
 crypto\libsodium\crypto_box_seal_open(input_m input_c input_clen input_pk input_sk)
@@ -4615,6 +4915,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_sealbytes ( void )
 ```
@@ -4623,7 +4925,7 @@ SODIUM_EXPORT size_t crypto_box_sealbytes ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_sealbytes`](../crypto.lm2#L6564):**
+**Call shape [`crypto_box_sealbytes`](../crypto.lm2#L7460):**
 
 ```lm2
 crypto\libsodium\crypto_box_sealbytes()
@@ -4641,13 +4943,15 @@ Source: [crypto_box.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_secretkeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_secretkeybytes`](../crypto.lm2#L6569):**
+**Call shape [`crypto_box_secretkeybytes`](../crypto.lm2#L7465):**
 
 ```lm2
 crypto\libsodium\crypto_box_secretkeybytes()
@@ -4667,9 +4971,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the generated public key. Requires crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the generated secret key. Requires crypto_box_SECRETKEYBYTES bytes. |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Seed from which the same key pair is deterministically derived. Requires crypto_box_SEEDBYTES bytes. |
+| `pk` | `@uchar` | [out] Output buffer for the generated public key. Requires crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `@uchar` | [out] Output buffer for the generated secret key. Requires crypto_box_SECRETKEYBYTES bytes. |
+| `seed` | `const_uchar_ptr` | [in] Seed from which the same key pair is deterministically derived. Requires crypto_box_SEEDBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_seed_keypair ( unsigned char * pk , unsigned char * sk , const unsigned char * seed ) __attribute__ ( ( nonnull ) )
@@ -4677,7 +4983,7 @@ SODIUM_EXPORT int crypto_box_seed_keypair ( unsigned char * pk , unsigned char *
 
 **Native result:** `int`.
 
-**Call shape [`crypto_box_seed_keypair`](../crypto.lm2#L4429):**
+**Call shape [`crypto_box_seed_keypair`](../crypto.lm2#L5403):**
 
 ```lm2
 crypto\libsodium\crypto_box_seed_keypair(input_pk input_sk input_seed)
@@ -4695,13 +5001,15 @@ Source: [crypto_box.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_seedbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_seedbytes`](../crypto.lm2#L6574):**
+**Call shape [`crypto_box_seedbytes`](../crypto.lm2#L7470):**
 
 ```lm2
 crypto\libsodium\crypto_box_seedbytes()
@@ -4721,6 +5029,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_zerobytes ( void )
 ```
@@ -4729,7 +5039,7 @@ SODIUM_EXPORT size_t crypto_box_zerobytes ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_box_zerobytes`](../crypto.lm2#L6580):**
+**Call shape [`crypto_box_zerobytes`](../crypto.lm2#L7476):**
 
 ```lm2
 crypto\libsodium\crypto_box_zerobytes()
@@ -4747,9 +5057,11 @@ Source: [crypto_box.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `q` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `r` | `@uchar` | — |
+| `p` | `const_uchar_ptr` | — |
+| `q` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_add ( unsigned char * r , const unsigned char * p , const unsigned char * q ) __attribute__ ( ( nonnull ) )
@@ -4757,7 +5069,7 @@ SODIUM_EXPORT int crypto_core_ed25519_add ( unsigned char * r , const unsigned c
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_ed25519_add`](../crypto.lm2#L3261):**
+**Call shape [`crypto_core_ed25519_add`](../crypto.lm2#L4460):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_add(input_r input_p input_q)
@@ -4777,13 +5089,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ed25519_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_ed25519_bytes`](../crypto.lm2#L6585):**
+**Call shape [`crypto_core_ed25519_bytes`](../crypto.lm2#L7481):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_bytes()
@@ -4803,8 +5117,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `h` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `p` | `@uchar` | — |
+| `h` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_from_hash ( unsigned char * p , const unsigned char * h ) __attribute__ ( ( nonnull ) ) __attribute__ ( ( deprecated ) )
@@ -4814,7 +5130,7 @@ LCOV_EXCL_START
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_ed25519_from_hash`](../crypto.lm2#L3516):**
+**Call shape [`crypto_core_ed25519_from_hash`](../crypto.lm2#L4233):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_from_hash(input_p input_h)
@@ -4832,8 +5148,10 @@ Source: [core_ed25519.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `r` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `p` | `@uchar` | — |
+| `r` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_from_uniform ( unsigned char * p , const unsigned char * r ) __attribute__ ( ( nonnull ) )
@@ -4843,7 +5161,7 @@ Removal notice: this function is undocumented and has been marked as deprecated 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_ed25519_from_uniform`](../crypto.lm2#L3540):**
+**Call shape [`crypto_core_ed25519_from_uniform`](../crypto.lm2#L4257):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_from_uniform(input_p input_r)
@@ -4861,13 +5179,15 @@ Source: [crypto_core_ed25519.h:45](https://github.com/michael0xf/LMX/blob/43981f
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ed25519_hashbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_ed25519_hashbytes`](../crypto.lm2#L6590):**
+**Call shape [`crypto_core_ed25519_hashbytes`](../crypto.lm2#L7486):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_hashbytes()
@@ -4887,7 +5207,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `p` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_is_valid_point ( const unsigned char * p ) __attribute__ ( ( nonnull ) )
@@ -4895,7 +5217,7 @@ SODIUM_EXPORT int crypto_core_ed25519_is_valid_point ( const unsigned char * p )
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_ed25519_is_valid_point`](../crypto.lm2#L1771):**
+**Call shape [`crypto_core_ed25519_is_valid_point`](../crypto.lm2#L2321):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_is_valid_point(input_p)
@@ -4915,13 +5237,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ed25519_nonreducedscalarbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_ed25519_nonreducedscalarbytes`](../crypto.lm2#L6595):**
+**Call shape [`crypto_core_ed25519_nonreducedscalarbytes`](../crypto.lm2#L7491):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_nonreducedscalarbytes()
@@ -4941,7 +5265,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `p` | `@uchar` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_random ( unsigned char * p ) __attribute__ ( ( nonnull ) )
@@ -4951,7 +5275,7 @@ LCOV_EXCL_STOP
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ed25519_random`](../crypto.lm2#L1809):**
+**Call shape [`crypto_core_ed25519_random`](../crypto.lm2#L8961):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_random(input_p)
@@ -4969,9 +5293,9 @@ Source: [core_ed25519.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `z` | `@uchar` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_add ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -4979,7 +5303,7 @@ SODIUM_EXPORT void crypto_core_ed25519_scalar_add ( unsigned char * z , const un
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ed25519_scalar_add`](../crypto.lm2#L3307):**
+**Call shape [`crypto_core_ed25519_scalar_add`](../crypto.lm2#L4506):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_add(input_z input_x input_y)
@@ -4999,8 +5323,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `comp` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `comp` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_complement ( unsigned char * comp , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -5008,7 +5332,7 @@ SODIUM_EXPORT void crypto_core_ed25519_scalar_complement ( unsigned char * comp 
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ed25519_scalar_complement`](../crypto.lm2#L3460):**
+**Call shape [`crypto_core_ed25519_scalar_complement`](../crypto.lm2#L4177):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_complement(input_comp input_s)
@@ -5028,8 +5352,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `recip` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `recip` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_scalar_invert ( unsigned char * recip , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -5037,7 +5363,7 @@ SODIUM_EXPORT int crypto_core_ed25519_scalar_invert ( unsigned char * recip , co
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_ed25519_scalar_invert`](../crypto.lm2#L3592):**
+**Call shape [`crypto_core_ed25519_scalar_invert`](../crypto.lm2#L4309):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_invert(input_recip input_s)
@@ -5057,9 +5383,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `z` | `@uchar` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_mul ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -5067,7 +5393,7 @@ SODIUM_EXPORT void crypto_core_ed25519_scalar_mul ( unsigned char * z , const un
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ed25519_scalar_mul`](../crypto.lm2#L3314):**
+**Call shape [`crypto_core_ed25519_scalar_mul`](../crypto.lm2#L4513):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_mul(input_z input_x input_y)
@@ -5087,8 +5413,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `neg` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `neg` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_negate ( unsigned char * neg , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -5096,7 +5422,7 @@ SODIUM_EXPORT void crypto_core_ed25519_scalar_negate ( unsigned char * neg , con
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ed25519_scalar_negate`](../crypto.lm2#L3498):**
+**Call shape [`crypto_core_ed25519_scalar_negate`](../crypto.lm2#L4215):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_negate(input_neg input_s)
@@ -5116,7 +5442,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `r` | `@uchar` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_random ( unsigned char * r ) __attribute__ ( ( nonnull ) )
@@ -5124,7 +5450,7 @@ SODIUM_EXPORT void crypto_core_ed25519_scalar_random ( unsigned char * r ) __att
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ed25519_scalar_random`](../crypto.lm2#L1870):**
+**Call shape [`crypto_core_ed25519_scalar_random`](../crypto.lm2#L9028):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_random(input_r)
@@ -5144,8 +5470,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `r` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_reduce ( unsigned char * r , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -5155,7 +5481,7 @@ The interval `s` is sampled from should be at least 317 bits to ensure almost un
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ed25519_scalar_reduce`](../crypto.lm2#L3609):**
+**Call shape [`crypto_core_ed25519_scalar_reduce`](../crypto.lm2#L4326):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_reduce(input_r input_s)
@@ -5173,9 +5499,9 @@ Source: [crypto_core_ed25519.h:92](https://github.com/michael0xf/LMX/blob/43981f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `z` | `@uchar` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_sub ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -5183,7 +5509,7 @@ SODIUM_EXPORT void crypto_core_ed25519_scalar_sub ( unsigned char * z , const un
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ed25519_scalar_sub`](../crypto.lm2#L3321):**
+**Call shape [`crypto_core_ed25519_scalar_sub`](../crypto.lm2#L4520):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_sub(input_z input_x input_y)
@@ -5203,13 +5529,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ed25519_scalarbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_ed25519_scalarbytes`](../crypto.lm2#L6600):**
+**Call shape [`crypto_core_ed25519_scalarbytes`](../crypto.lm2#L7496):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalarbytes()
@@ -5229,9 +5557,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `q` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `r` | `@uchar` | — |
+| `p` | `const_uchar_ptr` | — |
+| `q` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_sub ( unsigned char * r , const unsigned char * p , const unsigned char * q ) __attribute__ ( ( nonnull ) )
@@ -5239,7 +5569,7 @@ SODIUM_EXPORT int crypto_core_ed25519_sub ( unsigned char * r , const unsigned c
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_ed25519_sub`](../crypto.lm2#L3268):**
+**Call shape [`crypto_core_ed25519_sub`](../crypto.lm2#L4467):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_sub(input_r input_p input_q)
@@ -5259,13 +5589,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ed25519_uniformbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_ed25519_uniformbytes`](../crypto.lm2#L6605):**
+**Call shape [`crypto_core_ed25519_uniformbytes`](../crypto.lm2#L7501):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_uniformbytes()
@@ -5285,10 +5617,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `k` | `const_uchar_ptr` | — |
+| `c` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_hchacha20 ( unsigned char * out , const unsigned char * in , const unsigned char * k , const unsigned char * c ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )
@@ -5296,7 +5630,7 @@ SODIUM_EXPORT int crypto_core_hchacha20 ( unsigned char * out , const unsigned c
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_hchacha20`](../crypto.lm2#L3090):**
+**Call shape [`crypto_core_hchacha20`](../crypto.lm2#L4557):**
 
 ```lm2
 crypto\libsodium\crypto_core_hchacha20(input_out input_in input_k input_c)
@@ -5316,13 +5650,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hchacha20_constbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_hchacha20_constbytes`](../crypto.lm2#L6610):**
+**Call shape [`crypto_core_hchacha20_constbytes`](../crypto.lm2#L7506):**
 
 ```lm2
 crypto\libsodium\crypto_core_hchacha20_constbytes()
@@ -5342,13 +5678,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hchacha20_inputbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_hchacha20_inputbytes`](../crypto.lm2#L6615):**
+**Call shape [`crypto_core_hchacha20_inputbytes`](../crypto.lm2#L7511):**
 
 ```lm2
 crypto\libsodium\crypto_core_hchacha20_inputbytes()
@@ -5368,13 +5706,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hchacha20_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_hchacha20_keybytes`](../crypto.lm2#L6620):**
+**Call shape [`crypto_core_hchacha20_keybytes`](../crypto.lm2#L7516):**
 
 ```lm2
 crypto\libsodium\crypto_core_hchacha20_keybytes()
@@ -5394,13 +5734,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hchacha20_outputbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_hchacha20_outputbytes`](../crypto.lm2#L6625):**
+**Call shape [`crypto_core_hchacha20_outputbytes`](../crypto.lm2#L7521):**
 
 ```lm2
 crypto\libsodium\crypto_core_hchacha20_outputbytes()
@@ -5420,10 +5762,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `k` | `const_uchar_ptr` | — |
+| `c` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_hsalsa20 ( unsigned char * out , const unsigned char * in , const unsigned char * k , const unsigned char * c ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )
@@ -5433,7 +5777,7 @@ version 20080912 D. J. Bernstein Public domain.
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_hsalsa20`](../crypto.lm2#L3099):**
+**Call shape [`crypto_core_hsalsa20`](../crypto.lm2#L4566):**
 
 ```lm2
 crypto\libsodium\crypto_core_hsalsa20(input_out input_in input_k input_c)
@@ -5451,13 +5795,15 @@ Source: [core_hsalsa20_ref2.c:1](https://github.com/michael0xf/LMX/blob/43981fc2
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hsalsa20_constbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_hsalsa20_constbytes`](../crypto.lm2#L6630):**
+**Call shape [`crypto_core_hsalsa20_constbytes`](../crypto.lm2#L7526):**
 
 ```lm2
 crypto\libsodium\crypto_core_hsalsa20_constbytes()
@@ -5477,13 +5823,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hsalsa20_inputbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_hsalsa20_inputbytes`](../crypto.lm2#L6635):**
+**Call shape [`crypto_core_hsalsa20_inputbytes`](../crypto.lm2#L7531):**
 
 ```lm2
 crypto\libsodium\crypto_core_hsalsa20_inputbytes()
@@ -5503,13 +5851,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hsalsa20_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_hsalsa20_keybytes`](../crypto.lm2#L6640):**
+**Call shape [`crypto_core_hsalsa20_keybytes`](../crypto.lm2#L7536):**
 
 ```lm2
 crypto\libsodium\crypto_core_hsalsa20_keybytes()
@@ -5529,13 +5879,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hsalsa20_outputbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_hsalsa20_outputbytes`](../crypto.lm2#L6645):**
+**Call shape [`crypto_core_hsalsa20_outputbytes`](../crypto.lm2#L7541):**
 
 ```lm2
 crypto\libsodium\crypto_core_hsalsa20_outputbytes()
@@ -5555,8 +5907,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_base_libsodium_readonly_crypto_core_keccak1600_state_01fa538f20` | — |
-| `bytes` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `state` | `@const_crypto_core_keccak1600_state` | — |
+| `bytes` | `@uchar` | — |
 | `offset` | `size_t` | — |
 | `length` | `size_t` | — |
 
@@ -5566,7 +5918,7 @@ SODIUM_EXPORT void crypto_core_keccak1600_extract_bytes ( const crypto_core_kecc
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_keccak1600_extract_bytes`](../crypto.lm2#L2397):**
+**Call shape [`crypto_core_keccak1600_extract_bytes`](../crypto.lm2#L3260):**
 
 ```lm2
 crypto\libsodium\crypto_core_keccak1600_extract_bytes(input_state input_bytes input_offset input_length)
@@ -5586,7 +5938,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_core_keccak1600_state` | — |
+| `state` | `@crypto_core_keccak1600_state` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_keccak1600_init ( crypto_core_keccak1600_state * state ) __attribute__ ( ( nonnull ) )
@@ -5594,7 +5946,7 @@ SODIUM_EXPORT void crypto_core_keccak1600_init ( crypto_core_keccak1600_state * 
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_keccak1600_init`](../crypto.lm2#L7890):**
+**Call shape [`crypto_core_keccak1600_init`](../crypto.lm2#L8829):**
 
 ```lm2
 crypto\libsodium\crypto_core_keccak1600_init(input_state)
@@ -5614,7 +5966,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_core_keccak1600_state` | — |
+| `state` | `@crypto_core_keccak1600_state` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_keccak1600_permute_12 ( crypto_core_keccak1600_state * state ) __attribute__ ( ( nonnull ) )
@@ -5622,7 +5974,7 @@ SODIUM_EXPORT void crypto_core_keccak1600_permute_12 ( crypto_core_keccak1600_st
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_keccak1600_permute_12`](../crypto.lm2#L7895):**
+**Call shape [`crypto_core_keccak1600_permute_12`](../crypto.lm2#L8834):**
 
 ```lm2
 crypto\libsodium\crypto_core_keccak1600_permute_12(input_state)
@@ -5642,7 +5994,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_core_keccak1600_state` | — |
+| `state` | `@crypto_core_keccak1600_state` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_keccak1600_permute_24 ( crypto_core_keccak1600_state * state ) __attribute__ ( ( nonnull ) )
@@ -5650,7 +6002,7 @@ SODIUM_EXPORT void crypto_core_keccak1600_permute_24 ( crypto_core_keccak1600_st
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_keccak1600_permute_24`](../crypto.lm2#L7900):**
+**Call shape [`crypto_core_keccak1600_permute_24`](../crypto.lm2#L8839):**
 
 ```lm2
 crypto\libsodium\crypto_core_keccak1600_permute_24(input_state)
@@ -5670,13 +6022,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_keccak1600_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_keccak1600_statebytes`](../crypto.lm2#L6650):**
+**Call shape [`crypto_core_keccak1600_statebytes`](../crypto.lm2#L7546):**
 
 ```lm2
 crypto\libsodium\crypto_core_keccak1600_statebytes()
@@ -5696,8 +6050,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_core_keccak1600_state` | — |
-| `bytes` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_core_keccak1600_state` | — |
+| `bytes` | `const_uchar_ptr` | — |
 | `offset` | `size_t` | — |
 | `length` | `size_t` | — |
 
@@ -5707,7 +6061,7 @@ SODIUM_EXPORT void crypto_core_keccak1600_xor_bytes ( crypto_core_keccak1600_sta
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_keccak1600_xor_bytes`](../crypto.lm2#L5247):**
+**Call shape [`crypto_core_keccak1600_xor_bytes`](../crypto.lm2#L3418):**
 
 ```lm2
 crypto\libsodium\crypto_core_keccak1600_xor_bytes(input_state input_bytes input_offset input_length)
@@ -5727,9 +6081,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `q` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `r` | `@uchar` | — |
+| `p` | `const_uchar_ptr` | — |
+| `q` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ristretto255_add ( unsigned char * r , const unsigned char * p , const unsigned char * q ) __attribute__ ( ( nonnull ) )
@@ -5737,7 +6093,7 @@ SODIUM_EXPORT int crypto_core_ristretto255_add ( unsigned char * r , const unsig
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_ristretto255_add`](../crypto.lm2#L3275):**
+**Call shape [`crypto_core_ristretto255_add`](../crypto.lm2#L4474):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_add(input_r input_p input_q)
@@ -5757,13 +6113,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ristretto255_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_ristretto255_bytes`](../crypto.lm2#L6655):**
+**Call shape [`crypto_core_ristretto255_bytes`](../crypto.lm2#L7551):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_bytes()
@@ -5783,8 +6141,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `r` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `p` | `@uchar` | — |
+| `r` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ristretto255_from_hash ( unsigned char * p , const unsigned char * r ) __attribute__ ( ( nonnull ) )
@@ -5792,7 +6152,7 @@ SODIUM_EXPORT int crypto_core_ristretto255_from_hash ( unsigned char * p , const
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_ristretto255_from_hash`](../crypto.lm2#L3546):**
+**Call shape [`crypto_core_ristretto255_from_hash`](../crypto.lm2#L4263):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_from_hash(input_p input_r)
@@ -5812,13 +6172,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ristretto255_hashbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_ristretto255_hashbytes`](../crypto.lm2#L6660):**
+**Call shape [`crypto_core_ristretto255_hashbytes`](../crypto.lm2#L7556):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_hashbytes()
@@ -5838,7 +6200,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `p` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ristretto255_is_valid_point ( const unsigned char * p ) __attribute__ ( ( nonnull ) )
@@ -5846,7 +6210,7 @@ SODIUM_EXPORT int crypto_core_ristretto255_is_valid_point ( const unsigned char 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_ristretto255_is_valid_point`](../crypto.lm2#L1776):**
+**Call shape [`crypto_core_ristretto255_is_valid_point`](../crypto.lm2#L2326):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_is_valid_point(input_p)
@@ -5866,13 +6230,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ristretto255_nonreducedscalarbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_ristretto255_nonreducedscalarbytes`](../crypto.lm2#L6665):**
+**Call shape [`crypto_core_ristretto255_nonreducedscalarbytes`](../crypto.lm2#L7561):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
@@ -5892,7 +6258,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `p` | `@uchar` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_random ( unsigned char * p ) __attribute__ ( ( nonnull ) )
@@ -5900,7 +6266,7 @@ SODIUM_EXPORT void crypto_core_ristretto255_random ( unsigned char * p ) __attri
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ristretto255_random`](../crypto.lm2#L1814):**
+**Call shape [`crypto_core_ristretto255_random`](../crypto.lm2#L8966):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_random(input_p)
@@ -5920,9 +6286,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `z` | `@uchar` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_add ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -5930,7 +6296,7 @@ SODIUM_EXPORT void crypto_core_ristretto255_scalar_add ( unsigned char * z , con
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ristretto255_scalar_add`](../crypto.lm2#L3328):**
+**Call shape [`crypto_core_ristretto255_scalar_add`](../crypto.lm2#L4527):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
@@ -5950,8 +6316,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `comp` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `comp` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_complement ( unsigned char * comp , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -5959,7 +6325,7 @@ SODIUM_EXPORT void crypto_core_ristretto255_scalar_complement ( unsigned char * 
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ristretto255_scalar_complement`](../crypto.lm2#L3466):**
+**Call shape [`crypto_core_ristretto255_scalar_complement`](../crypto.lm2#L4183):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
@@ -5979,8 +6345,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `recip` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `recip` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ristretto255_scalar_invert ( unsigned char * recip , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -5988,7 +6356,7 @@ SODIUM_EXPORT int crypto_core_ristretto255_scalar_invert ( unsigned char * recip
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_ristretto255_scalar_invert`](../crypto.lm2#L3598):**
+**Call shape [`crypto_core_ristretto255_scalar_invert`](../crypto.lm2#L4315):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
@@ -6008,9 +6376,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `z` | `@uchar` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_mul ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -6018,7 +6386,7 @@ SODIUM_EXPORT void crypto_core_ristretto255_scalar_mul ( unsigned char * z , con
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ristretto255_scalar_mul`](../crypto.lm2#L3335):**
+**Call shape [`crypto_core_ristretto255_scalar_mul`](../crypto.lm2#L4534):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
@@ -6038,8 +6406,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `neg` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `neg` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_negate ( unsigned char * neg , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -6047,7 +6415,7 @@ SODIUM_EXPORT void crypto_core_ristretto255_scalar_negate ( unsigned char * neg 
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ristretto255_scalar_negate`](../crypto.lm2#L3504):**
+**Call shape [`crypto_core_ristretto255_scalar_negate`](../crypto.lm2#L4221):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
@@ -6067,7 +6435,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `r` | `@uchar` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_random ( unsigned char * r ) __attribute__ ( ( nonnull ) )
@@ -6075,7 +6443,7 @@ SODIUM_EXPORT void crypto_core_ristretto255_scalar_random ( unsigned char * r ) 
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ristretto255_scalar_random`](../crypto.lm2#L1875):**
+**Call shape [`crypto_core_ristretto255_scalar_random`](../crypto.lm2#L9033):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_random(input_r)
@@ -6095,8 +6463,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `r` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_reduce ( unsigned char * r , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -6106,7 +6474,7 @@ The interval `s` is sampled from should be at least 317 bits to ensure almost un
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ristretto255_scalar_reduce`](../crypto.lm2#L3616):**
+**Call shape [`crypto_core_ristretto255_scalar_reduce`](../crypto.lm2#L4333):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
@@ -6124,9 +6492,9 @@ Source: [crypto_core_ristretto255.h:87](https://github.com/michael0xf/LMX/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `z` | `@uchar` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_sub ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
@@ -6134,7 +6502,7 @@ SODIUM_EXPORT void crypto_core_ristretto255_scalar_sub ( unsigned char * z , con
 
 **Native result:** `void`.
 
-**Call shape [`crypto_core_ristretto255_scalar_sub`](../crypto.lm2#L3342):**
+**Call shape [`crypto_core_ristretto255_scalar_sub`](../crypto.lm2#L4541):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
@@ -6154,13 +6522,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ristretto255_scalarbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_ristretto255_scalarbytes`](../crypto.lm2#L6670):**
+**Call shape [`crypto_core_ristretto255_scalarbytes`](../crypto.lm2#L7566):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalarbytes()
@@ -6180,9 +6550,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `q` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `r` | `@uchar` | — |
+| `p` | `const_uchar_ptr` | — |
+| `q` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ristretto255_sub ( unsigned char * r , const unsigned char * p , const unsigned char * q ) __attribute__ ( ( nonnull ) )
@@ -6190,7 +6562,7 @@ SODIUM_EXPORT int crypto_core_ristretto255_sub ( unsigned char * r , const unsig
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_ristretto255_sub`](../crypto.lm2#L3282):**
+**Call shape [`crypto_core_ristretto255_sub`](../crypto.lm2#L4481):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_sub(input_r input_p input_q)
@@ -6210,10 +6582,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `k` | `const_uchar_ptr` | — |
+| `c` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_salsa20 ( unsigned char * out , const unsigned char * in , const unsigned char * k , const unsigned char * c ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )
@@ -6221,7 +6595,7 @@ SODIUM_EXPORT int crypto_core_salsa20 ( unsigned char * out , const unsigned cha
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_salsa20`](../crypto.lm2#L3107):**
+**Call shape [`crypto_core_salsa20`](../crypto.lm2#L4574):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
@@ -6241,10 +6615,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `k` | `const_uchar_ptr` | — |
+| `c` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_salsa2012 ( unsigned char * out , const unsigned char * in , const unsigned char * k , const unsigned char * c ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )
@@ -6254,7 +6630,7 @@ LCOV_EXCL_START
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_salsa2012`](../crypto.lm2#L3116):**
+**Call shape [`crypto_core_salsa2012`](../crypto.lm2#L4583):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa2012(input_out input_in input_k input_c)
@@ -6272,13 +6648,15 @@ Source: [core_salsa_ref.c:130](https://github.com/michael0xf/LMX/blob/43981fc237
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa2012_constbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_salsa2012_constbytes`](../crypto.lm2#L6675):**
+**Call shape [`crypto_core_salsa2012_constbytes`](../crypto.lm2#L7571):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa2012_constbytes()
@@ -6298,13 +6676,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa2012_inputbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_salsa2012_inputbytes`](../crypto.lm2#L6680):**
+**Call shape [`crypto_core_salsa2012_inputbytes`](../crypto.lm2#L7576):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa2012_inputbytes()
@@ -6324,13 +6704,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa2012_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_salsa2012_keybytes`](../crypto.lm2#L6685):**
+**Call shape [`crypto_core_salsa2012_keybytes`](../crypto.lm2#L7581):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa2012_keybytes()
@@ -6350,13 +6732,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa2012_outputbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_salsa2012_outputbytes`](../crypto.lm2#L6690):**
+**Call shape [`crypto_core_salsa2012_outputbytes`](../crypto.lm2#L7586):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa2012_outputbytes()
@@ -6376,10 +6760,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `k` | `const_uchar_ptr` | — |
+| `c` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_salsa208 ( unsigned char * out , const unsigned char * in , const unsigned char * k , const unsigned char * c ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )
@@ -6387,7 +6773,7 @@ SODIUM_EXPORT int crypto_core_salsa208 ( unsigned char * out , const unsigned ch
 
 **Native result:** `int`.
 
-**Call shape [`crypto_core_salsa208`](../crypto.lm2#L3124):**
+**Call shape [`crypto_core_salsa208`](../crypto.lm2#L4591):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa208(input_out input_in input_k input_c)
@@ -6407,13 +6793,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa208_constbytes ( void ) __attribute__ ( ( deprecated ) )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_salsa208_constbytes`](../crypto.lm2#L6695):**
+**Call shape [`crypto_core_salsa208_constbytes`](../crypto.lm2#L7591):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa208_constbytes()
@@ -6433,13 +6821,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa208_inputbytes ( void ) __attribute__ ( ( deprecated ) )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_salsa208_inputbytes`](../crypto.lm2#L6700):**
+**Call shape [`crypto_core_salsa208_inputbytes`](../crypto.lm2#L7596):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa208_inputbytes()
@@ -6459,13 +6849,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa208_keybytes ( void ) __attribute__ ( ( deprecated ) )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_salsa208_keybytes`](../crypto.lm2#L6705):**
+**Call shape [`crypto_core_salsa208_keybytes`](../crypto.lm2#L7601):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa208_keybytes()
@@ -6485,13 +6877,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa208_outputbytes ( void ) __attribute__ ( ( deprecated ) )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_salsa208_outputbytes`](../crypto.lm2#L6710):**
+**Call shape [`crypto_core_salsa208_outputbytes`](../crypto.lm2#L7606):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa208_outputbytes()
@@ -6511,13 +6905,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa20_constbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_salsa20_constbytes`](../crypto.lm2#L6715):**
+**Call shape [`crypto_core_salsa20_constbytes`](../crypto.lm2#L7611):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa20_constbytes()
@@ -6537,13 +6933,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa20_inputbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_salsa20_inputbytes`](../crypto.lm2#L6720):**
+**Call shape [`crypto_core_salsa20_inputbytes`](../crypto.lm2#L7616):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa20_inputbytes()
@@ -6563,13 +6961,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa20_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_salsa20_keybytes`](../crypto.lm2#L6725):**
+**Call shape [`crypto_core_salsa20_keybytes`](../crypto.lm2#L7621):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa20_keybytes()
@@ -6589,13 +6989,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa20_outputbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_core_salsa20_outputbytes`](../crypto.lm2#L6730):**
+**Call shape [`crypto_core_salsa20_outputbytes`](../crypto.lm2#L7626):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa20_outputbytes()
@@ -6615,12 +7017,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+| `key` | `const_uchar_ptr` | — |
 | `keylen` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen , const unsigned char * key , size_t keylen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -6628,7 +7032,7 @@ SODIUM_EXPORT int crypto_generichash ( unsigned char * out , size_t outlen , con
 
 **Native result:** `int`.
 
-**Call shape [`crypto_generichash`](../crypto.lm2#L4494):**
+**Call shape [`crypto_generichash`](../crypto.lm2#L6298):**
 
 ```lm2
 crypto\libsodium\crypto_generichash(input_out input_outlen input_in input_inlen input_key input_keylen)
@@ -6648,12 +7052,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+| `key` | `const_uchar_ptr` | — |
 | `keylen` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_blake2b ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen , const unsigned char * key , size_t keylen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -6661,7 +7067,7 @@ SODIUM_EXPORT int crypto_generichash_blake2b ( unsigned char * out , size_t outl
 
 **Native result:** `int`.
 
-**Call shape [`crypto_generichash_blake2b`](../crypto.lm2#L4504):**
+**Call shape [`crypto_generichash_blake2b`](../crypto.lm2#L6308):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b(input_out input_outlen input_in input_inlen input_key input_keylen)
@@ -6681,13 +7087,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_blake2b_bytes`](../crypto.lm2#L6735):**
+**Call shape [`crypto_generichash_blake2b_bytes`](../crypto.lm2#L7631):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_bytes()
@@ -6707,13 +7115,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_bytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_blake2b_bytes_max`](../crypto.lm2#L6740):**
+**Call shape [`crypto_generichash_blake2b_bytes_max`](../crypto.lm2#L7636):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_bytes_max()
@@ -6733,13 +7143,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_bytes_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_blake2b_bytes_min`](../crypto.lm2#L6745):**
+**Call shape [`crypto_generichash_blake2b_bytes_min`](../crypto.lm2#L7641):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_bytes_min()
@@ -6759,9 +7171,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_generichash_blake2b_state` | — |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `outlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `state` | `@crypto_generichash_blake2b_state` | — |
+| `out` | `@uchar` | — |
+| `outlen` | `const_size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_blake2b_final ( crypto_generichash_blake2b_state * state , unsigned char * out , const size_t outlen ) __attribute__ ( ( nonnull ) )
@@ -6769,7 +7183,7 @@ SODIUM_EXPORT int crypto_generichash_blake2b_final ( crypto_generichash_blake2b_
 
 **Native result:** `int`.
 
-**Call shape [`crypto_generichash_blake2b_final`](../crypto.lm2#L5311):**
+**Call shape [`crypto_generichash_blake2b_final`](../crypto.lm2#L3482):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_final(input_state input_out input_outlen)
@@ -6789,10 +7203,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_generichash_blake2b_state` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `keylen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `outlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `state` | `@crypto_generichash_blake2b_state` | — |
+| `key` | `const_uchar_ptr` | — |
+| `keylen` | `const_size_t` | — |
+| `outlen` | `const_size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_blake2b_init ( crypto_generichash_blake2b_state * state , const unsigned char * key , const size_t keylen , const size_t outlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -6800,7 +7216,7 @@ SODIUM_EXPORT int crypto_generichash_blake2b_init ( crypto_generichash_blake2b_s
 
 **Native result:** `int`.
 
-**Call shape [`crypto_generichash_blake2b_init`](../crypto.lm2#L5297):**
+**Call shape [`crypto_generichash_blake2b_init`](../crypto.lm2#L3454):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_init(input_state input_key input_keylen input_outlen)
@@ -6820,12 +7236,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_generichash_blake2b_state` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `keylen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `outlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `personal` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_generichash_blake2b_state` | — |
+| `key` | `const_uchar_ptr` | — |
+| `keylen` | `const_size_t` | — |
+| `outlen` | `const_size_t` | — |
+| `salt` | `const_uchar_ptr` | — |
+| `personal` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_blake2b_init_salt_personal ( crypto_generichash_blake2b_state * state , const unsigned char * key , const size_t keylen , const size_t outlen , const unsigned char * salt , const unsigned char * personal ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -6833,7 +7251,7 @@ SODIUM_EXPORT int crypto_generichash_blake2b_init_salt_personal ( crypto_generic
 
 **Native result:** `int`.
 
-**Call shape [`crypto_generichash_blake2b_init_salt_personal`](../crypto.lm2#L5281):**
+**Call shape [`crypto_generichash_blake2b_init_salt_personal`](../crypto.lm2#L3438):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_init_salt_personal(input_state input_key input_keylen input_outlen input_salt input_personal)
@@ -6853,13 +7271,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_blake2b_keybytes`](../crypto.lm2#L6750):**
+**Call shape [`crypto_generichash_blake2b_keybytes`](../crypto.lm2#L7646):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_keybytes()
@@ -6879,13 +7299,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_keybytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_blake2b_keybytes_max`](../crypto.lm2#L6755):**
+**Call shape [`crypto_generichash_blake2b_keybytes_max`](../crypto.lm2#L7651):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_keybytes_max()
@@ -6905,13 +7327,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_keybytes_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_blake2b_keybytes_min`](../crypto.lm2#L6760):**
+**Call shape [`crypto_generichash_blake2b_keybytes_min`](../crypto.lm2#L7656):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_keybytes_min()
@@ -6931,7 +7355,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_generichash_blake2b_KEYBYTE_aa01478e88` | — |
+| `k` | `unsigned_char_array_crypto_generichash_blake2b_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_generichash_blake2b_keygen ( unsigned char k [ crypto_generichash_blake2b_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -6939,7 +7363,7 @@ SODIUM_EXPORT void crypto_generichash_blake2b_keygen ( unsigned char k [ crypto_
 
 **Native result:** `void`.
 
-**Call shape [`crypto_generichash_blake2b_keygen`](../crypto.lm2#L1983):**
+**Call shape [`crypto_generichash_blake2b_keygen`](../crypto.lm2#L9304):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_keygen(input_k)
@@ -6959,13 +7383,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_personalbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_blake2b_personalbytes`](../crypto.lm2#L6765):**
+**Call shape [`crypto_generichash_blake2b_personalbytes`](../crypto.lm2#L7661):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_personalbytes()
@@ -6985,14 +7411,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+| `key` | `const_uchar_ptr` | — |
 | `keylen` | `size_t` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `personal` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `salt` | `const_uchar_ptr` | — |
+| `personal` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_blake2b_salt_personal ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen , const unsigned char * key , size_t keylen , const unsigned char * salt , const unsigned char * personal ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7000,7 +7428,7 @@ SODIUM_EXPORT int crypto_generichash_blake2b_salt_personal ( unsigned char * out
 
 **Native result:** `int`.
 
-**Call shape [`crypto_generichash_blake2b_salt_personal`](../crypto.lm2#L4474):**
+**Call shape [`crypto_generichash_blake2b_salt_personal`](../crypto.lm2#L6278):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_salt_personal(input_out input_outlen input_in input_inlen input_key input_keylen input_salt input_personal)
@@ -7020,13 +7448,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_saltbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_blake2b_saltbytes`](../crypto.lm2#L6770):**
+**Call shape [`crypto_generichash_blake2b_saltbytes`](../crypto.lm2#L7666):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_saltbytes()
@@ -7046,13 +7476,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_blake2b_statebytes`](../crypto.lm2#L6775):**
+**Call shape [`crypto_generichash_blake2b_statebytes`](../crypto.lm2#L7671):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_statebytes()
@@ -7072,9 +7504,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_generichash_blake2b_state` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_generichash_blake2b_state` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_blake2b_update ( crypto_generichash_blake2b_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7082,7 +7516,7 @@ SODIUM_EXPORT int crypto_generichash_blake2b_update ( crypto_generichash_blake2b
 
 **Native result:** `int`.
 
-**Call shape [`crypto_generichash_blake2b_update`](../crypto.lm2#L5261):**
+**Call shape [`crypto_generichash_blake2b_update`](../crypto.lm2#L3468):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_update(input_state input_in input_inlen)
@@ -7102,13 +7536,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_bytes`](../crypto.lm2#L6780):**
+**Call shape [`crypto_generichash_bytes`](../crypto.lm2#L7676):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_bytes()
@@ -7128,13 +7564,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_bytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_bytes_max`](../crypto.lm2#L6785):**
+**Call shape [`crypto_generichash_bytes_max`](../crypto.lm2#L7681):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_bytes_max()
@@ -7154,13 +7592,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_bytes_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_bytes_min`](../crypto.lm2#L6790):**
+**Call shape [`crypto_generichash_bytes_min`](../crypto.lm2#L7686):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_bytes_min()
@@ -7180,9 +7620,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_generichash_state` | — |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `outlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `state` | `@crypto_generichash_state` | — |
+| `out` | `@uchar` | — |
+| `outlen` | `const_size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_final ( crypto_generichash_state * state , unsigned char * out , const size_t outlen ) __attribute__ ( ( nonnull ) )
@@ -7190,7 +7632,7 @@ SODIUM_EXPORT int crypto_generichash_final ( crypto_generichash_state * state , 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_generichash_final`](../crypto.lm2#L5355):**
+**Call shape [`crypto_generichash_final`](../crypto.lm2#L3526):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_final(input_state input_out input_outlen)
@@ -7210,10 +7652,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_generichash_state` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `keylen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `outlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `state` | `@crypto_generichash_state` | — |
+| `key` | `const_uchar_ptr` | — |
+| `keylen` | `const_size_t` | — |
+| `outlen` | `const_size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_init ( crypto_generichash_state * state , const unsigned char * key , const size_t keylen , const size_t outlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7221,7 +7665,7 @@ SODIUM_EXPORT int crypto_generichash_init ( crypto_generichash_state * state , c
 
 **Native result:** `int`.
 
-**Call shape [`crypto_generichash_init`](../crypto.lm2#L5341):**
+**Call shape [`crypto_generichash_init`](../crypto.lm2#L3498):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_init(input_state input_key input_keylen input_outlen)
@@ -7241,13 +7685,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_keybytes`](../crypto.lm2#L6795):**
+**Call shape [`crypto_generichash_keybytes`](../crypto.lm2#L7691):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_keybytes()
@@ -7267,13 +7713,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_keybytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_keybytes_max`](../crypto.lm2#L6800):**
+**Call shape [`crypto_generichash_keybytes_max`](../crypto.lm2#L7696):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_keybytes_max()
@@ -7293,13 +7741,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_keybytes_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_keybytes_min`](../crypto.lm2#L6805):**
+**Call shape [`crypto_generichash_keybytes_min`](../crypto.lm2#L7701):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_keybytes_min()
@@ -7319,7 +7769,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_generichash_KEYBYTES_ad1a8d4b55` | — |
+| `k` | `unsigned_char_array_crypto_generichash_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_generichash_keygen ( unsigned char k [ crypto_generichash_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -7327,7 +7777,7 @@ SODIUM_EXPORT void crypto_generichash_keygen ( unsigned char k [ crypto_generich
 
 **Native result:** `void`.
 
-**Call shape [`crypto_generichash_keygen`](../crypto.lm2#L1974):**
+**Call shape [`crypto_generichash_keygen`](../crypto.lm2#L9285):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_keygen(input_k)
@@ -7347,13 +7797,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_generichash_primitive ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_generichash_primitive`](../crypto.lm2#L6070):**
+**Call shape [`crypto_generichash_primitive`](../crypto.lm2#L7009):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_primitive()
@@ -7373,13 +7825,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_generichash_statebytes`](../crypto.lm2#L6810):**
+**Call shape [`crypto_generichash_statebytes`](../crypto.lm2#L7706):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_statebytes()
@@ -7399,9 +7853,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_generichash_state` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_generichash_state` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_update ( crypto_generichash_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7409,7 +7865,7 @@ SODIUM_EXPORT int crypto_generichash_update ( crypto_generichash_state * state ,
 
 **Native result:** `int`.
 
-**Call shape [`crypto_generichash_update`](../crypto.lm2#L5325):**
+**Call shape [`crypto_generichash_update`](../crypto.lm2#L3512):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_update(input_state input_in input_inlen)
@@ -7429,9 +7885,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the hash digest. Requires crypto_hash_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
+| `out` | `@uchar` | [out] Output buffer for the hash digest. Requires crypto_hash_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to hash. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash ( unsigned char * out , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7439,7 +7897,7 @@ SODIUM_EXPORT int crypto_hash ( unsigned char * out , const unsigned char * in ,
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash`](../crypto.lm2#L2872):**
+**Call shape [`crypto_hash`](../crypto.lm2#L4702):**
 
 ```lm2
 crypto\libsodium\crypto_hash(input_out input_in input_inlen)
@@ -7457,13 +7915,15 @@ Source: [crypto_hash.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_hash_bytes`](../crypto.lm2#L6815):**
+**Call shape [`crypto_hash_bytes`](../crypto.lm2#L7711):**
 
 ```lm2
 crypto\libsodium\crypto_hash_bytes()
@@ -7483,13 +7943,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_hash_primitive ( void ) __attribute__ ( ( warn_unused_result ) )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_hash_primitive`](../crypto.lm2#L6075):**
+**Call shape [`crypto_hash_primitive`](../crypto.lm2#L7014):**
 
 ```lm2
 crypto\libsodium\crypto_hash_primitive()
@@ -7509,9 +7971,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the hash digest. Requires crypto_hash_sha256_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
+| `out` | `@uchar` | [out] Output buffer for the hash digest. Requires crypto_hash_sha256_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to hash. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha256 ( unsigned char * out , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7519,7 +7983,7 @@ SODIUM_EXPORT int crypto_hash_sha256 ( unsigned char * out , const unsigned char
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha256`](../crypto.lm2#L2879):**
+**Call shape [`crypto_hash_sha256`](../crypto.lm2#L4709):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha256(input_out input_in input_inlen)
@@ -7537,13 +8001,15 @@ Source: [crypto_hash_sha256.h:38](https://github.com/michael0xf/LMX/blob/43981fc
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha256_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_hash_sha256_bytes`](../crypto.lm2#L6820):**
+**Call shape [`crypto_hash_sha256_bytes`](../crypto.lm2#L7716):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha256_bytes()
@@ -7563,8 +8029,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha256_state` | [inout] Incremental hash state finalized to produce the digest. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the hash digest. Requires crypto_hash_sha256_BYTES bytes. |
+| `state` | `@crypto_hash_sha256_state` | [inout] Incremental hash state finalized to produce the digest. |
+| `out` | `@uchar` | [out] Output buffer for the hash digest. Requires crypto_hash_sha256_BYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha256_final ( crypto_hash_sha256_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
@@ -7572,7 +8040,7 @@ SODIUM_EXPORT int crypto_hash_sha256_final ( crypto_hash_sha256_state * state , 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha256_final`](../crypto.lm2#L5381):**
+**Call shape [`crypto_hash_sha256_final`](../crypto.lm2#L3552):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha256_final(input_state input_out)
@@ -7590,7 +8058,9 @@ Source: [crypto_hash_sha256.h:52](https://github.com/michael0xf/LMX/blob/43981fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha256_state` | [out] State object initialized for a new incremental hash calculation. |
+| `state` | `@crypto_hash_sha256_state` | [out] State object initialized for a new incremental hash calculation. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha256_init ( crypto_hash_sha256_state * state ) __attribute__ ( ( nonnull ) )
@@ -7598,7 +8068,7 @@ SODIUM_EXPORT int crypto_hash_sha256_init ( crypto_hash_sha256_state * state ) _
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha256_init`](../crypto.lm2#L7910):**
+**Call shape [`crypto_hash_sha256_init`](../crypto.lm2#L8849):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha256_init(input_state)
@@ -7616,13 +8086,15 @@ Source: [crypto_hash_sha256.h:42](https://github.com/michael0xf/LMX/blob/43981fc
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha256_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_hash_sha256_statebytes`](../crypto.lm2#L6825):**
+**Call shape [`crypto_hash_sha256_statebytes`](../crypto.lm2#L7721):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha256_statebytes()
@@ -7642,9 +8114,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha256_state` | [inout] Incremental calculation state updated with the next message bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
+| `state` | `@crypto_hash_sha256_state` | [inout] Incremental calculation state updated with the next message bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to hash. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha256_update ( crypto_hash_sha256_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7652,7 +8126,7 @@ SODIUM_EXPORT int crypto_hash_sha256_update ( crypto_hash_sha256_state * state ,
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha256_update`](../crypto.lm2#L5369):**
+**Call shape [`crypto_hash_sha256_update`](../crypto.lm2#L3540):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha256_update(input_state input_in input_inlen)
@@ -7670,9 +8144,11 @@ Source: [crypto_hash_sha256.h:46](https://github.com/michael0xf/LMX/blob/43981fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the hash digest. Requires crypto_hash_sha3256_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
+| `out` | `@uchar` | [out] Output buffer for the hash digest. Requires crypto_hash_sha3256_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to hash. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3256 ( unsigned char * out , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7680,7 +8156,7 @@ SODIUM_EXPORT int crypto_hash_sha3256 ( unsigned char * out , const unsigned cha
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha3256`](../crypto.lm2#L2886):**
+**Call shape [`crypto_hash_sha3256`](../crypto.lm2#L4716):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3256(input_out input_in input_inlen)
@@ -7698,13 +8174,15 @@ Source: [crypto_hash_sha3.h:28](https://github.com/michael0xf/LMX/blob/43981fc23
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha3256_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_hash_sha3256_bytes`](../crypto.lm2#L6830):**
+**Call shape [`crypto_hash_sha3256_bytes`](../crypto.lm2#L7726):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3256_bytes()
@@ -7724,8 +8202,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha3256_state` | [inout] Incremental hash state finalized to produce the digest. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the hash digest. Requires crypto_hash_sha3256_BYTES bytes. |
+| `state` | `@crypto_hash_sha3256_state` | [inout] Incremental hash state finalized to produce the digest. |
+| `out` | `@uchar` | [out] Output buffer for the hash digest. Requires crypto_hash_sha3256_BYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3256_final ( crypto_hash_sha3256_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
@@ -7733,7 +8213,7 @@ SODIUM_EXPORT int crypto_hash_sha3256_final ( crypto_hash_sha3256_state * state 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha3256_final`](../crypto.lm2#L5407):**
+**Call shape [`crypto_hash_sha3256_final`](../crypto.lm2#L3579):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3256_final(input_state input_out)
@@ -7751,7 +8231,9 @@ Source: [crypto_hash_sha3.h:42](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha3256_state` | [out] State object initialized for a new incremental hash calculation. |
+| `state` | `@crypto_hash_sha3256_state` | [out] State object initialized for a new incremental hash calculation. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3256_init ( crypto_hash_sha3256_state * state ) __attribute__ ( ( nonnull ) )
@@ -7759,7 +8241,7 @@ SODIUM_EXPORT int crypto_hash_sha3256_init ( crypto_hash_sha3256_state * state )
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha3256_init`](../crypto.lm2#L7920):**
+**Call shape [`crypto_hash_sha3256_init`](../crypto.lm2#L8859):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3256_init(input_state)
@@ -7777,13 +8259,15 @@ Source: [crypto_hash_sha3.h:32](https://github.com/michael0xf/LMX/blob/43981fc23
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha3256_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_hash_sha3256_statebytes`](../crypto.lm2#L6835):**
+**Call shape [`crypto_hash_sha3256_statebytes`](../crypto.lm2#L7731):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3256_statebytes()
@@ -7803,9 +8287,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha3256_state` | [inout] Incremental calculation state updated with the next message bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
+| `state` | `@crypto_hash_sha3256_state` | [inout] Incremental calculation state updated with the next message bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to hash. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3256_update ( crypto_hash_sha3256_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7813,7 +8299,7 @@ SODIUM_EXPORT int crypto_hash_sha3256_update ( crypto_hash_sha3256_state * state
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha3256_update`](../crypto.lm2#L5395):**
+**Call shape [`crypto_hash_sha3256_update`](../crypto.lm2#L3567):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3256_update(input_state input_in input_inlen)
@@ -7831,9 +8317,11 @@ Source: [crypto_hash_sha3.h:36](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the hash digest. Requires crypto_hash_sha3512_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
+| `out` | `@uchar` | [out] Output buffer for the hash digest. Requires crypto_hash_sha3512_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to hash. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3512 ( unsigned char * out , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7841,7 +8329,7 @@ SODIUM_EXPORT int crypto_hash_sha3512 ( unsigned char * out , const unsigned cha
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha3512`](../crypto.lm2#L2893):**
+**Call shape [`crypto_hash_sha3512`](../crypto.lm2#L4723):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3512(input_out input_in input_inlen)
@@ -7859,13 +8347,15 @@ Source: [crypto_hash_sha3.h:58](https://github.com/michael0xf/LMX/blob/43981fc23
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha3512_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_hash_sha3512_bytes`](../crypto.lm2#L6840):**
+**Call shape [`crypto_hash_sha3512_bytes`](../crypto.lm2#L7736):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3512_bytes()
@@ -7885,8 +8375,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha3512_state` | [inout] Incremental hash state finalized to produce the digest. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the hash digest. Requires crypto_hash_sha3512_BYTES bytes. |
+| `state` | `@crypto_hash_sha3512_state` | [inout] Incremental hash state finalized to produce the digest. |
+| `out` | `@uchar` | [out] Output buffer for the hash digest. Requires crypto_hash_sha3512_BYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3512_final ( crypto_hash_sha3512_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
@@ -7894,7 +8386,7 @@ SODIUM_EXPORT int crypto_hash_sha3512_final ( crypto_hash_sha3512_state * state 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha3512_final`](../crypto.lm2#L5433):**
+**Call shape [`crypto_hash_sha3512_final`](../crypto.lm2#L3606):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3512_final(input_state input_out)
@@ -7912,7 +8404,9 @@ Source: [crypto_hash_sha3.h:72](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha3512_state` | [out] State object initialized for a new incremental hash calculation. |
+| `state` | `@crypto_hash_sha3512_state` | [out] State object initialized for a new incremental hash calculation. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3512_init ( crypto_hash_sha3512_state * state ) __attribute__ ( ( nonnull ) )
@@ -7920,7 +8414,7 @@ SODIUM_EXPORT int crypto_hash_sha3512_init ( crypto_hash_sha3512_state * state )
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha3512_init`](../crypto.lm2#L7930):**
+**Call shape [`crypto_hash_sha3512_init`](../crypto.lm2#L8869):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3512_init(input_state)
@@ -7938,13 +8432,15 @@ Source: [crypto_hash_sha3.h:62](https://github.com/michael0xf/LMX/blob/43981fc23
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha3512_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_hash_sha3512_statebytes`](../crypto.lm2#L6845):**
+**Call shape [`crypto_hash_sha3512_statebytes`](../crypto.lm2#L7741):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3512_statebytes()
@@ -7964,9 +8460,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha3512_state` | [inout] Incremental calculation state updated with the next message bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
+| `state` | `@crypto_hash_sha3512_state` | [inout] Incremental calculation state updated with the next message bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to hash. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3512_update ( crypto_hash_sha3512_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7974,7 +8472,7 @@ SODIUM_EXPORT int crypto_hash_sha3512_update ( crypto_hash_sha3512_state * state
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha3512_update`](../crypto.lm2#L5421):**
+**Call shape [`crypto_hash_sha3512_update`](../crypto.lm2#L3594):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3512_update(input_state input_in input_inlen)
@@ -7992,9 +8490,11 @@ Source: [crypto_hash_sha3.h:66](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the hash digest. Requires crypto_hash_sha512_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
+| `out` | `@uchar` | [out] Output buffer for the hash digest. Requires crypto_hash_sha512_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to hash. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha512 ( unsigned char * out , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -8002,7 +8502,7 @@ SODIUM_EXPORT int crypto_hash_sha512 ( unsigned char * out , const unsigned char
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha512`](../crypto.lm2#L2900):**
+**Call shape [`crypto_hash_sha512`](../crypto.lm2#L4730):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha512(input_out input_in input_inlen)
@@ -8020,13 +8520,15 @@ Source: [crypto_hash_sha512.h:38](https://github.com/michael0xf/LMX/blob/43981fc
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha512_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_hash_sha512_bytes`](../crypto.lm2#L6850):**
+**Call shape [`crypto_hash_sha512_bytes`](../crypto.lm2#L7746):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha512_bytes()
@@ -8046,8 +8548,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha512_state` | [inout] Incremental hash state finalized to produce the digest. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the hash digest. Requires crypto_hash_sha512_BYTES bytes. |
+| `state` | `@crypto_hash_sha512_state` | [inout] Incremental hash state finalized to produce the digest. |
+| `out` | `@uchar` | [out] Output buffer for the hash digest. Requires crypto_hash_sha512_BYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha512_final ( crypto_hash_sha512_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
@@ -8055,7 +8559,7 @@ SODIUM_EXPORT int crypto_hash_sha512_final ( crypto_hash_sha512_state * state , 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha512_final`](../crypto.lm2#L5459):**
+**Call shape [`crypto_hash_sha512_final`](../crypto.lm2#L3632):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha512_final(input_state input_out)
@@ -8073,7 +8577,9 @@ Source: [crypto_hash_sha512.h:52](https://github.com/michael0xf/LMX/blob/43981fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha512_state` | [out] State object initialized for a new incremental hash calculation. |
+| `state` | `@crypto_hash_sha512_state` | [out] State object initialized for a new incremental hash calculation. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha512_init ( crypto_hash_sha512_state * state ) __attribute__ ( ( nonnull ) )
@@ -8081,7 +8587,7 @@ SODIUM_EXPORT int crypto_hash_sha512_init ( crypto_hash_sha512_state * state ) _
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha512_init`](../crypto.lm2#L7940):**
+**Call shape [`crypto_hash_sha512_init`](../crypto.lm2#L8879):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha512_init(input_state)
@@ -8099,13 +8605,15 @@ Source: [crypto_hash_sha512.h:42](https://github.com/michael0xf/LMX/blob/43981fc
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha512_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_hash_sha512_statebytes`](../crypto.lm2#L6855):**
+**Call shape [`crypto_hash_sha512_statebytes`](../crypto.lm2#L7751):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha512_statebytes()
@@ -8125,9 +8633,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha512_state` | [inout] Incremental calculation state updated with the next message bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
+| `state` | `@crypto_hash_sha512_state` | [inout] Incremental calculation state updated with the next message bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to hash. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha512_update ( crypto_hash_sha512_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -8135,7 +8645,7 @@ SODIUM_EXPORT int crypto_hash_sha512_update ( crypto_hash_sha512_state * state ,
 
 **Native result:** `int`.
 
-**Call shape [`crypto_hash_sha512_update`](../crypto.lm2#L5447):**
+**Call shape [`crypto_hash_sha512_update`](../crypto.lm2#L3620):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha512_update(input_state input_in input_inlen)
@@ -8153,13 +8663,15 @@ Source: [crypto_hash_sha512.h:46](https://github.com/michael0xf/LMX/blob/43981fc
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_ipcrypt_bytes`](../crypto.lm2#L6860):**
+**Call shape [`crypto_ipcrypt_bytes`](../crypto.lm2#L7756):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_bytes()
@@ -8179,9 +8691,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_BYTES_f4744eaeb6` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_BYTES_7a443e4076` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_KEYBYTES_138cac12b2` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_BYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_BYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_decrypt ( unsigned char out [ crypto_ipcrypt_BYTES ] , const unsigned char in [ crypto_ipcrypt_BYTES ] , const unsigned char k [ crypto_ipcrypt_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8189,7 +8701,7 @@ SODIUM_EXPORT void crypto_ipcrypt_decrypt ( unsigned char out [ crypto_ipcrypt_B
 
 **Native result:** `void`.
 
-**Call shape [`crypto_ipcrypt_decrypt`](../crypto.lm2#L4750):**
+**Call shape [`crypto_ipcrypt_decrypt`](../crypto.lm2#L6578):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_decrypt(input_out input_in input_k)
@@ -8209,9 +8721,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_BYTES_f4744eaeb6` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_BYTES_7a443e4076` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_KEYBYTES_138cac12b2` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_BYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_BYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_encrypt ( unsigned char out [ crypto_ipcrypt_BYTES ] , const unsigned char in [ crypto_ipcrypt_BYTES ] , const unsigned char k [ crypto_ipcrypt_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8219,7 +8731,7 @@ SODIUM_EXPORT void crypto_ipcrypt_encrypt ( unsigned char out [ crypto_ipcrypt_B
 
 **Native result:** `void`.
 
-**Call shape [`crypto_ipcrypt_encrypt`](../crypto.lm2#L4757):**
+**Call shape [`crypto_ipcrypt_encrypt`](../crypto.lm2#L6585):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_encrypt(input_out input_in input_k)
@@ -8239,13 +8751,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_ipcrypt_keybytes`](../crypto.lm2#L6865):**
+**Call shape [`crypto_ipcrypt_keybytes`](../crypto.lm2#L7761):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_keybytes()
@@ -8265,7 +8779,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_KEYBYTES_7e6fd6b2fc` | — |
+| `k` | `unsigned_char_array_crypto_ipcrypt_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_keygen ( unsigned char k [ crypto_ipcrypt_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8273,7 +8787,7 @@ SODIUM_EXPORT void crypto_ipcrypt_keygen ( unsigned char k [ crypto_ipcrypt_KEYB
 
 **Native result:** `void`.
 
-**Call shape [`crypto_ipcrypt_keygen`](../crypto.lm2#L1992):**
+**Call shape [`crypto_ipcrypt_keygen`](../crypto.lm2#L9333):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_keygen(input_k)
@@ -8293,9 +8807,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_ND_INPUTBYTES_b8be8029c9` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_ND_OUTPUTB_d9f0e34038` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_ND_KEYBYTE_748b4f1a23` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_ND_INPUTBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_ND_OUTPUTBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_nd_decrypt ( unsigned char out [ crypto_ipcrypt_ND_INPUTBYTES ] , const unsigned char in [ crypto_ipcrypt_ND_OUTPUTBYTES ] , const unsigned char k [ crypto_ipcrypt_ND_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8303,7 +8817,7 @@ SODIUM_EXPORT void crypto_ipcrypt_nd_decrypt ( unsigned char out [ crypto_ipcryp
 
 **Native result:** `void`.
 
-**Call shape [`crypto_ipcrypt_nd_decrypt`](../crypto.lm2#L4798):**
+**Call shape [`crypto_ipcrypt_nd_decrypt`](../crypto.lm2#L6626):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_nd_decrypt(input_out input_in input_k)
@@ -8323,10 +8837,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_ND_OUTPUTBYTES_ba8493c3f6` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_ND_INPUTBY_4b948b6919` | — |
-| `t` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_ND_TWEAKBY_fcbd250834` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_ND_KEYBYTE_748b4f1a23` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_ND_OUTPUTBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_ND_INPUTBYTES` | — |
+| `t` | `const_unsigned_char_array_crypto_ipcrypt_ND_TWEAKBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_nd_encrypt ( unsigned char out [ crypto_ipcrypt_ND_OUTPUTBYTES ] , const unsigned char in [ crypto_ipcrypt_ND_INPUTBYTES ] , const unsigned char t [ crypto_ipcrypt_ND_TWEAKBYTES ] , const unsigned char k [ crypto_ipcrypt_ND_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8334,7 +8848,7 @@ SODIUM_EXPORT void crypto_ipcrypt_nd_encrypt ( unsigned char out [ crypto_ipcryp
 
 **Native result:** `void`.
 
-**Call shape [`crypto_ipcrypt_nd_encrypt`](../crypto.lm2#L4813):**
+**Call shape [`crypto_ipcrypt_nd_encrypt`](../crypto.lm2#L6641):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_nd_encrypt(input_out input_in input_t input_k)
@@ -8354,13 +8868,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_nd_inputbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_ipcrypt_nd_inputbytes`](../crypto.lm2#L6870):**
+**Call shape [`crypto_ipcrypt_nd_inputbytes`](../crypto.lm2#L7766):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_nd_inputbytes()
@@ -8380,13 +8896,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_nd_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_ipcrypt_nd_keybytes`](../crypto.lm2#L6875):**
+**Call shape [`crypto_ipcrypt_nd_keybytes`](../crypto.lm2#L7771):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_nd_keybytes()
@@ -8406,7 +8924,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_ND_KEYBYTES_9083a01f7a` | — |
+| `k` | `unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_nd_keygen ( unsigned char k [ crypto_ipcrypt_ND_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8414,7 +8932,7 @@ SODIUM_EXPORT void crypto_ipcrypt_nd_keygen ( unsigned char k [ crypto_ipcrypt_N
 
 **Native result:** `void`.
 
-**Call shape [`crypto_ipcrypt_nd_keygen`](../crypto.lm2#L2010):**
+**Call shape [`crypto_ipcrypt_nd_keygen`](../crypto.lm2#L9401):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_nd_keygen(input_k)
@@ -8434,13 +8952,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_nd_outputbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_ipcrypt_nd_outputbytes`](../crypto.lm2#L6880):**
+**Call shape [`crypto_ipcrypt_nd_outputbytes`](../crypto.lm2#L7776):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_nd_outputbytes()
@@ -8460,13 +8980,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_nd_tweakbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_ipcrypt_nd_tweakbytes`](../crypto.lm2#L6885):**
+**Call shape [`crypto_ipcrypt_nd_tweakbytes`](../crypto.lm2#L7781):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_nd_tweakbytes()
@@ -8486,9 +9008,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_NDX_INPUTBYTES_7b23b7893f` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_NDX_OUTPUT_9a05793479` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_NDX_KEYBYT_4c44aec335` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_NDX_INPUTBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_NDX_OUTPUTBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_ndx_decrypt ( unsigned char out [ crypto_ipcrypt_NDX_INPUTBYTES ] , const unsigned char in [ crypto_ipcrypt_NDX_OUTPUTBYTES ] , const unsigned char k [ crypto_ipcrypt_NDX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8496,7 +9018,7 @@ SODIUM_EXPORT void crypto_ipcrypt_ndx_decrypt ( unsigned char out [ crypto_ipcry
 
 **Native result:** `void`.
 
-**Call shape [`crypto_ipcrypt_ndx_decrypt`](../crypto.lm2#L4770):**
+**Call shape [`crypto_ipcrypt_ndx_decrypt`](../crypto.lm2#L6598):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_ndx_decrypt(input_out input_in input_k)
@@ -8516,10 +9038,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_NDX_OUTPUTBYTES_1dcdeff4f6` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_NDX_INPUTB_3786ed52bb` | — |
-| `t` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_NDX_TWEAKB_1ad0b0302f` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_NDX_KEYBYT_4c44aec335` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_NDX_OUTPUTBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_NDX_INPUTBYTES` | — |
+| `t` | `const_unsigned_char_array_crypto_ipcrypt_NDX_TWEAKBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_ndx_encrypt ( unsigned char out [ crypto_ipcrypt_NDX_OUTPUTBYTES ] , const unsigned char in [ crypto_ipcrypt_NDX_INPUTBYTES ] , const unsigned char t [ crypto_ipcrypt_NDX_TWEAKBYTES ] , const unsigned char k [ crypto_ipcrypt_NDX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8527,7 +9049,7 @@ SODIUM_EXPORT void crypto_ipcrypt_ndx_encrypt ( unsigned char out [ crypto_ipcry
 
 **Native result:** `void`.
 
-**Call shape [`crypto_ipcrypt_ndx_encrypt`](../crypto.lm2#L4785):**
+**Call shape [`crypto_ipcrypt_ndx_encrypt`](../crypto.lm2#L6613):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_ndx_encrypt(input_out input_in input_t input_k)
@@ -8547,13 +9069,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_ndx_inputbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_ipcrypt_ndx_inputbytes`](../crypto.lm2#L6890):**
+**Call shape [`crypto_ipcrypt_ndx_inputbytes`](../crypto.lm2#L7786):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_ndx_inputbytes()
@@ -8573,13 +9097,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_ndx_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_ipcrypt_ndx_keybytes`](../crypto.lm2#L6895):**
+**Call shape [`crypto_ipcrypt_ndx_keybytes`](../crypto.lm2#L7791):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_ndx_keybytes()
@@ -8599,7 +9125,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_NDX_KEYBYTES_826b93afb8` | — |
+| `k` | `unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_ndx_keygen ( unsigned char k [ crypto_ipcrypt_NDX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8607,7 +9133,7 @@ SODIUM_EXPORT void crypto_ipcrypt_ndx_keygen ( unsigned char k [ crypto_ipcrypt_
 
 **Native result:** `void`.
 
-**Call shape [`crypto_ipcrypt_ndx_keygen`](../crypto.lm2#L2001):**
+**Call shape [`crypto_ipcrypt_ndx_keygen`](../crypto.lm2#L9362):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_ndx_keygen(input_k)
@@ -8627,13 +9153,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_ndx_outputbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_ipcrypt_ndx_outputbytes`](../crypto.lm2#L6900):**
+**Call shape [`crypto_ipcrypt_ndx_outputbytes`](../crypto.lm2#L7796):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_ndx_outputbytes()
@@ -8653,13 +9181,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_ndx_tweakbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_ipcrypt_ndx_tweakbytes`](../crypto.lm2#L6905):**
+**Call shape [`crypto_ipcrypt_ndx_tweakbytes`](../crypto.lm2#L7801):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_ndx_tweakbytes()
@@ -8679,13 +9209,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_pfx_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_ipcrypt_pfx_bytes`](../crypto.lm2#L6910):**
+**Call shape [`crypto_ipcrypt_pfx_bytes`](../crypto.lm2#L7806):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_pfx_bytes()
@@ -8705,9 +9237,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_PFX_BYTES_d7e5fc1267` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_PFX_BYTES_94880b9823` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_PFX_KEYBYT_7dfa76a412` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_pfx_decrypt ( unsigned char out [ crypto_ipcrypt_PFX_BYTES ] , const unsigned char in [ crypto_ipcrypt_PFX_BYTES ] , const unsigned char k [ crypto_ipcrypt_PFX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8715,7 +9247,7 @@ SODIUM_EXPORT void crypto_ipcrypt_pfx_decrypt ( unsigned char out [ crypto_ipcry
 
 **Native result:** `void`.
 
-**Call shape [`crypto_ipcrypt_pfx_decrypt`](../crypto.lm2#L4826):**
+**Call shape [`crypto_ipcrypt_pfx_decrypt`](../crypto.lm2#L6654):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_pfx_decrypt(input_out input_in input_k)
@@ -8735,9 +9267,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_PFX_BYTES_d7e5fc1267` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_PFX_BYTES_94880b9823` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_PFX_KEYBYT_7dfa76a412` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_pfx_encrypt ( unsigned char out [ crypto_ipcrypt_PFX_BYTES ] , const unsigned char in [ crypto_ipcrypt_PFX_BYTES ] , const unsigned char k [ crypto_ipcrypt_PFX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8745,7 +9277,7 @@ SODIUM_EXPORT void crypto_ipcrypt_pfx_encrypt ( unsigned char out [ crypto_ipcry
 
 **Native result:** `void`.
 
-**Call shape [`crypto_ipcrypt_pfx_encrypt`](../crypto.lm2#L4833):**
+**Call shape [`crypto_ipcrypt_pfx_encrypt`](../crypto.lm2#L6661):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_pfx_encrypt(input_out input_in input_k)
@@ -8765,13 +9297,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_pfx_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_ipcrypt_pfx_keybytes`](../crypto.lm2#L6915):**
+**Call shape [`crypto_ipcrypt_pfx_keybytes`](../crypto.lm2#L7811):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_pfx_keybytes()
@@ -8791,7 +9325,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_PFX_KEYBYTES_26d3773baa` | — |
+| `k` | `unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_pfx_keygen ( unsigned char k [ crypto_ipcrypt_PFX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8799,7 +9333,7 @@ SODIUM_EXPORT void crypto_ipcrypt_pfx_keygen ( unsigned char k [ crypto_ipcrypt_
 
 **Native result:** `void`.
 
-**Call shape [`crypto_ipcrypt_pfx_keygen`](../crypto.lm2#L2019):**
+**Call shape [`crypto_ipcrypt_pfx_keygen`](../crypto.lm2#L9440):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_pfx_keygen(input_k)
@@ -8819,13 +9353,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_blake2b_bytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_blake2b_bytes_max`](../crypto.lm2#L6920):**
+**Call shape [`crypto_kdf_blake2b_bytes_max`](../crypto.lm2#L7816):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_blake2b_bytes_max()
@@ -8845,13 +9381,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_blake2b_bytes_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_blake2b_bytes_min`](../crypto.lm2#L6925):**
+**Call shape [`crypto_kdf_blake2b_bytes_min`](../crypto.lm2#L7821):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_blake2b_bytes_min()
@@ -8871,13 +9409,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_blake2b_contextbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_blake2b_contextbytes`](../crypto.lm2#L6930):**
+**Call shape [`crypto_kdf_blake2b_contextbytes`](../crypto.lm2#L7826):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_blake2b_contextbytes()
@@ -8897,11 +9437,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `subkey` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `subkey` | `@uchar` | — |
 | `subkey_len` | `size_t` | — |
-| `subkey_id` | `c.uint64_t` | — |
-| `ctx` | `c.lmx_base_libsodium_readonly_char_crypto_kdf_blake2b_CONTEXTBYTES_ae5e4202ac` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kdf_blake2b_KEYBYT_773ad53a65` | — |
+| `subkey_id` | `uint64_t` | — |
+| `ctx` | `const_char_array_crypto_kdf_blake2b_CONTEXTBYTES` | — |
+| `key` | `const_unsigned_char_array_crypto_kdf_blake2b_KEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_blake2b_derive_from_key ( unsigned char * subkey , size_t subkey_len , uint64_t subkey_id , const char ctx [ crypto_kdf_blake2b_CONTEXTBYTES ] , const unsigned char key [ crypto_kdf_blake2b_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8909,7 +9451,7 @@ SODIUM_EXPORT int crypto_kdf_blake2b_derive_from_key ( unsigned char * subkey , 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kdf_blake2b_derive_from_key`](../crypto.lm2#L4619):**
+**Call shape [`crypto_kdf_blake2b_derive_from_key`](../crypto.lm2#L6344):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_blake2b_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
@@ -8929,13 +9471,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_blake2b_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_blake2b_keybytes`](../crypto.lm2#L6935):**
+**Call shape [`crypto_kdf_blake2b_keybytes`](../crypto.lm2#L7831):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_blake2b_keybytes()
@@ -8955,13 +9499,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_bytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_bytes_max`](../crypto.lm2#L6940):**
+**Call shape [`crypto_kdf_bytes_max`](../crypto.lm2#L7836):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_bytes_max()
@@ -8981,13 +9527,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_bytes_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_bytes_min`](../crypto.lm2#L6945):**
+**Call shape [`crypto_kdf_bytes_min`](../crypto.lm2#L7841):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_bytes_min()
@@ -9007,13 +9555,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_contextbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_contextbytes`](../crypto.lm2#L6950):**
+**Call shape [`crypto_kdf_contextbytes`](../crypto.lm2#L7846):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_contextbytes()
@@ -9033,11 +9583,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `subkey` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `subkey` | `@uchar` | — |
 | `subkey_len` | `size_t` | — |
-| `subkey_id` | `c.uint64_t` | — |
-| `ctx` | `c.lmx_base_libsodium_readonly_char_crypto_kdf_CONTEXTBYTES_f150befbc9` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kdf_KEYBYTES_f65864e8d4` | — |
+| `subkey_id` | `uint64_t` | — |
+| `ctx` | `const_char_array_crypto_kdf_CONTEXTBYTES` | — |
+| `key` | `const_unsigned_char_array_crypto_kdf_KEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_derive_from_key ( unsigned char * subkey , size_t subkey_len , uint64_t subkey_id , const char ctx [ crypto_kdf_CONTEXTBYTES ] , const unsigned char key [ crypto_kdf_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -9045,7 +9597,7 @@ SODIUM_EXPORT int crypto_kdf_derive_from_key ( unsigned char * subkey , size_t s
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kdf_derive_from_key`](../crypto.lm2#L4601):**
+**Call shape [`crypto_kdf_derive_from_key`](../crypto.lm2#L6326):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
@@ -9065,13 +9617,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha256_bytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_hkdf_sha256_bytes_max`](../crypto.lm2#L6955):**
+**Call shape [`crypto_kdf_hkdf_sha256_bytes_max`](../crypto.lm2#L7851):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_max()
@@ -9091,13 +9645,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha256_bytes_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_hkdf_sha256_bytes_min`](../crypto.lm2#L6960):**
+**Call shape [`crypto_kdf_hkdf_sha256_bytes_min`](../crypto.lm2#L7856):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_min()
@@ -9117,11 +9673,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `out_len` | `size_t` | — |
-| `ctx` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
+| `ctx` | `const_char_ptr` | — |
 | `ctx_len` | `size_t` | — |
-| `prk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kdf_hkdf_sha256_KE_19f829c176` | — |
+| `prk` | `const_unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha256_expand ( unsigned char * out , size_t out_len , const char * ctx , size_t ctx_len , const unsigned char prk [ crypto_kdf_hkdf_sha256_KEYBYTES ] ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9129,7 +9687,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha256_expand ( unsigned char * out , size_t o
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kdf_hkdf_sha256_expand`](../crypto.lm2#L4522):**
+**Call shape [`crypto_kdf_hkdf_sha256_expand`](../crypto.lm2#L6193):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
@@ -9149,11 +9707,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prk` | `c.lmx_base_libsodium_unsigned_char_crypto_kdf_hkdf_sha256_KEYBYTES_dfa8ce26d4` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
+| `salt` | `const_uchar_ptr` | — |
 | `salt_len` | `size_t` | — |
-| `ikm` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `ikm` | `const_uchar_ptr` | — |
 | `ikm_len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract ( unsigned char prk [ crypto_kdf_hkdf_sha256_KEYBYTES ] , const unsigned char * salt , size_t salt_len , const unsigned char * ikm , size_t ikm_len ) __attribute__ ( ( nonnull ( 4 ) ) )
@@ -9161,7 +9721,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract ( unsigned char prk [ crypto_kd
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kdf_hkdf_sha256_extract`](../crypto.lm2#L4851):**
+**Call shape [`crypto_kdf_hkdf_sha256_extract`](../crypto.lm2#L6679):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
@@ -9181,8 +9741,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_kdf_hkdf_sha256_state` | — |
-| `prk` | `c.lmx_base_libsodium_unsigned_char_crypto_kdf_hkdf_sha256_KEYBYTES_dfa8ce26d4` | — |
+| `state` | `@crypto_kdf_hkdf_sha256_state` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract_final ( crypto_kdf_hkdf_sha256_state * state , unsigned char prk [ crypto_kdf_hkdf_sha256_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -9190,7 +9752,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract_final ( crypto_kdf_hkdf_sha256_
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kdf_hkdf_sha256_extract_final`](../crypto.lm2#L5498):**
+**Call shape [`crypto_kdf_hkdf_sha256_extract_final`](../crypto.lm2#L3671):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_extract_final(input_state input_prk)
@@ -9210,9 +9772,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_kdf_hkdf_sha256_state` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_kdf_hkdf_sha256_state` | — |
+| `salt` | `const_uchar_ptr` | — |
 | `salt_len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract_init ( crypto_kdf_hkdf_sha256_state * state , const unsigned char * salt , size_t salt_len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9220,7 +9784,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract_init ( crypto_kdf_hkdf_sha256_s
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kdf_hkdf_sha256_extract_init`](../crypto.lm2#L5486):**
+**Call shape [`crypto_kdf_hkdf_sha256_extract_init`](../crypto.lm2#L3659):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt input_salt_len)
@@ -9240,9 +9804,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_kdf_hkdf_sha256_state` | — |
-| `ikm` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_kdf_hkdf_sha256_state` | — |
+| `ikm` | `const_uchar_ptr` | — |
 | `ikm_len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract_update ( crypto_kdf_hkdf_sha256_state * state , const unsigned char * ikm , size_t ikm_len ) __attribute__ ( ( nonnull ) )
@@ -9250,7 +9816,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract_update ( crypto_kdf_hkdf_sha256
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kdf_hkdf_sha256_extract_update`](../crypto.lm2#L5473):**
+**Call shape [`crypto_kdf_hkdf_sha256_extract_update`](../crypto.lm2#L3646):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_extract_update(input_state input_ikm input_ikm_len)
@@ -9270,13 +9836,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha256_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_hkdf_sha256_keybytes`](../crypto.lm2#L6965):**
+**Call shape [`crypto_kdf_hkdf_sha256_keybytes`](../crypto.lm2#L7861):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
@@ -9296,7 +9864,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prk` | `c.lmx_base_libsodium_unsigned_char_crypto_kdf_hkdf_sha256_KEYBYTES_dfa8ce26d4` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_kdf_hkdf_sha256_keygen ( unsigned char prk [ crypto_kdf_hkdf_sha256_KEYBYTES ] )
@@ -9304,7 +9872,7 @@ SODIUM_EXPORT void crypto_kdf_hkdf_sha256_keygen ( unsigned char prk [ crypto_kd
 
 **Native result:** `void`.
 
-**Call shape [`crypto_kdf_hkdf_sha256_keygen`](../crypto.lm2#L2037):**
+**Call shape [`crypto_kdf_hkdf_sha256_keygen`](../crypto.lm2#L9478):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
@@ -9324,13 +9892,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha256_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_hkdf_sha256_statebytes`](../crypto.lm2#L6970):**
+**Call shape [`crypto_kdf_hkdf_sha256_statebytes`](../crypto.lm2#L7866):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_statebytes()
@@ -9350,13 +9920,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha512_bytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_hkdf_sha512_bytes_max`](../crypto.lm2#L6975):**
+**Call shape [`crypto_kdf_hkdf_sha512_bytes_max`](../crypto.lm2#L7871):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_max()
@@ -9376,13 +9948,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha512_bytes_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_hkdf_sha512_bytes_min`](../crypto.lm2#L6980):**
+**Call shape [`crypto_kdf_hkdf_sha512_bytes_min`](../crypto.lm2#L7876):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_min()
@@ -9402,11 +9976,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `out_len` | `size_t` | — |
-| `ctx` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
+| `ctx` | `const_char_ptr` | — |
 | `ctx_len` | `size_t` | — |
-| `prk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kdf_hkdf_sha512_KE_34c7be442e` | — |
+| `prk` | `const_unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha512_expand ( unsigned char * out , size_t out_len , const char * ctx , size_t ctx_len , const unsigned char prk [ crypto_kdf_hkdf_sha512_KEYBYTES ] ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9414,7 +9990,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha512_expand ( unsigned char * out , size_t o
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kdf_hkdf_sha512_expand`](../crypto.lm2#L4583):**
+**Call shape [`crypto_kdf_hkdf_sha512_expand`](../crypto.lm2#L6211):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
@@ -9434,11 +10010,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prk` | `c.lmx_base_libsodium_unsigned_char_crypto_kdf_hkdf_sha512_KEYBYTES_2d3e5a84af` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
+| `salt` | `const_uchar_ptr` | — |
 | `salt_len` | `size_t` | — |
-| `ikm` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `ikm` | `const_uchar_ptr` | — |
 | `ikm_len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract ( unsigned char prk [ crypto_kdf_hkdf_sha512_KEYBYTES ] , const unsigned char * salt , size_t salt_len , const unsigned char * ikm , size_t ikm_len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9446,7 +10024,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract ( unsigned char prk [ crypto_kd
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kdf_hkdf_sha512_extract`](../crypto.lm2#L4869):**
+**Call shape [`crypto_kdf_hkdf_sha512_extract`](../crypto.lm2#L6697):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
@@ -9466,8 +10044,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_kdf_hkdf_sha512_state` | — |
-| `prk` | `c.lmx_base_libsodium_unsigned_char_crypto_kdf_hkdf_sha512_KEYBYTES_2d3e5a84af` | — |
+| `state` | `@crypto_kdf_hkdf_sha512_state` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract_final ( crypto_kdf_hkdf_sha512_state * state , unsigned char prk [ crypto_kdf_hkdf_sha512_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -9475,7 +10055,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract_final ( crypto_kdf_hkdf_sha512_
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kdf_hkdf_sha512_extract_final`](../crypto.lm2#L5537):**
+**Call shape [`crypto_kdf_hkdf_sha512_extract_final`](../crypto.lm2#L3710):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_extract_final(input_state input_prk)
@@ -9495,9 +10075,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_kdf_hkdf_sha512_state` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_kdf_hkdf_sha512_state` | — |
+| `salt` | `const_uchar_ptr` | — |
 | `salt_len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract_init ( crypto_kdf_hkdf_sha512_state * state , const unsigned char * salt , size_t salt_len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9505,7 +10087,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract_init ( crypto_kdf_hkdf_sha512_s
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kdf_hkdf_sha512_extract_init`](../crypto.lm2#L5525):**
+**Call shape [`crypto_kdf_hkdf_sha512_extract_init`](../crypto.lm2#L3698):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt input_salt_len)
@@ -9525,9 +10107,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_kdf_hkdf_sha512_state` | — |
-| `ikm` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_kdf_hkdf_sha512_state` | — |
+| `ikm` | `const_uchar_ptr` | — |
 | `ikm_len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract_update ( crypto_kdf_hkdf_sha512_state * state , const unsigned char * ikm , size_t ikm_len ) __attribute__ ( ( nonnull ) )
@@ -9535,7 +10119,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract_update ( crypto_kdf_hkdf_sha512
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kdf_hkdf_sha512_extract_update`](../crypto.lm2#L5512):**
+**Call shape [`crypto_kdf_hkdf_sha512_extract_update`](../crypto.lm2#L3685):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_extract_update(input_state input_ikm input_ikm_len)
@@ -9555,13 +10139,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha512_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_hkdf_sha512_keybytes`](../crypto.lm2#L6985):**
+**Call shape [`crypto_kdf_hkdf_sha512_keybytes`](../crypto.lm2#L7881):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_keybytes()
@@ -9581,7 +10167,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prk` | `c.lmx_base_libsodium_unsigned_char_crypto_kdf_hkdf_sha512_KEYBYTES_2d3e5a84af` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_kdf_hkdf_sha512_keygen ( unsigned char prk [ crypto_kdf_hkdf_sha512_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -9589,7 +10175,7 @@ SODIUM_EXPORT void crypto_kdf_hkdf_sha512_keygen ( unsigned char prk [ crypto_kd
 
 **Native result:** `void`.
 
-**Call shape [`crypto_kdf_hkdf_sha512_keygen`](../crypto.lm2#L2046):**
+**Call shape [`crypto_kdf_hkdf_sha512_keygen`](../crypto.lm2#L9497):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
@@ -9609,13 +10195,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha512_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_hkdf_sha512_statebytes`](../crypto.lm2#L6990):**
+**Call shape [`crypto_kdf_hkdf_sha512_statebytes`](../crypto.lm2#L7886):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_statebytes()
@@ -9635,13 +10223,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kdf_keybytes`](../crypto.lm2#L6995):**
+**Call shape [`crypto_kdf_keybytes`](../crypto.lm2#L7891):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_keybytes()
@@ -9661,7 +10251,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_kdf_KEYBYTES_b401ba71c3` | — |
+| `k` | `unsigned_char_array_crypto_kdf_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_kdf_keygen ( unsigned char k [ crypto_kdf_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -9669,7 +10259,7 @@ SODIUM_EXPORT void crypto_kdf_keygen ( unsigned char k [ crypto_kdf_KEYBYTES ] )
 
 **Native result:** `void`.
 
-**Call shape [`crypto_kdf_keygen`](../crypto.lm2#L2028):**
+**Call shape [`crypto_kdf_keygen`](../crypto.lm2#L9459):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_keygen(input_k)
@@ -9689,13 +10279,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_kdf_primitive ( void ) __attribute__ ( ( warn_unused_result ) )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_kdf_primitive`](../crypto.lm2#L6080):**
+**Call shape [`crypto_kdf_primitive`](../crypto.lm2#L7019):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_primitive()
@@ -9715,13 +10307,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_ciphertextbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kem_ciphertextbytes`](../crypto.lm2#L7000):**
+**Call shape [`crypto_kem_ciphertextbytes`](../crypto.lm2#L7896):**
 
 ```lm2
 crypto\libsodium\crypto_kem_ciphertextbytes()
@@ -9741,9 +10335,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ss` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `ct` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `ss` | `@uchar` | — |
+| `ct` | `const_uchar_ptr` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_dec ( unsigned char * ss , const unsigned char * ct , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -9751,7 +10347,7 @@ SODIUM_EXPORT int crypto_kem_dec ( unsigned char * ss , const unsigned char * ct
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kem_dec`](../crypto.lm2#L3295):**
+**Call shape [`crypto_kem_dec`](../crypto.lm2#L4494):**
 
 ```lm2
 crypto\libsodium\crypto_kem_dec(input_ss input_ct input_sk)
@@ -9771,9 +10367,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ct` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `ss` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `ct` | `@uchar` | — |
+| `ss` | `@uchar` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_enc ( unsigned char * ct , unsigned char * ss , const unsigned char * pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -9781,7 +10379,7 @@ SODIUM_EXPORT int crypto_kem_enc ( unsigned char * ct , unsigned char * ss , con
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kem_enc`](../crypto.lm2#L4402):**
+**Call shape [`crypto_kem_enc`](../crypto.lm2#L5367):**
 
 ```lm2
 crypto\libsodium\crypto_kem_enc(input_ct input_ss input_pk)
@@ -9801,8 +10399,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `@uchar` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( nonnull ) )
@@ -9810,7 +10410,7 @@ SODIUM_EXPORT int crypto_kem_keypair ( unsigned char * pk , unsigned char * sk )
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kem_keypair`](../crypto.lm2#L1843):**
+**Call shape [`crypto_kem_keypair`](../crypto.lm2#L9001):**
 
 ```lm2
 crypto\libsodium\crypto_kem_keypair(input_pk input_sk)
@@ -9830,13 +10430,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_mlkem768_ciphertextbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kem_mlkem768_ciphertextbytes`](../crypto.lm2#L7005):**
+**Call shape [`crypto_kem_mlkem768_ciphertextbytes`](../crypto.lm2#L7901):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_ciphertextbytes()
@@ -9856,9 +10458,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ss` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_SHAREDSECRETBY_9b1a6a88d4` | — |
-| `ct` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_mlkem768_CIPHE_365f4df9ad` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_mlkem768_SECRE_35fec78acd` | — |
+| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | — |
+| `ct` | `const_unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | — |
+| `sk` | `const_unsigned_char_array_crypto_kem_mlkem768_SECRETKEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_mlkem768_dec ( unsigned char ss [ crypto_kem_mlkem768_SHAREDSECRETBYTES ] , const unsigned char ct [ crypto_kem_mlkem768_CIPHERTEXTBYTES ] , const unsigned char sk [ crypto_kem_mlkem768_SECRETKEYBYTES ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -9866,7 +10470,7 @@ SODIUM_EXPORT int crypto_kem_mlkem768_dec ( unsigned char ss [ crypto_kem_mlkem7
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kem_mlkem768_dec`](../crypto.lm2#L4939):**
+**Call shape [`crypto_kem_mlkem768_dec`](../crypto.lm2#L6767):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_dec(input_ss input_ct input_sk)
@@ -9886,9 +10490,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ct` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_CIPHERTEXTBYTE_4977e391bc` | — |
-| `ss` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_SHAREDSECRETBY_9b1a6a88d4` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_mlkem768_PUBLI_865f815fff` | — |
+| `ct` | `unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | — |
+| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | — |
+| `pk` | `const_unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_mlkem768_enc ( unsigned char ct [ crypto_kem_mlkem768_CIPHERTEXTBYTES ] , unsigned char ss [ crypto_kem_mlkem768_SHAREDSECRETBYTES ] , const unsigned char pk [ crypto_kem_mlkem768_PUBLICKEYBYTES ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -9896,7 +10502,7 @@ SODIUM_EXPORT int crypto_kem_mlkem768_enc ( unsigned char ct [ crypto_kem_mlkem7
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kem_mlkem768_enc`](../crypto.lm2#L4899):**
+**Call shape [`crypto_kem_mlkem768_enc`](../crypto.lm2#L6711):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_enc(input_ct input_ss input_pk)
@@ -9916,10 +10522,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ct` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_CIPHERTEXTBYTE_4977e391bc` | — |
-| `ss` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_SHAREDSECRETBY_9b1a6a88d4` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_mlkem768_PUBLI_865f815fff` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_32_cf5a6358db` | — |
+| `ct` | `unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | — |
+| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | — |
+| `pk` | `const_unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | — |
+| `seed` | `const_uchar_array_32_parameter` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_mlkem768_enc_deterministic ( unsigned char ct [ crypto_kem_mlkem768_CIPHERTEXTBYTES ] , unsigned char ss [ crypto_kem_mlkem768_SHAREDSECRETBYTES ] , const unsigned char pk [ crypto_kem_mlkem768_PUBLICKEYBYTES ] , const unsigned char seed [ 32 ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -9927,7 +10535,7 @@ SODIUM_EXPORT int crypto_kem_mlkem768_enc_deterministic ( unsigned char ct [ cry
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kem_mlkem768_enc_deterministic`](../crypto.lm2#L4885):**
+**Call shape [`crypto_kem_mlkem768_enc_deterministic`](../crypto.lm2#L6727):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_enc_deterministic(input_ct input_ss input_pk input_seed)
@@ -9947,8 +10555,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_PUBLICKEYBYTES_5d16663138` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_SECRETKEYBYTES_aa91c9eabd` | — |
+| `pk` | `unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | — |
+| `sk` | `unsigned_char_array_crypto_kem_mlkem768_SECRETKEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_mlkem768_keypair ( unsigned char pk [ crypto_kem_mlkem768_PUBLICKEYBYTES ] , unsigned char sk [ crypto_kem_mlkem768_SECRETKEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -9956,7 +10566,7 @@ SODIUM_EXPORT int crypto_kem_mlkem768_keypair ( unsigned char pk [ crypto_kem_ml
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kem_mlkem768_keypair`](../crypto.lm2#L4925):**
+**Call shape [`crypto_kem_mlkem768_keypair`](../crypto.lm2#L6753):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_keypair(input_pk input_sk)
@@ -9976,13 +10586,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_mlkem768_publickeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kem_mlkem768_publickeybytes`](../crypto.lm2#L7010):**
+**Call shape [`crypto_kem_mlkem768_publickeybytes`](../crypto.lm2#L7906):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_publickeybytes()
@@ -10002,13 +10614,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_mlkem768_secretkeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kem_mlkem768_secretkeybytes`](../crypto.lm2#L7015):**
+**Call shape [`crypto_kem_mlkem768_secretkeybytes`](../crypto.lm2#L7911):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_secretkeybytes()
@@ -10028,9 +10642,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_PUBLICKEYBYTES_5d16663138` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_SECRETKEYBYTES_aa91c9eabd` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_mlkem768_SEEDB_861c79fbac` | — |
+| `pk` | `unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | — |
+| `sk` | `unsigned_char_array_crypto_kem_mlkem768_SECRETKEYBYTES` | — |
+| `seed` | `const_unsigned_char_array_crypto_kem_mlkem768_SEEDBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_mlkem768_seed_keypair ( unsigned char pk [ crypto_kem_mlkem768_PUBLICKEYBYTES ] , unsigned char sk [ crypto_kem_mlkem768_SECRETKEYBYTES ] , const unsigned char seed [ crypto_kem_mlkem768_SEEDBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -10038,7 +10654,7 @@ SODIUM_EXPORT int crypto_kem_mlkem768_seed_keypair ( unsigned char pk [ crypto_k
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kem_mlkem768_seed_keypair`](../crypto.lm2#L4913):**
+**Call shape [`crypto_kem_mlkem768_seed_keypair`](../crypto.lm2#L6741):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_seed_keypair(input_pk input_sk input_seed)
@@ -10058,13 +10674,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_mlkem768_seedbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kem_mlkem768_seedbytes`](../crypto.lm2#L7020):**
+**Call shape [`crypto_kem_mlkem768_seedbytes`](../crypto.lm2#L7916):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_seedbytes()
@@ -10084,13 +10702,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_mlkem768_sharedsecretbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kem_mlkem768_sharedsecretbytes`](../crypto.lm2#L7025):**
+**Call shape [`crypto_kem_mlkem768_sharedsecretbytes`](../crypto.lm2#L7921):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_sharedsecretbytes()
@@ -10110,13 +10730,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_kem_primitive ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_kem_primitive`](../crypto.lm2#L6085):**
+**Call shape [`crypto_kem_primitive`](../crypto.lm2#L7024):**
 
 ```lm2
 crypto\libsodium\crypto_kem_primitive()
@@ -10136,13 +10758,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_publickeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kem_publickeybytes`](../crypto.lm2#L7030):**
+**Call shape [`crypto_kem_publickeybytes`](../crypto.lm2#L7926):**
 
 ```lm2
 crypto\libsodium\crypto_kem_publickeybytes()
@@ -10162,13 +10786,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_secretkeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kem_secretkeybytes`](../crypto.lm2#L7035):**
+**Call shape [`crypto_kem_secretkeybytes`](../crypto.lm2#L7931):**
 
 ```lm2
 crypto\libsodium\crypto_kem_secretkeybytes()
@@ -10188,9 +10814,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `@uchar` | — |
+| `seed` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_seed_keypair ( unsigned char * pk , unsigned char * sk , const unsigned char * seed ) __attribute__ ( ( nonnull ) )
@@ -10198,7 +10826,7 @@ SODIUM_EXPORT int crypto_kem_seed_keypair ( unsigned char * pk , unsigned char *
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kem_seed_keypair`](../crypto.lm2#L4436):**
+**Call shape [`crypto_kem_seed_keypair`](../crypto.lm2#L5410):**
 
 ```lm2
 crypto\libsodium\crypto_kem_seed_keypair(input_pk input_sk input_seed)
@@ -10218,13 +10846,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_seedbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kem_seedbytes`](../crypto.lm2#L7040):**
+**Call shape [`crypto_kem_seedbytes`](../crypto.lm2#L7936):**
 
 ```lm2
 crypto\libsodium\crypto_kem_seedbytes()
@@ -10244,13 +10874,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_sharedsecretbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kem_sharedsecretbytes`](../crypto.lm2#L7045):**
+**Call shape [`crypto_kem_sharedsecretbytes`](../crypto.lm2#L7941):**
 
 ```lm2
 crypto\libsodium\crypto_kem_sharedsecretbytes()
@@ -10270,13 +10902,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_xwing_ciphertextbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kem_xwing_ciphertextbytes`](../crypto.lm2#L7050):**
+**Call shape [`crypto_kem_xwing_ciphertextbytes`](../crypto.lm2#L7946):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_ciphertextbytes()
@@ -10296,9 +10930,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ss` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_SHAREDSECRETBYTES_f283ff55c6` | — |
-| `ct` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_xwing_CIPHERTE_a7533dd9dd` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_xwing_SECRETKE_572aeaca35` | — |
+| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | — |
+| `ct` | `const_unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | — |
+| `sk` | `const_unsigned_char_array_crypto_kem_xwing_SECRETKEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_xwing_dec ( unsigned char ss [ crypto_kem_xwing_SHAREDSECRETBYTES ] , const unsigned char ct [ crypto_kem_xwing_CIPHERTEXTBYTES ] , const unsigned char sk [ crypto_kem_xwing_SECRETKEYBYTES ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -10306,7 +10942,7 @@ SODIUM_EXPORT int crypto_kem_xwing_dec ( unsigned char ss [ crypto_kem_xwing_SHA
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kem_xwing_dec`](../crypto.lm2#L5009):**
+**Call shape [`crypto_kem_xwing_dec`](../crypto.lm2#L6837):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_dec(input_ss input_ct input_sk)
@@ -10326,9 +10962,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ct` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_CIPHERTEXTBYTES_d300b323b0` | — |
-| `ss` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_SHAREDSECRETBYTES_f283ff55c6` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_xwing_PUBLICKE_571be8776e` | — |
+| `ct` | `unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | — |
+| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | — |
+| `pk` | `const_unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_xwing_enc ( unsigned char ct [ crypto_kem_xwing_CIPHERTEXTBYTES ] , unsigned char ss [ crypto_kem_xwing_SHAREDSECRETBYTES ] , const unsigned char pk [ crypto_kem_xwing_PUBLICKEYBYTES ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -10336,7 +10974,7 @@ SODIUM_EXPORT int crypto_kem_xwing_enc ( unsigned char ct [ crypto_kem_xwing_CIP
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kem_xwing_enc`](../crypto.lm2#L4969):**
+**Call shape [`crypto_kem_xwing_enc`](../crypto.lm2#L6781):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_enc(input_ct input_ss input_pk)
@@ -10356,10 +10994,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ct` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_CIPHERTEXTBYTES_d300b323b0` | — |
-| `ss` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_SHAREDSECRETBYTES_f283ff55c6` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_xwing_PUBLICKE_571be8776e` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_64_737f5f0609` | — |
+| `ct` | `unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | — |
+| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | — |
+| `pk` | `const_unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | — |
+| `seed` | `const_uchar_array_64_parameter` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_xwing_enc_deterministic ( unsigned char ct [ crypto_kem_xwing_CIPHERTEXTBYTES ] , unsigned char ss [ crypto_kem_xwing_SHAREDSECRETBYTES ] , const unsigned char pk [ crypto_kem_xwing_PUBLICKEYBYTES ] , const unsigned char seed [ 64 ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -10367,7 +11007,7 @@ SODIUM_EXPORT int crypto_kem_xwing_enc_deterministic ( unsigned char ct [ crypto
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kem_xwing_enc_deterministic`](../crypto.lm2#L4955):**
+**Call shape [`crypto_kem_xwing_enc_deterministic`](../crypto.lm2#L6797):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_enc_deterministic(input_ct input_ss input_pk input_seed)
@@ -10387,8 +11027,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_PUBLICKEYBYTES_ced2b8ae03` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_SECRETKEYBYTES_0595f1d800` | — |
+| `pk` | `unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | — |
+| `sk` | `unsigned_char_array_crypto_kem_xwing_SECRETKEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_xwing_keypair ( unsigned char pk [ crypto_kem_xwing_PUBLICKEYBYTES ] , unsigned char sk [ crypto_kem_xwing_SECRETKEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -10396,7 +11038,7 @@ SODIUM_EXPORT int crypto_kem_xwing_keypair ( unsigned char pk [ crypto_kem_xwing
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kem_xwing_keypair`](../crypto.lm2#L4995):**
+**Call shape [`crypto_kem_xwing_keypair`](../crypto.lm2#L6823):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_keypair(input_pk input_sk)
@@ -10416,13 +11058,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_xwing_publickeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kem_xwing_publickeybytes`](../crypto.lm2#L7055):**
+**Call shape [`crypto_kem_xwing_publickeybytes`](../crypto.lm2#L7951):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_publickeybytes()
@@ -10442,13 +11086,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_xwing_secretkeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kem_xwing_secretkeybytes`](../crypto.lm2#L7060):**
+**Call shape [`crypto_kem_xwing_secretkeybytes`](../crypto.lm2#L7956):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_secretkeybytes()
@@ -10468,9 +11114,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_PUBLICKEYBYTES_ced2b8ae03` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_SECRETKEYBYTES_0595f1d800` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_xwing_SEEDBYTE_f988ef1bae` | — |
+| `pk` | `unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | — |
+| `sk` | `unsigned_char_array_crypto_kem_xwing_SECRETKEYBYTES` | — |
+| `seed` | `const_unsigned_char_array_crypto_kem_xwing_SEEDBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_xwing_seed_keypair ( unsigned char pk [ crypto_kem_xwing_PUBLICKEYBYTES ] , unsigned char sk [ crypto_kem_xwing_SECRETKEYBYTES ] , const unsigned char seed [ crypto_kem_xwing_SEEDBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -10478,7 +11126,7 @@ SODIUM_EXPORT int crypto_kem_xwing_seed_keypair ( unsigned char pk [ crypto_kem_
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kem_xwing_seed_keypair`](../crypto.lm2#L4983):**
+**Call shape [`crypto_kem_xwing_seed_keypair`](../crypto.lm2#L6811):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_seed_keypair(input_pk input_sk input_seed)
@@ -10498,13 +11146,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_xwing_seedbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kem_xwing_seedbytes`](../crypto.lm2#L7065):**
+**Call shape [`crypto_kem_xwing_seedbytes`](../crypto.lm2#L7961):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_seedbytes()
@@ -10524,13 +11174,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_xwing_sharedsecretbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kem_xwing_sharedsecretbytes`](../crypto.lm2#L7070):**
+**Call shape [`crypto_kem_xwing_sharedsecretbytes`](../crypto.lm2#L7966):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_sharedsecretbytes()
@@ -10550,11 +11202,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rx` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_SESSIONKEYBYTES_bb1fd281a1` | — |
-| `tx` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_SESSIONKEYBYTES_bb1fd281a1` | — |
-| `client_pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kx_PUBLICKEYBYTES_f56971af43` | — |
-| `client_sk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kx_SECRETKEYBYTES_fe22834086` | — |
-| `server_pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kx_PUBLICKEYBYTES_f56971af43` | — |
+| `rx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
+| `tx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
+| `client_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+| `client_sk` | `const_unsigned_char_array_crypto_kx_SECRETKEYBYTES` | — |
+| `server_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kx_client_session_keys ( unsigned char rx [ crypto_kx_SESSIONKEYBYTES ] , unsigned char tx [ crypto_kx_SESSIONKEYBYTES ] , const unsigned char client_pk [ crypto_kx_PUBLICKEYBYTES ] , const unsigned char client_sk [ crypto_kx_SECRETKEYBYTES ] , const unsigned char server_pk [ crypto_kx_PUBLICKEYBYTES ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 4 , 5 ) ) )
@@ -10562,7 +11216,7 @@ SODIUM_EXPORT int crypto_kx_client_session_keys ( unsigned char rx [ crypto_kx_S
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kx_client_session_keys`](../crypto.lm2#L5053):**
+**Call shape [`crypto_kx_client_session_keys`](../crypto.lm2#L6881):**
 
 ```lm2
 crypto\libsodium\crypto_kx_client_session_keys(input_rx input_tx input_client_pk input_client_sk input_server_pk)
@@ -10582,8 +11236,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_PUBLICKEYBYTES_b0e4b9b75e` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_SECRETKEYBYTES_622ba00228` | — |
+| `pk` | `unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+| `sk` | `unsigned_char_array_crypto_kx_SECRETKEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kx_keypair ( unsigned char pk [ crypto_kx_PUBLICKEYBYTES ] , unsigned char sk [ crypto_kx_SECRETKEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -10591,7 +11247,7 @@ SODIUM_EXPORT int crypto_kx_keypair ( unsigned char pk [ crypto_kx_PUBLICKEYBYTE
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kx_keypair`](../crypto.lm2#L5021):**
+**Call shape [`crypto_kx_keypair`](../crypto.lm2#L6849):**
 
 ```lm2
 crypto\libsodium\crypto_kx_keypair(input_pk input_sk)
@@ -10611,13 +11267,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_kx_primitive ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_kx_primitive`](../crypto.lm2#L6090):**
+**Call shape [`crypto_kx_primitive`](../crypto.lm2#L7029):**
 
 ```lm2
 crypto\libsodium\crypto_kx_primitive()
@@ -10637,13 +11295,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kx_publickeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kx_publickeybytes`](../crypto.lm2#L7075):**
+**Call shape [`crypto_kx_publickeybytes`](../crypto.lm2#L7971):**
 
 ```lm2
 crypto\libsodium\crypto_kx_publickeybytes()
@@ -10663,13 +11323,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kx_secretkeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kx_secretkeybytes`](../crypto.lm2#L7080):**
+**Call shape [`crypto_kx_secretkeybytes`](../crypto.lm2#L7976):**
 
 ```lm2
 crypto\libsodium\crypto_kx_secretkeybytes()
@@ -10689,9 +11351,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_PUBLICKEYBYTES_b0e4b9b75e` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_SECRETKEYBYTES_622ba00228` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kx_SEEDBYTES_40a37144e9` | — |
+| `pk` | `unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+| `sk` | `unsigned_char_array_crypto_kx_SECRETKEYBYTES` | — |
+| `seed` | `const_unsigned_char_array_crypto_kx_SEEDBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kx_seed_keypair ( unsigned char pk [ crypto_kx_PUBLICKEYBYTES ] , unsigned char sk [ crypto_kx_SECRETKEYBYTES ] , const unsigned char seed [ crypto_kx_SEEDBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -10699,7 +11363,7 @@ SODIUM_EXPORT int crypto_kx_seed_keypair ( unsigned char pk [ crypto_kx_PUBLICKE
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kx_seed_keypair`](../crypto.lm2#L5035):**
+**Call shape [`crypto_kx_seed_keypair`](../crypto.lm2#L6863):**
 
 ```lm2
 crypto\libsodium\crypto_kx_seed_keypair(input_pk input_sk input_seed)
@@ -10719,13 +11383,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kx_seedbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kx_seedbytes`](../crypto.lm2#L7085):**
+**Call shape [`crypto_kx_seedbytes`](../crypto.lm2#L7981):**
 
 ```lm2
 crypto\libsodium\crypto_kx_seedbytes()
@@ -10745,11 +11411,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rx` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_SESSIONKEYBYTES_bb1fd281a1` | — |
-| `tx` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_SESSIONKEYBYTES_bb1fd281a1` | — |
-| `server_pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kx_PUBLICKEYBYTES_f56971af43` | — |
-| `server_sk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kx_SECRETKEYBYTES_fe22834086` | — |
-| `client_pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kx_PUBLICKEYBYTES_f56971af43` | — |
+| `rx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
+| `tx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
+| `server_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+| `server_sk` | `const_unsigned_char_array_crypto_kx_SECRETKEYBYTES` | — |
+| `client_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kx_server_session_keys ( unsigned char rx [ crypto_kx_SESSIONKEYBYTES ] , unsigned char tx [ crypto_kx_SESSIONKEYBYTES ] , const unsigned char server_pk [ crypto_kx_PUBLICKEYBYTES ] , const unsigned char server_sk [ crypto_kx_SECRETKEYBYTES ] , const unsigned char client_pk [ crypto_kx_PUBLICKEYBYTES ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 4 , 5 ) ) )
@@ -10757,7 +11425,7 @@ SODIUM_EXPORT int crypto_kx_server_session_keys ( unsigned char rx [ crypto_kx_S
 
 **Native result:** `int`.
 
-**Call shape [`crypto_kx_server_session_keys`](../crypto.lm2#L5070):**
+**Call shape [`crypto_kx_server_session_keys`](../crypto.lm2#L6898):**
 
 ```lm2
 crypto\libsodium\crypto_kx_server_session_keys(input_rx input_tx input_server_pk input_server_sk input_client_pk)
@@ -10777,13 +11445,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kx_sessionkeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_kx_sessionkeybytes`](../crypto.lm2#L7090):**
+**Call shape [`crypto_kx_sessionkeybytes`](../crypto.lm2#L7986):**
 
 ```lm2
 crypto\libsodium\crypto_kx_sessionkeybytes()
@@ -10803,10 +11473,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag. Requires crypto_onetimeauth_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] One-time secret key for authenticating this message. Requires crypto_onetimeauth_KEYBYTES bytes. |
+| `out` | `@uchar` | [out] Output buffer for the authentication tag. Requires crypto_onetimeauth_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+| `k` | `const_uchar_ptr` | [in] One-time secret key for authenticating this message. Requires crypto_onetimeauth_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -10814,7 +11486,7 @@ SODIUM_EXPORT int crypto_onetimeauth ( unsigned char * out , const unsigned char
 
 **Native result:** `int`.
 
-**Call shape [`crypto_onetimeauth`](../crypto.lm2#L3698):**
+**Call shape [`crypto_onetimeauth`](../crypto.lm2#L4809):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth(input_out input_in input_inlen input_k)
@@ -10832,13 +11504,15 @@ Source: [crypto_onetimeauth.h:34](https://github.com/michael0xf/LMX/blob/43981fc
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_onetimeauth_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_onetimeauth_bytes`](../crypto.lm2#L7095):**
+**Call shape [`crypto_onetimeauth_bytes`](../crypto.lm2#L7991):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_bytes()
@@ -10858,8 +11532,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_onetimeauth_state` | [inout] Incremental authentication state finalized to produce the tag. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag. Requires crypto_onetimeauth_BYTES bytes. |
+| `state` | `@crypto_onetimeauth_state` | [inout] Incremental authentication state finalized to produce the tag. |
+| `out` | `@uchar` | [out] Output buffer for the authentication tag. Requires crypto_onetimeauth_BYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_final ( crypto_onetimeauth_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
@@ -10867,7 +11543,7 @@ SODIUM_EXPORT int crypto_onetimeauth_final ( crypto_onetimeauth_state * state , 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_onetimeauth_final`](../crypto.lm2#L5613):**
+**Call shape [`crypto_onetimeauth_final`](../crypto.lm2#L3794):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_final(input_state input_out)
@@ -10885,8 +11561,10 @@ Source: [crypto_onetimeauth.h:54](https://github.com/michael0xf/LMX/blob/43981fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_onetimeauth_state` | [out] State object initialized for a new incremental authentication calculation. |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] One-time authentication key used to initialize the state. Requires crypto_onetimeauth_KEYBYTES bytes. |
+| `state` | `@crypto_onetimeauth_state` | [out] State object initialized for a new incremental authentication calculation. |
+| `key` | `const_uchar_ptr` | [in] One-time authentication key used to initialize the state. Requires crypto_onetimeauth_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_init ( crypto_onetimeauth_state * state , const unsigned char * key ) __attribute__ ( ( nonnull ) )
@@ -10894,7 +11572,7 @@ SODIUM_EXPORT int crypto_onetimeauth_init ( crypto_onetimeauth_state * state , c
 
 **Native result:** `int`.
 
-**Call shape [`crypto_onetimeauth_init`](../crypto.lm2#L5587):**
+**Call shape [`crypto_onetimeauth_init`](../crypto.lm2#L3767):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_init(input_state input_key)
@@ -10912,13 +11590,15 @@ Source: [crypto_onetimeauth.h:44](https://github.com/michael0xf/LMX/blob/43981fc
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_onetimeauth_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_onetimeauth_keybytes`](../crypto.lm2#L7100):**
+**Call shape [`crypto_onetimeauth_keybytes`](../crypto.lm2#L7996):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_keybytes()
@@ -10938,7 +11618,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_onetimeauth_KEYBYTES_60342ad9bc` | [out] Output buffer for the randomly generated secret key. Requires crypto_onetimeauth_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_onetimeauth_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_onetimeauth_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_onetimeauth_keygen ( unsigned char k [ crypto_onetimeauth_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -10946,7 +11626,7 @@ SODIUM_EXPORT void crypto_onetimeauth_keygen ( unsigned char k [ crypto_onetimea
 
 **Native result:** `void`.
 
-**Call shape [`crypto_onetimeauth_keygen`](../crypto.lm2#L2055):**
+**Call shape [`crypto_onetimeauth_keygen`](../crypto.lm2#L9627):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_keygen(input_k)
@@ -10964,10 +11644,12 @@ Source: [crypto_onetimeauth.h:58](https://github.com/michael0xf/LMX/blob/43981fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag. Requires crypto_onetimeauth_poly1305_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] One-time secret key for authenticating this message. Requires crypto_onetimeauth_poly1305_KEYBYTES bytes. |
+| `out` | `@uchar` | [out] Output buffer for the authentication tag. Requires crypto_onetimeauth_poly1305_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+| `k` | `const_uchar_ptr` | [in] One-time secret key for authenticating this message. Requires crypto_onetimeauth_poly1305_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_poly1305 ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -10975,7 +11657,7 @@ SODIUM_EXPORT int crypto_onetimeauth_poly1305 ( unsigned char * out , const unsi
 
 **Native result:** `int`.
 
-**Call shape [`crypto_onetimeauth_poly1305`](../crypto.lm2#L3706):**
+**Call shape [`crypto_onetimeauth_poly1305`](../crypto.lm2#L4819):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305(input_out input_in input_inlen input_k)
@@ -10993,13 +11675,15 @@ Source: [crypto_onetimeauth_poly1305.h:35](https://github.com/michael0xf/LMX/blo
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_onetimeauth_poly1305_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_onetimeauth_poly1305_bytes`](../crypto.lm2#L7105):**
+**Call shape [`crypto_onetimeauth_poly1305_bytes`](../crypto.lm2#L8001):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_bytes()
@@ -11019,8 +11703,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_onetimeauth_poly1305_state` | [inout] Incremental authentication state finalized to produce the tag. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag. Requires crypto_onetimeauth_poly1305_BYTES bytes. |
+| `state` | `@crypto_onetimeauth_poly1305_state` | [inout] Incremental authentication state finalized to produce the tag. |
+| `out` | `@uchar` | [out] Output buffer for the authentication tag. Requires crypto_onetimeauth_poly1305_BYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_poly1305_final ( crypto_onetimeauth_poly1305_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
@@ -11028,7 +11714,7 @@ SODIUM_EXPORT int crypto_onetimeauth_poly1305_final ( crypto_onetimeauth_poly130
 
 **Native result:** `int`.
 
-**Call shape [`crypto_onetimeauth_poly1305_final`](../crypto.lm2#L5575):**
+**Call shape [`crypto_onetimeauth_poly1305_final`](../crypto.lm2#L3753):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_final(input_state input_out)
@@ -11046,8 +11732,10 @@ Source: [crypto_onetimeauth_poly1305.h:60](https://github.com/michael0xf/LMX/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_onetimeauth_poly1305_state` | [out] State object initialized for a new incremental authentication calculation. |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] One-time authentication key used to initialize the state. Requires crypto_onetimeauth_poly1305_KEYBYTES bytes. |
+| `state` | `@crypto_onetimeauth_poly1305_state` | [out] State object initialized for a new incremental authentication calculation. |
+| `key` | `const_uchar_ptr` | [in] One-time authentication key used to initialize the state. Requires crypto_onetimeauth_poly1305_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_poly1305_init ( crypto_onetimeauth_poly1305_state * state , const unsigned char * key ) __attribute__ ( ( nonnull ) )
@@ -11055,7 +11743,7 @@ SODIUM_EXPORT int crypto_onetimeauth_poly1305_init ( crypto_onetimeauth_poly1305
 
 **Native result:** `int`.
 
-**Call shape [`crypto_onetimeauth_poly1305_init`](../crypto.lm2#L5549):**
+**Call shape [`crypto_onetimeauth_poly1305_init`](../crypto.lm2#L3724):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_init(input_state input_key)
@@ -11073,13 +11761,15 @@ Source: [crypto_onetimeauth_poly1305.h:49](https://github.com/michael0xf/LMX/blo
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_onetimeauth_poly1305_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_onetimeauth_poly1305_keybytes`](../crypto.lm2#L7110):**
+**Call shape [`crypto_onetimeauth_poly1305_keybytes`](../crypto.lm2#L8006):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_keybytes()
@@ -11099,7 +11789,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_onetimeauth_poly1305_KEYBYT_2ccc81dae7` | [out] Output buffer for the randomly generated secret key. Requires crypto_onetimeauth_poly1305_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_onetimeauth_poly1305_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_onetimeauth_poly1305_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_onetimeauth_poly1305_keygen ( unsigned char k [ crypto_onetimeauth_poly1305_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -11107,7 +11797,7 @@ SODIUM_EXPORT void crypto_onetimeauth_poly1305_keygen ( unsigned char k [ crypto
 
 **Native result:** `void`.
 
-**Call shape [`crypto_onetimeauth_poly1305_keygen`](../crypto.lm2#L2064):**
+**Call shape [`crypto_onetimeauth_poly1305_keygen`](../crypto.lm2#L9647):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_keygen(input_k)
@@ -11125,13 +11815,15 @@ Source: [crypto_onetimeauth_poly1305.h:65](https://github.com/michael0xf/LMX/blo
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_onetimeauth_poly1305_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_onetimeauth_poly1305_statebytes`](../crypto.lm2#L7115):**
+**Call shape [`crypto_onetimeauth_poly1305_statebytes`](../crypto.lm2#L8011):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_statebytes()
@@ -11151,9 +11843,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_onetimeauth_poly1305_state` | [inout] Incremental calculation state updated with the next message bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
+| `state` | `@crypto_onetimeauth_poly1305_state` | [inout] Incremental calculation state updated with the next message bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_poly1305_update ( crypto_onetimeauth_poly1305_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -11161,7 +11855,7 @@ SODIUM_EXPORT int crypto_onetimeauth_poly1305_update ( crypto_onetimeauth_poly13
 
 **Native result:** `int`.
 
-**Call shape [`crypto_onetimeauth_poly1305_update`](../crypto.lm2#L5563):**
+**Call shape [`crypto_onetimeauth_poly1305_update`](../crypto.lm2#L3739):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_update(input_state input_in input_inlen)
@@ -11179,10 +11873,12 @@ Source: [crypto_onetimeauth_poly1305.h:54](https://github.com/michael0xf/LMX/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Expected authentication tag to compare with the tag calculated from the message. Requires crypto_onetimeauth_poly1305_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] One-time secret key for authenticating this message. Requires crypto_onetimeauth_poly1305_KEYBYTES bytes. |
+| `h` | `const_uchar_ptr` | [in] Expected authentication tag to compare with the tag calculated from the message. Requires crypto_onetimeauth_poly1305_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+| `k` | `const_uchar_ptr` | [in] One-time secret key for authenticating this message. Requires crypto_onetimeauth_poly1305_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_poly1305_verify ( const unsigned char * h , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -11190,7 +11886,7 @@ SODIUM_EXPORT int crypto_onetimeauth_poly1305_verify ( const unsigned char * h ,
 
 **Native result:** `int`.
 
-**Call shape [`crypto_onetimeauth_poly1305_verify`](../crypto.lm2#L2483):**
+**Call shape [`crypto_onetimeauth_poly1305_verify`](../crypto.lm2#L3156):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_verify(input_h input_in input_inlen input_k)
@@ -11208,13 +11904,15 @@ Source: [crypto_onetimeauth_poly1305.h:42](https://github.com/michael0xf/LMX/blo
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_onetimeauth_primitive ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_onetimeauth_primitive`](../crypto.lm2#L6095):**
+**Call shape [`crypto_onetimeauth_primitive`](../crypto.lm2#L7034):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_primitive()
@@ -11234,13 +11932,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_onetimeauth_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_onetimeauth_statebytes`](../crypto.lm2#L7120):**
+**Call shape [`crypto_onetimeauth_statebytes`](../crypto.lm2#L8016):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_statebytes()
@@ -11260,9 +11960,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_onetimeauth_state` | [inout] Incremental calculation state updated with the next message bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
+| `state` | `@crypto_onetimeauth_state` | [inout] Incremental calculation state updated with the next message bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_update ( crypto_onetimeauth_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -11270,7 +11972,7 @@ SODIUM_EXPORT int crypto_onetimeauth_update ( crypto_onetimeauth_state * state ,
 
 **Native result:** `int`.
 
-**Call shape [`crypto_onetimeauth_update`](../crypto.lm2#L5601):**
+**Call shape [`crypto_onetimeauth_update`](../crypto.lm2#L3781):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_update(input_state input_in input_inlen)
@@ -11288,10 +11990,12 @@ Source: [crypto_onetimeauth.h:48](https://github.com/michael0xf/LMX/blob/43981fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Expected authentication tag to compare with the tag calculated from the message. Requires crypto_onetimeauth_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input message bytes to authenticate. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to read from in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] One-time secret key for authenticating this message. Requires crypto_onetimeauth_KEYBYTES bytes. |
+| `h` | `const_uchar_ptr` | [in] Expected authentication tag to compare with the tag calculated from the message. Requires crypto_onetimeauth_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Input message bytes to authenticate. |
+| `inlen` | `ulonglong` | [in] Number of bytes to read from in. |
+| `k` | `const_uchar_ptr` | [in] One-time secret key for authenticating this message. Requires crypto_onetimeauth_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_verify ( const unsigned char * h , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -11299,7 +12003,7 @@ SODIUM_EXPORT int crypto_onetimeauth_verify ( const unsigned char * h , const un
 
 **Native result:** `int`.
 
-**Call shape [`crypto_onetimeauth_verify`](../crypto.lm2#L2491):**
+**Call shape [`crypto_onetimeauth_verify`](../crypto.lm2#L3166):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_verify(input_h input_in input_inlen input_k)
@@ -11317,14 +12021,16 @@ Source: [crypto_onetimeauth.h:39](https://github.com/michael0xf/LMX/blob/43981fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_const_fb410c15f8` | — |
-| `outlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_const_261bf34d7d` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `uchar_ptr_const` | — |
+| `outlen` | `ulonglong` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `salt` | `const_uchar_ptr_const` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
 | `alg` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash ( unsigned char * const out , unsigned long long outlen , const char * const passwd , unsigned long long passwdlen , const unsigned char * const salt , unsigned long long opslimit , size_t memlimit , int alg ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -11334,7 +12040,7 @@ With this function, do not forget to store all parameters, including the algorit
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash`](../crypto.lm2#L4667):**
+**Call shape [`crypto_pwhash`](../crypto.lm2#L6541):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
@@ -11352,13 +12058,15 @@ Source: [crypto_pwhash.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SODIUM_EXPORT int crypto_pwhash_alg_argon2i13 ( void )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_alg_argon2i13`](../crypto.lm2#L6201):**
+**Call shape [`crypto_pwhash_alg_argon2i13`](../crypto.lm2#L7097):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_alg_argon2i13()
@@ -11378,13 +12086,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SODIUM_EXPORT int crypto_pwhash_alg_argon2id13 ( void )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_alg_argon2id13`](../crypto.lm2#L6206):**
+**Call shape [`crypto_pwhash_alg_argon2id13`](../crypto.lm2#L7102):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_alg_argon2id13()
@@ -11404,13 +12114,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SODIUM_EXPORT int crypto_pwhash_alg_default ( void )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_alg_default`](../crypto.lm2#L6211):**
+**Call shape [`crypto_pwhash_alg_default`](../crypto.lm2#L7107):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_alg_default()
@@ -11430,14 +12142,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_const_fb410c15f8` | — |
-| `outlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_const_261bf34d7d` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `uchar_ptr_const` | — |
+| `outlen` | `ulonglong` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `salt` | `const_uchar_ptr_const` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
 | `alg` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2i ( unsigned char * const out , unsigned long long outlen , const char * const passwd , unsigned long long passwdlen , const unsigned char * const salt , unsigned long long opslimit , size_t memlimit , int alg ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -11445,7 +12159,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2i ( unsigned char * const out , unsigned l
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_argon2i`](../crypto.lm2#L4679):**
+**Call shape [`crypto_pwhash_argon2i`](../crypto.lm2#L6553):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
@@ -11465,13 +12179,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2i_alg_argon2i13 ( void )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_argon2i_alg_argon2i13`](../crypto.lm2#L6216):**
+**Call shape [`crypto_pwhash_argon2i_alg_argon2i13`](../crypto.lm2#L7112):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_alg_argon2i13()
@@ -11491,13 +12207,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_bytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_bytes_max`](../crypto.lm2#L7125):**
+**Call shape [`crypto_pwhash_argon2i_bytes_max`](../crypto.lm2#L8021):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_bytes_max()
@@ -11517,13 +12235,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_bytes_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_bytes_min`](../crypto.lm2#L7130):**
+**Call shape [`crypto_pwhash_argon2i_bytes_min`](../crypto.lm2#L8026):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_bytes_min()
@@ -11543,13 +12263,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_memlimit_interactive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_memlimit_interactive`](../crypto.lm2#L7135):**
+**Call shape [`crypto_pwhash_argon2i_memlimit_interactive`](../crypto.lm2#L8031):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_memlimit_interactive()
@@ -11569,13 +12291,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_memlimit_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_memlimit_max`](../crypto.lm2#L7140):**
+**Call shape [`crypto_pwhash_argon2i_memlimit_max`](../crypto.lm2#L8036):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_memlimit_max()
@@ -11595,13 +12319,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_memlimit_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_memlimit_min`](../crypto.lm2#L7145):**
+**Call shape [`crypto_pwhash_argon2i_memlimit_min`](../crypto.lm2#L8041):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_memlimit_min()
@@ -11621,13 +12347,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_memlimit_moderate ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_memlimit_moderate`](../crypto.lm2#L7150):**
+**Call shape [`crypto_pwhash_argon2i_memlimit_moderate`](../crypto.lm2#L8046):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_memlimit_moderate()
@@ -11647,13 +12375,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_memlimit_sensitive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_memlimit_sensitive`](../crypto.lm2#L7155):**
+**Call shape [`crypto_pwhash_argon2i_memlimit_sensitive`](../crypto.lm2#L8051):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_memlimit_sensitive()
@@ -11673,13 +12403,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_opslimit_interactive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_opslimit_interactive`](../crypto.lm2#L7160):**
+**Call shape [`crypto_pwhash_argon2i_opslimit_interactive`](../crypto.lm2#L8056):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_opslimit_interactive()
@@ -11699,13 +12431,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_opslimit_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_opslimit_max`](../crypto.lm2#L7165):**
+**Call shape [`crypto_pwhash_argon2i_opslimit_max`](../crypto.lm2#L8061):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_opslimit_max()
@@ -11725,13 +12459,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_opslimit_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_opslimit_min`](../crypto.lm2#L7170):**
+**Call shape [`crypto_pwhash_argon2i_opslimit_min`](../crypto.lm2#L8066):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_opslimit_min()
@@ -11751,13 +12487,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_opslimit_moderate ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_opslimit_moderate`](../crypto.lm2#L7175):**
+**Call shape [`crypto_pwhash_argon2i_opslimit_moderate`](../crypto.lm2#L8071):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_opslimit_moderate()
@@ -11777,13 +12515,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_opslimit_sensitive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_opslimit_sensitive`](../crypto.lm2#L7180):**
+**Call shape [`crypto_pwhash_argon2i_opslimit_sensitive`](../crypto.lm2#L8076):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_opslimit_sensitive()
@@ -11803,13 +12543,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_passwd_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_passwd_max`](../crypto.lm2#L7185):**
+**Call shape [`crypto_pwhash_argon2i_passwd_max`](../crypto.lm2#L8081):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_passwd_max()
@@ -11829,13 +12571,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_passwd_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_passwd_min`](../crypto.lm2#L7190):**
+**Call shape [`crypto_pwhash_argon2i_passwd_min`](../crypto.lm2#L8086):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_passwd_min()
@@ -11855,13 +12599,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_saltbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_saltbytes`](../crypto.lm2#L7195):**
+**Call shape [`crypto_pwhash_argon2i_saltbytes`](../crypto.lm2#L8091):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_saltbytes()
@@ -11881,11 +12627,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_char_crypto_pwhash_argon2i_STRBYTES_aa7b808e89` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `char_array_crypto_pwhash_argon2i_STRBYTES` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2i_str ( char out [ crypto_pwhash_argon2i_STRBYTES ] , const char * const passwd , unsigned long long passwdlen , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -11893,7 +12641,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2i_str ( char out [ crypto_pwhash_argon2i_S
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_argon2i_str`](../crypto.lm2#L2276):**
+**Call shape [`crypto_pwhash_argon2i_str`](../crypto.lm2#L2917):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -11913,9 +12661,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2i_str_needs_rehash ( const char * str , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -11923,7 +12673,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2i_str_needs_rehash ( const char * str , un
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_argon2i_str_needs_rehash`](../crypto.lm2#L2326):**
+**Call shape [`crypto_pwhash_argon2i_str_needs_rehash`](../crypto.lm2#L3037):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -11943,9 +12693,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2i_str_verify ( const char * str , const char * const passwd , unsigned long long passwdlen ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -11953,7 +12705,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2i_str_verify ( const char * str , const ch
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_argon2i_str_verify`](../crypto.lm2#L2361):**
+**Call shape [`crypto_pwhash_argon2i_str_verify`](../crypto.lm2#L3002):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_str_verify(input_str input_passwd input_passwdlen)
@@ -11973,13 +12725,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_strbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2i_strbytes`](../crypto.lm2#L7200):**
+**Call shape [`crypto_pwhash_argon2i_strbytes`](../crypto.lm2#L8096):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_strbytes()
@@ -11999,13 +12753,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_pwhash_argon2i_strprefix ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_pwhash_argon2i_strprefix`](../crypto.lm2#L6100):**
+**Call shape [`crypto_pwhash_argon2i_strprefix`](../crypto.lm2#L7039):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_strprefix()
@@ -12025,14 +12781,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_const_fb410c15f8` | — |
-| `outlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_const_261bf34d7d` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `uchar_ptr_const` | — |
+| `outlen` | `ulonglong` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `salt` | `const_uchar_ptr_const` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
 | `alg` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2id ( unsigned char * const out , unsigned long long outlen , const char * const passwd , unsigned long long passwdlen , const unsigned char * const salt , unsigned long long opslimit , size_t memlimit , int alg ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -12040,7 +12798,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2id ( unsigned char * const out , unsigned 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_argon2id`](../crypto.lm2#L4691):**
+**Call shape [`crypto_pwhash_argon2id`](../crypto.lm2#L6565):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
@@ -12060,13 +12818,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2id_alg_argon2id13 ( void )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_argon2id_alg_argon2id13`](../crypto.lm2#L6221):**
+**Call shape [`crypto_pwhash_argon2id_alg_argon2id13`](../crypto.lm2#L7117):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_alg_argon2id13()
@@ -12086,13 +12846,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_bytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_bytes_max`](../crypto.lm2#L7205):**
+**Call shape [`crypto_pwhash_argon2id_bytes_max`](../crypto.lm2#L8101):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_bytes_max()
@@ -12112,13 +12874,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_bytes_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_bytes_min`](../crypto.lm2#L7210):**
+**Call shape [`crypto_pwhash_argon2id_bytes_min`](../crypto.lm2#L8106):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_bytes_min()
@@ -12138,13 +12902,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_memlimit_interactive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_memlimit_interactive`](../crypto.lm2#L7215):**
+**Call shape [`crypto_pwhash_argon2id_memlimit_interactive`](../crypto.lm2#L8111):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_memlimit_interactive()
@@ -12164,13 +12930,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_memlimit_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_memlimit_max`](../crypto.lm2#L7220):**
+**Call shape [`crypto_pwhash_argon2id_memlimit_max`](../crypto.lm2#L8116):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_memlimit_max()
@@ -12190,13 +12958,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_memlimit_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_memlimit_min`](../crypto.lm2#L7225):**
+**Call shape [`crypto_pwhash_argon2id_memlimit_min`](../crypto.lm2#L8121):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_memlimit_min()
@@ -12216,13 +12986,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_memlimit_moderate ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_memlimit_moderate`](../crypto.lm2#L7230):**
+**Call shape [`crypto_pwhash_argon2id_memlimit_moderate`](../crypto.lm2#L8126):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_memlimit_moderate()
@@ -12242,13 +13014,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_memlimit_sensitive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_memlimit_sensitive`](../crypto.lm2#L7235):**
+**Call shape [`crypto_pwhash_argon2id_memlimit_sensitive`](../crypto.lm2#L8131):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_memlimit_sensitive()
@@ -12268,13 +13042,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_opslimit_interactive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_opslimit_interactive`](../crypto.lm2#L7240):**
+**Call shape [`crypto_pwhash_argon2id_opslimit_interactive`](../crypto.lm2#L8136):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_opslimit_interactive()
@@ -12294,13 +13070,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_opslimit_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_opslimit_max`](../crypto.lm2#L7245):**
+**Call shape [`crypto_pwhash_argon2id_opslimit_max`](../crypto.lm2#L8141):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_opslimit_max()
@@ -12320,13 +13098,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_opslimit_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_opslimit_min`](../crypto.lm2#L7250):**
+**Call shape [`crypto_pwhash_argon2id_opslimit_min`](../crypto.lm2#L8146):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_opslimit_min()
@@ -12346,13 +13126,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_opslimit_moderate ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_opslimit_moderate`](../crypto.lm2#L7255):**
+**Call shape [`crypto_pwhash_argon2id_opslimit_moderate`](../crypto.lm2#L8151):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_opslimit_moderate()
@@ -12372,13 +13154,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_opslimit_sensitive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_opslimit_sensitive`](../crypto.lm2#L7260):**
+**Call shape [`crypto_pwhash_argon2id_opslimit_sensitive`](../crypto.lm2#L8156):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_opslimit_sensitive()
@@ -12398,13 +13182,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_passwd_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_passwd_max`](../crypto.lm2#L7265):**
+**Call shape [`crypto_pwhash_argon2id_passwd_max`](../crypto.lm2#L8161):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_passwd_max()
@@ -12424,13 +13210,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_passwd_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_passwd_min`](../crypto.lm2#L7270):**
+**Call shape [`crypto_pwhash_argon2id_passwd_min`](../crypto.lm2#L8166):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_passwd_min()
@@ -12450,13 +13238,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_saltbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_saltbytes`](../crypto.lm2#L7275):**
+**Call shape [`crypto_pwhash_argon2id_saltbytes`](../crypto.lm2#L8171):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_saltbytes()
@@ -12476,11 +13266,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_char_crypto_pwhash_argon2id_STRBYTES_5bd07d2405` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `char_array_crypto_pwhash_argon2id_STRBYTES` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2id_str ( char out [ crypto_pwhash_argon2id_STRBYTES ] , const char * const passwd , unsigned long long passwdlen , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -12488,7 +13280,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2id_str ( char out [ crypto_pwhash_argon2id
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_argon2id_str`](../crypto.lm2#L2294):**
+**Call shape [`crypto_pwhash_argon2id_str`](../crypto.lm2#L2935):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -12508,9 +13300,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2id_str_needs_rehash ( const char * str , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -12518,7 +13312,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2id_str_needs_rehash ( const char * str , u
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_argon2id_str_needs_rehash`](../crypto.lm2#L2333):**
+**Call shape [`crypto_pwhash_argon2id_str_needs_rehash`](../crypto.lm2#L3044):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -12538,9 +13332,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2id_str_verify ( const char * str , const char * const passwd , unsigned long long passwdlen ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -12548,7 +13344,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2id_str_verify ( const char * str , const c
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_argon2id_str_verify`](../crypto.lm2#L2368):**
+**Call shape [`crypto_pwhash_argon2id_str_verify`](../crypto.lm2#L3009):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_str_verify(input_str input_passwd input_passwdlen)
@@ -12568,13 +13364,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_strbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_argon2id_strbytes`](../crypto.lm2#L7280):**
+**Call shape [`crypto_pwhash_argon2id_strbytes`](../crypto.lm2#L8176):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_strbytes()
@@ -12594,13 +13392,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_pwhash_argon2id_strprefix ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_pwhash_argon2id_strprefix`](../crypto.lm2#L6105):**
+**Call shape [`crypto_pwhash_argon2id_strprefix`](../crypto.lm2#L7044):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_strprefix()
@@ -12620,13 +13420,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_bytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_bytes_max`](../crypto.lm2#L7285):**
+**Call shape [`crypto_pwhash_bytes_max`](../crypto.lm2#L8181):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_bytes_max()
@@ -12646,13 +13448,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_bytes_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_bytes_min`](../crypto.lm2#L7290):**
+**Call shape [`crypto_pwhash_bytes_min`](../crypto.lm2#L8186):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_bytes_min()
@@ -12672,13 +13476,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_memlimit_interactive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_memlimit_interactive`](../crypto.lm2#L7295):**
+**Call shape [`crypto_pwhash_memlimit_interactive`](../crypto.lm2#L8191):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_memlimit_interactive()
@@ -12698,13 +13504,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_memlimit_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_memlimit_max`](../crypto.lm2#L7300):**
+**Call shape [`crypto_pwhash_memlimit_max`](../crypto.lm2#L8196):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_memlimit_max()
@@ -12724,13 +13532,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_memlimit_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_memlimit_min`](../crypto.lm2#L7305):**
+**Call shape [`crypto_pwhash_memlimit_min`](../crypto.lm2#L8201):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_memlimit_min()
@@ -12750,13 +13560,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_memlimit_moderate ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_memlimit_moderate`](../crypto.lm2#L7310):**
+**Call shape [`crypto_pwhash_memlimit_moderate`](../crypto.lm2#L8206):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_memlimit_moderate()
@@ -12776,13 +13588,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_memlimit_sensitive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_memlimit_sensitive`](../crypto.lm2#L7315):**
+**Call shape [`crypto_pwhash_memlimit_sensitive`](../crypto.lm2#L8211):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_memlimit_sensitive()
@@ -12802,13 +13616,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_opslimit_interactive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_opslimit_interactive`](../crypto.lm2#L7320):**
+**Call shape [`crypto_pwhash_opslimit_interactive`](../crypto.lm2#L8216):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_opslimit_interactive()
@@ -12828,13 +13644,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_opslimit_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_opslimit_max`](../crypto.lm2#L7325):**
+**Call shape [`crypto_pwhash_opslimit_max`](../crypto.lm2#L8221):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_opslimit_max()
@@ -12854,13 +13672,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_opslimit_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_opslimit_min`](../crypto.lm2#L7330):**
+**Call shape [`crypto_pwhash_opslimit_min`](../crypto.lm2#L8226):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_opslimit_min()
@@ -12880,13 +13700,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_opslimit_moderate ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_opslimit_moderate`](../crypto.lm2#L7335):**
+**Call shape [`crypto_pwhash_opslimit_moderate`](../crypto.lm2#L8231):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_opslimit_moderate()
@@ -12906,13 +13728,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_opslimit_sensitive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_opslimit_sensitive`](../crypto.lm2#L7340):**
+**Call shape [`crypto_pwhash_opslimit_sensitive`](../crypto.lm2#L8236):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_opslimit_sensitive()
@@ -12932,13 +13756,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_passwd_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_passwd_max`](../crypto.lm2#L7345):**
+**Call shape [`crypto_pwhash_passwd_max`](../crypto.lm2#L8241):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_passwd_max()
@@ -12958,13 +13784,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_passwd_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_passwd_min`](../crypto.lm2#L7350):**
+**Call shape [`crypto_pwhash_passwd_min`](../crypto.lm2#L8246):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_passwd_min()
@@ -12984,13 +13812,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_pwhash_primitive ( void ) __attribute__ ( ( warn_unused_result ) )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_pwhash_primitive`](../crypto.lm2#L6110):**
+**Call shape [`crypto_pwhash_primitive`](../crypto.lm2#L7049):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_primitive()
@@ -13010,13 +13840,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_saltbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_saltbytes`](../crypto.lm2#L7355):**
+**Call shape [`crypto_pwhash_saltbytes`](../crypto.lm2#L8251):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_saltbytes()
@@ -13036,13 +13868,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_const_fb410c15f8` | — |
-| `outlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_const_261bf34d7d` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `uchar_ptr_const` | — |
+| `outlen` | `ulonglong` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `salt` | `const_uchar_ptr_const` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256 ( unsigned char * const out , unsigned long long outlen , const char * const passwd , unsigned long long passwdlen , const unsigned char * const salt , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13050,7 +13884,7 @@ SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256 ( unsigned char * const out
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256`](../crypto.lm2#L4713):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256`](../crypto.lm2#L6515):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit)
@@ -13070,13 +13904,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_bytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_bytes_max`](../crypto.lm2#L7360):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_bytes_max`](../crypto.lm2#L8256):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_max()
@@ -13096,13 +13932,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_bytes_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_bytes_min`](../crypto.lm2#L7365):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_bytes_min`](../crypto.lm2#L8261):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
@@ -13122,15 +13960,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `passwd` | `c.lmx_base_libsodium_readonly_uint8_t_5a2b066b65` | — |
+| `passwd` | `const_uint8_t_ptr` | — |
 | `passwdlen` | `size_t` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_uint8_t_5a2b066b65` | — |
+| `salt` | `const_uint8_t_ptr` | — |
 | `saltlen` | `size_t` | — |
-| `N` | `c.uint64_t` | — |
-| `r` | `c.uint32_t` | — |
-| `p` | `c.uint32_t` | — |
-| `buf` | `@c.uint8_t` | — |
+| `N` | `uint64_t` | — |
+| `r` | `uint32_t` | — |
+| `p` | `uint32_t` | — |
+| `buf` | `@uint8_t` | — |
 | `buflen` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_ll ( const uint8_t * passwd , size_t passwdlen , const uint8_t * salt , size_t saltlen , uint64_t N , uint32_t r , uint32_t p , uint8_t * buf , size_t buflen ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13138,7 +13978,7 @@ SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_ll ( const uint8_t * passwd
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_ll`](../crypto.lm2#L2435):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_ll`](../crypto.lm2#L3215):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_ll(input_passwd input_passwdlen input_salt input_saltlen input_N input_r input_p input_buf input_buflen)
@@ -13158,13 +13998,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_memlimit_interactive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../crypto.lm2#L7370):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../crypto.lm2#L8266):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive()
@@ -13184,13 +14026,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_memlimit_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../crypto.lm2#L7375):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../crypto.lm2#L8271):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_max()
@@ -13210,13 +14054,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_memlimit_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../crypto.lm2#L7380):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../crypto.lm2#L8276):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_min()
@@ -13236,13 +14082,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../crypto.lm2#L7385):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../crypto.lm2#L8281):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive()
@@ -13262,13 +14110,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_opslimit_interactive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../crypto.lm2#L7390):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../crypto.lm2#L8286):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive()
@@ -13288,13 +14138,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_opslimit_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../crypto.lm2#L7395):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../crypto.lm2#L8291):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_max()
@@ -13314,13 +14166,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_opslimit_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../crypto.lm2#L7400):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../crypto.lm2#L8296):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_min()
@@ -13340,13 +14194,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../crypto.lm2#L7405):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../crypto.lm2#L8301):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive()
@@ -13366,13 +14222,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_passwd_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_passwd_max`](../crypto.lm2#L7410):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_passwd_max`](../crypto.lm2#L8306):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_max()
@@ -13392,13 +14250,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_passwd_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_passwd_min`](../crypto.lm2#L7415):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_passwd_min`](../crypto.lm2#L8311):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_min()
@@ -13418,13 +14278,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_saltbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_saltbytes`](../crypto.lm2#L7420):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_saltbytes`](../crypto.lm2#L8316):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
@@ -13444,11 +14306,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_char_crypto_pwhash_scryptsalsa208sha256_STRBYTES_e80efb1d87` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `char_array_crypto_pwhash_scryptsalsa208sha256_STRBYTES` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_str ( char out [ crypto_pwhash_scryptsalsa208sha256_STRBYTES ] , const char * const passwd , unsigned long long passwdlen , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13456,7 +14320,7 @@ SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_str ( char out [ crypto_pwh
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_str`](../crypto.lm2#L2312):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_str`](../crypto.lm2#L2953):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -13476,9 +14340,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_str_needs_rehash ( const char * str , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13486,7 +14352,7 @@ SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_str_needs_rehash ( const ch
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../crypto.lm2#L2340):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../crypto.lm2#L3051):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -13506,9 +14372,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_str_verify ( const char * str , const char * const passwd , unsigned long long passwdlen ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13516,7 +14384,7 @@ SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_str_verify ( const char * s
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_str_verify`](../crypto.lm2#L2375):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_str_verify`](../crypto.lm2#L3016):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(input_str input_passwd input_passwdlen)
@@ -13536,13 +14404,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_strbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_strbytes`](../crypto.lm2#L7425):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_strbytes`](../crypto.lm2#L8321):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
@@ -13562,13 +14432,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_pwhash_scryptsalsa208sha256_strprefix ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_pwhash_scryptsalsa208sha256_strprefix`](../crypto.lm2#L6115):**
+**Call shape [`crypto_pwhash_scryptsalsa208sha256_strprefix`](../crypto.lm2#L7054):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
@@ -13588,11 +14460,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_char_crypto_pwhash_STRBYTES_283ac46b80` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `char_array_crypto_pwhash_STRBYTES` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_str ( char out [ crypto_pwhash_STRBYTES ] , const char * const passwd , unsigned long long passwdlen , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13602,7 +14476,7 @@ The output string already includes all the required parameters, including the al
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_str`](../crypto.lm2#L2258):**
+**Call shape [`crypto_pwhash_str`](../crypto.lm2#L2899):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -13620,12 +14494,14 @@ Source: [crypto_pwhash.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_char_crypto_pwhash_STRBYTES_283ac46b80` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `char_array_crypto_pwhash_STRBYTES` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
 | `alg` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_str_alg ( char out [ crypto_pwhash_STRBYTES ] , const char * const passwd , unsigned long long passwdlen , unsigned long long opslimit , size_t memlimit , int alg ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13633,7 +14509,7 @@ SODIUM_EXPORT int crypto_pwhash_str_alg ( char out [ crypto_pwhash_STRBYTES ] , 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_str_alg`](../crypto.lm2#L2238):**
+**Call shape [`crypto_pwhash_str_alg`](../crypto.lm2#L2879):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_str_alg(input_out input_passwd input_passwdlen input_opslimit input_memlimit input_alg)
@@ -13653,9 +14529,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_str_needs_rehash ( const char * str , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13663,7 +14541,7 @@ SODIUM_EXPORT int crypto_pwhash_str_needs_rehash ( const char * str , unsigned l
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_str_needs_rehash`](../crypto.lm2#L2347):**
+**Call shape [`crypto_pwhash_str_needs_rehash`](../crypto.lm2#L3058):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -13683,9 +14561,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_str_verify ( const char * str , const char * const passwd , unsigned long long passwdlen ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13693,7 +14573,7 @@ SODIUM_EXPORT int crypto_pwhash_str_verify ( const char * str , const char * con
 
 **Native result:** `int`.
 
-**Call shape [`crypto_pwhash_str_verify`](../crypto.lm2#L2382):**
+**Call shape [`crypto_pwhash_str_verify`](../crypto.lm2#L3023):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_str_verify(input_str input_passwd input_passwdlen)
@@ -13713,13 +14593,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_strbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_pwhash_strbytes`](../crypto.lm2#L7430):**
+**Call shape [`crypto_pwhash_strbytes`](../crypto.lm2#L8326):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_strbytes()
@@ -13739,13 +14621,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_pwhash_strprefix ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_pwhash_strprefix`](../crypto.lm2#L6120):**
+**Call shape [`crypto_pwhash_strprefix`](../crypto.lm2#L7059):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_strprefix()
@@ -13765,9 +14649,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+| `p` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13782,7 +14668,7 @@ Or unless this is not an option, use the crypto_kx() API instead.
 
 **Native result:** `int`.
 
-**Call shape [`crypto_scalarmult`](../crypto.lm2#L3217):**
+**Call shape [`crypto_scalarmult`](../crypto.lm2#L4416):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult(input_q input_n input_p)
@@ -13800,8 +14686,10 @@ Source: [crypto_scalarmult.h:29](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_base ( unsigned char * q , const unsigned char * n ) __attribute__ ( ( nonnull ) )
@@ -13809,7 +14697,7 @@ SODIUM_EXPORT int crypto_scalarmult_base ( unsigned char * q , const unsigned ch
 
 **Native result:** `int`.
 
-**Call shape [`crypto_scalarmult_base`](../crypto.lm2#L3557):**
+**Call shape [`crypto_scalarmult_base`](../crypto.lm2#L4274):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_base(input_q input_n)
@@ -13829,13 +14717,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_scalarmult_bytes`](../crypto.lm2#L7435):**
+**Call shape [`crypto_scalarmult_bytes`](../crypto.lm2#L8331):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_bytes()
@@ -13855,9 +14745,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+| `p` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_curve25519 ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13872,7 +14764,7 @@ Or unless this is not an option, use the crypto_kx() API instead.
 
 **Native result:** `int`.
 
-**Call shape [`crypto_scalarmult_curve25519`](../crypto.lm2#L3225):**
+**Call shape [`crypto_scalarmult_curve25519`](../crypto.lm2#L4424):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
@@ -13890,8 +14782,10 @@ Source: [crypto_scalarmult_curve25519.h:20](https://github.com/michael0xf/LMX/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_curve25519_base ( unsigned char * q , const unsigned char * n ) __attribute__ ( ( nonnull ) )
@@ -13899,7 +14793,7 @@ SODIUM_EXPORT int crypto_scalarmult_curve25519_base ( unsigned char * q , const 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_scalarmult_curve25519_base`](../crypto.lm2#L3563):**
+**Call shape [`crypto_scalarmult_curve25519_base`](../crypto.lm2#L4280):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_curve25519_base(input_q input_n)
@@ -13919,13 +14813,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_curve25519_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_scalarmult_curve25519_bytes`](../crypto.lm2#L7440):**
+**Call shape [`crypto_scalarmult_curve25519_bytes`](../crypto.lm2#L8336):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_curve25519_bytes()
@@ -13945,13 +14841,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_curve25519_scalarbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_scalarmult_curve25519_scalarbytes`](../crypto.lm2#L7445):**
+**Call shape [`crypto_scalarmult_curve25519_scalarbytes`](../crypto.lm2#L8341):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_curve25519_scalarbytes()
@@ -13971,9 +14869,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+| `p` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_ed25519 ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13988,7 +14888,7 @@ Or unless this is not an option, use the crypto_kx() API instead.
 
 **Native result:** `int`.
 
-**Call shape [`crypto_scalarmult_ed25519`](../crypto.lm2#L3233):**
+**Call shape [`crypto_scalarmult_ed25519`](../crypto.lm2#L4432):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
@@ -14006,8 +14906,10 @@ Source: [crypto_scalarmult_ed25519.h:21](https://github.com/michael0xf/LMX/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_ed25519_base ( unsigned char * q , const unsigned char * n ) __attribute__ ( ( nonnull ) )
@@ -14015,7 +14917,7 @@ SODIUM_EXPORT int crypto_scalarmult_ed25519_base ( unsigned char * q , const uns
 
 **Native result:** `int`.
 
-**Call shape [`crypto_scalarmult_ed25519_base`](../crypto.lm2#L3569):**
+**Call shape [`crypto_scalarmult_ed25519_base`](../crypto.lm2#L4286):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ed25519_base(input_q input_n)
@@ -14035,8 +14937,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_ed25519_base_noclamp ( unsigned char * q , const unsigned char * n ) __attribute__ ( ( nonnull ) )
@@ -14044,7 +14948,7 @@ SODIUM_EXPORT int crypto_scalarmult_ed25519_base_noclamp ( unsigned char * q , c
 
 **Native result:** `int`.
 
-**Call shape [`crypto_scalarmult_ed25519_base_noclamp`](../crypto.lm2#L3575):**
+**Call shape [`crypto_scalarmult_ed25519_base_noclamp`](../crypto.lm2#L4292):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ed25519_base_noclamp(input_q input_n)
@@ -14064,13 +14968,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_ed25519_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_scalarmult_ed25519_bytes`](../crypto.lm2#L7450):**
+**Call shape [`crypto_scalarmult_ed25519_bytes`](../crypto.lm2#L8346):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ed25519_bytes()
@@ -14090,9 +14996,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+| `p` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_ed25519_noclamp ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -14100,7 +15008,7 @@ SODIUM_EXPORT int crypto_scalarmult_ed25519_noclamp ( unsigned char * q , const 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_scalarmult_ed25519_noclamp`](../crypto.lm2#L3240):**
+**Call shape [`crypto_scalarmult_ed25519_noclamp`](../crypto.lm2#L4439):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ed25519_noclamp(input_q input_n input_p)
@@ -14120,13 +15028,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_ed25519_scalarbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_scalarmult_ed25519_scalarbytes`](../crypto.lm2#L7455):**
+**Call shape [`crypto_scalarmult_ed25519_scalarbytes`](../crypto.lm2#L8351):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ed25519_scalarbytes()
@@ -14146,13 +15056,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_scalarmult_primitive ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_scalarmult_primitive`](../crypto.lm2#L6125):**
+**Call shape [`crypto_scalarmult_primitive`](../crypto.lm2#L7064):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_primitive()
@@ -14172,9 +15084,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+| `p` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_ristretto255 ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -14189,7 +15103,7 @@ Or unless this is not an option, use the crypto_kx() API instead.
 
 **Native result:** `int`.
 
-**Call shape [`crypto_scalarmult_ristretto255`](../crypto.lm2#L3248):**
+**Call shape [`crypto_scalarmult_ristretto255`](../crypto.lm2#L4447):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
@@ -14207,8 +15121,10 @@ Source: [crypto_scalarmult_ristretto255.h:21](https://github.com/michael0xf/LMX/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_ristretto255_base ( unsigned char * q , const unsigned char * n ) __attribute__ ( ( nonnull ) )
@@ -14216,7 +15132,7 @@ SODIUM_EXPORT int crypto_scalarmult_ristretto255_base ( unsigned char * q , cons
 
 **Native result:** `int`.
 
-**Call shape [`crypto_scalarmult_ristretto255_base`](../crypto.lm2#L3581):**
+**Call shape [`crypto_scalarmult_ristretto255_base`](../crypto.lm2#L4298):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ristretto255_base(input_q input_n)
@@ -14236,13 +15152,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_ristretto255_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_scalarmult_ristretto255_bytes`](../crypto.lm2#L7460):**
+**Call shape [`crypto_scalarmult_ristretto255_bytes`](../crypto.lm2#L8356):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ristretto255_bytes()
@@ -14262,13 +15180,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_ristretto255_scalarbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_scalarmult_ristretto255_scalarbytes`](../crypto.lm2#L7465):**
+**Call shape [`crypto_scalarmult_ristretto255_scalarbytes`](../crypto.lm2#L8361):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ristretto255_scalarbytes()
@@ -14288,13 +15208,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_scalarbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_scalarmult_scalarbytes`](../crypto.lm2#L7470):**
+**Call shape [`crypto_scalarmult_scalarbytes`](../crypto.lm2#L8366):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_scalarbytes()
@@ -14314,11 +15236,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output padded ciphertext buffer; the leading BOXZEROBYTES bytes are zero, followed by the authentication tag and encrypted data. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext buffer with the required leading ZEROBYTES zero padding. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total byte count of m, including its required leading zero padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_secretbox_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_secretbox_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output padded ciphertext buffer; the leading BOXZEROBYTES bytes are zero, followed by the authentication tag and encrypted data. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext buffer with the required leading ZEROBYTES zero padding. |
+| `mlen` | `ulonglong` | [in] Total byte count of m, including its required leading zero padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_secretbox_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_secretbox_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -14326,7 +15250,7 @@ SODIUM_EXPORT int crypto_secretbox ( unsigned char * c , const unsigned char * m
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretbox`](../crypto.lm2#L2653):**
+**Call shape [`crypto_secretbox`](../crypto.lm2#L5031):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox(input_c input_m input_mlen input_n input_k)
@@ -14344,13 +15268,15 @@ Source: [crypto_secretbox.h:79](https://github.com/michael0xf/LMX/blob/43981fc23
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_boxzerobytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_boxzerobytes`](../crypto.lm2#L7475):**
+**Call shape [`crypto_secretbox_boxzerobytes`](../crypto.lm2#L8371):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_boxzerobytes()
@@ -14370,12 +15296,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for ciphertext; the tag is written separately. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the separate authentication tag. Requires crypto_secretbox_MACBYTES bytes. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext bytes to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_secretbox_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_secretbox_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for ciphertext; the tag is written separately. |
+| `mac` | `@uchar` | [out] Output buffer for the separate authentication tag. Requires crypto_secretbox_MACBYTES bytes. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext bytes to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_secretbox_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_secretbox_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_detached ( unsigned char * c , unsigned char * mac , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 5 , 6 ) ) )
@@ -14383,7 +15311,7 @@ SODIUM_EXPORT int crypto_secretbox_detached ( unsigned char * c , unsigned char 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretbox_detached`](../crypto.lm2#L4145):**
+**Call shape [`crypto_secretbox_detached`](../crypto.lm2#L5536):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_detached(input_c input_mac input_m input_mlen input_n input_k)
@@ -14401,11 +15329,13 @@ Source: [crypto_secretbox.h:48](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag followed by ciphertext. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext bytes to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_secretbox_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_secretbox_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the authentication tag followed by ciphertext. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext bytes to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_secretbox_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_secretbox_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_easy ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -14413,7 +15343,7 @@ SODIUM_EXPORT int crypto_secretbox_easy ( unsigned char * c , const unsigned cha
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretbox_easy`](../crypto.lm2#L2662):**
+**Call shape [`crypto_secretbox_easy`](../crypto.lm2#L5040):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_easy(input_c input_m input_mlen input_n input_k)
@@ -14431,13 +15361,15 @@ Source: [crypto_secretbox.h:37](https://github.com/michael0xf/LMX/blob/43981fc23
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_keybytes`](../crypto.lm2#L7480):**
+**Call shape [`crypto_secretbox_keybytes`](../crypto.lm2#L8376):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_keybytes()
@@ -14457,7 +15389,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_secretbox_KEYBYTES_6c277525e6` | [out] Output buffer for the randomly generated secret key. Requires crypto_secretbox_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_secretbox_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_secretbox_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_secretbox_keygen ( unsigned char k [ crypto_secretbox_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -14465,7 +15397,7 @@ SODIUM_EXPORT void crypto_secretbox_keygen ( unsigned char k [ crypto_secretbox_
 
 **Native result:** `void`.
 
-**Call shape [`crypto_secretbox_keygen`](../crypto.lm2#L2073):**
+**Call shape [`crypto_secretbox_keygen`](../crypto.lm2#L9667):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_keygen(input_k)
@@ -14483,13 +15415,15 @@ Source: [crypto_secretbox.h:65](https://github.com/michael0xf/LMX/blob/43981fc23
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_macbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_macbytes`](../crypto.lm2#L7485):**
+**Call shape [`crypto_secretbox_macbytes`](../crypto.lm2#L8381):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_macbytes()
@@ -14509,13 +15443,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_messagebytes_max`](../crypto.lm2#L7490):**
+**Call shape [`crypto_secretbox_messagebytes_max`](../crypto.lm2#L8386):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_messagebytes_max()
@@ -14535,13 +15471,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_noncebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_noncebytes`](../crypto.lm2#L7495):**
+**Call shape [`crypto_secretbox_noncebytes`](../crypto.lm2#L8391):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_noncebytes()
@@ -14561,11 +15499,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output plaintext buffer with the leading ZEROBYTES zero padding preserved. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input padded ciphertext buffer, including the leading BOXZEROBYTES zero bytes and authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total byte count of the padded ciphertext buffer c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_secretbox_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_secretbox_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output plaintext buffer with the leading ZEROBYTES zero padding preserved. |
+| `c` | `const_uchar_ptr` | [in] Input padded ciphertext buffer, including the leading BOXZEROBYTES zero bytes and authentication tag. |
+| `clen` | `ulonglong` | [in] Total byte count of the padded ciphertext buffer c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_secretbox_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_secretbox_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_open ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
@@ -14573,7 +15513,7 @@ SODIUM_EXPORT int crypto_secretbox_open ( unsigned char * m , const unsigned cha
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretbox_open`](../crypto.lm2#L2805):**
+**Call shape [`crypto_secretbox_open`](../crypto.lm2#L5213):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_open(input_m input_c input_clen input_n input_k)
@@ -14591,12 +15531,14 @@ Source: [crypto_secretbox.h:84](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext; the tag is supplied separately. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Separate authentication tag to verify. Requires crypto_secretbox_MACBYTES bytes. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of ciphertext bytes, excluding the separate tag. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_secretbox_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_secretbox_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext; the tag is supplied separately. |
+| `mac` | `const_uchar_ptr` | [in] Separate authentication tag to verify. Requires crypto_secretbox_MACBYTES bytes. |
+| `clen` | `ulonglong` | [in] Number of ciphertext bytes, excluding the separate tag. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_secretbox_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_secretbox_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_open_detached ( unsigned char * m , const unsigned char * c , const unsigned char * mac , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 3 , 5 , 6 ) ) )
@@ -14604,7 +15546,7 @@ SODIUM_EXPORT int crypto_secretbox_open_detached ( unsigned char * m , const uns
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretbox_open_detached`](../crypto.lm2#L3164):**
+**Call shape [`crypto_secretbox_open_detached`](../crypto.lm2#L4636):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_open_detached(input_m input_c input_mac input_clen input_n input_k)
@@ -14622,11 +15564,13 @@ Source: [crypto_secretbox.h:56](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input authentication tag followed by ciphertext. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total input byte count, including the authentication tag before the ciphertext. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_secretbox_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_secretbox_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `c` | `const_uchar_ptr` | [in] Input authentication tag followed by ciphertext. |
+| `clen` | `ulonglong` | [in] Total input byte count, including the authentication tag before the ciphertext. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_secretbox_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_secretbox_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_open_easy ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
@@ -14634,7 +15578,7 @@ SODIUM_EXPORT int crypto_secretbox_open_easy ( unsigned char * m , const unsigne
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretbox_open_easy`](../crypto.lm2#L2814):**
+**Call shape [`crypto_secretbox_open_easy`](../crypto.lm2#L5223):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_open_easy(input_m input_c input_clen input_n input_k)
@@ -14652,13 +15596,15 @@ Source: [crypto_secretbox.h:42](https://github.com/michael0xf/LMX/blob/43981fc23
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_secretbox_primitive ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_secretbox_primitive`](../crypto.lm2#L6130):**
+**Call shape [`crypto_secretbox_primitive`](../crypto.lm2#L7069):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_primitive()
@@ -14678,12 +15624,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for ciphertext; the tag is written separately. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the separate authentication tag. Requires crypto_secretbox_xchacha20poly1305_MACBYTES bytes. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext bytes to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for ciphertext; the tag is written separately. |
+| `mac` | `@uchar` | [out] Output buffer for the separate authentication tag. Requires crypto_secretbox_xchacha20poly1305_MACBYTES bytes. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext bytes to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_detached ( unsigned char * c , unsigned char * mac , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 5 , 6 ) ) )
@@ -14691,7 +15639,7 @@ SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_detached ( unsigned char * 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretbox_xchacha20poly1305_detached`](../crypto.lm2#L4155):**
+**Call shape [`crypto_secretbox_xchacha20poly1305_detached`](../crypto.lm2#L5549):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_k)
@@ -14709,11 +15657,13 @@ Source: [crypto_secretbox_xchacha20poly1305.h:49](https://github.com/michael0xf/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer for the authentication tag followed by ciphertext. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext bytes to encrypt and authenticate. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of plaintext bytes in m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer for the authentication tag followed by ciphertext. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext bytes to encrypt and authenticate. |
+| `mlen` | `ulonglong` | [in] Number of plaintext bytes in m. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_easy ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -14721,7 +15671,7 @@ SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_easy ( unsigned char * c , 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretbox_xchacha20poly1305_easy`](../crypto.lm2#L2671):**
+**Call shape [`crypto_secretbox_xchacha20poly1305_easy`](../crypto.lm2#L5051):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_easy(input_c input_m input_mlen input_n input_k)
@@ -14739,13 +15689,15 @@ Source: [crypto_secretbox_xchacha20poly1305.h:33](https://github.com/michael0xf/
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xchacha20poly1305_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_xchacha20poly1305_keybytes`](../crypto.lm2#L7500):**
+**Call shape [`crypto_secretbox_xchacha20poly1305_keybytes`](../crypto.lm2#L8396):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_keybytes()
@@ -14765,13 +15717,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xchacha20poly1305_macbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_xchacha20poly1305_macbytes`](../crypto.lm2#L7505):**
+**Call shape [`crypto_secretbox_xchacha20poly1305_macbytes`](../crypto.lm2#L8401):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_macbytes()
@@ -14791,13 +15745,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xchacha20poly1305_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_xchacha20poly1305_messagebytes_max`](../crypto.lm2#L7510):**
+**Call shape [`crypto_secretbox_xchacha20poly1305_messagebytes_max`](../crypto.lm2#L8406):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_messagebytes_max()
@@ -14817,13 +15773,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xchacha20poly1305_noncebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_xchacha20poly1305_noncebytes`](../crypto.lm2#L7515):**
+**Call shape [`crypto_secretbox_xchacha20poly1305_noncebytes`](../crypto.lm2#L8411):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_noncebytes()
@@ -14843,12 +15801,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input ciphertext; the tag is supplied separately. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Separate authentication tag to verify. Requires crypto_secretbox_xchacha20poly1305_MACBYTES bytes. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of ciphertext bytes, excluding the separate tag. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `c` | `const_uchar_ptr` | [in] Input ciphertext; the tag is supplied separately. |
+| `mac` | `const_uchar_ptr` | [in] Separate authentication tag to verify. Requires crypto_secretbox_xchacha20poly1305_MACBYTES bytes. |
+| `clen` | `ulonglong` | [in] Number of ciphertext bytes, excluding the separate tag. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_open_detached ( unsigned char * m , const unsigned char * c , const unsigned char * mac , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 3 , 5 , 6 ) ) )
@@ -14856,7 +15816,7 @@ SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_open_detached ( unsigned ch
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretbox_xchacha20poly1305_open_detached`](../crypto.lm2#L3174):**
+**Call shape [`crypto_secretbox_xchacha20poly1305_open_detached`](../crypto.lm2#L4649):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_k)
@@ -14874,11 +15834,13 @@ Source: [crypto_secretbox_xchacha20poly1305.h:58](https://github.com/michael0xf/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the authenticated plaintext. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input authentication tag followed by ciphertext. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total input byte count, including the authentication tag before the ciphertext. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer receiving the authenticated plaintext. |
+| `c` | `const_uchar_ptr` | [in] Input authentication tag followed by ciphertext. |
+| `clen` | `ulonglong` | [in] Total input byte count, including the authentication tag before the ciphertext. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_open_easy ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
@@ -14886,7 +15848,7 @@ SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_open_easy ( unsigned char *
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretbox_xchacha20poly1305_open_easy`](../crypto.lm2#L2823):**
+**Call shape [`crypto_secretbox_xchacha20poly1305_open_easy`](../crypto.lm2#L5235):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_k)
@@ -14904,11 +15866,13 @@ Source: [crypto_secretbox_xchacha20poly1305.h:41](https://github.com/michael0xf/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output padded ciphertext buffer; the leading BOXZEROBYTES bytes are zero, followed by the authentication tag and encrypted data. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext buffer with the required leading ZEROBYTES zero padding. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total byte count of m, including its required leading zero padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_secretbox_xsalsa20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_secretbox_xsalsa20poly1305_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output padded ciphertext buffer; the leading BOXZEROBYTES bytes are zero, followed by the authentication tag and encrypted data. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext buffer with the required leading ZEROBYTES zero padding. |
+| `mlen` | `ulonglong` | [in] Total byte count of m, including its required leading zero padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_secretbox_xsalsa20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_secretbox_xsalsa20poly1305_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_xsalsa20poly1305 ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -14916,7 +15880,7 @@ SODIUM_EXPORT int crypto_secretbox_xsalsa20poly1305 ( unsigned char * c , const 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretbox_xsalsa20poly1305`](../crypto.lm2#L2680):**
+**Call shape [`crypto_secretbox_xsalsa20poly1305`](../crypto.lm2#L5063):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305(input_c input_m input_mlen input_n input_k)
@@ -14934,6 +15898,8 @@ Source: [crypto_secretbox_xsalsa20poly1305.h:34](https://github.com/michael0xf/L
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_boxzerobytes ( void )
 ```
@@ -14942,7 +15908,7 @@ SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_boxzerobytes ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_xsalsa20poly1305_boxzerobytes`](../crypto.lm2#L7521):**
+**Call shape [`crypto_secretbox_xsalsa20poly1305_boxzerobytes`](../crypto.lm2#L8417):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_boxzerobytes()
@@ -14960,13 +15926,15 @@ Source: [crypto_secretbox_xsalsa20poly1305.h:53](https://github.com/michael0xf/L
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_xsalsa20poly1305_keybytes`](../crypto.lm2#L7526):**
+**Call shape [`crypto_secretbox_xsalsa20poly1305_keybytes`](../crypto.lm2#L8422):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keybytes()
@@ -14986,7 +15954,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_secretbox_xsalsa20poly1305__7dc7caeacc` | [out] Output buffer for the randomly generated secret key. Requires crypto_secretbox_xsalsa20poly1305_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_secretbox_xsalsa20poly1305_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_secretbox_xsalsa20poly1305_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_secretbox_xsalsa20poly1305_keygen ( unsigned char k [ crypto_secretbox_xsalsa20poly1305_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -14994,7 +15962,7 @@ SODIUM_EXPORT void crypto_secretbox_xsalsa20poly1305_keygen ( unsigned char k [ 
 
 **Native result:** `void`.
 
-**Call shape [`crypto_secretbox_xsalsa20poly1305_keygen`](../crypto.lm2#L2082):**
+**Call shape [`crypto_secretbox_xsalsa20poly1305_keygen`](../crypto.lm2#L9687):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keygen(input_k)
@@ -15012,13 +15980,15 @@ Source: [crypto_secretbox_xsalsa20poly1305.h:50](https://github.com/michael0xf/L
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_macbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_xsalsa20poly1305_macbytes`](../crypto.lm2#L7531):**
+**Call shape [`crypto_secretbox_xsalsa20poly1305_macbytes`](../crypto.lm2#L8427):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_macbytes()
@@ -15038,13 +16008,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_xsalsa20poly1305_messagebytes_max`](../crypto.lm2#L7536):**
+**Call shape [`crypto_secretbox_xsalsa20poly1305_messagebytes_max`](../crypto.lm2#L8432):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_messagebytes_max()
@@ -15064,13 +16036,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_noncebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_xsalsa20poly1305_noncebytes`](../crypto.lm2#L7541):**
+**Call shape [`crypto_secretbox_xsalsa20poly1305_noncebytes`](../crypto.lm2#L8437):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_noncebytes()
@@ -15090,11 +16064,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output plaintext buffer with the leading ZEROBYTES zero padding preserved. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input padded ciphertext buffer, including the leading BOXZEROBYTES zero bytes and authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Total byte count of the padded ciphertext buffer c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_secretbox_xsalsa20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_secretbox_xsalsa20poly1305_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output plaintext buffer with the leading ZEROBYTES zero padding preserved. |
+| `c` | `const_uchar_ptr` | [in] Input padded ciphertext buffer, including the leading BOXZEROBYTES zero bytes and authentication tag. |
+| `clen` | `ulonglong` | [in] Total byte count of the padded ciphertext buffer c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_secretbox_xsalsa20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_secretbox_xsalsa20poly1305_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_xsalsa20poly1305_open ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
@@ -15102,7 +16078,7 @@ SODIUM_EXPORT int crypto_secretbox_xsalsa20poly1305_open ( unsigned char * m , c
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretbox_xsalsa20poly1305_open`](../crypto.lm2#L2832):**
+**Call shape [`crypto_secretbox_xsalsa20poly1305_open`](../crypto.lm2#L5247):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_open(input_m input_c input_clen input_n input_k)
@@ -15120,13 +16096,15 @@ Source: [crypto_secretbox_xsalsa20poly1305.h:42](https://github.com/michael0xf/L
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_zerobytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_xsalsa20poly1305_zerobytes`](../crypto.lm2#L7546):**
+**Call shape [`crypto_secretbox_xsalsa20poly1305_zerobytes`](../crypto.lm2#L8442):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_zerobytes()
@@ -15146,6 +16124,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_zerobytes ( void )
 ```
@@ -15154,7 +16134,7 @@ SODIUM_EXPORT size_t crypto_secretbox_zerobytes ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretbox_zerobytes`](../crypto.lm2#L7552):**
+**Call shape [`crypto_secretbox_zerobytes`](../crypto.lm2#L8448):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_zerobytes()
@@ -15172,13 +16152,15 @@ Source: [crypto_secretbox.h:68](https://github.com/michael0xf/LMX/blob/43981fc23
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretstream_xchacha20poly1305_abytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretstream_xchacha20poly1305_abytes`](../crypto.lm2#L7557):**
+**Call shape [`crypto_secretstream_xchacha20poly1305_abytes`](../crypto.lm2#L8453):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
@@ -15198,13 +16180,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretstream_xchacha20poly1305_headerbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretstream_xchacha20poly1305_headerbytes`](../crypto.lm2#L7562):**
+**Call shape [`crypto_secretstream_xchacha20poly1305_headerbytes`](../crypto.lm2#L8458):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_headerbytes()
@@ -15224,9 +16208,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_secretstream_xchacha20poly1305_state` | — |
-| `header` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_secretstream_xchac_031501c585` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_secretstream_xchac_2a4d704473` | — |
+| `state` | `@crypto_secretstream_xchacha20poly1305_state` | — |
+| `header` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_HEADERBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_init_pull ( crypto_secretstream_xchacha20poly1305_state * state , const unsigned char header [ crypto_secretstream_xchacha20poly1305_HEADERBYTES ] , const unsigned char k [ crypto_secretstream_xchacha20poly1305_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -15234,7 +16220,7 @@ SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_init_pull ( crypto_secre
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretstream_xchacha20poly1305_init_pull`](../crypto.lm2#L5665):**
+**Call shape [`crypto_secretstream_xchacha20poly1305_init_pull`](../crypto.lm2#L3808):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_pull(input_state input_header input_k)
@@ -15254,9 +16240,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_secretstream_xchacha20poly1305_state` | — |
-| `header` | `c.lmx_base_libsodium_unsigned_char_crypto_secretstream_xchacha20poly1_c3f72fc475` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_secretstream_xchac_2a4d704473` | — |
+| `state` | `@crypto_secretstream_xchacha20poly1305_state` | — |
+| `header` | `unsigned_char_array_crypto_secretstream_xchacha20poly1305_HEADERBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_init_push ( crypto_secretstream_xchacha20poly1305_state * state , unsigned char header [ crypto_secretstream_xchacha20poly1305_HEADERBYTES ] , const unsigned char k [ crypto_secretstream_xchacha20poly1305_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -15264,7 +16252,7 @@ SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_init_push ( crypto_secre
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretstream_xchacha20poly1305_init_push`](../crypto.lm2#L5627):**
+**Call shape [`crypto_secretstream_xchacha20poly1305_init_push`](../crypto.lm2#L3870):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_push(input_state input_header input_k)
@@ -15284,13 +16272,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretstream_xchacha20poly1305_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretstream_xchacha20poly1305_keybytes`](../crypto.lm2#L7567):**
+**Call shape [`crypto_secretstream_xchacha20poly1305_keybytes`](../crypto.lm2#L8463):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_keybytes()
@@ -15310,7 +16300,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_secretstream_xchacha20poly1_751f08d272` | — |
+| `k` | `unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_secretstream_xchacha20poly1305_keygen ( unsigned char k [ crypto_secretstream_xchacha20poly1305_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -15318,7 +16308,7 @@ SODIUM_EXPORT void crypto_secretstream_xchacha20poly1305_keygen ( unsigned char 
 
 **Native result:** `void`.
 
-**Call shape [`crypto_secretstream_xchacha20poly1305_keygen`](../crypto.lm2#L2091):**
+**Call shape [`crypto_secretstream_xchacha20poly1305_keygen`](../crypto.lm2#L9716):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_keygen(input_k)
@@ -15338,13 +16328,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretstream_xchacha20poly1305_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretstream_xchacha20poly1305_messagebytes_max`](../crypto.lm2#L7572):**
+**Call shape [`crypto_secretstream_xchacha20poly1305_messagebytes_max`](../crypto.lm2#L8468):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_messagebytes_max()
@@ -15364,14 +16356,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_secretstream_xchacha20poly1305_state` | — |
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `tag_p` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_secretstream_xchacha20poly1305_state` | — |
+| `m` | `@uchar` | — |
+| `mlen_p` | `@ulonglong` | — |
+| `tag_p` | `@uchar` | — |
+| `c` | `const_uchar_ptr` | — |
+| `clen` | `ulonglong` | — |
+| `ad` | `const_uchar_ptr` | — |
+| `adlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_pull ( crypto_secretstream_xchacha20poly1305_state * state , unsigned char * m , unsigned long long * mlen_p , unsigned char * tag_p , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -15379,7 +16373,7 @@ SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_pull ( crypto_secretstre
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretstream_xchacha20poly1305_pull`](../crypto.lm2#L5689):**
+**Call shape [`crypto_secretstream_xchacha20poly1305_pull`](../crypto.lm2#L3832):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_pull(input_state input_m input_mlen_p input_tag_p input_c input_clen input_ad input_adlen)
@@ -15399,14 +16393,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_secretstream_xchacha20poly1305_state` | — |
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `tag` | `c.lmx_base_libsodium_unsigned_char_6c1fd41977` | — |
+| `state` | `@crypto_secretstream_xchacha20poly1305_state` | — |
+| `c` | `@uchar` | — |
+| `clen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `ad` | `const_uchar_ptr` | — |
+| `adlen` | `ulonglong` | — |
+| `tag` | `uchar` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_push ( crypto_secretstream_xchacha20poly1305_state * state , unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , unsigned char tag ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -15414,7 +16410,7 @@ SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_push ( crypto_secretstre
 
 **Native result:** `int`.
 
-**Call shape [`crypto_secretstream_xchacha20poly1305_push`](../crypto.lm2#L5651):**
+**Call shape [`crypto_secretstream_xchacha20poly1305_push`](../crypto.lm2#L3856):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_push(input_state input_c input_clen_p input_m input_mlen input_ad input_adlen input_tag)
@@ -15434,7 +16430,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_secretstream_xchacha20poly1305_state` | — |
+| `state` | `@crypto_secretstream_xchacha20poly1305_state` | — |
 
 ```c
 SODIUM_EXPORT void crypto_secretstream_xchacha20poly1305_rekey ( crypto_secretstream_xchacha20poly1305_state * state )
@@ -15442,7 +16438,7 @@ SODIUM_EXPORT void crypto_secretstream_xchacha20poly1305_rekey ( crypto_secretst
 
 **Native result:** `void`.
 
-**Call shape [`crypto_secretstream_xchacha20poly1305_rekey`](../crypto.lm2#L7949):**
+**Call shape [`crypto_secretstream_xchacha20poly1305_rekey`](../crypto.lm2#L8888):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_rekey(input_state)
@@ -15462,13 +16458,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretstream_xchacha20poly1305_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_secretstream_xchacha20poly1305_statebytes`](../crypto.lm2#L7577):**
+**Call shape [`crypto_secretstream_xchacha20poly1305_statebytes`](../crypto.lm2#L8473):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_statebytes()
@@ -15488,13 +16486,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_secretstream_xchacha20poly1305_tag_final ( void )
 ```
 
 **Native result:** `unsigned char`.
 
-**Call shape [`crypto_secretstream_xchacha20poly1305_tag_final`](../crypto.lm2#L6153):**
+**Call shape [`crypto_secretstream_xchacha20poly1305_tag_final`](../crypto.lm2#L8750):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_final()
@@ -15514,13 +16514,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_secretstream_xchacha20poly1305_tag_message ( void )
 ```
 
 **Native result:** `unsigned char`.
 
-**Call shape [`crypto_secretstream_xchacha20poly1305_tag_message`](../crypto.lm2#L6158):**
+**Call shape [`crypto_secretstream_xchacha20poly1305_tag_message`](../crypto.lm2#L8755):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_message()
@@ -15540,13 +16542,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_secretstream_xchacha20poly1305_tag_push ( void )
 ```
 
 **Native result:** `unsigned char`.
 
-**Call shape [`crypto_secretstream_xchacha20poly1305_tag_push`](../crypto.lm2#L6163):**
+**Call shape [`crypto_secretstream_xchacha20poly1305_tag_push`](../crypto.lm2#L8760):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_push()
@@ -15566,13 +16570,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_secretstream_xchacha20poly1305_tag_rekey ( void )
 ```
 
 **Native result:** `unsigned char`.
 
-**Call shape [`crypto_secretstream_xchacha20poly1305_tag_rekey`](../crypto.lm2#L6168):**
+**Call shape [`crypto_secretstream_xchacha20poly1305_tag_rekey`](../crypto.lm2#L8765):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_rekey()
@@ -15592,10 +16598,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+| `k` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_shorthash ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -15603,7 +16611,7 @@ SODIUM_EXPORT int crypto_shorthash ( unsigned char * out , const unsigned char *
 
 **Native result:** `int`.
 
-**Call shape [`crypto_shorthash`](../crypto.lm2#L3714):**
+**Call shape [`crypto_shorthash`](../crypto.lm2#L4827):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash(input_out input_in input_inlen input_k)
@@ -15623,13 +16631,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_shorthash_bytes`](../crypto.lm2#L7582):**
+**Call shape [`crypto_shorthash_bytes`](../crypto.lm2#L8478):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_bytes()
@@ -15649,13 +16659,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_shorthash_keybytes`](../crypto.lm2#L7587):**
+**Call shape [`crypto_shorthash_keybytes`](../crypto.lm2#L8483):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_keybytes()
@@ -15675,7 +16687,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_shorthash_KEYBYTES_54400c6b47` | — |
+| `k` | `unsigned_char_array_crypto_shorthash_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_shorthash_keygen ( unsigned char k [ crypto_shorthash_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -15683,7 +16695,7 @@ SODIUM_EXPORT void crypto_shorthash_keygen ( unsigned char k [ crypto_shorthash_
 
 **Native result:** `void`.
 
-**Call shape [`crypto_shorthash_keygen`](../crypto.lm2#L2100):**
+**Call shape [`crypto_shorthash_keygen`](../crypto.lm2#L9735):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_keygen(input_k)
@@ -15703,13 +16715,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_shorthash_primitive ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_shorthash_primitive`](../crypto.lm2#L6135):**
+**Call shape [`crypto_shorthash_primitive`](../crypto.lm2#L7074):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_primitive()
@@ -15729,10 +16743,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+| `k` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_shorthash_siphash24 ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -15740,7 +16756,7 @@ SODIUM_EXPORT int crypto_shorthash_siphash24 ( unsigned char * out , const unsig
 
 **Native result:** `int`.
 
-**Call shape [`crypto_shorthash_siphash24`](../crypto.lm2#L3722):**
+**Call shape [`crypto_shorthash_siphash24`](../crypto.lm2#L4835):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_siphash24(input_out input_in input_inlen input_k)
@@ -15760,6 +16776,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_siphash24_bytes ( void )
 ```
@@ -15768,7 +16786,7 @@ SODIUM_EXPORT size_t crypto_shorthash_siphash24_bytes ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_shorthash_siphash24_bytes`](../crypto.lm2#L7593):**
+**Call shape [`crypto_shorthash_siphash24_bytes`](../crypto.lm2#L8489):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_siphash24_bytes()
@@ -15786,13 +16804,15 @@ Source: [crypto_shorthash_siphash24.h:14](https://github.com/michael0xf/LMX/blob
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_siphash24_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_shorthash_siphash24_keybytes`](../crypto.lm2#L7598):**
+**Call shape [`crypto_shorthash_siphash24_keybytes`](../crypto.lm2#L8494):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_siphash24_keybytes()
@@ -15812,10 +16832,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+| `k` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_shorthash_siphashx24 ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -15823,7 +16845,7 @@ SODIUM_EXPORT int crypto_shorthash_siphashx24 ( unsigned char * out , const unsi
 
 **Native result:** `int`.
 
-**Call shape [`crypto_shorthash_siphashx24`](../crypto.lm2#L3730):**
+**Call shape [`crypto_shorthash_siphashx24`](../crypto.lm2#L4843):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_siphashx24(input_out input_in input_inlen input_k)
@@ -15843,6 +16865,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_siphashx24_bytes ( void )
 ```
@@ -15851,7 +16875,7 @@ SODIUM_EXPORT size_t crypto_shorthash_siphashx24_bytes ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_shorthash_siphashx24_bytes`](../crypto.lm2#L7604):**
+**Call shape [`crypto_shorthash_siphashx24_bytes`](../crypto.lm2#L8500):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_siphashx24_bytes()
@@ -15869,13 +16893,15 @@ Source: [crypto_shorthash_siphash24.h:30](https://github.com/michael0xf/LMX/blob
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_siphashx24_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_shorthash_siphashx24_keybytes`](../crypto.lm2#L7609):**
+**Call shape [`crypto_shorthash_siphashx24_keybytes`](../crypto.lm2#L8505):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_siphashx24_keybytes()
@@ -15895,11 +16921,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sm` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `smlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `sm` | `@uchar` | — |
+| `smlen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign ( unsigned char * sm , unsigned long long * smlen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * sk ) __attribute__ ( ( nonnull ( 1 , 5 ) ) )
@@ -15907,7 +16935,7 @@ SODIUM_EXPORT int crypto_sign ( unsigned char * sm , unsigned long long * smlen_
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign`](../crypto.lm2#L3970):**
+**Call shape [`crypto_sign`](../crypto.lm2#L6028):**
 
 ```lm2
 crypto\libsodium\crypto_sign(input_sm input_smlen_p input_m input_mlen input_sk)
@@ -15927,13 +16955,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_sign_bytes`](../crypto.lm2#L7614):**
+**Call shape [`crypto_sign_bytes`](../crypto.lm2#L8510):**
 
 ```lm2
 crypto\libsodium\crypto_sign_bytes()
@@ -15953,11 +16983,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sig` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `siglen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `sig` | `@uchar` | — |
+| `siglen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_detached ( unsigned char * sig , unsigned long long * siglen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * sk ) __attribute__ ( ( nonnull ( 1 , 5 ) ) )
@@ -15965,7 +16997,7 @@ SODIUM_EXPORT int crypto_sign_detached ( unsigned char * sig , unsigned long lon
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_detached`](../crypto.lm2#L3944):**
+**Call shape [`crypto_sign_detached`](../crypto.lm2#L6002):**
 
 ```lm2
 crypto\libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mlen input_sk)
@@ -15985,11 +17017,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sm` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `smlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `sm` | `@uchar` | — |
+| `smlen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519 ( unsigned char * sm , unsigned long long * smlen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * sk ) __attribute__ ( ( nonnull ( 1 , 5 ) ) )
@@ -15997,7 +17031,7 @@ SODIUM_EXPORT int crypto_sign_ed25519 ( unsigned char * sm , unsigned long long 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_ed25519`](../crypto.lm2#L3979):**
+**Call shape [`crypto_sign_ed25519`](../crypto.lm2#L6037):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519(input_sm input_smlen_p input_m input_mlen input_sk)
@@ -16017,13 +17051,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_ed25519_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_sign_ed25519_bytes`](../crypto.lm2#L7619):**
+**Call shape [`crypto_sign_ed25519_bytes`](../crypto.lm2#L8515):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_bytes()
@@ -16043,11 +17079,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sig` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `siglen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `sig` | `@uchar` | — |
+| `siglen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_detached ( unsigned char * sig , unsigned long long * siglen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * sk ) __attribute__ ( ( nonnull ( 1 , 5 ) ) )
@@ -16055,7 +17093,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_detached ( unsigned char * sig , unsigned 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_ed25519_detached`](../crypto.lm2#L3953):**
+**Call shape [`crypto_sign_ed25519_detached`](../crypto.lm2#L6011):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_detached(input_sig input_siglen_p input_m input_mlen input_sk)
@@ -16075,8 +17113,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `@uchar` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( nonnull ) )
@@ -16084,7 +17124,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_keypair ( unsigned char * pk , unsigned ch
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_ed25519_keypair`](../crypto.lm2#L1849):**
+**Call shape [`crypto_sign_ed25519_keypair`](../crypto.lm2#L9007):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_keypair(input_pk input_sk)
@@ -16104,13 +17144,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_ed25519_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_sign_ed25519_messagebytes_max`](../crypto.lm2#L7624):**
+**Call shape [`crypto_sign_ed25519_messagebytes_max`](../crypto.lm2#L8520):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_messagebytes_max()
@@ -16130,11 +17172,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `sm` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `smlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `m` | `@uchar` | — |
+| `mlen_p` | `@ulonglong` | — |
+| `sm` | `const_uchar_ptr` | — |
+| `smlen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_open ( unsigned char * m , unsigned long long * mlen_p , const unsigned char * sm , unsigned long long smlen , const unsigned char * pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 ) ) )
@@ -16142,7 +17186,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_open ( unsigned char * m , unsigned long l
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_ed25519_open`](../crypto.lm2#L3909):**
+**Call shape [`crypto_sign_ed25519_open`](../crypto.lm2#L5967):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_open(input_m input_mlen_p input_sm input_smlen input_pk)
@@ -16162,8 +17206,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curve25519_pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `ed25519_pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `curve25519_pk` | `@uchar` | — |
+| `ed25519_pk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_pk_to_curve25519 ( unsigned char * curve25519_pk , const unsigned char * ed25519_pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -16171,7 +17217,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_pk_to_curve25519 ( unsigned char * curve25
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_ed25519_pk_to_curve25519`](../crypto.lm2#L3477):**
+**Call shape [`crypto_sign_ed25519_pk_to_curve25519`](../crypto.lm2#L4194):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_pk_to_curve25519(input_curve25519_pk input_ed25519_pk)
@@ -16191,13 +17237,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_ed25519_publickeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_sign_ed25519_publickeybytes`](../crypto.lm2#L7629):**
+**Call shape [`crypto_sign_ed25519_publickeybytes`](../crypto.lm2#L8525):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_publickeybytes()
@@ -16217,13 +17265,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_ed25519_secretkeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_sign_ed25519_secretkeybytes`](../crypto.lm2#L7634):**
+**Call shape [`crypto_sign_ed25519_secretkeybytes`](../crypto.lm2#L8530):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_secretkeybytes()
@@ -16243,9 +17293,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `@uchar` | — |
+| `seed` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_seed_keypair ( unsigned char * pk , unsigned char * sk , const unsigned char * seed ) __attribute__ ( ( nonnull ) )
@@ -16253,7 +17305,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_seed_keypair ( unsigned char * pk , unsign
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_ed25519_seed_keypair`](../crypto.lm2#L4443):**
+**Call shape [`crypto_sign_ed25519_seed_keypair`](../crypto.lm2#L5417):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_seed_keypair(input_pk input_sk input_seed)
@@ -16273,13 +17325,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_ed25519_seedbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_sign_ed25519_seedbytes`](../crypto.lm2#L7639):**
+**Call shape [`crypto_sign_ed25519_seedbytes`](../crypto.lm2#L8535):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_seedbytes()
@@ -16299,8 +17353,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curve25519_sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `ed25519_sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `curve25519_sk` | `@uchar` | — |
+| `ed25519_sk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_sk_to_curve25519 ( unsigned char * curve25519_sk , const unsigned char * ed25519_sk ) __attribute__ ( ( nonnull ) )
@@ -16308,7 +17364,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_sk_to_curve25519 ( unsigned char * curve25
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_ed25519_sk_to_curve25519`](../crypto.lm2#L3488):**
+**Call shape [`crypto_sign_ed25519_sk_to_curve25519`](../crypto.lm2#L4205):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_sk_to_curve25519(input_curve25519_sk input_ed25519_sk)
@@ -16328,8 +17384,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_sk_to_pk ( unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( nonnull ) )
@@ -16337,7 +17395,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_sk_to_pk ( unsigned char * pk , const unsi
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_ed25519_sk_to_pk`](../crypto.lm2#L3527):**
+**Call shape [`crypto_sign_ed25519_sk_to_pk`](../crypto.lm2#L4244):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_sk_to_pk(input_pk input_sk)
@@ -16357,8 +17415,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `seed` | `@uchar` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_sk_to_seed ( unsigned char * seed , const unsigned char * sk ) __attribute__ ( ( nonnull ) )
@@ -16366,7 +17426,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_sk_to_seed ( unsigned char * seed , const 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_ed25519_sk_to_seed`](../crypto.lm2#L3627):**
+**Call shape [`crypto_sign_ed25519_sk_to_seed`](../crypto.lm2#L4344):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_sk_to_seed(input_seed input_sk)
@@ -16386,10 +17446,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sig` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `sig` | `const_uchar_ptr` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_verify_detached ( const unsigned char * sig , const unsigned char * m , unsigned long long mlen , const unsigned char * pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -16397,7 +17459,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_verify_detached ( const unsigned char * si
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_ed25519_verify_detached`](../crypto.lm2#L2506):**
+**Call shape [`crypto_sign_ed25519_verify_detached`](../crypto.lm2#L3181):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_verify_detached(input_sig input_m input_mlen input_pk)
@@ -16417,10 +17479,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_sign_ed25519ph_state` | — |
-| `sig` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `siglen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_sign_ed25519ph_state` | — |
+| `sig` | `@uchar` | — |
+| `siglen_p` | `@ulonglong` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519ph_final_create ( crypto_sign_ed25519ph_state * state , unsigned char * sig , unsigned long long * siglen_p , const unsigned char * sk ) __attribute__ ( ( nonnull ( 1 , 2 , 4 ) ) )
@@ -16428,7 +17492,7 @@ SODIUM_EXPORT int crypto_sign_ed25519ph_final_create ( crypto_sign_ed25519ph_sta
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_ed25519ph_final_create`](../crypto.lm2#L5733):**
+**Call shape [`crypto_sign_ed25519ph_final_create`](../crypto.lm2#L3914):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519ph_final_create(input_state input_sig input_siglen_p input_sk)
@@ -16448,9 +17512,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_sign_ed25519ph_state` | — |
-| `sig` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_sign_ed25519ph_state` | — |
+| `sig` | `const_uchar_ptr` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519ph_final_verify ( crypto_sign_ed25519ph_state * state , const unsigned char * sig , const unsigned char * pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -16458,7 +17524,7 @@ SODIUM_EXPORT int crypto_sign_ed25519ph_final_verify ( crypto_sign_ed25519ph_sta
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_ed25519ph_final_verify`](../crypto.lm2#L5717):**
+**Call shape [`crypto_sign_ed25519ph_final_verify`](../crypto.lm2#L3884):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519ph_final_verify(input_state input_sig input_pk)
@@ -16478,7 +17544,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_sign_ed25519ph_state` | — |
+| `state` | `@crypto_sign_ed25519ph_state` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519ph_init ( crypto_sign_ed25519ph_state * state ) __attribute__ ( ( nonnull ) )
@@ -16486,7 +17554,7 @@ SODIUM_EXPORT int crypto_sign_ed25519ph_init ( crypto_sign_ed25519ph_state * sta
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_ed25519ph_init`](../crypto.lm2#L7959):**
+**Call shape [`crypto_sign_ed25519ph_init`](../crypto.lm2#L8898):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519ph_init(input_state)
@@ -16506,13 +17574,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_ed25519ph_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_sign_ed25519ph_statebytes`](../crypto.lm2#L7644):**
+**Call shape [`crypto_sign_ed25519ph_statebytes`](../crypto.lm2#L8540):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519ph_statebytes()
@@ -16532,9 +17602,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_sign_ed25519ph_state` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_sign_ed25519ph_state` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519ph_update ( crypto_sign_ed25519ph_state * state , const unsigned char * m , unsigned long long mlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -16542,7 +17614,7 @@ SODIUM_EXPORT int crypto_sign_ed25519ph_update ( crypto_sign_ed25519ph_state * s
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_ed25519ph_update`](../crypto.lm2#L5703):**
+**Call shape [`crypto_sign_ed25519ph_update`](../crypto.lm2#L3898):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519ph_update(input_state input_m input_mlen)
@@ -16562,11 +17634,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sm` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `smlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `sm` | `@uchar` | — |
+| `smlen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_edwards25519sha512batch ( unsigned char * sm , unsigned long long * smlen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * sk ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ( 1 , 5 ) ) )
@@ -16574,7 +17648,7 @@ SODIUM_EXPORT int crypto_sign_edwards25519sha512batch ( unsigned char * sm , uns
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_edwards25519sha512batch`](../crypto.lm2#L3988):**
+**Call shape [`crypto_sign_edwards25519sha512batch`](../crypto.lm2#L6046):**
 
 ```lm2
 crypto\libsodium\crypto_sign_edwards25519sha512batch(input_sm input_smlen_p input_m input_mlen input_sk)
@@ -16594,8 +17668,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `@uchar` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_edwards25519sha512batch_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ) )
@@ -16605,7 +17681,7 @@ LCOV_EXCL_START
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_edwards25519sha512batch_keypair`](../crypto.lm2#L1856):**
+**Call shape [`crypto_sign_edwards25519sha512batch_keypair`](../crypto.lm2#L9014):**
 
 ```lm2
 crypto\libsodium\crypto_sign_edwards25519sha512batch_keypair(input_pk input_sk)
@@ -16623,11 +17699,13 @@ Source: [obsolete.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `sm` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `smlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `m` | `@uchar` | — |
+| `mlen_p` | `@ulonglong` | — |
+| `sm` | `const_uchar_ptr` | — |
+| `smlen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_edwards25519sha512batch_open ( unsigned char * m , unsigned long long * mlen_p , const unsigned char * sm , unsigned long long smlen , const unsigned char * pk ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ( 3 , 5 ) ) )
@@ -16635,7 +17713,7 @@ SODIUM_EXPORT int crypto_sign_edwards25519sha512batch_open ( unsigned char * m ,
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_edwards25519sha512batch_open`](../crypto.lm2#L3918):**
+**Call shape [`crypto_sign_edwards25519sha512batch_open`](../crypto.lm2#L5976):**
 
 ```lm2
 crypto\libsodium\crypto_sign_edwards25519sha512batch_open(input_m input_mlen_p input_sm input_smlen input_pk)
@@ -16655,10 +17733,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_sign_state` | — |
-| `sig` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `siglen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_sign_state` | — |
+| `sig` | `@uchar` | — |
+| `siglen_p` | `@ulonglong` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_final_create ( crypto_sign_state * state , unsigned char * sig , unsigned long long * siglen_p , const unsigned char * sk ) __attribute__ ( ( nonnull ( 1 , 2 , 4 ) ) )
@@ -16666,7 +17746,7 @@ SODIUM_EXPORT int crypto_sign_final_create ( crypto_sign_state * state , unsigne
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_final_create`](../crypto.lm2#L5777):**
+**Call shape [`crypto_sign_final_create`](../crypto.lm2#L3958):**
 
 ```lm2
 crypto\libsodium\crypto_sign_final_create(input_state input_sig input_siglen_p input_sk)
@@ -16686,9 +17766,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_sign_state` | — |
-| `sig` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_sign_state` | — |
+| `sig` | `const_uchar_ptr` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_final_verify ( crypto_sign_state * state , const unsigned char * sig , const unsigned char * pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -16696,7 +17778,7 @@ SODIUM_EXPORT int crypto_sign_final_verify ( crypto_sign_state * state , const u
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_final_verify`](../crypto.lm2#L5761):**
+**Call shape [`crypto_sign_final_verify`](../crypto.lm2#L3928):**
 
 ```lm2
 crypto\libsodium\crypto_sign_final_verify(input_state input_sig input_pk)
@@ -16716,7 +17798,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_sign_state` | — |
+| `state` | `@crypto_sign_state` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_init ( crypto_sign_state * state )
@@ -16724,7 +17808,7 @@ SODIUM_EXPORT int crypto_sign_init ( crypto_sign_state * state )
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_init`](../crypto.lm2#L7969):**
+**Call shape [`crypto_sign_init`](../crypto.lm2#L8908):**
 
 ```lm2
 crypto\libsodium\crypto_sign_init(input_state)
@@ -16744,8 +17828,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `@uchar` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( nonnull ) )
@@ -16753,7 +17839,7 @@ SODIUM_EXPORT int crypto_sign_keypair ( unsigned char * pk , unsigned char * sk 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_keypair`](../crypto.lm2#L1862):**
+**Call shape [`crypto_sign_keypair`](../crypto.lm2#L9020):**
 
 ```lm2
 crypto\libsodium\crypto_sign_keypair(input_pk input_sk)
@@ -16773,13 +17859,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_sign_messagebytes_max`](../crypto.lm2#L7649):**
+**Call shape [`crypto_sign_messagebytes_max`](../crypto.lm2#L8545):**
 
 ```lm2
 crypto\libsodium\crypto_sign_messagebytes_max()
@@ -16799,11 +17887,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `sm` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `smlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `m` | `@uchar` | — |
+| `mlen_p` | `@ulonglong` | — |
+| `sm` | `const_uchar_ptr` | — |
+| `smlen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_open ( unsigned char * m , unsigned long long * mlen_p , const unsigned char * sm , unsigned long long smlen , const unsigned char * pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 ) ) )
@@ -16811,7 +17901,7 @@ SODIUM_EXPORT int crypto_sign_open ( unsigned char * m , unsigned long long * ml
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_open`](../crypto.lm2#L3927):**
+**Call shape [`crypto_sign_open`](../crypto.lm2#L5985):**
 
 ```lm2
 crypto\libsodium\crypto_sign_open(input_m input_mlen_p input_sm input_smlen input_pk)
@@ -16831,13 +17921,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_sign_primitive ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_sign_primitive`](../crypto.lm2#L6140):**
+**Call shape [`crypto_sign_primitive`](../crypto.lm2#L7079):**
 
 ```lm2
 crypto\libsodium\crypto_sign_primitive()
@@ -16857,13 +17949,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_publickeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_sign_publickeybytes`](../crypto.lm2#L7654):**
+**Call shape [`crypto_sign_publickeybytes`](../crypto.lm2#L8550):**
 
 ```lm2
 crypto\libsodium\crypto_sign_publickeybytes()
@@ -16883,13 +17977,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_secretkeybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_sign_secretkeybytes`](../crypto.lm2#L7659):**
+**Call shape [`crypto_sign_secretkeybytes`](../crypto.lm2#L8555):**
 
 ```lm2
 crypto\libsodium\crypto_sign_secretkeybytes()
@@ -16909,9 +18005,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `@uchar` | — |
+| `seed` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_seed_keypair ( unsigned char * pk , unsigned char * sk , const unsigned char * seed ) __attribute__ ( ( nonnull ) )
@@ -16919,7 +18017,7 @@ SODIUM_EXPORT int crypto_sign_seed_keypair ( unsigned char * pk , unsigned char 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_seed_keypair`](../crypto.lm2#L4450):**
+**Call shape [`crypto_sign_seed_keypair`](../crypto.lm2#L5424):**
 
 ```lm2
 crypto\libsodium\crypto_sign_seed_keypair(input_pk input_sk input_seed)
@@ -16939,13 +18037,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_seedbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_sign_seedbytes`](../crypto.lm2#L7664):**
+**Call shape [`crypto_sign_seedbytes`](../crypto.lm2#L8560):**
 
 ```lm2
 crypto\libsodium\crypto_sign_seedbytes()
@@ -16965,13 +18065,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_sign_statebytes`](../crypto.lm2#L7669):**
+**Call shape [`crypto_sign_statebytes`](../crypto.lm2#L8565):**
 
 ```lm2
 crypto\libsodium\crypto_sign_statebytes()
@@ -16991,9 +18093,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_sign_state` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_sign_state` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_update ( crypto_sign_state * state , const unsigned char * m , unsigned long long mlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -17001,7 +18105,7 @@ SODIUM_EXPORT int crypto_sign_update ( crypto_sign_state * state , const unsigne
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_update`](../crypto.lm2#L5747):**
+**Call shape [`crypto_sign_update`](../crypto.lm2#L3942):**
 
 ```lm2
 crypto\libsodium\crypto_sign_update(input_state input_m input_mlen)
@@ -17021,10 +18125,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sig` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `sig` | `const_uchar_ptr` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_verify_detached ( const unsigned char * sig , const unsigned char * m , unsigned long long mlen , const unsigned char * pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
@@ -17032,7 +18138,7 @@ SODIUM_EXPORT int crypto_sign_verify_detached ( const unsigned char * sig , cons
 
 **Native result:** `int`.
 
-**Call shape [`crypto_sign_verify_detached`](../crypto.lm2#L2514):**
+**Call shape [`crypto_sign_verify_detached`](../crypto.lm2#L3189):**
 
 ```lm2
 crypto\libsodium\crypto_sign_verify_detached(input_sig input_m input_mlen input_pk)
@@ -17052,10 +18158,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the generated keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of keystream bytes to generate into c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the generated keystream. |
+| `clen` | `ulonglong` | [in] Number of keystream bytes to generate into c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
@@ -17063,7 +18171,7 @@ SODIUM_EXPORT int crypto_stream ( unsigned char * c , unsigned long long clen , 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream`](../crypto.lm2#L2916):**
+**Call shape [`crypto_stream`](../crypto.lm2#L6360):**
 
 ```lm2
 crypto\libsodium\crypto_stream(input_c input_clen input_n input_k)
@@ -17081,10 +18189,12 @@ Source: [crypto_stream.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the generated keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of keystream bytes to generate into c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_chacha20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_chacha20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the generated keystream. |
+| `clen` | `ulonglong` | [in] Number of keystream bytes to generate into c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_chacha20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_chacha20_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_chacha20 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
@@ -17094,7 +18204,7 @@ ChaCha20 with a 64-bit nonce and a 64-bit counter, as originally designed
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_chacha20`](../crypto.lm2#L2925):**
+**Call shape [`crypto_stream_chacha20`](../crypto.lm2#L6371):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20(input_c input_clen input_n input_k)
@@ -17112,10 +18222,12 @@ Source: [crypto_stream_chacha20.h:35](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the generated keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of keystream bytes to generate into c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_chacha20_ietf_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_chacha20_ietf_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the generated keystream. |
+| `clen` | `ulonglong` | [in] Number of keystream bytes to generate into c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_chacha20_ietf_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_chacha20_ietf_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_chacha20_ietf ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
@@ -17123,7 +18235,7 @@ SODIUM_EXPORT int crypto_stream_chacha20_ietf ( unsigned char * c , unsigned lon
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_chacha20_ietf`](../crypto.lm2#L2933):**
+**Call shape [`crypto_stream_chacha20_ietf`](../crypto.lm2#L6381):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_ietf(input_c input_clen input_n input_k)
@@ -17141,6 +18253,8 @@ Source: [crypto_stream_chacha20.h:75](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_chacha20_ietf_keybytes ( void )
 ```
@@ -17149,7 +18263,7 @@ ChaCha20 with a 96-bit nonce and a 32-bit counter (IETF)
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_chacha20_ietf_keybytes`](../crypto.lm2#L7675):**
+**Call shape [`crypto_stream_chacha20_ietf_keybytes`](../crypto.lm2#L8571):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
@@ -17167,7 +18281,7 @@ Source: [crypto_stream_chacha20.h:59](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_chacha20_ietf_KEYBYT_3dc7ee46c2` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_chacha20_ietf_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_chacha20_ietf_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_chacha20_ietf_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_chacha20_ietf_keygen ( unsigned char k [ crypto_stream_chacha20_ietf_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -17175,7 +18289,7 @@ SODIUM_EXPORT void crypto_stream_chacha20_ietf_keygen ( unsigned char k [ crypto
 
 **Native result:** `void`.
 
-**Call shape [`crypto_stream_chacha20_ietf_keygen`](../crypto.lm2#L2127):**
+**Call shape [`crypto_stream_chacha20_ietf_keygen`](../crypto.lm2#L9795):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_ietf_keygen(input_k)
@@ -17193,13 +18307,15 @@ Source: [crypto_stream_chacha20.h:93](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_chacha20_ietf_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_chacha20_ietf_messagebytes_max`](../crypto.lm2#L7680):**
+**Call shape [`crypto_stream_chacha20_ietf_messagebytes_max`](../crypto.lm2#L8576):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_ietf_messagebytes_max()
@@ -17219,13 +18335,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_chacha20_ietf_noncebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_chacha20_ietf_noncebytes`](../crypto.lm2#L7685):**
+**Call shape [`crypto_stream_chacha20_ietf_noncebytes`](../crypto.lm2#L8581):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_ietf_noncebytes()
@@ -17245,11 +18363,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the input bytes XORed with the keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to process from m and write to c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_chacha20_ietf_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_chacha20_ietf_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the input bytes XORed with the keystream. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
+| `mlen` | `ulonglong` | [in] Number of bytes to process from m and write to c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_chacha20_ietf_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_chacha20_ietf_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_chacha20_ietf_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -17257,7 +18377,7 @@ SODIUM_EXPORT int crypto_stream_chacha20_ietf_xor ( unsigned char * c , const un
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_chacha20_ietf_xor`](../crypto.lm2#L2689):**
+**Call shape [`crypto_stream_chacha20_ietf_xor`](../crypto.lm2#L5074):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_ietf_xor(input_c input_m input_mlen input_n input_k)
@@ -17275,12 +18395,14 @@ Source: [crypto_stream_chacha20.h:80](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the input bytes XORed with the keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to process from m and write to c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_chacha20_ietf_NONCEBYTES bytes. |
-| `ic` | `c.uint32_t` | [in] Initial stream block counter; this is a block index, not a byte offset. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_chacha20_ietf_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the input bytes XORed with the keystream. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
+| `mlen` | `ulonglong` | [in] Number of bytes to process from m and write to c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_chacha20_ietf_NONCEBYTES bytes. |
+| `ic` | `uint32_t` | [in] Initial stream block counter; this is a block index, not a byte offset. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_chacha20_ietf_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_chacha20_ietf_xor_ic ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , uint32_t ic , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 6 ) ) )
@@ -17288,7 +18410,7 @@ SODIUM_EXPORT int crypto_stream_chacha20_ietf_xor_ic ( unsigned char * c , const
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_chacha20_ietf_xor_ic`](../crypto.lm2#L3449):**
+**Call shape [`crypto_stream_chacha20_ietf_xor_ic`](../crypto.lm2#L5295):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_ietf_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
@@ -17306,13 +18428,15 @@ Source: [crypto_stream_chacha20.h:86](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_chacha20_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_chacha20_keybytes`](../crypto.lm2#L7690):**
+**Call shape [`crypto_stream_chacha20_keybytes`](../crypto.lm2#L8586):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_keybytes()
@@ -17332,7 +18456,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_chacha20_KEYBYTES_6368347d73` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_chacha20_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_chacha20_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_chacha20_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_chacha20_keygen ( unsigned char k [ crypto_stream_chacha20_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -17340,7 +18464,7 @@ SODIUM_EXPORT void crypto_stream_chacha20_keygen ( unsigned char k [ crypto_stre
 
 **Native result:** `void`.
 
-**Call shape [`crypto_stream_chacha20_keygen`](../crypto.lm2#L2118):**
+**Call shape [`crypto_stream_chacha20_keygen`](../crypto.lm2#L9775):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_keygen(input_k)
@@ -17358,13 +18482,15 @@ Source: [crypto_stream_chacha20.h:56](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_chacha20_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_chacha20_messagebytes_max`](../crypto.lm2#L7695):**
+**Call shape [`crypto_stream_chacha20_messagebytes_max`](../crypto.lm2#L8591):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_messagebytes_max()
@@ -17384,13 +18510,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_chacha20_noncebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_chacha20_noncebytes`](../crypto.lm2#L7700):**
+**Call shape [`crypto_stream_chacha20_noncebytes`](../crypto.lm2#L8596):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_noncebytes()
@@ -17410,11 +18538,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the input bytes XORed with the keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to process from m and write to c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_chacha20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_chacha20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the input bytes XORed with the keystream. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
+| `mlen` | `ulonglong` | [in] Number of bytes to process from m and write to c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_chacha20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_chacha20_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_chacha20_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -17422,7 +18552,7 @@ SODIUM_EXPORT int crypto_stream_chacha20_xor ( unsigned char * c , const unsigne
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_chacha20_xor`](../crypto.lm2#L2698):**
+**Call shape [`crypto_stream_chacha20_xor`](../crypto.lm2#L5085):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_xor(input_c input_m input_mlen input_n input_k)
@@ -17440,12 +18570,14 @@ Source: [crypto_stream_chacha20.h:43](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the input bytes XORed with the keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to process from m and write to c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_chacha20_NONCEBYTES bytes. |
-| `ic` | `c.uint64_t` | [in] Initial stream block counter; this is a block index, not a byte offset. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_chacha20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the input bytes XORed with the keystream. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
+| `mlen` | `ulonglong` | [in] Number of bytes to process from m and write to c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_chacha20_NONCEBYTES bytes. |
+| `ic` | `uint64_t` | [in] Initial stream block counter; this is a block index, not a byte offset. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_chacha20_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_chacha20_xor_ic ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , uint64_t ic , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 6 ) ) )
@@ -17453,7 +18585,7 @@ SODIUM_EXPORT int crypto_stream_chacha20_xor_ic ( unsigned char * c , const unsi
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_chacha20_xor_ic`](../crypto.lm2#L3861):**
+**Call shape [`crypto_stream_chacha20_xor_ic`](../crypto.lm2#L5317):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
@@ -17471,13 +18603,15 @@ Source: [crypto_stream_chacha20.h:49](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_keybytes`](../crypto.lm2#L7705):**
+**Call shape [`crypto_stream_keybytes`](../crypto.lm2#L8601):**
 
 ```lm2
 crypto\libsodium\crypto_stream_keybytes()
@@ -17497,7 +18631,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_KEYBYTES_54d574dfd0` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_keygen ( unsigned char k [ crypto_stream_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -17505,7 +18639,7 @@ SODIUM_EXPORT void crypto_stream_keygen ( unsigned char k [ crypto_stream_KEYBYT
 
 **Native result:** `void`.
 
-**Call shape [`crypto_stream_keygen`](../crypto.lm2#L2109):**
+**Call shape [`crypto_stream_keygen`](../crypto.lm2#L9755):**
 
 ```lm2
 crypto\libsodium\crypto_stream_keygen(input_k)
@@ -17523,13 +18657,15 @@ Source: [crypto_stream.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_messagebytes_max`](../crypto.lm2#L7710):**
+**Call shape [`crypto_stream_messagebytes_max`](../crypto.lm2#L8606):**
 
 ```lm2
 crypto\libsodium\crypto_stream_messagebytes_max()
@@ -17549,13 +18685,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_noncebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_noncebytes`](../crypto.lm2#L7715):**
+**Call shape [`crypto_stream_noncebytes`](../crypto.lm2#L8611):**
 
 ```lm2
 crypto\libsodium\crypto_stream_noncebytes()
@@ -17575,13 +18713,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_stream_primitive ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`crypto_stream_primitive`](../crypto.lm2#L6145):**
+**Call shape [`crypto_stream_primitive`](../crypto.lm2#L7084):**
 
 ```lm2
 crypto\libsodium\crypto_stream_primitive()
@@ -17601,10 +18741,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the generated keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of keystream bytes to generate into c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_salsa20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_salsa20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the generated keystream. |
+| `clen` | `ulonglong` | [in] Number of keystream bytes to generate into c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_salsa20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_salsa20_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_salsa20 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
@@ -17612,7 +18754,7 @@ SODIUM_EXPORT int crypto_stream_salsa20 ( unsigned char * c , unsigned long long
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_salsa20`](../crypto.lm2#L2941):**
+**Call shape [`crypto_stream_salsa20`](../crypto.lm2#L6391):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
@@ -17630,10 +18772,12 @@ Source: [crypto_stream_salsa20.h:36](https://github.com/michael0xf/LMX/blob/4398
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the generated keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of keystream bytes to generate into c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_salsa2012_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_salsa2012_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the generated keystream. |
+| `clen` | `ulonglong` | [in] Number of keystream bytes to generate into c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_salsa2012_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_salsa2012_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_salsa2012 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
@@ -17643,7 +18787,7 @@ version 20140420 D. J. Bernstein Public domain.
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_salsa2012`](../crypto.lm2#L2950):**
+**Call shape [`crypto_stream_salsa2012`](../crypto.lm2#L6402):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa2012(input_c input_clen input_n input_k)
@@ -17661,13 +18805,15 @@ Source: [stream_salsa2012_ref.c:1](https://github.com/michael0xf/LMX/blob/43981f
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa2012_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_salsa2012_keybytes`](../crypto.lm2#L7720):**
+**Call shape [`crypto_stream_salsa2012_keybytes`](../crypto.lm2#L8616):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa2012_keybytes()
@@ -17687,7 +18833,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_salsa2012_KEYBYTES_9a45ec4eac` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_salsa2012_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_salsa2012_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_salsa2012_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_salsa2012_keygen ( unsigned char k [ crypto_stream_salsa2012_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -17695,7 +18841,7 @@ SODIUM_EXPORT void crypto_stream_salsa2012_keygen ( unsigned char k [ crypto_str
 
 **Native result:** `void`.
 
-**Call shape [`crypto_stream_salsa2012_keygen`](../crypto.lm2#L2136):**
+**Call shape [`crypto_stream_salsa2012_keygen`](../crypto.lm2#L9815):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa2012_keygen(input_k)
@@ -17713,13 +18859,15 @@ Source: [crypto_stream_salsa2012.h:46](https://github.com/michael0xf/LMX/blob/43
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa2012_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_salsa2012_messagebytes_max`](../crypto.lm2#L7725):**
+**Call shape [`crypto_stream_salsa2012_messagebytes_max`](../crypto.lm2#L8621):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa2012_messagebytes_max()
@@ -17739,13 +18887,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa2012_noncebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_salsa2012_noncebytes`](../crypto.lm2#L7730):**
+**Call shape [`crypto_stream_salsa2012_noncebytes`](../crypto.lm2#L8626):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa2012_noncebytes()
@@ -17765,11 +18915,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the input bytes XORed with the keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to process from m and write to c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_salsa2012_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_salsa2012_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the input bytes XORed with the keystream. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
+| `mlen` | `ulonglong` | [in] Number of bytes to process from m and write to c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_salsa2012_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_salsa2012_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_salsa2012_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -17777,7 +18929,7 @@ SODIUM_EXPORT int crypto_stream_salsa2012_xor ( unsigned char * c , const unsign
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_salsa2012_xor`](../crypto.lm2#L2707):**
+**Call shape [`crypto_stream_salsa2012_xor`](../crypto.lm2#L5096):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n input_k)
@@ -17795,10 +18947,12 @@ Source: [crypto_stream_salsa2012.h:40](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the generated keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of keystream bytes to generate into c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_salsa208_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_salsa208_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the generated keystream. |
+| `clen` | `ulonglong` | [in] Number of keystream bytes to generate into c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_salsa208_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_salsa208_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_salsa208 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ) )
@@ -17808,7 +18962,7 @@ LCOV_EXCL_START
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_salsa208`](../crypto.lm2#L2959):**
+**Call shape [`crypto_stream_salsa208`](../crypto.lm2#L6413):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa208(input_c input_clen input_n input_k)
@@ -17826,6 +18980,8 @@ Source: [stream_salsa208_ref.c:13](https://github.com/michael0xf/LMX/blob/43981f
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa208_keybytes ( void ) __attribute__ ( ( deprecated ) )
 ```
@@ -17834,7 +18990,7 @@ LCOV_EXCL_START
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_salsa208_keybytes`](../crypto.lm2#L7736):**
+**Call shape [`crypto_stream_salsa208_keybytes`](../crypto.lm2#L8632):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa208_keybytes()
@@ -17852,7 +19008,7 @@ Source: [stream_salsa208.c:4](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_salsa208_KEYBYTES_95d3e3dc57` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_salsa208_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_salsa208_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_salsa208_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_salsa208_keygen ( unsigned char k [ crypto_stream_salsa208_KEYBYTES ] ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ) )
@@ -17860,7 +19016,7 @@ SODIUM_EXPORT void crypto_stream_salsa208_keygen ( unsigned char k [ crypto_stre
 
 **Native result:** `void`.
 
-**Call shape [`crypto_stream_salsa208_keygen`](../crypto.lm2#L2145):**
+**Call shape [`crypto_stream_salsa208_keygen`](../crypto.lm2#L9835):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa208_keygen(input_k)
@@ -17878,13 +19034,15 @@ Source: [crypto_stream_salsa208.h:49](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa208_messagebytes_max ( void ) __attribute__ ( ( deprecated ) )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_salsa208_messagebytes_max`](../crypto.lm2#L7741):**
+**Call shape [`crypto_stream_salsa208_messagebytes_max`](../crypto.lm2#L8637):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa208_messagebytes_max()
@@ -17904,13 +19062,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa208_noncebytes ( void ) __attribute__ ( ( deprecated ) )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_salsa208_noncebytes`](../crypto.lm2#L7746):**
+**Call shape [`crypto_stream_salsa208_noncebytes`](../crypto.lm2#L8642):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa208_noncebytes()
@@ -17930,11 +19090,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the input bytes XORed with the keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to process from m and write to c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_salsa208_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_salsa208_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the input bytes XORed with the keystream. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
+| `mlen` | `ulonglong` | [in] Number of bytes to process from m and write to c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_salsa208_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_salsa208_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_salsa208_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -17942,7 +19104,7 @@ SODIUM_EXPORT int crypto_stream_salsa208_xor ( unsigned char * c , const unsigne
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_salsa208_xor`](../crypto.lm2#L2716):**
+**Call shape [`crypto_stream_salsa208_xor`](../crypto.lm2#L5107):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa208_xor(input_c input_m input_mlen input_n input_k)
@@ -17960,13 +19122,15 @@ Source: [crypto_stream_salsa208.h:43](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa20_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_salsa20_keybytes`](../crypto.lm2#L7751):**
+**Call shape [`crypto_stream_salsa20_keybytes`](../crypto.lm2#L8647):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa20_keybytes()
@@ -17986,7 +19150,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_salsa20_KEYBYTES_fe2f507d90` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_salsa20_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_salsa20_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_salsa20_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_salsa20_keygen ( unsigned char k [ crypto_stream_salsa20_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -17994,7 +19158,7 @@ SODIUM_EXPORT void crypto_stream_salsa20_keygen ( unsigned char k [ crypto_strea
 
 **Native result:** `void`.
 
-**Call shape [`crypto_stream_salsa20_keygen`](../crypto.lm2#L2154):**
+**Call shape [`crypto_stream_salsa20_keygen`](../crypto.lm2#L9855):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa20_keygen(input_k)
@@ -18012,13 +19176,15 @@ Source: [crypto_stream_salsa20.h:54](https://github.com/michael0xf/LMX/blob/4398
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa20_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_salsa20_messagebytes_max`](../crypto.lm2#L7756):**
+**Call shape [`crypto_stream_salsa20_messagebytes_max`](../crypto.lm2#L8652):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa20_messagebytes_max()
@@ -18038,13 +19204,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa20_noncebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_salsa20_noncebytes`](../crypto.lm2#L7761):**
+**Call shape [`crypto_stream_salsa20_noncebytes`](../crypto.lm2#L8657):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa20_noncebytes()
@@ -18064,11 +19232,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the input bytes XORed with the keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to process from m and write to c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_salsa20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_salsa20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the input bytes XORed with the keystream. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
+| `mlen` | `ulonglong` | [in] Number of bytes to process from m and write to c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_salsa20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_salsa20_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_salsa20_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -18076,7 +19246,7 @@ SODIUM_EXPORT int crypto_stream_salsa20_xor ( unsigned char * c , const unsigned
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_salsa20_xor`](../crypto.lm2#L2725):**
+**Call shape [`crypto_stream_salsa20_xor`](../crypto.lm2#L5118):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa20_xor(input_c input_m input_mlen input_n input_k)
@@ -18094,12 +19264,14 @@ Source: [crypto_stream_salsa20.h:41](https://github.com/michael0xf/LMX/blob/4398
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the input bytes XORed with the keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to process from m and write to c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_salsa20_NONCEBYTES bytes. |
-| `ic` | `c.uint64_t` | [in] Initial stream block counter; this is a block index, not a byte offset. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_salsa20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the input bytes XORed with the keystream. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
+| `mlen` | `ulonglong` | [in] Number of bytes to process from m and write to c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_salsa20_NONCEBYTES bytes. |
+| `ic` | `uint64_t` | [in] Initial stream block counter; this is a block index, not a byte offset. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_salsa20_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_salsa20_xor_ic ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , uint64_t ic , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 6 ) ) )
@@ -18107,7 +19279,7 @@ SODIUM_EXPORT int crypto_stream_salsa20_xor_ic ( unsigned char * c , const unsig
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_salsa20_xor_ic`](../crypto.lm2#L3871):**
+**Call shape [`crypto_stream_salsa20_xor_ic`](../crypto.lm2#L5329):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
@@ -18125,10 +19297,12 @@ Source: [crypto_stream_salsa20.h:47](https://github.com/michael0xf/LMX/blob/4398
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the generated keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of keystream bytes to generate into c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_xchacha20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_xchacha20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the generated keystream. |
+| `clen` | `ulonglong` | [in] Number of keystream bytes to generate into c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_xchacha20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_xchacha20_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_xchacha20 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
@@ -18136,7 +19310,7 @@ SODIUM_EXPORT int crypto_stream_xchacha20 ( unsigned char * c , unsigned long lo
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_xchacha20`](../crypto.lm2#L2967):**
+**Call shape [`crypto_stream_xchacha20`](../crypto.lm2#L6423):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xchacha20(input_c input_clen input_n input_k)
@@ -18154,13 +19328,15 @@ Source: [crypto_stream_xchacha20.h:36](https://github.com/michael0xf/LMX/blob/43
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_xchacha20_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_xchacha20_keybytes`](../crypto.lm2#L7766):**
+**Call shape [`crypto_stream_xchacha20_keybytes`](../crypto.lm2#L8662):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xchacha20_keybytes()
@@ -18180,7 +19356,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_xchacha20_KEYBYTES_8a36c20cce` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_xchacha20_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_xchacha20_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_xchacha20_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_xchacha20_keygen ( unsigned char k [ crypto_stream_xchacha20_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -18188,7 +19364,7 @@ SODIUM_EXPORT void crypto_stream_xchacha20_keygen ( unsigned char k [ crypto_str
 
 **Native result:** `void`.
 
-**Call shape [`crypto_stream_xchacha20_keygen`](../crypto.lm2#L2163):**
+**Call shape [`crypto_stream_xchacha20_keygen`](../crypto.lm2#L9875):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xchacha20_keygen(input_k)
@@ -18206,13 +19382,15 @@ Source: [crypto_stream_xchacha20.h:54](https://github.com/michael0xf/LMX/blob/43
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_xchacha20_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_xchacha20_messagebytes_max`](../crypto.lm2#L7771):**
+**Call shape [`crypto_stream_xchacha20_messagebytes_max`](../crypto.lm2#L8667):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xchacha20_messagebytes_max()
@@ -18232,13 +19410,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_xchacha20_noncebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_xchacha20_noncebytes`](../crypto.lm2#L7776):**
+**Call shape [`crypto_stream_xchacha20_noncebytes`](../crypto.lm2#L8672):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xchacha20_noncebytes()
@@ -18258,11 +19438,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the input bytes XORed with the keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to process from m and write to c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_xchacha20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_xchacha20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the input bytes XORed with the keystream. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
+| `mlen` | `ulonglong` | [in] Number of bytes to process from m and write to c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_xchacha20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_xchacha20_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_xchacha20_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -18270,7 +19452,7 @@ SODIUM_EXPORT int crypto_stream_xchacha20_xor ( unsigned char * c , const unsign
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_xchacha20_xor`](../crypto.lm2#L2734):**
+**Call shape [`crypto_stream_xchacha20_xor`](../crypto.lm2#L5129):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xchacha20_xor(input_c input_m input_mlen input_n input_k)
@@ -18288,12 +19470,14 @@ Source: [crypto_stream_xchacha20.h:41](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the input bytes XORed with the keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to process from m and write to c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_xchacha20_NONCEBYTES bytes. |
-| `ic` | `c.uint64_t` | [in] Initial stream block counter; this is a block index, not a byte offset. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_xchacha20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the input bytes XORed with the keystream. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
+| `mlen` | `ulonglong` | [in] Number of bytes to process from m and write to c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_xchacha20_NONCEBYTES bytes. |
+| `ic` | `uint64_t` | [in] Initial stream block counter; this is a block index, not a byte offset. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_xchacha20_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_xchacha20_xor_ic ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , uint64_t ic , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 6 ) ) )
@@ -18301,7 +19485,7 @@ SODIUM_EXPORT int crypto_stream_xchacha20_xor_ic ( unsigned char * c , const uns
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_xchacha20_xor_ic`](../crypto.lm2#L3881):**
+**Call shape [`crypto_stream_xchacha20_xor_ic`](../crypto.lm2#L5341):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xchacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
@@ -18319,11 +19503,13 @@ Source: [crypto_stream_xchacha20.h:47](https://github.com/michael0xf/LMX/blob/43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the input bytes XORed with the keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to process from m and write to c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the input bytes XORed with the keystream. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
+| `mlen` | `ulonglong` | [in] Number of bytes to process from m and write to c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -18331,7 +19517,7 @@ SODIUM_EXPORT int crypto_stream_xor ( unsigned char * c , const unsigned char * 
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_xor`](../crypto.lm2#L2743):**
+**Call shape [`crypto_stream_xor`](../crypto.lm2#L5138):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xor(input_c input_m input_mlen input_n input_k)
@@ -18349,10 +19535,12 @@ Source: [crypto_stream.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the generated keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of keystream bytes to generate into c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_xsalsa20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_xsalsa20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the generated keystream. |
+| `clen` | `ulonglong` | [in] Number of keystream bytes to generate into c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_xsalsa20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_xsalsa20_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_xsalsa20 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
@@ -18360,7 +19548,7 @@ SODIUM_EXPORT int crypto_stream_xsalsa20 ( unsigned char * c , unsigned long lon
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_xsalsa20`](../crypto.lm2#L2975):**
+**Call shape [`crypto_stream_xsalsa20`](../crypto.lm2#L6433):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xsalsa20(input_c input_clen input_n input_k)
@@ -18378,13 +19566,15 @@ Source: [crypto_stream_xsalsa20.h:36](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_xsalsa20_keybytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_xsalsa20_keybytes`](../crypto.lm2#L7781):**
+**Call shape [`crypto_stream_xsalsa20_keybytes`](../crypto.lm2#L8677):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xsalsa20_keybytes()
@@ -18404,7 +19594,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_xsalsa20_KEYBYTES_f087699e48` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_xsalsa20_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_xsalsa20_KEYBYTES` | [out] Output buffer for the randomly generated secret key. Requires crypto_stream_xsalsa20_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_xsalsa20_keygen ( unsigned char k [ crypto_stream_xsalsa20_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -18412,7 +19602,7 @@ SODIUM_EXPORT void crypto_stream_xsalsa20_keygen ( unsigned char k [ crypto_stre
 
 **Native result:** `void`.
 
-**Call shape [`crypto_stream_xsalsa20_keygen`](../crypto.lm2#L2172):**
+**Call shape [`crypto_stream_xsalsa20_keygen`](../crypto.lm2#L9895):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xsalsa20_keygen(input_k)
@@ -18430,13 +19620,15 @@ Source: [crypto_stream_xsalsa20.h:54](https://github.com/michael0xf/LMX/blob/439
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_xsalsa20_messagebytes_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_xsalsa20_messagebytes_max`](../crypto.lm2#L7786):**
+**Call shape [`crypto_stream_xsalsa20_messagebytes_max`](../crypto.lm2#L8682):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xsalsa20_messagebytes_max()
@@ -18456,13 +19648,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_xsalsa20_noncebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_stream_xsalsa20_noncebytes`](../crypto.lm2#L7791):**
+**Call shape [`crypto_stream_xsalsa20_noncebytes`](../crypto.lm2#L8687):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xsalsa20_noncebytes()
@@ -18482,11 +19676,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the input bytes XORed with the keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to process from m and write to c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_xsalsa20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_xsalsa20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the input bytes XORed with the keystream. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
+| `mlen` | `ulonglong` | [in] Number of bytes to process from m and write to c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_xsalsa20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_xsalsa20_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_xsalsa20_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
@@ -18494,7 +19690,7 @@ SODIUM_EXPORT int crypto_stream_xsalsa20_xor ( unsigned char * c , const unsigne
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_xsalsa20_xor`](../crypto.lm2#L2752):**
+**Call shape [`crypto_stream_xsalsa20_xor`](../crypto.lm2#L5149):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xsalsa20_xor(input_c input_m input_mlen input_n input_k)
@@ -18512,12 +19708,14 @@ Source: [crypto_stream_xsalsa20.h:41](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer receiving the input bytes XORed with the keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Number of bytes to process from m and write to c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce used for this operation. Requires crypto_stream_xsalsa20_NONCEBYTES bytes. |
-| `ic` | `c.uint64_t` | [in] Initial stream block counter; this is a block index, not a byte offset. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key used by this operation. Requires crypto_stream_xsalsa20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer receiving the input bytes XORed with the keystream. |
+| `m` | `const_uchar_ptr` | [in] Input plaintext or ciphertext bytes to XOR with the keystream. |
+| `mlen` | `ulonglong` | [in] Number of bytes to process from m and write to c. |
+| `n` | `const_uchar_ptr` | [in] Nonce used for this operation. Requires crypto_stream_xsalsa20_NONCEBYTES bytes. |
+| `ic` | `uint64_t` | [in] Initial stream block counter; this is a block index, not a byte offset. |
+| `k` | `const_uchar_ptr` | [in] Secret key used by this operation. Requires crypto_stream_xsalsa20_KEYBYTES bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_xsalsa20_xor_ic ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , uint64_t ic , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 6 ) ) )
@@ -18525,7 +19723,7 @@ SODIUM_EXPORT int crypto_stream_xsalsa20_xor_ic ( unsigned char * c , const unsi
 
 **Native result:** `int`.
 
-**Call shape [`crypto_stream_xsalsa20_xor_ic`](../crypto.lm2#L3891):**
+**Call shape [`crypto_stream_xsalsa20_xor_ic`](../crypto.lm2#L5353):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xsalsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
@@ -18543,8 +19741,10 @@ Source: [crypto_stream_xsalsa20.h:47](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_verify_16 ( const unsigned char * x , const unsigned char * y ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -18552,7 +19752,7 @@ SODIUM_EXPORT int crypto_verify_16 ( const unsigned char * x , const unsigned ch
 
 **Native result:** `int`.
 
-**Call shape [`crypto_verify_16`](../crypto.lm2#L1787):**
+**Call shape [`crypto_verify_16`](../crypto.lm2#L2337):**
 
 ```lm2
 crypto\libsodium\crypto_verify_16(input_x input_y)
@@ -18572,13 +19772,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_verify_16_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_verify_16_bytes`](../crypto.lm2#L7796):**
+**Call shape [`crypto_verify_16_bytes`](../crypto.lm2#L8692):**
 
 ```lm2
 crypto\libsodium\crypto_verify_16_bytes()
@@ -18598,8 +19800,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_verify_32 ( const unsigned char * x , const unsigned char * y ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -18607,7 +19811,7 @@ SODIUM_EXPORT int crypto_verify_32 ( const unsigned char * x , const unsigned ch
 
 **Native result:** `int`.
 
-**Call shape [`crypto_verify_32`](../crypto.lm2#L1793):**
+**Call shape [`crypto_verify_32`](../crypto.lm2#L2343):**
 
 ```lm2
 crypto\libsodium\crypto_verify_32(input_x input_y)
@@ -18627,13 +19831,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_verify_32_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_verify_32_bytes`](../crypto.lm2#L7801):**
+**Call shape [`crypto_verify_32_bytes`](../crypto.lm2#L8697):**
 
 ```lm2
 crypto\libsodium\crypto_verify_32_bytes()
@@ -18653,8 +19859,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_verify_64 ( const unsigned char * x , const unsigned char * y ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -18662,7 +19870,7 @@ SODIUM_EXPORT int crypto_verify_64 ( const unsigned char * x , const unsigned ch
 
 **Native result:** `int`.
 
-**Call shape [`crypto_verify_64`](../crypto.lm2#L1799):**
+**Call shape [`crypto_verify_64`](../crypto.lm2#L2349):**
 
 ```lm2
 crypto\libsodium\crypto_verify_64(input_x input_y)
@@ -18682,13 +19890,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_verify_64_bytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_verify_64_bytes`](../crypto.lm2#L7806):**
+**Call shape [`crypto_verify_64_bytes`](../crypto.lm2#L8702):**
 
 ```lm2
 crypto\libsodium\crypto_verify_64_bytes()
@@ -18708,10 +19918,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake128 ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -18719,7 +19931,7 @@ SODIUM_EXPORT int crypto_xof_shake128 ( unsigned char * out , size_t outlen , co
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_shake128`](../crypto.lm2#L4538):**
+**Call shape [`crypto_xof_shake128`](../crypto.lm2#L6227):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128(input_out input_outlen input_in input_inlen)
@@ -18739,13 +19951,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_shake128_blockbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_xof_shake128_blockbytes`](../crypto.lm2#L7811):**
+**Call shape [`crypto_xof_shake128_blockbytes`](../crypto.lm2#L8707):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128_blockbytes()
@@ -18765,13 +19979,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_xof_shake128_domain_standard ( void )
 ```
 
 **Native result:** `unsigned char`.
 
-**Call shape [`crypto_xof_shake128_domain_standard`](../crypto.lm2#L6173):**
+**Call shape [`crypto_xof_shake128_domain_standard`](../crypto.lm2#L8770):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128_domain_standard()
@@ -18791,7 +20007,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake128_state` | — |
+| `state` | `@crypto_xof_shake128_state` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake128_init ( crypto_xof_shake128_state * state ) __attribute__ ( ( nonnull ) )
@@ -18799,7 +20017,7 @@ SODIUM_EXPORT int crypto_xof_shake128_init ( crypto_xof_shake128_state * state )
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_shake128_init`](../crypto.lm2#L7979):**
+**Call shape [`crypto_xof_shake128_init`](../crypto.lm2#L8918):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128_init(input_state)
@@ -18819,8 +20037,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake128_state` | — |
-| `domain` | `c.lmx_base_libsodium_unsigned_char_6c1fd41977` | — |
+| `state` | `@crypto_xof_shake128_state` | — |
+| `domain` | `uchar` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake128_init_with_domain ( crypto_xof_shake128_state * state , unsigned char domain ) __attribute__ ( ( nonnull ) )
@@ -18828,7 +20048,7 @@ SODIUM_EXPORT int crypto_xof_shake128_init_with_domain ( crypto_xof_shake128_sta
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_shake128_init_with_domain`](../crypto.lm2#L5817):**
+**Call shape [`crypto_xof_shake128_init_with_domain`](../crypto.lm2#L3998):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128_init_with_domain(input_state input_domain)
@@ -18848,9 +20068,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake128_state` | — |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `state` | `@crypto_xof_shake128_state` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake128_squeeze ( crypto_xof_shake128_state * state , unsigned char * out , size_t outlen ) __attribute__ ( ( nonnull ) )
@@ -18858,7 +20080,7 @@ SODIUM_EXPORT int crypto_xof_shake128_squeeze ( crypto_xof_shake128_state * stat
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_shake128_squeeze`](../crypto.lm2#L5805):**
+**Call shape [`crypto_xof_shake128_squeeze`](../crypto.lm2#L3986):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128_squeeze(input_state input_out input_outlen)
@@ -18878,13 +20100,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_shake128_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_xof_shake128_statebytes`](../crypto.lm2#L7816):**
+**Call shape [`crypto_xof_shake128_statebytes`](../crypto.lm2#L8712):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128_statebytes()
@@ -18904,9 +20128,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake128_state` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_xof_shake128_state` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake128_update ( crypto_xof_shake128_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -18914,7 +20140,7 @@ SODIUM_EXPORT int crypto_xof_shake128_update ( crypto_xof_shake128_state * state
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_shake128_update`](../crypto.lm2#L5791):**
+**Call shape [`crypto_xof_shake128_update`](../crypto.lm2#L3972):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128_update(input_state input_in input_inlen)
@@ -18934,10 +20160,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake256 ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -18947,7 +20175,7 @@ One-shot API
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_shake256`](../crypto.lm2#L4547):**
+**Call shape [`crypto_xof_shake256`](../crypto.lm2#L6236):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256(input_out input_outlen input_in input_inlen)
@@ -18965,13 +20193,15 @@ Source: [crypto_xof_shake256.h:27](https://github.com/michael0xf/LMX/blob/43981f
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_shake256_blockbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_xof_shake256_blockbytes`](../crypto.lm2#L7821):**
+**Call shape [`crypto_xof_shake256_blockbytes`](../crypto.lm2#L8717):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256_blockbytes()
@@ -18991,13 +20221,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_xof_shake256_domain_standard ( void )
 ```
 
 **Native result:** `unsigned char`.
 
-**Call shape [`crypto_xof_shake256_domain_standard`](../crypto.lm2#L6178):**
+**Call shape [`crypto_xof_shake256_domain_standard`](../crypto.lm2#L8775):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256_domain_standard()
@@ -19017,7 +20249,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake256_state` | — |
+| `state` | `@crypto_xof_shake256_state` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake256_init ( crypto_xof_shake256_state * state ) __attribute__ ( ( nonnull ) )
@@ -19027,7 +20261,7 @@ Streaming API with standard domain
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_shake256_init`](../crypto.lm2#L7990):**
+**Call shape [`crypto_xof_shake256_init`](../crypto.lm2#L8929):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256_init(input_state)
@@ -19045,8 +20279,10 @@ Source: [crypto_xof_shake256.h:32](https://github.com/michael0xf/LMX/blob/43981f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake256_state` | — |
-| `domain` | `c.lmx_base_libsodium_unsigned_char_6c1fd41977` | — |
+| `state` | `@crypto_xof_shake256_state` | — |
+| `domain` | `uchar` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake256_init_with_domain ( crypto_xof_shake256_state * state , unsigned char domain ) __attribute__ ( ( nonnull ) )
@@ -19056,7 +20292,7 @@ Streaming API with custom domain
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_shake256_init_with_domain`](../crypto.lm2#L5858):**
+**Call shape [`crypto_xof_shake256_init_with_domain`](../crypto.lm2#L4039):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256_init_with_domain(input_state input_domain)
@@ -19074,9 +20310,11 @@ Source: [crypto_xof_shake256.h:36](https://github.com/michael0xf/LMX/blob/43981f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake256_state` | — |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `state` | `@crypto_xof_shake256_state` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake256_squeeze ( crypto_xof_shake256_state * state , unsigned char * out , size_t outlen ) __attribute__ ( ( nonnull ) )
@@ -19084,7 +20322,7 @@ SODIUM_EXPORT int crypto_xof_shake256_squeeze ( crypto_xof_shake256_state * stat
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_shake256_squeeze`](../crypto.lm2#L5845):**
+**Call shape [`crypto_xof_shake256_squeeze`](../crypto.lm2#L4026):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256_squeeze(input_state input_out input_outlen)
@@ -19104,13 +20342,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_shake256_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_xof_shake256_statebytes`](../crypto.lm2#L7826):**
+**Call shape [`crypto_xof_shake256_statebytes`](../crypto.lm2#L8722):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256_statebytes()
@@ -19130,9 +20370,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake256_state` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_xof_shake256_state` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake256_update ( crypto_xof_shake256_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -19140,7 +20382,7 @@ SODIUM_EXPORT int crypto_xof_shake256_update ( crypto_xof_shake256_state * state
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_shake256_update`](../crypto.lm2#L5831):**
+**Call shape [`crypto_xof_shake256_update`](../crypto.lm2#L4012):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256_update(input_state input_in input_inlen)
@@ -19160,10 +20402,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128 ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -19173,7 +20417,7 @@ One-shot API
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_turboshake128`](../crypto.lm2#L4556):**
+**Call shape [`crypto_xof_turboshake128`](../crypto.lm2#L6245):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128(input_out input_outlen input_in input_inlen)
@@ -19191,13 +20435,15 @@ Source: [crypto_xof_turboshake128.h:27](https://github.com/michael0xf/LMX/blob/4
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_turboshake128_blockbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_xof_turboshake128_blockbytes`](../crypto.lm2#L7831):**
+**Call shape [`crypto_xof_turboshake128_blockbytes`](../crypto.lm2#L8727):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128_blockbytes()
@@ -19217,13 +20463,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_xof_turboshake128_domain_standard ( void )
 ```
 
 **Native result:** `unsigned char`.
 
-**Call shape [`crypto_xof_turboshake128_domain_standard`](../crypto.lm2#L6183):**
+**Call shape [`crypto_xof_turboshake128_domain_standard`](../crypto.lm2#L8780):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128_domain_standard()
@@ -19243,7 +20491,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake128_state` | — |
+| `state` | `@crypto_xof_turboshake128_state` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128_init ( crypto_xof_turboshake128_state * state ) __attribute__ ( ( nonnull ) )
@@ -19253,7 +20503,7 @@ Streaming API with standard domain
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_turboshake128_init`](../crypto.lm2#L8001):**
+**Call shape [`crypto_xof_turboshake128_init`](../crypto.lm2#L8940):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128_init(input_state)
@@ -19271,8 +20521,10 @@ Source: [crypto_xof_turboshake128.h:32](https://github.com/michael0xf/LMX/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake128_state` | — |
-| `domain` | `c.lmx_base_libsodium_unsigned_char_6c1fd41977` | — |
+| `state` | `@crypto_xof_turboshake128_state` | — |
+| `domain` | `uchar` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128_init_with_domain ( crypto_xof_turboshake128_state * state , unsigned char domain ) __attribute__ ( ( nonnull ) )
@@ -19282,7 +20534,7 @@ Streaming API with custom domain
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_turboshake128_init_with_domain`](../crypto.lm2#L5899):**
+**Call shape [`crypto_xof_turboshake128_init_with_domain`](../crypto.lm2#L4080):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128_init_with_domain(input_state input_domain)
@@ -19300,9 +20552,11 @@ Source: [crypto_xof_turboshake128.h:36](https://github.com/michael0xf/LMX/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake128_state` | — |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `state` | `@crypto_xof_turboshake128_state` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128_squeeze ( crypto_xof_turboshake128_state * state , unsigned char * out , size_t outlen ) __attribute__ ( ( nonnull ) )
@@ -19310,7 +20564,7 @@ SODIUM_EXPORT int crypto_xof_turboshake128_squeeze ( crypto_xof_turboshake128_st
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_turboshake128_squeeze`](../crypto.lm2#L5886):**
+**Call shape [`crypto_xof_turboshake128_squeeze`](../crypto.lm2#L4067):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128_squeeze(input_state input_out input_outlen)
@@ -19330,13 +20584,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_turboshake128_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_xof_turboshake128_statebytes`](../crypto.lm2#L7836):**
+**Call shape [`crypto_xof_turboshake128_statebytes`](../crypto.lm2#L8732):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128_statebytes()
@@ -19356,9 +20612,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake128_state` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_xof_turboshake128_state` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128_update ( crypto_xof_turboshake128_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -19366,7 +20624,7 @@ SODIUM_EXPORT int crypto_xof_turboshake128_update ( crypto_xof_turboshake128_sta
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_turboshake128_update`](../crypto.lm2#L5872):**
+**Call shape [`crypto_xof_turboshake128_update`](../crypto.lm2#L4053):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128_update(input_state input_in input_inlen)
@@ -19386,10 +20644,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256 ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -19399,7 +20659,7 @@ One-shot API
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_turboshake256`](../crypto.lm2#L4565):**
+**Call shape [`crypto_xof_turboshake256`](../crypto.lm2#L6254):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256(input_out input_outlen input_in input_inlen)
@@ -19417,13 +20677,15 @@ Source: [crypto_xof_turboshake256.h:27](https://github.com/michael0xf/LMX/blob/4
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_turboshake256_blockbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_xof_turboshake256_blockbytes`](../crypto.lm2#L7841):**
+**Call shape [`crypto_xof_turboshake256_blockbytes`](../crypto.lm2#L8737):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256_blockbytes()
@@ -19443,13 +20705,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_xof_turboshake256_domain_standard ( void )
 ```
 
 **Native result:** `unsigned char`.
 
-**Call shape [`crypto_xof_turboshake256_domain_standard`](../crypto.lm2#L6188):**
+**Call shape [`crypto_xof_turboshake256_domain_standard`](../crypto.lm2#L8785):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256_domain_standard()
@@ -19469,7 +20733,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake256_state` | — |
+| `state` | `@crypto_xof_turboshake256_state` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256_init ( crypto_xof_turboshake256_state * state ) __attribute__ ( ( nonnull ) )
@@ -19479,7 +20745,7 @@ Streaming API with standard domain
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_turboshake256_init`](../crypto.lm2#L8012):**
+**Call shape [`crypto_xof_turboshake256_init`](../crypto.lm2#L8951):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256_init(input_state)
@@ -19497,8 +20763,10 @@ Source: [crypto_xof_turboshake256.h:32](https://github.com/michael0xf/LMX/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake256_state` | — |
-| `domain` | `c.lmx_base_libsodium_unsigned_char_6c1fd41977` | — |
+| `state` | `@crypto_xof_turboshake256_state` | — |
+| `domain` | `uchar` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256_init_with_domain ( crypto_xof_turboshake256_state * state , unsigned char domain ) __attribute__ ( ( nonnull ) )
@@ -19508,7 +20776,7 @@ Streaming API with custom domain
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_turboshake256_init_with_domain`](../crypto.lm2#L5940):**
+**Call shape [`crypto_xof_turboshake256_init_with_domain`](../crypto.lm2#L4121):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256_init_with_domain(input_state input_domain)
@@ -19526,9 +20794,11 @@ Source: [crypto_xof_turboshake256.h:36](https://github.com/michael0xf/LMX/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake256_state` | — |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `state` | `@crypto_xof_turboshake256_state` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256_squeeze ( crypto_xof_turboshake256_state * state , unsigned char * out , size_t outlen ) __attribute__ ( ( nonnull ) )
@@ -19536,7 +20806,7 @@ SODIUM_EXPORT int crypto_xof_turboshake256_squeeze ( crypto_xof_turboshake256_st
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_turboshake256_squeeze`](../crypto.lm2#L5927):**
+**Call shape [`crypto_xof_turboshake256_squeeze`](../crypto.lm2#L4108):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256_squeeze(input_state input_out input_outlen)
@@ -19556,13 +20826,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_turboshake256_statebytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`crypto_xof_turboshake256_statebytes`](../crypto.lm2#L7846):**
+**Call shape [`crypto_xof_turboshake256_statebytes`](../crypto.lm2#L8742):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256_statebytes()
@@ -19582,9 +20854,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake256_state` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_xof_turboshake256_state` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256_update ( crypto_xof_turboshake256_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -19592,7 +20866,7 @@ SODIUM_EXPORT int crypto_xof_turboshake256_update ( crypto_xof_turboshake256_sta
 
 **Native result:** `int`.
 
-**Call shape [`crypto_xof_turboshake256_update`](../crypto.lm2#L5913):**
+**Call shape [`crypto_xof_turboshake256_update`](../crypto.lm2#L4094):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256_update(input_state input_in input_inlen)
@@ -19612,8 +20886,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.lmx_base_libsodium_unsigned_char_const_fb410c15f8` | — |
-| `buf_len` | `c.lmx_base_libsodium_readonly_unsigned_long_long_0fab5cba91` | — |
+| `buf` | `uchar_ptr_const` | — |
+| `buf_len` | `const_ulonglong` | — |
 
 ```c
 SODIUM_EXPORT void randombytes ( unsigned char * const buf , const unsigned long long buf_len ) __attribute__ ( ( nonnull ) )
@@ -19623,7 +20897,7 @@ SODIUM_EXPORT void randombytes ( unsigned char * const buf , const unsigned long
 
 **Native result:** `void`.
 
-**Call shape [`randombytes`](../random.lm2#L355):**
+**Call shape [`randombytes`](../random.lm2#L515):**
 
 ```lm2
 random\libsodium\randombytes(input_buf input_buf_len)
@@ -19641,8 +20915,8 @@ Source: [randombytes.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.lmx_base_libsodium_void_const_b5a97409db` | — |
-| `size` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `buf` | `void_ptr_const` | — |
+| `size` | `const_size_t` | — |
 
 ```c
 SODIUM_EXPORT void randombytes_buf ( void * const buf , const size_t size ) __attribute__ ( ( nonnull ) )
@@ -19650,7 +20924,7 @@ SODIUM_EXPORT void randombytes_buf ( void * const buf , const size_t size ) __at
 
 **Native result:** `void`.
 
-**Call shape [`randombytes_buf`](../random.lm2#L366):**
+**Call shape [`randombytes_buf`](../random.lm2#L526):**
 
 ```lm2
 random\libsodium\randombytes_buf(input_buf input_size)
@@ -19670,9 +20944,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.lmx_base_libsodium_void_const_b5a97409db` | — |
-| `size` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_randombytes_SEEDBYTES_2f8342ffb0` | — |
+| `buf` | `void_ptr_const` | — |
+| `size` | `const_size_t` | — |
+| `seed` | `const_unsigned_char_array_randombytes_SEEDBYTES` | — |
 
 ```c
 SODIUM_EXPORT void randombytes_buf_deterministic ( void * const buf , const size_t size , const unsigned char seed [ randombytes_SEEDBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -19680,7 +20954,7 @@ SODIUM_EXPORT void randombytes_buf_deterministic ( void * const buf , const size
 
 **Native result:** `void`.
 
-**Call shape [`randombytes_buf_deterministic`](../random.lm2#L379):**
+**Call shape [`randombytes_buf_deterministic`](../random.lm2#L539):**
 
 ```lm2
 random\libsodium\randombytes_buf_deterministic(input_buf input_size input_seed)
@@ -19700,13 +20974,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SODIUM_EXPORT int randombytes_close ( void )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`randombytes_close`](../random.lm2#L404):**
+**Call shape [`randombytes_close`](../random.lm2#L556):**
 
 ```lm2
 random\libsodium\randombytes_close()
@@ -19726,13 +21002,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * randombytes_implementation_name ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`randombytes_implementation_name`](../random.lm2#L388):**
+**Call shape [`randombytes_implementation_name`](../random.lm2#L548):**
 
 ```lm2
 random\libsodium\randombytes_implementation_name()
@@ -19752,13 +21030,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `uint32_t`.
+
 ```c
 SODIUM_EXPORT uint32_t randombytes_random ( void )
 ```
 
 **Native result:** `uint32_t`.
 
-**Call shape [`randombytes_random`](../random.lm2#L396):**
+**Call shape [`randombytes_random`](../random.lm2#L572):**
 
 ```lm2
 random\libsodium\randombytes_random()
@@ -19778,13 +21058,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t randombytes_seedbytes ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`randombytes_seedbytes`](../random.lm2#L412):**
+**Call shape [`randombytes_seedbytes`](../random.lm2#L564):**
 
 ```lm2
 random\libsodium\randombytes_seedbytes()
@@ -19804,7 +21086,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `impl` | `c.lmx_base_libsodium_readonly_randombytes_implementation_67d697d769` | — |
+| `impl` | `@const_randombytes_implementation` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int randombytes_set_implementation ( const randombytes_implementation * impl ) __attribute__ ( ( nonnull ) )
@@ -19812,7 +21096,7 @@ SODIUM_EXPORT int randombytes_set_implementation ( const randombytes_implementat
 
 **Native result:** `int`.
 
-**Call shape [`randombytes_set_implementation`](../random.lm2#L333):**
+**Call shape [`randombytes_set_implementation`](../random.lm2#L589):**
 
 ```lm2
 random\libsodium\randombytes_set_implementation(input_impl)
@@ -19838,7 +21122,7 @@ SODIUM_EXPORT void randombytes_stir ( void )
 
 **Native result:** `void`.
 
-**Call shape [`randombytes_stir`](../random.lm2#L419):**
+**Call shape [`randombytes_stir`](../random.lm2#L579):**
 
 ```lm2
 random\libsodium\randombytes_stir()
@@ -19858,7 +21142,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `upper_bound` | `c.lmx_base_libsodium_readonly_uint32_t_c02f5ef615` | — |
+| `upper_bound` | `const_uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 SODIUM_EXPORT uint32_t randombytes_uniform ( const uint32_t upper_bound )
@@ -19866,7 +21152,7 @@ SODIUM_EXPORT uint32_t randombytes_uniform ( const uint32_t upper_bound )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`randombytes_uniform`](../random.lm2#L343):**
+**Call shape [`randombytes_uniform`](../random.lm2#L493):**
 
 ```lm2
 random\libsodium\randombytes_uniform(input_upper_bound)
@@ -19886,9 +21172,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `b` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `a` | `@uchar` | — |
+| `b` | `const_uchar_ptr` | — |
+| `len` | `const_size_t` | — |
 
 ```c
 SODIUM_EXPORT void sodium_add ( unsigned char * a , const unsigned char * b , const size_t len )
@@ -19896,7 +21182,7 @@ SODIUM_EXPORT void sodium_add ( unsigned char * a , const unsigned char * b , co
 
 **Native result:** `void`.
 
-**Call shape [`sodium_add`](../crypto.lm2#L3743):**
+**Call shape [`sodium_add`](../crypto.lm2#L4357):**
 
 ```lm2
 crypto\libsodium\add(input_a input_b input_len)
@@ -19919,13 +21205,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 SODIUM_EXPORT void * sodium_allocarray ( size_t count , size_t size ) __attribute__ ( ( malloc ) )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`sodium_allocarray`](../crypto.lm2#L8024):**
+**Call shape [`sodium_allocarray`](../crypto.lm2#L9045):**
 
 ```lm2
 crypto\libsodium\allocarray(input_count input_size)
@@ -19945,14 +21233,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bin` | `c.lmx_base_libsodium_unsigned_char_const_fb410c15f8` | — |
-| `bin_maxlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `b64` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `b64_len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `ignore` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `bin_len` | `c.lmx_base_libsodium_size_t_const_6caff87430` | — |
-| `b64_end` | `c.lmx_base_libsodium_readonly_char_const_0957d678ee` | — |
-| `variant` | `c.lmx_base_libsodium_readonly_int_cc8eb533e5` | — |
+| `bin` | `uchar_ptr_const` | — |
+| `bin_maxlen` | `const_size_t` | — |
+| `b64` | `const_char_ptr_const` | — |
+| `b64_len` | `const_size_t` | — |
+| `ignore` | `const_char_ptr_const` | — |
+| `bin_len` | `size_t_ptr_const` | — |
+| `b64_end` | `const_char_ptr_ptr_const` | — |
+| `variant` | `const_int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_base642bin ( unsigned char * const bin , const size_t bin_maxlen , const char * const b64 , const size_t b64_len , const char * const ignore , size_t * const bin_len , const char * * const b64_end , const int variant ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -19960,7 +21250,7 @@ SODIUM_EXPORT int sodium_base642bin ( unsigned char * const bin , const size_t b
 
 **Native result:** `int`.
 
-**Call shape [`sodium_base642bin`](../crypto.lm2#L4737):**
+**Call shape [`sodium_base642bin`](../crypto.lm2#L6493):**
 
 ```lm2
 crypto\libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len input_ignore input_bin_len input_b64_end input_variant)
@@ -19980,8 +21270,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bin_len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `variant` | `c.lmx_base_libsodium_readonly_int_cc8eb533e5` | — |
+| `bin_len` | `const_size_t` | — |
+| `variant` | `const_int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 SODIUM_EXPORT size_t sodium_base64_encoded_len ( const size_t bin_len , const int variant )
@@ -19989,7 +21281,7 @@ SODIUM_EXPORT size_t sodium_base64_encoded_len ( const size_t bin_len , const in
 
 **Native result:** `size_t`.
 
-**Call shape [`sodium_base64_encoded_len`](../crypto.lm2#L2409):**
+**Call shape [`sodium_base64_encoded_len`](../crypto.lm2#L3070):**
 
 ```lm2
 crypto\libsodium\base64_encoded_len(input_bin_len input_variant)
@@ -20009,11 +21301,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `b64` | `c.lmx_base_libsodium_char_const_5e35992f87` | — |
-| `b64_maxlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `bin` | `c.lmx_base_libsodium_readonly_unsigned_char_const_261bf34d7d` | — |
-| `bin_len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `variant` | `c.lmx_base_libsodium_readonly_int_cc8eb533e5` | — |
+| `b64` | `char_ptr_const` | — |
+| `b64_maxlen` | `const_size_t` | — |
+| `bin` | `const_uchar_ptr_const` | — |
+| `bin_len` | `const_size_t` | — |
+| `variant` | `const_int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 SODIUM_EXPORT char * sodium_bin2base64 ( char * const b64 , const size_t b64_maxlen , const unsigned char * const bin , const size_t bin_len , const int variant ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -20021,7 +21315,7 @@ SODIUM_EXPORT char * sodium_bin2base64 ( char * const b64 , const size_t b64_max
 
 **Native result:** `char *`.
 
-**Call shape [`sodium_bin2base64`](../crypto.lm2#L2201):**
+**Call shape [`sodium_bin2base64`](../crypto.lm2#L2988):**
 
 ```lm2
 crypto\libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len input_variant)
@@ -20041,10 +21335,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hex` | `c.lmx_base_libsodium_char_const_5e35992f87` | — |
-| `hex_maxlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `bin` | `c.lmx_base_libsodium_readonly_unsigned_char_const_261bf34d7d` | — |
-| `bin_len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `hex` | `char_ptr_const` | — |
+| `hex_maxlen` | `const_size_t` | — |
+| `bin` | `const_uchar_ptr_const` | — |
+| `bin_len` | `const_size_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 SODIUM_EXPORT char * sodium_bin2hex ( char * const hex , const size_t hex_maxlen , const unsigned char * const bin , const size_t bin_len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -20054,7 +21350,7 @@ Derived from original code by CodesInChaos
 
 **Native result:** `char *`.
 
-**Call shape [`sodium_bin2hex`](../crypto.lm2#L2218):**
+**Call shape [`sodium_bin2hex`](../crypto.lm2#L2970):**
 
 ```lm2
 crypto\libsodium\bin2hex(input_hex input_hex_maxlen input_bin input_bin_len)
@@ -20074,7 +21370,9 @@ Source: [codecs.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `ip` | `@char` | — |
 | `ip_maxlen` | `size_t` | — |
-| `bin` | `c.lmx_base_libsodium_readonly_unsigned_char_16_4bae3cd534` | — |
+| `bin` | `const_uchar_array_16_parameter` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 SODIUM_EXPORT char * sodium_bin2ip ( char * ip , size_t ip_maxlen , const unsigned char bin [ 16 ] ) __attribute__ ( ( nonnull ) )
@@ -20082,7 +21380,7 @@ SODIUM_EXPORT char * sodium_bin2ip ( char * ip , size_t ip_maxlen , const unsign
 
 **Native result:** `char *`.
 
-**Call shape [`sodium_bin2ip`](../crypto.lm2#L5954):**
+**Call shape [`sodium_bin2ip`](../crypto.lm2#L3245):**
 
 ```lm2
 crypto\libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
@@ -20102,9 +21400,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `b1_` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `b2_` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `b1_` | `const_uchar_ptr` | — |
+| `b2_` | `const_uchar_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_compare ( const unsigned char * b1_ , const unsigned char * b2_ , size_t len ) __attribute__ ( ( warn_unused_result ) )
@@ -20114,7 +21414,7 @@ sodium_compare() returns -1 if b1_ < b2_, 1 if b1_ > b2_ and 0 if b1_ == b2_ It 
 
 **Native result:** `int`.
 
-**Call shape [`sodium_compare`](../crypto.lm2#L2531):**
+**Call shape [`sodium_compare`](../crypto.lm2#L3099):**
 
 ```lm2
 crypto\libsodium\compare(input_b1_ input_b2_ input_len)
@@ -20140,7 +21440,7 @@ SODIUM_EXPORT void sodium_free ( void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`sodium_free`](../crypto.lm2#L7881):**
+**Call shape [`sodium_free`](../crypto.lm2#L8820):**
 
 ```lm2
 crypto\libsodium\free(input_ptr)
@@ -20160,13 +21460,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bin` | `c.lmx_base_libsodium_unsigned_char_const_fb410c15f8` | — |
-| `bin_maxlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `hex` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `hex_len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `ignore` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `bin_len` | `c.lmx_base_libsodium_size_t_const_6caff87430` | — |
-| `hex_end` | `c.lmx_base_libsodium_readonly_char_const_0957d678ee` | — |
+| `bin` | `uchar_ptr_const` | — |
+| `bin_maxlen` | `const_size_t` | — |
+| `hex` | `const_char_ptr_const` | — |
+| `hex_len` | `const_size_t` | — |
+| `ignore` | `const_char_ptr_const` | — |
+| `bin_len` | `size_t_ptr_const` | — |
+| `hex_end` | `const_char_ptr_ptr_const` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_hex2bin ( unsigned char * const bin , const size_t bin_maxlen , const char * const hex , const size_t hex_len , const char * const ignore , size_t * const bin_len , const char * * const hex_end ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -20174,7 +21476,7 @@ SODIUM_EXPORT int sodium_hex2bin ( unsigned char * const bin , const size_t bin_
 
 **Native result:** `int`.
 
-**Call shape [`sodium_hex2bin`](../crypto.lm2#L4641):**
+**Call shape [`sodium_hex2bin`](../crypto.lm2#L6469):**
 
 ```lm2
 crypto\libsodium\hex2bin(input_bin input_bin_maxlen input_hex input_hex_len input_ignore input_bin_len input_hex_end)
@@ -20194,8 +21496,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `nlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `n` | `@uchar` | — |
+| `nlen` | `const_size_t` | — |
 
 ```c
 SODIUM_EXPORT void sodium_increment ( unsigned char * n , const size_t nlen )
@@ -20203,7 +21505,7 @@ SODIUM_EXPORT void sodium_increment ( unsigned char * n , const size_t nlen )
 
 **Native result:** `void`.
 
-**Call shape [`sodium_increment`](../crypto.lm2#L4264):**
+**Call shape [`sodium_increment`](../crypto.lm2#L4166):**
 
 ```lm2
 crypto\libsodium\increment(input_n input_nlen)
@@ -20223,13 +21525,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SODIUM_EXPORT int sodium_init ( void ) __attribute__ ( ( warn_unused_result ) )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`sodium_init`](../crypto.lm2#L6226):**
+**Call shape [`sodium_init`](../crypto.lm2#L7122):**
 
 ```lm2
 crypto\libsodium\init()
@@ -20249,9 +21553,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bin` | `c.lmx_base_libsodium_unsigned_char_16_0353fa6f17` | — |
-| `ip` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
+| `bin` | `uchar_array_16_parameter` | — |
+| `ip` | `const_char_ptr` | — |
 | `ip_len_` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_ip2bin ( unsigned char bin [ 16 ] , const char * ip , size_t ip_len_ ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -20259,7 +21565,7 @@ SODIUM_EXPORT int sodium_ip2bin ( unsigned char bin [ 16 ] , const char * ip , s
 
 **Native result:** `int`.
 
-**Call shape [`sodium_ip2bin`](../crypto.lm2#L2573):**
+**Call shape [`sodium_ip2bin`](../crypto.lm2#L6447):**
 
 ```lm2
 crypto\libsodium\ip2bin(input_bin input_ip input_ip_len_)
@@ -20279,8 +21585,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `nlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `n` | `const_uchar_ptr` | — |
+| `nlen` | `const_size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_is_zero ( const unsigned char * n , const size_t nlen )
@@ -20288,7 +21596,7 @@ SODIUM_EXPORT int sodium_is_zero ( const unsigned char * n , const size_t nlen )
 
 **Native result:** `int`.
 
-**Call shape [`sodium_is_zero`](../crypto.lm2#L2543):**
+**Call shape [`sodium_is_zero`](../crypto.lm2#L3082):**
 
 ```lm2
 crypto\libsodium\is_zero(input_n input_nlen)
@@ -20308,7 +21616,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `size` | `const_size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 SODIUM_EXPORT void * sodium_malloc ( const size_t size ) __attribute__ ( ( malloc ) )
@@ -20348,7 +21658,7 @@ state = sodium_malloc(crypto_generichash_statebytes());
 
 **Native result:** `void *`.
 
-**Call shape [`sodium_malloc`](../crypto.lm2#L1761):**
+**Call shape [`sodium_malloc`](../crypto.lm2#L2311):**
 
 ```lm2
 crypto\libsodium\malloc(input_size)
@@ -20366,9 +21676,11 @@ Source: [utils.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `b1_` | `c.lmx_base_libsodium_readonly_void_const_ac36329343` | — |
-| `b2_` | `c.lmx_base_libsodium_readonly_void_const_ac36329343` | — |
+| `b1_` | `const_void_ptr_const` | — |
+| `b2_` | `const_void_ptr_const` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_memcmp ( const void * const b1_ , const void * const b2_ , size_t len ) __attribute__ ( ( warn_unused_result ) )
@@ -20378,7 +21690,7 @@ WARNING: sodium_memcmp() must be used to verify if two secret keys are equal, in
 
 **Native result:** `int`.
 
-**Call shape [`sodium_memcmp`](../crypto.lm2#L2559):**
+**Call shape [`sodium_memcmp`](../crypto.lm2#L3231):**
 
 ```lm2
 crypto\libsodium\memcmp(input_b1_ input_b2_ input_len)
@@ -20396,8 +21708,8 @@ Source: [utils.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pnt` | `c.lmx_base_libsodium_void_const_b5a97409db` | — |
-| `len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `pnt` | `void_ptr_const` | — |
+| `len` | `const_size_t` | — |
 
 ```c
 SODIUM_EXPORT void sodium_memzero ( void * const pnt , const size_t len )
@@ -20407,7 +21719,7 @@ LCOV_EXCL_STOP
 
 **Native result:** `void`.
 
-**Call shape [`sodium_memzero`](../crypto.lm2#L5099):**
+**Call shape [`sodium_memzero`](../crypto.lm2#L6927):**
 
 ```lm2
 crypto\libsodium\memzero(input_pnt input_len)
@@ -20431,7 +21743,7 @@ SODIUM_EXPORT void sodium_misuse ( void ) __attribute__ ( ( noreturn ) )
 
 **Native result:** `void`.
 
-**Call shape [`sodium_misuse`](../crypto.lm2#L7853):**
+**Call shape [`sodium_misuse`](../crypto.lm2#L8792):**
 
 ```lm2
 crypto\libsodium\misuse()
@@ -20451,8 +21763,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `c.lmx_base_libsodium_void_const_b5a97409db` | — |
-| `len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `addr` | `void_ptr_const` | — |
+| `len` | `const_size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_mlock ( void * const addr , const size_t len ) __attribute__ ( ( nonnull ) )
@@ -20460,7 +21774,7 @@ SODIUM_EXPORT int sodium_mlock ( void * const addr , const size_t len ) __attrib
 
 **Native result:** `int`.
 
-**Call shape [`sodium_mlock`](../crypto.lm2#L5082):**
+**Call shape [`sodium_mlock`](../crypto.lm2#L6910):**
 
 ```lm2
 crypto\libsodium\mlock(input_addr input_len)
@@ -20482,13 +21796,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ptr` | `@` | — |
 
+**LMX result type:** `int`.
+
 ```c
 SODIUM_EXPORT int sodium_mprotect_noaccess ( void * ptr ) __attribute__ ( ( nonnull ) )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`sodium_mprotect_noaccess`](../crypto.lm2#L7863):**
+**Call shape [`sodium_mprotect_noaccess`](../crypto.lm2#L8802):**
 
 ```lm2
 crypto\libsodium\mprotect_noaccess(input_ptr)
@@ -20510,13 +21826,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ptr` | `@` | — |
 
+**LMX result type:** `int`.
+
 ```c
 SODIUM_EXPORT int sodium_mprotect_readonly ( void * ptr ) __attribute__ ( ( nonnull ) )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`sodium_mprotect_readonly`](../crypto.lm2#L7868):**
+**Call shape [`sodium_mprotect_readonly`](../crypto.lm2#L8807):**
 
 ```lm2
 crypto\libsodium\mprotect_readonly(input_ptr)
@@ -20538,13 +21856,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ptr` | `@` | — |
 
+**LMX result type:** `int`.
+
 ```c
 SODIUM_EXPORT int sodium_mprotect_readwrite ( void * ptr ) __attribute__ ( ( nonnull ) )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`sodium_mprotect_readwrite`](../crypto.lm2#L7873):**
+**Call shape [`sodium_mprotect_readwrite`](../crypto.lm2#L8812):**
 
 ```lm2
 crypto\libsodium\mprotect_readwrite(input_ptr)
@@ -20564,8 +21884,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `c.lmx_base_libsodium_void_const_b5a97409db` | — |
-| `len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `addr` | `void_ptr_const` | — |
+| `len` | `const_size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_munlock ( void * const addr , const size_t len ) __attribute__ ( ( nonnull ) )
@@ -20573,7 +21895,7 @@ SODIUM_EXPORT int sodium_munlock ( void * const addr , const size_t len ) __attr
 
 **Native result:** `int`.
 
-**Call shape [`sodium_munlock`](../crypto.lm2#L5088):**
+**Call shape [`sodium_munlock`](../crypto.lm2#L6916):**
 
 ```lm2
 crypto\libsodium\munlock(input_addr input_len)
@@ -20594,10 +21916,12 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `padded_buflen_p` | `@size_t` | — |
-| `buf` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `buf` | `@uchar` | — |
 | `unpadded_buflen` | `size_t` | — |
 | `blocksize` | `size_t` | — |
 | `max_buflen` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_pad ( size_t * padded_buflen_p , unsigned char * buf , size_t unpadded_buflen , size_t blocksize , size_t max_buflen ) __attribute__ ( ( nonnull ( 2 ) ) )
@@ -20605,7 +21929,7 @@ SODIUM_EXPORT int sodium_pad ( size_t * padded_buflen_p , unsigned char * buf , 
 
 **Native result:** `int`.
 
-**Call shape [`sodium_pad`](../crypto.lm2#L5988):**
+**Call shape [`sodium_pad`](../crypto.lm2#L4155):**
 
 ```lm2
 crypto\libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input_blocksize input_max_buflen)
@@ -20625,13 +21949,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_aesni ( void )
 ```
 
 **Native result:** `SODIUM_EXPORT_WEAK int`.
 
-**Call shape [`sodium_runtime_has_aesni`](../crypto.lm2#L5997):**
+**Call shape [`sodium_runtime_has_aesni`](../crypto.lm2#L6936):**
 
 ```lm2
 crypto\libsodium\runtime_has_aesni()
@@ -20651,13 +21977,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_armcrypto ( void )
 ```
 
 **Native result:** `SODIUM_EXPORT_WEAK int`.
 
-**Call shape [`sodium_runtime_has_armcrypto`](../crypto.lm2#L6002):**
+**Call shape [`sodium_runtime_has_armcrypto`](../crypto.lm2#L6941):**
 
 ```lm2
 crypto\libsodium\runtime_has_armcrypto()
@@ -20677,13 +22005,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_avx ( void )
 ```
 
 **Native result:** `SODIUM_EXPORT_WEAK int`.
 
-**Call shape [`sodium_runtime_has_avx`](../crypto.lm2#L6007):**
+**Call shape [`sodium_runtime_has_avx`](../crypto.lm2#L6946):**
 
 ```lm2
 crypto\libsodium\runtime_has_avx()
@@ -20703,13 +22033,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_avx2 ( void )
 ```
 
 **Native result:** `SODIUM_EXPORT_WEAK int`.
 
-**Call shape [`sodium_runtime_has_avx2`](../crypto.lm2#L6012):**
+**Call shape [`sodium_runtime_has_avx2`](../crypto.lm2#L6951):**
 
 ```lm2
 crypto\libsodium\runtime_has_avx2()
@@ -20729,13 +22061,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_avx512f ( void )
 ```
 
 **Native result:** `SODIUM_EXPORT_WEAK int`.
 
-**Call shape [`sodium_runtime_has_avx512f`](../crypto.lm2#L6017):**
+**Call shape [`sodium_runtime_has_avx512f`](../crypto.lm2#L6956):**
 
 ```lm2
 crypto\libsodium\runtime_has_avx512f()
@@ -20755,13 +22089,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_neon ( void )
 ```
 
 **Native result:** `SODIUM_EXPORT_WEAK int`.
 
-**Call shape [`sodium_runtime_has_neon`](../crypto.lm2#L6022):**
+**Call shape [`sodium_runtime_has_neon`](../crypto.lm2#L6961):**
 
 ```lm2
 crypto\libsodium\runtime_has_neon()
@@ -20781,13 +22117,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_pclmul ( void )
 ```
 
 **Native result:** `SODIUM_EXPORT_WEAK int`.
 
-**Call shape [`sodium_runtime_has_pclmul`](../crypto.lm2#L6027):**
+**Call shape [`sodium_runtime_has_pclmul`](../crypto.lm2#L6966):**
 
 ```lm2
 crypto\libsodium\runtime_has_pclmul()
@@ -20807,13 +22145,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_rdrand ( void )
 ```
 
 **Native result:** `SODIUM_EXPORT_WEAK int`.
 
-**Call shape [`sodium_runtime_has_rdrand`](../crypto.lm2#L6032):**
+**Call shape [`sodium_runtime_has_rdrand`](../crypto.lm2#L6971):**
 
 ```lm2
 crypto\libsodium\runtime_has_rdrand()
@@ -20833,13 +22173,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_sse2 ( void )
 ```
 
 **Native result:** `SODIUM_EXPORT_WEAK int`.
 
-**Call shape [`sodium_runtime_has_sse2`](../crypto.lm2#L6037):**
+**Call shape [`sodium_runtime_has_sse2`](../crypto.lm2#L6976):**
 
 ```lm2
 crypto\libsodium\runtime_has_sse2()
@@ -20859,13 +22201,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_sse3 ( void )
 ```
 
 **Native result:** `SODIUM_EXPORT_WEAK int`.
 
-**Call shape [`sodium_runtime_has_sse3`](../crypto.lm2#L6042):**
+**Call shape [`sodium_runtime_has_sse3`](../crypto.lm2#L6981):**
 
 ```lm2
 crypto\libsodium\runtime_has_sse3()
@@ -20885,13 +22229,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_sse41 ( void )
 ```
 
 **Native result:** `SODIUM_EXPORT_WEAK int`.
 
-**Call shape [`sodium_runtime_has_sse41`](../crypto.lm2#L6047):**
+**Call shape [`sodium_runtime_has_sse41`](../crypto.lm2#L6986):**
 
 ```lm2
 crypto\libsodium\runtime_has_sse41()
@@ -20911,13 +22257,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_ssse3 ( void )
 ```
 
 **Native result:** `SODIUM_EXPORT_WEAK int`.
 
-**Call shape [`sodium_runtime_has_ssse3`](../crypto.lm2#L6052):**
+**Call shape [`sodium_runtime_has_ssse3`](../crypto.lm2#L6991):**
 
 ```lm2
 crypto\libsodium\runtime_has_ssse3()
@@ -20937,7 +22285,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handler` | `c.lmx_base_libsodium_void_void_b3ff9afba6` | — |
+| `handler` | `sodium_set_misuse_handler_handler_callback` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_set_misuse_handler ( void ( * handler ) ( void ) )
@@ -20947,7 +22297,7 @@ LCOV_EXCL_STOP
 
 **Native result:** `int`.
 
-**Call shape [`sodium_set_misuse_handler`](../crypto.lm2#L2183):**
+**Call shape [`sodium_set_misuse_handler`](../crypto.lm2#L9066):**
 
 ```lm2
 crypto\libsodium\set_misuse_handler(input_handler)
@@ -20965,7 +22315,7 @@ Source: [core.c:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `len` | `const_size_t` | — |
 
 ```c
 SODIUM_EXPORT void sodium_stackzero ( const size_t len )
@@ -20973,7 +22323,7 @@ SODIUM_EXPORT void sodium_stackzero ( const size_t len )
 
 **Native result:** `void`.
 
-**Call shape [`sodium_stackzero`](../crypto.lm2#L1751):**
+**Call shape [`sodium_stackzero`](../crypto.lm2#L2301):**
 
 ```lm2
 crypto\libsodium\stackzero(input_len)
@@ -20993,9 +22343,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `b` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `a` | `@uchar` | — |
+| `b` | `const_uchar_ptr` | — |
+| `len` | `const_size_t` | — |
 
 ```c
 SODIUM_EXPORT void sodium_sub ( unsigned char * a , const unsigned char * b , const size_t len )
@@ -21003,7 +22353,7 @@ SODIUM_EXPORT void sodium_sub ( unsigned char * a , const unsigned char * b , co
 
 **Native result:** `void`.
 
-**Call shape [`sodium_sub`](../crypto.lm2#L3750):**
+**Call shape [`sodium_sub`](../crypto.lm2#L4364):**
 
 ```lm2
 crypto\libsodium\sub(input_a input_b input_len)
@@ -21024,9 +22374,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `unpadded_buflen_p` | `@size_t` | — |
-| `buf` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `buf` | `const_uchar_ptr` | — |
 | `padded_buflen` | `size_t` | — |
 | `blocksize` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_unpad ( size_t * unpadded_buflen_p , const unsigned char * buf , size_t padded_buflen , size_t blocksize ) __attribute__ ( ( nonnull ( 2 ) ) )
@@ -21034,7 +22386,7 @@ SODIUM_EXPORT int sodium_unpad ( size_t * unpadded_buflen_p , const unsigned cha
 
 **Native result:** `int`.
 
-**Call shape [`sodium_unpad`](../crypto.lm2#L5970):**
+**Call shape [`sodium_unpad`](../crypto.lm2#L4137):**
 
 ```lm2
 crypto\libsodium\unpad(input_unpadded_buflen_p input_buf input_padded_buflen input_blocksize)

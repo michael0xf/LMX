@@ -12,11 +12,11 @@ Network communication includes addressing, connection or datagram setup, transfe
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L21916) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
-| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L2784) | Client/server packet transport, endpoint values and connection tokens. |
-| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L15240) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L26556) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L3604) | Client/server packet transport, endpoint values and connection tokens. |
+| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L18800) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
 | Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L19) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L6434) | Reliable packet delivery over UDP and connection management. |
+| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L8214) | Reliable packet delivery over UDP and connection management. |
 
 ## Related groups
 
@@ -67,9 +67,9 @@ The following methods operate on the selected family’s state and data.
 | `recv`, `recv_arg`, `apiflags` | Recv installs a callback and its recv_arg user data. Apiflags controls netbuf reception, including whether to wait for data. |
 | `have_chksum`, `chksum` | Have_chksum indicates that the payload checksum has already been computed; chksum supplies its value. |
 
-- [`net\netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L17418)
+- [`net\netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L20946)
 
-  **Call shape [`netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L17418):**
+  **Call shape [`netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L20946):**
 
   ```lm2
   net\lwip\netconn_recv_udp_raw_netbuf(input_conn input_new_buf)
@@ -81,9 +81,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6728fa767630c70f).
 
-- [`net\netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17382)
+- [`net\netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20960)
 
-  **Call shape [`netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17382):**
+  **Call shape [`netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20960):**
 
   ```lm2
   net\lwip\netconn_recv_udp_raw_netbuf_flags(input_conn input_new_buf input_apiflags)
@@ -95,14 +95,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_39fa1bc4a67904cf).
 
-- [`net\udp_bind`](../../docs/core_catalog/bindings/net.lm2#L19524)
+- [`net\udp_bind`](../../docs/core_catalog/bindings/net.lm2#L22996)
 
   **Result:** lwIP error code.
   - ERR_OK. Successful. No error occurred.
   - ERR_USE. The specified ipaddr and port are already bound to by
   another UDP PCB.
 
-  **Call shape [`udp_bind`](../../docs/core_catalog/bindings/net.lm2#L19524):**
+  **Call shape [`udp_bind`](../../docs/core_catalog/bindings/net.lm2#L22996):**
 
   ```lm2
   net\lwip\udp_bind(input_pcb input_ipaddr input_port)
@@ -114,7 +114,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e96c949063a35562).
 
-- [`net\udp_connect`](../../docs/core_catalog/bindings/net.lm2#L19533)
+- [`net\udp_connect`](../../docs/core_catalog/bindings/net.lm2#L23005)
 
   **Result:** lwIP error code
 
@@ -122,7 +122,7 @@ The following methods operate on the selected family’s state and data.
 
   The udp pcb is bound to a random local port if not already bound.
 
-  **Call shape [`udp_connect`](../../docs/core_catalog/bindings/net.lm2#L19533):**
+  **Call shape [`udp_connect`](../../docs/core_catalog/bindings/net.lm2#L23005):**
 
   ```lm2
   net\lwip\udp_connect(input_pcb input_ipaddr input_port)
@@ -134,11 +134,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f09cdadf09fb4ec6).
 
-- [`net\udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16142)
+- [`net\udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24846)
 
   Print UDP header information for debug purposes.
 
-  **Call shape [`udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16142):**
+  **Call shape [`udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24846):**
 
   ```lm2
   net\lwip\udp_debug_print(input_udphdr)
@@ -150,9 +150,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2bf2071efba9a608).
 
-- [`net\udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L16162)
+- [`net\udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24866)
 
-  **Call shape [`udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L16162):**
+  **Call shape [`udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24866):**
 
   ```lm2
   net\lwip\udp_disconnect(input_pcb)
@@ -164,11 +164,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6c50bb06dc7e4bbf).
 
-- [`net\udp_input`](../../docs/core_catalog/bindings/net.lm2#L18796)
+- [`net\udp_input`](../../docs/core_catalog/bindings/net.lm2#L22222)
 
   The following functions are the lower layer interface to UDP.
 
-  **Call shape [`udp_input`](../../docs/core_catalog/bindings/net.lm2#L18796):**
+  **Call shape [`udp_input`](../../docs/core_catalog/bindings/net.lm2#L22222):**
 
   ```lm2
   net\lwip\udp_input(input_p input_inp)
@@ -180,9 +180,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f0d4ff27fdfa45a1).
 
-- [`net\udp_recv`](../../docs/core_catalog/bindings/net.lm2#L19715)
+- [`net\udp_recv`](../../docs/core_catalog/bindings/net.lm2#L23187)
 
-  **Call shape [`udp_recv`](../../docs/core_catalog/bindings/net.lm2#L19715):**
+  **Call shape [`udp_recv`](../../docs/core_catalog/bindings/net.lm2#L23187):**
 
   ```lm2
   net\lwip\udp_recv(input_pcb input_recv input_recv_arg)
@@ -194,9 +194,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e558485fcdcbeccc).
 
-- [`net\udp_remove`](../../docs/core_catalog/bindings/net.lm2#L16168)
+- [`net\udp_remove`](../../docs/core_catalog/bindings/net.lm2#L24872)
 
-  **Call shape [`udp_remove`](../../docs/core_catalog/bindings/net.lm2#L16168):**
+  **Call shape [`udp_remove`](../../docs/core_catalog/bindings/net.lm2#L24872):**
 
   ```lm2
   net\lwip\udp_remove(input_pcb)
@@ -208,7 +208,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e8ab36ff27849b98).
 
-- [`net\udp_send`](../../docs/core_catalog/bindings/net.lm2#L19603)
+- [`net\udp_send`](../../docs/core_catalog/bindings/net.lm2#L23032)
 
   **Result:** lwIP error code.
   - ERR_OK. Successful. No error occurred.
@@ -217,7 +217,7 @@ The following methods operate on the selected family’s state and data.
   - ERR_VAL. No PCB or PCB is dual-stack
   - More errors could be returned by lower protocol layers.
 
-  **Call shape [`udp_send`](../../docs/core_catalog/bindings/net.lm2#L19603):**
+  **Call shape [`udp_send`](../../docs/core_catalog/bindings/net.lm2#L23032):**
 
   ```lm2
   net\lwip\udp_send(input_pcb input_p)
@@ -229,9 +229,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fba1e764bd9b8982).
 
-- [`net\udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L19587)
+- [`net\udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L23174)
 
-  **Call shape [`udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L19587):**
+  **Call shape [`udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L23174):**
 
   ```lm2
   net\lwip\udp_send_chksum(input_pcb input_p input_have_chksum input_chksum)
@@ -243,11 +243,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e8cdb8831a351295).
 
-- [`net\udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L19571)
+- [`net\udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L23050)
 
   **Result:** lwIP error code (@see udp_send for possible error codes)
 
-  **Call shape [`udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L19571):**
+  **Call shape [`udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L23050):**
 
   ```lm2
   net\lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
@@ -259,9 +259,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_12c93c42cc5730e9).
 
-- [`net\udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L19634)
+- [`net\udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L23158)
 
-  **Call shape [`udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L19634):**
+  **Call shape [`udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L23158):**
 
   ```lm2
   net\lwip\udp_sendto_chksum(input_pcb input_p input_dst_ip input_dst_port input_have_chksum input_chksum)
@@ -273,11 +273,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d5b6ee42e005a972).
 
-- [`net\udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L19553)
+- [`net\udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L23138)
 
   **Result:** lwIP error code (@see udp_send for possible error codes)
 
-  **Call shape [`udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L19553):**
+  **Call shape [`udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L23138):**
 
   ```lm2
   net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
@@ -289,11 +289,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_705dcf3a60ad77b5).
 
-- [`net\udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L19657)
+- [`net\udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L23073)
 
   Same as udp_sendto_if(), but with checksum
 
-  **Call shape [`udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L19657):**
+  **Call shape [`udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L23073):**
 
   ```lm2
   net\lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum)
@@ -305,9 +305,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2d2902bc5ddf8dad).
 
-- [`net\udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L19677)
+- [`net\udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L23118)
 
-  **Call shape [`udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L19677):**
+  **Call shape [`udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L23118):**
 
   ```lm2
   net\lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_netif input_src_ip)
@@ -319,11 +319,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_114f3e69e2b9cf65).
 
-- [`net\udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L19702)
+- [`net\udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L23098)
 
   Same as udp_sendto_if_src(), but with checksum
 
-  **Call shape [`udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L19702):**
+  **Call shape [`udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L23098):**
 
   ```lm2
   net\lwip\udp_sendto_if_src_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum input_src_ip)
@@ -341,11 +341,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
 There are no arguments: udp_init prepares the UDP subsystem, and udp_new returns a new UDP PCB.
 
-- [`net\udp_init`](../../docs/core_catalog/bindings/net.lm2#L20898)
+- [`net\udp_init`](../../docs/core_catalog/bindings/net.lm2#L23954)
 
   Initialize this module.
 
-  **Call shape [`udp_init`](../../docs/core_catalog/bindings/net.lm2#L20898):**
+  **Call shape [`udp_init`](../../docs/core_catalog/bindings/net.lm2#L23954):**
 
   ```lm2
   net\lwip\udp_init()
@@ -357,11 +357,11 @@ There are no arguments: udp_init prepares the UDP subsystem, and udp_new returns
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_01a3a4a6f191116d).
 
-- [`net\udp_new`](../../docs/core_catalog/bindings/net.lm2#L20657)
+- [`net\udp_new`](../../docs/core_catalog/bindings/net.lm2#L23721)
 
   The following functions is the application layer interface to the UDP code.
 
-  **Call shape [`udp_new`](../../docs/core_catalog/bindings/net.lm2#L20657):**
+  **Call shape [`udp_new`](../../docs/core_catalog/bindings/net.lm2#L23721):**
 
   ```lm2
   net\lwip\udp_new()
@@ -385,11 +385,11 @@ Group membership determines which multicast messages an interface receives.
 | `iface`, `netif_addr`, `if_idx` | The membership interface, specified by its address or index. |
 | `ttl`, `opt`, `join_or_leave` | Ttl limits packet hops; opt enables multicast loopback. Join_or_leave selects joining or leaving the group. |
 
-- [`net\mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L148)
+- [`net\mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L293)
 
   Set the Multicast Time to Live (ttl) for a multicast transmission. If the TTL is 0, packets will only be seen by sockets on the local machine, and only when multicast loopback is enabled.
 
-  **Call shape [`apr_mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L148):**
+  **Call shape [`apr_mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L293):**
 
   ```lm2
   net\apr\mcast_hops(input_sock input_ttl)
@@ -401,11 +401,11 @@ Group membership determines which multicast messages an interface receives.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_48b2b3ca93f52e41).
 
-- [`net\mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L334)
+- [`net\mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L462)
 
   Set the Interface to be used for outgoing Multicast Transmissions.
 
-  **Call shape [`apr_mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L334):**
+  **Call shape [`apr_mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L462):**
 
   ```lm2
   net\apr\mcast_interface(input_sock input_iface)
@@ -417,11 +417,11 @@ Group membership determines which multicast messages an interface receives.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dae6b0fe645c8d5b).
 
-- [`net\mcast_join`](../../docs/core_catalog/bindings/net.lm2#L409)
+- [`net\mcast_join`](../../docs/core_catalog/bindings/net.lm2#L537)
 
   Join a Multicast Group
 
-  **Call shape [`apr_mcast_join`](../../docs/core_catalog/bindings/net.lm2#L409):**
+  **Call shape [`apr_mcast_join`](../../docs/core_catalog/bindings/net.lm2#L537):**
 
   ```lm2
   net\apr\mcast_join(input_sock input_join input_iface input_source)
@@ -433,11 +433,11 @@ Group membership determines which multicast messages an interface receives.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8c5fc94e10bc8139).
 
-- [`net\mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L391)
+- [`net\mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L519)
 
   Leave a Multicast Group. All arguments must be the same as apr_mcast_join.
 
-  **Call shape [`apr_mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L391):**
+  **Call shape [`apr_mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L519):**
 
   ```lm2
   net\apr\mcast_leave(input_sock input_addr input_iface input_source)
@@ -449,11 +449,11 @@ Group membership determines which multicast messages an interface receives.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_98b532e76cbbeb59).
 
-- [`net\mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L135)
+- [`net\mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L280)
 
   Toggle IP Multicast Loopback
 
-  **Call shape [`apr_mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L135):**
+  **Call shape [`apr_mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L280):**
 
   ```lm2
   net\apr\mcast_loopback(input_sock input_opt)
@@ -465,9 +465,9 @@ Group membership determines which multicast messages an interface receives.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ba2ca022e9b87077).
 
-- [`net\netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L17460)
+- [`net\netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L20874)
 
-  **Call shape [`netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L17460):**
+  **Call shape [`netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L20874):**
 
   ```lm2
   net\lwip\netconn_join_leave_group(input_conn input_multiaddr input_netif_addr input_join_or_leave)
@@ -479,9 +479,9 @@ Group membership determines which multicast messages an interface receives.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_077b6ee95632a86f).
 
-- [`net\netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L17543)
+- [`net\netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L20911)
 
-  **Call shape [`netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L17543):**
+  **Call shape [`netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L20911):**
 
   ```lm2
   net\lwip\netconn_join_leave_group_netif(input_conn input_multiaddr input_if_idx input_join_or_leave)
@@ -509,11 +509,11 @@ Creation and initialization prepare working state; reset returns it to the start
 | `privkey`, `privkey_len`, `privkey_pass`, `privkey_pass_len` | Private-key data and length; an encrypted key password is a separate byte array with its length. |
 | `cert_count`, `dest`, `ctx` | Cert_count sets the number of key/certificate pairs in a server configuration. Dest is the TLS session to initialize; ctx is the Mbed TLS network context to initialize. |
 
-- [`net\altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L20448)
+- [`net\altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L20173)
 
   altcp_allocator_t / `altcp_new`. 'arg' must contain a struct altcp_tls_config *.
 
-  **Call shape [`altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L20448):**
+  **Call shape [`altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L20173):**
 
   ```lm2
   net\lwip\altcp_tls_alloc(input_arg input_ip_type)
@@ -525,9 +525,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ccbf318900e82b72).
 
-- [`net\altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L16951)
+- [`net\altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L20443)
 
-  **Call shape [`altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L16951):**
+  **Call shape [`altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L20443):**
 
   ```lm2
   net\lwip\altcp_tls_create_config_client(input_cert input_cert_len)
@@ -539,9 +539,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fcefb326e4b4cf56).
 
-- [`net\altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L16975)
+- [`net\altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L20467)
 
-  **Call shape [`altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L16975):**
+  **Call shape [`altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L20467):**
 
   ```lm2
   net\lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
@@ -553,9 +553,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0829e8439f9b638c).
 
-- [`net\altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L16286)
+- [`net\altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L25591)
 
-  **Call shape [`altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L16286):**
+  **Call shape [`altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L25591):**
 
   ```lm2
   net\lwip\altcp_tls_create_config_server(input_cert_count)
@@ -567,11 +567,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b6bf686c183d2aad).
 
-- [`net\altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L16996)
+- [`net\altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L20488)
 
   altcp_tls_config_server_add_privkey_cert)
 
-  **Call shape [`altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L16996):**
+  **Call shape [`altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L20488):**
 
   ```lm2
   net\lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
@@ -583,9 +583,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_39413472d0a59ea1).
 
-- [`net\altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L15643)
+- [`net\altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L24347)
 
-  **Call shape [`altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L15643):**
+  **Call shape [`altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L24347):**
 
   ```lm2
   net\lwip\altcp_tls_init_session(input_dest)
@@ -597,11 +597,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0881a614d35461ad).
 
-- [`net\altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L17328)
+- [`net\altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L20800)
 
   This standard allocator function creates an altcp pcb for TLS over TCP
 
-  **Call shape [`altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L17328):**
+  **Call shape [`altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L20800):**
 
   ```lm2
   net\lwip\altcp_tls_new(input_config input_ip_type)
@@ -613,11 +613,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f6dab84e2a4e7cda).
 
-- [`net\mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L22099)
+- [`net\mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L26739)
 
   Initialize a context Just makes the context ready to be used or freed safely.
 
-  **Call shape [`mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L22099):**
+  **Call shape [`mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L26739):**
 
   ```lm2
   net\mbedtls\mbedtls_net_init(input_ctx)
@@ -640,9 +640,9 @@ Settings control subsequent work; a callback connects an event to an application
 | `conn`, `from` | Conn is the ALTCP TLS connection; from holds a saved session to resume. |
 | `ctx` | The Mbed TLS network context to switch into blocking or nonblocking mode. |
 
-- [`net\altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L17315)
+- [`net\altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L20775)
 
-  **Call shape [`altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L17315):**
+  **Call shape [`altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L20775):**
 
   ```lm2
   net\lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
@@ -654,9 +654,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d6f4dec4153c00cf).
 
-- [`net\altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L17293)
+- [`net\altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L20753)
 
-  **Call shape [`altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L17293):**
+  **Call shape [`altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L20753):**
 
   ```lm2
   net\lwip\altcp_tls_configure_alpn_protocols(input_conf input_protos)
@@ -668,9 +668,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1eda2fe7a4e9d468).
 
-- [`net\altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L17107)
+- [`net\altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L20689)
 
-  **Call shape [`altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L17107):**
+  **Call shape [`altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L20689):**
 
   ```lm2
   net\lwip\altcp_tls_set_session(input_conn input_from)
@@ -682,13 +682,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_bd7fe033d1045c6b).
 
-- [`net\mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L22071)
+- [`net\mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L26711)
 
   Set the socket blocking
 
   **Result:** 0 if successful, or a non-zero error code
 
-  **Call shape [`mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L22071):**
+  **Call shape [`mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L26711):**
 
   ```lm2
   net\mbedtls\mbedtls_net_set_block(input_ctx)
@@ -700,13 +700,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8d04b65ac68cfe7e).
 
-- [`net\mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L22078)
+- [`net\mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L26718)
 
   Set the socket non-blocking
 
   **Result:** 0 if successful, or a non-zero error code
 
-  **Call shape [`mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L22078):**
+  **Call shape [`mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L26718):**
 
   ```lm2
   net\mbedtls\mbedtls_net_set_nonblock(input_ctx)
@@ -731,9 +731,9 @@ The following methods operate on the selected family’s state and data.
 | `rw`, `timeout`, `usec` | Rw selects read/write readiness. Poll and recv_timeout use millisecond timeouts; net_usleep takes microseconds in usec. |
 | `public_key`, `secret_key` | Output objects for a Cute Net signing-key pair; sign_keygen fills both. |
 
-- [`net\altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L15597)
+- [`net\altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L24282)
 
-  **Call shape [`altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L15597):**
+  **Call shape [`altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L24282):**
 
   ```lm2
   net\lwip\altcp_tls_context(input_conn)
@@ -745,9 +745,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d84052a48628292d).
 
-- [`net\altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L17281)
+- [`net\altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L20787)
 
-  **Call shape [`altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L17281):**
+  **Call shape [`altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L20787):**
 
   ```lm2
   net\lwip\altcp_tls_wrap(input_config input_inner_pcb)
@@ -769,11 +769,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_fcfea6b32cc1ad85).
 
-- [`net\cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3025)
+- [`net\cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3915)
 
   Generates a cryptographically secure keypair, used for facilitating connect tokens.
 
-  **Call shape [`cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3025):**
+  **Call shape [`cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3915):**
 
   ```lm2
   net\cute_net\cn_crypto_sign_keygen(input_public_key input_secret_key)
@@ -785,7 +785,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_5fd95a1d11d639ca).
 
-- [`net\mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L22059)
+- [`net\mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L26678)
 
   Accept a connection from a remote client
 
@@ -797,7 +797,7 @@ The following methods operate on the selected family’s state and data.
   MBEDTLS_ERR_SSL_WANT_READ if bind_fd was set to
   non-blocking and accept() would block.
 
-  **Call shape [`mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L22059):**
+  **Call shape [`mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L26678):**
 
   ```lm2
   net\mbedtls\mbedtls_net_accept(input_bind_ctx input_client_ctx input_client_ip input_buf_size input_cip_len)
@@ -809,7 +809,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a973079749e50d31).
 
-- [`net\mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L21998)
+- [`net\mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L26638)
 
   Create a receiving socket on bind_ip:port in the chosen protocol. If bind_ip == NULL, all interfaces are bound.
 
@@ -819,7 +819,7 @@ The following methods operate on the selected family’s state and data.
   MBEDTLS_ERR_NET_BIND_FAILED,
   MBEDTLS_ERR_NET_LISTEN_FAILED
 
-  **Call shape [`mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L21998):**
+  **Call shape [`mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L26638):**
 
   ```lm2
   net\mbedtls\mbedtls_net_bind(input_ctx input_bind_ip input_port input_proto)
@@ -831,7 +831,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_debfc513d1a2f0f0).
 
-- [`net\mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L22016)
+- [`net\mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L26656)
 
   Initiate a connection with host:port in the given protocol
 
@@ -840,7 +840,7 @@ The following methods operate on the selected family’s state and data.
   MBEDTLS_ERR_NET_UNKNOWN_HOST,
   MBEDTLS_ERR_NET_CONNECT_FAILED
 
-  **Call shape [`mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L22016):**
+  **Call shape [`mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L26656):**
 
   ```lm2
   net\mbedtls\mbedtls_net_connect(input_ctx input_host input_port input_proto)
@@ -852,14 +852,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_42573b1194730912).
 
-- [`net\mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L22037)
+- [`net\mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L26699)
 
   Check and wait for the context to be ready for read/write
 
   **Result:** Bitmask composed of MBEDTLS_NET_POLL_READ/WRITE
   on success or timeout, or a negative return code otherwise.
 
-  **Call shape [`mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L22037):**
+  **Call shape [`mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L26699):**
 
   ```lm2
   net\mbedtls\mbedtls_net_poll(input_ctx input_rw input_timeout)
@@ -871,7 +871,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_413f233c225db932).
 
-- [`net\mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L21958)
+- [`net\mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L26598)
 
   Read at most 'len' characters. If no error occurs, the actual amount read is returned.
 
@@ -879,7 +879,7 @@ The following methods operate on the selected family’s state and data.
   or a non-zero error code; with a non-blocking socket,
   MBEDTLS_ERR_SSL_WANT_READ indicates read() would block.
 
-  **Call shape [`mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L21958):**
+  **Call shape [`mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L26598):**
 
   ```lm2
   net\mbedtls\mbedtls_net_recv(input_ctx input_buf input_len)
@@ -891,7 +891,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d512b3e29e5dd99b).
 
-- [`net\mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L21979)
+- [`net\mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L26619)
 
   Read at most 'len' characters, blocking for at most 'timeout' seconds. If no error occurs, the actual amount read is returned.
 
@@ -901,7 +901,7 @@ The following methods operate on the selected family’s state and data.
   Another negative error code (MBEDTLS_ERR_NET_xxx)
   for other failures.
 
-  **Call shape [`mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L21979):**
+  **Call shape [`mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L26619):**
 
   ```lm2
   net\mbedtls\mbedtls_net_recv_timeout(input_ctx input_buf input_len input_timeout)
@@ -913,7 +913,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_70a01f87cb518a1c).
 
-- [`net\mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L21941)
+- [`net\mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L26581)
 
   Write at most 'len' characters. If no error occurs, the actual amount written is returned.
 
@@ -921,7 +921,7 @@ The following methods operate on the selected family’s state and data.
   or a non-zero error code; with a non-blocking socket,
   MBEDTLS_ERR_SSL_WANT_WRITE indicates write() would block.
 
-  **Call shape [`mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L21941):**
+  **Call shape [`mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L26581):**
 
   ```lm2
   net\mbedtls\mbedtls_net_send(input_ctx input_buf input_len)
@@ -933,11 +933,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5fbedf1fd49f124c).
 
-- [`net\mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L21924)
+- [`net\mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L26749)
 
   Portable usleep helper
 
-  **Call shape [`mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L21924):**
+  **Call shape [`mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L26749):**
 
   ```lm2
   net\mbedtls\mbedtls_net_usleep(input_usec)
@@ -955,9 +955,9 @@ Completion operations close an exchange or release resources owned by an object.
 
 `conf` is an ALT TCP TLS configuration, `dest` is a saved TLS session, and `ctx` is an Mbed TLS network context. The corresponding free/close operation ends use of that object.
 
-- [`net\altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L15629)
+- [`net\altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L24333)
 
-  **Call shape [`altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L15629):**
+  **Call shape [`altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L24333):**
 
   ```lm2
   net\lwip\altcp_tls_free_config(input_conf)
@@ -969,9 +969,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d2c8dc56eaa9a276).
 
-- [`net\altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L20721)
+- [`net\altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L23777)
 
-  **Call shape [`altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L20721):**
+  **Call shape [`altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L23777):**
 
   ```lm2
   net\lwip\altcp_tls_free_entropy()
@@ -983,9 +983,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_761a3fc95ad5e325).
 
-- [`net\altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L15638)
+- [`net\altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L24342)
 
-  **Call shape [`altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L15638):**
+  **Call shape [`altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L24342):**
 
   ```lm2
   net\lwip\altcp_tls_free_session(input_dest)
@@ -997,11 +997,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f87be717a1d614d2).
 
-- [`net\mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L22087)
+- [`net\mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L26727)
 
   Closes down the connection and free associated data
 
-  **Call shape [`mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L22087):**
+  **Call shape [`mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L26727):**
 
   ```lm2
   net\mbedtls\mbedtls_net_close(input_ctx)
@@ -1013,11 +1013,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ad7d4e7f6446a0bb).
 
-- [`net\mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L22093)
+- [`net\mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L26733)
 
   Gracefully shutdown the connection and free associated data
 
-  **Call shape [`mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L22093):**
+  **Call shape [`mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L26733):**
 
   ```lm2
   net\mbedtls\mbedtls_net_free(input_ctx)
@@ -1038,9 +1038,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `conn`, `dest` | Conn is an active ALTCP TLS connection; get_session writes its session into dest. |
 | `data`, `byte_count` | Random_bytes fills data with byte_count random bytes. |
 
-- [`net\altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L17096)
+- [`net\altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L20678)
 
-  **Call shape [`altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L17096):**
+  **Call shape [`altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L20678):**
 
   ```lm2
   net\lwip\altcp_tls_get_session(input_conn input_dest)
@@ -1052,11 +1052,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b1ba81215c310ac0).
 
-- [`net\cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L2919)
+- [`net\cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L3809)
 
   Fills a buffer in a cryptographically secure way (i.e. a slow way).
 
-  **Call shape [`cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L2919):**
+  **Call shape [`cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L3809):**
 
   ```lm2
   net\cute_net\cn_crypto_random_bytes(input_data input_byte_count)
@@ -1081,9 +1081,9 @@ Compression changes the representation of a transmitted block; a check value val
 | `outData`, `outLimit` | Output storage and its byte capacity. Compress/decompress returns the written length. |
 | `commandNumber` | The ENet command code whose protocol representation size is queried. |
 
-- [`net\enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L6740)
+- [`net\enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L9174)
 
-  **Call shape [`enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L6740):**
+  **Call shape [`enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L9174):**
 
   ```lm2
   net\enet\enet_crc32(input_arg1 input_arg2)
@@ -1095,9 +1095,9 @@ Compression changes the representation of a transmitted block; a check value val
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_b3a8b3aa63ccd350).
 
-- [`net\enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L6481)
+- [`net\enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L8531)
 
-  **Call shape [`enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L6481):**
+  **Call shape [`enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L8531):**
 
   ```lm2
   net\enet\enet_protocol_command_size(input_arg1)
@@ -1109,9 +1109,9 @@ Compression changes the representation of a transmitted block; a check value val
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_b5516530af5164eb).
 
-- [`net\enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L6777)
+- [`net\enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L9095)
 
-  **Call shape [`enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L6777):**
+  **Call shape [`enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L9095):**
 
   ```lm2
   net\enet\enet_range_coder_compress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -1123,9 +1123,9 @@ Compression changes the representation of a transmitted block; a check value val
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_b2897c3dec76974c).
 
-- [`net\enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L7167)
+- [`net\enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L9217)
 
-  **Call shape [`enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L7167):**
+  **Call shape [`enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L9217):**
 
   ```lm2
   net\enet\enet_range_coder_create()
@@ -1137,9 +1137,9 @@ Compression changes the representation of a transmitted block; a check value val
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_dec1cb83e989efbe).
 
-- [`net\enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L6795)
+- [`net\enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L9113)
 
-  **Call shape [`enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L6795):**
+  **Call shape [`enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L9113):**
 
   ```lm2
   net\enet\enet_range_coder_decompress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1151,9 +1151,9 @@ Compression changes the representation of a transmitted block; a check value val
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_4d9398543313e134).
 
-- [`net\enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L7189)
+- [`net\enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L9239)
 
-  **Call shape [`enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L7189):**
+  **Call shape [`enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L9239):**
 
   ```lm2
   net\enet\enet_range_coder_destroy(input_arg1)

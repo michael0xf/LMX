@@ -4,6 +4,7 @@ C99Help_base_kissfft:
     []char: component "base:kissfft"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_kissfft.lmx"
     []char: methodGuide "help/base_kissfft.md#method-capi_4488a19c73e22051"
     Brief:

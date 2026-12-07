@@ -13,7 +13,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
 
 ```c
 extern ZIP_EXPORT void zip_close ( struct zip_t * zip )
@@ -21,7 +21,7 @@ extern ZIP_EXPORT void zip_close ( struct zip_t * zip )
 
 Закрывает zip-архив, освобождает ресурсы — всегда финализируйте.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -43,7 +43,7 @@ for (i = file_start; i < argc; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_close`](../archive.lm2#L309):**
+**Форма вызова [`zip_close`](../archive.lm2#L830):**
 
 ```lm2
 archive\kuba_zip\zip_close(input_zip)
@@ -61,9 +61,11 @@ archive\kuba_zip\zip_close(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip-архивный файл. |
-| `filenames` | `c.lmx_archives_kuba_zip_readonly_char_59dff5457b` | входные файлы. |
+| `zipname` | `const_char_ptr` | zip-архивный файл. |
+| `filenames` | `const_char_ptr_array_parameter` | входные файлы. |
 | `len` | `size_t` | : количество входных файлов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_create ( const char * zipname , const char * filenames [ ] , size_t len )
@@ -73,7 +75,7 @@ extern ZIP_EXPORT int zip_create ( const char * zipname , const char * filenames
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_create`](../archive.lm2#L349):**
+**Форма вызова [`zip_create`](../archive.lm2#L295):**
 
 ```lm2
 archive\kuba_zip\zip_create(input_zipname input_filenames input_len)
@@ -91,7 +93,7 @@ archive\kuba_zip\zip_create(input_zipname input_filenames input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
 
 ```c
 extern ZIP_EXPORT void zip_cstream_close ( struct zip_t * zip )
@@ -99,9 +101,9 @@ extern ZIP_EXPORT void zip_cstream_close ( struct zip_t * zip )
 
 Закрывает zip-архив, освобождает ресурсы — всегда финализируйте. Эта function является псевдонимом function zip_close.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`zip_cstream_close`](../archive.lm2#L315):**
+**Форма вызова [`zip_cstream_close`](../archive.lm2#L836):**
 
 ```lm2
 archive\kuba_zip\zip_cstream_close(input_zip)
@@ -119,9 +121,11 @@ archive\kuba_zip\zip_cstream_close(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.FILE` | C FILE stream. |
+| `stream` | `@FILE` | C FILE stream. |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам. Этот режим должен быть эквивалентен режиму, предоставляемому при открытии файла. - 'r': открывает файл для чтения/извлечения (файл должен существовать). - 'w': создает пустой файл для записи. - 'a': добавляется к существующему архиву. |
+
+**Тип результата LMX:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_cstream_open ( FILE * stream , int level , char mode )
@@ -131,7 +135,7 @@ extern ZIP_EXPORT struct zip_t * zip_cstream_open ( FILE * stream , int level , 
 
 **Результат:** обработчик zip-архива или NULL при ошибке
 
-**Форма вызова [`zip_cstream_open`](../archive.lm2#L742):**
+**Форма вызова [`zip_cstream_open`](../archive.lm2#L490):**
 
 ```lm2
 archive\kuba_zip\zip_cstream_open(input_stream input_level input_mode)
@@ -149,10 +153,12 @@ archive\kuba_zip\zip_cstream_open(input_stream input_level input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.FILE` | C FILE stream. |
+| `stream` | `@FILE` | C FILE stream. |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам. - 'r': открывает файл для чтения/извлечения (файл должен существовать). - 'w': создает пустой файл для записи. - 'a': добавляется к существующему архиву. |
 | `errnum` | `@int` | 0 в случае успеха, отрицательное число (< 0) в случае ошибки. |
+
+**Тип результата LMX:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_cstream_openwitherror ( FILE * stream , int level , char mode , int * errnum )
@@ -162,7 +168,7 @@ extern ZIP_EXPORT struct zip_t * zip_cstream_openwitherror ( FILE * stream , int
 
 **Результат:** обработчик zip-архива или NULL при ошибке
 
-**Форма вызова [`zip_cstream_openwitherror`](../archive.lm2#L762):**
+**Форма вызова [`zip_cstream_openwitherror`](../archive.lm2#L510):**
 
 ```lm2
 archive\kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode input_errnum)
@@ -180,9 +186,11 @@ archive\kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
-| `entries` | `c.lmx_archives_kuba_zip_char_const_cff3b202eb` | array записей zip-архива, которые необходимо удалить. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+| `entries` | `char_ptr_const_array_parameter` | array записей zip-архива, которые необходимо удалить. |
 | `len` | `size_t` | количество записей, подлежащих удалению. |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entries_delete ( struct zip_t * zip , char * const entries [ ] , size_t len )
@@ -192,7 +200,7 @@ extern ZIP_EXPORT ssize_t zip_entries_delete ( struct zip_t * zip , char * const
 
 **Результат:** количество удаленных записей или отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_entries_delete`](../archive.lm2#L541):**
+**Форма вызова [`zip_entries_delete`](../archive.lm2#L526):**
 
 ```lm2
 archive\kuba_zip\zip_entries_delete(input_zip input_entries input_len)
@@ -210,9 +218,11 @@ archive\kuba_zip\zip_entries_delete(input_zip input_entries input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
-| `entries` | `c.lmx_archives_kuba_zip_size_t_2eed2dac93` | array index записей zip-архива, которые необходимо удалить. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+| `entries` | `size_t_array_parameter` | array index записей zip-архива, которые необходимо удалить. |
 | `len` | `size_t` | количество записей, подлежащих удалению. |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entries_deletebyindex ( struct zip_t * zip , size_t entries [ ] , size_t len )
@@ -222,7 +232,7 @@ extern ZIP_EXPORT ssize_t zip_entries_deletebyindex ( struct zip_t * zip , size_
 
 **Результат:** количество удаленных записей или отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_entries_deletebyindex`](../archive.lm2#L633):**
+**Форма вызова [`zip_entries_deletebyindex`](../archive.lm2#L672):**
 
 ```lm2
 archive\kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
@@ -240,7 +250,9 @@ archive\kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entries_total ( struct zip_t * zip )
@@ -270,7 +282,7 @@ static int list_archive(struct zip_t *zip, char *const *entries, int nentries) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_entries_total`](../archive.lm2#L250):**
+**Форма вызова [`zip_entries_total`](../archive.lm2#L763):**
 
 ```lm2
 archive\kuba_zip\zip_entries_total(input_zip)
@@ -288,7 +300,9 @@ archive\kuba_zip\zip_entries_total(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_close ( struct zip_t * zip )
@@ -318,7 +332,7 @@ extern ZIP_EXPORT int zip_entry_close ( struct zip_t * zip )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_entry_close`](../archive.lm2#L268):**
+**Форма вызова [`zip_entry_close`](../archive.lm2#L731):**
 
 ```lm2
 archive\kuba_zip\zip_entry_close(input_zip)
@@ -336,7 +350,9 @@ archive\kuba_zip\zip_entry_close(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+
+**Тип результата LMX:** `ulonglong`.
 
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_comp_size ( struct zip_t * zip )
@@ -366,7 +382,7 @@ printf(" %11s", sbuf);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_entry_comp_size`](../archive.lm2#L210):**
+**Форма вызова [`zip_entry_comp_size`](../archive.lm2#L792):**
 
 ```lm2
 archive\kuba_zip\zip_entry_comp_size(input_zip)
@@ -384,7 +400,9 @@ archive\kuba_zip\zip_entry_comp_size(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 extern ZIP_EXPORT unsigned int zip_entry_crc32 ( struct zip_t * zip )
@@ -414,7 +432,7 @@ printf(" %08x", crc);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_entry_crc32`](../archive.lm2#L300):**
+**Форма вызова [`zip_entry_crc32`](../archive.lm2#L781):**
 
 ```lm2
 archive\kuba_zip\zip_entry_crc32(input_zip)
@@ -432,7 +450,9 @@ archive\kuba_zip\zip_entry_crc32(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+
+**Тип результата LMX:** `ulonglong`.
 
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_dir_offset ( struct zip_t * zip )
@@ -442,7 +462,7 @@ extern ZIP_EXPORT unsigned long long zip_entry_dir_offset ( struct zip_t * zip )
 
 **Результат:** offset в byte.
 
-**Форма вызова [`zip_entry_dir_offset`](../archive.lm2#L217):**
+**Форма вызова [`zip_entry_dir_offset`](../archive.lm2#L799):**
 
 ```lm2
 archive\kuba_zip\zip_entry_dir_offset(input_zip)
@@ -460,9 +480,11 @@ archive\kuba_zip\zip_entry_dir_offset(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
-| `on_extract` | `c.lmx_archives_kuba_zip_size_t_void_arg_uint64_t_offset_readonly_void_da_9b842f1337` | callback. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+| `on_extract` | `zip_entry_extract_on_extract_callback` | callback. |
 | `arg` | `@` | непрозрачный pointer (необязательный argument, который можно передать callback on_extract) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_extract ( struct zip_t * zip , size_t ( * on_extract ) ( void * arg , uint64_t offset , const void * data , size_t size ) , void * arg )
@@ -472,7 +494,7 @@ extern ZIP_EXPORT int zip_entry_extract ( struct zip_t * zip , size_t ( * on_ext
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_entry_extract`](../archive.lm2#L601):**
+**Форма вызова [`zip_entry_extract`](../archive.lm2#L708):**
 
 ```lm2
 archive\kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
@@ -490,8 +512,10 @@ archive\kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
-| `filename` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | выходной файл. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+| `filename` | `const_char_ptr` | выходной файл. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_fread ( struct zip_t * zip , const char * filename )
@@ -521,7 +545,7 @@ unsigned long long sz = zip_entry_size(zip);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_entry_fread`](../archive.lm2#L576):**
+**Форма вызова [`zip_entry_fread`](../archive.lm2#L561):**
 
 ```lm2
 archive\kuba_zip\zip_entry_fread(input_zip input_filename)
@@ -539,8 +563,10 @@ archive\kuba_zip\zip_entry_fread(input_zip input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
-| `filename` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | входной файл. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+| `filename` | `const_char_ptr` | входной файл. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_fwrite ( struct zip_t * zip , const char * filename )
@@ -570,7 +596,7 @@ zip_entry_close(zip);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_entry_fwrite`](../archive.lm2#L584):**
+**Форма вызова [`zip_entry_fwrite`](../archive.lm2#L569):**
 
 ```lm2
 archive\kuba_zip\zip_entry_fwrite(input_zip input_filename)
@@ -588,7 +614,9 @@ archive\kuba_zip\zip_entry_fwrite(input_zip input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+
+**Тип результата LMX:** `ulonglong`.
 
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_header_offset ( struct zip_t * zip )
@@ -598,7 +626,7 @@ extern ZIP_EXPORT unsigned long long zip_entry_header_offset ( struct zip_t * zi
 
 **Результат:** offset локального файла заголовка записи в byte.
 
-**Форма вызова [`zip_entry_header_offset`](../archive.lm2#L224):**
+**Форма вызова [`zip_entry_header_offset`](../archive.lm2#L806):**
 
 ```lm2
 archive\kuba_zip\zip_entry_header_offset(input_zip)
@@ -616,7 +644,9 @@ archive\kuba_zip\zip_entry_header_offset(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entry_index ( struct zip_t * zip )
@@ -626,7 +656,7 @@ extern ZIP_EXPORT ssize_t zip_entry_index ( struct zip_t * zip )
 
 **Результат:** index успеха, отрицательное число (< 0) — ошибка.
 
-**Форма вызова [`zip_entry_index`](../archive.lm2#L257):**
+**Форма вызова [`zip_entry_index`](../archive.lm2#L770):**
 
 ```lm2
 archive\kuba_zip\zip_entry_index(input_zip)
@@ -644,7 +674,9 @@ archive\kuba_zip\zip_entry_index(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_isdir ( struct zip_t * zip )
@@ -674,7 +706,7 @@ printf("  %s%s\n", name, isdir ? "/" : "");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_entry_isdir`](../archive.lm2#L275):**
+**Форма вызова [`zip_entry_isdir`](../archive.lm2#L738):**
 
 ```lm2
 archive\kuba_zip\zip_entry_isdir(input_zip)
@@ -692,7 +724,9 @@ archive\kuba_zip\zip_entry_isdir(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_issymlink ( struct zip_t * zip )
@@ -702,7 +736,7 @@ extern ZIP_EXPORT int zip_entry_issymlink ( struct zip_t * zip )
 
 **Результат:** код возврата - 1 (истина), 0 (ложь), отрицательное число (< 0) при ошибке.
 
-**Форма вызова [`zip_entry_issymlink`](../archive.lm2#L282):**
+**Форма вызова [`zip_entry_issymlink`](../archive.lm2#L745):**
 
 ```lm2
 archive\kuba_zip\zip_entry_issymlink(input_zip)
@@ -720,7 +754,9 @@ archive\kuba_zip\zip_entry_issymlink(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | : обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | : обработчик zip-архива. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern ZIP_EXPORT const char * zip_entry_name ( struct zip_t * zip )
@@ -754,7 +790,7 @@ for (i = 0; i < total; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_entry_name`](../archive.lm2#L199):**
+**Форма вызова [`zip_entry_name`](../archive.lm2#L720):**
 
 ```lm2
 archive\kuba_zip\zip_entry_name(input_zip)
@@ -772,9 +808,11 @@ archive\kuba_zip\zip_entry_name(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
 | `buf` | `@` | предварительно выделенный output buffer. |
 | `bufsize` | `size_t` | размер output buffer (в byte). |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entry_noallocread ( struct zip_t * zip , void * buf , size_t bufsize )
@@ -789,7 +827,7 @@ extern ZIP_EXPORT ssize_t zip_entry_noallocread ( struct zip_t * zip , void * bu
 function zip_entry_size (возвращает несжатый размер текущей записи) может быть полезна для оценки необходимого размера buffer.
 Для больших записей используйте function zip_entry_extract.
 
-**Форма вызова [`zip_entry_noallocread`](../archive.lm2#L650):**
+**Форма вызова [`zip_entry_noallocread`](../archive.lm2#L602):**
 
 ```lm2
 archive\kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
@@ -807,10 +845,12 @@ archive\kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
 | `offset` | `size_t` | offset записи (в byte). |
 | `size` | `size_t` | запрошенное количество byte (в byte). |
 | `buf` | `@` | предварительно выделенный output buffer. |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entry_noallocreadwithoffset ( struct zip_t * zip , size_t offset , size_t size , void * buf )
@@ -824,7 +864,7 @@ extern ZIP_EXPORT ssize_t zip_entry_noallocreadwithoffset ( struct zip_t * zip ,
 примечание: API-интерфейс iterator использует выделение для создания своего состояния
 примечание: каждый вызов будет повторяться с начала записи
 
-**Форма вызова [`zip_entry_noallocreadwithoffset`](../archive.lm2#L723):**
+**Форма вызова [`zip_entry_noallocreadwithoffset`](../archive.lm2#L691):**
 
 ```lm2
 archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
@@ -842,8 +882,10 @@ archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_si
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
-| `entryname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | имя записи в локальном словаре. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+| `entryname` | `const_char_ptr` | имя записи в локальном словаре. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_open ( struct zip_t * zip , const char * entryname )
@@ -875,7 +917,7 @@ for (i = file_start; i < argc; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_entry_open`](../archive.lm2#L555):**
+**Форма вызова [`zip_entry_open`](../archive.lm2#L540):**
 
 ```lm2
 archive\kuba_zip\zip_entry_open(input_zip input_entryname)
@@ -893,8 +935,10 @@ archive\kuba_zip\zip_entry_open(input_zip input_entryname)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
 | `index` | `size_t` | index в локальном словаре. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_openbyindex ( struct zip_t * zip , size_t index )
@@ -926,7 +970,7 @@ for (i = 0; i < total; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_entry_openbyindex`](../archive.lm2#L704):**
+**Форма вызова [`zip_entry_openbyindex`](../archive.lm2#L656):**
 
 ```lm2
 archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
@@ -944,8 +988,10 @@ archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
-| `entryname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | имя записи в локальном словаре (с учетом регистра). |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+| `entryname` | `const_char_ptr` | имя записи в локальном словаре (с учетом регистра). |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_opencasesensitive ( struct zip_t * zip , const char * entryname )
@@ -957,7 +1003,7 @@ extern ZIP_EXPORT int zip_entry_opencasesensitive ( struct zip_t * zip , const c
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_entry_opencasesensitive`](../archive.lm2#L563):**
+**Форма вызова [`zip_entry_opencasesensitive`](../archive.lm2#L548):**
 
 ```lm2
 archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
@@ -975,9 +1021,11 @@ archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
 | `buf` | `@@` | output buffer. |
 | `bufsize` | `@size_t` | размер output buffer (в byte). |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entry_read ( struct zip_t * zip , void * * buf , size_t * bufsize )
@@ -1013,7 +1061,7 @@ if (password) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_entry_read`](../archive.lm2#L681):**
+**Форма вызова [`zip_entry_read`](../archive.lm2#L619):**
 
 ```lm2
 archive\kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
@@ -1031,7 +1079,9 @@ archive\kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+
+**Тип результата LMX:** `ulonglong`.
 
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_size ( struct zip_t * zip )
@@ -1061,7 +1111,7 @@ size_human(comp, sbuf, sizeof(sbuf));
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_entry_size`](../archive.lm2#L232):**
+**Форма вызова [`zip_entry_size`](../archive.lm2#L814):**
 
 ```lm2
 archive\kuba_zip\zip_entry_size(input_zip)
@@ -1079,7 +1129,9 @@ archive\kuba_zip\zip_entry_size(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+
+**Тип результата LMX:** `ulonglong`.
 
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_uncomp_size ( struct zip_t * zip )
@@ -1089,7 +1141,7 @@ extern ZIP_EXPORT unsigned long long zip_entry_uncomp_size ( struct zip_t * zip 
 
 **Результат:** несжатый размер в byte.
 
-**Форма вызова [`zip_entry_uncomp_size`](../archive.lm2#L239):**
+**Форма вызова [`zip_entry_uncomp_size`](../archive.lm2#L821):**
 
 ```lm2
 archive\kuba_zip\zip_entry_uncomp_size(input_zip)
@@ -1107,9 +1159,11 @@ archive\kuba_zip\zip_entry_uncomp_size(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
-| `buf` | `c.lmx_archives_kuba_zip_readonly_void_8e87888ee3` | input buffer. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+| `buf` | `const_void_ptr` | input buffer. |
 | `bufsize` | `size_t` | размер input buffer (в byte). |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_write ( struct zip_t * zip , const void * buf , size_t bufsize )
@@ -1119,7 +1173,7 @@ extern ZIP_EXPORT int zip_entry_write ( struct zip_t * zip , const void * buf , 
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_entry_write`](../archive.lm2#L617):**
+**Форма вызова [`zip_entry_write`](../archive.lm2#L585):**
 
 ```lm2
 archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
@@ -1137,10 +1191,12 @@ archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip-архивный файл. |
-| `dir` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | выходной каталог. |
-| `on_extract_entry` | `c.lmx_archives_kuba_zip_int_readonly_char_filename_void_arg_937e04780c` | при callback извлечения. |
+| `zipname` | `const_char_ptr` | zip-архивный файл. |
+| `dir` | `const_char_ptr` | выходной каталог. |
+| `on_extract_entry` | `zip_extract_on_extract_entry_callback` | при callback извлечения. |
 | `arg` | `@` | непрозрачный pointer. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_extract ( const char * zipname , const char * dir , int ( * on_extract_entry ) ( const char * filename , void * arg ) , void * arg )
@@ -1153,7 +1209,7 @@ extern ZIP_EXPORT int zip_extract ( const char * zipname , const char * dir , in
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_extract`](../archive.lm2#L367):**
+**Форма вызова [`zip_extract`](../archive.lm2#L313):**
 
 ```lm2
 archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
@@ -1171,7 +1227,9 @@ archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_is64 ( struct zip_t * zip )
@@ -1181,7 +1239,7 @@ extern ZIP_EXPORT int zip_is64 ( struct zip_t * zip )
 
 **Результат:** код возврата - 1 (истина), 0 (ложь), отрицательное число (< 0) при ошибке.
 
-**Форма вызова [`zip_is64`](../archive.lm2#L289):**
+**Форма вызова [`zip_is64`](../archive.lm2#L752):**
 
 ```lm2
 archive\kuba_zip\zip_is64(input_zip)
@@ -1199,8 +1257,10 @@ archive\kuba_zip\zip_is64(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
-| `offset` | `@c.uint64_t` | offset заголовка почтового индекса. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
+| `offset` | `@uint64_t` | offset заголовка почтового индекса. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_offset ( struct zip_t * zip , uint64_t * offset )
@@ -1210,7 +1270,7 @@ extern ZIP_EXPORT int zip_offset ( struct zip_t * zip , uint64_t * offset )
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_offset`](../archive.lm2#L664):**
+**Форма вызова [`zip_offset`](../archive.lm2#L642):**
 
 ```lm2
 archive\kuba_zip\zip_offset(input_zip input_offset)
@@ -1228,9 +1288,11 @@ archive\kuba_zip\zip_offset(input_zip input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | имя файла zip-архива. |
+| `zipname` | `const_char_ptr` | имя файла zip-архива. |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам. - 'r': открывает файл для чтения/извлечения (файл должен существовать). - 'w': создает пустой файл для записи. - 'a': добавляется к существующему архиву. |
+
+**Тип результата LMX:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_open ( const char * zipname , int level , char mode )
@@ -1260,7 +1322,7 @@ printf("Archive:  %s\n", archive);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_open`](../archive.lm2#L384):**
+**Форма вызова [`zip_open`](../archive.lm2#L330):**
 
 ```lm2
 archive\kuba_zip\zip_open(input_zipname input_level input_mode)
@@ -1278,10 +1340,12 @@ archive\kuba_zip\zip_open(input_zipname input_level input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | имя файла zip-архива. |
+| `zipname` | `const_char_ptr` | имя файла zip-архива. |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам ('r', 'w', 'a'). |
-| `password` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | пароль для шифрования (запись) или дешифрования (чтение). Передайте NULL, чтобы не использовать шифрование. |
+| `password` | `const_char_ptr` | пароль для шифрования (запись) или дешифрования (чтение). Передайте NULL, чтобы не использовать шифрование. |
+
+**Тип результата LMX:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_open_with_password ( const char * zipname , int level , char mode , const char * password )
@@ -1311,7 +1375,7 @@ if (!zip) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_open_with_password`](../archive.lm2#L424):**
+**Форма вызова [`zip_open_with_password`](../archive.lm2#L349):**
 
 ```lm2
 archive\kuba_zip\zip_open_with_password(input_zipname input_level input_mode input_password)
@@ -1329,11 +1393,13 @@ archive\kuba_zip\zip_open_with_password(input_zipname input_level input_mode inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | имя файла zip-архива. |
+| `zipname` | `const_char_ptr` | имя файла zip-архива. |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам ('r', 'w', 'a'). |
-| `password` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | пароль для шифрования (запись) или дешифрования (чтение). Передайте NULL, чтобы не использовать шифрование. |
+| `password` | `const_char_ptr` | пароль для шифрования (запись) или дешифрования (чтение). Передайте NULL, чтобы не использовать шифрование. |
 | `errnum` | `@int` | 0 в случае успеха, отрицательное число (< 0) в случае ошибки. |
+
+**Тип результата LMX:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_open_with_password_and_error ( const char * zipname , int level , char mode , const char * password , int * errnum )
@@ -1363,7 +1429,7 @@ if (!zip) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_open_with_password_and_error`](../archive.lm2#L405):**
+**Форма вызова [`zip_open_with_password_and_error`](../archive.lm2#L370):**
 
 ```lm2
 archive\kuba_zip\zip_open_with_password_and_error(input_zipname input_level input_mode input_password input_errnum)
@@ -1381,10 +1447,12 @@ archive\kuba_zip\zip_open_with_password_and_error(input_zipname input_level inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | имя файла zip-архива. |
+| `zipname` | `const_char_ptr` | имя файла zip-архива. |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам. - 'r': открывает файл для чтения/извлечения (файл должен существовать). - 'w': создает пустой файл для записи. - 'a': добавляется к существующему архиву. |
 | `errnum` | `@int` | 0 в случае успеха, отрицательное число (< 0) в случае ошибки. |
+
+**Тип результата LMX:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_openwitherror ( const char * zipname , int level , char mode , int * errnum )
@@ -1414,7 +1482,7 @@ if (!zip) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_openwitherror`](../archive.lm2#L443):**
+**Форма вызова [`zip_openwitherror`](../archive.lm2#L389):**
 
 ```lm2
 archive\kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_errnum)
@@ -1432,7 +1500,7 @@ archive\kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_er
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
 
 ```c
 extern ZIP_EXPORT void zip_stream_close ( struct zip_t * zip )
@@ -1440,9 +1508,9 @@ extern ZIP_EXPORT void zip_stream_close ( struct zip_t * zip )
 
 Закрытие zip-архива освобождает ресурсы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`zip_stream_close`](../archive.lm2#L321):**
+**Форма вызова [`zip_stream_close`](../archive.lm2#L842):**
 
 ```lm2
 archive\kuba_zip\zip_stream_close(input_zip)
@@ -1460,9 +1528,11 @@ archive\kuba_zip\zip_stream_close(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | обработчик zip-архива. |
+| `zip` | `@struct_zip_t` | обработчик zip-архива. |
 | `buf` | `@@` | output buffer. Пользователь должен освободить buf. |
 | `bufsize` | `@size_t` | размер output buffer (в byte). |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_stream_copy ( struct zip_t * zip , void * * buf , size_t * bufsize )
@@ -1472,7 +1542,7 @@ extern ZIP_EXPORT ssize_t zip_stream_copy ( struct zip_t * zip , void * * buf , 
 
 **Результат:** размер копии
 
-**Форма вызова [`zip_stream_copy`](../archive.lm2#L690):**
+**Форма вызова [`zip_stream_copy`](../archive.lm2#L628):**
 
 ```lm2
 archive\kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
@@ -1490,11 +1560,13 @@ archive\kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | stream zip-архива. |
+| `stream` | `const_char_ptr` | stream zip-архива. |
 | `size` | `size_t` | размер stream. |
-| `dir` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | выходной каталог. |
-| `on_extract` | `c.lmx_archives_kuba_zip_int_readonly_char_filename_void_arg_937e04780c` | при callback извлечения. |
+| `dir` | `const_char_ptr` | выходной каталог. |
+| `on_extract` | `zip_stream_extract_on_extract_callback` | при callback извлечения. |
 | `arg` | `@` | непрозрачный pointer. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_stream_extract ( const char * stream , size_t size , const char * dir , int ( * on_extract ) ( const char * filename , void * arg ) , void * arg )
@@ -1507,7 +1579,7 @@ extern ZIP_EXPORT int zip_stream_extract ( const char * stream , size_t size , c
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_stream_extract`](../archive.lm2#L463):**
+**Форма вызова [`zip_stream_extract`](../archive.lm2#L409):**
 
 ```lm2
 archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
@@ -1525,10 +1597,12 @@ archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_e
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | stream zip-архива. |
+| `stream` | `const_char_ptr` | stream zip-архива. |
 | `size` | `size_t` | размер stream. |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам. - 'r': открывает файл для чтения/извлечения (файл должен существовать). - 'w': создает пустой файл для записи. - 'd': удаляет записи из существующего архива. Вызывающая сторона сохраняет право собственности на buffer stream. Используйте zip_stream_copy() для получения измененного архива. |
+
+**Тип результата LMX:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_stream_open ( const char * stream , size_t size , int level , char mode )
@@ -1538,7 +1612,7 @@ extern ZIP_EXPORT struct zip_t * zip_stream_open ( const char * stream , size_t 
 
 **Результат:** обработчик zip-архива или NULL при ошибке
 
-**Форма вызова [`zip_stream_open`](../archive.lm2#L503):**
+**Форма вызова [`zip_stream_open`](../archive.lm2#L429):**
 
 ```lm2
 archive\kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
@@ -1556,11 +1630,13 @@ archive\kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | stream zip-архива. |
+| `stream` | `const_char_ptr` | stream zip-архива. |
 | `size` | `size_t` | размер stream. |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам ('r', 'w', 'd'). |
-| `password` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | пароль для шифрования/дешифрования. Передайте NULL, если нет. |
+| `password` | `const_char_ptr` | пароль для шифрования/дешифрования. Передайте NULL, если нет. |
+
+**Тип результата LMX:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_stream_open_with_password ( const char * stream , size_t size , int level , char mode , const char * password )
@@ -1570,7 +1646,7 @@ extern ZIP_EXPORT struct zip_t * zip_stream_open_with_password ( const char * st
 
 **Результат:** обработчик zip-архива или NULL при ошибке
 
-**Форма вызова [`zip_stream_open_with_password`](../archive.lm2#L483):**
+**Форма вызова [`zip_stream_open_with_password`](../archive.lm2#L449):**
 
 ```lm2
 archive\kuba_zip\zip_stream_open_with_password(input_stream input_size input_level input_mode input_password)
@@ -1588,11 +1664,13 @@ archive\kuba_zip\zip_stream_open_with_password(input_stream input_size input_lev
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | stream zip-архива. |
+| `stream` | `const_char_ptr` | stream zip-архива. |
 | `size` | `size_t` | размер stream.* |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам. - 'r': открывает файл для чтения/извлечения (файл должен существовать). - 'w': создает пустой файл для записи. - 'd': удаляет записи из существующего архива. Вызывающая сторона сохраняет право собственности на buffer stream. Используйте zip_stream_copy() для получения измененного архива. |
 | `errnum` | `@int` | 0 в случае успеха, отрицательное число (< 0) в случае ошибки. |
+
+**Тип результата LMX:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_stream_openwitherror ( const char * stream , size_t size , int level , char mode , int * errnum )
@@ -1602,7 +1680,7 @@ extern ZIP_EXPORT struct zip_t * zip_stream_openwitherror ( const char * stream 
 
 **Результат:** обработчик zip-архива или NULL при ошибке
 
-**Форма вызова [`zip_stream_openwitherror`](../archive.lm2#L525):**
+**Форма вызова [`zip_stream_openwitherror`](../archive.lm2#L471):**
 
 ```lm2
 archive\kuba_zip\zip_stream_openwitherror(input_stream input_size input_level input_mode input_errnum)
@@ -1621,6 +1699,8 @@ archive\kuba_zip\zip_stream_openwitherror(input_stream input_size input_level in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `errnum` | `int` | номер ошибки |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern ZIP_EXPORT const char * zip_strerror ( int errnum )
@@ -1650,7 +1730,7 @@ for (i = file_start; i < argc; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-**Форма вызова [`zip_strerror`](../archive.lm2#L333):**
+**Форма вызова [`zip_strerror`](../archive.lm2#L279):**
 
 ```lm2
 archive\kuba_zip\zip_strerror(input_errnum)

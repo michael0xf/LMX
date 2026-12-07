@@ -13,7 +13,7 @@ Layout divides available space into rows, columns and nested containers. Set siz
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
 | microui | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L9) | Build immediate-mode UI command lists with explicit context and rectangle state. |
-| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L816) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
+| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L916) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
 
 <a id="purpose-layout"></a>
 ## Layout and sizing
@@ -33,9 +33,9 @@ Layout rules distribute available space among subsequent widgets.
 | `vec`, `pos`, `size` | The input vector for local/screen-coordinate conversion, or a named window’s new position/size. |
 | `arg1` (`b`), `arg2` (`r`) | Nk_push_scissor appends clipping rectangle r to command buffer b. |
 
-- [`ui\mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L170)
+- [`ui\mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L137)
 
-  **Call shape [`mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L170):**
+  **Call shape [`mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L137):**
 
   ```lm2
   ui\microui\mu_begin_panel_ex(input_ctx input_name input_opt)
@@ -47,9 +47,9 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_ec41f61be4d8bbee).
 
-- [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L667)
+- [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L767)
 
-  **Call shape [`mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L667):**
+  **Call shape [`mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L767):**
 
   ```lm2
   ui\microui\mu_end_panel(input_ctx)
@@ -61,9 +61,9 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_534a833699627fa8).
 
-- [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L692)
+- [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L792)
 
-  **Call shape [`mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L692):**
+  **Call shape [`mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L792):**
 
   ```lm2
   ui\microui\mu_layout_begin_column(input_ctx)
@@ -75,9 +75,9 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d64874a26056620f).
 
-- [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L697)
+- [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L797)
 
-  **Call shape [`mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L697):**
+  **Call shape [`mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L797):**
 
   ```lm2
   ui\microui\mu_layout_end_column(input_ctx)
@@ -89,9 +89,9 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_69e944b2876d0f5c).
 
-- [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L371)
+- [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L237)
 
-  **Call shape [`mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L371):**
+  **Call shape [`mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L237):**
 
   ```lm2
   ui\microui\mu_layout_height(input_ctx input_height)
@@ -103,9 +103,9 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_fa663b6afbd37dc8).
 
-- [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L640)
+- [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L740)
 
-  **Call shape [`mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L640):**
+  **Call shape [`mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L740):**
 
   ```lm2
   ui\microui\mu_layout_next(input_ctx)
@@ -117,9 +117,9 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_9de6aa3e7a91dd8d).
 
-- [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L412)
+- [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L278)
 
-  **Call shape [`mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L412):**
+  **Call shape [`mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L278):**
 
   ```lm2
   ui\microui\mu_layout_row(input_ctx input_items input_widths input_height)
@@ -131,9 +131,9 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d0157644497f8dfb).
 
-- [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L360)
+- [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L467)
 
-  **Call shape [`mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L360):**
+  **Call shape [`mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L467):**
 
   ```lm2
   ui\microui\mu_layout_set_next(input_ctx input_r input_relative)
@@ -145,9 +145,9 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_dcddca99f811ef86).
 
-- [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L397)
+- [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L263)
 
-  **Call shape [`mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L397):**
+  **Call shape [`mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L263):**
 
   ```lm2
   ui\microui\mu_layout_width(input_ctx input_width)
@@ -159,13 +159,13 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_bbe8a353d1a86430).
 
-- [`ui\nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L2376)
+- [`ui\nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L2213)
 
   Utility functions to calculate window ratio from pixel size
 
   **Result:** `nk_rect` with both position and size of the next row
 
-  **Call shape [`nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L2376):**
+  **Call shape [`nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L2213):**
 
   ```lm2
   ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
@@ -177,11 +177,11 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c93a3845fd63d1c1).
 
-- [`ui\nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L1512)
+- [`ui\nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L8869)
 
   Reset the currently used minimum row height back to `font_height + text_padding + padding` ```c void nk_layout_reset_min_row_height(struct nk_context*); ```
 
-  **Call shape [`nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L1512):**
+  **Call shape [`nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L8869):**
 
   ```lm2
   ui\nuklear\nk_layout_reset_min_row_height(input_arg1)
@@ -193,7 +193,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0dc5b9531e1e6563).
 
-- [`ui\nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L5266)
+- [`ui\nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L5280)
 
   Specifies row columns in array as either window ratio or size
 
@@ -217,7 +217,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L5266):**
+  **Call shape [`nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L5280):**
 
   ```lm2
   ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
@@ -229,7 +229,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8c322fbaed76900a).
 
-- [`ui\nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4188)
+- [`ui\nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L5260)
 
   Starts a new dynamic or fixed row with given height and columns.
 
@@ -253,7 +253,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4188):**
+  **Call shape [`nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L5260):**
 
   ```lm2
   ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
@@ -265,7 +265,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_64c50adda544caa5).
 
-- [`ui\nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L6452)
+- [`ui\nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5865)
 
   Sets current row layout to share horizontal space between @cols number of widgets evenly. Once called all subsequent widget calls greater than @cols will allocate a new row with same layout.
 
@@ -289,7 +289,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L6452):**
+  **Call shape [`nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5865):**
 
   ```lm2
   ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
@@ -301,7 +301,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9ab58dae79083606).
 
-- [`ui\nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L1518)
+- [`ui\nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L8876)
 
   Finished previously started row
 
@@ -325,7 +325,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L1518):**
+  **Call shape [`nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L8876):**
 
   ```lm2
   ui\nuklear\nk_layout_row_end(input_arg1)
@@ -337,7 +337,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_483b2ca832fbd497).
 
-- [`ui\nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L6366)
+- [`ui\nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L5774)
 
   Specifies either window ratio or width of a single column
 
@@ -361,7 +361,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L6366):**
+  **Call shape [`nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L5774):**
 
   ```lm2
   ui\nuklear\nk_layout_row_push(input_arg1 input_value)
@@ -373,7 +373,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e924f453a39a8dcf).
 
-- [`ui\nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L6470)
+- [`ui\nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L5883)
 
   Sets current row layout to fill @cols number of widgets in row with same @item_width horizontal size. Once called all subsequent widget calls greater than @cols will allocate a new row with same layout.
 
@@ -397,7 +397,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L6470):**
+  **Call shape [`nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L5883):**
 
   ```lm2
   ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
@@ -409,7 +409,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d61d31e1c212e3d2).
 
-- [`ui\nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L6354)
+- [`ui\nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L5761)
 
   # # nk_layout_row_template_begin Begins the row template declaration ```c void nk_layout_row_template_begin(struct nk_context*, float row_height); ```
 
@@ -433,7 +433,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L6354):**
+  **Call shape [`nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L5761):**
 
   ```lm2
   ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
@@ -445,7 +445,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_aedf8f97e4515b68).
 
-- [`ui\nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L1525)
+- [`ui\nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L8884)
 
   # # nk_layout_row_template_end Marks the end of the row template ```c void nk_layout_row_template_end(struct nk_context*); ```
 
@@ -469,7 +469,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L1525):**
+  **Call shape [`nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L8884):**
 
   ```lm2
   ui\nuklear\nk_layout_row_template_end(input_arg1)
@@ -481,7 +481,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f38025e5bebf887d).
 
-- [`ui\nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L1532)
+- [`ui\nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L8892)
 
   # # nk_layout_row_template_push_dynamic Adds a dynamic column that dynamically grows and can go to zero if not enough space ```c void nk_layout_row_template_push_dynamic(struct nk_context*); ```
 
@@ -505,7 +505,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L1532):**
+  **Call shape [`nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L8892):**
 
   ```lm2
   ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
@@ -517,7 +517,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_96d583d0b18f9b8a).
 
-- [`ui\nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L6389)
+- [`ui\nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L5799)
 
   # # nk_layout_row_template_push_static Adds a static column that does not grow and will always have the same size ```c void nk_layout_row_template_push_static(struct nk_context*, float width); ```
 
@@ -541,7 +541,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L6389):**
+  **Call shape [`nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L5799):**
 
   ```lm2
   ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
@@ -553,7 +553,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5e47731525dc6e69).
 
-- [`ui\nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L6342)
+- [`ui\nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L5748)
 
   # # nk_layout_row_template_push_variable Adds a variable column that dynamically grows but does not shrink below specified pixel width ```c void nk_layout_row_template_push_variable(struct nk_context*, float min_width); ```
 
@@ -577,7 +577,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L6342):**
+  **Call shape [`nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L5748):**
 
   ```lm2
   ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
@@ -589,11 +589,11 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4a052d8a50d0914a).
 
-- [`ui\nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L6330)
+- [`ui\nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5735)
 
   Sets the currently used minimum row height.
 
-  **Call shape [`nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L6330):**
+  **Call shape [`nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5735):**
 
   ```lm2
   ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
@@ -605,7 +605,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2b39f40fca9905e4).
 
-- [`ui\nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4172)
+- [`ui\nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L5244)
 
   # # nk_layout_space_begin Begins a new layouting space that allows to specify each widgets position and size. ```c void nk_layout_space_begin(struct nk_context*, enum nk_layout_format, float height, int widget_count); ```
 
@@ -629,7 +629,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4172):**
+  **Call shape [`nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L5244):**
 
   ```lm2
   ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
@@ -641,7 +641,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f3ec732a44bcf670).
 
-- [`ui\nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1129)
+- [`ui\nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8559)
 
   # # nk_layout_space_bounds Utility function to calculate total space allocated for `nk_layout_space` ```c struct nk_rect nk_layout_space_bounds(struct nk_context*); ```
 
@@ -667,7 +667,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1129):**
+  **Call shape [`nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8559):**
 
   ```lm2
   ui\nuklear\nk_layout_space_bounds(input_ctx)
@@ -679,7 +679,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e36226d25a3be3ff).
 
-- [`ui\nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L1538)
+- [`ui\nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L8899)
 
   # # nk_layout_space_end Marks the end of the layout space ```c void nk_layout_space_end(struct nk_context*); ```
 
@@ -703,7 +703,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L1538):**
+  **Call shape [`nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L8899):**
 
   ```lm2
   ui\nuklear\nk_layout_space_end(input_arg1)
@@ -715,7 +715,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9371993d4c5c4296).
 
-- [`ui\nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L3798)
+- [`ui\nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L7155)
 
   # # nk_layout_space_push Pushes position and size of the next widget in own coordinate space either as pixel or ratio ```c void nk_layout_space_push(struct nk_context *ctx, struct nk_rect bounds); ```
 
@@ -739,7 +739,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L3798):**
+  **Call shape [`nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L7155):**
 
   ```lm2
   ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
@@ -751,13 +751,13 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a9695fa654c36aa6).
 
-- [`ui\nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2228)
+- [`ui\nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2354)
 
   # # nk_layout_space_to_local Converts vector from layout space into screen space ```c struct nk_vec2 nk_layout_space_to_local(struct nk_context*, struct nk_vec2); ```
 
   **Result:** transformed `nk_vec2` in layout space coordinates
 
-  **Call shape [`nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2228):**
+  **Call shape [`nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2354):**
 
   ```lm2
   ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
@@ -769,7 +769,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_337d25efc26bb5b1).
 
-- [`ui\nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2238)
+- [`ui\nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2364)
 
   # # nk_layout_space_to_screen Converts vector from nk_layout_space coordinate space into screen space ```c struct nk_vec2 nk_layout_space_to_screen(struct nk_context*, struct nk_vec2); ```
 
@@ -795,7 +795,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2238):**
+  **Call shape [`nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2364):**
 
   ```lm2
   ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
@@ -807,13 +807,13 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c5538d4193524ca5).
 
-- [`ui\nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1137)
+- [`ui\nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8567)
 
   Returns the width of the next row allocate by one of the layouting functions
 
   **Result:** `nk_rect` with both position and size of the next row
 
-  **Call shape [`nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1137):**
+  **Call shape [`nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8567):**
 
   ```lm2
   ui\nuklear\nk_layout_widget_bounds(input_ctx)
@@ -825,9 +825,9 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b92f234577a874cc).
 
-- [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2963)
+- [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L3220)
 
-  **Call shape [`nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2963):**
+  **Call shape [`nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L3220):**
 
   ```lm2
   ui\nuklear\nk_push_scissor(input_arg1 input_arg2)
@@ -835,15 +835,15 @@ Layout rules distribute available space among subsequent widgets.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4918](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4918)
+  Source: [nuklear.h:4918](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4918) · [nuklear.h:4888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4888)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f052dc2bc48cc29e).
 
-- [`ui\nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L1623)
+- [`ui\nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L8997)
 
   # # nk_spacer Spacer is a dummy widget that consumes space as usual but doesn't draw anything ```c void nk_spacer(struct nk_context* ); ```
 
-  **Call shape [`nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L1623):**
+  **Call shape [`nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L8997):**
 
   ```lm2
   ui\nuklear\nk_spacer(input_ctx)
@@ -855,7 +855,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ef408c5dbef63637).
 
-- [`ui\nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L6521)
+- [`ui\nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L5937)
 
   **Upstream usage excerpt:**
 
@@ -877,7 +877,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L6521):**
+  **Call shape [`nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L5937):**
 
   ```lm2
   ui\nuklear\nk_spacing(input_arg1 input_cols)
@@ -889,7 +889,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fe7314f11e816f4e).
 
-- [`ui\nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1055)
+- [`ui\nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8449)
 
   **Upstream usage excerpt:**
 
@@ -911,7 +911,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1055):**
+  **Call shape [`nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8449):**
 
   ```lm2
   ui\nuklear\nk_widget_bounds(input_arg1)
@@ -923,9 +923,9 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f82a5e7873553b85).
 
-- [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L1064)
+- [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L8459)
 
-  **Call shape [`nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L1064):**
+  **Call shape [`nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L8459):**
 
   ```lm2
   ui\nuklear\nk_widget_position(input_arg1)
@@ -933,13 +933,13 @@ Layout rules distribute available space among subsequent widgets.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3328](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3328)
+  Source: [nuklear.h:3328](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3328) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_38b1d80646c68ca9).
 
-- [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L1069)
+- [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L8465)
 
-  **Call shape [`nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L1069):**
+  **Call shape [`nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L8465):**
 
   ```lm2
   ui\nuklear\nk_widget_size(input_arg1)
@@ -947,11 +947,11 @@ Layout rules distribute available space among subsequent widgets.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3329](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3329)
+  Source: [nuklear.h:3329](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3329) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5c324c5388a17c3c).
 
-- [`ui\nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1145)
+- [`ui\nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8575)
 
   # # nk_window_get_bounds
 
@@ -979,7 +979,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1145):**
+  **Call shape [`nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8575):**
 
   ```lm2
   ui\nuklear\nk_window_get_bounds(input_ctx)
@@ -991,7 +991,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e626cb3cee8535f9).
 
-- [`ui\nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L1185)
+- [`ui\nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L8615)
 
   # # nk_window_get_content_region_size
 
@@ -1000,7 +1000,7 @@ Layout rules distribute available space among subsequent widgets.
 
   `nk_vec2` struct with size the visible space inside the current window
 
-  **Call shape [`nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L1185):**
+  **Call shape [`nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L8615):**
 
   ```lm2
   ui\nuklear\nk_window_get_content_region_size(input_ctx)
@@ -1012,7 +1012,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cf18c435182968e4).
 
-- [`ui\nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L1116)
+- [`ui\nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L8546)
 
   # # nk_window_get_panel
 
@@ -1040,7 +1040,7 @@ Layout rules distribute available space among subsequent widgets.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L1116):**
+  **Call shape [`nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L8546):**
 
   ```lm2
   ui\nuklear\nk_window_get_panel(input_ctx)
@@ -1052,7 +1052,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c526e77ab4497639).
 
-- [`ui\nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L1192)
+- [`ui\nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L8622)
 
   # # nk_window_get_position
 
@@ -1060,7 +1060,7 @@ Layout rules distribute available space among subsequent widgets.
 
   a `nk_vec2` struct with window upper left position
 
-  **Call shape [`nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L1192):**
+  **Call shape [`nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L8622):**
 
   ```lm2
   ui\nuklear\nk_window_get_position(input_ctx)
@@ -1072,7 +1072,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7b960735a66dcc12).
 
-- [`ui\nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L1200)
+- [`ui\nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L8630)
 
   # # nk_window_get_size
 
@@ -1080,7 +1080,7 @@ Layout rules distribute available space among subsequent widgets.
 
   a `nk_vec2` struct with window width and height
 
-  **Call shape [`nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L1200):**
+  **Call shape [`nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L8630):**
 
   ```lm2
   ui\nuklear\nk_window_get_size(input_ctx)
@@ -1092,11 +1092,11 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_101be88a5c4fdcf0).
 
-- [`ui\nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L5812)
+- [`ui\nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4906)
 
   # # nk_window_set_bounds Updates position and size of window with passed in name ```c void nk_window_set_bounds(struct nk_context*, const char *name, struct nk_rect bounds); ```
 
-  **Call shape [`nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L5812):**
+  **Call shape [`nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4906):**
 
   ```lm2
   ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
@@ -1108,11 +1108,11 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a3e72a3af5d11adc).
 
-- [`ui\nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L3633)
+- [`ui\nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4992)
 
   # # nk_window_set_position Updates position of window with passed name ```c void nk_window_set_position(struct nk_context*, const char *name, struct nk_vec2 pos); ```
 
-  **Call shape [`nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L3633):**
+  **Call shape [`nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4992):**
 
   ```lm2
   ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
@@ -1124,11 +1124,11 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ea9cbae9607ba08c).
 
-- [`ui\nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L3647)
+- [`ui\nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L5006)
 
   # # nk_window_set_size Updates size of window with passed in name ```c void nk_window_set_size(struct nk_context*, const char *name, struct nk_vec2); ```
 
-  **Call shape [`nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L3647):**
+  **Call shape [`nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L5006):**
 
   ```lm2
   ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
@@ -1152,9 +1152,9 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 | `id`, `title`, `arg4` (`flags`), `flags` | Id/title identifies a group; flags sets its properties on begin. |
 | `x_offset`, `y_offset`, `off` (`scroll`), `offset_x`, `offset_y` | Get_* writes the current scroll through output pointers; set_* takes new values. Group_scrolled_begin/offset_begin reads and updates the supplied scroll state. |
 
-- [`ui\mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L300)
+- [`ui\mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L427)
 
-  **Call shape [`mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L300):**
+  **Call shape [`mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L427):**
 
   ```lm2
   ui\microui\mu_check_clip(input_ctx input_r)
@@ -1166,9 +1166,9 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_05763b940ffc14fe).
 
-- [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L464)
+- [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L315)
 
-  **Call shape [`mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L464):**
+  **Call shape [`mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L315):**
 
   ```lm2
   ui\microui\mu_input_scroll(input_ctx input_x input_y)
@@ -1180,9 +1180,9 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_02fc9a66167c1c0b).
 
-- [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L327)
+- [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L454)
 
-  **Call shape [`mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L327):**
+  **Call shape [`mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L454):**
 
   ```lm2
   ui\microui\mu_set_clip(input_ctx input_rect)
@@ -1194,11 +1194,11 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_237fcdcb8275707e).
 
-- [`ui\nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4717)
+- [`ui\nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4783)
 
   # # nk_group_get_scroll Gets the scroll position of the given group. ```c void nk_group_get_scroll(struct nk_context*, const char *id, nk_uint *x_offset, nk_uint *y_offset); ```
 
-  **Call shape [`nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4717):**
+  **Call shape [`nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4783):**
 
   ```lm2
   ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
@@ -1210,13 +1210,13 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_eefeb4575f6b0fd7).
 
-- [`ui\nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L3818)
+- [`ui\nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L6772)
 
   # # nk_group_scrolled_begin Starts a new widget group. requires a previous layouting function to specify a size. Does not keep track of scrollbar. ```c nk_bool nk_group_scrolled_begin(struct nk_context*, struct nk_scroll *off, const char *title, nk_flags); ```
 
   **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
-  **Call shape [`nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L3818):**
+  **Call shape [`nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L6772):**
 
   ```lm2
   ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
@@ -1228,11 +1228,11 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_81bce14f63f5e337).
 
-- [`ui\nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L1491)
+- [`ui\nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L8846)
 
   # # nk_group_scrolled_end Ends a widget group after calling nk_group_scrolled_offset_begin or nk_group_scrolled_begin. ```c void nk_group_scrolled_end(struct nk_context*); ```
 
-  **Call shape [`nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L1491):**
+  **Call shape [`nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L8846):**
 
   ```lm2
   ui\nuklear\nk_group_scrolled_end(input_arg1)
@@ -1244,13 +1244,13 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_45c6dd959d26dcf9).
 
-- [`ui\nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L6666)
+- [`ui\nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L6647)
 
   # # nk_group_scrolled_offset_begin starts a new widget group. requires a previous layouting function to specify a size. Does not keep track of scrollbar. ```c nk_bool nk_group_scrolled_offset_begin(struct nk_context*, nk_uint *x_offset, nk_uint *y_offset, const char *title, nk_flags flags); ```
 
   **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
-  **Call shape [`nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L6666):**
+  **Call shape [`nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L6647):**
 
   ```lm2
   ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
@@ -1262,11 +1262,11 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f4373d9ab0a3625d).
 
-- [`ui\nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L3293)
+- [`ui\nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4694)
 
   # # nk_group_set_scroll Sets the scroll position of the given group. ```c void nk_group_set_scroll(struct nk_context*, const char *id, nk_uint x_offset, nk_uint y_offset); ```
 
-  **Call shape [`nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L3293):**
+  **Call shape [`nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4694):**
 
   ```lm2
   ui\nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
@@ -1278,11 +1278,11 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_441e904cfc04e35a).
 
-- [`ui\nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4106)
+- [`ui\nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L7167)
 
   Copies the last mouse scroll value to nuklear.
 
-  **Call shape [`nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4106):**
+  **Call shape [`nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L7167):**
 
   ```lm2
   ui\nuklear\nk_input_scroll(input_arg1 input_val)
@@ -1294,9 +1294,9 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a5ea3929d14bdd72).
 
-- [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2389)
+- [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2256)
 
-  **Call shape [`nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2389):**
+  **Call shape [`nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2256):**
 
   ```lm2
   ui\nuklear\nk_popup_get_scroll(input_arg1 input_offset_x input_offset_y)
@@ -1304,13 +1304,13 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3783](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3783)
+  Source: [nuklear.h:3783](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3783) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b7b46ecc70909937).
 
-- [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6282)
+- [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6236)
 
-  **Call shape [`nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6282):**
+  **Call shape [`nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6236):**
 
   ```lm2
   ui\nuklear\nk_popup_set_scroll(input_arg1 input_offset_x input_offset_y)
@@ -1318,15 +1318,15 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3784](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3784)
+  Source: [nuklear.h:3784](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3784) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3a89a06565b455d3).
 
-- [`ui\nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2402)
+- [`ui\nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2269)
 
   # # nk_window_get_scroll Gets the scroll offset for the current window
 
-  **Call shape [`nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2402):**
+  **Call shape [`nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2269):**
 
   ```lm2
   ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
@@ -1338,11 +1338,11 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bca3f8c9d8469224).
 
-- [`ui\nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6295)
+- [`ui\nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6249)
 
   # # nk_window_set_scroll Sets the scroll offset for the current window
 
-  **Call shape [`nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6295):**
+  **Call shape [`nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6249):**
 
   ```lm2
   ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
@@ -1364,8 +1364,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.mu_Context: ctx
-        c.mu_Rect: r
+        @ui\microui\mu_Context: ctx
+        ui\microui\mu_Rect: r
         return: int
         run:
             return: ui\mu_check_clip(ctx r)
@@ -1380,6 +1380,6 @@ Native inputs of this example:
 
 The check expects the native result: `2`.
 
-[LMX example](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L49) · [LMX test](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L63)
+[LMX example](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L50) · [LMX test](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L64)
 
 Test execution status: `NOT_RUN`.

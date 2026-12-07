@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `c.lmx_systems_lz4_readonly_LZ4F_cctx_fc696979a0` | — |
+| `cctx` | `@const_LZ4F_cctx` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_cctx_size ( const LZ4F_cctx * cctx )
@@ -23,7 +25,7 @@ Context size inspection : v1.11.0+ These functions return the total memory footp
 
 **Native result:** `size_t`.
 
-**Call shape [`LZ4F_cctx_size`](../archive.lm2#L880):**
+**Call shape [`LZ4F_cctx_size`](../archive.lm2#L2926):**
 
 ```lm2
 archive\lz4\LZ4F_cctx_size(input_cctx)
@@ -41,10 +43,12 @@ Source: [lz4frame.h:902](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBegin ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_preferences_t * prefsPtr )
@@ -55,7 +59,7 @@ will write the frame header into dstBuffer. Success is guaranteed when dstCapaci
 **Result:** : number of bytes written into dstBuffer for the header
 or an error code (which can be tested using LZ4F_isError())
 
-**Call shape [`LZ4F_compressBegin`](../archive.lm2#L1526):**
+**Call shape [`LZ4F_compressBegin`](../archive.lm2#L1837):**
 
 ```lm2
 archive\lz4\LZ4F_compressBegin(input_cctx input_dstBuffer input_dstCapacity input_prefsPtr)
@@ -73,11 +77,13 @@ Source: [lz4frame.h:375](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `cdict` | `c.lmx_systems_lz4_readonly_LZ4F_CDict_97cae1542b` | — |
-| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `cdict` | `@const_LZ4F_CDict` | — |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBegin_usingCDict ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_CDict * cdict , const LZ4F_preferences_t * prefsPtr )
@@ -88,7 +94,7 @@ stable since v1.10 Inits streaming dictionary compression, and writes the frame 
 **Result:** : number of bytes written into dstBuffer for the header,
 or an error code, which can be tested using LZ4F_isError().
 
-**Call shape [`LZ4F_compressBegin_usingCDict`](../archive.lm2#L1466):**
+**Call shape [`LZ4F_compressBegin_usingCDict`](../archive.lm2#L1777):**
 
 ```lm2
 archive\lz4\LZ4F_compressBegin_usingCDict(input_cctx input_dstBuffer input_dstCapacity input_cdict input_prefsPtr)
@@ -106,12 +112,14 @@ Source: [lz4frame.h:731](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `dictBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBegin_usingDict ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * dictBuffer , size_t dictSize , const LZ4F_preferences_t * prefsPtr )
@@ -128,7 +136,7 @@ The dictionary is digested at each frame start, for its compression level : fast
 but less thoroughly at fast levels (frames can be slightly larger than with a CDict, or smaller at level 2).
 To compress multiple frames, prefer a CDict.
 
-**Call shape [`LZ4F_compressBegin_usingDict`](../archive.lm2#L1614):**
+**Call shape [`LZ4F_compressBegin_usingDict`](../archive.lm2#L1754):**
 
 ```lm2
 archive\lz4\LZ4F_compressBegin_usingDict(input_cctx input_dstBuffer input_dstCapacity input_dictBuffer input_dictSize input_prefsPtr)
@@ -147,7 +155,9 @@ Source: [lz4frame.h:656](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 | Name | LMX type | Meaning |
 |---|---|---|
 | `srcSize` | `size_t` | — |
-| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBound ( size_t srcSize , const LZ4F_preferences_t * prefsPtr )
@@ -172,7 +182,7 @@ minimum capacity of dstBuffer for a given srcSize to handle worst case scenario.
 LZ4F_preferences_t structure is optional : if NULL, preferences will be set to cover worst case scenario.
 This function cannot fail.
 
-**Call shape [`LZ4F_compressBound`](../archive.lm2#L2293):**
+**Call shape [`LZ4F_compressBound`](../archive.lm2#L2680):**
 
 ```lm2
 archive\lz4\LZ4F_compressBound(input_srcSize input_prefsPtr)
@@ -190,10 +200,12 @@ Source: [lz4frame.c:1123](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressEnd ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_compressOptions_t * cOptPtr )
@@ -214,7 +226,7 @@ or an error code if it fails (which can be tested using LZ4F_isError())
 dstCapacity == 0 is rejected (LZ4F_ERROR_dstCapacity_tooSmall), without modifying the frame.
 Once completed, or after an error, `cctx` is available again for another compression task.
 
-**Call shape [`LZ4F_compressEnd`](../archive.lm2#L1488):**
+**Call shape [`LZ4F_compressEnd`](../archive.lm2#L1799):**
 
 ```lm2
 archive\lz4\LZ4F_compressEnd(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
@@ -234,9 +246,11 @@ Source: [lz4frame.c:2645](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 |---|---|---|
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcBuffer` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `preferencesPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `preferencesPtr` | `@const_LZ4F_preferences_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressFrame ( void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_preferences_t * preferencesPtr )
@@ -267,7 +281,7 @@ The LZ4F_preferences_t structure is optional : you can provide NULL as argument.
 **Result:** : number of bytes written into dstBuffer.
 or an error code if it fails (can be tested using LZ4F_isError())
 
-**Call shape [`LZ4F_compressFrame`](../archive.lm2#L1443):**
+**Call shape [`LZ4F_compressFrame`](../archive.lm2#L2540):**
 
 ```lm2
 archive\lz4\LZ4F_compressFrame(input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_preferencesPtr)
@@ -286,7 +300,9 @@ Source: [lz4frame.c:641](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 | Name | LMX type | Meaning |
 |---|---|---|
 | `srcSize` | `size_t` | — |
-| `preferencesPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `preferencesPtr` | `@const_LZ4F_preferences_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressFrameBound ( size_t srcSize , const LZ4F_preferences_t * preferencesPtr )
@@ -296,7 +312,7 @@ Returns the maximum possible compressed size with LZ4F_compressFrame() given src
 
 **Native result:** `size_t`.
 
-**Call shape [`LZ4F_compressFrameBound`](../archive.lm2#L2269):**
+**Call shape [`LZ4F_compressFrameBound`](../archive.lm2#L2656):**
 
 ```lm2
 archive\lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
@@ -314,13 +330,15 @@ Source: [lz4frame.h:288](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `cdict` | `c.lmx_systems_lz4_readonly_LZ4F_CDict_97cae1542b` | — |
-| `preferencesPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `cdict` | `@const_LZ4F_CDict` | — |
+| `preferencesPtr` | `@const_LZ4F_preferences_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressFrame_usingCDict ( LZ4F_cctx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const LZ4F_CDict * cdict , const LZ4F_preferences_t * preferencesPtr )
@@ -344,7 +362,7 @@ this entry point uses the dictionary for each block.
 : number of bytes written into dstBuffer,
 or an error code if it fails (can be tested using LZ4F_isError())
 
-**Call shape [`LZ4F_compressFrame_usingCDict`](../archive.lm2#L1556):**
+**Call shape [`LZ4F_compressFrame_usingCDict`](../archive.lm2#L1696):**
 
 ```lm2
 archive\lz4\LZ4F_compressFrame_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict input_preferencesPtr)
@@ -362,12 +380,14 @@ Source: [lz4frame.c:570](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcBuffer` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressUpdate ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_compressOptions_t * cOptPtr )
@@ -394,7 +414,7 @@ or an error code if it fails (which can be tested using LZ4F_isError())
 or an error code if it fails (which can be tested using LZ4F_isError())
 After an error, the frame is invalidated, and must be restarted with LZ4F_compressBegin().
 
-**Call shape [`LZ4F_compressUpdate`](../archive.lm2#L1584):**
+**Call shape [`LZ4F_compressUpdate`](../archive.lm2#L1724):**
 
 ```lm2
 archive\lz4\LZ4F_compressUpdate(input_cctx input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_cOptPtr)
@@ -412,13 +432,15 @@ Source: [lz4frame.c:2523](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 LZ4FLIB_API int LZ4F_compressionLevel_max ( void )
 ```
 
 **Result:** maximum allowed compression level (currently: 12)
 
-**Call shape [`LZ4F_compressionLevel_max`](../archive.lm2#L2312):**
+**Call shape [`LZ4F_compressionLevel_max`](../archive.lm2#L2699):**
 
 ```lm2
 archive\lz4\LZ4F_compressionLevel_max()
@@ -436,8 +458,10 @@ Source: [lz4frame.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `@LZ4F_CDict`.
 
 ```c
 LZ4FLIB_API LZ4F_CDict * LZ4F_createCDict ( const void * dictBuffer , size_t dictSize )
@@ -453,7 +477,7 @@ can be released after LZ4F_CDict creation, since its content is copied within CD
 
 **Result:** : digested dictionary for compression, or NULL if failed
 
-**Call shape [`LZ4F_createCDict`](../archive.lm2#L1229):**
+**Call shape [`LZ4F_createCDict`](../archive.lm2#L1616):**
 
 ```lm2
 archive\lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
@@ -471,9 +495,11 @@ Source: [lz4frame.c:736](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `c.LZ4F_CustomMem` | — |
-| `dictBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `customMem` | `LZ4F_CustomMem` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `@LZ4F_CDict`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_CDict * LZ4F_createCDict_advanced ( LZ4F_CustomMem customMem , const void * dictBuffer , size_t dictSize )
@@ -483,7 +509,7 @@ LZ4FLIB_STATIC_API LZ4F_CDict * LZ4F_createCDict_advanced ( LZ4F_CustomMem custo
 
 **Native result:** `LZ4F_CDict *`.
 
-**Call shape [`LZ4F_createCDict_advanced`](../archive.lm2#L987):**
+**Call shape [`LZ4F_createCDict_advanced`](../archive.lm2#L1374):**
 
 ```lm2
 archive\lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dictSize)
@@ -501,8 +527,10 @@ Source: [lz4frame.c:694](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctxPtr` | `@@c.LZ4F_cctx` | — |
-| `version` | `unsigned` | — |
+| `cctxPtr` | `@@LZ4F_cctx` | — |
+| `version` | `uint` | — |
+
+**LMX result type:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_createCompressionContext ( LZ4F_cctx * * cctxPtr , unsigned version )
@@ -520,7 +548,7 @@ Object can release its memory using LZ4F_freeCompressionContext();
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape [`LZ4F_createCompressionContext`](../archive.lm2#L2169):**
+**Call shape [`LZ4F_createCompressionContext`](../archive.lm2#L2556):**
 
 ```lm2
 archive\lz4\LZ4F_createCompressionContext(input_cctxPtr input_version)
@@ -538,8 +566,10 @@ Source: [lz4frame.c:776](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `c.LZ4F_CustomMem` | — |
-| `version` | `unsigned` | — |
+| `customMem` | `LZ4F_CustomMem` | — |
+| `version` | `uint` | — |
+
+**LMX result type:** `@LZ4F_cctx`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_cctx * LZ4F_createCompressionContext_advanced ( LZ4F_CustomMem customMem , unsigned version )
@@ -549,7 +579,7 @@ LZ4FLIB_STATIC_API LZ4F_cctx * LZ4F_createCompressionContext_advanced ( LZ4F_Cus
 
 **Native result:** `LZ4F_cctx *`.
 
-**Call shape [`LZ4F_createCompressionContext_advanced`](../archive.lm2#L1000):**
+**Call shape [`LZ4F_createCompressionContext_advanced`](../archive.lm2#L1387):**
 
 ```lm2
 archive\lz4\LZ4F_createCompressionContext_advanced(input_customMem input_version)
@@ -567,8 +597,10 @@ Source: [lz4frame.c:758](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctxPtr` | `@@c.LZ4F_dctx` | — |
-| `version` | `unsigned` | — |
+| `dctxPtr` | `@@LZ4F_dctx` | — |
+| `version` | `uint` | — |
+
+**LMX result type:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_createDecompressionContext ( LZ4F_dctx * * dctxPtr , unsigned version )
@@ -583,7 +615,7 @@ Object can later be released using LZ4F_freeDecompressionContext().
 
 **Result:** : if != 0, there was an error during context creation.
 
-**Call shape [`LZ4F_createDecompressionContext`](../archive.lm2#L2185):**
+**Call shape [`LZ4F_createDecompressionContext`](../archive.lm2#L2572):**
 
 ```lm2
 archive\lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
@@ -601,8 +633,10 @@ Source: [lz4frame.c:2764](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `c.LZ4F_CustomMem` | — |
-| `version` | `unsigned` | — |
+| `customMem` | `LZ4F_CustomMem` | — |
+| `version` | `uint` | — |
+
+**LMX result type:** `@LZ4F_dctx`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_dctx * LZ4F_createDecompressionContext_advanced ( LZ4F_CustomMem customMem , unsigned version )
@@ -610,7 +644,7 @@ LZ4FLIB_STATIC_API LZ4F_dctx * LZ4F_createDecompressionContext_advanced ( LZ4F_C
 
 **Native result:** `LZ4F_dctx *`.
 
-**Call shape [`LZ4F_createDecompressionContext_advanced`](../archive.lm2#L1011):**
+**Call shape [`LZ4F_createDecompressionContext_advanced`](../archive.lm2#L1398):**
 
 ```lm2
 archive\lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_version)
@@ -630,7 +664,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `c.lmx_systems_lz4_readonly_LZ4F_dctx_f8cadd6325` | — |
+| `dctx` | `@const_LZ4F_dctx` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_dctx_size ( const LZ4F_dctx * dctx )
@@ -638,7 +674,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_dctx_size ( const LZ4F_dctx * dctx )
 
 **Native result:** `size_t`.
 
-**Call shape [`LZ4F_dctx_size`](../archive.lm2#L890):**
+**Call shape [`LZ4F_dctx_size`](../archive.lm2#L2936):**
 
 ```lm2
 archive\lz4\LZ4F_dctx_size(input_dctx)
@@ -658,12 +694,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.LZ4F_dctx` | [in] A valid decompression context created by LZ4F_createDecompressionContext(). |
+| `dctx` | `@LZ4F_dctx` | [in] A valid decompression context created by LZ4F_createDecompressionContext(). |
 | `dstBuffer` | `@` | [out] Destination buffer for decompressed bytes. May change between calls. |
 | `dstSizePtr` | `@size_t` | [in,out] In: capacity of `dstBuffer` in bytes. Out: number of bytes written (<= input value). |
-| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | [in] Source buffer containing (more) compressed data. May point to the middle of a larger buffer. |
+| `srcBuffer` | `const_void_ptr` | [in] Source buffer containing (more) compressed data. May point to the middle of a larger buffer. |
 | `srcSizePtr` | `@size_t` | [in,out] In: number of available bytes in `srcBuffer.` Out: number of bytes consumed (<= input value). |
-| `dOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_decompressOptions_t_07a8bd894d` | — |
+| `dOptPtr` | `@const_LZ4F_decompressOptions_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_decompress ( LZ4F_dctx * dctx , void * dstBuffer , size_t * dstSizePtr , const void * srcBuffer , size_t * srcSizePtr , const LZ4F_decompressOptions_t * dOptPtr )
@@ -732,7 +770,7 @@ to do so can cause decompression failure or, worse, silent corruption.
 see: LZ4F_getFrameInfo(), LZ4F_isError(), LZ4F_resetDecompressionContext(),
 LZ4F_createDecompressionContext(), LZ4F_freeDecompressionContext()
 
-**Call shape [`LZ4F_decompress`](../archive.lm2#L1697):**
+**Call shape [`LZ4F_decompress`](../archive.lm2#L1922):**
 
 ```lm2
 archive\lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dOptPtr)
@@ -750,14 +788,16 @@ Source: [lz4frame.c:3152](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctxPtr` | `@c.LZ4F_dctx` | — |
+| `dctxPtr` | `@LZ4F_dctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstSizePtr` | `@size_t` | — |
-| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcBuffer` | `const_void_ptr` | — |
 | `srcSizePtr` | `@size_t` | — |
-| `dict` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `decompressOptionsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_decompressOptions_t_07a8bd894d` | — |
+| `decompressOptionsPtr` | `@const_LZ4F_decompressOptions_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_decompress_usingDict ( LZ4F_dctx * dctxPtr , void * dstBuffer , size_t * dstSizePtr , const void * srcBuffer , size_t * srcSizePtr , const void * dict , size_t dictSize , const LZ4F_decompressOptions_t * decompressOptionsPtr )
@@ -772,7 +812,7 @@ It must remain accessible throughout the entire frame decoding.
 
 **Native result:** `size_t`.
 
-**Call shape [`LZ4F_decompress_usingDict`](../archive.lm2#L1663):**
+**Call shape [`LZ4F_decompress_usingDict`](../archive.lm2#L1888):**
 
 ```lm2
 archive\lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dict input_dictSize input_decompressOptionsPtr)
@@ -790,10 +830,12 @@ Source: [lz4frame.c:3578](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_flush ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_compressOptions_t * cOptPtr )
@@ -819,7 +861,7 @@ or an error code if it fails (which can be tested using LZ4F_isError())
 dstCapacity == 0 is rejected (LZ4F_ERROR_dstCapacity_tooSmall) when output remains, without modifying the frame.
 LZ4F_flush() requires a frame in progress.
 
-**Call shape [`LZ4F_flush`](../archive.lm2#L1504):**
+**Call shape [`LZ4F_flush`](../archive.lm2#L1815):**
 
 ```lm2
 archive\lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
@@ -837,7 +879,7 @@ Source: [lz4frame.c:2606](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `CDict` | `@c.LZ4F_CDict` | — |
+| `CDict` | `@LZ4F_CDict` | — |
 
 ```c
 LZ4FLIB_API void LZ4F_freeCDict ( LZ4F_CDict * CDict )
@@ -845,7 +887,7 @@ LZ4FLIB_API void LZ4F_freeCDict ( LZ4F_CDict * CDict )
 
 **Native result:** `void`.
 
-**Call shape [`LZ4F_freeCDict`](../archive.lm2#L2413):**
+**Call shape [`LZ4F_freeCDict`](../archive.lm2#L2800):**
 
 ```lm2
 archive\lz4\LZ4F_freeCDict(input_CDict)
@@ -865,7 +907,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
+
+**LMX result type:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeCompressionContext ( LZ4F_cctx * cctx )
@@ -873,7 +917,7 @@ LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeCompressionContext ( LZ4F_cctx * cctx )
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape [`LZ4F_freeCompressionContext`](../archive.lm2#L2423):**
+**Call shape [`LZ4F_freeCompressionContext`](../archive.lm2#L2810):**
 
 ```lm2
 archive\lz4\LZ4F_freeCompressionContext(input_cctx)
@@ -893,7 +937,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.LZ4F_dctx` | — |
+| `dctx` | `@LZ4F_dctx` | — |
+
+**LMX result type:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeDecompressionContext ( LZ4F_dctx * dctx )
@@ -901,7 +947,7 @@ LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeDecompressionContext ( LZ4F_dctx * dctx )
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape [`LZ4F_freeDecompressionContext`](../archive.lm2#L2433):**
+**Call shape [`LZ4F_freeDecompressionContext`](../archive.lm2#L2820):**
 
 ```lm2
 archive\lz4\LZ4F_freeDecompressionContext(input_dctx)
@@ -921,7 +967,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `blockSizeID` | `c.LZ4F_blockSizeID_t` | — |
+| `blockSizeID` | `LZ4F_blockSizeID_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_getBlockSize ( LZ4F_blockSizeID_t blockSizeID )
@@ -931,7 +979,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_getBlockSize ( LZ4F_blockSizeID_t blockSizeID )
 the maximum block size associated with @blockSizeID,
 or an error code (can be tested using LZ4F_isError()) if @blockSizeID is invalid.
 
-**Call shape [`LZ4F_getBlockSize`](../archive.lm2#L848):**
+**Call shape [`LZ4F_getBlockSize`](../archive.lm2#L998):**
 
 ```lm2
 archive\lz4\LZ4F_getBlockSize(input_blockSizeID)
@@ -951,6 +999,8 @@ Source: [lz4frame.h:821](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 |---|---|---|
 | `functionResult` | `size_t` | — |
 
+**LMX result type:** `LZ4F_errorCodes`.
+
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCodes LZ4F_getErrorCode ( size_t functionResult )
 ```
@@ -959,7 +1009,7 @@ former name, kept for compatibility
 
 **Native result:** `LZ4F_errorCodes`.
 
-**Call shape [`LZ4F_getErrorCode`](../archive.lm2#L2539):**
+**Call shape [`LZ4F_getErrorCode`](../archive.lm2#L2999):**
 
 ```lm2
 archive\lz4\LZ4F_getErrorCode(input_functionResult)
@@ -977,7 +1027,9 @@ Source: [lz4frame.h:812](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `c.LZ4F_errorCode_t` | — |
+| `code` | `LZ4F_errorCode_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 LZ4FLIB_API const char * LZ4F_getErrorName ( LZ4F_errorCode_t code )
@@ -987,7 +1039,7 @@ LZ4FLIB_API const char * LZ4F_getErrorName ( LZ4F_errorCode_t code )
 
 **Native result:** `const char *`.
 
-**Call shape [`LZ4F_getErrorName`](../archive.lm2#L859):**
+**Call shape [`LZ4F_getErrorName`](../archive.lm2#L1039):**
 
 ```lm2
 archive\lz4\LZ4F_getErrorName(input_code)
@@ -1005,10 +1057,12 @@ Source: [lz4frame.h:120](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.LZ4F_dctx` | — |
-| `frameInfoPtr` | `@c.LZ4F_frameInfo_t` | — |
-| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dctx` | `@LZ4F_dctx` | — |
+| `frameInfoPtr` | `@LZ4F_frameInfo_t` | — |
+| `srcBuffer` | `const_void_ptr` | — |
 | `srcSizePtr` | `@size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_getFrameInfo ( LZ4F_dctx * dctx , LZ4F_frameInfo_t * frameInfoPtr , const void * srcBuffer , size_t * srcSizePtr )
@@ -1071,7 +1125,7 @@ or an error code which can be tested using LZ4F_isError()
 note 1 : in case of error, dctx is not modified. Decoding operations can resume from where they stopped.
 note 2 : frame parameters are *copied into* an already allocated LZ4F_frameInfo_t structure.
 
-**Call shape [`LZ4F_getFrameInfo`](../archive.lm2#L1722):**
+**Call shape [`LZ4F_getFrameInfo`](../archive.lm2#L1862):**
 
 ```lm2
 archive\lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer input_srcSizePtr)
@@ -1089,6 +1143,8 @@ Source: [lz4frame.c:2946](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 No arguments.
 
+**LMX result type:** `uint`.
+
 ```c
 LZ4FLIB_STATIC_API unsigned LZ4F_getMaxNbWorkers ( void )
 ```
@@ -1099,7 +1155,7 @@ v1.11.0+ (experimental, see LZ4F_preferences_t.nbWorkers)
 0 when this library is compiled without multi-threading support (LZ4F_MULTITHREAD),
 otherwise the cap applied to LZ4F_preferences_t.nbWorkers (1024, or 128 on 32-bit systems).
 
-**Call shape [`LZ4F_getMaxNbWorkers`](../archive.lm2#L2393):**
+**Call shape [`LZ4F_getMaxNbWorkers`](../archive.lm2#L2780):**
 
 ```lm2
 archive\lz4\LZ4F_getMaxNbWorkers()
@@ -1117,13 +1173,15 @@ Source: [lz4frame.h:828](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 No arguments.
 
+**LMX result type:** `uint`.
+
 ```c
 LZ4FLIB_API unsigned LZ4F_getVersion ( void )
 ```
 
 **Native result:** `unsigned`.
 
-**Call shape [`LZ4F_getVersion`](../archive.lm2#L2398):**
+**Call shape [`LZ4F_getVersion`](../archive.lm2#L2785):**
 
 ```lm2
 archive\lz4\LZ4F_getVersion()
@@ -1143,8 +1201,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_API size_t LZ4F_headerSize ( const void * src , size_t srcSize )
@@ -1162,7 +1222,7 @@ note : Frame header size is variable, but is guaranteed to be
 : size of frame header
 or an error code, which can be tested using LZ4F_isError()
 
-**Call shape [`LZ4F_headerSize`](../archive.lm2#L1245):**
+**Call shape [`LZ4F_headerSize`](../archive.lm2#L1632):**
 
 ```lm2
 archive\lz4\LZ4F_headerSize(input_src input_srcSize)
@@ -1180,7 +1240,9 @@ Source: [lz4frame.c:2916](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `c.LZ4F_errorCode_t` | — |
+| `code` | `LZ4F_errorCode_t` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 LZ4FLIB_API unsigned LZ4F_isError ( LZ4F_errorCode_t code )
@@ -1190,7 +1252,7 @@ LZ4FLIB_API unsigned LZ4F_isError ( LZ4F_errorCode_t code )
 
 **Native result:** `unsigned`.
 
-**Call shape [`LZ4F_isError`](../archive.lm2#L869):**
+**Call shape [`LZ4F_isError`](../archive.lm2#L1049):**
 
 ```lm2
 archive\lz4\LZ4F_isError(input_code)
@@ -1208,9 +1270,11 @@ Source: [lz4frame.h:119](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `@c.LZ4_readFile_t` | — |
+| `lz4fRead` | `@LZ4_readFile_t` | — |
 | `buf` | `@` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_read ( LZ4_readFile_t * lz4fRead , void * buf , size_t size )
@@ -1222,7 +1286,7 @@ Read lz4file content to buffer. `lz4f` must use LZ4_readOpen to set first. `buf`
 A file ending within a frame (truncated) is reported as an error (ERROR_io_read).
 After a decoding error (corrupted data), it keeps returning that error, until a backward LZ4F_seek().
 
-**Call shape [`LZ4F_read`](../archive.lm2#L1761):**
+**Call shape [`LZ4F_read`](../archive.lm2#L1984):**
 
 ```lm2
 archive\lz4\LZ4F_read(input_lz4fRead input_buf input_size)
@@ -1240,7 +1304,9 @@ Source: [lz4file.h:74](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `@c.LZ4_readFile_t` | — |
+| `lz4fRead` | `@LZ4_readFile_t` | — |
+
+**LMX result type:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readClose ( LZ4_readFile_t * lz4fRead )
@@ -1250,7 +1316,7 @@ Close lz4file handle. `lz4f` must use LZ4_readOpen to set first.
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape [`LZ4F_readClose`](../archive.lm2#L2455):**
+**Call shape [`LZ4F_readClose`](../archive.lm2#L2842):**
 
 ```lm2
 archive\lz4\LZ4F_readClose(input_lz4fRead)
@@ -1268,8 +1334,10 @@ Source: [lz4file.h:104](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `@@c.LZ4_readFile_t` | Pointer to receive the read file handle. It is an OUT parameter, so its initial value is ignored and will be overwritten. Its value on exit is only valid if the function returns LZ4F_OK_NoError. On failure, it is set to NULL. |
-| `fp` | `@c.FILE` | FILE* positioned at start of LZ4 file (binary mode). |
+| `lz4fRead` | `@@LZ4_readFile_t` | Pointer to receive the read file handle. It is an OUT parameter, so its initial value is ignored and will be overwritten. Its value on exit is only valid if the function returns LZ4F_OK_NoError. On failure, it is set to NULL. |
+| `fp` | `@FILE` | FILE* positioned at start of LZ4 file (binary mode). |
+
+**LMX result type:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen ( LZ4_readFile_t * * lz4fRead , FILE * fp )
@@ -1282,7 +1350,7 @@ Can be tested with LZ4F_isError().
 
 note: Must be closed with LZ4F_readClose() when done.
 
-**Call shape [`LZ4F_readOpen`](../archive.lm2#L2201):**
+**Call shape [`LZ4F_readOpen`](../archive.lm2#L2588):**
 
 ```lm2
 archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
@@ -1300,9 +1368,11 @@ Source: [lz4file.h:51](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `@@c.LZ4_readFile_t` | — |
-| `fp` | `@c.FILE` | — |
-| `customMem` | `c.LZ4F_CustomMem` | — |
+| `lz4fRead` | `@@LZ4_readFile_t` | — |
+| `fp` | `@FILE` | — |
+| `customMem` | `LZ4F_CustomMem` | — |
+
+**LMX result type:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen_advanced ( LZ4_readFile_t * * lz4fRead , FILE * fp , LZ4F_CustomMem customMem )
@@ -1312,7 +1382,7 @@ v1.11.0+ Same as LZ4F_readOpen(), with all allocations performed by @customMem :
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape [`LZ4F_readOpen_advanced`](../archive.lm2#L2217):**
+**Call shape [`LZ4F_readOpen_advanced`](../archive.lm2#L2604):**
 
 ```lm2
 archive\lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
@@ -1330,7 +1400,7 @@ Source: [lz4file.h:68](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.LZ4F_dctx` | — |
+| `dctx` | `@LZ4F_dctx` | — |
 
 ```c
 LZ4FLIB_API void LZ4F_resetDecompressionContext ( LZ4F_dctx * dctx )
@@ -1342,7 +1412,7 @@ added in v1.8.0 In case of an error, the context is left in "undefined" state. I
 
 **Native result:** `void`.
 
-**Call shape [`LZ4F_resetDecompressionContext`](../archive.lm2#L2444):**
+**Call shape [`LZ4F_resetDecompressionContext`](../archive.lm2#L2831):**
 
 ```lm2
 archive\lz4\LZ4F_resetDecompressionContext(input_dctx)
@@ -1360,11 +1430,13 @@ Source: [lz4frame.c:2803](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.LZ4F_dctx` | — |
-| `frameInfo` | `c.lmx_systems_lz4_readonly_LZ4F_frameInfo_t_cf9edede7c` | — |
-| `decodedPos` | `c.lmx_systems_lz4_unsigned_long_long_11da1ec8e9` | — |
-| `dict` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dctx` | `@LZ4F_dctx` | — |
+| `frameInfo` | `@const_LZ4F_frameInfo_t` | — |
+| `decodedPos` | `ulonglong` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_resumeFrame ( LZ4F_dctx * dctx , const LZ4F_frameInfo_t * frameInfo , unsigned long long decodedPos , const void * dict , size_t dictSize )
@@ -1377,7 +1449,7 @@ see lz4frame.h (static section)
 
 **Result:** : 0, or an error code (can be tested using LZ4F_isError())
 
-**Call shape [`LZ4F_resumeFrame`](../archive.lm2#L1637):**
+**Call shape [`LZ4F_resumeFrame`](../archive.lm2#L1945):**
 
 ```lm2
 archive\lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_dict input_dictSize)
@@ -1395,9 +1467,11 @@ Source: [lz4frame.c:3598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `@c.LZ4_readFile_t` | — |
-| `offset` | `c.lmx_systems_lz4_long_long_e9bc290f7d` | — |
+| `lz4fRead` | `@LZ4_readFile_t` | — |
+| `offset` | `longlong` | — |
 | `origin` | `int` | — |
+
+**LMX result type:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_seek ( LZ4_readFile_t * lz4fRead , long long offset , int origin )
@@ -1408,7 +1482,7 @@ v1.11.0+ Moves the reading position within decoded data, like fseek(). : SEEK_SE
 **Result:** : 0 on success, or an error code (can be tested using LZ4F_isError()).
 Seeking beyond the end of decoded data stops at the end, and returns an error.
 
-**Call shape [`LZ4F_seek`](../archive.lm2#L1742):**
+**Call shape [`LZ4F_seek`](../archive.lm2#L1965):**
 
 ```lm2
 archive\lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
@@ -1426,7 +1500,9 @@ Source: [lz4file.h:85](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `c.lmx_systems_lz4_readonly_LZ4_readFile_t_54def92650` | — |
+| `lz4fRead` | `@const_LZ4_readFile_t` | — |
+
+**LMX result type:** `ulonglong`.
 
 ```c
 LZ4FLIB_STATIC_API unsigned long long LZ4F_tell ( const LZ4_readFile_t * lz4fRead )
@@ -1436,7 +1512,7 @@ v1.11.0+
 
 **Result:** : current reading position within decoded data.
 
-**Call shape [`LZ4F_tell`](../archive.lm2#L902):**
+**Call shape [`LZ4F_tell`](../archive.lm2#L2948):**
 
 ```lm2
 archive\lz4\LZ4F_tell(input_lz4fRead)
@@ -1454,12 +1530,12 @@ Source: [lz4file.h:99](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.LZ4F_cctx` | — |
+| `cctx` | `@LZ4F_cctx` | — |
 | `dstBuffer` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcBuffer` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
+| `cOptPtr` | `@const_LZ4F_compressOptions_t` | — |
 
 ```c
 LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompressed instead" ) LZ4FLIB_STATIC_API size_t LZ4F_uncompressedUpdate ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_compressOptions_t * cOptPtr )
@@ -1481,9 +1557,11 @@ Source: [lz4frame.c:2551](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fWrite` | `@c.LZ4_writeFile_t` | — |
-| `buf` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `lz4fWrite` | `@LZ4_writeFile_t` | — |
+| `buf` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_write ( LZ4_writeFile_t * lz4fWrite , const void * buf , size_t size )
@@ -1493,7 +1571,7 @@ Write buffer to lz4file. `lz4f` must use LZ4F_writeOpen to set first. `buf` writ
 
 **Native result:** `size_t`.
 
-**Call shape [`LZ4F_write`](../archive.lm2#L2052):**
+**Call shape [`LZ4F_write`](../archive.lm2#L2275):**
 
 ```lm2
 archive\lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
@@ -1511,7 +1589,9 @@ Source: [lz4file.h:136](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fWrite` | `@c.LZ4_writeFile_t` | — |
+| `lz4fWrite` | `@LZ4_writeFile_t` | — |
+
+**LMX result type:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeClose ( LZ4_writeFile_t * lz4fWrite )
@@ -1523,7 +1603,7 @@ Close lz4file handle. `lz4f` must use LZ4F_writeOpen to set first.
 including one from a previous LZ4F_write() : the frame is then incomplete.
 Resources are released in all cases.
 
-**Call shape [`LZ4F_writeClose`](../archive.lm2#L2508):**
+**Call shape [`LZ4F_writeClose`](../archive.lm2#L2895):**
 
 ```lm2
 archive\lz4\LZ4F_writeClose(input_lz4fWrite)
@@ -1541,9 +1621,11 @@ Source: [lz4file.h:144](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fWrite` | `@@c.LZ4_writeFile_t` | Pointer to receive the write file handle. It is an OUT parameter, so its initial value is ignored and will be overwritten. Its value on exit is only valid if the function returns LZ4F_OK_NoError. On failure, it is set to NULL. |
-| `fp` | `@c.FILE` | FILE* positioned at start of LZ4 file (binary mode). |
-| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `lz4fWrite` | `@@LZ4_writeFile_t` | Pointer to receive the write file handle. It is an OUT parameter, so its initial value is ignored and will be overwritten. Its value on exit is only valid if the function returns LZ4F_OK_NoError. On failure, it is set to NULL. |
+| `fp` | `@FILE` | FILE* positioned at start of LZ4 file (binary mode). |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+
+**LMX result type:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen ( LZ4_writeFile_t * * lz4fWrite , FILE * fp , const LZ4F_preferences_t * prefsPtr )
@@ -1556,7 +1638,7 @@ Can be tested with LZ4F_isError().
 
 note: Must be closed with LZ4F_writeClose() when done.
 
-**Call shape [`LZ4F_writeOpen`](../archive.lm2#L2235):**
+**Call shape [`LZ4F_writeOpen`](../archive.lm2#L2622):**
 
 ```lm2
 archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
@@ -1574,10 +1656,12 @@ Source: [lz4file.h:112](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fWrite` | `@@c.LZ4_writeFile_t` | — |
-| `fp` | `@c.FILE` | — |
-| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
-| `customMem` | `c.LZ4F_CustomMem` | — |
+| `lz4fWrite` | `@@LZ4_writeFile_t` | — |
+| `fp` | `@FILE` | — |
+| `prefsPtr` | `@const_LZ4F_preferences_t` | — |
+| `customMem` | `LZ4F_CustomMem` | — |
+
+**LMX result type:** `LZ4F_errorCode_t`.
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen_advanced ( LZ4_writeFile_t * * lz4fWrite , FILE * fp , const LZ4F_preferences_t * prefsPtr , LZ4F_CustomMem customMem )
@@ -1587,7 +1671,7 @@ v1.11.0+ Same as LZ4F_writeOpen(), with all allocations performed by @customMem 
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape [`LZ4F_writeOpen_advanced`](../archive.lm2#L2253):**
+**Call shape [`LZ4F_writeOpen_advanced`](../archive.lm2#L2640):**
 
 ```lm2
 archive\lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr input_customMem)
@@ -1605,8 +1689,8 @@ Source: [lz4file.h:129](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `working_stream` | `@c.LZ4_streamHC_t` | — |
-| `dictionary_stream` | `c.lmx_systems_lz4_readonly_LZ4_streamHC_t_ff50910668` | — |
+| `working_stream` | `@LZ4_streamHC_t` | — |
+| `dictionary_stream` | `@const_LZ4_streamHC_t` | — |
 
 ```c
 LZ4LIB_API void LZ4_attach_HC_dictionary ( LZ4_streamHC_t * working_stream , const LZ4_streamHC_t * dictionary_stream )
@@ -1637,7 +1721,7 @@ through the lifetime of the stream session.
 
 **Native result:** `void`.
 
-**Call shape [`LZ4_attach_HC_dictionary`](../archive.lm2#L1829):**
+**Call shape [`LZ4_attach_HC_dictionary`](../archive.lm2#L2166):**
 
 ```lm2
 archive\lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
@@ -1655,8 +1739,8 @@ Source: [lz4hc.h:191](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `workingStream` | `@c.LZ4_stream_t` | — |
-| `dictionaryStream` | `c.lmx_systems_lz4_readonly_LZ4_stream_t_1cb33a9f19` | — |
+| `workingStream` | `@LZ4_stream_t` | — |
+| `dictionaryStream` | `@const_LZ4_stream_t` | — |
 
 ```c
 LZ4LIB_API void LZ4_attach_dictionary ( LZ4_stream_t * workingStream , const LZ4_stream_t * dictionaryStream )
@@ -1696,7 +1780,7 @@ or the stateless LZ4_decompress_safe_usingDict() for one-shot decompression.
 
 **Native result:** `void`.
 
-**Call shape [`LZ4_attach_dictionary`](../archive.lm2#L1955):**
+**Call shape [`LZ4_attach_dictionary`](../archive.lm2#L2259):**
 
 ```lm2
 archive\lz4\attach_dictionary(input_workingStream input_dictionaryStream)
@@ -1716,6 +1800,8 @@ Source: [lz4.h:391](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 |---|---|---|
 | `inputSize` | `int` | max supported value is LZ4_MAX_INPUT_SIZE |
 
+**LMX result type:** `int`.
+
 ```c
 LZ4LIB_API int LZ4_compressBound ( int inputSize )
 ```
@@ -1733,7 +1819,7 @@ archive\lz4\compressBound(0)
 
 Source-grounded example from the component help. Expected result: 16. Execution: NOT_RUN.
 
-**Call shape [`LZ4_compressBound`](../archive.lm2#L957):**
+**Call shape [`LZ4_compressBound`](../archive.lm2#L1344):**
 
 ```lm2
 archive\lz4\compressBound(input_inputSize)
@@ -1751,11 +1837,13 @@ Source: [lz4.h:224](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
 | `compressionLevel` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_HC ( const char * src , char * dst , int srcSize , int dstCapacity , int compressionLevel )
@@ -1766,7 +1854,7 @@ Compress data from `src` into `dst`, using the powerful but slower "HC" algorith
 **Result:** : the number of bytes written into 'dst'
 or 0 if compression fails.
 
-**Call shape [`LZ4_compress_HC`](../archive.lm2#L1153):**
+**Call shape [`LZ4_compress_HC`](../archive.lm2#L1516):**
 
 ```lm2
 archive\lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
@@ -1784,11 +1872,13 @@ Source: [lz4hc.h:55](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `maxDstSize` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_HC_continue ( LZ4_streamHC_t * streamHCPtr , const char * src , char * dst , int srcSize , int maxDstSize )
@@ -1796,7 +1886,7 @@ LZ4LIB_API int LZ4_compress_HC_continue ( LZ4_streamHC_t * streamHCPtr , const c
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_compress_HC_continue`](../archive.lm2#L1862):**
+**Call shape [`LZ4_compress_HC_continue`](../archive.lm2#L2073):**
 
 ```lm2
 archive\lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_srcSize input_maxDstSize)
@@ -1816,11 +1906,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamHCPtr` | `@c.LZ4_streamHC_t` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSizePtr` | `@int` | — |
 | `targetDstSize` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_HC_continue_destSize ( LZ4_streamHC_t * LZ4_streamHCPtr , const char * src , char * dst , int * srcSizePtr , int targetDstSize )
@@ -1833,7 +1925,7 @@ or 0 if compression fails.
 `srcSizePtr` : on success, *srcSizePtr will be updated to indicate how much bytes were read from `src`.
 Note that this function may not consume the entire input.
 
-**Call shape [`LZ4_compress_HC_continue_destSize`](../archive.lm2#L1885):**
+**Call shape [`LZ4_compress_HC_continue_destSize`](../archive.lm2#L2096):**
 
 ```lm2
 archive\lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_dst input_srcSizePtr input_targetDstSize)
@@ -1852,11 +1944,13 @@ Source: [lz4hc.h:167](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stateHC` | `@` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSizePtr` | `@int` | — |
 | `targetDstSize` | `int` | — |
 | `compressionLevel` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_HC_destSize ( void * stateHC , const char * src , char * dst , int * srcSizePtr , int targetDstSize , int compressionLevel )
@@ -1870,7 +1964,7 @@ state is presumed sized correctly (>= sizeof(LZ4_streamHC_t))
 or 0 if compression fails.
 `srcSizePtr` : on success, *srcSizePtr is updated to indicate how much bytes were read from `src`
 
-**Call shape [`LZ4_compress_HC_destSize`](../archive.lm2#L1373):**
+**Call shape [`LZ4_compress_HC_destSize`](../archive.lm2#L2470):**
 
 ```lm2
 archive\lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSizePtr input_targetDstSize input_compressionLevel)
@@ -1889,11 +1983,13 @@ Source: [lz4hc.c:1638](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stateHC` | `@` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `maxDstSize` | `int` | — |
 | `compressionLevel` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_HC_extStateHC ( void * stateHC , const char * src , char * dst , int srcSize , int maxDstSize , int compressionLevel )
@@ -1901,7 +1997,7 @@ LZ4LIB_API int LZ4_compress_HC_extStateHC ( void * stateHC , const char * src , 
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_compress_HC_extStateHC`](../archive.lm2#L1299):**
+**Call shape [`LZ4_compress_HC_extStateHC`](../archive.lm2#L2396):**
 
 ```lm2
 archive\lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSize input_maxDstSize input_compressionLevel)
@@ -1922,11 +2018,13 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
 | `compressionLevel` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_STATIC_API int LZ4_compress_HC_extStateHC_fastReset ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int compressionLevel )
@@ -1947,7 +2045,7 @@ in which case its size and alignment have already been validate
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_compress_HC_extStateHC_fastReset`](../archive.lm2#L1349):**
+**Call shape [`LZ4_compress_HC_extStateHC_fastReset`](../archive.lm2#L2446):**
 
 ```lm2
 archive\lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
@@ -1965,10 +2063,12 @@ Source: [lz4hc.c:1598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | max supported value is LZ4_MAX_INPUT_SIZE. |
 | `dstCapacity` | `int` | size of buffer 'dst' (which must be already allocated) |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_default ( const char * src , char * dst , int srcSize , int dstCapacity )
@@ -1980,7 +2080,7 @@ Compresses 'srcSize' bytes from buffer 'src' into already allocated 'dst' buffer
 or 0 if compression fails
 Note : This function is protected against buffer overflow scenarios (never writes outside 'dst' buffer, nor read outside 'source' buffer).
 
-**Call shape [`LZ4_compress_default`](../archive.lm2#L1062):**
+**Call shape [`LZ4_compress_default`](../archive.lm2#L1449):**
 
 ```lm2
 archive\lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity)
@@ -1998,10 +2098,12 @@ Source: [lz4.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSizePtr` | `@int` | — |
 | `targetDstSize` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_destSize ( const char * src , char * dst , int * srcSizePtr , int targetDstSize )
@@ -2029,7 +2131,7 @@ the receiving decompression function should provide
 a dstCapacity which is > decompressedSize, by at least 1 byte.
 See https://github.com/lz4/lz4/issues/859 for details
 
-**Call shape [`LZ4_compress_destSize`](../archive.lm2#L1212):**
+**Call shape [`LZ4_compress_destSize`](../archive.lm2#L1599):**
 
 ```lm2
 archive\lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetDstSize)
@@ -2048,11 +2150,13 @@ Source: [lz4.h:255](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSizePtr` | `@int` | — |
 | `targetDstSize` | `int` | — |
 | `acceleration` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int LZ4_compress_destSize_extState ( void * state , const char * src , char * dst , int * srcSizePtr , int targetDstSize , int acceleration )
@@ -2062,7 +2166,7 @@ introduced in v1.10.0 Same as LZ4_compress_destSize(), but using an externally a
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_compress_destSize_extState`](../archive.lm2#L1394):**
+**Call shape [`LZ4_compress_destSize_extState`](../archive.lm2#L2491):**
 
 ```lm2
 archive\lz4\compress_destSize_extState(input_state input_src input_dst input_srcSizePtr input_targetDstSize input_acceleration)
@@ -2080,11 +2184,13 @@ Source: [lz4.h:630](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
 | `acceleration` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_fast ( const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
@@ -2094,7 +2200,7 @@ Same as LZ4_compress_default(), but allows selection of "acceleration" factor. T
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_compress_fast`](../archive.lm2#L1132):**
+**Call shape [`LZ4_compress_fast`](../archive.lm2#L1495):**
 
 ```lm2
 archive\lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2112,12 +2218,14 @@ Source: [lz4.h:235](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `@c.LZ4_stream_t` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `streamPtr` | `@LZ4_stream_t` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
 | `acceleration` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_fast_continue ( LZ4_stream_t * streamPtr , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
@@ -2147,7 +2255,7 @@ Note 4 : If input buffer is a ring-buffer, it can have any size, including < 64 
 
 Note 5 : After an error, the stream status is undefined (invalid), it can only be reset or freed.
 
-**Call shape [`LZ4_compress_fast_continue`](../archive.lm2#L2017):**
+**Call shape [`LZ4_compress_fast_continue`](../archive.lm2#L2228):**
 
 ```lm2
 archive\lz4\compress_fast_continue(input_streamPtr input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2166,11 +2274,13 @@ Source: [lz4.c:1848](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
 | `acceleration` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_compress_fast_extState ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
@@ -2178,7 +2288,7 @@ LZ4LIB_API int LZ4_compress_fast_extState ( void * state , const char * src , ch
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_compress_fast_extState`](../archive.lm2#L1318):**
+**Call shape [`LZ4_compress_fast_extState`](../archive.lm2#L2415):**
 
 ```lm2
 archive\lz4\compress_fast_extState(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2199,11 +2309,13 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
 | `acceleration` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_STATIC_API int LZ4_compress_fast_extState_fastReset ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
@@ -2228,7 +2340,7 @@ to call if the state buffer is known to be correctly initialized already
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_compress_fast_extState_fastReset`](../archive.lm2#L1329):**
+**Call shape [`LZ4_compress_fast_extState_fastReset`](../archive.lm2#L2426):**
 
 ```lm2
 archive\lz4\compress_fast_extState_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2246,6 +2358,8 @@ Source: [lz4.c:1560](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 No arguments.
 
+**LMX result type:** `@LZ4_stream_t`.
+
 ```c
 LZ4LIB_API LZ4_stream_t * LZ4_createStream ( void )
 ```
@@ -2254,7 +2368,7 @@ LZ4LIB_API LZ4_stream_t * LZ4_createStream ( void )
 
 **Native result:** `LZ4_stream_t *`.
 
-**Call shape [`LZ4_createStream`](../archive.lm2#L2363):**
+**Call shape [`LZ4_createStream`](../archive.lm2#L2750):**
 
 ```lm2
 archive\lz4\createStream()
@@ -2272,6 +2386,8 @@ Source: [lz4.c:1656](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 No arguments.
 
+**LMX result type:** `@LZ4_streamDecode_t`.
+
 ```c
 LZ4LIB_API LZ4_streamDecode_t * LZ4_createStreamDecode ( void )
 ```
@@ -2280,7 +2396,7 @@ LZ4LIB_API LZ4_streamDecode_t * LZ4_createStreamDecode ( void )
 
 **Native result:** `LZ4_streamDecode_t *`.
 
-**Call shape [`LZ4_createStreamDecode`](../archive.lm2#L2343):**
+**Call shape [`LZ4_createStreamDecode`](../archive.lm2#L2730):**
 
 ```lm2
 archive\lz4\createStreamDecode()
@@ -2298,6 +2414,8 @@ Source: [lz4.c:2684](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 No arguments.
 
+**LMX result type:** `@LZ4_streamHC_t`.
+
 ```c
 LZ4LIB_API LZ4_streamHC_t * LZ4_createStreamHC ( void )
 ```
@@ -2308,7 +2426,7 @@ allocation
 
 **Native result:** `LZ4_streamHC_t *`.
 
-**Call shape [`LZ4_createStreamHC`](../archive.lm2#L2354):**
+**Call shape [`LZ4_createStreamHC`](../archive.lm2#L2741):**
 
 ```lm2
 archive\lz4\createStreamHC()
@@ -2328,6 +2446,8 @@ Source: [lz4hc.c:1653](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 |---|---|---|
 | `maxBlockSize` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 LZ4LIB_API int LZ4_decoderRingBufferSize ( int maxBlockSize )
 ```
@@ -2346,7 +2466,7 @@ decoding resumes from beginning of ring buffer.
 **Result:** : minimum ring buffer size,
 or 0 if there is an error (invalid maxBlockSize).
 
-**Call shape [`LZ4_decoderRingBufferSize`](../archive.lm2#L971):**
+**Call shape [`LZ4_decoderRingBufferSize`](../archive.lm2#L1358):**
 
 ```lm2
 archive\lz4\decoderRingBufferSize(input_maxBlockSize)
@@ -2364,7 +2484,7 @@ Source: [lz4.c:2723](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `originalSize` | `int` | is the uncompressed size to regenerate. `dst` must be already allocated, its size must be >= 'originalSize' bytes. |
 
@@ -2386,8 +2506,8 @@ Source: [lz4.h:852](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamDecode` | `@c.LZ4_streamDecode_t` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `originalSize` | `int` | — |
 
@@ -2411,10 +2531,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `originalSize` | `int` | — |
-| `dictStart` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictStart` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
 
 ```c
@@ -2437,10 +2557,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `compressedSize` | `int` | — |
 | `dstCapacity` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe ( const char * src , char * dst , int compressedSize , int dstCapacity )
@@ -2464,7 +2586,7 @@ Note 2 : compressedSize and dstCapacity must be provided to the function, the co
 The implementation is free to send / store / derive this information in whichever way is most beneficial.
 If there is a need for a different format which bundles together both compressed data and its metadata, consider looking at lz4frame.h instead.
 
-**Call shape [`LZ4_decompress_safe`](../archive.lm2#L1040):**
+**Call shape [`LZ4_decompress_safe`](../archive.lm2#L1427):**
 
 ```lm2
 archive\lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCapacity)
@@ -2482,11 +2604,13 @@ Source: [lz4.c:2566](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamDecode` | `@c.LZ4_streamDecode_t` | — |
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_continue ( LZ4_streamDecode_t * LZ4_streamDecode , const char * src , char * dst , int srcSize , int dstCapacity )
@@ -2531,7 +2655,7 @@ Whenever these conditions are not possible,
 save the last 64KB of decoded data into a safe buffer where it can't be modified during decompression,
 then indicate where this data is saved using LZ4_setStreamDecode(), before decompressing next block.
 
-**Call shape [`LZ4_decompress_safe_continue`](../archive.lm2#L1817):**
+**Call shape [`LZ4_decompress_safe_continue`](../archive.lm2#L2040):**
 
 ```lm2
 archive\lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst input_srcSize input_dstCapacity)
@@ -2549,11 +2673,13 @@ Source: [lz4.c:2746](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `targetOutputSize` | `int` | — |
 | `dstCapacity` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_partial ( const char * src , char * dst , int srcSize , int targetOutputSize , int dstCapacity )
@@ -2587,7 +2713,7 @@ Note 5 : If srcSize is _larger_ than block's compressed size,
 then targetOutputSize **MUST** be <= block's decompressed size.
 Otherwise, *silent corruption will occur*.
 
-**Call shape [`LZ4_decompress_safe_partial`](../archive.lm2#L1185):**
+**Call shape [`LZ4_decompress_safe_partial`](../archive.lm2#L1548):**
 
 ```lm2
 archive\lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targetOutputSize input_dstCapacity)
@@ -2605,13 +2731,15 @@ Source: [lz4.h:283](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `compressedSize` | `int` | — |
 | `targetOutputSize` | `int` | — |
 | `maxOutputSize` | `int` | — |
-| `dictStart` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictStart` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_partial_usingDict ( const char * src , char * dst , int compressedSize , int targetOutputSize , int maxOutputSize , const char * dictStart , int dictSize )
@@ -2621,7 +2749,7 @@ Behaves the same as LZ4_decompress_safe_partial() with the added ability to spec
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_decompress_safe_partial_usingDict`](../archive.lm2#L1110):**
+**Call shape [`LZ4_decompress_safe_partial_usingDict`](../archive.lm2#L1572):**
 
 ```lm2
 archive\lz4\decompress_safe_partial_usingDict(input_src input_dst input_compressedSize input_targetOutputSize input_maxOutputSize input_dictStart input_dictSize)
@@ -2639,12 +2767,14 @@ Source: [lz4.h:559](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `src` | `const_char_ptr` | — |
 | `dst` | `@char` | — |
 | `srcSize` | `int` | — |
 | `dstCapacity` | `int` | — |
-| `dictStart` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictStart` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_usingDict ( const char * src , char * dst , int srcSize , int dstCapacity , const char * dictStart , int dictSize )
@@ -2659,7 +2789,7 @@ the dictionary must be explicitly provided within parameters
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_decompress_safe_usingDict`](../archive.lm2#L1086):**
+**Call shape [`LZ4_decompress_safe_usingDict`](../archive.lm2#L1473):**
 
 ```lm2
 archive\lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_dstCapacity input_dictStart input_dictSize)
@@ -2677,7 +2807,7 @@ Source: [lz4.c:2835](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | — |
 | `favor` | `int` | — |
 
 ```c
@@ -2688,7 +2818,7 @@ v1.8.2+ (experimental) Opt. Parser will favor decompression speed over compressi
 
 **Native result:** `void`.
 
-**Call shape [`LZ4_favorDecompressionSpeed`](../archive.lm2#L1911):**
+**Call shape [`LZ4_favorDecompressionSpeed`](../archive.lm2#L2122):**
 
 ```lm2
 archive\lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
@@ -2706,7 +2836,9 @@ Source: [lz4hc.h:341](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_freeStream ( LZ4_stream_t * streamPtr )
@@ -2714,7 +2846,7 @@ LZ4LIB_API int LZ4_freeStream ( LZ4_stream_t * streamPtr )
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_freeStream`](../archive.lm2#L2485):**
+**Call shape [`LZ4_freeStream`](../archive.lm2#L2872):**
 
 ```lm2
 archive\lz4\freeStream(input_streamPtr)
@@ -2734,7 +2866,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_stream` | `@c.LZ4_streamDecode_t` | — |
+| `LZ4_stream` | `@LZ4_streamDecode_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_freeStreamDecode ( LZ4_streamDecode_t * LZ4_stream )
@@ -2742,7 +2876,7 @@ LZ4LIB_API int LZ4_freeStreamDecode ( LZ4_streamDecode_t * LZ4_stream )
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_freeStreamDecode`](../archive.lm2#L2465):**
+**Call shape [`LZ4_freeStreamDecode`](../archive.lm2#L2852):**
 
 ```lm2
 archive\lz4\freeStreamDecode(input_LZ4_stream)
@@ -2762,7 +2896,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_freeStreamHC ( LZ4_streamHC_t * streamHCPtr )
@@ -2770,7 +2906,7 @@ LZ4LIB_API int LZ4_freeStreamHC ( LZ4_streamHC_t * streamHCPtr )
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_freeStreamHC`](../archive.lm2#L2475):**
+**Call shape [`LZ4_freeStreamHC`](../archive.lm2#L2862):**
 
 ```lm2
 archive\lz4\freeStreamHC(input_streamHCPtr)
@@ -2793,6 +2929,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `stateBuffer` | `@` | — |
 | `size` | `size_t` | — |
 
+**LMX result type:** `@LZ4_stream_t`.
+
 ```c
 LZ4LIB_API LZ4_stream_t * LZ4_initStream ( void * stateBuffer , size_t size )
 ```
@@ -2810,7 +2948,7 @@ Note3: Before v1.9.0, use LZ4_resetStream() instead
 
 **Native result:** `LZ4_stream_t *`.
 
-**Call shape [`LZ4_initStream`](../archive.lm2#L1421):**
+**Call shape [`LZ4_initStream`](../archive.lm2#L2518):**
 
 ```lm2
 archive\lz4\initStream(input_stateBuffer input_size)
@@ -2831,6 +2969,8 @@ Source: [lz4.h:752](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 | `buffer` | `@` | — |
 | `size` | `size_t` | — |
 
+**LMX result type:** `@LZ4_streamHC_t`.
+
 ```c
 LZ4LIB_API LZ4_streamHC_t * LZ4_initStreamHC ( void * buffer , size_t size )
 ```
@@ -2839,7 +2979,7 @@ v1.9.0+ Required before first use of a statically allocated LZ4_streamHC_t. Befo
 
 **Native result:** `LZ4_streamHC_t *`.
 
-**Call shape [`LZ4_initStreamHC`](../archive.lm2#L1408):**
+**Call shape [`LZ4_initStreamHC`](../archive.lm2#L2505):**
 
 ```lm2
 archive\lz4\initStreamHC(input_buffer input_size)
@@ -2857,9 +2997,11 @@ Source: [lz4hc.h:281](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `@c.LZ4_stream_t` | — |
-| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `streamPtr` | `@LZ4_stream_t` | — |
+| `dictionary` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_loadDict ( LZ4_stream_t * streamPtr , const char * dictionary , int dictSize )
@@ -2869,7 +3011,7 @@ Use this function to reference a static dictionary into LZ4_stream_t. The dictio
 
 **Result:** : loaded dictionary size, in bytes (note: only the last 64 KB are loaded)
 
-**Call shape [`LZ4_loadDict`](../archive.lm2#L1974):**
+**Call shape [`LZ4_loadDict`](../archive.lm2#L2185):**
 
 ```lm2
 archive\lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
@@ -2887,9 +3029,11 @@ Source: [lz4.h:369](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
-| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | — |
+| `dictionary` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_loadDictHC ( LZ4_streamHC_t * streamHCPtr , const char * dictionary , int dictSize )
@@ -2899,7 +3043,7 @@ LZ4_streamHCPtr is presumed properly initialized
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_loadDictHC`](../archive.lm2#L1844):**
+**Call shape [`LZ4_loadDictHC`](../archive.lm2#L2055):**
 
 ```lm2
 archive\lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
@@ -2917,9 +3061,11 @@ Source: [lz4hc.c:1730](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `@c.LZ4_stream_t` | — |
-| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `streamPtr` | `@LZ4_stream_t` | — |
+| `dictionary` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_loadDictSlow ( LZ4_stream_t * streamPtr , const char * dictionary , int dictSize )
@@ -2929,7 +3075,7 @@ v1.10.0+ Same as LZ4_loadDict(), but uses a bit more cpu to reference the dictio
 
 **Result:** : loaded dictionary size, in bytes (note: only the last 64 KB are loaded)
 
-**Call shape [`LZ4_loadDictSlow`](../archive.lm2#L1985):**
+**Call shape [`LZ4_loadDictSlow`](../archive.lm2#L2196):**
 
 ```lm2
 archive\lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
@@ -2947,7 +3093,7 @@ Source: [lz4.h:382](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | — |
 
 ```c
 LZ4_DEPRECATED ( "use LZ4_initStream(s, sizeof(*s)) instead" ) LZ4LIB_API void LZ4_resetStream ( LZ4_stream_t * streamPtr )
@@ -2972,7 +3118,7 @@ Source: [lz4.c:1692](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | — |
 | `compressionLevel` | `int` | — |
 
 ```c
@@ -2997,7 +3143,7 @@ Source: [lz4hc.c:1697](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | — |
 | `compressionLevel` | `int` | — |
 
 ```c
@@ -3045,7 +3191,7 @@ just by resetting it, using LZ4_resetStreamHC_fast().
 
 **Native result:** `void`.
 
-**Call shape [`LZ4_resetStreamHC_fast`](../archive.lm2#L1925):**
+**Call shape [`LZ4_resetStreamHC_fast`](../archive.lm2#L2136):**
 
 ```lm2
 archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
@@ -3063,7 +3209,7 @@ Source: [lz4hc.h:115](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | — |
 
 ```c
 LZ4LIB_API void LZ4_resetStream_fast ( LZ4_stream_t * streamPtr )
@@ -3091,7 +3237,7 @@ Invoking LZ4_resetStream_fast() before is redundant, and even counterproductive.
 
 **Native result:** `void`.
 
-**Call shape [`LZ4_resetStream_fast`](../archive.lm2#L2495):**
+**Call shape [`LZ4_resetStream_fast`](../archive.lm2#L2882):**
 
 ```lm2
 archive\lz4\resetStream_fast(input_streamPtr)
@@ -3109,9 +3255,11 @@ Source: [lz4.h:345](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `streamPtr` | `@LZ4_stream_t` | — |
 | `safeBuffer` | `@char` | — |
 | `maxDictSize` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_saveDict ( LZ4_stream_t * streamPtr , char * safeBuffer , int maxDictSize )
@@ -3129,7 +3277,7 @@ one can therefore call LZ4_compress_fast_continue() right after.
 
 : saved dictionary size in bytes (necessarily <= dictSize), or 0 if error.
 
-**Call shape [`LZ4_saveDict`](../archive.lm2#L2036):**
+**Call shape [`LZ4_saveDict`](../archive.lm2#L2247):**
 
 ```lm2
 archive\lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
@@ -3147,9 +3295,11 @@ Source: [lz4.c:1958](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `streamHCPtr` | `@LZ4_streamHC_t` | — |
 | `safeBuffer` | `@char` | — |
 | `maxDictSize` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_saveDictHC ( LZ4_streamHC_t * streamHCPtr , char * safeBuffer , int maxDictSize )
@@ -3167,7 +3317,7 @@ This function is always successful, and expects its arguments to be valid.
 To this end, let's remind that (NULL,0) is valid,
 but (NULL,!0) is not, and will result in a segfault (or assert() depending on compilation mode).
 
-**Call shape [`LZ4_saveDictHC`](../archive.lm2#L1943):**
+**Call shape [`LZ4_saveDictHC`](../archive.lm2#L2154):**
 
 ```lm2
 archive\lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
@@ -3185,7 +3335,7 @@ Source: [lz4hc.c:1851](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | — |
 | `compressionLevel` | `int` | — |
 
 ```c
@@ -3196,7 +3346,7 @@ v1.8.0+ (experimental) It's possible to change compression level between success
 
 **Native result:** `void`.
 
-**Call shape [`LZ4_setCompressionLevel`](../archive.lm2#L1898):**
+**Call shape [`LZ4_setCompressionLevel`](../archive.lm2#L2109):**
 
 ```lm2
 archive\lz4\setCompressionLevel(input_LZ4_streamHCPtr input_compressionLevel)
@@ -3214,9 +3364,11 @@ Source: [lz4hc.h:333](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamDecode` | `@c.LZ4_streamDecode_t` | — |
-| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `LZ4_streamDecode` | `@LZ4_streamDecode_t` | — |
+| `dictionary` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LZ4LIB_API int LZ4_setStreamDecode ( LZ4_streamDecode_t * LZ4_streamDecode , const char * dictionary , int dictSize )
@@ -3231,7 +3383,7 @@ Loading a size of 0 is allowed (same effect as no dictionary).
 
 **Result:** : 1 if OK, 0 if error
 
-**Call shape [`LZ4_setStreamDecode`](../archive.lm2#L1779):**
+**Call shape [`LZ4_setStreamDecode`](../archive.lm2#L2002):**
 
 ```lm2
 archive\lz4\setStreamDecode(input_LZ4_streamDecode input_dictionary input_dictSize)
@@ -3249,6 +3401,8 @@ Source: [lz4.c:2701](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 LZ4LIB_API int LZ4_sizeofState ( void )
 ```
@@ -3257,7 +3411,7 @@ Same as LZ4_compress_fast(), using an externally allocated memory space for its 
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_sizeofState`](../archive.lm2#L2320):**
+**Call shape [`LZ4_sizeofState`](../archive.lm2#L2707):**
 
 ```lm2
 archive\lz4\sizeofState()
@@ -3275,6 +3429,8 @@ Source: [lz4.h:246](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 LZ4LIB_API int LZ4_sizeofStateHC ( void )
 ```
@@ -3283,7 +3439,7 @@ Same as LZ4_compress_HC(), but using an externally allocated memory segment for 
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_sizeofStateHC`](../archive.lm2#L2328):**
+**Call shape [`LZ4_sizeofStateHC`](../archive.lm2#L2715):**
 
 ```lm2
 archive\lz4\sizeofStateHC()
@@ -3301,6 +3457,8 @@ Source: [lz4hc.h:77](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 LZ4LIB_API int LZ4_versionNumber ( void )
 ```
@@ -3313,7 +3471,7 @@ Local Utils
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_versionNumber`](../archive.lm2#L2334):**
+**Call shape [`LZ4_versionNumber`](../archive.lm2#L2721):**
 
 ```lm2
 archive\lz4\versionNumber()
@@ -3331,6 +3489,8 @@ Source: [lz4.c:774](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 LZ4LIB_API const char * LZ4_versionString ( void )
 ```
@@ -3339,7 +3499,7 @@ LZ4LIB_API const char * LZ4_versionString ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`LZ4_versionString`](../archive.lm2#L2303):**
+**Call shape [`LZ4_versionString`](../archive.lm2#L2690):**
 
 ```lm2
 archive\lz4\versionString()
@@ -3357,9 +3517,11 @@ Source: [lz4.h:147](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `input` | `const_void_ptr` | — |
 | `length` | `size_t` | — |
-| `seed` | `unsigned` | — |
+| `seed` | `uint` | — |
+
+**LMX result type:** `XXH32_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH32_hash_t XXH32 ( const void * input , size_t length , unsigned int seed )
@@ -3369,7 +3531,7 @@ Calculate the 32-bit hash of sequence "length" bytes stored at memory address "i
 
 **Native result:** `XXH32_hash_t`.
 
-**Call shape [`XXH32`](../archive.lm2#L1279):**
+**Call shape [`XXH32`](../archive.lm2#L1649):**
 
 ```lm2
 archive\lz4\XXH32(input_input input_length input_seed)
@@ -3387,8 +3549,8 @@ Source: [xxhash.h:164](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `@c.XXH32_canonical_t` | — |
-| `hash` | `c.XXH32_hash_t` | — |
+| `dst` | `@XXH32_canonical_t` | — |
+| `hash` | `XXH32_hash_t` | — |
 
 ```c
 XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_hash_t hash )
@@ -3398,7 +3560,7 @@ Default XXH result types are basic unsigned 32 and 64 bits. The canonical repres
 
 **Native result:** `void`.
 
-**Call shape [`XXH32_canonicalFromHash`](../archive.lm2#L2067):**
+**Call shape [`XXH32_canonicalFromHash`](../archive.lm2#L2290):**
 
 ```lm2
 archive\lz4\XXH32_canonicalFromHash(input_dst input_hash)
@@ -3416,8 +3578,8 @@ Source: [xxhash.c:559](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst_state` | `@c.XXH32_state_t` | — |
-| `src_state` | `c.lmx_systems_lz4_readonly_XXH32_state_t_2031e1bb90` | — |
+| `dst_state` | `@XXH32_state_t` | — |
+| `src_state` | `@const_XXH32_state_t` | — |
 
 ```c
 XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_state_t * src_state )
@@ -3425,7 +3587,7 @@ XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_st
 
 **Native result:** `void`.
 
-**Call shape [`XXH32_copyState`](../archive.lm2#L2078):**
+**Call shape [`XXH32_copyState`](../archive.lm2#L2315):**
 
 ```lm2
 archive\lz4\XXH32_copyState(input_dst_state input_src_state)
@@ -3445,6 +3607,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@XXH32_state_t`.
+
 ```c
 XXH_PUBLIC_API XXH32_state_t * XXH32_createState ( void )
 ```
@@ -3453,7 +3617,7 @@ XXH_PUBLIC_API XXH32_state_t * XXH32_createState ( void )
 
 **Native result:** `XXH32_state_t *`.
 
-**Call shape [`XXH32_createState`](../archive.lm2#L2372):**
+**Call shape [`XXH32_createState`](../archive.lm2#L2759):**
 
 ```lm2
 archive\lz4\XXH32_createState()
@@ -3471,7 +3635,9 @@ Source: [xxhash.c:420](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_systems_lz4_readonly_XXH32_state_t_2031e1bb90` | — |
+| `statePtr` | `@const_XXH32_state_t` | — |
+
+**LMX result type:** `XXH32_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )
@@ -3479,7 +3645,7 @@ XXH_PUBLIC_API XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )
 
 **Native result:** `XXH32_hash_t`.
 
-**Call shape [`XXH32_digest`](../archive.lm2#L922):**
+**Call shape [`XXH32_digest`](../archive.lm2#L2968):**
 
 ```lm2
 archive\lz4\XXH32_digest(input_statePtr)
@@ -3499,7 +3665,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@c.XXH32_state_t` | — |
+| `statePtr` | `@XXH32_state_t` | — |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
@@ -3507,7 +3675,7 @@ XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape [`XXH32_freeState`](../archive.lm2#L2518):**
+**Call shape [`XXH32_freeState`](../archive.lm2#L2905):**
 
 ```lm2
 archive\lz4\XXH32_freeState(input_statePtr)
@@ -3527,7 +3695,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_XXH32_canonical_t_60f849018d` | — |
+| `src` | `@const_XXH32_canonical_t` | — |
+
+**LMX result type:** `XXH32_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * src )
@@ -3535,7 +3705,7 @@ XXH_PUBLIC_API XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * 
 
 **Native result:** `XXH32_hash_t`.
 
-**Call shape [`XXH32_hashFromCanonical`](../archive.lm2#L912):**
+**Call shape [`XXH32_hashFromCanonical`](../archive.lm2#L2958):**
 
 ```lm2
 archive\lz4\XXH32_hashFromCanonical(input_src)
@@ -3555,8 +3725,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@c.XXH32_state_t` | — |
-| `seed` | `unsigned` | — |
+| `statePtr` | `@XXH32_state_t` | — |
+| `seed` | `uint` | — |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , unsigned int seed )
@@ -3564,7 +3736,7 @@ XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , unsigned i
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape [`XXH32_reset`](../archive.lm2#L2104):**
+**Call shape [`XXH32_reset`](../archive.lm2#L2327):**
 
 ```lm2
 archive\lz4\XXH32_reset(input_statePtr input_seed)
@@ -3584,9 +3756,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@c.XXH32_state_t` | — |
-| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `statePtr` | `@XXH32_state_t` | — |
+| `input` | `const_void_ptr` | — |
 | `length` | `size_t` | — |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_update ( XXH32_state_t * statePtr , const void * input , size_t length )
@@ -3594,7 +3768,7 @@ XXH_PUBLIC_API XXH_errorcode XXH32_update ( XXH32_state_t * statePtr , const voi
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape [`XXH32_update`](../archive.lm2#L2092):**
+**Call shape [`XXH32_update`](../archive.lm2#L2304):**
 
 ```lm2
 archive\lz4\XXH32_update(input_statePtr input_input input_length)
@@ -3614,9 +3788,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `input` | `const_void_ptr` | — |
 | `length` | `size_t` | — |
-| `seed` | `c.lmx_systems_lz4_unsigned_long_long_11da1ec8e9` | — |
+| `seed` | `ulonglong` | — |
+
+**LMX result type:** `XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH64_hash_t XXH64 ( const void * input , size_t length , unsigned long long seed )
@@ -3626,7 +3802,7 @@ Calculate the 64-bit hash of sequence of length "len" stored at memory address "
 
 **Native result:** `XXH64_hash_t`.
 
-**Call shape [`XXH64`](../archive.lm2#L1262):**
+**Call shape [`XXH64`](../archive.lm2#L1666):**
 
 ```lm2
 archive\lz4\XXH64(input_input input_length input_seed)
@@ -3644,8 +3820,8 @@ Source: [xxhash.h:221](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `@c.XXH64_canonical_t` | — |
-| `hash` | `c.XXH64_hash_t` | — |
+| `dst` | `@XXH64_canonical_t` | — |
+| `hash` | `XXH64_hash_t` | — |
 
 ```c
 XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH64_canonical_t * dst , XXH64_hash_t hash )
@@ -3655,7 +3831,7 @@ XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH64_canonical_t * dst , XXH64_ha
 
 **Native result:** `void`.
 
-**Call shape [`XXH64_canonicalFromHash`](../archive.lm2#L2116):**
+**Call shape [`XXH64_canonicalFromHash`](../archive.lm2#L2339):**
 
 ```lm2
 archive\lz4\XXH64_canonicalFromHash(input_dst input_hash)
@@ -3673,8 +3849,8 @@ Source: [xxhash.c:1016](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst_state` | `@c.XXH64_state_t` | — |
-| `src_state` | `c.lmx_systems_lz4_readonly_XXH64_state_t_6a8f7deb85` | — |
+| `dst_state` | `@XXH64_state_t` | — |
+| `src_state` | `@const_XXH64_state_t` | — |
 
 ```c
 XXH_PUBLIC_API void XXH64_copyState ( XXH64_state_t * dst_state , const XXH64_state_t * src_state )
@@ -3682,7 +3858,7 @@ XXH_PUBLIC_API void XXH64_copyState ( XXH64_state_t * dst_state , const XXH64_st
 
 **Native result:** `void`.
 
-**Call shape [`XXH64_copyState`](../archive.lm2#L2127):**
+**Call shape [`XXH64_copyState`](../archive.lm2#L2364):**
 
 ```lm2
 archive\lz4\XXH64_copyState(input_dst_state input_src_state)
@@ -3702,6 +3878,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@XXH64_state_t`.
+
 ```c
 XXH_PUBLIC_API XXH64_state_t * XXH64_createState ( void )
 ```
@@ -3710,7 +3888,7 @@ XXH_PUBLIC_API XXH64_state_t * XXH64_createState ( void )
 
 **Native result:** `XXH64_state_t *`.
 
-**Call shape [`XXH64_createState`](../archive.lm2#L2381):**
+**Call shape [`XXH64_createState`](../archive.lm2#L2768):**
 
 ```lm2
 archive\lz4\XXH64_createState()
@@ -3728,7 +3906,9 @@ Source: [xxhash.c:881](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_systems_lz4_readonly_XXH64_state_t_6a8f7deb85` | — |
+| `statePtr` | `@const_XXH64_state_t` | — |
+
+**LMX result type:** `XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH64_hash_t XXH64_digest ( const XXH64_state_t * statePtr )
@@ -3736,7 +3916,7 @@ XXH_PUBLIC_API XXH64_hash_t XXH64_digest ( const XXH64_state_t * statePtr )
 
 **Native result:** `XXH64_hash_t`.
 
-**Call shape [`XXH64_digest`](../archive.lm2#L942):**
+**Call shape [`XXH64_digest`](../archive.lm2#L2988):**
 
 ```lm2
 archive\lz4\XXH64_digest(input_statePtr)
@@ -3756,7 +3936,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@c.XXH64_state_t` | — |
+| `statePtr` | `@XXH64_state_t` | — |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
@@ -3764,7 +3946,7 @@ XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape [`XXH64_freeState`](../archive.lm2#L2528):**
+**Call shape [`XXH64_freeState`](../archive.lm2#L2915):**
 
 ```lm2
 archive\lz4\XXH64_freeState(input_statePtr)
@@ -3784,7 +3966,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_systems_lz4_readonly_XXH64_canonical_t_70ede369da` | — |
+| `src` | `@const_XXH64_canonical_t` | — |
+
+**LMX result type:** `XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH64_hash_t XXH64_hashFromCanonical ( const XXH64_canonical_t * src )
@@ -3792,7 +3976,7 @@ XXH_PUBLIC_API XXH64_hash_t XXH64_hashFromCanonical ( const XXH64_canonical_t * 
 
 **Native result:** `XXH64_hash_t`.
 
-**Call shape [`XXH64_hashFromCanonical`](../archive.lm2#L932):**
+**Call shape [`XXH64_hashFromCanonical`](../archive.lm2#L2978):**
 
 ```lm2
 archive\lz4\XXH64_hashFromCanonical(input_src)
@@ -3812,8 +3996,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@c.XXH64_state_t` | — |
-| `seed` | `c.lmx_systems_lz4_unsigned_long_long_11da1ec8e9` | — |
+| `statePtr` | `@XXH64_state_t` | — |
+| `seed` | `ulonglong` | — |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH64_state_t * statePtr , unsigned long long seed )
@@ -3821,7 +4007,7 @@ XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH64_state_t * statePtr , unsigned l
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape [`XXH64_reset`](../archive.lm2#L2153):**
+**Call shape [`XXH64_reset`](../archive.lm2#L2376):**
 
 ```lm2
 archive\lz4\XXH64_reset(input_statePtr input_seed)
@@ -3841,9 +4027,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@c.XXH64_state_t` | — |
-| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `statePtr` | `@XXH64_state_t` | — |
+| `input` | `const_void_ptr` | — |
 | `length` | `size_t` | — |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_update ( XXH64_state_t * statePtr , const void * input , size_t length )
@@ -3851,7 +4039,7 @@ XXH_PUBLIC_API XXH_errorcode XXH64_update ( XXH64_state_t * statePtr , const voi
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape [`XXH64_update`](../archive.lm2#L2141):**
+**Call shape [`XXH64_update`](../archive.lm2#L2353):**
 
 ```lm2
 archive\lz4\XXH64_update(input_statePtr input_input input_length)
@@ -3871,6 +4059,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `uint`.
+
 ```c
 XXH_PUBLIC_API unsigned XXH_versionNumber ( void )
 ```
@@ -3879,7 +4069,7 @@ XXH_PUBLIC_API unsigned XXH_versionNumber ( void )
 
 **Native result:** `unsigned`.
 
-**Call shape [`XXH_versionNumber`](../archive.lm2#L2404):**
+**Call shape [`XXH_versionNumber`](../archive.lm2#L2791):**
 
 ```lm2
 archive\lz4\XXH_versionNumber()

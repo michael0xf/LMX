@@ -12,9 +12,9 @@ A network loop needs buffers, queues, timers and error information. These operat
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L2784) | Client/server packet transport, endpoint values and connection tokens. |
-| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L15240) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
-| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L6434) | Reliable packet delivery over UDP and connection management. |
+| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L3604) | Client/server packet transport, endpoint values and connection tokens. |
+| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L18800) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
+| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L8214) | Reliable packet delivery over UDP and connection management. |
 
 <a id="purpose-runtime"></a>
 ## Buffers, timers and system services
@@ -25,9 +25,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
 `details`, `result`, `err` — Details supplies a Cute Net failure message; is_error tests result. Err is a lwIP code to convert to errno or text. Success and the ENet version query take no arguments.
 
-- [`net\cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L2834)
+- [`net\cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L3754)
 
-  **Call shape [`cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L2834):**
+  **Call shape [`cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L3754):**
 
   ```lm2
   net\cute_net\cn_error_failure(input_details)
@@ -39,9 +39,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_819d63a9f80afa8d).
 
-- [`net\cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L3201)
+- [`net\cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L4151)
 
-  **Call shape [`cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L3201):**
+  **Call shape [`cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L4151):**
 
   ```lm2
   net\cute_net\cn_error_success()
@@ -53,9 +53,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_06b89b8b3690784a).
 
-- [`net\cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L2814)
+- [`net\cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L3704)
 
-  **Call shape [`cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L2814):**
+  **Call shape [`cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L3704):**
 
   ```lm2
   net\cute_net\cn_is_error(input_result)
@@ -67,13 +67,13 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_53e1bb4634ea748a).
 
-- [`net\enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L7135)
+- [`net\enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L9185)
 
   Gives the linked version of the ENet library.
 
   **Result:** the version number
 
-  **Call shape [`enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L7135):**
+  **Call shape [`enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L9185):**
 
   ```lm2
   net\enet\enet_linked_version()
@@ -85,9 +85,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_e9f8f3732a9cfb93).
 
-- [`net\err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L15257)
+- [`net\err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L19221)
 
-  **Call shape [`err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L15257):**
+  **Call shape [`err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L19221):**
 
   ```lm2
   net\lwip\err_to_errno(input_err)
@@ -99,9 +99,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3e31f01f279eae09).
 
-- [`net\lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L15248)
+- [`net\lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L19212)
 
-  **Call shape [`lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L15248):**
+  **Call shape [`lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L19212):**
 
   ```lm2
   net\lwip\lwip_strerr(input_err)
@@ -125,11 +125,11 @@ Creation and initialization prepare working state; reset returns it to the start
 | `proto`, `name`, `sys` | Proto/sys holds the counters to print; name labels the protocol group. |
 | `sem`, `mutex`, `count`, `timeout`, `ms`, `pval` | Sem/mutex is a synchronization object; count sets the initial semaphore state. Timeout and ms are milliseconds; zero timeout waits indefinitely. Unprotect restores pval returned by protect. |
 
-- [`net\enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L7175)
+- [`net\enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L9225)
 
   Shuts down ENet globally. Should be called when a program that has initialized ENet exits.
 
-  **Call shape [`enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L7175):**
+  **Call shape [`enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L9225):**
 
   ```lm2
   net\enet\enet_deinitialize()
@@ -141,13 +141,13 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_d687bcd92a334e83).
 
-- [`net\enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L7159)
+- [`net\enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L9209)
 
   Initializes ENet globally. Must be called prior to using any functions in ENet.
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape [`enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L7159):**
+  **Call shape [`enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L9209):**
 
   ```lm2
   net\enet\enet_initialize()
@@ -159,13 +159,13 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_0999b4a7787886f9).
 
-- [`net\enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L6679)
+- [`net\enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8729)
 
   Initializes ENet globally and supplies user-overridden callbacks. Must be called prior to using any functions in ENet. Do not use enet_initialize() if you use this variant. Make sure the ENetCallbacks structure is zeroed out so that any additional callbacks added in future versions will be properly ignored.
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape [`enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L6679):**
+  **Call shape [`enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8729):**
 
   ```lm2
   net\enet\enet_initialize_with_callbacks(input_version input_inits)
@@ -177,11 +177,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_f2b4f130166b8ba7).
 
-- [`net\lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L20675)
+- [`net\lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L23739)
 
   Use a special, reproducible version of rand() for fuzz tests?
 
-  **Call shape [`lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L20675):**
+  **Call shape [`lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L23739):**
 
   ```lm2
   net\lwip\lwip_fuzz_rand()
@@ -193,9 +193,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9c006489c5b24766).
 
-- [`net\lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L20612)
+- [`net\lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L23568)
 
-  **Call shape [`lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L20612):**
+  **Call shape [`lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L23568):**
 
   ```lm2
   net\lwip\lwip_if_indextoname(input_ifindex input_ifname)
@@ -207,9 +207,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fe891894cfd73e9e).
 
-- [`net\lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L15289)
+- [`net\lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L18899)
 
-  **Call shape [`lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L15289):**
+  **Call shape [`lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L18899):**
 
   ```lm2
   net\lwip\lwip_if_nametoindex(input_ifname)
@@ -221,11 +221,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d280d3375f0e4b2d).
 
-- [`net\lwip_init`](../../docs/core_catalog/bindings/net.lm2#L20793)
+- [`net\lwip_init`](../../docs/core_catalog/bindings/net.lm2#L23849)
 
   Modules initialization
 
-  **Call shape [`lwip_init`](../../docs/core_catalog/bindings/net.lm2#L20793):**
+  **Call shape [`lwip_init`](../../docs/core_catalog/bindings/net.lm2#L23849):**
 
   ```lm2
   net\lwip\lwip_init()
@@ -237,11 +237,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7a3848ee657db89c).
 
-- [`net\lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L20582)
+- [`net\lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L20200)
 
   This can be #defined to itoa() or snprintf(result, bufsize, "%d", number) depending on your platform
 
-  **Call shape [`lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L20582):**
+  **Call shape [`lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L20200):**
 
   ```lm2
   net\lwip\lwip_itoa(input_result input_bufsize input_number)
@@ -253,11 +253,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a5ff621174d189d5).
 
-- [`net\lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L16485)
+- [`net\lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L19414)
 
   This can be #defined to strnistr() depending on your platform
 
-  **Call shape [`lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L16485):**
+  **Call shape [`lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L19414):**
 
   ```lm2
   net\lwip\lwip_strnistr(input_buffer input_token input_n)
@@ -269,11 +269,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b7f012a70b2ead63).
 
-- [`net\lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L16493)
+- [`net\lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L19422)
 
   This can be #defined to strnstr() depending on your platform
 
-  **Call shape [`lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L16493):**
+  **Call shape [`lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L19422):**
 
   ```lm2
   net\lwip\lwip_strnstr(input_buffer input_token input_n)
@@ -285,9 +285,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_53dca5ee3d28554f).
 
-- [`net\netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15681)
+- [`net\netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L24385)
 
-  **Call shape [`netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15681):**
+  **Call shape [`netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L24385):**
 
   ```lm2
   net\lwip\netbuf_chain(input_head input_tail)
@@ -299,9 +299,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_eca6672811c8f4e1).
 
-- [`net\netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L17368)
+- [`net\netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L20828)
 
-  **Call shape [`netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L17368):**
+  **Call shape [`netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L20828):**
 
   ```lm2
   net\lwip\netbuf_data(input_buf input_dataptr input_len)
@@ -313,9 +313,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_962fee5476d1c7ff).
 
-- [`net\netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L15661)
+- [`net\netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L24365)
 
-  **Call shape [`netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L15661):**
+  **Call shape [`netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L24365):**
 
   ```lm2
   net\lwip\netbuf_delete(input_buf)
@@ -327,9 +327,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b6580e29311a747d).
 
-- [`net\netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L15666)
+- [`net\netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L24370)
 
-  **Call shape [`netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L15666):**
+  **Call shape [`netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L24370):**
 
   ```lm2
   net\lwip\netbuf_first(input_buf)
@@ -341,11 +341,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_075ad22dedd9fce6).
 
-- [`net\netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L20622)
+- [`net\netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L23694)
 
   Network buffer functions:
 
-  **Call shape [`netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L20622):**
+  **Call shape [`netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L23694):**
 
   ```lm2
   net\lwip\netbuf_new()
@@ -357,9 +357,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f21d2c06975cb73a).
 
-- [`net\netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L15653)
+- [`net\netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L24357)
 
-  **Call shape [`netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L15653):**
+  **Call shape [`netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L24357):**
 
   ```lm2
   net\lwip\netbuf_next(input_buf)
@@ -371,9 +371,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ec275e8d8faa3d80).
 
-- [`net\netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L17342)
+- [`net\netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L20814)
 
-  **Call shape [`netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L17342):**
+  **Call shape [`netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L20814):**
 
   ```lm2
   net\lwip\netbuf_ref(input_buf input_dataptr input_size)
@@ -385,11 +385,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f685b13f3d0e5a82).
 
-- [`net\stats_display`](../../docs/core_catalog/bindings/net.lm2#L20868)
+- [`net\stats_display`](../../docs/core_catalog/bindings/net.lm2#L23924)
 
   Display of statistics
 
-  **Call shape [`stats_display`](../../docs/core_catalog/bindings/net.lm2#L20868):**
+  **Call shape [`stats_display`](../../docs/core_catalog/bindings/net.lm2#L23924):**
 
   ```lm2
   net\lwip\stats_display()
@@ -401,9 +401,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_bd7f92798e4874c1).
 
-- [`net\stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L19265)
+- [`net\stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L22737)
 
-  **Call shape [`stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L19265):**
+  **Call shape [`stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L22737):**
 
   ```lm2
   net\lwip\stats_display_proto(input_proto input_name)
@@ -415,9 +415,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d20c7c752dc413df).
 
-- [`net\stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L16065)
+- [`net\stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L24769)
 
-  **Call shape [`stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L16065):**
+  **Call shape [`stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L24769):**
 
   ```lm2
   net\lwip\stats_display_sys(input_sys)
@@ -429,11 +429,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9a20318f3b938bea).
 
-- [`net\stats_init`](../../docs/core_catalog/bindings/net.lm2#L20874)
+- [`net\stats_init`](../../docs/core_catalog/bindings/net.lm2#L23930)
 
   Init statistics
 
-  **Call shape [`stats_init`](../../docs/core_catalog/bindings/net.lm2#L20874):**
+  **Call shape [`stats_init`](../../docs/core_catalog/bindings/net.lm2#L23930):**
 
   ```lm2
   net\lwip\stats_init()
@@ -445,11 +445,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f3748e20a5b3694e).
 
-- [`net\sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L20666)
+- [`net\sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L23730)
 
   sys_prot_t sys_arch_protect(void)
 
-  **Call shape [`sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L20666):**
+  **Call shape [`sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L23730):**
 
   ```lm2
   net\lwip\sys_arch_protect()
@@ -461,13 +461,13 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b01eb6845331da9e).
 
-- [`net\sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L20555)
+- [`net\sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L23270)
 
   semaphores are 1-based because RAM is initialized as 0, which would be valid
 
   **Result:** SYS_ARCH_TIMEOUT on timeout, any other value on success
 
-  **Call shape [`sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L20555):**
+  **Call shape [`sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L23270):**
 
   ```lm2
   net\lwip\sys_arch_sem_wait(input_sem input_timeout)
@@ -479,11 +479,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_24ff033e527926f4).
 
-- [`net\sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L16232)
+- [`net\sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L25397)
 
   void sys_arch_unprotect(sys_prot_t pval)
 
-  **Call shape [`sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L16232):**
+  **Call shape [`sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L25397):**
 
   ```lm2
   net\lwip\sys_arch_unprotect(input_pval)
@@ -495,9 +495,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5e558bcc9f8ac685).
 
-- [`net\sys_init`](../../docs/core_catalog/bindings/net.lm2#L20879)
+- [`net\sys_init`](../../docs/core_catalog/bindings/net.lm2#L23935)
 
-  **Call shape [`sys_init`](../../docs/core_catalog/bindings/net.lm2#L20879):**
+  **Call shape [`sys_init`](../../docs/core_catalog/bindings/net.lm2#L23935):**
 
   ```lm2
   net\lwip\sys_init()
@@ -519,11 +519,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_db6dc9cb9846d4fb).
 
-- [`net\sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L16254)
+- [`net\sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L25549)
 
   Sleep for some ms. Timeouts are NOT processed while sleeping.
 
-  **Call shape [`sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L16254):**
+  **Call shape [`sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L25549):**
 
   ```lm2
   net\lwip\sys_msleep(input_ms)
@@ -535,9 +535,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_80bd15115e920c42).
 
-- [`net\sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L21006)
+- [`net\sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L24929)
 
-  **Call shape [`sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L21006):**
+  **Call shape [`sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L24929):**
 
   ```lm2
   net\lwip\sys_mutex_lock(input_mutex)
@@ -549,13 +549,13 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3a1a17bd4483e701).
 
-- [`net\sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L20984)
+- [`net\sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L24907)
 
   Create a new mutex
 
   **Result:** ERR_OK if successful, another err_t otherwise
 
-  **Call shape [`sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L20984):**
+  **Call shape [`sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L24907):**
 
   ```lm2
   net\lwip\sys_mutex_new(input_mutex)
@@ -567,9 +567,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_99239eb2c34ee346).
 
-- [`net\sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L21011)
+- [`net\sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24934)
 
-  **Call shape [`sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L21011):**
+  **Call shape [`sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24934):**
 
   ```lm2
   net\lwip\sys_mutex_set_invalid(input_mutex)
@@ -581,9 +581,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_52b65579d984d10b).
 
-- [`net\sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L21016)
+- [`net\sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L24939)
 
-  **Call shape [`sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L21016):**
+  **Call shape [`sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L24939):**
 
   ```lm2
   net\lwip\sys_mutex_unlock(input_mutex)
@@ -595,9 +595,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a72fac059250d58a).
 
-- [`net\sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L20993)
+- [`net\sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L24916)
 
-  **Call shape [`sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L20993):**
+  **Call shape [`sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L24916):**
 
   ```lm2
   net\lwip\sys_mutex_valid(input_mutex)
@@ -619,11 +619,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a863350c59bb80f6).
 
-- [`net\sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L20568)
+- [`net\sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L23283)
 
   **Result:** ERR_OK if successful, another err_t otherwise
 
-  **Call shape [`sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L20568):**
+  **Call shape [`sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L23283):**
 
   ```lm2
   net\lwip\sys_sem_new(input_sem input_count)
@@ -635,9 +635,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2def166d35437e7a).
 
-- [`net\sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L21039)
+- [`net\sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24962)
 
-  **Call shape [`sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L21039):**
+  **Call shape [`sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24962):**
 
   ```lm2
   net\lwip\sys_sem_set_invalid(input_sem)
@@ -649,9 +649,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e1d0ceb7cdca95fa).
 
-- [`net\sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L21044)
+- [`net\sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L24967)
 
-  **Call shape [`sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L21044):**
+  **Call shape [`sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L24967):**
 
   ```lm2
   net\lwip\sys_sem_signal(input_sem)
@@ -663,9 +663,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5053e23d837036d9).
 
-- [`net\sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L21026)
+- [`net\sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L24949)
 
-  **Call shape [`sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L21026):**
+  **Call shape [`sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L24949):**
 
   ```lm2
   net\lwip\sys_sem_valid(input_sem)
@@ -688,9 +688,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 | `buf`, `mutex`, `sem` | Buf is the netbuf whose payload alloc/free creates or releases. Mutex/sem is the synchronization object to release. |
 | `name`, `index` | Stats_display reads mem statistics; name labels memory, and index identifies the pool. |
 
-- [`net\enet_free`](../../docs/core_catalog/bindings/net.lm2#L7184)
+- [`net\enet_free`](../../docs/core_catalog/bindings/net.lm2#L9234)
 
-  **Call shape [`enet_free`](../../docs/core_catalog/bindings/net.lm2#L7184):**
+  **Call shape [`enet_free`](../../docs/core_catalog/bindings/net.lm2#L9234):**
 
   ```lm2
   net\enet\enet_free(input_arg1)
@@ -702,9 +702,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_d538aad89a218910).
 
-- [`net\enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L7311)
+- [`net\enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L9361)
 
-  **Call shape [`enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L7311):**
+  **Call shape [`enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L9361):**
 
   ```lm2
   net\enet\enet_malloc(input_arg1)
@@ -716,13 +716,13 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_6934a297d9649cfd).
 
-- [`net\mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L16183)
+- [`net\mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L19354)
 
   Contiguously allocates enough space for count objects that are size bytes of memory each and returns a pointer to the allocated memory.
 
   **Result:** pointer to allocated memory / NULL pointer if there is an error
 
-  **Call shape [`mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L16183):**
+  **Call shape [`mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L19354):**
 
   ```lm2
   net\lwip\mem_calloc(input_count input_size)
@@ -734,9 +734,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c6d6a60caddff84e).
 
-- [`net\mem_free`](../../docs/core_catalog/bindings/net.lm2#L20925)
+- [`net\mem_free`](../../docs/core_catalog/bindings/net.lm2#L24011)
 
-  **Call shape [`mem_free`](../../docs/core_catalog/bindings/net.lm2#L20925):**
+  **Call shape [`mem_free`](../../docs/core_catalog/bindings/net.lm2#L24011):**
 
   ```lm2
   net\lwip\mem_free(input_mem)
@@ -748,9 +748,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_439a7381a42e9d3b).
 
-- [`net\mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L20917)
+- [`net\mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L24003)
 
-  **Call shape [`mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L20917):**
+  **Call shape [`mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L24003):**
 
   ```lm2
   net\lwip\mem_free_callback(input_m)
@@ -762,9 +762,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e4f0f881c014efef).
 
-- [`net\mem_init`](../../docs/core_catalog/bindings/net.lm2#L20810)
+- [`net\mem_init`](../../docs/core_catalog/bindings/net.lm2#L23866)
 
-  **Call shape [`mem_init`](../../docs/core_catalog/bindings/net.lm2#L20810):**
+  **Call shape [`mem_init`](../../docs/core_catalog/bindings/net.lm2#L23866):**
 
   ```lm2
   net\lwip\mem_init()
@@ -776,9 +776,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a865ab7c4b82827b).
 
-- [`net\mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L16192)
+- [`net\mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L19363)
 
-  **Call shape [`mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L16192):**
+  **Call shape [`mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L19363):**
 
   ```lm2
   net\lwip\mem_malloc(input_size)
@@ -790,9 +790,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_cbe7736a80237456).
 
-- [`net\mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20409)
+- [`net\mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20114)
 
-  **Call shape [`mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20409):**
+  **Call shape [`mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20114):**
 
   ```lm2
   net\lwip\mem_trim(input_mem input_size)
@@ -804,11 +804,11 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1643c0af6b43b612).
 
-- [`net\memp_free`](../../docs/core_catalog/bindings/net.lm2#L19741)
+- [`net\memp_free`](../../docs/core_catalog/bindings/net.lm2#L20023)
 
   Put an element back into its pool.
 
-  **Call shape [`memp_free`](../../docs/core_catalog/bindings/net.lm2#L19741):**
+  **Call shape [`memp_free`](../../docs/core_catalog/bindings/net.lm2#L20023):**
 
   ```lm2
   net\lwip\memp_free(input_type input_mem)
@@ -820,11 +820,11 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1ee5a71cf5d3ada7).
 
-- [`net\memp_init`](../../docs/core_catalog/bindings/net.lm2#L20816)
+- [`net\memp_init`](../../docs/core_catalog/bindings/net.lm2#L23872)
 
   Initializes lwIP built-in pools. Related functions: memp_malloc, memp_free
 
-  **Call shape [`memp_init`](../../docs/core_catalog/bindings/net.lm2#L20816):**
+  **Call shape [`memp_init`](../../docs/core_catalog/bindings/net.lm2#L23872):**
 
   ```lm2
   net\lwip\memp_init()
@@ -836,9 +836,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0752c30bcd369819).
 
-- [`net\memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L16202)
+- [`net\memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L19383)
 
-  **Call shape [`memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L16202):**
+  **Call shape [`memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L19383):**
 
   ```lm2
   net\lwip\memp_malloc(input_type)
@@ -850,9 +850,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3c6ce8233a3e4a1c).
 
-- [`net\memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L19729)
+- [`net\memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L20011)
 
-  **Call shape [`memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L19729):**
+  **Call shape [`memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L20011):**
 
   ```lm2
   net\lwip\memp_malloc_fn(input_type input_file input_line)
@@ -864,9 +864,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c34b2a1a395fafed).
 
-- [`net\netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L17354)
+- [`net\netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L20840)
 
-  **Call shape [`netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L17354):**
+  **Call shape [`netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L20840):**
 
   ```lm2
   net\lwip\netbuf_alloc(input_buf input_size)
@@ -878,9 +878,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7bd11d13b0541704).
 
-- [`net\netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L15671)
+- [`net\netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L24375)
 
-  **Call shape [`netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L15671):**
+  **Call shape [`netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L24375):**
 
   ```lm2
   net\lwip\netbuf_free(input_buf)
@@ -892,9 +892,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3d15ad666277e384).
 
-- [`net\stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L19243)
+- [`net\stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L22715)
 
-  **Call shape [`stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L19243):**
+  **Call shape [`stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L22715):**
 
   ```lm2
   net\lwip\stats_display_mem(input_mem input_name)
@@ -906,9 +906,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2c2cc174bd8ab8bc).
 
-- [`net\stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L19254)
+- [`net\stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L22726)
 
-  **Call shape [`stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L19254):**
+  **Call shape [`stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L22726):**
 
   ```lm2
   net\lwip\stats_display_memp(input_mem input_index)
@@ -920,9 +920,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3e1c0bbbca1f3803).
 
-- [`net\sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L21001)
+- [`net\sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L24924)
 
-  **Call shape [`sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L21001):**
+  **Call shape [`sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L24924):**
 
   ```lm2
   net\lwip\sys_mutex_free(input_mutex)
@@ -934,9 +934,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_49382c0187396a41).
 
-- [`net\sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L21034)
+- [`net\sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L24957)
 
-  **Call shape [`sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L21034):**
+  **Call shape [`sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L24957):**
 
   ```lm2
   net\lwip\sys_sem_free(input_sem)
@@ -957,9 +957,9 @@ Queues retain pending work and event servicing advances communication.
 | `list`, `position`, `data`, `dataFirst`, `dataLast` | List is an ENet list. Insert places data before position; move transfers dataFirst…dataLast before position. Remove removes the element at position. |
 | `mbox`, `size`, `msg`, `timeout` | Mbox is a message queue with size-entry capacity. Post submits pointer msg; fetch returns it through msg. Timeout is milliseconds to wait; zero waits indefinitely. |
 
-- [`net\enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L7248)
+- [`net\enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L9298)
 
-  **Call shape [`enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L7248):**
+  **Call shape [`enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L9298):**
 
   ```lm2
   net\enet\enet_list_clear(input_arg1)
@@ -971,9 +971,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_d53b4e0c569f3d19).
 
-- [`net\enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L6493)
+- [`net\enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L8543)
 
-  **Call shape [`enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L6493):**
+  **Call shape [`enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L8543):**
 
   ```lm2
   net\enet\enet_list_insert(input_arg1 input_arg2)
@@ -985,9 +985,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_a4023ab55bfbac26).
 
-- [`net\enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L6507)
+- [`net\enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L8557)
 
-  **Call shape [`enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L6507):**
+  **Call shape [`enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L8557):**
 
   ```lm2
   net\enet\enet_list_move(input_arg1 input_arg2 input_arg3)
@@ -999,9 +999,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_12239a8a449f4f6a).
 
-- [`net\enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L6442)
+- [`net\enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L8312)
 
-  **Call shape [`enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L6442):**
+  **Call shape [`enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L8312):**
 
   ```lm2
   net\enet\enet_list_remove(input_arg1)
@@ -1013,9 +1013,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_a378d1f975619f59).
 
-- [`net\enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L7240)
+- [`net\enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L9290)
 
-  **Call shape [`enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L7240):**
+  **Call shape [`enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L9290):**
 
   ```lm2
   net\enet\enet_list_size(input_arg1)
@@ -1027,11 +1027,11 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_7c035c48814806b1).
 
-- [`net\sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L20541)
+- [`net\sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L23256)
 
   **Result:** SYS_ARCH_TIMEOUT on timeout, any other value if a message has been received
 
-  **Call shape [`sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L20541):**
+  **Call shape [`sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L23256):**
 
   ```lm2
   net\lwip\sys_arch_mbox_fetch(input_mbox input_msg input_timeout)
@@ -1043,12 +1043,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_98852c67b43f6429).
 
-- [`net\sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L20526)
+- [`net\sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L23241)
 
   **Result:** 0 (milliseconds) if a message has been received
   or SYS_MBOX_EMPTY if the mailbox is empty
 
-  **Call shape [`sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L20526):**
+  **Call shape [`sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L23241):**
 
   ```lm2
   net\lwip\sys_arch_mbox_tryfetch(input_mbox input_msg)
@@ -1060,9 +1060,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_38419793c2274e7f).
 
-- [`net\sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L20967)
+- [`net\sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L24890)
 
-  **Call shape [`sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L20967):**
+  **Call shape [`sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L24890):**
 
   ```lm2
   net\lwip\sys_mbox_free(input_mbox)
@@ -1074,11 +1074,11 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c2f3868ad2a59d53).
 
-- [`net\sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L20485)
+- [`net\sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L23200)
 
   **Result:** ERR_OK if successful, another err_t otherwise
 
-  **Call shape [`sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L20485):**
+  **Call shape [`sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L23200):**
 
   ```lm2
   net\lwip\sys_mbox_new(input_mbox input_size)
@@ -1090,9 +1090,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f37375bafa236685).
 
-- [`net\sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L20513)
+- [`net\sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L23228)
 
-  **Call shape [`sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L20513):**
+  **Call shape [`sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L23228):**
 
   ```lm2
   net\lwip\sys_mbox_post(input_mbox input_msg)
@@ -1104,9 +1104,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a6990bc9af7d707d).
 
-- [`net\sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L20972)
+- [`net\sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24895)
 
-  **Call shape [`sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L20972):**
+  **Call shape [`sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24895):**
 
   ```lm2
   net\lwip\sys_mbox_set_invalid(input_mbox)
@@ -1118,9 +1118,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5afab5e4af7617e0).
 
-- [`net\sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L20497)
+- [`net\sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L23212)
 
-  **Call shape [`sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L20497):**
+  **Call shape [`sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L23212):**
 
   ```lm2
   net\lwip\sys_mbox_trypost(input_mbox input_msg)
@@ -1132,9 +1132,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1e72565c69fbb3e9).
 
-- [`net\sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L20503)
+- [`net\sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L23218)
 
-  **Call shape [`sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L20503):**
+  **Call shape [`sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L23218):**
 
   ```lm2
   net\lwip\sys_mbox_trypost_fromisr(input_mbox input_msg)
@@ -1146,9 +1146,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_cf19824a7ab09058).
 
-- [`net\sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L20959)
+- [`net\sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L24882)
 
-  **Call shape [`sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L20959):**
+  **Call shape [`sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L24882):**
 
   ```lm2
   net\lwip\sys_mbox_valid(input_mbox)
@@ -1170,7 +1170,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.ENetList: arg1
+        @net\enet\ENetList: arg1
         return: size_t
         run:
             return: net\enet_list_size(arg1)
@@ -1189,7 +1189,7 @@ Conditions of this example:
 
 The check expects the native result: `3`.
 
-[LMX example](../../docs/core_catalog/bindings/systems_enet.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/systems_enet.help.lm2#L60)
+[LMX example](../../docs/core_catalog/bindings/systems_enet.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/systems_enet.help.lm2#L61)
 
 Test execution status: `NOT_RUN`.
 
@@ -1202,11 +1202,11 @@ A timer schedules handling after an interval; time queries help determine the ne
 | `newTimeBase`, `msecs`, `handler`, `arg`, `handler_name` | NewTimeBase sets the ENet clock in milliseconds. Timeout schedules handler(arg) after msecs milliseconds; untimeout cancels the same pair. Handler_name is a diagnostic label; cyclic_timer takes a cyclic-timer description as arg. |
 | `s1`, `s2`, `len` | Memcmp_consttime compares len bytes of spans s1/s2. |
 
-- [`net\enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L7149)
+- [`net\enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L9199)
 
   Returns the wall-time in milliseconds. Its initial value is unspecified unless otherwise set.
 
-  **Call shape [`enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L7149):**
+  **Call shape [`enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L9199):**
 
   ```lm2
   net\enet\enet_time_get()
@@ -1218,11 +1218,11 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_ba04ff619bdb43b3).
 
-- [`net\enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L6471)
+- [`net\enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L8511)
 
   Sets the current wall-time in milliseconds.
 
-  **Call shape [`enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L6471):**
+  **Call shape [`enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L8511):**
 
   ```lm2
   net\enet\enet_time_set(input_arg1)
@@ -1234,11 +1234,11 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_c7933224b6c69530).
 
-- [`net\lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L20908)
+- [`net\lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L23994)
 
   Timer callback function that calls cyclic->handler() and reschedules itself.
 
-  **Call shape [`lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L20908):**
+  **Call shape [`lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L23994):**
 
   ```lm2
   net\lwip\lwip_cyclic_timer(input_arg)
@@ -1250,11 +1250,11 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_928f37af39f05c8d).
 
-- [`net\lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L17013)
+- [`net\lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L19654)
 
   This could be #defined to something existing on your platform The goal of this function is to compare memory with constant runtime in order to prevent timing attacks to various parts in the stack. To do that, in contrast to memcmp(), it only returns: 0: equal != 0: not equal
 
-  **Call shape [`lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L17013):**
+  **Call shape [`lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L19654):**
 
   ```lm2
   net\lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
@@ -1266,9 +1266,9 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5225f3cc3b280df5).
 
-- [`net\sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L20680)
+- [`net\sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23744)
 
-  **Call shape [`sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L20680):**
+  **Call shape [`sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23744):**
 
   ```lm2
   net\lwip\sys_check_timeouts()
@@ -1280,11 +1280,11 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_25626c6cddee5a1d).
 
-- [`net\sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L20886)
+- [`net\sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23942)
 
   Rebase the timeout times to the current time. This is necessary if sys_check_timeouts() hasn't been called for a long time (e.g. while saving energy) to prevent all timer functions of that period being called.
 
-  **Call shape [`sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L20886):**
+  **Call shape [`sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23942):**
 
   ```lm2
   net\lwip\sys_restart_timeouts()
@@ -1296,9 +1296,9 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fd04b7af1384e231).
 
-- [`net\sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L19956)
+- [`net\sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L23453)
 
-  **Call shape [`sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L19956):**
+  **Call shape [`sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L23453):**
 
   ```lm2
   net\lwip\sys_timeout(input_msecs input_handler input_arg)
@@ -1310,9 +1310,9 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3d6ab7288210ac79).
 
-- [`net\sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L19971)
+- [`net\sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L23468)
 
-  **Call shape [`sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L19971):**
+  **Call shape [`sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L23468):**
 
   ```lm2
   net\lwip\sys_timeout_debug(input_msecs input_handler input_arg input_handler_name)
@@ -1324,9 +1324,9 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5e2f5a19580707ce).
 
-- [`net\sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L20638)
+- [`net\sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L23685)
 
-  **Call shape [`sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L20638):**
+  **Call shape [`sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L23685):**
 
   ```lm2
   net\lwip\sys_timeouts_get_next_timeout()
@@ -1338,11 +1338,11 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b3ff98232ccc4863).
 
-- [`net\sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L20892)
+- [`net\sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L23948)
 
   Initialize this module
 
-  **Call shape [`sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L20892):**
+  **Call shape [`sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L23948):**
 
   ```lm2
   net\lwip\sys_timeouts_init()
@@ -1354,11 +1354,11 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e561a089aebeabfd).
 
-- [`net\sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L20686)
+- [`net\sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L23750)
 
   Return the time left before the next timeout is due. If no timeouts are enqueued, returns 0xffffffff
 
-  **Call shape [`sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L20686):**
+  **Call shape [`sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L23750):**
 
   ```lm2
   net\lwip\sys_timeouts_sleeptime()
@@ -1370,11 +1370,11 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1c1b01f223e6cbe1).
 
-- [`net\sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L19870)
+- [`net\sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L23367)
 
   Go through timeout list (for this task only) and remove the first matching entry (subsequent entries remain untouched), even though the timeout has not triggered yet.
 
-  **Call shape [`sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L19870):**
+  **Call shape [`sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L23367):**
 
   ```lm2
   net\lwip\sys_untimeout(input_handler input_arg)
@@ -1392,13 +1392,13 @@ Conversions translate integers between host byte order and network representatio
 
 `x` — An integer word to convert between host and network byte order; htons handles 16 bits and htonl handles 32.
 
-- [`net\lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L16276)
+- [`net\lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L25571)
 
   Convert an u32_t from host- to network byte order.
 
   **Result:** n in network byte order
 
-  **Call shape [`lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L16276):**
+  **Call shape [`lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L25571):**
 
   ```lm2
   net\lwip\lwip_htonl(input_x)
@@ -1410,13 +1410,13 @@ Conversions translate integers between host byte order and network representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d95e7e07688ff430).
 
-- [`net\lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L16244)
+- [`net\lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L25529)
 
   Convert an u16_t from host- to network byte order.
 
   **Result:** n in network byte order
 
-  **Call shape [`lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L16244):**
+  **Call shape [`lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L25529):**
 
   ```lm2
   net\lwip\lwip_htons(input_x)

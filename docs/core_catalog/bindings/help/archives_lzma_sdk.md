@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**LMX result type:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCbc_Decode ( UInt32 * ivAes , Byte * data , size_t numBlocks )
@@ -23,7 +25,7 @@ void Z7_FASTCALL AesCbc_Decode ( UInt32 * ivAes , Byte * data , size_t numBlocks
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCbc_Decode`](../archive.lm2#L5085):**
+**Call shape [`AesCbc_Decode`](../archive.lm2#L6337):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Decode(input_ivAes input_data input_numBlocks)
@@ -43,9 +45,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**LMX result type:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCbc_Decode_HW ( UInt32 * ivAes , Byte * data , size_t numBlocks )
@@ -53,7 +57,7 @@ void Z7_FASTCALL AesCbc_Decode_HW ( UInt32 * ivAes , Byte * data , size_t numBlo
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCbc_Decode_HW`](../archive.lm2#L5092):**
+**Call shape [`AesCbc_Decode_HW`](../archive.lm2#L6344):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Decode_HW(input_ivAes input_data input_numBlocks)
@@ -73,9 +77,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**LMX result type:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCbc_Decode_HW_256 ( UInt32 * ivAes , Byte * data , size_t numBlocks )
@@ -83,7 +89,7 @@ void Z7_FASTCALL AesCbc_Decode_HW_256 ( UInt32 * ivAes , Byte * data , size_t nu
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCbc_Decode_HW_256`](../archive.lm2#L5099):**
+**Call shape [`AesCbc_Decode_HW_256`](../archive.lm2#L6351):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Decode_HW_256(input_ivAes input_data input_numBlocks)
@@ -103,9 +109,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**LMX result type:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCbc_Encode ( UInt32 * ivAes , Byte * data , size_t numBlocks )
@@ -113,7 +121,7 @@ void Z7_FASTCALL AesCbc_Encode ( UInt32 * ivAes , Byte * data , size_t numBlocks
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCbc_Encode`](../archive.lm2#L5106):**
+**Call shape [`AesCbc_Encode`](../archive.lm2#L6358):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Encode(input_ivAes input_data input_numBlocks)
@@ -133,9 +141,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**LMX result type:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCbc_Encode_HW ( UInt32 * ivAes , Byte * data , size_t numBlocks )
@@ -143,7 +153,7 @@ void Z7_FASTCALL AesCbc_Encode_HW ( UInt32 * ivAes , Byte * data , size_t numBlo
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCbc_Encode_HW`](../archive.lm2#L5113):**
+**Call shape [`AesCbc_Encode_HW`](../archive.lm2#L6365):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Encode_HW(input_ivAes input_data input_numBlocks)
@@ -163,8 +173,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | 16-byte aligned pointer to iv+keyMode+roundKeys sequence: UInt32[AES_NUM_IVMRK_WORDS] |
-| `iv` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `ivAes` | `@UInt32` | 16-byte aligned pointer to iv+keyMode+roundKeys sequence: UInt32[AES_NUM_IVMRK_WORDS] |
+| `iv` | `@const_Byte` | — |
 
 ```c
 void AesCbc_Init ( UInt32 * ivAes , const Byte * iv )
@@ -174,7 +184,7 @@ ivAes - 16-byte aligned pointer to iv+keyMode+roundKeys sequence: UInt32[AES_NUM
 
 **Native result:** `void`.
 
-**Call shape [`AesCbc_Init`](../archive.lm2#L5050):**
+**Call shape [`AesCbc_Init`](../archive.lm2#L6398):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Init(input_ivAes input_iv)
@@ -192,9 +202,11 @@ Source: [Aes.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**LMX result type:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCtr_Code ( UInt32 * ivAes , Byte * data , size_t numBlocks )
@@ -202,7 +214,7 @@ void Z7_FASTCALL AesCtr_Code ( UInt32 * ivAes , Byte * data , size_t numBlocks )
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCtr_Code`](../archive.lm2#L5120):**
+**Call shape [`AesCtr_Code`](../archive.lm2#L6372):**
 
 ```lm2
 archive\lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
@@ -222,9 +234,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**LMX result type:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCtr_Code_HW ( UInt32 * ivAes , Byte * data , size_t numBlocks )
@@ -232,7 +246,7 @@ void Z7_FASTCALL AesCtr_Code_HW ( UInt32 * ivAes , Byte * data , size_t numBlock
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCtr_Code_HW`](../archive.lm2#L5127):**
+**Call shape [`AesCtr_Code_HW`](../archive.lm2#L6379):**
 
 ```lm2
 archive\lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
@@ -252,9 +266,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**LMX result type:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCtr_Code_HW_256 ( UInt32 * ivAes , Byte * data , size_t numBlocks )
@@ -262,7 +278,7 @@ void Z7_FASTCALL AesCtr_Code_HW_256 ( UInt32 * ivAes , Byte * data , size_t numB
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCtr_Code_HW_256`](../archive.lm2#L5134):**
+**Call shape [`AesCtr_Code_HW_256`](../archive.lm2#L6386):**
 
 ```lm2
 archive\lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
@@ -282,6 +298,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `EXTERN_C_BEGIN_void`.
+
 ```c
 EXTERN_C_BEGIN void AesGenTables ( void )
 ```
@@ -290,7 +308,7 @@ Call AesGenTables one time before other AES functions
 
 **Native result:** `EXTERN_C_BEGIN void`.
 
-**Call shape [`AesGenTables`](../archive.lm2#L5264):**
+**Call shape [`AesGenTables`](../archive.lm2#L6744):**
 
 ```lm2
 archive\lzma_sdk\AesGenTables()
@@ -308,9 +326,11 @@ Source: [Aes.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aes` | `@c.UInt32` | — |
-| `key` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `keySize` | `unsigned` | — |
+| `aes` | `@UInt32` | — |
+| `key` | `@const_Byte` | — |
+| `keySize` | `uint` | — |
+
+**LMX result type:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL Aes_SetKey_Dec ( UInt32 * aes , const Byte * key , unsigned keySize )
@@ -318,7 +338,7 @@ void Z7_FASTCALL Aes_SetKey_Dec ( UInt32 * aes , const Byte * key , unsigned key
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`Aes_SetKey_Dec`](../archive.lm2#L5064):**
+**Call shape [`Aes_SetKey_Dec`](../archive.lm2#L6412):**
 
 ```lm2
 archive\lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
@@ -338,9 +358,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aes` | `@c.UInt32` | — |
-| `key` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `keySize` | `unsigned` | — |
+| `aes` | `@UInt32` | — |
+| `key` | `@const_Byte` | — |
+| `keySize` | `uint` | — |
+
+**LMX result type:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL Aes_SetKey_Enc ( UInt32 * aes , const Byte * key , unsigned keySize )
@@ -348,7 +370,7 @@ void Z7_FASTCALL Aes_SetKey_Enc ( UInt32 * aes , const Byte * key , unsigned key
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`Aes_SetKey_Enc`](../archive.lm2#L5071):**
+**Call shape [`Aes_SetKey_Enc`](../archive.lm2#L6419):**
 
 ```lm2
 archive\lzma_sdk\Aes_SetKey_Enc(input_aes input_key input_keySize)
@@ -368,7 +390,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CAlignOffsetAlloc` | — |
+| `p` | `@CAlignOffsetAlloc` | — |
 
 ```c
 void AlignOffsetAlloc_CreateVTable ( CAlignOffsetAlloc * p )
@@ -376,7 +398,7 @@ void AlignOffsetAlloc_CreateVTable ( CAlignOffsetAlloc * p )
 
 **Native result:** `void`.
 
-**Call shape [`AlignOffsetAlloc_CreateVTable`](../archive.lm2#L5373):**
+**Call shape [`AlignOffsetAlloc_CreateVTable`](../archive.lm2#L6853):**
 
 ```lm2
 archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
@@ -396,8 +418,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CAutoResetEvent` | — |
+| `p` | `@CAutoResetEvent` | — |
 | `signaled` | `int` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes AutoResetEvent_Create ( CAutoResetEvent * p , int signaled )
@@ -405,7 +429,7 @@ WRes AutoResetEvent_Create ( CAutoResetEvent * p , int signaled )
 
 **Native result:** `WRes`.
 
-**Call shape [`AutoResetEvent_Create`](../archive.lm2#L4015):**
+**Call shape [`AutoResetEvent_Create`](../archive.lm2#L5290):**
 
 ```lm2
 archive\lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
@@ -425,7 +449,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CAutoResetEvent` | — |
+| `p` | `@CAutoResetEvent` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes AutoResetEvent_CreateNotSignaled ( CAutoResetEvent * p )
@@ -433,7 +459,7 @@ WRes AutoResetEvent_CreateNotSignaled ( CAutoResetEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`AutoResetEvent_CreateNotSignaled`](../archive.lm2#L5383):**
+**Call shape [`AutoResetEvent_CreateNotSignaled`](../archive.lm2#L6863):**
 
 ```lm2
 archive\lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
@@ -453,7 +479,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CAutoResetEvent` | — |
+| `p` | `@CAutoResetEvent` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes AutoResetEvent_OptCreate_And_Reset ( CAutoResetEvent * p )
@@ -461,7 +489,7 @@ WRes AutoResetEvent_OptCreate_And_Reset ( CAutoResetEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`AutoResetEvent_OptCreate_And_Reset`](../archive.lm2#L5388):**
+**Call shape [`AutoResetEvent_OptCreate_And_Reset`](../archive.lm2#L6868):**
 
 ```lm2
 archive\lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
@@ -481,7 +509,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CBcj2Dec` | — |
+| `p` | `@CBcj2Dec` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Bcj2Dec_Decode ( CBcj2Dec * p )
@@ -490,7 +520,7 @@ SRes Bcj2Dec_Decode ( CBcj2Dec * p )
 **Result:** SZ_OK
 SZ_ERROR_DATA : if data in 5 starting bytes of BCJ2_STREAM_RC stream are not correct
 
-**Call shape [`Bcj2Dec_Decode`](../archive.lm2#L5399):**
+**Call shape [`Bcj2Dec_Decode`](../archive.lm2#L6879):**
 
 ```lm2
 archive\lzma_sdk\Bcj2Dec_Decode(input_p)
@@ -508,7 +538,7 @@ Source: [Bcj2.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CBcj2Dec` | — |
+| `p` | `@CBcj2Dec` | — |
 
 ```c
 void Bcj2Dec_Init ( CBcj2Dec * p )
@@ -520,7 +550,7 @@ UInt32 bcj2_stats[256 + 2][2];
 
 **Native result:** `void`.
 
-**Call shape [`Bcj2Dec_Init`](../archive.lm2#L5409):**
+**Call shape [`Bcj2Dec_Init`](../archive.lm2#L6889):**
 
 ```lm2
 archive\lzma_sdk\Bcj2Dec_Init(input_p)
@@ -538,7 +568,7 @@ Source: [Bcj2.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CBcj2Enc` | — |
+| `p` | `@CBcj2Enc` | — |
 
 ```c
 void Bcj2Enc_Encode ( CBcj2Enc * p )
@@ -548,7 +578,7 @@ at exit: p->State < BCJ2_NUM_STREAMS : we need more buffer space for output stre
 
 **Native result:** `void`.
 
-**Call shape [`Bcj2Enc_Encode`](../archive.lm2#L5421):**
+**Call shape [`Bcj2Enc_Encode`](../archive.lm2#L6901):**
 
 ```lm2
 archive\lzma_sdk\Bcj2Enc_Encode(input_p)
@@ -566,7 +596,7 @@ Source: [Bcj2.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CBcj2Enc` | — |
+| `p` | `@CBcj2Enc` | — |
 
 ```c
 void Bcj2Enc_Init ( CBcj2Enc * p )
@@ -574,7 +604,7 @@ void Bcj2Enc_Init ( CBcj2Enc * p )
 
 **Native result:** `void`.
 
-**Call shape [`Bcj2Enc_Init`](../archive.lm2#L5426):**
+**Call shape [`Bcj2Enc_Init`](../archive.lm2#L6906):**
 
 ```lm2
 archive\lzma_sdk\Bcj2Enc_Init(input_p)
@@ -596,13 +626,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * BigAlloc ( size_t size )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`BigAlloc`](../archive.lm2#L6052):**
+**Call shape [`BigAlloc`](../archive.lm2#L7603):**
 
 ```lm2
 archive\lzma_sdk\BigAlloc(input_size)
@@ -630,7 +662,7 @@ void BigFree ( void * address )
 
 **Native result:** `void`.
 
-**Call shape [`BigFree`](../archive.lm2#L5329):**
+**Call shape [`BigFree`](../archive.lm2#L6809):**
 
 ```lm2
 archive\lzma_sdk\BigFree(input_address)
@@ -650,8 +682,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
-| `distances` | `@c.UInt32` | — |
+| `p` | `@CMatchFinder` | — |
+| `distances` | `@UInt32` | — |
+
+**LMX result type:** `@UInt32`.
 
 ```c
 UInt32 * Bt3Zip_MatchFinder_GetMatches ( CMatchFinder * p , UInt32 * distances )
@@ -659,7 +693,7 @@ UInt32 * Bt3Zip_MatchFinder_GetMatches ( CMatchFinder * p , UInt32 * distances )
 
 **Native result:** `UInt32 *`.
 
-**Call shape [`Bt3Zip_MatchFinder_GetMatches`](../archive.lm2#L4397):**
+**Call shape [`Bt3Zip_MatchFinder_GetMatches`](../archive.lm2#L5677):**
 
 ```lm2
 archive\lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
@@ -679,8 +713,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
-| `num` | `c.UInt32` | — |
+| `p` | `@CMatchFinder` | — |
+| `num` | `UInt32` | — |
 
 ```c
 void Bt3Zip_MatchFinder_Skip ( CMatchFinder * p , UInt32 num )
@@ -688,7 +722,7 @@ void Bt3Zip_MatchFinder_Skip ( CMatchFinder * p , UInt32 num )
 
 **Native result:** `void`.
 
-**Call shape [`Bt3Zip_MatchFinder_Skip`](../archive.lm2#L4348):**
+**Call shape [`Bt3Zip_MatchFinder_Skip`](../archive.lm2#L5628):**
 
 ```lm2
 archive\lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
@@ -708,9 +742,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CBuf` | — |
+| `p` | `@CBuf` | — |
 | `size` | `size_t` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int Buf_Create ( CBuf * p , size_t size , ISzAllocPtr alloc )
@@ -718,7 +754,7 @@ int Buf_Create ( CBuf * p , size_t size , ISzAllocPtr alloc )
 
 **Native result:** `int`.
 
-**Call shape [`Buf_Create`](../archive.lm2#L4040):**
+**Call shape [`Buf_Create`](../archive.lm2#L5315):**
 
 ```lm2
 archive\lzma_sdk\Buf_Create(input_p input_size input_alloc)
@@ -738,8 +774,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CBuf` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CBuf` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void Buf_Free ( CBuf * p , ISzAllocPtr alloc )
@@ -747,7 +783,7 @@ void Buf_Free ( CBuf * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`Buf_Free`](../archive.lm2#L4026):**
+**Call shape [`Buf_Free`](../archive.lm2#L5301):**
 
 ```lm2
 archive\lzma_sdk\Buf_Free(input_p input_alloc)
@@ -767,7 +803,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CBuf` | — |
+| `p` | `@CBuf` | — |
 
 ```c
 void Buf_Init ( CBuf * p )
@@ -777,7 +813,7 @@ void Buf_Init ( CBuf * p )
 
 **Native result:** `void`.
 
-**Call shape [`Buf_Init`](../archive.lm2#L5436):**
+**Call shape [`Buf_Init`](../archive.lm2#L6916):**
 
 ```lm2
 archive\lzma_sdk\Buf_Init(input_p)
@@ -795,13 +831,15 @@ Source: [7zBuf.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_AES ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_AES`](../archive.lm2#L5166):**
+**Call shape [`CPU_IsSupported_AES`](../archive.lm2#L6646):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_AES()
@@ -821,6 +859,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_AVX ( void )
 ```
@@ -829,7 +869,7 @@ BoolInt CPU_IsSupported_AVX ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_AVX`](../archive.lm2#L5174):**
+**Call shape [`CPU_IsSupported_AVX`](../archive.lm2#L6654):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_AVX()
@@ -847,13 +887,15 @@ Source: [CpuArch.c:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_AVX2 ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_AVX2`](../archive.lm2#L5179):**
+**Call shape [`CPU_IsSupported_AVX2`](../archive.lm2#L6659):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_AVX2()
@@ -873,13 +915,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_AVX512F_AVX512VL ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_AVX512F_AVX512VL`](../archive.lm2#L5184):**
+**Call shape [`CPU_IsSupported_AVX512F_AVX512VL`](../archive.lm2#L6664):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
@@ -899,13 +943,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_CMOV ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_CMOV`](../archive.lm2#L5189):**
+**Call shape [`CPU_IsSupported_CMOV`](../archive.lm2#L6669):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_CMOV()
@@ -925,13 +971,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_CRC32 ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_CRC32`](../archive.lm2#L5194):**
+**Call shape [`CPU_IsSupported_CRC32`](../archive.lm2#L6674):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_CRC32()
@@ -951,13 +999,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_CRYPTO ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_CRYPTO`](../archive.lm2#L5199):**
+**Call shape [`CPU_IsSupported_CRYPTO`](../archive.lm2#L6679):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_CRYPTO()
@@ -977,13 +1027,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_NEON ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_NEON`](../archive.lm2#L5204):**
+**Call shape [`CPU_IsSupported_NEON`](../archive.lm2#L6684):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_NEON()
@@ -1003,13 +1055,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_PageGB ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_PageGB`](../archive.lm2#L5209):**
+**Call shape [`CPU_IsSupported_PageGB`](../archive.lm2#L6689):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_PageGB()
@@ -1029,13 +1083,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SHA ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SHA`](../archive.lm2#L5214):**
+**Call shape [`CPU_IsSupported_SHA`](../archive.lm2#L6694):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SHA()
@@ -1055,6 +1111,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SHA1 ( void )
 ```
@@ -1063,7 +1121,7 @@ BoolInt CPU_IsSupported_SHA3(void) { return z7_sysctlbyname_Get_BoolInt("hw.opti
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SHA1`](../archive.lm2#L5220):**
+**Call shape [`CPU_IsSupported_SHA1`](../archive.lm2#L6700):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SHA1()
@@ -1081,13 +1139,15 @@ Source: [CpuArch.c:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SHA2 ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SHA2`](../archive.lm2#L5225):**
+**Call shape [`CPU_IsSupported_SHA2`](../archive.lm2#L6705):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SHA2()
@@ -1107,13 +1167,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SHA512 ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SHA512`](../archive.lm2#L5230):**
+**Call shape [`CPU_IsSupported_SHA512`](../archive.lm2#L6710):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SHA512()
@@ -1133,13 +1195,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SSE ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SSE`](../archive.lm2#L5235):**
+**Call shape [`CPU_IsSupported_SSE`](../archive.lm2#L6715):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SSE()
@@ -1159,13 +1223,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SSE2 ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SSE2`](../archive.lm2#L5240):**
+**Call shape [`CPU_IsSupported_SSE2`](../archive.lm2#L6720):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SSE2()
@@ -1185,13 +1251,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SSE41 ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SSE41`](../archive.lm2#L5245):**
+**Call shape [`CPU_IsSupported_SSE41`](../archive.lm2#L6725):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SSE41()
@@ -1211,13 +1279,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SSSE3 ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SSSE3`](../archive.lm2#L5250):**
+**Call shape [`CPU_IsSupported_SSSE3`](../archive.lm2#L6730):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SSSE3()
@@ -1237,13 +1307,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_VAES_AVX2 ( void )
 ```
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_VAES_AVX2`](../archive.lm2#L5255):**
+**Call shape [`CPU_IsSupported_VAES_AVX2`](../archive.lm2#L6735):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_VAES_AVX2()
@@ -1263,6 +1335,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `EXTERN_C_BEGIN_void_Z7_FASTCALL`.
+
 ```c
 EXTERN_C_BEGIN void Z7_FASTCALL Crc64GenerateTable ( void )
 ```
@@ -1271,7 +1345,7 @@ extern UInt64 g_Crc64Table[];
 
 **Native result:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
-**Call shape [`Crc64GenerateTable`](../archive.lm2#L5279):**
+**Call shape [`Crc64GenerateTable`](../archive.lm2#L6759):**
 
 ```lm2
 archive\lzma_sdk\Crc64GenerateTable()
@@ -1289,9 +1363,11 @@ Source: [XzCrc64.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `c.UInt64` | — |
-| `data` | `c.lmx_archives_lzma_sdk_readonly_void_f4aa7d48b3` | — |
+| `crc` | `UInt64` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `UInt64_Z7_FASTCALL`.
 
 ```c
 UInt64 Z7_FASTCALL Crc64Update ( UInt64 crc , const void * data , size_t size )
@@ -1301,7 +1377,7 @@ UInt64 Z7_FASTCALL Crc64Update ( UInt64 crc , const void * data , size_t size )
 
 **Native result:** `UInt64 Z7_FASTCALL`.
 
-**Call shape [`Crc64Update`](../archive.lm2#L3472):**
+**Call shape [`Crc64Update`](../archive.lm2#L4941):**
 
 ```lm2
 archive\lzma_sdk\Crc64Update(input_crc input_data input_size)
@@ -1319,8 +1395,10 @@ Source: [XzCrc64.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_archives_lzma_sdk_readonly_void_f4aa7d48b3` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `UInt32_Z7_FASTCALL`.
 
 ```c
 UInt32 Z7_FASTCALL CrcCalc ( const void * data , size_t size )
@@ -1328,7 +1406,7 @@ UInt32 Z7_FASTCALL CrcCalc ( const void * data , size_t size )
 
 **Native result:** `UInt32 Z7_FASTCALL`.
 
-**Call shape [`CrcCalc`](../archive.lm2#L3634):**
+**Call shape [`CrcCalc`](../archive.lm2#L4980):**
 
 ```lm2
 archive\lzma_sdk\CrcCalc(input_data input_size)
@@ -1348,6 +1426,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `void_Z7_FASTCALL`.
+
 ```c
 void Z7_FASTCALL CrcGenerateTable ( void )
 ```
@@ -1356,7 +1436,7 @@ Call CrcGenerateTable one time before other CRC functions
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`CrcGenerateTable`](../archive.lm2#L5296):**
+**Call shape [`CrcGenerateTable`](../archive.lm2#L6800):**
 
 ```lm2
 archive\lzma_sdk\CrcGenerateTable()
@@ -1374,9 +1454,11 @@ Source: [7zCrc.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `c.UInt32` | — |
-| `data` | `c.lmx_archives_lzma_sdk_readonly_void_f4aa7d48b3` | — |
+| `crc` | `UInt32` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `UInt32_Z7_FASTCALL`.
 
 ```c
 UInt32 Z7_FASTCALL CrcUpdate ( UInt32 crc , const void * data , size_t size )
@@ -1384,7 +1466,7 @@ UInt32 Z7_FASTCALL CrcUpdate ( UInt32 crc , const void * data , size_t size )
 
 **Native result:** `UInt32 Z7_FASTCALL`.
 
-**Call shape [`CrcUpdate`](../archive.lm2#L3431):**
+**Call shape [`CrcUpdate`](../archive.lm2#L4900):**
 
 ```lm2
 archive\lzma_sdk\CrcUpdate(input_crc input_data input_size)
@@ -1404,7 +1486,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cs` | `@c.CCriticalSection` | — |
+| `cs` | `@CCriticalSection` | — |
 
 ```c
 void CriticalSection_Delete ( CCriticalSection * cs )
@@ -1412,7 +1494,7 @@ void CriticalSection_Delete ( CCriticalSection * cs )
 
 **Native result:** `void`.
 
-**Call shape [`CriticalSection_Delete`](../archive.lm2#L5445):**
+**Call shape [`CriticalSection_Delete`](../archive.lm2#L6925):**
 
 ```lm2
 archive\lzma_sdk\CriticalSection_Delete(input_cs)
@@ -1432,7 +1514,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cs` | `@c.CCriticalSection` | — |
+| `cs` | `@CCriticalSection` | — |
 
 ```c
 void CriticalSection_Enter ( CCriticalSection * cs )
@@ -1440,7 +1522,7 @@ void CriticalSection_Enter ( CCriticalSection * cs )
 
 **Native result:** `void`.
 
-**Call shape [`CriticalSection_Enter`](../archive.lm2#L5450):**
+**Call shape [`CriticalSection_Enter`](../archive.lm2#L6930):**
 
 ```lm2
 archive\lzma_sdk\CriticalSection_Enter(input_cs)
@@ -1460,7 +1542,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CCriticalSection` | — |
+| `p` | `@CCriticalSection` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes CriticalSection_Init ( CCriticalSection * p )
@@ -1468,7 +1552,7 @@ WRes CriticalSection_Init ( CCriticalSection * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`CriticalSection_Init`](../archive.lm2#L5464):**
+**Call shape [`CriticalSection_Init`](../archive.lm2#L6944):**
 
 ```lm2
 archive\lzma_sdk\CriticalSection_Init(input_p)
@@ -1488,7 +1572,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cs` | `@c.CCriticalSection` | — |
+| `cs` | `@CCriticalSection` | — |
 
 ```c
 void CriticalSection_Leave ( CCriticalSection * cs )
@@ -1496,7 +1580,7 @@ void CriticalSection_Leave ( CCriticalSection * cs )
 
 **Native result:** `void`.
 
-**Call shape [`CriticalSection_Leave`](../archive.lm2#L5455):**
+**Call shape [`CriticalSection_Leave`](../archive.lm2#L6935):**
 
 ```lm2
 archive\lzma_sdk\CriticalSection_Leave(input_cs)
@@ -1516,10 +1600,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.Byte` | — |
-| `delta` | `unsigned` | — |
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
+| `state` | `@Byte` | — |
+| `delta` | `uint` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
 
 ```c
 void Delta_Decode ( Byte * state , unsigned delta , Byte * data , SizeT size )
@@ -1527,7 +1611,7 @@ void Delta_Decode ( Byte * state , unsigned delta , Byte * data , SizeT size )
 
 **Native result:** `void`.
 
-**Call shape [`Delta_Decode`](../archive.lm2#L3995):**
+**Call shape [`Delta_Decode`](../archive.lm2#L5270):**
 
 ```lm2
 archive\lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
@@ -1547,10 +1631,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.Byte` | — |
-| `delta` | `unsigned` | — |
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
+| `state` | `@Byte` | — |
+| `delta` | `uint` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
 
 ```c
 void Delta_Encode ( Byte * state , unsigned delta , Byte * data , SizeT size )
@@ -1558,7 +1642,7 @@ void Delta_Encode ( Byte * state , unsigned delta , Byte * data , SizeT size )
 
 **Native result:** `void`.
 
-**Call shape [`Delta_Encode`](../archive.lm2#L4003):**
+**Call shape [`Delta_Encode`](../archive.lm2#L5278):**
 
 ```lm2
 archive\lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
@@ -1578,7 +1662,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.Byte` | — |
+| `state` | `@Byte` | — |
+
+**LMX result type:** `EXTERN_C_BEGIN_void`.
 
 ```c
 EXTERN_C_BEGIN void Delta_Init ( Byte * state )
@@ -1591,7 +1677,7 @@ Delta.c -- Delta converter
 
 **Native result:** `EXTERN_C_BEGIN void`.
 
-**Call shape [`Delta_Init`](../archive.lm2#L5364):**
+**Call shape [`Delta_Init`](../archive.lm2#L6844):**
 
 ```lm2
 archive\lzma_sdk\Delta_Init(input_state)
@@ -1609,7 +1695,7 @@ Source: [Delta.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CDynBuf` | — |
+| `p` | `@CDynBuf` | — |
 
 ```c
 void DynBuf_Construct ( CDynBuf * p )
@@ -1619,7 +1705,7 @@ void DynBuf_Construct ( CDynBuf * p )
 
 **Native result:** `void`.
 
-**Call shape [`DynBuf_Construct`](../archive.lm2#L5474):**
+**Call shape [`DynBuf_Construct`](../archive.lm2#L6954):**
 
 ```lm2
 archive\lzma_sdk\DynBuf_Construct(input_p)
@@ -1637,8 +1723,8 @@ Source: [7zBuf2.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CDynBuf` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CDynBuf` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void DynBuf_Free ( CDynBuf * p , ISzAllocPtr alloc )
@@ -1646,7 +1732,7 @@ void DynBuf_Free ( CDynBuf * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`DynBuf_Free`](../archive.lm2#L4051):**
+**Call shape [`DynBuf_Free`](../archive.lm2#L5326):**
 
 ```lm2
 archive\lzma_sdk\DynBuf_Free(input_p input_alloc)
@@ -1666,7 +1752,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CDynBuf` | — |
+| `p` | `@CDynBuf` | — |
 
 ```c
 void DynBuf_SeekToBeg ( CDynBuf * p )
@@ -1674,7 +1760,7 @@ void DynBuf_SeekToBeg ( CDynBuf * p )
 
 **Native result:** `void`.
 
-**Call shape [`DynBuf_SeekToBeg`](../archive.lm2#L5479):**
+**Call shape [`DynBuf_SeekToBeg`](../archive.lm2#L6959):**
 
 ```lm2
 archive\lzma_sdk\DynBuf_SeekToBeg(input_p)
@@ -1694,10 +1780,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CDynBuf` | — |
-| `buf` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `p` | `@CDynBuf` | — |
+| `buf` | `@const_Byte` | — |
 | `size` | `size_t` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int DynBuf_Write ( CDynBuf * p , const Byte * buf , size_t size , ISzAllocPtr alloc )
@@ -1705,7 +1793,7 @@ int DynBuf_Write ( CDynBuf * p , const Byte * buf , size_t size , ISzAllocPtr al
 
 **Native result:** `int`.
 
-**Call shape [`DynBuf_Write`](../archive.lm2#L4067):**
+**Call shape [`DynBuf_Write`](../archive.lm2#L5342):**
 
 ```lm2
 archive\lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
@@ -1725,7 +1813,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CEvent` | — |
+| `p` | `@CEvent` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Event_Close ( CEvent * p )
@@ -1733,7 +1823,7 @@ WRes Event_Close ( CEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Event_Close`](../archive.lm2#L5489):**
+**Call shape [`Event_Close`](../archive.lm2#L6969):**
 
 ```lm2
 archive\lzma_sdk\Event_Close(input_p)
@@ -1753,7 +1843,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CEvent` | — |
+| `p` | `@CEvent` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Event_Reset ( CEvent * p )
@@ -1761,7 +1853,7 @@ WRes Event_Reset ( CEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Event_Reset`](../archive.lm2#L5494):**
+**Call shape [`Event_Reset`](../archive.lm2#L6974):**
 
 ```lm2
 archive\lzma_sdk\Event_Reset(input_p)
@@ -1781,7 +1873,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CEvent` | — |
+| `p` | `@CEvent` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Event_Set ( CEvent * p )
@@ -1789,7 +1883,7 @@ WRes Event_Set ( CEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Event_Set`](../archive.lm2#L5499):**
+**Call shape [`Event_Set`](../archive.lm2#L6979):**
 
 ```lm2
 archive\lzma_sdk\Event_Set(input_p)
@@ -1809,7 +1903,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CEvent` | — |
+| `p` | `@CEvent` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Event_Wait ( CEvent * p )
@@ -1817,7 +1913,7 @@ WRes Event_Wait ( CEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Event_Wait`](../archive.lm2#L5504):**
+**Call shape [`Event_Wait`](../archive.lm2#L6984):**
 
 ```lm2
 archive\lzma_sdk\Event_Wait(input_p)
@@ -1837,7 +1933,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CFileInStream` | — |
+| `p` | `@CFileInStream` | — |
 
 ```c
 void FileInStream_CreateVTable ( CFileInStream * p )
@@ -1845,7 +1941,7 @@ void FileInStream_CreateVTable ( CFileInStream * p )
 
 **Native result:** `void`.
 
-**Call shape [`FileInStream_CreateVTable`](../archive.lm2#L5513):**
+**Call shape [`FileInStream_CreateVTable`](../archive.lm2#L6993):**
 
 ```lm2
 archive\lzma_sdk\FileInStream_CreateVTable(input_p)
@@ -1865,7 +1961,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CFileOutStream` | — |
+| `p` | `@CFileOutStream` | — |
 
 ```c
 void FileOutStream_CreateVTable ( CFileOutStream * p )
@@ -1873,7 +1969,7 @@ void FileOutStream_CreateVTable ( CFileOutStream * p )
 
 **Native result:** `void`.
 
-**Call shape [`FileOutStream_CreateVTable`](../archive.lm2#L5522):**
+**Call shape [`FileOutStream_CreateVTable`](../archive.lm2#L7002):**
 
 ```lm2
 archive\lzma_sdk\FileOutStream_CreateVTable(input_p)
@@ -1893,7 +1989,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CFileSeqInStream` | — |
+| `p` | `@CFileSeqInStream` | — |
 
 ```c
 void FileSeqInStream_CreateVTable ( CFileSeqInStream * p )
@@ -1901,7 +1997,7 @@ void FileSeqInStream_CreateVTable ( CFileSeqInStream * p )
 
 **Native result:** `void`.
 
-**Call shape [`FileSeqInStream_CreateVTable`](../archive.lm2#L5531):**
+**Call shape [`FileSeqInStream_CreateVTable`](../archive.lm2#L7011):**
 
 ```lm2
 archive\lzma_sdk\FileSeqInStream_CreateVTable(input_p)
@@ -1921,7 +2017,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
+| `p` | `@CSzFile` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes File_Close ( CSzFile * p )
@@ -1929,7 +2027,7 @@ WRes File_Close ( CSzFile * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`File_Close`](../archive.lm2#L5906):**
+**Call shape [`File_Close`](../archive.lm2#L7386):**
 
 ```lm2
 archive\lzma_sdk\File_Close(input_p)
@@ -1949,7 +2047,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
+| `p` | `@CSzFile` | — |
 
 ```c
 void File_Construct ( CSzFile * p )
@@ -1959,7 +2057,7 @@ ReadFile and WriteFile functions in Windows have BUG: If you Read or Write 64MB 
 
 **Native result:** `void`.
 
-**Call shape [`File_Construct`](../archive.lm2#L5918):**
+**Call shape [`File_Construct`](../archive.lm2#L7398):**
 
 ```lm2
 archive\lzma_sdk\File_Construct(input_p)
@@ -1977,8 +2075,10 @@ Source: [7zFile.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
-| `length` | `@c.UInt64` | — |
+| `p` | `@CSzFile` | — |
+| `length` | `@UInt64` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes File_GetLength ( CSzFile * p , UInt64 * length )
@@ -1986,7 +2086,7 @@ WRes File_GetLength ( CSzFile * p , UInt64 * length )
 
 **Native result:** `WRes`.
 
-**Call shape [`File_GetLength`](../archive.lm2#L4708):**
+**Call shape [`File_GetLength`](../archive.lm2#L5955):**
 
 ```lm2
 archive\lzma_sdk\File_GetLength(input_p input_length)
@@ -2006,9 +2106,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
+| `p` | `@CSzFile` | — |
 | `data` | `@` | — |
 | `size` | `@size_t` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes File_Read ( CSzFile * p , void * data , size_t * size )
@@ -2018,7 +2120,7 @@ reads max(*size, remain file's size) bytes
 
 **Native result:** `WRes`.
 
-**Call shape [`File_Read`](../archive.lm2#L4682):**
+**Call shape [`File_Read`](../archive.lm2#L5970):**
 
 ```lm2
 archive\lzma_sdk\File_Read(input_p input_data input_size)
@@ -2036,9 +2138,11 @@ Source: [7zFile.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
-| `pos` | `@c.Int64` | — |
-| `origin` | `c.ESzSeek` | — |
+| `p` | `@CSzFile` | — |
+| `pos` | `@Int64` | — |
+| `origin` | `ESzSeek` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes File_Seek ( CSzFile * p , Int64 * pos , ESzSeek origin )
@@ -2046,7 +2150,7 @@ WRes File_Seek ( CSzFile * p , Int64 * pos , ESzSeek origin )
 
 **Native result:** `WRes`.
 
-**Call shape [`File_Seek`](../archive.lm2#L4696):**
+**Call shape [`File_Seek`](../archive.lm2#L5943):**
 
 ```lm2
 archive\lzma_sdk\File_Seek(input_p input_pos input_origin)
@@ -2066,9 +2170,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
-| `data` | `c.lmx_archives_lzma_sdk_readonly_void_f4aa7d48b3` | — |
+| `p` | `@CSzFile` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `@size_t` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes File_Write ( CSzFile * p , const void * data , size_t * size )
@@ -2078,7 +2184,7 @@ writes *size bytes
 
 **Native result:** `WRes`.
 
-**Call shape [`File_Write`](../archive.lm2#L4667):**
+**Call shape [`File_Write`](../archive.lm2#L5929):**
 
 ```lm2
 archive\lzma_sdk\File_Write(input_p input_data input_size)
@@ -2096,16 +2202,18 @@ Source: [7zFile.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lenLimit` | `c.UInt32` | — |
-| `curMatch` | `c.UInt32` | — |
-| `pos` | `c.UInt32` | — |
-| `buffer` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `son` | `@c.CLzRef` | — |
+| `lenLimit` | `UInt32` | — |
+| `curMatch` | `UInt32` | — |
+| `pos` | `UInt32` | — |
+| `buffer` | `@const_Byte` | — |
+| `son` | `@CLzRef` | — |
 | `_cyclicBufferPos` | `size_t` | — |
-| `_cyclicBufferSize` | `c.UInt32` | — |
-| `_cutValue` | `c.UInt32` | — |
-| `distances` | `@c.UInt32` | — |
-| `maxLen` | `c.UInt32` | — |
+| `_cyclicBufferSize` | `UInt32` | — |
+| `_cutValue` | `UInt32` | — |
+| `distances` | `@UInt32` | — |
+| `maxLen` | `UInt32` | — |
+
+**LMX result type:** `@UInt32`.
 
 ```c
 UInt32 * GetMatchesSpec1 ( UInt32 lenLimit , UInt32 curMatch , UInt32 pos , const Byte * buffer , CLzRef * son , size_t _cyclicBufferPos , UInt32 _cyclicBufferSize , UInt32 _cutValue , UInt32 * distances , UInt32 maxLen )
@@ -2113,7 +2221,7 @@ UInt32 * GetMatchesSpec1 ( UInt32 lenLimit , UInt32 curMatch , UInt32 pos , cons
 
 **Native result:** `UInt32 *`.
 
-**Call shape [`GetMatchesSpec1`](../archive.lm2#L3417):**
+**Call shape [`GetMatchesSpec1`](../archive.lm2#L4874):**
 
 ```lm2
 archive\lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_buffer input_son input__cyclicBufferPos input__cyclicBufferSize input__cutValue input_distances input_maxLen)
@@ -2133,7 +2241,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `@c.HANDLE` | — |
+| `h` | `@HANDLE` | — |
+
+**LMX result type:** `Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER_Z7_DIAGNOSTIC_IGNORE_END_RESERVED_MACRO_IDENTIFIER_EXTERN_C_BEGIN_WRes`.
 
 ```c
 Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RESERVED_MACRO_IDENTIFIER EXTERN_C_BEGIN WRes HandlePtr_Close ( HANDLE * h )
@@ -2143,7 +2253,7 @@ Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RE
 
 **Native result:** `Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RESERVED_MACRO_IDENTIFIER EXTERN_C_BEGIN WRes`.
 
-**Call shape [`HandlePtr_Close`](../archive.lm2#L6029):**
+**Call shape [`HandlePtr_Close`](../archive.lm2#L7509):**
 
 ```lm2
 archive\lzma_sdk\HandlePtr_Close(input_h)
@@ -2161,7 +2271,9 @@ Source: [Threads.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.HANDLE` | — |
+| `h` | `HANDLE` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Handle_WaitObject ( HANDLE h )
@@ -2169,7 +2281,7 @@ WRes Handle_WaitObject ( HANDLE h )
 
 **Native result:** `WRes`.
 
-**Call shape [`Handle_WaitObject`](../archive.lm2#L2821):**
+**Call shape [`Handle_WaitObject`](../archive.lm2#L3971):**
 
 ```lm2
 archive\lzma_sdk\Handle_WaitObject(input_h)
@@ -2189,8 +2301,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
-| `distances` | `@c.UInt32` | — |
+| `p` | `@CMatchFinder` | — |
+| `distances` | `@UInt32` | — |
+
+**LMX result type:** `@UInt32`.
 
 ```c
 UInt32 * Hc3Zip_MatchFinder_GetMatches ( CMatchFinder * p , UInt32 * distances )
@@ -2198,7 +2312,7 @@ UInt32 * Hc3Zip_MatchFinder_GetMatches ( CMatchFinder * p , UInt32 * distances )
 
 **Native result:** `UInt32 *`.
 
-**Call shape [`Hc3Zip_MatchFinder_GetMatches`](../archive.lm2#L4403):**
+**Call shape [`Hc3Zip_MatchFinder_GetMatches`](../archive.lm2#L5683):**
 
 ```lm2
 archive\lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
@@ -2218,8 +2332,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
-| `num` | `c.UInt32` | — |
+| `p` | `@CMatchFinder` | — |
+| `num` | `UInt32` | — |
 
 ```c
 void Hc3Zip_MatchFinder_Skip ( CMatchFinder * p , UInt32 num )
@@ -2227,7 +2341,7 @@ void Hc3Zip_MatchFinder_Skip ( CMatchFinder * p , UInt32 num )
 
 **Native result:** `void`.
 
-**Call shape [`Hc3Zip_MatchFinder_Skip`](../archive.lm2#L4354):**
+**Call shape [`Hc3Zip_MatchFinder_Skip`](../archive.lm2#L5634):**
 
 ```lm2
 archive\lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
@@ -2247,8 +2361,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.UInt32` | — |
+| `p` | `@UInt32` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `EXTERN_C_BEGIN_void_Z7_FASTCALL`.
 
 ```c
 EXTERN_C_BEGIN void Z7_FASTCALL HeapSort ( UInt32 * p , size_t size )
@@ -2258,7 +2374,7 @@ Sort.h -- Sort functions : Igor Pavlov : Public domain
 
 **Native result:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
-**Call shape [`HeapSort`](../archive.lm2#L5157):**
+**Call shape [`HeapSort`](../archive.lm2#L6442):**
 
 ```lm2
 archive\lzma_sdk\HeapSort(input_p input_size)
@@ -2276,8 +2392,10 @@ Source: [Sort.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
-| `name` | `c.lmx_archives_lzma_sdk_readonly_char_993d10e7b7` | — |
+| `p` | `@CSzFile` | — |
+| `name` | `const_char_ptr` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes InFile_Open ( CSzFile * p , const char * name )
@@ -2285,7 +2403,7 @@ WRes InFile_Open ( CSzFile * p , const char * name )
 
 **Native result:** `WRes`.
 
-**Call shape [`InFile_Open`](../archive.lm2#L4646):**
+**Call shape [`InFile_Open`](../archive.lm2#L5908):**
 
 ```lm2
 archive\lzma_sdk\InFile_Open(input_p input_name)
@@ -2305,8 +2423,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
-| `name` | `c.lmx_archives_lzma_sdk_readonly_WCHAR_b5e96a9785` | — |
+| `p` | `@CSzFile` | — |
+| `name` | `@const_WCHAR` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes InFile_OpenW ( CSzFile * p , const WCHAR * name )
@@ -2314,7 +2434,7 @@ WRes InFile_OpenW ( CSzFile * p , const WCHAR * name )
 
 **Native result:** `WRes`.
 
-**Call shape [`InFile_OpenW`](../archive.lm2#L4628):**
+**Call shape [`InFile_OpenW`](../archive.lm2#L5982):**
 
 ```lm2
 archive\lzma_sdk\InFile_OpenW(input_p input_name)
@@ -2334,7 +2454,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `addend` | `c.lmx_archives_lzma_sdk_LONG_volatile_d47cecbdd2` | — |
+| `addend` | `@LONG_volatile` | — |
+
+**LMX result type:** `LONG`.
 
 ```c
 LONG InterlockedDecrement ( LONG volatile * addend )
@@ -2342,7 +2464,7 @@ LONG InterlockedDecrement ( LONG volatile * addend )
 
 **Native result:** `LONG`.
 
-**Call shape [`InterlockedDecrement`](../archive.lm2#L2899):**
+**Call shape [`InterlockedDecrement`](../archive.lm2#L7519):**
 
 ```lm2
 archive\lzma_sdk\InterlockedDecrement(input_addend)
@@ -2362,7 +2484,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `addend` | `c.lmx_archives_lzma_sdk_LONG_volatile_d47cecbdd2` | — |
+| `addend` | `@LONG_volatile` | — |
+
+**LMX result type:** `LONG`.
 
 ```c
 LONG InterlockedIncrement ( LONG volatile * addend )
@@ -2370,7 +2494,7 @@ LONG InterlockedIncrement ( LONG volatile * addend )
 
 **Native result:** `LONG`.
 
-**Call shape [`InterlockedIncrement`](../archive.lm2#L2904):**
+**Call shape [`InterlockedIncrement`](../archive.lm2#L7524):**
 
 ```lm2
 archive\lzma_sdk\InterlockedIncrement(input_addend)
@@ -2396,7 +2520,7 @@ void LoadSecurityDlls ( void )
 
 **Native result:** `void`.
 
-**Call shape [`LoadSecurityDlls`](../archive.lm2#L5303):**
+**Call shape [`LoadSecurityDlls`](../archive.lm2#L6774):**
 
 ```lm2
 archive\lzma_sdk\LoadSecurityDlls()
@@ -2416,9 +2540,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `c.ILookInStreamPtr` | — |
+| `stream` | `ILookInStreamPtr` | — |
 | `buf` | `@` | — |
 | `size` | `@size_t` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes LookInStream_LookRead ( ILookInStreamPtr stream , void * buf , size_t * size )
@@ -2426,7 +2552,7 @@ SRes LookInStream_LookRead ( ILookInStreamPtr stream , void * buf , size_t * siz
 
 **Native result:** `SRes`.
 
-**Call shape [`LookInStream_LookRead`](../archive.lm2#L3272):**
+**Call shape [`LookInStream_LookRead`](../archive.lm2#L4729):**
 
 ```lm2
 archive\lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
@@ -2446,9 +2572,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `c.ILookInStreamPtr` | — |
+| `stream` | `ILookInStreamPtr` | — |
 | `buf` | `@` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes LookInStream_Read ( ILookInStreamPtr stream , void * buf , size_t size )
@@ -2456,7 +2584,7 @@ SRes LookInStream_Read ( ILookInStreamPtr stream , void * buf , size_t size )
 
 **Native result:** `SRes`.
 
-**Call shape [`LookInStream_Read`](../archive.lm2#L3286):**
+**Call shape [`LookInStream_Read`](../archive.lm2#L4743):**
 
 ```lm2
 archive\lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
@@ -2476,10 +2604,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `c.ILookInStreamPtr` | — |
+| `stream` | `ILookInStreamPtr` | — |
 | `buf` | `@` | — |
 | `size` | `size_t` | — |
-| `errorType` | `c.SRes` | — |
+| `errorType` | `SRes` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes LookInStream_Read2 ( ILookInStreamPtr stream , void * buf , size_t size , SRes errorType )
@@ -2489,7 +2619,7 @@ reads via ILookInStream::Read
 
 **Native result:** `SRes`.
 
-**Call shape [`LookInStream_Read2`](../archive.lm2#L3303):**
+**Call shape [`LookInStream_Read2`](../archive.lm2#L4760):**
 
 ```lm2
 archive\lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_errorType)
@@ -2507,8 +2637,10 @@ Source: [7zTypes.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `c.ILookInStreamPtr` | — |
-| `offset` | `c.UInt64` | — |
+| `stream` | `ILookInStreamPtr` | — |
+| `offset` | `UInt64` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes LookInStream_SeekTo ( ILookInStreamPtr stream , UInt64 offset )
@@ -2516,7 +2648,7 @@ SRes LookInStream_SeekTo ( ILookInStreamPtr stream , UInt64 offset )
 
 **Native result:** `SRes`.
 
-**Call shape [`LookInStream_SeekTo`](../archive.lm2#L3258):**
+**Call shape [`LookInStream_SeekTo`](../archive.lm2#L4715):**
 
 ```lm2
 archive\lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
@@ -2536,7 +2668,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLookToRead2` | — |
+| `p` | `@CLookToRead2` | — |
 | `lookahead` | `int` | — |
 
 ```c
@@ -2545,7 +2677,7 @@ void LookToRead2_CreateVTable ( CLookToRead2 * p , int lookahead )
 
 **Native result:** `void`.
 
-**Call shape [`LookToRead2_CreateVTable`](../archive.lm2#L4078):**
+**Call shape [`LookToRead2_CreateVTable`](../archive.lm2#L5353):**
 
 ```lm2
 archive\lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
@@ -2571,7 +2703,7 @@ void LzFindPrepare ( void )
 
 **Native result:** `void`.
 
-**Call shape [`LzFindPrepare`](../archive.lm2#L5308):**
+**Call shape [`LzFindPrepare`](../archive.lm2#L6779):**
 
 ```lm2
 archive\lzma_sdk\LzFindPrepare()
@@ -2591,7 +2723,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzma2DecMtProps` | — |
+| `p` | `@CLzma2DecMtProps` | — |
 
 ```c
 void Lzma2DecMtProps_Init ( CLzma2DecMtProps * p )
@@ -2601,7 +2733,7 @@ init to single-thread mode
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2DecMtProps_Init`](../archive.lm2#L5550):**
+**Call shape [`Lzma2DecMtProps_Init`](../archive.lm2#L7030):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMtProps_Init(input_p)
@@ -2619,8 +2751,10 @@ Source: [Lzma2DecMt.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `alloc` | `c.ISzAllocPtr` | — |
-| `allocMid` | `c.ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+| `allocMid` | `ISzAllocPtr` | — |
+
+**LMX result type:** `CLzma2DecMtHandle`.
 
 ```c
 CLzma2DecMtHandle Lzma2DecMt_Create ( ISzAllocPtr alloc , ISzAllocPtr allocMid )
@@ -2630,7 +2764,7 @@ Z7_DECLARE_HANDLE(CLzma2DecMtHandle)
 
 **Native result:** `CLzma2DecMtHandle`.
 
-**Call shape [`Lzma2DecMt_Create`](../archive.lm2#L2868):**
+**Call shape [`Lzma2DecMt_Create`](../archive.lm2#L4088):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
@@ -2648,16 +2782,18 @@ Source: [Lzma2DecMt.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CLzma2DecMtHandle` | — |
-| `prop` | `c.Byte` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CLzma2DecMtProps_3a03484e7b` | — |
-| `outStream` | `c.ISeqOutStreamPtr` | — |
-| `outDataSize` | `c.lmx_archives_lzma_sdk_readonly_UInt64_b850867fd2` | NULL means undefined |
+| `p` | `CLzma2DecMtHandle` | — |
+| `prop` | `Byte` | — |
+| `props` | `@const_CLzma2DecMtProps` | — |
+| `outStream` | `ISeqOutStreamPtr` | — |
+| `outDataSize` | `@const_UInt64` | NULL means undefined |
 | `finishMode` | `int` | 0 - partial unpacking is allowed, 1 - if lzma2 stream must be finished |
-| `inStream` | `c.ISeqInStreamPtr` | — |
-| `inProcessed` | `@c.UInt64` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+| `inProcessed` | `@UInt64` | — |
 | `isMT` | `@int` | out: (*isMT == 0), if single thread decoding was used |
-| `progress` | `c.ICompressProgressPtr` | — |
+| `progress` | `ICompressProgressPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Lzma2DecMt_Decode ( CLzma2DecMtHandle p , Byte prop , const CLzma2DecMtProps * props , ISeqOutStreamPtr outStream , const UInt64 * outDataSize , int finishMode , ISeqInStreamPtr inStream , UInt64 * inProcessed , int * isMT , ICompressProgressPtr progress )
@@ -2665,7 +2801,7 @@ SRes Lzma2DecMt_Decode ( CLzma2DecMtHandle p , Byte prop , const CLzma2DecMtProp
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2DecMt_Decode`](../archive.lm2#L3021):**
+**Call shape [`Lzma2DecMt_Decode`](../archive.lm2#L4457):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStream input_outDataSize input_finishMode input_inStream input_inProcessed input_isMT input_progress)
@@ -2683,7 +2819,7 @@ Source: [Lzma2DecMt.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CLzma2DecMtHandle` | — |
+| `p` | `CLzma2DecMtHandle` | — |
 
 ```c
 void Lzma2DecMt_Destroy ( CLzma2DecMtHandle p )
@@ -2691,7 +2827,7 @@ void Lzma2DecMt_Destroy ( CLzma2DecMtHandle p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2DecMt_Destroy`](../archive.lm2#L2755):**
+**Call shape [`Lzma2DecMt_Destroy`](../archive.lm2#L3395):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMt_Destroy(input_p)
@@ -2711,12 +2847,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pp` | `c.CLzma2DecMtHandle` | — |
-| `prop` | `c.Byte` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CLzma2DecMtProps_3a03484e7b` | — |
-| `outDataSize` | `c.lmx_archives_lzma_sdk_readonly_UInt64_b850867fd2` | — |
+| `pp` | `CLzma2DecMtHandle` | — |
+| `prop` | `Byte` | — |
+| `props` | `@const_CLzma2DecMtProps` | — |
+| `outDataSize` | `@const_UInt64` | — |
 | `finishMode` | `int` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Lzma2DecMt_Init ( CLzma2DecMtHandle pp , Byte prop , const CLzma2DecMtProps * props , const UInt64 * outDataSize , int finishMode , ISeqInStreamPtr inStream )
@@ -2724,7 +2862,7 @@ SRes Lzma2DecMt_Init ( CLzma2DecMtHandle pp , Byte prop , const CLzma2DecMtProps
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2DecMt_Init`](../archive.lm2#L2993):**
+**Call shape [`Lzma2DecMt_Init`](../archive.lm2#L4477):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSize input_finishMode input_inStream)
@@ -2744,10 +2882,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pp` | `c.CLzma2DecMtHandle` | — |
-| `data` | `@c.Byte` | — |
+| `pp` | `CLzma2DecMtHandle` | — |
+| `data` | `@Byte` | — |
 | `outSize` | `@size_t` | — |
-| `inStreamProcessed` | `@c.UInt64` | — |
+| `inStreamProcessed` | `@UInt64` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Lzma2DecMt_Read ( CLzma2DecMtHandle pp , Byte * data , size_t * outSize , UInt64 * inStreamProcessed )
@@ -2755,7 +2895,7 @@ SRes Lzma2DecMt_Read ( CLzma2DecMtHandle pp , Byte * data , size_t * outSize , U
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2DecMt_Read`](../archive.lm2#L3037):**
+**Call shape [`Lzma2DecMt_Read`](../archive.lm2#L4493):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStreamProcessed)
@@ -2775,9 +2915,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzma2Dec` | — |
-| `prop` | `c.Byte` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CLzma2Dec` | — |
+| `prop` | `Byte` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Lzma2Dec_Allocate ( CLzma2Dec * p , Byte prop , ISzAllocPtr alloc )
@@ -2785,7 +2927,7 @@ SRes Lzma2Dec_Allocate ( CLzma2Dec * p , Byte prop , ISzAllocPtr alloc )
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2Dec_Allocate`](../archive.lm2#L4092):**
+**Call shape [`Lzma2Dec_Allocate`](../archive.lm2#L5367):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
@@ -2805,9 +2947,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzma2Dec` | — |
-| `prop` | `c.Byte` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CLzma2Dec` | — |
+| `prop` | `Byte` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Lzma2Dec_AllocateProbs ( CLzma2Dec * p , Byte prop , ISzAllocPtr alloc )
@@ -2815,7 +2959,7 @@ SRes Lzma2Dec_AllocateProbs ( CLzma2Dec * p , Byte prop , ISzAllocPtr alloc )
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2Dec_AllocateProbs`](../archive.lm2#L4099):**
+**Call shape [`Lzma2Dec_AllocateProbs`](../archive.lm2#L5374):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
@@ -2835,13 +2979,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzma2Dec` | — |
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
-| `finishMode` | `c.ELzmaFinishMode` | — |
-| `status` | `@c.ELzmaStatus` | — |
+| `p` | `@CLzma2Dec` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
+| `finishMode` | `ELzmaFinishMode` | — |
+| `status` | `@ELzmaStatus` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Lzma2Dec_DecodeToBuf ( CLzma2Dec * p , Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , ELzmaFinishMode finishMode , ELzmaStatus * status )
@@ -2849,7 +2995,7 @@ SRes Lzma2Dec_DecodeToBuf ( CLzma2Dec * p , Byte * dest , SizeT * destLen , cons
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2Dec_DecodeToBuf`](../archive.lm2#L4163):**
+**Call shape [`Lzma2Dec_DecodeToBuf`](../archive.lm2#L5440):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -2869,12 +3015,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzma2Dec` | — |
-| `dicLimit` | `c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
-| `finishMode` | `c.ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen or dicLimit). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding |
-| `status` | `@c.ELzmaStatus` | LZMA_STATUS_FINISHED_WITH_MARK LZMA_STATUS_NOT_FINISHED LZMA_STATUS_NEEDS_MORE_INPUT |
+| `p` | `@CLzma2Dec` | — |
+| `dicLimit` | `SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
+| `finishMode` | `ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen or dicLimit). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding |
+| `status` | `@ELzmaStatus` | LZMA_STATUS_FINISHED_WITH_MARK LZMA_STATUS_NOT_FINISHED LZMA_STATUS_NEEDS_MORE_INPUT |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Lzma2Dec_DecodeToDic ( CLzma2Dec * p , SizeT dicLimit , const Byte * src , SizeT * srcLen , ELzmaFinishMode finishMode , ELzmaStatus * status )
@@ -2889,7 +3037,7 @@ LZMA_STATUS_NOT_FINISHED
 LZMA_STATUS_NEEDS_MORE_INPUT
 SZ_ERROR_DATA - Data error
 
-**Call shape [`Lzma2Dec_DecodeToDic`](../archive.lm2#L4123):**
+**Call shape [`Lzma2Dec_DecodeToDic`](../archive.lm2#L5399):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
@@ -2907,7 +3055,7 @@ Source: [Lzma2Dec.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzma2Dec` | — |
+| `p` | `@CLzma2Dec` | — |
 
 ```c
 void Lzma2Dec_Init ( CLzma2Dec * p )
@@ -2915,7 +3063,7 @@ void Lzma2Dec_Init ( CLzma2Dec * p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2Dec_Init`](../archive.lm2#L5540):**
+**Call shape [`Lzma2Dec_Init`](../archive.lm2#L7020):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_Init(input_p)
@@ -2935,11 +3083,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzma2Dec` | — |
-| `outSize` | `c.SizeT` | output size |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
+| `p` | `@CLzma2Dec` | — |
+| `outSize` | `SizeT` | output size |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
 | `checkFinishBlock` | `int` | set (checkFinishBlock = 1), if it must read full input data, if decoder.dicPos reaches blockMax position. |
+
+**LMX result type:** `ELzma2ParseStatus`.
 
 ```c
 ELzma2ParseStatus Lzma2Dec_Parse ( CLzma2Dec * p , SizeT outSize , const Byte * src , SizeT * srcLen , int checkFinishBlock )
@@ -2947,7 +3097,7 @@ ELzma2ParseStatus Lzma2Dec_Parse ( CLzma2Dec * p , SizeT outSize , const Byte * 
 
 **Native result:** `ELzma2ParseStatus`.
 
-**Call shape [`Lzma2Dec_Parse`](../archive.lm2#L4141):**
+**Call shape [`Lzma2Dec_Parse`](../archive.lm2#L5418):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen input_checkFinishBlock)
@@ -2965,14 +3115,16 @@ Source: [Lzma2Dec.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
-| `prop` | `c.Byte` | — |
-| `finishMode` | `c.ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding |
-| `status` | `@c.ELzmaStatus` | LZMA_STATUS_FINISHED_WITH_MARK LZMA_STATUS_NOT_FINISHED |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
+| `prop` | `Byte` | — |
+| `finishMode` | `ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding |
+| `status` | `@ELzmaStatus` | LZMA_STATUS_FINISHED_WITH_MARK LZMA_STATUS_NOT_FINISHED |
+| `alloc` | `ISzAllocPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Lzma2Decode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , Byte prop , ELzmaFinishMode finishMode , ELzmaStatus * status , ISzAllocPtr alloc )
@@ -2989,7 +3141,7 @@ SZ_ERROR_MEM  - Memory allocation error
 SZ_ERROR_UNSUPPORTED - Unsupported properties
 SZ_ERROR_INPUT_EOF - It needs more bytes in input buffer (src).
 
-**Call shape [`Lzma2Decode`](../archive.lm2#L3897):**
+**Call shape [`Lzma2Decode`](../archive.lm2#L5200):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen input_prop input_finishMode input_status input_alloc)
@@ -3007,7 +3159,7 @@ Source: [Lzma2Dec.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzma2EncProps` | — |
+| `p` | `@CLzma2EncProps` | — |
 
 ```c
 void Lzma2EncProps_Init ( CLzma2EncProps * p )
@@ -3015,7 +3167,7 @@ void Lzma2EncProps_Init ( CLzma2EncProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2EncProps_Init`](../archive.lm2#L5559):**
+**Call shape [`Lzma2EncProps_Init`](../archive.lm2#L7039):**
 
 ```lm2
 archive\lzma_sdk\Lzma2EncProps_Init(input_p)
@@ -3035,7 +3187,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzma2EncProps` | — |
+| `p` | `@CLzma2EncProps` | — |
 
 ```c
 void Lzma2EncProps_Normalize ( CLzma2EncProps * p )
@@ -3043,7 +3195,7 @@ void Lzma2EncProps_Normalize ( CLzma2EncProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2EncProps_Normalize`](../archive.lm2#L5564):**
+**Call shape [`Lzma2EncProps_Normalize`](../archive.lm2#L7044):**
 
 ```lm2
 archive\lzma_sdk\Lzma2EncProps_Normalize(input_p)
@@ -3063,8 +3215,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `alloc` | `c.ISzAllocPtr` | — |
-| `allocBig` | `c.ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+| `allocBig` | `ISzAllocPtr` | — |
+
+**LMX result type:** `CLzma2EncHandle`.
 
 ```c
 CLzma2EncHandle Lzma2Enc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
@@ -3074,7 +3228,7 @@ Z7_DECLARE_HANDLE(CLzma2EncHandle)
 
 **Native result:** `CLzma2EncHandle`.
 
-**Call shape [`Lzma2Enc_Create`](../archive.lm2#L2844):**
+**Call shape [`Lzma2Enc_Create`](../archive.lm2#L4064):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_Create(input_alloc input_allocBig)
@@ -3092,7 +3246,7 @@ Source: [Lzma2Enc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CLzma2EncHandle` | — |
+| `p` | `CLzma2EncHandle` | — |
 
 ```c
 void Lzma2Enc_Destroy ( CLzma2EncHandle p )
@@ -3100,7 +3254,7 @@ void Lzma2Enc_Destroy ( CLzma2EncHandle p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2Enc_Destroy`](../archive.lm2#L2773):**
+**Call shape [`Lzma2Enc_Destroy`](../archive.lm2#L3433):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_Destroy(input_p)
@@ -3120,14 +3274,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CLzma2EncHandle` | — |
-| `outStream` | `c.ISeqOutStreamPtr` | — |
-| `outBuf` | `@c.Byte` | — |
+| `p` | `CLzma2EncHandle` | — |
+| `outStream` | `ISeqOutStreamPtr` | — |
+| `outBuf` | `@Byte` | — |
 | `outBufSize` | `@size_t` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
-| `inData` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+| `inData` | `@const_Byte` | — |
 | `inDataSize` | `size_t` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
+| `progress` | `ICompressProgressPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Lzma2Enc_Encode2 ( CLzma2EncHandle p , ISeqOutStreamPtr outStream , Byte * outBuf , size_t * outBufSize , ISeqInStreamPtr inStream , const Byte * inData , size_t inDataSize , ICompressProgressPtr progress )
@@ -3135,7 +3291,7 @@ SRes Lzma2Enc_Encode2 ( CLzma2EncHandle p , ISeqOutStreamPtr outStream , Byte * 
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2Enc_Encode2`](../archive.lm2#L3061):**
+**Call shape [`Lzma2Enc_Encode2`](../archive.lm2#L4517):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_Encode2(input_p input_outStream input_outBuf input_outBufSize input_inStream input_inData input_inDataSize input_progress)
@@ -3155,8 +3311,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CLzma2EncHandle` | — |
-| `expectedDataSiize` | `c.UInt64` | — |
+| `p` | `CLzma2EncHandle` | — |
+| `expectedDataSiize` | `UInt64` | — |
 
 ```c
 void Lzma2Enc_SetDataSize ( CLzma2EncHandle p , UInt64 expectedDataSiize )
@@ -3164,7 +3320,7 @@ void Lzma2Enc_SetDataSize ( CLzma2EncHandle p , UInt64 expectedDataSiize )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2Enc_SetDataSize`](../archive.lm2#L3072):**
+**Call shape [`Lzma2Enc_SetDataSize`](../archive.lm2#L4528):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_SetDataSize(input_p input_expectedDataSiize)
@@ -3184,8 +3340,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CLzma2EncHandle` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CLzma2EncProps_de33f48f94` | — |
+| `p` | `CLzma2EncHandle` | — |
+| `props` | `@const_CLzma2EncProps` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Lzma2Enc_SetProps ( CLzma2EncHandle p , const CLzma2EncProps * props )
@@ -3193,7 +3351,7 @@ SRes Lzma2Enc_SetProps ( CLzma2EncHandle p , const CLzma2EncProps * props )
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2Enc_SetProps`](../archive.lm2#L3084):**
+**Call shape [`Lzma2Enc_SetProps`](../archive.lm2#L4540):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_SetProps(input_p input_props)
@@ -3213,7 +3371,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CLzma2EncHandle` | — |
+| `p` | `CLzma2EncHandle` | — |
+
+**LMX result type:** `Byte`.
 
 ```c
 Byte Lzma2Enc_WriteProperties ( CLzma2EncHandle p )
@@ -3221,7 +3381,7 @@ Byte Lzma2Enc_WriteProperties ( CLzma2EncHandle p )
 
 **Native result:** `Byte`.
 
-**Call shape [`Lzma2Enc_WriteProperties`](../archive.lm2#L2765):**
+**Call shape [`Lzma2Enc_WriteProperties`](../archive.lm2#L3425):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_WriteProperties(input_p)
@@ -3241,10 +3401,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@c.Byte` | output data |
-| `destLen` | `@c.SizeT` | output data size |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | input data |
-| `srcLen` | `@c.SizeT` | input data size |
+| `dest` | `@Byte` | output data |
+| `destLen` | `@SizeT` | output data size |
+| `src` | `@const_Byte` | input data |
+| `srcLen` | `@SizeT` | input data size |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Lzma86_Decode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen )
@@ -3254,7 +3416,7 @@ Lzma86_Decode: In: dest - output data destLen - output data size src - input dat
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma86_Decode`](../archive.lm2#L3868):**
+**Call shape [`Lzma86_Decode`](../archive.lm2#L5170):**
 
 ```lm2
 archive\lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
@@ -3272,13 +3434,15 @@ Source: [Lzma86.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@c.Byte` | — |
+| `dest` | `@Byte` | — |
 | `destLen` | `@size_t` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `src` | `@const_Byte` | — |
 | `srcLen` | `size_t` | — |
 | `level` | `int` | — |
-| `dictSize` | `c.UInt32` | — |
+| `dictSize` | `UInt32` | — |
 | `filterMode` | `int` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Lzma86_Encode ( Byte * dest , size_t * destLen , const Byte * src , size_t srcLen , int level , UInt32 dictSize , int filterMode )
@@ -3286,7 +3450,7 @@ SRes Lzma86_Encode ( Byte * dest , size_t * destLen , const Byte * src , size_t 
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma86_Encode`](../archive.lm2#L3980):**
+**Call shape [`Lzma86_Encode`](../archive.lm2#L5255):**
 
 ```lm2
 archive\lzma_sdk\Lzma86_Encode(input_dest input_destLen input_src input_srcLen input_level input_dictSize input_filterMode)
@@ -3306,9 +3470,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | input data |
-| `srcLen` | `c.SizeT` | input data size |
-| `unpackSize` | `@c.UInt64` | size of uncompressed stream |
+| `src` | `@const_Byte` | input data |
+| `srcLen` | `SizeT` | input data size |
+| `unpackSize` | `@UInt64` | size of uncompressed stream |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Lzma86_GetUnpackSize ( const Byte * src , SizeT srcLen , UInt64 * unpackSize )
@@ -3318,7 +3484,7 @@ Lzma86_GetUnpackSize: In: src - input data srcLen - input data size Out: unpackS
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma86_GetUnpackSize`](../archive.lm2#L3500):**
+**Call shape [`Lzma86_GetUnpackSize`](../archive.lm2#L6470):**
 
 ```lm2
 archive\lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
@@ -3336,19 +3502,21 @@ Source: [Lzma86.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `c.lmx_archives_lzma_sdk_unsigned_char_7ada919c0b` | output data buffer |
+| `dest` | `@uchar` | output data buffer |
 | `destLen` | `@size_t` | output data buffer size |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_unsigned_char_7d3d9e3987` | input data |
+| `src` | `const_uchar_ptr` | input data |
 | `srcLen` | `size_t` | input data size |
-| `outProps` | `c.lmx_archives_lzma_sdk_unsigned_char_7ada919c0b` | — |
+| `outProps` | `@uchar` | — |
 | `outPropsSize` | `@size_t` | outPropsSize must be = 5 |
 | `level` | `int` | compression level: 0 <= level <= 9; |
-| `dictSize` | `unsigned` | The dictionary size in bytes. The maximum value is 128 MB = (1 << 27) bytes for 32-bit version 1 GB = (1 << 30) bytes for 64-bit version The default value is 16 MB = (1 << 24) bytes. It's recommended to use the dictionary that is larger than 4 KB and that can be calculated as (1 << N) or (3 << N) sizes. |
+| `dictSize` | `uint` | The dictionary size in bytes. The maximum value is 128 MB = (1 << 27) bytes for 32-bit version 1 GB = (1 << 30) bytes for 64-bit version The default value is 16 MB = (1 << 24) bytes. It's recommended to use the dictionary that is larger than 4 KB and that can be calculated as (1 << N) or (3 << N) sizes. |
 | `lc` | `int` | The number of literal context bits (high bits of previous literal). It can be in the range from 0 to 8. The default value is 3. Sometimes lc=4 gives the gain for big files. |
 | `lp` | `int` | The number of literal pos bits (low bits of current position for literals). It can be in the range from 0 to 4. The default value is 0. The lp switch is intended for periodical data when the period is equal to 2^lp. For example, for 32-bit (4 bytes) periodical data you can use lp=2. Often it's better to set lc=0, if you change lp switch. |
 | `pb` | `int` | The number of pos bits (low bits of current position). It can be in the range from 0 to 4. The default value is 2. The pb switch is intended for periodical data when the period is equal 2^pb. |
 | `fb` | `int` | Word size (the number of fast bytes). It can be in the range from 5 to 273. The default value is 32. Usually, a big number gives a little bit better compression ratio and slower compression process. |
 | `numThreads` | `int` | The number of thereads. 1 or 2. The default value is 2. Fast mode (algo = 0) can use only 1 thread. |
+
+**LMX result type:** `EXTERN_C_BEGIN_Z7_STDAPI`.
 
 ```c
 EXTERN_C_BEGIN Z7_STDAPI LzmaCompress ( unsigned char * dest , size_t * destLen , const unsigned char * src , size_t srcLen , unsigned char * outProps , size_t * outPropsSize , int level , unsigned dictSize , int lc , int lp , int pb , int fb , int numThreads )
@@ -3426,7 +3594,7 @@ SZ_ERROR_PARAM      - Incorrect paramater
 SZ_ERROR_OUTPUT_EOF - output buffer overflow
 SZ_ERROR_THREAD     - errors in multithreading functions (only for Mt version)
 
-**Call shape [`LzmaCompress`](../archive.lm2#L3696):**
+**Call shape [`LzmaCompress`](../archive.lm2#L6637):**
 
 ```lm2
 archive\lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen input_outProps input_outPropsSize input_level input_dictSize input_lc input_lp input_pb input_fb input_numThreads)
@@ -3444,10 +3612,12 @@ Source: [LzmaLib.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzmaDec` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `propsSize` | `unsigned` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CLzmaDec` | — |
+| `props` | `@const_Byte` | — |
+| `propsSize` | `uint` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes LzmaDec_Allocate ( CLzmaDec * p , const Byte * props , unsigned propsSize , ISzAllocPtr alloc )
@@ -3455,7 +3625,7 @@ SRes LzmaDec_Allocate ( CLzmaDec * p , const Byte * props , unsigned propsSize ,
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaDec_Allocate`](../archive.lm2#L4220):**
+**Call shape [`LzmaDec_Allocate`](../archive.lm2#L5525):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_alloc)
@@ -3475,10 +3645,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzmaDec` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `propsSize` | `unsigned` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CLzmaDec` | — |
+| `props` | `@const_Byte` | — |
+| `propsSize` | `uint` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes LzmaDec_AllocateProbs ( CLzmaDec * p , const Byte * props , unsigned propsSize , ISzAllocPtr alloc )
@@ -3493,7 +3665,7 @@ SZ_ERROR_UNSUPPORTED - Unsupported properties
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaDec_AllocateProbs`](../archive.lm2#L4231):**
+**Call shape [`LzmaDec_AllocateProbs`](../archive.lm2#L5536):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input_alloc)
@@ -3511,13 +3683,15 @@ Source: [LzmaDec.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzmaDec` | — |
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
-| `finishMode` | `c.ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - Decode just destLen bytes. LZMA_FINISH_END - Stream must be finished after (*destLen). |
-| `status` | `@c.ELzmaStatus` | — |
+| `p` | `@CLzmaDec` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
+| `finishMode` | `ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - Decode just destLen bytes. LZMA_FINISH_END - Stream must be finished after (*destLen). |
+| `status` | `@ELzmaStatus` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes LzmaDec_DecodeToBuf ( CLzmaDec * p , Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , ELzmaFinishMode finishMode , ELzmaStatus * status )
@@ -3532,7 +3706,7 @@ LZMA_FINISH_END - Stream must be finished after (*destLen).
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaDec_DecodeToBuf`](../archive.lm2#L4256):**
+**Call shape [`LzmaDec_DecodeToBuf`](../archive.lm2#L5509):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -3550,12 +3724,14 @@ Source: [LzmaDec.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzmaDec` | — |
-| `dicLimit` | `c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
-| `finishMode` | `c.ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (dicLimit). LZMA_FINISH_ANY - Decode just dicLimit bytes. LZMA_FINISH_END - Stream must be finished after dicLimit. |
-| `status` | `@c.ELzmaStatus` | LZMA_STATUS_FINISHED_WITH_MARK LZMA_STATUS_NOT_FINISHED LZMA_STATUS_NEEDS_MORE_INPUT LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK |
+| `p` | `@CLzmaDec` | — |
+| `dicLimit` | `SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
+| `finishMode` | `ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (dicLimit). LZMA_FINISH_ANY - Decode just dicLimit bytes. LZMA_FINISH_END - Stream must be finished after dicLimit. |
+| `status` | `@ELzmaStatus` | LZMA_STATUS_FINISHED_WITH_MARK LZMA_STATUS_NOT_FINISHED LZMA_STATUS_NEEDS_MORE_INPUT LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes LzmaDec_DecodeToDic ( CLzmaDec * p , SizeT dicLimit , const Byte * src , SizeT * srcLen , ELzmaFinishMode finishMode , ELzmaStatus * status )
@@ -3580,7 +3756,7 @@ LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK
 SZ_ERROR_DATA - Data error
 SZ_ERROR_FAIL - Some unexpected error: internal error of code, memory corruption or hardware failure
 
-**Call shape [`LzmaDec_DecodeToDic`](../archive.lm2#L4204):**
+**Call shape [`LzmaDec_DecodeToDic`](../archive.lm2#L5483):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
@@ -3598,8 +3774,8 @@ Source: [LzmaDec.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzmaDec` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CLzmaDec` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void LzmaDec_Free ( CLzmaDec * p , ISzAllocPtr alloc )
@@ -3607,7 +3783,7 @@ void LzmaDec_Free ( CLzmaDec * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaDec_Free`](../archive.lm2#L4174):**
+**Call shape [`LzmaDec_Free`](../archive.lm2#L5451):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_Free(input_p input_alloc)
@@ -3627,8 +3803,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzmaDec` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CLzmaDec` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void LzmaDec_FreeProbs ( CLzmaDec * p , ISzAllocPtr alloc )
@@ -3636,7 +3812,7 @@ void LzmaDec_FreeProbs ( CLzmaDec * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaDec_FreeProbs`](../archive.lm2#L4180):**
+**Call shape [`LzmaDec_FreeProbs`](../archive.lm2#L5457):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
@@ -3656,7 +3832,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzmaDec` | — |
+| `p` | `@CLzmaDec` | — |
 
 ```c
 void LzmaDec_Init ( CLzmaDec * p )
@@ -3664,7 +3840,7 @@ void LzmaDec_Init ( CLzmaDec * p )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaDec_Init`](../archive.lm2#L5573):**
+**Call shape [`LzmaDec_Init`](../archive.lm2#L7053):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_Init(input_p)
@@ -3684,15 +3860,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
-| `propData` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `propSize` | `unsigned` | — |
-| `finishMode` | `c.ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - Decode just destLen bytes. LZMA_FINISH_END - Stream must be finished after (*destLen). |
-| `status` | `@c.ELzmaStatus` | LZMA_STATUS_FINISHED_WITH_MARK LZMA_STATUS_NOT_FINISHED LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
+| `propData` | `@const_Byte` | — |
+| `propSize` | `uint` | — |
+| `finishMode` | `ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - Decode just destLen bytes. LZMA_FINISH_END - Stream must be finished after (*destLen). |
+| `status` | `@ELzmaStatus` | LZMA_STATUS_FINISHED_WITH_MARK LZMA_STATUS_NOT_FINISHED LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK |
+| `alloc` | `ISzAllocPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes LzmaDecode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , const Byte * propData , unsigned propSize , ELzmaFinishMode finishMode , ELzmaStatus * status , ISzAllocPtr alloc )
@@ -3716,7 +3894,7 @@ SZ_ERROR_UNSUPPORTED - Unsupported properties
 SZ_ERROR_INPUT_EOF - It needs more bytes in input buffer (src).
 SZ_ERROR_FAIL - Some unexpected error: internal error of code, memory corruption or hardware failure
 
-**Call shape [`LzmaDecode`](../archive.lm2#L3928):**
+**Call shape [`LzmaDecode`](../archive.lm2#L5233):**
 
 ```lm2
 archive\lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen input_propData input_propSize input_finishMode input_status input_alloc)
@@ -3734,7 +3912,9 @@ Source: [LzmaDec.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `props2` | `c.lmx_archives_lzma_sdk_readonly_CLzmaEncProps_abbdea9584` | — |
+| `props2` | `@const_CLzmaEncProps` | — |
+
+**LMX result type:** `UInt32`.
 
 ```c
 UInt32 LzmaEncProps_GetDictSize ( const CLzmaEncProps * props2 )
@@ -3742,7 +3922,7 @@ UInt32 LzmaEncProps_GetDictSize ( const CLzmaEncProps * props2 )
 
 **Native result:** `UInt32`.
 
-**Call shape [`LzmaEncProps_GetDictSize`](../archive.lm2#L2914):**
+**Call shape [`LzmaEncProps_GetDictSize`](../archive.lm2#L7534):**
 
 ```lm2
 archive\lzma_sdk\LzmaEncProps_GetDictSize(input_props2)
@@ -3762,7 +3942,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzmaEncProps` | — |
+| `p` | `@CLzmaEncProps` | — |
 
 ```c
 void LzmaEncProps_Init ( CLzmaEncProps * p )
@@ -3770,7 +3950,7 @@ void LzmaEncProps_Init ( CLzmaEncProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaEncProps_Init`](../archive.lm2#L5582):**
+**Call shape [`LzmaEncProps_Init`](../archive.lm2#L7062):**
 
 ```lm2
 archive\lzma_sdk\LzmaEncProps_Init(input_p)
@@ -3790,7 +3970,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzmaEncProps` | — |
+| `p` | `@CLzmaEncProps` | — |
 
 ```c
 void LzmaEncProps_Normalize ( CLzmaEncProps * p )
@@ -3798,7 +3978,7 @@ void LzmaEncProps_Normalize ( CLzmaEncProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaEncProps_Normalize`](../archive.lm2#L5587):**
+**Call shape [`LzmaEncProps_Normalize`](../archive.lm2#L7067):**
 
 ```lm2
 archive\lzma_sdk\LzmaEncProps_Normalize(input_p)
@@ -3818,7 +3998,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `alloc` | `c.ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**LMX result type:** `CLzmaEncHandle`.
 
 ```c
 CLzmaEncHandle LzmaEnc_Create ( ISzAllocPtr alloc )
@@ -3828,7 +4010,7 @@ Z7_DECLARE_HANDLE(CLzmaEncHandle)
 
 **Native result:** `CLzmaEncHandle`.
 
-**Call shape [`LzmaEnc_Create`](../archive.lm2#L2889):**
+**Call shape [`LzmaEnc_Create`](../archive.lm2#L4109):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_Create(input_alloc)
@@ -3846,9 +4028,9 @@ Source: [LzmaEnc.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CLzmaEncHandle` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
-| `allocBig` | `c.ISzAllocPtr` | — |
+| `p` | `CLzmaEncHandle` | — |
+| `alloc` | `ISzAllocPtr` | — |
+| `allocBig` | `ISzAllocPtr` | — |
 
 ```c
 void LzmaEnc_Destroy ( CLzmaEncHandle p , ISzAllocPtr alloc , ISzAllocPtr allocBig )
@@ -3856,7 +4038,7 @@ void LzmaEnc_Destroy ( CLzmaEncHandle p , ISzAllocPtr alloc , ISzAllocPtr allocB
 
 **Native result:** `void`.
 
-**Call shape [`LzmaEnc_Destroy`](../archive.lm2#L3117):**
+**Call shape [`LzmaEnc_Destroy`](../archive.lm2#L4573):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_Destroy(input_p input_alloc input_allocBig)
@@ -3876,12 +4058,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CLzmaEncHandle` | — |
-| `outStream` | `c.ISeqOutStreamPtr` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
-| `allocBig` | `c.ISzAllocPtr` | — |
+| `p` | `CLzmaEncHandle` | — |
+| `outStream` | `ISeqOutStreamPtr` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+| `progress` | `ICompressProgressPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+| `allocBig` | `ISzAllocPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes LzmaEnc_Encode ( CLzmaEncHandle p , ISeqOutStreamPtr outStream , ISeqInStreamPtr inStream , ICompressProgressPtr progress , ISzAllocPtr alloc , ISzAllocPtr allocBig )
@@ -3889,7 +4073,7 @@ SRes LzmaEnc_Encode ( CLzmaEncHandle p , ISeqOutStreamPtr outStream , ISeqInStre
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaEnc_Encode`](../archive.lm2#L3104):**
+**Call shape [`LzmaEnc_Encode`](../archive.lm2#L4560):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_Encode(input_p input_outStream input_inStream input_progress input_alloc input_allocBig)
@@ -3909,7 +4093,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CLzmaEncHandle` | — |
+| `p` | `CLzmaEncHandle` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 unsigned LzmaEnc_IsWriteEndMark ( CLzmaEncHandle p )
@@ -3917,7 +4103,7 @@ unsigned LzmaEnc_IsWriteEndMark ( CLzmaEncHandle p )
 
 **Native result:** `unsigned`.
 
-**Call shape [`LzmaEnc_IsWriteEndMark`](../archive.lm2#L2783):**
+**Call shape [`LzmaEnc_IsWriteEndMark`](../archive.lm2#L3473):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_IsWriteEndMark(input_p)
@@ -3937,15 +4123,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CLzmaEncHandle` | — |
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `c.SizeT` | — |
+| `p` | `CLzmaEncHandle` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `SizeT` | — |
 | `writeEndMark` | `int` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
-| `allocBig` | `c.ISzAllocPtr` | — |
+| `progress` | `ICompressProgressPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+| `allocBig` | `ISzAllocPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes LzmaEnc_MemEncode ( CLzmaEncHandle p , Byte * dest , SizeT * destLen , const Byte * src , SizeT srcLen , int writeEndMark , ICompressProgressPtr progress , ISzAllocPtr alloc , ISzAllocPtr allocBig )
@@ -3953,7 +4141,7 @@ SRes LzmaEnc_MemEncode ( CLzmaEncHandle p , Byte * dest , SizeT * destLen , cons
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaEnc_MemEncode`](../archive.lm2#L3180):**
+**Call shape [`LzmaEnc_MemEncode`](../archive.lm2#L4624):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_MemEncode(input_p input_dest input_destLen input_src input_srcLen input_writeEndMark input_progress input_alloc input_allocBig)
@@ -3973,8 +4161,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CLzmaEncHandle` | — |
-| `expectedDataSiize` | `c.UInt64` | — |
+| `p` | `CLzmaEncHandle` | — |
+| `expectedDataSiize` | `UInt64` | — |
 
 ```c
 void LzmaEnc_SetDataSize ( CLzmaEncHandle p , UInt64 expectedDataSiize )
@@ -3982,7 +4170,7 @@ void LzmaEnc_SetDataSize ( CLzmaEncHandle p , UInt64 expectedDataSiize )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaEnc_SetDataSize`](../archive.lm2#L3128):**
+**Call shape [`LzmaEnc_SetDataSize`](../archive.lm2#L4584):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_SetDataSize(input_p input_expectedDataSiize)
@@ -4002,8 +4190,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CLzmaEncHandle` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CLzmaEncProps_abbdea9584` | — |
+| `p` | `CLzmaEncHandle` | — |
+| `props` | `@const_CLzmaEncProps` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes LzmaEnc_SetProps ( CLzmaEncHandle p , const CLzmaEncProps * props )
@@ -4011,7 +4201,7 @@ SRes LzmaEnc_SetProps ( CLzmaEncHandle p , const CLzmaEncProps * props )
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaEnc_SetProps`](../archive.lm2#L3140):**
+**Call shape [`LzmaEnc_SetProps`](../archive.lm2#L4636):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_SetProps(input_p input_props)
@@ -4031,9 +4221,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CLzmaEncHandle` | — |
-| `properties` | `@c.Byte` | — |
-| `size` | `@c.SizeT` | — |
+| `p` | `CLzmaEncHandle` | — |
+| `properties` | `@Byte` | — |
+| `size` | `@SizeT` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes LzmaEnc_WriteProperties ( CLzmaEncHandle p , Byte * properties , SizeT * size )
@@ -4041,7 +4233,7 @@ SRes LzmaEnc_WriteProperties ( CLzmaEncHandle p , Byte * properties , SizeT * si
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaEnc_WriteProperties`](../archive.lm2#L3154):**
+**Call shape [`LzmaEnc_WriteProperties`](../archive.lm2#L4598):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_WriteProperties(input_p input_properties input_size)
@@ -4061,17 +4253,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `c.SizeT` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CLzmaEncProps_abbdea9584` | — |
-| `propsEncoded` | `@c.Byte` | — |
-| `propsSize` | `@c.SizeT` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `SizeT` | — |
+| `props` | `@const_CLzmaEncProps` | — |
+| `propsEncoded` | `@Byte` | — |
+| `propsSize` | `@SizeT` | — |
 | `writeEndMark` | `int` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
-| `allocBig` | `c.ISzAllocPtr` | — |
+| `progress` | `ICompressProgressPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+| `allocBig` | `ISzAllocPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes LzmaEncode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT srcLen , const CLzmaEncProps * props , Byte * propsEncoded , SizeT * propsSize , int writeEndMark , ICompressProgressPtr progress , ISzAllocPtr alloc , ISzAllocPtr allocBig )
@@ -4079,7 +4273,7 @@ SRes LzmaEncode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT srcLe
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaEncode`](../archive.lm2#L3958):**
+**Call shape [`LzmaEncode`](../archive.lm2#L5151):**
 
 ```lm2
 archive\lzma_sdk\LzmaEncode(input_dest input_destLen input_src input_srcLen input_props input_propsEncoded input_propsSize input_writeEndMark input_progress input_alloc input_allocBig)
@@ -4099,9 +4293,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CLzmaProps` | — |
-| `data` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `size` | `unsigned` | — |
+| `p` | `@CLzmaProps` | — |
+| `data` | `@const_Byte` | — |
+| `size` | `uint` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes LzmaProps_Decode ( CLzmaProps * p , const Byte * data , unsigned size )
@@ -4112,7 +4308,7 @@ LzmaProps_Decode - decodes properties
 **Result:** SZ_OK
 SZ_ERROR_UNSUPPORTED - Unsupported properties
 
-**Call shape [`LzmaProps_Decode`](../archive.lm2#L4272):**
+**Call shape [`LzmaProps_Decode`](../archive.lm2#L5552):**
 
 ```lm2
 archive\lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
@@ -4130,12 +4326,14 @@ Source: [LzmaDec.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `c.lmx_archives_lzma_sdk_unsigned_char_7ada919c0b` | output data buffer |
+| `dest` | `@uchar` | output data buffer |
 | `destLen` | `@size_t` | output data buffer size |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_unsigned_char_7d3d9e3987` | input data |
-| `srcLen` | `@c.SizeT` | input data size |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_unsigned_char_7d3d9e3987` | — |
+| `src` | `const_uchar_ptr` | input data |
+| `srcLen` | `@SizeT` | input data size |
+| `props` | `const_uchar_ptr` | — |
 | `propsSize` | `size_t` | — |
+
+**LMX result type:** `Z7_STDAPI`.
 
 ```c
 Z7_STDAPI LzmaUncompress ( unsigned char * dest , size_t * destLen , const unsigned char * src , SizeT * srcLen , const unsigned char * props , size_t propsSize )
@@ -4149,7 +4347,7 @@ SZ_ERROR_MEM         - Memory allocation arror
 SZ_ERROR_UNSUPPORTED - Unsupported properties
 SZ_ERROR_INPUT_EOF   - it needs more bytes in input buffer (src)
 
-**Call shape [`LzmaUncompress`](../archive.lm2#L3658):**
+**Call shape [`LzmaUncompress`](../archive.lm2#L6589):**
 
 ```lm2
 archive\lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen input_props input_propsSize)
@@ -4167,8 +4365,10 @@ Source: [LzmaLib.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CManualResetEvent` | — |
+| `p` | `@CManualResetEvent` | — |
 | `signaled` | `int` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes ManualResetEvent_Create ( CManualResetEvent * p , int signaled )
@@ -4176,7 +4376,7 @@ WRes ManualResetEvent_Create ( CManualResetEvent * p , int signaled )
 
 **Native result:** `WRes`.
 
-**Call shape [`ManualResetEvent_Create`](../archive.lm2#L4284):**
+**Call shape [`ManualResetEvent_Create`](../archive.lm2#L5564):**
 
 ```lm2
 archive\lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
@@ -4196,7 +4396,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CManualResetEvent` | — |
+| `p` | `@CManualResetEvent` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes ManualResetEvent_CreateNotSignaled ( CManualResetEvent * p )
@@ -4204,7 +4406,7 @@ WRes ManualResetEvent_CreateNotSignaled ( CManualResetEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`ManualResetEvent_CreateNotSignaled`](../archive.lm2#L5597):**
+**Call shape [`ManualResetEvent_CreateNotSignaled`](../archive.lm2#L7077):**
 
 ```lm2
 archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
@@ -4224,7 +4426,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinderMt` | — |
+| `p` | `@CMatchFinderMt` | — |
 
 ```c
 void MatchFinderMt_Construct ( CMatchFinderMt * p )
@@ -4234,7 +4436,7 @@ only for Mt part
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinderMt_Construct`](../archive.lm2#L5663):**
+**Call shape [`MatchFinderMt_Construct`](../archive.lm2#L7143):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_Construct(input_p)
@@ -4252,12 +4454,14 @@ Source: [LzFindMt.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinderMt` | — |
-| `historySize` | `c.UInt32` | — |
-| `keepAddBufferBefore` | `c.UInt32` | — |
-| `matchMaxLen` | `c.UInt32` | — |
-| `keepAddBufferAfter` | `c.UInt32` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CMatchFinderMt` | — |
+| `historySize` | `UInt32` | — |
+| `keepAddBufferBefore` | `UInt32` | — |
+| `matchMaxLen` | `UInt32` | — |
+| `keepAddBufferAfter` | `UInt32` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes MatchFinderMt_Create ( CMatchFinderMt * p , UInt32 historySize , UInt32 keepAddBufferBefore , UInt32 matchMaxLen , UInt32 keepAddBufferAfter , ISzAllocPtr alloc )
@@ -4265,7 +4469,7 @@ SRes MatchFinderMt_Create ( CMatchFinderMt * p , UInt32 historySize , UInt32 kee
 
 **Native result:** `SRes`.
 
-**Call shape [`MatchFinderMt_Create`](../archive.lm2#L4315):**
+**Call shape [`MatchFinderMt_Create`](../archive.lm2#L5595):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
@@ -4285,8 +4489,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinderMt` | — |
-| `vTable` | `@c.IMatchFinder2` | — |
+| `p` | `@CMatchFinderMt` | — |
+| `vTable` | `@IMatchFinder2` | — |
 
 ```c
 void MatchFinderMt_CreateVTable ( CMatchFinderMt * p , IMatchFinder2 * vTable )
@@ -4294,7 +4498,7 @@ void MatchFinderMt_CreateVTable ( CMatchFinderMt * p , IMatchFinder2 * vTable )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinderMt_CreateVTable`](../archive.lm2#L4326):**
+**Call shape [`MatchFinderMt_CreateVTable`](../archive.lm2#L5606):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
@@ -4314,8 +4518,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinderMt` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CMatchFinderMt` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void MatchFinderMt_Destruct ( CMatchFinderMt * p , ISzAllocPtr alloc )
@@ -4323,7 +4527,7 @@ void MatchFinderMt_Destruct ( CMatchFinderMt * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinderMt_Destruct`](../archive.lm2#L4295):**
+**Call shape [`MatchFinderMt_Destruct`](../archive.lm2#L5575):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
@@ -4343,7 +4547,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinderMt` | — |
+| `p` | `@CMatchFinderMt` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes MatchFinderMt_InitMt ( CMatchFinderMt * p )
@@ -4353,7 +4559,7 @@ call MatchFinderMt_InitMt() before IMatchFinder::Init()
 
 **Native result:** `SRes`.
 
-**Call shape [`MatchFinderMt_InitMt`](../archive.lm2#L5654):**
+**Call shape [`MatchFinderMt_InitMt`](../archive.lm2#L7134):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_InitMt(input_p)
@@ -4371,7 +4577,7 @@ Source: [LzFindMt.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinderMt` | — |
+| `p` | `@CMatchFinderMt` | — |
 
 ```c
 void MatchFinderMt_ReleaseStream ( CMatchFinderMt * p )
@@ -4379,7 +4585,7 @@ void MatchFinderMt_ReleaseStream ( CMatchFinderMt * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinderMt_ReleaseStream`](../archive.lm2#L5668):**
+**Call shape [`MatchFinderMt_ReleaseStream`](../archive.lm2#L7148):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
@@ -4399,7 +4605,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
+| `p` | `@CMatchFinder` | — |
 
 ```c
 void MatchFinder_Construct ( CMatchFinder * p )
@@ -4407,7 +4613,7 @@ void MatchFinder_Construct ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Construct`](../archive.lm2#L5617):**
+**Call shape [`MatchFinder_Construct`](../archive.lm2#L7097):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Construct(input_p)
@@ -4427,12 +4633,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
-| `historySize` | `c.UInt32` | — |
-| `keepAddBufferBefore` | `c.UInt32` | — |
-| `matchMaxLen` | `c.UInt32` | — |
-| `keepAddBufferAfter` | `c.UInt32` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CMatchFinder` | — |
+| `historySize` | `UInt32` | — |
+| `keepAddBufferBefore` | `UInt32` | — |
+| `matchMaxLen` | `UInt32` | — |
+| `keepAddBufferAfter` | `UInt32` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int MatchFinder_Create ( CMatchFinder * p , UInt32 historySize , UInt32 keepAddBufferBefore , UInt32 matchMaxLen , UInt32 keepAddBufferAfter , ISzAllocPtr alloc )
@@ -4440,7 +4648,7 @@ int MatchFinder_Create ( CMatchFinder * p , UInt32 historySize , UInt32 keepAddB
 
 **Native result:** `int`.
 
-**Call shape [`MatchFinder_Create`](../archive.lm2#L4374):**
+**Call shape [`MatchFinder_Create`](../archive.lm2#L5654):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
@@ -4460,8 +4668,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
-| `vTable` | `@c.IMatchFinder2` | — |
+| `p` | `@CMatchFinder` | — |
+| `vTable` | `@IMatchFinder2` | — |
 
 ```c
 void MatchFinder_CreateVTable ( CMatchFinder * p , IMatchFinder2 * vTable )
@@ -4469,7 +4677,7 @@ void MatchFinder_CreateVTable ( CMatchFinder * p , IMatchFinder2 * vTable )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_CreateVTable`](../archive.lm2#L4385):**
+**Call shape [`MatchFinder_CreateVTable`](../archive.lm2#L5665):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
@@ -4489,8 +4697,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CMatchFinder` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void MatchFinder_Free ( CMatchFinder * p , ISzAllocPtr alloc )
@@ -4498,7 +4706,7 @@ void MatchFinder_Free ( CMatchFinder * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Free`](../archive.lm2#L4337):**
+**Call shape [`MatchFinder_Free`](../archive.lm2#L5617):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Free(input_p input_alloc)
@@ -4528,7 +4736,7 @@ void MatchFinder_Init(CMatchFinder *p);
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Init`](../archive.lm2#L5348):**
+**Call shape [`MatchFinder_Init`](../archive.lm2#L6828):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Init(input_p)
@@ -4546,7 +4754,7 @@ Source: [LzFind.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
+| `p` | `@CMatchFinder` | — |
 
 ```c
 void MatchFinder_Init_4 ( CMatchFinder * p )
@@ -4554,7 +4762,7 @@ void MatchFinder_Init_4 ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Init_4`](../archive.lm2#L5622):**
+**Call shape [`MatchFinder_Init_4`](../archive.lm2#L7102):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Init_4(input_p)
@@ -4574,7 +4782,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
+| `p` | `@CMatchFinder` | — |
 
 ```c
 void MatchFinder_Init_HighHash ( CMatchFinder * p )
@@ -4582,7 +4790,7 @@ void MatchFinder_Init_HighHash ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Init_HighHash`](../archive.lm2#L5627):**
+**Call shape [`MatchFinder_Init_HighHash`](../archive.lm2#L7107):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Init_HighHash(input_p)
@@ -4602,7 +4810,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
+| `p` | `@CMatchFinder` | — |
 
 ```c
 void MatchFinder_Init_LowHash ( CMatchFinder * p )
@@ -4610,7 +4818,7 @@ void MatchFinder_Init_LowHash ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Init_LowHash`](../archive.lm2#L5632):**
+**Call shape [`MatchFinder_Init_LowHash`](../archive.lm2#L7112):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Init_LowHash(input_p)
@@ -4630,7 +4838,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
+| `p` | `@CMatchFinder` | — |
 
 ```c
 void MatchFinder_MoveBlock ( CMatchFinder * p )
@@ -4640,7 +4848,7 @@ Byte *MatchFinder_GetPointerToCurrentPos(CMatchFinder *p);
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_MoveBlock`](../archive.lm2#L5638):**
+**Call shape [`MatchFinder_MoveBlock`](../archive.lm2#L7118):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_MoveBlock(input_p)
@@ -4658,7 +4866,9 @@ Source: [LzFind.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
+| `p` | `@CMatchFinder` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int MatchFinder_NeedMove ( CMatchFinder * p )
@@ -4668,7 +4878,7 @@ int MatchFinder_NeedMove ( CMatchFinder * p )
 
 **Native result:** `int`.
 
-**Call shape [`MatchFinder_NeedMove`](../archive.lm2#L5609):**
+**Call shape [`MatchFinder_NeedMove`](../archive.lm2#L7089):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_NeedMove(input_p)
@@ -4686,8 +4896,8 @@ Source: [LzFind.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `subValue` | `c.UInt32` | — |
-| `items` | `@c.CLzRef` | — |
+| `subValue` | `UInt32` | — |
+| `items` | `@CLzRef` | — |
 | `numItems` | `size_t` | — |
 
 ```c
@@ -4696,7 +4906,7 @@ void MatchFinder_Normalize3 ( UInt32 subValue , CLzRef * items , size_t numItems
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Normalize3`](../archive.lm2#L3444):**
+**Call shape [`MatchFinder_Normalize3`](../archive.lm2#L4913):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItems)
@@ -4716,7 +4926,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
+| `p` | `@CMatchFinder` | — |
 
 ```c
 void MatchFinder_ReadIfRequired ( CMatchFinder * p )
@@ -4724,7 +4934,7 @@ void MatchFinder_ReadIfRequired ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_ReadIfRequired`](../archive.lm2#L5643):**
+**Call shape [`MatchFinder_ReadIfRequired`](../archive.lm2#L7123):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_ReadIfRequired(input_p)
@@ -4746,13 +4956,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * MidAlloc ( size_t size )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`MidAlloc`](../archive.lm2#L6057):**
+**Call shape [`MidAlloc`](../archive.lm2#L7608):**
 
 ```lm2
 archive\lzma_sdk\MidAlloc(input_size)
@@ -4780,7 +4992,7 @@ void MidFree ( void * address )
 
 **Native result:** `void`.
 
-**Call shape [`MidFree`](../archive.lm2#L5334):**
+**Call shape [`MidFree`](../archive.lm2#L6814):**
 
 ```lm2
 archive\lzma_sdk\MidFree(input_address)
@@ -4800,7 +5012,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMtCoder` | — |
+| `p` | `@CMtCoder` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes MtCoder_Code ( CMtCoder * p )
@@ -4808,7 +5022,7 @@ SRes MtCoder_Code ( CMtCoder * p )
 
 **Native result:** `SRes`.
 
-**Call shape [`MtCoder_Code`](../archive.lm2#L5678):**
+**Call shape [`MtCoder_Code`](../archive.lm2#L7158):**
 
 ```lm2
 archive\lzma_sdk\MtCoder_Code(input_p)
@@ -4828,7 +5042,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMtCoder` | — |
+| `p` | `@CMtCoder` | — |
 
 ```c
 void MtCoder_Construct ( CMtCoder * p )
@@ -4836,7 +5050,7 @@ void MtCoder_Construct ( CMtCoder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MtCoder_Construct`](../archive.lm2#L5686):**
+**Call shape [`MtCoder_Construct`](../archive.lm2#L7166):**
 
 ```lm2
 archive\lzma_sdk\MtCoder_Construct(input_p)
@@ -4856,7 +5070,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMtCoder` | — |
+| `p` | `@CMtCoder` | — |
 
 ```c
 void MtCoder_Destruct ( CMtCoder * p )
@@ -4864,7 +5078,7 @@ void MtCoder_Destruct ( CMtCoder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MtCoder_Destruct`](../archive.lm2#L5691):**
+**Call shape [`MtCoder_Destruct`](../archive.lm2#L7171):**
 
 ```lm2
 archive\lzma_sdk\MtCoder_Destruct(input_p)
@@ -4884,7 +5098,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.CMtDecThread` | — |
+| `t` | `@CMtDecThread` | — |
 
 ```c
 void MtDecThread_FreeInBufs ( CMtDecThread * t )
@@ -4892,7 +5106,7 @@ void MtDecThread_FreeInBufs ( CMtDecThread * t )
 
 **Native result:** `void`.
 
-**Call shape [`MtDecThread_FreeInBufs`](../archive.lm2#L5743):**
+**Call shape [`MtDecThread_FreeInBufs`](../archive.lm2#L7223):**
 
 ```lm2
 archive\lzma_sdk\MtDecThread_FreeInBufs(input_t)
@@ -4912,7 +5126,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMtDec` | — |
+| `p` | `@CMtDec` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes MtDec_Code ( CMtDec * p )
@@ -4922,7 +5138,7 @@ MtDec_Code() returns: SZ_OK - in most cases MY_SRes_HRESULT_FROM_WRes(WRes_error
 
 **Native result:** `SRes`.
 
-**Call shape [`MtDec_Code`](../archive.lm2#L5703):**
+**Call shape [`MtDec_Code`](../archive.lm2#L7183):**
 
 ```lm2
 archive\lzma_sdk\MtDec_Code(input_p)
@@ -4940,7 +5156,7 @@ Source: [MtDec.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMtDec` | — |
+| `p` | `@CMtDec` | — |
 
 ```c
 void MtDec_Construct ( CMtDec * p )
@@ -4948,7 +5164,7 @@ void MtDec_Construct ( CMtDec * p )
 
 **Native result:** `void`.
 
-**Call shape [`MtDec_Construct`](../archive.lm2#L5729):**
+**Call shape [`MtDec_Construct`](../archive.lm2#L7209):**
 
 ```lm2
 archive\lzma_sdk\MtDec_Construct(input_p)
@@ -4968,7 +5184,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMtDec` | — |
+| `p` | `@CMtDec` | — |
 
 ```c
 void MtDec_Destruct ( CMtDec * p )
@@ -4976,7 +5192,7 @@ void MtDec_Destruct ( CMtDec * p )
 
 **Native result:** `void`.
 
-**Call shape [`MtDec_Destruct`](../archive.lm2#L5734):**
+**Call shape [`MtDec_Destruct`](../archive.lm2#L7214):**
 
 ```lm2
 archive\lzma_sdk\MtDec_Destruct(input_p)
@@ -4996,7 +5212,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMtDec` | — |
+| `p` | `@CMtDec` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * MtDec_GetCrossBuff ( CMtDec * p )
@@ -5004,7 +5222,7 @@ Byte * MtDec_GetCrossBuff ( CMtDec * p )
 
 **Native result:** `Byte *`.
 
-**Call shape [`MtDec_GetCrossBuff`](../archive.lm2#L5721):**
+**Call shape [`MtDec_GetCrossBuff`](../archive.lm2#L7201):**
 
 ```lm2
 archive\lzma_sdk\MtDec_GetCrossBuff(input_p)
@@ -5024,7 +5242,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMtDec` | — |
+| `p` | `@CMtDec` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int MtDec_PrepareRead ( CMtDec * p )
@@ -5032,7 +5252,7 @@ int MtDec_PrepareRead ( CMtDec * p )
 
 **Native result:** `int`.
 
-**Call shape [`MtDec_PrepareRead`](../archive.lm2#L5712):**
+**Call shape [`MtDec_PrepareRead`](../archive.lm2#L7192):**
 
 ```lm2
 archive\lzma_sdk\MtDec_PrepareRead(input_p)
@@ -5052,8 +5272,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMtDec` | — |
+| `p` | `@CMtDec` | — |
 | `inLim` | `@size_t` | — |
+
+**LMX result type:** `@const_Byte`.
 
 ```c
 const Byte * MtDec_Read ( CMtDec * p , size_t * inLim )
@@ -5061,7 +5283,7 @@ const Byte * MtDec_Read ( CMtDec * p , size_t * inLim )
 
 **Native result:** `const Byte *`.
 
-**Call shape [`MtDec_Read`](../archive.lm2#L4415):**
+**Call shape [`MtDec_Read`](../archive.lm2#L5695):**
 
 ```lm2
 archive\lzma_sdk\MtDec_Read(input_p input_inLim)
@@ -5081,7 +5303,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMtProgressThunk` | — |
+| `p` | `@CMtProgressThunk` | — |
 
 ```c
 void MtProgressThunk_CreateVTable ( CMtProgressThunk * p )
@@ -5089,7 +5311,7 @@ void MtProgressThunk_CreateVTable ( CMtProgressThunk * p )
 
 **Native result:** `void`.
 
-**Call shape [`MtProgressThunk_CreateVTable`](../archive.lm2#L5767):**
+**Call shape [`MtProgressThunk_CreateVTable`](../archive.lm2#L7247):**
 
 ```lm2
 archive\lzma_sdk\MtProgressThunk_CreateVTable(input_p)
@@ -5109,7 +5331,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMtProgress` | — |
+| `p` | `@CMtProgress` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes MtProgress_GetError ( CMtProgress * p )
@@ -5117,7 +5341,7 @@ SRes MtProgress_GetError ( CMtProgress * p )
 
 **Native result:** `SRes`.
 
-**Call shape [`MtProgress_GetError`](../archive.lm2#L5753):**
+**Call shape [`MtProgress_GetError`](../archive.lm2#L7233):**
 
 ```lm2
 archive\lzma_sdk\MtProgress_GetError(input_p)
@@ -5137,8 +5361,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMtProgress` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
+| `p` | `@CMtProgress` | — |
+| `progress` | `ICompressProgressPtr` | — |
 
 ```c
 void MtProgress_Init ( CMtProgress * p , ICompressProgressPtr progress )
@@ -5146,7 +5370,7 @@ void MtProgress_Init ( CMtProgress * p , ICompressProgressPtr progress )
 
 **Native result:** `void`.
 
-**Call shape [`MtProgress_Init`](../archive.lm2#L4426):**
+**Call shape [`MtProgress_Init`](../archive.lm2#L5706):**
 
 ```lm2
 archive\lzma_sdk\MtProgress_Init(input_p input_progress)
@@ -5166,9 +5390,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMtProgress` | — |
-| `inSize` | `c.UInt64` | — |
-| `outSize` | `c.UInt64` | — |
+| `p` | `@CMtProgress` | — |
+| `inSize` | `UInt64` | — |
+| `outSize` | `UInt64` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes MtProgress_ProgressAdd ( CMtProgress * p , UInt64 inSize , UInt64 outSize )
@@ -5176,7 +5402,7 @@ SRes MtProgress_ProgressAdd ( CMtProgress * p , UInt64 inSize , UInt64 outSize )
 
 **Native result:** `SRes`.
 
-**Call shape [`MtProgress_ProgressAdd`](../archive.lm2#L4451):**
+**Call shape [`MtProgress_ProgressAdd`](../archive.lm2#L5731):**
 
 ```lm2
 archive\lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
@@ -5196,7 +5422,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMtProgress` | — |
+| `p` | `@CMtProgress` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes MtProgress_Progress_ST ( CMtProgress * p )
@@ -5204,7 +5432,7 @@ SRes MtProgress_Progress_ST ( CMtProgress * p )
 
 **Native result:** `SRes`.
 
-**Call shape [`MtProgress_Progress_ST`](../archive.lm2#L5758):**
+**Call shape [`MtProgress_Progress_ST`](../archive.lm2#L7238):**
 
 ```lm2
 archive\lzma_sdk\MtProgress_Progress_ST(input_p)
@@ -5224,8 +5452,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CMtProgress` | — |
-| `res` | `c.SRes` | — |
+| `p` | `@CMtProgress` | — |
+| `res` | `SRes` | — |
 
 ```c
 void MtProgress_SetError ( CMtProgress * p , SRes res )
@@ -5233,7 +5461,7 @@ void MtProgress_SetError ( CMtProgress * p , SRes res )
 
 **Native result:** `void`.
 
-**Call shape [`MtProgress_SetError`](../archive.lm2#L4437):**
+**Call shape [`MtProgress_SetError`](../archive.lm2#L5717):**
 
 ```lm2
 archive\lzma_sdk\MtProgress_SetError(input_p input_res)
@@ -5255,6 +5483,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `size` | `size_t` | — |
 
+**LMX result type:** `@EXTERN_C_BEGIN_void`.
+
 ```c
 EXTERN_C_BEGIN void * MyAlloc ( size_t size )
 ```
@@ -5263,7 +5493,7 @@ is allowed, as free(NULL) MyAlloc(0) : returns NULL : but malloc(0) is allowed t
 
 **Native result:** `EXTERN_C_BEGIN void *`.
 
-**Call shape [`MyAlloc`](../archive.lm2#L6043):**
+**Call shape [`MyAlloc`](../archive.lm2#L7626):**
 
 ```lm2
 archive\lzma_sdk\MyAlloc(input_size)
@@ -5289,7 +5519,7 @@ void MyFree ( void * address )
 
 **Native result:** `void`.
 
-**Call shape [`MyFree`](../archive.lm2#L5339):**
+**Call shape [`MyFree`](../archive.lm2#L6819):**
 
 ```lm2
 archive\lzma_sdk\MyFree(input_address)
@@ -5312,13 +5542,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `address` | `@` | — |
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * MyRealloc ( void * address , size_t size )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`MyRealloc`](../archive.lm2#L3708):**
+**Call shape [`MyRealloc`](../archive.lm2#L6454):**
 
 ```lm2
 archive\lzma_sdk\MyRealloc(input_address input_size)
@@ -5338,6 +5570,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `EXTERN_C_BEGIN_void`.
+
 ```c
 EXTERN_C_BEGIN void My_SetDefaultDllDirectories ( void )
 ```
@@ -5346,7 +5580,7 @@ DllSecur.h -- DLL loading for security 2023-03-03 : Igor Pavlov : Public domain
 
 **Native result:** `EXTERN_C_BEGIN void`.
 
-**Call shape [`My_SetDefaultDllDirectories`](../archive.lm2#L5270):**
+**Call shape [`My_SetDefaultDllDirectories`](../archive.lm2#L6750):**
 
 ```lm2
 archive\lzma_sdk\My_SetDefaultDllDirectories()
@@ -5364,8 +5598,10 @@ Source: [DllSecur.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
-| `name` | `c.lmx_archives_lzma_sdk_readonly_char_993d10e7b7` | — |
+| `p` | `@CSzFile` | — |
+| `name` | `const_char_ptr` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes OutFile_Open ( CSzFile * p , const char * name )
@@ -5373,7 +5609,7 @@ WRes OutFile_Open ( CSzFile * p , const char * name )
 
 **Native result:** `WRes`.
 
-**Call shape [`OutFile_Open`](../archive.lm2#L4652):**
+**Call shape [`OutFile_Open`](../archive.lm2#L5914):**
 
 ```lm2
 archive\lzma_sdk\OutFile_Open(input_p input_name)
@@ -5393,8 +5629,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
-| `name` | `c.lmx_archives_lzma_sdk_readonly_WCHAR_b5e96a9785` | — |
+| `p` | `@CSzFile` | — |
+| `name` | `@const_WCHAR` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes OutFile_OpenW ( CSzFile * p , const WCHAR * name )
@@ -5402,7 +5640,7 @@ WRes OutFile_OpenW ( CSzFile * p , const WCHAR * name )
 
 **Native result:** `WRes`.
 
-**Call shape [`OutFile_OpenW`](../archive.lm2#L4634):**
+**Call shape [`OutFile_OpenW`](../archive.lm2#L5988):**
 
 ```lm2
 archive\lzma_sdk\OutFile_OpenW(input_p input_name)
@@ -5422,9 +5660,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
-| `size` | `c.UInt32` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CPpmd7` | — |
+| `size` | `UInt32` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**LMX result type:** `BoolInt`.
 
 ```c
 BoolInt Ppmd7_Alloc ( CPpmd7 * p , UInt32 size , ISzAllocPtr alloc )
@@ -5432,7 +5672,7 @@ BoolInt Ppmd7_Alloc ( CPpmd7 * p , UInt32 size , ISzAllocPtr alloc )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`Ppmd7_Alloc`](../archive.lm2#L4476):**
+**Call shape [`Ppmd7_Alloc`](../archive.lm2#L5756):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
@@ -5452,7 +5692,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
 
 ```c
 void Ppmd7_Construct ( CPpmd7 * p )
@@ -5460,7 +5700,7 @@ void Ppmd7_Construct ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Construct`](../archive.lm2#L5791):**
+**Call shape [`Ppmd7_Construct`](../archive.lm2#L7271):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Construct(input_p)
@@ -5480,8 +5720,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CPpmd7` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void Ppmd7_Free ( CPpmd7 * p , ISzAllocPtr alloc )
@@ -5489,7 +5729,7 @@ void Ppmd7_Free ( CPpmd7 * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Free`](../archive.lm2#L4462):**
+**Call shape [`Ppmd7_Free`](../archive.lm2#L5742):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Free(input_p input_alloc)
@@ -5509,8 +5749,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
-| `maxOrder` | `unsigned` | — |
+| `p` | `@CPpmd7` | — |
+| `maxOrder` | `uint` | — |
 
 ```c
 void Ppmd7_Init ( CPpmd7 * p , unsigned maxOrder )
@@ -5518,7 +5758,7 @@ void Ppmd7_Init ( CPpmd7 * p , unsigned maxOrder )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Init`](../archive.lm2#L4501):**
+**Call shape [`Ppmd7_Init`](../archive.lm2#L5781):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
@@ -5538,9 +5778,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
-| `numMasked` | `unsigned` | — |
-| `scale` | `@c.UInt32` | — |
+| `p` | `@CPpmd7` | — |
+| `numMasked` | `uint` | — |
+| `scale` | `@UInt32` | — |
+
+**LMX result type:** `@CPpmd_See`.
 
 ```c
 CPpmd_See * Ppmd7_MakeEscFreq ( CPpmd7 * p , unsigned numMasked , UInt32 * scale )
@@ -5548,7 +5790,7 @@ CPpmd_See * Ppmd7_MakeEscFreq ( CPpmd7 * p , unsigned numMasked , UInt32 * scale
 
 **Native result:** `CPpmd_See *`.
 
-**Call shape [`Ppmd7_MakeEscFreq`](../archive.lm2#L4515):**
+**Call shape [`Ppmd7_MakeEscFreq`](../archive.lm2#L5795):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
@@ -5568,7 +5810,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
 
 ```c
 void Ppmd7_Update1 ( CPpmd7 * p )
@@ -5576,7 +5818,7 @@ void Ppmd7_Update1 ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Update1`](../archive.lm2#L5796):**
+**Call shape [`Ppmd7_Update1`](../archive.lm2#L7276):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Update1(input_p)
@@ -5596,7 +5838,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
 
 ```c
 void Ppmd7_Update1_0 ( CPpmd7 * p )
@@ -5604,7 +5846,7 @@ void Ppmd7_Update1_0 ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Update1_0`](../archive.lm2#L5801):**
+**Call shape [`Ppmd7_Update1_0`](../archive.lm2#L7281):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Update1_0(input_p)
@@ -5624,7 +5866,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
 
 ```c
 void Ppmd7_Update2 ( CPpmd7 * p )
@@ -5634,7 +5876,7 @@ void Ppmd7_UpdateBin(CPpmd7 *p) { unsigned freq = p->FoundState->Freq; p->FoundS
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Update2`](../archive.lm2#L5808):**
+**Call shape [`Ppmd7_Update2`](../archive.lm2#L7288):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Update2(input_p)
@@ -5652,7 +5894,9 @@ Source: [Ppmd7.c:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int Ppmd7a_DecodeSymbol ( CPpmd7 * p )
@@ -5660,7 +5904,7 @@ int Ppmd7a_DecodeSymbol ( CPpmd7 * p )
 
 **Native result:** `int`.
 
-**Call shape [`Ppmd7a_DecodeSymbol`](../archive.lm2#L5777):**
+**Call shape [`Ppmd7a_DecodeSymbol`](../archive.lm2#L7257):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
@@ -5680,7 +5924,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CPpmd7_RangeDec` | — |
+| `p` | `@CPpmd7_RangeDec` | — |
+
+**LMX result type:** `BoolInt`.
 
 ```c
 BoolInt Ppmd7a_RangeDec_Init ( CPpmd7_RangeDec * p )
@@ -5690,7 +5936,7 @@ Ppmd7a_* : original PPMdH
 
 **Native result:** `BoolInt`.
 
-**Call shape [`Ppmd7a_RangeDec_Init`](../archive.lm2#L5829):**
+**Call shape [`Ppmd7a_RangeDec_Init`](../archive.lm2#L7309):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
@@ -5708,7 +5954,9 @@ Source: [Ppmd7.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int Ppmd7z_DecodeSymbol ( CPpmd7 * p )
@@ -5718,7 +5966,7 @@ Z7_FORCE_INLINE static
 
 **Native result:** `int`.
 
-**Call shape [`Ppmd7z_DecodeSymbol`](../archive.lm2#L5783):**
+**Call shape [`Ppmd7z_DecodeSymbol`](../archive.lm2#L7263):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
@@ -5736,9 +5984,9 @@ Source: [Ppmd7Dec.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
-| `buf` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `lim` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `p` | `@CPpmd7` | — |
+| `buf` | `@const_Byte` | — |
+| `lim` | `@const_Byte` | — |
 
 ```c
 void Ppmd7z_EncodeSymbols ( CPpmd7 * p , const Byte * buf , const Byte * lim )
@@ -5748,7 +5996,7 @@ void Ppmd7z_EncodeSymbol(CPpmd7 *p, int symbol);
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7z_EncodeSymbols`](../archive.lm2#L4490):**
+**Call shape [`Ppmd7z_EncodeSymbols`](../archive.lm2#L5770):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
@@ -5766,7 +6014,7 @@ Source: [Ppmd7.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
 
 ```c
 void Ppmd7z_Flush_RangeEnc ( CPpmd7 * p )
@@ -5774,7 +6022,7 @@ void Ppmd7z_Flush_RangeEnc ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7z_Flush_RangeEnc`](../archive.lm2#L5813):**
+**Call shape [`Ppmd7z_Flush_RangeEnc`](../archive.lm2#L7293):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
@@ -5794,7 +6042,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
 
 ```c
 void Ppmd7z_Init_RangeEnc ( CPpmd7 * p )
@@ -5802,7 +6050,7 @@ void Ppmd7z_Init_RangeEnc ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7z_Init_RangeEnc`](../archive.lm2#L5818):**
+**Call shape [`Ppmd7z_Init_RangeEnc`](../archive.lm2#L7298):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
@@ -5822,7 +6070,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CPpmd7_RangeDec` | — |
+| `p` | `@CPpmd7_RangeDec` | — |
+
+**LMX result type:** `BoolInt`.
 
 ```c
 BoolInt Ppmd7z_RangeDec_Init ( CPpmd7_RangeDec * p )
@@ -5837,7 +6087,7 @@ PPMd var.H (2001): Dmitry Shkarin : Public domain
 
 **Native result:** `BoolInt`.
 
-**Call shape [`Ppmd7z_RangeDec_Init`](../archive.lm2#L5835):**
+**Call shape [`Ppmd7z_RangeDec_Init`](../archive.lm2#L7315):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
@@ -5855,7 +6105,7 @@ Source: [Ppmd7Dec.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSecToLook` | — |
+| `p` | `@CSecToLook` | — |
 
 ```c
 void SecToLook_CreateVTable ( CSecToLook * p )
@@ -5863,7 +6113,7 @@ void SecToLook_CreateVTable ( CSecToLook * p )
 
 **Native result:** `void`.
 
-**Call shape [`SecToLook_CreateVTable`](../archive.lm2#L5844):**
+**Call shape [`SecToLook_CreateVTable`](../archive.lm2#L7324):**
 
 ```lm2
 archive\lzma_sdk\SecToLook_CreateVTable(input_p)
@@ -5883,7 +6133,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSecToRead` | — |
+| `p` | `@CSecToRead` | — |
 
 ```c
 void SecToRead_CreateVTable ( CSecToRead * p )
@@ -5891,7 +6141,7 @@ void SecToRead_CreateVTable ( CSecToRead * p )
 
 **Native result:** `void`.
 
-**Call shape [`SecToRead_CreateVTable`](../archive.lm2#L5853):**
+**Call shape [`SecToRead_CreateVTable`](../archive.lm2#L7333):**
 
 ```lm2
 archive\lzma_sdk\SecToRead_CreateVTable(input_p)
@@ -5911,7 +6161,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSemaphore` | — |
+| `p` | `@CSemaphore` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Semaphore_Close ( CSemaphore * p )
@@ -5919,7 +6171,7 @@ WRes Semaphore_Close ( CSemaphore * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_Close`](../archive.lm2#L5863):**
+**Call shape [`Semaphore_Close`](../archive.lm2#L7343):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_Close(input_p)
@@ -5939,9 +6191,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSemaphore` | — |
-| `initCount` | `c.UInt32` | — |
-| `maxCount` | `c.UInt32` | — |
+| `p` | `@CSemaphore` | — |
+| `initCount` | `UInt32` | — |
+| `maxCount` | `UInt32` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Semaphore_Create ( CSemaphore * p , UInt32 initCount , UInt32 maxCount )
@@ -5949,7 +6203,7 @@ WRes Semaphore_Create ( CSemaphore * p , UInt32 initCount , UInt32 maxCount )
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_Create`](../archive.lm2#L4541):**
+**Call shape [`Semaphore_Create`](../archive.lm2#L5821):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
@@ -5969,9 +6223,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSemaphore` | — |
-| `initCount` | `c.UInt32` | — |
-| `maxCount` | `c.UInt32` | — |
+| `p` | `@CSemaphore` | — |
+| `initCount` | `UInt32` | — |
+| `maxCount` | `UInt32` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Semaphore_OptCreateInit ( CSemaphore * p , UInt32 initCount , UInt32 maxCount )
@@ -5979,7 +6235,7 @@ WRes Semaphore_OptCreateInit ( CSemaphore * p , UInt32 initCount , UInt32 maxCou
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_OptCreateInit`](../archive.lm2#L4548):**
+**Call shape [`Semaphore_OptCreateInit`](../archive.lm2#L5828):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
@@ -5999,7 +6255,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSemaphore` | — |
+| `p` | `@CSemaphore` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Semaphore_Release1 ( CSemaphore * p )
@@ -6007,7 +6265,7 @@ WRes Semaphore_Release1 ( CSemaphore * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_Release1`](../archive.lm2#L5868):**
+**Call shape [`Semaphore_Release1`](../archive.lm2#L7348):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_Release1(input_p)
@@ -6027,8 +6285,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSemaphore` | — |
-| `num` | `c.UInt32` | — |
+| `p` | `@CSemaphore` | — |
+| `num` | `UInt32` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Semaphore_ReleaseN ( CSemaphore * p , UInt32 num )
@@ -6036,7 +6296,7 @@ WRes Semaphore_ReleaseN ( CSemaphore * p , UInt32 num )
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_ReleaseN`](../archive.lm2#L4527):**
+**Call shape [`Semaphore_ReleaseN`](../archive.lm2#L5807):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_ReleaseN(input_p input_num)
@@ -6056,7 +6316,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSemaphore` | — |
+| `p` | `@CSemaphore` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Semaphore_Wait ( CSemaphore * p )
@@ -6064,7 +6326,7 @@ WRes Semaphore_Wait ( CSemaphore * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_Wait`](../archive.lm2#L5873):**
+**Call shape [`Semaphore_Wait`](../archive.lm2#L7353):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_Wait(input_p)
@@ -6084,8 +6346,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `c.ISeqInStreamPtr` | — |
-| `buf` | `@c.Byte` | — |
+| `stream` | `ISeqInStreamPtr` | — |
+| `buf` | `@Byte` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes SeqInStream_ReadByte ( ISeqInStreamPtr stream , Byte * buf )
@@ -6114,7 +6378,7 @@ return SeqInStream_Read2(stream, buf, size, SZ_ERROR_INPUT_EOF);
 
 **Native result:** `SRes`.
 
-**Call shape [`SeqInStream_ReadByte`](../archive.lm2#L3332):**
+**Call shape [`SeqInStream_ReadByte`](../archive.lm2#L4774):**
 
 ```lm2
 archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
@@ -6132,9 +6396,11 @@ Source: [7zStream.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `c.ISeqInStreamPtr` | — |
+| `stream` | `ISeqInStreamPtr` | — |
 | `buf` | `@` | — |
 | `processedSize` | `@size_t` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes SeqInStream_ReadMax ( ISeqInStreamPtr stream , void * buf , size_t * processedSize )
@@ -6147,7 +6413,7 @@ try to read as much as avail in stream and limited by (*processedSize)
 
 **Native result:** `SRes`.
 
-**Call shape [`SeqInStream_ReadMax`](../archive.lm2#L3318):**
+**Call shape [`SeqInStream_ReadMax`](../archive.lm2#L4789):**
 
 ```lm2
 archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
@@ -6173,7 +6439,7 @@ call Sha256Prepare() once at program start. It prepares all supported implementa
 
 **Native result:** `void`.
 
-**Call shape [`Sha256Prepare`](../archive.lm2#L5315):**
+**Call shape [`Sha256Prepare`](../archive.lm2#L6786):**
 
 ```lm2
 archive\lzma_sdk\Sha256Prepare()
@@ -6191,8 +6457,8 @@ Source: [Sha256.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSha256` | — |
-| `digest` | `@c.Byte` | — |
+| `p` | `@CSha256` | — |
+| `digest` | `@Byte` | — |
 
 ```c
 void Sha256_Final ( CSha256 * p , Byte * digest )
@@ -6200,7 +6466,7 @@ void Sha256_Final ( CSha256 * p , Byte * digest )
 
 **Native result:** `void`.
 
-**Call shape [`Sha256_Final`](../archive.lm2#L4572):**
+**Call shape [`Sha256_Final`](../archive.lm2#L5839):**
 
 ```lm2
 archive\lzma_sdk\Sha256_Final(input_p input_digest)
@@ -6220,7 +6486,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSha256` | — |
+| `p` | `@CSha256` | — |
 
 ```c
 void Sha256_Init ( CSha256 * p )
@@ -6228,7 +6494,7 @@ void Sha256_Init ( CSha256 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Sha256_Init`](../archive.lm2#L5882):**
+**Call shape [`Sha256_Init`](../archive.lm2#L7362):**
 
 ```lm2
 archive\lzma_sdk\Sha256_Init(input_p)
@@ -6248,7 +6514,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSha256` | — |
+| `p` | `@CSha256` | — |
 
 ```c
 void Sha256_InitState ( CSha256 * p )
@@ -6256,7 +6522,7 @@ void Sha256_InitState ( CSha256 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Sha256_InitState`](../archive.lm2#L5887):**
+**Call shape [`Sha256_InitState`](../archive.lm2#L7367):**
 
 ```lm2
 archive\lzma_sdk\Sha256_InitState(input_p)
@@ -6276,8 +6542,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSha256` | — |
-| `algo` | `unsigned` | — |
+| `p` | `@CSha256` | — |
+| `algo` | `uint` | — |
+
+**LMX result type:** `BoolInt`.
 
 ```c
 BoolInt Sha256_SetFunction ( CSha256 * p , unsigned algo )
@@ -6288,7 +6556,7 @@ Sha256_SetFunction()
 **Result:** 0 - (algo) value is not supported, and func_UpdateBlocks was not changed
 1 - func_UpdateBlocks was set according (algo) value.
 
-**Call shape [`Sha256_SetFunction`](../archive.lm2#L4587):**
+**Call shape [`Sha256_SetFunction`](../archive.lm2#L5867):**
 
 ```lm2
 archive\lzma_sdk\Sha256_SetFunction(input_p input_algo)
@@ -6306,8 +6574,8 @@ Source: [Sha256.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSha256` | — |
-| `data` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `p` | `@CSha256` | — |
+| `data` | `@const_Byte` | — |
 | `size` | `size_t` | — |
 
 ```c
@@ -6316,7 +6584,7 @@ void Sha256_Update ( CSha256 * p , const Byte * data , size_t size )
 
 **Native result:** `void`.
 
-**Call shape [`Sha256_Update`](../archive.lm2#L4561):**
+**Call shape [`Sha256_Update`](../archive.lm2#L5852):**
 
 ```lm2
 archive\lzma_sdk\Sha256_Update(input_p input_data input_size)
@@ -6336,8 +6604,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.ISzAllocPtr` | — |
+| `p` | `ISzAllocPtr` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `@EXTERN_C_BEGIN_void`.
 
 ```c
 EXTERN_C_BEGIN void * SzAlloc ( ISzAllocPtr p , size_t size )
@@ -6347,7 +6617,7 @@ EXTERN_C_BEGIN void * SzAlloc ( ISzAllocPtr p , size_t size )
 
 **Native result:** `EXTERN_C_BEGIN void *`.
 
-**Call shape [`SzAlloc`](../archive.lm2#L3378):**
+**Call shape [`SzAlloc`](../archive.lm2#L4846):**
 
 ```lm2
 archive\lzma_sdk\SzAlloc(input_p input_size)
@@ -6365,8 +6635,10 @@ Source: [7zAlloc.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.ISzAllocPtr` | — |
+| `p` | `ISzAllocPtr` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * SzAllocTemp ( ISzAllocPtr p , size_t size )
@@ -6374,7 +6646,7 @@ void * SzAllocTemp ( ISzAllocPtr p , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`SzAllocTemp`](../archive.lm2#L3389):**
+**Call shape [`SzAllocTemp`](../archive.lm2#L4834):**
 
 ```lm2
 archive\lzma_sdk\SzAllocTemp(input_p input_size)
@@ -6394,16 +6666,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.lmx_archives_lzma_sdk_readonly_CSzArEx_69e216e005` | — |
-| `inStream` | `c.ILookInStreamPtr` | — |
-| `fileIndex` | `c.UInt32` | index of file |
-| `blockIndex` | `@c.UInt32` | index of solid block |
-| `outBuffer` | `@@c.Byte` | pointer to pointer to output buffer (allocated with allocMain) |
+| `db` | `@const_CSzArEx` | — |
+| `inStream` | `ILookInStreamPtr` | — |
+| `fileIndex` | `UInt32` | index of file |
+| `blockIndex` | `@UInt32` | index of solid block |
+| `outBuffer` | `@@Byte` | pointer to pointer to output buffer (allocated with allocMain) |
 | `outBufferSize` | `@size_t` | buffer size for output buffer |
 | `offset` | `@size_t` | offset of stream for required file in *outBuffer |
 | `outSizeProcessed` | `@size_t` | size of file in *outBuffer |
-| `allocMain` | `c.ISzAllocPtr` | — |
-| `allocTemp` | `c.ISzAllocPtr` | — |
+| `allocMain` | `ISzAllocPtr` | — |
+| `allocTemp` | `ISzAllocPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes SzArEx_Extract ( const CSzArEx * db , ILookInStreamPtr inStream , UInt32 fileIndex , UInt32 * blockIndex , Byte * * outBuffer , size_t * outBufferSize , size_t * offset , size_t * outSizeProcessed , ISzAllocPtr allocMain , ISzAllocPtr allocTemp )
@@ -6429,7 +6703,7 @@ Free *outBuffer and set *outBuffer to 0, if you want to flush cache.
 
 **Native result:** `SRes`.
 
-**Call shape [`SzArEx_Extract`](../archive.lm2#L3544):**
+**Call shape [`SzArEx_Extract`](../archive.lm2#L6514):**
 
 ```lm2
 archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
@@ -6447,8 +6721,8 @@ Source: [7z.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSzArEx` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CSzArEx` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void SzArEx_Free ( CSzArEx * p , ISzAllocPtr alloc )
@@ -6456,7 +6730,7 @@ void SzArEx_Free ( CSzArEx * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`SzArEx_Free`](../archive.lm2#L4616):**
+**Call shape [`SzArEx_Free`](../archive.lm2#L5896):**
 
 ```lm2
 archive\lzma_sdk\SzArEx_Free(input_p input_alloc)
@@ -6476,9 +6750,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CSzArEx_69e216e005` | — |
+| `p` | `@const_CSzArEx` | — |
 | `fileIndex` | `size_t` | — |
-| `dest` | `@c.UInt16` | — |
+| `dest` | `@UInt16` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t SzArEx_GetFileNameUtf16 ( const CSzArEx * p , size_t fileIndex , UInt16 * dest )
@@ -6488,7 +6764,7 @@ if dest == NULL, the return value specifies the required size of the buffer, in 
 
 **Native result:** `size_t`.
 
-**Call shape [`SzArEx_GetFileNameUtf16`](../archive.lm2#L3561):**
+**Call shape [`SzArEx_GetFileNameUtf16`](../archive.lm2#L6531):**
 
 ```lm2
 archive\lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
@@ -6506,9 +6782,11 @@ Source: [7z.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CSzArEx_69e216e005` | — |
-| `folderIndex` | `c.UInt32` | — |
-| `resSize` | `@c.UInt64` | — |
+| `p` | `@const_CSzArEx` | — |
+| `folderIndex` | `UInt32` | — |
+| `resSize` | `@UInt64` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SzArEx_GetFolderFullPackSize ( const CSzArEx * p , UInt32 folderIndex , UInt64 * resSize )
@@ -6530,9 +6808,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CSzArEx_69e216e005` | — |
-| `folderIndex` | `c.UInt32` | — |
-| `indexInFolder` | `c.UInt32` | — |
+| `p` | `@const_CSzArEx` | — |
+| `folderIndex` | `UInt32` | — |
+| `indexInFolder` | `UInt32` | — |
+
+**LMX result type:** `UInt64`.
 
 ```c
 UInt64 SzArEx_GetFolderStreamPos ( const CSzArEx * p , UInt32 folderIndex , UInt32 indexInFolder )
@@ -6554,7 +6834,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSzArEx` | — |
+| `p` | `@CSzArEx` | — |
 
 ```c
 void SzArEx_Init ( CSzArEx * p )
@@ -6562,7 +6842,7 @@ void SzArEx_Init ( CSzArEx * p )
 
 **Native result:** `void`.
 
-**Call shape [`SzArEx_Init`](../archive.lm2#L5896):**
+**Call shape [`SzArEx_Init`](../archive.lm2#L7376):**
 
 ```lm2
 archive\lzma_sdk\SzArEx_Init(input_p)
@@ -6582,10 +6862,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CSzArEx` | — |
-| `inStream` | `c.ILookInStreamPtr` | — |
-| `allocMain` | `c.ISzAllocPtr` | — |
-| `allocTemp` | `c.ISzAllocPtr` | — |
+| `p` | `@CSzArEx` | — |
+| `inStream` | `ILookInStreamPtr` | — |
+| `allocMain` | `ISzAllocPtr` | — |
+| `allocTemp` | `ISzAllocPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes SzArEx_Open ( CSzArEx * p , ILookInStreamPtr inStream , ISzAllocPtr allocMain , ISzAllocPtr allocTemp )
@@ -6595,7 +6877,7 @@ SzArEx_Open Errors: SZ_ERROR_NO_ARCHIVE SZ_ERROR_ARCHIVE SZ_ERROR_UNSUPPORTED SZ
 
 **Native result:** `SRes`.
 
-**Call shape [`SzArEx_Open`](../archive.lm2#L4605):**
+**Call shape [`SzArEx_Open`](../archive.lm2#L5885):**
 
 ```lm2
 archive\lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocTemp)
@@ -6613,13 +6895,15 @@ Source: [7z.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CSzAr_f932fbdce5` | — |
-| `folderIndex` | `c.UInt32` | — |
-| `stream` | `c.ILookInStreamPtr` | — |
-| `startPos` | `c.UInt64` | — |
-| `outBuffer` | `@c.Byte` | — |
+| `p` | `@const_CSzAr` | — |
+| `folderIndex` | `UInt32` | — |
+| `stream` | `ILookInStreamPtr` | — |
+| `startPos` | `UInt64` | — |
+| `outBuffer` | `@Byte` | — |
 | `outSize` | `size_t` | — |
-| `allocMain` | `c.ISzAllocPtr` | — |
+| `allocMain` | `ISzAllocPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes SzAr_DecodeFolder ( const CSzAr * p , UInt32 folderIndex , ILookInStreamPtr stream , UInt64 startPos , Byte * outBuffer , size_t outSize , ISzAllocPtr allocMain )
@@ -6627,7 +6911,7 @@ SRes SzAr_DecodeFolder ( const CSzAr * p , UInt32 folderIndex , ILookInStreamPtr
 
 **Native result:** `SRes`.
 
-**Call shape [`SzAr_DecodeFolder`](../archive.lm2#L3595):**
+**Call shape [`SzAr_DecodeFolder`](../archive.lm2#L6565):**
 
 ```lm2
 archive\lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_startPos input_outBuffer input_outSize input_allocMain)
@@ -6647,8 +6931,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CSzAr_f932fbdce5` | — |
-| `folderIndex` | `c.UInt32` | — |
+| `p` | `@const_CSzAr` | — |
+| `folderIndex` | `UInt32` | — |
+
+**LMX result type:** `UInt64`.
 
 ```c
 UInt64 SzAr_GetFolderUnpackSize ( const CSzAr * p , UInt32 folderIndex )
@@ -6656,7 +6942,7 @@ UInt64 SzAr_GetFolderUnpackSize ( const CSzAr * p , UInt32 folderIndex )
 
 **Native result:** `UInt64`.
 
-**Call shape [`SzAr_GetFolderUnpackSize`](../archive.lm2#L3573):**
+**Call shape [`SzAr_GetFolderUnpackSize`](../archive.lm2#L6543):**
 
 ```lm2
 archive\lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
@@ -6676,7 +6962,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.ISzAllocPtr` | — |
+| `p` | `ISzAllocPtr` | — |
 | `address` | `@` | — |
 
 ```c
@@ -6685,7 +6971,7 @@ void SzFree ( ISzAllocPtr p , void * address )
 
 **Native result:** `void`.
 
-**Call shape [`SzFree`](../archive.lm2#L3359):**
+**Call shape [`SzFree`](../archive.lm2#L4816):**
 
 ```lm2
 archive\lzma_sdk\SzFree(input_p input_address)
@@ -6705,7 +6991,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.ISzAllocPtr` | — |
+| `p` | `ISzAllocPtr` | — |
 | `address` | `@` | — |
 
 ```c
@@ -6714,7 +7000,7 @@ void SzFreeTemp ( ISzAllocPtr p , void * address )
 
 **Native result:** `void`.
 
-**Call shape [`SzFreeTemp`](../archive.lm2#L3365):**
+**Call shape [`SzFreeTemp`](../archive.lm2#L4822):**
 
 ```lm2
 archive\lzma_sdk\SzFreeTemp(input_p input_address)
@@ -6734,8 +7020,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.CSzFolder` | — |
-| `sd` | `@c.CSzData` | — |
+| `f` | `@CSzFolder` | — |
+| `sd` | `@CSzData` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes SzGetNextFolderItem ( CSzFolder * f , CSzData * sd )
@@ -6743,7 +7031,7 @@ SRes SzGetNextFolderItem ( CSzFolder * f , CSzData * sd )
 
 **Native result:** `SRes`.
 
-**Call shape [`SzGetNextFolderItem`](../archive.lm2#L4720):**
+**Call shape [`SzGetNextFolderItem`](../archive.lm2#L6000):**
 
 ```lm2
 archive\lzma_sdk\SzGetNextFolderItem(input_f input_sd)
@@ -6763,7 +7051,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CThreadNextGroup` | — |
+| `p` | `@CThreadNextGroup` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 unsigned ThreadNextGroup_GetNext ( CThreadNextGroup * p )
@@ -6771,7 +7061,7 @@ unsigned ThreadNextGroup_GetNext ( CThreadNextGroup * p )
 
 **Native result:** `unsigned`.
 
-**Call shape [`ThreadNextGroup_GetNext`](../archive.lm2#L5943):**
+**Call shape [`ThreadNextGroup_GetNext`](../archive.lm2#L7423):**
 
 ```lm2
 archive\lzma_sdk\ThreadNextGroup_GetNext(input_p)
@@ -6791,9 +7081,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CThreadNextGroup` | — |
-| `numGroups` | `unsigned` | — |
-| `startGroup` | `unsigned` | — |
+| `p` | `@CThreadNextGroup` | — |
+| `numGroups` | `uint` | — |
+| `startGroup` | `uint` | — |
 
 ```c
 void ThreadNextGroup_Init ( CThreadNextGroup * p , unsigned numGroups , unsigned startGroup )
@@ -6801,7 +7091,7 @@ void ThreadNextGroup_Init ( CThreadNextGroup * p , unsigned numGroups , unsigned
 
 **Native result:** `void`.
 
-**Call shape [`ThreadNextGroup_Init`](../archive.lm2#L4733):**
+**Call shape [`ThreadNextGroup_Init`](../archive.lm2#L6013):**
 
 ```lm2
 archive\lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
@@ -6821,7 +7111,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CThread` | — |
+| `p` | `@CThread` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Thread_Close ( CThread * p )
@@ -6829,7 +7121,7 @@ WRes Thread_Close ( CThread * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Close`](../archive.lm2#L5928):**
+**Call shape [`Thread_Close`](../archive.lm2#L7408):**
 
 ```lm2
 archive\lzma_sdk\Thread_Close(input_p)
@@ -6849,9 +7141,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CThread` | — |
-| `func` | `c.THREAD_FUNC_TYPE` | — |
-| `param` | `c.LPVOID` | — |
+| `p` | `@CThread` | — |
+| `func` | `THREAD_FUNC_TYPE` | — |
+| `param` | `LPVOID` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Thread_Create ( CThread * p , THREAD_FUNC_TYPE func , LPVOID param )
@@ -6859,7 +7153,7 @@ WRes Thread_Create ( CThread * p , THREAD_FUNC_TYPE func , LPVOID param )
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Create`](../archive.lm2#L4747):**
+**Call shape [`Thread_Create`](../archive.lm2#L6027):**
 
 ```lm2
 archive\lzma_sdk\Thread_Create(input_p input_func input_param)
@@ -6879,10 +7173,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CThread` | — |
-| `func` | `c.THREAD_FUNC_TYPE` | — |
-| `param` | `c.LPVOID` | — |
-| `affinity` | `c.CAffinityMask` | — |
+| `p` | `@CThread` | — |
+| `func` | `THREAD_FUNC_TYPE` | — |
+| `param` | `LPVOID` | — |
+| `affinity` | `CAffinityMask` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Thread_Create_With_Affinity ( CThread * p , THREAD_FUNC_TYPE func , LPVOID param , CAffinityMask affinity )
@@ -6890,7 +7186,7 @@ WRes Thread_Create_With_Affinity ( CThread * p , THREAD_FUNC_TYPE func , LPVOID 
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Create_With_Affinity`](../archive.lm2#L4763):**
+**Call shape [`Thread_Create_With_Affinity`](../archive.lm2#L6043):**
 
 ```lm2
 archive\lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param input_affinity)
@@ -6910,10 +7206,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CThread` | — |
-| `func` | `c.THREAD_FUNC_TYPE` | — |
-| `param` | `c.LPVOID` | — |
-| `cpuSet` | `c.lmx_archives_lzma_sdk_readonly_CCpuSet_99dd680e68` | — |
+| `p` | `@CThread` | — |
+| `func` | `THREAD_FUNC_TYPE` | — |
+| `param` | `LPVOID` | — |
+| `cpuSet` | `@const_CCpuSet` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Thread_Create_With_CpuSet ( CThread * p , THREAD_FUNC_TYPE func , LPVOID param , const CCpuSet * cpuSet )
@@ -6921,7 +7219,7 @@ WRes Thread_Create_With_CpuSet ( CThread * p , THREAD_FUNC_TYPE func , LPVOID pa
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Create_With_CpuSet`](../archive.lm2#L4779):**
+**Call shape [`Thread_Create_With_CpuSet`](../archive.lm2#L6059):**
 
 ```lm2
 archive\lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_cpuSet)
@@ -6941,11 +7239,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CThread` | — |
-| `func` | `c.THREAD_FUNC_TYPE` | — |
-| `param` | `c.LPVOID` | — |
-| `group` | `unsigned` | — |
-| `affinityMask` | `c.CAffinityMask` | — |
+| `p` | `@CThread` | — |
+| `func` | `THREAD_FUNC_TYPE` | — |
+| `param` | `LPVOID` | — |
+| `group` | `uint` | — |
+| `affinityMask` | `CAffinityMask` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Thread_Create_With_Group ( CThread * p , THREAD_FUNC_TYPE func , LPVOID param , unsigned group , CAffinityMask affinityMask )
@@ -6953,7 +7253,7 @@ WRes Thread_Create_With_Group ( CThread * p , THREAD_FUNC_TYPE func , LPVOID par
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Create_With_Group`](../archive.lm2#L4797):**
+**Call shape [`Thread_Create_With_Group`](../archive.lm2#L6077):**
 
 ```lm2
 archive\lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_group input_affinityMask)
@@ -6973,7 +7273,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CThread` | — |
+| `p` | `@CThread` | — |
+
+**LMX result type:** `WRes`.
 
 ```c
 WRes Thread_Wait_Close ( CThread * p )
@@ -6981,7 +7283,7 @@ WRes Thread_Wait_Close ( CThread * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Wait_Close`](../archive.lm2#L5933):**
+**Call shape [`Thread_Wait_Close`](../archive.lm2#L7413):**
 
 ```lm2
 archive\lzma_sdk\Thread_Wait_Close(input_p)
@@ -7001,8 +7303,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzBlock` | — |
-| `header` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `p` | `@CXzBlock` | — |
+| `header` | `@const_Byte` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes XzBlock_Parse ( CXzBlock * p , const Byte * header )
@@ -7010,7 +7314,7 @@ SRes XzBlock_Parse ( CXzBlock * p , const Byte * header )
 
 **Native result:** `SRes`.
 
-**Call shape [`XzBlock_Parse`](../archive.lm2#L4825):**
+**Call shape [`XzBlock_Parse`](../archive.lm2#L6105):**
 
 ```lm2
 archive\lzma_sdk\XzBlock_Parse(input_p input_header)
@@ -7030,10 +7334,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzBlock` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
-| `isIndex` | `@c.BoolInt` | — |
-| `headerSizeRes` | `@c.UInt32` | — |
+| `p` | `@CXzBlock` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+| `isIndex` | `@BoolInt` | — |
+| `headerSizeRes` | `@UInt32` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes XzBlock_ReadHeader ( CXzBlock * p , ISeqInStreamPtr inStream , BoolInt * isIndex , UInt32 * headerSizeRes )
@@ -7041,7 +7347,7 @@ SRes XzBlock_ReadHeader ( CXzBlock * p , ISeqInStreamPtr inStream , BoolInt * is
 
 **Native result:** `SRes`.
 
-**Call shape [`XzBlock_ReadHeader`](../archive.lm2#L4813):**
+**Call shape [`XzBlock_ReadHeader`](../archive.lm2#L6093):**
 
 ```lm2
 archive\lzma_sdk\XzBlock_ReadHeader(input_p input_inStream input_isIndex input_headerSizeRes)
@@ -7061,8 +7367,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzCheck` | — |
-| `digest` | `@c.Byte` | — |
+| `p` | `@CXzCheck` | — |
+| `digest` | `@Byte` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int XzCheck_Final ( CXzCheck * p , Byte * digest )
@@ -7070,7 +7378,7 @@ int XzCheck_Final ( CXzCheck * p , Byte * digest )
 
 **Native result:** `int`.
 
-**Call shape [`XzCheck_Final`](../archive.lm2#L4850):**
+**Call shape [`XzCheck_Final`](../archive.lm2#L6130):**
 
 ```lm2
 archive\lzma_sdk\XzCheck_Final(input_p input_digest)
@@ -7090,8 +7398,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzCheck` | — |
-| `mode` | `unsigned` | — |
+| `p` | `@CXzCheck` | — |
+| `mode` | `uint` | — |
 
 ```c
 void XzCheck_Init ( CXzCheck * p , unsigned mode )
@@ -7099,7 +7407,7 @@ void XzCheck_Init ( CXzCheck * p , unsigned mode )
 
 **Native result:** `void`.
 
-**Call shape [`XzCheck_Init`](../archive.lm2#L4861):**
+**Call shape [`XzCheck_Init`](../archive.lm2#L6141):**
 
 ```lm2
 archive\lzma_sdk\XzCheck_Init(input_p input_mode)
@@ -7119,8 +7427,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzCheck` | — |
-| `data` | `c.lmx_archives_lzma_sdk_readonly_void_f4aa7d48b3` | — |
+| `p` | `@CXzCheck` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
 
 ```c
@@ -7129,7 +7437,7 @@ void XzCheck_Update ( CXzCheck * p , const void * data , size_t size )
 
 **Native result:** `void`.
 
-**Call shape [`XzCheck_Update`](../archive.lm2#L4838):**
+**Call shape [`XzCheck_Update`](../archive.lm2#L6118):**
 
 ```lm2
 archive\lzma_sdk\XzCheck_Update(input_p input_data input_size)
@@ -7149,7 +7457,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzDecMtProps` | — |
+| `p` | `@CXzDecMtProps` | — |
 
 ```c
 void XzDecMtProps_Init ( CXzDecMtProps * p )
@@ -7157,7 +7465,7 @@ void XzDecMtProps_Init ( CXzDecMtProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzDecMtProps_Init`](../archive.lm2#L5952):**
+**Call shape [`XzDecMtProps_Init`](../archive.lm2#L7432):**
 
 ```lm2
 archive\lzma_sdk\XzDecMtProps_Init(input_p)
@@ -7177,8 +7485,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `alloc` | `c.ISzAllocPtr` | XzDecMt uses CAlignOffsetAlloc internally for addresses allocated by (alloc). |
-| `allocMid` | `c.ISzAllocPtr` | for big allocations, aligned allocation is better |
+| `alloc` | `ISzAllocPtr` | XzDecMt uses CAlignOffsetAlloc internally for addresses allocated by (alloc). |
+| `allocMid` | `ISzAllocPtr` | for big allocations, aligned allocation is better |
+
+**LMX result type:** `CXzDecMtHandle`.
 
 ```c
 CXzDecMtHandle XzDecMt_Create ( ISzAllocPtr alloc , ISzAllocPtr allocMid )
@@ -7186,7 +7496,7 @@ CXzDecMtHandle XzDecMt_Create ( ISzAllocPtr alloc , ISzAllocPtr allocMid )
 
 **Native result:** `CXzDecMtHandle`.
 
-**Call shape [`XzDecMt_Create`](../archive.lm2#L2879):**
+**Call shape [`XzDecMt_Create`](../archive.lm2#L4099):**
 
 ```lm2
 archive\lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
@@ -7204,15 +7514,17 @@ Source: [Xz.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CXzDecMtHandle` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CXzDecMtProps_1895e5f37d` | — |
-| `outDataSize` | `c.lmx_archives_lzma_sdk_readonly_UInt64_b850867fd2` | NULL means undefined |
+| `p` | `CXzDecMtHandle` | — |
+| `props` | `@const_CXzDecMtProps` | — |
+| `outDataSize` | `@const_UInt64` | NULL means undefined |
 | `finishMode` | `int` | 0 - partial unpacking is allowed, 1 - xz stream(s) must be finished |
-| `outStream` | `c.ISeqOutStreamPtr` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
-| `stat` | `@c.CXzStatInfo` | out: decoding results and statistics |
+| `outStream` | `ISeqOutStreamPtr` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+| `stat` | `@CXzStatInfo` | out: decoding results and statistics |
 | `isMT` | `@int` | out: 0 means that ST (Single-Thread) version was used 1 means that MT (Multi-Thread) version was used |
-| `progress` | `c.ICompressProgressPtr` | — |
+| `progress` | `ICompressProgressPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes XzDecMt_Decode ( CXzDecMtHandle p , const CXzDecMtProps * props , const UInt64 * outDataSize , int finishMode , ISeqOutStreamPtr outStream , ISeqInStreamPtr inStream , CXzStatInfo * stat , int * isMT , ICompressProgressPtr progress )
@@ -7239,7 +7551,7 @@ MY_SRes_HRESULT_FROM_WRes(WRes_error) - error in multi-threading function
 
 **Native result:** `SRes`.
 
-**Call shape [`XzDecMt_Decode`](../archive.lm2#L3207):**
+**Call shape [`XzDecMt_Decode`](../archive.lm2#L4664):**
 
 ```lm2
 archive\lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_finishMode input_outStream input_inStream input_stat input_isMT input_progress)
@@ -7257,7 +7569,7 @@ Source: [Xz.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CXzDecMtHandle` | — |
+| `p` | `CXzDecMtHandle` | — |
 
 ```c
 void XzDecMt_Destroy ( CXzDecMtHandle p )
@@ -7265,7 +7577,7 @@ void XzDecMt_Destroy ( CXzDecMtHandle p )
 
 **Native result:** `void`.
 
-**Call shape [`XzDecMt_Destroy`](../archive.lm2#L2792):**
+**Call shape [`XzDecMt_Destroy`](../archive.lm2#L3742):**
 
 ```lm2
 archive\lzma_sdk\XzDecMt_Destroy(input_p)
@@ -7285,8 +7597,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `alloc` | `c.ISzAllocPtr` | — |
-| `allocBig` | `c.ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+| `allocBig` | `ISzAllocPtr` | — |
+
+**LMX result type:** `CXzEncHandle`.
 
 ```c
 CXzEncHandle XzEnc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
@@ -7296,7 +7610,7 @@ Z7_DECLARE_HANDLE(CXzEncHandle)
 
 **Native result:** `CXzEncHandle`.
 
-**Call shape [`XzEnc_Create`](../archive.lm2#L2856):**
+**Call shape [`XzEnc_Create`](../archive.lm2#L4076):**
 
 ```lm2
 archive\lzma_sdk\XzEnc_Create(input_alloc input_allocBig)
@@ -7314,7 +7628,7 @@ Source: [XzEnc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CXzEncHandle` | — |
+| `p` | `CXzEncHandle` | — |
 
 ```c
 void XzEnc_Destroy ( CXzEncHandle p )
@@ -7322,7 +7636,7 @@ void XzEnc_Destroy ( CXzEncHandle p )
 
 **Native result:** `void`.
 
-**Call shape [`XzEnc_Destroy`](../archive.lm2#L2801):**
+**Call shape [`XzEnc_Destroy`](../archive.lm2#L3771):**
 
 ```lm2
 archive\lzma_sdk\XzEnc_Destroy(input_p)
@@ -7342,10 +7656,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CXzEncHandle` | — |
-| `outStream` | `c.ISeqOutStreamPtr` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
+| `p` | `CXzEncHandle` | — |
+| `outStream` | `ISeqOutStreamPtr` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+| `progress` | `ICompressProgressPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes XzEnc_Encode ( CXzEncHandle p , ISeqOutStreamPtr outStream , ISeqInStreamPtr inStream , ICompressProgressPtr progress )
@@ -7353,7 +7669,7 @@ SRes XzEnc_Encode ( CXzEncHandle p , ISeqOutStreamPtr outStream , ISeqInStreamPt
 
 **Native result:** `SRes`.
 
-**Call shape [`XzEnc_Encode`](../archive.lm2#L3223):**
+**Call shape [`XzEnc_Encode`](../archive.lm2#L4680):**
 
 ```lm2
 archive\lzma_sdk\XzEnc_Encode(input_p input_outStream input_inStream input_progress)
@@ -7373,8 +7689,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CXzEncHandle` | — |
-| `expectedDataSiize` | `c.UInt64` | — |
+| `p` | `CXzEncHandle` | — |
+| `expectedDataSiize` | `UInt64` | — |
 
 ```c
 void XzEnc_SetDataSize ( CXzEncHandle p , UInt64 expectedDataSiize )
@@ -7382,7 +7698,7 @@ void XzEnc_SetDataSize ( CXzEncHandle p , UInt64 expectedDataSiize )
 
 **Native result:** `void`.
 
-**Call shape [`XzEnc_SetDataSize`](../archive.lm2#L3234):**
+**Call shape [`XzEnc_SetDataSize`](../archive.lm2#L4691):**
 
 ```lm2
 archive\lzma_sdk\XzEnc_SetDataSize(input_p input_expectedDataSiize)
@@ -7402,8 +7718,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.CXzEncHandle` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CXzProps_592055ff97` | — |
+| `p` | `CXzEncHandle` | — |
+| `props` | `@const_CXzProps` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes XzEnc_SetProps ( CXzEncHandle p , const CXzProps * props )
@@ -7411,7 +7729,7 @@ SRes XzEnc_SetProps ( CXzEncHandle p , const CXzProps * props )
 
 **Native result:** `SRes`.
 
-**Call shape [`XzEnc_SetProps`](../archive.lm2#L3246):**
+**Call shape [`XzEnc_SetProps`](../archive.lm2#L4703):**
 
 ```lm2
 archive\lzma_sdk\XzEnc_SetProps(input_p input_props)
@@ -7431,7 +7749,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzFilterProps` | — |
+| `p` | `@CXzFilterProps` | — |
 
 ```c
 void XzFilterProps_Init ( CXzFilterProps * p )
@@ -7439,7 +7757,7 @@ void XzFilterProps_Init ( CXzFilterProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzFilterProps_Init`](../archive.lm2#L5961):**
+**Call shape [`XzFilterProps_Init`](../archive.lm2#L7441):**
 
 ```lm2
 archive\lzma_sdk\XzFilterProps_Init(input_p)
@@ -7459,7 +7777,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `c.CXzStreamFlags` | — |
+| `f` | `CXzStreamFlags` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 unsigned XzFlags_GetCheckSize ( CXzStreamFlags f )
@@ -7467,7 +7787,7 @@ unsigned XzFlags_GetCheckSize ( CXzStreamFlags f )
 
 **Native result:** `unsigned`.
 
-**Call shape [`XzFlags_GetCheckSize`](../archive.lm2#L2811):**
+**Call shape [`XzFlags_GetCheckSize`](../archive.lm2#L3831):**
 
 ```lm2
 archive\lzma_sdk\XzFlags_GetCheckSize(input_f)
@@ -7487,7 +7807,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzProps` | — |
+| `p` | `@CXzProps` | — |
 
 ```c
 void XzProps_Init ( CXzProps * p )
@@ -7495,7 +7815,7 @@ void XzProps_Init ( CXzProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzProps_Init`](../archive.lm2#L5970):**
+**Call shape [`XzProps_Init`](../archive.lm2#L7450):**
 
 ```lm2
 archive\lzma_sdk\XzProps_Init(input_p)
@@ -7515,7 +7835,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzStatInfo` | — |
+| `p` | `@CXzStatInfo` | — |
 
 ```c
 void XzStatInfo_Clear ( CXzStatInfo * p )
@@ -7523,7 +7843,7 @@ void XzStatInfo_Clear ( CXzStatInfo * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzStatInfo_Clear`](../archive.lm2#L5979):**
+**Call shape [`XzStatInfo_Clear`](../archive.lm2#L7459):**
 
 ```lm2
 archive\lzma_sdk\XzStatInfo_Clear(input_p)
@@ -7543,14 +7863,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzUnpacker` | — |
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
+| `p` | `@CXzUnpacker` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
 | `srcFinished` | `int` | — |
-| `finishMode` | `c.ECoderFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). CODER_FINISH_ANY - use smallest number of input bytes CODER_FINISH_END - read EndOfStream marker after decoding |
-| `status` | `@c.ECoderStatus` | CODER_STATUS_NOT_FINISHED, CODER_STATUS_NEEDS_MORE_INPUT - the decoder can return it in two cases: 1) it needs more input data to finish current xz stream 2) xz stream was finished successfully. But the decoder supports multiple concatented xz streams. So it expects more input data for new xz streams. Call XzUnpacker_IsStreamWasFinished() to check that latest xz stream was finished successfully. |
+| `finishMode` | `ECoderFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). CODER_FINISH_ANY - use smallest number of input bytes CODER_FINISH_END - read EndOfStream marker after decoding |
+| `status` | `@ECoderStatus` | CODER_STATUS_NOT_FINISHED, CODER_STATUS_NEEDS_MORE_INPUT - the decoder can return it in two cases: 1) it needs more input data to finish current xz stream 2) xz stream was finished successfully. But the decoder supports multiple concatented xz streams. So it expects more input data for new xz streams. Call XzUnpacker_IsStreamWasFinished() to check that latest xz stream was finished successfully. |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes XzUnpacker_Code ( CXzUnpacker * p , Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , int srcFinished , ECoderFinishMode finishMode , ECoderStatus * status )
@@ -7581,7 +7903,7 @@ It's possible to get that error, if xz stream was finished and the stream
 contains some another data. In that case you can call XzUnpacker_GetExtraSize()
 function to get real size of xz stream.
 
-**Call shape [`XzUnpacker_Code`](../archive.lm2#L4943):**
+**Call shape [`XzUnpacker_Code`](../archive.lm2#L6250):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src input_srcLen input_srcFinished input_finishMode input_status)
@@ -7599,13 +7921,15 @@ Source: [Xz.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzUnpacker` | — |
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
-| `finishMode` | `c.ECoderFinishMode` | — |
-| `status` | `@c.ECoderStatus` | — |
+| `p` | `@CXzUnpacker` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
+| `finishMode` | `ECoderFinishMode` | — |
+| `status` | `@ECoderStatus` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes XzUnpacker_CodeFull ( CXzUnpacker * p , Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , ECoderFinishMode finishMode , ECoderStatus * status )
@@ -7613,7 +7937,7 @@ SRes XzUnpacker_CodeFull ( CXzUnpacker * p , Byte * dest , SizeT * destLen , con
 
 **Native result:** `SRes`.
 
-**Call shape [`XzUnpacker_CodeFull`](../archive.lm2#L4965):**
+**Call shape [`XzUnpacker_CodeFull`](../archive.lm2#L6209):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -7633,8 +7957,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzUnpacker` | — |
-| `alloc` | `c.ISzAllocPtr` | aligned for cache line allocation is better |
+| `p` | `@CXzUnpacker` | — |
+| `alloc` | `ISzAllocPtr` | aligned for cache line allocation is better |
 
 ```c
 void XzUnpacker_Construct ( CXzUnpacker * p , ISzAllocPtr alloc )
@@ -7642,7 +7966,7 @@ void XzUnpacker_Construct ( CXzUnpacker * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`XzUnpacker_Construct`](../archive.lm2#L4907):**
+**Call shape [`XzUnpacker_Construct`](../archive.lm2#L6187):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
@@ -7660,7 +7984,7 @@ Source: [Xz.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzUnpacker` | — |
+| `p` | `@CXzUnpacker` | — |
 
 ```c
 void XzUnpacker_Free ( CXzUnpacker * p )
@@ -7668,7 +7992,7 @@ void XzUnpacker_Free ( CXzUnpacker * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzUnpacker_Free`](../archive.lm2#L5997):**
+**Call shape [`XzUnpacker_Free`](../archive.lm2#L7477):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_Free(input_p)
@@ -7688,7 +8012,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CXzUnpacker_3338586507` | — |
+| `p` | `@const_CXzUnpacker` | — |
+
+**LMX result type:** `UInt64`.
 
 ```c
 UInt64 XzUnpacker_GetExtraSize ( const CXzUnpacker * p )
@@ -7703,7 +8029,7 @@ res == SZ_ERROR_NO_ARCHIVE
 
 **Native result:** `UInt64`.
 
-**Call shape [`XzUnpacker_GetExtraSize`](../archive.lm2#L2958):**
+**Call shape [`XzUnpacker_GetExtraSize`](../archive.lm2#L7578):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_GetExtraSize(input_p)
@@ -7721,7 +8047,7 @@ Source: [Xz.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzUnpacker` | — |
+| `p` | `@CXzUnpacker` | — |
 
 ```c
 void XzUnpacker_Init ( CXzUnpacker * p )
@@ -7729,7 +8055,7 @@ void XzUnpacker_Init ( CXzUnpacker * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzUnpacker_Init`](../archive.lm2#L6002):**
+**Call shape [`XzUnpacker_Init`](../archive.lm2#L7482):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_Init(input_p)
@@ -7749,7 +8075,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CXzUnpacker_3338586507` | — |
+| `p` | `@const_CXzUnpacker` | — |
+
+**LMX result type:** `BoolInt`.
 
 ```c
 BoolInt XzUnpacker_IsBlockFinished ( const CXzUnpacker * p )
@@ -7757,7 +8085,7 @@ BoolInt XzUnpacker_IsBlockFinished ( const CXzUnpacker * p )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`XzUnpacker_IsBlockFinished`](../archive.lm2#L2939):**
+**Call shape [`XzUnpacker_IsBlockFinished`](../archive.lm2#L7559):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
@@ -7777,7 +8105,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CXzUnpacker_3338586507` | — |
+| `p` | `@const_CXzUnpacker` | — |
+
+**LMX result type:** `BoolInt`.
 
 ```c
 BoolInt XzUnpacker_IsStreamWasFinished ( const CXzUnpacker * p )
@@ -7787,7 +8117,7 @@ If you decode full xz stream(s), then you can call XzUnpacker_IsStreamWasFinishe
 
 **Native result:** `BoolInt`.
 
-**Call shape [`XzUnpacker_IsStreamWasFinished`](../archive.lm2#L2946):**
+**Call shape [`XzUnpacker_IsStreamWasFinished`](../archive.lm2#L7566):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
@@ -7805,7 +8135,7 @@ Source: [Xz.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzUnpacker` | — |
+| `p` | `@CXzUnpacker` | — |
 
 ```c
 void XzUnpacker_PrepareToRandomBlockDecoding ( CXzUnpacker * p )
@@ -7815,7 +8145,7 @@ for random block decoding: XzUnpacker_Init(); set CXzUnpacker::streamFlags XzUnp
 
 **Native result:** `void`.
 
-**Call shape [`XzUnpacker_PrepareToRandomBlockDecoding`](../archive.lm2#L6009):**
+**Call shape [`XzUnpacker_PrepareToRandomBlockDecoding`](../archive.lm2#L7489):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
@@ -7833,8 +8163,8 @@ Source: [Xz.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzUnpacker` | — |
-| `outBuf` | `@c.Byte` | — |
+| `p` | `@CXzUnpacker` | — |
+| `outBuf` | `@Byte` | — |
 | `outBufSize` | `size_t` | — |
 
 ```c
@@ -7843,7 +8173,7 @@ void XzUnpacker_SetOutBuf ( CXzUnpacker * p , Byte * outBuf , size_t outBufSize 
 
 **Native result:** `void`.
 
-**Call shape [`XzUnpacker_SetOutBuf`](../archive.lm2#L4978):**
+**Call shape [`XzUnpacker_SetOutBuf`](../archive.lm2#L6263):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_SetOutBuf(input_p input_outBuf input_outBufSize)
@@ -7863,7 +8193,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzStream` | — |
+| `p` | `@CXzStream` | — |
 
 ```c
 void Xz_Construct ( CXzStream * p )
@@ -7871,7 +8201,7 @@ void Xz_Construct ( CXzStream * p )
 
 **Native result:** `void`.
 
-**Call shape [`Xz_Construct`](../archive.lm2#L5988):**
+**Call shape [`Xz_Construct`](../archive.lm2#L7468):**
 
 ```lm2
 archive\lzma_sdk\Xz_Construct(input_p)
@@ -7891,10 +8221,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `outStream` | `c.ISeqOutStreamPtr` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CXzProps_592055ff97` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
+| `outStream` | `ISeqOutStreamPtr` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+| `props` | `@const_CXzProps` | — |
+| `progress` | `ICompressProgressPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Xz_Encode ( ISeqOutStreamPtr outStream , ISeqInStreamPtr inStream , const CXzProps * props , ICompressProgressPtr progress )
@@ -7902,7 +8234,7 @@ SRes Xz_Encode ( ISeqOutStreamPtr outStream , ISeqInStreamPtr inStream , const C
 
 **Native result:** `SRes`.
 
-**Call shape [`Xz_Encode`](../archive.lm2#L3348):**
+**Call shape [`Xz_Encode`](../archive.lm2#L4805):**
 
 ```lm2
 archive\lzma_sdk\Xz_Encode(input_outStream input_inStream input_props input_progress)
@@ -7922,7 +8254,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `outStream` | `c.ISeqOutStreamPtr` | — |
+| `outStream` | `ISeqOutStreamPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Xz_EncodeEmpty ( ISeqOutStreamPtr outStream )
@@ -7930,7 +8264,7 @@ SRes Xz_EncodeEmpty ( ISeqOutStreamPtr outStream )
 
 **Native result:** `SRes`.
 
-**Call shape [`Xz_EncodeEmpty`](../archive.lm2#L2831):**
+**Call shape [`Xz_EncodeEmpty`](../archive.lm2#L4031):**
 
 ```lm2
 archive\lzma_sdk\Xz_EncodeEmpty(input_outStream)
@@ -7950,8 +8284,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzStream` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CXzStream` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void Xz_Free ( CXzStream * p , ISzAllocPtr alloc )
@@ -7959,7 +8293,7 @@ void Xz_Free ( CXzStream * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`Xz_Free`](../archive.lm2#L4896):**
+**Call shape [`Xz_Free`](../archive.lm2#L6176):**
 
 ```lm2
 archive\lzma_sdk\Xz_Free(input_p input_alloc)
@@ -7979,7 +8313,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CXzStream_40406058db` | — |
+| `p` | `@const_CXzStream` | — |
+
+**LMX result type:** `UInt64`.
 
 ```c
 UInt64 Xz_GetPackSize ( const CXzStream * p )
@@ -7987,7 +8323,7 @@ UInt64 Xz_GetPackSize ( const CXzStream * p )
 
 **Native result:** `UInt64`.
 
-**Call shape [`Xz_GetPackSize`](../archive.lm2#L2924):**
+**Call shape [`Xz_GetPackSize`](../archive.lm2#L7544):**
 
 ```lm2
 archive\lzma_sdk\Xz_GetPackSize(input_p)
@@ -8007,7 +8343,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CXzStream_40406058db` | — |
+| `p` | `@const_CXzStream` | — |
+
+**LMX result type:** `UInt64`.
 
 ```c
 UInt64 Xz_GetUnpackSize ( const CXzStream * p )
@@ -8015,7 +8353,7 @@ UInt64 Xz_GetUnpackSize ( const CXzStream * p )
 
 **Native result:** `UInt64`.
 
-**Call shape [`Xz_GetUnpackSize`](../archive.lm2#L2929):**
+**Call shape [`Xz_GetUnpackSize`](../archive.lm2#L7549):**
 
 ```lm2
 archive\lzma_sdk\Xz_GetUnpackSize(input_p)
@@ -8035,8 +8373,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzStreamFlags` | — |
-| `buf` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `p` | `@CXzStreamFlags` | — |
+| `buf` | `@const_Byte` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Xz_ParseHeader ( CXzStreamFlags * p , const Byte * buf )
@@ -8044,7 +8384,7 @@ SRes Xz_ParseHeader ( CXzStreamFlags * p , const Byte * buf )
 
 **Native result:** `SRes`.
 
-**Call shape [`Xz_ParseHeader`](../archive.lm2#L4885):**
+**Call shape [`Xz_ParseHeader`](../archive.lm2#L6165):**
 
 ```lm2
 archive\lzma_sdk\Xz_ParseHeader(input_p input_buf)
@@ -8064,8 +8404,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzStreamFlags` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
+| `p` | `@CXzStreamFlags` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Xz_ReadHeader ( CXzStreamFlags * p , ISeqInStreamPtr inStream )
@@ -8073,7 +8415,7 @@ SRes Xz_ReadHeader ( CXzStreamFlags * p , ISeqInStreamPtr inStream )
 
 **Native result:** `SRes`.
 
-**Call shape [`Xz_ReadHeader`](../archive.lm2#L4873):**
+**Call shape [`Xz_ReadHeader`](../archive.lm2#L6153):**
 
 ```lm2
 archive\lzma_sdk\Xz_ReadHeader(input_p input_inStream)
@@ -8093,9 +8435,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `p` | `@const_Byte` | — |
 | `maxSize` | `size_t` | — |
-| `value` | `@c.UInt64` | — |
+| `value` | `@UInt64` | — |
+
+**LMX result type:** `EXTERN_C_BEGIN_unsigned`.
 
 ```c
 EXTERN_C_BEGIN unsigned Xz_ReadVarInt ( const Byte * p , size_t maxSize , UInt64 * value )
@@ -8105,7 +8449,7 @@ Xz.h - Xz interface Igor Pavlov : Public domain
 
 **Native result:** `EXTERN_C_BEGIN unsigned`.
 
-**Call shape [`Xz_ReadVarInt`](../archive.lm2#L3515):**
+**Call shape [`Xz_ReadVarInt`](../archive.lm2#L6485):**
 
 ```lm2
 archive\lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
@@ -8123,10 +8467,12 @@ Source: [Xz.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.IStateCoder` | — |
-| `id` | `c.UInt64` | — |
-| `func` | `c.Xz_Func_BcFilterStateBase_Filter` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@IStateCoder` | — |
+| `id` | `UInt64` | — |
+| `func` | `Xz_Func_BcFilterStateBase_Filter` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Xz_StateCoder_Bc_SetFromMethod_Func ( IStateCoder * p , UInt64 id , Xz_Func_BcFilterStateBase_Filter func , ISzAllocPtr alloc )
@@ -8134,7 +8480,7 @@ SRes Xz_StateCoder_Bc_SetFromMethod_Func ( IStateCoder * p , UInt64 id , Xz_Func
 
 **Native result:** `SRes`.
 
-**Call shape [`Xz_StateCoder_Bc_SetFromMethod_Func`](../archive.lm2#L5025):**
+**Call shape [`Xz_StateCoder_Bc_SetFromMethod_Func`](../archive.lm2#L6310):**
 
 ```lm2
 archive\lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func input_alloc)
@@ -8154,8 +8500,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@c.Byte` | — |
-| `v` | `c.UInt64` | — |
+| `buf` | `@Byte` | — |
+| `v` | `UInt64` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 unsigned Xz_WriteVarInt ( Byte * buf , UInt64 v )
@@ -8163,7 +8511,7 @@ unsigned Xz_WriteVarInt ( Byte * buf , UInt64 v )
 
 **Native result:** `unsigned`.
 
-**Call shape [`Xz_WriteVarInt`](../archive.lm2#L3849):**
+**Call shape [`Xz_WriteVarInt`](../archive.lm2#L5121):**
 
 ```lm2
 archive\lzma_sdk\Xz_WriteVarInt(input_buf input_v)
@@ -8183,7 +8531,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzs` | — |
+| `p` | `@CXzs` | — |
 
 ```c
 void Xzs_Construct ( CXzs * p )
@@ -8191,7 +8539,7 @@ void Xzs_Construct ( CXzs * p )
 
 **Native result:** `void`.
 
-**Call shape [`Xzs_Construct`](../archive.lm2#L6018):**
+**Call shape [`Xzs_Construct`](../archive.lm2#L7498):**
 
 ```lm2
 archive\lzma_sdk\Xzs_Construct(input_p)
@@ -8211,8 +8559,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzs` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CXzs` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void Xzs_Free ( CXzs * p , ISzAllocPtr alloc )
@@ -8220,7 +8568,7 @@ void Xzs_Free ( CXzs * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`Xzs_Free`](../archive.lm2#L5009):**
+**Call shape [`Xzs_Free`](../archive.lm2#L6294):**
 
 ```lm2
 archive\lzma_sdk\Xzs_Free(input_p input_alloc)
@@ -8240,7 +8588,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CXzs_9c9388fd52` | — |
+| `p` | `@const_CXzs` | — |
+
+**LMX result type:** `UInt64`.
 
 ```c
 UInt64 Xzs_GetNumBlocks ( const CXzs * p )
@@ -8248,7 +8598,7 @@ UInt64 Xzs_GetNumBlocks ( const CXzs * p )
 
 **Native result:** `UInt64`.
 
-**Call shape [`Xzs_GetNumBlocks`](../archive.lm2#L2968):**
+**Call shape [`Xzs_GetNumBlocks`](../archive.lm2#L7588):**
 
 ```lm2
 archive\lzma_sdk\Xzs_GetNumBlocks(input_p)
@@ -8268,7 +8618,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CXzs_9c9388fd52` | — |
+| `p` | `@const_CXzs` | — |
+
+**LMX result type:** `UInt64`.
 
 ```c
 UInt64 Xzs_GetUnpackSize ( const CXzs * p )
@@ -8276,7 +8628,7 @@ UInt64 Xzs_GetUnpackSize ( const CXzs * p )
 
 **Native result:** `UInt64`.
 
-**Call shape [`Xzs_GetUnpackSize`](../archive.lm2#L2973):**
+**Call shape [`Xzs_GetUnpackSize`](../archive.lm2#L7593):**
 
 ```lm2
 archive\lzma_sdk\Xzs_GetUnpackSize(input_p)
@@ -8296,11 +8648,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.CXzs` | — |
-| `inStream` | `c.ILookInStreamPtr` | — |
-| `startOffset` | `@c.Int64` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CXzs` | — |
+| `inStream` | `ILookInStreamPtr` | — |
+| `startOffset` | `@Int64` | — |
+| `progress` | `ICompressProgressPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**LMX result type:** `SRes`.
 
 ```c
 SRes Xzs_ReadBackward ( CXzs * p , ILookInStreamPtr inStream , Int64 * startOffset , ICompressProgressPtr progress , ISzAllocPtr alloc )
@@ -8310,7 +8664,7 @@ Xzs_ReadBackward() must be called for empty CXzs object. Xzs_ReadBackward() can 
 
 **Native result:** `SRes`.
 
-**Call shape [`Xzs_ReadBackward`](../archive.lm2#L4998):**
+**Call shape [`Xzs_ReadBackward`](../archive.lm2#L6283):**
 
 ```lm2
 archive\lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input_progress input_alloc)
@@ -8330,13 +8684,15 @@ Source: [Xz.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 |---|---|---|
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * z7_AlignedAlloc ( size_t size )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`z7_AlignedAlloc`](../archive.lm2#L6062):**
+**Call shape [`z7_AlignedAlloc`](../archive.lm2#L7613):**
 
 ```lm2
 archive\lzma_sdk\z7_AlignedAlloc(input_size)
@@ -8364,7 +8720,7 @@ void z7_AlignedFree ( void * p )
 
 **Native result:** `void`.
 
-**Call shape [`z7_AlignedFree`](../archive.lm2#L5353):**
+**Call shape [`z7_AlignedFree`](../archive.lm2#L6833):**
 
 ```lm2
 archive\lzma_sdk\z7_AlignedFree(input_p)
@@ -8384,10 +8740,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
-| `state` | `@c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+| `state` | `@UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConvSt_X86_Dec ( Byte * data , SizeT size , UInt32 pc , UInt32 * state )
@@ -8395,7 +8753,7 @@ Byte * z7_BranchConvSt_X86_Dec ( Byte * data , SizeT size , UInt32 pc , UInt32 *
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConvSt_X86_Dec`](../archive.lm2#L3829):**
+**Call shape [`z7_BranchConvSt_X86_Dec`](../archive.lm2#L5101):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_state)
@@ -8415,10 +8773,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
-| `state` | `@c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+| `state` | `@UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConvSt_X86_Enc ( Byte * data , SizeT size , UInt32 pc , UInt32 * state )
@@ -8426,7 +8786,7 @@ Byte * z7_BranchConvSt_X86_Enc ( Byte * data , SizeT size , UInt32 pc , UInt32 *
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConvSt_X86_Enc`](../archive.lm2#L3837):**
+**Call shape [`z7_BranchConvSt_X86_Enc`](../archive.lm2#L5109):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConvSt_X86_Enc(input_data input_size input_pc input_state)
@@ -8446,9 +8806,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_ARM64_Dec ( Byte * data , SizeT size , UInt32 pc )
@@ -8456,7 +8818,7 @@ Byte * z7_BranchConv_ARM64_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARM64_Dec`](../archive.lm2#L3722):**
+**Call shape [`z7_BranchConv_ARM64_Dec`](../archive.lm2#L4994):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
@@ -8476,9 +8838,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_ARM64_Enc ( Byte * data , SizeT size , UInt32 pc )
@@ -8486,7 +8850,7 @@ Byte * z7_BranchConv_ARM64_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARM64_Enc`](../archive.lm2#L3729):**
+**Call shape [`z7_BranchConv_ARM64_Enc`](../archive.lm2#L5001):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARM64_Enc(input_data input_size input_pc)
@@ -8506,9 +8870,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_ARMT_Dec ( Byte * data , SizeT size , UInt32 pc )
@@ -8516,7 +8882,7 @@ Byte * z7_BranchConv_ARMT_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARMT_Dec`](../archive.lm2#L3736):**
+**Call shape [`z7_BranchConv_ARMT_Dec`](../archive.lm2#L5008):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
@@ -8536,9 +8902,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_ARMT_Enc ( Byte * data , SizeT size , UInt32 pc )
@@ -8546,7 +8914,7 @@ Byte * z7_BranchConv_ARMT_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARMT_Enc`](../archive.lm2#L3743):**
+**Call shape [`z7_BranchConv_ARMT_Enc`](../archive.lm2#L5015):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARMT_Enc(input_data input_size input_pc)
@@ -8566,9 +8934,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_ARM_Dec ( Byte * data , SizeT size , UInt32 pc )
@@ -8576,7 +8946,7 @@ Byte * z7_BranchConv_ARM_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARM_Dec`](../archive.lm2#L3750):**
+**Call shape [`z7_BranchConv_ARM_Dec`](../archive.lm2#L5022):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
@@ -8596,9 +8966,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_ARM_Enc ( Byte * data , SizeT size , UInt32 pc )
@@ -8606,7 +8978,7 @@ Byte * z7_BranchConv_ARM_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARM_Enc`](../archive.lm2#L3757):**
+**Call shape [`z7_BranchConv_ARM_Enc`](../archive.lm2#L5029):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARM_Enc(input_data input_size input_pc)
@@ -8626,9 +8998,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_IA64_Dec ( Byte * data , SizeT size , UInt32 pc )
@@ -8636,7 +9010,7 @@ Byte * z7_BranchConv_IA64_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_IA64_Dec`](../archive.lm2#L3764):**
+**Call shape [`z7_BranchConv_IA64_Dec`](../archive.lm2#L5036):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
@@ -8656,9 +9030,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_IA64_Enc ( Byte * data , SizeT size , UInt32 pc )
@@ -8666,7 +9042,7 @@ Byte * z7_BranchConv_IA64_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_IA64_Enc`](../archive.lm2#L3771):**
+**Call shape [`z7_BranchConv_IA64_Enc`](../archive.lm2#L5043):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_IA64_Enc(input_data input_size input_pc)
@@ -8686,9 +9062,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_PPC_Dec ( Byte * data , SizeT size , UInt32 pc )
@@ -8696,7 +9074,7 @@ Byte * z7_BranchConv_PPC_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_PPC_Dec`](../archive.lm2#L3778):**
+**Call shape [`z7_BranchConv_PPC_Dec`](../archive.lm2#L5050):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
@@ -8716,9 +9094,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_PPC_Enc ( Byte * data , SizeT size , UInt32 pc )
@@ -8726,7 +9106,7 @@ Byte * z7_BranchConv_PPC_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_PPC_Enc`](../archive.lm2#L3785):**
+**Call shape [`z7_BranchConv_PPC_Enc`](../archive.lm2#L5057):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_PPC_Enc(input_data input_size input_pc)
@@ -8746,9 +9126,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_RISCV_Dec ( Byte * data , SizeT size , UInt32 pc )
@@ -8756,7 +9138,7 @@ Byte * z7_BranchConv_RISCV_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_RISCV_Dec`](../archive.lm2#L3792):**
+**Call shape [`z7_BranchConv_RISCV_Dec`](../archive.lm2#L5064):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
@@ -8776,9 +9158,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_RISCV_Enc ( Byte * data , SizeT size , UInt32 pc )
@@ -8786,7 +9170,7 @@ Byte * z7_BranchConv_RISCV_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_RISCV_Enc`](../archive.lm2#L3799):**
+**Call shape [`z7_BranchConv_RISCV_Enc`](../archive.lm2#L5071):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_RISCV_Enc(input_data input_size input_pc)
@@ -8806,9 +9190,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_SPARC_Dec ( Byte * data , SizeT size , UInt32 pc )
@@ -8816,7 +9202,7 @@ Byte * z7_BranchConv_SPARC_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_SPARC_Dec`](../archive.lm2#L3806):**
+**Call shape [`z7_BranchConv_SPARC_Dec`](../archive.lm2#L5078):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
@@ -8836,9 +9222,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**LMX result type:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_SPARC_Enc ( Byte * data , SizeT size , UInt32 pc )
@@ -8846,7 +9234,7 @@ Byte * z7_BranchConv_SPARC_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_SPARC_Enc`](../archive.lm2#L3813):**
+**Call shape [`z7_BranchConv_SPARC_Enc`](../archive.lm2#L5085):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_SPARC_Enc(input_data input_size input_pc)
@@ -8866,7 +9254,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `algo` | `unsigned` | — |
+| `algo` | `uint` | — |
+
+**LMX result type:** `Z7_CRC_UPDATE_FUNC`.
 
 ```c
 Z7_CRC_UPDATE_FUNC z7_GetFunc_CrcUpdate ( unsigned algo )
@@ -8874,7 +9264,7 @@ Z7_CRC_UPDATE_FUNC z7_GetFunc_CrcUpdate ( unsigned algo )
 
 **Native result:** `Z7_CRC_UPDATE_FUNC`.
 
-**Call shape [`z7_GetFunc_CrcUpdate`](../archive.lm2#L6072):**
+**Call shape [`z7_GetFunc_CrcUpdate`](../archive.lm2#L7636):**
 
 ```lm2
 archive\lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
@@ -8894,7 +9284,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flags` | `c.UInt32` | — |
+| `flags` | `UInt32` | — |
 | `pageSize` | `size_t` | — |
 | `threshold` | `size_t` | — |
 
@@ -8904,7 +9294,7 @@ void z7_LargePage_Set ( UInt32 flags , size_t pageSize , size_t threshold )
 
 **Native result:** `void`.
 
-**Call shape [`z7_LargePage_Set`](../archive.lm2#L3457):**
+**Call shape [`z7_LargePage_Set`](../archive.lm2#L4926):**
 
 ```lm2
 archive\lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
@@ -8924,8 +9314,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.UInt16` | — |
+| `data` | `@UInt16` | — |
 | `numItems` | `size_t` | — |
+
+**LMX result type:** `EXTERN_C_BEGIN_void`.
 
 ```c
 EXTERN_C_BEGIN void z7_SwapBytes2 ( UInt16 * data , size_t numItems )
@@ -8935,7 +9327,7 @@ SwapBytes.h -- Byte Swap conversion filter 2023-04-02 : Igor Pavlov : Public dom
 
 **Native result:** `EXTERN_C_BEGIN void`.
 
-**Call shape [`z7_SwapBytes2`](../archive.lm2#L5038):**
+**Call shape [`z7_SwapBytes2`](../archive.lm2#L6323):**
 
 ```lm2
 archive\lzma_sdk\z7_SwapBytes2(input_data input_numItems)
@@ -8953,7 +9345,7 @@ Source: [SwapBytes.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.UInt32` | — |
+| `data` | `@UInt32` | — |
 | `numItems` | `size_t` | — |
 
 ```c
@@ -8962,7 +9354,7 @@ void z7_SwapBytes4 ( UInt32 * data , size_t numItems )
 
 **Native result:** `void`.
 
-**Call shape [`z7_SwapBytes4`](../archive.lm2#L5145):**
+**Call shape [`z7_SwapBytes4`](../archive.lm2#L6430):**
 
 ```lm2
 archive\lzma_sdk\z7_SwapBytes4(input_data input_numItems)
@@ -8988,7 +9380,7 @@ void z7_SwapBytesPrepare ( void )
 
 **Native result:** `void`.
 
-**Call shape [`z7_SwapBytesPrepare`](../archive.lm2#L5320):**
+**Call shape [`z7_SwapBytesPrepare`](../archive.lm2#L6791):**
 
 ```lm2
 archive\lzma_sdk\z7_SwapBytesPrepare()
@@ -9008,9 +9400,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `c.lmx_archives_lzma_sdk_readonly_char_993d10e7b7` | — |
+| `name` | `const_char_ptr` | — |
 | `buf` | `@` | — |
 | `bufSize` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int z7_sysctlbyname_Get ( const char * name , void * buf , size_t * bufSize )
@@ -9020,7 +9414,7 @@ MY_HWCAP_CHECK_FUNC (SHA3)
 
 **Native result:** `int`.
 
-**Call shape [`z7_sysctlbyname_Get`](../archive.lm2#L3610):**
+**Call shape [`z7_sysctlbyname_Get`](../archive.lm2#L4968):**
 
 ```lm2
 archive\lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
@@ -9038,8 +9432,10 @@ Source: [CpuArch.c:942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `c.lmx_archives_lzma_sdk_readonly_char_993d10e7b7` | — |
-| `val` | `@c.UInt32` | — |
+| `name` | `const_char_ptr` | — |
+| `val` | `@UInt32` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int z7_sysctlbyname_Get_UInt32 ( const char * name , UInt32 * val )
@@ -9047,7 +9443,7 @@ int z7_sysctlbyname_Get_UInt32 ( const char * name , UInt32 * val )
 
 **Native result:** `int`.
 
-**Call shape [`z7_sysctlbyname_Get_UInt32`](../archive.lm2#L3622):**
+**Call shape [`z7_sysctlbyname_Get_UInt32`](../archive.lm2#L4953):**
 
 ```lm2
 archive\lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
@@ -9067,8 +9463,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_archives_lzma_sdk_UInt32_4_3bdfdf686c` | — |
-| `function` | `c.UInt32` | — |
+| `a` | `UInt32_array_4` | — |
+| `function` | `UInt32` | — |
+
+**LMX result type:** `EXTERN_C_BEGIN_void_Z7_FASTCALL`.
 
 ```c
 EXTERN_C_BEGIN void Z7_FASTCALL z7_x86_cpuid ( UInt32 a [ 4 ] , UInt32 function )
@@ -9076,7 +9474,7 @@ EXTERN_C_BEGIN void Z7_FASTCALL z7_x86_cpuid ( UInt32 a [ 4 ] , UInt32 function 
 
 **Native result:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
-**Call shape [`z7_x86_cpuid`](../archive.lm2#L3484):**
+**Call shape [`z7_x86_cpuid`](../archive.lm2#L4886):**
 
 ```lm2
 archive\lzma_sdk\z7_x86_cpuid(input_a input_function)
@@ -9096,13 +9494,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `UInt32_Z7_FASTCALL`.
+
 ```c
 UInt32 Z7_FASTCALL z7_x86_cpuid_GetMaxFunc ( void )
 ```
 
 **Native result:** `UInt32 Z7_FASTCALL`.
 
-**Call shape [`z7_x86_cpuid_GetMaxFunc`](../archive.lm2#L5287):**
+**Call shape [`z7_x86_cpuid_GetMaxFunc`](../archive.lm2#L6767):**
 
 ```lm2
 archive\lzma_sdk\z7_x86_cpuid_GetMaxFunc()

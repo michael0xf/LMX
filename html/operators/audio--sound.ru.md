@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_sound | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L735) | Загрузка звуковых источников, воспроизведение и микширование через объекты движка. |
-| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L37149) | Создание аудиоустройств и обработка PCM с явным владением. |
+| cute_sound | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L905) | Загрузка звуковых источников, воспроизведение и микширование через объекты движка. |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L40077) | Создание аудиоустройств и обработка PCM с явным владением. |
 
 <a id="purpose-sound"></a>
 ## Воспроизведение и управление звуком
@@ -28,9 +28,9 @@
 | `fade_in_time`, `fade_out_time`, `time_in_seconds` | Времена cute_sound задаются в секундах. |
 | `flags`, `pFilePath`, `pDataSource`, `pConfig` | Режим создания звука, файл/источник и настройки. |
 
-- [`audio\cs_get_channel_count`](../../docs/core_catalog/bindings/audio.lm2#L826)
+- [`audio\cs_get_channel_count`](../../docs/core_catalog/bindings/audio.lm2#L1379)
 
-  **Форма вызова [`cs_get_channel_count`](../../docs/core_catalog/bindings/audio.lm2#L826):**
+  **Форма вызова [`cs_get_channel_count`](../../docs/core_catalog/bindings/audio.lm2#L1379):**
 
   ```lm2
   audio\cute_sound\cs_get_channel_count(input_audio)
@@ -68,9 +68,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_b2c2a06f20113d85).
 
-- [`audio\cs_get_sample_count`](../../docs/core_catalog/bindings/audio.lm2#L831)
+- [`audio\cs_get_sample_count`](../../docs/core_catalog/bindings/audio.lm2#L1384)
 
-  **Форма вызова [`cs_get_sample_count`](../../docs/core_catalog/bindings/audio.lm2#L831):**
+  **Форма вызова [`cs_get_sample_count`](../../docs/core_catalog/bindings/audio.lm2#L1384):**
 
   ```lm2
   audio\cute_sound\cs_get_sample_count(input_audio)
@@ -82,9 +82,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_ea9c8edf52ca843e).
 
-- [`audio\cs_get_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L836)
+- [`audio\cs_get_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L1389)
 
-  **Форма вызова [`cs_get_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L836):**
+  **Форма вызова [`cs_get_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L1389):**
 
   ```lm2
   audio\cute_sound\cs_get_sample_rate(input_audio)
@@ -96,9 +96,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_702e3d9a649549bb).
 
-- [`audio\cs_music_crossfade`](../../docs/core_catalog/bindings/audio.lm2#L1078)
+- [`audio\cs_music_crossfade`](../../docs/core_catalog/bindings/audio.lm2#L1291)
 
-  **Форма вызова [`cs_music_crossfade`](../../docs/core_catalog/bindings/audio.lm2#L1078):**
+  **Форма вызова [`cs_music_crossfade`](../../docs/core_catalog/bindings/audio.lm2#L1291):**
 
   ```lm2
   audio\cute_sound\cs_music_crossfade(input_audio input_cross_fade_time)
@@ -126,9 +126,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_7dc688770ee49b7b).
 
-- [`audio\cs_music_play`](../../docs/core_catalog/bindings/audio.lm2#L1088)
+- [`audio\cs_music_play`](../../docs/core_catalog/bindings/audio.lm2#L1301)
 
-  **Форма вызова [`cs_music_play`](../../docs/core_catalog/bindings/audio.lm2#L1088):**
+  **Форма вызова [`cs_music_play`](../../docs/core_catalog/bindings/audio.lm2#L1301):**
 
   ```lm2
   audio\cute_sound\cs_music_play(input_audio input_fade_in_time)
@@ -148,9 +148,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_3ea1f11521777fe6).
 
-- [`audio\cs_music_set_loop`](../../docs/core_catalog/bindings/audio.lm2#L750)
+- [`audio\cs_music_set_loop`](../../docs/core_catalog/bindings/audio.lm2#L1344)
 
-  **Форма вызова [`cs_music_set_loop`](../../docs/core_catalog/bindings/audio.lm2#L750):**
+  **Форма вызова [`cs_music_set_loop`](../../docs/core_catalog/bindings/audio.lm2#L1344):**
 
   ```lm2
   audio\cute_sound\cs_music_set_loop(input_true_to_loop)
@@ -162,9 +162,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_89962fa106e38188).
 
-- [`audio\cs_music_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L880)
+- [`audio\cs_music_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L1093)
 
-  **Форма вызова [`cs_music_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L880):**
+  **Форма вызова [`cs_music_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L1093):**
 
   ```lm2
   audio\cute_sound\cs_music_set_pitch(input_pitch)
@@ -176,9 +176,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_a56a5c3298250b45).
 
-- [`audio\cs_music_set_time`](../../docs/core_catalog/bindings/audio.lm2#L846)
+- [`audio\cs_music_set_time`](../../docs/core_catalog/bindings/audio.lm2#L1059)
 
-  **Форма вызова [`cs_music_set_time`](../../docs/core_catalog/bindings/audio.lm2#L846):**
+  **Форма вызова [`cs_music_set_time`](../../docs/core_catalog/bindings/audio.lm2#L1059):**
 
   ```lm2
   audio\cute_sound\cs_music_set_time(input_time_in_seconds)
@@ -190,9 +190,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_eedff240b515718a).
 
-- [`audio\cs_music_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L888)
+- [`audio\cs_music_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L1101)
 
-  **Форма вызова [`cs_music_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L888):**
+  **Форма вызова [`cs_music_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L1101):**
 
   ```lm2
   audio\cute_sound\cs_music_set_volume(input_volume_0_to_1)
@@ -204,9 +204,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_503d3bc3f195349f).
 
-- [`audio\cs_music_stop`](../../docs/core_catalog/bindings/audio.lm2#L864)
+- [`audio\cs_music_stop`](../../docs/core_catalog/bindings/audio.lm2#L1077)
 
-  **Форма вызова [`cs_music_stop`](../../docs/core_catalog/bindings/audio.lm2#L864):**
+  **Форма вызова [`cs_music_stop`](../../docs/core_catalog/bindings/audio.lm2#L1077):**
 
   ```lm2
   audio\cute_sound\cs_music_stop(input_fade_out_time)
@@ -218,9 +218,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_7c97e9ac89f1961f).
 
-- [`audio\cs_music_switch_to`](../../docs/core_catalog/bindings/audio.lm2#L1101)
+- [`audio\cs_music_switch_to`](../../docs/core_catalog/bindings/audio.lm2#L1314)
 
-  **Форма вызова [`cs_music_switch_to`](../../docs/core_catalog/bindings/audio.lm2#L1101):**
+  **Форма вызова [`cs_music_switch_to`](../../docs/core_catalog/bindings/audio.lm2#L1314):**
 
   ```lm2
   audio\cute_sound\cs_music_switch_to(input_audio input_fade_out_time input_fade_in_time)
@@ -232,9 +232,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_33b3852c63e40e93).
 
-- [`audio\cs_play_sound`](../../docs/core_catalog/bindings/audio.lm2#L1067)
+- [`audio\cs_play_sound`](../../docs/core_catalog/bindings/audio.lm2#L1280)
 
-  **Форма вызова [`cs_play_sound`](../../docs/core_catalog/bindings/audio.lm2#L1067):**
+  **Форма вызова [`cs_play_sound`](../../docs/core_catalog/bindings/audio.lm2#L1280):**
 
   ```lm2
   audio\cute_sound\cs_play_sound(input_audio input_params)
@@ -246,9 +246,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_08bac8d509749d6c).
 
-- [`audio\cs_set_context_ptr`](../../docs/core_catalog/bindings/audio.lm2#L1131)
+- [`audio\cs_set_context_ptr`](../../docs/core_catalog/bindings/audio.lm2#L1361)
 
-  **Форма вызова [`cs_set_context_ptr`](../../docs/core_catalog/bindings/audio.lm2#L1131):**
+  **Форма вызова [`cs_set_context_ptr`](../../docs/core_catalog/bindings/audio.lm2#L1361):**
 
   ```lm2
   audio\cute_sound\cs_set_context_ptr(input_ctx)
@@ -260,9 +260,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_a6eb0537847c77f5).
 
-- [`audio\cs_set_global_context`](../../docs/core_catalog/bindings/audio.lm2#L1123)
+- [`audio\cs_set_global_context`](../../docs/core_catalog/bindings/audio.lm2#L1353)
 
-  **Форма вызова [`cs_set_global_context`](../../docs/core_catalog/bindings/audio.lm2#L1123):**
+  **Форма вызова [`cs_set_global_context`](../../docs/core_catalog/bindings/audio.lm2#L1353):**
 
   ```lm2
   audio\cute_sound\cs_set_global_context(input_context)
@@ -274,9 +274,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_ffdbbd59267083d8).
 
-- [`audio\cs_set_global_pause`](../../docs/core_catalog/bindings/audio.lm2#L742)
+- [`audio\cs_set_global_pause`](../../docs/core_catalog/bindings/audio.lm2#L1336)
 
-  **Форма вызова [`cs_set_global_pause`](../../docs/core_catalog/bindings/audio.lm2#L742):**
+  **Форма вызова [`cs_set_global_pause`](../../docs/core_catalog/bindings/audio.lm2#L1336):**
 
   ```lm2
   audio\cute_sound\cs_set_global_pause(input_true_for_paused)
@@ -288,9 +288,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_0c9293dc712899c5).
 
-- [`audio\cs_set_global_user_allocator_context`](../../docs/core_catalog/bindings/audio.lm2#L1139)
+- [`audio\cs_set_global_user_allocator_context`](../../docs/core_catalog/bindings/audio.lm2#L1369)
 
-  **Форма вызова [`cs_set_global_user_allocator_context`](../../docs/core_catalog/bindings/audio.lm2#L1139):**
+  **Форма вызова [`cs_set_global_user_allocator_context`](../../docs/core_catalog/bindings/audio.lm2#L1369):**
 
   ```lm2
   audio\cute_sound\cs_set_global_user_allocator_context(input_user_allocator_context)
@@ -302,9 +302,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_a412059b43d1819c).
 
-- [`audio\cs_set_global_volume`](../../docs/core_catalog/bindings/audio.lm2#L893)
+- [`audio\cs_set_global_volume`](../../docs/core_catalog/bindings/audio.lm2#L1106)
 
-  **Форма вызова [`cs_set_global_volume`](../../docs/core_catalog/bindings/audio.lm2#L893):**
+  **Форма вызова [`cs_set_global_volume`](../../docs/core_catalog/bindings/audio.lm2#L1106):**
 
   ```lm2
   audio\cute_sound\cs_set_global_volume(input_volume_0_to_1)
@@ -316,9 +316,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_a85adf3c5a826d5f).
 
-- [`audio\cs_set_playing_sounds_volume`](../../docs/core_catalog/bindings/audio.lm2#L898)
+- [`audio\cs_set_playing_sounds_volume`](../../docs/core_catalog/bindings/audio.lm2#L1111)
 
-  **Форма вызова [`cs_set_playing_sounds_volume`](../../docs/core_catalog/bindings/audio.lm2#L898):**
+  **Форма вызова [`cs_set_playing_sounds_volume`](../../docs/core_catalog/bindings/audio.lm2#L1111):**
 
   ```lm2
   audio\cute_sound\cs_set_playing_sounds_volume(input_volume_0_to_1)
@@ -330,9 +330,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_957767f60272f4ab).
 
-- [`audio\cs_sound_get_is_looped`](../../docs/core_catalog/bindings/audio.lm2#L770)
+- [`audio\cs_sound_get_is_looped`](../../docs/core_catalog/bindings/audio.lm2#L1021)
 
-  **Форма вызова [`cs_sound_get_is_looped`](../../docs/core_catalog/bindings/audio.lm2#L770):**
+  **Форма вызова [`cs_sound_get_is_looped`](../../docs/core_catalog/bindings/audio.lm2#L1021):**
 
   ```lm2
   audio\cute_sound\cs_sound_get_is_looped(input_sound)
@@ -344,9 +344,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_dd47d890ba72d688).
 
-- [`audio\cs_sound_get_is_paused`](../../docs/core_catalog/bindings/audio.lm2#L775)
+- [`audio\cs_sound_get_is_paused`](../../docs/core_catalog/bindings/audio.lm2#L1026)
 
-  **Форма вызова [`cs_sound_get_is_paused`](../../docs/core_catalog/bindings/audio.lm2#L775):**
+  **Форма вызова [`cs_sound_get_is_paused`](../../docs/core_catalog/bindings/audio.lm2#L1026):**
 
   ```lm2
   audio\cute_sound\cs_sound_get_is_paused(input_sound)
@@ -358,9 +358,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_7b5137610f41bcf7).
 
-- [`audio\cs_sound_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L803)
+- [`audio\cs_sound_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L1007)
 
-  **Форма вызова [`cs_sound_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L803):**
+  **Форма вызова [`cs_sound_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L1007):**
 
   ```lm2
   audio\cute_sound\cs_sound_get_pitch(input_sound)
@@ -372,9 +372,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_36985fb4bc066506).
 
-- [`audio\cs_sound_get_time`](../../docs/core_catalog/bindings/audio.lm2#L789)
+- [`audio\cs_sound_get_time`](../../docs/core_catalog/bindings/audio.lm2#L993)
 
-  **Форма вызова [`cs_sound_get_time`](../../docs/core_catalog/bindings/audio.lm2#L789):**
+  **Форма вызова [`cs_sound_get_time`](../../docs/core_catalog/bindings/audio.lm2#L993):**
 
   ```lm2
   audio\cute_sound\cs_sound_get_time(input_sound)
@@ -386,9 +386,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_6ba9e60f3882ef6f).
 
-- [`audio\cs_sound_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L808)
+- [`audio\cs_sound_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L1012)
 
-  **Форма вызова [`cs_sound_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L808):**
+  **Форма вызова [`cs_sound_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L1012):**
 
   ```lm2
   audio\cute_sound\cs_sound_get_volume(input_sound)
@@ -400,9 +400,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_243b8a34509b5493).
 
-- [`audio\cs_sound_is_active`](../../docs/core_catalog/bindings/audio.lm2#L780)
+- [`audio\cs_sound_is_active`](../../docs/core_catalog/bindings/audio.lm2#L1031)
 
-  **Форма вызова [`cs_sound_is_active`](../../docs/core_catalog/bindings/audio.lm2#L780):**
+  **Форма вызова [`cs_sound_is_active`](../../docs/core_catalog/bindings/audio.lm2#L1031):**
 
   ```lm2
   audio\cute_sound\cs_sound_is_active(input_sound)
@@ -422,9 +422,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_c6f877a128719520).
 
-- [`audio\cs_sound_set_is_looped`](../../docs/core_catalog/bindings/audio.lm2#L909)
+- [`audio\cs_sound_set_is_looped`](../../docs/core_catalog/bindings/audio.lm2#L1233)
 
-  **Форма вызова [`cs_sound_set_is_looped`](../../docs/core_catalog/bindings/audio.lm2#L909):**
+  **Форма вызова [`cs_sound_set_is_looped`](../../docs/core_catalog/bindings/audio.lm2#L1233):**
 
   ```lm2
   audio\cute_sound\cs_sound_set_is_looped(input_sound input_true_for_looped)
@@ -436,9 +436,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_114943e2bcdfc1df).
 
-- [`audio\cs_sound_set_is_paused`](../../docs/core_catalog/bindings/audio.lm2#L919)
+- [`audio\cs_sound_set_is_paused`](../../docs/core_catalog/bindings/audio.lm2#L1243)
 
-  **Форма вызова [`cs_sound_set_is_paused`](../../docs/core_catalog/bindings/audio.lm2#L919):**
+  **Форма вызова [`cs_sound_set_is_paused`](../../docs/core_catalog/bindings/audio.lm2#L1243):**
 
   ```lm2
   audio\cute_sound\cs_sound_set_is_paused(input_sound input_true_for_paused)
@@ -450,9 +450,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_4f684c4067c483db).
 
-- [`audio\cs_sound_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L952)
+- [`audio\cs_sound_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L1212)
 
-  **Форма вызова [`cs_sound_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L952):**
+  **Форма вызова [`cs_sound_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L1212):**
 
   ```lm2
   audio\cute_sound\cs_sound_set_pitch(input_sound input_pitch)
@@ -464,9 +464,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_4fb33356b7fd8cd7).
 
-- [`audio\cs_sound_set_time`](../../docs/core_catalog/bindings/audio.lm2#L931)
+- [`audio\cs_sound_set_time`](../../docs/core_catalog/bindings/audio.lm2#L1191)
 
-  **Форма вызова [`cs_sound_set_time`](../../docs/core_catalog/bindings/audio.lm2#L931):**
+  **Форма вызова [`cs_sound_set_time`](../../docs/core_catalog/bindings/audio.lm2#L1191):**
 
   ```lm2
   audio\cute_sound\cs_sound_set_time(input_sound input_time_in_seconds)
@@ -478,9 +478,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_2fcbd5f51cd3a7be).
 
-- [`audio\cs_sound_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L962)
+- [`audio\cs_sound_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L1222)
 
-  **Форма вызова [`cs_sound_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L962):**
+  **Форма вызова [`cs_sound_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L1222):**
 
   ```lm2
   audio\cute_sound\cs_sound_set_volume(input_sound input_volume_0_to_1)
@@ -492,9 +492,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_073e430a0248fa8b).
 
-- [`audio\cs_sound_stop`](../../docs/core_catalog/bindings/audio.lm2#L816)
+- [`audio\cs_sound_stop`](../../docs/core_catalog/bindings/audio.lm2#L1039)
 
-  **Форма вызова [`cs_sound_stop`](../../docs/core_catalog/bindings/audio.lm2#L816):**
+  **Форма вызова [`cs_sound_stop`](../../docs/core_catalog/bindings/audio.lm2#L1039):**
 
   ```lm2
   audio\cute_sound\cs_sound_stop(input_sound)
@@ -514,9 +514,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_5a40d38de1f7933b).
 
-- [`audio\ma_sound_at_end`](../../docs/core_catalog/bindings/audio.lm2#L37695)
+- [`audio\ma_sound_at_end`](../../docs/core_catalog/bindings/audio.lm2#L53247)
 
-  **Форма вызова [`ma_sound_at_end`](../../docs/core_catalog/bindings/audio.lm2#L37695):**
+  **Форма вызова [`ma_sound_at_end`](../../docs/core_catalog/bindings/audio.lm2#L53247):**
 
   ```lm2
   audio\miniaudio\ma_sound_at_end(input_pSound)
@@ -524,15 +524,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11480)
+  Источник: [miniaudio.h:11480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11480) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9aeacaf20ba9a221).
 
-- [`audio\ma_sound_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47253)
+- [`audio\ma_sound_config_init`](../../docs/core_catalog/bindings/audio.lm2#L52567)
 
   Устарело. Будет удалено в версии 0.12. Вместо этого используйте ma_sound_config_2().
 
-  **Форма вызова [`ma_sound_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47253):**
+  **Форма вызова [`ma_sound_config_init`](../../docs/core_catalog/bindings/audio.lm2#L52567):**
 
   ```lm2
   audio\miniaudio\ma_sound_config_init()
@@ -544,11 +544,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_27356147bc1c28a8).
 
-- [`audio\ma_sound_config_init_2`](../../docs/core_catalog/bindings/audio.lm2#L47541)
+- [`audio\ma_sound_config_init_2`](../../docs/core_catalog/bindings/audio.lm2#L53996)
 
   Будет переименован в ma_sound_config_init() в версии 0.12.
 
-  **Форма вызова [`ma_sound_config_init_2`](../../docs/core_catalog/bindings/audio.lm2#L47541):**
+  **Форма вызова [`ma_sound_config_init_2`](../../docs/core_catalog/bindings/audio.lm2#L53996):**
 
   ```lm2
   audio\miniaudio\ma_sound_config_init_2(input_pEngine)
@@ -560,9 +560,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d8ad374bdbc6dd2c).
 
-- [`audio\ma_sound_get_current_fade_volume`](../../docs/core_catalog/bindings/audio.lm2#L37789)
+- [`audio\ma_sound_get_current_fade_volume`](../../docs/core_catalog/bindings/audio.lm2#L53167)
 
-  **Форма вызова [`ma_sound_get_current_fade_volume`](../../docs/core_catalog/bindings/audio.lm2#L37789):**
+  **Форма вызова [`ma_sound_get_current_fade_volume`](../../docs/core_catalog/bindings/audio.lm2#L53167):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_current_fade_volume(input_pSound)
@@ -570,13 +570,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11468)
+  Источник: [miniaudio.h:11468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11468) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9603216883749edd).
 
-- [`audio\ma_sound_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L40301)
+- [`audio\ma_sound_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46649)
 
-  **Форма вызова [`ma_sound_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L40301):**
+  **Форма вызова [`ma_sound_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46649):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_cursor_in_pcm_frames(input_pSound input_pCursor)
@@ -584,13 +584,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11484)
+  Источник: [miniaudio.h:11484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11484) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d3cda8ec02e04e1d).
 
-- [`audio\ma_sound_get_cursor_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L40324)
+- [`audio\ma_sound_get_cursor_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L46587)
 
-  **Форма вызова [`ma_sound_get_cursor_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L40324):**
+  **Форма вызова [`ma_sound_get_cursor_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L46587):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_cursor_in_seconds(input_pSound input_pCursor)
@@ -598,13 +598,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11486)
+  Источник: [miniaudio.h:11486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11486) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_a3a08918239b3530).
 
-- [`audio\ma_sound_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L40289)
+- [`audio\ma_sound_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L46636)
 
-  **Форма вызова [`ma_sound_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L40289):**
+  **Форма вызова [`ma_sound_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L46636):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_data_format(input_pSound input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
@@ -612,13 +612,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11483)
+  Источник: [miniaudio.h:11483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11483) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_b950c1b9502a97e6).
 
-- [`audio\ma_sound_get_data_source`](../../docs/core_catalog/bindings/audio.lm2#L37848)
+- [`audio\ma_sound_get_data_source`](../../docs/core_catalog/bindings/audio.lm2#L53355)
 
-  **Форма вызова [`ma_sound_get_data_source`](../../docs/core_catalog/bindings/audio.lm2#L37848):**
+  **Форма вызова [`ma_sound_get_data_source`](../../docs/core_catalog/bindings/audio.lm2#L53355):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_data_source(input_pSound)
@@ -626,13 +626,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11415)
+  Источник: [miniaudio.h:11415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11415) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_bede18787314ecd6).
 
-- [`audio\ma_sound_get_engine`](../../docs/core_catalog/bindings/audio.lm2#L37857)
+- [`audio\ma_sound_get_engine`](../../docs/core_catalog/bindings/audio.lm2#L53365)
 
-  **Форма вызова [`ma_sound_get_engine`](../../docs/core_catalog/bindings/audio.lm2#L37857):**
+  **Форма вызова [`ma_sound_get_engine`](../../docs/core_catalog/bindings/audio.lm2#L53365):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_engine(input_pSound)
@@ -640,13 +640,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11414)
+  Источник: [miniaudio.h:11414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11414) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_b9a5448b26d38139).
 
-- [`audio\ma_sound_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L40312)
+- [`audio\ma_sound_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46661)
 
-  **Форма вызова [`ma_sound_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L40312):**
+  **Форма вызова [`ma_sound_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46661):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_length_in_pcm_frames(input_pSound input_pLength)
@@ -654,13 +654,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11485)
+  Источник: [miniaudio.h:11485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11485) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_b370bd14a8db03d1).
 
-- [`audio\ma_sound_get_length_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L40335)
+- [`audio\ma_sound_get_length_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L46599)
 
-  **Форма вызова [`ma_sound_get_length_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L40335):**
+  **Форма вызова [`ma_sound_get_length_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L46599):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_length_in_seconds(input_pSound input_pLength)
@@ -668,13 +668,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11487)
+  Источник: [miniaudio.h:11487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11487) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_96dc4109f9300c06).
 
-- [`audio\ma_sound_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L37804)
+- [`audio\ma_sound_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L53185)
 
-  **Форма вызова [`ma_sound_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L37804):**
+  **Форма вызова [`ma_sound_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L53185):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_max_distance(input_pSound)
@@ -682,13 +682,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11457)
+  Источник: [miniaudio.h:11457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11457) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_456d49ed3abff35e).
 
-- [`audio\ma_sound_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L37809)
+- [`audio\ma_sound_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L53191)
 
-  **Форма вызова [`ma_sound_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L37809):**
+  **Форма вызова [`ma_sound_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L53191):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_max_gain(input_pSound)
@@ -696,13 +696,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11453)
+  Источник: [miniaudio.h:11453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11453) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_756abb593e3f25c8).
 
-- [`audio\ma_sound_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L37814)
+- [`audio\ma_sound_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L53197)
 
-  **Форма вызова [`ma_sound_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L37814):**
+  **Форма вызова [`ma_sound_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L53197):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_min_distance(input_pSound)
@@ -710,13 +710,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11455)
+  Источник: [miniaudio.h:11455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11455) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_c138b8f7098e6218).
 
-- [`audio\ma_sound_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L37819)
+- [`audio\ma_sound_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L53203)
 
-  **Форма вызова [`ma_sound_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L37819):**
+  **Форма вызова [`ma_sound_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L53203):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_min_gain(input_pSound)
@@ -724,13 +724,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11451)
+  Источник: [miniaudio.h:11451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11451) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_7fe942a0b2582d40).
 
-- [`audio\ma_sound_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L37829)
+- [`audio\ma_sound_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L53215)
 
-  **Форма вызова [`ma_sound_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L37829):**
+  **Форма вызова [`ma_sound_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L53215):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_pitch(input_pSound)
@@ -738,13 +738,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11431)
+  Источник: [miniaudio.h:11431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11431) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_27c7bf0c4f54eb2a).
 
-- [`audio\ma_sound_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L37834)
+- [`audio\ma_sound_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L53221)
 
-  **Форма вызова [`ma_sound_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L37834):**
+  **Форма вызова [`ma_sound_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L53221):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_rolloff(input_pSound)
@@ -752,13 +752,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11449)
+  Источник: [miniaudio.h:11449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11449) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9b1cf762573a2e1d).
 
-- [`audio\ma_sound_get_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L37751)
+- [`audio\ma_sound_get_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L53311)
 
-  **Форма вызова [`ma_sound_get_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L37751):**
+  **Форма вызова [`ma_sound_get_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L53311):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_time_in_milliseconds(input_pSound)
@@ -766,13 +766,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11477)
+  Источник: [miniaudio.h:11477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11477) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_6b09e06f5e3b80bd).
 
-- [`audio\ma_sound_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L37756)
+- [`audio\ma_sound_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L53317)
 
-  **Форма вызова [`ma_sound_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L37756):**
+  **Форма вызова [`ma_sound_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L53317):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_time_in_pcm_frames(input_pSound)
@@ -780,13 +780,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11476)
+  Источник: [miniaudio.h:11476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11476) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_3eac4258168e7594).
 
-- [`audio\ma_sound_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L37839)
+- [`audio\ma_sound_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L53227)
 
-  **Форма вызова [`ma_sound_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L37839):**
+  **Форма вызова [`ma_sound_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L53227):**
 
   ```lm2
   audio\miniaudio\ma_sound_get_volume(input_pSound)
@@ -794,15 +794,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11425)
+  Источник: [miniaudio.h:11425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11425) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d39c728eeb41f885).
 
-- [`audio\ma_sound_group_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47262)
+- [`audio\ma_sound_group_config_init`](../../docs/core_catalog/bindings/audio.lm2#L52576)
 
   Устарело. Будет удалено в версии 0.12. Вместо этого используйте ma_sound_config_2().
 
-  **Форма вызова [`ma_sound_group_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47262):**
+  **Форма вызова [`ma_sound_group_config_init`](../../docs/core_catalog/bindings/audio.lm2#L52576):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_config_init()
@@ -814,11 +814,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_6ad968473b50712b).
 
-- [`audio\ma_sound_group_config_init_2`](../../docs/core_catalog/bindings/audio.lm2#L47551)
+- [`audio\ma_sound_group_config_init_2`](../../docs/core_catalog/bindings/audio.lm2#L54007)
 
   Будет переименован в ma_sound_config_init() в версии 0.12.
 
-  **Форма вызова [`ma_sound_group_config_init_2`](../../docs/core_catalog/bindings/audio.lm2#L47551):**
+  **Форма вызова [`ma_sound_group_config_init_2`](../../docs/core_catalog/bindings/audio.lm2#L54007):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_config_init_2(input_pEngine)
@@ -830,9 +830,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_0cfce4c1e172eb5d).
 
-- [`audio\ma_sound_group_get_current_fade_volume`](../../docs/core_catalog/bindings/audio.lm2#L48107)
+- [`audio\ma_sound_group_get_current_fade_volume`](../../docs/core_catalog/bindings/audio.lm2#L54578)
 
-  **Форма вызова [`ma_sound_group_get_current_fade_volume`](../../docs/core_catalog/bindings/audio.lm2#L48107):**
+  **Форма вызова [`ma_sound_group_get_current_fade_volume`](../../docs/core_catalog/bindings/audio.lm2#L54578):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_get_current_fade_volume(input_pGroup)
@@ -840,13 +840,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11538)
+  Источник: [miniaudio.h:11538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11538) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_5fd19045e0bab794).
 
-- [`audio\ma_sound_group_get_engine`](../../docs/core_catalog/bindings/audio.lm2#L38009)
+- [`audio\ma_sound_group_get_engine`](../../docs/core_catalog/bindings/audio.lm2#L53540)
 
-  **Форма вызова [`ma_sound_group_get_engine`](../../docs/core_catalog/bindings/audio.lm2#L38009):**
+  **Форма вызова [`ma_sound_group_get_engine`](../../docs/core_catalog/bindings/audio.lm2#L53540):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_get_engine(input_pGroup)
@@ -854,13 +854,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11493)
+  Источник: [miniaudio.h:11493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11493) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_f415854e1573d502).
 
-- [`audio\ma_sound_group_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L37965)
+- [`audio\ma_sound_group_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L53388)
 
-  **Форма вызова [`ma_sound_group_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L37965):**
+  **Форма вызова [`ma_sound_group_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L53388):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_get_max_distance(input_pGroup)
@@ -868,13 +868,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11529)
+  Источник: [miniaudio.h:11529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11529) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_7a6e7bbea421627d).
 
-- [`audio\ma_sound_group_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L37970)
+- [`audio\ma_sound_group_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L53394)
 
-  **Форма вызова [`ma_sound_group_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L37970):**
+  **Форма вызова [`ma_sound_group_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L53394):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_get_max_gain(input_pGroup)
@@ -882,13 +882,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11525)
+  Источник: [miniaudio.h:11525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11525) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_48e234147e6db4ea).
 
-- [`audio\ma_sound_group_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L37975)
+- [`audio\ma_sound_group_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L53400)
 
-  **Форма вызова [`ma_sound_group_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L37975):**
+  **Форма вызова [`ma_sound_group_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L53400):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_get_min_distance(input_pGroup)
@@ -896,13 +896,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11527)
+  Источник: [miniaudio.h:11527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11527) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_8991834af02584d2).
 
-- [`audio\ma_sound_group_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L37980)
+- [`audio\ma_sound_group_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L53406)
 
-  **Форма вызова [`ma_sound_group_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L37980):**
+  **Форма вызова [`ma_sound_group_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L53406):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_get_min_gain(input_pGroup)
@@ -910,13 +910,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11523)
+  Источник: [miniaudio.h:11523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11523) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_22efb08efe10d3f9).
 
-- [`audio\ma_sound_group_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L37990)
+- [`audio\ma_sound_group_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L53418)
 
-  **Форма вызова [`ma_sound_group_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L37990):**
+  **Форма вызова [`ma_sound_group_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L53418):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_get_pitch(input_pGroup)
@@ -924,13 +924,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11503)
+  Источник: [miniaudio.h:11503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11503) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_75420a6b7e81de2a).
 
-- [`audio\ma_sound_group_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L37995)
+- [`audio\ma_sound_group_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L53424)
 
-  **Форма вызова [`ma_sound_group_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L37995):**
+  **Форма вызова [`ma_sound_group_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L53424):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_get_rolloff(input_pGroup)
@@ -938,13 +938,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11521)
+  Источник: [miniaudio.h:11521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11521) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_26923efae70e5a02).
 
-- [`audio\ma_sound_group_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L37922)
+- [`audio\ma_sound_group_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L53502)
 
-  **Форма вызова [`ma_sound_group_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L37922):**
+  **Форма вызова [`ma_sound_group_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L53502):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_get_time_in_pcm_frames(input_pGroup)
@@ -952,13 +952,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11544)
+  Источник: [miniaudio.h:11544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11544) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_61b2edb0ba9685a4).
 
-- [`audio\ma_sound_group_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L38000)
+- [`audio\ma_sound_group_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L53430)
 
-  **Форма вызова [`ma_sound_group_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L38000):**
+  **Форма вызова [`ma_sound_group_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L53430):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_get_volume(input_pGroup)
@@ -966,13 +966,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11497)
+  Источник: [miniaudio.h:11497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11497) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_2eaafffbcd0dc9d7).
 
-- [`audio\ma_sound_group_init`](../../docs/core_catalog/bindings/audio.lm2#L43151)
+- [`audio\ma_sound_group_init`](../../docs/core_catalog/bindings/audio.lm2#L48271)
 
-  **Форма вызова [`ma_sound_group_init`](../../docs/core_catalog/bindings/audio.lm2#L43151):**
+  **Форма вызова [`ma_sound_group_init`](../../docs/core_catalog/bindings/audio.lm2#L48271):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_init(input_pEngine input_flags input_pParentGroup input_pGroup)
@@ -980,13 +980,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11490)
+  Источник: [miniaudio.h:11490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11490) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_31b83c969e9c468e).
 
-- [`audio\ma_sound_group_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L43028)
+- [`audio\ma_sound_group_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L48362)
 
-  **Форма вызова [`ma_sound_group_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L43028):**
+  **Форма вызова [`ma_sound_group_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L48362):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_init_ex(input_pEngine input_pConfig input_pGroup)
@@ -994,13 +994,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11491)
+  Источник: [miniaudio.h:11491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11491) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_acbaa9fd3cdfd7ab).
 
-- [`audio\ma_sound_group_is_playing`](../../docs/core_catalog/bindings/audio.lm2#L37876)
+- [`audio\ma_sound_group_is_playing`](../../docs/core_catalog/bindings/audio.lm2#L53450)
 
-  **Форма вызова [`ma_sound_group_is_playing`](../../docs/core_catalog/bindings/audio.lm2#L37876):**
+  **Форма вызова [`ma_sound_group_is_playing`](../../docs/core_catalog/bindings/audio.lm2#L53450):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_is_playing(input_pGroup)
@@ -1008,13 +1008,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11543)
+  Источник: [miniaudio.h:11543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11543) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_c2c17f5fe84245a6).
 
-- [`audio\ma_sound_group_set_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L46189)
+- [`audio\ma_sound_group_set_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51367)
 
-  **Форма вызова [`ma_sound_group_set_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L46189):**
+  **Форма вызова [`ma_sound_group_set_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51367):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_set_fade_in_milliseconds(input_pGroup input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds)
@@ -1022,13 +1022,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11537)
+  Источник: [miniaudio.h:11537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11537) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_467cd7212e5f2640).
 
-- [`audio\ma_sound_group_set_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46175)
+- [`audio\ma_sound_group_set_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51352)
 
-  **Форма вызова [`ma_sound_group_set_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46175):**
+  **Форма вызова [`ma_sound_group_set_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51352):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_set_fade_in_pcm_frames(input_pGroup input_volumeBeg input_volumeEnd input_fadeLengthInFrames)
@@ -1036,13 +1036,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11536)
+  Источник: [miniaudio.h:11536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11536) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_e529268f00a172dc).
 
-- [`audio\ma_sound_group_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L46090)
+- [`audio\ma_sound_group_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L51210)
 
-  **Форма вызова [`ma_sound_group_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L46090):**
+  **Форма вызова [`ma_sound_group_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L51210):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_set_max_distance(input_pGroup input_maxDistance)
@@ -1050,13 +1050,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11528)
+  Источник: [miniaudio.h:11528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11528) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_a7d6558954b12616).
 
-- [`audio\ma_sound_group_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L46100)
+- [`audio\ma_sound_group_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L51221)
 
-  **Форма вызова [`ma_sound_group_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L46100):**
+  **Форма вызова [`ma_sound_group_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L51221):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_set_max_gain(input_pGroup input_maxGain)
@@ -1064,13 +1064,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11524)
+  Источник: [miniaudio.h:11524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11524) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d5333d5ce962acfe).
 
-- [`audio\ma_sound_group_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L46110)
+- [`audio\ma_sound_group_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L51232)
 
-  **Форма вызова [`ma_sound_group_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L46110):**
+  **Форма вызова [`ma_sound_group_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L51232):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_set_min_distance(input_pGroup input_minDistance)
@@ -1078,13 +1078,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11526)
+  Источник: [miniaudio.h:11526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11526) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d424b97ca721bebb).
 
-- [`audio\ma_sound_group_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L46120)
+- [`audio\ma_sound_group_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L51243)
 
-  **Форма вызова [`ma_sound_group_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L46120):**
+  **Форма вызова [`ma_sound_group_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L51243):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_set_min_gain(input_pGroup input_minGain)
@@ -1092,13 +1092,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11522)
+  Источник: [miniaudio.h:11522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11522) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_2467fef6928b680d).
 
-- [`audio\ma_sound_group_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L46140)
+- [`audio\ma_sound_group_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L51265)
 
-  **Форма вызова [`ma_sound_group_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L46140):**
+  **Форма вызова [`ma_sound_group_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L51265):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_set_pitch(input_pGroup input_pitch)
@@ -1106,13 +1106,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11502)
+  Источник: [miniaudio.h:11502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11502) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_57b79e06fdabc2b7).
 
-- [`audio\ma_sound_group_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L46150)
+- [`audio\ma_sound_group_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L51276)
 
-  **Форма вызова [`ma_sound_group_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L46150):**
+  **Форма вызова [`ma_sound_group_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L51276):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_set_rolloff(input_pGroup input_rolloff)
@@ -1120,13 +1120,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11520)
+  Источник: [miniaudio.h:11520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11520) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_2b4c80dad36d9b2e).
 
-- [`audio\ma_sound_group_set_start_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L46053)
+- [`audio\ma_sound_group_set_start_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51457)
 
-  **Форма вызова [`ma_sound_group_set_start_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L46053):**
+  **Форма вызова [`ma_sound_group_set_start_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51457):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_set_start_time_in_milliseconds(input_pGroup input_absoluteGlobalTimeInMilliseconds)
@@ -1134,13 +1134,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11540)
+  Источник: [miniaudio.h:11540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11540) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_4f54e1287e1bbcee).
 
-- [`audio\ma_sound_group_set_start_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46037)
+- [`audio\ma_sound_group_set_start_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51439)
 
-  **Форма вызова [`ma_sound_group_set_start_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46037):**
+  **Форма вызова [`ma_sound_group_set_start_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51439):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_set_start_time_in_pcm_frames(input_pGroup input_absoluteGlobalTimeInFrames)
@@ -1148,13 +1148,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11539)
+  Источник: [miniaudio.h:11539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11539) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_13bb3a4ff81c16e9).
 
-- [`audio\ma_sound_group_set_stop_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L46059)
+- [`audio\ma_sound_group_set_stop_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51464)
 
-  **Форма вызова [`ma_sound_group_set_stop_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L46059):**
+  **Форма вызова [`ma_sound_group_set_stop_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51464):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_set_stop_time_in_milliseconds(input_pGroup input_absoluteGlobalTimeInMilliseconds)
@@ -1162,13 +1162,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11542)
+  Источник: [miniaudio.h:11542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11542) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_3577a9e659da4cd9).
 
-- [`audio\ma_sound_group_set_stop_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46043)
+- [`audio\ma_sound_group_set_stop_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51446)
 
-  **Форма вызова [`ma_sound_group_set_stop_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46043):**
+  **Форма вызова [`ma_sound_group_set_stop_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51446):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_set_stop_time_in_pcm_frames(input_pGroup input_absoluteGlobalTimeInFrames)
@@ -1176,13 +1176,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11541)
+  Источник: [miniaudio.h:11541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11541) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_4d2528ee5beacae8).
 
-- [`audio\ma_sound_group_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L46160)
+- [`audio\ma_sound_group_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L51287)
 
-  **Форма вызова [`ma_sound_group_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L46160):**
+  **Форма вызова [`ma_sound_group_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L51287):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_set_volume(input_pGroup input_volume)
@@ -1190,13 +1190,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11496)
+  Источник: [miniaudio.h:11496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11496) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_1e8fb5b7ec9730ca).
 
-- [`audio\ma_sound_group_start`](../../docs/core_catalog/bindings/audio.lm2#L48093)
+- [`audio\ma_sound_group_start`](../../docs/core_catalog/bindings/audio.lm2#L54588)
 
-  **Форма вызова [`ma_sound_group_start`](../../docs/core_catalog/bindings/audio.lm2#L48093):**
+  **Форма вызова [`ma_sound_group_start`](../../docs/core_catalog/bindings/audio.lm2#L54588):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_start(input_pGroup)
@@ -1204,13 +1204,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11494)
+  Источник: [miniaudio.h:11494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11494) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_00730a1e4e9b3c35).
 
-- [`audio\ma_sound_group_stop`](../../docs/core_catalog/bindings/audio.lm2#L48098)
+- [`audio\ma_sound_group_stop`](../../docs/core_catalog/bindings/audio.lm2#L54594)
 
-  **Форма вызова [`ma_sound_group_stop`](../../docs/core_catalog/bindings/audio.lm2#L48098):**
+  **Форма вызова [`ma_sound_group_stop`](../../docs/core_catalog/bindings/audio.lm2#L54594):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_stop(input_pGroup)
@@ -1218,13 +1218,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11495)
+  Источник: [miniaudio.h:11495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11495) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_235e13a2ef6f3645).
 
-- [`audio\ma_sound_group_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48115)
+- [`audio\ma_sound_group_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54603)
 
-  **Форма вызова [`ma_sound_group_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48115):**
+  **Форма вызова [`ma_sound_group_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54603):**
 
   ```lm2
   audio\miniaudio\ma_sound_group_uninit(input_pGroup)
@@ -1232,13 +1232,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11492)
+  Источник: [miniaudio.h:11492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11492) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_0c98b2e8aaf1cbe5).
 
-- [`audio\ma_sound_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L43000)
+- [`audio\ma_sound_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L48385)
 
-  **Форма вызова [`ma_sound_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L43000):**
+  **Форма вызова [`ma_sound_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L48385):**
 
   ```lm2
   audio\miniaudio\ma_sound_init_copy(input_pEngine input_pExistingSound input_flags input_pGroup input_pSound)
@@ -1246,13 +1246,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11409)
+  Источник: [miniaudio.h:11409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11409) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_17a1a7fd6a23dd4a).
 
-- [`audio\ma_sound_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L43014)
+- [`audio\ma_sound_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L48346)
 
-  **Форма вызова [`ma_sound_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L43014):**
+  **Форма вызова [`ma_sound_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L48346):**
 
   ```lm2
   audio\miniaudio\ma_sound_init_ex(input_pEngine input_pConfig input_pSound)
@@ -1260,13 +1260,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11412)
+  Источник: [miniaudio.h:11412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11412) · [miniaudio.h:11252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11252)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_340f7a27a97bef21).
 
-- [`audio\ma_sound_init_from_data_source`](../../docs/core_catalog/bindings/audio.lm2#L43244)
+- [`audio\ma_sound_init_from_data_source`](../../docs/core_catalog/bindings/audio.lm2#L48407)
 
-  **Форма вызова [`ma_sound_init_from_data_source`](../../docs/core_catalog/bindings/audio.lm2#L43244):**
+  **Форма вызова [`ma_sound_init_from_data_source`](../../docs/core_catalog/bindings/audio.lm2#L48407):**
 
   ```lm2
   audio\miniaudio\ma_sound_init_from_data_source(input_pEngine input_pDataSource input_flags input_pGroup input_pSound)
@@ -1274,13 +1274,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11411)
+  Источник: [miniaudio.h:11411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11411) · [miniaudio.h:5872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_7d2383271bdc8ed7).
 
-- [`audio\ma_sound_init_from_file`](../../docs/core_catalog/bindings/audio.lm2#L42951)
+- [`audio\ma_sound_init_from_file`](../../docs/core_catalog/bindings/audio.lm2#L48075)
 
-  **Форма вызова [`ma_sound_init_from_file`](../../docs/core_catalog/bindings/audio.lm2#L42951):**
+  **Форма вызова [`ma_sound_init_from_file`](../../docs/core_catalog/bindings/audio.lm2#L48075):**
 
   ```lm2
   audio\miniaudio\ma_sound_init_from_file(input_pEngine input_pFilePath input_flags input_pGroup input_pDoneFence input_pSound)
@@ -1288,13 +1288,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11407)
+  Источник: [miniaudio.h:11407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11407) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_785d81b08ec3d4c5).
 
-- [`audio\ma_sound_init_from_file_w`](../../docs/core_catalog/bindings/audio.lm2#L43048)
+- [`audio\ma_sound_init_from_file_w`](../../docs/core_catalog/bindings/audio.lm2#L48133)
 
-  **Форма вызова [`ma_sound_init_from_file_w`](../../docs/core_catalog/bindings/audio.lm2#L43048):**
+  **Форма вызова [`ma_sound_init_from_file_w`](../../docs/core_catalog/bindings/audio.lm2#L48133):**
 
   ```lm2
   audio\miniaudio\ma_sound_init_from_file_w(input_pEngine input_pFilePath input_flags input_pGroup input_pDoneFence input_pSound)
@@ -1302,13 +1302,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11408)
+  Источник: [miniaudio.h:11408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11408) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_0b344a99e0437abd).
 
-- [`audio\ma_sound_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L37700)
+- [`audio\ma_sound_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L53253)
 
-  **Форма вызова [`ma_sound_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L37700):**
+  **Форма вызова [`ma_sound_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L53253):**
 
   ```lm2
   audio\miniaudio\ma_sound_is_looping(input_pSound)
@@ -1316,13 +1316,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11479)
+  Источник: [miniaudio.h:11479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11479) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_857aaee5766ba158).
 
-- [`audio\ma_sound_is_playing`](../../docs/core_catalog/bindings/audio.lm2#L37705)
+- [`audio\ma_sound_is_playing`](../../docs/core_catalog/bindings/audio.lm2#L53259)
 
-  **Форма вызова [`ma_sound_is_playing`](../../docs/core_catalog/bindings/audio.lm2#L37705):**
+  **Форма вызова [`ma_sound_is_playing`](../../docs/core_catalog/bindings/audio.lm2#L53259):**
 
   ```lm2
   audio\miniaudio\ma_sound_is_playing(input_pSound)
@@ -1330,13 +1330,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11475)
+  Источник: [miniaudio.h:11475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11475) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_5c9347aadb5e9552).
 
-- [`audio\ma_sound_reset_fade`](../../docs/core_catalog/bindings/audio.lm2#L48062)
+- [`audio\ma_sound_reset_fade`](../../docs/core_catalog/bindings/audio.lm2#L54542)
 
-  **Форма вызова [`ma_sound_reset_fade`](../../docs/core_catalog/bindings/audio.lm2#L48062):**
+  **Форма вызова [`ma_sound_reset_fade`](../../docs/core_catalog/bindings/audio.lm2#L54542):**
 
   ```lm2
   audio\miniaudio\ma_sound_reset_fade(input_pSound)
@@ -1344,13 +1344,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11422)
+  Источник: [miniaudio.h:11422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11422) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_e111abe8111bd111).
 
-- [`audio\ma_sound_reset_start_time`](../../docs/core_catalog/bindings/audio.lm2#L48067)
+- [`audio\ma_sound_reset_start_time`](../../docs/core_catalog/bindings/audio.lm2#L54548)
 
-  **Форма вызова [`ma_sound_reset_start_time`](../../docs/core_catalog/bindings/audio.lm2#L48067):**
+  **Форма вызова [`ma_sound_reset_start_time`](../../docs/core_catalog/bindings/audio.lm2#L54548):**
 
   ```lm2
   audio\miniaudio\ma_sound_reset_start_time(input_pSound)
@@ -1358,13 +1358,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11420)
+  Источник: [miniaudio.h:11420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11420) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_60a34d31841f2100).
 
-- [`audio\ma_sound_reset_stop_time`](../../docs/core_catalog/bindings/audio.lm2#L48072)
+- [`audio\ma_sound_reset_stop_time`](../../docs/core_catalog/bindings/audio.lm2#L54554)
 
-  **Форма вызова [`ma_sound_reset_stop_time`](../../docs/core_catalog/bindings/audio.lm2#L48072):**
+  **Форма вызова [`ma_sound_reset_stop_time`](../../docs/core_catalog/bindings/audio.lm2#L54554):**
 
   ```lm2
   audio\miniaudio\ma_sound_reset_stop_time(input_pSound)
@@ -1372,15 +1372,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11421)
+  Источник: [miniaudio.h:11421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11421) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_a977a74d05601254).
 
-- [`audio\ma_sound_reset_stop_time_and_fade`](../../docs/core_catalog/bindings/audio.lm2#L48078)
+- [`audio\ma_sound_reset_stop_time_and_fade`](../../docs/core_catalog/bindings/audio.lm2#L54561)
 
   Сбрасывает затухания и запланированное время остановки. Не стремится вернуться к началу.
 
-  **Форма вызова [`ma_sound_reset_stop_time_and_fade`](../../docs/core_catalog/bindings/audio.lm2#L48078):**
+  **Форма вызова [`ma_sound_reset_stop_time_and_fade`](../../docs/core_catalog/bindings/audio.lm2#L54561):**
 
   ```lm2
   audio\miniaudio\ma_sound_reset_stop_time_and_fade(input_pSound)
@@ -1392,11 +1392,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_b302df93784bc851).
 
-- [`audio\ma_sound_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L45726)
+- [`audio\ma_sound_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L51623)
 
   Просто оболочка ma_data_source_seek_to_pcm_frame().
 
-  **Форма вызова [`ma_sound_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L45726):**
+  **Форма вызова [`ma_sound_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L51623):**
 
   ```lm2
   audio\miniaudio\ma_sound_seek_to_pcm_frame(input_pSound input_frameIndex)
@@ -1408,11 +1408,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9e2a890a97553c29).
 
-- [`audio\ma_sound_seek_to_second`](../../docs/core_catalog/bindings/audio.lm2#L45854)
+- [`audio\ma_sound_seek_to_second`](../../docs/core_catalog/bindings/audio.lm2#L51050)
 
   Абстракция к ma_sound_seek_to_pcm_frame()
 
-  **Форма вызова [`ma_sound_seek_to_second`](../../docs/core_catalog/bindings/audio.lm2#L45854):**
+  **Форма вызова [`ma_sound_seek_to_second`](../../docs/core_catalog/bindings/audio.lm2#L51050):**
 
   ```lm2
   audio\miniaudio\ma_sound_seek_to_second(input_pSound input_seekPointInSeconds)
@@ -1424,9 +1424,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9a719eec9b433701).
 
-- [`audio\ma_sound_set_end_callback`](../../docs/core_catalog/bindings/audio.lm2#L45649)
+- [`audio\ma_sound_set_end_callback`](../../docs/core_catalog/bindings/audio.lm2#L51538)
 
-  **Форма вызова [`ma_sound_set_end_callback`](../../docs/core_catalog/bindings/audio.lm2#L45649):**
+  **Форма вызова [`ma_sound_set_end_callback`](../../docs/core_catalog/bindings/audio.lm2#L51538):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_end_callback(input_pSound input_callback input_pUserData)
@@ -1434,13 +1434,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11488)
+  Источник: [miniaudio.h:11488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11488) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_c92edd50a9f6b98c).
 
-- [`audio\ma_sound_set_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L45893)
+- [`audio\ma_sound_set_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51141)
 
-  **Форма вызова [`ma_sound_set_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L45893):**
+  **Форма вызова [`ma_sound_set_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51141):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_fade_in_milliseconds(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds)
@@ -1448,13 +1448,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11465)
+  Источник: [miniaudio.h:11465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11465) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d5e427b21b354ff8).
 
-- [`audio\ma_sound_set_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45879)
+- [`audio\ma_sound_set_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51126)
 
-  **Форма вызова [`ma_sound_set_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45879):**
+  **Форма вызова [`ma_sound_set_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51126):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_fade_in_pcm_frames(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInFrames)
@@ -1462,13 +1462,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11464)
+  Источник: [miniaudio.h:11464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11464) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_b2c8fd1d3c466c69).
 
-- [`audio\ma_sound_set_fade_start_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L45926)
+- [`audio\ma_sound_set_fade_start_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51176)
 
-  **Форма вызова [`ma_sound_set_fade_start_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L45926):**
+  **Форма вызова [`ma_sound_set_fade_start_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51176):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_fade_start_in_milliseconds(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds input_absoluteGlobalTimeInMilliseconds)
@@ -1476,13 +1476,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11467)
+  Источник: [miniaudio.h:11467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11467) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_b1f5cd3c0da002b0).
 
-- [`audio\ma_sound_set_fade_start_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45910)
+- [`audio\ma_sound_set_fade_start_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51159)
 
-  **Форма вызова [`ma_sound_set_fade_start_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45910):**
+  **Форма вызова [`ma_sound_set_fade_start_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51159):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_fade_start_in_pcm_frames(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInFrames input_absoluteGlobalTimeInFrames)
@@ -1490,13 +1490,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11466)
+  Источник: [miniaudio.h:11466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11466) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_e143d072d8cef7d4).
 
-- [`audio\ma_sound_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L45613)
+- [`audio\ma_sound_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L51499)
 
-  **Форма вызова [`ma_sound_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L45613):**
+  **Форма вызова [`ma_sound_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L51499):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_looping(input_pSound input_isLooping)
@@ -1504,13 +1504,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11478)
+  Источник: [miniaudio.h:11478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11478) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_3db215562ed33b30).
 
-- [`audio\ma_sound_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L45782)
+- [`audio\ma_sound_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L50971)
 
-  **Форма вызова [`ma_sound_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L45782):**
+  **Форма вызова [`ma_sound_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L50971):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_max_distance(input_pSound input_maxDistance)
@@ -1518,13 +1518,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11456)
+  Источник: [miniaudio.h:11456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11456) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_eb24583df8506cdd).
 
-- [`audio\ma_sound_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L45792)
+- [`audio\ma_sound_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L50982)
 
-  **Форма вызова [`ma_sound_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L45792):**
+  **Форма вызова [`ma_sound_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L50982):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_max_gain(input_pSound input_maxGain)
@@ -1532,13 +1532,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11452)
+  Источник: [miniaudio.h:11452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11452) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_4d3e8ec4762a0968).
 
-- [`audio\ma_sound_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L45802)
+- [`audio\ma_sound_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L50993)
 
-  **Форма вызова [`ma_sound_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L45802):**
+  **Форма вызова [`ma_sound_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L50993):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_min_distance(input_pSound input_minDistance)
@@ -1546,13 +1546,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11454)
+  Источник: [miniaudio.h:11454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11454) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_7ef6d6020cdf2c68).
 
-- [`audio\ma_sound_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L45812)
+- [`audio\ma_sound_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L51004)
 
-  **Форма вызова [`ma_sound_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L45812):**
+  **Форма вызова [`ma_sound_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L51004):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_min_gain(input_pSound input_minGain)
@@ -1560,13 +1560,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11450)
+  Источник: [miniaudio.h:11450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11450) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_a99e860ff2cec42c).
 
-- [`audio\ma_sound_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L45832)
+- [`audio\ma_sound_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L51026)
 
-  **Форма вызова [`ma_sound_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L45832):**
+  **Форма вызова [`ma_sound_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L51026):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_pitch(input_pSound input_pitch)
@@ -1574,13 +1574,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11430)
+  Источник: [miniaudio.h:11430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11430) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_643f3520eb4d397b).
 
-- [`audio\ma_sound_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L45842)
+- [`audio\ma_sound_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L51037)
 
-  **Форма вызова [`ma_sound_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L45842):**
+  **Форма вызова [`ma_sound_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L51037):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_rolloff(input_pSound input_rolloff)
@@ -1588,13 +1588,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11448)
+  Источник: [miniaudio.h:11448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11448) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_0a2754d3601a1a6c).
 
-- [`audio\ma_sound_set_start_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L45687)
+- [`audio\ma_sound_set_start_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51580)
 
-  **Форма вызова [`ma_sound_set_start_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L45687):**
+  **Форма вызова [`ma_sound_set_start_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51580):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_start_time_in_milliseconds(input_pSound input_absoluteGlobalTimeInMilliseconds)
@@ -1602,13 +1602,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11470)
+  Источник: [miniaudio.h:11470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11470) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_56c67843b41b78e8).
 
-- [`audio\ma_sound_set_start_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45671)
+- [`audio\ma_sound_set_start_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51562)
 
-  **Форма вызова [`ma_sound_set_start_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45671):**
+  **Форма вызова [`ma_sound_set_start_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51562):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_start_time_in_pcm_frames(input_pSound input_absoluteGlobalTimeInFrames)
@@ -1616,13 +1616,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11469)
+  Источник: [miniaudio.h:11469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11469) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_1951485dca614afd).
 
-- [`audio\ma_sound_set_stop_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L45693)
+- [`audio\ma_sound_set_stop_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51587)
 
-  **Форма вызова [`ma_sound_set_stop_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L45693):**
+  **Форма вызова [`ma_sound_set_stop_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51587):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_stop_time_in_milliseconds(input_pSound input_absoluteGlobalTimeInMilliseconds)
@@ -1630,13 +1630,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11472)
+  Источник: [miniaudio.h:11472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11472) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_f22318cf42184032).
 
-- [`audio\ma_sound_set_stop_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45677)
+- [`audio\ma_sound_set_stop_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51569)
 
-  **Форма вызова [`ma_sound_set_stop_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45677):**
+  **Форма вызова [`ma_sound_set_stop_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51569):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_stop_time_in_pcm_frames(input_pSound input_absoluteGlobalTimeInFrames)
@@ -1644,13 +1644,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11471)
+  Источник: [miniaudio.h:11471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11471) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_de63e0e4c01caa91).
 
-- [`audio\ma_sound_set_stop_time_with_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L45751)
+- [`audio\ma_sound_set_stop_time_with_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51650)
 
-  **Форма вызова [`ma_sound_set_stop_time_with_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L45751):**
+  **Форма вызова [`ma_sound_set_stop_time_with_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51650):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_stop_time_with_fade_in_milliseconds(input_pSound input_stopAbsoluteGlobalTimeInMilliseconds input_fadeLengthInMilliseconds)
@@ -1658,13 +1658,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11474)
+  Источник: [miniaudio.h:11474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11474) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_ef54d6e36c41c5bb).
 
-- [`audio\ma_sound_set_stop_time_with_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45739)
+- [`audio\ma_sound_set_stop_time_with_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51637)
 
-  **Форма вызова [`ma_sound_set_stop_time_with_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45739):**
+  **Форма вызова [`ma_sound_set_stop_time_with_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51637):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_stop_time_with_fade_in_pcm_frames(input_pSound input_stopAbsoluteGlobalTimeInFrames input_fadeLengthInFrames)
@@ -1672,13 +1672,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11473)
+  Источник: [miniaudio.h:11473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11473) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_cc57a9d281f978d8).
 
-- [`audio\ma_sound_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L45864)
+- [`audio\ma_sound_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L51061)
 
-  **Форма вызова [`ma_sound_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L45864):**
+  **Форма вызова [`ma_sound_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L51061):**
 
   ```lm2
   audio\miniaudio\ma_sound_set_volume(input_pSound input_volume)
@@ -1686,13 +1686,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11424)
+  Источник: [miniaudio.h:11424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11424) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_773fad982a54748a).
 
-- [`audio\ma_sound_start`](../../docs/core_catalog/bindings/audio.lm2#L48049)
+- [`audio\ma_sound_start`](../../docs/core_catalog/bindings/audio.lm2#L54527)
 
-  **Форма вызова [`ma_sound_start`](../../docs/core_catalog/bindings/audio.lm2#L48049):**
+  **Форма вызова [`ma_sound_start`](../../docs/core_catalog/bindings/audio.lm2#L54527):**
 
   ```lm2
   audio\miniaudio\ma_sound_start(input_pSound)
@@ -1700,13 +1700,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11416)
+  Источник: [miniaudio.h:11416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11416) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_597e0e7cb7da1597).
 
-- [`audio\ma_sound_stop`](../../docs/core_catalog/bindings/audio.lm2#L48054)
+- [`audio\ma_sound_stop`](../../docs/core_catalog/bindings/audio.lm2#L54533)
 
-  **Форма вызова [`ma_sound_stop`](../../docs/core_catalog/bindings/audio.lm2#L48054):**
+  **Форма вызова [`ma_sound_stop`](../../docs/core_catalog/bindings/audio.lm2#L54533):**
 
   ```lm2
   audio\miniaudio\ma_sound_stop(input_pSound)
@@ -1714,15 +1714,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11417)
+  Источник: [miniaudio.h:11417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11417) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_c5759ee2ec2aba64).
 
-- [`audio\ma_sound_stop_with_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L45706)
+- [`audio\ma_sound_stop_with_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51601)
 
   Перезапишет любую запланированную остановку и исчезновение. Если вы хотите перезапустить звук, сначала сбросьте его с помощью `ma_sound_reset_stop_time_and_fade()`. В будущем планируется сделать это менее неловким.
 
-  **Форма вызова [`ma_sound_stop_with_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L45706):**
+  **Форма вызова [`ma_sound_stop_with_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L51601):**
 
   ```lm2
   audio\miniaudio\ma_sound_stop_with_fade_in_milliseconds(input_pSound input_fadeLengthInFrames)
@@ -1734,11 +1734,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_937c0d6f4d967263).
 
-- [`audio\ma_sound_stop_with_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45714)
+- [`audio\ma_sound_stop_with_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51610)
 
   Перезапишет любую запланированную остановку и исчезновение. Если вы хотите перезапустить звук, сначала сбросьте его с помощью `ma_sound_reset_stop_time_and_fade()`. В будущем планируется сделать это менее неловким.
 
-  **Форма вызова [`ma_sound_stop_with_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45714):**
+  **Форма вызова [`ma_sound_stop_with_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L51610):**
 
   ```lm2
   audio\miniaudio\ma_sound_stop_with_fade_in_pcm_frames(input_pSound input_fadeLengthInFrames)
@@ -1750,9 +1750,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_dcf49de8ace13dd3).
 
-- [`audio\ma_sound_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48083)
+- [`audio\ma_sound_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54567)
 
-  **Форма вызова [`ma_sound_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48083):**
+  **Форма вызова [`ma_sound_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54567):**
 
   ```lm2
   audio\miniaudio\ma_sound_uninit(input_pSound)
@@ -1760,7 +1760,7 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:11413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11413)
+  Источник: [miniaudio.h:11413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11413) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_dffa10a37ea003ce).
 
@@ -1774,7 +1774,7 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11: audio
+        @audio\cute_sound\const_cs_audio_source_t: audio
         return: int
         run:
             return: audio\cs_get_channel_count(audio)
@@ -1792,6 +1792,6 @@ Examples:
 
 Проверка ожидает нативный результат: `1`.
 
-[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.

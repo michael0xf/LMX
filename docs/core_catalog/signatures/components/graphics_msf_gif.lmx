@@ -45,24 +45,24 @@ C99SignatureData_graphics_msf_gif:
 
 C99Signatures_graphics_msf_gif:
     Facades:
-        msf_gif_begin :: image\msf_gif\mixed_ref_c_MsfGifState_int_int\handle_width_height_to_int
-        msf_gif_begin_to_file :: image\msf_gif\mixed_ref_c_MsfGifState_int_int_c_MsfGifFileWriteFunc_ref_\handle_width_height_func_filePointer_to_int
-        msf_gif_end :: image\msf_gif\ref_c_MsfGifState\handle_to_c_MsfGifResult
-        msf_gif_end_to_file :: image\msf_gif\ref_c_MsfGifState\handle_to_int
-        msf_gif_frame :: image\msf_gif\mixed_ref_c_MsfGifState_ref_c_uint8_t_int_int_int\handle_pixelData_centiSecondsPerFrame_quality_pitchInBytes_to_int
-        msf_gif_frame_to_file :: image\msf_gif\mixed_ref_c_MsfGifState_ref_c_uint8_t_int_int_int\handle_pixelData_centiSecondsPerFrame_quality_pitchInBytes_to_int
-        msf_gif_free :: image\msf_gif\c_MsfGifResult\result_to_void
+        msf_gif_begin :: image\msf_gif\mixed_ref_MsfGifState_int_int\handle_width_height_to_int
+        msf_gif_begin_to_file :: image\msf_gif\mixed_ref_MsfGifState_int_int_MsfGifFileWriteFunc_ref_\handle_width_height_func_filePointer_to_int
+        msf_gif_end :: image\msf_gif\ref_MsfGifState\handle_to_MsfGifResult
+        msf_gif_end_to_file :: image\msf_gif\ref_MsfGifState\handle_to_int
+        msf_gif_frame :: image\msf_gif\mixed_ref_MsfGifState_ref_uint8_t_int_int_int\handle_pixelData_centiSecondsPerFrame_quality_pitchInBytes_to_int
+        msf_gif_frame_to_file :: image\msf_gif\mixed_ref_MsfGifState_ref_uint8_t_int_int_int\handle_pixelData_centiSecondsPerFrame_quality_pitchInBytes_to_int
+        msf_gif_free :: image\msf_gif\MsfGifResult_arguments\result_to_void
     Native:
         msf_compress_frame :: C99SignatureData_graphics_msf_gif\d_3977fbb763204a53d2e7
         msf_cook_frame :: C99SignatureData_graphics_msf_gif\d_9a95d30f695283692227
         msf_free_gif_state :: C99SignatureData_graphics_msf_gif\d_2e033445eadc083a09ee
-        msf_gif_begin :: image\msf_gif\mixed_ref_c_MsfGifState_int_int\handle_width_height_to_int
-        msf_gif_begin_to_file :: image\msf_gif\mixed_ref_c_MsfGifState_int_int_c_MsfGifFileWriteFunc_ref_\handle_width_height_func_filePointer_to_int
-        msf_gif_end :: image\msf_gif\ref_c_MsfGifState\handle_to_c_MsfGifResult
-        msf_gif_end_to_file :: image\msf_gif\ref_c_MsfGifState\handle_to_int
-        msf_gif_frame :: image\msf_gif\mixed_ref_c_MsfGifState_ref_c_uint8_t_int_int_int\handle_pixelData_centiSecondsPerFrame_quality_pitchInBytes_to_int
-        msf_gif_frame_to_file :: image\msf_gif\mixed_ref_c_MsfGifState_ref_c_uint8_t_int_int_int\handle_pixelData_centiSecondsPerFrame_quality_pitchInBytes_to_int
-        msf_gif_free :: image\msf_gif\c_MsfGifResult\result_to_void
+        msf_gif_begin :: image\msf_gif\mixed_ref_MsfGifState_int_int\handle_width_height_to_int
+        msf_gif_begin_to_file :: image\msf_gif\mixed_ref_MsfGifState_int_int_MsfGifFileWriteFunc_ref_\handle_width_height_func_filePointer_to_int
+        msf_gif_end :: image\msf_gif\ref_MsfGifState\handle_to_MsfGifResult
+        msf_gif_end_to_file :: image\msf_gif\ref_MsfGifState\handle_to_int
+        msf_gif_frame :: image\msf_gif\mixed_ref_MsfGifState_ref_uint8_t_int_int_int\handle_pixelData_centiSecondsPerFrame_quality_pitchInBytes_to_int
+        msf_gif_frame_to_file :: image\msf_gif\mixed_ref_MsfGifState_ref_uint8_t_int_int_int\handle_pixelData_centiSecondsPerFrame_quality_pitchInBytes_to_int
+        msf_gif_free :: image\msf_gif\MsfGifResult_arguments\result_to_void
         msf_imax :: C99SignatureData_graphics_msf_gif\d_32873de35c7d13c9685d
         msf_imin :: C99SignatureData_graphics_msf_gif\d_32873de35c7d13c9685d
         msf_lzw_reset :: C99SignatureData_graphics_msf_gif\d_60f0aad90e1d60918cf1

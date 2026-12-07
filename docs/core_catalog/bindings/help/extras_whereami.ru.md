@@ -17,11 +17,13 @@
 | `capacity` | `int` | — |
 | `dirname_length` | `@int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int wai_getExecutablePath ( char * out , int capacity , int * dirname_length )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -43,7 +45,7 @@ if (length > 0)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`wai_getExecutablePath`](../os.lm2#L5375):**
+**Форма вызова [`wai_getExecutablePath`](../os.lm2#L6644):**
 
 ```lm2
 os\path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
@@ -67,11 +69,13 @@ os\path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_le
 | `capacity` | `int` | — |
 | `dirname_length` | `@int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int wai_getModulePath ( char * out , int capacity , int * dirname_length )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -93,7 +97,7 @@ if (length > 0)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`wai_getModulePath`](../os.lm2#L5382):**
+**Форма вызова [`wai_getModulePath`](../os.lm2#L6651):**
 
 ```lm2
 os\path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)

@@ -13,7 +13,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFlac` | `@c.drflac` | [in] Decoder, который требуется закрыть. |
+| `pFlac` | `@drflac` | [in] Decoder, который требуется закрыть. |
 
 ```c
 DRFLAC_API void drflac_close ( drflac * pFlac )
@@ -38,9 +38,9 @@ drflac_open_file_with_metadata_w()
 drflac_open_memory()
 drflac_open_memory_with_metadata()
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drflac_close`](../audio.lm2#L1745):**
+**Форма вызова [`drflac_close`](../audio.lm2#L2156):**
 
 ```lm2
 audio\dr_flac\drflac_close(input_pFlac)
@@ -59,7 +59,7 @@ audio\dr_flac\drflac_close(input_pFlac)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
 
 ```c
 DRFLAC_API void drflac_free ( void * p , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -69,9 +69,9 @@ DRFLAC_API void drflac_free ( void * p , const drflac_allocation_callbacks * pAl
 
 Установите для pAllocationCallbacks тот же object, который был передан в drflac_open_*_and_read_pcm_frames_*(). . Если вы изначально передали NULL, передайте для этого NULL.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drflac_free`](../audio.lm2#L1610):**
+**Форма вызова [`drflac_free`](../audio.lm2#L2021):**
 
 ```lm2
 audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
@@ -89,9 +89,9 @@ audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `@c.drflac_cuesheet_track_iterator` | — |
-| `trackCount` | `c.drflac_uint32` | — |
-| `pTrackData` | `c.lmx_media_dr_flac_readonly_void_83c71ecff1` | — |
+| `pIter` | `@drflac_cuesheet_track_iterator` | — |
+| `trackCount` | `drflac_uint32` | — |
+| `pTrackData` | `const_void_ptr` | — |
 
 ```c
 DRFLAC_API void drflac_init_cuesheet_track_iterator ( drflac_cuesheet_track_iterator * pIter , drflac_uint32 trackCount , const void * pTrackData )
@@ -99,9 +99,9 @@ DRFLAC_API void drflac_init_cuesheet_track_iterator ( drflac_cuesheet_track_iter
 
 Инициализирует iterator дорожки таблицы меток. Это можно использовать для перебора дорожек таблицы меток в блоке метаданных CUESHEET.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drflac_init_cuesheet_track_iterator`](../audio.lm2#L1683):**
+**Форма вызова [`drflac_init_cuesheet_track_iterator`](../audio.lm2#L2036):**
 
 ```lm2
 audio\dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount input_pTrackData)
@@ -119,9 +119,9 @@ audio\dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `@c.drflac_vorbis_comment_iterator` | — |
-| `commentCount` | `c.drflac_uint32` | — |
-| `pComments` | `c.lmx_media_dr_flac_readonly_void_83c71ecff1` | — |
+| `pIter` | `@drflac_vorbis_comment_iterator` | — |
+| `commentCount` | `drflac_uint32` | — |
+| `pComments` | `const_void_ptr` | — |
 
 ```c
 DRFLAC_API void drflac_init_vorbis_comment_iterator ( drflac_vorbis_comment_iterator * pIter , drflac_uint32 commentCount , const void * pComments )
@@ -129,9 +129,9 @@ DRFLAC_API void drflac_init_vorbis_comment_iterator ( drflac_vorbis_comment_iter
 
 Инициализирует iterator комментариев vorbis. Это можно использовать для перебора комментариев vorbis в блоке метаданных VORBIS_COMMENT.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drflac_init_vorbis_comment_iterator`](../audio.lm2#L1712):**
+**Форма вызова [`drflac_init_vorbis_comment_iterator`](../audio.lm2#L2123):**
 
 ```lm2
 audio\dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount input_pComments)
@@ -149,8 +149,10 @@ audio\dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `@c.drflac_cuesheet_track_iterator` | — |
-| `pCuesheetTrack` | `@c.drflac_cuesheet_track` | — |
+| `pIter` | `@drflac_cuesheet_track_iterator` | — |
+| `pCuesheetTrack` | `@drflac_cuesheet_track` | — |
+
+**Тип результата LMX:** `drflac_bool32`.
 
 ```c
 DRFLAC_API drflac_bool32 drflac_next_cuesheet_track ( drflac_cuesheet_track_iterator * pIter , drflac_cuesheet_track * pCuesheetTrack )
@@ -158,9 +160,9 @@ DRFLAC_API drflac_bool32 drflac_next_cuesheet_track ( drflac_cuesheet_track_iter
 
 Переходит к следующей дорожке таблицы Cue в данном iterator. Если возвращается DRFLAC_FALSE, это означает, что комментариев больше нет.
 
-**Native result:** `drflac_bool32`.
+**Нативный результат:** `drflac_bool32`.
 
-**Форма вызова [`drflac_next_cuesheet_track`](../audio.lm2#L1697):**
+**Форма вызова [`drflac_next_cuesheet_track`](../audio.lm2#L2050):**
 
 ```lm2
 audio\dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
@@ -178,8 +180,10 @@ audio\dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIter` | `@c.drflac_vorbis_comment_iterator` | — |
-| `pCommentLengthOut` | `@c.drflac_uint32` | — |
+| `pIter` | `@drflac_vorbis_comment_iterator` | — |
+| `pCommentLengthOut` | `@drflac_uint32` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 DRFLAC_API const char * drflac_next_vorbis_comment ( drflac_vorbis_comment_iterator * pIter , drflac_uint32 * pCommentLengthOut )
@@ -187,9 +191,9 @@ DRFLAC_API const char * drflac_next_vorbis_comment ( drflac_vorbis_comment_itera
 
 Переходит к следующему комментарию vorbis в данном iterator. Если возвращается ноль, это означает, что комментариев больше нет. Возвращенная string не завершается нулем.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`drflac_next_vorbis_comment`](../audio.lm2#L1726):**
+**Форма вызова [`drflac_next_vorbis_comment`](../audio.lm2#L2137):**
 
 ```lm2
 audio\dr_flac\drflac_next_vorbis_comment(input_pIter input_pCommentLengthOut)
@@ -207,11 +211,13 @@ audio\dr_flac\drflac_next_vorbis_comment(input_pIter input_pCommentLengthOut)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `c.drflac_read_proc` | [in] Функция чтения данных из client. |
-| `onSeek` | `c.drflac_seek_proc` | [in] Функция перемещения read position в client data. |
-| `onTell` | `c.drflac_tell_proc` | [in] Функция запроса текущей read position client. |
+| `onRead` | `drflac_read_proc` | [in] Функция чтения данных из client. |
+| `onSeek` | `drflac_seek_proc` | [in] Функция перемещения read position в client data. |
+| `onTell` | `drflac_tell_proc` | [in] Функция запроса текущей read position client. |
 | `pUserData` | `@` | [in] Pointer на application data, передаваемые onRead и onSeek. |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | [in] Pointer на application callbacks управления memory allocations. |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | [in] Pointer на application callbacks управления memory allocations. |
+
+**Тип результата LMX:** `@drflac`.
 
 ```c
 DRFLAC_API drflac * drflac_open ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -255,9 +261,9 @@ drflac_open_memory()
 drflac_open_with_metadata()
 drflac_close()
 
-**Native result:** `drflac *`.
+**Нативный результат:** `drflac *`.
 
-**Форма вызова [`drflac_open`](../audio.lm2#L1314):**
+**Форма вызова [`drflac_open`](../audio.lm2#L1935):**
 
 ```lm2
 audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
@@ -275,14 +281,16 @@ audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `c.drflac_read_proc` | — |
-| `onSeek` | `c.drflac_seek_proc` | — |
-| `onTell` | `c.drflac_tell_proc` | — |
+| `onRead` | `drflac_read_proc` | — |
+| `onSeek` | `drflac_seek_proc` | — |
+| `onTell` | `drflac_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
+| `channels` | `@uint` | — |
+| `sampleRate` | `@uint` | — |
+| `totalPCMFrameCount` | `@drflac_uint64` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@float`.
 
 ```c
 DRFLAC_API float * drflac_open_and_read_pcm_frames_f32 ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -290,9 +298,9 @@ DRFLAC_API float * drflac_open_and_read_pcm_frames_f32 ( drflac_read_proc onRead
 
 То же, что и drflac_open_and_read_pcm_frames_s32(), за исключением того, что возвращает 32-битные выборки с плавающей запятой.
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`drflac_open_and_read_pcm_frames_f32`](../audio.lm2#L1388):**
+**Форма вызова [`drflac_open_and_read_pcm_frames_f32`](../audio.lm2#L2009):**
 
 ```lm2
 audio\dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -310,14 +318,16 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `c.drflac_read_proc` | — |
-| `onSeek` | `c.drflac_seek_proc` | — |
-| `onTell` | `c.drflac_tell_proc` | — |
+| `onRead` | `drflac_read_proc` | — |
+| `onSeek` | `drflac_seek_proc` | — |
+| `onTell` | `drflac_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
+| `channels` | `@uint` | — |
+| `sampleRate` | `@uint` | — |
+| `totalPCMFrameCount` | `@drflac_uint64` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drflac_int16`.
 
 ```c
 DRFLAC_API drflac_int16 * drflac_open_and_read_pcm_frames_s16 ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -325,9 +335,9 @@ DRFLAC_API drflac_int16 * drflac_open_and_read_pcm_frames_s16 ( drflac_read_proc
 
 То же, что и drflac_open_and_read_pcm_frames_s32(), за исключением того, что возвращает integer со знаком 16-bit.
 
-**Native result:** `drflac_int16 *`.
+**Нативный результат:** `drflac_int16 *`.
 
-**Форма вызова [`drflac_open_and_read_pcm_frames_s16`](../audio.lm2#L1364):**
+**Форма вызова [`drflac_open_and_read_pcm_frames_s16`](../audio.lm2#L1960):**
 
 ```lm2
 audio\dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -345,14 +355,16 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `c.drflac_read_proc` | — |
-| `onSeek` | `c.drflac_seek_proc` | — |
-| `onTell` | `c.drflac_tell_proc` | — |
+| `onRead` | `drflac_read_proc` | — |
+| `onSeek` | `drflac_seek_proc` | — |
+| `onTell` | `drflac_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
+| `channels` | `@uint` | — |
+| `sampleRate` | `@uint` | — |
+| `totalPCMFrameCount` | `@drflac_uint64` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drflac_int32`.
 
 ```c
 DRFLAC_API drflac_int32 * drflac_open_and_read_pcm_frames_s32 ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -366,9 +378,9 @@ DRFLAC_API drflac_int32 * drflac_open_and_read_pcm_frames_s32 ( drflac_read_proc
 
 Не вызывайте эту function для stream широковещательного type (например, stream интернет-радио и т. д.).
 
-**Native result:** `drflac_int32 *`.
+**Нативный результат:** `drflac_int32 *`.
 
-**Форма вызова [`drflac_open_and_read_pcm_frames_s32`](../audio.lm2#L1340):**
+**Форма вызова [`drflac_open_and_read_pcm_frames_s32`](../audio.lm2#L1985):**
 
 ```lm2
 audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -386,8 +398,10 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFileName` | `c.lmx_media_dr_flac_readonly_char_53e4f8d975` | [in] Путь открываемого file: абсолютный либо относительно current directory. |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | [in] Pointer на application callbacks управления memory allocations. |
+| `pFileName` | `const_char_ptr` | [in] Путь открываемого file: абсолютный либо относительно current directory. |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | [in] Pointer на application callbacks управления memory allocations. |
+
+**Тип результата LMX:** `@drflac`.
 
 ```c
 DRFLAC_API drflac * drflac_open_file ( const char * pFileName , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -415,9 +429,9 @@ return value
 drflac_open()
 drflac_close()
 
-**Native result:** `drflac *`.
+**Нативный результат:** `drflac *`.
 
-**Форма вызова [`drflac_open_file`](../audio.lm2#L1419):**
+**Форма вызова [`drflac_open_file`](../audio.lm2#L1664):**
 
 ```lm2
 audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
@@ -435,11 +449,13 @@ audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_media_dr_flac_readonly_char_53e4f8d975` | — |
-| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
+| `filename` | `const_char_ptr` | — |
+| `channels` | `@uint` | — |
+| `sampleRate` | `@uint` | — |
+| `totalPCMFrameCount` | `@drflac_uint64` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@float`.
 
 ```c
 DRFLAC_API float * drflac_open_file_and_read_pcm_frames_f32 ( const char * filename , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -447,9 +463,9 @@ DRFLAC_API float * drflac_open_file_and_read_pcm_frames_f32 ( const char * filen
 
 То же, что и drflac_open_file_and_read_pcm_frames_s32(), за исключением того, что возвращает 32-битные выборки с плавающей запятой.
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`drflac_open_file_and_read_pcm_frames_f32`](../audio.lm2#L1474):**
+**Форма вызова [`drflac_open_file_and_read_pcm_frames_f32`](../audio.lm2#L1719):**
 
 ```lm2
 audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -467,11 +483,13 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_chan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_media_dr_flac_readonly_char_53e4f8d975` | — |
-| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
+| `filename` | `const_char_ptr` | — |
+| `channels` | `@uint` | — |
+| `sampleRate` | `@uint` | — |
+| `totalPCMFrameCount` | `@drflac_uint64` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drflac_int16`.
 
 ```c
 DRFLAC_API drflac_int16 * drflac_open_file_and_read_pcm_frames_s16 ( const char * filename , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -479,9 +497,9 @@ DRFLAC_API drflac_int16 * drflac_open_file_and_read_pcm_frames_s16 ( const char 
 
 То же, что и drflac_open_file_and_read_pcm_frames_s32(), за исключением того, что возвращает integer со знаком 16-bit.
 
-**Native result:** `drflac_int16 *`.
+**Нативный результат:** `drflac_int16 *`.
 
-**Форма вызова [`drflac_open_file_and_read_pcm_frames_s16`](../audio.lm2#L1438):**
+**Форма вызова [`drflac_open_file_and_read_pcm_frames_s16`](../audio.lm2#L1683):**
 
 ```lm2
 audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -499,11 +517,13 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_chan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_media_dr_flac_readonly_char_53e4f8d975` | — |
-| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
+| `filename` | `const_char_ptr` | — |
+| `channels` | `@uint` | — |
+| `sampleRate` | `@uint` | — |
+| `totalPCMFrameCount` | `@drflac_uint64` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drflac_int32`.
 
 ```c
 DRFLAC_API drflac_int32 * drflac_open_file_and_read_pcm_frames_s32 ( const char * filename , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -511,9 +531,9 @@ DRFLAC_API drflac_int32 * drflac_open_file_and_read_pcm_frames_s32 ( const char 
 
 То же, что drflac_open_and_read_pcm_frames_s32(), но открывает декодер из файла.
 
-**Native result:** `drflac_int32 *`.
+**Нативный результат:** `drflac_int32 *`.
 
-**Форма вызова [`drflac_open_file_and_read_pcm_frames_s32`](../audio.lm2#L1456):**
+**Форма вызова [`drflac_open_file_and_read_pcm_frames_s32`](../audio.lm2#L1701):**
 
 ```lm2
 audio\dr_flac\drflac_open_file_and_read_pcm_frames_s32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -531,16 +551,18 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_s32(input_filename input_chan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFileName` | `c.lmx_media_dr_flac_readonly_wchar_t_178d570dfd` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
+| `pFileName` | `const_wchar_t_ptr` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drflac`.
 
 ```c
 DRFLAC_API drflac * drflac_open_file_w ( const wchar_t * pFileName , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drflac *`.
+**Нативный результат:** `drflac *`.
 
-**Форма вызова [`drflac_open_file_w`](../audio.lm2#L1598):**
+**Форма вызова [`drflac_open_file_w`](../audio.lm2#L1845):**
 
 ```lm2
 audio\dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
@@ -560,10 +582,12 @@ audio\dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFileName` | `c.lmx_media_dr_flac_readonly_char_53e4f8d975` | [in] Путь открываемого file: абсолютный либо относительно current directory. |
-| `onMeta` | `c.drflac_meta_proc` | [in] Callback, вызываемый для каждого metadata block. |
+| `pFileName` | `const_char_ptr` | [in] Путь открываемого file: абсолютный либо относительно current directory. |
+| `onMeta` | `drflac_meta_proc` | [in] Callback, вызываемый для каждого metadata block. |
 | `pUserData` | `@` | [in] Pointer на user data, передаваемые metadata callback. |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | [in] Pointer на application callbacks управления memory allocations. |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | [in] Pointer на application callbacks управления memory allocations. |
+
+**Тип результата LMX:** `@drflac`.
 
 ```c
 DRFLAC_API drflac * drflac_open_file_with_metadata ( const char * pFileName , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -594,9 +618,9 @@ A pointer на определенные приложением callback для �
 drflac_open()
 drflac_close()
 
-**Native result:** `drflac *`.
+**Нативный результат:** `drflac *`.
 
-**Форма вызова [`drflac_open_file_with_metadata`](../audio.lm2#L1406):**
+**Форма вызова [`drflac_open_file_with_metadata`](../audio.lm2#L1649):**
 
 ```lm2
 audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
@@ -614,18 +638,20 @@ audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFileName` | `c.lmx_media_dr_flac_readonly_wchar_t_178d570dfd` | — |
-| `onMeta` | `c.drflac_meta_proc` | — |
+| `pFileName` | `const_wchar_t_ptr` | — |
+| `onMeta` | `drflac_meta_proc` | — |
 | `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drflac`.
 
 ```c
 DRFLAC_API drflac * drflac_open_file_with_metadata_w ( const wchar_t * pFileName , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drflac *`.
+**Нативный результат:** `drflac *`.
 
-**Форма вызова [`drflac_open_file_with_metadata_w`](../audio.lm2#L1586):**
+**Форма вызова [`drflac_open_file_with_metadata_w`](../audio.lm2#L1833):**
 
 ```lm2
 audio\dr_flac\drflac_open_file_with_metadata_w(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
@@ -645,9 +671,11 @@ audio\dr_flac\drflac_open_file_with_metadata_w(input_pFileName input_onMeta inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pData` | `c.lmx_media_dr_flac_readonly_void_83c71ecff1` | [in] Pointer на raw encoded FLAC data. |
+| `pData` | `const_void_ptr` | [in] Pointer на raw encoded FLAC data. |
 | `dataSize` | `size_t` | [in] Размер data, в байтах. |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | [in] Pointer на application callbacks управления memory allocations. |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | [in] Pointer на application callbacks управления memory allocations. |
+
+**Тип результата LMX:** `@drflac`.
 
 ```c
 DRFLAC_API drflac * drflac_open_memory ( const void * pData , size_t dataSize , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -675,9 +703,9 @@ return value
 -------- drflac_open()
 drflac_close()
 
-**Native result:** `drflac *`.
+**Нативный результат:** `drflac *`.
 
-**Форма вызова [`drflac_open_memory`](../audio.lm2#L1509):**
+**Форма вызова [`drflac_open_memory`](../audio.lm2#L1756):**
 
 ```lm2
 audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCallbacks)
@@ -695,12 +723,14 @@ audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCal
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_dr_flac_readonly_void_83c71ecff1` | — |
+| `data` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
+| `channels` | `@uint` | — |
+| `sampleRate` | `@uint` | — |
+| `totalPCMFrameCount` | `@drflac_uint64` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@float`.
 
 ```c
 DRFLAC_API float * drflac_open_memory_and_read_pcm_frames_f32 ( const void * data , size_t dataSize , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -708,9 +738,9 @@ DRFLAC_API float * drflac_open_memory_and_read_pcm_frames_f32 ( const void * dat
 
 То же, что и drflac_open_memory_and_read_pcm_frames_s32(), за исключением того, что возвращает 32-битные выборки с плавающей запятой.
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`drflac_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L1570):**
+**Форма вызова [`drflac_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L1817):**
 
 ```lm2
 audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -728,12 +758,14 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_dr_flac_readonly_void_83c71ecff1` | — |
+| `data` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
+| `channels` | `@uint` | — |
+| `sampleRate` | `@uint` | — |
+| `totalPCMFrameCount` | `@drflac_uint64` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drflac_int16`.
 
 ```c
 DRFLAC_API drflac_int16 * drflac_open_memory_and_read_pcm_frames_s16 ( const void * data , size_t dataSize , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -741,9 +773,9 @@ DRFLAC_API drflac_int16 * drflac_open_memory_and_read_pcm_frames_s16 ( const voi
 
 То же, что и drflac_open_memory_and_read_pcm_frames_s32(), за исключением того, что возвращает integer со знаком 16-bit.
 
-**Native result:** `drflac_int16 *`.
+**Нативный результат:** `drflac_int16 *`.
 
-**Форма вызова [`drflac_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L1530):**
+**Форма вызова [`drflac_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L1777):**
 
 ```lm2
 audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -761,12 +793,14 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_dr_flac_readonly_void_83c71ecff1` | — |
+| `data` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
-| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
+| `channels` | `@uint` | — |
+| `sampleRate` | `@uint` | — |
+| `totalPCMFrameCount` | `@drflac_uint64` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drflac_int32`.
 
 ```c
 DRFLAC_API drflac_int32 * drflac_open_memory_and_read_pcm_frames_s32 ( const void * data , size_t dataSize , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -774,9 +808,9 @@ DRFLAC_API drflac_int32 * drflac_open_memory_and_read_pcm_frames_s32 ( const voi
 
 То же, что drflac_open_and_read_pcm_frames_s32(), но открывает декодер из блока memory.
 
-**Native result:** `drflac_int32 *`.
+**Нативный результат:** `drflac_int32 *`.
 
-**Форма вызова [`drflac_open_memory_and_read_pcm_frames_s32`](../audio.lm2#L1550):**
+**Форма вызова [`drflac_open_memory_and_read_pcm_frames_s32`](../audio.lm2#L1797):**
 
 ```lm2
 audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -794,11 +828,13 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s32(input_data input_dataSi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pData` | `c.lmx_media_dr_flac_readonly_void_83c71ecff1` | [in] Pointer на raw encoded FLAC data. |
+| `pData` | `const_void_ptr` | [in] Pointer на raw encoded FLAC data. |
 | `dataSize` | `size_t` | [in] Размер data, в байтах. |
-| `onMeta` | `c.drflac_meta_proc` | [in] Callback, вызываемый для каждого metadata block. |
+| `onMeta` | `drflac_meta_proc` | [in] Callback, вызываемый для каждого metadata block. |
 | `pUserData` | `@` | [in] Pointer на user data, передаваемые metadata callback. |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | [in] Pointer на application callbacks управления memory allocations. |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | [in] Pointer на application callbacks управления memory allocations. |
+
+**Тип результата LMX:** `@drflac`.
 
 ```c
 DRFLAC_API drflac * drflac_open_memory_with_metadata ( const void * pData , size_t dataSize , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -830,9 +866,9 @@ A pointer на определенные приложением callback для �
 drflac_open()
 drflac_close()
 
-**Native result:** `drflac *`.
+**Нативный результат:** `drflac *`.
 
-**Форма вызова [`drflac_open_memory_with_metadata`](../audio.lm2#L1494):**
+**Форма вызова [`drflac_open_memory_with_metadata`](../audio.lm2#L1740):**
 
 ```lm2
 audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_onMeta input_pUserData input_pAllocationCallbacks)
@@ -850,12 +886,14 @@ audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `c.drflac_read_proc` | [in] Функция чтения данных из client. |
-| `onSeek` | `c.drflac_seek_proc` | [in] Функция перемещения read position в client data. |
-| `onTell` | `c.drflac_tell_proc` | [in] Функция запроса текущей read position client. |
-| `container` | `c.drflac_container` | [in] Вид encapsulation FLAC stream: standard FLAC или Ogg. |
+| `onRead` | `drflac_read_proc` | [in] Функция чтения данных из client. |
+| `onSeek` | `drflac_seek_proc` | [in] Функция перемещения read position в client data. |
+| `onTell` | `drflac_tell_proc` | [in] Функция запроса текущей read position client. |
+| `container` | `drflac_container` | [in] Вид encapsulation FLAC stream: standard FLAC или Ogg. |
 | `pUserData` | `@` | [in] Pointer на application data, передаваемые onRead и onSeek. |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | [in] Pointer на application callbacks управления memory allocations. |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | [in] Pointer на application callbacks управления memory allocations. |
+
+**Тип результата LMX:** `@drflac`.
 
 ```c
 DRFLAC_API drflac * drflac_open_relaxed ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , drflac_container container , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -891,9 +929,9 @@ return value
 
 Используйте `drflac_open_with_metadata_relaxed()`, если вам нужен доступ к метаданным.
 
-**Native result:** `drflac *`.
+**Нативный результат:** `drflac *`.
 
-**Форма вызова [`drflac_open_relaxed`](../audio.lm2#L1295):**
+**Форма вызова [`drflac_open_relaxed`](../audio.lm2#L1868):**
 
 ```lm2
 audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_container input_pUserData input_pAllocationCallbacks)
@@ -911,12 +949,14 @@ audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `c.drflac_read_proc` | [in] Функция чтения данных из client. |
-| `onSeek` | `c.drflac_seek_proc` | [in] Функция перемещения read position в client data. |
-| `onTell` | `c.drflac_tell_proc` | [in] Функция запроса текущей read position client. |
-| `onMeta` | `c.drflac_meta_proc` | [in] Функция, вызываемая для каждого metadata block. |
+| `onRead` | `drflac_read_proc` | [in] Функция чтения данных из client. |
+| `onSeek` | `drflac_seek_proc` | [in] Функция перемещения read position в client data. |
+| `onTell` | `drflac_tell_proc` | [in] Функция запроса текущей read position client. |
+| `onMeta` | `drflac_meta_proc` | [in] Функция, вызываемая для каждого metadata block. |
 | `pUserData` | `@` | [in] Pointer на application data, передаваемые onRead, onSeek и onMeta. |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | [in] Pointer на application callbacks управления memory allocations. |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | [in] Pointer на application callbacks управления memory allocations. |
+
+**Тип результата LMX:** `@drflac`.
 
 ```c
 DRFLAC_API drflac * drflac_open_with_metadata ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -964,9 +1004,9 @@ drflac_open_memory_with_metadata()
 drflac_open()
 drflac_close()
 
-**Native result:** `drflac *`.
+**Нативный результат:** `drflac *`.
 
-**Форма вызова [`drflac_open_with_metadata`](../audio.lm2#L1274):**
+**Форма вызова [`drflac_open_with_metadata`](../audio.lm2#L1891):**
 
 ```lm2
 audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
@@ -984,13 +1024,15 @@ audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `c.drflac_read_proc` | — |
-| `onSeek` | `c.drflac_seek_proc` | — |
-| `onTell` | `c.drflac_tell_proc` | — |
-| `onMeta` | `c.drflac_meta_proc` | — |
-| `container` | `c.drflac_container` | — |
+| `onRead` | `drflac_read_proc` | — |
+| `onSeek` | `drflac_seek_proc` | — |
+| `onTell` | `drflac_tell_proc` | — |
+| `onMeta` | `drflac_meta_proc` | — |
+| `container` | `drflac_container` | — |
 | `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
+| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drflac`.
 
 ```c
 DRFLAC_API drflac * drflac_open_with_metadata_relaxed ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , drflac_meta_proc onMeta , drflac_container container , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -1002,9 +1044,9 @@ DRFLAC_API drflac * drflac_open_with_metadata_relaxed ( drflac_read_proc onRead 
 -------- drflac_open_with_metadata()
 drflac_open_relaxed()
 
-**Native result:** `drflac *`.
+**Нативный результат:** `drflac *`.
 
-**Форма вызова [`drflac_open_with_metadata_relaxed`](../audio.lm2#L1253):**
+**Форма вызова [`drflac_open_with_metadata_relaxed`](../audio.lm2#L1915):**
 
 ```lm2
 audio\dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_onTell input_onMeta input_container input_pUserData input_pAllocationCallbacks)
@@ -1022,9 +1064,11 @@ audio\dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFlac` | `@c.drflac` | [in] Decoder. |
-| `framesToRead` | `c.drflac_uint64` | [in] Число PCM frames, которые требуется прочитать. |
+| `pFlac` | `@drflac` | [in] Decoder. |
+| `framesToRead` | `drflac_uint64` | [in] Число PCM frames, которые требуется прочитать. |
 | `pBufferOut` | `@float` | [out] Pointer на buffer для decoded samples. |
+
+**Тип результата LMX:** `drflac_uint64`.
 
 ```c
 DRFLAC_API drflac_uint64 drflac_read_pcm_frames_f32 ( drflac * pFlac , drflac_uint64 framesToRead , float * pBufferOut )
@@ -1049,9 +1093,9 @@ return value
 
 Обратите внимание, что это следует считать потерей из-за того, что числа с плавающей запятой не могут точно представлять все возможные числа.
 
-**Native result:** `drflac_uint64`.
+**Нативный результат:** `drflac_uint64`.
 
-**Форма вызова [`drflac_read_pcm_frames_f32`](../audio.lm2#L1668):**
+**Форма вызова [`drflac_read_pcm_frames_f32`](../audio.lm2#L2108):**
 
 ```lm2
 audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pBufferOut)
@@ -1069,9 +1113,11 @@ audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pB
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFlac` | `@c.drflac` | [in] Decoder. |
-| `framesToRead` | `c.drflac_uint64` | [in] Число PCM frames, которые требуется прочитать. |
-| `pBufferOut` | `@c.drflac_int16` | [out] Pointer на buffer для decoded samples. |
+| `pFlac` | `@drflac` | [in] Decoder. |
+| `framesToRead` | `drflac_uint64` | [in] Число PCM frames, которые требуется прочитать. |
+| `pBufferOut` | `@drflac_int16` | [out] Pointer на buffer для decoded samples. |
+
+**Тип результата LMX:** `drflac_uint64`.
 
 ```c
 DRFLAC_API drflac_uint64 drflac_read_pcm_frames_s16 ( drflac * pFlac , drflac_uint64 framesToRead , drflac_int16 * pBufferOut )
@@ -1096,9 +1142,9 @@ return value
 
 Обратите внимание, что это приводит к потерям для stream, где количество bit на выборку превышает 16.
 
-**Native result:** `drflac_uint64`.
+**Нативный результат:** `drflac_uint64`.
 
-**Форма вызова [`drflac_read_pcm_frames_s16`](../audio.lm2#L1638):**
+**Форма вызова [`drflac_read_pcm_frames_s16`](../audio.lm2#L2078):**
 
 ```lm2
 audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pBufferOut)
@@ -1116,9 +1162,11 @@ audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pB
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFlac` | `@c.drflac` | [in] Decoder. |
-| `framesToRead` | `c.drflac_uint64` | [in] Число PCM frames, которые требуется прочитать. |
-| `pBufferOut` | `@c.drflac_int32` | [out] Pointer на buffer для decoded samples. |
+| `pFlac` | `@drflac` | [in] Decoder. |
+| `framesToRead` | `drflac_uint64` | [in] Число PCM frames, которые требуется прочитать. |
+| `pBufferOut` | `@drflac_int32` | [out] Pointer на buffer для decoded samples. |
+
+**Тип результата LMX:** `drflac_uint64`.
 
 ```c
 DRFLAC_API drflac_uint64 drflac_read_pcm_frames_s32 ( drflac * pFlac , drflac_uint64 framesToRead , drflac_int32 * pBufferOut )
@@ -1141,9 +1189,9 @@ return value
 Примечания
 ------- pBufferOut может иметь значение null, в этом случае вызов будет действовать как поиск, а return value будет количество искомых frame.
 
-**Native result:** `drflac_uint64`.
+**Нативный результат:** `drflac_uint64`.
 
-**Форма вызова [`drflac_read_pcm_frames_s32`](../audio.lm2#L1653):**
+**Форма вызова [`drflac_read_pcm_frames_s32`](../audio.lm2#L2093):**
 
 ```lm2
 audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pBufferOut)
@@ -1161,8 +1209,10 @@ audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pB
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFlac` | `@c.drflac` | [in] Decoder. |
-| `pcmFrameIndex` | `c.drflac_uint64` | [in] Index PCM frame, к которому требуется перейти; условия указаны в source notes. |
+| `pFlac` | `@drflac` | [in] Decoder. |
+| `pcmFrameIndex` | `drflac_uint64` | [in] Index PCM frame, к которому требуется перейти; условия указаны в source notes. |
+
+**Тип результата LMX:** `drflac_bool32`.
 
 ```c
 DRFLAC_API drflac_bool32 drflac_seek_to_pcm_frame ( drflac * pFlac , drflac_uint64 pcmFrameIndex )
@@ -1180,9 +1230,9 @@ index frame PCM, который необходимо найти. См. прим�
 return value
 ------------- `DRFLAC_TRUE` в случае успеха; `DRFLAC_FALSE` иначе.
 
-**Native result:** `drflac_bool32`.
+**Нативный результат:** `drflac_bool32`.
 
-**Форма вызова [`drflac_seek_to_pcm_frame`](../audio.lm2#L1623):**
+**Форма вызова [`drflac_seek_to_pcm_frame`](../audio.lm2#L2063):**
 
 ```lm2
 audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
@@ -1200,17 +1250,17 @@ audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMajor` | `@c.drflac_uint32` | — |
-| `pMinor` | `@c.drflac_uint32` | — |
-| `pRevision` | `@c.drflac_uint32` | — |
+| `pMajor` | `@drflac_uint32` | — |
+| `pMinor` | `@drflac_uint32` | — |
+| `pRevision` | `@drflac_uint32` | — |
 
 ```c
 DRFLAC_API void drflac_version ( drflac_uint32 * pMajor , drflac_uint32 * pMinor , drflac_uint32 * pRevision )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drflac_version`](../audio.lm2#L1758):**
+**Форма вызова [`drflac_version`](../audio.lm2#L2169):**
 
 ```lm2
 audio\dr_flac\drflac_version(input_pMajor input_pMinor input_pRevision)
@@ -1230,13 +1280,15 @@ audio\dr_flac\drflac_version(input_pMajor input_pMinor input_pRevision)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 DRFLAC_API const char * drflac_version_string ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`drflac_version_string`](../audio.lm2#L1735):**
+**Форма вызова [`drflac_version_string`](../audio.lm2#L2146):**
 
 ```lm2
 audio\dr_flac\drflac_version_string()

@@ -10,8 +10,8 @@ Group: `image\sprite`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_aseprite | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67680) | Load Aseprite animation documents into an owned ase_t containing frames, layers and pixel data. |
-| cute_spritebatch | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67722) | Texture atlas bookkeeping and sprite batching through host-supplied texture and submission callbacks. |
+| cute_aseprite | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L76700) | Load Aseprite animation documents into an owned ase_t containing frames, layers and pixel data. |
+| cute_spritebatch | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L76752) | Texture atlas bookkeeping and sprite batching through host-supplied texture and submission callbacks. |
 
 ## Contents
 
@@ -31,11 +31,11 @@ An atlas packs several images into one texture. Register a premade atlas when av
 | `texture_id`, `w`, `h` | Existing atlas texture ID and dimensions. |
 | `sprites`, `sprite_count` | Atlas sprite descriptions and their count. |
 
-- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L67793)
+- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L76863)
 
   Registers a premade atlas into the sprite batcher. This function is provided here mostly for convenience. Sometimes you may already have a pre-created atlas and want a simple way to draw all sprites through spritebatch.
 
-  **Call shape [`spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L67793):**
+  **Call shape [`spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L76863):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
@@ -61,9 +61,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 | `generate_texture_callback`, `delete_texture_callback`, `get_pixels_callback`, `batch_callback`, `sprites_sorter_callback`, `udata` | Callbacks for texture creation/release, pixel access, batch output and sorting; udata carries application data. |
 | `aseprite`, `memory`, `size`, `path`, `mem_ctx` | Aseprite document, memory/file source and allocation context. |
 
-- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L67713)
+- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L76743)
 
-  **Call shape [`cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L67713):**
+  **Call shape [`cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L76743):**
 
   ```lm2
   image\sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
@@ -75,9 +75,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.md#method-capi_eb71cc28916198ee).
 
-- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L67690)
+- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L76720)
 
-  **Call shape [`cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L67690):**
+  **Call shape [`cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L76720):**
 
   ```lm2
   image\sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx)
@@ -89,9 +89,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.md#method-capi_b2567857a78fadec).
 
-- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L67704)
+- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L76734)
 
-  **Call shape [`cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L67704):**
+  **Call shape [`cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L76734):**
 
   ```lm2
   image\sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_size input_mem_ctx)
@@ -103,11 +103,11 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.md#method-capi_99b452c5565428c3).
 
-- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L67882)
+- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L76952)
 
   Clears buffers from `spritebatch_flush` in case you need to bail on rendering for any reason, such as working with deferred contexts.
 
-  **Call shape [`spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L67882):**
+  **Call shape [`spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L76952):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
@@ -119,11 +119,11 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_4ed153e8708e1d06).
 
-- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L67863)
+- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L76933)
 
   All textures created so far by `spritebatch_flush` will be considered as candidates for creating new internal texture atlases. Internal texture atlases compress images together inside of one texture to dramatically reduce draw calls. When an atlas is created, the most recently used `image_id` instances are prioritized, to ensure atlases are filled with images all drawn at the same time. As some textures cease to draw on screen, they "decay" over time. Once enough images in an atlas decay, the atlas is removed, and any "live" images in the atlas are used to create new atlases. Can be called every 1/N times `spritebatch_flush` is called.
 
-  **Call shape [`spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L67863):**
+  **Call shape [`spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L76933):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
@@ -135,11 +135,11 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_fecf3aa8bb805184).
 
-- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L67753)
+- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L76823)
 
   If a match for `image_id` is found, the texture id and uv coordinates are looked up and returned as a sprite instance. This is sometimes useful to render sprites through an external mechanism, such as Dear ImGui. The return result will be valid until the next call to `spritebatch_defrag`.
 
-  **Call shape [`spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L67753):**
+  **Call shape [`spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L76823):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
@@ -151,11 +151,11 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_2192b2a42c554c8c).
 
-- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L67872)
+- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L76942)
 
   Sorts the internal sprites and flushes the buffer built by `spritebatch_push`. Will call the `submit_batch_fn` function for each batch of sprites and return them as an array. Any `image_id` within the `spritebatch_push` buffer that do not yet have a texture handle will request pixels from the image via `get_pixels_fn` and request a texture handle via `generate_texture_handle_fn`. Returns the number of batches created and submitted.
 
-  **Call shape [`spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L67872):**
+  **Call shape [`spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L76942):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_flush(input_sb)
@@ -167,9 +167,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_edf027e54d5ea7ce).
 
-- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L67819)
+- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L76877)
 
-  **Call shape [`spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L67819):**
+  **Call shape [`spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L76877):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
@@ -181,11 +181,11 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_a71dca423fcf2f97).
 
-- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L67734)
+- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L76804)
 
   Useful for re-uploading pixels to the GPU. Invalidates the internal cache for a specific sprite. If this sprite resides in a texture atlas the entire atlas is recompiled. If the sprite resides in the lonely buffer only the individual texture gets recreated. You may want to beef up `lonely_buffer_count_till_flush` in the config `spritebatch_config_t` if you want to invalidate sprites often -- this can help prevent constantly invalidating internal atlases and recompiling them, and instead get your dynamic textures into the lonely buffer.
 
-  **Call shape [`spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L67734):**
+  **Call shape [`spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L76804):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
@@ -197,11 +197,11 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_65f09563ddaca1b9).
 
-- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L67771)
+- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L76841)
 
   Ensures the image associated with your unique `image_id` is loaded up into spritebatch. This function pretends to draw a sprite referencing `image_id` but doesn't actually do any drawing at all. Use this function as an optimization to pre-load images you know will be drawn very soon, e.g. prefetch all ten images within a single animation just as it starts playing.
 
-  **Call shape [`spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L67771):**
+  **Call shape [`spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L76841):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
@@ -213,11 +213,11 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_30fa220f414eded9).
 
-- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L67805)
+- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L76910)
 
   Pushes a sprite onto an internal buffer. Does no other logic.
 
-  **Call shape [`spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L67805):**
+  **Call shape [`spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L76910):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
@@ -229,11 +229,11 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_91dda54fc45d72ef).
 
-- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L67840)
+- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L76898)
 
   Sets all function pointers originally defined in the `config` struct when calling `spritebatch_init`. Useful if DLL's are reloaded, or swapped, etc.
 
-  **Call shape [`spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L67840):**
+  **Call shape [`spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L76898):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
@@ -245,11 +245,11 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_a4cd6d1af5ae1d8f).
 
-- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L67850)
+- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L76920)
 
   Initializes a set of good default paramaters. The users must still set the four callbacks inside of `config`.
 
-  **Call shape [`spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L67850):**
+  **Call shape [`spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L76920):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
@@ -261,9 +261,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_ae053d8d071335f5).
 
-- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L67887)
+- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L76957)
 
-  **Call shape [`spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L67887):**
+  **Call shape [`spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L76957):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_term(input_sb)
@@ -275,11 +275,11 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_5465e17ef7c86d30).
 
-- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L67893)
+- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L76963)
 
   Increments internal timestamps on all textures, for use in `spritebatch_defrag`.
 
-  **Call shape [`spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L67893):**
+  **Call shape [`spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L76963):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_tick(input_sb)
@@ -301,9 +301,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_bundles_extra_cute_aseprite_readonly_char_c40be75f2c: path
+        const_char_ptr: path
         @: mem_ctx
-        return: @c.ase_t
+        return: @image\sprite\cute_aseprite\ase_t
         run:
             return: image\sprite\cute_aseprite_load_from_file(path mem_ctx)
 ```
@@ -321,7 +321,7 @@ Conditions of this example:
 
 The check expects the native result: `NULL`.
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2#L65)
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2#L66)
 
 Test execution status: `NOT_RUN`.
 
@@ -335,7 +335,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.spritebatch_t: sb
+        @image\sprite\cute_spritebatch\spritebatch_t: sb
         return: int
         run:
             return: image\sprite\spritebatch_flush(sb)
@@ -359,6 +359,6 @@ The check observes the result and output data:
 | --- | --- |
 | Read the actual number of batch_callback invocations during this operation. | `0` |
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2#L70)
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2#L71)
 
 Test execution status: `NOT_RUN`.

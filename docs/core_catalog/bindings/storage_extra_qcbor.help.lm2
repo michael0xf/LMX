@@ -4,6 +4,7 @@ C99Help_storage_extra_qcbor:
     []char: component "storage_extra:qcbor"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/storage_extra_qcbor.lmx"
     []char: methodGuide "help/storage_extra_qcbor.md#method-capi_d5ae757195ca7bc1"
     Brief:
@@ -13,8 +14,8 @@ C99Help_storage_extra_qcbor:
         []char: nativeSymbol "QCBORDecode_GetNthTag"
         []char: cDeclaration "uint64_t QCBORDecode_GetNthTag ( QCBORDecodeContext * pCtx , const QCBORItem * pItem , uint32_t uIndex )"
         []char: nativeResult "uint64_t"
-        []char: resultModel "c.uint64_t"
-        []char: adapterResult "c.uint64_t"
+        []char: resultModel "uint64_t"
+        []char: adapterResult "uint64_t"
         []char: version "1.7.0 header/CMake version at pinned snapshot"
         []char: license "BSD-3-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -50,10 +51,10 @@ C99Help_storage_extra_qcbor:
     ---
     Examples:
         usage:
-            @c.QCBORDecodeContext: pCtx
-            c.lmx_storage_extra_qcbor_readonly_QCBORItem_ce5ac15546: pItem
-            c.uint32_t: uIndex
-            return: c.uint64_t
+            @document\binary\qcbor\QCBORDecodeContext: pCtx
+            @document\binary\qcbor\const_QCBORItem: pItem
+            uint32_t: uIndex
+            return: uint64_t
             run:
                 return: document\binary\QCBORDecode_GetNthTag(pCtx pItem uIndex)
     ---
@@ -65,15 +66,15 @@ C99Help_storage_extra_qcbor:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Decode CBOR bytes D9 03 E8 01 and recover tag number 1000 from the integer item 1."
         behavior:
-            @c.QCBORDecodeContext: pCtx
-            c.lmx_storage_extra_qcbor_readonly_QCBORItem_ce5ac15546: pItem
-            c.uint32_t: uIndex
+            @document\binary\qcbor\QCBORDecodeContext: pCtx
+            @document\binary\qcbor\const_QCBORItem: pItem
+            uint32_t: uIndex
             return: int
             check:
-                @c.QCBORDecodeContext: input00_00 pCtx
-                c.lmx_storage_extra_qcbor_readonly_QCBORItem_ce5ac15546: input00_01 pItem
-                c.uint32_t: input00_02 uIndex
-                c.uint64_t: actual00 C99Help_storage_extra_qcbor\Examples\usage\run(input00_00 input00_01 input00_02)
+                @document\binary\qcbor\QCBORDecodeContext: input00_00 pCtx
+                @document\binary\qcbor\const_QCBORItem: input00_01 pItem
+                uint32_t: input00_02 uIndex
+                uint64_t: actual00 C99Help_storage_extra_qcbor\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (1000)
                     return: 0
                 return: 1

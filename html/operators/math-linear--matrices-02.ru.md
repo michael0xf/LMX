@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| linmath.h | [Справка](../../docs/core_catalog/bindings/base_linmath.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L31603) | Компактные операции с векторами, матрицами и кватернионами типа float. |
-| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L7752) | Векторы, матрицы, кватернионы и преобразования для графики. |
-| libfixmatrix | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L30890) | Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16. |
+| linmath.h | [Справка](../../docs/core_catalog/bindings/base_linmath.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L34179) | Компактные операции с векторами, матрицами и кватернионами типа float. |
+| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L8980) | Векторы, матрицы, кватернионы и преобразования для графики. |
+| libfixmatrix | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L33366) | Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16. |
 
 <a id="purpose-matrices"></a>
 ## Матрицы и системы уравнений
@@ -33,13 +33,13 @@
 | `l`, `r`, `b`, `t`, `n`, `f` | Матрицы linmath имеют размер 4 × 4. В арифметике и построении преобразований первый аргумент получает результат; `M` в `invert`/`rotate` и при чтении `col`/`row` — исходная матрица. |
 | `y_fov`, `aspect`, `angle`, `x`, `y`, `z`, `s`, `k` | Углы в радианах, отношение ширины/высоты, компоненты оси/переноса/масштаба и скалярный множитель. |
 
-- [`math\linear\glms_mat4x2_`](../../docs/core_catalog/bindings/math.lm2#L15705)
+- [`math\linear\glms_mat4x2_`](../../docs/core_catalog/bindings/math.lm2#L30288)
 
   Обнулите mat4x2s (dest).
 
   **Результат:** [out] dest построил mat4x2s из необработанного pointer
 
-  **Форма вызова [`glms_mat4x2_`](../../docs/core_catalog/bindings/math.lm2#L15705):**
+  **Форма вызова [`glms_mat4x2_`](../../docs/core_catalog/bindings/math.lm2#L30288):**
 
   ```lm2
   math\linear\cglm\glms_mat4x2_(input_arg1)
@@ -51,9 +51,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1c23da14ac49a9b6).
 
-- [`math\linear\glms_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L9613)
+- [`math\linear\glms_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L9132)
 
-  **Форма вызова [`glms_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L9613):**
+  **Форма вызова [`glms_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L9132):**
 
   ```lm2
   math\linear\cglm\glms_mat4x2_make(input_src)
@@ -61,13 +61,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x2.h:59](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x2.h#L59)
+  Источник: [mat4x2.h:59](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x2.h#L59) · [mat4x2.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4x2.h#L54)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6b31b5564da5c6ed).
 
-- [`math\linear\glms_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L22818)
+- [`math\linear\glms_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20160)
 
-  **Форма вызова [`glms_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L22818):**
+  **Форма вызова [`glms_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20160):**
 
   ```lm2
   math\linear\cglm\glms_mat4x2_mul(input_m1 input_m2)
@@ -75,13 +75,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x2.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x2.h#L78)
+  Источник: [mat4x2.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x2.h#L78) · [mat4x2.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4x2.h#L72)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6586f8a41405bbc6).
 
-- [`math\linear\glms_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L22830)
+- [`math\linear\glms_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20174)
 
-  **Форма вызова [`glms_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L22830):**
+  **Форма вызова [`glms_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20174):**
 
   ```lm2
   math\linear\cglm\glms_mat4x2_mulv(input_m input_v)
@@ -89,13 +89,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x2.h:93](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x2.h#L93)
+  Источник: [mat4x2.h:93](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x2.h#L93) · [mat4x2.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4x2.h#L87)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3e953267f579c313).
 
-- [`math\linear\glms_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L22842)
+- [`math\linear\glms_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20147)
 
-  **Форма вызова [`glms_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L22842):**
+  **Форма вызова [`glms_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20147):**
 
   ```lm2
   math\linear\cglm\glms_mat4x2_scale(input_m input_s)
@@ -103,13 +103,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x2.h:121](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x2.h#L121)
+  Источник: [mat4x2.h:121](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x2.h#L121) · [mat4x2.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4x2.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_410664c1e958edfa).
 
-- [`math\linear\glms_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L11344)
+- [`math\linear\glms_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L13656)
 
-  **Форма вызова [`glms_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L11344):**
+  **Форма вызова [`glms_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L13656):**
 
   ```lm2
   math\linear\cglm\glms_mat4x2_transpose(input_m)
@@ -117,13 +117,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x2.h:107](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x2.h#L107)
+  Источник: [mat4x2.h:107](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x2.h#L107) · [mat4x2.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4x2.h#L102)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_49a88a16153fcd14).
 
-- [`math\linear\glms_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L27749)
+- [`math\linear\glms_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L24947)
 
-  **Форма вызова [`glms_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L27749):**
+  **Форма вызова [`glms_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L24947):**
 
   ```lm2
   math\linear\cglm\glms_mat4x2_zero()
@@ -135,13 +135,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_022077fd22a8c29e).
 
-- [`math\linear\glms_mat4x3_`](../../docs/core_catalog/bindings/math.lm2#L15716)
+- [`math\linear\glms_mat4x3_`](../../docs/core_catalog/bindings/math.lm2#L30299)
 
   Обнулите mat4x3s (dest).
 
   **Результат:** [out] dest — mat4x3s, созданный из raw pointer.
 
-  **Форма вызова [`glms_mat4x3_`](../../docs/core_catalog/bindings/math.lm2#L15716):**
+  **Форма вызова [`glms_mat4x3_`](../../docs/core_catalog/bindings/math.lm2#L30299):**
 
   ```lm2
   math\linear\cglm\glms_mat4x3_(input_arg1)
@@ -153,9 +153,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_53bdcf1bd000a97d).
 
-- [`math\linear\glms_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L9622)
+- [`math\linear\glms_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L9142)
 
-  **Форма вызова [`glms_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L9622):**
+  **Форма вызова [`glms_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L9142):**
 
   ```lm2
   math\linear\cglm\glms_mat4x3_make(input_src)
@@ -163,13 +163,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x3.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x3.h#L58)
+  Источник: [mat4x3.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x3.h#L58) · [mat4x3.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4x3.h#L53)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bcaf2da18de9ec99).
 
-- [`math\linear\glms_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L22932)
+- [`math\linear\glms_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L20278)
 
-  **Форма вызова [`glms_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L22932):**
+  **Форма вызова [`glms_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L20278):**
 
   ```lm2
   math\linear\cglm\glms_mat4x3_mul(input_m1 input_m2)
@@ -177,13 +177,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x3.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x3.h#L77)
+  Источник: [mat4x3.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x3.h#L77) · [mat4x3.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4x3.h#L71)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e0899c66149c37fb).
 
-- [`math\linear\glms_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L22944)
+- [`math\linear\glms_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L20292)
 
-  **Форма вызова [`glms_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L22944):**
+  **Форма вызова [`glms_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L20292):**
 
   ```lm2
   math\linear\cglm\glms_mat4x3_mulv(input_m input_v)
@@ -191,13 +191,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x3.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x3.h#L92)
+  Источник: [mat4x3.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x3.h#L92) · [mat4x3.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4x3.h#L86)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_458d2de486e547b7).
 
-- [`math\linear\glms_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L22956)
+- [`math\linear\glms_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L20265)
 
-  **Форма вызова [`glms_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L22956):**
+  **Форма вызова [`glms_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L20265):**
 
   ```lm2
   math\linear\cglm\glms_mat4x3_scale(input_m input_s)
@@ -205,13 +205,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x3.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x3.h#L120)
+  Источник: [mat4x3.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x3.h#L120) · [mat4x3.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4x3.h#L115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c8a797436cc2610a).
 
-- [`math\linear\glms_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L11386)
+- [`math\linear\glms_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L13718)
 
-  **Форма вызова [`glms_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L11386):**
+  **Форма вызова [`glms_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L13718):**
 
   ```lm2
   math\linear\cglm\glms_mat4x3_transpose(input_m)
@@ -219,13 +219,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x3.h:106](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x3.h#L106)
+  Источник: [mat4x3.h:106](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x3.h#L106) · [mat4x3.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4x3.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4603411aef22a3c4).
 
-- [`math\linear\glms_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L27757)
+- [`math\linear\glms_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L24955)
 
-  **Форма вызова [`glms_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L27757):**
+  **Форма вызова [`glms_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L24955):**
 
   ```lm2
   math\linear\cglm\glms_mat4x3_zero()
@@ -237,9 +237,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_645daca3d2a3cfa1).
 
-- [`math\linear\mat4x4_add`](../../docs/core_catalog/bindings/math.lm2#L31732)
+- [`math\linear\mat4x4_add`](../../docs/core_catalog/bindings/math.lm2#L34409)
 
-  **Форма вызова [`mat4x4_add`](../../docs/core_catalog/bindings/math.lm2#L31732):**
+  **Форма вызова [`mat4x4_add`](../../docs/core_catalog/bindings/math.lm2#L34409):**
 
   ```lm2
   math\linear\linmath\mat4x4_add(input_M input_a input_b)
@@ -251,9 +251,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_a91b25f97bef8e88).
 
-- [`math\linear\mat4x4_arcball`](../../docs/core_catalog/bindings/math.lm2#L31776)
+- [`math\linear\mat4x4_arcball`](../../docs/core_catalog/bindings/math.lm2#L34453)
 
-  **Форма вызова [`mat4x4_arcball`](../../docs/core_catalog/bindings/math.lm2#L31776):**
+  **Форма вызова [`mat4x4_arcball`](../../docs/core_catalog/bindings/math.lm2#L34453):**
 
   ```lm2
   math\linear\linmath\mat4x4_arcball(input_R input_M input__a input__b input_s)
@@ -265,9 +265,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_8ccb6d15de0c0dc7).
 
-- [`math\linear\mat4x4_col`](../../docs/core_catalog/bindings/math.lm2#L32210)
+- [`math\linear\mat4x4_col`](../../docs/core_catalog/bindings/math.lm2#L34721)
 
-  **Форма вызова [`mat4x4_col`](../../docs/core_catalog/bindings/math.lm2#L32210):**
+  **Форма вызова [`mat4x4_col`](../../docs/core_catalog/bindings/math.lm2#L34721):**
 
   ```lm2
   math\linear\linmath\mat4x4_col(input_r input_M input_i)
@@ -279,9 +279,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_09c54dc7816ec8e4).
 
-- [`math\linear\mat4x4_dup`](../../docs/core_catalog/bindings/math.lm2#L31693)
+- [`math\linear\mat4x4_dup`](../../docs/core_catalog/bindings/math.lm2#L34295)
 
-  **Форма вызова [`mat4x4_dup`](../../docs/core_catalog/bindings/math.lm2#L31693):**
+  **Форма вызова [`mat4x4_dup`](../../docs/core_catalog/bindings/math.lm2#L34295):**
 
   ```lm2
   math\linear\linmath\mat4x4_dup(input_M input_N)
@@ -293,9 +293,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_8dea46093a5fda1a).
 
-- [`math\linear\mat4x4_from_vec3_mul_outer`](../../docs/core_catalog/bindings/math.lm2#L31875)
+- [`math\linear\mat4x4_from_vec3_mul_outer`](../../docs/core_catalog/bindings/math.lm2#L34477)
 
-  **Форма вызова [`mat4x4_from_vec3_mul_outer`](../../docs/core_catalog/bindings/math.lm2#L31875):**
+  **Форма вызова [`mat4x4_from_vec3_mul_outer`](../../docs/core_catalog/bindings/math.lm2#L34477):**
 
   ```lm2
   math\linear\linmath\mat4x4_from_vec3_mul_outer(input_M input_a input_b)
@@ -307,9 +307,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_9b2da424afddb6fa).
 
-- [`math\linear\mat4x4_frustum`](../../docs/core_catalog/bindings/math.lm2#L31957)
+- [`math\linear\mat4x4_frustum`](../../docs/core_catalog/bindings/math.lm2#L34273)
 
-  **Форма вызова [`mat4x4_frustum`](../../docs/core_catalog/bindings/math.lm2#L31957):**
+  **Форма вызова [`mat4x4_frustum`](../../docs/core_catalog/bindings/math.lm2#L34273):**
 
   ```lm2
   math\linear\linmath\mat4x4_frustum(input_M input_l input_r input_b input_t input_n input_f)
@@ -321,9 +321,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_c977f362f4cc7b41).
 
-- [`math\linear\mat4x4_identity`](../../docs/core_catalog/bindings/math.lm2#L31673)
+- [`math\linear\mat4x4_identity`](../../docs/core_catalog/bindings/math.lm2#L34196)
 
-  **Форма вызова [`mat4x4_identity`](../../docs/core_catalog/bindings/math.lm2#L31673):**
+  **Форма вызова [`mat4x4_identity`](../../docs/core_catalog/bindings/math.lm2#L34196):**
 
   ```lm2
   math\linear\linmath\mat4x4_identity(input_M)
@@ -335,9 +335,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_8afa026c8a3953bb).
 
-- [`math\linear\mat4x4_invert`](../../docs/core_catalog/bindings/math.lm2#L31719)
+- [`math\linear\mat4x4_invert`](../../docs/core_catalog/bindings/math.lm2#L34321)
 
-  **Форма вызова [`mat4x4_invert`](../../docs/core_catalog/bindings/math.lm2#L31719):**
+  **Форма вызова [`mat4x4_invert`](../../docs/core_catalog/bindings/math.lm2#L34321):**
 
   ```lm2
   math\linear\linmath\mat4x4_invert(input_T input_M)
@@ -349,9 +349,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_dd82e666a6bd6b54).
 
-- [`math\linear\mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L31890)
+- [`math\linear\mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L34492)
 
-  **Форма вызова [`mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L31890):**
+  **Форма вызова [`mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L34492):**
 
   ```lm2
   math\linear\linmath\mat4x4_look_at(input_m input_eye input_center input_up)
@@ -363,9 +363,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_6ad1151670490ac7).
 
-- [`math\linear\mat4x4_mul`](../../docs/core_catalog/bindings/math.lm2#L31739)
+- [`math\linear\mat4x4_mul`](../../docs/core_catalog/bindings/math.lm2#L34416)
 
-  **Форма вызова [`mat4x4_mul`](../../docs/core_catalog/bindings/math.lm2#L31739):**
+  **Форма вызова [`mat4x4_mul`](../../docs/core_catalog/bindings/math.lm2#L34416):**
 
   ```lm2
   math\linear\linmath\mat4x4_mul(input_M input_a input_b)
@@ -377,9 +377,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_7597625fb04e8871).
 
-- [`math\linear\mat4x4_mul_vec4`](../../docs/core_catalog/bindings/math.lm2#L32197)
+- [`math\linear\mat4x4_mul_vec4`](../../docs/core_catalog/bindings/math.lm2#L34741)
 
-  **Форма вызова [`mat4x4_mul_vec4`](../../docs/core_catalog/bindings/math.lm2#L32197):**
+  **Форма вызова [`mat4x4_mul_vec4`](../../docs/core_catalog/bindings/math.lm2#L34741):**
 
   ```lm2
   math\linear\linmath\mat4x4_mul_vec4(input_r input_M input_v)
@@ -391,9 +391,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_7b5a96bd2f0100e4).
 
-- [`math\linear\mat4x4_ortho`](../../docs/core_catalog/bindings/math.lm2#L31968)
+- [`math\linear\mat4x4_ortho`](../../docs/core_catalog/bindings/math.lm2#L34284)
 
-  **Форма вызова [`mat4x4_ortho`](../../docs/core_catalog/bindings/math.lm2#L31968):**
+  **Форма вызова [`mat4x4_ortho`](../../docs/core_catalog/bindings/math.lm2#L34284):**
 
   ```lm2
   math\linear\linmath\mat4x4_ortho(input_M input_l input_r input_b input_t input_n input_f)
@@ -405,9 +405,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_b1084dc8db452964).
 
-- [`math\linear\mat4x4_orthonormalize`](../../docs/core_catalog/bindings/math.lm2#L31709)
+- [`math\linear\mat4x4_orthonormalize`](../../docs/core_catalog/bindings/math.lm2#L34311)
 
-  **Форма вызова [`mat4x4_orthonormalize`](../../docs/core_catalog/bindings/math.lm2#L31709):**
+  **Форма вызова [`mat4x4_orthonormalize`](../../docs/core_catalog/bindings/math.lm2#L34311):**
 
   ```lm2
   math\linear\linmath\mat4x4_orthonormalize(input_R input_M)
@@ -419,9 +419,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_6d4d0c7a2a64debd).
 
-- [`math\linear\mat4x4_perspective`](../../docs/core_catalog/bindings/math.lm2#L31936)
+- [`math\linear\mat4x4_perspective`](../../docs/core_catalog/bindings/math.lm2#L34252)
 
-  **Форма вызова [`mat4x4_perspective`](../../docs/core_catalog/bindings/math.lm2#L31936):**
+  **Форма вызова [`mat4x4_perspective`](../../docs/core_catalog/bindings/math.lm2#L34252):**
 
   ```lm2
   math\linear\linmath\mat4x4_perspective(input_m input_y_fov input_aspect input_n input_f)
@@ -433,9 +433,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_3faf16e0c33c8372).
 
-- [`math\linear\mat4x4_rotate`](../../docs/core_catalog/bindings/math.lm2#L31851)
+- [`math\linear\mat4x4_rotate`](../../docs/core_catalog/bindings/math.lm2#L34396)
 
-  **Форма вызова [`mat4x4_rotate`](../../docs/core_catalog/bindings/math.lm2#L31851):**
+  **Форма вызова [`mat4x4_rotate`](../../docs/core_catalog/bindings/math.lm2#L34396):**
 
   ```lm2
   math\linear\linmath\mat4x4_rotate(input_R input_M input_x input_y input_z input_angle)
@@ -447,9 +447,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_a590700f113d9380).
 
-- [`math\linear\mat4x4_rotate_X`](../../docs/core_catalog/bindings/math.lm2#L31801)
+- [`math\linear\mat4x4_rotate_X`](../../docs/core_catalog/bindings/math.lm2#L34346)
 
-  **Форма вызова [`mat4x4_rotate_X`](../../docs/core_catalog/bindings/math.lm2#L31801):**
+  **Форма вызова [`mat4x4_rotate_X`](../../docs/core_catalog/bindings/math.lm2#L34346):**
 
   ```lm2
   math\linear\linmath\mat4x4_rotate_X(input_Q input_M input_angle)
@@ -461,9 +461,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_a778bbc83299b418).
 
-- [`math\linear\mat4x4_rotate_Y`](../../docs/core_catalog/bindings/math.lm2#L31808)
+- [`math\linear\mat4x4_rotate_Y`](../../docs/core_catalog/bindings/math.lm2#L34353)
 
-  **Форма вызова [`mat4x4_rotate_Y`](../../docs/core_catalog/bindings/math.lm2#L31808):**
+  **Форма вызова [`mat4x4_rotate_Y`](../../docs/core_catalog/bindings/math.lm2#L34353):**
 
   ```lm2
   math\linear\linmath\mat4x4_rotate_Y(input_Q input_M input_angle)
@@ -475,9 +475,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_9f9f4d15de279a44).
 
-- [`math\linear\mat4x4_rotate_Z`](../../docs/core_catalog/bindings/math.lm2#L31815)
+- [`math\linear\mat4x4_rotate_Z`](../../docs/core_catalog/bindings/math.lm2#L34360)
 
-  **Форма вызова [`mat4x4_rotate_Z`](../../docs/core_catalog/bindings/math.lm2#L31815):**
+  **Форма вызова [`mat4x4_rotate_Z`](../../docs/core_catalog/bindings/math.lm2#L34360):**
 
   ```lm2
   math\linear\linmath\mat4x4_rotate_Z(input_Q input_M input_angle)
@@ -489,9 +489,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_e789b9cc963d2cd5).
 
-- [`math\linear\mat4x4_row`](../../docs/core_catalog/bindings/math.lm2#L32217)
+- [`math\linear\mat4x4_row`](../../docs/core_catalog/bindings/math.lm2#L34728)
 
-  **Форма вызова [`mat4x4_row`](../../docs/core_catalog/bindings/math.lm2#L32217):**
+  **Форма вызова [`mat4x4_row`](../../docs/core_catalog/bindings/math.lm2#L34728):**
 
   ```lm2
   math\linear\linmath\mat4x4_row(input_r input_M input_i)
@@ -503,9 +503,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_2a297bc79c9925f4).
 
-- [`math\linear\mat4x4_scale`](../../docs/core_catalog/bindings/math.lm2#L31789)
+- [`math\linear\mat4x4_scale`](../../docs/core_catalog/bindings/math.lm2#L34334)
 
-  **Форма вызова [`mat4x4_scale`](../../docs/core_catalog/bindings/math.lm2#L31789):**
+  **Форма вызова [`mat4x4_scale`](../../docs/core_catalog/bindings/math.lm2#L34334):**
 
   ```lm2
   math\linear\linmath\mat4x4_scale(input_M input_a input_k)
@@ -517,9 +517,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_e83854fb6389a433).
 
-- [`math\linear\mat4x4_scale_aniso`](../../docs/core_catalog/bindings/math.lm2#L31832)
+- [`math\linear\mat4x4_scale_aniso`](../../docs/core_catalog/bindings/math.lm2#L34377)
 
-  **Форма вызова [`mat4x4_scale_aniso`](../../docs/core_catalog/bindings/math.lm2#L31832):**
+  **Форма вызова [`mat4x4_scale_aniso`](../../docs/core_catalog/bindings/math.lm2#L34377):**
 
   ```lm2
   math\linear\linmath\mat4x4_scale_aniso(input_M input_a input_x input_y input_z)
@@ -531,9 +531,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_7dbff20d15e52dc9).
 
-- [`math\linear\mat4x4_sub`](../../docs/core_catalog/bindings/math.lm2#L31746)
+- [`math\linear\mat4x4_sub`](../../docs/core_catalog/bindings/math.lm2#L34423)
 
-  **Форма вызова [`mat4x4_sub`](../../docs/core_catalog/bindings/math.lm2#L31746):**
+  **Форма вызова [`mat4x4_sub`](../../docs/core_catalog/bindings/math.lm2#L34423):**
 
   ```lm2
   math\linear\linmath\mat4x4_sub(input_M input_a input_b)
@@ -545,9 +545,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_73a57e9e7bcc3072).
 
-- [`math\linear\mat4x4_translate`](../../docs/core_catalog/bindings/math.lm2#L31919)
+- [`math\linear\mat4x4_translate`](../../docs/core_catalog/bindings/math.lm2#L34235)
 
-  **Форма вызова [`mat4x4_translate`](../../docs/core_catalog/bindings/math.lm2#L31919):**
+  **Форма вызова [`mat4x4_translate`](../../docs/core_catalog/bindings/math.lm2#L34235):**
 
   ```lm2
   math\linear\linmath\mat4x4_translate(input_T input_x input_y input_z)
@@ -559,9 +559,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_6fad30afe3ef34b2).
 
-- [`math\linear\mat4x4_translate_in_place`](../../docs/core_catalog/bindings/math.lm2#L31905)
+- [`math\linear\mat4x4_translate_in_place`](../../docs/core_catalog/bindings/math.lm2#L34221)
 
-  **Форма вызова [`mat4x4_translate_in_place`](../../docs/core_catalog/bindings/math.lm2#L31905):**
+  **Форма вызова [`mat4x4_translate_in_place`](../../docs/core_catalog/bindings/math.lm2#L34221):**
 
   ```lm2
   math\linear\linmath\mat4x4_translate_in_place(input_M input_x input_y input_z)
@@ -573,9 +573,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_eb22c9b9f7de5934).
 
-- [`math\linear\mat4x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L31699)
+- [`math\linear\mat4x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L34301)
 
-  **Форма вызова [`mat4x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L31699):**
+  **Форма вызова [`mat4x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L34301):**
 
   ```lm2
   math\linear\linmath\mat4x4_transpose(input_M input_N)
@@ -595,13 +595,13 @@
 | `center`, `size` | Центр `[x, y]` и размер `[width, height]` выбранной области окна. |
 | `vp` | Viewport `[x, y, width, height]`; результат — матрица, отображающая выбранную область на весь viewport. |
 
-- [`math\linear\glms_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L23372)
+- [`math\linear\glms_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L21014)
 
   определить регион комплектования
 
   **Результат:** координаты проекции
 
-  **Форма вызова [`glms_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L23372):**
+  **Форма вызова [`glms_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L21014):**
 
   ```lm2
   math\linear\cglm\glms_pickmatrix(input_center input_size input_vp)
@@ -623,11 +623,11 @@
 | `scalar`, `value` | Скаляр для умножения, деления или заполнения в том же формате Q16.16. |
 | `reorthogonalize` | Повторная ортогонализация при QR-разложении. |
 
-- [`math\linear\mf16_add`](../../docs/core_catalog/bindings/math.lm2#L31170)
+- [`math\linear\mf16_add`](../../docs/core_catalog/bindings/math.lm2#L33628)
 
   Кроме сложения и вычитания разрешены a = dest и b = dest.
 
-  **Форма вызова [`mf16_add`](../../docs/core_catalog/bindings/math.lm2#L31170):**
+  **Форма вызова [`mf16_add`](../../docs/core_catalog/bindings/math.lm2#L33628):**
 
   ```lm2
   math\linear\libfixmatrix\mf16_add(input_dest input_a input_b)
@@ -639,11 +639,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_9b5f724e8d4e66de).
 
-- [`math\linear\mf16_cholesky`](../../docs/core_catalog/bindings/math.lm2#L31102)
+- [`math\linear\mf16_cholesky`](../../docs/core_catalog/bindings/math.lm2#L33579)
 
   Разложение Холецкого симметричной положительно определенной матрицы (квадратный корень матрицы)
 
-  **Форма вызова [`mf16_cholesky`](../../docs/core_catalog/bindings/math.lm2#L31102):**
+  **Форма вызова [`mf16_cholesky`](../../docs/core_catalog/bindings/math.lm2#L33579):**
 
   ```lm2
   math\linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
@@ -655,9 +655,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_eeddb47ff9c38534).
 
-- [`math\linear\mf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L31129)
+- [`math\linear\mf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L33606)
 
-  **Форма вызова [`mf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L31129):**
+  **Форма вызова [`mf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L33606):**
 
   ```lm2
   math\linear\libfixmatrix\mf16_div_s(input_dest input_matrix input_scalar)
@@ -669,11 +669,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_8fe3b7524ccf3b09).
 
-- [`math\linear\mf16_fill`](../../docs/core_catalog/bindings/math.lm2#L31083)
+- [`math\linear\mf16_fill`](../../docs/core_catalog/bindings/math.lm2#L33560)
 
   function инициализации. Они ожидают, что количество строк и столбцов будет установлено вызывающим абонентом, все остальное инициализируется function.
 
-  **Форма вызова [`mf16_fill`](../../docs/core_catalog/bindings/math.lm2#L31083):**
+  **Форма вызова [`mf16_fill`](../../docs/core_catalog/bindings/math.lm2#L33560):**
 
   ```lm2
   math\linear\libfixmatrix\mf16_fill(input_dest input_value)
@@ -685,11 +685,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_d47daf5b099cb261).
 
-- [`math\linear\mf16_fill_diagonal`](../../docs/core_catalog/bindings/math.lm2#L31090)
+- [`math\linear\mf16_fill_diagonal`](../../docs/core_catalog/bindings/math.lm2#L33567)
 
   Заполните диагональные записи заданным значением, а все остальное нулями и очистите статус ошибки.
 
-  **Форма вызова [`mf16_fill_diagonal`](../../docs/core_catalog/bindings/math.lm2#L31090):**
+  **Форма вызова [`mf16_fill_diagonal`](../../docs/core_catalog/bindings/math.lm2#L33567):**
 
   ```lm2
   math\linear\libfixmatrix\mf16_fill_diagonal(input_dest input_value)
@@ -701,11 +701,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_815efb4ef6d87d4e).
 
-- [`math\linear\mf16_invert_lt`](../../docs/core_catalog/bindings/math.lm2#L31109)
+- [`math\linear\mf16_invert_lt`](../../docs/core_catalog/bindings/math.lm2#L33586)
 
   Матричное обращение матрицы путем ее нижнетреугольного разложения.
 
-  **Форма вызова [`mf16_invert_lt`](../../docs/core_catalog/bindings/math.lm2#L31109):**
+  **Форма вызова [`mf16_invert_lt`](../../docs/core_catalog/bindings/math.lm2#L33586):**
 
   ```lm2
   math\linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
@@ -717,11 +717,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_dabeddf574585582).
 
-- [`math\linear\mf16_mul`](../../docs/core_catalog/bindings/math.lm2#L31178)
+- [`math\linear\mf16_mul`](../../docs/core_catalog/bindings/math.lm2#L33636)
 
   Операции между двумя матрицами
 
-  **Форма вызова [`mf16_mul`](../../docs/core_catalog/bindings/math.lm2#L31178):**
+  **Форма вызова [`mf16_mul`](../../docs/core_catalog/bindings/math.lm2#L33636):**
 
   ```lm2
   math\linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
@@ -733,11 +733,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_6cf9b89544559a6a).
 
-- [`math\linear\mf16_mul_at`](../../docs/core_catalog/bindings/math.lm2#L31211)
+- [`math\linear\mf16_mul_at`](../../docs/core_catalog/bindings/math.lm2#L33669)
 
   Умножить транспонирование at на b
 
-  **Форма вызова [`mf16_mul_at`](../../docs/core_catalog/bindings/math.lm2#L31211):**
+  **Форма вызова [`mf16_mul_at`](../../docs/core_catalog/bindings/math.lm2#L33669):**
 
   ```lm2
   math\linear\libfixmatrix\mf16_mul_at(input_dest input_at input_b)
@@ -749,11 +749,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_1b658dde67f7005f).
 
-- [`math\linear\mf16_mul_bt`](../../docs/core_catalog/bindings/math.lm2#L31198)
+- [`math\linear\mf16_mul_bt`](../../docs/core_catalog/bindings/math.lm2#L33656)
 
   Умножьте a с транспонированием bt
 
-  **Форма вызова [`mf16_mul_bt`](../../docs/core_catalog/bindings/math.lm2#L31198):**
+  **Форма вызова [`mf16_mul_bt`](../../docs/core_catalog/bindings/math.lm2#L33656):**
 
   ```lm2
   math\linear\libfixmatrix\mf16_mul_bt(input_dest input_a input_bt)
@@ -765,11 +765,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_e750a3b914e05c59).
 
-- [`math\linear\mf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L31137)
+- [`math\linear\mf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33614)
 
   Операции над матрицей и скалярной матрицей и псевдонимом dest.
 
-  **Форма вызова [`mf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L31137):**
+  **Форма вызова [`mf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33614):**
 
   ```lm2
   math\linear\libfixmatrix\mf16_mul_s(input_dest input_matrix input_scalar)
@@ -781,11 +781,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_8b99ed3c63cc877c).
 
-- [`math\linear\mf16_qr_decomposition`](../../docs/core_catalog/bindings/math.lm2#L31239)
+- [`math\linear\mf16_qr_decomposition`](../../docs/core_catalog/bindings/math.lm2#L33716)
 
   QR-разложение матрицы
 
-  **Форма вызова [`mf16_qr_decomposition`](../../docs/core_catalog/bindings/math.lm2#L31239):**
+  **Форма вызова [`mf16_qr_decomposition`](../../docs/core_catalog/bindings/math.lm2#L33716):**
 
   ```lm2
   math\linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix input_reorthogonalize)
@@ -797,11 +797,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_430c6b6cd34a0b11).
 
-- [`math\linear\mf16_solve`](../../docs/core_catalog/bindings/math.lm2#L31156)
+- [`math\linear\mf16_solve`](../../docs/core_catalog/bindings/math.lm2#L33688)
 
   Решение системы линейных уравнений Ax = b или, что то же самое, левого деления A\b с использованием QR-разложения. Матрица — это b, а x сохраняется в dest. Dest может иметь псевдоним с матрицей или q, но не с r. матрица может иметь несколько столбцов, которые затем решаются независимо. Если вы действительно хотите и думаете, что инвертировать матрицы — это хорошая идея, вы можете сделать это, передав идентификационную матрицу как 'matrix'.
 
-  **Форма вызова [`mf16_solve`](../../docs/core_catalog/bindings/math.lm2#L31156):**
+  **Форма вызова [`mf16_solve`](../../docs/core_catalog/bindings/math.lm2#L33688):**
 
   ```lm2
   math\linear\libfixmatrix\mf16_solve(input_dest input_q input_r input_matrix)
@@ -813,9 +813,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_3ad3cbe1f15c479f).
 
-- [`math\linear\mf16_sub`](../../docs/core_catalog/bindings/math.lm2#L31185)
+- [`math\linear\mf16_sub`](../../docs/core_catalog/bindings/math.lm2#L33643)
 
-  **Форма вызова [`mf16_sub`](../../docs/core_catalog/bindings/math.lm2#L31185):**
+  **Форма вызова [`mf16_sub`](../../docs/core_catalog/bindings/math.lm2#L33643):**
 
   ```lm2
   math\linear\libfixmatrix\mf16_sub(input_dest input_a input_b)
@@ -827,11 +827,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_8efd1b3e777d52e6).
 
-- [`math\linear\mf16_transpose`](../../docs/core_catalog/bindings/math.lm2#L31116)
+- [`math\linear\mf16_transpose`](../../docs/core_catalog/bindings/math.lm2#L33593)
 
   Операции с одной матрицей и псевдонимом dest can.
 
-  **Форма вызова [`mf16_transpose`](../../docs/core_catalog/bindings/math.lm2#L31116):**
+  **Форма вызова [`mf16_transpose`](../../docs/core_catalog/bindings/math.lm2#L33593):**
 
   ```lm2
   math\linear\libfixmatrix\mf16_transpose(input_dest input_matrix)

@@ -12,7 +12,7 @@ CAN передаёт короткие кадры с идентификатора
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libcanard | [Справка](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L877) | Транспорт Cyphal/CAN и версионированные типы данных с явными подписками, временем жизни передач и аллокаторами. |
+| libcanard | [Справка](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L1117) | Транспорт Cyphal/CAN и версионированные типы данных с явными подписками, временем жизни передач и аллокаторами. |
 
 ## Содержание
 
@@ -27,11 +27,11 @@ CAN передаёт короткие кадры с идентификатора
 
 `self` — Canard instance. `timestamp` — монотонное время приёма в микросекундах; `iface_index` выбирает интерфейс. `extended_can_id` содержит 29-битный CAN ID, `can_data` — payload кадра.
 
-- [`net\can\canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1159)
+- [`net\can\canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1605)
 
   True, если обработка прошла успешно, и false, если какой-либо из argument недействителен. О других сбоях сообщают счетчики. Эту function не следует вызывать из callback. callback подписки могут выполняться синхронно до возврата этой function. lifetime can_data может закончиться после возврата этой function. Доминирующими затратами в устойчивом состоянии являются поиск по подписке/сеансу во время регистрации; memory RX выделяется только тогда, когда требуется новое состояние, а владение payload нескольких frame передается через источник.
 
-  **Форма вызова [`canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1159):**
+  **Форма вызова [`canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1605):**
 
   ```lm2
   net\can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_index input_extended_can_id input_can_data)
@@ -50,11 +50,11 @@ CAN передаёт короткие кадры с идентификатора
 
 `self` выбирает Canard instance; `node_id` задаёт локальный node ID по правилам используемой версии протокола.
 
-- [`net\can\canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1294)
+- [`net\can\canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1713)
 
   Его можно вызвать после инициализации, чтобы вручную назначить нужный узел — ID. Это не отключает мониторинг занятости/столкновений; назначенный ID будет изменен, если будет обнаружено столкновение. Начатые многокадровые продолжения TX отменяются, а реконфигурация фильтра запланирована на следующий canard_poll(). Анонимный узел ID не разрешен. Ноль подходит только в том случае, если не требуется совместимость с устаревшим протоколом. Возвращает false, если какой-либо из argument недействителен.
 
-  **Форма вызова [`canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1294):**
+  **Форма вызова [`canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1713):**
 
   ```lm2
   net\can\libcanard\canard_set_node_id(input_self input_node_id)
@@ -77,11 +77,11 @@ CAN передаёт короткие кадры с идентификатора
 
 `self` — Canard instance, ресурсы которого освобождаются через установленный memory interface.
 
-- [`net\can\canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L887)
+- [`net\can\canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L1157)
 
   Приложение должно уничтожить все подписки, прежде чем вызывать это (это утверждается). Приложение также должно освободить все сохраненные представления frame TX, прежде чем вызывать это. queue TX будет очищена автоматически, если она не пуста.
 
-  **Форма вызова [`canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L887):**
+  **Форма вызова [`canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L1157):**
 
   ```lm2
   net\can\libcanard\canard_destroy(input_self)
@@ -106,11 +106,11 @@ CAN передаёт короткие кадры с идентификатора
 | `payload`, `extent` | Payload — цепочка отправляемых байтов. Extent ограничивает объём payload, сохраняемый при приёме, в байтах. |
 | `data_type_signature`, `data_type_id`, `crc_seed` | Для UAVCAN v0 data_type_id выбирает тип сообщения/службы; data_type_signature преобразуется в crc_seed для проверки передачи. |
 
-- [`net\can\canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1372)
+- [`net\can\canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1742)
 
   Возвращает установленную подписку, если она найдена, в противном случае NULL. Недопустимые значения типа также возвращают NULL. Сложность — это время регистрации в наборе подписок запрошенного типа.
 
-  **Форма вызова [`canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1372):**
+  **Форма вызова [`canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1742):**
 
   ```lm2
   net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
@@ -122,11 +122,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_73fbbec55f05cc4f).
 
-- [`net\can\canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L920)
+- [`net\can\canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L1260)
 
   Возвращает растровое изображение интерфейсов, ожидающих передачи. Это полезно для мультиплексирования IO.
 
-  **Форма вызова [`canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L920):**
+  **Форма вызова [`canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L1260):**
 
   ```lm2
   net\can\libcanard\canard_pending_ifaces(input_self)
@@ -138,11 +138,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_f2b5fba630c4bf1f).
 
-- [`net\can\canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1307)
+- [`net\can\canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1726)
 
   Это необходимо периодически вызывать, чтобы обеспечить живость. function должна вызываться как можно скорее, как только любой из интерфейсов, для которых имеются ожидающие исходящие передачи, станет доступным для записи, и не реже, чем раз в несколько миллисекунд. Частота вызовов определяет разрешение обработки крайнего срока. Работа пропорциональна истекшей/ожидающей работе TX; грязные фильтры RX могут привести к увеличению единовременной платы в зависимости от подписки. Здесь также предпринимаются попытки отложенной реконфигурации аппаратного фильтра.
 
-  **Форма вызова [`canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1307):**
+  **Форма вызова [`canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1726):**
 
   ```lm2
   net\can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
@@ -154,9 +154,9 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_0fa886432a59bebe).
 
-- [`net\can\canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1206)
+- [`net\can\canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1629)
 
-  **Форма вызова [`canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1206):**
+  **Форма вызова [`canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1629):**
 
   ```lm2
   net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
@@ -168,11 +168,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_8a00fee45bf17b3d).
 
-- [`net\can\canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1222)
+- [`net\can\canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1645)
 
   Поставьте в очередь передачу сообщений на указанных интерфейсах. Используйте CANARD_IFACE_BITMAP_ALL для отправки на все интерфейсы. Bitmap объединяется побитовой операцией AND с доступными интерфейсами узла, установленными в init; передача, нацеленная на отсутствие доступного интерфейса, нигде не ставится в очередь, и возвращается false. Порядок сообщений, наблюдаемый на шине, гарантируется для каждого субъекта до тех пор, пока приоритет более поздних сообщений не выше (в численном отношении не ниже), чем у более ранних сообщений. context передается в function vtable tx().
 
-  **Форма вызова [`canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1222):**
+  **Форма вызова [`canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1645):**
 
   ```lm2
   net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
@@ -184,11 +184,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_e58831eb81f471a7).
 
-- [`net\can\canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1017)
+- [`net\can\canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1477)
 
   Выпустите frame TX, сохраненный ранее. self должен владеть базовым ресурсом tx_frame. Это не применимо к представлениям payload RX.
 
-  **Форма вызова [`canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1017):**
+  **Форма вызова [`canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1477):**
 
   ```lm2
   net\can\libcanard\canard_refcount_dec(input_self input_obj)
@@ -200,11 +200,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_e3ddba7cf40ddc84).
 
-- [`net\can\canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L899)
+- [`net\can\canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L1189)
 
   Сохраните представление frame TX, полученное из tx(), чтобы оно могло пережить callback и запись в queue TX. Сохраненное представление должно быть освобождено до вызова canard_destroy() на instance-владельце. Это не применимо к представлениям payload RX.
 
-  **Форма вызова [`canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L899):**
+  **Форма вызова [`canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L1189):**
 
   ```lm2
   net\can\libcanard\canard_refcount_inc(input_obj)
@@ -216,11 +216,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_e575c723ba17d47c).
 
-- [`net\can\canard_request`](../../docs/core_catalog/bindings/net.lm2#L1004)
+- [`net\can\canard_request`](../../docs/core_catalog/bindings/net.lm2#L1528)
 
   Поставить запрос на обслуживание на всех ifaces; другая семантика, режимы сбоя и модель memory соответствуют canard_publish().
 
-  **Форма вызова [`canard_request`](../../docs/core_catalog/bindings/net.lm2#L1004):**
+  **Форма вызова [`canard_request`](../../docs/core_catalog/bindings/net.lm2#L1528):**
 
   ```lm2
   net\can\libcanard\canard_request(input_self input_deadline input_priority input_service_id input_server_node_id input_transfer_id input_payload input_user_context)
@@ -232,11 +232,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_f80451e2c334d396).
 
-- [`net\can\canard_respond`](../../docs/core_catalog/bindings/net.lm2#L979)
+- [`net\can\canard_respond`](../../docs/core_catalog/bindings/net.lm2#L1503)
 
   Поставить в очередь ответ службы на всех ifaces; другая семантика, режимы сбоя и модель memory соответствуют canard_publish().
 
-  **Форма вызова [`canard_respond`](../../docs/core_catalog/bindings/net.lm2#L979):**
+  **Форма вызова [`canard_respond`](../../docs/core_catalog/bindings/net.lm2#L1503):**
 
   ```lm2
   net\can\libcanard\canard_respond(input_self input_deadline input_priority input_service_id input_client_node_id input_transfer_id input_payload input_user_context)
@@ -248,9 +248,9 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_ad6fb6be0c2e7b5c).
 
-- [`net\can\canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1265)
+- [`net\can\canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1358)
 
-  **Форма вызова [`canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1265):**
+  **Форма вызова [`canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1358):**
 
   ```lm2
   net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
@@ -262,11 +262,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_429562ab10d6ee24).
 
-- [`net\can\canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1278)
+- [`net\can\canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1371)
 
   Зарегистрируйте новую подписку на тему с 13-bit или 16-bit ID. На каждую тему может быть не более одной подписки — ID под каждый размер ID; Идентификаторы разных размеров не конфликтуют. instance подписки нельзя перемещать во время использования.
 
-  **Форма вызова [`canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1278):**
+  **Форма вызова [`canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1371):**
 
   ```lm2
   net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
@@ -278,11 +278,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_9818ddd012a577a6).
 
-- [`net\can\canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1246)
+- [`net\can\canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1339)
 
   Одноадресные передачи в Cyphal/can v1.1 должны моделироваться как запросы к сервису-ID 511,  с array элементов 128 счетчиков передачи-ID, по одному на каждый удаленный компьютер. Для удовлетворения требований дедупликации требуется некоторый большой ненулевой timeout передачи-ID. Это выходит за рамки данной библиотеки, поэтому здесь не реализовано. Для каждой услуги может быть не более одной подписки по запросу — ID. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-  **Форма вызова [`canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1246):**
+  **Форма вызова [`canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1339):**
 
   ```lm2
   net\can\libcanard\canard_subscribe_request(input_self input_subscription input_service_id input_extent input_transfer_id_timeout input_vtable)
@@ -294,11 +294,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_33b0b9606b7943bd).
 
-- [`net\can\canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L953)
+- [`net\can\canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1417)
 
   На каждую услугу может быть не более одной подписки на ответ — ID. Передачи ответов обязательно имеют нулевое timeout передачи — ID: https://github.com/OpenCyphal/libcanard/issues/247. Обновления подписки записываются во время журнала; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-  **Форма вызова [`canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L953):**
+  **Форма вызова [`canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1417):**
 
   ```lm2
   net\can\libcanard\canard_subscribe_response(input_self input_subscription input_service_id input_extent input_vtable)
@@ -310,11 +310,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_9b821bbc59d88c26).
 
-- [`net\can\canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1085)
+- [`net\can\canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1315)
 
   Это можно использовать для отмены всех видов подписок, в т.ч. v0. Сложность зависит от времени регистрации в наборе подписок плюс линейно от количества принадлежащих ему удаленных сеансов.
 
-  **Форма вызова [`canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1085):**
+  **Форма вызова [`canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1315):**
 
   ```lm2
   net\can\libcanard\canard_unsubscribe(input_self input_subscription)
@@ -326,11 +326,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_273567bd55378b53).
 
-- [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L932)
+- [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L1292)
 
   Вычисляет контрольную сумму CRC-16/CCITT-FALSE  signature datatype в byte order с прямым byte order. Это значение затем используется для заполнения передачи CRC для передач UAVCAN v0 и DroneCAN.
 
-  **Форма вызова [`canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L932):**
+  **Форма вызова [`canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L1292):**
 
   ```lm2
   net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_signature)
@@ -342,11 +342,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_15f79afcd27ddaef).
 
-- [`net\can\canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1137)
+- [`net\can\canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1673)
 
   --------------------------------- UAVCAN v0 и устаревшая совместимость DroneCAN API ---------------------------------
 
-  **Форма вызова [`canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1137):**
+  **Форма вызова [`canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1673):**
 
   ```lm2
   net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
@@ -358,11 +358,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_27e9f985243c6dff).
 
-- [`net\can\canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1072)
+- [`net\can\canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1583)
 
   Поставьте в очередь запрос на обслуживание устаревшей версии 0 на всех интерфейсах. Требуются ненулевой локальный узел ID и ненулевой целевой узел ID; другая семантика TX соответствует canard_v0_publish().
 
-  **Форма вызова [`canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1072):**
+  **Форма вызова [`canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1583):**
 
   ```lm2
   net\can\libcanard\canard_v0_request(input_self input_deadline input_priority input_data_type_id input_crc_seed input_server_node_id input_transfer_id input_payload input_user_context)
@@ -374,11 +374,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_83b69a62541fde90).
 
-- [`net\can\canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1045)
+- [`net\can\canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1556)
 
   Поставьте в очередь ответ службы устаревшей версии 0 на всех интерфейсах. Требуются ненулевой локальный узел ID и ненулевой целевой узел ID; другая семантика TX соответствует canard_v0_publish().
 
-  **Форма вызова [`canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1045):**
+  **Форма вызова [`canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1556):**
 
   ```lm2
   net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority input_data_type_id input_crc_seed input_client_node_id input_transfer_id input_payload input_user_context)
@@ -390,11 +390,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_c407748969543ebf).
 
-- [`net\can\canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1332)
+- [`net\can\canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1396)
 
   Зарегистрируйте подписку на сообщения устаревшей версии 0. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b(). Анонимные сообщения v0 содержат только младшие bit datatype 2 ID, поэтому их может принимать только data_type_id в [0,3] .
 
-  **Форма вызова [`canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1332):**
+  **Форма вызова [`canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1396):**
 
   ```lm2
   net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
@@ -406,11 +406,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_e5d59546f2ec7acf).
 
-- [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1356)
+- [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1441)
 
   Зарегистрируйте подписку на запрос устаревшей версии 0. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-  **Форма вызова [`canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1356):**
+  **Форма вызова [`canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1441):**
 
   ```lm2
   net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
@@ -422,11 +422,11 @@ CAN передаёт короткие кадры с идентификатора
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_73faa8fb783953bc).
 
-- [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1182)
+- [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1464)
 
   Зарегистрируйте подписку на ответ устаревшей версии 0. Передачи ответов обязательно имеют нулевой timeout передачи — ID. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-  **Форма вызова [`canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1182):**
+  **Форма вызова [`canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1464):**
 
   ```lm2
   net\can\libcanard\canard_v0_subscribe_response(input_self input_subscription input_data_type_id input_crc_seed input_extent input_vtable)
@@ -448,8 +448,8 @@ CAN передаёт короткие кадры с идентификатора
 ```lm2
 Examples:
     usage:
-        c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315: data_type_signature
-        return: c.uint16_t
+        const_uint64_t: data_type_signature
+        return: uint16_t
         run:
             return: net\can\canard_v0_crc_seed_from_data_type_signature(data_type_signature)
 ```
@@ -462,7 +462,7 @@ Examples:
 
 Проверка ожидает нативный результат: `12606`.
 
-[Пример LMX](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -472,9 +472,9 @@ Examples:
 
 `kind` — вид передачи Canard; результат сообщает соответствующую ему версию протокола.
 
-- [`net\can\canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L909)
+- [`net\can\canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L1209)
 
-  **Форма вызова [`canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L909):**
+  **Форма вызова [`canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L1209):**
 
   ```lm2
   net\can\libcanard\canard_kind_version(input_kind)
@@ -496,11 +496,11 @@ Examples:
 | `iface_bitmap`, `tx_queue_capacity`, `filter_count` | Iface_bitmap выбирает интерфейсы; tx_queue_capacity задаёт ёмкость очереди передачи, filter_count — число аппаратных фильтров, доступных для настройки. |
 | `prng_seed` | Начальное состояние внутреннего генератора псевдослучайных чисел. |
 
-- [`net\can\canard_new`](../../docs/core_catalog/bindings/net.lm2#L1109)
+- [`net\can\canard_new`](../../docs/core_catalog/bindings/net.lm2#L1697)
 
   queue TX совместно используется всеми резервными интерфейсами с дедупликацией (каждый frame ставится в queue только один раз). Таким образом, установленная здесь мощность представляет собой общую мощность всех интерфейсов.
 
-  **Форма вызова [`canard_new`](../../docs/core_catalog/bindings/net.lm2#L1109):**
+  **Форма вызова [`canard_new`](../../docs/core_catalog/bindings/net.lm2#L1697):**
 
   ```lm2
   net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bitmap input_tx_queue_capacity input_prng_seed input_filter_count)

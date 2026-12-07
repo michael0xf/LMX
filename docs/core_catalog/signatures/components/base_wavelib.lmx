@@ -64,133 +64,133 @@ C99SignatureData_base_wavelib:
 
 C99Signatures_base_wavelib:
     Facades:
-        conv_init :: math\transform\wavelib\int\NL_to_c_conv_object
-        cwt :: math\transform\wavelib\mixed_c_cwt_object_c_lmx_base_wavelib_readonly_double_b39255f9f3\wt_inp_to_void
-        cwt_free :: math\transform\wavelib\c_cwt_object\object_to_void
-        cwt_init :: math\transform\wavelib\mixed_c_lmx_base_wavelib_readonly_char_64a2d8b62d_double_int_double_int\wave_param_siglength_dt_J_to_c_cwt_object
-        cwt_summary :: math\transform\wavelib\c_cwt_object\wt_to_void
+        conv_init :: math\transform\wavelib\int\NL_to_conv_object
+        cwt :: math\transform\wavelib\mixed_cwt_object_const_double_ptr\wt_inp_to_void
+        cwt_free :: math\transform\wavelib\cwt_object_arguments\object_to_void
+        cwt_init :: math\transform\wavelib\mixed_const_char_ptr_double_int_double_int\wave_param_siglength_dt_J_to_cwt_object
+        cwt_summary :: math\transform\wavelib\cwt_object_arguments\wt_to_void
         dispWT2Coeffs :: math\transform\wavelib\mixed_ref_double_int_int\A_row_col_to_void
-        dwpt :: math\transform\wavelib\mixed_c_wpt_object_c_lmx_base_wavelib_readonly_double_b39255f9f3\wt_inp_to_void
-        dwt :: math\transform\wavelib\mixed_c_wt_object_c_lmx_base_wavelib_readonly_double_b39255f9f3\wt_inp_to_void
-        dwt2 :: math\transform\wavelib\mixed_c_wt2_object_ref_double\wt_inp_to_ref_double
-        fft_init :: math\transform\wavelib\int\N_sgn_to_c_fft_object
-        fft_real_init :: math\transform\wavelib\int\N_sgn_to_c_fft_real_object
+        dwpt :: math\transform\wavelib\mixed_wpt_object_const_double_ptr\wt_inp_to_void
+        dwt :: math\transform\wavelib\mixed_wt_object_const_double_ptr\wt_inp_to_void
+        dwt2 :: math\transform\wavelib\mixed_wt2_object_ref_double\wt_inp_to_ref_double
+        fft_init :: math\transform\wavelib\int\N_sgn_to_fft_object
+        fft_real_init :: math\transform\wavelib\int\N_sgn_to_fft_real_object
         getCWTScaleLength :: math\transform\wavelib\int\N
-        getDWPTCoeffs :: math\transform\wavelib\mixed_c_wpt_object_int_int_ref_double_int\wt_X_Y_coeffs_N_to_void
-        getDWPTNodelength :: math\transform\wavelib\mixed_c_wpt_object_int\wt_X_to_int
-        getDWTmra :: math\transform\wavelib\mixed_c_wt_object_ref_double\wt_wavecoeffs_to_ref_double
-        getMODWTmra :: math\transform\wavelib\mixed_c_wt_object_ref_double\wt_wavecoeffs_to_ref_double
-        getSWTmra :: math\transform\wavelib\mixed_c_wt_object_ref_double\wt_wavecoeffs_to_ref_double
-        getWT2Coeffs :: math\transform\wavelib\mixed_c_wt2_object_ref_double_int_ref_char_ref_int_ref_int\wt_wcoeffs_level_type_rows_cols_to_ref_double
-        getWTREECoeffs :: math\transform\wavelib\mixed_c_wtree_object_int_int_ref_double_int\wt_X_Y_coeffs_N_to_void
-        getWTREENodelength :: math\transform\wavelib\mixed_c_wtree_object_int\wt_X_to_int
-        icwt :: math\transform\wavelib\mixed_c_cwt_object_ref_double\wt_cwtop_to_void
-        idwpt :: math\transform\wavelib\mixed_c_wpt_object_ref_double\wt_dwtop_to_void
-        idwt :: math\transform\wavelib\mixed_c_wt_object_ref_double\wt_dwtop_to_void
-        idwt2 :: math\transform\wavelib\mixed_c_wt2_object_ref_double_ref_double\wt_wavecoeff_oup_to_void
-        imodwt :: math\transform\wavelib\mixed_c_wt_object_ref_double\wt_dwtop_to_void
-        imodwt2 :: math\transform\wavelib\mixed_c_wt2_object_ref_double_ref_double\wt_wavecoeff_oup_to_void
-        iswt :: math\transform\wavelib\mixed_c_wt_object_ref_double\wt_swtop_to_void
-        iswt2 :: math\transform\wavelib\mixed_c_wt2_object_ref_double_ref_double\wt_wavecoeffs_oup_to_void
-        modwt :: math\transform\wavelib\mixed_c_wt_object_c_lmx_base_wavelib_readonly_double_b39255f9f3\wt_inp_to_void
-        modwt2 :: math\transform\wavelib\mixed_c_wt2_object_ref_double\wt_inp_to_ref_double
-        setCWTPadding :: math\transform\wavelib\mixed_c_cwt_object_int\wt_pad_to_void
-        setCWTScaleVector :: math\transform\wavelib\mixed_c_cwt_object_c_lmx_base_wavelib_readonly_double_b39255f9f3_int_double_double\wt_scale_J_s0_dj_to_void
-        setCWTScales :: math\transform\wavelib\mixed_c_cwt_object_double_double_c_lmx_base_wavelib_readonly_char_64a2d8b62d_int\wt_s0_dj_type_power_to_void
-        setDWPTEntropy :: math\transform\wavelib\mixed_c_wpt_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d_double\wt_entropy_eparam_to_void
-        setDWPTExtension :: math\transform\wavelib\mixed_c_wpt_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d\wt_extension_to_void
-        setDWT2Extension :: math\transform\wavelib\mixed_c_wt2_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d\wt_extension_to_void
-        setDWTExtension :: math\transform\wavelib\mixed_c_wt_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d\wt_extension_to_void
-        setWTConv :: math\transform\wavelib\mixed_c_wt_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d\wt_cmethod_to_void
-        setWTREEExtension :: math\transform\wavelib\mixed_c_wtree_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d\wt_extension_to_void
-        swt :: math\transform\wavelib\mixed_c_wt_object_c_lmx_base_wavelib_readonly_double_b39255f9f3\wt_inp_to_void
-        swt2 :: math\transform\wavelib\mixed_c_wt2_object_ref_double\wt_inp_to_ref_double
-        wave_free :: math\transform\wavelib\c_wave_object\object_to_void
-        wave_init :: math\transform\wavelib\c_lmx_base_wavelib_readonly_char_64a2d8b62d\wname_to_c_wave_object
-        wave_summary :: math\transform\wavelib\c_wave_object\obj_to_void
-        wpt_free :: math\transform\wavelib\c_wpt_object\object_to_void
-        wpt_init :: math\transform\wavelib\mixed_c_wave_object_int_int\wave_siglength_J_to_c_wpt_object
-        wpt_summary :: math\transform\wavelib\c_wpt_object\wt_to_void
-        wt2_free :: math\transform\wavelib\c_wt2_object\wt_to_void
-        wt2_init :: math\transform\wavelib\mixed_c_wave_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d_int_int_int\wave_method_rows_cols_J_to_c_wt2_object
-        wt2_summary :: math\transform\wavelib\c_wt2_object\wt_to_void
-        wt_free :: math\transform\wavelib\c_wt_object\object_to_void
-        wt_init :: math\transform\wavelib\mixed_c_wave_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d_int_int\wave_method_siglength_J_to_c_wt_object
-        wt_summary :: math\transform\wavelib\c_wt_object\wt_to_void
-        wtree :: math\transform\wavelib\mixed_c_wtree_object_c_lmx_base_wavelib_readonly_double_b39255f9f3\wt_inp_to_void
-        wtree_free :: math\transform\wavelib\c_wtree_object\object_to_void
-        wtree_init :: math\transform\wavelib\mixed_c_wave_object_int_int\wave_siglength_J_to_c_wtree_object
-        wtree_summary :: math\transform\wavelib\c_wtree_object\wt_to_void
+        getDWPTCoeffs :: math\transform\wavelib\mixed_wpt_object_int_int_ref_double_int\wt_X_Y_coeffs_N_to_void
+        getDWPTNodelength :: math\transform\wavelib\mixed_wpt_object_int\wt_X_to_int
+        getDWTmra :: math\transform\wavelib\mixed_wt_object_ref_double\wt_wavecoeffs_to_ref_double
+        getMODWTmra :: math\transform\wavelib\mixed_wt_object_ref_double\wt_wavecoeffs_to_ref_double
+        getSWTmra :: math\transform\wavelib\mixed_wt_object_ref_double\wt_wavecoeffs_to_ref_double
+        getWT2Coeffs :: math\transform\wavelib\mixed_wt2_object_ref_double_int_ref_char_ref_int_ref_int\wt_wcoeffs_level_type_rows_cols_to_ref_double
+        getWTREECoeffs :: math\transform\wavelib\mixed_wtree_object_int_int_ref_double_int\wt_X_Y_coeffs_N_to_void
+        getWTREENodelength :: math\transform\wavelib\mixed_wtree_object_int\wt_X_to_int
+        icwt :: math\transform\wavelib\mixed_cwt_object_ref_double\wt_cwtop_to_void
+        idwpt :: math\transform\wavelib\mixed_wpt_object_ref_double\wt_dwtop_to_void
+        idwt :: math\transform\wavelib\mixed_wt_object_ref_double\wt_dwtop_to_void
+        idwt2 :: math\transform\wavelib\mixed_wt2_object_ref_double_ref_double\wt_wavecoeff_oup_to_void
+        imodwt :: math\transform\wavelib\mixed_wt_object_ref_double\wt_dwtop_to_void
+        imodwt2 :: math\transform\wavelib\mixed_wt2_object_ref_double_ref_double\wt_wavecoeff_oup_to_void
+        iswt :: math\transform\wavelib\mixed_wt_object_ref_double\wt_swtop_to_void
+        iswt2 :: math\transform\wavelib\mixed_wt2_object_ref_double_ref_double\wt_wavecoeffs_oup_to_void
+        modwt :: math\transform\wavelib\mixed_wt_object_const_double_ptr\wt_inp_to_void
+        modwt2 :: math\transform\wavelib\mixed_wt2_object_ref_double\wt_inp_to_ref_double
+        setCWTPadding :: math\transform\wavelib\mixed_cwt_object_int\wt_pad_to_void
+        setCWTScaleVector :: math\transform\wavelib\mixed_cwt_object_const_double_ptr_int_double_double\wt_scale_J_s0_dj_to_void
+        setCWTScales :: math\transform\wavelib\mixed_cwt_object_double_double_const_char_ptr_int\wt_s0_dj_type_power_to_void
+        setDWPTEntropy :: math\transform\wavelib\mixed_wpt_object_const_char_ptr_double\wt_entropy_eparam_to_void
+        setDWPTExtension :: math\transform\wavelib\mixed_wpt_object_const_char_ptr\wt_extension_to_void
+        setDWT2Extension :: math\transform\wavelib\mixed_wt2_object_const_char_ptr\wt_extension_to_void
+        setDWTExtension :: math\transform\wavelib\mixed_wt_object_const_char_ptr\wt_extension_to_void
+        setWTConv :: math\transform\wavelib\mixed_wt_object_const_char_ptr\wt_cmethod_to_void
+        setWTREEExtension :: math\transform\wavelib\mixed_wtree_object_const_char_ptr\wt_extension_to_void
+        swt :: math\transform\wavelib\mixed_wt_object_const_double_ptr\wt_inp_to_void
+        swt2 :: math\transform\wavelib\mixed_wt2_object_ref_double\wt_inp_to_ref_double
+        wave_free :: math\transform\wavelib\wave_object_arguments\object_to_void
+        wave_init :: math\transform\wavelib\const_char_ptr\wname_to_wave_object
+        wave_summary :: math\transform\wavelib\wave_object_arguments\obj_to_void
+        wpt_free :: math\transform\wavelib\wpt_object_arguments\object_to_void
+        wpt_init :: math\transform\wavelib\mixed_wave_object_int_int\wave_siglength_J_to_wpt_object
+        wpt_summary :: math\transform\wavelib\wpt_object_arguments\wt_to_void
+        wt2_free :: math\transform\wavelib\wt2_object_arguments\wt_to_void
+        wt2_init :: math\transform\wavelib\mixed_wave_object_const_char_ptr_int_int_int\wave_method_rows_cols_J_to_wt2_object
+        wt2_summary :: math\transform\wavelib\wt2_object_arguments\wt_to_void
+        wt_free :: math\transform\wavelib\wt_object_arguments\object_to_void
+        wt_init :: math\transform\wavelib\mixed_wave_object_const_char_ptr_int_int\wave_method_siglength_J_to_wt_object
+        wt_summary :: math\transform\wavelib\wt_object_arguments\wt_to_void
+        wtree :: math\transform\wavelib\mixed_wtree_object_const_double_ptr\wt_inp_to_void
+        wtree_free :: math\transform\wavelib\wtree_object_arguments\object_to_void
+        wtree_init :: math\transform\wavelib\mixed_wave_object_int_int\wave_siglength_J_to_wtree_object
+        wtree_summary :: math\transform\wavelib\wtree_object_arguments\wt_to_void
     Native:
-        conv_init :: math\transform\wavelib\int\NL_to_c_conv_object
-        cwt :: math\transform\wavelib\mixed_c_cwt_object_c_lmx_base_wavelib_readonly_double_b39255f9f3\wt_inp_to_void
-        cwt_free :: math\transform\wavelib\c_cwt_object\object_to_void
-        cwt_init :: math\transform\wavelib\mixed_c_lmx_base_wavelib_readonly_char_64a2d8b62d_double_int_double_int\wave_param_siglength_dt_J_to_c_cwt_object
-        cwt_summary :: math\transform\wavelib\c_cwt_object\wt_to_void
+        conv_init :: math\transform\wavelib\int\NL_to_conv_object
+        cwt :: math\transform\wavelib\mixed_cwt_object_const_double_ptr\wt_inp_to_void
+        cwt_free :: math\transform\wavelib\cwt_object_arguments\object_to_void
+        cwt_init :: math\transform\wavelib\mixed_const_char_ptr_double_int_double_int\wave_param_siglength_dt_J_to_cwt_object
+        cwt_summary :: math\transform\wavelib\cwt_object_arguments\wt_to_void
         denoise :: C99SignatureData_base_wavelib\d_e364d10cb228281d3e37
         denoise_free :: C99SignatureData_base_wavelib\d_11ed020a19a66b1f10f8
         denoise_init :: C99SignatureData_base_wavelib\d_220459529c17cfe87b9d
         dispWT2Coeffs :: math\transform\wavelib\mixed_ref_double_int_int\A_row_col_to_void
-        dwpt :: math\transform\wavelib\mixed_c_wpt_object_c_lmx_base_wavelib_readonly_double_b39255f9f3\wt_inp_to_void
-        dwt :: math\transform\wavelib\mixed_c_wt_object_c_lmx_base_wavelib_readonly_double_b39255f9f3\wt_inp_to_void
-        dwt2 :: math\transform\wavelib\mixed_c_wt2_object_ref_double\wt_inp_to_ref_double
-        fft_init :: math\transform\wavelib\int\N_sgn_to_c_fft_object
-        fft_real_init :: math\transform\wavelib\int\N_sgn_to_c_fft_real_object
+        dwpt :: math\transform\wavelib\mixed_wpt_object_const_double_ptr\wt_inp_to_void
+        dwt :: math\transform\wavelib\mixed_wt_object_const_double_ptr\wt_inp_to_void
+        dwt2 :: math\transform\wavelib\mixed_wt2_object_ref_double\wt_inp_to_ref_double
+        fft_init :: math\transform\wavelib\int\N_sgn_to_fft_object
+        fft_real_init :: math\transform\wavelib\int\N_sgn_to_fft_real_object
         getCWTScaleLength :: math\transform\wavelib\int\N
-        getDWPTCoeffs :: math\transform\wavelib\mixed_c_wpt_object_int_int_ref_double_int\wt_X_Y_coeffs_N_to_void
-        getDWPTNodelength :: math\transform\wavelib\mixed_c_wpt_object_int\wt_X_to_int
+        getDWPTCoeffs :: math\transform\wavelib\mixed_wpt_object_int_int_ref_double_int\wt_X_Y_coeffs_N_to_void
+        getDWPTNodelength :: math\transform\wavelib\mixed_wpt_object_int\wt_X_to_int
         getDWTRecCoeff :: C99SignatureData_base_wavelib\d_9e36e92d1bef94ae9a87
-        getDWTmra :: math\transform\wavelib\mixed_c_wt_object_ref_double\wt_wavecoeffs_to_ref_double
-        getMODWTmra :: math\transform\wavelib\mixed_c_wt_object_ref_double\wt_wavecoeffs_to_ref_double
-        getSWTmra :: math\transform\wavelib\mixed_c_wt_object_ref_double\wt_wavecoeffs_to_ref_double
-        getWT2Coeffs :: math\transform\wavelib\mixed_c_wt2_object_ref_double_int_ref_char_ref_int_ref_int\wt_wcoeffs_level_type_rows_cols_to_ref_double
-        getWTREECoeffs :: math\transform\wavelib\mixed_c_wtree_object_int_int_ref_double_int\wt_X_Y_coeffs_N_to_void
-        getWTREENodelength :: math\transform\wavelib\mixed_c_wtree_object_int\wt_X_to_int
-        icwt :: math\transform\wavelib\mixed_c_cwt_object_ref_double\wt_cwtop_to_void
-        idwpt :: math\transform\wavelib\mixed_c_wpt_object_ref_double\wt_dwtop_to_void
-        idwt :: math\transform\wavelib\mixed_c_wt_object_ref_double\wt_dwtop_to_void
-        idwt2 :: math\transform\wavelib\mixed_c_wt2_object_ref_double_ref_double\wt_wavecoeff_oup_to_void
-        imodwt :: math\transform\wavelib\mixed_c_wt_object_ref_double\wt_dwtop_to_void
-        imodwt2 :: math\transform\wavelib\mixed_c_wt2_object_ref_double_ref_double\wt_wavecoeff_oup_to_void
-        iswt :: math\transform\wavelib\mixed_c_wt_object_ref_double\wt_swtop_to_void
-        iswt2 :: math\transform\wavelib\mixed_c_wt2_object_ref_double_ref_double\wt_wavecoeffs_oup_to_void
+        getDWTmra :: math\transform\wavelib\mixed_wt_object_ref_double\wt_wavecoeffs_to_ref_double
+        getMODWTmra :: math\transform\wavelib\mixed_wt_object_ref_double\wt_wavecoeffs_to_ref_double
+        getSWTmra :: math\transform\wavelib\mixed_wt_object_ref_double\wt_wavecoeffs_to_ref_double
+        getWT2Coeffs :: math\transform\wavelib\mixed_wt2_object_ref_double_int_ref_char_ref_int_ref_int\wt_wcoeffs_level_type_rows_cols_to_ref_double
+        getWTREECoeffs :: math\transform\wavelib\mixed_wtree_object_int_int_ref_double_int\wt_X_Y_coeffs_N_to_void
+        getWTREENodelength :: math\transform\wavelib\mixed_wtree_object_int\wt_X_to_int
+        icwt :: math\transform\wavelib\mixed_cwt_object_ref_double\wt_cwtop_to_void
+        idwpt :: math\transform\wavelib\mixed_wpt_object_ref_double\wt_dwtop_to_void
+        idwt :: math\transform\wavelib\mixed_wt_object_ref_double\wt_dwtop_to_void
+        idwt2 :: math\transform\wavelib\mixed_wt2_object_ref_double_ref_double\wt_wavecoeff_oup_to_void
+        imodwt :: math\transform\wavelib\mixed_wt_object_ref_double\wt_dwtop_to_void
+        imodwt2 :: math\transform\wavelib\mixed_wt2_object_ref_double_ref_double\wt_wavecoeff_oup_to_void
+        iswt :: math\transform\wavelib\mixed_wt_object_ref_double\wt_swtop_to_void
+        iswt2 :: math\transform\wavelib\mixed_wt2_object_ref_double_ref_double\wt_wavecoeffs_oup_to_void
         mad :: C99SignatureData_base_wavelib\d_0b0235b1d9638d974a33
-        modwt :: math\transform\wavelib\mixed_c_wt_object_c_lmx_base_wavelib_readonly_double_b39255f9f3\wt_inp_to_void
-        modwt2 :: math\transform\wavelib\mixed_c_wt2_object_ref_double\wt_inp_to_ref_double
+        modwt :: math\transform\wavelib\mixed_wt_object_const_double_ptr\wt_inp_to_void
+        modwt2 :: math\transform\wavelib\mixed_wt2_object_ref_double\wt_inp_to_ref_double
         modwtshrink :: C99SignatureData_base_wavelib\d_8fd3ebb0fe16594c3acb
-        setCWTPadding :: math\transform\wavelib\mixed_c_cwt_object_int\wt_pad_to_void
-        setCWTScaleVector :: math\transform\wavelib\mixed_c_cwt_object_c_lmx_base_wavelib_readonly_double_b39255f9f3_int_double_double\wt_scale_J_s0_dj_to_void
-        setCWTScales :: math\transform\wavelib\mixed_c_cwt_object_double_double_c_lmx_base_wavelib_readonly_char_64a2d8b62d_int\wt_s0_dj_type_power_to_void
-        setDWPTEntropy :: math\transform\wavelib\mixed_c_wpt_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d_double\wt_entropy_eparam_to_void
-        setDWPTExtension :: math\transform\wavelib\mixed_c_wpt_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d\wt_extension_to_void
-        setDWT2Extension :: math\transform\wavelib\mixed_c_wt2_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d\wt_extension_to_void
-        setDWTExtension :: math\transform\wavelib\mixed_c_wt_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d\wt_extension_to_void
+        setCWTPadding :: math\transform\wavelib\mixed_cwt_object_int\wt_pad_to_void
+        setCWTScaleVector :: math\transform\wavelib\mixed_cwt_object_const_double_ptr_int_double_double\wt_scale_J_s0_dj_to_void
+        setCWTScales :: math\transform\wavelib\mixed_cwt_object_double_double_const_char_ptr_int\wt_s0_dj_type_power_to_void
+        setDWPTEntropy :: math\transform\wavelib\mixed_wpt_object_const_char_ptr_double\wt_entropy_eparam_to_void
+        setDWPTExtension :: math\transform\wavelib\mixed_wpt_object_const_char_ptr\wt_extension_to_void
+        setDWT2Extension :: math\transform\wavelib\mixed_wt2_object_const_char_ptr\wt_extension_to_void
+        setDWTExtension :: math\transform\wavelib\mixed_wt_object_const_char_ptr\wt_extension_to_void
         setDenoiseMethod :: C99SignatureData_base_wavelib\d_921d8a7709be9af3392c
         setDenoiseParameters :: C99SignatureData_base_wavelib\d_a2886888a3ad82634892
         setDenoiseWTExtension :: C99SignatureData_base_wavelib\d_09e3a901e94ad97bad9a
         setDenoiseWTMethod :: C99SignatureData_base_wavelib\d_2ef6e2b6701c394f1c69
-        setWTConv :: math\transform\wavelib\mixed_c_wt_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d\wt_cmethod_to_void
-        setWTREEExtension :: math\transform\wavelib\mixed_c_wtree_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d\wt_extension_to_void
+        setWTConv :: math\transform\wavelib\mixed_wt_object_const_char_ptr\wt_cmethod_to_void
+        setWTREEExtension :: math\transform\wavelib\mixed_wtree_object_const_char_ptr\wt_extension_to_void
         sureshrink :: C99SignatureData_base_wavelib\d_11041b3cc5369010c761
-        swt :: math\transform\wavelib\mixed_c_wt_object_c_lmx_base_wavelib_readonly_double_b39255f9f3\wt_inp_to_void
-        swt2 :: math\transform\wavelib\mixed_c_wt2_object_ref_double\wt_inp_to_ref_double
+        swt :: math\transform\wavelib\mixed_wt_object_const_double_ptr\wt_inp_to_void
+        swt2 :: math\transform\wavelib\mixed_wt2_object_ref_double\wt_inp_to_ref_double
         visushrink :: C99SignatureData_base_wavelib\d_11041b3cc5369010c761
-        wave_free :: math\transform\wavelib\c_wave_object\object_to_void
-        wave_init :: math\transform\wavelib\c_lmx_base_wavelib_readonly_char_64a2d8b62d\wname_to_c_wave_object
-        wave_summary :: math\transform\wavelib\c_wave_object\obj_to_void
-        wpt_free :: math\transform\wavelib\c_wpt_object\object_to_void
-        wpt_init :: math\transform\wavelib\mixed_c_wave_object_int_int\wave_siglength_J_to_c_wpt_object
-        wpt_summary :: math\transform\wavelib\c_wpt_object\wt_to_void
-        wt2_free :: math\transform\wavelib\c_wt2_object\wt_to_void
-        wt2_init :: math\transform\wavelib\mixed_c_wave_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d_int_int_int\wave_method_rows_cols_J_to_c_wt2_object
-        wt2_summary :: math\transform\wavelib\c_wt2_object\wt_to_void
-        wt_free :: math\transform\wavelib\c_wt_object\object_to_void
-        wt_init :: math\transform\wavelib\mixed_c_wave_object_c_lmx_base_wavelib_readonly_char_64a2d8b62d_int_int\wave_method_siglength_J_to_c_wt_object
-        wt_summary :: math\transform\wavelib\c_wt_object\wt_to_void
-        wtree :: math\transform\wavelib\mixed_c_wtree_object_c_lmx_base_wavelib_readonly_double_b39255f9f3\wt_inp_to_void
-        wtree_free :: math\transform\wavelib\c_wtree_object\object_to_void
-        wtree_init :: math\transform\wavelib\mixed_c_wave_object_int_int\wave_siglength_J_to_c_wtree_object
-        wtree_summary :: math\transform\wavelib\c_wtree_object\wt_to_void
+        wave_free :: math\transform\wavelib\wave_object_arguments\object_to_void
+        wave_init :: math\transform\wavelib\const_char_ptr\wname_to_wave_object
+        wave_summary :: math\transform\wavelib\wave_object_arguments\obj_to_void
+        wpt_free :: math\transform\wavelib\wpt_object_arguments\object_to_void
+        wpt_init :: math\transform\wavelib\mixed_wave_object_int_int\wave_siglength_J_to_wpt_object
+        wpt_summary :: math\transform\wavelib\wpt_object_arguments\wt_to_void
+        wt2_free :: math\transform\wavelib\wt2_object_arguments\wt_to_void
+        wt2_init :: math\transform\wavelib\mixed_wave_object_const_char_ptr_int_int_int\wave_method_rows_cols_J_to_wt2_object
+        wt2_summary :: math\transform\wavelib\wt2_object_arguments\wt_to_void
+        wt_free :: math\transform\wavelib\wt_object_arguments\object_to_void
+        wt_init :: math\transform\wavelib\mixed_wave_object_const_char_ptr_int_int\wave_method_siglength_J_to_wt_object
+        wt_summary :: math\transform\wavelib\wt_object_arguments\wt_to_void
+        wtree :: math\transform\wavelib\mixed_wtree_object_const_double_ptr\wt_inp_to_void
+        wtree_free :: math\transform\wavelib\wtree_object_arguments\object_to_void
+        wtree_init :: math\transform\wavelib\mixed_wave_object_int_int\wave_siglength_J_to_wtree_object
+        wtree_summary :: math\transform\wavelib\wtree_object_arguments\wt_to_void
 
 C99SignatureIndex_base_wavelib:
     []char: format "lmx.named-c-contracts.v1"

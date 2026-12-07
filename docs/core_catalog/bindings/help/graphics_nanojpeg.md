@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jpeg` | `c.lmx_graphics_nanojpeg_readonly_void_f2c9c02075` | — |
-| `size` | `c.lmx_graphics_nanojpeg_readonly_int_6d25af5a9d` | — |
+| `jpeg` | `const_void_ptr` | — |
+| `size` | `const_int` | — |
+
+**LMX result type:** `nj_result_t`.
 
 ```c
 nj_result_t njDecode ( const void * jpeg , const int size )
@@ -24,7 +26,7 @@ njDecode: Decode a JPEG image. Decodes a memory dump of a JPEG file into interna
 
 **Result:** The error code in case of failure, or NJ_OK (zero) on success.
 
-**Call shape [`njDecode`](../image.lm2#L64756):**
+**Call shape [`njDecode`](../image.lm2#L73196):**
 
 ```lm2
 image\nanojpeg\njDecode(input_jpeg input_size)
@@ -50,7 +52,7 @@ njDone: Uninitialize NanoJPEG. Resets NanoJPEG's internal state and frees all me
 
 **Native result:** `void`.
 
-**Call shape [`njDone`](../image.lm2#L64809):**
+**Call shape [`njDone`](../image.lm2#L73259):**
 
 ```lm2
 image\nanojpeg\njDone()
@@ -68,6 +70,8 @@ Source: [nanojpeg.c:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 int njGetHeight ( void )
 ```
@@ -76,7 +80,7 @@ njGetHeight: Return the height (in pixels) of the most recently decoded image. I
 
 **Native result:** `int`.
 
-**Call shape [`njGetHeight`](../image.lm2#L64779):**
+**Call shape [`njGetHeight`](../image.lm2#L73217):**
 
 ```lm2
 image\nanojpeg\njGetHeight()
@@ -94,6 +98,8 @@ Source: [nanojpeg.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `@uchar`.
+
 ```c
 unsigned char * njGetImage ( void )
 ```
@@ -102,7 +108,7 @@ njGetImage: Returns the decoded image data. Returns a pointer to the most recent
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`njGetImage`](../image.lm2#L64769):**
+**Call shape [`njGetImage`](../image.lm2#L73250):**
 
 ```lm2
 image\nanojpeg\njGetImage()
@@ -120,6 +126,8 @@ Source: [nanojpeg.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 int njGetImageSize ( void )
 ```
@@ -128,7 +136,7 @@ njGetImageSize: Returns the size (in bytes) of the image data returned by njGetI
 
 **Native result:** `int`.
 
-**Call shape [`njGetImageSize`](../image.lm2#L64786):**
+**Call shape [`njGetImageSize`](../image.lm2#L73224):**
 
 ```lm2
 image\nanojpeg\njGetImageSize()
@@ -146,6 +154,8 @@ Source: [nanojpeg.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 int njGetWidth ( void )
 ```
@@ -154,7 +164,7 @@ njGetWidth: Return the width (in pixels) of the most recently decoded image. If 
 
 **Native result:** `int`.
 
-**Call shape [`njGetWidth`](../image.lm2#L64793):**
+**Call shape [`njGetWidth`](../image.lm2#L73231):**
 
 ```lm2
 image\nanojpeg\njGetWidth()
@@ -180,7 +190,7 @@ njInit: Initialize NanoJPEG. For safety reasons, this should be called at least 
 
 **Native result:** `void`.
 
-**Call shape [`njInit`](../image.lm2#L64816):**
+**Call shape [`njInit`](../image.lm2#L73266):**
 
 ```lm2
 image\nanojpeg\njInit()
@@ -198,6 +208,8 @@ Source: [nanojpeg.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 int njIsColor ( void )
 ```
@@ -206,7 +218,7 @@ njIsColor: Return 1 if the most recently decoded image is a color image (RGB) or
 
 **Native result:** `int`.
 
-**Call shape [`njIsColor`](../image.lm2#L64800):**
+**Call shape [`njIsColor`](../image.lm2#L73238):**
 
 ```lm2
 image\nanojpeg\njIsColor()

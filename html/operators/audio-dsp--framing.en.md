@@ -12,7 +12,7 @@ A frame generator combines a header, payload and protection settings into a sign
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L3835) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4616) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 <a id="purpose-framing"></a>
 ## Frames and packet transmission
@@ -31,11 +31,11 @@ Construct and recognize transmission frames and packets.
 | `_callback`, `_userdata` | Completed-frame callback and user data. |
 | `_bps`, `_k`, `_m` | Bits per symbol, samples per symbol and filter delay in symbols. |
 
-- [`audio\dsp\bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L29084)
+- [`audio\dsp\bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L27543)
 
   create bpacketgen object
 
-  **Call shape [`bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L29084):**
+  **Call shape [`bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L27543):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_create(input__m input__dec_msg_len input__crc input__fec0 input__fec1)
@@ -47,11 +47,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6747a2bb8f269ca3).
 
-- [`audio\dsp\bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4310)
+- [`audio\dsp\bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5207)
 
   destroy bpacketgen object, freeing all internally-allocated memory
 
-  **Call shape [`bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4310):**
+  **Call shape [`bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5207):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_destroy(input__q)
@@ -63,11 +63,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1ebb598b31617b51).
 
-- [`audio\dsp\bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L12617)
+- [`audio\dsp\bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L11297)
 
   Encode a raw message into a packet suitable for transmission
 
-  **Call shape [`bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L12617):**
+  **Call shape [`bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L11297):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_encode(input__q input__msg_dec input__packet)
@@ -79,11 +79,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_133af82249948e60).
 
-- [`audio\dsp\bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L4301)
+- [`audio\dsp\bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L5198)
 
   return length of full packet
 
-  **Call shape [`bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L4301):**
+  **Call shape [`bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L5198):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_get_packet_len(input__q)
@@ -95,11 +95,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a2d1a1fc5c72f1bd).
 
-- [`audio\dsp\bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L4316)
+- [`audio\dsp\bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L5213)
 
   print bpacketgen internals to stdout
 
-  **Call shape [`bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L4316):**
+  **Call shape [`bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L5213):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_print(input__q)
@@ -111,11 +111,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_585c0b61e86d6c38).
 
-- [`audio\dsp\bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12638)
+- [`audio\dsp\bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11318)
 
   re-create bpacketgen object from old object
 
-  **Call shape [`bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12638):**
+  **Call shape [`bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11318):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_recreate(input__q input__m input__dec_msg_len input__crc input__fec0 input__fec1)
@@ -127,11 +127,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6dbe54c6eb169a21).
 
-- [`audio\dsp\bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L27160)
+- [`audio\dsp\bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L25634)
 
   Create bpacketsync object, suitable for recovering data from a bpacketgen object
 
-  **Call shape [`bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L27160):**
+  **Call shape [`bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L25634):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_create(input__m input__callback input__userdata)
@@ -143,11 +143,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_26d73b5f92bcfc39).
 
-- [`audio\dsp\bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4327)
+- [`audio\dsp\bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5234)
 
   destroy bpacketsync object, freeing all internally-allocated memory
 
-  **Call shape [`bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4327):**
+  **Call shape [`bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5234):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_destroy(input__q)
@@ -159,11 +159,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_79c46ba2dfd694ff).
 
-- [`audio\dsp\bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L12693)
+- [`audio\dsp\bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11333)
 
   run synchronizer on array of input bytes
 
-  **Call shape [`bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L12693):**
+  **Call shape [`bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11333):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_execute(input__q input__bytes input__n)
@@ -175,11 +175,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1fe060d6fb4748e8).
 
-- [`audio\dsp\bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L12651)
+- [`audio\dsp\bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L11346)
 
   execute one bit at a time
 
-  **Call shape [`bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L12651):**
+  **Call shape [`bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L11346):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_execute_bit(input__q input__bit)
@@ -191,11 +191,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_41cb57fe7ad44a43).
 
-- [`audio\dsp\bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L12663)
+- [`audio\dsp\bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L11358)
 
   run synchronizer on input byte
 
-  **Call shape [`bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L12663):**
+  **Call shape [`bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L11358):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_execute_byte(input__q input__byte)
@@ -207,11 +207,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1f4eeee04f222a68).
 
-- [`audio\dsp\bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L12678)
+- [`audio\dsp\bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L11373)
 
   run synchronizer on input symbol
 
-  **Call shape [`bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L12678):**
+  **Call shape [`bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L11373):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_execute_sym(input__q input__sym input__bps)
@@ -223,11 +223,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c56713786f019091).
 
-- [`audio\dsp\bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L4333)
+- [`audio\dsp\bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L5240)
 
   print bpacketsync internals to stdout
 
-  **Call shape [`bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L4333):**
+  **Call shape [`bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L5240):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_print(input__q)
@@ -239,11 +239,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6d253a18adb19e08).
 
-- [`audio\dsp\bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L4339)
+- [`audio\dsp\bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5246)
 
   reset bpacketsync internal state
 
-  **Call shape [`bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L4339):**
+  **Call shape [`bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5246):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_reset(input__q)
@@ -255,11 +255,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_16f2091788146f74).
 
-- [`audio\dsp\packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27953)
+- [`audio\dsp\packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L26234)
 
   Compute the number of decoded bytes before packetizing
 
-  **Call shape [`packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27953):**
+  **Call shape [`packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L26234):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_compute_dec_msg_len(input__k input__crc input__fec0 input__fec1)
@@ -271,11 +271,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e0509ea2792cc8c).
 
-- [`audio\dsp\packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27969)
+- [`audio\dsp\packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L26250)
 
   Compute the number of encoded bytes after packetizing
 
-  **Call shape [`packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27969):**
+  **Call shape [`packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L26250):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_compute_enc_msg_len(input__n input__crc input__fec0 input__fec1)
@@ -287,11 +287,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c47abccfc805e552).
 
-- [`audio\dsp\packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L8967)
+- [`audio\dsp\packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L29511)
 
   Copy object including all internal objects and state
 
-  **Call shape [`packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L8967):**
+  **Call shape [`packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L29511):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_copy(input__p)
@@ -303,11 +303,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a6f2389048a44115).
 
-- [`audio\dsp\packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L27937)
+- [`audio\dsp\packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L26218)
 
   Create packetizer object _n : number of uncoded input bytes
 
-  **Call shape [`packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L27937):**
+  **Call shape [`packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L26218):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_create(input__dec_msg_len input__crc input__fec0 input__fec1)
@@ -319,11 +319,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d118b98c0e191797).
 
-- [`audio\dsp\packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L19813)
+- [`audio\dsp\packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L18958)
 
   Execute the packetizer to decode an input message, return validity check of resulting data
 
-  **Call shape [`packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L19813):**
+  **Call shape [`packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L18958):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_decode(input__p input__pkt input__msg)
@@ -335,11 +335,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9422f941002f9d70).
 
-- [`audio\dsp\packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L19821)
+- [`audio\dsp\packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L18966)
 
   Execute the packetizer to decode an input message, return validity check of resulting data
 
-  **Call shape [`packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L19821):**
+  **Call shape [`packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L18966):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_decode_soft(input__p input__pkt input__msg)
@@ -351,11 +351,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f1f159b64407bdc9).
 
-- [`audio\dsp\packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9003)
+- [`audio\dsp\packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29547)
 
   Destroy packetizer object
 
-  **Call shape [`packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9003):**
+  **Call shape [`packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29547):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_destroy(input__p)
@@ -367,11 +367,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cc9255af44f3c9d7).
 
-- [`audio\dsp\packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L19799)
+- [`audio\dsp\packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L18944)
 
   Execute the packetizer on an input message
 
-  **Call shape [`packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L19799):**
+  **Call shape [`packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L18944):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_encode(input__p input__msg input__pkt)
@@ -383,11 +383,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0a56081a7beeff72).
 
-- [`audio\dsp\packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L8977)
+- [`audio\dsp\packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L29521)
 
   Get the specified data integrity check
 
-  **Call shape [`packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L8977):**
+  **Call shape [`packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L29521):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_get_crc(input__p)
@@ -399,11 +399,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3c343c4337a5d452).
 
-- [`audio\dsp\packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L9019)
+- [`audio\dsp\packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L29563)
 
   Get the length of the decoded message
 
-  **Call shape [`packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L9019):**
+  **Call shape [`packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L29563):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_get_dec_msg_len(input__p)
@@ -415,11 +415,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2c1631c41a251fa8).
 
-- [`audio\dsp\packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L9025)
+- [`audio\dsp\packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L29569)
 
   Get the length of the encoded message
 
-  **Call shape [`packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L9025):**
+  **Call shape [`packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L29569):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_get_enc_msg_len(input__p)
@@ -431,11 +431,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d04faf613e0a7352).
 
-- [`audio\dsp\packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L8987)
+- [`audio\dsp\packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L29531)
 
   Get the specified inner forward error-correction scheme
 
-  **Call shape [`packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L8987):**
+  **Call shape [`packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L29531):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_get_fec0(input__p)
@@ -447,11 +447,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0368a190a724cbcd).
 
-- [`audio\dsp\packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L8993)
+- [`audio\dsp\packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L29537)
 
   Get the specified outer forward error-correction scheme
 
-  **Call shape [`packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L8993):**
+  **Call shape [`packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L29537):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_get_fec1(input__p)
@@ -463,11 +463,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b261a0a3eb0349aa).
 
-- [`audio\dsp\packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L9009)
+- [`audio\dsp\packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L29553)
 
   Print packetizer object internals
 
-  **Call shape [`packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L9009):**
+  **Call shape [`packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L29553):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_print(input__p)
@@ -479,11 +479,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_82d5ea15fcb2071b).
 
-- [`audio\dsp\packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L19840)
+- [`audio\dsp\packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18985)
 
   Re-create packetizer object _n : number of uncoded input bytes
 
-  **Call shape [`packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L19840):**
+  **Call shape [`packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18985):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_recreate(input__p input__dec_msg_len input__crc input__fec0 input__fec1)
@@ -507,11 +507,11 @@ Construct and recognize transmission frames and packets.
 | `_callback`, `_userdata`, `_context` | Detected-frame callback and its user data. |
 | `_stats`, `_filename` | Decoding statistics and filename for diagnostic output. |
 
-- [`audio\dsp\dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L5131)
+- [`audio\dsp\dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L6340)
 
   copy object
 
-  **Call shape [`dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L5131):**
+  **Call shape [`dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L6340):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64gen_copy(input_q_orig)
@@ -533,11 +533,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5b5409f92039cc4).
 
-- [`audio\dsp\dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5105)
+- [`audio\dsp\dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6314)
 
   destroy dsssframe64gen object
 
-  **Call shape [`dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5105):**
+  **Call shape [`dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6314):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64gen_destroy(input__q)
@@ -549,11 +549,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_588e0fd3f4624550).
 
-- [`audio\dsp\dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L13527)
+- [`audio\dsp\dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L12210)
 
   generate a frame _frame : output frame samples, [size: dsssframegen64gen_get_frame_len() x 1]
 
-  **Call shape [`dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L13527):**
+  **Call shape [`dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L12210):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64gen_execute(input__q input__header input__payload input__buf)
@@ -565,11 +565,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b1bdd55cbec5a972).
 
-- [`audio\dsp\dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L5121)
+- [`audio\dsp\dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L6330)
 
   get length of assembled frame (samples)
 
-  **Call shape [`dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L5121):**
+  **Call shape [`dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L6330):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64gen_get_frame_len(input__q)
@@ -581,11 +581,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_92e624f1aefa8c45).
 
-- [`audio\dsp\dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L5111)
+- [`audio\dsp\dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L6320)
 
   print dsssframe64gen object internals
 
-  **Call shape [`dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L5111):**
+  **Call shape [`dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L6320):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64gen_print(input__q)
@@ -597,11 +597,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d4873bed6c1b4c78).
 
-- [`audio\dsp\dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L5201)
+- [`audio\dsp\dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L6420)
 
   copy object
 
-  **Call shape [`dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L5201):**
+  **Call shape [`dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L6420):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_copy(input_q_orig)
@@ -613,11 +613,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ad47627d7ac7ba42).
 
-- [`audio\dsp\dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L16521)
+- [`audio\dsp\dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L15374)
 
   create dsssframe64sync object _context : user-defined data object passed to callback
 
-  **Call shape [`dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L16521):**
+  **Call shape [`dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L15374):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_create(input__callback input__userdata)
@@ -629,11 +629,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_229711158aa3fda5).
 
-- [`audio\dsp\dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5168)
+- [`audio\dsp\dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6387)
 
   destroy frame synchronizer object, freeing all internal memory
 
-  **Call shape [`dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5168):**
+  **Call shape [`dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6387):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_destroy(input__q)
@@ -645,11 +645,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c24b53494180d880).
 
-- [`audio\dsp\dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L13593)
+- [`audio\dsp\dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L12276)
 
   execute frame synchronizer
 
-  **Call shape [`dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L13593):**
+  **Call shape [`dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L12276):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_execute(input__q input__buf input__buf_len)
@@ -661,11 +661,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_89c8dc5a2451dac8).
 
-- [`audio\dsp\dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5142)
+- [`audio\dsp\dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6377)
 
   retrieve frame data statistics
 
-  **Call shape [`dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5142):**
+  **Call shape [`dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6377):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_get_framedatastats(input__q)
@@ -677,11 +677,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_56e291544f62dbc7).
 
-- [`audio\dsp\dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L5152)
+- [`audio\dsp\dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L6361)
 
   get carrier offset search range [radians/sample]
 
-  **Call shape [`dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L5152):**
+  **Call shape [`dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L6361):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_get_range(input__q)
@@ -693,11 +693,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2f94413f9312e81a).
 
-- [`audio\dsp\dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L5158)
+- [`audio\dsp\dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6367)
 
   get detection threshold
 
-  **Call shape [`dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L5158):**
+  **Call shape [`dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6367):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_get_threshold(input__q)
@@ -709,9 +709,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3d960f65ea298991).
 
-- [`audio\dsp\dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L5173)
+- [`audio\dsp\dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6392)
 
-  **Call shape [`dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L5173):**
+  **Call shape [`dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6392):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_is_frame_open(input__q)
@@ -723,11 +723,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_008294fc5ef5b7fb).
 
-- [`audio\dsp\dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L5179)
+- [`audio\dsp\dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L6398)
 
   print frame synchronizer object internals
 
-  **Call shape [`dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L5179):**
+  **Call shape [`dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L6398):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_print(input__q)
@@ -739,11 +739,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9652b018b7237e18).
 
-- [`audio\dsp\dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5185)
+- [`audio\dsp\dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6404)
 
   reset frame synchronizer object
 
-  **Call shape [`dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5185):**
+  **Call shape [`dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6404):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_reset(input__q)
@@ -755,11 +755,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6d63f47f2a0f2c3c).
 
-- [`audio\dsp\dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5191)
+- [`audio\dsp\dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6410)
 
   reset frame data statistics
 
-  **Call shape [`dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5191):**
+  **Call shape [`dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6410):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_reset_framedatastats(input__q)
@@ -771,11 +771,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_933ad44dc4c1b55c).
 
-- [`audio\dsp\dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L13540)
+- [`audio\dsp\dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L12248)
 
   set the callback function
 
-  **Call shape [`dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L13540):**
+  **Call shape [`dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L12248):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_set_callback(input__q input__callback)
@@ -787,11 +787,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ea4b7e9471d2f296).
 
-- [`audio\dsp\dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L13578)
+- [`audio\dsp\dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L12261)
 
   set the user-defined data field (context)
 
-  **Call shape [`dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L13578):**
+  **Call shape [`dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L12261):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_set_context(input__q input__context)
@@ -803,11 +803,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aae6d3a918ac43b0).
 
-- [`audio\dsp\dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L13553)
+- [`audio\dsp\dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L12223)
 
   set carrier offset search range
 
-  **Call shape [`dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L13553):**
+  **Call shape [`dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L12223):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_set_range(input__q input__dphi_max)
@@ -819,11 +819,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_59ec3395c283e275).
 
-- [`audio\dsp\dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L13565)
+- [`audio\dsp\dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L12235)
 
   set detection threshold
 
-  **Call shape [`dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L13565):**
+  **Call shape [`dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L12235):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_set_threshold(input__q input__threshold)
@@ -835,11 +835,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_51c03a81ea7db8f0).
 
-- [`audio\dsp\dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L13610)
+- [`audio\dsp\dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L12293)
 
   assemble a frame from an array of data
 
-  **Call shape [`dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L13610):**
+  **Call shape [`dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L12293):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_assemble(input__q input__header input__payload input__payload_len)
@@ -851,9 +851,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4364d7069ea2676d).
 
-- [`audio\dsp\dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29650)
+- [`audio\dsp\dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L30305)
 
-  **Call shape [`dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29650):**
+  **Call shape [`dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L30305):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_create(input__props)
@@ -865,9 +865,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_84024075c362a5f9).
 
-- [`audio\dsp\dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5211)
+- [`audio\dsp\dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6440)
 
-  **Call shape [`dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5211):**
+  **Call shape [`dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6440):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_destroy(input__q)
@@ -879,9 +879,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a0107d13502de1dc).
 
-- [`audio\dsp\dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L5230)
+- [`audio\dsp\dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6459)
 
-  **Call shape [`dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L5230):**
+  **Call shape [`dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6459):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_getframelen(input__q)
@@ -893,9 +893,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_62f8cf6c942cc406).
 
-- [`audio\dsp\dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L13622)
+- [`audio\dsp\dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L12305)
 
-  **Call shape [`dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L13622):**
+  **Call shape [`dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L12305):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_getprops(input__q input__props)
@@ -907,9 +907,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_75e8219948c65358).
 
-- [`audio\dsp\dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L5216)
+- [`audio\dsp\dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6445)
 
-  **Call shape [`dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L5216):**
+  **Call shape [`dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6445):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_is_assembled(input__q)
@@ -921,9 +921,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e986ae60dcf3f7d1).
 
-- [`audio\dsp\dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L5221)
+- [`audio\dsp\dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6450)
 
-  **Call shape [`dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L5221):**
+  **Call shape [`dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6450):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_reset(input__q)
@@ -935,9 +935,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e073789c307ffa62).
 
-- [`audio\dsp\dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13660)
+- [`audio\dsp\dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L12343)
 
-  **Call shape [`dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13660):**
+  **Call shape [`dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L12343):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_set_header_len(input__q input__len)
@@ -949,9 +949,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5372d1d3e163851a).
 
-- [`audio\dsp\dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13628)
+- [`audio\dsp\dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L12311)
 
-  **Call shape [`dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13628):**
+  **Call shape [`dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L12311):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_set_header_props(input__q input__props)
@@ -963,9 +963,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_85a3ab0ddc5fe180).
 
-- [`audio\dsp\dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L13634)
+- [`audio\dsp\dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L12317)
 
-  **Call shape [`dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L13634):**
+  **Call shape [`dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L12317):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_setprops(input__q input__props)
@@ -977,9 +977,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_61cd2a5d08815534).
 
-- [`audio\dsp\dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L13648)
+- [`audio\dsp\dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L12331)
 
-  **Call shape [`dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L13648):**
+  **Call shape [`dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L12331):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_write_samples(input__q input__buffer input__buffer_len)
@@ -991,9 +991,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d3523d705a9486a3).
 
-- [`audio\dsp\dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16532)
+- [`audio\dsp\dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15385)
 
-  **Call shape [`dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16532):**
+  **Call shape [`dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15385):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_create(input__callback input__userdata)
@@ -1005,9 +1005,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1324c2aec3e279ef).
 
-- [`audio\dsp\dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L5249)
+- [`audio\dsp\dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6498)
 
-  **Call shape [`dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L5249):**
+  **Call shape [`dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6498):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_debug_disable(input__q)
@@ -1019,9 +1019,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e6f286b19db08c5b).
 
-- [`audio\dsp\dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L5254)
+- [`audio\dsp\dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6503)
 
-  **Call shape [`dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L5254):**
+  **Call shape [`dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6503):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_debug_enable(input__q)
@@ -1033,9 +1033,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b96d7347d6559b30).
 
-- [`audio\dsp\dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L13672)
+- [`audio\dsp\dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L12355)
 
-  **Call shape [`dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L13672):**
+  **Call shape [`dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L12355):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_debug_print(input__q input__filename)
@@ -1047,9 +1047,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7ad5b24ce64985bb).
 
-- [`audio\dsp\dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L13684)
+- [`audio\dsp\dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L12367)
 
-  **Call shape [`dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L13684):**
+  **Call shape [`dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L12367):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_decode_header_soft(input__q input__soft)
@@ -1061,9 +1061,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e7376f1e3b8e101).
 
-- [`audio\dsp\dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L13690)
+- [`audio\dsp\dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L12373)
 
-  **Call shape [`dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L13690):**
+  **Call shape [`dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L12373):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_decode_payload_soft(input__q input__soft)
@@ -1075,9 +1075,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dd7c876d2b9b4995).
 
-- [`audio\dsp\dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5259)
+- [`audio\dsp\dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6508)
 
-  **Call shape [`dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5259):**
+  **Call shape [`dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6508):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_destroy(input__q)
@@ -1089,9 +1089,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5dc61bdfcda42068).
 
-- [`audio\dsp\dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L13716)
+- [`audio\dsp\dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L12399)
 
-  **Call shape [`dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L13716):**
+  **Call shape [`dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L12399):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_execute(input__q input__x input__n)
@@ -1103,9 +1103,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4b6fe91b511fbd00).
 
-- [`audio\dsp\dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5240)
+- [`audio\dsp\dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6489)
 
-  **Call shape [`dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5240):**
+  **Call shape [`dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6489):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_get_framedatastats(input__q)
@@ -1117,9 +1117,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_98c57efe88dbd64d).
 
-- [`audio\dsp\dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L5264)
+- [`audio\dsp\dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6513)
 
-  **Call shape [`dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L5264):**
+  **Call shape [`dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6513):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_is_frame_open(input__q)
@@ -1131,9 +1131,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cb4f0385fd10e305).
 
-- [`audio\dsp\dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L5269)
+- [`audio\dsp\dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6518)
 
-  **Call shape [`dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L5269):**
+  **Call shape [`dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6518):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_print(input__q)
@@ -1145,9 +1145,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_08495a0517b3693e).
 
-- [`audio\dsp\dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5274)
+- [`audio\dsp\dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6523)
 
-  **Call shape [`dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5274):**
+  **Call shape [`dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6523):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_reset(input__q)
@@ -1159,9 +1159,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e281a966b4c41609).
 
-- [`audio\dsp\dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5279)
+- [`audio\dsp\dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6528)
 
-  **Call shape [`dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5279):**
+  **Call shape [`dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6528):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_reset_framedatastats(input__q)
@@ -1173,9 +1173,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_176ca22e23271ad6).
 
-- [`audio\dsp\dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13728)
+- [`audio\dsp\dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L12411)
 
-  **Call shape [`dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13728):**
+  **Call shape [`dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L12411):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_set_header_len(input__q input__len)
@@ -1187,9 +1187,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7277e0ff0508e36c).
 
-- [`audio\dsp\dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13702)
+- [`audio\dsp\dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L12385)
 
-  **Call shape [`dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13702):**
+  **Call shape [`dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L12385):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_set_header_props(input__q input__props)
@@ -1201,11 +1201,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd48e0c4f3d8c82c).
 
-- [`audio\dsp\flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16268)
+- [`audio\dsp\flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14955)
 
   assemble a frame from an array of data
 
-  **Call shape [`flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16268):**
+  **Call shape [`flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14955):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_assemble(input__q input__header input__payload input__payload_len)
@@ -1217,11 +1217,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6a451e34c310d8b1).
 
-- [`audio\dsp\flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29670)
+- [`audio\dsp\flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L30325)
 
   create flexframegen object
 
-  **Call shape [`flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29670):**
+  **Call shape [`flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L30325):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_create(input__props)
@@ -1233,11 +1233,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_379a0326a4d8716e).
 
-- [`audio\dsp\flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6639)
+- [`audio\dsp\flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8262)
 
   destroy flexframegen object
 
-  **Call shape [`flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6639):**
+  **Call shape [`flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8262):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_destroy(input__q)
@@ -1249,11 +1249,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_84ca6c67101e0799).
 
-- [`audio\dsp\flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6667)
+- [`audio\dsp\flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8290)
 
   get length of assembled frame (samples)
 
-  **Call shape [`flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6667):**
+  **Call shape [`flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8290):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_getframelen(input__q)
@@ -1265,11 +1265,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a717cccd72a14c68).
 
-- [`audio\dsp\flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L16281)
+- [`audio\dsp\flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L14968)
 
   get frame properties
 
-  **Call shape [`flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L16281):**
+  **Call shape [`flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L14968):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_getprops(input__q input__props)
@@ -1281,11 +1281,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4d9dbb32d44b87c4).
 
-- [`audio\dsp\flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6645)
+- [`audio\dsp\flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8268)
 
   Return flag indicating if frame is assembled or not
 
-  **Call shape [`flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6645):**
+  **Call shape [`flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8268):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_is_assembled(input__q)
@@ -1297,11 +1297,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4801e6e52877fd36).
 
-- [`audio\dsp\flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L6651)
+- [`audio\dsp\flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8274)
 
   print flexframegen object internals
 
-  **Call shape [`flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L6651):**
+  **Call shape [`flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8274):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_print(input__q)
@@ -1313,11 +1313,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3e0c626d05c05dea).
 
-- [`audio\dsp\flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6657)
+- [`audio\dsp\flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8280)
 
   reset flexframegen object internals
 
-  **Call shape [`flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6657):**
+  **Call shape [`flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8280):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_reset(input__q)
@@ -1329,11 +1329,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7534d434d3460b76).
 
-- [`audio\dsp\flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16324)
+- [`audio\dsp\flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15011)
 
   set length of user-defined portion of header
 
-  **Call shape [`flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16324):**
+  **Call shape [`flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15011):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_set_header_len(input__q input__len)
@@ -1345,11 +1345,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_080da2d983e95e8b).
 
-- [`audio\dsp\flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L16288)
+- [`audio\dsp\flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L14975)
 
   set properties for header section
 
-  **Call shape [`flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L16288):**
+  **Call shape [`flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L14975):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_set_header_props(input__q input__props)
@@ -1361,11 +1361,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_30a107c0779dc173).
 
-- [`audio\dsp\flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L16295)
+- [`audio\dsp\flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L14982)
 
   set frame properties
 
-  **Call shape [`flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L16295):**
+  **Call shape [`flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L14982):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_setprops(input__q input__props)
@@ -1377,11 +1377,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fb5143e439b441e2).
 
-- [`audio\dsp\flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16311)
+- [`audio\dsp\flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14998)
 
   write samples of assembled frame, two samples at a time, returning '1' when frame is complete, '0' otherwise. Zeros will be written to the buffer if the frame is not assembled
 
-  **Call shape [`flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16311):**
+  **Call shape [`flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14998):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_write_samples(input__q input__buffer input__buffer_len)
@@ -1393,9 +1393,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e99831494893d226).
 
-- [`audio\dsp\flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29660)
+- [`audio\dsp\flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L30315)
 
-  **Call shape [`flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29660):**
+  **Call shape [`flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L30315):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegenprops_init_default(input__fgprops)
@@ -1407,11 +1407,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0375f08b17f95e9a).
 
-- [`audio\dsp\flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16544)
+- [`audio\dsp\flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15397)
 
   create flexframesync object
 
-  **Call shape [`flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16544):**
+  **Call shape [`flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15397):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_create(input__callback input__userdata)
@@ -1423,11 +1423,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f6fb66f1fb6dbdf7).
 
-- [`audio\dsp\flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6688)
+- [`audio\dsp\flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8331)
 
   Disable debugging capabilities
 
-  **Call shape [`flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6688):**
+  **Call shape [`flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8331):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_debug_disable(input__q)
@@ -1439,11 +1439,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_400361135f5aba29).
 
-- [`audio\dsp\flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6694)
+- [`audio\dsp\flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8337)
 
   Enable debugging capabilities
 
-  **Call shape [`flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6694):**
+  **Call shape [`flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8337):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_debug_enable(input__q)
@@ -1455,11 +1455,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c9466bb105dcd48e).
 
-- [`audio\dsp\flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16337)
+- [`audio\dsp\flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L15024)
 
   Export debugging to particular file
 
-  **Call shape [`flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16337):**
+  **Call shape [`flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L15024):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_debug_print(input__q input__filename)
@@ -1471,11 +1471,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b6f789967fdbeb61).
 
-- [`audio\dsp\flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L16350)
+- [`audio\dsp\flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L15037)
 
   enable or disable soft decoding of header
 
-  **Call shape [`flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L16350):**
+  **Call shape [`flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L15037):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_decode_header_soft(input__q input__soft)
@@ -1487,11 +1487,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a9d1fc4a2616707d).
 
-- [`audio\dsp\flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L16357)
+- [`audio\dsp\flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L15044)
 
   enable or disable soft decoding of payload
 
-  **Call shape [`flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L16357):**
+  **Call shape [`flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L15044):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_decode_payload_soft(input__q input__soft)
@@ -1503,11 +1503,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_98ba23ecf13a230a).
 
-- [`audio\dsp\flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6700)
+- [`audio\dsp\flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8343)
 
   destroy frame synchronizer
 
-  **Call shape [`flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6700):**
+  **Call shape [`flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8343):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_destroy(input__q)
@@ -1519,11 +1519,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_61f172e12d55ecc0).
 
-- [`audio\dsp\flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16385)
+- [`audio\dsp\flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L15072)
 
   push samples through frame synchronizer
 
-  **Call shape [`flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16385):**
+  **Call shape [`flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L15072):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_execute(input__q input__x input__n)
@@ -1535,11 +1535,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_66d73bd99ac2cc82).
 
-- [`audio\dsp\flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6678)
+- [`audio\dsp\flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8321)
 
   Get frame data statistics
 
-  **Call shape [`flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6678):**
+  **Call shape [`flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8321):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_get_framedatastats(input__q)
@@ -1551,11 +1551,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a982c37d05b87e1f).
 
-- [`audio\dsp\flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6706)
+- [`audio\dsp\flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8349)
 
   has frame been detected?
 
-  **Call shape [`flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6706):**
+  **Call shape [`flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8349):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_is_frame_open(input__q)
@@ -1567,11 +1567,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_67c3e0750b1bea66).
 
-- [`audio\dsp\flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6712)
+- [`audio\dsp\flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8355)
 
   print frame synchronizer internal properties
 
-  **Call shape [`flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6712):**
+  **Call shape [`flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8355):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_print(input__q)
@@ -1583,11 +1583,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_543caae709a1e1c3).
 
-- [`audio\dsp\flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6718)
+- [`audio\dsp\flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8361)
 
   reset frame synchronizer internal state
 
-  **Call shape [`flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6718):**
+  **Call shape [`flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8361):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_reset(input__q)
@@ -1599,11 +1599,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1b9ff142b517538c).
 
-- [`audio\dsp\flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6724)
+- [`audio\dsp\flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8367)
 
   Reset frame data statistics
 
-  **Call shape [`flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6724):**
+  **Call shape [`flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8367):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_reset_framedatastats(input__q)
@@ -1615,11 +1615,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a28f414e37364060).
 
-- [`audio\dsp\flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16398)
+- [`audio\dsp\flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15085)
 
   change length of user-defined region in header
 
-  **Call shape [`flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16398):**
+  **Call shape [`flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15085):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_set_header_len(input__q input__len)
@@ -1631,11 +1631,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b2cf1f8e86bc1433).
 
-- [`audio\dsp\flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L16370)
+- [`audio\dsp\flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L15057)
 
   set properties for header section
 
-  **Call shape [`flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L16370):**
+  **Call shape [`flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L15057):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_set_header_props(input__q input__props)
@@ -1647,11 +1647,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3888bf20976d3d34).
 
-- [`audio\dsp\framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L29681)
+- [`audio\dsp\framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L30372)
 
   print framedatastats object
 
-  **Call shape [`framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L29681):**
+  **Call shape [`framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L30372):**
 
   ```lm2
   audio\dsp\liquid_dsp\framedatastats_print(input__stats)
@@ -1663,11 +1663,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c42090331b51e284).
 
-- [`audio\dsp\framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L29687)
+- [`audio\dsp\framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L30378)
 
   reset framedatastats object
 
-  **Call shape [`framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L29687):**
+  **Call shape [`framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L30378):**
 
   ```lm2
   audio\dsp\liquid_dsp\framedatastats_reset(input__stats)
@@ -1679,11 +1679,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b003c17152da2437).
 
-- [`audio\dsp\framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L6735)
+- [`audio\dsp\framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8969)
 
   Copy frame generator object
 
-  **Call shape [`framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L6735):**
+  **Call shape [`framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8969):**
 
   ```lm2
   audio\dsp\liquid_dsp\framegen64_copy(input__q)
@@ -1705,11 +1705,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_93eda03a1eacaa7a).
 
-- [`audio\dsp\framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6745)
+- [`audio\dsp\framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8979)
 
   Destroy frame generator, freeing all internal memory
 
-  **Call shape [`framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6745):**
+  **Call shape [`framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8979):**
 
   ```lm2
   audio\dsp\liquid_dsp\framegen64_destroy(input__q)
@@ -1721,11 +1721,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6e6d66c3bcf9e9d1).
 
-- [`audio\dsp\framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L16415)
+- [`audio\dsp\framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L15268)
 
   Generate frame given input header and payload fields
 
-  **Call shape [`framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L16415):**
+  **Call shape [`framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L15268):**
 
   ```lm2
   audio\dsp\liquid_dsp\framegen64_execute(input__q input__header input__payload input__frame)
@@ -1737,11 +1737,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_41956fe6dcf4bbe5).
 
-- [`audio\dsp\framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L6751)
+- [`audio\dsp\framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L8985)
 
   print frame generator internal properties
 
-  **Call shape [`framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L6751):**
+  **Call shape [`framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L8985):**
 
   ```lm2
   audio\dsp\liquid_dsp\framegen64_print(input__q)
@@ -1753,11 +1753,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5db4cf5223548900).
 
-- [`audio\dsp\framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L6762)
+- [`audio\dsp\framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L9006)
 
   Copy frame synchronizer object
 
-  **Call shape [`framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L6762):**
+  **Call shape [`framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L9006):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_copy(input__q)
@@ -1769,11 +1769,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_98c33a46c7ead41c).
 
-- [`audio\dsp\framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L16556)
+- [`audio\dsp\framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L15409)
 
   create framesync64 object
 
-  **Call shape [`framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L16556):**
+  **Call shape [`framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L15409):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_create(input__callback input__userdata)
@@ -1785,11 +1785,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_41ba6446aadd75f6).
 
-- [`audio\dsp\framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6808)
+- [`audio\dsp\framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L9052)
 
   DEPRECATED: disable debugging
 
-  **Call shape [`framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6808):**
+  **Call shape [`framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L9052):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_debug_disable(input__q)
@@ -1801,11 +1801,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_02d5c807150c0e1a).
 
-- [`audio\dsp\framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6814)
+- [`audio\dsp\framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L9058)
 
   DEPRECATED: enable debugging
 
-  **Call shape [`framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6814):**
+  **Call shape [`framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L9058):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_debug_enable(input__q)
@@ -1817,11 +1817,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eb9934d8294868da).
 
-- [`audio\dsp\framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16441)
+- [`audio\dsp\framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L15281)
 
   DEPRECATED: print debugging information
 
-  **Call shape [`framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16441):**
+  **Call shape [`framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L15281):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_debug_print(input__q input__filename)
@@ -1833,11 +1833,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d37ec2ea8985bc2c).
 
-- [`audio\dsp\framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6820)
+- [`audio\dsp\framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9064)
 
   Destroy frame synchronizer, freeing all internal memory
 
-  **Call shape [`framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6820):**
+  **Call shape [`framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9064):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_destroy(input__q)
@@ -1849,11 +1849,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_64a803167482c02e).
 
-- [`audio\dsp\framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L16508)
+- [`audio\dsp\framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L15361)
 
   Push samples through frame synchronizer
 
-  **Call shape [`framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L16508):**
+  **Call shape [`framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L15361):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_execute(input__q input__x input__n)
@@ -1865,11 +1865,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8fead89d1d8e4651).
 
-- [`audio\dsp\framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L6782)
+- [`audio\dsp\framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L9016)
 
   get name of last file written
 
-  **Call shape [`framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L6782):**
+  **Call shape [`framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L9016):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_get_filename(input__q)
@@ -1881,11 +1881,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bdadcc6e8a311a2e).
 
-- [`audio\dsp\framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6772)
+- [`audio\dsp\framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9042)
 
   Get frame data statistics
 
-  **Call shape [`framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6772):**
+  **Call shape [`framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9042):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_get_framedatastats(input__q)
@@ -1897,11 +1897,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f49b4913919d1e06).
 
-- [`audio\dsp\framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L6848)
+- [`audio\dsp\framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L9092)
 
   get number of files exported
 
-  **Call shape [`framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L6848):**
+  **Call shape [`framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L9092):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_get_num_files_exported(input__q)
@@ -1913,11 +1913,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9af6c1b259c019eb).
 
-- [`audio\dsp\framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L6788)
+- [`audio\dsp\framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L9022)
 
   get prefix for exporting debugging files
 
-  **Call shape [`framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L6788):**
+  **Call shape [`framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L9022):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_get_prefix(input__q)
@@ -1929,11 +1929,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ead5ff7d89b095e0).
 
-- [`audio\dsp\framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6798)
+- [`audio\dsp\framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L9032)
 
   Get frame detection threshold
 
-  **Call shape [`framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6798):**
+  **Call shape [`framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L9032):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_get_threshold(input__q)
@@ -1945,11 +1945,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3e93b6d313194f1d).
 
-- [`audio\dsp\framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L6826)
+- [`audio\dsp\framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L9070)
 
   Print frame synchronizer internal properties
 
-  **Call shape [`framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L6826):**
+  **Call shape [`framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L9070):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_print(input__q)
@@ -1961,11 +1961,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e3b66b222b669e8b).
 
-- [`audio\dsp\framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L6832)
+- [`audio\dsp\framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L9076)
 
   Reset frame synchronizer internal state
 
-  **Call shape [`framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L6832):**
+  **Call shape [`framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L9076):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_reset(input__q)
@@ -1977,11 +1977,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6484475a513d776f).
 
-- [`audio\dsp\framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6838)
+- [`audio\dsp\framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9082)
 
   Reset frame data statistics
 
-  **Call shape [`framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6838):**
+  **Call shape [`framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9082):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_reset_framedatastats(input__q)
@@ -1993,11 +1993,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_146665b7e8c03058).
 
-- [`audio\dsp\framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L16428)
+- [`audio\dsp\framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L15333)
 
   Set the callback function
 
-  **Call shape [`framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L16428):**
+  **Call shape [`framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L15333):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_callback(input__q input__callback)
@@ -2009,11 +2009,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_687fe70ce62297ae).
 
-- [`audio\dsp\framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L16453)
+- [`audio\dsp\framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L15293)
 
   set prefix for exporting debugging files, default: "framesync64"
 
-  **Call shape [`framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L16453):**
+  **Call shape [`framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L15293):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_prefix(input__q input__prefix)
@@ -2025,11 +2025,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_48bdf9cf8005a6cb).
 
-- [`audio\dsp\framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L16468)
+- [`audio\dsp\framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L15308)
 
   Set carrier frequency offset detection range. This allows detection and acquisition of the frame over a wider or narrower range of frequency offsets. Increasing this value allows for a larger offset, but with a higher computational cost, and the potential for a larger false alarm rate.
 
-  **Call shape [`framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L16468):**
+  **Call shape [`framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L15308):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_range(input__q input__range)
@@ -2041,11 +2041,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1a50f6be814e8e09).
 
-- [`audio\dsp\framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L16480)
+- [`audio\dsp\framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L15320)
 
   Set frame detection threshold
 
-  **Call shape [`framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L16480):**
+  **Call shape [`framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L15320):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_threshold(input__q input__threshold)
@@ -2057,11 +2057,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_16ac8c16da9e4f11).
 
-- [`audio\dsp\framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L16493)
+- [`audio\dsp\framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L15346)
 
   Set the user-defined data field
 
-  **Call shape [`framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L16493):**
+  **Call shape [`framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L15346):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_userdata(input__q input__userdata)
@@ -2073,11 +2073,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a9932219d7460da2).
 
-- [`audio\dsp\framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29698)
+- [`audio\dsp\framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L30389)
 
   initialize framesyncstats object on default
 
-  **Call shape [`framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29698):**
+  **Call shape [`framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L30389):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesyncstats_init_default(input__stats)
@@ -2089,11 +2089,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c252a9281e6843a8).
 
-- [`audio\dsp\framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L29704)
+- [`audio\dsp\framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L30395)
 
   print framesyncstats object
 
-  **Call shape [`framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L29704):**
+  **Call shape [`framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L30395):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesyncstats_print(input__stats)
@@ -2117,11 +2117,11 @@ Construct and recognize transmission frames and packets.
 | `_x`, `_y`, `_buf`, `_n`, `_len` | Complex-sample buffers; one symbol includes `_M + _cp_len` samples. |
 | `_callback`, `_userdata`, `_cfo` | Reception callback with user data; `_cfo` sets carrier offset correction. |
 
-- [`audio\dsp\ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L19447)
+- [`audio\dsp\ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L18592)
 
   Assemble a frame from an array of data (NULL pointers will use random data)
 
-  **Call shape [`ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L19447):**
+  **Call shape [`ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L18592):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_assemble(input__q input__header input__payload input__payload_len)
@@ -2133,11 +2133,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cbd0a1c7605055f3).
 
-- [`audio\dsp\ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29269)
+- [`audio\dsp\ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L27953)
 
   Create OFDM flexible framing generator object
 
-  **Call shape [`ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29269):**
+  **Call shape [`ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L27953):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_create(input__M input__cp_len input__taper_len input__p input__fgprops)
@@ -2149,11 +2149,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b0549607fe2fe51b).
 
-- [`audio\dsp\ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8742)
+- [`audio\dsp\ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29216)
 
   Destroy ofdmflexframegen object
 
-  **Call shape [`ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8742):**
+  **Call shape [`ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29216):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_destroy(input__q)
@@ -2165,11 +2165,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f98f1cfc2f71a99b).
 
-- [`audio\dsp\ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8770)
+- [`audio\dsp\ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L29244)
 
   Get length of frame (symbols)
 
-  **Call shape [`ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8770):**
+  **Call shape [`ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L29244):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_getframelen(input__q)
@@ -2181,11 +2181,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_83facd59b72c0fe4).
 
-- [`audio\dsp\ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L19475)
+- [`audio\dsp\ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L18620)
 
   Get frame generator properties
 
-  **Call shape [`ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L19475):**
+  **Call shape [`ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L18620):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_getprops(input__q input__props)
@@ -2197,11 +2197,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9cee583588dc2c19).
 
-- [`audio\dsp\ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8748)
+- [`audio\dsp\ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L29222)
 
   Return flag indicating if frame is currently assembled
 
-  **Call shape [`ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8748):**
+  **Call shape [`ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L29222):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_is_assembled(input__q)
@@ -2213,11 +2213,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_472821ec4b5bb10d).
 
-- [`audio\dsp\ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8754)
+- [`audio\dsp\ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L29228)
 
   Print parameters, properties, etc.
 
-  **Call shape [`ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8754):**
+  **Call shape [`ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L29228):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_print(input__q)
@@ -2229,11 +2229,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_baa6667aa07384fc).
 
-- [`audio\dsp\ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8760)
+- [`audio\dsp\ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L29234)
 
   Reset ofdmflexframegen object internals
 
-  **Call shape [`ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8760):**
+  **Call shape [`ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L29234):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_reset(input__q)
@@ -2245,11 +2245,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_898e8bd50746d38e).
 
-- [`audio\dsp\ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L19502)
+- [`audio\dsp\ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L18647)
 
   Set user-defined header length
 
-  **Call shape [`ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L19502):**
+  **Call shape [`ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L18647):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_set_header_len(input__q input__len)
@@ -2261,11 +2261,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0de6de26209dc00b).
 
-- [`audio\dsp\ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L19482)
+- [`audio\dsp\ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L18627)
 
   Set user-defined header properties
 
-  **Call shape [`ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L19482):**
+  **Call shape [`ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L18627):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_set_header_props(input__q input__props)
@@ -2277,11 +2277,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_95d5ecae8932a104).
 
-- [`audio\dsp\ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L19489)
+- [`audio\dsp\ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L18634)
 
   Set frame generator properties
 
-  **Call shape [`ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L19489):**
+  **Call shape [`ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L18634):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_setprops(input__q input__props)
@@ -2293,11 +2293,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_276aa714121ade5c).
 
-- [`audio\dsp\ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L19462)
+- [`audio\dsp\ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L18607)
 
   Write samples of assembled frame
 
-  **Call shape [`ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L19462):**
+  **Call shape [`ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L18607):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_write(input__q input__buf input__buf_len)
@@ -2309,9 +2309,9 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_14576559d57b8b7b).
 
-- [`audio\dsp\ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29735)
+- [`audio\dsp\ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L30426)
 
-  **Call shape [`ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29735):**
+  **Call shape [`ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L30426):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegenprops_init_default(input__props)
@@ -2323,11 +2323,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_08aff5bd6dbb2cee).
 
-- [`audio\dsp\ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L29307)
+- [`audio\dsp\ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L27913)
 
   create OFDM flexible framing synchronizer object
 
-  **Call shape [`ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L29307):**
+  **Call shape [`ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L27913):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
@@ -2339,11 +2339,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2676a9a92898a4d4).
 
-- [`audio\dsp\ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8807)
+- [`audio\dsp\ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L29301)
 
   Disable debugging of frame synchronizer object
 
-  **Call shape [`ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8807):**
+  **Call shape [`ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L29301):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_debug_disable(input__q)
@@ -2355,11 +2355,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1962c2a7203fec1f).
 
-- [`audio\dsp\ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8813)
+- [`audio\dsp\ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L29307)
 
   Enable debugging of frame synchronizer object
 
-  **Call shape [`ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8813):**
+  **Call shape [`ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L29307):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_debug_enable(input__q)
@@ -2371,11 +2371,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b7d7d3106cd9bc78).
 
-- [`audio\dsp\ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L19528)
+- [`audio\dsp\ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L18660)
 
   Export debugging data to file
 
-  **Call shape [`ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L19528):**
+  **Call shape [`ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L18660):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_debug_print(input__q input__filename)
@@ -2387,11 +2387,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b44a107611b946df).
 
-- [`audio\dsp\ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L19554)
+- [`audio\dsp\ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L18699)
 
   Decode header field (soft-decision decoding)
 
-  **Call shape [`ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L19554):**
+  **Call shape [`ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L18699):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_decode_header_soft(input__q input__soft)
@@ -2403,11 +2403,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b4cf3a8a16c00489).
 
-- [`audio\dsp\ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L19561)
+- [`audio\dsp\ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L18706)
 
   Decode payload field (soft-decision decoding)
 
-  **Call shape [`ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L19561):**
+  **Call shape [`ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L18706):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_decode_payload_soft(input__q input__soft)
@@ -2419,11 +2419,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bbf7d63a3eaf5b43).
 
-- [`audio\dsp\ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8819)
+- [`audio\dsp\ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29313)
 
   Destroy ofdmflexframesync object
 
-  **Call shape [`ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8819):**
+  **Call shape [`ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29313):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_destroy(input__q)
@@ -2435,11 +2435,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1877affa93198586).
 
-- [`audio\dsp\ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L19589)
+- [`audio\dsp\ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L18734)
 
   Process a block of samples through the frame synchronizer
 
-  **Call shape [`ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L19589):**
+  **Call shape [`ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L18734):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_execute(input__q input__x input__n)
@@ -2451,11 +2451,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e896d52e2fe119ac).
 
-- [`audio\dsp\ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L8791)
+- [`audio\dsp\ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L29275)
 
   query the received carrier offset estimate
 
-  **Call shape [`ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L8791):**
+  **Call shape [`ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L29275):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_get_cfo(input__q)
@@ -2467,11 +2467,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_763a808f6463ae6f).
 
-- [`audio\dsp\ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8781)
+- [`audio\dsp\ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L29291)
 
   Get frame data statistics
 
-  **Call shape [`ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8781):**
+  **Call shape [`ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L29291):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_get_framedatastats(input__q)
@@ -2483,11 +2483,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_af01140a5c6c1e57).
 
-- [`audio\dsp\ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L8797)
+- [`audio\dsp\ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L29281)
 
   query the received signal strength indication
 
-  **Call shape [`ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L8797):**
+  **Call shape [`ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L29281):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_get_rssi(input__q)
@@ -2499,11 +2499,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6f61acbcf886c5f0).
 
-- [`audio\dsp\ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8825)
+- [`audio\dsp\ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L29319)
 
   Return flag indicating if frame is "open" (actively being received)
 
-  **Call shape [`ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8825):**
+  **Call shape [`ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L29319):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_is_frame_open(input__q)
@@ -2515,11 +2515,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ab40e0334f84c069).
 
-- [`audio\dsp\ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8831)
+- [`audio\dsp\ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L29325)
 
   Print parameters, properties, etc.
 
-  **Call shape [`ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8831):**
+  **Call shape [`ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L29325):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_print(input__q)
@@ -2531,11 +2531,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_365ec4448fed7dba).
 
-- [`audio\dsp\ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8837)
+- [`audio\dsp\ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L29331)
 
   Reset frame synchronizer object internal state
 
-  **Call shape [`ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8837):**
+  **Call shape [`ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L29331):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_reset(input__q)
@@ -2547,11 +2547,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e0e88958e9e90cb0).
 
-- [`audio\dsp\ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8843)
+- [`audio\dsp\ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L29337)
 
   Reset frame data statistics
 
-  **Call shape [`ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8843):**
+  **Call shape [`ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L29337):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_reset_framedatastats(input__q)
@@ -2563,11 +2563,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_040af0497d448550).
 
-- [`audio\dsp\ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L19515)
+- [`audio\dsp\ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L18686)
 
   Set the user-defined callback function
 
-  **Call shape [`ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L19515):**
+  **Call shape [`ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L18686):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_set_callback(input__q input__callback)
@@ -2579,11 +2579,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87b416484d77b572).
 
-- [`audio\dsp\ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L19541)
+- [`audio\dsp\ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L18673)
 
   set the received carrier offset estimate
 
-  **Call shape [`ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L19541):**
+  **Call shape [`ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L18673):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_set_cfo(input__q input__cfo)
@@ -2595,11 +2595,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2b8e6212099ae5c7).
 
-- [`audio\dsp\ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L19615)
+- [`audio\dsp\ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L18760)
 
   Set user-defined header length
 
-  **Call shape [`ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L19615):**
+  **Call shape [`ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L18760):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_set_header_len(input__q input__len)
@@ -2611,11 +2611,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4117b694423d2d04).
 
-- [`audio\dsp\ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L19602)
+- [`audio\dsp\ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L18747)
 
   Set user-defined header properties
 
-  **Call shape [`ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L19602):**
+  **Call shape [`ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L18747):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_set_header_props(input__q input__props)
@@ -2627,11 +2627,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d9d9ddfb21f64a12).
 
-- [`audio\dsp\ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L19574)
+- [`audio\dsp\ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L18719)
 
   Set the user-defined data field
 
-  **Call shape [`ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L19574):**
+  **Call shape [`ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L18719):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_set_userdata(input__q input__userdata)
@@ -2643,11 +2643,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c701485ed65cedf7).
 
-- [`audio\dsp\ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L27330)
+- [`audio\dsp\ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L26985)
 
   initialize default subcarrier allocation
 
-  **Call shape [`ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L27330):**
+  **Call shape [`ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L26985):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframe_init_default_sctype(input__M input__p)
@@ -2659,11 +2659,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f56493363a1b8166).
 
-- [`audio\dsp\ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L27638)
+- [`audio\dsp\ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L26068)
 
   initialize default subcarrier allocation
 
-  **Call shape [`ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L27638):**
+  **Call shape [`ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L26068):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframe_init_sctype_range(input__M input__f0 input__f1 input__p)
@@ -2675,11 +2675,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_38af53cfa945e19d).
 
-- [`audio\dsp\ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L18354)
+- [`audio\dsp\ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L23130)
 
   print subcarrier allocation to screen
 
-  **Call shape [`ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L18354):**
+  **Call shape [`ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L23130):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframe_print_sctype(input__p input__M)
@@ -2691,11 +2691,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_588cbc626e011862).
 
-- [`audio\dsp\ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L18397)
+- [`audio\dsp\ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L23248)
 
   validate subcarrier type (count number of null, pilot, and data subcarriers in the allocation)
 
-  **Call shape [`ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L18397):**
+  **Call shape [`ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L23248):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframe_validate_sctype(input__p input__M input__M_null input__M_pilot input__M_data)
@@ -2707,11 +2707,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9cad9f3cba524207).
 
-- [`audio\dsp\ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29286)
+- [`audio\dsp\ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L27892)
 
   Create OFDM framing generator object
 
-  **Call shape [`ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29286):**
+  **Call shape [`ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L27892):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_create(input__M input__cp_len input__taper_len input__p)
@@ -2723,11 +2723,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_01e51a63626641e3).
 
-- [`audio\dsp\ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8854)
+- [`audio\dsp\ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29358)
 
   Destroy OFDM framing generator object
 
-  **Call shape [`ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8854):**
+  **Call shape [`ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29358):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_destroy(input__q)
@@ -2739,11 +2739,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_373a04fb2ca9d494).
 
-- [`audio\dsp\ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8860)
+- [`audio\dsp\ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L29364)
 
   Print OFDM framing generator object to stdout
 
-  **Call shape [`ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8860):**
+  **Call shape [`ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L29364):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_print(input__q)
@@ -2755,11 +2755,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d272eaff9eb0194b).
 
-- [`audio\dsp\ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8866)
+- [`audio\dsp\ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L29370)
 
   Reset object internals
 
-  **Call shape [`ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8866):**
+  **Call shape [`ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L29370):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_reset(input__q)
@@ -2771,11 +2771,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c069288425fb94e7).
 
-- [`audio\dsp\ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L19640)
+- [`audio\dsp\ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L18785)
 
   Write first S0 symbol
 
-  **Call shape [`ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L19640):**
+  **Call shape [`ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L18785):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_write_S0a(input__q input__y)
@@ -2787,11 +2787,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_57e0097f011a0e51).
 
-- [`audio\dsp\ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L19647)
+- [`audio\dsp\ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L18792)
 
   Write second S0 symbol to output buffer
 
-  **Call shape [`ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L19647):**
+  **Call shape [`ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L18792):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_write_S0b(input__q input__y)
@@ -2803,11 +2803,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8c94c01418fca1d6).
 
-- [`audio\dsp\ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L19654)
+- [`audio\dsp\ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L18799)
 
   Write S1 symbol to output buffer
 
-  **Call shape [`ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L19654):**
+  **Call shape [`ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L18799):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_write_S1(input__q input__y)
@@ -2819,11 +2819,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd4961625edd80a6).
 
-- [`audio\dsp\ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L19669)
+- [`audio\dsp\ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L18814)
 
   Write data symbol to output buffer
 
-  **Call shape [`ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L19669):**
+  **Call shape [`ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L18814):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_writesymbol(input__q input__x input__y)
@@ -2835,11 +2835,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4e63d56d93672a3a).
 
-- [`audio\dsp\ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L19628)
+- [`audio\dsp\ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L18773)
 
   Write tail to output buffer
 
-  **Call shape [`ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L19628):**
+  **Call shape [`ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L18773):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_writetail(input__q input__x)
@@ -2851,11 +2851,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7ae56f52ab2cb2d4).
 
-- [`audio\dsp\ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L29328)
+- [`audio\dsp\ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L27934)
 
   Create OFDM framing synchronizer object
 
-  **Call shape [`ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L29328):**
+  **Call shape [`ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L27934):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
@@ -2867,11 +2867,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8b3e336ad8cf1e99).
 
-- [`audio\dsp\ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8893)
+- [`audio\dsp\ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L29407)
 
   Disable debugging capabilities
 
-  **Call shape [`ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8893):**
+  **Call shape [`ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L29407):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_debug_disable(input__q)
@@ -2883,11 +2883,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4af9d421be2b5d36).
 
-- [`audio\dsp\ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8899)
+- [`audio\dsp\ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L29413)
 
   Enable debugging capabilities
 
-  **Call shape [`ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8899):**
+  **Call shape [`ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L29413):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_debug_enable(input__q)
@@ -2899,11 +2899,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_36b0d7059cf3d1b3).
 
-- [`audio\dsp\ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L19682)
+- [`audio\dsp\ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L18827)
 
   Export debugging to particular file
 
-  **Call shape [`ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L19682):**
+  **Call shape [`ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L18827):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_debug_print(input__q input__filename)
@@ -2915,11 +2915,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2937239d29dc38ca).
 
-- [`audio\dsp\ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8905)
+- [`audio\dsp\ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29419)
 
   Destroy OFDM framing synchronizer object, freeing all internal memory
 
-  **Call shape [`ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8905):**
+  **Call shape [`ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29419):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_destroy(input__q)
@@ -2931,11 +2931,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_53d9880cceb2272e).
 
-- [`audio\dsp\ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L19710)
+- [`audio\dsp\ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L18855)
 
   Process sample in buffer (detect preamble, synchronize, etc.)
 
-  **Call shape [`ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L19710):**
+  **Call shape [`ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L18855):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_execute(input__q input__x input__n)
@@ -2947,11 +2947,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6a0891a6ed3c0597).
 
-- [`audio\dsp\ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L8877)
+- [`audio\dsp\ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L29391)
 
   Get current carrier offset estimate
 
-  **Call shape [`ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L8877):**
+  **Call shape [`ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L29391):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_get_cfo(input__q)
@@ -2963,11 +2963,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_03afc6b284dc8e9c).
 
-- [`audio\dsp\ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L8883)
+- [`audio\dsp\ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L29397)
 
   Get received signal strength indication (RSSI)
 
-  **Call shape [`ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L8883):**
+  **Call shape [`ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L29397):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_get_rssi(input__q)
@@ -2979,11 +2979,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c95c7620f3b56aed).
 
-- [`audio\dsp\ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8911)
+- [`audio\dsp\ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L29425)
 
   Return flag indicating if frame is "open" (actively being received)
 
-  **Call shape [`ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8911):**
+  **Call shape [`ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L29425):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_is_frame_open(input__q)
@@ -2995,11 +2995,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_60275689a5c7bfa7).
 
-- [`audio\dsp\ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8917)
+- [`audio\dsp\ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L29431)
 
   Print OFDM framing synchronizer object to stdout
 
-  **Call shape [`ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8917):**
+  **Call shape [`ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L29431):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_print(input__q)
@@ -3011,11 +3011,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a086fb200b0af17d).
 
-- [`audio\dsp\ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8923)
+- [`audio\dsp\ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L29437)
 
   Reset OFDM framing synchronizer object
 
-  **Call shape [`ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8923):**
+  **Call shape [`ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L29437):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_reset(input__q)
@@ -3027,11 +3027,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e5892420b7251082).
 
-- [`audio\dsp\ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L19695)
+- [`audio\dsp\ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L18840)
 
   Set carrier offset estimate
 
-  **Call shape [`ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L19695):**
+  **Call shape [`ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L18840):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_set_cfo(input__q input__cfo)
@@ -3051,11 +3051,11 @@ Construct and recognize transmission frames and packets.
 | `_q` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
 | `_payload_len`, `_pilot_spacing` | Payload symbol count and spacing between inserted pilot symbols. |
 
-- [`audio\dsp\qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30649)
+- [`audio\dsp\qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L33312)
 
   get length of frame with a particular payload length and pilot spacing
 
-  **Call shape [`qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30649):**
+  **Call shape [`qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L33312):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpilot_frame_len(input__payload_len input__pilot_spacing)
@@ -3067,11 +3067,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4e361339a1e5358f).
 
-- [`audio\dsp\qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9425)
+- [`audio\dsp\qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30068)
 
   Get length of frame including pilots [symbols]
 
-  **Call shape [`qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9425):**
+  **Call shape [`qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30068):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpilotgen_get_frame_len(input__q)
@@ -3083,11 +3083,11 @@ Construct and recognize transmission frames and packets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_24cf8e8e0b02826b).
 
-- [`audio\dsp\qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9496)
+- [`audio\dsp\qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30149)
 
   Get length of frame including pilots [symbols]
 
-  **Call shape [`qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9496):**
+  **Call shape [`qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30149):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpilotsync_get_frame_len(input__q)

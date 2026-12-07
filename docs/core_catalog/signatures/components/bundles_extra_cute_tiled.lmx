@@ -154,14 +154,14 @@ C99SignatureData_bundles_extra_cute_tiled:
 
 C99Signatures_bundles_extra_cute_tiled:
     Facades:
-        cute_tiled_free_external_tileset :: document\map\cute_tiled\ref_c_cute_tiled_tileset_t\tileset_to_void
-        cute_tiled_free_map :: document\map\cute_tiled\ref_c_cute_tiled_map_t\map_to_void
+        cute_tiled_free_external_tileset :: document\map\cute_tiled\ref_cute_tiled_tileset_t\tileset_to_void
+        cute_tiled_free_map :: document\map\cute_tiled\ref_cute_tiled_map_t\map_to_void
         cute_tiled_get_flags :: document\map\cute_tiled\mixed_int_ref_int_ref_int_ref_int\tile_data_gid_flip_horizontal_flip_vertical_flip_diagonal_to_void
-        cute_tiled_load_external_tileset :: document\map\cute_tiled\mixed_c_lmx_bundles_extra_cute_tiled_readonly_char_ed53ebb7d3_ref_\path_mem_ctx_to_ref_c_cute_tiled_tileset_t
-        cute_tiled_load_external_tileset_from_memory :: document\map\cute_tiled\mixed_c_lmx_bundles_extra_cute_tiled_readonly_void_e353e89e7a_int_ref_\memory_size_in_bytes_mem_ctx_to_ref_c_cute_tiled_tileset_t
-        cute_tiled_load_map_from_file :: document\map\cute_tiled\mixed_c_lmx_bundles_extra_cute_tiled_readonly_char_ed53ebb7d3_ref_\path_mem_ctx_to_ref_c_cute_tiled_map_t
-        cute_tiled_load_map_from_memory :: document\map\cute_tiled\mixed_c_lmx_bundles_extra_cute_tiled_readonly_void_e353e89e7a_int_ref_\memory_size_in_bytes_mem_ctx_to_ref_c_cute_tiled_map_t
-        cute_tiled_reverse_layers :: document\map\cute_tiled\ref_c_cute_tiled_map_t\map_to_void
+        cute_tiled_load_external_tileset :: document\map\cute_tiled\mixed_const_char_ptr_ref_\path_mem_ctx_to_ref_cute_tiled_tileset_t
+        cute_tiled_load_external_tileset_from_memory :: document\map\cute_tiled\mixed_const_void_ptr_int_ref_\memory_size_in_bytes_mem_ctx_to_ref_cute_tiled_tileset_t
+        cute_tiled_load_map_from_file :: document\map\cute_tiled\mixed_const_char_ptr_ref_\path_mem_ctx_to_ref_cute_tiled_map_t
+        cute_tiled_load_map_from_memory :: document\map\cute_tiled\mixed_const_void_ptr_int_ref_\memory_size_in_bytes_mem_ctx_to_ref_cute_tiled_map_t
+        cute_tiled_reverse_layers :: document\map\cute_tiled\ref_cute_tiled_map_t\map_to_void
         cute_tiled_unset_flags :: document\map\cute_tiled\int\tile_data_gid
     Native:
         cute_tiled_FNV1a :: C99SignatureData_bundles_extra_cute_tiled\d_77ec703c140290257f7d
@@ -172,19 +172,19 @@ C99Signatures_bundles_extra_cute_tiled:
         cute_tiled_deintern_string :: C99SignatureData_bundles_extra_cute_tiled\d_b7dd5f11c8f363316221
         cute_tiled_dispatch_map_internal :: C99SignatureData_bundles_extra_cute_tiled\d_7c3177b549412268c3bd
         cute_tiled_free_chunks :: C99SignatureData_bundles_extra_cute_tiled\d_d25f2c2185b6d7929760
-        cute_tiled_free_external_tileset :: document\map\cute_tiled\ref_c_cute_tiled_tileset_t\tileset_to_void
+        cute_tiled_free_external_tileset :: document\map\cute_tiled\ref_cute_tiled_tileset_t\tileset_to_void
         cute_tiled_free_layers :: C99SignatureData_bundles_extra_cute_tiled\d_9181468c3754dd0b9016
-        cute_tiled_free_map :: document\map\cute_tiled\ref_c_cute_tiled_map_t\map_to_void
+        cute_tiled_free_map :: document\map\cute_tiled\ref_cute_tiled_map_t\map_to_void
         cute_tiled_free_map_internal :: C99SignatureData_bundles_extra_cute_tiled\d_bc0b6797e175bc682eb1
         cute_tiled_free_objects :: C99SignatureData_bundles_extra_cute_tiled\d_784dbb37f0fc52e75f16
         cute_tiled_get_flags :: document\map\cute_tiled\mixed_int_ref_int_ref_int_ref_int\tile_data_gid_flip_horizontal_flip_vertical_flip_diagonal_to_void
         cute_tiled_intern_string_internal :: C99SignatureData_bundles_extra_cute_tiled\d_5cccc1ea531499ea008b
         cute_tiled_isspace :: C99SignatureData_bundles_extra_cute_tiled\d_cb90586fd043203ccaa8
         cute_tiled_layers :: C99SignatureData_bundles_extra_cute_tiled\d_a431fa1eafa824897b86
-        cute_tiled_load_external_tileset :: document\map\cute_tiled\mixed_c_lmx_bundles_extra_cute_tiled_readonly_char_ed53ebb7d3_ref_\path_mem_ctx_to_ref_c_cute_tiled_tileset_t
-        cute_tiled_load_external_tileset_from_memory :: document\map\cute_tiled\mixed_c_lmx_bundles_extra_cute_tiled_readonly_void_e353e89e7a_int_ref_\memory_size_in_bytes_mem_ctx_to_ref_c_cute_tiled_tileset_t
-        cute_tiled_load_map_from_file :: document\map\cute_tiled\mixed_c_lmx_bundles_extra_cute_tiled_readonly_char_ed53ebb7d3_ref_\path_mem_ctx_to_ref_c_cute_tiled_map_t
-        cute_tiled_load_map_from_memory :: document\map\cute_tiled\mixed_c_lmx_bundles_extra_cute_tiled_readonly_void_e353e89e7a_int_ref_\memory_size_in_bytes_mem_ctx_to_ref_c_cute_tiled_map_t
+        cute_tiled_load_external_tileset :: document\map\cute_tiled\mixed_const_char_ptr_ref_\path_mem_ctx_to_ref_cute_tiled_tileset_t
+        cute_tiled_load_external_tileset_from_memory :: document\map\cute_tiled\mixed_const_void_ptr_int_ref_\memory_size_in_bytes_mem_ctx_to_ref_cute_tiled_tileset_t
+        cute_tiled_load_map_from_file :: document\map\cute_tiled\mixed_const_char_ptr_ref_\path_mem_ctx_to_ref_cute_tiled_map_t
+        cute_tiled_load_map_from_memory :: document\map\cute_tiled\mixed_const_void_ptr_int_ref_\memory_size_in_bytes_mem_ctx_to_ref_cute_tiled_map_t
         cute_tiled_map_internal_alloc_internal :: C99SignatureData_bundles_extra_cute_tiled\d_caee04d365290d51b224
         cute_tiled_next :: C99SignatureData_bundles_extra_cute_tiled\d_a11dd573c5afe54cec79
         cute_tiled_parse_char :: C99SignatureData_bundles_extra_cute_tiled\d_ce4da2a4260f83596570
@@ -204,7 +204,7 @@ C99Signatures_bundles_extra_cute_tiled:
         cute_tiled_read_string_internal :: C99SignatureData_bundles_extra_cute_tiled\d_7c3177b549412268c3bd
         cute_tiled_read_tile_descriptor :: C99SignatureData_bundles_extra_cute_tiled\d_a431fa1eafa824897b86
         cute_tiled_read_vertex_array_internal :: C99SignatureData_bundles_extra_cute_tiled\d_8cb1c3c3936f98c372ad
-        cute_tiled_reverse_layers :: document\map\cute_tiled\ref_c_cute_tiled_map_t\map_to_void
+        cute_tiled_reverse_layers :: document\map\cute_tiled\ref_cute_tiled_map_t\map_to_void
         cute_tiled_skip_array_internal :: C99SignatureData_bundles_extra_cute_tiled\d_7c3177b549412268c3bd
         cute_tiled_skip_curly_braces_internal :: C99SignatureData_bundles_extra_cute_tiled\d_d03216c4e29db4256819
         cute_tiled_skip_object_internal :: C99SignatureData_bundles_extra_cute_tiled\d_7c3177b549412268c3bd

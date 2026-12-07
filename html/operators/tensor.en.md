@@ -13,7 +13,7 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
 | mint | [Help](../../docs/core_catalog/bindings/tensors_mint.help.lm2) | [Adapters](../../docs/core_catalog/bindings/tensor.lm2#L5) | A compact tensor and inference implementation whose shape metadata describes the number of scalar elements. |
-| utensil | [Help](../../docs/core_catalog/bindings/tensors_utensil.help.lm2) | [Adapters](../../docs/core_catalog/bindings/tensor.lm2#L931) | Tensor operations and neural-network utilities include a CPU mean-squared-error reduction with an optional gradient destination. |
+| utensil | [Help](../../docs/core_catalog/bindings/tensors_utensil.help.lm2) | [Adapters](../../docs/core_catalog/bindings/tensor.lm2#L1001) | Tensor operations and neural-network utilities include a CPU mean-squared-error reduction with an optional gradient destination. |
 
 ## Contents
 
@@ -37,9 +37,9 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 | `dev` | CPU/GPU storage/compute device for the new or transferred tensor. |
 | `data`, `in`, `out` | Initial values or tensor read/write streams. |
 
-- [`tensor\ut_metal_ctx`](../../docs/core_catalog/bindings/tensor.lm2#L2120)
+- [`tensor\ut_metal_ctx`](../../docs/core_catalog/bindings/tensor.lm2#L2210)
 
-  **Call shape [`ut_metal_ctx`](../../docs/core_catalog/bindings/tensor.lm2#L2120):**
+  **Call shape [`ut_metal_ctx`](../../docs/core_catalog/bindings/tensor.lm2#L2210):**
 
   ```lm2
   tensor\utensil\ut_metal_ctx()
@@ -51,14 +51,14 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_91e37f5c9f132766).
 
-- [`tensor\ut_to_device`](../../docs/core_catalog/bindings/tensor.lm2#L1656)
+- [`tensor\ut_to_device`](../../docs/core_catalog/bindings/tensor.lm2#L2185)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_to_device`](../../docs/core_catalog/bindings/tensor.lm2#L1656):**
+  **Call shape [`ut_to_device`](../../docs/core_catalog/bindings/tensor.lm2#L2185):**
 
   ```lm2
   tensor\utensil\ut_to_device(input_t input_dev)
@@ -70,14 +70,14 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_67a6f7bf3b9345ba).
 
-- [`tensor\ut_sync_gpu`](../../docs/core_catalog/bindings/tensor.lm2#L2576)
+- [`tensor\ut_sync_gpu`](../../docs/core_catalog/bindings/tensor.lm2#L2666)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_sync_gpu`](../../docs/core_catalog/bindings/tensor.lm2#L2576):**
+  **Call shape [`ut_sync_gpu`](../../docs/core_catalog/bindings/tensor.lm2#L2666):**
 
   ```lm2
   tensor\utensil\ut_sync_gpu(input_t)
@@ -89,14 +89,14 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_f86d061c889c1f2e).
 
-- [`tensor\ut_sync_cpu`](../../docs/core_catalog/bindings/tensor.lm2#L2567)
+- [`tensor\ut_sync_cpu`](../../docs/core_catalog/bindings/tensor.lm2#L2657)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_sync_cpu`](../../docs/core_catalog/bindings/tensor.lm2#L2567):**
+  **Call shape [`ut_sync_cpu`](../../docs/core_catalog/bindings/tensor.lm2#L2657):**
 
   ```lm2
   tensor\utensil\ut_sync_cpu(input_t)
@@ -108,14 +108,14 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_16a0c5871a4194d9).
 
-- [`tensor\ut_retain`](../../docs/core_catalog/bindings/tensor.lm2#L2546)
+- [`tensor\ut_retain`](../../docs/core_catalog/bindings/tensor.lm2#L2636)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_retain`](../../docs/core_catalog/bindings/tensor.lm2#L2546):**
+  **Call shape [`ut_retain`](../../docs/core_catalog/bindings/tensor.lm2#L2636):**
 
   ```lm2
   tensor\utensil\ut_retain(input_t)
@@ -127,14 +127,14 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_e856da260d74f016).
 
-- [`tensor\ut_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1026)
+- [`tensor\ut_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1100)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1026):**
+  **Call shape [`ut_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1100):**
 
   ```lm2
   tensor\utensil\ut_alloc(input_ndim input_dim input_dev)
@@ -146,14 +146,14 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_59c8723362d40f5e).
 
-- [`tensor\ut_clone`](../../docs/core_catalog/bindings/tensor.lm2#L2537)
+- [`tensor\ut_clone`](../../docs/core_catalog/bindings/tensor.lm2#L2627)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_clone`](../../docs/core_catalog/bindings/tensor.lm2#L2537):**
+  **Call shape [`ut_clone`](../../docs/core_catalog/bindings/tensor.lm2#L2627):**
 
   ```lm2
   tensor\utensil\ut_clone(input_t)
@@ -165,14 +165,14 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_8dbff3b9f9b59fd7).
 
-- [`tensor\ut_free`](../../docs/core_catalog/bindings/tensor.lm2#L2558)
+- [`tensor\ut_free`](../../docs/core_catalog/bindings/tensor.lm2#L2648)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_free`](../../docs/core_catalog/bindings/tensor.lm2#L2558):**
+  **Call shape [`ut_free`](../../docs/core_catalog/bindings/tensor.lm2#L2648):**
 
   ```lm2
   tensor\utensil\ut_free(input_t)
@@ -184,14 +184,14 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_14e57780f153cdb9).
 
-- [`tensor\ut_from_data`](../../docs/core_catalog/bindings/tensor.lm2#L1008)
+- [`tensor\ut_from_data`](../../docs/core_catalog/bindings/tensor.lm2#L1082)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_from_data`](../../docs/core_catalog/bindings/tensor.lm2#L1008):**
+  **Call shape [`ut_from_data`](../../docs/core_catalog/bindings/tensor.lm2#L1082):**
 
   ```lm2
   tensor\utensil\ut_from_data(input_ndim input_dim input_data input_dev)
@@ -203,14 +203,14 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_9c43ada477b4cb96).
 
-- [`tensor\ut_linear_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1077)
+- [`tensor\ut_linear_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1199)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_linear_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1077):**
+  **Call shape [`ut_linear_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1199):**
 
   ```lm2
   tensor\utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
@@ -222,14 +222,14 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_c3b73b76ae911add).
 
-- [`tensor\ut_linear_free`](../../docs/core_catalog/bindings/tensor.lm2#L2276)
+- [`tensor\ut_linear_free`](../../docs/core_catalog/bindings/tensor.lm2#L2366)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_linear_free`](../../docs/core_catalog/bindings/tensor.lm2#L2276):**
+  **Call shape [`ut_linear_free`](../../docs/core_catalog/bindings/tensor.lm2#L2366):**
 
   ```lm2
   tensor\utensil\ut_linear_free(input_l)
@@ -241,14 +241,14 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_11f1a742d3eaf85c).
 
-- [`tensor\ut_shape_new`](../../docs/core_catalog/bindings/tensor.lm2#L988)
+- [`tensor\ut_shape_new`](../../docs/core_catalog/bindings/tensor.lm2#L1062)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_shape_new`](../../docs/core_catalog/bindings/tensor.lm2#L988):**
+  **Call shape [`ut_shape_new`](../../docs/core_catalog/bindings/tensor.lm2#L1062):**
 
   ```lm2
   tensor\utensil\ut_shape_new(input_ndim input_dim)
@@ -272,14 +272,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 | `axis`, `axes`, `num_axes`, `starts`, `ends`, `steps` | Selected axes, axis count, slice bounds and strides. |
 | `target_height`, `target_width`, `splits`, `n_split` | Resized image dimensions or split lengths and split count. |
 
-- [`tensor\ut_index`](../../docs/core_catalog/bindings/tensor.lm2#L972)
+- [`tensor\ut_index`](../../docs/core_catalog/bindings/tensor.lm2#L2201)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_index`](../../docs/core_catalog/bindings/tensor.lm2#L972):**
+  **Call shape [`ut_index`](../../docs/core_catalog/bindings/tensor.lm2#L2201):**
 
   ```lm2
   tensor\utensil\ut_index(input_s input_idx)
@@ -291,14 +291,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_14388960473b2af6).
 
-- [`tensor\ut_view`](../../docs/core_catalog/bindings/tensor.lm2#L1706)
+- [`tensor\ut_view`](../../docs/core_catalog/bindings/tensor.lm2#L1960)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_view`](../../docs/core_catalog/bindings/tensor.lm2#L1706):**
+  **Call shape [`ut_view`](../../docs/core_catalog/bindings/tensor.lm2#L1960):**
 
   ```lm2
   tensor\utensil\ut_view(input_t input_ndim input_dim)
@@ -310,7 +310,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_28e70ff3070ea79c).
 
-- [`tensor\mt_concat`](../../docs/core_catalog/bindings/tensor.lm2#L589)
+- [`tensor\mt_concat`](../../docs/core_catalog/bindings/tensor.lm2#L579)
 
   **Native build profile:**
 
@@ -319,7 +319,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Concatenate several tensors at a certain axis
 
-  **Call shape [`mt_concat`](../../docs/core_catalog/bindings/tensor.lm2#L589):**
+  **Call shape [`mt_concat`](../../docs/core_catalog/bindings/tensor.lm2#L579):**
 
   ```lm2
   tensor\mint\mt_concat(input_inputs input_num_inputs input_axis)
@@ -331,7 +331,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_cb788388ea32c9f6).
 
-- [`tensor\mt_image_resize`](../../docs/core_catalog/bindings/tensor.lm2#L260)
+- [`tensor\mt_image_resize`](../../docs/core_catalog/bindings/tensor.lm2#L296)
 
   **Native build profile:**
 
@@ -340,7 +340,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Resize image to a certain target using bilinear interpolation
 
-  **Call shape [`mt_image_resize`](../../docs/core_catalog/bindings/tensor.lm2#L260):**
+  **Call shape [`mt_image_resize`](../../docs/core_catalog/bindings/tensor.lm2#L296):**
 
   ```lm2
   tensor\mint\mt_image_resize(input_t input_target_height input_target_width)
@@ -352,7 +352,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_790bfbde82b171bc).
 
-- [`tensor\mt_tensor_permute_dims`](../../docs/core_catalog/bindings/tensor.lm2#L434)
+- [`tensor\mt_tensor_permute_dims`](../../docs/core_catalog/bindings/tensor.lm2#L444)
 
   **Native build profile:**
 
@@ -361,7 +361,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Main permute function that selects the appropriate implementation
 
-  **Call shape [`mt_tensor_permute_dims`](../../docs/core_catalog/bindings/tensor.lm2#L434):**
+  **Call shape [`mt_tensor_permute_dims`](../../docs/core_catalog/bindings/tensor.lm2#L444):**
 
   ```lm2
   tensor\mint\mt_tensor_permute_dims(input_t input_dims)
@@ -373,7 +373,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_eb0c11df479e7466).
 
-- [`tensor\mt_tensor_reshape_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L473)
+- [`tensor\mt_tensor_reshape_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L463)
 
   **Native build profile:**
 
@@ -382,7 +382,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Reshape tensor in-place. The old and new shape should be compatible.
 
-  **Call shape [`mt_tensor_reshape_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L473):**
+  **Call shape [`mt_tensor_reshape_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L463):**
 
   ```lm2
   tensor\mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
@@ -394,7 +394,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_73d23ad378630020).
 
-- [`tensor\mt_tensor_slice`](../../docs/core_catalog/bindings/tensor.lm2#L499)
+- [`tensor\mt_tensor_slice`](../../docs/core_catalog/bindings/tensor.lm2#L509)
 
   **Native build profile:**
 
@@ -403,7 +403,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Tensor slice
 
-  **Call shape [`mt_tensor_slice`](../../docs/core_catalog/bindings/tensor.lm2#L499):**
+  **Call shape [`mt_tensor_slice`](../../docs/core_catalog/bindings/tensor.lm2#L509):**
 
   ```lm2
   tensor\mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_steps input_num_axes)
@@ -415,7 +415,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_ad9ec8914531a3dc).
 
-- [`tensor\mt_tensor_split`](../../docs/core_catalog/bindings/tensor.lm2#L347)
+- [`tensor\mt_tensor_split`](../../docs/core_catalog/bindings/tensor.lm2#L407)
 
   **Native build profile:**
 
@@ -424,7 +424,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Split tensor into `n_split` parts
 
-  **Call shape [`mt_tensor_split`](../../docs/core_catalog/bindings/tensor.lm2#L347):**
+  **Call shape [`mt_tensor_split`](../../docs/core_catalog/bindings/tensor.lm2#L407):**
 
   ```lm2
   tensor\mint\mt_tensor_split(input_t input_axis input_splits input_n_split input_out)
@@ -436,7 +436,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_33e9a4129d882ff6).
 
-- [`tensor\mt_tensor_squeeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L787)
+- [`tensor\mt_tensor_squeeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L874)
 
   **Native build profile:**
 
@@ -445,7 +445,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Squeeze tensor at given axis
 
-  **Call shape [`mt_tensor_squeeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L787):**
+  **Call shape [`mt_tensor_squeeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L874):**
 
   ```lm2
   tensor\mint\mt_tensor_squeeze_inplace(input_t)
@@ -457,7 +457,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_62863910810296d9).
 
-- [`tensor\mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L134)
+- [`tensor\mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L194)
 
   **Native build profile:**
 
@@ -466,7 +466,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Unsqueeze at given axis
 
-  **Call shape [`mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L134):**
+  **Call shape [`mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L194):**
 
   ```lm2
   tensor\mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
@@ -478,14 +478,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_2c4717a9147186af).
 
-- [`tensor\ut_reshape`](../../docs/core_catalog/bindings/tensor.lm2#L1722)
+- [`tensor\ut_reshape`](../../docs/core_catalog/bindings/tensor.lm2#L1976)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_reshape`](../../docs/core_catalog/bindings/tensor.lm2#L1722):**
+  **Call shape [`ut_reshape`](../../docs/core_catalog/bindings/tensor.lm2#L1976):**
 
   ```lm2
   tensor\utensil\ut_reshape(input_t input_ndim input_dims)
@@ -497,14 +497,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_37b2071d37fb5f49).
 
-- [`tensor\ut_transpose`](../../docs/core_catalog/bindings/tensor.lm2#L1757)
+- [`tensor\ut_transpose`](../../docs/core_catalog/bindings/tensor.lm2#L2011)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_transpose`](../../docs/core_catalog/bindings/tensor.lm2#L1757):**
+  **Call shape [`ut_transpose`](../../docs/core_catalog/bindings/tensor.lm2#L2011):**
 
   ```lm2
   tensor\utensil\ut_transpose(input_t input_dim0 input_dim1)
@@ -533,14 +533,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 | `alpha`, `beta`, `k`, `size` | Local response normalization coefficients and window size. |
 | `pads`, `mode`, `x_scale`, `y_scale` | Padding/mode and image width/height scale factors. |
 
-- [`tensor\ew_unary`](../../docs/core_catalog/bindings/tensor.lm2#L1623)
+- [`tensor\ew_unary`](../../docs/core_catalog/bindings/tensor.lm2#L1892)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ew_unary`](../../docs/core_catalog/bindings/tensor.lm2#L1623):**
+  **Call shape [`ew_unary`](../../docs/core_catalog/bindings/tensor.lm2#L1892):**
 
   ```lm2
   tensor\utensil\ew_unary(input_a input_kern input_fn)
@@ -552,14 +552,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_2b46ff4a774d494d).
 
-- [`tensor\ew_binary`](../../docs/core_catalog/bindings/tensor.lm2#L1916)
+- [`tensor\ew_binary`](../../docs/core_catalog/bindings/tensor.lm2#L2150)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ew_binary`](../../docs/core_catalog/bindings/tensor.lm2#L1916):**
+  **Call shape [`ew_binary`](../../docs/core_catalog/bindings/tensor.lm2#L2150):**
 
   ```lm2
   tensor\utensil\ew_binary(input_a input_b input_kern input_fn)
@@ -571,14 +571,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_085c65e734954d94).
 
-- [`tensor\ut_scale`](../../docs/core_catalog/bindings/tensor.lm2#L1672)
+- [`tensor\ut_scale`](../../docs/core_catalog/bindings/tensor.lm2#L1926)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_scale`](../../docs/core_catalog/bindings/tensor.lm2#L1672):**
+  **Call shape [`ut_scale`](../../docs/core_catalog/bindings/tensor.lm2#L1926):**
 
   ```lm2
   tensor\utensil\ut_scale(input_a input_s)
@@ -590,14 +590,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_baa56d9d476e3853).
 
-- [`tensor\ew_add`](../../docs/core_catalog/bindings/tensor.lm2#L1935)
+- [`tensor\ew_add`](../../docs/core_catalog/bindings/tensor.lm2#L1293)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ew_add`](../../docs/core_catalog/bindings/tensor.lm2#L1935):**
+  **Call shape [`ew_add`](../../docs/core_catalog/bindings/tensor.lm2#L1293):**
 
   ```lm2
   tensor\utensil\ew_add(input_out input_a input_b input_n)
@@ -609,14 +609,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_e871f22b6286960e).
 
-- [`tensor\ew_div`](../../docs/core_catalog/bindings/tensor.lm2#L1947)
+- [`tensor\ew_div`](../../docs/core_catalog/bindings/tensor.lm2#L1305)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ew_div`](../../docs/core_catalog/bindings/tensor.lm2#L1947):**
+  **Call shape [`ew_div`](../../docs/core_catalog/bindings/tensor.lm2#L1305):**
 
   ```lm2
   tensor\utensil\ew_div(input_out input_a input_b input_n)
@@ -628,14 +628,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_4fd522c4c1c363b1).
 
-- [`tensor\ew_exp`](../../docs/core_catalog/bindings/tensor.lm2#L1988)
+- [`tensor\ew_exp`](../../docs/core_catalog/bindings/tensor.lm2#L1346)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ew_exp`](../../docs/core_catalog/bindings/tensor.lm2#L1988):**
+  **Call shape [`ew_exp`](../../docs/core_catalog/bindings/tensor.lm2#L1346):**
 
   ```lm2
   tensor\utensil\ew_exp(input_out input_a input_n)
@@ -647,14 +647,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_6dd67b0735212499).
 
-- [`tensor\ew_mul`](../../docs/core_catalog/bindings/tensor.lm2#L1959)
+- [`tensor\ew_mul`](../../docs/core_catalog/bindings/tensor.lm2#L1317)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ew_mul`](../../docs/core_catalog/bindings/tensor.lm2#L1959):**
+  **Call shape [`ew_mul`](../../docs/core_catalog/bindings/tensor.lm2#L1317):**
 
   ```lm2
   tensor\utensil\ew_mul(input_out input_a input_b input_n)
@@ -666,14 +666,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_02ce32afc8026286).
 
-- [`tensor\ew_neg`](../../docs/core_catalog/bindings/tensor.lm2#L2021)
+- [`tensor\ew_neg`](../../docs/core_catalog/bindings/tensor.lm2#L1379)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ew_neg`](../../docs/core_catalog/bindings/tensor.lm2#L2021):**
+  **Call shape [`ew_neg`](../../docs/core_catalog/bindings/tensor.lm2#L1379):**
 
   ```lm2
   tensor\utensil\ew_neg(input_out input_a input_n)
@@ -685,14 +685,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_267b0ee571ca14e8).
 
-- [`tensor\ew_sub`](../../docs/core_catalog/bindings/tensor.lm2#L1971)
+- [`tensor\ew_sub`](../../docs/core_catalog/bindings/tensor.lm2#L1329)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ew_sub`](../../docs/core_catalog/bindings/tensor.lm2#L1971):**
+  **Call shape [`ew_sub`](../../docs/core_catalog/bindings/tensor.lm2#L1329):**
 
   ```lm2
   tensor\utensil\ew_sub(input_out input_a input_b input_n)
@@ -704,7 +704,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_6f1f2850407cd481).
 
-- [`tensor\mt_add`](../../docs/core_catalog/bindings/tensor.lm2#L640)
+- [`tensor\mt_add`](../../docs/core_catalog/bindings/tensor.lm2#L727)
 
   **Native build profile:**
 
@@ -713,7 +713,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Element-wise addition
 
-  **Call shape [`mt_add`](../../docs/core_catalog/bindings/tensor.lm2#L640):**
+  **Call shape [`mt_add`](../../docs/core_catalog/bindings/tensor.lm2#L727):**
 
   ```lm2
   tensor\mint\mt_add(input_a input_b)
@@ -725,7 +725,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_fc09cdc183d52517).
 
-- [`tensor\mt_div`](../../docs/core_catalog/bindings/tensor.lm2#L652)
+- [`tensor\mt_div`](../../docs/core_catalog/bindings/tensor.lm2#L739)
 
   **Native build profile:**
 
@@ -734,7 +734,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Element-wise division
 
-  **Call shape [`mt_div`](../../docs/core_catalog/bindings/tensor.lm2#L652):**
+  **Call shape [`mt_div`](../../docs/core_catalog/bindings/tensor.lm2#L739):**
 
   ```lm2
   tensor\mint\mt_div(input_a input_b)
@@ -746,7 +746,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_68f8dd7124abbc89).
 
-- [`tensor\mt_exp`](../../docs/core_catalog/bindings/tensor.lm2#L623)
+- [`tensor\mt_exp`](../../docs/core_catalog/bindings/tensor.lm2#L710)
 
   **Native build profile:**
 
@@ -755,7 +755,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Element-wise exponentiation
 
-  **Call shape [`mt_exp`](../../docs/core_catalog/bindings/tensor.lm2#L623):**
+  **Call shape [`mt_exp`](../../docs/core_catalog/bindings/tensor.lm2#L710):**
 
   ```lm2
   tensor\mint\mt_exp(input_a)
@@ -767,7 +767,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_4587ad6c4485d03e).
 
-- [`tensor\mt_image_standardize`](../../docs/core_catalog/bindings/tensor.lm2#L416)
+- [`tensor\mt_image_standardize`](../../docs/core_catalog/bindings/tensor.lm2#L426)
 
   **Native build profile:**
 
@@ -776,7 +776,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Standardize tensor RGB image. Both mu and std must have 3 elements.
 
-  **Call shape [`mt_image_standardize`](../../docs/core_catalog/bindings/tensor.lm2#L416):**
+  **Call shape [`mt_image_standardize`](../../docs/core_catalog/bindings/tensor.lm2#L426):**
 
   ```lm2
   tensor\mint\mt_image_standardize(input_t input_mu input_std)
@@ -788,7 +788,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_1a1fc643fdb3f324).
 
-- [`tensor\mt_local_response_norm`](../../docs/core_catalog/bindings/tensor.lm2#L182)
+- [`tensor\mt_local_response_norm`](../../docs/core_catalog/bindings/tensor.lm2#L218)
 
   **Native build profile:**
 
@@ -797,7 +797,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Local response norm, as introduced in AlexNet paper
 
-  **Call shape [`mt_local_response_norm`](../../docs/core_catalog/bindings/tensor.lm2#L182):**
+  **Call shape [`mt_local_response_norm`](../../docs/core_catalog/bindings/tensor.lm2#L218):**
 
   ```lm2
   tensor\mint\mt_local_response_norm(input_t input_size input_alpha input_beta input_k)
@@ -809,7 +809,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_b29a051fc5257f8b).
 
-- [`tensor\mt_mul`](../../docs/core_catalog/bindings/tensor.lm2#L676)
+- [`tensor\mt_mul`](../../docs/core_catalog/bindings/tensor.lm2#L763)
 
   **Native build profile:**
 
@@ -818,7 +818,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Element-wise multiplication
 
-  **Call shape [`mt_mul`](../../docs/core_catalog/bindings/tensor.lm2#L676):**
+  **Call shape [`mt_mul`](../../docs/core_catalog/bindings/tensor.lm2#L763):**
 
   ```lm2
   tensor\mint\mt_mul(input_a input_b)
@@ -830,7 +830,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_450a7a5d21c3a3c2).
 
-- [`tensor\mt_sub`](../../docs/core_catalog/bindings/tensor.lm2#L688)
+- [`tensor\mt_sub`](../../docs/core_catalog/bindings/tensor.lm2#L775)
 
   **Native build profile:**
 
@@ -839,7 +839,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Element-wise subtraction
 
-  **Call shape [`mt_sub`](../../docs/core_catalog/bindings/tensor.lm2#L688):**
+  **Call shape [`mt_sub`](../../docs/core_catalog/bindings/tensor.lm2#L775):**
 
   ```lm2
   tensor\mint\mt_sub(input_a input_b)
@@ -851,7 +851,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_1fa233b5800a3352).
 
-- [`tensor\mt_tensor_clone`](../../docs/core_catalog/bindings/tensor.lm2#L703)
+- [`tensor\mt_tensor_clone`](../../docs/core_catalog/bindings/tensor.lm2#L790)
 
   **Native build profile:**
 
@@ -860,7 +860,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Clone a tensor. The new tensor will manage its own memory region for its data.
 
-  **Call shape [`mt_tensor_clone`](../../docs/core_catalog/bindings/tensor.lm2#L703):**
+  **Call shape [`mt_tensor_clone`](../../docs/core_catalog/bindings/tensor.lm2#L790):**
 
   ```lm2
   tensor\mint\mt_tensor_clone(input_t)
@@ -872,7 +872,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_62bcc0a0d156c544).
 
-- [`tensor\mt_tensor_count_element`](../../docs/core_catalog/bindings/tensor.lm2#L718)
+- [`tensor\mt_tensor_count_element`](../../docs/core_catalog/bindings/tensor.lm2#L805)
 
   **Native build profile:**
 
@@ -881,7 +881,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Get the number of elements of a tensor
 
-  **Call shape [`mt_tensor_count_element`](../../docs/core_catalog/bindings/tensor.lm2#L718):**
+  **Call shape [`mt_tensor_count_element`](../../docs/core_catalog/bindings/tensor.lm2#L805):**
 
   ```lm2
   tensor\mint\mt_tensor_count_element(input_t)
@@ -893,7 +893,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_8ec8ab463f0558b0).
 
-- [`tensor\mt_tensor_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L754)
+- [`tensor\mt_tensor_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L841)
 
   **Native build profile:**
 
@@ -902,7 +902,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Helper function to print tensor summary
 
-  **Call shape [`mt_tensor_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L754):**
+  **Call shape [`mt_tensor_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L841):**
 
   ```lm2
   tensor\mint\mt_tensor_debug_info(input_t)
@@ -914,7 +914,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_d3f80f258667dbd9).
 
-- [`tensor\mt_tensor_pad`](../../docs/core_catalog/bindings/tensor.lm2#L454)
+- [`tensor\mt_tensor_pad`](../../docs/core_catalog/bindings/tensor.lm2#L483)
 
   **Native build profile:**
 
@@ -923,7 +923,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   This function pads a tensor with up to 4 dimensions.
 
-  **Call shape [`mt_tensor_pad`](../../docs/core_catalog/bindings/tensor.lm2#L454):**
+  **Call shape [`mt_tensor_pad`](../../docs/core_catalog/bindings/tensor.lm2#L483):**
 
   ```lm2
   tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
@@ -935,7 +935,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_545a72391594ef55).
 
-- [`tensor\mt_tensor_print`](../../docs/core_catalog/bindings/tensor.lm2#L776)
+- [`tensor\mt_tensor_print`](../../docs/core_catalog/bindings/tensor.lm2#L863)
 
   **Native build profile:**
 
@@ -944,7 +944,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Print tensor content representation
 
-  **Call shape [`mt_tensor_print`](../../docs/core_catalog/bindings/tensor.lm2#L776):**
+  **Call shape [`mt_tensor_print`](../../docs/core_catalog/bindings/tensor.lm2#L863):**
 
   ```lm2
   tensor\mint\mt_tensor_print(input_t)
@@ -956,7 +956,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_927be6f2cd9bff60).
 
-- [`tensor\mt_upsample`](../../docs/core_catalog/bindings/tensor.lm2#L100)
+- [`tensor\mt_upsample`](../../docs/core_catalog/bindings/tensor.lm2#L160)
 
   **Native build profile:**
 
@@ -965,7 +965,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Upsample 4D tensor (NCHW, a batch of images). The scaling mode 0: nearest, 1: bilinear.
 
-  **Call shape [`mt_upsample`](../../docs/core_catalog/bindings/tensor.lm2#L100):**
+  **Call shape [`mt_upsample`](../../docs/core_catalog/bindings/tensor.lm2#L160):**
 
   ```lm2
   tensor\mint\mt_upsample(input_input input_x_scale input_y_scale input_mode)
@@ -977,14 +977,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_3836ad0fea24b776).
 
-- [`tensor\ut_add`](../../docs/core_catalog/bindings/tensor.lm2#L2442)
+- [`tensor\ut_add`](../../docs/core_catalog/bindings/tensor.lm2#L2532)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_add`](../../docs/core_catalog/bindings/tensor.lm2#L2442):**
+  **Call shape [`ut_add`](../../docs/core_catalog/bindings/tensor.lm2#L2532):**
 
   ```lm2
   tensor\utensil\ut_add(input_a input_b)
@@ -996,14 +996,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_52be36968b5e4ae4).
 
-- [`tensor\ut_div`](../../docs/core_catalog/bindings/tensor.lm2#L2452)
+- [`tensor\ut_div`](../../docs/core_catalog/bindings/tensor.lm2#L2542)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_div`](../../docs/core_catalog/bindings/tensor.lm2#L2452):**
+  **Call shape [`ut_div`](../../docs/core_catalog/bindings/tensor.lm2#L2542):**
 
   ```lm2
   tensor\utensil\ut_div(input_a input_b)
@@ -1015,14 +1015,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_45efe6caa18951e8).
 
-- [`tensor\ut_exp`](../../docs/core_catalog/bindings/tensor.lm2#L2364)
+- [`tensor\ut_exp`](../../docs/core_catalog/bindings/tensor.lm2#L2454)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_exp`](../../docs/core_catalog/bindings/tensor.lm2#L2364):**
+  **Call shape [`ut_exp`](../../docs/core_catalog/bindings/tensor.lm2#L2454):**
 
   ```lm2
   tensor\utensil\ut_exp(input_a)
@@ -1034,14 +1034,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_f00218bf6cf6b71e).
 
-- [`tensor\ut_mul`](../../docs/core_catalog/bindings/tensor.lm2#L2472)
+- [`tensor\ut_mul`](../../docs/core_catalog/bindings/tensor.lm2#L2562)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_mul`](../../docs/core_catalog/bindings/tensor.lm2#L2472):**
+  **Call shape [`ut_mul`](../../docs/core_catalog/bindings/tensor.lm2#L2562):**
 
   ```lm2
   tensor\utensil\ut_mul(input_a input_b)
@@ -1053,14 +1053,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_c7ddaab11bb2a9e5).
 
-- [`tensor\ut_neg`](../../docs/core_catalog/bindings/tensor.lm2#L2391)
+- [`tensor\ut_neg`](../../docs/core_catalog/bindings/tensor.lm2#L2481)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_neg`](../../docs/core_catalog/bindings/tensor.lm2#L2391):**
+  **Call shape [`ut_neg`](../../docs/core_catalog/bindings/tensor.lm2#L2481):**
 
   ```lm2
   tensor\utensil\ut_neg(input_a)
@@ -1072,14 +1072,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_09ef332fb7fb77ea).
 
-- [`tensor\ut_sub`](../../docs/core_catalog/bindings/tensor.lm2#L2482)
+- [`tensor\ut_sub`](../../docs/core_catalog/bindings/tensor.lm2#L2572)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_sub`](../../docs/core_catalog/bindings/tensor.lm2#L2482):**
+  **Call shape [`ut_sub`](../../docs/core_catalog/bindings/tensor.lm2#L2572):**
 
   ```lm2
   tensor\utensil\ut_sub(input_a input_b)
@@ -1101,7 +1101,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.mt_tensor: t
+        @tensor\mint\mt_tensor: t
         return: int
         run:
             return: tensor\mt_tensor_count_element(t)
@@ -1121,7 +1121,7 @@ Conditions of this example:
 
 The check expects the native result: `24`.
 
-[LMX example](../../docs/core_catalog/bindings/tensors_mint.help.lm2#L50) · [LMX test](../../docs/core_catalog/bindings/tensors_mint.help.lm2#L63)
+[LMX example](../../docs/core_catalog/bindings/tensors_mint.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/tensors_mint.help.lm2#L64)
 
 Test execution status: `NOT_RUN`.
 
@@ -1134,14 +1134,14 @@ Test execution status: `NOT_RUN`.
 | `ta`, `tb` | Whether to transpose each operand before multiplication. |
 | `m`, `n`, `k`, `c` | In `gemm`, output `c` is m×n and the product’s inner dimension is k. |
 
-- [`tensor\gemm`](../../docs/core_catalog/bindings/tensor.lm2#L956)
+- [`tensor\gemm`](../../docs/core_catalog/bindings/tensor.lm2#L1046)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`gemm`](../../docs/core_catalog/bindings/tensor.lm2#L956):**
+  **Call shape [`gemm`](../../docs/core_catalog/bindings/tensor.lm2#L1046):**
 
   ```lm2
   tensor\utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta input_tb)
@@ -1153,7 +1153,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_0b91f3608b77d01b).
 
-- [`tensor\mt_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L664)
+- [`tensor\mt_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L751)
 
   **Native build profile:**
 
@@ -1162,7 +1162,7 @@ Test execution status: `NOT_RUN`.
 
   Matrix multiplication. Both a and b must have 2 dimensions.
 
-  **Call shape [`mt_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L664):**
+  **Call shape [`mt_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L751):**
 
   ```lm2
   tensor\mint\mt_matmul(input_a input_b)
@@ -1174,14 +1174,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_0a4443a4477ca02f).
 
-- [`tensor\ut_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L2462)
+- [`tensor\ut_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L2552)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L2462):**
+  **Call shape [`ut_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L2552):**
 
   ```lm2
   tensor\utensil\ut_matmul(input_a input_b)
@@ -1193,14 +1193,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_e277d14a04d4b4e4).
 
-- [`tensor\ut_matmul_t`](../../docs/core_catalog/bindings/tensor.lm2#L1896)
+- [`tensor\ut_matmul_t`](../../docs/core_catalog/bindings/tensor.lm2#L2170)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_matmul_t`](../../docs/core_catalog/bindings/tensor.lm2#L1896):**
+  **Call shape [`ut_matmul_t`](../../docs/core_catalog/bindings/tensor.lm2#L2170):**
 
   ```lm2
   tensor\utensil\ut_matmul_t(input_a input_b input_ta input_tb)
@@ -1222,7 +1222,7 @@ Test execution status: `NOT_RUN`.
 | `l`, `cache`, `training` | Layer, retained intermediates and training mode. |
 | `callbak`, `data`, `kind` | Custom-layer callback, its data and operation kind. |
 
-- [`tensor\mt_affine`](../../docs/core_catalog/bindings/tensor.lm2#L822)
+- [`tensor\mt_affine`](../../docs/core_catalog/bindings/tensor.lm2#L909)
 
   **Native build profile:**
 
@@ -1231,7 +1231,7 @@ Test execution status: `NOT_RUN`.
 
   Affine transformation, i.e., matmul(x, w) + b. Tensor b needs to have one dimension with length of matmul result's trailing dimension. The addition operation will broadcast b along matmul(x, w)'s first dimension.
 
-  **Call shape [`mt_affine`](../../docs/core_catalog/bindings/tensor.lm2#L822):**
+  **Call shape [`mt_affine`](../../docs/core_catalog/bindings/tensor.lm2#L909):**
 
   ```lm2
   tensor\mint\mt_affine(input_x input_w input_b)
@@ -1243,9 +1243,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_f23a2c432d8b3834).
 
-- [`tensor\mt_layer_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L598)
+- [`tensor\mt_layer_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L685)
 
-  **Call shape [`mt_layer_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L598):**
+  **Call shape [`mt_layer_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L685):**
 
   ```lm2
   tensor\mint\mt_layer_debug_info(input_l)
@@ -1257,9 +1257,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_ec3cfd4dd518c4ef).
 
-- [`tensor\mt_layer_kind_to_string`](../../docs/core_catalog/bindings/tensor.lm2#L23)
+- [`tensor\mt_layer_kind_to_string`](../../docs/core_catalog/bindings/tensor.lm2#L609)
 
-  **Call shape [`mt_layer_kind_to_string`](../../docs/core_catalog/bindings/tensor.lm2#L23):**
+  **Call shape [`mt_layer_kind_to_string`](../../docs/core_catalog/bindings/tensor.lm2#L609):**
 
   ```lm2
   tensor\mint\mt_layer_kind_to_string(input_kind)
@@ -1271,9 +1271,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_6d1b16293d2ef2f6).
 
-- [`tensor\mt_model_get_output`](../../docs/core_catalog/bindings/tensor.lm2#L35)
+- [`tensor\mt_model_get_output`](../../docs/core_catalog/bindings/tensor.lm2#L95)
 
-  **Call shape [`mt_model_get_output`](../../docs/core_catalog/bindings/tensor.lm2#L35):**
+  **Call shape [`mt_model_get_output`](../../docs/core_catalog/bindings/tensor.lm2#L95):**
 
   ```lm2
   tensor\mint\mt_model_get_output(input_model input_name)
@@ -1285,9 +1285,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_8f68a748d7ba8213).
 
-- [`tensor\mt_model_run`](../../docs/core_catalog/bindings/tensor.lm2#L61)
+- [`tensor\mt_model_run`](../../docs/core_catalog/bindings/tensor.lm2#L121)
 
-  **Call shape [`mt_model_run`](../../docs/core_catalog/bindings/tensor.lm2#L61):**
+  **Call shape [`mt_model_run`](../../docs/core_catalog/bindings/tensor.lm2#L121):**
 
   ```lm2
   tensor\mint\mt_model_run(input_model input_callbak input_data)
@@ -1299,9 +1299,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_40288704a13c54d4).
 
-- [`tensor\mt_model_set_input`](../../docs/core_catalog/bindings/tensor.lm2#L48)
+- [`tensor\mt_model_set_input`](../../docs/core_catalog/bindings/tensor.lm2#L108)
 
-  **Call shape [`mt_model_set_input`](../../docs/core_catalog/bindings/tensor.lm2#L48):**
+  **Call shape [`mt_model_set_input`](../../docs/core_catalog/bindings/tensor.lm2#L108):**
 
   ```lm2
   tensor\mint\mt_model_set_input(input_model input_name input_t)
@@ -1313,7 +1313,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_12add7468f0c2c38).
 
-- [`tensor\ut_batchnorm2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1259)
+- [`tensor\ut_batchnorm2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1528)
 
   **Native build profile:**
 
@@ -1322,7 +1322,7 @@ Test execution status: `NOT_RUN`.
 
   stats and updates running_mean/running_var (EMA); training=false normalises with the running stats instead (eval/inference), matching nn.BatchNorm2d.
 
-  **Call shape [`ut_batchnorm2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1259):**
+  **Call shape [`ut_batchnorm2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1528):**
 
   ```lm2
   tensor\utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache)
@@ -1343,7 +1343,7 @@ Test execution status: `NOT_RUN`.
 | `keep_dims` | Keeps the reduced axis with size 1. |
 | `reduce_op`, `init_val` | Callback combining two values and initial accumulator value. |
 
-- [`tensor\mt_max`](../../docs/core_catalog/bindings/tensor.lm2#L202)
+- [`tensor\mt_max`](../../docs/core_catalog/bindings/tensor.lm2#L238)
 
   **Native build profile:**
 
@@ -1352,7 +1352,7 @@ Test execution status: `NOT_RUN`.
 
   Find maximum values along dimensions
 
-  **Call shape [`mt_max`](../../docs/core_catalog/bindings/tensor.lm2#L202):**
+  **Call shape [`mt_max`](../../docs/core_catalog/bindings/tensor.lm2#L238):**
 
   ```lm2
   tensor\mint\mt_max(input_input input_axis input_keep_dims)
@@ -1364,7 +1364,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_e14346718031e20b).
 
-- [`tensor\mt_mean`](../../docs/core_catalog/bindings/tensor.lm2#L215)
+- [`tensor\mt_mean`](../../docs/core_catalog/bindings/tensor.lm2#L251)
 
   **Native build profile:**
 
@@ -1373,7 +1373,7 @@ Test execution status: `NOT_RUN`.
 
   Find mean values along dimensions
 
-  **Call shape [`mt_mean`](../../docs/core_catalog/bindings/tensor.lm2#L215):**
+  **Call shape [`mt_mean`](../../docs/core_catalog/bindings/tensor.lm2#L251):**
 
   ```lm2
   tensor\mint\mt_mean(input_input input_axis input_keep_dims)
@@ -1385,7 +1385,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_51a4568d2922a976).
 
-- [`tensor\mt_min`](../../docs/core_catalog/bindings/tensor.lm2#L228)
+- [`tensor\mt_min`](../../docs/core_catalog/bindings/tensor.lm2#L264)
 
   **Native build profile:**
 
@@ -1394,7 +1394,7 @@ Test execution status: `NOT_RUN`.
 
   Find minimum values along dimensions
 
-  **Call shape [`mt_min`](../../docs/core_catalog/bindings/tensor.lm2#L228):**
+  **Call shape [`mt_min`](../../docs/core_catalog/bindings/tensor.lm2#L264):**
 
   ```lm2
   tensor\mint\mt_min(input_input input_axis input_keep_dims)
@@ -1406,7 +1406,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_955e8c53bd63686b).
 
-- [`tensor\mt_reduce`](../../docs/core_catalog/bindings/tensor.lm2#L158)
+- [`tensor\mt_reduce`](../../docs/core_catalog/bindings/tensor.lm2#L384)
 
   **Native build profile:**
 
@@ -1415,7 +1415,7 @@ Test execution status: `NOT_RUN`.
 
   Generic reduce function
 
-  **Call shape [`mt_reduce`](../../docs/core_catalog/bindings/tensor.lm2#L158):**
+  **Call shape [`mt_reduce`](../../docs/core_catalog/bindings/tensor.lm2#L384):**
 
   ```lm2
   tensor\mint\mt_reduce(input_t input_axis input_reduce_op input_init_val input_keep_dims)
@@ -1427,7 +1427,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_f06cb40a7ade7d6a).
 
-- [`tensor\mt_sum`](../../docs/core_catalog/bindings/tensor.lm2#L241)
+- [`tensor\mt_sum`](../../docs/core_catalog/bindings/tensor.lm2#L277)
 
   **Native build profile:**
 
@@ -1436,7 +1436,7 @@ Test execution status: `NOT_RUN`.
 
   Find sum values along dimensions
 
-  **Call shape [`mt_sum`](../../docs/core_catalog/bindings/tensor.lm2#L241):**
+  **Call shape [`mt_sum`](../../docs/core_catalog/bindings/tensor.lm2#L277):**
 
   ```lm2
   tensor\mint\mt_sum(input_input input_axis input_keep_dims)
@@ -1458,9 +1458,9 @@ Test execution status: `NOT_RUN`.
 | `t`, `model`, `l`, `c` | Tensor, model, layer or cache whose resources are released. |
 | `dev` | Tensor-data storage device. |
 
-- [`tensor\mt_model_free`](../../docs/core_catalog/bindings/tensor.lm2#L607)
+- [`tensor\mt_model_free`](../../docs/core_catalog/bindings/tensor.lm2#L694)
 
-  **Call shape [`mt_model_free`](../../docs/core_catalog/bindings/tensor.lm2#L607):**
+  **Call shape [`mt_model_free`](../../docs/core_catalog/bindings/tensor.lm2#L694):**
 
   ```lm2
   tensor\mint\mt_model_free(input_model)
@@ -1472,7 +1472,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_84fa6a45c30c06f6).
 
-- [`tensor\mt_tensor_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L517)
+- [`tensor\mt_tensor_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L31)
 
   **Native build profile:**
 
@@ -1481,7 +1481,7 @@ Test execution status: `NOT_RUN`.
 
   Allocate tensor without value initialization
 
-  **Call shape [`mt_tensor_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L517):**
+  **Call shape [`mt_tensor_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L31):**
 
   ```lm2
   tensor\mint\mt_tensor_alloc(input_shape input_ndim)
@@ -1493,7 +1493,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_7b860fe894029519).
 
-- [`tensor\mt_tensor_alloc_fill`](../../docs/core_catalog/bindings/tensor.lm2#L549)
+- [`tensor\mt_tensor_alloc_fill`](../../docs/core_catalog/bindings/tensor.lm2#L63)
 
   **Native build profile:**
 
@@ -1502,7 +1502,7 @@ Test execution status: `NOT_RUN`.
 
   Allocate tensor and fill the data with a consant value
 
-  **Call shape [`mt_tensor_alloc_fill`](../../docs/core_catalog/bindings/tensor.lm2#L549):**
+  **Call shape [`mt_tensor_alloc_fill`](../../docs/core_catalog/bindings/tensor.lm2#L63):**
 
   ```lm2
   tensor\mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
@@ -1514,7 +1514,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_3187fe68c01b575c).
 
-- [`tensor\mt_tensor_alloc_random`](../../docs/core_catalog/bindings/tensor.lm2#L529)
+- [`tensor\mt_tensor_alloc_random`](../../docs/core_catalog/bindings/tensor.lm2#L43)
 
   **Native build profile:**
 
@@ -1523,7 +1523,7 @@ Test execution status: `NOT_RUN`.
 
   Allocate tensor and fill the data with random values, ranging from 0 to 1
 
-  **Call shape [`mt_tensor_alloc_random`](../../docs/core_catalog/bindings/tensor.lm2#L529):**
+  **Call shape [`mt_tensor_alloc_random`](../../docs/core_catalog/bindings/tensor.lm2#L43):**
 
   ```lm2
   tensor\mint\mt_tensor_alloc_random(input_shape input_ndim)
@@ -1535,7 +1535,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_5b685e55776bfcfb).
 
-- [`tensor\mt_tensor_alloc_values`](../../docs/core_catalog/bindings/tensor.lm2#L569)
+- [`tensor\mt_tensor_alloc_values`](../../docs/core_catalog/bindings/tensor.lm2#L83)
 
   **Native build profile:**
 
@@ -1544,7 +1544,7 @@ Test execution status: `NOT_RUN`.
 
   Allocate tensor and fill the data with a specified array of values
 
-  **Call shape [`mt_tensor_alloc_values`](../../docs/core_catalog/bindings/tensor.lm2#L569):**
+  **Call shape [`mt_tensor_alloc_values`](../../docs/core_catalog/bindings/tensor.lm2#L83):**
 
   ```lm2
   tensor\mint\mt_tensor_alloc_values(input_shape input_ndim input_values)
@@ -1556,7 +1556,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_3f49313fce314214).
 
-- [`tensor\mt_tensor_free`](../../docs/core_catalog/bindings/tensor.lm2#L765)
+- [`tensor\mt_tensor_free`](../../docs/core_catalog/bindings/tensor.lm2#L852)
 
   **Native build profile:**
 
@@ -1565,7 +1565,7 @@ Test execution status: `NOT_RUN`.
 
   Free tensor
 
-  **Call shape [`mt_tensor_free`](../../docs/core_catalog/bindings/tensor.lm2#L765):**
+  **Call shape [`mt_tensor_free`](../../docs/core_catalog/bindings/tensor.lm2#L852):**
 
   ```lm2
   tensor\mint\mt_tensor_free(input_t)
@@ -1577,14 +1577,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_71ba831c07f927f5).
 
-- [`tensor\ut_batchnorm2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1042)
+- [`tensor\ut_batchnorm2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1259)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_batchnorm2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1042):**
+  **Call shape [`ut_batchnorm2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1259):**
 
   ```lm2
   tensor\utensil\ut_batchnorm2d_alloc(input_c input_dev)
@@ -1596,14 +1596,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_9455cd4b18870b14).
 
-- [`tensor\ut_batchnorm2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2159)
+- [`tensor\ut_batchnorm2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2249)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_batchnorm2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2159):**
+  **Call shape [`ut_batchnorm2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2249):**
 
   ```lm2
   tensor\utensil\ut_batchnorm2d_cache_free(input_c)
@@ -1615,14 +1615,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_9e0f2c10238c9127).
 
-- [`tensor\ut_batchnorm2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2146)
+- [`tensor\ut_batchnorm2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2236)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_batchnorm2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2146):**
+  **Call shape [`ut_batchnorm2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2236):**
 
   ```lm2
   tensor\utensil\ut_batchnorm2d_free(input_l)
@@ -1653,7 +1653,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_a93e2069b73af6a2).
 
-- [`tensor\mt_tensor_load_image`](../../docs/core_catalog/bindings/tensor.lm2#L839)
+- [`tensor\mt_tensor_load_image`](../../docs/core_catalog/bindings/tensor.lm2#L676)
 
   **Native build profile:**
 
@@ -1662,7 +1662,7 @@ Test execution status: `NOT_RUN`.
 
   Load image as a tensor with shape of CxHxW. C is the number of channel, H is the image height, and W is the image width
 
-  **Call shape [`mt_tensor_load_image`](../../docs/core_catalog/bindings/tensor.lm2#L839):**
+  **Call shape [`mt_tensor_load_image`](../../docs/core_catalog/bindings/tensor.lm2#L676):**
 
   ```lm2
   tensor\mint\mt_tensor_load_image(input_filename)
@@ -1682,14 +1682,14 @@ Test execution status: `NOT_RUN`.
 | `l`, `d`, `dev` | LayerNorm state, last-axis size and parameter storage device. |
 | `x`, `cache`, `c` | Input tensor and statistics cache for subsequent backward; `cache_free` releases it. |
 
-- [`tensor\ut_layernorm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1057)
+- [`tensor\ut_layernorm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1274)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_layernorm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1057):**
+  **Call shape [`ut_layernorm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1274):**
 
   ```lm2
   tensor\utensil\ut_layernorm_alloc(input_d input_dev)
@@ -1701,14 +1701,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_8149f5151d020171).
 
-- [`tensor\ut_layernorm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2263)
+- [`tensor\ut_layernorm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2353)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_layernorm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2263):**
+  **Call shape [`ut_layernorm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2353):**
 
   ```lm2
   tensor\utensil\ut_layernorm_cache_free(input_c)
@@ -1720,14 +1720,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_458ae397d6beaa55).
 
-- [`tensor\ut_layernorm_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1421)
+- [`tensor\ut_layernorm_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1690)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_layernorm_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1421):**
+  **Call shape [`ut_layernorm_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1690):**
 
   ```lm2
   tensor\utensil\ut_layernorm_forward(input_l input_x input_cache)
@@ -1739,14 +1739,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_2fb3e217e8d528e9).
 
-- [`tensor\ut_layernorm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2250)
+- [`tensor\ut_layernorm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2340)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_layernorm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2250):**
+  **Call shape [`ut_layernorm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2340):**
 
   ```lm2
   tensor\utensil\ut_layernorm_free(input_l)
@@ -1770,14 +1770,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 | `alpha` | Negative-part slope for LeakyReLU. |
 | `axis`, `dim` | Softmax axis or last-dimension size in a vector form. |
 
-- [`tensor\ew_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1999)
+- [`tensor\ew_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1357)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ew_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1999):**
+  **Call shape [`ew_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1357):**
 
   ```lm2
   tensor\utensil\ew_hardsigmoid(input_out input_a input_n)
@@ -1789,14 +1789,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_865df414a4cd29bf).
 
-- [`tensor\ew_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L2010)
+- [`tensor\ew_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L1368)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ew_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L2010):**
+  **Call shape [`ew_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L1368):**
 
   ```lm2
   tensor\utensil\ew_hardswish(input_out input_a input_n)
@@ -1808,14 +1808,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_2d6ff3fb9a1a2678).
 
-- [`tensor\ew_relu`](../../docs/core_catalog/bindings/tensor.lm2#L2032)
+- [`tensor\ew_relu`](../../docs/core_catalog/bindings/tensor.lm2#L1390)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ew_relu`](../../docs/core_catalog/bindings/tensor.lm2#L2032):**
+  **Call shape [`ew_relu`](../../docs/core_catalog/bindings/tensor.lm2#L1390):**
 
   ```lm2
   tensor\utensil\ew_relu(input_out input_a input_n)
@@ -1827,14 +1827,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_cc68fae88512fecc).
 
-- [`tensor\ew_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L2043)
+- [`tensor\ew_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L1401)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ew_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L2043):**
+  **Call shape [`ew_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L1401):**
 
   ```lm2
   tensor\utensil\ew_relu6(input_out input_a input_n)
@@ -1846,14 +1846,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_0ad7f5b083f9a609).
 
-- [`tensor\ew_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2054)
+- [`tensor\ew_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1412)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ew_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2054):**
+  **Call shape [`ew_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1412):**
 
   ```lm2
   tensor\utensil\ew_sigmoid(input_out input_a input_n)
@@ -1865,14 +1865,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_0c60b894c8c18922).
 
-- [`tensor\ew_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L2065)
+- [`tensor\ew_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L1423)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ew_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L2065):**
+  **Call shape [`ew_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L1423):**
 
   ```lm2
   tensor\utensil\ew_tanh(input_out input_a input_n)
@@ -1884,7 +1884,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_c105a1a0a4fdc4f8).
 
-- [`tensor\mt_leaky_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L78)
+- [`tensor\mt_leaky_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L138)
 
   **Native build profile:**
 
@@ -1893,7 +1893,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Leaky relu
 
-  **Call shape [`mt_leaky_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L78):**
+  **Call shape [`mt_leaky_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L138):**
 
   ```lm2
   tensor\mint\mt_leaky_relu_inplace(input_t input_alpha)
@@ -1905,7 +1905,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_9c8d1033dfe4b583).
 
-- [`tensor\mt_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L732)
+- [`tensor\mt_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L819)
 
   **Native build profile:**
 
@@ -1914,7 +1914,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Relu activation function, in-place version.
 
-  **Call shape [`mt_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L732):**
+  **Call shape [`mt_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L819):**
 
   ```lm2
   tensor\mint\mt_relu_inplace(input_t)
@@ -1926,7 +1926,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_2fee9d9ad6b51807).
 
-- [`tensor\mt_sigmoid_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L743)
+- [`tensor\mt_sigmoid_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L830)
 
   **Native build profile:**
 
@@ -1935,7 +1935,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Sigmoid activation function, in-place version.
 
-  **Call shape [`mt_sigmoid_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L743):**
+  **Call shape [`mt_sigmoid_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L830):**
 
   ```lm2
   tensor\mint\mt_sigmoid_inplace(input_t)
@@ -1947,7 +1947,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_0adfb184da699e0c).
 
-- [`tensor\mt_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L118)
+- [`tensor\mt_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L178)
 
   **Native build profile:**
 
@@ -1956,7 +1956,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   softmax
 
-  **Call shape [`mt_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L118):**
+  **Call shape [`mt_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L178):**
 
   ```lm2
   tensor\mint\mt_softmax(input_input input_axis)
@@ -1968,14 +1968,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_629e7060c7e095e7).
 
-- [`tensor\ut_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2373)
+- [`tensor\ut_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2463)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2373):**
+  **Call shape [`ut_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2463):**
 
   ```lm2
   tensor\utensil\ut_hardsigmoid(input_a)
@@ -1987,14 +1987,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_ba790c753ff5b3f2).
 
-- [`tensor\ut_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L2382)
+- [`tensor\ut_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L2472)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L2382):**
+  **Call shape [`ut_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L2472):**
 
   ```lm2
   tensor\utensil\ut_hardswish(input_a)
@@ -2006,14 +2006,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_e65bfe2bdcff6716).
 
-- [`tensor\ut_relu`](../../docs/core_catalog/bindings/tensor.lm2#L2400)
+- [`tensor\ut_relu`](../../docs/core_catalog/bindings/tensor.lm2#L2490)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_relu`](../../docs/core_catalog/bindings/tensor.lm2#L2400):**
+  **Call shape [`ut_relu`](../../docs/core_catalog/bindings/tensor.lm2#L2490):**
 
   ```lm2
   tensor\utensil\ut_relu(input_a)
@@ -2025,14 +2025,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_0311d7424c879691).
 
-- [`tensor\ut_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L2409)
+- [`tensor\ut_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L2499)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L2409):**
+  **Call shape [`ut_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L2499):**
 
   ```lm2
   tensor\utensil\ut_relu6(input_a)
@@ -2044,14 +2044,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_1b06f42dcac6781d).
 
-- [`tensor\ut_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2418)
+- [`tensor\ut_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2508)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2418):**
+  **Call shape [`ut_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2508):**
 
   ```lm2
   tensor\utensil\ut_sigmoid(input_a)
@@ -2063,14 +2063,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_ca8baa0b3489ccb5).
 
-- [`tensor\ut_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L1688)
+- [`tensor\ut_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L1942)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L1688):**
+  **Call shape [`ut_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L1942):**
 
   ```lm2
   tensor\utensil\ut_softmax(input_t input_dim)
@@ -2082,14 +2082,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_6b31a9e74566d319).
 
-- [`tensor\ut_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L2427)
+- [`tensor\ut_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L2517)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L2427):**
+  **Call shape [`ut_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L2517):**
 
   ```lm2
   tensor\utensil\ut_tanh(input_a)
@@ -2114,7 +2114,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 | `out_h`, `out_w` | Requested adaptive-pooling output dimensions. |
 | `l`, `cache`, `bias`, `dev` | Layer state, backward cache, bias enablement during creation and storage device. |
 
-- [`tensor\mt_adaptive_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L280)
+- [`tensor\mt_adaptive_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L316)
 
   **Native build profile:**
 
@@ -2123,7 +2123,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Adaptive version of average pooling. This typically allows the use of any arbitrary input size to obtain consistent size for the intermediate layer representation.
 
-  **Call shape [`mt_adaptive_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L280):**
+  **Call shape [`mt_adaptive_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L316):**
 
   ```lm2
   tensor\mint\mt_adaptive_avg_pool_2d(input_x input_out_h input_out_w)
@@ -2135,7 +2135,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_e7e7b4bb34eabf47).
 
-- [`tensor\mt_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L302)
+- [`tensor\mt_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L338)
 
   **Native build profile:**
 
@@ -2144,7 +2144,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Average pooling
 
-  **Call shape [`mt_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L302):**
+  **Call shape [`mt_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L338):**
 
   ```lm2
   tensor\mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
@@ -2156,7 +2156,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_8766bad795ecbff4).
 
-- [`tensor\mt_convolve_2d`](../../docs/core_catalog/bindings/tensor.lm2#L397)
+- [`tensor\mt_convolve_2d`](../../docs/core_catalog/bindings/tensor.lm2#L559)
 
   **Native build profile:**
 
@@ -2165,7 +2165,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Convolution 2d
 
-  **Call shape [`mt_convolve_2d`](../../docs/core_catalog/bindings/tensor.lm2#L397):**
+  **Call shape [`mt_convolve_2d`](../../docs/core_catalog/bindings/tensor.lm2#L559):**
 
   ```lm2
   tensor\mint\mt_convolve_2d(input_x input_w input_b input_stride input_pads input_dilations input_group)
@@ -2177,7 +2177,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_6a205b43351af0cb).
 
-- [`tensor\mt_global_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L802)
+- [`tensor\mt_global_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L889)
 
   **Native build profile:**
 
@@ -2186,7 +2186,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Pooling by taking average of each channel, reducing each channel's matrix into a single value, i.e., the mean.
 
-  **Call shape [`mt_global_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L802):**
+  **Call shape [`mt_global_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L889):**
 
   ```lm2
   tensor\mint\mt_global_avg_pool_2d(input_x)
@@ -2198,7 +2198,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_c17d632f5a0cfc8f).
 
-- [`tensor\mt_maxpool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L324)
+- [`tensor\mt_maxpool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L360)
 
   **Native build profile:**
 
@@ -2207,7 +2207,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   This function performs 2D max pooling on a 4D input tensor (NCHW format). It slides a kernel over the input, selecting the maximum value in each of the window.
 
-  **Call shape [`mt_maxpool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L324):**
+  **Call shape [`mt_maxpool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L360):**
 
   ```lm2
   tensor\mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
@@ -2219,7 +2219,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_d437989e58b19361).
 
-- [`tensor\ut_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L1780)
+- [`tensor\ut_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2034)
 
   **Native build profile:**
 
@@ -2228,7 +2228,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   (padding counts as zero, matching PyTorch's count_include_pad=True default)
 
-  **Call shape [`ut_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L1780):**
+  **Call shape [`ut_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2034):**
 
   ```lm2
   tensor\utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
@@ -2240,14 +2240,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_34f7cef6fb928adb).
 
-- [`tensor\ut_col2im`](../../docs/core_catalog/bindings/tensor.lm2#L1823)
+- [`tensor\ut_col2im`](../../docs/core_catalog/bindings/tensor.lm2#L2077)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_col2im`](../../docs/core_catalog/bindings/tensor.lm2#L1823):**
+  **Call shape [`ut_col2im`](../../docs/core_catalog/bindings/tensor.lm2#L2077):**
 
   ```lm2
   tensor\utensil\ut_col2im(input_col input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
@@ -2259,14 +2259,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_ee8ebacd9ad53d8f).
 
-- [`tensor\ut_conv1d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1150)
+- [`tensor\ut_conv1d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1179)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_conv1d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1150):**
+  **Call shape [`ut_conv1d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1179):**
 
   ```lm2
   tensor\utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride input_pad input_bias input_dev)
@@ -2278,14 +2278,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_557e3be547b1ed3f).
 
-- [`tensor\ut_conv1d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2185)
+- [`tensor\ut_conv1d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2275)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_conv1d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2185):**
+  **Call shape [`ut_conv1d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2275):**
 
   ```lm2
   tensor\utensil\ut_conv1d_cache_free(input_c)
@@ -2297,14 +2297,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_0d8abb8b15a44573).
 
-- [`tensor\ut_conv1d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1299)
+- [`tensor\ut_conv1d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1568)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_conv1d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1299):**
+  **Call shape [`ut_conv1d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1568):**
 
   ```lm2
   tensor\utensil\ut_conv1d_forward(input_l input_x input_cache)
@@ -2316,14 +2316,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_3eddd40cbd8da0e2).
 
-- [`tensor\ut_conv1d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2172)
+- [`tensor\ut_conv1d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2262)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_conv1d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2172):**
+  **Call shape [`ut_conv1d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2262):**
 
   ```lm2
   tensor\utensil\ut_conv1d_free(input_l)
@@ -2335,14 +2335,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_47ec9aefa7976e52).
 
-- [`tensor\ut_conv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1178)
+- [`tensor\ut_conv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1128)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_conv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1178):**
+  **Call shape [`ut_conv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1128):**
 
   ```lm2
   tensor\utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_stride input_pad input_bias input_dev)
@@ -2354,14 +2354,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_fe64cd1b5f868859).
 
-- [`tensor\ut_conv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2211)
+- [`tensor\ut_conv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2301)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_conv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2211):**
+  **Call shape [`ut_conv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2301):**
 
   ```lm2
   tensor\utensil\ut_conv2d_cache_free(input_c)
@@ -2373,14 +2373,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_420418002bd240ae).
 
-- [`tensor\ut_conv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1339)
+- [`tensor\ut_conv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1608)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_conv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1339):**
+  **Call shape [`ut_conv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1608):**
 
   ```lm2
   tensor\utensil\ut_conv2d_forward(input_l input_x input_cache)
@@ -2392,14 +2392,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_b77568783e1ab562).
 
-- [`tensor\ut_conv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2198)
+- [`tensor\ut_conv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2288)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_conv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2198):**
+  **Call shape [`ut_conv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2288):**
 
   ```lm2
   tensor\utensil\ut_conv2d_free(input_l)
@@ -2411,14 +2411,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_7ec4c9b337a87d2c).
 
-- [`tensor\ut_dwconv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1125)
+- [`tensor\ut_dwconv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1154)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_dwconv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1125):**
+  **Call shape [`ut_dwconv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1154):**
 
   ```lm2
   tensor\utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pad input_bias input_dev)
@@ -2430,14 +2430,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_118ec78122f0629f).
 
-- [`tensor\ut_dwconv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2237)
+- [`tensor\ut_dwconv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2327)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_dwconv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2237):**
+  **Call shape [`ut_dwconv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2327):**
 
   ```lm2
   tensor\utensil\ut_dwconv2d_cache_free(input_c)
@@ -2449,7 +2449,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_cfc95059a5a34f0b).
 
-- [`tensor\ut_dwconv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1381)
+- [`tensor\ut_dwconv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1650)
 
   **Native build profile:**
 
@@ -2458,7 +2458,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   filter (no cross-channel mixing) -- the depthwise half of a depthwise- separable conv; follow with a 1x1 ut_conv2d for the pointwise half.
 
-  **Call shape [`ut_dwconv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1381):**
+  **Call shape [`ut_dwconv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1650):**
 
   ```lm2
   tensor\utensil\ut_dwconv2d_forward(input_l input_x input_cache)
@@ -2470,14 +2470,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_fcf75e38df77fecc).
 
-- [`tensor\ut_dwconv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2224)
+- [`tensor\ut_dwconv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2314)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_dwconv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2224):**
+  **Call shape [`ut_dwconv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2314):**
 
   ```lm2
   tensor\utensil\ut_dwconv2d_free(input_l)
@@ -2489,7 +2489,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_e9fd67eabb07f27e).
 
-- [`tensor\ut_global_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2591)
+- [`tensor\ut_global_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2681)
 
   **Native build profile:**
 
@@ -2498,7 +2498,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   ========================================================= Pooling =========================================================
 
-  **Call shape [`ut_global_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2591):**
+  **Call shape [`ut_global_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2681):**
 
   ```lm2
   tensor\utensil\ut_global_avgpool2d(input_x)
@@ -2510,14 +2510,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_5c1951294be48454).
 
-- [`tensor\ut_im2col`](../../docs/core_catalog/bindings/tensor.lm2#L1793)
+- [`tensor\ut_im2col`](../../docs/core_catalog/bindings/tensor.lm2#L2047)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_im2col`](../../docs/core_catalog/bindings/tensor.lm2#L1793):**
+  **Call shape [`ut_im2col`](../../docs/core_catalog/bindings/tensor.lm2#L2047):**
 
   ```lm2
   tensor\utensil\ut_im2col(input_x input_kh input_kw input_stride input_pad)
@@ -2529,14 +2529,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_671ce4019116b561).
 
-- [`tensor\ut_maxpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L1876)
+- [`tensor\ut_maxpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2130)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_maxpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L1876):**
+  **Call shape [`ut_maxpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2130):**
 
   ```lm2
   tensor\utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad input_cache)
@@ -2548,14 +2548,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_e8dccb2903cea976).
 
-- [`tensor\ut_maxpool2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2328)
+- [`tensor\ut_maxpool2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2418)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_maxpool2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2328):**
+  **Call shape [`ut_maxpool2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2418):**
 
   ```lm2
   tensor\utensil\ut_maxpool2d_cache_free(input_c)
@@ -2577,7 +2577,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 | `h_n`, `c_n`, `c_out` | Final sequence states or the step’s new cell state. |
 | `cache`, `c` | Retained backward intermediates; the respective `cache_free` operations release them. |
 
-- [`tensor\ut_lstm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1099)
+- [`tensor\ut_lstm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1221)
 
   **Native build profile:**
 
@@ -2586,7 +2586,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   ========================================================= LSTM ========================================================= Vanilla single-layer LSTM. The two big matmuls per step (x@W_ih, h@W_hh) go through ut_matmul, so they run on whichever device the weights/inputs are on; the gating nonlinearities and state update are a plain CPU loop, the same way conv1d/conv2d finish their bias-add and layernorm/batchnorm2d compute their statistics. Stacking layers or running bidirectionally is left to the caller — wire two ut_lstm instances together.
 
-  **Call shape [`ut_lstm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1099):**
+  **Call shape [`ut_lstm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1221):**
 
   ```lm2
   tensor\utensil\ut_lstm_alloc(input_in input_hidden input_dev)
@@ -2598,14 +2598,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_59216c3c357f44e1).
 
-- [`tensor\ut_lstm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2302)
+- [`tensor\ut_lstm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2392)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_lstm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2302):**
+  **Call shape [`ut_lstm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2392):**
 
   ```lm2
   tensor\utensil\ut_lstm_cache_free(input_c)
@@ -2617,7 +2617,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_7bc12295fea6f554).
 
-- [`tensor\ut_lstm_forward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1548)
+- [`tensor\ut_lstm_forward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1843)
 
   **Native build profile:**
 
@@ -2626,7 +2626,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   cache may be NULL for an inference-only pass (no per-step gate state is kept, same as passing NULL to any other layer's _forward in this file). Returns h_seq [T,B,hidden]; writes the final state into *h_n/*c_n if given (both freshly owned tensors the caller must free).
 
-  **Call shape [`ut_lstm_forward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1548):**
+  **Call shape [`ut_lstm_forward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1843):**
 
   ```lm2
   tensor\utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_cache input_h_n input_c_n)
@@ -2638,14 +2638,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_a4d096f293fd92fe).
 
-- [`tensor\ut_lstm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2289)
+- [`tensor\ut_lstm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2379)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_lstm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2289):**
+  **Call shape [`ut_lstm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2379):**
 
   ```lm2
   tensor\utensil\ut_lstm_free(input_l)
@@ -2657,14 +2657,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_92ec5eff87bb8ad3).
 
-- [`tensor\ut_lstm_seq_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2315)
+- [`tensor\ut_lstm_seq_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2405)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_lstm_seq_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2315):**
+  **Call shape [`ut_lstm_seq_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2405):**
 
   ```lm2
   tensor\utensil\ut_lstm_seq_cache_free(input_c)
@@ -2676,7 +2676,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_9825136145cf75b9).
 
-- [`tensor\ut_lstm_step`](../../docs/core_catalog/bindings/tensor.lm2#L1574)
+- [`tensor\ut_lstm_step`](../../docs/core_catalog/bindings/tensor.lm2#L1814)
 
   **Native build profile:**
 
@@ -2685,7 +2685,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   state into *c_out:[B,hidden] (required; caller owns the returned tensor and typically feeds it back in as c_prev on the next step).
 
-  **Call shape [`ut_lstm_step`](../../docs/core_catalog/bindings/tensor.lm2#L1574):**
+  **Call shape [`ut_lstm_step`](../../docs/core_catalog/bindings/tensor.lm2#L1814):**
 
   ```lm2
   tensor\utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_out input_cache)
@@ -2705,7 +2705,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 | `l` | Linear layer containing a weight matrix and bias. |
 | `x` | Input tensor whose last dimension matches the layer’s input width; the result has the layer’s output width. |
 
-- [`tensor\ut_linear_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1438)
+- [`tensor\ut_linear_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1707)
 
   **Native build profile:**
 
@@ -2714,7 +2714,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   out = x @ W + bias
 
-  **Call shape [`ut_linear_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1438):**
+  **Call shape [`ut_linear_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1707):**
 
   ```lm2
   tensor\utensil\ut_linear_forward(input_l input_x)
@@ -2739,14 +2739,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 | `o`, `params`, `n`, `lr`, `clip` | Optimizer, array of n parameters, learning rate and gradient-clipping threshold. |
 | `pred`, `target`, `t`, `scale` | Prediction, target tensor, mutable gradient and its scale. |
 
-- [`tensor\ut_mse`](../../docs/core_catalog/bindings/tensor.lm2#L2524)
+- [`tensor\ut_mse`](../../docs/core_catalog/bindings/tensor.lm2#L2614)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_mse`](../../docs/core_catalog/bindings/tensor.lm2#L2524):**
+  **Call shape [`ut_mse`](../../docs/core_catalog/bindings/tensor.lm2#L2614):**
 
   ```lm2
   tensor\utensil\ut_mse(input_pred input_target input_grad_in)
@@ -2758,7 +2758,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_39f1c95ba963d9cb).
 
-- [`tensor\mt_instance_normalize`](../../docs/core_catalog/bindings/tensor.lm2#L369)
+- [`tensor\mt_instance_normalize`](../../docs/core_catalog/bindings/tensor.lm2#L531)
 
   **Native build profile:**
 
@@ -2767,7 +2767,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   Perform instance normalization
 
-  **Call shape [`mt_instance_normalize`](../../docs/core_catalog/bindings/tensor.lm2#L369):**
+  **Call shape [`mt_instance_normalize`](../../docs/core_catalog/bindings/tensor.lm2#L531):**
 
   ```lm2
   tensor\mint\mt_instance_normalize(input_t input_scale input_b input_epsilon)
@@ -2779,14 +2779,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_5ddf7975f330e3f5).
 
-- [`tensor\ut_adam_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L2111)
+- [`tensor\ut_adam_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1469)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_adam_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L2111):**
+  **Call shape [`ut_adam_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1469):**
 
   ```lm2
   tensor\utensil\ut_adam_alloc(input_params input_n input_lr input_beta1 input_beta2 input_eps input_wd)
@@ -2798,14 +2798,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_e73600adbdf136ec).
 
-- [`tensor\ut_adam_free`](../../docs/core_catalog/bindings/tensor.lm2#L2133)
+- [`tensor\ut_adam_free`](../../docs/core_catalog/bindings/tensor.lm2#L2223)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_adam_free`](../../docs/core_catalog/bindings/tensor.lm2#L2133):**
+  **Call shape [`ut_adam_free`](../../docs/core_catalog/bindings/tensor.lm2#L2223):**
 
   ```lm2
   tensor\utensil\ut_adam_free(input_o)
@@ -2817,14 +2817,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_aa9ef598a469c5a3).
 
-- [`tensor\ut_adam_step`](../../docs/core_catalog/bindings/tensor.lm2#L1215)
+- [`tensor\ut_adam_step`](../../docs/core_catalog/bindings/tensor.lm2#L1484)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_adam_step`](../../docs/core_catalog/bindings/tensor.lm2#L1215):**
+  **Call shape [`ut_adam_step`](../../docs/core_catalog/bindings/tensor.lm2#L1484):**
 
   ```lm2
   tensor\utensil\ut_adam_step(input_o input_clip)
@@ -2836,14 +2836,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_9e39a0f2c0dd62a4).
 
-- [`tensor\ut_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1852)
+- [`tensor\ut_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2106)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1852):**
+  **Call shape [`ut_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2106):**
 
   ```lm2
   tensor\utensil\ut_avgpool2d_backward(input_grad_out input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
@@ -2855,14 +2855,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_4da17210055bc61b).
 
-- [`tensor\ut_batchnorm2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1237)
+- [`tensor\ut_batchnorm2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1506)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_batchnorm2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1237):**
+  **Call shape [`ut_batchnorm2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1506):**
 
   ```lm2
   tensor\utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_dW input_db)
@@ -2874,14 +2874,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_95f7ded0bddf847a).
 
-- [`tensor\ut_conv1d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1281)
+- [`tensor\ut_conv1d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1550)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_conv1d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1281):**
+  **Call shape [`ut_conv1d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1550):**
 
   ```lm2
   tensor\utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW input_db)
@@ -2893,14 +2893,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_8b44ac173c4d995f).
 
-- [`tensor\ut_conv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1321)
+- [`tensor\ut_conv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1590)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_conv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1321):**
+  **Call shape [`ut_conv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1590):**
 
   ```lm2
   tensor\utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW input_db)
@@ -2912,14 +2912,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_502e0fcc8455fd43).
 
-- [`tensor\ut_cross_entropy`](../../docs/core_catalog/bindings/tensor.lm2#L1641)
+- [`tensor\ut_cross_entropy`](../../docs/core_catalog/bindings/tensor.lm2#L1910)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_cross_entropy`](../../docs/core_catalog/bindings/tensor.lm2#L1641):**
+  **Call shape [`ut_cross_entropy`](../../docs/core_catalog/bindings/tensor.lm2#L1910):**
 
   ```lm2
   tensor\utensil\ut_cross_entropy(input_logits input_labels input_grad_in)
@@ -2931,14 +2931,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_856e80e7a2f7330e).
 
-- [`tensor\ut_dwconv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1361)
+- [`tensor\ut_dwconv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1630)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_dwconv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1361):**
+  **Call shape [`ut_dwconv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1630):**
 
   ```lm2
   tensor\utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW input_db)
@@ -2950,14 +2950,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_4d4dbabf530717a9).
 
-- [`tensor\ut_global_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1740)
+- [`tensor\ut_global_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1994)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_global_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1740):**
+  **Call shape [`ut_global_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1994):**
 
   ```lm2
   tensor\utensil\ut_global_avgpool2d_backward(input_grad_out input_H input_W)
@@ -2969,14 +2969,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_9c242de238dfd36b).
 
-- [`tensor\ut_layernorm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1403)
+- [`tensor\ut_layernorm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1672)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_layernorm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1403):**
+  **Call shape [`ut_layernorm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1672):**
 
   ```lm2
   tensor\utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW input_db)
@@ -2988,14 +2988,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_2c490674af9c2e3a).
 
-- [`tensor\ut_linear_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1460)
+- [`tensor\ut_linear_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1729)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_linear_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1460):**
+  **Call shape [`ut_linear_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1729):**
 
   ```lm2
   tensor\utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_db)
@@ -3007,7 +3007,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_6eb76c8d41b7d9f8).
 
-- [`tensor\ut_lstm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1493)
+- [`tensor\ut_lstm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1762)
 
   **Native build profile:**
 
@@ -3016,7 +3016,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   zeroed [B,hidden] tensor at the last step of a sequence). Accumulates into dW_ih/dW_hh/db (caller-owned accumulators, like every other _backward in this file); writes fresh *dx/*dh_prev/*dc_prev.
 
-  **Call shape [`ut_lstm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1493):**
+  **Call shape [`ut_lstm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1762):**
 
   ```lm2
   tensor\utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih input_dW_hh input_db input_dx input_dh_prev input_dc_prev)
@@ -3028,7 +3028,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_86807652916e09e0).
 
-- [`tensor\ut_lstm_backward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1519)
+- [`tensor\ut_lstm_backward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1788)
 
   **Native build profile:**
 
@@ -3037,7 +3037,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   timestep (zero everywhere except where h_t is actually consumed — e.g. only the last slice populated for a many-to-one classifier that reads h_n). Accumulates into dW_ih/dW_hh/db; returns dx_seq [T,B,in].
 
-  **Call shape [`ut_lstm_backward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1519):**
+  **Call shape [`ut_lstm_backward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1788):**
 
   ```lm2
   tensor\utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_dW_ih input_dW_hh input_db)
@@ -3049,14 +3049,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_a6c1bf189d0b1acc).
 
-- [`tensor\ut_maxpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1590)
+- [`tensor\ut_maxpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1859)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_maxpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1590):**
+  **Call shape [`ut_maxpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1859):**
 
   ```lm2
   tensor\utensil\ut_maxpool2d_backward(input_cache input_grad_out)
@@ -3068,14 +3068,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_ba29f2833046dda4).
 
-- [`tensor\ut_relu6_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2497)
+- [`tensor\ut_relu6_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2587)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_relu6_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2497):**
+  **Call shape [`ut_relu6_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2587):**
 
   ```lm2
   tensor\utensil\ut_relu6_backward(input_grad_out input_fwd_input)
@@ -3087,14 +3087,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_7415e2194fd7b8de).
 
-- [`tensor\ut_relu_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2507)
+- [`tensor\ut_relu_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2597)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_relu_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2507):**
+  **Call shape [`ut_relu_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2597):**
 
   ```lm2
   tensor\utensil\ut_relu_backward(input_grad_out input_fwd_input)
@@ -3106,14 +3106,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_971eb252d9239dbf).
 
-- [`tensor\ut_sgd_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L2085)
+- [`tensor\ut_sgd_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1443)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_sgd_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L2085):**
+  **Call shape [`ut_sgd_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1443):**
 
   ```lm2
   tensor\utensil\ut_sgd_alloc(input_params input_n input_lr input_mom)
@@ -3125,14 +3125,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_5512d57b6417827d).
 
-- [`tensor\ut_sgd_free`](../../docs/core_catalog/bindings/tensor.lm2#L2341)
+- [`tensor\ut_sgd_free`](../../docs/core_catalog/bindings/tensor.lm2#L2431)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_sgd_free`](../../docs/core_catalog/bindings/tensor.lm2#L2341):**
+  **Call shape [`ut_sgd_free`](../../docs/core_catalog/bindings/tensor.lm2#L2431):**
 
   ```lm2
   tensor\utensil\ut_sgd_free(input_o)
@@ -3144,14 +3144,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_3272f0466d3f1099).
 
-- [`tensor\ut_sgd_step`](../../docs/core_catalog/bindings/tensor.lm2#L1605)
+- [`tensor\ut_sgd_step`](../../docs/core_catalog/bindings/tensor.lm2#L1874)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_sgd_step`](../../docs/core_catalog/bindings/tensor.lm2#L1605):**
+  **Call shape [`ut_sgd_step`](../../docs/core_catalog/bindings/tensor.lm2#L1874):**
 
   ```lm2
   tensor\utensil\ut_sgd_step(input_o input_clip)
@@ -3163,14 +3163,14 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_c74cadd544333d6f).
 
-- [`tensor\ut_sgd_zero`](../../docs/core_catalog/bindings/tensor.lm2#L2350)
+- [`tensor\ut_sgd_zero`](../../docs/core_catalog/bindings/tensor.lm2#L2440)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_sgd_zero`](../../docs/core_catalog/bindings/tensor.lm2#L2350):**
+  **Call shape [`ut_sgd_zero`](../../docs/core_catalog/bindings/tensor.lm2#L2440):**
 
   ```lm2
   tensor\utensil\ut_sgd_zero(input_o)
@@ -3192,9 +3192,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.ut_tensor: pred
-        @c.ut_tensor: target
-        @c.ut_tensor: grad_in
+        @tensor\utensil\ut_tensor: pred
+        @tensor\utensil\ut_tensor: target
+        @tensor\utensil\ut_tensor: grad_in
         return: float
         run:
             return: tensor\ut_mse(pred target grad_in)
@@ -3216,7 +3216,7 @@ Conditions of this example:
 
 The check expects the native result: `2.0`.
 
-[LMX example](../../docs/core_catalog/bindings/tensors_utensil.help.lm2#L58) · [LMX test](../../docs/core_catalog/bindings/tensors_utensil.help.lm2#L73)
+[LMX example](../../docs/core_catalog/bindings/tensors_utensil.help.lm2#L59) · [LMX test](../../docs/core_catalog/bindings/tensors_utensil.help.lm2#L74)
 
 Test execution status: `NOT_RUN`.
 
@@ -3229,14 +3229,14 @@ Test execution status: `NOT_RUN`.
 | `mean`, `stddev` | Normal-distribution mean and standard deviation. |
 | `dev` | Result storage device. |
 
-- [`tensor\ut_randn`](../../docs/core_catalog/bindings/tensor.lm2#L1200)
+- [`tensor\ut_randn`](../../docs/core_catalog/bindings/tensor.lm2#L1243)
 
   **Native build profile:**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-  **Call shape [`ut_randn`](../../docs/core_catalog/bindings/tensor.lm2#L1200):**
+  **Call shape [`ut_randn`](../../docs/core_catalog/bindings/tensor.lm2#L1243):**
 
   ```lm2
   tensor\utensil\ut_randn(input_ndim input_dim input_mean input_stddev input_dev)

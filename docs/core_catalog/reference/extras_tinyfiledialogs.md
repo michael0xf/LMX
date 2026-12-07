@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/extras_tinyfiledialogs.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ui](../bindings/ui.lm2#L11817).
+Адаптеры: [ui](../bindings/ui.lm2#L13841).
 
 Версия: `3.22.2`.
 Записей: **24**; кандидатов вызова: **24**; scalar prototypes: **1**.

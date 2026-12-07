@@ -4,6 +4,7 @@ C99Help_netsurf_extra_libnsgif:
     []char: component "netsurf_extra:libnsgif"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/netsurf_extra_libnsgif.lmx"
     []char: methodGuide "help/netsurf_extra_libnsgif.md#method-capi_7824027916fd19fc"
     Brief:
@@ -13,8 +14,8 @@ C99Help_netsurf_extra_libnsgif:
         []char: nativeSymbol "nsgif_local_palette"
         []char: cDeclaration "bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )"
         []char: nativeResult "bool"
-        []char: resultModel "c.bool"
-        []char: adapterResult "c.bool"
+        []char: resultModel "native_bool"
+        []char: adapterResult "native_bool"
         []char: version "1.0.0"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -52,15 +53,15 @@ C99Help_netsurf_extra_libnsgif:
             []char: meaning "Writable native size_t initialized to sentinel 123."
     ---
     Contracts:
-        ObserveEntryCountUnchanged :: (c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850: input0; c.uint32_t: input1; c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0: input2; @size_t: input3; c.bool: nativeResult; return: size_t)
+        ObserveEntryCountUnchanged :: (@image\libnsgif\const_nsgif_t: input0; uint32_t: input1; image\libnsgif\uint32_t_array_NSGIF_MAX_COLOURS: input2; @size_t: input3; native_bool: nativeResult; return: size_t)
     ---
     Examples:
         usage:
-            c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850: gif
-            c.uint32_t: frame
-            c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0: table
+            @image\libnsgif\const_nsgif_t: gif
+            uint32_t: frame
+            image\libnsgif\uint32_t_array_NSGIF_MAX_COLOURS: table
             @size_t: entries
-            return: c.bool
+            return: native_bool
             run:
                 return: image\nsgif_local_palette(gif frame table entries)
     ---
@@ -77,20 +78,20 @@ C99Help_netsurf_extra_libnsgif:
             []char: resultType "size_t"
             []char: expected "123"
         behavior:
-            c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850: gif
-            c.uint32_t: frame
-            c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0: table
+            @image\libnsgif\const_nsgif_t: gif
+            uint32_t: frame
+            image\libnsgif\uint32_t_array_NSGIF_MAX_COLOURS: table
             @size_t: entries
             @C99Help_netsurf_extra_libnsgif\Contracts\ObserveEntryCountUnchanged: observeEntryCountUnchanged
             return: int
             check:
                 throws: copy(@observeEntryCountUnchanged\throws)
                 @C99Help_netsurf_extra_libnsgif\Contracts\ObserveEntryCountUnchanged: savedEntryCountUnchanged observeEntryCountUnchanged
-                c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850: input00_00 gif
-                c.uint32_t: input00_01 frame
-                c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0: input00_02 table
+                @image\libnsgif\const_nsgif_t: input00_00 gif
+                uint32_t: input00_01 frame
+                image\libnsgif\uint32_t_array_NSGIF_MAX_COLOURS: input00_02 table
                 @size_t: input00_03 entries
-                c.bool: actual00 C99Help_netsurf_extra_libnsgif\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
+                native_bool: actual00 C99Help_netsurf_extra_libnsgif\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (0)
                     return: 0
                 size_t: observed0EntryCountUnchanged savedEntryCountUnchanged(input00_00 input00_01 input00_02 input00_03 actual00)

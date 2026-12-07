@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| MongoDB C Driver | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L769) | Построение BSON-документов и клиентский API MongoDB. |
+| MongoDB C Driver | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L959) | Построение BSON-документов и клиентский API MongoDB. |
 
 <a id="purpose-connection"></a>
 ## Клиенты, серверы и параметры соединения
@@ -23,9 +23,9 @@ URI задаёт адреса и параметры подключения. На
 | --- | --- |
 | `uri`, `option`, `value`, `key`, `fallback`, `uri_string`, `hostname`, `port` | Имя базы/коллекции либо адрес и параметры подключения. URI-методы читают или меняют отдельную option; fallback возвращается при отсутствии значения. |
 
-- [`db\document\mongoc_uri_copy`](../../docs/core_catalog/bindings/db.lm2#L2773)
+- [`db\document\mongoc_uri_copy`](../../docs/core_catalog/bindings/db.lm2#L11995)
 
-  **Форма вызова [`mongoc_uri_copy`](../../docs/core_catalog/bindings/db.lm2#L2773):**
+  **Форма вызова [`mongoc_uri_copy`](../../docs/core_catalog/bindings/db.lm2#L11995):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_copy(input_uri)
@@ -33,11 +33,11 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:96](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L96)
+  Источник: [mongoc-uri.h:96](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L96) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d078dbf5fb014f3c).
 
-- [`db\document\mongoc_uri_destroy`](../../docs/core_catalog/bindings/db.lm2#L10533)
+- [`db\document\mongoc_uri_destroy`](../../docs/core_catalog/bindings/db.lm2#L13090)
 
   **Фрагмент исходного примера:**
 
@@ -57,7 +57,7 @@ URI задаёт адреса и параметры подключения. На
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
-  **Форма вызова [`mongoc_uri_destroy`](../../docs/core_catalog/bindings/db.lm2#L10533):**
+  **Форма вызова [`mongoc_uri_destroy`](../../docs/core_catalog/bindings/db.lm2#L13090):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_destroy(input_uri)
@@ -69,9 +69,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_3df85042f3978a77).
 
-- [`db\document\mongoc_uri_get_appname`](../../docs/core_catalog/bindings/db.lm2#L2660)
+- [`db\document\mongoc_uri_get_appname`](../../docs/core_catalog/bindings/db.lm2#L11833)
 
-  **Форма вызова [`mongoc_uri_get_appname`](../../docs/core_catalog/bindings/db.lm2#L2660):**
+  **Форма вызова [`mongoc_uri_get_appname`](../../docs/core_catalog/bindings/db.lm2#L11833):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_appname(input_uri)
@@ -79,13 +79,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:198](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L198)
+  Источник: [mongoc-uri.h:198](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L198) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f9436187ef9989d3).
 
-- [`db\document\mongoc_uri_get_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L2665)
+- [`db\document\mongoc_uri_get_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L11839)
 
-  **Форма вызова [`mongoc_uri_get_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L2665):**
+  **Форма вызова [`mongoc_uri_get_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L11839):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_auth_mechanism(input_uri)
@@ -93,13 +93,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:207](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L207)
+  Источник: [mongoc-uri.h:207](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L207) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b512477c2ea7b9dd).
 
-- [`db\document\mongoc_uri_get_auth_source`](../../docs/core_catalog/bindings/db.lm2#L2670)
+- [`db\document\mongoc_uri_get_auth_source`](../../docs/core_catalog/bindings/db.lm2#L11845)
 
-  **Форма вызова [`mongoc_uri_get_auth_source`](../../docs/core_catalog/bindings/db.lm2#L2670):**
+  **Форма вызова [`mongoc_uri_get_auth_source`](../../docs/core_catalog/bindings/db.lm2#L11845):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_auth_source(input_uri)
@@ -107,13 +107,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:192](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L192)
+  Источник: [mongoc-uri.h:192](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L192) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f9995ba44a4e32cf).
 
-- [`db\document\mongoc_uri_get_compressors`](../../docs/core_catalog/bindings/db.lm2#L2641)
+- [`db\document\mongoc_uri_get_compressors`](../../docs/core_catalog/bindings/db.lm2#L11913)
 
-  **Форма вызова [`mongoc_uri_get_compressors`](../../docs/core_catalog/bindings/db.lm2#L2641):**
+  **Форма вызова [`mongoc_uri_get_compressors`](../../docs/core_catalog/bindings/db.lm2#L11913):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_compressors(input_uri)
@@ -121,13 +121,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:126](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L126)
+  Источник: [mongoc-uri.h:126](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L126) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_55b03820572c7367).
 
-- [`db\document\mongoc_uri_get_hosts`](../../docs/core_catalog/bindings/db.lm2#L2719)
+- [`db\document\mongoc_uri_get_hosts`](../../docs/core_catalog/bindings/db.lm2#L11935)
 
-  **Форма вызова [`mongoc_uri_get_hosts`](../../docs/core_catalog/bindings/db.lm2#L2719):**
+  **Форма вызова [`mongoc_uri_get_hosts`](../../docs/core_catalog/bindings/db.lm2#L11935):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_hosts(input_uri)
@@ -135,13 +135,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:111](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L111)
+  Источник: [mongoc-uri.h:111](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L111) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_52a1fb48ab2be4d1).
 
-- [`db\document\mongoc_uri_get_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L3744)
+- [`db\document\mongoc_uri_get_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L2820)
 
-  **Форма вызова [`mongoc_uri_get_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L3744):**
+  **Форма вызова [`mongoc_uri_get_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L2820):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_mechanism_properties(input_uri input_properties)
@@ -149,11 +149,11 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:213](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L213)
+  Источник: [mongoc-uri.h:213](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L213) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_450736d418ac3d47).
 
-- [`db\document\mongoc_uri_get_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L3824)
+- [`db\document\mongoc_uri_get_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L2779)
 
   --------------------------------------------------------------------------
 
@@ -161,7 +161,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_uri_get_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L3824):**
+  **Форма вызова [`mongoc_uri_get_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L2779):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(input_uri input_option input_fallback)
@@ -173,7 +173,7 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ba3364b07a9d07c4).
 
-- [`db\document\mongoc_uri_get_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L3778)
+- [`db\document\mongoc_uri_get_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L2743)
 
   --------------------------------------------------------------------------
 
@@ -181,7 +181,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_uri_get_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L3778):**
+  **Форма вызова [`mongoc_uri_get_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L2743):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option input_fallback)
@@ -193,7 +193,7 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_1c97562fcbd7e38b).
 
-- [`db\document\mongoc_uri_get_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L3795)
+- [`db\document\mongoc_uri_get_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L2761)
 
   --------------------------------------------------------------------------
 
@@ -201,7 +201,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_uri_get_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L3795):**
+  **Форма вызова [`mongoc_uri_get_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L2761):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option input_fallback)
@@ -213,7 +213,7 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d0f3917436d16b99).
 
-- [`db\document\mongoc_uri_get_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L3761)
+- [`db\document\mongoc_uri_get_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L2725)
 
   --------------------------------------------------------------------------
 
@@ -221,7 +221,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_uri_get_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L3761):**
+  **Форма вызова [`mongoc_uri_get_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L2725):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_option_as_utf8(input_uri input_option input_fallback)
@@ -233,9 +233,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a907e5f1f5170d5c).
 
-- [`db\document\mongoc_uri_get_options`](../../docs/core_catalog/bindings/db.lm2#L2651)
+- [`db\document\mongoc_uri_get_options`](../../docs/core_catalog/bindings/db.lm2#L11925)
 
-  **Форма вызова [`mongoc_uri_get_options`](../../docs/core_catalog/bindings/db.lm2#L2651):**
+  **Форма вызова [`mongoc_uri_get_options`](../../docs/core_catalog/bindings/db.lm2#L11925):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_options(input_uri)
@@ -243,13 +243,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:129](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L129)
+  Источник: [mongoc-uri.h:129](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L129) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_7bb1333b7b9cf71a).
 
-- [`db\document\mongoc_uri_get_password`](../../docs/core_catalog/bindings/db.lm2#L2680)
+- [`db\document\mongoc_uri_get_password`](../../docs/core_catalog/bindings/db.lm2#L11857)
 
-  **Форма вызова [`mongoc_uri_get_password`](../../docs/core_catalog/bindings/db.lm2#L2680):**
+  **Форма вызова [`mongoc_uri_get_password`](../../docs/core_catalog/bindings/db.lm2#L11857):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_password(input_uri)
@@ -257,13 +257,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:132](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L132)
+  Источник: [mongoc-uri.h:132](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L132) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_65d3e51948e99c80).
 
-- [`db\document\mongoc_uri_get_replica_set`](../../docs/core_catalog/bindings/db.lm2#L2685)
+- [`db\document\mongoc_uri_get_replica_set`](../../docs/core_catalog/bindings/db.lm2#L11863)
 
-  **Форма вызова [`mongoc_uri_get_replica_set`](../../docs/core_catalog/bindings/db.lm2#L2685):**
+  **Форма вызова [`mongoc_uri_get_replica_set`](../../docs/core_catalog/bindings/db.lm2#L11863):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_replica_set(input_uri)
@@ -271,13 +271,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:177](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L177)
+  Источник: [mongoc-uri.h:177](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L177) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_16e228ff3e773f8f).
 
-- [`db\document\mongoc_uri_get_srv_hostname`](../../docs/core_catalog/bindings/db.lm2#L2695)
+- [`db\document\mongoc_uri_get_srv_hostname`](../../docs/core_catalog/bindings/db.lm2#L11875)
 
-  **Форма вызова [`mongoc_uri_get_srv_hostname`](../../docs/core_catalog/bindings/db.lm2#L2695):**
+  **Форма вызова [`mongoc_uri_get_srv_hostname`](../../docs/core_catalog/bindings/db.lm2#L11875):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_srv_hostname(input_uri)
@@ -285,13 +285,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:114](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L114)
+  Источник: [mongoc-uri.h:114](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L114) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ad0ae2133b0b8a06).
 
-- [`db\document\mongoc_uri_get_srv_service_name`](../../docs/core_catalog/bindings/db.lm2#L2700)
+- [`db\document\mongoc_uri_get_srv_service_name`](../../docs/core_catalog/bindings/db.lm2#L11881)
 
-  **Форма вызова [`mongoc_uri_get_srv_service_name`](../../docs/core_catalog/bindings/db.lm2#L2700):**
+  **Форма вызова [`mongoc_uri_get_srv_service_name`](../../docs/core_catalog/bindings/db.lm2#L11881):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_srv_service_name(input_uri)
@@ -299,13 +299,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:117](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L117)
+  Источник: [mongoc-uri.h:117](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L117) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_39134cc9562c7843).
 
-- [`db\document\mongoc_uri_get_string`](../../docs/core_catalog/bindings/db.lm2#L2705)
+- [`db\document\mongoc_uri_get_string`](../../docs/core_catalog/bindings/db.lm2#L11887)
 
-  **Форма вызова [`mongoc_uri_get_string`](../../docs/core_catalog/bindings/db.lm2#L2705):**
+  **Форма вызова [`mongoc_uri_get_string`](../../docs/core_catalog/bindings/db.lm2#L11887):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_string(input_uri)
@@ -313,13 +313,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:180](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L180)
+  Источник: [mongoc-uri.h:180](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L180) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_0d14208666be44af).
 
-- [`db\document\mongoc_uri_get_tls`](../../docs/core_catalog/bindings/db.lm2#L2632)
+- [`db\document\mongoc_uri_get_tls`](../../docs/core_catalog/bindings/db.lm2#L11903)
 
-  **Форма вызова [`mongoc_uri_get_tls`](../../docs/core_catalog/bindings/db.lm2#L2632):**
+  **Форма вызова [`mongoc_uri_get_tls`](../../docs/core_catalog/bindings/db.lm2#L11903):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_tls(input_uri)
@@ -327,13 +327,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:219](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L219)
+  Источник: [mongoc-uri.h:219](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L219) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_1c4a40beba2ea27c).
 
-- [`db\document\mongoc_uri_get_username`](../../docs/core_catalog/bindings/db.lm2#L2710)
+- [`db\document\mongoc_uri_get_username`](../../docs/core_catalog/bindings/db.lm2#L11893)
 
-  **Форма вызова [`mongoc_uri_get_username`](../../docs/core_catalog/bindings/db.lm2#L2710):**
+  **Форма вызова [`mongoc_uri_get_username`](../../docs/core_catalog/bindings/db.lm2#L11893):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_username(input_uri)
@@ -341,13 +341,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:183](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L183)
+  Источник: [mongoc-uri.h:183](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L183) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_bc79a88dcc098b35).
 
-- [`db\document\mongoc_uri_has_option`](../../docs/core_catalog/bindings/db.lm2#L3807)
+- [`db\document\mongoc_uri_has_option`](../../docs/core_catalog/bindings/db.lm2#L2707)
 
-  **Форма вызова [`mongoc_uri_has_option`](../../docs/core_catalog/bindings/db.lm2#L3807):**
+  **Форма вызова [`mongoc_uri_has_option`](../../docs/core_catalog/bindings/db.lm2#L2707):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_has_option(input_uri input_key)
@@ -355,13 +355,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:138](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L138)
+  Источник: [mongoc-uri.h:138](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L138) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_0d325b4939ffc460).
 
-- [`db\document\mongoc_uri_new`](../../docs/core_catalog/bindings/db.lm2#L999)
+- [`db\document\mongoc_uri_new`](../../docs/core_catalog/bindings/db.lm2#L1288)
 
-  **Форма вызова [`mongoc_uri_new`](../../docs/core_catalog/bindings/db.lm2#L999):**
+  **Форма вызова [`mongoc_uri_new`](../../docs/core_catalog/bindings/db.lm2#L1288):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_new(input_uri_string)
@@ -373,9 +373,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8f7de9759ebdccb0).
 
-- [`db\document\mongoc_uri_new_for_host_port`](../../docs/core_catalog/bindings/db.lm2#L3261)
+- [`db\document\mongoc_uri_new_for_host_port`](../../docs/core_catalog/bindings/db.lm2#L2132)
 
-  **Форма вызова [`mongoc_uri_new_for_host_port`](../../docs/core_catalog/bindings/db.lm2#L3261):**
+  **Форма вызова [`mongoc_uri_new_for_host_port`](../../docs/core_catalog/bindings/db.lm2#L2132):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_new_for_host_port(input_hostname input_port)
@@ -387,9 +387,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8c0c35c7a88ecee8).
 
-- [`db\document\mongoc_uri_option_is_bool`](../../docs/core_catalog/bindings/db.lm2#L955)
+- [`db\document\mongoc_uri_option_is_bool`](../../docs/core_catalog/bindings/db.lm2#L1244)
 
-  **Форма вызова [`mongoc_uri_option_is_bool`](../../docs/core_catalog/bindings/db.lm2#L955):**
+  **Форма вызова [`mongoc_uri_option_is_bool`](../../docs/core_catalog/bindings/db.lm2#L1244):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_option_is_bool(input_key)
@@ -401,9 +401,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e7b026ce21143a32).
 
-- [`db\document\mongoc_uri_option_is_int32`](../../docs/core_catalog/bindings/db.lm2#L960)
+- [`db\document\mongoc_uri_option_is_int32`](../../docs/core_catalog/bindings/db.lm2#L1249)
 
-  **Форма вызова [`mongoc_uri_option_is_int32`](../../docs/core_catalog/bindings/db.lm2#L960):**
+  **Форма вызова [`mongoc_uri_option_is_int32`](../../docs/core_catalog/bindings/db.lm2#L1249):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_option_is_int32(input_key)
@@ -415,9 +415,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ca275019f6330c1c).
 
-- [`db\document\mongoc_uri_option_is_int64`](../../docs/core_catalog/bindings/db.lm2#L965)
+- [`db\document\mongoc_uri_option_is_int64`](../../docs/core_catalog/bindings/db.lm2#L1254)
 
-  **Форма вызова [`mongoc_uri_option_is_int64`](../../docs/core_catalog/bindings/db.lm2#L965):**
+  **Форма вызова [`mongoc_uri_option_is_int64`](../../docs/core_catalog/bindings/db.lm2#L1254):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_option_is_int64(input_key)
@@ -429,9 +429,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_85f7f4a6530d73cc).
 
-- [`db\document\mongoc_uri_option_is_utf8`](../../docs/core_catalog/bindings/db.lm2#L970)
+- [`db\document\mongoc_uri_option_is_utf8`](../../docs/core_catalog/bindings/db.lm2#L1259)
 
-  **Форма вызова [`mongoc_uri_option_is_utf8`](../../docs/core_catalog/bindings/db.lm2#L970):**
+  **Форма вызова [`mongoc_uri_option_is_utf8`](../../docs/core_catalog/bindings/db.lm2#L1259):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_option_is_utf8(input_key)
@@ -443,9 +443,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e1b4665a4b53def7).
 
-- [`db\document\mongoc_uri_set_appname`](../../docs/core_catalog/bindings/db.lm2#L9038)
+- [`db\document\mongoc_uri_set_appname`](../../docs/core_catalog/bindings/db.lm2#L8289)
 
-  **Форма вызова [`mongoc_uri_set_appname`](../../docs/core_catalog/bindings/db.lm2#L9038):**
+  **Форма вызова [`mongoc_uri_set_appname`](../../docs/core_catalog/bindings/db.lm2#L8289):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_appname(input_uri input_value)
@@ -453,13 +453,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L201)
+  Источник: [mongoc-uri.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L201) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_945a8dea5769f6ae).
 
-- [`db\document\mongoc_uri_set_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L9044)
+- [`db\document\mongoc_uri_set_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L8296)
 
-  **Форма вызова [`mongoc_uri_set_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L9044):**
+  **Форма вызова [`mongoc_uri_set_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L8296):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_auth_mechanism(input_uri input_value)
@@ -467,13 +467,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:210](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L210)
+  Источник: [mongoc-uri.h:210](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L210) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c2f9ad2edc3663be).
 
-- [`db\document\mongoc_uri_set_auth_source`](../../docs/core_catalog/bindings/db.lm2#L9050)
+- [`db\document\mongoc_uri_set_auth_source`](../../docs/core_catalog/bindings/db.lm2#L8303)
 
-  **Форма вызова [`mongoc_uri_set_auth_source`](../../docs/core_catalog/bindings/db.lm2#L9050):**
+  **Форма вызова [`mongoc_uri_set_auth_source`](../../docs/core_catalog/bindings/db.lm2#L8303):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_auth_source(input_uri input_value)
@@ -481,13 +481,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:195](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L195)
+  Источник: [mongoc-uri.h:195](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L195) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a969a4ef23257c4a).
 
-- [`db\document\mongoc_uri_set_compressors`](../../docs/core_catalog/bindings/db.lm2#L9056)
+- [`db\document\mongoc_uri_set_compressors`](../../docs/core_catalog/bindings/db.lm2#L8310)
 
-  **Форма вызова [`mongoc_uri_set_compressors`](../../docs/core_catalog/bindings/db.lm2#L9056):**
+  **Форма вызова [`mongoc_uri_set_compressors`](../../docs/core_catalog/bindings/db.lm2#L8310):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_compressors(input_uri input_value)
@@ -495,13 +495,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:204](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L204)
+  Источник: [mongoc-uri.h:204](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L204) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_4e6f4d556e23c1fd).
 
-- [`db\document\mongoc_uri_set_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L8942)
+- [`db\document\mongoc_uri_set_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L8403)
 
-  **Форма вызова [`mongoc_uri_set_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L8942):**
+  **Форма вызова [`mongoc_uri_set_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L8403):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_mechanism_properties(input_uri input_properties)
@@ -509,11 +509,11 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:216](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L216)
+  Источник: [mongoc-uri.h:216](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L216) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_23921da34b73d879).
 
-- [`db\document\mongoc_uri_set_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L9079)
+- [`db\document\mongoc_uri_set_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L8389)
 
   --------------------------------------------------------------------------
 
@@ -521,7 +521,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_uri_set_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L9079):**
+  **Форма вызова [`mongoc_uri_set_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L8389):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option input_value)
@@ -533,7 +533,7 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_efa18e29127900a3).
 
-- [`db\document\mongoc_uri_set_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L8959)
+- [`db\document\mongoc_uri_set_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L8353)
 
   --------------------------------------------------------------------------
 
@@ -541,7 +541,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_uri_set_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L8959):**
+  **Форма вызова [`mongoc_uri_set_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L8353):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option input_value)
@@ -553,7 +553,7 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_70eb292e2e4853ae).
 
-- [`db\document\mongoc_uri_set_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L8993)
+- [`db\document\mongoc_uri_set_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L8371)
 
   --------------------------------------------------------------------------
 
@@ -561,7 +561,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_uri_set_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L8993):**
+  **Форма вызова [`mongoc_uri_set_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L8371):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option input_value)
@@ -573,7 +573,7 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e74fa116d9925d90).
 
-- [`db\document\mongoc_uri_set_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L8976)
+- [`db\document\mongoc_uri_set_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L8335)
 
   --------------------------------------------------------------------------
 
@@ -581,7 +581,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_uri_set_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L8976):**
+  **Форма вызова [`mongoc_uri_set_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L8335):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option input_value)
@@ -593,9 +593,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f95090464bd1f5c1).
 
-- [`db\document\mongoc_uri_set_password`](../../docs/core_catalog/bindings/db.lm2#L9016)
+- [`db\document\mongoc_uri_set_password`](../../docs/core_catalog/bindings/db.lm2#L8265)
 
-  **Форма вызова [`mongoc_uri_set_password`](../../docs/core_catalog/bindings/db.lm2#L9016):**
+  **Форма вызова [`mongoc_uri_set_password`](../../docs/core_catalog/bindings/db.lm2#L8265):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_password(input_uri input_password)
@@ -603,13 +603,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:135](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L135)
+  Источник: [mongoc-uri.h:135](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L135) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f697f0bc29057865).
 
-- [`db\document\mongoc_uri_set_username`](../../docs/core_catalog/bindings/db.lm2#L9027)
+- [`db\document\mongoc_uri_set_username`](../../docs/core_catalog/bindings/db.lm2#L8277)
 
-  **Форма вызова [`mongoc_uri_set_username`](../../docs/core_catalog/bindings/db.lm2#L9027):**
+  **Форма вызова [`mongoc_uri_set_username`](../../docs/core_catalog/bindings/db.lm2#L8277):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_username(input_uri input_username)
@@ -617,13 +617,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:186](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L186)
+  Источник: [mongoc-uri.h:186](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L186) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_304315fbb9860df3).
 
-- [`db\document\mongoc_uri_unescape`](../../docs/core_catalog/bindings/db.lm2#L946)
+- [`db\document\mongoc_uri_unescape`](../../docs/core_catalog/bindings/db.lm2#L1235)
 
-  **Форма вызова [`mongoc_uri_unescape`](../../docs/core_catalog/bindings/db.lm2#L946):**
+  **Форма вызова [`mongoc_uri_unescape`](../../docs/core_catalog/bindings/db.lm2#L1235):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_unescape(input_escaped_string)
@@ -645,9 +645,9 @@ URI задаёт адреса и параметры подключения. На
 | `opts` | Опции выполнения и правила чтения/подтверждения записи. Передают готовый документ опций или подготовленный объект read/write concern нужной операции. |
 | `max_pool_size`, `appname`, `api`, `name`, `version`, `platform` | Предел пула, имя приложения, версия Server API и сведения о клиентском драйвере. Пользовательский обработчик ожидания получает своё user_data. |
 
-- [`db\document\mongoc_client_pool_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L6311)
+- [`db\document\mongoc_client_pool_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L5284)
 
-  **Форма вызова [`mongoc_client_pool_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L6311):**
+  **Форма вызова [`mongoc_client_pool_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L5284):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_pool_append_metadata(input_pool input_name input_version input_platform)
@@ -659,9 +659,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_89aee5d3efe9f70a).
 
-- [`db\document\mongoc_client_pool_destroy`](../../docs/core_catalog/bindings/db.lm2#L9945)
+- [`db\document\mongoc_client_pool_destroy`](../../docs/core_catalog/bindings/db.lm2#L12486)
 
-  **Форма вызова [`mongoc_client_pool_destroy`](../../docs/core_catalog/bindings/db.lm2#L9945):**
+  **Форма вызова [`mongoc_client_pool_destroy`](../../docs/core_catalog/bindings/db.lm2#L12486):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_pool_destroy(input_pool)
@@ -673,9 +673,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_bf07ef6233e83b77).
 
-- [`db\document\mongoc_client_pool_max_size`](../../docs/core_catalog/bindings/db.lm2#L6383)
+- [`db\document\mongoc_client_pool_max_size`](../../docs/core_catalog/bindings/db.lm2#L5398)
 
-  **Форма вызова [`mongoc_client_pool_max_size`](../../docs/core_catalog/bindings/db.lm2#L6383):**
+  **Форма вызова [`mongoc_client_pool_max_size`](../../docs/core_catalog/bindings/db.lm2#L5398):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_pool_max_size(input_pool input_max_pool_size)
@@ -687,9 +687,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_973c7be0a802fbd5).
 
-- [`db\document\mongoc_client_pool_new`](../../docs/core_catalog/bindings/db.lm2#L2755)
+- [`db\document\mongoc_client_pool_new`](../../docs/core_catalog/bindings/db.lm2#L11975)
 
-  **Форма вызова [`mongoc_client_pool_new`](../../docs/core_catalog/bindings/db.lm2#L2755):**
+  **Форма вызова [`mongoc_client_pool_new`](../../docs/core_catalog/bindings/db.lm2#L11975):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_pool_new(input_uri)
@@ -697,13 +697,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client-pool.h:42](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-pool.h#L42)
+  Источник: [mongoc-client-pool.h:42](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-pool.h#L42) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_08577ad01fafe484).
 
-- [`db\document\mongoc_client_pool_pop`](../../docs/core_catalog/bindings/db.lm2#L9932)
+- [`db\document\mongoc_client_pool_pop`](../../docs/core_catalog/bindings/db.lm2#L12473)
 
-  **Форма вызова [`mongoc_client_pool_pop`](../../docs/core_catalog/bindings/db.lm2#L9932):**
+  **Форма вызова [`mongoc_client_pool_pop`](../../docs/core_catalog/bindings/db.lm2#L12473):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_pool_pop(input_pool)
@@ -715,9 +715,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f63dbe66ad09ad6d).
 
-- [`db\document\mongoc_client_pool_push`](../../docs/core_catalog/bindings/db.lm2#L6422)
+- [`db\document\mongoc_client_pool_push`](../../docs/core_catalog/bindings/db.lm2#L5387)
 
-  **Форма вызова [`mongoc_client_pool_push`](../../docs/core_catalog/bindings/db.lm2#L6422):**
+  **Форма вызова [`mongoc_client_pool_push`](../../docs/core_catalog/bindings/db.lm2#L5387):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_pool_push(input_pool input_client)
@@ -725,13 +725,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client-pool.h:54](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-pool.h#L54)
+  Источник: [mongoc-client-pool.h:54](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-pool.h#L54) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_4cca9255285057ac).
 
-- [`db\document\mongoc_client_pool_set_appname`](../../docs/core_catalog/bindings/db.lm2#L6372)
+- [`db\document\mongoc_client_pool_set_appname`](../../docs/core_catalog/bindings/db.lm2#L5268)
 
-  **Форма вызова [`mongoc_client_pool_set_appname`](../../docs/core_catalog/bindings/db.lm2#L6372):**
+  **Форма вызова [`mongoc_client_pool_set_appname`](../../docs/core_catalog/bindings/db.lm2#L5268):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_pool_set_appname(input_pool input_appname)
@@ -743,9 +743,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a09bbfa8594770a9).
 
-- [`db\document\mongoc_client_pool_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L6360)
+- [`db\document\mongoc_client_pool_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L5323)
 
-  **Форма вызова [`mongoc_client_pool_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L6360):**
+  **Форма вызова [`mongoc_client_pool_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L5323):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_pool_set_server_api(input_pool input_api input_error)
@@ -753,13 +753,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client-pool.h:82](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-pool.h#L82)
+  Источник: [mongoc-client-pool.h:82](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-pool.h#L82) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_bd6b4bec49a7caee).
 
-- [`db\document\mongoc_client_pool_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L6334)
+- [`db\document\mongoc_client_pool_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L5334)
 
-  **Форма вызова [`mongoc_client_pool_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L6334):**
+  **Форма вызова [`mongoc_client_pool_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L5334):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_pool_set_ssl_opts(input_pool input_opts)
@@ -771,9 +771,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_072c61ae7790f632).
 
-- [`db\document\mongoc_client_pool_try_pop`](../../docs/core_catalog/bindings/db.lm2#L9937)
+- [`db\document\mongoc_client_pool_try_pop`](../../docs/core_catalog/bindings/db.lm2#L12478)
 
-  **Форма вызова [`mongoc_client_pool_try_pop`](../../docs/core_catalog/bindings/db.lm2#L9937):**
+  **Форма вызова [`mongoc_client_pool_try_pop`](../../docs/core_catalog/bindings/db.lm2#L12478):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_pool_try_pop(input_pool)
@@ -796,9 +796,9 @@ URI задаёт адреса и параметры подключения. На
 | `opts`, `read_prefs` | Опции выполнения и правила чтения/подтверждения записи. Передают готовый документ опций или подготовленный объект read/write concern нужной операции. |
 | `appname`, `api`, `name`, `version`, `platform`, `n`, `usleep_func`, `user_data` | Предел пула, имя приложения, версия Server API и сведения о клиентском драйвере. Пользовательский обработчик ожидания получает своё user_data. |
 
-- [`db\document\mongoc_client_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L6618)
+- [`db\document\mongoc_client_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L5558)
 
-  **Форма вызова [`mongoc_client_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L6618):**
+  **Форма вызова [`mongoc_client_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L5558):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_append_metadata(input_client input_name input_version input_platform)
@@ -806,11 +806,11 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:284](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L284)
+  Источник: [mongoc-client.h:284](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L284) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_77f71c14baabf96e).
 
-- [`db\document\mongoc_client_command_simple`](../../docs/core_catalog/bindings/db.lm2#L6602)
+- [`db\document\mongoc_client_command_simple`](../../docs/core_catalog/bindings/db.lm2#L5656)
 
   **Фрагмент исходного примера:**
 
@@ -832,7 +832,7 @@ URI задаёт адреса и параметры подключения. На
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
-  **Форма вызова [`mongoc_client_command_simple`](../../docs/core_catalog/bindings/db.lm2#L6602):**
+  **Форма вызова [`mongoc_client_command_simple`](../../docs/core_catalog/bindings/db.lm2#L5656):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_command_simple(input_client input_db_name input_command input_read_prefs input_reply input_error)
@@ -844,9 +844,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_be69ddee7d2a53ef).
 
-- [`db\document\mongoc_client_command_simple_with_server_id`](../../docs/core_catalog/bindings/db.lm2#L6729)
+- [`db\document\mongoc_client_command_simple_with_server_id`](../../docs/core_catalog/bindings/db.lm2#L5606)
 
-  **Форма вызова [`mongoc_client_command_simple_with_server_id`](../../docs/core_catalog/bindings/db.lm2#L6729):**
+  **Форма вызова [`mongoc_client_command_simple_with_server_id`](../../docs/core_catalog/bindings/db.lm2#L5606):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_command_simple_with_server_id(input_client input_db_name input_command input_read_prefs input_server_id input_reply input_error)
@@ -854,13 +854,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:167](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L167)
+  Источник: [mongoc-client.h:167](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L167) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_22f8d41402805f24).
 
-- [`db\document\mongoc_client_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6666)
+- [`db\document\mongoc_client_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5684)
 
-  **Форма вызова [`mongoc_client_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6666):**
+  **Форма вызова [`mongoc_client_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5684):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
@@ -868,11 +868,11 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:158](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L158)
+  Источник: [mongoc-client.h:158](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L158) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_26fecfc3e1489905).
 
-- [`db\document\mongoc_client_destroy`](../../docs/core_catalog/bindings/db.lm2#L9986)
+- [`db\document\mongoc_client_destroy`](../../docs/core_catalog/bindings/db.lm2#L12531)
 
   --------------------------------------------------------------------------
 
@@ -897,7 +897,7 @@ URI задаёт адреса и параметры подключения. На
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
-  **Форма вызова [`mongoc_client_destroy`](../../docs/core_catalog/bindings/db.lm2#L9986):**
+  **Форма вызова [`mongoc_client_destroy`](../../docs/core_catalog/bindings/db.lm2#L12531):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_destroy(input_client)
@@ -909,9 +909,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_065302dec8ab4a95).
 
-- [`db\document\mongoc_client_get_server_description`](../../docs/core_catalog/bindings/db.lm2#L6911)
+- [`db\document\mongoc_client_get_server_description`](../../docs/core_catalog/bindings/db.lm2#L5998)
 
-  **Форма вызова [`mongoc_client_get_server_description`](../../docs/core_catalog/bindings/db.lm2#L6911):**
+  **Форма вызова [`mongoc_client_get_server_description`](../../docs/core_catalog/bindings/db.lm2#L5998):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_server_description(input_client input_server_id)
@@ -919,13 +919,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:241](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L241)
+  Источник: [mongoc-client.h:241](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L241) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b2ebb18d8c513e1b).
 
-- [`db\document\mongoc_client_get_server_descriptions`](../../docs/core_catalog/bindings/db.lm2#L3578)
+- [`db\document\mongoc_client_get_server_descriptions`](../../docs/core_catalog/bindings/db.lm2#L2552)
 
-  **Форма вызова [`mongoc_client_get_server_descriptions`](../../docs/core_catalog/bindings/db.lm2#L3578):**
+  **Форма вызова [`mongoc_client_get_server_descriptions`](../../docs/core_catalog/bindings/db.lm2#L2552):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_server_descriptions(input_client input_n)
@@ -933,11 +933,11 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:244](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L244)
+  Источник: [mongoc-client.h:244](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L244) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8be749c13db7248c).
 
-- [`db\document\mongoc_client_get_uri`](../../docs/core_catalog/bindings/db.lm2#L2022)
+- [`db\document\mongoc_client_get_uri`](../../docs/core_catalog/bindings/db.lm2#L11201)
 
   --------------------------------------------------------------------------
 
@@ -948,7 +948,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_client_get_uri`](../../docs/core_catalog/bindings/db.lm2#L2022):**
+  **Форма вызова [`mongoc_client_get_uri`](../../docs/core_catalog/bindings/db.lm2#L11201):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_uri(input_client)
@@ -960,9 +960,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a0315974fcd064d7).
 
-- [`db\document\mongoc_client_new`](../../docs/core_catalog/bindings/db.lm2#L990)
+- [`db\document\mongoc_client_new`](../../docs/core_catalog/bindings/db.lm2#L1279)
 
-  **Форма вызова [`mongoc_client_new`](../../docs/core_catalog/bindings/db.lm2#L990):**
+  **Форма вызова [`mongoc_client_new`](../../docs/core_catalog/bindings/db.lm2#L1279):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_new(input_uri_string)
@@ -974,7 +974,7 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c2ce6cc9e2e68638).
 
-- [`db\document\mongoc_client_new_from_uri`](../../docs/core_catalog/bindings/db.lm2#L2764)
+- [`db\document\mongoc_client_new_from_uri`](../../docs/core_catalog/bindings/db.lm2#L11985)
 
   **Фрагмент исходного примера:**
 
@@ -996,7 +996,7 @@ URI задаёт адреса и параметры подключения. На
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
-  **Форма вызова [`mongoc_client_new_from_uri`](../../docs/core_catalog/bindings/db.lm2#L2764):**
+  **Форма вызова [`mongoc_client_new_from_uri`](../../docs/core_catalog/bindings/db.lm2#L11985):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_new_from_uri(input_uri)
@@ -1008,9 +1008,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_4cb794f0d0c295d8).
 
-- [`db\document\mongoc_client_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6677)
+- [`db\document\mongoc_client_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5701)
 
-  **Форма вызова [`mongoc_client_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6677):**
+  **Форма вызова [`mongoc_client_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5701):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_read_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
@@ -1018,13 +1018,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:132](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L132)
+  Источник: [mongoc-client.h:132](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L132) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5734ef157f547e4d).
 
-- [`db\document\mongoc_client_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6688)
+- [`db\document\mongoc_client_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5717)
 
-  **Форма вызова [`mongoc_client_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6688):**
+  **Форма вызова [`mongoc_client_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5717):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_read_write_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
@@ -1032,13 +1032,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:149](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L149) · [mongoc-client.c:2099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client.c#L2099)
+  Источник: [mongoc-client.h:149](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L149) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_1cb1326e4d8c1750).
 
-- [`db\document\mongoc_client_reset`](../../docs/core_catalog/bindings/db.lm2#L9991)
+- [`db\document\mongoc_client_reset`](../../docs/core_catalog/bindings/db.lm2#L12537)
 
-  **Форма вызова [`mongoc_client_reset`](../../docs/core_catalog/bindings/db.lm2#L9991):**
+  **Форма вызова [`mongoc_client_reset`](../../docs/core_catalog/bindings/db.lm2#L12537):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_reset(input_client)
@@ -1046,13 +1046,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L265)
+  Источник: [mongoc-client.h:265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L265) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5ed42a18fa574048).
 
-- [`db\document\mongoc_client_select_server`](../../docs/core_catalog/bindings/db.lm2#L6522)
+- [`db\document\mongoc_client_select_server`](../../docs/core_catalog/bindings/db.lm2#L5788)
 
-  **Форма вызова [`mongoc_client_select_server`](../../docs/core_catalog/bindings/db.lm2#L6522):**
+  **Форма вызова [`mongoc_client_select_server`](../../docs/core_catalog/bindings/db.lm2#L5788):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_select_server(input_client input_for_writes input_prefs input_error)
@@ -1060,11 +1060,11 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:250](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L250)
+  Источник: [mongoc-client.h:250](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L250) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_35496dc14acfadf1).
 
-- [`db\document\mongoc_client_set_appname`](../../docs/core_catalog/bindings/db.lm2#L6794)
+- [`db\document\mongoc_client_set_appname`](../../docs/core_catalog/bindings/db.lm2#L5508)
 
   **Фрагмент исходного примера:**
 
@@ -1086,7 +1086,7 @@ URI задаёт адреса и параметры подключения. На
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
-  **Форма вызова [`mongoc_client_set_appname`](../../docs/core_catalog/bindings/db.lm2#L6794):**
+  **Форма вызова [`mongoc_client_set_appname`](../../docs/core_catalog/bindings/db.lm2#L5508):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_set_appname(input_client input_appname)
@@ -1098,9 +1098,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_151693afdf48205e).
 
-- [`db\document\mongoc_client_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L6756)
+- [`db\document\mongoc_client_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L5895)
 
-  **Форма вызова [`mongoc_client_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L6756):**
+  **Форма вызова [`mongoc_client_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L5895):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_set_server_api(input_client input_api input_error)
@@ -1108,13 +1108,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:274](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L274)
+  Источник: [mongoc-client.h:274](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L274) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ef789e0031ba8b3f).
 
-- [`db\document\mongoc_client_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L6853)
+- [`db\document\mongoc_client_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L5926)
 
-  **Форма вызова [`mongoc_client_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L6853):**
+  **Форма вызова [`mongoc_client_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L5926):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_set_ssl_opts(input_client input_opts)
@@ -1122,13 +1122,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:231](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L231)
+  Источник: [mongoc-client.h:231](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L231) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_89df5aadd352de4c).
 
-- [`db\document\mongoc_client_set_usleep_impl`](../../docs/core_catalog/bindings/db.lm2#L6899)
+- [`db\document\mongoc_client_set_usleep_impl`](../../docs/core_catalog/bindings/db.lm2#L5769)
 
-  **Форма вызова [`mongoc_client_set_usleep_impl`](../../docs/core_catalog/bindings/db.lm2#L6899):**
+  **Форма вызова [`mongoc_client_set_usleep_impl`](../../docs/core_catalog/bindings/db.lm2#L5769):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_set_usleep_impl(input_client input_usleep_func input_user_data)
@@ -1136,13 +1136,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-sleep.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-sleep.h#L32) · [mongoc-sleep.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-sleep.h#L22)
+  Источник: [mongoc-sleep.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-sleep.h#L32) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_44408610d0d4e85e).
 
-- [`db\document\mongoc_client_watch`](../../docs/core_catalog/bindings/db.lm2#L6644)
+- [`db\document\mongoc_client_watch`](../../docs/core_catalog/bindings/db.lm2#L5836)
 
-  **Форма вызова [`mongoc_client_watch`](../../docs/core_catalog/bindings/db.lm2#L6644):**
+  **Форма вызова [`mongoc_client_watch`](../../docs/core_catalog/bindings/db.lm2#L5836):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_watch(input_client input_pipeline input_opts)
@@ -1150,13 +1150,13 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:262](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L262)
+  Источник: [mongoc-client.h:262](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L262) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d4d34cc37ad19d8c).
 
-- [`db\document\mongoc_client_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6873)
+- [`db\document\mongoc_client_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5631)
 
-  **Форма вызова [`mongoc_client_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6873):**
+  **Форма вызова [`mongoc_client_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5631):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_write_command_with_opts(input_client input_db_name input_command input_opts input_reply input_error)
@@ -1164,7 +1164,7 @@ URI задаёт адреса и параметры подключения. На
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:141](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L141)
+  Источник: [mongoc-client.h:141](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L141) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_6a1e14e4cd8469db).
 
@@ -1176,13 +1176,13 @@ URI задаёт адреса и параметры подключения. На
 | `opt_timer` | Обработчик получения удостоверений, его пользовательские данные и параметры обращения к сервису токенов. |
 | `description`, `api`, `version`, `sds`, `strict`, `n` | Описание сервера или настройка Server API; массив описаний сопровождается числом элементов, strict включает строгий режим API. |
 
-- [`db\document\gcp_identity_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L4159)
+- [`db\document\gcp_identity_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L3001)
 
   Аналогичен `gcp_access_token_from_gcp_server`, но запрашивает идентификационный token.
 
   **Результат:** true При успехе false В противном случае. Устанавливает ошибку через `error`
 
-  **Форма вызова [`gcp_identity_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L4159):**
+  **Форма вызова [`gcp_identity_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L3001):**
 
   ```lm2
   db\document\mongo_c_driver\gcp_identity_token_from_gcp_server(input_out input_audience input_opt_timer input_error)
@@ -1194,9 +1194,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_cf3e8302e9f9dd9e).
 
-- [`db\document\mongoc_server_api_copy`](../../docs/core_catalog/bindings/db.lm2#L2384)
+- [`db\document\mongoc_server_api_copy`](../../docs/core_catalog/bindings/db.lm2#L11584)
 
-  **Форма вызова [`mongoc_server_api_copy`](../../docs/core_catalog/bindings/db.lm2#L2384):**
+  **Форма вызова [`mongoc_server_api_copy`](../../docs/core_catalog/bindings/db.lm2#L11584):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_api_copy(input_api)
@@ -1208,9 +1208,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_296cd25ddfd44732).
 
-- [`db\document\mongoc_server_api_destroy`](../../docs/core_catalog/bindings/db.lm2#L10303)
+- [`db\document\mongoc_server_api_destroy`](../../docs/core_catalog/bindings/db.lm2#L12859)
 
-  **Форма вызова [`mongoc_server_api_destroy`](../../docs/core_catalog/bindings/db.lm2#L10303):**
+  **Форма вызова [`mongoc_server_api_destroy`](../../docs/core_catalog/bindings/db.lm2#L12859):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_api_destroy(input_api)
@@ -1222,9 +1222,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_0809d448aa16ecf5).
 
-- [`db\document\mongoc_server_api_get_strict`](../../docs/core_catalog/bindings/db.lm2#L2366)
+- [`db\document\mongoc_server_api_get_strict`](../../docs/core_catalog/bindings/db.lm2#L11575)
 
-  **Форма вызова [`mongoc_server_api_get_strict`](../../docs/core_catalog/bindings/db.lm2#L2366):**
+  **Форма вызова [`mongoc_server_api_get_strict`](../../docs/core_catalog/bindings/db.lm2#L11575):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_api_get_strict(input_api)
@@ -1236,9 +1236,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e6dac54613cf2a04).
 
-- [`db\document\mongoc_server_api_get_version`](../../docs/core_catalog/bindings/db.lm2#L2375)
+- [`db\document\mongoc_server_api_get_version`](../../docs/core_catalog/bindings/db.lm2#L11561)
 
-  **Форма вызова [`mongoc_server_api_get_version`](../../docs/core_catalog/bindings/db.lm2#L2375):**
+  **Форма вызова [`mongoc_server_api_get_version`](../../docs/core_catalog/bindings/db.lm2#L11561):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_api_get_version(input_api)
@@ -1250,9 +1250,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_48788b4fbe8ce1e4).
 
-- [`db\document\mongoc_server_api_new`](../../docs/core_catalog/bindings/db.lm2#L2961)
+- [`db\document\mongoc_server_api_new`](../../docs/core_catalog/bindings/db.lm2#L9483)
 
-  **Форма вызова [`mongoc_server_api_new`](../../docs/core_catalog/bindings/db.lm2#L2961):**
+  **Форма вызова [`mongoc_server_api_new`](../../docs/core_catalog/bindings/db.lm2#L9483):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_api_new(input_version)
@@ -1264,9 +1264,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_3e4ad288e0b9ca3b).
 
-- [`db\document\mongoc_server_api_strict`](../../docs/core_catalog/bindings/db.lm2#L8463)
+- [`db\document\mongoc_server_api_strict`](../../docs/core_catalog/bindings/db.lm2#L7765)
 
-  **Форма вызова [`mongoc_server_api_strict`](../../docs/core_catalog/bindings/db.lm2#L8463):**
+  **Форма вызова [`mongoc_server_api_strict`](../../docs/core_catalog/bindings/db.lm2#L7765):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_api_strict(input_api input_strict)
@@ -1278,9 +1278,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_02c94b4cd864389d).
 
-- [`db\document\mongoc_server_api_version_from_string`](../../docs/core_catalog/bindings/db.lm2#L3299)
+- [`db\document\mongoc_server_api_version_from_string`](../../docs/core_catalog/bindings/db.lm2#L2096)
 
-  **Форма вызова [`mongoc_server_api_version_from_string`](../../docs/core_catalog/bindings/db.lm2#L3299):**
+  **Форма вызова [`mongoc_server_api_version_from_string`](../../docs/core_catalog/bindings/db.lm2#L2096):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_api_version_from_string(input_version input_out)
@@ -1292,9 +1292,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_3b09b486e3a42ac3).
 
-- [`db\document\mongoc_server_api_version_to_string`](../../docs/core_catalog/bindings/db.lm2#L2952)
+- [`db\document\mongoc_server_api_version_to_string`](../../docs/core_catalog/bindings/db.lm2#L9474)
 
-  **Форма вызова [`mongoc_server_api_version_to_string`](../../docs/core_catalog/bindings/db.lm2#L2952):**
+  **Форма вызова [`mongoc_server_api_version_to_string`](../../docs/core_catalog/bindings/db.lm2#L9474):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_api_version_to_string(input_version)
@@ -1306,7 +1306,7 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_454606c6eae31695).
 
-- [`db\document\mongoc_server_description_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L2397)
+- [`db\document\mongoc_server_description_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L11608)
 
   --------------------------------------------------------------------------
 
@@ -1314,7 +1314,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_server_description_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L2397):**
+  **Форма вызова [`mongoc_server_description_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L11608):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_description_compressor_id(input_description)
@@ -1326,7 +1326,7 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_150e9a2c27339418).
 
-- [`db\document\mongoc_server_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L10314)
+- [`db\document\mongoc_server_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L12870)
 
   --------------------------------------------------------------------------
 
@@ -1337,7 +1337,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_server_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L10314):**
+  **Форма вызова [`mongoc_server_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L12870):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_description_destroy(input_description)
@@ -1349,7 +1349,7 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_6c47ccfffe14109a).
 
-- [`db\document\mongoc_server_description_hello_response`](../../docs/core_catalog/bindings/db.lm2#L2426)
+- [`db\document\mongoc_server_description_hello_response`](../../docs/core_catalog/bindings/db.lm2#L11637)
 
   --------------------------------------------------------------------------
 
@@ -1357,7 +1357,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_server_description_hello_response`](../../docs/core_catalog/bindings/db.lm2#L2426):**
+  **Форма вызова [`mongoc_server_description_hello_response`](../../docs/core_catalog/bindings/db.lm2#L11637):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_description_hello_response(input_description)
@@ -1369,7 +1369,7 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_34bf35f23fc9ef8f).
 
-- [`db\document\mongoc_server_description_host`](../../docs/core_catalog/bindings/db.lm2#L2449)
+- [`db\document\mongoc_server_description_host`](../../docs/core_catalog/bindings/db.lm2#L11649)
 
   --------------------------------------------------------------------------
 
@@ -1377,7 +1377,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_server_description_host`](../../docs/core_catalog/bindings/db.lm2#L2449):**
+  **Форма вызова [`mongoc_server_description_host`](../../docs/core_catalog/bindings/db.lm2#L11649):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_description_host(input_description)
@@ -1389,7 +1389,7 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5ad61c260c825085).
 
-- [`db\document\mongoc_server_description_id`](../../docs/core_catalog/bindings/db.lm2#L2460)
+- [`db\document\mongoc_server_description_id`](../../docs/core_catalog/bindings/db.lm2#L11670)
 
   --------------------------------------------------------------------------
 
@@ -1397,7 +1397,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_server_description_id`](../../docs/core_catalog/bindings/db.lm2#L2460):**
+  **Форма вызова [`mongoc_server_description_id`](../../docs/core_catalog/bindings/db.lm2#L11670):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_description_id(input_description)
@@ -1409,9 +1409,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_294766b31bfe571c).
 
-- [`db\document\mongoc_server_description_last_update_time`](../../docs/core_catalog/bindings/db.lm2#L2406)
+- [`db\document\mongoc_server_description_last_update_time`](../../docs/core_catalog/bindings/db.lm2#L11617)
 
-  **Форма вызова [`mongoc_server_description_last_update_time`](../../docs/core_catalog/bindings/db.lm2#L2406):**
+  **Форма вызова [`mongoc_server_description_last_update_time`](../../docs/core_catalog/bindings/db.lm2#L11617):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_description_last_update_time(input_description)
@@ -1423,11 +1423,11 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_3b766214e3ba15ef).
 
-- [`db\document\mongoc_server_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L2470)
+- [`db\document\mongoc_server_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L11659)
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_server_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L2470):**
+  **Форма вызова [`mongoc_server_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L11659):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_description_new_copy(input_description)
@@ -1439,7 +1439,7 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8ddcb4be36e473f0).
 
-- [`db\document\mongoc_server_description_round_trip_time`](../../docs/core_catalog/bindings/db.lm2#L2414)
+- [`db\document\mongoc_server_description_round_trip_time`](../../docs/core_catalog/bindings/db.lm2#L11625)
 
   --------------------------------------------------------------------------
 
@@ -1447,7 +1447,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_server_description_round_trip_time`](../../docs/core_catalog/bindings/db.lm2#L2414):**
+  **Форма вызова [`mongoc_server_description_round_trip_time`](../../docs/core_catalog/bindings/db.lm2#L11625):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_description_round_trip_time(input_description)
@@ -1459,7 +1459,7 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_54f8429186d36130).
 
-- [`db\document\mongoc_server_description_type`](../../docs/core_catalog/bindings/db.lm2#L2437)
+- [`db\document\mongoc_server_description_type`](../../docs/core_catalog/bindings/db.lm2#L11596)
 
   --------------------------------------------------------------------------
 
@@ -1467,7 +1467,7 @@ URI задаёт адреса и параметры подключения. На
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_server_description_type`](../../docs/core_catalog/bindings/db.lm2#L2437):**
+  **Форма вызова [`mongoc_server_description_type`](../../docs/core_catalog/bindings/db.lm2#L11596):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_description_type(input_description)
@@ -1479,9 +1479,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_9eb2cb95d69508e0).
 
-- [`db\document\mongoc_server_descriptions_destroy_all`](../../docs/core_catalog/bindings/db.lm2#L9245)
+- [`db\document\mongoc_server_descriptions_destroy_all`](../../docs/core_catalog/bindings/db.lm2#L8540)
 
-  **Форма вызова [`mongoc_server_descriptions_destroy_all`](../../docs/core_catalog/bindings/db.lm2#L9245):**
+  **Форма вызова [`mongoc_server_descriptions_destroy_all`](../../docs/core_catalog/bindings/db.lm2#L8540):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_server_descriptions_destroy_all(input_sds input_n)
@@ -1493,9 +1493,9 @@ URI задаёт адреса и параметры подключения. На
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_eb4b30fd0dc41b91).
 
-- [`db\document\mongoc_ssl_opt_get_default`](../../docs/core_catalog/bindings/db.lm2#L9279)
+- [`db\document\mongoc_ssl_opt_get_default`](../../docs/core_catalog/bindings/db.lm2#L9798)
 
-  **Форма вызова [`mongoc_ssl_opt_get_default`](../../docs/core_catalog/bindings/db.lm2#L9279):**
+  **Форма вызова [`mongoc_ssl_opt_get_default`](../../docs/core_catalog/bindings/db.lm2#L9798):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_ssl_opt_get_default()

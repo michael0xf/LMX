@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bmp` | `@c.bmp_image` | образ BMP для анализа. |
+| `bmp` | `@bmp_image` | образ BMP для анализа. |
 | `size` | `size_t` | Размер данных в cdata. |
-| `data` | `@c.uint8_t` | Исходные данные растрового изображения. |
+| `data` | `@uint8_t` | Исходные данные растрового изображения. |
+
+**Тип результата LMX:** `bmp_result`.
 
 ```c
 bmp_result bmp_analyse ( bmp_image * bmp , size_t size , uint8_t * data )
@@ -31,7 +33,7 @@ bmp_result bmp_analyse ( bmp_image * bmp , size_t size , uint8_t * data )
 
 **Результат:** BMP_OK в случае успеха или error code в случае сбоя.
 
-**Форма вызова [`bmp_analyse`](../image.lm2#L59863):**
+**Форма вызова [`bmp_analyse`](../image.lm2#L67149):**
 
 ```lm2
 image\libnsbmp\bmp_analyse(input_bmp input_size input_data)
@@ -49,8 +51,10 @@ image\libnsbmp\bmp_analyse(input_bmp input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bmp` | `@c.bmp_image` | Растровое изображение для инициализации |
-| `callbacks` | `@c.bmp_bitmap_callback_vt` | callback, которые библиотека будет вызывать при операциях. |
+| `bmp` | `@bmp_image` | Растровое изображение для инициализации |
+| `callbacks` | `@bmp_bitmap_callback_vt` | callback, которые библиотека будет вызывать при операциях. |
+
+**Тип результата LMX:** `bmp_result`.
 
 ```c
 bmp_result bmp_create ( bmp_image * bmp , bmp_bitmap_callback_vt * callbacks )
@@ -62,7 +66,7 @@ bmp_result bmp_create ( bmp_image * bmp , bmp_bitmap_callback_vt * callbacks )
 
 **Результат:** BMP_OK в случае успеха или соответствующий error code.
 
-**Форма вызова [`bmp_create`](../image.lm2#L59847):**
+**Форма вызова [`bmp_create`](../image.lm2#L67133):**
 
 ```lm2
 image\libnsbmp\bmp_create(input_bmp input_callbacks)
@@ -80,7 +84,9 @@ image\libnsbmp\bmp_create(input_bmp input_callbacks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bmp` | `@c.bmp_image` | образ BMP для декодирования |
+| `bmp` | `@bmp_image` | образ BMP для декодирования |
+
+**Тип результата LMX:** `bmp_result`.
 
 ```c
 bmp_result bmp_decode ( bmp_image * bmp )
@@ -94,7 +100,7 @@ bmp_result bmp_decode ( bmp_image * bmp )
 
 **Результат:** BMP_OK об успехе
 
-**Форма вызова [`bmp_decode`](../image.lm2#L59920):**
+**Форма вызова [`bmp_decode`](../image.lm2#L67220):**
 
 ```lm2
 image\libnsbmp\bmp_decode(input_bmp)
@@ -112,8 +118,10 @@ image\libnsbmp\bmp_decode(input_bmp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bmp` | `@c.bmp_image` | образ BMP для декодирования |
-| `transparent_colour` | `c.uint32_t` | — |
+| `bmp` | `@bmp_image` | образ BMP для декодирования |
+| `transparent_colour` | `uint32_t` | — |
+
+**Тип результата LMX:** `bmp_result`.
 
 ```c
 bmp_result bmp_decode_trans ( bmp_image * bmp , uint32_t transparent_colour )
@@ -129,7 +137,7 @@ bmp_result bmp_decode_trans ( bmp_image * bmp , uint32_t transparent_colour )
 
 **Результат:** BMP_OK об успехе
 
-**Форма вызова [`bmp_decode_trans`](../image.lm2#L59833):**
+**Форма вызова [`bmp_decode_trans`](../image.lm2#L67163):**
 
 ```lm2
 image\libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
@@ -147,7 +155,7 @@ image\libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bmp` | `@c.bmp_image` | образ BMP для завершения. |
+| `bmp` | `@bmp_image` | образ BMP для завершения. |
 
 ```c
 void bmp_finalise ( bmp_image * bmp )
@@ -157,9 +165,9 @@ void bmp_finalise ( bmp_image * bmp )
 
 экспортированный интерфейс, описанный в libnsbmp.h
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bmp_finalise`](../image.lm2#L59929):**
+**Форма вызова [`bmp_finalise`](../image.lm2#L67229):**
 
 ```lm2
 image\libnsbmp\bmp_finalise(input_bmp)
@@ -177,9 +185,11 @@ image\libnsbmp\bmp_finalise(input_bmp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ico` | `@c.ico_collection` | изображение ICO для анализа |
+| `ico` | `@ico_collection` | изображение ICO для анализа |
 | `size` | `size_t` | Размер данных в cdata. |
-| `data` | `@c.uint8_t` | Исходные данные растрового изображения. |
+| `data` | `@uint8_t` | Исходные данные растрового изображения. |
+
+**Тип результата LMX:** `bmp_result`.
 
 ```c
 bmp_result ico_analyse ( ico_collection * ico , size_t size , uint8_t * data )
@@ -195,7 +205,7 @@ bmp_result ico_analyse ( ico_collection * ico , size_t size , uint8_t * data )
 
 **Результат:** BMP_OK об успехе
 
-**Форма вызова [`ico_analyse`](../image.lm2#L59908):**
+**Форма вызова [`ico_analyse`](../image.lm2#L67193):**
 
 ```lm2
 image\libnsbmp\ico_analyse(input_ico input_size input_data)
@@ -213,8 +223,10 @@ image\libnsbmp\ico_analyse(input_ico input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ico` | `@c.ico_collection` | — |
-| `callbacks` | `@c.bmp_bitmap_callback_vt` | callback, которые библиотека будет вызывать при операциях. |
+| `ico` | `@ico_collection` | — |
+| `callbacks` | `@bmp_bitmap_callback_vt` | callback, которые библиотека будет вызывать при операциях. |
+
+**Тип результата LMX:** `bmp_result`.
 
 ```c
 bmp_result ico_collection_create ( ico_collection * ico , bmp_bitmap_callback_vt * callbacks )
@@ -226,7 +238,7 @@ bmp_result ico_collection_create ( ico_collection * ico , bmp_bitmap_callback_vt
 
 **Результат:** BMP_OK в случае успеха или соответствующий error code.
 
-**Форма вызова [`ico_collection_create`](../image.lm2#L59892):**
+**Форма вызова [`ico_collection_create`](../image.lm2#L67177):**
 
 ```lm2
 image\libnsbmp\ico_collection_create(input_ico input_callbacks)
@@ -244,7 +256,7 @@ image\libnsbmp\ico_collection_create(input_ico input_callbacks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ico` | `@c.ico_collection` | образ ICO для завершения, |
+| `ico` | `@ico_collection` | образ ICO для завершения, |
 
 ```c
 void ico_finalise ( ico_collection * ico )
@@ -254,9 +266,9 @@ void ico_finalise ( ico_collection * ico )
 
 экспортированный интерфейс, описанный в libnsbmp.h
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ico_finalise`](../image.lm2#L59939):**
+**Форма вызова [`ico_finalise`](../image.lm2#L67239):**
 
 ```lm2
 image\libnsbmp\ico_finalise(input_ico)
@@ -274,9 +286,11 @@ image\libnsbmp\ico_finalise(input_ico)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ico` | `@c.ico_collection` | коллекция ICO для изучения |
-| `width` | `c.uint16_t` | предпочтительная ширина (0 для использования ширины заголовка ICO) |
-| `height` | `c.uint16_t` | предпочтительная высота (0 для использования высоты заголовка ICO) |
+| `ico` | `@ico_collection` | коллекция ICO для изучения |
+| `width` | `uint16_t` | предпочтительная ширина (0 для использования ширины заголовка ICO) |
+| `height` | `uint16_t` | предпочтительная высота (0 для использования высоты заголовка ICO) |
+
+**Тип результата LMX:** `@bmp_image`.
 
 ```c
 bmp_image * ico_find ( ico_collection * ico , uint16_t width , uint16_t height )
@@ -288,9 +302,9 @@ bmp_image * ico_find ( ico_collection * ico , uint16_t width , uint16_t height )
 
 экспортированный интерфейс, описанный в libnsbmp.h
 
-**Native result:** `bmp_image *`.
+**Нативный результат:** `bmp_image *`.
 
-**Форма вызова [`ico_find`](../image.lm2#L59878):**
+**Форма вызова [`ico_find`](../image.lm2#L67208):**
 
 ```lm2
 image\libnsbmp\ico_find(input_ico input_width input_height)

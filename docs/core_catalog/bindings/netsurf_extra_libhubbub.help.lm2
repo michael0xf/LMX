@@ -4,6 +4,7 @@ C99Help_netsurf_extra_libhubbub:
     []char: component "netsurf_extra:libhubbub"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/netsurf_extra_libhubbub.lmx"
     []char: methodGuide "help/netsurf_extra_libhubbub.md#method-capi_4cd886a8d69706ad"
     Brief:
@@ -13,8 +14,8 @@ C99Help_netsurf_extra_libhubbub:
         []char: nativeSymbol "hubbub_parser_completed"
         []char: cDeclaration "hubbub_error hubbub_parser_completed ( hubbub_parser * parser )"
         []char: nativeResult "hubbub_error"
-        []char: resultModel "c.hubbub_error"
-        []char: adapterResult "c.hubbub_error"
+        []char: resultModel "hubbub_error"
+        []char: adapterResult "hubbub_error"
         []char: version "0.3.8"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -43,13 +44,13 @@ C99Help_netsurf_extra_libhubbub:
             []char: meaning "Live UTF-8 hubbub parser with an admitted token handler installed through HUBBUB_PARSER_TOKEN_HANDLER, after successfully feeding exactly the bytes <p>LMX</p>; completion has not been called before."
     ---
     Contracts:
-        ObserveEofTokens :: (@c.hubbub_parser: input0; c.hubbub_error: nativeResult; return: int)
-        ObserveTextIsLmx :: (@c.hubbub_parser: input0; c.hubbub_error: nativeResult; return: []u8)
+        ObserveEofTokens :: (@document\html\libhubbub\hubbub_parser: input0; document\html\libhubbub\hubbub_error: nativeResult; return: int)
+        ObserveTextIsLmx :: (@document\html\libhubbub\hubbub_parser: input0; document\html\libhubbub\hubbub_error: nativeResult; return: []uint8_t)
     ---
     Examples:
         usage:
-            @c.hubbub_parser: parser
-            return: c.hubbub_error
+            @document\html\libhubbub\hubbub_parser: parser
+            return: document\html\libhubbub\hubbub_error
             run:
                 return: document\html\hubbub_parser_completed(parser)
     ---
@@ -68,10 +69,10 @@ C99Help_netsurf_extra_libhubbub:
         observationTextIsLmx:
             []char: argument "observeTextIsLmx"
             []char: meaning "Compare the accumulated character-token bytes to ASCII LMX, independently of how the parser chunks tokens. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-            []char: resultType "[]u8"
+            []char: resultType "[]uint8_t"
             []char: expected "[76, 77, 88]"
         behavior:
-            @c.hubbub_parser: parser
+            @document\html\libhubbub\hubbub_parser: parser
             @C99Help_netsurf_extra_libhubbub\Contracts\ObserveEofTokens: observeEofTokens
             @C99Help_netsurf_extra_libhubbub\Contracts\ObserveTextIsLmx: observeTextIsLmx
             return: int
@@ -79,14 +80,14 @@ C99Help_netsurf_extra_libhubbub:
                 throws: copy(@observeEofTokens\throws) copy(@observeTextIsLmx\throws)
                 @C99Help_netsurf_extra_libhubbub\Contracts\ObserveEofTokens: savedEofTokens observeEofTokens
                 @C99Help_netsurf_extra_libhubbub\Contracts\ObserveTextIsLmx: savedTextIsLmx observeTextIsLmx
-                @c.hubbub_parser: input00_00 parser
-                c.hubbub_error: actual00 C99Help_netsurf_extra_libhubbub\Examples\usage\run(input00_00)
+                @document\html\libhubbub\hubbub_parser: input00_00 parser
+                document\html\libhubbub\hubbub_error: actual00 C99Help_netsurf_extra_libhubbub\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0
                 int: observed0EofTokens savedEofTokens(input00_00 actual00)
                 if: observed0EofTokens != (1)
                     return: 0
-                []u8: observed0TextIsLmx savedTextIsLmx(input00_00 actual00)
+                []uint8_t: observed0TextIsLmx savedTextIsLmx(input00_00 actual00)
                 if: length(observed0TextIsLmx) != 3
                     return: 0
                 if: observed0TextIsLmx[0] != 76

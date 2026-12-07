@@ -4,6 +4,7 @@ C99Help_base_klib:
     []char: component "base:klib"
     []char: revision "2026-12-06"
     []char: adapterFile "seq.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_klib.lmx"
     []char: methodGuide "help/base_klib.md#method-capi_1d8797c65cb29796"
     Brief:

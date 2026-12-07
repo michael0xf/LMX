@@ -10,8 +10,8 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63551) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72608) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L70192) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L79789) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
 
 <a id="purpose-files"></a>
 ## Opening, creation and closing
@@ -26,13 +26,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `path`, `filename` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `ncidp`, `mode`, `cmode`, `chunksizehintp`, `initialsz`, `initialsize`, `memory`, `size` | Create/open mode and file-ID result storage; memory plus size supplies an in-memory source. Parallel opening takes MPI comm and info. |
 
-- [`document\netcdf\NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L64409)
+- [`document\netcdf\NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L71076)
 
   Read-only dispatch layers can use these functions to return NC_EPERM to all attempts to modify a file.
 
   **Result:** ::NC_EPERM Cannot create files.
 
-  **Call shape [`NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L64409):**
+  **Call shape [`NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L71076):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
@@ -44,9 +44,9 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_76348b0f03daed75).
 
-- [`document\netcdf\cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L72632)
+- [`document\netcdf\cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L79893)
 
-  **Call shape [`cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L72632):**
+  **Call shape [`cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L79893):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_close(input_hid)
@@ -58,11 +58,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1a5f665a92754bc1).
 
-- [`document\netcdf\cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L72772)
+- [`document\netcdf\cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L80033)
 
   Prototypes for CDF file header parser APIs
 
-  **Call shape [`cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L72772):**
+  **Call shape [`cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L80033):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_open(input_filename input_hid)
@@ -74,7 +74,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_56867f82b2eaafe5).
 
-- [`document\netcdf\nc__create`](../../docs/core_catalog/bindings/document.lm2#L64468)
+- [`document\netcdf\nc__create`](../../docs/core_catalog/bindings/document.lm2#L71179)
 
   Create a netCDF file with some extra parameters controlling classic file caching.
 
@@ -110,7 +110,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc__create`](../../docs/core_catalog/bindings/document.lm2#L64468):**
+  **Call shape [`nc__create`](../../docs/core_catalog/bindings/document.lm2#L71179):**
 
   ```lm2
   document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
@@ -122,13 +122,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3f15c36ca4a938b3).
 
-- [`document\netcdf\nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L64433)
+- [`document\netcdf\nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L71100)
 
   The following functions were written to accommodate the old Cray systems. Modern HPC systems do not use these functions any more, but use the nc_open_par()/nc_create_par() functions instead. These functions are retained for backward compatibibility. These functions work as advertised, but you can only use "processor element" 0.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L64433):**
+  **Call shape [`nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L71100):**
 
   ```lm2
   document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
@@ -140,7 +140,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_eaf33541d77a35cb).
 
-- [`document\netcdf\nc__open`](../../docs/core_catalog/bindings/document.lm2#L64383)
+- [`document\netcdf\nc__open`](../../docs/core_catalog/bindings/document.lm2#L71050)
 
   **Result:** ::NC_NOERR No error.
 
@@ -151,7 +151,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ::NC_EDIMMETA Error in netCDF-4 dimension metadata. (NetCDF-4
   files only.)
 
-  **Call shape [`nc__open`](../../docs/core_catalog/bindings/document.lm2#L64383):**
+  **Call shape [`nc__open`](../../docs/core_catalog/bindings/document.lm2#L71050):**
 
   ```lm2
   document\netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input_ncidp)
@@ -163,13 +163,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_99ad0d15b4ed6f15).
 
-- [`document\netcdf\nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L64182)
+- [`document\netcdf\nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L70899)
 
   Open a netCDF file with extra parameters for Cray.
 
   **Result:** ::NC_NOERR
 
-  **Call shape [`nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L64182):**
+  **Call shape [`nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L70899):**
 
   ```lm2
   document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
@@ -181,7 +181,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_362da34bf8e407c2).
 
-- [`document\netcdf\nc_abort`](../../docs/core_catalog/bindings/document.lm2#L63735)
+- [`document\netcdf\nc_abort`](../../docs/core_catalog/bindings/document.lm2#L70423)
 
   **Result:** ::NC_NOERR No error.
 
@@ -213,7 +213,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_abort`](../../docs/core_catalog/bindings/document.lm2#L63735):**
+  **Call shape [`nc_abort`](../../docs/core_catalog/bindings/document.lm2#L70423):**
 
   ```lm2
   document\netcdf\netcdf\nc_abort(input_ncid)
@@ -225,7 +225,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ec7e4b862b136104).
 
-- [`document\netcdf\nc_close`](../../docs/core_catalog/bindings/document.lm2#L63743)
+- [`document\netcdf\nc_close`](../../docs/core_catalog/bindings/document.lm2#L70431)
 
   **Result:** ::NC_NOERR No error.
 
@@ -258,7 +258,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_close`](../../docs/core_catalog/bindings/document.lm2#L63743):**
+  **Call shape [`nc_close`](../../docs/core_catalog/bindings/document.lm2#L70431):**
 
   ```lm2
   document\netcdf\netcdf\nc_close(input_ncid)
@@ -270,7 +270,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f1bbc81e42c605ea).
 
-- [`document\netcdf\nc_create`](../../docs/core_catalog/bindings/document.lm2#L64306)
+- [`document\netcdf\nc_create`](../../docs/core_catalog/bindings/document.lm2#L70973)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EEXIST Specifying a file name of a file that exists and also specifying NC_NOCLOBBER.
@@ -297,7 +297,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_create`](../../docs/core_catalog/bindings/document.lm2#L64306):**
+  **Call shape [`nc_create`](../../docs/core_catalog/bindings/document.lm2#L70973):**
 
   ```lm2
   document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
@@ -309,7 +309,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1e904b975530482c).
 
-- [`document\netcdf\nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L64512)
+- [`document\netcdf\nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L71144)
 
   **Result:** ::NC_NOERR No error.
 
@@ -340,7 +340,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L64512):**
+  **Call shape [`nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L71144):**
 
   ```lm2
   document\netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize input_ncidp)
@@ -352,11 +352,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8a6d7bbdb15dd32f).
 
-- [`document\netcdf\nc_delete`](../../docs/core_catalog/bindings/document.lm2#L63584)
+- [`document\netcdf\nc_delete`](../../docs/core_catalog/bindings/document.lm2#L70305)
 
   Delete a file.
 
-  **Call shape [`nc_delete`](../../docs/core_catalog/bindings/document.lm2#L63584):**
+  **Call shape [`nc_delete`](../../docs/core_catalog/bindings/document.lm2#L70305):**
 
   ```lm2
   document\netcdf\netcdf\nc_delete(input_path)
@@ -368,7 +368,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_86c302af97ea08fa).
 
-- [`document\netcdf\nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L64084)
+- [`document\netcdf\nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L70751)
 
   This is an obsolete form of nc_delete(), supported for backwards compatibility.
 
@@ -376,7 +376,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ::NC_EIO Couldn't delete file.
   ::NC_EINVAL Invaliod basepe. Must be 0.
 
-  **Call shape [`nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L64084):**
+  **Call shape [`nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L70751):**
 
   ```lm2
   document\netcdf\netcdf\nc_delete_mp(input_path input_basepe)
@@ -388,7 +388,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5ca74d61fabe8e7b).
 
-- [`document\netcdf\nc_open`](../../docs/core_catalog/bindings/document.lm2#L64354)
+- [`document\netcdf\nc_open`](../../docs/core_catalog/bindings/document.lm2#L71021)
 
   Open an existing netCDF file.
 
@@ -418,7 +418,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_open`](../../docs/core_catalog/bindings/document.lm2#L64354):**
+  **Call shape [`nc_open`](../../docs/core_catalog/bindings/document.lm2#L71021):**
 
   ```lm2
   document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
@@ -430,7 +430,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_64d4f869fd1f1cf2).
 
-- [`document\netcdf\nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L64492)
+- [`document\netcdf\nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L71124)
 
   Treat a memory block as a file; read-only
 
@@ -468,7 +468,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L64492):**
+  **Call shape [`nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L71124):**
 
   ```lm2
   document\netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory input_ncidp)
@@ -480,11 +480,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_20de77c96a571ac0).
 
-- [`document\netcdf\ncabort`](../../docs/core_catalog/bindings/document.lm2#L63780)
+- [`document\netcdf\ncabort`](../../docs/core_catalog/bindings/document.lm2#L70468)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape [`ncabort`](../../docs/core_catalog/bindings/document.lm2#L63780):**
+  **Call shape [`ncabort`](../../docs/core_catalog/bindings/document.lm2#L70468):**
 
   ```lm2
   document\netcdf\netcdf\ncabort(input_ncid)
@@ -496,11 +496,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b335966267a3c2e3).
 
-- [`document\netcdf\ncclose`](../../docs/core_catalog/bindings/document.lm2#L63786)
+- [`document\netcdf\ncclose`](../../docs/core_catalog/bindings/document.lm2#L70474)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape [`ncclose`](../../docs/core_catalog/bindings/document.lm2#L63786):**
+  **Call shape [`ncclose`](../../docs/core_catalog/bindings/document.lm2#L70474):**
 
   ```lm2
   document\netcdf\netcdf\ncclose(input_ncid)
@@ -512,11 +512,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a8ca283c58604453).
 
-- [`document\netcdf\nccreate`](../../docs/core_catalog/bindings/document.lm2#L64096)
+- [`document\netcdf\nccreate`](../../docs/core_catalog/bindings/document.lm2#L70763)
 
   **Result:** the ncid of the created file.
 
-  **Call shape [`nccreate`](../../docs/core_catalog/bindings/document.lm2#L64096):**
+  **Call shape [`nccreate`](../../docs/core_catalog/bindings/document.lm2#L70763):**
 
   ```lm2
   document\netcdf\netcdf\nccreate(input_path input_cmode)
@@ -528,11 +528,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ab9dd7cc6b30b010).
 
-- [`document\netcdf\ncopen`](../../docs/core_catalog/bindings/document.lm2#L64108)
+- [`document\netcdf\ncopen`](../../docs/core_catalog/bindings/document.lm2#L70775)
 
   **Result:** the ncid of the created file.
 
-  **Call shape [`ncopen`](../../docs/core_catalog/bindings/document.lm2#L64108):**
+  **Call shape [`ncopen`](../../docs/core_catalog/bindings/document.lm2#L70775):**
 
   ```lm2
   document\netcdf\netcdf\ncopen(input_path input_mode)
@@ -551,13 +551,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `ncid` | A file/group ID and, for data operations, a variable ID. In/out suffixes distinguish copy source and destination. |
 | `fillmode`, `old_modep`, `h_minfree`, `v_align`, `v_minfree`, `r_align` | Fill mode and its previous value; enddef settings reserve header/data space and align variable/record placement. |
 
-- [`document\netcdf\NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L71195)
+- [`document\netcdf\NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L78224)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L71195):**
+  **Call shape [`NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L78224):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
@@ -569,13 +569,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9d3ee5b5091df00f).
 
-- [`document\netcdf\NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L63721)
+- [`document\netcdf\NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L70409)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L63721):**
+  **Call shape [`NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L70409):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_redef(input_ncid)
@@ -587,13 +587,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9a52372ebf3f8af0).
 
-- [`document\netcdf\NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L70029)
+- [`document\netcdf\NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L76086)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L70029):**
+  **Call shape [`NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L76086):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
@@ -605,13 +605,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_358e8a32148ae5e7).
 
-- [`document\netcdf\NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L63728)
+- [`document\netcdf\NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L70416)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L63728):**
+  **Call shape [`NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L70416):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_sync(input_ncid)
@@ -623,7 +623,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_887618405f44f786).
 
-- [`document\netcdf\nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L71207)
+- [`document\netcdf\nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L78236)
 
   Is this ever used? Convert to parameter form
 
@@ -639,7 +639,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L71207):**
+  **Call shape [`nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L78236):**
 
   ```lm2
   document\netcdf\netcdf\nc__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
@@ -651,7 +651,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6c066dc0d275b99a).
 
-- [`document\netcdf\nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L63752)
+- [`document\netcdf\nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L70440)
 
   **Result:** ::NC_NOERR no error
 
@@ -681,7 +681,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L63752):**
+  **Call shape [`nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L70440):**
 
   ```lm2
   document\netcdf\netcdf\nc_enddef(input_ncid)
@@ -693,7 +693,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b14bd5db968bd059).
 
-- [`document\netcdf\nc_redef`](../../docs/core_catalog/bindings/document.lm2#L63761)
+- [`document\netcdf\nc_redef`](../../docs/core_catalog/bindings/document.lm2#L70449)
 
   **Result:** ::NC_NOERR No error.
 
@@ -728,7 +728,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_redef`](../../docs/core_catalog/bindings/document.lm2#L63761):**
+  **Call shape [`nc_redef`](../../docs/core_catalog/bindings/document.lm2#L70449):**
 
   ```lm2
   document\netcdf\netcdf\nc_redef(input_ncid)
@@ -740,7 +740,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c6b88487eb0d176d).
 
-- [`document\netcdf\nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L70042)
+- [`document\netcdf\nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L76099)
 
   Set the fill mode (classic or 64-bit offset files only).
 
@@ -780,7 +780,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L70042):**
+  **Call shape [`nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L76099):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
@@ -792,13 +792,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_575abd1be018824e).
 
-- [`document\netcdf\nc_sync`](../../docs/core_catalog/bindings/document.lm2#L63774)
+- [`document\netcdf\nc_sync`](../../docs/core_catalog/bindings/document.lm2#L70462)
 
   **Result:** ::NC_NOERR No error.
 
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape [`nc_sync`](../../docs/core_catalog/bindings/document.lm2#L63774):**
+  **Call shape [`nc_sync`](../../docs/core_catalog/bindings/document.lm2#L70462):**
 
   ```lm2
   document\netcdf\netcdf\nc_sync(input_ncid)
@@ -810,11 +810,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_af9b767d51e2f314).
 
-- [`document\netcdf\ncendef`](../../docs/core_catalog/bindings/document.lm2#L63792)
+- [`document\netcdf\ncendef`](../../docs/core_catalog/bindings/document.lm2#L70480)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape [`ncendef`](../../docs/core_catalog/bindings/document.lm2#L63792):**
+  **Call shape [`ncendef`](../../docs/core_catalog/bindings/document.lm2#L70480):**
 
   ```lm2
   document\netcdf\netcdf\ncendef(input_ncid)
@@ -826,11 +826,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6b48f5eeb584e14c).
 
-- [`document\netcdf\ncredef`](../../docs/core_catalog/bindings/document.lm2#L63798)
+- [`document\netcdf\ncredef`](../../docs/core_catalog/bindings/document.lm2#L70486)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape [`ncredef`](../../docs/core_catalog/bindings/document.lm2#L63798):**
+  **Call shape [`ncredef`](../../docs/core_catalog/bindings/document.lm2#L70486):**
 
   ```lm2
   document\netcdf\netcdf\ncredef(input_ncid)
@@ -842,11 +842,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_118e895dd40cf210).
 
-- [`document\netcdf\ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L63816)
+- [`document\netcdf\ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L70504)
 
   **Result:** oldmode for success or -1 for failure.
 
-  **Call shape [`ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L63816):**
+  **Call shape [`ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L70504):**
 
   ```lm2
   document\netcdf\netcdf\ncsetfill(input_ncid input_fillmode)
@@ -858,11 +858,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b1bc7d42896f665e).
 
-- [`document\netcdf\ncsync`](../../docs/core_catalog/bindings/document.lm2#L63804)
+- [`document\netcdf\ncsync`](../../docs/core_catalog/bindings/document.lm2#L70492)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape [`ncsync`](../../docs/core_catalog/bindings/document.lm2#L63804):**
+  **Call shape [`ncsync`](../../docs/core_catalog/bindings/document.lm2#L70492):**
 
   ```lm2
   document\netcdf\netcdf\ncsync(input_ncid)
@@ -883,13 +883,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `xtypep` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `ndimsp`, `nattsp`, `nvarsp`, `formatp`, `unlimdimidp`, `modep`, `xtypep`, `dimidsp` | File/variable information outputs: dimension, variable and attribute counts, format, type and dimension list. |
 
-- [`document\netcdf\NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L64907)
+- [`document\netcdf\NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L71504)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L64907):**
+  **Call shape [`NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L71504):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
@@ -901,11 +901,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2cc33b6dc1943f53).
 
-- [`document\netcdf\cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L86394)
+- [`document\netcdf\cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L96288)
 
   Returns the format ID of an opened CDL header file ID. 1: classic CDF-1 format 2: classic CDF-2 format 5: classic CDF-5 format
 
-  **Call shape [`cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L86394):**
+  **Call shape [`cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L96288):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_inq_format(input_hid input_format)
@@ -917,11 +917,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bc3cdc8305814780).
 
-- [`document\netcdf\cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L82151)
+- [`document\netcdf\cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L90525)
 
   Returns the number of attributes of a given variable, specified by its ID, 'varid'.
 
-  **Call shape [`cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L82151):**
+  **Call shape [`cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L90525):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_inq_nattrs(input_hid input_varid input_nattrs)
@@ -933,11 +933,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_6b4cbbce4d953263).
 
-- [`document\netcdf\cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L86406)
+- [`document\netcdf\cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L96300)
 
   Returns the number of dimensions defined in the CDL header file.
 
-  **Call shape [`cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L86406):**
+  **Call shape [`cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L96300):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_inq_ndims(input_hid input_ndims)
@@ -949,11 +949,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7541e6cdf6b0aa6e).
 
-- [`document\netcdf\cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L86418)
+- [`document\netcdf\cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L96312)
 
   Returns the number of variables defined in the CDL file, specified by its header ID, 'hid'.
 
-  **Call shape [`cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L86418):**
+  **Call shape [`cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L96312):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_inq_nvars(input_hid input_nvars)
@@ -965,7 +965,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_6b9601766babfaa3).
 
-- [`document\netcdf\nc_inq`](../../docs/core_catalog/bindings/document.lm2#L70997)
+- [`document\netcdf\nc_inq`](../../docs/core_catalog/bindings/document.lm2#L78009)
 
   **Result:** ::NC_NOERR No error.
 
@@ -992,7 +992,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_inq`](../../docs/core_catalog/bindings/document.lm2#L70997):**
+  **Call shape [`nc_inq`](../../docs/core_catalog/bindings/document.lm2#L78009):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimidp)
@@ -1004,14 +1004,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_60a868c8ec5f6d35).
 
-- [`document\netcdf\nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L70719)
+- [`document\netcdf\nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L77748)
 
   Added in 3.6.1 to return format of netCDF file.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape [`nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L70719):**
+  **Call shape [`nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L77748):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
@@ -1023,7 +1023,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f41b490b149467c2).
 
-- [`document\netcdf\nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L70851)
+- [`document\netcdf\nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L77880)
 
   Added in 4.3.1 to return additional format info
 
@@ -1031,7 +1031,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape [`nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L70851):**
+  **Call shape [`nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L77880):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_modep)
@@ -1043,14 +1043,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e8920bac6d220f01).
 
-- [`document\netcdf\nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L71512)
+- [`document\netcdf\nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L78642)
 
   Return the library version.
 
   **Result:** short string that contains the version information for the
   library.
 
-  **Call shape [`nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L71512):**
+  **Call shape [`nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L78642):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_libvers()
@@ -1062,7 +1062,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9a20060c44cb1494).
 
-- [`document\netcdf\nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L70733)
+- [`document\netcdf\nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L77762)
 
   nc_inq_natts_example Example
 
@@ -1090,7 +1090,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L70733):**
+  **Call shape [`nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L77762):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
@@ -1102,7 +1102,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1f5b04e95649ad17).
 
-- [`document\netcdf\nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L64955)
+- [`document\netcdf\nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L71552)
 
   Given an ncid and group name (NULL gets root group), return locid.
 
@@ -1111,7 +1111,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ::NC_ENOTNC4 Not a netCDF-4 file.
   ::NC_ENOGRP Group not found.
 
-  **Call shape [`nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L64955):**
+  **Call shape [`nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L71552):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
@@ -1123,14 +1123,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_abfc6c2d0476f6b6).
 
-- [`document\netcdf\nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L70747)
+- [`document\netcdf\nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L77776)
 
   Find the number of dimensions.
 
   **Result:** ::NC_NOERR  No error.
   ::NC_EBADID Not a valid ID.
 
-  **Call shape [`nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L70747):**
+  **Call shape [`nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L77776):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
@@ -1142,14 +1142,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ce1e2b60932617d0).
 
-- [`document\netcdf\nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L70760)
+- [`document\netcdf\nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L77789)
 
   Learn the number of variables in a file or group.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape [`nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L70760):**
+  **Call shape [`nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L77789):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
@@ -1161,14 +1161,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_39d1e2b9b731cc3e).
 
-- [`document\netcdf\nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L71034)
+- [`document\netcdf\nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L78063)
 
   Inquire about user-defined format.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid input.
 
-  **Call shape [`nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L71034):**
+  **Call shape [`nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L78063):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table input_magic_number)
@@ -1180,11 +1180,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d24db48542007b5d).
 
-- [`document\netcdf\ncinquire`](../../docs/core_catalog/bindings/document.lm2#L71016)
+- [`document\netcdf\ncinquire`](../../docs/core_catalog/bindings/document.lm2#L78028)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape [`ncinquire`](../../docs/core_catalog/bindings/document.lm2#L71016):**
+  **Call shape [`ncinquire`](../../docs/core_catalog/bindings/document.lm2#L78028):**
 
   ```lm2
   document\netcdf\netcdf\ncinquire(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimp)
@@ -1196,11 +1196,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_02c910be073afcca).
 
-- [`document\netcdf\ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L70970)
+- [`document\netcdf\ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L78045)
 
   **Result:** oldmode for success or -1 for failure.
 
-  **Call shape [`ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L70970):**
+  **Call shape [`ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L78045):**
 
   ```lm2
   document\netcdf\netcdf\ncrecinq(input_ncid input_nrecvarsp input_recvaridsp input_recsizesp)
@@ -1212,11 +1212,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8d3813c95704c0f5).
 
-- [`document\netcdf\ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L69962)
+- [`document\netcdf\ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L76017)
 
   **Result:** varid or -1 for failure.
 
-  **Call shape [`ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L69962):**
+  **Call shape [`ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L76017):**
 
   ```lm2
   document\netcdf\netcdf\ncvarinq(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
@@ -1235,14 +1235,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `key` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `key`, `value`, `new_level`, `ncerr`, `format`, `old_formatp`, `mode_flag`, `dispatch_table` | A runtime setting, log level or error code; user-format registration supplies mode, dispatch table and identifying initial bytes. |
 
-- [`document\netcdf\nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L70619)
+- [`document\netcdf\nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L77648)
 
   Add handling of user-defined format.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid input.
 
-  **Call shape [`nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L70619):**
+  **Call shape [`nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L77648):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
@@ -1254,14 +1254,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4419b7bcba0a89ef).
 
-- [`document\netcdf\nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L71523)
+- [`document\netcdf\nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L78653)
 
   This function may be called to force the library to cleanup global memory so that memory checkers will not report errors. It is not required, however.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EXXX An error occurred during finalization.
 
-  **Call shape [`nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L71523):**
+  **Call shape [`nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L78653):**
 
   ```lm2
   document\netcdf\netcdf\nc_finalize()
@@ -1273,11 +1273,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_bcea38f8f8aa2765).
 
-- [`document\netcdf\nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L71529)
+- [`document\netcdf\nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L78659)
 
   This function may be called to force the library to initialize itself. It is not required, however.
 
-  **Call shape [`nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L71529):**
+  **Call shape [`nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L78659):**
 
   ```lm2
   document\netcdf\netcdf\nc_initialize()
@@ -1289,14 +1289,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c0231d51edf9740a).
 
-- [`document\netcdf\nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L63561)
+- [`document\netcdf\nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L70282)
 
   Get the value corresponding to key | return NULL; caller frees result
 
   **Result:** value matching the key -- caller frees
   NULL if no entry of the form key=value exists
 
-  **Call shape [`nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L63561):**
+  **Call shape [`nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L70282):**
 
   ```lm2
   document\netcdf\netcdf\nc_rc_get(input_key)
@@ -1308,14 +1308,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d543c83e660c4612).
 
-- [`document\netcdf\nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L63574)
+- [`document\netcdf\nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L70295)
 
   Set/overwrite the value corresponding to key
 
   **Result:** NC_NOERR if success
   NC_EINVAL if fail
 
-  **Call shape [`nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L63574):**
+  **Call shape [`nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L70295):**
 
   ```lm2
   document\netcdf\netcdf\nc_rc_set(input_key input_value)
@@ -1327,11 +1327,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6f80f1824e2da9bf).
 
-- [`document\netcdf\nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L70705)
+- [`document\netcdf\nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L77734)
 
   Set the default nc_create format to NC_FORMAT_CLASSIC, NC_FORMAT_64BIT, NC_FORMAT_CDF5, NC_FORMAT_NETCDF4, or NC_FORMAT_NETCDF4_CLASSIC
 
-  **Call shape [`nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L70705):**
+  **Call shape [`nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L77734):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
@@ -1343,13 +1343,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e6289c52e78f81f8).
 
-- [`document\netcdf\nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L64019)
+- [`document\netcdf\nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L70707)
 
   Set the log level. 0 shows only errors, 1 only major messages, etc., to 5, which shows way too much information.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L64019):**
+  **Call shape [`nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L70707):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_log_level(input_new_level)
@@ -1361,7 +1361,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f1e5f414577b454d).
 
-- [`document\netcdf\nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L63710)
+- [`document\netcdf\nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L70398)
 
   Given an error number, return an error message.
 
@@ -1386,7 +1386,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L63710):**
+  **Call shape [`nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L70398):**
 
   ```lm2
   document\netcdf\netcdf\nc_strerror(input_ncerr)
@@ -1398,9 +1398,9 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9c6330ec89bf90b7).
 
-- [`document\netcdf\util_initialize`](../../docs/core_catalog/bindings/document.lm2#L71560)
+- [`document\netcdf\util_initialize`](../../docs/core_catalog/bindings/document.lm2#L78690)
 
-  **Call shape [`util_initialize`](../../docs/core_catalog/bindings/document.lm2#L71560):**
+  **Call shape [`util_initialize`](../../docs/core_catalog/bindings/document.lm2#L78690):**
 
   ```lm2
   document\netcdf\netcdf\util_initialize()

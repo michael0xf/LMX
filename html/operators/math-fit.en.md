@@ -12,8 +12,8 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| CMPFIT | [Help](../../docs/core_catalog/bindings/base_cmpfit.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2649) | Levenberg-Marquardt fitting of residual functions with parameter bounds and fit diagnostics. |
-| CMinpack | [Help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1836) | MINPACK nonlinear least-squares and root-finding routines, including a scaled norm that avoids unnecessary floating-point overflow and underflow. |
+| CMPFIT | [Help](../../docs/core_catalog/bindings/base_cmpfit.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2879) | Levenberg-Marquardt fitting of residual functions with parameter bounds and fit diagnostics. |
+| CMinpack | [Help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2016) | MINPACK nonlinear least-squares and root-finding routines, including a scaled norm that avoids unnecessary floating-point overflow and underflow. |
 
 ## Contents
 
@@ -33,9 +33,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 | `wa`, `wa1`, `wa2`, `wa3`, `wa4`, `lwa`, `ipvt`, `qtf` | Work arrays, their available length and factorization results; capacity depends on the solver and n/m. |
 | `nfev`, `njev`, `nprint` | Output function/Jacobian counters and diagnostic-callback interval. |
 
-- [`math\fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2324)
+- [`math\fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2498)
 
-  **Call shape [`lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2324):**
+  **Call shape [`lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2498):**
 
   ```lm2
   math\fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
@@ -47,9 +47,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_0bc0c6425b59a728).
 
-- [`math\fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2292)
+- [`math\fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2554)
 
-  **Call shape [`lmstr`](../../docs/core_catalog/bindings/math.lm2#L2292):**
+  **Call shape [`lmstr`](../../docs/core_catalog/bindings/math.lm2#L2554):**
 
   ```lm2
   math\fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
@@ -61,9 +61,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_b23100bb9a977a8d).
 
-- [`math\fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2236)
+- [`math\fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2414)
 
-  **Call shape [`hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2236):**
+  **Call shape [`hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2414):**
 
   ```lm2
   math\fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
@@ -75,9 +75,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_7369ca7ac0515fd8).
 
-- [`math\fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2208)
+- [`math\fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2466)
 
-  **Call shape [`hybrj`](../../docs/core_catalog/bindings/math.lm2#L2208):**
+  **Call shape [`hybrj`](../../docs/core_catalog/bindings/math.lm2#L2466):**
 
   ```lm2
   math\fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
@@ -89,9 +89,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_8171e2837f370054).
 
-- [`math\fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2068)
+- [`math\fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2298)
 
-  **Call shape [`hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2068):**
+  **Call shape [`hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2298):**
 
   ```lm2
   math\fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_tol input_wa input_lwa)
@@ -103,9 +103,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_2ba09feffb6cabc4).
 
-- [`math\fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2044)
+- [`math\fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2274)
 
-  **Call shape [`hybrd`](../../docs/core_catalog/bindings/math.lm2#L2044):**
+  **Call shape [`hybrd`](../../docs/core_catalog/bindings/math.lm2#L2274):**
 
   ```lm2
   math\fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
@@ -117,9 +117,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_ac25b6f8d8f3096c).
 
-- [`math\fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2156)
+- [`math\fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2386)
 
-  **Call shape [`lmder`](../../docs/core_catalog/bindings/math.lm2#L2156):**
+  **Call shape [`lmder`](../../docs/core_catalog/bindings/math.lm2#L2386):**
 
   ```lm2
   math\fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
@@ -131,9 +131,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_145d7be088dce97c).
 
-- [`math\fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2100)
+- [`math\fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2330)
 
-  **Call shape [`lmder1`](../../docs/core_catalog/bindings/math.lm2#L2100):**
+  **Call shape [`lmder1`](../../docs/core_catalog/bindings/math.lm2#L2330):**
 
   ```lm2
   math\fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
@@ -145,9 +145,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_426e4f1dc54bb345).
 
-- [`math\fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L1928)
+- [`math\fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2158)
 
-  **Call shape [`lmdif`](../../docs/core_catalog/bindings/math.lm2#L1928):**
+  **Call shape [`lmdif`](../../docs/core_catalog/bindings/math.lm2#L2158):**
 
   ```lm2
   math\fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
@@ -159,9 +159,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_ebba22cf594ca118).
 
-- [`math\fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L1956)
+- [`math\fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2186)
 
-  **Call shape [`lmdif1`](../../docs/core_catalog/bindings/math.lm2#L1956):**
+  **Call shape [`lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2186):**
 
   ```lm2
   math\fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
@@ -173,11 +173,11 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_cedcb3f6954005a6).
 
-- [`math\fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2672)
+- [`math\fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2902)
 
   External function prototype declarations
 
-  **Call shape [`mpfit`](../../docs/core_catalog/bindings/math.lm2#L2672):**
+  **Call shape [`mpfit`](../../docs/core_catalog/bindings/math.lm2#L2902):**
 
   ```lm2
   math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
@@ -199,14 +199,14 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.mp_func: funct
+        math\fit\cmpfit\mp_func: funct
         int: m
         int: npar
         @double: xall
-        @c.mp_par: pars
-        @c.mp_config: config
+        @math\fit\cmpfit\mp_par: pars
+        @math\fit\cmpfit\mp_config: config
         @: private_data
-        @c.mp_result: result
+        @math\fit\cmpfit\mp_result: result
         return: int
         run:
             return: math\fit\mpfit(funct m npar xall pars config private_data result)
@@ -231,7 +231,7 @@ Conditions of this example:
 
 The check expects the native result: `-17`.
 
-[LMX example](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L82) · [LMX test](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L102)
+[LMX example](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L83) · [LMX test](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L103)
 
 Test execution status: `NOT_RUN`.
 
@@ -248,9 +248,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 | `wa`, `wa1`, `wa2`, `sdiag`, `qtb`, `ipvt` | Work buffers, diagonal/transformed right-hand vector and column permutation. |
 | `tol`, `epsfcn`, `p` | Tolerance, estimated relative function error and callback user data. |
 
-- [`math\fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2388)
+- [`math\fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2618)
 
-  **Call shape [`chkder`](../../docs/core_catalog/bindings/math.lm2#L2388):**
+  **Call shape [`chkder`](../../docs/core_catalog/bindings/math.lm2#L2618):**
 
   ```lm2
   math\fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldfjac input_xp input_fvecp input_mode input_err)
@@ -262,9 +262,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_7774c65c31c0e1dd).
 
-- [`math\fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2596)
+- [`math\fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2826)
 
-  **Call shape [`covar`](../../docs/core_catalog/bindings/math.lm2#L2596):**
+  **Call shape [`covar`](../../docs/core_catalog/bindings/math.lm2#L2826):**
 
   ```lm2
   math\fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
@@ -276,9 +276,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_124d7695c502971c).
 
-- [`math\fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2412)
+- [`math\fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2642)
 
-  **Call shape [`covar1`](../../docs/core_catalog/bindings/math.lm2#L2412):**
+  **Call shape [`covar1`](../../docs/core_catalog/bindings/math.lm2#L2642):**
 
   ```lm2
   math\fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ipvt input_tol input_wa)
@@ -290,9 +290,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_87fc9bbdeb00a280).
 
-- [`math\fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2361)
+- [`math\fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2591)
 
-  **Call shape [`dogleg`](../../docs/core_catalog/bindings/math.lm2#L2361):**
+  **Call shape [`dogleg`](../../docs/core_catalog/bindings/math.lm2#L2591):**
 
   ```lm2
   math\fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_delta input_x input_wa1 input_wa2)
@@ -304,9 +304,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_cdfb1223f9c4875b).
 
-- [`math\fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1844)
+- [`math\fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L2074)
 
-  **Call shape [`dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1844):**
+  **Call shape [`dpmpar`](../../docs/core_catalog/bindings/math.lm2#L2074):**
 
   ```lm2
   math\fit\cminpack\dpmpar(input_i)
@@ -318,9 +318,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_aa549ecdc1e6355d).
 
-- [`math\fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2336)
+- [`math\fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2566)
 
-  **Call shape [`enorm`](../../docs/core_catalog/bindings/math.lm2#L2336):**
+  **Call shape [`enorm`](../../docs/core_catalog/bindings/math.lm2#L2566):**
 
   ```lm2
   math\fit\cminpack\enorm(input_n input_x)
@@ -332,9 +332,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_a3b86c2a6774e584).
 
-- [`math\fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L1988)
+- [`math\fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2218)
 
-  **Call shape [`fdjac1`](../../docs/core_catalog/bindings/math.lm2#L1988):**
+  **Call shape [`fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2218):**
 
   ```lm2
   math\fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
@@ -346,9 +346,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_0938c6c6897a4a61).
 
-- [`math\fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L1872)
+- [`math\fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2102)
 
-  **Call shape [`fdjac2`](../../docs/core_catalog/bindings/math.lm2#L1872):**
+  **Call shape [`fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2102):**
 
   ```lm2
   math\fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
@@ -360,9 +360,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_6597ddabd45c6292).
 
-- [`math\fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2552)
+- [`math\fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2782)
 
-  **Call shape [`lmpar`](../../docs/core_catalog/bindings/math.lm2#L2552):**
+  **Call shape [`lmpar`](../../docs/core_catalog/bindings/math.lm2#L2782):**
 
   ```lm2
   math\fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qtb input_delta input_par input_x input_sdiag input_wa1 input_wa2)
@@ -374,9 +374,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_18d5e629fc8b1c52).
 
-- [`math\fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2498)
+- [`math\fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2728)
 
-  **Call shape [`qform`](../../docs/core_catalog/bindings/math.lm2#L2498):**
+  **Call shape [`qform`](../../docs/core_catalog/bindings/math.lm2#L2728):**
 
   ```lm2
   math\fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
@@ -388,9 +388,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_c2c36b97ffc4f9f5).
 
-- [`math\fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2481)
+- [`math\fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2711)
 
-  **Call shape [`qrfac`](../../docs/core_catalog/bindings/math.lm2#L2481):**
+  **Call shape [`qrfac`](../../docs/core_catalog/bindings/math.lm2#L2711):**
 
   ```lm2
   math\fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt input_lipvt input_rdiag input_acnorm input_wa)
@@ -402,9 +402,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_a50d792843e5bdbb).
 
-- [`math\fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2577)
+- [`math\fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2807)
 
-  **Call shape [`qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2577):**
+  **Call shape [`qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2807):**
 
   ```lm2
   math\fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_qtb input_x input_sdiag input_wa)
@@ -416,9 +416,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_1c4b0c1a60bf29d9).
 
-- [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2431)
+- [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2661)
 
-  **Call shape [`r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2431):**
+  **Call shape [`r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2661):**
 
   ```lm2
   math\fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
@@ -430,9 +430,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_51818d7d8ba22d95).
 
-- [`math\fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2454)
+- [`math\fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2684)
 
-  **Call shape [`r1updt`](../../docs/core_catalog/bindings/math.lm2#L2454):**
+  **Call shape [`r1updt`](../../docs/core_catalog/bindings/math.lm2#L2684):**
 
   ```lm2
   math\fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_w input_sing)
@@ -444,9 +444,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_714df8fa0032c0f6).
 
-- [`math\fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2521)
+- [`math\fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2751)
 
-  **Call shape [`rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2521):**
+  **Call shape [`rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2751):**
 
   ```lm2
   math\fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha input_cos input_sin)
@@ -469,7 +469,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 Examples:
     usage:
         int: n
-        c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b: x
+        const_double_ptr: x
         return: double
         run:
             return: math\fit\enorm(n x)
@@ -489,6 +489,6 @@ Conditions of this example:
 
 The check expects the native result: `5.0`.
 
-[LMX example](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L66)
+[LMX example](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L53) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L67)
 
 Test execution status: `NOT_RUN`.

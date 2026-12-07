@@ -13,42 +13,42 @@ C99Signatures_text_hash_extra_libunibreak:
         init_graphemebreak :: text\unicode\libunibreak\none\empty_to_void
         init_linebreak :: text\unicode\libunibreak\none\empty_to_void
         init_wordbreak :: text\unicode\libunibreak\none\empty_to_void
-        is_line_breakable :: text\unicode\libunibreak\mixed_c_utf32_t_c_utf32_t_c_lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b\char1_char2_lang_to_int
-        set_graphemebreaks_utf16 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22_a67ef8121ff1\s_len_lang_brks_to_void
-        set_graphemebreaks_utf32 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1_e64b2be08c1c\s_len_lang_brks_to_void
-        set_graphemebreaks_utf8 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be_s_ac8144ae0506\s_len_lang_brks_to_void
-        set_linebreaks_utf16 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22_a67ef8121ff1\s_len_lang_brks_to_void
-        set_linebreaks_utf16_per_code_point :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22_a67ef8121ff1\s_len_lang_brks_to_size_t
-        set_linebreaks_utf32 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1_e64b2be08c1c\s_len_lang_brks_to_void
-        set_linebreaks_utf8 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be_s_ac8144ae0506\s_len_lang_brks_to_void
-        set_linebreaks_utf8_per_code_point :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be_s_ac8144ae0506\s_len_lang_brks_to_size_t
-        set_wordbreaks_utf16 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22_a67ef8121ff1\s_len_lang_brks_to_void
-        set_wordbreaks_utf32 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1_e64b2be08c1c\s_len_lang_brks_to_void
-        set_wordbreaks_utf8 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be_s_ac8144ae0506\s_len_lang_brks_to_void
-        ub_bsearch :: text\unicode\libunibreak\mixed_c_utf32_t_c_lmx_text_hash_extra_libunibreak_readonly_void_006131a662_size_t_size_t\ch_ptr_count_size_to_c_lmx_text_hash_extra_libunibreak_readonly_void_c52f63f51a
-        ub_get_next_char_utf16 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_void_006131a662_size_t_ref_size_t\sv_len_ip_to_c_utf32_t
-        ub_get_next_char_utf32 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_void_006131a662_size_t_ref_size_t\sv_len_ip_to_c_utf32_t
-        ub_get_next_char_utf8 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_void_006131a662_size_t_ref_size_t\sv_len_ip_to_c_utf32_t
+        is_line_breakable :: text\unicode\libunibreak\mixed_utf32_t_utf32_t_const_char_ptr\char1_char2_lang_to_int
+        set_graphemebreaks_utf16 :: text\unicode\libunibreak\mixed_ref_const_utf16_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_graphemebreaks_utf32 :: text\unicode\libunibreak\mixed_ref_const_utf32_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_graphemebreaks_utf8 :: text\unicode\libunibreak\mixed_ref_const_utf8_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_linebreaks_utf16 :: text\unicode\libunibreak\mixed_ref_const_utf16_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_linebreaks_utf16_per_code_point :: text\unicode\libunibreak\mixed_ref_const_utf16_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_size_t
+        set_linebreaks_utf32 :: text\unicode\libunibreak\mixed_ref_const_utf32_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_linebreaks_utf8 :: text\unicode\libunibreak\mixed_ref_const_utf8_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_linebreaks_utf8_per_code_point :: text\unicode\libunibreak\mixed_ref_const_utf8_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_size_t
+        set_wordbreaks_utf16 :: text\unicode\libunibreak\mixed_ref_const_utf16_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_wordbreaks_utf32 :: text\unicode\libunibreak\mixed_ref_const_utf32_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_wordbreaks_utf8 :: text\unicode\libunibreak\mixed_ref_const_utf8_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        ub_bsearch :: text\unicode\libunibreak\mixed_utf32_t_const_void_ptr_size_t_size_t\ch_ptr_count_size_to_const_void_ptr
+        ub_get_next_char_utf16 :: text\unicode\libunibreak\mixed_const_void_ptr_size_t_ref_size_t\sv_len_ip_to_utf32_t
+        ub_get_next_char_utf32 :: text\unicode\libunibreak\mixed_const_void_ptr_size_t_ref_size_t\sv_len_ip_to_utf32_t
+        ub_get_next_char_utf8 :: text\unicode\libunibreak\mixed_const_void_ptr_size_t_ref_size_t\sv_len_ip_to_utf32_t
     Native:
         init_graphemebreak :: text\unicode\libunibreak\none\empty_to_void
         init_linebreak :: text\unicode\libunibreak\none\empty_to_void
         init_wordbreak :: text\unicode\libunibreak\none\empty_to_void
-        is_line_breakable :: text\unicode\libunibreak\mixed_c_utf32_t_c_utf32_t_c_lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b\char1_char2_lang_to_int
-        set_graphemebreaks_utf16 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22_a67ef8121ff1\s_len_lang_brks_to_void
-        set_graphemebreaks_utf32 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1_e64b2be08c1c\s_len_lang_brks_to_void
-        set_graphemebreaks_utf8 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be_s_ac8144ae0506\s_len_lang_brks_to_void
-        set_linebreaks_utf16 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22_a67ef8121ff1\s_len_lang_brks_to_void
-        set_linebreaks_utf16_per_code_point :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22_a67ef8121ff1\s_len_lang_brks_to_size_t
-        set_linebreaks_utf32 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1_e64b2be08c1c\s_len_lang_brks_to_void
-        set_linebreaks_utf8 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be_s_ac8144ae0506\s_len_lang_brks_to_void
-        set_linebreaks_utf8_per_code_point :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be_s_ac8144ae0506\s_len_lang_brks_to_size_t
-        set_wordbreaks_utf16 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22_a67ef8121ff1\s_len_lang_brks_to_void
-        set_wordbreaks_utf32 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1_e64b2be08c1c\s_len_lang_brks_to_void
-        set_wordbreaks_utf8 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be_s_ac8144ae0506\s_len_lang_brks_to_void
-        ub_bsearch :: text\unicode\libunibreak\mixed_c_utf32_t_c_lmx_text_hash_extra_libunibreak_readonly_void_006131a662_size_t_size_t\ch_ptr_count_size_to_c_lmx_text_hash_extra_libunibreak_readonly_void_c52f63f51a
-        ub_get_next_char_utf16 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_void_006131a662_size_t_ref_size_t\sv_len_ip_to_c_utf32_t
-        ub_get_next_char_utf32 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_void_006131a662_size_t_ref_size_t\sv_len_ip_to_c_utf32_t
-        ub_get_next_char_utf8 :: text\unicode\libunibreak\mixed_c_lmx_text_hash_extra_libunibreak_readonly_void_006131a662_size_t_ref_size_t\sv_len_ip_to_c_utf32_t
+        is_line_breakable :: text\unicode\libunibreak\mixed_utf32_t_utf32_t_const_char_ptr\char1_char2_lang_to_int
+        set_graphemebreaks_utf16 :: text\unicode\libunibreak\mixed_ref_const_utf16_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_graphemebreaks_utf32 :: text\unicode\libunibreak\mixed_ref_const_utf32_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_graphemebreaks_utf8 :: text\unicode\libunibreak\mixed_ref_const_utf8_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_linebreaks_utf16 :: text\unicode\libunibreak\mixed_ref_const_utf16_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_linebreaks_utf16_per_code_point :: text\unicode\libunibreak\mixed_ref_const_utf16_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_size_t
+        set_linebreaks_utf32 :: text\unicode\libunibreak\mixed_ref_const_utf32_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_linebreaks_utf8 :: text\unicode\libunibreak\mixed_ref_const_utf8_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_linebreaks_utf8_per_code_point :: text\unicode\libunibreak\mixed_ref_const_utf8_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_size_t
+        set_wordbreaks_utf16 :: text\unicode\libunibreak\mixed_ref_const_utf16_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_wordbreaks_utf32 :: text\unicode\libunibreak\mixed_ref_const_utf32_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        set_wordbreaks_utf8 :: text\unicode\libunibreak\mixed_ref_const_utf8_t_size_t_const_char_ptr_ref_char\s_len_lang_brks_to_void
+        ub_bsearch :: text\unicode\libunibreak\mixed_utf32_t_const_void_ptr_size_t_size_t\ch_ptr_count_size_to_const_void_ptr
+        ub_get_next_char_utf16 :: text\unicode\libunibreak\mixed_const_void_ptr_size_t_ref_size_t\sv_len_ip_to_utf32_t
+        ub_get_next_char_utf32 :: text\unicode\libunibreak\mixed_const_void_ptr_size_t_ref_size_t\sv_len_ip_to_utf32_t
+        ub_get_next_char_utf8 :: text\unicode\libunibreak\mixed_const_void_ptr_size_t_ref_size_t\sv_len_ip_to_utf32_t
     Callbacks:
         get_next_char_t :: C99SignatureData_text_hash_extra_libunibreak\d_3a6aa0a38251a1768253
 

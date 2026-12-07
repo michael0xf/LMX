@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.MsfGifState` | — |
+| `handle` | `@MsfGifState` | — |
 | `width` | `int` | Image width in pixels. |
 | `height` | `int` | Image height in pixels. |
+
+**LMX result type:** `int`.
 
 ```c
 int msf_gif_begin ( MsfGifState * handle , int width , int height )
@@ -23,7 +25,7 @@ int msf_gif_begin ( MsfGifState * handle , int width , int height )
 
 **Result:** Non-zero on success, 0 on error.
 
-**Call shape [`msf_gif_begin`](../image.lm2#L64647):**
+**Call shape [`msf_gif_begin`](../image.lm2#L73087):**
 
 ```lm2
 image\msf_gif\msf_gif_begin(input_handle input_width input_height)
@@ -41,11 +43,13 @@ Source: [msf_gif.h:114](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.MsfGifState` | — |
+| `handle` | `@MsfGifState` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `func` | `c.MsfGifFileWriteFunc` | — |
+| `func` | `MsfGifFileWriteFunc` | — |
 | `filePointer` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int msf_gif_begin_to_file ( MsfGifState * handle , int width , int height , MsfGifFileWriteFunc func , void * filePointer )
@@ -55,7 +59,7 @@ TO-FILE FUNCTIONS These functions are equivalent to the ones above, but they wri
 
 **Native result:** `int`.
 
-**Call shape [`msf_gif_begin_to_file`](../image.lm2#L64669):**
+**Call shape [`msf_gif_begin_to_file`](../image.lm2#L73109):**
 
 ```lm2
 image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
@@ -73,7 +77,9 @@ Source: [msf_gif.h:162](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.MsfGifState` | — |
+| `handle` | `@MsfGifState` | — |
+
+**LMX result type:** `MsfGifResult`.
 
 ```c
 MsfGifResult msf_gif_end ( MsfGifState * handle )
@@ -82,7 +88,7 @@ MsfGifResult msf_gif_end ( MsfGifState * handle )
 **Result:** A block of memory containing the gif file data, or NULL on error.
 You are responsible for freeing this via `msf_gif_free()`.
 
-**Call shape [`msf_gif_end`](../image.lm2#L64718):**
+**Call shape [`msf_gif_end`](../image.lm2#L73158):**
 
 ```lm2
 image\msf_gif\msf_gif_end(input_handle)
@@ -100,7 +106,9 @@ Source: [msf_gif.h:140](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.MsfGifState` | — |
+| `handle` | `@MsfGifState` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int msf_gif_end_to_file ( MsfGifState * handle )
@@ -108,7 +116,7 @@ int msf_gif_end_to_file ( MsfGifState * handle )
 
 **Native result:** `int`.
 
-**Call shape [`msf_gif_end_to_file`](../image.lm2#L64727):**
+**Call shape [`msf_gif_end_to_file`](../image.lm2#L73167):**
 
 ```lm2
 image\msf_gif\msf_gif_end_to_file(input_handle)
@@ -128,11 +136,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.MsfGifState` | — |
-| `pixelData` | `@c.uint8_t` | Pointer to raw framebuffer data. Rows must be contiguous in memory, in RGBA8 format (or BGRA8 if you have set `msf_gif_bgra_flag = true`). Note: This function does NOT free `pixelData`. You must free it yourself afterwards. |
+| `handle` | `@MsfGifState` | — |
+| `pixelData` | `@uint8_t` | Pointer to raw framebuffer data. Rows must be contiguous in memory, in RGBA8 format (or BGRA8 if you have set `msf_gif_bgra_flag = true`). Note: This function does NOT free `pixelData`. You must free it yourself afterwards. |
 | `centiSecondsPerFrame` | `int` | How many hundredths of a second this frame should be displayed for. Note: This being specified in centiseconds is a limitation of the GIF format. |
 | `quality` | `int` | This parameter limits the maximum color accuracy for quantization. Actual color accuracy varies dynamically based on how many colors are used in the frame. `quality` is clamped between 1 and 16. The recommended default is 16. Lowering this value can result in smaller gifs and slightly faster exports, but the resulting gifs may look noticeably worse with a more extreme dither pattern. |
 | `pitchInBytes` | `int` | The number of bytes from the beginning of one row of pixels to the beginning of the next. If zero, the rows will be assumed to be contiguous (equivalent to `width * 4`). If negative, the rows will be reversed, thus flipping the image vertically. Regardless, `pixelData` should always point to the *first* row in memory, not the last. |
+
+**LMX result type:** `int`.
 
 ```c
 int msf_gif_frame ( MsfGifState * handle , uint8_t * pixelData , int centiSecondsPerFrame , int quality , int pitchInBytes )
@@ -140,7 +150,7 @@ int msf_gif_frame ( MsfGifState * handle , uint8_t * pixelData , int centiSecond
 
 **Result:** Non-zero on success, 0 on error.
 
-**Call shape [`msf_gif_frame`](../image.lm2#L64697):**
+**Call shape [`msf_gif_frame`](../image.lm2#L73137):**
 
 ```lm2
 image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
@@ -158,11 +168,13 @@ Source: [msf_gif.h:121](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.MsfGifState` | — |
-| `pixelData` | `@c.uint8_t` | — |
+| `handle` | `@MsfGifState` | — |
+| `pixelData` | `@uint8_t` | — |
 | `centiSecondsPerFrame` | `int` | — |
 | `quality` | `int` | — |
 | `pitchInBytes` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int msf_gif_frame_to_file ( MsfGifState * handle , uint8_t * pixelData , int centiSecondsPerFrame , int quality , int pitchInBytes )
@@ -170,7 +182,7 @@ int msf_gif_frame_to_file ( MsfGifState * handle , uint8_t * pixelData , int cen
 
 **Native result:** `int`.
 
-**Call shape [`msf_gif_frame_to_file`](../image.lm2#L64706):**
+**Call shape [`msf_gif_frame_to_file`](../image.lm2#L73146):**
 
 ```lm2
 image\msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
@@ -190,7 +202,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `c.MsfGifResult` | The MsfGifResult struct, verbatim as it was returned from `msf_gif_end()`. |
+| `result` | `MsfGifResult` | The MsfGifResult struct, verbatim as it was returned from `msf_gif_end()`. |
 
 ```c
 void msf_gif_free ( MsfGifResult result )
@@ -198,7 +210,7 @@ void msf_gif_free ( MsfGifResult result )
 
 **Native result:** `void`.
 
-**Call shape [`msf_gif_free`](../image.lm2#L64632):**
+**Call shape [`msf_gif_free`](../image.lm2#L73062):**
 
 ```lm2
 image\msf_gif\msf_gif_free(input_result)

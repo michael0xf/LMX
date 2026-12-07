@@ -32,11 +32,11 @@
 | `encoded`, `parity` | `encoded` получает кодовый блок, `parity` — проверочные байты Reed–Solomon. `encode_len` свёрточного кодера возвращает биты; ёмкость `encoded` в байтах округляют вверх. |
 | `x` | Слово для `parity`: результат 1 при нечётном числе единичных битов, иначе 0. |
 
-- [`code\channel\correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L244)
+- [`code\channel\correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L276)
 
   correct_convolutional_encode использует данный instance conv для кодирования блока данных и записи его в закодированный. Длина закодированного значения должна быть достаточно длинной, чтобы вместить результирующую закодированную длину, которую можно вычислить, вызвав correct_convolutional_encode_len. Однако эту длину сначала следует преобразовать в byte, поскольку эта function возвращает длину в bit.
 
-  **Форма вызова [`correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L244):**
+  **Форма вызова [`correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L276):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
@@ -48,11 +48,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_128e6e0a854da17b).
 
-- [`code\channel\correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L278)
+- [`code\channel\correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L310)
 
   correct_convolutional_encode_len возвращает количество *bit* в msg_len заданного размера в *byte*. Чтобы преобразовать полученную длину в byte, сохраните результат длины по модулю 8. Если оно не равно нулю, то длина в byte равна длине/8 + 1. . Если оно равно нулю, то длина равна просто длине/8.
 
-  **Форма вызова [`correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L278):**
+  **Форма вызова [`correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L310):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
@@ -64,9 +64,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_7417b0b7eb49a01f).
 
-- [`code\channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L325)
+- [`code\channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L341)
 
-  **Форма вызова [`correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L325):**
+  **Форма вызова [`correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L341):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
@@ -78,9 +78,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_dac08bc78825b8dd).
 
-- [`code\channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L337)
+- [`code\channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L369)
 
-  **Форма вызова [`correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L337):**
+  **Форма вызова [`correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L369):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
@@ -92,11 +92,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_35a518dcb32ca340).
 
-- [`code\channel\correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L373)
+- [`code\channel\correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L429)
 
   correct_reed_solomon_encode использует instance rs для кодирования информации о четности в блок данных. msg_length не должен превышать размер payload для одного блока, например не более 223 для (255, 223) code. Более короткие блоки будут закодированы с виртуальным заполнением, где дополнение не создается.
 
-  **Форма вызова [`correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L373):**
+  **Форма вызова [`correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L429):**
 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
@@ -108,9 +108,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_320400d09ffa620f).
 
-- [`code\channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L86)
+- [`code\channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L118)
 
-  **Форма вызова [`encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L86):**
+  **Форма вызова [`encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L118):**
 
   ```lm2
   code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
@@ -122,7 +122,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_8dc624226f7b146c).
 
-- [`code\channel\parity`](../../docs/core_catalog/bindings/code.lm2#L503)
+- [`code\channel\parity`](../../docs/core_catalog/bindings/code.lm2#L553)
 
   Разное другое
 
@@ -134,7 +134,7 @@
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 1. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`parity`](../../docs/core_catalog/bindings/code.lm2#L503):**
+  **Форма вызова [`parity`](../../docs/core_catalog/bindings/code.lm2#L553):**
 
   ```lm2
   code\channel\libcorrect\parity(input_x)
@@ -154,7 +154,7 @@
 ```lm2
 Examples:
     usage:
-        unsigned: x 7
+        uint: x 7
         return: int
         run:
             return: code\channel\parity(x)
@@ -168,7 +168,7 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 Проверка ожидает нативный результат: `1`.
 
-[Пример LMX](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L41) · [Проверка LMX](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L53)
+[Пример LMX](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L54)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -193,11 +193,11 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 В soft-варианте `encoded` содержит оценки 0…255: 0 обозначает бит 0, 255 — бит 1, 128 — стирание. Декодеры `correct_*` возвращают число записанных байтов либо −1 при ошибке. Обёртка `decode_rs_char` в libcorrect возвращает `void` и записывает восстановленные данные в начало `block`. Целостность восстановленного сообщения проверяют отдельно.
 
-- [`code\channel\correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L226)
+- [`code\channel\correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L258)
 
   correct_convolutional_decode использует данный instance conv для декодирования блока, закодированного correct_convolutional_encode. Этот вызов может справиться с повреждением некоторых bit. Однако эта function не может обнаружить, если повреждено слишком много bit, и все равно запишет сообщение, даже если оно не будет восстановлено правильно. Пользователь должен выполнить контрольные суммы или CRC, чтобы гарантировать целостность декодированного сообщения.
 
-  **Форма вызова [`correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L226):**
+  **Форма вызова [`correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L258):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -209,11 +209,11 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_993620d9b9309b06).
 
-- [`code\channel\correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L263)
+- [`code\channel\correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L295)
 
   correct_convolutional_decode_soft использует данный instance conv для декодирования блока, закодированного correct_convolutional_encode, а затем модулированного/демодулированного в битовые символы 8. Эта function ожидает, что 1 сопоставлен с 255, а 0 — с 0. Стертый символ должен быть установлен на 128. Декодированное сообщение может содержать ошибки.
 
-  **Форма вызова [`correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L263):**
+  **Форма вызова [`correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L295):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -225,9 +225,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_0798ab870cb95668).
 
-- [`code\channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L310)
+- [`code\channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L326)
 
-  **Форма вызова [`correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L310):**
+  **Форма вызова [`correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L326):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -239,9 +239,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_62ba1c366a2693ac).
 
-- [`code\channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L294)
+- [`code\channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L357)
 
-  **Форма вызова [`correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L294):**
+  **Форма вызова [`correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L357):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -253,11 +253,11 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_6c101c1e93ca8fc8).
 
-- [`code\channel\correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L355)
+- [`code\channel\correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L411)
 
   correct_reed_solomon_decode использует instance rs для декодирования payload из блока, содержащего byte payload и четности. Эта function может восстановиться, несмотря на повреждение некоторых byte.
 
-  **Форма вызова [`correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L355):**
+  **Форма вызова [`correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L411):**
 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
@@ -269,11 +269,11 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_bb61b7190aef74af).
 
-- [`code\channel\correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L397)
+- [`code\channel\correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L393)
 
   correct_reed_solomon_decode_with_erasures использует instance rs для декодирования payload из блока, содержащего byte payload и четности. Кроме того, пользователь может предоставить index byte, которые предположительно повреждены. Эта информация об удалении обычно предоставляется демодулирующим или приемным устройством. Эта function может восстанавливаться с некоторыми дополнительными ошибками помимо стираний.
 
-  **Форма вызова [`correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L397):**
+  **Форма вызова [`correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L393):**
 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
@@ -285,9 +285,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_4e1e5b57421ba93e).
 
-- [`code\channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L136)
+- [`code\channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L198)
 
-  **Форма вызова [`decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L136):**
+  **Форма вызова [`decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L198):**
 
   ```lm2
   code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
@@ -315,9 +315,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 | `decoded`, `n_decoded_bits` | Выходные восстановленные байты и требуемое число декодированных битов. |
 | `_mystery` | Параметр совместимости интерфейса `chainback`; эта обёртка его игнорирует, передавайте 0. |
 
-- [`code\channel\chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L152)
+- [`code\channel\chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L214)
 
-  **Форма вызова [`chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L152):**
+  **Форма вызова [`chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L214):**
 
   ```lm2
   code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -329,9 +329,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_9c69bf27d8d6e854).
 
-- [`code\channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L160)
+- [`code\channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L222)
 
-  **Форма вызова [`chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L160):**
+  **Форма вызова [`chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L222):**
 
   ```lm2
   code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -343,9 +343,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_56e18e9879de279c).
 
-- [`code\channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L168)
+- [`code\channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L230)
 
-  **Форма вызова [`chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L168):**
+  **Форма вызова [`chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L230):**
 
   ```lm2
   code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -357,9 +357,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_973feced513ef94f).
 
-- [`code\channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L176)
+- [`code\channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L238)
 
-  **Форма вызова [`chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L176):**
+  **Форма вызова [`chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L238):**
 
   ```lm2
   code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -371,9 +371,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_33f36c148b5822b4).
 
-- [`code\channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L446)
+- [`code\channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L496)
 
-  **Форма вызова [`delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L446):**
+  **Форма вызова [`delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L496):**
 
   ```lm2
   code\channel\libcorrect\delete_viterbi27(input_vit)
@@ -385,9 +385,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_6f40a0da46ff3025).
 
-- [`code\channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L451)
+- [`code\channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L501)
 
-  **Форма вызова [`delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L451):**
+  **Форма вызова [`delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L501):**
 
   ```lm2
   code\channel\libcorrect\delete_viterbi29(input_vit)
@@ -399,9 +399,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_f0bd3dfb5c9cf168).
 
-- [`code\channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L456)
+- [`code\channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L506)
 
-  **Форма вызова [`delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L456):**
+  **Форма вызова [`delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L506):**
 
   ```lm2
   code\channel\libcorrect\delete_viterbi39(input_vit)
@@ -413,9 +413,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_ed6311cb1c6231d6).
 
-- [`code\channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L461)
+- [`code\channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L511)
 
-  **Форма вызова [`delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L461):**
+  **Форма вызова [`delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L511):**
 
   ```lm2
   code\channel\libcorrect\delete_viterbi615(input_vit)
@@ -427,9 +427,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_825b0d1b5f0746b8).
 
-- [`code\channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L100)
+- [`code\channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L162)
 
-  **Форма вызова [`update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L100):**
+  **Форма вызова [`update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L162):**
 
   ```lm2
   code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -441,9 +441,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_06465746ed8393b4).
 
-- [`code\channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L107)
+- [`code\channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L169)
 
-  **Форма вызова [`update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L107):**
+  **Форма вызова [`update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L169):**
 
   ```lm2
   code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -455,9 +455,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_08298eab287c426a).
 
-- [`code\channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L114)
+- [`code\channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L176)
 
-  **Форма вызова [`update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L114):**
+  **Форма вызова [`update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L176):**
 
   ```lm2
   code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -469,9 +469,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_bfc2c1072983a795).
 
-- [`code\channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L121)
+- [`code\channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L183)
 
-  **Форма вызова [`update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L121):**
+  **Форма вызова [`update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L183):**
 
   ```lm2
   code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -494,11 +494,11 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 | `symbol_size`, `pad` | `init_rs_char` получает `symbol_size` = 8; `pad` сокращает блок с 255 до 255 − `pad` байтов. |
 | `num_decoded_bits`, `vit`, `_mystery` | `create_viterbi` получает ёмкость декодируемого сообщения в битах. `init_viterbi` сбрасывает состояние `vit`; `_mystery` — совместимый параметр интерфейса, его передают как 0. |
 
-- [`code\channel\create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L16)
+- [`code\channel\create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L66)
 
   Сверточные method
 
-  **Форма вызова [`create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L16):**
+  **Форма вызова [`create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L66):**
 
   ```lm2
   code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
@@ -510,11 +510,11 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_054767d4a3f7c150).
 
-- [`code\channel\create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L22)
+- [`code\channel\create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L72)
 
   Курс 1/2, k = 9
 
-  **Форма вызова [`create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L22):**
+  **Форма вызова [`create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L72):**
 
   ```lm2
   code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
@@ -526,11 +526,11 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_5c6d0b1cc6364c3d).
 
-- [`code\channel\create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L28)
+- [`code\channel\create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L78)
 
   Курс 1/3, k = 9
 
-  **Форма вызова [`create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L28):**
+  **Форма вызова [`create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L78):**
 
   ```lm2
   code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
@@ -542,11 +542,11 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_90329349fc535a03).
 
-- [`code\channel\create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L34)
+- [`code\channel\create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L84)
 
   Курс 1/6, k = 15
 
-  **Форма вызова [`create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L34):**
+  **Форма вызова [`create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L84):**
 
   ```lm2
   code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
@@ -558,11 +558,11 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_5919f728de22d7df).
 
-- [`code\channel\init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L73)
+- [`code\channel\init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L105)
 
   Рид-Соломон
 
-  **Форма вызова [`init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L73):**
+  **Форма вызова [`init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L105):**
 
   ```lm2
   code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
@@ -574,9 +574,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_2368c531b6f44f28).
 
-- [`code\channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L188)
+- [`code\channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L130)
 
-  **Форма вызова [`init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L188):**
+  **Форма вызова [`init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L130):**
 
   ```lm2
   code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
@@ -588,9 +588,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_e62b8c064b548fa2).
 
-- [`code\channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L194)
+- [`code\channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L136)
 
-  **Форма вызова [`init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L194):**
+  **Форма вызова [`init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L136):**
 
   ```lm2
   code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
@@ -602,9 +602,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_0923d6291774812a).
 
-- [`code\channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L200)
+- [`code\channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L142)
 
-  **Форма вызова [`init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L200):**
+  **Форма вызова [`init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L142):**
 
   ```lm2
   code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
@@ -616,9 +616,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_8b8212a2a0056eef).
 
-- [`code\channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L206)
+- [`code\channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L148)
 
-  **Форма вызова [`init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L206):**
+  **Форма вызова [`init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L148):**
 
   ```lm2
   code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
@@ -630,11 +630,11 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_2ea9799492b5ed67).
 
-- [`code\channel\correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L414)
+- [`code\channel\correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L446)
 
   correct_convolutional_create выделяет и инициализирует кодер/декодер для сверточного кода с заданными parameter. Эта function ожидает, что поли будет содержать элементы inv_rate. Например, чтобы создать конв. instance кода со скоростью 1/2, order 7 и полиномами 0161, 0127, call correct_convolutional_create(2, 7, []correct_convolutional_polynomial_t{0161, 0127});
 
-  **Форма вызова [`correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L414):**
+  **Форма вызова [`correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L446):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
@@ -646,11 +646,11 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_474805c5f9d651f6).
 
-- [`code\channel\correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L429)
+- [`code\channel\correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L461)
 
   SSE версии сверточного кодера/декодера libcorrect. Эти instance не следует использовать с function, отличными от sse, а instance, отличные от sse, не следует использовать с function sse.
 
-  **Форма вызова [`correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L429):**
+  **Форма вызова [`correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L461):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
@@ -662,11 +662,11 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_3679d2f31b1c9741).
 
-- [`code\channel\correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L52)
+- [`code\channel\correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L479)
 
   correct_reed_solomon_create выделяет и инициализирует кодер/декодер для данного кода коррекции ошибок Рида-Соломона. Размер блока должен составлять 255 byte с 8-битовыми символами.
 
-  **Форма вызова [`correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L52):**
+  **Форма вызова [`correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L479):**
 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
@@ -684,9 +684,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 `conv` или `rs` — объект, созданный соответствующей create/init-функцией. Destroy/free освобождает его; дальнейшие обращения используют новый объект.
 
-- [`code\channel\free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L438)
+- [`code\channel\free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L488)
 
-  **Форма вызова [`free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L438):**
+  **Форма вызова [`free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L488):**
 
   ```lm2
   code\channel\libcorrect\free_rs_char(input_rs)
@@ -698,11 +698,11 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_79473fa948ada8b0).
 
-- [`code\channel\correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L472)
+- [`code\channel\correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L522)
 
   correct_convolutional_destroy освобождает все ресурсы, связанные с конв. Этот pointer не следует использовать для дальнейших вызовов после вызова уничтожения.
 
-  **Форма вызова [`correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L472):**
+  **Форма вызова [`correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L522):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_destroy(input_conv)
@@ -714,9 +714,9 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_b1249244e2976ccc).
 
-- [`code\channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L481)
+- [`code\channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L531)
 
-  **Форма вызова [`correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L481):**
+  **Форма вызова [`correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L531):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
@@ -728,11 +728,11 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_055b0252dade3088).
 
-- [`code\channel\correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L492)
+- [`code\channel\correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L542)
 
   correct_reed_solomon_destroy освобождает ресурсы, связанные с rs. Этот pointer не следует использовать ни для каких function после этого вызова.
 
-  **Форма вызова [`correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L492):**
+  **Форма вызова [`correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L542):**
 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)

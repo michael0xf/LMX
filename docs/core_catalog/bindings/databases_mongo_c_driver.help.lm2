@@ -4,6 +4,7 @@ C99Help_databases_mongo_c_driver:
     []char: component "databases:mongo_c_driver"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/databases_mongo_c_driver.lmx"
     []char: methodGuide "help/databases_mongo_c_driver.md#method-capi_198a741c0cd2d423"
     Brief:

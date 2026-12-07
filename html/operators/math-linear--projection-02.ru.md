@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L7752) | Векторы, матрицы, кватернионы и преобразования для графики. |
+| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L8980) | Векторы, матрицы, кватернионы и преобразования для графики. |
 
 <a id="purpose-projection"></a>
 ## Камеры и проекции
@@ -28,13 +28,13 @@
 | `eye`, `center` | Положение камеры и точка, на которую она смотрит: два вектора из трёх координат. |
 | `dir`, `up` | Направление взгляда вместо целевой точки и направление вверх. |
 
-- [`math\linear\glms_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13850)
+- [`math\linear\glms_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L28049)
 
   настройте матрицу вида с левой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13850):**
+  **Форма вызова [`glms_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L28049):**
 
   ```lm2
   math\linear\cglm\glms_look_anyup_lh_zo(input_eye input_dir)
@@ -46,13 +46,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_09740d3b64c3e7a9).
 
-- [`math\linear\glms_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13858)
+- [`math\linear\glms_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L28057)
 
   настройте матрицу вида с правой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13858):**
+  **Форма вызова [`glms_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L28057):**
 
   ```lm2
   math\linear\cglm\glms_look_anyup_rh_no(input_eye input_dir)
@@ -64,13 +64,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7b8d3e73eaa63d79).
 
-- [`math\linear\glms_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13866)
+- [`math\linear\glms_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L28065)
 
   настройте матрицу вида с правой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13866):**
+  **Форма вызова [`glms_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L28065):**
 
   ```lm2
   math\linear\cglm\glms_look_anyup_rh_zo(input_eye input_dir)
@@ -82,13 +82,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0ffe9a17e279dc06).
 
-- [`math\linear\glms_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13890)
+- [`math\linear\glms_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L28089)
 
   настройте матрицу вида с левой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13890):**
+  **Форма вызова [`glms_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L28089):**
 
   ```lm2
   math\linear\cglm\glms_look_lh_no(input_eye input_dir input_up)
@@ -100,13 +100,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9a8bc0b2cb215c6a).
 
-- [`math\linear\glms_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13899)
+- [`math\linear\glms_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L28098)
 
   настройте матрицу вида с левой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13899):**
+  **Форма вызова [`glms_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L28098):**
 
   ```lm2
   math\linear\cglm\glms_look_lh_zo(input_eye input_dir input_up)
@@ -118,13 +118,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6af50cad745f7032).
 
-- [`math\linear\glms_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13908)
+- [`math\linear\glms_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L28107)
 
   настройте матрицу вида с правой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13908):**
+  **Форма вызова [`glms_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L28107):**
 
   ```lm2
   math\linear\cglm\glms_look_rh_no(input_eye input_dir input_up)
@@ -136,13 +136,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_40a0b0707f7dac41).
 
-- [`math\linear\glms_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13917)
+- [`math\linear\glms_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L28116)
 
   настройте матрицу вида с правой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13917):**
+  **Форма вызова [`glms_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L28116):**
 
   ```lm2
   math\linear\cglm\glms_look_rh_zo(input_eye input_dir input_up)
@@ -154,13 +154,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cbf4a7a5724b4678).
 
-- [`math\linear\glms_lookat`](../../docs/core_catalog/bindings/math.lm2#L13785)
+- [`math\linear\glms_lookat`](../../docs/core_catalog/bindings/math.lm2#L27984)
 
   настроить матрицу просмотра
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_lookat`](../../docs/core_catalog/bindings/math.lm2#L13785):**
+  **Форма вызова [`glms_lookat`](../../docs/core_catalog/bindings/math.lm2#L27984):**
 
   ```lm2
   math\linear\cglm\glms_lookat(input_eye input_center input_up)
@@ -172,13 +172,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_43f0acc7e99bbd3a).
 
-- [`math\linear\glms_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13794)
+- [`math\linear\glms_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27993)
 
   настройте матрицу вида с левой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13794):**
+  **Форма вызова [`glms_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27993):**
 
   ```lm2
   math\linear\cglm\glms_lookat_lh_no(input_eye input_center input_up)
@@ -190,13 +190,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0370c64d648e127b).
 
-- [`math\linear\glms_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13803)
+- [`math\linear\glms_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L28002)
 
   настройте матрицу вида с левой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13803):**
+  **Форма вызова [`glms_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L28002):**
 
   ```lm2
   math\linear\cglm\glms_lookat_lh_zo(input_eye input_center input_up)
@@ -208,13 +208,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a217275c227707ac).
 
-- [`math\linear\glms_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13812)
+- [`math\linear\glms_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L28011)
 
   настройте матрицу вида с правой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13812):**
+  **Форма вызова [`glms_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L28011):**
 
   ```lm2
   math\linear\cglm\glms_lookat_rh_no(input_eye input_center input_up)
@@ -226,13 +226,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9412f11cb0b87e89).
 
-- [`math\linear\glms_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13821)
+- [`math\linear\glms_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L28020)
 
   настройте матрицу вида с правой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13821):**
+  **Форма вызова [`glms_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L28020):**
 
   ```lm2
   math\linear\cglm\glms_lookat_rh_zo(input_eye input_center input_up)
@@ -253,13 +253,13 @@
 | `aspect` | Вертикальный угол обзора в радианах и отношение ширины к высоте. |
 | `box`, `padding`, `size` | `box` содержит минимальный и максимальный углы AABB; `padding` расширяет границы. `size` задаёт размер объёма в формах `_default_s`. |
 
-- [`math\linear\glms_ortho`](../../docs/core_catalog/bindings/math.lm2#L16138)
+- [`math\linear\glms_ortho`](../../docs/core_catalog/bindings/math.lm2#L9626)
 
   настроить матрицу ортогональной проекции
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho`](../../docs/core_catalog/bindings/math.lm2#L16138):**
+  **Форма вызова [`glms_ortho`](../../docs/core_catalog/bindings/math.lm2#L9626):**
 
   ```lm2
   math\linear\cglm\glms_ortho(input_left input_right input_bottom input_top input_nearZ input_farZ)
@@ -271,13 +271,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f1140c4b5192df8f).
 
-- [`math\linear\glms_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L10081)
+- [`math\linear\glms_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L28450)
 
   настроить матрицу ортогональной проекции, используя ограничивающую рамку
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L10081):**
+  **Форма вызова [`glms_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L28450):**
 
   ```lm2
   math\linear\cglm\glms_ortho_aabb(input_box)
@@ -289,13 +289,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cb08f8681bfadbe0).
 
-- [`math\linear\glms_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L10089)
+- [`math\linear\glms_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L28458)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L10089):**
+  **Форма вызова [`glms_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L28458):**
 
   ```lm2
   math\linear\cglm\glms_ortho_aabb_lh_no(input_box)
@@ -307,13 +307,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_09697bbe411254c5).
 
-- [`math\linear\glms_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L10097)
+- [`math\linear\glms_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L28466)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L10097):**
+  **Форма вызова [`glms_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L28466):**
 
   ```lm2
   math\linear\cglm\glms_ortho_aabb_lh_zo(input_box)
@@ -325,13 +325,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_10aa8b6f459b1a4e).
 
-- [`math\linear\glms_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L18854)
+- [`math\linear\glms_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L22875)
 
   настроить матрицу ортогональной проекции, используя ограничивающую рамку
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L18854):**
+  **Форма вызова [`glms_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L22875):**
 
   ```lm2
   math\linear\cglm\glms_ortho_aabb_p(input_box input_padding)
@@ -343,13 +343,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ec946bf0b253f641).
 
-- [`math\linear\glms_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18863)
+- [`math\linear\glms_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22884)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18863):**
+  **Форма вызова [`glms_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22884):**
 
   ```lm2
   math\linear\cglm\glms_ortho_aabb_p_lh_no(input_box input_padding)
@@ -361,13 +361,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cd9958621b510a50).
 
-- [`math\linear\glms_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18872)
+- [`math\linear\glms_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22893)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18872):**
+  **Форма вызова [`glms_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22893):**
 
   ```lm2
   math\linear\cglm\glms_ortho_aabb_p_lh_zo(input_box input_padding)
@@ -379,13 +379,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2cc4bbab08e89593).
 
-- [`math\linear\glms_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18881)
+- [`math\linear\glms_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22902)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18881):**
+  **Форма вызова [`glms_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22902):**
 
   ```lm2
   math\linear\cglm\glms_ortho_aabb_p_rh_no(input_box input_padding)
@@ -397,13 +397,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f8241b7afb8de84a).
 
-- [`math\linear\glms_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18890)
+- [`math\linear\glms_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22911)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18890):**
+  **Форма вызова [`glms_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22911):**
 
   ```lm2
   math\linear\cglm\glms_ortho_aabb_p_rh_zo(input_box input_padding)
@@ -415,13 +415,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_029490eed82abf94).
 
-- [`math\linear\glms_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L18898)
+- [`math\linear\glms_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L22919)
 
   настроить матрицу ортогональной проекции, используя ограничивающую рамку
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L18898):**
+  **Форма вызова [`glms_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L22919):**
 
   ```lm2
   math\linear\cglm\glms_ortho_aabb_pz(input_box input_padding)
@@ -433,13 +433,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bf0825ce942ed326).
 
-- [`math\linear\glms_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18907)
+- [`math\linear\glms_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22928)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18907):**
+  **Форма вызова [`glms_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22928):**
 
   ```lm2
   math\linear\cglm\glms_ortho_aabb_pz_lh_no(input_box input_padding)
@@ -451,13 +451,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b2d8ac2724d762ce).
 
-- [`math\linear\glms_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18916)
+- [`math\linear\glms_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22937)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18916):**
+  **Форма вызова [`glms_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22937):**
 
   ```lm2
   math\linear\cglm\glms_ortho_aabb_pz_lh_zo(input_box input_padding)
@@ -469,13 +469,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fc4ede751d3b5e3d).
 
-- [`math\linear\glms_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18925)
+- [`math\linear\glms_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22946)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18925):**
+  **Форма вызова [`glms_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22946):**
 
   ```lm2
   math\linear\cglm\glms_ortho_aabb_pz_rh_no(input_box input_padding)
@@ -487,13 +487,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b0c9cab8557f9e3f).
 
-- [`math\linear\glms_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18934)
+- [`math\linear\glms_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22955)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18934):**
+  **Форма вызова [`glms_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22955):**
 
   ```lm2
   math\linear\cglm\glms_ortho_aabb_pz_rh_zo(input_box input_padding)
@@ -505,13 +505,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a8d5eac1a464db33).
 
-- [`math\linear\glms_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L10105)
+- [`math\linear\glms_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L28474)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L10105):**
+  **Форма вызова [`glms_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L28474):**
 
   ```lm2
   math\linear\cglm\glms_ortho_aabb_rh_no(input_box)
@@ -523,13 +523,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ba57767fe61810ff).
 
-- [`math\linear\glms_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L10113)
+- [`math\linear\glms_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L28482)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L10113):**
+  **Форма вызова [`glms_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L28482):**
 
   ```lm2
   math\linear\cglm\glms_ortho_aabb_rh_zo(input_box)
@@ -541,13 +541,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a08ed77a99e538eb).
 
-- [`math\linear\glms_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L15836)
+- [`math\linear\glms_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L9324)
 
   настроить матрицу ортогональной проекции единицы
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L15836):**
+  **Форма вызова [`glms_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L9324):**
 
   ```lm2
   math\linear\cglm\glms_ortho_default(input_aspect)
@@ -559,13 +559,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_26fb6b9d3dd4f2c6).
 
-- [`math\linear\glms_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L15843)
+- [`math\linear\glms_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9331)
 
   настройте единичную матрицу ортогональной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L15843):**
+  **Форма вызова [`glms_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9331):**
 
   ```lm2
   math\linear\cglm\glms_ortho_default_lh_no(input_aspect)
@@ -577,13 +577,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c0081e6306049c67).
 
-- [`math\linear\glms_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L15850)
+- [`math\linear\glms_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9338)
 
   настройте единичную матрицу ортогональной проекции с левой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L15850):**
+  **Форма вызова [`glms_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9338):**
 
   ```lm2
   math\linear\cglm\glms_ortho_default_lh_zo(input_aspect)
@@ -595,13 +595,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7a1681fcd0fae9fe).
 
-- [`math\linear\glms_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L15857)
+- [`math\linear\glms_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9345)
 
   настройте единичную матрицу ортогональной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L15857):**
+  **Форма вызова [`glms_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9345):**
 
   ```lm2
   math\linear\cglm\glms_ortho_default_rh_no(input_aspect)
@@ -613,13 +613,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_070dc813de3d8a90).
 
-- [`math\linear\glms_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L15864)
+- [`math\linear\glms_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9352)
 
   настройте единичную матрицу ортогональной проекции с правой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L15864):**
+  **Форма вызова [`glms_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9352):**
 
   ```lm2
   math\linear\cglm\glms_ortho_default_rh_zo(input_aspect)
@@ -631,13 +631,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_73362d7bf4721d32).
 
-- [`math\linear\glms_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L15789)
+- [`math\linear\glms_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L9277)
 
   настроить матрицу ортогональной проекции с заданным размером CUBE
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L15789):**
+  **Форма вызова [`glms_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L9277):**
 
   ```lm2
   math\linear\cglm\glms_ortho_default_s(input_aspect input_size)
@@ -649,13 +649,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_23cdee86e89495ed).
 
-- [`math\linear\glms_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L15798)
+- [`math\linear\glms_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9286)
 
   настроить матрицу ортогональной проекции с заданным размером CUBE с левой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L15798):**
+  **Форма вызова [`glms_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9286):**
 
   ```lm2
   math\linear\cglm\glms_ortho_default_s_lh_no(input_aspect input_size)
@@ -667,13 +667,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ab0639acd51f4b73).
 
-- [`math\linear\glms_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L15807)
+- [`math\linear\glms_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9295)
 
   настроить матрицу ортогональной проекции с заданным размером CUBE с левой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L15807):**
+  **Форма вызова [`glms_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9295):**
 
   ```lm2
   math\linear\cglm\glms_ortho_default_s_lh_zo(input_aspect input_size)
@@ -685,13 +685,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9233f7ad1040bbb2).
 
-- [`math\linear\glms_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L15816)
+- [`math\linear\glms_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9304)
 
   настроить матрицу ортогональной проекции с заданным размером CUBE с правой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L15816):**
+  **Форма вызова [`glms_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9304):**
 
   ```lm2
   math\linear\cglm\glms_ortho_default_s_rh_no(input_aspect input_size)
@@ -703,13 +703,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_09061111d44b5cd7).
 
-- [`math\linear\glms_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L15825)
+- [`math\linear\glms_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9313)
 
   настроить матрицу ортогональной проекции с заданным размером CUBE с правой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L15825):**
+  **Форма вызова [`glms_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9313):**
 
   ```lm2
   math\linear\cglm\glms_ortho_default_s_rh_zo(input_aspect input_size)
@@ -721,13 +721,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9a7a5a0f1deca5d8).
 
-- [`math\linear\glms_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L16150)
+- [`math\linear\glms_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9638)
 
   настройте матрицу ортогональной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L16150):**
+  **Форма вызова [`glms_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9638):**
 
   ```lm2
   math\linear\cglm\glms_ortho_lh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
@@ -739,13 +739,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1f1384d8f738880e).
 
-- [`math\linear\glms_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L16162)
+- [`math\linear\glms_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9650)
 
   настройте матрицу ортогональной проекции с левой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L16162):**
+  **Форма вызова [`glms_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9650):**
 
   ```lm2
   math\linear\cglm\glms_ortho_lh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
@@ -757,13 +757,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3bdc9037988ac585).
 
-- [`math\linear\glms_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L16174)
+- [`math\linear\glms_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9662)
 
   настройте матрицу ортогональной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L16174):**
+  **Форма вызова [`glms_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9662):**
 
   ```lm2
   math\linear\cglm\glms_ortho_rh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
@@ -775,13 +775,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6c2cc7df2681f75c).
 
-- [`math\linear\glms_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L16186)
+- [`math\linear\glms_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9674)
 
   настройте матрицу ортогональной проекции с правой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L16186):**
+  **Форма вызова [`glms_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9674):**
 
   ```lm2
   math\linear\cglm\glms_ortho_rh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
@@ -802,11 +802,11 @@
 | `nearZ`, `farZ`, `top`, `bottom`, `left`, `right`, `dest` | Выходные места для расстояний до плоскостей или массива параметров разложения. |
 | `fovy` | Вертикальный угол обзора в радианах при вычислении размеров плоскостей. |
 
-- [`math\linear\glms_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L11244)
+- [`math\linear\glms_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L13516)
 
   возвращает соотношение сторон перспективной проекции
 
-  **Форма вызова [`glms_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L11244):**
+  **Форма вызова [`glms_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L13516):**
 
   ```lm2
   math\linear\cglm\glms_persp_aspect(input_proj)
@@ -818,11 +818,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_727b8556ccba77e2).
 
-- [`math\linear\glms_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L11250)
+- [`math\linear\glms_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13522)
 
   возвращает соотношение сторон перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова [`glms_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L11250):**
+  **Форма вызова [`glms_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13522):**
 
   ```lm2
   math\linear\cglm\glms_persp_aspect_lh_no(input_proj)
@@ -834,11 +834,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f6aed8cb3d6c8503).
 
-- [`math\linear\glms_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L11256)
+- [`math\linear\glms_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13528)
 
   возвращает соотношение сторон перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова [`glms_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L11256):**
+  **Форма вызова [`glms_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13528):**
 
   ```lm2
   math\linear\cglm\glms_persp_aspect_lh_zo(input_proj)
@@ -850,11 +850,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_497775c12ef21b3b).
 
-- [`math\linear\glms_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L11262)
+- [`math\linear\glms_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13534)
 
   возвращает соотношение сторон перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова [`glms_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L11262):**
+  **Форма вызова [`glms_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13534):**
 
   ```lm2
   math\linear\cglm\glms_persp_aspect_rh_no(input_proj)
@@ -866,11 +866,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6b3f3182cb6c3965).
 
-- [`math\linear\glms_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11268)
+- [`math\linear\glms_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13540)
 
   возвращает соотношение сторон перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова [`glms_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11268):**
+  **Форма вызова [`glms_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13540):**
 
   ```lm2
   math\linear\cglm\glms_persp_aspect_rh_zo(input_proj)
@@ -882,11 +882,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_67f587c0f61bbb73).
 
-- [`math\linear\glms_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L21999)
+- [`math\linear\glms_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L19718)
 
   разлагает усеченные значения перспективной проекции.
 
-  **Форма вызова [`glms_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L21999):**
+  **Форма вызова [`glms_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L19718):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
@@ -898,11 +898,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_317f1913f812243e).
 
-- [`math\linear\glms_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L21910)
+- [`math\linear\glms_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L19481)
 
   разлагает далеко значение перспективной проекции.
 
-  **Форма вызова [`glms_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L21910):**
+  **Форма вызова [`glms_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L19481):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_far(input_proj input_farZ)
@@ -914,11 +914,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_146fe14a5465c91a).
 
-- [`math\linear\glms_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21917)
+- [`math\linear\glms_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19488)
 
   разлагает дальнее значение перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова [`glms_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21917):**
+  **Форма вызова [`glms_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19488):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_far_lh_no(input_proj input_farZ)
@@ -930,11 +930,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_da06b228a2e0d2d7).
 
-- [`math\linear\glms_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21924)
+- [`math\linear\glms_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19495)
 
   разлагает дальнее значение перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова [`glms_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21924):**
+  **Форма вызова [`glms_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19495):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_far_lh_zo(input_proj input_farZ)
@@ -946,11 +946,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cf070b929dc97aed).
 
-- [`math\linear\glms_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21931)
+- [`math\linear\glms_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19502)
 
   разлагает дальнее значение перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова [`glms_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21931):**
+  **Форма вызова [`glms_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19502):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_far_rh_no(input_proj input_farZ)
@@ -962,11 +962,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0749a9d7d6e2349d).
 
-- [`math\linear\glms_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21938)
+- [`math\linear\glms_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19509)
 
   разлагает дальнее значение перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова [`glms_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21938):**
+  **Форма вызова [`glms_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19509):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_far_rh_zo(input_proj input_farZ)
@@ -978,11 +978,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d9bc553dc310b7f8).
 
-- [`math\linear\glms_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22012)
+- [`math\linear\glms_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19731)
 
   разлагает усеченные значения перспективной проекции. с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова [`glms_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22012):**
+  **Форма вызова [`glms_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19731):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_lh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
@@ -994,11 +994,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ec3f4c2c19987a43).
 
-- [`math\linear\glms_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22025)
+- [`math\linear\glms_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19744)
 
   разлагает усеченные значения перспективной проекции. с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова [`glms_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22025):**
+  **Форма вызова [`glms_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19744):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_lh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
@@ -1010,11 +1010,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_64c4d849a4684601).
 
-- [`math\linear\glms_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L21949)
+- [`math\linear\glms_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L19520)
 
   разлагается вблизи значения перспективной проекции.
 
-  **Форма вызова [`glms_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L21949):**
+  **Форма вызова [`glms_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L19520):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_near(input_proj input_nearZ)
@@ -1026,11 +1026,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_020e3d1e6c4dd00c).
 
-- [`math\linear\glms_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21956)
+- [`math\linear\glms_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19527)
 
   разлагает близкое значение перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова [`glms_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21956):**
+  **Форма вызова [`glms_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19527):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_near_lh_no(input_proj input_nearZ)
@@ -1042,11 +1042,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_806aeb9f9096b8e5).
 
-- [`math\linear\glms_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21963)
+- [`math\linear\glms_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19534)
 
   разлагает близкое значение перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова [`glms_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21963):**
+  **Форма вызова [`glms_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19534):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_near_lh_zo(input_proj input_nearZ)
@@ -1058,11 +1058,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b94e4323bd0f69b3).
 
-- [`math\linear\glms_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21970)
+- [`math\linear\glms_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19541)
 
   разлагает близкое значение перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова [`glms_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21970):**
+  **Форма вызова [`glms_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19541):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_near_rh_no(input_proj input_nearZ)
@@ -1074,11 +1074,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6668845928c281b8).
 
-- [`math\linear\glms_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21977)
+- [`math\linear\glms_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19548)
 
   разлагает близкое значение перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова [`glms_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21977):**
+  **Форма вызова [`glms_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19548):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_near_rh_zo(input_proj input_nearZ)
@@ -1090,11 +1090,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8fdc9f968f4f83ab).
 
-- [`math\linear\glms_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22038)
+- [`math\linear\glms_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19757)
 
   разлагает усеченные значения перспективной проекции. с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова [`glms_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22038):**
+  **Форма вызова [`glms_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19757):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_rh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
@@ -1106,11 +1106,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a0e4793fb5c81a4d).
 
-- [`math\linear\glms_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22051)
+- [`math\linear\glms_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19770)
 
   разлагает усеченные значения перспективной проекции. с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова [`glms_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22051):**
+  **Форма вызова [`glms_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19770):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_rh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
@@ -1122,11 +1122,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b66635156a996f5c).
 
-- [`math\linear\glms_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L22065)
+- [`math\linear\glms_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L19562)
 
   разлагает левые и правые значения перспективной проекции. x означает ось x (левая/правая ось)
 
-  **Форма вызова [`glms_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L22065):**
+  **Форма вызова [`glms_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L19562):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_x(input_proj input_left input_right)
@@ -1138,11 +1138,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_21b038fe0d96fc2a).
 
-- [`math\linear\glms_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22074)
+- [`math\linear\glms_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19571)
 
   разлагает левые и правые значения перспективной проекции с помощью левой системы координат и пространства отсечения [-1, 1]. x означает ось x (левая/правая ось)
 
-  **Форма вызова [`glms_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22074):**
+  **Форма вызова [`glms_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19571):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_x_lh_no(input_proj input_left input_right)
@@ -1154,11 +1154,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a0363e52d2304e3b).
 
-- [`math\linear\glms_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22083)
+- [`math\linear\glms_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19580)
 
   разлагает левые и правые значения перспективной проекции с помощью левой системы координат и пространства отсечения [0, 1]. x означает ось x (левая/правая ось)
 
-  **Форма вызова [`glms_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22083):**
+  **Форма вызова [`glms_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19580):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_x_lh_zo(input_proj input_left input_right)
@@ -1170,11 +1170,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ac975e19d643be21).
 
-- [`math\linear\glms_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22092)
+- [`math\linear\glms_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19589)
 
   разлагает левые и правые значения перспективной проекции с помощью правой системы координат и пространства отсечения [-1, 1]. x означает ось x (левая/правая ось)
 
-  **Форма вызова [`glms_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22092):**
+  **Форма вызова [`glms_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19589):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_x_rh_no(input_proj input_left input_right)
@@ -1186,11 +1186,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e03e0470b719a41c).
 
-- [`math\linear\glms_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22101)
+- [`math\linear\glms_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19598)
 
   разлагает левые и правые значения перспективной проекции с помощью правой системы координат и пространства отсечения [0, 1]. x означает ось x (левая/правая ось)
 
-  **Форма вызова [`glms_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22101):**
+  **Форма вызова [`glms_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19598):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_x_rh_zo(input_proj input_left input_right)
@@ -1202,11 +1202,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8cee3a675da2553a).
 
-- [`math\linear\glms_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L22163)
+- [`math\linear\glms_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L19660)
 
   разлагает верхние и нижние значения перспективной проекции. y означает ось y (верхняя/нижняя ось)
 
-  **Форма вызова [`glms_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L22163):**
+  **Форма вызова [`glms_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L19660):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_y(input_proj input_top input_bottom)
@@ -1218,11 +1218,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f1ef96130d4e2fcc).
 
-- [`math\linear\glms_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22172)
+- [`math\linear\glms_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19669)
 
   разлагает верхние и нижние значения перспективной проекции с использованием левой системы координат и пространства отсечения [-1, 1]. y обозначает ось y (верхняя/нижняя ось)
 
-  **Форма вызова [`glms_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22172):**
+  **Форма вызова [`glms_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19669):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_y_lh_no(input_proj input_top input_bottom)
@@ -1234,11 +1234,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_60c5d5de8fc47027).
 
-- [`math\linear\glms_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22181)
+- [`math\linear\glms_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19678)
 
   разлагает верхние и нижние значения перспективной проекции с использованием левой системы координат и пространства отсечения [0, 1]. y обозначает ось y (верхняя/нижняя ось)
 
-  **Форма вызова [`glms_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22181):**
+  **Форма вызова [`glms_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19678):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_y_lh_zo(input_proj input_top input_bottom)
@@ -1250,11 +1250,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7ff90067dcf6651c).
 
-- [`math\linear\glms_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22190)
+- [`math\linear\glms_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19687)
 
   разлагает верхние и нижние значения перспективной проекции с помощью правой системы координат и пространства отсечения [-1, 1]. y обозначает ось y (верхняя/нижняя ось)
 
-  **Форма вызова [`glms_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22190):**
+  **Форма вызова [`glms_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19687):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_y_rh_no(input_proj input_top input_bottom)
@@ -1266,11 +1266,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7fe8a88010a51267).
 
-- [`math\linear\glms_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22199)
+- [`math\linear\glms_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19696)
 
   разлагает верхние и нижние значения перспективной проекции с помощью правой системы координат и пространства отсечения [0, 1]. y обозначает ось y (верхняя/нижняя ось)
 
-  **Форма вызова [`glms_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22199):**
+  **Форма вызова [`glms_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19696):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_y_rh_zo(input_proj input_top input_bottom)
@@ -1282,11 +1282,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_93ac8ab3b3e9c4ab).
 
-- [`math\linear\glms_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L22114)
+- [`math\linear\glms_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L19611)
 
   разлагает ближние и дальние значения перспективной проекции. z означает ось z (ближняя/дальняя ось)
 
-  **Форма вызова [`glms_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L22114):**
+  **Форма вызова [`glms_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L19611):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_z(input_proj input_nearZ input_farZ)
@@ -1298,11 +1298,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_46883c1029828ded).
 
-- [`math\linear\glms_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22123)
+- [`math\linear\glms_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19620)
 
   разлагает ближние и дальние значения перспективной проекции с левой системой координат и пространством отсечения [-1, 1]. z обозначает ось z (ближняя/дальняя ось)
 
-  **Форма вызова [`glms_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22123):**
+  **Форма вызова [`glms_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19620):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_z_lh_no(input_proj input_nearZ input_farZ)
@@ -1314,11 +1314,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_89f13c0724186a0b).
 
-- [`math\linear\glms_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22132)
+- [`math\linear\glms_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19629)
 
   разлагает ближние и дальние значения перспективной проекции с левой системой координат и пространством отсечения [0, 1]. z обозначает ось z (ближняя/дальняя ось)
 
-  **Форма вызова [`glms_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22132):**
+  **Форма вызова [`glms_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19629):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_z_lh_zo(input_proj input_nearZ input_farZ)
@@ -1330,11 +1330,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c90d43c56f83ff1c).
 
-- [`math\linear\glms_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22141)
+- [`math\linear\glms_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19638)
 
   разлагает ближние и дальние значения перспективной проекции с правой системой координат и пространством отсечения [-1, 1]. z обозначает ось z (ближняя/дальняя ось)
 
-  **Форма вызова [`glms_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22141):**
+  **Форма вызова [`glms_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19638):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_z_rh_no(input_proj input_nearZ input_farZ)
@@ -1346,11 +1346,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d97762d74148a1d0).
 
-- [`math\linear\glms_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22150)
+- [`math\linear\glms_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19647)
 
   разлагает ближние и дальние значения перспективной проекции с правой системой координат и пространством отсечения [0, 1]. z обозначает ось z (ближняя/дальняя ось)
 
-  **Форма вызова [`glms_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22150):**
+  **Форма вызова [`glms_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19647):**
 
   ```lm2
   math\linear\cglm\glms_persp_decomp_z_rh_zo(input_proj input_nearZ input_farZ)
@@ -1362,11 +1362,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7940d15213e6b6e9).
 
-- [`math\linear\glms_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L21866)
+- [`math\linear\glms_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L19437)
 
   разлагает усеченные значения перспективной проекции. это позволяет легко получить все значения одновременно
 
-  **Форма вызова [`glms_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L21866):**
+  **Форма вызова [`glms_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L19437):**
 
   ```lm2
   math\linear\cglm\glms_persp_decompv(input_proj input_dest)
@@ -1378,11 +1378,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8a127b992de40d24).
 
-- [`math\linear\glms_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21874)
+- [`math\linear\glms_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19445)
 
   разлагает усеченные значения перспективной проекции. это позволяет легко получить все значения одновременно с помощью левой системы координат и пространства отсечения [-1, 1].
 
-  **Форма вызова [`glms_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21874):**
+  **Форма вызова [`glms_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19445):**
 
   ```lm2
   math\linear\cglm\glms_persp_decompv_lh_no(input_proj input_dest)
@@ -1394,11 +1394,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3ea45725ff56c760).
 
-- [`math\linear\glms_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21882)
+- [`math\linear\glms_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19453)
 
   разлагает усеченные значения перспективной проекции. это позволяет легко получить все значения одновременно с помощью левой системы координат и пространства отсечения [0, 1].
 
-  **Форма вызова [`glms_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21882):**
+  **Форма вызова [`glms_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19453):**
 
   ```lm2
   math\linear\cglm\glms_persp_decompv_lh_zo(input_proj input_dest)
@@ -1410,11 +1410,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_70be4f0804705ded).
 
-- [`math\linear\glms_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21890)
+- [`math\linear\glms_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19461)
 
   разлагает усеченные значения перспективной проекции. это позволяет легко получить все значения одновременно с помощью правой системы координат и пространства отсечения [-1, 1].
 
-  **Форма вызова [`glms_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21890):**
+  **Форма вызова [`glms_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19461):**
 
   ```lm2
   math\linear\cglm\glms_persp_decompv_rh_no(input_proj input_dest)
@@ -1426,11 +1426,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f7a8bcec955d57ef).
 
-- [`math\linear\glms_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21898)
+- [`math\linear\glms_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19469)
 
   разлагает усеченные значения перспективной проекции. это позволяет легко получить все значения одновременно с помощью правой системы координат и пространства отсечения [0, 1].
 
-  **Форма вызова [`glms_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21898):**
+  **Форма вызова [`glms_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19469):**
 
   ```lm2
   math\linear\cglm\glms_persp_decompv_rh_zo(input_proj input_dest)
@@ -1442,11 +1442,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cba24e0e5cac85e4).
 
-- [`math\linear\glms_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L11274)
+- [`math\linear\glms_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L13546)
 
   возвращает угол field зрения по оси Y (в радианах)
 
-  **Форма вызова [`glms_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L11274):**
+  **Форма вызова [`glms_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L13546):**
 
   ```lm2
   math\linear\cglm\glms_persp_fovy(input_proj)
@@ -1458,11 +1458,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ce09f01c2a304b78).
 
-- [`math\linear\glms_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L11281)
+- [`math\linear\glms_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13553)
 
   возвращает угол field зрения по оси Y (в радианах) с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова [`glms_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L11281):**
+  **Форма вызова [`glms_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13553):**
 
   ```lm2
   math\linear\cglm\glms_persp_fovy_lh_no(input_proj)
@@ -1474,11 +1474,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fa13952043a1eba5).
 
-- [`math\linear\glms_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L11288)
+- [`math\linear\glms_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13560)
 
   возвращает угол field зрения по оси Y (в радианах) с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова [`glms_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L11288):**
+  **Форма вызова [`glms_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13560):**
 
   ```lm2
   math\linear\cglm\glms_persp_fovy_lh_zo(input_proj)
@@ -1490,11 +1490,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bff0d434e00648db).
 
-- [`math\linear\glms_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L11295)
+- [`math\linear\glms_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13567)
 
   возвращает угол field зрения по оси Y (в радианах) с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова [`glms_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L11295):**
+  **Форма вызова [`glms_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13567):**
 
   ```lm2
   math\linear\cglm\glms_persp_fovy_rh_no(input_proj)
@@ -1506,11 +1506,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_42a6c5d4145d4d93).
 
-- [`math\linear\glms_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11302)
+- [`math\linear\glms_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13574)
 
   возвращает угол field зрения по оси Y (в радианах) с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова [`glms_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11302):**
+  **Форма вызова [`glms_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13574):**
 
   ```lm2
   math\linear\cglm\glms_persp_fovy_rh_zo(input_proj)
@@ -1522,13 +1522,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_df9cf8d37d0458dd).
 
-- [`math\linear\glms_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L22618)
+- [`math\linear\glms_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L19389)
 
   возвращает размеры ближней и дальней плоскостей перспективной проекции
 
   **Результат:** размеры в векторе, порядок размеров: [Wnear, Hnear, Wfar, Hfar]
 
-  **Форма вызова [`glms_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L22618):**
+  **Форма вызова [`glms_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L19389):**
 
   ```lm2
   math\linear\cglm\glms_persp_sizes(input_proj input_fovy)
@@ -1540,13 +1540,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_dbf22ce736f6e7ae).
 
-- [`math\linear\glms_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22627)
+- [`math\linear\glms_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19398)
 
   возвращает размеры ближней и дальней плоскостей перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** размеры в векторе, порядок размеров: [Wnear, Hnear, Wfar, Hfar]
 
-  **Форма вызова [`glms_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22627):**
+  **Форма вызова [`glms_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19398):**
 
   ```lm2
   math\linear\cglm\glms_persp_sizes_lh_no(input_proj input_fovy)
@@ -1558,13 +1558,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2029ce7f70570a3f).
 
-- [`math\linear\glms_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22636)
+- [`math\linear\glms_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19407)
 
   возвращает размеры ближней и дальней плоскостей перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
   **Результат:** размеры в векторе, порядок размеров: [Wnear, Hnear, Wfar, Hfar]
 
-  **Форма вызова [`glms_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22636):**
+  **Форма вызова [`glms_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19407):**
 
   ```lm2
   math\linear\cglm\glms_persp_sizes_lh_zo(input_proj input_fovy)
@@ -1576,13 +1576,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e4b25ab316003ca6).
 
-- [`math\linear\glms_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22645)
+- [`math\linear\glms_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19416)
 
   возвращает размеры ближней и дальней плоскостей перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** размеры в векторе, порядок размеров: [Wnear, Hnear, Wfar, Hfar]
 
-  **Форма вызова [`glms_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22645):**
+  **Форма вызова [`glms_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19416):**
 
   ```lm2
   math\linear\cglm\glms_persp_sizes_rh_no(input_proj input_fovy)
@@ -1594,13 +1594,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_07465e0bbf770bf6).
 
-- [`math\linear\glms_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22654)
+- [`math\linear\glms_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19425)
 
   возвращает размеры ближней и дальней плоскостей перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
   **Результат:** размеры в векторе, порядок размеров: [Wnear, Hnear, Wfar, Hfar]
 
-  **Форма вызова [`glms_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22654):**
+  **Форма вызова [`glms_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19425):**
 
   ```lm2
   math\linear\cglm\glms_persp_sizes_rh_zo(input_proj input_fovy)
@@ -1621,11 +1621,11 @@
 | `fovy`, `aspect` | Вертикальный угол обзора в радианах и отношение ширины к высоте. |
 | `proj`, `deltaFar` | Готовая матрица проекции и изменение расстояния до дальней плоскости в `persp_move_far`. |
 
-- [`math\linear\glms_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L22573)
+- [`math\linear\glms_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L19344)
 
   Расширить дальнее расстояние матрицы перспективной проекции
 
-  **Форма вызова [`glms_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L22573):**
+  **Форма вызова [`glms_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L19344):**
 
   ```lm2
   math\linear\cglm\glms_persp_move_far(input_proj input_deltaFar)
@@ -1637,11 +1637,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_203c07f250f26c48).
 
-- [`math\linear\glms_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22581)
+- [`math\linear\glms_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19352)
 
   расширить матрицу перспективной проекции на дальнее расстояние с помощью левой системы координат и пространства отсечения [-1, 1].
 
-  **Форма вызова [`glms_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22581):**
+  **Форма вызова [`glms_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19352):**
 
   ```lm2
   math\linear\cglm\glms_persp_move_far_lh_no(input_proj input_deltaFar)
@@ -1653,11 +1653,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_db84cbdd5bed751d).
 
-- [`math\linear\glms_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22589)
+- [`math\linear\glms_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19360)
 
   расширить матрицу перспективной проекции на дальнее расстояние с помощью левой системы координат и пространства отсечения [0, 1].
 
-  **Форма вызова [`glms_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22589):**
+  **Форма вызова [`glms_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19360):**
 
   ```lm2
   math\linear\cglm\glms_persp_move_far_lh_zo(input_proj input_deltaFar)
@@ -1669,11 +1669,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_02969ceea6818f43).
 
-- [`math\linear\glms_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22597)
+- [`math\linear\glms_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19368)
 
   Расширьте дальнее расстояние матрицы перспективной проекции с помощью правой системы координат и пространства отсечения [-1, 1].
 
-  **Форма вызова [`glms_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22597):**
+  **Форма вызова [`glms_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19368):**
 
   ```lm2
   math\linear\cglm\glms_persp_move_far_rh_no(input_proj input_deltaFar)
@@ -1685,11 +1685,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_12273153bc636f10).
 
-- [`math\linear\glms_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22605)
+- [`math\linear\glms_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19376)
 
   Расширьте дальнее расстояние матрицы перспективной проекции с помощью правой системы координат и пространства отсечения [0, 1].
 
-  **Форма вызова [`glms_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22605):**
+  **Форма вызова [`glms_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19376):**
 
   ```lm2
   math\linear\cglm\glms_persp_move_far_rh_zo(input_proj input_deltaFar)
@@ -1701,13 +1701,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_48381b800c7fe813).
 
-- [`math\linear\glms_perspective`](../../docs/core_catalog/bindings/math.lm2#L15957)
+- [`math\linear\glms_perspective`](../../docs/core_catalog/bindings/math.lm2#L9445)
 
   настроить матрицу перспективной проекции
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_perspective`](../../docs/core_catalog/bindings/math.lm2#L15957):**
+  **Форма вызова [`glms_perspective`](../../docs/core_catalog/bindings/math.lm2#L9445):**
 
   ```lm2
   math\linear\cglm\glms_perspective(input_fovy input_aspect input_nearZ input_farZ)
@@ -1719,13 +1719,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_acbd7a9725a03166).
 
-- [`math\linear\glms_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L15871)
+- [`math\linear\glms_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L9359)
 
   настроить матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L15871):**
+  **Форма вызова [`glms_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L9359):**
 
   ```lm2
   math\linear\cglm\glms_perspective_default(input_aspect)
@@ -1737,13 +1737,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d05ee83529e94526).
 
-- [`math\linear\glms_perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L15879)
+- [`math\linear\glms_perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9367)
 
   настройте матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с левой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L15879):**
+  **Форма вызова [`glms_perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9367):**
 
   ```lm2
   math\linear\cglm\glms_perspective_default_lh_no(input_aspect)
@@ -1755,13 +1755,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7f5852e54acf103e).
 
-- [`math\linear\glms_perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L15887)
+- [`math\linear\glms_perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9375)
 
   настройте матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с левой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L15887):**
+  **Форма вызова [`glms_perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9375):**
 
   ```lm2
   math\linear\cglm\glms_perspective_default_lh_zo(input_aspect)
@@ -1773,13 +1773,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5049cbfd010e577f).
 
-- [`math\linear\glms_perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L15895)
+- [`math\linear\glms_perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9383)
 
   настроить матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с правой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L15895):**
+  **Форма вызова [`glms_perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9383):**
 
   ```lm2
   math\linear\cglm\glms_perspective_default_rh_no(input_aspect)
@@ -1791,13 +1791,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_95a6a00950442119).
 
-- [`math\linear\glms_perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L15903)
+- [`math\linear\glms_perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9391)
 
   настроить матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с правой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L15903):**
+  **Форма вызова [`glms_perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9391):**
 
   ```lm2
   math\linear\cglm\glms_perspective_default_rh_zo(input_aspect)
@@ -1809,13 +1809,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9bffdeff116f5122).
 
-- [`math\linear\glms_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L15967)
+- [`math\linear\glms_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9455)
 
   настройте матрицу перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L15967):**
+  **Форма вызова [`glms_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9455):**
 
   ```lm2
   math\linear\cglm\glms_perspective_lh_no(input_fovy input_aspect input_nearZ input_farZ)
@@ -1827,13 +1827,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_78469157eda37f43).
 
-- [`math\linear\glms_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L15977)
+- [`math\linear\glms_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9465)
 
   настройте матрицу перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L15977):**
+  **Форма вызова [`glms_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9465):**
 
   ```lm2
   math\linear\cglm\glms_perspective_lh_zo(input_fovy input_aspect input_nearZ input_farZ)
@@ -1845,11 +1845,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_086850efdf03ce64).
 
-- [`math\linear\glms_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L22529)
+- [`math\linear\glms_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L19300)
 
   изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта при повторном использовании окна/окна просмотра.
 
-  **Форма вызова [`glms_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L22529):**
+  **Форма вызова [`glms_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L19300):**
 
   ```lm2
   math\linear\cglm\glms_perspective_resize(input_proj input_aspect)
@@ -1861,11 +1861,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b527f48e4bbd3e13).
 
-- [`math\linear\glms_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22537)
+- [`math\linear\glms_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19308)
 
   изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта, когда окно/окно просмотра повторно используется с левой системой координат и пространством клипа [-1, 1].
 
-  **Форма вызова [`glms_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22537):**
+  **Форма вызова [`glms_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19308):**
 
   ```lm2
   math\linear\cglm\glms_perspective_resize_lh_no(input_proj input_aspect)
@@ -1877,11 +1877,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7b8e4d9f40346b44).
 
-- [`math\linear\glms_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22545)
+- [`math\linear\glms_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19316)
 
   изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта, когда окно/окно просмотра повторно используется с левой системой координат и пространством клипа [0, 1].
 
-  **Форма вызова [`glms_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22545):**
+  **Форма вызова [`glms_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19316):**
 
   ```lm2
   math\linear\cglm\glms_perspective_resize_lh_zo(input_proj input_aspect)
@@ -1893,11 +1893,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2cd63af4eec70912).
 
-- [`math\linear\glms_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22553)
+- [`math\linear\glms_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19324)
 
   изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта, когда окно/окно просмотра повторно используется с правой системой координат и пространством клипа [-1, 1].
 
-  **Форма вызова [`glms_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22553):**
+  **Форма вызова [`glms_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19324):**
 
   ```lm2
   math\linear\cglm\glms_perspective_resize_rh_no(input_proj input_aspect)
@@ -1909,11 +1909,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_624605cf1ca8ece3).
 
-- [`math\linear\glms_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22561)
+- [`math\linear\glms_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19332)
 
   изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта, когда окно/окно просмотра повторно используется с правой системой координат и пространством клипа [0, 1].
 
-  **Форма вызова [`glms_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22561):**
+  **Форма вызова [`glms_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19332):**
 
   ```lm2
   math\linear\cglm\glms_perspective_resize_rh_zo(input_proj input_aspect)
@@ -1925,13 +1925,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f5feaf4d38b463d7).
 
-- [`math\linear\glms_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L15987)
+- [`math\linear\glms_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9475)
 
   настройте матрицу перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L15987):**
+  **Форма вызова [`glms_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9475):**
 
   ```lm2
   math\linear\cglm\glms_perspective_rh_no(input_fovy input_aspect input_nearZ input_farZ)
@@ -1943,13 +1943,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_15864f3a137a5610).
 
-- [`math\linear\glms_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L15997)
+- [`math\linear\glms_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9485)
 
   настройте матрицу перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
   **Результат:** матрица результатов
 
-  **Форма вызова [`glms_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L15997):**
+  **Форма вызова [`glms_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9485):**
 
   ```lm2
   math\linear\cglm\glms_perspective_rh_zo(input_fovy input_aspect input_nearZ input_farZ)
@@ -1970,13 +1970,13 @@
 | `m`, `invMat` | Матрица преобразования 4 × 4; `invMat` передаётся уже обращённой. |
 | `vp` | Viewport `[x, y, width, height]`. |
 
-- [`math\linear\glms_project`](../../docs/core_catalog/bindings/math.lm2#L25087)
+- [`math\linear\glms_project`](../../docs/core_catalog/bindings/math.lm2#L23313)
 
   сопоставить координаты object с координатами окна
 
   **Результат:** координаты проекции
 
-  **Форма вызова [`glms_project`](../../docs/core_catalog/bindings/math.lm2#L25087):**
+  **Форма вызова [`glms_project`](../../docs/core_catalog/bindings/math.lm2#L23313):**
 
   ```lm2
   math\linear\cglm\glms_project(input_pos input_m input_vp)
@@ -1988,13 +1988,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3dfb8257f9b47659).
 
-- [`math\linear\glms_project_no`](../../docs/core_catalog/bindings/math.lm2#L25096)
+- [`math\linear\glms_project_no`](../../docs/core_catalog/bindings/math.lm2#L23322)
 
   сопоставить координаты object с координатами окна
 
   **Результат:** координаты проекции
 
-  **Форма вызова [`glms_project_no`](../../docs/core_catalog/bindings/math.lm2#L25096):**
+  **Форма вызова [`glms_project_no`](../../docs/core_catalog/bindings/math.lm2#L23322):**
 
   ```lm2
   math\linear\cglm\glms_project_no(input_pos input_m input_vp)
@@ -2006,13 +2006,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_30eb40f2a4ebc6b9).
 
-- [`math\linear\glms_project_z`](../../docs/core_catalog/bindings/math.lm2#L25022)
+- [`math\linear\glms_project_z`](../../docs/core_catalog/bindings/math.lm2#L23248)
 
   сопоставить координату z object с координатами окна
 
   **Результат:** проекция координаты Z
 
-  **Форма вызова [`glms_project_z`](../../docs/core_catalog/bindings/math.lm2#L25022):**
+  **Форма вызова [`glms_project_z`](../../docs/core_catalog/bindings/math.lm2#L23248):**
 
   ```lm2
   math\linear\cglm\glms_project_z(input_v input_m)
@@ -2024,13 +2024,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2626947d4b191f63).
 
-- [`math\linear\glms_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L25030)
+- [`math\linear\glms_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L23256)
 
   сопоставить координату z object с координатами окна
 
   **Результат:** проекция координаты Z
 
-  **Форма вызова [`glms_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L25030):**
+  **Форма вызова [`glms_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L23256):**
 
   ```lm2
   math\linear\cglm\glms_project_z_no(input_v input_m)
@@ -2042,13 +2042,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_372879c1aeb074a4).
 
-- [`math\linear\glms_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L25038)
+- [`math\linear\glms_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L23264)
 
   сопоставить координату z object с координатами окна
 
   **Результат:** проекция координаты Z
 
-  **Форма вызова [`glms_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L25038):**
+  **Форма вызова [`glms_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L23264):**
 
   ```lm2
   math\linear\cglm\glms_project_z_zo(input_v input_m)
@@ -2060,13 +2060,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_84bb75307d63dd1f).
 
-- [`math\linear\glms_project_zo`](../../docs/core_catalog/bindings/math.lm2#L25105)
+- [`math\linear\glms_project_zo`](../../docs/core_catalog/bindings/math.lm2#L23331)
 
   сопоставить координаты object с координатами окна
 
   **Результат:** координаты проекции
 
-  **Форма вызова [`glms_project_zo`](../../docs/core_catalog/bindings/math.lm2#L25105):**
+  **Форма вызова [`glms_project_zo`](../../docs/core_catalog/bindings/math.lm2#L23331):**
 
   ```lm2
   math\linear\cglm\glms_project_zo(input_pos input_m input_vp)
@@ -2078,13 +2078,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9bf4d8199b0e1b06).
 
-- [`math\linear\glms_unproject`](../../docs/core_catalog/bindings/math.lm2#L25114)
+- [`math\linear\glms_unproject`](../../docs/core_catalog/bindings/math.lm2#L23340)
 
   отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
   **Результат:** неспроецированные координаты
 
-  **Форма вызова [`glms_unproject`](../../docs/core_catalog/bindings/math.lm2#L25114):**
+  **Форма вызова [`glms_unproject`](../../docs/core_catalog/bindings/math.lm2#L23340):**
 
   ```lm2
   math\linear\cglm\glms_unproject(input_pos input_m input_vp)
@@ -2096,13 +2096,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_75a3893a2a88cc34).
 
-- [`math\linear\glms_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L25054)
+- [`math\linear\glms_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L23280)
 
   отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
   **Результат:** неспроецированные координаты
 
-  **Форма вызова [`glms_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L25054):**
+  **Форма вызова [`glms_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L23280):**
 
   ```lm2
   math\linear\cglm\glms_unprojecti(input_pos input_invMat input_vp)
@@ -2114,13 +2114,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7da7e6789f42802c).
 
-- [`math\linear\glms_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L25063)
+- [`math\linear\glms_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L23289)
 
   отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
   **Результат:** неспроецированные координаты
 
-  **Форма вызова [`glms_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L25063):**
+  **Форма вызова [`glms_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L23289):**
 
   ```lm2
   math\linear\cglm\glms_unprojecti_no(input_pos input_invMat input_vp)
@@ -2132,13 +2132,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b5aeea4e50bfff6f).
 
-- [`math\linear\glms_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L25072)
+- [`math\linear\glms_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L23298)
 
   отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
   **Результат:** неспроецированные координаты
 
-  **Форма вызова [`glms_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L25072):**
+  **Форма вызова [`glms_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L23298):**
 
   ```lm2
   math\linear\cglm\glms_unprojecti_zo(input_pos input_invMat input_vp)

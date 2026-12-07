@@ -13,16 +13,18 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] Пустой event object. |
-| `anchor` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] Значение anchor. |
+| `event` | `@yaml_event_t` | [out] Пустой event object. |
+| `anchor` | `@const_yaml_char_t` | [in] Значение anchor. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_alias_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_alias_event_initialize`](../document.lm2#L21640):**
+**Форма вызова [`yaml_alias_event_initialize`](../document.lm2#L23084):**
 
 ```lm2
 document\config\libyaml\yaml_alias_event_initialize(input_event input_anchor)
@@ -40,17 +42,19 @@ document\config\libyaml\yaml_alias_event_initialize(input_event input_anchor)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in,out] Document object. |
-| `tag` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] Sequence tag. |
-| `style` | `c.yaml_mapping_style_t` | [in] Sequence style. |
+| `document` | `@yaml_document_t` | [in,out] Document object. |
+| `tag` | `@const_yaml_char_t` | [in] Sequence tag. |
+| `style` | `yaml_mapping_style_t` | [in] Sequence style. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_add_mapping ( yaml_document_t * document , const yaml_char_t * tag , yaml_mapping_style_t style )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_document_add_mapping`](../document.lm2#L21348):**
+**Форма вызова [`yaml_document_add_mapping`](../document.lm2#L22900):**
 
 ```lm2
 document\config\libyaml\yaml_document_add_mapping(input_document input_tag input_style)
@@ -68,19 +72,21 @@ document\config\libyaml\yaml_document_add_mapping(input_document input_tag input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in,out] Document object. |
-| `tag` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] Scalar tag. |
-| `value` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] Scalar value. |
+| `document` | `@yaml_document_t` | [in,out] Document object. |
+| `tag` | `@const_yaml_char_t` | [in] Scalar tag. |
+| `value` | `@const_yaml_char_t` | [in] Scalar value. |
 | `length` | `int` | [in] Длина scalar value. |
-| `style` | `c.yaml_scalar_style_t` | [in] Scalar style. |
+| `style` | `yaml_scalar_style_t` | [in] Scalar style. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_add_scalar ( yaml_document_t * document , const yaml_char_t * tag , const yaml_char_t * value , int length , yaml_scalar_style_t style )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_document_add_scalar`](../document.lm2#L21366):**
+**Форма вызова [`yaml_document_add_scalar`](../document.lm2#L22886):**
 
 ```lm2
 document\config\libyaml\yaml_document_add_scalar(input_document input_tag input_value input_length input_style)
@@ -98,17 +104,19 @@ document\config\libyaml\yaml_document_add_scalar(input_document input_tag input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in,out] Document object. |
-| `tag` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] Sequence tag. |
-| `style` | `c.yaml_sequence_style_t` | [in] Sequence style. |
+| `document` | `@yaml_document_t` | [in,out] Document object. |
+| `tag` | `@const_yaml_char_t` | [in] Sequence tag. |
+| `style` | `yaml_sequence_style_t` | [in] Sequence style. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_add_sequence ( yaml_document_t * document , const yaml_char_t * tag , yaml_sequence_style_t style )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_document_add_sequence`](../document.lm2#L21380):**
+**Форма вызова [`yaml_document_add_sequence`](../document.lm2#L22914):**
 
 ```lm2
 document\config\libyaml\yaml_document_add_sequence(input_document input_tag input_style)
@@ -126,18 +134,20 @@ document\config\libyaml\yaml_document_add_sequence(input_document input_tag inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in,out] Document object. |
+| `document` | `@yaml_document_t` | [in,out] Document object. |
 | `mapping` | `int` | [in] Node ID mapping. |
 | `key` | `int` | [in] Node ID key. |
 | `value` | `int` | [in] Node ID value. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_append_mapping_pair ( yaml_document_t * document , int mapping , int key , int value )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_document_append_mapping_pair`](../document.lm2#L21422):**
+**Форма вызова [`yaml_document_append_mapping_pair`](../document.lm2#L22868):**
 
 ```lm2
 document\config\libyaml\yaml_document_append_mapping_pair(input_document input_mapping input_key input_value)
@@ -155,17 +165,19 @@ document\config\libyaml\yaml_document_append_mapping_pair(input_document input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in,out] Document object. |
+| `document` | `@yaml_document_t` | [in,out] Document object. |
 | `sequence` | `int` | [in] Node ID sequence. |
 | `item` | `int` | [in] Node ID элемента. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_append_sequence_item ( yaml_document_t * document , int sequence , int item )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_document_append_sequence_item`](../document.lm2#L21406):**
+**Форма вызова [`yaml_document_append_sequence_item`](../document.lm2#L22852):**
 
 ```lm2
 document\config\libyaml\yaml_document_append_sequence_item(input_document input_sequence input_item)
@@ -183,15 +195,15 @@ document\config\libyaml\yaml_document_append_sequence_item(input_document input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in,out] Document object. |
+| `document` | `@yaml_document_t` | [in,out] Document object. |
 
 ```c
 YAML_DECLARE ( void ) yaml_document_delete ( yaml_document_t * document )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`yaml_document_delete`](../document.lm2#L21801):**
+**Форма вызова [`yaml_document_delete`](../document.lm2#L23306):**
 
 ```lm2
 document\config\libyaml\yaml_document_delete(input_document)
@@ -209,16 +221,18 @@ document\config\libyaml\yaml_document_delete(input_document)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] Пустой event object. |
+| `event` | `@yaml_event_t` | [out] Пустой event object. |
 | `implicit` | `int` | [in] Является ли document end indicator неявным. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_end_event_initialize ( yaml_event_t * event , int implicit )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_document_end_event_initialize`](../document.lm2#L21664):**
+**Форма вызова [`yaml_document_end_event_initialize`](../document.lm2#L23072):**
 
 ```lm2
 document\config\libyaml\yaml_document_end_event_initialize(input_event input_implicit)
@@ -236,16 +250,18 @@ document\config\libyaml\yaml_document_end_event_initialize(input_event input_imp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in] Document object. |
+| `document` | `@yaml_document_t` | [in] Document object. |
 | `index` | `int` | [in] Node ID. |
+
+**Тип результата LMX:** `@yaml_node_t`.
 
 ```c
 YAML_DECLARE ( yaml_node_t * ) yaml_document_get_node ( yaml_document_t * document , int index )
 ```
 
-**Native result:** `yaml_node_t *`.
+**Нативный результат:** `yaml_node_t *`.
 
-**Форма вызова [`yaml_document_get_node`](../document.lm2#L21392):**
+**Форма вызова [`yaml_document_get_node`](../document.lm2#L22838):**
 
 ```lm2
 document\config\libyaml\yaml_document_get_node(input_document input_index)
@@ -263,15 +279,17 @@ document\config\libyaml\yaml_document_get_node(input_document input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [in] Document object. |
+| `document` | `@yaml_document_t` | [in] Document object. |
+
+**Тип результата LMX:** `@yaml_node_t`.
 
 ```c
 YAML_DECLARE ( yaml_node_t * ) yaml_document_get_root_node ( yaml_document_t * document )
 ```
 
-**Native result:** `yaml_node_t *`.
+**Нативный результат:** `yaml_node_t *`.
 
-**Форма вызова [`yaml_document_get_root_node`](../document.lm2#L21793):**
+**Форма вызова [`yaml_document_get_root_node`](../document.lm2#L23298):**
 
 ```lm2
 document\config\libyaml\yaml_document_get_root_node(input_document)
@@ -289,20 +307,22 @@ document\config\libyaml\yaml_document_get_root_node(input_document)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `document` | `@c.yaml_document_t` | [out] Пустой document object. |
-| `version_directive` | `@c.yaml_version_directive_t` | [in] Значение directive %YAML либо `NULL.` |
-| `tag_directives_start` | `@c.yaml_tag_directive_t` | [in] Начало списка директив %TAG. |
-| `tag_directives_end` | `@c.yaml_tag_directive_t` | [in] Конец списка директив %TAG. |
+| `document` | `@yaml_document_t` | [out] Пустой document object. |
+| `version_directive` | `@yaml_version_directive_t` | [in] Значение directive %YAML либо `NULL.` |
+| `tag_directives_start` | `@yaml_tag_directive_t` | [in] Начало списка директив %TAG. |
+| `tag_directives_end` | `@yaml_tag_directive_t` | [in] Конец списка директив %TAG. |
 | `start_implicit` | `int` | [in] Является ли document start indicator неявным. |
 | `end_implicit` | `int` | [in] Является ли document end indicator неявным. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_initialize ( yaml_document_t * document , yaml_version_directive_t * version_directive , yaml_tag_directive_t * tag_directives_start , yaml_tag_directive_t * tag_directives_end , int start_implicit , int end_implicit )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_document_initialize`](../document.lm2#L21442):**
+**Форма вызова [`yaml_document_initialize`](../document.lm2#L22934):**
 
 ```lm2
 document\config\libyaml\yaml_document_initialize(input_document input_version_directive input_tag_directives_start input_tag_directives_end input_start_implicit input_end_implicit)
@@ -320,19 +340,21 @@ document\config\libyaml\yaml_document_initialize(input_document input_version_di
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] Пустой event object. |
-| `version_directive` | `@c.yaml_version_directive_t` | [in] Значение directive %YAML либо `NULL.` |
-| `tag_directives_start` | `@c.yaml_tag_directive_t` | [in] Начало списка директив %TAG. |
-| `tag_directives_end` | `@c.yaml_tag_directive_t` | [in] Конец списка директив %TAG. |
+| `event` | `@yaml_event_t` | [out] Пустой event object. |
+| `version_directive` | `@yaml_version_directive_t` | [in] Значение directive %YAML либо `NULL.` |
+| `tag_directives_start` | `@yaml_tag_directive_t` | [in] Начало списка директив %TAG. |
+| `tag_directives_end` | `@yaml_tag_directive_t` | [in] Конец списка директив %TAG. |
 | `implicit` | `int` | [in] Является ли document start indicator неявным. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_document_start_event_initialize ( yaml_event_t * event , yaml_version_directive_t * version_directive , yaml_tag_directive_t * tag_directives_start , yaml_tag_directive_t * tag_directives_end , int implicit )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_document_start_event_initialize`](../document.lm2#L21682):**
+**Форма вызова [`yaml_document_start_event_initialize`](../document.lm2#L23162):**
 
 ```lm2
 document\config\libyaml\yaml_document_start_event_initialize(input_event input_version_directive input_tag_directives_start input_tag_directives_end input_implicit)
@@ -350,15 +372,17 @@ document\config\libyaml\yaml_document_start_event_initialize(input_event input_v
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] Emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] Emitter object. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_emitter_close ( yaml_emitter_t * emitter )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_emitter_close`](../document.lm2#L21811):**
+**Форма вызова [`yaml_emitter_close`](../document.lm2#L23316):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_close(input_emitter)
@@ -376,13 +400,13 @@ document\config\libyaml\yaml_emitter_close(input_emitter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] Emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] Emitter object. |
 
 ```c
 YAML_DECLARE ( void ) yaml_emitter_delete ( yaml_emitter_t * emitter )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -404,7 +428,7 @@ parser_error:
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-**Форма вызова [`yaml_emitter_delete`](../document.lm2#L21834):**
+**Форма вызова [`yaml_emitter_delete`](../document.lm2#L23339):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_delete(input_emitter)
@@ -422,16 +446,18 @@ document\config\libyaml\yaml_emitter_delete(input_emitter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] Emitter object. |
-| `document` | `@c.yaml_document_t` | [in,out] Document object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] Emitter object. |
+| `document` | `@yaml_document_t` | [in,out] Document object. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_emitter_dump ( yaml_emitter_t * emitter , yaml_document_t * document )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_emitter_dump`](../document.lm2#L21543):**
+**Форма вызова [`yaml_emitter_dump`](../document.lm2#L23013):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_dump(input_emitter input_document)
@@ -449,14 +475,16 @@ document\config\libyaml\yaml_emitter_dump(input_emitter input_document)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] Emitter object. |
-| `event` | `@c.yaml_event_t` | [in,out] Event object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] Emitter object. |
+| `event` | `@yaml_event_t` | [in,out] Event object. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_emitter_emit ( yaml_emitter_t * emitter , yaml_event_t * event )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -478,7 +506,7 @@ return 0;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-**Форма вызова [`yaml_emitter_emit`](../document.lm2#L21555):**
+**Форма вызова [`yaml_emitter_emit`](../document.lm2#L23025):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_emit(input_emitter input_event)
@@ -496,15 +524,17 @@ document\config\libyaml\yaml_emitter_emit(input_emitter input_event)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] Emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] Emitter object. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_emitter_flush ( yaml_emitter_t * emitter )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_emitter_flush`](../document.lm2#L21816):**
+**Форма вызова [`yaml_emitter_flush`](../document.lm2#L23321):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_flush(input_emitter)
@@ -522,13 +552,15 @@ document\config\libyaml\yaml_emitter_flush(input_emitter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [out] Пустой parser object. |
+| `emitter` | `@yaml_emitter_t` | [out] Пустой parser object. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_emitter_initialize ( yaml_emitter_t * emitter )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -550,7 +582,7 @@ yaml_parser_set_input_file(&parser, stdin);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-**Форма вызова [`yaml_emitter_initialize`](../document.lm2#L21821):**
+**Форма вызова [`yaml_emitter_initialize`](../document.lm2#L23326):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_initialize(input_emitter)
@@ -568,15 +600,17 @@ document\config\libyaml\yaml_emitter_initialize(input_emitter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] Emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] Emitter object. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_emitter_open ( yaml_emitter_t * emitter )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_emitter_open`](../document.lm2#L21826):**
+**Форма вызова [`yaml_emitter_open`](../document.lm2#L23331):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_open(input_emitter)
@@ -594,16 +628,16 @@ document\config\libyaml\yaml_emitter_open(input_emitter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] Emitter object. |
-| `line_break` | `c.yaml_break_t` | [in] Предпочитаемый line break. |
+| `emitter` | `@yaml_emitter_t` | [in,out] Emitter object. |
+| `line_break` | `yaml_break_t` | [in] Предпочитаемый line break. |
 
 ```c
 YAML_DECLARE ( void ) yaml_emitter_set_break ( yaml_emitter_t * emitter , yaml_break_t line_break )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`yaml_emitter_set_break`](../document.lm2#L21468):**
+**Форма вызова [`yaml_emitter_set_break`](../document.lm2#L23049):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_break(input_emitter input_line_break)
@@ -621,14 +655,14 @@ document\config\libyaml\yaml_emitter_set_break(input_emitter input_line_break)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] Emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] Emitter object. |
 | `canonical` | `int` | [in] Нужен ли canonical output. |
 
 ```c
 YAML_DECLARE ( void ) yaml_emitter_set_canonical ( yaml_emitter_t * emitter , int canonical )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -650,7 +684,7 @@ while (!done)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-**Форма вызова [`yaml_emitter_set_canonical`](../document.lm2#L21490):**
+**Форма вызова [`yaml_emitter_set_canonical`](../document.lm2#L22945):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_canonical(input_emitter input_canonical)
@@ -668,16 +702,16 @@ document\config\libyaml\yaml_emitter_set_canonical(input_emitter input_canonical
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] Emitter object. |
-| `encoding` | `c.yaml_encoding_t` | [in] Output encoding. |
+| `emitter` | `@yaml_emitter_t` | [in,out] Emitter object. |
+| `encoding` | `yaml_encoding_t` | [in] Output encoding. |
 
 ```c
 YAML_DECLARE ( void ) yaml_emitter_set_encoding ( yaml_emitter_t * emitter , yaml_encoding_t encoding )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`yaml_emitter_set_encoding`](../document.lm2#L21479):**
+**Форма вызова [`yaml_emitter_set_encoding`](../document.lm2#L23060):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_encoding(input_emitter input_encoding)
@@ -695,16 +729,16 @@ document\config\libyaml\yaml_emitter_set_encoding(input_emitter input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] Emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] Emitter object. |
 | `indent` | `int` | [in] Шаг indentation: больше 1 и меньше 10. |
 
 ```c
 YAML_DECLARE ( void ) yaml_emitter_set_indent ( yaml_emitter_t * emitter , int indent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`yaml_emitter_set_indent`](../document.lm2#L21500):**
+**Форма вызова [`yaml_emitter_set_indent`](../document.lm2#L22955):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_indent(input_emitter input_indent)
@@ -722,17 +756,17 @@ document\config\libyaml\yaml_emitter_set_indent(input_emitter input_indent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] Emitter object. |
-| `handler` | `@c.yaml_write_handler_t` | [in] Write handler. |
+| `emitter` | `@yaml_emitter_t` | [in,out] Emitter object. |
+| `handler` | `@yaml_write_handler_t` | [in] Write handler. |
 | `data` | `@` | [in] Application data, передаваемые write handler. |
 
 ```c
 YAML_DECLARE ( void ) yaml_emitter_set_output ( yaml_emitter_t * emitter , yaml_write_handler_t * handler , void * data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`yaml_emitter_set_output`](../document.lm2#L21568):**
+**Форма вызова [`yaml_emitter_set_output`](../document.lm2#L23038):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_output(input_emitter input_handler input_data)
@@ -750,14 +784,14 @@ document\config\libyaml\yaml_emitter_set_output(input_emitter input_handler inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] Emitter object. |
-| `file` | `@c.FILE` | [in] Открытый file. |
+| `emitter` | `@yaml_emitter_t` | [in,out] Emitter object. |
+| `file` | `@FILE` | [in] Открытый file. |
 
 ```c
 YAML_DECLARE ( void ) yaml_emitter_set_output_file ( yaml_emitter_t * emitter , FILE * file )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -779,7 +813,7 @@ while (!done)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-**Форма вызова [`yaml_emitter_set_output_file`](../document.lm2#L21531):**
+**Форма вызова [`yaml_emitter_set_output_file`](../document.lm2#L22986):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_output_file(input_emitter input_file)
@@ -797,8 +831,8 @@ document\config\libyaml\yaml_emitter_set_output_file(input_emitter input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] Emitter object. |
-| `output` | `c.lmx_documents_libyaml_unsigned_char_b55692427b` | [in] Output buffer. |
+| `emitter` | `@yaml_emitter_t` | [in,out] Emitter object. |
+| `output` | `@uchar` | [in] Output buffer. |
 | `size` | `size_t` | [in] Размер buffer. |
 | `size_written` | `@size_t` | [in] Место записи числа записанных байтов. |
 
@@ -806,9 +840,9 @@ document\config\libyaml\yaml_emitter_set_output_file(input_emitter input_file)
 YAML_DECLARE ( void ) yaml_emitter_set_output_string ( yaml_emitter_t * emitter , unsigned char * output , size_t size , size_t * size_written )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`yaml_emitter_set_output_string`](../document.lm2#L21457):**
+**Форма вызова [`yaml_emitter_set_output_string`](../document.lm2#L23001):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_output_string(input_emitter input_output input_size input_size_written)
@@ -826,14 +860,14 @@ document\config\libyaml\yaml_emitter_set_output_string(input_emitter input_outpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] Emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] Emitter object. |
 | `unicode` | `int` | [in] Допускаются ли Unicode characters без escaping. |
 
 ```c
 YAML_DECLARE ( void ) yaml_emitter_set_unicode ( yaml_emitter_t * emitter , int unicode )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -855,7 +889,7 @@ while (!done)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-**Форма вызова [`yaml_emitter_set_unicode`](../document.lm2#L21510):**
+**Форма вызова [`yaml_emitter_set_unicode`](../document.lm2#L22965):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_unicode(input_emitter input_unicode)
@@ -873,16 +907,16 @@ document\config\libyaml\yaml_emitter_set_unicode(input_emitter input_unicode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `emitter` | `@c.yaml_emitter_t` | [in,out] Emitter object. |
+| `emitter` | `@yaml_emitter_t` | [in,out] Emitter object. |
 | `width` | `int` | [in] Предпочитаемая ширина строки. |
 
 ```c
 YAML_DECLARE ( void ) yaml_emitter_set_width ( yaml_emitter_t * emitter , int width )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`yaml_emitter_set_width`](../document.lm2#L21520):**
+**Форма вызова [`yaml_emitter_set_width`](../document.lm2#L22975):**
 
 ```lm2
 document\config\libyaml\yaml_emitter_set_width(input_emitter input_width)
@@ -900,15 +934,15 @@ document\config\libyaml\yaml_emitter_set_width(input_emitter input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [in,out] Event object. |
+| `event` | `@yaml_event_t` | [in,out] Event object. |
 
 ```c
 YAML_DECLARE ( void ) yaml_event_delete ( yaml_event_t * event )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`yaml_event_delete`](../document.lm2#L21862):**
+**Форма вызова [`yaml_event_delete`](../document.lm2#L23367):**
 
 ```lm2
 document\config\libyaml\yaml_event_delete(input_event)
@@ -926,13 +960,15 @@ document\config\libyaml\yaml_event_delete(input_event)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 YAML_DECLARE ( int ) yaml_get_max_nest_level ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_get_max_nest_level`](../document.lm2#L21783):**
+**Форма вызова [`yaml_get_max_nest_level`](../document.lm2#L23275):**
 
 ```lm2
 document\config\libyaml\yaml_get_max_nest_level()
@@ -960,9 +996,9 @@ document\config\libyaml\yaml_get_max_nest_level()
 YAML_DECLARE ( void ) yaml_get_version ( int * major , int * minor , int * patch )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`yaml_get_version`](../document.lm2#L21902):**
+**Форма вызова [`yaml_get_version`](../document.lm2#L23288):**
 
 ```lm2
 document\config\libyaml\yaml_get_version(input_major input_minor input_patch)
@@ -980,13 +1016,15 @@ document\config\libyaml\yaml_get_version(input_major input_minor input_patch)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 YAML_DECLARE ( const char * ) yaml_get_version_string ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`yaml_get_version_string`](../document.lm2#L21775):**
+**Форма вызова [`yaml_get_version_string`](../document.lm2#L23267):**
 
 ```lm2
 document\config\libyaml\yaml_get_version_string()
@@ -1006,15 +1044,17 @@ document\config\libyaml\yaml_get_version_string()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] Пустой event object. |
+| `event` | `@yaml_event_t` | [out] Пустой event object. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_mapping_end_event_initialize ( yaml_event_t * event )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_mapping_end_event_initialize`](../document.lm2#L21844):**
+**Форма вызова [`yaml_mapping_end_event_initialize`](../document.lm2#L23349):**
 
 ```lm2
 document\config\libyaml\yaml_mapping_end_event_initialize(input_event)
@@ -1032,19 +1072,21 @@ document\config\libyaml\yaml_mapping_end_event_initialize(input_event)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] Пустой event object. |
-| `anchor` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] Mapping anchor либо NULL. |
-| `tag` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] Mapping tag либо NULL. |
+| `event` | `@yaml_event_t` | [out] Пустой event object. |
+| `anchor` | `@const_yaml_char_t` | [in] Mapping anchor либо NULL. |
+| `tag` | `@const_yaml_char_t` | [in] Mapping tag либо NULL. |
 | `implicit` | `int` | [in] Можно ли опустить tag. |
-| `style` | `c.yaml_mapping_style_t` | [in] Mapping style. |
+| `style` | `yaml_mapping_style_t` | [in] Mapping style. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_mapping_start_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor , const yaml_char_t * tag , int implicit , yaml_mapping_style_t style )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_mapping_start_event_initialize`](../document.lm2#L21586):**
+**Форма вызова [`yaml_mapping_start_event_initialize`](../document.lm2#L23120):**
 
 ```lm2
 document\config\libyaml\yaml_mapping_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
@@ -1062,13 +1104,13 @@ document\config\libyaml\yaml_mapping_start_event_initialize(input_event input_an
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] Parser object. |
+| `parser` | `@yaml_parser_t` | [in,out] Parser object. |
 
 ```c
 YAML_DECLARE ( void ) yaml_parser_delete ( yaml_parser_t * parser )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -1090,7 +1132,7 @@ parser_error:
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-**Форма вызова [`yaml_parser_delete`](../document.lm2#L21880):**
+**Форма вызова [`yaml_parser_delete`](../document.lm2#L23385):**
 
 ```lm2
 document\config\libyaml\yaml_parser_delete(input_parser)
@@ -1108,13 +1150,15 @@ document\config\libyaml\yaml_parser_delete(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [out] Пустой parser object. |
+| `parser` | `@yaml_parser_t` | [out] Пустой parser object. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_parser_initialize ( yaml_parser_t * parser )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1136,7 +1180,7 @@ if (!yaml_emitter_initialize(&emitter))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-**Форма вызова [`yaml_parser_initialize`](../document.lm2#L21872):**
+**Форма вызова [`yaml_parser_initialize`](../document.lm2#L23377):**
 
 ```lm2
 document\config\libyaml\yaml_parser_initialize(input_parser)
@@ -1154,16 +1198,18 @@ document\config\libyaml\yaml_parser_initialize(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] Parser object. |
-| `document` | `@c.yaml_document_t` | [out] Пустой document object. |
+| `parser` | `@yaml_parser_t` | [in,out] Parser object. |
+| `document` | `@yaml_document_t` | [out] Пустой document object. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_parser_load ( yaml_parser_t * parser , yaml_document_t * document )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_parser_load`](../document.lm2#L21729):**
+**Форма вызова [`yaml_parser_load`](../document.lm2#L23210):**
 
 ```lm2
 document\config\libyaml\yaml_parser_load(input_parser input_document)
@@ -1181,14 +1227,16 @@ document\config\libyaml\yaml_parser_load(input_parser input_document)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] Parser object. |
-| `event` | `@c.yaml_event_t` | [out] Пустой event object. |
+| `parser` | `@yaml_parser_t` | [in,out] Parser object. |
+| `event` | `@yaml_event_t` | [out] Пустой event object. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_parser_parse ( yaml_parser_t * parser , yaml_event_t * event )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1210,7 +1258,7 @@ while (!done)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-**Форма вызова [`yaml_parser_parse`](../document.lm2#L21741):**
+**Форма вызова [`yaml_parser_parse`](../document.lm2#L23222):**
 
 ```lm2
 document\config\libyaml\yaml_parser_parse(input_parser input_event)
@@ -1228,16 +1276,18 @@ document\config\libyaml\yaml_parser_parse(input_parser input_event)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] Parser object. |
-| `token` | `@c.yaml_token_t` | [out] Пустой token object. |
+| `parser` | `@yaml_parser_t` | [in,out] Parser object. |
+| `token` | `@yaml_token_t` | [out] Пустой token object. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_parser_scan ( yaml_parser_t * parser , yaml_token_t * token )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_parser_scan`](../document.lm2#L21766):**
+**Форма вызова [`yaml_parser_scan`](../document.lm2#L23247):**
 
 ```lm2
 document\config\libyaml\yaml_parser_scan(input_parser input_token)
@@ -1255,16 +1305,16 @@ document\config\libyaml\yaml_parser_scan(input_parser input_token)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] Parser object. |
-| `encoding` | `c.yaml_encoding_t` | [in] Source encoding. |
+| `parser` | `@yaml_parser_t` | [in,out] Parser object. |
+| `encoding` | `yaml_encoding_t` | [in] Source encoding. |
 
 ```c
 YAML_DECLARE ( void ) yaml_parser_set_encoding ( yaml_parser_t * parser , yaml_encoding_t encoding )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`yaml_parser_set_encoding`](../document.lm2#L21706):**
+**Форма вызова [`yaml_parser_set_encoding`](../document.lm2#L23258):**
 
 ```lm2
 document\config\libyaml\yaml_parser_set_encoding(input_parser input_encoding)
@@ -1282,17 +1332,17 @@ document\config\libyaml\yaml_parser_set_encoding(input_parser input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] Parser object. |
-| `handler` | `@c.yaml_read_handler_t` | [in] Read handler. |
+| `parser` | `@yaml_parser_t` | [in,out] Parser object. |
+| `handler` | `@yaml_read_handler_t` | [in] Read handler. |
 | `data` | `@` | [in] Application data, передаваемые read handler. |
 
 ```c
 YAML_DECLARE ( void ) yaml_parser_set_input ( yaml_parser_t * parser , yaml_read_handler_t * handler , void * data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`yaml_parser_set_input`](../document.lm2#L21754):**
+**Форма вызова [`yaml_parser_set_input`](../document.lm2#L23235):**
 
 ```lm2
 document\config\libyaml\yaml_parser_set_input(input_parser input_handler input_data)
@@ -1310,14 +1360,14 @@ document\config\libyaml\yaml_parser_set_input(input_parser input_handler input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] Parser object. |
-| `file` | `@c.FILE` | [in] Открытый file. |
+| `parser` | `@yaml_parser_t` | [in,out] Parser object. |
+| `file` | `@FILE` | [in] Открытый file. |
 
 ```c
 YAML_DECLARE ( void ) yaml_parser_set_input_file ( yaml_parser_t * parser , FILE * file )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -1339,7 +1389,7 @@ yaml_emitter_set_unicode(&emitter, unicode);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-**Форма вызова [`yaml_parser_set_input_file`](../document.lm2#L21717):**
+**Форма вызова [`yaml_parser_set_input_file`](../document.lm2#L23198):**
 
 ```lm2
 document\config\libyaml\yaml_parser_set_input_file(input_parser input_file)
@@ -1357,17 +1407,17 @@ document\config\libyaml\yaml_parser_set_input_file(input_parser input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.yaml_parser_t` | [in,out] Parser object. |
-| `input` | `c.lmx_documents_libyaml_readonly_unsigned_char_cd5376addc` | [in] Исходные данные. |
+| `parser` | `@yaml_parser_t` | [in,out] Parser object. |
+| `input` | `const_uchar_ptr` | [in] Исходные данные. |
 | `size` | `size_t` | [in] Длина source data, в байтах. |
 
 ```c
 YAML_DECLARE ( void ) yaml_parser_set_input_string ( yaml_parser_t * parser , const unsigned char * input , size_t size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`yaml_parser_set_input_string`](../document.lm2#L21695):**
+**Форма вызова [`yaml_parser_set_input_string`](../document.lm2#L23187):**
 
 ```lm2
 document\config\libyaml\yaml_parser_set_input_string(input_parser input_input input_size)
@@ -1385,22 +1435,24 @@ document\config\libyaml\yaml_parser_set_input_string(input_parser input_input in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] Пустой event object. |
-| `anchor` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] Scalar anchor либо NULL. |
-| `tag` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] Scalar tag либо NULL. |
-| `value` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] Scalar value. |
+| `event` | `@yaml_event_t` | [out] Пустой event object. |
+| `anchor` | `@const_yaml_char_t` | [in] Scalar anchor либо NULL. |
+| `tag` | `@const_yaml_char_t` | [in] Scalar tag либо NULL. |
+| `value` | `@const_yaml_char_t` | [in] Scalar value. |
 | `length` | `int` | [in] Длина scalar value. |
 | `plain_implicit` | `int` | [in] Можно ли опустить tag для plain style. |
 | `quoted_implicit` | `int` | [in] Можно ли опустить tag для любого non-plain style. |
-| `style` | `c.yaml_scalar_style_t` | [in] Scalar style. |
+| `style` | `yaml_scalar_style_t` | [in] Scalar style. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_scalar_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor , const yaml_char_t * tag , const yaml_char_t * value , int length , int plain_implicit , int quoted_implicit , yaml_scalar_style_t style )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_scalar_event_initialize`](../document.lm2#L21628):**
+**Форма вызова [`yaml_scalar_event_initialize`](../document.lm2#L23144):**
 
 ```lm2
 document\config\libyaml\yaml_scalar_event_initialize(input_event input_anchor input_tag input_value input_length input_plain_implicit input_quoted_implicit input_style)
@@ -1418,15 +1470,17 @@ document\config\libyaml\yaml_scalar_event_initialize(input_event input_anchor in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] Пустой event object. |
+| `event` | `@yaml_event_t` | [out] Пустой event object. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_sequence_end_event_initialize ( yaml_event_t * event )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_sequence_end_event_initialize`](../document.lm2#L21849):**
+**Форма вызова [`yaml_sequence_end_event_initialize`](../document.lm2#L23354):**
 
 ```lm2
 document\config\libyaml\yaml_sequence_end_event_initialize(input_event)
@@ -1444,19 +1498,21 @@ document\config\libyaml\yaml_sequence_end_event_initialize(input_event)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] Пустой event object. |
-| `anchor` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] Sequence anchor либо NULL. |
-| `tag` | `c.lmx_documents_libyaml_readonly_yaml_char_t_66340d358b` | [in] Sequence tag либо NULL. |
+| `event` | `@yaml_event_t` | [out] Пустой event object. |
+| `anchor` | `@const_yaml_char_t` | [in] Sequence anchor либо NULL. |
+| `tag` | `@const_yaml_char_t` | [in] Sequence tag либо NULL. |
 | `implicit` | `int` | [in] Можно ли опустить tag. |
-| `style` | `c.yaml_sequence_style_t` | [in] Sequence style. |
+| `style` | `yaml_sequence_style_t` | [in] Sequence style. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_sequence_start_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor , const yaml_char_t * tag , int implicit , yaml_sequence_style_t style )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_sequence_start_event_initialize`](../document.lm2#L21604):**
+**Форма вызова [`yaml_sequence_start_event_initialize`](../document.lm2#L23102):**
 
 ```lm2
 document\config\libyaml\yaml_sequence_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
@@ -1480,9 +1536,9 @@ document\config\libyaml\yaml_sequence_start_event_initialize(input_event input_a
 YAML_DECLARE ( void ) yaml_set_max_nest_level ( int max )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`yaml_set_max_nest_level`](../document.lm2#L21334):**
+**Форма вызова [`yaml_set_max_nest_level`](../document.lm2#L22826):**
 
 ```lm2
 document\config\libyaml\yaml_set_max_nest_level(input_max)
@@ -1500,15 +1556,17 @@ document\config\libyaml\yaml_set_max_nest_level(input_max)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] Пустой event object. |
+| `event` | `@yaml_event_t` | [out] Пустой event object. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_stream_end_event_initialize ( yaml_event_t * event )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_stream_end_event_initialize`](../document.lm2#L21854):**
+**Форма вызова [`yaml_stream_end_event_initialize`](../document.lm2#L23359):**
 
 ```lm2
 document\config\libyaml\yaml_stream_end_event_initialize(input_event)
@@ -1526,16 +1584,18 @@ document\config\libyaml\yaml_stream_end_event_initialize(input_event)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `event` | `@c.yaml_event_t` | [out] Пустой event object. |
-| `encoding` | `c.yaml_encoding_t` | [in] Stream encoding. |
+| `event` | `@yaml_event_t` | [out] Пустой event object. |
+| `encoding` | `yaml_encoding_t` | [in] Stream encoding. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 YAML_DECLARE ( int ) yaml_stream_start_event_initialize ( yaml_event_t * event , yaml_encoding_t encoding )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`yaml_stream_start_event_initialize`](../document.lm2#L21652):**
+**Форма вызова [`yaml_stream_start_event_initialize`](../document.lm2#L23174):**
 
 ```lm2
 document\config\libyaml\yaml_stream_start_event_initialize(input_event input_encoding)
@@ -1553,15 +1613,15 @@ document\config\libyaml\yaml_stream_start_event_initialize(input_event input_enc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `token` | `@c.yaml_token_t` | [in,out] Token object. |
+| `token` | `@yaml_token_t` | [in,out] Token object. |
 
 ```c
 YAML_DECLARE ( void ) yaml_token_delete ( yaml_token_t * token )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`yaml_token_delete`](../document.lm2#L21889):**
+**Форма вызова [`yaml_token_delete`](../document.lm2#L23394):**
 
 ```lm2
 document\config\libyaml\yaml_token_delete(input_token)

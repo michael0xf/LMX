@@ -2,20 +2,20 @@ include: "abi_value_bridge.h"
 include: "<stdlib.h>"
 BridgeAbiLeast8Read:
     @BridgeAbi\Integer: source
-    return: c.int_least8_t
+    return: int_least8_t
     read:
         throws: BridgeAbiError
         []char: text source\decimal
         @: fields sys\descriptor(text)
         @char: bytes (cast: (@char) \(fields\storage))
-        c.int_least8_t: value 0
+        int_least8_t: value 0
         int: status c.lmx_abi_read_least8(bytes, length(text), (@value))
         if: status != 0
             throw: BridgeAbiError(status "Integer does not fit int_least8_t")
         return: value
 ---
 BridgeAbiLeast8Write:
-    c.int_least8_t: value
+    int_least8_t: value
     return: @BridgeAbi\Integer
     write:
         throws: BridgeAbiError

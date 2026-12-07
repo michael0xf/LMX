@@ -10,10 +10,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Jansson | [Справка](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L59013) | Разбор, построение и сериализация JSON со счётчиком ссылок. |
-| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L60169) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
-| cJSON | [Справка](../../docs/core_catalog/bindings/systems_cjson.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L57967) | Разбор и построение JSON через дерево узлов cJSON с явным владением. |
-| jsmn | [Справка](../../docs/core_catalog/bindings/systems_jsmn.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L60135) | Компактная токенизация JSON без выделения памяти. |
+| Jansson | [Справка](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L64734) | Разбор, построение и сериализация JSON со счётчиком ссылок. |
+| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L66020) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
+| cJSON | [Справка](../../docs/core_catalog/bindings/systems_cjson.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L63618) | Разбор и построение JSON через дерево узлов cJSON с явным владением. |
+| jsmn | [Справка](../../docs/core_catalog/bindings/systems_jsmn.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L65966) | Компактная токенизация JSON без выделения памяти. |
 
 <a id="adapter-examples"></a>
 ## Примеры адаптеров на LMX
@@ -39,11 +39,11 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 | `value`, `input`, `text`, `len`, `buffer_length`, `require_null_terminated`, `return_parse_end`, `js` | Текст JSON и его длина; return_parse_end получает место остановки, require_null_terminated требует конец строки после JSON. Jsmn использует parser и предоставленный массив tokens ёмкости num_tokens. |
 | `flags`, `error`, `buffer`, `buflen`, `callback`, `data`, `path` | Режим разбора/вывода, диагностическая ошибка и текстовый буфер либо callback. Jansson callback получает пользовательское data; output/textp получает выделенный текст там, где это предусмотрено. |
 
-- [`document\json\NCJparse`](../../docs/core_catalog/bindings/document.lm2#L60280)
+- [`document\json\NCJparse`](../../docs/core_catalog/bindings/document.lm2#L66053)
 
   Разобрать string в NCjson
 
-  **Форма вызова [`NCJparse`](../../docs/core_catalog/bindings/document.lm2#L60280):**
+  **Форма вызова [`NCJparse`](../../docs/core_catalog/bindings/document.lm2#L66053):**
 
   ```lm2
   document\json\netcdf\NCJparse(input_text input_flags input_jsonp)
@@ -55,11 +55,11 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_c9bf49a1a6b15e60).
 
-- [`document\json\NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L60443)
+- [`document\json\NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L66314)
 
   Разобрать посчитанную string в NCjson
 
-  **Форма вызова [`NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L60443):**
+  **Форма вызова [`NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L66314):**
 
   ```lm2
   document\json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
@@ -71,11 +71,11 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_528ac750b599817b).
 
-- [`document\json\Parse`](../../docs/core_catalog/bindings/document.lm2#L58186)
+- [`document\json\Parse`](../../docs/core_catalog/bindings/document.lm2#L63865)
 
   Укажите блок JSON, и он вернет object cJSON, который вы можете запросить.
 
-  **Форма вызова [`cJSON_Parse`](../../docs/core_catalog/bindings/document.lm2#L58186):**
+  **Форма вызова [`cJSON_Parse`](../../docs/core_catalog/bindings/document.lm2#L63865):**
 
   ```lm2
   document\json\cjson\Parse(input_value)
@@ -87,9 +87,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_c222152e596a3f84).
 
-- [`document\json\ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L58474)
+- [`document\json\ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L64111)
 
-  **Форма вызова [`cJSON_ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L58474):**
+  **Форма вызова [`cJSON_ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L64111):**
 
   ```lm2
   document\json\cjson\ParseWithLength(input_value input_buffer_length)
@@ -101,9 +101,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_38d234b288ea6b0c).
 
-- [`document\json\ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L58490)
+- [`document\json\ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L64127)
 
-  **Форма вызова [`cJSON_ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L58490):**
+  **Форма вызова [`cJSON_ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L64127):**
 
   ```lm2
   document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
@@ -115,11 +115,11 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_2f39b2e2b0a8865a).
 
-- [`document\json\ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L58462)
+- [`document\json\ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L64087)
 
   Если передать pointer в return_parse_end и разбор завершится ошибкой, в return_parse_end будет записан pointer на место ошибки, совпадающий с результатом cJSON_GetErrorPtr().
 
-  **Форма вызова [`cJSON_ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L58462):**
+  **Форма вызова [`cJSON_ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L64087):**
 
   ```lm2
   document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
@@ -131,11 +131,11 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_dd90774df991f74c).
 
-- [`document\json\jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L60152)
+- [`document\json\jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L66003)
 
   Запустите parser JSON. Он анализирует string данных JSON и формирует array token, каждый из которых описывает один object JSON.
 
-  **Форма вызова [`jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L60152):**
+  **Форма вызова [`jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L66003):**
 
   ```lm2
   document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
@@ -147,9 +147,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_jsmn.ru.md#method-capi_b68087f984a35ebb).
 
-- [`document\json\load_callback`](../../docs/core_catalog/bindings/document.lm2#L59183)
+- [`document\json\load_callback`](../../docs/core_catalog/bindings/document.lm2#L65005)
 
-  **Форма вызова [`json_load_callback`](../../docs/core_catalog/bindings/document.lm2#L59183):**
+  **Форма вызова [`json_load_callback`](../../docs/core_catalog/bindings/document.lm2#L65005):**
 
   ```lm2
   document\json\jansson\load_callback(input_callback input_data input_flags input_error)
@@ -161,9 +161,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_acbecc7c12490e3c).
 
-- [`document\json\load_file`](../../docs/core_catalog/bindings/document.lm2#L59264)
+- [`document\json\load_file`](../../docs/core_catalog/bindings/document.lm2#L64947)
 
-  **Форма вызова [`json_load_file`](../../docs/core_catalog/bindings/document.lm2#L59264):**
+  **Форма вызова [`json_load_file`](../../docs/core_catalog/bindings/document.lm2#L64947):**
 
   ```lm2
   document\json\jansson\load_file(input_path input_flags input_error)
@@ -175,9 +175,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_36896f715ddbdb93).
 
-- [`document\json\loadb`](../../docs/core_catalog/bindings/document.lm2#L59280)
+- [`document\json\loadb`](../../docs/core_catalog/bindings/document.lm2#L64963)
 
-  **Форма вызова [`json_loadb`](../../docs/core_catalog/bindings/document.lm2#L59280):**
+  **Форма вызова [`json_loadb`](../../docs/core_catalog/bindings/document.lm2#L64963):**
 
   ```lm2
   document\json\jansson\loadb(input_buffer input_buflen input_flags input_error)
@@ -189,9 +189,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_5bf3eaac1de535e5).
 
-- [`document\json\loadf`](../../docs/core_catalog/bindings/document.lm2#L59430)
+- [`document\json\loadf`](../../docs/core_catalog/bindings/document.lm2#L65043)
 
-  **Форма вызова [`json_loadf`](../../docs/core_catalog/bindings/document.lm2#L59430):**
+  **Форма вызова [`json_loadf`](../../docs/core_catalog/bindings/document.lm2#L65043):**
 
   ```lm2
   document\json\jansson\loadf(input_input input_flags input_error)
@@ -203,9 +203,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_e3b35f6ca70aec5d).
 
-- [`document\json\loadfd`](../../docs/core_catalog/bindings/document.lm2#L59416)
+- [`document\json\loadfd`](../../docs/core_catalog/bindings/document.lm2#L64989)
 
-  **Форма вызова [`json_loadfd`](../../docs/core_catalog/bindings/document.lm2#L59416):**
+  **Форма вызова [`json_loadfd`](../../docs/core_catalog/bindings/document.lm2#L64989):**
 
   ```lm2
   document\json\jansson\loadfd(input_input input_flags input_error)
@@ -217,9 +217,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_28c0cf96ce9ee470).
 
-- [`document\json\loads`](../../docs/core_catalog/bindings/document.lm2#L59251)
+- [`document\json\loads`](../../docs/core_catalog/bindings/document.lm2#L64934)
 
-  **Форма вызова [`json_loads`](../../docs/core_catalog/bindings/document.lm2#L59251):**
+  **Форма вызова [`json_loads`](../../docs/core_catalog/bindings/document.lm2#L64934):**
 
   ```lm2
   document\json\jansson\loads(input_input input_flags input_error)
@@ -241,11 +241,11 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 ```lm2
 Examples:
     usage:
-        @c.jsmn_parser: parser
-        c.lmx_systems_jsmn_readonly_char_ce5e7b48c5: js
-        c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c: len
-        @c.jsmntok_t: tokens
-        c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: num_tokens
+        @document\json\jsmn\jsmn_parser: parser
+        const_char_ptr: js
+        const_size_t: len
+        @document\json\jsmn\jsmntok_t: tokens
+        const_uint: num_tokens
         return: int
         run:
             return: document\json\jsmn_parse(parser js len tokens num_tokens)
@@ -281,7 +281,7 @@ Examples:
 | Read tokens[2].start from the actual parsed token array. The value token points to the digit 1. | `5` |
 | Read tokens[2].end from the actual parsed token array. The value token points to the digit 1. | `6` |
 
-[Пример LMX](../../docs/core_catalog/bindings/systems_jsmn.help.lm2#L77) · [Проверка LMX](../../docs/core_catalog/bindings/systems_jsmn.help.lm2#L148)
+[Пример LMX](../../docs/core_catalog/bindings/systems_jsmn.help.lm2#L78) · [Проверка LMX](../../docs/core_catalog/bindings/systems_jsmn.help.lm2#L149)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -298,11 +298,11 @@ Examples:
 | `name`, `key`, `string`, `key_len` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 | `number`, `boolean`, `raw` | Скалярное значение, исходный текст или массив значений для создания JSON. Sort в NCJ обозначает разновидность JSON-узла. |
 
-- [`document\json\cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L58016)
+- [`document\json\cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L63707)
 
   Сортирует member object в алфавитном порядке.
 
-  **Форма вызова [`cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L58016):**
+  **Форма вызова [`cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L63707):**
 
   ```lm2
   document\json\cjson\cJSONUtils_SortObject(input_object)
@@ -314,9 +314,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_fefb9b455083d88c).
 
-- [`document\json\AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L58257)
+- [`document\json\AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L63939)
 
-  **Форма вызова [`cJSON_AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L58257):**
+  **Форма вызова [`cJSON_AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L63939):**
 
   ```lm2
   document\json\cjson\AddArrayToObject(input_object input_name)
@@ -328,9 +328,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_c928ad112b484a48).
 
-- [`document\json\AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L58229)
+- [`document\json\AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L63979)
 
-  **Форма вызова [`cJSON_AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L58229):**
+  **Форма вызова [`cJSON_AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L63979):**
 
   ```lm2
   document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
@@ -342,7 +342,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_ae503c3f6aa00f53).
 
-- [`document\json\AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L58263)
+- [`document\json\AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L63945)
 
   **Фрагмент исходного примера:**
 
@@ -364,7 +364,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cJSON_AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L58263):**
+  **Форма вызова [`cJSON_AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L63945):**
 
   ```lm2
   document\json\cjson\AddFalseToObject(input_object input_name)
@@ -376,9 +376,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_619bfe8fef63a269).
 
-- [`document\json\AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L58632)
+- [`document\json\AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L64257)
 
-  **Форма вызова [`cJSON_AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L58632):**
+  **Форма вызова [`cJSON_AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L64257):**
 
   ```lm2
   document\json\cjson\AddItemReferenceToObject(input_object input_string input_item)
@@ -390,7 +390,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_ccb9c7b509eb5562).
 
-- [`document\json\AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L58639)
+- [`document\json\AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L64264)
 
   **Фрагмент исходного примера:**
 
@@ -412,7 +412,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cJSON_AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L58639):**
+  **Форма вызова [`cJSON_AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L64264):**
 
   ```lm2
   document\json\cjson\AddItemToObject(input_object input_string input_item)
@@ -424,11 +424,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_a7bba9352476a968).
 
-- [`document\json\AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L58649)
+- [`document\json\AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L64274)
 
   Используйте это, когда string определенно является константой (т. е. литералом или почти таким же) и определенно переживет object cJSON. предупреждение: при использовании этой function всегда проверяйте, чтобы (item->type & cJSON_StringIsConst) было равно нулю перед записью в `item->string`.
 
-  **Форма вызова [`cJSON_AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L58649):**
+  **Форма вызова [`cJSON_AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L64274):**
 
   ```lm2
   document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
@@ -440,11 +440,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_8f0b8b8e2e420729).
 
-- [`document\json\AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L58271)
+- [`document\json\AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L63953)
 
   Вспомогательные function для одновременного создания и добавления элементов к object. В случае сбоя они возвращают добавленный элемент или NULL.
 
-  **Форма вызова [`cJSON_AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L58271):**
+  **Форма вызова [`cJSON_AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L63953):**
 
   ```lm2
   document\json\cjson\AddNullToObject(input_object input_name)
@@ -456,7 +456,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_0b051d5f7a7d4b73).
 
-- [`document\json\AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L58297)
+- [`document\json\AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L64036)
 
   **Фрагмент исходного примера:**
 
@@ -478,7 +478,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cJSON_AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L58297):**
+  **Форма вызова [`cJSON_AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L64036):**
 
   ```lm2
   document\json\cjson\AddNumberToObject(input_object input_name input_number)
@@ -490,9 +490,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_baa5a20a052977bd).
 
-- [`document\json\AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L58277)
+- [`document\json\AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L63959)
 
-  **Форма вызова [`cJSON_AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L58277):**
+  **Форма вызова [`cJSON_AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L63959):**
 
   ```lm2
   document\json\cjson\AddObjectToObject(input_object input_name)
@@ -504,9 +504,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_ad1fcafe6f903629).
 
-- [`document\json\AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L58344)
+- [`document\json\AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L63993)
 
-  **Форма вызова [`cJSON_AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L58344):**
+  **Форма вызова [`cJSON_AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L63993):**
 
   ```lm2
   document\json\cjson\AddRawToObject(input_object input_name input_raw)
@@ -518,7 +518,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_2b2aade8d745c3fa).
 
-- [`document\json\AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L58357)
+- [`document\json\AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L64006)
 
   **Фрагмент исходного примера:**
 
@@ -540,7 +540,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cJSON_AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L58357):**
+  **Форма вызова [`cJSON_AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L64006):**
 
   ```lm2
   document\json\cjson\AddStringToObject(input_object input_name input_string)
@@ -552,9 +552,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_123a39cfe586905a).
 
-- [`document\json\AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L58283)
+- [`document\json\AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L63965)
 
-  **Форма вызова [`cJSON_AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L58283):**
+  **Форма вызова [`cJSON_AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L63965):**
 
   ```lm2
   document\json\cjson\AddTrueToObject(input_object input_name)
@@ -566,7 +566,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_96b4a336b95e6828).
 
-- [`document\json\CreateObject`](../../docs/core_catalog/bindings/document.lm2#L58785)
+- [`document\json\CreateObject`](../../docs/core_catalog/bindings/document.lm2#L64464)
 
   **Фрагмент исходного примера:**
 
@@ -588,7 +588,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cJSON_CreateObject`](../../docs/core_catalog/bindings/document.lm2#L58785):**
+  **Форма вызова [`cJSON_CreateObject`](../../docs/core_catalog/bindings/document.lm2#L64464):**
 
   ```lm2
   document\json\cjson\CreateObject()
@@ -600,11 +600,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_06f026ea9c0a7001).
 
-- [`document\json\CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L58047)
+- [`document\json\CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L64556)
 
   Создайте object/array, который ссылается только на его элементы, чтобы они не были освобождены cJSON_Delete.
 
-  **Форма вызова [`cJSON_CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L58047):**
+  **Форма вызова [`cJSON_CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L64556):**
 
   ```lm2
   document\json\cjson\CreateObjectReference(input_child)
@@ -616,9 +616,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_4572a5afe012f72c).
 
-- [`document\json\DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L58600)
+- [`document\json\DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L64225)
 
-  **Форма вызова [`cJSON_DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L58600):**
+  **Форма вызова [`cJSON_DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L64225):**
 
   ```lm2
   document\json\cjson\DeleteItemFromObject(input_object input_string)
@@ -630,9 +630,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_6a81a6b560582431).
 
-- [`document\json\DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L58584)
+- [`document\json\DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L64209)
 
-  **Форма вызова [`cJSON_DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L58584):**
+  **Форма вызова [`cJSON_DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L64209):**
 
   ```lm2
   document\json\cjson\DetachItemFromObject(input_object input_string)
@@ -644,9 +644,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_b7e2e074353e57a1).
 
-- [`document\json\IsObject`](../../docs/core_catalog/bindings/document.lm2#L58104)
+- [`document\json\IsObject`](../../docs/core_catalog/bindings/document.lm2#L63783)
 
-  **Форма вызова [`cJSON_IsObject`](../../docs/core_catalog/bindings/document.lm2#L58104):**
+  **Форма вызова [`cJSON_IsObject`](../../docs/core_catalog/bindings/document.lm2#L63783):**
 
   ```lm2
   document\json\cjson\IsObject(input_item)
@@ -658,9 +658,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_a563c3dcd6c9d40b).
 
-- [`document\json\ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L58662)
+- [`document\json\ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L64287)
 
-  **Форма вызова [`cJSON_ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L58662):**
+  **Форма вызова [`cJSON_ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L64287):**
 
   ```lm2
   document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
@@ -672,11 +672,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_b287c1ebacdd63b8).
 
-- [`document\json\object`](../../docs/core_catalog/bindings/document.lm2#L59782)
+- [`document\json\object`](../../docs/core_catalog/bindings/document.lm2#L65517)
 
   строительство, разрушение, reference count
 
-  **Форма вызова [`json_object`](../../docs/core_catalog/bindings/document.lm2#L59782):**
+  **Форма вызова [`json_object`](../../docs/core_catalog/bindings/document.lm2#L65517):**
 
   ```lm2
   document\json\jansson\object()
@@ -688,9 +688,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_df3b87cba35b0d34).
 
-- [`document\json\object_set`](../../docs/core_catalog/bindings/document.lm2#L59536)
+- [`document\json\object_set`](../../docs/core_catalog/bindings/document.lm2#L65259)
 
-  **Форма вызова [`json_object_set`](../../docs/core_catalog/bindings/document.lm2#L59536):**
+  **Форма вызова [`json_object_set`](../../docs/core_catalog/bindings/document.lm2#L65259):**
 
   ```lm2
   document\json\jansson\object_set(input_object input_key input_value)
@@ -702,9 +702,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_6926838d71aa1297).
 
-- [`document\json\object_set_new`](../../docs/core_catalog/bindings/document.lm2#L59543)
+- [`document\json\object_set_new`](../../docs/core_catalog/bindings/document.lm2#L65266)
 
-  **Форма вызова [`json_object_set_new`](../../docs/core_catalog/bindings/document.lm2#L59543):**
+  **Форма вызова [`json_object_set_new`](../../docs/core_catalog/bindings/document.lm2#L65266):**
 
   ```lm2
   document\json\jansson\object_set_new(input_object input_key input_value)
@@ -716,9 +716,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_a1600c98a4ec8a45).
 
-- [`document\json\object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59550)
+- [`document\json\object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65273)
 
-  **Форма вызова [`json_object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59550):**
+  **Форма вызова [`json_object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65273):**
 
   ```lm2
   document\json\jansson\object_set_new_nocheck(input_object input_key input_value)
@@ -730,9 +730,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_9fa00a26348d6396).
 
-- [`document\json\object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59557)
+- [`document\json\object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65280)
 
-  **Форма вызова [`json_object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59557):**
+  **Форма вызова [`json_object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65280):**
 
   ```lm2
   document\json\jansson\object_set_nocheck(input_object input_key input_value)
@@ -744,9 +744,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_db2cdf4417e59ae4).
 
-- [`document\json\object_setn`](../../docs/core_catalog/bindings/document.lm2#L59607)
+- [`document\json\object_setn`](../../docs/core_catalog/bindings/document.lm2#L65330)
 
-  **Форма вызова [`json_object_setn`](../../docs/core_catalog/bindings/document.lm2#L59607):**
+  **Форма вызова [`json_object_setn`](../../docs/core_catalog/bindings/document.lm2#L65330):**
 
   ```lm2
   document\json\jansson\object_setn(input_object input_key input_key_len input_value)
@@ -758,9 +758,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_604d5b2e90993f06).
 
-- [`document\json\object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L59615)
+- [`document\json\object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L65338)
 
-  **Форма вызова [`json_object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L59615):**
+  **Форма вызова [`json_object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L65338):**
 
   ```lm2
   document\json\jansson\object_setn_new(input_object input_key input_key_len input_value)
@@ -772,9 +772,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_0832371603b01bc9).
 
-- [`document\json\object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59623)
+- [`document\json\object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65346)
 
-  **Форма вызова [`json_object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59623):**
+  **Форма вызова [`json_object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65346):**
 
   ```lm2
   document\json\jansson\object_setn_new_nocheck(input_object input_key input_key_len input_value)
@@ -786,9 +786,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_7a445da625e4a061).
 
-- [`document\json\object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59631)
+- [`document\json\object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65354)
 
-  **Форма вызова [`json_object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59631):**
+  **Форма вызова [`json_object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65354):**
 
   ```lm2
   document\json\jansson\object_setn_nocheck(input_object input_key input_key_len input_value)
@@ -800,9 +800,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_ed03800cc7758b22).
 
-- [`document\json\object_update`](../../docs/core_catalog/bindings/document.lm2#L59888)
+- [`document\json\object_update`](../../docs/core_catalog/bindings/document.lm2#L65719)
 
-  **Форма вызова [`json_object_update`](../../docs/core_catalog/bindings/document.lm2#L59888):**
+  **Форма вызова [`json_object_update`](../../docs/core_catalog/bindings/document.lm2#L65719):**
 
   ```lm2
   document\json\jansson\object_update(input_object input_other)
@@ -814,9 +814,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_8cf319e82df3b81f).
 
-- [`document\json\object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L59894)
+- [`document\json\object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L65725)
 
-  **Форма вызова [`json_object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L59894):**
+  **Форма вызова [`json_object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L65725):**
 
   ```lm2
   document\json\jansson\object_update_existing(input_object input_other)
@@ -828,9 +828,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_96450ad155847e8d).
 
-- [`document\json\object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L59900)
+- [`document\json\object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L65731)
 
-  **Форма вызова [`json_object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L59900):**
+  **Форма вызова [`json_object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L65731):**
 
   ```lm2
   document\json\jansson\object_update_existing_new(input_object input_other)
@@ -842,9 +842,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_d53ae2f80899f516).
 
-- [`document\json\object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L59906)
+- [`document\json\object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L65737)
 
-  **Форма вызова [`json_object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L59906):**
+  **Форма вызова [`json_object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L65737):**
 
   ```lm2
   document\json\jansson\object_update_missing(input_object input_other)
@@ -856,9 +856,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_12b42e93aae5309c).
 
-- [`document\json\object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L59912)
+- [`document\json\object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L65743)
 
-  **Форма вызова [`json_object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L59912):**
+  **Форма вызова [`json_object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L65743):**
 
   ```lm2
   document\json\jansson\object_update_missing_new(input_object input_other)
@@ -870,9 +870,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_f9b786af0ae451a1).
 
-- [`document\json\object_update_new`](../../docs/core_catalog/bindings/document.lm2#L59918)
+- [`document\json\object_update_new`](../../docs/core_catalog/bindings/document.lm2#L65749)
 
-  **Форма вызова [`json_object_update_new`](../../docs/core_catalog/bindings/document.lm2#L59918):**
+  **Форма вызова [`json_object_update_new`](../../docs/core_catalog/bindings/document.lm2#L65749):**
 
   ```lm2
   document\json\jansson\object_update_new(input_object input_other)
@@ -884,9 +884,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_246acb6a7ed3e814).
 
-- [`document\json\object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L59924)
+- [`document\json\object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L65755)
 
-  **Форма вызова [`json_object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L59924):**
+  **Форма вызова [`json_object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L65755):**
 
   ```lm2
   document\json\jansson\object_update_recursive(input_object input_other)
@@ -905,11 +905,11 @@ Examples:
 | `object`, `value` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
 | `iter`, `key`, `string`, `key_len` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 
-- [`document\json\GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L58440)
+- [`document\json\GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L64065)
 
   Получите предмет "string" с object. Нечувствителен к регистру.
 
-  **Форма вызова [`cJSON_GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L58440):**
+  **Форма вызова [`cJSON_GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L64065):**
 
   ```lm2
   document\json\cjson\GetObjectItem(input_object input_string)
@@ -921,9 +921,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_4fc6f4796a64735d).
 
-- [`document\json\GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58446)
+- [`document\json\GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64071)
 
-  **Форма вызова [`cJSON_GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58446):**
+  **Форма вызова [`cJSON_GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64071):**
 
   ```lm2
   document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
@@ -935,9 +935,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_d0b754680b26cd14).
 
-- [`document\json\HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L58382)
+- [`document\json\HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L64394)
 
-  **Форма вызова [`cJSON_HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L58382):**
+  **Форма вызова [`cJSON_HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L64394):**
 
   ```lm2
   document\json\cjson\HasObjectItem(input_object input_string)
@@ -949,9 +949,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_0c8915191b68c279).
 
-- [`document\json\object_get`](../../docs/core_catalog/bindings/document.lm2#L59308)
+- [`document\json\object_get`](../../docs/core_catalog/bindings/document.lm2#L65055)
 
-  **Форма вызова [`json_object_get`](../../docs/core_catalog/bindings/document.lm2#L59308):**
+  **Форма вызова [`json_object_get`](../../docs/core_catalog/bindings/document.lm2#L65055):**
 
   ```lm2
   document\json\jansson\object_get(input_object input_key)
@@ -963,9 +963,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_afffdcd3a11c9e43).
 
-- [`document\json\object_getn`](../../docs/core_catalog/bindings/document.lm2#L59335)
+- [`document\json\object_getn`](../../docs/core_catalog/bindings/document.lm2#L65082)
 
-  **Форма вызова [`json_object_getn`](../../docs/core_catalog/bindings/document.lm2#L59335):**
+  **Форма вызова [`json_object_getn`](../../docs/core_catalog/bindings/document.lm2#L65082):**
 
   ```lm2
   document\json\jansson\object_getn(input_object input_key input_key_len)
@@ -977,9 +977,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_1642e37251124437).
 
-- [`document\json\object_iter`](../../docs/core_catalog/bindings/document.lm2#L59942)
+- [`document\json\object_iter`](../../docs/core_catalog/bindings/document.lm2#L65773)
 
-  **Форма вызова [`json_object_iter`](../../docs/core_catalog/bindings/document.lm2#L59942):**
+  **Форма вызова [`json_object_iter`](../../docs/core_catalog/bindings/document.lm2#L65773):**
 
   ```lm2
   document\json\jansson\object_iter(input_object)
@@ -991,9 +991,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_e72b38bd02231c31).
 
-- [`document\json\object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L59505)
+- [`document\json\object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L65228)
 
-  **Форма вызова [`json_object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L59505):**
+  **Форма вызова [`json_object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L65228):**
 
   ```lm2
   document\json\jansson\object_iter_at(input_object input_key)
@@ -1005,9 +1005,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_a9f9ed56186d5497).
 
-- [`document\json\object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L59798)
+- [`document\json\object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L65533)
 
-  **Форма вызова [`json_object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L59798):**
+  **Форма вызова [`json_object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L65533):**
 
   ```lm2
   document\json\jansson\object_iter_key(input_iter)
@@ -1019,9 +1019,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_16bd40e6dde5530b).
 
-- [`document\json\object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L59816)
+- [`document\json\object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L65551)
 
-  **Форма вызова [`json_object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L59816):**
+  **Форма вызова [`json_object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L65551):**
 
   ```lm2
   document\json\jansson\object_iter_key_len(input_iter)
@@ -1033,9 +1033,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_194636187f291866).
 
-- [`document\json\object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L59655)
+- [`document\json\object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L65390)
 
-  **Форма вызова [`json_object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L59655):**
+  **Форма вызова [`json_object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L65390):**
 
   ```lm2
   document\json\jansson\object_iter_next(input_object input_iter)
@@ -1047,9 +1047,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_b18e5190b4f150a7).
 
-- [`document\json\object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L59669)
+- [`document\json\object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L65404)
 
-  **Форма вызова [`json_object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L59669):**
+  **Форма вызова [`json_object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L65404):**
 
   ```lm2
   document\json\jansson\object_iter_set(input_object input_iter input_value)
@@ -1061,9 +1061,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_bc4ba060d23de549).
 
-- [`document\json\object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L59676)
+- [`document\json\object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L65411)
 
-  **Форма вызова [`json_object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L59676):**
+  **Форма вызова [`json_object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L65411):**
 
   ```lm2
   document\json\jansson\object_iter_set_new(input_object input_iter input_value)
@@ -1075,9 +1075,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_1ad545e32d6ba13e).
 
-- [`document\json\object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L59807)
+- [`document\json\object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L65542)
 
-  **Форма вызова [`json_object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L59807):**
+  **Форма вызова [`json_object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L65542):**
 
   ```lm2
   document\json\jansson\object_iter_value(input_iter)
@@ -1089,9 +1089,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_a0e6b0b13694788d).
 
-- [`document\json\object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L59032)
+- [`document\json\object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L64742)
 
-  **Форма вызова [`json_object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L59032):**
+  **Форма вызова [`json_object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L64742):**
 
   ```lm2
   document\json\jansson\object_key_to_iter(input_key)
@@ -1103,9 +1103,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_df16e3d0369d958f).
 
-- [`document\json\object_size`](../../docs/core_catalog/bindings/document.lm2#L59094)
+- [`document\json\object_size`](../../docs/core_catalog/bindings/document.lm2#L65599)
 
-  **Форма вызова [`json_object_size`](../../docs/core_catalog/bindings/document.lm2#L59094):**
+  **Форма вызова [`json_object_size`](../../docs/core_catalog/bindings/document.lm2#L65599):**
 
   ```lm2
   document\json\jansson\object_size(input_object)
@@ -1124,11 +1124,11 @@ Examples:
 | `object`, `newitem`, `target` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
 | `string`, `key`, `key_len` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 
-- [`document\json\cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L58150)
+- [`document\json\cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L63829)
 
   Учитывая корневой object и целевой object, создайте pointer от одного к другому.
 
-  **Форма вызова [`cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L58150):**
+  **Форма вызова [`cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L63829):**
 
   ```lm2
   document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
@@ -1140,9 +1140,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_49935e5612b8f5ae).
 
-- [`document\json\cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58021)
+- [`document\json\cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63712)
 
-  **Форма вызова [`cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58021):**
+  **Форма вызова [`cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63712):**
 
   ```lm2
   document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
@@ -1154,9 +1154,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_9981830564d954f0).
 
-- [`document\json\DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58606)
+- [`document\json\DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64231)
 
-  **Форма вызова [`cJSON_DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58606):**
+  **Форма вызова [`cJSON_DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64231):**
 
   ```lm2
   document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
@@ -1168,9 +1168,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_0f9e66223f1bfa29).
 
-- [`document\json\DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58590)
+- [`document\json\DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64215)
 
-  **Форма вызова [`cJSON_DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58590):**
+  **Форма вызова [`cJSON_DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64215):**
 
   ```lm2
   document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
@@ -1182,9 +1182,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_a7e695f9f8d08be0).
 
-- [`document\json\ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58669)
+- [`document\json\ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64294)
 
-  **Форма вызова [`cJSON_ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58669):**
+  **Форма вызова [`cJSON_ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64294):**
 
   ```lm2
   document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
@@ -1196,9 +1196,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_91544beecd21763f).
 
-- [`document\json\object_clear`](../../docs/core_catalog/bindings/document.lm2#L59933)
+- [`document\json\object_clear`](../../docs/core_catalog/bindings/document.lm2#L65764)
 
-  **Форма вызова [`json_object_clear`](../../docs/core_catalog/bindings/document.lm2#L59933):**
+  **Форма вызова [`json_object_clear`](../../docs/core_catalog/bindings/document.lm2#L65764):**
 
   ```lm2
   document\json\jansson\object_clear(input_object)
@@ -1210,9 +1210,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_200ba5602528a847).
 
-- [`document\json\object_del`](../../docs/core_catalog/bindings/document.lm2#L59494)
+- [`document\json\object_del`](../../docs/core_catalog/bindings/document.lm2#L65217)
 
-  **Форма вызова [`json_object_del`](../../docs/core_catalog/bindings/document.lm2#L59494):**
+  **Форма вызова [`json_object_del`](../../docs/core_catalog/bindings/document.lm2#L65217):**
 
   ```lm2
   document\json\jansson\object_del(input_object input_key)
@@ -1224,9 +1224,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_4da1123788a4be94).
 
-- [`document\json\object_deln`](../../docs/core_catalog/bindings/document.lm2#L59571)
+- [`document\json\object_deln`](../../docs/core_catalog/bindings/document.lm2#L65294)
 
-  **Форма вызова [`json_object_deln`](../../docs/core_catalog/bindings/document.lm2#L59571):**
+  **Форма вызова [`json_object_deln`](../../docs/core_catalog/bindings/document.lm2#L65294):**
 
   ```lm2
   document\json\jansson\object_deln(input_object input_key input_key_len)
@@ -1238,11 +1238,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_d9b3ba101d370768).
 
-- [`document\json\object_seed`](../../docs/core_catalog/bindings/document.lm2#L59971)
+- [`document\json\object_seed`](../../docs/core_catalog/bindings/document.lm2#L65802)
 
   геттеры, сеттеры, манипуляция
 
-  **Форма вызова [`json_object_seed`](../../docs/core_catalog/bindings/document.lm2#L59971):**
+  **Форма вызова [`json_object_seed`](../../docs/core_catalog/bindings/document.lm2#L65802):**
 
   ```lm2
   document\json\jansson\object_seed(input_seed)
@@ -1265,11 +1265,11 @@ Examples:
 | `index`, `which`, `count`, `ind` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 | `numbers`, `strings` | Скалярное значение, исходный текст или массив значений для создания JSON. Sort в NCJ обозначает разновидность JSON-узла. |
 
-- [`document\json\cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L58245)
+- [`document\json\cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L64022)
 
   Утилита для создания записей array патчей.
 
-  **Форма вызова [`cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L58245):**
+  **Форма вызова [`cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L64022):**
 
   ```lm2
   document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
@@ -1281,11 +1281,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_a07c7d30624aa936).
 
-- [`document\json\AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L58813)
+- [`document\json\AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L64492)
 
   Добавить ссылку на элемент в указанный array/object. Используйте это, если вы хотите добавить существующий cJSON к новому cJSON, но не хотите повредить существующий cJSON.
 
-  **Форма вызова [`cJSON_AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L58813):**
+  **Форма вызова [`cJSON_AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L64492):**
 
   ```lm2
   document\json\cjson\AddItemReferenceToArray(input_array input_item)
@@ -1297,7 +1297,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_b4e1b120b313bb47).
 
-- [`document\json\AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L58820)
+- [`document\json\AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L64499)
 
   Добавить элемент в указанный array/object.
 
@@ -1321,7 +1321,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cJSON_AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L58820):**
+  **Форма вызова [`cJSON_AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L64499):**
 
   ```lm2
   document\json\cjson\AddItemToArray(input_array input_item)
@@ -1333,7 +1333,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_ef79228db58cf768).
 
-- [`document\json\CreateArray`](../../docs/core_catalog/bindings/document.lm2#L58769)
+- [`document\json\CreateArray`](../../docs/core_catalog/bindings/document.lm2#L64448)
 
   **Фрагмент исходного примера:**
 
@@ -1355,7 +1355,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cJSON_CreateArray`](../../docs/core_catalog/bindings/document.lm2#L58769):**
+  **Форма вызова [`cJSON_CreateArray`](../../docs/core_catalog/bindings/document.lm2#L64448):**
 
   ```lm2
   document\json\cjson\CreateArray()
@@ -1367,9 +1367,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_ddc3525e2fb4c934).
 
-- [`document\json\CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L58041)
+- [`document\json\CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L64550)
 
-  **Форма вызова [`cJSON_CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L58041):**
+  **Форма вызова [`cJSON_CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L64550):**
 
   ```lm2
   document\json\cjson\CreateArrayReference(input_child)
@@ -1381,9 +1381,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_12d7a6c318ff6b47).
 
-- [`document\json\CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L58514)
+- [`document\json\CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L64139)
 
-  **Форма вызова [`cJSON_CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L58514):**
+  **Форма вызова [`cJSON_CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L64139):**
 
   ```lm2
   document\json\cjson\CreateDoubleArray(input_numbers input_count)
@@ -1395,9 +1395,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_6de62591e40aaef6).
 
-- [`document\json\CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L58526)
+- [`document\json\CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L64151)
 
-  **Форма вызова [`cJSON_CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L58526):**
+  **Форма вызова [`cJSON_CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L64151):**
 
   ```lm2
   document\json\cjson\CreateFloatArray(input_numbers input_count)
@@ -1409,7 +1409,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_73a73a8a11767810).
 
-- [`document\json\CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L58540)
+- [`document\json\CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L64165)
 
   Эти утилиты создают array элементов количества. Число parameter не может быть больше количества элементов в числовом array, иначе доступ к array будет за пределами границ.
 
@@ -1433,7 +1433,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cJSON_CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L58540):**
+  **Форма вызова [`cJSON_CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L64165):**
 
   ```lm2
   document\json\cjson\CreateIntArray(input_numbers input_count)
@@ -1445,7 +1445,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_d868d9881e6c8bea).
 
-- [`document\json\CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L58502)
+- [`document\json\CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L64099)
 
   **Фрагмент исходного примера:**
 
@@ -1467,7 +1467,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cJSON_CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L58502):**
+  **Форма вызова [`cJSON_CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L64099):**
 
   ```lm2
   document\json\cjson\CreateStringArray(input_strings input_count)
@@ -1479,9 +1479,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_6a4825ad69241e2d).
 
-- [`document\json\DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L58704)
+- [`document\json\DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L64329)
 
-  **Форма вызова [`cJSON_DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L58704):**
+  **Форма вызова [`cJSON_DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L64329):**
 
   ```lm2
   document\json\cjson\DeleteItemFromArray(input_array input_which)
@@ -1493,9 +1493,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_5516e9f341108c34).
 
-- [`document\json\DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L58694)
+- [`document\json\DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L64319)
 
-  **Форма вызова [`cJSON_DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L58694):**
+  **Форма вызова [`cJSON_DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L64319):**
 
   ```lm2
   document\json\cjson\DetachItemFromArray(input_array input_which)
@@ -1507,11 +1507,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_96fd59068a047c58).
 
-- [`document\json\DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L58553)
+- [`document\json\DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L64178)
 
   Удалить/отсоединить элементы из array/object.
 
-  **Форма вызова [`cJSON_DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L58553):**
+  **Форма вызова [`cJSON_DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L64178):**
 
   ```lm2
   document\json\cjson\DetachItemViaPointer(input_parent input_item)
@@ -1523,11 +1523,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_c0efa9342246610d).
 
-- [`document\json\GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L58395)
+- [`document\json\GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L64407)
 
   Получите номер элемента "index" из array "array". Возвращает NULL в случае неудачи.
 
-  **Форма вызова [`cJSON_GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L58395):**
+  **Форма вызова [`cJSON_GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L64407):**
 
   ```lm2
   document\json\cjson\GetArrayItem(input_array input_index)
@@ -1539,11 +1539,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_7ab11c51415909db).
 
-- [`document\json\GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L58032)
+- [`document\json\GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L64541)
 
   Возвращает количество элементов в array (или object).
 
-  **Форма вызова [`cJSON_GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L58032):**
+  **Форма вызова [`cJSON_GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L64541):**
 
   ```lm2
   document\json\cjson\GetArraySize(input_array)
@@ -1555,11 +1555,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_7996a557560719f4).
 
-- [`document\json\InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L58719)
+- [`document\json\InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L64344)
 
   Обновить элементы array.
 
-  **Форма вызова [`cJSON_InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L58719):**
+  **Форма вызова [`cJSON_InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L64344):**
 
   ```lm2
   document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
@@ -1571,9 +1571,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_0f91941d3da3dfc9).
 
-- [`document\json\IsArray`](../../docs/core_catalog/bindings/document.lm2#L58073)
+- [`document\json\IsArray`](../../docs/core_catalog/bindings/document.lm2#L63752)
 
-  **Форма вызова [`cJSON_IsArray`](../../docs/core_catalog/bindings/document.lm2#L58073):**
+  **Форма вызова [`cJSON_IsArray`](../../docs/core_catalog/bindings/document.lm2#L63752):**
 
   ```lm2
   document\json\cjson\IsArray(input_item)
@@ -1585,9 +1585,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_40f72071b318024b).
 
-- [`document\json\ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L58726)
+- [`document\json\ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L64351)
 
-  **Форма вызова [`cJSON_ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L58726):**
+  **Форма вызова [`cJSON_ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L64351):**
 
   ```lm2
   document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
@@ -1599,9 +1599,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_e8fcbd1498ab55f2).
 
-- [`document\json\ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L58330)
+- [`document\json\ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63889)
 
-  **Форма вызова [`cJSON_ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L58330):**
+  **Форма вызова [`cJSON_ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63889):**
 
   ```lm2
   document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
@@ -1613,11 +1613,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_e6ef052750e8a8e5).
 
-- [`document\json\array`](../../docs/core_catalog/bindings/document.lm2#L59766)
+- [`document\json\array`](../../docs/core_catalog/bindings/document.lm2#L65501)
 
   array **
 
-  **Форма вызова [`json_array`](../../docs/core_catalog/bindings/document.lm2#L59766):**
+  **Форма вызова [`json_array`](../../docs/core_catalog/bindings/document.lm2#L65501):**
 
   ```lm2
   document\json\jansson\array()
@@ -1629,9 +1629,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_93fa6a62ecd0e15c).
 
-- [`document\json\array_append`](../../docs/core_catalog/bindings/document.lm2#L59848)
+- [`document\json\array_append`](../../docs/core_catalog/bindings/document.lm2#L65679)
 
-  **Форма вызова [`json_array_append`](../../docs/core_catalog/bindings/document.lm2#L59848):**
+  **Форма вызова [`json_array_append`](../../docs/core_catalog/bindings/document.lm2#L65679):**
 
   ```lm2
   document\json\jansson\array_append(input_array input_value)
@@ -1643,9 +1643,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_869cd83e6124370b).
 
-- [`document\json\array_append_new`](../../docs/core_catalog/bindings/document.lm2#L59854)
+- [`document\json\array_append_new`](../../docs/core_catalog/bindings/document.lm2#L65685)
 
-  **Форма вызова [`json_array_append_new`](../../docs/core_catalog/bindings/document.lm2#L59854):**
+  **Форма вызова [`json_array_append_new`](../../docs/core_catalog/bindings/document.lm2#L65685):**
 
   ```lm2
   document\json\jansson\array_append_new(input_array input_value)
@@ -1657,9 +1657,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_dcde2798940ca59e).
 
-- [`document\json\array_clear`](../../docs/core_catalog/bindings/document.lm2#L59837)
+- [`document\json\array_clear`](../../docs/core_catalog/bindings/document.lm2#L65668)
 
-  **Форма вызова [`json_array_clear`](../../docs/core_catalog/bindings/document.lm2#L59837):**
+  **Форма вызова [`json_array_clear`](../../docs/core_catalog/bindings/document.lm2#L65668):**
 
   ```lm2
   document\json\jansson\array_clear(input_array)
@@ -1671,9 +1671,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_aaee72289201d4b0).
 
-- [`document\json\array_extend`](../../docs/core_catalog/bindings/document.lm2#L59828)
+- [`document\json\array_extend`](../../docs/core_catalog/bindings/document.lm2#L65659)
 
-  **Форма вызова [`json_array_extend`](../../docs/core_catalog/bindings/document.lm2#L59828):**
+  **Форма вызова [`json_array_extend`](../../docs/core_catalog/bindings/document.lm2#L65659):**
 
   ```lm2
   document\json\jansson\array_extend(input_array input_other)
@@ -1685,9 +1685,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_3929a38ea37369b5).
 
-- [`document\json\array_get`](../../docs/core_catalog/bindings/document.lm2#L59391)
+- [`document\json\array_get`](../../docs/core_catalog/bindings/document.lm2#L65154)
 
-  **Форма вызова [`json_array_get`](../../docs/core_catalog/bindings/document.lm2#L59391):**
+  **Форма вызова [`json_array_get`](../../docs/core_catalog/bindings/document.lm2#L65154):**
 
   ```lm2
   document\json\jansson\array_get(input_array input_index)
@@ -1699,9 +1699,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_0fdd7fd9f7c002e2).
 
-- [`document\json\array_insert`](../../docs/core_catalog/bindings/document.lm2#L59720)
+- [`document\json\array_insert`](../../docs/core_catalog/bindings/document.lm2#L65455)
 
-  **Форма вызова [`json_array_insert`](../../docs/core_catalog/bindings/document.lm2#L59720):**
+  **Форма вызова [`json_array_insert`](../../docs/core_catalog/bindings/document.lm2#L65455):**
 
   ```lm2
   document\json\jansson\array_insert(input_array input_ind input_value)
@@ -1713,9 +1713,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_e746b9dd76031947).
 
-- [`document\json\array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L59740)
+- [`document\json\array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L65475)
 
-  **Форма вызова [`json_array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L59740):**
+  **Форма вызова [`json_array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L65475):**
 
   ```lm2
   document\json\jansson\array_insert_new(input_array input_index input_value)
@@ -1727,9 +1727,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_91fadc09aa8bb619).
 
-- [`document\json\array_remove`](../../docs/core_catalog/bindings/document.lm2#L59706)
+- [`document\json\array_remove`](../../docs/core_catalog/bindings/document.lm2#L65441)
 
-  **Форма вызова [`json_array_remove`](../../docs/core_catalog/bindings/document.lm2#L59706):**
+  **Форма вызова [`json_array_remove`](../../docs/core_catalog/bindings/document.lm2#L65441):**
 
   ```lm2
   document\json\jansson\array_remove(input_array input_index)
@@ -1741,9 +1741,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_d40ab37dd578ba11).
 
-- [`document\json\array_set`](../../docs/core_catalog/bindings/document.lm2#L59727)
+- [`document\json\array_set`](../../docs/core_catalog/bindings/document.lm2#L65462)
 
-  **Форма вызова [`json_array_set`](../../docs/core_catalog/bindings/document.lm2#L59727):**
+  **Форма вызова [`json_array_set`](../../docs/core_catalog/bindings/document.lm2#L65462):**
 
   ```lm2
   document\json\jansson\array_set(input_array input_ind input_value)
@@ -1755,9 +1755,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_eb6cf46792a72f6e).
 
-- [`document\json\array_set_new`](../../docs/core_catalog/bindings/document.lm2#L59747)
+- [`document\json\array_set_new`](../../docs/core_catalog/bindings/document.lm2#L65482)
 
-  **Форма вызова [`json_array_set_new`](../../docs/core_catalog/bindings/document.lm2#L59747):**
+  **Форма вызова [`json_array_set_new`](../../docs/core_catalog/bindings/document.lm2#L65482):**
 
   ```lm2
   document\json\jansson\array_set_new(input_array input_index input_value)
@@ -1769,9 +1769,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_013046d98d4bfcf6).
 
-- [`document\json\array_size`](../../docs/core_catalog/bindings/document.lm2#L59066)
+- [`document\json\array_size`](../../docs/core_catalog/bindings/document.lm2#L65571)
 
-  **Форма вызова [`json_array_size`](../../docs/core_catalog/bindings/document.lm2#L59066):**
+  **Форма вызова [`json_array_size`](../../docs/core_catalog/bindings/document.lm2#L65571):**
 
   ```lm2
   document\json\jansson\array_size(input_array)
@@ -1793,7 +1793,7 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d: array
+        @document\json\cjson\const_cJSON: array
         return: int
         run:
             return: document\json\GetArraySize(array)
@@ -1812,7 +1812,7 @@ Examples:
 
 Проверка ожидает нативный результат: `3`.
 
-[Пример LMX](../../docs/core_catalog/bindings/systems_cjson.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/systems_cjson.help.lm2#L64)
+[Пример LMX](../../docs/core_catalog/bindings/systems_cjson.help.lm2#L52) · [Проверка LMX](../../docs/core_catalog/bindings/systems_cjson.help.lm2#L65)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1827,11 +1827,11 @@ JSON различает числа, строки, логические знач�
 | `string`, `key` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 | `len`, `sort`, `integer`, `real`, `number`, `boolean`, `valuestring` | Скалярное значение, исходный текст или массив значений для создания JSON. Sort в NCJ обозначает разновидность JSON-узла. |
 
-- [`document\json\NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L60412)
+- [`document\json\NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L66172)
 
   Добавьте atomic значение к object array или dict.
 
-  **Форма вызова [`NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L60412):**
+  **Форма вызова [`NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L66172):**
 
   ```lm2
   document\json\netcdf\NCJaddstring(input_json input_sort input_s)
@@ -1843,11 +1843,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e35390824b54e6ef).
 
-- [`document\json\NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L60426)
+- [`document\json\NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L66186)
 
   Добавьте строковое значение в object array или dict.
 
-  **Форма вызова [`NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L60426):**
+  **Форма вызова [`NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L66186):**
 
   ```lm2
   document\json\netcdf\NCJappendstring(input_object input_sort input_s)
@@ -1859,11 +1859,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_7068552461a41a37).
 
-- [`document\json\NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L60368)
+- [`document\json\NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L66113)
 
   Вставьте пару ключ-значение в object dict. ключ и значение будут скопированы
 
-  **Форма вызова [`NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L60368):**
+  **Форма вызова [`NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L66113):**
 
   ```lm2
   document\json\netcdf\NCJinsertstring(input_object input_key input_value)
@@ -1875,11 +1875,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_9e6b722a66fac293).
 
-- [`document\json\NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L60295)
+- [`document\json\NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L66068)
 
   Создать новый object json с заданным строковым содержимым.
 
-  **Форма вызова [`NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L60295):**
+  **Форма вызова [`NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L66068):**
 
   ```lm2
   document\json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
@@ -1891,11 +1891,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_4839f8bbb92435c6).
 
-- [`document\json\NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L60325)
+- [`document\json\NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L66098)
 
   Создайте новый object json с заданным содержимым подсчитанной string.
 
-  **Форма вызова [`NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L60325):**
+  **Форма вызова [`NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L66098):**
 
   ```lm2
   document\json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
@@ -1907,9 +1907,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_7f3f63a2957bff6d).
 
-- [`document\json\CreateBool`](../../docs/core_catalog/bindings/document.lm2#L57975)
+- [`document\json\CreateBool`](../../docs/core_catalog/bindings/document.lm2#L63656)
 
-  **Форма вызова [`cJSON_CreateBool`](../../docs/core_catalog/bindings/document.lm2#L57975):**
+  **Форма вызова [`cJSON_CreateBool`](../../docs/core_catalog/bindings/document.lm2#L63656):**
 
   ```lm2
   document\json\cjson\CreateBool(input_boolean)
@@ -1921,9 +1921,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_0ec1f23e77ce61c8).
 
-- [`document\json\CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L58774)
+- [`document\json\CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L64453)
 
-  **Форма вызова [`cJSON_CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L58774):**
+  **Форма вызова [`cJSON_CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L64453):**
 
   ```lm2
   document\json\cjson\CreateFalse()
@@ -1935,11 +1935,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_8d882cbd2e36b344).
 
-- [`document\json\CreateNull`](../../docs/core_catalog/bindings/document.lm2#L58780)
+- [`document\json\CreateNull`](../../docs/core_catalog/bindings/document.lm2#L64459)
 
   Эти вызовы создают элемент cJSON соответствующего type.
 
-  **Форма вызова [`cJSON_CreateNull`](../../docs/core_catalog/bindings/document.lm2#L58780):**
+  **Форма вызова [`cJSON_CreateNull`](../../docs/core_catalog/bindings/document.lm2#L64459):**
 
   ```lm2
   document\json\cjson\CreateNull()
@@ -1951,9 +1951,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_55eb6cb3082f6b16).
 
-- [`document\json\CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L58196)
+- [`document\json\CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L63875)
 
-  **Форма вызова [`cJSON_CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L58196):**
+  **Форма вызова [`cJSON_CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L63875):**
 
   ```lm2
   document\json\cjson\CreateNumber(input_num)
@@ -1965,7 +1965,7 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_72fec9bea70cfa89).
 
-- [`document\json\CreateString`](../../docs/core_catalog/bindings/document.lm2#L58170)
+- [`document\json\CreateString`](../../docs/core_catalog/bindings/document.lm2#L63849)
 
   **Фрагмент исходного примера:**
 
@@ -1987,7 +1987,7 @@ JSON различает числа, строки, логические знач�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cJSON_CreateString`](../../docs/core_catalog/bindings/document.lm2#L58170):**
+  **Форма вызова [`cJSON_CreateString`](../../docs/core_catalog/bindings/document.lm2#L63849):**
 
   ```lm2
   document\json\cjson\CreateString(input_string)
@@ -1999,11 +1999,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_0896bc4d15671f96).
 
-- [`document\json\CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L58176)
+- [`document\json\CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L63855)
 
   Создайте string, в которой string значений ссылается на string, чтобы она не была освобождена cJSON_Delete.
 
-  **Форма вызова [`cJSON_CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L58176):**
+  **Форма вызова [`cJSON_CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L63855):**
 
   ```lm2
   document\json\cjson\CreateStringReference(input_string)
@@ -2015,9 +2015,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_572f2d4478e81705).
 
-- [`document\json\CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L58790)
+- [`document\json\CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L64469)
 
-  **Форма вызова [`cJSON_CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L58790):**
+  **Форма вызова [`cJSON_CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L64469):**
 
   ```lm2
   document\json\cjson\CreateTrue()
@@ -2029,9 +2029,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_c22f956b8c477581).
 
-- [`document\json\GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L58128)
+- [`document\json\GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L63807)
 
-  **Форма вызова [`cJSON_GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L58128):**
+  **Форма вызова [`cJSON_GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L63807):**
 
   ```lm2
   document\json\cjson\GetNumberValue(input_item)
@@ -2043,11 +2043,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_298964f847a81abd).
 
-- [`document\json\GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L58138)
+- [`document\json\GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L63817)
 
   Проверьте type элемента и верните его значение
 
-  **Форма вызова [`cJSON_GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L58138):**
+  **Форма вызова [`cJSON_GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L63817):**
 
   ```lm2
   document\json\cjson\GetStringValue(input_item)
@@ -2059,9 +2059,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_262fa54ff6113e0d).
 
-- [`document\json\IsBool`](../../docs/core_catalog/bindings/document.lm2#L58078)
+- [`document\json\IsBool`](../../docs/core_catalog/bindings/document.lm2#L63757)
 
-  **Форма вызова [`cJSON_IsBool`](../../docs/core_catalog/bindings/document.lm2#L58078):**
+  **Форма вызова [`cJSON_IsBool`](../../docs/core_catalog/bindings/document.lm2#L63757):**
 
   ```lm2
   document\json\cjson\IsBool(input_item)
@@ -2073,9 +2073,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_6a0ddea37a20d74e).
 
-- [`document\json\IsFalse`](../../docs/core_catalog/bindings/document.lm2#L58083)
+- [`document\json\IsFalse`](../../docs/core_catalog/bindings/document.lm2#L63762)
 
-  **Форма вызова [`cJSON_IsFalse`](../../docs/core_catalog/bindings/document.lm2#L58083):**
+  **Форма вызова [`cJSON_IsFalse`](../../docs/core_catalog/bindings/document.lm2#L63762):**
 
   ```lm2
   document\json\cjson\IsFalse(input_item)
@@ -2087,11 +2087,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_c571cb2e33aa3ded).
 
-- [`document\json\IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L58089)
+- [`document\json\IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L63768)
 
   Эти function проверяют type элемента.
 
-  **Форма вызова [`cJSON_IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L58089):**
+  **Форма вызова [`cJSON_IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L63768):**
 
   ```lm2
   document\json\cjson\IsInvalid(input_item)
@@ -2103,9 +2103,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_f6edb7b8f71c3b58).
 
-- [`document\json\IsNull`](../../docs/core_catalog/bindings/document.lm2#L58094)
+- [`document\json\IsNull`](../../docs/core_catalog/bindings/document.lm2#L63773)
 
-  **Форма вызова [`cJSON_IsNull`](../../docs/core_catalog/bindings/document.lm2#L58094):**
+  **Форма вызова [`cJSON_IsNull`](../../docs/core_catalog/bindings/document.lm2#L63773):**
 
   ```lm2
   document\json\cjson\IsNull(input_item)
@@ -2117,9 +2117,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_947bbfc53ed53b1c).
 
-- [`document\json\IsNumber`](../../docs/core_catalog/bindings/document.lm2#L58099)
+- [`document\json\IsNumber`](../../docs/core_catalog/bindings/document.lm2#L63778)
 
-  **Форма вызова [`cJSON_IsNumber`](../../docs/core_catalog/bindings/document.lm2#L58099):**
+  **Форма вызова [`cJSON_IsNumber`](../../docs/core_catalog/bindings/document.lm2#L63778):**
 
   ```lm2
   document\json\cjson\IsNumber(input_item)
@@ -2131,9 +2131,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_b9de74b4c3d2ce70).
 
-- [`document\json\IsRaw`](../../docs/core_catalog/bindings/document.lm2#L58109)
+- [`document\json\IsRaw`](../../docs/core_catalog/bindings/document.lm2#L63788)
 
-  **Форма вызова [`cJSON_IsRaw`](../../docs/core_catalog/bindings/document.lm2#L58109):**
+  **Форма вызова [`cJSON_IsRaw`](../../docs/core_catalog/bindings/document.lm2#L63788):**
 
   ```lm2
   document\json\cjson\IsRaw(input_item)
@@ -2145,9 +2145,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_3c12740fda6d7661).
 
-- [`document\json\IsString`](../../docs/core_catalog/bindings/document.lm2#L58114)
+- [`document\json\IsString`](../../docs/core_catalog/bindings/document.lm2#L63793)
 
-  **Форма вызова [`cJSON_IsString`](../../docs/core_catalog/bindings/document.lm2#L58114):**
+  **Форма вызова [`cJSON_IsString`](../../docs/core_catalog/bindings/document.lm2#L63793):**
 
   ```lm2
   document\json\cjson\IsString(input_item)
@@ -2159,9 +2159,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_cfea6d78c22a84c5).
 
-- [`document\json\IsTrue`](../../docs/core_catalog/bindings/document.lm2#L58119)
+- [`document\json\IsTrue`](../../docs/core_catalog/bindings/document.lm2#L63798)
 
-  **Форма вызова [`cJSON_IsTrue`](../../docs/core_catalog/bindings/document.lm2#L58119):**
+  **Форма вызова [`cJSON_IsTrue`](../../docs/core_catalog/bindings/document.lm2#L63798):**
 
   ```lm2
   document\json\cjson\IsTrue(input_item)
@@ -2173,11 +2173,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_451fad2f91a06a8f).
 
-- [`document\json\SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L58682)
+- [`document\json\SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L64307)
 
   помощник для макроса cJSON_SetNumberValue
 
-  **Форма вызова [`cJSON_SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L58682):**
+  **Форма вызова [`cJSON_SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L64307):**
 
   ```lm2
   document\json\cjson\SetNumberHelper(input_object input_number)
@@ -2189,11 +2189,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_64fd9ff7160b37f2).
 
-- [`document\json\SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L58618)
+- [`document\json\SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L64243)
 
   Измените строку значений object cJSON_String, вступает в силу только в том случае, если type object — cJSON_String.
 
-  **Форма вызова [`cJSON_SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L58618):**
+  **Форма вызова [`cJSON_SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L64243):**
 
   ```lm2
   document\json\cjson\SetValuestring(input_object input_valuestring)
@@ -2205,9 +2205,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_e0fcbbfe16a474bd).
 
-- [`document\json\false`](../../docs/core_catalog/bindings/document.lm2#L59771)
+- [`document\json\false`](../../docs/core_catalog/bindings/document.lm2#L65506)
 
-  **Форма вызова [`json_false`](../../docs/core_catalog/bindings/document.lm2#L59771):**
+  **Форма вызова [`json_false`](../../docs/core_catalog/bindings/document.lm2#L65506):**
 
   ```lm2
   document\json\jansson\false()
@@ -2219,11 +2219,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_e8a81c1c0eb2c33b).
 
-- [`document\json\integer`](../../docs/core_catalog/bindings/document.lm2#L59022)
+- [`document\json\integer`](../../docs/core_catalog/bindings/document.lm2#L64862)
 
   integer **
 
-  **Форма вызова [`json_integer`](../../docs/core_catalog/bindings/document.lm2#L59022):**
+  **Форма вызова [`json_integer`](../../docs/core_catalog/bindings/document.lm2#L64862):**
 
   ```lm2
   document\json\jansson\integer(input_value)
@@ -2235,9 +2235,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_a7cffc64e44397ab).
 
-- [`document\json\integer_set`](../../docs/core_catalog/bindings/document.lm2#L59482)
+- [`document\json\integer_set`](../../docs/core_catalog/bindings/document.lm2#L65378)
 
-  **Форма вызова [`json_integer_set`](../../docs/core_catalog/bindings/document.lm2#L59482):**
+  **Форма вызова [`json_integer_set`](../../docs/core_catalog/bindings/document.lm2#L65378):**
 
   ```lm2
   document\json\jansson\integer_set(input_integer input_value)
@@ -2249,9 +2249,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_3f0516e89a24bbe6).
 
-- [`document\json\integer_value`](../../docs/core_catalog/bindings/document.lm2#L59075)
+- [`document\json\integer_value`](../../docs/core_catalog/bindings/document.lm2#L65580)
 
-  **Форма вызова [`json_integer_value`](../../docs/core_catalog/bindings/document.lm2#L59075):**
+  **Форма вызова [`json_integer_value`](../../docs/core_catalog/bindings/document.lm2#L65580):**
 
   ```lm2
   document\json\jansson\integer_value(input_integer)
@@ -2263,9 +2263,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_a25c15bc972eb10a).
 
-- [`document\json\null`](../../docs/core_catalog/bindings/document.lm2#L59776)
+- [`document\json\null`](../../docs/core_catalog/bindings/document.lm2#L65511)
 
-  **Форма вызова [`json_null`](../../docs/core_catalog/bindings/document.lm2#L59776):**
+  **Форма вызова [`json_null`](../../docs/core_catalog/bindings/document.lm2#L65511):**
 
   ```lm2
   document\json\jansson\null()
@@ -2277,11 +2277,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_d45d771b27ee3a11).
 
-- [`document\json\number_value`](../../docs/core_catalog/bindings/document.lm2#L59085)
+- [`document\json\number_value`](../../docs/core_catalog/bindings/document.lm2#L65590)
 
   номер **
 
-  **Форма вызова [`json_number_value`](../../docs/core_catalog/bindings/document.lm2#L59085):**
+  **Форма вызова [`json_number_value`](../../docs/core_catalog/bindings/document.lm2#L65590):**
 
   ```lm2
   document\json\jansson\number_value(input_json)
@@ -2293,11 +2293,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_d3554a9c0c990f82).
 
-- [`document\json\real`](../../docs/core_catalog/bindings/document.lm2#L59153)
+- [`document\json\real`](../../docs/core_catalog/bindings/document.lm2#L64787)
 
   настоящий **
 
-  **Форма вызова [`json_real`](../../docs/core_catalog/bindings/document.lm2#L59153):**
+  **Форма вызова [`json_real`](../../docs/core_catalog/bindings/document.lm2#L64787):**
 
   ```lm2
   document\json\jansson\real(input_value)
@@ -2309,9 +2309,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_e4e86c2173006d3f).
 
-- [`document\json\real_set`](../../docs/core_catalog/bindings/document.lm2#L59643)
+- [`document\json\real_set`](../../docs/core_catalog/bindings/document.lm2#L65366)
 
-  **Форма вызова [`json_real_set`](../../docs/core_catalog/bindings/document.lm2#L59643):**
+  **Форма вызова [`json_real_set`](../../docs/core_catalog/bindings/document.lm2#L65366):**
 
   ```lm2
   document\json\jansson\real_set(input_real input_value)
@@ -2323,9 +2323,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_9c55e11a69a4709e).
 
-- [`document\json\real_value`](../../docs/core_catalog/bindings/document.lm2#L59103)
+- [`document\json\real_value`](../../docs/core_catalog/bindings/document.lm2#L65608)
 
-  **Форма вызова [`json_real_value`](../../docs/core_catalog/bindings/document.lm2#L59103):**
+  **Форма вызова [`json_real_value`](../../docs/core_catalog/bindings/document.lm2#L65608):**
 
   ```lm2
   document\json\jansson\real_value(input_real)
@@ -2337,9 +2337,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_ddeb70d6e46238df).
 
-- [`document\json\string`](../../docs/core_catalog/bindings/document.lm2#L59041)
+- [`document\json\string`](../../docs/core_catalog/bindings/document.lm2#L64751)
 
-  **Форма вызова [`json_string`](../../docs/core_catalog/bindings/document.lm2#L59041):**
+  **Форма вызова [`json_string`](../../docs/core_catalog/bindings/document.lm2#L64751):**
 
   ```lm2
   document\json\jansson\string(input_value)
@@ -2351,9 +2351,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_a7e78d2668b00673).
 
-- [`document\json\string_length`](../../docs/core_catalog/bindings/document.lm2#L59121)
+- [`document\json\string_length`](../../docs/core_catalog/bindings/document.lm2#L65626)
 
-  **Форма вызова [`json_string_length`](../../docs/core_catalog/bindings/document.lm2#L59121):**
+  **Форма вызова [`json_string_length`](../../docs/core_catalog/bindings/document.lm2#L65626):**
 
   ```lm2
   document\json\jansson\string_length(input_string)
@@ -2365,9 +2365,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_096d9072c0f40e04).
 
-- [`document\json\string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59046)
+- [`document\json\string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64756)
 
-  **Форма вызова [`json_string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59046):**
+  **Форма вызова [`json_string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64756):**
 
   ```lm2
   document\json\jansson\string_nocheck(input_value)
@@ -2379,9 +2379,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_8731e3f85109456f).
 
-- [`document\json\string_set`](../../docs/core_catalog/bindings/document.lm2#L59516)
+- [`document\json\string_set`](../../docs/core_catalog/bindings/document.lm2#L65239)
 
-  **Форма вызова [`json_string_set`](../../docs/core_catalog/bindings/document.lm2#L59516):**
+  **Форма вызова [`json_string_set`](../../docs/core_catalog/bindings/document.lm2#L65239):**
 
   ```lm2
   document\json\jansson\string_set(input_string input_value)
@@ -2393,9 +2393,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_674aba17385188a5).
 
-- [`document\json\string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59522)
+- [`document\json\string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65245)
 
-  **Форма вызова [`json_string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59522):**
+  **Форма вызова [`json_string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65245):**
 
   ```lm2
   document\json\jansson\string_set_nocheck(input_string input_value)
@@ -2407,9 +2407,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_e93ebcd9c60f22c9).
 
-- [`document\json\string_setn`](../../docs/core_catalog/bindings/document.lm2#L59584)
+- [`document\json\string_setn`](../../docs/core_catalog/bindings/document.lm2#L65307)
 
-  **Форма вызова [`json_string_setn`](../../docs/core_catalog/bindings/document.lm2#L59584):**
+  **Форма вызова [`json_string_setn`](../../docs/core_catalog/bindings/document.lm2#L65307):**
 
   ```lm2
   document\json\jansson\string_setn(input_string input_value input_len)
@@ -2421,9 +2421,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_dfce0d50b6d9b57d).
 
-- [`document\json\string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59591)
+- [`document\json\string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65314)
 
-  **Форма вызова [`json_string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59591):**
+  **Форма вызова [`json_string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65314):**
 
   ```lm2
   document\json\jansson\string_setn_nocheck(input_string input_value input_len)
@@ -2435,9 +2435,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_8d5ae43ddf530b53).
 
-- [`document\json\string_value`](../../docs/core_catalog/bindings/document.lm2#L59112)
+- [`document\json\string_value`](../../docs/core_catalog/bindings/document.lm2#L65617)
 
-  **Форма вызова [`json_string_value`](../../docs/core_catalog/bindings/document.lm2#L59112):**
+  **Форма вызова [`json_string_value`](../../docs/core_catalog/bindings/document.lm2#L65617):**
 
   ```lm2
   document\json\jansson\string_value(input_string)
@@ -2449,9 +2449,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_109b988686584608).
 
-- [`document\json\stringn`](../../docs/core_catalog/bindings/document.lm2#L59231)
+- [`document\json\stringn`](../../docs/core_catalog/bindings/document.lm2#L64914)
 
-  **Форма вызова [`json_stringn`](../../docs/core_catalog/bindings/document.lm2#L59231):**
+  **Форма вызова [`json_stringn`](../../docs/core_catalog/bindings/document.lm2#L64914):**
 
   ```lm2
   document\json\jansson\stringn(input_value input_len)
@@ -2463,9 +2463,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_a64763c3bd53caa7).
 
-- [`document\json\stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59237)
+- [`document\json\stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64920)
 
-  **Форма вызова [`json_stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59237):**
+  **Форма вызова [`json_stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64920):**
 
   ```lm2
   document\json\jansson\stringn_nocheck(input_value input_len)
@@ -2477,11 +2477,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_0a007480efc1010f).
 
-- [`document\json\true`](../../docs/core_catalog/bindings/document.lm2#L59788)
+- [`document\json\true`](../../docs/core_catalog/bindings/document.lm2#L65523)
 
   простые значения **
 
-  **Форма вызова [`json_true`](../../docs/core_catalog/bindings/document.lm2#L59788):**
+  **Форма вызова [`json_true`](../../docs/core_catalog/bindings/document.lm2#L65523):**
 
   ```lm2
   document\json\jansson\true()
@@ -2504,11 +2504,11 @@ JSON различает числа, строки, логические знач�
 | `key` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 | `flags`, `fmt`, `buffer`, `output`, `length`, `prebuffer`, `format`, `callback` | Режим разбора/вывода, диагностическая ошибка и текстовый буфер либо callback. Jansson callback получает пользовательское data; output/textp получает выделенный текст там, где это предусмотрено. |
 
-- [`document\json\NCJdump`](../../docs/core_catalog/bindings/document.lm2#L60250)
+- [`document\json\NCJdump`](../../docs/core_catalog/bindings/document.lm2#L66282)
 
   дамп object NCjson* в выходной файл
 
-  **Форма вызова [`NCJdump`](../../docs/core_catalog/bindings/document.lm2#L60250):**
+  **Форма вызова [`NCJdump`](../../docs/core_catalog/bindings/document.lm2#L66282):**
 
   ```lm2
   document\json\netcdf\NCJdump(input_json input_flags input_arg3)
@@ -2520,11 +2520,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_73f88ac109857adb).
 
-- [`document\json\NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L60397)
+- [`document\json\NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L66157)
 
   Перезаписать пару ключ-значение в object dict. Действуйте как NCJinsert, если ключ не найден.
 
-  **Форма вызова [`NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L60397):**
+  **Форма вызова [`NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L66157):**
 
   ```lm2
   document\json\netcdf\NCJoverwrite(input_object input_key input_value)
@@ -2536,7 +2536,7 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e847800ca78f9c91).
 
-- [`document\json\Print`](../../docs/core_catalog/bindings/document.lm2#L58057)
+- [`document\json\Print`](../../docs/core_catalog/bindings/document.lm2#L64566)
 
   Преобразуйте объект cJSON в текст для передачи/хранения.
 
@@ -2560,7 +2560,7 @@ JSON различает числа, строки, логические знач�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cJSON_Print`](../../docs/core_catalog/bindings/document.lm2#L58057):**
+  **Форма вызова [`cJSON_Print`](../../docs/core_catalog/bindings/document.lm2#L64566):**
 
   ```lm2
   document\json\cjson\Print(input_item)
@@ -2572,11 +2572,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_daa1ad85f1c3d335).
 
-- [`document\json\PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L58411)
+- [`document\json\PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L64423)
 
   Преобразуйте объект cJSON в текст, используя стратегию буферизации. prebuffer — это предположение об окончательном размере. хорошее угадывание уменьшает перераспределение. fmt=0 дает неформатированное значение, =1 дает отформатированное
 
-  **Форма вызова [`cJSON_PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L58411):**
+  **Форма вызова [`cJSON_PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L64423):**
 
   ```lm2
   document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
@@ -2588,7 +2588,7 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_637eec934817bced).
 
-- [`document\json\PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L58744)
+- [`document\json\PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L64369)
 
   примечание: cJSON не всегда дает 100% точную оценку объема memory, который он будет использовать, поэтому в целях безопасности выделяйте 5 byte больше, чем вам действительно нужно.
 
@@ -2612,7 +2612,7 @@ JSON различает числа, строки, логические знач�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cJSON_PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L58744):**
+  **Форма вызова [`cJSON_PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L64369):**
 
   ```lm2
   document\json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
@@ -2624,11 +2624,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_f95daf60173b78e0).
 
-- [`document\json\PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L58063)
+- [`document\json\PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L64572)
 
   Преобразуйте объект cJSON в текст для передачи/хранения без какого-либо форматирования.
 
-  **Форма вызова [`cJSON_PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L58063):**
+  **Форма вызова [`cJSON_PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L64572):**
 
   ```lm2
   document\json\cjson\PrintUnformatted(input_item)
@@ -2640,9 +2640,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_7a063f6659c8e1d6).
 
-- [`document\json\dump_callback`](../../docs/core_catalog/bindings/document.lm2#L59296)
+- [`document\json\dump_callback`](../../docs/core_catalog/bindings/document.lm2#L65112)
 
-  **Форма вызова [`json_dump_callback`](../../docs/core_catalog/bindings/document.lm2#L59296):**
+  **Форма вызова [`json_dump_callback`](../../docs/core_catalog/bindings/document.lm2#L65112):**
 
   ```lm2
   document\json\jansson\dump_callback(input_json input_callback input_data input_flags)
@@ -2654,9 +2654,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_af4b923613ae09d9).
 
-- [`document\json\dump_file`](../../docs/core_catalog/bindings/document.lm2#L59322)
+- [`document\json\dump_file`](../../docs/core_catalog/bindings/document.lm2#L65069)
 
-  **Форма вызова [`json_dump_file`](../../docs/core_catalog/bindings/document.lm2#L59322):**
+  **Форма вызова [`json_dump_file`](../../docs/core_catalog/bindings/document.lm2#L65069):**
 
   ```lm2
   document\json\jansson\dump_file(input_json input_path input_flags)
@@ -2668,9 +2668,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_ef98f85adcfbd30b).
 
-- [`document\json\dumpb`](../../docs/core_catalog/bindings/document.lm2#L59379)
+- [`document\json\dumpb`](../../docs/core_catalog/bindings/document.lm2#L65142)
 
-  **Форма вызова [`json_dumpb`](../../docs/core_catalog/bindings/document.lm2#L59379):**
+  **Форма вызова [`json_dumpb`](../../docs/core_catalog/bindings/document.lm2#L65142):**
 
   ```lm2
   document\json\jansson\dumpb(input_json input_buffer input_size input_flags)
@@ -2682,9 +2682,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_1a40d491e65c96a6).
 
-- [`document\json\dumpf`](../../docs/core_catalog/bindings/document.lm2#L59363)
+- [`document\json\dumpf`](../../docs/core_catalog/bindings/document.lm2#L65126)
 
-  **Форма вызова [`json_dumpf`](../../docs/core_catalog/bindings/document.lm2#L59363):**
+  **Форма вызова [`json_dumpf`](../../docs/core_catalog/bindings/document.lm2#L65126):**
 
   ```lm2
   document\json\jansson\dumpf(input_json input_output input_flags)
@@ -2696,9 +2696,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_1fde950fe44ebfe5).
 
-- [`document\json\dumpfd`](../../docs/core_catalog/bindings/document.lm2#L59349)
+- [`document\json\dumpfd`](../../docs/core_catalog/bindings/document.lm2#L65096)
 
-  **Форма вызова [`json_dumpfd`](../../docs/core_catalog/bindings/document.lm2#L59349):**
+  **Форма вызова [`json_dumpfd`](../../docs/core_catalog/bindings/document.lm2#L65096):**
 
   ```lm2
   document\json\jansson\dumpfd(input_json input_output input_flags)
@@ -2710,9 +2710,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_6edc1ef179b468ac).
 
-- [`document\json\dumps`](../../docs/core_catalog/bindings/document.lm2#L59402)
+- [`document\json\dumps`](../../docs/core_catalog/bindings/document.lm2#L65165)
 
-  **Форма вызова [`json_dumps`](../../docs/core_catalog/bindings/document.lm2#L59402):**
+  **Форма вызова [`json_dumps`](../../docs/core_catalog/bindings/document.lm2#L65165):**
 
   ```lm2
   document\json\jansson\dumps(input_json input_flags)
@@ -2734,9 +2734,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_f40f7612785b2f6b).
 
-- [`document\json\vsprintf`](../../docs/core_catalog/bindings/document.lm2#L59219)
+- [`document\json\vsprintf`](../../docs/core_catalog/bindings/document.lm2#L64975)
 
-  **Форма вызова [`json_vsprintf`](../../docs/core_catalog/bindings/document.lm2#L59219):**
+  **Форма вызова [`json_vsprintf`](../../docs/core_catalog/bindings/document.lm2#L64975):**
 
   ```lm2
   document\json\jansson\vsprintf(input_fmt input_ap)
@@ -2748,11 +2748,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_7f75ac2d2c3ad6b4).
 
-- [`document\json\NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L60265)
+- [`document\json\NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L66297)
 
   Unparser для преобразования object NCjson в текст в buffer
 
-  **Форма вызова [`NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L60265):**
+  **Форма вызова [`NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L66297):**
 
   ```lm2
   document\json\netcdf\NCJunparse(input_json input_flags input_textp)
@@ -2777,11 +2777,11 @@ JSON различает числа, строки, логические знач�
 | `key`, `n` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 | `object`, `key`, `json`, `value`, `dict`, `clonep`, `valuep`, `outsort` | Значение NCJ, ключ словаря и места для полученного узла/копии/вида. Копирование возвращает независимое представление через clonep. |
 
-- [`document\json\NCJappend`](../../docs/core_catalog/bindings/document.lm2#L60474)
+- [`document\json\NCJappend`](../../docs/core_catalog/bindings/document.lm2#L66345)
 
   Добавить значение к object array или dict.
 
-  **Форма вызова [`NCJappend`](../../docs/core_catalog/bindings/document.lm2#L60474):**
+  **Форма вызова [`NCJappend`](../../docs/core_catalog/bindings/document.lm2#L66345):**
 
   ```lm2
   document\json\netcdf\NCJappend(input_object input_value)
@@ -2793,11 +2793,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_661e470e6a3e732d).
 
-- [`document\json\NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L60338)
+- [`document\json\NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L66199)
 
   Добавьте значение int к object array или dict.
 
-  **Форма вызова [`NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L60338):**
+  **Форма вызова [`NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L66199):**
 
   ```lm2
   document\json\netcdf\NCJappendint(input_object input_n)
@@ -2809,11 +2809,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_da1d17e1f998d296).
 
-- [`document\json\NCJclone`](../../docs/core_catalog/bindings/document.lm2#L60223)
+- [`document\json\NCJclone`](../../docs/core_catalog/bindings/document.lm2#L66255)
 
   Глубокое клонирование object json
 
-  **Форма вызова [`NCJclone`](../../docs/core_catalog/bindings/document.lm2#L60223):**
+  **Форма вызова [`NCJclone`](../../docs/core_catalog/bindings/document.lm2#L66255):**
 
   ```lm2
   document\json\netcdf\NCJclone(input_json input_clonep)
@@ -2825,11 +2825,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_cbd23dda9812a0d9).
 
-- [`document\json\NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L60210)
+- [`document\json\NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L66242)
 
   Преобразовать одну сортировку json в значение другого type; не используйте объединение, чтобы мы знали, когда вернуть sval
 
-  **Форма вызова [`NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L60210):**
+  **Форма вызова [`NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L66242):**
 
   ```lm2
   document\json\netcdf\NCJcvt(input_value input_outsort input_output)
@@ -2841,11 +2841,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_9c5f6c395dde1360).
 
-- [`document\json\NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L60195)
+- [`document\json\NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L66227)
 
   Получить значение ключа dict по имени
 
-  **Форма вызова [`NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L60195):**
+  **Форма вызова [`NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L66227):**
 
   ```lm2
   document\json\netcdf\NCJdictget(input_dict input_key input_valuep)
@@ -2857,11 +2857,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_4c6c927347fc31d1).
 
-- [`document\json\NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L60180)
+- [`document\json\NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L66212)
 
   Функциональная версия NCJdictget
 
-  **Форма вызова [`NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L60180):**
+  **Форма вызова [`NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L66212):**
 
   ```lm2
   document\json\netcdf\NCJdictlookup(input_dict input_key)
@@ -2873,11 +2873,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_fa8736fb2695f30a).
 
-- [`document\json\NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L60453)
+- [`document\json\NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L66324)
 
   Сортировка словаря по ключу
 
-  **Форма вызова [`NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L60453):**
+  **Форма вызова [`NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L66324):**
 
   ```lm2
   document\json\netcdf\NCJdictsort(input_jdict)
@@ -2889,11 +2889,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_454e151352c9664b).
 
-- [`document\json\NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L60383)
+- [`document\json\NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L66143)
 
   Вставьте пару (string)ключ-(NCjson*)значение в object dict. ключ будет скопирован; jvalue не будет
 
-  **Форма вызова [`NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L60383):**
+  **Форма вызова [`NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L66143):**
 
   ```lm2
   document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
@@ -2905,11 +2905,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_c3fae8addd96309b).
 
-- [`document\json\NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L60353)
+- [`document\json\NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L66128)
 
   Вставьте пару ключ-значение в object dict. ключ и значение будут скопированы
 
-  **Форма вызова [`NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L60353):**
+  **Форма вызова [`NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L66128):**
 
   ```lm2
   document\json\netcdf\NCJinsertint(input_object input_key input_n)
@@ -2921,11 +2921,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_423059d24ca92e9a).
 
-- [`document\json\NCJnew`](../../docs/core_catalog/bindings/document.lm2#L60308)
+- [`document\json\NCJnew`](../../docs/core_catalog/bindings/document.lm2#L66081)
 
   Создайте новый узел JSON заданного типа.
 
-  **Форма вызова [`NCJnew`](../../docs/core_catalog/bindings/document.lm2#L60308):**
+  **Форма вызова [`NCJnew`](../../docs/core_catalog/bindings/document.lm2#L66081):**
 
   ```lm2
   document\json\netcdf\NCJnew(input_sort input_objectp)
@@ -2937,11 +2937,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_226285a09c93e559).
 
-- [`document\json\NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L60462)
+- [`document\json\NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L66333)
 
   Восстановить дерево JSON
 
-  **Форма вызова [`NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L60462):**
+  **Форма вызова [`NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L66333):**
 
   ```lm2
   document\json\netcdf\NCJreclaim(input_json)
@@ -2953,11 +2953,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_09723d711859db97).
 
-- [`document\json\NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L60236)
+- [`document\json\NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L66268)
 
   преобразовать object NCjson* в выходную string
 
-  **Форма вызова [`NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L60236):**
+  **Форма вызова [`NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L66268):**
 
   ```lm2
   document\json\netcdf\NCJtotext(input_json input_flags)
@@ -2976,11 +2976,11 @@ JSON различает числа, строки, логические знач�
 | `object`, `value`, `target`, `item` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
 | `from`, `to`, `patches`, `patch`, `a`, `b`, `value1`, `value2` | Исходный/целевой документ, JSON Patch либо два значения для сравнения. Recurse выбирает глубокую копию; case_sensitive задаёт сравнение ключей cJSON. |
 
-- [`document\json\cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L58310)
+- [`document\json\cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L63902)
 
   Возвращает 0 в случае успеха.
 
-  **Форма вызова [`cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L58310):**
+  **Форма вызова [`cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L63902):**
 
   ```lm2
   document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
@@ -2992,9 +2992,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_6f3e6a0190bcb582).
 
-- [`document\json\cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58316)
+- [`document\json\cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63908)
 
-  **Форма вызова [`cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58316):**
+  **Форма вызова [`cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63908):**
 
   ```lm2
   document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
@@ -3006,11 +3006,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_0d65ca09e311aefb).
 
-- [`document\json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L57988)
+- [`document\json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63679)
 
   примечание: это изменяет object в 'from' и 'to', сортируя элементы по их ключу.
 
-  **Форма вызова [`cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L57988):**
+  **Форма вызова [`cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63679):**
 
   ```lm2
   document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
@@ -3022,9 +3022,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_fb19933555533426).
 
-- [`document\json\cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L57994)
+- [`document\json\cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63685)
 
-  **Форма вызова [`cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L57994):**
+  **Форма вызова [`cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63685):**
 
   ```lm2
   document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
@@ -3036,11 +3036,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_fdea25977f4a30bd).
 
-- [`document\json\cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L58001)
+- [`document\json\cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L63692)
 
   примечание: это изменяет object в 'from' и 'to', сортируя элементы по их ключу.
 
-  **Форма вызова [`cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L58001):**
+  **Форма вызова [`cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L63692):**
 
   ```lm2
   document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
@@ -3052,9 +3052,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_da0dc2df211ea13d).
 
-- [`document\json\cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58007)
+- [`document\json\cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63698)
 
-  **Форма вызова [`cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58007):**
+  **Форма вызова [`cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63698):**
 
   ```lm2
   document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
@@ -3066,11 +3066,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_c1342475a3494547).
 
-- [`document\json\cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L58566)
+- [`document\json\cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L64191)
 
   цель будет изменена патчем. return value — новый PTR для цели.
 
-  **Форма вызова [`cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L58566):**
+  **Форма вызова [`cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L64191):**
 
   ```lm2
   document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
@@ -3082,9 +3082,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_3027d21dc7dec654).
 
-- [`document\json\cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58572)
+- [`document\json\cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64197)
 
-  **Форма вызова [`cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58572):**
+  **Форма вызова [`cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64197):**
 
   ```lm2
   document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
@@ -3096,11 +3096,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_5e58eb7d4eeafcb5).
 
-- [`document\json\Compare`](../../docs/core_catalog/bindings/document.lm2#L58427)
+- [`document\json\Compare`](../../docs/core_catalog/bindings/document.lm2#L64052)
 
   Рекурсивно сравнить два элемента cJSON на предмет равенства. Если a или b имеют значение NULL или недействительны, они будут считаться неравными. case_sensitive определяет, обрабатываются ли ключи object с учетом регистра (1) или без учета регистра (0).
 
-  **Форма вызова [`cJSON_Compare`](../../docs/core_catalog/bindings/document.lm2#L58427):**
+  **Форма вызова [`cJSON_Compare`](../../docs/core_catalog/bindings/document.lm2#L64052):**
 
   ```lm2
   document\json\cjson\Compare(input_a input_b input_case_sensitive)
@@ -3112,11 +3112,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_8f265bd96daedb57).
 
-- [`document\json\Duplicate`](../../docs/core_catalog/bindings/document.lm2#L58370)
+- [`document\json\Duplicate`](../../docs/core_catalog/bindings/document.lm2#L64382)
 
   Дублирование элемента cJSON
 
-  **Форма вызова [`cJSON_Duplicate`](../../docs/core_catalog/bindings/document.lm2#L58370):**
+  **Форма вызова [`cJSON_Duplicate`](../../docs/core_catalog/bindings/document.lm2#L64382):**
 
   ```lm2
   document\json\cjson\Duplicate(input_item input_recurse)
@@ -3128,11 +3128,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_bc19b8166d03b36f).
 
-- [`document\json\copy`](../../docs/core_catalog/bindings/document.lm2#L59952)
+- [`document\json\copy`](../../docs/core_catalog/bindings/document.lm2#L65783)
 
   копирование
 
-  **Форма вызова [`json_copy`](../../docs/core_catalog/bindings/document.lm2#L59952):**
+  **Форма вызова [`json_copy`](../../docs/core_catalog/bindings/document.lm2#L65783):**
 
   ```lm2
   document\json\jansson\copy(input_value)
@@ -3144,9 +3144,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_7f90e103d223f411).
 
-- [`document\json\deep_copy`](../../docs/core_catalog/bindings/document.lm2#L59142)
+- [`document\json\deep_copy`](../../docs/core_catalog/bindings/document.lm2#L65647)
 
-  **Форма вызова [`json_deep_copy`](../../docs/core_catalog/bindings/document.lm2#L59142):**
+  **Форма вызова [`json_deep_copy`](../../docs/core_catalog/bindings/document.lm2#L65647):**
 
   ```lm2
   document\json\jansson\deep_copy(input_value)
@@ -3158,11 +3158,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_8bffdc5ee66d3cd2).
 
-- [`document\json\equal`](../../docs/core_catalog/bindings/document.lm2#L59133)
+- [`document\json\equal`](../../docs/core_catalog/bindings/document.lm2#L65638)
 
   равенство
 
-  **Форма вызова [`json_equal`](../../docs/core_catalog/bindings/document.lm2#L59133):**
+  **Форма вызова [`json_equal`](../../docs/core_catalog/bindings/document.lm2#L65638):**
 
   ```lm2
   document\json\jansson\equal(input_value1 input_value2)
@@ -3181,11 +3181,11 @@ JSON различает числа, строки, логические знач�
 | `json`, `object`, `item` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
 | `fmt`, `malloc_fn`, `free_fn`, `error`, `flags`, `realloc_fn`, `pointer`, `hooks` | Согласованные аллокаторы и выделенная память, format-описание pack/unpack либо тройка версии для сравнения. |
 
-- [`document\json\cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L58209)
+- [`document\json\cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L63921)
 
   Реализовать спецификацию RFC6901 (https://tools.ietf.org/html/rfc6901) JSON Pointer.
 
-  **Форма вызова [`cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L58209):**
+  **Форма вызова [`cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L63921):**
 
   ```lm2
   document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
@@ -3197,9 +3197,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_1489abc5688aab5d).
 
-- [`document\json\cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58215)
+- [`document\json\cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63927)
 
-  **Форма вызова [`cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58215):**
+  **Форма вызова [`cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63927):**
 
   ```lm2
   document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
@@ -3211,11 +3211,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_1081368bfd397ef5).
 
-- [`document\json\CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L58161)
+- [`document\json\CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L63840)
 
   необработанный JSON
 
-  **Форма вызова [`cJSON_CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L58161):**
+  **Форма вызова [`cJSON_CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L63840):**
 
   ```lm2
   document\json\cjson\CreateRaw(input_raw)
@@ -3227,7 +3227,7 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_15c90a02fae96779).
 
-- [`document\json\Delete`](../../docs/core_catalog/bindings/document.lm2#L58829)
+- [`document\json\Delete`](../../docs/core_catalog/bindings/document.lm2#L64508)
 
   Удалите объект cJSON и все подобъекты.
 
@@ -3251,7 +3251,7 @@ JSON различает числа, строки, логические знач�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cJSON_Delete`](../../docs/core_catalog/bindings/document.lm2#L58829):**
+  **Форма вызова [`cJSON_Delete`](../../docs/core_catalog/bindings/document.lm2#L64508):**
 
   ```lm2
   document\json\cjson\Delete(input_item)
@@ -3263,11 +3263,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_c285911607d0ab37).
 
-- [`document\json\GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L58755)
+- [`document\json\GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L64434)
 
   Для анализа неудачных парсов. Это возвращает pointer на ошибку синтаксического анализа. Вам, вероятно, придется просмотреть несколько символов назад, чтобы понять это. Определяется, когда cJSON_Parse() возвращает 0. 0 , когда cJSON_Parse() завершается успешно.
 
-  **Форма вызова [`cJSON_GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L58755):**
+  **Форма вызова [`cJSON_GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L64434):**
 
   ```lm2
   document\json\cjson\GetErrorPtr()
@@ -3279,11 +3279,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_34d6625128c4b72a).
 
-- [`document\json\InitHooks`](../../docs/core_catalog/bindings/document.lm2#L58839)
+- [`document\json\InitHooks`](../../docs/core_catalog/bindings/document.lm2#L64518)
 
   Предоставьте function malloc, realloc и free для cJSON.
 
-  **Форма вызова [`cJSON_InitHooks`](../../docs/core_catalog/bindings/document.lm2#L58839):**
+  **Форма вызова [`cJSON_InitHooks`](../../docs/core_catalog/bindings/document.lm2#L64518):**
 
   ```lm2
   document\json\cjson\InitHooks(input_hooks)
@@ -3295,11 +3295,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_df737a5add77b3f8).
 
-- [`document\json\Minify`](../../docs/core_catalog/bindings/document.lm2#L58851)
+- [`document\json\Minify`](../../docs/core_catalog/bindings/document.lm2#L64530)
 
   Уменьшите string, удалите из string пустые символы (например, ' ', '\t', '\r', '\n') ). pointer ввода json не может указывать на область адреса, доступную read-only, например строковую константу, но должен указывать на область адреса, доступную для чтения и записи.
 
-  **Форма вызова [`cJSON_Minify`](../../docs/core_catalog/bindings/document.lm2#L58851):**
+  **Форма вызова [`cJSON_Minify`](../../docs/core_catalog/bindings/document.lm2#L64530):**
 
   ```lm2
   document\json\cjson\Minify(input_json)
@@ -3311,7 +3311,7 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_b9b4174e0abfe58c).
 
-- [`document\json\Version`](../../docs/core_catalog/bindings/document.lm2#L58761)
+- [`document\json\Version`](../../docs/core_catalog/bindings/document.lm2#L64440)
 
   возвращает версию cJSON в виде string
 
@@ -3334,7 +3334,7 @@ JSON различает числа, строки, логические знач�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cJSON_Version`](../../docs/core_catalog/bindings/document.lm2#L58761):**
+  **Форма вызова [`cJSON_Version`](../../docs/core_catalog/bindings/document.lm2#L64440):**
 
   ```lm2
   document\json\cjson\Version()
@@ -3346,9 +3346,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_f06f233d0a8ebb48).
 
-- [`document\json\free`](../../docs/core_catalog/bindings/document.lm2#L58799)
+- [`document\json\free`](../../docs/core_catalog/bindings/document.lm2#L64478)
 
-  **Форма вызова [`cJSON_free`](../../docs/core_catalog/bindings/document.lm2#L58799):**
+  **Форма вызова [`cJSON_free`](../../docs/core_catalog/bindings/document.lm2#L64478):**
 
   ```lm2
   document\json\cjson\free(input_object)
@@ -3360,11 +3360,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_82f823ad5301e890).
 
-- [`document\json\malloc`](../../docs/core_catalog/bindings/document.lm2#L58862)
+- [`document\json\malloc`](../../docs/core_catalog/bindings/document.lm2#L64583)
 
   object malloc/free, использующие function malloc/free, установленные с помощью cJSON_InitHooks.
 
-  **Форма вызова [`cJSON_malloc`](../../docs/core_catalog/bindings/document.lm2#L58862):**
+  **Форма вызова [`cJSON_malloc`](../../docs/core_catalog/bindings/document.lm2#L64583):**
 
   ```lm2
   document\json\cjson\malloc(input_size)
@@ -3376,7 +3376,7 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_a969b97d074e0f05).
 
-- [`document\json\jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L59167)
+- [`document\json\jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L64811)
 
   **Пример LMX:**
 
@@ -3386,7 +3386,7 @@ JSON различает числа, строки, логические знач�
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L59167):**
+  **Форма вызова [`jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L64811):**
 
   ```lm2
   document\json\jansson\jansson_version_cmp(input_major input_minor input_micro)
@@ -3398,11 +3398,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_49f65f3906c14e7d).
 
-- [`document\json\jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L59757)
+- [`document\json\jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L65492)
 
   проверка версии во время выполнения
 
-  **Форма вызова [`jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L59757):**
+  **Форма вызова [`jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L65492):**
 
   ```lm2
   document\json\jansson\jansson_version_str()
@@ -3414,11 +3414,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_6219d15ac036be8f).
 
-- [`document\json\jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L60162)
+- [`document\json\jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L66013)
 
   Создайте parser JSON для array token.
 
-  **Форма вызова [`jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L60162):**
+  **Форма вызова [`jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L66013):**
 
   ```lm2
   document\json\jsmn\jsmn_init(input_parser)
@@ -3430,9 +3430,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_jsmn.ru.md#method-capi_9ce7ca0b18ad1db1).
 
-- [`document\json\decref`](../../docs/core_catalog/bindings/document.lm2#L59871)
+- [`document\json\decref`](../../docs/core_catalog/bindings/document.lm2#L65702)
 
-  **Форма вызова [`json_decref`](../../docs/core_catalog/bindings/document.lm2#L59871):**
+  **Форма вызова [`json_decref`](../../docs/core_catalog/bindings/document.lm2#L65702):**
 
   ```lm2
   document\json\jansson\decref(input_json)
@@ -3444,9 +3444,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_708542bb97f5a051).
 
-- [`document\json\decrefp`](../../docs/core_catalog/bindings/document.lm2#L59961)
+- [`document\json\decrefp`](../../docs/core_catalog/bindings/document.lm2#L65792)
 
-  **Форма вызова [`json_decrefp`](../../docs/core_catalog/bindings/document.lm2#L59961):**
+  **Форма вызова [`json_decrefp`](../../docs/core_catalog/bindings/document.lm2#L65792):**
 
   ```lm2
   document\json\jansson\decrefp(input_json)
@@ -3458,11 +3458,11 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_3d295399b7bf484e).
 
-- [`document\json\delete`](../../docs/core_catalog/bindings/document.lm2#L59877)
+- [`document\json\delete`](../../docs/core_catalog/bindings/document.lm2#L65708)
 
   не звоните json_delete напрямую
 
-  **Форма вызова [`json_delete`](../../docs/core_catalog/bindings/document.lm2#L59877):**
+  **Форма вызова [`json_delete`](../../docs/core_catalog/bindings/document.lm2#L65708):**
 
   ```lm2
   document\json\jansson\delete(input_json)
@@ -3474,9 +3474,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_67f111ced3c6be18).
 
-- [`document\json\error_code`](../../docs/core_catalog/bindings/document.lm2#L59056)
+- [`document\json\error_code`](../../docs/core_catalog/bindings/document.lm2#L65561)
 
-  **Форма вызова [`json_error_code`](../../docs/core_catalog/bindings/document.lm2#L59056):**
+  **Форма вызова [`json_error_code`](../../docs/core_catalog/bindings/document.lm2#L65561):**
 
   ```lm2
   document\json\jansson\error_code(input_e)
@@ -3488,9 +3488,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_3e7862ae784863ec).
 
-- [`document\json\get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L59457)
+- [`document\json\get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L65192)
 
-  **Форма вызова [`json_get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L59457):**
+  **Форма вызова [`json_get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L65192):**
 
   ```lm2
   document\json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
@@ -3502,9 +3502,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_50943e125e697b05).
 
-- [`document\json\get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L59470)
+- [`document\json\get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L65205)
 
-  **Форма вызова [`json_get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L59470):**
+  **Форма вызова [`json_get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L65205):**
 
   ```lm2
   document\json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
@@ -3516,9 +3516,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_26df8d67bd5428e0).
 
-- [`document\json\incref`](../../docs/core_catalog/bindings/document.lm2#L59863)
+- [`document\json\incref`](../../docs/core_catalog/bindings/document.lm2#L65694)
 
-  **Форма вызова [`json_incref`](../../docs/core_catalog/bindings/document.lm2#L59863):**
+  **Форма вызова [`json_incref`](../../docs/core_catalog/bindings/document.lm2#L65694):**
 
   ```lm2
   document\json\jansson\incref(input_json)
@@ -3548,9 +3548,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_71617a4fd8e6cc18).
 
-- [`document\json\set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L59194)
+- [`document\json\set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L65016)
 
-  **Форма вызова [`json_set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L59194):**
+  **Форма вызова [`json_set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L65016):**
 
   ```lm2
   document\json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
@@ -3562,9 +3562,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_e4c39e7be7f1d60f).
 
-- [`document\json\set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L59207)
+- [`document\json\set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L65029)
 
-  **Форма вызова [`json_set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L59207):**
+  **Форма вызова [`json_set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L65029):**
 
   ```lm2
   document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
@@ -3592,9 +3592,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_9a3840dc1fb199cd).
 
-- [`document\json\vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L59446)
+- [`document\json\vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L65181)
 
-  **Форма вызова [`json_vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L59446):**
+  **Форма вызова [`json_vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L65181):**
 
   ```lm2
   document\json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
@@ -3606,9 +3606,9 @@ JSON различает числа, строки, логические знач�
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_f55b97655a34bc95).
 
-- [`document\json\vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L59694)
+- [`document\json\vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L65429)
 
-  **Форма вызова [`json_vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L59694):**
+  **Форма вызова [`json_vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L65429):**
 
   ```lm2
   document\json\jansson\vunpack_ex(input_root input_error input_flags input_fmt input_ap)
@@ -3644,7 +3644,7 @@ C99Help_acoustic_jansson\Examples\usage\run()
 
 Проверка ожидает нативный результат: `0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 

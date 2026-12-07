@@ -10,8 +10,8 @@ Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L50695) | Application windows, input, graphics and resource loading. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2277) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L56595) | Application windows, input, graphics and resource loading. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2707) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-textures"></a>
 ## Textures, images and samplers
@@ -32,9 +32,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 | `memory`, `offset` | External memory object with byte offset, or an existing native image/surface. |
 | `coord`, `texCoordSet`, `genMode`, `coeffs`, `components`, `mode`, `param`, `params`, `pname` | Coordinate generation or a selected texture property: coordinate set/components, coefficients and value. |
 
-- [`image\gpu\glMultiTexGendEXT`](../../docs/core_catalog/bindings/image.lm2#L11978)
+- [`image\gpu\glMultiTexGendEXT`](../../docs/core_catalog/bindings/image.lm2#L13884)
 
-  **Call shape [`glMultiTexGendEXT`](../../docs/core_catalog/bindings/image.lm2#L11978):**
+  **Call shape [`glMultiTexGendEXT`](../../docs/core_catalog/bindings/image.lm2#L13884):**
 
   ```lm2
   image\gpu\sdl\glMultiTexGendEXT(input_texunit input_coord input_pname input_param)
@@ -46,9 +46,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c63ab15163a24fba).
 
-- [`image\gpu\glMultiTexGendvEXT`](../../docs/core_catalog/bindings/image.lm2#L12528)
+- [`image\gpu\glMultiTexGendvEXT`](../../docs/core_catalog/bindings/image.lm2#L14781)
 
-  **Call shape [`glMultiTexGendvEXT`](../../docs/core_catalog/bindings/image.lm2#L12528):**
+  **Call shape [`glMultiTexGendvEXT`](../../docs/core_catalog/bindings/image.lm2#L14781):**
 
   ```lm2
   image\gpu\sdl\glMultiTexGendvEXT(input_texunit input_coord input_pname input_params)
@@ -60,9 +60,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7244cbc317750260).
 
-- [`image\gpu\glMultiTexGenfEXT`](../../docs/core_catalog/bindings/image.lm2#L12076)
+- [`image\gpu\glMultiTexGenfEXT`](../../docs/core_catalog/bindings/image.lm2#L13984)
 
-  **Call shape [`glMultiTexGenfEXT`](../../docs/core_catalog/bindings/image.lm2#L12076):**
+  **Call shape [`glMultiTexGenfEXT`](../../docs/core_catalog/bindings/image.lm2#L13984):**
 
   ```lm2
   image\gpu\sdl\glMultiTexGenfEXT(input_texunit input_coord input_pname input_param)
@@ -74,9 +74,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b44de040feef8824).
 
-- [`image\gpu\glMultiTexGenfvEXT`](../../docs/core_catalog/bindings/image.lm2#L12559)
+- [`image\gpu\glMultiTexGenfvEXT`](../../docs/core_catalog/bindings/image.lm2#L14812)
 
-  **Call shape [`glMultiTexGenfvEXT`](../../docs/core_catalog/bindings/image.lm2#L12559):**
+  **Call shape [`glMultiTexGenfvEXT`](../../docs/core_catalog/bindings/image.lm2#L14812):**
 
   ```lm2
   image\gpu\sdl\glMultiTexGenfvEXT(input_texunit input_coord input_pname input_params)
@@ -88,9 +88,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c3791ea1fca9d4a0).
 
-- [`image\gpu\glMultiTexGeniEXT`](../../docs/core_catalog/bindings/image.lm2#L12115)
+- [`image\gpu\glMultiTexGeniEXT`](../../docs/core_catalog/bindings/image.lm2#L14023)
 
-  **Call shape [`glMultiTexGeniEXT`](../../docs/core_catalog/bindings/image.lm2#L12115):**
+  **Call shape [`glMultiTexGeniEXT`](../../docs/core_catalog/bindings/image.lm2#L14023):**
 
   ```lm2
   image\gpu\sdl\glMultiTexGeniEXT(input_texunit input_coord input_pname input_param)
@@ -102,9 +102,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_95f61983999ad280).
 
-- [`image\gpu\glMultiTexGenivEXT`](../../docs/core_catalog/bindings/image.lm2#L12598)
+- [`image\gpu\glMultiTexGenivEXT`](../../docs/core_catalog/bindings/image.lm2#L14851)
 
-  **Call shape [`glMultiTexGenivEXT`](../../docs/core_catalog/bindings/image.lm2#L12598):**
+  **Call shape [`glMultiTexGenivEXT`](../../docs/core_catalog/bindings/image.lm2#L14851):**
 
   ```lm2
   image\gpu\sdl\glMultiTexGenivEXT(input_texunit input_coord input_pname input_params)
@@ -116,9 +116,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_974f320a8004b1c9).
 
-- [`image\gpu\glPathTexGenNV`](../../docs/core_catalog/bindings/image.lm2#L13956)
+- [`image\gpu\glPathTexGenNV`](../../docs/core_catalog/bindings/image.lm2#L16047)
 
-  **Call shape [`glPathTexGenNV`](../../docs/core_catalog/bindings/image.lm2#L13956):**
+  **Call shape [`glPathTexGenNV`](../../docs/core_catalog/bindings/image.lm2#L16047):**
 
   ```lm2
   image\gpu\sdl\glPathTexGenNV(input_texCoordSet input_genMode input_components input_coeffs)
@@ -130,9 +130,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8b37d5519c728229).
 
-- [`image\gpu\glPixelTexGenParameterfSGIS`](../../docs/core_catalog/bindings/image.lm2#L16483)
+- [`image\gpu\glPixelTexGenParameterfSGIS`](../../docs/core_catalog/bindings/image.lm2#L19039)
 
-  **Call shape [`glPixelTexGenParameterfSGIS`](../../docs/core_catalog/bindings/image.lm2#L16483):**
+  **Call shape [`glPixelTexGenParameterfSGIS`](../../docs/core_catalog/bindings/image.lm2#L19039):**
 
   ```lm2
   image\gpu\sdl\glPixelTexGenParameterfSGIS(input_pname input_param)
@@ -144,9 +144,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a2e773af9e26a3fa).
 
-- [`image\gpu\glPixelTexGenParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L23297)
+- [`image\gpu\glPixelTexGenParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L27022)
 
-  **Call shape [`glPixelTexGenParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L23297):**
+  **Call shape [`glPixelTexGenParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L27022):**
 
   ```lm2
   image\gpu\sdl\glPixelTexGenParameterfvSGIS(input_pname input_params)
@@ -158,9 +158,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_45daa90bef597209).
 
-- [`image\gpu\glPixelTexGenParameteriSGIS`](../../docs/core_catalog/bindings/image.lm2#L16957)
+- [`image\gpu\glPixelTexGenParameteriSGIS`](../../docs/core_catalog/bindings/image.lm2#L19584)
 
-  **Call shape [`glPixelTexGenParameteriSGIS`](../../docs/core_catalog/bindings/image.lm2#L16957):**
+  **Call shape [`glPixelTexGenParameteriSGIS`](../../docs/core_catalog/bindings/image.lm2#L19584):**
 
   ```lm2
   image\gpu\sdl\glPixelTexGenParameteriSGIS(input_pname input_param)
@@ -172,9 +172,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8acf0d2200a24188).
 
-- [`image\gpu\glPixelTexGenParameterivSGIS`](../../docs/core_catalog/bindings/image.lm2#L23508)
+- [`image\gpu\glPixelTexGenParameterivSGIS`](../../docs/core_catalog/bindings/image.lm2#L27270)
 
-  **Call shape [`glPixelTexGenParameterivSGIS`](../../docs/core_catalog/bindings/image.lm2#L23508):**
+  **Call shape [`glPixelTexGenParameterivSGIS`](../../docs/core_catalog/bindings/image.lm2#L27270):**
 
   ```lm2
   image\gpu\sdl\glPixelTexGenParameterivSGIS(input_pname input_params)
@@ -186,9 +186,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c438901a103f84e).
 
-- [`image\gpu\glPixelTexGenSGIX`](../../docs/core_catalog/bindings/image.lm2#L3480)
+- [`image\gpu\glPixelTexGenSGIX`](../../docs/core_catalog/bindings/image.lm2#L4982)
 
-  **Call shape [`glPixelTexGenSGIX`](../../docs/core_catalog/bindings/image.lm2#L3480):**
+  **Call shape [`glPixelTexGenSGIX`](../../docs/core_catalog/bindings/image.lm2#L4982):**
 
   ```lm2
   image\gpu\sdl\glPixelTexGenSGIX(input_mode)
@@ -200,11 +200,11 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b14e160e54998478).
 
-- [`image\gpu\glTexGend`](../../docs/core_catalog/bindings/image.lm2#L11962)
+- [`image\gpu\glTexGend`](../../docs/core_catalog/bindings/image.lm2#L13868)
 
   Texture mapping
 
-  **Call shape [`glTexGend`](../../docs/core_catalog/bindings/image.lm2#L11962):**
+  **Call shape [`glTexGend`](../../docs/core_catalog/bindings/image.lm2#L13868):**
 
   ```lm2
   image\gpu\sdl\glTexGend(input_coord input_pname input_param)
@@ -216,9 +216,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0388f95fc06316f3).
 
-- [`image\gpu\glTexGendv`](../../docs/core_catalog/bindings/image.lm2#L14849)
+- [`image\gpu\glTexGendv`](../../docs/core_catalog/bindings/image.lm2#L18214)
 
-  **Call shape [`glTexGendv`](../../docs/core_catalog/bindings/image.lm2#L14849):**
+  **Call shape [`glTexGendv`](../../docs/core_catalog/bindings/image.lm2#L18214):**
 
   ```lm2
   image\gpu\sdl\glTexGendv(input_coord input_pname input_params)
@@ -230,9 +230,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_75496b4e89e4486b).
 
-- [`image\gpu\glTexGenf`](../../docs/core_catalog/bindings/image.lm2#L13021)
+- [`image\gpu\glTexGenf`](../../docs/core_catalog/bindings/image.lm2#L14988)
 
-  **Call shape [`glTexGenf`](../../docs/core_catalog/bindings/image.lm2#L13021):**
+  **Call shape [`glTexGenf`](../../docs/core_catalog/bindings/image.lm2#L14988):**
 
   ```lm2
   image\gpu\sdl\glTexGenf(input_coord input_pname input_param)
@@ -244,9 +244,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2b4fe086452c27ff).
 
-- [`image\gpu\glTexGenfv`](../../docs/core_catalog/bindings/image.lm2#L14930)
+- [`image\gpu\glTexGenfv`](../../docs/core_catalog/bindings/image.lm2#L18299)
 
-  **Call shape [`glTexGenfv`](../../docs/core_catalog/bindings/image.lm2#L14930):**
+  **Call shape [`glTexGenfv`](../../docs/core_catalog/bindings/image.lm2#L18299):**
 
   ```lm2
   image\gpu\sdl\glTexGenfv(input_coord input_pname input_params)
@@ -258,9 +258,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f7c3c0e9bbde3aee).
 
-- [`image\gpu\glTexGeni`](../../docs/core_catalog/bindings/image.lm2#L13153)
+- [`image\gpu\glTexGeni`](../../docs/core_catalog/bindings/image.lm2#L15152)
 
-  **Call shape [`glTexGeni`](../../docs/core_catalog/bindings/image.lm2#L13153):**
+  **Call shape [`glTexGeni`](../../docs/core_catalog/bindings/image.lm2#L15152):**
 
   ```lm2
   image\gpu\sdl\glTexGeni(input_coord input_pname input_param)
@@ -272,9 +272,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b09cdf96ae32cd1a).
 
-- [`image\gpu\glTexGeniv`](../../docs/core_catalog/bindings/image.lm2#L15084)
+- [`image\gpu\glTexGeniv`](../../docs/core_catalog/bindings/image.lm2#L18490)
 
-  **Call shape [`glTexGeniv`](../../docs/core_catalog/bindings/image.lm2#L15084):**
+  **Call shape [`glTexGeniv`](../../docs/core_catalog/bindings/image.lm2#L18490):**
 
   ```lm2
   image\gpu\sdl\glTexGeniv(input_coord input_pname input_params)
@@ -286,9 +286,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_384b078209f79a33).
 
-- [`image\gpu\glTexGenxOES`](../../docs/core_catalog/bindings/image.lm2#L12947)
+- [`image\gpu\glTexGenxOES`](../../docs/core_catalog/bindings/image.lm2#L14912)
 
-  **Call shape [`glTexGenxOES`](../../docs/core_catalog/bindings/image.lm2#L12947):**
+  **Call shape [`glTexGenxOES`](../../docs/core_catalog/bindings/image.lm2#L14912):**
 
   ```lm2
   image\gpu\sdl\glTexGenxOES(input_coord input_pname input_param)
@@ -300,9 +300,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_68a3b2ecc3094e7b).
 
-- [`image\gpu\glTexGenxvOES`](../../docs/core_catalog/bindings/image.lm2#L14863)
+- [`image\gpu\glTexGenxvOES`](../../docs/core_catalog/bindings/image.lm2#L18228)
 
-  **Call shape [`glTexGenxvOES`](../../docs/core_catalog/bindings/image.lm2#L14863):**
+  **Call shape [`glTexGenxvOES`](../../docs/core_catalog/bindings/image.lm2#L18228):**
 
   ```lm2
   image\gpu\sdl\glTexGenxvOES(input_coord input_pname input_params)
@@ -314,9 +314,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bd9382f3c2ddfd83).
 
-- [`image\gpu\glTexImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L20169)
+- [`image\gpu\glTexImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L23287)
 
-  **Call shape [`glTexImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L20169):**
+  **Call shape [`glTexImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L23287):**
 
   ```lm2
   image\gpu\sdl\glTexImage2DMultisampleCoverageNV(input_target input_coverageSamples input_colorSamples input_internalFormat input_width input_height input_fixedSampleLocations)
@@ -328,9 +328,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58b748f8d48f78a4).
 
-- [`image\gpu\glTexImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L20193)
+- [`image\gpu\glTexImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L23311)
 
-  **Call shape [`glTexImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L20193):**
+  **Call shape [`glTexImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L23311):**
 
   ```lm2
   image\gpu\sdl\glTexImage3DMultisampleCoverageNV(input_target input_coverageSamples input_colorSamples input_internalFormat input_width input_height input_depth input_fixedSampleLocations)
@@ -342,9 +342,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bf063216633242df).
 
-- [`image\gpu\glTexStorage1D`](../../docs/core_catalog/bindings/image.lm2#L19369)
+- [`image\gpu\glTexStorage1D`](../../docs/core_catalog/bindings/image.lm2#L22408)
 
-  **Call shape [`glTexStorage1D`](../../docs/core_catalog/bindings/image.lm2#L19369):**
+  **Call shape [`glTexStorage1D`](../../docs/core_catalog/bindings/image.lm2#L22408):**
 
   ```lm2
   image\gpu\sdl\glTexStorage1D(input_target input_levels input_internalformat input_width)
@@ -356,9 +356,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_faddc368fc63d651).
 
-- [`image\gpu\glTexStorage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L19377)
+- [`image\gpu\glTexStorage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L22417)
 
-  **Call shape [`glTexStorage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L19377):**
+  **Call shape [`glTexStorage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L22417):**
 
   ```lm2
   image\gpu\sdl\glTexStorage1DEXT(input_target input_levels input_internalformat input_width)
@@ -370,9 +370,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9ddb855d97e31270).
 
-- [`image\gpu\glTexStorage2D`](../../docs/core_catalog/bindings/image.lm2#L19395)
+- [`image\gpu\glTexStorage2D`](../../docs/core_catalog/bindings/image.lm2#L22437)
 
-  **Call shape [`glTexStorage2D`](../../docs/core_catalog/bindings/image.lm2#L19395):**
+  **Call shape [`glTexStorage2D`](../../docs/core_catalog/bindings/image.lm2#L22437):**
 
   ```lm2
   image\gpu\sdl\glTexStorage2D(input_target input_levels input_internalformat input_width input_height)
@@ -384,9 +384,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5d32397b3c2ae333).
 
-- [`image\gpu\glTexStorage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L19404)
+- [`image\gpu\glTexStorage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L22448)
 
-  **Call shape [`glTexStorage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L19404):**
+  **Call shape [`glTexStorage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L22448):**
 
   ```lm2
   image\gpu\sdl\glTexStorage2DEXT(input_target input_levels input_internalformat input_width input_height)
@@ -398,9 +398,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a1cf73ef094ad6bf).
 
-- [`image\gpu\glTexStorage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L19504)
+- [`image\gpu\glTexStorage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L22558)
 
-  **Call shape [`glTexStorage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L19504):**
+  **Call shape [`glTexStorage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L22558):**
 
   ```lm2
   image\gpu\sdl\glTexStorage2DMultisample(input_target input_samples input_internalformat input_width input_height input_fixedsamplelocations)
@@ -412,9 +412,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ac9712e959dae167).
 
-- [`image\gpu\glTexStorage3D`](../../docs/core_catalog/bindings/image.lm2#L19548)
+- [`image\gpu\glTexStorage3D`](../../docs/core_catalog/bindings/image.lm2#L22604)
 
-  **Call shape [`glTexStorage3D`](../../docs/core_catalog/bindings/image.lm2#L19548):**
+  **Call shape [`glTexStorage3D`](../../docs/core_catalog/bindings/image.lm2#L22604):**
 
   ```lm2
   image\gpu\sdl\glTexStorage3D(input_target input_levels input_internalformat input_width input_height input_depth)
@@ -426,9 +426,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_44be42a31a062dae).
 
-- [`image\gpu\glTexStorage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L19558)
+- [`image\gpu\glTexStorage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L22616)
 
-  **Call shape [`glTexStorage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L19558):**
+  **Call shape [`glTexStorage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L22616):**
 
   ```lm2
   image\gpu\sdl\glTexStorage3DEXT(input_target input_levels input_internalformat input_width input_height input_depth)
@@ -440,9 +440,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d4db3346bf801bf).
 
-- [`image\gpu\glTexStorage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L19638)
+- [`image\gpu\glTexStorage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L22680)
 
-  **Call shape [`glTexStorage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L19638):**
+  **Call shape [`glTexStorage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L22680):**
 
   ```lm2
   image\gpu\sdl\glTexStorage3DMultisample(input_target input_samples input_internalformat input_width input_height input_depth input_fixedsamplelocations)
@@ -454,9 +454,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_92d10290d32f271e).
 
-- [`image\gpu\glTexStorage3DMultisampleOES`](../../docs/core_catalog/bindings/image.lm2#L19606)
+- [`image\gpu\glTexStorage3DMultisampleOES`](../../docs/core_catalog/bindings/image.lm2#L22641)
 
-  **Call shape [`glTexStorage3DMultisampleOES`](../../docs/core_catalog/bindings/image.lm2#L19606):**
+  **Call shape [`glTexStorage3DMultisampleOES`](../../docs/core_catalog/bindings/image.lm2#L22641):**
 
   ```lm2
   image\gpu\sdl\glTexStorage3DMultisampleOES(input_target input_samples input_internalformat input_width input_height input_depth input_fixedsamplelocations)
@@ -468,9 +468,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_283cef5115614ba6).
 
-- [`image\gpu\glTexStorageAttribs2DEXT`](../../docs/core_catalog/bindings/image.lm2#L19726)
+- [`image\gpu\glTexStorageAttribs2DEXT`](../../docs/core_catalog/bindings/image.lm2#L22794)
 
-  **Call shape [`glTexStorageAttribs2DEXT`](../../docs/core_catalog/bindings/image.lm2#L19726):**
+  **Call shape [`glTexStorageAttribs2DEXT`](../../docs/core_catalog/bindings/image.lm2#L22794):**
 
   ```lm2
   image\gpu\sdl\glTexStorageAttribs2DEXT(input_target input_levels input_internalformat input_width input_height input_attrib_list)
@@ -482,9 +482,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5f55b95eee4e2f53).
 
-- [`image\gpu\glTexStorageAttribs3DEXT`](../../docs/core_catalog/bindings/image.lm2#L19684)
+- [`image\gpu\glTexStorageAttribs3DEXT`](../../docs/core_catalog/bindings/image.lm2#L22752)
 
-  **Call shape [`glTexStorageAttribs3DEXT`](../../docs/core_catalog/bindings/image.lm2#L19684):**
+  **Call shape [`glTexStorageAttribs3DEXT`](../../docs/core_catalog/bindings/image.lm2#L22752):**
 
   ```lm2
   image\gpu\sdl\glTexStorageAttribs3DEXT(input_target input_levels input_internalformat input_width input_height input_depth input_attrib_list)
@@ -496,9 +496,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_faf573d434c0eadf).
 
-- [`image\gpu\glTexStorageMem1DEXT`](../../docs/core_catalog/bindings/image.lm2#L19746)
+- [`image\gpu\glTexStorageMem1DEXT`](../../docs/core_catalog/bindings/image.lm2#L22814)
 
-  **Call shape [`glTexStorageMem1DEXT`](../../docs/core_catalog/bindings/image.lm2#L19746):**
+  **Call shape [`glTexStorageMem1DEXT`](../../docs/core_catalog/bindings/image.lm2#L22814):**
 
   ```lm2
   image\gpu\sdl\glTexStorageMem1DEXT(input_target input_levels input_internalFormat input_width input_memory input_offset)
@@ -510,9 +510,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_722c89f00d71be5f).
 
-- [`image\gpu\glTexStorageMem2DEXT`](../../docs/core_catalog/bindings/image.lm2#L19706)
+- [`image\gpu\glTexStorageMem2DEXT`](../../docs/core_catalog/bindings/image.lm2#L22774)
 
-  **Call shape [`glTexStorageMem2DEXT`](../../docs/core_catalog/bindings/image.lm2#L19706):**
+  **Call shape [`glTexStorageMem2DEXT`](../../docs/core_catalog/bindings/image.lm2#L22774):**
 
   ```lm2
   image\gpu\sdl\glTexStorageMem2DEXT(input_target input_levels input_internalFormat input_width input_height input_memory input_offset)
@@ -524,9 +524,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f588ffdd0d2652d8).
 
-- [`image\gpu\glTexStorageMem2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L19528)
+- [`image\gpu\glTexStorageMem2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L22582)
 
-  **Call shape [`glTexStorageMem2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L19528):**
+  **Call shape [`glTexStorageMem2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L22582):**
 
   ```lm2
   image\gpu\sdl\glTexStorageMem2DMultisampleEXT(input_target input_samples input_internalFormat input_width input_height input_fixedSampleLocations input_memory input_offset)
@@ -538,9 +538,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dce880dc213416cc).
 
-- [`image\gpu\glTexStorageMem3DEXT`](../../docs/core_catalog/bindings/image.lm2#L19662)
+- [`image\gpu\glTexStorageMem3DEXT`](../../docs/core_catalog/bindings/image.lm2#L22730)
 
-  **Call shape [`glTexStorageMem3DEXT`](../../docs/core_catalog/bindings/image.lm2#L19662):**
+  **Call shape [`glTexStorageMem3DEXT`](../../docs/core_catalog/bindings/image.lm2#L22730):**
 
   ```lm2
   image\gpu\sdl\glTexStorageMem3DEXT(input_target input_levels input_internalFormat input_width input_height input_depth input_memory input_offset)
@@ -552,9 +552,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3d25f08de6f8e0a).
 
-- [`image\gpu\glTexStorageMem3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L19584)
+- [`image\gpu\glTexStorageMem3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L22706)
 
-  **Call shape [`glTexStorageMem3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L19584):**
+  **Call shape [`glTexStorageMem3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L22706):**
 
   ```lm2
   image\gpu\sdl\glTexStorageMem3DMultisampleEXT(input_target input_samples input_internalFormat input_width input_height input_depth input_fixedSampleLocations input_memory input_offset)
@@ -566,9 +566,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0309ce1bc13edda).
 
-- [`image\gpu\glTexStorageSparseAMD`](../../docs/core_catalog/bindings/image.lm2#L14285)
+- [`image\gpu\glTexStorageSparseAMD`](../../docs/core_catalog/bindings/image.lm2#L16499)
 
-  **Call shape [`glTexStorageSparseAMD`](../../docs/core_catalog/bindings/image.lm2#L14285):**
+  **Call shape [`glTexStorageSparseAMD`](../../docs/core_catalog/bindings/image.lm2#L16499):**
 
   ```lm2
   image\gpu\sdl\glTexStorageSparseAMD(input_target input_internalFormat input_width input_height input_depth input_layers input_flags)
@@ -580,9 +580,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9fc095b63fedaa27).
 
-- [`image\gpu\glTextureImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L30784)
+- [`image\gpu\glTextureImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L34539)
 
-  **Call shape [`glTextureImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L30784):**
+  **Call shape [`glTextureImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L34539):**
 
   ```lm2
   image\gpu\sdl\glTextureImage2DMultisampleCoverageNV(input_texture input_target input_coverageSamples input_colorSamples input_internalFormat input_width input_height input_fixedSampleLocations)
@@ -594,9 +594,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3f837d57b56573e).
 
-- [`image\gpu\glTextureImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L30760)
+- [`image\gpu\glTextureImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L34565)
 
-  **Call shape [`glTextureImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L30760):**
+  **Call shape [`glTextureImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L34565):**
 
   ```lm2
   image\gpu\sdl\glTextureImage3DMultisampleCoverageNV(input_texture input_target input_coverageSamples input_colorSamples input_internalFormat input_width input_height input_depth input_fixedSampleLocations)
@@ -624,9 +624,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 | `srcName`, `dstName`, `srcTarget`, `dstTarget`, `srcGpu`, `dstGpuMask` | Copy pass and source/destination images or region descriptions; multi-GPU copies select source GPU and destination mask separately. |
 | `samples`, `fixedSampleLocations`, `fixedsamplelocations` | Multisample count/positions, or scaling filter for a copy. |
 
-- [`image\gpu\glMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13812)
+- [`image\gpu\glMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L15871)
 
-  **Call shape [`glMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13812):**
+  **Call shape [`glMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L15871):**
 
   ```lm2
   image\gpu\sdl\glMultiTexImage1DEXT(input_texunit input_target input_level input_internalformat input_width input_border input_format input_type input_pixels)
@@ -638,9 +638,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_821a9b7945eb8af9).
 
-- [`image\gpu\glMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13879)
+- [`image\gpu\glMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15950)
 
-  **Call shape [`glMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13879):**
+  **Call shape [`glMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15950):**
 
   ```lm2
   image\gpu\sdl\glMultiTexImage2DEXT(input_texunit input_target input_level input_internalformat input_width input_height input_border input_format input_type input_pixels)
@@ -652,9 +652,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f479e23b3bb804e2).
 
-- [`image\gpu\glMultiTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L13909)
+- [`image\gpu\glMultiTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L15980)
 
-  **Call shape [`glMultiTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L13909):**
+  **Call shape [`glMultiTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L15980):**
 
   ```lm2
   image\gpu\sdl\glMultiTexImage3DEXT(input_texunit input_target input_level input_internalformat input_width input_height input_depth input_border input_format input_type input_pixels)
@@ -666,9 +666,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a4800a2165706868).
 
-- [`image\gpu\glMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13762)
+- [`image\gpu\glMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L15821)
 
-  **Call shape [`glMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13762):**
+  **Call shape [`glMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L15821):**
 
   ```lm2
   image\gpu\sdl\glMultiTexSubImage1DEXT(input_texunit input_target input_level input_xoffset input_width input_format input_type input_pixels)
@@ -680,9 +680,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_101baf37d80c6e6d).
 
-- [`image\gpu\glMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13657)
+- [`image\gpu\glMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15686)
 
-  **Call shape [`glMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13657):**
+  **Call shape [`glMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15686):**
 
   ```lm2
   image\gpu\sdl\glMultiTexSubImage2DEXT(input_texunit input_target input_level input_xoffset input_yoffset input_width input_height input_format input_type input_pixels)
@@ -694,9 +694,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3328a1a97c40095d).
 
-- [`image\gpu\glMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L13597)
+- [`image\gpu\glMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L15658)
 
-  **Call shape [`glMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L13597):**
+  **Call shape [`glMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L15658):**
 
   ```lm2
   image\gpu\sdl\glMultiTexSubImage3DEXT(input_texunit input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
@@ -708,9 +708,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9a88c698ca4696f6).
 
-- [`image\gpu\glMulticastCopyImageSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L28329)
+- [`image\gpu\glMulticastCopyImageSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L31967)
 
-  **Call shape [`glMulticastCopyImageSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L28329):**
+  **Call shape [`glMulticastCopyImageSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L31967):**
 
   ```lm2
   image\gpu\sdl\glMulticastCopyImageSubDataNV(input_srcGpu input_dstGpuMask input_srcName input_srcTarget input_srcLevel input_srcX input_srcY input_srcZ input_dstName input_dstTarget input_dstLevel input_dstX input_dstY input_dstZ input_srcWidth input_srcHeight input_srcDepth)
@@ -722,9 +722,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5e32448a2e77ed87).
 
-- [`image\gpu\glTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L18479)
+- [`image\gpu\glTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L21384)
 
-  **Call shape [`glTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L18479):**
+  **Call shape [`glTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L21384):**
 
   ```lm2
   image\gpu\sdl\glTexImage1D(input_target input_level input_internalFormat input_width input_border input_format input_type input_pixels)
@@ -736,9 +736,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b66b4a440db24d14).
 
-- [`image\gpu\glTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L18505)
+- [`image\gpu\glTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L21427)
 
-  **Call shape [`glTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L18505):**
+  **Call shape [`glTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L21427):**
 
   ```lm2
   image\gpu\sdl\glTexImage2D(input_target input_level input_internalFormat input_width input_height input_border input_format input_type input_pixels)
@@ -750,9 +750,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b8ace0ef2dad245c).
 
-- [`image\gpu\glTexImage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L19494)
+- [`image\gpu\glTexImage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L22545)
 
-  **Call shape [`glTexImage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L19494):**
+  **Call shape [`glTexImage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L22545):**
 
   ```lm2
   image\gpu\sdl\glTexImage2DMultisample(input_target input_samples input_internalformat input_width input_height input_fixedsamplelocations)
@@ -764,9 +764,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_860f1a48a61d1965).
 
-- [`image\gpu\glTexImage3D`](../../docs/core_catalog/bindings/image.lm2#L18533)
+- [`image\gpu\glTexImage3D`](../../docs/core_catalog/bindings/image.lm2#L21470)
 
-  **Call shape [`glTexImage3D`](../../docs/core_catalog/bindings/image.lm2#L18533):**
+  **Call shape [`glTexImage3D`](../../docs/core_catalog/bindings/image.lm2#L21470):**
 
   ```lm2
   image\gpu\sdl\glTexImage3D(input_target input_level input_internalFormat input_width input_height input_depth input_border input_format input_type input_pixels)
@@ -778,9 +778,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e82f5e769e7b1b19).
 
-- [`image\gpu\glTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L17405)
+- [`image\gpu\glTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L20133)
 
-  **Call shape [`glTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L17405):**
+  **Call shape [`glTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L20133):**
 
   ```lm2
   image\gpu\sdl\glTexImage3DEXT(input_target input_level input_internalformat input_width input_height input_depth input_border input_format input_type input_pixels)
@@ -792,9 +792,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_163eb90a7f8d3ec1).
 
-- [`image\gpu\glTexImage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L19627)
+- [`image\gpu\glTexImage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L22666)
 
-  **Call shape [`glTexImage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L19627):**
+  **Call shape [`glTexImage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L22666):**
 
   ```lm2
   image\gpu\sdl\glTexImage3DMultisample(input_target input_samples input_internalformat input_width input_height input_depth input_fixedsamplelocations)
@@ -806,9 +806,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_537480a7ab5693cf).
 
-- [`image\gpu\glTexImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L17378)
+- [`image\gpu\glTexImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L20106)
 
-  **Call shape [`glTexImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L17378):**
+  **Call shape [`glTexImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L20106):**
 
   ```lm2
   image\gpu\sdl\glTexImage3DOES(input_target input_level input_internalformat input_width input_height input_depth input_border input_format input_type input_pixels)
@@ -820,9 +820,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90797a9e3a276404).
 
-- [`image\gpu\glTexImage4DSGIS`](../../docs/core_catalog/bindings/image.lm2#L17512)
+- [`image\gpu\glTexImage4DSGIS`](../../docs/core_catalog/bindings/image.lm2#L20252)
 
-  **Call shape [`glTexImage4DSGIS`](../../docs/core_catalog/bindings/image.lm2#L17512):**
+  **Call shape [`glTexImage4DSGIS`](../../docs/core_catalog/bindings/image.lm2#L20252):**
 
   ```lm2
   image\gpu\sdl\glTexImage4DSGIS(input_target input_level input_internalformat input_width input_height input_depth input_size4d input_border input_format input_type input_pixels)
@@ -834,9 +834,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_528b8910a4af19ff).
 
-- [`image\gpu\glTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L18389)
+- [`image\gpu\glTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L21299)
 
-  **Call shape [`glTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L18389):**
+  **Call shape [`glTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L21299):**
 
   ```lm2
   image\gpu\sdl\glTexSubImage1D(input_target input_level input_xoffset input_width input_format input_type input_pixels)
@@ -848,9 +848,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f3a4e2c3bc85787).
 
-- [`image\gpu\glTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L18411)
+- [`image\gpu\glTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L21269)
 
-  **Call shape [`glTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L18411):**
+  **Call shape [`glTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L21269):**
 
   ```lm2
   image\gpu\sdl\glTexSubImage1DEXT(input_target input_level input_xoffset input_width input_format input_type input_pixels)
@@ -862,9 +862,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f24f286d22ced8f1).
 
-- [`image\gpu\glTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L18341)
+- [`image\gpu\glTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L21177)
 
-  **Call shape [`glTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L18341):**
+  **Call shape [`glTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L21177):**
 
   ```lm2
   image\gpu\sdl\glTexSubImage2D(input_target input_level input_xoffset input_yoffset input_width input_height input_format input_type input_pixels)
@@ -876,9 +876,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87a39f44bfb6af48).
 
-- [`image\gpu\glTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L18367)
+- [`image\gpu\glTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L21141)
 
-  **Call shape [`glTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L18367):**
+  **Call shape [`glTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L21141):**
 
   ```lm2
   image\gpu\sdl\glTexSubImage2DEXT(input_target input_level input_xoffset input_yoffset input_width input_height input_format input_type input_pixels)
@@ -890,9 +890,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7dcfbe07daa8aa13).
 
-- [`image\gpu\glTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L18204)
+- [`image\gpu\glTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L20980)
 
-  **Call shape [`glTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L18204):**
+  **Call shape [`glTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L20980):**
 
   ```lm2
   image\gpu\sdl\glTexSubImage3D(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
@@ -904,9 +904,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_35bcdb43c5d83762).
 
-- [`image\gpu\glTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L18263)
+- [`image\gpu\glTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L20942)
 
-  **Call shape [`glTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L18263):**
+  **Call shape [`glTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L20942):**
 
   ```lm2
   image\gpu\sdl\glTexSubImage3DEXT(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
@@ -918,9 +918,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7175d1a5ddeefc38).
 
-- [`image\gpu\glTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L18234)
+- [`image\gpu\glTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L20905)
 
-  **Call shape [`glTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L18234):**
+  **Call shape [`glTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L20905):**
 
   ```lm2
   image\gpu\sdl\glTexSubImage3DOES(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
@@ -932,9 +932,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c0758fab9381b46).
 
-- [`image\gpu\glTexSubImage4DSGIS`](../../docs/core_catalog/bindings/image.lm2#L17933)
+- [`image\gpu\glTexSubImage4DSGIS`](../../docs/core_catalog/bindings/image.lm2#L20781)
 
-  **Call shape [`glTexSubImage4DSGIS`](../../docs/core_catalog/bindings/image.lm2#L17933):**
+  **Call shape [`glTexSubImage4DSGIS`](../../docs/core_catalog/bindings/image.lm2#L20781):**
 
   ```lm2
   image\gpu\sdl\glTexSubImage4DSGIS(input_target input_level input_xoffset input_yoffset input_zoffset input_woffset input_width input_height input_depth input_size4d input_format input_type input_pixels)
@@ -946,9 +946,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_262ff5b4ff5e27b2).
 
-- [`image\gpu\glTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L30396)
+- [`image\gpu\glTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L34175)
 
-  **Call shape [`glTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L30396):**
+  **Call shape [`glTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L34175):**
 
   ```lm2
   image\gpu\sdl\glTextureImage1DEXT(input_texture input_target input_level input_internalformat input_width input_border input_format input_type input_pixels)
@@ -960,9 +960,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_219547696d1fa5ee).
 
-- [`image\gpu\glTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L30424)
+- [`image\gpu\glTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L34203)
 
-  **Call shape [`glTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L30424):**
+  **Call shape [`glTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L34203):**
 
   ```lm2
   image\gpu\sdl\glTextureImage2DEXT(input_texture input_target input_level input_internalformat input_width input_height input_border input_format input_type input_pixels)
@@ -974,9 +974,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_146fa2d5ef3af2dd).
 
-- [`image\gpu\glTextureImage2DMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L30686)
+- [`image\gpu\glTextureImage2DMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L34467)
 
-  **Call shape [`glTextureImage2DMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L30686):**
+  **Call shape [`glTextureImage2DMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L34467):**
 
   ```lm2
   image\gpu\sdl\glTextureImage2DMultisampleNV(input_texture input_target input_samples input_internalFormat input_width input_height input_fixedSampleLocations)
@@ -988,9 +988,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_04f225492a53dd96).
 
-- [`image\gpu\glTextureImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L30454)
+- [`image\gpu\glTextureImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L34233)
 
-  **Call shape [`glTextureImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L30454):**
+  **Call shape [`glTextureImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L34233):**
 
   ```lm2
   image\gpu\sdl\glTextureImage3DEXT(input_texture input_target input_level input_internalformat input_width input_height input_depth input_border input_format input_type input_pixels)
@@ -1002,9 +1002,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_48fe3480af5b563a).
 
-- [`image\gpu\glTextureImage3DMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L30710)
+- [`image\gpu\glTextureImage3DMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L34491)
 
-  **Call shape [`glTextureImage3DMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L30710):**
+  **Call shape [`glTextureImage3DMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L34491):**
 
   ```lm2
   image\gpu\sdl\glTextureImage3DMultisampleNV(input_texture input_target input_samples input_internalFormat input_width input_height input_depth input_fixedSampleLocations)
@@ -1029,9 +1029,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 | `filter`, `weights` | Selected filter and its weight array. |
 | `layer`, `focalPoint`, `focalX`, `focalY`, `gainX`, `gainY`, `foveaArea` | Foveated-rendering layer/focal point: position, per-axis gain and high-detail area. |
 
-- [`image\gpu\glMultiTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L12621)
+- [`image\gpu\glMultiTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L14874)
 
-  **Call shape [`glMultiTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L12621):**
+  **Call shape [`glMultiTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L14874):**
 
   ```lm2
   image\gpu\sdl\glMultiTexParameterIivEXT(input_texunit input_target input_pname input_params)
@@ -1043,9 +1043,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_428abd86e2e9506c).
 
-- [`image\gpu\glMultiTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L12645)
+- [`image\gpu\glMultiTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L14898)
 
-  **Call shape [`glMultiTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L12645):**
+  **Call shape [`glMultiTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L14898):**
 
   ```lm2
   image\gpu\sdl\glMultiTexParameterIuivEXT(input_texunit input_target input_pname input_params)
@@ -1057,9 +1057,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d6e870b021af95e8).
 
-- [`image\gpu\glMultiTexParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L12099)
+- [`image\gpu\glMultiTexParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L14007)
 
-  **Call shape [`glMultiTexParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L12099):**
+  **Call shape [`glMultiTexParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L14007):**
 
   ```lm2
   image\gpu\sdl\glMultiTexParameterfEXT(input_texunit input_target input_pname input_param)
@@ -1071,9 +1071,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_df2c02384ba6e28a).
 
-- [`image\gpu\glMultiTexParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L12582)
+- [`image\gpu\glMultiTexParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L14835)
 
-  **Call shape [`glMultiTexParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L12582):**
+  **Call shape [`glMultiTexParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L14835):**
 
   ```lm2
   image\gpu\sdl\glMultiTexParameterfvEXT(input_texunit input_target input_pname input_params)
@@ -1085,9 +1085,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7e0ccf1f64a9d9d2).
 
-- [`image\gpu\glMultiTexParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L12138)
+- [`image\gpu\glMultiTexParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L14046)
 
-  **Call shape [`glMultiTexParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L12138):**
+  **Call shape [`glMultiTexParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L14046):**
 
   ```lm2
   image\gpu\sdl\glMultiTexParameteriEXT(input_texunit input_target input_pname input_param)
@@ -1099,9 +1099,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_698f8bc2e7226bec).
 
-- [`image\gpu\glMultiTexParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L12629)
+- [`image\gpu\glMultiTexParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L14882)
 
-  **Call shape [`glMultiTexParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L12629):**
+  **Call shape [`glMultiTexParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L14882):**
 
   ```lm2
   image\gpu\sdl\glMultiTexParameterivEXT(input_texunit input_target input_pname input_params)
@@ -1113,9 +1113,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_27872552cf3e07b3).
 
-- [`image\gpu\glSamplerParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L31717)
+- [`image\gpu\glSamplerParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L36802)
 
-  **Call shape [`glSamplerParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L31717):**
+  **Call shape [`glSamplerParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L36802):**
 
   ```lm2
   image\gpu\sdl\glSamplerParameterIiv(input_sampler input_pname input_param)
@@ -1127,9 +1127,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f50c965869993630).
 
-- [`image\gpu\glSamplerParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L31737)
+- [`image\gpu\glSamplerParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L36830)
 
-  **Call shape [`glSamplerParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L31737):**
+  **Call shape [`glSamplerParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L36830):**
 
   ```lm2
   image\gpu\sdl\glSamplerParameterIivEXT(input_sampler input_pname input_param)
@@ -1141,9 +1141,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_acd3a534d6d8fb71).
 
-- [`image\gpu\glSamplerParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L31744)
+- [`image\gpu\glSamplerParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L36841)
 
-  **Call shape [`glSamplerParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L31744):**
+  **Call shape [`glSamplerParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L36841):**
 
   ```lm2
   image\gpu\sdl\glSamplerParameterIivOES(input_sampler input_pname input_param)
@@ -1155,9 +1155,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8488bb975b583f7f).
 
-- [`image\gpu\glSamplerParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L31811)
+- [`image\gpu\glSamplerParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L36908)
 
-  **Call shape [`glSamplerParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L31811):**
+  **Call shape [`glSamplerParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L36908):**
 
   ```lm2
   image\gpu\sdl\glSamplerParameterIuiv(input_sampler input_pname input_param)
@@ -1169,9 +1169,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4f93b76da84b59e4).
 
-- [`image\gpu\glSamplerParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L31824)
+- [`image\gpu\glSamplerParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L36925)
 
-  **Call shape [`glSamplerParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L31824):**
+  **Call shape [`glSamplerParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L36925):**
 
   ```lm2
   image\gpu\sdl\glSamplerParameterIuivEXT(input_sampler input_pname input_param)
@@ -1183,9 +1183,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f8d1ca3d80e6de0).
 
-- [`image\gpu\glSamplerParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L31831)
+- [`image\gpu\glSamplerParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L36936)
 
-  **Call shape [`glSamplerParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L31831):**
+  **Call shape [`glSamplerParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L36936):**
 
   ```lm2
   image\gpu\sdl\glSamplerParameterIuivOES(input_sampler input_pname input_param)
@@ -1197,9 +1197,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8bed35bf6fdcb77b).
 
-- [`image\gpu\glSamplerParameterf`](../../docs/core_catalog/bindings/image.lm2#L29637)
+- [`image\gpu\glSamplerParameterf`](../../docs/core_catalog/bindings/image.lm2#L33405)
 
-  **Call shape [`glSamplerParameterf`](../../docs/core_catalog/bindings/image.lm2#L29637):**
+  **Call shape [`glSamplerParameterf`](../../docs/core_catalog/bindings/image.lm2#L33405):**
 
   ```lm2
   image\gpu\sdl\glSamplerParameterf(input_sampler input_pname input_param)
@@ -1211,9 +1211,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_010a505b0fc986c2).
 
-- [`image\gpu\glSamplerParameterfv`](../../docs/core_catalog/bindings/image.lm2#L31651)
+- [`image\gpu\glSamplerParameterfv`](../../docs/core_catalog/bindings/image.lm2#L36727)
 
-  **Call shape [`glSamplerParameterfv`](../../docs/core_catalog/bindings/image.lm2#L31651):**
+  **Call shape [`glSamplerParameterfv`](../../docs/core_catalog/bindings/image.lm2#L36727):**
 
   ```lm2
   image\gpu\sdl\glSamplerParameterfv(input_sampler input_pname input_param)
@@ -1225,9 +1225,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_224b1491a2392165).
 
-- [`image\gpu\glSamplerParameteri`](../../docs/core_catalog/bindings/image.lm2#L29750)
+- [`image\gpu\glSamplerParameteri`](../../docs/core_catalog/bindings/image.lm2#L33525)
 
-  **Call shape [`glSamplerParameteri`](../../docs/core_catalog/bindings/image.lm2#L29750):**
+  **Call shape [`glSamplerParameteri`](../../docs/core_catalog/bindings/image.lm2#L33525):**
 
   ```lm2
   image\gpu\sdl\glSamplerParameteri(input_sampler input_pname input_param)
@@ -1239,9 +1239,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee8dc88e184560a6).
 
-- [`image\gpu\glSamplerParameteriv`](../../docs/core_catalog/bindings/image.lm2#L31724)
+- [`image\gpu\glSamplerParameteriv`](../../docs/core_catalog/bindings/image.lm2#L36813)
 
-  **Call shape [`glSamplerParameteriv`](../../docs/core_catalog/bindings/image.lm2#L31724):**
+  **Call shape [`glSamplerParameteriv`](../../docs/core_catalog/bindings/image.lm2#L36813):**
 
   ```lm2
   image\gpu\sdl\glSamplerParameteriv(input_sampler input_pname input_param)
@@ -1253,9 +1253,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76939814d7e4f41f).
 
-- [`image\gpu\glTexBumpParameterfvATI`](../../docs/core_catalog/bindings/image.lm2#L23274)
+- [`image\gpu\glTexBumpParameterfvATI`](../../docs/core_catalog/bindings/image.lm2#L26999)
 
-  **Call shape [`glTexBumpParameterfvATI`](../../docs/core_catalog/bindings/image.lm2#L23274):**
+  **Call shape [`glTexBumpParameterfvATI`](../../docs/core_catalog/bindings/image.lm2#L26999):**
 
   ```lm2
   image\gpu\sdl\glTexBumpParameterfvATI(input_pname input_param)
@@ -1267,9 +1267,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a2402a4595ca6819).
 
-- [`image\gpu\glTexBumpParameterivATI`](../../docs/core_catalog/bindings/image.lm2#L23485)
+- [`image\gpu\glTexBumpParameterivATI`](../../docs/core_catalog/bindings/image.lm2#L27247)
 
-  **Call shape [`glTexBumpParameterivATI`](../../docs/core_catalog/bindings/image.lm2#L23485):**
+  **Call shape [`glTexBumpParameterivATI`](../../docs/core_catalog/bindings/image.lm2#L27247):**
 
   ```lm2
   image\gpu\sdl\glTexBumpParameterivATI(input_pname input_param)
@@ -1281,9 +1281,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cd238948843d98da).
 
-- [`image\gpu\glTexFilterFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L14301)
+- [`image\gpu\glTexFilterFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L16603)
 
-  **Call shape [`glTexFilterFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L14301):**
+  **Call shape [`glTexFilterFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L16603):**
 
   ```lm2
   image\gpu\sdl\glTexFilterFuncSGIS(input_target input_filter input_n input_weights)
@@ -1295,9 +1295,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca4bf79e21b0dade).
 
-- [`image\gpu\glTexParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L15184)
+- [`image\gpu\glTexParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L18613)
 
-  **Call shape [`glTexParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L15184):**
+  **Call shape [`glTexParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L18613):**
 
   ```lm2
   image\gpu\sdl\glTexParameterIiv(input_target input_pname input_params)
@@ -1309,9 +1309,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e571667132529e28).
 
-- [`image\gpu\glTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L15191)
+- [`image\gpu\glTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L18628)
 
-  **Call shape [`glTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L15191):**
+  **Call shape [`glTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L18628):**
 
   ```lm2
   image\gpu\sdl\glTexParameterIivEXT(input_target input_pname input_params)
@@ -1323,9 +1323,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e974704f0f89d12).
 
-- [`image\gpu\glTexParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L15238)
+- [`image\gpu\glTexParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L18701)
 
-  **Call shape [`glTexParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L15238):**
+  **Call shape [`glTexParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L18701):**
 
   ```lm2
   image\gpu\sdl\glTexParameterIivOES(input_target input_pname input_params)
@@ -1337,9 +1337,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c6d03d1c24f0fa15).
 
-- [`image\gpu\glTexParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L15252)
+- [`image\gpu\glTexParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L18723)
 
-  **Call shape [`glTexParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L15252):**
+  **Call shape [`glTexParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L18723):**
 
   ```lm2
   image\gpu\sdl\glTexParameterIuiv(input_target input_pname input_params)
@@ -1351,9 +1351,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e9be3e5730f9369e).
 
-- [`image\gpu\glTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L15259)
+- [`image\gpu\glTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L18738)
 
-  **Call shape [`glTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L15259):**
+  **Call shape [`glTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L18738):**
 
   ```lm2
   image\gpu\sdl\glTexParameterIuivEXT(input_target input_pname input_params)
@@ -1365,9 +1365,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f18d66b3c573c41f).
 
-- [`image\gpu\glTexParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L15272)
+- [`image\gpu\glTexParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L18759)
 
-  **Call shape [`glTexParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L15272):**
+  **Call shape [`glTexParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L18759):**
 
   ```lm2
   image\gpu\sdl\glTexParameterIuivOES(input_target input_pname input_params)
@@ -1379,9 +1379,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_88c2db4060d58e9e).
 
-- [`image\gpu\glTexParameterf`](../../docs/core_catalog/bindings/image.lm2#L13113)
+- [`image\gpu\glTexParameterf`](../../docs/core_catalog/bindings/image.lm2#L15098)
 
-  **Call shape [`glTexParameterf`](../../docs/core_catalog/bindings/image.lm2#L13113):**
+  **Call shape [`glTexParameterf`](../../docs/core_catalog/bindings/image.lm2#L15098):**
 
   ```lm2
   image\gpu\sdl\glTexParameterf(input_target input_pname input_param)
@@ -1393,9 +1393,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4656582175b4050c).
 
-- [`image\gpu\glTexParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15070)
+- [`image\gpu\glTexParameterfv`](../../docs/core_catalog/bindings/image.lm2#L18472)
 
-  **Call shape [`glTexParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15070):**
+  **Call shape [`glTexParameterfv`](../../docs/core_catalog/bindings/image.lm2#L18472):**
 
   ```lm2
   image\gpu\sdl\glTexParameterfv(input_target input_pname input_params)
@@ -1407,9 +1407,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c381eca0bf8a4ab).
 
-- [`image\gpu\glTexParameteri`](../../docs/core_catalog/bindings/image.lm2#L13266)
+- [`image\gpu\glTexParameteri`](../../docs/core_catalog/bindings/image.lm2#L15283)
 
-  **Call shape [`glTexParameteri`](../../docs/core_catalog/bindings/image.lm2#L13266):**
+  **Call shape [`glTexParameteri`](../../docs/core_catalog/bindings/image.lm2#L15283):**
 
   ```lm2
   image\gpu\sdl\glTexParameteri(input_target input_pname input_param)
@@ -1421,9 +1421,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cb33075e589ec1ba).
 
-- [`image\gpu\glTexParameteriv`](../../docs/core_catalog/bindings/image.lm2#L15225)
+- [`image\gpu\glTexParameteriv`](../../docs/core_catalog/bindings/image.lm2#L18680)
 
-  **Call shape [`glTexParameteriv`](../../docs/core_catalog/bindings/image.lm2#L15225):**
+  **Call shape [`glTexParameteriv`](../../docs/core_catalog/bindings/image.lm2#L18680):**
 
   ```lm2
   image\gpu\sdl\glTexParameteriv(input_target input_pname input_params)
@@ -1435,9 +1435,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d57d50bf9fc6fe37).
 
-- [`image\gpu\glTexParameterxOES`](../../docs/core_catalog/bindings/image.lm2#L13007)
+- [`image\gpu\glTexParameterxOES`](../../docs/core_catalog/bindings/image.lm2#L14972)
 
-  **Call shape [`glTexParameterxOES`](../../docs/core_catalog/bindings/image.lm2#L13007):**
+  **Call shape [`glTexParameterxOES`](../../docs/core_catalog/bindings/image.lm2#L14972):**
 
   ```lm2
   image\gpu\sdl\glTexParameterxOES(input_target input_pname input_param)
@@ -1449,9 +1449,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8eef13ff652dabaf).
 
-- [`image\gpu\glTexParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L14916)
+- [`image\gpu\glTexParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L18281)
 
-  **Call shape [`glTexParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L14916):**
+  **Call shape [`glTexParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L18281):**
 
   ```lm2
   image\gpu\sdl\glTexParameterxvOES(input_target input_pname input_params)
@@ -1463,9 +1463,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98ae4bb993ae5cb1).
 
-- [`image\gpu\glTextureFoveationParametersQCOM`](../../docs/core_catalog/bindings/image.lm2#L39663)
+- [`image\gpu\glTextureFoveationParametersQCOM`](../../docs/core_catalog/bindings/image.lm2#L44018)
 
-  **Call shape [`glTextureFoveationParametersQCOM`](../../docs/core_catalog/bindings/image.lm2#L39663):**
+  **Call shape [`glTextureFoveationParametersQCOM`](../../docs/core_catalog/bindings/image.lm2#L44018):**
 
   ```lm2
   image\gpu\sdl\glTextureFoveationParametersQCOM(input_texture input_layer input_focalPoint input_focalX input_focalY input_gainX input_gainY input_foveaArea)
@@ -1477,9 +1477,9 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2737e31b4926b2dd).
 
-- [`image\gpu\glTextureParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L31783)
+- [`image\gpu\glTextureParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L36890)
 
-  **Call shape [`glTextureParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L31783):**
+  **Call shape [`glTextureParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L36890):**
 
   ```lm2
   image\gpu\sdl\glTextureParameterIiv(input_texture input_pname input_params)
@@ -1506,9 +1506,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | `coord`, `count`, `n`, `tc`, `rc`, `swizzle`, `dst` | Selected coordinate, record count, component swizzle and result storage. |
 | `nx`, `ny`, `nz`, `g`, `b`, `a`, `c` | Additional normal or color in combined vertex-submission methods. |
 
-- [`image\gpu\glMultiTexCoord2dvARB`](../../docs/core_catalog/bindings/image.lm2#L23088)
+- [`image\gpu\glMultiTexCoord2dvARB`](../../docs/core_catalog/bindings/image.lm2#L26801)
 
-  **Call shape [`glMultiTexCoord2dvARB`](../../docs/core_catalog/bindings/image.lm2#L23088):**
+  **Call shape [`glMultiTexCoord2dvARB`](../../docs/core_catalog/bindings/image.lm2#L26801):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2dvARB(input_target input_v)
@@ -1520,9 +1520,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_602e204526cfef2a).
 
-- [`image\gpu\glMultiTexCoord2f`](../../docs/core_catalog/bindings/image.lm2#L16615)
+- [`image\gpu\glMultiTexCoord2f`](../../docs/core_catalog/bindings/image.lm2#L19195)
 
-  **Call shape [`glMultiTexCoord2f`](../../docs/core_catalog/bindings/image.lm2#L16615):**
+  **Call shape [`glMultiTexCoord2f`](../../docs/core_catalog/bindings/image.lm2#L19195):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2f(input_target input_s input_t)
@@ -1534,9 +1534,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_15b0f3a2528d5ace).
 
-- [`image\gpu\glMultiTexCoord2fARB`](../../docs/core_catalog/bindings/image.lm2#L16622)
+- [`image\gpu\glMultiTexCoord2fARB`](../../docs/core_catalog/bindings/image.lm2#L19206)
 
-  **Call shape [`glMultiTexCoord2fARB`](../../docs/core_catalog/bindings/image.lm2#L16622):**
+  **Call shape [`glMultiTexCoord2fARB`](../../docs/core_catalog/bindings/image.lm2#L19206):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2fARB(input_target input_s input_t)
@@ -1548,9 +1548,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97e925c5d96f4642).
 
-- [`image\gpu\glMultiTexCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L23413)
+- [`image\gpu\glMultiTexCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L27160)
 
-  **Call shape [`glMultiTexCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L23413):**
+  **Call shape [`glMultiTexCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L27160):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2fv(input_target input_v)
@@ -1562,9 +1562,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b56df0598530f1ae).
 
-- [`image\gpu\glMultiTexCoord2fvARB`](../../docs/core_catalog/bindings/image.lm2#L23419)
+- [`image\gpu\glMultiTexCoord2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27169)
 
-  **Call shape [`glMultiTexCoord2fvARB`](../../docs/core_catalog/bindings/image.lm2#L23419):**
+  **Call shape [`glMultiTexCoord2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27169):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2fvARB(input_target input_v)
@@ -1576,9 +1576,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7c538731e8912e56).
 
-- [`image\gpu\glMultiTexCoord2hNV`](../../docs/core_catalog/bindings/image.lm2#L16870)
+- [`image\gpu\glMultiTexCoord2hNV`](../../docs/core_catalog/bindings/image.lm2#L19497)
 
-  **Call shape [`glMultiTexCoord2hNV`](../../docs/core_catalog/bindings/image.lm2#L16870):**
+  **Call shape [`glMultiTexCoord2hNV`](../../docs/core_catalog/bindings/image.lm2#L19497):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2hNV(input_target input_s input_t)
@@ -1590,9 +1590,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_edfc517b59453729).
 
-- [`image\gpu\glMultiTexCoord2hvNV`](../../docs/core_catalog/bindings/image.lm2#L23461)
+- [`image\gpu\glMultiTexCoord2hvNV`](../../docs/core_catalog/bindings/image.lm2#L27223)
 
-  **Call shape [`glMultiTexCoord2hvNV`](../../docs/core_catalog/bindings/image.lm2#L23461):**
+  **Call shape [`glMultiTexCoord2hvNV`](../../docs/core_catalog/bindings/image.lm2#L27223):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2hvNV(input_target input_v)
@@ -1604,9 +1604,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7f72c13fa39cecc).
 
-- [`image\gpu\glMultiTexCoord2i`](../../docs/core_catalog/bindings/image.lm2#L17654)
+- [`image\gpu\glMultiTexCoord2i`](../../docs/core_catalog/bindings/image.lm2#L20423)
 
-  **Call shape [`glMultiTexCoord2i`](../../docs/core_catalog/bindings/image.lm2#L17654):**
+  **Call shape [`glMultiTexCoord2i`](../../docs/core_catalog/bindings/image.lm2#L20423):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2i(input_target input_s input_t)
@@ -1618,9 +1618,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38f5d9e9b20de3be).
 
-- [`image\gpu\glMultiTexCoord2iARB`](../../docs/core_catalog/bindings/image.lm2#L17661)
+- [`image\gpu\glMultiTexCoord2iARB`](../../docs/core_catalog/bindings/image.lm2#L20434)
 
-  **Call shape [`glMultiTexCoord2iARB`](../../docs/core_catalog/bindings/image.lm2#L17661):**
+  **Call shape [`glMultiTexCoord2iARB`](../../docs/core_catalog/bindings/image.lm2#L20434):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2iARB(input_target input_s input_t)
@@ -1632,9 +1632,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5567d2ce376cf1b5).
 
-- [`image\gpu\glMultiTexCoord2iv`](../../docs/core_catalog/bindings/image.lm2#L23601)
+- [`image\gpu\glMultiTexCoord2iv`](../../docs/core_catalog/bindings/image.lm2#L27379)
 
-  **Call shape [`glMultiTexCoord2iv`](../../docs/core_catalog/bindings/image.lm2#L23601):**
+  **Call shape [`glMultiTexCoord2iv`](../../docs/core_catalog/bindings/image.lm2#L27379):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2iv(input_target input_v)
@@ -1646,9 +1646,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_831de5efb65a5ef3).
 
-- [`image\gpu\glMultiTexCoord2ivARB`](../../docs/core_catalog/bindings/image.lm2#L23607)
+- [`image\gpu\glMultiTexCoord2ivARB`](../../docs/core_catalog/bindings/image.lm2#L27388)
 
-  **Call shape [`glMultiTexCoord2ivARB`](../../docs/core_catalog/bindings/image.lm2#L23607):**
+  **Call shape [`glMultiTexCoord2ivARB`](../../docs/core_catalog/bindings/image.lm2#L27388):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2ivARB(input_target input_v)
@@ -1660,9 +1660,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_08070b47a88a8cf4).
 
-- [`image\gpu\glMultiTexCoord2s`](../../docs/core_catalog/bindings/image.lm2#L19182)
+- [`image\gpu\glMultiTexCoord2s`](../../docs/core_catalog/bindings/image.lm2#L22182)
 
-  **Call shape [`glMultiTexCoord2s`](../../docs/core_catalog/bindings/image.lm2#L19182):**
+  **Call shape [`glMultiTexCoord2s`](../../docs/core_catalog/bindings/image.lm2#L22182):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2s(input_target input_s input_t)
@@ -1674,9 +1674,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9cea54d25182bdd4).
 
-- [`image\gpu\glMultiTexCoord2sARB`](../../docs/core_catalog/bindings/image.lm2#L19189)
+- [`image\gpu\glMultiTexCoord2sARB`](../../docs/core_catalog/bindings/image.lm2#L22193)
 
-  **Call shape [`glMultiTexCoord2sARB`](../../docs/core_catalog/bindings/image.lm2#L19189):**
+  **Call shape [`glMultiTexCoord2sARB`](../../docs/core_catalog/bindings/image.lm2#L22193):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2sARB(input_target input_s input_t)
@@ -1688,9 +1688,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42949b437e8c036c).
 
-- [`image\gpu\glMultiTexCoord2sv`](../../docs/core_catalog/bindings/image.lm2#L23729)
+- [`image\gpu\glMultiTexCoord2sv`](../../docs/core_catalog/bindings/image.lm2#L27535)
 
-  **Call shape [`glMultiTexCoord2sv`](../../docs/core_catalog/bindings/image.lm2#L23729):**
+  **Call shape [`glMultiTexCoord2sv`](../../docs/core_catalog/bindings/image.lm2#L27535):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2sv(input_target input_v)
@@ -1702,9 +1702,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f4788358aa91df6e).
 
-- [`image\gpu\glMultiTexCoord2svARB`](../../docs/core_catalog/bindings/image.lm2#L23735)
+- [`image\gpu\glMultiTexCoord2svARB`](../../docs/core_catalog/bindings/image.lm2#L27544)
 
-  **Call shape [`glMultiTexCoord2svARB`](../../docs/core_catalog/bindings/image.lm2#L23735):**
+  **Call shape [`glMultiTexCoord2svARB`](../../docs/core_catalog/bindings/image.lm2#L27544):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2svARB(input_target input_v)
@@ -1716,9 +1716,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fcfd9aaa72427bca).
 
-- [`image\gpu\glMultiTexCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L16360)
+- [`image\gpu\glMultiTexCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L18914)
 
-  **Call shape [`glMultiTexCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L16360):**
+  **Call shape [`glMultiTexCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L18914):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2xOES(input_texture input_s input_t)
@@ -1730,9 +1730,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fa37bab347dad5ae).
 
-- [`image\gpu\glMultiTexCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L23169)
+- [`image\gpu\glMultiTexCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L26894)
 
-  **Call shape [`glMultiTexCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L23169):**
+  **Call shape [`glMultiTexCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L26894):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2xvOES(input_texture input_coords)
@@ -1744,9 +1744,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3a3d8fbce09e8ff).
 
-- [`image\gpu\glMultiTexCoord3bOES`](../../docs/core_catalog/bindings/image.lm2#L11517)
+- [`image\gpu\glMultiTexCoord3bOES`](../../docs/core_catalog/bindings/image.lm2#L13351)
 
-  **Call shape [`glMultiTexCoord3bOES`](../../docs/core_catalog/bindings/image.lm2#L11517):**
+  **Call shape [`glMultiTexCoord3bOES`](../../docs/core_catalog/bindings/image.lm2#L13351):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3bOES(input_texture input_s input_t input_r)
@@ -1758,9 +1758,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f356c97871fba3a9).
 
-- [`image\gpu\glMultiTexCoord3bvOES`](../../docs/core_catalog/bindings/image.lm2#L22965)
+- [`image\gpu\glMultiTexCoord3bvOES`](../../docs/core_catalog/bindings/image.lm2#L26664)
 
-  **Call shape [`glMultiTexCoord3bvOES`](../../docs/core_catalog/bindings/image.lm2#L22965):**
+  **Call shape [`glMultiTexCoord3bvOES`](../../docs/core_catalog/bindings/image.lm2#L26664):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3bvOES(input_texture input_coords)
@@ -1772,9 +1772,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e81b6f3e9d324912).
 
-- [`image\gpu\glMultiTexCoord3d`](../../docs/core_catalog/bindings/image.lm2#L11701)
+- [`image\gpu\glMultiTexCoord3d`](../../docs/core_catalog/bindings/image.lm2#L13557)
 
-  **Call shape [`glMultiTexCoord3d`](../../docs/core_catalog/bindings/image.lm2#L11701):**
+  **Call shape [`glMultiTexCoord3d`](../../docs/core_catalog/bindings/image.lm2#L13557):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3d(input_target input_s input_t input_r)
@@ -1786,9 +1786,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3044121bf182ff31).
 
-- [`image\gpu\glMultiTexCoord3dARB`](../../docs/core_catalog/bindings/image.lm2#L11709)
+- [`image\gpu\glMultiTexCoord3dARB`](../../docs/core_catalog/bindings/image.lm2#L13570)
 
-  **Call shape [`glMultiTexCoord3dARB`](../../docs/core_catalog/bindings/image.lm2#L11709):**
+  **Call shape [`glMultiTexCoord3dARB`](../../docs/core_catalog/bindings/image.lm2#L13570):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3dARB(input_target input_s input_t input_r)
@@ -1800,9 +1800,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b9f9e85bc6fe4b17).
 
-- [`image\gpu\glMultiTexCoord3dv`](../../docs/core_catalog/bindings/image.lm2#L23094)
+- [`image\gpu\glMultiTexCoord3dv`](../../docs/core_catalog/bindings/image.lm2#L26810)
 
-  **Call shape [`glMultiTexCoord3dv`](../../docs/core_catalog/bindings/image.lm2#L23094):**
+  **Call shape [`glMultiTexCoord3dv`](../../docs/core_catalog/bindings/image.lm2#L26810):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3dv(input_target input_v)
@@ -1814,9 +1814,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6618875c69eb8e89).
 
-- [`image\gpu\glMultiTexCoord3dvARB`](../../docs/core_catalog/bindings/image.lm2#L23100)
+- [`image\gpu\glMultiTexCoord3dvARB`](../../docs/core_catalog/bindings/image.lm2#L26819)
 
-  **Call shape [`glMultiTexCoord3dvARB`](../../docs/core_catalog/bindings/image.lm2#L23100):**
+  **Call shape [`glMultiTexCoord3dvARB`](../../docs/core_catalog/bindings/image.lm2#L26819):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3dvARB(input_target input_v)
@@ -1828,9 +1828,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eca29dac40af0e58).
 
-- [`image\gpu\glMultiTexCoord3f`](../../docs/core_catalog/bindings/image.lm2#L16691)
+- [`image\gpu\glMultiTexCoord3f`](../../docs/core_catalog/bindings/image.lm2#L19280)
 
-  **Call shape [`glMultiTexCoord3f`](../../docs/core_catalog/bindings/image.lm2#L16691):**
+  **Call shape [`glMultiTexCoord3f`](../../docs/core_catalog/bindings/image.lm2#L19280):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3f(input_target input_s input_t input_r)
@@ -1842,9 +1842,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_74f1af255008e5b5).
 
-- [`image\gpu\glMultiTexCoord3fARB`](../../docs/core_catalog/bindings/image.lm2#L16699)
+- [`image\gpu\glMultiTexCoord3fARB`](../../docs/core_catalog/bindings/image.lm2#L19293)
 
-  **Call shape [`glMultiTexCoord3fARB`](../../docs/core_catalog/bindings/image.lm2#L16699):**
+  **Call shape [`glMultiTexCoord3fARB`](../../docs/core_catalog/bindings/image.lm2#L19293):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3fARB(input_target input_s input_t input_r)
@@ -1856,9 +1856,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9c35b4ad32bc2795).
 
-- [`image\gpu\glMultiTexCoord3fv`](../../docs/core_catalog/bindings/image.lm2#L23425)
+- [`image\gpu\glMultiTexCoord3fv`](../../docs/core_catalog/bindings/image.lm2#L27178)
 
-  **Call shape [`glMultiTexCoord3fv`](../../docs/core_catalog/bindings/image.lm2#L23425):**
+  **Call shape [`glMultiTexCoord3fv`](../../docs/core_catalog/bindings/image.lm2#L27178):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3fv(input_target input_v)
@@ -1870,9 +1870,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d2eb2061be52c7d9).
 
-- [`image\gpu\glMultiTexCoord3fvARB`](../../docs/core_catalog/bindings/image.lm2#L23431)
+- [`image\gpu\glMultiTexCoord3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27187)
 
-  **Call shape [`glMultiTexCoord3fvARB`](../../docs/core_catalog/bindings/image.lm2#L23431):**
+  **Call shape [`glMultiTexCoord3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27187):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3fvARB(input_target input_v)
@@ -1884,9 +1884,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12cf2cd3adbb66eb).
 
-- [`image\gpu\glMultiTexCoord3hNV`](../../docs/core_catalog/bindings/image.lm2#L16886)
+- [`image\gpu\glMultiTexCoord3hNV`](../../docs/core_catalog/bindings/image.lm2#L19513)
 
-  **Call shape [`glMultiTexCoord3hNV`](../../docs/core_catalog/bindings/image.lm2#L16886):**
+  **Call shape [`glMultiTexCoord3hNV`](../../docs/core_catalog/bindings/image.lm2#L19513):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3hNV(input_target input_s input_t input_r)
@@ -1898,9 +1898,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_89df083b4bacf2b3).
 
-- [`image\gpu\glMultiTexCoord3hvNV`](../../docs/core_catalog/bindings/image.lm2#L23467)
+- [`image\gpu\glMultiTexCoord3hvNV`](../../docs/core_catalog/bindings/image.lm2#L27229)
 
-  **Call shape [`glMultiTexCoord3hvNV`](../../docs/core_catalog/bindings/image.lm2#L23467):**
+  **Call shape [`glMultiTexCoord3hvNV`](../../docs/core_catalog/bindings/image.lm2#L27229):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3hvNV(input_target input_v)
@@ -1912,9 +1912,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_73bbdd8c501a41c5).
 
-- [`image\gpu\glMultiTexCoord3i`](../../docs/core_catalog/bindings/image.lm2#L17707)
+- [`image\gpu\glMultiTexCoord3i`](../../docs/core_catalog/bindings/image.lm2#L20485)
 
-  **Call shape [`glMultiTexCoord3i`](../../docs/core_catalog/bindings/image.lm2#L17707):**
+  **Call shape [`glMultiTexCoord3i`](../../docs/core_catalog/bindings/image.lm2#L20485):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3i(input_target input_s input_t input_r)
@@ -1926,9 +1926,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_77341d54a7574c3b).
 
-- [`image\gpu\glMultiTexCoord3iARB`](../../docs/core_catalog/bindings/image.lm2#L17715)
+- [`image\gpu\glMultiTexCoord3iARB`](../../docs/core_catalog/bindings/image.lm2#L20498)
 
-  **Call shape [`glMultiTexCoord3iARB`](../../docs/core_catalog/bindings/image.lm2#L17715):**
+  **Call shape [`glMultiTexCoord3iARB`](../../docs/core_catalog/bindings/image.lm2#L20498):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3iARB(input_target input_s input_t input_r)
@@ -1940,9 +1940,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_262dc2dcaa95d7fb).
 
-- [`image\gpu\glMultiTexCoord3iv`](../../docs/core_catalog/bindings/image.lm2#L23613)
+- [`image\gpu\glMultiTexCoord3iv`](../../docs/core_catalog/bindings/image.lm2#L27397)
 
-  **Call shape [`glMultiTexCoord3iv`](../../docs/core_catalog/bindings/image.lm2#L23613):**
+  **Call shape [`glMultiTexCoord3iv`](../../docs/core_catalog/bindings/image.lm2#L27397):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3iv(input_target input_v)
@@ -1954,9 +1954,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a4300f51375b7a8).
 
-- [`image\gpu\glMultiTexCoord3ivARB`](../../docs/core_catalog/bindings/image.lm2#L23619)
+- [`image\gpu\glMultiTexCoord3ivARB`](../../docs/core_catalog/bindings/image.lm2#L27406)
 
-  **Call shape [`glMultiTexCoord3ivARB`](../../docs/core_catalog/bindings/image.lm2#L23619):**
+  **Call shape [`glMultiTexCoord3ivARB`](../../docs/core_catalog/bindings/image.lm2#L27406):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3ivARB(input_target input_v)
@@ -1968,9 +1968,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00198742827d86c8).
 
-- [`image\gpu\glMultiTexCoord3s`](../../docs/core_catalog/bindings/image.lm2#L19235)
+- [`image\gpu\glMultiTexCoord3s`](../../docs/core_catalog/bindings/image.lm2#L22244)
 
-  **Call shape [`glMultiTexCoord3s`](../../docs/core_catalog/bindings/image.lm2#L19235):**
+  **Call shape [`glMultiTexCoord3s`](../../docs/core_catalog/bindings/image.lm2#L22244):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3s(input_target input_s input_t input_r)
@@ -1982,9 +1982,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b9e6fed052a3c680).
 
-- [`image\gpu\glMultiTexCoord3sARB`](../../docs/core_catalog/bindings/image.lm2#L19243)
+- [`image\gpu\glMultiTexCoord3sARB`](../../docs/core_catalog/bindings/image.lm2#L22257)
 
-  **Call shape [`glMultiTexCoord3sARB`](../../docs/core_catalog/bindings/image.lm2#L19243):**
+  **Call shape [`glMultiTexCoord3sARB`](../../docs/core_catalog/bindings/image.lm2#L22257):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3sARB(input_target input_s input_t input_r)
@@ -1996,9 +1996,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_471d87ff97646478).
 
-- [`image\gpu\glMultiTexCoord3sv`](../../docs/core_catalog/bindings/image.lm2#L23741)
+- [`image\gpu\glMultiTexCoord3sv`](../../docs/core_catalog/bindings/image.lm2#L27553)
 
-  **Call shape [`glMultiTexCoord3sv`](../../docs/core_catalog/bindings/image.lm2#L23741):**
+  **Call shape [`glMultiTexCoord3sv`](../../docs/core_catalog/bindings/image.lm2#L27553):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3sv(input_target input_v)
@@ -2010,9 +2010,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ace57743d33a5ed).
 
-- [`image\gpu\glMultiTexCoord3svARB`](../../docs/core_catalog/bindings/image.lm2#L23747)
+- [`image\gpu\glMultiTexCoord3svARB`](../../docs/core_catalog/bindings/image.lm2#L27562)
 
-  **Call shape [`glMultiTexCoord3svARB`](../../docs/core_catalog/bindings/image.lm2#L23747):**
+  **Call shape [`glMultiTexCoord3svARB`](../../docs/core_catalog/bindings/image.lm2#L27562):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3svARB(input_target input_v)
@@ -2024,9 +2024,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad8801e669cfa09d).
 
-- [`image\gpu\glMultiTexCoord3xOES`](../../docs/core_catalog/bindings/image.lm2#L16376)
+- [`image\gpu\glMultiTexCoord3xOES`](../../docs/core_catalog/bindings/image.lm2#L18930)
 
-  **Call shape [`glMultiTexCoord3xOES`](../../docs/core_catalog/bindings/image.lm2#L16376):**
+  **Call shape [`glMultiTexCoord3xOES`](../../docs/core_catalog/bindings/image.lm2#L18930):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3xOES(input_texture input_s input_t input_r)
@@ -2038,9 +2038,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_559f6fadd22c8517).
 
-- [`image\gpu\glMultiTexCoord3xvOES`](../../docs/core_catalog/bindings/image.lm2#L23175)
+- [`image\gpu\glMultiTexCoord3xvOES`](../../docs/core_catalog/bindings/image.lm2#L26900)
 
-  **Call shape [`glMultiTexCoord3xvOES`](../../docs/core_catalog/bindings/image.lm2#L23175):**
+  **Call shape [`glMultiTexCoord3xvOES`](../../docs/core_catalog/bindings/image.lm2#L26900):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord3xvOES(input_texture input_coords)
@@ -2052,9 +2052,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea7c637b290641af).
 
-- [`image\gpu\glMultiTexCoord4bOES`](../../docs/core_catalog/bindings/image.lm2#L11535)
+- [`image\gpu\glMultiTexCoord4bOES`](../../docs/core_catalog/bindings/image.lm2#L13369)
 
-  **Call shape [`glMultiTexCoord4bOES`](../../docs/core_catalog/bindings/image.lm2#L11535):**
+  **Call shape [`glMultiTexCoord4bOES`](../../docs/core_catalog/bindings/image.lm2#L13369):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4bOES(input_texture input_s input_t input_r input_q)
@@ -2066,9 +2066,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a22bc5482464732).
 
-- [`image\gpu\glMultiTexCoord4bvOES`](../../docs/core_catalog/bindings/image.lm2#L22971)
+- [`image\gpu\glMultiTexCoord4bvOES`](../../docs/core_catalog/bindings/image.lm2#L26670)
 
-  **Call shape [`glMultiTexCoord4bvOES`](../../docs/core_catalog/bindings/image.lm2#L22971):**
+  **Call shape [`glMultiTexCoord4bvOES`](../../docs/core_catalog/bindings/image.lm2#L26670):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4bvOES(input_texture input_coords)
@@ -2080,9 +2080,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_373430fad436f370).
 
-- [`image\gpu\glMultiTexCoord4d`](../../docs/core_catalog/bindings/image.lm2#L11761)
+- [`image\gpu\glMultiTexCoord4d`](../../docs/core_catalog/bindings/image.lm2#L13628)
 
-  **Call shape [`glMultiTexCoord4d`](../../docs/core_catalog/bindings/image.lm2#L11761):**
+  **Call shape [`glMultiTexCoord4d`](../../docs/core_catalog/bindings/image.lm2#L13628):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4d(input_target input_s input_t input_r input_q)
@@ -2094,9 +2094,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc508c71983355bc).
 
-- [`image\gpu\glMultiTexCoord4dARB`](../../docs/core_catalog/bindings/image.lm2#L11770)
+- [`image\gpu\glMultiTexCoord4dARB`](../../docs/core_catalog/bindings/image.lm2#L13643)
 
-  **Call shape [`glMultiTexCoord4dARB`](../../docs/core_catalog/bindings/image.lm2#L11770):**
+  **Call shape [`glMultiTexCoord4dARB`](../../docs/core_catalog/bindings/image.lm2#L13643):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4dARB(input_target input_s input_t input_r input_q)
@@ -2108,9 +2108,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_10b28031612927b5).
 
-- [`image\gpu\glMultiTexCoord4dv`](../../docs/core_catalog/bindings/image.lm2#L23106)
+- [`image\gpu\glMultiTexCoord4dv`](../../docs/core_catalog/bindings/image.lm2#L26828)
 
-  **Call shape [`glMultiTexCoord4dv`](../../docs/core_catalog/bindings/image.lm2#L23106):**
+  **Call shape [`glMultiTexCoord4dv`](../../docs/core_catalog/bindings/image.lm2#L26828):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4dv(input_target input_v)
@@ -2122,9 +2122,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0a31a938fac707fe).
 
-- [`image\gpu\glMultiTexCoord4dvARB`](../../docs/core_catalog/bindings/image.lm2#L23112)
+- [`image\gpu\glMultiTexCoord4dvARB`](../../docs/core_catalog/bindings/image.lm2#L26837)
 
-  **Call shape [`glMultiTexCoord4dvARB`](../../docs/core_catalog/bindings/image.lm2#L23112):**
+  **Call shape [`glMultiTexCoord4dvARB`](../../docs/core_catalog/bindings/image.lm2#L26837):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4dvARB(input_target input_v)
@@ -2136,9 +2136,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ced73e4e2c174f6).
 
-- [`image\gpu\glMultiTexCoord4f`](../../docs/core_catalog/bindings/image.lm2#L16751)
+- [`image\gpu\glMultiTexCoord4f`](../../docs/core_catalog/bindings/image.lm2#L19351)
 
-  **Call shape [`glMultiTexCoord4f`](../../docs/core_catalog/bindings/image.lm2#L16751):**
+  **Call shape [`glMultiTexCoord4f`](../../docs/core_catalog/bindings/image.lm2#L19351):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4f(input_target input_s input_t input_r input_q)
@@ -2150,9 +2150,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d4c12460ddee078).
 
-- [`image\gpu\glMultiTexCoord4fARB`](../../docs/core_catalog/bindings/image.lm2#L16760)
+- [`image\gpu\glMultiTexCoord4fARB`](../../docs/core_catalog/bindings/image.lm2#L19366)
 
-  **Call shape [`glMultiTexCoord4fARB`](../../docs/core_catalog/bindings/image.lm2#L16760):**
+  **Call shape [`glMultiTexCoord4fARB`](../../docs/core_catalog/bindings/image.lm2#L19366):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4fARB(input_target input_s input_t input_r input_q)
@@ -2164,9 +2164,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_abf945e2f70d2ebd).
 
-- [`image\gpu\glMultiTexCoord4fv`](../../docs/core_catalog/bindings/image.lm2#L23437)
+- [`image\gpu\glMultiTexCoord4fv`](../../docs/core_catalog/bindings/image.lm2#L27196)
 
-  **Call shape [`glMultiTexCoord4fv`](../../docs/core_catalog/bindings/image.lm2#L23437):**
+  **Call shape [`glMultiTexCoord4fv`](../../docs/core_catalog/bindings/image.lm2#L27196):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4fv(input_target input_v)
@@ -2178,9 +2178,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d4d4e4378da4766f).
 
-- [`image\gpu\glMultiTexCoord4fvARB`](../../docs/core_catalog/bindings/image.lm2#L23443)
+- [`image\gpu\glMultiTexCoord4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27205)
 
-  **Call shape [`glMultiTexCoord4fvARB`](../../docs/core_catalog/bindings/image.lm2#L23443):**
+  **Call shape [`glMultiTexCoord4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27205):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4fvARB(input_target input_v)
@@ -2192,9 +2192,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a84764e180262506).
 
-- [`image\gpu\glMultiTexCoord4hNV`](../../docs/core_catalog/bindings/image.lm2#L16904)
+- [`image\gpu\glMultiTexCoord4hNV`](../../docs/core_catalog/bindings/image.lm2#L19531)
 
-  **Call shape [`glMultiTexCoord4hNV`](../../docs/core_catalog/bindings/image.lm2#L16904):**
+  **Call shape [`glMultiTexCoord4hNV`](../../docs/core_catalog/bindings/image.lm2#L19531):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4hNV(input_target input_s input_t input_r input_q)
@@ -2206,9 +2206,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f692d6bdf7f12345).
 
-- [`image\gpu\glMultiTexCoord4hvNV`](../../docs/core_catalog/bindings/image.lm2#L23473)
+- [`image\gpu\glMultiTexCoord4hvNV`](../../docs/core_catalog/bindings/image.lm2#L27235)
 
-  **Call shape [`glMultiTexCoord4hvNV`](../../docs/core_catalog/bindings/image.lm2#L23473):**
+  **Call shape [`glMultiTexCoord4hvNV`](../../docs/core_catalog/bindings/image.lm2#L27235):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4hvNV(input_target input_v)
@@ -2220,9 +2220,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3ac97e6cceb74282).
 
-- [`image\gpu\glMultiTexCoord4i`](../../docs/core_catalog/bindings/image.lm2#L17767)
+- [`image\gpu\glMultiTexCoord4i`](../../docs/core_catalog/bindings/image.lm2#L20557)
 
-  **Call shape [`glMultiTexCoord4i`](../../docs/core_catalog/bindings/image.lm2#L17767):**
+  **Call shape [`glMultiTexCoord4i`](../../docs/core_catalog/bindings/image.lm2#L20557):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4i(input_target input_s input_t input_r input_q)
@@ -2234,9 +2234,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4cbdb25044fdac1a).
 
-- [`image\gpu\glMultiTexCoord4iARB`](../../docs/core_catalog/bindings/image.lm2#L17776)
+- [`image\gpu\glMultiTexCoord4iARB`](../../docs/core_catalog/bindings/image.lm2#L20572)
 
-  **Call shape [`glMultiTexCoord4iARB`](../../docs/core_catalog/bindings/image.lm2#L17776):**
+  **Call shape [`glMultiTexCoord4iARB`](../../docs/core_catalog/bindings/image.lm2#L20572):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4iARB(input_target input_s input_t input_r input_q)
@@ -2248,9 +2248,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a586adb5aaa0d550).
 
-- [`image\gpu\glMultiTexCoord4iv`](../../docs/core_catalog/bindings/image.lm2#L23625)
+- [`image\gpu\glMultiTexCoord4iv`](../../docs/core_catalog/bindings/image.lm2#L27415)
 
-  **Call shape [`glMultiTexCoord4iv`](../../docs/core_catalog/bindings/image.lm2#L23625):**
+  **Call shape [`glMultiTexCoord4iv`](../../docs/core_catalog/bindings/image.lm2#L27415):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4iv(input_target input_v)
@@ -2262,9 +2262,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e07fe2f0862f4ca3).
 
-- [`image\gpu\glMultiTexCoord4ivARB`](../../docs/core_catalog/bindings/image.lm2#L23631)
+- [`image\gpu\glMultiTexCoord4ivARB`](../../docs/core_catalog/bindings/image.lm2#L27424)
 
-  **Call shape [`glMultiTexCoord4ivARB`](../../docs/core_catalog/bindings/image.lm2#L23631):**
+  **Call shape [`glMultiTexCoord4ivARB`](../../docs/core_catalog/bindings/image.lm2#L27424):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4ivARB(input_target input_v)
@@ -2276,9 +2276,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5e124cc857bdca33).
 
-- [`image\gpu\glMultiTexCoord4s`](../../docs/core_catalog/bindings/image.lm2#L19278)
+- [`image\gpu\glMultiTexCoord4s`](../../docs/core_catalog/bindings/image.lm2#L22298)
 
-  **Call shape [`glMultiTexCoord4s`](../../docs/core_catalog/bindings/image.lm2#L19278):**
+  **Call shape [`glMultiTexCoord4s`](../../docs/core_catalog/bindings/image.lm2#L22298):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4s(input_target input_s input_t input_r input_q)
@@ -2290,9 +2290,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0559c8c398a0074d).
 
-- [`image\gpu\glMultiTexCoord4sARB`](../../docs/core_catalog/bindings/image.lm2#L19287)
+- [`image\gpu\glMultiTexCoord4sARB`](../../docs/core_catalog/bindings/image.lm2#L22313)
 
-  **Call shape [`glMultiTexCoord4sARB`](../../docs/core_catalog/bindings/image.lm2#L19287):**
+  **Call shape [`glMultiTexCoord4sARB`](../../docs/core_catalog/bindings/image.lm2#L22313):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4sARB(input_target input_s input_t input_r input_q)
@@ -2304,9 +2304,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7af7159e5e0d9f5e).
 
-- [`image\gpu\glMultiTexCoord4sv`](../../docs/core_catalog/bindings/image.lm2#L23753)
+- [`image\gpu\glMultiTexCoord4sv`](../../docs/core_catalog/bindings/image.lm2#L27571)
 
-  **Call shape [`glMultiTexCoord4sv`](../../docs/core_catalog/bindings/image.lm2#L23753):**
+  **Call shape [`glMultiTexCoord4sv`](../../docs/core_catalog/bindings/image.lm2#L27571):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4sv(input_target input_v)
@@ -2318,9 +2318,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_96de3de7762e0fd0).
 
-- [`image\gpu\glMultiTexCoord4svARB`](../../docs/core_catalog/bindings/image.lm2#L23759)
+- [`image\gpu\glMultiTexCoord4svARB`](../../docs/core_catalog/bindings/image.lm2#L27580)
 
-  **Call shape [`glMultiTexCoord4svARB`](../../docs/core_catalog/bindings/image.lm2#L23759):**
+  **Call shape [`glMultiTexCoord4svARB`](../../docs/core_catalog/bindings/image.lm2#L27580):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4svARB(input_target input_v)
@@ -2332,9 +2332,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0cf347bb627135eb).
 
-- [`image\gpu\glMultiTexCoord4xOES`](../../docs/core_catalog/bindings/image.lm2#L16394)
+- [`image\gpu\glMultiTexCoord4xOES`](../../docs/core_catalog/bindings/image.lm2#L18948)
 
-  **Call shape [`glMultiTexCoord4xOES`](../../docs/core_catalog/bindings/image.lm2#L16394):**
+  **Call shape [`glMultiTexCoord4xOES`](../../docs/core_catalog/bindings/image.lm2#L18948):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4xOES(input_texture input_s input_t input_r input_q)
@@ -2346,9 +2346,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f15f769f1e65cba8).
 
-- [`image\gpu\glMultiTexCoord4xvOES`](../../docs/core_catalog/bindings/image.lm2#L23181)
+- [`image\gpu\glMultiTexCoord4xvOES`](../../docs/core_catalog/bindings/image.lm2#L26906)
 
-  **Call shape [`glMultiTexCoord4xvOES`](../../docs/core_catalog/bindings/image.lm2#L23181):**
+  **Call shape [`glMultiTexCoord4xvOES`](../../docs/core_catalog/bindings/image.lm2#L26906):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord4xvOES(input_texture input_coords)
@@ -2360,9 +2360,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4dbcb8e99321d368).
 
-- [`image\gpu\glMultiTexCoordP1ui`](../../docs/core_catalog/bindings/image.lm2#L14461)
+- [`image\gpu\glMultiTexCoordP1ui`](../../docs/core_catalog/bindings/image.lm2#L16679)
 
-  **Call shape [`glMultiTexCoordP1ui`](../../docs/core_catalog/bindings/image.lm2#L14461):**
+  **Call shape [`glMultiTexCoordP1ui`](../../docs/core_catalog/bindings/image.lm2#L16679):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoordP1ui(input_texture input_type input_coords)
@@ -2374,9 +2374,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a916483e5c16a199).
 
-- [`image\gpu\glMultiTexCoordP1uiv`](../../docs/core_catalog/bindings/image.lm2#L15285)
+- [`image\gpu\glMultiTexCoordP1uiv`](../../docs/core_catalog/bindings/image.lm2#L18772)
 
-  **Call shape [`glMultiTexCoordP1uiv`](../../docs/core_catalog/bindings/image.lm2#L15285):**
+  **Call shape [`glMultiTexCoordP1uiv`](../../docs/core_catalog/bindings/image.lm2#L18772):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoordP1uiv(input_texture input_type input_coords)
@@ -2388,9 +2388,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28d02b13c977a735).
 
-- [`image\gpu\glMultiTexCoordP2ui`](../../docs/core_catalog/bindings/image.lm2#L14468)
+- [`image\gpu\glMultiTexCoordP2ui`](../../docs/core_catalog/bindings/image.lm2#L16686)
 
-  **Call shape [`glMultiTexCoordP2ui`](../../docs/core_catalog/bindings/image.lm2#L14468):**
+  **Call shape [`glMultiTexCoordP2ui`](../../docs/core_catalog/bindings/image.lm2#L16686):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoordP2ui(input_texture input_type input_coords)
@@ -2402,9 +2402,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2d0abc7567817697).
 
-- [`image\gpu\glMultiTexCoordP2uiv`](../../docs/core_catalog/bindings/image.lm2#L15292)
+- [`image\gpu\glMultiTexCoordP2uiv`](../../docs/core_catalog/bindings/image.lm2#L18779)
 
-  **Call shape [`glMultiTexCoordP2uiv`](../../docs/core_catalog/bindings/image.lm2#L15292):**
+  **Call shape [`glMultiTexCoordP2uiv`](../../docs/core_catalog/bindings/image.lm2#L18779):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoordP2uiv(input_texture input_type input_coords)
@@ -2416,9 +2416,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2b8e02fc7d5d13b7).
 
-- [`image\gpu\glMultiTexCoordP3ui`](../../docs/core_catalog/bindings/image.lm2#L14475)
+- [`image\gpu\glMultiTexCoordP3ui`](../../docs/core_catalog/bindings/image.lm2#L16693)
 
-  **Call shape [`glMultiTexCoordP3ui`](../../docs/core_catalog/bindings/image.lm2#L14475):**
+  **Call shape [`glMultiTexCoordP3ui`](../../docs/core_catalog/bindings/image.lm2#L16693):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoordP3ui(input_texture input_type input_coords)
@@ -2430,9 +2430,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8c5e5a65a0dad1c2).
 
-- [`image\gpu\glMultiTexCoordP3uiv`](../../docs/core_catalog/bindings/image.lm2#L15299)
+- [`image\gpu\glMultiTexCoordP3uiv`](../../docs/core_catalog/bindings/image.lm2#L18786)
 
-  **Call shape [`glMultiTexCoordP3uiv`](../../docs/core_catalog/bindings/image.lm2#L15299):**
+  **Call shape [`glMultiTexCoordP3uiv`](../../docs/core_catalog/bindings/image.lm2#L18786):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoordP3uiv(input_texture input_type input_coords)
@@ -2444,9 +2444,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d512c4dbc0c7454e).
 
-- [`image\gpu\glMultiTexCoordP4ui`](../../docs/core_catalog/bindings/image.lm2#L14482)
+- [`image\gpu\glMultiTexCoordP4ui`](../../docs/core_catalog/bindings/image.lm2#L16700)
 
-  **Call shape [`glMultiTexCoordP4ui`](../../docs/core_catalog/bindings/image.lm2#L14482):**
+  **Call shape [`glMultiTexCoordP4ui`](../../docs/core_catalog/bindings/image.lm2#L16700):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoordP4ui(input_texture input_type input_coords)
@@ -2458,9 +2458,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fd37e86fa980d25a).
 
-- [`image\gpu\glMultiTexCoordP4uiv`](../../docs/core_catalog/bindings/image.lm2#L15306)
+- [`image\gpu\glMultiTexCoordP4uiv`](../../docs/core_catalog/bindings/image.lm2#L18793)
 
-  **Call shape [`glMultiTexCoordP4uiv`](../../docs/core_catalog/bindings/image.lm2#L15306):**
+  **Call shape [`glMultiTexCoordP4uiv`](../../docs/core_catalog/bindings/image.lm2#L18793):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoordP4uiv(input_texture input_type input_coords)
@@ -2472,9 +2472,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f0ceee008d86885).
 
-- [`image\gpu\glMultiTexCoordPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L17550)
+- [`image\gpu\glMultiTexCoordPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L20290)
 
-  **Call shape [`glMultiTexCoordPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L17550):**
+  **Call shape [`glMultiTexCoordPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L20290):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoordPointerEXT(input_texunit input_size input_type input_stride input_pointer)
@@ -2486,9 +2486,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_359bf4a8685ac682).
 
-- [`image\gpu\glPassTexCoordATI`](../../docs/core_catalog/bindings/image.lm2#L38433)
+- [`image\gpu\glPassTexCoordATI`](../../docs/core_catalog/bindings/image.lm2#L42743)
 
-  **Call shape [`glPassTexCoordATI`](../../docs/core_catalog/bindings/image.lm2#L38433):**
+  **Call shape [`glPassTexCoordATI`](../../docs/core_catalog/bindings/image.lm2#L42743):**
 
   ```lm2
   image\gpu\sdl\glPassTexCoordATI(input_dst input_coord input_swizzle)
@@ -2500,9 +2500,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_92c846bb0f05352e).
 
-- [`image\gpu\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L33371)
+- [`image\gpu\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L37378)
 
-  **Call shape [`glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L33371):**
+  **Call shape [`glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L37378):**
 
   ```lm2
   image\gpu\sdl\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fSUN(input_rc input_s input_t input_r input_g input_b input_a input_nx input_ny input_nz input_x input_y input_z)
@@ -2510,13 +2510,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:13193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13193)
+  Source: [SDL_opengl_glext.h:13193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13193) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_efa166866a358435).
 
-- [`image\gpu\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L41342)
+- [`image\gpu\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L48403)
 
-  **Call shape [`glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L41342):**
+  **Call shape [`glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L48403):**
 
   ```lm2
   image\gpu\sdl\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fvSUN(input_rc input_tc input_c input_n input_v)
@@ -2524,13 +2524,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:13194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13194)
+  Source: [SDL_opengl_glext.h:13194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13194) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ae2ba9fd72685f9).
 
-- [`image\gpu\glReplacementCodeuiTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L33337)
+- [`image\gpu\glReplacementCodeuiTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L37434)
 
-  **Call shape [`glReplacementCodeuiTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L33337):**
+  **Call shape [`glReplacementCodeuiTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L37434):**
 
   ```lm2
   image\gpu\sdl\glReplacementCodeuiTexCoord2fNormal3fVertex3fSUN(input_rc input_s input_t input_nx input_ny input_nz input_x input_y input_z)
@@ -2542,9 +2542,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5625ae68c9bee8eb).
 
-- [`image\gpu\glReplacementCodeuiTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L41427)
+- [`image\gpu\glReplacementCodeuiTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L48434)
 
-  **Call shape [`glReplacementCodeuiTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L41427):**
+  **Call shape [`glReplacementCodeuiTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L48434):**
 
   ```lm2
   image\gpu\sdl\glReplacementCodeuiTexCoord2fNormal3fVertex3fvSUN(input_rc input_tc input_n input_v)
@@ -2556,9 +2556,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4449bb7e5e6a6c84).
 
-- [`image\gpu\glReplacementCodeuiTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L33268)
+- [`image\gpu\glReplacementCodeuiTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L37301)
 
-  **Call shape [`glReplacementCodeuiTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L33268):**
+  **Call shape [`glReplacementCodeuiTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L37301):**
 
   ```lm2
   image\gpu\sdl\glReplacementCodeuiTexCoord2fVertex3fSUN(input_rc input_s input_t input_x input_y input_z)
@@ -2570,9 +2570,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_369fbd051cf0d51a).
 
-- [`image\gpu\glReplacementCodeuiTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L41382)
+- [`image\gpu\glReplacementCodeuiTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L48385)
 
-  **Call shape [`glReplacementCodeuiTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L41382):**
+  **Call shape [`glReplacementCodeuiTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L48385):**
 
   ```lm2
   image\gpu\sdl\glReplacementCodeuiTexCoord2fVertex3fvSUN(input_rc input_tc input_v)
@@ -2584,9 +2584,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7529e9849cbe5213).
 
-- [`image\gpu\glTexCoord1bOES`](../../docs/core_catalog/bindings/image.lm2#L2629)
+- [`image\gpu\glTexCoord1bOES`](../../docs/core_catalog/bindings/image.lm2#L3980)
 
-  **Call shape [`glTexCoord1bOES`](../../docs/core_catalog/bindings/image.lm2#L2629):**
+  **Call shape [`glTexCoord1bOES`](../../docs/core_catalog/bindings/image.lm2#L3980):**
 
   ```lm2
   image\gpu\sdl\glTexCoord1bOES(input_s)
@@ -2598,9 +2598,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_caae2c2c7f3c807b).
 
-- [`image\gpu\glTexCoord1bvOES`](../../docs/core_catalog/bindings/image.lm2#L7990)
+- [`image\gpu\glTexCoord1bvOES`](../../docs/core_catalog/bindings/image.lm2#L49372)
 
-  **Call shape [`glTexCoord1bvOES`](../../docs/core_catalog/bindings/image.lm2#L7990):**
+  **Call shape [`glTexCoord1bvOES`](../../docs/core_catalog/bindings/image.lm2#L49372):**
 
   ```lm2
   image\gpu\sdl\glTexCoord1bvOES(input_coords)
@@ -2612,9 +2612,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_78aa5807c236c3b1).
 
-- [`image\gpu\glTexCoord1d`](../../docs/core_catalog/bindings/image.lm2#L2966)
+- [`image\gpu\glTexCoord1d`](../../docs/core_catalog/bindings/image.lm2#L4383)
 
-  **Call shape [`glTexCoord1d`](../../docs/core_catalog/bindings/image.lm2#L2966):**
+  **Call shape [`glTexCoord1d`](../../docs/core_catalog/bindings/image.lm2#L4383):**
 
   ```lm2
   image\gpu\sdl\glTexCoord1d(input_s)
@@ -2626,9 +2626,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c9dd30f84f3802fc).
 
-- [`image\gpu\glTexCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L8272)
+- [`image\gpu\glTexCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L49662)
 
-  **Call shape [`glTexCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L8272):**
+  **Call shape [`glTexCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L49662):**
 
   ```lm2
   image\gpu\sdl\glTexCoord1dv(input_v)
@@ -2640,9 +2640,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5977602c174cfa7).
 
-- [`image\gpu\glTexCoord1f`](../../docs/core_catalog/bindings/image.lm2#L4881)
+- [`image\gpu\glTexCoord1f`](../../docs/core_catalog/bindings/image.lm2#L6524)
 
-  **Call shape [`glTexCoord1f`](../../docs/core_catalog/bindings/image.lm2#L4881):**
+  **Call shape [`glTexCoord1f`](../../docs/core_catalog/bindings/image.lm2#L6524):**
 
   ```lm2
   image\gpu\sdl\glTexCoord1f(input_s)
@@ -2654,9 +2654,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b3bc97d5a6f52dbc).
 
-- [`image\gpu\glTexCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L8721)
+- [`image\gpu\glTexCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L50122)
 
-  **Call shape [`glTexCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L8721):**
+  **Call shape [`glTexCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L50122):**
 
   ```lm2
   image\gpu\sdl\glTexCoord1fv(input_v)
@@ -2668,9 +2668,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_11f94a5c9a678f9f).
 
-- [`image\gpu\glTexCoord1hNV`](../../docs/core_catalog/bindings/image.lm2#L5308)
+- [`image\gpu\glTexCoord1hNV`](../../docs/core_catalog/bindings/image.lm2#L6983)
 
-  **Call shape [`glTexCoord1hNV`](../../docs/core_catalog/bindings/image.lm2#L5308):**
+  **Call shape [`glTexCoord1hNV`](../../docs/core_catalog/bindings/image.lm2#L6983):**
 
   ```lm2
   image\gpu\sdl\glTexCoord1hNV(input_s)
@@ -2682,9 +2682,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1ccd3dc5f5b3af0).
 
-- [`image\gpu\glTexCoord1hvNV`](../../docs/core_catalog/bindings/image.lm2#L8799)
+- [`image\gpu\glTexCoord1hvNV`](../../docs/core_catalog/bindings/image.lm2#L50206)
 
-  **Call shape [`glTexCoord1hvNV`](../../docs/core_catalog/bindings/image.lm2#L8799):**
+  **Call shape [`glTexCoord1hvNV`](../../docs/core_catalog/bindings/image.lm2#L50206):**
 
   ```lm2
   image\gpu\sdl\glTexCoord1hvNV(input_v)
@@ -2696,9 +2696,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d748c1e9c528e70).
 
-- [`image\gpu\glTexCoord1i`](../../docs/core_catalog/bindings/image.lm2#L5734)
+- [`image\gpu\glTexCoord1i`](../../docs/core_catalog/bindings/image.lm2#L7454)
 
-  **Call shape [`glTexCoord1i`](../../docs/core_catalog/bindings/image.lm2#L5734):**
+  **Call shape [`glTexCoord1i`](../../docs/core_catalog/bindings/image.lm2#L7454):**
 
   ```lm2
   image\gpu\sdl\glTexCoord1i(input_s)
@@ -2710,9 +2710,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_78277937fbac35af).
 
-- [`image\gpu\glTexCoord1iv`](../../docs/core_catalog/bindings/image.lm2#L8957)
+- [`image\gpu\glTexCoord1iv`](../../docs/core_catalog/bindings/image.lm2#L50378)
 
-  **Call shape [`glTexCoord1iv`](../../docs/core_catalog/bindings/image.lm2#L8957):**
+  **Call shape [`glTexCoord1iv`](../../docs/core_catalog/bindings/image.lm2#L50378):**
 
   ```lm2
   image\gpu\sdl\glTexCoord1iv(input_v)
@@ -2724,9 +2724,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe8b46897b59cc8a).
 
-- [`image\gpu\glTexCoord1s`](../../docs/core_catalog/bindings/image.lm2#L6043)
+- [`image\gpu\glTexCoord1s`](../../docs/core_catalog/bindings/image.lm2#L7818)
 
-  **Call shape [`glTexCoord1s`](../../docs/core_catalog/bindings/image.lm2#L6043):**
+  **Call shape [`glTexCoord1s`](../../docs/core_catalog/bindings/image.lm2#L7818):**
 
   ```lm2
   image\gpu\sdl\glTexCoord1s(input_s)
@@ -2738,9 +2738,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_11378276e088a36e).
 
-- [`image\gpu\glTexCoord1sv`](../../docs/core_catalog/bindings/image.lm2#L9106)
+- [`image\gpu\glTexCoord1sv`](../../docs/core_catalog/bindings/image.lm2#L50547)
 
-  **Call shape [`glTexCoord1sv`](../../docs/core_catalog/bindings/image.lm2#L9106):**
+  **Call shape [`glTexCoord1sv`](../../docs/core_catalog/bindings/image.lm2#L50547):**
 
   ```lm2
   image\gpu\sdl\glTexCoord1sv(input_v)
@@ -2752,9 +2752,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ed32032b28c43260).
 
-- [`image\gpu\glTexCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L4212)
+- [`image\gpu\glTexCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L5805)
 
-  **Call shape [`glTexCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L4212):**
+  **Call shape [`glTexCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L5805):**
 
   ```lm2
   image\gpu\sdl\glTexCoord1xOES(input_s)
@@ -2766,9 +2766,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8911dcb3e74780c7).
 
-- [`image\gpu\glTexCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L8365)
+- [`image\gpu\glTexCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L49761)
 
-  **Call shape [`glTexCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L8365):**
+  **Call shape [`glTexCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L49761):**
 
   ```lm2
   image\gpu\sdl\glTexCoord1xvOES(input_coords)
@@ -2780,9 +2780,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a00c0e9746176263).
 
-- [`image\gpu\glTexCoord2bOES`](../../docs/core_catalog/bindings/image.lm2#L2640)
+- [`image\gpu\glTexCoord2bOES`](../../docs/core_catalog/bindings/image.lm2#L3991)
 
-  **Call shape [`glTexCoord2bOES`](../../docs/core_catalog/bindings/image.lm2#L2640):**
+  **Call shape [`glTexCoord2bOES`](../../docs/core_catalog/bindings/image.lm2#L3991):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2bOES(input_s input_t)
@@ -2794,9 +2794,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f3201cbda89d22ce).
 
-- [`image\gpu\glTexCoord2bvOES`](../../docs/core_catalog/bindings/image.lm2#L7995)
+- [`image\gpu\glTexCoord2bvOES`](../../docs/core_catalog/bindings/image.lm2#L49377)
 
-  **Call shape [`glTexCoord2bvOES`](../../docs/core_catalog/bindings/image.lm2#L7995):**
+  **Call shape [`glTexCoord2bvOES`](../../docs/core_catalog/bindings/image.lm2#L49377):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2bvOES(input_coords)
@@ -2808,9 +2808,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7a54490fbfe0d69a).
 
-- [`image\gpu\glTexCoord2d`](../../docs/core_catalog/bindings/image.lm2#L2977)
+- [`image\gpu\glTexCoord2d`](../../docs/core_catalog/bindings/image.lm2#L4396)
 
-  **Call shape [`glTexCoord2d`](../../docs/core_catalog/bindings/image.lm2#L2977):**
+  **Call shape [`glTexCoord2d`](../../docs/core_catalog/bindings/image.lm2#L4396):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2d(input_s input_t)
@@ -2822,9 +2822,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_025fea4a3a712c17).
 
-- [`image\gpu\glTexCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L8277)
+- [`image\gpu\glTexCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L49668)
 
-  **Call shape [`glTexCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L8277):**
+  **Call shape [`glTexCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L49668):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2dv(input_v)
@@ -2836,9 +2836,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94519a0e8989178e).
 
-- [`image\gpu\glTexCoord2f`](../../docs/core_catalog/bindings/image.lm2#L4901)
+- [`image\gpu\glTexCoord2f`](../../docs/core_catalog/bindings/image.lm2#L6546)
 
-  **Call shape [`glTexCoord2f`](../../docs/core_catalog/bindings/image.lm2#L4901):**
+  **Call shape [`glTexCoord2f`](../../docs/core_catalog/bindings/image.lm2#L6546):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2f(input_s input_t)
@@ -2850,9 +2850,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da391eb081125e0f).
 
-- [`image\gpu\glTexCoord2fColor3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L4960)
+- [`image\gpu\glTexCoord2fColor3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L6608)
 
-  **Call shape [`glTexCoord2fColor3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L4960):**
+  **Call shape [`glTexCoord2fColor3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L6608):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2fColor3fVertex3fSUN(input_s input_t input_r input_g input_b input_x input_y input_z)
@@ -2860,13 +2860,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:13171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13171)
+  Source: [SDL_opengl_glext.h:13171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13171) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ab3f8ae00e46c58b).
 
-- [`image\gpu\glTexCoord2fColor3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L8568)
+- [`image\gpu\glTexCoord2fColor3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L49954)
 
-  **Call shape [`glTexCoord2fColor3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L8568):**
+  **Call shape [`glTexCoord2fColor3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L49954):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2fColor3fVertex3fvSUN(input_tc input_c input_v)
@@ -2874,13 +2874,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:13172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13172)
+  Source: [SDL_opengl_glext.h:13172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13172) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c701efaf888227bc).
 
-- [`image\gpu\glTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L4872)
+- [`image\gpu\glTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L6514)
 
-  **Call shape [`glTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L4872):**
+  **Call shape [`glTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L6514):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2fColor4fNormal3fVertex3fSUN(input_s input_t input_r input_g input_b input_a input_nx input_ny input_nz input_x input_y input_z)
@@ -2888,13 +2888,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:13175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13175)
+  Source: [SDL_opengl_glext.h:13175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13175) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2243baa02ca6c144).
 
-- [`image\gpu\glTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L8547)
+- [`image\gpu\glTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L49933)
 
-  **Call shape [`glTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L8547):**
+  **Call shape [`glTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L49933):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2fColor4fNormal3fVertex3fvSUN(input_tc input_c input_n input_v)
@@ -2902,13 +2902,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:13176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13176)
+  Source: [SDL_opengl_glext.h:13176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13176) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b96a20db71c9c5b9).
 
-- [`image\gpu\glTexCoord2fColor4ubVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L24462)
+- [`image\gpu\glTexCoord2fColor4ubVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L27857)
 
-  **Call shape [`glTexCoord2fColor4ubVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L24462):**
+  **Call shape [`glTexCoord2fColor4ubVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L27857):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2fColor4ubVertex3fSUN(input_s input_t input_r input_g input_b input_a input_x input_y input_z)
@@ -2916,13 +2916,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:13169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13169)
+  Source: [SDL_opengl_glext.h:13169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13169) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5281a5909fac2c37).
 
-- [`image\gpu\glTexCoord2fColor4ubVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L41288)
+- [`image\gpu\glTexCoord2fColor4ubVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L48297)
 
-  **Call shape [`glTexCoord2fColor4ubVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L41288):**
+  **Call shape [`glTexCoord2fColor4ubVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L48297):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2fColor4ubVertex3fvSUN(input_tc input_c input_v)
@@ -2930,13 +2930,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:13170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13170)
+  Source: [SDL_opengl_glext.h:13170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13170) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9852c0f6ea50c34e).
 
-- [`image\gpu\glTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L4804)
+- [`image\gpu\glTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L6446)
 
-  **Call shape [`glTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L4804):**
+  **Call shape [`glTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L6446):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2fNormal3fVertex3fSUN(input_s input_t input_nx input_ny input_nz input_x input_y input_z)
@@ -2948,9 +2948,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6dceb86a38dd6bc).
 
-- [`image\gpu\glTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L8581)
+- [`image\gpu\glTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L49967)
 
-  **Call shape [`glTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L8581):**
+  **Call shape [`glTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L49967):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2fNormal3fVertex3fvSUN(input_tc input_n input_v)
@@ -2962,9 +2962,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_33cf9b553ae41312).
 
-- [`image\gpu\glTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L4992)
+- [`image\gpu\glTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L6644)
 
-  **Call shape [`glTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L4992):**
+  **Call shape [`glTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L6644):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2fVertex3fSUN(input_s input_t input_x input_y input_z)
@@ -2976,9 +2976,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_227c8d6df9ea3b6d).
 
-- [`image\gpu\glTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L8592)
+- [`image\gpu\glTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L49978)
 
-  **Call shape [`glTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L8592):**
+  **Call shape [`glTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L49978):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2fVertex3fvSUN(input_tc input_v)
@@ -2990,9 +2990,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ed94fe13f1f9fae3).
 
-- [`image\gpu\glTexCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L8726)
+- [`image\gpu\glTexCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L50128)
 
-  **Call shape [`glTexCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L8726):**
+  **Call shape [`glTexCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L50128):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2fv(input_v)
@@ -3004,9 +3004,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca345d9e74690176).
 
-- [`image\gpu\glTexCoord2hNV`](../../docs/core_catalog/bindings/image.lm2#L5319)
+- [`image\gpu\glTexCoord2hNV`](../../docs/core_catalog/bindings/image.lm2#L6994)
 
-  **Call shape [`glTexCoord2hNV`](../../docs/core_catalog/bindings/image.lm2#L5319):**
+  **Call shape [`glTexCoord2hNV`](../../docs/core_catalog/bindings/image.lm2#L6994):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2hNV(input_s input_t)
@@ -3018,9 +3018,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_23bcacc6d5897d19).
 
-- [`image\gpu\glTexCoord2hvNV`](../../docs/core_catalog/bindings/image.lm2#L8804)
+- [`image\gpu\glTexCoord2hvNV`](../../docs/core_catalog/bindings/image.lm2#L50211)
 
-  **Call shape [`glTexCoord2hvNV`](../../docs/core_catalog/bindings/image.lm2#L8804):**
+  **Call shape [`glTexCoord2hvNV`](../../docs/core_catalog/bindings/image.lm2#L50211):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2hvNV(input_v)
@@ -3032,9 +3032,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_89831dd9caceddba).
 
-- [`image\gpu\glTexCoord2i`](../../docs/core_catalog/bindings/image.lm2#L5745)
+- [`image\gpu\glTexCoord2i`](../../docs/core_catalog/bindings/image.lm2#L7467)
 
-  **Call shape [`glTexCoord2i`](../../docs/core_catalog/bindings/image.lm2#L5745):**
+  **Call shape [`glTexCoord2i`](../../docs/core_catalog/bindings/image.lm2#L7467):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2i(input_s input_t)
@@ -3046,9 +3046,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_22cc9ece256010d5).
 
-- [`image\gpu\glTexCoord2iv`](../../docs/core_catalog/bindings/image.lm2#L8962)
+- [`image\gpu\glTexCoord2iv`](../../docs/core_catalog/bindings/image.lm2#L50384)
 
-  **Call shape [`glTexCoord2iv`](../../docs/core_catalog/bindings/image.lm2#L8962):**
+  **Call shape [`glTexCoord2iv`](../../docs/core_catalog/bindings/image.lm2#L50384):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2iv(input_v)
@@ -3060,9 +3060,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb024cf6a9f42673).
 
-- [`image\gpu\glTexCoord2s`](../../docs/core_catalog/bindings/image.lm2#L6054)
+- [`image\gpu\glTexCoord2s`](../../docs/core_catalog/bindings/image.lm2#L7831)
 
-  **Call shape [`glTexCoord2s`](../../docs/core_catalog/bindings/image.lm2#L6054):**
+  **Call shape [`glTexCoord2s`](../../docs/core_catalog/bindings/image.lm2#L7831):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2s(input_s input_t)
@@ -3074,9 +3074,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_883605b6d77afd86).
 
-- [`image\gpu\glTexCoord2sv`](../../docs/core_catalog/bindings/image.lm2#L9111)
+- [`image\gpu\glTexCoord2sv`](../../docs/core_catalog/bindings/image.lm2#L50553)
 
-  **Call shape [`glTexCoord2sv`](../../docs/core_catalog/bindings/image.lm2#L9111):**
+  **Call shape [`glTexCoord2sv`](../../docs/core_catalog/bindings/image.lm2#L50553):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2sv(input_v)
@@ -3088,9 +3088,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d89eb2b067d0875f).
 
-- [`image\gpu\glTexCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L4232)
+- [`image\gpu\glTexCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L5825)
 
-  **Call shape [`glTexCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L4232):**
+  **Call shape [`glTexCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L5825):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2xOES(input_s input_t)
@@ -3102,9 +3102,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_101bf85dbffc0255).
 
-- [`image\gpu\glTexCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L8370)
+- [`image\gpu\glTexCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L49766)
 
-  **Call shape [`glTexCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L8370):**
+  **Call shape [`glTexCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L49766):**
 
   ```lm2
   image\gpu\sdl\glTexCoord2xvOES(input_coords)
@@ -3116,9 +3116,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ec4cb99488c41401).
 
-- [`image\gpu\glTexCoord3bOES`](../../docs/core_catalog/bindings/image.lm2#L2653)
+- [`image\gpu\glTexCoord3bOES`](../../docs/core_catalog/bindings/image.lm2#L4004)
 
-  **Call shape [`glTexCoord3bOES`](../../docs/core_catalog/bindings/image.lm2#L2653):**
+  **Call shape [`glTexCoord3bOES`](../../docs/core_catalog/bindings/image.lm2#L4004):**
 
   ```lm2
   image\gpu\sdl\glTexCoord3bOES(input_s input_t input_r)
@@ -3130,9 +3130,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_354466c2d4283774).
 
-- [`image\gpu\glTexCoord3bvOES`](../../docs/core_catalog/bindings/image.lm2#L8000)
+- [`image\gpu\glTexCoord3bvOES`](../../docs/core_catalog/bindings/image.lm2#L49382)
 
-  **Call shape [`glTexCoord3bvOES`](../../docs/core_catalog/bindings/image.lm2#L8000):**
+  **Call shape [`glTexCoord3bvOES`](../../docs/core_catalog/bindings/image.lm2#L49382):**
 
   ```lm2
   image\gpu\sdl\glTexCoord3bvOES(input_coords)
@@ -3144,9 +3144,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee9fd2638ec075e3).
 
-- [`image\gpu\glTexCoord3d`](../../docs/core_catalog/bindings/image.lm2#L2990)
+- [`image\gpu\glTexCoord3d`](../../docs/core_catalog/bindings/image.lm2#L4412)
 
-  **Call shape [`glTexCoord3d`](../../docs/core_catalog/bindings/image.lm2#L2990):**
+  **Call shape [`glTexCoord3d`](../../docs/core_catalog/bindings/image.lm2#L4412):**
 
   ```lm2
   image\gpu\sdl\glTexCoord3d(input_s input_t input_r)
@@ -3158,9 +3158,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c5ed0081a214e4e).
 
-- [`image\gpu\glTexCoord3dv`](../../docs/core_catalog/bindings/image.lm2#L8282)
+- [`image\gpu\glTexCoord3dv`](../../docs/core_catalog/bindings/image.lm2#L49674)
 
-  **Call shape [`glTexCoord3dv`](../../docs/core_catalog/bindings/image.lm2#L8282):**
+  **Call shape [`glTexCoord3dv`](../../docs/core_catalog/bindings/image.lm2#L49674):**
 
   ```lm2
   image\gpu\sdl\glTexCoord3dv(input_v)
@@ -3172,9 +3172,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32f553076ab66b95).
 
-- [`image\gpu\glTexCoord3f`](../../docs/core_catalog/bindings/image.lm2#L4937)
+- [`image\gpu\glTexCoord3f`](../../docs/core_catalog/bindings/image.lm2#L6585)
 
-  **Call shape [`glTexCoord3f`](../../docs/core_catalog/bindings/image.lm2#L4937):**
+  **Call shape [`glTexCoord3f`](../../docs/core_catalog/bindings/image.lm2#L6585):**
 
   ```lm2
   image\gpu\sdl\glTexCoord3f(input_s input_t input_r)
@@ -3186,9 +3186,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f3ae6fb3221cb07f).
 
-- [`image\gpu\glTexCoord3fv`](../../docs/core_catalog/bindings/image.lm2#L8731)
+- [`image\gpu\glTexCoord3fv`](../../docs/core_catalog/bindings/image.lm2#L50134)
 
-  **Call shape [`glTexCoord3fv`](../../docs/core_catalog/bindings/image.lm2#L8731):**
+  **Call shape [`glTexCoord3fv`](../../docs/core_catalog/bindings/image.lm2#L50134):**
 
   ```lm2
   image\gpu\sdl\glTexCoord3fv(input_v)
@@ -3200,9 +3200,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6848dd4985aeeaa).
 
-- [`image\gpu\glTexCoord3hNV`](../../docs/core_catalog/bindings/image.lm2#L5332)
+- [`image\gpu\glTexCoord3hNV`](../../docs/core_catalog/bindings/image.lm2#L7007)
 
-  **Call shape [`glTexCoord3hNV`](../../docs/core_catalog/bindings/image.lm2#L5332):**
+  **Call shape [`glTexCoord3hNV`](../../docs/core_catalog/bindings/image.lm2#L7007):**
 
   ```lm2
   image\gpu\sdl\glTexCoord3hNV(input_s input_t input_r)
@@ -3214,9 +3214,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29b1d945d285e5dd).
 
-- [`image\gpu\glTexCoord3hvNV`](../../docs/core_catalog/bindings/image.lm2#L8809)
+- [`image\gpu\glTexCoord3hvNV`](../../docs/core_catalog/bindings/image.lm2#L50216)
 
-  **Call shape [`glTexCoord3hvNV`](../../docs/core_catalog/bindings/image.lm2#L8809):**
+  **Call shape [`glTexCoord3hvNV`](../../docs/core_catalog/bindings/image.lm2#L50216):**
 
   ```lm2
   image\gpu\sdl\glTexCoord3hvNV(input_v)
@@ -3228,9 +3228,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f7ac431143aa1f0c).
 
-- [`image\gpu\glTexCoord3i`](../../docs/core_catalog/bindings/image.lm2#L5758)
+- [`image\gpu\glTexCoord3i`](../../docs/core_catalog/bindings/image.lm2#L7483)
 
-  **Call shape [`glTexCoord3i`](../../docs/core_catalog/bindings/image.lm2#L5758):**
+  **Call shape [`glTexCoord3i`](../../docs/core_catalog/bindings/image.lm2#L7483):**
 
   ```lm2
   image\gpu\sdl\glTexCoord3i(input_s input_t input_r)
@@ -3242,9 +3242,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c4efa9f694dff25).
 
-- [`image\gpu\glTexCoord3iv`](../../docs/core_catalog/bindings/image.lm2#L8967)
+- [`image\gpu\glTexCoord3iv`](../../docs/core_catalog/bindings/image.lm2#L50390)
 
-  **Call shape [`glTexCoord3iv`](../../docs/core_catalog/bindings/image.lm2#L8967):**
+  **Call shape [`glTexCoord3iv`](../../docs/core_catalog/bindings/image.lm2#L50390):**
 
   ```lm2
   image\gpu\sdl\glTexCoord3iv(input_v)
@@ -3256,9 +3256,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f16a4d7a8be60638).
 
-- [`image\gpu\glTexCoord3s`](../../docs/core_catalog/bindings/image.lm2#L6067)
+- [`image\gpu\glTexCoord3s`](../../docs/core_catalog/bindings/image.lm2#L7847)
 
-  **Call shape [`glTexCoord3s`](../../docs/core_catalog/bindings/image.lm2#L6067):**
+  **Call shape [`glTexCoord3s`](../../docs/core_catalog/bindings/image.lm2#L7847):**
 
   ```lm2
   image\gpu\sdl\glTexCoord3s(input_s input_t input_r)
@@ -3270,9 +3270,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_19348523590a1645).
 
-- [`image\gpu\glTexCoord3sv`](../../docs/core_catalog/bindings/image.lm2#L9116)
+- [`image\gpu\glTexCoord3sv`](../../docs/core_catalog/bindings/image.lm2#L50559)
 
-  **Call shape [`glTexCoord3sv`](../../docs/core_catalog/bindings/image.lm2#L9116):**
+  **Call shape [`glTexCoord3sv`](../../docs/core_catalog/bindings/image.lm2#L50559):**
 
   ```lm2
   image\gpu\sdl\glTexCoord3sv(input_v)
@@ -3284,9 +3284,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_081abacb34de6814).
 
-- [`image\gpu\glTexCoord3xOES`](../../docs/core_catalog/bindings/image.lm2#L4245)
+- [`image\gpu\glTexCoord3xOES`](../../docs/core_catalog/bindings/image.lm2#L5838)
 
-  **Call shape [`glTexCoord3xOES`](../../docs/core_catalog/bindings/image.lm2#L4245):**
+  **Call shape [`glTexCoord3xOES`](../../docs/core_catalog/bindings/image.lm2#L5838):**
 
   ```lm2
   image\gpu\sdl\glTexCoord3xOES(input_s input_t input_r)
@@ -3298,9 +3298,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad72431690868880).
 
-- [`image\gpu\glTexCoord3xvOES`](../../docs/core_catalog/bindings/image.lm2#L8375)
+- [`image\gpu\glTexCoord3xvOES`](../../docs/core_catalog/bindings/image.lm2#L49771)
 
-  **Call shape [`glTexCoord3xvOES`](../../docs/core_catalog/bindings/image.lm2#L8375):**
+  **Call shape [`glTexCoord3xvOES`](../../docs/core_catalog/bindings/image.lm2#L49771):**
 
   ```lm2
   image\gpu\sdl\glTexCoord3xvOES(input_coords)
@@ -3312,9 +3312,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_182254344440b7b2).
 
-- [`image\gpu\glTexCoord4bOES`](../../docs/core_catalog/bindings/image.lm2#L2668)
+- [`image\gpu\glTexCoord4bOES`](../../docs/core_catalog/bindings/image.lm2#L4019)
 
-  **Call shape [`glTexCoord4bOES`](../../docs/core_catalog/bindings/image.lm2#L2668):**
+  **Call shape [`glTexCoord4bOES`](../../docs/core_catalog/bindings/image.lm2#L4019):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4bOES(input_s input_t input_r input_q)
@@ -3326,9 +3326,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0f1febe07c8d575).
 
-- [`image\gpu\glTexCoord4bvOES`](../../docs/core_catalog/bindings/image.lm2#L8005)
+- [`image\gpu\glTexCoord4bvOES`](../../docs/core_catalog/bindings/image.lm2#L49387)
 
-  **Call shape [`glTexCoord4bvOES`](../../docs/core_catalog/bindings/image.lm2#L8005):**
+  **Call shape [`glTexCoord4bvOES`](../../docs/core_catalog/bindings/image.lm2#L49387):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4bvOES(input_coords)
@@ -3340,9 +3340,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cdedb01c3279fcae).
 
-- [`image\gpu\glTexCoord4d`](../../docs/core_catalog/bindings/image.lm2#L3005)
+- [`image\gpu\glTexCoord4d`](../../docs/core_catalog/bindings/image.lm2#L4431)
 
-  **Call shape [`glTexCoord4d`](../../docs/core_catalog/bindings/image.lm2#L3005):**
+  **Call shape [`glTexCoord4d`](../../docs/core_catalog/bindings/image.lm2#L4431):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4d(input_s input_t input_r input_q)
@@ -3354,9 +3354,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_788e4d9d71d5650d).
 
-- [`image\gpu\glTexCoord4dv`](../../docs/core_catalog/bindings/image.lm2#L8287)
+- [`image\gpu\glTexCoord4dv`](../../docs/core_catalog/bindings/image.lm2#L49680)
 
-  **Call shape [`glTexCoord4dv`](../../docs/core_catalog/bindings/image.lm2#L8287):**
+  **Call shape [`glTexCoord4dv`](../../docs/core_catalog/bindings/image.lm2#L49680):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4dv(input_v)
@@ -3368,9 +3368,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7bfb6411866442f9).
 
-- [`image\gpu\glTexCoord4f`](../../docs/core_catalog/bindings/image.lm2#L4975)
+- [`image\gpu\glTexCoord4f`](../../docs/core_catalog/bindings/image.lm2#L6627)
 
-  **Call shape [`glTexCoord4f`](../../docs/core_catalog/bindings/image.lm2#L4975):**
+  **Call shape [`glTexCoord4f`](../../docs/core_catalog/bindings/image.lm2#L6627):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4f(input_s input_t input_r input_q)
@@ -3382,9 +3382,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f5df7e811300eda7).
 
-- [`image\gpu\glTexCoord4fColor4fNormal3fVertex4fSUN`](../../docs/core_catalog/bindings/image.lm2#L4841)
+- [`image\gpu\glTexCoord4fColor4fNormal3fVertex4fSUN`](../../docs/core_catalog/bindings/image.lm2#L6483)
 
-  **Call shape [`glTexCoord4fColor4fNormal3fVertex4fSUN`](../../docs/core_catalog/bindings/image.lm2#L4841):**
+  **Call shape [`glTexCoord4fColor4fNormal3fVertex4fSUN`](../../docs/core_catalog/bindings/image.lm2#L6483):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4fColor4fNormal3fVertex4fSUN(input_s input_t input_p input_q input_r input_g input_b input_a input_nx input_ny input_nz input_x input_y input_z input_w)
@@ -3392,13 +3392,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:13177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13177)
+  Source: [SDL_opengl_glext.h:13177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13177) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7938fe1e00f1913f).
 
-- [`image\gpu\glTexCoord4fColor4fNormal3fVertex4fvSUN`](../../docs/core_catalog/bindings/image.lm2#L8555)
+- [`image\gpu\glTexCoord4fColor4fNormal3fVertex4fvSUN`](../../docs/core_catalog/bindings/image.lm2#L49941)
 
-  **Call shape [`glTexCoord4fColor4fNormal3fVertex4fvSUN`](../../docs/core_catalog/bindings/image.lm2#L8555):**
+  **Call shape [`glTexCoord4fColor4fNormal3fVertex4fvSUN`](../../docs/core_catalog/bindings/image.lm2#L49941):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4fColor4fNormal3fVertex4fvSUN(input_tc input_c input_n input_v)
@@ -3406,13 +3406,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:13178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13178)
+  Source: [SDL_opengl_glext.h:13178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L13178) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4c84b349ac7bcf92).
 
-- [`image\gpu\glTexCoord4fVertex4fSUN`](../../docs/core_catalog/bindings/image.lm2#L4924)
+- [`image\gpu\glTexCoord4fVertex4fSUN`](../../docs/core_catalog/bindings/image.lm2#L6569)
 
-  **Call shape [`glTexCoord4fVertex4fSUN`](../../docs/core_catalog/bindings/image.lm2#L4924):**
+  **Call shape [`glTexCoord4fVertex4fSUN`](../../docs/core_catalog/bindings/image.lm2#L6569):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4fVertex4fSUN(input_s input_t input_p input_q input_x input_y input_z input_w)
@@ -3424,9 +3424,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_066e07a6379561ab).
 
-- [`image\gpu\glTexCoord4fVertex4fvSUN`](../../docs/core_catalog/bindings/image.lm2#L8598)
+- [`image\gpu\glTexCoord4fVertex4fvSUN`](../../docs/core_catalog/bindings/image.lm2#L49984)
 
-  **Call shape [`glTexCoord4fVertex4fvSUN`](../../docs/core_catalog/bindings/image.lm2#L8598):**
+  **Call shape [`glTexCoord4fVertex4fvSUN`](../../docs/core_catalog/bindings/image.lm2#L49984):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4fVertex4fvSUN(input_tc input_v)
@@ -3438,9 +3438,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1172e46b79b62729).
 
-- [`image\gpu\glTexCoord4fv`](../../docs/core_catalog/bindings/image.lm2#L8736)
+- [`image\gpu\glTexCoord4fv`](../../docs/core_catalog/bindings/image.lm2#L50140)
 
-  **Call shape [`glTexCoord4fv`](../../docs/core_catalog/bindings/image.lm2#L8736):**
+  **Call shape [`glTexCoord4fv`](../../docs/core_catalog/bindings/image.lm2#L50140):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4fv(input_v)
@@ -3452,9 +3452,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2f293756f84c058c).
 
-- [`image\gpu\glTexCoord4hNV`](../../docs/core_catalog/bindings/image.lm2#L5347)
+- [`image\gpu\glTexCoord4hNV`](../../docs/core_catalog/bindings/image.lm2#L7022)
 
-  **Call shape [`glTexCoord4hNV`](../../docs/core_catalog/bindings/image.lm2#L5347):**
+  **Call shape [`glTexCoord4hNV`](../../docs/core_catalog/bindings/image.lm2#L7022):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4hNV(input_s input_t input_r input_q)
@@ -3466,9 +3466,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_71491e66aa5d0a58).
 
-- [`image\gpu\glTexCoord4hvNV`](../../docs/core_catalog/bindings/image.lm2#L8814)
+- [`image\gpu\glTexCoord4hvNV`](../../docs/core_catalog/bindings/image.lm2#L50221)
 
-  **Call shape [`glTexCoord4hvNV`](../../docs/core_catalog/bindings/image.lm2#L8814):**
+  **Call shape [`glTexCoord4hvNV`](../../docs/core_catalog/bindings/image.lm2#L50221):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4hvNV(input_v)
@@ -3480,9 +3480,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_764e3cb1bd87677f).
 
-- [`image\gpu\glTexCoord4i`](../../docs/core_catalog/bindings/image.lm2#L5773)
+- [`image\gpu\glTexCoord4i`](../../docs/core_catalog/bindings/image.lm2#L7502)
 
-  **Call shape [`glTexCoord4i`](../../docs/core_catalog/bindings/image.lm2#L5773):**
+  **Call shape [`glTexCoord4i`](../../docs/core_catalog/bindings/image.lm2#L7502):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4i(input_s input_t input_r input_q)
@@ -3494,9 +3494,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3b781ada12008e91).
 
-- [`image\gpu\glTexCoord4iv`](../../docs/core_catalog/bindings/image.lm2#L8972)
+- [`image\gpu\glTexCoord4iv`](../../docs/core_catalog/bindings/image.lm2#L50396)
 
-  **Call shape [`glTexCoord4iv`](../../docs/core_catalog/bindings/image.lm2#L8972):**
+  **Call shape [`glTexCoord4iv`](../../docs/core_catalog/bindings/image.lm2#L50396):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4iv(input_v)
@@ -3508,9 +3508,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32effadda6f6bf87).
 
-- [`image\gpu\glTexCoord4s`](../../docs/core_catalog/bindings/image.lm2#L6082)
+- [`image\gpu\glTexCoord4s`](../../docs/core_catalog/bindings/image.lm2#L7866)
 
-  **Call shape [`glTexCoord4s`](../../docs/core_catalog/bindings/image.lm2#L6082):**
+  **Call shape [`glTexCoord4s`](../../docs/core_catalog/bindings/image.lm2#L7866):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4s(input_s input_t input_r input_q)
@@ -3522,9 +3522,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e73931b6d5cbb44).
 
-- [`image\gpu\glTexCoord4sv`](../../docs/core_catalog/bindings/image.lm2#L9121)
+- [`image\gpu\glTexCoord4sv`](../../docs/core_catalog/bindings/image.lm2#L50565)
 
-  **Call shape [`glTexCoord4sv`](../../docs/core_catalog/bindings/image.lm2#L9121):**
+  **Call shape [`glTexCoord4sv`](../../docs/core_catalog/bindings/image.lm2#L50565):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4sv(input_v)
@@ -3536,9 +3536,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9dc7c1392f79f69f).
 
-- [`image\gpu\glTexCoord4xOES`](../../docs/core_catalog/bindings/image.lm2#L4260)
+- [`image\gpu\glTexCoord4xOES`](../../docs/core_catalog/bindings/image.lm2#L5853)
 
-  **Call shape [`glTexCoord4xOES`](../../docs/core_catalog/bindings/image.lm2#L4260):**
+  **Call shape [`glTexCoord4xOES`](../../docs/core_catalog/bindings/image.lm2#L5853):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4xOES(input_s input_t input_r input_q)
@@ -3550,9 +3550,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a3046765843728de).
 
-- [`image\gpu\glTexCoord4xvOES`](../../docs/core_catalog/bindings/image.lm2#L8380)
+- [`image\gpu\glTexCoord4xvOES`](../../docs/core_catalog/bindings/image.lm2#L49776)
 
-  **Call shape [`glTexCoord4xvOES`](../../docs/core_catalog/bindings/image.lm2#L8380):**
+  **Call shape [`glTexCoord4xvOES`](../../docs/core_catalog/bindings/image.lm2#L49776):**
 
   ```lm2
   image\gpu\sdl\glTexCoord4xvOES(input_coords)
@@ -3564,9 +3564,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3b42defe9d3af586).
 
-- [`image\gpu\glTexCoordFormatNV`](../../docs/core_catalog/bindings/image.lm2#L24812)
+- [`image\gpu\glTexCoordFormatNV`](../../docs/core_catalog/bindings/image.lm2#L28207)
 
-  **Call shape [`glTexCoordFormatNV`](../../docs/core_catalog/bindings/image.lm2#L24812):**
+  **Call shape [`glTexCoordFormatNV`](../../docs/core_catalog/bindings/image.lm2#L28207):**
 
   ```lm2
   image\gpu\sdl\glTexCoordFormatNV(input_size input_type input_stride)
@@ -3578,9 +3578,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f8fddf68fb03fd0e).
 
-- [`image\gpu\glTexCoordP1ui`](../../docs/core_catalog/bindings/image.lm2#L21083)
+- [`image\gpu\glTexCoordP1ui`](../../docs/core_catalog/bindings/image.lm2#L24252)
 
-  **Call shape [`glTexCoordP1ui`](../../docs/core_catalog/bindings/image.lm2#L21083):**
+  **Call shape [`glTexCoordP1ui`](../../docs/core_catalog/bindings/image.lm2#L24252):**
 
   ```lm2
   image\gpu\sdl\glTexCoordP1ui(input_type input_coords)
@@ -3592,9 +3592,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7c1e059ecefc75dc).
 
-- [`image\gpu\glTexCoordP1uiv`](../../docs/core_catalog/bindings/image.lm2#L23890)
+- [`image\gpu\glTexCoordP1uiv`](../../docs/core_catalog/bindings/image.lm2#L27711)
 
-  **Call shape [`glTexCoordP1uiv`](../../docs/core_catalog/bindings/image.lm2#L23890):**
+  **Call shape [`glTexCoordP1uiv`](../../docs/core_catalog/bindings/image.lm2#L27711):**
 
   ```lm2
   image\gpu\sdl\glTexCoordP1uiv(input_type input_coords)
@@ -3606,9 +3606,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a5e45a445b615665).
 
-- [`image\gpu\glTexCoordP2ui`](../../docs/core_catalog/bindings/image.lm2#L21089)
+- [`image\gpu\glTexCoordP2ui`](../../docs/core_catalog/bindings/image.lm2#L24258)
 
-  **Call shape [`glTexCoordP2ui`](../../docs/core_catalog/bindings/image.lm2#L21089):**
+  **Call shape [`glTexCoordP2ui`](../../docs/core_catalog/bindings/image.lm2#L24258):**
 
   ```lm2
   image\gpu\sdl\glTexCoordP2ui(input_type input_coords)
@@ -3620,9 +3620,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca097969e67209c6).
 
-- [`image\gpu\glTexCoordP2uiv`](../../docs/core_catalog/bindings/image.lm2#L23896)
+- [`image\gpu\glTexCoordP2uiv`](../../docs/core_catalog/bindings/image.lm2#L27717)
 
-  **Call shape [`glTexCoordP2uiv`](../../docs/core_catalog/bindings/image.lm2#L23896):**
+  **Call shape [`glTexCoordP2uiv`](../../docs/core_catalog/bindings/image.lm2#L27717):**
 
   ```lm2
   image\gpu\sdl\glTexCoordP2uiv(input_type input_coords)
@@ -3634,9 +3634,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_71d90f370dc98990).
 
-- [`image\gpu\glTexCoordP3ui`](../../docs/core_catalog/bindings/image.lm2#L21095)
+- [`image\gpu\glTexCoordP3ui`](../../docs/core_catalog/bindings/image.lm2#L24264)
 
-  **Call shape [`glTexCoordP3ui`](../../docs/core_catalog/bindings/image.lm2#L21095):**
+  **Call shape [`glTexCoordP3ui`](../../docs/core_catalog/bindings/image.lm2#L24264):**
 
   ```lm2
   image\gpu\sdl\glTexCoordP3ui(input_type input_coords)
@@ -3648,9 +3648,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_557c28dfc1242d80).
 
-- [`image\gpu\glTexCoordP3uiv`](../../docs/core_catalog/bindings/image.lm2#L23902)
+- [`image\gpu\glTexCoordP3uiv`](../../docs/core_catalog/bindings/image.lm2#L27723)
 
-  **Call shape [`glTexCoordP3uiv`](../../docs/core_catalog/bindings/image.lm2#L23902):**
+  **Call shape [`glTexCoordP3uiv`](../../docs/core_catalog/bindings/image.lm2#L27723):**
 
   ```lm2
   image\gpu\sdl\glTexCoordP3uiv(input_type input_coords)
@@ -3662,9 +3662,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c1d4ba0ef69ece7).
 
-- [`image\gpu\glTexCoordP4ui`](../../docs/core_catalog/bindings/image.lm2#L21101)
+- [`image\gpu\glTexCoordP4ui`](../../docs/core_catalog/bindings/image.lm2#L24270)
 
-  **Call shape [`glTexCoordP4ui`](../../docs/core_catalog/bindings/image.lm2#L21101):**
+  **Call shape [`glTexCoordP4ui`](../../docs/core_catalog/bindings/image.lm2#L24270):**
 
   ```lm2
   image\gpu\sdl\glTexCoordP4ui(input_type input_coords)
@@ -3676,9 +3676,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52d875dafe8dd0d3).
 
-- [`image\gpu\glTexCoordP4uiv`](../../docs/core_catalog/bindings/image.lm2#L23908)
+- [`image\gpu\glTexCoordP4uiv`](../../docs/core_catalog/bindings/image.lm2#L27729)
 
-  **Call shape [`glTexCoordP4uiv`](../../docs/core_catalog/bindings/image.lm2#L23908):**
+  **Call shape [`glTexCoordP4uiv`](../../docs/core_catalog/bindings/image.lm2#L27729):**
 
   ```lm2
   image\gpu\sdl\glTexCoordP4uiv(input_type input_coords)
@@ -3690,9 +3690,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_462a6dd39a7e732c).
 
-- [`image\gpu\glTexCoordPointer`](../../docs/core_catalog/bindings/image.lm2#L24879)
+- [`image\gpu\glTexCoordPointer`](../../docs/core_catalog/bindings/image.lm2#L28338)
 
-  **Call shape [`glTexCoordPointer`](../../docs/core_catalog/bindings/image.lm2#L24879):**
+  **Call shape [`glTexCoordPointer`](../../docs/core_catalog/bindings/image.lm2#L28338):**
 
   ```lm2
   image\gpu\sdl\glTexCoordPointer(input_size input_type input_stride input_ptr)
@@ -3704,9 +3704,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_54f3ac2561559cf1).
 
-- [`image\gpu\glTexCoordPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L24846)
+- [`image\gpu\glTexCoordPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L28241)
 
-  **Call shape [`glTexCoordPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L24846):**
+  **Call shape [`glTexCoordPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L28241):**
 
   ```lm2
   image\gpu\sdl\glTexCoordPointerEXT(input_size input_type input_stride input_count input_pointer)
@@ -3718,9 +3718,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_294568361e48371b).
 
-- [`image\gpu\glTexCoordPointerListIBM`](../../docs/core_catalog/bindings/image.lm2#L24775)
+- [`image\gpu\glTexCoordPointerListIBM`](../../docs/core_catalog/bindings/image.lm2#L28170)
 
-  **Call shape [`glTexCoordPointerListIBM`](../../docs/core_catalog/bindings/image.lm2#L24775):**
+  **Call shape [`glTexCoordPointerListIBM`](../../docs/core_catalog/bindings/image.lm2#L28170):**
 
   ```lm2
   image\gpu\sdl\glTexCoordPointerListIBM(input_size input_type input_stride input_pointer input_ptrstride)
@@ -3732,9 +3732,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2047797bb87904d6).
 
-- [`image\gpu\glTexCoordPointervINTEL`](../../docs/core_catalog/bindings/image.lm2#L24957)
+- [`image\gpu\glTexCoordPointervINTEL`](../../docs/core_catalog/bindings/image.lm2#L28371)
 
-  **Call shape [`glTexCoordPointervINTEL`](../../docs/core_catalog/bindings/image.lm2#L24957):**
+  **Call shape [`glTexCoordPointervINTEL`](../../docs/core_catalog/bindings/image.lm2#L28371):**
 
   ```lm2
   image\gpu\sdl\glTexCoordPointervINTEL(input_size input_type input_pointer)
@@ -3759,9 +3759,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | `mode`, `face` | Blend/scale mode or selected face/texture-environment mode. |
 | `n`, `priorities`, `points` | Texture count and priorities, color/control-point table or texture debug name. |
 
-- [`image\gpu\glMultiTexEnvfEXT`](../../docs/core_catalog/bindings/image.lm2#L12091)
+- [`image\gpu\glMultiTexEnvfEXT`](../../docs/core_catalog/bindings/image.lm2#L13999)
 
-  **Call shape [`glMultiTexEnvfEXT`](../../docs/core_catalog/bindings/image.lm2#L12091):**
+  **Call shape [`glMultiTexEnvfEXT`](../../docs/core_catalog/bindings/image.lm2#L13999):**
 
   ```lm2
   image\gpu\sdl\glMultiTexEnvfEXT(input_texunit input_target input_pname input_param)
@@ -3773,9 +3773,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_693cbc107edb33c6).
 
-- [`image\gpu\glMultiTexEnvfvEXT`](../../docs/core_catalog/bindings/image.lm2#L12574)
+- [`image\gpu\glMultiTexEnvfvEXT`](../../docs/core_catalog/bindings/image.lm2#L14827)
 
-  **Call shape [`glMultiTexEnvfvEXT`](../../docs/core_catalog/bindings/image.lm2#L12574):**
+  **Call shape [`glMultiTexEnvfvEXT`](../../docs/core_catalog/bindings/image.lm2#L14827):**
 
   ```lm2
   image\gpu\sdl\glMultiTexEnvfvEXT(input_texunit input_target input_pname input_params)
@@ -3787,9 +3787,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9f581126dfe74ae3).
 
-- [`image\gpu\glMultiTexEnviEXT`](../../docs/core_catalog/bindings/image.lm2#L12130)
+- [`image\gpu\glMultiTexEnviEXT`](../../docs/core_catalog/bindings/image.lm2#L14038)
 
-  **Call shape [`glMultiTexEnviEXT`](../../docs/core_catalog/bindings/image.lm2#L12130):**
+  **Call shape [`glMultiTexEnviEXT`](../../docs/core_catalog/bindings/image.lm2#L14038):**
 
   ```lm2
   image\gpu\sdl\glMultiTexEnviEXT(input_texunit input_target input_pname input_param)
@@ -3801,9 +3801,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9f871c26c99ae455).
 
-- [`image\gpu\glMultiTexEnvivEXT`](../../docs/core_catalog/bindings/image.lm2#L12613)
+- [`image\gpu\glMultiTexEnvivEXT`](../../docs/core_catalog/bindings/image.lm2#L14866)
 
-  **Call shape [`glMultiTexEnvivEXT`](../../docs/core_catalog/bindings/image.lm2#L12613):**
+  **Call shape [`glMultiTexEnvivEXT`](../../docs/core_catalog/bindings/image.lm2#L14866):**
 
   ```lm2
   image\gpu\sdl\glMultiTexEnvivEXT(input_texunit input_target input_pname input_params)
@@ -3815,9 +3815,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6225074f9acdcb18).
 
-- [`image\gpu\glPrioritizeTextures`](../../docs/core_catalog/bindings/image.lm2#L27437)
+- [`image\gpu\glPrioritizeTextures`](../../docs/core_catalog/bindings/image.lm2#L31487)
 
-  **Call shape [`glPrioritizeTextures`](../../docs/core_catalog/bindings/image.lm2#L27437):**
+  **Call shape [`glPrioritizeTextures`](../../docs/core_catalog/bindings/image.lm2#L31487):**
 
   ```lm2
   image\gpu\sdl\glPrioritizeTextures(input_n input_textures input_priorities)
@@ -3829,9 +3829,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_419a705cf2fa5b2c).
 
-- [`image\gpu\glPrioritizeTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L27424)
+- [`image\gpu\glPrioritizeTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L31473)
 
-  **Call shape [`glPrioritizeTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L27424):**
+  **Call shape [`glPrioritizeTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L31473):**
 
   ```lm2
   image\gpu\sdl\glPrioritizeTexturesEXT(input_n input_textures input_priorities)
@@ -3843,9 +3843,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3737182e00aa17b6).
 
-- [`image\gpu\glPrioritizeTexturesxOES`](../../docs/core_catalog/bindings/image.lm2#L27451)
+- [`image\gpu\glPrioritizeTexturesxOES`](../../docs/core_catalog/bindings/image.lm2#L31501)
 
-  **Call shape [`glPrioritizeTexturesxOES`](../../docs/core_catalog/bindings/image.lm2#L27451):**
+  **Call shape [`glPrioritizeTexturesxOES`](../../docs/core_catalog/bindings/image.lm2#L31501):**
 
   ```lm2
   image\gpu\sdl\glPrioritizeTexturesxOES(input_n input_textures input_priorities)
@@ -3857,9 +3857,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_defd266a66d437c9).
 
-- [`image\gpu\glSharpenTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L20328)
+- [`image\gpu\glSharpenTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L23592)
 
-  **Call shape [`glSharpenTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L20328):**
+  **Call shape [`glSharpenTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L23592):**
 
   ```lm2
   image\gpu\sdl\glSharpenTexFuncSGIS(input_target input_n input_points)
@@ -3871,9 +3871,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c3faef8b2329dec4).
 
-- [`image\gpu\glTexEnvf`](../../docs/core_catalog/bindings/image.lm2#L13106)
+- [`image\gpu\glTexEnvf`](../../docs/core_catalog/bindings/image.lm2#L15084)
 
-  **Call shape [`glTexEnvf`](../../docs/core_catalog/bindings/image.lm2#L13106):**
+  **Call shape [`glTexEnvf`](../../docs/core_catalog/bindings/image.lm2#L15084):**
 
   ```lm2
   image\gpu\sdl\glTexEnvf(input_target input_pname input_param)
@@ -3885,9 +3885,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_63a85b311b951b11).
 
-- [`image\gpu\glTexEnvfv`](../../docs/core_catalog/bindings/image.lm2#L15063)
+- [`image\gpu\glTexEnvfv`](../../docs/core_catalog/bindings/image.lm2#L18457)
 
-  **Call shape [`glTexEnvfv`](../../docs/core_catalog/bindings/image.lm2#L15063):**
+  **Call shape [`glTexEnvfv`](../../docs/core_catalog/bindings/image.lm2#L18457):**
 
   ```lm2
   image\gpu\sdl\glTexEnvfv(input_target input_pname input_params)
@@ -3899,9 +3899,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f1fd513832531a59).
 
-- [`image\gpu\glTexEnvi`](../../docs/core_catalog/bindings/image.lm2#L13259)
+- [`image\gpu\glTexEnvi`](../../docs/core_catalog/bindings/image.lm2#L15269)
 
-  **Call shape [`glTexEnvi`](../../docs/core_catalog/bindings/image.lm2#L13259):**
+  **Call shape [`glTexEnvi`](../../docs/core_catalog/bindings/image.lm2#L15269):**
 
   ```lm2
   image\gpu\sdl\glTexEnvi(input_target input_pname input_param)
@@ -3913,9 +3913,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d9b21bad33feb61).
 
-- [`image\gpu\glTexEnviv`](../../docs/core_catalog/bindings/image.lm2#L15218)
+- [`image\gpu\glTexEnviv`](../../docs/core_catalog/bindings/image.lm2#L18665)
 
-  **Call shape [`glTexEnviv`](../../docs/core_catalog/bindings/image.lm2#L15218):**
+  **Call shape [`glTexEnviv`](../../docs/core_catalog/bindings/image.lm2#L18665):**
 
   ```lm2
   image\gpu\sdl\glTexEnviv(input_target input_pname input_params)
@@ -3927,9 +3927,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9dfbb02deaddcbe8).
 
-- [`image\gpu\glTexEnvxOES`](../../docs/core_catalog/bindings/image.lm2#L13000)
+- [`image\gpu\glTexEnvxOES`](../../docs/core_catalog/bindings/image.lm2#L14965)
 
-  **Call shape [`glTexEnvxOES`](../../docs/core_catalog/bindings/image.lm2#L13000):**
+  **Call shape [`glTexEnvxOES`](../../docs/core_catalog/bindings/image.lm2#L14965):**
 
   ```lm2
   image\gpu\sdl\glTexEnvxOES(input_target input_pname input_param)
@@ -3941,9 +3941,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f4c10751d1472199).
 
-- [`image\gpu\glTexEnvxvOES`](../../docs/core_catalog/bindings/image.lm2#L14909)
+- [`image\gpu\glTexEnvxvOES`](../../docs/core_catalog/bindings/image.lm2#L18274)
 
-  **Call shape [`glTexEnvxvOES`](../../docs/core_catalog/bindings/image.lm2#L14909):**
+  **Call shape [`glTexEnvxvOES`](../../docs/core_catalog/bindings/image.lm2#L18274):**
 
   ```lm2
   image\gpu\sdl\glTexEnvxvOES(input_target input_pname input_params)
@@ -3955,9 +3955,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4fd8b432dd08312e).
 
-- [`image\gpu\glTextureColorMaskSGIS`](../../docs/core_catalog/bindings/image.lm2#L2512)
+- [`image\gpu\glTextureColorMaskSGIS`](../../docs/core_catalog/bindings/image.lm2#L3845)
 
-  **Call shape [`glTextureColorMaskSGIS`](../../docs/core_catalog/bindings/image.lm2#L2512):**
+  **Call shape [`glTextureColorMaskSGIS`](../../docs/core_catalog/bindings/image.lm2#L3845):**
 
   ```lm2
   image\gpu\sdl\glTextureColorMaskSGIS(input_red input_green input_blue input_alpha)
@@ -3969,9 +3969,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c9afd767ce62d8e5).
 
-- [`image\gpu\glTextureLightEXT`](../../docs/core_catalog/bindings/image.lm2#L3646)
+- [`image\gpu\glTextureLightEXT`](../../docs/core_catalog/bindings/image.lm2#L5167)
 
-  **Call shape [`glTextureLightEXT`](../../docs/core_catalog/bindings/image.lm2#L3646):**
+  **Call shape [`glTextureLightEXT`](../../docs/core_catalog/bindings/image.lm2#L5167):**
 
   ```lm2
   image\gpu\sdl\glTextureLightEXT(input_pname)
@@ -3983,9 +3983,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12b1b289fce08536).
 
-- [`image\gpu\glTextureMaterialEXT`](../../docs/core_catalog/bindings/image.lm2#L3293)
+- [`image\gpu\glTextureMaterialEXT`](../../docs/core_catalog/bindings/image.lm2#L4761)
 
-  **Call shape [`glTextureMaterialEXT`](../../docs/core_catalog/bindings/image.lm2#L3293):**
+  **Call shape [`glTextureMaterialEXT`](../../docs/core_catalog/bindings/image.lm2#L4761):**
 
   ```lm2
   image\gpu\sdl\glTextureMaterialEXT(input_face input_mode)
@@ -3997,9 +3997,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d94da8ff031de45).
 
-- [`image\gpu\glTextureNormalEXT`](../../docs/core_catalog/bindings/image.lm2#L3500)
+- [`image\gpu\glTextureNormalEXT`](../../docs/core_catalog/bindings/image.lm2#L5002)
 
-  **Call shape [`glTextureNormalEXT`](../../docs/core_catalog/bindings/image.lm2#L3500):**
+  **Call shape [`glTextureNormalEXT`](../../docs/core_catalog/bindings/image.lm2#L5002):**
 
   ```lm2
   image\gpu\sdl\glTextureNormalEXT(input_mode)
@@ -4023,9 +4023,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | `buffer`, `memory`, `offset`, `size` | Buffer/memory object, byte offset/range length; pointer is an external-memory address. |
 | `level`, `layer`, `xoffset`, `yoffset`, `zoffset`, `width`, `height`, `depth`, `commit` | Sparse-texture region and whether its pages are committed or released. |
 
-- [`image\gpu\glTexAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L21860)
+- [`image\gpu\glTexAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L25044)
 
-  **Call shape [`glTexAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L21860):**
+  **Call shape [`glTexAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L25044):**
 
   ```lm2
   image\gpu\sdl\glTexAttachMemoryNV(input_target input_memory input_offset)
@@ -4037,9 +4037,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e00e40b61d67390).
 
-- [`image\gpu\glTexBuffer`](../../docs/core_catalog/bindings/image.lm2#L14421)
+- [`image\gpu\glTexBuffer`](../../docs/core_catalog/bindings/image.lm2#L16636)
 
-  **Call shape [`glTexBuffer`](../../docs/core_catalog/bindings/image.lm2#L14421):**
+  **Call shape [`glTexBuffer`](../../docs/core_catalog/bindings/image.lm2#L16636):**
 
   ```lm2
   image\gpu\sdl\glTexBuffer(input_target input_internalformat input_buffer)
@@ -4051,9 +4051,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae6da99d240e383e).
 
-- [`image\gpu\glTexBufferARB`](../../docs/core_catalog/bindings/image.lm2#L14428)
+- [`image\gpu\glTexBufferARB`](../../docs/core_catalog/bindings/image.lm2#L16644)
 
-  **Call shape [`glTexBufferARB`](../../docs/core_catalog/bindings/image.lm2#L14428):**
+  **Call shape [`glTexBufferARB`](../../docs/core_catalog/bindings/image.lm2#L16644):**
 
   ```lm2
   image\gpu\sdl\glTexBufferARB(input_target input_internalformat input_buffer)
@@ -4065,9 +4065,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_99be46fab6a9f73f).
 
-- [`image\gpu\glTexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L14435)
+- [`image\gpu\glTexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L16652)
 
-  **Call shape [`glTexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L14435):**
+  **Call shape [`glTexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L16652):**
 
   ```lm2
   image\gpu\sdl\glTexBufferEXT(input_target input_internalformat input_buffer)
@@ -4079,9 +4079,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bbcf3fcd52458039).
 
-- [`image\gpu\glTexBufferOES`](../../docs/core_catalog/bindings/image.lm2#L14448)
+- [`image\gpu\glTexBufferOES`](../../docs/core_catalog/bindings/image.lm2#L16666)
 
-  **Call shape [`glTexBufferOES`](../../docs/core_catalog/bindings/image.lm2#L14448):**
+  **Call shape [`glTexBufferOES`](../../docs/core_catalog/bindings/image.lm2#L16666):**
 
   ```lm2
   image\gpu\sdl\glTexBufferOES(input_target input_internalformat input_buffer)
@@ -4093,9 +4093,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2464cf8570a31a38).
 
-- [`image\gpu\glTexBufferRange`](../../docs/core_catalog/bindings/image.lm2#L14797)
+- [`image\gpu\glTexBufferRange`](../../docs/core_catalog/bindings/image.lm2#L16994)
 
-  **Call shape [`glTexBufferRange`](../../docs/core_catalog/bindings/image.lm2#L14797):**
+  **Call shape [`glTexBufferRange`](../../docs/core_catalog/bindings/image.lm2#L16994):**
 
   ```lm2
   image\gpu\sdl\glTexBufferRange(input_target input_internalformat input_buffer input_offset input_size)
@@ -4107,9 +4107,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_83d8327f0b6f2f38).
 
-- [`image\gpu\glTexBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L14771)
+- [`image\gpu\glTexBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L17012)
 
-  **Call shape [`glTexBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L14771):**
+  **Call shape [`glTexBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L17012):**
 
   ```lm2
   image\gpu\sdl\glTexBufferRangeEXT(input_target input_internalformat input_buffer input_offset input_size)
@@ -4121,9 +4121,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3230678b8f666c59).
 
-- [`image\gpu\glTexBufferRangeOES`](../../docs/core_catalog/bindings/image.lm2#L14780)
+- [`image\gpu\glTexBufferRangeOES`](../../docs/core_catalog/bindings/image.lm2#L17022)
 
-  **Call shape [`glTexBufferRangeOES`](../../docs/core_catalog/bindings/image.lm2#L14780):**
+  **Call shape [`glTexBufferRangeOES`](../../docs/core_catalog/bindings/image.lm2#L17022):**
 
   ```lm2
   image\gpu\sdl\glTexBufferRangeOES(input_target input_internalformat input_buffer input_offset input_size)
@@ -4135,9 +4135,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e67d38843023f644).
 
-- [`image\gpu\glTexPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L18174)
+- [`image\gpu\glTexPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L20850)
 
-  **Call shape [`glTexPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L18174):**
+  **Call shape [`glTexPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L20850):**
 
   ```lm2
   image\gpu\sdl\glTexPageCommitmentARB(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_commit)
@@ -4149,9 +4149,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6890ea4727e780fc).
 
-- [`image\gpu\glTexPageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L18149)
+- [`image\gpu\glTexPageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L20875)
 
-  **Call shape [`glTexPageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L18149):**
+  **Call shape [`glTexPageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L20875):**
 
   ```lm2
   image\gpu\sdl\glTexPageCommitmentEXT(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_commit)
@@ -4163,9 +4163,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49f8d142de4b5cde).
 
-- [`image\gpu\glTexPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L17965)
+- [`image\gpu\glTexPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L20747)
 
-  **Call shape [`glTexPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L17965):**
+  **Call shape [`glTexPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L20747):**
 
   ```lm2
   image\gpu\sdl\glTexPageCommitmentMemNV(input_target input_layer input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_memory input_offset input_commit)
@@ -4177,9 +4177,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6e9a56e84e3d284d).
 
-- [`image\gpu\glTextureAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L39585)
+- [`image\gpu\glTextureAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L43940)
 
-  **Call shape [`glTextureAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L39585):**
+  **Call shape [`glTextureAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L43940):**
 
   ```lm2
   image\gpu\sdl\glTextureAttachMemoryNV(input_texture input_memory input_offset)
@@ -4191,9 +4191,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1a08cae8686404cd).
 
-- [`image\gpu\glTextureBuffer`](../../docs/core_catalog/bindings/image.lm2#L30911)
+- [`image\gpu\glTextureBuffer`](../../docs/core_catalog/bindings/image.lm2#L34692)
 
-  **Call shape [`glTextureBuffer`](../../docs/core_catalog/bindings/image.lm2#L30911):**
+  **Call shape [`glTextureBuffer`](../../docs/core_catalog/bindings/image.lm2#L34692):**
 
   ```lm2
   image\gpu\sdl\glTextureBuffer(input_texture input_internalformat input_buffer)
@@ -4205,9 +4205,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a352a1e41192642).
 
-- [`image\gpu\glTextureBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L29334)
+- [`image\gpu\glTextureBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L33094)
 
-  **Call shape [`glTextureBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L29334):**
+  **Call shape [`glTextureBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L33094):**
 
   ```lm2
   image\gpu\sdl\glTextureBufferEXT(input_texture input_target input_internalformat input_buffer)
@@ -4219,9 +4219,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cb605ad52aaeabd2).
 
-- [`image\gpu\glTextureBufferRange`](../../docs/core_catalog/bindings/image.lm2#L31170)
+- [`image\gpu\glTextureBufferRange`](../../docs/core_catalog/bindings/image.lm2#L34954)
 
-  **Call shape [`glTextureBufferRange`](../../docs/core_catalog/bindings/image.lm2#L31170):**
+  **Call shape [`glTextureBufferRange`](../../docs/core_catalog/bindings/image.lm2#L34954):**
 
   ```lm2
   image\gpu\sdl\glTextureBufferRange(input_texture input_internalformat input_buffer input_offset input_size)
@@ -4233,9 +4233,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1456d801956b84ac).
 
-- [`image\gpu\glTextureBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L29401)
+- [`image\gpu\glTextureBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L33161)
 
-  **Call shape [`glTextureBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L29401):**
+  **Call shape [`glTextureBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L33161):**
 
   ```lm2
   image\gpu\sdl\glTextureBufferRangeEXT(input_texture input_target input_internalformat input_buffer input_offset input_size)
@@ -4247,9 +4247,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_489bab85539d7e00).
 
-- [`image\gpu\glTexturePageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L34737)
+- [`image\gpu\glTexturePageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L38740)
 
-  **Call shape [`glTexturePageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L34737):**
+  **Call shape [`glTexturePageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L38740):**
 
   ```lm2
   image\gpu\sdl\glTexturePageCommitmentEXT(input_texture input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_commit)
@@ -4261,9 +4261,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_19ed3d408d666f76).
 
-- [`image\gpu\glTexturePageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L34549)
+- [`image\gpu\glTexturePageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L38669)
 
-  **Call shape [`glTexturePageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L34549):**
+  **Call shape [`glTexturePageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L38669):**
 
   ```lm2
   image\gpu\sdl\glTexturePageCommitmentMemNV(input_texture input_layer input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_memory input_offset input_commit)
@@ -4286,9 +4286,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | `output` | GL_RGBA16F output texture with one texel per search block. R/G receives X/Y displacement in pixels. |
 | `mask` | GL_R8UI texture matching output dimensions. Zero skips the corresponding block; a nonzero texel enables it. |
 
-- [`image\gpu\glTexEstimateMotionQCOM`](../../docs/core_catalog/bindings/image.lm2#L7356)
+- [`image\gpu\glTexEstimateMotionQCOM`](../../docs/core_catalog/bindings/image.lm2#L9325)
 
-  **Call shape [`glTexEstimateMotionQCOM`](../../docs/core_catalog/bindings/image.lm2#L7356):**
+  **Call shape [`glTexEstimateMotionQCOM`](../../docs/core_catalog/bindings/image.lm2#L9325):**
 
   ```lm2
   image\gpu\sdl\glTexEstimateMotionQCOM(input_ref input_target input_output)
@@ -4300,9 +4300,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49592a9b0a733a34).
 
-- [`image\gpu\glTexEstimateMotionRegionsQCOM`](../../docs/core_catalog/bindings/image.lm2#L7343)
+- [`image\gpu\glTexEstimateMotionRegionsQCOM`](../../docs/core_catalog/bindings/image.lm2#L9312)
 
-  **Call shape [`glTexEstimateMotionRegionsQCOM`](../../docs/core_catalog/bindings/image.lm2#L7343):**
+  **Call shape [`glTexEstimateMotionRegionsQCOM`](../../docs/core_catalog/bindings/image.lm2#L9312):**
 
   ```lm2
   image\gpu\sdl\glTexEstimateMotionRegionsQCOM(input_ref input_target input_output input_mask)
@@ -4323,11 +4323,11 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | --- | --- |
 | `u`, `v` | Two texture coordinates of the current vertex. The texture-matrix selection method takes no arguments. |
 
-- [`image\gpu\sgl_t2f`](../../docs/core_catalog/bindings/image.lm2#L52565)
+- [`image\gpu\sgl_t2f`](../../docs/core_catalog/bindings/image.lm2#L57376)
 
   these functions only set the internal 'current texcoord / color / point size' (valid inside or outside begin/end)
 
-  **Call shape [`sgl_t2f`](../../docs/core_catalog/bindings/image.lm2#L52565):**
+  **Call shape [`sgl_t2f`](../../docs/core_catalog/bindings/image.lm2#L57376):**
 
   ```lm2
   image\gpu\sokol\sgl_t2f(input_u input_v)

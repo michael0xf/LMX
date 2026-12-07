@@ -12,16 +12,16 @@ Prepare generator state and an initial value for a reproducible sequence. Each s
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L325) | Authenticated encryption, hashing and secure-memory utilities. |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L442) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
-| Sobol | [Help](../../docs/core_catalog/bindings/base_sobol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L2897) | Sobol sequence generation and integer helpers under the collection namespace. |
-| xoshiro / xoroshiro | [Help](../../docs/core_catalog/bindings/base_xoshiro.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L3121) | Caller-owned pseudorandom state with deterministic stepping and jump operations. |
-| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L190) | Strings, memory and portable standard-library operations. |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L225) | Memory, strings, containers, files and system services. |
-| PCG | [Help](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L592) | PCG provides reproducible state-based generators and explicit output permutations; deterministic test inputs do not depend on a clock or global seed. |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L475) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L612) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| Sobol | [Help](../../docs/core_catalog/bindings/base_sobol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L3227) | Sobol sequence generation and integer helpers under the collection namespace. |
+| xoshiro / xoroshiro | [Help](../../docs/core_catalog/bindings/base_xoshiro.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L3454) | Caller-owned pseudorandom state with deterministic stepping and jump operations. |
+| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L280) | Strings, memory and portable standard-library operations. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L315) | Memory, strings, containers, files and system services. |
+| PCG | [Help](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L782) | PCG provides reproducible state-based generators and explicit output permutations; deterministic test inputs do not depend on a clock or global seed. |
 | Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L13) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L147) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L2802) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L207) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/random.lm2#L3102) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="adapter-examples"></a>
 ## Adapter examples in LMX
@@ -59,11 +59,11 @@ HighestBitExample:
 | `initstate`, `seed` | Initial state data; equal seeds and stream parameters reproduce the sequence. |
 | `initseq`, `seq` | PCG stream selector for forms supporting separate streams. |
 
-- [`random\srand`](../../docs/core_catalog/bindings/random.lm2#L2822)
+- [`random\srand`](../../docs/core_catalog/bindings/random.lm2#L3152)
 
   Seeds the pseudo-random number generator.
 
-  **Call shape [`SDL_srand`](../../docs/core_catalog/bindings/random.lm2#L2822):**
+  **Call shape [`SDL_srand`](../../docs/core_catalog/bindings/random.lm2#L3152):**
 
   ```lm2
   random\sdl\srand(input_seed)
@@ -75,11 +75,11 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67a88708949a8190).
 
-- [`random\gb\random_init`](../../docs/core_catalog/bindings/random.lm2#L307)
+- [`random\gb\random_init`](../../docs/core_catalog/bindings/random.lm2#L437)
 
   Generates from numerous sources to produce a decent pseudo-random seed
 
-  **Call shape [`gb_random_init`](../../docs/core_catalog/bindings/random.lm2#L307):**
+  **Call shape [`gb_random_init`](../../docs/core_catalog/bindings/random.lm2#L437):**
 
   ```lm2
   random\gb\random_init(input_r)
@@ -91,9 +91,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f6763c5bd52734f8).
 
-- [`random\lmx_ea_srand`](../../docs/core_catalog/bindings/random.lm2#L216)
+- [`random\lmx_ea_srand`](../../docs/core_catalog/bindings/random.lm2#L306)
 
-  **Call shape [`lmx_ea_srand`](../../docs/core_catalog/bindings/random.lm2#L216):**
+  **Call shape [`lmx_ea_srand`](../../docs/core_catalog/bindings/random.lm2#L306):**
 
   ```lm2
   random\ea_libc\lmx_ea_srand(input_seed)
@@ -105,11 +105,11 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_477788641df03cf1).
 
-- [`random\lmx_rng_seed`](../../docs/core_catalog/bindings/random.lm2#L3142)
+- [`random\lmx_rng_seed`](../../docs/core_catalog/bindings/random.lm2#L3485)
 
   Seed before first use; SplitMix64 expands any 64-bit seed to a valid state.
 
-  **Call shape [`lmx_rng_seed`](../../docs/core_catalog/bindings/random.lm2#L3142):**
+  **Call shape [`lmx_rng_seed`](../../docs/core_catalog/bindings/random.lm2#L3485):**
 
   ```lm2
   random\xoshiro\lmx_rng_seed(input_rng input_seed)
@@ -121,9 +121,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_xoshiro.md#method-capi_57e95fda36331ea3).
 
-- [`random\pcg32_srandom`](../../docs/core_catalog/bindings/random.lm2#L1393)
+- [`random\pcg32_srandom`](../../docs/core_catalog/bindings/random.lm2#L2672)
 
-  **Call shape [`pcg32_srandom`](../../docs/core_catalog/bindings/random.lm2#L1393):**
+  **Call shape [`pcg32_srandom`](../../docs/core_catalog/bindings/random.lm2#L2672):**
 
   ```lm2
   random\pcg_c\pcg32_srandom(input_seed input_seq)
@@ -135,9 +135,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_5971cc980d84298c).
 
-- [`random\pcg64_srandom`](../../docs/core_catalog/bindings/random.lm2#L1210)
+- [`random\pcg64_srandom`](../../docs/core_catalog/bindings/random.lm2#L1788)
 
-  **Call shape [`pcg64_srandom`](../../docs/core_catalog/bindings/random.lm2#L1210):**
+  **Call shape [`pcg64_srandom`](../../docs/core_catalog/bindings/random.lm2#L1788):**
 
   ```lm2
   random\pcg_c\pcg64_srandom(input_seed input_seq)
@@ -149,9 +149,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_f92079e77ad6691a).
 
-- [`random\pcg_mcg_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1538)
+- [`random\pcg_mcg_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L854)
 
-  **Call shape [`pcg_mcg_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1538):**
+  **Call shape [`pcg_mcg_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L854):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_srandom_r(input_rng input_initstate)
@@ -163,9 +163,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_485f42077a7dbeab).
 
-- [`random\pcg_mcg_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1678)
+- [`random\pcg_mcg_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L994)
 
-  **Call shape [`pcg_mcg_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1678):**
+  **Call shape [`pcg_mcg_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L994):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_srandom_r(input_rng input_initstate)
@@ -177,9 +177,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_fb07d877f4d21bae).
 
-- [`random\pcg_mcg_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1860)
+- [`random\pcg_mcg_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1176)
 
-  **Call shape [`pcg_mcg_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1860):**
+  **Call shape [`pcg_mcg_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1176):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_srandom_r(input_rng input_initstate)
@@ -191,9 +191,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_ddf27cf90bccb526).
 
-- [`random\pcg_mcg_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2012)
+- [`random\pcg_mcg_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1328)
 
-  **Call shape [`pcg_mcg_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2012):**
+  **Call shape [`pcg_mcg_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1328):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_srandom_r(input_rng input_initstate)
@@ -205,9 +205,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_a5e7d24f6efa6373).
 
-- [`random\pcg_mcg_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2068)
+- [`random\pcg_mcg_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1384)
 
-  **Call shape [`pcg_mcg_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2068):**
+  **Call shape [`pcg_mcg_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1384):**
 
   ```lm2
   random\pcg_c\pcg_mcg_8_srandom_r(input_rng input_initstate)
@@ -219,9 +219,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_a56651c32f65409a).
 
-- [`random\pcg_oneseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1544)
+- [`random\pcg_oneseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L860)
 
-  **Call shape [`pcg_oneseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1544):**
+  **Call shape [`pcg_oneseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L860):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_srandom_r(input_rng input_initstate)
@@ -233,9 +233,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_ee8ebedc76a2be7b).
 
-- [`random\pcg_oneseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1684)
+- [`random\pcg_oneseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1000)
 
-  **Call shape [`pcg_oneseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1684):**
+  **Call shape [`pcg_oneseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1000):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_srandom_r(input_rng input_initstate)
@@ -247,9 +247,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_75e3764763cf19fa).
 
-- [`random\pcg_oneseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1866)
+- [`random\pcg_oneseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1182)
 
-  **Call shape [`pcg_oneseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1866):**
+  **Call shape [`pcg_oneseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1182):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_srandom_r(input_rng input_initstate)
@@ -261,9 +261,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_6399f7e6ea7875bd).
 
-- [`random\pcg_oneseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2018)
+- [`random\pcg_oneseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1334)
 
-  **Call shape [`pcg_oneseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2018):**
+  **Call shape [`pcg_oneseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1334):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_srandom_r(input_rng input_initstate)
@@ -275,11 +275,11 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_e769c4bdb43fd285).
 
-- [`random\pcg_oneseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2076)
+- [`random\pcg_oneseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1392)
 
   Functions to seed the RNG state, one version for each size and each style. Unlike the step functions, regular users can and should call these functions.
 
-  **Call shape [`pcg_oneseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2076):**
+  **Call shape [`pcg_oneseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1392):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_8_srandom_r(input_rng input_initstate)
@@ -291,9 +291,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_93920cefc66320a8).
 
-- [`random\pcg_setseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2153)
+- [`random\pcg_setseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1439)
 
-  **Call shape [`pcg_setseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2153):**
+  **Call shape [`pcg_setseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1439):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_srandom_r(input_rng input_initstate input_initseq)
@@ -305,9 +305,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_4345d1718715cb60).
 
-- [`random\pcg_setseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2166)
+- [`random\pcg_setseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1504)
 
-  **Call shape [`pcg_setseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2166):**
+  **Call shape [`pcg_setseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1504):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_srandom_r(input_rng input_initstate input_initseq)
@@ -319,9 +319,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_9666adc5c84cba8f).
 
-- [`random\pcg_setseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2271)
+- [`random\pcg_setseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1587)
 
-  **Call shape [`pcg_setseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2271):**
+  **Call shape [`pcg_setseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1587):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_srandom_r(input_rng input_initstate input_initseq)
@@ -333,9 +333,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_f18e28abf138b9db).
 
-- [`random\pcg_setseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2342)
+- [`random\pcg_setseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1658)
 
-  **Call shape [`pcg_setseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2342):**
+  **Call shape [`pcg_setseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1658):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_srandom_r(input_rng input_initstate input_initseq)
@@ -347,9 +347,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_46c6b8f65765acb1).
 
-- [`random\pcg_setseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2377)
+- [`random\pcg_setseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1693)
 
-  **Call shape [`pcg_setseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2377):**
+  **Call shape [`pcg_setseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1693):**
 
   ```lm2
   random\pcg_c\pcg_setseq_8_srandom_r(input_rng input_initstate input_initseq)
@@ -361,9 +361,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_d93c106b0cf1558c).
 
-- [`random\pcg_unique_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1550)
+- [`random\pcg_unique_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L866)
 
-  **Call shape [`pcg_unique_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1550):**
+  **Call shape [`pcg_unique_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L866):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_srandom_r(input_rng input_initstate)
@@ -375,9 +375,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_7f19bad2b739a529).
 
-- [`random\pcg_unique_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1690)
+- [`random\pcg_unique_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1006)
 
-  **Call shape [`pcg_unique_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1690):**
+  **Call shape [`pcg_unique_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1006):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_srandom_r(input_rng input_initstate)
@@ -389,9 +389,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_73398861602c3366).
 
-- [`random\pcg_unique_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1872)
+- [`random\pcg_unique_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1188)
 
-  **Call shape [`pcg_unique_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1872):**
+  **Call shape [`pcg_unique_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1188):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_srandom_r(input_rng input_initstate)
@@ -403,9 +403,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_2f9e73c4eb0ba821).
 
-- [`random\pcg_unique_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2024)
+- [`random\pcg_unique_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1340)
 
-  **Call shape [`pcg_unique_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2024):**
+  **Call shape [`pcg_unique_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1340):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_srandom_r(input_rng input_initstate)
@@ -417,9 +417,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_2701047ef2719977).
 
-- [`random\pcg_unique_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2082)
+- [`random\pcg_unique_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1398)
 
-  **Call shape [`pcg_unique_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2082):**
+  **Call shape [`pcg_unique_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1398):**
 
   ```lm2
   random\pcg_c\pcg_unique_8_srandom_r(input_rng input_initstate)
@@ -444,13 +444,13 @@ HighestBitExample:
 | `n` | In `SDL_rand`/`SDL_rand_r`, exclusive upper bound: result is from 0 to n−1. |
 | `uuid`, `buffer`, `uuid_str` | UUID to generate/parse, output text buffer or input UUID string. |
 
-- [`random\rand`](../../docs/core_catalog/bindings/random.lm2#L2812)
+- [`random\rand`](../../docs/core_catalog/bindings/random.lm2#L3122)
 
   Generate a pseudo-random number less than n for positive n
 
   **Result:** a random value in the range of [0 .. n-1].
 
-  **Call shape [`SDL_rand`](../../docs/core_catalog/bindings/random.lm2#L2812):**
+  **Call shape [`SDL_rand`](../../docs/core_catalog/bindings/random.lm2#L3122):**
 
   ```lm2
   random\sdl\rand(input_n)
@@ -462,13 +462,13 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76264f2094f6e424).
 
-- [`random\rand_bits`](../../docs/core_catalog/bindings/random.lm2#L2847)
+- [`random\rand_bits`](../../docs/core_catalog/bindings/random.lm2#L3177)
 
   Generate 32 pseudo-random bits.
 
   **Result:** a random value in the range of [0-SDL_MAX_UINT32].
 
-  **Call shape [`SDL_rand_bits`](../../docs/core_catalog/bindings/random.lm2#L2847):**
+  **Call shape [`SDL_rand_bits`](../../docs/core_catalog/bindings/random.lm2#L3177):**
 
   ```lm2
   random\sdl\rand_bits()
@@ -480,13 +480,13 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d0eed45122ffbd8a).
 
-- [`random\rand_bits_r`](../../docs/core_catalog/bindings/random.lm2#L2869)
+- [`random\rand_bits_r`](../../docs/core_catalog/bindings/random.lm2#L3199)
 
   Generate 32 pseudo-random bits.
 
   **Result:** a random value in the range of [0-SDL_MAX_UINT32].
 
-  **Call shape [`SDL_rand_bits_r`](../../docs/core_catalog/bindings/random.lm2#L2869):**
+  **Call shape [`SDL_rand_bits_r`](../../docs/core_catalog/bindings/random.lm2#L3199):**
 
   ```lm2
   random\sdl\rand_bits_r(input_state)
@@ -498,13 +498,13 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8fb16c0c8b340b66).
 
-- [`random\rand_r`](../../docs/core_catalog/bindings/random.lm2#L2836)
+- [`random\rand_r`](../../docs/core_catalog/bindings/random.lm2#L3166)
 
   Generate a pseudo-random number less than n for positive n
 
   **Result:** a random value in the range of [0 .. n-1].
 
-  **Call shape [`SDL_rand_r`](../../docs/core_catalog/bindings/random.lm2#L2836):**
+  **Call shape [`SDL_rand_r`](../../docs/core_catalog/bindings/random.lm2#L3166):**
 
   ```lm2
   random\sdl\rand_r(input_state input_n)
@@ -516,11 +516,11 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_544f262ba894999e).
 
-- [`random\uuid_format`](../../docs/core_catalog/bindings/random.lm2#L171)
+- [`random\uuid_format`](../../docs/core_catalog/bindings/random.lm2#L261)
 
   Format a UUID into a string, following the standard format
 
-  **Call shape [`apr_uuid_format`](../../docs/core_catalog/bindings/random.lm2#L171):**
+  **Call shape [`apr_uuid_format`](../../docs/core_catalog/bindings/random.lm2#L261):**
 
   ```lm2
   random\apr_util\uuid_format(input_buffer input_uuid)
@@ -532,11 +532,11 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_fbe994e41d96a8ff).
 
-- [`random\uuid_get`](../../docs/core_catalog/bindings/random.lm2#L181)
+- [`random\uuid_get`](../../docs/core_catalog/bindings/random.lm2#L271)
 
   Generate and return a (new) UUID
 
-  **Call shape [`apr_uuid_get`](../../docs/core_catalog/bindings/random.lm2#L181):**
+  **Call shape [`apr_uuid_get`](../../docs/core_catalog/bindings/random.lm2#L271):**
 
   ```lm2
   random\apr_util\uuid_get(input_uuid)
@@ -548,11 +548,11 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_87c7ce6e046291dd).
 
-- [`random\uuid_parse`](../../docs/core_catalog/bindings/random.lm2#L158)
+- [`random\uuid_parse`](../../docs/core_catalog/bindings/random.lm2#L248)
 
   Parse a standard-format string into a UUID
 
-  **Call shape [`apr_uuid_parse`](../../docs/core_catalog/bindings/random.lm2#L158):**
+  **Call shape [`apr_uuid_parse`](../../docs/core_catalog/bindings/random.lm2#L248):**
 
   ```lm2
   random\apr_util\uuid_parse(input_uuid input_uuid_str)
@@ -564,9 +564,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_34b97f96923644e7).
 
-- [`random\random_gen_isize`](../../docs/core_catalog/bindings/random.lm2#L275)
+- [`random\random_gen_isize`](../../docs/core_catalog/bindings/random.lm2#L405)
 
-  **Call shape [`gb_random_gen_isize`](../../docs/core_catalog/bindings/random.lm2#L275):**
+  **Call shape [`gb_random_gen_isize`](../../docs/core_catalog/bindings/random.lm2#L405):**
 
   ```lm2
   random\gb\random_gen_isize(input_r)
@@ -578,9 +578,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_bb1d9da401702747).
 
-- [`random\random_gen_u32`](../../docs/core_catalog/bindings/random.lm2#L284)
+- [`random\random_gen_u32`](../../docs/core_catalog/bindings/random.lm2#L414)
 
-  **Call shape [`gb_random_gen_u32`](../../docs/core_catalog/bindings/random.lm2#L284):**
+  **Call shape [`gb_random_gen_u32`](../../docs/core_catalog/bindings/random.lm2#L414):**
 
   ```lm2
   random\gb\random_gen_u32(input_r)
@@ -592,9 +592,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1540cbcf7135fecc).
 
-- [`random\random_gen_u32_unique`](../../docs/core_catalog/bindings/random.lm2#L289)
+- [`random\random_gen_u32_unique`](../../docs/core_catalog/bindings/random.lm2#L419)
 
-  **Call shape [`gb_random_gen_u32_unique`](../../docs/core_catalog/bindings/random.lm2#L289):**
+  **Call shape [`gb_random_gen_u32_unique`](../../docs/core_catalog/bindings/random.lm2#L419):**
 
   ```lm2
   random\gb\random_gen_u32_unique(input_r)
@@ -606,9 +606,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_dabe801b69efbeef).
 
-- [`random\random_gen_u64`](../../docs/core_catalog/bindings/random.lm2#L298)
+- [`random\random_gen_u64`](../../docs/core_catalog/bindings/random.lm2#L428)
 
-  **Call shape [`gb_random_gen_u64`](../../docs/core_catalog/bindings/random.lm2#L298):**
+  **Call shape [`gb_random_gen_u64`](../../docs/core_catalog/bindings/random.lm2#L428):**
 
   ```lm2
   random\gb\random_gen_u64(input_r)
@@ -620,9 +620,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_078870cb0b0e5d2a).
 
-- [`random\lmx_ea_rand`](../../docs/core_catalog/bindings/random.lm2#L207)
+- [`random\lmx_ea_rand`](../../docs/core_catalog/bindings/random.lm2#L287)
 
-  **Call shape [`lmx_ea_rand`](../../docs/core_catalog/bindings/random.lm2#L207):**
+  **Call shape [`lmx_ea_rand`](../../docs/core_catalog/bindings/random.lm2#L287):**
 
   ```lm2
   random\ea_libc\lmx_ea_rand()
@@ -634,9 +634,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_8a0f7e5dfb168d21).
 
-- [`random\lmx_ea_rand_r`](../../docs/core_catalog/bindings/random.lm2#L198)
+- [`random\lmx_ea_rand_r`](../../docs/core_catalog/bindings/random.lm2#L297)
 
-  **Call shape [`lmx_ea_rand_r`](../../docs/core_catalog/bindings/random.lm2#L198):**
+  **Call shape [`lmx_ea_rand_r`](../../docs/core_catalog/bindings/random.lm2#L297):**
 
   ```lm2
   random\ea_libc\lmx_ea_rand_r(input_state)
@@ -648,9 +648,9 @@ HighestBitExample:
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_7f214dd7071225bf).
 
-- [`random\lmx_rng_next`](../../docs/core_catalog/bindings/random.lm2#L3165)
+- [`random\lmx_rng_next`](../../docs/core_catalog/bindings/random.lm2#L3525)
 
-  **Call shape [`lmx_rng_next`](../../docs/core_catalog/bindings/random.lm2#L3165):**
+  **Call shape [`lmx_rng_next`](../../docs/core_catalog/bindings/random.lm2#L3525):**
 
   ```lm2
   random\xoshiro\lmx_rng_next(input_rng)
@@ -672,8 +672,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.lmx_rng: rng
-        return: c.uint64_t
+        @random\xoshiro\lmx_rng: rng
+        return: uint64_t
         run:
             return: random\lmx_rng_next(rng)
 ```
@@ -690,7 +690,7 @@ Conditions of this example:
 
 The check expects the native result: `11520`.
 
-[LMX example](../../docs/core_catalog/bindings/base_xoshiro.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/base_xoshiro.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/base_xoshiro.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/base_xoshiro.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -699,9 +699,9 @@ Test execution status: `NOT_RUN`.
 
 There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or 64-bit value from the shared generator and advance its state.
 
-- [`random\pcg32_random`](../../docs/core_catalog/bindings/random.lm2#L2447)
+- [`random\pcg32_random`](../../docs/core_catalog/bindings/random.lm2#L1751)
 
-  **Call shape [`pcg32_random`](../../docs/core_catalog/bindings/random.lm2#L2447):**
+  **Call shape [`pcg32_random`](../../docs/core_catalog/bindings/random.lm2#L1751):**
 
   ```lm2
   random\pcg_c\pcg32_random()
@@ -713,9 +713,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_6cacf3f78955b313).
 
-- [`random\pcg64_random`](../../docs/core_catalog/bindings/random.lm2#L2455)
+- [`random\pcg64_random`](../../docs/core_catalog/bindings/random.lm2#L1759)
 
-  **Call shape [`pcg64_random`](../../docs/core_catalog/bindings/random.lm2#L2455):**
+  **Call shape [`pcg64_random`](../../docs/core_catalog/bindings/random.lm2#L1759):**
 
   ```lm2
   random\pcg_c\pcg64_random()
@@ -732,9 +732,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 **Arguments:** `rng` — Selected PCG variant’s state; the call returns the next number and updates the state. State/output widths are indicated by the method name.
 
-- [`random\pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L624)
+- [`random\pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1875)
 
-  **Call shape [`pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L624):**
+  **Call shape [`pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1875):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_rxs_m_64_random_r(input_rng)
@@ -746,9 +746,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_77d9402eeed530c2).
 
-- [`random\pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L629)
+- [`random\pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1880)
 
-  **Call shape [`pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L629):**
+  **Call shape [`pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1880):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_xsh_rr_64_random_r(input_rng)
@@ -760,9 +760,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_0aa19787a855ab51).
 
-- [`random\pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L634)
+- [`random\pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1885)
 
-  **Call shape [`pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L634):**
+  **Call shape [`pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1885):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_xsh_rs_64_random_r(input_rng)
@@ -774,9 +774,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_2d7001d0e0bceea0).
 
-- [`random\pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L639)
+- [`random\pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1890)
 
-  **Call shape [`pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L639):**
+  **Call shape [`pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1890):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_xsl_rr_64_random_r(input_rng)
@@ -788,9 +788,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_0898f8b101e7f21f).
 
-- [`random\pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L721)
+- [`random\pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1972)
 
-  **Call shape [`pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L721):**
+  **Call shape [`pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1972):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
@@ -802,9 +802,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_4a0d30f716c037cc).
 
-- [`random\pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L726)
+- [`random\pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1977)
 
-  **Call shape [`pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L726):**
+  **Call shape [`pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1977):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_xsh_rr_8_random_r(input_rng)
@@ -816,9 +816,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_abea6e4544cb03d8).
 
-- [`random\pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L731)
+- [`random\pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1982)
 
-  **Call shape [`pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L731):**
+  **Call shape [`pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1982):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_xsh_rs_8_random_r(input_rng)
@@ -830,9 +830,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_533d0776b7e6f1a2).
 
-- [`random\pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L792)
+- [`random\pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2043)
 
-  **Call shape [`pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L792):**
+  **Call shape [`pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2043):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_rxs_m_16_random_r(input_rng)
@@ -844,9 +844,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_0ca0c5a6a34aeb81).
 
-- [`random\pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L797)
+- [`random\pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2048)
 
-  **Call shape [`pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L797):**
+  **Call shape [`pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2048):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_xsh_rr_16_random_r(input_rng)
@@ -858,9 +858,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_277c72e356ecdca0).
 
-- [`random\pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L802)
+- [`random\pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2053)
 
-  **Call shape [`pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L802):**
+  **Call shape [`pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2053):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_xsh_rs_16_random_r(input_rng)
@@ -872,9 +872,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_8e0a5d2e735bb2ae).
 
-- [`random\pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L874)
+- [`random\pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2125)
 
-  **Call shape [`pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L874):**
+  **Call shape [`pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2125):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_rxs_m_32_random_r(input_rng)
@@ -886,9 +886,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_4eabf1e7d5578f80).
 
-- [`random\pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L879)
+- [`random\pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2130)
 
-  **Call shape [`pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L879):**
+  **Call shape [`pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2130):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_xsh_rr_32_random_r(input_rng)
@@ -900,9 +900,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_0af115dece32ab23).
 
-- [`random\pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L884)
+- [`random\pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2135)
 
-  **Call shape [`pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L884):**
+  **Call shape [`pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2135):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_xsh_rs_32_random_r(input_rng)
@@ -914,9 +914,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_c16a08d7e41b3471).
 
-- [`random\pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L889)
+- [`random\pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2140)
 
-  **Call shape [`pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L889):**
+  **Call shape [`pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2140):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_xsl_rr_32_random_r(input_rng)
@@ -933,9 +933,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 **Arguments:** `rng` — Selected PCG variant’s state; the call returns the next number and updates the state. State/output widths are indicated by the method name.
 
-- [`random\pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L644)
+- [`random\pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1895)
 
-  **Call shape [`pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L644):**
+  **Call shape [`pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1895):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_rxs_m_64_random_r(input_rng)
@@ -947,9 +947,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_f2900f5154f6f48d).
 
-- [`random\pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L600)
+- [`random\pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1851)
 
-  **Call shape [`pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L600):**
+  **Call shape [`pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1851):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(input_rng)
@@ -961,9 +961,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_9e567e940e19edf3).
 
-- [`random\pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L649)
+- [`random\pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1900)
 
-  **Call shape [`pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L649):**
+  **Call shape [`pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1900):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(input_rng)
@@ -975,9 +975,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_b6bec9dc7cf062b1).
 
-- [`random\pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L654)
+- [`random\pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1905)
 
-  **Call shape [`pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L654):**
+  **Call shape [`pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1905):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(input_rng)
@@ -989,9 +989,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_2fb1a8894ec065ae).
 
-- [`random\pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L659)
+- [`random\pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1910)
 
-  **Call shape [`pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L659):**
+  **Call shape [`pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1910):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(input_rng)
@@ -1003,9 +1003,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_fde3e0f255b24e15).
 
-- [`random\pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L605)
+- [`random\pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1856)
 
-  **Call shape [`pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L605):**
+  **Call shape [`pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1856):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(input_rng)
@@ -1017,11 +1017,11 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_de869eca00a8218c).
 
-- [`random\pcg_oneseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L737)
+- [`random\pcg_oneseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1988)
 
   Generation functions for RXS M
 
-  **Call shape [`pcg_oneseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L737):**
+  **Call shape [`pcg_oneseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1988):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
@@ -1033,9 +1033,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_501cd816b56f49a3).
 
-- [`random\pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L707)
+- [`random\pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1958)
 
-  **Call shape [`pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L707):**
+  **Call shape [`pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1958):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(input_rng)
@@ -1047,11 +1047,11 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_69c1e0ffad3a33d4).
 
-- [`random\pcg_oneseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L743)
+- [`random\pcg_oneseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1994)
 
   Generation functions for XSH RR
 
-  **Call shape [`pcg_oneseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L743):**
+  **Call shape [`pcg_oneseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1994):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(input_rng)
@@ -1063,11 +1063,11 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_2c3feb7e0607a66a).
 
-- [`random\pcg_oneseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L749)
+- [`random\pcg_oneseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2000)
 
   Generation functions for XSH RS
 
-  **Call shape [`pcg_oneseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L749):**
+  **Call shape [`pcg_oneseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2000):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(input_rng)
@@ -1079,9 +1079,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_fd3bdc617da22ae2).
 
-- [`random\pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L807)
+- [`random\pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2058)
 
-  **Call shape [`pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L807):**
+  **Call shape [`pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2058):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_rxs_m_16_random_r(input_rng)
@@ -1093,9 +1093,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_bde30eabd2d27980).
 
-- [`random\pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L841)
+- [`random\pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2092)
 
-  **Call shape [`pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L841):**
+  **Call shape [`pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2092):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(input_rng)
@@ -1107,9 +1107,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_71be1db371407af7).
 
-- [`random\pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L812)
+- [`random\pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2063)
 
-  **Call shape [`pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L812):**
+  **Call shape [`pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2063):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(input_rng)
@@ -1121,9 +1121,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_ecbe551e0259cbd6).
 
-- [`random\pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L817)
+- [`random\pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2068)
 
-  **Call shape [`pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L817):**
+  **Call shape [`pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2068):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(input_rng)
@@ -1135,9 +1135,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_764b87aac1d83311).
 
-- [`random\pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L894)
+- [`random\pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2145)
 
-  **Call shape [`pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L894):**
+  **Call shape [`pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2145):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_rxs_m_32_random_r(input_rng)
@@ -1149,9 +1149,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_9847527ac1a0e84e).
 
-- [`random\pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L939)
+- [`random\pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2190)
 
-  **Call shape [`pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L939):**
+  **Call shape [`pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2190):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(input_rng)
@@ -1163,9 +1163,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_ea996d9a1817be5d).
 
-- [`random\pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L899)
+- [`random\pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2150)
 
-  **Call shape [`pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L899):**
+  **Call shape [`pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2150):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(input_rng)
@@ -1177,9 +1177,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_a77e639a6f13317a).
 
-- [`random\pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L904)
+- [`random\pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2155)
 
-  **Call shape [`pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L904):**
+  **Call shape [`pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2155):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(input_rng)
@@ -1191,11 +1191,11 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_0da45422c6fc092c).
 
-- [`random\pcg_oneseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L910)
+- [`random\pcg_oneseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2161)
 
   Generation functions for XSL RR (only defined for "large" types)
 
-  **Call shape [`pcg_oneseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L910):**
+  **Call shape [`pcg_oneseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2161):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(input_rng)
@@ -1207,11 +1207,11 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_0f87796dc209ed7c).
 
-- [`random\pcg_oneseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L945)
+- [`random\pcg_oneseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2196)
 
   Generation functions for XSL RR RR (only defined for "large" types)
 
-  **Call shape [`pcg_oneseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L945):**
+  **Call shape [`pcg_oneseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2196):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(input_rng)
@@ -1223,11 +1223,11 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_77a2737c374e2d80).
 
-- [`random\pcg_oneseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L985)
+- [`random\pcg_oneseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2236)
 
   Generation functions for RXS M XS (no MCG versions because they don't make sense when you want to use the entire state)
 
-  **Call shape [`pcg_oneseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L985):**
+  **Call shape [`pcg_oneseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2236):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(input_rng)
@@ -1244,9 +1244,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 **Arguments:** `rng` — Selected PCG variant’s state; the call returns the next number and updates the state. State/output widths are indicated by the method name.
 
-- [`random\pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1029)
+- [`random\pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2280)
 
-  **Call shape [`pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1029):**
+  **Call shape [`pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2280):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_rxs_m_64_random_r(input_rng)
@@ -1258,9 +1258,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_1e3ad047327b06f9).
 
-- [`random\pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1015)
+- [`random\pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L2266)
 
-  **Call shape [`pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1015):**
+  **Call shape [`pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L2266):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(input_rng)
@@ -1272,9 +1272,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_d6593826ea017c60).
 
-- [`random\pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1034)
+- [`random\pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2285)
 
-  **Call shape [`pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1034):**
+  **Call shape [`pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2285):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsh_rr_64_random_r(input_rng)
@@ -1286,9 +1286,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_d9da785e03a8d3d0).
 
-- [`random\pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1039)
+- [`random\pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2290)
 
-  **Call shape [`pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1039):**
+  **Call shape [`pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2290):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsh_rs_64_random_r(input_rng)
@@ -1300,9 +1300,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_7bb626169480575f).
 
-- [`random\pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1044)
+- [`random\pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2295)
 
-  **Call shape [`pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1044):**
+  **Call shape [`pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2295):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsl_rr_64_random_r(input_rng)
@@ -1314,9 +1314,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_c7a03c1ec5b081a6).
 
-- [`random\pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1020)
+- [`random\pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L2271)
 
-  **Call shape [`pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1020):**
+  **Call shape [`pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L2271):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(input_rng)
@@ -1328,9 +1328,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_1ce9daa6b8d090b5).
 
-- [`random\pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1071)
+- [`random\pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2322)
 
-  **Call shape [`pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1071):**
+  **Call shape [`pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2322):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
@@ -1342,9 +1342,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_db8d67e833c630e5).
 
-- [`random\pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1062)
+- [`random\pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2313)
 
-  **Call shape [`pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1062):**
+  **Call shape [`pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2313):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(input_rng)
@@ -1356,9 +1356,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_9917aa21848abd92).
 
-- [`random\pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1076)
+- [`random\pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2327)
 
-  **Call shape [`pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1076):**
+  **Call shape [`pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2327):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_xsh_rr_8_random_r(input_rng)
@@ -1370,9 +1370,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_36c6e3955e48cd84).
 
-- [`random\pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1081)
+- [`random\pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2332)
 
-  **Call shape [`pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1081):**
+  **Call shape [`pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2332):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_xsh_rs_8_random_r(input_rng)
@@ -1384,9 +1384,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_828aa695ecd56059).
 
-- [`random\pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1099)
+- [`random\pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2350)
 
-  **Call shape [`pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1099):**
+  **Call shape [`pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2350):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_rxs_m_16_random_r(input_rng)
@@ -1398,9 +1398,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_1aae5abebec41f39).
 
-- [`random\pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1118)
+- [`random\pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2369)
 
-  **Call shape [`pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1118):**
+  **Call shape [`pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2369):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(input_rng)
@@ -1412,9 +1412,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_f8b5b23420d6496a).
 
-- [`random\pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1104)
+- [`random\pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2355)
 
-  **Call shape [`pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1104):**
+  **Call shape [`pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2355):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_xsh_rr_16_random_r(input_rng)
@@ -1426,9 +1426,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_be263e99412a18e7).
 
-- [`random\pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1109)
+- [`random\pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2360)
 
-  **Call shape [`pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1109):**
+  **Call shape [`pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2360):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_xsh_rs_16_random_r(input_rng)
@@ -1440,9 +1440,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_9758ef78d9119c61).
 
-- [`random\pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1136)
+- [`random\pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2387)
 
-  **Call shape [`pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1136):**
+  **Call shape [`pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2387):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_rxs_m_32_random_r(input_rng)
@@ -1454,9 +1454,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_1e892625cefd4c06).
 
-- [`random\pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1160)
+- [`random\pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2411)
 
-  **Call shape [`pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1160):**
+  **Call shape [`pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2411):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(input_rng)
@@ -1468,9 +1468,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_0f124a7d240347c6).
 
-- [`random\pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1141)
+- [`random\pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2392)
 
-  **Call shape [`pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1141):**
+  **Call shape [`pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2392):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(input_rng)
@@ -1482,9 +1482,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_7f3ece29f5af3379).
 
-- [`random\pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1146)
+- [`random\pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2397)
 
-  **Call shape [`pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1146):**
+  **Call shape [`pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2397):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsh_rs_32_random_r(input_rng)
@@ -1496,9 +1496,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_42ab6e6f1c355ff0).
 
-- [`random\pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1151)
+- [`random\pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2402)
 
-  **Call shape [`pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1151):**
+  **Call shape [`pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2402):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsl_rr_32_random_r(input_rng)
@@ -1510,9 +1510,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_29ca632a6853e939).
 
-- [`random\pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1165)
+- [`random\pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2416)
 
-  **Call shape [`pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1165):**
+  **Call shape [`pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2416):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(input_rng)
@@ -1524,9 +1524,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_598626ceda32126a).
 
-- [`random\pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1183)
+- [`random\pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2434)
 
-  **Call shape [`pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1183):**
+  **Call shape [`pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2434):**
 
   ```lm2
   random\pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(input_rng)
@@ -1543,9 +1543,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
 **Arguments:** `rng` — Selected PCG variant’s state; the call returns the next number and updates the state. State/output widths are indicated by the method name.
 
-- [`random\pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L664)
+- [`random\pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1915)
 
-  **Call shape [`pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L664):**
+  **Call shape [`pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1915):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_rxs_m_64_random_r(input_rng)
@@ -1557,9 +1557,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_ace26f722be6be78).
 
-- [`random\pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L610)
+- [`random\pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1861)
 
-  **Call shape [`pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L610):**
+  **Call shape [`pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1861):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(input_rng)
@@ -1571,9 +1571,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_687725c376c067dd).
 
-- [`random\pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L669)
+- [`random\pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1920)
 
-  **Call shape [`pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L669):**
+  **Call shape [`pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1920):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsh_rr_64_random_r(input_rng)
@@ -1585,9 +1585,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_a2a3164ab737df18).
 
-- [`random\pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L674)
+- [`random\pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1925)
 
-  **Call shape [`pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L674):**
+  **Call shape [`pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1925):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsh_rs_64_random_r(input_rng)
@@ -1599,9 +1599,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_343d22021f071ed6).
 
-- [`random\pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L679)
+- [`random\pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1930)
 
-  **Call shape [`pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L679):**
+  **Call shape [`pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1930):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsl_rr_64_random_r(input_rng)
@@ -1613,9 +1613,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_21f5ebf28e82bc49).
 
-- [`random\pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L615)
+- [`random\pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1866)
 
-  **Call shape [`pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L615):**
+  **Call shape [`pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1866):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(input_rng)
@@ -1627,9 +1627,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_41b45c27e0f3708b).
 
-- [`random\pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L754)
+- [`random\pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2005)
 
-  **Call shape [`pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L754):**
+  **Call shape [`pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2005):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
@@ -1641,9 +1641,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_0fb0e028e13e6874).
 
-- [`random\pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L712)
+- [`random\pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1963)
 
-  **Call shape [`pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L712):**
+  **Call shape [`pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1963):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(input_rng)
@@ -1655,9 +1655,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_7fd1b4c759f962f3).
 
-- [`random\pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L759)
+- [`random\pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2010)
 
-  **Call shape [`pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L759):**
+  **Call shape [`pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2010):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_xsh_rr_8_random_r(input_rng)
@@ -1669,9 +1669,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_41925012425037b2).
 
-- [`random\pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L764)
+- [`random\pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2015)
 
-  **Call shape [`pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L764):**
+  **Call shape [`pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2015):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_xsh_rs_8_random_r(input_rng)
@@ -1683,9 +1683,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_b253331a369dae01).
 
-- [`random\pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L822)
+- [`random\pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2073)
 
-  **Call shape [`pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L822):**
+  **Call shape [`pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2073):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_rxs_m_16_random_r(input_rng)
@@ -1697,9 +1697,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_5ffe36aabe0f37a9).
 
-- [`random\pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L846)
+- [`random\pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2097)
 
-  **Call shape [`pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L846):**
+  **Call shape [`pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2097):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(input_rng)
@@ -1711,9 +1711,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_200e15fa28cc0978).
 
-- [`random\pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L827)
+- [`random\pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2078)
 
-  **Call shape [`pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L827):**
+  **Call shape [`pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2078):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_xsh_rr_16_random_r(input_rng)
@@ -1725,9 +1725,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_c754f0c1421617b6).
 
-- [`random\pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L832)
+- [`random\pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2083)
 
-  **Call shape [`pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L832):**
+  **Call shape [`pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2083):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_xsh_rs_16_random_r(input_rng)
@@ -1739,9 +1739,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_0003c362653ff32c).
 
-- [`random\pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L915)
+- [`random\pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2166)
 
-  **Call shape [`pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L915):**
+  **Call shape [`pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2166):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_rxs_m_32_random_r(input_rng)
@@ -1753,9 +1753,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_a0e836d96266bb17).
 
-- [`random\pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L950)
+- [`random\pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2201)
 
-  **Call shape [`pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L950):**
+  **Call shape [`pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2201):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(input_rng)
@@ -1767,9 +1767,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_2ed62443c2af5792).
 
-- [`random\pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L920)
+- [`random\pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2171)
 
-  **Call shape [`pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L920):**
+  **Call shape [`pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2171):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsh_rr_32_random_r(input_rng)
@@ -1781,9 +1781,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_f6085746025dfd64).
 
-- [`random\pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L925)
+- [`random\pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2176)
 
-  **Call shape [`pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L925):**
+  **Call shape [`pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2176):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsh_rs_32_random_r(input_rng)
@@ -1795,9 +1795,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_dfb0c29775d6ec81).
 
-- [`random\pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L930)
+- [`random\pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2181)
 
-  **Call shape [`pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L930):**
+  **Call shape [`pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2181):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsl_rr_32_random_r(input_rng)
@@ -1809,9 +1809,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_492c61ae407faf76).
 
-- [`random\pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L955)
+- [`random\pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2206)
 
-  **Call shape [`pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L955):**
+  **Call shape [`pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2206):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(input_rng)
@@ -1837,13 +1837,13 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 | `r`, `rng`, `state` | Mutable generator state; no-argument forms use shared state. |
 | `lower_inc`, `higher_inc` | Lower and upper `gb_random_range_*` bounds. Uniform/SDL_randf forms return a number in [0, 1). |
 
-- [`random\randf`](../../docs/core_catalog/bindings/random.lm2#L2857)
+- [`random\randf`](../../docs/core_catalog/bindings/random.lm2#L3187)
 
   Generate a uniform pseudo-random floating point number less than 1.0
 
   **Result:** a random value in the range of [0.0, 1.0).
 
-  **Call shape [`SDL_randf`](../../docs/core_catalog/bindings/random.lm2#L2857):**
+  **Call shape [`SDL_randf`](../../docs/core_catalog/bindings/random.lm2#L3187):**
 
   ```lm2
   random\sdl\randf()
@@ -1855,13 +1855,13 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fa146755d939bb57).
 
-- [`random\randf_r`](../../docs/core_catalog/bindings/random.lm2#L2880)
+- [`random\randf_r`](../../docs/core_catalog/bindings/random.lm2#L3210)
 
   Generate a uniform pseudo-random floating point number less than 1.0
 
   **Result:** a random value in the range of [0.0, 1.0).
 
-  **Call shape [`SDL_randf_r`](../../docs/core_catalog/bindings/random.lm2#L2880):**
+  **Call shape [`SDL_randf_r`](../../docs/core_catalog/bindings/random.lm2#L3210):**
 
   ```lm2
   random\sdl\randf_r(input_state)
@@ -1873,11 +1873,11 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7795d9c5525cde1).
 
-- [`random\c99_gsl_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3176)
+- [`random\c99_gsl_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3510)
 
   Enabled by default in the complete mathematical target. This uses the current permissive implementations selected instead of GPL Cubature.
 
-  **Call shape [`c99_gsl_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3176):**
+  **Call shape [`c99_gsl_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3510):**
 
   ```lm2
   random\xoshiro\c99_gsl_rng_uniform(input_rng)
@@ -1889,9 +1889,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_xoshiro.md#method-capi_f2f92e1e72142ad3).
 
-- [`random\random_range_f64`](../../docs/core_catalog/bindings/random.lm2#L237)
+- [`random\random_range_f64`](../../docs/core_catalog/bindings/random.lm2#L367)
 
-  **Call shape [`gb_random_range_f64`](../../docs/core_catalog/bindings/random.lm2#L237):**
+  **Call shape [`gb_random_range_f64`](../../docs/core_catalog/bindings/random.lm2#L367):**
 
   ```lm2
   random\gb\random_range_f64(input_r input_lower_inc input_higher_inc)
@@ -1903,9 +1903,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ccf0940d17054247).
 
-- [`random\random_range_i64`](../../docs/core_catalog/bindings/random.lm2#L251)
+- [`random\random_range_i64`](../../docs/core_catalog/bindings/random.lm2#L381)
 
-  **Call shape [`gb_random_range_i64`](../../docs/core_catalog/bindings/random.lm2#L251):**
+  **Call shape [`gb_random_range_i64`](../../docs/core_catalog/bindings/random.lm2#L381):**
 
   ```lm2
   random\gb\random_range_i64(input_r input_lower_inc input_higher_inc)
@@ -1917,9 +1917,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_278c8e3b0a9f02d2).
 
-- [`random\random_range_isize`](../../docs/core_catalog/bindings/random.lm2#L265)
+- [`random\random_range_isize`](../../docs/core_catalog/bindings/random.lm2#L395)
 
-  **Call shape [`gb_random_range_isize`](../../docs/core_catalog/bindings/random.lm2#L265):**
+  **Call shape [`gb_random_range_isize`](../../docs/core_catalog/bindings/random.lm2#L395):**
 
   ```lm2
   random\gb\random_range_isize(input_r input_lower_inc input_higher_inc)
@@ -1931,11 +1931,11 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_532176c5187f581a).
 
-- [`random\lmx_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3182)
+- [`random\lmx_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3516)
 
   Uniform dyadic double in [0, 1), using the high 53 bits.
 
-  **Call shape [`lmx_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3182):**
+  **Call shape [`lmx_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3516):**
 
   ```lm2
   random\xoshiro\lmx_rng_uniform(input_rng)
@@ -1952,9 +1952,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
 **Arguments:** `bound` — Positive upper bound: result lies in [0, bound). Uses the shared PCG state.
 
-- [`random\pcg32_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1321)
+- [`random\pcg32_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L2600)
 
-  **Call shape [`pcg32_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1321):**
+  **Call shape [`pcg32_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L2600):**
 
   ```lm2
   random\pcg_c\pcg32_boundedrand(input_bound)
@@ -1966,9 +1966,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_e504df620dea81e7).
 
-- [`random\pcg64_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1375)
+- [`random\pcg64_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L2654)
 
-  **Call shape [`pcg64_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1375):**
+  **Call shape [`pcg64_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L2654):**
 
   ```lm2
   random\pcg_c\pcg64_boundedrand(input_bound)
@@ -1988,9 +1988,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 | `rng` | Mutable state of the selected PCG generator. |
 | `bound` | Positive exclusive upper bound for the result in [0, bound). |
 
-- [`random\pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1562)
+- [`random\pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L878)
 
-  **Call shape [`pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1562):**
+  **Call shape [`pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L878):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(input_rng input_bound)
@@ -2002,9 +2002,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_4e620ae50ec0a2a3).
 
-- [`random\pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1568)
+- [`random\pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L884)
 
-  **Call shape [`pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1568):**
+  **Call shape [`pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L884):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
@@ -2016,9 +2016,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_e011c8c5d78fca7c).
 
-- [`random\pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1574)
+- [`random\pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L890)
 
-  **Call shape [`pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1574):**
+  **Call shape [`pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L890):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
@@ -2030,9 +2030,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_481a05759909255e).
 
-- [`random\pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1580)
+- [`random\pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L896)
 
-  **Call shape [`pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1580):**
+  **Call shape [`pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L896):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
@@ -2044,9 +2044,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_a09850d8391e1f73).
 
-- [`random\pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1702)
+- [`random\pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1018)
 
-  **Call shape [`pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1702):**
+  **Call shape [`pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1018):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
@@ -2058,9 +2058,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_384b5e895951fe18).
 
-- [`random\pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1708)
+- [`random\pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1024)
 
-  **Call shape [`pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1708):**
+  **Call shape [`pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1024):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
@@ -2072,9 +2072,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_58a5d7e9a6f8b73b).
 
-- [`random\pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1714)
+- [`random\pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1030)
 
-  **Call shape [`pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1714):**
+  **Call shape [`pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1030):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
@@ -2086,9 +2086,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_1253f0c848c86fef).
 
-- [`random\pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1762)
+- [`random\pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1078)
 
-  **Call shape [`pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1762):**
+  **Call shape [`pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1078):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(input_rng input_bound)
@@ -2100,9 +2100,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_c2232d81c13ec2d6).
 
-- [`random\pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1768)
+- [`random\pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1084)
 
-  **Call shape [`pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1768):**
+  **Call shape [`pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1084):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
@@ -2114,9 +2114,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_f2a5d2e6d270736a).
 
-- [`random\pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1774)
+- [`random\pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1090)
 
-  **Call shape [`pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1774):**
+  **Call shape [`pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1090):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
@@ -2128,9 +2128,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_87bc803d70e66f80).
 
-- [`random\pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1884)
+- [`random\pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1200)
 
-  **Call shape [`pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1884):**
+  **Call shape [`pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1200):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(input_rng input_bound)
@@ -2142,9 +2142,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_bb976145bbab438d).
 
-- [`random\pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1890)
+- [`random\pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1206)
 
-  **Call shape [`pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1890):**
+  **Call shape [`pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1206):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
@@ -2156,9 +2156,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_71d47cccf9a07b6f).
 
-- [`random\pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1896)
+- [`random\pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1212)
 
-  **Call shape [`pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1896):**
+  **Call shape [`pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1212):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
@@ -2170,9 +2170,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_f11aa83b64a612f3).
 
-- [`random\pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1902)
+- [`random\pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1218)
 
-  **Call shape [`pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1902):**
+  **Call shape [`pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1218):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
@@ -2192,9 +2192,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 | `rng` | Mutable state of the selected PCG generator. |
 | `bound` | Positive exclusive upper bound for the result in [0, bound). |
 
-- [`random\pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1586)
+- [`random\pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L902)
 
-  **Call shape [`pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1586):**
+  **Call shape [`pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L902):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
@@ -2206,9 +2206,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_4b06a58d11c610b5).
 
-- [`random\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1488)
+- [`random\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L804)
 
-  **Call shape [`pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1488):**
+  **Call shape [`pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L804):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
@@ -2220,9 +2220,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_d1e139d4cafa5abb).
 
-- [`random\pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1592)
+- [`random\pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L908)
 
-  **Call shape [`pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1592):**
+  **Call shape [`pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L908):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
@@ -2234,9 +2234,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_41828eb97a01a35d).
 
-- [`random\pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1598)
+- [`random\pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L914)
 
-  **Call shape [`pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1598):**
+  **Call shape [`pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L914):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
@@ -2248,9 +2248,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_9e4a0170375de54b).
 
-- [`random\pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1604)
+- [`random\pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L920)
 
-  **Call shape [`pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1604):**
+  **Call shape [`pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L920):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
@@ -2262,9 +2262,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_39f119b0afdb77f5).
 
-- [`random\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1494)
+- [`random\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L810)
 
-  **Call shape [`pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1494):**
+  **Call shape [`pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L810):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
@@ -2276,9 +2276,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_f3ca2055211e8cd1).
 
-- [`random\pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1720)
+- [`random\pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1036)
 
-  **Call shape [`pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1720):**
+  **Call shape [`pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1036):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
@@ -2290,9 +2290,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_97bfb1fd1d0e92c1).
 
-- [`random\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1640)
+- [`random\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L956)
 
-  **Call shape [`pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1640):**
+  **Call shape [`pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L956):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
@@ -2304,9 +2304,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_98df24e0a4a0672a).
 
-- [`random\pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1726)
+- [`random\pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1042)
 
-  **Call shape [`pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1726):**
+  **Call shape [`pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1042):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
@@ -2318,9 +2318,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_4edc5709be983b83).
 
-- [`random\pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1732)
+- [`random\pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1048)
 
-  **Call shape [`pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1732):**
+  **Call shape [`pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1048):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
@@ -2332,9 +2332,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_34f7bac947f1ce0b).
 
-- [`random\pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1780)
+- [`random\pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1096)
 
-  **Call shape [`pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1780):**
+  **Call shape [`pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1096):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
@@ -2346,9 +2346,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_caf983b07d91275e).
 
-- [`random\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1822)
+- [`random\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1138)
 
-  **Call shape [`pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1822):**
+  **Call shape [`pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1138):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
@@ -2360,9 +2360,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_06cb0d49ee1593be).
 
-- [`random\pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1786)
+- [`random\pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1102)
 
-  **Call shape [`pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1786):**
+  **Call shape [`pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1102):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
@@ -2374,9 +2374,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_1ddc73ea577e45cc).
 
-- [`random\pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1792)
+- [`random\pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1108)
 
-  **Call shape [`pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1792):**
+  **Call shape [`pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1108):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
@@ -2388,9 +2388,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_3f367bcec7a5febd).
 
-- [`random\pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1908)
+- [`random\pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1224)
 
-  **Call shape [`pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1908):**
+  **Call shape [`pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1224):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
@@ -2402,9 +2402,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_94c4431a0cbfb22a).
 
-- [`random\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1962)
+- [`random\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1278)
 
-  **Call shape [`pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1962):**
+  **Call shape [`pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1278):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
@@ -2416,9 +2416,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_976f47f7cd46e142).
 
-- [`random\pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1914)
+- [`random\pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1230)
 
-  **Call shape [`pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1914):**
+  **Call shape [`pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1230):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
@@ -2430,9 +2430,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_a02c6db75b7a7d7d).
 
-- [`random\pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1920)
+- [`random\pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1236)
 
-  **Call shape [`pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1920):**
+  **Call shape [`pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1236):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
@@ -2444,9 +2444,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_cdb85f61eb9afb9b).
 
-- [`random\pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1926)
+- [`random\pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1242)
 
-  **Call shape [`pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1926):**
+  **Call shape [`pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1242):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
@@ -2458,9 +2458,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_8f02453f3820eabd).
 
-- [`random\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1968)
+- [`random\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1284)
 
-  **Call shape [`pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1968):**
+  **Call shape [`pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1284):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
@@ -2472,9 +2472,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_90e6cf3d9c7d4335).
 
-- [`random\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2036)
+- [`random\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1352)
 
-  **Call shape [`pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2036):**
+  **Call shape [`pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1352):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
@@ -2494,9 +2494,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 | `rng` | Mutable state of the selected PCG generator. |
 | `bound` | Positive exclusive upper bound for the result in [0, bound). |
 
-- [`random\pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2122)
+- [`random\pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1451)
 
-  **Call shape [`pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2122):**
+  **Call shape [`pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1451):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
@@ -2508,9 +2508,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_1074f7f1a48f2ea6).
 
-- [`random\pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2094)
+- [`random\pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1410)
 
-  **Call shape [`pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2094):**
+  **Call shape [`pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1410):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
@@ -2522,9 +2522,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_36fe166bf0766b61).
 
-- [`random\pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2128)
+- [`random\pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1457)
 
-  **Call shape [`pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2128):**
+  **Call shape [`pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1457):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
@@ -2536,9 +2536,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_44af70dac4e90a67).
 
-- [`random\pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2134)
+- [`random\pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1463)
 
-  **Call shape [`pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2134):**
+  **Call shape [`pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1463):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
@@ -2550,9 +2550,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_7310bb1a8058bac8).
 
-- [`random\pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2140)
+- [`random\pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1469)
 
-  **Call shape [`pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2140):**
+  **Call shape [`pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1469):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
@@ -2564,9 +2564,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_c58a2a71bd63f583).
 
-- [`random\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2100)
+- [`random\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1416)
 
-  **Call shape [`pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2100):**
+  **Call shape [`pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1416):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
@@ -2578,9 +2578,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_a7f1ebc8b6bea40a).
 
-- [`random\pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2200)
+- [`random\pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1516)
 
-  **Call shape [`pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2200):**
+  **Call shape [`pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1516):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
@@ -2592,9 +2592,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_0f74905c382ddc8b).
 
-- [`random\pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2178)
+- [`random\pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1481)
 
-  **Call shape [`pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2178):**
+  **Call shape [`pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1481):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
@@ -2606,9 +2606,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_3cc90009c1248fae).
 
-- [`random\pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2206)
+- [`random\pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1522)
 
-  **Call shape [`pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2206):**
+  **Call shape [`pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1522):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
@@ -2620,9 +2620,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_d8c302c078c50d78).
 
-- [`random\pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2212)
+- [`random\pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1528)
 
-  **Call shape [`pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2212):**
+  **Call shape [`pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1528):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
@@ -2634,9 +2634,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_1115b67dc4f4daf6).
 
-- [`random\pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2224)
+- [`random\pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1540)
 
-  **Call shape [`pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2224):**
+  **Call shape [`pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1540):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
@@ -2648,9 +2648,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_0977ea334dbdc8bf).
 
-- [`random\pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2248)
+- [`random\pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1564)
 
-  **Call shape [`pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2248):**
+  **Call shape [`pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1564):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
@@ -2662,9 +2662,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_e60e5e0bff393dff).
 
-- [`random\pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2230)
+- [`random\pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1546)
 
-  **Call shape [`pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2230):**
+  **Call shape [`pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1546):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
@@ -2676,9 +2676,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_c5525100d130cb68).
 
-- [`random\pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2236)
+- [`random\pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1552)
 
-  **Call shape [`pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2236):**
+  **Call shape [`pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1552):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
@@ -2690,9 +2690,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_c515d2fbd2c59c89).
 
-- [`random\pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2283)
+- [`random\pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1599)
 
-  **Call shape [`pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2283):**
+  **Call shape [`pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1599):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
@@ -2704,9 +2704,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_de7fbee6a5ef8cb0).
 
-- [`random\pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2313)
+- [`random\pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1629)
 
-  **Call shape [`pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2313):**
+  **Call shape [`pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1629):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
@@ -2718,9 +2718,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_7f160badbf351733).
 
-- [`random\pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2289)
+- [`random\pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1605)
 
-  **Call shape [`pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2289):**
+  **Call shape [`pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1605):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
@@ -2732,9 +2732,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_f0d444d7d4a762b2).
 
-- [`random\pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2295)
+- [`random\pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1611)
 
-  **Call shape [`pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2295):**
+  **Call shape [`pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1611):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
@@ -2746,9 +2746,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_9ecd49ff11f185a4).
 
-- [`random\pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2301)
+- [`random\pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1617)
 
-  **Call shape [`pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2301):**
+  **Call shape [`pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1617):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
@@ -2760,9 +2760,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_1187d13081d675ec).
 
-- [`random\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2319)
+- [`random\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1635)
 
-  **Call shape [`pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2319):**
+  **Call shape [`pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1635):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
@@ -2774,9 +2774,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_6522081f0390abed).
 
-- [`random\pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2354)
+- [`random\pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1670)
 
-  **Call shape [`pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2354):**
+  **Call shape [`pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1670):**
 
   ```lm2
   random\pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
@@ -2796,9 +2796,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 | `rng` | Mutable state of the selected PCG generator. |
 | `bound` | Positive exclusive upper bound for the result in [0, bound). |
 
-- [`random\pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1610)
+- [`random\pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L926)
 
-  **Call shape [`pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1610):**
+  **Call shape [`pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L926):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(input_rng input_bound)
@@ -2810,9 +2810,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_b3926941df6583a1).
 
-- [`random\pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1500)
+- [`random\pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L816)
 
-  **Call shape [`pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1500):**
+  **Call shape [`pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L816):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
@@ -2824,9 +2824,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_b1749c95b267bf05).
 
-- [`random\pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1616)
+- [`random\pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L932)
 
-  **Call shape [`pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1616):**
+  **Call shape [`pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L932):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
@@ -2838,9 +2838,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_48953b1ad160dd24).
 
-- [`random\pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1622)
+- [`random\pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L938)
 
-  **Call shape [`pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1622):**
+  **Call shape [`pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L938):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
@@ -2852,9 +2852,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_07f0d0750f8328ef).
 
-- [`random\pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1628)
+- [`random\pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L944)
 
-  **Call shape [`pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1628):**
+  **Call shape [`pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L944):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
@@ -2866,9 +2866,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_e125e4e3b8c89c8c).
 
-- [`random\pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1506)
+- [`random\pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L822)
 
-  **Call shape [`pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1506):**
+  **Call shape [`pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L822):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
@@ -2880,9 +2880,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_4a766cefb7bebd84).
 
-- [`random\pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1738)
+- [`random\pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1054)
 
-  **Call shape [`pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1738):**
+  **Call shape [`pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1054):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
@@ -2894,9 +2894,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_1e5d955c16e22d2a).
 
-- [`random\pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1646)
+- [`random\pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L962)
 
-  **Call shape [`pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1646):**
+  **Call shape [`pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L962):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
@@ -2908,9 +2908,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_5aa23bf7b163f1ea).
 
-- [`random\pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1744)
+- [`random\pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1060)
 
-  **Call shape [`pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1744):**
+  **Call shape [`pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1060):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
@@ -2922,9 +2922,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_606957d4d1bf22b4).
 
-- [`random\pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1750)
+- [`random\pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1066)
 
-  **Call shape [`pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1750):**
+  **Call shape [`pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1066):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
@@ -2936,9 +2936,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_4231db207c6da996).
 
-- [`random\pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1798)
+- [`random\pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1114)
 
-  **Call shape [`pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1798):**
+  **Call shape [`pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1114):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(input_rng input_bound)
@@ -2950,9 +2950,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_d305b0cbd0455956).
 
-- [`random\pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1828)
+- [`random\pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1144)
 
-  **Call shape [`pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1828):**
+  **Call shape [`pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1144):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
@@ -2964,9 +2964,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_668eda75048321f9).
 
-- [`random\pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1804)
+- [`random\pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1120)
 
-  **Call shape [`pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1804):**
+  **Call shape [`pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1120):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
@@ -2978,9 +2978,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_d41b02514baf51e7).
 
-- [`random\pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1810)
+- [`random\pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1126)
 
-  **Call shape [`pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1810):**
+  **Call shape [`pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1126):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
@@ -2992,9 +2992,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_81d93aa7abd3d269).
 
-- [`random\pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1932)
+- [`random\pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1248)
 
-  **Call shape [`pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1932):**
+  **Call shape [`pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1248):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(input_rng input_bound)
@@ -3006,9 +3006,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_181149d1bb34a207).
 
-- [`random\pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1974)
+- [`random\pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1290)
 
-  **Call shape [`pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1974):**
+  **Call shape [`pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1290):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
@@ -3020,9 +3020,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_bccbdb40d991011f).
 
-- [`random\pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1938)
+- [`random\pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1254)
 
-  **Call shape [`pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1938):**
+  **Call shape [`pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1254):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
@@ -3034,9 +3034,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_20bf3fc909614362).
 
-- [`random\pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1944)
+- [`random\pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1260)
 
-  **Call shape [`pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1944):**
+  **Call shape [`pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1260):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
@@ -3048,9 +3048,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_eab368e6577f7a93).
 
-- [`random\pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1950)
+- [`random\pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1266)
 
-  **Call shape [`pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1950):**
+  **Call shape [`pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1266):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
@@ -3062,9 +3062,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_daea004da0a17b21).
 
-- [`random\pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1980)
+- [`random\pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1296)
 
-  **Call shape [`pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1980):**
+  **Call shape [`pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1296):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
@@ -3086,9 +3086,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 | `cur_mult`, `cur_plus` | Multiplier and increment of the linear state transition. |
 | `jump` | xoshiro jump polynomial selecting a distant sequence segment. |
 
-- [`random\lmx_rng_jump`](../../docs/core_catalog/bindings/random.lm2#L3190)
+- [`random\lmx_rng_jump`](../../docs/core_catalog/bindings/random.lm2#L3533)
 
-  **Call shape [`lmx_rng_jump`](../../docs/core_catalog/bindings/random.lm2#L3190):**
+  **Call shape [`lmx_rng_jump`](../../docs/core_catalog/bindings/random.lm2#L3533):**
 
   ```lm2
   random\xoshiro\lmx_rng_jump(input_rng)
@@ -3100,9 +3100,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_xoshiro.md#method-capi_f2777f54811d33f3).
 
-- [`random\lmx_rng_jump_ce`](../../docs/core_catalog/bindings/random.lm2#L3155)
+- [`random\lmx_rng_jump_ce`](../../docs/core_catalog/bindings/random.lm2#L3498)
 
-  **Call shape [`lmx_rng_jump_ce`](../../docs/core_catalog/bindings/random.lm2#L3155):**
+  **Call shape [`lmx_rng_jump_ce`](../../docs/core_catalog/bindings/random.lm2#L3498):**
 
   ```lm2
   random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
@@ -3114,9 +3114,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_xoshiro.md#method-capi_00e5ef6fcc01711f).
 
-- [`random\lmx_rng_jump_n`](../../docs/core_catalog/bindings/random.lm2#L3130)
+- [`random\lmx_rng_jump_n`](../../docs/core_catalog/bindings/random.lm2#L3473)
 
-  **Call shape [`lmx_rng_jump_n`](../../docs/core_catalog/bindings/random.lm2#L3130):**
+  **Call shape [`lmx_rng_jump_n`](../../docs/core_catalog/bindings/random.lm2#L3473):**
 
   ```lm2
   random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
@@ -3128,9 +3128,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_xoshiro.md#method-capi_6c3cf423212f5210).
 
-- [`random\lmx_rng_long_jump`](../../docs/core_catalog/bindings/random.lm2#L3195)
+- [`random\lmx_rng_long_jump`](../../docs/core_catalog/bindings/random.lm2#L3538)
 
-  **Call shape [`lmx_rng_long_jump`](../../docs/core_catalog/bindings/random.lm2#L3195):**
+  **Call shape [`lmx_rng_long_jump`](../../docs/core_catalog/bindings/random.lm2#L3538):**
 
   ```lm2
   random\xoshiro\lmx_rng_long_jump(input_rng)
@@ -3142,9 +3142,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_xoshiro.md#method-capi_ad1bf3aec6be9f2e).
 
-- [`random\pcg32_advance`](../../docs/core_catalog/bindings/random.lm2#L1383)
+- [`random\pcg32_advance`](../../docs/core_catalog/bindings/random.lm2#L2662)
 
-  **Call shape [`pcg32_advance`](../../docs/core_catalog/bindings/random.lm2#L1383):**
+  **Call shape [`pcg32_advance`](../../docs/core_catalog/bindings/random.lm2#L2662):**
 
   ```lm2
   random\pcg_c\pcg32_advance(input_delta)
@@ -3156,9 +3156,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_a81c2d614052124c).
 
-- [`random\pcg64_advance`](../../docs/core_catalog/bindings/random.lm2#L1200)
+- [`random\pcg64_advance`](../../docs/core_catalog/bindings/random.lm2#L1778)
 
-  **Call shape [`pcg64_advance`](../../docs/core_catalog/bindings/random.lm2#L1200):**
+  **Call shape [`pcg64_advance`](../../docs/core_catalog/bindings/random.lm2#L1778):**
 
   ```lm2
   random\pcg_c\pcg64_advance(input_delta)
@@ -3170,9 +3170,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_74bbb2706c65b166).
 
-- [`random\pcg_advance_lcg_128`](../../docs/core_catalog/bindings/random.lm2#L1239)
+- [`random\pcg_advance_lcg_128`](../../docs/core_catalog/bindings/random.lm2#L1817)
 
-  **Call shape [`pcg_advance_lcg_128`](../../docs/core_catalog/bindings/random.lm2#L1239):**
+  **Call shape [`pcg_advance_lcg_128`](../../docs/core_catalog/bindings/random.lm2#L1817):**
 
   ```lm2
   random\pcg_c\pcg_advance_lcg_128(input_state input_delta input_cur_mult input_cur_plus)
@@ -3184,11 +3184,11 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_6ccb3ebc25abf562).
 
-- [`random\pcg_advance_lcg_16`](../../docs/core_catalog/bindings/random.lm2#L1289)
+- [`random\pcg_advance_lcg_16`](../../docs/core_catalog/bindings/random.lm2#L2568)
 
   Multi-step advance functions (jump-ahead, jump-back)
 
-  **Call shape [`pcg_advance_lcg_16`](../../docs/core_catalog/bindings/random.lm2#L1289):**
+  **Call shape [`pcg_advance_lcg_16`](../../docs/core_catalog/bindings/random.lm2#L2568):**
 
   ```lm2
   random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur_plus)
@@ -3200,11 +3200,11 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_952fea5211ca5731).
 
-- [`random\pcg_advance_lcg_32`](../../docs/core_catalog/bindings/random.lm2#L1346)
+- [`random\pcg_advance_lcg_32`](../../docs/core_catalog/bindings/random.lm2#L2625)
 
   Multi-step advance functions (jump-ahead, jump-back)
 
-  **Call shape [`pcg_advance_lcg_32`](../../docs/core_catalog/bindings/random.lm2#L1346):**
+  **Call shape [`pcg_advance_lcg_32`](../../docs/core_catalog/bindings/random.lm2#L2625):**
 
   ```lm2
   random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur_plus)
@@ -3216,11 +3216,11 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_e000c6683127fa83).
 
-- [`random\pcg_advance_lcg_64`](../../docs/core_catalog/bindings/random.lm2#L1424)
+- [`random\pcg_advance_lcg_64`](../../docs/core_catalog/bindings/random.lm2#L2703)
 
   Multi-step advance functions (jump-ahead, jump-back)
 
-  **Call shape [`pcg_advance_lcg_64`](../../docs/core_catalog/bindings/random.lm2#L1424):**
+  **Call shape [`pcg_advance_lcg_64`](../../docs/core_catalog/bindings/random.lm2#L2703):**
 
   ```lm2
   random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur_plus)
@@ -3232,11 +3232,11 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_ca9649cb98eec0d8).
 
-- [`random\pcg_advance_lcg_8`](../../docs/core_catalog/bindings/random.lm2#L1476)
+- [`random\pcg_advance_lcg_8`](../../docs/core_catalog/bindings/random.lm2#L2755)
 
   Multi-step advance functions (jump-ahead, jump-back)
 
-  **Call shape [`pcg_advance_lcg_8`](../../docs/core_catalog/bindings/random.lm2#L1476):**
+  **Call shape [`pcg_advance_lcg_8`](../../docs/core_catalog/bindings/random.lm2#L2755):**
 
   ```lm2
   random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_plus)
@@ -3248,9 +3248,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_99c5fdabb60cd9ad).
 
-- [`random\pcg_mcg_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1516)
+- [`random\pcg_mcg_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L832)
 
-  **Call shape [`pcg_mcg_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1516):**
+  **Call shape [`pcg_mcg_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L832):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_advance_r(input_rng input_delta)
@@ -3262,9 +3262,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_315539de2b3d6c0e).
 
-- [`random\pcg_mcg_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1656)
+- [`random\pcg_mcg_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L972)
 
-  **Call shape [`pcg_mcg_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1656):**
+  **Call shape [`pcg_mcg_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L972):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_advance_r(input_rng input_delta)
@@ -3276,9 +3276,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_8b99675462eb5062).
 
-- [`random\pcg_mcg_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1838)
+- [`random\pcg_mcg_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1154)
 
-  **Call shape [`pcg_mcg_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1838):**
+  **Call shape [`pcg_mcg_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1154):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_advance_r(input_rng input_delta)
@@ -3290,9 +3290,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_4ba60886e68d39f8).
 
-- [`random\pcg_mcg_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1990)
+- [`random\pcg_mcg_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1306)
 
-  **Call shape [`pcg_mcg_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1990):**
+  **Call shape [`pcg_mcg_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1306):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_advance_r(input_rng input_delta)
@@ -3304,9 +3304,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_20d8d9d15e88695b).
 
-- [`random\pcg_mcg_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2046)
+- [`random\pcg_mcg_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1362)
 
-  **Call shape [`pcg_mcg_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2046):**
+  **Call shape [`pcg_mcg_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1362):**
 
   ```lm2
   random\pcg_c\pcg_mcg_8_advance_r(input_rng input_delta)
@@ -3318,9 +3318,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_deffe3a4bada7f8c).
 
-- [`random\pcg_oneseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1522)
+- [`random\pcg_oneseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L838)
 
-  **Call shape [`pcg_oneseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1522):**
+  **Call shape [`pcg_oneseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L838):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_advance_r(input_rng input_delta)
@@ -3332,9 +3332,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_d897b771ec04af1f).
 
-- [`random\pcg_oneseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1662)
+- [`random\pcg_oneseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L978)
 
-  **Call shape [`pcg_oneseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1662):**
+  **Call shape [`pcg_oneseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L978):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_advance_r(input_rng input_delta)
@@ -3346,9 +3346,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_e53e067c7ea173f5).
 
-- [`random\pcg_oneseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1844)
+- [`random\pcg_oneseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1160)
 
-  **Call shape [`pcg_oneseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1844):**
+  **Call shape [`pcg_oneseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1160):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_advance_r(input_rng input_delta)
@@ -3360,9 +3360,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_bb4ecf84019e8676).
 
-- [`random\pcg_oneseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1996)
+- [`random\pcg_oneseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1312)
 
-  **Call shape [`pcg_oneseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1996):**
+  **Call shape [`pcg_oneseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1312):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_advance_r(input_rng input_delta)
@@ -3374,9 +3374,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_96fbdbd062a37cb8).
 
-- [`random\pcg_oneseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2052)
+- [`random\pcg_oneseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1368)
 
-  **Call shape [`pcg_oneseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2052):**
+  **Call shape [`pcg_oneseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1368):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_8_advance_r(input_rng input_delta)
@@ -3388,9 +3388,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_12f80f2164a8f7ef).
 
-- [`random\pcg_setseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2110)
+- [`random\pcg_setseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1426)
 
-  **Call shape [`pcg_setseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2110):**
+  **Call shape [`pcg_setseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1426):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_advance_r(input_rng input_delta)
@@ -3402,9 +3402,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_fb6f0fc357e43c28).
 
-- [`random\pcg_setseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2188)
+- [`random\pcg_setseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1491)
 
-  **Call shape [`pcg_setseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2188):**
+  **Call shape [`pcg_setseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1491):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_advance_r(input_rng input_delta)
@@ -3416,9 +3416,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_f3b806ff95a1aed8).
 
-- [`random\pcg_setseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2258)
+- [`random\pcg_setseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1574)
 
-  **Call shape [`pcg_setseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2258):**
+  **Call shape [`pcg_setseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1574):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_advance_r(input_rng input_delta)
@@ -3430,9 +3430,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_f6815fc60ccf204c).
 
-- [`random\pcg_setseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2329)
+- [`random\pcg_setseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1645)
 
-  **Call shape [`pcg_setseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2329):**
+  **Call shape [`pcg_setseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1645):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_advance_r(input_rng input_delta)
@@ -3444,9 +3444,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_567e0a12ff144f9b).
 
-- [`random\pcg_setseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2364)
+- [`random\pcg_setseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1680)
 
-  **Call shape [`pcg_setseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2364):**
+  **Call shape [`pcg_setseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1680):**
 
   ```lm2
   random\pcg_c\pcg_setseq_8_advance_r(input_rng input_delta)
@@ -3458,9 +3458,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_ba3a420e673fe4d9).
 
-- [`random\pcg_unique_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1528)
+- [`random\pcg_unique_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L844)
 
-  **Call shape [`pcg_unique_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1528):**
+  **Call shape [`pcg_unique_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L844):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_advance_r(input_rng input_delta)
@@ -3472,9 +3472,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_69deb3aedcc47a74).
 
-- [`random\pcg_unique_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1668)
+- [`random\pcg_unique_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L984)
 
-  **Call shape [`pcg_unique_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1668):**
+  **Call shape [`pcg_unique_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L984):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_advance_r(input_rng input_delta)
@@ -3486,9 +3486,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_c1e9a8ea276336ee).
 
-- [`random\pcg_unique_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1850)
+- [`random\pcg_unique_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1166)
 
-  **Call shape [`pcg_unique_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1850):**
+  **Call shape [`pcg_unique_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1166):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_advance_r(input_rng input_delta)
@@ -3500,9 +3500,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_f540f6cf940007db).
 
-- [`random\pcg_unique_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2002)
+- [`random\pcg_unique_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1318)
 
-  **Call shape [`pcg_unique_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2002):**
+  **Call shape [`pcg_unique_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1318):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_advance_r(input_rng input_delta)
@@ -3514,9 +3514,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_39209439ad62d786).
 
-- [`random\pcg_unique_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2058)
+- [`random\pcg_unique_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1374)
 
-  **Call shape [`pcg_unique_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2058):**
+  **Call shape [`pcg_unique_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1374):**
 
   ```lm2
   random\pcg_c\pcg_unique_8_advance_r(input_rng input_delta)
@@ -3540,7 +3540,7 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 | `n`, `table` | Point count and result table of dimension dim×n. |
 | `i1`, `i2`, `b`, `c` | Integer arguments to auxiliary bit/arithmetic operations. |
 
-- [`random\lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L2992)
+- [`random\lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L3291)
 
   **LMX example:**
 
@@ -3550,7 +3550,7 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   Source-grounded example from the component help. Expected result: 11. Execution: NOT_RUN.
 
-  **Call shape [`lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L2992):**
+  **Call shape [`lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L3291):**
 
   ```lm2
   random\sobol\lmx_sobol_i4_bit_hi1(input_n)
@@ -3562,9 +3562,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_e2f2b23ce8df5e52).
 
-- [`random\lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2997)
+- [`random\lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L3296)
 
-  **Call shape [`lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2997):**
+  **Call shape [`lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L3296):**
 
   ```lm2
   random\sobol\lmx_sobol_i4_bit_lo0(input_n)
@@ -3576,9 +3576,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_4293619bb2990ed0).
 
-- [`random\lmx_sobol_i4_sobol`](../../docs/core_catalog/bindings/random.lm2#L3066)
+- [`random\lmx_sobol_i4_sobol`](../../docs/core_catalog/bindings/random.lm2#L3370)
 
-  **Call shape [`lmx_sobol_i4_sobol`](../../docs/core_catalog/bindings/random.lm2#L3066):**
+  **Call shape [`lmx_sobol_i4_sobol`](../../docs/core_catalog/bindings/random.lm2#L3370):**
 
   ```lm2
   random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
@@ -3590,9 +3590,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_21a3a5887bf50a42).
 
-- [`random\lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2983)
+- [`random\lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3281)
 
-  **Call shape [`lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2983):**
+  **Call shape [`lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3281):**
 
   ```lm2
   random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
@@ -3604,9 +3604,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_eaecd999e5c8238f).
 
-- [`random\lmx_sobol_i4_uniform`](../../docs/core_catalog/bindings/random.lm2#L3053)
+- [`random\lmx_sobol_i4_uniform`](../../docs/core_catalog/bindings/random.lm2#L3357)
 
-  **Call shape [`lmx_sobol_i4_uniform`](../../docs/core_catalog/bindings/random.lm2#L3053):**
+  **Call shape [`lmx_sobol_i4_uniform`](../../docs/core_catalog/bindings/random.lm2#L3357):**
 
   ```lm2
   random\sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
@@ -3618,9 +3618,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_1bb9e7eb8ef21eb4).
 
-- [`random\lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L2922)
+- [`random\lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L3323)
 
-  **Call shape [`lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L2922):**
+  **Call shape [`lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L3323):**
 
   ```lm2
   random\sobol\lmx_sobol_i8_bit_hi1(input_n)
@@ -3632,9 +3632,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_4bf5803722066863).
 
-- [`random\lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2927)
+- [`random\lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L3328)
 
-  **Call shape [`lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2927):**
+  **Call shape [`lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L3328):**
 
   ```lm2
   random\sobol\lmx_sobol_i8_bit_lo0(input_n)
@@ -3646,9 +3646,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_6aec9f78144493d4).
 
-- [`random\lmx_sobol_i8_max`](../../docs/core_catalog/bindings/random.lm2#L2907)
+- [`random\lmx_sobol_i8_max`](../../docs/core_catalog/bindings/random.lm2#L3308)
 
-  **Call shape [`lmx_sobol_i8_max`](../../docs/core_catalog/bindings/random.lm2#L2907):**
+  **Call shape [`lmx_sobol_i8_max`](../../docs/core_catalog/bindings/random.lm2#L3308):**
 
   ```lm2
   random\sobol\lmx_sobol_i8_max(input_i1 input_i2)
@@ -3660,9 +3660,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_5d89d35b53330372).
 
-- [`random\lmx_sobol_i8_min`](../../docs/core_catalog/bindings/random.lm2#L2913)
+- [`random\lmx_sobol_i8_min`](../../docs/core_catalog/bindings/random.lm2#L3314)
 
-  **Call shape [`lmx_sobol_i8_min`](../../docs/core_catalog/bindings/random.lm2#L2913):**
+  **Call shape [`lmx_sobol_i8_min`](../../docs/core_catalog/bindings/random.lm2#L3314):**
 
   ```lm2
   random\sobol\lmx_sobol_i8_min(input_i1 input_i2)
@@ -3674,9 +3674,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_c7432dabe4d0b62b).
 
-- [`random\lmx_sobol_i8_sobol`](../../docs/core_catalog/bindings/random.lm2#L3039)
+- [`random\lmx_sobol_i8_sobol`](../../docs/core_catalog/bindings/random.lm2#L3383)
 
-  **Call shape [`lmx_sobol_i8_sobol`](../../docs/core_catalog/bindings/random.lm2#L3039):**
+  **Call shape [`lmx_sobol_i8_sobol`](../../docs/core_catalog/bindings/random.lm2#L3383):**
 
   ```lm2
   random\sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
@@ -3688,9 +3688,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_ecc1af41f18c7ad4).
 
-- [`random\lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2970)
+- [`random\lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3268)
 
-  **Call shape [`lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2970):**
+  **Call shape [`lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3268):**
 
   ```lm2
   random\sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
@@ -3702,9 +3702,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_a3d3f56dd0689856).
 
-- [`random\lmx_sobol_i8_uniform`](../../docs/core_catalog/bindings/random.lm2#L3011)
+- [`random\lmx_sobol_i8_uniform`](../../docs/core_catalog/bindings/random.lm2#L3397)
 
-  **Call shape [`lmx_sobol_i8_uniform`](../../docs/core_catalog/bindings/random.lm2#L3011):**
+  **Call shape [`lmx_sobol_i8_uniform`](../../docs/core_catalog/bindings/random.lm2#L3397):**
 
   ```lm2
   random\sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
@@ -3716,9 +3716,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_1fb22e8da2737599).
 
-- [`random\lmx_sobol_r4_nint`](../../docs/core_catalog/bindings/random.lm2#L2947)
+- [`random\lmx_sobol_r4_nint`](../../docs/core_catalog/bindings/random.lm2#L3245)
 
-  **Call shape [`lmx_sobol_r4_nint`](../../docs/core_catalog/bindings/random.lm2#L2947):**
+  **Call shape [`lmx_sobol_r4_nint`](../../docs/core_catalog/bindings/random.lm2#L3245):**
 
   ```lm2
   random\sobol\lmx_sobol_r4_nint(input_x)
@@ -3730,9 +3730,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_ee6516435c4caafb).
 
-- [`random\lmx_sobol_r4_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3085)
+- [`random\lmx_sobol_r4_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3418)
 
-  **Call shape [`lmx_sobol_r4_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3085):**
+  **Call shape [`lmx_sobol_r4_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3418):**
 
   ```lm2
   random\sobol\lmx_sobol_r4_uniform_01(input_seed)
@@ -3744,9 +3744,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_7b372a982e3c3a3b).
 
-- [`random\lmx_sobol_r8_nint`](../../docs/core_catalog/bindings/random.lm2#L2937)
+- [`random\lmx_sobol_r8_nint`](../../docs/core_catalog/bindings/random.lm2#L3235)
 
-  **Call shape [`lmx_sobol_r8_nint`](../../docs/core_catalog/bindings/random.lm2#L2937):**
+  **Call shape [`lmx_sobol_r8_nint`](../../docs/core_catalog/bindings/random.lm2#L3235):**
 
   ```lm2
   random\sobol\lmx_sobol_r8_nint(input_x)
@@ -3758,9 +3758,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_9703ea58babe1d68).
 
-- [`random\lmx_sobol_r8_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3076)
+- [`random\lmx_sobol_r8_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3408)
 
-  **Call shape [`lmx_sobol_r8_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3076):**
+  **Call shape [`lmx_sobol_r8_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3408):**
 
   ```lm2
   random\sobol\lmx_sobol_r8_uniform_01(input_seed)
@@ -3772,9 +3772,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_0de5ce3d6c26ad63).
 
-- [`random\lmx_sobol_r8mat_write`](../../docs/core_catalog/bindings/random.lm2#L3026)
+- [`random\lmx_sobol_r8mat_write`](../../docs/core_catalog/bindings/random.lm2#L3343)
 
-  **Call shape [`lmx_sobol_r8mat_write`](../../docs/core_catalog/bindings/random.lm2#L3026):**
+  **Call shape [`lmx_sobol_r8mat_write`](../../docs/core_catalog/bindings/random.lm2#L3343):**
 
   ```lm2
   random\sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_table)
@@ -3786,9 +3786,9 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_31fbb99a05d7ccf8).
 
-- [`random\lmx_sobol_tau_sobol`](../../docs/core_catalog/bindings/random.lm2#L2957)
+- [`random\lmx_sobol_tau_sobol`](../../docs/core_catalog/bindings/random.lm2#L3255)
 
-  **Call shape [`lmx_sobol_tau_sobol`](../../docs/core_catalog/bindings/random.lm2#L2957):**
+  **Call shape [`lmx_sobol_tau_sobol`](../../docs/core_catalog/bindings/random.lm2#L3255):**
 
   ```lm2
   random\sobol\lmx_sobol_tau_sobol(input_dim_num)
@@ -3822,7 +3822,7 @@ C99Help_base_sobol\Examples\usage\run()
 
 The check expects the native result: `11`.
 
-[LMX example](../../docs/core_catalog/bindings/base_sobol.help.lm2#L41) · [LMX test](../../docs/core_catalog/bindings/base_sobol.help.lm2#L53)
+[LMX example](../../docs/core_catalog/bindings/base_sobol.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/base_sobol.help.lm2#L54)
 
 Test execution status: `NOT_RUN`.
 
@@ -3843,11 +3843,11 @@ The source checks cover these cases:
 | `f_source`, `p_source`, `threshold` | Entropy-source callback, its data and minimum required byte count. |
 | `path` | File used to save/update the generator seed. |
 
-- [`random\crypto_sha256_new`](../../docs/core_catalog/bindings/random.lm2#L77)
+- [`random\crypto_sha256_new`](../../docs/core_catalog/bindings/random.lm2#L137)
 
   Allocate and initialize the SHA-256 context
 
-  **Call shape [`apr_crypto_sha256_new`](../../docs/core_catalog/bindings/random.lm2#L77):**
+  **Call shape [`apr_crypto_sha256_new`](../../docs/core_catalog/bindings/random.lm2#L137):**
 
   ```lm2
   random\apr\crypto_sha256_new(input_p)
@@ -3859,11 +3859,11 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2138d1aa91721d2c).
 
-- [`random\random_add_entropy`](../../docs/core_catalog/bindings/random.lm2#L25)
+- [`random\random_add_entropy`](../../docs/core_catalog/bindings/random.lm2#L85)
 
   Mix the randomness pools.
 
-  **Call shape [`apr_random_add_entropy`](../../docs/core_catalog/bindings/random.lm2#L25):**
+  **Call shape [`apr_random_add_entropy`](../../docs/core_catalog/bindings/random.lm2#L85):**
 
   ```lm2
   random\apr\random_add_entropy(input_g input_entropy_ input_bytes)
@@ -3875,11 +3875,11 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4a8a1d1159d364bb).
 
-- [`random\random_after_fork`](../../docs/core_catalog/bindings/random.lm2#L100)
+- [`random\random_after_fork`](../../docs/core_catalog/bindings/random.lm2#L160)
 
   Mix the randomness pools after forking. Call this in the child after forking to mix the randomness pools. Note that its generally a bad idea to fork a process with a real PRNG in it - better to have the PRNG externally and get the randomness from there. However, if you really must do it, then you should supply all your entropy to all the PRNGs - don't worry, they won't produce the same output. Note that apr_proc_fork() calls this for you, so only weird applications need ever call it themselves.
 
-  **Call shape [`apr_random_after_fork`](../../docs/core_catalog/bindings/random.lm2#L100):**
+  **Call shape [`apr_random_after_fork`](../../docs/core_catalog/bindings/random.lm2#L160):**
 
   ```lm2
   random\apr\random_after_fork(input_proc)
@@ -3891,11 +3891,11 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2a4868e783cf5acd).
 
-- [`random\random_barrier`](../../docs/core_catalog/bindings/random.lm2#L110)
+- [`random\random_barrier`](../../docs/core_catalog/bindings/random.lm2#L170)
 
   Ensures that E bits of conditional entropy are mixed into the PRNG before any further randomness is extracted.
 
-  **Call shape [`apr_random_barrier`](../../docs/core_catalog/bindings/random.lm2#L110):**
+  **Call shape [`apr_random_barrier`](../../docs/core_catalog/bindings/random.lm2#L170):**
 
   ```lm2
   random\apr\random_barrier(input_g)
@@ -3907,11 +3907,11 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8359bf13a12286fe).
 
-- [`random\random_init`](../../docs/core_catalog/bindings/random.lm2#L66)
+- [`random\random_init`](../../docs/core_catalog/bindings/random.lm2#L126)
 
   Initialize a PRNG state
 
-  **Call shape [`apr_random_init`](../../docs/core_catalog/bindings/random.lm2#L66):**
+  **Call shape [`apr_random_init`](../../docs/core_catalog/bindings/random.lm2#L126):**
 
   ```lm2
   random\apr\random_init(input_g input_p input_pool_hash input_key_hash input_prng_hash)
@@ -3923,11 +3923,11 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9d1d43dd36251ef3).
 
-- [`random\random_insecure_bytes`](../../docs/core_catalog/bindings/random.lm2#L40)
+- [`random\random_insecure_bytes`](../../docs/core_catalog/bindings/random.lm2#L100)
 
   Generate cryptographically insecure random bytes.
 
-  **Call shape [`apr_random_insecure_bytes`](../../docs/core_catalog/bindings/random.lm2#L40):**
+  **Call shape [`apr_random_insecure_bytes`](../../docs/core_catalog/bindings/random.lm2#L100):**
 
   ```lm2
   random\apr\random_insecure_bytes(input_g input_random input_bytes)
@@ -3939,11 +3939,11 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_943dbc67fa2274c0).
 
-- [`random\random_insecure_ready`](../../docs/core_catalog/bindings/random.lm2#L120)
+- [`random\random_insecure_ready`](../../docs/core_catalog/bindings/random.lm2#L180)
 
   Return APR_SUCCESS if the PRNG has been seeded with enough data, APR_ENOTENOUGHENTROPY otherwise.
 
-  **Call shape [`apr_random_insecure_ready`](../../docs/core_catalog/bindings/random.lm2#L120):**
+  **Call shape [`apr_random_insecure_ready`](../../docs/core_catalog/bindings/random.lm2#L180):**
 
   ```lm2
   random\apr\random_insecure_ready(input_r)
@@ -3955,11 +3955,11 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7097c4b924104409).
 
-- [`random\random_secure_bytes`](../../docs/core_catalog/bindings/random.lm2#L48)
+- [`random\random_secure_bytes`](../../docs/core_catalog/bindings/random.lm2#L108)
 
   Generate cryptographically secure random bytes.
 
-  **Call shape [`apr_random_secure_bytes`](../../docs/core_catalog/bindings/random.lm2#L48):**
+  **Call shape [`apr_random_secure_bytes`](../../docs/core_catalog/bindings/random.lm2#L108):**
 
   ```lm2
   random\apr\random_secure_bytes(input_g input_random input_bytes)
@@ -3971,11 +3971,11 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7326c957fecf2a12).
 
-- [`random\random_secure_ready`](../../docs/core_catalog/bindings/random.lm2#L126)
+- [`random\random_secure_ready`](../../docs/core_catalog/bindings/random.lm2#L186)
 
   Return APR_SUCCESS if the cryptographic PRNG has been seeded with enough data, APR_ENOTENOUGHENTROPY otherwise.
 
-  **Call shape [`apr_random_secure_ready`](../../docs/core_catalog/bindings/random.lm2#L126):**
+  **Call shape [`apr_random_secure_ready`](../../docs/core_catalog/bindings/random.lm2#L186):**
 
   ```lm2
   random\apr\random_secure_ready(input_r)
@@ -3987,11 +3987,11 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_17be0c1ef0ac75b6).
 
-- [`random\random_standard_new`](../../docs/core_catalog/bindings/random.lm2#L87)
+- [`random\random_standard_new`](../../docs/core_catalog/bindings/random.lm2#L147)
 
   Allocate and initialize (apr_crypto_sha256_new) a new PRNG state.
 
-  **Call shape [`apr_random_standard_new`](../../docs/core_catalog/bindings/random.lm2#L87):**
+  **Call shape [`apr_random_standard_new`](../../docs/core_catalog/bindings/random.lm2#L147):**
 
   ```lm2
   random\apr\random_standard_new(input_p)
@@ -4003,13 +4003,13 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f4ea98b6c7ecb778).
 
-- [`random\mbedtls_entropy_add_source`](../../docs/core_catalog/bindings/random.lm2#L537)
+- [`random\mbedtls_entropy_add_source`](../../docs/core_catalog/bindings/random.lm2#L727)
 
   Adds an entropy source to poll (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
   **Result:** 0 if successful or MBEDTLS_ERR_ENTROPY_MAX_SOURCES
 
-  **Call shape [`mbedtls_entropy_add_source`](../../docs/core_catalog/bindings/random.lm2#L537):**
+  **Call shape [`mbedtls_entropy_add_source`](../../docs/core_catalog/bindings/random.lm2#L727):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_add_source(input_ctx input_f_source input_p_source input_threshold input_strong)
@@ -4021,7 +4021,7 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d3d17acfdede26c4).
 
-- [`random\mbedtls_entropy_free`](../../docs/core_catalog/bindings/random.lm2#L565)
+- [`random\mbedtls_entropy_free`](../../docs/core_catalog/bindings/random.lm2#L755)
 
   Free the data in the context
 
@@ -4042,7 +4042,7 @@ The source checks cover these cases:
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Call shape [`mbedtls_entropy_free`](../../docs/core_catalog/bindings/random.lm2#L565):**
+  **Call shape [`mbedtls_entropy_free`](../../docs/core_catalog/bindings/random.lm2#L755):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_free(input_ctx)
@@ -4054,13 +4054,13 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ec8c19fe5c92e88d).
 
-- [`random\mbedtls_entropy_func`](../../docs/core_catalog/bindings/random.lm2#L476)
+- [`random\mbedtls_entropy_func`](../../docs/core_catalog/bindings/random.lm2#L666)
 
   Retrieve entropy from the accumulator (Maximum length: MBEDTLS_ENTROPY_BLOCK_SIZE) (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
   **Result:** 0 if successful, or MBEDTLS_ERR_ENTROPY_SOURCE_FAILED
 
-  **Call shape [`mbedtls_entropy_func`](../../docs/core_catalog/bindings/random.lm2#L476):**
+  **Call shape [`mbedtls_entropy_func`](../../docs/core_catalog/bindings/random.lm2#L666):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_func(input_data input_output input_len)
@@ -4072,13 +4072,13 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_97ebd74f82ebc8e2).
 
-- [`random\mbedtls_entropy_gather`](../../docs/core_catalog/bindings/random.lm2#L549)
+- [`random\mbedtls_entropy_gather`](../../docs/core_catalog/bindings/random.lm2#L739)
 
   Trigger an extra gather poll for the accumulator (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
   **Result:** 0 if successful, or MBEDTLS_ERR_ENTROPY_SOURCE_FAILED
 
-  **Call shape [`mbedtls_entropy_gather`](../../docs/core_catalog/bindings/random.lm2#L549):**
+  **Call shape [`mbedtls_entropy_gather`](../../docs/core_catalog/bindings/random.lm2#L739):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_gather(input_ctx)
@@ -4090,7 +4090,7 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_50add35ac93435e8).
 
-- [`random\mbedtls_entropy_init`](../../docs/core_catalog/bindings/random.lm2#L571)
+- [`random\mbedtls_entropy_init`](../../docs/core_catalog/bindings/random.lm2#L761)
 
   Initialize the context
 
@@ -4114,7 +4114,7 @@ The source checks cover these cases:
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Call shape [`mbedtls_entropy_init`](../../docs/core_catalog/bindings/random.lm2#L571):**
+  **Call shape [`mbedtls_entropy_init`](../../docs/core_catalog/bindings/random.lm2#L761):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_init(input_ctx)
@@ -4126,13 +4126,13 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_966a304ceb121f16).
 
-- [`random\mbedtls_entropy_self_test`](../../docs/core_catalog/bindings/random.lm2#L452)
+- [`random\mbedtls_entropy_self_test`](../../docs/core_catalog/bindings/random.lm2#L622)
 
   Checkup routine
 
   **Result:** 0 if successful, or 1 if a test failed
 
-  **Call shape [`mbedtls_entropy_self_test`](../../docs/core_catalog/bindings/random.lm2#L452):**
+  **Call shape [`mbedtls_entropy_self_test`](../../docs/core_catalog/bindings/random.lm2#L622):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_self_test(input_verbose)
@@ -4144,13 +4144,13 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_568c5855cf473421).
 
-- [`random\mbedtls_entropy_source_self_test`](../../docs/core_catalog/bindings/random.lm2#L459)
+- [`random\mbedtls_entropy_source_self_test`](../../docs/core_catalog/bindings/random.lm2#L629)
 
   Checkup routine
 
   **Result:** 0 if successful, or 1 if a test failed
 
-  **Call shape [`mbedtls_entropy_source_self_test`](../../docs/core_catalog/bindings/random.lm2#L459):**
+  **Call shape [`mbedtls_entropy_source_self_test`](../../docs/core_catalog/bindings/random.lm2#L629):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_source_self_test(input_verbose)
@@ -4162,13 +4162,13 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_579e218801dfb961).
 
-- [`random\mbedtls_entropy_update_manual`](../../docs/core_catalog/bindings/random.lm2#L515)
+- [`random\mbedtls_entropy_update_manual`](../../docs/core_catalog/bindings/random.lm2#L705)
 
   Add data to the accumulator manually (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
   **Result:** 0 if successful
 
-  **Call shape [`mbedtls_entropy_update_manual`](../../docs/core_catalog/bindings/random.lm2#L515):**
+  **Call shape [`mbedtls_entropy_update_manual`](../../docs/core_catalog/bindings/random.lm2#L705):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_update_manual(input_ctx input_data input_len)
@@ -4180,13 +4180,13 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_089ed8b52c65daa4).
 
-- [`random\mbedtls_entropy_update_nv_seed`](../../docs/core_catalog/bindings/random.lm2#L556)
+- [`random\mbedtls_entropy_update_nv_seed`](../../docs/core_catalog/bindings/random.lm2#L746)
 
   Trigger an update of the seed file in NV by using the current entropy pool.
 
   **Result:** 0 if successful
 
-  **Call shape [`mbedtls_entropy_update_nv_seed`](../../docs/core_catalog/bindings/random.lm2#L556):**
+  **Call shape [`mbedtls_entropy_update_nv_seed`](../../docs/core_catalog/bindings/random.lm2#L746):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_update_nv_seed(input_ctx)
@@ -4198,7 +4198,7 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0a373dd05bf750d8).
 
-- [`random\mbedtls_entropy_update_seed_file`](../../docs/core_catalog/bindings/random.lm2#L491)
+- [`random\mbedtls_entropy_update_seed_file`](../../docs/core_catalog/bindings/random.lm2#L681)
 
   Read and update a seed file. Seed is added to this instance. No more than MBEDTLS_ENTROPY_MAX_SEED_SIZE bytes are read from the seed file. The rest is ignored.
 
@@ -4206,7 +4206,7 @@ The source checks cover these cases:
   MBEDTLS_ERR_ENTROPY_FILE_IO_ERROR on file error,
   MBEDTLS_ERR_ENTROPY_SOURCE_FAILED
 
-  **Call shape [`mbedtls_entropy_update_seed_file`](../../docs/core_catalog/bindings/random.lm2#L491):**
+  **Call shape [`mbedtls_entropy_update_seed_file`](../../docs/core_catalog/bindings/random.lm2#L681):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_update_seed_file(input_ctx input_path)
@@ -4218,7 +4218,7 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_12f632056d46028a).
 
-- [`random\mbedtls_entropy_write_seed_file`](../../docs/core_catalog/bindings/random.lm2#L499)
+- [`random\mbedtls_entropy_write_seed_file`](../../docs/core_catalog/bindings/random.lm2#L689)
 
   Write a seed file
 
@@ -4226,7 +4226,7 @@ The source checks cover these cases:
   MBEDTLS_ERR_ENTROPY_FILE_IO_ERROR on file error, or
   MBEDTLS_ERR_ENTROPY_SOURCE_FAILED
 
-  **Call shape [`mbedtls_entropy_write_seed_file`](../../docs/core_catalog/bindings/random.lm2#L499):**
+  **Call shape [`mbedtls_entropy_write_seed_file`](../../docs/core_catalog/bindings/random.lm2#L689):**
 
   ```lm2
   random\mbedtls\mbedtls_entropy_write_seed_file(input_ctx input_path)
@@ -4238,11 +4238,11 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e23c84f9aa8139a6).
 
-- [`random\randombytes`](../../docs/core_catalog/bindings/random.lm2#L355)
+- [`random\randombytes`](../../docs/core_catalog/bindings/random.lm2#L515)
 
   -- NaCl compatibility interface --
 
-  **Call shape [`randombytes`](../../docs/core_catalog/bindings/random.lm2#L355):**
+  **Call shape [`randombytes`](../../docs/core_catalog/bindings/random.lm2#L515):**
 
   ```lm2
   random\libsodium\randombytes(input_buf input_buf_len)
@@ -4254,9 +4254,9 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7b510d3d3aada5a0).
 
-- [`random\randombytes_buf`](../../docs/core_catalog/bindings/random.lm2#L366)
+- [`random\randombytes_buf`](../../docs/core_catalog/bindings/random.lm2#L526)
 
-  **Call shape [`randombytes_buf`](../../docs/core_catalog/bindings/random.lm2#L366):**
+  **Call shape [`randombytes_buf`](../../docs/core_catalog/bindings/random.lm2#L526):**
 
   ```lm2
   random\libsodium\randombytes_buf(input_buf input_size)
@@ -4268,9 +4268,9 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_74b85365313baa3d).
 
-- [`random\randombytes_buf_deterministic`](../../docs/core_catalog/bindings/random.lm2#L379)
+- [`random\randombytes_buf_deterministic`](../../docs/core_catalog/bindings/random.lm2#L539)
 
-  **Call shape [`randombytes_buf_deterministic`](../../docs/core_catalog/bindings/random.lm2#L379):**
+  **Call shape [`randombytes_buf_deterministic`](../../docs/core_catalog/bindings/random.lm2#L539):**
 
   ```lm2
   random\libsodium\randombytes_buf_deterministic(input_buf input_size input_seed)
@@ -4282,9 +4282,9 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_fc17fa4684b3cc68).
 
-- [`random\randombytes_close`](../../docs/core_catalog/bindings/random.lm2#L404)
+- [`random\randombytes_close`](../../docs/core_catalog/bindings/random.lm2#L556)
 
-  **Call shape [`randombytes_close`](../../docs/core_catalog/bindings/random.lm2#L404):**
+  **Call shape [`randombytes_close`](../../docs/core_catalog/bindings/random.lm2#L556):**
 
   ```lm2
   random\libsodium\randombytes_close()
@@ -4296,9 +4296,9 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b7ffeccd4b7a8b99).
 
-- [`random\randombytes_implementation_name`](../../docs/core_catalog/bindings/random.lm2#L388)
+- [`random\randombytes_implementation_name`](../../docs/core_catalog/bindings/random.lm2#L548)
 
-  **Call shape [`randombytes_implementation_name`](../../docs/core_catalog/bindings/random.lm2#L388):**
+  **Call shape [`randombytes_implementation_name`](../../docs/core_catalog/bindings/random.lm2#L548):**
 
   ```lm2
   random\libsodium\randombytes_implementation_name()
@@ -4310,9 +4310,9 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cb11e2acdde2aa59).
 
-- [`random\randombytes_random`](../../docs/core_catalog/bindings/random.lm2#L396)
+- [`random\randombytes_random`](../../docs/core_catalog/bindings/random.lm2#L572)
 
-  **Call shape [`randombytes_random`](../../docs/core_catalog/bindings/random.lm2#L396):**
+  **Call shape [`randombytes_random`](../../docs/core_catalog/bindings/random.lm2#L572):**
 
   ```lm2
   random\libsodium\randombytes_random()
@@ -4324,9 +4324,9 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7bc7907883e6a844).
 
-- [`random\randombytes_seedbytes`](../../docs/core_catalog/bindings/random.lm2#L412)
+- [`random\randombytes_seedbytes`](../../docs/core_catalog/bindings/random.lm2#L564)
 
-  **Call shape [`randombytes_seedbytes`](../../docs/core_catalog/bindings/random.lm2#L412):**
+  **Call shape [`randombytes_seedbytes`](../../docs/core_catalog/bindings/random.lm2#L564):**
 
   ```lm2
   random\libsodium\randombytes_seedbytes()
@@ -4338,9 +4338,9 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f32bb24173b1fc87).
 
-- [`random\randombytes_set_implementation`](../../docs/core_catalog/bindings/random.lm2#L333)
+- [`random\randombytes_set_implementation`](../../docs/core_catalog/bindings/random.lm2#L589)
 
-  **Call shape [`randombytes_set_implementation`](../../docs/core_catalog/bindings/random.lm2#L333):**
+  **Call shape [`randombytes_set_implementation`](../../docs/core_catalog/bindings/random.lm2#L589):**
 
   ```lm2
   random\libsodium\randombytes_set_implementation(input_impl)
@@ -4352,9 +4352,9 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f6d31744785b325a).
 
-- [`random\randombytes_stir`](../../docs/core_catalog/bindings/random.lm2#L419)
+- [`random\randombytes_stir`](../../docs/core_catalog/bindings/random.lm2#L579)
 
-  **Call shape [`randombytes_stir`](../../docs/core_catalog/bindings/random.lm2#L419):**
+  **Call shape [`randombytes_stir`](../../docs/core_catalog/bindings/random.lm2#L579):**
 
   ```lm2
   random\libsodium\randombytes_stir()
@@ -4366,9 +4366,9 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_48a83c6137a1c246).
 
-- [`random\randombytes_uniform`](../../docs/core_catalog/bindings/random.lm2#L343)
+- [`random\randombytes_uniform`](../../docs/core_catalog/bindings/random.lm2#L493)
 
-  **Call shape [`randombytes_uniform`](../../docs/core_catalog/bindings/random.lm2#L343):**
+  **Call shape [`randombytes_uniform`](../../docs/core_catalog/bindings/random.lm2#L493):**
 
   ```lm2
   random\libsodium\randombytes_uniform(input_upper_bound)
@@ -4391,9 +4391,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
 **Arguments:** `rng` — PCG state; `_step_r` performs one state transition without returning a random output.
 
-- [`random\pcg_mcg_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L687)
+- [`random\pcg_mcg_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1938)
 
-  **Call shape [`pcg_mcg_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L687):**
+  **Call shape [`pcg_mcg_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1938):**
 
   ```lm2
   random\pcg_c\pcg_mcg_128_step_r(input_rng)
@@ -4405,9 +4405,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_2ea24c83e6ecc7c5).
 
-- [`random\pcg_mcg_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L772)
+- [`random\pcg_mcg_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2023)
 
-  **Call shape [`pcg_mcg_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L772):**
+  **Call shape [`pcg_mcg_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2023):**
 
   ```lm2
   random\pcg_c\pcg_mcg_16_step_r(input_rng)
@@ -4419,9 +4419,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_cf7c92c6cc9c9138).
 
-- [`random\pcg_mcg_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L854)
+- [`random\pcg_mcg_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2105)
 
-  **Call shape [`pcg_mcg_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L854):**
+  **Call shape [`pcg_mcg_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2105):**
 
   ```lm2
   random\pcg_c\pcg_mcg_32_step_r(input_rng)
@@ -4433,9 +4433,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_d590edc412813fd1).
 
-- [`random\pcg_mcg_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L963)
+- [`random\pcg_mcg_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2214)
 
-  **Call shape [`pcg_mcg_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L963):**
+  **Call shape [`pcg_mcg_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2214):**
 
   ```lm2
   random\pcg_c\pcg_mcg_64_step_r(input_rng)
@@ -4447,9 +4447,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_af098140c81eb9d2).
 
-- [`random\pcg_mcg_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L993)
+- [`random\pcg_mcg_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2244)
 
-  **Call shape [`pcg_mcg_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L993):**
+  **Call shape [`pcg_mcg_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2244):**
 
   ```lm2
   random\pcg_c\pcg_mcg_8_step_r(input_rng)
@@ -4466,9 +4466,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
 **Arguments:** `rng` — PCG state; `_step_r` performs one state transition without returning a random output.
 
-- [`random\pcg_oneseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L692)
+- [`random\pcg_oneseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1943)
 
-  **Call shape [`pcg_oneseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L692):**
+  **Call shape [`pcg_oneseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1943):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_128_step_r(input_rng)
@@ -4480,9 +4480,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_271d42e3b592bafb).
 
-- [`random\pcg_oneseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L777)
+- [`random\pcg_oneseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2028)
 
-  **Call shape [`pcg_oneseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L777):**
+  **Call shape [`pcg_oneseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2028):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_16_step_r(input_rng)
@@ -4494,9 +4494,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_0560a6c6972facd6).
 
-- [`random\pcg_oneseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L859)
+- [`random\pcg_oneseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2110)
 
-  **Call shape [`pcg_oneseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L859):**
+  **Call shape [`pcg_oneseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2110):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_32_step_r(input_rng)
@@ -4508,9 +4508,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_40441bda36c931a8).
 
-- [`random\pcg_oneseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L968)
+- [`random\pcg_oneseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2219)
 
-  **Call shape [`pcg_oneseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L968):**
+  **Call shape [`pcg_oneseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2219):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_64_step_r(input_rng)
@@ -4522,11 +4522,11 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_9aab5cfec310b5c3).
 
-- [`random\pcg_oneseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1000)
+- [`random\pcg_oneseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2251)
 
   Functions to advance the underlying LCG, one version for each size and each style. These functions are considered semi-private. There is rarely a good reason to call them directly.
 
-  **Call shape [`pcg_oneseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1000):**
+  **Call shape [`pcg_oneseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2251):**
 
   ```lm2
   random\pcg_c\pcg_oneseq_8_step_r(input_rng)
@@ -4546,9 +4546,9 @@ These operations transform a generator's state encoding or output word. A pure o
 | `state` | Numeric state transformed by the PCG output function; it is passed by value. |
 | `value`, `rot` | Bit word and rotation count. |
 
-- [`random\pcg_output_rxs_m_128_64`](../../docs/core_catalog/bindings/random.lm2#L1248)
+- [`random\pcg_output_rxs_m_128_64`](../../docs/core_catalog/bindings/random.lm2#L1826)
 
-  **Call shape [`pcg_output_rxs_m_128_64`](../../docs/core_catalog/bindings/random.lm2#L1248):**
+  **Call shape [`pcg_output_rxs_m_128_64`](../../docs/core_catalog/bindings/random.lm2#L1826):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_128_64(input_state)
@@ -4560,11 +4560,11 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_18c52caf12dae04a).
 
-- [`random\pcg_output_rxs_m_16_8`](../../docs/core_catalog/bindings/random.lm2#L1299)
+- [`random\pcg_output_rxs_m_16_8`](../../docs/core_catalog/bindings/random.lm2#L2578)
 
   RXS M
 
-  **Call shape [`pcg_output_rxs_m_16_8`](../../docs/core_catalog/bindings/random.lm2#L1299):**
+  **Call shape [`pcg_output_rxs_m_16_8`](../../docs/core_catalog/bindings/random.lm2#L2578):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_16_8(input_state)
@@ -4576,9 +4576,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_91cf6ca547688e22).
 
-- [`random\pcg_output_rxs_m_32_16`](../../docs/core_catalog/bindings/random.lm2#L1355)
+- [`random\pcg_output_rxs_m_32_16`](../../docs/core_catalog/bindings/random.lm2#L2634)
 
-  **Call shape [`pcg_output_rxs_m_32_16`](../../docs/core_catalog/bindings/random.lm2#L1355):**
+  **Call shape [`pcg_output_rxs_m_32_16`](../../docs/core_catalog/bindings/random.lm2#L2634):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_32_16(input_state)
@@ -4590,9 +4590,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_7100709028e7f878).
 
-- [`random\pcg_output_rxs_m_64_32`](../../docs/core_catalog/bindings/random.lm2#L1433)
+- [`random\pcg_output_rxs_m_64_32`](../../docs/core_catalog/bindings/random.lm2#L2712)
 
-  **Call shape [`pcg_output_rxs_m_64_32`](../../docs/core_catalog/bindings/random.lm2#L1433):**
+  **Call shape [`pcg_output_rxs_m_64_32`](../../docs/core_catalog/bindings/random.lm2#L2712):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_64_32(input_state)
@@ -4604,9 +4604,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_c37a96102b2e7d45).
 
-- [`random\pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/bindings/random.lm2#L1219)
+- [`random\pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/bindings/random.lm2#L1797)
 
-  **Call shape [`pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/bindings/random.lm2#L1219):**
+  **Call shape [`pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/bindings/random.lm2#L1797):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_xs_128_128(input_state)
@@ -4618,9 +4618,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_76431fc0c0fa7b9e).
 
-- [`random\pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/bindings/random.lm2#L1273)
+- [`random\pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/bindings/random.lm2#L2552)
 
-  **Call shape [`pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/bindings/random.lm2#L1273):**
+  **Call shape [`pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/bindings/random.lm2#L2552):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_xs_16_16(input_state)
@@ -4632,9 +4632,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_9ededd30c47967fe).
 
-- [`random\pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/random.lm2#L1330)
+- [`random\pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/random.lm2#L2609)
 
-  **Call shape [`pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/random.lm2#L1330):**
+  **Call shape [`pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/random.lm2#L2609):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_xs_32_32(input_state)
@@ -4646,9 +4646,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_29228789d5154372).
 
-- [`random\pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/bindings/random.lm2#L1402)
+- [`random\pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/bindings/random.lm2#L2681)
 
-  **Call shape [`pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/bindings/random.lm2#L1402):**
+  **Call shape [`pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/bindings/random.lm2#L2681):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_xs_64_64(input_state)
@@ -4660,11 +4660,11 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_f3bd9cf6d602ee7f).
 
-- [`random\pcg_output_rxs_m_xs_8_8`](../../docs/core_catalog/bindings/random.lm2#L1460)
+- [`random\pcg_output_rxs_m_xs_8_8`](../../docs/core_catalog/bindings/random.lm2#L2739)
 
   RXS M XS
 
-  **Call shape [`pcg_output_rxs_m_xs_8_8`](../../docs/core_catalog/bindings/random.lm2#L1460):**
+  **Call shape [`pcg_output_rxs_m_xs_8_8`](../../docs/core_catalog/bindings/random.lm2#L2739):**
 
   ```lm2
   random\pcg_c\pcg_output_rxs_m_xs_8_8(input_state)
@@ -4676,9 +4676,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_cbf4b3b1f4a1a21c).
 
-- [`random\pcg_output_xsh_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1253)
+- [`random\pcg_output_xsh_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1831)
 
-  **Call shape [`pcg_output_xsh_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1253):**
+  **Call shape [`pcg_output_xsh_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1831):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rr_128_64(input_state)
@@ -4690,11 +4690,11 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_626247e930ffe1e3).
 
-- [`random\pcg_output_xsh_rr_16_8`](../../docs/core_catalog/bindings/random.lm2#L1305)
+- [`random\pcg_output_xsh_rr_16_8`](../../docs/core_catalog/bindings/random.lm2#L2584)
 
   XSH RR
 
-  **Call shape [`pcg_output_xsh_rr_16_8`](../../docs/core_catalog/bindings/random.lm2#L1305):**
+  **Call shape [`pcg_output_xsh_rr_16_8`](../../docs/core_catalog/bindings/random.lm2#L2584):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rr_16_8(input_state)
@@ -4706,9 +4706,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_8b03f2d50c489aff).
 
-- [`random\pcg_output_xsh_rr_32_16`](../../docs/core_catalog/bindings/random.lm2#L1360)
+- [`random\pcg_output_xsh_rr_32_16`](../../docs/core_catalog/bindings/random.lm2#L2639)
 
-  **Call shape [`pcg_output_xsh_rr_32_16`](../../docs/core_catalog/bindings/random.lm2#L1360):**
+  **Call shape [`pcg_output_xsh_rr_32_16`](../../docs/core_catalog/bindings/random.lm2#L2639):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rr_32_16(input_state)
@@ -4720,9 +4720,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_3db0da1708211245).
 
-- [`random\pcg_output_xsh_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L1438)
+- [`random\pcg_output_xsh_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L2717)
 
-  **Call shape [`pcg_output_xsh_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L1438):**
+  **Call shape [`pcg_output_xsh_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L2717):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rr_64_32(input_state)
@@ -4734,9 +4734,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_08b3bd63c21be8b8).
 
-- [`random\pcg_output_xsh_rs_128_64`](../../docs/core_catalog/bindings/random.lm2#L1258)
+- [`random\pcg_output_xsh_rs_128_64`](../../docs/core_catalog/bindings/random.lm2#L1836)
 
-  **Call shape [`pcg_output_xsh_rs_128_64`](../../docs/core_catalog/bindings/random.lm2#L1258):**
+  **Call shape [`pcg_output_xsh_rs_128_64`](../../docs/core_catalog/bindings/random.lm2#L1836):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rs_128_64(input_state)
@@ -4748,11 +4748,11 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_939e7300341cad1b).
 
-- [`random\pcg_output_xsh_rs_16_8`](../../docs/core_catalog/bindings/random.lm2#L1311)
+- [`random\pcg_output_xsh_rs_16_8`](../../docs/core_catalog/bindings/random.lm2#L2590)
 
   XSH RS
 
-  **Call shape [`pcg_output_xsh_rs_16_8`](../../docs/core_catalog/bindings/random.lm2#L1311):**
+  **Call shape [`pcg_output_xsh_rs_16_8`](../../docs/core_catalog/bindings/random.lm2#L2590):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rs_16_8(input_state)
@@ -4764,9 +4764,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_da6e315c62fef63b).
 
-- [`random\pcg_output_xsh_rs_32_16`](../../docs/core_catalog/bindings/random.lm2#L1365)
+- [`random\pcg_output_xsh_rs_32_16`](../../docs/core_catalog/bindings/random.lm2#L2644)
 
-  **Call shape [`pcg_output_xsh_rs_32_16`](../../docs/core_catalog/bindings/random.lm2#L1365):**
+  **Call shape [`pcg_output_xsh_rs_32_16`](../../docs/core_catalog/bindings/random.lm2#L2644):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rs_32_16(input_state)
@@ -4778,9 +4778,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_defddfcd18dc2c4f).
 
-- [`random\pcg_output_xsh_rs_64_32`](../../docs/core_catalog/bindings/random.lm2#L1443)
+- [`random\pcg_output_xsh_rs_64_32`](../../docs/core_catalog/bindings/random.lm2#L2722)
 
-  **Call shape [`pcg_output_xsh_rs_64_32`](../../docs/core_catalog/bindings/random.lm2#L1443):**
+  **Call shape [`pcg_output_xsh_rs_64_32`](../../docs/core_catalog/bindings/random.lm2#L2722):**
 
   ```lm2
   random\pcg_c\pcg_output_xsh_rs_64_32(input_state)
@@ -4792,9 +4792,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_db76e632941d62d6).
 
-- [`random\pcg_output_xsl_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1263)
+- [`random\pcg_output_xsl_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1841)
 
-  **Call shape [`pcg_output_xsl_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1263):**
+  **Call shape [`pcg_output_xsl_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1841):**
 
   ```lm2
   random\pcg_c\pcg_output_xsl_rr_128_64(input_state)
@@ -4806,11 +4806,11 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_e2eb4f9fe839ea5a).
 
-- [`random\pcg_output_xsl_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L1449)
+- [`random\pcg_output_xsl_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L2728)
 
   XSL RR (only defined for >= 64 bits)
 
-  **Call shape [`pcg_output_xsl_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L1449):**
+  **Call shape [`pcg_output_xsl_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L2728):**
 
   ```lm2
   random\pcg_c\pcg_output_xsl_rr_64_32(input_state)
@@ -4822,9 +4822,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_465cc051c3a7faf9).
 
-- [`random\pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/bindings/random.lm2#L1224)
+- [`random\pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/bindings/random.lm2#L1802)
 
-  **Call shape [`pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/bindings/random.lm2#L1224):**
+  **Call shape [`pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/bindings/random.lm2#L1802):**
 
   ```lm2
   random\pcg_c\pcg_output_xsl_rr_rr_128_128(input_state)
@@ -4836,11 +4836,11 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_df650bdff5ac8312).
 
-- [`random\pcg_output_xsl_rr_rr_64_64`](../../docs/core_catalog/bindings/random.lm2#L1408)
+- [`random\pcg_output_xsl_rr_rr_64_64`](../../docs/core_catalog/bindings/random.lm2#L2687)
 
   XSL RR RR (only defined for >= 64 bits)
 
-  **Call shape [`pcg_output_xsl_rr_rr_64_64`](../../docs/core_catalog/bindings/random.lm2#L1408):**
+  **Call shape [`pcg_output_xsl_rr_rr_64_64`](../../docs/core_catalog/bindings/random.lm2#L2687):**
 
   ```lm2
   random\pcg_c\pcg_output_xsl_rr_rr_64_64(input_state)
@@ -4852,9 +4852,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_26d668aa85cf7482).
 
-- [`random\pcg_rotr_128`](../../docs/core_catalog/bindings/random.lm2#L2389)
+- [`random\pcg_rotr_128`](../../docs/core_catalog/bindings/random.lm2#L792)
 
-  **Call shape [`pcg_rotr_128`](../../docs/core_catalog/bindings/random.lm2#L2389):**
+  **Call shape [`pcg_rotr_128`](../../docs/core_catalog/bindings/random.lm2#L792):**
 
   ```lm2
   random\pcg_c\pcg_rotr_128(input_value input_rot)
@@ -4866,9 +4866,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_9c57dc7331564dea).
 
-- [`random\pcg_rotr_16`](../../docs/core_catalog/bindings/random.lm2#L2401)
+- [`random\pcg_rotr_16`](../../docs/core_catalog/bindings/random.lm2#L1705)
 
-  **Call shape [`pcg_rotr_16`](../../docs/core_catalog/bindings/random.lm2#L2401):**
+  **Call shape [`pcg_rotr_16`](../../docs/core_catalog/bindings/random.lm2#L1705):**
 
   ```lm2
   random\pcg_c\pcg_rotr_16(input_value input_rot)
@@ -4880,9 +4880,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_62d6371796764174).
 
-- [`random\pcg_rotr_32`](../../docs/core_catalog/bindings/random.lm2#L2413)
+- [`random\pcg_rotr_32`](../../docs/core_catalog/bindings/random.lm2#L1717)
 
-  **Call shape [`pcg_rotr_32`](../../docs/core_catalog/bindings/random.lm2#L2413):**
+  **Call shape [`pcg_rotr_32`](../../docs/core_catalog/bindings/random.lm2#L1717):**
 
   ```lm2
   random\pcg_c\pcg_rotr_32(input_value input_rot)
@@ -4894,9 +4894,9 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_4f29a9cd2f2ca546).
 
-- [`random\pcg_rotr_64`](../../docs/core_catalog/bindings/random.lm2#L2425)
+- [`random\pcg_rotr_64`](../../docs/core_catalog/bindings/random.lm2#L1729)
 
-  **Call shape [`pcg_rotr_64`](../../docs/core_catalog/bindings/random.lm2#L2425):**
+  **Call shape [`pcg_rotr_64`](../../docs/core_catalog/bindings/random.lm2#L1729):**
 
   ```lm2
   random\pcg_c\pcg_rotr_64(input_value input_rot)
@@ -4908,11 +4908,11 @@ These operations transform a generator's state encoding or output word. A pure o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_7249e14e362ba561).
 
-- [`random\pcg_rotr_8`](../../docs/core_catalog/bindings/random.lm2#L2438)
+- [`random\pcg_rotr_8`](../../docs/core_catalog/bindings/random.lm2#L1742)
 
   Rotate helper functions.
 
-  **Call shape [`pcg_rotr_8`](../../docs/core_catalog/bindings/random.lm2#L2438):**
+  **Call shape [`pcg_rotr_8`](../../docs/core_catalog/bindings/random.lm2#L1742):**
 
   ```lm2
   random\pcg_c\pcg_rotr_8(input_value input_rot)
@@ -4934,8 +4934,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.uint32_t: state
-        return: c.uint32_t
+        uint32_t: state
+        return: uint32_t
         run:
             return: random\pcg_output_rxs_m_xs_32_32(state)
 ```
@@ -4948,7 +4948,7 @@ Native inputs of this example:
 
 The check expects the native result: `2522215345`.
 
-[LMX example](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -4957,9 +4957,9 @@ Test execution status: `NOT_RUN`.
 
 **Arguments:** `rng` — PCG state; `_step_r` performs one state transition without returning a random output.
 
-- [`random\pcg_setseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1052)
+- [`random\pcg_setseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L2303)
 
-  **Call shape [`pcg_setseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1052):**
+  **Call shape [`pcg_setseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L2303):**
 
   ```lm2
   random\pcg_c\pcg_setseq_128_step_r(input_rng)
@@ -4971,9 +4971,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_386edb8b2808683a).
 
-- [`random\pcg_setseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1089)
+- [`random\pcg_setseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2340)
 
-  **Call shape [`pcg_setseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1089):**
+  **Call shape [`pcg_setseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2340):**
 
   ```lm2
   random\pcg_c\pcg_setseq_16_step_r(input_rng)
@@ -4985,9 +4985,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_2dbdcb9375b0cf96).
 
-- [`random\pcg_setseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L1126)
+- [`random\pcg_setseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2377)
 
-  **Call shape [`pcg_setseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L1126):**
+  **Call shape [`pcg_setseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2377):**
 
   ```lm2
   random\pcg_c\pcg_setseq_32_step_r(input_rng)
@@ -4999,9 +4999,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_3c8105777190659a).
 
-- [`random\pcg_setseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L1173)
+- [`random\pcg_setseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2424)
 
-  **Call shape [`pcg_setseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L1173):**
+  **Call shape [`pcg_setseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2424):**
 
   ```lm2
   random\pcg_c\pcg_setseq_64_step_r(input_rng)
@@ -5013,9 +5013,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_e232ab3a1ce16dd6).
 
-- [`random\pcg_setseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1191)
+- [`random\pcg_setseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2442)
 
-  **Call shape [`pcg_setseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1191):**
+  **Call shape [`pcg_setseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2442):**
 
   ```lm2
   random\pcg_c\pcg_setseq_8_step_r(input_rng)
@@ -5032,9 +5032,9 @@ Test execution status: `NOT_RUN`.
 
 **Arguments:** `rng` — PCG state; `_step_r` performs one state transition without returning a random output.
 
-- [`random\pcg_unique_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L697)
+- [`random\pcg_unique_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1948)
 
-  **Call shape [`pcg_unique_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L697):**
+  **Call shape [`pcg_unique_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1948):**
 
   ```lm2
   random\pcg_c\pcg_unique_128_step_r(input_rng)
@@ -5046,9 +5046,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_c2fffa71ec2e9b86).
 
-- [`random\pcg_unique_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L782)
+- [`random\pcg_unique_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2033)
 
-  **Call shape [`pcg_unique_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L782):**
+  **Call shape [`pcg_unique_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2033):**
 
   ```lm2
   random\pcg_c\pcg_unique_16_step_r(input_rng)
@@ -5060,9 +5060,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_6a256a82f3f2c9d2).
 
-- [`random\pcg_unique_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L864)
+- [`random\pcg_unique_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2115)
 
-  **Call shape [`pcg_unique_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L864):**
+  **Call shape [`pcg_unique_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2115):**
 
   ```lm2
   random\pcg_c\pcg_unique_32_step_r(input_rng)
@@ -5074,9 +5074,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_f3043c8df4332114).
 
-- [`random\pcg_unique_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L973)
+- [`random\pcg_unique_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2224)
 
-  **Call shape [`pcg_unique_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L973):**
+  **Call shape [`pcg_unique_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2224):**
 
   ```lm2
   random\pcg_c\pcg_unique_64_step_r(input_rng)
@@ -5088,9 +5088,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_231b7725c74f1aaf).
 
-- [`random\pcg_unique_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1005)
+- [`random\pcg_unique_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2256)
 
-  **Call shape [`pcg_unique_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1005):**
+  **Call shape [`pcg_unique_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2256):**
 
   ```lm2
   random\pcg_c\pcg_unique_8_step_r(input_rng)

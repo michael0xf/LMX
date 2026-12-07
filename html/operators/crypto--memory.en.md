@@ -12,10 +12,10 @@ Secret data needs a controlled lifetime: allocation, access protection and clear
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Authenticated encryption, hashing and secure-memory utilities. |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
 | Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L7) | Additional APR services: encoding, containers, XML and data access. |
-| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L23393) | Encryption, hashing, key exchange and digital signatures. |
+| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L27024) | Encryption, hashing, key exchange and digital signatures. |
 
 <a id="purpose-memory"></a>
 ## Memory and secret clearing
@@ -33,13 +33,13 @@ Functions take an input length or define one in their contract; comparisons conc
 | `alloc_count`, `free_count`, `cur_blocks`, `max_blocks`, `cur_used`, `max_used` | Output statistics: allocation/free and block counts, current/peak used bytes. |
 | `verify`, `verbose` | `verify` selects allocator verification mode; `verbose` enables self-test result output. |
 
-- [`crypto\crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L80)
+- [`crypto\crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L162)
 
   Timing attacks safe buffers comparison, where the executing time does not depend on the bytes compared but solely on the number of bytes.
 
   **Result:** 1 if the buffers are equals, 0 otherwise.
 
-  **Call shape [`apr_crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L80):**
+  **Call shape [`apr_crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L162):**
 
   ```lm2
   crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
@@ -51,9 +51,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d550a1a2d4518eb2).
 
-- [`crypto\crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L23403)
+- [`crypto\crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L27034)
 
-  **Call shape [`crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L23403):**
+  **Call shape [`crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L27034):**
 
   ```lm2
   crypto\monocypher\crypto_verify16(input_a input_b)
@@ -65,9 +65,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_4413cc7f1b85b981).
 
-- [`crypto\crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L23415)
+- [`crypto\crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L27046)
 
-  **Call shape [`crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L23415):**
+  **Call shape [`crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L27046):**
 
   ```lm2
   crypto\monocypher\crypto_verify32(input_a input_b)
@@ -79,9 +79,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_b5bd910ce5815e10).
 
-- [`crypto\crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L23427)
+- [`crypto\crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L27058)
 
-  **Call shape [`crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L23427):**
+  **Call shape [`crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L27058):**
 
   ```lm2
   crypto\monocypher\crypto_verify64(input_a input_b)
@@ -93,9 +93,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_ef1a6a609a38235d).
 
-- [`crypto\crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L1787)
+- [`crypto\crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L2337)
 
-  **Call shape [`crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L1787):**
+  **Call shape [`crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L2337):**
 
   ```lm2
   crypto\libsodium\crypto_verify_16(input_x input_y)
@@ -107,9 +107,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b6c75ca8553a4d67).
 
-- [`crypto\crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7796)
+- [`crypto\crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8692)
 
-  **Call shape [`crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7796):**
+  **Call shape [`crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8692):**
 
   ```lm2
   crypto\libsodium\crypto_verify_16_bytes()
@@ -121,9 +121,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ea70b7ae1d6ad8db).
 
-- [`crypto\crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L1793)
+- [`crypto\crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L2343)
 
-  **Call shape [`crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L1793):**
+  **Call shape [`crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L2343):**
 
   ```lm2
   crypto\libsodium\crypto_verify_32(input_x input_y)
@@ -135,9 +135,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_38bdeb86fed346cb).
 
-- [`crypto\crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7801)
+- [`crypto\crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8697)
 
-  **Call shape [`crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7801):**
+  **Call shape [`crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8697):**
 
   ```lm2
   crypto\libsodium\crypto_verify_32_bytes()
@@ -149,9 +149,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b4888334451b8e5b).
 
-- [`crypto\crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L1799)
+- [`crypto\crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L2349)
 
-  **Call shape [`crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L1799):**
+  **Call shape [`crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L2349):**
 
   ```lm2
   crypto\libsodium\crypto_verify_64(input_x input_y)
@@ -163,9 +163,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d563051360da473e).
 
-- [`crypto\crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7806)
+- [`crypto\crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8702)
 
-  **Call shape [`crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7806):**
+  **Call shape [`crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8702):**
 
   ```lm2
   crypto\libsodium\crypto_verify_64_bytes()
@@ -177,9 +177,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_86e069041f382bba).
 
-- [`crypto\crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L23772)
+- [`crypto\crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L27201)
 
-  **Call shape [`crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L23772):**
+  **Call shape [`crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L27201):**
 
   ```lm2
   crypto\monocypher\crypto_wipe(input_secret input_size)
@@ -191,11 +191,11 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_77bf5443b313f4b8).
 
-- [`crypto\mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L21953)
+- [`crypto\mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L25481)
 
   For size_t
 
-  **Call shape [`mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L21953):**
+  **Call shape [`mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L25481):**
 
   ```lm2
   crypto\mbedtls\mbedtls_calloc(input_n input_size)
@@ -207,14 +207,14 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7e9845d51658014e).
 
-- [`crypto\mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L12119)
+- [`crypto\mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L13138)
 
   Constant-time buffer comparison without branches.
 
   **Result:** Zero if the contents of the two buffers are the same,
   otherwise non-zero.
 
-  **Call shape [`mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L12119):**
+  **Call shape [`mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L13138):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ct_memcmp(input_a input_b input_n)
@@ -226,11 +226,11 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3e258986d53fd99d).
 
-- [`crypto\mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L21916)
+- [`crypto\mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L25444)
 
   Get the number of alloc/free so far.
 
-  **Call shape [`mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L21916):**
+  **Call shape [`mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L25444):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_count_get(input_alloc_count input_free_count)
@@ -242,11 +242,11 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e6dacaf3d584e9ae).
 
-- [`crypto\mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L21928)
+- [`crypto\mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L25456)
 
   Get the current heap usage
 
-  **Call shape [`mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L21928):**
+  **Call shape [`mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L25456):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_cur_get(input_cur_used input_cur_blocks)
@@ -258,11 +258,11 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1b47fc2545001bf3).
 
-- [`crypto\mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L12178)
+- [`crypto\mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L23002)
 
   Initialize use of stack-based memory allocator. The stack-based allocator does memory management inside the presented buffer and does not call calloc() and free(). It sets the global mbedtls_calloc() and mbedtls_free() pointers to its own functions. (Provided mbedtls_calloc() and mbedtls_free() are thread-safe if MBEDTLS_THREADING_C is defined)
 
-  **Call shape [`mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L12178):**
+  **Call shape [`mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L23002):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_init(input_buf input_len)
@@ -274,11 +274,11 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ee1c8bf06e33265f).
 
-- [`crypto\mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L21940)
+- [`crypto\mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L25468)
 
   Get the peak heap usage so far
 
-  **Call shape [`mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L21940):**
+  **Call shape [`mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L25468):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_max_get(input_max_used input_max_blocks)
@@ -290,11 +290,11 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6ea32c51993d6f71).
 
-- [`crypto\mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L20823)
+- [`crypto\mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L23389)
 
   Reset peak statistics
 
-  **Call shape [`mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L20823):**
+  **Call shape [`mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L23389):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_max_reset()
@@ -306,13 +306,13 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a0a6828289aab311).
 
-- [`crypto\mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10210)
+- [`crypto\mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11604)
 
   Checkup routine
 
   **Result:** 0 if successful, or 1 if a test failed
 
-  **Call shape [`mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10210):**
+  **Call shape [`mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11604):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(input_verbose)
@@ -324,11 +324,11 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d2a1a37b5c874c7e).
 
-- [`crypto\mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L20831)
+- [`crypto\mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L23397)
 
   Print out the status of the allocated memory (primarily for use after a program should have de-allocated all memory) Prints out a list of 'still allocated' blocks and their stack trace if MBEDTLS_MEMORY_BACKTRACE is defined.
 
-  **Call shape [`mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L20831):**
+  **Call shape [`mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L23397):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_status()
@@ -340,13 +340,13 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9084b3e60b9d35f2).
 
-- [`crypto\mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20799)
+- [`crypto\mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L23203)
 
   Verifies that all headers in the memory buffer are correct and contain sane values. Helps debug buffer-overflow errors.
 
   **Result:** 0 if verified, 1 otherwise
 
-  **Call shape [`mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20799):**
+  **Call shape [`mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L23203):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_verify()
@@ -358,11 +358,11 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c9a2f27a3239667d).
 
-- [`crypto\mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10323)
+- [`crypto\mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L11717)
 
   Determine when the allocator should automatically verify the state of the entire chain of headers / meta-data. (Default: MBEDTLS_MEMORY_VERIFY_NONE)
 
-  **Call shape [`mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10323):**
+  **Call shape [`mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L11717):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_set_verify(input_verify)
@@ -374,7 +374,7 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_550053a55b6c1634).
 
-- [`crypto\mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L13975)
+- [`crypto\mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L14321)
 
   Securely zeroize a buffer
 
@@ -398,7 +398,7 @@ Functions take an input length or define one in their contract; comparisons conc
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L13975):**
+  **Call shape [`mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L14321):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_zeroize(input_buf input_len)
@@ -410,9 +410,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_079021f9df6cbfc2).
 
-- [`crypto\add`](../../docs/core_catalog/bindings/crypto.lm2#L3743)
+- [`crypto\add`](../../docs/core_catalog/bindings/crypto.lm2#L4357)
 
-  **Call shape [`sodium_add`](../../docs/core_catalog/bindings/crypto.lm2#L3743):**
+  **Call shape [`sodium_add`](../../docs/core_catalog/bindings/crypto.lm2#L4357):**
 
   ```lm2
   crypto\libsodium\add(input_a input_b input_len)
@@ -424,11 +424,11 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b343b2679054f5b6).
 
-- [`crypto\compare`](../../docs/core_catalog/bindings/crypto.lm2#L2531)
+- [`crypto\compare`](../../docs/core_catalog/bindings/crypto.lm2#L3099)
 
   sodium_compare() returns -1 if b1_ < b2_, 1 if b1_ > b2_ and 0 if b1_ == b2_ It is suitable for lexicographical comparisons, or to compare nonces and counters stored in little-endian format. However, it is slower than sodium_memcmp().
 
-  **Call shape [`sodium_compare`](../../docs/core_catalog/bindings/crypto.lm2#L2531):**
+  **Call shape [`sodium_compare`](../../docs/core_catalog/bindings/crypto.lm2#L3099):**
 
   ```lm2
   crypto\libsodium\compare(input_b1_ input_b2_ input_len)
@@ -440,9 +440,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e3048d654678ee29).
 
-- [`crypto\increment`](../../docs/core_catalog/bindings/crypto.lm2#L4264)
+- [`crypto\increment`](../../docs/core_catalog/bindings/crypto.lm2#L4166)
 
-  **Call shape [`sodium_increment`](../../docs/core_catalog/bindings/crypto.lm2#L4264):**
+  **Call shape [`sodium_increment`](../../docs/core_catalog/bindings/crypto.lm2#L4166):**
 
   ```lm2
   crypto\libsodium\increment(input_n input_nlen)
@@ -454,9 +454,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e95343e13602e7d8).
 
-- [`crypto\is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L2543)
+- [`crypto\is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L3082)
 
-  **Call shape [`sodium_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L2543):**
+  **Call shape [`sodium_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L3082):**
 
   ```lm2
   crypto\libsodium\is_zero(input_n input_nlen)
@@ -468,11 +468,11 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3b7fa8c38651c23e).
 
-- [`crypto\memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L2559)
+- [`crypto\memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L3231)
 
   WARNING: sodium_memcmp() must be used to verify if two secret keys are equal, in constant time. It returns 0 if the keys are equal, and -1 if they differ. This function is not designed for lexicographical comparisons.
 
-  **Call shape [`sodium_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L2559):**
+  **Call shape [`sodium_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L3231):**
 
   ```lm2
   crypto\libsodium\memcmp(input_b1_ input_b2_ input_len)
@@ -484,9 +484,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e4ae2c1100fa775e).
 
-- [`crypto\pad`](../../docs/core_catalog/bindings/crypto.lm2#L5988)
+- [`crypto\pad`](../../docs/core_catalog/bindings/crypto.lm2#L4155)
 
-  **Call shape [`sodium_pad`](../../docs/core_catalog/bindings/crypto.lm2#L5988):**
+  **Call shape [`sodium_pad`](../../docs/core_catalog/bindings/crypto.lm2#L4155):**
 
   ```lm2
   crypto\libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input_blocksize input_max_buflen)
@@ -498,9 +498,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a453fb7e01628caa).
 
-- [`crypto\sub`](../../docs/core_catalog/bindings/crypto.lm2#L3750)
+- [`crypto\sub`](../../docs/core_catalog/bindings/crypto.lm2#L4364)
 
-  **Call shape [`sodium_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3750):**
+  **Call shape [`sodium_sub`](../../docs/core_catalog/bindings/crypto.lm2#L4364):**
 
   ```lm2
   crypto\libsodium\sub(input_a input_b input_len)
@@ -512,9 +512,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8b308f12298b51f7).
 
-- [`crypto\unpad`](../../docs/core_catalog/bindings/crypto.lm2#L5970)
+- [`crypto\unpad`](../../docs/core_catalog/bindings/crypto.lm2#L4137)
 
-  **Call shape [`sodium_unpad`](../../docs/core_catalog/bindings/crypto.lm2#L5970):**
+  **Call shape [`sodium_unpad`](../../docs/core_catalog/bindings/crypto.lm2#L4137):**
 
   ```lm2
   crypto\libsodium\unpad(input_unpadded_buflen_p input_buf input_padded_buflen input_blocksize)
@@ -536,8 +536,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962: a
-        c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962: b
+        const_uint8_t_array_16_parameter: a
+        const_uint8_t_array_16_parameter: b
         return: int
         run:
             return: crypto\crypto_verify16(a b)
@@ -557,7 +557,7 @@ Conditions of this example:
 
 The check expects the native result: `-1`.
 
-[LMX example](../../docs/core_catalog/bindings/systems_monocypher.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/systems_monocypher.help.lm2#L65)
+[LMX example](../../docs/core_catalog/bindings/systems_monocypher.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/systems_monocypher.help.lm2#L66)
 
 Test execution status: `NOT_RUN`.
 
@@ -567,11 +567,11 @@ Clearing removes a value from the specified buffer before reuse or release.
 
 `buffer`/`pnt` is the span to clear, and `size`/`len` is its byte length. Sodium_stackzero takes only the number of stack bytes to clear.
 
-- [`crypto\crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L153)
+- [`crypto\crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L175)
 
   Always zero out the buffer provided, without being optimized out by the compiler.
 
-  **Call shape [`apr_crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L153):**
+  **Call shape [`apr_crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L175):**
 
   ```lm2
   crypto\apr_util\crypto_memzero(input_buffer input_size)
@@ -583,11 +583,11 @@ Clearing removes a value from the specified buffer before reuse or release.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_23fe10a3d3c364cd).
 
-- [`crypto\memzero`](../../docs/core_catalog/bindings/crypto.lm2#L5099)
+- [`crypto\memzero`](../../docs/core_catalog/bindings/crypto.lm2#L6927)
 
   LCOV_EXCL_STOP
 
-  **Call shape [`sodium_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L5099):**
+  **Call shape [`sodium_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L6927):**
 
   ```lm2
   crypto\libsodium\memzero(input_pnt input_len)
@@ -599,9 +599,9 @@ Clearing removes a value from the specified buffer before reuse or release.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_389c19e5a11ae6ca).
 
-- [`crypto\stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L1751)
+- [`crypto\stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L2301)
 
-  **Call shape [`sodium_stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L1751):**
+  **Call shape [`sodium_stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L2301):**
 
   ```lm2
   crypto\libsodium\stackzero(input_len)
@@ -623,9 +623,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 | `size`, `count` | `malloc` takes bytes; `allocarray` takes `count` elements of `size` bytes each. |
 | `calloc_func`, `free_func` | Paired zero-initializing allocation and release functions for Mbed TLS. |
 
-- [`crypto\mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L20864)
+- [`crypto\mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L23761)
 
-  **Call shape [`mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L20864):**
+  **Call shape [`mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L23761):**
 
   ```lm2
   crypto\mbedtls\mbedtls_free(input_ptr)
@@ -637,11 +637,11 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4e1c4e7f30e3f3d0).
 
-- [`crypto\mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L20817)
+- [`crypto\mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L23383)
 
   Free the mutex for thread-safety and clear remaining memory
 
-  **Call shape [`mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L20817):**
+  **Call shape [`mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L23383):**
 
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_free()
@@ -653,13 +653,13 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac387f3c0e2ec5eb).
 
-- [`crypto\mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L12836)
+- [`crypto\mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L13423)
 
   This function dynamically sets the memory-management functions used by the library, during runtime.
 
   **Result:** `0.`
 
-  **Call shape [`mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L12836):**
+  **Call shape [`mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L13423):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_calloc_free(input_calloc_func input_free_func)
@@ -671,7 +671,7 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_249e120be9073bff).
 
-- [`crypto\mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L20837)
+- [`crypto\mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L23403)
 
   Library deinitialization.
 
@@ -694,7 +694,7 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L20837):**
+  **Call shape [`mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L23403):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_crypto_free()
@@ -706,11 +706,11 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fd9ac983416ebc3d).
 
-- [`crypto\mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L20843)
+- [`crypto\mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L23409)
 
   Free global mutexes.
 
-  **Call shape [`mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L20843):**
+  **Call shape [`mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L23409):**
 
   ```lm2
   crypto\mbedtls\mbedtls_threading_free_alt()
@@ -722,9 +722,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_093e2d69c5980e26).
 
-- [`crypto\allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L8024)
+- [`crypto\allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L9045)
 
-  **Call shape [`sodium_allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L8024):**
+  **Call shape [`sodium_allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L9045):**
 
   ```lm2
   crypto\libsodium\allocarray(input_count input_size)
@@ -736,9 +736,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0bdc4cae31a5f6ab).
 
-- [`crypto\free`](../../docs/core_catalog/bindings/crypto.lm2#L7881)
+- [`crypto\free`](../../docs/core_catalog/bindings/crypto.lm2#L8820)
 
-  **Call shape [`sodium_free`](../../docs/core_catalog/bindings/crypto.lm2#L7881):**
+  **Call shape [`sodium_free`](../../docs/core_catalog/bindings/crypto.lm2#L8820):**
 
   ```lm2
   crypto\libsodium\free(input_ptr)
@@ -750,11 +750,11 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9324cacd5eb5c486).
 
-- [`crypto\malloc`](../../docs/core_catalog/bindings/crypto.lm2#L1761)
+- [`crypto\malloc`](../../docs/core_catalog/bindings/crypto.lm2#L2311)
 
   WARNING: sodium_malloc() and sodium_allocarray() are not general-purpose allocation functions.
 
-  **Call shape [`sodium_malloc`](../../docs/core_catalog/bindings/crypto.lm2#L1761):**
+  **Call shape [`sodium_malloc`](../../docs/core_catalog/bindings/crypto.lm2#L2311):**
 
   ```lm2
   crypto\libsodium\malloc(input_size)
@@ -766,9 +766,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b457e144ef0bce0e).
 
-- [`crypto\mlock`](../../docs/core_catalog/bindings/crypto.lm2#L5082)
+- [`crypto\mlock`](../../docs/core_catalog/bindings/crypto.lm2#L6910)
 
-  **Call shape [`sodium_mlock`](../../docs/core_catalog/bindings/crypto.lm2#L5082):**
+  **Call shape [`sodium_mlock`](../../docs/core_catalog/bindings/crypto.lm2#L6910):**
 
   ```lm2
   crypto\libsodium\mlock(input_addr input_len)
@@ -780,9 +780,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_03697c8e597209c5).
 
-- [`crypto\mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L7863)
+- [`crypto\mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L8802)
 
-  **Call shape [`sodium_mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L7863):**
+  **Call shape [`sodium_mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L8802):**
 
   ```lm2
   crypto\libsodium\mprotect_noaccess(input_ptr)
@@ -794,9 +794,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_69ee2d858cbb870a).
 
-- [`crypto\mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L7868)
+- [`crypto\mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L8807)
 
-  **Call shape [`sodium_mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L7868):**
+  **Call shape [`sodium_mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L8807):**
 
   ```lm2
   crypto\libsodium\mprotect_readonly(input_ptr)
@@ -808,9 +808,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_73035ab3af21ae9d).
 
-- [`crypto\mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L7873)
+- [`crypto\mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L8812)
 
-  **Call shape [`sodium_mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L7873):**
+  **Call shape [`sodium_mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L8812):**
 
   ```lm2
   crypto\libsodium\mprotect_readwrite(input_ptr)
@@ -822,9 +822,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d0bbf7e9dc7fcec4).
 
-- [`crypto\munlock`](../../docs/core_catalog/bindings/crypto.lm2#L5088)
+- [`crypto\munlock`](../../docs/core_catalog/bindings/crypto.lm2#L6916)
 
-  **Call shape [`sodium_munlock`](../../docs/core_catalog/bindings/crypto.lm2#L5088):**
+  **Call shape [`sodium_munlock`](../../docs/core_catalog/bindings/crypto.lm2#L6916):**
 
   ```lm2
   crypto\libsodium\munlock(input_addr input_len)

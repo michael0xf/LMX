@@ -405,295 +405,295 @@ C99SignatureData_databases_hiredis:
 
 C99Signatures_databases_hiredis:
     Facades:
-        c99_vsnprintf :: db\redis\hiredis\mixed_ref_char_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_va_list\str_size_format_ap_to_int
-        dictAdd :: db\redis\hiredis\mixed_ref_c_dict_ref__ref_\ht_key_val_to_int
-        dictCreate :: db\redis\hiredis\mixed_ref_c_dictType_ref_\type_privDataPtr_to_ref_c_dict
-        dictDelete :: db\redis\hiredis\mixed_ref_c_dict_c_lmx_databases_hiredis_readonly_void_546c227e1e\ht_key_to_int
-        dictExpand :: db\redis\hiredis\mixed_ref_c_dict_c_lmx_databases_hiredis_unsigned_long_982b1b0038\ht_size_to_int
-        dictFind :: db\redis\hiredis\mixed_ref_c_dict_c_lmx_databases_hiredis_readonly_void_546c227e1e\ht_key_to_ref_c_dictEntry
-        dictGenHashFunction :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_unsigned_char_3fa485b21f_int\buf_len_to_unsigned
-        dictInitIterator :: db\redis\hiredis\mixed_ref_c_dictIterator_ref_c_dict\iter_ht_to_void
-        dictNext :: db\redis\hiredis\ref_c_dictIterator\iter_to_ref_c_dictEntry
-        dictRelease :: db\redis\hiredis\ref_c_dict\ht_to_void
-        dictReplace :: db\redis\hiredis\mixed_ref_c_dict_ref__ref_\ht_key_val_to_int
-        ffc_from_chars_double :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_872a968c3933\start_end_out_to_c_ffc_result
-        ffc_from_chars_double_options :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_1f912e7a0210\start_end_out_options_to_c_ffc_result
-        ffc_from_chars_float :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_31f73f632934\start_end_out_to_c_ffc_result
-        ffc_from_chars_float_options :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_ee2a14d940c8\start_end_out_options_to_c_ffc_result
-        ffc_parse_double :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_ref_double\len_input_out_to_c_ffc_result
-        ffc_parse_double_simple :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_ref_c_ffc_outcome\len_input_outcome_to_double
-        ffc_parse_float :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_ref_float\len_s_out_to_c_ffc_result
-        ffc_parse_float_simple :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_ref_c_ffc_outcome\len_s_outcome_to_float
-        ffc_parse_i32 :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_int32_t\len_input_base_out_to_c_ffc_result
-        ffc_parse_i32_simple :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_ffc_outcome\len_input_base_outcome_to_c_int32_t
-        ffc_parse_i64 :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_int64_t\len_input_base_out_to_c_ffc_result
-        ffc_parse_i64_simple :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_ffc_outcome\len_input_base_outcome_to_c_int64_t
-        ffc_parse_json_number :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_ab4ee6382c82\start_end_out_to_c_ffc_result
-        ffc_parse_options_default :: db\redis\hiredis\none\empty_to_c_ffc_parse_options
-        ffc_parse_u32 :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_uint32_t\len_input_base_out_to_c_ffc_result
-        ffc_parse_u32_simple :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_ffc_outcome\len_input_base_outcome_to_c_uint32_t
-        ffc_parse_u64 :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_uint64_t\len_input_base_out_to_c_ffc_result
-        ffc_parse_u64_simple :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_ffc_outcome\len_input_base_outcome_to_c_uint64_t
-        freeRedisRunLoop :: db\redis\hiredis\ref_c_RedisRunLoop\redisRunLoop_to_int
+        c99_vsnprintf :: db\redis\hiredis\mixed_ref_char_size_t_const_char_ptr_va_list\str_size_format_ap_to_int
+        dictAdd :: db\redis\hiredis\mixed_ref_dict_ref__ref_\ht_key_val_to_int
+        dictCreate :: db\redis\hiredis\mixed_ref_dictType_ref_\type_privDataPtr_to_ref_dict
+        dictDelete :: db\redis\hiredis\mixed_ref_dict_const_void_ptr\ht_key_to_int
+        dictExpand :: db\redis\hiredis\mixed_ref_dict_ulong\ht_size_to_int
+        dictFind :: db\redis\hiredis\mixed_ref_dict_const_void_ptr\ht_key_to_ref_dictEntry
+        dictGenHashFunction :: db\redis\hiredis\mixed_const_uchar_ptr_int\buf_len_to_uint
+        dictInitIterator :: db\redis\hiredis\mixed_ref_dictIterator_ref_dict\iter_ht_to_void
+        dictNext :: db\redis\hiredis\ref_dictIterator\iter_to_ref_dictEntry
+        dictRelease :: db\redis\hiredis\ref_dict\ht_to_void
+        dictReplace :: db\redis\hiredis\mixed_ref_dict_ref__ref_\ht_key_val_to_int
+        ffc_from_chars_double :: db\redis\hiredis\mixed_const_char_ptr_const_char_ptr_ref_double\start_end_out_to_ffc_result
+        ffc_from_chars_double_options :: db\redis\hiredis\mixed_const_char_ptr_const_char_ptr_ref_double_ffc_parse_options\start_end_out_options_to_ffc_result
+        ffc_from_chars_float :: db\redis\hiredis\mixed_const_char_ptr_const_char_ptr_ref_float\start_end_out_to_ffc_result
+        ffc_from_chars_float_options :: db\redis\hiredis\mixed_const_char_ptr_const_char_ptr_ref_float_ffc_parse_options\start_end_out_options_to_ffc_result
+        ffc_parse_double :: db\redis\hiredis\mixed_size_t_const_char_ptr_ref_double\len_input_out_to_ffc_result
+        ffc_parse_double_simple :: db\redis\hiredis\mixed_size_t_const_char_ptr_ref_ffc_outcome\len_input_outcome_to_double
+        ffc_parse_float :: db\redis\hiredis\mixed_size_t_const_char_ptr_ref_float\len_s_out_to_ffc_result
+        ffc_parse_float_simple :: db\redis\hiredis\mixed_size_t_const_char_ptr_ref_ffc_outcome\len_s_outcome_to_float
+        ffc_parse_i32 :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_int32_t\len_input_base_out_to_ffc_result
+        ffc_parse_i32_simple :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_ffc_outcome\len_input_base_outcome_to_int32_t
+        ffc_parse_i64 :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_int64_t\len_input_base_out_to_ffc_result
+        ffc_parse_i64_simple :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_ffc_outcome\len_input_base_outcome_to_int64_t
+        ffc_parse_json_number :: db\redis\hiredis\mixed_const_char_ptr_const_char_ptr_ref_ffc_json_number\start_end_out_to_ffc_result
+        ffc_parse_options_default :: db\redis\hiredis\none\empty_to_ffc_parse_options
+        ffc_parse_u32 :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_uint32_t\len_input_base_out_to_ffc_result
+        ffc_parse_u32_simple :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_ffc_outcome\len_input_base_outcome_to_uint32_t
+        ffc_parse_u64 :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_uint64_t\len_input_base_out_to_ffc_result
+        ffc_parse_u64_simple :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_ffc_outcome\len_input_base_outcome_to_uint64_t
+        freeRedisRunLoop :: db\redis\hiredis\ref_RedisRunLoop\redisRunLoop_to_int
         freeReplyObject :: db\redis\hiredis\ref_\reply_to_void
         hi_calloc :: db\redis\hiredis\size_t\nmemb_size_to_ref_
         hi_free :: db\redis\hiredis\ref_\ptr_to_void
         hi_malloc :: db\redis\hiredis\size_t\size_to_ref_
         hi_realloc :: db\redis\hiredis\mixed_ref__size_t\ptr_size
-        hi_strdup :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_char_a7c522305d\str_to_ref_char
+        hi_strdup :: db\redis\hiredis\const_char_ptr\str_to_ref_char
         hiredisResetAllocators :: db\redis\hiredis\none\empty_to_void
-        hiredisSetAllocators :: db\redis\hiredis\ref_c_hiredisAllocFuncs\ha_to_c_hiredisAllocFuncs
-        on_handle_close :: db\redis\hiredis\ref_c_uv_handle_t\handle_to_void
-        on_timer_close :: db\redis\hiredis\ref_c_uv_handle_t\handle_to_void
+        hiredisSetAllocators :: db\redis\hiredis\ref_hiredisAllocFuncs\ha_to_hiredisAllocFuncs
+        on_handle_close :: db\redis\hiredis\ref_uv_handle_t\handle_to_void
+        on_timer_close :: db\redis\hiredis\ref_uv_handle_t\handle_to_void
         redisAeAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisAeAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisAeAttach :: db\redis\hiredis\mixed_ref_c_aeEventLoop_ref_c_redisAsyncContext\loop_ac_to_int
+        redisAeAttach :: db\redis\hiredis\mixed_ref_aeEventLoop_ref_redisAsyncContext\loop_ac_to_int
         redisAeCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisAeDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisAeDelWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisAeReadEvent :: db\redis\hiredis\mixed_ref_c_aeEventLoop_int_ref__int\el_fd_privdata_mask_to_void
-        redisAeWriteEvent :: db\redis\hiredis\mixed_ref_c_aeEventLoop_int_ref__int\el_fd_privdata_mask_to_void
-        redisAppendCommandArgv :: db\redis\hiredis\mixed_ref_c_redisContext_int_c_lmx_databases_hiredis_readonly_char_5_8bfae5748271\c_argc_argv_argvlen_to_int
-        redisAppendFormattedCommand :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_char_a7c522305d_size_t\c_cmd_len_to_int
-        redisAsyncCommandArgv :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_redisCallbackFn_ref__int_c_lmx_d_c0ed3c1a5aeb\ac_fn_privdata_argc_argv_argvlen_to_int
-        redisAsyncConnect :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int\ip_port_to_ref_c_redisAsyncContext
-        redisAsyncConnectBind :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_c_lmx_dat_abdc6f1309a9\ip_port_source_addr_to_ref_c_redisAsyncContext
-        redisAsyncConnectBindWithReuse :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_c_lmx_dat_abdc6f1309a9\ip_port_source_addr_to_ref_c_redisAsyncContext
-        redisAsyncConnectUnix :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_char_a7c522305d\path_to_ref_c_redisAsyncContext
-        redisAsyncConnectWithOptions :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_redisOptions_399ceaa51e\options_to_ref_c_redisAsyncContext
-        redisAsyncDisconnect :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_void
-        redisAsyncFormattedCommand :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_redisCallbackFn_ref__c_lmx_datab_4c29213a663c\ac_fn_privdata_cmd_len_to_int
-        redisAsyncFree :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_void
-        redisAsyncHandleRead :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_void
-        redisAsyncHandleTimeout :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_void
-        redisAsyncHandleWrite :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_void
-        redisAsyncRead :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_void
-        redisAsyncSetConnectCallback :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_redisConnectCallback\ac_fn_to_int
-        redisAsyncSetConnectCallbackNC :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_redisConnectCallbackNC\ac_fn_to_int
-        redisAsyncSetDisconnectCallback :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_redisDisconnectCallback\ac_fn_to_int
-        redisAsyncSetPushCallback :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_redisAsyncPushFn\ac_fn_to_ref_c_redisAsyncPushFn
-        redisAsyncSetTimeout :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\ac_tv_to_int
-        redisAsyncWrite :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_void
-        redisBufferRead :: db\redis\hiredis\ref_c_redisContext\c_to_int
-        redisBufferWrite :: db\redis\hiredis\mixed_ref_c_redisContext_ref_int\c_done_to_int
-        redisCheckConnectDone :: db\redis\hiredis\mixed_ref_c_redisContext_ref_int\c_completed_to_int
-        redisCheckSocketError :: db\redis\hiredis\ref_c_redisContext\c_to_int
-        redisCommandArgv :: db\redis\hiredis\mixed_ref_c_redisContext_int_c_lmx_databases_hiredis_readonly_char_5_8bfae5748271\c_argc_argv_argvlen_to_ref_
-        redisConnect :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int\ip_port_to_ref_c_redisContext
-        redisConnectBindNonBlock :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_c_lmx_dat_abdc6f1309a9\ip_port_source_addr_to_ref_c_redisContext
-        redisConnectBindNonBlockWithReuse :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_c_lmx_dat_abdc6f1309a9\ip_port_source_addr_to_ref_c_redisContext
-        redisConnectFd :: db\redis\hiredis\c_redisFD\fd_to_ref_c_redisContext
-        redisConnectNonBlock :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int\ip_port_to_ref_c_redisContext
-        redisConnectUnix :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_char_a7c522305d\path_to_ref_c_redisContext
-        redisConnectUnixNonBlock :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_char_a7c522305d\path_to_ref_c_redisContext
-        redisConnectUnixWithTimeout :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_f8f1dd0b9b94\path_tv_to_ref_c_redisContext
-        redisConnectWithOptions :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_redisOptions_399ceaa51e\options_to_ref_c_redisContext
-        redisConnectWithTimeout :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_c_lmx_dat_c1660371528c\ip_port_tv_to_ref_c_redisContext
-        redisContextConnectBindTcp :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_char_a7c52_72bc4139e3f6\c_addr_port_timeout_source_addr_to_int
-        redisContextConnectTcp :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_char_a7c52_207ee7d162fd\c_addr_port_timeout_to_int
-        redisContextConnectUnix :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_char_a7c52_f779210b1e35\c_path_timeout_to_int
-        redisContextSetTcpUserTimeout :: db\redis\hiredis\mixed_ref_c_redisContext_unsigned\c_timeout_to_int
-        redisContextSetTimeout :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_struct_timeval_9bad232db7\c_tv_to_int
-        redisCreateSSLContext :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_a8c0fe81fe58\cacert_filename_capath_cert_filename_private_key_filename_server_nam_4017a785f10e
-        redisCreateSSLContextWithOptions :: db\redis\hiredis\mixed_ref_c_redisSSLOptions_ref_c_redisSSLContextError\options_error_to_ref_c_redisSSLContext
-        redisEnableKeepAlive :: db\redis\hiredis\ref_c_redisContext\c_to_int
-        redisEnableKeepAliveWithInterval :: db\redis\hiredis\mixed_ref_c_redisContext_int\c_interval_to_int
-        redisFormatCommandArgv :: db\redis\hiredis\mixed_ref_ref_char_int_c_lmx_databases_hiredis_readonly_char_5cf187b_e1adb7121ccd\target_argc_argv_argvlen_to_c_lmx_databases_hiredis_long_long_ab8c7467e7
-        redisFormatSdsCommandArgv :: db\redis\hiredis\mixed_ref_c_sds_int_c_lmx_databases_hiredis_readonly_char_5cf187b9a7_1ffd130caf74\target_argc_argv_argvlen_to_c_lmx_databases_hiredis_long_long_ab8c7467e7
-        redisFree :: db\redis\hiredis\ref_c_redisContext\c_to_void
+        redisAeReadEvent :: db\redis\hiredis\mixed_ref_aeEventLoop_int_ref__int\el_fd_privdata_mask_to_void
+        redisAeWriteEvent :: db\redis\hiredis\mixed_ref_aeEventLoop_int_ref__int\el_fd_privdata_mask_to_void
+        redisAppendCommandArgv :: db\redis\hiredis\mixed_ref_redisContext_int_const_char_ptr_ptr_const_size_t_ptr\c_argc_argv_argvlen_to_int
+        redisAppendFormattedCommand :: db\redis\hiredis\mixed_ref_redisContext_const_char_ptr_size_t\c_cmd_len_to_int
+        redisAsyncCommandArgv :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_redisCallbackFn_ref__int_const_char_8689da7e73f1\ac_fn_privdata_argc_argv_argvlen_to_int
+        redisAsyncConnect :: db\redis\hiredis\mixed_const_char_ptr_int\ip_port_to_ref_redisAsyncContext
+        redisAsyncConnectBind :: db\redis\hiredis\mixed_const_char_ptr_int_const_char_ptr\ip_port_source_addr_to_ref_redisAsyncContext
+        redisAsyncConnectBindWithReuse :: db\redis\hiredis\mixed_const_char_ptr_int_const_char_ptr\ip_port_source_addr_to_ref_redisAsyncContext
+        redisAsyncConnectUnix :: db\redis\hiredis\const_char_ptr\path_to_ref_redisAsyncContext
+        redisAsyncConnectWithOptions :: db\redis\hiredis\ref_const_redisOptions\options_to_ref_redisAsyncContext
+        redisAsyncDisconnect :: db\redis\hiredis\ref_redisAsyncContext\ac_to_void
+        redisAsyncFormattedCommand :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_redisCallbackFn_ref__const_char_ptr_size_t\ac_fn_privdata_cmd_len_to_int
+        redisAsyncFree :: db\redis\hiredis\ref_redisAsyncContext\ac_to_void
+        redisAsyncHandleRead :: db\redis\hiredis\ref_redisAsyncContext\ac_to_void
+        redisAsyncHandleTimeout :: db\redis\hiredis\ref_redisAsyncContext\ac_to_void
+        redisAsyncHandleWrite :: db\redis\hiredis\ref_redisAsyncContext\ac_to_void
+        redisAsyncRead :: db\redis\hiredis\ref_redisAsyncContext\ac_to_void
+        redisAsyncSetConnectCallback :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_redisConnectCallback\ac_fn_to_int
+        redisAsyncSetConnectCallbackNC :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_redisConnectCallbackNC\ac_fn_to_int
+        redisAsyncSetDisconnectCallback :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_redisDisconnectCallback\ac_fn_to_int
+        redisAsyncSetPushCallback :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_redisAsyncPushFn\ac_fn_to_ref_redisAsyncPushFn
+        redisAsyncSetTimeout :: db\redis\hiredis\mixed_ref_redisAsyncContext_struct_timeval\ac_tv_to_int
+        redisAsyncWrite :: db\redis\hiredis\ref_redisAsyncContext\ac_to_void
+        redisBufferRead :: db\redis\hiredis\ref_redisContext\c_to_int
+        redisBufferWrite :: db\redis\hiredis\mixed_ref_redisContext_ref_int\c_done_to_int
+        redisCheckConnectDone :: db\redis\hiredis\mixed_ref_redisContext_ref_int\c_completed_to_int
+        redisCheckSocketError :: db\redis\hiredis\ref_redisContext\c_to_int
+        redisCommandArgv :: db\redis\hiredis\mixed_ref_redisContext_int_const_char_ptr_ptr_const_size_t_ptr\c_argc_argv_argvlen_to_ref_
+        redisConnect :: db\redis\hiredis\mixed_const_char_ptr_int\ip_port_to_ref_redisContext
+        redisConnectBindNonBlock :: db\redis\hiredis\mixed_const_char_ptr_int_const_char_ptr\ip_port_source_addr_to_ref_redisContext
+        redisConnectBindNonBlockWithReuse :: db\redis\hiredis\mixed_const_char_ptr_int_const_char_ptr\ip_port_source_addr_to_ref_redisContext
+        redisConnectFd :: db\redis\hiredis\redisFD_arguments\fd_to_ref_redisContext
+        redisConnectNonBlock :: db\redis\hiredis\mixed_const_char_ptr_int\ip_port_to_ref_redisContext
+        redisConnectUnix :: db\redis\hiredis\const_char_ptr\path_to_ref_redisContext
+        redisConnectUnixNonBlock :: db\redis\hiredis\const_char_ptr\path_to_ref_redisContext
+        redisConnectUnixWithTimeout :: db\redis\hiredis\mixed_const_char_ptr_const_struct_timeval\path_tv_to_ref_redisContext
+        redisConnectWithOptions :: db\redis\hiredis\ref_const_redisOptions\options_to_ref_redisContext
+        redisConnectWithTimeout :: db\redis\hiredis\mixed_const_char_ptr_int_const_struct_timeval\ip_port_tv_to_ref_redisContext
+        redisContextConnectBindTcp :: db\redis\hiredis\mixed_ref_redisContext_const_char_ptr_int_ref_const_struct_timeval_const_char_ptr\c_addr_port_timeout_source_addr_to_int
+        redisContextConnectTcp :: db\redis\hiredis\mixed_ref_redisContext_const_char_ptr_int_ref_const_struct_timeval\c_addr_port_timeout_to_int
+        redisContextConnectUnix :: db\redis\hiredis\mixed_ref_redisContext_const_char_ptr_ref_const_struct_timeval\c_path_timeout_to_int
+        redisContextSetTcpUserTimeout :: db\redis\hiredis\mixed_ref_redisContext_uint\c_timeout_to_int
+        redisContextSetTimeout :: db\redis\hiredis\mixed_ref_redisContext_const_struct_timeval\c_tv_to_int
+        redisCreateSSLContext :: db\redis\hiredis\mixed_const_char_ptr_const_char_ptr_const_char_ptr_const_char_ptr_co_c4bc818b8487\cacert_filename_capath_cert_filename_private_key_filename_server_nam_09ddf2f98f1b
+        redisCreateSSLContextWithOptions :: db\redis\hiredis\mixed_ref_redisSSLOptions_ref_redisSSLContextError\options_error_to_ref_redisSSLContext
+        redisEnableKeepAlive :: db\redis\hiredis\ref_redisContext\c_to_int
+        redisEnableKeepAliveWithInterval :: db\redis\hiredis\mixed_ref_redisContext_int\c_interval_to_int
+        redisFormatCommandArgv :: db\redis\hiredis\mixed_ref_ref_char_int_const_char_ptr_ptr_const_size_t_ptr\target_argc_argv_argvlen_to_longlong
+        redisFormatSdsCommandArgv :: db\redis\hiredis\mixed_ref_sds_int_const_char_ptr_ptr_const_size_t_ptr\target_argc_argv_argvlen_to_longlong
+        redisFree :: db\redis\hiredis\ref_redisContext\c_to_void
         redisFreeCommand :: db\redis\hiredis\ref_char\cmd_to_void
-        redisFreeKeepFd :: db\redis\hiredis\ref_c_redisContext\c_to_c_redisFD
-        redisFreeSSLContext :: db\redis\hiredis\ref_c_redisSSLContext\redis_ssl_ctx_to_void
-        redisFreeSdsCommand :: db\redis\hiredis\c_sds\cmd_to_void
-        redisGetReply :: db\redis\hiredis\mixed_ref_c_redisContext_ref_ref_\c_reply_to_int
-        redisGetReplyFromReader :: db\redis\hiredis\mixed_ref_c_redisContext_ref_ref_\c_reply_to_int
+        redisFreeKeepFd :: db\redis\hiredis\ref_redisContext\c_to_redisFD
+        redisFreeSSLContext :: db\redis\hiredis\ref_redisSSLContext\redis_ssl_ctx_to_void
+        redisFreeSdsCommand :: db\redis\hiredis\sds_arguments\cmd_to_void
+        redisGetReply :: db\redis\hiredis\mixed_ref_redisContext_ref_ref_\c_reply_to_int
+        redisGetReplyFromReader :: db\redis\hiredis\mixed_ref_redisContext_ref_ref_\c_reply_to_int
         redisInitOpenSSL :: db\redis\hiredis\none\empty_to_int
-        redisInitiateSSL :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_struct_ssl_st_a49444bfcb\c_ssl_to_int
-        redisInitiateSSLWithContext :: db\redis\hiredis\mixed_ref_c_redisContext_ref_c_redisSSLContext\c_redis_ssl_ctx_to_int
+        redisInitiateSSL :: db\redis\hiredis\mixed_ref_redisContext_ref_struct_ssl_st\c_ssl_to_int
+        redisInitiateSSLWithContext :: db\redis\hiredis\mixed_ref_redisContext_ref_redisSSLContext\c_redis_ssl_ctx_to_int
         redisIvykisAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisIvykisAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisIvykisAttach :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_int
+        redisIvykisAttach :: db\redis\hiredis\ref_redisAsyncContext\ac_to_int
         redisIvykisCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisIvykisDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisIvykisDelWrite :: db\redis\hiredis\ref_\privdata_to_void
         redisIvykisReadEvent :: db\redis\hiredis\ref_\arg_to_void
         redisIvykisWriteEvent :: db\redis\hiredis\ref_\arg_to_void
-        redisKeepAlive :: db\redis\hiredis\mixed_ref_c_redisContext_int\c_interval_to_int
+        redisKeepAlive :: db\redis\hiredis\mixed_ref_redisContext_int\c_interval_to_int
         redisLibevAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibevAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibevAttach :: db\redis\hiredis\c_lmx_databases_hiredis_EV_P__redisAsyncContext_4cab6ea435\ac_to_int
+        redisLibevAttach :: db\redis\hiredis\ref_EV_P__redisAsyncContext\ac_to_int
         redisLibevCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisLibevDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibevDelWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibevReadEvent :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_EV_P__ev_io_34d16f40d3_int\watcher_revents_to_void
-        redisLibevSetTimeout :: db\redis\hiredis\mixed_ref__c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\privdata_tv_to_void
+        redisLibevReadEvent :: db\redis\hiredis\mixed_ref_EV_P__ev_io_int\watcher_revents_to_void
+        redisLibevSetTimeout :: db\redis\hiredis\mixed_ref__struct_timeval\privdata_tv_to_void
         redisLibevStopTimer :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibevTimeout :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_EV_P__ev_timer_74f9202fac_int\timer_revents_to_void
-        redisLibevWriteEvent :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_EV_P__ev_io_34d16f40d3_int\watcher_revents_to_void
+        redisLibevTimeout :: db\redis\hiredis\mixed_ref_EV_P__ev_timer_int\timer_revents_to_void
+        redisLibevWriteEvent :: db\redis\hiredis\mixed_ref_EV_P__ev_io_int\watcher_revents_to_void
         redisLibeventAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibeventAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibeventAttach :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_c_lmx_databases_hiredis_struct_event_base_4a0ab717c6\ac_base_to_int
+        redisLibeventAttach :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_struct_event_base\ac_base_to_int
         redisLibeventCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisLibeventDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibeventDelWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibeventDestroy :: db\redis\hiredis\ref_c_redisLibeventEvents\e_to_void
-        redisLibeventHandler :: db\redis\hiredis\mixed_c_evutil_socket_t_c_short_ref_\fd_event_arg_to_void
-        redisLibeventSetTimeout :: db\redis\hiredis\mixed_ref__c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\privdata_tv_to_void
-        redisLibeventUpdate :: db\redis\hiredis\mixed_ref__c_short_int\privdata_flag_isRemove_to_void
+        redisLibeventDestroy :: db\redis\hiredis\ref_redisLibeventEvents\e_to_void
+        redisLibeventHandler :: db\redis\hiredis\mixed_evutil_socket_t_short_ref_\fd_event_arg_to_void
+        redisLibeventSetTimeout :: db\redis\hiredis\mixed_ref__struct_timeval\privdata_tv_to_void
+        redisLibeventUpdate :: db\redis\hiredis\mixed_ref__short_int\privdata_flag_isRemove_to_void
         redisLibhvAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibhvAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibhvAttach :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_hloop_t\ac_loop_to_int
+        redisLibhvAttach :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_hloop_t\ac_loop_to_int
         redisLibhvCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisLibhvDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibhvDelWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibhvHandleEvents :: db\redis\hiredis\ref_c_hio_t\io_to_void
-        redisLibhvSetTimeout :: db\redis\hiredis\mixed_ref__c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\privdata_tv_to_void
-        redisLibhvTimeout :: db\redis\hiredis\ref_c_htimer_t\timer_to_void
+        redisLibhvHandleEvents :: db\redis\hiredis\ref_hio_t\io_to_void
+        redisLibhvSetTimeout :: db\redis\hiredis\mixed_ref__struct_timeval\privdata_tv_to_void
+        redisLibhvTimeout :: db\redis\hiredis\ref_htimer_t\timer_to_void
         redisLibsdeventAddRead :: db\redis\hiredis\ref_\userdata_to_void
         redisLibsdeventAddWrite :: db\redis\hiredis\ref_\userdata_to_void
-        redisLibsdeventAttach :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_c_lmx_databases_hiredis_struct_sd_event_6be00ce5a6\ac_event_to_int
+        redisLibsdeventAttach :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_struct_sd_event\ac_event_to_int
         redisLibsdeventCleanup :: db\redis\hiredis\ref_\userdata_to_void
         redisLibsdeventDelRead :: db\redis\hiredis\ref_\userdata_to_void
         redisLibsdeventDelWrite :: db\redis\hiredis\ref_\userdata_to_void
-        redisLibsdeventDestroy :: db\redis\hiredis\ref_c_redisLibsdeventEvents\e_to_void
-        redisLibsdeventHandler :: db\redis\hiredis\mixed_ref_c_sd_event_source_int_c_uint32_t_ref_\s_fd_event_userdata_to_int
-        redisLibsdeventSetTimeout :: db\redis\hiredis\mixed_ref__c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\userdata_tv_to_void
-        redisLibsdeventTimeoutHandler :: db\redis\hiredis\mixed_ref_c_sd_event_source_c_uint64_t_ref_\s_usec_userdata_to_int
+        redisLibsdeventDestroy :: db\redis\hiredis\ref_redisLibsdeventEvents\e_to_void
+        redisLibsdeventHandler :: db\redis\hiredis\mixed_ref_sd_event_source_int_uint32_t_ref_\s_fd_event_userdata_to_int
+        redisLibsdeventSetTimeout :: db\redis\hiredis\mixed_ref__struct_timeval\userdata_tv_to_void
+        redisLibsdeventTimeoutHandler :: db\redis\hiredis\mixed_ref_sd_event_source_uint64_t_ref_\s_usec_userdata_to_int
         redisLibuvAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibuvAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibuvAttach :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_uv_loop_t\ac_loop_to_int
+        redisLibuvAttach :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_uv_loop_t\ac_loop_to_int
         redisLibuvCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisLibuvDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibuvDelWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibuvPoll :: db\redis\hiredis\mixed_ref_c_uv_poll_t_int_int\handle_status_events_to_void
-        redisLibuvSetTimeout :: db\redis\hiredis\mixed_ref__c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\privdata_tv_to_void
-        redisLibuvTimeout :: db\redis\hiredis\mixed_ref_c_uv_timer_t_int\timer_status_to_void
+        redisLibuvPoll :: db\redis\hiredis\mixed_ref_uv_poll_t_int_int\handle_status_events_to_void
+        redisLibuvSetTimeout :: db\redis\hiredis\mixed_ref__struct_timeval\privdata_tv_to_void
+        redisLibuvTimeout :: db\redis\hiredis\mixed_ref_uv_timer_t_int\timer_status_to_void
         redisMacOSAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisMacOSAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisMacOSAsyncCallback :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_CFSocketRef___unused_4c1f3bd1e9_c_CFSo_0ac7a48e3af2\s_callbackType_address_data_info_to_void
-        redisMacOSAttach :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_c_CFRunLoopRef\redisAsyncCtx_runLoop_to_int
+        redisMacOSAsyncCallback :: db\redis\hiredis\mixed_CFSocketRef___unused_CFSocketCallBackType_CFDataRef___unused_r_499d7bbe7c43\s_callbackType_address_data_info_to_void
+        redisMacOSAttach :: db\redis\hiredis\mixed_ref_redisAsyncContext_CFRunLoopRef\redisAsyncCtx_runLoop_to_int
         redisMacOSCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisMacOSDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisMacOSDelWrite :: db\redis\hiredis\ref_\privdata_to_void
         redisModuleAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisModuleAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisModuleAttach :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_RedisModuleCtx\ac_module_ctx_to_int
+        redisModuleAttach :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_RedisModuleCtx\ac_module_ctx_to_int
         redisModuleCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisModuleCompatibilityCheck :: db\redis\hiredis\none\empty_to_int
         redisModuleDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisModuleDelWrite :: db\redis\hiredis\ref_\privdata_to_void
         redisModuleReadEvent :: db\redis\hiredis\mixed_int_ref__int\fd_privdata_mask_to_void
-        redisModuleSetTimeout :: db\redis\hiredis\mixed_ref__c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\privdata_tv_to_void
+        redisModuleSetTimeout :: db\redis\hiredis\mixed_ref__struct_timeval\privdata_tv_to_void
         redisModuleStopTimer :: db\redis\hiredis\ref_\privdata_to_void
-        redisModuleTimeout :: db\redis\hiredis\mixed_ref_c_RedisModuleCtx_ref_\ctx_privdata_to_void
+        redisModuleTimeout :: db\redis\hiredis\mixed_ref_RedisModuleCtx_ref_\ctx_privdata_to_void
         redisModuleWriteEvent :: db\redis\hiredis\mixed_int_ref__int\fd_privdata_mask_to_void
-        redisNetClose :: db\redis\hiredis\ref_c_redisContext\c_to_void
-        redisNetRead :: db\redis\hiredis\mixed_ref_c_redisContext_ref_char_size_t\c_buf_bufcap_to_c_ssize_t
-        redisNetWrite :: db\redis\hiredis\ref_c_redisContext\c_to_c_ssize_t
+        redisNetClose :: db\redis\hiredis\ref_redisContext\c_to_void
+        redisNetRead :: db\redis\hiredis\mixed_ref_redisContext_ref_char_size_t\c_buf_bufcap_to_native_ssize_t
+        redisNetWrite :: db\redis\hiredis\ref_redisContext\c_to_native_ssize_t
         redisPollAddRead :: db\redis\hiredis\ref_\data_to_void
         redisPollAddWrite :: db\redis\hiredis\ref_\data_to_void
-        redisPollAttach :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_int
+        redisPollAttach :: db\redis\hiredis\ref_redisAsyncContext\ac_to_int
         redisPollCleanup :: db\redis\hiredis\ref_\data_to_void
         redisPollDelRead :: db\redis\hiredis\ref_\data_to_void
         redisPollDelWrite :: db\redis\hiredis\ref_\data_to_void
         redisPollGetNow :: db\redis\hiredis\none\empty_to_double
-        redisPollScheduleTimer :: db\redis\hiredis\mixed_ref__c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\data_tv_to_void
-        redisPollTick :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_double\ac_timeout_to_int
-        redisPollTimevalToDouble :: db\redis\hiredis\c_lmx_databases_hiredis_struct_timeval_9070f75e66\tv_to_double
-        redisReaderCreate :: db\redis\hiredis\none\empty_to_ref_c_redisReader
-        redisReaderCreateWithFunctions :: db\redis\hiredis\ref_c_redisReplyObjectFunctions\fn_to_ref_c_redisReader
-        redisReaderFeed :: db\redis\hiredis\mixed_ref_c_redisReader_c_lmx_databases_hiredis_readonly_char_a7c522305d_size_t\r_buf_len_to_int
-        redisReaderFree :: db\redis\hiredis\ref_c_redisReader\r_to_void
-        redisReaderGetReply :: db\redis\hiredis\mixed_ref_c_redisReader_ref_ref_\r_reply_to_int
-        redisReconnect :: db\redis\hiredis\ref_c_redisContext\c_to_int
-        redisSSLContextGetError :: db\redis\hiredis\c_redisSSLContextError\error_to_c_lmx_databases_hiredis_readonly_char_f6035b3d8b
-        redisSetPushCallback :: db\redis\hiredis\mixed_ref_c_redisContext_ref_c_redisPushFn\c_fn_to_ref_c_redisPushFn
-        redisSetTcpNoDelay :: db\redis\hiredis\ref_c_redisContext\c_to_int
-        redisSetTcpUserTimeout :: db\redis\hiredis\mixed_ref_c_redisContext_unsigned\c_timeout_to_int
-        redisSetTimeout :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_struct_timeval_9bad232db7\c_tv_to_int
-        redis_source_add_read :: db\redis\hiredis\c_gpointer\data_to_void
-        redis_source_add_write :: db\redis\hiredis\c_gpointer\data_to_void
-        redis_source_check :: db\redis\hiredis\ref_c_GSource\source_to_c_gboolean
-        redis_source_cleanup :: db\redis\hiredis\c_gpointer\data_to_void
-        redis_source_del_read :: db\redis\hiredis\c_gpointer\data_to_void
-        redis_source_del_write :: db\redis\hiredis\c_gpointer\data_to_void
-        redis_source_dispatch :: db\redis\hiredis\mixed_ref_c_GSource_c_GSourceFunc_c_gpointer\source_callback_user_data_to_c_gboolean
-        redis_source_finalize :: db\redis\hiredis\ref_c_GSource\source_to_void
-        redis_source_new :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_ref_c_GSource
-        redis_source_prepare :: db\redis\hiredis\mixed_ref_c_GSource_ref_c_gint\source_timeout__to_c_gboolean
-        redisvAppendCommand :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_va_list\c_format_ap_to_int
-        redisvAsyncCommand :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_redisCallbackFn_ref__c_lmx_datab_d29c23480476\ac_fn_privdata_format_ap_to_int
-        redisvCommand :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_va_list\c_format_ap_to_ref_
-        redisvFormatCommand :: db\redis\hiredis\mixed_ref_ref_char_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_va_list\target_format_ap_to_int
-        sdsAllocPtr :: db\redis\hiredis\c_sds\s_to_ref_
-        sdsAllocSize :: db\redis\hiredis\c_sds\s_to_size_t
-        sdsIncrLen :: db\redis\hiredis\mixed_c_sds_int\s_incr_to_void
-        sdsMakeRoomFor :: db\redis\hiredis\mixed_c_sds_size_t\s_addlen
-        sdsRemoveFreeSpace :: db\redis\hiredis\c_sds\s
-        sdsTest :: db\redis\hiredis\mixed_int_c_lmx_databases_hiredis_char_3511b58cd7\argc_argv
+        redisPollScheduleTimer :: db\redis\hiredis\mixed_ref__struct_timeval\data_tv_to_void
+        redisPollTick :: db\redis\hiredis\mixed_ref_redisAsyncContext_double\ac_timeout_to_int
+        redisPollTimevalToDouble :: db\redis\hiredis\ref_struct_timeval\tv_to_double
+        redisReaderCreate :: db\redis\hiredis\none\empty_to_ref_redisReader
+        redisReaderCreateWithFunctions :: db\redis\hiredis\ref_redisReplyObjectFunctions\fn_to_ref_redisReader
+        redisReaderFeed :: db\redis\hiredis\mixed_ref_redisReader_const_char_ptr_size_t\r_buf_len_to_int
+        redisReaderFree :: db\redis\hiredis\ref_redisReader\r_to_void
+        redisReaderGetReply :: db\redis\hiredis\mixed_ref_redisReader_ref_ref_\r_reply_to_int
+        redisReconnect :: db\redis\hiredis\ref_redisContext\c_to_int
+        redisSSLContextGetError :: db\redis\hiredis\redisSSLContextError_arguments\error_to_const_char_ptr
+        redisSetPushCallback :: db\redis\hiredis\mixed_ref_redisContext_ref_redisPushFn\c_fn_to_ref_redisPushFn
+        redisSetTcpNoDelay :: db\redis\hiredis\ref_redisContext\c_to_int
+        redisSetTcpUserTimeout :: db\redis\hiredis\mixed_ref_redisContext_uint\c_timeout_to_int
+        redisSetTimeout :: db\redis\hiredis\mixed_ref_redisContext_const_struct_timeval\c_tv_to_int
+        redis_source_add_read :: db\redis\hiredis\gpointer_arguments\data_to_void
+        redis_source_add_write :: db\redis\hiredis\gpointer_arguments\data_to_void
+        redis_source_check :: db\redis\hiredis\ref_GSource\source_to_gboolean
+        redis_source_cleanup :: db\redis\hiredis\gpointer_arguments\data_to_void
+        redis_source_del_read :: db\redis\hiredis\gpointer_arguments\data_to_void
+        redis_source_del_write :: db\redis\hiredis\gpointer_arguments\data_to_void
+        redis_source_dispatch :: db\redis\hiredis\mixed_ref_GSource_GSourceFunc_gpointer\source_callback_user_data_to_gboolean
+        redis_source_finalize :: db\redis\hiredis\ref_GSource\source_to_void
+        redis_source_new :: db\redis\hiredis\ref_redisAsyncContext\ac_to_ref_GSource
+        redis_source_prepare :: db\redis\hiredis\mixed_ref_GSource_ref_gint\source_timeout__to_gboolean
+        redisvAppendCommand :: db\redis\hiredis\mixed_ref_redisContext_const_char_ptr_va_list\c_format_ap_to_int
+        redisvAsyncCommand :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_redisCallbackFn_ref__const_char_ptr_va_list\ac_fn_privdata_format_ap_to_int
+        redisvCommand :: db\redis\hiredis\mixed_ref_redisContext_const_char_ptr_va_list\c_format_ap_to_ref_
+        redisvFormatCommand :: db\redis\hiredis\mixed_ref_ref_char_const_char_ptr_va_list\target_format_ap_to_int
+        sdsAllocPtr :: db\redis\hiredis\sds_arguments\s_to_ref_
+        sdsAllocSize :: db\redis\hiredis\sds_arguments\s_to_size_t
+        sdsIncrLen :: db\redis\hiredis\mixed_sds_int\s_incr_to_void
+        sdsMakeRoomFor :: db\redis\hiredis\mixed_sds_size_t\s_addlen
+        sdsRemoveFreeSpace :: db\redis\hiredis\sds_arguments\s
+        sdsTest :: db\redis\hiredis\mixed_int_char_ptr_array_parameter\argc_argv
         sds_free :: db\redis\hiredis\ref_\ptr_to_void
         sds_malloc :: db\redis\hiredis\size_t\size_to_ref_
         sds_realloc :: db\redis\hiredis\mixed_ref__size_t\ptr_size
-        sdsalloc :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_sds_61324fdbf2\s_to_size_t
-        sdsavail :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_sds_61324fdbf2\s_to_size_t
-        sdscat :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_char_a7c522305d\st
-        sdscatlen :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_void_546c227e1e_size_t\s_t_len
-        sdscatrepr :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_char_a7c522305d_size_t\s_p_len
-        sdscatsds :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_sds_61324fdbf2\st
-        sdscatvprintf :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_va_list\s_fmt_ap
-        sdsclear :: db\redis\hiredis\c_sds\s_to_void
-        sdscmp :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_sds_61324fdbf2\s1_s2_to_int
-        sdscpy :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_char_a7c522305d\st
-        sdscpylen :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_char_a7c522305d_size_t\s_t_len
-        sdsdup :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_sds_61324fdbf2\s_to_c_sds
-        sdsempty :: db\redis\hiredis\none\empty_to_c_sds
-        sdsfree :: db\redis\hiredis\c_sds\s_to_void
-        sdsfreesplitres :: db\redis\hiredis\mixed_ref_c_sds_int\tokens_count_to_void
-        sdsfromlonglong :: db\redis\hiredis\c_lmx_databases_hiredis_long_long_a2f21382fd\value_to_c_sds
-        sdsgrowzero :: db\redis\hiredis\mixed_c_sds_size_t\s_len
-        sdsinclen :: db\redis\hiredis\mixed_c_sds_size_t\s_inc_to_void
-        sdsjoin :: db\redis\hiredis\mixed_ref_ref_char_int_ref_char\argv_argc_sep_to_c_sds
-        sdsjoinsds :: db\redis\hiredis\mixed_ref_c_sds_int_c_lmx_databases_hiredis_readonly_char_a7c522305d_size_t\argv_argc_sep_seplen_to_c_sds
-        sdslen :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_sds_61324fdbf2\s_to_size_t
-        sdsmapchars :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_d_dc4043395506\s_from_to_setlen
-        sdsnew :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_char_a7c522305d\init_to_c_sds
-        sdsnewlen :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_void_546c227e1e_size_t\init_initlen_to_c_sds
-        sdsrange :: db\redis\hiredis\mixed_c_sds_c_ssize_t_c_ssize_t\s_start_end_to_int
-        sdssetalloc :: db\redis\hiredis\mixed_c_sds_size_t\s_newlen_to_void
-        sdssetlen :: db\redis\hiredis\mixed_c_sds_size_t\s_newlen_to_void
-        sdssplitargs :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_ref_int\line_argc_to_ref_c_sds
-        sdssplitlen :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_c_lmx_dat_ff37b3d59f1e\s_len_sep_seplen_count_to_ref_c_sds
-        sdstolower :: db\redis\hiredis\c_sds\s_to_void
-        sdstoupper :: db\redis\hiredis\c_sds\s_to_void
-        sdstrim :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_char_a7c522305d\s_cset
-        sdsupdatelen :: db\redis\hiredis\c_sds\s_to_void
-        win32_bind :: db\redis\hiredis\mixed_c_SOCKET_c_lmx_databases_hiredis_readonly_struct_sockaddr_5add3f83e1_c_socklen_t\sockfd_addr_addrlen_to_int
-        win32_close :: db\redis\hiredis\c_SOCKET\fd_to_int
-        win32_connect :: db\redis\hiredis\mixed_c_SOCKET_c_lmx_databases_hiredis_readonly_struct_sockaddr_5add3f83e1_c_socklen_t\sockfd_addr_addrlen_to_int
-        win32_freeaddrinfo :: db\redis\hiredis\c_lmx_databases_hiredis_struct_addrinfo_36063784cc\res_to_void
-        win32_gai_strerror :: db\redis\hiredis\int\errcode_to_c_lmx_databases_hiredis_readonly_char_f6035b3d8b
-        win32_getaddrinfo :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_1eaf3dcbd1e8\node_service_hints_res_to_int
-        win32_getsockopt :: db\redis\hiredis\mixed_c_SOCKET_int_int_ref__ref_c_socklen_t\sockfd_level_optname_optval_optlen_to_int
-        win32_ioctl :: db\redis\hiredis\mixed_c_SOCKET_c_lmx_databases_hiredis_unsigned_long_982b1b0038_c_lm_a643818ff93e\fd_request_argp_to_int
-        win32_poll :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_struct_pollfd_c54012f786_c_nfds_t_int\fds_nfds_timeout_to_int
-        win32_recv :: db\redis\hiredis\mixed_c_SOCKET_ref__size_t_int\sockfd_buf_len_flags_to_c_ssize_t
-        win32_redisKeepAlive :: db\redis\hiredis\mixed_c_SOCKET_int\sockfd_interval_ms_to_int
-        win32_send :: db\redis\hiredis\mixed_c_SOCKET_c_lmx_databases_hiredis_readonly_void_546c227e1e_size_t_int\sockfd_buf_len_flags_to_c_ssize_t
-        win32_setsockopt :: db\redis\hiredis\mixed_c_SOCKET_int_int_c_lmx_databases_hiredis_readonly_void_546c227e1e_c_socklen_t\sockfd_level_optname_optval_optlen_to_int
-        win32_socket :: db\redis\hiredis\int\domain_type_protocol_to_c_SOCKET
+        sdsalloc :: db\redis\hiredis\const_sds_arguments\s_to_size_t
+        sdsavail :: db\redis\hiredis\const_sds_arguments\s_to_size_t
+        sdscat :: db\redis\hiredis\mixed_sds_const_char_ptr\st
+        sdscatlen :: db\redis\hiredis\mixed_sds_const_void_ptr_size_t\s_t_len
+        sdscatrepr :: db\redis\hiredis\mixed_sds_const_char_ptr_size_t\s_p_len
+        sdscatsds :: db\redis\hiredis\mixed_sds_const_sds\st
+        sdscatvprintf :: db\redis\hiredis\mixed_sds_const_char_ptr_va_list\s_fmt_ap
+        sdsclear :: db\redis\hiredis\sds_arguments\s_to_void
+        sdscmp :: db\redis\hiredis\const_sds_arguments\s1_s2_to_int
+        sdscpy :: db\redis\hiredis\mixed_sds_const_char_ptr\st
+        sdscpylen :: db\redis\hiredis\mixed_sds_const_char_ptr_size_t\s_t_len
+        sdsdup :: db\redis\hiredis\const_sds_arguments\s_to_sds
+        sdsempty :: db\redis\hiredis\none\empty_to_sds
+        sdsfree :: db\redis\hiredis\sds_arguments\s_to_void
+        sdsfreesplitres :: db\redis\hiredis\mixed_ref_sds_int\tokens_count_to_void
+        sdsfromlonglong :: db\redis\hiredis\longlong\value_to_sds
+        sdsgrowzero :: db\redis\hiredis\mixed_sds_size_t\s_len
+        sdsinclen :: db\redis\hiredis\mixed_sds_size_t\s_inc_to_void
+        sdsjoin :: db\redis\hiredis\mixed_ref_ref_char_int_ref_char\argv_argc_sep_to_sds
+        sdsjoinsds :: db\redis\hiredis\mixed_ref_sds_int_const_char_ptr_size_t\argv_argc_sep_seplen_to_sds
+        sdslen :: db\redis\hiredis\const_sds_arguments\s_to_size_t
+        sdsmapchars :: db\redis\hiredis\mixed_sds_const_char_ptr_const_char_ptr_size_t\s_from_to_setlen
+        sdsnew :: db\redis\hiredis\const_char_ptr\init_to_sds
+        sdsnewlen :: db\redis\hiredis\mixed_const_void_ptr_size_t\init_initlen_to_sds
+        sdsrange :: db\redis\hiredis\mixed_sds_native_ssize_t_native_ssize_t\s_start_end_to_int
+        sdssetalloc :: db\redis\hiredis\mixed_sds_size_t\s_newlen_to_void
+        sdssetlen :: db\redis\hiredis\mixed_sds_size_t\s_newlen_to_void
+        sdssplitargs :: db\redis\hiredis\mixed_const_char_ptr_ref_int\line_argc_to_ref_sds
+        sdssplitlen :: db\redis\hiredis\mixed_const_char_ptr_int_const_char_ptr_int_ref_int\s_len_sep_seplen_count_to_ref_sds
+        sdstolower :: db\redis\hiredis\sds_arguments\s_to_void
+        sdstoupper :: db\redis\hiredis\sds_arguments\s_to_void
+        sdstrim :: db\redis\hiredis\mixed_sds_const_char_ptr\s_cset
+        sdsupdatelen :: db\redis\hiredis\sds_arguments\s_to_void
+        win32_bind :: db\redis\hiredis\mixed_SOCKET_ref_const_struct_sockaddr_socklen_t\sockfd_addr_addrlen_to_int
+        win32_close :: db\redis\hiredis\SOCKET_arguments\fd_to_int
+        win32_connect :: db\redis\hiredis\mixed_SOCKET_ref_const_struct_sockaddr_socklen_t\sockfd_addr_addrlen_to_int
+        win32_freeaddrinfo :: db\redis\hiredis\ref_struct_addrinfo\res_to_void
+        win32_gai_strerror :: db\redis\hiredis\int\errcode_to_const_char_ptr
+        win32_getaddrinfo :: db\redis\hiredis\mixed_const_char_ptr_const_char_ptr_ref_const_struct_addrinfo_ref_ref_struct_addrinfo\node_service_hints_res_to_int
+        win32_getsockopt :: db\redis\hiredis\mixed_SOCKET_int_int_ref__ref_socklen_t\sockfd_level_optname_optval_optlen_to_int
+        win32_ioctl :: db\redis\hiredis\mixed_SOCKET_ulong_ref_ulong\fd_request_argp_to_int
+        win32_poll :: db\redis\hiredis\mixed_ref_struct_pollfd_nfds_t_int\fds_nfds_timeout_to_int
+        win32_recv :: db\redis\hiredis\mixed_SOCKET_ref__size_t_int\sockfd_buf_len_flags_to_native_ssize_t
+        win32_redisKeepAlive :: db\redis\hiredis\mixed_SOCKET_int\sockfd_interval_ms_to_int
+        win32_send :: db\redis\hiredis\mixed_SOCKET_const_void_ptr_size_t_int\sockfd_buf_len_flags_to_native_ssize_t
+        win32_setsockopt :: db\redis\hiredis\mixed_SOCKET_int_int_const_void_ptr_socklen_t\sockfd_level_optname_optval_optlen_to_int
+        win32_socket :: db\redis\hiredis\int\domain_type_protocol_to_SOCKET
     Native:
         __redisAsyncDisconnect :: C99SignatureData_databases_hiredis\d_361560fbd913e9bf038c
-        c99_vsnprintf :: db\redis\hiredis\mixed_ref_char_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_va_list\str_size_format_ap_to_int
-        dictAdd :: db\redis\hiredis\mixed_ref_c_dict_ref__ref_\ht_key_val_to_int
-        dictCreate :: db\redis\hiredis\mixed_ref_c_dictType_ref_\type_privDataPtr_to_ref_c_dict
-        dictDelete :: db\redis\hiredis\mixed_ref_c_dict_c_lmx_databases_hiredis_readonly_void_546c227e1e\ht_key_to_int
-        dictExpand :: db\redis\hiredis\mixed_ref_c_dict_c_lmx_databases_hiredis_unsigned_long_982b1b0038\ht_size_to_int
-        dictFind :: db\redis\hiredis\mixed_ref_c_dict_c_lmx_databases_hiredis_readonly_void_546c227e1e\ht_key_to_ref_c_dictEntry
-        dictGenHashFunction :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_unsigned_char_3fa485b21f_int\buf_len_to_unsigned
-        dictInitIterator :: db\redis\hiredis\mixed_ref_c_dictIterator_ref_c_dict\iter_ht_to_void
-        dictNext :: db\redis\hiredis\ref_c_dictIterator\iter_to_ref_c_dictEntry
-        dictRelease :: db\redis\hiredis\ref_c_dict\ht_to_void
-        dictReplace :: db\redis\hiredis\mixed_ref_c_dict_ref__ref_\ht_key_val_to_int
+        c99_vsnprintf :: db\redis\hiredis\mixed_ref_char_size_t_const_char_ptr_va_list\str_size_format_ap_to_int
+        dictAdd :: db\redis\hiredis\mixed_ref_dict_ref__ref_\ht_key_val_to_int
+        dictCreate :: db\redis\hiredis\mixed_ref_dictType_ref_\type_privDataPtr_to_ref_dict
+        dictDelete :: db\redis\hiredis\mixed_ref_dict_const_void_ptr\ht_key_to_int
+        dictExpand :: db\redis\hiredis\mixed_ref_dict_ulong\ht_size_to_int
+        dictFind :: db\redis\hiredis\mixed_ref_dict_const_void_ptr\ht_key_to_ref_dictEntry
+        dictGenHashFunction :: db\redis\hiredis\mixed_const_uchar_ptr_int\buf_len_to_uint
+        dictInitIterator :: db\redis\hiredis\mixed_ref_dictIterator_ref_dict\iter_ht_to_void
+        dictNext :: db\redis\hiredis\ref_dictIterator\iter_to_ref_dictEntry
+        dictRelease :: db\redis\hiredis\ref_dict\ht_to_void
+        dictReplace :: db\redis\hiredis\mixed_ref_dict_ref__ref_\ht_key_val_to_int
         ffc_add_native :: C99SignatureData_databases_hiredis\d_1a59191ebf124e567dc2
         ffc_am_to_float :: C99SignatureData_databases_hiredis\d_2e260bfe45502f97e5ed
         ffc_b10_to_b2 :: C99SignatureData_databases_hiredis\d_589ba020d70a90e1e35c
@@ -735,10 +735,10 @@ C99Signatures_databases_hiredis:
         ffc_emulu :: C99SignatureData_databases_hiredis\d_c23138ab29be88e60403
         ffc_from_chars :: C99SignatureData_databases_hiredis\d_66283febfdd292bd7f5a
         ffc_from_chars_advanced :: C99SignatureData_databases_hiredis\d_c151f67ab5d7493865b5
-        ffc_from_chars_double :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_872a968c3933\start_end_out_to_c_ffc_result
-        ffc_from_chars_double_options :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_1f912e7a0210\start_end_out_options_to_c_ffc_result
-        ffc_from_chars_float :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_31f73f632934\start_end_out_to_c_ffc_result
-        ffc_from_chars_float_options :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_ee2a14d940c8\start_end_out_options_to_c_ffc_result
+        ffc_from_chars_double :: db\redis\hiredis\mixed_const_char_ptr_const_char_ptr_ref_double\start_end_out_to_ffc_result
+        ffc_from_chars_double_options :: db\redis\hiredis\mixed_const_char_ptr_const_char_ptr_ref_double_ffc_parse_options\start_end_out_options_to_ffc_result
+        ffc_from_chars_float :: db\redis\hiredis\mixed_const_char_ptr_const_char_ptr_ref_float\start_end_out_to_ffc_result
+        ffc_from_chars_float_options :: db\redis\hiredis\mixed_const_char_ptr_const_char_ptr_ref_float_ffc_parse_options\start_end_out_options_to_ffc_result
         ffc_full_multiplication :: C99SignatureData_databases_hiredis\d_7e2ec959612cd7a03501
         ffc_get_double_bits :: C99SignatureData_databases_hiredis\d_92494134d0beb45757b0
         ffc_get_float_bits :: C99SignatureData_databases_hiredis\d_c8e189b44ea69140f71a
@@ -757,29 +757,29 @@ C99Signatures_databases_hiredis:
         ffc_min_safe_u64_of_base :: C99SignatureData_databases_hiredis\d_0ad7af5a6d6165123a99
         ffc_mul_u64 :: C99SignatureData_databases_hiredis\d_7e2ec959612cd7a03501
         ffc_negative_digit_comp :: C99SignatureData_databases_hiredis\d_311fbed60ccaf358a11d
-        ffc_parse_double :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_ref_double\len_input_out_to_c_ffc_result
-        ffc_parse_double_simple :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_ref_c_ffc_outcome\len_input_outcome_to_double
+        ffc_parse_double :: db\redis\hiredis\mixed_size_t_const_char_ptr_ref_double\len_input_out_to_ffc_result
+        ffc_parse_double_simple :: db\redis\hiredis\mixed_size_t_const_char_ptr_ref_ffc_outcome\len_input_outcome_to_double
         ffc_parse_eight_digits :: C99SignatureData_databases_hiredis\d_a5c7a9e80d3efd74dd0d
         ffc_parse_eight_digits_unrolled :: C99SignatureData_databases_hiredis\d_dc005360dd7d3e4083e4
         ffc_parse_eight_digits_unrolled_swar :: C99SignatureData_databases_hiredis\d_0e4bc5717dd15e564f40
-        ffc_parse_float :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_ref_float\len_s_out_to_c_ffc_result
-        ffc_parse_float_simple :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_ref_c_ffc_outcome\len_s_outcome_to_float
+        ffc_parse_float :: db\redis\hiredis\mixed_size_t_const_char_ptr_ref_float\len_s_out_to_ffc_result
+        ffc_parse_float_simple :: db\redis\hiredis\mixed_size_t_const_char_ptr_ref_ffc_outcome\len_s_outcome_to_float
         ffc_parse_four_digits_unrolled :: C99SignatureData_databases_hiredis\d_b60eb71b86a7f0ff5d63
-        ffc_parse_i32 :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_int32_t\len_input_base_out_to_c_ffc_result
-        ffc_parse_i32_simple :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_ffc_outcome\len_input_base_outcome_to_c_int32_t
-        ffc_parse_i64 :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_int64_t\len_input_base_out_to_c_ffc_result
-        ffc_parse_i64_simple :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_ffc_outcome\len_input_base_outcome_to_c_int64_t
+        ffc_parse_i32 :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_int32_t\len_input_base_out_to_ffc_result
+        ffc_parse_i32_simple :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_ffc_outcome\len_input_base_outcome_to_int32_t
+        ffc_parse_i64 :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_int64_t\len_input_base_out_to_ffc_result
+        ffc_parse_i64_simple :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_ffc_outcome\len_input_base_outcome_to_int64_t
         ffc_parse_infnan :: C99SignatureData_databases_hiredis\d_b957945d68a576edfe1a
         ffc_parse_int_string :: C99SignatureData_databases_hiredis\d_92d9328fc9a22cc2a2e4
-        ffc_parse_json_number :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_ab4ee6382c82\start_end_out_to_c_ffc_result
+        ffc_parse_json_number :: db\redis\hiredis\mixed_const_char_ptr_const_char_ptr_ref_ffc_json_number\start_end_out_to_ffc_result
         ffc_parse_mantissa :: C99SignatureData_databases_hiredis\d_ef0c7819cc485c91f699
         ffc_parse_number_string :: C99SignatureData_databases_hiredis\d_1959b20e539b01fcda17
         ffc_parse_one_digit :: C99SignatureData_databases_hiredis\d_a5c7a9e80d3efd74dd0d
-        ffc_parse_options_default :: db\redis\hiredis\none\empty_to_c_ffc_parse_options
-        ffc_parse_u32 :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_uint32_t\len_input_base_out_to_c_ffc_result
-        ffc_parse_u32_simple :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_ffc_outcome\len_input_base_outcome_to_c_uint32_t
-        ffc_parse_u64 :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_uint64_t\len_input_base_out_to_c_ffc_result
-        ffc_parse_u64_simple :: db\redis\hiredis\mixed_size_t_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_ref_c_ffc_outcome\len_input_base_outcome_to_c_uint64_t
+        ffc_parse_options_default :: db\redis\hiredis\none\empty_to_ffc_parse_options
+        ffc_parse_u32 :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_uint32_t\len_input_base_out_to_ffc_result
+        ffc_parse_u32_simple :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_ffc_outcome\len_input_base_outcome_to_uint32_t
+        ffc_parse_u64 :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_uint64_t\len_input_base_out_to_ffc_result
+        ffc_parse_u64_simple :: db\redis\hiredis\mixed_size_t_const_char_ptr_int_ref_ffc_outcome\len_input_base_outcome_to_uint64_t
         ffc_positive_digit_comp :: C99SignatureData_databases_hiredis\d_9fc42f57432814e15276
         ffc_read4_to_u32 :: C99SignatureData_databases_hiredis\d_dc005360dd7d3e4083e4
         ffc_read8_to_u64 :: C99SignatureData_databases_hiredis\d_dc005360dd7d3e4083e4
@@ -817,255 +817,255 @@ C99Signatures_databases_hiredis:
         ffc_uint64_hi64_1 :: C99SignatureData_databases_hiredis\d_d049f023521a437c89f3
         ffc_uint64_hi64_2 :: C99SignatureData_databases_hiredis\d_373ac751f2a65b048cca
         ffc_umul128_generic :: C99SignatureData_databases_hiredis\d_dab7b296146dfb39f20e
-        freeRedisRunLoop :: db\redis\hiredis\ref_c_RedisRunLoop\redisRunLoop_to_int
+        freeRedisRunLoop :: db\redis\hiredis\ref_RedisRunLoop\redisRunLoop_to_int
         freeReplyObject :: db\redis\hiredis\ref_\reply_to_void
         hi_calloc :: db\redis\hiredis\size_t\nmemb_size_to_ref_
         hi_free :: db\redis\hiredis\ref_\ptr_to_void
         hi_malloc :: db\redis\hiredis\size_t\size_to_ref_
         hi_realloc :: db\redis\hiredis\mixed_ref__size_t\ptr_size
-        hi_strdup :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_char_a7c522305d\str_to_ref_char
+        hi_strdup :: db\redis\hiredis\const_char_ptr\str_to_ref_char
         hiredisResetAllocators :: db\redis\hiredis\none\empty_to_void
-        hiredisSetAllocators :: db\redis\hiredis\ref_c_hiredisAllocFuncs\ha_to_c_hiredisAllocFuncs
-        on_handle_close :: db\redis\hiredis\ref_c_uv_handle_t\handle_to_void
-        on_timer_close :: db\redis\hiredis\ref_c_uv_handle_t\handle_to_void
+        hiredisSetAllocators :: db\redis\hiredis\ref_hiredisAllocFuncs\ha_to_hiredisAllocFuncs
+        on_handle_close :: db\redis\hiredis\ref_uv_handle_t\handle_to_void
+        on_timer_close :: db\redis\hiredis\ref_uv_handle_t\handle_to_void
         redisAeAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisAeAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisAeAttach :: db\redis\hiredis\mixed_ref_c_aeEventLoop_ref_c_redisAsyncContext\loop_ac_to_int
+        redisAeAttach :: db\redis\hiredis\mixed_ref_aeEventLoop_ref_redisAsyncContext\loop_ac_to_int
         redisAeCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisAeDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisAeDelWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisAeReadEvent :: db\redis\hiredis\mixed_ref_c_aeEventLoop_int_ref__int\el_fd_privdata_mask_to_void
-        redisAeWriteEvent :: db\redis\hiredis\mixed_ref_c_aeEventLoop_int_ref__int\el_fd_privdata_mask_to_void
-        redisAppendCommandArgv :: db\redis\hiredis\mixed_ref_c_redisContext_int_c_lmx_databases_hiredis_readonly_char_5_8bfae5748271\c_argc_argv_argvlen_to_int
-        redisAppendFormattedCommand :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_char_a7c522305d_size_t\c_cmd_len_to_int
-        redisAsyncCommandArgv :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_redisCallbackFn_ref__int_c_lmx_d_c0ed3c1a5aeb\ac_fn_privdata_argc_argv_argvlen_to_int
-        redisAsyncConnect :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int\ip_port_to_ref_c_redisAsyncContext
-        redisAsyncConnectBind :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_c_lmx_dat_abdc6f1309a9\ip_port_source_addr_to_ref_c_redisAsyncContext
-        redisAsyncConnectBindWithReuse :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_c_lmx_dat_abdc6f1309a9\ip_port_source_addr_to_ref_c_redisAsyncContext
-        redisAsyncConnectUnix :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_char_a7c522305d\path_to_ref_c_redisAsyncContext
-        redisAsyncConnectWithOptions :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_redisOptions_399ceaa51e\options_to_ref_c_redisAsyncContext
-        redisAsyncDisconnect :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_void
-        redisAsyncFormattedCommand :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_redisCallbackFn_ref__c_lmx_datab_4c29213a663c\ac_fn_privdata_cmd_len_to_int
-        redisAsyncFree :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_void
-        redisAsyncHandleRead :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_void
-        redisAsyncHandleTimeout :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_void
-        redisAsyncHandleWrite :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_void
-        redisAsyncRead :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_void
-        redisAsyncSetConnectCallback :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_redisConnectCallback\ac_fn_to_int
-        redisAsyncSetConnectCallbackNC :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_redisConnectCallbackNC\ac_fn_to_int
-        redisAsyncSetDisconnectCallback :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_redisDisconnectCallback\ac_fn_to_int
-        redisAsyncSetPushCallback :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_redisAsyncPushFn\ac_fn_to_ref_c_redisAsyncPushFn
-        redisAsyncSetTimeout :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\ac_tv_to_int
-        redisAsyncWrite :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_void
-        redisBufferRead :: db\redis\hiredis\ref_c_redisContext\c_to_int
-        redisBufferWrite :: db\redis\hiredis\mixed_ref_c_redisContext_ref_int\c_done_to_int
-        redisCheckConnectDone :: db\redis\hiredis\mixed_ref_c_redisContext_ref_int\c_completed_to_int
-        redisCheckSocketError :: db\redis\hiredis\ref_c_redisContext\c_to_int
-        redisCommandArgv :: db\redis\hiredis\mixed_ref_c_redisContext_int_c_lmx_databases_hiredis_readonly_char_5_8bfae5748271\c_argc_argv_argvlen_to_ref_
-        redisConnect :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int\ip_port_to_ref_c_redisContext
-        redisConnectBindNonBlock :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_c_lmx_dat_abdc6f1309a9\ip_port_source_addr_to_ref_c_redisContext
-        redisConnectBindNonBlockWithReuse :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_c_lmx_dat_abdc6f1309a9\ip_port_source_addr_to_ref_c_redisContext
-        redisConnectFd :: db\redis\hiredis\c_redisFD\fd_to_ref_c_redisContext
-        redisConnectNonBlock :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int\ip_port_to_ref_c_redisContext
-        redisConnectUnix :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_char_a7c522305d\path_to_ref_c_redisContext
-        redisConnectUnixNonBlock :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_char_a7c522305d\path_to_ref_c_redisContext
-        redisConnectUnixWithTimeout :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_f8f1dd0b9b94\path_tv_to_ref_c_redisContext
-        redisConnectWithOptions :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_redisOptions_399ceaa51e\options_to_ref_c_redisContext
-        redisConnectWithTimeout :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_c_lmx_dat_c1660371528c\ip_port_tv_to_ref_c_redisContext
-        redisContextConnectBindTcp :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_char_a7c52_72bc4139e3f6\c_addr_port_timeout_source_addr_to_int
-        redisContextConnectTcp :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_char_a7c52_207ee7d162fd\c_addr_port_timeout_to_int
-        redisContextConnectUnix :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_char_a7c52_f779210b1e35\c_path_timeout_to_int
-        redisContextSetTcpUserTimeout :: db\redis\hiredis\mixed_ref_c_redisContext_unsigned\c_timeout_to_int
-        redisContextSetTimeout :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_struct_timeval_9bad232db7\c_tv_to_int
-        redisCreateSSLContext :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_a8c0fe81fe58\cacert_filename_capath_cert_filename_private_key_filename_server_nam_4017a785f10e
-        redisCreateSSLContextWithOptions :: db\redis\hiredis\mixed_ref_c_redisSSLOptions_ref_c_redisSSLContextError\options_error_to_ref_c_redisSSLContext
-        redisEnableKeepAlive :: db\redis\hiredis\ref_c_redisContext\c_to_int
-        redisEnableKeepAliveWithInterval :: db\redis\hiredis\mixed_ref_c_redisContext_int\c_interval_to_int
-        redisFormatCommandArgv :: db\redis\hiredis\mixed_ref_ref_char_int_c_lmx_databases_hiredis_readonly_char_5cf187b_e1adb7121ccd\target_argc_argv_argvlen_to_c_lmx_databases_hiredis_long_long_ab8c7467e7
-        redisFormatSdsCommandArgv :: db\redis\hiredis\mixed_ref_c_sds_int_c_lmx_databases_hiredis_readonly_char_5cf187b9a7_1ffd130caf74\target_argc_argv_argvlen_to_c_lmx_databases_hiredis_long_long_ab8c7467e7
-        redisFree :: db\redis\hiredis\ref_c_redisContext\c_to_void
+        redisAeReadEvent :: db\redis\hiredis\mixed_ref_aeEventLoop_int_ref__int\el_fd_privdata_mask_to_void
+        redisAeWriteEvent :: db\redis\hiredis\mixed_ref_aeEventLoop_int_ref__int\el_fd_privdata_mask_to_void
+        redisAppendCommandArgv :: db\redis\hiredis\mixed_ref_redisContext_int_const_char_ptr_ptr_const_size_t_ptr\c_argc_argv_argvlen_to_int
+        redisAppendFormattedCommand :: db\redis\hiredis\mixed_ref_redisContext_const_char_ptr_size_t\c_cmd_len_to_int
+        redisAsyncCommandArgv :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_redisCallbackFn_ref__int_const_char_8689da7e73f1\ac_fn_privdata_argc_argv_argvlen_to_int
+        redisAsyncConnect :: db\redis\hiredis\mixed_const_char_ptr_int\ip_port_to_ref_redisAsyncContext
+        redisAsyncConnectBind :: db\redis\hiredis\mixed_const_char_ptr_int_const_char_ptr\ip_port_source_addr_to_ref_redisAsyncContext
+        redisAsyncConnectBindWithReuse :: db\redis\hiredis\mixed_const_char_ptr_int_const_char_ptr\ip_port_source_addr_to_ref_redisAsyncContext
+        redisAsyncConnectUnix :: db\redis\hiredis\const_char_ptr\path_to_ref_redisAsyncContext
+        redisAsyncConnectWithOptions :: db\redis\hiredis\ref_const_redisOptions\options_to_ref_redisAsyncContext
+        redisAsyncDisconnect :: db\redis\hiredis\ref_redisAsyncContext\ac_to_void
+        redisAsyncFormattedCommand :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_redisCallbackFn_ref__const_char_ptr_size_t\ac_fn_privdata_cmd_len_to_int
+        redisAsyncFree :: db\redis\hiredis\ref_redisAsyncContext\ac_to_void
+        redisAsyncHandleRead :: db\redis\hiredis\ref_redisAsyncContext\ac_to_void
+        redisAsyncHandleTimeout :: db\redis\hiredis\ref_redisAsyncContext\ac_to_void
+        redisAsyncHandleWrite :: db\redis\hiredis\ref_redisAsyncContext\ac_to_void
+        redisAsyncRead :: db\redis\hiredis\ref_redisAsyncContext\ac_to_void
+        redisAsyncSetConnectCallback :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_redisConnectCallback\ac_fn_to_int
+        redisAsyncSetConnectCallbackNC :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_redisConnectCallbackNC\ac_fn_to_int
+        redisAsyncSetDisconnectCallback :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_redisDisconnectCallback\ac_fn_to_int
+        redisAsyncSetPushCallback :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_redisAsyncPushFn\ac_fn_to_ref_redisAsyncPushFn
+        redisAsyncSetTimeout :: db\redis\hiredis\mixed_ref_redisAsyncContext_struct_timeval\ac_tv_to_int
+        redisAsyncWrite :: db\redis\hiredis\ref_redisAsyncContext\ac_to_void
+        redisBufferRead :: db\redis\hiredis\ref_redisContext\c_to_int
+        redisBufferWrite :: db\redis\hiredis\mixed_ref_redisContext_ref_int\c_done_to_int
+        redisCheckConnectDone :: db\redis\hiredis\mixed_ref_redisContext_ref_int\c_completed_to_int
+        redisCheckSocketError :: db\redis\hiredis\ref_redisContext\c_to_int
+        redisCommandArgv :: db\redis\hiredis\mixed_ref_redisContext_int_const_char_ptr_ptr_const_size_t_ptr\c_argc_argv_argvlen_to_ref_
+        redisConnect :: db\redis\hiredis\mixed_const_char_ptr_int\ip_port_to_ref_redisContext
+        redisConnectBindNonBlock :: db\redis\hiredis\mixed_const_char_ptr_int_const_char_ptr\ip_port_source_addr_to_ref_redisContext
+        redisConnectBindNonBlockWithReuse :: db\redis\hiredis\mixed_const_char_ptr_int_const_char_ptr\ip_port_source_addr_to_ref_redisContext
+        redisConnectFd :: db\redis\hiredis\redisFD_arguments\fd_to_ref_redisContext
+        redisConnectNonBlock :: db\redis\hiredis\mixed_const_char_ptr_int\ip_port_to_ref_redisContext
+        redisConnectUnix :: db\redis\hiredis\const_char_ptr\path_to_ref_redisContext
+        redisConnectUnixNonBlock :: db\redis\hiredis\const_char_ptr\path_to_ref_redisContext
+        redisConnectUnixWithTimeout :: db\redis\hiredis\mixed_const_char_ptr_const_struct_timeval\path_tv_to_ref_redisContext
+        redisConnectWithOptions :: db\redis\hiredis\ref_const_redisOptions\options_to_ref_redisContext
+        redisConnectWithTimeout :: db\redis\hiredis\mixed_const_char_ptr_int_const_struct_timeval\ip_port_tv_to_ref_redisContext
+        redisContextConnectBindTcp :: db\redis\hiredis\mixed_ref_redisContext_const_char_ptr_int_ref_const_struct_timeval_const_char_ptr\c_addr_port_timeout_source_addr_to_int
+        redisContextConnectTcp :: db\redis\hiredis\mixed_ref_redisContext_const_char_ptr_int_ref_const_struct_timeval\c_addr_port_timeout_to_int
+        redisContextConnectUnix :: db\redis\hiredis\mixed_ref_redisContext_const_char_ptr_ref_const_struct_timeval\c_path_timeout_to_int
+        redisContextSetTcpUserTimeout :: db\redis\hiredis\mixed_ref_redisContext_uint\c_timeout_to_int
+        redisContextSetTimeout :: db\redis\hiredis\mixed_ref_redisContext_const_struct_timeval\c_tv_to_int
+        redisCreateSSLContext :: db\redis\hiredis\mixed_const_char_ptr_const_char_ptr_const_char_ptr_const_char_ptr_co_c4bc818b8487\cacert_filename_capath_cert_filename_private_key_filename_server_nam_09ddf2f98f1b
+        redisCreateSSLContextWithOptions :: db\redis\hiredis\mixed_ref_redisSSLOptions_ref_redisSSLContextError\options_error_to_ref_redisSSLContext
+        redisEnableKeepAlive :: db\redis\hiredis\ref_redisContext\c_to_int
+        redisEnableKeepAliveWithInterval :: db\redis\hiredis\mixed_ref_redisContext_int\c_interval_to_int
+        redisFormatCommandArgv :: db\redis\hiredis\mixed_ref_ref_char_int_const_char_ptr_ptr_const_size_t_ptr\target_argc_argv_argvlen_to_longlong
+        redisFormatSdsCommandArgv :: db\redis\hiredis\mixed_ref_sds_int_const_char_ptr_ptr_const_size_t_ptr\target_argc_argv_argvlen_to_longlong
+        redisFree :: db\redis\hiredis\ref_redisContext\c_to_void
         redisFreeCommand :: db\redis\hiredis\ref_char\cmd_to_void
-        redisFreeKeepFd :: db\redis\hiredis\ref_c_redisContext\c_to_c_redisFD
-        redisFreeSSLContext :: db\redis\hiredis\ref_c_redisSSLContext\redis_ssl_ctx_to_void
-        redisFreeSdsCommand :: db\redis\hiredis\c_sds\cmd_to_void
-        redisGetReply :: db\redis\hiredis\mixed_ref_c_redisContext_ref_ref_\c_reply_to_int
-        redisGetReplyFromReader :: db\redis\hiredis\mixed_ref_c_redisContext_ref_ref_\c_reply_to_int
+        redisFreeKeepFd :: db\redis\hiredis\ref_redisContext\c_to_redisFD
+        redisFreeSSLContext :: db\redis\hiredis\ref_redisSSLContext\redis_ssl_ctx_to_void
+        redisFreeSdsCommand :: db\redis\hiredis\sds_arguments\cmd_to_void
+        redisGetReply :: db\redis\hiredis\mixed_ref_redisContext_ref_ref_\c_reply_to_int
+        redisGetReplyFromReader :: db\redis\hiredis\mixed_ref_redisContext_ref_ref_\c_reply_to_int
         redisInitOpenSSL :: db\redis\hiredis\none\empty_to_int
-        redisInitiateSSL :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_struct_ssl_st_a49444bfcb\c_ssl_to_int
-        redisInitiateSSLWithContext :: db\redis\hiredis\mixed_ref_c_redisContext_ref_c_redisSSLContext\c_redis_ssl_ctx_to_int
+        redisInitiateSSL :: db\redis\hiredis\mixed_ref_redisContext_ref_struct_ssl_st\c_ssl_to_int
+        redisInitiateSSLWithContext :: db\redis\hiredis\mixed_ref_redisContext_ref_redisSSLContext\c_redis_ssl_ctx_to_int
         redisIvykisAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisIvykisAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisIvykisAttach :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_int
+        redisIvykisAttach :: db\redis\hiredis\ref_redisAsyncContext\ac_to_int
         redisIvykisCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisIvykisDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisIvykisDelWrite :: db\redis\hiredis\ref_\privdata_to_void
         redisIvykisReadEvent :: db\redis\hiredis\ref_\arg_to_void
         redisIvykisWriteEvent :: db\redis\hiredis\ref_\arg_to_void
-        redisKeepAlive :: db\redis\hiredis\mixed_ref_c_redisContext_int\c_interval_to_int
+        redisKeepAlive :: db\redis\hiredis\mixed_ref_redisContext_int\c_interval_to_int
         redisLibevAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibevAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibevAttach :: db\redis\hiredis\c_lmx_databases_hiredis_EV_P__redisAsyncContext_4cab6ea435\ac_to_int
+        redisLibevAttach :: db\redis\hiredis\ref_EV_P__redisAsyncContext\ac_to_int
         redisLibevCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisLibevDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibevDelWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibevReadEvent :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_EV_P__ev_io_34d16f40d3_int\watcher_revents_to_void
-        redisLibevSetTimeout :: db\redis\hiredis\mixed_ref__c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\privdata_tv_to_void
+        redisLibevReadEvent :: db\redis\hiredis\mixed_ref_EV_P__ev_io_int\watcher_revents_to_void
+        redisLibevSetTimeout :: db\redis\hiredis\mixed_ref__struct_timeval\privdata_tv_to_void
         redisLibevStopTimer :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibevTimeout :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_EV_P__ev_timer_74f9202fac_int\timer_revents_to_void
-        redisLibevWriteEvent :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_EV_P__ev_io_34d16f40d3_int\watcher_revents_to_void
+        redisLibevTimeout :: db\redis\hiredis\mixed_ref_EV_P__ev_timer_int\timer_revents_to_void
+        redisLibevWriteEvent :: db\redis\hiredis\mixed_ref_EV_P__ev_io_int\watcher_revents_to_void
         redisLibeventAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibeventAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibeventAttach :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_c_lmx_databases_hiredis_struct_event_base_4a0ab717c6\ac_base_to_int
+        redisLibeventAttach :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_struct_event_base\ac_base_to_int
         redisLibeventCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisLibeventDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibeventDelWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibeventDestroy :: db\redis\hiredis\ref_c_redisLibeventEvents\e_to_void
-        redisLibeventHandler :: db\redis\hiredis\mixed_c_evutil_socket_t_c_short_ref_\fd_event_arg_to_void
-        redisLibeventSetTimeout :: db\redis\hiredis\mixed_ref__c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\privdata_tv_to_void
-        redisLibeventUpdate :: db\redis\hiredis\mixed_ref__c_short_int\privdata_flag_isRemove_to_void
+        redisLibeventDestroy :: db\redis\hiredis\ref_redisLibeventEvents\e_to_void
+        redisLibeventHandler :: db\redis\hiredis\mixed_evutil_socket_t_short_ref_\fd_event_arg_to_void
+        redisLibeventSetTimeout :: db\redis\hiredis\mixed_ref__struct_timeval\privdata_tv_to_void
+        redisLibeventUpdate :: db\redis\hiredis\mixed_ref__short_int\privdata_flag_isRemove_to_void
         redisLibhvAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibhvAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibhvAttach :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_hloop_t\ac_loop_to_int
+        redisLibhvAttach :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_hloop_t\ac_loop_to_int
         redisLibhvCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisLibhvDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibhvDelWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibhvHandleEvents :: db\redis\hiredis\ref_c_hio_t\io_to_void
-        redisLibhvSetTimeout :: db\redis\hiredis\mixed_ref__c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\privdata_tv_to_void
-        redisLibhvTimeout :: db\redis\hiredis\ref_c_htimer_t\timer_to_void
+        redisLibhvHandleEvents :: db\redis\hiredis\ref_hio_t\io_to_void
+        redisLibhvSetTimeout :: db\redis\hiredis\mixed_ref__struct_timeval\privdata_tv_to_void
+        redisLibhvTimeout :: db\redis\hiredis\ref_htimer_t\timer_to_void
         redisLibsdeventAddRead :: db\redis\hiredis\ref_\userdata_to_void
         redisLibsdeventAddWrite :: db\redis\hiredis\ref_\userdata_to_void
-        redisLibsdeventAttach :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_c_lmx_databases_hiredis_struct_sd_event_6be00ce5a6\ac_event_to_int
+        redisLibsdeventAttach :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_struct_sd_event\ac_event_to_int
         redisLibsdeventCleanup :: db\redis\hiredis\ref_\userdata_to_void
         redisLibsdeventDelRead :: db\redis\hiredis\ref_\userdata_to_void
         redisLibsdeventDelWrite :: db\redis\hiredis\ref_\userdata_to_void
-        redisLibsdeventDestroy :: db\redis\hiredis\ref_c_redisLibsdeventEvents\e_to_void
-        redisLibsdeventHandler :: db\redis\hiredis\mixed_ref_c_sd_event_source_int_c_uint32_t_ref_\s_fd_event_userdata_to_int
-        redisLibsdeventSetTimeout :: db\redis\hiredis\mixed_ref__c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\userdata_tv_to_void
-        redisLibsdeventTimeoutHandler :: db\redis\hiredis\mixed_ref_c_sd_event_source_c_uint64_t_ref_\s_usec_userdata_to_int
+        redisLibsdeventDestroy :: db\redis\hiredis\ref_redisLibsdeventEvents\e_to_void
+        redisLibsdeventHandler :: db\redis\hiredis\mixed_ref_sd_event_source_int_uint32_t_ref_\s_fd_event_userdata_to_int
+        redisLibsdeventSetTimeout :: db\redis\hiredis\mixed_ref__struct_timeval\userdata_tv_to_void
+        redisLibsdeventTimeoutHandler :: db\redis\hiredis\mixed_ref_sd_event_source_uint64_t_ref_\s_usec_userdata_to_int
         redisLibuvAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibuvAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibuvAttach :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_uv_loop_t\ac_loop_to_int
+        redisLibuvAttach :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_uv_loop_t\ac_loop_to_int
         redisLibuvCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisLibuvDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisLibuvDelWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisLibuvPoll :: db\redis\hiredis\mixed_ref_c_uv_poll_t_int_int\handle_status_events_to_void
-        redisLibuvSetTimeout :: db\redis\hiredis\mixed_ref__c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\privdata_tv_to_void
-        redisLibuvTimeout :: db\redis\hiredis\mixed_ref_c_uv_timer_t_int\timer_status_to_void
+        redisLibuvPoll :: db\redis\hiredis\mixed_ref_uv_poll_t_int_int\handle_status_events_to_void
+        redisLibuvSetTimeout :: db\redis\hiredis\mixed_ref__struct_timeval\privdata_tv_to_void
+        redisLibuvTimeout :: db\redis\hiredis\mixed_ref_uv_timer_t_int\timer_status_to_void
         redisMacOSAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisMacOSAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisMacOSAsyncCallback :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_CFSocketRef___unused_4c1f3bd1e9_c_CFSo_0ac7a48e3af2\s_callbackType_address_data_info_to_void
-        redisMacOSAttach :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_c_CFRunLoopRef\redisAsyncCtx_runLoop_to_int
+        redisMacOSAsyncCallback :: db\redis\hiredis\mixed_CFSocketRef___unused_CFSocketCallBackType_CFDataRef___unused_r_499d7bbe7c43\s_callbackType_address_data_info_to_void
+        redisMacOSAttach :: db\redis\hiredis\mixed_ref_redisAsyncContext_CFRunLoopRef\redisAsyncCtx_runLoop_to_int
         redisMacOSCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisMacOSDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisMacOSDelWrite :: db\redis\hiredis\ref_\privdata_to_void
         redisModuleAddRead :: db\redis\hiredis\ref_\privdata_to_void
         redisModuleAddWrite :: db\redis\hiredis\ref_\privdata_to_void
-        redisModuleAttach :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_RedisModuleCtx\ac_module_ctx_to_int
+        redisModuleAttach :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_RedisModuleCtx\ac_module_ctx_to_int
         redisModuleCleanup :: db\redis\hiredis\ref_\privdata_to_void
         redisModuleCompatibilityCheck :: db\redis\hiredis\none\empty_to_int
         redisModuleDelRead :: db\redis\hiredis\ref_\privdata_to_void
         redisModuleDelWrite :: db\redis\hiredis\ref_\privdata_to_void
         redisModuleReadEvent :: db\redis\hiredis\mixed_int_ref__int\fd_privdata_mask_to_void
-        redisModuleSetTimeout :: db\redis\hiredis\mixed_ref__c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\privdata_tv_to_void
+        redisModuleSetTimeout :: db\redis\hiredis\mixed_ref__struct_timeval\privdata_tv_to_void
         redisModuleStopTimer :: db\redis\hiredis\ref_\privdata_to_void
-        redisModuleTimeout :: db\redis\hiredis\mixed_ref_c_RedisModuleCtx_ref_\ctx_privdata_to_void
+        redisModuleTimeout :: db\redis\hiredis\mixed_ref_RedisModuleCtx_ref_\ctx_privdata_to_void
         redisModuleWriteEvent :: db\redis\hiredis\mixed_int_ref__int\fd_privdata_mask_to_void
-        redisNetClose :: db\redis\hiredis\ref_c_redisContext\c_to_void
-        redisNetRead :: db\redis\hiredis\mixed_ref_c_redisContext_ref_char_size_t\c_buf_bufcap_to_c_ssize_t
-        redisNetWrite :: db\redis\hiredis\ref_c_redisContext\c_to_c_ssize_t
+        redisNetClose :: db\redis\hiredis\ref_redisContext\c_to_void
+        redisNetRead :: db\redis\hiredis\mixed_ref_redisContext_ref_char_size_t\c_buf_bufcap_to_native_ssize_t
+        redisNetWrite :: db\redis\hiredis\ref_redisContext\c_to_native_ssize_t
         redisPollAddRead :: db\redis\hiredis\ref_\data_to_void
         redisPollAddWrite :: db\redis\hiredis\ref_\data_to_void
-        redisPollAttach :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_int
+        redisPollAttach :: db\redis\hiredis\ref_redisAsyncContext\ac_to_int
         redisPollCleanup :: db\redis\hiredis\ref_\data_to_void
         redisPollDelRead :: db\redis\hiredis\ref_\data_to_void
         redisPollDelWrite :: db\redis\hiredis\ref_\data_to_void
         redisPollGetNow :: db\redis\hiredis\none\empty_to_double
-        redisPollScheduleTimer :: db\redis\hiredis\mixed_ref__c_lmx_databases_hiredis_struct_timeval_ed7b4392ff\data_tv_to_void
-        redisPollTick :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_double\ac_timeout_to_int
-        redisPollTimevalToDouble :: db\redis\hiredis\c_lmx_databases_hiredis_struct_timeval_9070f75e66\tv_to_double
+        redisPollScheduleTimer :: db\redis\hiredis\mixed_ref__struct_timeval\data_tv_to_void
+        redisPollTick :: db\redis\hiredis\mixed_ref_redisAsyncContext_double\ac_timeout_to_int
+        redisPollTimevalToDouble :: db\redis\hiredis\ref_struct_timeval\tv_to_double
         redisProcessCallbacks :: C99SignatureData_databases_hiredis\d_361560fbd913e9bf038c
-        redisReaderCreate :: db\redis\hiredis\none\empty_to_ref_c_redisReader
-        redisReaderCreateWithFunctions :: db\redis\hiredis\ref_c_redisReplyObjectFunctions\fn_to_ref_c_redisReader
-        redisReaderFeed :: db\redis\hiredis\mixed_ref_c_redisReader_c_lmx_databases_hiredis_readonly_char_a7c522305d_size_t\r_buf_len_to_int
-        redisReaderFree :: db\redis\hiredis\ref_c_redisReader\r_to_void
-        redisReaderGetReply :: db\redis\hiredis\mixed_ref_c_redisReader_ref_ref_\r_reply_to_int
-        redisReconnect :: db\redis\hiredis\ref_c_redisContext\c_to_int
-        redisSSLContextGetError :: db\redis\hiredis\c_redisSSLContextError\error_to_c_lmx_databases_hiredis_readonly_char_f6035b3d8b
-        redisSetPushCallback :: db\redis\hiredis\mixed_ref_c_redisContext_ref_c_redisPushFn\c_fn_to_ref_c_redisPushFn
-        redisSetTcpNoDelay :: db\redis\hiredis\ref_c_redisContext\c_to_int
-        redisSetTcpUserTimeout :: db\redis\hiredis\mixed_ref_c_redisContext_unsigned\c_timeout_to_int
-        redisSetTimeout :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_struct_timeval_9bad232db7\c_tv_to_int
-        redis_source_add_read :: db\redis\hiredis\c_gpointer\data_to_void
-        redis_source_add_write :: db\redis\hiredis\c_gpointer\data_to_void
-        redis_source_check :: db\redis\hiredis\ref_c_GSource\source_to_c_gboolean
-        redis_source_cleanup :: db\redis\hiredis\c_gpointer\data_to_void
-        redis_source_del_read :: db\redis\hiredis\c_gpointer\data_to_void
-        redis_source_del_write :: db\redis\hiredis\c_gpointer\data_to_void
-        redis_source_dispatch :: db\redis\hiredis\mixed_ref_c_GSource_c_GSourceFunc_c_gpointer\source_callback_user_data_to_c_gboolean
-        redis_source_finalize :: db\redis\hiredis\ref_c_GSource\source_to_void
-        redis_source_new :: db\redis\hiredis\ref_c_redisAsyncContext\ac_to_ref_c_GSource
-        redis_source_prepare :: db\redis\hiredis\mixed_ref_c_GSource_ref_c_gint\source_timeout__to_c_gboolean
-        redisvAppendCommand :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_va_list\c_format_ap_to_int
-        redisvAsyncCommand :: db\redis\hiredis\mixed_ref_c_redisAsyncContext_ref_c_redisCallbackFn_ref__c_lmx_datab_d29c23480476\ac_fn_privdata_format_ap_to_int
-        redisvCommand :: db\redis\hiredis\mixed_ref_c_redisContext_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_va_list\c_format_ap_to_ref_
-        redisvFormatCommand :: db\redis\hiredis\mixed_ref_ref_char_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_va_list\target_format_ap_to_int
+        redisReaderCreate :: db\redis\hiredis\none\empty_to_ref_redisReader
+        redisReaderCreateWithFunctions :: db\redis\hiredis\ref_redisReplyObjectFunctions\fn_to_ref_redisReader
+        redisReaderFeed :: db\redis\hiredis\mixed_ref_redisReader_const_char_ptr_size_t\r_buf_len_to_int
+        redisReaderFree :: db\redis\hiredis\ref_redisReader\r_to_void
+        redisReaderGetReply :: db\redis\hiredis\mixed_ref_redisReader_ref_ref_\r_reply_to_int
+        redisReconnect :: db\redis\hiredis\ref_redisContext\c_to_int
+        redisSSLContextGetError :: db\redis\hiredis\redisSSLContextError_arguments\error_to_const_char_ptr
+        redisSetPushCallback :: db\redis\hiredis\mixed_ref_redisContext_ref_redisPushFn\c_fn_to_ref_redisPushFn
+        redisSetTcpNoDelay :: db\redis\hiredis\ref_redisContext\c_to_int
+        redisSetTcpUserTimeout :: db\redis\hiredis\mixed_ref_redisContext_uint\c_timeout_to_int
+        redisSetTimeout :: db\redis\hiredis\mixed_ref_redisContext_const_struct_timeval\c_tv_to_int
+        redis_source_add_read :: db\redis\hiredis\gpointer_arguments\data_to_void
+        redis_source_add_write :: db\redis\hiredis\gpointer_arguments\data_to_void
+        redis_source_check :: db\redis\hiredis\ref_GSource\source_to_gboolean
+        redis_source_cleanup :: db\redis\hiredis\gpointer_arguments\data_to_void
+        redis_source_del_read :: db\redis\hiredis\gpointer_arguments\data_to_void
+        redis_source_del_write :: db\redis\hiredis\gpointer_arguments\data_to_void
+        redis_source_dispatch :: db\redis\hiredis\mixed_ref_GSource_GSourceFunc_gpointer\source_callback_user_data_to_gboolean
+        redis_source_finalize :: db\redis\hiredis\ref_GSource\source_to_void
+        redis_source_new :: db\redis\hiredis\ref_redisAsyncContext\ac_to_ref_GSource
+        redis_source_prepare :: db\redis\hiredis\mixed_ref_GSource_ref_gint\source_timeout__to_gboolean
+        redisvAppendCommand :: db\redis\hiredis\mixed_ref_redisContext_const_char_ptr_va_list\c_format_ap_to_int
+        redisvAsyncCommand :: db\redis\hiredis\mixed_ref_redisAsyncContext_ref_redisCallbackFn_ref__const_char_ptr_va_list\ac_fn_privdata_format_ap_to_int
+        redisvCommand :: db\redis\hiredis\mixed_ref_redisContext_const_char_ptr_va_list\c_format_ap_to_ref_
+        redisvFormatCommand :: db\redis\hiredis\mixed_ref_ref_char_const_char_ptr_va_list\target_format_ap_to_int
         refreshTimeout :: C99SignatureData_databases_hiredis\d_626bd31c008fc6f377ee
-        sdsAllocPtr :: db\redis\hiredis\c_sds\s_to_ref_
-        sdsAllocSize :: db\redis\hiredis\c_sds\s_to_size_t
-        sdsIncrLen :: db\redis\hiredis\mixed_c_sds_int\s_incr_to_void
-        sdsMakeRoomFor :: db\redis\hiredis\mixed_c_sds_size_t\s_addlen
-        sdsRemoveFreeSpace :: db\redis\hiredis\c_sds\s
-        sdsTest :: db\redis\hiredis\mixed_int_c_lmx_databases_hiredis_char_3511b58cd7\argc_argv
+        sdsAllocPtr :: db\redis\hiredis\sds_arguments\s_to_ref_
+        sdsAllocSize :: db\redis\hiredis\sds_arguments\s_to_size_t
+        sdsIncrLen :: db\redis\hiredis\mixed_sds_int\s_incr_to_void
+        sdsMakeRoomFor :: db\redis\hiredis\mixed_sds_size_t\s_addlen
+        sdsRemoveFreeSpace :: db\redis\hiredis\sds_arguments\s
+        sdsTest :: db\redis\hiredis\mixed_int_char_ptr_array_parameter\argc_argv
         sds_free :: db\redis\hiredis\ref_\ptr_to_void
         sds_malloc :: db\redis\hiredis\size_t\size_to_ref_
         sds_realloc :: db\redis\hiredis\mixed_ref__size_t\ptr_size
-        sdsalloc :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_sds_61324fdbf2\s_to_size_t
-        sdsavail :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_sds_61324fdbf2\s_to_size_t
-        sdscat :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_char_a7c522305d\st
-        sdscatlen :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_void_546c227e1e_size_t\s_t_len
-        sdscatrepr :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_char_a7c522305d_size_t\s_p_len
-        sdscatsds :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_sds_61324fdbf2\st
-        sdscatvprintf :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_va_list\s_fmt_ap
-        sdsclear :: db\redis\hiredis\c_sds\s_to_void
-        sdscmp :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_sds_61324fdbf2\s1_s2_to_int
-        sdscpy :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_char_a7c522305d\st
-        sdscpylen :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_char_a7c522305d_size_t\s_t_len
-        sdsdup :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_sds_61324fdbf2\s_to_c_sds
-        sdsempty :: db\redis\hiredis\none\empty_to_c_sds
-        sdsfree :: db\redis\hiredis\c_sds\s_to_void
-        sdsfreesplitres :: db\redis\hiredis\mixed_ref_c_sds_int\tokens_count_to_void
-        sdsfromlonglong :: db\redis\hiredis\c_lmx_databases_hiredis_long_long_a2f21382fd\value_to_c_sds
-        sdsgrowzero :: db\redis\hiredis\mixed_c_sds_size_t\s_len
-        sdsinclen :: db\redis\hiredis\mixed_c_sds_size_t\s_inc_to_void
-        sdsjoin :: db\redis\hiredis\mixed_ref_ref_char_int_ref_char\argv_argc_sep_to_c_sds
-        sdsjoinsds :: db\redis\hiredis\mixed_ref_c_sds_int_c_lmx_databases_hiredis_readonly_char_a7c522305d_size_t\argv_argc_sep_seplen_to_c_sds
-        sdslen :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_sds_61324fdbf2\s_to_size_t
-        sdsmapchars :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_d_dc4043395506\s_from_to_setlen
-        sdsnew :: db\redis\hiredis\c_lmx_databases_hiredis_readonly_char_a7c522305d\init_to_c_sds
-        sdsnewlen :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_void_546c227e1e_size_t\init_initlen_to_c_sds
-        sdsrange :: db\redis\hiredis\mixed_c_sds_c_ssize_t_c_ssize_t\s_start_end_to_int
-        sdssetalloc :: db\redis\hiredis\mixed_c_sds_size_t\s_newlen_to_void
-        sdssetlen :: db\redis\hiredis\mixed_c_sds_size_t\s_newlen_to_void
-        sdssplitargs :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_ref_int\line_argc_to_ref_c_sds
-        sdssplitlen :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_int_c_lmx_dat_ff37b3d59f1e\s_len_sep_seplen_count_to_ref_c_sds
-        sdstolower :: db\redis\hiredis\c_sds\s_to_void
-        sdstoupper :: db\redis\hiredis\c_sds\s_to_void
-        sdstrim :: db\redis\hiredis\mixed_c_sds_c_lmx_databases_hiredis_readonly_char_a7c522305d\s_cset
-        sdsupdatelen :: db\redis\hiredis\c_sds\s_to_void
-        win32_bind :: db\redis\hiredis\mixed_c_SOCKET_c_lmx_databases_hiredis_readonly_struct_sockaddr_5add3f83e1_c_socklen_t\sockfd_addr_addrlen_to_int
-        win32_close :: db\redis\hiredis\c_SOCKET\fd_to_int
-        win32_connect :: db\redis\hiredis\mixed_c_SOCKET_c_lmx_databases_hiredis_readonly_struct_sockaddr_5add3f83e1_c_socklen_t\sockfd_addr_addrlen_to_int
-        win32_freeaddrinfo :: db\redis\hiredis\c_lmx_databases_hiredis_struct_addrinfo_36063784cc\res_to_void
-        win32_gai_strerror :: db\redis\hiredis\int\errcode_to_c_lmx_databases_hiredis_readonly_char_f6035b3d8b
-        win32_getaddrinfo :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_readonly_char_a7c522305d_c_lmx_databas_1eaf3dcbd1e8\node_service_hints_res_to_int
-        win32_getsockopt :: db\redis\hiredis\mixed_c_SOCKET_int_int_ref__ref_c_socklen_t\sockfd_level_optname_optval_optlen_to_int
-        win32_ioctl :: db\redis\hiredis\mixed_c_SOCKET_c_lmx_databases_hiredis_unsigned_long_982b1b0038_c_lm_a643818ff93e\fd_request_argp_to_int
-        win32_poll :: db\redis\hiredis\mixed_c_lmx_databases_hiredis_struct_pollfd_c54012f786_c_nfds_t_int\fds_nfds_timeout_to_int
-        win32_recv :: db\redis\hiredis\mixed_c_SOCKET_ref__size_t_int\sockfd_buf_len_flags_to_c_ssize_t
-        win32_redisKeepAlive :: db\redis\hiredis\mixed_c_SOCKET_int\sockfd_interval_ms_to_int
-        win32_send :: db\redis\hiredis\mixed_c_SOCKET_c_lmx_databases_hiredis_readonly_void_546c227e1e_size_t_int\sockfd_buf_len_flags_to_c_ssize_t
-        win32_setsockopt :: db\redis\hiredis\mixed_c_SOCKET_int_int_c_lmx_databases_hiredis_readonly_void_546c227e1e_c_socklen_t\sockfd_level_optname_optval_optlen_to_int
-        win32_socket :: db\redis\hiredis\int\domain_type_protocol_to_c_SOCKET
+        sdsalloc :: db\redis\hiredis\const_sds_arguments\s_to_size_t
+        sdsavail :: db\redis\hiredis\const_sds_arguments\s_to_size_t
+        sdscat :: db\redis\hiredis\mixed_sds_const_char_ptr\st
+        sdscatlen :: db\redis\hiredis\mixed_sds_const_void_ptr_size_t\s_t_len
+        sdscatrepr :: db\redis\hiredis\mixed_sds_const_char_ptr_size_t\s_p_len
+        sdscatsds :: db\redis\hiredis\mixed_sds_const_sds\st
+        sdscatvprintf :: db\redis\hiredis\mixed_sds_const_char_ptr_va_list\s_fmt_ap
+        sdsclear :: db\redis\hiredis\sds_arguments\s_to_void
+        sdscmp :: db\redis\hiredis\const_sds_arguments\s1_s2_to_int
+        sdscpy :: db\redis\hiredis\mixed_sds_const_char_ptr\st
+        sdscpylen :: db\redis\hiredis\mixed_sds_const_char_ptr_size_t\s_t_len
+        sdsdup :: db\redis\hiredis\const_sds_arguments\s_to_sds
+        sdsempty :: db\redis\hiredis\none\empty_to_sds
+        sdsfree :: db\redis\hiredis\sds_arguments\s_to_void
+        sdsfreesplitres :: db\redis\hiredis\mixed_ref_sds_int\tokens_count_to_void
+        sdsfromlonglong :: db\redis\hiredis\longlong\value_to_sds
+        sdsgrowzero :: db\redis\hiredis\mixed_sds_size_t\s_len
+        sdsinclen :: db\redis\hiredis\mixed_sds_size_t\s_inc_to_void
+        sdsjoin :: db\redis\hiredis\mixed_ref_ref_char_int_ref_char\argv_argc_sep_to_sds
+        sdsjoinsds :: db\redis\hiredis\mixed_ref_sds_int_const_char_ptr_size_t\argv_argc_sep_seplen_to_sds
+        sdslen :: db\redis\hiredis\const_sds_arguments\s_to_size_t
+        sdsmapchars :: db\redis\hiredis\mixed_sds_const_char_ptr_const_char_ptr_size_t\s_from_to_setlen
+        sdsnew :: db\redis\hiredis\const_char_ptr\init_to_sds
+        sdsnewlen :: db\redis\hiredis\mixed_const_void_ptr_size_t\init_initlen_to_sds
+        sdsrange :: db\redis\hiredis\mixed_sds_native_ssize_t_native_ssize_t\s_start_end_to_int
+        sdssetalloc :: db\redis\hiredis\mixed_sds_size_t\s_newlen_to_void
+        sdssetlen :: db\redis\hiredis\mixed_sds_size_t\s_newlen_to_void
+        sdssplitargs :: db\redis\hiredis\mixed_const_char_ptr_ref_int\line_argc_to_ref_sds
+        sdssplitlen :: db\redis\hiredis\mixed_const_char_ptr_int_const_char_ptr_int_ref_int\s_len_sep_seplen_count_to_ref_sds
+        sdstolower :: db\redis\hiredis\sds_arguments\s_to_void
+        sdstoupper :: db\redis\hiredis\sds_arguments\s_to_void
+        sdstrim :: db\redis\hiredis\mixed_sds_const_char_ptr\s_cset
+        sdsupdatelen :: db\redis\hiredis\sds_arguments\s_to_void
+        win32_bind :: db\redis\hiredis\mixed_SOCKET_ref_const_struct_sockaddr_socklen_t\sockfd_addr_addrlen_to_int
+        win32_close :: db\redis\hiredis\SOCKET_arguments\fd_to_int
+        win32_connect :: db\redis\hiredis\mixed_SOCKET_ref_const_struct_sockaddr_socklen_t\sockfd_addr_addrlen_to_int
+        win32_freeaddrinfo :: db\redis\hiredis\ref_struct_addrinfo\res_to_void
+        win32_gai_strerror :: db\redis\hiredis\int\errcode_to_const_char_ptr
+        win32_getaddrinfo :: db\redis\hiredis\mixed_const_char_ptr_const_char_ptr_ref_const_struct_addrinfo_ref_ref_struct_addrinfo\node_service_hints_res_to_int
+        win32_getsockopt :: db\redis\hiredis\mixed_SOCKET_int_int_ref__ref_socklen_t\sockfd_level_optname_optval_optlen_to_int
+        win32_ioctl :: db\redis\hiredis\mixed_SOCKET_ulong_ref_ulong\fd_request_argp_to_int
+        win32_poll :: db\redis\hiredis\mixed_ref_struct_pollfd_nfds_t_int\fds_nfds_timeout_to_int
+        win32_recv :: db\redis\hiredis\mixed_SOCKET_ref__size_t_int\sockfd_buf_len_flags_to_native_ssize_t
+        win32_redisKeepAlive :: db\redis\hiredis\mixed_SOCKET_int\sockfd_interval_ms_to_int
+        win32_send :: db\redis\hiredis\mixed_SOCKET_const_void_ptr_size_t_int\sockfd_buf_len_flags_to_native_ssize_t
+        win32_setsockopt :: db\redis\hiredis\mixed_SOCKET_int_int_const_void_ptr_socklen_t\sockfd_level_optname_optval_optlen_to_int
+        win32_socket :: db\redis\hiredis\int\domain_type_protocol_to_SOCKET
     Callbacks:
         async_read :: C99SignatureData_databases_hiredis\d_fbf8a8ad40905a24570e
         async_write :: C99SignatureData_databases_hiredis\d_fbf8a8ad40905a24570e

@@ -10,7 +10,7 @@ Group: `document\dom`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L24451) | Build and inspect DOM objects with reference-counted strings and nodes. |
+| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L26473) | Build and inspect DOM objects with reference-counted strings and nodes. |
 
 <a id="purpose-document"></a>
 ## Documents and page structure
@@ -24,9 +24,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 | `doc` | The DOM document, node or specialized element whose content/property is processed. Its type determines the available operations. |
 | `result`, `data`, `name`, `namespace`, `qname`, `tag_name` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 
-- [`document\dom\dom_document_create_attribute`](../../docs/core_catalog/bindings/document.lm2#L25125)
+- [`document\dom\dom_document_create_attribute`](../../docs/core_catalog/bindings/document.lm2#L34946)
 
-  **Call shape [`dom_document_create_attribute`](../../docs/core_catalog/bindings/document.lm2#L25125):**
+  **Call shape [`dom_document_create_attribute`](../../docs/core_catalog/bindings/document.lm2#L34946):**
 
   ```lm2
   document\dom\libdom\dom_document_create_attribute(input_doc input_name input_result)
@@ -34,13 +34,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:230](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L230)
+  Source: [document.h:230](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L230) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ddc4f6b345b30f69).
 
-- [`document\dom\dom_document_create_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L25081)
+- [`document\dom\dom_document_create_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34896)
 
-  **Call shape [`dom_document_create_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L25081):**
+  **Call shape [`dom_document_create_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34896):**
 
   ```lm2
   document\dom\libdom\dom_document_create_attribute_ns(input_doc input_namespace input_qname input_result)
@@ -48,13 +48,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:288](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L288)
+  Source: [document.h:288](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L288) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a2028d0e47ba53fb).
 
-- [`document\dom\dom_document_create_cdata_section`](../../docs/core_catalog/bindings/document.lm2#L25211)
+- [`document\dom\dom_document_create_cdata_section`](../../docs/core_catalog/bindings/document.lm2#L34961)
 
-  **Call shape [`dom_document_create_cdata_section`](../../docs/core_catalog/bindings/document.lm2#L25211):**
+  **Call shape [`dom_document_create_cdata_section`](../../docs/core_catalog/bindings/document.lm2#L34961):**
 
   ```lm2
   document\dom\libdom\dom_document_create_cdata_section(input_doc input_data input_result)
@@ -62,13 +62,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:205](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L205)
+  Source: [document.h:205](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L205) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8bd5fdfe3b73597a).
 
-- [`document\dom\dom_document_create_comment`](../../docs/core_catalog/bindings/document.lm2#L25095)
+- [`document\dom\dom_document_create_comment`](../../docs/core_catalog/bindings/document.lm2#L34976)
 
-  **Call shape [`dom_document_create_comment`](../../docs/core_catalog/bindings/document.lm2#L25095):**
+  **Call shape [`dom_document_create_comment`](../../docs/core_catalog/bindings/document.lm2#L34976):**
 
   ```lm2
   document\dom\libdom\dom_document_create_comment(input_doc input_data input_result)
@@ -76,13 +76,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:194](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L194)
+  Source: [document.h:194](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L194) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_98fc7a2ee51d86b5).
 
-- [`document\dom\dom_document_create_document_fragment`](../../docs/core_catalog/bindings/document.lm2#L25051)
+- [`document\dom\dom_document_create_document_fragment`](../../docs/core_catalog/bindings/document.lm2#L35145)
 
-  **Call shape [`dom_document_create_document_fragment`](../../docs/core_catalog/bindings/document.lm2#L25051):**
+  **Call shape [`dom_document_create_document_fragment`](../../docs/core_catalog/bindings/document.lm2#L35145):**
 
   ```lm2
   document\dom\libdom\dom_document_create_document_fragment(input_doc input_result)
@@ -90,13 +90,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:172](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L172)
+  Source: [document.h:172](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L172) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9b60990a77d2353f).
 
-- [`document\dom\dom_document_create_element`](../../docs/core_catalog/bindings/document.lm2#L25238)
+- [`document\dom\dom_document_create_element`](../../docs/core_catalog/bindings/document.lm2#L35007)
 
-  **Call shape [`dom_document_create_element`](../../docs/core_catalog/bindings/document.lm2#L25238):**
+  **Call shape [`dom_document_create_element`](../../docs/core_catalog/bindings/document.lm2#L35007):**
 
   ```lm2
   document\dom\libdom\dom_document_create_element(input_doc input_tag_name input_result)
@@ -104,13 +104,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L161)
+  Source: [document.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L161) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1851bbb85c0840cf).
 
-- [`document\dom\dom_document_create_element_ns`](../../docs/core_catalog/bindings/document.lm2#L25171)
+- [`document\dom\dom_document_create_element_ns`](../../docs/core_catalog/bindings/document.lm2#L34914)
 
-  **Call shape [`dom_document_create_element_ns`](../../docs/core_catalog/bindings/document.lm2#L25171):**
+  **Call shape [`dom_document_create_element_ns`](../../docs/core_catalog/bindings/document.lm2#L34914):**
 
   ```lm2
   document\dom\libdom\dom_document_create_element_ns(input_doc input_namespace input_qname input_result)
@@ -118,13 +118,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:275](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L275)
+  Source: [document.h:275](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L275) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f247e4be0e7e1059).
 
-- [`document\dom\dom_document_create_entity_reference`](../../docs/core_catalog/bindings/document.lm2#L25197)
+- [`document\dom\dom_document_create_entity_reference`](../../docs/core_catalog/bindings/document.lm2#L35022)
 
-  **Call shape [`dom_document_create_entity_reference`](../../docs/core_catalog/bindings/document.lm2#L25197):**
+  **Call shape [`dom_document_create_entity_reference`](../../docs/core_catalog/bindings/document.lm2#L35022):**
 
   ```lm2
   document\dom\libdom\dom_document_create_entity_reference(input_doc input_name input_result)
@@ -132,13 +132,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L241)
+  Source: [document.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L241) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4263f8b82ae56667).
 
-- [`document\dom\dom_document_create_processing_instruction`](../../docs/core_catalog/bindings/document.lm2#L25111)
+- [`document\dom\dom_document_create_processing_instruction`](../../docs/core_catalog/bindings/document.lm2#L34879)
 
-  **Call shape [`dom_document_create_processing_instruction`](../../docs/core_catalog/bindings/document.lm2#L25111):**
+  **Call shape [`dom_document_create_processing_instruction`](../../docs/core_catalog/bindings/document.lm2#L34879):**
 
   ```lm2
   document\dom\libdom\dom_document_create_processing_instruction(input_doc input_target input_data input_result)
@@ -146,13 +146,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:216](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L216)
+  Source: [document.h:216](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L216) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2d6e868d2ac76a12).
 
-- [`document\dom\dom_document_create_text_node`](../../docs/core_catalog/bindings/document.lm2#L25139)
+- [`document\dom\dom_document_create_text_node`](../../docs/core_catalog/bindings/document.lm2#L35052)
 
-  **Call shape [`dom_document_create_text_node`](../../docs/core_catalog/bindings/document.lm2#L25139):**
+  **Call shape [`dom_document_create_text_node`](../../docs/core_catalog/bindings/document.lm2#L35052):**
 
   ```lm2
   document\dom\libdom\dom_document_create_text_node(input_doc input_data input_result)
@@ -160,7 +160,7 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:183](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L183)
+  Source: [document.h:183](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L183) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_71d1970be4014ea5).
 
@@ -172,9 +172,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 | `result`, `namespace`, `localname`, `qname`, `tagname` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 | `node`, `deep` | Nodes for insertion, replacement and comparison. Ref_child selects the position before an existing child; deep includes descendants in a copy. |
 
-- [`document\dom\dom_document_adopt_node`](../../docs/core_catalog/bindings/document.lm2#L24981)
+- [`document\dom\dom_document_adopt_node`](../../docs/core_catalog/bindings/document.lm2#L35229)
 
-  **Call shape [`dom_document_adopt_node`](../../docs/core_catalog/bindings/document.lm2#L24981):**
+  **Call shape [`dom_document_adopt_node`](../../docs/core_catalog/bindings/document.lm2#L35229):**
 
   ```lm2
   document\dom\libdom\dom_document_adopt_node(input_doc input_node input_result)
@@ -182,13 +182,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:415](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L415)
+  Source: [document.h:415](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L415) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f653a5e9efb81b41).
 
-- [`document\dom\dom_document_get_element_by_id`](../../docs/core_catalog/bindings/document.lm2#L25225)
+- [`document\dom\dom_document_get_element_by_id`](../../docs/core_catalog/bindings/document.lm2#L34992)
 
-  **Call shape [`dom_document_get_element_by_id`](../../docs/core_catalog/bindings/document.lm2#L25225):**
+  **Call shape [`dom_document_get_element_by_id`](../../docs/core_catalog/bindings/document.lm2#L34992):**
 
   ```lm2
   document\dom\libdom\dom_document_get_element_by_id(input_doc input_id input_result)
@@ -196,13 +196,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:312](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L312)
+  Source: [document.h:312](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L312) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c598ba829fec7a78).
 
-- [`document\dom\dom_document_get_elements_by_tag_name`](../../docs/core_catalog/bindings/document.lm2#L25065)
+- [`document\dom\dom_document_get_elements_by_tag_name`](../../docs/core_catalog/bindings/document.lm2#L35037)
 
-  **Call shape [`dom_document_get_elements_by_tag_name`](../../docs/core_catalog/bindings/document.lm2#L25065):**
+  **Call shape [`dom_document_get_elements_by_tag_name`](../../docs/core_catalog/bindings/document.lm2#L35037):**
 
   ```lm2
   document\dom\libdom\dom_document_get_elements_by_tag_name(input_doc input_tagname input_result)
@@ -210,13 +210,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:253](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L253)
+  Source: [document.h:253](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L253) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3678ac13be0273d7).
 
-- [`document\dom\dom_document_get_elements_by_tag_name_ns`](../../docs/core_catalog/bindings/document.lm2#L25155)
+- [`document\dom\dom_document_get_elements_by_tag_name_ns`](../../docs/core_catalog/bindings/document.lm2#L34931)
 
-  **Call shape [`dom_document_get_elements_by_tag_name_ns`](../../docs/core_catalog/bindings/document.lm2#L25155):**
+  **Call shape [`dom_document_get_elements_by_tag_name_ns`](../../docs/core_catalog/bindings/document.lm2#L34931):**
 
   ```lm2
   document\dom\libdom\dom_document_get_elements_by_tag_name_ns(input_doc input_namespace input_localname input_result)
@@ -224,13 +224,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L300)
+  Source: [document.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L300) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1b33e7599c79e20e).
 
-- [`document\dom\dom_document_import_node`](../../docs/core_catalog/bindings/document.lm2#L24997)
+- [`document\dom\dom_document_import_node`](../../docs/core_catalog/bindings/document.lm2#L35191)
 
-  **Call shape [`dom_document_import_node`](../../docs/core_catalog/bindings/document.lm2#L24997):**
+  **Call shape [`dom_document_import_node`](../../docs/core_catalog/bindings/document.lm2#L35191):**
 
   ```lm2
   document\dom\libdom\dom_document_import_node(input_doc input_node input_deep input_result)
@@ -238,13 +238,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:265](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L265)
+  Source: [document.h:265](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L265) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7204e295937a1fcf).
 
-- [`document\dom\dom_document_normalize`](../../docs/core_catalog/bindings/document.lm2#L24502)
+- [`document\dom\dom_document_normalize`](../../docs/core_catalog/bindings/document.lm2#L36771)
 
-  **Call shape [`dom_document_normalize`](../../docs/core_catalog/bindings/document.lm2#L24502):**
+  **Call shape [`dom_document_normalize`](../../docs/core_catalog/bindings/document.lm2#L36771):**
 
   ```lm2
   document\dom\libdom\dom_document_normalize(input_doc)
@@ -252,13 +252,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:433](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L433)
+  Source: [document.h:433](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L433) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ebbf5e7047cfd6d0).
 
-- [`document\dom\dom_document_rename_node`](../../docs/core_catalog/bindings/document.lm2#L25039)
+- [`document\dom\dom_document_rename_node`](../../docs/core_catalog/bindings/document.lm2#L35212)
 
-  **Call shape [`dom_document_rename_node`](../../docs/core_catalog/bindings/document.lm2#L25039):**
+  **Call shape [`dom_document_rename_node`](../../docs/core_catalog/bindings/document.lm2#L35212):**
 
   ```lm2
   document\dom\libdom\dom_document_rename_node(input_doc input_node input_namespace input_qname input_result)
@@ -266,7 +266,7 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:440](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L440)
+  Source: [document.h:440](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L440) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b157ca2889c79eee).
 
@@ -278,9 +278,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 | `result`, `text`, `title`, `name` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 | `body`, `cookie`, `title`, `uri`, `url`, `version`, `domain`, `strict` | Document/element properties: body, cookie, address, version, language and identifiers. In a get/set pair, the same name denotes the retrieved or assigned property. |
 
-- [`document\dom\dom_document_get_doctype`](../../docs/core_catalog/bindings/document.lm2#L25009)
+- [`document\dom\dom_document_get_doctype`](../../docs/core_catalog/bindings/document.lm2#L35158)
 
-  **Call shape [`dom_document_get_doctype`](../../docs/core_catalog/bindings/document.lm2#L25009):**
+  **Call shape [`dom_document_get_doctype`](../../docs/core_catalog/bindings/document.lm2#L35158):**
 
   ```lm2
   document\dom\libdom\dom_document_get_doctype(input_doc input_result)
@@ -288,13 +288,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:133](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L133)
+  Source: [document.h:133](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L133) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0fada98327dd9abe).
 
-- [`document\dom\dom_document_get_document_element`](../../docs/core_catalog/bindings/document.lm2#L24967)
+- [`document\dom\dom_document_get_document_element`](../../docs/core_catalog/bindings/document.lm2#L35172)
 
-  **Call shape [`dom_document_get_document_element`](../../docs/core_catalog/bindings/document.lm2#L24967):**
+  **Call shape [`dom_document_get_document_element`](../../docs/core_catalog/bindings/document.lm2#L35172):**
 
   ```lm2
   document\dom\libdom\dom_document_get_document_element(input_doc input_result)
@@ -302,13 +302,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:151](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L151)
+  Source: [document.h:151](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L151) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1bf897f0e0832027).
 
-- [`document\dom\dom_document_get_dom_config`](../../docs/core_catalog/bindings/document.lm2#L25021)
+- [`document\dom\dom_document_get_dom_config`](../../docs/core_catalog/bindings/document.lm2#L35132)
 
-  **Call shape [`dom_document_get_dom_config`](../../docs/core_catalog/bindings/document.lm2#L25021):**
+  **Call shape [`dom_document_get_dom_config`](../../docs/core_catalog/bindings/document.lm2#L35132):**
 
   ```lm2
   document\dom\libdom\dom_document_get_dom_config(input_doc input_result)
@@ -316,13 +316,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:424](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L424)
+  Source: [document.h:424](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L424) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c9ee7995830edae0).
 
-- [`document\dom\dom_document_get_implementation`](../../docs/core_catalog/bindings/document.lm2#L25183)
+- [`document\dom\dom_document_get_implementation`](../../docs/core_catalog/bindings/document.lm2#L35085)
 
-  **Call shape [`dom_document_get_implementation`](../../docs/core_catalog/bindings/document.lm2#L25183):**
+  **Call shape [`dom_document_get_implementation`](../../docs/core_catalog/bindings/document.lm2#L35085):**
 
   ```lm2
   document\dom\libdom\dom_document_get_implementation(input_doc input_result)
@@ -330,13 +330,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:142](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L142)
+  Source: [document.h:142](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L142) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cae7e7e37a15303e).
 
-- [`document\dom\dom_document_get_quirks_mode`](../../docs/core_catalog/bindings/document.lm2#L26493)
+- [`document\dom\dom_document_get_quirks_mode`](../../docs/core_catalog/bindings/document.lm2#L27660)
 
-  **Call shape [`dom_document_get_quirks_mode`](../../docs/core_catalog/bindings/document.lm2#L26493):**
+  **Call shape [`dom_document_get_quirks_mode`](../../docs/core_catalog/bindings/document.lm2#L27660):**
 
   ```lm2
   document\dom\libdom\dom_document_get_quirks_mode(input_doc input_result)
@@ -344,13 +344,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:453](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L453)
+  Source: [document.h:453](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L453) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a1ebfcbe4a5ad8a3).
 
-- [`document\dom\dom_document_get_strict_error_checking`](../../docs/core_catalog/bindings/document.lm2#L25250)
+- [`document\dom\dom_document_get_strict_error_checking`](../../docs/core_catalog/bindings/document.lm2#L35065)
 
-  **Call shape [`dom_document_get_strict_error_checking`](../../docs/core_catalog/bindings/document.lm2#L25250):**
+  **Call shape [`dom_document_get_strict_error_checking`](../../docs/core_catalog/bindings/document.lm2#L35065):**
 
   ```lm2
   document\dom\libdom\dom_document_get_strict_error_checking(input_doc input_result)
@@ -358,13 +358,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:377](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L377)
+  Source: [document.h:377](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L377) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6efa0295ddc79b0e).
 
-- [`document\dom\dom_document_get_uri`](../../docs/core_catalog/bindings/document.lm2#L25297)
+- [`document\dom\dom_document_get_uri`](../../docs/core_catalog/bindings/document.lm2#L35105)
 
-  **Call shape [`dom_document_get_uri`](../../docs/core_catalog/bindings/document.lm2#L25297):**
+  **Call shape [`dom_document_get_uri`](../../docs/core_catalog/bindings/document.lm2#L35105):**
 
   ```lm2
   document\dom\libdom\dom_document_get_uri(input_doc input_result)
@@ -372,13 +372,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:397](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L397)
+  Source: [document.h:397](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L397) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_255d1a837001c499).
 
-- [`document\dom\dom_document_get_xml_encoding`](../../docs/core_catalog/bindings/document.lm2#L25303)
+- [`document\dom\dom_document_get_xml_encoding`](../../docs/core_catalog/bindings/document.lm2#L35112)
 
-  **Call shape [`dom_document_get_xml_encoding`](../../docs/core_catalog/bindings/document.lm2#L25303):**
+  **Call shape [`dom_document_get_xml_encoding`](../../docs/core_catalog/bindings/document.lm2#L35112):**
 
   ```lm2
   document\dom\libdom\dom_document_get_xml_encoding(input_doc input_result)
@@ -386,13 +386,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:332](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L332)
+  Source: [document.h:332](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L332) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b67da83fdb406b51).
 
-- [`document\dom\dom_document_get_xml_standalone`](../../docs/core_catalog/bindings/document.lm2#L25256)
+- [`document\dom\dom_document_get_xml_standalone`](../../docs/core_catalog/bindings/document.lm2#L35072)
 
-  **Call shape [`dom_document_get_xml_standalone`](../../docs/core_catalog/bindings/document.lm2#L25256):**
+  **Call shape [`dom_document_get_xml_standalone`](../../docs/core_catalog/bindings/document.lm2#L35072):**
 
   ```lm2
   document\dom\libdom\dom_document_get_xml_standalone(input_doc input_result)
@@ -400,13 +400,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:341](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L341)
+  Source: [document.h:341](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L341) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b8400e25db2c1d57).
 
-- [`document\dom\dom_document_get_xml_version`](../../docs/core_catalog/bindings/document.lm2#L25309)
+- [`document\dom\dom_document_get_xml_version`](../../docs/core_catalog/bindings/document.lm2#L35119)
 
-  **Call shape [`dom_document_get_xml_version`](../../docs/core_catalog/bindings/document.lm2#L25309):**
+  **Call shape [`dom_document_get_xml_version`](../../docs/core_catalog/bindings/document.lm2#L35119):**
 
   ```lm2
   document\dom\libdom\dom_document_get_xml_version(input_doc input_result)
@@ -414,13 +414,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:359](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L359)
+  Source: [document.h:359](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L359) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_67077679e279ca23).
 
-- [`document\dom\dom_document_set_quirks_mode`](../../docs/core_catalog/bindings/document.lm2#L26481)
+- [`document\dom\dom_document_set_quirks_mode`](../../docs/core_catalog/bindings/document.lm2#L27647)
 
-  **Call shape [`dom_document_set_quirks_mode`](../../docs/core_catalog/bindings/document.lm2#L26481):**
+  **Call shape [`dom_document_set_quirks_mode`](../../docs/core_catalog/bindings/document.lm2#L27647):**
 
   ```lm2
   document\dom\libdom\dom_document_set_quirks_mode(input_doc input_quirks)
@@ -428,13 +428,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:462](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L462)
+  Source: [document.h:462](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L462) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d9925e1343040494).
 
-- [`document\dom\dom_document_set_strict_error_checking`](../../docs/core_catalog/bindings/document.lm2#L24955)
+- [`document\dom\dom_document_set_strict_error_checking`](../../docs/core_catalog/bindings/document.lm2#L34837)
 
-  **Call shape [`dom_document_set_strict_error_checking`](../../docs/core_catalog/bindings/document.lm2#L24955):**
+  **Call shape [`dom_document_set_strict_error_checking`](../../docs/core_catalog/bindings/document.lm2#L34837):**
 
   ```lm2
   document\dom\libdom\dom_document_set_strict_error_checking(input_doc input_strict)
@@ -442,13 +442,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:387](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L387)
+  Source: [document.h:387](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L387) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e118e5a4d721a82e).
 
-- [`document\dom\dom_document_set_uri`](../../docs/core_catalog/bindings/document.lm2#L25268)
+- [`document\dom\dom_document_set_uri`](../../docs/core_catalog/bindings/document.lm2#L34850)
 
-  **Call shape [`dom_document_set_uri`](../../docs/core_catalog/bindings/document.lm2#L25268):**
+  **Call shape [`dom_document_set_uri`](../../docs/core_catalog/bindings/document.lm2#L34850):**
 
   ```lm2
   document\dom\libdom\dom_document_set_uri(input_doc input_uri)
@@ -456,13 +456,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L406)
+  Source: [document.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L406) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d4ea939e7bf0e3f1).
 
-- [`document\dom\dom_document_set_xml_standalone`](../../docs/core_catalog/bindings/document.lm2#L24944)
+- [`document\dom\dom_document_set_xml_standalone`](../../docs/core_catalog/bindings/document.lm2#L34825)
 
-  **Call shape [`dom_document_set_xml_standalone`](../../docs/core_catalog/bindings/document.lm2#L24944):**
+  **Call shape [`dom_document_set_xml_standalone`](../../docs/core_catalog/bindings/document.lm2#L34825):**
 
   ```lm2
   document\dom\libdom\dom_document_set_xml_standalone(input_doc input_standalone)
@@ -470,13 +470,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:350](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L350)
+  Source: [document.h:350](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L350) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a3d47652c366015f).
 
-- [`document\dom\dom_document_set_xml_version`](../../docs/core_catalog/bindings/document.lm2#L25279)
+- [`document\dom\dom_document_set_xml_version`](../../docs/core_catalog/bindings/document.lm2#L34862)
 
-  **Call shape [`dom_document_set_xml_version`](../../docs/core_catalog/bindings/document.lm2#L25279):**
+  **Call shape [`dom_document_set_xml_version`](../../docs/core_catalog/bindings/document.lm2#L34862):**
 
   ```lm2
   document\dom\libdom\dom_document_set_xml_version(input_doc input_version)
@@ -484,13 +484,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:368](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L368)
+  Source: [document.h:368](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L368) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2a7ceae207b74be8).
 
-- [`document\dom\dom_document_type_get_entities`](../../docs/core_catalog/bindings/document.lm2#L25351)
+- [`document\dom\dom_document_type_get_entities`](../../docs/core_catalog/bindings/document.lm2#L35271)
 
-  **Call shape [`dom_document_type_get_entities`](../../docs/core_catalog/bindings/document.lm2#L25351):**
+  **Call shape [`dom_document_type_get_entities`](../../docs/core_catalog/bindings/document.lm2#L35271):**
 
   ```lm2
   document\dom\libdom\dom_document_type_get_entities(input_doc_type input_result)
@@ -502,9 +502,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2cc7b6e4246aa76e).
 
-- [`document\dom\dom_document_type_get_internal_subset`](../../docs/core_catalog/bindings/document.lm2#L25321)
+- [`document\dom\dom_document_type_get_internal_subset`](../../docs/core_catalog/bindings/document.lm2#L35241)
 
-  **Call shape [`dom_document_type_get_internal_subset`](../../docs/core_catalog/bindings/document.lm2#L25321):**
+  **Call shape [`dom_document_type_get_internal_subset`](../../docs/core_catalog/bindings/document.lm2#L35241):**
 
   ```lm2
   document\dom\libdom\dom_document_type_get_internal_subset(input_doc_type input_result)
@@ -516,9 +516,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ed9678d10db7a547).
 
-- [`document\dom\dom_document_type_get_name`](../../docs/core_catalog/bindings/document.lm2#L25327)
+- [`document\dom\dom_document_type_get_name`](../../docs/core_catalog/bindings/document.lm2#L35247)
 
-  **Call shape [`dom_document_type_get_name`](../../docs/core_catalog/bindings/document.lm2#L25327):**
+  **Call shape [`dom_document_type_get_name`](../../docs/core_catalog/bindings/document.lm2#L35247):**
 
   ```lm2
   document\dom\libdom\dom_document_type_get_name(input_doc_type input_result)
@@ -530,9 +530,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e3dc42a6f6df72fa).
 
-- [`document\dom\dom_document_type_get_notations`](../../docs/core_catalog/bindings/document.lm2#L25357)
+- [`document\dom\dom_document_type_get_notations`](../../docs/core_catalog/bindings/document.lm2#L35277)
 
-  **Call shape [`dom_document_type_get_notations`](../../docs/core_catalog/bindings/document.lm2#L25357):**
+  **Call shape [`dom_document_type_get_notations`](../../docs/core_catalog/bindings/document.lm2#L35277):**
 
   ```lm2
   document\dom\libdom\dom_document_type_get_notations(input_doc_type input_result)
@@ -544,9 +544,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a73cc3ddfe24f92d).
 
-- [`document\dom\dom_document_type_get_public_id`](../../docs/core_catalog/bindings/document.lm2#L25333)
+- [`document\dom\dom_document_type_get_public_id`](../../docs/core_catalog/bindings/document.lm2#L35253)
 
-  **Call shape [`dom_document_type_get_public_id`](../../docs/core_catalog/bindings/document.lm2#L25333):**
+  **Call shape [`dom_document_type_get_public_id`](../../docs/core_catalog/bindings/document.lm2#L35253):**
 
   ```lm2
   document\dom\libdom\dom_document_type_get_public_id(input_doc_type input_result)
@@ -558,9 +558,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5833d6487a7f1125).
 
-- [`document\dom\dom_document_type_get_system_id`](../../docs/core_catalog/bindings/document.lm2#L25339)
+- [`document\dom\dom_document_type_get_system_id`](../../docs/core_catalog/bindings/document.lm2#L35259)
 
-  **Call shape [`dom_document_type_get_system_id`](../../docs/core_catalog/bindings/document.lm2#L25339):**
+  **Call shape [`dom_document_type_get_system_id`](../../docs/core_catalog/bindings/document.lm2#L35259):**
 
   ```lm2
   document\dom\libdom\dom_document_type_get_system_id(input_doc_type input_result)
@@ -572,9 +572,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ee51f25d9647870c).
 
-- [`document\dom\dom_html_document_close`](../../docs/core_catalog/bindings/document.lm2#L33561)
+- [`document\dom\dom_html_document_close`](../../docs/core_catalog/bindings/document.lm2#L36516)
 
-  **Call shape [`dom_html_document_close`](../../docs/core_catalog/bindings/document.lm2#L33561):**
+  **Call shape [`dom_html_document_close`](../../docs/core_catalog/bindings/document.lm2#L36516):**
 
   ```lm2
   document\dom\libdom\dom_html_document_close(input_doc)
@@ -586,9 +586,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2d6042ca4a9a953a).
 
-- [`document\dom\dom_html_document_get_body`](../../docs/core_catalog/bindings/document.lm2#L27949)
+- [`document\dom\dom_html_document_get_body`](../../docs/core_catalog/bindings/document.lm2#L29226)
 
-  **Call shape [`dom_html_document_get_body`](../../docs/core_catalog/bindings/document.lm2#L27949):**
+  **Call shape [`dom_html_document_get_body`](../../docs/core_catalog/bindings/document.lm2#L29226):**
 
   ```lm2
   document\dom\libdom\dom_html_document_get_body(input_doc input_body)
@@ -600,9 +600,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_56d95ac8aa64b198).
 
-- [`document\dom\dom_html_document_get_cookie`](../../docs/core_catalog/bindings/document.lm2#L28027)
+- [`document\dom\dom_html_document_get_cookie`](../../docs/core_catalog/bindings/document.lm2#L29134)
 
-  **Call shape [`dom_html_document_get_cookie`](../../docs/core_catalog/bindings/document.lm2#L28027):**
+  **Call shape [`dom_html_document_get_cookie`](../../docs/core_catalog/bindings/document.lm2#L29134):**
 
   ```lm2
   document\dom\libdom\dom_html_document_get_cookie(input_doc input_cookie)
@@ -614,9 +614,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b34e55e1ee395d36).
 
-- [`document\dom\dom_html_document_get_domain`](../../docs/core_catalog/bindings/document.lm2#L28038)
+- [`document\dom\dom_html_document_get_domain`](../../docs/core_catalog/bindings/document.lm2#L29145)
 
-  **Call shape [`dom_html_document_get_domain`](../../docs/core_catalog/bindings/document.lm2#L28038):**
+  **Call shape [`dom_html_document_get_domain`](../../docs/core_catalog/bindings/document.lm2#L29145):**
 
   ```lm2
   document\dom\libdom\dom_html_document_get_domain(input_doc input_domain)
@@ -628,9 +628,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a71fc049f61d4f06).
 
-- [`document\dom\dom_html_document_get_elements_by_name`](../../docs/core_catalog/bindings/document.lm2#L28015)
+- [`document\dom\dom_html_document_get_elements_by_name`](../../docs/core_catalog/bindings/document.lm2#L29122)
 
-  **Call shape [`dom_html_document_get_elements_by_name`](../../docs/core_catalog/bindings/document.lm2#L28015):**
+  **Call shape [`dom_html_document_get_elements_by_name`](../../docs/core_catalog/bindings/document.lm2#L29122):**
 
   ```lm2
   document\dom\libdom\dom_html_document_get_elements_by_name(input_doc input_name input_list)
@@ -642,9 +642,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1a0b65d6f670348a).
 
-- [`document\dom\dom_html_document_get_links`](../../docs/core_catalog/bindings/document.lm2#L27937)
+- [`document\dom\dom_html_document_get_links`](../../docs/core_catalog/bindings/document.lm2#L29214)
 
-  **Call shape [`dom_html_document_get_links`](../../docs/core_catalog/bindings/document.lm2#L27937):**
+  **Call shape [`dom_html_document_get_links`](../../docs/core_catalog/bindings/document.lm2#L29214):**
 
   ```lm2
   document\dom\libdom\dom_html_document_get_links(input_doc input_col)
@@ -656,9 +656,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c7f1e860cde6bd7b).
 
-- [`document\dom\dom_html_document_get_referrer`](../../docs/core_catalog/bindings/document.lm2#L28049)
+- [`document\dom\dom_html_document_get_referrer`](../../docs/core_catalog/bindings/document.lm2#L29156)
 
-  **Call shape [`dom_html_document_get_referrer`](../../docs/core_catalog/bindings/document.lm2#L28049):**
+  **Call shape [`dom_html_document_get_referrer`](../../docs/core_catalog/bindings/document.lm2#L29156):**
 
   ```lm2
   document\dom\libdom\dom_html_document_get_referrer(input_doc input_referrer)
@@ -670,9 +670,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c31774732d48d57b).
 
-- [`document\dom\dom_html_document_get_title`](../../docs/core_catalog/bindings/document.lm2#L28060)
+- [`document\dom\dom_html_document_get_title`](../../docs/core_catalog/bindings/document.lm2#L29167)
 
-  **Call shape [`dom_html_document_get_title`](../../docs/core_catalog/bindings/document.lm2#L28060):**
+  **Call shape [`dom_html_document_get_title`](../../docs/core_catalog/bindings/document.lm2#L29167):**
 
   ```lm2
   document\dom\libdom\dom_html_document_get_title(input_doc input_title)
@@ -684,9 +684,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2266bd3d818feb4f).
 
-- [`document\dom\dom_html_document_get_url`](../../docs/core_catalog/bindings/document.lm2#L28071)
+- [`document\dom\dom_html_document_get_url`](../../docs/core_catalog/bindings/document.lm2#L29178)
 
-  **Call shape [`dom_html_document_get_url`](../../docs/core_catalog/bindings/document.lm2#L28071):**
+  **Call shape [`dom_html_document_get_url`](../../docs/core_catalog/bindings/document.lm2#L29178):**
 
   ```lm2
   document\dom\libdom\dom_html_document_get_url(input_doc input_url)
@@ -698,9 +698,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_40974c8e2e7ba94e).
 
-- [`document\dom\dom_html_document_open`](../../docs/core_catalog/bindings/document.lm2#L33566)
+- [`document\dom\dom_html_document_open`](../../docs/core_catalog/bindings/document.lm2#L36521)
 
-  **Call shape [`dom_html_document_open`](../../docs/core_catalog/bindings/document.lm2#L33566):**
+  **Call shape [`dom_html_document_open`](../../docs/core_catalog/bindings/document.lm2#L36521):**
 
   ```lm2
   document\dom\libdom\dom_html_document_open(input_doc)
@@ -712,9 +712,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_79a280436ef449d3).
 
-- [`document\dom\dom_html_document_set_body`](../../docs/core_catalog/bindings/document.lm2#L27961)
+- [`document\dom\dom_html_document_set_body`](../../docs/core_catalog/bindings/document.lm2#L29238)
 
-  **Call shape [`dom_html_document_set_body`](../../docs/core_catalog/bindings/document.lm2#L27961):**
+  **Call shape [`dom_html_document_set_body`](../../docs/core_catalog/bindings/document.lm2#L29238):**
 
   ```lm2
   document\dom\libdom\dom_html_document_set_body(input_doc input_body)
@@ -726,9 +726,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_745ecf98400d488e).
 
-- [`document\dom\dom_html_document_set_cookie`](../../docs/core_catalog/bindings/document.lm2#L27973)
+- [`document\dom\dom_html_document_set_cookie`](../../docs/core_catalog/bindings/document.lm2#L29080)
 
-  **Call shape [`dom_html_document_set_cookie`](../../docs/core_catalog/bindings/document.lm2#L27973):**
+  **Call shape [`dom_html_document_set_cookie`](../../docs/core_catalog/bindings/document.lm2#L29080):**
 
   ```lm2
   document\dom\libdom\dom_html_document_set_cookie(input_doc input_cookie)
@@ -740,9 +740,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cd5438b90f324930).
 
-- [`document\dom\dom_html_document_set_title`](../../docs/core_catalog/bindings/document.lm2#L28001)
+- [`document\dom\dom_html_document_set_title`](../../docs/core_catalog/bindings/document.lm2#L29108)
 
-  **Call shape [`dom_html_document_set_title`](../../docs/core_catalog/bindings/document.lm2#L28001):**
+  **Call shape [`dom_html_document_set_title`](../../docs/core_catalog/bindings/document.lm2#L29108):**
 
   ```lm2
   document\dom\libdom\dom_html_document_set_title(input_doc input_title)
@@ -754,9 +754,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d593904c4ce769ef).
 
-- [`document\dom\dom_html_document_write`](../../docs/core_catalog/bindings/document.lm2#L27984)
+- [`document\dom\dom_html_document_write`](../../docs/core_catalog/bindings/document.lm2#L29091)
 
-  **Call shape [`dom_html_document_write`](../../docs/core_catalog/bindings/document.lm2#L27984):**
+  **Call shape [`dom_html_document_write`](../../docs/core_catalog/bindings/document.lm2#L29091):**
 
   ```lm2
   document\dom\libdom\dom_html_document_write(input_doc input_text)
@@ -768,9 +768,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_83eaad055c43b203).
 
-- [`document\dom\dom_html_document_writeln`](../../docs/core_catalog/bindings/document.lm2#L27990)
+- [`document\dom\dom_html_document_writeln`](../../docs/core_catalog/bindings/document.lm2#L29097)
 
-  **Call shape [`dom_html_document_writeln`](../../docs/core_catalog/bindings/document.lm2#L27990):**
+  **Call shape [`dom_html_document_writeln`](../../docs/core_catalog/bindings/document.lm2#L29097):**
 
   ```lm2
   document\dom\libdom\dom_html_document_writeln(input_doc input_text)
@@ -790,9 +790,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 | `text`, `result`, `content`, `title`, `name`, `qname`, `namespace` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 | `version`, `title`, `dir`, `id`, `lang`, `class_name` | Document/element properties: body, cookie, address, version, language and identifiers. In a get/set pair, the same name denotes the retrieved or assigned property. |
 
-- [`document\dom\dom_html_base_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27344)
+- [`document\dom\dom_html_base_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L28511)
 
-  **Call shape [`dom_html_base_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27344):**
+  **Call shape [`dom_html_base_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L28511):**
 
   ```lm2
   document\dom\libdom\dom_html_base_element_get_href(input_element input_href)
@@ -804,9 +804,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_19dd6a0c35ae7ec1).
 
-- [`document\dom\dom_html_base_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27355)
+- [`document\dom\dom_html_base_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L28522)
 
-  **Call shape [`dom_html_base_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27355):**
+  **Call shape [`dom_html_base_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L28522):**
 
   ```lm2
   document\dom\libdom\dom_html_base_element_get_target(input_element input_target)
@@ -818,9 +818,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1408a9bad95dd18c).
 
-- [`document\dom\dom_html_base_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L27321)
+- [`document\dom\dom_html_base_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L28488)
 
-  **Call shape [`dom_html_base_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L27321):**
+  **Call shape [`dom_html_base_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L28488):**
 
   ```lm2
   document\dom\libdom\dom_html_base_element_set_href(input_element input_href)
@@ -832,9 +832,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4a409fd6f1294959).
 
-- [`document\dom\dom_html_base_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27332)
+- [`document\dom\dom_html_base_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L28499)
 
-  **Call shape [`dom_html_base_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27332):**
+  **Call shape [`dom_html_base_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L28499):**
 
   ```lm2
   document\dom\libdom\dom_html_base_element_set_target(input_element input_target)
@@ -846,9 +846,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_53d5854f8f5e6929).
 
-- [`document\dom\dom_html_body_element_get_a_link`](../../docs/core_catalog/bindings/document.lm2#L27506)
+- [`document\dom\dom_html_body_element_get_a_link`](../../docs/core_catalog/bindings/document.lm2#L28673)
 
-  **Call shape [`dom_html_body_element_get_a_link`](../../docs/core_catalog/bindings/document.lm2#L27506):**
+  **Call shape [`dom_html_body_element_get_a_link`](../../docs/core_catalog/bindings/document.lm2#L28673):**
 
   ```lm2
   document\dom\libdom\dom_html_body_element_get_a_link(input_ele input_a_link)
@@ -860,9 +860,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7e1039fad3743f41).
 
-- [`document\dom\dom_html_body_element_get_background`](../../docs/core_catalog/bindings/document.lm2#L27517)
+- [`document\dom\dom_html_body_element_get_background`](../../docs/core_catalog/bindings/document.lm2#L28684)
 
-  **Call shape [`dom_html_body_element_get_background`](../../docs/core_catalog/bindings/document.lm2#L27517):**
+  **Call shape [`dom_html_body_element_get_background`](../../docs/core_catalog/bindings/document.lm2#L28684):**
 
   ```lm2
   document\dom\libdom\dom_html_body_element_get_background(input_ele input_background)
@@ -874,9 +874,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bba7c04a10b3d898).
 
-- [`document\dom\dom_html_body_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L27528)
+- [`document\dom\dom_html_body_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L28695)
 
-  **Call shape [`dom_html_body_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L27528):**
+  **Call shape [`dom_html_body_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L28695):**
 
   ```lm2
   document\dom\libdom\dom_html_body_element_get_bg_color(input_ele input_bg_color)
@@ -888,9 +888,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_94aed3daebf1b13f).
 
-- [`document\dom\dom_html_body_element_get_link`](../../docs/core_catalog/bindings/document.lm2#L27539)
+- [`document\dom\dom_html_body_element_get_link`](../../docs/core_catalog/bindings/document.lm2#L28706)
 
-  **Call shape [`dom_html_body_element_get_link`](../../docs/core_catalog/bindings/document.lm2#L27539):**
+  **Call shape [`dom_html_body_element_get_link`](../../docs/core_catalog/bindings/document.lm2#L28706):**
 
   ```lm2
   document\dom\libdom\dom_html_body_element_get_link(input_ele input_link)
@@ -902,9 +902,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_72fd89a7a796a468).
 
-- [`document\dom\dom_html_body_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L27550)
+- [`document\dom\dom_html_body_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L28717)
 
-  **Call shape [`dom_html_body_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L27550):**
+  **Call shape [`dom_html_body_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L28717):**
 
   ```lm2
   document\dom\libdom\dom_html_body_element_get_text(input_ele input_text)
@@ -916,9 +916,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b78e80036c8c3c9a).
 
-- [`document\dom\dom_html_body_element_get_v_link`](../../docs/core_catalog/bindings/document.lm2#L27561)
+- [`document\dom\dom_html_body_element_get_v_link`](../../docs/core_catalog/bindings/document.lm2#L28728)
 
-  **Call shape [`dom_html_body_element_get_v_link`](../../docs/core_catalog/bindings/document.lm2#L27561):**
+  **Call shape [`dom_html_body_element_get_v_link`](../../docs/core_catalog/bindings/document.lm2#L28728):**
 
   ```lm2
   document\dom\libdom\dom_html_body_element_get_v_link(input_ele input_v_link)
@@ -930,9 +930,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_457ba65d8a110718).
 
-- [`document\dom\dom_html_body_element_set_a_link`](../../docs/core_catalog/bindings/document.lm2#L27439)
+- [`document\dom\dom_html_body_element_set_a_link`](../../docs/core_catalog/bindings/document.lm2#L28606)
 
-  **Call shape [`dom_html_body_element_set_a_link`](../../docs/core_catalog/bindings/document.lm2#L27439):**
+  **Call shape [`dom_html_body_element_set_a_link`](../../docs/core_catalog/bindings/document.lm2#L28606):**
 
   ```lm2
   document\dom\libdom\dom_html_body_element_set_a_link(input_ele input_a_link)
@@ -944,9 +944,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8e32b466b0a75950).
 
-- [`document\dom\dom_html_body_element_set_background`](../../docs/core_catalog/bindings/document.lm2#L27450)
+- [`document\dom\dom_html_body_element_set_background`](../../docs/core_catalog/bindings/document.lm2#L28617)
 
-  **Call shape [`dom_html_body_element_set_background`](../../docs/core_catalog/bindings/document.lm2#L27450):**
+  **Call shape [`dom_html_body_element_set_background`](../../docs/core_catalog/bindings/document.lm2#L28617):**
 
   ```lm2
   document\dom\libdom\dom_html_body_element_set_background(input_ele input_background)
@@ -958,9 +958,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f2f0ae64158fb7d9).
 
-- [`document\dom\dom_html_body_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L27461)
+- [`document\dom\dom_html_body_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L28628)
 
-  **Call shape [`dom_html_body_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L27461):**
+  **Call shape [`dom_html_body_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L28628):**
 
   ```lm2
   document\dom\libdom\dom_html_body_element_set_bg_color(input_ele input_bg_color)
@@ -972,9 +972,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_46dffe23a80333bc).
 
-- [`document\dom\dom_html_body_element_set_link`](../../docs/core_catalog/bindings/document.lm2#L27472)
+- [`document\dom\dom_html_body_element_set_link`](../../docs/core_catalog/bindings/document.lm2#L28639)
 
-  **Call shape [`dom_html_body_element_set_link`](../../docs/core_catalog/bindings/document.lm2#L27472):**
+  **Call shape [`dom_html_body_element_set_link`](../../docs/core_catalog/bindings/document.lm2#L28639):**
 
   ```lm2
   document\dom\libdom\dom_html_body_element_set_link(input_ele input_link)
@@ -986,9 +986,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2258a054e7af04dd).
 
-- [`document\dom\dom_html_body_element_set_text`](../../docs/core_catalog/bindings/document.lm2#L27483)
+- [`document\dom\dom_html_body_element_set_text`](../../docs/core_catalog/bindings/document.lm2#L28650)
 
-  **Call shape [`dom_html_body_element_set_text`](../../docs/core_catalog/bindings/document.lm2#L27483):**
+  **Call shape [`dom_html_body_element_set_text`](../../docs/core_catalog/bindings/document.lm2#L28650):**
 
   ```lm2
   document\dom\libdom\dom_html_body_element_set_text(input_ele input_text)
@@ -1000,9 +1000,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_edf560074a2de5c1).
 
-- [`document\dom\dom_html_body_element_set_v_link`](../../docs/core_catalog/bindings/document.lm2#L27494)
+- [`document\dom\dom_html_body_element_set_v_link`](../../docs/core_catalog/bindings/document.lm2#L28661)
 
-  **Call shape [`dom_html_body_element_set_v_link`](../../docs/core_catalog/bindings/document.lm2#L27494):**
+  **Call shape [`dom_html_body_element_set_v_link`](../../docs/core_catalog/bindings/document.lm2#L28661):**
 
   ```lm2
   document\dom\libdom\dom_html_body_element_set_v_link(input_ele input_v_link)
@@ -1014,9 +1014,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7581ab1f1024b9db).
 
-- [`document\dom\dom_html_element_get_class_name`](../../docs/core_catalog/bindings/document.lm2#L25738)
+- [`document\dom\dom_html_element_get_class_name`](../../docs/core_catalog/bindings/document.lm2#L35681)
 
-  **Call shape [`dom_html_element_get_class_name`](../../docs/core_catalog/bindings/document.lm2#L25738):**
+  **Call shape [`dom_html_element_get_class_name`](../../docs/core_catalog/bindings/document.lm2#L35681):**
 
   ```lm2
   document\dom\libdom\dom_html_element_get_class_name(input_element input_class_name)
@@ -1028,9 +1028,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5d7b89e1938a1080).
 
-- [`document\dom\dom_html_element_get_dir`](../../docs/core_catalog/bindings/document.lm2#L25749)
+- [`document\dom\dom_html_element_get_dir`](../../docs/core_catalog/bindings/document.lm2#L35692)
 
-  **Call shape [`dom_html_element_get_dir`](../../docs/core_catalog/bindings/document.lm2#L25749):**
+  **Call shape [`dom_html_element_get_dir`](../../docs/core_catalog/bindings/document.lm2#L35692):**
 
   ```lm2
   document\dom\libdom\dom_html_element_get_dir(input_element input_dir)
@@ -1042,9 +1042,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5f8ab384c83a01a9).
 
-- [`document\dom\dom_html_element_get_id`](../../docs/core_catalog/bindings/document.lm2#L25760)
+- [`document\dom\dom_html_element_get_id`](../../docs/core_catalog/bindings/document.lm2#L35703)
 
-  **Call shape [`dom_html_element_get_id`](../../docs/core_catalog/bindings/document.lm2#L25760):**
+  **Call shape [`dom_html_element_get_id`](../../docs/core_catalog/bindings/document.lm2#L35703):**
 
   ```lm2
   document\dom\libdom\dom_html_element_get_id(input_element input_id)
@@ -1056,9 +1056,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_efc529c4d165a2d3).
 
-- [`document\dom\dom_html_element_get_lang`](../../docs/core_catalog/bindings/document.lm2#L25771)
+- [`document\dom\dom_html_element_get_lang`](../../docs/core_catalog/bindings/document.lm2#L35714)
 
-  **Call shape [`dom_html_element_get_lang`](../../docs/core_catalog/bindings/document.lm2#L25771):**
+  **Call shape [`dom_html_element_get_lang`](../../docs/core_catalog/bindings/document.lm2#L35714):**
 
   ```lm2
   document\dom\libdom\dom_html_element_get_lang(input_element input_lang)
@@ -1070,9 +1070,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cea6d9c57a485848).
 
-- [`document\dom\dom_html_element_get_tag_type`](../../docs/core_catalog/bindings/document.lm2#L24715)
+- [`document\dom\dom_html_element_get_tag_type`](../../docs/core_catalog/bindings/document.lm2#L27532)
 
-  **Call shape [`dom_html_element_get_tag_type`](../../docs/core_catalog/bindings/document.lm2#L24715):**
+  **Call shape [`dom_html_element_get_tag_type`](../../docs/core_catalog/bindings/document.lm2#L27532):**
 
   ```lm2
   document\dom\libdom\dom_html_element_get_tag_type(input_element input_type)
@@ -1084,9 +1084,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_838ea88fa33e7c3f).
 
-- [`document\dom\dom_html_element_get_title`](../../docs/core_catalog/bindings/document.lm2#L25782)
+- [`document\dom\dom_html_element_get_title`](../../docs/core_catalog/bindings/document.lm2#L35725)
 
-  **Call shape [`dom_html_element_get_title`](../../docs/core_catalog/bindings/document.lm2#L25782):**
+  **Call shape [`dom_html_element_get_title`](../../docs/core_catalog/bindings/document.lm2#L35725):**
 
   ```lm2
   document\dom\libdom\dom_html_element_get_title(input_element input_title)
@@ -1098,9 +1098,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b0b3157715cea927).
 
-- [`document\dom\dom_html_element_set_class_name`](../../docs/core_catalog/bindings/document.lm2#L25682)
+- [`document\dom\dom_html_element_set_class_name`](../../docs/core_catalog/bindings/document.lm2#L35625)
 
-  **Call shape [`dom_html_element_set_class_name`](../../docs/core_catalog/bindings/document.lm2#L25682):**
+  **Call shape [`dom_html_element_set_class_name`](../../docs/core_catalog/bindings/document.lm2#L35625):**
 
   ```lm2
   document\dom\libdom\dom_html_element_set_class_name(input_element input_class_name)
@@ -1112,9 +1112,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8c84e56bda071e8f).
 
-- [`document\dom\dom_html_element_set_dir`](../../docs/core_catalog/bindings/document.lm2#L25693)
+- [`document\dom\dom_html_element_set_dir`](../../docs/core_catalog/bindings/document.lm2#L35636)
 
-  **Call shape [`dom_html_element_set_dir`](../../docs/core_catalog/bindings/document.lm2#L25693):**
+  **Call shape [`dom_html_element_set_dir`](../../docs/core_catalog/bindings/document.lm2#L35636):**
 
   ```lm2
   document\dom\libdom\dom_html_element_set_dir(input_element input_dir)
@@ -1126,9 +1126,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_faa5bbbf4169e4b6).
 
-- [`document\dom\dom_html_element_set_id`](../../docs/core_catalog/bindings/document.lm2#L25704)
+- [`document\dom\dom_html_element_set_id`](../../docs/core_catalog/bindings/document.lm2#L35647)
 
-  **Call shape [`dom_html_element_set_id`](../../docs/core_catalog/bindings/document.lm2#L25704):**
+  **Call shape [`dom_html_element_set_id`](../../docs/core_catalog/bindings/document.lm2#L35647):**
 
   ```lm2
   document\dom\libdom\dom_html_element_set_id(input_element input_id)
@@ -1140,9 +1140,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c511003290f86e7d).
 
-- [`document\dom\dom_html_element_set_lang`](../../docs/core_catalog/bindings/document.lm2#L25715)
+- [`document\dom\dom_html_element_set_lang`](../../docs/core_catalog/bindings/document.lm2#L35658)
 
-  **Call shape [`dom_html_element_set_lang`](../../docs/core_catalog/bindings/document.lm2#L25715):**
+  **Call shape [`dom_html_element_set_lang`](../../docs/core_catalog/bindings/document.lm2#L35658):**
 
   ```lm2
   document\dom\libdom\dom_html_element_set_lang(input_element input_lang)
@@ -1154,9 +1154,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b8988dd36e8f1fde).
 
-- [`document\dom\dom_html_element_set_title`](../../docs/core_catalog/bindings/document.lm2#L25726)
+- [`document\dom\dom_html_element_set_title`](../../docs/core_catalog/bindings/document.lm2#L35669)
 
-  **Call shape [`dom_html_element_set_title`](../../docs/core_catalog/bindings/document.lm2#L25726):**
+  **Call shape [`dom_html_element_set_title`](../../docs/core_catalog/bindings/document.lm2#L35669):**
 
   ```lm2
   document\dom\libdom\dom_html_element_set_title(input_element input_title)
@@ -1168,9 +1168,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2a359cd288f3e06b).
 
-- [`document\dom\dom_html_head_element_get_profile`](../../docs/core_catalog/bindings/document.lm2#L25794)
+- [`document\dom\dom_html_head_element_get_profile`](../../docs/core_catalog/bindings/document.lm2#L35749)
 
-  **Call shape [`dom_html_head_element_get_profile`](../../docs/core_catalog/bindings/document.lm2#L25794):**
+  **Call shape [`dom_html_head_element_get_profile`](../../docs/core_catalog/bindings/document.lm2#L35749):**
 
   ```lm2
   document\dom\libdom\dom_html_head_element_get_profile(input_element input_profile)
@@ -1182,9 +1182,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4c6774ccef3fffde).
 
-- [`document\dom\dom_html_head_element_set_profile`](../../docs/core_catalog/bindings/document.lm2#L25806)
+- [`document\dom\dom_html_head_element_set_profile`](../../docs/core_catalog/bindings/document.lm2#L35737)
 
-  **Call shape [`dom_html_head_element_set_profile`](../../docs/core_catalog/bindings/document.lm2#L25806):**
+  **Call shape [`dom_html_head_element_set_profile`](../../docs/core_catalog/bindings/document.lm2#L35737):**
 
   ```lm2
   document\dom\libdom\dom_html_head_element_set_profile(input_element input_profile)
@@ -1196,9 +1196,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_85027bce02526144).
 
-- [`document\dom\dom_html_html_element_get_version`](../../docs/core_catalog/bindings/document.lm2#L25818)
+- [`document\dom\dom_html_html_element_get_version`](../../docs/core_catalog/bindings/document.lm2#L35773)
 
-  **Call shape [`dom_html_html_element_get_version`](../../docs/core_catalog/bindings/document.lm2#L25818):**
+  **Call shape [`dom_html_html_element_get_version`](../../docs/core_catalog/bindings/document.lm2#L35773):**
 
   ```lm2
   document\dom\libdom\dom_html_html_element_get_version(input_element input_version)
@@ -1210,9 +1210,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7b6dee0ec45cb7dc).
 
-- [`document\dom\dom_html_html_element_set_version`](../../docs/core_catalog/bindings/document.lm2#L25830)
+- [`document\dom\dom_html_html_element_set_version`](../../docs/core_catalog/bindings/document.lm2#L35761)
 
-  **Call shape [`dom_html_html_element_set_version`](../../docs/core_catalog/bindings/document.lm2#L25830):**
+  **Call shape [`dom_html_html_element_set_version`](../../docs/core_catalog/bindings/document.lm2#L35761):**
 
   ```lm2
   document\dom\libdom\dom_html_html_element_set_version(input_element input_version)
@@ -1224,9 +1224,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e2c650457db8d7ed).
 
-- [`document\dom\dom_html_meta_element_get_content`](../../docs/core_catalog/bindings/document.lm2#L30105)
+- [`document\dom\dom_html_meta_element_get_content`](../../docs/core_catalog/bindings/document.lm2#L31273)
 
-  **Call shape [`dom_html_meta_element_get_content`](../../docs/core_catalog/bindings/document.lm2#L30105):**
+  **Call shape [`dom_html_meta_element_get_content`](../../docs/core_catalog/bindings/document.lm2#L31273):**
 
   ```lm2
   document\dom\libdom\dom_html_meta_element_get_content(input_ele input_content)
@@ -1238,9 +1238,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5af734f40497c23d).
 
-- [`document\dom\dom_html_meta_element_get_http_equiv`](../../docs/core_catalog/bindings/document.lm2#L30116)
+- [`document\dom\dom_html_meta_element_get_http_equiv`](../../docs/core_catalog/bindings/document.lm2#L31284)
 
-  **Call shape [`dom_html_meta_element_get_http_equiv`](../../docs/core_catalog/bindings/document.lm2#L30116):**
+  **Call shape [`dom_html_meta_element_get_http_equiv`](../../docs/core_catalog/bindings/document.lm2#L31284):**
 
   ```lm2
   document\dom\libdom\dom_html_meta_element_get_http_equiv(input_ele input_http_equiv)
@@ -1252,9 +1252,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_004bc4421db0f779).
 
-- [`document\dom\dom_html_meta_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30127)
+- [`document\dom\dom_html_meta_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31295)
 
-  **Call shape [`dom_html_meta_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30127):**
+  **Call shape [`dom_html_meta_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31295):**
 
   ```lm2
   document\dom\libdom\dom_html_meta_element_get_name(input_ele input_name)
@@ -1266,9 +1266,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7cbdca6dab67646a).
 
-- [`document\dom\dom_html_meta_element_get_scheme`](../../docs/core_catalog/bindings/document.lm2#L30138)
+- [`document\dom\dom_html_meta_element_get_scheme`](../../docs/core_catalog/bindings/document.lm2#L31306)
 
-  **Call shape [`dom_html_meta_element_get_scheme`](../../docs/core_catalog/bindings/document.lm2#L30138):**
+  **Call shape [`dom_html_meta_element_get_scheme`](../../docs/core_catalog/bindings/document.lm2#L31306):**
 
   ```lm2
   document\dom\libdom\dom_html_meta_element_get_scheme(input_ele input_scheme)
@@ -1280,9 +1280,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_eb3171381a113d44).
 
-- [`document\dom\dom_html_meta_element_set_content`](../../docs/core_catalog/bindings/document.lm2#L30060)
+- [`document\dom\dom_html_meta_element_set_content`](../../docs/core_catalog/bindings/document.lm2#L31228)
 
-  **Call shape [`dom_html_meta_element_set_content`](../../docs/core_catalog/bindings/document.lm2#L30060):**
+  **Call shape [`dom_html_meta_element_set_content`](../../docs/core_catalog/bindings/document.lm2#L31228):**
 
   ```lm2
   document\dom\libdom\dom_html_meta_element_set_content(input_ele input_content)
@@ -1294,9 +1294,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c119d16d02f9cb56).
 
-- [`document\dom\dom_html_meta_element_set_http_equiv`](../../docs/core_catalog/bindings/document.lm2#L30071)
+- [`document\dom\dom_html_meta_element_set_http_equiv`](../../docs/core_catalog/bindings/document.lm2#L31239)
 
-  **Call shape [`dom_html_meta_element_set_http_equiv`](../../docs/core_catalog/bindings/document.lm2#L30071):**
+  **Call shape [`dom_html_meta_element_set_http_equiv`](../../docs/core_catalog/bindings/document.lm2#L31239):**
 
   ```lm2
   document\dom\libdom\dom_html_meta_element_set_http_equiv(input_ele input_http_equiv)
@@ -1308,9 +1308,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_64cab9d07cabad98).
 
-- [`document\dom\dom_html_meta_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30082)
+- [`document\dom\dom_html_meta_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31250)
 
-  **Call shape [`dom_html_meta_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30082):**
+  **Call shape [`dom_html_meta_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31250):**
 
   ```lm2
   document\dom\libdom\dom_html_meta_element_set_name(input_ele input_name)
@@ -1322,9 +1322,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_25f46a2611f526b8).
 
-- [`document\dom\dom_html_meta_element_set_scheme`](../../docs/core_catalog/bindings/document.lm2#L30093)
+- [`document\dom\dom_html_meta_element_set_scheme`](../../docs/core_catalog/bindings/document.lm2#L31261)
 
-  **Call shape [`dom_html_meta_element_set_scheme`](../../docs/core_catalog/bindings/document.lm2#L30093):**
+  **Call shape [`dom_html_meta_element_set_scheme`](../../docs/core_catalog/bindings/document.lm2#L31261):**
 
   ```lm2
   document\dom\libdom\dom_html_meta_element_set_scheme(input_ele input_scheme)
@@ -1336,13 +1336,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6f8d1c4c5877f752).
 
-- [`document\dom\dom_html_script_element_get_async`](../../docs/core_catalog/bindings/document.lm2#L31169)
+- [`document\dom\dom_html_script_element_get_async`](../../docs/core_catalog/bindings/document.lm2#L32421)
 
   Get the async property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_script_element_get_async`](../../docs/core_catalog/bindings/document.lm2#L31169):**
+  **Call shape [`dom_html_script_element_get_async`](../../docs/core_catalog/bindings/document.lm2#L32421):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_get_async(input_ele input_async)
@@ -1354,9 +1354,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_14d70a3053cc4998).
 
-- [`document\dom\dom_html_script_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L31277)
+- [`document\dom\dom_html_script_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L32446)
 
-  **Call shape [`dom_html_script_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L31277):**
+  **Call shape [`dom_html_script_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L32446):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_get_charset(input_ele input_charset)
@@ -1368,13 +1368,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_140eb60c24f406d1).
 
-- [`document\dom\dom_html_script_element_get_defer`](../../docs/core_catalog/bindings/document.lm2#L31182)
+- [`document\dom\dom_html_script_element_get_defer`](../../docs/core_catalog/bindings/document.lm2#L32434)
 
   Get the defer property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_script_element_get_defer`](../../docs/core_catalog/bindings/document.lm2#L31182):**
+  **Call shape [`dom_html_script_element_get_defer`](../../docs/core_catalog/bindings/document.lm2#L32434):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_get_defer(input_ele input_defer)
@@ -1386,13 +1386,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d91acd652e37defc).
 
-- [`document\dom\dom_html_script_element_get_flags`](../../docs/core_catalog/bindings/document.lm2#L31196)
+- [`document\dom\dom_html_script_element_get_flags`](../../docs/core_catalog/bindings/document.lm2#L32338)
 
   Read the internal node flags
 
   **Result:** DOM_NO_ERR on success
 
-  **Call shape [`dom_html_script_element_get_flags`](../../docs/core_catalog/bindings/document.lm2#L31196):**
+  **Call shape [`dom_html_script_element_get_flags`](../../docs/core_catalog/bindings/document.lm2#L32338):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_get_flags(input_ele input_flags)
@@ -1404,9 +1404,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0bebd2df0553fb1a).
 
-- [`document\dom\dom_html_script_element_get_html_for`](../../docs/core_catalog/bindings/document.lm2#L31321)
+- [`document\dom\dom_html_script_element_get_html_for`](../../docs/core_catalog/bindings/document.lm2#L32490)
 
-  **Call shape [`dom_html_script_element_get_html_for`](../../docs/core_catalog/bindings/document.lm2#L31321):**
+  **Call shape [`dom_html_script_element_get_html_for`](../../docs/core_catalog/bindings/document.lm2#L32490):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_get_html_for(input_element input_html_for)
@@ -1418,9 +1418,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2efbf7ca99e61e2e).
 
-- [`document\dom\dom_html_script_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L31288)
+- [`document\dom\dom_html_script_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L32457)
 
-  **Call shape [`dom_html_script_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L31288):**
+  **Call shape [`dom_html_script_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L32457):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_get_src(input_ele input_src)
@@ -1432,13 +1432,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c1a785346584cae6).
 
-- [`document\dom\dom_html_script_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L31334)
+- [`document\dom\dom_html_script_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L32503)
 
   Get the text property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_script_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L31334):**
+  **Call shape [`dom_html_script_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L32503):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_get_text(input_element input_text)
@@ -1450,9 +1450,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a18aef44e8a5188b).
 
-- [`document\dom\dom_html_script_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31299)
+- [`document\dom\dom_html_script_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L32468)
 
-  **Call shape [`dom_html_script_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31299):**
+  **Call shape [`dom_html_script_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L32468):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_get_type(input_ele input_type)
@@ -1464,13 +1464,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_35b32f9fbc35b974).
 
-- [`document\dom\dom_html_script_element_set_async`](../../docs/core_catalog/bindings/document.lm2#L31128)
+- [`document\dom\dom_html_script_element_set_async`](../../docs/core_catalog/bindings/document.lm2#L32311)
 
   Set the async property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_script_element_set_async`](../../docs/core_catalog/bindings/document.lm2#L31128):**
+  **Call shape [`dom_html_script_element_set_async`](../../docs/core_catalog/bindings/document.lm2#L32311):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_set_async(input_ele input_async)
@@ -1482,9 +1482,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9d7db2515ec738fa).
 
-- [`document\dom\dom_html_script_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L31208)
+- [`document\dom\dom_html_script_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L32350)
 
-  **Call shape [`dom_html_script_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L31208):**
+  **Call shape [`dom_html_script_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L32350):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_set_charset(input_ele input_charset)
@@ -1496,13 +1496,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_31d803238e17a5d8).
 
-- [`document\dom\dom_html_script_element_set_defer`](../../docs/core_catalog/bindings/document.lm2#L31141)
+- [`document\dom\dom_html_script_element_set_defer`](../../docs/core_catalog/bindings/document.lm2#L32324)
 
   Set the defer property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_script_element_set_defer`](../../docs/core_catalog/bindings/document.lm2#L31141):**
+  **Call shape [`dom_html_script_element_set_defer`](../../docs/core_catalog/bindings/document.lm2#L32324):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_set_defer(input_ele input_defer)
@@ -1514,13 +1514,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_12478cd0f63b29a0).
 
-- [`document\dom\dom_html_script_element_set_flags`](../../docs/core_catalog/bindings/document.lm2#L31155)
+- [`document\dom\dom_html_script_element_set_flags`](../../docs/core_catalog/bindings/document.lm2#L32297)
 
   Set the internal node flags
 
   **Result:** DOM_NO_ERR on success
 
-  **Call shape [`dom_html_script_element_set_flags`](../../docs/core_catalog/bindings/document.lm2#L31155):**
+  **Call shape [`dom_html_script_element_set_flags`](../../docs/core_catalog/bindings/document.lm2#L32297):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_set_flags(input_ele input_flags)
@@ -1532,9 +1532,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_13bcd835af4136e3).
 
-- [`document\dom\dom_html_script_element_set_html_for`](../../docs/core_catalog/bindings/document.lm2#L31252)
+- [`document\dom\dom_html_script_element_set_html_for`](../../docs/core_catalog/bindings/document.lm2#L32394)
 
-  **Call shape [`dom_html_script_element_set_html_for`](../../docs/core_catalog/bindings/document.lm2#L31252):**
+  **Call shape [`dom_html_script_element_set_html_for`](../../docs/core_catalog/bindings/document.lm2#L32394):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_set_html_for(input_element input_html_for)
@@ -1546,9 +1546,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d8ec4c56e86144ff).
 
-- [`document\dom\dom_html_script_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L31230)
+- [`document\dom\dom_html_script_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L32372)
 
-  **Call shape [`dom_html_script_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L31230):**
+  **Call shape [`dom_html_script_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L32372):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_set_src(input_ele input_src)
@@ -1560,13 +1560,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e9d73bd2799da372).
 
-- [`document\dom\dom_html_script_element_set_text`](../../docs/core_catalog/bindings/document.lm2#L31265)
+- [`document\dom\dom_html_script_element_set_text`](../../docs/core_catalog/bindings/document.lm2#L32407)
 
   Set the text property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_script_element_set_text`](../../docs/core_catalog/bindings/document.lm2#L31265):**
+  **Call shape [`dom_html_script_element_set_text`](../../docs/core_catalog/bindings/document.lm2#L32407):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_set_text(input_element input_text)
@@ -1578,9 +1578,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ed7a68525e8bfe1b).
 
-- [`document\dom\dom_html_script_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L31241)
+- [`document\dom\dom_html_script_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L32383)
 
-  **Call shape [`dom_html_script_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L31241):**
+  **Call shape [`dom_html_script_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L32383):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_set_type(input_ele input_type)
@@ -1592,13 +1592,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8035f33ac346d87f).
 
-- [`document\dom\dom_html_style_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31640)
+- [`document\dom\dom_html_style_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L32832)
 
   Get the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_style_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31640):**
+  **Call shape [`dom_html_style_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L32832):**
 
   ```lm2
   document\dom\libdom\dom_html_style_element_get_disabled(input_ele input_disabled)
@@ -1610,9 +1610,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a953227ae1c3ade5).
 
-- [`document\dom\dom_html_style_element_get_media`](../../docs/core_catalog/bindings/document.lm2#L31675)
+- [`document\dom\dom_html_style_element_get_media`](../../docs/core_catalog/bindings/document.lm2#L32844)
 
-  **Call shape [`dom_html_style_element_get_media`](../../docs/core_catalog/bindings/document.lm2#L31675):**
+  **Call shape [`dom_html_style_element_get_media`](../../docs/core_catalog/bindings/document.lm2#L32844):**
 
   ```lm2
   document\dom\libdom\dom_html_style_element_get_media(input_ele input_media)
@@ -1624,9 +1624,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ee8e0c707531e0a7).
 
-- [`document\dom\dom_html_style_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31686)
+- [`document\dom\dom_html_style_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L32855)
 
-  **Call shape [`dom_html_style_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31686):**
+  **Call shape [`dom_html_style_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L32855):**
 
   ```lm2
   document\dom\libdom\dom_html_style_element_get_type(input_ele input_type)
@@ -1638,13 +1638,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6dbfc8a4ece276c1).
 
-- [`document\dom\dom_html_style_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31626)
+- [`document\dom\dom_html_style_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L32795)
 
   Set the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_style_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31626):**
+  **Call shape [`dom_html_style_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L32795):**
 
   ```lm2
   document\dom\libdom\dom_html_style_element_set_disabled(input_ele input_disabled)
@@ -1656,9 +1656,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a126254fad832068).
 
-- [`document\dom\dom_html_style_element_set_media`](../../docs/core_catalog/bindings/document.lm2#L31652)
+- [`document\dom\dom_html_style_element_set_media`](../../docs/core_catalog/bindings/document.lm2#L32807)
 
-  **Call shape [`dom_html_style_element_set_media`](../../docs/core_catalog/bindings/document.lm2#L31652):**
+  **Call shape [`dom_html_style_element_set_media`](../../docs/core_catalog/bindings/document.lm2#L32807):**
 
   ```lm2
   document\dom\libdom\dom_html_style_element_set_media(input_ele input_media)
@@ -1670,9 +1670,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_83a5eb617cd907ac).
 
-- [`document\dom\dom_html_style_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L31663)
+- [`document\dom\dom_html_style_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L32818)
 
-  **Call shape [`dom_html_style_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L31663):**
+  **Call shape [`dom_html_style_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L32818):**
 
   ```lm2
   document\dom\libdom\dom_html_style_element_set_type(input_ele input_type)
@@ -1684,13 +1684,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_89ed5f2db4086f3c).
 
-- [`document\dom\dom_html_title_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L33149)
+- [`document\dom\dom_html_title_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L34318)
 
   Get the text of title
 
   **Result:** DOM_NO_ERR on success, appropriated dom_exception on failure.
 
-  **Call shape [`dom_html_title_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L33149):**
+  **Call shape [`dom_html_title_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L34318):**
 
   ```lm2
   document\dom\libdom\dom_html_title_element_get_text(input_ele input_text)
@@ -1702,13 +1702,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_69e11e43ba218a39).
 
-- [`document\dom\dom_html_title_element_set_text`](../../docs/core_catalog/bindings/document.lm2#L33135)
+- [`document\dom\dom_html_title_element_set_text`](../../docs/core_catalog/bindings/document.lm2#L34304)
 
   Set the text of title
 
   **Result:** DOM_NO_ERR on success, appropriated dom_exception on failure.
 
-  **Call shape [`dom_html_title_element_set_text`](../../docs/core_catalog/bindings/document.lm2#L33135):**
+  **Call shape [`dom_html_title_element_set_text`](../../docs/core_catalog/bindings/document.lm2#L34304):**
 
   ```lm2
   document\dom\libdom\dom_html_title_element_set_text(input_ele input_text)
@@ -1720,7 +1720,7 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7bc11c7bdbc4f44a).
 
-- [`document\dom\dom_implementation_create_document`](../../docs/core_catalog/bindings/document.lm2#L26382)
+- [`document\dom\dom_implementation_create_document`](../../docs/core_catalog/bindings/document.lm2#L36380)
 
   Create a document node
 
@@ -1746,7 +1746,7 @@ A document creates its elements, text and attributes. Import copies a node from 
   explicitly. The client must unref the document once it has
   finished with it.
 
-  **Call shape [`dom_implementation_create_document`](../../docs/core_catalog/bindings/document.lm2#L26382):**
+  **Call shape [`dom_implementation_create_document`](../../docs/core_catalog/bindings/document.lm2#L36380):**
 
   ```lm2
   document\dom\libdom\dom_implementation_create_document(input_impl_type input_namespace input_qname input_doctype input_daf input_daf_ctx input_doc)
@@ -1758,7 +1758,7 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f40c68b8b1831ab1).
 
-- [`document\dom\dom_implementation_create_document_type`](../../docs/core_catalog/bindings/document.lm2#L24628)
+- [`document\dom\dom_implementation_create_document_type`](../../docs/core_catalog/bindings/document.lm2#L27382)
 
   Create a document type node
 
@@ -1774,7 +1774,7 @@ A document creates its elements, text and attributes. Import copies a node from 
   explicitly. The client must unref the doctype once it has
   finished with it.
 
-  **Call shape [`dom_implementation_create_document_type`](../../docs/core_catalog/bindings/document.lm2#L24628):**
+  **Call shape [`dom_implementation_create_document_type`](../../docs/core_catalog/bindings/document.lm2#L27382):**
 
   ```lm2
   document\dom\libdom\dom_implementation_create_document_type(input_qname input_public_id input_system_id input_doctype)
@@ -1786,7 +1786,7 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4488c29556c01d7a).
 
-- [`document\dom\dom_implementation_get_feature`](../../docs/core_catalog/bindings/document.lm2#L24681)
+- [`document\dom\dom_implementation_get_feature`](../../docs/core_catalog/bindings/document.lm2#L27435)
 
   Retrieve a specialized object which implements the specified feature and version
 
@@ -1795,7 +1795,7 @@ A document creates its elements, text and attributes. Import copies a node from 
   Any memory allocated by this call should be allocated using
   the provided memory (de)allocation function.
 
-  **Call shape [`dom_implementation_get_feature`](../../docs/core_catalog/bindings/document.lm2#L24681):**
+  **Call shape [`dom_implementation_get_feature`](../../docs/core_catalog/bindings/document.lm2#L27435):**
 
   ```lm2
   document\dom\libdom\dom_implementation_get_feature(input_feature input_version input_object)
@@ -1807,13 +1807,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a9a5c73b94d1466f).
 
-- [`document\dom\dom_implementation_has_feature`](../../docs/core_catalog/bindings/document.lm2#L24664)
+- [`document\dom\dom_implementation_has_feature`](../../docs/core_catalog/bindings/document.lm2#L27418)
 
   Test whether a DOM implementation implements a specific feature and version
 
   **Result:** DOM_NO_ERR.
 
-  **Call shape [`dom_implementation_has_feature`](../../docs/core_catalog/bindings/document.lm2#L24664):**
+  **Call shape [`dom_implementation_has_feature`](../../docs/core_catalog/bindings/document.lm2#L27418):**
 
   ```lm2
   document\dom\libdom\dom_implementation_has_feature(input_feature input_version input_result)
@@ -1825,9 +1825,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_57c64d260f55ed06).
 
-- [`document\dom\dom_node_compare_document_position`](../../docs/core_catalog/bindings/document.lm2#L25973)
+- [`document\dom\dom_node_compare_document_position`](../../docs/core_catalog/bindings/document.lm2#L36223)
 
-  **Call shape [`dom_node_compare_document_position`](../../docs/core_catalog/bindings/document.lm2#L25973):**
+  **Call shape [`dom_node_compare_document_position`](../../docs/core_catalog/bindings/document.lm2#L36223):**
 
   ```lm2
   document\dom\libdom\dom_node_compare_document_position(input_node input_other input_result)
@@ -1835,13 +1835,13 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [node.h:466](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L466)
+  Source: [node.h:466](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L466) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_56d8e780256e6cb9).
 
-- [`document\dom\dom_node_get_owner_document`](../../docs/core_catalog/bindings/document.lm2#L25880)
+- [`document\dom\dom_node_get_owner_document`](../../docs/core_catalog/bindings/document.lm2#L36084)
 
-  **Call shape [`dom_node_get_owner_document`](../../docs/core_catalog/bindings/document.lm2#L25880):**
+  **Call shape [`dom_node_get_owner_document`](../../docs/core_catalog/bindings/document.lm2#L36084):**
 
   ```lm2
   document\dom\libdom\dom_node_get_owner_document(input_node input_result)
@@ -1849,7 +1849,7 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [node.h:319](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L319)
+  Source: [node.h:319](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L319) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b110d6b32efc671e).
 

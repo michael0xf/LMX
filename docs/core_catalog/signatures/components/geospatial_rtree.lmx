@@ -29,35 +29,35 @@ C99SignatureData_geospatial_rtree:
 
 C99Signatures_geospatial_rtree:
     Facades:
-        rtree_clone :: geo\rtree\c_lmx_geospatial_rtree_struct_rtree_db2b581403\tr_to_c_lmx_geospatial_rtree_struct_rtree_8cbfc3b18b
-        rtree_count :: geo\rtree\c_lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6\tr_to_size_t
-        rtree_delete :: geo\rtree\mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_c_lmx_geospatia_6b7c28276b1c\tr_min_max_data_to_c_bool
-        rtree_delete_with_comparator :: geo\rtree\mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_c_lmx_geospatia_87bc55a153c2\tr_min_max_data_compare_udata_to_c_bool
-        rtree_free :: geo\rtree\c_lmx_geospatial_rtree_struct_rtree_db2b581403\tr_to_void
-        rtree_insert :: geo\rtree\mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_c_lmx_geospatia_6b7c28276b1c\tr_min_max_data_to_c_bool
-        rtree_new :: geo\rtree\none\empty_to_c_lmx_geospatial_rtree_struct_rtree_8cbfc3b18b
-        rtree_new_with_allocator :: geo\rtree\mixed_c_lmx_geospatial_rtree_void_size_t_13154702a6_c_lmx_geospatial_57f3aa1e8bc9\malloc_free_to_c_lmx_geospatial_rtree_struct_rtree_8cbfc3b18b
-        rtree_opt_relaxed_atomics :: geo\rtree\c_lmx_geospatial_rtree_struct_rtree_db2b581403\tr_to_void
-        rtree_rect :: geo\rtree\mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_ref_double_ref_double\tr_min_max_to_void
-        rtree_scan :: geo\rtree\mixed_c_lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6_c_lmx_715a96d3cb2c\tr_iter_udata_to_void
-        rtree_search :: geo\rtree\mixed_c_lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6_c_lmx_48be14b8fa76\tr_min_max_iter_udata_to_void
-        rtree_set_item_callbacks :: geo\rtree\mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_c_lmx_geospatia_599877301383\tr_clone_free_to_void
-        rtree_set_udata :: geo\rtree\mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_ref_\tr_udata_to_void
+        rtree_clone :: geo\rtree\ref_struct_rtree\tr
+        rtree_count :: geo\rtree\ref_const_struct_rtree\tr_to_size_t
+        rtree_delete :: geo\rtree\mixed_ref_struct_rtree_const_double_ptr_const_double_ptr_const_void_ptr\tr_min_max_data_to_native_bool
+        rtree_delete_with_comparator :: geo\rtree\mixed_ref_struct_rtree_const_double_ptr_const_double_ptr_const_void_cab5595691ad\tr_min_max_data_compare_udata_to_native_bool
+        rtree_free :: geo\rtree\ref_struct_rtree\tr_to_void
+        rtree_insert :: geo\rtree\mixed_ref_struct_rtree_const_double_ptr_const_double_ptr_const_void_ptr\tr_min_max_data_to_native_bool
+        rtree_new :: geo\rtree\none\empty_to_ref_struct_rtree
+        rtree_new_with_allocator :: geo\rtree\mixed_allocator_rtree_new_with_allocator_free_callback\malloc_free_to_ref_struct_rtree
+        rtree_opt_relaxed_atomics :: geo\rtree\ref_struct_rtree\tr_to_void
+        rtree_rect :: geo\rtree\mixed_ref_struct_rtree_ref_double_ref_double\tr_min_max_to_void
+        rtree_scan :: geo\rtree\mixed_ref_const_struct_rtree_rtree_scan_iter_callback_ref_\tr_iter_udata_to_void
+        rtree_search :: geo\rtree\mixed_ref_const_struct_rtree_const_double_ptr_const_double_ptr_rtree_2e08438e1bd0\tr_min_max_iter_udata_to_void
+        rtree_set_item_callbacks :: geo\rtree\mixed_ref_struct_rtree_rtree_set_item_callbacks_clone_callback_rtree_0dd18965b568\tr_clone_free_to_void
+        rtree_set_udata :: geo\rtree\mixed_ref_struct_rtree_ref_\tr_udata_to_void
     Native:
-        rtree_clone :: geo\rtree\c_lmx_geospatial_rtree_struct_rtree_db2b581403\tr_to_c_lmx_geospatial_rtree_struct_rtree_8cbfc3b18b
-        rtree_count :: geo\rtree\c_lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6\tr_to_size_t
-        rtree_delete :: geo\rtree\mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_c_lmx_geospatia_6b7c28276b1c\tr_min_max_data_to_c_bool
-        rtree_delete_with_comparator :: geo\rtree\mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_c_lmx_geospatia_87bc55a153c2\tr_min_max_data_compare_udata_to_c_bool
-        rtree_free :: geo\rtree\c_lmx_geospatial_rtree_struct_rtree_db2b581403\tr_to_void
-        rtree_insert :: geo\rtree\mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_c_lmx_geospatia_6b7c28276b1c\tr_min_max_data_to_c_bool
-        rtree_new :: geo\rtree\none\empty_to_c_lmx_geospatial_rtree_struct_rtree_8cbfc3b18b
-        rtree_new_with_allocator :: geo\rtree\mixed_c_lmx_geospatial_rtree_void_size_t_13154702a6_c_lmx_geospatial_57f3aa1e8bc9\malloc_free_to_c_lmx_geospatial_rtree_struct_rtree_8cbfc3b18b
-        rtree_opt_relaxed_atomics :: geo\rtree\c_lmx_geospatial_rtree_struct_rtree_db2b581403\tr_to_void
-        rtree_rect :: geo\rtree\mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_ref_double_ref_double\tr_min_max_to_void
-        rtree_scan :: geo\rtree\mixed_c_lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6_c_lmx_715a96d3cb2c\tr_iter_udata_to_void
-        rtree_search :: geo\rtree\mixed_c_lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6_c_lmx_48be14b8fa76\tr_min_max_iter_udata_to_void
-        rtree_set_item_callbacks :: geo\rtree\mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_c_lmx_geospatia_599877301383\tr_clone_free_to_void
-        rtree_set_udata :: geo\rtree\mixed_c_lmx_geospatial_rtree_struct_rtree_db2b581403_ref_\tr_udata_to_void
+        rtree_clone :: geo\rtree\ref_struct_rtree\tr
+        rtree_count :: geo\rtree\ref_const_struct_rtree\tr_to_size_t
+        rtree_delete :: geo\rtree\mixed_ref_struct_rtree_const_double_ptr_const_double_ptr_const_void_ptr\tr_min_max_data_to_native_bool
+        rtree_delete_with_comparator :: geo\rtree\mixed_ref_struct_rtree_const_double_ptr_const_double_ptr_const_void_cab5595691ad\tr_min_max_data_compare_udata_to_native_bool
+        rtree_free :: geo\rtree\ref_struct_rtree\tr_to_void
+        rtree_insert :: geo\rtree\mixed_ref_struct_rtree_const_double_ptr_const_double_ptr_const_void_ptr\tr_min_max_data_to_native_bool
+        rtree_new :: geo\rtree\none\empty_to_ref_struct_rtree
+        rtree_new_with_allocator :: geo\rtree\mixed_allocator_rtree_new_with_allocator_free_callback\malloc_free_to_ref_struct_rtree
+        rtree_opt_relaxed_atomics :: geo\rtree\ref_struct_rtree\tr_to_void
+        rtree_rect :: geo\rtree\mixed_ref_struct_rtree_ref_double_ref_double\tr_min_max_to_void
+        rtree_scan :: geo\rtree\mixed_ref_const_struct_rtree_rtree_scan_iter_callback_ref_\tr_iter_udata_to_void
+        rtree_search :: geo\rtree\mixed_ref_const_struct_rtree_const_double_ptr_const_double_ptr_rtree_2e08438e1bd0\tr_min_max_iter_udata_to_void
+        rtree_set_item_callbacks :: geo\rtree\mixed_ref_struct_rtree_rtree_set_item_callbacks_clone_callback_rtree_0dd18965b568\tr_clone_free_to_void
+        rtree_set_udata :: geo\rtree\mixed_ref_struct_rtree_ref_\tr_udata_to_void
     Callbacks:
         rtree_delete_with_comparator__arg_compare :: C99SignatureData_geospatial_rtree\d_a33b5022e89f40b7f5d1
         rtree_new_with_allocator__arg_free :: C99SignatureData_geospatial_rtree\d_fbf8a8ad40905a24570e

@@ -1,8 +1,8 @@
 # json_get_alloc_funcs writes function-pointer values into these native cells.
 # Its arguments are cell addresses; json_set_alloc_funcs takes their values.
 JanssonAllocatorCells:
-    c.json_malloc_t: malloc_fn 0
-    c.json_free_t: free_fn 0
+    document\json\jansson\json_malloc_t: malloc_fn 0
+    document\json\jansson\json_free_t: free_fn 0
     read:
-        @C99Signatures_acoustic_jansson\Facades\json_get_alloc_funcs: getAllocators document\json\get_alloc_funcs
-        getAllocators(malloc_fn := @malloc_fn; free_fn := @free_fn)
+        @C99Signatures_acoustic_jansson\Facades\json_get_alloc_funcs: getAllocators document\json\jansson\get_alloc_funcs
+        getAllocators(malloc_fn := @malloc_fn, free_fn := @free_fn)

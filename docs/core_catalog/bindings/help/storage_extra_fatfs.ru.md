@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdrv` | `c.BYTE` | Номер physical drive, определяющий drive. |
+| `pdrv` | `BYTE` | Номер physical drive, определяющий drive. |
+
+**Тип результата LMX:** `DSTATUS`.
 
 ```c
 DSTATUS disk_initialize ( BYTE pdrv )
@@ -21,7 +23,7 @@ DSTATUS disk_initialize ( BYTE pdrv )
 
 Прототипы function управления дисками
 
-**Native result:** `DSTATUS`.
+**Нативный результат:** `DSTATUS`.
 
 **Форма вызова `disk_initialize`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
@@ -35,15 +37,17 @@ DSTATUS disk_initialize ( BYTE pdrv )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdrv` | `c.BYTE` | Номер physical drive (от 0). |
-| `cmd` | `c.BYTE` | Control code. |
+| `pdrv` | `BYTE` | Номер physical drive (от 0). |
+| `cmd` | `BYTE` | Control code. |
 | `buff` | `@` | Buffer для передачи/получения control data. |
+
+**Тип результата LMX:** `DRESULT`.
 
 ```c
 DRESULT disk_ioctl ( BYTE pdrv , BYTE cmd , void * buff )
 ```
 
-**Native result:** `DRESULT`.
+**Нативный результат:** `DRESULT`.
 
 **Форма вызова `disk_ioctl`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
@@ -57,16 +61,18 @@ DRESULT disk_ioctl ( BYTE pdrv , BYTE cmd , void * buff )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdrv` | `c.BYTE` | Номер physical drive, определяющий drive. |
-| `buff` | `@c.BYTE` | Data buffer для прочитанных данных. |
-| `sector` | `c.LBA_t` | Начальный sector в LBA. |
-| `count` | `c.UINT` | Число sectors для чтения. |
+| `pdrv` | `BYTE` | Номер physical drive, определяющий drive. |
+| `buff` | `@BYTE` | Data buffer для прочитанных данных. |
+| `sector` | `LBA_t` | Начальный sector в LBA. |
+| `count` | `UINT` | Число sectors для чтения. |
+
+**Тип результата LMX:** `DRESULT`.
 
 ```c
 DRESULT disk_read ( BYTE pdrv , BYTE * buff , LBA_t sector , UINT count )
 ```
 
-**Native result:** `DRESULT`.
+**Нативный результат:** `DRESULT`.
 
 **Форма вызова `disk_read`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
@@ -80,13 +86,15 @@ DRESULT disk_read ( BYTE pdrv , BYTE * buff , LBA_t sector , UINT count )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdrv` | `c.BYTE` | Номер physical drive, определяющий drive. |
+| `pdrv` | `BYTE` | Номер physical drive, определяющий drive. |
+
+**Тип результата LMX:** `DSTATUS`.
 
 ```c
 DSTATUS disk_status ( BYTE pdrv )
 ```
 
-**Native result:** `DSTATUS`.
+**Нативный результат:** `DSTATUS`.
 
 **Форма вызова `disk_status`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
@@ -100,16 +108,18 @@ DSTATUS disk_status ( BYTE pdrv )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdrv` | `c.BYTE` | Номер physical drive, определяющий drive. |
-| `buff` | `c.lmx_storage_extra_fatfs_readonly_BYTE_b5e32778ff` | Записываемые данные. |
-| `sector` | `c.LBA_t` | Начальный sector в LBA. |
-| `count` | `c.UINT` | Число sectors для записи. |
+| `pdrv` | `BYTE` | Номер physical drive, определяющий drive. |
+| `buff` | `@const_BYTE` | Записываемые данные. |
+| `sector` | `LBA_t` | Начальный sector в LBA. |
+| `count` | `UINT` | Число sectors для записи. |
+
+**Тип результата LMX:** `DRESULT`.
 
 ```c
 DRESULT disk_write ( BYTE pdrv , const BYTE * buff , LBA_t sector , UINT count )
 ```
 
-**Native result:** `DRESULT`.
+**Нативный результат:** `DRESULT`.
 
 **Форма вызова `disk_write`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
@@ -123,7 +133,9 @@ DRESULT disk_write ( BYTE pdrv , const BYTE * buff , LBA_t sector , UINT count )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Pointer на directory path. |
+| `path` | `@const_TCHAR` | Pointer на directory path. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_chdir ( const TCHAR * path )
@@ -131,9 +143,9 @@ FRESULT f_chdir ( const TCHAR * path )
 
 Изменить текущий каталог
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_chdir`](../fs.lm2#L1147):**
+**Форма вызова [`f_chdir`](../fs.lm2#L1945):**
 
 ```lm2
 fs\fatfs\f_chdir(input_path)
@@ -151,7 +163,9 @@ fs\fatfs\f_chdir(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Устанавливаемый drive number. |
+| `path` | `@const_TCHAR` | Устанавливаемый drive number. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_chdrive ( const TCHAR * path )
@@ -159,9 +173,9 @@ FRESULT f_chdrive ( const TCHAR * path )
 
 Изменить текущий диск
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_chdrive`](../fs.lm2#L1153):**
+**Форма вызова [`f_chdrive`](../fs.lm2#L1951):**
 
 ```lm2
 fs\fatfs\f_chdrive(input_path)
@@ -179,9 +193,11 @@ fs\fatfs\f_chdrive(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Pointer на file path. |
-| `attr` | `c.BYTE` | Attribute bits для установки/сброса. |
-| `mask` | `c.BYTE` | Mask изменяемых attributes. |
+| `path` | `@const_TCHAR` | Pointer на file path. |
+| `attr` | `BYTE` | Attribute bits для установки/сброса. |
+| `mask` | `BYTE` | Mask изменяемых attributes. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_chmod ( const TCHAR * path , BYTE attr , BYTE mask )
@@ -189,9 +205,9 @@ FRESULT f_chmod ( const TCHAR * path , BYTE attr , BYTE mask )
 
 Изменить атрибут файла/каталога
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_chmod`](../fs.lm2#L1266):**
+**Форма вызова [`f_chmod`](../fs.lm2#L1772):**
 
 ```lm2
 fs\fatfs\f_chmod(input_path input_attr input_mask)
@@ -209,7 +225,9 @@ fs\fatfs\f_chmod(input_path input_attr input_mask)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FIL` | Открытый файл, который нужно закрыть. |
+| `fp` | `@FIL` | Открытый файл, который нужно закрыть. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_close ( FIL * fp )
@@ -217,9 +235,9 @@ FRESULT f_close ( FIL * fp )
 
 Закрыть открытый файловый object
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_close`](../fs.lm2#L1581):**
+**Форма вызова [`f_close`](../fs.lm2#L1900):**
 
 ```lm2
 fs\fatfs\f_close(input_fp)
@@ -237,7 +255,9 @@ fs\fatfs\f_close(input_fp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dp` | `@c.DIR` | Pointer на directory object, который нужно закрыть. |
+| `dp` | `@DIR` | Pointer на directory object, который нужно закрыть. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_closedir ( DIR * dp )
@@ -245,9 +265,9 @@ FRESULT f_closedir ( DIR * dp )
 
 Закрыть открытый каталог
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_closedir`](../fs.lm2#L1570):**
+**Форма вызова [`f_closedir`](../fs.lm2#L1889):**
 
 ```lm2
 fs\fatfs\f_closedir(input_dp)
@@ -265,9 +285,11 @@ fs\fatfs\f_closedir(input_dp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FIL` | Pointer на file object. |
-| `fsz` | `c.FSIZE_t` | File size, до которого нужно расширить файл. |
-| `opt` | `c.BYTE` | Operation mode: 0 — найти и подготовить, 1 — найти и выделить. |
+| `fp` | `@FIL` | Pointer на file object. |
+| `fsz` | `FSIZE_t` | File size, до которого нужно расширить файл. |
+| `opt` | `BYTE` | Operation mode: 0 — найти и подготовить, 1 — найти и выделить. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_expand ( FIL * fp , FSIZE_t fsz , BYTE opt )
@@ -275,9 +297,9 @@ FRESULT f_expand ( FIL * fp , FSIZE_t fsz , BYTE opt )
 
 Выделить файлу непрерывный блок
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_expand`](../fs.lm2#L1445):**
+**Форма вызова [`f_expand`](../fs.lm2#L1663):**
 
 ```lm2
 fs\fatfs\f_expand(input_fp input_fsz input_opt)
@@ -295,9 +317,11 @@ fs\fatfs\f_expand(input_fp input_fsz input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdrv` | `c.BYTE` | Номер physical drive. |
-| `ptbl` | `c.lmx_storage_extra_fatfs_readonly_LBA_t_25fcf6a087` | Pointer на table размеров partitions. |
+| `pdrv` | `BYTE` | Номер physical drive. |
+| `ptbl` | `const_LBA_t_array` | Pointer на table размеров partitions. |
 | `work` | `@` | Pointer на working buffer; при null используется heap memory. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_fdisk ( BYTE pdrv , const LBA_t ptbl [ ] , void * work )
@@ -305,9 +329,9 @@ FRESULT f_fdisk ( BYTE pdrv , const LBA_t ptbl [ ] , void * work )
 
 Разделите физический диск на несколько разделов
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_fdisk`](../fs.lm2#L1212):**
+**Форма вызова [`f_fdisk`](../fs.lm2#L1531):**
 
 ```lm2
 fs\fatfs\f_fdisk(input_pdrv input_ptbl input_work)
@@ -325,10 +349,12 @@ fs\fatfs\f_fdisk(input_pdrv input_ptbl input_work)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dp` | `@c.DIR` | Pointer на пустой directory object. |
-| `fno` | `@c.FILINFO` | Pointer на structure со сведениями о файле. |
-| `path` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Pointer на открываемую directory. |
-| `pattern` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Pointer на pattern для сопоставления. |
+| `dp` | `@DIR` | Pointer на пустой directory object. |
+| `fno` | `@FILINFO` | Pointer на structure со сведениями о файле. |
+| `path` | `@const_TCHAR` | Pointer на открываемую directory. |
+| `pattern` | `@const_TCHAR` | Pointer на pattern для сопоставления. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_findfirst ( DIR * dp , FILINFO * fno , const TCHAR * path , const TCHAR * pattern )
@@ -336,9 +362,9 @@ FRESULT f_findfirst ( DIR * dp , FILINFO * fno , const TCHAR * path , const TCHA
 
 Найти первый файл
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_findfirst`](../fs.lm2#L1402):**
+**Форма вызова [`f_findfirst`](../fs.lm2#L1607):**
 
 ```lm2
 fs\fatfs\f_findfirst(input_dp input_fno input_path input_pattern)
@@ -356,8 +382,10 @@ fs\fatfs\f_findfirst(input_dp input_fno input_path input_pattern)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dp` | `@c.DIR` | Pointer на открытый directory object. |
-| `fno` | `@c.FILINFO` | Pointer на structure со сведениями о файле. |
+| `dp` | `@DIR` | Pointer на открытый directory object. |
+| `fno` | `@FILINFO` | Pointer на structure со сведениями о файле. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_findnext ( DIR * dp , FILINFO * fno )
@@ -365,9 +393,9 @@ FRESULT f_findnext ( DIR * dp , FILINFO * fno )
 
 Найти следующий файл
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_findnext`](../fs.lm2#L1378):**
+**Форма вызова [`f_findnext`](../fs.lm2#L1583):**
 
 ```lm2
 fs\fatfs\f_findnext(input_dp input_fno)
@@ -385,10 +413,12 @@ fs\fatfs\f_findnext(input_dp input_fno)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FIL` | Pointer на file object. |
-| `func` | `c.lmx_storage_extra_fatfs_UINT_readonly_BYTE_UINT_2883af52a6` | Pointer на streaming function. |
-| `btf` | `c.UINT` | Число пересылаемых bytes. |
-| `bf` | `@c.UINT` | Pointer для числа пересланных bytes. |
+| `fp` | `@FIL` | Pointer на file object. |
+| `func` | `f_forward_func_callback` | Pointer на streaming function. |
+| `btf` | `UINT` | Число пересылаемых bytes. |
+| `bf` | `@UINT` | Pointer для числа пересланных bytes. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_forward ( FIL * fp , UINT ( * func ) ( const BYTE * , UINT ) , UINT btf , UINT * bf )
@@ -396,9 +426,9 @@ FRESULT f_forward ( FIL * fp , UINT ( * func ) ( const BYTE * , UINT ) , UINT bt
 
 Пересылать данные в stream
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_forward`](../fs.lm2#L1462):**
+**Форма вызова [`f_forward`](../fs.lm2#L1697):**
 
 ```lm2
 fs\fatfs\f_forward(input_fp input_func input_btf input_bf)
@@ -416,8 +446,10 @@ fs\fatfs\f_forward(input_fp input_func input_btf input_bf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buff` | `@c.TCHAR` | Pointer на buffer для path текущей directory. |
-| `len` | `c.UINT` | Размер buff в единицах TCHAR. |
+| `buff` | `@TCHAR` | Pointer на buffer для path текущей directory. |
+| `len` | `UINT` | Размер buff в единицах TCHAR. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_getcwd ( TCHAR * buff , UINT len )
@@ -425,9 +457,9 @@ FRESULT f_getcwd ( TCHAR * buff , UINT len )
 
 Получить текущий каталог
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_getcwd`](../fs.lm2#L1524):**
+**Форма вызова [`f_getcwd`](../fs.lm2#L1742):**
 
 ```lm2
 fs\fatfs\f_getcwd(input_buff input_len)
@@ -445,9 +477,11 @@ fs\fatfs\f_getcwd(input_buff input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Номер logical drive. |
-| `nclst` | `@c.DWORD` | Pointer на variable для возврата числа свободных clusters. |
-| `fatfs` | `@@c.FATFS` | Pointer на pointer для возврата соответствующего filesystem object. |
+| `path` | `@const_TCHAR` | Номер logical drive. |
+| `nclst` | `@DWORD` | Pointer на variable для возврата числа свободных clusters. |
+| `fatfs` | `@@FATFS` | Pointer на pointer для возврата соответствующего filesystem object. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_getfree ( const TCHAR * path , DWORD * nclst , FATFS * * fatfs )
@@ -455,9 +489,9 @@ FRESULT f_getfree ( const TCHAR * path , DWORD * nclst , FATFS * * fatfs )
 
 Получить количество свободных кластеров на диске
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_getfree`](../fs.lm2#L1311):**
+**Форма вызова [`f_getfree`](../fs.lm2#L1787):**
 
 ```lm2
 fs\fatfs\f_getfree(input_path input_nclst input_fatfs)
@@ -475,9 +509,11 @@ fs\fatfs\f_getfree(input_path input_nclst input_fatfs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Номер logical drive. |
-| `label` | `@c.TCHAR` | Buffer для volume label. |
-| `vsn` | `@c.DWORD` | Variable для volume serial number. |
+| `path` | `@const_TCHAR` | Номер logical drive. |
+| `label` | `@TCHAR` | Buffer для volume label. |
+| `vsn` | `@DWORD` | Variable для volume serial number. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_getlabel ( const TCHAR * path , TCHAR * label , DWORD * vsn )
@@ -485,9 +521,9 @@ FRESULT f_getlabel ( const TCHAR * path , TCHAR * label , DWORD * vsn )
 
 Получить метку тома
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_getlabel`](../fs.lm2#L1352):**
+**Форма вызова [`f_getlabel`](../fs.lm2#L1828):**
 
 ```lm2
 fs\fatfs\f_getlabel(input_path input_label input_vsn)
@@ -505,9 +541,11 @@ fs\fatfs\f_getlabel(input_path input_label input_vsn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buff` | `@c.TCHAR` | Pointer на buffer для прочитанной string. |
+| `buff` | `@TCHAR` | Pointer на buffer для прочитанной string. |
 | `len` | `int` | Размер string buffer в элементах. |
-| `fp` | `@c.FIL` | Pointer на file object. |
+| `fp` | `@FIL` | Pointer на file object. |
+
+**Тип результата LMX:** `@TCHAR`.
 
 ```c
 TCHAR * f_gets ( TCHAR * buff , int len , FIL * fp )
@@ -515,9 +553,9 @@ TCHAR * f_gets ( TCHAR * buff , int len , FIL * fp )
 
 Получить string из файла
 
-**Native result:** `TCHAR *`.
+**Нативный результат:** `TCHAR *`.
 
-**Форма вызова [`f_gets`](../fs.lm2#L1539):**
+**Форма вызова [`f_gets`](../fs.lm2#L1757):**
 
 ```lm2
 fs\fatfs\f_gets(input_buff input_len input_fp)
@@ -535,8 +573,10 @@ fs\fatfs\f_gets(input_buff input_len input_fp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FIL` | Pointer на file object. |
-| `ofs` | `c.FSIZE_t` | Позиция file pointer от начала файла. |
+| `fp` | `@FIL` | Pointer на file object. |
+| `ofs` | `FSIZE_t` | Позиция file pointer от начала файла. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_lseek ( FIL * fp , FSIZE_t ofs )
@@ -544,9 +584,9 @@ FRESULT f_lseek ( FIL * fp , FSIZE_t ofs )
 
 Переместить pointer файла файлового object
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_lseek`](../fs.lm2#L1430):**
+**Форма вызова [`f_lseek`](../fs.lm2#L1648):**
 
 ```lm2
 fs\fatfs\f_lseek(input_fp input_ofs)
@@ -564,7 +604,9 @@ fs\fatfs\f_lseek(input_fp input_ofs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Pointer на directory path. |
+| `path` | `@const_TCHAR` | Pointer на directory path. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_mkdir ( const TCHAR * path )
@@ -572,9 +614,9 @@ FRESULT f_mkdir ( const TCHAR * path )
 
 Создать подкаталог
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_mkdir`](../fs.lm2#L1159):**
+**Форма вызова [`f_mkdir`](../fs.lm2#L1957):**
 
 ```lm2
 fs\fatfs\f_mkdir(input_path)
@@ -592,10 +634,12 @@ fs\fatfs\f_mkdir(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Номер logical drive. |
-| `opt` | `c.lmx_storage_extra_fatfs_readonly_MKFS_PARM_449708625a` | Format options. |
+| `path` | `@const_TCHAR` | Номер logical drive. |
+| `opt` | `@const_MKFS_PARM` | Format options. |
 | `work` | `@` | Pointer на working buffer; при null используются len bytes heap memory. |
-| `len` | `c.UINT` | Размер working buffer в bytes. |
+| `len` | `UINT` | Размер working buffer в bytes. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_mkfs ( const TCHAR * path , const MKFS_PARM * opt , void * work , UINT len )
@@ -603,9 +647,9 @@ FRESULT f_mkfs ( const TCHAR * path , const MKFS_PARM * opt , void * work , UINT
 
 Создайте том FAT.
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_mkfs`](../fs.lm2#L1283):**
+**Форма вызова [`f_mkfs`](../fs.lm2#L1858):**
 
 ```lm2
 fs\fatfs\f_mkfs(input_path input_opt input_work input_len)
@@ -623,9 +667,11 @@ fs\fatfs\f_mkfs(input_path input_opt input_work input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.FATFS` | Pointer на регистрируемый filesystem object; NULL означает unmount. |
-| `path` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Номер logical drive для mount/unmount. |
-| `opt` | `c.BYTE` | Mount option: 0 — отложенный mount; 1 — немедленный mount. |
+| `fs` | `@FATFS` | Pointer на регистрируемый filesystem object; NULL означает unmount. |
+| `path` | `@const_TCHAR` | Номер logical drive для mount/unmount. |
+| `opt` | `BYTE` | Mount option: 0 — отложенный mount; 1 — немедленный mount. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_mount ( FATFS * fs , const TCHAR * path , BYTE opt )
@@ -633,9 +679,9 @@ FRESULT f_mount ( FATFS * fs , const TCHAR * path , BYTE opt )
 
 Подключить/отключить логический диск
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_mount`](../fs.lm2#L1417):**
+**Форма вызова [`f_mount`](../fs.lm2#L1635):**
 
 ```lm2
 fs\fatfs\f_mount(input_fs input_path input_opt)
@@ -653,9 +699,11 @@ fs\fatfs\f_mount(input_fs input_path input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FIL` | Pointer на пустой file object. |
-| `path` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Pointer на имя файла. |
-| `mode` | `c.BYTE` | Access mode и flags режима открытия. |
+| `fp` | `@FIL` | Pointer на пустой file object. |
+| `path` | `@const_TCHAR` | Pointer на имя файла. |
+| `mode` | `BYTE` | Access mode и flags режима открытия. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_open ( FIL * fp , const TCHAR * path , BYTE mode )
@@ -663,9 +711,9 @@ FRESULT f_open ( FIL * fp , const TCHAR * path , BYTE mode )
 
 Открыть или создать файл
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_open`](../fs.lm2#L1477):**
+**Форма вызова [`f_open`](../fs.lm2#L1729):**
 
 ```lm2
 fs\fatfs\f_open(input_fp input_path input_mode)
@@ -683,8 +731,10 @@ fs\fatfs\f_open(input_fp input_path input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dp` | `@c.DIR` | Pointer на создаваемый directory object. |
-| `path` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Pointer на directory path. |
+| `dp` | `@DIR` | Pointer на создаваемый directory object. |
+| `path` | `@const_TCHAR` | Pointer на directory path. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_opendir ( DIR * dp , const TCHAR * path )
@@ -692,9 +742,9 @@ FRESULT f_opendir ( DIR * dp , const TCHAR * path )
 
 Открыть каталог
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_opendir`](../fs.lm2#L1365):**
+**Форма вызова [`f_opendir`](../fs.lm2#L1620):**
 
 ```lm2
 fs\fatfs\f_opendir(input_dp input_path)
@@ -712,11 +762,13 @@ fs\fatfs\f_opendir(input_dp input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FIL` | Pointer на file object. |
-| `str` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Pointer на format string. |
+| `fp` | `@FIL` | Pointer на file object. |
+| `str` | `@const_TCHAR` | Pointer на format string. |
 | `varargs` | `[]lmx` | Необязательные arguments... |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 int f_printf ( FIL * fp , const TCHAR * str , ... )
@@ -724,7 +776,7 @@ int f_printf ( FIL * fp , const TCHAR * str , ... )
 
 Поместите форматированную string в файл
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `f_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -738,8 +790,10 @@ int f_printf ( FIL * fp , const TCHAR * str , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.TCHAR` | Выводимый character. |
-| `fp` | `@c.FIL` | Pointer на file object. |
+| `c` | `TCHAR` | Выводимый character. |
+| `fp` | `@FIL` | Pointer на file object. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int f_putc ( TCHAR c , FIL * fp )
@@ -747,9 +801,9 @@ int f_putc ( TCHAR c , FIL * fp )
 
 Поместить символ в файл
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`f_putc`](../fs.lm2#L1238):**
+**Форма вызова [`f_putc`](../fs.lm2#L1557):**
 
 ```lm2
 fs\fatfs\f_putc(input_c input_fp)
@@ -767,8 +821,10 @@ fs\fatfs\f_putc(input_c input_fp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Pointer на выводимую string. |
-| `cp` | `@c.FIL` | Pointer на file object. |
+| `str` | `@const_TCHAR` | Pointer на выводимую string. |
+| `cp` | `@FIL` | Pointer на file object. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int f_puts ( const TCHAR * str , FIL * cp )
@@ -776,9 +832,9 @@ int f_puts ( const TCHAR * str , FIL * cp )
 
 Поместите string в файл
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`f_puts`](../fs.lm2#L1324):**
+**Форма вызова [`f_puts`](../fs.lm2#L1800):**
 
 ```lm2
 fs\fatfs\f_puts(input_str input_cp)
@@ -796,10 +852,12 @@ fs\fatfs\f_puts(input_str input_cp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FIL` | Открытый файл для чтения. |
+| `fp` | `@FIL` | Открытый файл для чтения. |
 | `buff` | `@` | Data buffer для прочитанных данных. |
-| `btr` | `c.UINT` | Число bytes для чтения. |
-| `br` | `@c.UINT` | Число прочитанных bytes. |
+| `btr` | `UINT` | Число bytes для чтения. |
+| `br` | `@UINT` | Число прочитанных bytes. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_read ( FIL * fp , void * buff , UINT btr , UINT * br )
@@ -807,9 +865,9 @@ FRESULT f_read ( FIL * fp , void * buff , UINT btr , UINT * br )
 
 Чтение данных из файла
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_read`](../fs.lm2#L1511):**
+**Форма вызова [`f_read`](../fs.lm2#L1714):**
 
 ```lm2
 fs\fatfs\f_read(input_fp input_buff input_btr input_br)
@@ -827,8 +885,10 @@ fs\fatfs\f_read(input_fp input_buff input_btr input_br)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dp` | `@c.DIR` | Pointer на открытый directory object. |
-| `fno` | `@c.FILINFO` | Pointer для возврата сведений о файле. |
+| `dp` | `@DIR` | Pointer на открытый directory object. |
+| `fno` | `@FILINFO` | Pointer для возврата сведений о файле. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_readdir ( DIR * dp , FILINFO * fno )
@@ -836,9 +896,9 @@ FRESULT f_readdir ( DIR * dp , FILINFO * fno )
 
 Чтение элемента каталога
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_readdir`](../fs.lm2#L1385):**
+**Форма вызова [`f_readdir`](../fs.lm2#L1590):**
 
 ```lm2
 fs\fatfs\f_readdir(input_dp input_fno)
@@ -856,8 +916,10 @@ fs\fatfs\f_readdir(input_dp input_fno)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path_old` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Pointer на имя переименовываемого object. |
-| `path_new` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Pointer на новое имя. |
+| `path_old` | `@const_TCHAR` | Pointer на имя переименовываемого object. |
+| `path_new` | `@const_TCHAR` | Pointer на новое имя. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_rename ( const TCHAR * path_old , const TCHAR * path_new )
@@ -865,9 +927,9 @@ FRESULT f_rename ( const TCHAR * path_old , const TCHAR * path_new )
 
 Переименовать/переместить файл или каталог
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_rename`](../fs.lm2#L1137):**
+**Форма вызова [`f_rename`](../fs.lm2#L1935):**
 
 ```lm2
 fs\fatfs\f_rename(input_path_old input_path_new)
@@ -885,7 +947,9 @@ fs\fatfs\f_rename(input_path_old input_path_new)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `c.WORD` | Значение, устанавливаемое как active code page. |
+| `cp` | `WORD` | Значение, устанавливаемое как active code page. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_setcp ( WORD cp )
@@ -893,9 +957,9 @@ FRESULT f_setcp ( WORD cp )
 
 Установить текущую кодовую страницу
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_setcp`](../fs.lm2#L1114):**
+**Форма вызова [`f_setcp`](../fs.lm2#L1424):**
 
 ```lm2
 fs\fatfs\f_setcp(input_cp)
@@ -913,7 +977,9 @@ fs\fatfs\f_setcp(input_cp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `label` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Устанавливаемый volume label с номером logical drive в начале. |
+| `label` | `@const_TCHAR` | Устанавливаемый volume label с номером logical drive в начале. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_setlabel ( const TCHAR * label )
@@ -921,9 +987,9 @@ FRESULT f_setlabel ( const TCHAR * label )
 
 Установить метку тома
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_setlabel`](../fs.lm2#L1125):**
+**Форма вызова [`f_setlabel`](../fs.lm2#L1923):**
 
 ```lm2
 fs\fatfs\f_setlabel(input_label)
@@ -941,8 +1007,10 @@ fs\fatfs\f_setlabel(input_label)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Pointer на file path. |
-| `fno` | `@c.FILINFO` | Pointer для возврата сведений о файле. |
+| `path` | `@const_TCHAR` | Pointer на file path. |
+| `fno` | `@FILINFO` | Pointer для возврата сведений о файле. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_stat ( const TCHAR * path , FILINFO * fno )
@@ -950,9 +1018,9 @@ FRESULT f_stat ( const TCHAR * path , FILINFO * fno )
 
 Получить статус файла
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_stat`](../fs.lm2#L1337):**
+**Форма вызова [`f_stat`](../fs.lm2#L1813):**
 
 ```lm2
 fs\fatfs\f_stat(input_path input_fno)
@@ -970,7 +1038,9 @@ fs\fatfs\f_stat(input_path input_fno)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FIL` | Открытый файл для sync. |
+| `fp` | `@FIL` | Открытый файл для sync. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_sync ( FIL * fp )
@@ -978,9 +1048,9 @@ FRESULT f_sync ( FIL * fp )
 
 Очистить кэшированные данные записывающего файла
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_sync`](../fs.lm2#L1587):**
+**Форма вызова [`f_sync`](../fs.lm2#L1906):**
 
 ```lm2
 fs\fatfs\f_sync(input_fp)
@@ -998,7 +1068,9 @@ fs\fatfs\f_sync(input_fp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FIL` | Pointer на file object. |
+| `fp` | `@FIL` | Pointer на file object. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_truncate ( FIL * fp )
@@ -1006,9 +1078,9 @@ FRESULT f_truncate ( FIL * fp )
 
 Обрезать файл
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_truncate`](../fs.lm2#L1593):**
+**Форма вызова [`f_truncate`](../fs.lm2#L1912):**
 
 ```lm2
 fs\fatfs\f_truncate(input_fp)
@@ -1026,7 +1098,9 @@ fs\fatfs\f_truncate(input_fp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Pointer на path файла или directory. |
+| `path` | `@const_TCHAR` | Pointer на path файла или directory. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_unlink ( const TCHAR * path )
@@ -1034,9 +1108,9 @@ FRESULT f_unlink ( const TCHAR * path )
 
 Удалить существующий файл или каталог
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_unlink`](../fs.lm2#L1165):**
+**Форма вызова [`f_unlink`](../fs.lm2#L1963):**
 
 ```lm2
 fs\fatfs\f_unlink(input_path)
@@ -1054,8 +1128,10 @@ fs\fatfs\f_unlink(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f` | Pointer на имя файла/directory. |
-| `fno` | `c.lmx_storage_extra_fatfs_readonly_FILINFO_e71a4652aa` | Устанавливаемый timestamp. |
+| `path` | `@const_TCHAR` | Pointer на имя файла/directory. |
+| `fno` | `@const_FILINFO` | Устанавливаемый timestamp. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_utime ( const TCHAR * path , const FILINFO * fno )
@@ -1063,9 +1139,9 @@ FRESULT f_utime ( const TCHAR * path , const FILINFO * fno )
 
 Изменить timestamp файла/каталога
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_utime`](../fs.lm2#L1296):**
+**Форма вызова [`f_utime`](../fs.lm2#L1841):**
 
 ```lm2
 fs\fatfs\f_utime(input_path input_fno)
@@ -1083,10 +1159,12 @@ fs\fatfs\f_utime(input_path input_fno)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FIL` | Открытый файл для записи. |
-| `buff` | `c.lmx_storage_extra_fatfs_readonly_void_e41798ccbd` | Записываемые данные. |
-| `btw` | `c.UINT` | Число bytes для записи. |
-| `bw` | `@c.UINT` | Число записанных bytes. |
+| `fp` | `@FIL` | Открытый файл для записи. |
+| `buff` | `const_void_ptr` | Записываемые данные. |
+| `btw` | `UINT` | Число bytes для записи. |
+| `bw` | `@UINT` | Число записанных bytes. |
+
+**Тип результата LMX:** `FRESULT`.
 
 ```c
 FRESULT f_write ( FIL * fp , const void * buff , UINT btw , UINT * bw )
@@ -1094,9 +1172,9 @@ FRESULT f_write ( FIL * fp , const void * buff , UINT btw , UINT * bw )
 
 Записать данные в файл
 
-**Native result:** `FRESULT`.
+**Нативный результат:** `FRESULT`.
 
-**Форма вызова [`f_write`](../fs.lm2#L1494):**
+**Форма вызова [`f_write`](../fs.lm2#L1680):**
 
 ```lm2
 fs\fatfs\f_write(input_fp input_buff input_btw input_bw)
@@ -1114,7 +1192,9 @@ fs\fatfs\f_write(input_fp input_buff input_btw input_bw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `msize` | `c.UINT` | Число выделяемых bytes. |
+| `msize` | `UINT` | Число выделяемых bytes. |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * ff_memalloc ( UINT msize )
@@ -1122,9 +1202,9 @@ void * ff_memalloc ( UINT msize )
 
 Выделить блок memory
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`ff_memalloc`](../fs.lm2#L1103):**
+**Форма вызова [`ff_memalloc`](../fs.lm2#L1393):**
 
 ```lm2
 fs\fatfs\ff_memalloc(input_msize)
@@ -1150,9 +1230,9 @@ void ff_memfree ( void * mblock )
 
 Свободный блок memory
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ff_memfree`](../fs.lm2#L1559):**
+**Форма вызова [`ff_memfree`](../fs.lm2#L1878):**
 
 ```lm2
 fs\fatfs\ff_memfree(input_mblock)
@@ -1172,15 +1252,17 @@ fs\fatfs\ff_memfree(input_mblock)
 |---|---|---|
 | `vol` | `int` | ID mutex: volume mutex (от 0 до FF_VOLUMES - 1) или system mutex (FF_VOLUMES). |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int ff_mutex_create ( int vol )
 ```
 
 Создать object синхронизации
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ff_mutex_create`](../fs.lm2#L1176):**
+**Форма вызова [`ff_mutex_create`](../fs.lm2#L1495):**
 
 ```lm2
 fs\fatfs\ff_mutex_create(input_vol)
@@ -1206,9 +1288,9 @@ void ff_mutex_delete ( int vol )
 
 Удаление object синхронизации
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ff_mutex_delete`](../fs.lm2#L1191):**
+**Форма вызова [`ff_mutex_delete`](../fs.lm2#L1510):**
 
 ```lm2
 fs\fatfs\ff_mutex_delete(input_vol)
@@ -1234,9 +1316,9 @@ void ff_mutex_give ( int vol )
 
 Разблокировать object синхронизации
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ff_mutex_give`](../fs.lm2#L1197):**
+**Форма вызова [`ff_mutex_give`](../fs.lm2#L1516):**
 
 ```lm2
 fs\fatfs\ff_mutex_give(input_vol)
@@ -1256,15 +1338,17 @@ fs\fatfs\ff_mutex_give(input_vol)
 |---|---|---|
 | `vol` | `int` | ID mutex: volume mutex (от 0 до FF_VOLUMES - 1) или system mutex (FF_VOLUMES). |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int ff_mutex_take ( int vol )
 ```
 
 Заблокировать object синхронизации
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ff_mutex_take`](../fs.lm2#L1182):**
+**Форма вызова [`ff_mutex_take`](../fs.lm2#L1501):**
 
 ```lm2
 fs\fatfs\ff_mutex_take(input_vol)
@@ -1282,8 +1366,10 @@ fs\fatfs\ff_mutex_take(input_vol)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oem` | `c.WCHAR` | OEM code для преобразования; DBC, если >=0x100. |
-| `cp` | `c.WORD` | Code page для преобразования. |
+| `oem` | `WCHAR` | OEM code для преобразования; DBC, если >=0x100. |
+| `cp` | `WORD` | Code page для преобразования. |
+
+**Тип результата LMX:** `WCHAR`.
 
 ```c
 WCHAR ff_oem2uni ( WCHAR oem , WORD cp )
@@ -1291,9 +1377,9 @@ WCHAR ff_oem2uni ( WCHAR oem , WORD cp )
 
 function поддержки LFN (определены в ffunicode.c)
 
-**Native result:** `WCHAR`.
+**Нативный результат:** `WCHAR`.
 
-**Форма вызова [`ff_oem2uni`](../fs.lm2#L1251):**
+**Форма вызова [`ff_oem2uni`](../fs.lm2#L1570):**
 
 ```lm2
 fs\fatfs\ff_oem2uni(input_oem input_cp)
@@ -1311,8 +1397,10 @@ fs\fatfs\ff_oem2uni(input_oem input_cp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uni` | `c.DWORD` | Character в UTF-16 для преобразования. |
-| `cp` | `c.WORD` | Code page для преобразования. |
+| `uni` | `DWORD` | Character в UTF-16 для преобразования. |
+| `cp` | `WORD` | Code page для преобразования. |
+
+**Тип результата LMX:** `WCHAR`.
 
 ```c
 WCHAR ff_uni2oem ( DWORD uni , WORD cp )
@@ -1320,9 +1408,9 @@ WCHAR ff_uni2oem ( DWORD uni , WORD cp )
 
 Преобразование кода Unicode в OEM
 
-**Native result:** `WCHAR`.
+**Нативный результат:** `WCHAR`.
 
-**Форма вызова [`ff_uni2oem`](../fs.lm2#L1225):**
+**Форма вызова [`ff_uni2oem`](../fs.lm2#L1544):**
 
 ```lm2
 fs\fatfs\ff_uni2oem(input_uni input_cp)
@@ -1340,7 +1428,9 @@ fs\fatfs\ff_uni2oem(input_uni input_cp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uni` | `c.DWORD` | Unicode code point для преобразования в верхний регистр. |
+| `uni` | `DWORD` | Unicode code point для преобразования в верхний регистр. |
+
+**Тип результата LMX:** `DWORD`.
 
 ```c
 DWORD ff_wtoupper ( DWORD uni )
@@ -1348,9 +1438,9 @@ DWORD ff_wtoupper ( DWORD uni )
 
 Преобразование верхнего регистра Юникода
 
-**Native result:** `DWORD`.
+**Нативный результат:** `DWORD`.
 
-**Форма вызова [`ff_wtoupper`](../fs.lm2#L1092):**
+**Форма вызова [`ff_wtoupper`](../fs.lm2#L1302):**
 
 ```lm2
 fs\fatfs\ff_wtoupper(input_uni)
@@ -1368,15 +1458,17 @@ fs\fatfs\ff_wtoupper(input_uni)
 
 Без аргументов.
 
+**Тип результата LMX:** `DWORD`.
+
 ```c
 DWORD get_fattime ( void )
 ```
 
 function RTC (предоставляется пользователем)
 
-**Native result:** `DWORD`.
+**Нативный результат:** `DWORD`.
 
-**Форма вызова [`get_fattime`](../fs.lm2#L1549):**
+**Форма вызова [`get_fattime`](../fs.lm2#L1868):**
 
 ```lm2
 fs\fatfs\get_fattime()

@@ -13,15 +13,17 @@
 
 Без аргументов.
 
+**Тип результата LMX:** `sg_backend`.
+
 ```c
 sg_backend lmx_sokol_compiled_backend ( void )
 ```
 
 Скомпилированный API, доступный для запроса до того, как хост создаст context/устройство. Вместо этого восходящий sg_query_backend() описывает инициализированное состояние sg_setup.
 
-**Native result:** `sg_backend`.
+**Нативный результат:** `sg_backend`.
 
-**Форма вызова [`lmx_sokol_compiled_backend`](../image.lm2#L54236):**
+**Форма вызова [`lmx_sokol_compiled_backend`](../image.lm2#L59194):**
 
 ```lm2
 image\gpu\sokol\lmx_sokol_compiled_backend()
@@ -39,15 +41,17 @@ image\gpu\sokol\lmx_sokol_compiled_backend()
 
 Без аргументов.
 
+**Тип результата LMX:** `sapp_swapchain`.
+
 ```c
 SOKOL_APP_API_DECL sapp_swapchain sapp_acquire_swapchain ( void )
 ```
 
 получить информацию о цепочке обмена для следующего прохода рендеринга цепочки обмена, вызывать ровно один раз за frame
 
-**Native result:** `sapp_swapchain`.
+**Нативный результат:** `sapp_swapchain`.
 
-**Форма вызова [`sapp_acquire_swapchain`](../image.lm2#L54161):**
+**Форма вызова [`sapp_acquire_swapchain`](../image.lm2#L59119):**
 
 ```lm2
 image\gpu\sokol\sapp_acquire_swapchain()
@@ -65,15 +69,17 @@ image\gpu\sokol\sapp_acquire_swapchain()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_android_get_native_activity ( void )
 ```
 
 Android: получить собственный handle активности
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sapp_android_get_native_activity`](../image.lm2#L53990):**
+**Форма вызова [`sapp_android_get_native_activity`](../image.lm2#L58768):**
 
 ```lm2
 image\gpu\sokol\sapp_android_get_native_activity()
@@ -91,15 +97,17 @@ image\gpu\sokol\sapp_android_get_native_activity()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_android_get_native_window ( void )
 ```
 
 Android: получить собственный window handle
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sapp_android_get_native_window`](../image.lm2#L53996):**
+**Форма вызова [`sapp_android_get_native_window`](../image.lm2#L58774):**
 
 ```lm2
 image\gpu\sokol\sapp_android_get_native_window()
@@ -117,8 +125,10 @@ image\gpu\sokol\sapp_android_get_native_window()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cursor` | `c.sapp_mouse_cursor` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sapp_image_desc_1d1b94502a` | — |
+| `cursor` | `sapp_mouse_cursor` | — |
+| `desc` | `@const_sapp_image_desc` | — |
+
+**Тип результата LMX:** `sapp_mouse_cursor`.
 
 ```c
 SOKOL_APP_API_DECL sapp_mouse_cursor sapp_bind_mouse_cursor_image ( sapp_mouse_cursor cursor , const sapp_image_desc * desc )
@@ -126,9 +136,9 @@ SOKOL_APP_API_DECL sapp_mouse_cursor sapp_bind_mouse_cursor_image ( sapp_mouse_c
 
 свяжите собственное изображение курсора мыши с записью перечисления sapp_mouse_cursor
 
-**Native result:** `sapp_mouse_cursor`.
+**Нативный результат:** `sapp_mouse_cursor`.
 
-**Форма вызова [`sapp_bind_mouse_cursor_image`](../image.lm2#L53029):**
+**Форма вызова [`sapp_bind_mouse_cursor_image`](../image.lm2#L58269):**
 
 ```lm2
 image\gpu\sokol\sapp_bind_mouse_cursor_image(input_cursor input_desc)
@@ -152,9 +162,9 @@ SOKOL_APP_API_DECL void sapp_cancel_quit ( void )
 
 отменить ожидающий выход (когда получен SAPP_EVENTTYPE_QUIT_REQUESTED)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_cancel_quit`](../image.lm2#L54511):**
+**Форма вызова [`sapp_cancel_quit`](../image.lm2#L59356):**
 
 ```lm2
 image\gpu\sokol\sapp_cancel_quit()
@@ -172,15 +182,17 @@ image\gpu\sokol\sapp_cancel_quit()
 
 Без аргументов.
 
+**Тип результата LMX:** `sapp_pixel_format`.
+
 ```c
 SOKOL_APP_API_DECL sapp_pixel_format sapp_color_format ( void )
 ```
 
 получить format пикселей цветового framebuffer по умолчанию
 
-**Native result:** `sapp_pixel_format`.
+**Нативный результат:** `sapp_pixel_format`.
 
-**Форма вызова [`sapp_color_format`](../image.lm2#L54146):**
+**Форма вызова [`sapp_color_format`](../image.lm2#L59104):**
 
 ```lm2
 image\gpu\sokol\sapp_color_format()
@@ -204,9 +216,9 @@ SOKOL_APP_API_DECL void sapp_consume_event ( void )
 
 вызвать callback внутреннего события, чтобы использовать текущее событие (не пересылать на платформу)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_consume_event`](../image.lm2#L54517):**
+**Форма вызова [`sapp_consume_event`](../image.lm2#L59362):**
 
 ```lm2
 image\gpu\sokol\sapp_consume_event()
@@ -224,15 +236,17 @@ image\gpu\sokol\sapp_consume_event()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_d3d11_get_swap_chain ( void )
 ```
 
 D3D11: получить pointer на object IDXGISwapChain.
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sapp_d3d11_get_swap_chain`](../image.lm2#L54002):**
+**Форма вызова [`sapp_d3d11_get_swap_chain`](../image.lm2#L58780):**
 
 ```lm2
 image\gpu\sokol\sapp_d3d11_get_swap_chain()
@@ -250,15 +264,17 @@ image\gpu\sokol\sapp_d3d11_get_swap_chain()
 
 Без аргументов.
 
+**Тип результата LMX:** `sapp_pixel_format`.
+
 ```c
 SOKOL_APP_API_DECL sapp_pixel_format sapp_depth_format ( void )
 ```
 
 получить format пикселей глубины framebuffer по умолчанию
 
-**Native result:** `sapp_pixel_format`.
+**Нативный результат:** `sapp_pixel_format`.
 
-**Форма вызова [`sapp_depth_format`](../image.lm2#L54152):**
+**Форма вызова [`sapp_depth_format`](../image.lm2#L59110):**
 
 ```lm2
 image\gpu\sokol\sapp_depth_format()
@@ -276,15 +292,17 @@ image\gpu\sokol\sapp_depth_format()
 
 Без аргументов.
 
+**Тип результата LMX:** `float`.
+
 ```c
 SOKOL_APP_API_DECL float sapp_dpi_scale ( void )
 ```
 
 возвращает коэффициент масштабирования dpi (пиксели окна в пиксели framebuffer)
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`sapp_dpi_scale`](../image.lm2#L54414):**
+**Форма вызова [`sapp_dpi_scale`](../image.lm2#L58912):**
 
 ```lm2
 image\gpu\sokol\sapp_dpi_scale()
@@ -302,15 +320,17 @@ image\gpu\sokol\sapp_dpi_scale()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_egl_get_context ( void )
 ```
 
 EGL: получить object EGLContext
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sapp_egl_get_context`](../image.lm2#L54008):**
+**Форма вызова [`sapp_egl_get_context`](../image.lm2#L58786):**
 
 ```lm2
 image\gpu\sokol\sapp_egl_get_context()
@@ -328,15 +348,17 @@ image\gpu\sokol\sapp_egl_get_context()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_egl_get_display ( void )
 ```
 
 EGL: получить object EGLDisplay
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sapp_egl_get_display`](../image.lm2#L54014):**
+**Форма вызова [`sapp_egl_get_display`](../image.lm2#L58792):**
 
 ```lm2
 image\gpu\sokol\sapp_egl_get_display()
@@ -354,15 +376,17 @@ image\gpu\sokol\sapp_egl_get_display()
 
 Без аргументов.
 
+**Тип результата LMX:** `uint64_t`.
+
 ```c
 SOKOL_APP_API_DECL uint64_t sapp_frame_count ( void )
 ```
 
 получить текущий счетчик frame (для сравнения с sapp_event.frame_count)
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`sapp_frame_count`](../image.lm2#L54385):**
+**Форма вызова [`sapp_frame_count`](../image.lm2#L59343):**
 
 ```lm2
 image\gpu\sokol\sapp_frame_count()
@@ -380,15 +404,17 @@ image\gpu\sokol\sapp_frame_count()
 
 Без аргументов.
 
+**Тип результата LMX:** `double`.
+
 ```c
 SOKOL_APP_API_DECL double sapp_frame_duration ( void )
 ```
 
 получить усредненную/сглаженную длительность frame в секундах
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`sapp_frame_duration`](../image.lm2#L54399):**
+**Форма вызова [`sapp_frame_duration`](../image.lm2#L58897):**
 
 ```lm2
 image\gpu\sokol\sapp_frame_duration()
@@ -406,15 +432,17 @@ image\gpu\sokol\sapp_frame_duration()
 
 Без аргументов.
 
+**Тип результата LMX:** `double`.
+
 ```c
 SOKOL_APP_API_DECL double sapp_frame_duration_unfiltered ( void )
 ```
 
 получить 'raw' длительность нефильтрованного frame в секундах
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`sapp_frame_duration_unfiltered`](../image.lm2#L54405):**
+**Форма вызова [`sapp_frame_duration_unfiltered`](../image.lm2#L58903):**
 
 ```lm2
 image\gpu\sokol\sapp_frame_duration_unfiltered()
@@ -432,15 +460,17 @@ image\gpu\sokol\sapp_frame_duration_unfiltered()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const char * sapp_get_clipboard_string ( void )
 ```
 
 прочитать string из буфера обмена (обычно во время SAPP_EVENTTYPE_CLIPBOARD_PASTED)
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`sapp_get_clipboard_string`](../image.lm2#L53981):**
+**Форма вызова [`sapp_get_clipboard_string`](../image.lm2#L58759):**
 
 ```lm2
 image\gpu\sokol\sapp_get_clipboard_string()
@@ -460,15 +490,17 @@ image\gpu\sokol\sapp_get_clipboard_string()
 |---|---|---|
 | `index` | `int` | — |
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const char * sapp_get_dropped_file_path ( int index )
 ```
 
 получает пути к удаленным файлам
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`sapp_get_dropped_file_path`](../image.lm2#L52879):**
+**Форма вызова [`sapp_get_dropped_file_path`](../image.lm2#L57690):**
 
 ```lm2
 image\gpu\sokol\sapp_get_dropped_file_path(input_index)
@@ -486,15 +518,17 @@ image\gpu\sokol\sapp_get_dropped_file_path(input_index)
 
 Без аргументов.
 
+**Тип результата LMX:** `sapp_environment`.
+
 ```c
 SOKOL_APP_API_DECL sapp_environment sapp_get_environment ( void )
 ```
 
 получить информацию о среде выполнения
 
-**Native result:** `sapp_environment`.
+**Нативный результат:** `sapp_environment`.
 
-**Форма вызова [`sapp_get_environment`](../image.lm2#L54128):**
+**Форма вызова [`sapp_get_environment`](../image.lm2#L59086):**
 
 ```lm2
 image\gpu\sokol\sapp_get_environment()
@@ -512,15 +546,17 @@ image\gpu\sokol\sapp_get_environment()
 
 Без аргументов.
 
+**Тип результата LMX:** `sapp_mouse_cursor`.
+
 ```c
 SOKOL_APP_API_DECL sapp_mouse_cursor sapp_get_mouse_cursor ( void )
 ```
 
 получить текущий type курсора мыши
 
-**Native result:** `sapp_mouse_cursor`.
+**Нативный результат:** `sapp_mouse_cursor`.
 
-**Форма вызова [`sapp_get_mouse_cursor`](../image.lm2#L54137):**
+**Форма вызова [`sapp_get_mouse_cursor`](../image.lm2#L59095):**
 
 ```lm2
 image\gpu\sokol\sapp_get_mouse_cursor()
@@ -538,15 +574,17 @@ image\gpu\sokol\sapp_get_mouse_cursor()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SOKOL_APP_API_DECL int sapp_get_num_dropped_files ( void )
 ```
 
 получает общее количество удаленных файлов (после события SAPP_EVENTTYPE_FILES_DROPPED)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sapp_get_num_dropped_files`](../image.lm2#L54435):**
+**Форма вызова [`sapp_get_num_dropped_files`](../image.lm2#L58933):**
 
 ```lm2
 image\gpu\sokol\sapp_get_num_dropped_files()
@@ -564,15 +602,17 @@ image\gpu\sokol\sapp_get_num_dropped_files()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SOKOL_APP_API_DECL int sapp_gl_get_major_version ( void )
 ```
 
 GL: получить основную версию
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sapp_gl_get_major_version`](../image.lm2#L54441):**
+**Форма вызова [`sapp_gl_get_major_version`](../image.lm2#L58939):**
 
 ```lm2
 image\gpu\sokol\sapp_gl_get_major_version()
@@ -590,15 +630,17 @@ image\gpu\sokol\sapp_gl_get_major_version()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SOKOL_APP_API_DECL int sapp_gl_get_minor_version ( void )
 ```
 
 GL: получить минорную версию
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sapp_gl_get_minor_version`](../image.lm2#L54447):**
+**Форма вызова [`sapp_gl_get_minor_version`](../image.lm2#L58945):**
 
 ```lm2
 image\gpu\sokol\sapp_gl_get_minor_version()
@@ -616,15 +658,17 @@ image\gpu\sokol\sapp_gl_get_minor_version()
 
 Без аргументов.
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 SOKOL_APP_API_DECL bool sapp_gl_is_gles ( void )
 ```
 
 GL: возвращает true, если context GLES.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sapp_gl_is_gles`](../image.lm2#L53914):**
+**Форма вызова [`sapp_gl_is_gles`](../image.lm2#L59001):**
 
 ```lm2
 image\gpu\sokol\sapp_gl_is_gles()
@@ -642,15 +686,17 @@ image\gpu\sokol\sapp_gl_is_gles()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SOKOL_APP_API_DECL int sapp_height ( void )
 ```
 
 возвращает текущую высоту фреймбуфера в пикселях
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sapp_height`](../image.lm2#L54453):**
+**Форма вызова [`sapp_height`](../image.lm2#L58951):**
 
 ```lm2
 image\gpu\sokol\sapp_height()
@@ -668,15 +714,17 @@ image\gpu\sokol\sapp_height()
 
 Без аргументов.
 
+**Тип результата LMX:** `float`.
+
 ```c
 SOKOL_APP_API_DECL float sapp_heightf ( void )
 ```
 
 то же, что sapp_height(), но возвращает float
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`sapp_heightf`](../image.lm2#L54420):**
+**Форма вызова [`sapp_heightf`](../image.lm2#L58918):**
 
 ```lm2
 image\gpu\sokol\sapp_heightf()
@@ -694,15 +742,17 @@ image\gpu\sokol\sapp_heightf()
 
 Без аргументов.
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 SOKOL_APP_API_DECL bool sapp_high_dpi ( void )
 ```
 
 возвращает true, когда high_dpi был запрошен и фактически выполняется в сценарии с высоким разрешением
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sapp_high_dpi`](../image.lm2#L53920):**
+**Форма вызова [`sapp_high_dpi`](../image.lm2#L59007):**
 
 ```lm2
 image\gpu\sokol\sapp_high_dpi()
@@ -720,7 +770,7 @@ image\gpu\sokol\sapp_high_dpi()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ask` | `c.bool` | — |
+| `ask` | `native_bool` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_html5_ask_leave_site ( bool ask )
@@ -728,9 +778,9 @@ SOKOL_APP_API_DECL void sapp_html5_ask_leave_site ( bool ask )
 
 HTML5: включить или отключить аппаратное диалоговое окно "Leave Site?".
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_html5_ask_leave_site`](../image.lm2#L50703):**
+**Форма вызова [`sapp_html5_ask_leave_site`](../image.lm2#L58725):**
 
 ```lm2
 image\gpu\sokol\sapp_html5_ask_leave_site(input_ask)
@@ -748,7 +798,7 @@ image\gpu\sokol\sapp_html5_ask_leave_site(input_ask)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `request` | `c.lmx_graphics_sokol_readonly_sapp_html5_fetch_request_9561640eb5` | — |
+| `request` | `@const_sapp_html5_fetch_request` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_html5_fetch_dropped_file ( const sapp_html5_fetch_request * request )
@@ -756,9 +806,9 @@ SOKOL_APP_API_DECL void sapp_html5_fetch_dropped_file ( const sapp_html5_fetch_r
 
 HTML5: асинхронно загружать содержимое переброшенного файла.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_html5_fetch_dropped_file`](../image.lm2#L50875):**
+**Форма вызова [`sapp_html5_fetch_dropped_file`](../image.lm2#L59614):**
 
 ```lm2
 image\gpu\sokol\sapp_html5_fetch_dropped_file(input_request)
@@ -778,15 +828,17 @@ image\gpu\sokol\sapp_html5_fetch_dropped_file(input_request)
 |---|---|---|
 | `index` | `int` | — |
 
+**Тип результата LMX:** `uint32_t`.
+
 ```c
 SOKOL_APP_API_DECL uint32_t sapp_html5_get_dropped_file_size ( int index )
 ```
 
 HTML5: получить размер переброшенного файла в byte.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`sapp_html5_get_dropped_file_size`](../image.lm2#L52901):**
+**Форма вызова [`sapp_html5_get_dropped_file_size`](../image.lm2#L57712):**
 
 ```lm2
 image\gpu\sokol\sapp_html5_get_dropped_file_size(input_index)
@@ -804,15 +856,17 @@ image\gpu\sokol\sapp_html5_get_dropped_file_size(input_index)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_ios_get_window ( void )
 ```
 
 iOS: получить мостовой pointer на iOS UIWindow.
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sapp_ios_get_window`](../image.lm2#L54020):**
+**Форма вызова [`sapp_ios_get_window`](../image.lm2#L58798):**
 
 ```lm2
 image\gpu\sokol\sapp_ios_get_window()
@@ -830,15 +884,17 @@ image\gpu\sokol\sapp_ios_get_window()
 
 Без аргументов.
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 SOKOL_APP_API_DECL bool sapp_is_fullscreen ( void )
 ```
 
 запросить полноэкранный режим
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sapp_is_fullscreen`](../image.lm2#L53926):**
+**Форма вызова [`sapp_is_fullscreen`](../image.lm2#L59013):**
 
 ```lm2
 image\gpu\sokol\sapp_is_fullscreen()
@@ -856,15 +912,17 @@ image\gpu\sokol\sapp_is_fullscreen()
 
 Без аргументов.
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 SOKOL_APP_API_DECL bool sapp_isvalid ( void )
 ```
 
 возвращает true после инициализации приложения sokol
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sapp_isvalid`](../image.lm2#L53932):**
+**Форма вызова [`sapp_isvalid`](../image.lm2#L59019):**
 
 ```lm2
 image\gpu\sokol\sapp_isvalid()
@@ -882,15 +940,17 @@ image\gpu\sokol\sapp_isvalid()
 
 Без аргументов.
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 SOKOL_APP_API_DECL bool sapp_keyboard_shown ( void )
 ```
 
 вернуть true, если в данный момент отображается экранная клавиатура мобильного устройства
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sapp_keyboard_shown`](../image.lm2#L53938):**
+**Форма вызова [`sapp_keyboard_shown`](../image.lm2#L59025):**
 
 ```lm2
 image\gpu\sokol\sapp_keyboard_shown()
@@ -908,7 +968,7 @@ image\gpu\sokol\sapp_keyboard_shown()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lock` | `c.bool` | — |
+| `lock` | `native_bool` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_lock_mouse ( bool lock )
@@ -916,9 +976,9 @@ SOKOL_APP_API_DECL void sapp_lock_mouse ( bool lock )
 
 включить/выключить режим lock pointer мыши
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_lock_mouse`](../image.lm2#L50712):**
+**Форма вызова [`sapp_lock_mouse`](../image.lm2#L58734):**
 
 ```lm2
 image\gpu\sokol\sapp_lock_mouse(input_lock)
@@ -936,15 +996,17 @@ image\gpu\sokol\sapp_lock_mouse(input_lock)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_macos_get_window ( void )
 ```
 
 macOS: получить мостовой pointer на macOS NSWindow.
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sapp_macos_get_window`](../image.lm2#L54026):**
+**Форма вызова [`sapp_macos_get_window`](../image.lm2#L58804):**
 
 ```lm2
 image\gpu\sokol\sapp_macos_get_window()
@@ -962,15 +1024,17 @@ image\gpu\sokol\sapp_macos_get_window()
 
 Без аргументов.
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 SOKOL_APP_API_DECL bool sapp_mouse_locked ( void )
 ```
 
 возвращает true, если находится в режиме lock pointer мыши (это может переключиться через несколько frame)
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sapp_mouse_locked`](../image.lm2#L53944):**
+**Форма вызова [`sapp_mouse_locked`](../image.lm2#L59031):**
 
 ```lm2
 image\gpu\sokol\sapp_mouse_locked()
@@ -988,15 +1052,17 @@ image\gpu\sokol\sapp_mouse_locked()
 
 Без аргументов.
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 SOKOL_APP_API_DECL bool sapp_mouse_shown ( void )
 ```
 
 показать или скрыть курсор мыши
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sapp_mouse_shown`](../image.lm2#L53950):**
+**Форма вызова [`sapp_mouse_shown`](../image.lm2#L59037):**
 
 ```lm2
 image\gpu\sokol\sapp_mouse_shown()
@@ -1014,15 +1080,17 @@ image\gpu\sokol\sapp_mouse_shown()
 
 Без аргументов.
 
+**Тип результата LMX:** `sapp_desc`.
+
 ```c
 SOKOL_APP_API_DECL sapp_desc sapp_query_desc ( void )
 ```
 
 вернуть копию structure sapp_desc
 
-**Native result:** `sapp_desc`.
+**Нативный результат:** `sapp_desc`.
 
-**Форма вызова [`sapp_query_desc`](../image.lm2#L54119):**
+**Форма вызова [`sapp_query_desc`](../image.lm2#L59077):**
 
 ```lm2
 image\gpu\sokol\sapp_query_desc()
@@ -1046,9 +1114,9 @@ SOKOL_APP_API_DECL void sapp_quit ( void )
 
 инициировать "hard quit" (закрыть приложение без отправки SAPP_EVENTTYPE_QUIT_REQUESTED)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_quit`](../image.lm2#L54523):**
+**Форма вызова [`sapp_quit`](../image.lm2#L59368):**
 
 ```lm2
 image\gpu\sokol\sapp_quit()
@@ -1072,9 +1140,9 @@ SOKOL_APP_API_DECL void sapp_request_quit ( void )
 
 инициировать "soft quit" (отправляет SAPP_EVENTTYPE_QUIT_REQUESTED)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_request_quit`](../image.lm2#L54529):**
+**Форма вызова [`sapp_request_quit`](../image.lm2#L59374):**
 
 ```lm2
 image\gpu\sokol\sapp_request_quit()
@@ -1092,7 +1160,7 @@ image\gpu\sokol\sapp_request_quit()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sapp_desc_55971cdac7` | — |
+| `desc` | `@const_sapp_desc` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_run ( const sapp_desc * desc )
@@ -1100,9 +1168,9 @@ SOKOL_APP_API_DECL void sapp_run ( const sapp_desc * desc )
 
 специальная function запуска для SOKOL_NO_ENTRY (в стандартном режиме это пустая заглушка)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_run`](../image.lm2#L50865):**
+**Форма вызова [`sapp_run`](../image.lm2#L59604):**
 
 ```lm2
 image\gpu\sokol\sapp_run(input_desc)
@@ -1120,15 +1188,17 @@ image\gpu\sokol\sapp_run(input_desc)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SOKOL_APP_API_DECL int sapp_sample_count ( void )
 ```
 
 получить количество выборок framebuffer по умолчанию
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sapp_sample_count`](../image.lm2#L54459):**
+**Форма вызова [`sapp_sample_count`](../image.lm2#L58957):**
 
 ```lm2
 image\gpu\sokol\sapp_sample_count()
@@ -1146,7 +1216,7 @@ image\gpu\sokol\sapp_sample_count()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `str` | `const_char_ptr` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_set_clipboard_string ( const char * str )
@@ -1154,9 +1224,9 @@ SOKOL_APP_API_DECL void sapp_set_clipboard_string ( const char * str )
 
 записать string в буфер обмена
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_set_clipboard_string`](../image.lm2#L50805):**
+**Форма вызова [`sapp_set_clipboard_string`](../image.lm2#L56681):**
 
 ```lm2
 image\gpu\sokol\sapp_set_clipboard_string(input_str)
@@ -1174,7 +1244,7 @@ image\gpu\sokol\sapp_set_clipboard_string(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `icon_desc` | `c.lmx_graphics_sokol_readonly_sapp_icon_desc_73a5b89661` | — |
+| `icon_desc` | `@const_sapp_icon_desc` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_set_icon ( const sapp_icon_desc * icon_desc )
@@ -1182,9 +1252,9 @@ SOKOL_APP_API_DECL void sapp_set_icon ( const sapp_icon_desc * icon_desc )
 
 установить значок окна (только в Windows и Linux)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_set_icon`](../image.lm2#L50885):**
+**Форма вызова [`sapp_set_icon`](../image.lm2#L59624):**
 
 ```lm2
 image\gpu\sokol\sapp_set_icon(input_icon_desc)
@@ -1202,7 +1272,7 @@ image\gpu\sokol\sapp_set_icon(input_icon_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cursor` | `c.sapp_mouse_cursor` | — |
+| `cursor` | `sapp_mouse_cursor` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_set_mouse_cursor ( sapp_mouse_cursor cursor )
@@ -1210,9 +1280,9 @@ SOKOL_APP_API_DECL void sapp_set_mouse_cursor ( sapp_mouse_cursor cursor )
 
 установить type курсора мыши
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_set_mouse_cursor`](../image.lm2#L51300):**
+**Форма вызова [`sapp_set_mouse_cursor`](../image.lm2#L60079):**
 
 ```lm2
 image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
@@ -1230,7 +1300,7 @@ image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `str` | `const_char_ptr` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_set_window_title ( const char * str )
@@ -1238,9 +1308,9 @@ SOKOL_APP_API_DECL void sapp_set_window_title ( const char * str )
 
 установить заголовок окна (только на настольных платформах)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_set_window_title`](../image.lm2#L50811):**
+**Форма вызова [`sapp_set_window_title`](../image.lm2#L56687):**
 
 ```lm2
 image\gpu\sokol\sapp_set_window_title(input_str)
@@ -1258,7 +1328,7 @@ image\gpu\sokol\sapp_set_window_title(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `show` | `c.bool` | — |
+| `show` | `native_bool` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_show_keyboard ( bool show )
@@ -1266,9 +1336,9 @@ SOKOL_APP_API_DECL void sapp_show_keyboard ( bool show )
 
 показать или скрыть экранную клавиатуру мобильного устройства
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_show_keyboard`](../image.lm2#L50721):**
+**Форма вызова [`sapp_show_keyboard`](../image.lm2#L58743):**
 
 ```lm2
 image\gpu\sokol\sapp_show_keyboard(input_show)
@@ -1286,7 +1356,7 @@ image\gpu\sokol\sapp_show_keyboard(input_show)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `show` | `c.bool` | — |
+| `show` | `native_bool` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_show_mouse ( bool show )
@@ -1294,9 +1364,9 @@ SOKOL_APP_API_DECL void sapp_show_mouse ( bool show )
 
 показать или скрыть курсор мыши
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_show_mouse`](../image.lm2#L50727):**
+**Форма вызова [`sapp_show_mouse`](../image.lm2#L58749):**
 
 ```lm2
 image\gpu\sokol\sapp_show_mouse(input_show)
@@ -1320,9 +1390,9 @@ SOKOL_APP_API_DECL void sapp_toggle_fullscreen ( void )
 
 переключить полноэкранный режим
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_toggle_fullscreen`](../image.lm2#L54535):**
+**Форма вызова [`sapp_toggle_fullscreen`](../image.lm2#L59380):**
 
 ```lm2
 image\gpu\sokol\sapp_toggle_fullscreen()
@@ -1340,7 +1410,7 @@ image\gpu\sokol\sapp_toggle_fullscreen()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cursor` | `c.sapp_mouse_cursor` | — |
+| `cursor` | `sapp_mouse_cursor` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_unbind_mouse_cursor_image ( sapp_mouse_cursor cursor )
@@ -1348,9 +1418,9 @@ SOKOL_APP_API_DECL void sapp_unbind_mouse_cursor_image ( sapp_mouse_cursor curso
 
 восстановить запись перечисления sapp_mouse_cursor до системного вида по умолчанию
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sapp_unbind_mouse_cursor_image`](../image.lm2#L51306):**
+**Форма вызова [`sapp_unbind_mouse_cursor_image`](../image.lm2#L60085):**
 
 ```lm2
 image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
@@ -1368,15 +1438,17 @@ image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
 
 Без аргументов.
 
+**Тип результата LMX:** `@`.
+
 ```c
 SOKOL_APP_API_DECL void * sapp_userdata ( void )
 ```
 
 вернуть pointer пользовательских данных, опционально предоставленный в sapp_desc
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`sapp_userdata`](../image.lm2#L54503):**
+**Форма вызова [`sapp_userdata`](../image.lm2#L59068):**
 
 ```lm2
 image\gpu\sokol\sapp_userdata()
@@ -1394,15 +1466,17 @@ image\gpu\sokol\sapp_userdata()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SOKOL_APP_API_DECL int sapp_width ( void )
 ```
 
 возвращает текущую ширину фреймбуфера в пикселях
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sapp_width`](../image.lm2#L54465):**
+**Форма вызова [`sapp_width`](../image.lm2#L58963):**
 
 ```lm2
 image\gpu\sokol\sapp_width()
@@ -1420,15 +1494,17 @@ image\gpu\sokol\sapp_width()
 
 Без аргументов.
 
+**Тип результата LMX:** `float`.
+
 ```c
 SOKOL_APP_API_DECL float sapp_widthf ( void )
 ```
 
 то же, что sapp_width(), но возвращает float
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`sapp_widthf`](../image.lm2#L54426):**
+**Форма вызова [`sapp_widthf`](../image.lm2#L58924):**
 
 ```lm2
 image\gpu\sokol\sapp_widthf()
@@ -1446,15 +1522,17 @@ image\gpu\sokol\sapp_widthf()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_win32_get_hwnd ( void )
 ```
 
 Win32: получите window handle HWND
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sapp_win32_get_hwnd`](../image.lm2#L54032):**
+**Форма вызова [`sapp_win32_get_hwnd`](../image.lm2#L58810):**
 
 ```lm2
 image\gpu\sokol\sapp_win32_get_hwnd()
@@ -1472,15 +1550,17 @@ image\gpu\sokol\sapp_win32_get_hwnd()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_x11_get_display ( void )
 ```
 
 X11: получить дисплей
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sapp_x11_get_display`](../image.lm2#L54038):**
+**Форма вызова [`sapp_x11_get_display`](../image.lm2#L58816):**
 
 ```lm2
 image\gpu\sokol\sapp_x11_get_display()
@@ -1498,15 +1578,17 @@ image\gpu\sokol\sapp_x11_get_display()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_x11_get_window ( void )
 ```
 
 X11: получить окно
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sapp_x11_get_window`](../image.lm2#L54044):**
+**Форма вызова [`sapp_x11_get_window`](../image.lm2#L58822):**
 
 ```lm2
 image\gpu\sokol\sapp_x11_get_window()
@@ -1524,7 +1606,9 @@ image\gpu\sokol\sapp_x11_get_window()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `key` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 SOKOL_ARGS_API_DECL bool sargs_boolean ( const char * key )
@@ -1532,9 +1616,9 @@ SOKOL_ARGS_API_DECL bool sargs_boolean ( const char * key )
 
 вернуть true, если значение ключа равно "true", "yes", "on"  или существующий ключ не имеет значения
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sargs_boolean`](../image.lm2#L50750):**
+**Форма вызова [`sargs_boolean`](../image.lm2#L56646):**
 
 ```lm2
 image\gpu\sokol\sargs_boolean(input_key)
@@ -1552,8 +1636,10 @@ image\gpu\sokol\sargs_boolean(input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
-| `val` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `key` | `const_char_ptr` | — |
+| `val` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 SOKOL_ARGS_API_DECL bool sargs_equals ( const char * key , const char * val )
@@ -1561,9 +1647,9 @@ SOKOL_ARGS_API_DECL bool sargs_equals ( const char * key , const char * val )
 
 вернуть true, если val arg соответствует значению, связанному с ключом
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sargs_equals`](../image.lm2#L50788):**
+**Форма вызова [`sargs_equals`](../image.lm2#L56664):**
 
 ```lm2
 image\gpu\sokol\sargs_equals(input_key input_val)
@@ -1581,7 +1667,9 @@ image\gpu\sokol\sargs_equals(input_key input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `key` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 SOKOL_ARGS_API_DECL bool sargs_exists ( const char * key )
@@ -1589,9 +1677,9 @@ SOKOL_ARGS_API_DECL bool sargs_exists ( const char * key )
 
 проверить, существует ли argument по имени ключа
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sargs_exists`](../image.lm2#L50756):**
+**Форма вызова [`sargs_exists`](../image.lm2#L56652):**
 
 ```lm2
 image\gpu\sokol\sargs_exists(input_key)
@@ -1609,7 +1697,9 @@ image\gpu\sokol\sargs_exists(input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `key` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SOKOL_ARGS_API_DECL int sargs_find ( const char * key )
@@ -1617,9 +1707,9 @@ SOKOL_ARGS_API_DECL int sargs_find ( const char * key )
 
 получить index аргумента по имени ключа, вернуть -1, если он не существует
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sargs_find`](../image.lm2#L50776):**
+**Форма вызова [`sargs_find`](../image.lm2#L56636):**
 
 ```lm2
 image\gpu\sokol\sargs_find(input_key)
@@ -1637,15 +1727,17 @@ image\gpu\sokol\sargs_find(input_key)
 
 Без аргументов.
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 SOKOL_ARGS_API_DECL bool sargs_isvalid ( void )
 ```
 
 true между sargs_setup() и sargs_shutdown()
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sargs_isvalid`](../image.lm2#L53956):**
+**Форма вызова [`sargs_isvalid`](../image.lm2#L59043):**
 
 ```lm2
 image\gpu\sokol\sargs_isvalid()
@@ -1665,15 +1757,17 @@ image\gpu\sokol\sargs_isvalid()
 |---|---|---|
 | `index` | `int` | — |
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_key_at ( int index )
 ```
 
 получить ключевое имя argument по index или пустую string
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`sargs_key_at`](../image.lm2#L52885):**
+**Форма вызова [`sargs_key_at`](../image.lm2#L57696):**
 
 ```lm2
 image\gpu\sokol\sargs_key_at(input_index)
@@ -1691,15 +1785,17 @@ image\gpu\sokol\sargs_key_at(input_index)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SOKOL_ARGS_API_DECL int sargs_num_args ( void )
 ```
 
 получить количество проанализированных argument
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sargs_num_args`](../image.lm2#L54471):**
+**Форма вызова [`sargs_num_args`](../image.lm2#L58969):**
 
 ```lm2
 image\gpu\sokol\sargs_num_args()
@@ -1717,7 +1813,7 @@ image\gpu\sokol\sargs_num_args()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sargs_desc_7aa471f577` | — |
+| `desc` | `@const_sargs_desc` | — |
 
 ```c
 SOKOL_ARGS_API_DECL void sargs_setup ( const sargs_desc * desc )
@@ -1725,9 +1821,9 @@ SOKOL_ARGS_API_DECL void sargs_setup ( const sargs_desc * desc )
 
 настройка сокол-args
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sargs_setup`](../image.lm2#L50895):**
+**Форма вызова [`sargs_setup`](../image.lm2#L59634):**
 
 ```lm2
 image\gpu\sokol\sargs_setup(input_desc)
@@ -1751,9 +1847,9 @@ SOKOL_ARGS_API_DECL void sargs_shutdown ( void )
 
 завершение работы sokol-args
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sargs_shutdown`](../image.lm2#L54541):**
+**Форма вызова [`sargs_shutdown`](../image.lm2#L59386):**
 
 ```lm2
 image\gpu\sokol\sargs_shutdown()
@@ -1771,7 +1867,9 @@ image\gpu\sokol\sargs_shutdown()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `key` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_value ( const char * key )
@@ -1779,9 +1877,9 @@ SOKOL_ARGS_API_DECL const char * sargs_value ( const char * key )
 
 получить значение по имени ключа, вернуть пустую string, если ключ не существует или существующий ключ не имеет значения
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`sargs_value`](../image.lm2#L50766):**
+**Форма вызова [`sargs_value`](../image.lm2#L56614):**
 
 ```lm2
 image\gpu\sokol\sargs_value(input_key)
@@ -1801,15 +1899,17 @@ image\gpu\sokol\sargs_value(input_key)
 |---|---|---|
 | `index` | `int` | — |
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_value_at ( int index )
 ```
 
 получить string значения argument по index или пустую string
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`sargs_value_at`](../image.lm2#L52891):**
+**Форма вызова [`sargs_value_at`](../image.lm2#L57702):**
 
 ```lm2
 image\gpu\sokol\sargs_value_at(input_index)
@@ -1827,8 +1927,10 @@ image\gpu\sokol\sargs_value_at(input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
-| `def` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `key` | `const_char_ptr` | — |
+| `def` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_value_def ( const char * key , const char * def )
@@ -1836,9 +1938,9 @@ SOKOL_ARGS_API_DECL const char * sargs_value_def ( const char * key , const char
 
 получить значение по имени ключа, вернуть значение по умолчанию, если ключ не существует или не имеет значения
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`sargs_value_def`](../image.lm2#L50740):**
+**Форма вызова [`sargs_value_def`](../image.lm2#L56626):**
 
 ```lm2
 image\gpu\sokol\sargs_value_def(input_key input_def)
@@ -1856,8 +1958,8 @@ image\gpu\sokol\sargs_value_def(input_key input_def)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
-| `bindings` | `c.lmx_graphics_sokol_readonly_sg_bindings_a76120c609` | — |
+| `cb` | `scb_cmdbuf` | — |
+| `bindings` | `@const_sg_bindings` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_bindings ( scb_cmdbuf cb , const sg_bindings * bindings )
@@ -1865,9 +1967,9 @@ SOKOL_CMDBUF_API_DECL void scb_apply_bindings ( scb_cmdbuf cb , const sg_binding
 
 записать команду применения привязок
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_apply_bindings`](../image.lm2#L53041):**
+**Форма вызова [`scb_apply_bindings`](../image.lm2#L58408):**
 
 ```lm2
 image\gpu\sokol\scb_apply_bindings(input_cb input_bindings)
@@ -1885,8 +1987,8 @@ image\gpu\sokol\scb_apply_bindings(input_cb input_bindings)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
-| `pip` | `c.sg_pipeline` | — |
+| `cb` | `scb_cmdbuf` | — |
+| `pip` | `sg_pipeline` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_pipeline ( scb_cmdbuf cb , sg_pipeline pip )
@@ -1894,9 +1996,9 @@ SOKOL_CMDBUF_API_DECL void scb_apply_pipeline ( scb_cmdbuf cb , sg_pipeline pip 
 
 записать команду применить конвейер
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_apply_pipeline`](../image.lm2#L53075):**
+**Форма вызова [`scb_apply_pipeline`](../image.lm2#L58442):**
 
 ```lm2
 image\gpu\sokol\scb_apply_pipeline(input_cb input_pip)
@@ -1914,12 +2016,12 @@ image\gpu\sokol\scb_apply_pipeline(input_cb input_pip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_scissor_rect ( scb_cmdbuf cb , int x , int y , int width , int height , bool origin_top_left )
@@ -1927,9 +2029,9 @@ SOKOL_CMDBUF_API_DECL void scb_apply_scissor_rect ( scb_cmdbuf cb , int x , int 
 
 записать команду apply-scissor-rect (integer вариант)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_apply_scissor_rect`](../image.lm2#L53171):**
+**Форма вызова [`scb_apply_scissor_rect`](../image.lm2#L58371):**
 
 ```lm2
 image\gpu\sokol\scb_apply_scissor_rect(input_cb input_x input_y input_width input_height input_origin_top_left)
@@ -1947,12 +2049,12 @@ image\gpu\sokol\scb_apply_scissor_rect(input_cb input_x input_y input_width inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `x` | `float` | — |
 | `y` | `float` | — |
 | `width` | `float` | — |
 | `height` | `float` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_scissor_rectf ( scb_cmdbuf cb , float x , float y , float width , float height , bool origin_top_left )
@@ -1960,9 +2062,9 @@ SOKOL_CMDBUF_API_DECL void scb_apply_scissor_rectf ( scb_cmdbuf cb , float x , f
 
 записать команду apply-scissor-rect (вариант float)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_apply_scissor_rectf`](../image.lm2#L53095):**
+**Форма вызова [`scb_apply_scissor_rectf`](../image.lm2#L58289):**
 
 ```lm2
 image\gpu\sokol\scb_apply_scissor_rectf(input_cb input_x input_y input_width input_height input_origin_top_left)
@@ -1980,9 +2082,9 @@ image\gpu\sokol\scb_apply_scissor_rectf(input_cb input_x input_y input_width inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `ub_slot` | `int` | — |
-| `data` | `c.lmx_graphics_sokol_readonly_sg_range_43a32c6b6a` | — |
+| `data` | `@const_sg_range` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_uniforms ( scb_cmdbuf cb , int ub_slot , const sg_range * data )
@@ -1990,9 +2092,9 @@ SOKOL_CMDBUF_API_DECL void scb_apply_uniforms ( scb_cmdbuf cb , int ub_slot , co
 
 записать команду применения униформы
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_apply_uniforms`](../image.lm2#L53120):**
+**Форма вызова [`scb_apply_uniforms`](../image.lm2#L58396):**
 
 ```lm2
 image\gpu\sokol\scb_apply_uniforms(input_cb input_ub_slot input_data)
@@ -2010,12 +2112,12 @@ image\gpu\sokol\scb_apply_uniforms(input_cb input_ub_slot input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_viewport ( scb_cmdbuf cb , int x , int y , int width , int height , bool origin_top_left )
@@ -2023,9 +2125,9 @@ SOKOL_CMDBUF_API_DECL void scb_apply_viewport ( scb_cmdbuf cb , int x , int y , 
 
 записать команду apply-viewport (integer вариант)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_apply_viewport`](../image.lm2#L53182):**
+**Форма вызова [`scb_apply_viewport`](../image.lm2#L58382):**
 
 ```lm2
 image\gpu\sokol\scb_apply_viewport(input_cb input_x input_y input_width input_height input_origin_top_left)
@@ -2043,12 +2145,12 @@ image\gpu\sokol\scb_apply_viewport(input_cb input_x input_y input_width input_he
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `x` | `float` | — |
 | `y` | `float` | — |
 | `width` | `float` | — |
 | `height` | `float` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_viewportf ( scb_cmdbuf cb , float x , float y , float width , float height , bool origin_top_left )
@@ -2056,9 +2158,9 @@ SOKOL_CMDBUF_API_DECL void scb_apply_viewportf ( scb_cmdbuf cb , float x , float
 
 записать команду apply-viewport (вариант float)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_apply_viewportf`](../image.lm2#L53106):**
+**Форма вызова [`scb_apply_viewportf`](../image.lm2#L58300):**
 
 ```lm2
 image\gpu\sokol\scb_apply_viewportf(input_cb input_x input_y input_width input_height input_origin_top_left)
@@ -2076,7 +2178,7 @@ image\gpu\sokol\scb_apply_viewportf(input_cb input_x input_y input_width input_h
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_destroy_cmdbuf ( scb_cmdbuf cb )
@@ -2084,9 +2186,9 @@ SOKOL_CMDBUF_API_DECL void scb_destroy_cmdbuf ( scb_cmdbuf cb )
 
 уничтожить object cmdbuf
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_destroy_cmdbuf`](../image.lm2#L51336):**
+**Форма вызова [`scb_destroy_cmdbuf`](../image.lm2#L60145):**
 
 ```lm2
 image\gpu\sokol\scb_destroy_cmdbuf(input_cb)
@@ -2104,7 +2206,7 @@ image\gpu\sokol\scb_destroy_cmdbuf(input_cb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `num_groups_x` | `int` | — |
 | `num_groups_y` | `int` | — |
 | `num_groups_z` | `int` | — |
@@ -2115,9 +2217,9 @@ SOKOL_CMDBUF_API_DECL void scb_dispatch ( scb_cmdbuf cb , int num_groups_x , int
 
 записать команду отправки
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_dispatch`](../image.lm2#L53151):**
+**Форма вызова [`scb_dispatch`](../image.lm2#L58331):**
 
 ```lm2
 image\gpu\sokol\scb_dispatch(input_cb input_num_groups_x input_num_groups_y input_num_groups_z)
@@ -2135,8 +2237,8 @@ image\gpu\sokol\scb_dispatch(input_cb input_num_groups_x input_num_groups_y inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
-| `buf` | `c.sg_buffer` | — |
+| `cb` | `scb_cmdbuf` | — |
+| `buf` | `sg_buffer` | — |
 | `offset` | `int` | — |
 
 ```c
@@ -2145,9 +2247,9 @@ SOKOL_CMDBUF_API_DECL void scb_dispatch_indirect ( scb_cmdbuf cb , sg_buffer buf
 
 record косвенной команды отправки
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_dispatch_indirect`](../image.lm2#L53055):**
+**Форма вызова [`scb_dispatch_indirect`](../image.lm2#L58422):**
 
 ```lm2
 image\gpu\sokol\scb_dispatch_indirect(input_cb input_buf input_offset)
@@ -2165,7 +2267,7 @@ image\gpu\sokol\scb_dispatch_indirect(input_cb input_buf input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `base_element` | `int` | — |
 | `num_elements` | `int` | — |
 | `num_instances` | `int` | — |
@@ -2176,9 +2278,9 @@ SOKOL_CMDBUF_API_DECL void scb_draw ( scb_cmdbuf cb , int base_element , int num
 
 команда рисования record
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_draw`](../image.lm2#L53136):**
+**Форма вызова [`scb_draw`](../image.lm2#L58316):**
 
 ```lm2
 image\gpu\sokol\scb_draw(input_cb input_base_element input_num_elements input_num_instances)
@@ -2196,7 +2298,7 @@ image\gpu\sokol\scb_draw(input_cb input_base_element input_num_elements input_nu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `base_element` | `int` | — |
 | `num_elements` | `int` | — |
 | `num_instances` | `int` | — |
@@ -2209,9 +2311,9 @@ SOKOL_CMDBUF_API_DECL void scb_draw_ex ( scb_cmdbuf cb , int base_element , int 
 
 записать команду draw-ex
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_draw_ex`](../image.lm2#L53202):**
+**Форма вызова [`scb_draw_ex`](../image.lm2#L58351):**
 
 ```lm2
 image\gpu\sokol\scb_draw_ex(input_cb input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
@@ -2229,8 +2331,8 @@ image\gpu\sokol\scb_draw_ex(input_cb input_base_element input_num_elements input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
-| `buf` | `c.sg_buffer` | — |
+| `cb` | `scb_cmdbuf` | — |
+| `buf` | `sg_buffer` | — |
 | `offset` | `int` | — |
 
 ```c
@@ -2239,9 +2341,9 @@ SOKOL_CMDBUF_API_DECL void scb_draw_indirect ( scb_cmdbuf cb , sg_buffer buf , i
 
 record косвенной команды рисования
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_draw_indirect`](../image.lm2#L53063):**
+**Форма вызова [`scb_draw_indirect`](../image.lm2#L58430):**
 
 ```lm2
 image\gpu\sokol\scb_draw_indirect(input_cb input_buf input_offset)
@@ -2259,7 +2361,9 @@ image\gpu\sokol\scb_draw_indirect(input_cb input_buf input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_scb_cmdbuf_desc_34629b9c6d` | — |
+| `desc` | `@const_scb_cmdbuf_desc` | — |
+
+**Тип результата LMX:** `scb_cmdbuf`.
 
 ```c
 SOKOL_CMDBUF_API_DECL scb_cmdbuf scb_make_cmdbuf ( const scb_cmdbuf_desc * desc )
@@ -2267,9 +2371,9 @@ SOKOL_CMDBUF_API_DECL scb_cmdbuf scb_make_cmdbuf ( const scb_cmdbuf_desc * desc 
 
 создать object cmdbuf
 
-**Native result:** `scb_cmdbuf`.
+**Нативный результат:** `scb_cmdbuf`.
 
-**Форма вызова [`scb_make_cmdbuf`](../image.lm2#L50906):**
+**Форма вызова [`scb_make_cmdbuf`](../image.lm2#L59645):**
 
 ```lm2
 image\gpu\sokol\scb_make_cmdbuf(input_desc)
@@ -2287,7 +2391,9 @@ image\gpu\sokol\scb_make_cmdbuf(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
+
+**Тип результата LMX:** `scb_cmdbuf_info`.
 
 ```c
 SOKOL_CMDBUF_API_DECL scb_cmdbuf_info scb_query_cmdbuf_info ( scb_cmdbuf cb )
@@ -2295,9 +2401,9 @@ SOKOL_CMDBUF_API_DECL scb_cmdbuf_info scb_query_cmdbuf_info ( scb_cmdbuf cb )
 
 запросить свойства текущего командного buffer
 
-**Native result:** `scb_cmdbuf_info`.
+**Нативный результат:** `scb_cmdbuf_info`.
 
-**Форма вызова [`scb_query_cmdbuf_info`](../image.lm2#L51317):**
+**Форма вызова [`scb_query_cmdbuf_info`](../image.lm2#L60126):**
 
 ```lm2
 image\gpu\sokol\scb_query_cmdbuf_info(input_cb)
@@ -2315,7 +2421,9 @@ image\gpu\sokol\scb_query_cmdbuf_info(input_cb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
+
+**Тип результата LMX:** `scb_resource_state`.
 
 ```c
 SOKOL_CMDBUF_API_DECL scb_resource_state scb_query_cmdbuf_state ( scb_cmdbuf cb )
@@ -2323,9 +2431,9 @@ SOKOL_CMDBUF_API_DECL scb_resource_state scb_query_cmdbuf_state ( scb_cmdbuf cb 
 
 состояние ресурса command buffer запроса (действительно, неудачно, недействительно)
 
-**Native result:** `scb_resource_state`.
+**Нативный результат:** `scb_resource_state`.
 
-**Форма вызова [`scb_query_cmdbuf_state`](../image.lm2#L51327):**
+**Форма вызова [`scb_query_cmdbuf_state`](../image.lm2#L60136):**
 
 ```lm2
 image\gpu\sokol\scb_query_cmdbuf_state(input_cb)
@@ -2343,7 +2451,7 @@ image\gpu\sokol\scb_query_cmdbuf_state(input_cb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_reset ( scb_cmdbuf cb )
@@ -2351,9 +2459,9 @@ SOKOL_CMDBUF_API_DECL void scb_reset ( scb_cmdbuf cb )
 
 сбросить записанный command buffer, отбросив его содержимое
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_reset`](../image.lm2#L51342):**
+**Форма вызова [`scb_reset`](../image.lm2#L60151):**
 
 ```lm2
 image\gpu\sokol\scb_reset(input_cb)
@@ -2371,7 +2479,7 @@ image\gpu\sokol\scb_reset(input_cb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_scb_desc_a268548ee7` | — |
+| `desc` | `@const_scb_desc` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_setup ( const scb_desc * desc )
@@ -2379,9 +2487,9 @@ SOKOL_CMDBUF_API_DECL void scb_setup ( const scb_desc * desc )
 
 настройка sokol-cmdbuf
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_setup`](../image.lm2#L50916):**
+**Форма вызова [`scb_setup`](../image.lm2#L59655):**
 
 ```lm2
 image\gpu\sokol\scb_setup(input_desc)
@@ -2405,9 +2513,9 @@ SOKOL_CMDBUF_API_DECL void scb_shutdown ( void )
 
 завершение работы sokol-cmdbuf
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_shutdown`](../image.lm2#L54547):**
+**Форма вызова [`scb_shutdown`](../image.lm2#L59392):**
 
 ```lm2
 image\gpu\sokol\scb_shutdown()
@@ -2425,7 +2533,7 @@ image\gpu\sokol\scb_shutdown()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_submit ( scb_cmdbuf cb )
@@ -2433,9 +2541,9 @@ SOKOL_CMDBUF_API_DECL void scb_submit ( scb_cmdbuf cb )
 
 отправить командный buffer в sokol-gfx и перемотать командный buffer (вызов внутри прохода sokol-gfx)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`scb_submit`](../image.lm2#L51348):**
+**Форма вызова [`scb_submit`](../image.lm2#L60157):**
 
 ```lm2
 image\gpu\sokol\scb_submit(input_cb)
@@ -2462,9 +2570,9 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_canvas ( float w , float h )
 
 установить новый размер виртуального холста в пикселях экрана
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_canvas`](../image.lm2#L52576):**
+**Форма вызова [`sdtx_canvas`](../image.lm2#L57387):**
 
 ```lm2
 image\gpu\sokol\sdtx_canvas(input_w input_h)
@@ -2482,15 +2590,15 @@ image\gpu\sokol\sdtx_canvas(input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgba` | `c.uint32_t` | — |
+| `rgba` | `uint32_t` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_color1i ( uint32_t rgba )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_color1i`](../image.lm2#L52187):**
+**Форма вызова [`sdtx_color1i`](../image.lm2#L61806):**
 
 ```lm2
 image\gpu\sokol\sdtx_color1i(input_rgba)
@@ -2510,9 +2618,9 @@ image\gpu\sokol\sdtx_color1i(input_rgba)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_color3b ( uint8_t r , uint8_t g , uint8_t b )
@@ -2520,9 +2628,9 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color3b ( uint8_t r , uint8_t g , uint8_t b )
 
 установить текущий цвет текста
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_color3b`](../image.lm2#L52273):**
+**Форма вызова [`sdtx_color3b`](../image.lm2#L61892):**
 
 ```lm2
 image\gpu\sokol\sdtx_color3b(input_r input_g input_b)
@@ -2548,9 +2656,9 @@ image\gpu\sokol\sdtx_color3b(input_r input_g input_b)
 SOKOL_DEBUGTEXT_API_DECL void sdtx_color3f ( float r , float g , float b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_color3f`](../image.lm2#L52500):**
+**Форма вызова [`sdtx_color3f`](../image.lm2#L57311):**
 
 ```lm2
 image\gpu\sokol\sdtx_color3f(input_r input_g input_b)
@@ -2570,18 +2678,18 @@ image\gpu\sokol\sdtx_color3f(input_r input_g input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_color4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_color4b`](../image.lm2#L52332):**
+**Форма вызова [`sdtx_color4b`](../image.lm2#L61951):**
 
 ```lm2
 image\gpu\sokol\sdtx_color4b(input_r input_g input_b input_a)
@@ -2610,9 +2718,9 @@ image\gpu\sokol\sdtx_color4b(input_r input_g input_b input_a)
 SOKOL_DEBUGTEXT_API_DECL void sdtx_color4f ( float r , float g , float b , float a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_color4f`](../image.lm2#L52537):**
+**Форма вызова [`sdtx_color4f`](../image.lm2#L57348):**
 
 ```lm2
 image\gpu\sokol\sdtx_color4f(input_r input_g input_b input_a)
@@ -2632,15 +2740,15 @@ image\gpu\sokol\sdtx_color4f(input_r input_g input_b input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.sdtx_context` | — |
+| `ctx` | `sdtx_context` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_context_draw ( sdtx_context ctx )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_context_draw`](../image.lm2#L51357):**
+**Форма вызова [`sdtx_context_draw`](../image.lm2#L60196):**
 
 ```lm2
 image\gpu\sokol\sdtx_context_draw(input_ctx)
@@ -2660,16 +2768,16 @@ image\gpu\sokol\sdtx_context_draw(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.sdtx_context` | — |
+| `ctx` | `sdtx_context` | — |
 | `layer_id` | `int` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_context_draw_layer ( sdtx_context ctx , int layer_id )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_context_draw_layer`](../image.lm2#L53213):**
+**Форма вызова [`sdtx_context_draw_layer`](../image.lm2#L58453):**
 
 ```lm2
 image\gpu\sokol\sdtx_context_draw_layer(input_ctx input_layer_id)
@@ -2693,9 +2801,9 @@ image\gpu\sokol\sdtx_context_draw_layer(input_ctx input_layer_id)
 SOKOL_DEBUGTEXT_API_DECL void sdtx_crlf ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_crlf`](../image.lm2#L54552):**
+**Форма вызова [`sdtx_crlf`](../image.lm2#L59397):**
 
 ```lm2
 image\gpu\sokol\sdtx_crlf()
@@ -2715,13 +2823,15 @@ image\gpu\sokol\sdtx_crlf()
 
 Без аргументов.
 
+**Тип результата LMX:** `sdtx_context`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_default_context ( void )
 ```
 
-**Native result:** `sdtx_context`.
+**Нативный результат:** `sdtx_context`.
 
-**Форма вызова [`sdtx_default_context`](../image.lm2#L54169):**
+**Форма вызова [`sdtx_default_context`](../image.lm2#L59127):**
 
 ```lm2
 image\gpu\sokol\sdtx_default_context()
@@ -2741,15 +2851,15 @@ image\gpu\sokol\sdtx_default_context()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.sdtx_context` | — |
+| `ctx` | `sdtx_context` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_destroy_context ( sdtx_context ctx )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_destroy_context`](../image.lm2#L51362):**
+**Форма вызова [`sdtx_destroy_context`](../image.lm2#L60201):**
 
 ```lm2
 image\gpu\sokol\sdtx_destroy_context(input_ctx)
@@ -2775,9 +2885,9 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_draw ( void )
 
 function рисования (вызов внутри прохода рендеринга sokol-gfx)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_draw`](../image.lm2#L54558):**
+**Форма вызова [`sdtx_draw`](../image.lm2#L59403):**
 
 ```lm2
 image\gpu\sokol\sdtx_draw()
@@ -2801,9 +2911,9 @@ image\gpu\sokol\sdtx_draw()
 SOKOL_DEBUGTEXT_API_DECL void sdtx_draw_layer ( int layer_id )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_draw_layer`](../image.lm2#L52909):**
+**Форма вызова [`sdtx_draw_layer`](../image.lm2#L57720):**
 
 ```lm2
 image\gpu\sokol\sdtx_draw_layer(input_layer_id)
@@ -2831,9 +2941,9 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_font ( int font_index )
 
 переключиться на другой шрифт
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_font`](../image.lm2#L52869):**
+**Форма вызова [`sdtx_font`](../image.lm2#L57680):**
 
 ```lm2
 image\gpu\sokol\sdtx_font(input_font_index)
@@ -2851,13 +2961,15 @@ image\gpu\sokol\sdtx_font(input_font_index)
 
 Без аргументов.
 
+**Тип результата LMX:** `sdtx_font_desc_t`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_c64 ( void )
 ```
 
-**Native result:** `sdtx_font_desc_t`.
+**Нативный результат:** `sdtx_font_desc_t`.
 
-**Форма вызова [`sdtx_font_c64`](../image.lm2#L54182):**
+**Форма вызова [`sdtx_font_c64`](../image.lm2#L59140):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_c64()
@@ -2877,13 +2989,15 @@ image\gpu\sokol\sdtx_font_c64()
 
 Без аргументов.
 
+**Тип результата LMX:** `sdtx_font_desc_t`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_cpc ( void )
 ```
 
-**Native result:** `sdtx_font_desc_t`.
+**Нативный результат:** `sdtx_font_desc_t`.
 
-**Форма вызова [`sdtx_font_cpc`](../image.lm2#L54187):**
+**Форма вызова [`sdtx_font_cpc`](../image.lm2#L59145):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_cpc()
@@ -2903,15 +3017,17 @@ image\gpu\sokol\sdtx_font_cpc()
 
 Без аргументов.
 
+**Тип результата LMX:** `sdtx_font_desc_t`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_kc853 ( void )
 ```
 
 встроенные данные шрифта (используйте для заполнения sdtx_desc.font[])
 
-**Native result:** `sdtx_font_desc_t`.
+**Нативный результат:** `sdtx_font_desc_t`.
 
-**Форма вызова [`sdtx_font_kc853`](../image.lm2#L54193):**
+**Форма вызова [`sdtx_font_kc853`](../image.lm2#L59151):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_kc853()
@@ -2929,13 +3045,15 @@ image\gpu\sokol\sdtx_font_kc853()
 
 Без аргументов.
 
+**Тип результата LMX:** `sdtx_font_desc_t`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_kc854 ( void )
 ```
 
-**Native result:** `sdtx_font_desc_t`.
+**Нативный результат:** `sdtx_font_desc_t`.
 
-**Форма вызова [`sdtx_font_kc854`](../image.lm2#L54198):**
+**Форма вызова [`sdtx_font_kc854`](../image.lm2#L59156):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_kc854()
@@ -2955,13 +3073,15 @@ image\gpu\sokol\sdtx_font_kc854()
 
 Без аргументов.
 
+**Тип результата LMX:** `sdtx_font_desc_t`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_oric ( void )
 ```
 
-**Native result:** `sdtx_font_desc_t`.
+**Нативный результат:** `sdtx_font_desc_t`.
 
-**Форма вызова [`sdtx_font_oric`](../image.lm2#L54203):**
+**Форма вызова [`sdtx_font_oric`](../image.lm2#L59161):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_oric()
@@ -2981,13 +3101,15 @@ image\gpu\sokol\sdtx_font_oric()
 
 Без аргументов.
 
+**Тип результата LMX:** `sdtx_font_desc_t`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_z1013 ( void )
 ```
 
-**Native result:** `sdtx_font_desc_t`.
+**Нативный результат:** `sdtx_font_desc_t`.
 
-**Форма вызова [`sdtx_font_z1013`](../image.lm2#L54208):**
+**Форма вызова [`sdtx_font_z1013`](../image.lm2#L59166):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_z1013()
@@ -3007,15 +3129,17 @@ image\gpu\sokol\sdtx_font_z1013()
 
 Без аргументов.
 
+**Тип результата LMX:** `sdtx_range`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_range sdtx_get_cleared_fmt_buffer ( void )
 ```
 
 Помощник по binding языка: получить внутренний buffer format printf
 
-**Native result:** `sdtx_range`.
+**Нативный результат:** `sdtx_range`.
 
-**Форма вызова [`sdtx_get_cleared_fmt_buffer`](../image.lm2#L54217):**
+**Форма вызова [`sdtx_get_cleared_fmt_buffer`](../image.lm2#L59175):**
 
 ```lm2
 image\gpu\sokol\sdtx_get_cleared_fmt_buffer()
@@ -3033,13 +3157,15 @@ image\gpu\sokol\sdtx_get_cleared_fmt_buffer()
 
 Без аргументов.
 
+**Тип результата LMX:** `sdtx_context`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_get_context ( void )
 ```
 
-**Native result:** `sdtx_context`.
+**Нативный результат:** `sdtx_context`.
 
-**Форма вызова [`sdtx_get_context`](../image.lm2#L54174):**
+**Форма вызова [`sdtx_get_context`](../image.lm2#L59132):**
 
 ```lm2
 image\gpu\sokol\sdtx_get_context()
@@ -3065,9 +3191,9 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_home ( void )
 
 function перемещения курсора (относительно начала координат в символьной сетке)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_home`](../image.lm2#L54564):**
+**Форма вызова [`sdtx_home`](../image.lm2#L59409):**
 
 ```lm2
 image\gpu\sokol\sdtx_home()
@@ -3093,9 +3219,9 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_layer ( int layer_id )
 
 переключить слой рендеринга
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_layer`](../image.lm2#L52915):**
+**Форма вызова [`sdtx_layer`](../image.lm2#L57726):**
 
 ```lm2
 image\gpu\sokol\sdtx_layer(input_layer_id)
@@ -3113,7 +3239,9 @@ image\gpu\sokol\sdtx_layer(input_layer_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sdtx_context_desc_t_2f5ab10f29` | — |
+| `desc` | `@const_sdtx_context_desc_t` | — |
+
+**Тип результата LMX:** `sdtx_context`.
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_make_context ( const sdtx_context_desc_t * desc )
@@ -3121,9 +3249,9 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_make_context ( const sdtx_context_des
 
 контекстные function
 
-**Native result:** `sdtx_context`.
+**Нативный результат:** `sdtx_context`.
 
-**Форма вызова [`sdtx_make_context`](../image.lm2#L50927):**
+**Форма вызова [`sdtx_make_context`](../image.lm2#L59666):**
 
 ```lm2
 image\gpu\sokol\sdtx_make_context(input_desc)
@@ -3148,9 +3276,9 @@ image\gpu\sokol\sdtx_make_context(input_desc)
 SOKOL_DEBUGTEXT_API_DECL void sdtx_move ( float dx , float dy )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_move`](../image.lm2#L52384):**
+**Форма вызова [`sdtx_move`](../image.lm2#L57195):**
 
 ```lm2
 image\gpu\sokol\sdtx_move(input_dx input_dy)
@@ -3176,9 +3304,9 @@ image\gpu\sokol\sdtx_move(input_dx input_dy)
 SOKOL_DEBUGTEXT_API_DECL void sdtx_move_x ( float dx )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_move_x`](../image.lm2#L52392):**
+**Форма вызова [`sdtx_move_x`](../image.lm2#L57203):**
 
 ```lm2
 image\gpu\sokol\sdtx_move_x(input_dx)
@@ -3204,9 +3332,9 @@ image\gpu\sokol\sdtx_move_x(input_dx)
 SOKOL_DEBUGTEXT_API_DECL void sdtx_move_y ( float dy )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_move_y`](../image.lm2#L52400):**
+**Форма вызова [`sdtx_move_y`](../image.lm2#L57211):**
 
 ```lm2
 image\gpu\sokol\sdtx_move_y(input_dy)
@@ -3235,9 +3363,9 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_origin ( float x , float y )
 
 установить новое начало координат в сетке символов
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_origin`](../image.lm2#L52595):**
+**Форма вызова [`sdtx_origin`](../image.lm2#L57406):**
 
 ```lm2
 image\gpu\sokol\sdtx_origin(input_x input_y)
@@ -3262,9 +3390,9 @@ image\gpu\sokol\sdtx_origin(input_x input_y)
 SOKOL_DEBUGTEXT_API_DECL void sdtx_pos ( float x , float y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_pos`](../image.lm2#L52601):**
+**Форма вызова [`sdtx_pos`](../image.lm2#L57412):**
 
 ```lm2
 image\gpu\sokol\sdtx_pos(input_x input_y)
@@ -3290,9 +3418,9 @@ image\gpu\sokol\sdtx_pos(input_x input_y)
 SOKOL_DEBUGTEXT_API_DECL void sdtx_pos_x ( float x )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_pos_x`](../image.lm2#L52584):**
+**Форма вызова [`sdtx_pos_x`](../image.lm2#L57395):**
 
 ```lm2
 image\gpu\sokol\sdtx_pos_x(input_x)
@@ -3318,9 +3446,9 @@ image\gpu\sokol\sdtx_pos_x(input_x)
 SOKOL_DEBUGTEXT_API_DECL void sdtx_pos_y ( float y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_pos_y`](../image.lm2#L52831):**
+**Форма вызова [`sdtx_pos_y`](../image.lm2#L57642):**
 
 ```lm2
 image\gpu\sokol\sdtx_pos_y(input_y)
@@ -3340,16 +3468,18 @@ image\gpu\sokol\sdtx_pos_y(input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL int sdtx_printf ( const char * fmt , ... ) SOKOL_DEBUGTEXT_PRINTF_ATTR
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `sdtx_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3373,9 +3503,9 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_putc ( char c )
 
 рендеринг текста
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_putc`](../image.lm2#L52350):**
+**Форма вызова [`sdtx_putc`](../image.lm2#L56603):**
 
 ```lm2
 image\gpu\sokol\sdtx_putc(input_c)
@@ -3393,16 +3523,16 @@ image\gpu\sokol\sdtx_putc(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `str` | `const_char_ptr` | — |
 | `len` | `int` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_putr ( const char * str , int len )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_putr`](../image.lm2#L52983):**
+**Форма вызова [`sdtx_putr`](../image.lm2#L57759):**
 
 ```lm2
 image\gpu\sokol\sdtx_putr(input_str input_len)
@@ -3422,15 +3552,15 @@ image\gpu\sokol\sdtx_putr(input_str input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `str` | `const_char_ptr` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_puts ( const char * str )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_puts`](../image.lm2#L50816):**
+**Форма вызова [`sdtx_puts`](../image.lm2#L56692):**
 
 ```lm2
 image\gpu\sokol\sdtx_puts(input_str)
@@ -3450,15 +3580,15 @@ image\gpu\sokol\sdtx_puts(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.sdtx_context` | — |
+| `ctx` | `sdtx_context` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_set_context ( sdtx_context ctx )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_set_context`](../image.lm2#L51367):**
+**Форма вызова [`sdtx_set_context`](../image.lm2#L60206):**
 
 ```lm2
 image\gpu\sokol\sdtx_set_context(input_ctx)
@@ -3478,7 +3608,7 @@ image\gpu\sokol\sdtx_set_context(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sdtx_desc_t_3fb37490ff` | — |
+| `desc` | `@const_sdtx_desc_t` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_setup ( const sdtx_desc_t * desc )
@@ -3486,9 +3616,9 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_setup ( const sdtx_desc_t * desc )
 
 инициализация/выключение
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_setup`](../image.lm2#L50937):**
+**Форма вызова [`sdtx_setup`](../image.lm2#L59676):**
 
 ```lm2
 image\gpu\sokol\sdtx_setup(input_desc)
@@ -3510,9 +3640,9 @@ image\gpu\sokol\sdtx_setup(input_desc)
 SOKOL_DEBUGTEXT_API_DECL void sdtx_shutdown ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sdtx_shutdown`](../image.lm2#L54569):**
+**Форма вызова [`sdtx_shutdown`](../image.lm2#L59414):**
 
 ```lm2
 image\gpu\sokol\sdtx_shutdown()
@@ -3532,16 +3662,18 @@ image\gpu\sokol\sdtx_shutdown()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
-| `args` | `c.va_list` | — |
+| `fmt` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL int sdtx_vprintf ( const char * fmt , va_list args )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sdtx_vprintf`](../image.lm2#L52972):**
+**Форма вызова [`sdtx_vprintf`](../image.lm2#L57794):**
 
 ```lm2
 image\gpu\sokol\sdtx_vprintf(input_fmt input_args)
@@ -3561,7 +3693,7 @@ image\gpu\sokol\sdtx_vprintf(input_fmt input_args)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
+| `fb` | `sfb_framebuffer` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_destroy_framebuffer ( sfb_framebuffer fb )
@@ -3569,9 +3701,9 @@ SOKOL_FRAMEBUFFER_API_DECL void sfb_destroy_framebuffer ( sfb_framebuffer fb )
 
 уничтожить object фреймбуфера
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sfb_destroy_framebuffer`](../image.lm2#L51407):**
+**Форма вызова [`sfb_destroy_framebuffer`](../image.lm2#L60276):**
 
 ```lm2
 image\gpu\sokol\sfb_destroy_framebuffer(input_fb)
@@ -3589,7 +3721,9 @@ image\gpu\sokol\sfb_destroy_framebuffer(input_fb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sfb_framebuffer_desc_77e2c1b326` | — |
+| `desc` | `@const_sfb_framebuffer_desc` | — |
+
+**Тип результата LMX:** `sfb_framebuffer`.
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer sfb_make_framebuffer ( const sfb_framebuffer_desc * desc )
@@ -3597,9 +3731,9 @@ SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer sfb_make_framebuffer ( const sfb_fram
 
 создать object фреймбуфера
 
-**Native result:** `sfb_framebuffer`.
+**Нативный результат:** `sfb_framebuffer`.
 
-**Форма вызова [`sfb_make_framebuffer`](../image.lm2#L50958):**
+**Форма вызова [`sfb_make_framebuffer`](../image.lm2#L59697):**
 
 ```lm2
 image\gpu\sokol\sfb_make_framebuffer(input_desc)
@@ -3617,7 +3751,9 @@ image\gpu\sokol\sfb_make_framebuffer(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
+| `fb` | `sfb_framebuffer` | — |
+
+**Тип результата LMX:** `sfb_framebuffer_desc`.
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer_desc sfb_query_framebuffer_desc ( sfb_framebuffer fb )
@@ -3625,9 +3761,9 @@ SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer_desc sfb_query_framebuffer_desc ( sfb
 
 запросить описание framebuffer с исправленными значениями по умолчанию
 
-**Native result:** `sfb_framebuffer_desc`.
+**Нативный результат:** `sfb_framebuffer_desc`.
 
-**Форма вызова [`sfb_query_framebuffer_desc`](../image.lm2#L51378):**
+**Форма вызова [`sfb_query_framebuffer_desc`](../image.lm2#L60247):**
 
 ```lm2
 image\gpu\sokol\sfb_query_framebuffer_desc(input_fb)
@@ -3645,7 +3781,9 @@ image\gpu\sokol\sfb_query_framebuffer_desc(input_fb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
+| `fb` | `sfb_framebuffer` | — |
+
+**Тип результата LMX:** `sfb_framebuffer_info`.
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer_info sfb_query_framebuffer_info ( sfb_framebuffer fb )
@@ -3653,9 +3791,9 @@ SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer_info sfb_query_framebuffer_info ( sfb
 
 запросить текущие свойства фреймбуфера
 
-**Native result:** `sfb_framebuffer_info`.
+**Нативный результат:** `sfb_framebuffer_info`.
 
-**Форма вызова [`sfb_query_framebuffer_info`](../image.lm2#L51388):**
+**Форма вызова [`sfb_query_framebuffer_info`](../image.lm2#L60257):**
 
 ```lm2
 image\gpu\sokol\sfb_query_framebuffer_info(input_fb)
@@ -3673,7 +3811,9 @@ image\gpu\sokol\sfb_query_framebuffer_info(input_fb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
+| `fb` | `sfb_framebuffer` | — |
+
+**Тип результата LMX:** `sfb_resource_state`.
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_resource_state sfb_query_framebuffer_state ( sfb_framebuffer fb )
@@ -3681,9 +3821,9 @@ SOKOL_FRAMEBUFFER_API_DECL sfb_resource_state sfb_query_framebuffer_state ( sfb_
 
 запрос состояния ресурса framebuffer (действителен или недействителен)
 
-**Native result:** `sfb_resource_state`.
+**Нативный результат:** `sfb_resource_state`.
 
-**Форма вызова [`sfb_query_framebuffer_state`](../image.lm2#L51398):**
+**Форма вызова [`sfb_query_framebuffer_state`](../image.lm2#L60267):**
 
 ```lm2
 image\gpu\sokol\sfb_query_framebuffer_state(input_fb)
@@ -3701,7 +3841,7 @@ image\gpu\sokol\sfb_query_framebuffer_state(input_fb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
+| `fb` | `sfb_framebuffer` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_render ( sfb_framebuffer fb )
@@ -3709,9 +3849,9 @@ SOKOL_FRAMEBUFFER_API_DECL void sfb_render ( sfb_framebuffer fb )
 
 рисовать содержимое фреймбуфера с помощью shader по умолчанию (должен вызываться внутри прохода рендеринга sokol-gfx)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sfb_render`](../image.lm2#L51413):**
+**Форма вызова [`sfb_render`](../image.lm2#L60282):**
 
 ```lm2
 image\gpu\sokol\sfb_render(input_fb)
@@ -3729,8 +3869,8 @@ image\gpu\sokol\sfb_render(input_fb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sfb_render_desc_2a58c74cb5` | — |
+| `fb` | `sfb_framebuffer` | — |
+| `desc` | `@const_sfb_render_desc` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_render_ex ( sfb_framebuffer fb , const sfb_render_desc * desc )
@@ -3738,9 +3878,9 @@ SOKOL_FRAMEBUFFER_API_DECL void sfb_render_ex ( sfb_framebuffer fb , const sfb_r
 
 отрисовать содержимое фреймбуфера с помощью внедренного shader (должен вызываться внутри прохода рендеринга sokol-gfx)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sfb_render_ex`](../image.lm2#L53225):**
+**Форма вызова [`sfb_render_ex`](../image.lm2#L58465):**
 
 ```lm2
 image\gpu\sokol\sfb_render_ex(input_fb input_desc)
@@ -3758,8 +3898,10 @@ image\gpu\sokol\sfb_render_ex(input_fb input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sfb_resize_desc_523bcd4d90` | — |
+| `fb` | `sfb_framebuffer` | — |
+| `desc` | `@const_sfb_resize_desc` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL bool sfb_resize ( sfb_framebuffer fb , const sfb_resize_desc * desc )
@@ -3767,9 +3909,9 @@ SOKOL_FRAMEBUFFER_API_DECL bool sfb_resize ( sfb_framebuffer fb , const sfb_resi
 
 изменить размер внутренних изображений (без операций, если изменение размера не требуется), вернуть true, когда изображения необходимо создать заново
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sfb_resize`](../image.lm2#L53238):**
+**Форма вызова [`sfb_resize`](../image.lm2#L58478):**
 
 ```lm2
 image\gpu\sokol\sfb_resize(input_fb input_desc)
@@ -3787,7 +3929,7 @@ image\gpu\sokol\sfb_resize(input_fb input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sfb_desc_d9908c4820` | — |
+| `desc` | `@const_sfb_desc` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_setup ( const sfb_desc * desc )
@@ -3795,9 +3937,9 @@ SOKOL_FRAMEBUFFER_API_DECL void sfb_setup ( const sfb_desc * desc )
 
 настройка сокол-фреймбуфера
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sfb_setup`](../image.lm2#L50947):**
+**Форма вызова [`sfb_setup`](../image.lm2#L59686):**
 
 ```lm2
 image\gpu\sokol\sfb_setup(input_desc)
@@ -3821,9 +3963,9 @@ SOKOL_FRAMEBUFFER_API_DECL void sfb_shutdown ( void )
 
 выключение sokol-framebuffer
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sfb_shutdown`](../image.lm2#L54575):**
+**Форма вызова [`sfb_shutdown`](../image.lm2#L59420):**
 
 ```lm2
 image\gpu\sokol\sfb_shutdown()
@@ -3841,8 +3983,8 @@ image\gpu\sokol\sfb_shutdown()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sfb_update_desc_db872bdb1b` | — |
+| `fb` | `sfb_framebuffer` | — |
+| `desc` | `@const_sfb_update_desc` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_update ( sfb_framebuffer fb , const sfb_update_desc * desc )
@@ -3850,9 +3992,9 @@ SOKOL_FRAMEBUFFER_API_DECL void sfb_update ( sfb_framebuffer fb , const sfb_upda
 
 обновить содержимое framebuffer и/или цветовой палитры (должен вызываться вне любого прохода sokol-gfx)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sfb_update`](../image.lm2#L53250):**
+**Форма вызова [`sfb_update`](../image.lm2#L58490):**
 
 ```lm2
 image\gpu\sokol\sfb_update(input_fb input_desc)
@@ -3870,8 +4012,8 @@ image\gpu\sokol\sfb_update(input_fb input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.sfetch_handle_t` | — |
-| `buffer` | `c.sfetch_range_t` | — |
+| `h` | `sfetch_handle_t` | — |
+| `buffer` | `sfetch_range_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void sfetch_bind_buffer ( sfetch_handle_t h , sfetch_range_t buffer )
@@ -3879,9 +4021,9 @@ SOKOL_FETCH_API_DECL void sfetch_bind_buffer ( sfetch_handle_t h , sfetch_range_
 
 привязать buffer данных к запросу (запрос в настоящее время не должен иметь привязки к buffer, должен вызываться из callback ответа
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sfetch_bind_buffer`](../image.lm2#L53263):**
+**Форма вызова [`sfetch_bind_buffer`](../image.lm2#L58503):**
 
 ```lm2
 image\gpu\sokol\sfetch_bind_buffer(input_h input_buffer)
@@ -3899,7 +4041,7 @@ image\gpu\sokol\sfetch_bind_buffer(input_h input_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.sfetch_handle_t` | — |
+| `h` | `sfetch_handle_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void sfetch_cancel ( sfetch_handle_t h )
@@ -3907,9 +4049,9 @@ SOKOL_FETCH_API_DECL void sfetch_cancel ( sfetch_handle_t h )
 
 отменить запрос, который находится в стадии выполнения (вызовет callback ответа с помощью .cancelled + .finished)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sfetch_cancel`](../image.lm2#L51444):**
+**Форма вызова [`sfetch_cancel`](../image.lm2#L60363):**
 
 ```lm2
 image\gpu\sokol\sfetch_cancel(input_h)
@@ -3927,7 +4069,7 @@ image\gpu\sokol\sfetch_cancel(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.sfetch_handle_t` | — |
+| `h` | `sfetch_handle_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void sfetch_continue ( sfetch_handle_t h )
@@ -3935,9 +4077,9 @@ SOKOL_FETCH_API_DECL void sfetch_continue ( sfetch_handle_t h )
 
 продолжить приостановленный запрос
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sfetch_continue`](../image.lm2#L51450):**
+**Форма вызова [`sfetch_continue`](../image.lm2#L60369):**
 
 ```lm2
 image\gpu\sokol\sfetch_continue(input_h)
@@ -3955,15 +4097,17 @@ image\gpu\sokol\sfetch_continue(input_h)
 
 Без аргументов.
 
+**Тип результата LMX:** `sfetch_desc_t`.
+
 ```c
 SOKOL_FETCH_API_DECL sfetch_desc_t sfetch_desc ( void )
 ```
 
 получить структуру desc, переданную в sfetch_setup()
 
-**Native result:** `sfetch_desc_t`.
+**Нативный результат:** `sfetch_desc_t`.
 
-**Форма вызова [`sfetch_desc`](../image.lm2#L54226):**
+**Форма вызова [`sfetch_desc`](../image.lm2#L59184):**
 
 ```lm2
 image\gpu\sokol\sfetch_desc()
@@ -3987,9 +4131,9 @@ SOKOL_FETCH_API_DECL void sfetch_dowork ( void )
 
 выполняет покадровую работу, перемещает запросы в thread IO и из них, а также вызывает callback ответов
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sfetch_dowork`](../image.lm2#L54581):**
+**Форма вызова [`sfetch_dowork`](../image.lm2#L59426):**
 
 ```lm2
 image\gpu\sokol\sfetch_dowork()
@@ -4007,7 +4151,9 @@ image\gpu\sokol\sfetch_dowork()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.sfetch_handle_t` | — |
+| `h` | `sfetch_handle_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 SOKOL_FETCH_API_DECL bool sfetch_handle_valid ( sfetch_handle_t h )
@@ -4015,9 +4161,9 @@ SOKOL_FETCH_API_DECL bool sfetch_handle_valid ( sfetch_handle_t h )
 
 вернуть true, если handle действителен *и* запрос активен
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sfetch_handle_valid`](../image.lm2#L51424):**
+**Форма вызова [`sfetch_handle_valid`](../image.lm2#L60343):**
 
 ```lm2
 image\gpu\sokol\sfetch_handle_valid(input_h)
@@ -4035,15 +4181,17 @@ image\gpu\sokol\sfetch_handle_valid(input_h)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SOKOL_FETCH_API_DECL int sfetch_max_path ( void )
 ```
 
 вернуть значение значения конфигурации реализации SFETCH_MAX_PATH
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sfetch_max_path`](../image.lm2#L54477):**
+**Форма вызова [`sfetch_max_path`](../image.lm2#L58975):**
 
 ```lm2
 image\gpu\sokol\sfetch_max_path()
@@ -4061,15 +4209,17 @@ image\gpu\sokol\sfetch_max_path()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SOKOL_FETCH_API_DECL int sfetch_max_userdata_bytes ( void )
 ```
 
 вернуть максимальный размер пользовательских данных в byte (SFETCH_MAX_USERDATA_UINT64 * sizeof(uint64_t))
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sfetch_max_userdata_bytes`](../image.lm2#L54483):**
+**Форма вызова [`sfetch_max_userdata_bytes`](../image.lm2#L58981):**
 
 ```lm2
 image\gpu\sokol\sfetch_max_userdata_bytes()
@@ -4087,7 +4237,7 @@ image\gpu\sokol\sfetch_max_userdata_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.sfetch_handle_t` | — |
+| `h` | `sfetch_handle_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void sfetch_pause ( sfetch_handle_t h )
@@ -4095,9 +4245,9 @@ SOKOL_FETCH_API_DECL void sfetch_pause ( sfetch_handle_t h )
 
 приостановить запрос (будет вызывать callback ответа каждый frame с .paused)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sfetch_pause`](../image.lm2#L51456):**
+**Форма вызова [`sfetch_pause`](../image.lm2#L60375):**
 
 ```lm2
 image\gpu\sokol\sfetch_pause(input_h)
@@ -4115,7 +4265,9 @@ image\gpu\sokol\sfetch_pause(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `request` | `c.lmx_graphics_sokol_readonly_sfetch_request_t_e9559b5bf5` | — |
+| `request` | `@const_sfetch_request_t` | — |
+
+**Тип результата LMX:** `sfetch_handle_t`.
 
 ```c
 SOKOL_FETCH_API_DECL sfetch_handle_t sfetch_send ( const sfetch_request_t * request )
@@ -4123,9 +4275,9 @@ SOKOL_FETCH_API_DECL sfetch_handle_t sfetch_send ( const sfetch_request_t * requ
 
 отправить запрос на выборку, получить handle для обратного запроса
 
-**Native result:** `sfetch_handle_t`.
+**Нативный результат:** `sfetch_handle_t`.
 
-**Форма вызова [`sfetch_send`](../image.lm2#L50979):**
+**Форма вызова [`sfetch_send`](../image.lm2#L59718):**
 
 ```lm2
 image\gpu\sokol\sfetch_send(input_request)
@@ -4143,7 +4295,7 @@ image\gpu\sokol\sfetch_send(input_request)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sfetch_desc_t_e8fa3794b7` | — |
+| `desc` | `@const_sfetch_desc_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void sfetch_setup ( const sfetch_desc_t * desc )
@@ -4151,9 +4303,9 @@ SOKOL_FETCH_API_DECL void sfetch_setup ( const sfetch_desc_t * desc )
 
 настройка sokol-fetch (может вызываться в нескольких thread)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sfetch_setup`](../image.lm2#L50968):**
+**Форма вызова [`sfetch_setup`](../image.lm2#L59707):**
 
 ```lm2
 image\gpu\sokol\sfetch_setup(input_desc)
@@ -4177,9 +4329,9 @@ SOKOL_FETCH_API_DECL void sfetch_shutdown ( void )
 
 отказаться от context sokol-fetch
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sfetch_shutdown`](../image.lm2#L54587):**
+**Форма вызова [`sfetch_shutdown`](../image.lm2#L59432):**
 
 ```lm2
 image\gpu\sokol\sfetch_shutdown()
@@ -4197,7 +4349,9 @@ image\gpu\sokol\sfetch_shutdown()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.sfetch_handle_t` | — |
+| `h` | `sfetch_handle_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 SOKOL_FETCH_API_DECL void * sfetch_unbind_buffer ( sfetch_handle_t h )
@@ -4205,9 +4359,9 @@ SOKOL_FETCH_API_DECL void * sfetch_unbind_buffer ( sfetch_handle_t h )
 
 очищает «binding buffer» запроса, возвращает pointer предыдущего buffer (может быть 0), должен вызываться из callback ответа
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`sfetch_unbind_buffer`](../image.lm2#L51435):**
+**Форма вызова [`sfetch_unbind_buffer`](../image.lm2#L60354):**
 
 ```lm2
 image\gpu\sokol\sfetch_unbind_buffer(input_h)
@@ -4225,15 +4379,17 @@ image\gpu\sokol\sfetch_unbind_buffer(input_h)
 
 Без аргументов.
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 SOKOL_FETCH_API_DECL bool sfetch_valid ( void )
 ```
 
 вернуть true, если sokol-fetch настроен
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sfetch_valid`](../image.lm2#L53962):**
+**Форма вызова [`sfetch_valid`](../image.lm2#L59049):**
 
 ```lm2
 image\gpu\sokol\sfetch_valid()
@@ -4251,15 +4407,17 @@ image\gpu\sokol\sfetch_valid()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `listener` | `c.sg_commit_listener` | — |
+| `listener` | `sg_commit_listener` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 SOKOL_GFX_API_DECL bool sg_add_commit_listener ( sg_commit_listener listener )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sg_add_commit_listener`](../image.lm2#L51584):**
+**Форма вызова [`sg_add_commit_listener`](../image.lm2#L60583):**
 
 ```lm2
 image\gpu\sokol\sg_add_commit_listener(input_listener)
@@ -4279,15 +4437,17 @@ image\gpu\sokol\sg_add_commit_listener(input_listener)
 
 Без аргументов.
 
+**Тип результата LMX:** `sg_buffer`.
+
 ```c
 SOKOL_GFX_API_DECL sg_buffer sg_alloc_buffer ( void )
 ```
 
 отдельное распределение и инициализация ресурсов (для асинхронной настройки)
 
-**Native result:** `sg_buffer`.
+**Нативный результат:** `sg_buffer`.
 
-**Форма вызова [`sg_alloc_buffer`](../image.lm2#L54250):**
+**Форма вызова [`sg_alloc_buffer`](../image.lm2#L59208):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_buffer()
@@ -4305,13 +4465,15 @@ image\gpu\sokol\sg_alloc_buffer()
 
 Без аргументов.
 
+**Тип результата LMX:** `sg_image`.
+
 ```c
 SOKOL_GFX_API_DECL sg_image sg_alloc_image ( void )
 ```
 
-**Native result:** `sg_image`.
+**Нативный результат:** `sg_image`.
 
-**Форма вызова [`sg_alloc_image`](../image.lm2#L54283):**
+**Форма вызова [`sg_alloc_image`](../image.lm2#L59241):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_image()
@@ -4331,13 +4493,15 @@ image\gpu\sokol\sg_alloc_image()
 
 Без аргументов.
 
+**Тип результата LMX:** `sg_pipeline`.
+
 ```c
 SOKOL_GFX_API_DECL sg_pipeline sg_alloc_pipeline ( void )
 ```
 
-**Native result:** `sg_pipeline`.
+**Нативный результат:** `sg_pipeline`.
 
-**Форма вызова [`sg_alloc_pipeline`](../image.lm2#L54307):**
+**Форма вызова [`sg_alloc_pipeline`](../image.lm2#L59265):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_pipeline()
@@ -4357,13 +4521,15 @@ image\gpu\sokol\sg_alloc_pipeline()
 
 Без аргументов.
 
+**Тип результата LMX:** `sg_sampler`.
+
 ```c
 SOKOL_GFX_API_DECL sg_sampler sg_alloc_sampler ( void )
 ```
 
-**Native result:** `sg_sampler`.
+**Нативный результат:** `sg_sampler`.
 
-**Форма вызова [`sg_alloc_sampler`](../image.lm2#L54315):**
+**Форма вызова [`sg_alloc_sampler`](../image.lm2#L59273):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_sampler()
@@ -4383,13 +4549,15 @@ image\gpu\sokol\sg_alloc_sampler()
 
 Без аргументов.
 
+**Тип результата LMX:** `sg_shader`.
+
 ```c
 SOKOL_GFX_API_DECL sg_shader sg_alloc_shader ( void )
 ```
 
-**Native result:** `sg_shader`.
+**Нативный результат:** `sg_shader`.
 
-**Форма вызова [`sg_alloc_shader`](../image.lm2#L54323):**
+**Форма вызова [`sg_alloc_shader`](../image.lm2#L59281):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_shader()
@@ -4409,13 +4577,15 @@ image\gpu\sokol\sg_alloc_shader()
 
 Без аргументов.
 
+**Тип результата LMX:** `sg_view`.
+
 ```c
 SOKOL_GFX_API_DECL sg_view sg_alloc_view ( void )
 ```
 
-**Native result:** `sg_view`.
+**Нативный результат:** `sg_view`.
 
-**Форма вызова [`sg_alloc_view`](../image.lm2#L54347):**
+**Форма вызова [`sg_alloc_view`](../image.lm2#L59305):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_view()
@@ -4435,15 +4605,15 @@ image\gpu\sokol\sg_alloc_view()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bindings` | `c.lmx_graphics_sokol_readonly_sg_bindings_a76120c609` | — |
+| `bindings` | `@const_sg_bindings` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_bindings ( const sg_bindings * bindings )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_apply_bindings`](../image.lm2#L50988):**
+**Форма вызова [`sg_apply_bindings`](../image.lm2#L59727):**
 
 ```lm2
 image\gpu\sokol\sg_apply_bindings(input_bindings)
@@ -4463,15 +4633,15 @@ image\gpu\sokol\sg_apply_bindings(input_bindings)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_pipeline ( sg_pipeline pip )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_apply_pipeline`](../image.lm2#L51807):**
+**Форма вызова [`sg_apply_pipeline`](../image.lm2#L61076):**
 
 ```lm2
 image\gpu\sokol\sg_apply_pipeline(input_pip)
@@ -4495,15 +4665,15 @@ image\gpu\sokol\sg_apply_pipeline(input_pip)
 | `y` | `int` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_scissor_rect ( int x , int y , int width , int height , bool origin_top_left )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_apply_scissor_rect`](../image.lm2#L53827):**
+**Форма вызова [`sg_apply_scissor_rect`](../image.lm2#L58132):**
 
 ```lm2
 image\gpu\sokol\sg_apply_scissor_rect(input_x input_y input_width input_height input_origin_top_left)
@@ -4527,15 +4697,15 @@ image\gpu\sokol\sg_apply_scissor_rect(input_x input_y input_width input_height i
 | `y` | `float` | — |
 | `width` | `float` | — |
 | `height` | `float` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_scissor_rectf ( float x , float y , float width , float height , bool origin_top_left )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_apply_scissor_rectf`](../image.lm2#L53609):**
+**Форма вызова [`sg_apply_scissor_rectf`](../image.lm2#L57903):**
 
 ```lm2
 image\gpu\sokol\sg_apply_scissor_rectf(input_x input_y input_width input_height input_origin_top_left)
@@ -4556,15 +4726,15 @@ image\gpu\sokol\sg_apply_scissor_rectf(input_x input_y input_width input_height 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ub_slot` | `int` | — |
-| `data` | `c.lmx_graphics_sokol_readonly_sg_range_43a32c6b6a` | — |
+| `data` | `@const_sg_range` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_uniforms ( int ub_slot , const sg_range * data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_apply_uniforms`](../image.lm2#L53770):**
+**Форма вызова [`sg_apply_uniforms`](../image.lm2#L58167):**
 
 ```lm2
 image\gpu\sokol\sg_apply_uniforms(input_ub_slot input_data)
@@ -4588,15 +4758,15 @@ image\gpu\sokol\sg_apply_uniforms(input_ub_slot input_data)
 | `y` | `int` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_viewport ( int x , int y , int width , int height , bool origin_top_left )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_apply_viewport`](../image.lm2#L53836):**
+**Форма вызова [`sg_apply_viewport`](../image.lm2#L58141):**
 
 ```lm2
 image\gpu\sokol\sg_apply_viewport(input_x input_y input_width input_height input_origin_top_left)
@@ -4620,15 +4790,15 @@ image\gpu\sokol\sg_apply_viewport(input_x input_y input_width input_height input
 | `y` | `float` | — |
 | `width` | `float` | — |
 | `height` | `float` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_viewportf ( float x , float y , float width , float height , bool origin_top_left )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_apply_viewportf`](../image.lm2#L53618):**
+**Форма вызова [`sg_apply_viewportf`](../image.lm2#L57912):**
 
 ```lm2
 image\gpu\sokol\sg_apply_viewportf(input_x input_y input_width input_height input_origin_top_left)
@@ -4648,7 +4818,7 @@ image\gpu\sokol\sg_apply_viewportf(input_x input_y input_width input_height inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pass` | `c.lmx_graphics_sokol_readonly_sg_pass_4e061e23ac` | — |
+| `pass` | `@const_sg_pass` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_begin_pass ( const sg_pass * pass )
@@ -4656,9 +4826,9 @@ SOKOL_GFX_API_DECL void sg_begin_pass ( const sg_pass * pass )
 
 function рендеринга и вычисления
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_begin_pass`](../image.lm2#L51075):**
+**Форма вызова [`sg_begin_pass`](../image.lm2#L59814):**
 
 ```lm2
 image\gpu\sokol\sg_begin_pass(input_pass)
@@ -4676,17 +4846,19 @@ image\gpu\sokol\sg_begin_pass(input_pass)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `color_a` | `c.lmx_graphics_sokol_readonly_sg_color_e4a829e9a2` | — |
-| `color_b` | `c.lmx_graphics_sokol_readonly_sg_color_e4a829e9a2` | — |
+| `color_a` | `@const_sg_color` | — |
+| `color_b` | `@const_sg_color` | — |
 | `amount` | `float` | — |
+
+**Тип результата LMX:** `sg_color`.
 
 ```c
 SOKOL_COLOR_API_DECL sg_color sg_color_lerp ( const sg_color * color_a , const sg_color * color_b , float amount )
 ```
 
-**Native result:** `sg_color`.
+**Нативный результат:** `sg_color`.
 
-**Форма вызова [`sg_color_lerp`](../image.lm2#L52997):**
+**Форма вызова [`sg_color_lerp`](../image.lm2#L58193):**
 
 ```lm2
 image\gpu\sokol\sg_color_lerp(input_color_a input_color_b input_amount)
@@ -4706,17 +4878,19 @@ image\gpu\sokol\sg_color_lerp(input_color_a input_color_b input_amount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `color_a` | `c.lmx_graphics_sokol_readonly_sg_color_e4a829e9a2` | — |
-| `color_b` | `c.lmx_graphics_sokol_readonly_sg_color_e4a829e9a2` | — |
+| `color_a` | `@const_sg_color` | — |
+| `color_b` | `@const_sg_color` | — |
 | `amount` | `float` | — |
+
+**Тип результата LMX:** `sg_color`.
 
 ```c
 SOKOL_COLOR_API_DECL sg_color sg_color_lerp_precise ( const sg_color * color_a , const sg_color * color_b , float amount )
 ```
 
-**Native result:** `sg_color`.
+**Нативный результат:** `sg_color`.
 
-**Форма вызова [`sg_color_lerp_precise`](../image.lm2#L53004):**
+**Форма вызова [`sg_color_lerp_precise`](../image.lm2#L58200):**
 
 ```lm2
 image\gpu\sokol\sg_color_lerp_precise(input_color_a input_color_b input_amount)
@@ -4736,16 +4910,18 @@ image\gpu\sokol\sg_color_lerp_precise(input_color_a input_color_b input_amount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `color` | `c.lmx_graphics_sokol_readonly_sg_color_e4a829e9a2` | — |
+| `color` | `@const_sg_color` | — |
 | `scale` | `float` | — |
+
+**Тип результата LMX:** `sg_color`.
 
 ```c
 SOKOL_COLOR_API_DECL sg_color sg_color_multiply ( const sg_color * color , float scale )
 ```
 
-**Native result:** `sg_color`.
+**Нативный результат:** `sg_color`.
 
-**Форма вызова [`sg_color_multiply`](../image.lm2#L53016):**
+**Форма вызова [`sg_color_multiply`](../image.lm2#L58179):**
 
 ```lm2
 image\gpu\sokol\sg_color_multiply(input_color input_scale)
@@ -4769,9 +4945,9 @@ image\gpu\sokol\sg_color_multiply(input_color input_scale)
 SOKOL_GFX_API_DECL void sg_commit ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_commit`](../image.lm2#L54592):**
+**Форма вызова [`sg_commit`](../image.lm2#L59437):**
 
 ```lm2
 image\gpu\sokol\sg_commit()
@@ -4791,15 +4967,15 @@ image\gpu\sokol\sg_commit()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_copy_buffer_to_buffer_desc_03b5706a16` | — |
+| `desc` | `@const_sg_copy_buffer_to_buffer_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_copy_buffer_to_buffer ( const sg_copy_buffer_to_buffer_desc * desc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_copy_buffer_to_buffer`](../image.lm2#L51018):**
+**Форма вызова [`sg_copy_buffer_to_buffer`](../image.lm2#L59757):**
 
 ```lm2
 image\gpu\sokol\sg_copy_buffer_to_buffer(input_desc)
@@ -4819,15 +4995,15 @@ image\gpu\sokol\sg_copy_buffer_to_buffer(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_copy_buffer_to_image_desc_38bf6dd1f5` | — |
+| `desc` | `@const_sg_copy_buffer_to_image_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_copy_buffer_to_image ( const sg_copy_buffer_to_image_desc * desc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_copy_buffer_to_image`](../image.lm2#L51027):**
+**Форма вызова [`sg_copy_buffer_to_image`](../image.lm2#L59766):**
 
 ```lm2
 image\gpu\sokol\sg_copy_buffer_to_image(input_desc)
@@ -4847,15 +5023,15 @@ image\gpu\sokol\sg_copy_buffer_to_image(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_copy_image_to_image_desc_b3dfb80650` | — |
+| `desc` | `@const_sg_copy_image_to_image_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_copy_image_to_image ( const sg_copy_image_to_image_desc * desc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_copy_image_to_image`](../image.lm2#L51036):**
+**Форма вызова [`sg_copy_image_to_image`](../image.lm2#L59775):**
 
 ```lm2
 image\gpu\sokol\sg_copy_image_to_image(input_desc)
@@ -4875,15 +5051,17 @@ image\gpu\sokol\sg_copy_image_to_image(input_desc)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_d3d11_device ( void )
 ```
 
 D3D11: вернуть ID3D11Device
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sg_d3d11_device`](../image.lm2#L54050):**
+**Форма вызова [`sg_d3d11_device`](../image.lm2#L58828):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_device()
@@ -4901,15 +5079,17 @@ image\gpu\sokol\sg_d3d11_device()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_d3d11_device_context ( void )
 ```
 
 D3D11: вернуть ID3D11DeviceContext
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sg_d3d11_device_context`](../image.lm2#L54056):**
+**Форма вызова [`sg_d3d11_device_context`](../image.lm2#L58834):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_device_context()
@@ -4927,7 +5107,9 @@ image\gpu\sokol\sg_d3d11_device_context()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**Тип результата LMX:** `sg_d3d11_buffer_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_buffer_info sg_d3d11_query_buffer_info ( sg_buffer buf )
@@ -4935,9 +5117,9 @@ SOKOL_GFX_API_DECL sg_d3d11_buffer_info sg_d3d11_query_buffer_info ( sg_buffer b
 
 D3D11: получить object ресурсов внутреннего buffer.
 
-**Native result:** `sg_d3d11_buffer_info`.
+**Нативный результат:** `sg_d3d11_buffer_info`.
 
-**Форма вызова [`sg_d3d11_query_buffer_info`](../image.lm2#L51496):**
+**Форма вызова [`sg_d3d11_query_buffer_info`](../image.lm2#L60445):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
@@ -4955,7 +5137,9 @@ image\gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**Тип результата LMX:** `sg_d3d11_image_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_image_info sg_d3d11_query_image_info ( sg_image img )
@@ -4963,9 +5147,9 @@ SOKOL_GFX_API_DECL sg_d3d11_image_info sg_d3d11_query_image_info ( sg_image img 
 
 D3D11: получить внутренние object ресурсов изображения.
 
-**Native result:** `sg_d3d11_image_info`.
+**Нативный результат:** `sg_d3d11_image_info`.
 
-**Форма вызова [`sg_d3d11_query_image_info`](../image.lm2#L51600):**
+**Форма вызова [`sg_d3d11_query_image_info`](../image.lm2#L60778):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_query_image_info(input_img)
@@ -4983,7 +5167,9 @@ image\gpu\sokol\sg_d3d11_query_image_info(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
+
+**Тип результата LMX:** `sg_d3d11_pipeline_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_pipeline_info sg_d3d11_query_pipeline_info ( sg_pipeline pip )
@@ -4991,9 +5177,9 @@ SOKOL_GFX_API_DECL sg_d3d11_pipeline_info sg_d3d11_query_pipeline_info ( sg_pipe
 
 D3D11: получить object ресурсов внутреннего конвейера.
 
-**Native result:** `sg_d3d11_pipeline_info`.
+**Нативный результат:** `sg_d3d11_pipeline_info`.
 
-**Форма вызова [`sg_d3d11_query_pipeline_info`](../image.lm2#L51752):**
+**Форма вызова [`sg_d3d11_query_pipeline_info`](../image.lm2#L61021):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
@@ -5011,7 +5197,9 @@ image\gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
+
+**Тип результата LMX:** `sg_d3d11_sampler_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_sampler_info sg_d3d11_query_sampler_info ( sg_sampler smp )
@@ -5019,9 +5207,9 @@ SOKOL_GFX_API_DECL sg_d3d11_sampler_info sg_d3d11_query_sampler_info ( sg_sample
 
 D3D11: получить внутренние object ресурсов сэмплера.
 
-**Native result:** `sg_d3d11_sampler_info`.
+**Нативный результат:** `sg_d3d11_sampler_info`.
 
-**Форма вызова [`sg_d3d11_query_sampler_info`](../image.lm2#L51848):**
+**Форма вызова [`sg_d3d11_query_sampler_info`](../image.lm2#L61177):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
@@ -5039,7 +5227,9 @@ image\gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
+
+**Тип результата LMX:** `sg_d3d11_shader_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_shader_info sg_d3d11_query_shader_info ( sg_shader shd )
@@ -5047,9 +5237,9 @@ SOKOL_GFX_API_DECL sg_d3d11_shader_info sg_d3d11_query_shader_info ( sg_shader s
 
 D3D11: получить внутренние object ресурсов shader.
 
-**Native result:** `sg_d3d11_shader_info`.
+**Нативный результат:** `sg_d3d11_shader_info`.
 
-**Форма вызова [`sg_d3d11_query_shader_info`](../image.lm2#L51939):**
+**Форма вызова [`sg_d3d11_query_shader_info`](../image.lm2#L61298):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_query_shader_info(input_shd)
@@ -5067,7 +5257,9 @@ image\gpu\sokol\sg_d3d11_query_shader_info(input_shd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**Тип результата LMX:** `sg_d3d11_view_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_view_info sg_d3d11_query_view_info ( sg_view view )
@@ -5075,9 +5267,9 @@ SOKOL_GFX_API_DECL sg_d3d11_view_info sg_d3d11_query_view_info ( sg_view view )
 
 D3D11: получить object ресурсов внутреннего представления.
 
-**Native result:** `sg_d3d11_view_info`.
+**Нативный результат:** `sg_d3d11_view_info`.
 
-**Форма вызова [`sg_d3d11_query_view_info`](../image.lm2#L52039):**
+**Форма вызова [`sg_d3d11_query_view_info`](../image.lm2#L61478):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_query_view_info(input_view)
@@ -5095,15 +5287,15 @@ image\gpu\sokol\sg_d3d11_query_view_info(input_view)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_buffer ( sg_buffer buf )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_dealloc_buffer`](../image.lm2#L51554):**
+**Форма вызова [`sg_dealloc_buffer`](../image.lm2#L60503):**
 
 ```lm2
 image\gpu\sokol\sg_dealloc_buffer(input_buf)
@@ -5123,15 +5315,15 @@ image\gpu\sokol\sg_dealloc_buffer(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_image ( sg_image img )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_dealloc_image`](../image.lm2#L51721):**
+**Форма вызова [`sg_dealloc_image`](../image.lm2#L60870):**
 
 ```lm2
 image\gpu\sokol\sg_dealloc_image(input_img)
@@ -5151,15 +5343,15 @@ image\gpu\sokol\sg_dealloc_image(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_pipeline ( sg_pipeline pip )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_dealloc_pipeline`](../image.lm2#L51812):**
+**Форма вызова [`sg_dealloc_pipeline`](../image.lm2#L61081):**
 
 ```lm2
 image\gpu\sokol\sg_dealloc_pipeline(input_pip)
@@ -5179,15 +5371,15 @@ image\gpu\sokol\sg_dealloc_pipeline(input_pip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_sampler ( sg_sampler smp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_dealloc_sampler`](../image.lm2#L51913):**
+**Форма вызова [`sg_dealloc_sampler`](../image.lm2#L61242):**
 
 ```lm2
 image\gpu\sokol\sg_dealloc_sampler(input_smp)
@@ -5207,15 +5399,15 @@ image\gpu\sokol\sg_dealloc_sampler(input_smp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_shader ( sg_shader shd )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_dealloc_shader`](../image.lm2#L52004):**
+**Форма вызова [`sg_dealloc_shader`](../image.lm2#L61363):**
 
 ```lm2
 image\gpu\sokol\sg_dealloc_shader(input_shd)
@@ -5235,15 +5427,15 @@ image\gpu\sokol\sg_dealloc_shader(input_shd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_view ( sg_view view )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_dealloc_view`](../image.lm2#L52112):**
+**Форма вызова [`sg_dealloc_view`](../image.lm2#L61551):**
 
 ```lm2
 image\gpu\sokol\sg_dealloc_view(input_view)
@@ -5263,15 +5455,15 @@ image\gpu\sokol\sg_dealloc_view(input_view)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_buffer ( sg_buffer buf )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_destroy_buffer`](../image.lm2#L51559):**
+**Форма вызова [`sg_destroy_buffer`](../image.lm2#L60508):**
 
 ```lm2
 image\gpu\sokol\sg_destroy_buffer(input_buf)
@@ -5291,15 +5483,15 @@ image\gpu\sokol\sg_destroy_buffer(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_image ( sg_image img )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_destroy_image`](../image.lm2#L51726):**
+**Форма вызова [`sg_destroy_image`](../image.lm2#L60875):**
 
 ```lm2
 image\gpu\sokol\sg_destroy_image(input_img)
@@ -5319,15 +5511,15 @@ image\gpu\sokol\sg_destroy_image(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_pipeline ( sg_pipeline pip )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_destroy_pipeline`](../image.lm2#L51817):**
+**Форма вызова [`sg_destroy_pipeline`](../image.lm2#L61086):**
 
 ```lm2
 image\gpu\sokol\sg_destroy_pipeline(input_pip)
@@ -5347,15 +5539,15 @@ image\gpu\sokol\sg_destroy_pipeline(input_pip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_sampler ( sg_sampler smp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_destroy_sampler`](../image.lm2#L51918):**
+**Форма вызова [`sg_destroy_sampler`](../image.lm2#L61247):**
 
 ```lm2
 image\gpu\sokol\sg_destroy_sampler(input_smp)
@@ -5375,15 +5567,15 @@ image\gpu\sokol\sg_destroy_sampler(input_smp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_shader ( sg_shader shd )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_destroy_shader`](../image.lm2#L52009):**
+**Форма вызова [`sg_destroy_shader`](../image.lm2#L61368):**
 
 ```lm2
 image\gpu\sokol\sg_destroy_shader(input_shd)
@@ -5403,15 +5595,15 @@ image\gpu\sokol\sg_destroy_shader(input_shd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_view ( sg_view view )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_destroy_view`](../image.lm2#L52117):**
+**Форма вызова [`sg_destroy_view`](../image.lm2#L61556):**
 
 ```lm2
 image\gpu\sokol\sg_destroy_view(input_view)
@@ -5435,9 +5627,9 @@ image\gpu\sokol\sg_destroy_view(input_view)
 SOKOL_GFX_API_DECL void sg_disable_stats ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_disable_stats`](../image.lm2#L54597):**
+**Форма вызова [`sg_disable_stats`](../image.lm2#L59442):**
 
 ```lm2
 image\gpu\sokol\sg_disable_stats()
@@ -5465,9 +5657,9 @@ image\gpu\sokol\sg_disable_stats()
 SOKOL_GFX_API_DECL void sg_dispatch ( int num_groups_x , int num_groups_y , int num_groups_z )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_dispatch`](../image.lm2#L52937):**
+**Форма вызова [`sg_dispatch`](../image.lm2#L57748):**
 
 ```lm2
 image\gpu\sokol\sg_dispatch(input_num_groups_x input_num_groups_y input_num_groups_z)
@@ -5487,16 +5679,16 @@ image\gpu\sokol\sg_dispatch(input_num_groups_x input_num_groups_y input_num_grou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
 | `offset` | `int` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dispatch_indirect ( sg_buffer buf , int offset )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_dispatch_indirect`](../image.lm2#L53285):**
+**Форма вызова [`sg_dispatch_indirect`](../image.lm2#L58514):**
 
 ```lm2
 image\gpu\sokol\sg_dispatch_indirect(input_buf input_offset)
@@ -5524,9 +5716,9 @@ image\gpu\sokol\sg_dispatch_indirect(input_buf input_offset)
 SOKOL_GFX_API_DECL void sg_draw ( int base_element , int num_elements , int num_instances )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_draw`](../image.lm2#L52860):**
+**Форма вызова [`sg_draw`](../image.lm2#L57671):**
 
 ```lm2
 image\gpu\sokol\sg_draw(input_base_element input_num_elements input_num_instances)
@@ -5556,9 +5748,9 @@ image\gpu\sokol\sg_draw(input_base_element input_num_elements input_num_instance
 SOKOL_GFX_API_DECL void sg_draw_ex ( int base_element , int num_elements , int num_instances , int base_vertex , int base_instance )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_draw_ex`](../image.lm2#L52848):**
+**Форма вызова [`sg_draw_ex`](../image.lm2#L57659):**
 
 ```lm2
 image\gpu\sokol\sg_draw_ex(input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
@@ -5578,16 +5770,16 @@ image\gpu\sokol\sg_draw_ex(input_base_element input_num_elements input_num_insta
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
 | `offset` | `int` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_draw_indirect ( sg_buffer buf , int offset )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_draw_indirect`](../image.lm2#L53291):**
+**Форма вызова [`sg_draw_indirect`](../image.lm2#L58520):**
 
 ```lm2
 image\gpu\sokol\sg_draw_indirect(input_buf input_offset)
@@ -5613,9 +5805,9 @@ SOKOL_GFX_API_DECL void sg_enable_stats ( void )
 
 фрейм и общая статистика
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_enable_stats`](../image.lm2#L54603):**
+**Форма вызова [`sg_enable_stats`](../image.lm2#L59448):**
 
 ```lm2
 image\gpu\sokol\sg_enable_stats()
@@ -5637,9 +5829,9 @@ image\gpu\sokol\sg_enable_stats()
 SOKOL_GFX_API_DECL void sg_end_pass ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_end_pass`](../image.lm2#L54608):**
+**Форма вызова [`sg_end_pass`](../image.lm2#L59453):**
 
 ```lm2
 image\gpu\sokol\sg_end_pass()
@@ -5659,15 +5851,15 @@ image\gpu\sokol\sg_end_pass()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_buffer ( sg_buffer buf )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_fail_buffer`](../image.lm2#L51564):**
+**Форма вызова [`sg_fail_buffer`](../image.lm2#L60513):**
 
 ```lm2
 image\gpu\sokol\sg_fail_buffer(input_buf)
@@ -5687,15 +5879,15 @@ image\gpu\sokol\sg_fail_buffer(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_image ( sg_image img )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_fail_image`](../image.lm2#L51731):**
+**Форма вызова [`sg_fail_image`](../image.lm2#L60880):**
 
 ```lm2
 image\gpu\sokol\sg_fail_image(input_img)
@@ -5715,15 +5907,15 @@ image\gpu\sokol\sg_fail_image(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_pipeline ( sg_pipeline pip )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_fail_pipeline`](../image.lm2#L51822):**
+**Форма вызова [`sg_fail_pipeline`](../image.lm2#L61091):**
 
 ```lm2
 image\gpu\sokol\sg_fail_pipeline(input_pip)
@@ -5743,15 +5935,15 @@ image\gpu\sokol\sg_fail_pipeline(input_pip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_sampler ( sg_sampler smp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_fail_sampler`](../image.lm2#L51923):**
+**Форма вызова [`sg_fail_sampler`](../image.lm2#L61252):**
 
 ```lm2
 image\gpu\sokol\sg_fail_sampler(input_smp)
@@ -5771,15 +5963,15 @@ image\gpu\sokol\sg_fail_sampler(input_smp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_shader ( sg_shader shd )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_fail_shader`](../image.lm2#L52014):**
+**Форма вызова [`sg_fail_shader`](../image.lm2#L61373):**
 
 ```lm2
 image\gpu\sokol\sg_fail_shader(input_shd)
@@ -5799,15 +5991,15 @@ image\gpu\sokol\sg_fail_shader(input_shd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_view ( sg_view view )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_fail_view`](../image.lm2#L52122):**
+**Форма вызова [`sg_fail_view`](../image.lm2#L61561):**
 
 ```lm2
 image\gpu\sokol\sg_fail_view(input_view)
@@ -5827,7 +6019,9 @@ image\gpu\sokol\sg_fail_view(input_view)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**Тип результата LMX:** `sg_gl_buffer_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_gl_buffer_info sg_gl_query_buffer_info ( sg_buffer buf )
@@ -5835,9 +6029,9 @@ SOKOL_GFX_API_DECL sg_gl_buffer_info sg_gl_query_buffer_info ( sg_buffer buf )
 
 GL: получить object ресурсов внутреннего buffer.
 
-**Native result:** `sg_gl_buffer_info`.
+**Нативный результат:** `sg_gl_buffer_info`.
 
-**Форма вызова [`sg_gl_query_buffer_info`](../image.lm2#L51506):**
+**Форма вызова [`sg_gl_query_buffer_info`](../image.lm2#L60455):**
 
 ```lm2
 image\gpu\sokol\sg_gl_query_buffer_info(input_buf)
@@ -5855,7 +6049,9 @@ image\gpu\sokol\sg_gl_query_buffer_info(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**Тип результата LMX:** `sg_gl_image_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_gl_image_info sg_gl_query_image_info ( sg_image img )
@@ -5863,9 +6059,9 @@ SOKOL_GFX_API_DECL sg_gl_image_info sg_gl_query_image_info ( sg_image img )
 
 GL: получить внутренние object ресурсов изображения.
 
-**Native result:** `sg_gl_image_info`.
+**Нативный результат:** `sg_gl_image_info`.
 
-**Форма вызова [`sg_gl_query_image_info`](../image.lm2#L51610):**
+**Форма вызова [`sg_gl_query_image_info`](../image.lm2#L60788):**
 
 ```lm2
 image\gpu\sokol\sg_gl_query_image_info(input_img)
@@ -5883,7 +6079,9 @@ image\gpu\sokol\sg_gl_query_image_info(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
+
+**Тип результата LMX:** `sg_gl_sampler_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_gl_sampler_info sg_gl_query_sampler_info ( sg_sampler smp )
@@ -5891,9 +6089,9 @@ SOKOL_GFX_API_DECL sg_gl_sampler_info sg_gl_query_sampler_info ( sg_sampler smp 
 
 GL: получить внутренние object ресурсов сэмплера.
 
-**Native result:** `sg_gl_sampler_info`.
+**Нативный результат:** `sg_gl_sampler_info`.
 
-**Форма вызова [`sg_gl_query_sampler_info`](../image.lm2#L51858):**
+**Форма вызова [`sg_gl_query_sampler_info`](../image.lm2#L61187):**
 
 ```lm2
 image\gpu\sokol\sg_gl_query_sampler_info(input_smp)
@@ -5911,7 +6109,9 @@ image\gpu\sokol\sg_gl_query_sampler_info(input_smp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
+
+**Тип результата LMX:** `sg_gl_shader_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_gl_shader_info sg_gl_query_shader_info ( sg_shader shd )
@@ -5919,9 +6119,9 @@ SOKOL_GFX_API_DECL sg_gl_shader_info sg_gl_query_shader_info ( sg_shader shd )
 
 GL: получить внутренние object ресурсов shader.
 
-**Native result:** `sg_gl_shader_info`.
+**Нативный результат:** `sg_gl_shader_info`.
 
-**Форма вызова [`sg_gl_query_shader_info`](../image.lm2#L51949):**
+**Форма вызова [`sg_gl_query_shader_info`](../image.lm2#L61308):**
 
 ```lm2
 image\gpu\sokol\sg_gl_query_shader_info(input_shd)
@@ -5939,7 +6139,9 @@ image\gpu\sokol\sg_gl_query_shader_info(input_shd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**Тип результата LMX:** `sg_gl_view_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_gl_view_info sg_gl_query_view_info ( sg_view view )
@@ -5947,9 +6149,9 @@ SOKOL_GFX_API_DECL sg_gl_view_info sg_gl_query_view_info ( sg_view view )
 
 GL: получить object ресурсов внутреннего представления.
 
-**Native result:** `sg_gl_view_info`.
+**Нативный результат:** `sg_gl_view_info`.
 
-**Форма вызова [`sg_gl_query_view_info`](../image.lm2#L52049):**
+**Форма вызова [`sg_gl_query_view_info`](../image.lm2#L61488):**
 
 ```lm2
 image\gpu\sokol\sg_gl_query_view_info(input_view)
@@ -5967,16 +6169,16 @@ image\gpu\sokol\sg_gl_query_view_info(input_view)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_buffer_desc_8be5eef126` | — |
+| `buf` | `sg_buffer` | — |
+| `desc` | `@const_sg_buffer_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_buffer ( sg_buffer buf , const sg_buffer_desc * desc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_init_buffer`](../image.lm2#L53274):**
+**Форма вызова [`sg_init_buffer`](../image.lm2#L58531):**
 
 ```lm2
 image\gpu\sokol\sg_init_buffer(input_buf input_desc)
@@ -5996,16 +6198,16 @@ image\gpu\sokol\sg_init_buffer(input_buf input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_image_desc_d8ed408193` | — |
+| `img` | `sg_image` | — |
+| `desc` | `@const_sg_image_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_image ( sg_image img , const sg_image_desc * desc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_init_image`](../image.lm2#L53302):**
+**Форма вызова [`sg_init_image`](../image.lm2#L58542):**
 
 ```lm2
 image\gpu\sokol\sg_init_image(input_img input_desc)
@@ -6025,16 +6227,16 @@ image\gpu\sokol\sg_init_image(input_img input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a` | — |
+| `pip` | `sg_pipeline` | — |
+| `desc` | `@const_sg_pipeline_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_pipeline ( sg_pipeline pip , const sg_pipeline_desc * desc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_init_pipeline`](../image.lm2#L53313):**
+**Форма вызова [`sg_init_pipeline`](../image.lm2#L58553):**
 
 ```lm2
 image\gpu\sokol\sg_init_pipeline(input_pip input_desc)
@@ -6054,16 +6256,16 @@ image\gpu\sokol\sg_init_pipeline(input_pip input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `smg` | `c.sg_sampler` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_sampler_desc_027b7f92a1` | — |
+| `smg` | `sg_sampler` | — |
+| `desc` | `@const_sg_sampler_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_sampler ( sg_sampler smg , const sg_sampler_desc * desc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_init_sampler`](../image.lm2#L53354):**
+**Форма вызова [`sg_init_sampler`](../image.lm2#L58594):**
 
 ```lm2
 image\gpu\sokol\sg_init_sampler(input_smg input_desc)
@@ -6083,16 +6285,16 @@ image\gpu\sokol\sg_init_sampler(input_smg input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_shader_desc_b2747ee88b` | — |
+| `shd` | `sg_shader` | — |
+| `desc` | `@const_sg_shader_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_shader ( sg_shader shd , const sg_shader_desc * desc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_init_shader`](../image.lm2#L53365):**
+**Форма вызова [`sg_init_shader`](../image.lm2#L58605):**
 
 ```lm2
 image\gpu\sokol\sg_init_shader(input_shd input_desc)
@@ -6112,16 +6314,16 @@ image\gpu\sokol\sg_init_shader(input_shd input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `c.sg_view` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_view_desc_3cd6845e22` | — |
+| `view` | `sg_view` | — |
+| `desc` | `@const_sg_view_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_view ( sg_view view , const sg_view_desc * desc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_init_view`](../image.lm2#L53376):**
+**Форма вызова [`sg_init_view`](../image.lm2#L58616):**
 
 ```lm2
 image\gpu\sokol\sg_init_view(input_view input_desc)
@@ -6141,15 +6343,17 @@ image\gpu\sokol\sg_init_view(input_view input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `trace_hooks` | `c.lmx_graphics_sokol_readonly_sg_trace_hooks_ba162c1bec` | — |
+| `trace_hooks` | `@const_sg_trace_hooks` | — |
+
+**Тип результата LMX:** `sg_trace_hooks`.
 
 ```c
 SOKOL_GFX_API_DECL sg_trace_hooks sg_install_trace_hooks ( const sg_trace_hooks * trace_hooks )
 ```
 
-**Native result:** `sg_trace_hooks`.
+**Нативный результат:** `sg_trace_hooks`.
 
-**Форма вызова [`sg_install_trace_hooks`](../image.lm2#L51152):**
+**Форма вызова [`sg_install_trace_hooks`](../image.lm2#L59891):**
 
 ```lm2
 image\gpu\sokol\sg_install_trace_hooks(input_trace_hooks)
@@ -6169,13 +6373,15 @@ image\gpu\sokol\sg_install_trace_hooks(input_trace_hooks)
 
 Без аргументов.
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 SOKOL_GFX_API_DECL bool sg_isvalid ( void )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sg_isvalid`](../image.lm2#L53967):**
+**Форма вызова [`sg_isvalid`](../image.lm2#L59054):**
 
 ```lm2
 image\gpu\sokol\sg_isvalid()
@@ -6195,7 +6401,9 @@ image\gpu\sokol\sg_isvalid()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_buffer_desc_8be5eef126` | — |
+| `desc` | `@const_sg_buffer_desc` | — |
+
+**Тип результата LMX:** `sg_buffer`.
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer sg_make_buffer ( const sg_buffer_desc * desc )
@@ -6203,9 +6411,9 @@ SOKOL_GFX_API_DECL sg_buffer sg_make_buffer ( const sg_buffer_desc * desc )
 
 создание и уничтожение ресурсов
 
-**Native result:** `sg_buffer`.
+**Нативный результат:** `sg_buffer`.
 
-**Форма вызова [`sg_make_buffer`](../image.lm2#L50999):**
+**Форма вызова [`sg_make_buffer`](../image.lm2#L59738):**
 
 ```lm2
 image\gpu\sokol\sg_make_buffer(input_desc)
@@ -6223,18 +6431,20 @@ image\gpu\sokol\sg_make_buffer(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
+
+**Тип результата LMX:** `sg_color`.
 
 ```c
 inline sg_color sg_make_color ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 ```
 
-**Native result:** `sg_color`.
+**Нативный результат:** `sg_color`.
 
-**Форма вызова [`sg_make_color`](../image.lm2#L52295):**
+**Форма вызова [`sg_make_color`](../image.lm2#L61914):**
 
 ```lm2
 image\gpu\sokol\sg_make_color(input_r input_g input_b input_a)
@@ -6254,15 +6464,17 @@ image\gpu\sokol\sg_make_color(input_r input_g input_b input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgba` | `c.uint32_t` | — |
+| `rgba` | `uint32_t` | — |
+
+**Тип результата LMX:** `sg_color`.
 
 ```c
 SOKOL_COLOR_API_DECL sg_color sg_make_color_1i ( uint32_t rgba )
 ```
 
-**Native result:** `sg_color`.
+**Нативный результат:** `sg_color`.
 
-**Форма вызова [`sg_make_color_1i`](../image.lm2#L52179):**
+**Форма вызова [`sg_make_color_1i`](../image.lm2#L61798):**
 
 ```lm2
 image\gpu\sokol\sg_make_color_1i(input_rgba)
@@ -6282,18 +6494,20 @@ image\gpu\sokol\sg_make_color_1i(input_rgba)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
+
+**Тип результата LMX:** `sg_color`.
 
 ```c
 SOKOL_COLOR_API_DECL sg_color sg_make_color_4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 ```
 
-**Native result:** `sg_color`.
+**Нативный результат:** `sg_color`.
 
-**Форма вызова [`sg_make_color_4b`](../image.lm2#L52303):**
+**Форма вызова [`sg_make_color_4b`](../image.lm2#L61922):**
 
 ```lm2
 image\gpu\sokol\sg_make_color_4b(input_r input_g input_b input_a)
@@ -6313,15 +6527,17 @@ image\gpu\sokol\sg_make_color_4b(input_r input_g input_b input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_image_desc_d8ed408193` | — |
+| `desc` | `@const_sg_image_desc` | — |
+
+**Тип результата LMX:** `sg_image`.
 
 ```c
 SOKOL_GFX_API_DECL sg_image sg_make_image ( const sg_image_desc * desc )
 ```
 
-**Native result:** `sg_image`.
+**Нативный результат:** `sg_image`.
 
-**Форма вызова [`sg_make_image`](../image.lm2#L51056):**
+**Форма вызова [`sg_make_image`](../image.lm2#L59795):**
 
 ```lm2
 image\gpu\sokol\sg_make_image(input_desc)
@@ -6341,15 +6557,17 @@ image\gpu\sokol\sg_make_image(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a` | — |
+| `desc` | `@const_sg_pipeline_desc` | — |
+
+**Тип результата LMX:** `sg_pipeline`.
 
 ```c
 SOKOL_GFX_API_DECL sg_pipeline sg_make_pipeline ( const sg_pipeline_desc * desc )
 ```
 
-**Native result:** `sg_pipeline`.
+**Нативный результат:** `sg_pipeline`.
 
-**Форма вызова [`sg_make_pipeline`](../image.lm2#L51085):**
+**Форма вызова [`sg_make_pipeline`](../image.lm2#L59824):**
 
 ```lm2
 image\gpu\sokol\sg_make_pipeline(input_desc)
@@ -6369,15 +6587,17 @@ image\gpu\sokol\sg_make_pipeline(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_sampler_desc_027b7f92a1` | — |
+| `desc` | `@const_sg_sampler_desc` | — |
+
+**Тип результата LMX:** `sg_sampler`.
 
 ```c
 SOKOL_GFX_API_DECL sg_sampler sg_make_sampler ( const sg_sampler_desc * desc )
 ```
 
-**Native result:** `sg_sampler`.
+**Нативный результат:** `sg_sampler`.
 
-**Форма вызова [`sg_make_sampler`](../image.lm2#L51114):**
+**Форма вызова [`sg_make_sampler`](../image.lm2#L59853):**
 
 ```lm2
 image\gpu\sokol\sg_make_sampler(input_desc)
@@ -6397,15 +6617,17 @@ image\gpu\sokol\sg_make_sampler(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_shader_desc_b2747ee88b` | — |
+| `desc` | `@const_sg_shader_desc` | — |
+
+**Тип результата LMX:** `sg_shader`.
 
 ```c
 SOKOL_GFX_API_DECL sg_shader sg_make_shader ( const sg_shader_desc * desc )
 ```
 
-**Native result:** `sg_shader`.
+**Нативный результат:** `sg_shader`.
 
-**Форма вызова [`sg_make_shader`](../image.lm2#L51133):**
+**Форма вызова [`sg_make_shader`](../image.lm2#L59872):**
 
 ```lm2
 image\gpu\sokol\sg_make_shader(input_desc)
@@ -6425,15 +6647,17 @@ image\gpu\sokol\sg_make_shader(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_view_desc_3cd6845e22` | — |
+| `desc` | `@const_sg_view_desc` | — |
+
+**Тип результата LMX:** `sg_view`.
 
 ```c
 SOKOL_GFX_API_DECL sg_view sg_make_view ( const sg_view_desc * desc )
 ```
 
-**Native result:** `sg_view`.
+**Нативный результат:** `sg_view`.
 
-**Форма вызова [`sg_make_view`](../image.lm2#L51162):**
+**Форма вызова [`sg_make_view`](../image.lm2#L59901):**
 
 ```lm2
 image\gpu\sokol\sg_make_view(input_desc)
@@ -6453,15 +6677,17 @@ image\gpu\sokol\sg_make_view(input_desc)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_command_queue ( void )
 ```
 
 Металл: вернуть __bridge, преобразованный MTLCommandQueue
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sg_mtl_command_queue`](../image.lm2#L54062):**
+**Форма вызова [`sg_mtl_command_queue`](../image.lm2#L58840):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_command_queue()
@@ -6479,15 +6705,17 @@ image\gpu\sokol\sg_mtl_command_queue()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_compute_command_encoder ( void )
 ```
 
 Metal: возвращает MTLComputeCommandEncoder, преобразованный в __bridge, при выполнении внутри прохода вычислений (в противном случае — ноль).
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sg_mtl_compute_command_encoder`](../image.lm2#L54068):**
+**Форма вызова [`sg_mtl_compute_command_encoder`](../image.lm2#L58846):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_compute_command_encoder()
@@ -6505,15 +6733,17 @@ image\gpu\sokol\sg_mtl_compute_command_encoder()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_device ( void )
 ```
 
 Металл: возврат __bridge, отлитый MTLDevice
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sg_mtl_device`](../image.lm2#L54074):**
+**Форма вызова [`sg_mtl_device`](../image.lm2#L58852):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_device()
@@ -6531,7 +6761,9 @@ image\gpu\sokol\sg_mtl_device()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**Тип результата LMX:** `sg_mtl_buffer_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_mtl_buffer_info sg_mtl_query_buffer_info ( sg_buffer buf )
@@ -6539,9 +6771,9 @@ SOKOL_GFX_API_DECL sg_mtl_buffer_info sg_mtl_query_buffer_info ( sg_buffer buf )
 
 Metal: получить внутренние object ресурсов buffer, созданные с помощью __bridge.
 
-**Native result:** `sg_mtl_buffer_info`.
+**Нативный результат:** `sg_mtl_buffer_info`.
 
-**Форма вызова [`sg_mtl_query_buffer_info`](../image.lm2#L51516):**
+**Форма вызова [`sg_mtl_query_buffer_info`](../image.lm2#L60465):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_query_buffer_info(input_buf)
@@ -6559,7 +6791,9 @@ image\gpu\sokol\sg_mtl_query_buffer_info(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**Тип результата LMX:** `sg_mtl_image_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_mtl_image_info sg_mtl_query_image_info ( sg_image img )
@@ -6567,9 +6801,9 @@ SOKOL_GFX_API_DECL sg_mtl_image_info sg_mtl_query_image_info ( sg_image img )
 
 Металл: получить внутренние object ресурсов изображения, преобразованные в __bridge.
 
-**Native result:** `sg_mtl_image_info`.
+**Нативный результат:** `sg_mtl_image_info`.
 
-**Форма вызова [`sg_mtl_query_image_info`](../image.lm2#L51656):**
+**Форма вызова [`sg_mtl_query_image_info`](../image.lm2#L60834):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_query_image_info(input_img)
@@ -6587,7 +6821,9 @@ image\gpu\sokol\sg_mtl_query_image_info(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
+
+**Тип результата LMX:** `sg_mtl_pipeline_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_mtl_pipeline_info sg_mtl_query_pipeline_info ( sg_pipeline pip )
@@ -6595,9 +6831,9 @@ SOKOL_GFX_API_DECL sg_mtl_pipeline_info sg_mtl_query_pipeline_info ( sg_pipeline
 
 Металл: получите внутренние object ресурсов трубопровода, отлитые из __bridge.
 
-**Native result:** `sg_mtl_pipeline_info`.
+**Нативный результат:** `sg_mtl_pipeline_info`.
 
-**Форма вызова [`sg_mtl_query_pipeline_info`](../image.lm2#L51762):**
+**Форма вызова [`sg_mtl_query_pipeline_info`](../image.lm2#L61031):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
@@ -6615,7 +6851,9 @@ image\gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
+
+**Тип результата LMX:** `sg_mtl_sampler_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_mtl_sampler_info sg_mtl_query_sampler_info ( sg_sampler smp )
@@ -6623,9 +6861,9 @@ SOKOL_GFX_API_DECL sg_mtl_sampler_info sg_mtl_query_sampler_info ( sg_sampler sm
 
 Металл: получите внутренние object ресурсов сэмплера, созданные с помощью __bridge.
 
-**Native result:** `sg_mtl_sampler_info`.
+**Нативный результат:** `sg_mtl_sampler_info`.
 
-**Форма вызова [`sg_mtl_query_sampler_info`](../image.lm2#L51868):**
+**Форма вызова [`sg_mtl_query_sampler_info`](../image.lm2#L61197):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_query_sampler_info(input_smp)
@@ -6643,7 +6881,9 @@ image\gpu\sokol\sg_mtl_query_sampler_info(input_smp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
+
+**Тип результата LMX:** `sg_mtl_shader_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_mtl_shader_info sg_mtl_query_shader_info ( sg_shader shd )
@@ -6651,9 +6891,9 @@ SOKOL_GFX_API_DECL sg_mtl_shader_info sg_mtl_query_shader_info ( sg_shader shd )
 
 Металл: получите внутренние object ресурсов shader, созданные с помощью __bridge.
 
-**Native result:** `sg_mtl_shader_info`.
+**Нативный результат:** `sg_mtl_shader_info`.
 
-**Форма вызова [`sg_mtl_query_shader_info`](../image.lm2#L51959):**
+**Форма вызова [`sg_mtl_query_shader_info`](../image.lm2#L61318):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_query_shader_info(input_shd)
@@ -6671,15 +6911,17 @@ image\gpu\sokol\sg_mtl_query_shader_info(input_shd)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_render_command_encoder ( void )
 ```
 
 Metal: возвращает преобразованный __bridge MTLRenderCommandEncoder при внутреннем проходе рендеринга (в противном случае — ноль)
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sg_mtl_render_command_encoder`](../image.lm2#L54080):**
+**Форма вызова [`sg_mtl_render_command_encoder`](../image.lm2#L58858):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_render_command_encoder()
@@ -6701,9 +6943,9 @@ image\gpu\sokol\sg_mtl_render_command_encoder()
 SOKOL_GFX_API_DECL void sg_pop_debug_group ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_pop_debug_group`](../image.lm2#L54613):**
+**Форма вызова [`sg_pop_debug_group`](../image.lm2#L59458):**
 
 ```lm2
 image\gpu\sokol\sg_pop_debug_group()
@@ -6723,15 +6965,15 @@ image\gpu\sokol\sg_pop_debug_group()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `name` | `const_char_ptr` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_push_debug_group ( const char * name )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_push_debug_group`](../image.lm2#L50796):**
+**Форма вызова [`sg_push_debug_group`](../image.lm2#L56672):**
 
 ```lm2
 image\gpu\sokol\sg_push_debug_group(input_name)
@@ -6751,13 +6993,15 @@ image\gpu\sokol\sg_push_debug_group(input_name)
 
 Без аргументов.
 
+**Тип результата LMX:** `sg_backend`.
+
 ```c
 SOKOL_GFX_API_DECL sg_backend sg_query_backend ( void )
 ```
 
-**Native result:** `sg_backend`.
+**Нативный результат:** `sg_backend`.
 
-**Форма вызова [`sg_query_backend`](../image.lm2#L54241):**
+**Форма вызова [`sg_query_backend`](../image.lm2#L59199):**
 
 ```lm2
 image\gpu\sokol\sg_query_backend()
@@ -6777,7 +7021,9 @@ image\gpu\sokol\sg_query_backend()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_buffer_desc_8be5eef126` | — |
+| `desc` | `@const_sg_buffer_desc` | — |
+
+**Тип результата LMX:** `sg_buffer_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer_desc sg_query_buffer_defaults ( const sg_buffer_desc * desc )
@@ -6785,9 +7031,9 @@ SOKOL_GFX_API_DECL sg_buffer_desc sg_query_buffer_defaults ( const sg_buffer_des
 
 получить структуру описания создания ресурса с заменой их значений по умолчанию
 
-**Native result:** `sg_buffer_desc`.
+**Нативный результат:** `sg_buffer_desc`.
 
-**Форма вызова [`sg_query_buffer_defaults`](../image.lm2#L51009):**
+**Форма вызова [`sg_query_buffer_defaults`](../image.lm2#L59748):**
 
 ```lm2
 image\gpu\sokol\sg_query_buffer_defaults(input_desc)
@@ -6805,7 +7051,9 @@ image\gpu\sokol\sg_query_buffer_defaults(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**Тип результата LMX:** `sg_buffer_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer_desc sg_query_buffer_desc ( sg_buffer buf )
@@ -6813,9 +7061,9 @@ SOKOL_GFX_API_DECL sg_buffer_desc sg_query_buffer_desc ( sg_buffer buf )
 
 получить структуры desc, соответствующие конкретному ресурсу (обратите внимание, что не все атрибуты создания могут быть предоставлены)
 
-**Native result:** `sg_buffer_desc`.
+**Нативный результат:** `sg_buffer_desc`.
 
-**Форма вызова [`sg_query_buffer_desc`](../image.lm2#L51467):**
+**Форма вызова [`sg_query_buffer_desc`](../image.lm2#L60416):**
 
 ```lm2
 image\gpu\sokol\sg_query_buffer_desc(input_buf)
@@ -6833,7 +7081,9 @@ image\gpu\sokol\sg_query_buffer_desc(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**Тип результата LMX:** `sg_buffer_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer_info sg_query_buffer_info ( sg_buffer buf )
@@ -6841,9 +7091,9 @@ SOKOL_GFX_API_DECL sg_buffer_info sg_query_buffer_info ( sg_buffer buf )
 
 получить информацию времени выполнения о ресурсе
 
-**Native result:** `sg_buffer_info`.
+**Нативный результат:** `sg_buffer_info`.
 
-**Форма вызова [`sg_query_buffer_info`](../image.lm2#L51477):**
+**Форма вызова [`sg_query_buffer_info`](../image.lm2#L60426):**
 
 ```lm2
 image\gpu\sokol\sg_query_buffer_info(input_buf)
@@ -6861,7 +7111,9 @@ image\gpu\sokol\sg_query_buffer_info(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 SOKOL_GFX_API_DECL size_t sg_query_buffer_size ( sg_buffer buf )
@@ -6869,9 +7121,9 @@ SOKOL_GFX_API_DECL size_t sg_query_buffer_size ( sg_buffer buf )
 
 различные function запроса
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`sg_query_buffer_size`](../image.lm2#L51546):**
+**Форма вызова [`sg_query_buffer_size`](../image.lm2#L60495):**
 
 ```lm2
 image\gpu\sokol\sg_query_buffer_size(input_buf)
@@ -6889,7 +7141,9 @@ image\gpu\sokol\sg_query_buffer_size(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**Тип результата LMX:** `sg_resource_state`.
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_buffer_state ( sg_buffer buf )
@@ -6897,9 +7151,9 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_buffer_state ( sg_buffer buf )
 
 получить текущее состояние ресурса (INITIAL, ALLOC, VALID, FAILED, INVALID)
 
-**Native result:** `sg_resource_state`.
+**Нативный результат:** `sg_resource_state`.
 
-**Форма вызова [`sg_query_buffer_state`](../image.lm2#L51526):**
+**Форма вызова [`sg_query_buffer_state`](../image.lm2#L60475):**
 
 ```lm2
 image\gpu\sokol\sg_query_buffer_state(input_buf)
@@ -6917,15 +7171,17 @@ image\gpu\sokol\sg_query_buffer_state(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**Тип результата LMX:** `sg_buffer_usage`.
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer_usage sg_query_buffer_usage ( sg_buffer buf )
 ```
 
-**Native result:** `sg_buffer_usage`.
+**Нативный результат:** `sg_buffer_usage`.
 
-**Форма вызова [`sg_query_buffer_usage`](../image.lm2#L51486):**
+**Форма вызова [`sg_query_buffer_usage`](../image.lm2#L60435):**
 
 ```lm2
 image\gpu\sokol\sg_query_buffer_usage(input_buf)
@@ -6945,15 +7201,17 @@ image\gpu\sokol\sg_query_buffer_usage(input_buf)
 
 Без аргументов.
 
+**Тип результата LMX:** `sg_desc`.
+
 ```c
 SOKOL_GFX_API_DECL sg_desc sg_query_desc ( void )
 ```
 
 получение информации
 
-**Native result:** `sg_desc`.
+**Нативный результат:** `sg_desc`.
 
-**Форма вызова [`sg_query_desc`](../image.lm2#L54259):**
+**Форма вызова [`sg_query_desc`](../image.lm2#L59217):**
 
 ```lm2
 image\gpu\sokol\sg_query_desc()
@@ -6971,13 +7229,15 @@ image\gpu\sokol\sg_query_desc()
 
 Без аргументов.
 
+**Тип результата LMX:** `sg_features`.
+
 ```c
 SOKOL_GFX_API_DECL sg_features sg_query_features ( void )
 ```
 
-**Native result:** `sg_features`.
+**Нативный результат:** `sg_features`.
 
-**Форма вызова [`sg_query_features`](../image.lm2#L54275):**
+**Форма вызова [`sg_query_features`](../image.lm2#L59233):**
 
 ```lm2
 image\gpu\sokol\sg_query_features()
@@ -6997,15 +7257,17 @@ image\gpu\sokol\sg_query_features()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_image_desc_d8ed408193` | — |
+| `desc` | `@const_sg_image_desc` | — |
+
+**Тип результата LMX:** `sg_image_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_image_desc sg_query_image_defaults ( const sg_image_desc * desc )
 ```
 
-**Native result:** `sg_image_desc`.
+**Нативный результат:** `sg_image_desc`.
 
-**Форма вызова [`sg_query_image_defaults`](../image.lm2#L51065):**
+**Форма вызова [`sg_query_image_defaults`](../image.lm2#L59804):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_defaults(input_desc)
@@ -7025,15 +7287,17 @@ image\gpu\sokol\sg_query_image_defaults(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**Тип результата LMX:** `sg_image_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_image_desc sg_query_image_desc ( sg_image img )
 ```
 
-**Native result:** `sg_image_desc`.
+**Нативный результат:** `sg_image_desc`.
 
-**Форма вызова [`sg_query_image_desc`](../image.lm2#L51619):**
+**Форма вызова [`sg_query_image_desc`](../image.lm2#L60797):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_desc(input_img)
@@ -7053,15 +7317,17 @@ image\gpu\sokol\sg_query_image_desc(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_image_height ( sg_image img )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sg_query_image_height`](../image.lm2#L51693):**
+**Форма вызова [`sg_query_image_height`](../image.lm2#L60748):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_height(input_img)
@@ -7081,15 +7347,17 @@ image\gpu\sokol\sg_query_image_height(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**Тип результата LMX:** `sg_image_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_image_info sg_query_image_info ( sg_image img )
 ```
 
-**Native result:** `sg_image_info`.
+**Нативный результат:** `sg_image_info`.
 
-**Форма вызова [`sg_query_image_info`](../image.lm2#L51628):**
+**Форма вызова [`sg_query_image_info`](../image.lm2#L60806):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_info(input_img)
@@ -7109,15 +7377,17 @@ image\gpu\sokol\sg_query_image_info(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_image_num_mipmaps ( sg_image img )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sg_query_image_num_mipmaps`](../image.lm2#L51698):**
+**Форма вызова [`sg_query_image_num_mipmaps`](../image.lm2#L60753):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_num_mipmaps(input_img)
@@ -7137,15 +7407,17 @@ image\gpu\sokol\sg_query_image_num_mipmaps(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_image_num_slices ( sg_image img )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sg_query_image_num_slices`](../image.lm2#L51703):**
+**Форма вызова [`sg_query_image_num_slices`](../image.lm2#L60758):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_num_slices(input_img)
@@ -7165,15 +7437,17 @@ image\gpu\sokol\sg_query_image_num_slices(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**Тип результата LMX:** `sg_pixel_format`.
 
 ```c
 SOKOL_GFX_API_DECL sg_pixel_format sg_query_image_pixelformat ( sg_image img )
 ```
 
-**Native result:** `sg_pixel_format`.
+**Нативный результат:** `sg_pixel_format`.
 
-**Форма вызова [`sg_query_image_pixelformat`](../image.lm2#L51665):**
+**Форма вызова [`sg_query_image_pixelformat`](../image.lm2#L60843):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_pixelformat(input_img)
@@ -7193,15 +7467,17 @@ image\gpu\sokol\sg_query_image_pixelformat(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_image_sample_count ( sg_image img )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sg_query_image_sample_count`](../image.lm2#L51708):**
+**Форма вызова [`sg_query_image_sample_count`](../image.lm2#L60763):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_sample_count(input_img)
@@ -7221,15 +7497,17 @@ image\gpu\sokol\sg_query_image_sample_count(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**Тип результата LMX:** `sg_resource_state`.
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_image_state ( sg_image img )
 ```
 
-**Native result:** `sg_resource_state`.
+**Нативный результат:** `sg_resource_state`.
 
-**Форма вызова [`sg_query_image_state`](../image.lm2#L51674):**
+**Форма вызова [`sg_query_image_state`](../image.lm2#L60852):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_state(input_img)
@@ -7249,15 +7527,17 @@ image\gpu\sokol\sg_query_image_state(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**Тип результата LMX:** `sg_image_type`.
 
 ```c
 SOKOL_GFX_API_DECL sg_image_type sg_query_image_type ( sg_image img )
 ```
 
-**Native result:** `sg_image_type`.
+**Нативный результат:** `sg_image_type`.
 
-**Форма вызова [`sg_query_image_type`](../image.lm2#L51637):**
+**Форма вызова [`sg_query_image_type`](../image.lm2#L60815):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_type(input_img)
@@ -7277,15 +7557,17 @@ image\gpu\sokol\sg_query_image_type(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**Тип результата LMX:** `sg_image_usage`.
 
 ```c
 SOKOL_GFX_API_DECL sg_image_usage sg_query_image_usage ( sg_image img )
 ```
 
-**Native result:** `sg_image_usage`.
+**Нативный результат:** `sg_image_usage`.
 
-**Форма вызова [`sg_query_image_usage`](../image.lm2#L51646):**
+**Форма вызова [`sg_query_image_usage`](../image.lm2#L60824):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_usage(input_img)
@@ -7305,15 +7587,17 @@ image\gpu\sokol\sg_query_image_usage(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_image_width ( sg_image img )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sg_query_image_width`](../image.lm2#L51713):**
+**Форма вызова [`sg_query_image_width`](../image.lm2#L60768):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_width(input_img)
@@ -7333,13 +7617,15 @@ image\gpu\sokol\sg_query_image_width(input_img)
 
 Без аргументов.
 
+**Тип результата LMX:** `sg_limits`.
+
 ```c
 SOKOL_GFX_API_DECL sg_limits sg_query_limits ( void )
 ```
 
-**Native result:** `sg_limits`.
+**Нативный результат:** `sg_limits`.
 
-**Форма вызова [`sg_query_limits`](../image.lm2#L54291):**
+**Форма вызова [`sg_query_limits`](../image.lm2#L59249):**
 
 ```lm2
 image\gpu\sokol\sg_query_limits()
@@ -7359,13 +7645,15 @@ image\gpu\sokol\sg_query_limits()
 
 Без аргументов.
 
+**Тип результата LMX:** `sg_pass_state`.
+
 ```c
 SOKOL_GFX_API_DECL sg_pass_state sg_query_pass_state ( void )
 ```
 
-**Native result:** `sg_pass_state`.
+**Нативный результат:** `sg_pass_state`.
 
-**Форма вызова [`sg_query_pass_state`](../image.lm2#L54299):**
+**Форма вызова [`sg_query_pass_state`](../image.lm2#L59257):**
 
 ```lm2
 image\gpu\sokol\sg_query_pass_state()
@@ -7385,15 +7673,17 @@ image\gpu\sokol\sg_query_pass_state()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a` | — |
+| `desc` | `@const_sg_pipeline_desc` | — |
+
+**Тип результата LMX:** `sg_pipeline_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_pipeline_desc sg_query_pipeline_defaults ( const sg_pipeline_desc * desc )
 ```
 
-**Native result:** `sg_pipeline_desc`.
+**Нативный результат:** `sg_pipeline_desc`.
 
-**Форма вызова [`sg_query_pipeline_defaults`](../image.lm2#L51094):**
+**Форма вызова [`sg_query_pipeline_defaults`](../image.lm2#L59833):**
 
 ```lm2
 image\gpu\sokol\sg_query_pipeline_defaults(input_desc)
@@ -7413,15 +7703,17 @@ image\gpu\sokol\sg_query_pipeline_defaults(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
+
+**Тип результата LMX:** `sg_pipeline_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_pipeline_desc sg_query_pipeline_desc ( sg_pipeline pip )
 ```
 
-**Native result:** `sg_pipeline_desc`.
+**Нативный результат:** `sg_pipeline_desc`.
 
-**Форма вызова [`sg_query_pipeline_desc`](../image.lm2#L51771):**
+**Форма вызова [`sg_query_pipeline_desc`](../image.lm2#L61040):**
 
 ```lm2
 image\gpu\sokol\sg_query_pipeline_desc(input_pip)
@@ -7441,15 +7733,17 @@ image\gpu\sokol\sg_query_pipeline_desc(input_pip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
+
+**Тип результата LMX:** `sg_pipeline_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_pipeline_info sg_query_pipeline_info ( sg_pipeline pip )
 ```
 
-**Native result:** `sg_pipeline_info`.
+**Нативный результат:** `sg_pipeline_info`.
 
-**Форма вызова [`sg_query_pipeline_info`](../image.lm2#L51780):**
+**Форма вызова [`sg_query_pipeline_info`](../image.lm2#L61049):**
 
 ```lm2
 image\gpu\sokol\sg_query_pipeline_info(input_pip)
@@ -7469,15 +7763,17 @@ image\gpu\sokol\sg_query_pipeline_info(input_pip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
+
+**Тип результата LMX:** `sg_resource_state`.
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_pipeline_state ( sg_pipeline pip )
 ```
 
-**Native result:** `sg_resource_state`.
+**Нативный результат:** `sg_resource_state`.
 
-**Форма вызова [`sg_query_pipeline_state`](../image.lm2#L51789):**
+**Форма вызова [`sg_query_pipeline_state`](../image.lm2#L61058):**
 
 ```lm2
 image\gpu\sokol\sg_query_pipeline_state(input_pip)
@@ -7497,15 +7793,17 @@ image\gpu\sokol\sg_query_pipeline_state(input_pip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.sg_pixel_format` | — |
+| `fmt` | `sg_pixel_format` | — |
+
+**Тип результата LMX:** `sg_pixelformat_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_pixelformat_info sg_query_pixelformat ( sg_pixel_format fmt )
 ```
 
-**Native result:** `sg_pixelformat_info`.
+**Нативный результат:** `sg_pixelformat_info`.
 
-**Форма вызова [`sg_query_pixelformat`](../image.lm2#L51837):**
+**Форма вызова [`sg_query_pixelformat`](../image.lm2#L61136):**
 
 ```lm2
 image\gpu\sokol\sg_query_pixelformat(input_fmt)
@@ -7525,17 +7823,19 @@ image\gpu\sokol\sg_query_pixelformat(input_fmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.sg_pixel_format` | — |
+| `fmt` | `sg_pixel_format` | — |
 | `width` | `int` | — |
 | `row_align_bytes` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_row_pitch ( sg_pixel_format fmt , int width , int row_align_bytes )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sg_query_row_pitch`](../image.lm2#L53327):**
+**Форма вызова [`sg_query_row_pitch`](../image.lm2#L58567):**
 
 ```lm2
 image\gpu\sokol\sg_query_row_pitch(input_fmt input_width input_row_align_bytes)
@@ -7555,15 +7855,17 @@ image\gpu\sokol\sg_query_row_pitch(input_fmt input_width input_row_align_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_sampler_desc_027b7f92a1` | — |
+| `desc` | `@const_sg_sampler_desc` | — |
+
+**Тип результата LMX:** `sg_sampler_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_sampler_desc sg_query_sampler_defaults ( const sg_sampler_desc * desc )
 ```
 
-**Native result:** `sg_sampler_desc`.
+**Нативный результат:** `sg_sampler_desc`.
 
-**Форма вызова [`sg_query_sampler_defaults`](../image.lm2#L51123):**
+**Форма вызова [`sg_query_sampler_defaults`](../image.lm2#L59862):**
 
 ```lm2
 image\gpu\sokol\sg_query_sampler_defaults(input_desc)
@@ -7583,15 +7885,17 @@ image\gpu\sokol\sg_query_sampler_defaults(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
+
+**Тип результата LMX:** `sg_sampler_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_sampler_desc sg_query_sampler_desc ( sg_sampler smp )
 ```
 
-**Native result:** `sg_sampler_desc`.
+**Нативный результат:** `sg_sampler_desc`.
 
-**Форма вызова [`sg_query_sampler_desc`](../image.lm2#L51886):**
+**Форма вызова [`sg_query_sampler_desc`](../image.lm2#L61215):**
 
 ```lm2
 image\gpu\sokol\sg_query_sampler_desc(input_smp)
@@ -7611,15 +7915,17 @@ image\gpu\sokol\sg_query_sampler_desc(input_smp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
+
+**Тип результата LMX:** `sg_sampler_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_sampler_info sg_query_sampler_info ( sg_sampler smp )
 ```
 
-**Native result:** `sg_sampler_info`.
+**Нативный результат:** `sg_sampler_info`.
 
-**Форма вызова [`sg_query_sampler_info`](../image.lm2#L51895):**
+**Форма вызова [`sg_query_sampler_info`](../image.lm2#L61224):**
 
 ```lm2
 image\gpu\sokol\sg_query_sampler_info(input_smp)
@@ -7639,15 +7945,17 @@ image\gpu\sokol\sg_query_sampler_info(input_smp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
+
+**Тип результата LMX:** `sg_resource_state`.
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_sampler_state ( sg_sampler smp )
 ```
 
-**Native result:** `sg_resource_state`.
+**Нативный результат:** `sg_resource_state`.
 
-**Форма вызова [`sg_query_sampler_state`](../image.lm2#L51877):**
+**Форма вызова [`sg_query_sampler_state`](../image.lm2#L61206):**
 
 ```lm2
 image\gpu\sokol\sg_query_sampler_state(input_smp)
@@ -7667,15 +7975,17 @@ image\gpu\sokol\sg_query_sampler_state(input_smp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_shader_desc_b2747ee88b` | — |
+| `desc` | `@const_sg_shader_desc` | — |
+
+**Тип результата LMX:** `sg_shader_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_shader_desc sg_query_shader_defaults ( const sg_shader_desc * desc )
 ```
 
-**Native result:** `sg_shader_desc`.
+**Нативный результат:** `sg_shader_desc`.
 
-**Форма вызова [`sg_query_shader_defaults`](../image.lm2#L51142):**
+**Форма вызова [`sg_query_shader_defaults`](../image.lm2#L59881):**
 
 ```lm2
 image\gpu\sokol\sg_query_shader_defaults(input_desc)
@@ -7695,15 +8005,17 @@ image\gpu\sokol\sg_query_shader_defaults(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
+
+**Тип результата LMX:** `sg_shader_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_shader_desc sg_query_shader_desc ( sg_shader shd )
 ```
 
-**Native result:** `sg_shader_desc`.
+**Нативный результат:** `sg_shader_desc`.
 
-**Форма вызова [`sg_query_shader_desc`](../image.lm2#L51977):**
+**Форма вызова [`sg_query_shader_desc`](../image.lm2#L61336):**
 
 ```lm2
 image\gpu\sokol\sg_query_shader_desc(input_shd)
@@ -7723,15 +8035,17 @@ image\gpu\sokol\sg_query_shader_desc(input_shd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
+
+**Тип результата LMX:** `sg_shader_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_shader_info sg_query_shader_info ( sg_shader shd )
 ```
 
-**Native result:** `sg_shader_info`.
+**Нативный результат:** `sg_shader_info`.
 
-**Форма вызова [`sg_query_shader_info`](../image.lm2#L51986):**
+**Форма вызова [`sg_query_shader_info`](../image.lm2#L61345):**
 
 ```lm2
 image\gpu\sokol\sg_query_shader_info(input_shd)
@@ -7751,15 +8065,17 @@ image\gpu\sokol\sg_query_shader_info(input_shd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
+
+**Тип результата LMX:** `sg_resource_state`.
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_shader_state ( sg_shader shd )
 ```
 
-**Native result:** `sg_resource_state`.
+**Нативный результат:** `sg_resource_state`.
 
-**Форма вызова [`sg_query_shader_state`](../image.lm2#L51968):**
+**Форма вызова [`sg_query_shader_state`](../image.lm2#L61327):**
 
 ```lm2
 image\gpu\sokol\sg_query_shader_state(input_shd)
@@ -7779,13 +8095,15 @@ image\gpu\sokol\sg_query_shader_state(input_shd)
 
 Без аргументов.
 
+**Тип результата LMX:** `sg_stats`.
+
 ```c
 SOKOL_GFX_API_DECL sg_stats sg_query_stats ( void )
 ```
 
-**Native result:** `sg_stats`.
+**Нативный результат:** `sg_stats`.
 
-**Форма вызова [`sg_query_stats`](../image.lm2#L54331):**
+**Форма вызова [`sg_query_stats`](../image.lm2#L59289):**
 
 ```lm2
 image\gpu\sokol\sg_query_stats()
@@ -7805,18 +8123,20 @@ image\gpu\sokol\sg_query_stats()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.sg_pixel_format` | — |
+| `fmt` | `sg_pixel_format` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `row_align_bytes` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_surface_pitch ( sg_pixel_format fmt , int width , int height , int row_align_bytes )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sg_query_surface_pitch`](../image.lm2#L53343):**
+**Форма вызова [`sg_query_surface_pitch`](../image.lm2#L58583):**
 
 ```lm2
 image\gpu\sokol\sg_query_surface_pitch(input_fmt input_width input_height input_row_align_bytes)
@@ -7836,15 +8156,17 @@ image\gpu\sokol\sg_query_surface_pitch(input_fmt input_width input_height input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**Тип результата LMX:** `sg_buffer`.
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer sg_query_view_buffer ( sg_view view )
 ```
 
-**Native result:** `sg_buffer`.
+**Нативный результат:** `sg_buffer`.
 
-**Форма вызова [`sg_query_view_buffer`](../image.lm2#L52029):**
+**Форма вызова [`sg_query_view_buffer`](../image.lm2#L61468):**
 
 ```lm2
 image\gpu\sokol\sg_query_view_buffer(input_view)
@@ -7864,15 +8186,17 @@ image\gpu\sokol\sg_query_view_buffer(input_view)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_view_desc_3cd6845e22` | — |
+| `desc` | `@const_sg_view_desc` | — |
+
+**Тип результата LMX:** `sg_view_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_view_desc sg_query_view_defaults ( const sg_view_desc * desc )
 ```
 
-**Native result:** `sg_view_desc`.
+**Нативный результат:** `sg_view_desc`.
 
-**Форма вызова [`sg_query_view_defaults`](../image.lm2#L51171):**
+**Форма вызова [`sg_query_view_defaults`](../image.lm2#L59910):**
 
 ```lm2
 image\gpu\sokol\sg_query_view_defaults(input_desc)
@@ -7892,15 +8216,17 @@ image\gpu\sokol\sg_query_view_defaults(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**Тип результата LMX:** `sg_view_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_view_desc sg_query_view_desc ( sg_view view )
 ```
 
-**Native result:** `sg_view_desc`.
+**Нативный результат:** `sg_view_desc`.
 
-**Форма вызова [`sg_query_view_desc`](../image.lm2#L52076):**
+**Форма вызова [`sg_query_view_desc`](../image.lm2#L61515):**
 
 ```lm2
 image\gpu\sokol\sg_query_view_desc(input_view)
@@ -7920,15 +8246,17 @@ image\gpu\sokol\sg_query_view_desc(input_view)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**Тип результата LMX:** `sg_image`.
 
 ```c
 SOKOL_GFX_API_DECL sg_image sg_query_view_image ( sg_view view )
 ```
 
-**Native result:** `sg_image`.
+**Нативный результат:** `sg_image`.
 
-**Форма вызова [`sg_query_view_image`](../image.lm2#L52058):**
+**Форма вызова [`sg_query_view_image`](../image.lm2#L61497):**
 
 ```lm2
 image\gpu\sokol\sg_query_view_image(input_view)
@@ -7948,15 +8276,17 @@ image\gpu\sokol\sg_query_view_image(input_view)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**Тип результата LMX:** `sg_view_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_view_info sg_query_view_info ( sg_view view )
 ```
 
-**Native result:** `sg_view_info`.
+**Нативный результат:** `sg_view_info`.
 
-**Форма вызова [`sg_query_view_info`](../image.lm2#L52085):**
+**Форма вызова [`sg_query_view_info`](../image.lm2#L61524):**
 
 ```lm2
 image\gpu\sokol\sg_query_view_info(input_view)
@@ -7976,15 +8306,17 @@ image\gpu\sokol\sg_query_view_info(input_view)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**Тип результата LMX:** `sg_resource_state`.
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_view_state ( sg_view view )
 ```
 
-**Native result:** `sg_resource_state`.
+**Нативный результат:** `sg_resource_state`.
 
-**Форма вызова [`sg_query_view_state`](../image.lm2#L52067):**
+**Форма вызова [`sg_query_view_state`](../image.lm2#L61506):**
 
 ```lm2
 image\gpu\sokol\sg_query_view_state(input_view)
@@ -8004,15 +8336,17 @@ image\gpu\sokol\sg_query_view_state(input_view)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**Тип результата LMX:** `sg_view_type`.
 
 ```c
 SOKOL_GFX_API_DECL sg_view_type sg_query_view_type ( sg_view view )
 ```
 
-**Native result:** `sg_view_type`.
+**Нативный результат:** `sg_view_type`.
 
-**Форма вызова [`sg_query_view_type`](../image.lm2#L52094):**
+**Форма вызова [`sg_query_view_type`](../image.lm2#L61533):**
 
 ```lm2
 image\gpu\sokol\sg_query_view_type(input_view)
@@ -8032,15 +8366,17 @@ image\gpu\sokol\sg_query_view_type(input_view)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `listener` | `c.sg_commit_listener` | — |
+| `listener` | `sg_commit_listener` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 SOKOL_GFX_API_DECL bool sg_remove_commit_listener ( sg_commit_listener listener )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sg_remove_commit_listener`](../image.lm2#L51589):**
+**Форма вызова [`sg_remove_commit_listener`](../image.lm2#L60588):**
 
 ```lm2
 image\gpu\sokol\sg_remove_commit_listener(input_listener)
@@ -8064,9 +8400,9 @@ image\gpu\sokol\sg_remove_commit_listener(input_listener)
 SOKOL_GFX_API_DECL void sg_reset_state_cache ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_reset_state_cache`](../image.lm2#L54618):**
+**Форма вызова [`sg_reset_state_cache`](../image.lm2#L59463):**
 
 ```lm2
 image\gpu\sokol\sg_reset_state_cache()
@@ -8086,15 +8422,15 @@ image\gpu\sokol\sg_reset_state_cache()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_seal_buffer ( sg_buffer buf )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_seal_buffer`](../image.lm2#L51569):**
+**Форма вызова [`sg_seal_buffer`](../image.lm2#L60518):**
 
 ```lm2
 image\gpu\sokol\sg_seal_buffer(input_buf)
@@ -8114,15 +8450,15 @@ image\gpu\sokol\sg_seal_buffer(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_seal_image ( sg_image img )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_seal_image`](../image.lm2#L51736):**
+**Форма вызова [`sg_seal_image`](../image.lm2#L60885):**
 
 ```lm2
 image\gpu\sokol\sg_seal_image(input_img)
@@ -8142,7 +8478,7 @@ image\gpu\sokol\sg_seal_image(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_desc_0e42ccd4da` | — |
+| `desc` | `@const_sg_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_setup ( const sg_desc * desc )
@@ -8150,9 +8486,9 @@ SOKOL_GFX_API_DECL void sg_setup ( const sg_desc * desc )
 
 настройки и различные function
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_setup`](../image.lm2#L51046):**
+**Форма вызова [`sg_setup`](../image.lm2#L59785):**
 
 ```lm2
 image\gpu\sokol\sg_setup(input_desc)
@@ -8174,9 +8510,9 @@ image\gpu\sokol\sg_setup(input_desc)
 SOKOL_GFX_API_DECL void sg_shutdown ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_shutdown`](../image.lm2#L54623):**
+**Форма вызова [`sg_shutdown`](../image.lm2#L59468):**
 
 ```lm2
 image\gpu\sokol\sg_shutdown()
@@ -8196,13 +8532,15 @@ image\gpu\sokol\sg_shutdown()
 
 Без аргументов.
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 SOKOL_GFX_API_DECL bool sg_stats_enabled ( void )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sg_stats_enabled`](../image.lm2#L53972):**
+**Форма вызова [`sg_stats_enabled`](../image.lm2#L59059):**
 
 ```lm2
 image\gpu\sokol\sg_stats_enabled()
@@ -8222,15 +8560,15 @@ image\gpu\sokol\sg_stats_enabled()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_buffer ( sg_buffer buf )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_uninit_buffer`](../image.lm2#L51574):**
+**Форма вызова [`sg_uninit_buffer`](../image.lm2#L60523):**
 
 ```lm2
 image\gpu\sokol\sg_uninit_buffer(input_buf)
@@ -8250,15 +8588,15 @@ image\gpu\sokol\sg_uninit_buffer(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_image ( sg_image img )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_uninit_image`](../image.lm2#L51741):**
+**Форма вызова [`sg_uninit_image`](../image.lm2#L60890):**
 
 ```lm2
 image\gpu\sokol\sg_uninit_image(input_img)
@@ -8278,15 +8616,15 @@ image\gpu\sokol\sg_uninit_image(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_pipeline ( sg_pipeline pip )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_uninit_pipeline`](../image.lm2#L51827):**
+**Форма вызова [`sg_uninit_pipeline`](../image.lm2#L61096):**
 
 ```lm2
 image\gpu\sokol\sg_uninit_pipeline(input_pip)
@@ -8306,15 +8644,15 @@ image\gpu\sokol\sg_uninit_pipeline(input_pip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_sampler ( sg_sampler smp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_uninit_sampler`](../image.lm2#L51928):**
+**Форма вызова [`sg_uninit_sampler`](../image.lm2#L61257):**
 
 ```lm2
 image\gpu\sokol\sg_uninit_sampler(input_smp)
@@ -8334,15 +8672,15 @@ image\gpu\sokol\sg_uninit_sampler(input_smp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_shader ( sg_shader shd )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_uninit_shader`](../image.lm2#L52019):**
+**Форма вызова [`sg_uninit_shader`](../image.lm2#L61378):**
 
 ```lm2
 image\gpu\sokol\sg_uninit_shader(input_shd)
@@ -8362,15 +8700,15 @@ image\gpu\sokol\sg_uninit_shader(input_shd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_view ( sg_view view )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_uninit_view`](../image.lm2#L52127):**
+**Форма вызова [`sg_uninit_view`](../image.lm2#L61566):**
 
 ```lm2
 image\gpu\sokol\sg_uninit_view(input_view)
@@ -8390,15 +8728,17 @@ image\gpu\sokol\sg_uninit_view(input_view)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_command_encoder ( void )
 ```
 
 WebGPU: вернуть WGPUCommandEncoder этого frame
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sg_wgpu_command_encoder`](../image.lm2#L54086):**
+**Форма вызова [`sg_wgpu_command_encoder`](../image.lm2#L58864):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_command_encoder()
@@ -8416,15 +8756,17 @@ image\gpu\sokol\sg_wgpu_command_encoder()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_compute_pass_encoder ( void )
 ```
 
 WebGPU: возвращает WGPUComputePassEncoder текущего прохода (возвращает 0 при внешнем проходе или в проходе рендеринга)
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sg_wgpu_compute_pass_encoder`](../image.lm2#L54092):**
+**Форма вызова [`sg_wgpu_compute_pass_encoder`](../image.lm2#L58870):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_compute_pass_encoder()
@@ -8442,15 +8784,17 @@ image\gpu\sokol\sg_wgpu_compute_pass_encoder()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_device ( void )
 ```
 
 WebGPU: вернуть object WGPUDevice
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sg_wgpu_device`](../image.lm2#L54098):**
+**Форма вызова [`sg_wgpu_device`](../image.lm2#L58876):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_device()
@@ -8468,7 +8812,9 @@ image\gpu\sokol\sg_wgpu_device()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**Тип результата LMX:** `sg_wgpu_buffer_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_buffer_info sg_wgpu_query_buffer_info ( sg_buffer buf )
@@ -8476,9 +8822,9 @@ SOKOL_GFX_API_DECL sg_wgpu_buffer_info sg_wgpu_query_buffer_info ( sg_buffer buf
 
 WebGPU: получить object ресурсов внутреннего buffer
 
-**Native result:** `sg_wgpu_buffer_info`.
+**Нативный результат:** `sg_wgpu_buffer_info`.
 
-**Форма вызова [`sg_wgpu_query_buffer_info`](../image.lm2#L51536):**
+**Форма вызова [`sg_wgpu_query_buffer_info`](../image.lm2#L60485):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
@@ -8496,7 +8842,9 @@ image\gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**Тип результата LMX:** `sg_wgpu_image_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_image_info sg_wgpu_query_image_info ( sg_image img )
@@ -8504,9 +8852,9 @@ SOKOL_GFX_API_DECL sg_wgpu_image_info sg_wgpu_query_image_info ( sg_image img )
 
 WebGPU: получить внутренние object ресурсов изображения
 
-**Native result:** `sg_wgpu_image_info`.
+**Нативный результат:** `sg_wgpu_image_info`.
 
-**Форма вызова [`sg_wgpu_query_image_info`](../image.lm2#L51684):**
+**Форма вызова [`sg_wgpu_query_image_info`](../image.lm2#L60862):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_query_image_info(input_img)
@@ -8524,7 +8872,9 @@ image\gpu\sokol\sg_wgpu_query_image_info(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
+
+**Тип результата LMX:** `sg_wgpu_pipeline_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_pipeline_info sg_wgpu_query_pipeline_info ( sg_pipeline pip )
@@ -8532,9 +8882,9 @@ SOKOL_GFX_API_DECL sg_wgpu_pipeline_info sg_wgpu_query_pipeline_info ( sg_pipeli
 
 WebGPU: получение object ресурсов внутреннего конвейера
 
-**Native result:** `sg_wgpu_pipeline_info`.
+**Нативный результат:** `sg_wgpu_pipeline_info`.
 
-**Форма вызова [`sg_wgpu_query_pipeline_info`](../image.lm2#L51799):**
+**Форма вызова [`sg_wgpu_query_pipeline_info`](../image.lm2#L61068):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
@@ -8552,7 +8902,9 @@ image\gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
+
+**Тип результата LMX:** `sg_wgpu_sampler_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_sampler_info sg_wgpu_query_sampler_info ( sg_sampler smp )
@@ -8560,9 +8912,9 @@ SOKOL_GFX_API_DECL sg_wgpu_sampler_info sg_wgpu_query_sampler_info ( sg_sampler 
 
 WebGPU: получить внутренние object ресурсов сэмплера
 
-**Native result:** `sg_wgpu_sampler_info`.
+**Нативный результат:** `sg_wgpu_sampler_info`.
 
-**Форма вызова [`sg_wgpu_query_sampler_info`](../image.lm2#L51905):**
+**Форма вызова [`sg_wgpu_query_sampler_info`](../image.lm2#L61234):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
@@ -8580,7 +8932,9 @@ image\gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
+
+**Тип результата LMX:** `sg_wgpu_shader_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_shader_info sg_wgpu_query_shader_info ( sg_shader shd )
@@ -8588,9 +8942,9 @@ SOKOL_GFX_API_DECL sg_wgpu_shader_info sg_wgpu_query_shader_info ( sg_shader shd
 
 WebGPU: получить внутренние object ресурсов shader
 
-**Native result:** `sg_wgpu_shader_info`.
+**Нативный результат:** `sg_wgpu_shader_info`.
 
-**Форма вызова [`sg_wgpu_query_shader_info`](../image.lm2#L51996):**
+**Форма вызова [`sg_wgpu_query_shader_info`](../image.lm2#L61355):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_query_shader_info(input_shd)
@@ -8608,7 +8962,9 @@ image\gpu\sokol\sg_wgpu_query_shader_info(input_shd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**Тип результата LMX:** `sg_wgpu_view_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_view_info sg_wgpu_query_view_info ( sg_view view )
@@ -8616,9 +8972,9 @@ SOKOL_GFX_API_DECL sg_wgpu_view_info sg_wgpu_query_view_info ( sg_view view )
 
 WebGPU: получить object ресурсов внутреннего представления
 
-**Native result:** `sg_wgpu_view_info`.
+**Нативный результат:** `sg_wgpu_view_info`.
 
-**Форма вызова [`sg_wgpu_query_view_info`](../image.lm2#L52104):**
+**Форма вызова [`sg_wgpu_query_view_info`](../image.lm2#L61543):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_query_view_info(input_view)
@@ -8636,15 +8992,17 @@ image\gpu\sokol\sg_wgpu_query_view_info(input_view)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_queue ( void )
 ```
 
 WebGPU: вернуть object WGPUQueue
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sg_wgpu_queue`](../image.lm2#L54104):**
+**Форма вызова [`sg_wgpu_queue`](../image.lm2#L58882):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_queue()
@@ -8662,15 +9020,17 @@ image\gpu\sokol\sg_wgpu_queue()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_render_pass_encoder ( void )
 ```
 
 WebGPU: возвращает WGPURenderPassEncoder текущего прохода (возвращает 0 при внешнем проходе или в вычислительном проходе)
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`sg_wgpu_render_pass_encoder`](../image.lm2#L54110):**
+**Форма вызова [`sg_wgpu_render_pass_encoder`](../image.lm2#L58888):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_render_pass_encoder()
@@ -8688,7 +9048,7 @@ image\gpu\sokol\sg_wgpu_render_pass_encoder()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_write_buffer_desc_7c034c80aa` | — |
+| `desc` | `@const_sg_write_buffer_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_write_buffer_transient ( const sg_write_buffer_desc * desc )
@@ -8696,9 +9056,9 @@ SOKOL_GFX_API_DECL void sg_write_buffer_transient ( const sg_write_buffer_desc *
 
 function обновления ресурсов (wip new resource update api)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_write_buffer_transient`](../image.lm2#L51181):**
+**Форма вызова [`sg_write_buffer_transient`](../image.lm2#L59920):**
 
 ```lm2
 image\gpu\sokol\sg_write_buffer_transient(input_desc)
@@ -8716,15 +9076,15 @@ image\gpu\sokol\sg_write_buffer_transient(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_write_buffer_desc_7c034c80aa` | — |
+| `desc` | `@const_sg_write_buffer_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_write_buffer_unsealed ( const sg_write_buffer_desc * desc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_write_buffer_unsealed`](../image.lm2#L51186):**
+**Форма вызова [`sg_write_buffer_unsealed`](../image.lm2#L59925):**
 
 ```lm2
 image\gpu\sokol\sg_write_buffer_unsealed(input_desc)
@@ -8744,15 +9104,15 @@ image\gpu\sokol\sg_write_buffer_unsealed(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_write_image_desc_83df4860f6` | — |
+| `desc` | `@const_sg_write_image_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_write_image_transient ( const sg_write_image_desc * desc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_write_image_transient`](../image.lm2#L51195):**
+**Форма вызова [`sg_write_image_transient`](../image.lm2#L59934):**
 
 ```lm2
 image\gpu\sokol\sg_write_image_transient(input_desc)
@@ -8772,15 +9132,15 @@ image\gpu\sokol\sg_write_image_transient(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_write_image_desc_83df4860f6` | — |
+| `desc` | `@const_sg_write_image_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_write_image_unsealed ( const sg_write_image_desc * desc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sg_write_image_unsealed`](../image.lm2#L51200):**
+**Форма вызова [`sg_write_image_unsealed`](../image.lm2#L59939):**
 
 ```lm2
 image\gpu\sokol\sg_write_image_unsealed(input_desc)
@@ -8804,9 +9164,9 @@ image\gpu\sokol\sg_write_image_unsealed(input_desc)
 SOKOL_GL_API_DECL void sgl_begin_line_strip ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_begin_line_strip`](../image.lm2#L54628):**
+**Форма вызова [`sgl_begin_line_strip`](../image.lm2#L59473):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_line_strip()
@@ -8830,9 +9190,9 @@ image\gpu\sokol\sgl_begin_line_strip()
 SOKOL_GL_API_DECL void sgl_begin_lines ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_begin_lines`](../image.lm2#L54633):**
+**Форма вызова [`sgl_begin_lines`](../image.lm2#L59478):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_lines()
@@ -8858,9 +9218,9 @@ SOKOL_GL_API_DECL void sgl_begin_points ( void )
 
 определить примитивы, каждое начало/конец — это одна команда рисования
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_begin_points`](../image.lm2#L54639):**
+**Форма вызова [`sgl_begin_points`](../image.lm2#L59484):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_points()
@@ -8882,9 +9242,9 @@ image\gpu\sokol\sgl_begin_points()
 SOKOL_GL_API_DECL void sgl_begin_quads ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_begin_quads`](../image.lm2#L54644):**
+**Форма вызова [`sgl_begin_quads`](../image.lm2#L59489):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_quads()
@@ -8908,9 +9268,9 @@ image\gpu\sokol\sgl_begin_quads()
 SOKOL_GL_API_DECL void sgl_begin_triangle_strip ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_begin_triangle_strip`](../image.lm2#L54649):**
+**Форма вызова [`sgl_begin_triangle_strip`](../image.lm2#L59494):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_triangle_strip()
@@ -8934,9 +9294,9 @@ image\gpu\sokol\sgl_begin_triangle_strip()
 SOKOL_GL_API_DECL void sgl_begin_triangles ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_begin_triangles`](../image.lm2#L54654):**
+**Форма вызова [`sgl_begin_triangles`](../image.lm2#L59499):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_triangles()
@@ -8956,15 +9316,15 @@ image\gpu\sokol\sgl_begin_triangles()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgba` | `c.uint32_t` | — |
+| `rgba` | `uint32_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_c1i ( uint32_t rgba )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_c1i`](../image.lm2#L52192):**
+**Форма вызова [`sgl_c1i`](../image.lm2#L61811):**
 
 ```lm2
 image\gpu\sokol\sgl_c1i(input_rgba)
@@ -8984,17 +9344,17 @@ image\gpu\sokol\sgl_c1i(input_rgba)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_c3b ( uint8_t r , uint8_t g , uint8_t b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_c3b`](../image.lm2#L52280):**
+**Форма вызова [`sgl_c3b`](../image.lm2#L61899):**
 
 ```lm2
 image\gpu\sokol\sgl_c3b(input_r input_g input_b)
@@ -9022,9 +9382,9 @@ image\gpu\sokol\sgl_c3b(input_r input_g input_b)
 SOKOL_GL_API_DECL void sgl_c3f ( float r , float g , float b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_c3f`](../image.lm2#L52507):**
+**Форма вызова [`sgl_c3f`](../image.lm2#L57318):**
 
 ```lm2
 image\gpu\sokol\sgl_c3f(input_r input_g input_b)
@@ -9044,18 +9404,18 @@ image\gpu\sokol\sgl_c3f(input_r input_g input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_c4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_c4b`](../image.lm2#L52340):**
+**Форма вызова [`sgl_c4b`](../image.lm2#L61959):**
 
 ```lm2
 image\gpu\sokol\sgl_c4b(input_r input_g input_b input_a)
@@ -9084,9 +9444,9 @@ image\gpu\sokol\sgl_c4b(input_r input_g input_b input_a)
 SOKOL_GL_API_DECL void sgl_c4f ( float r , float g , float b , float a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_c4f`](../image.lm2#L52545):**
+**Форма вызова [`sgl_c4f`](../image.lm2#L57356):**
 
 ```lm2
 image\gpu\sokol\sgl_c4f(input_r input_g input_b input_a)
@@ -9106,15 +9466,15 @@ image\gpu\sokol\sgl_c4f(input_r input_g input_b input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.sgl_context` | — |
+| `ctx` | `sgl_context` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_context_draw ( sgl_context ctx )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_context_draw`](../image.lm2#L52145):**
+**Форма вызова [`sgl_context_draw`](../image.lm2#L61684):**
 
 ```lm2
 image\gpu\sokol\sgl_context_draw(input_ctx)
@@ -9134,16 +9494,16 @@ image\gpu\sokol\sgl_context_draw(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.sgl_context` | — |
+| `ctx` | `sgl_context` | — |
 | `layer_id` | `int` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_context_draw_layer ( sgl_context ctx , int layer_id )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_context_draw_layer`](../image.lm2#L53410):**
+**Форма вызова [`sgl_context_draw_layer`](../image.lm2#L58638):**
 
 ```lm2
 image\gpu\sokol\sgl_context_draw_layer(input_ctx input_layer_id)
@@ -9163,15 +9523,17 @@ image\gpu\sokol\sgl_context_draw_layer(input_ctx input_layer_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.sgl_context` | — |
+| `ctx` | `sgl_context` | — |
+
+**Тип результата LMX:** `sgl_error_t`.
 
 ```c
 SOKOL_GL_API_DECL sgl_error_t sgl_context_error ( sgl_context ctx )
 ```
 
-**Native result:** `sgl_error_t`.
+**Нативный результат:** `sgl_error_t`.
 
-**Форма вызова [`sgl_context_error`](../image.lm2#L52137):**
+**Форма вызова [`sgl_context_error`](../image.lm2#L61676):**
 
 ```lm2
 image\gpu\sokol\sgl_context_error(input_ctx)
@@ -9191,16 +9553,18 @@ image\gpu\sokol\sgl_context_error(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.sgl_context` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a` | — |
+| `ctx` | `sgl_context` | — |
+| `desc` | `@const_sg_pipeline_desc` | — |
+
+**Тип результата LMX:** `sgl_pipeline`.
 
 ```c
 SOKOL_GL_API_DECL sgl_pipeline sgl_context_make_pipeline ( sgl_context ctx , const sg_pipeline_desc * desc )
 ```
 
-**Native result:** `sgl_pipeline`.
+**Нативный результат:** `sgl_pipeline`.
 
-**Форма вызова [`sgl_context_make_pipeline`](../image.lm2#L53399):**
+**Форма вызова [`sgl_context_make_pipeline`](../image.lm2#L58650):**
 
 ```lm2
 image\gpu\sokol\sgl_context_make_pipeline(input_ctx input_desc)
@@ -9220,13 +9584,15 @@ image\gpu\sokol\sgl_context_make_pipeline(input_ctx input_desc)
 
 Без аргументов.
 
+**Тип результата LMX:** `sgl_context`.
+
 ```c
 SOKOL_GL_API_DECL sgl_context sgl_default_context ( void )
 ```
 
-**Native result:** `sgl_context`.
+**Нативный результат:** `sgl_context`.
 
-**Форма вызова [`sgl_default_context`](../image.lm2#L54355):**
+**Форма вызова [`sgl_default_context`](../image.lm2#L59313):**
 
 ```lm2
 image\gpu\sokol\sgl_default_context()
@@ -9252,9 +9618,9 @@ SOKOL_GL_API_DECL void sgl_defaults ( void )
 
 рендеринг function состояния
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_defaults`](../image.lm2#L54660):**
+**Форма вызова [`sgl_defaults`](../image.lm2#L59505):**
 
 ```lm2
 image\gpu\sokol\sgl_defaults()
@@ -9274,13 +9640,15 @@ image\gpu\sokol\sgl_defaults()
 |---|---|---|
 | `rad` | `float` | — |
 
+**Тип результата LMX:** `float`.
+
 ```c
 SOKOL_GL_API_DECL float sgl_deg ( float rad )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`sgl_deg`](../image.lm2#L52475):**
+**Форма вызова [`sgl_deg`](../image.lm2#L57286):**
 
 ```lm2
 image\gpu\sokol\sgl_deg(input_rad)
@@ -9300,15 +9668,15 @@ image\gpu\sokol\sgl_deg(input_rad)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.sgl_context` | — |
+| `ctx` | `sgl_context` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_destroy_context ( sgl_context ctx )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_destroy_context`](../image.lm2#L52150):**
+**Форма вызова [`sgl_destroy_context`](../image.lm2#L61689):**
 
 ```lm2
 image\gpu\sokol\sgl_destroy_context(input_ctx)
@@ -9328,15 +9696,15 @@ image\gpu\sokol\sgl_destroy_context(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pip` | `c.sgl_pipeline` | — |
+| `pip` | `sgl_pipeline` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_destroy_pipeline ( sgl_pipeline pip )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_destroy_pipeline`](../image.lm2#L52164):**
+**Форма вызова [`sgl_destroy_pipeline`](../image.lm2#L61723):**
 
 ```lm2
 image\gpu\sokol\sgl_destroy_pipeline(input_pip)
@@ -9360,9 +9728,9 @@ image\gpu\sokol\sgl_destroy_pipeline(input_pip)
 SOKOL_GL_API_DECL void sgl_disable_texture ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_disable_texture`](../image.lm2#L54665):**
+**Форма вызова [`sgl_disable_texture`](../image.lm2#L59510):**
 
 ```lm2
 image\gpu\sokol\sgl_disable_texture()
@@ -9388,9 +9756,9 @@ SOKOL_GL_API_DECL void sgl_draw ( void )
 
 рисовать записанные команды (вызов внутри прохода рендеринга sokol-gfx)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_draw`](../image.lm2#L54671):**
+**Форма вызова [`sgl_draw`](../image.lm2#L59516):**
 
 ```lm2
 image\gpu\sokol\sgl_draw()
@@ -9414,9 +9782,9 @@ image\gpu\sokol\sgl_draw()
 SOKOL_GL_API_DECL void sgl_draw_layer ( int layer_id )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_draw_layer`](../image.lm2#L52920):**
+**Форма вызова [`sgl_draw_layer`](../image.lm2#L57731):**
 
 ```lm2
 image\gpu\sokol\sgl_draw_layer(input_layer_id)
@@ -9440,9 +9808,9 @@ image\gpu\sokol\sgl_draw_layer(input_layer_id)
 SOKOL_GL_API_DECL void sgl_enable_texture ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_enable_texture`](../image.lm2#L54676):**
+**Форма вызова [`sgl_enable_texture`](../image.lm2#L59521):**
 
 ```lm2
 image\gpu\sokol\sgl_enable_texture()
@@ -9466,9 +9834,9 @@ image\gpu\sokol\sgl_enable_texture()
 SOKOL_GL_API_DECL void sgl_end ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_end`](../image.lm2#L54681):**
+**Форма вызова [`sgl_end`](../image.lm2#L59526):**
 
 ```lm2
 image\gpu\sokol\sgl_end()
@@ -9488,13 +9856,15 @@ image\gpu\sokol\sgl_end()
 
 Без аргументов.
 
+**Тип результата LMX:** `sgl_error_t`.
+
 ```c
 SOKOL_GL_API_DECL sgl_error_t sgl_error ( void )
 ```
 
-**Native result:** `sgl_error_t`.
+**Нативный результат:** `sgl_error_t`.
 
-**Форма вызова [`sgl_error`](../image.lm2#L54368):**
+**Форма вызова [`sgl_error`](../image.lm2#L59326):**
 
 ```lm2
 image\gpu\sokol\sgl_error()
@@ -9525,9 +9895,9 @@ image\gpu\sokol\sgl_error()
 SOKOL_GL_API_DECL void sgl_frustum ( float l , float r , float b , float t , float n , float f )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_frustum`](../image.lm2#L52456):**
+**Форма вызова [`sgl_frustum`](../image.lm2#L57267):**
 
 ```lm2
 image\gpu\sokol\sgl_frustum(input_l input_r input_b input_t input_n input_f)
@@ -9547,13 +9917,15 @@ image\gpu\sokol\sgl_frustum(input_l input_r input_b input_t input_n input_f)
 
 Без аргументов.
 
+**Тип результата LMX:** `sgl_context`.
+
 ```c
 SOKOL_GL_API_DECL sgl_context sgl_get_context ( void )
 ```
 
-**Native result:** `sgl_context`.
+**Нативный результат:** `sgl_context`.
 
-**Форма вызова [`sgl_get_context`](../image.lm2#L54360):**
+**Форма вызова [`sgl_get_context`](../image.lm2#L59318):**
 
 ```lm2
 image\gpu\sokol\sgl_get_context()
@@ -9579,9 +9951,9 @@ image\gpu\sokol\sgl_get_context()
 SOKOL_GL_API_DECL void sgl_layer ( int layer_id )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_layer`](../image.lm2#L52925):**
+**Форма вызова [`sgl_layer`](../image.lm2#L57736):**
 
 ```lm2
 image\gpu\sokol\sgl_layer(input_layer_id)
@@ -9607,9 +9979,9 @@ SOKOL_GL_API_DECL void sgl_load_default_pipeline ( void )
 
 function stack конвейера
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_load_default_pipeline`](../image.lm2#L54687):**
+**Форма вызова [`sgl_load_default_pipeline`](../image.lm2#L59532):**
 
 ```lm2
 image\gpu\sokol\sgl_load_default_pipeline()
@@ -9631,9 +10003,9 @@ image\gpu\sokol\sgl_load_default_pipeline()
 SOKOL_GL_API_DECL void sgl_load_identity ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_load_identity`](../image.lm2#L54692):**
+**Форма вызова [`sgl_load_identity`](../image.lm2#L59537):**
 
 ```lm2
 image\gpu\sokol\sgl_load_identity()
@@ -9653,15 +10025,15 @@ image\gpu\sokol\sgl_load_identity()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
+| `m` | `const_float_array_16_parameter` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_load_matrix ( const float m [ 16 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_load_matrix`](../image.lm2#L50840):**
+**Форма вызова [`sgl_load_matrix`](../image.lm2#L56716):**
 
 ```lm2
 image\gpu\sokol\sgl_load_matrix(input_m)
@@ -9681,15 +10053,15 @@ image\gpu\sokol\sgl_load_matrix(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pip` | `c.sgl_pipeline` | — |
+| `pip` | `sgl_pipeline` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_load_pipeline ( sgl_pipeline pip )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_load_pipeline`](../image.lm2#L52169):**
+**Форма вызова [`sgl_load_pipeline`](../image.lm2#L61728):**
 
 ```lm2
 image\gpu\sokol\sgl_load_pipeline(input_pip)
@@ -9709,15 +10081,15 @@ image\gpu\sokol\sgl_load_pipeline(input_pip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
+| `m` | `const_float_array_16_parameter` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_load_transpose_matrix ( const float m [ 16 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_load_transpose_matrix`](../image.lm2#L50845):**
+**Форма вызова [`sgl_load_transpose_matrix`](../image.lm2#L56721):**
 
 ```lm2
 image\gpu\sokol\sgl_load_transpose_matrix(input_m)
@@ -9751,9 +10123,9 @@ image\gpu\sokol\sgl_load_transpose_matrix(input_m)
 SOKOL_GL_API_DECL void sgl_lookat ( float eye_x , float eye_y , float eye_z , float center_x , float center_y , float center_z , float up_x , float up_y , float up_z )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_lookat`](../image.lm2#L52424):**
+**Форма вызова [`sgl_lookat`](../image.lm2#L57235):**
 
 ```lm2
 image\gpu\sokol\sgl_lookat(input_eye_x input_eye_y input_eye_z input_center_x input_center_y input_center_z input_up_x input_up_y input_up_z)
@@ -9773,7 +10145,9 @@ image\gpu\sokol\sgl_lookat(input_eye_x input_eye_y input_eye_z input_center_x in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sgl_context_desc_t_6918ff19c3` | — |
+| `desc` | `@const_sgl_context_desc_t` | — |
+
+**Тип результата LMX:** `sgl_context`.
 
 ```c
 SOKOL_GL_API_DECL sgl_context sgl_make_context ( const sgl_context_desc_t * desc )
@@ -9781,9 +10155,9 @@ SOKOL_GL_API_DECL sgl_context sgl_make_context ( const sgl_context_desc_t * desc
 
 контекстные function
 
-**Native result:** `sgl_context`.
+**Нативный результат:** `sgl_context`.
 
-**Форма вызова [`sgl_make_context`](../image.lm2#L51211):**
+**Форма вызова [`sgl_make_context`](../image.lm2#L59950):**
 
 ```lm2
 image\gpu\sokol\sgl_make_context(input_desc)
@@ -9801,7 +10175,9 @@ image\gpu\sokol\sgl_make_context(input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a` | — |
+| `desc` | `@const_sg_pipeline_desc` | — |
+
+**Тип результата LMX:** `sgl_pipeline`.
 
 ```c
 SOKOL_GL_API_DECL sgl_pipeline sgl_make_pipeline ( const sg_pipeline_desc * desc )
@@ -9809,9 +10185,9 @@ SOKOL_GL_API_DECL sgl_pipeline sgl_make_pipeline ( const sg_pipeline_desc * desc
 
 создавать и уничтожать object конвейера
 
-**Native result:** `sgl_pipeline`.
+**Нативный результат:** `sgl_pipeline`.
 
-**Форма вызова [`sgl_make_pipeline`](../image.lm2#L51104):**
+**Форма вызова [`sgl_make_pipeline`](../image.lm2#L59843):**
 
 ```lm2
 image\gpu\sokol\sgl_make_pipeline(input_desc)
@@ -9835,9 +10211,9 @@ SOKOL_GL_API_DECL void sgl_matrix_mode_modelview ( void )
 
 function матричного stack
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_matrix_mode_modelview`](../image.lm2#L54698):**
+**Форма вызова [`sgl_matrix_mode_modelview`](../image.lm2#L59543):**
 
 ```lm2
 image\gpu\sokol\sgl_matrix_mode_modelview()
@@ -9859,9 +10235,9 @@ image\gpu\sokol\sgl_matrix_mode_modelview()
 SOKOL_GL_API_DECL void sgl_matrix_mode_projection ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_matrix_mode_projection`](../image.lm2#L54703):**
+**Форма вызова [`sgl_matrix_mode_projection`](../image.lm2#L59548):**
 
 ```lm2
 image\gpu\sokol\sgl_matrix_mode_projection()
@@ -9885,9 +10261,9 @@ image\gpu\sokol\sgl_matrix_mode_projection()
 SOKOL_GL_API_DECL void sgl_matrix_mode_texture ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_matrix_mode_texture`](../image.lm2#L54708):**
+**Форма вызова [`sgl_matrix_mode_texture`](../image.lm2#L59553):**
 
 ```lm2
 image\gpu\sokol\sgl_matrix_mode_texture()
@@ -9907,15 +10283,15 @@ image\gpu\sokol\sgl_matrix_mode_texture()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
+| `m` | `const_float_array_16_parameter` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_mult_matrix ( const float m [ 16 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_mult_matrix`](../image.lm2#L50850):**
+**Форма вызова [`sgl_mult_matrix`](../image.lm2#L56726):**
 
 ```lm2
 image\gpu\sokol\sgl_mult_matrix(input_m)
@@ -9935,15 +10311,15 @@ image\gpu\sokol\sgl_mult_matrix(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
+| `m` | `const_float_array_16_parameter` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_mult_transpose_matrix ( const float m [ 16 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_mult_transpose_matrix`](../image.lm2#L50855):**
+**Форма вызова [`sgl_mult_transpose_matrix`](../image.lm2#L56731):**
 
 ```lm2
 image\gpu\sokol\sgl_mult_transpose_matrix(input_m)
@@ -9963,13 +10339,15 @@ image\gpu\sokol\sgl_mult_transpose_matrix(input_m)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SOKOL_GL_API_DECL int sgl_num_commands ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sgl_num_commands`](../image.lm2#L54488):**
+**Форма вызова [`sgl_num_commands`](../image.lm2#L58986):**
 
 ```lm2
 image\gpu\sokol\sgl_num_commands()
@@ -9989,15 +10367,17 @@ image\gpu\sokol\sgl_num_commands()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SOKOL_GL_API_DECL int sgl_num_vertices ( void )
 ```
 
 получить информацию о записанных vertex и командах в текущем context
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sgl_num_vertices`](../image.lm2#L54494):**
+**Форма вызова [`sgl_num_vertices`](../image.lm2#L58992):**
 
 ```lm2
 image\gpu\sokol\sgl_num_vertices()
@@ -10026,9 +10406,9 @@ image\gpu\sokol\sgl_num_vertices()
 SOKOL_GL_API_DECL void sgl_ortho ( float l , float r , float b , float t , float n , float f )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_ortho`](../image.lm2#L52466):**
+**Форма вызова [`sgl_ortho`](../image.lm2#L57277):**
 
 ```lm2
 image\gpu\sokol\sgl_ortho(input_l input_r input_b input_t input_n input_f)
@@ -10057,9 +10437,9 @@ image\gpu\sokol\sgl_ortho(input_l input_r input_b input_t input_n input_f)
 SOKOL_GL_API_DECL void sgl_perspective ( float fov_y , float aspect , float z_near , float z_far )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_perspective`](../image.lm2#L52438):**
+**Форма вызова [`sgl_perspective`](../image.lm2#L57249):**
 
 ```lm2
 image\gpu\sokol\sgl_perspective(input_fov_y input_aspect input_z_near input_z_far)
@@ -10085,9 +10465,9 @@ image\gpu\sokol\sgl_perspective(input_fov_y input_aspect input_z_near input_z_fa
 SOKOL_GL_API_DECL void sgl_point_size ( float s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_point_size`](../image.lm2#L52553):**
+**Форма вызова [`sgl_point_size`](../image.lm2#L57364):**
 
 ```lm2
 image\gpu\sokol\sgl_point_size(input_s)
@@ -10111,9 +10491,9 @@ image\gpu\sokol\sgl_point_size(input_s)
 SOKOL_GL_API_DECL void sgl_pop_matrix ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_pop_matrix`](../image.lm2#L54713):**
+**Форма вызова [`sgl_pop_matrix`](../image.lm2#L59558):**
 
 ```lm2
 image\gpu\sokol\sgl_pop_matrix()
@@ -10137,9 +10517,9 @@ image\gpu\sokol\sgl_pop_matrix()
 SOKOL_GL_API_DECL void sgl_pop_pipeline ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_pop_pipeline`](../image.lm2#L54718):**
+**Форма вызова [`sgl_pop_pipeline`](../image.lm2#L59563):**
 
 ```lm2
 image\gpu\sokol\sgl_pop_pipeline()
@@ -10163,9 +10543,9 @@ image\gpu\sokol\sgl_pop_pipeline()
 SOKOL_GL_API_DECL void sgl_push_matrix ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_push_matrix`](../image.lm2#L54723):**
+**Форма вызова [`sgl_push_matrix`](../image.lm2#L59568):**
 
 ```lm2
 image\gpu\sokol\sgl_push_matrix()
@@ -10189,9 +10569,9 @@ image\gpu\sokol\sgl_push_matrix()
 SOKOL_GL_API_DECL void sgl_push_pipeline ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_push_pipeline`](../image.lm2#L54728):**
+**Форма вызова [`sgl_push_pipeline`](../image.lm2#L59573):**
 
 ```lm2
 image\gpu\sokol\sgl_push_pipeline()
@@ -10213,13 +10593,15 @@ image\gpu\sokol\sgl_push_pipeline()
 |---|---|---|
 | `deg` | `float` | — |
 
+**Тип результата LMX:** `float`.
+
 ```c
 SOKOL_GL_API_DECL float sgl_rad ( float deg )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`sgl_rad`](../image.lm2#L52374):**
+**Форма вызова [`sgl_rad`](../image.lm2#L57185):**
 
 ```lm2
 image\gpu\sokol\sgl_rad(input_deg)
@@ -10248,9 +10630,9 @@ image\gpu\sokol\sgl_rad(input_deg)
 SOKOL_GL_API_DECL void sgl_rotate ( float angle_rad , float x , float y , float z )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_rotate`](../image.lm2#L52365):**
+**Форма вызова [`sgl_rotate`](../image.lm2#L57176):**
 
 ```lm2
 image\gpu\sokol\sgl_rotate(input_angle_rad input_x input_y input_z)
@@ -10278,9 +10660,9 @@ image\gpu\sokol\sgl_rotate(input_angle_rad input_x input_y input_z)
 SOKOL_GL_API_DECL void sgl_scale ( float x , float y , float z )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_scale`](../image.lm2#L52709):**
+**Форма вызова [`sgl_scale`](../image.lm2#L57520):**
 
 ```lm2
 image\gpu\sokol\sgl_scale(input_x input_y input_z)
@@ -10304,15 +10686,15 @@ image\gpu\sokol\sgl_scale(input_x input_y input_z)
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_scissor_rect ( int x , int y , int w , int h , bool origin_top_left )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_scissor_rect`](../image.lm2#L53802):**
+**Форма вызова [`sgl_scissor_rect`](../image.lm2#L58107):**
 
 ```lm2
 image\gpu\sokol\sgl_scissor_rect(input_x input_y input_w input_h input_origin_top_left)
@@ -10336,15 +10718,15 @@ image\gpu\sokol\sgl_scissor_rect(input_x input_y input_w input_h input_origin_to
 | `y` | `float` | — |
 | `w` | `float` | — |
 | `h` | `float` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_scissor_rectf ( float x , float y , float w , float h , bool origin_top_left )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_scissor_rectf`](../image.lm2#L53584):**
+**Форма вызова [`sgl_scissor_rectf`](../image.lm2#L57878):**
 
 ```lm2
 image\gpu\sokol\sgl_scissor_rectf(input_x input_y input_w input_h input_origin_top_left)
@@ -10364,15 +10746,15 @@ image\gpu\sokol\sgl_scissor_rectf(input_x input_y input_w input_h input_origin_t
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `c.sgl_context` | — |
+| `ctx` | `sgl_context` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_set_context ( sgl_context ctx )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_set_context`](../image.lm2#L52155):**
+**Форма вызова [`sgl_set_context`](../image.lm2#L61694):**
 
 ```lm2
 image\gpu\sokol\sgl_set_context(input_ctx)
@@ -10392,7 +10774,7 @@ image\gpu\sokol\sgl_set_context(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sgl_desc_t_9454b1aa23` | — |
+| `desc` | `@const_sgl_desc_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_setup ( const sgl_desc_t * desc )
@@ -10400,9 +10782,9 @@ SOKOL_GL_API_DECL void sgl_setup ( const sgl_desc_t * desc )
 
 настройка/выключение/разное
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_setup`](../image.lm2#L51221):**
+**Форма вызова [`sgl_setup`](../image.lm2#L59960):**
 
 ```lm2
 image\gpu\sokol\sgl_setup(input_desc)
@@ -10424,9 +10806,9 @@ image\gpu\sokol\sgl_setup(input_desc)
 SOKOL_GL_API_DECL void sgl_shutdown ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_shutdown`](../image.lm2#L54733):**
+**Форма вызова [`sgl_shutdown`](../image.lm2#L59578):**
 
 ```lm2
 image\gpu\sokol\sgl_shutdown()
@@ -10455,9 +10837,9 @@ SOKOL_GL_API_DECL void sgl_t2f ( float u , float v )
 
 эти function устанавливают только внутренний «текущий texcoord/цвет/размер точки» (действителен внутри или снаружи начала/конца)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_t2f`](../image.lm2#L52565):**
+**Форма вызова [`sgl_t2f`](../image.lm2#L57376):**
 
 ```lm2
 image\gpu\sokol\sgl_t2f(input_u input_v)
@@ -10475,16 +10857,16 @@ image\gpu\sokol\sgl_t2f(input_u input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tex_view` | `c.sg_view` | — |
-| `smp` | `c.sg_sampler` | — |
+| `tex_view` | `sg_view` | — |
+| `smp` | `sg_sampler` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_texture ( sg_view tex_view , sg_sampler smp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_texture`](../image.lm2#L53387):**
+**Форма вызова [`sgl_texture`](../image.lm2#L58627):**
 
 ```lm2
 image\gpu\sokol\sgl_texture(input_tex_view input_smp)
@@ -10512,9 +10894,9 @@ image\gpu\sokol\sgl_texture(input_tex_view input_smp)
 SOKOL_GL_API_DECL void sgl_translate ( float x , float y , float z )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_translate`](../image.lm2#L52716):**
+**Форма вызова [`sgl_translate`](../image.lm2#L57527):**
 
 ```lm2
 image\gpu\sokol\sgl_translate(input_x input_y input_z)
@@ -10541,9 +10923,9 @@ image\gpu\sokol\sgl_translate(input_x input_y input_z)
 SOKOL_GL_API_DECL void sgl_v2f ( float x , float y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v2f`](../image.lm2#L52607):**
+**Форма вызова [`sgl_v2f`](../image.lm2#L57418):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f(input_x input_y)
@@ -10565,15 +10947,15 @@ image\gpu\sokol\sgl_v2f(input_x input_y)
 |---|---|---|
 | `x` | `float` | — |
 | `y` | `float` | — |
-| `rgba` | `c.uint32_t` | — |
+| `rgba` | `uint32_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_c1i ( float x , float y , uint32_t rgba )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v2f_c1i`](../image.lm2#L53476):**
+**Форма вызова [`sgl_v2f_c1i`](../image.lm2#L58041):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_c1i(input_x input_y input_rgba)
@@ -10595,17 +10977,17 @@ image\gpu\sokol\sgl_v2f_c1i(input_x input_y input_rgba)
 |---|---|---|
 | `x` | `float` | — |
 | `y` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_c3b ( float x , float y , uint8_t r , uint8_t g , uint8_t b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v2f_c3b`](../image.lm2#L53493):**
+**Форма вызова [`sgl_v2f_c3b`](../image.lm2#L58058):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_c3b(input_x input_y input_r input_g input_b)
@@ -10635,9 +11017,9 @@ image\gpu\sokol\sgl_v2f_c3b(input_x input_y input_r input_g input_b)
 SOKOL_GL_API_DECL void sgl_v2f_c3f ( float x , float y , float r , float g , float b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v2f_c3f`](../image.lm2#L52623):**
+**Форма вызова [`sgl_v2f_c3f`](../image.lm2#L57434):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_c3f(input_x input_y input_r input_g input_b)
@@ -10659,18 +11041,18 @@ image\gpu\sokol\sgl_v2f_c3f(input_x input_y input_r input_g input_b)
 |---|---|---|
 | `x` | `float` | — |
 | `y` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_c4b ( float x , float y , uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v2f_c4b`](../image.lm2#L53512):**
+**Форма вызова [`sgl_v2f_c4b`](../image.lm2#L58077):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_c4b(input_x input_y input_r input_g input_b input_a)
@@ -10701,9 +11083,9 @@ image\gpu\sokol\sgl_v2f_c4b(input_x input_y input_r input_g input_b input_a)
 SOKOL_GL_API_DECL void sgl_v2f_c4f ( float x , float y , float r , float g , float b , float a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v2f_c4f`](../image.lm2#L52641):**
+**Форма вызова [`sgl_v2f_c4f`](../image.lm2#L57452):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_c4f(input_x input_y input_r input_g input_b input_a)
@@ -10732,9 +11114,9 @@ image\gpu\sokol\sgl_v2f_c4f(input_x input_y input_r input_g input_b input_a)
 SOKOL_GL_API_DECL void sgl_v2f_t2f ( float x , float y , float u , float v )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v2f_t2f`](../image.lm2#L52655):**
+**Форма вызова [`sgl_v2f_t2f`](../image.lm2#L57466):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_t2f(input_x input_y input_u input_v)
@@ -10758,15 +11140,15 @@ image\gpu\sokol\sgl_v2f_t2f(input_x input_y input_u input_v)
 | `y` | `float` | — |
 | `u` | `float` | — |
 | `v` | `float` | — |
-| `rgba` | `c.uint32_t` | — |
+| `rgba` | `uint32_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_t2f_c1i ( float x , float y , float u , float v , uint32_t rgba )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v2f_t2f_c1i`](../image.lm2#L53635):**
+**Форма вызова [`sgl_v2f_t2f_c1i`](../image.lm2#L57929):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_t2f_c1i(input_x input_y input_u input_v input_rgba)
@@ -10790,17 +11172,17 @@ image\gpu\sokol\sgl_v2f_t2f_c1i(input_x input_y input_u input_v input_rgba)
 | `y` | `float` | — |
 | `u` | `float` | — |
 | `v` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_t2f_c3b ( float x , float y , float u , float v , uint8_t r , uint8_t g , uint8_t b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v2f_t2f_c3b`](../image.lm2#L53656):**
+**Форма вызова [`sgl_v2f_t2f_c3b`](../image.lm2#L57950):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_t2f_c3b(input_x input_y input_u input_v input_r input_g input_b)
@@ -10832,9 +11214,9 @@ image\gpu\sokol\sgl_v2f_t2f_c3b(input_x input_y input_u input_v input_r input_g 
 SOKOL_GL_API_DECL void sgl_v2f_t2f_c3f ( float x , float y , float u , float v , float r , float g , float b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v2f_t2f_c3f`](../image.lm2#L52675):**
+**Форма вызова [`sgl_v2f_t2f_c3f`](../image.lm2#L57486):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_t2f_c3f(input_x input_y input_u input_v input_r input_g input_b)
@@ -10858,18 +11240,18 @@ image\gpu\sokol\sgl_v2f_t2f_c3f(input_x input_y input_u input_v input_r input_g 
 | `y` | `float` | — |
 | `u` | `float` | — |
 | `v` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_t2f_c4b ( float x , float y , float u , float v , uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v2f_t2f_c4b`](../image.lm2#L53679):**
+**Форма вызова [`sgl_v2f_t2f_c4b`](../image.lm2#L57973):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_t2f_c4b(input_x input_y input_u input_v input_r input_g input_b input_a)
@@ -10902,9 +11284,9 @@ image\gpu\sokol\sgl_v2f_t2f_c4b(input_x input_y input_u input_v input_r input_g 
 SOKOL_GL_API_DECL void sgl_v2f_t2f_c4f ( float x , float y , float u , float v , float r , float g , float b , float a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v2f_t2f_c4f`](../image.lm2#L52697):**
+**Форма вызова [`sgl_v2f_t2f_c4f`](../image.lm2#L57508):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_t2f_c4f(input_x input_y input_u input_v input_r input_g input_b input_a)
@@ -10932,9 +11314,9 @@ image\gpu\sokol\sgl_v2f_t2f_c4f(input_x input_y input_u input_v input_r input_g 
 SOKOL_GL_API_DECL void sgl_v3f ( float x , float y , float z )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v3f`](../image.lm2#L52723):**
+**Форма вызова [`sgl_v3f`](../image.lm2#L57534):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f(input_x input_y input_z)
@@ -10957,15 +11339,15 @@ image\gpu\sokol\sgl_v3f(input_x input_y input_z)
 | `x` | `float` | — |
 | `y` | `float` | — |
 | `z` | `float` | — |
-| `rgba` | `c.uint32_t` | — |
+| `rgba` | `uint32_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_c1i ( float x , float y , float z , uint32_t rgba )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v3f_c1i`](../image.lm2#L53527):**
+**Форма вызова [`sgl_v3f_c1i`](../image.lm2#L57988):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_c1i(input_x input_y input_z input_rgba)
@@ -10988,17 +11370,17 @@ image\gpu\sokol\sgl_v3f_c1i(input_x input_y input_z input_rgba)
 | `x` | `float` | — |
 | `y` | `float` | — |
 | `z` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_c3b ( float x , float y , float z , uint8_t r , uint8_t g , uint8_t b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v3f_c3b`](../image.lm2#L53546):**
+**Форма вызова [`sgl_v3f_c3b`](../image.lm2#L58007):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_c3b(input_x input_y input_z input_r input_g input_b)
@@ -11029,9 +11411,9 @@ image\gpu\sokol\sgl_v3f_c3b(input_x input_y input_z input_r input_g input_b)
 SOKOL_GL_API_DECL void sgl_v3f_c3f ( float x , float y , float z , float r , float g , float b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v3f_c3f`](../image.lm2#L52741):**
+**Форма вызова [`sgl_v3f_c3f`](../image.lm2#L57552):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_c3f(input_x input_y input_z input_r input_g input_b)
@@ -11054,18 +11436,18 @@ image\gpu\sokol\sgl_v3f_c3f(input_x input_y input_z input_r input_g input_b)
 | `x` | `float` | — |
 | `y` | `float` | — |
 | `z` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_c4b ( float x , float y , float z , uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v3f_c4b`](../image.lm2#L53567):**
+**Форма вызова [`sgl_v3f_c4b`](../image.lm2#L58028):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_c4b(input_x input_y input_z input_r input_g input_b input_a)
@@ -11097,9 +11479,9 @@ image\gpu\sokol\sgl_v3f_c4b(input_x input_y input_z input_r input_g input_b inpu
 SOKOL_GL_API_DECL void sgl_v3f_c4f ( float x , float y , float z , float r , float g , float b , float a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v3f_c4f`](../image.lm2#L52761):**
+**Форма вызова [`sgl_v3f_c4f`](../image.lm2#L57572):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_c4f(input_x input_y input_z input_r input_g input_b input_a)
@@ -11129,9 +11511,9 @@ image\gpu\sokol\sgl_v3f_c4f(input_x input_y input_z input_r input_g input_b inpu
 SOKOL_GL_API_DECL void sgl_v3f_t2f ( float x , float y , float z , float u , float v )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v3f_t2f`](../image.lm2#L52777):**
+**Форма вызова [`sgl_v3f_t2f`](../image.lm2#L57588):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_t2f(input_x input_y input_z input_u input_v)
@@ -11156,15 +11538,15 @@ image\gpu\sokol\sgl_v3f_t2f(input_x input_y input_z input_u input_v)
 | `z` | `float` | — |
 | `u` | `float` | — |
 | `v` | `float` | — |
-| `rgba` | `c.uint32_t` | — |
+| `rgba` | `uint32_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_t2f_c1i ( float x , float y , float z , float u , float v , uint32_t rgba )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v3f_t2f_c1i`](../image.lm2#L53698):**
+**Форма вызова [`sgl_v3f_t2f_c1i`](../image.lm2#L57813):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_t2f_c1i(input_x input_y input_z input_u input_v input_rgba)
@@ -11189,17 +11571,17 @@ image\gpu\sokol\sgl_v3f_t2f_c1i(input_x input_y input_z input_u input_v input_rg
 | `z` | `float` | — |
 | `u` | `float` | — |
 | `v` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_t2f_c3b ( float x , float y , float z , float u , float v , uint8_t r , uint8_t g , uint8_t b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v3f_t2f_c3b`](../image.lm2#L53721):**
+**Форма вызова [`sgl_v3f_t2f_c3b`](../image.lm2#L57836):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_t2f_c3b(input_x input_y input_z input_u input_v input_r input_g input_b)
@@ -11232,9 +11614,9 @@ image\gpu\sokol\sgl_v3f_t2f_c3b(input_x input_y input_z input_u input_v input_r 
 SOKOL_GL_API_DECL void sgl_v3f_t2f_c3f ( float x , float y , float z , float u , float v , float r , float g , float b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v3f_t2f_c3f`](../image.lm2#L52799):**
+**Форма вызова [`sgl_v3f_t2f_c3f`](../image.lm2#L57610):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_t2f_c3f(input_x input_y input_z input_u input_v input_r input_g input_b)
@@ -11259,18 +11641,18 @@ image\gpu\sokol\sgl_v3f_t2f_c3f(input_x input_y input_z input_u input_v input_r 
 | `z` | `float` | — |
 | `u` | `float` | — |
 | `v` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_t2f_c4b ( float x , float y , float z , float u , float v , uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v3f_t2f_c4b`](../image.lm2#L53746):**
+**Форма вызова [`sgl_v3f_t2f_c4b`](../image.lm2#L57861):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_t2f_c4b(input_x input_y input_z input_u input_v input_r input_g input_b input_a)
@@ -11304,9 +11686,9 @@ image\gpu\sokol\sgl_v3f_t2f_c4b(input_x input_y input_z input_u input_v input_r 
 SOKOL_GL_API_DECL void sgl_v3f_t2f_c4f ( float x , float y , float z , float u , float v , float r , float g , float b , float a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_v3f_t2f_c4f`](../image.lm2#L52823):**
+**Форма вызова [`sgl_v3f_t2f_c4f`](../image.lm2#L57634):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_t2f_c4f(input_x input_y input_z input_u input_v input_r input_g input_b input_a)
@@ -11330,15 +11712,15 @@ image\gpu\sokol\sgl_v3f_t2f_c4f(input_x input_y input_z input_u input_v input_r 
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_viewport ( int x , int y , int w , int h , bool origin_top_left )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_viewport`](../image.lm2#L53811):**
+**Форма вызова [`sgl_viewport`](../image.lm2#L58116):**
 
 ```lm2
 image\gpu\sokol\sgl_viewport(input_x input_y input_w input_h input_origin_top_left)
@@ -11362,15 +11744,15 @@ image\gpu\sokol\sgl_viewport(input_x input_y input_w input_h input_origin_top_le
 | `y` | `float` | — |
 | `w` | `float` | — |
 | `h` | `float` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_viewportf ( float x , float y , float w , float h , bool origin_top_left )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sgl_viewportf`](../image.lm2#L53593):**
+**Форма вызова [`sgl_viewportf`](../image.lm2#L57887):**
 
 ```lm2
 image\gpu\sokol\sgl_viewportf(input_x input_y input_w input_h input_origin_top_left)
@@ -11390,13 +11772,15 @@ image\gpu\sokol\sgl_viewportf(input_x input_y input_w input_h input_origin_top_l
 
 Без аргументов.
 
+**Тип результата LMX:** `sg_environment`.
+
 ```c
 SOKOL_GLUE_API_DECL sg_environment sglue_environment ( void )
 ```
 
-**Native result:** `sg_environment`.
+**Нативный результат:** `sg_environment`.
 
-**Форма вызова [`sglue_environment`](../image.lm2#L54267):**
+**Форма вызова [`sglue_environment`](../image.lm2#L59225):**
 
 ```lm2
 image\gpu\sokol\sglue_environment()
@@ -11416,13 +11800,15 @@ image\gpu\sokol\sglue_environment()
 
 Без аргументов.
 
+**Тип результата LMX:** `sg_swapchain`.
+
 ```c
 SOKOL_GLUE_API_DECL sg_swapchain sglue_swapchain ( void )
 ```
 
-**Native result:** `sg_swapchain`.
+**Нативный результат:** `sg_swapchain`.
 
-**Форма вызова [`sglue_swapchain`](../image.lm2#L54339):**
+**Форма вызова [`sglue_swapchain`](../image.lm2#L59297):**
 
 ```lm2
 image\gpu\sokol\sglue_swapchain()
@@ -11444,7 +11830,9 @@ image\gpu\sokol\sglue_swapchain()
 |---|---|---|
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_slbx_letterbox_desc_31ddf76502` | — |
+| `desc` | `@const_slbx_letterbox_desc` | — |
+
+**Тип результата LMX:** `slbx_viewport`.
 
 ```c
 SOKOL_LETTERBOX_API_DECL slbx_viewport slbx_letterbox ( int width , int height , const slbx_letterbox_desc * desc )
@@ -11452,9 +11840,9 @@ SOKOL_LETTERBOX_API_DECL slbx_viewport slbx_letterbox ( int width , int height ,
 
 вычислить viewport для содержимого с фиксированным соотношением сторон 'letterboxing' во фреймбуфере с переменным соотношением сторон
 
-**Native result:** `slbx_viewport`.
+**Нативный результат:** `slbx_viewport`.
 
-**Форма вызова [`slbx_letterbox`](../image.lm2#L53785):**
+**Форма вызова [`slbx_letterbox`](../image.lm2#L58156):**
 
 ```lm2
 image\gpu\sokol\slbx_letterbox(input_width input_height input_desc)
@@ -11472,12 +11860,12 @@ image\gpu\sokol\slbx_letterbox(input_width input_height input_desc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
-| `log_level` | `c.uint32_t` | — |
-| `log_item` | `c.uint32_t` | — |
-| `message` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
-| `line_nr` | `c.uint32_t` | — |
-| `filename` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `tag` | `const_char_ptr` | — |
+| `log_level` | `uint32_t` | — |
+| `log_item` | `uint32_t` | — |
+| `message` | `const_char_ptr` | — |
+| `line_nr` | `uint32_t` | — |
+| `filename` | `const_char_ptr` | — |
 | `user_data` | `@` | — |
 
 ```c
@@ -11488,9 +11876,9 @@ SOKOL_LOG_API_DECL void slog_func ( const char * tag , uint32_t log_level , uint
 
 saudio_setup(&(saudio_desc){ .logger = { .func = slog_func } });
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`slog_func`](../image.lm2#L52960):**
+**Форма вызова [`slog_func`](../image.lm2#L57782):**
 
 ```lm2
 image\gpu\sokol\slog_func(input_tag input_log_level input_log_item input_message input_line_nr input_filename input_user_data)
@@ -11511,13 +11899,15 @@ image\gpu\sokol\slog_func(input_tag input_log_level input_log_item input_message
 | `size` | `size_t` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 SOKOL_MEMTRACK_API_DECL void * smemtrack_alloc ( size_t size , void * user_data )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`smemtrack_alloc`](../image.lm2#L53904):**
+**Форма вызова [`smemtrack_alloc`](../image.lm2#L58662):**
 
 ```lm2
 image\gpu\sokol\smemtrack_alloc(input_size input_user_data)
@@ -11544,9 +11934,9 @@ image\gpu\sokol\smemtrack_alloc(input_size input_user_data)
 SOKOL_MEMTRACK_API_DECL void smemtrack_free ( void * ptr , void * user_data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`smemtrack_free`](../image.lm2#L54749):**
+**Форма вызова [`smemtrack_free`](../image.lm2#L59594):**
 
 ```lm2
 image\gpu\sokol\smemtrack_free(input_ptr input_user_data)
@@ -11566,13 +11956,15 @@ image\gpu\sokol\smemtrack_free(input_ptr input_user_data)
 
 Без аргументов.
 
+**Тип результата LMX:** `smemtrack_info_t`.
+
 ```c
 SOKOL_MEMTRACK_API_DECL smemtrack_info_t smemtrack_info ( void )
 ```
 
-**Native result:** `smemtrack_info_t`.
+**Нативный результат:** `smemtrack_info_t`.
 
-**Форма вызова [`smemtrack_info`](../image.lm2#L54376):**
+**Форма вызова [`smemtrack_info`](../image.lm2#L59334):**
 
 ```lm2
 image\gpu\sokol\smemtrack_info()
@@ -11593,7 +11985,9 @@ image\gpu\sokol\smemtrack_info()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `argc` | `int` | — |
-| `argv` | `c.lmx_graphics_sokol_char_b7647c840a` | — |
+| `argv` | `char_ptr_array_parameter` | — |
+
+**Тип результата LMX:** `sapp_desc`.
 
 ```c
 extern sapp_desc sokol_main ( int argc , char * argv [ ] )
@@ -11601,9 +11995,9 @@ extern sapp_desc sokol_main ( int argc , char * argv [ ] )
 
 это всего лишь заглушка, поэтому linker не жалуется
 
-**Native result:** `sapp_desc`.
+**Нативный результат:** `sapp_desc`.
 
-**Форма вызова [`sokol_main`](../image.lm2#L53759):**
+**Форма вызова [`sokol_main`](../image.lm2#L58090):**
 
 ```lm2
 image\gpu\sokol\sokol_main(input_argc input_argv)
@@ -11621,16 +12015,18 @@ image\gpu\sokol\sokol_main(input_argc input_argv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tiles` | `c.uint32_t` | — |
+| `tiles` | `uint32_t` | — |
 | `vertex_size` | `size_t` | — |
+
+**Тип результата LMX:** `sshape_sizes_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_box_sizes ( uint32_t tiles , size_t vertex_size )
 ```
 
-**Native result:** `sshape_sizes_t`.
+**Нативный результат:** `sshape_sizes_t`.
 
-**Форма вызова [`sshape_box_sizes`](../image.lm2#L53456):**
+**Форма вызова [`sshape_box_sizes`](../image.lm2#L58674):**
 
 ```lm2
 image\gpu\sokol\sshape_box_sizes(input_tiles input_vertex_size)
@@ -11650,16 +12046,16 @@ image\gpu\sokol\sshape_box_sizes(input_tiles input_vertex_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.sshape_state_t` | — |
-| `params` | `c.lmx_graphics_sokol_readonly_sshape_box_t_860a8fee72` | — |
+| `state` | `@sshape_state_t` | — |
+| `params` | `@const_sshape_box_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_box ( sshape_state_t * state , const sshape_box_t * params )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sshape_build_box`](../image.lm2#L53847):**
+**Форма вызова [`sshape_build_box`](../image.lm2#L58211):**
 
 ```lm2
 image\gpu\sokol\sshape_build_box(input_state input_params)
@@ -11679,16 +12075,16 @@ image\gpu\sokol\sshape_build_box(input_state input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.sshape_state_t` | — |
-| `params` | `c.lmx_graphics_sokol_readonly_sshape_cylinder_t_197ea0e2e1` | — |
+| `state` | `@sshape_state_t` | — |
+| `params` | `@const_sshape_cylinder_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_cylinder ( sshape_state_t * state , const sshape_cylinder_t * params )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sshape_build_cylinder`](../image.lm2#L53858):**
+**Форма вызова [`sshape_build_cylinder`](../image.lm2#L58222):**
 
 ```lm2
 image\gpu\sokol\sshape_build_cylinder(input_state input_params)
@@ -11708,8 +12104,8 @@ image\gpu\sokol\sshape_build_cylinder(input_state input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.sshape_state_t` | — |
-| `params` | `c.lmx_graphics_sokol_readonly_sshape_plane_t_2d5f0260d2` | — |
+| `state` | `@sshape_state_t` | — |
+| `params` | `@const_sshape_plane_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_plane ( sshape_state_t * state , const sshape_plane_t * params )
@@ -11717,9 +12113,9 @@ SOKOL_SHAPE_API_DECL void sshape_build_plane ( sshape_state_t * state , const ss
 
 function построения фигур
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sshape_build_plane`](../image.lm2#L53870):**
+**Форма вызова [`sshape_build_plane`](../image.lm2#L58234):**
 
 ```lm2
 image\gpu\sokol\sshape_build_plane(input_state input_params)
@@ -11737,16 +12133,16 @@ image\gpu\sokol\sshape_build_plane(input_state input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.sshape_state_t` | — |
-| `params` | `c.lmx_graphics_sokol_readonly_sshape_sphere_t_3504b77cd1` | — |
+| `state` | `@sshape_state_t` | — |
+| `params` | `@const_sshape_sphere_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_sphere ( sshape_state_t * state , const sshape_sphere_t * params )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sshape_build_sphere`](../image.lm2#L53881):**
+**Форма вызова [`sshape_build_sphere`](../image.lm2#L58245):**
 
 ```lm2
 image\gpu\sokol\sshape_build_sphere(input_state input_params)
@@ -11766,16 +12162,16 @@ image\gpu\sokol\sshape_build_sphere(input_state input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.sshape_state_t` | — |
-| `params` | `c.lmx_graphics_sokol_readonly_sshape_torus_t_ab834feb38` | — |
+| `state` | `@sshape_state_t` | — |
+| `params` | `@const_sshape_torus_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_torus ( sshape_state_t * state , const sshape_torus_t * params )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sshape_build_torus`](../image.lm2#L53892):**
+**Форма вызова [`sshape_build_torus`](../image.lm2#L58256):**
 
 ```lm2
 image\gpu\sokol\sshape_build_torus(input_state input_params)
@@ -11795,17 +12191,19 @@ image\gpu\sokol\sshape_build_torus(input_state input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL uint32_t sshape_color_3b ( uint8_t r , uint8_t g , uint8_t b )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`sshape_color_3b`](../image.lm2#L52260):**
+**Форма вызова [`sshape_color_3b`](../image.lm2#L61879):**
 
 ```lm2
 image\gpu\sokol\sshape_color_3b(input_r input_g input_b)
@@ -11829,13 +12227,15 @@ image\gpu\sokol\sshape_color_3b(input_r input_g input_b)
 | `g` | `float` | — |
 | `b` | `float` | — |
 
+**Тип результата LMX:** `uint32_t`.
+
 ```c
 SOKOL_SHAPE_API_DECL uint32_t sshape_color_3f ( float r , float g , float b )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`sshape_color_3f`](../image.lm2#L52488):**
+**Форма вызова [`sshape_color_3f`](../image.lm2#L57299):**
 
 ```lm2
 image\gpu\sokol\sshape_color_3f(input_r input_g input_b)
@@ -11855,18 +12255,20 @@ image\gpu\sokol\sshape_color_3f(input_r input_g input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL uint32_t sshape_color_4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`sshape_color_4b`](../image.lm2#L52318):**
+**Форма вызова [`sshape_color_4b`](../image.lm2#L61937):**
 
 ```lm2
 image\gpu\sokol\sshape_color_4b(input_r input_g input_b input_a)
@@ -11891,15 +12293,17 @@ image\gpu\sokol\sshape_color_4b(input_r input_g input_b input_a)
 | `b` | `float` | — |
 | `a` | `float` | — |
 
+**Тип результата LMX:** `uint32_t`.
+
 ```c
 SOKOL_SHAPE_API_DECL uint32_t sshape_color_4f ( float r , float g , float b , float a )
 ```
 
 вспомогательные function для создания упакованного значения цвета из чисел с плавающей запятой или byte
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`sshape_color_4f`](../image.lm2#L52523):**
+**Форма вызова [`sshape_color_4f`](../image.lm2#L57334):**
 
 ```lm2
 image\gpu\sokol\sshape_color_4f(input_r input_g input_b input_a)
@@ -11917,15 +12321,17 @@ image\gpu\sokol\sshape_color_4f(input_r input_g input_b input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**Тип результата LMX:** `sg_vertex_attr_state`.
 
 ```c
 SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_color_vertex_attr_state ( const sshape_state_t * state )
 ```
 
-**Native result:** `sg_vertex_attr_state`.
+**Нативный результат:** `sg_vertex_attr_state`.
 
-**Форма вызова [`sshape_color_vertex_attr_state`](../image.lm2#L51256):**
+**Форма вызова [`sshape_color_vertex_attr_state`](../image.lm2#L59995):**
 
 ```lm2
 image\gpu\sokol\sshape_color_vertex_attr_state(input_state)
@@ -11945,17 +12351,19 @@ image\gpu\sokol\sshape_color_vertex_attr_state(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `slices` | `c.uint32_t` | — |
-| `stacks` | `c.uint32_t` | — |
+| `slices` | `uint32_t` | — |
+| `stacks` | `uint32_t` | — |
 | `vertex_size` | `size_t` | — |
+
+**Тип результата LMX:** `sshape_sizes_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_cylinder_sizes ( uint32_t slices , uint32_t stacks , size_t vertex_size )
 ```
 
-**Native result:** `sshape_sizes_t`.
+**Нативный результат:** `sshape_sizes_t`.
 
-**Форма вызова [`sshape_cylinder_sizes`](../image.lm2#L53437):**
+**Форма вызова [`sshape_cylinder_sizes`](../image.lm2#L58708):**
 
 ```lm2
 image\gpu\sokol\sshape_cylinder_sizes(input_slices input_stacks input_vertex_size)
@@ -11975,7 +12383,9 @@ image\gpu\sokol\sshape_cylinder_sizes(input_slices input_stacks input_vertex_siz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**Тип результата LMX:** `sshape_element_range_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_element_range_t sshape_element_range ( const sshape_state_t * state )
@@ -11983,9 +12393,9 @@ SOKOL_SHAPE_API_DECL sshape_element_range_t sshape_element_range ( const sshape_
 
 извлечь структуры desc sokol-gfx и диапазоны примитивов из состояния сборки
 
-**Native result:** `sshape_element_range_t`.
+**Нативный результат:** `sshape_element_range_t`.
 
-**Форма вызова [`sshape_element_range`](../image.lm2#L51290):**
+**Форма вызова [`sshape_element_range`](../image.lm2#L60029):**
 
 ```lm2
 image\gpu\sokol\sshape_element_range(input_state)
@@ -12003,15 +12413,17 @@ image\gpu\sokol\sshape_element_range(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**Тип результата LMX:** `sg_buffer_desc`.
 
 ```c
 SOKOL_SHAPE_API_DECL sg_buffer_desc sshape_index_buffer_desc ( const sshape_state_t * state )
 ```
 
-**Native result:** `sg_buffer_desc`.
+**Нативный результат:** `sg_buffer_desc`.
 
-**Форма вызова [`sshape_index_buffer_desc`](../image.lm2#L51242):**
+**Форма вызова [`sshape_index_buffer_desc`](../image.lm2#L59981):**
 
 ```lm2
 image\gpu\sokol\sshape_index_buffer_desc(input_state)
@@ -12031,7 +12443,9 @@ image\gpu\sokol\sshape_index_buffer_desc(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
+| `m` | `const_float_array_16_parameter` | — |
+
+**Тип результата LMX:** `sshape_mat4_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_mat4_t sshape_mat4 ( const float m [ 16 ] )
@@ -12039,9 +12453,9 @@ SOKOL_SHAPE_API_DECL sshape_mat4_t sshape_mat4 ( const float m [ 16 ] )
 
 function адаптера для заполнения матричной структуры из универсального float[16] array
 
-**Native result:** `sshape_mat4_t`.
+**Нативный результат:** `sshape_mat4_t`.
 
-**Форма вызова [`sshape_mat4`](../image.lm2#L50827):**
+**Форма вызова [`sshape_mat4`](../image.lm2#L56703):**
 
 ```lm2
 image\gpu\sokol\sshape_mat4(input_m)
@@ -12059,15 +12473,17 @@ image\gpu\sokol\sshape_mat4(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
+| `m` | `const_float_array_16_parameter` | — |
+
+**Тип результата LMX:** `sshape_mat4_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_mat4_t sshape_mat4_transpose ( const float m [ 16 ] )
 ```
 
-**Native result:** `sshape_mat4_t`.
+**Нативный результат:** `sshape_mat4_t`.
 
-**Форма вызова [`sshape_mat4_transpose`](../image.lm2#L50832):**
+**Форма вызова [`sshape_mat4_transpose`](../image.lm2#L56708):**
 
 ```lm2
 image\gpu\sokol\sshape_mat4_transpose(input_m)
@@ -12087,15 +12503,17 @@ image\gpu\sokol\sshape_mat4_transpose(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**Тип результата LMX:** `sg_vertex_attr_state`.
 
 ```c
 SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_normal_vertex_attr_state ( const sshape_state_t * state )
 ```
 
-**Native result:** `sg_vertex_attr_state`.
+**Нативный результат:** `sg_vertex_attr_state`.
 
-**Форма вызова [`sshape_normal_vertex_attr_state`](../image.lm2#L51261):**
+**Форма вызова [`sshape_normal_vertex_attr_state`](../image.lm2#L60000):**
 
 ```lm2
 image\gpu\sokol\sshape_normal_vertex_attr_state(input_state)
@@ -12115,8 +12533,10 @@ image\gpu\sokol\sshape_normal_vertex_attr_state(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tiles` | `c.uint32_t` | — |
+| `tiles` | `uint32_t` | — |
 | `vertex_size` | `size_t` | — |
+
+**Тип результата LMX:** `sshape_sizes_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_plane_sizes ( uint32_t tiles , size_t vertex_size )
@@ -12124,9 +12544,9 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_plane_sizes ( uint32_t tiles , size_t
 
 запросить требуемые размеры buffer vertex и index в byte
 
-**Native result:** `sshape_sizes_t`.
+**Нативный результат:** `sshape_sizes_t`.
 
-**Форма вызова [`sshape_plane_sizes`](../image.lm2#L53463):**
+**Форма вызова [`sshape_plane_sizes`](../image.lm2#L58681):**
 
 ```lm2
 image\gpu\sokol\sshape_plane_sizes(input_tiles input_vertex_size)
@@ -12144,15 +12564,17 @@ image\gpu\sokol\sshape_plane_sizes(input_tiles input_vertex_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**Тип результата LMX:** `sg_vertex_attr_state`.
 
 ```c
 SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_position_vertex_attr_state ( const sshape_state_t * state )
 ```
 
-**Native result:** `sg_vertex_attr_state`.
+**Нативный результат:** `sg_vertex_attr_state`.
 
-**Форма вызова [`sshape_position_vertex_attr_state`](../image.lm2#L51266):**
+**Форма вызова [`sshape_position_vertex_attr_state`](../image.lm2#L60005):**
 
 ```lm2
 image\gpu\sokol\sshape_position_vertex_attr_state(input_state)
@@ -12172,17 +12594,19 @@ image\gpu\sokol\sshape_position_vertex_attr_state(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `slices` | `c.uint32_t` | — |
-| `stacks` | `c.uint32_t` | — |
+| `slices` | `uint32_t` | — |
+| `stacks` | `uint32_t` | — |
 | `vertex_size` | `size_t` | — |
+
+**Тип результата LMX:** `sshape_sizes_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_sphere_sizes ( uint32_t slices , uint32_t stacks , size_t vertex_size )
 ```
 
-**Native result:** `sshape_sizes_t`.
+**Нативный результат:** `sshape_sizes_t`.
 
-**Форма вызова [`sshape_sphere_sizes`](../image.lm2#L53444):**
+**Форма вызова [`sshape_sphere_sizes`](../image.lm2#L58715):**
 
 ```lm2
 image\gpu\sokol\sshape_sphere_sizes(input_slices input_stacks input_vertex_size)
@@ -12202,15 +12626,17 @@ image\gpu\sokol\sshape_sphere_sizes(input_slices input_stacks input_vertex_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**Тип результата LMX:** `sg_vertex_attr_state`.
 
 ```c
 SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_texcoord_vertex_attr_state ( const sshape_state_t * state )
 ```
 
-**Native result:** `sg_vertex_attr_state`.
+**Нативный результат:** `sg_vertex_attr_state`.
 
-**Форма вызова [`sshape_texcoord_vertex_attr_state`](../image.lm2#L51271):**
+**Форма вызова [`sshape_texcoord_vertex_attr_state`](../image.lm2#L60010):**
 
 ```lm2
 image\gpu\sokol\sshape_texcoord_vertex_attr_state(input_state)
@@ -12230,17 +12656,19 @@ image\gpu\sokol\sshape_texcoord_vertex_attr_state(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sides` | `c.uint32_t` | — |
-| `rings` | `c.uint32_t` | — |
+| `sides` | `uint32_t` | — |
+| `rings` | `uint32_t` | — |
 | `vertex_size` | `size_t` | — |
+
+**Тип результата LMX:** `sshape_sizes_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_torus_sizes ( uint32_t sides , uint32_t rings , size_t vertex_size )
 ```
 
-**Native result:** `sshape_sizes_t`.
+**Нативный результат:** `sshape_sizes_t`.
 
-**Форма вызова [`sshape_torus_sizes`](../image.lm2#L53424):**
+**Форма вызова [`sshape_torus_sizes`](../image.lm2#L58695):**
 
 ```lm2
 image\gpu\sokol\sshape_torus_sizes(input_sides input_rings input_vertex_size)
@@ -12260,15 +12688,17 @@ image\gpu\sokol\sshape_torus_sizes(input_sides input_rings input_vertex_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**Тип результата LMX:** `sg_buffer_desc`.
 
 ```c
 SOKOL_SHAPE_API_DECL sg_buffer_desc sshape_vertex_buffer_desc ( const sshape_state_t * state )
 ```
 
-**Native result:** `sg_buffer_desc`.
+**Нативный результат:** `sg_buffer_desc`.
 
-**Форма вызова [`sshape_vertex_buffer_desc`](../image.lm2#L51247):**
+**Форма вызова [`sshape_vertex_buffer_desc`](../image.lm2#L59986):**
 
 ```lm2
 image\gpu\sokol\sshape_vertex_buffer_desc(input_state)
@@ -12288,15 +12718,17 @@ image\gpu\sokol\sshape_vertex_buffer_desc(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**Тип результата LMX:** `sg_vertex_buffer_layout_state`.
 
 ```c
 SOKOL_SHAPE_API_DECL sg_vertex_buffer_layout_state sshape_vertex_buffer_layout_state ( const sshape_state_t * state )
 ```
 
-**Native result:** `sg_vertex_buffer_layout_state`.
+**Нативный результат:** `sg_vertex_buffer_layout_state`.
 
-**Форма вызова [`sshape_vertex_buffer_layout_state`](../image.lm2#L51280):**
+**Форма вызова [`sshape_vertex_buffer_layout_state`](../image.lm2#L60019):**
 
 ```lm2
 image\gpu\sokol\sshape_vertex_buffer_layout_state(input_state)
@@ -12316,7 +12748,9 @@ image\gpu\sokol\sshape_vertex_buffer_layout_state(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `components` | `c.lmx_graphics_sokol_readonly_sshape_optional_components_t_8942165b94` | — |
+| `components` | `@const_sshape_optional_components_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL size_t sshape_vertex_size ( const sshape_optional_components_t * components )
@@ -12324,9 +12758,9 @@ SOKOL_SHAPE_API_DECL size_t sshape_vertex_size ( const sshape_optional_component
 
 вычислить размер vertex с учетом необязательных компонентов
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`sshape_vertex_size`](../image.lm2#L51232):**
+**Форма вызова [`sshape_vertex_size`](../image.lm2#L59971):**
 
 ```lm2
 image\gpu\sokol\sshape_vertex_size(input_components)
@@ -12344,16 +12778,18 @@ image\gpu\sokol\sshape_vertex_size(input_components)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `new_ticks` | `c.uint64_t` | — |
-| `old_ticks` | `c.uint64_t` | — |
+| `new_ticks` | `uint64_t` | — |
+| `old_ticks` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 SOKOL_TIME_API_DECL uint64_t stm_diff ( uint64_t new_ticks , uint64_t old_ticks )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`stm_diff`](../image.lm2#L52213):**
+**Форма вызова [`stm_diff`](../image.lm2#L61832):**
 
 ```lm2
 image\gpu\sokol\stm_diff(input_new_ticks input_old_ticks)
@@ -12373,15 +12809,17 @@ image\gpu\sokol\stm_diff(input_new_ticks input_old_ticks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `last_time` | `@c.uint64_t` | — |
+| `last_time` | `@uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 SOKOL_TIME_API_DECL uint64_t stm_laptime ( uint64_t * last_time )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`stm_laptime`](../image.lm2#L54759):**
+**Форма вызова [`stm_laptime`](../image.lm2#L60039):**
 
 ```lm2
 image\gpu\sokol\stm_laptime(input_last_time)
@@ -12401,15 +12839,17 @@ image\gpu\sokol\stm_laptime(input_last_time)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ticks` | `c.uint64_t` | — |
+| `ticks` | `uint64_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 SOKOL_TIME_API_DECL double stm_ms ( uint64_t ticks )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`stm_ms`](../image.lm2#L52231):**
+**Форма вызова [`stm_ms`](../image.lm2#L61850):**
 
 ```lm2
 image\gpu\sokol\stm_ms(input_ticks)
@@ -12429,13 +12869,15 @@ image\gpu\sokol\stm_ms(input_ticks)
 
 Без аргументов.
 
+**Тип результата LMX:** `uint64_t`.
+
 ```c
 SOKOL_TIME_API_DECL uint64_t stm_now ( void )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`stm_now`](../image.lm2#L54390):**
+**Форма вызова [`stm_now`](../image.lm2#L59348):**
 
 ```lm2
 image\gpu\sokol\stm_now()
@@ -12455,15 +12897,17 @@ image\gpu\sokol\stm_now()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ticks` | `c.uint64_t` | — |
+| `ticks` | `uint64_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 SOKOL_TIME_API_DECL double stm_ns ( uint64_t ticks )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`stm_ns`](../image.lm2#L52236):**
+**Форма вызова [`stm_ns`](../image.lm2#L61855):**
 
 ```lm2
 image\gpu\sokol\stm_ns(input_ticks)
@@ -12483,15 +12927,17 @@ image\gpu\sokol\stm_ns(input_ticks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame_ticks` | `c.uint64_t` | — |
+| `frame_ticks` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 SOKOL_TIME_API_DECL uint64_t stm_round_to_common_refresh_rate ( uint64_t frame_ticks )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`stm_round_to_common_refresh_rate`](../image.lm2#L52202):**
+**Форма вызова [`stm_round_to_common_refresh_rate`](../image.lm2#L61821):**
 
 ```lm2
 image\gpu\sokol\stm_round_to_common_refresh_rate(input_frame_ticks)
@@ -12511,15 +12957,17 @@ image\gpu\sokol\stm_round_to_common_refresh_rate(input_frame_ticks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ticks` | `c.uint64_t` | — |
+| `ticks` | `uint64_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 SOKOL_TIME_API_DECL double stm_sec ( uint64_t ticks )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`stm_sec`](../image.lm2#L52241):**
+**Форма вызова [`stm_sec`](../image.lm2#L61860):**
 
 ```lm2
 image\gpu\sokol\stm_sec(input_ticks)
@@ -12543,9 +12991,9 @@ image\gpu\sokol\stm_sec(input_ticks)
 SOKOL_TIME_API_DECL void stm_setup ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stm_setup`](../image.lm2#L54738):**
+**Форма вызова [`stm_setup`](../image.lm2#L59583):**
 
 ```lm2
 image\gpu\sokol\stm_setup()
@@ -12565,15 +13013,17 @@ image\gpu\sokol\stm_setup()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start_ticks` | `c.uint64_t` | — |
+| `start_ticks` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 SOKOL_TIME_API_DECL uint64_t stm_since ( uint64_t start_ticks )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`stm_since`](../image.lm2#L52222):**
+**Форма вызова [`stm_since`](../image.lm2#L61841):**
 
 ```lm2
 image\gpu\sokol\stm_since(input_start_ticks)
@@ -12593,15 +13043,17 @@ image\gpu\sokol\stm_since(input_start_ticks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ticks` | `c.uint64_t` | — |
+| `ticks` | `uint64_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 SOKOL_TIME_API_DECL double stm_us ( uint64_t ticks )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`stm_us`](../image.lm2#L52246):**
+**Форма вызова [`stm_us`](../image.lm2#L61865):**
 
 ```lm2
 image\gpu\sokol\stm_us(input_ticks)

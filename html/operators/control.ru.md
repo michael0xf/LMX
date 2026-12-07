@@ -24,9 +24,9 @@ PID-регулятор хранит состояние между измерен
 | `pid` | Состояние PID. До первого обновления задают `Kp`, `Ki`, `Kd`, период `T` в секундах и ограничения выхода/интегратора. |
 | `setpoint`, `measurement` | Желаемое и измеренное значения; ошибка вычисляется как `setpoint − measurement`, результат — новое управление. |
 
-- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L25)
+- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L35)
 
-  **Форма вызова [`PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L25):**
+  **Форма вызова [`PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L35):**
 
   ```lm2
   control\pid\PIDController_Init(input_pid)
@@ -38,9 +38,9 @@ PID-регулятор хранит состояние между измерен
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_pid.ru.md#method-capi_3b81ddd5a532c191).
 
-- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L16)
+- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L26)
 
-  **Форма вызова [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L16):**
+  **Форма вызова [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L26):**
 
   ```lm2
   control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
@@ -62,7 +62,7 @@ PID-регулятор хранит состояние между измерен
 ```lm2
 Examples:
     usage:
-        @c.PIDController: pid
+        @control\pid\PIDController: pid
         float: setpoint
         float: measurement
         return: float
@@ -84,6 +84,6 @@ Examples:
 
 Проверка ожидает нативный результат: `4.0 ± 0.000001`.
 
-[Пример LMX](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L71)
+[Пример LMX](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L57) · [Проверка LMX](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L72)
 
 Статус исполнения проверок: `NOT_RUN`.

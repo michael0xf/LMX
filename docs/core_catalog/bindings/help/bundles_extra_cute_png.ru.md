@@ -13,12 +13,14 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_path_image` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
-| `out_path_atlas_txt` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
-| `atlas` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
-| `imgs` | `c.lmx_bundles_extra_cute_png_readonly_cp_atlas_image_t_8eb6a894fe` | — |
+| `out_path_image` | `const_char_ptr` | — |
+| `out_path_atlas_txt` | `const_char_ptr` | — |
+| `atlas` | `@const_cp_image_t` | — |
+| `imgs` | `@const_cp_atlas_image_t` | — |
 | `img_count` | `int` | — |
-| `names` | `c.lmx_bundles_extra_cute_png_readonly_char_2693f862b6` | — |
+| `names` | `const_char_ptr_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cp_default_save_atlas ( const char * out_path_image , const char * out_path_atlas_txt , const cp_image_t * atlas , const cp_atlas_image_t * imgs , int img_count , const char * * names )
@@ -26,9 +28,9 @@ int cp_default_save_atlas ( const char * out_path_image , const char * out_path_
 
 Достойная function "default", готовая к использованию «из коробки». Сохраняет удобный для анализа текстовый информационный файл вместе с изображением атласа. Параметр `names` может быть опционально NULL.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cp_default_save_atlas`](../image.lm2#L2056):**
+**Форма вызова [`cp_default_save_atlas`](../image.lm2#L2453):**
 
 ```lm2
 image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_txt input_atlas input_imgs input_img_count input_names)
@@ -46,7 +48,9 @@ image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_t
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `@c.cp_indexed_image_t` | — |
+| `img` | `@cp_indexed_image_t` | — |
+
+**Тип результата LMX:** `cp_image_t`.
 
 ```c
 cp_image_t cp_depallete_indexed_image ( cp_indexed_image_t * img )
@@ -54,9 +58,9 @@ cp_image_t cp_depallete_indexed_image ( cp_indexed_image_t * img )
 
 конвертирует изображение из палитры в стандартное изображение RGBA, бесплатно вызывая cp_image_t::pix после завершения
 
-**Native result:** `cp_image_t`.
+**Нативный результат:** `cp_image_t`.
 
-**Форма вызова [`cp_depallete_indexed_image`](../image.lm2#L2166):**
+**Форма вызова [`cp_depallete_indexed_image`](../image.lm2#L2586):**
 
 ```lm2
 image\cute_png\cp_depallete_indexed_image(input_img)
@@ -74,15 +78,15 @@ image\cute_png\cp_depallete_indexed_image(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `@c.cp_image_t` | — |
+| `img` | `@cp_image_t` | — |
 
 ```c
 void cp_flip_image_horizontal ( cp_image_t * img )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cp_flip_image_horizontal`](../image.lm2#L2143):**
+**Форма вызова [`cp_flip_image_horizontal`](../image.lm2#L2563):**
 
 ```lm2
 image\cute_png\cp_flip_image_horizontal(input_img)
@@ -102,15 +106,15 @@ image\cute_png\cp_flip_image_horizontal(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `@c.cp_indexed_image_t` | — |
+| `img` | `@cp_indexed_image_t` | — |
 
 ```c
 void cp_free_indexed_png ( cp_indexed_image_t * img )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cp_free_indexed_png`](../image.lm2#L2174):**
+**Форма вызова [`cp_free_indexed_png`](../image.lm2#L2594):**
 
 ```lm2
 image\cute_png\cp_free_indexed_png(input_img)
@@ -130,15 +134,15 @@ image\cute_png\cp_free_indexed_png(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `@c.cp_image_t` | — |
+| `img` | `@cp_image_t` | — |
 
 ```c
 void cp_free_png ( cp_image_t * img )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cp_free_png`](../image.lm2#L2148):**
+**Форма вызова [`cp_free_png`](../image.lm2#L2568):**
 
 ```lm2
 image\cute_png\cp_free_png(input_img)
@@ -163,15 +167,17 @@ image\cute_png\cp_free_png(input_img)
 | `out` | `@` | — |
 | `out_bytes` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int cp_inflate ( void * in , int in_bytes , void * out , int out_bytes )
 ```
 
 верните 1 в случае успеха, 0 в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cp_inflate`](../image.lm2#L2134):**
+**Форма вызова [`cp_inflate`](../image.lm2#L2543):**
 
 ```lm2
 image\cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
@@ -192,13 +198,15 @@ image\cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
 | `w` | `int` | — |
 | `h` | `int` | — |
 
+**Тип результата LMX:** `cp_image_t`.
+
 ```c
 cp_image_t cp_load_blank ( int w , int h )
 ```
 
-**Native result:** `cp_image_t`.
+**Нативный результат:** `cp_image_t`.
 
-**Форма вызова [`cp_load_blank`](../image.lm2#L2022):**
+**Форма вызова [`cp_load_blank`](../image.lm2#L2431):**
 
 ```lm2
 image\cute_png\cp_load_blank(input_w input_h)
@@ -218,7 +226,9 @@ image\cute_png\cp_load_blank(input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
+| `file_name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `cp_indexed_image_t`.
 
 ```c
 cp_indexed_image_t cp_load_indexed_png ( const char * file_name )
@@ -226,9 +236,9 @@ cp_indexed_image_t cp_load_indexed_png ( const char * file_name )
 
 загружает индексированные (с палитрой) png-файлы, но не разделяет изображение на пиксели RGBA. Эти две function возвращают cp_indexed_image_t::pix как 0. В случае ошибок вызовите бесплатно cp_indexed_image_t::pix, когда закончите, или вызовите cp_free_indexed_png.
 
-**Native result:** `cp_indexed_image_t`.
+**Нативный результат:** `cp_indexed_image_t`.
 
-**Форма вызова [`cp_load_indexed_png`](../image.lm2#L1999):**
+**Форма вызова [`cp_load_indexed_png`](../image.lm2#L2359):**
 
 ```lm2
 image\cute_png\cp_load_indexed_png(input_file_name)
@@ -246,16 +256,18 @@ image\cute_png\cp_load_indexed_png(input_file_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `png_data` | `c.lmx_bundles_extra_cute_png_readonly_void_d14e4fac31` | — |
+| `png_data` | `const_void_ptr` | — |
 | `png_length` | `int` | — |
+
+**Тип результата LMX:** `cp_indexed_image_t`.
 
 ```c
 cp_indexed_image_t cp_load_indexed_png_mem ( const void * png_data , int png_length )
 ```
 
-**Native result:** `cp_indexed_image_t`.
+**Нативный результат:** `cp_indexed_image_t`.
 
-**Форма вызова [`cp_load_indexed_png_mem`](../image.lm2#L2079):**
+**Форма вызова [`cp_load_indexed_png_mem`](../image.lm2#L2488):**
 
 ```lm2
 image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
@@ -275,7 +287,9 @@ image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
+| `file_name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `cp_image_t`.
 
 ```c
 cp_image_t cp_load_png ( const char * file_name )
@@ -283,9 +297,9 @@ cp_image_t cp_load_png ( const char * file_name )
 
 эти две function возвращают cp_image_t::pix как 0 в случае ошибок, вызовите бесплатно cp_image_t::pix после завершения или вызовите cp_free_png
 
-**Native result:** `cp_image_t`.
+**Нативный результат:** `cp_image_t`.
 
-**Форма вызова [`cp_load_png`](../image.lm2#L1987):**
+**Форма вызова [`cp_load_png`](../image.lm2#L2347):**
 
 ```lm2
 image\cute_png\cp_load_png(input_file_name)
@@ -303,16 +317,18 @@ image\cute_png\cp_load_png(input_file_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `png_data` | `c.lmx_bundles_extra_cute_png_readonly_void_d14e4fac31` | — |
+| `png_data` | `const_void_ptr` | — |
 | `png_length` | `int` | — |
+
+**Тип результата LMX:** `cp_image_t`.
 
 ```c
 cp_image_t cp_load_png_mem ( const void * png_data , int png_length )
 ```
 
-**Native result:** `cp_image_t`.
+**Нативный результат:** `cp_image_t`.
 
-**Форма вызова [`cp_load_png_mem`](../image.lm2#L2068):**
+**Форма вызова [`cp_load_png_mem`](../image.lm2#L2477):**
 
 ```lm2
 image\cute_png\cp_load_png_mem(input_png_data input_png_length)
@@ -332,7 +348,7 @@ image\cute_png\cp_load_png_mem(input_png_data input_png_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `png_data` | `c.lmx_bundles_extra_cute_png_readonly_void_d14e4fac31` | — |
+| `png_data` | `const_void_ptr` | — |
 | `png_length` | `int` | — |
 | `w` | `@int` | — |
 | `h` | `@int` | — |
@@ -343,9 +359,9 @@ void cp_load_png_wh ( const void * png_data , int png_length , int * w , int * h
 
 Считывает w/h png без выполнения какой-либо другой распаковки или анализа.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cp_load_png_wh`](../image.lm2#L2095):**
+**Форма вызова [`cp_load_png_wh`](../image.lm2#L2504):**
 
 ```lm2
 image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
@@ -365,9 +381,11 @@ image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
 |---|---|---|
 | `atlasWidth` | `int` | — |
 | `atlasHeight` | `int` | — |
-| `pngs` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
+| `pngs` | `@const_cp_image_t` | — |
 | `png_count` | `int` | — |
-| `imgs_out` | `@c.cp_atlas_image_t` | — |
+| `imgs_out` | `@cp_atlas_image_t` | — |
+
+**Тип результата LMX:** `cp_image_t`.
 
 ```c
 cp_image_t cp_make_atlas ( int atlasWidth , int atlasHeight , const cp_image_t * pngs , int png_count , cp_atlas_image_t * imgs_out )
@@ -375,9 +393,9 @@ cp_image_t cp_make_atlas ( int atlasWidth , int atlasHeight , const cp_image_t *
 
 Создает изображение атласа в memory. Пиксели атласа сохраняются в возвращенном изображении. освободите пиксели, когда закончите с ними. Пользователь должен предоставить array cp_atlas_image_t для параметра `imgs`. `imgs` содержит информацию об ультрафиолетовых координатах связанного изображения в array `pngs`. Выходное изображение имеет buffer пикселей NULL на случай ошибок.
 
-**Native result:** `cp_image_t`.
+**Нативный результат:** `cp_image_t`.
 
-**Форма вызова [`cp_make_atlas`](../image.lm2#L2117):**
+**Форма вызова [`cp_make_atlas`](../image.lm2#L2526):**
 
 ```lm2
 image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
@@ -395,7 +413,7 @@ image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `@c.cp_image_t` | — |
+| `img` | `@cp_image_t` | — |
 
 ```c
 void cp_premultiply ( cp_image_t * img )
@@ -403,9 +421,9 @@ void cp_premultiply ( cp_image_t * img )
 
 Предварительно обработайте пиксели, чтобы преобразовать данные изображения в предварительно умноженный альфа-format. Ресурс: http://www.essentialmath.com/GDC2015/VanVerth_Jim_DoingMathwRGB.pdf
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cp_premultiply`](../image.lm2#L2155):**
+**Форма вызова [`cp_premultiply`](../image.lm2#L2575):**
 
 ```lm2
 image\cute_png\cp_premultiply(input_img)
@@ -423,16 +441,18 @@ image\cute_png\cp_premultiply(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
-| `img` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
+| `file_name` | `const_char_ptr` | — |
+| `img` | `@const_cp_image_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cp_save_png ( const char * file_name , const cp_image_t * img )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cp_save_png`](../image.lm2#L2034):**
+**Форма вызова [`cp_save_png`](../image.lm2#L2465):**
 
 ```lm2
 image\cute_png\cp_save_png(input_file_name input_img)
@@ -452,7 +472,9 @@ image\cute_png\cp_save_png(input_file_name input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
+| `img` | `@const_cp_image_t` | — |
+
+**Тип результата LMX:** `cp_saved_png_t`.
 
 ```c
 cp_saved_png_t cp_save_png_to_memory ( const cp_image_t * img )
@@ -460,9 +482,9 @@ cp_saved_png_t cp_save_png_to_memory ( const cp_image_t * img )
 
 Сохраняет файл PNG в memory. Когда закончите, вызовите CUTE_PNG_FREE в .data.
 
-**Native result:** `cp_saved_png_t`.
+**Нативный результат:** `cp_saved_png_t`.
 
-**Форма вызова [`cp_save_png_to_memory`](../image.lm2#L2010):**
+**Форма вызова [`cp_save_png_to_memory`](../image.lm2#L2554):**
 
 ```lm2
 image\cute_png\cp_save_png_to_memory(input_img)

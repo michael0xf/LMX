@@ -13,7 +13,7 @@
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
 | microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L9) | Построение списков UI-команд с явным контекстом и состоянием прямоугольников. |
-| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L816) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
+| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L916) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
 
 <a id="purpose-layout"></a>
 ## Размещение и размеры
@@ -33,9 +33,9 @@
 | `vec`, `pos`, `size` | Входной вектор для преобразования локальных/экранных координат либо новая позиция/размер именованного окна. |
 | `arg1` (`b`), `arg2` (`r`) | Nk_push_scissor добавляет прямоугольник отсечения r в буфер команд b. |
 
-- [`ui\mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L170)
+- [`ui\mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L137)
 
-  **Форма вызова [`mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L170):**
+  **Форма вызова [`mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L137):**
 
   ```lm2
   ui\microui\mu_begin_panel_ex(input_ctx input_name input_opt)
@@ -47,9 +47,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_ec41f61be4d8bbee).
 
-- [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L667)
+- [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L767)
 
-  **Форма вызова [`mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L667):**
+  **Форма вызова [`mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L767):**
 
   ```lm2
   ui\microui\mu_end_panel(input_ctx)
@@ -61,9 +61,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_534a833699627fa8).
 
-- [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L692)
+- [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L792)
 
-  **Форма вызова [`mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L692):**
+  **Форма вызова [`mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L792):**
 
   ```lm2
   ui\microui\mu_layout_begin_column(input_ctx)
@@ -75,9 +75,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_d64874a26056620f).
 
-- [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L697)
+- [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L797)
 
-  **Форма вызова [`mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L697):**
+  **Форма вызова [`mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L797):**
 
   ```lm2
   ui\microui\mu_layout_end_column(input_ctx)
@@ -89,9 +89,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_69e944b2876d0f5c).
 
-- [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L371)
+- [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L237)
 
-  **Форма вызова [`mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L371):**
+  **Форма вызова [`mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L237):**
 
   ```lm2
   ui\microui\mu_layout_height(input_ctx input_height)
@@ -103,9 +103,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_fa663b6afbd37dc8).
 
-- [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L640)
+- [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L740)
 
-  **Форма вызова [`mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L640):**
+  **Форма вызова [`mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L740):**
 
   ```lm2
   ui\microui\mu_layout_next(input_ctx)
@@ -117,9 +117,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_9de6aa3e7a91dd8d).
 
-- [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L412)
+- [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L278)
 
-  **Форма вызова [`mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L412):**
+  **Форма вызова [`mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L278):**
 
   ```lm2
   ui\microui\mu_layout_row(input_ctx input_items input_widths input_height)
@@ -131,9 +131,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_d0157644497f8dfb).
 
-- [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L360)
+- [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L467)
 
-  **Форма вызова [`mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L360):**
+  **Форма вызова [`mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L467):**
 
   ```lm2
   ui\microui\mu_layout_set_next(input_ctx input_r input_relative)
@@ -145,9 +145,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_dcddca99f811ef86).
 
-- [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L397)
+- [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L263)
 
-  **Форма вызова [`mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L397):**
+  **Форма вызова [`mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L263):**
 
   ```lm2
   ui\microui\mu_layout_width(input_ctx input_width)
@@ -159,13 +159,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_bbe8a353d1a86430).
 
-- [`ui\nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L2376)
+- [`ui\nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L2213)
 
   Служебные function для расчета соотношения окон по размеру пикселей
 
   **Результат:** `nk_rect` с позицией и размером следующей строки
 
-  **Форма вызова [`nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L2376):**
+  **Форма вызова [`nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L2213):**
 
   ```lm2
   ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
@@ -177,11 +177,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c93a3845fd63d1c1).
 
-- [`ui\nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L1512)
+- [`ui\nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L8869)
 
   Сбросьте используемую в данный момент минимальную высоту строки обратно на `font_height + text_padding + padding` ```c void nk_layout_reset_min_row_height(struct nk_context*); ```.
 
-  **Форма вызова [`nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L1512):**
+  **Форма вызова [`nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L8869):**
 
   ```lm2
   ui\nuklear\nk_layout_reset_min_row_height(input_arg1)
@@ -193,7 +193,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_0dc5b9531e1e6563).
 
-- [`ui\nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L5266)
+- [`ui\nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L5280)
 
   Указывает столбцы строк в array как соотношение сторон или размер окна.
 
@@ -217,7 +217,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L5266):**
+  **Форма вызова [`nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L5280):**
 
   ```lm2
   ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
@@ -229,7 +229,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8c322fbaed76900a).
 
-- [`ui\nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4188)
+- [`ui\nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L5260)
 
   Начинает новую динамическую или фиксированную строку с заданной высотой и столбцами.
 
@@ -253,7 +253,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4188):**
+  **Форма вызова [`nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L5260):**
 
   ```lm2
   ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
@@ -265,7 +265,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_64c50adda544caa5).
 
-- [`ui\nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L6452)
+- [`ui\nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5865)
 
   Устанавливает текущий макет строки для равномерного распределения горизонтального пространства между количеством виджетов @cols. После вызова все последующие вызовы виджетов, превышающие @cols, будут выделять новую строку с тем же макетом.
 
@@ -289,7 +289,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L6452):**
+  **Форма вызова [`nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5865):**
 
   ```lm2
   ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
@@ -301,7 +301,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9ab58dae79083606).
 
-- [`ui\nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L1518)
+- [`ui\nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L8876)
 
   Завершен ранее начатый ряд
 
@@ -325,7 +325,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L1518):**
+  **Форма вызова [`nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L8876):**
 
   ```lm2
   ui\nuklear\nk_layout_row_end(input_arg1)
@@ -337,7 +337,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_483b2ca832fbd497).
 
-- [`ui\nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L6366)
+- [`ui\nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L5774)
 
   Указывает либо соотношение окон, либо ширину одного столбца.
 
@@ -361,7 +361,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L6366):**
+  **Форма вызова [`nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L5774):**
 
   ```lm2
   ui\nuklear\nk_layout_row_push(input_arg1 input_value)
@@ -373,7 +373,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e924f453a39a8dcf).
 
-- [`ui\nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L6470)
+- [`ui\nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L5883)
 
   Устанавливает текущий макет строки для заполнения количества @cols виджетов в строке одинакового горизонтального размера @item_width. После вызова все последующие вызовы виджетов, превышающие @cols, будут выделять новую строку с тем же макетом.
 
@@ -397,7 +397,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L6470):**
+  **Форма вызова [`nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L5883):**
 
   ```lm2
   ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
@@ -409,7 +409,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d61d31e1c212e3d2).
 
-- [`ui\nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L6354)
+- [`ui\nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L5761)
 
   # # nk_layout_row_template_begin Начинает объявление шаблона строки ```c void nk_layout_row_template_begin(struct nk_context*, float row_height); ```
 
@@ -433,7 +433,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L6354):**
+  **Форма вызова [`nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L5761):**
 
   ```lm2
   ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
@@ -445,7 +445,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_aedf8f97e4515b68).
 
-- [`ui\nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L1525)
+- [`ui\nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L8884)
 
   # # nk_layout_row_template_end Отмечает конец шаблона строки ```c void nk_layout_row_template_end(struct nk_context*); ```
 
@@ -469,7 +469,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L1525):**
+  **Форма вызова [`nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L8884):**
 
   ```lm2
   ui\nuklear\nk_layout_row_template_end(input_arg1)
@@ -481,7 +481,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f38025e5bebf887d).
 
-- [`ui\nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L1532)
+- [`ui\nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L8892)
 
   # # nk_layout_row_template_push_dynamic Добавляет динамический столбец, который динамически увеличивается и может обнулиться, если недостаточно места ```c void nk_layout_row_template_push_dynamic(struct nk_context*); ```
 
@@ -505,7 +505,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L1532):**
+  **Форма вызова [`nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L8892):**
 
   ```lm2
   ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
@@ -517,7 +517,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_96d583d0b18f9b8a).
 
-- [`ui\nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L6389)
+- [`ui\nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L5799)
 
   # # nk_layout_row_template_push_static Добавляет статический столбец, который не увеличивается и всегда будет иметь одинаковый размер ```c void nk_layout_row_template_push_static(struct nk_context*, float width); ```.
 
@@ -541,7 +541,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L6389):**
+  **Форма вызова [`nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L5799):**
 
   ```lm2
   ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
@@ -553,7 +553,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5e47731525dc6e69).
 
-- [`ui\nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L6342)
+- [`ui\nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L5748)
 
   # # nk_layout_row_template_push_variable Добавляет переменный столбец, который динамически увеличивается, но не сжимается ниже указанной ширины в пикселях ```c void nk_layout_row_template_push_variable(struct nk_context*, float min_width); ```
 
@@ -577,7 +577,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L6342):**
+  **Форма вызова [`nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L5748):**
 
   ```lm2
   ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
@@ -589,11 +589,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_4a052d8a50d0914a).
 
-- [`ui\nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L6330)
+- [`ui\nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5735)
 
   Устанавливает используемую в данный момент минимальную высоту строки.
 
-  **Форма вызова [`nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L6330):**
+  **Форма вызова [`nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5735):**
 
   ```lm2
   ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
@@ -605,7 +605,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_2b39f40fca9905e4).
 
-- [`ui\nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4172)
+- [`ui\nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L5244)
 
   # # nk_layout_space_begin Начинает новое пространство макета, которое позволяет указать положение и размер каждого виджета. ```c void nk_layout_space_begin(struct nk_context*, enum nk_layout_format, float height, int widget_count); ```
 
@@ -629,7 +629,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4172):**
+  **Форма вызова [`nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L5244):**
 
   ```lm2
   ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
@@ -641,7 +641,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f3ec732a44bcf670).
 
-- [`ui\nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1129)
+- [`ui\nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8559)
 
   # # nk_layout_space_bounds Служебная function для расчета общего пространства, выделенного для `nk_layout_space` ```c struct nk_rect nk_layout_space_bounds(struct nk_context*); ```
 
@@ -667,7 +667,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1129):**
+  **Форма вызова [`nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8559):**
 
   ```lm2
   ui\nuklear\nk_layout_space_bounds(input_ctx)
@@ -679,7 +679,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e36226d25a3be3ff).
 
-- [`ui\nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L1538)
+- [`ui\nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L8899)
 
   # # nk_layout_space_end Отмечает конец пространства макета ```c void nk_layout_space_end(struct nk_context*); ```
 
@@ -703,7 +703,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L1538):**
+  **Форма вызова [`nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L8899):**
 
   ```lm2
   ui\nuklear\nk_layout_space_end(input_arg1)
@@ -715,7 +715,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9371993d4c5c4296).
 
-- [`ui\nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L3798)
+- [`ui\nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L7155)
 
   # # nk_layout_space_push Перемещает положение и размер следующего виджета в собственном пространстве координат либо в пикселях, либо в формате ```c void nk_layout_space_push(struct nk_context *ctx, struct nk_rect bounds); ```.
 
@@ -739,7 +739,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L3798):**
+  **Форма вызова [`nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L7155):**
 
   ```lm2
   ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
@@ -751,13 +751,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a9695fa654c36aa6).
 
-- [`ui\nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2228)
+- [`ui\nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2354)
 
   # # nk_layout_space_to_local Преобразует вектор из пространства макета в пространство экрана ```c struct nk_vec2 nk_layout_space_to_local(struct nk_context*, struct nk_vec2); ```
 
   **Результат:** преобразован `nk_vec2` в координаты пространства макета
 
-  **Форма вызова [`nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2228):**
+  **Форма вызова [`nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2354):**
 
   ```lm2
   ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
@@ -769,7 +769,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_337d25efc26bb5b1).
 
-- [`ui\nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2238)
+- [`ui\nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2364)
 
   # # nk_layout_space_to_screen Преобразует вектор из координатного пространства nk_layout_space в экранное пространство ```c struct nk_vec2 nk_layout_space_to_screen(struct nk_context*, struct nk_vec2); ```
 
@@ -795,7 +795,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2238):**
+  **Форма вызова [`nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2364):**
 
   ```lm2
   ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
@@ -807,13 +807,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c5538d4193524ca5).
 
-- [`ui\nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1137)
+- [`ui\nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8567)
 
   Возвращает ширину следующей строки, выделенной одной из function макетирования.
 
   **Результат:** `nk_rect` с позицией и размером следующей строки
 
-  **Форма вызова [`nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1137):**
+  **Форма вызова [`nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8567):**
 
   ```lm2
   ui\nuklear\nk_layout_widget_bounds(input_ctx)
@@ -825,9 +825,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b92f234577a874cc).
 
-- [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2963)
+- [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L3220)
 
-  **Форма вызова [`nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2963):**
+  **Форма вызова [`nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L3220):**
 
   ```lm2
   ui\nuklear\nk_push_scissor(input_arg1 input_arg2)
@@ -835,15 +835,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4918](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4918)
+  Источник: [nuklear.h:4918](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4918) · [nuklear.h:4888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4888)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f052dc2bc48cc29e).
 
-- [`ui\nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L1623)
+- [`ui\nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L8997)
 
   # # nk_spacer Spacer — виджет-пустышка, который как обычно занимает место, но ничего не рисует ```c void nk_spacer(struct nk_context* ); ```
 
-  **Форма вызова [`nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L1623):**
+  **Форма вызова [`nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L8997):**
 
   ```lm2
   ui\nuklear\nk_spacer(input_ctx)
@@ -855,7 +855,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ef408c5dbef63637).
 
-- [`ui\nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L6521)
+- [`ui\nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L5937)
 
   **Фрагмент исходного примера:**
 
@@ -877,7 +877,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L6521):**
+  **Форма вызова [`nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L5937):**
 
   ```lm2
   ui\nuklear\nk_spacing(input_arg1 input_cols)
@@ -889,7 +889,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_fe7314f11e816f4e).
 
-- [`ui\nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1055)
+- [`ui\nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8449)
 
   **Фрагмент исходного примера:**
 
@@ -911,7 +911,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1055):**
+  **Форма вызова [`nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8449):**
 
   ```lm2
   ui\nuklear\nk_widget_bounds(input_arg1)
@@ -923,9 +923,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f82a5e7873553b85).
 
-- [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L1064)
+- [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L8459)
 
-  **Форма вызова [`nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L1064):**
+  **Форма вызова [`nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L8459):**
 
   ```lm2
   ui\nuklear\nk_widget_position(input_arg1)
@@ -933,13 +933,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3328](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3328)
+  Источник: [nuklear.h:3328](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3328) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_38b1d80646c68ca9).
 
-- [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L1069)
+- [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L8465)
 
-  **Форма вызова [`nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L1069):**
+  **Форма вызова [`nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L8465):**
 
   ```lm2
   ui\nuklear\nk_widget_size(input_arg1)
@@ -947,11 +947,11 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3329](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3329)
+  Источник: [nuklear.h:3329](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3329) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5c324c5388a17c3c).
 
-- [`ui\nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1145)
+- [`ui\nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8575)
 
   # # nk_window_get_bounds
 
@@ -979,7 +979,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1145):**
+  **Форма вызова [`nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8575):**
 
   ```lm2
   ui\nuklear\nk_window_get_bounds(input_ctx)
@@ -991,7 +991,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e626cb3cee8535f9).
 
-- [`ui\nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L1185)
+- [`ui\nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L8615)
 
   # # nk_window_get_content_region_size
 
@@ -999,7 +999,7 @@
 
   `nk_vec2` структура с размером видимого пространства внутри текущего окна.
 
-  **Форма вызова [`nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L1185):**
+  **Форма вызова [`nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L8615):**
 
   ```lm2
   ui\nuklear\nk_window_get_content_region_size(input_ctx)
@@ -1011,7 +1011,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_cf18c435182968e4).
 
-- [`ui\nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L1116)
+- [`ui\nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L8546)
 
   # # nk_window_get_panel
 
@@ -1039,7 +1039,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L1116):**
+  **Форма вызова [`nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L8546):**
 
   ```lm2
   ui\nuklear\nk_window_get_panel(input_ctx)
@@ -1051,7 +1051,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c526e77ab4497639).
 
-- [`ui\nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L1192)
+- [`ui\nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L8622)
 
   # # nk_window_get_position
 
@@ -1059,7 +1059,7 @@
 
   структура `nk_vec2` с верхним левым положением окна
 
-  **Форма вызова [`nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L1192):**
+  **Форма вызова [`nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L8622):**
 
   ```lm2
   ui\nuklear\nk_window_get_position(input_ctx)
@@ -1071,7 +1071,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_7b960735a66dcc12).
 
-- [`ui\nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L1200)
+- [`ui\nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L8630)
 
   # # nk_window_get_size
 
@@ -1079,7 +1079,7 @@
 
   структура `nk_vec2` с шириной и высотой окна
 
-  **Форма вызова [`nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L1200):**
+  **Форма вызова [`nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L8630):**
 
   ```lm2
   ui\nuklear\nk_window_get_size(input_ctx)
@@ -1091,11 +1091,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_101be88a5c4fdcf0).
 
-- [`ui\nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L5812)
+- [`ui\nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4906)
 
   # # nk_window_set_bounds Обновляет положение и размер окна с переданным именем ```c void nk_window_set_bounds(struct nk_context*, const char *name, struct nk_rect bounds); ```.
 
-  **Форма вызова [`nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L5812):**
+  **Форма вызова [`nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4906):**
 
   ```lm2
   ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
@@ -1107,11 +1107,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a3e72a3af5d11adc).
 
-- [`ui\nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L3633)
+- [`ui\nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4992)
 
   # # nk_window_set_position Обновляет положение окна с переданным именем ```c void nk_window_set_position(struct nk_context*, const char *name, struct nk_vec2 pos); ```.
 
-  **Форма вызова [`nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L3633):**
+  **Форма вызова [`nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4992):**
 
   ```lm2
   ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
@@ -1123,11 +1123,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ea9cbae9607ba08c).
 
-- [`ui\nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L3647)
+- [`ui\nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L5006)
 
   # # nk_window_set_size Обновляет размер окна с переданным именем ```c void nk_window_set_size(struct nk_context*, const char *name, struct nk_vec2); ```.
 
-  **Форма вызова [`nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L3647):**
+  **Форма вызова [`nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L5006):**
 
   ```lm2
   ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
@@ -1151,9 +1151,9 @@
 | `id`, `title`, `arg4` (`flags`), `flags` | Id/title выбирает группу, flags задаёт её свойства при начале. |
 | `x_offset`, `y_offset`, `off` (`scroll`), `offset_x`, `offset_y` | Get_* записывает текущую прокрутку через выходные указатели, set_* получает новые значения. Group_scrolled_begin/offset_begin читает и обновляет предоставленное состояние прокрутки. |
 
-- [`ui\mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L300)
+- [`ui\mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L427)
 
-  **Форма вызова [`mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L300):**
+  **Форма вызова [`mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L427):**
 
   ```lm2
   ui\microui\mu_check_clip(input_ctx input_r)
@@ -1165,9 +1165,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_05763b940ffc14fe).
 
-- [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L464)
+- [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L315)
 
-  **Форма вызова [`mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L464):**
+  **Форма вызова [`mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L315):**
 
   ```lm2
   ui\microui\mu_input_scroll(input_ctx input_x input_y)
@@ -1179,9 +1179,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_02fc9a66167c1c0b).
 
-- [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L327)
+- [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L454)
 
-  **Форма вызова [`mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L327):**
+  **Форма вызова [`mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L454):**
 
   ```lm2
   ui\microui\mu_set_clip(input_ctx input_rect)
@@ -1193,11 +1193,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_237fcdcb8275707e).
 
-- [`ui\nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4717)
+- [`ui\nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4783)
 
   # # nk_group_get_scroll Получает позицию прокрутки данной группы. ```c void nk_group_get_scroll(struct nk_context*, const char *id, nk_uint *x_offset, nk_uint *y_offset); ```
 
-  **Форма вызова [`nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4717):**
+  **Форма вызова [`nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4783):**
 
   ```lm2
   ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
@@ -1209,13 +1209,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_eefeb4575f6b0fd7).
 
-- [`ui\nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L3818)
+- [`ui\nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L6772)
 
   # # nk_group_scrolled_begin Запускает новую группу виджетов. требуется предыдущая function макетирования для указания размера. Не отслеживает полосу прокрутки. ```c nk_bool nk_group_scrolled_begin(struct nk_context*, struct nk_scroll *off, const char *title, nk_flags); ```
 
   **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
-  **Форма вызова [`nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L3818):**
+  **Форма вызова [`nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L6772):**
 
   ```lm2
   ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
@@ -1227,11 +1227,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_81bce14f63f5e337).
 
-- [`ui\nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L1491)
+- [`ui\nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L8846)
 
   # # nk_group_scrolled_end Завершает группу виджетов после вызова nk_group_scrolled_offset_begin или nk_group_scrolled_begin. ```c void nk_group_scrolled_end(struct nk_context*); ```.
 
-  **Форма вызова [`nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L1491):**
+  **Форма вызова [`nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L8846):**
 
   ```lm2
   ui\nuklear\nk_group_scrolled_end(input_arg1)
@@ -1243,13 +1243,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_45c6dd959d26dcf9).
 
-- [`ui\nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L6666)
+- [`ui\nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L6647)
 
   # # nk_group_scrolled_offset_begin запускает новую группу виджетов. требуется предыдущая function макетирования для указания размера. Не отслеживает полосу прокрутки. ```c nk_bool nk_group_scrolled_offset_begin(struct nk_context*, nk_uint *x_offset, nk_uint *y_offset, const char *title, nk_flags flags); ```
 
   **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
-  **Форма вызова [`nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L6666):**
+  **Форма вызова [`nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L6647):**
 
   ```lm2
   ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
@@ -1261,11 +1261,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f4373d9ab0a3625d).
 
-- [`ui\nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L3293)
+- [`ui\nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4694)
 
   # # nk_group_set_scroll Устанавливает положение прокрутки данной группы. ```c void nk_group_set_scroll(struct nk_context*, const char *id, nk_uint x_offset, nk_uint y_offset); ```
 
-  **Форма вызова [`nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L3293):**
+  **Форма вызова [`nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4694):**
 
   ```lm2
   ui\nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
@@ -1277,11 +1277,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_441e904cfc04e35a).
 
-- [`ui\nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4106)
+- [`ui\nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L7167)
 
   Копирует последнее значение прокрутки мыши в nuklear.
 
-  **Форма вызова [`nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4106):**
+  **Форма вызова [`nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L7167):**
 
   ```lm2
   ui\nuklear\nk_input_scroll(input_arg1 input_val)
@@ -1293,9 +1293,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a5ea3929d14bdd72).
 
-- [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2389)
+- [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2256)
 
-  **Форма вызова [`nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2389):**
+  **Форма вызова [`nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2256):**
 
   ```lm2
   ui\nuklear\nk_popup_get_scroll(input_arg1 input_offset_x input_offset_y)
@@ -1303,13 +1303,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3783](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3783)
+  Источник: [nuklear.h:3783](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3783) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b7b46ecc70909937).
 
-- [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6282)
+- [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6236)
 
-  **Форма вызова [`nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6282):**
+  **Форма вызова [`nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6236):**
 
   ```lm2
   ui\nuklear\nk_popup_set_scroll(input_arg1 input_offset_x input_offset_y)
@@ -1317,15 +1317,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3784](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3784)
+  Источник: [nuklear.h:3784](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3784) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_3a89a06565b455d3).
 
-- [`ui\nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2402)
+- [`ui\nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2269)
 
   # # nk_window_get_scroll Получает offset прокрутки для текущего окна.
 
-  **Форма вызова [`nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2402):**
+  **Форма вызова [`nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2269):**
 
   ```lm2
   ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
@@ -1337,11 +1337,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_bca3f8c9d8469224).
 
-- [`ui\nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6295)
+- [`ui\nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6249)
 
   # # nk_window_set_scroll Устанавливает offset прокрутки для текущего окна.
 
-  **Форма вызова [`nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6295):**
+  **Форма вызова [`nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6249):**
 
   ```lm2
   ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
@@ -1363,8 +1363,8 @@
 ```lm2
 Examples:
     usage:
-        @c.mu_Context: ctx
-        c.mu_Rect: r
+        @ui\microui\mu_Context: ctx
+        ui\microui\mu_Rect: r
         return: int
         run:
             return: ui\mu_check_clip(ctx r)
@@ -1379,6 +1379,6 @@ Examples:
 
 Проверка ожидает нативный результат: `2`.
 
-[Пример LMX](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L49) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L63)
+[Пример LMX](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L50) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L64)
 
 Статус исполнения проверок: `NOT_RUN`.

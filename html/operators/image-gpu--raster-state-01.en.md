@@ -10,7 +10,7 @@ Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2277) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2707) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-raster-state"></a>
 ## Color, depth and raster state
@@ -31,11 +31,11 @@ Raster state determines which fragments pass the tests and how their color reach
 | `d`, `depth`, `s` | Depth/stencil clear value, or clear-extension tag and its bit count. |
 | `flag`, `render_pass` | Depth-write enable flag, or SDL pass whose stencil reference is set. |
 
-- [`image\gpu\SetGPUStencilReference`](../../docs/core_catalog/bindings/image.lm2#L42642)
+- [`image\gpu\SetGPUStencilReference`](../../docs/core_catalog/bindings/image.lm2#L46870)
 
   Sets the current stencil reference value on a command buffer.
 
-  **Call shape [`SDL_SetGPUStencilReference`](../../docs/core_catalog/bindings/image.lm2#L42642):**
+  **Call shape [`SDL_SetGPUStencilReference`](../../docs/core_catalog/bindings/image.lm2#L46870):**
 
   ```lm2
   image\gpu\sdl\SetGPUStencilReference(input_render_pass input_reference)
@@ -47,9 +47,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b78b409cca7aa9c5).
 
-- [`image\gpu\glActiveStencilFaceEXT`](../../docs/core_catalog/bindings/image.lm2#L3353)
+- [`image\gpu\glActiveStencilFaceEXT`](../../docs/core_catalog/bindings/image.lm2#L4841)
 
-  **Call shape [`glActiveStencilFaceEXT`](../../docs/core_catalog/bindings/image.lm2#L3353):**
+  **Call shape [`glActiveStencilFaceEXT`](../../docs/core_catalog/bindings/image.lm2#L4841):**
 
   ```lm2
   image\gpu\sdl\glActiveStencilFaceEXT(input_face)
@@ -61,11 +61,11 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2d3e8a71a9714967).
 
-- [`image\gpu\glClearDepth`](../../docs/core_catalog/bindings/image.lm2#L2731)
+- [`image\gpu\glClearDepth`](../../docs/core_catalog/bindings/image.lm2#L4112)
 
   Depth Buffer
 
-  **Call shape [`glClearDepth`](../../docs/core_catalog/bindings/image.lm2#L2731):**
+  **Call shape [`glClearDepth`](../../docs/core_catalog/bindings/image.lm2#L4112):**
 
   ```lm2
   image\gpu\sdl\glClearDepth(input_depth)
@@ -77,9 +77,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3de5b7a742d010ba).
 
-- [`image\gpu\glClearDepthdNV`](../../docs/core_catalog/bindings/image.lm2#L2858)
+- [`image\gpu\glClearDepthdNV`](../../docs/core_catalog/bindings/image.lm2#L4266)
 
-  **Call shape [`glClearDepthdNV`](../../docs/core_catalog/bindings/image.lm2#L2858):**
+  **Call shape [`glClearDepthdNV`](../../docs/core_catalog/bindings/image.lm2#L4266):**
 
   ```lm2
   image\gpu\sdl\glClearDepthdNV(input_depth)
@@ -91,9 +91,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0a0d122206aa248c).
 
-- [`image\gpu\glClearDepthf`](../../docs/core_catalog/bindings/image.lm2#L4466)
+- [`image\gpu\glClearDepthf`](../../docs/core_catalog/bindings/image.lm2#L6070)
 
-  **Call shape [`glClearDepthf`](../../docs/core_catalog/bindings/image.lm2#L4466):**
+  **Call shape [`glClearDepthf`](../../docs/core_catalog/bindings/image.lm2#L6070):**
 
   ```lm2
   image\gpu\sdl\glClearDepthf(input_d)
@@ -105,9 +105,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f8543e943cd7703f).
 
-- [`image\gpu\glClearDepthfOES`](../../docs/core_catalog/bindings/image.lm2#L2763)
+- [`image\gpu\glClearDepthfOES`](../../docs/core_catalog/bindings/image.lm2#L4156)
 
-  **Call shape [`glClearDepthfOES`](../../docs/core_catalog/bindings/image.lm2#L2763):**
+  **Call shape [`glClearDepthfOES`](../../docs/core_catalog/bindings/image.lm2#L4156):**
 
   ```lm2
   image\gpu\sdl\glClearDepthfOES(input_depth)
@@ -115,13 +115,13 @@ Raster state determines which fragments pass the tests and how their color reach
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5654)
+  Source: [SDL_opengl_glext.h:5654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5654) · [glClearDepth.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearDepth.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7e3c0b6d581ef3ff).
 
-- [`image\gpu\glClearDepthxOES`](../../docs/core_catalog/bindings/image.lm2#L4087)
+- [`image\gpu\glClearDepthxOES`](../../docs/core_catalog/bindings/image.lm2#L5668)
 
-  **Call shape [`glClearDepthxOES`](../../docs/core_catalog/bindings/image.lm2#L4087):**
+  **Call shape [`glClearDepthxOES`](../../docs/core_catalog/bindings/image.lm2#L5668):**
 
   ```lm2
   image\gpu\sdl\glClearDepthxOES(input_depth)
@@ -129,13 +129,13 @@ Raster state determines which fragments pass the tests and how their color reach
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5527)
+  Source: [SDL_opengl_glext.h:5527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5527) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_05bf58a8932bfcd8).
 
-- [`image\gpu\glClearStencil`](../../docs/core_catalog/bindings/image.lm2#L5729)
+- [`image\gpu\glClearStencil`](../../docs/core_catalog/bindings/image.lm2#L7448)
 
-  **Call shape [`glClearStencil`](../../docs/core_catalog/bindings/image.lm2#L5729):**
+  **Call shape [`glClearStencil`](../../docs/core_catalog/bindings/image.lm2#L7448):**
 
   ```lm2
   image\gpu\sdl\glClearStencil(input_s)
@@ -147,9 +147,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0923adc96b0d9b11).
 
-- [`image\gpu\glDepthBoundsEXT`](../../docs/core_catalog/bindings/image.lm2#L2753)
+- [`image\gpu\glDepthBoundsEXT`](../../docs/core_catalog/bindings/image.lm2#L4136)
 
-  **Call shape [`glDepthBoundsEXT`](../../docs/core_catalog/bindings/image.lm2#L2753):**
+  **Call shape [`glDepthBoundsEXT`](../../docs/core_catalog/bindings/image.lm2#L4136):**
 
   ```lm2
   image\gpu\sdl\glDepthBoundsEXT(input_zmin input_zmax)
@@ -157,13 +157,13 @@ Raster state determines which fragments pass the tests and how their color reach
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:7090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7090)
+  Source: [SDL_opengl_glext.h:7090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7090) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_873e29bae078075d).
 
-- [`image\gpu\glDepthBoundsdNV`](../../docs/core_catalog/bindings/image.lm2#L3214)
+- [`image\gpu\glDepthBoundsdNV`](../../docs/core_catalog/bindings/image.lm2#L4652)
 
-  **Call shape [`glDepthBoundsdNV`](../../docs/core_catalog/bindings/image.lm2#L3214):**
+  **Call shape [`glDepthBoundsdNV`](../../docs/core_catalog/bindings/image.lm2#L4652):**
 
   ```lm2
   image\gpu\sdl\glDepthBoundsdNV(input_zmin input_zmax)
@@ -175,9 +175,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_14e6f840c0551fe9).
 
-- [`image\gpu\glDepthFunc`](../../docs/core_catalog/bindings/image.lm2#L3395)
+- [`image\gpu\glDepthFunc`](../../docs/core_catalog/bindings/image.lm2#L4889)
 
-  **Call shape [`glDepthFunc`](../../docs/core_catalog/bindings/image.lm2#L3395):**
+  **Call shape [`glDepthFunc`](../../docs/core_catalog/bindings/image.lm2#L4889):**
 
   ```lm2
   image\gpu\sdl\glDepthFunc(input_func)
@@ -189,9 +189,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae2d6f4667d2593c).
 
-- [`image\gpu\glDepthMask`](../../docs/core_catalog/bindings/image.lm2#L2483)
+- [`image\gpu\glDepthMask`](../../docs/core_catalog/bindings/image.lm2#L3815)
 
-  **Call shape [`glDepthMask`](../../docs/core_catalog/bindings/image.lm2#L2483):**
+  **Call shape [`glDepthMask`](../../docs/core_catalog/bindings/image.lm2#L3815):**
 
   ```lm2
   image\gpu\sdl\glDepthMask(input_flag)
@@ -203,9 +203,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1bccc29a9c295b2).
 
-- [`image\gpu\glDepthRange`](../../docs/core_catalog/bindings/image.lm2#L2742)
+- [`image\gpu\glDepthRange`](../../docs/core_catalog/bindings/image.lm2#L4125)
 
-  **Call shape [`glDepthRange`](../../docs/core_catalog/bindings/image.lm2#L2742):**
+  **Call shape [`glDepthRange`](../../docs/core_catalog/bindings/image.lm2#L4125):**
 
   ```lm2
   image\gpu\sdl\glDepthRange(input_near_val input_far_val)
@@ -213,13 +213,13 @@ Raster state determines which fragments pass the tests and how their color reach
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L889)
+  Source: [SDL_opengl.h:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L889) · [glDepthRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDepthRange.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_431a4040f573a430).
 
-- [`image\gpu\glDepthRangeArraydvNV`](../../docs/core_catalog/bindings/image.lm2#L37208)
+- [`image\gpu\glDepthRangeArraydvNV`](../../docs/core_catalog/bindings/image.lm2#L41753)
 
-  **Call shape [`glDepthRangeArraydvNV`](../../docs/core_catalog/bindings/image.lm2#L37208):**
+  **Call shape [`glDepthRangeArraydvNV`](../../docs/core_catalog/bindings/image.lm2#L41753):**
 
   ```lm2
   image\gpu\sdl\glDepthRangeArraydvNV(input_first input_count input_v)
@@ -231,9 +231,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ef3c2fb73cdd79c1).
 
-- [`image\gpu\glDepthRangeArrayfvNV`](../../docs/core_catalog/bindings/image.lm2#L37332)
+- [`image\gpu\glDepthRangeArrayfvNV`](../../docs/core_catalog/bindings/image.lm2#L41879)
 
-  **Call shape [`glDepthRangeArrayfvNV`](../../docs/core_catalog/bindings/image.lm2#L37332):**
+  **Call shape [`glDepthRangeArrayfvNV`](../../docs/core_catalog/bindings/image.lm2#L41879):**
 
   ```lm2
   image\gpu\sdl\glDepthRangeArrayfvNV(input_first input_count input_v)
@@ -245,9 +245,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03893a2c9553e9b3).
 
-- [`image\gpu\glDepthRangeArrayfvOES`](../../docs/core_catalog/bindings/image.lm2#L37339)
+- [`image\gpu\glDepthRangeArrayfvOES`](../../docs/core_catalog/bindings/image.lm2#L41886)
 
-  **Call shape [`glDepthRangeArrayfvOES`](../../docs/core_catalog/bindings/image.lm2#L37339):**
+  **Call shape [`glDepthRangeArrayfvOES`](../../docs/core_catalog/bindings/image.lm2#L41886):**
 
   ```lm2
   image\gpu\sdl\glDepthRangeArrayfvOES(input_first input_count input_v)
@@ -259,9 +259,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_50514acfa5c095a1).
 
-- [`image\gpu\glDepthRangeArrayv`](../../docs/core_catalog/bindings/image.lm2#L37215)
+- [`image\gpu\glDepthRangeArrayv`](../../docs/core_catalog/bindings/image.lm2#L41761)
 
-  **Call shape [`glDepthRangeArrayv`](../../docs/core_catalog/bindings/image.lm2#L37215):**
+  **Call shape [`glDepthRangeArrayv`](../../docs/core_catalog/bindings/image.lm2#L41761):**
 
   ```lm2
   image\gpu\sdl\glDepthRangeArrayv(input_first input_count input_v)
@@ -273,9 +273,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_86505d17345af217).
 
-- [`image\gpu\glDepthRangeIndexed`](../../docs/core_catalog/bindings/image.lm2#L28484)
+- [`image\gpu\glDepthRangeIndexed`](../../docs/core_catalog/bindings/image.lm2#L32138)
 
-  **Call shape [`glDepthRangeIndexed`](../../docs/core_catalog/bindings/image.lm2#L28484):**
+  **Call shape [`glDepthRangeIndexed`](../../docs/core_catalog/bindings/image.lm2#L32138):**
 
   ```lm2
   image\gpu\sdl\glDepthRangeIndexed(input_index input_n input_f)
@@ -287,9 +287,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dcb0097f645bec6a).
 
-- [`image\gpu\glDepthRangeIndexeddNV`](../../docs/core_catalog/bindings/image.lm2#L28491)
+- [`image\gpu\glDepthRangeIndexeddNV`](../../docs/core_catalog/bindings/image.lm2#L32145)
 
-  **Call shape [`glDepthRangeIndexeddNV`](../../docs/core_catalog/bindings/image.lm2#L28491):**
+  **Call shape [`glDepthRangeIndexeddNV`](../../docs/core_catalog/bindings/image.lm2#L32145):**
 
   ```lm2
   image\gpu\sdl\glDepthRangeIndexeddNV(input_index input_n input_f)
@@ -301,9 +301,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ac649bf61260ad2).
 
-- [`image\gpu\glDepthRangeIndexedfNV`](../../docs/core_catalog/bindings/image.lm2#L33062)
+- [`image\gpu\glDepthRangeIndexedfNV`](../../docs/core_catalog/bindings/image.lm2#L37083)
 
-  **Call shape [`glDepthRangeIndexedfNV`](../../docs/core_catalog/bindings/image.lm2#L33062):**
+  **Call shape [`glDepthRangeIndexedfNV`](../../docs/core_catalog/bindings/image.lm2#L37083):**
 
   ```lm2
   image\gpu\sdl\glDepthRangeIndexedfNV(input_index input_n input_f)
@@ -315,9 +315,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_53713ceb0be96711).
 
-- [`image\gpu\glDepthRangeIndexedfOES`](../../docs/core_catalog/bindings/image.lm2#L33069)
+- [`image\gpu\glDepthRangeIndexedfOES`](../../docs/core_catalog/bindings/image.lm2#L37090)
 
-  **Call shape [`glDepthRangeIndexedfOES`](../../docs/core_catalog/bindings/image.lm2#L33069):**
+  **Call shape [`glDepthRangeIndexedfOES`](../../docs/core_catalog/bindings/image.lm2#L37090):**
 
   ```lm2
   image\gpu\sdl\glDepthRangeIndexedfOES(input_index input_n input_f)
@@ -329,9 +329,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e2e7866d38f8acb8).
 
-- [`image\gpu\glDepthRangedNV`](../../docs/core_catalog/bindings/image.lm2#L3203)
+- [`image\gpu\glDepthRangedNV`](../../docs/core_catalog/bindings/image.lm2#L4641)
 
-  **Call shape [`glDepthRangedNV`](../../docs/core_catalog/bindings/image.lm2#L3203):**
+  **Call shape [`glDepthRangedNV`](../../docs/core_catalog/bindings/image.lm2#L4641):**
 
   ```lm2
   image\gpu\sdl\glDepthRangedNV(input_zNear input_zFar)
@@ -343,9 +343,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e35b8774de0fdf73).
 
-- [`image\gpu\glDepthRangef`](../../docs/core_catalog/bindings/image.lm2#L4631)
+- [`image\gpu\glDepthRangef`](../../docs/core_catalog/bindings/image.lm2#L6265)
 
-  **Call shape [`glDepthRangef`](../../docs/core_catalog/bindings/image.lm2#L4631):**
+  **Call shape [`glDepthRangef`](../../docs/core_catalog/bindings/image.lm2#L6265):**
 
   ```lm2
   image\gpu\sdl\glDepthRangef(input_n input_f)
@@ -357,9 +357,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_05715a8c7ac17fec).
 
-- [`image\gpu\glDepthRangefOES`](../../docs/core_catalog/bindings/image.lm2#L2774)
+- [`image\gpu\glDepthRangefOES`](../../docs/core_catalog/bindings/image.lm2#L4167)
 
-  **Call shape [`glDepthRangefOES`](../../docs/core_catalog/bindings/image.lm2#L2774):**
+  **Call shape [`glDepthRangefOES`](../../docs/core_catalog/bindings/image.lm2#L4167):**
 
   ```lm2
   image\gpu\sdl\glDepthRangefOES(input_n input_f)
@@ -367,13 +367,13 @@ Raster state determines which fragments pass the tests and how their color reach
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5656)
+  Source: [SDL_opengl_glext.h:5656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5656) · [glDepthRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDepthRange.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_568a7ce1dde3884d).
 
-- [`image\gpu\glDepthRangexOES`](../../docs/core_catalog/bindings/image.lm2#L4138)
+- [`image\gpu\glDepthRangexOES`](../../docs/core_catalog/bindings/image.lm2#L5719)
 
-  **Call shape [`glDepthRangexOES`](../../docs/core_catalog/bindings/image.lm2#L4138):**
+  **Call shape [`glDepthRangexOES`](../../docs/core_catalog/bindings/image.lm2#L5719):**
 
   ```lm2
   image\gpu\sdl\glDepthRangexOES(input_n input_f)
@@ -381,13 +381,13 @@ Raster state determines which fragments pass the tests and how their color reach
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5530)
+  Source: [SDL_opengl_glext.h:5530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5530) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b2796db04f07b400).
 
-- [`image\gpu\glResolveDepthValuesNV`](../../docs/core_catalog/bindings/image.lm2#L44283)
+- [`image\gpu\glResolveDepthValuesNV`](../../docs/core_catalog/bindings/image.lm2#L48729)
 
-  **Call shape [`glResolveDepthValuesNV`](../../docs/core_catalog/bindings/image.lm2#L44283):**
+  **Call shape [`glResolveDepthValuesNV`](../../docs/core_catalog/bindings/image.lm2#L48729):**
 
   ```lm2
   image\gpu\sdl\glResolveDepthValuesNV()
@@ -409,9 +409,9 @@ Raster state determines which fragments pass the tests and how their color reach
 | `func`, `ref` | Alpha-test comparison function and reference alpha. |
 | `mode`, `factor` | Alpha-combination/blending mode and selected operation factor. |
 
-- [`image\gpu\glAlphaFunc`](../../docs/core_catalog/bindings/image.lm2#L11558)
+- [`image\gpu\glAlphaFunc`](../../docs/core_catalog/bindings/image.lm2#L13395)
 
-  **Call shape [`glAlphaFunc`](../../docs/core_catalog/bindings/image.lm2#L11558):**
+  **Call shape [`glAlphaFunc`](../../docs/core_catalog/bindings/image.lm2#L13395):**
 
   ```lm2
   image\gpu\sdl\glAlphaFunc(input_func input_ref)
@@ -423,9 +423,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bb4c4adf41be3042).
 
-- [`image\gpu\glAlphaFuncQCOM`](../../docs/core_catalog/bindings/image.lm2#L11569)
+- [`image\gpu\glAlphaFuncQCOM`](../../docs/core_catalog/bindings/image.lm2#L13406)
 
-  **Call shape [`glAlphaFuncQCOM`](../../docs/core_catalog/bindings/image.lm2#L11569):**
+  **Call shape [`glAlphaFuncQCOM`](../../docs/core_catalog/bindings/image.lm2#L13406):**
 
   ```lm2
   image\gpu\sdl\glAlphaFuncQCOM(input_func input_ref)
@@ -437,9 +437,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a7629c75708fc740).
 
-- [`image\gpu\glAlphaFuncxOES`](../../docs/core_catalog/bindings/image.lm2#L16295)
+- [`image\gpu\glAlphaFuncxOES`](../../docs/core_catalog/bindings/image.lm2#L18849)
 
-  **Call shape [`glAlphaFuncxOES`](../../docs/core_catalog/bindings/image.lm2#L16295):**
+  **Call shape [`glAlphaFuncxOES`](../../docs/core_catalog/bindings/image.lm2#L18849):**
 
   ```lm2
   image\gpu\sdl\glAlphaFuncxOES(input_func input_ref)
@@ -447,13 +447,13 @@ Raster state determines which fragments pass the tests and how their color reach
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5525)
+  Source: [SDL_opengl_glext.h:5525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5525) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_566335281fb6b6bd).
 
-- [`image\gpu\glAlphaToCoverageDitherControlNV`](../../docs/core_catalog/bindings/image.lm2#L3450)
+- [`image\gpu\glAlphaToCoverageDitherControlNV`](../../docs/core_catalog/bindings/image.lm2#L4951)
 
-  **Call shape [`glAlphaToCoverageDitherControlNV`](../../docs/core_catalog/bindings/image.lm2#L3450):**
+  **Call shape [`glAlphaToCoverageDitherControlNV`](../../docs/core_catalog/bindings/image.lm2#L4951):**
 
   ```lm2
   image\gpu\sdl\glAlphaToCoverageDitherControlNV(input_mode)
@@ -465,9 +465,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_587fd732c17e0cb8).
 
-- [`image\gpu\glGlobalAlphaFactorbSUN`](../../docs/core_catalog/bindings/image.lm2#L2559)
+- [`image\gpu\glGlobalAlphaFactorbSUN`](../../docs/core_catalog/bindings/image.lm2#L3906)
 
-  **Call shape [`glGlobalAlphaFactorbSUN`](../../docs/core_catalog/bindings/image.lm2#L2559):**
+  **Call shape [`glGlobalAlphaFactorbSUN`](../../docs/core_catalog/bindings/image.lm2#L3906):**
 
   ```lm2
   image\gpu\sdl\glGlobalAlphaFactorbSUN(input_factor)
@@ -479,9 +479,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3b250577348a46f3).
 
-- [`image\gpu\glGlobalAlphaFactordSUN`](../../docs/core_catalog/bindings/image.lm2#L2867)
+- [`image\gpu\glGlobalAlphaFactordSUN`](../../docs/core_catalog/bindings/image.lm2#L4275)
 
-  **Call shape [`glGlobalAlphaFactordSUN`](../../docs/core_catalog/bindings/image.lm2#L2867):**
+  **Call shape [`glGlobalAlphaFactordSUN`](../../docs/core_catalog/bindings/image.lm2#L4275):**
 
   ```lm2
   image\gpu\sdl\glGlobalAlphaFactordSUN(input_factor)
@@ -493,9 +493,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87502bd702c1bda8).
 
-- [`image\gpu\glGlobalAlphaFactorfSUN`](../../docs/core_catalog/bindings/image.lm2#L4486)
+- [`image\gpu\glGlobalAlphaFactorfSUN`](../../docs/core_catalog/bindings/image.lm2#L6090)
 
-  **Call shape [`glGlobalAlphaFactorfSUN`](../../docs/core_catalog/bindings/image.lm2#L4486):**
+  **Call shape [`glGlobalAlphaFactorfSUN`](../../docs/core_catalog/bindings/image.lm2#L6090):**
 
   ```lm2
   image\gpu\sdl\glGlobalAlphaFactorfSUN(input_factor)
@@ -507,9 +507,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f3943e5b50aefb63).
 
-- [`image\gpu\glGlobalAlphaFactoriSUN`](../../docs/core_catalog/bindings/image.lm2#L5501)
+- [`image\gpu\glGlobalAlphaFactoriSUN`](../../docs/core_catalog/bindings/image.lm2#L7216)
 
-  **Call shape [`glGlobalAlphaFactoriSUN`](../../docs/core_catalog/bindings/image.lm2#L5501):**
+  **Call shape [`glGlobalAlphaFactoriSUN`](../../docs/core_catalog/bindings/image.lm2#L7216):**
 
   ```lm2
   image\gpu\sdl\glGlobalAlphaFactoriSUN(input_factor)
@@ -521,9 +521,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_efc11e68ed89a344).
 
-- [`image\gpu\glGlobalAlphaFactorsSUN`](../../docs/core_catalog/bindings/image.lm2#L5973)
+- [`image\gpu\glGlobalAlphaFactorsSUN`](../../docs/core_catalog/bindings/image.lm2#L7743)
 
-  **Call shape [`glGlobalAlphaFactorsSUN`](../../docs/core_catalog/bindings/image.lm2#L5973):**
+  **Call shape [`glGlobalAlphaFactorsSUN`](../../docs/core_catalog/bindings/image.lm2#L7743):**
 
   ```lm2
   image\gpu\sdl\glGlobalAlphaFactorsSUN(input_factor)
@@ -535,9 +535,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_07b7730f07be69f8).
 
-- [`image\gpu\glGlobalAlphaFactorubSUN`](../../docs/core_catalog/bindings/image.lm2#L6334)
+- [`image\gpu\glGlobalAlphaFactorubSUN`](../../docs/core_catalog/bindings/image.lm2#L8178)
 
-  **Call shape [`glGlobalAlphaFactorubSUN`](../../docs/core_catalog/bindings/image.lm2#L6334):**
+  **Call shape [`glGlobalAlphaFactorubSUN`](../../docs/core_catalog/bindings/image.lm2#L8178):**
 
   ```lm2
   image\gpu\sdl\glGlobalAlphaFactorubSUN(input_factor)
@@ -549,9 +549,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_039900b5ba7e15a9).
 
-- [`image\gpu\glGlobalAlphaFactoruiSUN`](../../docs/core_catalog/bindings/image.lm2#L6582)
+- [`image\gpu\glGlobalAlphaFactoruiSUN`](../../docs/core_catalog/bindings/image.lm2#L8541)
 
-  **Call shape [`glGlobalAlphaFactoruiSUN`](../../docs/core_catalog/bindings/image.lm2#L6582):**
+  **Call shape [`glGlobalAlphaFactoruiSUN`](../../docs/core_catalog/bindings/image.lm2#L8541):**
 
   ```lm2
   image\gpu\sdl\glGlobalAlphaFactoruiSUN(input_factor)
@@ -563,9 +563,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5f6d05e58e70e859).
 
-- [`image\gpu\glGlobalAlphaFactorusSUN`](../../docs/core_catalog/bindings/image.lm2#L7802)
+- [`image\gpu\glGlobalAlphaFactorusSUN`](../../docs/core_catalog/bindings/image.lm2#L9702)
 
-  **Call shape [`glGlobalAlphaFactorusSUN`](../../docs/core_catalog/bindings/image.lm2#L7802):**
+  **Call shape [`glGlobalAlphaFactorusSUN`](../../docs/core_catalog/bindings/image.lm2#L9702):**
 
   ```lm2
   image\gpu\sdl\glGlobalAlphaFactorusSUN(input_factor)
@@ -589,14 +589,14 @@ Raster state determines which fragments pass the tests and how their color reach
 | `points`, `type`, `stride`, `n` | Fog-coordinate array, component type and byte stride; n counts fog-function table entries. |
 | `device`, `allowed_frames_in_flight` | SDL device and allowed frames in flight, limiting presentation latency. |
 
-- [`image\gpu\SetGPUAllowedFramesInFlight`](../../docs/core_catalog/bindings/image.lm2#L42099)
+- [`image\gpu\SetGPUAllowedFramesInFlight`](../../docs/core_catalog/bindings/image.lm2#L46327)
 
   Configures the maximum allowed number of frames in flight.
 
   **Result:** true if successful, false on error; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetGPUAllowedFramesInFlight`](../../docs/core_catalog/bindings/image.lm2#L42099):**
+  **Call shape [`SDL_SetGPUAllowedFramesInFlight`](../../docs/core_catalog/bindings/image.lm2#L46327):**
 
   ```lm2
   image\gpu\sdl\SetGPUAllowedFramesInFlight(input_device input_allowed_frames_in_flight)
@@ -608,9 +608,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_347235a1e1c2b617).
 
-- [`image\gpu\glBindLightParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L3415)
+- [`image\gpu\glBindLightParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L4909)
 
-  **Call shape [`glBindLightParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L3415):**
+  **Call shape [`glBindLightParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L4909):**
 
   ```lm2
   image\gpu\sdl\glBindLightParameterEXT(input_light input_value)
@@ -622,9 +622,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a8d866507a70c201).
 
-- [`image\gpu\glBindMaterialParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L3364)
+- [`image\gpu\glBindMaterialParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L4852)
 
-  **Call shape [`glBindMaterialParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L3364):**
+  **Call shape [`glBindMaterialParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L4852):**
 
   ```lm2
   image\gpu\sdl\glBindMaterialParameterEXT(input_face input_value)
@@ -636,9 +636,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f7f9f5506847451f).
 
-- [`image\gpu\glColorMaterial`](../../docs/core_catalog/bindings/image.lm2#L3304)
+- [`image\gpu\glColorMaterial`](../../docs/core_catalog/bindings/image.lm2#L4776)
 
-  **Call shape [`glColorMaterial`](../../docs/core_catalog/bindings/image.lm2#L3304):**
+  **Call shape [`glColorMaterial`](../../docs/core_catalog/bindings/image.lm2#L4776):**
 
   ```lm2
   image\gpu\sdl\glColorMaterial(input_face input_mode)
@@ -650,9 +650,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f2ab086e8257eb7).
 
-- [`image\gpu\glFogCoordFormatNV`](../../docs/core_catalog/bindings/image.lm2#L19310)
+- [`image\gpu\glFogCoordFormatNV`](../../docs/core_catalog/bindings/image.lm2#L22336)
 
-  **Call shape [`glFogCoordFormatNV`](../../docs/core_catalog/bindings/image.lm2#L19310):**
+  **Call shape [`glFogCoordFormatNV`](../../docs/core_catalog/bindings/image.lm2#L22336):**
 
   ```lm2
   image\gpu\sdl\glFogCoordFormatNV(input_type input_stride)
@@ -664,9 +664,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_21daf686c801b0df).
 
-- [`image\gpu\glFogCoordd`](../../docs/core_catalog/bindings/image.lm2#L2844)
+- [`image\gpu\glFogCoordd`](../../docs/core_catalog/bindings/image.lm2#L4252)
 
-  **Call shape [`glFogCoordd`](../../docs/core_catalog/bindings/image.lm2#L2844):**
+  **Call shape [`glFogCoordd`](../../docs/core_catalog/bindings/image.lm2#L4252):**
 
   ```lm2
   image\gpu\sdl\glFogCoordd(input_coord)
@@ -678,9 +678,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_182f927015ab38ff).
 
-- [`image\gpu\glFogCoorddEXT`](../../docs/core_catalog/bindings/image.lm2#L2849)
+- [`image\gpu\glFogCoorddEXT`](../../docs/core_catalog/bindings/image.lm2#L4257)
 
-  **Call shape [`glFogCoorddEXT`](../../docs/core_catalog/bindings/image.lm2#L2849):**
+  **Call shape [`glFogCoorddEXT`](../../docs/core_catalog/bindings/image.lm2#L4257):**
 
   ```lm2
   image\gpu\sdl\glFogCoorddEXT(input_coord)
@@ -692,9 +692,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_be0df5537c2ca5c9).
 
-- [`image\gpu\glFogCoorddv`](../../docs/core_catalog/bindings/image.lm2#L8107)
+- [`image\gpu\glFogCoorddv`](../../docs/core_catalog/bindings/image.lm2#L49478)
 
-  **Call shape [`glFogCoorddv`](../../docs/core_catalog/bindings/image.lm2#L8107):**
+  **Call shape [`glFogCoorddv`](../../docs/core_catalog/bindings/image.lm2#L49478):**
 
   ```lm2
   image\gpu\sdl\glFogCoorddv(input_coord)
@@ -702,13 +702,13 @@ Raster state determines which fragments pass the tests and how their color reach
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L723)
+  Source: [SDL_opengl_glext.h:723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L723) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cf7233f2872e1d6e).
 
-- [`image\gpu\glFogCoorddvEXT`](../../docs/core_catalog/bindings/image.lm2#L8112)
+- [`image\gpu\glFogCoorddvEXT`](../../docs/core_catalog/bindings/image.lm2#L49483)
 
-  **Call shape [`glFogCoorddvEXT`](../../docs/core_catalog/bindings/image.lm2#L8112):**
+  **Call shape [`glFogCoorddvEXT`](../../docs/core_catalog/bindings/image.lm2#L49483):**
 
   ```lm2
   image\gpu\sdl\glFogCoorddvEXT(input_coord)
@@ -716,13 +716,13 @@ Raster state determines which fragments pass the tests and how their color reach
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:7671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7671)
+  Source: [SDL_opengl_glext.h:7671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7671) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a25dac4249f2142).
 
-- [`image\gpu\glFogCoordf`](../../docs/core_catalog/bindings/image.lm2#L4452)
+- [`image\gpu\glFogCoordf`](../../docs/core_catalog/bindings/image.lm2#L6056)
 
-  **Call shape [`glFogCoordf`](../../docs/core_catalog/bindings/image.lm2#L4452):**
+  **Call shape [`glFogCoordf`](../../docs/core_catalog/bindings/image.lm2#L6056):**
 
   ```lm2
   image\gpu\sdl\glFogCoordf(input_coord)
@@ -734,9 +734,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_633c462096a87316).
 
-- [`image\gpu\glFogCoordfEXT`](../../docs/core_catalog/bindings/image.lm2#L4457)
+- [`image\gpu\glFogCoordfEXT`](../../docs/core_catalog/bindings/image.lm2#L6061)
 
-  **Call shape [`glFogCoordfEXT`](../../docs/core_catalog/bindings/image.lm2#L4457):**
+  **Call shape [`glFogCoordfEXT`](../../docs/core_catalog/bindings/image.lm2#L6061):**
 
   ```lm2
   image\gpu\sdl\glFogCoordfEXT(input_coord)
@@ -748,9 +748,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8348d36a7d91cea1).
 
-- [`image\gpu\glFogCoordfv`](../../docs/core_catalog/bindings/image.lm2#L8477)
+- [`image\gpu\glFogCoordfv`](../../docs/core_catalog/bindings/image.lm2#L49859)
 
-  **Call shape [`glFogCoordfv`](../../docs/core_catalog/bindings/image.lm2#L8477):**
+  **Call shape [`glFogCoordfv`](../../docs/core_catalog/bindings/image.lm2#L49859):**
 
   ```lm2
   image\gpu\sdl\glFogCoordfv(input_coord)
@@ -758,13 +758,13 @@ Raster state determines which fragments pass the tests and how their color reach
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L721)
+  Source: [SDL_opengl_glext.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L721) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f2f5f7917c866867).
 
-- [`image\gpu\glFogCoordfvEXT`](../../docs/core_catalog/bindings/image.lm2#L8482)
+- [`image\gpu\glFogCoordfvEXT`](../../docs/core_catalog/bindings/image.lm2#L49864)
 
-  **Call shape [`glFogCoordfvEXT`](../../docs/core_catalog/bindings/image.lm2#L8482):**
+  **Call shape [`glFogCoordfvEXT`](../../docs/core_catalog/bindings/image.lm2#L49864):**
 
   ```lm2
   image\gpu\sdl\glFogCoordfvEXT(input_coord)
@@ -772,13 +772,13 @@ Raster state determines which fragments pass the tests and how their color reach
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:7669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7669)
+  Source: [SDL_opengl_glext.h:7669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7669) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d341040b3dc5066).
 
-- [`image\gpu\glFogCoordhNV`](../../docs/core_catalog/bindings/image.lm2#L5251)
+- [`image\gpu\glFogCoordhNV`](../../docs/core_catalog/bindings/image.lm2#L6926)
 
-  **Call shape [`glFogCoordhNV`](../../docs/core_catalog/bindings/image.lm2#L5251):**
+  **Call shape [`glFogCoordhNV`](../../docs/core_catalog/bindings/image.lm2#L6926):**
 
   ```lm2
   image\gpu\sdl\glFogCoordhNV(input_fog)
@@ -790,9 +790,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7fd852e1ce0e1eee).
 
-- [`image\gpu\glFogCoordhvNV`](../../docs/core_catalog/bindings/image.lm2#L8770)
+- [`image\gpu\glFogCoordhvNV`](../../docs/core_catalog/bindings/image.lm2#L50177)
 
-  **Call shape [`glFogCoordhvNV`](../../docs/core_catalog/bindings/image.lm2#L8770):**
+  **Call shape [`glFogCoordhvNV`](../../docs/core_catalog/bindings/image.lm2#L50177):**
 
   ```lm2
   image\gpu\sdl\glFogCoordhvNV(input_fog)
@@ -804,9 +804,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0250d633f7b3973b).
 
-- [`image\gpu\glFogFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L27002)
+- [`image\gpu\glFogFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L31075)
 
-  **Call shape [`glFogFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L27002):**
+  **Call shape [`glFogFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L31075):**
 
   ```lm2
   image\gpu\sdl\glFogFuncSGIS(input_n input_points)
@@ -818,11 +818,11 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5439de69acf8c93c).
 
-- [`image\gpu\glFogf`](../../docs/core_catalog/bindings/image.lm2#L16531)
+- [`image\gpu\glFogf`](../../docs/core_catalog/bindings/image.lm2#L19092)
 
   Fog
 
-  **Call shape [`glFogf`](../../docs/core_catalog/bindings/image.lm2#L16531):**
+  **Call shape [`glFogf`](../../docs/core_catalog/bindings/image.lm2#L19092):**
 
   ```lm2
   image\gpu\sdl\glFogf(input_pname input_param)
@@ -834,9 +834,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b7901da728e022a2).
 
-- [`image\gpu\glFogfv`](../../docs/core_catalog/bindings/image.lm2#L23338)
+- [`image\gpu\glFogfv`](../../docs/core_catalog/bindings/image.lm2#L27073)
 
-  **Call shape [`glFogfv`](../../docs/core_catalog/bindings/image.lm2#L23338):**
+  **Call shape [`glFogfv`](../../docs/core_catalog/bindings/image.lm2#L27073):**
 
   ```lm2
   image\gpu\sdl\glFogfv(input_pname input_params)
@@ -848,9 +848,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ba8eda07e36d71e3).
 
-- [`image\gpu\glFogi`](../../docs/core_catalog/bindings/image.lm2#L16998)
+- [`image\gpu\glFogi`](../../docs/core_catalog/bindings/image.lm2#L19628)
 
-  **Call shape [`glFogi`](../../docs/core_catalog/bindings/image.lm2#L16998):**
+  **Call shape [`glFogi`](../../docs/core_catalog/bindings/image.lm2#L19628):**
 
   ```lm2
   image\gpu\sdl\glFogi(input_pname input_param)
@@ -862,9 +862,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_de9a88678df05954).
 
-- [`image\gpu\glFogiv`](../../docs/core_catalog/bindings/image.lm2#L23537)
+- [`image\gpu\glFogiv`](../../docs/core_catalog/bindings/image.lm2#L27305)
 
-  **Call shape [`glFogiv`](../../docs/core_catalog/bindings/image.lm2#L23537):**
+  **Call shape [`glFogiv`](../../docs/core_catalog/bindings/image.lm2#L27305):**
 
   ```lm2
   image\gpu\sdl\glFogiv(input_pname input_params)
@@ -876,9 +876,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1e56ec6d92a757bf).
 
-- [`image\gpu\glFogxOES`](../../docs/core_catalog/bindings/image.lm2#L16317)
+- [`image\gpu\glFogxOES`](../../docs/core_catalog/bindings/image.lm2#L18871)
 
-  **Call shape [`glFogxOES`](../../docs/core_catalog/bindings/image.lm2#L16317):**
+  **Call shape [`glFogxOES`](../../docs/core_catalog/bindings/image.lm2#L18871):**
 
   ```lm2
   image\gpu\sdl\glFogxOES(input_pname input_param)
@@ -890,9 +890,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f707fdc7d96e6a3).
 
-- [`image\gpu\glFogxvOES`](../../docs/core_catalog/bindings/image.lm2#L23135)
+- [`image\gpu\glFogxvOES`](../../docs/core_catalog/bindings/image.lm2#L26860)
 
-  **Call shape [`glFogxvOES`](../../docs/core_catalog/bindings/image.lm2#L23135):**
+  **Call shape [`glFogxvOES`](../../docs/core_catalog/bindings/image.lm2#L26860):**
 
   ```lm2
   image\gpu\sdl\glFogxvOES(input_pname input_param)
@@ -904,9 +904,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ffc1ede21fa068dd).
 
-- [`image\gpu\glFragmentColorMaterialSGIX`](../../docs/core_catalog/bindings/image.lm2#L3281)
+- [`image\gpu\glFragmentColorMaterialSGIX`](../../docs/core_catalog/bindings/image.lm2#L4749)
 
-  **Call shape [`glFragmentColorMaterialSGIX`](../../docs/core_catalog/bindings/image.lm2#L3281):**
+  **Call shape [`glFragmentColorMaterialSGIX`](../../docs/core_catalog/bindings/image.lm2#L4749):**
 
   ```lm2
   image\gpu\sdl\glFragmentColorMaterialSGIX(input_face input_mode)
@@ -918,9 +918,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_164f2a6740695734).
 
-- [`image\gpu\glFragmentLightModelfSGIX`](../../docs/core_catalog/bindings/image.lm2#L16471)
+- [`image\gpu\glFragmentLightModelfSGIX`](../../docs/core_catalog/bindings/image.lm2#L19027)
 
-  **Call shape [`glFragmentLightModelfSGIX`](../../docs/core_catalog/bindings/image.lm2#L16471):**
+  **Call shape [`glFragmentLightModelfSGIX`](../../docs/core_catalog/bindings/image.lm2#L19027):**
 
   ```lm2
   image\gpu\sdl\glFragmentLightModelfSGIX(input_pname input_param)
@@ -932,9 +932,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cc73ddaa951e3339).
 
-- [`image\gpu\glFragmentLightModelfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L23291)
+- [`image\gpu\glFragmentLightModelfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L27016)
 
-  **Call shape [`glFragmentLightModelfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L23291):**
+  **Call shape [`glFragmentLightModelfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L27016):**
 
   ```lm2
   image\gpu\sdl\glFragmentLightModelfvSGIX(input_pname input_params)
@@ -946,9 +946,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_884eff02afa4ceac).
 
-- [`image\gpu\glFragmentLightModeliSGIX`](../../docs/core_catalog/bindings/image.lm2#L16939)
+- [`image\gpu\glFragmentLightModeliSGIX`](../../docs/core_catalog/bindings/image.lm2#L19566)
 
-  **Call shape [`glFragmentLightModeliSGIX`](../../docs/core_catalog/bindings/image.lm2#L16939):**
+  **Call shape [`glFragmentLightModeliSGIX`](../../docs/core_catalog/bindings/image.lm2#L19566):**
 
   ```lm2
   image\gpu\sdl\glFragmentLightModeliSGIX(input_pname input_param)
@@ -960,9 +960,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76077c1a16a75374).
 
-- [`image\gpu\glFragmentLightModelivSGIX`](../../docs/core_catalog/bindings/image.lm2#L23502)
+- [`image\gpu\glFragmentLightModelivSGIX`](../../docs/core_catalog/bindings/image.lm2#L27264)
 
-  **Call shape [`glFragmentLightModelivSGIX`](../../docs/core_catalog/bindings/image.lm2#L23502):**
+  **Call shape [`glFragmentLightModelivSGIX`](../../docs/core_catalog/bindings/image.lm2#L27264):**
 
   ```lm2
   image\gpu\sdl\glFragmentLightModelivSGIX(input_pname input_params)
@@ -974,9 +974,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3153d2f436dc263).
 
-- [`image\gpu\glFragmentLightfSGIX`](../../docs/core_catalog/bindings/image.lm2#L13060)
+- [`image\gpu\glFragmentLightfSGIX`](../../docs/core_catalog/bindings/image.lm2#L15029)
 
-  **Call shape [`glFragmentLightfSGIX`](../../docs/core_catalog/bindings/image.lm2#L13060):**
+  **Call shape [`glFragmentLightfSGIX`](../../docs/core_catalog/bindings/image.lm2#L15029):**
 
   ```lm2
   image\gpu\sdl\glFragmentLightfSGIX(input_light input_pname input_param)
@@ -988,9 +988,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d804b0dd7088885).
 
-- [`image\gpu\glFragmentLightfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L14969)
+- [`image\gpu\glFragmentLightfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L18340)
 
-  **Call shape [`glFragmentLightfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L14969):**
+  **Call shape [`glFragmentLightfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L18340):**
 
   ```lm2
   image\gpu\sdl\glFragmentLightfvSGIX(input_light input_pname input_params)
@@ -1002,9 +1002,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42e4e4bdf5b00c04).
 
-- [`image\gpu\glFragmentLightiSGIX`](../../docs/core_catalog/bindings/image.lm2#L13192)
+- [`image\gpu\glFragmentLightiSGIX`](../../docs/core_catalog/bindings/image.lm2#L15193)
 
-  **Call shape [`glFragmentLightiSGIX`](../../docs/core_catalog/bindings/image.lm2#L13192):**
+  **Call shape [`glFragmentLightiSGIX`](../../docs/core_catalog/bindings/image.lm2#L15193):**
 
   ```lm2
   image\gpu\sdl\glFragmentLightiSGIX(input_light input_pname input_param)
@@ -1016,9 +1016,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8a973d366e534a7).
 
-- [`image\gpu\glFragmentLightivSGIX`](../../docs/core_catalog/bindings/image.lm2#L15123)
+- [`image\gpu\glFragmentLightivSGIX`](../../docs/core_catalog/bindings/image.lm2#L18531)
 
-  **Call shape [`glFragmentLightivSGIX`](../../docs/core_catalog/bindings/image.lm2#L15123):**
+  **Call shape [`glFragmentLightivSGIX`](../../docs/core_catalog/bindings/image.lm2#L18531):**
 
   ```lm2
   image\gpu\sdl\glFragmentLightivSGIX(input_light input_pname input_params)
@@ -1030,9 +1030,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb3004c5d603e155).
 
-- [`image\gpu\glFragmentMaterialfSGIX`](../../docs/core_catalog/bindings/image.lm2#L13034)
+- [`image\gpu\glFragmentMaterialfSGIX`](../../docs/core_catalog/bindings/image.lm2#L15001)
 
-  **Call shape [`glFragmentMaterialfSGIX`](../../docs/core_catalog/bindings/image.lm2#L13034):**
+  **Call shape [`glFragmentMaterialfSGIX`](../../docs/core_catalog/bindings/image.lm2#L15001):**
 
   ```lm2
   image\gpu\sdl\glFragmentMaterialfSGIX(input_face input_pname input_param)
@@ -1044,9 +1044,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57d0aecc08e72b32).
 
-- [`image\gpu\glFragmentMaterialfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L14943)
+- [`image\gpu\glFragmentMaterialfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L18312)
 
-  **Call shape [`glFragmentMaterialfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L14943):**
+  **Call shape [`glFragmentMaterialfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L18312):**
 
   ```lm2
   image\gpu\sdl\glFragmentMaterialfvSGIX(input_face input_pname input_params)
@@ -1058,9 +1058,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9c4ce308a8e9c933).
 
-- [`image\gpu\glFragmentMaterialiSGIX`](../../docs/core_catalog/bindings/image.lm2#L13166)
+- [`image\gpu\glFragmentMaterialiSGIX`](../../docs/core_catalog/bindings/image.lm2#L15165)
 
-  **Call shape [`glFragmentMaterialiSGIX`](../../docs/core_catalog/bindings/image.lm2#L13166):**
+  **Call shape [`glFragmentMaterialiSGIX`](../../docs/core_catalog/bindings/image.lm2#L15165):**
 
   ```lm2
   image\gpu\sdl\glFragmentMaterialiSGIX(input_face input_pname input_param)
@@ -1072,9 +1072,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1f7c97e2f163ef7).
 
-- [`image\gpu\glFragmentMaterialivSGIX`](../../docs/core_catalog/bindings/image.lm2#L15097)
+- [`image\gpu\glFragmentMaterialivSGIX`](../../docs/core_catalog/bindings/image.lm2#L18503)
 
-  **Call shape [`glFragmentMaterialivSGIX`](../../docs/core_catalog/bindings/image.lm2#L15097):**
+  **Call shape [`glFragmentMaterialivSGIX`](../../docs/core_catalog/bindings/image.lm2#L18503):**
 
   ```lm2
   image\gpu\sdl\glFragmentMaterialivSGIX(input_face input_pname input_params)
@@ -1086,9 +1086,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_318cc9e8e911586e).
 
-- [`image\gpu\glGetFogFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L44448)
+- [`image\gpu\glGetFogFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L48905)
 
-  **Call shape [`glGetFogFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L44448):**
+  **Call shape [`glGetFogFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L48905):**
 
   ```lm2
   image\gpu\sdl\glGetFogFuncSGIS(input_points)
@@ -1100,9 +1100,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94eadc7d37c9dc2a).
 
-- [`image\gpu\glGetFragmentLightfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L15638)
+- [`image\gpu\glGetFragmentLightfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L17428)
 
-  **Call shape [`glGetFragmentLightfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L15638):**
+  **Call shape [`glGetFragmentLightfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L17428):**
 
   ```lm2
   image\gpu\sdl\glGetFragmentLightfvSGIX(input_light input_pname input_params)
@@ -1114,9 +1114,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_481d7207759c3645).
 
-- [`image\gpu\glGetFragmentLightivSGIX`](../../docs/core_catalog/bindings/image.lm2#L15905)
+- [`image\gpu\glGetFragmentLightivSGIX`](../../docs/core_catalog/bindings/image.lm2#L17738)
 
-  **Call shape [`glGetFragmentLightivSGIX`](../../docs/core_catalog/bindings/image.lm2#L15905):**
+  **Call shape [`glGetFragmentLightivSGIX`](../../docs/core_catalog/bindings/image.lm2#L17738):**
 
   ```lm2
   image\gpu\sdl\glGetFragmentLightivSGIX(input_light input_pname input_params)
@@ -1128,9 +1128,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9bfd3e42da5e7002).
 
-- [`image\gpu\glGetFragmentMaterialfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L15612)
+- [`image\gpu\glGetFragmentMaterialfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L17400)
 
-  **Call shape [`glGetFragmentMaterialfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L15612):**
+  **Call shape [`glGetFragmentMaterialfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L17400):**
 
   ```lm2
   image\gpu\sdl\glGetFragmentMaterialfvSGIX(input_face input_pname input_params)
@@ -1142,9 +1142,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5062ded9ea0bda0).
 
-- [`image\gpu\glGetFragmentMaterialivSGIX`](../../docs/core_catalog/bindings/image.lm2#L15879)
+- [`image\gpu\glGetFragmentMaterialivSGIX`](../../docs/core_catalog/bindings/image.lm2#L17710)
 
-  **Call shape [`glGetFragmentMaterialivSGIX`](../../docs/core_catalog/bindings/image.lm2#L15879):**
+  **Call shape [`glGetFragmentMaterialivSGIX`](../../docs/core_catalog/bindings/image.lm2#L17710):**
 
   ```lm2
   image\gpu\sdl\glGetFragmentMaterialivSGIX(input_face input_pname input_params)
@@ -1156,9 +1156,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5b063dce314714f).
 
-- [`image\gpu\glGetLightfv`](../../docs/core_catalog/bindings/image.lm2#L15651)
+- [`image\gpu\glGetLightfv`](../../docs/core_catalog/bindings/image.lm2#L17445)
 
-  **Call shape [`glGetLightfv`](../../docs/core_catalog/bindings/image.lm2#L15651):**
+  **Call shape [`glGetLightfv`](../../docs/core_catalog/bindings/image.lm2#L17445):**
 
   ```lm2
   image\gpu\sdl\glGetLightfv(input_light input_pname input_params)
@@ -1170,9 +1170,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_114accdaa5067b38).
 
-- [`image\gpu\glGetLightiv`](../../docs/core_catalog/bindings/image.lm2#L15918)
+- [`image\gpu\glGetLightiv`](../../docs/core_catalog/bindings/image.lm2#L17755)
 
-  **Call shape [`glGetLightiv`](../../docs/core_catalog/bindings/image.lm2#L15918):**
+  **Call shape [`glGetLightiv`](../../docs/core_catalog/bindings/image.lm2#L17755):**
 
   ```lm2
   image\gpu\sdl\glGetLightiv(input_light input_pname input_params)
@@ -1184,9 +1184,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9db952339d5138bb).
 
-- [`image\gpu\glGetLightxOES`](../../docs/core_catalog/bindings/image.lm2#L15512)
+- [`image\gpu\glGetLightxOES`](../../docs/core_catalog/bindings/image.lm2#L17299)
 
-  **Call shape [`glGetLightxOES`](../../docs/core_catalog/bindings/image.lm2#L15512):**
+  **Call shape [`glGetLightxOES`](../../docs/core_catalog/bindings/image.lm2#L17299):**
 
   ```lm2
   image\gpu\sdl\glGetLightxOES(input_light input_pname input_params)
@@ -1198,9 +1198,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_72723ceee78da0a1).
 
-- [`image\gpu\glGetMaterialfv`](../../docs/core_catalog/bindings/image.lm2#L15625)
+- [`image\gpu\glGetMaterialfv`](../../docs/core_catalog/bindings/image.lm2#L17415)
 
-  **Call shape [`glGetMaterialfv`](../../docs/core_catalog/bindings/image.lm2#L15625):**
+  **Call shape [`glGetMaterialfv`](../../docs/core_catalog/bindings/image.lm2#L17415):**
 
   ```lm2
   image\gpu\sdl\glGetMaterialfv(input_face input_pname input_params)
@@ -1212,9 +1212,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1544ee857b04ae00).
 
-- [`image\gpu\glGetMaterialiv`](../../docs/core_catalog/bindings/image.lm2#L15892)
+- [`image\gpu\glGetMaterialiv`](../../docs/core_catalog/bindings/image.lm2#L17725)
 
-  **Call shape [`glGetMaterialiv`](../../docs/core_catalog/bindings/image.lm2#L15892):**
+  **Call shape [`glGetMaterialiv`](../../docs/core_catalog/bindings/image.lm2#L17725):**
 
   ```lm2
   image\gpu\sdl\glGetMaterialiv(input_face input_pname input_params)
@@ -1226,9 +1226,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f012fd47dbb8265d).
 
-- [`image\gpu\glGetMaterialxOES`](../../docs/core_catalog/bindings/image.lm2#L12960)
+- [`image\gpu\glGetMaterialxOES`](../../docs/core_catalog/bindings/image.lm2#L14925)
 
-  **Call shape [`glGetMaterialxOES`](../../docs/core_catalog/bindings/image.lm2#L12960):**
+  **Call shape [`glGetMaterialxOES`](../../docs/core_catalog/bindings/image.lm2#L14925):**
 
   ```lm2
   image\gpu\sdl\glGetMaterialxOES(input_face input_pname input_param)
@@ -1240,9 +1240,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca6ec4ceb63518a4).
 
-- [`image\gpu\glLightEnviSGIX`](../../docs/core_catalog/bindings/image.lm2#L16945)
+- [`image\gpu\glLightEnviSGIX`](../../docs/core_catalog/bindings/image.lm2#L19572)
 
-  **Call shape [`glLightEnviSGIX`](../../docs/core_catalog/bindings/image.lm2#L16945):**
+  **Call shape [`glLightEnviSGIX`](../../docs/core_catalog/bindings/image.lm2#L19572):**
 
   ```lm2
   image\gpu\sdl\glLightEnviSGIX(input_pname input_param)
@@ -1254,9 +1254,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2138216ec12e8390).
 
-- [`image\gpu\glLightModelf`](../../docs/core_catalog/bindings/image.lm2#L16537)
+- [`image\gpu\glLightModelf`](../../docs/core_catalog/bindings/image.lm2#L19099)
 
-  **Call shape [`glLightModelf`](../../docs/core_catalog/bindings/image.lm2#L16537):**
+  **Call shape [`glLightModelf`](../../docs/core_catalog/bindings/image.lm2#L19099):**
 
   ```lm2
   image\gpu\sdl\glLightModelf(input_pname input_param)
@@ -1268,9 +1268,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_189270896166ab1a).
 
-- [`image\gpu\glLightModelfv`](../../docs/core_catalog/bindings/image.lm2#L23344)
+- [`image\gpu\glLightModelfv`](../../docs/core_catalog/bindings/image.lm2#L27080)
 
-  **Call shape [`glLightModelfv`](../../docs/core_catalog/bindings/image.lm2#L23344):**
+  **Call shape [`glLightModelfv`](../../docs/core_catalog/bindings/image.lm2#L27080):**
 
   ```lm2
   image\gpu\sdl\glLightModelfv(input_pname input_params)
@@ -1282,9 +1282,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1cd0324ee6dff66f).
 
-- [`image\gpu\glLightModeli`](../../docs/core_catalog/bindings/image.lm2#L17004)
+- [`image\gpu\glLightModeli`](../../docs/core_catalog/bindings/image.lm2#L19635)
 
-  **Call shape [`glLightModeli`](../../docs/core_catalog/bindings/image.lm2#L17004):**
+  **Call shape [`glLightModeli`](../../docs/core_catalog/bindings/image.lm2#L19635):**
 
   ```lm2
   image\gpu\sdl\glLightModeli(input_pname input_param)
@@ -1296,9 +1296,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_de4dc32b91e913ca).
 
-- [`image\gpu\glLightModeliv`](../../docs/core_catalog/bindings/image.lm2#L23543)
+- [`image\gpu\glLightModeliv`](../../docs/core_catalog/bindings/image.lm2#L27312)
 
-  **Call shape [`glLightModeliv`](../../docs/core_catalog/bindings/image.lm2#L23543):**
+  **Call shape [`glLightModeliv`](../../docs/core_catalog/bindings/image.lm2#L27312):**
 
   ```lm2
   image\gpu\sdl\glLightModeliv(input_pname input_params)
@@ -1310,9 +1310,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_237b3fb13c68aa56).
 
-- [`image\gpu\glLightModelxOES`](../../docs/core_catalog/bindings/image.lm2#L16323)
+- [`image\gpu\glLightModelxOES`](../../docs/core_catalog/bindings/image.lm2#L18877)
 
-  **Call shape [`glLightModelxOES`](../../docs/core_catalog/bindings/image.lm2#L16323):**
+  **Call shape [`glLightModelxOES`](../../docs/core_catalog/bindings/image.lm2#L18877):**
 
   ```lm2
   image\gpu\sdl\glLightModelxOES(input_pname input_param)
@@ -1324,9 +1324,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ecbb68aaae4723a6).
 
-- [`image\gpu\glLightModelxvOES`](../../docs/core_catalog/bindings/image.lm2#L23141)
+- [`image\gpu\glLightModelxvOES`](../../docs/core_catalog/bindings/image.lm2#L26866)
 
-  **Call shape [`glLightModelxvOES`](../../docs/core_catalog/bindings/image.lm2#L23141):**
+  **Call shape [`glLightModelxvOES`](../../docs/core_catalog/bindings/image.lm2#L26866):**
 
   ```lm2
   image\gpu\sdl\glLightModelxvOES(input_pname input_param)
@@ -1338,9 +1338,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fa793fe76cd55dcd).
 
-- [`image\gpu\glLightf`](../../docs/core_catalog/bindings/image.lm2#L13073)
+- [`image\gpu\glLightf`](../../docs/core_catalog/bindings/image.lm2#L15046)
 
-  **Call shape [`glLightf`](../../docs/core_catalog/bindings/image.lm2#L13073):**
+  **Call shape [`glLightf`](../../docs/core_catalog/bindings/image.lm2#L15046):**
 
   ```lm2
   image\gpu\sdl\glLightf(input_light input_pname input_param)
@@ -1352,9 +1352,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29afa7a06e0739a8).
 
-- [`image\gpu\glLightfv`](../../docs/core_catalog/bindings/image.lm2#L14982)
+- [`image\gpu\glLightfv`](../../docs/core_catalog/bindings/image.lm2#L18358)
 
-  **Call shape [`glLightfv`](../../docs/core_catalog/bindings/image.lm2#L14982):**
+  **Call shape [`glLightfv`](../../docs/core_catalog/bindings/image.lm2#L18358):**
 
   ```lm2
   image\gpu\sdl\glLightfv(input_light input_pname input_params)
@@ -1366,9 +1366,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e9b46075daeaf9ad).
 
-- [`image\gpu\glLighti`](../../docs/core_catalog/bindings/image.lm2#L13205)
+- [`image\gpu\glLighti`](../../docs/core_catalog/bindings/image.lm2#L15210)
 
-  **Call shape [`glLighti`](../../docs/core_catalog/bindings/image.lm2#L13205):**
+  **Call shape [`glLighti`](../../docs/core_catalog/bindings/image.lm2#L15210):**
 
   ```lm2
   image\gpu\sdl\glLighti(input_light input_pname input_param)
@@ -1380,9 +1380,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f6b5a65814c92fcf).
 
-- [`image\gpu\glLightiv`](../../docs/core_catalog/bindings/image.lm2#L15136)
+- [`image\gpu\glLightiv`](../../docs/core_catalog/bindings/image.lm2#L18549)
 
-  **Call shape [`glLightiv`](../../docs/core_catalog/bindings/image.lm2#L15136):**
+  **Call shape [`glLightiv`](../../docs/core_catalog/bindings/image.lm2#L18549):**
 
   ```lm2
   image\gpu\sdl\glLightiv(input_light input_pname input_params)
@@ -1394,9 +1394,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a8af5ed9af337f70).
 
-- [`image\gpu\glLightxOES`](../../docs/core_catalog/bindings/image.lm2#L12980)
+- [`image\gpu\glLightxOES`](../../docs/core_catalog/bindings/image.lm2#L14945)
 
-  **Call shape [`glLightxOES`](../../docs/core_catalog/bindings/image.lm2#L12980):**
+  **Call shape [`glLightxOES`](../../docs/core_catalog/bindings/image.lm2#L14945):**
 
   ```lm2
   image\gpu\sdl\glLightxOES(input_light input_pname input_param)
@@ -1408,9 +1408,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c21fd1a98948aa6b).
 
-- [`image\gpu\glLightxvOES`](../../docs/core_catalog/bindings/image.lm2#L14889)
+- [`image\gpu\glLightxvOES`](../../docs/core_catalog/bindings/image.lm2#L18254)
 
-  **Call shape [`glLightxvOES`](../../docs/core_catalog/bindings/image.lm2#L14889):**
+  **Call shape [`glLightxvOES`](../../docs/core_catalog/bindings/image.lm2#L18254):**
 
   ```lm2
   image\gpu\sdl\glLightxvOES(input_light input_pname input_params)
@@ -1422,9 +1422,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d135fe5b355b13da).
 
-- [`image\gpu\glMaterialf`](../../docs/core_catalog/bindings/image.lm2#L13047)
+- [`image\gpu\glMaterialf`](../../docs/core_catalog/bindings/image.lm2#L15016)
 
-  **Call shape [`glMaterialf`](../../docs/core_catalog/bindings/image.lm2#L13047):**
+  **Call shape [`glMaterialf`](../../docs/core_catalog/bindings/image.lm2#L15016):**
 
   ```lm2
   image\gpu\sdl\glMaterialf(input_face input_pname input_param)
@@ -1436,9 +1436,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aa1b486347122064).
 
-- [`image\gpu\glMaterialfv`](../../docs/core_catalog/bindings/image.lm2#L14956)
+- [`image\gpu\glMaterialfv`](../../docs/core_catalog/bindings/image.lm2#L18327)
 
-  **Call shape [`glMaterialfv`](../../docs/core_catalog/bindings/image.lm2#L14956):**
+  **Call shape [`glMaterialfv`](../../docs/core_catalog/bindings/image.lm2#L18327):**
 
   ```lm2
   image\gpu\sdl\glMaterialfv(input_face input_pname input_params)
@@ -1450,9 +1450,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_030eac80613da420).
 
-- [`image\gpu\glMateriali`](../../docs/core_catalog/bindings/image.lm2#L13179)
+- [`image\gpu\glMateriali`](../../docs/core_catalog/bindings/image.lm2#L15180)
 
-  **Call shape [`glMateriali`](../../docs/core_catalog/bindings/image.lm2#L13179):**
+  **Call shape [`glMateriali`](../../docs/core_catalog/bindings/image.lm2#L15180):**
 
   ```lm2
   image\gpu\sdl\glMateriali(input_face input_pname input_param)
@@ -1464,9 +1464,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6da5831c8ac07732).
 
-- [`image\gpu\glMaterialiv`](../../docs/core_catalog/bindings/image.lm2#L15110)
+- [`image\gpu\glMaterialiv`](../../docs/core_catalog/bindings/image.lm2#L18518)
 
-  **Call shape [`glMaterialiv`](../../docs/core_catalog/bindings/image.lm2#L15110):**
+  **Call shape [`glMaterialiv`](../../docs/core_catalog/bindings/image.lm2#L18518):**
 
   ```lm2
   image\gpu\sdl\glMaterialiv(input_face input_pname input_params)
@@ -1478,9 +1478,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_555032c428a68d87).
 
-- [`image\gpu\glMaterialxOES`](../../docs/core_catalog/bindings/image.lm2#L12967)
+- [`image\gpu\glMaterialxOES`](../../docs/core_catalog/bindings/image.lm2#L14932)
 
-  **Call shape [`glMaterialxOES`](../../docs/core_catalog/bindings/image.lm2#L12967):**
+  **Call shape [`glMaterialxOES`](../../docs/core_catalog/bindings/image.lm2#L14932):**
 
   ```lm2
   image\gpu\sdl\glMaterialxOES(input_face input_pname input_param)
@@ -1492,9 +1492,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ce672b9fbdcd3735).
 
-- [`image\gpu\glMaterialxvOES`](../../docs/core_catalog/bindings/image.lm2#L14876)
+- [`image\gpu\glMaterialxvOES`](../../docs/core_catalog/bindings/image.lm2#L18241)
 
-  **Call shape [`glMaterialxvOES`](../../docs/core_catalog/bindings/image.lm2#L14876):**
+  **Call shape [`glMaterialxvOES`](../../docs/core_catalog/bindings/image.lm2#L18241):**
 
   ```lm2
   image\gpu\sdl\glMaterialxvOES(input_face input_pname input_param)
@@ -1520,9 +1520,9 @@ Raster state determines which fragments pass the tests and how their color reach
 | `plane`, `equation`, `color`, `depth`, `origin`, `interp`, `pattern` | Plane and equation, color/depth interpolation mode, coordinate origin or raster pattern. |
 | `bufSize`, `internalformat`, `count`, `n`, `components`, `dst`, `swizzle`, `operation` | Array capacity/format, component count and swizzle/operation settings for the selected extension. |
 
-- [`image\gpu\glClipControl`](../../docs/core_catalog/bindings/image.lm2#L3603)
+- [`image\gpu\glClipControl`](../../docs/core_catalog/bindings/image.lm2#L5123)
 
-  **Call shape [`glClipControl`](../../docs/core_catalog/bindings/image.lm2#L3603):**
+  **Call shape [`glClipControl`](../../docs/core_catalog/bindings/image.lm2#L5123):**
 
   ```lm2
   image\gpu\sdl\glClipControl(input_origin input_depth)
@@ -1534,9 +1534,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56db0392efd380b8).
 
-- [`image\gpu\glClipControlEXT`](../../docs/core_catalog/bindings/image.lm2#L3614)
+- [`image\gpu\glClipControlEXT`](../../docs/core_catalog/bindings/image.lm2#L5135)
 
-  **Call shape [`glClipControlEXT`](../../docs/core_catalog/bindings/image.lm2#L3614):**
+  **Call shape [`glClipControlEXT`](../../docs/core_catalog/bindings/image.lm2#L5135):**
 
   ```lm2
   image\gpu\sdl\glClipControlEXT(input_origin input_depth)
@@ -1548,9 +1548,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a5c998228a92149b).
 
-- [`image\gpu\glClipPlane`](../../docs/core_catalog/bindings/image.lm2#L23024)
+- [`image\gpu\glClipPlane`](../../docs/core_catalog/bindings/image.lm2#L26725)
 
-  **Call shape [`glClipPlane`](../../docs/core_catalog/bindings/image.lm2#L23024):**
+  **Call shape [`glClipPlane`](../../docs/core_catalog/bindings/image.lm2#L26725):**
 
   ```lm2
   image\gpu\sdl\glClipPlane(input_plane input_equation)
@@ -1562,9 +1562,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2485526b433063fe).
 
-- [`image\gpu\glClipPlanefOES`](../../docs/core_catalog/bindings/image.lm2#L23263)
+- [`image\gpu\glClipPlanefOES`](../../docs/core_catalog/bindings/image.lm2#L26988)
 
-  **Call shape [`glClipPlanefOES`](../../docs/core_catalog/bindings/image.lm2#L23263):**
+  **Call shape [`glClipPlanefOES`](../../docs/core_catalog/bindings/image.lm2#L26988):**
 
   ```lm2
   image\gpu\sdl\glClipPlanefOES(input_plane input_equation)
@@ -1576,9 +1576,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_91f9b944ad4540eb).
 
-- [`image\gpu\glClipPlanexOES`](../../docs/core_catalog/bindings/image.lm2#L23124)
+- [`image\gpu\glClipPlanexOES`](../../docs/core_catalog/bindings/image.lm2#L26849)
 
-  **Call shape [`glClipPlanexOES`](../../docs/core_catalog/bindings/image.lm2#L23124):**
+  **Call shape [`glClipPlanexOES`](../../docs/core_catalog/bindings/image.lm2#L26849):**
 
   ```lm2
   image\gpu\sdl\glClipPlanexOES(input_plane input_equation)
@@ -1590,9 +1590,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_abc6be66a55e1b5b).
 
-- [`image\gpu\glCoverageMaskNV`](../../docs/core_catalog/bindings/image.lm2#L2497)
+- [`image\gpu\glCoverageMaskNV`](../../docs/core_catalog/bindings/image.lm2#L3830)
 
-  **Call shape [`glCoverageMaskNV`](../../docs/core_catalog/bindings/image.lm2#L2497):**
+  **Call shape [`glCoverageMaskNV`](../../docs/core_catalog/bindings/image.lm2#L3830):**
 
   ```lm2
   image\gpu\sdl\glCoverageMaskNV(input_mask)
@@ -1604,9 +1604,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_320250911ccc7ad0).
 
-- [`image\gpu\glCoverageModulationNV`](../../docs/core_catalog/bindings/image.lm2#L3270)
+- [`image\gpu\glCoverageModulationNV`](../../docs/core_catalog/bindings/image.lm2#L4738)
 
-  **Call shape [`glCoverageModulationNV`](../../docs/core_catalog/bindings/image.lm2#L3270):**
+  **Call shape [`glCoverageModulationNV`](../../docs/core_catalog/bindings/image.lm2#L4738):**
 
   ```lm2
   image\gpu\sdl\glCoverageModulationNV(input_components)
@@ -1618,9 +1618,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3305567a665bc9d9).
 
-- [`image\gpu\glCoverageModulationTableNV`](../../docs/core_catalog/bindings/image.lm2#L27013)
+- [`image\gpu\glCoverageModulationTableNV`](../../docs/core_catalog/bindings/image.lm2#L31086)
 
-  **Call shape [`glCoverageModulationTableNV`](../../docs/core_catalog/bindings/image.lm2#L27013):**
+  **Call shape [`glCoverageModulationTableNV`](../../docs/core_catalog/bindings/image.lm2#L31086):**
 
   ```lm2
   image\gpu\sdl\glCoverageModulationTableNV(input_n input_v)
@@ -1632,9 +1632,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_20928ded19d4064d).
 
-- [`image\gpu\glCoverageOperationNV`](../../docs/core_catalog/bindings/image.lm2#L3583)
+- [`image\gpu\glCoverageOperationNV`](../../docs/core_catalog/bindings/image.lm2#L5102)
 
-  **Call shape [`glCoverageOperationNV`](../../docs/core_catalog/bindings/image.lm2#L3583):**
+  **Call shape [`glCoverageOperationNV`](../../docs/core_catalog/bindings/image.lm2#L5102):**
 
   ```lm2
   image\gpu\sdl\glCoverageOperationNV(input_operation)
@@ -1646,9 +1646,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bc4fc9e4f194d965).
 
-- [`image\gpu\glCullFace`](../../docs/core_catalog/bindings/image.lm2#L3520)
+- [`image\gpu\glCullFace`](../../docs/core_catalog/bindings/image.lm2#L5026)
 
-  **Call shape [`glCullFace`](../../docs/core_catalog/bindings/image.lm2#L3520):**
+  **Call shape [`glCullFace`](../../docs/core_catalog/bindings/image.lm2#L5026):**
 
   ```lm2
   image\gpu\sdl\glCullFace(input_mode)
@@ -1660,9 +1660,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f6121489ae1d5f9).
 
-- [`image\gpu\glCullParameterdvEXT`](../../docs/core_catalog/bindings/image.lm2#L24149)
+- [`image\gpu\glCullParameterdvEXT`](../../docs/core_catalog/bindings/image.lm2#L26388)
 
-  **Call shape [`glCullParameterdvEXT`](../../docs/core_catalog/bindings/image.lm2#L24149):**
+  **Call shape [`glCullParameterdvEXT`](../../docs/core_catalog/bindings/image.lm2#L26388):**
 
   ```lm2
   image\gpu\sdl\glCullParameterdvEXT(input_pname input_params)
@@ -1674,9 +1674,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4642df6c3a4c15d4).
 
-- [`image\gpu\glCullParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L24228)
+- [`image\gpu\glCullParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L26470)
 
-  **Call shape [`glCullParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L24228):**
+  **Call shape [`glCullParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L26470):**
 
   ```lm2
   image\gpu\sdl\glCullParameterfvEXT(input_pname input_params)
@@ -1688,9 +1688,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e4d34afa946beec4).
 
-- [`image\gpu\glFragmentCoverageColorNV`](../../docs/core_catalog/bindings/image.lm2#L6545)
+- [`image\gpu\glFragmentCoverageColorNV`](../../docs/core_catalog/bindings/image.lm2#L8504)
 
-  **Call shape [`glFragmentCoverageColorNV`](../../docs/core_catalog/bindings/image.lm2#L6545):**
+  **Call shape [`glFragmentCoverageColorNV`](../../docs/core_catalog/bindings/image.lm2#L8504):**
 
   ```lm2
   image\gpu\sdl\glFragmentCoverageColorNV(input_color)
@@ -1702,9 +1702,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ca3d042fba7bdfe).
 
-- [`image\gpu\glFrontFace`](../../docs/core_catalog/bindings/image.lm2#L3530)
+- [`image\gpu\glFrontFace`](../../docs/core_catalog/bindings/image.lm2#L5041)
 
-  **Call shape [`glFrontFace`](../../docs/core_catalog/bindings/image.lm2#L3530):**
+  **Call shape [`glFrontFace`](../../docs/core_catalog/bindings/image.lm2#L5041):**
 
   ```lm2
   image\gpu\sdl\glFrontFace(input_mode)
@@ -1716,9 +1716,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_812015f94d5b828d).
 
-- [`image\gpu\glGetClipPlane`](../../docs/core_catalog/bindings/image.lm2#L24138)
+- [`image\gpu\glGetClipPlane`](../../docs/core_catalog/bindings/image.lm2#L26377)
 
-  **Call shape [`glGetClipPlane`](../../docs/core_catalog/bindings/image.lm2#L24138):**
+  **Call shape [`glGetClipPlane`](../../docs/core_catalog/bindings/image.lm2#L26377):**
 
   ```lm2
   image\gpu\sdl\glGetClipPlane(input_plane input_equation)
@@ -1730,9 +1730,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3b55083be7641d3b).
 
-- [`image\gpu\glGetClipPlanefOES`](../../docs/core_catalog/bindings/image.lm2#L24206)
+- [`image\gpu\glGetClipPlanefOES`](../../docs/core_catalog/bindings/image.lm2#L26448)
 
-  **Call shape [`glGetClipPlanefOES`](../../docs/core_catalog/bindings/image.lm2#L24206):**
+  **Call shape [`glGetClipPlanefOES`](../../docs/core_catalog/bindings/image.lm2#L26448):**
 
   ```lm2
   image\gpu\sdl\glGetClipPlanefOES(input_plane input_equation)
@@ -1744,9 +1744,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_932bc69ae29170ba).
 
-- [`image\gpu\glGetClipPlanexOES`](../../docs/core_catalog/bindings/image.lm2#L24172)
+- [`image\gpu\glGetClipPlanexOES`](../../docs/core_catalog/bindings/image.lm2#L26412)
 
-  **Call shape [`glGetClipPlanexOES`](../../docs/core_catalog/bindings/image.lm2#L24172):**
+  **Call shape [`glGetClipPlanexOES`](../../docs/core_catalog/bindings/image.lm2#L26412):**
 
   ```lm2
   image\gpu\sdl\glGetClipPlanexOES(input_plane input_equation)
@@ -1758,9 +1758,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d63cdc154ba14a3).
 
-- [`image\gpu\glGetCoverageModulationTableNV`](../../docs/core_catalog/bindings/image.lm2#L27625)
+- [`image\gpu\glGetCoverageModulationTableNV`](../../docs/core_catalog/bindings/image.lm2#L30618)
 
-  **Call shape [`glGetCoverageModulationTableNV`](../../docs/core_catalog/bindings/image.lm2#L27625):**
+  **Call shape [`glGetCoverageModulationTableNV`](../../docs/core_catalog/bindings/image.lm2#L30618):**
 
   ```lm2
   image\gpu\sdl\glGetCoverageModulationTableNV(input_bufSize input_v)
@@ -1772,9 +1772,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5dde15399840bee7).
 
-- [`image\gpu\glGetInternalformatSampleivNV`](../../docs/core_catalog/bindings/image.lm2#L14147)
+- [`image\gpu\glGetInternalformatSampleivNV`](../../docs/core_catalog/bindings/image.lm2#L16301)
 
-  **Call shape [`glGetInternalformatSampleivNV`](../../docs/core_catalog/bindings/image.lm2#L14147):**
+  **Call shape [`glGetInternalformatSampleivNV`](../../docs/core_catalog/bindings/image.lm2#L16301):**
 
   ```lm2
   image\gpu\sdl\glGetInternalformatSampleivNV(input_target input_internalformat input_samples input_pname input_count input_params)
@@ -1786,9 +1786,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea12fd5179aab86f).
 
-- [`image\gpu\glGetMultisamplefv`](../../docs/core_catalog/bindings/image.lm2#L22693)
+- [`image\gpu\glGetMultisamplefv`](../../docs/core_catalog/bindings/image.lm2#L25720)
 
-  **Call shape [`glGetMultisamplefv`](../../docs/core_catalog/bindings/image.lm2#L22693):**
+  **Call shape [`glGetMultisamplefv`](../../docs/core_catalog/bindings/image.lm2#L25720):**
 
   ```lm2
   image\gpu\sdl\glGetMultisamplefv(input_pname input_index input_val)
@@ -1800,9 +1800,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32af1971fa7bb17d).
 
-- [`image\gpu\glGetMultisamplefvNV`](../../docs/core_catalog/bindings/image.lm2#L22700)
+- [`image\gpu\glGetMultisamplefvNV`](../../docs/core_catalog/bindings/image.lm2#L25727)
 
-  **Call shape [`glGetMultisamplefvNV`](../../docs/core_catalog/bindings/image.lm2#L22700):**
+  **Call shape [`glGetMultisamplefvNV`](../../docs/core_catalog/bindings/image.lm2#L25727):**
 
   ```lm2
   image\gpu\sdl\glGetMultisamplefvNV(input_pname input_index input_val)
@@ -1814,9 +1814,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b97989ca05f5476).
 
-- [`image\gpu\glGetPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L44468)
+- [`image\gpu\glGetPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L48925)
 
-  **Call shape [`glGetPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L44468):**
+  **Call shape [`glGetPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L48925):**
 
   ```lm2
   image\gpu\sdl\glGetPolygonStipple(input_mask)
@@ -1828,9 +1828,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a11223ab5b061a4).
 
-- [`image\gpu\glGetnPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L27660)
+- [`image\gpu\glGetnPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L30653)
 
-  **Call shape [`glGetnPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L27660):**
+  **Call shape [`glGetnPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L30653):**
 
   ```lm2
   image\gpu\sdl\glGetnPolygonStipple(input_bufSize input_pattern)
@@ -1842,9 +1842,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_113a8b11d4cb1cee).
 
-- [`image\gpu\glGetnPolygonStippleARB`](../../docs/core_catalog/bindings/image.lm2#L27666)
+- [`image\gpu\glGetnPolygonStippleARB`](../../docs/core_catalog/bindings/image.lm2#L30659)
 
-  **Call shape [`glGetnPolygonStippleARB`](../../docs/core_catalog/bindings/image.lm2#L27666):**
+  **Call shape [`glGetnPolygonStippleARB`](../../docs/core_catalog/bindings/image.lm2#L30659):**
 
   ```lm2
   image\gpu\sdl\glGetnPolygonStippleARB(input_bufSize input_pattern)
@@ -1856,9 +1856,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_60e5f07dfbd2c27e).
 
-- [`image\gpu\glMinSampleShading`](../../docs/core_catalog/bindings/image.lm2#L5043)
+- [`image\gpu\glMinSampleShading`](../../docs/core_catalog/bindings/image.lm2#L6699)
 
-  **Call shape [`glMinSampleShading`](../../docs/core_catalog/bindings/image.lm2#L5043):**
+  **Call shape [`glMinSampleShading`](../../docs/core_catalog/bindings/image.lm2#L6699):**
 
   ```lm2
   image\gpu\sdl\glMinSampleShading(input_value)
@@ -1870,9 +1870,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1adf07c75e2141fd).
 
-- [`image\gpu\glMinSampleShadingARB`](../../docs/core_catalog/bindings/image.lm2#L5048)
+- [`image\gpu\glMinSampleShadingARB`](../../docs/core_catalog/bindings/image.lm2#L6704)
 
-  **Call shape [`glMinSampleShadingARB`](../../docs/core_catalog/bindings/image.lm2#L5048):**
+  **Call shape [`glMinSampleShadingARB`](../../docs/core_catalog/bindings/image.lm2#L6704):**
 
   ```lm2
   image\gpu\sdl\glMinSampleShadingARB(input_value)
@@ -1884,9 +1884,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e16a2acce1287148).
 
-- [`image\gpu\glMinSampleShadingOES`](../../docs/core_catalog/bindings/image.lm2#L5057)
+- [`image\gpu\glMinSampleShadingOES`](../../docs/core_catalog/bindings/image.lm2#L6713)
 
-  **Call shape [`glMinSampleShadingOES`](../../docs/core_catalog/bindings/image.lm2#L5057):**
+  **Call shape [`glMinSampleShadingOES`](../../docs/core_catalog/bindings/image.lm2#L6713):**
 
   ```lm2
   image\gpu\sdl\glMinSampleShadingOES(input_value)
@@ -1898,9 +1898,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9fb43e9b6e5df181).
 
-- [`image\gpu\glPolygonMode`](../../docs/core_catalog/bindings/image.lm2#L3310)
+- [`image\gpu\glPolygonMode`](../../docs/core_catalog/bindings/image.lm2#L4784)
 
-  **Call shape [`glPolygonMode`](../../docs/core_catalog/bindings/image.lm2#L3310):**
+  **Call shape [`glPolygonMode`](../../docs/core_catalog/bindings/image.lm2#L4784):**
 
   ```lm2
   image\gpu\sdl\glPolygonMode(input_face input_mode)
@@ -1912,9 +1912,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_908a641b94a1062d).
 
-- [`image\gpu\glPolygonModeNV`](../../docs/core_catalog/bindings/image.lm2#L3321)
+- [`image\gpu\glPolygonModeNV`](../../docs/core_catalog/bindings/image.lm2#L4797)
 
-  **Call shape [`glPolygonModeNV`](../../docs/core_catalog/bindings/image.lm2#L3321):**
+  **Call shape [`glPolygonModeNV`](../../docs/core_catalog/bindings/image.lm2#L4797):**
 
   ```lm2
   image\gpu\sdl\glPolygonModeNV(input_face input_mode)
@@ -1926,9 +1926,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6a7522e6a5748e8e).
 
-- [`image\gpu\glPolygonOffset`](../../docs/core_catalog/bindings/image.lm2#L4533)
+- [`image\gpu\glPolygonOffset`](../../docs/core_catalog/bindings/image.lm2#L6143)
 
-  **Call shape [`glPolygonOffset`](../../docs/core_catalog/bindings/image.lm2#L4533):**
+  **Call shape [`glPolygonOffset`](../../docs/core_catalog/bindings/image.lm2#L6143):**
 
   ```lm2
   image\gpu\sdl\glPolygonOffset(input_factor input_units)
@@ -1940,9 +1940,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1c242300853ff8e5).
 
-- [`image\gpu\glPolygonOffsetClamp`](../../docs/core_catalog/bindings/image.lm2#L4504)
+- [`image\gpu\glPolygonOffsetClamp`](../../docs/core_catalog/bindings/image.lm2#L6110)
 
-  **Call shape [`glPolygonOffsetClamp`](../../docs/core_catalog/bindings/image.lm2#L4504):**
+  **Call shape [`glPolygonOffsetClamp`](../../docs/core_catalog/bindings/image.lm2#L6110):**
 
   ```lm2
   image\gpu\sdl\glPolygonOffsetClamp(input_factor input_units input_clamp)
@@ -1954,9 +1954,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_355ddcf3ed431f69).
 
-- [`image\gpu\glPolygonOffsetClampEXT`](../../docs/core_catalog/bindings/image.lm2#L4511)
+- [`image\gpu\glPolygonOffsetClampEXT`](../../docs/core_catalog/bindings/image.lm2#L6119)
 
-  **Call shape [`glPolygonOffsetClampEXT`](../../docs/core_catalog/bindings/image.lm2#L4511):**
+  **Call shape [`glPolygonOffsetClampEXT`](../../docs/core_catalog/bindings/image.lm2#L6119):**
 
   ```lm2
   image\gpu\sdl\glPolygonOffsetClampEXT(input_factor input_units input_clamp)
@@ -1968,9 +1968,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0aca5835d4cb9f5a).
 
-- [`image\gpu\glPolygonOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L4477)
+- [`image\gpu\glPolygonOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L6081)
 
-  **Call shape [`glPolygonOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L4477):**
+  **Call shape [`glPolygonOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L6081):**
 
   ```lm2
   image\gpu\sdl\glPolygonOffsetEXT(input_factor input_bias)
@@ -1982,9 +1982,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8b3b1775d9c376a).
 
-- [`image\gpu\glPolygonOffsetxOES`](../../docs/core_catalog/bindings/image.lm2#L4098)
+- [`image\gpu\glPolygonOffsetxOES`](../../docs/core_catalog/bindings/image.lm2#L5679)
 
-  **Call shape [`glPolygonOffsetxOES`](../../docs/core_catalog/bindings/image.lm2#L4098):**
+  **Call shape [`glPolygonOffsetxOES`](../../docs/core_catalog/bindings/image.lm2#L5679):**
 
   ```lm2
   image\gpu\sdl\glPolygonOffsetxOES(input_factor input_units)
@@ -1996,9 +1996,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c30ae2b0c567ab17).
 
-- [`image\gpu\glPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L9165)
+- [`image\gpu\glPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L50614)
 
-  **Call shape [`glPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L9165):**
+  **Call shape [`glPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L50614):**
 
   ```lm2
   image\gpu\sdl\glPolygonStipple(input_mask)
@@ -2010,9 +2010,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28b71425305a957b).
 
-- [`image\gpu\glSampleCoverage`](../../docs/core_catalog/bindings/image.lm2#L11325)
+- [`image\gpu\glSampleCoverage`](../../docs/core_catalog/bindings/image.lm2#L13139)
 
-  **Call shape [`glSampleCoverage`](../../docs/core_catalog/bindings/image.lm2#L11325):**
+  **Call shape [`glSampleCoverage`](../../docs/core_catalog/bindings/image.lm2#L13139):**
 
   ```lm2
   image\gpu\sdl\glSampleCoverage(input_value input_invert)
@@ -2020,13 +2020,13 @@ Raster state determines which fragments pass the tests and how their color reach
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:2800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L2800)
+  Source: [SDL_opengl.h:2800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L2800) · [glSampleCoverage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glSampleCoverage.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dcc4db00ed961e96).
 
-- [`image\gpu\glSampleCoverageARB`](../../docs/core_catalog/bindings/image.lm2#L24436)
+- [`image\gpu\glSampleCoverageARB`](../../docs/core_catalog/bindings/image.lm2#L27831)
 
-  **Call shape [`glSampleCoverageARB`](../../docs/core_catalog/bindings/image.lm2#L24436):**
+  **Call shape [`glSampleCoverageARB`](../../docs/core_catalog/bindings/image.lm2#L27831):**
 
   ```lm2
   image\gpu\sdl\glSampleCoverageARB(input_value input_invert)
@@ -2038,9 +2038,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_25811555d38f8724).
 
-- [`image\gpu\glSampleMapATI`](../../docs/core_catalog/bindings/image.lm2#L38446)
+- [`image\gpu\glSampleMapATI`](../../docs/core_catalog/bindings/image.lm2#L42756)
 
-  **Call shape [`glSampleMapATI`](../../docs/core_catalog/bindings/image.lm2#L38446):**
+  **Call shape [`glSampleMapATI`](../../docs/core_catalog/bindings/image.lm2#L42756):**
 
   ```lm2
   image\gpu\sdl\glSampleMapATI(input_dst input_interp input_swizzle)
@@ -2052,9 +2052,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8bc63a322c57f019).
 
-- [`image\gpu\glSampleMaskEXT`](../../docs/core_catalog/bindings/image.lm2#L11308)
+- [`image\gpu\glSampleMaskEXT`](../../docs/core_catalog/bindings/image.lm2#L13120)
 
-  **Call shape [`glSampleMaskEXT`](../../docs/core_catalog/bindings/image.lm2#L11308):**
+  **Call shape [`glSampleMaskEXT`](../../docs/core_catalog/bindings/image.lm2#L13120):**
 
   ```lm2
   image\gpu\sdl\glSampleMaskEXT(input_value input_invert)
@@ -2062,13 +2062,13 @@ Raster state determines which fragments pass the tests and how their color reach
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:8160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8160)
+  Source: [SDL_opengl_glext.h:8160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8160) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ddc05b5578d9fbf3).
 
-- [`image\gpu\glSampleMaskIndexedNV`](../../docs/core_catalog/bindings/image.lm2#L28197)
+- [`image\gpu\glSampleMaskIndexedNV`](../../docs/core_catalog/bindings/image.lm2#L31835)
 
-  **Call shape [`glSampleMaskIndexedNV`](../../docs/core_catalog/bindings/image.lm2#L28197):**
+  **Call shape [`glSampleMaskIndexedNV`](../../docs/core_catalog/bindings/image.lm2#L31835):**
 
   ```lm2
   image\gpu\sdl\glSampleMaskIndexedNV(input_index input_mask)
@@ -2080,9 +2080,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_588c6119b85d91f7).
 
-- [`image\gpu\glSampleMaskSGIS`](../../docs/core_catalog/bindings/image.lm2#L11314)
+- [`image\gpu\glSampleMaskSGIS`](../../docs/core_catalog/bindings/image.lm2#L13126)
 
-  **Call shape [`glSampleMaskSGIS`](../../docs/core_catalog/bindings/image.lm2#L11314):**
+  **Call shape [`glSampleMaskSGIS`](../../docs/core_catalog/bindings/image.lm2#L13126):**
 
   ```lm2
   image\gpu\sdl\glSampleMaskSGIS(input_value input_invert)
@@ -2090,13 +2090,13 @@ Raster state determines which fragments pass the tests and how their color reach
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:12419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L12419)
+  Source: [SDL_opengl_glext.h:12419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L12419) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_028d1a2fc672ed4e).
 
-- [`image\gpu\glSampleMaski`](../../docs/core_catalog/bindings/image.lm2#L28208)
+- [`image\gpu\glSampleMaski`](../../docs/core_catalog/bindings/image.lm2#L31846)
 
-  **Call shape [`glSampleMaski`](../../docs/core_catalog/bindings/image.lm2#L28208):**
+  **Call shape [`glSampleMaski`](../../docs/core_catalog/bindings/image.lm2#L31846):**
 
   ```lm2
   image\gpu\sdl\glSampleMaski(input_maskNumber input_mask)
@@ -2108,9 +2108,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c318bd28f95fcb69).
 
-- [`image\gpu\glSamplePatternEXT`](../../docs/core_catalog/bindings/image.lm2#L3623)
+- [`image\gpu\glSamplePatternEXT`](../../docs/core_catalog/bindings/image.lm2#L5144)
 
-  **Call shape [`glSamplePatternEXT`](../../docs/core_catalog/bindings/image.lm2#L3623):**
+  **Call shape [`glSamplePatternEXT`](../../docs/core_catalog/bindings/image.lm2#L5144):**
 
   ```lm2
   image\gpu\sdl\glSamplePatternEXT(input_pattern)
@@ -2122,9 +2122,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f65f89aec08f9c2).
 
-- [`image\gpu\glSamplePatternSGIS`](../../docs/core_catalog/bindings/image.lm2#L3628)
+- [`image\gpu\glSamplePatternSGIS`](../../docs/core_catalog/bindings/image.lm2#L5149)
 
-  **Call shape [`glSamplePatternSGIS`](../../docs/core_catalog/bindings/image.lm2#L3628):**
+  **Call shape [`glSamplePatternSGIS`](../../docs/core_catalog/bindings/image.lm2#L5149):**
 
   ```lm2
   image\gpu\sdl\glSamplePatternSGIS(input_pattern)
@@ -2136,9 +2136,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5f5e48070d8134f7).
 
-- [`image\gpu\glConservativeRasterParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L16560)
+- [`image\gpu\glConservativeRasterParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L19130)
 
-  **Call shape [`glConservativeRasterParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L16560):**
+  **Call shape [`glConservativeRasterParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L19130):**
 
   ```lm2
   image\gpu\sdl\glConservativeRasterParameterfNV(input_pname input_value)
@@ -2150,9 +2150,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_821719bfe9eafbc3).
 
-- [`image\gpu\glConservativeRasterParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L16933)
+- [`image\gpu\glConservativeRasterParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L19560)
 
-  **Call shape [`glConservativeRasterParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L16933):**
+  **Call shape [`glConservativeRasterParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L19560):**
 
   ```lm2
   image\gpu\sdl\glConservativeRasterParameteriNV(input_pname input_param)
@@ -2164,9 +2164,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_762411638fcde026).
 
-- [`image\gpu\glLineStipple`](../../docs/core_catalog/bindings/image.lm2#L26382)
+- [`image\gpu\glLineStipple`](../../docs/core_catalog/bindings/image.lm2#L29988)
 
-  **Call shape [`glLineStipple`](../../docs/core_catalog/bindings/image.lm2#L26382):**
+  **Call shape [`glLineStipple`](../../docs/core_catalog/bindings/image.lm2#L29988):**
 
   ```lm2
   image\gpu\sdl\glLineStipple(input_factor input_pattern)
@@ -2178,9 +2178,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_02a3183d82095834).
 
-- [`image\gpu\glLineWidth`](../../docs/core_catalog/bindings/image.lm2#L5075)
+- [`image\gpu\glLineWidth`](../../docs/core_catalog/bindings/image.lm2#L6731)
 
-  **Call shape [`glLineWidth`](../../docs/core_catalog/bindings/image.lm2#L5075):**
+  **Call shape [`glLineWidth`](../../docs/core_catalog/bindings/image.lm2#L6731):**
 
   ```lm2
   image\gpu\sdl\glLineWidth(input_width)
@@ -2192,9 +2192,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d2ad1de2e9bf2907).
 
-- [`image\gpu\glLineWidthxOES`](../../docs/core_catalog/bindings/image.lm2#L4298)
+- [`image\gpu\glLineWidthxOES`](../../docs/core_catalog/bindings/image.lm2#L5891)
 
-  **Call shape [`glLineWidthxOES`](../../docs/core_catalog/bindings/image.lm2#L4298):**
+  **Call shape [`glLineWidthxOES`](../../docs/core_catalog/bindings/image.lm2#L5891):**
 
   ```lm2
   image\gpu\sdl\glLineWidthxOES(input_width)
@@ -2206,9 +2206,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d9c178f1f2f3e9d3).
 
-- [`image\gpu\glPointParameterf`](../../docs/core_catalog/bindings/image.lm2#L16489)
+- [`image\gpu\glPointParameterf`](../../docs/core_catalog/bindings/image.lm2#L19046)
 
-  **Call shape [`glPointParameterf`](../../docs/core_catalog/bindings/image.lm2#L16489):**
+  **Call shape [`glPointParameterf`](../../docs/core_catalog/bindings/image.lm2#L19046):**
 
   ```lm2
   image\gpu\sdl\glPointParameterf(input_pname input_param)
@@ -2220,9 +2220,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28be38e17ee62bd2).
 
-- [`image\gpu\glPointParameterfARB`](../../docs/core_catalog/bindings/image.lm2#L16495)
+- [`image\gpu\glPointParameterfARB`](../../docs/core_catalog/bindings/image.lm2#L19053)
 
-  **Call shape [`glPointParameterfARB`](../../docs/core_catalog/bindings/image.lm2#L16495):**
+  **Call shape [`glPointParameterfARB`](../../docs/core_catalog/bindings/image.lm2#L19053):**
 
   ```lm2
   image\gpu\sdl\glPointParameterfARB(input_pname input_param)
@@ -2234,9 +2234,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3092a427d3fed988).
 
-- [`image\gpu\glPointParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L16501)
+- [`image\gpu\glPointParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L19060)
 
-  **Call shape [`glPointParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L16501):**
+  **Call shape [`glPointParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L19060):**
 
   ```lm2
   image\gpu\sdl\glPointParameterfEXT(input_pname input_param)
@@ -2248,9 +2248,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4a1afd1f12e5c0d3).
 
-- [`image\gpu\glPointParameterfSGIS`](../../docs/core_catalog/bindings/image.lm2#L16507)
+- [`image\gpu\glPointParameterfSGIS`](../../docs/core_catalog/bindings/image.lm2#L19067)
 
-  **Call shape [`glPointParameterfSGIS`](../../docs/core_catalog/bindings/image.lm2#L16507):**
+  **Call shape [`glPointParameterfSGIS`](../../docs/core_catalog/bindings/image.lm2#L19067):**
 
   ```lm2
   image\gpu\sdl\glPointParameterfSGIS(input_pname input_param)
@@ -2262,9 +2262,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_222c257dd11bc433).
 
-- [`image\gpu\glPointParameterfv`](../../docs/core_catalog/bindings/image.lm2#L23303)
+- [`image\gpu\glPointParameterfv`](../../docs/core_catalog/bindings/image.lm2#L27030)
 
-  **Call shape [`glPointParameterfv`](../../docs/core_catalog/bindings/image.lm2#L23303):**
+  **Call shape [`glPointParameterfv`](../../docs/core_catalog/bindings/image.lm2#L27030):**
 
   ```lm2
   image\gpu\sdl\glPointParameterfv(input_pname input_params)
@@ -2276,9 +2276,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_83c5f3ae444c1c59).
 
-- [`image\gpu\glPointParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L23309)
+- [`image\gpu\glPointParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L27038)
 
-  **Call shape [`glPointParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L23309):**
+  **Call shape [`glPointParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L27038):**
 
   ```lm2
   image\gpu\sdl\glPointParameterfvARB(input_pname input_params)
@@ -2290,9 +2290,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_23d8ea99a13dbb5e).
 
-- [`image\gpu\glPointParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L23315)
+- [`image\gpu\glPointParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L27046)
 
-  **Call shape [`glPointParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L23315):**
+  **Call shape [`glPointParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L27046):**
 
   ```lm2
   image\gpu\sdl\glPointParameterfvEXT(input_pname input_params)
@@ -2304,9 +2304,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1525ddc24fab2a0f).
 
-- [`image\gpu\glPointParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L23321)
+- [`image\gpu\glPointParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L27054)
 
-  **Call shape [`glPointParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L23321):**
+  **Call shape [`glPointParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L27054):**
 
   ```lm2
   image\gpu\sdl\glPointParameterfvSGIS(input_pname input_params)
@@ -2318,9 +2318,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f6d7f4fa01311fe).
 
-- [`image\gpu\glPointParameteri`](../../docs/core_catalog/bindings/image.lm2#L16963)
+- [`image\gpu\glPointParameteri`](../../docs/core_catalog/bindings/image.lm2#L19591)
 
-  **Call shape [`glPointParameteri`](../../docs/core_catalog/bindings/image.lm2#L16963):**
+  **Call shape [`glPointParameteri`](../../docs/core_catalog/bindings/image.lm2#L19591):**
 
   ```lm2
   image\gpu\sdl\glPointParameteri(input_pname input_param)
@@ -2332,9 +2332,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_609b7085c40c4a57).
 
-- [`image\gpu\glPointParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L16969)
+- [`image\gpu\glPointParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L19598)
 
-  **Call shape [`glPointParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L16969):**
+  **Call shape [`glPointParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L19598):**
 
   ```lm2
   image\gpu\sdl\glPointParameteriNV(input_pname input_param)
@@ -2346,9 +2346,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1a6841e959a331ac).
 
-- [`image\gpu\glPointParameteriv`](../../docs/core_catalog/bindings/image.lm2#L23514)
+- [`image\gpu\glPointParameteriv`](../../docs/core_catalog/bindings/image.lm2#L27278)
 
-  **Call shape [`glPointParameteriv`](../../docs/core_catalog/bindings/image.lm2#L23514):**
+  **Call shape [`glPointParameteriv`](../../docs/core_catalog/bindings/image.lm2#L27278):**
 
   ```lm2
   image\gpu\sdl\glPointParameteriv(input_pname input_params)
@@ -2360,9 +2360,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_706d522c31030c3a).
 
-- [`image\gpu\glPointParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L23520)
+- [`image\gpu\glPointParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L27286)
 
-  **Call shape [`glPointParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L23520):**
+  **Call shape [`glPointParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L27286):**
 
   ```lm2
   image\gpu\sdl\glPointParameterivNV(input_pname input_params)
@@ -2374,9 +2374,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e89e17a84d682c74).
 
-- [`image\gpu\glPointParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L23152)
+- [`image\gpu\glPointParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L26877)
 
-  **Call shape [`glPointParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L23152):**
+  **Call shape [`glPointParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L26877):**
 
   ```lm2
   image\gpu\sdl\glPointParameterxvOES(input_pname input_params)
@@ -2388,9 +2388,9 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6e93358131e35748).
 
-- [`image\gpu\glRasterSamplesEXT`](../../docs/core_catalog/bindings/image.lm2#L28363)
+- [`image\gpu\glRasterSamplesEXT`](../../docs/core_catalog/bindings/image.lm2#L32001)
 
-  **Call shape [`glRasterSamplesEXT`](../../docs/core_catalog/bindings/image.lm2#L28363):**
+  **Call shape [`glRasterSamplesEXT`](../../docs/core_catalog/bindings/image.lm2#L32001):**
 
   ```lm2
   image\gpu\sdl\glRasterSamplesEXT(input_samples input_fixedsamplelocations)
@@ -2417,9 +2417,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | `data`, `count`, `size`, `stride`, `bufSize`, `start`, `width`, `x`, `y` | Color array, record count/size, byte stride, output capacity and copy region. |
 | `components`, `op`, `value` | Component set and color-accumulation operation with factor value. |
 
-- [`image\gpu\glAccum`](../../docs/core_catalog/bindings/image.lm2#L16454)
+- [`image\gpu\glAccum`](../../docs/core_catalog/bindings/image.lm2#L19010)
 
-  **Call shape [`glAccum`](../../docs/core_catalog/bindings/image.lm2#L16454):**
+  **Call shape [`glAccum`](../../docs/core_catalog/bindings/image.lm2#L19010):**
 
   ```lm2
   image\gpu\sdl\glAccum(input_op input_value)
@@ -2431,9 +2431,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0aa43c860d64dc2f).
 
-- [`image\gpu\glAccumxOES`](../../docs/core_catalog/bindings/image.lm2#L16306)
+- [`image\gpu\glAccumxOES`](../../docs/core_catalog/bindings/image.lm2#L18860)
 
-  **Call shape [`glAccumxOES`](../../docs/core_catalog/bindings/image.lm2#L16306):**
+  **Call shape [`glAccumxOES`](../../docs/core_catalog/bindings/image.lm2#L18860):**
 
   ```lm2
   image\gpu\sdl\glAccumxOES(input_op input_value)
@@ -2445,9 +2445,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_47f028d34c5cea76).
 
-- [`image\gpu\glClampColor`](../../docs/core_catalog/bindings/image.lm2#L3817)
+- [`image\gpu\glClampColor`](../../docs/core_catalog/bindings/image.lm2#L5366)
 
-  **Call shape [`glClampColor`](../../docs/core_catalog/bindings/image.lm2#L3817):**
+  **Call shape [`glClampColor`](../../docs/core_catalog/bindings/image.lm2#L5366):**
 
   ```lm2
   image\gpu\sdl\glClampColor(input_target input_clamp)
@@ -2459,9 +2459,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b1dc2d4e775c6f6b).
 
-- [`image\gpu\glClampColorARB`](../../docs/core_catalog/bindings/image.lm2#L3823)
+- [`image\gpu\glClampColorARB`](../../docs/core_catalog/bindings/image.lm2#L5372)
 
-  **Call shape [`glClampColorARB`](../../docs/core_catalog/bindings/image.lm2#L3823):**
+  **Call shape [`glClampColorARB`](../../docs/core_catalog/bindings/image.lm2#L5372):**
 
   ```lm2
   image\gpu\sdl\glClampColorARB(input_target input_clamp)
@@ -2473,11 +2473,11 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ab47468aaf4eeb82).
 
-- [`image\gpu\glClearAccum`](../../docs/core_catalog/bindings/image.lm2#L4721)
+- [`image\gpu\glClearAccum`](../../docs/core_catalog/bindings/image.lm2#L6362)
 
   Accumulation Buffer
 
-  **Call shape [`glClearAccum`](../../docs/core_catalog/bindings/image.lm2#L4721):**
+  **Call shape [`glClearAccum`](../../docs/core_catalog/bindings/image.lm2#L6362):**
 
   ```lm2
   image\gpu\sdl\glClearAccum(input_red input_green input_blue input_alpha)
@@ -2489,9 +2489,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f246fdf7faae376).
 
-- [`image\gpu\glClearAccumxOES`](../../docs/core_catalog/bindings/image.lm2#L4174)
+- [`image\gpu\glClearAccumxOES`](../../docs/core_catalog/bindings/image.lm2#L5763)
 
-  **Call shape [`glClearAccumxOES`](../../docs/core_catalog/bindings/image.lm2#L4174):**
+  **Call shape [`glClearAccumxOES`](../../docs/core_catalog/bindings/image.lm2#L5763):**
 
   ```lm2
   image\gpu\sdl\glClearAccumxOES(input_red input_green input_blue input_alpha)
@@ -2499,13 +2499,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5563)
+  Source: [SDL_opengl_glext.h:5563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5563) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b00fa4435fbea0fc).
 
-- [`image\gpu\glClearColor`](../../docs/core_catalog/bindings/image.lm2#L2797)
+- [`image\gpu\glClearColor`](../../docs/core_catalog/bindings/image.lm2#L4194)
 
-  **Call shape [`glClearColor`](../../docs/core_catalog/bindings/image.lm2#L2797):**
+  **Call shape [`glClearColor`](../../docs/core_catalog/bindings/image.lm2#L4194):**
 
   ```lm2
   image\gpu\sdl\glClearColor(input_red input_green input_blue input_alpha)
@@ -2513,13 +2513,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L789)
+  Source: [SDL_opengl.h:789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L789) · [glClearColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearColor.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d03808138e7a5b5d).
 
-- [`image\gpu\glClearColorIiEXT`](../../docs/core_catalog/bindings/image.lm2#L5672)
+- [`image\gpu\glClearColorIiEXT`](../../docs/core_catalog/bindings/image.lm2#L7390)
 
-  **Call shape [`glClearColorIiEXT`](../../docs/core_catalog/bindings/image.lm2#L5672):**
+  **Call shape [`glClearColorIiEXT`](../../docs/core_catalog/bindings/image.lm2#L7390):**
 
   ```lm2
   image\gpu\sdl\glClearColorIiEXT(input_red input_green input_blue input_alpha)
@@ -2527,13 +2527,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:8827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8827)
+  Source: [SDL_opengl_glext.h:8827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8827) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_148f01c2b50a8bb4).
 
-- [`image\gpu\glClearColorIuiEXT`](../../docs/core_catalog/bindings/image.lm2#L7280)
+- [`image\gpu\glClearColorIuiEXT`](../../docs/core_catalog/bindings/image.lm2#L9248)
 
-  **Call shape [`glClearColorIuiEXT`](../../docs/core_catalog/bindings/image.lm2#L7280):**
+  **Call shape [`glClearColorIuiEXT`](../../docs/core_catalog/bindings/image.lm2#L9248):**
 
   ```lm2
   image\gpu\sdl\glClearColorIuiEXT(input_red input_green input_blue input_alpha)
@@ -2541,13 +2541,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:8828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8828)
+  Source: [SDL_opengl_glext.h:8828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8828) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c329ae29f6887114).
 
-- [`image\gpu\glClearColorxOES`](../../docs/core_catalog/bindings/image.lm2#L4182)
+- [`image\gpu\glClearColorxOES`](../../docs/core_catalog/bindings/image.lm2#L5775)
 
-  **Call shape [`glClearColorxOES`](../../docs/core_catalog/bindings/image.lm2#L4182):**
+  **Call shape [`glClearColorxOES`](../../docs/core_catalog/bindings/image.lm2#L5775):**
 
   ```lm2
   image\gpu\sdl\glClearColorxOES(input_red input_green input_blue input_alpha)
@@ -2555,13 +2555,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5526)
+  Source: [SDL_opengl_glext.h:5526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5526) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dccb8a2736fd048b).
 
-- [`image\gpu\glColor3b`](../../docs/core_catalog/bindings/image.lm2#L2620)
+- [`image\gpu\glColor3b`](../../docs/core_catalog/bindings/image.lm2#L3971)
 
-  **Call shape [`glColor3b`](../../docs/core_catalog/bindings/image.lm2#L2620):**
+  **Call shape [`glColor3b`](../../docs/core_catalog/bindings/image.lm2#L3971):**
 
   ```lm2
   image\gpu\sdl\glColor3b(input_red input_green input_blue)
@@ -2573,9 +2573,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_337ddf9629e8513b).
 
-- [`image\gpu\glColor3bv`](../../docs/core_catalog/bindings/image.lm2#L8053)
+- [`image\gpu\glColor3bv`](../../docs/core_catalog/bindings/image.lm2#L49436)
 
-  **Call shape [`glColor3bv`](../../docs/core_catalog/bindings/image.lm2#L8053):**
+  **Call shape [`glColor3bv`](../../docs/core_catalog/bindings/image.lm2#L49436):**
 
   ```lm2
   image\gpu\sdl\glColor3bv(input_v)
@@ -2587,9 +2587,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_92ed648f877a3f9b).
 
-- [`image\gpu\glColor3d`](../../docs/core_catalog/bindings/image.lm2#L2957)
+- [`image\gpu\glColor3d`](../../docs/core_catalog/bindings/image.lm2#L4373)
 
-  **Call shape [`glColor3d`](../../docs/core_catalog/bindings/image.lm2#L2957):**
+  **Call shape [`glColor3d`](../../docs/core_catalog/bindings/image.lm2#L4373):**
 
   ```lm2
   image\gpu\sdl\glColor3d(input_red input_green input_blue)
@@ -2601,9 +2601,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b694add004abe01).
 
-- [`image\gpu\glColor3dv`](../../docs/core_catalog/bindings/image.lm2#L8242)
+- [`image\gpu\glColor3dv`](../../docs/core_catalog/bindings/image.lm2#L49626)
 
-  **Call shape [`glColor3dv`](../../docs/core_catalog/bindings/image.lm2#L8242):**
+  **Call shape [`glColor3dv`](../../docs/core_catalog/bindings/image.lm2#L49626):**
 
   ```lm2
   image\gpu\sdl\glColor3dv(input_v)
@@ -2615,9 +2615,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f1f52ae079eecb0e).
 
-- [`image\gpu\glColor3f`](../../docs/core_catalog/bindings/image.lm2#L4762)
+- [`image\gpu\glColor3f`](../../docs/core_catalog/bindings/image.lm2#L6404)
 
-  **Call shape [`glColor3f`](../../docs/core_catalog/bindings/image.lm2#L4762):**
+  **Call shape [`glColor3f`](../../docs/core_catalog/bindings/image.lm2#L6404):**
 
   ```lm2
   image\gpu\sdl\glColor3f(input_red input_green input_blue)
@@ -2629,9 +2629,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_917766fea51aec52).
 
-- [`image\gpu\glColor3fv`](../../docs/core_catalog/bindings/image.lm2#L8691)
+- [`image\gpu\glColor3fv`](../../docs/core_catalog/bindings/image.lm2#L50086)
 
-  **Call shape [`glColor3fv`](../../docs/core_catalog/bindings/image.lm2#L8691):**
+  **Call shape [`glColor3fv`](../../docs/core_catalog/bindings/image.lm2#L50086):**
 
   ```lm2
   image\gpu\sdl\glColor3fv(input_v)
@@ -2643,9 +2643,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a3a1321d935cc1bf).
 
-- [`image\gpu\glColor3hNV`](../../docs/core_catalog/bindings/image.lm2#L5292)
+- [`image\gpu\glColor3hNV`](../../docs/core_catalog/bindings/image.lm2#L6967)
 
-  **Call shape [`glColor3hNV`](../../docs/core_catalog/bindings/image.lm2#L5292):**
+  **Call shape [`glColor3hNV`](../../docs/core_catalog/bindings/image.lm2#L6967):**
 
   ```lm2
   image\gpu\sdl\glColor3hNV(input_red input_green input_blue)
@@ -2653,13 +2653,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:10593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10593)
+  Source: [SDL_opengl_glext.h:10593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10593) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d70aa675057ae63d).
 
-- [`image\gpu\glColor3hvNV`](../../docs/core_catalog/bindings/image.lm2#L8779)
+- [`image\gpu\glColor3hvNV`](../../docs/core_catalog/bindings/image.lm2#L50186)
 
-  **Call shape [`glColor3hvNV`](../../docs/core_catalog/bindings/image.lm2#L8779):**
+  **Call shape [`glColor3hvNV`](../../docs/core_catalog/bindings/image.lm2#L50186):**
 
   ```lm2
   image\gpu\sdl\glColor3hvNV(input_v)
@@ -2667,13 +2667,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:10594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10594)
+  Source: [SDL_opengl_glext.h:10594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10594) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b06edec0f9fbe93d).
 
-- [`image\gpu\glColor3i`](../../docs/core_catalog/bindings/image.lm2#L5720)
+- [`image\gpu\glColor3i`](../../docs/core_catalog/bindings/image.lm2#L7439)
 
-  **Call shape [`glColor3i`](../../docs/core_catalog/bindings/image.lm2#L5720):**
+  **Call shape [`glColor3i`](../../docs/core_catalog/bindings/image.lm2#L7439):**
 
   ```lm2
   image\gpu\sdl\glColor3i(input_red input_green input_blue)
@@ -2685,9 +2685,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7bdc10921ef7575c).
 
-- [`image\gpu\glColor3iv`](../../docs/core_catalog/bindings/image.lm2#L8927)
+- [`image\gpu\glColor3iv`](../../docs/core_catalog/bindings/image.lm2#L50342)
 
-  **Call shape [`glColor3iv`](../../docs/core_catalog/bindings/image.lm2#L8927):**
+  **Call shape [`glColor3iv`](../../docs/core_catalog/bindings/image.lm2#L50342):**
 
   ```lm2
   image\gpu\sdl\glColor3iv(input_v)
@@ -2699,9 +2699,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_089f82d08f6b0fa9).
 
-- [`image\gpu\glColor3s`](../../docs/core_catalog/bindings/image.lm2#L6034)
+- [`image\gpu\glColor3s`](../../docs/core_catalog/bindings/image.lm2#L7808)
 
-  **Call shape [`glColor3s`](../../docs/core_catalog/bindings/image.lm2#L6034):**
+  **Call shape [`glColor3s`](../../docs/core_catalog/bindings/image.lm2#L7808):**
 
   ```lm2
   image\gpu\sdl\glColor3s(input_red input_green input_blue)
@@ -2713,9 +2713,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d6955b9bef1d83b).
 
-- [`image\gpu\glColor3sv`](../../docs/core_catalog/bindings/image.lm2#L9076)
+- [`image\gpu\glColor3sv`](../../docs/core_catalog/bindings/image.lm2#L50511)
 
-  **Call shape [`glColor3sv`](../../docs/core_catalog/bindings/image.lm2#L9076):**
+  **Call shape [`glColor3sv`](../../docs/core_catalog/bindings/image.lm2#L50511):**
 
   ```lm2
   image\gpu\sdl\glColor3sv(input_v)
@@ -2727,9 +2727,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5d9e841602777f42).
 
-- [`image\gpu\glColor3ub`](../../docs/core_catalog/bindings/image.lm2#L6382)
+- [`image\gpu\glColor3ub`](../../docs/core_catalog/bindings/image.lm2#L8227)
 
-  **Call shape [`glColor3ub`](../../docs/core_catalog/bindings/image.lm2#L6382):**
+  **Call shape [`glColor3ub`](../../docs/core_catalog/bindings/image.lm2#L8227):**
 
   ```lm2
   image\gpu\sdl\glColor3ub(input_red input_green input_blue)
@@ -2741,9 +2741,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_19a68644d8b6fdc2).
 
-- [`image\gpu\glColor3ubv`](../../docs/core_catalog/bindings/image.lm2#L9188)
+- [`image\gpu\glColor3ubv`](../../docs/core_catalog/bindings/image.lm2#L50638)
 
-  **Call shape [`glColor3ubv`](../../docs/core_catalog/bindings/image.lm2#L9188):**
+  **Call shape [`glColor3ubv`](../../docs/core_catalog/bindings/image.lm2#L50638):**
 
   ```lm2
   image\gpu\sdl\glColor3ubv(input_v)
@@ -2755,9 +2755,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a50d895c86c13633).
 
-- [`image\gpu\glColor3ui`](../../docs/core_catalog/bindings/image.lm2#L7328)
+- [`image\gpu\glColor3ui`](../../docs/core_catalog/bindings/image.lm2#L9297)
 
-  **Call shape [`glColor3ui`](../../docs/core_catalog/bindings/image.lm2#L7328):**
+  **Call shape [`glColor3ui`](../../docs/core_catalog/bindings/image.lm2#L9297):**
 
   ```lm2
   image\gpu\sdl\glColor3ui(input_red input_green input_blue)
@@ -2769,9 +2769,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7500938d6f7fe841).
 
-- [`image\gpu\glColor3uiv`](../../docs/core_catalog/bindings/image.lm2#L9226)
+- [`image\gpu\glColor3uiv`](../../docs/core_catalog/bindings/image.lm2#L50678)
 
-  **Call shape [`glColor3uiv`](../../docs/core_catalog/bindings/image.lm2#L9226):**
+  **Call shape [`glColor3uiv`](../../docs/core_catalog/bindings/image.lm2#L50678):**
 
   ```lm2
   image\gpu\sdl\glColor3uiv(input_v)
@@ -2783,9 +2783,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2b12c95cc87617f0).
 
-- [`image\gpu\glColor3us`](../../docs/core_catalog/bindings/image.lm2#L7850)
+- [`image\gpu\glColor3us`](../../docs/core_catalog/bindings/image.lm2#L9751)
 
-  **Call shape [`glColor3us`](../../docs/core_catalog/bindings/image.lm2#L7850):**
+  **Call shape [`glColor3us`](../../docs/core_catalog/bindings/image.lm2#L9751):**
 
   ```lm2
   image\gpu\sdl\glColor3us(input_red input_green input_blue)
@@ -2797,9 +2797,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_218ed8b0d7b8d4d8).
 
-- [`image\gpu\glColor3usv`](../../docs/core_catalog/bindings/image.lm2#L9264)
+- [`image\gpu\glColor3usv`](../../docs/core_catalog/bindings/image.lm2#L50718)
 
-  **Call shape [`glColor3usv`](../../docs/core_catalog/bindings/image.lm2#L9264):**
+  **Call shape [`glColor3usv`](../../docs/core_catalog/bindings/image.lm2#L50718):**
 
   ```lm2
   image\gpu\sdl\glColor3usv(input_v)
@@ -2811,9 +2811,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e610db77a7df2c0f).
 
-- [`image\gpu\glColor3xOES`](../../docs/core_catalog/bindings/image.lm2#L4203)
+- [`image\gpu\glColor3xOES`](../../docs/core_catalog/bindings/image.lm2#L5796)
 
-  **Call shape [`glColor3xOES`](../../docs/core_catalog/bindings/image.lm2#L4203):**
+  **Call shape [`glColor3xOES`](../../docs/core_catalog/bindings/image.lm2#L5796):**
 
   ```lm2
   image\gpu\sdl\glColor3xOES(input_red input_green input_blue)
@@ -2821,13 +2821,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5564)
+  Source: [SDL_opengl_glext.h:5564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5564) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1b1f26294b7ba95).
 
-- [`image\gpu\glColor3xvOES`](../../docs/core_catalog/bindings/image.lm2#L8321)
+- [`image\gpu\glColor3xvOES`](../../docs/core_catalog/bindings/image.lm2#L49717)
 
-  **Call shape [`glColor3xvOES`](../../docs/core_catalog/bindings/image.lm2#L8321):**
+  **Call shape [`glColor3xvOES`](../../docs/core_catalog/bindings/image.lm2#L49717):**
 
   ```lm2
   image\gpu\sdl\glColor3xvOES(input_components)
@@ -2835,13 +2835,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5565)
+  Source: [SDL_opengl_glext.h:5565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5565) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b2499e1ba9621a9).
 
-- [`image\gpu\glColor4b`](../../docs/core_catalog/bindings/image.lm2#L2587)
+- [`image\gpu\glColor4b`](../../docs/core_catalog/bindings/image.lm2#L3938)
 
-  **Call shape [`glColor4b`](../../docs/core_catalog/bindings/image.lm2#L2587):**
+  **Call shape [`glColor4b`](../../docs/core_catalog/bindings/image.lm2#L3938):**
 
   ```lm2
   image\gpu\sdl\glColor4b(input_red input_green input_blue input_alpha)
@@ -2853,9 +2853,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0526b41494c20d63).
 
-- [`image\gpu\glColor4bv`](../../docs/core_catalog/bindings/image.lm2#L8058)
+- [`image\gpu\glColor4bv`](../../docs/core_catalog/bindings/image.lm2#L49442)
 
-  **Call shape [`glColor4bv`](../../docs/core_catalog/bindings/image.lm2#L8058):**
+  **Call shape [`glColor4bv`](../../docs/core_catalog/bindings/image.lm2#L49442):**
 
   ```lm2
   image\gpu\sdl\glColor4bv(input_v)
@@ -2867,9 +2867,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0aafba2a4eeffa18).
 
-- [`image\gpu\glColor4d`](../../docs/core_catalog/bindings/image.lm2#L2924)
+- [`image\gpu\glColor4d`](../../docs/core_catalog/bindings/image.lm2#L4340)
 
-  **Call shape [`glColor4d`](../../docs/core_catalog/bindings/image.lm2#L2924):**
+  **Call shape [`glColor4d`](../../docs/core_catalog/bindings/image.lm2#L4340):**
 
   ```lm2
   image\gpu\sdl\glColor4d(input_red input_green input_blue input_alpha)
@@ -2881,9 +2881,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_963e7692fd4085d7).
 
-- [`image\gpu\glColor4dv`](../../docs/core_catalog/bindings/image.lm2#L8247)
+- [`image\gpu\glColor4dv`](../../docs/core_catalog/bindings/image.lm2#L49632)
 
-  **Call shape [`glColor4dv`](../../docs/core_catalog/bindings/image.lm2#L8247):**
+  **Call shape [`glColor4dv`](../../docs/core_catalog/bindings/image.lm2#L49632):**
 
   ```lm2
   image\gpu\sdl\glColor4dv(input_v)
@@ -2895,9 +2895,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c7d6417709d49a8).
 
-- [`image\gpu\glColor4f`](../../docs/core_catalog/bindings/image.lm2#L4729)
+- [`image\gpu\glColor4f`](../../docs/core_catalog/bindings/image.lm2#L6371)
 
-  **Call shape [`glColor4f`](../../docs/core_catalog/bindings/image.lm2#L4729):**
+  **Call shape [`glColor4f`](../../docs/core_catalog/bindings/image.lm2#L6371):**
 
   ```lm2
   image\gpu\sdl\glColor4f(input_red input_green input_blue input_alpha)
@@ -2909,9 +2909,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5cc0ae1adc903864).
 
-- [`image\gpu\glColor4fv`](../../docs/core_catalog/bindings/image.lm2#L8696)
+- [`image\gpu\glColor4fv`](../../docs/core_catalog/bindings/image.lm2#L50092)
 
-  **Call shape [`glColor4fv`](../../docs/core_catalog/bindings/image.lm2#L8696):**
+  **Call shape [`glColor4fv`](../../docs/core_catalog/bindings/image.lm2#L50092):**
 
   ```lm2
   image\gpu\sdl\glColor4fv(input_v)
@@ -2923,9 +2923,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e3b0854479c61e57).
 
-- [`image\gpu\glColor4hNV`](../../docs/core_catalog/bindings/image.lm2#L5279)
+- [`image\gpu\glColor4hNV`](../../docs/core_catalog/bindings/image.lm2#L6954)
 
-  **Call shape [`glColor4hNV`](../../docs/core_catalog/bindings/image.lm2#L5279):**
+  **Call shape [`glColor4hNV`](../../docs/core_catalog/bindings/image.lm2#L6954):**
 
   ```lm2
   image\gpu\sdl\glColor4hNV(input_red input_green input_blue input_alpha)
@@ -2933,13 +2933,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:10595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10595)
+  Source: [SDL_opengl_glext.h:10595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10595) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_51343c3f9f726ee1).
 
-- [`image\gpu\glColor4hvNV`](../../docs/core_catalog/bindings/image.lm2#L8784)
+- [`image\gpu\glColor4hvNV`](../../docs/core_catalog/bindings/image.lm2#L50191)
 
-  **Call shape [`glColor4hvNV`](../../docs/core_catalog/bindings/image.lm2#L8784):**
+  **Call shape [`glColor4hvNV`](../../docs/core_catalog/bindings/image.lm2#L50191):**
 
   ```lm2
   image\gpu\sdl\glColor4hvNV(input_v)
@@ -2947,13 +2947,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:10596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10596)
+  Source: [SDL_opengl_glext.h:10596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10596) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9c20c0f9cadd95a5).
 
-- [`image\gpu\glColor4i`](../../docs/core_catalog/bindings/image.lm2#L5687)
+- [`image\gpu\glColor4i`](../../docs/core_catalog/bindings/image.lm2#L7406)
 
-  **Call shape [`glColor4i`](../../docs/core_catalog/bindings/image.lm2#L5687):**
+  **Call shape [`glColor4i`](../../docs/core_catalog/bindings/image.lm2#L7406):**
 
   ```lm2
   image\gpu\sdl\glColor4i(input_red input_green input_blue input_alpha)
@@ -2965,9 +2965,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9ee2e61191583d09).
 
-- [`image\gpu\glColor4iv`](../../docs/core_catalog/bindings/image.lm2#L8932)
+- [`image\gpu\glColor4iv`](../../docs/core_catalog/bindings/image.lm2#L50348)
 
-  **Call shape [`glColor4iv`](../../docs/core_catalog/bindings/image.lm2#L8932):**
+  **Call shape [`glColor4iv`](../../docs/core_catalog/bindings/image.lm2#L50348):**
 
   ```lm2
   image\gpu\sdl\glColor4iv(input_v)
@@ -2979,9 +2979,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b740c7ca8e18acc).
 
-- [`image\gpu\glColor4s`](../../docs/core_catalog/bindings/image.lm2#L6001)
+- [`image\gpu\glColor4s`](../../docs/core_catalog/bindings/image.lm2#L7775)
 
-  **Call shape [`glColor4s`](../../docs/core_catalog/bindings/image.lm2#L6001):**
+  **Call shape [`glColor4s`](../../docs/core_catalog/bindings/image.lm2#L7775):**
 
   ```lm2
   image\gpu\sdl\glColor4s(input_red input_green input_blue input_alpha)
@@ -2993,9 +2993,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4c9932cb0919508a).
 
-- [`image\gpu\glColor4sv`](../../docs/core_catalog/bindings/image.lm2#L9081)
+- [`image\gpu\glColor4sv`](../../docs/core_catalog/bindings/image.lm2#L50517)
 
-  **Call shape [`glColor4sv`](../../docs/core_catalog/bindings/image.lm2#L9081):**
+  **Call shape [`glColor4sv`](../../docs/core_catalog/bindings/image.lm2#L50517):**
 
   ```lm2
   image\gpu\sdl\glColor4sv(input_v)
@@ -3007,9 +3007,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65f91ef09c70b55b).
 
-- [`image\gpu\glColor4ub`](../../docs/core_catalog/bindings/image.lm2#L6349)
+- [`image\gpu\glColor4ub`](../../docs/core_catalog/bindings/image.lm2#L8194)
 
-  **Call shape [`glColor4ub`](../../docs/core_catalog/bindings/image.lm2#L6349):**
+  **Call shape [`glColor4ub`](../../docs/core_catalog/bindings/image.lm2#L8194):**
 
   ```lm2
   image\gpu\sdl\glColor4ub(input_red input_green input_blue input_alpha)
@@ -3021,9 +3021,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d42371f4485d735).
 
-- [`image\gpu\glColor4ubv`](../../docs/core_catalog/bindings/image.lm2#L9193)
+- [`image\gpu\glColor4ubv`](../../docs/core_catalog/bindings/image.lm2#L50644)
 
-  **Call shape [`glColor4ubv`](../../docs/core_catalog/bindings/image.lm2#L9193):**
+  **Call shape [`glColor4ubv`](../../docs/core_catalog/bindings/image.lm2#L50644):**
 
   ```lm2
   image\gpu\sdl\glColor4ubv(input_v)
@@ -3035,9 +3035,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_159d986dd11da50d).
 
-- [`image\gpu\glColor4ui`](../../docs/core_catalog/bindings/image.lm2#L7295)
+- [`image\gpu\glColor4ui`](../../docs/core_catalog/bindings/image.lm2#L9264)
 
-  **Call shape [`glColor4ui`](../../docs/core_catalog/bindings/image.lm2#L7295):**
+  **Call shape [`glColor4ui`](../../docs/core_catalog/bindings/image.lm2#L9264):**
 
   ```lm2
   image\gpu\sdl\glColor4ui(input_red input_green input_blue input_alpha)
@@ -3049,9 +3049,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a7793030a1a25b2e).
 
-- [`image\gpu\glColor4uiv`](../../docs/core_catalog/bindings/image.lm2#L9231)
+- [`image\gpu\glColor4uiv`](../../docs/core_catalog/bindings/image.lm2#L50684)
 
-  **Call shape [`glColor4uiv`](../../docs/core_catalog/bindings/image.lm2#L9231):**
+  **Call shape [`glColor4uiv`](../../docs/core_catalog/bindings/image.lm2#L50684):**
 
   ```lm2
   image\gpu\sdl\glColor4uiv(input_v)
@@ -3063,9 +3063,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2ff4505377c4c707).
 
-- [`image\gpu\glColor4us`](../../docs/core_catalog/bindings/image.lm2#L7817)
+- [`image\gpu\glColor4us`](../../docs/core_catalog/bindings/image.lm2#L9718)
 
-  **Call shape [`glColor4us`](../../docs/core_catalog/bindings/image.lm2#L7817):**
+  **Call shape [`glColor4us`](../../docs/core_catalog/bindings/image.lm2#L9718):**
 
   ```lm2
   image\gpu\sdl\glColor4us(input_red input_green input_blue input_alpha)
@@ -3077,9 +3077,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_052126233ddec51e).
 
-- [`image\gpu\glColor4usv`](../../docs/core_catalog/bindings/image.lm2#L9269)
+- [`image\gpu\glColor4usv`](../../docs/core_catalog/bindings/image.lm2#L50724)
 
-  **Call shape [`glColor4usv`](../../docs/core_catalog/bindings/image.lm2#L9269):**
+  **Call shape [`glColor4usv`](../../docs/core_catalog/bindings/image.lm2#L50724):**
 
   ```lm2
   image\gpu\sdl\glColor4usv(input_v)
@@ -3091,9 +3091,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e6e49f8a6a7f89a1).
 
-- [`image\gpu\glColor4xOES`](../../docs/core_catalog/bindings/image.lm2#L4190)
+- [`image\gpu\glColor4xOES`](../../docs/core_catalog/bindings/image.lm2#L5783)
 
-  **Call shape [`glColor4xOES`](../../docs/core_catalog/bindings/image.lm2#L4190):**
+  **Call shape [`glColor4xOES`](../../docs/core_catalog/bindings/image.lm2#L5783):**
 
   ```lm2
   image\gpu\sdl\glColor4xOES(input_red input_green input_blue input_alpha)
@@ -3101,13 +3101,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5529)
+  Source: [SDL_opengl_glext.h:5529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5529) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a347f8338c5fb479).
 
-- [`image\gpu\glColor4xvOES`](../../docs/core_catalog/bindings/image.lm2#L8326)
+- [`image\gpu\glColor4xvOES`](../../docs/core_catalog/bindings/image.lm2#L49722)
 
-  **Call shape [`glColor4xvOES`](../../docs/core_catalog/bindings/image.lm2#L8326):**
+  **Call shape [`glColor4xvOES`](../../docs/core_catalog/bindings/image.lm2#L49722):**
 
   ```lm2
   image\gpu\sdl\glColor4xvOES(input_components)
@@ -3115,13 +3115,13 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5566)
+  Source: [SDL_opengl_glext.h:5566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5566) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b05076d5388ab5ed).
 
-- [`image\gpu\glColorFormatNV`](../../docs/core_catalog/bindings/image.lm2#L24798)
+- [`image\gpu\glColorFormatNV`](../../docs/core_catalog/bindings/image.lm2#L28193)
 
-  **Call shape [`glColorFormatNV`](../../docs/core_catalog/bindings/image.lm2#L24798):**
+  **Call shape [`glColorFormatNV`](../../docs/core_catalog/bindings/image.lm2#L28193):**
 
   ```lm2
   image\gpu\sdl\glColorFormatNV(input_size input_type input_stride)
@@ -3133,9 +3133,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_69c160029f0da13c).
 
-- [`image\gpu\glColorMask`](../../docs/core_catalog/bindings/image.lm2#L2527)
+- [`image\gpu\glColorMask`](../../docs/core_catalog/bindings/image.lm2#L3864)
 
-  **Call shape [`glColorMask`](../../docs/core_catalog/bindings/image.lm2#L2527):**
+  **Call shape [`glColorMask`](../../docs/core_catalog/bindings/image.lm2#L3864):**
 
   ```lm2
   image\gpu\sdl\glColorMask(input_red input_green input_blue input_alpha)
@@ -3147,9 +3147,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d48b7d750e180bb2).
 
-- [`image\gpu\glColorMaskIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L28381)
+- [`image\gpu\glColorMaskIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L32023)
 
-  **Call shape [`glColorMaskIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L28381):**
+  **Call shape [`glColorMaskIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L32023):**
 
   ```lm2
   image\gpu\sdl\glColorMaskIndexedEXT(input_index input_r input_g input_b input_a)
@@ -3161,9 +3161,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3e85777bab0b4856).
 
-- [`image\gpu\glColorMaski`](../../docs/core_catalog/bindings/image.lm2#L28390)
+- [`image\gpu\glColorMaski`](../../docs/core_catalog/bindings/image.lm2#L32036)
 
-  **Call shape [`glColorMaski`](../../docs/core_catalog/bindings/image.lm2#L28390):**
+  **Call shape [`glColorMaski`](../../docs/core_catalog/bindings/image.lm2#L32036):**
 
   ```lm2
   image\gpu\sdl\glColorMaski(input_index input_r input_g input_b input_a)
@@ -3175,9 +3175,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fd69ac61eef30b65).
 
-- [`image\gpu\glColorMaskiEXT`](../../docs/core_catalog/bindings/image.lm2#L28407)
+- [`image\gpu\glColorMaskiEXT`](../../docs/core_catalog/bindings/image.lm2#L32057)
 
-  **Call shape [`glColorMaskiEXT`](../../docs/core_catalog/bindings/image.lm2#L28407):**
+  **Call shape [`glColorMaskiEXT`](../../docs/core_catalog/bindings/image.lm2#L32057):**
 
   ```lm2
   image\gpu\sdl\glColorMaskiEXT(input_index input_r input_g input_b input_a)
@@ -3189,9 +3189,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_15e8566269f9641f).
 
-- [`image\gpu\glColorMaskiOES`](../../docs/core_catalog/bindings/image.lm2#L28416)
+- [`image\gpu\glColorMaskiOES`](../../docs/core_catalog/bindings/image.lm2#L32070)
 
-  **Call shape [`glColorMaskiOES`](../../docs/core_catalog/bindings/image.lm2#L28416):**
+  **Call shape [`glColorMaskiOES`](../../docs/core_catalog/bindings/image.lm2#L32070):**
 
   ```lm2
   image\gpu\sdl\glColorMaskiOES(input_index input_r input_g input_b input_a)
@@ -3203,9 +3203,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5846896d1c9d49a).
 
-- [`image\gpu\glColorP3ui`](../../docs/core_catalog/bindings/image.lm2#L21054)
+- [`image\gpu\glColorP3ui`](../../docs/core_catalog/bindings/image.lm2#L24223)
 
-  **Call shape [`glColorP3ui`](../../docs/core_catalog/bindings/image.lm2#L21054):**
+  **Call shape [`glColorP3ui`](../../docs/core_catalog/bindings/image.lm2#L24223):**
 
   ```lm2
   image\gpu\sdl\glColorP3ui(input_type input_color)
@@ -3217,9 +3217,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ec2138c19e8ccdca).
 
-- [`image\gpu\glColorP3uiv`](../../docs/core_catalog/bindings/image.lm2#L23861)
+- [`image\gpu\glColorP3uiv`](../../docs/core_catalog/bindings/image.lm2#L27682)
 
-  **Call shape [`glColorP3uiv`](../../docs/core_catalog/bindings/image.lm2#L23861):**
+  **Call shape [`glColorP3uiv`](../../docs/core_catalog/bindings/image.lm2#L27682):**
 
   ```lm2
   image\gpu\sdl\glColorP3uiv(input_type input_color)
@@ -3231,9 +3231,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b2f4493f5606b72).
 
-- [`image\gpu\glColorP4ui`](../../docs/core_catalog/bindings/image.lm2#L21060)
+- [`image\gpu\glColorP4ui`](../../docs/core_catalog/bindings/image.lm2#L24229)
 
-  **Call shape [`glColorP4ui`](../../docs/core_catalog/bindings/image.lm2#L21060):**
+  **Call shape [`glColorP4ui`](../../docs/core_catalog/bindings/image.lm2#L24229):**
 
   ```lm2
   image\gpu\sdl\glColorP4ui(input_type input_color)
@@ -3245,9 +3245,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_447ddc4842a4f76a).
 
-- [`image\gpu\glColorP4uiv`](../../docs/core_catalog/bindings/image.lm2#L23867)
+- [`image\gpu\glColorP4uiv`](../../docs/core_catalog/bindings/image.lm2#L27688)
 
-  **Call shape [`glColorP4uiv`](../../docs/core_catalog/bindings/image.lm2#L23867):**
+  **Call shape [`glColorP4uiv`](../../docs/core_catalog/bindings/image.lm2#L27688):**
 
   ```lm2
   image\gpu\sdl\glColorP4uiv(input_type input_color)
@@ -3259,9 +3259,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a7020cae7a960d4).
 
-- [`image\gpu\glColorSubTable`](../../docs/core_catalog/bindings/image.lm2#L20088)
+- [`image\gpu\glColorSubTable`](../../docs/core_catalog/bindings/image.lm2#L23226)
 
-  **Call shape [`glColorSubTable`](../../docs/core_catalog/bindings/image.lm2#L20088):**
+  **Call shape [`glColorSubTable`](../../docs/core_catalog/bindings/image.lm2#L23226):**
 
   ```lm2
   image\gpu\sdl\glColorSubTable(input_target input_start input_count input_format input_type input_data)
@@ -3273,9 +3273,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_35485bdcbcd3297b).
 
-- [`image\gpu\glColorSubTableEXT`](../../docs/core_catalog/bindings/image.lm2#L20108)
+- [`image\gpu\glColorSubTableEXT`](../../docs/core_catalog/bindings/image.lm2#L23198)
 
-  **Call shape [`glColorSubTableEXT`](../../docs/core_catalog/bindings/image.lm2#L20108):**
+  **Call shape [`glColorSubTableEXT`](../../docs/core_catalog/bindings/image.lm2#L23198):**
 
   ```lm2
   image\gpu\sdl\glColorSubTableEXT(input_target input_start input_count input_format input_type input_data)
@@ -3287,11 +3287,11 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_916f41e1630c8354).
 
-- [`image\gpu\glColorTable`](../../docs/core_catalog/bindings/image.lm2#L14069)
+- [`image\gpu\glColorTable`](../../docs/core_catalog/bindings/image.lm2#L16281)
 
   GL_ARB_imaging
 
-  **Call shape [`glColorTable`](../../docs/core_catalog/bindings/image.lm2#L14069):**
+  **Call shape [`glColorTable`](../../docs/core_catalog/bindings/image.lm2#L16281):**
 
   ```lm2
   image\gpu\sdl\glColorTable(input_target input_internalformat input_width input_format input_type input_table)
@@ -3303,9 +3303,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3b9482d31bab161b).
 
-- [`image\gpu\glColorTableEXT`](../../docs/core_catalog/bindings/image.lm2#L14089)
+- [`image\gpu\glColorTableEXT`](../../docs/core_catalog/bindings/image.lm2#L16149)
 
-  **Call shape [`glColorTableEXT`](../../docs/core_catalog/bindings/image.lm2#L14089):**
+  **Call shape [`glColorTableEXT`](../../docs/core_catalog/bindings/image.lm2#L16149):**
 
   ```lm2
   image\gpu\sdl\glColorTableEXT(input_target input_internalFormat input_width input_format input_type input_table)
@@ -3317,9 +3317,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e7e835c181de833).
 
-- [`image\gpu\glColorTableParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15049)
+- [`image\gpu\glColorTableParameterfv`](../../docs/core_catalog/bindings/image.lm2#L18435)
 
-  **Call shape [`glColorTableParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15049):**
+  **Call shape [`glColorTableParameterfv`](../../docs/core_catalog/bindings/image.lm2#L18435):**
 
   ```lm2
   image\gpu\sdl\glColorTableParameterfv(input_target input_pname input_params)
@@ -3331,9 +3331,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d6b9452d44bb4399).
 
-- [`image\gpu\glColorTableParameterfvSGI`](../../docs/core_catalog/bindings/image.lm2#L15008)
+- [`image\gpu\glColorTableParameterfvSGI`](../../docs/core_catalog/bindings/image.lm2#L18386)
 
-  **Call shape [`glColorTableParameterfvSGI`](../../docs/core_catalog/bindings/image.lm2#L15008):**
+  **Call shape [`glColorTableParameterfvSGI`](../../docs/core_catalog/bindings/image.lm2#L18386):**
 
   ```lm2
   image\gpu\sdl\glColorTableParameterfvSGI(input_target input_pname input_params)
@@ -3345,9 +3345,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_255e9f2f61191a81).
 
-- [`image\gpu\glColorTableParameteriv`](../../docs/core_catalog/bindings/image.lm2#L15204)
+- [`image\gpu\glColorTableParameteriv`](../../docs/core_catalog/bindings/image.lm2#L18643)
 
-  **Call shape [`glColorTableParameteriv`](../../docs/core_catalog/bindings/image.lm2#L15204):**
+  **Call shape [`glColorTableParameteriv`](../../docs/core_catalog/bindings/image.lm2#L18643):**
 
   ```lm2
   image\gpu\sdl\glColorTableParameteriv(input_target input_pname input_params)
@@ -3359,9 +3359,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4ffa1d07ebdb257).
 
-- [`image\gpu\glColorTableParameterivSGI`](../../docs/core_catalog/bindings/image.lm2#L15149)
+- [`image\gpu\glColorTableParameterivSGI`](../../docs/core_catalog/bindings/image.lm2#L18564)
 
-  **Call shape [`glColorTableParameterivSGI`](../../docs/core_catalog/bindings/image.lm2#L15149):**
+  **Call shape [`glColorTableParameterivSGI`](../../docs/core_catalog/bindings/image.lm2#L18564):**
 
   ```lm2
   image\gpu\sdl\glColorTableParameterivSGI(input_target input_pname input_params)
@@ -3373,9 +3373,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bf55600f7bb681ad).
 
-- [`image\gpu\glColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L14127)
+- [`image\gpu\glColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L16214)
 
-  **Call shape [`glColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L14127):**
+  **Call shape [`glColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L16214):**
 
   ```lm2
   image\gpu\sdl\glColorTableSGI(input_target input_internalformat input_width input_format input_type input_table)
@@ -3387,9 +3387,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8b34b4cdfac6caa).
 
-- [`image\gpu\glCopyColorSubTable`](../../docs/core_catalog/bindings/image.lm2#L20068)
+- [`image\gpu\glCopyColorSubTable`](../../docs/core_catalog/bindings/image.lm2#L23170)
 
-  **Call shape [`glCopyColorSubTable`](../../docs/core_catalog/bindings/image.lm2#L20068):**
+  **Call shape [`glCopyColorSubTable`](../../docs/core_catalog/bindings/image.lm2#L23170):**
 
   ```lm2
   image\gpu\sdl\glCopyColorSubTable(input_target input_start input_x input_y input_width)
@@ -3401,9 +3401,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bb61109d9bc3d45a).
 
-- [`image\gpu\glCopyColorSubTableEXT`](../../docs/core_catalog/bindings/image.lm2#L20051)
+- [`image\gpu\glCopyColorSubTableEXT`](../../docs/core_catalog/bindings/image.lm2#L23152)
 
-  **Call shape [`glCopyColorSubTableEXT`](../../docs/core_catalog/bindings/image.lm2#L20051):**
+  **Call shape [`glCopyColorSubTableEXT`](../../docs/core_catalog/bindings/image.lm2#L23152):**
 
   ```lm2
   image\gpu\sdl\glCopyColorSubTableEXT(input_target input_start input_x input_y input_width)
@@ -3415,9 +3415,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f86a85faf001d4f).
 
-- [`image\gpu\glCopyColorTable`](../../docs/core_catalog/bindings/image.lm2#L13703)
+- [`image\gpu\glCopyColorTable`](../../docs/core_catalog/bindings/image.lm2#L15782)
 
-  **Call shape [`glCopyColorTable`](../../docs/core_catalog/bindings/image.lm2#L13703):**
+  **Call shape [`glCopyColorTable`](../../docs/core_catalog/bindings/image.lm2#L15782):**
 
   ```lm2
   image\gpu\sdl\glCopyColorTable(input_target input_internalformat input_x input_y input_width)
@@ -3429,9 +3429,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b23fb8f43c5d51b5).
 
-- [`image\gpu\glCopyColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L13729)
+- [`image\gpu\glCopyColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L15741)
 
-  **Call shape [`glCopyColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L13729):**
+  **Call shape [`glCopyColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L15741):**
 
   ```lm2
   image\gpu\sdl\glCopyColorTableSGI(input_target input_internalformat input_x input_y input_width)
@@ -3443,9 +3443,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55a2331d5418ab6e).
 
-- [`image\gpu\glGetColorTable`](../../docs/core_catalog/bindings/image.lm2#L12913)
+- [`image\gpu\glGetColorTable`](../../docs/core_catalog/bindings/image.lm2#L14719)
 
-  **Call shape [`glGetColorTable`](../../docs/core_catalog/bindings/image.lm2#L12913):**
+  **Call shape [`glGetColorTable`](../../docs/core_catalog/bindings/image.lm2#L14719):**
 
   ```lm2
   image\gpu\sdl\glGetColorTable(input_target input_format input_type input_table)
@@ -3457,9 +3457,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_739db359eaee3d98).
 
-- [`image\gpu\glGetColorTableEXT`](../../docs/core_catalog/bindings/image.lm2#L12661)
+- [`image\gpu\glGetColorTableEXT`](../../docs/core_catalog/bindings/image.lm2#L14473)
 
-  **Call shape [`glGetColorTableEXT`](../../docs/core_catalog/bindings/image.lm2#L12661):**
+  **Call shape [`glGetColorTableEXT`](../../docs/core_catalog/bindings/image.lm2#L14473):**
 
   ```lm2
   image\gpu\sdl\glGetColorTableEXT(input_target input_format input_type input_data)
@@ -3471,9 +3471,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2d5c34a51eaa0735).
 
-- [`image\gpu\glGetColorTableParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15752)
+- [`image\gpu\glGetColorTableParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17556)
 
-  **Call shape [`glGetColorTableParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15752):**
+  **Call shape [`glGetColorTableParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17556):**
 
   ```lm2
   image\gpu\sdl\glGetColorTableParameterfv(input_target input_pname input_params)
@@ -3485,9 +3485,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_290b4b8307f9235f).
 
-- [`image\gpu\glGetColorTableParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15690)
+- [`image\gpu\glGetColorTableParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17489)
 
-  **Call shape [`glGetColorTableParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15690):**
+  **Call shape [`glGetColorTableParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17489):**
 
   ```lm2
   image\gpu\sdl\glGetColorTableParameterfvEXT(input_target input_pname input_params)
@@ -3499,9 +3499,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_33cbebb5d45c3346).
 
-- [`image\gpu\glGetColorTableParameterfvSGI`](../../docs/core_catalog/bindings/image.lm2#L15697)
+- [`image\gpu\glGetColorTableParameterfvSGI`](../../docs/core_catalog/bindings/image.lm2#L17496)
 
-  **Call shape [`glGetColorTableParameterfvSGI`](../../docs/core_catalog/bindings/image.lm2#L15697):**
+  **Call shape [`glGetColorTableParameterfvSGI`](../../docs/core_catalog/bindings/image.lm2#L17496):**
 
   ```lm2
   image\gpu\sdl\glGetColorTableParameterfvSGI(input_target input_pname input_params)
@@ -3513,9 +3513,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f76a759c430657e9).
 
-- [`image\gpu\glGetColorTableParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16070)
+- [`image\gpu\glGetColorTableParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17950)
 
-  **Call shape [`glGetColorTableParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16070):**
+  **Call shape [`glGetColorTableParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17950):**
 
   ```lm2
   image\gpu\sdl\glGetColorTableParameteriv(input_target input_pname input_params)
@@ -3527,9 +3527,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_856f940f090c5b03).
 
-- [`image\gpu\glGetColorTableParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L15945)
+- [`image\gpu\glGetColorTableParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17789)
 
-  **Call shape [`glGetColorTableParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L15945):**
+  **Call shape [`glGetColorTableParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17789):**
 
   ```lm2
   image\gpu\sdl\glGetColorTableParameterivEXT(input_target input_pname input_params)
@@ -3541,9 +3541,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e86619355ad1366a).
 
-- [`image\gpu\glGetColorTableParameterivSGI`](../../docs/core_catalog/bindings/image.lm2#L15952)
+- [`image\gpu\glGetColorTableParameterivSGI`](../../docs/core_catalog/bindings/image.lm2#L17796)
 
-  **Call shape [`glGetColorTableParameterivSGI`](../../docs/core_catalog/bindings/image.lm2#L15952):**
+  **Call shape [`glGetColorTableParameterivSGI`](../../docs/core_catalog/bindings/image.lm2#L17796):**
 
   ```lm2
   image\gpu\sdl\glGetColorTableParameterivSGI(input_target input_pname input_params)
@@ -3555,9 +3555,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cb9659d7fb6e163b).
 
-- [`image\gpu\glGetColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L12691)
+- [`image\gpu\glGetColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L14503)
 
-  **Call shape [`glGetColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L12691):**
+  **Call shape [`glGetColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L14503):**
 
   ```lm2
   image\gpu\sdl\glGetColorTableSGI(input_target input_format input_type input_table)
@@ -3569,9 +3569,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a89feba70cf0baa7).
 
-- [`image\gpu\glGetnColorTable`](../../docs/core_catalog/bindings/image.lm2#L12231)
+- [`image\gpu\glGetnColorTable`](../../docs/core_catalog/bindings/image.lm2#L14090)
 
-  **Call shape [`glGetnColorTable`](../../docs/core_catalog/bindings/image.lm2#L12231):**
+  **Call shape [`glGetnColorTable`](../../docs/core_catalog/bindings/image.lm2#L14090):**
 
   ```lm2
   image\gpu\sdl\glGetnColorTable(input_target input_format input_type input_bufSize input_table)
@@ -3583,9 +3583,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bb4edcf2d5802d79).
 
-- [`image\gpu\glGetnColorTableARB`](../../docs/core_catalog/bindings/image.lm2#L12240)
+- [`image\gpu\glGetnColorTableARB`](../../docs/core_catalog/bindings/image.lm2#L14099)
 
-  **Call shape [`glGetnColorTableARB`](../../docs/core_catalog/bindings/image.lm2#L12240):**
+  **Call shape [`glGetnColorTableARB`](../../docs/core_catalog/bindings/image.lm2#L14099):**
 
   ```lm2
   image\gpu\sdl\glGetnColorTableARB(input_target input_format input_type input_bufSize input_table)
@@ -3597,9 +3597,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_30cc372977d03073).
 
-- [`image\gpu\glSecondaryColor3b`](../../docs/core_catalog/bindings/image.lm2#L2600)
+- [`image\gpu\glSecondaryColor3b`](../../docs/core_catalog/bindings/image.lm2#L3951)
 
-  **Call shape [`glSecondaryColor3b`](../../docs/core_catalog/bindings/image.lm2#L2600):**
+  **Call shape [`glSecondaryColor3b`](../../docs/core_catalog/bindings/image.lm2#L3951):**
 
   ```lm2
   image\gpu\sdl\glSecondaryColor3b(input_red input_green input_blue)
@@ -3611,9 +3611,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5f4e2e3bb282099e).
 
-- [`image\gpu\glSecondaryColor3bEXT`](../../docs/core_catalog/bindings/image.lm2#L2607)
+- [`image\gpu\glSecondaryColor3bEXT`](../../docs/core_catalog/bindings/image.lm2#L3958)
 
-  **Call shape [`glSecondaryColor3bEXT`](../../docs/core_catalog/bindings/image.lm2#L2607):**
+  **Call shape [`glSecondaryColor3bEXT`](../../docs/core_catalog/bindings/image.lm2#L3958):**
 
   ```lm2
   image\gpu\sdl\glSecondaryColor3bEXT(input_red input_green input_blue)
@@ -3625,9 +3625,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0a81c3b78907925e).
 
-- [`image\gpu\glSecondaryColor3bv`](../../docs/core_catalog/bindings/image.lm2#L8034)
+- [`image\gpu\glSecondaryColor3bv`](../../docs/core_catalog/bindings/image.lm2#L49416)
 
-  **Call shape [`glSecondaryColor3bv`](../../docs/core_catalog/bindings/image.lm2#L8034):**
+  **Call shape [`glSecondaryColor3bv`](../../docs/core_catalog/bindings/image.lm2#L49416):**
 
   ```lm2
   image\gpu\sdl\glSecondaryColor3bv(input_v)
@@ -3639,9 +3639,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cfca901391ee1849).
 
-- [`image\gpu\glSecondaryColor3bvEXT`](../../docs/core_catalog/bindings/image.lm2#L8039)
+- [`image\gpu\glSecondaryColor3bvEXT`](../../docs/core_catalog/bindings/image.lm2#L49421)
 
-  **Call shape [`glSecondaryColor3bvEXT`](../../docs/core_catalog/bindings/image.lm2#L8039):**
+  **Call shape [`glSecondaryColor3bvEXT`](../../docs/core_catalog/bindings/image.lm2#L49421):**
 
   ```lm2
   image\gpu\sdl\glSecondaryColor3bvEXT(input_v)
@@ -3653,9 +3653,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4482c518b271b595).
 
-- [`image\gpu\glSecondaryColor3d`](../../docs/core_catalog/bindings/image.lm2#L2937)
+- [`image\gpu\glSecondaryColor3d`](../../docs/core_catalog/bindings/image.lm2#L4353)
 
-  **Call shape [`glSecondaryColor3d`](../../docs/core_catalog/bindings/image.lm2#L2937):**
+  **Call shape [`glSecondaryColor3d`](../../docs/core_catalog/bindings/image.lm2#L4353):**
 
   ```lm2
   image\gpu\sdl\glSecondaryColor3d(input_red input_green input_blue)
@@ -3677,9 +3677,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | `cap`, `target`, `array` | Selected GPU capability or client-array kind. |
 | `index` | Buffer/slot index for an indexed capability. |
 
-- [`image\gpu\glDisable`](../../docs/core_catalog/bindings/image.lm2#L3233)
+- [`image\gpu\glDisable`](../../docs/core_catalog/bindings/image.lm2#L4701)
 
-  **Call shape [`glDisable`](../../docs/core_catalog/bindings/image.lm2#L3233):**
+  **Call shape [`glDisable`](../../docs/core_catalog/bindings/image.lm2#L4701):**
 
   ```lm2
   image\gpu\sdl\glDisable(input_cap)
@@ -3691,11 +3691,11 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8c11df8e33a1999b).
 
-- [`image\gpu\glDisableClientState`](../../docs/core_catalog/bindings/image.lm2#L3239)
+- [`image\gpu\glDisableClientState`](../../docs/core_catalog/bindings/image.lm2#L4707)
 
   1.1
 
-  **Call shape [`glDisableClientState`](../../docs/core_catalog/bindings/image.lm2#L3239):**
+  **Call shape [`glDisableClientState`](../../docs/core_catalog/bindings/image.lm2#L4707):**
 
   ```lm2
   image\gpu\sdl\glDisableClientState(input_cap)
@@ -3707,9 +3707,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f7dcff799067091).
 
-- [`image\gpu\glDisableClientStateIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L20679)
+- [`image\gpu\glDisableClientStateIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L23828)
 
-  **Call shape [`glDisableClientStateIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L20679):**
+  **Call shape [`glDisableClientStateIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L23828):**
 
   ```lm2
   image\gpu\sdl\glDisableClientStateIndexedEXT(input_array input_index)
@@ -3721,9 +3721,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8818f97b96998c9b).
 
-- [`image\gpu\glDisableClientStateiEXT`](../../docs/core_catalog/bindings/image.lm2#L20685)
+- [`image\gpu\glDisableClientStateiEXT`](../../docs/core_catalog/bindings/image.lm2#L23834)
 
-  **Call shape [`glDisableClientStateiEXT`](../../docs/core_catalog/bindings/image.lm2#L20685):**
+  **Call shape [`glDisableClientStateiEXT`](../../docs/core_catalog/bindings/image.lm2#L23834):**
 
   ```lm2
   image\gpu\sdl\glDisableClientStateiEXT(input_array input_index)
@@ -3735,9 +3735,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c6c45f0a08ea7076).
 
-- [`image\gpu\glDisableIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L20888)
+- [`image\gpu\glDisableIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L24051)
 
-  **Call shape [`glDisableIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L20888):**
+  **Call shape [`glDisableIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L24051):**
 
   ```lm2
   image\gpu\sdl\glDisableIndexedEXT(input_target input_index)
@@ -3749,9 +3749,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b3ff46128f153412).
 
-- [`image\gpu\glDisablei`](../../docs/core_catalog/bindings/image.lm2#L20894)
+- [`image\gpu\glDisablei`](../../docs/core_catalog/bindings/image.lm2#L24057)
 
-  **Call shape [`glDisablei`](../../docs/core_catalog/bindings/image.lm2#L20894):**
+  **Call shape [`glDisablei`](../../docs/core_catalog/bindings/image.lm2#L24057):**
 
   ```lm2
   image\gpu\sdl\glDisablei(input_target input_index)
@@ -3763,9 +3763,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b1aada61d9391d64).
 
-- [`image\gpu\glDisableiEXT`](../../docs/core_catalog/bindings/image.lm2#L20946)
+- [`image\gpu\glDisableiEXT`](../../docs/core_catalog/bindings/image.lm2#L24109)
 
-  **Call shape [`glDisableiEXT`](../../docs/core_catalog/bindings/image.lm2#L20946):**
+  **Call shape [`glDisableiEXT`](../../docs/core_catalog/bindings/image.lm2#L24109):**
 
   ```lm2
   image\gpu\sdl\glDisableiEXT(input_target input_index)
@@ -3777,9 +3777,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7420c61e36be5966).
 
-- [`image\gpu\glDisableiNV`](../../docs/core_catalog/bindings/image.lm2#L20952)
+- [`image\gpu\glDisableiNV`](../../docs/core_catalog/bindings/image.lm2#L24115)
 
-  **Call shape [`glDisableiNV`](../../docs/core_catalog/bindings/image.lm2#L20952):**
+  **Call shape [`glDisableiNV`](../../docs/core_catalog/bindings/image.lm2#L24115):**
 
   ```lm2
   image\gpu\sdl\glDisableiNV(input_target input_index)
@@ -3791,9 +3791,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_37df9e44dce1bcc3).
 
-- [`image\gpu\glDisableiOES`](../../docs/core_catalog/bindings/image.lm2#L20958)
+- [`image\gpu\glDisableiOES`](../../docs/core_catalog/bindings/image.lm2#L24121)
 
-  **Call shape [`glDisableiOES`](../../docs/core_catalog/bindings/image.lm2#L20958):**
+  **Call shape [`glDisableiOES`](../../docs/core_catalog/bindings/image.lm2#L24121):**
 
   ```lm2
   image\gpu\sdl\glDisableiOES(input_target input_index)
@@ -3805,9 +3805,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b75ae896c9c99e46).
 
-- [`image\gpu\glEnable`](../../docs/core_catalog/bindings/image.lm2#L3244)
+- [`image\gpu\glEnable`](../../docs/core_catalog/bindings/image.lm2#L4712)
 
-  **Call shape [`glEnable`](../../docs/core_catalog/bindings/image.lm2#L3244):**
+  **Call shape [`glEnable`](../../docs/core_catalog/bindings/image.lm2#L4712):**
 
   ```lm2
   image\gpu\sdl\glEnable(input_cap)
@@ -3819,11 +3819,11 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8df119f41fcb55a1).
 
-- [`image\gpu\glEnableClientState`](../../docs/core_catalog/bindings/image.lm2#L3250)
+- [`image\gpu\glEnableClientState`](../../docs/core_catalog/bindings/image.lm2#L4718)
 
   1.1
 
-  **Call shape [`glEnableClientState`](../../docs/core_catalog/bindings/image.lm2#L3250):**
+  **Call shape [`glEnableClientState`](../../docs/core_catalog/bindings/image.lm2#L4718):**
 
   ```lm2
   image\gpu\sdl\glEnableClientState(input_cap)
@@ -3835,9 +3835,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dfc473768f2f64ea).
 
-- [`image\gpu\glEnableClientStateIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L20691)
+- [`image\gpu\glEnableClientStateIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L23840)
 
-  **Call shape [`glEnableClientStateIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L20691):**
+  **Call shape [`glEnableClientStateIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L23840):**
 
   ```lm2
   image\gpu\sdl\glEnableClientStateIndexedEXT(input_array input_index)
@@ -3849,9 +3849,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_befad0a2b4298ffd).
 
-- [`image\gpu\glEnableClientStateiEXT`](../../docs/core_catalog/bindings/image.lm2#L20697)
+- [`image\gpu\glEnableClientStateiEXT`](../../docs/core_catalog/bindings/image.lm2#L23846)
 
-  **Call shape [`glEnableClientStateiEXT`](../../docs/core_catalog/bindings/image.lm2#L20697):**
+  **Call shape [`glEnableClientStateiEXT`](../../docs/core_catalog/bindings/image.lm2#L23846):**
 
   ```lm2
   image\gpu\sdl\glEnableClientStateiEXT(input_array input_index)
@@ -3863,9 +3863,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c2ea3b12be7fbd41).
 
-- [`image\gpu\glEnableIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L20900)
+- [`image\gpu\glEnableIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L24063)
 
-  **Call shape [`glEnableIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L20900):**
+  **Call shape [`glEnableIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L24063):**
 
   ```lm2
   image\gpu\sdl\glEnableIndexedEXT(input_target input_index)
@@ -3877,9 +3877,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2e05aae3b765765f).
 
-- [`image\gpu\glEnablei`](../../docs/core_catalog/bindings/image.lm2#L20906)
+- [`image\gpu\glEnablei`](../../docs/core_catalog/bindings/image.lm2#L24069)
 
-  **Call shape [`glEnablei`](../../docs/core_catalog/bindings/image.lm2#L20906):**
+  **Call shape [`glEnablei`](../../docs/core_catalog/bindings/image.lm2#L24069):**
 
   ```lm2
   image\gpu\sdl\glEnablei(input_target input_index)
@@ -3891,9 +3891,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6535bcc7c1c552c5).
 
-- [`image\gpu\glEnableiEXT`](../../docs/core_catalog/bindings/image.lm2#L20964)
+- [`image\gpu\glEnableiEXT`](../../docs/core_catalog/bindings/image.lm2#L24127)
 
-  **Call shape [`glEnableiEXT`](../../docs/core_catalog/bindings/image.lm2#L20964):**
+  **Call shape [`glEnableiEXT`](../../docs/core_catalog/bindings/image.lm2#L24127):**
 
   ```lm2
   image\gpu\sdl\glEnableiEXT(input_target input_index)
@@ -3905,9 +3905,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5eb54f81ce19bfaa).
 
-- [`image\gpu\glEnableiNV`](../../docs/core_catalog/bindings/image.lm2#L20970)
+- [`image\gpu\glEnableiNV`](../../docs/core_catalog/bindings/image.lm2#L24133)
 
-  **Call shape [`glEnableiNV`](../../docs/core_catalog/bindings/image.lm2#L20970):**
+  **Call shape [`glEnableiNV`](../../docs/core_catalog/bindings/image.lm2#L24133):**
 
   ```lm2
   image\gpu\sdl\glEnableiNV(input_target input_index)
@@ -3919,9 +3919,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9f164902ac081713).
 
-- [`image\gpu\glEnableiOES`](../../docs/core_catalog/bindings/image.lm2#L20976)
+- [`image\gpu\glEnableiOES`](../../docs/core_catalog/bindings/image.lm2#L24139)
 
-  **Call shape [`glEnableiOES`](../../docs/core_catalog/bindings/image.lm2#L20976):**
+  **Call shape [`glEnableiOES`](../../docs/core_catalog/bindings/image.lm2#L24139):**
 
   ```lm2
   image\gpu\sdl\glEnableiOES(input_target input_index)
@@ -3933,9 +3933,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_54b4e9e96e123445).
 
-- [`image\gpu\glIsEnabled`](../../docs/core_catalog/bindings/image.lm2#L3224)
+- [`image\gpu\glIsEnabled`](../../docs/core_catalog/bindings/image.lm2#L4692)
 
-  **Call shape [`glIsEnabled`](../../docs/core_catalog/bindings/image.lm2#L3224):**
+  **Call shape [`glIsEnabled`](../../docs/core_catalog/bindings/image.lm2#L4692):**
 
   ```lm2
   image\gpu\sdl\glIsEnabled(input_cap)
@@ -3947,9 +3947,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5438b9409dc0f5a6).
 
-- [`image\gpu\glIsEnabledIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L20871)
+- [`image\gpu\glIsEnabledIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L24034)
 
-  **Call shape [`glIsEnabledIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L20871):**
+  **Call shape [`glIsEnabledIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L24034):**
 
   ```lm2
   image\gpu\sdl\glIsEnabledIndexedEXT(input_target input_index)
@@ -3961,9 +3961,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d411471754b078e3).
 
-- [`image\gpu\glIsEnabledi`](../../docs/core_catalog/bindings/image.lm2#L20877)
+- [`image\gpu\glIsEnabledi`](../../docs/core_catalog/bindings/image.lm2#L24040)
 
-  **Call shape [`glIsEnabledi`](../../docs/core_catalog/bindings/image.lm2#L20877):**
+  **Call shape [`glIsEnabledi`](../../docs/core_catalog/bindings/image.lm2#L24040):**
 
   ```lm2
   image\gpu\sdl\glIsEnabledi(input_target input_index)
@@ -3975,9 +3975,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58bd219cda15f690).
 
-- [`image\gpu\glIsEnablediEXT`](../../docs/core_catalog/bindings/image.lm2#L20923)
+- [`image\gpu\glIsEnablediEXT`](../../docs/core_catalog/bindings/image.lm2#L24086)
 
-  **Call shape [`glIsEnablediEXT`](../../docs/core_catalog/bindings/image.lm2#L20923):**
+  **Call shape [`glIsEnablediEXT`](../../docs/core_catalog/bindings/image.lm2#L24086):**
 
   ```lm2
   image\gpu\sdl\glIsEnablediEXT(input_target input_index)
@@ -3989,9 +3989,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0a0a8027b93bf880).
 
-- [`image\gpu\glIsEnablediNV`](../../docs/core_catalog/bindings/image.lm2#L20929)
+- [`image\gpu\glIsEnablediNV`](../../docs/core_catalog/bindings/image.lm2#L24092)
 
-  **Call shape [`glIsEnablediNV`](../../docs/core_catalog/bindings/image.lm2#L20929):**
+  **Call shape [`glIsEnablediNV`](../../docs/core_catalog/bindings/image.lm2#L24092):**
 
   ```lm2
   image\gpu\sdl\glIsEnablediNV(input_target input_index)
@@ -4003,9 +4003,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe55765309b662df).
 
-- [`image\gpu\glIsEnablediOES`](../../docs/core_catalog/bindings/image.lm2#L20935)
+- [`image\gpu\glIsEnablediOES`](../../docs/core_catalog/bindings/image.lm2#L24098)
 
-  **Call shape [`glIsEnablediOES`](../../docs/core_catalog/bindings/image.lm2#L20935):**
+  **Call shape [`glIsEnablediOES`](../../docs/core_catalog/bindings/image.lm2#L24098):**
 
   ```lm2
   image\gpu\sdl\glIsEnablediOES(input_target input_index)
@@ -4027,9 +4027,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | `opcode` | Logic operation combining source color with destination contents. |
 | `target`, `mode` | Driver-hint category and preferred quality/speed mode. |
 
-- [`image\gpu\glHint`](../../docs/core_catalog/bindings/image.lm2#L3845)
+- [`image\gpu\glHint`](../../docs/core_catalog/bindings/image.lm2#L5396)
 
-  **Call shape [`glHint`](../../docs/core_catalog/bindings/image.lm2#L3845):**
+  **Call shape [`glHint`](../../docs/core_catalog/bindings/image.lm2#L5396):**
 
   ```lm2
   image\gpu\sdl\glHint(input_target input_mode)
@@ -4041,9 +4041,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d12abf6198d0b42a).
 
-- [`image\gpu\glHintPGI`](../../docs/core_catalog/bindings/image.lm2#L17094)
+- [`image\gpu\glHintPGI`](../../docs/core_catalog/bindings/image.lm2#L19736)
 
-  **Call shape [`glHintPGI`](../../docs/core_catalog/bindings/image.lm2#L17094):**
+  **Call shape [`glHintPGI`](../../docs/core_catalog/bindings/image.lm2#L19736):**
 
   ```lm2
   image\gpu\sdl\glHintPGI(input_target input_mode)
@@ -4055,9 +4055,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff1613ec7bb6ae69).
 
-- [`image\gpu\glLogicOp`](../../docs/core_catalog/bindings/image.lm2#L3574)
+- [`image\gpu\glLogicOp`](../../docs/core_catalog/bindings/image.lm2#L5093)
 
-  **Call shape [`glLogicOp`](../../docs/core_catalog/bindings/image.lm2#L3574):**
+  **Call shape [`glLogicOp`](../../docs/core_catalog/bindings/image.lm2#L5093):**
 
   ```lm2
   image\gpu\sdl\glLogicOp(input_opcode)
@@ -4078,11 +4078,11 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | --- | --- |
 | `c` | Clear value for an indexed-color buffer. |
 
-- [`image\gpu\glClearIndex`](../../docs/core_catalog/bindings/image.lm2#L4438)
+- [`image\gpu\glClearIndex`](../../docs/core_catalog/bindings/image.lm2#L6041)
 
   Miscellaneous
 
-  **Call shape [`glClearIndex`](../../docs/core_catalog/bindings/image.lm2#L4438):**
+  **Call shape [`glClearIndex`](../../docs/core_catalog/bindings/image.lm2#L6041):**
 
   ```lm2
   image\gpu\sdl\glClearIndex(input_c)

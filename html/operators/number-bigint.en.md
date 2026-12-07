@@ -12,7 +12,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LibTomMath | [Help](../../docs/core_catalog/bindings/base_libtommath.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L1557) | Arbitrary-precision signed integers with explicit initialization and cleanup. |
+| LibTomMath | [Help](../../docs/core_catalog/bindings/base_libtommath.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L1647) | Arbitrary-precision signed integers with explicit initialization and cleanup. |
 | imath | [Help](../../docs/core_catalog/bindings/numeric_extra_imath.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L13) | Arbitrary-precision integer and rational arithmetic with explicit native initialization and clearing. |
 
 ## Contents
@@ -41,11 +41,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 | `str`, `end`, `radix`, `limit` | Text, parse-end position, numeral radix and output-buffer capacity. |
 | `prec`, `round` | Fractional decimal places and rounding mode for decimal representation. |
 
-- [`number\bigint\MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L390)
+- [`number\bigint\MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L1146)
 
   Return a pointer to the denominator.
 
-  **Call shape [`MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L390):**
+  **Call shape [`MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L1146):**
 
   ```lm2
   number\bigint\imath\MP_DENOM_P(input_Q)
@@ -57,11 +57,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6c029f92d5d97c0f).
 
-- [`number\bigint\MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L396)
+- [`number\bigint\MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L1152)
 
   Return a pointer to the numerator.
 
-  **Call shape [`MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L396):**
+  **Call shape [`MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L1152):**
 
   ```lm2
   number\bigint\imath\MP_NUMER_P(input_Q)
@@ -73,11 +73,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_2066ad8a01c5a038).
 
-- [`number\bigint\mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L1190)
+- [`number\bigint\mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L585)
 
   Reports the length in bytes of the buffer needed to convert `r` using the `mp_rat_to_decimal()` function with the specified `radix` and `prec`. The buffer size estimate may slightly exceed the actual required capacity.
 
-  **Call shape [`mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L1190):**
+  **Call shape [`mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L585):**
 
   ```lm2
   number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
@@ -89,11 +89,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_936f8596980e70a6).
 
-- [`number\bigint\mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L1080)
+- [`number\bigint\mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L475)
 
   Sets `ipart` to the integer part of `r` and `fpart` to the difference of `r - ipart`. If `r < 0` then the signs of `ipart` and `fpart` will also be negative, unless they are zero.
 
-  **Call shape [`mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L1080):**
+  **Call shape [`mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L475):**
 
   ```lm2
   number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
@@ -105,11 +105,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_895d13f9d2c85fec).
 
-- [`number\bigint\mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L1003)
+- [`number\bigint\mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L398)
 
   Sets `z` to a copy of the denominator of `r`.
 
-  **Call shape [`mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L1003):**
+  **Call shape [`mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L398):**
 
   ```lm2
   number\bigint\imath\mp_rat_denom(input_r input_z)
@@ -121,11 +121,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b8554b551bafdefc).
 
-- [`number\bigint\mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L521)
+- [`number\bigint\mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L1277)
 
   Returns a pointer to the denominator of `r`.
 
-  **Call shape [`mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L521):**
+  **Call shape [`mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L1277):**
 
   ```lm2
   number\bigint\imath\mp_rat_denom_ref(input_r)
@@ -137,11 +137,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_da4c46ca09d72adc).
 
-- [`number\bigint\mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L1010)
+- [`number\bigint\mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L405)
 
   Sets `z` to a copy of the numerator of `r`.
 
-  **Call shape [`mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L1010):**
+  **Call shape [`mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L405):**
 
   ```lm2
   number\bigint\imath\mp_rat_numer(input_r input_z)
@@ -153,11 +153,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_e08e388871cc6a1d).
 
-- [`number\bigint\mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L527)
+- [`number\bigint\mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L1283)
 
   Returns a pointer to the numerator of `r`.
 
-  **Call shape [`mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L527):**
+  **Call shape [`mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L1283):**
 
   ```lm2
   number\bigint\imath\mp_rat_numer_ref(input_r)
@@ -169,11 +169,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_34578fcb3935d52c).
 
-- [`number\bigint\mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L1138)
+- [`number\bigint\mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L533)
 
   Sets `r` to the value represented by a zero-terminated string `str` in the format `"z.ffff"` including a sign flag. It returns `MP_UNDEF` if the effective denominator is zero. If `end` is not NULL then `*end` is set to point to the first unconsumed character in the string, after parsing.
 
-  **Call shape [`mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L1138):**
+  **Call shape [`mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L533):**
 
   ```lm2
   number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end)
@@ -185,11 +185,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6324c619a1c48b7e).
 
-- [`number\bigint\mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L1149)
+- [`number\bigint\mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L544)
 
   Sets `r` to the value represented by a zero-terminated string `str` in the format `"n/d"` including a sign flag. It returns `MP_UNDEF` if the encoded denominator has value zero. If `end` is not NULL then `*end` is set to point to the first unconsumed character in the string, after parsing.
 
-  **Call shape [`mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L1149):**
+  **Call shape [`mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L544):**
 
   ```lm2
   number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
@@ -201,11 +201,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f1a0b5ecc56967b4).
 
-- [`number\bigint\mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L1110)
+- [`number\bigint\mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L505)
 
   Sets `r` to the value represented by a zero-terminated string `str` in the format `"z.ffff"` including a sign flag. It returns `MP_UNDEF` if the effective denominator is zero.
 
-  **Call shape [`mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L1110):**
+  **Call shape [`mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L505):**
 
   ```lm2
   number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
@@ -217,11 +217,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b693b785233c4072).
 
-- [`number\bigint\mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L1119)
+- [`number\bigint\mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L514)
 
   Sets `r` to the value represented by a zero-terminated string `str` in the format `"n/d"` including a sign flag. It returns `MP_UNDEF` if the encoded denominator has value zero.
 
-  **Call shape [`mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L1119):**
+  **Call shape [`mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L514):**
 
   ```lm2
   number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
@@ -233,11 +233,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_5e217f5e6e1ed70a).
 
-- [`number\bigint\mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L1159)
+- [`number\bigint\mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L554)
 
   Sets `r` to the value represented by a zero-terminated string `str` having one of the following formats, each with an optional leading sign flag:
 
-  **Call shape [`mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L1159):**
+  **Call shape [`mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L554):**
 
   ```lm2
   number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
@@ -249,11 +249,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c21089cb931a2c21).
 
-- [`number\bigint\mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L1026)
+- [`number\bigint\mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L421)
 
   Sets the value of `r` to the ratio of signed `numer` to signed `denom`. It returns `MP_UNDEF` if `denom` is zero.
 
-  **Call shape [`mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L1026):**
+  **Call shape [`mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L421):**
 
   ```lm2
   number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
@@ -265,11 +265,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_1c8f971181dceefa).
 
-- [`number\bigint\mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L1293)
+- [`number\bigint\mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L688)
 
   Sets the value of `r` to the ratio of unsigned `numer` to unsigned `denom`. It returns `MP_UNDEF` if `denom` is zero.
 
-  **Call shape [`mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L1293):**
+  **Call shape [`mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L688):**
 
   ```lm2
   number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
@@ -281,11 +281,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_3b166587f8914a12).
 
-- [`number\bigint\mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L1263)
+- [`number\bigint\mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L658)
 
   Sets the value of `r` to the ratio of signed `numer` to signed `denom`. It returns `MP_UNDEF` if `denom` is zero.
 
-  **Call shape [`mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L1263):**
+  **Call shape [`mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L658):**
 
   ```lm2
   number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
@@ -297,11 +297,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_bb4bf10c19d0be68).
 
-- [`number\bigint\mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L1094)
+- [`number\bigint\mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L489)
 
   Reports the minimum number of characters required to represent `r` as a zero-terminated string in the given `radix`. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Call shape [`mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L1094):**
+  **Call shape [`mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L489):**
 
   ```lm2
   number\bigint\imath\mp_rat_string_len(input_r input_radix)
@@ -313,11 +313,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_399cc43d1c10239e).
 
-- [`number\bigint\mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L1213)
+- [`number\bigint\mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L608)
 
   Converts the value of `r` to a string in decimal-point notation with the specified radix, writing no more than `limit` bytes of data to the given output buffer. It generates `prec` digits of precision, and requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Call shape [`mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L1213):**
+  **Call shape [`mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L608):**
 
   ```lm2
   number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
@@ -329,11 +329,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d9b61b5273142beb).
 
-- [`number\bigint\mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L1309)
+- [`number\bigint\mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L704)
 
   Reports whether the numerator and denominator of `r` can be represented as small signed integers, and if so stores the corresponding values to `num` and `den`. It returns `MP_RANGE` if either cannot be so represented.
 
-  **Call shape [`mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L1309):**
+  **Call shape [`mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L704):**
 
   ```lm2
   number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
@@ -345,11 +345,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_70ad8bb14b39f78a).
 
-- [`number\bigint\mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L1232)
+- [`number\bigint\mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L627)
 
   Converts `r` to a zero-terminated string of the format `"n/d"` with `n` and `d` in the specified radix and writing no more than `limit` bytes to the given output buffer `str`. The output of the numerator includes a sign flag if `r` is negative. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Call shape [`mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L1232):**
+  **Call shape [`mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L627):**
 
   ```lm2
   number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
@@ -371,11 +371,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 | `radix`, `order`, `endian`, `nails`, `count` | Text radix, or word/byte order, skipped high bits per word and binary word count. |
 | `stream` | Stream for reading/writing the textual representation. |
 
-- [`number\bigint\mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L597)
+- [`number\bigint\mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L1363)
 
   Returns a pointer to a brief, human-readable, zero-terminated string describing `res`. The returned string is statically allocated and must not be freed by the caller.
 
-  **Call shape [`mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L597):**
+  **Call shape [`mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L1363):**
 
   ```lm2
   number\bigint\imath\mp_error_string(input_res)
@@ -387,11 +387,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_61613ec43d1f13c1).
 
-- [`number\bigint\error_to_string`](../../docs/core_catalog/bindings/number.lm2#L1729)
+- [`number\bigint\error_to_string`](../../docs/core_catalog/bindings/number.lm2#L2830)
 
   error code to char* string
 
-  **Call shape [`mp_error_to_string`](../../docs/core_catalog/bindings/number.lm2#L1729):**
+  **Call shape [`mp_error_to_string`](../../docs/core_catalog/bindings/number.lm2#L2830):**
 
   ```lm2
   number\bigint\libtommath\error_to_string(input_code)
@@ -413,11 +413,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0fc6532b84edda47).
 
-- [`number\bigint\fread`](../../docs/core_catalog/bindings/number.lm2#L2830)
+- [`number\bigint\fread`](../../docs/core_catalog/bindings/number.lm2#L2541)
 
   read a bigint from a file stream in ASCII
 
-  **Call shape [`mp_fread`](../../docs/core_catalog/bindings/number.lm2#L2830):**
+  **Call shape [`mp_fread`](../../docs/core_catalog/bindings/number.lm2#L2541):**
 
   ```lm2
   number\bigint\libtommath\fread(input_a input_radix input_stream)
@@ -429,11 +429,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_608cf2ee02bed00d).
 
-- [`number\bigint\from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2587)
+- [`number\bigint\from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2369)
 
   read signed bin, big endian, first byte is 0==positive or 1==negative
 
-  **Call shape [`mp_from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2587):**
+  **Call shape [`mp_from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2369):**
 
   ```lm2
   number\bigint\libtommath\from_sbin(input_a input_buf input_size)
@@ -445,11 +445,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_426a4324c0e76b23).
 
-- [`number\bigint\from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2595)
+- [`number\bigint\from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2377)
 
   reads a unsigned char array, assumes the msb is stored first [big endian]
 
-  **Call shape [`mp_from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2595):**
+  **Call shape [`mp_from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2377):**
 
   ```lm2
   number\bigint\libtommath\from_ubin(input_a input_buf input_size)
@@ -461,9 +461,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_09b55f04473abaa4).
 
-- [`number\bigint\fwrite`](../../docs/core_catalog/bindings/number.lm2#L2091)
+- [`number\bigint\fwrite`](../../docs/core_catalog/bindings/number.lm2#L1706)
 
-  **Call shape [`mp_fwrite`](../../docs/core_catalog/bindings/number.lm2#L2091):**
+  **Call shape [`mp_fwrite`](../../docs/core_catalog/bindings/number.lm2#L1706):**
 
   ```lm2
   number\bigint\libtommath\fwrite(input_a input_radix input_stream)
@@ -485,11 +485,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_32cab9aadde67e17).
 
-- [`number\bigint\get_double`](../../docs/core_catalog/bindings/number.lm2#L1667)
+- [`number\bigint\get_double`](../../docs/core_catalog/bindings/number.lm2#L2901)
 
   get and set doubles
 
-  **Call shape [`mp_get_double`](../../docs/core_catalog/bindings/number.lm2#L1667):**
+  **Call shape [`mp_get_double`](../../docs/core_catalog/bindings/number.lm2#L2901):**
 
   ```lm2
   number\bigint\libtommath\get_double(input_a)
@@ -501,11 +501,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_7bb8b38fbbb2da64).
 
-- [`number\bigint\get_i32`](../../docs/core_catalog/bindings/number.lm2#L1576)
+- [`number\bigint\get_i32`](../../docs/core_catalog/bindings/number.lm2#L2927)
 
   get integer, set integer and init with integer (int32_t)
 
-  **Call shape [`mp_get_i32`](../../docs/core_catalog/bindings/number.lm2#L1576):**
+  **Call shape [`mp_get_i32`](../../docs/core_catalog/bindings/number.lm2#L2927):**
 
   ```lm2
   number\bigint\libtommath\get_i32(input_a)
@@ -517,11 +517,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e7123a0906c409f3).
 
-- [`number\bigint\get_i64`](../../docs/core_catalog/bindings/number.lm2#L1586)
+- [`number\bigint\get_i64`](../../docs/core_catalog/bindings/number.lm2#L2937)
 
   get integer, set integer and init with integer (int64_t)
 
-  **Call shape [`mp_get_i64`](../../docs/core_catalog/bindings/number.lm2#L1586):**
+  **Call shape [`mp_get_i64`](../../docs/core_catalog/bindings/number.lm2#L2937):**
 
   ```lm2
   number\bigint\libtommath\get_i64(input_a)
@@ -543,11 +543,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_08da9e5ced56110e).
 
-- [`number\bigint\get_l`](../../docs/core_catalog/bindings/number.lm2#L1605)
+- [`number\bigint\get_l`](../../docs/core_catalog/bindings/number.lm2#L2947)
 
   get integer, set integer (long)
 
-  **Call shape [`mp_get_l`](../../docs/core_catalog/bindings/number.lm2#L1605):**
+  **Call shape [`mp_get_l`](../../docs/core_catalog/bindings/number.lm2#L2947):**
 
   ```lm2
   number\bigint\libtommath\get_l(input_a)
@@ -585,11 +585,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d8e24dc8034caa63).
 
-- [`number\bigint\get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L1648)
+- [`number\bigint\get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L3006)
 
   get magnitude
 
-  **Call shape [`mp_get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L1648):**
+  **Call shape [`mp_get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L3006):**
 
   ```lm2
   number\bigint\libtommath\get_mag_u32(input_a)
@@ -601,9 +601,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2981800eef7812b1).
 
-- [`number\bigint\get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L1657)
+- [`number\bigint\get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L3015)
 
-  **Call shape [`mp_get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L1657):**
+  **Call shape [`mp_get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L3015):**
 
   ```lm2
   number\bigint\libtommath\get_mag_u64(input_a)
@@ -615,9 +615,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_7f39d6886f66be56).
 
-- [`number\bigint\get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L1595)
+- [`number\bigint\get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L3024)
 
-  **Call shape [`mp_get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L1595):**
+  **Call shape [`mp_get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L3024):**
 
   ```lm2
   number\bigint\libtommath\get_mag_ul(input_a)
@@ -647,11 +647,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c6f34384de7490a4).
 
-- [`number\bigint\mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L329)
+- [`number\bigint\mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L1075)
 
   Returns the number of bytes to represent `z` in 2's complement binary.
 
-  **Call shape [`mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L329):**
+  **Call shape [`mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L1075):**
 
   ```lm2
   number\bigint\imath\mp_int_binary_len(input_z)
@@ -663,11 +663,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_4d775b35e5bd191f).
 
-- [`number\bigint\mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L632)
+- [`number\bigint\mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L349)
 
   Reads a 2's complement binary value from `buf` into `z`, where `len` is the length of the buffer. The contents of `buf` may be overwritten during processing, although they will be restored when the function returns.
 
-  **Call shape [`mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L632):**
+  **Call shape [`mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L349):**
 
   ```lm2
   number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
@@ -679,11 +679,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d847595ac8c9ac00).
 
-- [`number\bigint\mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L731)
+- [`number\bigint\mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L74)
 
   Reads a string of ASCII digits in the specified `radix` from the zero terminated `str` provided into `z`. For values of `radix > 10`, the letters `A`..`Z` or `a`..`z` are accepted. Letters are interpreted without respect to case.
 
-  **Call shape [`mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L731):**
+  **Call shape [`mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L74):**
 
   ```lm2
   number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
@@ -695,11 +695,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d6d75c8af1de6e1a).
 
-- [`number\bigint\mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L712)
+- [`number\bigint\mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L55)
 
   Reads a string of ASCII digits in the specified `radix` from the zero terminated `str` provided into `z`. For values of `radix > 10`, the letters `A`..`Z` or `a`..`z` are accepted. Letters are interpreted without respect to case.
 
-  **Call shape [`mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L712):**
+  **Call shape [`mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L55):**
 
   ```lm2
   number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
@@ -711,11 +711,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_84623b25606c0555).
 
-- [`number\bigint\mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L641)
+- [`number\bigint\mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L358)
 
   Reads an unsigned binary value from `buf` into `z`, where `len` is the length of the buffer. The contents of `buf` are not modified during processing.
 
-  **Call shape [`mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L641):**
+  **Call shape [`mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L358):**
 
   ```lm2
   number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
@@ -727,11 +727,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_0ed53a411b8f7a17).
 
-- [`number\bigint\mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L962)
+- [`number\bigint\mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L305)
 
   Sets `z` to the value of the specified unsigned `value`.
 
-  **Call shape [`mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L962):**
+  **Call shape [`mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L305):**
 
   ```lm2
   number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
@@ -743,11 +743,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f9108b91d68b06c1).
 
-- [`number\bigint\mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L781)
+- [`number\bigint\mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L124)
 
   Sets `z` to the value of the specified signed `value`.
 
-  **Call shape [`mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L781):**
+  **Call shape [`mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L124):**
 
   ```lm2
   number\bigint\imath\mp_int_set_value(input_z input_value)
@@ -759,11 +759,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_2717fa8493ff6241).
 
-- [`number\bigint\mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L695)
+- [`number\bigint\mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L38)
 
   Reports the minimum number of characters required to represent `z` as a zero-terminated string in the given `radix`. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Call shape [`mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L695):**
+  **Call shape [`mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L38):**
 
   ```lm2
   number\bigint\imath\mp_int_string_len(input_z input_radix)
@@ -775,11 +775,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b80bee1c7d2efbfd).
 
-- [`number\bigint\mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L657)
+- [`number\bigint\mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L374)
 
   Converts `z` to 2's complement binary, writing at most `limit` bytes into the given `buf`. Returns `MP_TRUNC` if the buffer limit was too small to contain the whole value. If this occurs, the contents of buf will be effectively garbage, as the function uses the buffer as scratch space.
 
-  **Call shape [`mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L657):**
+  **Call shape [`mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L374):**
 
   ```lm2
   number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
@@ -791,11 +791,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_286a280fb38ca646).
 
-- [`number\bigint\mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L976)
+- [`number\bigint\mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L319)
 
   Returns `MP_OK` if `z` is representable as `mp_small`, else `MP_RANGE`. If `out` is not NULL, `*out` is set to the value of `z` when `MP_OK`.
 
-  **Call shape [`mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L976):**
+  **Call shape [`mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L319):**
 
   ```lm2
   number\bigint\imath\mp_int_to_int(input_z input_out)
@@ -807,11 +807,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_473f2adc8e8f2f24).
 
-- [`number\bigint\mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L749)
+- [`number\bigint\mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L92)
 
   Converts `z` to a zero-terminated string of characters in the specified `radix`, writing at most `limit` characters to `str` including the terminating NUL value. A leading `-` is used to indicate a negative value.
 
-  **Call shape [`mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L749):**
+  **Call shape [`mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L92):**
 
   ```lm2
   number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
@@ -823,11 +823,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_68fcae8ec425509c).
 
-- [`number\bigint\mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L990)
+- [`number\bigint\mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L333)
 
   Returns `MP_OK` if `z` is representable as `mp_usmall`, or `MP_RANGE`. If `out` is not NULL, `*out` is set to the value of `z` when `MP_OK`.
 
-  **Call shape [`mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L990):**
+  **Call shape [`mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L333):**
 
   ```lm2
   number\bigint\imath\mp_int_to_uint(input_z input_out)
@@ -839,11 +839,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_369b5a6d6e82f4f4).
 
-- [`number\bigint\mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L668)
+- [`number\bigint\mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L385)
 
   Converts the magnitude of `z` to unsigned binary, writing at most `limit` bytes into the given `buf`. The sign of `z` is ignored, but `z` is not modified. Returns `MP_TRUNC` if the buffer limit was too small to contain the whole value. If this occurs, the contents of `buf` will be effectively garbage, as the function uses the buffer as scratch space during conversion.
 
-  **Call shape [`mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L668):**
+  **Call shape [`mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L385):**
 
   ```lm2
   number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
@@ -855,11 +855,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_46528c690621ca17).
 
-- [`number\bigint\mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L341)
+- [`number\bigint\mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L1087)
 
   Returns the number of bytes required to represent `z` as an unsigned binary value in base 256.
 
-  **Call shape [`mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L341):**
+  **Call shape [`mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L1087):**
 
   ```lm2
   number\bigint\imath\mp_int_unsigned_len(input_z)
@@ -871,11 +871,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c824387efddb610e).
 
-- [`number\bigint\pack`](../../docs/core_catalog/bindings/number.lm2#L2413)
+- [`number\bigint\pack`](../../docs/core_catalog/bindings/number.lm2#L1692)
 
   based on gmp's mpz_export. see http://gmplib.org/manual/Integer-Import-and-Export.html
 
-  **Call shape [`mp_pack`](../../docs/core_catalog/bindings/number.lm2#L2413):**
+  **Call shape [`mp_pack`](../../docs/core_catalog/bindings/number.lm2#L1692):**
 
   ```lm2
   number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order input_size input_endian input_nails input_op)
@@ -887,11 +887,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c27f9d4f1a89b30f).
 
-- [`number\bigint\pack_count`](../../docs/core_catalog/bindings/number.lm2#L2388)
+- [`number\bigint\pack_count`](../../docs/core_catalog/bindings/number.lm2#L2339)
 
   pack binary data
 
-  **Call shape [`mp_pack_count`](../../docs/core_catalog/bindings/number.lm2#L2388):**
+  **Call shape [`mp_pack_count`](../../docs/core_catalog/bindings/number.lm2#L2339):**
 
   ```lm2
   number\bigint\libtommath\pack_count(input_a input_nails input_size)
@@ -903,11 +903,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_83901ec919793590).
 
-- [`number\bigint\read_radix`](../../docs/core_catalog/bindings/number.lm2#L2472)
+- [`number\bigint\read_radix`](../../docs/core_catalog/bindings/number.lm2#L2354)
 
   read a string [ASCII] in a given radix
 
-  **Call shape [`mp_read_radix`](../../docs/core_catalog/bindings/number.lm2#L2472):**
+  **Call shape [`mp_read_radix`](../../docs/core_catalog/bindings/number.lm2#L2354):**
 
   ```lm2
   number\bigint\libtommath\read_radix(input_a input_str input_radix)
@@ -935,11 +935,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9efc5ed0670483a).
 
-- [`number\bigint\set`](../../docs/core_catalog/bindings/number.lm2#L2664)
+- [`number\bigint\set`](../../docs/core_catalog/bindings/number.lm2#L2587)
 
   set to single unsigned digit, up to MP_DIGIT_MAX
 
-  **Call shape [`mp_set`](../../docs/core_catalog/bindings/number.lm2#L2664):**
+  **Call shape [`mp_set`](../../docs/core_catalog/bindings/number.lm2#L2587):**
 
   ```lm2
   number\bigint\libtommath\set(input_a input_b)
@@ -951,9 +951,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_23260085fb192654).
 
-- [`number\bigint\set_double`](../../docs/core_catalog/bindings/number.lm2#L2722)
+- [`number\bigint\set_double`](../../docs/core_catalog/bindings/number.lm2#L2389)
 
-  **Call shape [`mp_set_double`](../../docs/core_catalog/bindings/number.lm2#L2722):**
+  **Call shape [`mp_set_double`](../../docs/core_catalog/bindings/number.lm2#L2389):**
 
   ```lm2
   number\bigint\libtommath\set_double(input_a input_b)
@@ -965,9 +965,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d97b97682247eeac).
 
-- [`number\bigint\set_i32`](../../docs/core_catalog/bindings/number.lm2#L2435)
+- [`number\bigint\set_i32`](../../docs/core_catalog/bindings/number.lm2#L2473)
 
-  **Call shape [`mp_set_i32`](../../docs/core_catalog/bindings/number.lm2#L2435):**
+  **Call shape [`mp_set_i32`](../../docs/core_catalog/bindings/number.lm2#L2473):**
 
   ```lm2
   number\bigint\libtommath\set_i32(input_a input_b)
@@ -979,9 +979,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_ba41119b5e7d809f).
 
-- [`number\bigint\set_i64`](../../docs/core_catalog/bindings/number.lm2#L2457)
+- [`number\bigint\set_i64`](../../docs/core_catalog/bindings/number.lm2#L2495)
 
-  **Call shape [`mp_set_i64`](../../docs/core_catalog/bindings/number.lm2#L2457):**
+  **Call shape [`mp_set_i64`](../../docs/core_catalog/bindings/number.lm2#L2495):**
 
   ```lm2
   number\bigint\libtommath\set_i64(input_a input_b)
@@ -1001,9 +1001,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5144b5e315e767c4).
 
-- [`number\bigint\set_l`](../../docs/core_catalog/bindings/number.lm2#L2640)
+- [`number\bigint\set_l`](../../docs/core_catalog/bindings/number.lm2#L2563)
 
-  **Call shape [`mp_set_l`](../../docs/core_catalog/bindings/number.lm2#L2640):**
+  **Call shape [`mp_set_l`](../../docs/core_catalog/bindings/number.lm2#L2563):**
 
   ```lm2
   number\bigint\libtommath\set_l(input_a input_b)
@@ -1039,11 +1039,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cfef607d4d87abd1).
 
-- [`number\bigint\set_u32`](../../docs/core_catalog/bindings/number.lm2#L2687)
+- [`number\bigint\set_u32`](../../docs/core_catalog/bindings/number.lm2#L2733)
 
   get integer, set integer and init with integer, behaves like two complement for negative numbers (uint32_t)
 
-  **Call shape [`mp_set_u32`](../../docs/core_catalog/bindings/number.lm2#L2687):**
+  **Call shape [`mp_set_u32`](../../docs/core_catalog/bindings/number.lm2#L2733):**
 
   ```lm2
   number\bigint\libtommath\set_u32(input_a input_b)
@@ -1055,11 +1055,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_29c46e11ec87e5ad).
 
-- [`number\bigint\set_u64`](../../docs/core_catalog/bindings/number.lm2#L2710)
+- [`number\bigint\set_u64`](../../docs/core_catalog/bindings/number.lm2#L2756)
 
   get integer, set integer and init with integer, behaves like two complement for negative numbers (uint64_t)
 
-  **Call shape [`mp_set_u64`](../../docs/core_catalog/bindings/number.lm2#L2710):**
+  **Call shape [`mp_set_u64`](../../docs/core_catalog/bindings/number.lm2#L2756):**
 
   ```lm2
   number\bigint\libtommath\set_u64(input_a input_b)
@@ -1071,11 +1071,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1cb43a1015d00d1c).
 
-- [`number\bigint\set_ul`](../../docs/core_catalog/bindings/number.lm2#L2618)
+- [`number\bigint\set_ul`](../../docs/core_catalog/bindings/number.lm2#L2779)
 
   get integer, set integer (unsigned long)
 
-  **Call shape [`mp_set_ul`](../../docs/core_catalog/bindings/number.lm2#L2618):**
+  **Call shape [`mp_set_ul`](../../docs/core_catalog/bindings/number.lm2#L2779):**
 
   ```lm2
   number\bigint\libtommath\set_ul(input_a input_b)
@@ -1097,11 +1097,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_65d0c1ad7749ee64).
 
-- [`number\bigint\to_radix`](../../docs/core_catalog/bindings/number.lm2#L2373)
+- [`number\bigint\to_radix`](../../docs/core_catalog/bindings/number.lm2#L1911)
 
   stores a bignum as a ASCII string in a given radix (2..64)
 
-  **Call shape [`mp_to_radix`](../../docs/core_catalog/bindings/number.lm2#L2373):**
+  **Call shape [`mp_to_radix`](../../docs/core_catalog/bindings/number.lm2#L1911):**
 
   ```lm2
   number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
@@ -1113,11 +1113,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5692dd8af0803e2d).
 
-- [`number\bigint\to_sbin`](../../docs/core_catalog/bindings/number.lm2#L1864)
+- [`number\bigint\to_sbin`](../../docs/core_catalog/bindings/number.lm2#L2315)
 
   store in signed [big endian] format
 
-  **Call shape [`mp_to_sbin`](../../docs/core_catalog/bindings/number.lm2#L1864):**
+  **Call shape [`mp_to_sbin`](../../docs/core_catalog/bindings/number.lm2#L2315):**
 
   ```lm2
   number\bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
@@ -1145,11 +1145,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_129283116da75af2).
 
-- [`number\bigint\to_ubin`](../../docs/core_catalog/bindings/number.lm2#L1873)
+- [`number\bigint\to_ubin`](../../docs/core_catalog/bindings/number.lm2#L2324)
 
   store in unsigned [big endian] format
 
-  **Call shape [`mp_to_ubin`](../../docs/core_catalog/bindings/number.lm2#L1873):**
+  **Call shape [`mp_to_ubin`](../../docs/core_catalog/bindings/number.lm2#L2324):**
 
   ```lm2
   number\bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
@@ -1193,11 +1193,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cae0ffc1e379c7a2).
 
-- [`number\bigint\unpack`](../../docs/core_catalog/bindings/number.lm2#L2853)
+- [`number\bigint\unpack`](../../docs/core_catalog/bindings/number.lm2#L2710)
 
   unpack binary data
 
-  **Call shape [`mp_unpack`](../../docs/core_catalog/bindings/number.lm2#L2853):**
+  **Call shape [`mp_unpack`](../../docs/core_catalog/bindings/number.lm2#L2710):**
 
   ```lm2
   number\bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
@@ -1218,9 +1218,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 | `uv`, `v`, `n`, `d` | Small integer or numerator/denominator for comparison with a rational. |
 | `ret` | Predicate-result destination in forms with an explicit output. |
 
-- [`number\bigint\MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L21)
+- [`number\bigint\MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L767)
 
-  **Call shape [`MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L21):**
+  **Call shape [`MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L767):**
 
   ```lm2
   number\bigint\imath\MP_SIGN(input_Z)
@@ -1232,11 +1232,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_0241d12befccdc4d).
 
-- [`number\bigint\clamp`](../../docs/core_catalog/bindings/number.lm2#L2891)
+- [`number\bigint\clamp`](../../docs/core_catalog/bindings/number.lm2#L3081)
 
   trim unused digits
 
-  **Call shape [`mp_clamp`](../../docs/core_catalog/bindings/number.lm2#L2891):**
+  **Call shape [`mp_clamp`](../../docs/core_catalog/bindings/number.lm2#L3081):**
 
   ```lm2
   number\bigint\libtommath\clamp(input_a)
@@ -1248,11 +1248,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f8d948a89afb2526).
 
-- [`number\bigint\cmp`](../../docs/core_catalog/bindings/number.lm2#L1711)
+- [`number\bigint\cmp`](../../docs/core_catalog/bindings/number.lm2#L3036)
 
   compare a to b
 
-  **Call shape [`mp_cmp`](../../docs/core_catalog/bindings/number.lm2#L1711):**
+  **Call shape [`mp_cmp`](../../docs/core_catalog/bindings/number.lm2#L3036):**
 
   ```lm2
   number\bigint\libtommath\cmp(input_a input_b)
@@ -1264,11 +1264,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_704cd97626f0a092).
 
-- [`number\bigint\cmp_d`](../../docs/core_catalog/bindings/number.lm2#L2014)
+- [`number\bigint\cmp_d`](../../docs/core_catalog/bindings/number.lm2#L1829)
 
   compare against a single digit
 
-  **Call shape [`mp_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L2014):**
+  **Call shape [`mp_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L1829):**
 
   ```lm2
   number\bigint\libtommath\cmp_d(input_a input_b)
@@ -1280,11 +1280,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_534f0222676992be).
 
-- [`number\bigint\cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L1718)
+- [`number\bigint\cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L3043)
 
   compare |a| to |b|
 
-  **Call shape [`mp_cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L1718):**
+  **Call shape [`mp_cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L3043):**
 
   ```lm2
   number\bigint\libtommath\cmp_mag(input_a input_b)
@@ -1296,11 +1296,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9c6423daf619404a).
 
-- [`number\bigint\mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L75)
+- [`number\bigint\mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L821)
 
   Returns the comparator of `a` and `b`.
 
-  **Call shape [`mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L75):**
+  **Call shape [`mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L821):**
 
   ```lm2
   number\bigint\imath\mp_int_compare(input_a input_b)
@@ -1312,11 +1312,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_28ef9e3874b200d0).
 
-- [`number\bigint\mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L83)
+- [`number\bigint\mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L829)
 
   Returns the comparator of the magnitudes of `a` and `b`, disregarding their signs. Neither `a` nor `b` is modified by the comparison.
 
-  **Call shape [`mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L83):**
+  **Call shape [`mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L829):**
 
   ```lm2
   number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
@@ -1328,11 +1328,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_58741ae668a8c73a).
 
-- [`number\bigint\mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L943)
+- [`number\bigint\mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L286)
 
   Returns the comparator of `z` and the unsigned value `uv`.
 
-  **Call shape [`mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L943):**
+  **Call shape [`mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L286):**
 
   ```lm2
   number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
@@ -1344,11 +1344,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_ed591dcb02fc1dd1).
 
-- [`number\bigint\mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L793)
+- [`number\bigint\mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L136)
 
   Returns the comparator of `z` and the signed value `v`.
 
-  **Call shape [`mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L793):**
+  **Call shape [`mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L136):**
 
   ```lm2
   number\bigint\imath\mp_int_compare_value(input_z input_v)
@@ -1360,11 +1360,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_49f432690079a7f5).
 
-- [`number\bigint\mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L351)
+- [`number\bigint\mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1049)
 
   Returns the comparator of `z` and zero.
 
-  **Call shape [`mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L351):**
+  **Call shape [`mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1049):**
 
   ```lm2
   number\bigint\imath\mp_int_compare_zero(input_z)
@@ -1376,11 +1376,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c005a5e48cc4df6e).
 
-- [`number\bigint\mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L303)
+- [`number\bigint\mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L1097)
 
   Reports whether `z` is even, having remainder 0 when divided by 2.
 
-  **Call shape [`mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L303):**
+  **Call shape [`mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L1097):**
 
   ```lm2
   number\bigint\imath\mp_int_is_even(input_z)
@@ -1392,11 +1392,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c2a6fddac5e7cdd7).
 
-- [`number\bigint\mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L309)
+- [`number\bigint\mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L1103)
 
   Reports whether `z` is odd, having remainder 1 when divided by 2.
 
-  **Call shape [`mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L309):**
+  **Call shape [`mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L1103):**
 
   ```lm2
   number\bigint\imath\mp_int_is_odd(input_z)
@@ -1408,11 +1408,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_dfac7ebaa3ab30bf).
 
-- [`number\bigint\mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L357)
+- [`number\bigint\mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L1055)
 
   Returns `k >= 0` such that `z` is `2^k`, if such a `k` exists. If no such `k` exists, the function returns -1.
 
-  **Call shape [`mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L357):**
+  **Call shape [`mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L1055):**
 
   ```lm2
   number\bigint\imath\mp_int_is_pow2(input_z)
@@ -1424,11 +1424,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c6478bccac6c5fc4).
 
-- [`number\bigint\is_square`](../../docs/core_catalog/bindings/number.lm2#L2239)
+- [`number\bigint\is_square`](../../docs/core_catalog/bindings/number.lm2#L2183)
 
   is number a square?
 
-  **Call shape [`mp_is_square`](../../docs/core_catalog/bindings/number.lm2#L2239):**
+  **Call shape [`mp_is_square`](../../docs/core_catalog/bindings/number.lm2#L2183):**
 
   ```lm2
   number\bigint\libtommath\is_square(input_arg input_ret)
@@ -1440,11 +1440,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3cb3a209ffa2e9ec).
 
-- [`number\bigint\iseven`](../../docs/core_catalog/bindings/number.lm2#L1621)
+- [`number\bigint\iseven`](../../docs/core_catalog/bindings/number.lm2#L2963)
 
   ---> Basic Manipulations <---
 
-  **Call shape [`mp_iseven`](../../docs/core_catalog/bindings/number.lm2#L1621):**
+  **Call shape [`mp_iseven`](../../docs/core_catalog/bindings/number.lm2#L2963):**
 
   ```lm2
   number\bigint\libtommath\iseven(input_a)
@@ -1456,9 +1456,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_61830b6d38b9039d).
 
-- [`number\bigint\isodd`](../../docs/core_catalog/bindings/number.lm2#L1626)
+- [`number\bigint\isodd`](../../docs/core_catalog/bindings/number.lm2#L2968)
 
-  **Call shape [`mp_isodd`](../../docs/core_catalog/bindings/number.lm2#L1626):**
+  **Call shape [`mp_isodd`](../../docs/core_catalog/bindings/number.lm2#L2968):**
 
   ```lm2
   number\bigint\libtommath\isodd(input_a)
@@ -1470,11 +1470,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d7e4ae3a77aee60e).
 
-- [`number\bigint\mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L408)
+- [`number\bigint\mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L1164)
 
   Returns the comparator of `a` and `b`.
 
-  **Call shape [`mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L408):**
+  **Call shape [`mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L1164):**
 
   ```lm2
   number\bigint\imath\mp_rat_compare(input_a input_b)
@@ -1486,11 +1486,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6f1c6f444a15142b).
 
-- [`number\bigint\mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L416)
+- [`number\bigint\mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L1172)
 
   Returns the comparator of the magnitudes of `a` and `b`, disregarding their signs. Neither `a` nor `b` is modified by the comparison.
 
-  **Call shape [`mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L416):**
+  **Call shape [`mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L1172):**
 
   ```lm2
   number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
@@ -1502,11 +1502,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_24fed9fa4d24941e).
 
-- [`number\bigint\mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L1277)
+- [`number\bigint\mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L672)
 
   Returns the comparator of `r` and the signed ratio `n / d`. It returns `MP_UNDEF` if `d` is zero.
 
-  **Call shape [`mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L1277):**
+  **Call shape [`mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L672):**
 
   ```lm2
   number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
@@ -1518,11 +1518,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_a1086fd046ebdd7c).
 
-- [`number\bigint\mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L563)
+- [`number\bigint\mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1267)
 
   Returns the comparator of `r` and zero.
 
-  **Call shape [`mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L563):**
+  **Call shape [`mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1267):**
 
   ```lm2
   number\bigint\imath\mp_rat_compare_zero(input_r)
@@ -1534,11 +1534,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_2cd1b46b20b44186).
 
-- [`number\bigint\mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L511)
+- [`number\bigint\mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L1319)
 
   Reports whether `r` is an integer, having canonical denominator 1.
 
-  **Call shape [`mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L511):**
+  **Call shape [`mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L1319):**
 
   ```lm2
   number\bigint\imath\mp_rat_is_integer(input_r)
@@ -1550,11 +1550,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_18774102c75c9d7c).
 
-- [`number\bigint\mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L553)
+- [`number\bigint\mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L1309)
 
   Reports the sign of `r`.
 
-  **Call shape [`mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L553):**
+  **Call shape [`mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L1309):**
 
   ```lm2
   number\bigint\imath\mp_rat_sign(input_r)
@@ -1574,11 +1574,11 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4947d9db285bfb16).
 
-- [`number\bigint\signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L2155)
+- [`number\bigint\signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L1799)
 
   shift right by a certain bit count with sign extension
 
-  **Call shape [`mp_signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L2155):**
+  **Call shape [`mp_signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L1799):**
 
   ```lm2
   number\bigint\libtommath\signed_rsh(input_a input_b input_c)
@@ -1600,7 +1600,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.mp_int: z
+        number\bigint\imath\mp_int: z
         return: int
         run:
             return: number\bigint\mp_int_compare_zero(z)
@@ -1618,7 +1618,7 @@ Conditions of this example:
 
 The check expects the native result: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/numeric_extra_imath.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_imath.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/numeric_extra_imath.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_imath.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -1637,11 +1637,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 | `c`, `q`, `r` | Usual destination `c`; division separately writes quotient `q` and remainder `r`. |
 | `value`, `p2` | Small integer value or power of two for mixed arithmetic. |
 
-- [`number\bigint\abs`](../../docs/core_catalog/bindings/number.lm2#L2288)
+- [`number\bigint\abs`](../../docs/core_catalog/bindings/number.lm2#L2232)
 
   b = |a|
 
-  **Call shape [`mp_abs`](../../docs/core_catalog/bindings/number.lm2#L2288):**
+  **Call shape [`mp_abs`](../../docs/core_catalog/bindings/number.lm2#L2232):**
 
   ```lm2
   number\bigint\libtommath\abs(input_a input_b)
@@ -1653,11 +1653,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f48f701633b0e71e).
 
-- [`number\bigint\add`](../../docs/core_catalog/bindings/number.lm2#L1888)
+- [`number\bigint\add`](../../docs/core_catalog/bindings/number.lm2#L2015)
 
   c = a + b
 
-  **Call shape [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L1888):**
+  **Call shape [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L2015):**
 
   ```lm2
   number\bigint\libtommath\add(input_a input_b input_c)
@@ -1669,11 +1669,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_03a2cbfe161da319).
 
-- [`number\bigint\add_d`](../../docs/core_catalog/bindings/number.lm2#L2061)
+- [`number\bigint\add_d`](../../docs/core_catalog/bindings/number.lm2#L1859)
 
   c = a + b
 
-  **Call shape [`mp_add_d`](../../docs/core_catalog/bindings/number.lm2#L2061):**
+  **Call shape [`mp_add_d`](../../docs/core_catalog/bindings/number.lm2#L1859):**
 
   ```lm2
   number\bigint\libtommath\add_d(input_a input_b input_c)
@@ -1685,11 +1685,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_6c2c62ecfa3479fe).
 
-- [`number\bigint\addmod`](../../docs/core_catalog/bindings/number.lm2#L1829)
+- [`number\bigint\addmod`](../../docs/core_catalog/bindings/number.lm2#L1944)
 
   d = a + b (mod c)
 
-  **Call shape [`mp_addmod`](../../docs/core_catalog/bindings/number.lm2#L1829):**
+  **Call shape [`mp_addmod`](../../docs/core_catalog/bindings/number.lm2#L1944):**
 
   ```lm2
   number\bigint\libtommath\addmod(input_a input_b input_c input_d)
@@ -1701,11 +1701,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9255715cc5162f3a).
 
-- [`number\bigint\decr`](../../docs/core_catalog/bindings/number.lm2#L2864)
+- [`number\bigint\decr`](../../docs/core_catalog/bindings/number.lm2#L3054)
 
   Decrement "a" by one like "a--". Changes input!
 
-  **Call shape [`mp_decr`](../../docs/core_catalog/bindings/number.lm2#L2864):**
+  **Call shape [`mp_decr`](../../docs/core_catalog/bindings/number.lm2#L3054):**
 
   ```lm2
   number\bigint\libtommath\decr(input_a)
@@ -1717,11 +1717,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4f3c05bc6a799252).
 
-- [`number\bigint\div`](../../docs/core_catalog/bindings/number.lm2#L1758)
+- [`number\bigint\div`](../../docs/core_catalog/bindings/number.lm2#L2126)
 
   a/b => cb + d == a
 
-  **Call shape [`mp_div`](../../docs/core_catalog/bindings/number.lm2#L1758):**
+  **Call shape [`mp_div`](../../docs/core_catalog/bindings/number.lm2#L2126):**
 
   ```lm2
   number\bigint\libtommath\div(input_a input_b input_c input_d)
@@ -1733,11 +1733,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c19155abc8c40dd9).
 
-- [`number\bigint\div_2`](../../docs/core_catalog/bindings/number.lm2#L2309)
+- [`number\bigint\div_2`](../../docs/core_catalog/bindings/number.lm2#L2253)
 
   b = a/2
 
-  **Call shape [`mp_div_2`](../../docs/core_catalog/bindings/number.lm2#L2309):**
+  **Call shape [`mp_div_2`](../../docs/core_catalog/bindings/number.lm2#L2253):**
 
   ```lm2
   number\bigint\libtommath\div_2(input_a input_b)
@@ -1749,11 +1749,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_64a128886b35665d).
 
-- [`number\bigint\div_2d`](../../docs/core_catalog/bindings/number.lm2#L2172)
+- [`number\bigint\div_2d`](../../docs/core_catalog/bindings/number.lm2#L1816)
 
   c = a / 2**b, implemented as c = a >> b
 
-  **Call shape [`mp_div_2d`](../../docs/core_catalog/bindings/number.lm2#L2172):**
+  **Call shape [`mp_div_2d`](../../docs/core_catalog/bindings/number.lm2#L1816):**
 
   ```lm2
   number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
@@ -1775,11 +1775,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3f7d19478fbf95a1).
 
-- [`number\bigint\div_d`](../../docs/core_catalog/bindings/number.lm2#L2031)
+- [`number\bigint\div_d`](../../docs/core_catalog/bindings/number.lm2#L1892)
 
   a/b => cb + d == a
 
-  **Call shape [`mp_div_d`](../../docs/core_catalog/bindings/number.lm2#L2031):**
+  **Call shape [`mp_div_d`](../../docs/core_catalog/bindings/number.lm2#L1892):**
 
   ```lm2
   number\bigint\libtommath\div_d(input_a input_b input_c input_d)
@@ -1791,11 +1791,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_23b30b0685478908).
 
-- [`number\bigint\incr`](../../docs/core_catalog/bindings/number.lm2#L2870)
+- [`number\bigint\incr`](../../docs/core_catalog/bindings/number.lm2#L3060)
 
   Increment "a" by one like "a++". Changes input!
 
-  **Call shape [`mp_incr`](../../docs/core_catalog/bindings/number.lm2#L2870):**
+  **Call shape [`mp_incr`](../../docs/core_catalog/bindings/number.lm2#L3060):**
 
   ```lm2
   number\bigint\libtommath\incr(input_a)
@@ -1807,11 +1807,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1f7658d910c8c9ee).
 
-- [`number\bigint\mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L202)
+- [`number\bigint\mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L948)
 
   Sets `c` to the absolute value of `a`.
 
-  **Call shape [`mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L202):**
+  **Call shape [`mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L948):**
 
   ```lm2
   number\bigint\imath\mp_int_abs(input_a input_c)
@@ -1823,11 +1823,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_31a805f6f25f2a2e).
 
-- [`number\bigint\mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L97)
+- [`number\bigint\mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L843)
 
   Sets `c` to the sum of `a` and `b`.
 
-  **Call shape [`mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L97):**
+  **Call shape [`mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L843):**
 
   ```lm2
   number\bigint\imath\mp_int_add(input_a input_b input_c)
@@ -1839,11 +1839,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_8c73713c543b2e41).
 
-- [`number\bigint\mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L822)
+- [`number\bigint\mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L165)
 
   Sets `c` to the sum of `a` and `value`.
 
-  **Call shape [`mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L822):**
+  **Call shape [`mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L165):**
 
   ```lm2
   number\bigint\imath\mp_int_add_value(input_a input_value input_c)
@@ -1855,11 +1855,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6c32e66a4cd2e18c).
 
-- [`number\bigint\mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L190)
+- [`number\bigint\mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L936)
 
   Sets `q` and `r` to the quotient and remainder of `a / b`, so that the equation `a == b*q + r` is satisfied and `0 <= |r| < |b|`. Division by powers of 2 is detected and handled efficiently.
 
-  **Call shape [`mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L190):**
+  **Call shape [`mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L936):**
 
   ```lm2
   number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
@@ -1871,11 +1871,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_31417285b56fcab7).
 
-- [`number\bigint\mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L880)
+- [`number\bigint\mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L223)
 
   Sets `q` and `r` to the quotient and remainder of `a / 2^p2`. This is a special case for division by powers of two that is more efficient than using ordinary division. Note that `mp_int_div()` will automatically handle this case, this function is for cases where you have only the exponent.
 
-  **Call shape [`mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L880):**
+  **Call shape [`mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L223):**
 
   ```lm2
   number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
@@ -1887,11 +1887,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_3f3907bcb31b2ee0).
 
-- [`number\bigint\mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L915)
+- [`number\bigint\mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L258)
 
   Sets `q` and `*r` to the quotient and remainder of `a / value`. Division by powers of 2 is detected and handled efficiently. The remainder is pinned to `0 <= *r < b`. Either of `q` or `r` may be NULL.
 
-  **Call shape [`mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L915):**
+  **Call shape [`mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L258):**
 
   ```lm2
   number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
@@ -1903,11 +1903,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_226aaceb3fbbdfe0).
 
-- [`number\bigint\mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L267)
+- [`number\bigint\mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L1013)
 
   Sets `c` to the remainder of `a / m`. It returns `MP_UNDEF` if `m == 0`, or `MP_RANGE` if `m < 0` . Otherwise the remainder is pinned to `0 <= c < m`.
 
-  **Call shape [`mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L267):**
+  **Call shape [`mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L1013):**
 
   ```lm2
   number\bigint\imath\mp_int_mod(input_a input_m input_c)
@@ -1919,11 +1919,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f872e5d5283e216b).
 
-- [`number\bigint\mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L930)
+- [`number\bigint\mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L273)
 
   Sets `*r` to the remainder of `a / value`. The remainder is pinned to `0 <= r < value`.
 
-  **Call shape [`mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L930):**
+  **Call shape [`mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L273):**
 
   ```lm2
   number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
@@ -1935,11 +1935,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_17ed5bf29462926b).
 
-- [`number\bigint\mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L129)
+- [`number\bigint\mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L875)
 
   Sets `c` to the product of `a` and `b`.
 
-  **Call shape [`mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L129):**
+  **Call shape [`mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L875):**
 
   ```lm2
   number\bigint\imath\mp_int_mul(input_a input_b input_c)
@@ -1951,11 +1951,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d66396d4601772dd).
 
-- [`number\bigint\mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L808)
+- [`number\bigint\mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L151)
 
   Sets `c` to the product of `a` and `2^p2`. Requires `p2 >= 0`.
 
-  **Call shape [`mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L808):**
+  **Call shape [`mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L151):**
 
   ```lm2
   number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
@@ -1967,11 +1967,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_e60f0ab22992d195).
 
-- [`number\bigint\mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L830)
+- [`number\bigint\mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L173)
 
   Sets `c` to the product of `a` and `value`.
 
-  **Call shape [`mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L830):**
+  **Call shape [`mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L173):**
 
   ```lm2
   number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
@@ -1983,11 +1983,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_8d09e862e98daecd).
 
-- [`number\bigint\mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L616)
+- [`number\bigint\mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L1412)
 
   Sets the number of digits below which multiplication will use the standard quadratic "schoolbook" multiplication algorithm rather than Karatsuba-Ofman. Requires `ndigits >= sizeof(mp_word)`.
 
-  **Call shape [`mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L616):**
+  **Call shape [`mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L1412):**
 
   ```lm2
   number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
@@ -1999,11 +1999,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b52ac918d1653fb7).
 
-- [`number\bigint\mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L217)
+- [`number\bigint\mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L963)
 
   Sets `c` to the additive inverse (negation) of `a`.
 
-  **Call shape [`mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L217):**
+  **Call shape [`mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L963):**
 
   ```lm2
   number\bigint\imath\mp_int_neg(input_a input_c)
@@ -2015,11 +2015,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_ba2bc2199161c812).
 
-- [`number\bigint\mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L224)
+- [`number\bigint\mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L970)
 
   Sets `c` to the square of `a`.
 
-  **Call shape [`mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L224):**
+  **Call shape [`mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L970):**
 
   ```lm2
   number\bigint\imath\mp_int_sqr(input_a input_c)
@@ -2031,11 +2031,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b82de3fe9268837b).
 
-- [`number\bigint\mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L137)
+- [`number\bigint\mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L883)
 
   Sets `c` to the difference of `a` less `b`.
 
-  **Call shape [`mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L137):**
+  **Call shape [`mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L883):**
 
   ```lm2
   number\bigint\imath\mp_int_sub(input_a input_b input_c)
@@ -2047,11 +2047,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_e6f519e77770ae96).
 
-- [`number\bigint\mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L838)
+- [`number\bigint\mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L181)
 
   Sets `c` to the difference of `a` less `value`.
 
-  **Call shape [`mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L838):**
+  **Call shape [`mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L181):**
 
   ```lm2
   number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
@@ -2063,11 +2063,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d3be7e16a782a2e5).
 
-- [`number\bigint\mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L379)
+- [`number\bigint\mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L1125)
 
   Sets `z` to zero. The allocated storage of `z` is not changed.
 
-  **Call shape [`mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L379):**
+  **Call shape [`mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L1125):**
 
   ```lm2
   number\bigint\imath\mp_int_zero(input_z)
@@ -2079,11 +2079,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b795f89fa70a50ac).
 
-- [`number\bigint\mod`](../../docs/core_catalog/bindings/number.lm2#L1928)
+- [`number\bigint\mod`](../../docs/core_catalog/bindings/number.lm2#L2055)
 
   c = a mod b, 0 <= c < b
 
-  **Call shape [`mp_mod`](../../docs/core_catalog/bindings/number.lm2#L1928):**
+  **Call shape [`mp_mod`](../../docs/core_catalog/bindings/number.lm2#L2055):**
 
   ```lm2
   number\bigint\libtommath\mod(input_a input_b input_c)
@@ -2095,11 +2095,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3eefdf9ddf1279f9).
 
-- [`number\bigint\mod_2d`](../../docs/core_catalog/bindings/number.lm2#L2131)
+- [`number\bigint\mod_2d`](../../docs/core_catalog/bindings/number.lm2#L1775)
 
   c = a mod 2**b
 
-  **Call shape [`mp_mod_2d`](../../docs/core_catalog/bindings/number.lm2#L2131):**
+  **Call shape [`mp_mod_2d`](../../docs/core_catalog/bindings/number.lm2#L1775):**
 
   ```lm2
   number\bigint\libtommath\mod_2d(input_a input_b input_c)
@@ -2111,11 +2111,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9134862c7215b2b2).
 
-- [`number\bigint\mod_d`](../../docs/core_catalog/bindings/number.lm2#L2046)
+- [`number\bigint\mod_d`](../../docs/core_catalog/bindings/number.lm2#L1844)
 
   c = a mod b, 0 <= c < b
 
-  **Call shape [`mp_mod_d`](../../docs/core_catalog/bindings/number.lm2#L2046):**
+  **Call shape [`mp_mod_d`](../../docs/core_catalog/bindings/number.lm2#L1844):**
 
   ```lm2
   number\bigint\libtommath\mod_d(input_a input_b input_c)
@@ -2127,11 +2127,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_244c199681f044b3).
 
-- [`number\bigint\mul`](../../docs/core_catalog/bindings/number.lm2#L1936)
+- [`number\bigint\mul`](../../docs/core_catalog/bindings/number.lm2#L2063)
 
   c = a * b
 
-  **Call shape [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L1936):**
+  **Call shape [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L2063):**
 
   ```lm2
   number\bigint\libtommath\mul(input_a input_b input_c)
@@ -2143,11 +2143,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_36b2e2a232e5145c).
 
-- [`number\bigint\mul_2`](../../docs/core_catalog/bindings/number.lm2#L2316)
+- [`number\bigint\mul_2`](../../docs/core_catalog/bindings/number.lm2#L2260)
 
   b = a*2
 
-  **Call shape [`mp_mul_2`](../../docs/core_catalog/bindings/number.lm2#L2316):**
+  **Call shape [`mp_mul_2`](../../docs/core_catalog/bindings/number.lm2#L2260):**
 
   ```lm2
   number\bigint\libtommath\mul_2(input_a input_b)
@@ -2159,11 +2159,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_486af8a475fa80f7).
 
-- [`number\bigint\mul_2d`](../../docs/core_catalog/bindings/number.lm2#L2139)
+- [`number\bigint\mul_2d`](../../docs/core_catalog/bindings/number.lm2#L1783)
 
   c = a * 2**b, implemented as c = a << b
 
-  **Call shape [`mp_mul_2d`](../../docs/core_catalog/bindings/number.lm2#L2139):**
+  **Call shape [`mp_mul_2d`](../../docs/core_catalog/bindings/number.lm2#L1783):**
 
   ```lm2
   number\bigint\libtommath\mul_2d(input_a input_b input_c)
@@ -2175,11 +2175,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_20dda597d58ddc90).
 
-- [`number\bigint\mul_d`](../../docs/core_catalog/bindings/number.lm2#L2069)
+- [`number\bigint\mul_d`](../../docs/core_catalog/bindings/number.lm2#L1867)
 
   c = a * b
 
-  **Call shape [`mp_mul_d`](../../docs/core_catalog/bindings/number.lm2#L2069):**
+  **Call shape [`mp_mul_d`](../../docs/core_catalog/bindings/number.lm2#L1867):**
 
   ```lm2
   number\bigint\libtommath\mul_d(input_a input_b input_c)
@@ -2191,11 +2191,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e80714d0610555ea).
 
-- [`number\bigint\mulmod`](../../docs/core_catalog/bindings/number.lm2#L1838)
+- [`number\bigint\mulmod`](../../docs/core_catalog/bindings/number.lm2#L1953)
 
   d = a * b (mod c)
 
-  **Call shape [`mp_mulmod`](../../docs/core_catalog/bindings/number.lm2#L1838):**
+  **Call shape [`mp_mulmod`](../../docs/core_catalog/bindings/number.lm2#L1953):**
 
   ```lm2
   number\bigint\libtommath\mulmod(input_a input_b input_c input_d)
@@ -2207,11 +2207,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b3cc9f9592b75f54).
 
-- [`number\bigint\neg`](../../docs/core_catalog/bindings/number.lm2#L2323)
+- [`number\bigint\neg`](../../docs/core_catalog/bindings/number.lm2#L2267)
 
   b = -a
 
-  **Call shape [`mp_neg`](../../docs/core_catalog/bindings/number.lm2#L2323):**
+  **Call shape [`mp_neg`](../../docs/core_catalog/bindings/number.lm2#L2267):**
 
   ```lm2
   number\bigint\libtommath\neg(input_a input_b)
@@ -2223,11 +2223,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_500cb103e5b222ac).
 
-- [`number\bigint\sqr`](../../docs/core_catalog/bindings/number.lm2#L2330)
+- [`number\bigint\sqr`](../../docs/core_catalog/bindings/number.lm2#L2274)
 
   b = a*a
 
-  **Call shape [`mp_sqr`](../../docs/core_catalog/bindings/number.lm2#L2330):**
+  **Call shape [`mp_sqr`](../../docs/core_catalog/bindings/number.lm2#L2274):**
 
   ```lm2
   number\bigint\libtommath\sqr(input_a input_b)
@@ -2239,11 +2239,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_29d19bbe125cfcf4).
 
-- [`number\bigint\sub`](../../docs/core_catalog/bindings/number.lm2#L1960)
+- [`number\bigint\sub`](../../docs/core_catalog/bindings/number.lm2#L2087)
 
   c = a - b
 
-  **Call shape [`mp_sub`](../../docs/core_catalog/bindings/number.lm2#L1960):**
+  **Call shape [`mp_sub`](../../docs/core_catalog/bindings/number.lm2#L2087):**
 
   ```lm2
   number\bigint\libtommath\sub(input_a input_b input_c)
@@ -2255,11 +2255,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_bd98e352b1f932dd).
 
-- [`number\bigint\sub_d`](../../docs/core_catalog/bindings/number.lm2#L2077)
+- [`number\bigint\sub_d`](../../docs/core_catalog/bindings/number.lm2#L1875)
 
   c = a - b
 
-  **Call shape [`mp_sub_d`](../../docs/core_catalog/bindings/number.lm2#L2077):**
+  **Call shape [`mp_sub_d`](../../docs/core_catalog/bindings/number.lm2#L1875):**
 
   ```lm2
   number\bigint\libtommath\sub_d(input_a input_b input_c)
@@ -2271,11 +2271,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_7d7b4366cdb86145).
 
-- [`number\bigint\submod`](../../docs/core_catalog/bindings/number.lm2#L1847)
+- [`number\bigint\submod`](../../docs/core_catalog/bindings/number.lm2#L1962)
 
   d = a - b (mod c)
 
-  **Call shape [`mp_submod`](../../docs/core_catalog/bindings/number.lm2#L1847):**
+  **Call shape [`mp_submod`](../../docs/core_catalog/bindings/number.lm2#L1962):**
 
   ```lm2
   number\bigint\libtommath\submod(input_a input_b input_c input_d)
@@ -2297,11 +2297,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_29a3ec7f5530c3d9).
 
-- [`number\bigint\zero`](../../docs/core_catalog/bindings/number.lm2#L2903)
+- [`number\bigint\zero`](../../docs/core_catalog/bindings/number.lm2#L3093)
 
   set to zero
 
-  **Call shape [`mp_zero`](../../docs/core_catalog/bindings/number.lm2#L2903):**
+  **Call shape [`mp_zero`](../../docs/core_catalog/bindings/number.lm2#L3093):**
 
   ```lm2
   number\bigint\libtommath\zero(input_a)
@@ -2321,11 +2321,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 | `a`, `b` | Input rational numbers; in `_int` forms, the second operand is an integer. |
 | `c`, `r` | Arithmetic destination; `reduce` reduces `r` in place. |
 
-- [`number\bigint\mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L466)
+- [`number\bigint\mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L1222)
 
   Sets `c` to the absolute value of `a`.
 
-  **Call shape [`mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L466):**
+  **Call shape [`mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L1222):**
 
   ```lm2
   number\bigint\imath\mp_rat_abs(input_a input_c)
@@ -2337,11 +2337,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f07f86521bc86108).
 
-- [`number\bigint\mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L430)
+- [`number\bigint\mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L1186)
 
   Sets `c` to the sum of `a` and `b`.
 
-  **Call shape [`mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L430):**
+  **Call shape [`mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L1186):**
 
   ```lm2
   number\bigint\imath\mp_rat_add(input_a input_b input_c)
@@ -2353,11 +2353,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c4eb05351ba24690).
 
-- [`number\bigint\mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L1041)
+- [`number\bigint\mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L436)
 
   Sets `c` to the sum of `a` and integer `b`.
 
-  **Call shape [`mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L1041):**
+  **Call shape [`mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L436):**
 
   ```lm2
   number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
@@ -2369,11 +2369,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b23fb5c0f7f1da01).
 
-- [`number\bigint\mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L438)
+- [`number\bigint\mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L1194)
 
   Sets `c` to the ratio `a / b` if that ratio is defined. It returns `MP_UNDEF` if `b` is zero.
 
-  **Call shape [`mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L438):**
+  **Call shape [`mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L1194):**
 
   ```lm2
   number\bigint\imath\mp_rat_div(input_a input_b input_c)
@@ -2385,11 +2385,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_2b90c0fcb939a8b5).
 
-- [`number\bigint\mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L1049)
+- [`number\bigint\mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L444)
 
   Sets `c` to the ratio `a / b` if that ratio is defined. It returns `MP_UNDEF` if `b` is zero.
 
-  **Call shape [`mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L1049):**
+  **Call shape [`mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L444):**
 
   ```lm2
   number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
@@ -2401,11 +2401,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_7756f6525637e8ac).
 
-- [`number\bigint\mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L446)
+- [`number\bigint\mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L1202)
 
   Sets `c` to the product of `a` and `b`.
 
-  **Call shape [`mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L446):**
+  **Call shape [`mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L1202):**
 
   ```lm2
   number\bigint\imath\mp_rat_mul(input_a input_b input_c)
@@ -2417,11 +2417,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_a803704972e074a1).
 
-- [`number\bigint\mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L1057)
+- [`number\bigint\mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L452)
 
   Sets `c` to the product of `a` and integer `b`.
 
-  **Call shape [`mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L1057):**
+  **Call shape [`mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L452):**
 
   ```lm2
   number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
@@ -2433,11 +2433,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_9105874e25186fd0).
 
-- [`number\bigint\mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L481)
+- [`number\bigint\mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L1237)
 
   Sets `c` to the absolute value of `a`.
 
-  **Call shape [`mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L481):**
+  **Call shape [`mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L1237):**
 
   ```lm2
   number\bigint\imath\mp_rat_neg(input_a input_c)
@@ -2449,11 +2449,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_00a85e93572b2406).
 
-- [`number\bigint\mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L488)
+- [`number\bigint\mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L1244)
 
   Sets `c` to the reciprocal of `a` if the reciprocal is defined. It returns `MP_UNDEF` if `a` is zero.
 
-  **Call shape [`mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L488):**
+  **Call shape [`mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L1244):**
 
   ```lm2
   number\bigint\imath\mp_rat_recip(input_a input_c)
@@ -2465,11 +2465,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_093edffecb5608ac).
 
-- [`number\bigint\mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L454)
+- [`number\bigint\mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L1210)
 
   Sets `c` to the difference of `a` less `b`.
 
-  **Call shape [`mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L454):**
+  **Call shape [`mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L1210):**
 
   ```lm2
   number\bigint\imath\mp_rat_sub(input_a input_b input_c)
@@ -2481,11 +2481,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_9c2acb0d119e956d).
 
-- [`number\bigint\mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L1065)
+- [`number\bigint\mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L460)
 
   Sets `c` to the difference of `a` less integer `b`.
 
-  **Call shape [`mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L1065):**
+  **Call shape [`mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L460):**
 
   ```lm2
   number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
@@ -2497,11 +2497,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_46f5bce4b1b8dd63).
 
-- [`number\bigint\mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L585)
+- [`number\bigint\mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L1341)
 
   Sets `r` to zero. The allocated storage of `r` is not changed.
 
-  **Call shape [`mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L585):**
+  **Call shape [`mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L1341):**
 
   ```lm2
   number\bigint\imath\mp_rat_zero(input_r)
@@ -2521,11 +2521,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 | `a`, `b` | Integer bitwise operands; in shift forms, `b` gives the bit count. |
 | `c`, `z` | Destination; operations without a separate destination modify the supplied number. |
 
-- [`number\bigint\and`](../../docs/core_catalog/bindings/number.lm2#L1896)
+- [`number\bigint\and`](../../docs/core_catalog/bindings/number.lm2#L2023)
 
   two complement and
 
-  **Call shape [`mp_and`](../../docs/core_catalog/bindings/number.lm2#L1896):**
+  **Call shape [`mp_and`](../../docs/core_catalog/bindings/number.lm2#L2023):**
 
   ```lm2
   number\bigint\libtommath\and(input_a input_b input_c)
@@ -2537,11 +2537,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a961e3c61cc8ca81).
 
-- [`number\bigint\cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L1677)
+- [`number\bigint\cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L2911)
 
   Counts the number of lsbs which are zero before the first zero bit
 
-  **Call shape [`mp_cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L1677):**
+  **Call shape [`mp_cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L2911):**
 
   ```lm2
   number\bigint\libtommath\cnt_lsb(input_a)
@@ -2553,11 +2553,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9670897f3a7aa1e7).
 
-- [`number\bigint\complement`](../../docs/core_catalog/bindings/number.lm2#L2295)
+- [`number\bigint\complement`](../../docs/core_catalog/bindings/number.lm2#L2239)
 
   b = ~a (bitwise not, two complement)
 
-  **Call shape [`mp_complement`](../../docs/core_catalog/bindings/number.lm2#L2295):**
+  **Call shape [`mp_complement`](../../docs/core_catalog/bindings/number.lm2#L2239):**
 
   ```lm2
   number\bigint\libtommath\complement(input_a input_b)
@@ -2569,11 +2569,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_43aee53d3bdb5673).
 
-- [`number\bigint\count_bits`](../../docs/core_catalog/bindings/number.lm2#L1683)
+- [`number\bigint\count_bits`](../../docs/core_catalog/bindings/number.lm2#L2917)
 
   ---> radix conversion <---
 
-  **Call shape [`mp_count_bits`](../../docs/core_catalog/bindings/number.lm2#L1683):**
+  **Call shape [`mp_count_bits`](../../docs/core_catalog/bindings/number.lm2#L2917):**
 
   ```lm2
   number\bigint\libtommath\count_bits(input_a)
@@ -2585,11 +2585,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4bbad46bb4a08c8e).
 
-- [`number\bigint\mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L335)
+- [`number\bigint\mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L1081)
 
   Returns the number of significant bits in `z`.
 
-  **Call shape [`mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L335):**
+  **Call shape [`mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L1081):**
 
   ```lm2
   number\bigint\imath\mp_int_count_bits(input_z)
@@ -2601,11 +2601,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_4035b2b0b90684c3).
 
-- [`number\bigint\lshd`](../../docs/core_catalog/bindings/number.lm2#L2766)
+- [`number\bigint\lshd`](../../docs/core_catalog/bindings/number.lm2#L2433)
 
   left shift by "b" digits
 
-  **Call shape [`mp_lshd`](../../docs/core_catalog/bindings/number.lm2#L2766):**
+  **Call shape [`mp_lshd`](../../docs/core_catalog/bindings/number.lm2#L2433):**
 
   ```lm2
   number\bigint\libtommath\lshd(input_a input_b)
@@ -2617,11 +2617,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b09432b6bd8cbebd).
 
-- [`number\bigint\or`](../../docs/core_catalog/bindings/number.lm2#L1944)
+- [`number\bigint\or`](../../docs/core_catalog/bindings/number.lm2#L2071)
 
   two complement or
 
-  **Call shape [`mp_or`](../../docs/core_catalog/bindings/number.lm2#L1944):**
+  **Call shape [`mp_or`](../../docs/core_catalog/bindings/number.lm2#L2071):**
 
   ```lm2
   number\bigint\libtommath\or(input_a input_b input_c)
@@ -2633,11 +2633,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3681e4c001570eff).
 
-- [`number\bigint\rshd`](../../docs/core_catalog/bindings/number.lm2#L2784)
+- [`number\bigint\rshd`](../../docs/core_catalog/bindings/number.lm2#L2451)
 
   right shift by "b" digits
 
-  **Call shape [`mp_rshd`](../../docs/core_catalog/bindings/number.lm2#L2784):**
+  **Call shape [`mp_rshd`](../../docs/core_catalog/bindings/number.lm2#L2451):**
 
   ```lm2
   number\bigint\libtommath\rshd(input_a input_b)
@@ -2679,11 +2679,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_daec448a93946ab0).
 
-- [`number\bigint\xor`](../../docs/core_catalog/bindings/number.lm2#L1968)
+- [`number\bigint\xor`](../../docs/core_catalog/bindings/number.lm2#L2095)
 
   two complement xor
 
-  **Call shape [`mp_xor`](../../docs/core_catalog/bindings/number.lm2#L1968):**
+  **Call shape [`mp_xor`](../../docs/core_catalog/bindings/number.lm2#L2095):**
 
   ```lm2
   number\bigint\libtommath\xor(input_a input_b input_c)
@@ -2700,11 +2700,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
 **Arguments:** `ndigits` — Machine-digit count specifying the default storage capacity for newly created imath numbers.
 
-- [`number\bigint\mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L609)
+- [`number\bigint\mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L1405)
 
   Sets the default number of digits allocated to an `mp_int` constructed by `mp_int_init_size()` with `prec == 0`. Allocations are rounded up to multiples of this value. `MP_DEFAULT_PREC` is the default value. Requires `ndigits > 0`.
 
-  **Call shape [`mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L609):**
+  **Call shape [`mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L1405):**
 
   ```lm2
   number\bigint\imath\mp_int_default_precision(input_ndigits)
@@ -2725,11 +2725,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 | `c`, `ret` | Result destination. |
 | `fast` | Selects the accelerated algorithm in the form accepting this parameter. |
 
-- [`number\bigint\op_2expt`](../../docs/core_catalog/bindings/number.lm2#L2773)
+- [`number\bigint\op_2expt`](../../docs/core_catalog/bindings/number.lm2#L2440)
 
   computes a = 2**b
 
-  **Call shape [`mp_2expt`](../../docs/core_catalog/bindings/number.lm2#L2773):**
+  **Call shape [`mp_2expt`](../../docs/core_catalog/bindings/number.lm2#L2440):**
 
   ```lm2
   number\bigint\libtommath\op_2expt(input_a input_b)
@@ -2757,11 +2757,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_faa180432200c00b).
 
-- [`number\bigint\expt_n`](../../docs/core_catalog/bindings/number.lm2#L2123)
+- [`number\bigint\expt_n`](../../docs/core_catalog/bindings/number.lm2#L1767)
 
   c = a**b
 
-  **Call shape [`mp_expt_n`](../../docs/core_catalog/bindings/number.lm2#L2123):**
+  **Call shape [`mp_expt_n`](../../docs/core_catalog/bindings/number.lm2#L1767):**
 
   ```lm2
   number\bigint\libtommath\expt_n(input_a input_b input_c)
@@ -2781,11 +2781,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e96d4cc438076720).
 
-- [`number\bigint\mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L852)
+- [`number\bigint\mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L195)
 
   Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
 
-  **Call shape [`mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L852):**
+  **Call shape [`mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L195):**
 
   ```lm2
   number\bigint\imath\mp_int_expt(input_a input_b input_c)
@@ -2797,11 +2797,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f662a9524940e68c).
 
-- [`number\bigint\mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L105)
+- [`number\bigint\mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L851)
 
   Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE`) if `b < 0`.
 
-  **Call shape [`mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L105):**
+  **Call shape [`mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L851):**
 
   ```lm2
   number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
@@ -2813,11 +2813,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c1beb035c3b8a404).
 
-- [`number\bigint\mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L1342)
+- [`number\bigint\mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L737)
 
   Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
 
-  **Call shape [`mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L1342):**
+  **Call shape [`mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L737):**
 
   ```lm2
   number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
@@ -2829,11 +2829,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_3797a1aa9e1d36b9).
 
-- [`number\bigint\mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L861)
+- [`number\bigint\mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L204)
 
   Sets `c` to the greatest integer not less than the `b`th root of `a`, using Newton's root-finding algorithm. It returns `MP_UNDEF` if `a < 0` and `b` is even.
 
-  **Call shape [`mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L861):**
+  **Call shape [`mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L204):**
 
   ```lm2
   number\bigint\imath\mp_int_root(input_a input_b input_c)
@@ -2845,11 +2845,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d4756115fe9df6f5).
 
-- [`number\bigint\mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L232)
+- [`number\bigint\mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L978)
 
   Sets `c` to the greatest integer not less than the square root of `a`. This is a special case of `mp_int_root()`.
 
-  **Call shape [`mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L232):**
+  **Call shape [`mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L978):**
 
   ```lm2
   number\bigint\imath\mp_int_sqrt(input_a input_c)
@@ -2861,11 +2861,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_329d8178587c8d73).
 
-- [`number\bigint\log_n`](../../docs/core_catalog/bindings/number.lm2#L2187)
+- [`number\bigint\log_n`](../../docs/core_catalog/bindings/number.lm2#L1721)
 
   Integer logarithm to integer base
 
-  **Call shape [`mp_log_n`](../../docs/core_catalog/bindings/number.lm2#L2187):**
+  **Call shape [`mp_log_n`](../../docs/core_catalog/bindings/number.lm2#L1721):**
 
   ```lm2
   number\bigint\libtommath\log_n(input_a input_base input_c)
@@ -2901,11 +2901,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c0e5e0c8808e062d).
 
-- [`number\bigint\mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L1247)
+- [`number\bigint\mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L642)
 
   Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
 
-  **Call shape [`mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L1247):**
+  **Call shape [`mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L642):**
 
   ```lm2
   number\bigint\imath\mp_rat_expt(input_a input_b input_c)
@@ -2917,11 +2917,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6f728d6bf0d2ed23).
 
-- [`number\bigint\root_n`](../../docs/core_catalog/bindings/number.lm2#L2147)
+- [`number\bigint\root_n`](../../docs/core_catalog/bindings/number.lm2#L1791)
 
   finds one of the b'th root of a, such that |c|**b <= |a|
 
-  **Call shape [`mp_root_n`](../../docs/core_catalog/bindings/number.lm2#L2147):**
+  **Call shape [`mp_root_n`](../../docs/core_catalog/bindings/number.lm2#L1791):**
 
   ```lm2
   number\bigint\libtommath\root_n(input_a input_b input_c)
@@ -2941,11 +2941,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0b572148d32896ad).
 
-- [`number\bigint\sqrt`](../../docs/core_catalog/bindings/number.lm2#L2354)
+- [`number\bigint\sqrt`](../../docs/core_catalog/bindings/number.lm2#L2298)
 
   special sqrt algo
 
-  **Call shape [`mp_sqrt`](../../docs/core_catalog/bindings/number.lm2#L2354):**
+  **Call shape [`mp_sqrt`](../../docs/core_catalog/bindings/number.lm2#L2298):**
 
   ```lm2
   number\bigint\libtommath\sqrt(input_arg input_ret)
@@ -2973,11 +2973,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 | `t`, `size`, `flags` | Primality-test rounds, requested bit width and properties of a generated prime. |
 | `mu`, `rho` | Precomputed Barrett/Montgomery reduction coefficients. |
 
-- [`number\bigint\dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L1615)
+- [`number\bigint\dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L2957)
 
   returns 1 if a is a valid DR modulus
 
-  **Call shape [`mp_dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L1615):**
+  **Call shape [`mp_dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L2957):**
 
   ```lm2
   number\bigint\libtommath\dr_is_modulus(input_a)
@@ -2989,11 +2989,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1fcb3bc6774ec982).
 
-- [`number\bigint\dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2572)
+- [`number\bigint\dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2658)
 
   reduces a modulo n using the Diminished Radix method
 
-  **Call shape [`mp_dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2572):**
+  **Call shape [`mp_dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2658):**
 
   ```lm2
   number\bigint\libtommath\dr_reduce(input_x input_n input_k)
@@ -3005,11 +3005,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9978f7ce57f85710).
 
-- [`number\bigint\dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2263)
+- [`number\bigint\dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2207)
 
   sets the value of "d" required for mp_dr_reduce
 
-  **Call shape [`mp_dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2263):**
+  **Call shape [`mp_dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2207):**
 
   ```lm2
   number\bigint\libtommath\dr_setup(input_a input_d)
@@ -3021,11 +3021,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9ad190ad064b1d0c).
 
-- [`number\bigint\exptmod`](../../docs/core_catalog/bindings/number.lm2#L1813)
+- [`number\bigint\exptmod`](../../docs/core_catalog/bindings/number.lm2#L1928)
 
   Y = G**X (mod P)
 
-  **Call shape [`mp_exptmod`](../../docs/core_catalog/bindings/number.lm2#L1813):**
+  **Call shape [`mp_exptmod`](../../docs/core_catalog/bindings/number.lm2#L1928):**
 
   ```lm2
   number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
@@ -3037,11 +3037,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5d958ebb15a49453).
 
-- [`number\bigint\exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2001)
+- [`number\bigint\exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2145)
 
   produces value such that U1*a + U2*b = U3
 
-  **Call shape [`mp_exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2001):**
+  **Call shape [`mp_exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2145):**
 
   ```lm2
   number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
@@ -3053,11 +3053,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cf3d22fd7e46915b).
 
-- [`number\bigint\gcd`](../../docs/core_catalog/bindings/number.lm2#L1904)
+- [`number\bigint\gcd`](../../docs/core_catalog/bindings/number.lm2#L2031)
 
   c = (a, b)
 
-  **Call shape [`mp_gcd`](../../docs/core_catalog/bindings/number.lm2#L1904):**
+  **Call shape [`mp_gcd`](../../docs/core_catalog/bindings/number.lm2#L2031):**
 
   ```lm2
   number\bigint\libtommath\gcd(input_a input_b input_c)
@@ -3069,11 +3069,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_957948db98088987).
 
-- [`number\bigint\mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L762)
+- [`number\bigint\mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L105)
 
   Reports whether `a` is divisible by `v`.
 
-  **Call shape [`mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L762):**
+  **Call shape [`mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L105):**
 
   ```lm2
   number\bigint\imath\mp_int_divisible_value(input_a input_v)
@@ -3085,11 +3085,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_931e35ff38e82c55).
 
-- [`number\bigint\mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L156)
+- [`number\bigint\mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L902)
 
   Sets `c` to the greatest common divisor of `a` and `b`, and sets `x` and `y` to values satisfying Bezout's identity `gcd(a, b) = ax + by`.
 
-  **Call shape [`mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L156):**
+  **Call shape [`mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L902):**
 
   ```lm2
   number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
@@ -3101,11 +3101,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_0cd46d6c9fb571c6).
 
-- [`number\bigint\mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L173)
+- [`number\bigint\mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L919)
 
   Sets `c` to the value of `a` raised to the `b` power, reduced modulo `m`. It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
 
-  **Call shape [`mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L173):**
+  **Call shape [`mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L919):**
 
   ```lm2
   number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
@@ -3117,11 +3117,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_e364ac30c62b8c42).
 
-- [`number\bigint\mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L1327)
+- [`number\bigint\mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L722)
 
   Sets `c` to the value of `value` raised to the `b` power, modulo `m`. It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
 
-  **Call shape [`mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L1327):**
+  **Call shape [`mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L722):**
 
   ```lm2
   number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
@@ -3133,11 +3133,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b2ba632e27016e7a).
 
-- [`number\bigint\mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L897)
+- [`number\bigint\mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L240)
 
   Sets `c` to the value of `a` raised to the `value` power, modulo `m`. It returns `MP_RANGE` if `value < 0` or `MP_UNDEF` if `m == 0`.
 
-  **Call shape [`mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L897):**
+  **Call shape [`mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L240):**
 
   ```lm2
   number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
@@ -3149,11 +3149,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_1310bc4b8815a33e).
 
-- [`number\bigint\mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L63)
+- [`number\bigint\mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L809)
 
   Sets `c` to the value of `a` raised to the `b` power, reduced modulo `m`, given a precomputed reduction constant `mu` defined for Barrett's modular reduction algorithm.
 
-  **Call shape [`mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L63):**
+  **Call shape [`mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L809):**
 
   ```lm2
   number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
@@ -3165,11 +3165,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_fea09f096e2b1d49).
 
-- [`number\bigint\mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L113)
+- [`number\bigint\mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L859)
 
   Sets `c` to the greatest common divisor of `a` and `b`.
 
-  **Call shape [`mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L113):**
+  **Call shape [`mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L859):**
 
   ```lm2
   number\bigint\imath\mp_int_gcd(input_a input_b input_c)
@@ -3181,11 +3181,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f23ac49ce2bca728).
 
-- [`number\bigint\mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L258)
+- [`number\bigint\mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L1004)
 
   Sets `c` to the multiplicative inverse of `a` modulo `m`, if it exists. The least non-negative representative of the congruence class is computed.
 
-  **Call shape [`mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L258):**
+  **Call shape [`mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L1004):**
 
   ```lm2
   number\bigint\imath\mp_int_invmod(input_a input_m input_c)
@@ -3197,11 +3197,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_bfef9b59978f030f).
 
-- [`number\bigint\mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L121)
+- [`number\bigint\mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L867)
 
   Sets `c` to the least common multiple of `a` and `b`.
 
-  **Call shape [`mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L121):**
+  **Call shape [`mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L867):**
 
   ```lm2
   number\bigint\imath\mp_int_lcm(input_a input_b input_c)
@@ -3213,11 +3213,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_24fc9dc031de6058).
 
-- [`number\bigint\mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L280)
+- [`number\bigint\mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L1026)
 
   Sets `c` to the reduction constant for Barrett reduction by modulus `m`. Requires that `c` and `m` point to distinct locations.
 
-  **Call shape [`mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L280):**
+  **Call shape [`mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L1026):**
 
   ```lm2
   number\bigint\imath\mp_int_redux_const(input_m input_c)
@@ -3229,11 +3229,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_9bfc475f99818b9b).
 
-- [`number\bigint\invmod`](../../docs/core_catalog/bindings/number.lm2#L1912)
+- [`number\bigint\invmod`](../../docs/core_catalog/bindings/number.lm2#L2039)
 
   c = 1/a (mod b)
 
-  **Call shape [`mp_invmod`](../../docs/core_catalog/bindings/number.lm2#L1912):**
+  **Call shape [`mp_invmod`](../../docs/core_catalog/bindings/number.lm2#L2039):**
 
   ```lm2
   number\bigint\libtommath\invmod(input_a input_b input_c)
@@ -3255,11 +3255,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_07e0ef36e514c2ef).
 
-- [`number\bigint\kronecker`](../../docs/core_catalog/bindings/number.lm2#L1796)
+- [`number\bigint\kronecker`](../../docs/core_catalog/bindings/number.lm2#L1977)
 
   computes the Kronecker symbol c = (a | p) (like jacobi() but with {a,p} in Z
 
-  **Call shape [`mp_kronecker`](../../docs/core_catalog/bindings/number.lm2#L1796):**
+  **Call shape [`mp_kronecker`](../../docs/core_catalog/bindings/number.lm2#L1977):**
 
   ```lm2
   number\bigint\libtommath\kronecker(input_a input_p input_c)
@@ -3271,11 +3271,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fad1032de6d70a03).
 
-- [`number\bigint\lcm`](../../docs/core_catalog/bindings/number.lm2#L1920)
+- [`number\bigint\lcm`](../../docs/core_catalog/bindings/number.lm2#L2047)
 
   c = [a, b] or (a*b)/(a, b)
 
-  **Call shape [`mp_lcm`](../../docs/core_catalog/bindings/number.lm2#L1920):**
+  **Call shape [`mp_lcm`](../../docs/core_catalog/bindings/number.lm2#L2047):**
 
   ```lm2
   number\bigint\libtommath\lcm(input_a input_b input_c)
@@ -3287,11 +3287,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fb359c2124716241).
 
-- [`number\bigint\montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2493)
+- [`number\bigint\montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2608)
 
   computes a = B**n mod b without division or multiplication useful for normalizing numbers in a Montgomery system.
 
-  **Call shape [`mp_montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2493):**
+  **Call shape [`mp_montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2608):**
 
   ```lm2
   number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
@@ -3303,11 +3303,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_266cc35cff4714bc).
 
-- [`number\bigint\montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2558)
+- [`number\bigint\montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2644)
 
   computes x/R == x (mod N) via Montgomery Reduction
 
-  **Call shape [`mp_montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2558):**
+  **Call shape [`mp_montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2644):**
 
   ```lm2
   number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
@@ -3319,11 +3319,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b5f6805170af69c2).
 
-- [`number\bigint\montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2275)
+- [`number\bigint\montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2219)
 
   setups the montgomery reduction
 
-  **Call shape [`mp_montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2275):**
+  **Call shape [`mp_montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2219):**
 
   ```lm2
   number\bigint\libtommath\montgomery_setup(input_n input_rho)
@@ -3335,11 +3335,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_049ed31fad62616e).
 
-- [`number\bigint\prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L1773)
+- [`number\bigint\prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L1992)
 
   performs one Fermat test of "a" using base "b". Sets result to 0 if composite or 1 if probable prime
 
-  **Call shape [`mp_prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L1773):**
+  **Call shape [`mp_prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L1992):**
 
   ```lm2
   number\bigint\libtommath\prime_fermat(input_a input_b input_result)
@@ -3351,11 +3351,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c0a71bb2daac7a72).
 
-- [`number\bigint\prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2215)
+- [`number\bigint\prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2159)
 
   performs one Frobenius test of "a" as described by Paul Underwood. Sets result to 0 if composite or 1 if probable prime
 
-  **Call shape [`mp_prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2215):**
+  **Call shape [`mp_prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2159):**
 
   ```lm2
   number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
@@ -3377,11 +3377,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3643562065c28013).
 
-- [`number\bigint\prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L2108)
+- [`number\bigint\prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L1752)
 
   performs t random rounds of Miller-Rabin on "a" additional to bases 2 and 3. Also performs an initial sieve of trial division. Determines if "a" is prime with probability of error no more than (1/4)**t. Both a strong Lucas-Selfridge to complete the BPSW test and a separate Frobenius test are available at compile time. With t<0 a deterministic test is run for primes up to 318665857834031151167461. With t<13 (abs(t)-13) additional tests with sequential small primes are run starting at 43. Is Fips 186.4 compliant if called with t as computed by mp_prime_rabin_miller_trials();
 
-  **Call shape [`mp_prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L2108):**
+  **Call shape [`mp_prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L1752):**
 
   ```lm2
   number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
@@ -3393,11 +3393,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_641289b3554a64c4).
 
-- [`number\bigint\prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L1781)
+- [`number\bigint\prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L2000)
 
   performs one Miller-Rabin test of "a" using base "b". Sets result to 0 if composite or 1 if probable prime
 
-  **Call shape [`mp_prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L1781):**
+  **Call shape [`mp_prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L2000):**
 
   ```lm2
   number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
@@ -3409,11 +3409,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_016e56216d0bc901).
 
-- [`number\bigint\prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2799)
+- [`number\bigint\prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2510)
 
   finds the next prime after the number "a" using "t" trials of Miller-Rabin.
 
-  **Call shape [`mp_prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2799):**
+  **Call shape [`mp_prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2510):**
 
   ```lm2
   number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
@@ -3425,7 +3425,7 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1b4d6b38da939111).
 
-- [`number\bigint\prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1741)
+- [`number\bigint\prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1667)
 
   This gives [for a given bit size] the number of trials required such that Miller-Rabin gives a prob of failure lower than 2^-96
 
@@ -3437,7 +3437,7 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   Source-grounded example from the component help. Expected result: 6. Execution: NOT_RUN.
 
-  **Call shape [`mp_prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1741):**
+  **Call shape [`mp_prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1667):**
 
   ```lm2
   number\bigint\libtommath\prime_rabin_miller_trials(input_size)
@@ -3449,9 +3449,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b86a2b9115a978ef).
 
-- [`number\bigint\prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2815)
+- [`number\bigint\prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2526)
 
-  **Call shape [`mp_prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2815):**
+  **Call shape [`mp_prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2526):**
 
   ```lm2
   number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
@@ -3473,11 +3473,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0363f1f66d54e477).
 
-- [`number\bigint\prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2227)
+- [`number\bigint\prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2171)
 
   performs one strong Lucas-Selfridge test of "a". Sets result to 0 if composite or 1 if probable prime
 
-  **Call shape [`mp_prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2227):**
+  **Call shape [`mp_prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2171):**
 
   ```lm2
   number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
@@ -3489,11 +3489,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_97f5ed29ae1080d9).
 
-- [`number\bigint\reduce`](../../docs/core_catalog/bindings/number.lm2#L2529)
+- [`number\bigint\reduce`](../../docs/core_catalog/bindings/number.lm2#L2687)
 
   Barrett Reduction, computes a (mod b) with a precomputed value c
 
-  **Call shape [`mp_reduce`](../../docs/core_catalog/bindings/number.lm2#L2529):**
+  **Call shape [`mp_reduce`](../../docs/core_catalog/bindings/number.lm2#L2687):**
 
   ```lm2
   number\bigint\libtommath\reduce(input_x input_m input_mu)
@@ -3505,11 +3505,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5e685ac402914bfd).
 
-- [`number\bigint\reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2544)
+- [`number\bigint\reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2630)
 
   reduces a modulo b where b is of the form 2**p - k [0 <= a]
 
-  **Call shape [`mp_reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2544):**
+  **Call shape [`mp_reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2630):**
 
   ```lm2
   number\bigint\libtommath\reduce_2k(input_a input_n input_d)
@@ -3521,11 +3521,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d8f07865e7540aba).
 
-- [`number\bigint\reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2515)
+- [`number\bigint\reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2673)
 
   reduces a modulo b where b is of the form 2**p - k [0 <= a]
 
-  **Call shape [`mp_reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2515):**
+  **Call shape [`mp_reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2673):**
 
   ```lm2
   number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
@@ -3537,11 +3537,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a7c481b0834a2316).
 
-- [`number\bigint\reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2252)
+- [`number\bigint\reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2196)
 
   determines k value for 2k reduction
 
-  **Call shape [`mp_reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2252):**
+  **Call shape [`mp_reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2196):**
 
   ```lm2
   number\bigint\libtommath\reduce_2k_setup(input_a input_d)
@@ -3553,11 +3553,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_6feb6fffda545ecc).
 
-- [`number\bigint\reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2342)
+- [`number\bigint\reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2286)
 
   determines k value for 2k reduction
 
-  **Call shape [`mp_reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2342):**
+  **Call shape [`mp_reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2286):**
 
   ```lm2
   number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
@@ -3569,11 +3569,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2870094ed61a8b14).
 
-- [`number\bigint\reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L1632)
+- [`number\bigint\reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L2974)
 
   returns true if a can be reduced with mp_reduce_2k
 
-  **Call shape [`mp_reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L1632):**
+  **Call shape [`mp_reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L2974):**
 
   ```lm2
   number\bigint\libtommath\reduce_is_2k(input_a)
@@ -3585,11 +3585,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f6114f046903487d).
 
-- [`number\bigint\reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L1638)
+- [`number\bigint\reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2980)
 
   returns true if a can be reduced with mp_reduce_2k_l
 
-  **Call shape [`mp_reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L1638):**
+  **Call shape [`mp_reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2980):**
 
   ```lm2
   number\bigint\libtommath\reduce_is_2k_l(input_a)
@@ -3601,11 +3601,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_ddf698368aa81c27).
 
-- [`number\bigint\reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2500)
+- [`number\bigint\reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2615)
 
   used to setup the Barrett reduction for a given modulus b
 
-  **Call shape [`mp_reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2500):**
+  **Call shape [`mp_reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2615):**
 
   ```lm2
   number\bigint\libtommath\reduce_setup(input_a input_b)
@@ -3617,11 +3617,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cb1c0ff43043e897).
 
-- [`number\bigint\sqrmod`](../../docs/core_catalog/bindings/number.lm2#L1952)
+- [`number\bigint\sqrmod`](../../docs/core_catalog/bindings/number.lm2#L2079)
 
   c = a * a (mod b)
 
-  **Call shape [`mp_sqrmod`](../../docs/core_catalog/bindings/number.lm2#L1952):**
+  **Call shape [`mp_sqrmod`](../../docs/core_catalog/bindings/number.lm2#L2079):**
 
   ```lm2
   number\bigint\libtommath\sqrmod(input_a input_b input_c)
@@ -3633,11 +3633,11 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0f563d79693cd2c7).
 
-- [`number\bigint\sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L1982)
+- [`number\bigint\sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L2109)
 
   special sqrt (mod prime)
 
-  **Call shape [`mp_sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L1982):**
+  **Call shape [`mp_sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L2109):**
 
   ```lm2
   number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
@@ -3671,7 +3671,7 @@ C99Help_base_libtommath\Examples\usage\run()
 
 The check expects the native result: `6`.
 
-[LMX example](../../docs/core_catalog/bindings/base_libtommath.help.lm2#L45) · [LMX test](../../docs/core_catalog/bindings/base_libtommath.help.lm2#L57)
+[LMX example](../../docs/core_catalog/bindings/base_libtommath.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/base_libtommath.help.lm2#L58)
 
 Test execution status: `NOT_RUN`.
 
@@ -3680,11 +3680,11 @@ Test execution status: `NOT_RUN`.
 
 **Arguments:** `r` — Rational number reduced in place to canonical form.
 
-- [`number\bigint\mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L543)
+- [`number\bigint\mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L1299)
 
   Reduces `r` in-place to lowest terms and canonical form.
 
-  **Call shape [`mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L543):**
+  **Call shape [`mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L1299):**
 
   ```lm2
   number\bigint\imath\mp_rat_reduce(input_r)
@@ -3704,11 +3704,11 @@ Test execution status: `NOT_RUN`.
 | `a`, `digits` | Random-integer destination and result size in machine digits. |
 | `r`, `source` | Random-data source object/function selected by the particular form. |
 
-- [`number\bigint\rand`](../../docs/core_catalog/bindings/number.lm2#L2735)
+- [`number\bigint\rand`](../../docs/core_catalog/bindings/number.lm2#L2402)
 
   makes a pseudo-random mp_int of a given size
 
-  **Call shape [`mp_rand`](../../docs/core_catalog/bindings/number.lm2#L2735):**
+  **Call shape [`mp_rand`](../../docs/core_catalog/bindings/number.lm2#L2402):**
 
   ```lm2
   number\bigint\libtommath\rand(input_a input_digits)
@@ -3730,11 +3730,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5b82b6295ee2ce15).
 
-- [`number\bigint\rand_source`](../../docs/core_catalog/bindings/number.lm2#L1565)
+- [`number\bigint\rand_source`](../../docs/core_catalog/bindings/number.lm2#L2880)
 
   use custom random data source instead of source provided the platform
 
-  **Call shape [`mp_rand_source`](../../docs/core_catalog/bindings/number.lm2#L1565):**
+  **Call shape [`mp_rand_source`](../../docs/core_catalog/bindings/number.lm2#L2880):**
 
   ```lm2
   number\bigint\libtommath\rand_source(input_source)
@@ -3760,9 +3760,9 @@ Test execution status: `NOT_RUN`.
 | `size`, `prec` | Reserved capacity in machine digits, not decimal places. |
 | `value`, `uvalue` | Initial signed or unsigned small integer. |
 
-- [`number\bigint\MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L30)
+- [`number\bigint\MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L776)
 
-  **Call shape [`MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L30):**
+  **Call shape [`MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L776):**
 
   ```lm2
   number\bigint\imath\MP_ALLOC(input_Z)
@@ -3774,9 +3774,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_ceb94e7caef29233).
 
-- [`number\bigint\MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L44)
+- [`number\bigint\MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L790)
 
-  **Call shape [`MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L44):**
+  **Call shape [`MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L790):**
 
   ```lm2
   number\bigint\imath\MP_DIGITS(input_Z)
@@ -3788,9 +3788,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_cf43fab1583f7689).
 
-- [`number\bigint\MP_USED`](../../docs/core_catalog/bindings/number.lm2#L35)
+- [`number\bigint\MP_USED`](../../docs/core_catalog/bindings/number.lm2#L781)
 
-  **Call shape [`MP_USED`](../../docs/core_catalog/bindings/number.lm2#L35):**
+  **Call shape [`MP_USED`](../../docs/core_catalog/bindings/number.lm2#L781):**
 
   ```lm2
   number\bigint\imath\MP_USED(input_Z)
@@ -3802,11 +3802,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_8259ec6d432ff155).
 
-- [`number\bigint\clear`](../../docs/core_catalog/bindings/number.lm2#L2897)
+- [`number\bigint\clear`](../../docs/core_catalog/bindings/number.lm2#L3087)
 
   free a bignum
 
-  **Call shape [`mp_clear`](../../docs/core_catalog/bindings/number.lm2#L2897):**
+  **Call shape [`mp_clear`](../../docs/core_catalog/bindings/number.lm2#L3087):**
 
   ```lm2
   number\bigint\libtommath\clear(input_a)
@@ -3828,11 +3828,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b740e224d8a03aea).
 
-- [`number\bigint\copy`](../../docs/core_catalog/bindings/number.lm2#L2302)
+- [`number\bigint\copy`](../../docs/core_catalog/bindings/number.lm2#L2246)
 
   copy, b = a
 
-  **Call shape [`mp_copy`](../../docs/core_catalog/bindings/number.lm2#L2302):**
+  **Call shape [`mp_copy`](../../docs/core_catalog/bindings/number.lm2#L2246):**
 
   ```lm2
   number\bigint\libtommath\copy(input_a input_b)
@@ -3844,11 +3844,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f505c364daa01929).
 
-- [`number\bigint\exch`](../../docs/core_catalog/bindings/number.lm2#L2914)
+- [`number\bigint\exch`](../../docs/core_catalog/bindings/number.lm2#L3104)
 
   exchange two ints
 
-  **Call shape [`mp_exch`](../../docs/core_catalog/bindings/number.lm2#L2914):**
+  **Call shape [`mp_exch`](../../docs/core_catalog/bindings/number.lm2#L3104):**
 
   ```lm2
   number\bigint\libtommath\exch(input_a input_b)
@@ -3860,11 +3860,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_91fa7c0c1f9a25a4).
 
-- [`number\bigint\grow`](../../docs/core_catalog/bindings/number.lm2#L2747)
+- [`number\bigint\grow`](../../docs/core_catalog/bindings/number.lm2#L2414)
 
   grow an int to a given size
 
-  **Call shape [`mp_grow`](../../docs/core_catalog/bindings/number.lm2#L2747):**
+  **Call shape [`mp_grow`](../../docs/core_catalog/bindings/number.lm2#L2414):**
 
   ```lm2
   number\bigint\libtommath\grow(input_a input_size)
@@ -3876,11 +3876,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_07adb676375e08b3).
 
-- [`number\bigint\init`](../../docs/core_catalog/bindings/number.lm2#L2876)
+- [`number\bigint\init`](../../docs/core_catalog/bindings/number.lm2#L3066)
 
   init a bignum
 
-  **Call shape [`mp_init`](../../docs/core_catalog/bindings/number.lm2#L2876):**
+  **Call shape [`mp_init`](../../docs/core_catalog/bindings/number.lm2#L3066):**
 
   ```lm2
   number\bigint\libtommath\init(input_a)
@@ -3892,11 +3892,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cb2a6d9bbfc3fddf).
 
-- [`number\bigint\init_copy`](../../docs/core_catalog/bindings/number.lm2#L2485)
+- [`number\bigint\init_copy`](../../docs/core_catalog/bindings/number.lm2#L2600)
 
   inits and copies, a = b
 
-  **Call shape [`mp_init_copy`](../../docs/core_catalog/bindings/number.lm2#L2485):**
+  **Call shape [`mp_init_copy`](../../docs/core_catalog/bindings/number.lm2#L2600):**
 
   ```lm2
   number\bigint\libtommath\init_copy(input_a input_b)
@@ -3908,9 +3908,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_53d36f2f4c60e9fb).
 
-- [`number\bigint\init_i32`](../../docs/core_catalog/bindings/number.lm2#L2425)
+- [`number\bigint\init_i32`](../../docs/core_catalog/bindings/number.lm2#L2463)
 
-  **Call shape [`mp_init_i32`](../../docs/core_catalog/bindings/number.lm2#L2425):**
+  **Call shape [`mp_init_i32`](../../docs/core_catalog/bindings/number.lm2#L2463):**
 
   ```lm2
   number\bigint\libtommath\init_i32(input_a input_b)
@@ -3922,9 +3922,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_8a5a7cf8d76bf5f0).
 
-- [`number\bigint\init_i64`](../../docs/core_catalog/bindings/number.lm2#L2447)
+- [`number\bigint\init_i64`](../../docs/core_catalog/bindings/number.lm2#L2485)
 
-  **Call shape [`mp_init_i64`](../../docs/core_catalog/bindings/number.lm2#L2447):**
+  **Call shape [`mp_init_i64`](../../docs/core_catalog/bindings/number.lm2#L2485):**
 
   ```lm2
   number\bigint\libtommath\init_i64(input_a input_b)
@@ -3936,9 +3936,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_91a9cbdd4e4e1854).
 
-- [`number\bigint\init_l`](../../docs/core_catalog/bindings/number.lm2#L2630)
+- [`number\bigint\init_l`](../../docs/core_catalog/bindings/number.lm2#L2553)
 
-  **Call shape [`mp_init_l`](../../docs/core_catalog/bindings/number.lm2#L2630):**
+  **Call shape [`mp_init_l`](../../docs/core_catalog/bindings/number.lm2#L2553):**
 
   ```lm2
   number\bigint\libtommath\init_l(input_a input_b)
@@ -3968,11 +3968,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d55bf0188cd67d83).
 
-- [`number\bigint\init_set`](../../docs/core_catalog/bindings/number.lm2#L2653)
+- [`number\bigint\init_set`](../../docs/core_catalog/bindings/number.lm2#L2576)
 
   initialize and set a digit
 
-  **Call shape [`mp_init_set`](../../docs/core_catalog/bindings/number.lm2#L2653):**
+  **Call shape [`mp_init_set`](../../docs/core_catalog/bindings/number.lm2#L2576):**
 
   ```lm2
   number\bigint\libtommath\init_set(input_a input_b)
@@ -3992,11 +3992,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_31a7332a96b2a366).
 
-- [`number\bigint\init_size`](../../docs/core_catalog/bindings/number.lm2#L2754)
+- [`number\bigint\init_size`](../../docs/core_catalog/bindings/number.lm2#L2421)
 
   init to a given number of digits
 
-  **Call shape [`mp_init_size`](../../docs/core_catalog/bindings/number.lm2#L2754):**
+  **Call shape [`mp_init_size`](../../docs/core_catalog/bindings/number.lm2#L2421):**
 
   ```lm2
   number\bigint\libtommath\init_size(input_a input_size)
@@ -4008,9 +4008,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e5ca473c67c58de4).
 
-- [`number\bigint\init_u32`](../../docs/core_catalog/bindings/number.lm2#L2676)
+- [`number\bigint\init_u32`](../../docs/core_catalog/bindings/number.lm2#L2722)
 
-  **Call shape [`mp_init_u32`](../../docs/core_catalog/bindings/number.lm2#L2676):**
+  **Call shape [`mp_init_u32`](../../docs/core_catalog/bindings/number.lm2#L2722):**
 
   ```lm2
   number\bigint\libtommath\init_u32(input_a input_b)
@@ -4022,9 +4022,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f47b19ba33c66943).
 
-- [`number\bigint\init_u64`](../../docs/core_catalog/bindings/number.lm2#L2699)
+- [`number\bigint\init_u64`](../../docs/core_catalog/bindings/number.lm2#L2745)
 
-  **Call shape [`mp_init_u64`](../../docs/core_catalog/bindings/number.lm2#L2699):**
+  **Call shape [`mp_init_u64`](../../docs/core_catalog/bindings/number.lm2#L2745):**
 
   ```lm2
   number\bigint\libtommath\init_u64(input_a input_b)
@@ -4036,9 +4036,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_63dfcf291fca99f5).
 
-- [`number\bigint\init_ul`](../../docs/core_catalog/bindings/number.lm2#L2607)
+- [`number\bigint\init_ul`](../../docs/core_catalog/bindings/number.lm2#L2768)
 
-  **Call shape [`mp_init_ul`](../../docs/core_catalog/bindings/number.lm2#L2607):**
+  **Call shape [`mp_init_ul`](../../docs/core_catalog/bindings/number.lm2#L2768):**
 
   ```lm2
   number\bigint\libtommath\init_ul(input_a input_b)
@@ -4058,11 +4058,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c355d766de326d31).
 
-- [`number\bigint\mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1353)
+- [`number\bigint\mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1443)
 
   Allocates a fresh zero-valued `mpz_t` on the heap, returning NULL in case of error. The only possible error is out-of-memory.
 
-  **Call shape [`mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1353):**
+  **Call shape [`mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1443):**
 
   ```lm2
   number\bigint\imath\mp_int_alloc()
@@ -4074,11 +4074,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_5d2ffadd6783e2b3).
 
-- [`number\bigint\mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L366)
+- [`number\bigint\mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L1112)
 
   Releases the storage used by `z`.
 
-  **Call shape [`mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L366):**
+  **Call shape [`mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L1112):**
 
   ```lm2
   number\bigint\imath\mp_int_clear(input_z)
@@ -4090,11 +4090,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f6555e5f00705415).
 
-- [`number\bigint\mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L210)
+- [`number\bigint\mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L956)
 
   Replaces the value of `c` with a copy of the value of `a`. No new memory is allocated unless `a` has more significant digits than `c` has allocated.
 
-  **Call shape [`mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L210):**
+  **Call shape [`mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L956):**
 
   ```lm2
   number\bigint\imath\mp_int_copy(input_a input_c)
@@ -4106,11 +4106,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d243b2a5a275e3e0).
 
-- [`number\bigint\mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L373)
+- [`number\bigint\mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L1119)
 
   Releases the storage used by `z` and also `z` itself. This should only be used for `z` allocated by `mp_int_alloc()`.
 
-  **Call shape [`mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L373):**
+  **Call shape [`mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L1119):**
 
   ```lm2
   number\bigint\imath\mp_int_free(input_z)
@@ -4122,11 +4122,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_1c6d156e5ad62687).
 
-- [`number\bigint\mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L319)
+- [`number\bigint\mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L1065)
 
   Initializes `z` with 1-digit precision and sets it to zero. This function cannot fail unless `z == NULL`.
 
-  **Call shape [`mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L319):**
+  **Call shape [`mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L1065):**
 
   ```lm2
   number\bigint\imath\mp_int_init(input_z)
@@ -4138,11 +4138,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_9cd02ab70e1ad721).
 
-- [`number\bigint\mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L293)
+- [`number\bigint\mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1039)
 
   Initializes `z` to be a copy of an already-initialized value in `old`. The new copy does not share storage with the original.
 
-  **Call shape [`mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L293):**
+  **Call shape [`mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1039):**
 
   ```lm2
   number\bigint\imath\mp_int_init_copy(input_z input_old)
@@ -4154,11 +4154,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_70ec603aec211b81).
 
-- [`number\bigint\mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L682)
+- [`number\bigint\mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L25)
 
   Initializes `z` with at least `prec` digits of storage, and sets it to zero. If `prec` is zero, the default precision is used. In either case the size is rounded up to the nearest multiple of the word size.
 
-  **Call shape [`mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L682):**
+  **Call shape [`mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L25):**
 
   ```lm2
   number\bigint\imath\mp_int_init_size(input_z input_prec)
@@ -4170,11 +4170,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_59bd4bcdd34f3bda).
 
-- [`number\bigint\mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L955)
+- [`number\bigint\mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L298)
 
   Initializes `z` to the specified unsigned `value` at default precision.
 
-  **Call shape [`mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L955):**
+  **Call shape [`mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L298):**
 
   ```lm2
   number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
@@ -4186,11 +4186,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_5508fc498619a890).
 
-- [`number\bigint\mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L774)
+- [`number\bigint\mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L117)
 
   Initializes `z` to the specified signed `value` at default precision.
 
-  **Call shape [`mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L774):**
+  **Call shape [`mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L117):**
 
   ```lm2
   number\bigint\imath\mp_int_init_value(input_z input_value)
@@ -4202,11 +4202,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b56e9ea04452b660).
 
-- [`number\bigint\mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L243)
+- [`number\bigint\mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L989)
 
   Swaps the values and storage between `a` and `c`.
 
-  **Call shape [`mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L243):**
+  **Call shape [`mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L989):**
 
   ```lm2
   number\bigint\imath\mp_int_swap(input_a input_c)
@@ -4218,11 +4218,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_eb88df08dc4c6244).
 
-- [`number\bigint\radix_size`](../../docs/core_catalog/bindings/number.lm2#L2201)
+- [`number\bigint\radix_size`](../../docs/core_catalog/bindings/number.lm2#L1735)
 
   returns size of ASCII representation
 
-  **Call shape [`mp_radix_size`](../../docs/core_catalog/bindings/number.lm2#L2201):**
+  **Call shape [`mp_radix_size`](../../docs/core_catalog/bindings/number.lm2#L1735):**
 
   ```lm2
   number\bigint\libtommath\radix_size(input_a input_radix input_size)
@@ -4234,11 +4234,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_ec510dbc03221436).
 
-- [`number\bigint\sbin_size`](../../docs/core_catalog/bindings/number.lm2#L1693)
+- [`number\bigint\sbin_size`](../../docs/core_catalog/bindings/number.lm2#L2990)
 
   get the size for an signed equivalent
 
-  **Call shape [`mp_sbin_size`](../../docs/core_catalog/bindings/number.lm2#L1693):**
+  **Call shape [`mp_sbin_size`](../../docs/core_catalog/bindings/number.lm2#L2990):**
 
   ```lm2
   number\bigint\libtommath\sbin_size(input_a)
@@ -4250,11 +4250,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_64f7b3ffed7be063).
 
-- [`number\bigint\shrink`](../../docs/core_catalog/bindings/number.lm2#L2882)
+- [`number\bigint\shrink`](../../docs/core_catalog/bindings/number.lm2#L3072)
 
   shrink ram required for a bignum
 
-  **Call shape [`mp_shrink`](../../docs/core_catalog/bindings/number.lm2#L2882):**
+  **Call shape [`mp_shrink`](../../docs/core_catalog/bindings/number.lm2#L3072):**
 
   ```lm2
   number\bigint\libtommath\shrink(input_a)
@@ -4266,11 +4266,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f818a2efc282cd70).
 
-- [`number\bigint\ubin_size`](../../docs/core_catalog/bindings/number.lm2#L1699)
+- [`number\bigint\ubin_size`](../../docs/core_catalog/bindings/number.lm2#L2996)
 
   get the size for an unsigned equivalent
 
-  **Call shape [`mp_ubin_size`](../../docs/core_catalog/bindings/number.lm2#L1699):**
+  **Call shape [`mp_ubin_size`](../../docs/core_catalog/bindings/number.lm2#L2996):**
 
   ```lm2
   number\bigint\libtommath\ubin_size(input_a)
@@ -4298,11 +4298,11 @@ Test execution status: `NOT_RUN`.
 | `r`, `a`, `c`, `old` | Rational number for memory management, copy source or two objects being swapped. |
 | `n_prec`, `d_prec` | Reserved machine-digit counts for numerator and denominator. |
 
-- [`number\bigint\mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1363)
+- [`number\bigint\mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1453)
 
   Allocates a fresh zero-valued `mpq_t` on the heap, returning NULL in case of error. The only possible error is out-of-memory.
 
-  **Call shape [`mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1363):**
+  **Call shape [`mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1453):**
 
   ```lm2
   number\bigint\imath\mp_rat_alloc()
@@ -4314,11 +4314,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6f86228b28f84d07).
 
-- [`number\bigint\mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L572)
+- [`number\bigint\mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L1328)
 
   Releases the storage used by `r`.
 
-  **Call shape [`mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L572):**
+  **Call shape [`mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L1328):**
 
   ```lm2
   number\bigint\imath\mp_rat_clear(input_r)
@@ -4330,11 +4330,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_30bff19178cfebf1).
 
-- [`number\bigint\mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L474)
+- [`number\bigint\mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L1230)
 
   Sets `c` to a copy of the value of `a`. No new memory is allocated unless a term of `a` has more significant digits than the corresponding term of `c` has allocated.
 
-  **Call shape [`mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L474):**
+  **Call shape [`mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L1230):**
 
   ```lm2
   number\bigint\imath\mp_rat_copy(input_a input_c)
@@ -4346,11 +4346,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_7a4fc3b0b31d2e1c).
 
-- [`number\bigint\mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L579)
+- [`number\bigint\mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L1335)
 
   Releases the storage used by `r` and also `r` itself. This should only be used for `r` allocated by `mp_rat_alloc()`.
 
-  **Call shape [`mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L579):**
+  **Call shape [`mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L1335):**
 
   ```lm2
   number\bigint\imath\mp_rat_free(input_r)
@@ -4362,11 +4362,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_3b6f7a46509d55ae).
 
-- [`number\bigint\mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L537)
+- [`number\bigint\mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L1293)
 
   Initializes `r` with 1-digit precision and sets it to zero. This function cannot fail unless `r` is NULL.
 
-  **Call shape [`mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L537):**
+  **Call shape [`mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L1293):**
 
   ```lm2
   number\bigint\imath\mp_rat_init(input_r)
@@ -4378,11 +4378,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_207f48dc405c5b5b).
 
-- [`number\bigint\mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L501)
+- [`number\bigint\mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1257)
 
   Initializes `r` to be a copy of an already-initialized value in `old`. The new copy does not share storage with the original.
 
-  **Call shape [`mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L501):**
+  **Call shape [`mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1257):**
 
   ```lm2
   number\bigint\imath\mp_rat_init_copy(input_r input_old)
@@ -4394,11 +4394,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b8a62edcae53a666).
 
-- [`number\bigint\mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L1175)
+- [`number\bigint\mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L570)
 
   Initializes `r` with at least `n_prec` digits of storage for the numerator and `d_prec` digits of storage for the denominator, and value zero.
 
-  **Call shape [`mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L1175):**
+  **Call shape [`mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L570):**
 
   ```lm2
   number\bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)

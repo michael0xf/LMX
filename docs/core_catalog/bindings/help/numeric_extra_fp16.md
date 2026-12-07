@@ -15,6 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 |---|---|---|
 | `f` | `float` | — |
 
+**LMX result type:** `uint16_t`.
+
 ```c
 static inline uint16_t fp16_alt_from_fp32_value ( float f )
 ```
@@ -26,7 +28,7 @@ Convert a 32-bit floating-point number in IEEE single-precision format to a 16-b
 note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
 floating-point operations and bitcasts between integer and floating-point variables.
 
-**Call shape [`fp16_alt_from_fp32_value`](../number.lm2#L11629):**
+**Call shape [`fp16_alt_from_fp32_value`](../number.lm2#L12780):**
 
 ```lm2
 number\float\fp16\fp16_alt_from_fp32_value(input_f)
@@ -44,7 +46,9 @@ Source: [fp16.h:487](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.uint16_t` | — |
+| `h` | `uint16_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 static inline uint32_t fp16_alt_to_fp32_bits ( uint16_t h )
@@ -56,7 +60,7 @@ Convert a 16-bit floating-point number in ARM alternative half-precision format,
 
 note: The implementation doesn't use any floating-point operations.
 
-**Call shape [`fp16_alt_to_fp32_bits`](../number.lm2#L11592):**
+**Call shape [`fp16_alt_to_fp32_bits`](../number.lm2#L12846):**
 
 ```lm2
 number\float\fp16\fp16_alt_to_fp32_bits(input_h)
@@ -74,7 +78,9 @@ Source: [fp16.h:313](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.uint16_t` | — |
+| `h` | `uint16_t` | — |
+
+**LMX result type:** `float`.
 
 ```c
 static inline float fp16_alt_to_fp32_value ( uint16_t h )
@@ -87,7 +93,7 @@ Convert a 16-bit floating-point number in ARM alternative half-precision format,
 note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
 floating-point operations and bitcasts between integer and floating-point variables.
 
-**Call shape [`fp16_alt_to_fp32_value`](../number.lm2#L11610):**
+**Call shape [`fp16_alt_to_fp32_value`](../number.lm2#L12828):**
 
 ```lm2
 number\float\fp16\fp16_alt_to_fp32_value(input_h)
@@ -107,6 +113,8 @@ Source: [fp16.h:385](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 |---|---|---|
 | `f` | `float` | — |
 
+**LMX result type:** `uint16_t`.
+
 ```c
 static inline uint16_t fp16_ieee_from_fp32_value ( float f )
 ```
@@ -118,7 +126,7 @@ Convert a 32-bit floating-point number in IEEE single-precision format to a 16-b
 note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
 floating-point operations and bitcasts between integer and floating-point variables.
 
-**Call shape [`fp16_ieee_from_fp32_value`](../number.lm2#L11636):**
+**Call shape [`fp16_ieee_from_fp32_value`](../number.lm2#L12787):**
 
 ```lm2
 number\float\fp16\fp16_ieee_from_fp32_value(input_f)
@@ -136,7 +144,9 @@ Source: [fp16.h:249](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.uint16_t` | — |
+| `h` | `uint16_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 static inline uint32_t fp16_ieee_to_fp32_bits ( uint16_t h )
@@ -148,7 +158,7 @@ Convert a 16-bit floating-point number in IEEE half-precision format, in bit rep
 
 note: The implementation doesn't use any floating-point operations.
 
-**Call shape [`fp16_ieee_to_fp32_bits`](../number.lm2#L11599):**
+**Call shape [`fp16_ieee_to_fp32_bits`](../number.lm2#L12853):**
 
 ```lm2
 number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
@@ -166,7 +176,9 @@ Source: [fp16.h:27](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.uint16_t` | — |
+| `h` | `uint16_t` | — |
+
+**LMX result type:** `float`.
 
 ```c
 static inline float fp16_ieee_to_fp32_value ( uint16_t h )
@@ -179,7 +191,7 @@ Convert a 16-bit floating-point number in IEEE half-precision format, in bit rep
 note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
 floating-point operations and bitcasts between integer and floating-point variables.
 
-**Call shape [`fp16_ieee_to_fp32_value`](../number.lm2#L11617):**
+**Call shape [`fp16_ieee_to_fp32_value`](../number.lm2#L12835):**
 
 ```lm2
 number\float\fp16\fp16_ieee_to_fp32_value(input_h)
@@ -199,13 +211,15 @@ Source: [fp16.h:108](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 |---|---|---|
 | `value` | `float` | — |
 
+**LMX result type:** `uint16_t`.
+
 ```c
 uint16_t lmx_fp16_alt_from_float ( float value )
 ```
 
 **Native result:** `uint16_t`.
 
-**Call shape [`lmx_fp16_alt_from_float`](../number.lm2#L11645):**
+**Call shape [`lmx_fp16_alt_from_float`](../number.lm2#L12796):**
 
 ```lm2
 number\float\fp16\lmx_fp16_alt_from_float(input_value)
@@ -225,7 +239,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoded` | `c.uint16_t` | — |
+| `encoded` | `uint16_t` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float lmx_fp16_alt_to_float ( uint16_t encoded )
@@ -233,7 +249,7 @@ float lmx_fp16_alt_to_float ( uint16_t encoded )
 
 **Native result:** `float`.
 
-**Call shape [`lmx_fp16_alt_to_float`](../number.lm2#L11575):**
+**Call shape [`lmx_fp16_alt_to_float`](../number.lm2#L12811):**
 
 ```lm2
 number\float\fp16\lmx_fp16_alt_to_float(input_encoded)
@@ -255,13 +271,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `value` | `float` | — |
 
+**LMX result type:** `uint16_t`.
+
 ```c
 uint16_t lmx_fp16_ieee_from_float ( float value )
 ```
 
 **Native result:** `uint16_t`.
 
-**Call shape [`lmx_fp16_ieee_from_float`](../number.lm2#L11650):**
+**Call shape [`lmx_fp16_ieee_from_float`](../number.lm2#L12801):**
 
 ```lm2
 number\float\fp16\lmx_fp16_ieee_from_float(input_value)
@@ -281,7 +299,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoded` | `c.uint16_t` | — |
+| `encoded` | `uint16_t` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float lmx_fp16_ieee_to_float ( uint16_t encoded )
@@ -291,7 +311,7 @@ Explicit scalar C entries for header-only FP16; no native half ABI needed.
 
 **Native result:** `float`.
 
-**Call shape [`lmx_fp16_ieee_to_float`](../number.lm2#L11581):**
+**Call shape [`lmx_fp16_ieee_to_float`](../number.lm2#L12817):**
 
 ```lm2
 number\float\fp16\lmx_fp16_ieee_to_float(input_encoded)

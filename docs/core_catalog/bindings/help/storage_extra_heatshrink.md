@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input_buffer_size` | `c.uint16_t` | — |
-| `expansion_buffer_sz2` | `c.uint8_t` | — |
-| `lookahead_sz2` | `c.uint8_t` | — |
+| `input_buffer_size` | `uint16_t` | — |
+| `expansion_buffer_sz2` | `uint8_t` | — |
+| `lookahead_sz2` | `uint8_t` | — |
+
+**LMX result type:** `@heatshrink_decoder`.
 
 ```c
 heatshrink_decoder * heatshrink_decoder_alloc ( uint16_t input_buffer_size , uint8_t expansion_buffer_sz2 , uint8_t lookahead_sz2 )
@@ -25,7 +27,7 @@ Allocate a decoder with an input buffer of INPUT_BUFFER_SIZE bytes, an expansion
 
 **Native result:** `heatshrink_decoder *`.
 
-**Call shape [`heatshrink_decoder_alloc`](../archive.lm2#L40):**
+**Call shape [`heatshrink_decoder_alloc`](../archive.lm2#L177):**
 
 ```lm2
 archive\heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expansion_buffer_sz2 input_lookahead_sz2)
@@ -43,7 +45,9 @@ Source: [heatshrink_decoder.h:70](https://github.com/atomicobject/heatshrink/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hsd` | `@c.heatshrink_decoder` | — |
+| `hsd` | `@heatshrink_decoder` | — |
+
+**LMX result type:** `HSD_finish_res`.
 
 ```c
 HSD_finish_res heatshrink_decoder_finish ( heatshrink_decoder * hsd )
@@ -53,7 +57,7 @@ Notify the dencoder that the input stream is finished. If the return value is HS
 
 **Native result:** `HSD_finish_res`.
 
-**Call shape [`heatshrink_decoder_finish`](../archive.lm2#L122):**
+**Call shape [`heatshrink_decoder_finish`](../archive.lm2#L189):**
 
 ```lm2
 archive\heatshrink\heatshrink_decoder_finish(input_hsd)
@@ -71,7 +75,7 @@ Source: [heatshrink_decoder.h:95](https://github.com/atomicobject/heatshrink/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hsd` | `@c.heatshrink_decoder` | — |
+| `hsd` | `@heatshrink_decoder` | — |
 
 ```c
 void heatshrink_decoder_free ( heatshrink_decoder * hsd )
@@ -81,7 +85,7 @@ Free a decoder.
 
 **Native result:** `void`.
 
-**Call shape [`heatshrink_decoder_free`](../archive.lm2#L131):**
+**Call shape [`heatshrink_decoder_free`](../archive.lm2#L198):**
 
 ```lm2
 archive\heatshrink\heatshrink_decoder_free(input_hsd)
@@ -99,10 +103,12 @@ Source: [heatshrink_decoder.h:78](https://github.com/atomicobject/heatshrink/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hsd` | `@c.heatshrink_decoder` | — |
-| `out_buf` | `@c.uint8_t` | — |
+| `hsd` | `@heatshrink_decoder` | — |
+| `out_buf` | `@uint8_t` | — |
 | `out_buf_size` | `size_t` | — |
 | `output_size` | `@size_t` | — |
+
+**LMX result type:** `HSD_poll_res`.
 
 ```c
 HSD_poll_res heatshrink_decoder_poll ( heatshrink_decoder * hsd , uint8_t * out_buf , size_t out_buf_size , size_t * output_size )
@@ -112,7 +118,7 @@ Poll for output from the decoder, copying at most OUT_BUF_SIZE bytes into OUT_BU
 
 **Native result:** `HSD_poll_res`.
 
-**Call shape [`heatshrink_decoder_poll`](../archive.lm2#L75):**
+**Call shape [`heatshrink_decoder_poll`](../archive.lm2#L125):**
 
 ```lm2
 archive\heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf_size input_output_size)
@@ -130,7 +136,7 @@ Source: [heatshrink_decoder.h:90](https://github.com/atomicobject/heatshrink/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hsd` | `@c.heatshrink_decoder` | — |
+| `hsd` | `@heatshrink_decoder` | — |
 
 ```c
 void heatshrink_decoder_reset ( heatshrink_decoder * hsd )
@@ -140,7 +146,7 @@ Reset a decoder.
 
 **Native result:** `void`.
 
-**Call shape [`heatshrink_decoder_reset`](../archive.lm2#L137):**
+**Call shape [`heatshrink_decoder_reset`](../archive.lm2#L204):**
 
 ```lm2
 archive\heatshrink\heatshrink_decoder_reset(input_hsd)
@@ -158,10 +164,12 @@ Source: [heatshrink_decoder.h:82](https://github.com/atomicobject/heatshrink/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hsd` | `@c.heatshrink_decoder` | — |
-| `in_buf` | `@c.uint8_t` | — |
+| `hsd` | `@heatshrink_decoder` | — |
+| `in_buf` | `@uint8_t` | — |
 | `size` | `size_t` | — |
 | `input_size` | `@size_t` | — |
+
+**LMX result type:** `HSD_sink_res`.
 
 ```c
 HSD_sink_res heatshrink_decoder_sink ( heatshrink_decoder * hsd , uint8_t * in_buf , size_t size , size_t * input_size )
@@ -173,7 +181,7 @@ Copy SIZE bytes into the decoder's input buffer, if it will fit.
 
 **Native result:** `HSD_sink_res`.
 
-**Call shape [`heatshrink_decoder_sink`](../archive.lm2#L58):**
+**Call shape [`heatshrink_decoder_sink`](../archive.lm2#L108):**
 
 ```lm2
 archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size input_input_size)
@@ -191,8 +199,10 @@ Source: [heatshrink_decoder.c:94](https://github.com/atomicobject/heatshrink/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `window_sz2` | `c.uint8_t` | — |
-| `lookahead_sz2` | `c.uint8_t` | — |
+| `window_sz2` | `uint8_t` | — |
+| `lookahead_sz2` | `uint8_t` | — |
+
+**LMX result type:** `@heatshrink_encoder`.
 
 ```c
 heatshrink_encoder * heatshrink_encoder_alloc ( uint8_t window_sz2 , uint8_t lookahead_sz2 )
@@ -202,7 +212,7 @@ Allocate a new encoder struct and its buffers. Returns NULL on error.
 
 **Native result:** `heatshrink_encoder *`.
 
-**Call shape [`heatshrink_encoder_alloc`](../archive.lm2#L23):**
+**Call shape [`heatshrink_encoder_alloc`](../archive.lm2#L244):**
 
 ```lm2
 archive\heatshrink\heatshrink_encoder_alloc(input_window_sz2 input_lookahead_sz2)
@@ -220,7 +230,9 @@ Source: [heatshrink_encoder.h:81](https://github.com/atomicobject/heatshrink/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hse` | `@c.heatshrink_encoder` | — |
+| `hse` | `@heatshrink_encoder` | — |
+
+**LMX result type:** `HSE_finish_res`.
 
 ```c
 HSE_finish_res heatshrink_encoder_finish ( heatshrink_encoder * hse )
@@ -230,7 +242,7 @@ Notify the encoder that the input stream is finished. If the return value is HSE
 
 **Native result:** `HSE_finish_res`.
 
-**Call shape [`heatshrink_encoder_finish`](../archive.lm2#L149):**
+**Call shape [`heatshrink_encoder_finish`](../archive.lm2#L216):**
 
 ```lm2
 archive\heatshrink\heatshrink_encoder_finish(input_hse)
@@ -248,7 +260,7 @@ Source: [heatshrink_encoder.h:104](https://github.com/atomicobject/heatshrink/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hse` | `@c.heatshrink_encoder` | — |
+| `hse` | `@heatshrink_encoder` | — |
 
 ```c
 void heatshrink_encoder_free ( heatshrink_encoder * hse )
@@ -258,7 +270,7 @@ Free an encoder.
 
 **Native result:** `void`.
 
-**Call shape [`heatshrink_encoder_free`](../archive.lm2#L158):**
+**Call shape [`heatshrink_encoder_free`](../archive.lm2#L225):**
 
 ```lm2
 archive\heatshrink\heatshrink_encoder_free(input_hse)
@@ -276,10 +288,12 @@ Source: [heatshrink_encoder.h:86](https://github.com/atomicobject/heatshrink/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hse` | `@c.heatshrink_encoder` | — |
-| `out_buf` | `@c.uint8_t` | — |
+| `hse` | `@heatshrink_encoder` | — |
+| `out_buf` | `@uint8_t` | — |
 | `out_buf_size` | `size_t` | — |
 | `output_size` | `@size_t` | — |
+
+**LMX result type:** `HSE_poll_res`.
 
 ```c
 HSE_poll_res heatshrink_encoder_poll ( heatshrink_encoder * hse , uint8_t * out_buf , size_t out_buf_size , size_t * output_size )
@@ -289,7 +303,7 @@ Poll for output from the encoder, copying at most OUT_BUF_SIZE bytes into OUT_BU
 
 **Native result:** `HSE_poll_res`.
 
-**Call shape [`heatshrink_encoder_poll`](../archive.lm2#L110):**
+**Call shape [`heatshrink_encoder_poll`](../archive.lm2#L160):**
 
 ```lm2
 archive\heatshrink\heatshrink_encoder_poll(input_hse input_out_buf input_out_buf_size input_output_size)
@@ -307,7 +321,7 @@ Source: [heatshrink_encoder.h:99](https://github.com/atomicobject/heatshrink/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hse` | `@c.heatshrink_encoder` | — |
+| `hse` | `@heatshrink_encoder` | — |
 
 ```c
 void heatshrink_encoder_reset ( heatshrink_encoder * hse )
@@ -317,7 +331,7 @@ Reset an encoder.
 
 **Native result:** `void`.
 
-**Call shape [`heatshrink_encoder_reset`](../archive.lm2#L164):**
+**Call shape [`heatshrink_encoder_reset`](../archive.lm2#L231):**
 
 ```lm2
 archive\heatshrink\heatshrink_encoder_reset(input_hse)
@@ -335,10 +349,12 @@ Source: [heatshrink_encoder.h:90](https://github.com/atomicobject/heatshrink/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hse` | `@c.heatshrink_encoder` | — |
-| `in_buf` | `@c.uint8_t` | — |
+| `hse` | `@heatshrink_encoder` | — |
+| `in_buf` | `@uint8_t` | — |
 | `size` | `size_t` | — |
 | `input_size` | `@size_t` | — |
+
+**LMX result type:** `HSE_sink_res`.
 
 ```c
 HSE_sink_res heatshrink_encoder_sink ( heatshrink_encoder * hse , uint8_t * in_buf , size_t size , size_t * input_size )
@@ -348,7 +364,7 @@ Sink up to SIZE bytes from IN_BUF into the encoder. INPUT_SIZE is set to the num
 
 **Native result:** `HSE_sink_res`.
 
-**Call shape [`heatshrink_encoder_sink`](../archive.lm2#L93):**
+**Call shape [`heatshrink_encoder_sink`](../archive.lm2#L143):**
 
 ```lm2
 archive\heatshrink\heatshrink_encoder_sink(input_hse input_in_buf input_size input_input_size)

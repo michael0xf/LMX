@@ -14,12 +14,14 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | Количество переменных. |
-| `x` | `@c.lbfgsfloatval_t` | array переменных. Клиентская программа может устанавливать значения по умолчанию для оптимизации и получать результат оптимизации через этот array. Этот array должен быть выделен function ::lbfgs_malloc для libLBFGS, построенного с включенной процедурой оптимизации SSE/SSE2 . Библиотека, созданная без SSE/SSE2 optimization, не имеет такого требования. |
-| `ptr_fx` | `@c.lbfgsfloatval_t` | pointer на переменную, которая получает конечное значение целевой function для переменных. Для этого argument можно установить значение `NULL`, если конечное значение целевой function не требуется. |
-| `proc_evaluate` | `c.lbfgs_evaluate_t` | callback для предоставления оценок function и градиента с учетом текущих значений переменных. Клиентская программа должна реализовать callback, совместимую с \ref lbfgs_evaluate_t, и передать pointer на callback. |
-| `proc_progress` | `c.lbfgs_progress_t` | callback для получения прогресса (количества итераций, текущего значения целевой function) процесса минимизации. Для этого argument можно установить значение `NULL`, если отчет о ходе выполнения не нужен. |
+| `x` | `@lbfgsfloatval_t` | array переменных. Клиентская программа может устанавливать значения по умолчанию для оптимизации и получать результат оптимизации через этот array. Этот array должен быть выделен function ::lbfgs_malloc для libLBFGS, построенного с включенной процедурой оптимизации SSE/SSE2 . Библиотека, созданная без SSE/SSE2 optimization, не имеет такого требования. |
+| `ptr_fx` | `@lbfgsfloatval_t` | pointer на переменную, которая получает конечное значение целевой function для переменных. Для этого argument можно установить значение `NULL`, если конечное значение целевой function не требуется. |
+| `proc_evaluate` | `lbfgs_evaluate_t` | callback для предоставления оценок function и градиента с учетом текущих значений переменных. Клиентская программа должна реализовать callback, совместимую с \ref lbfgs_evaluate_t, и передать pointer на callback. |
+| `proc_progress` | `lbfgs_progress_t` | callback для получения прогресса (количества итераций, текущего значения целевой function) процесса минимизации. Для этого argument можно установить значение `NULL`, если отчет о ходе выполнения не нужен. |
 | `instance` | `@` | Пользовательские данные для клиентской программы. callback получат значение этого argument. |
-| `param` | `@c.lbfgs_parameter_t` | pointer на structure, представляющую parameter для оптимизации L-BFGS. Клиентская программа может установить для этого parameter значение `NULL`, чтобы использовать parameter по умолчанию. Вызовите function lbfgs_parameter_init(), чтобы заполнить structure значениями по умолчанию. |
+| `param` | `@lbfgs_parameter_t` | pointer на structure, представляющую parameter для оптимизации L-BFGS. Клиентская программа может установить для этого parameter значение `NULL`, чтобы использовать parameter по умолчанию. Вызовите function lbfgs_parameter_init(), чтобы заполнить structure значениями по умолчанию. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lbfgs ( int n , lbfgsfloatval_t * x , lbfgsfloatval_t * ptr_fx , lbfgs_evaluate_t proc_evaluate , lbfgs_progress_t proc_progress , void * instance , lbfgs_parameter_t * param )
@@ -29,7 +31,7 @@ int lbfgs ( int n , lbfgsfloatval_t * x , lbfgsfloatval_t * ptr_fx , lbfgs_evalu
 
 **Результат:** int status code. Эта function возвращает ноль, если процесс минимизации завершается без ошибки. Ненулевое значение указывает на ошибку.
 
-**Форма вызова [`lbfgs`](../math.lm2#L35019):**
+**Форма вызова [`lbfgs`](../math.lm2#L37755):**
 
 ```lm2
 math\optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
@@ -47,7 +49,7 @@ math\optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.lbfgsfloatval_t` | array переменных, выделенный function ::lbfgs_malloc. |
+| `x` | `@lbfgsfloatval_t` | array переменных, выделенный function ::lbfgs_malloc. |
 
 ```c
 void lbfgs_free ( lbfgsfloatval_t * x )
@@ -55,9 +57,9 @@ void lbfgs_free ( lbfgsfloatval_t * x )
 
 Освободите array переменных.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lbfgs_free`](../math.lm2#L35039):**
+**Форма вызова [`lbfgs_free`](../math.lm2#L37775):**
 
 ```lm2
 math\optimize\liblbfgs\lbfgs_free(input_x)
@@ -77,6 +79,8 @@ math\optimize\liblbfgs\lbfgs_free(input_x)
 |---|---|---|
 | `n` | `int` | Количество переменных. |
 
+**Тип результата LMX:** `@lbfgsfloatval_t`.
+
 ```c
 lbfgsfloatval_t * lbfgs_malloc ( int n )
 ```
@@ -86,9 +90,9 @@ lbfgsfloatval_t * lbfgs_malloc ( int n )
 Эта function выделяет array переменных для удобства function ::lbfgs; function требует array переменных, когда libLBFGS собирается с помощью процедур оптимизации SSE/SSE2 . Пользователю не обязательно использовать эту function для libLBFGS, созданного без оптимизации SSE/SSE2
 .
 
-**Native result:** `lbfgsfloatval_t *`.
+**Нативный результат:** `lbfgsfloatval_t *`.
 
-**Форма вызова [`lbfgs_malloc`](../math.lm2#L34982):**
+**Форма вызова [`lbfgs_malloc`](../math.lm2#L37678):**
 
 ```lm2
 math\optimize\liblbfgs\lbfgs_malloc(input_n)
@@ -106,7 +110,7 @@ math\optimize\liblbfgs\lbfgs_malloc(input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `param` | `@c.lbfgs_parameter_t` | pointer на structure parameter. |
+| `param` | `@lbfgs_parameter_t` | pointer на structure parameter. |
 
 ```c
 void lbfgs_parameter_init ( lbfgs_parameter_t * param )
@@ -116,9 +120,9 @@ void lbfgs_parameter_init ( lbfgs_parameter_t * param )
 
 Вызовите эту function, чтобы заполнить structure parameter значениями по умолчанию и при необходимости перезаписать значения parameter.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lbfgs_parameter_init`](../math.lm2#L35029):**
+**Форма вызова [`lbfgs_parameter_init`](../math.lm2#L37765):**
 
 ```lm2
 math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
@@ -138,15 +142,17 @@ math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
 |---|---|---|
 | `err` | `int` | Значение, возвращаемое функцией lbfgs(). |
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 const char * lbfgs_strerror ( int err )
 ```
 
 Получите строковое описание кода возврата lbfgs().
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`lbfgs_strerror`](../math.lm2#L34972):**
+**Форма вызова [`lbfgs_strerror`](../math.lm2#L37668):**
 
 ```lm2
 math\optimize\liblbfgs\lbfgs_strerror(input_err)

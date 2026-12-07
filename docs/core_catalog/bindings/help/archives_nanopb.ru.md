@@ -13,16 +13,18 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `substream` | `@c.pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | — |
+| `substream` | `@pb_istream_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_close_string_substream ( pb_istream_t * stream , pb_istream_t * substream )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_close_string_substream`](../document.lm2#L7734):**
+**Форма вызова [`pb_close_string_substream`](../document.lm2#L8214):**
 
 ```lm2
 document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
@@ -42,9 +44,11 @@ document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `stream` | `@pb_istream_t` | — |
+| `fields` | `@const_pb_msgdesc_t` | — |
 | `dest_struct` | `@` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_decode ( pb_istream_t * stream , const pb_msgdesc_t * fields , void * dest_struct )
@@ -62,9 +66,9 @@ pb_istream_t stream;
 stream = pb_istream_from_buffer(buffer, count);
 pb_decode(&stream, MyMessage_fields, &msg);
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode`](../document.lm2#L7380):**
+**Форма вызова [`pb_decode`](../document.lm2#L7816):**
 
 ```lm2
 document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
@@ -82,8 +86,10 @@ document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `dest` | `@c.bool` | — |
+| `stream` | `@pb_istream_t` | — |
+| `dest` | `@native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_decode_bool ( pb_istream_t * stream , bool * dest )
@@ -93,9 +99,9 @@ bool pb_decode_bool ( pb_istream_t * stream , bool * dest )
 
 Полевые декодеры
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_bool`](../document.lm2#L7426):**
+**Форма вызова [`pb_decode_bool`](../document.lm2#L7872):**
 
 ```lm2
 document\binary\nanopb\pb_decode_bool(input_stream input_dest)
@@ -113,8 +119,10 @@ document\binary\nanopb\pb_decode_bool(input_stream input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | — |
 | `dest` | `@float` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_decode_double_as_float ( pb_istream_t * stream , float * dest )
@@ -122,9 +130,9 @@ bool pb_decode_double_as_float ( pb_istream_t * stream , float * dest )
 
 Декодируйте значение double в переменную float.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_double_as_float`](../document.lm2#L7526):**
+**Форма вызова [`pb_decode_double_as_float`](../document.lm2#L7846):**
 
 ```lm2
 document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
@@ -142,10 +150,12 @@ document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `stream` | `@pb_istream_t` | — |
+| `fields` | `@const_pb_msgdesc_t` | — |
 | `dest_struct` | `@` | — |
-| `flags` | `unsigned` | — |
+| `flags` | `uint` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_decode_ex ( pb_istream_t * stream , const pb_msgdesc_t * fields , void * dest_struct , unsigned int flags )
@@ -164,9 +174,9 @@ PB_DECODE_NULLTERMINATED: Остановить чтение, когда тег f
 
 Несколько flag можно комбинировать с помощью побитового operator или (|).
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_ex`](../document.lm2#L7363):**
+**Форма вызова [`pb_decode_ex`](../document.lm2#L7833):**
 
 ```lm2
 document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
@@ -184,8 +194,10 @@ document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | — |
 | `dest` | `@` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_decode_fixed32 ( pb_istream_t * stream , void * dest )
@@ -193,9 +205,9 @@ bool pb_decode_fixed32 ( pb_istream_t * stream , void * dest )
 
 Декодировать значение fixed32, sfixed32 или float. Нужно передать pointer на C variable размером 4 byte.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_fixed32`](../document.lm2#L7406):**
+**Форма вызова [`pb_decode_fixed32`](../document.lm2#L7792):**
 
 ```lm2
 document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
@@ -213,8 +225,10 @@ document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | — |
 | `dest` | `@` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_decode_fixed64 ( pb_istream_t * stream , void * dest )
@@ -222,9 +236,9 @@ bool pb_decode_fixed64 ( pb_istream_t * stream , void * dest )
 
 Декодируйте значение fixed64, sfixed64 или double. Вам нужно передать pointer на переменную C размером 8 bytes.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_fixed64`](../document.lm2#L7413):**
+**Форма вызова [`pb_decode_fixed64`](../document.lm2#L7799):**
 
 ```lm2
 document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
@@ -242,8 +256,10 @@ document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `dest` | `@c.int64_t` | — |
+| `stream` | `@pb_istream_t` | — |
+| `dest` | `@int64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_decode_svarint ( pb_istream_t * stream , int64_t * dest )
@@ -251,9 +267,9 @@ bool pb_decode_svarint ( pb_istream_t * stream , int64_t * dest )
 
 Декодируйте integer в format зигзагообразного сваринта. Это работает для sint32 и sint64.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_svarint`](../document.lm2#L7439):**
+**Форма вызова [`pb_decode_svarint`](../document.lm2#L7859):**
 
 ```lm2
 document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
@@ -271,10 +287,12 @@ document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `wire_type` | `@c.pb_wire_type_t` | — |
-| `tag` | `@c.uint32_t` | — |
-| `eof` | `@c.bool` | — |
+| `stream` | `@pb_istream_t` | — |
+| `wire_type` | `@pb_wire_type_t` | — |
+| `tag` | `@uint32_t` | — |
+| `eof` | `@native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_decode_tag ( pb_istream_t * stream , pb_wire_type_t * wire_type , uint32_t * tag , bool * eof )
@@ -282,9 +300,9 @@ bool pb_decode_tag ( pb_istream_t * stream , pb_wire_type_t * wire_type , uint32
 
 Раскодируйте тег для следующего field в stream. Указывает type провода и тег field. В конце сообщения возвращает false и присваивает eof значение true.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_tag`](../document.lm2#L7487):**
+**Форма вызова [`pb_decode_tag`](../document.lm2#L7920):**
 
 ```lm2
 document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
@@ -302,8 +320,10 @@ document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `dest` | `@c.uint64_t` | — |
+| `stream` | `@pb_istream_t` | — |
+| `dest` | `@uint64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_decode_varint ( pb_istream_t * stream , uint64_t * dest )
@@ -311,9 +331,9 @@ bool pb_decode_varint ( pb_istream_t * stream , uint64_t * dest )
 
 Декодируйте integer в format varint. Это работает для type field enum, int32, int64, uint32 и uint64.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_varint`](../document.lm2#L7513):**
+**Форма вызова [`pb_decode_varint`](../document.lm2#L7946):**
 
 ```lm2
 document\binary\nanopb\pb_decode_varint(input_stream input_dest)
@@ -331,8 +351,10 @@ document\binary\nanopb\pb_decode_varint(input_stream input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `dest` | `@c.uint32_t` | — |
+| `stream` | `@pb_istream_t` | — |
+| `dest` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_decode_varint32 ( pb_istream_t * stream , uint32_t * dest )
@@ -340,9 +362,9 @@ bool pb_decode_varint32 ( pb_istream_t * stream , uint32_t * dest )
 
 Декодируйте integer в format varint. Это работает для type field enum, int32 и uint32.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_varint32`](../document.lm2#L7500):**
+**Форма вызова [`pb_decode_varint32`](../document.lm2#L7933):**
 
 ```lm2
 document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
@@ -360,17 +382,19 @@ document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `istream` | `@c.pb_istream_t` | — |
-| `ostream` | `@c.pb_ostream_t` | — |
-| `field` | `c.lmx_archives_nanopb_readonly_pb_field_t_b470c05074` | — |
+| `istream` | `@pb_istream_t` | — |
+| `ostream` | `@pb_ostream_t` | — |
+| `field` | `@const_pb_field_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 extern bool pb_default_field_callback ( pb_istream_t * istream , pb_ostream_t * ostream , const pb_field_t * field )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_default_field_callback`](../document.lm2#L7469):**
+**Форма вызова [`pb_default_field_callback`](../document.lm2#L7902):**
 
 ```lm2
 document\binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
@@ -390,9 +414,11 @@ document\binary\nanopb\pb_default_field_callback(input_istream input_ostream inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
-| `src_struct` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `fields` | `@const_pb_msgdesc_t` | — |
+| `src_struct` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_encode ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const void * src_struct )
@@ -413,9 +439,9 @@ pb_encode(&stream, MyMessage_fields, &msg);
 Закодировать все field *
 *******************
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode`](../document.lm2#L7617):**
+**Форма вызова [`pb_encode`](../document.lm2#L8069):**
 
 ```lm2
 document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
@@ -433,10 +459,12 @@ document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
-| `src_struct` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
-| `flags` | `unsigned` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `fields` | `@const_pb_msgdesc_t` | — |
+| `src_struct` | `const_void_ptr` | — |
+| `flags` | `uint` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_encode_ex ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const void * src_struct , unsigned int flags )
@@ -450,9 +478,9 @@ PB_ENCODE_DELIMITED: добавьте длину сообщения в виде 
 PB_ENCODE_NULLTERMINATED: . Добавьте к сообщению нулевой byte для завершения.
 Примечание. Такое поведение не поддерживается в большинстве других реализаций protobuf, поэтому PB_ENCODE_DELIMITED — лучший вариант для совместимости.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_ex`](../document.lm2#L7600):**
+**Форма вызова [`pb_encode_ex`](../document.lm2#L8096):**
 
 ```lm2
 document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
@@ -470,8 +498,10 @@ document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `value` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `value` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_encode_fixed32 ( pb_ostream_t * stream , const void * value )
@@ -479,9 +509,9 @@ bool pb_encode_fixed32 ( pb_ostream_t * stream , const void * value )
 
 Закодируйте значение fixed32, sfixed32 или float. Вам нужно передать pointer на C-переменную размером 4 bytes.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_fixed32`](../document.lm2#L7640):**
+**Форма вызова [`pb_encode_fixed32`](../document.lm2#L7959):**
 
 ```lm2
 document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
@@ -499,8 +529,10 @@ document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `value` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `value` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_encode_fixed64 ( pb_ostream_t * stream , const void * value )
@@ -508,9 +540,9 @@ bool pb_encode_fixed64 ( pb_ostream_t * stream , const void * value )
 
 Закодируйте значение fixed64, sfixed64 или double. Вам нужно передать pointer на C-переменную размером 8 bytes.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_fixed64`](../document.lm2#L7647):**
+**Форма вызова [`pb_encode_fixed64`](../document.lm2#L7966):**
 
 ```lm2
 document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
@@ -528,8 +560,10 @@ document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
+| `stream` | `@pb_ostream_t` | — |
 | `value` | `float` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_encode_float_as_double ( pb_ostream_t * stream , float value )
@@ -537,9 +571,9 @@ bool pb_encode_float_as_double ( pb_ostream_t * stream , float value )
 
 Закодируйте значение float, чтобы оно выглядело в закодированном сообщении как double.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_float_as_double`](../document.lm2#L7689):**
+**Форма вызова [`pb_encode_float_as_double`](../document.lm2#L7979):**
 
 ```lm2
 document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
@@ -557,9 +591,11 @@ document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `buffer` | `c.lmx_archives_nanopb_readonly_pb_byte_t_b84d97abda` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `buffer` | `@const_pb_byte_t` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_encode_string ( pb_ostream_t * stream , const pb_byte_t * buffer , size_t size )
@@ -567,9 +603,9 @@ bool pb_encode_string ( pb_ostream_t * stream , const pb_byte_t * buffer , size_
 
 Закодируйте field type string или byte. Для string передайте strlen(s) в качестве размера.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_string`](../document.lm2#L7569):**
+**Форма вызова [`pb_encode_string`](../document.lm2#L8038):**
 
 ```lm2
 document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
@@ -587,9 +623,11 @@ document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
-| `src_struct` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `fields` | `@const_pb_msgdesc_t` | — |
+| `src_struct` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_encode_submessage ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const void * src_struct )
@@ -597,9 +635,9 @@ bool pb_encode_submessage ( pb_ostream_t * stream , const pb_msgdesc_t * fields 
 
 Закодируйте field подсообщения. Вам нужно передать array pb_field_t и pointer на структуру, как и в случае с pb_encode(). При этом подсообщение кодируется дважды: сначала для расчета размера сообщения, а затем для его фактической записи.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_submessage`](../document.lm2#L7627):**
+**Форма вызова [`pb_encode_submessage`](../document.lm2#L8079):**
 
 ```lm2
 document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
@@ -617,8 +655,10 @@ document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `value` | `c.int64_t` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `value` | `int64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_encode_svarint ( pb_ostream_t * stream , int64_t value )
@@ -626,9 +666,9 @@ bool pb_encode_svarint ( pb_ostream_t * stream , int64_t value )
 
 Закодируйте integer в зигзагообразном format сварта. Это работает для sint32 и sint64.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_svarint`](../document.lm2#L7539):**
+**Форма вызова [`pb_encode_svarint`](../document.lm2#L7992):**
 
 ```lm2
 document\binary\nanopb\pb_encode_svarint(input_stream input_value)
@@ -646,9 +686,11 @@ document\binary\nanopb\pb_encode_svarint(input_stream input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `wiretype` | `c.pb_wire_type_t` | — |
-| `field_number` | `c.uint32_t` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `wiretype` | `pb_wire_type_t` | — |
+| `field_number` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_encode_tag ( pb_ostream_t * stream , pb_wire_type_t wiretype , uint32_t field_number )
@@ -656,9 +698,9 @@ bool pb_encode_tag ( pb_ostream_t * stream , pb_wire_type_t wiretype , uint32_t 
 
 Закодируйте заголовок field, указав type провода вручную. Вам нужно использовать это, если вы хотите записать упакованные array из field callback.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_tag`](../document.lm2#L7663):**
+**Форма вызова [`pb_encode_tag`](../document.lm2#L8008):**
 
 ```lm2
 document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
@@ -676,8 +718,10 @@ document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_num
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `field` | `c.lmx_archives_nanopb_readonly_pb_field_iter_t_5774aac5e7` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `field` | `@const_pb_field_iter_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_encode_tag_for_field ( pb_ostream_t * stream , const pb_field_iter_t * field )
@@ -685,9 +729,9 @@ bool pb_encode_tag_for_field ( pb_ostream_t * stream , const pb_field_iter_t * f
 
 Кодируйте заголовок field на основе type и номера field, определенных в structure field. Вызовите это из callback перед записью содержимого field.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_tag_for_field`](../document.lm2#L7583):**
+**Форма вызова [`pb_encode_tag_for_field`](../document.lm2#L8052):**
 
 ```lm2
 document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
@@ -705,8 +749,10 @@ document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `value` | `c.uint64_t` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `value` | `uint64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_encode_varint ( pb_ostream_t * stream , uint64_t value )
@@ -714,9 +760,9 @@ bool pb_encode_varint ( pb_ostream_t * stream , uint64_t value )
 
 Закодируйте integer в format varint. Это работает для type field bool, enum, int32, int64, uint32 и uint64.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_varint`](../document.lm2#L7676):**
+**Форма вызова [`pb_encode_varint`](../document.lm2#L8109):**
 
 ```lm2
 document\binary\nanopb\pb_encode_varint(input_stream input_value)
@@ -734,9 +780,11 @@ document\binary\nanopb\pb_encode_varint(input_stream input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@c.pb_field_iter_t` | — |
-| `desc` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `iter` | `@pb_field_iter_t` | — |
+| `desc` | `@const_pb_msgdesc_t` | — |
 | `message` | `@` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_field_iter_begin ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , void * message )
@@ -744,9 +792,9 @@ bool pb_field_iter_begin ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , 
 
 Инициализируйте structure iterator field в начале. Возвращает false, если type сообщения пуст.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_begin`](../document.lm2#L7320):**
+**Форма вызова [`pb_field_iter_begin`](../document.lm2#L7740):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
@@ -764,9 +812,11 @@ document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@c.pb_field_iter_t` | — |
-| `desc` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
-| `message` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
+| `iter` | `@pb_field_iter_t` | — |
+| `desc` | `@const_pb_msgdesc_t` | — |
+| `message` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_field_iter_begin_const ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , const void * message )
@@ -774,9 +824,9 @@ bool pb_field_iter_begin_const ( pb_field_iter_t * iter , const pb_msgdesc_t * d
 
 То же, что pb_field_iter_begin(), но для константного pointer сообщения. Обратите внимание, что pointer в pb_field_iter_t не будут константными, но их не следует записывать при использовании этих function.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_begin_const`](../document.lm2#L7305):**
+**Форма вызова [`pb_field_iter_begin_const`](../document.lm2#L7725):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
@@ -794,8 +844,10 @@ document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_mes
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@c.pb_field_iter_t` | — |
-| `extension` | `@c.pb_extension_t` | — |
+| `iter` | `@pb_field_iter_t` | — |
+| `extension` | `@pb_extension_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_field_iter_begin_extension ( pb_field_iter_t * iter , pb_extension_t * extension )
@@ -803,9 +855,9 @@ bool pb_field_iter_begin_extension ( pb_field_iter_t * iter , pb_extension_t * e
 
 Получите iterator field для field расширения.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_begin_extension`](../document.lm2#L7346):**
+**Форма вызова [`pb_field_iter_begin_extension`](../document.lm2#L7753):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
@@ -823,16 +875,18 @@ document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@c.pb_field_iter_t` | — |
-| `extension` | `c.lmx_archives_nanopb_readonly_pb_extension_t_375e4a3fc1` | — |
+| `iter` | `@pb_field_iter_t` | — |
+| `extension` | `@const_pb_extension_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_field_iter_begin_extension_const ( pb_field_iter_t * iter , const pb_extension_t * extension )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_begin_extension_const`](../document.lm2#L7289):**
+**Форма вызова [`pb_field_iter_begin_extension_const`](../document.lm2#L7709):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
@@ -852,8 +906,10 @@ document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_exte
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@c.pb_field_iter_t` | — |
-| `tag` | `c.uint32_t` | — |
+| `iter` | `@pb_field_iter_t` | — |
+| `tag` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_field_iter_find ( pb_field_iter_t * iter , uint32_t tag )
@@ -861,9 +917,9 @@ bool pb_field_iter_find ( pb_field_iter_t * iter , uint32_t tag )
 
 Перемещайте iterator до тех пор, пока он не укажет на field с данным тегом. Возвращает false, если такого field не существует.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_find`](../document.lm2#L7333):**
+**Форма вызова [`pb_field_iter_find`](../document.lm2#L7766):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
@@ -881,7 +937,9 @@ document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@c.pb_field_iter_t` | — |
+| `iter` | `@pb_field_iter_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_field_iter_find_extension ( pb_field_iter_t * iter )
@@ -889,9 +947,9 @@ bool pb_field_iter_find_extension ( pb_field_iter_t * iter )
 
 Найдите field type PB_LTYPE_EXTENSION или верните false, если оно не найдено. В сообщении может быть только одно field диапазона расширений.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_find_extension`](../document.lm2#L7716):**
+**Форма вызова [`pb_field_iter_find_extension`](../document.lm2#L8196):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_find_extension(input_iter)
@@ -909,7 +967,9 @@ document\binary\nanopb\pb_field_iter_find_extension(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@c.pb_field_iter_t` | — |
+| `iter` | `@pb_field_iter_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_field_iter_next ( pb_field_iter_t * iter )
@@ -917,9 +977,9 @@ bool pb_field_iter_next ( pb_field_iter_t * iter )
 
 Переместить iterator к следующему field. Возвращает false, когда iterator возвращается к первому field.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_next`](../document.lm2#L7722):**
+**Форма вызова [`pb_field_iter_next`](../document.lm2#L8202):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_next(input_iter)
@@ -938,8 +998,10 @@ document\binary\nanopb\pb_field_iter_next(input_iter)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `size` | `@size_t` | — |
-| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
-| `src_struct` | `c.lmx_archives_nanopb_readonly_void_f8941509d4` | — |
+| `fields` | `@const_pb_msgdesc_t` | — |
+| `src_struct` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_get_encoded_size ( size_t * size , const pb_msgdesc_t * fields , const void * src_struct )
@@ -947,9 +1009,9 @@ bool pb_get_encoded_size ( size_t * size , const pb_msgdesc_t * fields , const v
 
 Закодируйте сообщение, чтобы получить размер закодированных данных, но не сохраняйте данные.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_get_encoded_size`](../document.lm2#L7704):**
+**Форма вызова [`pb_get_encoded_size`](../document.lm2#L8124):**
 
 ```lm2
 document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
@@ -967,8 +1029,10 @@ document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_str
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_archives_nanopb_readonly_pb_byte_t_b84d97abda` | — |
+| `buf` | `@const_pb_byte_t` | — |
 | `msglen` | `size_t` | — |
+
+**Тип результата LMX:** `pb_istream_t`.
 
 ```c
 pb_istream_t pb_istream_from_buffer ( const pb_byte_t * buf , size_t msglen )
@@ -981,9 +1045,9 @@ msglen должна быть фактической длиной сообщен�
 В качестве альтернативы вы можете использовать собственный stream, который читается непосредственно, например.
 файл или сетевой socket.
 
-**Native result:** `pb_istream_t`.
+**Нативный результат:** `pb_istream_t`.
 
-**Форма вызова [`pb_istream_from_buffer`](../document.lm2#L7249):**
+**Форма вызова [`pb_istream_from_buffer`](../document.lm2#L7669):**
 
 ```lm2
 document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
@@ -1001,8 +1065,10 @@ document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `substream` | `@c.pb_istream_t` | — |
+| `stream` | `@pb_istream_t` | — |
+| `substream` | `@pb_istream_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_make_string_substream ( pb_istream_t * stream , pb_istream_t * substream )
@@ -1013,9 +1079,9 @@ bool pb_make_string_substream ( pb_istream_t * stream , pb_istream_t * substream
 Декодировать длину string из stream и вернуть подпоток ограниченной длины.
 Не забудьте закрыть подпоток с помощью pb_close_string_substream().
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_make_string_substream`](../document.lm2#L7741):**
+**Форма вызова [`pb_make_string_substream`](../document.lm2#L8221):**
 
 ```lm2
 document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
@@ -1033,8 +1099,10 @@ document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@c.pb_byte_t` | — |
+| `buf` | `@pb_byte_t` | — |
 | `bufsize` | `size_t` | — |
+
+**Тип результата LMX:** `pb_ostream_t`.
 
 ```c
 pb_ostream_t pb_ostream_from_buffer ( pb_byte_t * buf , size_t bufsize )
@@ -1045,9 +1113,9 @@ pb_ostream_t pb_ostream_from_buffer ( pb_byte_t * buf , size_t bufsize )
 В качестве альтернативы вы можете использовать собственный stream, который записывает непосредственно, например.
 файл или сетевой socket.
 
-**Native result:** `pb_ostream_t`.
+**Нативный результат:** `pb_ostream_t`.
 
-**Форма вызова [`pb_ostream_from_buffer`](../document.lm2#L7277):**
+**Форма вызова [`pb_ostream_from_buffer`](../document.lm2#L7697):**
 
 ```lm2
 document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
@@ -1065,9 +1133,11 @@ document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `buf` | `@c.pb_byte_t` | — |
+| `stream` | `@pb_istream_t` | — |
+| `buf` | `@pb_byte_t` | — |
 | `count` | `size_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_read ( pb_istream_t * stream , pb_byte_t * buf , size_t count )
@@ -1075,9 +1145,9 @@ bool pb_read ( pb_istream_t * stream , pb_byte_t * buf , size_t count )
 
 function для чтения из pb_istream_t. Вы можете использовать это, если вам нужно прочитать некоторые данные пользовательского заголовка или прочитать данные в callback field.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_read`](../document.lm2#L7455):**
+**Форма вызова [`pb_read`](../document.lm2#L7888):**
 
 ```lm2
 document\binary\nanopb\pb_read(input_stream input_buf input_count)
@@ -1095,7 +1165,7 @@ document\binary\nanopb\pb_read(input_stream input_buf input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fields` | `c.lmx_archives_nanopb_readonly_pb_msgdesc_t_d8f1fbb82a` | — |
+| `fields` | `@const_pb_msgdesc_t` | — |
 | `dest_struct` | `@` | — |
 
 ```c
@@ -1104,9 +1174,9 @@ void pb_release ( const pb_msgdesc_t * fields , void * dest_struct )
 
 Освободите все выделенные field pointer. Если вы используете динамическое размещение, вам следует вызывать это для любого успешно декодированного сообщения, когда вы закончите с ним. Если pb_decode() возвращает ошибку, сообщение уже выпущено.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pb_release`](../document.lm2#L7263):**
+**Форма вызова [`pb_release`](../document.lm2#L7683):**
 
 ```lm2
 document\binary\nanopb\pb_release(input_fields input_dest_struct)
@@ -1124,8 +1194,10 @@ document\binary\nanopb\pb_release(input_fields input_dest_struct)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_istream_t` | — |
-| `wire_type` | `c.pb_wire_type_t` | — |
+| `stream` | `@pb_istream_t` | — |
+| `wire_type` | `pb_wire_type_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_skip_field ( pb_istream_t * stream , pb_wire_type_t wire_type )
@@ -1133,9 +1205,9 @@ bool pb_skip_field ( pb_istream_t * stream , pb_wire_type_t wire_type )
 
 Пропустите данные payload field, учитывая type провода.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_skip_field`](../document.lm2#L7393):**
+**Форма вызова [`pb_skip_field`](../document.lm2#L7779):**
 
 ```lm2
 document\binary\nanopb\pb_skip_field(input_stream input_wire_type)
@@ -1153,7 +1225,9 @@ document\binary\nanopb\pb_skip_field(input_stream input_wire_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_archives_nanopb_readonly_char_bbac1b6a05` | — |
+| `s` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_validate_utf8 ( const char * s )
@@ -1161,9 +1235,9 @@ bool pb_validate_utf8 ( const char * s )
 
 Проверьте текстовую string UTF-8 .
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_validate_utf8`](../document.lm2#L7236):**
+**Форма вызова [`pb_validate_utf8`](../document.lm2#L7606):**
 
 ```lm2
 document\binary\nanopb\pb_validate_utf8(input_s)
@@ -1181,9 +1255,11 @@ document\binary\nanopb\pb_validate_utf8(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.pb_ostream_t` | — |
-| `buf` | `c.lmx_archives_nanopb_readonly_pb_byte_t_b84d97abda` | — |
+| `stream` | `@pb_ostream_t` | — |
+| `buf` | `@const_pb_byte_t` | — |
 | `count` | `size_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool pb_write ( pb_ostream_t * stream , const pb_byte_t * buf , size_t count )
@@ -1191,9 +1267,9 @@ bool pb_write ( pb_ostream_t * stream , const pb_byte_t * buf , size_t count )
 
 function для записи в stream pb_ostream_t. Вы можете использовать это, если вам нужно добавить к сообщению некоторые пользовательские заголовки.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`pb_write`](../document.lm2#L7555):**
+**Форма вызова [`pb_write`](../document.lm2#L8024):**
 
 ```lm2
 document\binary\nanopb\pb_write(input_stream input_buf input_count)

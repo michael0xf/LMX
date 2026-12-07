@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `ann` | `@const_genann` | — |
 | `a` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double genann_act_linear ( const genann * ann , double a )
@@ -22,7 +24,7 @@ double genann_act_linear ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape [`genann_act_linear`](../ml.lm2#L305):**
+**Call shape [`genann_act_linear`](../ml.lm2#L324):**
 
 ```lm2
 ml\genann\genann_act_linear(input_ann input_a)
@@ -42,8 +44,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `ann` | `@const_genann` | — |
 | `a` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double genann_act_relu ( const genann * ann , double a )
@@ -51,7 +55,7 @@ double genann_act_relu ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape [`genann_act_relu`](../ml.lm2#L311):**
+**Call shape [`genann_act_relu`](../ml.lm2#L330):**
 
 ```lm2
 ml\genann\genann_act_relu(input_ann input_a)
@@ -71,8 +75,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `ann` | `@const_genann` | — |
 | `a` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double genann_act_sigmoid ( const genann * ann , double a )
@@ -80,7 +86,7 @@ double genann_act_sigmoid ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape [`genann_act_sigmoid`](../ml.lm2#L317):**
+**Call shape [`genann_act_sigmoid`](../ml.lm2#L336):**
 
 ```lm2
 ml\genann\genann_act_sigmoid(input_ann input_a)
@@ -100,8 +106,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `ann` | `@const_genann` | — |
 | `a` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double genann_act_sigmoid_cached ( const genann * ann , double a )
@@ -109,7 +117,7 @@ double genann_act_sigmoid_cached ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape [`genann_act_sigmoid_cached`](../ml.lm2#L323):**
+**Call shape [`genann_act_sigmoid_cached`](../ml.lm2#L342):**
 
 ```lm2
 ml\genann\genann_act_sigmoid_cached(input_ann input_a)
@@ -129,8 +137,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `ann` | `@const_genann` | — |
 | `a` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double genann_act_tanh ( const genann * ann , double a )
@@ -138,7 +148,7 @@ double genann_act_tanh ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape [`genann_act_tanh`](../ml.lm2#L329):**
+**Call shape [`genann_act_tanh`](../ml.lm2#L348):**
 
 ```lm2
 ml\genann\genann_act_tanh(input_ann input_a)
@@ -158,8 +168,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `ann` | `@const_genann` | — |
 | `a` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double genann_act_threshold ( const genann * ann , double a )
@@ -167,7 +179,7 @@ double genann_act_threshold ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape [`genann_act_threshold`](../ml.lm2#L335):**
+**Call shape [`genann_act_threshold`](../ml.lm2#L354):**
 
 ```lm2
 ml\genann\genann_act_threshold(input_ann input_a)
@@ -187,7 +199,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `c.lmx_genann_genann_genann_const_bf7652e51e` | — |
+| `ann` | `@genann_const` | — |
+
+**LMX result type:** `@genann`.
 
 ```c
 genann * genann_copy ( genann const * ann )
@@ -197,7 +211,7 @@ Returns a new copy of ann.
 
 **Native result:** `genann *`.
 
-**Call shape [`genann_copy`](../ml.lm2#L226):**
+**Call shape [`genann_copy`](../ml.lm2#L442):**
 
 ```lm2
 ml\genann\genann_copy(input_ann)
@@ -215,7 +229,7 @@ Source: [genann.h:82](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@c.genann` | — |
+| `ann` | `@genann` | — |
 
 ```c
 void genann_free ( genann * ann )
@@ -225,7 +239,7 @@ Frees the memory used by an ann.
 
 **Native result:** `void`.
 
-**Call shape [`genann_free`](../ml.lm2#L356):**
+**Call shape [`genann_free`](../ml.lm2#L425):**
 
 ```lm2
 ml\genann\genann_free(input_ann)
@@ -248,6 +262,8 @@ Source: [genann.h:85](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 | `hidden` | `int` | — |
 | `outputs` | `int` | — |
 
+**LMX result type:** `@genann`.
+
 ```c
 genann * genann_init ( int inputs , int hidden_layers , int hidden , int outputs )
 ```
@@ -256,7 +272,7 @@ Creates and returns a new ann.
 
 **Native result:** `genann *`.
 
-**Call shape [`genann_init`](../ml.lm2#L252):**
+**Call shape [`genann_init`](../ml.lm2#L312):**
 
 ```lm2
 ml\genann\genann_init(input_inputs input_hidden_layers input_hidden input_outputs)
@@ -274,7 +290,7 @@ Source: [genann.h:73](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `c.lmx_genann_genann_readonly_genann_5be5289624` | — |
+| `ann` | `@const_genann` | — |
 
 ```c
 void genann_init_sigmoid_lookup ( const genann * ann )
@@ -282,7 +298,7 @@ void genann_init_sigmoid_lookup ( const genann * ann )
 
 **Native result:** `void`.
 
-**Call shape [`genann_init_sigmoid_lookup`](../ml.lm2#L235):**
+**Call shape [`genann_init_sigmoid_lookup`](../ml.lm2#L415):**
 
 ```lm2
 ml\genann\genann_init_sigmoid_lookup(input_ann)
@@ -302,7 +318,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@c.genann` | — |
+| `ann` | `@genann` | — |
 
 ```c
 void genann_randomize ( genann * ann )
@@ -312,7 +328,7 @@ Sets weights randomly. Called by init.
 
 **Native result:** `void`.
 
-**Call shape [`genann_randomize`](../ml.lm2#L362):**
+**Call shape [`genann_randomize`](../ml.lm2#L431):**
 
 ```lm2
 ml\genann\genann_randomize(input_ann)
@@ -330,7 +346,9 @@ Source: [genann.h:79](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@c.FILE` | — |
+| `in` | `@FILE` | — |
+
+**LMX result type:** `@genann`.
 
 ```c
 genann * genann_read ( FILE * in )
@@ -340,7 +358,7 @@ Creates ANN from file saved with genann_write.
 
 **Native result:** `genann *`.
 
-**Call shape [`genann_read`](../ml.lm2#L346):**
+**Call shape [`genann_read`](../ml.lm2#L406):**
 
 ```lm2
 ml\genann\genann_read(input_in)
@@ -358,8 +376,10 @@ Source: [genann.h:76](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `c.lmx_genann_genann_genann_const_bf7652e51e` | — |
-| `inputs` | `c.lmx_genann_genann_double_const_59f2c3b79a` | — |
+| `ann` | `@genann_const` | — |
+| `inputs` | `const_double_ptr` | — |
+
+**LMX result type:** `const_double_ptr`.
 
 ```c
 double const * genann_run ( genann const * ann , double const * inputs )
@@ -369,7 +389,7 @@ Runs the feedforward algorithm to calculate the ann's output.
 
 **Native result:** `double const *`.
 
-**Call shape [`genann_run`](../ml.lm2#L265):**
+**Call shape [`genann_run`](../ml.lm2#L367):**
 
 ```lm2
 ml\genann\genann_run(input_ann input_inputs)
@@ -387,9 +407,9 @@ Source: [genann.h:88](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `c.lmx_genann_genann_genann_const_bf7652e51e` | — |
-| `inputs` | `c.lmx_genann_genann_double_const_59f2c3b79a` | — |
-| `desired_outputs` | `c.lmx_genann_genann_double_const_59f2c3b79a` | — |
+| `ann` | `@genann_const` | — |
+| `inputs` | `const_double_ptr` | — |
+| `desired_outputs` | `const_double_ptr` | — |
 | `learning_rate` | `double` | — |
 
 ```c
@@ -400,7 +420,7 @@ Does a single backprop update.
 
 **Native result:** `void`.
 
-**Call shape [`genann_train`](../ml.lm2#L281):**
+**Call shape [`genann_train`](../ml.lm2#L383):**
 
 ```lm2
 ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learning_rate)
@@ -418,8 +438,8 @@ Source: [genann.h:91](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `c.lmx_genann_genann_genann_const_bf7652e51e` | — |
-| `out` | `@c.FILE` | — |
+| `ann` | `@genann_const` | — |
+| `out` | `@FILE` | — |
 
 ```c
 void genann_write ( genann const * ann , FILE * out )
@@ -429,7 +449,7 @@ Saves the ann.
 
 **Native result:** `void`.
 
-**Call shape [`genann_write`](../ml.lm2#L293):**
+**Call shape [`genann_write`](../ml.lm2#L395):**
 
 ```lm2
 ml\genann\genann_write(input_ann input_out)

@@ -4,6 +4,7 @@ C99Help_graphics_msf_gif:
     []char: component "graphics:msf_gif"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/graphics_msf_gif.lmx"
     []char: methodGuide "help/graphics_msf_gif.md#method-capi_a98b7ab22c3a203c"
     Brief:
@@ -51,13 +52,13 @@ C99Help_graphics_msf_gif:
             []char: valueNotation "16"
     ---
     Contracts:
-        ObserveHeaderBytes :: (@c.MsfGifState: input0; int: input1; int: input2; int: nativeResult; return: []u8)
-        ObserveHeaderWidth :: (@c.MsfGifState: input0; int: input1; int: input2; int: nativeResult; return: int)
-        ObserveHeaderHeight :: (@c.MsfGifState: input0; int: input1; int: input2; int: nativeResult; return: int)
+        ObserveHeaderBytes :: (@image\msf_gif\MsfGifState: input0; int: input1; int: input2; int: nativeResult; return: []uint8_t)
+        ObserveHeaderWidth :: (@image\msf_gif\MsfGifState: input0; int: input1; int: input2; int: nativeResult; return: int)
+        ObserveHeaderHeight :: (@image\msf_gif\MsfGifState: input0; int: input1; int: input2; int: nativeResult; return: int)
     ---
     Examples:
         usage:
-            @c.MsfGifState: handle
+            @image\msf_gif\MsfGifState: handle
             int: width
             int: height
             return: int
@@ -74,7 +75,7 @@ C99Help_graphics_msf_gif:
         observationHeaderBytes:
             []char: argument "observeHeaderBytes"
             []char: meaning "Read exactly the first six bytes of the completed GIF file. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-            []char: resultType "[]u8"
+            []char: resultType "[]uint8_t"
             []char: expected "[71, 73, 70, 56, 57, 97]"
         observationHeaderWidth:
             []char: argument "observeHeaderWidth"
@@ -87,7 +88,7 @@ C99Help_graphics_msf_gif:
             []char: resultType "int"
             []char: expected "16"
         behavior:
-            @c.MsfGifState: handle
+            @image\msf_gif\MsfGifState: handle
             int: width
             int: height
             @C99Help_graphics_msf_gif\Contracts\ObserveHeaderBytes: observeHeaderBytes
@@ -99,13 +100,13 @@ C99Help_graphics_msf_gif:
                 @C99Help_graphics_msf_gif\Contracts\ObserveHeaderBytes: savedHeaderBytes observeHeaderBytes
                 @C99Help_graphics_msf_gif\Contracts\ObserveHeaderWidth: savedHeaderWidth observeHeaderWidth
                 @C99Help_graphics_msf_gif\Contracts\ObserveHeaderHeight: savedHeaderHeight observeHeaderHeight
-                @c.MsfGifState: input00_00 handle
+                @image\msf_gif\MsfGifState: input00_00 handle
                 int: input00_01 width
                 int: input00_02 height
                 int: actual00 C99Help_graphics_msf_gif\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (1)
                     return: 0
-                []u8: observed0HeaderBytes savedHeaderBytes(input00_00 input00_01 input00_02 actual00)
+                []uint8_t: observed0HeaderBytes savedHeaderBytes(input00_00 input00_01 input00_02 actual00)
                 if: length(observed0HeaderBytes) != 6
                     return: 0
                 if: observed0HeaderBytes[0] != 71

@@ -15,6 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 |---|---|---|
 | `value` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_abs ( int value )
 ```
@@ -29,7 +31,7 @@ math\ea_libc\lmx_ea_abs(-17)
 
 Source-grounded example from the component help. Expected result: 17. Execution: NOT_RUN.
 
-**Call shape [`lmx_ea_abs`](../math.lm2#L1388):**
+**Call shape [`lmx_ea_abs`](../math.lm2#L1327):**
 
 ```lm2
 math\ea_libc\lmx_ea_abs(input_value)
@@ -49,11 +51,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
-| `base` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `key` | `const_void_ptr` | — |
+| `base` | `const_void_ptr` | — |
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
-| `compare` | `c.lmx_bundles_extra_ea_libc_int_readonly_void_readonly_void_bdd57819e8` | — |
+| `compare` | `comparator` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * lmx_ea_bsearch ( const void * key , const void * base , size_t count , size_t size , int ( * compare ) ( const void * , const void * ) )
@@ -61,7 +65,7 @@ void * lmx_ea_bsearch ( const void * key , const void * base , size_t count , si
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_bsearch`](../seq.lm2#L1945):**
+**Call shape [`lmx_ea_bsearch`](../seq.lm2#L2306):**
 
 ```lm2
 seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_compare)
@@ -84,13 +88,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * lmx_ea_calloc ( size_t count , size_t size )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_calloc`](../os.lm2#L3685):**
+**Call shape [`lmx_ea_calloc`](../os.lm2#L4664):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
@@ -113,13 +119,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `a` | `int` | — |
 | `b` | `int` | — |
 
+**LMX result type:** `div_t`.
+
 ```c
 div_t lmx_ea_div ( int a , int b )
 ```
 
 **Native result:** `div_t`.
 
-**Call shape [`lmx_ea_div`](../math.lm2#L1379):**
+**Call shape [`lmx_ea_div`](../math.lm2#L1318):**
 
 ```lm2
 math\ea_libc\lmx_ea_div(input_a input_b)
@@ -141,13 +149,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `value` | `double` | — |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_ea_fabs ( double value )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_ea_fabs`](../math.lm2#L1357):**
+**Call shape [`lmx_ea_fabs`](../math.lm2#L1286):**
 
 ```lm2
 math\ea_libc\lmx_ea_fabs(input_value)
@@ -169,13 +179,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `value` | `float` | — |
 
+**LMX result type:** `float`.
+
 ```c
 float lmx_ea_fabsf ( float value )
 ```
 
 **Native result:** `float`.
 
-**Call shape [`lmx_ea_fabsf`](../math.lm2#L1367):**
+**Call shape [`lmx_ea_fabsf`](../math.lm2#L1296):**
 
 ```lm2
 math\ea_libc\lmx_ea_fabsf(input_value)
@@ -197,13 +209,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `value` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_fls ( int value )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_fls`](../math.lm2#L1393):**
+**Call shape [`lmx_ea_fls`](../math.lm2#L1332):**
 
 ```lm2
 math\ea_libc\lmx_ea_fls(input_value)
@@ -223,7 +237,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.long` | — |
+| `value` | `long` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_flsl ( long value )
@@ -231,7 +247,7 @@ int lmx_ea_flsl ( long value )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_flsl`](../math.lm2#L1347):**
+**Call shape [`lmx_ea_flsl`](../math.lm2#L1383):**
 
 ```lm2
 math\ea_libc\lmx_ea_flsl(input_value)
@@ -251,7 +267,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_bundles_extra_ea_libc_long_long_83c60dc631` | — |
+| `value` | `longlong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_flsll ( long long value )
@@ -259,7 +277,7 @@ int lmx_ea_flsll ( long long value )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_flsll`](../math.lm2#L1317):**
+**Call shape [`lmx_ea_flsll`](../math.lm2#L1413):**
 
 ```lm2
 math\ea_libc\lmx_ea_flsll(input_value)
@@ -282,7 +300,9 @@ The retained source has no individual prose comment for this declaration. The si
 | `base` | `@` | — |
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
-| `compare` | `c.lmx_bundles_extra_ea_libc_int_readonly_void_readonly_void_bdd57819e8` | — |
+| `compare` | `comparator` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_heapsort ( void * base , size_t count , size_t size , int ( * compare ) ( const void * , const void * ) )
@@ -290,7 +310,7 @@ int lmx_ea_heapsort ( void * base , size_t count , size_t size , int ( * compare
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_heapsort`](../seq.lm2#L1961):**
+**Call shape [`lmx_ea_heapsort`](../seq.lm2#L2322):**
 
 ```lm2
 seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
@@ -314,7 +334,9 @@ The retained source has no individual prose comment for this declaration. The si
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
 | `context` | `@` | — |
-| `compare` | `c.lmx_bundles_extra_ea_libc_int_void_readonly_void_readonly_void_23ac475e4e` | — |
+| `compare` | `context_comparator` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_heapsort_r ( void * base , size_t count , size_t size , void * context , int ( * compare ) ( void * , const void * , const void * ) )
@@ -322,7 +344,7 @@ int lmx_ea_heapsort_r ( void * base , size_t count , size_t size , void * contex
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_heapsort_r`](../seq.lm2#L1993):**
+**Call shape [`lmx_ea_heapsort_r`](../seq.lm2#L2354):**
 
 ```lm2
 seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context input_compare)
@@ -342,7 +364,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.intmax_t` | — |
+| `value` | `intmax_t` | — |
+
+**LMX result type:** `intmax_t`.
 
 ```c
 intmax_t lmx_ea_imaxabs ( intmax_t value )
@@ -350,7 +374,7 @@ intmax_t lmx_ea_imaxabs ( intmax_t value )
 
 **Native result:** `intmax_t`.
 
-**Call shape [`lmx_ea_imaxabs`](../math.lm2#L1287):**
+**Call shape [`lmx_ea_imaxabs`](../math.lm2#L1353):**
 
 ```lm2
 math\ea_libc\lmx_ea_imaxabs(input_value)
@@ -370,8 +394,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.intmax_t` | — |
-| `b` | `c.intmax_t` | — |
+| `a` | `intmax_t` | — |
+| `b` | `intmax_t` | — |
+
+**LMX result type:** `imaxdiv_t`.
 
 ```c
 imaxdiv_t lmx_ea_imaxdiv ( intmax_t a , intmax_t b )
@@ -379,7 +405,7 @@ imaxdiv_t lmx_ea_imaxdiv ( intmax_t a , intmax_t b )
 
 **Native result:** `imaxdiv_t`.
 
-**Call shape [`lmx_ea_imaxdiv`](../math.lm2#L1278):**
+**Call shape [`lmx_ea_imaxdiv`](../math.lm2#L1344):**
 
 ```lm2
 math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
@@ -401,13 +427,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_isalnum ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isalnum`](../text.lm2#L1307):**
+**Call shape [`lmx_ea_isalnum`](../text.lm2#L1446):**
 
 ```lm2
 text\ea_libc\lmx_ea_isalnum(input_ch)
@@ -429,13 +457,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_isalpha ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isalpha`](../text.lm2#L1312):**
+**Call shape [`lmx_ea_isalpha`](../text.lm2#L1451):**
 
 ```lm2
 text\ea_libc\lmx_ea_isalpha(input_ch)
@@ -457,13 +487,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_isascii ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isascii`](../text.lm2#L1317):**
+**Call shape [`lmx_ea_isascii`](../text.lm2#L1456):**
 
 ```lm2
 text\ea_libc\lmx_ea_isascii(input_ch)
@@ -485,13 +517,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_isblank ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isblank`](../text.lm2#L1322):**
+**Call shape [`lmx_ea_isblank`](../text.lm2#L1461):**
 
 ```lm2
 text\ea_libc\lmx_ea_isblank(input_ch)
@@ -513,13 +547,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_iscntrl ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iscntrl`](../text.lm2#L1327):**
+**Call shape [`lmx_ea_iscntrl`](../text.lm2#L1466):**
 
 ```lm2
 text\ea_libc\lmx_ea_iscntrl(input_ch)
@@ -541,13 +577,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_isdigit ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isdigit`](../text.lm2#L1332):**
+**Call shape [`lmx_ea_isdigit`](../text.lm2#L1471):**
 
 ```lm2
 text\ea_libc\lmx_ea_isdigit(input_ch)
@@ -569,13 +607,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_isgraph ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isgraph`](../text.lm2#L1337):**
+**Call shape [`lmx_ea_isgraph`](../text.lm2#L1476):**
 
 ```lm2
 text\ea_libc\lmx_ea_isgraph(input_ch)
@@ -597,13 +637,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_islower ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_islower`](../text.lm2#L1342):**
+**Call shape [`lmx_ea_islower`](../text.lm2#L1481):**
 
 ```lm2
 text\ea_libc\lmx_ea_islower(input_ch)
@@ -625,13 +667,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_isprint ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isprint`](../text.lm2#L1347):**
+**Call shape [`lmx_ea_isprint`](../text.lm2#L1486):**
 
 ```lm2
 text\ea_libc\lmx_ea_isprint(input_ch)
@@ -653,13 +697,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_ispunct ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_ispunct`](../text.lm2#L1352):**
+**Call shape [`lmx_ea_ispunct`](../text.lm2#L1491):**
 
 ```lm2
 text\ea_libc\lmx_ea_ispunct(input_ch)
@@ -681,13 +727,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_isspace ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isspace`](../text.lm2#L1357):**
+**Call shape [`lmx_ea_isspace`](../text.lm2#L1496):**
 
 ```lm2
 text\ea_libc\lmx_ea_isspace(input_ch)
@@ -709,13 +757,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_isupper ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isupper`](../text.lm2#L1362):**
+**Call shape [`lmx_ea_isupper`](../text.lm2#L1501):**
 
 ```lm2
 text\ea_libc\lmx_ea_isupper(input_ch)
@@ -735,7 +785,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_iswalnum ( lmx_ea_wint_t codepoint )
@@ -743,7 +795,7 @@ int lmx_ea_iswalnum ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswalnum`](../text.lm2#L8489):**
+**Call shape [`lmx_ea_iswalnum`](../text.lm2#L9840):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
@@ -763,7 +815,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_iswalpha ( lmx_ea_wint_t codepoint )
@@ -771,7 +825,7 @@ int lmx_ea_iswalpha ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswalpha`](../text.lm2#L8494):**
+**Call shape [`lmx_ea_iswalpha`](../text.lm2#L9845):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
@@ -791,7 +845,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_iswblank ( lmx_ea_wint_t codepoint )
@@ -799,7 +855,7 @@ int lmx_ea_iswblank ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswblank`](../text.lm2#L8499):**
+**Call shape [`lmx_ea_iswblank`](../text.lm2#L9850):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
@@ -819,7 +875,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_iswcntrl ( lmx_ea_wint_t codepoint )
@@ -827,7 +885,7 @@ int lmx_ea_iswcntrl ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswcntrl`](../text.lm2#L8504):**
+**Call shape [`lmx_ea_iswcntrl`](../text.lm2#L9855):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
@@ -847,7 +905,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_iswdigit ( lmx_ea_wint_t codepoint )
@@ -855,7 +915,7 @@ int lmx_ea_iswdigit ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswdigit`](../text.lm2#L8509):**
+**Call shape [`lmx_ea_iswdigit`](../text.lm2#L9860):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
@@ -875,7 +935,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_iswgraph ( lmx_ea_wint_t codepoint )
@@ -883,7 +945,7 @@ int lmx_ea_iswgraph ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswgraph`](../text.lm2#L8514):**
+**Call shape [`lmx_ea_iswgraph`](../text.lm2#L9865):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
@@ -903,7 +965,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_iswlower ( lmx_ea_wint_t codepoint )
@@ -911,7 +975,7 @@ int lmx_ea_iswlower ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswlower`](../text.lm2#L8519):**
+**Call shape [`lmx_ea_iswlower`](../text.lm2#L9870):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
@@ -931,7 +995,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_iswprint ( lmx_ea_wint_t codepoint )
@@ -939,7 +1005,7 @@ int lmx_ea_iswprint ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswprint`](../text.lm2#L8524):**
+**Call shape [`lmx_ea_iswprint`](../text.lm2#L9875):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
@@ -959,7 +1025,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_iswpunct ( lmx_ea_wint_t codepoint )
@@ -967,7 +1035,7 @@ int lmx_ea_iswpunct ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswpunct`](../text.lm2#L8529):**
+**Call shape [`lmx_ea_iswpunct`](../text.lm2#L9880):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
@@ -987,7 +1055,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_iswspace ( lmx_ea_wint_t codepoint )
@@ -995,7 +1065,7 @@ int lmx_ea_iswspace ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswspace`](../text.lm2#L8534):**
+**Call shape [`lmx_ea_iswspace`](../text.lm2#L9885):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
@@ -1015,7 +1085,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_iswupper ( lmx_ea_wint_t codepoint )
@@ -1023,7 +1095,7 @@ int lmx_ea_iswupper ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswupper`](../text.lm2#L8539):**
+**Call shape [`lmx_ea_iswupper`](../text.lm2#L9890):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
@@ -1043,7 +1115,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_iswxdigit ( lmx_ea_wint_t codepoint )
@@ -1051,7 +1125,7 @@ int lmx_ea_iswxdigit ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswxdigit`](../text.lm2#L8544):**
+**Call shape [`lmx_ea_iswxdigit`](../text.lm2#L9895):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
@@ -1073,13 +1147,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_isxdigit ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isxdigit`](../text.lm2#L1367):**
+**Call shape [`lmx_ea_isxdigit`](../text.lm2#L1506):**
 
 ```lm2
 text\ea_libc\lmx_ea_isxdigit(input_ch)
@@ -1099,7 +1175,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.long` | — |
+| `value` | `long` | — |
+
+**LMX result type:** `long`.
 
 ```c
 long lmx_ea_labs ( long value )
@@ -1107,7 +1185,7 @@ long lmx_ea_labs ( long value )
 
 **Native result:** `long`.
 
-**Call shape [`lmx_ea_labs`](../math.lm2#L1338):**
+**Call shape [`lmx_ea_labs`](../math.lm2#L1374):**
 
 ```lm2
 math\ea_libc\lmx_ea_labs(input_value)
@@ -1127,8 +1205,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.long` | — |
-| `b` | `c.long` | — |
+| `a` | `long` | — |
+| `b` | `long` | — |
+
+**LMX result type:** `ldiv_t`.
 
 ```c
 ldiv_t lmx_ea_ldiv ( long a , long b )
@@ -1136,7 +1216,7 @@ ldiv_t lmx_ea_ldiv ( long a , long b )
 
 **Native result:** `ldiv_t`.
 
-**Call shape [`lmx_ea_ldiv`](../math.lm2#L1329):**
+**Call shape [`lmx_ea_ldiv`](../math.lm2#L1365):**
 
 ```lm2
 math\ea_libc\lmx_ea_ldiv(input_a input_b)
@@ -1156,7 +1236,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_bundles_extra_ea_libc_long_long_83c60dc631` | — |
+| `value` | `longlong` | — |
+
+**LMX result type:** `longlong`.
 
 ```c
 long long lmx_ea_llabs ( long long value )
@@ -1164,7 +1246,7 @@ long long lmx_ea_llabs ( long long value )
 
 **Native result:** `long long`.
 
-**Call shape [`lmx_ea_llabs`](../math.lm2#L1308):**
+**Call shape [`lmx_ea_llabs`](../math.lm2#L1404):**
 
 ```lm2
 math\ea_libc\lmx_ea_llabs(input_value)
@@ -1184,8 +1266,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_ea_libc_long_long_83c60dc631` | — |
-| `b` | `c.lmx_bundles_extra_ea_libc_long_long_83c60dc631` | — |
+| `a` | `longlong` | — |
+| `b` | `longlong` | — |
+
+**LMX result type:** `lldiv_t`.
 
 ```c
 lldiv_t lmx_ea_lldiv ( long long a , long long b )
@@ -1193,7 +1277,7 @@ lldiv_t lmx_ea_lldiv ( long long a , long long b )
 
 **Native result:** `lldiv_t`.
 
-**Call shape [`lmx_ea_lldiv`](../math.lm2#L1299):**
+**Call shape [`lmx_ea_lldiv`](../math.lm2#L1395):**
 
 ```lm2
 math\ea_libc\lmx_ea_lldiv(input_a input_b)
@@ -1213,9 +1297,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `src` | `const_void_ptr` | — |
 | `value` | `int` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * lmx_ea_memchr ( const void * src , int value , size_t n )
@@ -1223,7 +1309,7 @@ void * lmx_ea_memchr ( const void * src , int value , size_t n )
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_memchr`](../os.lm2#L3615):**
+**Call shape [`lmx_ea_memchr`](../os.lm2#L4594):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
@@ -1243,9 +1329,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
-| `b` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `a` | `const_void_ptr` | — |
+| `b` | `const_void_ptr` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_memcmp ( const void * a , const void * b , size_t n )
@@ -1253,7 +1341,7 @@ int lmx_ea_memcmp ( const void * a , const void * b , size_t n )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_memcmp`](../os.lm2#L3601):**
+**Call shape [`lmx_ea_memcmp`](../os.lm2#L4580):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
@@ -1274,8 +1362,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dst` | `@` | — |
-| `src` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `src` | `const_void_ptr` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * lmx_ea_memcpy ( void * dst , const void * src , size_t n )
@@ -1283,7 +1373,7 @@ void * lmx_ea_memcpy ( void * dst , const void * src , size_t n )
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_memcpy`](../os.lm2#L3652):**
+**Call shape [`lmx_ea_memcpy`](../os.lm2#L4631):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
@@ -1303,10 +1393,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hay` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `hay` | `const_void_ptr` | — |
 | `hay_n` | `size_t` | — |
-| `needle` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `needle` | `const_void_ptr` | — |
 | `needle_n` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * lmx_ea_memmem ( const void * hay , size_t hay_n , const void * needle , size_t needle_n )
@@ -1314,7 +1406,7 @@ void * lmx_ea_memmem ( const void * hay , size_t hay_n , const void * needle , s
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_memmem`](../os.lm2#L3638):**
+**Call shape [`lmx_ea_memmem`](../os.lm2#L4617):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_n)
@@ -1335,8 +1427,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dst` | `@` | — |
-| `src` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `src` | `const_void_ptr` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * lmx_ea_memmove ( void * dst , const void * src , size_t n )
@@ -1344,7 +1438,7 @@ void * lmx_ea_memmove ( void * dst , const void * src , size_t n )
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_memmove`](../os.lm2#L3659):**
+**Call shape [`lmx_ea_memmove`](../os.lm2#L4638):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
@@ -1364,9 +1458,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `src` | `const_void_ptr` | — |
 | `value` | `int` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * lmx_ea_memrchr ( const void * src , int value , size_t n )
@@ -1374,7 +1470,7 @@ void * lmx_ea_memrchr ( const void * src , int value , size_t n )
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_memrchr`](../os.lm2#L3622):**
+**Call shape [`lmx_ea_memrchr`](../os.lm2#L4601):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
@@ -1398,13 +1494,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `value` | `int` | — |
 | `n` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * lmx_ea_memset ( void * dst , int value , size_t n )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_memset`](../os.lm2#L3673):**
+**Call shape [`lmx_ea_memset`](../os.lm2#L4652):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
@@ -1427,7 +1525,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `base` | `@` | — |
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
-| `compare` | `c.lmx_bundles_extra_ea_libc_int_readonly_void_readonly_void_bdd57819e8` | — |
+| `compare` | `comparator` | — |
 
 ```c
 void lmx_ea_qsort ( void * base , size_t count , size_t size , int ( * compare ) ( const void * , const void * ) )
@@ -1435,7 +1533,7 @@ void lmx_ea_qsort ( void * base , size_t count , size_t size , int ( * compare )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_ea_qsort`](../seq.lm2#L1975):**
+**Call shape [`lmx_ea_qsort`](../seq.lm2#L2336):**
 
 ```lm2
 seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
@@ -1459,7 +1557,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
 | `context` | `@` | — |
-| `compare` | `c.lmx_bundles_extra_ea_libc_int_void_readonly_void_readonly_void_23ac475e4e` | — |
+| `compare` | `context_comparator` | — |
 
 ```c
 void lmx_ea_qsort_r ( void * base , size_t count , size_t size , void * context , int ( * compare ) ( void * , const void * , const void * ) )
@@ -1467,7 +1565,7 @@ void lmx_ea_qsort_r ( void * base , size_t count , size_t size , void * context 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_ea_qsort_r`](../seq.lm2#L2009):**
+**Call shape [`lmx_ea_qsort_r`](../seq.lm2#L2370):**
 
 ```lm2
 seq\ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input_compare)
@@ -1487,13 +1585,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_rand ( void )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_rand`](../random.lm2#L207):**
+**Call shape [`lmx_ea_rand`](../random.lm2#L287):**
 
 ```lm2
 random\ea_libc\lmx_ea_rand()
@@ -1513,7 +1613,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_bundles_extra_ea_libc_unsigned_int_deb30ac336` | — |
+| `state` | `@uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_rand_r ( unsigned int * state )
@@ -1521,7 +1623,7 @@ int lmx_ea_rand_r ( unsigned int * state )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_rand_r`](../random.lm2#L198):**
+**Call shape [`lmx_ea_rand_r`](../random.lm2#L297):**
 
 ```lm2
 random\ea_libc\lmx_ea_rand_r(input_state)
@@ -1541,7 +1643,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `unsigned` | — |
+| `seed` | `uint` | — |
 
 ```c
 void lmx_ea_srand ( unsigned int seed )
@@ -1549,7 +1651,7 @@ void lmx_ea_srand ( unsigned int seed )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_ea_srand`](../random.lm2#L216):**
+**Call shape [`lmx_ea_srand`](../random.lm2#L306):**
 
 ```lm2
 random\ea_libc\lmx_ea_srand(input_seed)
@@ -1569,8 +1671,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
 | `c` | `int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * lmx_ea_strchr ( const char * s , int c )
@@ -1578,7 +1682,7 @@ char * lmx_ea_strchr ( const char * s , int c )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strchr`](../text.lm2#L1421):**
+**Call shape [`lmx_ea_strchr`](../text.lm2#L1560):**
 
 ```lm2
 text\ea_libc\lmx_ea_strchr(input_s input_c)
@@ -1598,8 +1702,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
 | `c` | `int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * lmx_ea_strchrnul ( const char * s , int c )
@@ -1607,7 +1713,7 @@ char * lmx_ea_strchrnul ( const char * s , int c )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strchrnul`](../text.lm2#L1427):**
+**Call shape [`lmx_ea_strchrnul`](../text.lm2#L1566):**
 
 ```lm2
 text\ea_libc\lmx_ea_strchrnul(input_s input_c)
@@ -1627,8 +1733,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `b` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `a` | `const_char_ptr` | — |
+| `b` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_strcmp ( const char * a , const char * b )
@@ -1636,7 +1744,7 @@ int lmx_ea_strcmp ( const char * a , const char * b )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_strcmp`](../text.lm2#L1229):**
+**Call shape [`lmx_ea_strcmp`](../text.lm2#L1368):**
 
 ```lm2
 text\ea_libc\lmx_ea_strcmp(input_a input_b)
@@ -1656,8 +1764,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `b` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `a` | `const_char_ptr` | — |
+| `b` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_strcoll ( const char * a , const char * b )
@@ -1665,7 +1775,7 @@ int lmx_ea_strcoll ( const char * a , const char * b )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_strcoll`](../text.lm2#L1235):**
+**Call shape [`lmx_ea_strcoll`](../text.lm2#L1374):**
 
 ```lm2
 text\ea_libc\lmx_ea_strcoll(input_a input_b)
@@ -1685,8 +1795,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `reject` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
+| `reject` | `const_char_ptr` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t lmx_ea_strcspn ( const char * s , const char * reject )
@@ -1694,7 +1806,7 @@ size_t lmx_ea_strcspn ( const char * s , const char * reject )
 
 **Native result:** `size_t`.
 
-**Call shape [`lmx_ea_strcspn`](../text.lm2#L1279):**
+**Call shape [`lmx_ea_strcspn`](../text.lm2#L1418):**
 
 ```lm2
 text\ea_libc\lmx_ea_strcspn(input_s input_reject)
@@ -1714,7 +1826,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * lmx_ea_strdup ( const char * s )
@@ -1722,7 +1836,7 @@ char * lmx_ea_strdup ( const char * s )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strdup`](../text.lm2#L1288):**
+**Call shape [`lmx_ea_strdup`](../text.lm2#L1427):**
 
 ```lm2
 text\ea_libc\lmx_ea_strdup(input_s)
@@ -1742,7 +1856,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t lmx_ea_strlen ( const char * s )
@@ -1750,7 +1866,7 @@ size_t lmx_ea_strlen ( const char * s )
 
 **Native result:** `size_t`.
 
-**Call shape [`lmx_ea_strlen`](../text.lm2#L1297):**
+**Call shape [`lmx_ea_strlen`](../text.lm2#L1436):**
 
 ```lm2
 text\ea_libc\lmx_ea_strlen(input_s)
@@ -1770,9 +1886,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `b` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `a` | `const_char_ptr` | — |
+| `b` | `const_char_ptr` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_strncmp ( const char * a , const char * b , size_t n )
@@ -1780,7 +1898,7 @@ int lmx_ea_strncmp ( const char * a , const char * b , size_t n )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_strncmp`](../text.lm2#L1396):**
+**Call shape [`lmx_ea_strncmp`](../text.lm2#L1535):**
 
 ```lm2
 text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
@@ -1800,8 +1918,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * lmx_ea_strndup ( const char * s , size_t n )
@@ -1809,7 +1929,7 @@ char * lmx_ea_strndup ( const char * s , size_t n )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strndup`](../text.lm2#L1483):**
+**Call shape [`lmx_ea_strndup`](../text.lm2#L1622):**
 
 ```lm2
 text\ea_libc\lmx_ea_strndup(input_s input_n)
@@ -1829,8 +1949,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
 | `max_n` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t lmx_ea_strnlen ( const char * s , size_t max_n )
@@ -1838,7 +1960,7 @@ size_t lmx_ea_strnlen ( const char * s , size_t max_n )
 
 **Native result:** `size_t`.
 
-**Call shape [`lmx_ea_strnlen`](../text.lm2#L1472):**
+**Call shape [`lmx_ea_strnlen`](../text.lm2#L1611):**
 
 ```lm2
 text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
@@ -1858,9 +1980,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `needle` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
+| `needle` | `const_char_ptr` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * lmx_ea_strnstr ( const char * s , const char * needle , size_t n )
@@ -1868,7 +1992,7 @@ char * lmx_ea_strnstr ( const char * s , const char * needle , size_t n )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strnstr`](../text.lm2#L1409):**
+**Call shape [`lmx_ea_strnstr`](../text.lm2#L1548):**
 
 ```lm2
 text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
@@ -1888,8 +2012,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `accept` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
+| `accept` | `const_char_ptr` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * lmx_ea_strpbrk ( const char * s , const char * accept )
@@ -1897,7 +2023,7 @@ char * lmx_ea_strpbrk ( const char * s , const char * accept )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strpbrk`](../text.lm2#L1246):**
+**Call shape [`lmx_ea_strpbrk`](../text.lm2#L1385):**
 
 ```lm2
 text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
@@ -1917,8 +2043,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
 | `c` | `int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * lmx_ea_strrchr ( const char * s , int c )
@@ -1926,7 +2054,7 @@ char * lmx_ea_strrchr ( const char * s , int c )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strrchr`](../text.lm2#L1433):**
+**Call shape [`lmx_ea_strrchr`](../text.lm2#L1572):**
 
 ```lm2
 text\ea_libc\lmx_ea_strrchr(input_s input_c)
@@ -1946,8 +2074,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `accept` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
+| `accept` | `const_char_ptr` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t lmx_ea_strspn ( const char * s , const char * accept )
@@ -1955,7 +2085,7 @@ size_t lmx_ea_strspn ( const char * s , const char * accept )
 
 **Native result:** `size_t`.
 
-**Call shape [`lmx_ea_strspn`](../text.lm2#L1257):**
+**Call shape [`lmx_ea_strspn`](../text.lm2#L1396):**
 
 ```lm2
 text\ea_libc\lmx_ea_strspn(input_s input_accept)
@@ -1975,8 +2105,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `needle` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
+| `needle` | `const_char_ptr` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * lmx_ea_strstr ( const char * s , const char * needle )
@@ -1984,7 +2116,7 @@ char * lmx_ea_strstr ( const char * s , const char * needle )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strstr`](../text.lm2#L1268):**
+**Call shape [`lmx_ea_strstr`](../text.lm2#L1407):**
 
 ```lm2
 text\ea_libc\lmx_ea_strstr(input_s input_needle)
@@ -2005,7 +2137,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@char` | — |
-| `delimiters` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `delimiters` | `const_char_ptr` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * lmx_ea_strtok ( char * s , const char * delimiters )
@@ -2013,7 +2147,7 @@ char * lmx_ea_strtok ( char * s , const char * delimiters )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strtok`](../text.lm2#L1495):**
+**Call shape [`lmx_ea_strtok`](../text.lm2#L1634):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
@@ -2034,8 +2168,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@char` | — |
-| `delimiters` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `delimiters` | `const_char_ptr` | — |
 | `state` | `@@char` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * lmx_ea_strtok_r ( char * s , const char * delimiters , char * * state )
@@ -2043,7 +2179,7 @@ char * lmx_ea_strtok_r ( char * s , const char * delimiters , char * * state )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strtok_r`](../text.lm2#L1509):**
+**Call shape [`lmx_ea_strtok_r`](../text.lm2#L1648):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
@@ -2063,9 +2199,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
 | `end` | `@@char` | — |
 | `base` | `int` | — |
+
+**LMX result type:** `longlong`.
 
 ```c
 long long lmx_ea_strtoll ( const char * s , char * * end , int base )
@@ -2073,7 +2211,7 @@ long long lmx_ea_strtoll ( const char * s , char * * end , int base )
 
 **Native result:** `long long`.
 
-**Call shape [`lmx_ea_strtoll`](../text.lm2#L1447):**
+**Call shape [`lmx_ea_strtoll`](../text.lm2#L1586):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
@@ -2093,9 +2231,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
 | `end` | `@@char` | — |
 | `base` | `int` | — |
+
+**LMX result type:** `ulonglong`.
 
 ```c
 unsigned long long lmx_ea_strtoull ( const char * s , char * * end , int base )
@@ -2103,7 +2243,7 @@ unsigned long long lmx_ea_strtoull ( const char * s , char * * end , int base )
 
 **Native result:** `unsigned long long`.
 
-**Call shape [`lmx_ea_strtoull`](../text.lm2#L1460):**
+**Call shape [`lmx_ea_strtoull`](../text.lm2#L1599):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
@@ -2125,13 +2265,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_toascii ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_toascii`](../text.lm2#L1372):**
+**Call shape [`lmx_ea_toascii`](../text.lm2#L1511):**
 
 ```lm2
 text\ea_libc\lmx_ea_toascii(input_ch)
@@ -2153,13 +2295,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_tolower ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_tolower`](../text.lm2#L1377):**
+**Call shape [`lmx_ea_tolower`](../text.lm2#L1516):**
 
 ```lm2
 text\ea_libc\lmx_ea_tolower(input_ch)
@@ -2181,13 +2325,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ch` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_ea_toupper ( int ch )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_toupper`](../text.lm2#L1382):**
+**Call shape [`lmx_ea_toupper`](../text.lm2#L1521):**
 
 ```lm2
 text\ea_libc\lmx_ea_toupper(input_ch)
@@ -2207,7 +2353,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**LMX result type:** `lmx_ea_wint_t`.
 
 ```c
 lmx_ea_wint_t lmx_ea_towlower ( lmx_ea_wint_t codepoint )
@@ -2215,7 +2363,7 @@ lmx_ea_wint_t lmx_ea_towlower ( lmx_ea_wint_t codepoint )
 
 **Native result:** `lmx_ea_wint_t`.
 
-**Call shape [`lmx_ea_towlower`](../text.lm2#L8475):**
+**Call shape [`lmx_ea_towlower`](../text.lm2#L9826):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
@@ -2235,7 +2383,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**LMX result type:** `lmx_ea_wint_t`.
 
 ```c
 lmx_ea_wint_t lmx_ea_towupper ( lmx_ea_wint_t codepoint )
@@ -2243,7 +2393,7 @@ lmx_ea_wint_t lmx_ea_towupper ( lmx_ea_wint_t codepoint )
 
 **Native result:** `lmx_ea_wint_t`.
 
-**Call shape [`lmx_ea_towupper`](../text.lm2#L8480):**
+**Call shape [`lmx_ea_towupper`](../text.lm2#L9831):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
@@ -2263,8 +2413,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `c.lmx_bundles_extra_ea_libc_readonly_lmx_ea_wchar_t_55b07ed1d9` | — |
+| `text` | `@const_lmx_ea_wchar_t` | — |
 | `count` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_wcswidth ( const lmx_ea_wchar_t * text , size_t count )
@@ -2272,7 +2424,7 @@ int lmx_ea_wcswidth ( const lmx_ea_wchar_t * text , size_t count )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_wcswidth`](../text.lm2#L8556):**
+**Call shape [`lmx_ea_wcswidth`](../text.lm2#L9907):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
@@ -2292,7 +2444,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wchar_t` | — |
+| `codepoint` | `lmx_ea_wchar_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_ea_wcwidth ( lmx_ea_wchar_t codepoint )
@@ -2300,7 +2454,7 @@ int lmx_ea_wcwidth ( lmx_ea_wchar_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_wcwidth`](../text.lm2#L8465):**
+**Call shape [`lmx_ea_wcwidth`](../text.lm2#L9806):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)

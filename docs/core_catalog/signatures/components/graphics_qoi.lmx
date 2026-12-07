@@ -13,16 +13,16 @@ C99SignatureData_graphics_qoi:
 
 C99Signatures_graphics_qoi:
     Facades:
-        qoi_decode :: image\qoi\mixed_c_lmx_graphics_qoi_readonly_void_6c3fac0109_int_ref_c_qoi_desc_int\data_size_desc_channels_to_ref_
-        qoi_encode :: image\qoi\mixed_c_lmx_graphics_qoi_readonly_void_6c3fac0109_c_lmx_graphics_qoi_e326533fa434\data_desc_out_len_to_ref_
-        qoi_read :: image\qoi\mixed_c_lmx_graphics_qoi_readonly_char_cb6b0f6e1b_ref_c_qoi_desc_int\filename_desc_channels_to_ref_
-        qoi_write :: image\qoi\mixed_c_lmx_graphics_qoi_readonly_char_cb6b0f6e1b_c_lmx_graphics_qoi_9ec0e1dc2884\filename_data_desc_to_int
+        qoi_decode :: image\qoi\mixed_const_void_ptr_int_ref_qoi_desc_int\data_size_desc_channels_to_ref_
+        qoi_encode :: image\qoi\mixed_const_void_ptr_ref_const_qoi_desc_ref_int\data_desc_out_len_to_ref_
+        qoi_read :: image\qoi\mixed_const_char_ptr_ref_qoi_desc_int\filename_desc_channels_to_ref_
+        qoi_write :: image\qoi\mixed_const_char_ptr_const_void_ptr_ref_const_qoi_desc\filename_data_desc_to_int
     Native:
-        qoi_decode :: image\qoi\mixed_c_lmx_graphics_qoi_readonly_void_6c3fac0109_int_ref_c_qoi_desc_int\data_size_desc_channels_to_ref_
-        qoi_encode :: image\qoi\mixed_c_lmx_graphics_qoi_readonly_void_6c3fac0109_c_lmx_graphics_qoi_e326533fa434\data_desc_out_len_to_ref_
-        qoi_read :: image\qoi\mixed_c_lmx_graphics_qoi_readonly_char_cb6b0f6e1b_ref_c_qoi_desc_int\filename_desc_channels_to_ref_
+        qoi_decode :: image\qoi\mixed_const_void_ptr_int_ref_qoi_desc_int\data_size_desc_channels_to_ref_
+        qoi_encode :: image\qoi\mixed_const_void_ptr_ref_const_qoi_desc_ref_int\data_desc_out_len_to_ref_
+        qoi_read :: image\qoi\mixed_const_char_ptr_ref_qoi_desc_int\filename_desc_channels_to_ref_
         qoi_read_32 :: C99SignatureData_graphics_qoi\d_6c3417b6bef6215d169f
-        qoi_write :: image\qoi\mixed_c_lmx_graphics_qoi_readonly_char_cb6b0f6e1b_c_lmx_graphics_qoi_9ec0e1dc2884\filename_data_desc_to_int
+        qoi_write :: image\qoi\mixed_const_char_ptr_const_void_ptr_ref_const_qoi_desc\filename_data_desc_to_int
         qoi_write_32 :: C99SignatureData_graphics_qoi\d_e0181dfbaf472c6e7eb3
 
 C99SignatureIndex_graphics_qoi:

@@ -427,100 +427,100 @@ C99SignatureData_media_dr_wav:
 
 C99Signatures_media_dr_wav:
     Facades:
-        drwav_alaw_to_f32 :: audio\dr_wav\mixed_ref_float_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_alaw_to_s16 :: audio\dr_wav\mixed_ref_c_drwav_int16_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_alaw_to_s32 :: audio\dr_wav\mixed_ref_c_drwav_int32_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_bytes_to_f32 :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5\data_to_float
-        drwav_bytes_to_s16 :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5\data_to_c_drwav_int16
-        drwav_bytes_to_s32 :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5\data_to_c_drwav_int32
-        drwav_bytes_to_s64 :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5\data_to_c_drwav_int64
-        drwav_bytes_to_u16 :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5\data_to_c_drwav_uint16
-        drwav_bytes_to_u32 :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5\data_to_c_drwav_uint32
-        drwav_bytes_to_u64 :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5\data_to_c_drwav_uint64
-        drwav_f32_to_s16 :: audio\dr_wav\mixed_ref_c_drwav_int16_c_lmx_media_dr_wav_readonly_float_965ace7e6a_size_t\pOut_pIn_sampleCount_to_void
-        drwav_f32_to_s32 :: audio\dr_wav\mixed_ref_c_drwav_int32_c_lmx_media_dr_wav_readonly_float_965ace7e6a_size_t\pOut_pIn_sampleCount_to_void
-        drwav_f64_to_f32 :: audio\dr_wav\mixed_ref_float_c_lmx_media_dr_wav_readonly_double_229eb338aa_size_t\pOut_pIn_sampleCount_to_void
-        drwav_f64_to_s16 :: audio\dr_wav\mixed_ref_c_drwav_int16_c_lmx_media_dr_wav_readonly_double_229eb338aa_size_t\pOut_pIn_sampleCount_to_void
-        drwav_f64_to_s32 :: audio\dr_wav\mixed_ref_c_drwav_int32_c_lmx_media_dr_wav_readonly_double_229eb338aa_size_t\pOut_pIn_sampleCount_to_void
-        drwav_fmt_get_format :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_fmt_02574b1a9e\pFMT_to_c_drwav_uint16
-        drwav_fourcc_equal :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_c_lmx_media_661ff9e00619\ab_to_c_drwav_bool32
-        drwav_free :: audio\dr_wav\mixed_ref__c_lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6\p_pAllocationCallbacks_to_void
-        drwav_get_cursor_in_pcm_frames :: audio\dr_wav\mixed_ref_c_drwav_ref_c_drwav_uint64\pWav_pCursor_to_c_drwav_result
-        drwav_get_length_in_pcm_frames :: audio\dr_wav\mixed_ref_c_drwav_ref_c_drwav_uint64\pWav_pLength_to_c_drwav_result
-        drwav_guid_equal :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_16_cc7e42d058\ab_to_c_drwav_bool32
-        drwav_init :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_read_proc_c_drwav_seek_proc_c_drwav_tell_p_852a4b264e2c\pWav_onRead_onSeek_onTell_pUserData_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_ex :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_read_proc_c_drwav_seek_proc_c_drwav_tell_p_360a8e269194\pWav_onRead_onSeek_onTell_onChunk_pReadSeekTellUserData_pChunkUserDa_7db4f6b36a22
-        drwav_init_file :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_lmx_19c8ecf69af9\pWav_filename_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_ex :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_drwa_75de3825d80b\pWav_filename_onChunk_pChunkUserData_flags_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_ex_w :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_d_2ca2854dcd3f\pWav_filename_onChunk_pChunkUserData_flags_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_w :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_l_23148882c653\pWav_filename_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_with_metadata :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_drwa_3922e0bf73f1\pWav_filename_flags_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_with_metadata_w :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_d_99e2abada179\pWav_filename_flags_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_write :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_lmx_78f54cb086d7\pWav_filename_pFormat_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_write_sequential :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_lmx_6e8c68e74d2c\pWav_filename_pFormat_totalSampleCount_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_write_sequential_pcm_frames :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_lmx_6e8c68e74d2c\pWav_filename_pFormat_totalPCMFrameCount_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_write_sequential_pcm_frames_w :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_l_2f92c76156aa\pWav_filename_pFormat_totalPCMFrameCount_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_write_sequential_w :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_l_2f92c76156aa\pWav_filename_pFormat_totalSampleCount_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_write_w :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_l_8b226d9adc61\pWav_filename_pFormat_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_memory :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_void_6a23e8ab77_size_t_18e620fb2a99\pWav_data_dataSize_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_memory_ex :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_void_6a23e8ab77_size_t_bfe92f189e95\pWav_data_dataSize_onChunk_pChunkUserData_flags_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_memory_with_metadata :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_void_6a23e8ab77_size_t_920b85849330\pWav_data_dataSize_flags_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_memory_write :: audio\dr_wav\mixed_ref_c_drwav_ref_ref__ref_size_t_c_lmx_media_dr_wav_readonly_dr_493eec8f5090\pWav_ppData_pDataSize_pFormat_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_memory_write_sequential :: audio\dr_wav\mixed_ref_c_drwav_ref_ref__ref_size_t_c_lmx_media_dr_wav_readonly_dr_682065c431f5\pWav_ppData_pDataSize_pFormat_totalSampleCount_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_memory_write_sequential_pcm_frames :: audio\dr_wav\mixed_ref_c_drwav_ref_ref__ref_size_t_c_lmx_media_dr_wav_readonly_dr_682065c431f5\pWav_ppData_pDataSize_pFormat_totalPCMFrameCount_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_with_metadata :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_read_proc_c_drwav_seek_proc_c_drwav_tell_p_f0e91e6bb2f0\pWav_onRead_onSeek_onTell_pUserData_flags_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_write :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_drwav_data_format_628b_e5373ef431f3\pWav_pFormat_onWrite_onSeek_pUserData_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_write_sequential :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_drwav_data_format_628b_76d2d9f8c740\pWav_pFormat_totalSampleCount_onWrite_pUserData_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_write_sequential_pcm_frames :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_drwav_data_format_628b_76d2d9f8c740\pWav_pFormat_totalPCMFrameCount_onWrite_pUserData_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_write_with_metadata :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_drwav_data_format_628b_5f1659d8b55c\pWav_pFormat_onWrite_onSeek_pUserData_pAllocationCallbacks_pMetadata_2f31ee41cc03
-        drwav_mulaw_to_f32 :: audio\dr_wav\mixed_ref_float_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_mulaw_to_s16 :: audio\dr_wav\mixed_ref_c_drwav_int16_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_mulaw_to_s32 :: audio\dr_wav\mixed_ref_c_drwav_int32_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_open_and_read_pcm_frames_f32 :: audio\dr_wav\mixed_c_drwav_read_proc_c_drwav_seek_proc_c_drwav_tell_proc_ref__c_l_7047ac240a17\onRead_onSeek_onTell_pUserData_channelsOut_sampleRateOut_totalFrameC_4d5b9af2281c
-        drwav_open_and_read_pcm_frames_s16 :: audio\dr_wav\mixed_c_drwav_read_proc_c_drwav_seek_proc_c_drwav_tell_proc_ref__c_l_7047ac240a17\onRead_onSeek_onTell_pUserData_channelsOut_sampleRateOut_totalFrameC_8bd98c958e95
-        drwav_open_and_read_pcm_frames_s32 :: audio\dr_wav\mixed_c_drwav_read_proc_c_drwav_seek_proc_c_drwav_tell_proc_ref__c_l_7047ac240a17\onRead_onSeek_onTell_pUserData_channelsOut_sampleRateOut_totalFrameC_5746cbe53522
-        drwav_open_file_and_read_pcm_frames_f32 :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_lmx_media_dr_wav_7eb7ceda3db5\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCallbacks_to_ref_float
-        drwav_open_file_and_read_pcm_frames_f32_w :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_lmx_media_dr_884bea175e09\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCallbacks_to_ref_float
-        drwav_open_file_and_read_pcm_frames_s16 :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_lmx_media_dr_wav_7eb7ceda3db5\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_83dd77a0ce5f
-        drwav_open_file_and_read_pcm_frames_s16_w :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_lmx_media_dr_884bea175e09\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_83dd77a0ce5f
-        drwav_open_file_and_read_pcm_frames_s32 :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_lmx_media_dr_wav_7eb7ceda3db5\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_d8ebbab9cfdc
-        drwav_open_file_and_read_pcm_frames_s32_w :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_lmx_media_dr_884bea175e09\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_d8ebbab9cfdc
-        drwav_open_memory_and_read_pcm_frames_f32 :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_void_6a23e8ab77_size_t_c_lmx_media_49eadd10b203\data_dataSize_channelsOut_sampleRateOut_totalFrameCountOut_pAllocati_ae9a666143ea
-        drwav_open_memory_and_read_pcm_frames_s16 :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_void_6a23e8ab77_size_t_c_lmx_media_49eadd10b203\data_dataSize_channelsOut_sampleRateOut_totalFrameCountOut_pAllocati_ce73205b90b5
-        drwav_open_memory_and_read_pcm_frames_s32 :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_void_6a23e8ab77_size_t_c_lmx_media_49eadd10b203\data_dataSize_channelsOut_sampleRateOut_totalFrameCountOut_pAllocati_06e0c317875b
-        drwav_read_pcm_frames :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_be :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_f32 :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_float\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_f32be :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_float\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_f32le :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_float\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_le :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_s16 :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_c_drwav_int16\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_s16be :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_c_drwav_int16\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_s16le :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_c_drwav_int16\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_s32 :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_c_drwav_int32\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_s32be :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_c_drwav_int32\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_s32le :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_c_drwav_int32\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_raw :: audio\dr_wav\mixed_ref_c_drwav_size_t_ref_\pWav_bytesToRead_pBufferOut_to_size_t
-        drwav_s16_to_f32 :: audio\dr_wav\mixed_ref_float_c_lmx_media_dr_wav_readonly_drwav_int16_9250b515d7_size_t\pOut_pIn_sampleCount_to_void
-        drwav_s16_to_s32 :: audio\dr_wav\mixed_ref_c_drwav_int32_c_lmx_media_dr_wav_readonly_drwav_int16_9250b515d7_size_t\pOut_pIn_sampleCount_to_void
-        drwav_s24_to_f32 :: audio\dr_wav\mixed_ref_float_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_s24_to_s16 :: audio\dr_wav\mixed_ref_c_drwav_int16_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_s24_to_s32 :: audio\dr_wav\mixed_ref_c_drwav_int32_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_s32_to_f32 :: audio\dr_wav\mixed_ref_float_c_lmx_media_dr_wav_readonly_drwav_int32_c8f796e693_size_t\pOut_pIn_sampleCount_to_void
-        drwav_s32_to_s16 :: audio\dr_wav\mixed_ref_c_drwav_int16_c_lmx_media_dr_wav_readonly_drwav_int32_c8f796e693_size_t\pOut_pIn_sampleCount_to_void
-        drwav_seek_to_pcm_frame :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64\pWav_targetFrameIndex_to_c_drwav_bool32
-        drwav_take_ownership_of_metadata :: audio\dr_wav\ref_c_drwav\pWav_to_ref_c_drwav_metadata
-        drwav_target_write_size_bytes :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed_c_drw_d6a3b3b3c50d\pFormat_totalFrameCount_pMetadata_metadataCount_to_c_drwav_uint64
-        drwav_u8_to_f32 :: audio\dr_wav\mixed_ref_float_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_u8_to_s16 :: audio\dr_wav\mixed_ref_c_drwav_int16_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_u8_to_s32 :: audio\dr_wav\mixed_ref_c_drwav_int32_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_uninit :: audio\dr_wav\ref_c_drwav\pWav_to_c_drwav_result
-        drwav_version :: audio\dr_wav\ref_c_drwav_uint32\pMajor_pMinor_pRevision_to_void
-        drwav_version_string :: audio\dr_wav\none\empty_to_c_lmx_media_dr_wav_readonly_char_103d081e5d
-        drwav_write_pcm_frames :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_c_lmx_media_dr_wav_readonly_void_6a23e8ab77\pWav_framesToWrite_pData_to_c_drwav_uint64
-        drwav_write_pcm_frames_be :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_c_lmx_media_dr_wav_readonly_void_6a23e8ab77\pWav_framesToWrite_pData_to_c_drwav_uint64
-        drwav_write_pcm_frames_le :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_c_lmx_media_dr_wav_readonly_void_6a23e8ab77\pWav_framesToWrite_pData_to_c_drwav_uint64
-        drwav_write_raw :: audio\dr_wav\mixed_ref_c_drwav_size_t_c_lmx_media_dr_wav_readonly_void_6a23e8ab77\pWav_bytesToWrite_pData_to_size_t
+        drwav_alaw_to_f32 :: audio\dr_wav\mixed_ref_float_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_alaw_to_s16 :: audio\dr_wav\mixed_ref_drwav_int16_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_alaw_to_s32 :: audio\dr_wav\mixed_ref_drwav_int32_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_bytes_to_f32 :: audio\dr_wav\ref_const_drwav_uint8\data_to_float
+        drwav_bytes_to_s16 :: audio\dr_wav\ref_const_drwav_uint8\data_to_drwav_int16
+        drwav_bytes_to_s32 :: audio\dr_wav\ref_const_drwav_uint8\data_to_drwav_int32
+        drwav_bytes_to_s64 :: audio\dr_wav\ref_const_drwav_uint8\data_to_drwav_int64
+        drwav_bytes_to_u16 :: audio\dr_wav\ref_const_drwav_uint8\data_to_drwav_uint16
+        drwav_bytes_to_u32 :: audio\dr_wav\ref_const_drwav_uint8\data_to_drwav_uint32
+        drwav_bytes_to_u64 :: audio\dr_wav\ref_const_drwav_uint8\data_to_drwav_uint64
+        drwav_f32_to_s16 :: audio\dr_wav\mixed_ref_drwav_int16_const_float_ptr_size_t\pOut_pIn_sampleCount_to_void
+        drwav_f32_to_s32 :: audio\dr_wav\mixed_ref_drwav_int32_const_float_ptr_size_t\pOut_pIn_sampleCount_to_void
+        drwav_f64_to_f32 :: audio\dr_wav\mixed_ref_float_const_double_ptr_size_t\pOut_pIn_sampleCount_to_void
+        drwav_f64_to_s16 :: audio\dr_wav\mixed_ref_drwav_int16_const_double_ptr_size_t\pOut_pIn_sampleCount_to_void
+        drwav_f64_to_s32 :: audio\dr_wav\mixed_ref_drwav_int32_const_double_ptr_size_t\pOut_pIn_sampleCount_to_void
+        drwav_fmt_get_format :: audio\dr_wav\ref_const_drwav_fmt\pFMT_to_drwav_uint16
+        drwav_fourcc_equal :: audio\dr_wav\mixed_ref_const_drwav_uint8_const_char_ptr\ab_to_drwav_bool32
+        drwav_free :: audio\dr_wav\mixed_ref__ref_const_drwav_allocation_callbacks\p_pAllocationCallbacks_to_void
+        drwav_get_cursor_in_pcm_frames :: audio\dr_wav\mixed_ref_drwav_ref_drwav_uint64\pWav_pCursor_to_drwav_result
+        drwav_get_length_in_pcm_frames :: audio\dr_wav\mixed_ref_drwav_ref_drwav_uint64\pWav_pLength_to_drwav_result
+        drwav_guid_equal :: audio\dr_wav\const_drwav_uint8_array_16_arguments\ab_to_drwav_bool32
+        drwav_init :: audio\dr_wav\mixed_ref_drwav_drwav_read_proc_drwav_seek_proc_drwav_tell_proc_ref_684a3811513e\pWav_onRead_onSeek_onTell_pUserData_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_ex :: audio\dr_wav\mixed_ref_drwav_drwav_read_proc_drwav_seek_proc_drwav_tell_proc_drwa_852fa6a60f81\pWav_onRead_onSeek_onTell_onChunk_pReadSeekTellUserData_pChunkUserDa_102e18064fb6
+        drwav_init_file :: audio\dr_wav\mixed_ref_drwav_const_char_ptr_ref_const_drwav_allocation_callbacks\pWav_filename_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_ex :: audio\dr_wav\mixed_ref_drwav_const_char_ptr_drwav_chunk_proc_ref__drwav_uint32_re_b615262a21e2\pWav_filename_onChunk_pChunkUserData_flags_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_ex_w :: audio\dr_wav\mixed_ref_drwav_const_wchar_t_ptr_drwav_chunk_proc_ref__drwav_uint32_e09579510e0a\pWav_filename_onChunk_pChunkUserData_flags_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_w :: audio\dr_wav\mixed_ref_drwav_const_wchar_t_ptr_ref_const_drwav_allocation_callbacks\pWav_filename_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_with_metadata :: audio\dr_wav\mixed_ref_drwav_const_char_ptr_drwav_uint32_ref_const_drwav_allocation_callbacks\pWav_filename_flags_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_with_metadata_w :: audio\dr_wav\mixed_ref_drwav_const_wchar_t_ptr_drwav_uint32_ref_const_drwav_allocation_callbacks\pWav_filename_flags_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_write :: audio\dr_wav\mixed_ref_drwav_const_char_ptr_ref_const_drwav_data_format_ref_const_7af4eca98a71\pWav_filename_pFormat_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_write_sequential :: audio\dr_wav\mixed_ref_drwav_const_char_ptr_ref_const_drwav_data_format_drwav_uin_c9928d7f3d73\pWav_filename_pFormat_totalSampleCount_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_write_sequential_pcm_frames :: audio\dr_wav\mixed_ref_drwav_const_char_ptr_ref_const_drwav_data_format_drwav_uin_c9928d7f3d73\pWav_filename_pFormat_totalPCMFrameCount_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_write_sequential_pcm_frames_w :: audio\dr_wav\mixed_ref_drwav_const_wchar_t_ptr_ref_const_drwav_data_format_drwav_ebb070343763\pWav_filename_pFormat_totalPCMFrameCount_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_write_sequential_w :: audio\dr_wav\mixed_ref_drwav_const_wchar_t_ptr_ref_const_drwav_data_format_drwav_ebb070343763\pWav_filename_pFormat_totalSampleCount_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_write_w :: audio\dr_wav\mixed_ref_drwav_const_wchar_t_ptr_ref_const_drwav_data_format_ref_co_4af04e1c3503\pWav_filename_pFormat_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_memory :: audio\dr_wav\mixed_ref_drwav_const_void_ptr_size_t_ref_const_drwav_allocation_callbacks\pWav_data_dataSize_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_memory_ex :: audio\dr_wav\mixed_ref_drwav_const_void_ptr_size_t_drwav_chunk_proc_ref__drwav_ui_4235ae29bc70\pWav_data_dataSize_onChunk_pChunkUserData_flags_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_memory_with_metadata :: audio\dr_wav\mixed_ref_drwav_const_void_ptr_size_t_drwav_uint32_ref_const_drwav_allocation_callbacks\pWav_data_dataSize_flags_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_memory_write :: audio\dr_wav\mixed_ref_drwav_ref_ref__ref_size_t_ref_const_drwav_data_format_ref_41ea6e1460f6\pWav_ppData_pDataSize_pFormat_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_memory_write_sequential :: audio\dr_wav\mixed_ref_drwav_ref_ref__ref_size_t_ref_const_drwav_data_format_drwa_4b5761e112de\pWav_ppData_pDataSize_pFormat_totalSampleCount_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_memory_write_sequential_pcm_frames :: audio\dr_wav\mixed_ref_drwav_ref_ref__ref_size_t_ref_const_drwav_data_format_drwa_4b5761e112de\pWav_ppData_pDataSize_pFormat_totalPCMFrameCount_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_with_metadata :: audio\dr_wav\mixed_ref_drwav_drwav_read_proc_drwav_seek_proc_drwav_tell_proc_ref_3d4498699366\pWav_onRead_onSeek_onTell_pUserData_flags_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_write :: audio\dr_wav\mixed_ref_drwav_ref_const_drwav_data_format_drwav_write_proc_drwav_s_a468cf86a109\pWav_pFormat_onWrite_onSeek_pUserData_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_write_sequential :: audio\dr_wav\mixed_ref_drwav_ref_const_drwav_data_format_drwav_uint64_drwav_write_f5fb46010aaf\pWav_pFormat_totalSampleCount_onWrite_pUserData_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_write_sequential_pcm_frames :: audio\dr_wav\mixed_ref_drwav_ref_const_drwav_data_format_drwav_uint64_drwav_write_f5fb46010aaf\pWav_pFormat_totalPCMFrameCount_onWrite_pUserData_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_write_with_metadata :: audio\dr_wav\mixed_ref_drwav_ref_const_drwav_data_format_drwav_write_proc_drwav_s_91fa2a05dd0c\pWav_pFormat_onWrite_onSeek_pUserData_pAllocationCallbacks_pMetadata_432f4fa684eb
+        drwav_mulaw_to_f32 :: audio\dr_wav\mixed_ref_float_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_mulaw_to_s16 :: audio\dr_wav\mixed_ref_drwav_int16_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_mulaw_to_s32 :: audio\dr_wav\mixed_ref_drwav_int32_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_open_and_read_pcm_frames_f32 :: audio\dr_wav\mixed_drwav_read_proc_drwav_seek_proc_drwav_tell_proc_ref__ref_uint_9036410164fe\onRead_onSeek_onTell_pUserData_channelsOut_sampleRateOut_totalFrameC_4d5b9af2281c
+        drwav_open_and_read_pcm_frames_s16 :: audio\dr_wav\mixed_drwav_read_proc_drwav_seek_proc_drwav_tell_proc_ref__ref_uint_9036410164fe\onRead_onSeek_onTell_pUserData_channelsOut_sampleRateOut_totalFrameC_7f418490c8f5
+        drwav_open_and_read_pcm_frames_s32 :: audio\dr_wav\mixed_drwav_read_proc_drwav_seek_proc_drwav_tell_proc_ref__ref_uint_9036410164fe\onRead_onSeek_onTell_pUserData_channelsOut_sampleRateOut_totalFrameC_1e792114e75b
+        drwav_open_file_and_read_pcm_frames_f32 :: audio\dr_wav\mixed_const_char_ptr_ref_uint_ref_uint_ref_drwav_uint64_ref_const_dr_c5af97de1352\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCallbacks_to_ref_float
+        drwav_open_file_and_read_pcm_frames_f32_w :: audio\dr_wav\mixed_const_wchar_t_ptr_ref_uint_ref_uint_ref_drwav_uint64_ref_const_89287562d3f0\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCallbacks_to_ref_float
+        drwav_open_file_and_read_pcm_frames_s16 :: audio\dr_wav\mixed_const_char_ptr_ref_uint_ref_uint_ref_drwav_uint64_ref_const_dr_c5af97de1352\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_e99a0d51f406
+        drwav_open_file_and_read_pcm_frames_s16_w :: audio\dr_wav\mixed_const_wchar_t_ptr_ref_uint_ref_uint_ref_drwav_uint64_ref_const_89287562d3f0\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_e99a0d51f406
+        drwav_open_file_and_read_pcm_frames_s32 :: audio\dr_wav\mixed_const_char_ptr_ref_uint_ref_uint_ref_drwav_uint64_ref_const_dr_c5af97de1352\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_36dcc2e20c6a
+        drwav_open_file_and_read_pcm_frames_s32_w :: audio\dr_wav\mixed_const_wchar_t_ptr_ref_uint_ref_uint_ref_drwav_uint64_ref_const_89287562d3f0\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_36dcc2e20c6a
+        drwav_open_memory_and_read_pcm_frames_f32 :: audio\dr_wav\mixed_const_void_ptr_size_t_ref_uint_ref_uint_ref_drwav_uint64_ref_c_8c4aa4a2d70a\data_dataSize_channelsOut_sampleRateOut_totalFrameCountOut_pAllocati_ae9a666143ea
+        drwav_open_memory_and_read_pcm_frames_s16 :: audio\dr_wav\mixed_const_void_ptr_size_t_ref_uint_ref_uint_ref_drwav_uint64_ref_c_8c4aa4a2d70a\data_dataSize_channelsOut_sampleRateOut_totalFrameCountOut_pAllocati_53aa1119a54a
+        drwav_open_memory_and_read_pcm_frames_s32 :: audio\dr_wav\mixed_const_void_ptr_size_t_ref_uint_ref_uint_ref_drwav_uint64_ref_c_8c4aa4a2d70a\data_dataSize_channelsOut_sampleRateOut_totalFrameCountOut_pAllocati_e90fb015deb4
+        drwav_read_pcm_frames :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_be :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_f32 :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_float\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_f32be :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_float\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_f32le :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_float\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_le :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_s16 :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_drwav_int16\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_s16be :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_drwav_int16\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_s16le :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_drwav_int16\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_s32 :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_drwav_int32\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_s32be :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_drwav_int32\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_s32le :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_drwav_int32\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_raw :: audio\dr_wav\mixed_ref_drwav_size_t_ref_\pWav_bytesToRead_pBufferOut_to_size_t
+        drwav_s16_to_f32 :: audio\dr_wav\mixed_ref_float_ref_const_drwav_int16_size_t\pOut_pIn_sampleCount_to_void
+        drwav_s16_to_s32 :: audio\dr_wav\mixed_ref_drwav_int32_ref_const_drwav_int16_size_t\pOut_pIn_sampleCount_to_void
+        drwav_s24_to_f32 :: audio\dr_wav\mixed_ref_float_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_s24_to_s16 :: audio\dr_wav\mixed_ref_drwav_int16_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_s24_to_s32 :: audio\dr_wav\mixed_ref_drwav_int32_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_s32_to_f32 :: audio\dr_wav\mixed_ref_float_ref_const_drwav_int32_size_t\pOut_pIn_sampleCount_to_void
+        drwav_s32_to_s16 :: audio\dr_wav\mixed_ref_drwav_int16_ref_const_drwav_int32_size_t\pOut_pIn_sampleCount_to_void
+        drwav_seek_to_pcm_frame :: audio\dr_wav\mixed_ref_drwav_drwav_uint64\pWav_targetFrameIndex_to_drwav_bool32
+        drwav_take_ownership_of_metadata :: audio\dr_wav\ref_drwav\pWav_to_ref_drwav_metadata
+        drwav_target_write_size_bytes :: audio\dr_wav\mixed_ref_const_drwav_data_format_drwav_uint64_ref_drwav_metadata_drwav_uint32\pFormat_totalFrameCount_pMetadata_metadataCount_to_drwav_uint64
+        drwav_u8_to_f32 :: audio\dr_wav\mixed_ref_float_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_u8_to_s16 :: audio\dr_wav\mixed_ref_drwav_int16_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_u8_to_s32 :: audio\dr_wav\mixed_ref_drwav_int32_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_uninit :: audio\dr_wav\ref_drwav\pWav_to_drwav_result
+        drwav_version :: audio\dr_wav\ref_drwav_uint32\pMajor_pMinor_pRevision_to_void
+        drwav_version_string :: audio\dr_wav\none\empty_to_const_char_ptr
+        drwav_write_pcm_frames :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_const_void_ptr\pWav_framesToWrite_pData_to_drwav_uint64
+        drwav_write_pcm_frames_be :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_const_void_ptr\pWav_framesToWrite_pData_to_drwav_uint64
+        drwav_write_pcm_frames_le :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_const_void_ptr\pWav_framesToWrite_pData_to_drwav_uint64
+        drwav_write_raw :: audio\dr_wav\mixed_ref_drwav_size_t_const_void_ptr\pWav_bytesToWrite_pData_to_size_t
     Native:
         drwav__alaw_to_s16 :: C99SignatureData_media_dr_wav\d_7f94e526cb0741660f74
         drwav__bswap16 :: C99SignatureData_media_dr_wav\d_67fb7768c6662bf54f6c
@@ -616,146 +616,146 @@ C99Signatures_media_dr_wav:
         drwav__write_u32ne_to_le :: C99SignatureData_media_dr_wav\d_de85dec921bb1e2bd0d9
         drwav__write_u64ne_to_le :: C99SignatureData_media_dr_wav\d_c01088cfef0f300dbc7d
         drwav_aiff_extended_to_s64 :: C99SignatureData_media_dr_wav\d_247b1e2f83a533bbfcd3
-        drwav_alaw_to_f32 :: audio\dr_wav\mixed_ref_float_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_alaw_to_s16 :: audio\dr_wav\mixed_ref_c_drwav_int16_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_alaw_to_s32 :: audio\dr_wav\mixed_ref_c_drwav_int32_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
+        drwav_alaw_to_f32 :: audio\dr_wav\mixed_ref_float_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_alaw_to_s16 :: audio\dr_wav\mixed_ref_drwav_int16_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_alaw_to_s32 :: audio\dr_wav\mixed_ref_drwav_int32_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
         drwav_buffer_reader_init :: C99SignatureData_media_dr_wav\d_b65a0942ec9be17943dc
         drwav_buffer_reader_ptr :: C99SignatureData_media_dr_wav\d_d51d77abca1bab01218b
         drwav_buffer_reader_read :: C99SignatureData_media_dr_wav\d_89362c0a25d8819a8854
         drwav_buffer_reader_read_u16 :: C99SignatureData_media_dr_wav\d_f9385bf06d54f2800e2f
         drwav_buffer_reader_read_u32 :: C99SignatureData_media_dr_wav\d_f9385bf06d54f2800e2f
         drwav_buffer_reader_seek :: C99SignatureData_media_dr_wav\d_fae5ec4e03212fb05cb6
-        drwav_bytes_to_f32 :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5\data_to_float
+        drwav_bytes_to_f32 :: audio\dr_wav\ref_const_drwav_uint8\data_to_float
         drwav_bytes_to_guid :: C99SignatureData_media_dr_wav\d_9dd33b8c7912437b7f7f
-        drwav_bytes_to_s16 :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5\data_to_c_drwav_int16
-        drwav_bytes_to_s32 :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5\data_to_c_drwav_int32
-        drwav_bytes_to_s64 :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5\data_to_c_drwav_int64
-        drwav_bytes_to_u16 :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5\data_to_c_drwav_uint16
+        drwav_bytes_to_s16 :: audio\dr_wav\ref_const_drwav_uint8\data_to_drwav_int16
+        drwav_bytes_to_s32 :: audio\dr_wav\ref_const_drwav_uint8\data_to_drwav_int32
+        drwav_bytes_to_s64 :: audio\dr_wav\ref_const_drwav_uint8\data_to_drwav_int64
+        drwav_bytes_to_u16 :: audio\dr_wav\ref_const_drwav_uint8\data_to_drwav_uint16
         drwav_bytes_to_u16_be :: C99SignatureData_media_dr_wav\d_247b1e2f83a533bbfcd3
         drwav_bytes_to_u16_ex :: C99SignatureData_media_dr_wav\d_cdfd663c7321ef22821a
         drwav_bytes_to_u16_le :: C99SignatureData_media_dr_wav\d_247b1e2f83a533bbfcd3
-        drwav_bytes_to_u32 :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5\data_to_c_drwav_uint32
+        drwav_bytes_to_u32 :: audio\dr_wav\ref_const_drwav_uint8\data_to_drwav_uint32
         drwav_bytes_to_u32_be :: C99SignatureData_media_dr_wav\d_247b1e2f83a533bbfcd3
         drwav_bytes_to_u32_ex :: C99SignatureData_media_dr_wav\d_cdfd663c7321ef22821a
         drwav_bytes_to_u32_le :: C99SignatureData_media_dr_wav\d_247b1e2f83a533bbfcd3
-        drwav_bytes_to_u64 :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5\data_to_c_drwav_uint64
+        drwav_bytes_to_u64 :: audio\dr_wav\ref_const_drwav_uint8\data_to_drwav_uint64
         drwav_calculate_padding_size :: C99SignatureData_media_dr_wav\d_89af18accb4def3e7b98
         drwav_copy_allocation_callbacks_or_defaults :: C99SignatureData_media_dr_wav\d_4ddb25ad9329f00d80cf
-        drwav_f32_to_s16 :: audio\dr_wav\mixed_ref_c_drwav_int16_c_lmx_media_dr_wav_readonly_float_965ace7e6a_size_t\pOut_pIn_sampleCount_to_void
-        drwav_f32_to_s32 :: audio\dr_wav\mixed_ref_c_drwav_int32_c_lmx_media_dr_wav_readonly_float_965ace7e6a_size_t\pOut_pIn_sampleCount_to_void
-        drwav_f64_to_f32 :: audio\dr_wav\mixed_ref_float_c_lmx_media_dr_wav_readonly_double_229eb338aa_size_t\pOut_pIn_sampleCount_to_void
-        drwav_f64_to_s16 :: audio\dr_wav\mixed_ref_c_drwav_int16_c_lmx_media_dr_wav_readonly_double_229eb338aa_size_t\pOut_pIn_sampleCount_to_void
-        drwav_f64_to_s32 :: audio\dr_wav\mixed_ref_c_drwav_int32_c_lmx_media_dr_wav_readonly_double_229eb338aa_size_t\pOut_pIn_sampleCount_to_void
-        drwav_fmt_get_format :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_fmt_02574b1a9e\pFMT_to_c_drwav_uint16
+        drwav_f32_to_s16 :: audio\dr_wav\mixed_ref_drwav_int16_const_float_ptr_size_t\pOut_pIn_sampleCount_to_void
+        drwav_f32_to_s32 :: audio\dr_wav\mixed_ref_drwav_int32_const_float_ptr_size_t\pOut_pIn_sampleCount_to_void
+        drwav_f64_to_f32 :: audio\dr_wav\mixed_ref_float_const_double_ptr_size_t\pOut_pIn_sampleCount_to_void
+        drwav_f64_to_s16 :: audio\dr_wav\mixed_ref_drwav_int16_const_double_ptr_size_t\pOut_pIn_sampleCount_to_void
+        drwav_f64_to_s32 :: audio\dr_wav\mixed_ref_drwav_int32_const_double_ptr_size_t\pOut_pIn_sampleCount_to_void
+        drwav_fmt_get_format :: audio\dr_wav\ref_const_drwav_fmt\pFMT_to_drwav_uint16
         drwav_fopen :: C99SignatureData_media_dr_wav\d_263b30af9556bf83cc6c
-        drwav_fourcc_equal :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_c_lmx_media_661ff9e00619\ab_to_c_drwav_bool32
-        drwav_free :: audio\dr_wav\mixed_ref__c_lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6\p_pAllocationCallbacks_to_void
+        drwav_fourcc_equal :: audio\dr_wav\mixed_ref_const_drwav_uint8_const_char_ptr\ab_to_drwav_bool32
+        drwav_free :: audio\dr_wav\mixed_ref__ref_const_drwav_allocation_callbacks\p_pAllocationCallbacks_to_void
         drwav_get_bytes_per_pcm_frame :: C99SignatureData_media_dr_wav\d_02cfd740f3c79de555cd
-        drwav_get_cursor_in_pcm_frames :: audio\dr_wav\mixed_ref_c_drwav_ref_c_drwav_uint64\pWav_pCursor_to_c_drwav_result
-        drwav_get_length_in_pcm_frames :: audio\dr_wav\mixed_ref_c_drwav_ref_c_drwav_uint64\pWav_pLength_to_c_drwav_result
-        drwav_guid_equal :: audio\dr_wav\c_lmx_media_dr_wav_readonly_drwav_uint8_16_cc7e42d058\ab_to_c_drwav_bool32
-        drwav_init :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_read_proc_c_drwav_seek_proc_c_drwav_tell_p_852a4b264e2c\pWav_onRead_onSeek_onTell_pUserData_pAllocationCallbacks_to_c_drwav_bool32
+        drwav_get_cursor_in_pcm_frames :: audio\dr_wav\mixed_ref_drwav_ref_drwav_uint64\pWav_pCursor_to_drwav_result
+        drwav_get_length_in_pcm_frames :: audio\dr_wav\mixed_ref_drwav_ref_drwav_uint64\pWav_pLength_to_drwav_result
+        drwav_guid_equal :: audio\dr_wav\const_drwav_uint8_array_16_arguments\ab_to_drwav_bool32
+        drwav_init :: audio\dr_wav\mixed_ref_drwav_drwav_read_proc_drwav_seek_proc_drwav_tell_proc_ref_684a3811513e\pWav_onRead_onSeek_onTell_pUserData_pAllocationCallbacks_to_drwav_bool32
         drwav_init__internal :: C99SignatureData_media_dr_wav\d_3be3d13136bb4b0fa932
-        drwav_init_ex :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_read_proc_c_drwav_seek_proc_c_drwav_tell_p_360a8e269194\pWav_onRead_onSeek_onTell_onChunk_pReadSeekTellUserData_pChunkUserDa_7db4f6b36a22
-        drwav_init_file :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_lmx_19c8ecf69af9\pWav_filename_pAllocationCallbacks_to_c_drwav_bool32
+        drwav_init_ex :: audio\dr_wav\mixed_ref_drwav_drwav_read_proc_drwav_seek_proc_drwav_tell_proc_drwa_852fa6a60f81\pWav_onRead_onSeek_onTell_onChunk_pReadSeekTellUserData_pChunkUserDa_102e18064fb6
+        drwav_init_file :: audio\dr_wav\mixed_ref_drwav_const_char_ptr_ref_const_drwav_allocation_callbacks\pWav_filename_pAllocationCallbacks_to_drwav_bool32
         drwav_init_file__internal_FILE :: C99SignatureData_media_dr_wav\d_ab7c65cc4a1bedad514a
-        drwav_init_file_ex :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_drwa_75de3825d80b\pWav_filename_onChunk_pChunkUserData_flags_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_ex_w :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_d_2ca2854dcd3f\pWav_filename_onChunk_pChunkUserData_flags_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_w :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_l_23148882c653\pWav_filename_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_with_metadata :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_drwa_3922e0bf73f1\pWav_filename_flags_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_with_metadata_w :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_d_99e2abada179\pWav_filename_flags_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_write :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_lmx_78f54cb086d7\pWav_filename_pFormat_pAllocationCallbacks_to_c_drwav_bool32
+        drwav_init_file_ex :: audio\dr_wav\mixed_ref_drwav_const_char_ptr_drwav_chunk_proc_ref__drwav_uint32_re_b615262a21e2\pWav_filename_onChunk_pChunkUserData_flags_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_ex_w :: audio\dr_wav\mixed_ref_drwav_const_wchar_t_ptr_drwav_chunk_proc_ref__drwav_uint32_e09579510e0a\pWav_filename_onChunk_pChunkUserData_flags_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_w :: audio\dr_wav\mixed_ref_drwav_const_wchar_t_ptr_ref_const_drwav_allocation_callbacks\pWav_filename_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_with_metadata :: audio\dr_wav\mixed_ref_drwav_const_char_ptr_drwav_uint32_ref_const_drwav_allocation_callbacks\pWav_filename_flags_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_with_metadata_w :: audio\dr_wav\mixed_ref_drwav_const_wchar_t_ptr_drwav_uint32_ref_const_drwav_allocation_callbacks\pWav_filename_flags_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_write :: audio\dr_wav\mixed_ref_drwav_const_char_ptr_ref_const_drwav_data_format_ref_const_7af4eca98a71\pWav_filename_pFormat_pAllocationCallbacks_to_drwav_bool32
         drwav_init_file_write__internal :: C99SignatureData_media_dr_wav\d_4b2c07d3cbc3f06b91aa
         drwav_init_file_write__internal_FILE :: C99SignatureData_media_dr_wav\d_f0f2c9561df041d0e7a1
-        drwav_init_file_write_sequential :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_lmx_6e8c68e74d2c\pWav_filename_pFormat_totalSampleCount_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_write_sequential_pcm_frames :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_lmx_6e8c68e74d2c\pWav_filename_pFormat_totalPCMFrameCount_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_write_sequential_pcm_frames_w :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_l_2f92c76156aa\pWav_filename_pFormat_totalPCMFrameCount_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_write_sequential_w :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_l_2f92c76156aa\pWav_filename_pFormat_totalSampleCount_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_file_write_w :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_l_8b226d9adc61\pWav_filename_pFormat_pAllocationCallbacks_to_c_drwav_bool32
+        drwav_init_file_write_sequential :: audio\dr_wav\mixed_ref_drwav_const_char_ptr_ref_const_drwav_data_format_drwav_uin_c9928d7f3d73\pWav_filename_pFormat_totalSampleCount_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_write_sequential_pcm_frames :: audio\dr_wav\mixed_ref_drwav_const_char_ptr_ref_const_drwav_data_format_drwav_uin_c9928d7f3d73\pWav_filename_pFormat_totalPCMFrameCount_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_write_sequential_pcm_frames_w :: audio\dr_wav\mixed_ref_drwav_const_wchar_t_ptr_ref_const_drwav_data_format_drwav_ebb070343763\pWav_filename_pFormat_totalPCMFrameCount_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_write_sequential_w :: audio\dr_wav\mixed_ref_drwav_const_wchar_t_ptr_ref_const_drwav_data_format_drwav_ebb070343763\pWav_filename_pFormat_totalSampleCount_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_file_write_w :: audio\dr_wav\mixed_ref_drwav_const_wchar_t_ptr_ref_const_drwav_data_format_ref_co_4af04e1c3503\pWav_filename_pFormat_pAllocationCallbacks_to_drwav_bool32
         drwav_init_file_write_w__internal :: C99SignatureData_media_dr_wav\d_4b2c07d3cbc3f06b91aa
-        drwav_init_memory :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_void_6a23e8ab77_size_t_18e620fb2a99\pWav_data_dataSize_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_memory_ex :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_void_6a23e8ab77_size_t_bfe92f189e95\pWav_data_dataSize_onChunk_pChunkUserData_flags_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_memory_with_metadata :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_void_6a23e8ab77_size_t_920b85849330\pWav_data_dataSize_flags_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_memory_write :: audio\dr_wav\mixed_ref_c_drwav_ref_ref__ref_size_t_c_lmx_media_dr_wav_readonly_dr_493eec8f5090\pWav_ppData_pDataSize_pFormat_pAllocationCallbacks_to_c_drwav_bool32
+        drwav_init_memory :: audio\dr_wav\mixed_ref_drwav_const_void_ptr_size_t_ref_const_drwav_allocation_callbacks\pWav_data_dataSize_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_memory_ex :: audio\dr_wav\mixed_ref_drwav_const_void_ptr_size_t_drwav_chunk_proc_ref__drwav_ui_4235ae29bc70\pWav_data_dataSize_onChunk_pChunkUserData_flags_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_memory_with_metadata :: audio\dr_wav\mixed_ref_drwav_const_void_ptr_size_t_drwav_uint32_ref_const_drwav_allocation_callbacks\pWav_data_dataSize_flags_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_memory_write :: audio\dr_wav\mixed_ref_drwav_ref_ref__ref_size_t_ref_const_drwav_data_format_ref_41ea6e1460f6\pWav_ppData_pDataSize_pFormat_pAllocationCallbacks_to_drwav_bool32
         drwav_init_memory_write__internal :: C99SignatureData_media_dr_wav\d_d26a9a31b32e5ba032ec
-        drwav_init_memory_write_sequential :: audio\dr_wav\mixed_ref_c_drwav_ref_ref__ref_size_t_c_lmx_media_dr_wav_readonly_dr_682065c431f5\pWav_ppData_pDataSize_pFormat_totalSampleCount_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_memory_write_sequential_pcm_frames :: audio\dr_wav\mixed_ref_c_drwav_ref_ref__ref_size_t_c_lmx_media_dr_wav_readonly_dr_682065c431f5\pWav_ppData_pDataSize_pFormat_totalPCMFrameCount_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_with_metadata :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_read_proc_c_drwav_seek_proc_c_drwav_tell_p_f0e91e6bb2f0\pWav_onRead_onSeek_onTell_pUserData_flags_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_write :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_drwav_data_format_628b_e5373ef431f3\pWav_pFormat_onWrite_onSeek_pUserData_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_write_sequential :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_drwav_data_format_628b_76d2d9f8c740\pWav_pFormat_totalSampleCount_onWrite_pUserData_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_write_sequential_pcm_frames :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_drwav_data_format_628b_76d2d9f8c740\pWav_pFormat_totalPCMFrameCount_onWrite_pUserData_pAllocationCallbacks_to_c_drwav_bool32
-        drwav_init_write_with_metadata :: audio\dr_wav\mixed_ref_c_drwav_c_lmx_media_dr_wav_readonly_drwav_data_format_628b_5f1659d8b55c\pWav_pFormat_onWrite_onSeek_pUserData_pAllocationCallbacks_pMetadata_2f31ee41cc03
+        drwav_init_memory_write_sequential :: audio\dr_wav\mixed_ref_drwav_ref_ref__ref_size_t_ref_const_drwav_data_format_drwa_4b5761e112de\pWav_ppData_pDataSize_pFormat_totalSampleCount_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_memory_write_sequential_pcm_frames :: audio\dr_wav\mixed_ref_drwav_ref_ref__ref_size_t_ref_const_drwav_data_format_drwa_4b5761e112de\pWav_ppData_pDataSize_pFormat_totalPCMFrameCount_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_with_metadata :: audio\dr_wav\mixed_ref_drwav_drwav_read_proc_drwav_seek_proc_drwav_tell_proc_ref_3d4498699366\pWav_onRead_onSeek_onTell_pUserData_flags_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_write :: audio\dr_wav\mixed_ref_drwav_ref_const_drwav_data_format_drwav_write_proc_drwav_s_a468cf86a109\pWav_pFormat_onWrite_onSeek_pUserData_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_write_sequential :: audio\dr_wav\mixed_ref_drwav_ref_const_drwav_data_format_drwav_uint64_drwav_write_f5fb46010aaf\pWav_pFormat_totalSampleCount_onWrite_pUserData_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_write_sequential_pcm_frames :: audio\dr_wav\mixed_ref_drwav_ref_const_drwav_data_format_drwav_uint64_drwav_write_f5fb46010aaf\pWav_pFormat_totalPCMFrameCount_onWrite_pUserData_pAllocationCallbacks_to_drwav_bool32
+        drwav_init_write_with_metadata :: audio\dr_wav\mixed_ref_drwav_ref_const_drwav_data_format_drwav_write_proc_drwav_s_91fa2a05dd0c\pWav_pFormat_onWrite_onSeek_pUserData_pAllocationCallbacks_pMetadata_432f4fa684eb
         drwav_is_container_be :: C99SignatureData_media_dr_wav\d_e82c4ffbf53762466185
-        drwav_mulaw_to_f32 :: audio\dr_wav\mixed_ref_float_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_mulaw_to_s16 :: audio\dr_wav\mixed_ref_c_drwav_int16_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_mulaw_to_s32 :: audio\dr_wav\mixed_ref_c_drwav_int32_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_open_and_read_pcm_frames_f32 :: audio\dr_wav\mixed_c_drwav_read_proc_c_drwav_seek_proc_c_drwav_tell_proc_ref__c_l_7047ac240a17\onRead_onSeek_onTell_pUserData_channelsOut_sampleRateOut_totalFrameC_4d5b9af2281c
-        drwav_open_and_read_pcm_frames_s16 :: audio\dr_wav\mixed_c_drwav_read_proc_c_drwav_seek_proc_c_drwav_tell_proc_ref__c_l_7047ac240a17\onRead_onSeek_onTell_pUserData_channelsOut_sampleRateOut_totalFrameC_8bd98c958e95
-        drwav_open_and_read_pcm_frames_s32 :: audio\dr_wav\mixed_c_drwav_read_proc_c_drwav_seek_proc_c_drwav_tell_proc_ref__c_l_7047ac240a17\onRead_onSeek_onTell_pUserData_channelsOut_sampleRateOut_totalFrameC_5746cbe53522
-        drwav_open_file_and_read_pcm_frames_f32 :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_lmx_media_dr_wav_7eb7ceda3db5\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCallbacks_to_ref_float
-        drwav_open_file_and_read_pcm_frames_f32_w :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_lmx_media_dr_884bea175e09\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCallbacks_to_ref_float
-        drwav_open_file_and_read_pcm_frames_s16 :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_lmx_media_dr_wav_7eb7ceda3db5\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_83dd77a0ce5f
-        drwav_open_file_and_read_pcm_frames_s16_w :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_lmx_media_dr_884bea175e09\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_83dd77a0ce5f
-        drwav_open_file_and_read_pcm_frames_s32 :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_char_3a716e89db_c_lmx_media_dr_wav_7eb7ceda3db5\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_d8ebbab9cfdc
-        drwav_open_file_and_read_pcm_frames_s32_w :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_wchar_t_e58d349567_c_lmx_media_dr_884bea175e09\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_d8ebbab9cfdc
-        drwav_open_memory_and_read_pcm_frames_f32 :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_void_6a23e8ab77_size_t_c_lmx_media_49eadd10b203\data_dataSize_channelsOut_sampleRateOut_totalFrameCountOut_pAllocati_ae9a666143ea
-        drwav_open_memory_and_read_pcm_frames_s16 :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_void_6a23e8ab77_size_t_c_lmx_media_49eadd10b203\data_dataSize_channelsOut_sampleRateOut_totalFrameCountOut_pAllocati_ce73205b90b5
-        drwav_open_memory_and_read_pcm_frames_s32 :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_void_6a23e8ab77_size_t_c_lmx_media_49eadd10b203\data_dataSize_channelsOut_sampleRateOut_totalFrameCountOut_pAllocati_06e0c317875b
+        drwav_mulaw_to_f32 :: audio\dr_wav\mixed_ref_float_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_mulaw_to_s16 :: audio\dr_wav\mixed_ref_drwav_int16_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_mulaw_to_s32 :: audio\dr_wav\mixed_ref_drwav_int32_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_open_and_read_pcm_frames_f32 :: audio\dr_wav\mixed_drwav_read_proc_drwav_seek_proc_drwav_tell_proc_ref__ref_uint_9036410164fe\onRead_onSeek_onTell_pUserData_channelsOut_sampleRateOut_totalFrameC_4d5b9af2281c
+        drwav_open_and_read_pcm_frames_s16 :: audio\dr_wav\mixed_drwav_read_proc_drwav_seek_proc_drwav_tell_proc_ref__ref_uint_9036410164fe\onRead_onSeek_onTell_pUserData_channelsOut_sampleRateOut_totalFrameC_7f418490c8f5
+        drwav_open_and_read_pcm_frames_s32 :: audio\dr_wav\mixed_drwav_read_proc_drwav_seek_proc_drwav_tell_proc_ref__ref_uint_9036410164fe\onRead_onSeek_onTell_pUserData_channelsOut_sampleRateOut_totalFrameC_1e792114e75b
+        drwav_open_file_and_read_pcm_frames_f32 :: audio\dr_wav\mixed_const_char_ptr_ref_uint_ref_uint_ref_drwav_uint64_ref_const_dr_c5af97de1352\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCallbacks_to_ref_float
+        drwav_open_file_and_read_pcm_frames_f32_w :: audio\dr_wav\mixed_const_wchar_t_ptr_ref_uint_ref_uint_ref_drwav_uint64_ref_const_89287562d3f0\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCallbacks_to_ref_float
+        drwav_open_file_and_read_pcm_frames_s16 :: audio\dr_wav\mixed_const_char_ptr_ref_uint_ref_uint_ref_drwav_uint64_ref_const_dr_c5af97de1352\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_e99a0d51f406
+        drwav_open_file_and_read_pcm_frames_s16_w :: audio\dr_wav\mixed_const_wchar_t_ptr_ref_uint_ref_uint_ref_drwav_uint64_ref_const_89287562d3f0\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_e99a0d51f406
+        drwav_open_file_and_read_pcm_frames_s32 :: audio\dr_wav\mixed_const_char_ptr_ref_uint_ref_uint_ref_drwav_uint64_ref_const_dr_c5af97de1352\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_36dcc2e20c6a
+        drwav_open_file_and_read_pcm_frames_s32_w :: audio\dr_wav\mixed_const_wchar_t_ptr_ref_uint_ref_uint_ref_drwav_uint64_ref_const_89287562d3f0\filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_36dcc2e20c6a
+        drwav_open_memory_and_read_pcm_frames_f32 :: audio\dr_wav\mixed_const_void_ptr_size_t_ref_uint_ref_uint_ref_drwav_uint64_ref_c_8c4aa4a2d70a\data_dataSize_channelsOut_sampleRateOut_totalFrameCountOut_pAllocati_ae9a666143ea
+        drwav_open_memory_and_read_pcm_frames_s16 :: audio\dr_wav\mixed_const_void_ptr_size_t_ref_uint_ref_uint_ref_drwav_uint64_ref_c_8c4aa4a2d70a\data_dataSize_channelsOut_sampleRateOut_totalFrameCountOut_pAllocati_53aa1119a54a
+        drwav_open_memory_and_read_pcm_frames_s32 :: audio\dr_wav\mixed_const_void_ptr_size_t_ref_uint_ref_uint_ref_drwav_uint64_ref_c_8c4aa4a2d70a\data_dataSize_channelsOut_sampleRateOut_totalFrameCountOut_pAllocati_e90fb015deb4
         drwav_preinit :: C99SignatureData_media_dr_wav\d_a8a3ab8021b2137d07e4
         drwav_preinit_write :: C99SignatureData_media_dr_wav\d_e1e3b3bad3a48c4f5fed
-        drwav_read_pcm_frames :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_be :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_f32 :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_float\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
+        drwav_read_pcm_frames :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_be :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_f32 :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_float\pWav_framesToRead_pBufferOut_to_drwav_uint64
         drwav_read_pcm_frames_f32__alaw :: C99SignatureData_media_dr_wav\d_dd8e9667d9fc34836988
         drwav_read_pcm_frames_f32__ieee :: C99SignatureData_media_dr_wav\d_dd8e9667d9fc34836988
         drwav_read_pcm_frames_f32__msadpcm_ima :: C99SignatureData_media_dr_wav\d_dd8e9667d9fc34836988
         drwav_read_pcm_frames_f32__mulaw :: C99SignatureData_media_dr_wav\d_dd8e9667d9fc34836988
         drwav_read_pcm_frames_f32__pcm :: C99SignatureData_media_dr_wav\d_dd8e9667d9fc34836988
-        drwav_read_pcm_frames_f32be :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_float\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_f32le :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_float\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_le :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_s16 :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_c_drwav_int16\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
+        drwav_read_pcm_frames_f32be :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_float\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_f32le :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_float\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_le :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_s16 :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_drwav_int16\pWav_framesToRead_pBufferOut_to_drwav_uint64
         drwav_read_pcm_frames_s16__alaw :: C99SignatureData_media_dr_wav\d_dd8e9667d9fc34836988
         drwav_read_pcm_frames_s16__ieee :: C99SignatureData_media_dr_wav\d_dd8e9667d9fc34836988
         drwav_read_pcm_frames_s16__mulaw :: C99SignatureData_media_dr_wav\d_dd8e9667d9fc34836988
         drwav_read_pcm_frames_s16__pcm :: C99SignatureData_media_dr_wav\d_dd8e9667d9fc34836988
-        drwav_read_pcm_frames_s16be :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_c_drwav_int16\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_s16le :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_c_drwav_int16\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_s32 :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_c_drwav_int32\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
+        drwav_read_pcm_frames_s16be :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_drwav_int16\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_s16le :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_drwav_int16\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_s32 :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_drwav_int32\pWav_framesToRead_pBufferOut_to_drwav_uint64
         drwav_read_pcm_frames_s32__alaw :: C99SignatureData_media_dr_wav\d_dd8e9667d9fc34836988
         drwav_read_pcm_frames_s32__ieee :: C99SignatureData_media_dr_wav\d_dd8e9667d9fc34836988
         drwav_read_pcm_frames_s32__msadpcm_ima :: C99SignatureData_media_dr_wav\d_dd8e9667d9fc34836988
         drwav_read_pcm_frames_s32__mulaw :: C99SignatureData_media_dr_wav\d_dd8e9667d9fc34836988
         drwav_read_pcm_frames_s32__pcm :: C99SignatureData_media_dr_wav\d_dd8e9667d9fc34836988
-        drwav_read_pcm_frames_s32be :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_c_drwav_int32\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_pcm_frames_s32le :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_ref_c_drwav_int32\pWav_framesToRead_pBufferOut_to_c_drwav_uint64
-        drwav_read_raw :: audio\dr_wav\mixed_ref_c_drwav_size_t_ref_\pWav_bytesToRead_pBufferOut_to_size_t
+        drwav_read_pcm_frames_s32be :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_drwav_int32\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_pcm_frames_s32le :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_ref_drwav_int32\pWav_framesToRead_pBufferOut_to_drwav_uint64
+        drwav_read_raw :: audio\dr_wav\mixed_ref_drwav_size_t_ref_\pWav_bytesToRead_pBufferOut_to_size_t
         drwav_result_from_errno :: C99SignatureData_media_dr_wav\d_d962e40dd6e8c60dd5c2
-        drwav_s16_to_f32 :: audio\dr_wav\mixed_ref_float_c_lmx_media_dr_wav_readonly_drwav_int16_9250b515d7_size_t\pOut_pIn_sampleCount_to_void
-        drwav_s16_to_s32 :: audio\dr_wav\mixed_ref_c_drwav_int32_c_lmx_media_dr_wav_readonly_drwav_int16_9250b515d7_size_t\pOut_pIn_sampleCount_to_void
-        drwav_s24_to_f32 :: audio\dr_wav\mixed_ref_float_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_s24_to_s16 :: audio\dr_wav\mixed_ref_c_drwav_int16_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_s24_to_s32 :: audio\dr_wav\mixed_ref_c_drwav_int32_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_s32_to_f32 :: audio\dr_wav\mixed_ref_float_c_lmx_media_dr_wav_readonly_drwav_int32_c8f796e693_size_t\pOut_pIn_sampleCount_to_void
-        drwav_s32_to_s16 :: audio\dr_wav\mixed_ref_c_drwav_int16_c_lmx_media_dr_wav_readonly_drwav_int32_c8f796e693_size_t\pOut_pIn_sampleCount_to_void
+        drwav_s16_to_f32 :: audio\dr_wav\mixed_ref_float_ref_const_drwav_int16_size_t\pOut_pIn_sampleCount_to_void
+        drwav_s16_to_s32 :: audio\dr_wav\mixed_ref_drwav_int32_ref_const_drwav_int16_size_t\pOut_pIn_sampleCount_to_void
+        drwav_s24_to_f32 :: audio\dr_wav\mixed_ref_float_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_s24_to_s16 :: audio\dr_wav\mixed_ref_drwav_int16_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_s24_to_s32 :: audio\dr_wav\mixed_ref_drwav_int32_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_s32_to_f32 :: audio\dr_wav\mixed_ref_float_ref_const_drwav_int32_size_t\pOut_pIn_sampleCount_to_void
+        drwav_s32_to_s16 :: audio\dr_wav\mixed_ref_drwav_int16_ref_const_drwav_int32_size_t\pOut_pIn_sampleCount_to_void
         drwav_seek_forward :: C99SignatureData_media_dr_wav\d_014510e645009e6d0e0b
         drwav_seek_to_first_pcm_frame :: C99SignatureData_media_dr_wav\d_02cfd740f3c79de555cd
-        drwav_seek_to_pcm_frame :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64\pWav_targetFrameIndex_to_c_drwav_bool32
-        drwav_take_ownership_of_metadata :: audio\dr_wav\ref_c_drwav\pWav_to_ref_c_drwav_metadata
-        drwav_target_write_size_bytes :: audio\dr_wav\mixed_c_lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed_c_drw_d6a3b3b3c50d\pFormat_totalFrameCount_pMetadata_metadataCount_to_c_drwav_uint64
-        drwav_u8_to_f32 :: audio\dr_wav\mixed_ref_float_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_u8_to_s16 :: audio\dr_wav\mixed_ref_c_drwav_int16_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_u8_to_s32 :: audio\dr_wav\mixed_ref_c_drwav_int32_c_lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5_size_t\pOut_pIn_sampleCount_to_void
-        drwav_uninit :: audio\dr_wav\ref_c_drwav\pWav_to_c_drwav_result
-        drwav_version :: audio\dr_wav\ref_c_drwav_uint32\pMajor_pMinor_pRevision_to_void
-        drwav_version_string :: audio\dr_wav\none\empty_to_c_lmx_media_dr_wav_readonly_char_103d081e5d
+        drwav_seek_to_pcm_frame :: audio\dr_wav\mixed_ref_drwav_drwav_uint64\pWav_targetFrameIndex_to_drwav_bool32
+        drwav_take_ownership_of_metadata :: audio\dr_wav\ref_drwav\pWav_to_ref_drwav_metadata
+        drwav_target_write_size_bytes :: audio\dr_wav\mixed_ref_const_drwav_data_format_drwav_uint64_ref_drwav_metadata_drwav_uint32\pFormat_totalFrameCount_pMetadata_metadataCount_to_drwav_uint64
+        drwav_u8_to_f32 :: audio\dr_wav\mixed_ref_float_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_u8_to_s16 :: audio\dr_wav\mixed_ref_drwav_int16_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_u8_to_s32 :: audio\dr_wav\mixed_ref_drwav_int32_ref_const_drwav_uint8_size_t\pOut_pIn_sampleCount_to_void
+        drwav_uninit :: audio\dr_wav\ref_drwav\pWav_to_drwav_result
+        drwav_version :: audio\dr_wav\ref_drwav_uint32\pMajor_pMinor_pRevision_to_void
+        drwav_version_string :: audio\dr_wav\none\empty_to_const_char_ptr
         drwav_wfopen :: C99SignatureData_media_dr_wav\d_f825059e3d98268ad07e
         drwav_write_chunk_sizes :: C99SignatureData_media_dr_wav\d_fa788c08bd4f24aa2e0c
         drwav_write_padding :: C99SignatureData_media_dr_wav\d_02cfd740f3c79de555cd
-        drwav_write_pcm_frames :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_c_lmx_media_dr_wav_readonly_void_6a23e8ab77\pWav_framesToWrite_pData_to_c_drwav_uint64
-        drwav_write_pcm_frames_be :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_c_lmx_media_dr_wav_readonly_void_6a23e8ab77\pWav_framesToWrite_pData_to_c_drwav_uint64
-        drwav_write_pcm_frames_le :: audio\dr_wav\mixed_ref_c_drwav_c_drwav_uint64_c_lmx_media_dr_wav_readonly_void_6a23e8ab77\pWav_framesToWrite_pData_to_c_drwav_uint64
-        drwav_write_raw :: audio\dr_wav\mixed_ref_c_drwav_size_t_c_lmx_media_dr_wav_readonly_void_6a23e8ab77\pWav_bytesToWrite_pData_to_size_t
+        drwav_write_pcm_frames :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_const_void_ptr\pWav_framesToWrite_pData_to_drwav_uint64
+        drwav_write_pcm_frames_be :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_const_void_ptr\pWav_framesToWrite_pData_to_drwav_uint64
+        drwav_write_pcm_frames_le :: audio\dr_wav\mixed_ref_drwav_drwav_uint64_const_void_ptr\pWav_framesToWrite_pData_to_drwav_uint64
+        drwav_write_raw :: audio\dr_wav\mixed_ref_drwav_size_t_const_void_ptr\pWav_bytesToWrite_pData_to_size_t
     Callbacks:
         drwav_chunk_proc :: C99SignatureData_media_dr_wav\d_7529421adc3d29916352
         drwav_read_proc :: C99SignatureData_media_dr_wav\d_3157c57741de3903fd37

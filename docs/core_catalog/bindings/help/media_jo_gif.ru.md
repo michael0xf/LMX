@@ -13,7 +13,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@c.jo_gif_t` | — |
+| `gif` | `@jo_gif_t` | — |
 
 ```c
 extern void jo_gif_end ( jo_gif_t * gif )
@@ -21,9 +21,9 @@ extern void jo_gif_end ( jo_gif_t * gif )
 
 гиф | состояние (возвращено из jo_gif_start)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`jo_gif_end`](../image.lm2#L59812):**
+**Форма вызова [`jo_gif_end`](../image.lm2#L67072):**
 
 ```lm2
 image\jo_gif\jo_gif_end(input_gif)
@@ -41,10 +41,10 @@ image\jo_gif\jo_gif_end(input_gif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@c.jo_gif_t` | — |
-| `rgba` | `c.lmx_media_jo_gif_unsigned_char_7868052dbf` | — |
-| `delayCsec` | `c.short` | — |
-| `localPalette` | `c.bool` | — |
+| `gif` | `@jo_gif_t` | — |
+| `rgba` | `@uchar` | — |
+| `delayCsec` | `short` | — |
+| `localPalette` | `native_bool` | — |
 
 ```c
 extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCsec , bool localPalette )
@@ -52,9 +52,9 @@ extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCs
 
 гиф | состояние (возвращено из jo_gif_start) rgba | пиксели delayCsec | промежуток времени между frame (в сантисекундах) localPalette | true, если вы хотите, чтобы для этого frame была создана уникальная палитра (не влияет на будущие frame)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`jo_gif_frame`](../image.lm2#L59802):**
+**Форма вызова [`jo_gif_frame`](../image.lm2#L67062):**
 
 ```lm2
 image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
@@ -72,11 +72,13 @@ image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalett
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_media_jo_gif_readonly_char_ba6cb8fedb` | — |
-| `width` | `c.short` | — |
-| `height` | `c.short` | — |
-| `repeat` | `c.short` | — |
+| `filename` | `const_char_ptr` | — |
+| `width` | `short` | — |
+| `height` | `short` | — |
+| `repeat` | `short` | — |
 | `palSize` | `int` | — |
+
+**Тип результата LMX:** `jo_gif_t`.
 
 ```c
 extern jo_gif_t jo_gif_start ( const char * filename , short width , short height , short repeat , int palSize )
@@ -84,9 +86,9 @@ extern jo_gif_t jo_gif_start ( const char * filename , short width , short heigh
 
 ширина/высота | то же самое для каждого повтора frame | 0 = повторяться вечно, 1 = повторяться один раз и т. д. palSize | должна быть степенью 2 - 1. so, 255, а не 256.
 
-**Native result:** `jo_gif_t`.
+**Нативный результат:** `jo_gif_t`.
 
-**Форма вызова [`jo_gif_start`](../image.lm2#L59784):**
+**Форма вызова [`jo_gif_start`](../image.lm2#L67044):**
 
 ```lm2
 image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)

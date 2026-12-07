@@ -4,6 +4,7 @@ C99Help_control_extra_pid:
     []char: component "control_extra:pid"
     []char: revision "2026-12-06"
     []char: adapterFile "control.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/control_extra_pid.lmx"
     []char: methodGuide "help/control_extra_pid.md#method-capi_939f3e869425716a"
     Brief:
@@ -49,7 +50,7 @@ C99Help_control_extra_pid:
     ---
     Examples:
         usage:
-            @c.PIDController: pid
+            @control\pid\PIDController: pid
             float: setpoint
             float: measurement
             return: float
@@ -64,12 +65,12 @@ C99Help_control_extra_pid:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Update a proportional-only controller with gain 2, setpoint 3 and measurement 1."
         behavior:
-            @c.PIDController: pid
+            @control\pid\PIDController: pid
             float: setpoint
             float: measurement
             return: int
             check:
-                @c.PIDController: input00_00 pid
+                @control\pid\PIDController: input00_00 pid
                 float: input00_01 setpoint
                 float: input00_02 measurement
                 float: actual00 C99Help_control_extra_pid\Examples\usage\run(input00_00 input00_01 input00_02)

@@ -13,10 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `operation` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
-| `path` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
-| `value` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `array` | `cJSON_ptr_const` | — |
+| `operation` | `const_char_ptr_const` | — |
+| `path` | `const_char_ptr_const` | — |
+| `value` | `const_cJSON_ptr_const` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_AddPatchToArray ( cJSON * const array , const char * const operation , const char * const path , const cJSON * const value )
@@ -24,9 +24,9 @@ CJSON_PUBLIC ( void ) cJSONUtils_AddPatchToArray ( cJSON * const array , const c
 
 Утилита для создания записей array патчей.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cJSONUtils_AddPatchToArray`](../document.lm2#L58245):**
+**Форма вызова [`cJSONUtils_AddPatchToArray`](../document.lm2#L64022):**
 
 ```lm2
 document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
@@ -44,8 +44,10 @@ document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `patches` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `patches` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatches ( cJSON * const object , const cJSON * const patches )
@@ -53,9 +55,9 @@ CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatches ( cJSON * const object , const cJSO
 
 Возвращает 0 в случае успеха.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cJSONUtils_ApplyPatches`](../document.lm2#L58310):**
+**Форма вызова [`cJSONUtils_ApplyPatches`](../document.lm2#L63902):**
 
 ```lm2
 document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
@@ -73,16 +75,18 @@ document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `patches` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `patches` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatchesCaseSensitive ( cJSON * const object , const cJSON * const patches )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cJSONUtils_ApplyPatchesCaseSensitive`](../document.lm2#L58316):**
+**Форма вызова [`cJSONUtils_ApplyPatchesCaseSensitive`](../document.lm2#L63908):**
 
 ```lm2
 document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
@@ -102,8 +106,10 @@ document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
-| `target` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `object` | `const_cJSON_ptr_const` | — |
+| `target` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 CJSON_PUBLIC ( char * ) cJSONUtils_FindPointerFromObjectTo ( const cJSON * const object , const cJSON * const target )
@@ -111,9 +117,9 @@ CJSON_PUBLIC ( char * ) cJSONUtils_FindPointerFromObjectTo ( const cJSON * const
 
 Учитывая корневой object и целевой object, создайте pointer от одного к другому.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`cJSONUtils_FindPointerFromObjectTo`](../document.lm2#L58150):**
+**Форма вызова [`cJSONUtils_FindPointerFromObjectTo`](../document.lm2#L63829):**
 
 ```lm2
 document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
@@ -131,8 +137,10 @@ document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `from` | `cJSON_ptr_const` | — |
+| `to` | `cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatch ( cJSON * const from , cJSON * const to )
@@ -140,9 +148,9 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatch ( cJSON * const from , cJ
 
 примечание: это изменяет object в 'from' и 'to', сортируя элементы по их ключу.
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_GenerateMergePatch`](../document.lm2#L57988):**
+**Форма вызова [`cJSONUtils_GenerateMergePatch`](../document.lm2#L63679):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
@@ -160,16 +168,18 @@ document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `from` | `cJSON_ptr_const` | — |
+| `to` | `cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatchCaseSensitive ( cJSON * const from , cJSON * const to )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_GenerateMergePatchCaseSensitive`](../document.lm2#L57994):**
+**Форма вызова [`cJSONUtils_GenerateMergePatchCaseSensitive`](../document.lm2#L63685):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
@@ -189,8 +199,10 @@ document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `from` | `cJSON_ptr_const` | — |
+| `to` | `cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatches ( cJSON * const from , cJSON * const to )
@@ -198,9 +210,9 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatches ( cJSON * const from , cJSON
 
 примечание: это изменяет object в 'from' и 'to', сортируя элементы по их ключу.
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_GeneratePatches`](../document.lm2#L58001):**
+**Форма вызова [`cJSONUtils_GeneratePatches`](../document.lm2#L63692):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
@@ -218,16 +230,18 @@ document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `from` | `cJSON_ptr_const` | — |
+| `to` | `cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatchesCaseSensitive ( cJSON * const from , cJSON * const to )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_GeneratePatchesCaseSensitive`](../document.lm2#L58007):**
+**Форма вызова [`cJSONUtils_GeneratePatchesCaseSensitive`](../document.lm2#L63698):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
@@ -247,8 +261,10 @@ document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `pointer` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `pointer` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointer ( cJSON * const object , const char * pointer )
@@ -256,9 +272,9 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointer ( cJSON * const object , const ch
 
 Реализовать спецификацию RFC6901 (https://tools.ietf.org/html/rfc6901) JSON Pointer.
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_GetPointer`](../document.lm2#L58209):**
+**Форма вызова [`cJSONUtils_GetPointer`](../document.lm2#L63921):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
@@ -276,16 +292,18 @@ document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `pointer` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `pointer` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointerCaseSensitive ( cJSON * const object , const char * pointer )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_GetPointerCaseSensitive`](../document.lm2#L58215):**
+**Форма вызова [`cJSONUtils_GetPointerCaseSensitive`](../document.lm2#L63927):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
@@ -305,8 +323,10 @@ document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `@c.cJSON` | — |
-| `patch` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `target` | `@cJSON` | — |
+| `patch` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatch ( cJSON * target , const cJSON * const patch )
@@ -314,9 +334,9 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatch ( cJSON * target , const cJSON * 
 
 цель будет изменена патчем. return value — новый PTR для цели.
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_MergePatch`](../document.lm2#L58566):**
+**Форма вызова [`cJSONUtils_MergePatch`](../document.lm2#L64191):**
 
 ```lm2
 document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
@@ -334,16 +354,18 @@ document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `@c.cJSON` | — |
-| `patch` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `target` | `@cJSON` | — |
+| `patch` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatchCaseSensitive ( cJSON * target , const cJSON * const patch )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_MergePatchCaseSensitive`](../document.lm2#L58572):**
+**Форма вызова [`cJSONUtils_MergePatchCaseSensitive`](../document.lm2#L64197):**
 
 ```lm2
 document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
@@ -363,7 +385,7 @@ document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `object` | `cJSON_ptr_const` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObject ( cJSON * const object )
@@ -371,9 +393,9 @@ CJSON_PUBLIC ( void ) cJSONUtils_SortObject ( cJSON * const object )
 
 Сортирует member object в алфавитном порядке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cJSONUtils_SortObject`](../document.lm2#L58016):**
+**Форма вызова [`cJSONUtils_SortObject`](../document.lm2#L63707):**
 
 ```lm2
 document\json\cjson\cJSONUtils_SortObject(input_object)
@@ -391,15 +413,15 @@ document\json\cjson\cJSONUtils_SortObject(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `object` | `cJSON_ptr_const` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObjectCaseSensitive ( cJSON * const object )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cJSONUtils_SortObjectCaseSensitive`](../document.lm2#L58021):**
+**Форма вызова [`cJSONUtils_SortObjectCaseSensitive`](../document.lm2#L63712):**
 
 ```lm2
 document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
@@ -419,16 +441,18 @@ document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddArrayToObject ( cJSON * const object , const char * const name )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_AddArrayToObject`](../document.lm2#L58257):**
+**Форма вызова [`cJSON_AddArrayToObject`](../document.lm2#L63939):**
 
 ```lm2
 document\json\cjson\AddArrayToObject(input_object input_name)
@@ -448,17 +472,19 @@ document\json\cjson\AddArrayToObject(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
-| `boolean` | `c.lmx_systems_cjson_readonly_cJSON_bool_65627fd002` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+| `boolean` | `const_cJSON_bool` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddBoolToObject ( cJSON * const object , const char * const name , const cJSON_bool boolean )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_AddBoolToObject`](../document.lm2#L58229):**
+**Форма вызова [`cJSON_AddBoolToObject`](../document.lm2#L63979):**
 
 ```lm2
 document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
@@ -478,14 +504,16 @@ document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddFalseToObject ( cJSON * const object , const char * const name )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
 **Фрагмент исходного примера:**
 
@@ -507,7 +535,7 @@ if (print_preallocated(root) != 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cJSON_AddFalseToObject`](../document.lm2#L58263):**
+**Форма вызова [`cJSON_AddFalseToObject`](../document.lm2#L63945):**
 
 ```lm2
 document\json\cjson\AddFalseToObject(input_object input_name)
@@ -527,8 +555,10 @@ document\json\cjson\AddFalseToObject(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@c.cJSON` | — |
-| `item` | `@c.cJSON` | — |
+| `array` | `@cJSON` | — |
+| `item` | `@cJSON` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToArray ( cJSON * array , cJSON * item )
@@ -536,9 +566,9 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToArray ( cJSON * array , cJSO
 
 Добавить ссылку на элемент в указанный array/object. Используйте это, если вы хотите добавить существующий cJSON к новому cJSON, но не хотите повредить существующий cJSON.
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_AddItemReferenceToArray`](../document.lm2#L58813):**
+**Форма вызова [`cJSON_AddItemReferenceToArray`](../document.lm2#L64492):**
 
 ```lm2
 document\json\cjson\AddItemReferenceToArray(input_array input_item)
@@ -556,17 +586,19 @@ document\json\cjson\AddItemReferenceToArray(input_array input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
-| `item` | `@c.cJSON` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
+| `item` | `@cJSON` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToObject ( cJSON * object , const char * string , cJSON * item )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_AddItemReferenceToObject`](../document.lm2#L58632):**
+**Форма вызова [`cJSON_AddItemReferenceToObject`](../document.lm2#L64257):**
 
 ```lm2
 document\json\cjson\AddItemReferenceToObject(input_object input_string input_item)
@@ -586,8 +618,10 @@ document\json\cjson\AddItemReferenceToObject(input_object input_string input_ite
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@c.cJSON` | — |
-| `item` | `@c.cJSON` | — |
+| `array` | `@cJSON` | — |
+| `item` | `@cJSON` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToArray ( cJSON * array , cJSON * item )
@@ -595,7 +629,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToArray ( cJSON * array , cJSON * item 
 
 Добавить элемент в указанный array/object.
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
 **Фрагмент исходного примера:**
 
@@ -617,7 +651,7 @@ if (print_preallocated(root) != 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cJSON_AddItemToArray`](../document.lm2#L58820):**
+**Форма вызова [`cJSON_AddItemToArray`](../document.lm2#L64499):**
 
 ```lm2
 document\json\cjson\AddItemToArray(input_array input_item)
@@ -635,15 +669,17 @@ document\json\cjson\AddItemToArray(input_array input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
-| `item` | `@c.cJSON` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
+| `item` | `@cJSON` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObject ( cJSON * object , const char * string , cJSON * item )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
 **Фрагмент исходного примера:**
 
@@ -665,7 +701,7 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cJSON_AddItemToObject`](../document.lm2#L58639):**
+**Форма вызова [`cJSON_AddItemToObject`](../document.lm2#L64264):**
 
 ```lm2
 document\json\cjson\AddItemToObject(input_object input_string input_item)
@@ -685,9 +721,11 @@ document\json\cjson\AddItemToObject(input_object input_string input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
-| `item` | `@c.cJSON` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
+| `item` | `@cJSON` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObjectCS ( cJSON * object , const char * string , cJSON * item )
@@ -695,9 +733,9 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObjectCS ( cJSON * object , const cha
 
 Используйте это, когда string определенно является константой (т. е. литералом или почти таким же) и определенно переживет object cJSON. предупреждение: при использовании этой function всегда проверяйте, чтобы (item->type & cJSON_StringIsConst) было равно нулю перед записью в `item->string`.
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_AddItemToObjectCS`](../document.lm2#L58649):**
+**Форма вызова [`cJSON_AddItemToObjectCS`](../document.lm2#L64274):**
 
 ```lm2
 document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
@@ -715,8 +753,10 @@ document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddNullToObject ( cJSON * const object , const char * const name )
@@ -724,9 +764,9 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddNullToObject ( cJSON * const object , const ch
 
 Вспомогательные function для одновременного создания и добавления элементов к object. В случае сбоя они возвращают добавленный элемент или NULL.
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_AddNullToObject`](../document.lm2#L58271):**
+**Форма вызова [`cJSON_AddNullToObject`](../document.lm2#L63953):**
 
 ```lm2
 document\json\cjson\AddNullToObject(input_object input_name)
@@ -744,15 +784,17 @@ document\json\cjson\AddNullToObject(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
-| `number` | `c.lmx_systems_cjson_readonly_double_7d5280293d` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+| `number` | `const_double` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddNumberToObject ( cJSON * const object , const char * const name , const double number )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
 **Фрагмент исходного примера:**
 
@@ -774,7 +816,7 @@ if (print_preallocated(root) != 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cJSON_AddNumberToObject`](../document.lm2#L58297):**
+**Форма вызова [`cJSON_AddNumberToObject`](../document.lm2#L64036):**
 
 ```lm2
 document\json\cjson\AddNumberToObject(input_object input_name input_number)
@@ -794,16 +836,18 @@ document\json\cjson\AddNumberToObject(input_object input_name input_number)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddObjectToObject ( cJSON * const object , const char * const name )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_AddObjectToObject`](../document.lm2#L58277):**
+**Форма вызова [`cJSON_AddObjectToObject`](../document.lm2#L63959):**
 
 ```lm2
 document\json\cjson\AddObjectToObject(input_object input_name)
@@ -823,17 +867,19 @@ document\json\cjson\AddObjectToObject(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
-| `raw` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+| `raw` | `const_char_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddRawToObject ( cJSON * const object , const char * const name , const char * const raw )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_AddRawToObject`](../document.lm2#L58344):**
+**Форма вызова [`cJSON_AddRawToObject`](../document.lm2#L63993):**
 
 ```lm2
 document\json\cjson\AddRawToObject(input_object input_name input_raw)
@@ -853,15 +899,17 @@ document\json\cjson\AddRawToObject(input_object input_name input_raw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+| `string` | `const_char_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddStringToObject ( cJSON * const object , const char * const name , const char * const string )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
 **Фрагмент исходного примера:**
 
@@ -883,7 +931,7 @@ if (print_preallocated(root) != 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cJSON_AddStringToObject`](../document.lm2#L58357):**
+**Форма вызова [`cJSON_AddStringToObject`](../document.lm2#L64006):**
 
 ```lm2
 document\json\cjson\AddStringToObject(input_object input_name input_string)
@@ -903,16 +951,18 @@ document\json\cjson\AddStringToObject(input_object input_name input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `cJSON_ptr_const` | — |
+| `name` | `const_char_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddTrueToObject ( cJSON * const object , const char * const name )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_AddTrueToObject`](../document.lm2#L58283):**
+**Форма вызова [`cJSON_AddTrueToObject`](../document.lm2#L63965):**
 
 ```lm2
 document\json\cjson\AddTrueToObject(input_object input_name)
@@ -932,9 +982,11 @@ document\json\cjson\AddTrueToObject(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
-| `b` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
-| `case_sensitive` | `c.lmx_systems_cjson_readonly_cJSON_bool_65627fd002` | — |
+| `a` | `const_cJSON_ptr_const` | — |
+| `b` | `const_cJSON_ptr_const` | — |
+| `case_sensitive` | `const_cJSON_bool` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_Compare ( const cJSON * const a , const cJSON * const b , const cJSON_bool case_sensitive )
@@ -942,9 +994,9 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_Compare ( const cJSON * const a , const cJSON 
 
 Рекурсивно сравнить два элемента cJSON на предмет равенства. Если a или b имеют значение NULL или недействительны, они будут считаться неравными. case_sensitive определяет, обрабатываются ли ключи object с учетом регистра (1) или без учета регистра (0).
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_Compare`](../document.lm2#L58427):**
+**Форма вызова [`cJSON_Compare`](../document.lm2#L64052):**
 
 ```lm2
 document\json\cjson\Compare(input_a input_b input_case_sensitive)
@@ -962,11 +1014,13 @@ document\json\cjson\Compare(input_a input_b input_case_sensitive)
 
 Без аргументов.
 
+**Тип результата LMX:** `@cJSON`.
+
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateArray ( void )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
 **Фрагмент исходного примера:**
 
@@ -988,7 +1042,7 @@ for (i = 0; i < 3; i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cJSON_CreateArray`](../document.lm2#L58769):**
+**Форма вызова [`cJSON_CreateArray`](../document.lm2#L64448):**
 
 ```lm2
 document\json\cjson\CreateArray()
@@ -1008,15 +1062,17 @@ document\json\cjson\CreateArray()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `child` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `child` | `@const_cJSON` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateArrayReference ( const cJSON * child )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateArrayReference`](../document.lm2#L58041):**
+**Форма вызова [`cJSON_CreateArrayReference`](../document.lm2#L64550):**
 
 ```lm2
 document\json\cjson\CreateArrayReference(input_child)
@@ -1036,15 +1092,17 @@ document\json\cjson\CreateArrayReference(input_child)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `boolean` | `c.cJSON_bool` | — |
+| `boolean` | `cJSON_bool` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateBool ( cJSON_bool boolean )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateBool`](../document.lm2#L57975):**
+**Форма вызова [`cJSON_CreateBool`](../document.lm2#L63656):**
 
 ```lm2
 document\json\cjson\CreateBool(input_boolean)
@@ -1064,16 +1122,18 @@ document\json\cjson\CreateBool(input_boolean)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numbers` | `c.lmx_systems_cjson_readonly_double_a0eee36a03` | — |
+| `numbers` | `const_double_ptr` | — |
 | `count` | `int` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateDoubleArray ( const double * numbers , int count )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateDoubleArray`](../document.lm2#L58514):**
+**Форма вызова [`cJSON_CreateDoubleArray`](../document.lm2#L64139):**
 
 ```lm2
 document\json\cjson\CreateDoubleArray(input_numbers input_count)
@@ -1093,13 +1153,15 @@ document\json\cjson\CreateDoubleArray(input_numbers input_count)
 
 Без аргументов.
 
+**Тип результата LMX:** `@cJSON`.
+
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateFalse ( void )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateFalse`](../document.lm2#L58774):**
+**Форма вызова [`cJSON_CreateFalse`](../document.lm2#L64453):**
 
 ```lm2
 document\json\cjson\CreateFalse()
@@ -1119,16 +1181,18 @@ document\json\cjson\CreateFalse()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numbers` | `c.lmx_systems_cjson_readonly_float_427b5c73c8` | — |
+| `numbers` | `const_float_ptr` | — |
 | `count` | `int` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateFloatArray ( const float * numbers , int count )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateFloatArray`](../document.lm2#L58526):**
+**Форма вызова [`cJSON_CreateFloatArray`](../document.lm2#L64151):**
 
 ```lm2
 document\json\cjson\CreateFloatArray(input_numbers input_count)
@@ -1148,8 +1212,10 @@ document\json\cjson\CreateFloatArray(input_numbers input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numbers` | `c.lmx_systems_cjson_readonly_int_81d686fd1e` | — |
+| `numbers` | `const_int_ptr` | — |
 | `count` | `int` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateIntArray ( const int * numbers , int count )
@@ -1157,7 +1223,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateIntArray ( const int * numbers , int count 
 
 Эти утилиты создают array элементов количества. Число parameter не может быть больше количества элементов в числовом array, иначе доступ к array будет за пределами границ.
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
 **Фрагмент исходного примера:**
 
@@ -1179,7 +1245,7 @@ if (print_preallocated(root) != 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cJSON_CreateIntArray`](../document.lm2#L58540):**
+**Форма вызова [`cJSON_CreateIntArray`](../document.lm2#L64165):**
 
 ```lm2
 document\json\cjson\CreateIntArray(input_numbers input_count)
@@ -1197,15 +1263,17 @@ document\json\cjson\CreateIntArray(input_numbers input_count)
 
 Без аргументов.
 
+**Тип результата LMX:** `@cJSON`.
+
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateNull ( void )
 ```
 
 Эти вызовы создают элемент cJSON соответствующего type.
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateNull`](../document.lm2#L58780):**
+**Форма вызова [`cJSON_CreateNull`](../document.lm2#L64459):**
 
 ```lm2
 document\json\cjson\CreateNull()
@@ -1225,13 +1293,15 @@ document\json\cjson\CreateNull()
 |---|---|---|
 | `num` | `double` | — |
 
+**Тип результата LMX:** `@cJSON`.
+
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateNumber ( double num )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateNumber`](../document.lm2#L58196):**
+**Форма вызова [`cJSON_CreateNumber`](../document.lm2#L63875):**
 
 ```lm2
 document\json\cjson\CreateNumber(input_num)
@@ -1251,11 +1321,13 @@ document\json\cjson\CreateNumber(input_num)
 
 Без аргументов.
 
+**Тип результата LMX:** `@cJSON`.
+
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateObject ( void )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
 **Фрагмент исходного примера:**
 
@@ -1277,7 +1349,7 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cJSON_CreateObject`](../document.lm2#L58785):**
+**Форма вызова [`cJSON_CreateObject`](../document.lm2#L64464):**
 
 ```lm2
 document\json\cjson\CreateObject()
@@ -1297,7 +1369,9 @@ document\json\cjson\CreateObject()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `child` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `child` | `@const_cJSON` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateObjectReference ( const cJSON * child )
@@ -1305,9 +1379,9 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateObjectReference ( const cJSON * child )
 
 Создайте object/array, который ссылается только на его элементы, чтобы они не были освобождены cJSON_Delete.
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateObjectReference`](../document.lm2#L58047):**
+**Форма вызова [`cJSON_CreateObjectReference`](../document.lm2#L64556):**
 
 ```lm2
 document\json\cjson\CreateObjectReference(input_child)
@@ -1325,7 +1399,9 @@ document\json\cjson\CreateObjectReference(input_child)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `raw` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `raw` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateRaw ( const char * raw )
@@ -1333,9 +1409,9 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateRaw ( const char * raw )
 
 необработанный JSON
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateRaw`](../document.lm2#L58161):**
+**Форма вызова [`cJSON_CreateRaw`](../document.lm2#L63840):**
 
 ```lm2
 document\json\cjson\CreateRaw(input_raw)
@@ -1353,13 +1429,15 @@ document\json\cjson\CreateRaw(input_raw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `string` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateString ( const char * string )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
 **Фрагмент исходного примера:**
 
@@ -1381,7 +1459,7 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cJSON_CreateString`](../document.lm2#L58170):**
+**Форма вызова [`cJSON_CreateString`](../document.lm2#L63849):**
 
 ```lm2
 document\json\cjson\CreateString(input_string)
@@ -1401,14 +1479,16 @@ document\json\cjson\CreateString(input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strings` | `c.lmx_systems_cjson_readonly_char_const_3ca6505563` | — |
+| `strings` | `const_char_ptr_const_ptr` | — |
 | `count` | `int` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringArray ( const char * const * strings , int count )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
 **Фрагмент исходного примера:**
 
@@ -1430,7 +1510,7 @@ cJSON_Delete(root);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cJSON_CreateStringArray`](../document.lm2#L58502):**
+**Форма вызова [`cJSON_CreateStringArray`](../document.lm2#L64099):**
 
 ```lm2
 document\json\cjson\CreateStringArray(input_strings input_count)
@@ -1450,7 +1530,9 @@ document\json\cjson\CreateStringArray(input_strings input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `string` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringReference ( const char * string )
@@ -1458,9 +1540,9 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringReference ( const char * string )
 
 Создайте string, в которой string значений ссылается на string, чтобы она не была освобождена cJSON_Delete.
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateStringReference`](../document.lm2#L58176):**
+**Форма вызова [`cJSON_CreateStringReference`](../document.lm2#L63855):**
 
 ```lm2
 document\json\cjson\CreateStringReference(input_string)
@@ -1478,13 +1560,15 @@ document\json\cjson\CreateStringReference(input_string)
 
 Без аргументов.
 
+**Тип результата LMX:** `@cJSON`.
+
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateTrue ( void )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateTrue`](../document.lm2#L58790):**
+**Форма вызова [`cJSON_CreateTrue`](../document.lm2#L64469):**
 
 ```lm2
 document\json\cjson\CreateTrue()
@@ -1504,7 +1588,7 @@ document\json\cjson\CreateTrue()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `@c.cJSON` | — |
+| `item` | `@cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_Delete ( cJSON * item )
@@ -1512,7 +1596,7 @@ CJSON_PUBLIC ( void ) cJSON_Delete ( cJSON * item )
 
 Удалите объект cJSON и все подобъекты.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -1534,7 +1618,7 @@ root = cJSON_CreateStringArray(strings, 7);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cJSON_Delete`](../document.lm2#L58829):**
+**Форма вызова [`cJSON_Delete`](../document.lm2#L64508):**
 
 ```lm2
 document\json\cjson\Delete(input_item)
@@ -1552,16 +1636,16 @@ document\json\cjson\Delete(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@c.cJSON` | — |
+| `array` | `@cJSON` | — |
 | `which` | `int` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromArray ( cJSON * array , int which )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cJSON_DeleteItemFromArray`](../document.lm2#L58704):**
+**Форма вызова [`cJSON_DeleteItemFromArray`](../document.lm2#L64329):**
 
 ```lm2
 document\json\cjson\DeleteItemFromArray(input_array input_which)
@@ -1581,16 +1665,16 @@ document\json\cjson\DeleteItemFromArray(input_array input_which)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObject ( cJSON * object , const char * string )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cJSON_DeleteItemFromObject`](../document.lm2#L58600):**
+**Форма вызова [`cJSON_DeleteItemFromObject`](../document.lm2#L64225):**
 
 ```lm2
 document\json\cjson\DeleteItemFromObject(input_object input_string)
@@ -1610,16 +1694,16 @@ document\json\cjson\DeleteItemFromObject(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObjectCaseSensitive ( cJSON * object , const char * string )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cJSON_DeleteItemFromObjectCaseSensitive`](../document.lm2#L58606):**
+**Форма вызова [`cJSON_DeleteItemFromObjectCaseSensitive`](../document.lm2#L64231):**
 
 ```lm2
 document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
@@ -1639,16 +1723,18 @@ document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@c.cJSON` | — |
+| `array` | `@cJSON` | — |
 | `which` | `int` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromArray ( cJSON * array , int which )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_DetachItemFromArray`](../document.lm2#L58694):**
+**Форма вызова [`cJSON_DetachItemFromArray`](../document.lm2#L64319):**
 
 ```lm2
 document\json\cjson\DetachItemFromArray(input_array input_which)
@@ -1668,16 +1754,18 @@ document\json\cjson\DetachItemFromArray(input_array input_which)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObject ( cJSON * object , const char * string )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_DetachItemFromObject`](../document.lm2#L58584):**
+**Форма вызова [`cJSON_DetachItemFromObject`](../document.lm2#L64209):**
 
 ```lm2
 document\json\cjson\DetachItemFromObject(input_object input_string)
@@ -1697,16 +1785,18 @@ document\json\cjson\DetachItemFromObject(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObjectCaseSensitive ( cJSON * object , const char * string )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_DetachItemFromObjectCaseSensitive`](../document.lm2#L58590):**
+**Форма вызова [`cJSON_DetachItemFromObjectCaseSensitive`](../document.lm2#L64215):**
 
 ```lm2
 document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
@@ -1726,8 +1816,10 @@ document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parent` | `@c.cJSON` | — |
-| `item` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `parent` | `@cJSON` | — |
+| `item` | `cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemViaPointer ( cJSON * parent , cJSON * const item )
@@ -1735,9 +1827,9 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemViaPointer ( cJSON * parent , cJSON * c
 
 Удалить/отсоединить элементы из array/object.
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_DetachItemViaPointer`](../document.lm2#L58553):**
+**Форма вызова [`cJSON_DetachItemViaPointer`](../document.lm2#L64178):**
 
 ```lm2
 document\json\cjson\DetachItemViaPointer(input_parent input_item)
@@ -1755,8 +1847,10 @@ document\json\cjson\DetachItemViaPointer(input_parent input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
-| `recurse` | `c.cJSON_bool` | — |
+| `item` | `@const_cJSON` | — |
+| `recurse` | `cJSON_bool` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_Duplicate ( const cJSON * item , cJSON_bool recurse )
@@ -1764,9 +1858,9 @@ CJSON_PUBLIC ( cJSON * ) cJSON_Duplicate ( const cJSON * item , cJSON_bool recur
 
 Дублирование элемента cJSON
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_Duplicate`](../document.lm2#L58370):**
+**Форма вызова [`cJSON_Duplicate`](../document.lm2#L64382):**
 
 ```lm2
 document\json\cjson\Duplicate(input_item input_recurse)
@@ -1784,8 +1878,10 @@ document\json\cjson\Duplicate(input_item input_recurse)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `array` | `@const_cJSON` | — |
 | `index` | `int` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetArrayItem ( const cJSON * array , int index )
@@ -1793,9 +1889,9 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetArrayItem ( const cJSON * array , int index )
 
 Получите номер элемента "index" из array "array". Возвращает NULL в случае неудачи.
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_GetArrayItem`](../document.lm2#L58395):**
+**Форма вызова [`cJSON_GetArrayItem`](../document.lm2#L64407):**
 
 ```lm2
 document\json\cjson\GetArrayItem(input_array input_index)
@@ -1813,7 +1909,9 @@ document\json\cjson\GetArrayItem(input_array input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `array` | `@const_cJSON` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CJSON_PUBLIC ( int ) cJSON_GetArraySize ( const cJSON * array )
@@ -1821,9 +1919,9 @@ CJSON_PUBLIC ( int ) cJSON_GetArraySize ( const cJSON * array )
 
 Возвращает количество элементов в array (или object).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cJSON_GetArraySize`](../document.lm2#L58032):**
+**Форма вызова [`cJSON_GetArraySize`](../document.lm2#L64541):**
 
 ```lm2
 document\json\cjson\GetArraySize(input_array)
@@ -1841,15 +1939,17 @@ document\json\cjson\GetArraySize(input_array)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 CJSON_PUBLIC ( const char * ) cJSON_GetErrorPtr ( void )
 ```
 
 Для анализа неудачных парсов. Это возвращает pointer на ошибку синтаксического анализа. Вам, вероятно, придется просмотреть несколько символов назад, чтобы понять это. Определяется, когда cJSON_Parse() возвращает 0. 0 , когда cJSON_Parse() завершается успешно.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`cJSON_GetErrorPtr`](../document.lm2#L58755):**
+**Форма вызова [`cJSON_GetErrorPtr`](../document.lm2#L64434):**
 
 ```lm2
 document\json\cjson\GetErrorPtr()
@@ -1867,15 +1967,17 @@ document\json\cjson\GetErrorPtr()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 CJSON_PUBLIC ( double ) cJSON_GetNumberValue ( const cJSON * const item )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`cJSON_GetNumberValue`](../document.lm2#L58128):**
+**Форма вызова [`cJSON_GetNumberValue`](../document.lm2#L63807):**
 
 ```lm2
 document\json\cjson\GetNumberValue(input_item)
@@ -1895,8 +1997,10 @@ document\json\cjson\GetNumberValue(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `const_cJSON_ptr_const` | — |
+| `string` | `const_char_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItem ( const cJSON * const object , const char * const string )
@@ -1904,9 +2008,9 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItem ( const cJSON * const object , cons
 
 Получите предмет "string" с object. Нечувствителен к регистру.
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_GetObjectItem`](../document.lm2#L58440):**
+**Форма вызова [`cJSON_GetObjectItem`](../document.lm2#L64065):**
 
 ```lm2
 document\json\cjson\GetObjectItem(input_object input_string)
@@ -1924,16 +2028,18 @@ document\json\cjson\GetObjectItem(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `object` | `const_cJSON_ptr_const` | — |
+| `string` | `const_char_ptr_const` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItemCaseSensitive ( const cJSON * const object , const char * const string )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_GetObjectItemCaseSensitive`](../document.lm2#L58446):**
+**Форма вызова [`cJSON_GetObjectItemCaseSensitive`](../document.lm2#L64071):**
 
 ```lm2
 document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
@@ -1953,7 +2059,9 @@ document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_GetStringValue ( const cJSON * const item )
@@ -1961,9 +2069,9 @@ CJSON_PUBLIC ( char * ) cJSON_GetStringValue ( const cJSON * const item )
 
 Проверьте type элемента и верните его значение
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`cJSON_GetStringValue`](../document.lm2#L58138):**
+**Форма вызова [`cJSON_GetStringValue`](../document.lm2#L63817):**
 
 ```lm2
 document\json\cjson\GetStringValue(input_item)
@@ -1981,16 +2089,18 @@ document\json\cjson\GetStringValue(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `@const_cJSON` | — |
+| `string` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_HasObjectItem ( const cJSON * object , const char * string )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_HasObjectItem`](../document.lm2#L58382):**
+**Форма вызова [`cJSON_HasObjectItem`](../document.lm2#L64394):**
 
 ```lm2
 document\json\cjson\HasObjectItem(input_object input_string)
@@ -2010,7 +2120,7 @@ document\json\cjson\HasObjectItem(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hooks` | `@c.cJSON_Hooks` | — |
+| `hooks` | `@cJSON_Hooks` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_InitHooks ( cJSON_Hooks * hooks )
@@ -2018,9 +2128,9 @@ CJSON_PUBLIC ( void ) cJSON_InitHooks ( cJSON_Hooks * hooks )
 
 Предоставьте function malloc, realloc и free для cJSON.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cJSON_InitHooks`](../document.lm2#L58839):**
+**Форма вызова [`cJSON_InitHooks`](../document.lm2#L64518):**
 
 ```lm2
 document\json\cjson\InitHooks(input_hooks)
@@ -2038,9 +2148,11 @@ document\json\cjson\InitHooks(input_hooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@c.cJSON` | — |
+| `array` | `@cJSON` | — |
 | `which` | `int` | — |
-| `newitem` | `@c.cJSON` | — |
+| `newitem` | `@cJSON` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_InsertItemInArray ( cJSON * array , int which , cJSON * newitem )
@@ -2048,9 +2160,9 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_InsertItemInArray ( cJSON * array , int which 
 
 Обновить элементы array.
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_InsertItemInArray`](../document.lm2#L58719):**
+**Форма вызова [`cJSON_InsertItemInArray`](../document.lm2#L64344):**
 
 ```lm2
 document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
@@ -2068,15 +2180,17 @@ document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsArray ( const cJSON * const item )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsArray`](../document.lm2#L58073):**
+**Форма вызова [`cJSON_IsArray`](../document.lm2#L63752):**
 
 ```lm2
 document\json\cjson\IsArray(input_item)
@@ -2096,15 +2210,17 @@ document\json\cjson\IsArray(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsBool ( const cJSON * const item )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsBool`](../document.lm2#L58078):**
+**Форма вызова [`cJSON_IsBool`](../document.lm2#L63757):**
 
 ```lm2
 document\json\cjson\IsBool(input_item)
@@ -2124,15 +2240,17 @@ document\json\cjson\IsBool(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsFalse ( const cJSON * const item )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsFalse`](../document.lm2#L58083):**
+**Форма вызова [`cJSON_IsFalse`](../document.lm2#L63762):**
 
 ```lm2
 document\json\cjson\IsFalse(input_item)
@@ -2152,7 +2270,9 @@ document\json\cjson\IsFalse(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsInvalid ( const cJSON * const item )
@@ -2160,9 +2280,9 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsInvalid ( const cJSON * const item )
 
 Эти function проверяют type элемента.
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsInvalid`](../document.lm2#L58089):**
+**Форма вызова [`cJSON_IsInvalid`](../document.lm2#L63768):**
 
 ```lm2
 document\json\cjson\IsInvalid(input_item)
@@ -2180,15 +2300,17 @@ document\json\cjson\IsInvalid(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNull ( const cJSON * const item )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsNull`](../document.lm2#L58094):**
+**Форма вызова [`cJSON_IsNull`](../document.lm2#L63773):**
 
 ```lm2
 document\json\cjson\IsNull(input_item)
@@ -2208,15 +2330,17 @@ document\json\cjson\IsNull(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNumber ( const cJSON * const item )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsNumber`](../document.lm2#L58099):**
+**Форма вызова [`cJSON_IsNumber`](../document.lm2#L63778):**
 
 ```lm2
 document\json\cjson\IsNumber(input_item)
@@ -2236,15 +2360,17 @@ document\json\cjson\IsNumber(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsObject ( const cJSON * const item )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsObject`](../document.lm2#L58104):**
+**Форма вызова [`cJSON_IsObject`](../document.lm2#L63783):**
 
 ```lm2
 document\json\cjson\IsObject(input_item)
@@ -2264,15 +2390,17 @@ document\json\cjson\IsObject(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsRaw ( const cJSON * const item )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsRaw`](../document.lm2#L58109):**
+**Форма вызова [`cJSON_IsRaw`](../document.lm2#L63788):**
 
 ```lm2
 document\json\cjson\IsRaw(input_item)
@@ -2292,15 +2420,17 @@ document\json\cjson\IsRaw(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsString ( const cJSON * const item )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsString`](../document.lm2#L58114):**
+**Форма вызова [`cJSON_IsString`](../document.lm2#L63793):**
 
 ```lm2
 document\json\cjson\IsString(input_item)
@@ -2320,15 +2450,17 @@ document\json\cjson\IsString(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `item` | `const_cJSON_ptr_const` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsTrue ( const cJSON * const item )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsTrue`](../document.lm2#L58119):**
+**Форма вызова [`cJSON_IsTrue`](../document.lm2#L63798):**
 
 ```lm2
 document\json\cjson\IsTrue(input_item)
@@ -2356,9 +2488,9 @@ CJSON_PUBLIC ( void ) cJSON_Minify ( char * json )
 
 Уменьшите string, удалите из string пустые символы (например, ' ', '\t', '\r', '\n') ). pointer ввода json не может указывать на область адреса, доступную read-only, например строковую константу, но должен указывать на область адреса, доступную для чтения и записи.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cJSON_Minify`](../document.lm2#L58851):**
+**Форма вызова [`cJSON_Minify`](../document.lm2#L64530):**
 
 ```lm2
 document\json\cjson\Minify(input_json)
@@ -2376,7 +2508,9 @@ document\json\cjson\Minify(input_json)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `value` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_Parse ( const char * value )
@@ -2384,9 +2518,9 @@ CJSON_PUBLIC ( cJSON * ) cJSON_Parse ( const char * value )
 
 Укажите блок JSON, и он вернет object cJSON, который вы можете запросить.
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_Parse`](../document.lm2#L58186):**
+**Форма вызова [`cJSON_Parse`](../document.lm2#L63865):**
 
 ```lm2
 document\json\cjson\Parse(input_value)
@@ -2404,16 +2538,18 @@ document\json\cjson\Parse(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `value` | `const_char_ptr` | — |
 | `buffer_length` | `size_t` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLength ( const char * value , size_t buffer_length )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_ParseWithLength`](../document.lm2#L58474):**
+**Форма вызова [`cJSON_ParseWithLength`](../document.lm2#L64111):**
 
 ```lm2
 document\json\cjson\ParseWithLength(input_value input_buffer_length)
@@ -2433,18 +2569,20 @@ document\json\cjson\ParseWithLength(input_value input_buffer_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `value` | `const_char_ptr` | — |
 | `buffer_length` | `size_t` | — |
-| `return_parse_end` | `c.lmx_systems_cjson_readonly_char_e9f0fed220` | — |
-| `require_null_terminated` | `c.cJSON_bool` | — |
+| `return_parse_end` | `const_char_ptr_ptr` | — |
+| `require_null_terminated` | `cJSON_bool` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLengthOpts ( const char * value , size_t buffer_length , const char * * return_parse_end , cJSON_bool require_null_terminated )
 ```
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_ParseWithLengthOpts`](../document.lm2#L58490):**
+**Форма вызова [`cJSON_ParseWithLengthOpts`](../document.lm2#L64127):**
 
 ```lm2
 document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
@@ -2464,9 +2602,11 @@ document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_re
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
-| `return_parse_end` | `c.lmx_systems_cjson_readonly_char_e9f0fed220` | — |
-| `require_null_terminated` | `c.cJSON_bool` | — |
+| `value` | `const_char_ptr` | — |
+| `return_parse_end` | `const_char_ptr_ptr` | — |
+| `require_null_terminated` | `cJSON_bool` | — |
+
+**Тип результата LMX:** `@cJSON`.
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithOpts ( const char * value , const char * * return_parse_end , cJSON_bool require_null_terminated )
@@ -2474,9 +2614,9 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithOpts ( const char * value , const char *
 
 Если передать pointer в return_parse_end и разбор завершится ошибкой, в return_parse_end будет записан pointer на место ошибки, совпадающий с результатом cJSON_GetErrorPtr().
 
-**Native result:** `cJSON *`.
+**Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_ParseWithOpts`](../document.lm2#L58462):**
+**Форма вызова [`cJSON_ParseWithOpts`](../document.lm2#L64087):**
 
 ```lm2
 document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
@@ -2494,7 +2634,9 @@ document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_requi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `item` | `@const_cJSON` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_Print ( const cJSON * item )
@@ -2502,7 +2644,7 @@ CJSON_PUBLIC ( char * ) cJSON_Print ( const cJSON * item )
 
 Преобразуйте объект cJSON в текст для передачи/хранения.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
 **Фрагмент исходного примера:**
 
@@ -2524,7 +2666,7 @@ if (buf == NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cJSON_Print`](../document.lm2#L58057):**
+**Форма вызова [`cJSON_Print`](../document.lm2#L64566):**
 
 ```lm2
 document\json\cjson\Print(input_item)
@@ -2542,9 +2684,11 @@ document\json\cjson\Print(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `item` | `@const_cJSON` | — |
 | `prebuffer` | `int` | — |
-| `fmt` | `c.cJSON_bool` | — |
+| `fmt` | `cJSON_bool` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_PrintBuffered ( const cJSON * item , int prebuffer , cJSON_bool fmt )
@@ -2552,9 +2696,9 @@ CJSON_PUBLIC ( char * ) cJSON_PrintBuffered ( const cJSON * item , int prebuffer
 
 Преобразуйте объект cJSON в текст, используя стратегию буферизации. prebuffer — это предположение об окончательном размере. хорошее угадывание уменьшает перераспределение. fmt=0 дает неформатированное значение, =1 дает отформатированное
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`cJSON_PrintBuffered`](../document.lm2#L58411):**
+**Форма вызова [`cJSON_PrintBuffered`](../document.lm2#L64423):**
 
 ```lm2
 document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
@@ -2572,10 +2716,12 @@ document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `@c.cJSON` | — |
+| `item` | `@cJSON` | — |
 | `buffer` | `@char` | — |
-| `length` | `c.lmx_systems_cjson_readonly_int_90e8d7dc8c` | — |
-| `format` | `c.lmx_systems_cjson_readonly_cJSON_bool_65627fd002` | — |
+| `length` | `const_int` | — |
+| `format` | `const_cJSON_bool` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_PrintPreallocated ( cJSON * item , char * buffer , const int length , const cJSON_bool format )
@@ -2583,7 +2729,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_PrintPreallocated ( cJSON * item , char * buff
 
 примечание: cJSON не всегда дает 100% точную оценку объема memory, который он будет использовать, поэтому в целях безопасности выделяйте 5 byte больше, чем вам действительно нужно.
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
 **Фрагмент исходного примера:**
 
@@ -2605,7 +2751,7 @@ if (!cJSON_PrintPreallocated(root, buf, (int)len, 1)) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cJSON_PrintPreallocated`](../document.lm2#L58744):**
+**Форма вызова [`cJSON_PrintPreallocated`](../document.lm2#L64369):**
 
 ```lm2
 document\json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
@@ -2623,7 +2769,9 @@ document\json\cjson\PrintPreallocated(input_item input_buffer input_length input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `item` | `@const_cJSON` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_PrintUnformatted ( const cJSON * item )
@@ -2631,9 +2779,9 @@ CJSON_PUBLIC ( char * ) cJSON_PrintUnformatted ( const cJSON * item )
 
 Преобразуйте объект cJSON в текст для передачи/хранения без какого-либо форматирования.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`cJSON_PrintUnformatted`](../document.lm2#L58063):**
+**Форма вызова [`cJSON_PrintUnformatted`](../document.lm2#L64572):**
 
 ```lm2
 document\json\cjson\PrintUnformatted(input_item)
@@ -2651,17 +2799,19 @@ document\json\cjson\PrintUnformatted(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@c.cJSON` | — |
+| `array` | `@cJSON` | — |
 | `which` | `int` | — |
-| `newitem` | `@c.cJSON` | — |
+| `newitem` | `@cJSON` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInArray ( cJSON * array , int which , cJSON * newitem )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_ReplaceItemInArray`](../document.lm2#L58726):**
+**Форма вызова [`cJSON_ReplaceItemInArray`](../document.lm2#L64351):**
 
 ```lm2
 document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
@@ -2681,17 +2831,19 @@ document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
-| `newitem` | `@c.cJSON` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
+| `newitem` | `@cJSON` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObject ( cJSON * object , const char * string , cJSON * newitem )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_ReplaceItemInObject`](../document.lm2#L58662):**
+**Форма вызова [`cJSON_ReplaceItemInObject`](../document.lm2#L64287):**
 
 ```lm2
 document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
@@ -2711,17 +2863,19 @@ document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
-| `newitem` | `@c.cJSON` | — |
+| `object` | `@cJSON` | — |
+| `string` | `const_char_ptr` | — |
+| `newitem` | `@cJSON` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObjectCaseSensitive ( cJSON * object , const char * string , cJSON * newitem )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_ReplaceItemInObjectCaseSensitive`](../document.lm2#L58669):**
+**Форма вызова [`cJSON_ReplaceItemInObjectCaseSensitive`](../document.lm2#L64294):**
 
 ```lm2
 document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
@@ -2741,17 +2895,19 @@ document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parent` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `item` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
-| `replacement` | `@c.cJSON` | — |
+| `parent` | `cJSON_ptr_const` | — |
+| `item` | `cJSON_ptr_const` | — |
+| `replacement` | `@cJSON` | — |
+
+**Тип результата LMX:** `cJSON_bool`.
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemViaPointer ( cJSON * const parent , cJSON * const item , cJSON * replacement )
 ```
 
-**Native result:** `cJSON_bool`.
+**Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_ReplaceItemViaPointer`](../document.lm2#L58330):**
+**Форма вызова [`cJSON_ReplaceItemViaPointer`](../document.lm2#L63889):**
 
 ```lm2
 document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
@@ -2771,8 +2927,10 @@ document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacem
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
+| `object` | `@cJSON` | — |
 | `number` | `double` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 CJSON_PUBLIC ( double ) cJSON_SetNumberHelper ( cJSON * object , double number )
@@ -2780,9 +2938,9 @@ CJSON_PUBLIC ( double ) cJSON_SetNumberHelper ( cJSON * object , double number )
 
 помощник для макроса cJSON_SetNumberValue
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`cJSON_SetNumberHelper`](../document.lm2#L58682):**
+**Форма вызова [`cJSON_SetNumberHelper`](../document.lm2#L64307):**
 
 ```lm2
 document\json\cjson\SetNumberHelper(input_object input_number)
@@ -2800,8 +2958,10 @@ document\json\cjson\SetNumberHelper(input_object input_number)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.cJSON` | — |
-| `valuestring` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `object` | `@cJSON` | — |
+| `valuestring` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_SetValuestring ( cJSON * object , const char * valuestring )
@@ -2809,9 +2969,9 @@ CJSON_PUBLIC ( char * ) cJSON_SetValuestring ( cJSON * object , const char * val
 
 Измените строку значений object cJSON_String, вступает в силу только в том случае, если type object — cJSON_String.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`cJSON_SetValuestring`](../document.lm2#L58618):**
+**Форма вызова [`cJSON_SetValuestring`](../document.lm2#L64243):**
 
 ```lm2
 document\json\cjson\SetValuestring(input_object input_valuestring)
@@ -2829,13 +2989,15 @@ document\json\cjson\SetValuestring(input_object input_valuestring)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 CJSON_PUBLIC ( const char * ) cJSON_Version ( void )
 ```
 
 возвращает версию cJSON в виде string
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
 **Фрагмент исходного примера:**
 
@@ -2856,7 +3018,7 @@ int CJSON_CDECL main(void)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cJSON_Version`](../document.lm2#L58761):**
+**Форма вызова [`cJSON_Version`](../document.lm2#L64440):**
 
 ```lm2
 document\json\cjson\Version()
@@ -2880,9 +3042,9 @@ document\json\cjson\Version()
 CJSON_PUBLIC ( void ) cJSON_free ( void * object )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cJSON_free`](../document.lm2#L58799):**
+**Форма вызова [`cJSON_free`](../document.lm2#L64478):**
 
 ```lm2
 document\json\cjson\free(input_object)
@@ -2904,15 +3066,17 @@ document\json\cjson\free(input_object)
 |---|---|---|
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 CJSON_PUBLIC ( void * ) cJSON_malloc ( size_t size )
 ```
 
 object malloc/free, использующие function malloc/free, установленные с помощью cJSON_InitHooks.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`cJSON_malloc`](../document.lm2#L58862):**
+**Форма вызова [`cJSON_malloc`](../document.lm2#L64583):**
 
 ```lm2
 document\json\cjson\malloc(input_size)

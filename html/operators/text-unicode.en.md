@@ -10,12 +10,12 @@ Group: `text\unicode`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L8457) | Strings, memory and portable standard-library operations. |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L8579) | Memory, strings, containers, files and system services. |
-| LibParserUtils | [Help](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L8678) | Encodings, streaming conversions and buffers for text processing. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L8353) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9757) | UTF-8 traversal, encoding conversion and wide-string operations. |
-| libunibreak | [Help](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9488) | Unicode line, word and grapheme breaking helpers expose break classes rather than inserting bytes into text. |
+| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9778) | Strings, memory and portable standard-library operations. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9930) | Memory, strings, containers, files and system services. |
+| LibParserUtils | [Help](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L10079) | Encodings, streaming conversions and buffers for text processing. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9624) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L11298) | UTF-8 traversal, encoding conversion and wide-string operations. |
+| libunibreak | [Help](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L10989) | Unicode line, word and grapheme breaking helpers expose break classes rather than inserting bytes into text. |
 
 ## Contents
 
@@ -34,9 +34,9 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 | `str`, `s`, `source`, `dest`, `codec`, `ucs4`, `codepoint` | Text, a code point or a codec context. Encoding/decoding converts between code points and bytes in the selected encoding. |
 | `sourcelen`, `destlen` | Input/output ranges and remaining byte counts. Iconv advances pointers and updates remaining lengths as it converts; cd retains state between chunks. |
 
-- [`text\unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L8646)
+- [`text\unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L10000)
 
-  **Call shape [`gb_utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L8646):**
+  **Call shape [`gb_utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L10000):**
 
   ```lm2
   text\unicode\gb\utf8_decode(input_str input_str_len input_codepoint)
@@ -48,9 +48,9 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9b8bf49592e22b60).
 
-- [`text\unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L8609)
+- [`text\unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L10012)
 
-  **Call shape [`gb_utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L8609):**
+  **Call shape [`gb_utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L10012):**
 
   ```lm2
   text\unicode\gb\utf8_encode_rune(input_buf input_r)
@@ -62,11 +62,11 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8527b4eb59ec7881).
 
-- [`text\unicode\utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L8661)
+- [`text\unicode\utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L9963)
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape [`gb_utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L8661):**
+  **Call shape [`gb_utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L9963):**
 
   ```lm2
   text\unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
@@ -78,9 +78,9 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_06ef0a0dbb1f479c).
 
-- [`text\unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L8597)
+- [`text\unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L10032)
 
-  **Call shape [`gb_utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L8597):**
+  **Call shape [`gb_utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L10032):**
 
   ```lm2
   text\unicode\gb\utf8_to_ucs2_buf(input_str)
@@ -92,7 +92,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e69b748cc1d51c04).
 
-- [`text\unicode\parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L9053)
+- [`text\unicode\parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10397)
 
   Decode a chunk of data in a codec's charset into UCS-4
 
@@ -102,7 +102,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   Call this with a source length of 0 to flush any buffers.
 
-  **Call shape [`parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L9053):**
+  **Call shape [`parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10397):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
@@ -114,7 +114,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_c049d180df59dd7c).
 
-- [`text\unicode\parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L9065)
+- [`text\unicode\parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10409)
 
   Encode a chunk of UCS-4 data into a codec's charset
 
@@ -122,7 +122,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   source, sourcelen, dest and destlen will be updated appropriately on exit
 
-  **Call shape [`parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L9065):**
+  **Call shape [`parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10409):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
@@ -134,13 +134,13 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_7bd8f79ee87a27f5).
 
-- [`text\unicode\parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8845)
+- [`text\unicode\parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10215)
 
   Convert a UTF-16 sequence into a single UCS-4 character
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8845):**
+  **Call shape [`parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10215):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
@@ -152,13 +152,13 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_f463b7e3aae915c8).
 
-- [`text\unicode\parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8855)
+- [`text\unicode\parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10225)
 
   Convert a UTF-8 multibyte sequence into a single UCS-4 character
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8855):**
+  **Call shape [`parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10225):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
@@ -170,13 +170,13 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_cd9cb5717e85bcd9).
 
-- [`text\unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L8802)
+- [`text\unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10326)
 
   Iterate over a vector
 
   **Result:** Pointer to current item, or NULL if no more
 
-  **Call shape [`parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L8802):**
+  **Call shape [`parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10326):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
@@ -198,7 +198,7 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 | `codepoint` | Text, a code point or a codec context. Encoding/decoding converts between code points and bytes in the selected encoding. |
 | `codepoint`, `str1`, `str2`, `maxlen` | Two wide strings with a comparison bound, or one wide character for case testing/conversion. |
 
-- [`text\unicode\wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L9820)
+- [`text\unicode\wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11381)
 
   Compare two null-terminated wide strings, case-insensitively.
 
@@ -206,7 +206,7 @@ Case-insensitive comparison and case conversion operate on wide characters and s
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape [`SDL_wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L9820):**
+  **Call shape [`SDL_wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11381):**
 
   ```lm2
   text\unicode\sdl\wcscasecmp(input_str1 input_str2)
@@ -218,7 +218,7 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_616a127f38ad2fd3).
 
-- [`text\unicode\wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L9977)
+- [`text\unicode\wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11538)
 
   Compare two wide strings, case-insensitively, up to a number of wchar_t.
 
@@ -226,7 +226,7 @@ Case-insensitive comparison and case conversion operate on wide characters and s
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape [`SDL_wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L9977):**
+  **Call shape [`SDL_wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11538):**
 
   ```lm2
   text\unicode\sdl\wcsncasecmp(input_str1 input_str2 input_maxlen)
@@ -238,9 +238,9 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a7acf6bc2849aae).
 
-- [`text\unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L8519)
+- [`text\unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9870)
 
-  **Call shape [`lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L8519):**
+  **Call shape [`lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9870):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
@@ -252,9 +252,9 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6d928da308b2070e).
 
-- [`text\unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L8539)
+- [`text\unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9890)
 
-  **Call shape [`lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L8539):**
+  **Call shape [`lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9890):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
@@ -266,9 +266,9 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_882686ad9b257eb6).
 
-- [`text\unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L8475)
+- [`text\unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9826)
 
-  **Call shape [`lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L8475):**
+  **Call shape [`lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9826):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
@@ -280,9 +280,9 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6802a02e168f542e).
 
-- [`text\unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L8480)
+- [`text\unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9831)
 
-  **Call shape [`lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L8480):**
+  **Call shape [`lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9831):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
@@ -304,11 +304,11 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 | `s`, `codepoint`, `codec`, `source`, `ucs4`, `inchar`, `outchar` | Text, a code point or a codec context. Encoding/decoding converts between code points and bytes in the selected encoding. |
 | `len`, `off`, `codepoint`, `nextoff`, `lang`, `brks`, `prevoff`, `max` | Text length/language for boundary detection; brks receives break classes. Off/nextoff/prevoff supplies UTF-8 traversal positions; codepoint is one character. |
 
-- [`text\unicode\xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L8401)
+- [`text\unicode\xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9688)
 
   The purpose of apr_xlate_conv_char is to translate one character at a time. This needs to be written carefully so that it works with double-byte character sets.
 
-  **Call shape [`apr_xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L8401):**
+  **Call shape [`apr_xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9688):**
 
   ```lm2
   text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
@@ -320,11 +320,11 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_9932eefd88a9c5ec).
 
-- [`text\unicode\init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L9714)
+- [`text\unicode\init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L11245)
 
   Initializes the wordbreak internals. It currently does nothing, but it may in the future.
 
-  **Call shape [`init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L9714):**
+  **Call shape [`init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L11245):**
 
   ```lm2
   text\unicode\libunibreak\init_graphemebreak()
@@ -336,9 +336,9 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_b48deb2d01ed6ab5).
 
-- [`text\unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L8494)
+- [`text\unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9845)
 
-  **Call shape [`lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L8494):**
+  **Call shape [`lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9845):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
@@ -350,9 +350,9 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_948646d5de508299).
 
-- [`text\unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L8509)
+- [`text\unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9860)
 
-  **Call shape [`lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L8509):**
+  **Call shape [`lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9860):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
@@ -364,9 +364,9 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_925fe7e90e803d0c).
 
-- [`text\unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L8534)
+- [`text\unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9885)
 
-  **Call shape [`lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L8534):**
+  **Call shape [`lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9885):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
@@ -378,9 +378,9 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_c343c25b57e928b5).
 
-- [`text\unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L8544)
+- [`text\unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9895)
 
-  **Call shape [`lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L8544):**
+  **Call shape [`lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9895):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
@@ -392,9 +392,9 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_ba7b1015a91ce359).
 
-- [`text\unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L8556)
+- [`text\unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9907)
 
-  **Call shape [`lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L8556):**
+  **Call shape [`lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9907):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
@@ -406,9 +406,9 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6afd8f3ab868a826).
 
-- [`text\unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L8465)
+- [`text\unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9806)
 
-  **Call shape [`lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L8465):**
+  **Call shape [`lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9806):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
@@ -420,7 +420,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_b60b4a06924be000).
 
-- [`text\unicode\parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L8747)
+- [`text\unicode\parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L10102)
 
   Create a charset codec
 
@@ -429,7 +429,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   PARSERUTILS_NOMEM on memory exhaustion,
   PARSERUTILS_BADENCODING on unsupported charset
 
-  **Call shape [`parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L8747):**
+  **Call shape [`parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L10102):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
@@ -441,13 +441,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_04c781057d8334f5).
 
-- [`text\unicode\parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L9312)
+- [`text\unicode\parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10790)
 
   Destroy a charset codec
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L9312):**
+  **Call shape [`parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10790):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
@@ -459,13 +459,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_debcb3d5f7419d5a).
 
-- [`text\unicode\parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L9319)
+- [`text\unicode\parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10797)
 
   Reset a charset codec
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L9319):**
+  **Call shape [`parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10797):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
@@ -477,13 +477,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_4ddda6200d64308c).
 
-- [`text\unicode\parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L9081)
+- [`text\unicode\parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10425)
 
   Configure a charset codec
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L9081):**
+  **Call shape [`parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10425):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
@@ -495,13 +495,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_ef302159dd710cef).
 
-- [`text\unicode\parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L8761)
+- [`text\unicode\parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L10116)
 
   Convert an encoding alias to a MIB enum value
 
   **Result:** The MIB enum value, or 0 if not found
 
-  **Call shape [`parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L8761):**
+  **Call shape [`parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L10116):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
@@ -513,13 +513,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_3cad491b1a01facf).
 
-- [`text\unicode\parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L8700)
+- [`text\unicode\parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10893)
 
   Determine if a MIB enum value represents a Unicode variant
 
   **Result:** true if a Unicode variant, false otherwise
 
-  **Call shape [`parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L8700):**
+  **Call shape [`parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10893):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
@@ -531,13 +531,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_cdf1f7738e4412c0).
 
-- [`text\unicode\parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L8711)
+- [`text\unicode\parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10882)
 
   Convert a MIB enum value into an encoding alias
 
   **Result:** Pointer to canonical name, or NULL if not found
 
-  **Call shape [`parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L8711):**
+  **Call shape [`parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10882):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
@@ -549,13 +549,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_6840abf2d887854c).
 
-- [`text\unicode\parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L8917)
+- [`text\unicode\parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10164)
 
   Calculate the length (in bytes) of a UTF-16 character
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L8917):**
+  **Call shape [`parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10164):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
@@ -567,13 +567,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_93f153b163b8b053).
 
-- [`text\unicode\parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8966)
+- [`text\unicode\parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10652)
 
   Convert a single UCS-4 character into a UTF-16 sequence
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8966):**
+  **Call shape [`parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10652):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
@@ -585,13 +585,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_26c262fad9d07c2d).
 
-- [`text\unicode\parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L8941)
+- [`text\unicode\parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L10188)
 
   Calculate the length (in characters) of a bounded UTF-16 string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L8941):**
+  **Call shape [`parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L10188):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
@@ -603,13 +603,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_4dea5386af0e80ae).
 
-- [`text\unicode\parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L8873)
+- [`text\unicode\parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10268)
 
   Find next legal UTF-16 char in string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L8873):**
+  **Call shape [`parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10268):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
@@ -621,13 +621,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_160b021ed14ce03c).
 
-- [`text\unicode\parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L8883)
+- [`text\unicode\parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10278)
 
   Find next legal UTF-16 char in string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L8883):**
+  **Call shape [`parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10278):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
@@ -639,13 +639,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_0452c044155478b6).
 
-- [`text\unicode\parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L8818)
+- [`text\unicode\parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L10241)
 
   Find previous legal UTF-16 char in string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L8818):**
+  **Call shape [`parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L10241):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
@@ -657,13 +657,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_d47d8579e47d8dd3).
 
-- [`text\unicode\parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L8925)
+- [`text\unicode\parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10172)
 
   Calculate the length (in bytes) of a UTF-8 character
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L8925):**
+  **Call shape [`parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10172):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
@@ -675,13 +675,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_1463e704c4b4154e).
 
-- [`text\unicode\parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8982)
+- [`text\unicode\parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10636)
 
   Convert a single UCS-4 character into a UTF-8 multibyte sequence
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8982):**
+  **Call shape [`parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10636):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
@@ -693,13 +693,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_adc30cec288227d4).
 
-- [`text\unicode\parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L8950)
+- [`text\unicode\parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L10197)
 
   Calculate the length (in characters) of a bounded UTF-8 string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L8950):**
+  **Call shape [`parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L10197):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
@@ -711,13 +711,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_2dff577fc7fcdab5).
 
-- [`text\unicode\parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L8893)
+- [`text\unicode\parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10288)
 
   Find next legal UTF-8 char in string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L8893):**
+  **Call shape [`parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10288):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
@@ -729,13 +729,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_2ae203aaf4047d5e).
 
-- [`text\unicode\parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L8903)
+- [`text\unicode\parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10298)
 
   Find next legal UTF-8 char in string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L8903):**
+  **Call shape [`parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10298):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
@@ -747,13 +747,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_8dd06372deeb00e9).
 
-- [`text\unicode\parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L8827)
+- [`text\unicode\parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10250)
 
   Find previous legal UTF-8 char in string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L8827):**
+  **Call shape [`parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10250):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
@@ -765,7 +765,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_a13930b2a05273c6).
 
-- [`text\unicode\parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L9124)
+- [`text\unicode\parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10443)
 
   Change the document charset
 
@@ -775,7 +775,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   PARSERUTILS_BADENCODING if the encoding is unsupported,
   PARSERUTILS_NOMEM on memory exhaustion.
 
-  **Call shape [`parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L9124):**
+  **Call shape [`parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10443):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
@@ -787,13 +787,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_b0ea4f7728cf491e).
 
-- [`text\unicode\parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L9138)
+- [`text\unicode\parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10482)
 
   Read the document charset
 
   **Result:** Pointer to charset name (constant; do not free)
 
-  **Call shape [`parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L9138):**
+  **Call shape [`parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10482):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
@@ -805,11 +805,11 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_b4999d551a756095).
 
-- [`text\unicode\set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9522)
+- [`text\unicode\set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11088)
 
   Sets the grapheme breaking information for a UTF-16 input string.
 
-  **Call shape [`set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9522):**
+  **Call shape [`set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11088):**
 
   ```lm2
   text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
@@ -821,11 +821,11 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_bb669dd7d9c42054).
 
-- [`text\unicode\set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9560)
+- [`text\unicode\set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11126)
 
   Sets the grapheme breaking information for a UTF-32 input string.
 
-  **Call shape [`set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9560):**
+  **Call shape [`set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11126):**
 
   ```lm2
   text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
@@ -837,11 +837,11 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_984d1a666f433106).
 
-- [`text\unicode\set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9616)
+- [`text\unicode\set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11182)
 
   Sets the grapheme breaking information for a UTF-8 input string.
 
-  **Call shape [`set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9616):**
+  **Call shape [`set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11182):**
 
   ```lm2
   text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
@@ -853,14 +853,14 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_b891eef88b9d3255).
 
-- [`text\unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L9653)
+- [`text\unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L11034)
 
   Gets the next Unicode character in a UTF-16 sequence. The index will be advanced to the next complete character, unless the end of string is reached in the middle of a UTF-16 surrogate pair.
 
   **Result:** the Unicode character beginning at the index; or
   #EOS if end of input is encountered
 
-  **Call shape [`ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L9653):**
+  **Call shape [`ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L11034):**
 
   ```lm2
   text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
@@ -872,14 +872,14 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_2853df539df9a409).
 
-- [`text\unicode\ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L9662)
+- [`text\unicode\ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L11043)
 
   Gets the next Unicode character in a UTF-32 sequence. The index will be advanced to the next character.
 
   **Result:** the Unicode character beginning at the index; or
   #EOS if end of input is encountered
 
-  **Call shape [`ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L9662):**
+  **Call shape [`ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L11043):**
 
   ```lm2
   text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
@@ -891,14 +891,14 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_72611734c5fad56d).
 
-- [`text\unicode\ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L9671)
+- [`text\unicode\ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L11052)
 
   Function Prototype
 
   **Result:** the Unicode character beginning at the index; or
   #EOS if end of input is encountered
 
-  **Call shape [`ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L9671):**
+  **Call shape [`ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L11052):**
 
   ```lm2
   text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
@@ -920,9 +920,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8: alias
+        const_char_ptr: alias
         size_t: len
-        return: c.uint16_t
+        return: uint16_t
         run:
             return: text\unicode\parserutils_charset_mibenum_from_name(alias len)
 ```
@@ -936,7 +936,7 @@ Native inputs of this example:
 
 The check expects the native result: `106`.
 
-[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2#L50) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2#L64)
+[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2#L65)
 
 Test execution status: `NOT_RUN`.
 
@@ -953,13 +953,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | `inbuf`, `outbuf`, `inbytesleft`, `cd`, `tocode`, `fromcode`, `outbytesleft`, `inbytes_left` | Input/output ranges and remaining byte counts. Iconv advances pointers and updates remaining lengths as it converts; cd retains state between chunks. |
 | `tocode`, `fromcode`, `convset`, `dst`, `codepoint` | Target/source encoding names or a converter set; dst receives an encoded code point in the corresponding helpers. |
 
-- [`text\unicode\UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L9885)
+- [`text\unicode\UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11446)
 
   Convert a single Unicode codepoint to UTF-8.
 
   **Result:** the first byte past the newly-written UTF-8 sequence.
 
-  **Call shape [`SDL_UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L9885):**
+  **Call shape [`SDL_UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11446):**
 
   ```lm2
   text\unicode\sdl\UCS4ToUTF8(input_codepoint input_dst)
@@ -971,13 +971,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_172dc0a169832184).
 
-- [`text\unicode\iconv`](../../docs/core_catalog/bindings/text.lm2#L9871)
+- [`text\unicode\iconv`](../../docs/core_catalog/bindings/text.lm2#L11432)
 
   This function converts text between encodings, reading from and writing to a buffer.
 
   **Result:** the number of conversions on success, or a negative error code.
 
-  **Call shape [`SDL_iconv`](../../docs/core_catalog/bindings/text.lm2#L9871):**
+  **Call shape [`SDL_iconv`](../../docs/core_catalog/bindings/text.lm2#L11432):**
 
   ```lm2
   text\unicode\sdl\iconv(input_cd input_inbuf input_inbytesleft input_outbuf input_outbytesleft)
@@ -989,13 +989,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9511f82395c650da).
 
-- [`text\unicode\iconv_close`](../../docs/core_catalog/bindings/text.lm2#L9767)
+- [`text\unicode\iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11318)
 
   This function frees a context used for character set conversion.
 
   **Result:** 0 on success, or -1 on failure.
 
-  **Call shape [`SDL_iconv_close`](../../docs/core_catalog/bindings/text.lm2#L9767):**
+  **Call shape [`SDL_iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11318):**
 
   ```lm2
   text\unicode\sdl\iconv_close(input_cd)
@@ -1007,14 +1007,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_994f5ea02e503ed1).
 
-- [`text\unicode\iconv_open`](../../docs/core_catalog/bindings/text.lm2#L9792)
+- [`text\unicode\iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11353)
 
   This function allocates a context for the specified character set conversion.
 
   **Result:** a handle that must be freed with SDL_iconv_close, or
   SDL_ICONV_ERROR on failure.
 
-  **Call shape [`SDL_iconv_open`](../../docs/core_catalog/bindings/text.lm2#L9792):**
+  **Call shape [`SDL_iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11353):**
 
   ```lm2
   text\unicode\sdl\iconv_open(input_tocode input_fromcode)
@@ -1026,13 +1026,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af0ca4df868b57ca).
 
-- [`text\unicode\iconv_string`](../../docs/core_catalog/bindings/text.lm2#L9917)
+- [`text\unicode\iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11464)
 
   Helper function to convert a string's encoding in one call.
 
   **Result:** a new string, converted to the new encoding, or NULL on error.
 
-  **Call shape [`SDL_iconv_string`](../../docs/core_catalog/bindings/text.lm2#L9917):**
+  **Call shape [`SDL_iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11464):**
 
   ```lm2
   text\unicode\sdl\iconv_string(input_tocode input_fromcode input_inbuf input_inbytesleft)
@@ -1044,11 +1044,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c30d16424e8c326c).
 
-- [`text\unicode\xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L8372)
+- [`text\unicode\xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9709)
 
   Convert a buffer of text from one codepage to another.
 
-  **Call shape [`apr_xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L8372):**
+  **Call shape [`apr_xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9709):**
 
   ```lm2
   text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
@@ -1060,11 +1060,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_da7b3914d672e787).
 
-- [`text\unicode\xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L8385)
+- [`text\unicode\xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9735)
 
   Convert a single-byte character from one charset to another.
 
-  **Call shape [`apr_xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L8385):**
+  **Call shape [`apr_xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9735):**
 
   ```lm2
   text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
@@ -1084,13 +1084,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | `len`, `lang`, `brks`, `maxlen` | Text length/language for boundary detection; brks receives break classes. Off/nextoff/prevoff supplies UTF-8 traversal positions; codepoint is one character. |
 | `pstr`, `wstr`, `pslen`, `start`, `dst_bytes`, `bytes`, `str_len`, `max_len` | Current string pointer/remainder, starting position or destination capacity. Names containing bytes explicitly count bytes; wstr supplies a wide string. |
 
-- [`text\unicode\StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L9899)
+- [`text\unicode\StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11478)
 
   Decode a UTF-8 string in reverse, one Unicode codepoint at a time.
 
   **Result:** the previous Unicode codepoint in the string.
 
-  **Call shape [`SDL_StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L9899):**
+  **Call shape [`SDL_StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11478):**
 
   ```lm2
   text\unicode\sdl\StepBackUTF8(input_start input_pstr)
@@ -1102,13 +1102,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8dce1d7a320a0bbf).
 
-- [`text\unicode\StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L9945)
+- [`text\unicode\StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11492)
 
   Decode a UTF-8 string, one Unicode codepoint at a time.
 
   **Result:** the first Unicode codepoint in the string.
 
-  **Call shape [`SDL_StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L9945):**
+  **Call shape [`SDL_StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11492):**
 
   ```lm2
   text\unicode\sdl\StepUTF8(input_pstr input_pslen)
@@ -1132,14 +1132,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f71fbcd8b02164bf).
 
-- [`text\unicode\utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L9779)
+- [`text\unicode\utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11340)
 
   Count the number of codepoints in a UTF-8 string.
 
   **Result:** The length (in codepoints, excluding the null terminator) of
   `src`.
 
-  **Call shape [`SDL_utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L9779):**
+  **Call shape [`SDL_utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11340):**
 
   ```lm2
   text\unicode\sdl\utf8strlen(input_str)
@@ -1151,14 +1151,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f6833a187aa35088).
 
-- [`text\unicode\utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L9931)
+- [`text\unicode\utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11506)
 
   Count the number of codepoints in a UTF-8 string, up to n bytes.
 
   **Result:** The length (in codepoints, excluding the null terminator) of `src`
   but never more than `maxlen`.
 
-  **Call shape [`SDL_utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L9931):**
+  **Call shape [`SDL_utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11506):**
 
   ```lm2
   text\unicode\sdl\utf8strnlen(input_str input_bytes)
@@ -1170,14 +1170,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_04c99759c8a1ec7c).
 
-- [`text\unicode\wcslen`](../../docs/core_catalog/bindings/text.lm2#L9851)
+- [`text\unicode\wcslen`](../../docs/core_catalog/bindings/text.lm2#L11412)
 
   This works exactly like wcslen() but doesn't require access to a C runtime.
 
   **Result:** the length (in wchar_t values, excluding the null terminator) of
   `wstr`.
 
-  **Call shape [`SDL_wcslen`](../../docs/core_catalog/bindings/text.lm2#L9851):**
+  **Call shape [`SDL_wcslen`](../../docs/core_catalog/bindings/text.lm2#L11412):**
 
   ```lm2
   text\unicode\sdl\wcslen(input_wstr)
@@ -1189,14 +1189,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f96eeef53aa2484b).
 
-- [`text\unicode\wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L10019)
+- [`text\unicode\wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11580)
 
   This works exactly like wcsnlen() but doesn't require access to a C runtime.
 
   **Result:** the length (in wide characters, excluding the null terminator) of
   `wstr` but never more than `maxlen`.
 
-  **Call shape [`SDL_wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L10019):**
+  **Call shape [`SDL_wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11580):**
 
   ```lm2
   text\unicode\sdl\wcsnlen(input_wstr input_maxlen)
@@ -1208,9 +1208,9 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_91eb041f35d1f136).
 
-- [`text\unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L8632)
+- [`text\unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L9986)
 
-  **Call shape [`gb_utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L8632):**
+  **Call shape [`gb_utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L9986):**
 
   ```lm2
   text\unicode\gb\utf8_codepoint_size(input_str input_str_len)
@@ -1222,11 +1222,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b6b84074b4d9a383).
 
-- [`text\unicode\utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L8588)
+- [`text\unicode\utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L10023)
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape [`gb_utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L8588):**
+  **Call shape [`gb_utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L10023):**
 
   ```lm2
   text\unicode\gb\utf8_strlen(input_str)
@@ -1238,9 +1238,9 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_842915c2c0b900ee).
 
-- [`text\unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L8621)
+- [`text\unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L9975)
 
-  **Call shape [`gb_utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L8621):**
+  **Call shape [`gb_utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L9975):**
 
   ```lm2
   text\unicode\gb\utf8_strnlen(input_str input_max_len)
@@ -1252,11 +1252,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9ca4fb80693dddb9).
 
-- [`text\unicode\set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9626)
+- [`text\unicode\set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11192)
 
   Sets the line breaking information for a UTF-8 input string.
 
-  **Call shape [`set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9626):**
+  **Call shape [`set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11192):**
 
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
@@ -1268,14 +1268,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_ca52386c878ed1f0).
 
-- [`text\unicode\set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L9599)
+- [`text\unicode\set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11165)
 
   Sets the line breaking information for a UTF-8 input string.
 
   **Result:** The number of entries in brks filled. This is equal to
   the number of code-points in the source string.
 
-  **Call shape [`set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L9599):**
+  **Call shape [`set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11165):**
 
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
@@ -1287,11 +1287,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_db82fc500e67e2c2).
 
-- [`text\unicode\set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9636)
+- [`text\unicode\set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11202)
 
   Sets the word breaking information for a UTF-8 input string.
 
-  **Call shape [`set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9636):**
+  **Call shape [`set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11202):**
 
   ```lm2
   text\unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
@@ -1309,13 +1309,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | --- | --- |
 | `buffer`, `stream`, `vector`, `len`, `data`, `offset`, `length`, `ptr` | A stream buffer/vector and appended data/length. Item_size sets element size and chunk_size allocation growth; enc/csdetect controls encoding detection. |
 
-- [`text\unicode\parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L8998)
+- [`text\unicode\parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10342)
 
   Append data to a memory buffer
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape [`parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L8998):**
+  **Call shape [`parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10342):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
@@ -1335,7 +1335,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_1e156a884096905a).
 
-- [`text\unicode\parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L9392)
+- [`text\unicode\parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10870)
 
   Create a memory buffer
 
@@ -1343,7 +1343,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   PARSERUTILS_BADPARM on bad parameters,
   PARSERUTILS_NOMEM on memory exhausion
 
-  **Call shape [`parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L9392):**
+  **Call shape [`parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10870):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_create(input_buffer)
@@ -1355,13 +1355,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_a69a57eb940bae13).
 
-- [`text\unicode\parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L9288)
+- [`text\unicode\parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10766)
 
   Destroy a memory buffer
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L9288):**
+  **Call shape [`parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10766):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
@@ -1373,13 +1373,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_b619cbe29f2671f5).
 
-- [`text\unicode\parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L9032)
+- [`text\unicode\parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10376)
 
   Discard a section of a memory buffer
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape [`parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L9032):**
+  **Call shape [`parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10376):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
@@ -1391,13 +1391,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_10d0a5d1797e2861).
 
-- [`text\unicode\parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L9295)
+- [`text\unicode\parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10773)
 
   Extend the amount of space allocated for a memory buffer
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape [`parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L9295):**
+  **Call shape [`parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10773):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
@@ -1409,13 +1409,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_cb8a4a9f70641602).
 
-- [`text\unicode\parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L9016)
+- [`text\unicode\parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10360)
 
   Insert data into a memory buffer
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L9016):**
+  **Call shape [`parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10360):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
@@ -1427,9 +1427,9 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_acf24a41f17c67d9).
 
-- [`text\unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L9300)
+- [`text\unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10778)
 
-  **Call shape [`parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L9300):**
+  **Call shape [`parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10778):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
@@ -1441,11 +1441,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_93d408d1105e17fa).
 
-- [`text\unicode\parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L9150)
+- [`text\unicode\parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10494)
 
   Advance the stream's current position
 
-  **Call shape [`parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L9150):**
+  **Call shape [`parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10494):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
@@ -1457,13 +1457,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_2c34957c0bb6eecd).
 
-- [`text\unicode\parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L9097)
+- [`text\unicode\parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10459)
 
   Append data to an input stream
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L9097):**
+  **Call shape [`parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10459):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
@@ -1475,7 +1475,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_7942889af8a252d3).
 
-- [`text\unicode\parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L8732)
+- [`text\unicode\parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L10150)
 
   Create an input stream
 
@@ -1488,7 +1488,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   (i.e. the default fallback encoding). Beyond this, no further
   interpretation is made upon the encoding source.
 
-  **Call shape [`parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L8732):**
+  **Call shape [`parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L10150):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
@@ -1500,13 +1500,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_4df13508fa7c1813).
 
-- [`text\unicode\parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L9331)
+- [`text\unicode\parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10809)
 
   Destroy an input stream
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L9331):**
+  **Call shape [`parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10809):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
@@ -1518,13 +1518,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_9cf443765e870cef).
 
-- [`text\unicode\parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L9106)
+- [`text\unicode\parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10468)
 
   Insert data into stream at current location
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L9106):**
+  **Call shape [`parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10468):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
@@ -1536,7 +1536,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_935aadb691a208c5).
 
-- [`text\unicode\parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L9173)
+- [`text\unicode\parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10517)
 
   Look at the character in the stream that starts at offset bytes from the cursor
 
@@ -1553,7 +1553,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   the data pointed to. Thus, any attempt to dereference the pointer after
   advancing past the data it points to is a bug.
 
-  **Call shape [`parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L9173):**
+  **Call shape [`parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10517):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
@@ -1565,7 +1565,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_4a25dca357aa3913).
 
-- [`text\unicode\parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L9188)
+- [`text\unicode\parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10532)
 
   Slow form of css_inputstream_peek.
 
@@ -1582,7 +1582,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   the data pointed to. Thus, any attempt to dereference the pointer after
   advancing past the data it points to is a bug.
 
-  **Call shape [`parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L9188):**
+  **Call shape [`parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10532):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
@@ -1594,13 +1594,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_b79a2aa160f8aa4c).
 
-- [`text\unicode\parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L9230)
+- [`text\unicode\parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10574)
 
   Append an item to the vector
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L9230):**
+  **Call shape [`parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10574):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_append(input_vector input_item)
@@ -1612,13 +1612,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_711ead8bf76592cd).
 
-- [`text\unicode\parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L9366)
+- [`text\unicode\parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10844)
 
   Clear a vector
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape [`parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L9366):**
+  **Call shape [`parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10844):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_clear(input_vector)
@@ -1630,7 +1630,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_184c390952db5836).
 
-- [`text\unicode\parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L9276)
+- [`text\unicode\parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10620)
 
   Create a vector
 
@@ -1638,7 +1638,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   PARSERUTILS_BADPARM on bad parameters,
   PARSERUTILS_NOMEM on memory exhaustion
 
-  **Call shape [`parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L9276):**
+  **Call shape [`parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10620):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
@@ -1650,13 +1650,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_08a182e582fef122).
 
-- [`text\unicode\parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L9373)
+- [`text\unicode\parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10851)
 
   Destroy a vector instance
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape [`parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L9373):**
+  **Call shape [`parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10851):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_destroy(input_vector)
@@ -1668,13 +1668,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_74e0c63baae83f74).
 
-- [`text\unicode\parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L9244)
+- [`text\unicode\parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10588)
 
   Acquire the length (in items) of the vector.
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L9244):**
+  **Call shape [`parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10588):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
@@ -1686,13 +1686,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_8c0aae38811a975b).
 
-- [`text\unicode\parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L8788)
+- [`text\unicode\parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10312)
 
   Peek at an item in a vector
 
   **Result:** Pointer to item, or NULL if no more
 
-  **Call shape [`parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L8788):**
+  **Call shape [`parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10312):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
@@ -1704,13 +1704,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_ab370ec5422c0da5).
 
-- [`text\unicode\parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L9380)
+- [`text\unicode\parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10858)
 
   Remove the last item from a vector
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L9380):**
+  **Call shape [`parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10858):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_remove_last(input_vector)
@@ -1730,7 +1730,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | `len`, `lang`, `codepoint`, `brks`, `maxlen`, `count` | Text length/language for boundary detection; brks receives break classes. Off/nextoff/prevoff supplies UTF-8 traversal positions; codepoint is one character. |
 | `stack`, `maxlen`, `item`, `str1`, `str2`, `haystack`, `needle`, `wstr` | An element stack, wide strings for comparison/search or numeric parsing settings. Endp receives the number’s end; topage/frompage selects code pages. |
 
-- [`text\unicode\wcscmp`](../../docs/core_catalog/bindings/text.lm2#L9829)
+- [`text\unicode\wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11390)
 
   Compare two null-terminated wide strings.
 
@@ -1738,7 +1738,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape [`SDL_wcscmp`](../../docs/core_catalog/bindings/text.lm2#L9829):**
+  **Call shape [`SDL_wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11390):**
 
   ```lm2
   text\unicode\sdl\wcscmp(input_str1 input_str2)
@@ -1750,13 +1750,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f4a78867c528b5a7).
 
-- [`text\unicode\wcsdup`](../../docs/core_catalog/bindings/text.lm2#L9840)
+- [`text\unicode\wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11401)
 
   Allocate a copy of a wide string.
 
   **Result:** a pointer to the newly-allocated wide string.
 
-  **Call shape [`SDL_wcsdup`](../../docs/core_catalog/bindings/text.lm2#L9840):**
+  **Call shape [`SDL_wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11401):**
 
   ```lm2
   text\unicode\sdl\wcsdup(input_wstr)
@@ -1794,7 +1794,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a93a0f7c9fda842).
 
-- [`text\unicode\wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L9987)
+- [`text\unicode\wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11548)
 
   Compare two wide strings up to a number of wchar_t values.
 
@@ -1802,7 +1802,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape [`SDL_wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L9987):**
+  **Call shape [`SDL_wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11548):**
 
   ```lm2
   text\unicode\sdl\wcsncmp(input_str1 input_str2 input_maxlen)
@@ -1814,14 +1814,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_147056fcd3402bff).
 
-- [`text\unicode\wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L9961)
+- [`text\unicode\wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11522)
 
   Search a wide string, up to n wide chars, for the first instance of a specific substring.
 
   **Result:** a pointer to the first instance of `needle` in the string, or NULL
   if not found.
 
-  **Call shape [`SDL_wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L9961):**
+  **Call shape [`SDL_wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11522):**
 
   ```lm2
   text\unicode\sdl\wcsnstr(input_haystack input_needle input_maxlen)
@@ -1833,14 +1833,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97897331e4104cd3).
 
-- [`text\unicode\wcsstr`](../../docs/core_catalog/bindings/text.lm2#L9806)
+- [`text\unicode\wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11367)
 
   Search a wide string for the first instance of a specific substring.
 
   **Result:** a pointer to the first instance of `needle` in the string, or NULL
   if not found.
 
-  **Call shape [`SDL_wcsstr`](../../docs/core_catalog/bindings/text.lm2#L9806):**
+  **Call shape [`SDL_wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11367):**
 
   ```lm2
   text\unicode\sdl\wcsstr(input_haystack input_needle)
@@ -1852,13 +1852,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ef21f7e5b5e7854a).
 
-- [`text\unicode\wcstol`](../../docs/core_catalog/bindings/text.lm2#L10005)
+- [`text\unicode\wcstol`](../../docs/core_catalog/bindings/text.lm2#L11566)
 
   Parse a `long` from a wide string.
 
   **Result:** the parsed `long`, or 0 if no number could be parsed.
 
-  **Call shape [`SDL_wcstol`](../../docs/core_catalog/bindings/text.lm2#L10005):**
+  **Call shape [`SDL_wcstol`](../../docs/core_catalog/bindings/text.lm2#L11566):**
 
   ```lm2
   text\unicode\sdl\wcstol(input_str input_endp input_base)
@@ -1870,11 +1870,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbfe64c20694616d).
 
-- [`text\unicode\xlate_close`](../../docs/core_catalog/bindings/text.lm2#L8442)
+- [`text\unicode\xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9763)
 
   Close a codepage translation handle.
 
-  **Call shape [`apr_xlate_close`](../../docs/core_catalog/bindings/text.lm2#L8442):**
+  **Call shape [`apr_xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9763):**
 
   ```lm2
   text\unicode\apr_util\xlate_close(input_convset)
@@ -1886,11 +1886,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_9754210f03d3130e).
 
-- [`text\unicode\xlate_open`](../../docs/core_catalog/bindings/text.lm2#L8431)
+- [`text\unicode\xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9752)
 
   Set up for converting text from one charset to another.
 
-  **Call shape [`apr_xlate_open`](../../docs/core_catalog/bindings/text.lm2#L8431):**
+  **Call shape [`apr_xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9752):**
 
   ```lm2
   text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
@@ -1902,11 +1902,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3adafe90012d66e6).
 
-- [`text\unicode\xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L8414)
+- [`text\unicode\xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9722)
 
   Find out whether or not the specified conversion is single-byte-only.
 
-  **Call shape [`apr_xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L8414):**
+  **Call shape [`apr_xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9722):**
 
   ```lm2
   text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
@@ -1918,11 +1918,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_26558b64b2b7c8b6).
 
-- [`text\unicode\init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L9720)
+- [`text\unicode\init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L11251)
 
   Does nothing. This is kept for binary compatibility.
 
-  **Call shape [`init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L9720):**
+  **Call shape [`init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L11251):**
 
   ```lm2
   text\unicode\libunibreak\init_linebreak()
@@ -1934,11 +1934,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_d24606064a58768e).
 
-- [`text\unicode\init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L9726)
+- [`text\unicode\init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L11257)
 
   Initializes the wordbreak internals. It currently does nothing, but it may in the future.
 
-  **Call shape [`init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L9726):**
+  **Call shape [`init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L11257):**
 
   ```lm2
   text\unicode\libunibreak\init_wordbreak()
@@ -1950,14 +1950,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_4de5968266451706).
 
-- [`text\unicode\is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L9705)
+- [`text\unicode\is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L11236)
 
   Tells whether a line break can occur between two Unicode characters. This is a wrapper function to expose a simple interface. Generally speaking, it is better to use #set_linebreaks_utf32 instead, since complicated cases involving combining marks, spaces, etc. cannot be correctly processed.
 
   **Result:** one of #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK,
   #LINEBREAK_NOBREAK, or #LINEBREAK_INSIDEACHAR
 
-  **Call shape [`is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L9705):**
+  **Call shape [`is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L11236):**
 
   ```lm2
   text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
@@ -1969,9 +1969,9 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_2478e5bc67112c89).
 
-- [`text\unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L8489)
+- [`text\unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9840)
 
-  **Call shape [`lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L8489):**
+  **Call shape [`lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9840):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
@@ -1983,9 +1983,9 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6eeefe0602ba068d).
 
-- [`text\unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L8499)
+- [`text\unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9850)
 
-  **Call shape [`lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L8499):**
+  **Call shape [`lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9850):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
@@ -1997,9 +1997,9 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6962c9adda983a8a).
 
-- [`text\unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L8504)
+- [`text\unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9855)
 
-  **Call shape [`lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L8504):**
+  **Call shape [`lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9855):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
@@ -2011,9 +2011,9 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_4c4d278fdc6084fe).
 
-- [`text\unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L8514)
+- [`text\unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9865)
 
-  **Call shape [`lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L8514):**
+  **Call shape [`lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9865):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
@@ -2025,9 +2025,9 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_2807173db2507c60).
 
-- [`text\unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L8524)
+- [`text\unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9875)
 
-  **Call shape [`lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L8524):**
+  **Call shape [`lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9875):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
@@ -2039,9 +2039,9 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_1829053fbb0edc07).
 
-- [`text\unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L8529)
+- [`text\unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9880)
 
-  **Call shape [`lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L8529):**
+  **Call shape [`lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9880):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
@@ -2053,13 +2053,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_324696f2076e537b).
 
-- [`text\unicode\parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L8774)
+- [`text\unicode\parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L10129)
 
   Convert a string to a parserutils error value
 
   **Result:** Error code, or PARSERUTILS_OK if unknown
 
-  **Call shape [`parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L8774):**
+  **Call shape [`parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L10129):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
@@ -2071,13 +2071,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_99e3cf4a3252993f).
 
-- [`text\unicode\parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L8688)
+- [`text\unicode\parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10724)
 
   Convert a parserutils error value to a string
 
   **Result:** Pointer to string representation of error, or NULL if unknown.
 
-  **Call shape [`parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L8688):**
+  **Call shape [`parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10724):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_error_to_string(input_error)
@@ -2089,7 +2089,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_63e55d793af8587b).
 
-- [`text\unicode\parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L9260)
+- [`text\unicode\parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10604)
 
   Create a stack
 
@@ -2097,7 +2097,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   PARSERUTILS_BADPARM on bad parameters
   PARSERUTILS_NOMEM on memory exhaustion
 
-  **Call shape [`parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L9260):**
+  **Call shape [`parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10604):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
@@ -2109,13 +2109,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_9ff3080f9aa1aa5d).
 
-- [`text\unicode\parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L9343)
+- [`text\unicode\parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10821)
 
   Destroy a stack instance
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape [`parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L9343):**
+  **Call shape [`parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10821):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_stack_destroy(input_stack)
@@ -2127,13 +2127,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_ef8677069caf987b).
 
-- [`text\unicode\parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L9354)
+- [`text\unicode\parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10832)
 
   Retrieve a pointer to the current item on the stack
 
   **Result:** Pointer to item on stack, or NULL if none
 
-  **Call shape [`parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L9354):**
+  **Call shape [`parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10832):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_stack_get_current(input_stack)
@@ -2145,13 +2145,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_911edf4d67cb15ec).
 
-- [`text\unicode\parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L9216)
+- [`text\unicode\parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10560)
 
   Pop an item off a stack
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape [`parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L9216):**
+  **Call shape [`parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10560):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
@@ -2163,13 +2163,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_62acb99751c38669).
 
-- [`text\unicode\parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L9202)
+- [`text\unicode\parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10546)
 
   Push an item onto the stack
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L9202):**
+  **Call shape [`parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10546):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_stack_push(input_stack input_item)
@@ -2181,11 +2181,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_8ab6e302a470f631).
 
-- [`text\unicode\set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9532)
+- [`text\unicode\set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11098)
 
   Sets the line breaking information for a UTF-16 input string.
 
-  **Call shape [`set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9532):**
+  **Call shape [`set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11098):**
 
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
@@ -2197,14 +2197,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_f06785d5966c5853).
 
-- [`text\unicode\set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L9505)
+- [`text\unicode\set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11071)
 
   Sets the line breaking information for a UTF-16 input string.
 
   **Result:** The number of entries in brks filled. This is equal to
   the number of code-points in the source string.
 
-  **Call shape [`set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L9505):**
+  **Call shape [`set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11071):**
 
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
@@ -2216,11 +2216,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_f8eac6bcfe9283d7).
 
-- [`text\unicode\set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9570)
+- [`text\unicode\set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11136)
 
   Sets the line breaking information for a UTF-32 input string.
 
-  **Call shape [`set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9570):**
+  **Call shape [`set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11136):**
 
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
@@ -2232,11 +2232,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_064a12979df5095d).
 
-- [`text\unicode\set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9542)
+- [`text\unicode\set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11108)
 
   Sets the word breaking information for a UTF-16 input string.
 
-  **Call shape [`set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9542):**
+  **Call shape [`set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11108):**
 
   ```lm2
   text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
@@ -2248,11 +2248,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_cb2d23e092c29375).
 
-- [`text\unicode\set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9580)
+- [`text\unicode\set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11146)
 
   Sets the word breaking information for a UTF-32 input string.
 
-  **Call shape [`set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9580):**
+  **Call shape [`set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11146):**
 
   ```lm2
   text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
@@ -2264,9 +2264,9 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_7f28fbd1caf64b93).
 
-- [`text\unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L9687)
+- [`text\unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L11218)
 
-  **Call shape [`ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L9687):**
+  **Call shape [`ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L11218):**
 
   ```lm2
   text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
@@ -2288,9 +2288,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.utf32_t: char1
-        c.utf32_t: char2
-        c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b: lang
+        text\unicode\libunibreak\utf32_t: char1
+        text\unicode\libunibreak\utf32_t: char2
+        const_char_ptr: lang
         return: int
         run:
             return: text\unicode\is_line_breakable(char1 char2 lang)
@@ -2310,6 +2310,6 @@ Conditions of this example:
 
 The check expects the native result: `2`.
 
-[LMX example](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2#L71)
+[LMX example](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2#L72)
 
 Test execution status: `NOT_RUN`.

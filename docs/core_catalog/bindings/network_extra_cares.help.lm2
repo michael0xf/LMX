@@ -4,6 +4,7 @@ C99Help_network_extra_cares:
     []char: component "network_extra:cares"
     []char: revision "2026-12-06"
     []char: adapterFile "net.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/network_extra_cares.lmx"
     []char: methodGuide "help/network_extra_cares.md#method-capi_fff5ee4c01044ed1"
     Brief:
@@ -48,15 +49,15 @@ C99Help_network_extra_cares:
             []char: meaning "Writable buffer at least sizeof(struct in_addr), with alignment appropriate for the admitted IPv4 address representation."
     ---
     Contracts:
-        ObserveAddressByte0 :: (int: input0; c.lmx_network_extra_cares_readonly_char_0fe7ee42a3: input1; @: input2; int: nativeResult; return: u8)
-        ObserveAddressByte1 :: (int: input0; c.lmx_network_extra_cares_readonly_char_0fe7ee42a3: input1; @: input2; int: nativeResult; return: u8)
-        ObserveAddressByte2 :: (int: input0; c.lmx_network_extra_cares_readonly_char_0fe7ee42a3: input1; @: input2; int: nativeResult; return: u8)
-        ObserveAddressByte3 :: (int: input0; c.lmx_network_extra_cares_readonly_char_0fe7ee42a3: input1; @: input2; int: nativeResult; return: u8)
+        ObserveAddressByte0 :: (int: input0; const_char_ptr: input1; @: input2; int: nativeResult; return: uint8_t)
+        ObserveAddressByte1 :: (int: input0; const_char_ptr: input1; @: input2; int: nativeResult; return: uint8_t)
+        ObserveAddressByte2 :: (int: input0; const_char_ptr: input1; @: input2; int: nativeResult; return: uint8_t)
+        ObserveAddressByte3 :: (int: input0; const_char_ptr: input1; @: input2; int: nativeResult; return: uint8_t)
     ---
     Examples:
         usage:
             int: af
-            c.lmx_network_extra_cares_readonly_char_0fe7ee42a3: src
+            const_char_ptr: src
             @: dst
             return: int
             run:
@@ -72,26 +73,26 @@ C99Help_network_extra_cares:
         observationAddressByte0:
             []char: argument "observeAddressByte0"
             []char: meaning "Observe the first network-order output byte."
-            []char: resultType "u8"
+            []char: resultType "uint8_t"
             []char: expected "127"
         observationAddressByte1:
             []char: argument "observeAddressByte1"
             []char: meaning "Observe the second network-order output byte."
-            []char: resultType "u8"
+            []char: resultType "uint8_t"
             []char: expected "0"
         observationAddressByte2:
             []char: argument "observeAddressByte2"
             []char: meaning "Observe the third network-order output byte."
-            []char: resultType "u8"
+            []char: resultType "uint8_t"
             []char: expected "0"
         observationAddressByte3:
             []char: argument "observeAddressByte3"
             []char: meaning "Observe the fourth network-order output byte."
-            []char: resultType "u8"
+            []char: resultType "uint8_t"
             []char: expected "1"
         behavior:
             int: af
-            c.lmx_network_extra_cares_readonly_char_0fe7ee42a3: src
+            const_char_ptr: src
             @: dst
             @C99Help_network_extra_cares\Contracts\ObserveAddressByte0: observeAddressByte0
             @C99Help_network_extra_cares\Contracts\ObserveAddressByte1: observeAddressByte1
@@ -105,21 +106,21 @@ C99Help_network_extra_cares:
                 @C99Help_network_extra_cares\Contracts\ObserveAddressByte2: savedAddressByte2 observeAddressByte2
                 @C99Help_network_extra_cares\Contracts\ObserveAddressByte3: savedAddressByte3 observeAddressByte3
                 int: input00_00 af
-                c.lmx_network_extra_cares_readonly_char_0fe7ee42a3: input00_01 src
+                const_char_ptr: input00_01 src
                 @: input00_02 dst
                 int: actual00 C99Help_network_extra_cares\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (1)
                     return: 0
-                u8: observed0AddressByte0 savedAddressByte0(input00_00 input00_01 input00_02 actual00)
+                uint8_t: observed0AddressByte0 savedAddressByte0(input00_00 input00_01 input00_02 actual00)
                 if: observed0AddressByte0 != (127)
                     return: 0
-                u8: observed0AddressByte1 savedAddressByte1(input00_00 input00_01 input00_02 actual00)
+                uint8_t: observed0AddressByte1 savedAddressByte1(input00_00 input00_01 input00_02 actual00)
                 if: observed0AddressByte1 != (0)
                     return: 0
-                u8: observed0AddressByte2 savedAddressByte2(input00_00 input00_01 input00_02 actual00)
+                uint8_t: observed0AddressByte2 savedAddressByte2(input00_00 input00_01 input00_02 actual00)
                 if: observed0AddressByte2 != (0)
                     return: 0
-                u8: observed0AddressByte3 savedAddressByte3(input00_00 input00_01 input00_02 actual00)
+                uint8_t: observed0AddressByte3 savedAddressByte3(input00_00 input00_01 input00_02 actual00)
                 if: observed0AddressByte3 != (1)
                     return: 0
                 return: 1

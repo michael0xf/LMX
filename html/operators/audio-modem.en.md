@@ -12,7 +12,7 @@ An audio modem carries byte frames as sound. A profile specifies modulation and 
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Quiet | [Help](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L50257) | Encode and decode data frames as audio samples using configurable modem profiles. |
+| Quiet | [Help](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L56860) | Encode and decode data frames as audio samples using configurable modem profiles. |
 
 ## Contents
 
@@ -34,9 +34,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 | `sample_rate` | Audio sample rate in Hz. |
 | `sec`, `nano` | Wait timeout: seconds and nanoseconds. |
 
-- [`audio\modem\constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L50984)
+- [`audio\modem\constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L57691)
 
-  **Call shape [`constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L50984):**
+  **Call shape [`constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L57691):**
 
   ```lm2
   audio\modem\quiet\constrained_write(input_src input_src_len input_dst input_dest_len)
@@ -48,9 +48,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_9a2d321a9ed965e3).
 
-- [`audio\modem\demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50340)
+- [`audio\modem\demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L57812)
 
-  **Call shape [`demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50340):**
+  **Call shape [`demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L57812):**
 
   ```lm2
   audio\modem\quiet\demodulator_create(input_opt)
@@ -62,9 +62,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_fd889c1c40dec4e1).
 
-- [`audio\modem\demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51003)
+- [`audio\modem\demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L57876)
 
-  **Call shape [`demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51003):**
+  **Call shape [`demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L57876):**
 
   ```lm2
   audio\modem\quiet\demodulator_destroy(input_d)
@@ -76,9 +76,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_3c31c1e8402d1976).
 
-- [`audio\modem\demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50631)
+- [`audio\modem\demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L57354)
 
-  **Call shape [`demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50631):**
+  **Call shape [`demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L57354):**
 
   ```lm2
   audio\modem\quiet\demodulator_flush(input_d input_symbols)
@@ -90,9 +90,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_3c19bf963eba24b6).
 
-- [`audio\modem\demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50330)
+- [`audio\modem\demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L57802)
 
-  **Call shape [`demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50330):**
+  **Call shape [`demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L57802):**
 
   ```lm2
   audio\modem\quiet\demodulator_flush_symbol_len(input_d)
@@ -104,9 +104,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_dacde40c894fc75f).
 
-- [`audio\modem\demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L50647)
+- [`audio\modem\demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L57342)
 
-  **Call shape [`demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L50647):**
+  **Call shape [`demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L57342):**
 
   ```lm2
   audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_symbols)
@@ -118,9 +118,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_9eef1bfd920a1ec3).
 
-- [`audio\modem\encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L50659)
+- [`audio\modem\encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L57366)
 
-  **Call shape [`encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L50659):**
+  **Call shape [`encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L57366):**
 
   ```lm2
   audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
@@ -132,9 +132,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_315b95c4a19a7db9).
 
-- [`audio\modem\encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L51013)
+- [`audio\modem\encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L57886)
 
-  **Call shape [`encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L51013):**
+  **Call shape [`encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L57886):**
 
   ```lm2
   audio\modem\quiet\encoder_is_assembled(input_e)
@@ -146,9 +146,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c67cceae77bb1d7a).
 
-- [`audio\modem\encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50455)
+- [`audio\modem\encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L57237)
 
-  **Call shape [`encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50455):**
+  **Call shape [`encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L57237):**
 
   ```lm2
   audio\modem\quiet\encoder_modem_create(input_opt input_e)
@@ -160,9 +160,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_4e27ed8befbe9208).
 
-- [`audio\modem\encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50461)
+- [`audio\modem\encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L57243)
 
-  **Call shape [`encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50461):**
+  **Call shape [`encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L57243):**
 
   ```lm2
   audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
@@ -174,9 +174,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_d1ba5239c587908a).
 
-- [`audio\modem\modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50350)
+- [`audio\modem\modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L57822)
 
-  **Call shape [`modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50350):**
+  **Call shape [`modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L57822):**
 
   ```lm2
   audio\modem\quiet\modulator_create(input_opt)
@@ -188,9 +188,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_7048fe1bb98890e1).
 
-- [`audio\modem\modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51031)
+- [`audio\modem\modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L57904)
 
-  **Call shape [`modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51031):**
+  **Call shape [`modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L57904):**
 
   ```lm2
   audio\modem\quiet\modulator_destroy(input_m)
@@ -202,11 +202,11 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_1ff71332100634c9).
 
-- [`audio\modem\modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L50677)
+- [`audio\modem\modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L57384)
 
   modulator_emit assumes that samples is large enough to store symbol_len * samples_per_symbol samples returns number of samples written to *samples
 
-  **Call shape [`modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L50677):**
+  **Call shape [`modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L57384):**
 
   ```lm2
   audio\modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_samples)
@@ -218,9 +218,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_45da342ff200580f).
 
-- [`audio\modem\modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50689)
+- [`audio\modem\modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L57396)
 
-  **Call shape [`modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50689):**
+  **Call shape [`modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L57396):**
 
   ```lm2
   audio\modem\quiet\modulator_flush(input_m input_samples)
@@ -232,9 +232,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_18ca618c9d3453c1).
 
-- [`audio\modem\modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L51023)
+- [`audio\modem\modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L57896)
 
-  **Call shape [`modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L51023):**
+  **Call shape [`modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L57896):**
 
   ```lm2
   audio\modem\quiet\modulator_flush_sample_len(input_m)
@@ -246,9 +246,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_9c69919fed5f4ddd).
 
-- [`audio\modem\modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L51036)
+- [`audio\modem\modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L57909)
 
-  **Call shape [`modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L51036):**
+  **Call shape [`modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L57909):**
 
   ```lm2
   audio\modem\quiet\modulator_reset(input_m)
@@ -260,9 +260,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_0785965b2c132645).
 
-- [`audio\modem\modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50484)
+- [`audio\modem\modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L57266)
 
-  **Call shape [`modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50484):**
+  **Call shape [`modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L57266):**
 
   ```lm2
   audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
@@ -274,9 +274,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c31771ff710cb99b).
 
-- [`audio\modem\modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50473)
+- [`audio\modem\modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L57255)
 
-  **Call shape [`modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50473):**
+  **Call shape [`modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L57255):**
 
   ```lm2
   audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
@@ -288,13 +288,13 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_22afed423bac5b92).
 
-- [`audio\modem\quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L50885)
+- [`audio\modem\quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L57574)
 
   Clamp frame length to largest possible for sample length
 
   **Result:** the new frame length
 
-  **Call shape [`quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L50885):**
+  **Call shape [`quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L57574):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
@@ -306,11 +306,11 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_bf1513a5b19bd7f6).
 
-- [`audio\modem\quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L51133)
+- [`audio\modem\quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L58006)
 
   Close encoder
 
-  **Call shape [`quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L51133):**
+  **Call shape [`quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L58006):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_close(input_e)
@@ -322,13 +322,13 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_04c6aa9866c0aebf).
 
-- [`audio\modem\quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L50516)
+- [`audio\modem\quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L57298)
 
   Create encoder
 
   **Result:** pointer to a new encoder object, or NULL if creation failed
 
-  **Call shape [`quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L50516):**
+  **Call shape [`quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L57298):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
@@ -340,11 +340,11 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_0cf4aaedea334428).
 
-- [`audio\modem\quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51141)
+- [`audio\modem\quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L58014)
 
   Destroy encoder
 
-  **Call shape [`quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51141):**
+  **Call shape [`quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L58014):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_destroy(input_e)
@@ -356,7 +356,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_fd0caecb7e4273ca).
 
-- [`audio\modem\quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L50853)
+- [`audio\modem\quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L57542)
 
   Emit samples foo bar baz qux quuux
 
@@ -372,7 +372,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   open. If and only if the queue is *closed* and has been completely read,
   quiet_encoder_emit will return 0 to signal EOF.
 
-  **Call shape [`quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L50853):**
+  **Call shape [`quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L57542):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len)
@@ -384,14 +384,14 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_9cccdb2085f8c4f3).
 
-- [`audio\modem\quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L50385)
+- [`audio\modem\quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L57857)
 
   Retrieve encoder frame length
 
   **Result:** encoder's maximum frame length, e.g. the largest length that can
   be passed to quiet_encoder_send
 
-  **Call shape [`quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L50385):**
+  **Call shape [`quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L57857):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
@@ -403,14 +403,14 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c3ffab0581b752ae).
 
-- [`audio\modem\quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L50602)
+- [`audio\modem\quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L57192)
 
   Get encoder profile from file
 
   **Result:** a pointer to an initialized quiet_encoder_options or NULL if
   decoding failed. must be freed by caller (with free()).
 
-  **Call shape [`quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L50602):**
+  **Call shape [`quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L57192):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
@@ -422,14 +422,14 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_96c829dc57bc8c24).
 
-- [`audio\modem\quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L50290)
+- [`audio\modem\quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L56893)
 
   Get encoder profile from filename
 
   **Result:** a pointer to an initialized quiet_encoder_options or NULL if
   decoding failed. must be freed by caller (with free()).
 
-  **Call shape [`quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L50290):**
+  **Call shape [`quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L56893):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
@@ -441,14 +441,14 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_7b5d017764978fc6).
 
-- [`audio\modem\quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L50320)
+- [`audio\modem\quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L56923)
 
   Get encoder profile from string
 
   **Result:** a pointer to an initialized quiet_encoder_options or NULL if
   decoding failed. must be freed by caller (with free()).
 
-  **Call shape [`quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L50320):**
+  **Call shape [`quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L56923):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
@@ -460,9 +460,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_024e421095b591bb).
 
-- [`audio\modem\quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50865)
+- [`audio\modem\quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L57554)
 
-  **Call shape [`quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50865):**
+  **Call shape [`quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L57554):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
@@ -474,14 +474,14 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_0e21f3df7db26238).
 
-- [`audio\modem\quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L50804)
+- [`audio\modem\quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L57511)
 
   Send a single frame
 
   **Result:** the number of bytes copied from the buffer, 0 if the queue
   is closed, or -1 if sending failed
 
-  **Call shape [`quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L50804):**
+  **Call shape [`quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L57511):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
@@ -493,11 +493,11 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f89c64e4ade5c11f).
 
-- [`audio\modem\quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50822)
+- [`audio\modem\quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57592)
 
   Set blocking mode of quiet_encoder_send
 
-  **Call shape [`quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50822):**
+  **Call shape [`quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57592):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
@@ -529,11 +529,11 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f012e4e3e11e5ee1).
 
-- [`audio\modem\quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51149)
+- [`audio\modem\quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L58022)
 
   Set nonblocking mode of quiet_encoder_send
 
-  **Call shape [`quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51149):**
+  **Call shape [`quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L58022):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_set_nonblocking(input_e)
@@ -545,11 +545,11 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_8810d6f56293753f).
 
-- [`audio\modem\ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50929)
+- [`audio\modem\ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57675)
 
   must be called with lock held
 
-  **Call shape [`ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50929):**
+  **Call shape [`ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57675):**
 
   ```lm2
   audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
@@ -561,11 +561,11 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_bbfd7803707643d4).
 
-- [`audio\modem\ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51207)
+- [`audio\modem\ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L58080)
 
   must be called with lock held
 
-  **Call shape [`ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51207):**
+  **Call shape [`ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L58080):**
 
   ```lm2
   audio\modem\quiet\ring_set_writer_nonblocking(input_r)
@@ -577,11 +577,11 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_9723e856999ee46c).
 
-- [`audio\modem\ring_write`](../../docs/core_catalog/bindings/audio.lm2#L50900)
+- [`audio\modem\ring_write`](../../docs/core_catalog/bindings/audio.lm2#L57607)
 
   must be called with lock held
 
-  **Call shape [`ring_write`](../../docs/core_catalog/bindings/audio.lm2#L50900):**
+  **Call shape [`ring_write`](../../docs/core_catalog/bindings/audio.lm2#L57607):**
 
   ```lm2
   audio\modem\quiet\ring_write(input_r input_buf input_len)
@@ -593,9 +593,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_ce916305adad7817).
 
-- [`audio\modem\ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L50907)
+- [`audio\modem\ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L57614)
 
-  **Call shape [`ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L50907):**
+  **Call shape [`ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L57614):**
 
   ```lm2
   audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
@@ -607,9 +607,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_4d3da08581ea7e5a).
 
-- [`audio\modem\ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L51169)
+- [`audio\modem\ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L58042)
 
-  **Call shape [`ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L51169):**
+  **Call shape [`ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L58042):**
 
   ```lm2
   audio\modem\quiet\ring_write_partial_commit(input_r)
@@ -621,11 +621,11 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_399beb87027a9a63).
 
-- [`audio\modem\ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L50957)
+- [`audio\modem\ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L57642)
 
   must be called with lock held
 
-  **Call shape [`ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L50957):**
+  **Call shape [`ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L57642):**
 
   ```lm2
   audio\modem\quiet\ring_write_partial_init(input_r input_len)
@@ -637,11 +637,11 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_3389c9d9dc929d62).
 
-- [`audio\modem\ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L51215)
+- [`audio\modem\ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L58088)
 
   lock functions ring_atomic supports one reader and one writer simultaneously without any locking if there will be more than 1 simultaneous writers, then every writer must use ring_writer_lock/ring_writer_unlock if there will be more than 1 simultaneous readers, then every reader must use ring_reader_lock/ring_reader_unlock
 
-  **Call shape [`ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L51215):**
+  **Call shape [`ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L58088):**
 
   ```lm2
   audio\modem\quiet\ring_writer_lock(input_r)
@@ -653,9 +653,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_ac1e1fa6bd4b09d2).
 
-- [`audio\modem\ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51220)
+- [`audio\modem\ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L58093)
 
-  **Call shape [`ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51220):**
+  **Call shape [`ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L58093):**
 
   ```lm2
   audio\modem\quiet\ring_writer_unlock(input_r)
@@ -677,7 +677,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_acoustic_quiet_readonly_quiet_encoder_faa4b1bb8a: e
+        @audio\modem\quiet\const_quiet_encoder: e
         return: size_t
         run:
             return: audio\modem\quiet_encoder_get_frame_len(e)
@@ -695,7 +695,7 @@ Conditions of this example:
 
 The check expects the native result: `64`.
 
-[LMX example](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -712,9 +712,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 | `header`, `header_valid`, `payload_valid`, `stats` | Header, validation flags and received-frame statistics. |
 | `sec`, `nano` | Wait timeout in seconds and nanoseconds. |
 
-- [`audio\modem\decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L50994)
+- [`audio\modem\decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L57867)
 
-  **Call shape [`decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L50994):**
+  **Call shape [`decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L57867):**
 
   ```lm2
   audio\modem\quiet\decoder_max_len(input_d)
@@ -726,9 +726,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_ad517e877569b058).
 
-- [`audio\modem\decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50438)
+- [`audio\modem\decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L57220)
 
-  **Call shape [`decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50438):**
+  **Call shape [`decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L57220):**
 
   ```lm2
   audio\modem\quiet\decoder_modem_create(input_opt input_d)
@@ -740,9 +740,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_52fa8c626a83b4a8).
 
-- [`audio\modem\decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50444)
+- [`audio\modem\decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L57226)
 
-  **Call shape [`decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50444):**
+  **Call shape [`decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L57226):**
 
   ```lm2
   audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
@@ -754,9 +754,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_b20186b8f100856a).
 
-- [`audio\modem\decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L50566)
+- [`audio\modem\decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L57713)
 
-  **Call shape [`decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L50566):**
+  **Call shape [`decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L57713):**
 
   ```lm2
   audio\modem\quiet\decoder_on_decode(input_header input_header_valid input_payload input_payload_len input_payload_valid input_stats input_dvoid)
@@ -768,13 +768,13 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_8389ebb082ab214c).
 
-- [`audio\modem\quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L50373)
+- [`audio\modem\quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L57845)
 
   Return number of failed frames
 
   **Result:** Total number of frames received with failed checksums
 
-  **Call shape [`quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L50373):**
+  **Call shape [`quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L57845):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
@@ -786,11 +786,11 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_bdecd1db82e8fb92).
 
-- [`audio\modem\quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L51075)
+- [`audio\modem\quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L57948)
 
   Close decoder
 
-  **Call shape [`quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L51075):**
+  **Call shape [`quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L57948):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_close(input_d)
@@ -802,13 +802,13 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_fe5577b0148ecc62).
 
-- [`audio\modem\quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L50709)
+- [`audio\modem\quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L57416)
 
   Feed received sound samples to decoder
 
   **Result:** number of samples consumed, or 0 if the decoder is closed
 
-  **Call shape [`quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L50709):**
+  **Call shape [`quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L57416):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len)
@@ -820,14 +820,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c6f5cf553f50c19e).
 
-- [`audio\modem\quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L50779)
+- [`audio\modem\quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L57435)
 
   Fetch stats from last call to quiet_decoder_consume
 
   **Result:** quiet_decoder_frame_stats which is an array of structs containing
   stats info, num_frames long
 
-  **Call shape [`quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L50779):**
+  **Call shape [`quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L57435):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
@@ -839,13 +839,13 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_db2a165a7edcd4a0).
 
-- [`audio\modem\quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L50500)
+- [`audio\modem\quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L57282)
 
   Create decoder
 
   **Result:** pointer to new decoder object, or NULL if creation failed.
 
-  **Call shape [`quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L50500):**
+  **Call shape [`quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L57282):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
@@ -857,11 +857,11 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_ba4d7f20467a9a84).
 
-- [`audio\modem\quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51083)
+- [`audio\modem\quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L57956)
 
   Destroy decoder
 
-  **Call shape [`quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51083):**
+  **Call shape [`quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L57956):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_destroy(input_d)
@@ -873,11 +873,11 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f1c752e91ae89f36).
 
-- [`audio\modem\quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L51090)
+- [`audio\modem\quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L57963)
 
   Disable stats collection
 
-  **Call shape [`quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L51090):**
+  **Call shape [`quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L57963):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_disable_stats(input_d)
@@ -889,11 +889,11 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c980e43f2e54ca8b).
 
-- [`audio\modem\quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L51099)
+- [`audio\modem\quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L57972)
 
   Enable stats collection
 
-  **Call shape [`quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L51099):**
+  **Call shape [`quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L57972):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_enable_stats(input_d)
@@ -905,11 +905,11 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_6fab40cb7b8d23ca).
 
-- [`audio\modem\quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L51108)
+- [`audio\modem\quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L57981)
 
   Flush existing state through decoder
 
-  **Call shape [`quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L51108):**
+  **Call shape [`quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L57981):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_flush(input_d)
@@ -921,13 +921,13 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_cc7c34e4bb9b11a3).
 
-- [`audio\modem\quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L51053)
+- [`audio\modem\quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L57926)
 
   Check if a frame is likely being received
 
   **Result:** true if a frame is likely being received
 
-  **Call shape [`quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L51053):**
+  **Call shape [`quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L57926):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_frame_in_progress(input_d)
@@ -939,14 +939,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_e38f27c7853fe360).
 
-- [`audio\modem\quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L50587)
+- [`audio\modem\quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L57177)
 
   Get decoder profile from file
 
   **Result:** a pointer to an initialized quiet_decoder_options or NULL if
   decoding failed. must be freed by caller (with free()).
 
-  **Call shape [`quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L50587):**
+  **Call shape [`quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L57177):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
@@ -958,14 +958,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_116906d8215329f8).
 
-- [`audio\modem\quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L50273)
+- [`audio\modem\quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L56876)
 
   Get decoder profile from filename
 
   **Result:** a pointer to an initialized quiet_decoder_options or NULL if
   decoding failed. must be freed by caller (with free()).
 
-  **Call shape [`quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L50273):**
+  **Call shape [`quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L56876):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
@@ -977,14 +977,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_fce922f326d371fb).
 
-- [`audio\modem\quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L50305)
+- [`audio\modem\quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L56908)
 
   Get decoder profile from string
 
   **Result:** a pointer to an initialized quiet_decoder_options or NULL if
   decoding failed. must be freed by caller (with free()).
 
-  **Call shape [`quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L50305):**
+  **Call shape [`quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L56908):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
@@ -996,14 +996,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_cb9d5f4e8999fd09).
 
-- [`audio\modem\quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L50760)
+- [`audio\modem\quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L57461)
 
   Try to receive a single frame
 
   **Result:** number of bytes written to buffer, 0 at EOF, or -1 if no frames
   available
 
-  **Call shape [`quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L50760):**
+  **Call shape [`quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L57461):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_recv(input_d input_data input_len)
@@ -1015,9 +1015,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_25304eb5bd013e0e).
 
-- [`audio\modem\quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L51062)
+- [`audio\modem\quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L57935)
 
-  **Call shape [`quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L51062):**
+  **Call shape [`quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L57935):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_recv_stats(input_d)
@@ -1029,11 +1029,11 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_209876bbc360b3d2).
 
-- [`audio\modem\quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50727)
+- [`audio\modem\quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57479)
 
   Set blocking mode of quiet_decoder_recv
 
-  **Call shape [`quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50727):**
+  **Call shape [`quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57479):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
@@ -1045,11 +1045,11 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_a069770c8eb9942b).
 
-- [`audio\modem\quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51116)
+- [`audio\modem\quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L57989)
 
   Set nonblocking mode of quiet_decoder_recv
 
-  **Call shape [`quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51116):**
+  **Call shape [`quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L57989):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_set_nonblocking(input_d)
@@ -1061,9 +1061,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_cc0dd1c4e0d9d505).
 
-- [`audio\modem\quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50734)
+- [`audio\modem\quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57486)
 
-  **Call shape [`quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50734):**
+  **Call shape [`quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57486):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
@@ -1075,9 +1075,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_0ba3cb5deca45c8a).
 
-- [`audio\modem\quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51121)
+- [`audio\modem\quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L57994)
 
-  **Call shape [`quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51121):**
+  **Call shape [`quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L57994):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
@@ -1089,11 +1089,11 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c7b5de3b0577df43).
 
-- [`audio\modem\ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L50968)
+- [`audio\modem\ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L57653)
 
   must be called with lock held
 
-  **Call shape [`ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L50968):**
+  **Call shape [`ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L57653):**
 
   ```lm2
   audio\modem\quiet\ring_advance_reader(input_r input_len)
@@ -1105,11 +1105,11 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_6a1831984dcd9879).
 
-- [`audio\modem\ring_read`](../../docs/core_catalog/bindings/audio.lm2#L50944)
+- [`audio\modem\ring_read`](../../docs/core_catalog/bindings/audio.lm2#L57629)
 
   must be called with lock held
 
-  **Call shape [`ring_read`](../../docs/core_catalog/bindings/audio.lm2#L50944):**
+  **Call shape [`ring_read`](../../docs/core_catalog/bindings/audio.lm2#L57629):**
 
   ```lm2
   audio\modem\quiet\ring_read(input_r input_dst input_len)
@@ -1121,11 +1121,11 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_5ad96b39223401c1).
 
-- [`audio\modem\ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L51190)
+- [`audio\modem\ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L58063)
 
   there's only one mutex here, but this api allows us to mimic atomic ring
 
-  **Call shape [`ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L51190):**
+  **Call shape [`ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L58063):**
 
   ```lm2
   audio\modem\quiet\ring_reader_lock(input_r)
@@ -1137,9 +1137,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_8ba6a8b3130faf4f).
 
-- [`audio\modem\ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51195)
+- [`audio\modem\ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L58068)
 
-  **Call shape [`ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51195):**
+  **Call shape [`ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L58068):**
 
   ```lm2
   audio\modem\quiet\ring_reader_unlock(input_r)
@@ -1151,11 +1151,11 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_e2d472afd3dc9949).
 
-- [`audio\modem\ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50921)
+- [`audio\modem\ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57667)
 
   must be called with lock held
 
-  **Call shape [`ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50921):**
+  **Call shape [`ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57667):**
 
   ```lm2
   audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
@@ -1167,11 +1167,11 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c834c70651edaae6).
 
-- [`audio\modem\ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51201)
+- [`audio\modem\ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L58074)
 
   must be called with lock held
 
-  **Call shape [`ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51201):**
+  **Call shape [`ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L58074):**
 
   ```lm2
   audio\modem\quiet\ring_set_reader_nonblocking(input_r)
@@ -1198,9 +1198,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f56657d99d0acccc).
 
-- [`audio\modem\quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L50394)
+- [`audio\modem\quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L57782)
 
-  **Call shape [`quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L50394):**
+  **Call shape [`quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L57782):**
 
   ```lm2
   audio\modem\quiet\quiet_set_last_error(input_err)
@@ -1221,9 +1221,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 | `src`, `dst`, `length` | Source/destination buffers and copy length in bytes. |
 | `f`, `fname`, `input`, `numkeys`, `opt` | Profile source, number of discovered keys and modem options. |
 
-- [`audio\modem\ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L50360)
+- [`audio\modem\ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L57832)
 
-  **Call shape [`ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L50360):**
+  **Call shape [`ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L57832):**
 
   ```lm2
   audio\modem\quiet\ofdm_subcarriers_create(input_opt)
@@ -1235,7 +1235,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f4085ccd11cfc023).
 
-- [`audio\modem\quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L50619)
+- [`audio\modem\quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L57209)
 
   Get list of profile keys from file
 
@@ -1243,7 +1243,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   must be freed by caller (with free()). the length of this array will be
   written to numkeys.
 
-  **Call shape [`quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L50619):**
+  **Call shape [`quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L57209):**
 
   ```lm2
   audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
@@ -1255,7 +1255,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_46a44a880fe38e18).
 
-- [`audio\modem\quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L50411)
+- [`audio\modem\quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L57140)
 
   Get list of profile keys from filename
 
@@ -1263,7 +1263,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   must be freed by caller (with free()). the length of this array will be
   written to numkeys.
 
-  **Call shape [`quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L50411):**
+  **Call shape [`quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L57140):**
 
   ```lm2
   audio\modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
@@ -1275,7 +1275,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_8a4f9dcad6189c63).
 
-- [`audio\modem\quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L50427)
+- [`audio\modem\quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L57156)
 
   Get list of profile keys from string
 
@@ -1283,7 +1283,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   must be freed by caller (with free()). the length of this array will be
   written to numkeys.
 
-  **Call shape [`quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L50427):**
+  **Call shape [`quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L57156):**
 
   ```lm2
   audio\modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
@@ -1295,9 +1295,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_69f4f83cb92fc607).
 
-- [`audio\modem\ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L50544)
+- [`audio\modem\ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L57326)
 
-  **Call shape [`ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L50544):**
+  **Call shape [`ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L57326):**
 
   ```lm2
   audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
@@ -1309,9 +1309,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_3fc302e92b57ec10).
 
-- [`audio\modem\ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L50530)
+- [`audio\modem\ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L57312)
 
-  **Call shape [`ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L50530):**
+  **Call shape [`ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L57312):**
 
   ```lm2
   audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
@@ -1323,11 +1323,11 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_d19f3a99be573f06).
 
-- [`audio\modem\ring_close`](../../docs/core_catalog/bindings/audio.lm2#L51178)
+- [`audio\modem\ring_close`](../../docs/core_catalog/bindings/audio.lm2#L58051)
 
   must be called with lock held
 
-  **Call shape [`ring_close`](../../docs/core_catalog/bindings/audio.lm2#L51178):**
+  **Call shape [`ring_close`](../../docs/core_catalog/bindings/audio.lm2#L58051):**
 
   ```lm2
   audio\modem\quiet\ring_close(input_r)
@@ -1339,9 +1339,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_82672a658ef653fe).
 
-- [`audio\modem\ring_create`](../../docs/core_catalog/bindings/audio.lm2#L51230)
+- [`audio\modem\ring_create`](../../docs/core_catalog/bindings/audio.lm2#L58123)
 
-  **Call shape [`ring_create`](../../docs/core_catalog/bindings/audio.lm2#L51230):**
+  **Call shape [`ring_create`](../../docs/core_catalog/bindings/audio.lm2#L58123):**
 
   ```lm2
   audio\modem\quiet\ring_create(input_length)
@@ -1353,11 +1353,11 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_4b09f9d6e2f37df2).
 
-- [`audio\modem\ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51184)
+- [`audio\modem\ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L58057)
 
   pointers equal -- can write all, read none write == read - 1 -- can read all, write none
 
-  **Call shape [`ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51184):**
+  **Call shape [`ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L58057):**
 
   ```lm2
   audio\modem\quiet\ring_destroy(input_r)
@@ -1369,11 +1369,11 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_7b4316fe0baabaf9).
 
-- [`audio\modem\ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L51160)
+- [`audio\modem\ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L58033)
 
   must be called with lock held
 
-  **Call shape [`ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L51160):**
+  **Call shape [`ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L58033):**
 
   ```lm2
   audio\modem\quiet\ring_is_closed(input_r)

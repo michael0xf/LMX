@@ -4,6 +4,7 @@ C99Help_media_jo_gif:
     []char: component "media:jo_gif"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/media_jo_gif.lmx"
     []char: methodGuide "help/media_jo_gif.md#method-capi_004a3b6330597532"
     Brief:
@@ -13,8 +14,8 @@ C99Help_media_jo_gif:
         []char: nativeSymbol "jo_gif_start"
         []char: cDeclaration "extern jo_gif_t jo_gif_start ( const char * filename , short width , short height , short repeat , int palSize )"
         []char: nativeResult "jo_gif_t"
-        []char: resultModel "c.jo_gif_t"
-        []char: adapterResult "c.jo_gif_t"
+        []char: resultModel "jo_gif_t"
+        []char: adapterResult "jo_gif_t"
         []char: version "1.00 (2015-11-03)"
         []char: license "LicenseRef-Public-Domain-Jon-Olick"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -61,19 +62,19 @@ C99Help_media_jo_gif:
             []char: valueNotation "32"
     ---
     Contracts:
-        ObserveWidth :: (c.lmx_media_jo_gif_readonly_char_ba6cb8fedb: input0; c.short: input1; c.short: input2; c.short: input3; int: input4; c.jo_gif_t: nativeResult; return: int)
-        ObserveHeaderBytes :: (c.lmx_media_jo_gif_readonly_char_ba6cb8fedb: input0; c.short: input1; c.short: input2; c.short: input3; int: input4; c.jo_gif_t: nativeResult; return: []u8)
-        ObserveHeight :: (c.lmx_media_jo_gif_readonly_char_ba6cb8fedb: input0; c.short: input1; c.short: input2; c.short: input3; int: input4; c.jo_gif_t: nativeResult; return: int)
-        ObserveTrailer :: (c.lmx_media_jo_gif_readonly_char_ba6cb8fedb: input0; c.short: input1; c.short: input2; c.short: input3; int: input4; c.jo_gif_t: nativeResult; return: u8)
+        ObserveWidth :: (const_char_ptr: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: int)
+        ObserveHeaderBytes :: (const_char_ptr: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: []uint8_t)
+        ObserveHeight :: (const_char_ptr: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: int)
+        ObserveTrailer :: (const_char_ptr: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: uint8_t)
     ---
     Examples:
         usage:
-            c.lmx_media_jo_gif_readonly_char_ba6cb8fedb: filename
-            c.short: width
-            c.short: height
-            c.short: repeat
+            const_char_ptr: filename
+            short: width
+            short: height
+            short: repeat
             int: palSize
-            return: c.jo_gif_t
+            return: image\jo_gif\jo_gif_t
             run:
                 return: image\jo_gif_start(filename width height repeat palSize)
     ---
@@ -92,7 +93,7 @@ C99Help_media_jo_gif:
         observationHeaderBytes:
             []char: argument "observeHeaderBytes"
             []char: meaning "Read exactly the first six bytes of the completed GIF file. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-            []char: resultType "[]u8"
+            []char: resultType "[]uint8_t"
             []char: expected "[71, 73, 70, 56, 57, 97]"
         observationHeight:
             []char: argument "observeHeight"
@@ -102,13 +103,13 @@ C99Help_media_jo_gif:
         observationTrailer:
             []char: argument "observeTrailer"
             []char: meaning "The last output byte after jo_gif_end is GIF trailer 0x3b."
-            []char: resultType "u8"
+            []char: resultType "uint8_t"
             []char: expected "59"
         behavior:
-            c.lmx_media_jo_gif_readonly_char_ba6cb8fedb: filename
-            c.short: width
-            c.short: height
-            c.short: repeat
+            const_char_ptr: filename
+            short: width
+            short: height
+            short: repeat
             int: palSize
             @C99Help_media_jo_gif\Contracts\ObserveWidth: observeWidth
             @C99Help_media_jo_gif\Contracts\ObserveHeaderBytes: observeHeaderBytes
@@ -121,16 +122,16 @@ C99Help_media_jo_gif:
                 @C99Help_media_jo_gif\Contracts\ObserveHeaderBytes: savedHeaderBytes observeHeaderBytes
                 @C99Help_media_jo_gif\Contracts\ObserveHeight: savedHeight observeHeight
                 @C99Help_media_jo_gif\Contracts\ObserveTrailer: savedTrailer observeTrailer
-                c.lmx_media_jo_gif_readonly_char_ba6cb8fedb: input00_00 filename
-                c.short: input00_01 width
-                c.short: input00_02 height
-                c.short: input00_03 repeat
+                const_char_ptr: input00_00 filename
+                short: input00_01 width
+                short: input00_02 height
+                short: input00_03 repeat
                 int: input00_04 palSize
-                c.jo_gif_t: actual00 C99Help_media_jo_gif\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
+                image\jo_gif\jo_gif_t: actual00 C99Help_media_jo_gif\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
                 int: observed0Width savedWidth(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Width != (16)
                     return: 0
-                []u8: observed0HeaderBytes savedHeaderBytes(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
+                []uint8_t: observed0HeaderBytes savedHeaderBytes(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: length(observed0HeaderBytes) != 6
                     return: 0
                 if: observed0HeaderBytes[0] != 71
@@ -148,7 +149,7 @@ C99Help_media_jo_gif:
                 int: observed0Height savedHeight(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Height != (16)
                     return: 0
-                u8: observed0Trailer savedTrailer(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
+                uint8_t: observed0Trailer savedTrailer(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Trailer != (59)
                     return: 0
                 return: 1

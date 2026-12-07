@@ -10,8 +10,8 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96102) | Additional APR services: encoding, containers, XML and data access. |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96317) | XML parsing, creation and editing, XPath queries and document validation. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107068) | Additional APR services: encoding, containers, XML and data access. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107393) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-tree"></a>
 ## Nodes, attributes and tree structure
@@ -26,14 +26,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 | `name`, `content`, `ns`, `value`, `len`, `parent`, `target`, `prefix` | A node/attribute name, text and namespace; len bounds text in bytes. Parent/target selects a new node’s location or a processing-instruction target. |
 | `recursive` | Tree-copy/transfer source and destination, clone-result storage and copy depth. Old selects a replaced node; list supplies a node chain to append. |
 
-- [`document\xml\xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L101379)
+- [`document\xml\xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L111599)
 
   Copy a document. If recursive, the content tree will be copied too as well as DTD, namespaces and entities.
 
   **Result:** the copied document or NULL if a memory allocation
   failed.
 
-  **Call shape [`xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L101379):**
+  **Call shape [`xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L111599):**
 
   ```lm2
   document\xml\libxml2\xmlCopyDoc(input_doc input_recursive)
@@ -45,14 +45,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_362d2ee17578207c).
 
-- [`document\xml\xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L107697)
+- [`document\xml\xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L119057)
 
   Copy a namespace.
 
   **Result:** the copied namespace or NULL if a memory allocation
   failed.
 
-  **Call shape [`xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L107697):**
+  **Call shape [`xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L119057):**
 
   ```lm2
   document\xml\libxml2\xmlCopyNamespace(input_cur)
@@ -64,14 +64,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9b007b1501d98a2a).
 
-- [`document\xml\xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L107704)
+- [`document\xml\xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L119064)
 
   Copy a namespace list.
 
   **Result:** the head of the copied list or NULL if a memory
   allocation failed.
 
-  **Call shape [`xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L107704):**
+  **Call shape [`xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L119064):**
 
   ```lm2
   document\xml\libxml2\xmlCopyNamespaceList(input_cur)
@@ -83,13 +83,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a687f9584769418f).
 
-- [`document\xml\xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L102778)
+- [`document\xml\xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L113135)
 
   Copy a node.
 
   **Result:** the copied node or NULL if a memory allocation failed.
 
-  **Call shape [`xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L102778):**
+  **Call shape [`xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L113135):**
 
   ```lm2
   document\xml\libxml2\xmlCopyNode(input_node input_recursive)
@@ -101,14 +101,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f6b30f8cf82abf26).
 
-- [`document\xml\xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L107574)
+- [`document\xml\xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L118934)
 
   Copy a node list and all children.
 
   **Result:** the head of the copied list or NULL if a memory
   allocation failed.
 
-  **Call shape [`xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L107574):**
+  **Call shape [`xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L118934):**
 
   ```lm2
   document\xml\libxml2\xmlCopyNodeList(input_node)
@@ -120,14 +120,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cbfff7a2776f7d24).
 
-- [`document\xml\xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L102824)
+- [`document\xml\xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L113335)
 
   Create a copy of the attribute. This function sets the parent pointer of the copy to `target` but doesn't set the attribute on the target element. Users should consider to set the attribute by calling #xmlAddChild afterwards or reset the parent pointer to NULL.
 
   **Result:** the copied attribute or NULL if a memory allocation
   failed.
 
-  **Call shape [`xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L102824):**
+  **Call shape [`xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L113335):**
 
   ```lm2
   document\xml\libxml2\xmlCopyProp(input_target input_cur)
@@ -139,14 +139,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a1a3aab78f856a88).
 
-- [`document\xml\xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L102833)
+- [`document\xml\xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L113344)
 
   Create a copy of an attribute list. This function sets the parent pointers of the copied attributes to `target` but doesn't set the attributes on the target element.
 
   **Result:** the head of the copied list or NULL if a memory
   allocation failed.
 
-  **Call shape [`xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L102833):**
+  **Call shape [`xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L113344):**
 
   ```lm2
   document\xml\libxml2\xmlCopyPropList(input_target input_cur)
@@ -158,11 +158,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_decbb92826787090).
 
-- [`document\xml\xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L107135)
+- [`document\xml\xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L118495)
 
   Free a document including all children and associated DTDs.
 
-  **Call shape [`xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L107135):**
+  **Call shape [`xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L118495):**
 
   ```lm2
   document\xml\libxml2\xmlFreeDoc(input_cur)
@@ -174,11 +174,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_58eee0b058b54235).
 
-- [`document\xml\xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L107537)
+- [`document\xml\xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L118897)
 
   Free a node including all the children.
 
-  **Call shape [`xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L107537):**
+  **Call shape [`xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L118897):**
 
   ```lm2
   document\xml\libxml2\xmlFreeNode(input_cur)
@@ -190,11 +190,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cf6bdbf4393c2e37).
 
-- [`document\xml\xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L107543)
+- [`document\xml\xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L118903)
 
   Free a node list including all children.
 
-  **Call shape [`xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L107543):**
+  **Call shape [`xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L118903):**
 
   ```lm2
   document\xml\libxml2\xmlFreeNodeList(input_cur)
@@ -206,11 +206,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_210620a1046dbd97).
 
-- [`document\xml\xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L107713)
+- [`document\xml\xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L119073)
 
   Free an xmlNs object.
 
-  **Call shape [`xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L107713):**
+  **Call shape [`xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L119073):**
 
   ```lm2
   document\xml\libxml2\xmlFreeNs(input_cur)
@@ -222,11 +222,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fa34eab07bf93660).
 
-- [`document\xml\xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L107719)
+- [`document\xml\xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L119079)
 
   Free a list of xmlNs objects.
 
-  **Call shape [`xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L107719):**
+  **Call shape [`xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L119079):**
 
   ```lm2
   document\xml\libxml2\xmlFreeNsList(input_cur)
@@ -238,11 +238,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_810a66e05e377a6c).
 
-- [`document\xml\xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L106873)
+- [`document\xml\xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L118233)
 
   Free an attribute including all children.
 
-  **Call shape [`xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L106873):**
+  **Call shape [`xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L118233):**
 
   ```lm2
   document\xml\libxml2\xmlFreeProp(input_cur)
@@ -254,11 +254,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7c60e24626d7b66a).
 
-- [`document\xml\xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L106879)
+- [`document\xml\xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L118239)
 
   Free an attribute list including all children.
 
-  **Call shape [`xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L106879):**
+  **Call shape [`xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L118239):**
 
   ```lm2
   document\xml\libxml2\xmlFreePropList(input_cur)
@@ -270,14 +270,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fc5fa3e0cde695c5).
 
-- [`document\xml\xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L101167)
+- [`document\xml\xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L111759)
 
   Create a CDATA section node.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape [`xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L101167):**
+  **Call shape [`xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L111759):**
 
   ```lm2
   document\xml\libxml2\xmlNewCDataBlock(input_doc input_content input_len)
@@ -289,14 +289,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_643fd01d692fad97).
 
-- [`document\xml\xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L101151)
+- [`document\xml\xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L111743)
 
   Create an empty entity reference node.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape [`xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L101151):**
+  **Call shape [`xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L111743):**
 
   ```lm2
   document\xml\libxml2\xmlNewCharRef(input_doc input_name)
@@ -308,14 +308,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6910af5cb1030580).
 
-- [`document\xml\xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L102970)
+- [`document\xml\xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L113481)
 
   Create a new child element and append it to a parent element.
 
   **Result:** a pointer to the new node object or NULL if arguments
   are invalid or a memory allocation failed.
 
-  **Call shape [`xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L102970):**
+  **Call shape [`xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L113481):**
 
   ```lm2
   document\xml\libxml2\xmlNewChild(input_parent input_ns input_name input_content)
@@ -327,14 +327,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_233de1a197a957ff).
 
-- [`document\xml\xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L96695)
+- [`document\xml\xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L117635)
 
   Use of this function is DISCOURAGED in favor of #xmlNewDocComment.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape [`xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L96695):**
+  **Call shape [`xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L117635):**
 
   ```lm2
   document\xml\libxml2\xmlNewComment(input_content)
@@ -346,13 +346,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a4f77305ad0a6b04).
 
-- [`document\xml\xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L97128)
+- [`document\xml\xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L118068)
 
   Creates a new XML document. If version is NULL, `"1.0"` is used.
 
   **Result:** a new document or NULL if a memory allocation failed.
 
-  **Call shape [`xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L97128):**
+  **Call shape [`xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L118068):**
 
   ```lm2
   document\xml\libxml2\xmlNewDoc(input_version)
@@ -364,14 +364,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_612297b875ffd79a).
 
-- [`document\xml\xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L101090)
+- [`document\xml\xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L111682)
 
   Create a comment node.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape [`xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L101090):**
+  **Call shape [`xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L111682):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocComment(input_doc input_content)
@@ -383,14 +383,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bfc52e4f8a7ce335).
 
-- [`document\xml\xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L107157)
+- [`document\xml\xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L118517)
 
   Create a document fragment node.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape [`xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L107157):**
+  **Call shape [`xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L118517):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocFragment(input_doc)
@@ -402,14 +402,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_945ac14c1292e53b).
 
-- [`document\xml\xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L101739)
+- [`document\xml\xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L112287)
 
   Creating new nodes.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape [`xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L101739):**
+  **Call shape [`xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L112287):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocNode(input_doc input_ns input_name input_content)
@@ -421,14 +421,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_117267ba699ea44c).
 
-- [`document\xml\xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L101767)
+- [`document\xml\xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L112315)
 
   Create an element node.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape [`xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L101767):**
+  **Call shape [`xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L112315):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocNodeEatName(input_doc input_ns input_name input_content)
@@ -440,14 +440,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_623c92447acb685b).
 
-- [`document\xml\xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L101267)
+- [`document\xml\xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L111830)
 
   Create a processing instruction object.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape [`xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L101267):**
+  **Call shape [`xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L111830):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocPI(input_doc input_name input_content)
@@ -459,14 +459,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aa7c61aad075ca7d).
 
-- [`document\xml\xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L101282)
+- [`document\xml\xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L111845)
 
   Create an attribute node.
 
   **Result:** a pointer to the attribute or NULL if arguments are invalid
   or a memory allocation failed.
 
-  **Call shape [`xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L101282):**
+  **Call shape [`xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L111845):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocProp(input_doc input_name input_value)
@@ -478,14 +478,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8368aa78900eeb54).
 
-- [`document\xml\xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L101749)
+- [`document\xml\xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L112297)
 
   Create an element node.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape [`xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L101749):**
+  **Call shape [`xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L112297):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocRawNode(input_doc input_ns input_name input_content)
@@ -497,14 +497,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_026fec5d18c4ade0).
 
-- [`document\xml\xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L98728)
+- [`document\xml\xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L110272)
 
   Create a new text node.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape [`xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L98728):**
+  **Call shape [`xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L110272):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocText(input_doc input_content)
@@ -516,14 +516,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e3e60398fafe5fec).
 
-- [`document\xml\xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L101176)
+- [`document\xml\xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L111768)
 
   Create a new text node.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape [`xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L101176):**
+  **Call shape [`xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L111768):**
 
   ```lm2
   document\xml\libxml2\xmlNewDocTextLen(input_doc input_content input_len)
@@ -535,14 +535,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4806befefb8d720c).
 
-- [`document\xml\xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L103012)
+- [`document\xml\xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L113523)
 
   Create an element node.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape [`xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L103012):**
+  **Call shape [`xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L113523):**
 
   ```lm2
   document\xml\libxml2\xmlNewNode(input_ns input_name)
@@ -554,14 +554,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_de4d722575bfbf6d).
 
-- [`document\xml\xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L103026)
+- [`document\xml\xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L113537)
 
   Create an element node.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape [`xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L103026):**
+  **Call shape [`xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L113537):**
 
   ```lm2
   document\xml\libxml2\xmlNewNodeEatName(input_ns input_name)
@@ -573,14 +573,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_81da2fd7c7441b17).
 
-- [`document\xml\xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L102615)
+- [`document\xml\xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L113295)
 
   Create a new namespace. For a default namespace, `prefix` should be NULL. The namespace URI in `href` is not checked. You should make sure to pass a valid URI.
 
   **Result:** a new namespace pointer or NULL if arguments are invalid,
   the prefix is already in use or a memory allocation failed.
 
-  **Call shape [`xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L102615):**
+  **Call shape [`xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L113295):**
 
   ```lm2
   document\xml\libxml2\xmlNewNs(input_node input_href input_prefix)
@@ -592,14 +592,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_85ce1f72e8fc56ca).
 
-- [`document\xml\xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L102943)
+- [`document\xml\xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L113454)
 
   Create an attribute node.
 
   **Result:** a pointer to the attribute or NULL if arguments are invalid
   or a memory allocation failed.
 
-  **Call shape [`xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L102943):**
+  **Call shape [`xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L113454):**
 
   ```lm2
   document\xml\libxml2\xmlNewNsProp(input_node input_ns input_name input_value)
@@ -611,14 +611,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4ae9c86d7615a1b5).
 
-- [`document\xml\xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L102998)
+- [`document\xml\xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L113509)
 
   Create an attribute node.
 
   **Result:** a pointer to the attribute or NULL if arguments are invalid
   or a memory allocation failed.
 
-  **Call shape [`xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L102998):**
+  **Call shape [`xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L113509):**
 
   ```lm2
   document\xml\libxml2\xmlNewNsPropEatName(input_node input_ns input_name input_value)
@@ -630,14 +630,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1a6ab7d1dfb54753).
 
-- [`document\xml\xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L96770)
+- [`document\xml\xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L117710)
 
   Create a processing instruction node.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape [`xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L96770):**
+  **Call shape [`xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L117710):**
 
   ```lm2
   document\xml\libxml2\xmlNewPI(input_name input_content)
@@ -649,14 +649,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fbca59987603ebe6).
 
-- [`document\xml\xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L102630)
+- [`document\xml\xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L113310)
 
   Create an attribute node.
 
   **Result:** a pointer to the attribute or NULL if arguments are invalid
   or a memory allocation failed.
 
-  **Call shape [`xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L102630):**
+  **Call shape [`xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L113310):**
 
   ```lm2
   document\xml\libxml2\xmlNewProp(input_node input_name input_value)
@@ -668,14 +668,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e591237b2c542fda).
 
-- [`document\xml\xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L98765)
+- [`document\xml\xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L110309)
 
   Create a new entity reference node, linking the result with the entity in `doc` if found.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape [`xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L98765):**
+  **Call shape [`xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L110309):**
 
   ```lm2
   document\xml\libxml2\xmlNewReference(input_doc input_name)
@@ -687,14 +687,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7e8d4021d11e9c26).
 
-- [`document\xml\xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L96702)
+- [`document\xml\xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L117642)
 
   Create a text node.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape [`xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L96702):**
+  **Call shape [`xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L117642):**
 
   ```lm2
   document\xml\libxml2\xmlNewText(input_content)
@@ -706,14 +706,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7aa8315f405f0aaa).
 
-- [`document\xml\xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L102980)
+- [`document\xml\xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L113491)
 
   Create a new child element and append it to a parent element.
 
   **Result:** a pointer to the new node object or NULL if arguments
   are invalid or a memory allocation failed.
 
-  **Call shape [`xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L102980):**
+  **Call shape [`xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L113491):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextChild(input_parent input_ns input_name input_content)
@@ -725,14 +725,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4896354661031693).
 
-- [`document\xml\xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L98482)
+- [`document\xml\xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L109941)
 
   Create a new text node.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape [`xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L98482):**
+  **Call shape [`xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L109941):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextLen(input_content input_len)
@@ -752,14 +752,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 | `parent` | A node/attribute name, text and namespace; len bounds text in bytes. Parent/target selects a new node’s location or a processing-instruction target. |
 | `options`, `sourceDoc`, `destDoc`, `destParent`, `tree`, `clonedNode`, `deep`, `old` | Tree-copy/transfer source and destination, clone-result storage and copy depth. Old selects a replaced node; list supplies a node chain to append. |
 
-- [`document\xml\xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L107633)
+- [`document\xml\xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L118993)
 
   Unlink `cur` and append it to the children of `parent`.
 
   **Result:** `cur` or a sibling if `cur` was merged. Returns NULL
   if arguments are invalid or a memory allocation failed.
 
-  **Call shape [`xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L107633):**
+  **Call shape [`xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L118993):**
 
   ```lm2
   document\xml\libxml2\xmlAddChild(input_parent input_cur)
@@ -771,13 +771,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e810c89c2d8f8eed).
 
-- [`document\xml\xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L107641)
+- [`document\xml\xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L119001)
 
   Append a node list to another node.
 
   **Result:** the last child or NULL in case of error.
 
-  **Call shape [`xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L107641):**
+  **Call shape [`xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L119001):**
 
   ```lm2
   document\xml\libxml2\xmlAddChildList(input_parent input_cur)
@@ -789,14 +789,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a3b623e67a4d18fe).
 
-- [`document\xml\xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L107510)
+- [`document\xml\xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L118870)
 
   Unlinks `cur` and inserts it as next sibling after `prev`.
 
   **Result:** `cur` or a sibling if `cur` was merged. Returns NULL
   if arguments are invalid or a memory allocation failed.
 
-  **Call shape [`xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L107510):**
+  **Call shape [`xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L118870):**
 
   ```lm2
   document\xml\libxml2\xmlAddNextSibling(input_cur input_elem)
@@ -808,14 +808,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3d022b4a751bace1).
 
-- [`document\xml\xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L107519)
+- [`document\xml\xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L118879)
 
   Unlinks `cur` and inserts it as previous sibling before `next`.
 
   **Result:** `cur` or a sibling if `cur` was merged. Returns NULL
   if arguments are invalid or a memory allocation failed.
 
-  **Call shape [`xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L107519):**
+  **Call shape [`xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L118879):**
 
   ```lm2
   document\xml\libxml2\xmlAddPrevSibling(input_cur input_elem)
@@ -827,14 +827,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8a7fc318d1ffc2d3).
 
-- [`document\xml\xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L107528)
+- [`document\xml\xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L118888)
 
   Unlinks `cur` and inserts it as last sibling of `node`.
 
   **Result:** `cur` or a sibling if `cur` was merged. Returns NULL
   if arguments are invalid or a memory allocation failed.
 
-  **Call shape [`xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L107528):**
+  **Call shape [`xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L118888):**
 
   ```lm2
   document\xml\libxml2\xmlAddSibling(input_cur input_elem)
@@ -846,7 +846,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_82ef6d6387bca684).
 
-- [`document\xml\xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L100943)
+- [`document\xml\xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L111478)
 
   Fix up namespaces before moving a node.
 
@@ -855,7 +855,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   2 if a node of not yet supported type was given and
   -1 on API/internal errors.
 
-  **Call shape [`xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L100943):**
+  **Call shape [`xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L111478):**
 
   ```lm2
   document\xml\libxml2\xmlDOMWrapAdoptNode(input_ctxt input_sourceDoc input_node input_destDoc input_destParent input_options)
@@ -867,9 +867,9 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f431d60a2e69a6d4).
 
-- [`document\xml\xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L100967)
+- [`document\xml\xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L111455)
 
-  **Call shape [`xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L100967):**
+  **Call shape [`xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L111455):**
 
   ```lm2
   document\xml\libxml2\xmlDOMWrapCloneNode(input_ctxt input_sourceDoc input_node input_clonedNode input_destDoc input_destParent input_deep input_options)
@@ -881,9 +881,9 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0a45bf50ceda98da).
 
-- [`document\xml\xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L100981)
+- [`document\xml\xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L111492)
 
-  **Call shape [`xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L100981):**
+  **Call shape [`xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L111492):**
 
   ```lm2
   document\xml\libxml2\xmlDOMWrapReconcileNamespaces(input_ctxt input_elem input_options)
@@ -895,9 +895,9 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cf53da052fbdc93f).
 
-- [`document\xml\xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L100920)
+- [`document\xml\xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L111431)
 
-  **Call shape [`xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L100920):**
+  **Call shape [`xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L111431):**
 
   ```lm2
   document\xml\libxml2\xmlDOMWrapRemoveNode(input_ctxt input_doc input_node input_options)
@@ -909,13 +909,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2d270488828b092c).
 
-- [`document\xml\xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L101529)
+- [`document\xml\xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L112077)
 
   Namespace handling.
 
   **Result:** 0 on success or -1 in case of error.
 
-  **Call shape [`xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L101529):**
+  **Call shape [`xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L112077):**
 
   ```lm2
   document\xml\libxml2\xmlReconciliateNs(input_doc input_tree)
@@ -927,14 +927,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_154a0b6a8da96057).
 
-- [`document\xml\xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L107601)
+- [`document\xml\xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L118961)
 
   Unlink the old node. If `cur` is provided, it is unlinked and inserted in place of `old`.
 
   **Result:** `old` or NULL if arguments are invalid or a memory
   allocation failed.
 
-  **Call shape [`xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L107601):**
+  **Call shape [`xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L118961):**
 
   ```lm2
   document\xml\libxml2\xmlReplaceNode(input_old input_cur)
@@ -946,7 +946,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3e14a8dc91065243).
 
-- [`document\xml\xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L102848)
+- [`document\xml\xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L113359)
 
   Associate all subtrees in `list` with a new document.
 
@@ -954,7 +954,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   All subtrees will be updated on failure but some strings
   may be lost.
 
-  **Call shape [`xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L102848):**
+  **Call shape [`xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L113359):**
 
   ```lm2
   document\xml\libxml2\xmlSetListDoc(input_list input_doc)
@@ -966,7 +966,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_33d3de11931247e3).
 
-- [`document\xml\xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L102862)
+- [`document\xml\xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L113373)
 
   Associate all nodes in a tree with a new document.
 
@@ -974,7 +974,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   The whole tree will be updated on failure but some strings
   may be lost.
 
-  **Call shape [`xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L102862):**
+  **Call shape [`xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L113373):**
 
   ```lm2
   document\xml\libxml2\xmlSetTreeDoc(input_tree input_doc)
@@ -986,11 +986,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e58a70a53e13e6f5).
 
-- [`document\xml\xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L107549)
+- [`document\xml\xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L118909)
 
   Unlink a node from its tree.
 
-  **Call shape [`xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L107549):**
+  **Call shape [`xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L118909):**
 
   ```lm2
   document\xml\libxml2\xmlUnlinkNode(input_cur)
@@ -1010,9 +1010,9 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 | `name`, `content`, `len`, `ns`, `nameSpace`, `value`, `prefix`, `href` | A node/attribute name, text and namespace; len bounds text in bytes. Parent/target selects a new node’s location or a processing-instruction target. |
 | `buf`, `buffer`, `data`, `string`, `l` | A text buffer or node/data list. Walker/func traverses it, compare sets ordering, and deallocator releases list contents. |
 
-- [`document\xml\xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L100567)
+- [`document\xml\xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L111067)
 
-  **Call shape [`xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L100567):**
+  **Call shape [`xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L111067):**
 
   ```lm2
   document\xml\libxml2\xmlAttrSerializeTxtContent(input_buf input_doc input_attr input_string)
@@ -1024,13 +1024,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_10b95cb24a3d620a).
 
-- [`document\xml\xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L96611)
+- [`document\xml\xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L117551)
 
   A few public routines for xmlBuf. As those are expected to be used mostly internally the bulk of the routines are internal in buf.h
 
   **Result:** the internal content or NULL in case of error
 
-  **Call shape [`xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L96611):**
+  **Call shape [`xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L117551):**
 
   ```lm2
   document\xml\libxml2\xmlBufContent(input_buf)
@@ -1042,13 +1042,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4a27e3ad0e5b2275).
 
-- [`document\xml\xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L100342)
+- [`document\xml\xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L110853)
 
   Append the string value of a node to `buf`. For text nodes, the string value is the text content. Otherwise, the string value is the concatenation of the string values of the node's descendants.
 
   **Result:** 0 in case of success and -1 in case of error.
 
-  **Call shape [`xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L100342):**
+  **Call shape [`xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L110853):**
 
   ```lm2
   document\xml\libxml2\xmlBufGetNodeContent(input_buf input_cur)
@@ -1060,13 +1060,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_38c358ab9c666103).
 
-- [`document\xml\xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L96623)
+- [`document\xml\xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L117574)
 
   Get pointer into buffer content.
 
   **Result:** the internal content
 
-  **Call shape [`xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L96623):**
+  **Call shape [`xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L117574):**
 
   ```lm2
   document\xml\libxml2\xmlBufferContent(input_buf)
@@ -1078,9 +1078,9 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c9c1519b020cc15a).
 
-- [`document\xml\xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L100500)
+- [`document\xml\xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L111210)
 
-  **Call shape [`xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L100500):**
+  **Call shape [`xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L111210):**
 
   ```lm2
   document\xml\libxml2\xmlBufferSetAllocationScheme(input_buf input_scheme)
@@ -1092,14 +1092,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_06d777ba0c1ebf75).
 
-- [`document\xml\xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L98363)
+- [`document\xml\xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L110148)
 
   Build a QName from prefix and local name.
 
   **Result:** the new string which must be freed by the caller if different from
   `memory` and `ncname` or NULL in case of error
 
-  **Call shape [`xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L98363):**
+  **Call shape [`xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L110148):**
 
   ```lm2
   document\xml\libxml2\xmlBuildQName(input_ncname input_prefix input_memory input_len)
@@ -1111,13 +1111,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_31a3ba2f5777c1fb).
 
-- [`document\xml\xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L106405)
+- [`document\xml\xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L117070)
 
   Get the buffer allocation scheme.
 
   **Result:** the current allocation scheme
 
-  **Call shape [`xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L106405):**
+  **Call shape [`xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L117070):**
 
   ```lm2
   document\xml\libxml2\xmlGetBufferAllocationScheme()
@@ -1129,14 +1129,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a1ad5f505f91d61f).
 
-- [`document\xml\xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L98930)
+- [`document\xml\xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L110471)
 
   Look up the value of an element's attribute.
 
   **Result:** the attribute value or NULL if not found or a memory allocation
   failed.
 
-  **Call shape [`xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L98930):**
+  **Call shape [`xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L110471):**
 
   ```lm2
   document\xml\libxml2\xmlGetNoNsProp(input_node input_name)
@@ -1148,14 +1148,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f13a976b1f496095).
 
-- [`document\xml\xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L97234)
+- [`document\xml\xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L118174)
 
   Build a structure based Path for the given node
 
   **Result:** the new path or NULL in case of error. The caller must free
   the returned string
 
-  **Call shape [`xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L97234):**
+  **Call shape [`xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L118174):**
 
   ```lm2
   document\xml\libxml2\xmlGetNodePath(input_node)
@@ -1167,7 +1167,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_20fe6e352dc588d8).
 
-- [`document\xml\xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L98714)
+- [`document\xml\xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L110368)
 
   Find all in-scope namespaces of a node.
 
@@ -1175,7 +1175,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   be freed by the caller or NULL if no namespaces were found or
   a memory allocation failed.
 
-  **Call shape [`xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L98714):**
+  **Call shape [`xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L110368):**
 
   ```lm2
   document\xml\libxml2\xmlGetNsList(input_doc input_node)
@@ -1187,9 +1187,9 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a080036cde7666a3).
 
-- [`document\xml\xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L98828)
+- [`document\xml\xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L110396)
 
-  **Call shape [`xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L98828):**
+  **Call shape [`xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L110396):**
 
   ```lm2
   document\xml\libxml2\xmlGetNsListSafe(input_doc input_node input_out)
@@ -1201,14 +1201,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d2b41c5357b82bf4).
 
-- [`document\xml\xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L98902)
+- [`document\xml\xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110511)
 
   Look up the value of an element's attribute.
 
   **Result:** the attribute value or NULL if not found or a memory allocation
   failed.
 
-  **Call shape [`xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L98902):**
+  **Call shape [`xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110511):**
 
   ```lm2
   document\xml\libxml2\xmlGetNsProp(input_node input_name input_nameSpace)
@@ -1220,14 +1220,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c8281eaee4990e73).
 
-- [`document\xml\xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L98938)
+- [`document\xml\xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L110479)
 
   Look up the value of an element's attribute.
 
   **Result:** the attribute value or NULL if not found or a memory allocation
   failed.
 
-  **Call shape [`xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L98938):**
+  **Call shape [`xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L110479):**
 
   ```lm2
   document\xml\libxml2\xmlGetProp(input_node input_name)
@@ -1239,7 +1239,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_eda37b504d2f9dd3).
 
-- [`document\xml\xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L98887)
+- [`document\xml\xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L110496)
 
   Search for an attribute of an element.
 
@@ -1247,7 +1247,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   neither was found. Also returns NULL if a memory allocation failed
   making this function unreliable.
 
-  **Call shape [`xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L98887):**
+  **Call shape [`xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L110496):**
 
   ```lm2
   document\xml\libxml2\xmlHasNsProp(input_node input_name input_nameSpace)
@@ -1259,7 +1259,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b21980932d1a9fcd).
 
-- [`document\xml\xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L98917)
+- [`document\xml\xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L110458)
 
   Search for an attribute of an element.
 
@@ -1267,7 +1267,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   neither was found. Also returns NULL if a memory allocation failed,
   making this function unreliable.
 
-  **Call shape [`xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L98917):**
+  **Call shape [`xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L110458):**
 
   ```lm2
   document\xml\libxml2\xmlHasProp(input_node input_name)
@@ -1279,13 +1279,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3af0b5befaa7e28a).
 
-- [`document\xml\xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L102500)
+- [`document\xml\xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L112989)
 
   Insert data in the ordered list at the beginning for this value
 
   **Result:** 0 in case of success, 1 in case of failure
 
-  **Call shape [`xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L102500):**
+  **Call shape [`xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L112989):**
 
   ```lm2
   document\xml\libxml2\xmlListInsert(input_l input_data)
@@ -1297,13 +1297,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8bdb11ba485aaa1c).
 
-- [`document\xml\xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L102653)
+- [`document\xml\xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L113179)
 
   Append the extra substring to the node content.
 
   **Result:** 0 on success, 1 on error, -1 if a memory allocation failed.
 
-  **Call shape [`xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L102653):**
+  **Call shape [`xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L113179):**
 
   ```lm2
   document\xml\libxml2\xmlNodeAddContent(input_cur input_content)
@@ -1315,13 +1315,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bc0583d9d7c5b24a).
 
-- [`document\xml\xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L102727)
+- [`document\xml\xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L113253)
 
   Append the extra substring to the node content.
 
   **Result:** 0 on success, 1 on error, -1 if a memory allocation failed.
 
-  **Call shape [`xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L102727):**
+  **Call shape [`xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L113253):**
 
   ```lm2
   document\xml\libxml2\xmlNodeAddContentLen(input_cur input_content input_len)
@@ -1333,13 +1333,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c1a29d6c5171b1e0).
 
-- [`document\xml\xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L100489)
+- [`document\xml\xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L111012)
 
   Append the string value of a node to `buffer`. For text nodes, the string value is the text content. Otherwise, the string value is the concatenation of the string values of the node's descendants.
 
   **Result:** 0 in case of success and -1 in case of error.
 
-  **Call shape [`xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L100489):**
+  **Call shape [`xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L111012):**
 
   ```lm2
   document\xml\libxml2\xmlNodeBufGetContent(input_buffer input_cur)
@@ -1351,14 +1351,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e27155650db86d27).
 
-- [`document\xml\xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L98700)
+- [`document\xml\xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L110354)
 
   See #xmlNodeGetBaseSafe. This function doesn't allow to distinguish memory allocation failures from a non-existing base.
 
   **Result:** a pointer to the base URL, or NULL if not found
   It's up to the caller to free the memory with #xmlFree.
 
-  **Call shape [`xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L98700):**
+  **Call shape [`xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L110354):**
 
   ```lm2
   document\xml\libxml2\xmlNodeGetBase(input_doc input_cur)
@@ -1370,14 +1370,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_68bf15bda58e9a97).
 
-- [`document\xml\xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L98814)
+- [`document\xml\xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L110415)
 
   Searches for the base URI. The code should work on both XML and HTML document even if base mechanisms are completely different. It returns the base as defined in RFC 2396 sections "5.1.1. Base URI within Document Content" and "5.1.2. Base URI from the Encapsulating Entity". However it does not return the document base (5.1.3), use `doc->URL` in this case.
 
   **Result:** 0 in case of success, 1 if a URI or argument is invalid, -1 if a
   memory allocation failed.
 
-  **Call shape [`xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L98814):**
+  **Call shape [`xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L110415):**
 
   ```lm2
   document\xml\libxml2\xmlNodeGetBaseSafe(input_doc input_cur input_baseOut)
@@ -1389,14 +1389,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ddc52ad64555798).
 
-- [`document\xml\xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L97186)
+- [`document\xml\xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L118126)
 
   Returns the string value of a node. For text nodes, the string value is the text content. Otherwise, the string value is the concatenation of the string values of the node's descendants.
 
   **Result:** a new string or NULL if arguments are invalid or a
   memory allocation failed.
 
-  **Call shape [`xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L97186):**
+  **Call shape [`xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L118126):**
 
   ```lm2
   document\xml\libxml2\xmlNodeGetContent(input_cur)
@@ -1408,14 +1408,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_207febc115002191).
 
-- [`document\xml\xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L97194)
+- [`document\xml\xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L118134)
 
   Find the `xml:lang` of a node.
 
   **Result:** a pointer to the lang value, or NULL if not found
   It's up to the caller to free the memory with #xmlFree.
 
-  **Call shape [`xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L97194):**
+  **Call shape [`xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L118134):**
 
   ```lm2
   document\xml\libxml2\xmlNodeGetLang(input_cur)
@@ -1427,13 +1427,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9652c9315852e7e5).
 
-- [`document\xml\xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L97174)
+- [`document\xml\xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L118114)
 
   Find the `xml:space` of a node.
 
   **Result:** -1 if xml:space is not inherited, 0 if "default", 1 if "preserve"
 
-  **Call shape [`xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L97174):**
+  **Call shape [`xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L118114):**
 
   ```lm2
   document\xml\libxml2\xmlNodeGetSpacePreserve(input_cur)
@@ -1445,13 +1445,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b0e69b27be3bec73).
 
-- [`document\xml\xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L97223)
+- [`document\xml\xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L118152)
 
   Check whether the node is a text node.
 
   **Result:** 1 if yes, 0 if no
 
-  **Call shape [`xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L97223):**
+  **Call shape [`xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L118152):**
 
   ```lm2
   document\xml\libxml2\xmlNodeIsText(input_node)
@@ -1463,13 +1463,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d34cc029fb98d2ef).
 
-- [`document\xml\xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L102698)
+- [`document\xml\xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L113224)
 
   Set (or reset) the base URI of a node, i.e. the value of the `xml:base` attribute.
 
   **Result:** 0 on success, -1 on error.
 
-  **Call shape [`xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L102698):**
+  **Call shape [`xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L113224):**
 
   ```lm2
   document\xml\libxml2\xmlNodeSetBase(input_cur input_uri)
@@ -1481,13 +1481,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c788e92078ff3b15).
 
-- [`document\xml\xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L102661)
+- [`document\xml\xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L113187)
 
   Replace the text content of a node.
 
   **Result:** 0 on success, 1 on error, -1 if a memory allocation failed.
 
-  **Call shape [`xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L102661):**
+  **Call shape [`xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L113187):**
 
   ```lm2
   document\xml\libxml2\xmlNodeSetContent(input_cur input_content)
@@ -1499,13 +1499,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_24e421ca2ac13082).
 
-- [`document\xml\xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L102736)
+- [`document\xml\xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L113262)
 
   See #xmlNodeSetContent.
 
   **Result:** 0 on success, 1 on error, -1 if a memory allocation failed.
 
-  **Call shape [`xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L102736):**
+  **Call shape [`xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L113262):**
 
   ```lm2
   document\xml\libxml2\xmlNodeSetContentLen(input_cur input_content input_len)
@@ -1517,14 +1517,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4e56e5d873457238).
 
-- [`document\xml\xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L102674)
+- [`document\xml\xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L113200)
 
   Set the `xml:lang` attribute of a node.
 
   **Result:** 0 on success, 1 if arguments are invalid, -1 if a
   memory allocation failed.
 
-  **Call shape [`xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L102674):**
+  **Call shape [`xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L113200):**
 
   ```lm2
   document\xml\libxml2\xmlNodeSetLang(input_cur input_lang)
@@ -1536,11 +1536,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4874c81071585da8).
 
-- [`document\xml\xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L102685)
+- [`document\xml\xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L113211)
 
   Set (or reset) the name of a node.
 
-  **Call shape [`xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L102685):**
+  **Call shape [`xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L113211):**
 
   ```lm2
   document\xml\libxml2\xmlNodeSetName(input_cur input_name)
@@ -1552,14 +1552,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8aa0507e42beaf94).
 
-- [`document\xml\xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L102765)
+- [`document\xml\xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L113122)
 
   Set the `xml:space` attribute of a node.
 
   **Result:** 0 on success, 1 if arguments are invalid, -1 if a
   memory allocation failed.
 
-  **Call shape [`xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L102765):**
+  **Call shape [`xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L113122):**
 
   ```lm2
   document\xml\libxml2\xmlNodeSetSpacePreserve(input_cur input_val)
@@ -1571,11 +1571,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_983d8bc87ba74f8c).
 
-- [`document\xml\xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L96802)
+- [`document\xml\xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L117742)
 
   **Result:** a copy of path.
 
-  **Call shape [`xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L96802):**
+  **Call shape [`xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L117742):**
 
   ```lm2
   document\xml\libxml2\xmlNormalizeWindowsPath(input_path)
@@ -1587,14 +1587,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a0931b0b4a8b8168).
 
-- [`document\xml\xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L106864)
+- [`document\xml\xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L118224)
 
   Removing content.
 
   **Result:** 0 on success or -1 if the attribute was not found or
   arguments are invalid.
 
-  **Call shape [`xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L106864):**
+  **Call shape [`xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L118224):**
 
   ```lm2
   document\xml\libxml2\xmlRemoveProp(input_cur)
@@ -1606,11 +1606,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5887a685a9d9afe4).
 
-- [`document\xml\xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L101637)
+- [`document\xml\xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L112201)
 
   Namespaces.
 
-  **Call shape [`xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L101637):**
+  **Call shape [`xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L112201):**
 
   ```lm2
   document\xml\libxml2\xmlSearchNs(input_doc input_node input_nameSpace)
@@ -1622,9 +1622,9 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0d30f49e006b02e6).
 
-- [`document\xml\xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L101623)
+- [`document\xml\xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L112187)
 
-  **Call shape [`xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L101623):**
+  **Call shape [`xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L112187):**
 
   ```lm2
   document\xml\libxml2\xmlSearchNsByHref(input_doc input_node input_href)
@@ -1636,11 +1636,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9b55b33478962373).
 
-- [`document\xml\xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L97283)
+- [`document\xml\xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L120683)
 
   Handling Buffers, the old ones see `xmlBuf` for the new ones.
 
-  **Call shape [`xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L97283):**
+  **Call shape [`xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L120683):**
 
   ```lm2
   document\xml\libxml2\xmlSetBufferAllocationScheme(input_scheme)
@@ -1652,11 +1652,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1823b9ed6107343a).
 
-- [`document\xml\xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L102909)
+- [`document\xml\xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L113420)
 
   Set the namespace of an element or attribute node. Passing a NULL namespace unsets the namespace.
 
-  **Call shape [`xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L102909):**
+  **Call shape [`xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L113420):**
 
   ```lm2
   document\xml\libxml2\xmlSetNs(input_node input_ns)
@@ -1668,13 +1668,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a7edda7f0eedad58).
 
-- [`document\xml\xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L102953)
+- [`document\xml\xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L113464)
 
   Set (or reset) an element's attribute.
 
   **Result:** the attribute pointer.
 
-  **Call shape [`xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L102953):**
+  **Call shape [`xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L113464):**
 
   ```lm2
   document\xml\libxml2\xmlSetNsProp(input_node input_ns input_name input_value)
@@ -1686,13 +1686,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_255eeb24fa1a7c95).
 
-- [`document\xml\xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L102639)
+- [`document\xml\xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L113319)
 
   Changing the content.
 
   **Result:** the attribute pointer.
 
-  **Call shape [`xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L102639):**
+  **Call shape [`xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L113319):**
 
   ```lm2
   document\xml\libxml2\xmlSetProp(input_node input_name input_value)
@@ -1704,7 +1704,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bfed8d67ea5aea2a).
 
-- [`document\xml\xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L98685)
+- [`document\xml\xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L110178)
 
   Parse an XML qualified name.
 
@@ -1712,7 +1712,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   local part, and prefix is updated to get the Prefix. Both the return value
   and the prefix must be freed by the caller.
 
-  **Call shape [`xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L98685):**
+  **Call shape [`xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L110178):**
 
   ```lm2
   document\xml\libxml2\xmlSplitQName2(input_name input_prefix)
@@ -1724,7 +1724,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_eac9586dfbb34768).
 
-- [`document\xml\xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L98670)
+- [`document\xml\xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L110163)
 
   Parse an XML qualified name.
 
@@ -1732,7 +1732,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   with the length in byte of the prefix and return a pointer
   to the start of the name without the prefix
 
-  **Call shape [`xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L98670):**
+  **Call shape [`xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L110163):**
 
   ```lm2
   document\xml\libxml2\xmlSplitQName3(input_name input_len)
@@ -1744,13 +1744,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c75fcd53c857967b).
 
-- [`document\xml\xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L102751)
+- [`document\xml\xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L113277)
 
   Concat the given string at the end of the existing node content.
 
   **Result:** -1 in case of error, 0 otherwise
 
-  **Call shape [`xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L102751):**
+  **Call shape [`xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L113277):**
 
   ```lm2
   document\xml\libxml2\xmlTextConcat(input_node input_content input_len)
@@ -1762,13 +1762,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a324026620d48ad4).
 
-- [`document\xml\xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L107563)
+- [`document\xml\xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L118923)
 
   Merge the second text node into the first. If `first` is NULL, `second` is returned. Otherwise, the second node is unlinked and freed.
 
   **Result:** the first text node augmented or NULL in case of error.
 
-  **Call shape [`xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L107563):**
+  **Call shape [`xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L118923):**
 
   ```lm2
   document\xml\libxml2\xmlTextMerge(input_first input_second)
@@ -1780,13 +1780,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2da667415b690500).
 
-- [`document\xml\xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L102925)
+- [`document\xml\xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L113436)
 
   Remove an attribute of an element.
 
   **Result:** 0 if successful, -1 if not found
 
-  **Call shape [`xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L102925):**
+  **Call shape [`xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L113436):**
 
   ```lm2
   document\xml\libxml2\xmlUnsetNsProp(input_node input_ns input_name)
@@ -1798,13 +1798,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6345106a7104f26b).
 
-- [`document\xml\xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L102711)
+- [`document\xml\xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L113237)
 
   Remove an attribute of an element. This handles only attributes in no namespace.
 
   **Result:** 0 if successful, -1 if not found
 
-  **Call shape [`xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L102711):**
+  **Call shape [`xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L113237):**
 
   ```lm2
   document\xml\libxml2\xmlUnsetProp(input_node input_name)
@@ -1824,13 +1824,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 | `len`, `parent`, `name` | A node/attribute name, text and namespace; len bounds text in bytes. Parent/target selects a new node’s location or a processing-instruction target. |
 | `l`, `buf`, `data`, `str`, `func`, `size`, `string`, `list` | A text buffer or node/data list. Walker/func traverses it, compare sets ordering, and deallocator releases list contents. |
 
-- [`document\xml\xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L96152)
+- [`document\xml\xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L107262)
 
   empty XML element
 
   **Result:** the string that was stored in the XML element
 
-  **Call shape [`apr_xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L96152):**
+  **Call shape [`apr_xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L107262):**
 
   ```lm2
   document\xml\apr_util\xml_empty_elem(input_p input_elem)
@@ -1842,13 +1842,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e46d889bb6962659).
 
-- [`document\xml\xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L106964)
+- [`document\xml\xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L118324)
 
   Return a pointer to the end of the buffer content.
 
   **Result:** the end of the internal content or NULL in case of error
 
-  **Call shape [`xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L106964):**
+  **Call shape [`xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L118324):**
 
   ```lm2
   document\xml\libxml2\xmlBufEnd(input_buf)
@@ -1860,13 +1860,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_37fe281ae9d9b916).
 
-- [`document\xml\xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L100376)
+- [`document\xml\xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L110887)
 
   Discard bytes at the start of a buffer.
 
   **Result:** the number of bytes removed or 0 in case of failure
 
-  **Call shape [`xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L100376):**
+  **Call shape [`xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L110887):**
 
   ```lm2
   document\xml\libxml2\xmlBufShrink(input_buf input_len)
@@ -1878,13 +1878,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9fe41b7e9098ea75).
 
-- [`document\xml\xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L106975)
+- [`document\xml\xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L118335)
 
   Return the size of the buffer content.
 
   **Result:** size of buffer content in bytes
 
-  **Call shape [`xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L106975):**
+  **Call shape [`xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L118335):**
 
   ```lm2
   document\xml\libxml2\xmlBufUse(input_buf)
@@ -1896,13 +1896,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ac33e5f686318138).
 
-- [`document\xml\xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L100465)
+- [`document\xml\xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L110988)
 
   Append bytes to a buffer.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape [`xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L100465):**
+  **Call shape [`xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L110988):**
 
   ```lm2
   document\xml\libxml2\xmlBufferAdd(input_buf input_str input_len)
@@ -1914,13 +1914,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3fce3b12059354f7).
 
-- [`document\xml\xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L100474)
+- [`document\xml\xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L110997)
 
   Prepend bytes to a buffer.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape [`xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L100474):**
+  **Call shape [`xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L110997):**
 
   ```lm2
   document\xml\libxml2\xmlBufferAddHead(input_buf input_str input_len)
@@ -1932,13 +1932,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7caff9283cb21a3f).
 
-- [`document\xml\xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L100390)
+- [`document\xml\xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L110901)
 
   Append a zero-terminated C string to a buffer.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape [`xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L100390):**
+  **Call shape [`xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L110901):**
 
   ```lm2
   document\xml\libxml2\xmlBufferCCat(input_buf input_str)
@@ -1950,13 +1950,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fdd9f8997ebce483).
 
-- [`document\xml\xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L100431)
+- [`document\xml\xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L110954)
 
   Append a zero-terminated string to a buffer.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape [`xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L100431):**
+  **Call shape [`xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L110954):**
 
   ```lm2
   document\xml\libxml2\xmlBufferCat(input_buf input_str)
@@ -1968,13 +1968,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7cf899629239825b).
 
-- [`document\xml\xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L106504)
+- [`document\xml\xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L117159)
 
   Create a buffer.
 
   **Result:** the new structure.
 
-  **Call shape [`xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L106504):**
+  **Call shape [`xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L117159):**
 
   ```lm2
   document\xml\libxml2\xmlBufferCreate()
@@ -1986,13 +1986,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5ec3676a55289b06).
 
-- [`document\xml\xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L109120)
+- [`document\xml\xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L120468)
 
   Create a buffer with an initial size.
 
   **Result:** the new structure.
 
-  **Call shape [`xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L109120):**
+  **Call shape [`xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L120468):**
 
   ```lm2
   document\xml\libxml2\xmlBufferCreateSize(input_size)
@@ -2004,13 +2004,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_35caf0a3dea541df).
 
-- [`document\xml\xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L99797)
+- [`document\xml\xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L109769)
 
   Create a static buffer.
 
   **Result:** a new buffer
 
-  **Call shape [`xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L99797):**
+  **Call shape [`xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L109769):**
 
   ```lm2
   document\xml\libxml2\xmlBufferCreateStatic(input_mem input_size)
@@ -2022,13 +2022,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_798ecfcbac03192f).
 
-- [`document\xml\xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L106987)
+- [`document\xml\xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L118347)
 
   Extract buffer content.
 
   **Result:** the buffer content
 
-  **Call shape [`xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L106987):**
+  **Call shape [`xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L118347):**
 
   ```lm2
   document\xml\libxml2\xmlBufferDetach(input_buf)
@@ -2040,11 +2040,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6d3082f9daf68cf8).
 
-- [`document\xml\xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L106996)
+- [`document\xml\xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L118356)
 
   Empty a buffer.
 
-  **Call shape [`xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L106996):**
+  **Call shape [`xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L118356):**
 
   ```lm2
   document\xml\libxml2\xmlBufferEmpty(input_buf)
@@ -2056,11 +2056,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f94a80a391745223).
 
-- [`document\xml\xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L107002)
+- [`document\xml\xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L118362)
 
   Free a buffer.
 
-  **Call shape [`xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L107002):**
+  **Call shape [`xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L118362):**
 
   ```lm2
   document\xml\libxml2\xmlBufferFree(input_buf)
@@ -2072,13 +2072,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_77e0e4a8d590a5da).
 
-- [`document\xml\xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L100678)
+- [`document\xml\xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L111178)
 
   Grow a buffer.
 
   **Result:** the new available space or -1 in case of error
 
-  **Call shape [`xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L100678):**
+  **Call shape [`xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L111178):**
 
   ```lm2
   document\xml\libxml2\xmlBufferGrow(input_buf input_len)
@@ -2090,13 +2090,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ca9a772d45800c93).
 
-- [`document\xml\xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L96634)
+- [`document\xml\xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L117563)
 
   Get the size of the buffer content.
 
   **Result:** the size of the buffer content in bytes
 
-  **Call shape [`xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L96634):**
+  **Call shape [`xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L117563):**
 
   ```lm2
   document\xml\libxml2\xmlBufferLength(input_buf)
@@ -2108,13 +2108,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b8bb7fb377a45fe1).
 
-- [`document\xml\xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L100699)
+- [`document\xml\xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L111199)
 
   Resize a buffer to a minimum size.
 
   **Result:** 1 on succes, 0 in case of error
 
-  **Call shape [`xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L100699):**
+  **Call shape [`xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L111199):**
 
   ```lm2
   document\xml\libxml2\xmlBufferResize(input_buf input_size)
@@ -2126,13 +2126,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c4d4505d4304f7ab).
 
-- [`document\xml\xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L100686)
+- [`document\xml\xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L111186)
 
   Discard bytes at the start of a buffer.
 
   **Result:** the number of bytes removed, or -1 in case of failure.
 
-  **Call shape [`xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L100686):**
+  **Call shape [`xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L111186):**
 
   ```lm2
   document\xml\libxml2\xmlBufferShrink(input_buf input_len)
@@ -2144,11 +2144,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8100bc4227b5dd4f).
 
-- [`document\xml\xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L100442)
+- [`document\xml\xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L110965)
 
   Append a zero-terminated `xmlChar` string to a buffer.
 
-  **Call shape [`xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L100442):**
+  **Call shape [`xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L110965):**
 
   ```lm2
   document\xml\libxml2\xmlBufferWriteCHAR(input_buf input_string)
@@ -2160,11 +2160,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_df1ac4c71d490c73).
 
-- [`document\xml\xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L100401)
+- [`document\xml\xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L110912)
 
   Append a zero-terminated C string to a buffer.
 
-  **Call shape [`xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L100401):**
+  **Call shape [`xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L110912):**
 
   ```lm2
   document\xml\libxml2\xmlBufferWriteChar(input_buf input_string)
@@ -2176,11 +2176,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_af2df7785542db3f).
 
-- [`document\xml\xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L100449)
+- [`document\xml\xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L110972)
 
   Append a quoted string to a buffer.
 
-  **Call shape [`xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L100449):**
+  **Call shape [`xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L110972):**
 
   ```lm2
   document\xml\libxml2\xmlBufferWriteQuotedString(input_buf input_string)
@@ -2192,14 +2192,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_33d0d91c021e0d75).
 
-- [`document\xml\xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L107652)
+- [`document\xml\xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L119012)
 
   5 interfaces from DOM ElementTraversal, but different in entities traversal.
 
   **Result:** the number of element children or 0 if arguments are
   invalid.
 
-  **Call shape [`xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L107652):**
+  **Call shape [`xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L119012):**
 
   ```lm2
   document\xml\libxml2\xmlChildElementCount(input_parent)
@@ -2211,14 +2211,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f945f92604669908).
 
-- [`document\xml\xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L101241)
+- [`document\xml\xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L111864)
 
   Creating/freeing new structures.
 
   **Result:** a pointer to the new or existing DTD object or NULL if
   arguments are invalid or a memory allocation failed.
 
-  **Call shape [`xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L101241):**
+  **Call shape [`xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L111864):**
 
   ```lm2
   document\xml\libxml2\xmlCreateIntSubset(input_doc input_name input_publicId input_systemId)
@@ -2230,13 +2230,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0e9995ed59ef22fc).
 
-- [`document\xml\xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L99954)
+- [`document\xml\xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L109226)
 
   ************************************************************* * Checking routines * * **************************************************************
 
   **Result:** the number of errors found
 
-  **Call shape [`xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L99954):**
+  **Call shape [`xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L109226):**
 
   ```lm2
   document\xml\libxml2\xmlDebugCheckDocument(input_output input_doc)
@@ -2248,13 +2248,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b97a4c3b8556d9d3).
 
-- [`document\xml\xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97352)
+- [`document\xml\xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L120902)
 
   Registers a callback for node destruction
 
   **Result:** the previous value of the deregistration function
 
-  **Call shape [`xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97352):**
+  **Call shape [`xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L120902):**
 
   ```lm2
   document\xml\libxml2\xmlDeregisterNodeDefault(input_func)
@@ -2266,13 +2266,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d30e1ca0408e3caf).
 
-- [`document\xml\xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L102878)
+- [`document\xml\xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L113389)
 
   Copy a node into another document.
 
   **Result:** the copied node or NULL if a memory allocation failed.
 
-  **Call shape [`xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L102878):**
+  **Call shape [`xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L113389):**
 
   ```lm2
   document\xml\libxml2\xmlDocCopyNode(input_node input_doc input_recursive)
@@ -2284,14 +2284,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_efa3a17c9bbc8fd1).
 
-- [`document\xml\xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L101502)
+- [`document\xml\xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L112050)
 
   Copy a node list and all children into a new document.
 
   **Result:** the head of the copied list or NULL if a memory
   allocation failed.
 
-  **Call shape [`xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L101502):**
+  **Call shape [`xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L112050):**
 
   ```lm2
   document\xml\libxml2\xmlDocCopyNodeList(input_doc input_node)
@@ -2303,13 +2303,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_46d8362b7bc42e26).
 
-- [`document\xml\xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L97162)
+- [`document\xml\xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L118102)
 
   Get the root element of the document.
 
   **Result:** the root element or NULL if no element was found.
 
-  **Call shape [`xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L97162):**
+  **Call shape [`xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L118102):**
 
   ```lm2
   document\xml\libxml2\xmlDocGetRootElement(input_doc)
@@ -2321,14 +2321,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_efcca4a5c796efa5).
 
-- [`document\xml\xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L101516)
+- [`document\xml\xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L112064)
 
   Changing the structure.
 
   **Result:** the unlinked old root element or NULL if the document
   didn't have a root element or a memory allocation failed.
 
-  **Call shape [`xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L101516):**
+  **Call shape [`xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L112064):**
 
   ```lm2
   document\xml\libxml2\xmlDocSetRootElement(input_doc input_root)
@@ -2340,13 +2340,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_edb4b4a158c953f3).
 
-- [`document\xml\xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L107612)
+- [`document\xml\xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L118972)
 
   Find the first child node which is an element.
 
   **Result:** the first element or NULL if parent has no children.
 
-  **Call shape [`xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L107612):**
+  **Call shape [`xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L118972):**
 
   ```lm2
   document\xml\libxml2\xmlFirstElementChild(input_parent)
@@ -2358,13 +2358,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a85d53356e05ce59).
 
-- [`document\xml\xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L106270)
+- [`document\xml\xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L116955)
 
   Get the global compression level, ZLIB based.
 
   **Result:** 0 (uncompressed) to 9 (max compression)
 
-  **Call shape [`xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L106270):**
+  **Call shape [`xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L116955):**
 
   ```lm2
   document\xml\libxml2\xmlGetCompressMode()
@@ -2376,13 +2376,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d3b4bb3fcec33fc7).
 
-- [`document\xml\xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L97140)
+- [`document\xml\xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L118080)
 
   Compression.
 
   **Result:** 0 (uncompressed) to 9 (max compression)
 
-  **Call shape [`xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L97140):**
+  **Call shape [`xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L118080):**
 
   ```lm2
   document\xml\libxml2\xmlGetDocCompressMode(input_doc)
@@ -2394,13 +2394,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_de56f59d945a0b40).
 
-- [`document\xml\xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L97151)
+- [`document\xml\xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L118091)
 
   Get the internal subset of a document.
 
   **Result:** a pointer to the DTD object or NULL if not found.
 
-  **Call shape [`xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L97151):**
+  **Call shape [`xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L118091):**
 
   ```lm2
   document\xml\libxml2\xmlGetIntSubset(input_doc)
@@ -2412,13 +2412,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7abab45e48a83dc3).
 
-- [`document\xml\xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L97245)
+- [`document\xml\xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L118185)
 
   Find the last child of a node.
 
   **Result:** the last child or NULL if parent has no children.
 
-  **Call shape [`xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L97245):**
+  **Call shape [`xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L118185):**
 
   ```lm2
   document\xml\libxml2\xmlGetLastChild(input_parent)
@@ -2430,13 +2430,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bc5622246e128726).
 
-- [`document\xml\xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L97205)
+- [`document\xml\xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L118163)
 
   Navigating.
 
   **Result:** the line number if successful, -1 otherwise
 
-  **Call shape [`xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L97205):**
+  **Call shape [`xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L118163):**
 
   ```lm2
   document\xml\libxml2\xmlGetLineNo(input_node)
@@ -2448,13 +2448,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2ac751e8234a0dff).
 
-- [`document\xml\xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L97216)
+- [`document\xml\xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L118145)
 
   Checks whether this node is an empty or whitespace-only text node.
 
   **Result:** 1 if yes, 0 if no
 
-  **Call shape [`xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L97216):**
+  **Call shape [`xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L118145):**
 
   ```lm2
   document\xml\libxml2\xmlIsBlankNode(input_node)
@@ -2466,13 +2466,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7359481f57609280).
 
-- [`document\xml\xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L97018)
+- [`document\xml\xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L117958)
 
   XHTML
 
   **Result:** 1 if true, 0 if not and -1 in case of error
 
-  **Call shape [`xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L97018):**
+  **Call shape [`xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L117958):**
 
   ```lm2
   document\xml\libxml2\xmlIsXHTML(input_systemID input_publicID)
@@ -2484,13 +2484,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ce1d550483d97bfb).
 
-- [`document\xml\xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L107619)
+- [`document\xml\xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L118979)
 
   Find the last child node which is an element.
 
   **Result:** the last element or NULL if parent has no children.
 
-  **Call shape [`xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L107619):**
+  **Call shape [`xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L118979):**
 
   ```lm2
   document\xml\libxml2\xmlLastElementChild(input_parent)
@@ -2502,13 +2502,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fcd0b9f31fb59b31).
 
-- [`document\xml\xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L107342)
+- [`document\xml\xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L118702)
 
   Link operators
 
   **Result:** a pointer to the data referenced from this link
 
-  **Call shape [`xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L107342):**
+  **Call shape [`xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L118702):**
 
   ```lm2
   document\xml\libxml2\xmlLinkGetData(input_lk)
@@ -2520,13 +2520,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_25ba63f15b6abe4b).
 
-- [`document\xml\xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L102492)
+- [`document\xml\xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L112981)
 
   Insert data in the ordered list at the end for this value
 
   **Result:** 0 in case of success, 1 in case of failure
 
-  **Call shape [`xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L102492):**
+  **Call shape [`xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L112981):**
 
   ```lm2
   document\xml\libxml2\xmlListAppend(input_l input_data)
@@ -2538,11 +2538,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d9c1511116b8a62a).
 
-- [`document\xml\xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L107412)
+- [`document\xml\xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L118772)
 
   Remove the all data in the list
 
-  **Call shape [`xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L107412):**
+  **Call shape [`xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L118772):**
 
   ```lm2
   document\xml\libxml2\xmlListClear(input_l)
@@ -2554,13 +2554,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e517b3bfd524ba4b).
 
-- [`document\xml\xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L107356)
+- [`document\xml\xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L118716)
 
   Move all the element from the old list in the new list
 
   **Result:** 0 in case of success 1 in case of error
 
-  **Call shape [`xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L107356):**
+  **Call shape [`xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L118716):**
 
   ```lm2
   document\xml\libxml2\xmlListCopy(input_cur input_old)
@@ -2572,13 +2572,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d2915a8b2e0be1ae).
 
-- [`document\xml\xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L99162)
+- [`document\xml\xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L116881)
 
   Creation/Deletion
 
   **Result:** the new list or NULL in case of error
 
-  **Call shape [`xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L99162):**
+  **Call shape [`xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L116881):**
 
   ```lm2
   document\xml\libxml2\xmlListCreate(input_deallocator input_compare)
@@ -2590,11 +2590,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b1cdb64d6e074ee3).
 
-- [`document\xml\xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L107418)
+- [`document\xml\xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L118778)
 
   Deletes the list and its associated data
 
-  **Call shape [`xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L107418):**
+  **Call shape [`xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L118778):**
 
   ```lm2
   document\xml\libxml2\xmlListDelete(input_l)
@@ -2606,13 +2606,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ddf02709b68228b).
 
-- [`document\xml\xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L107453)
+- [`document\xml\xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L118813)
 
   Duplicate the list
 
   **Result:** a new copy of the list or NULL in case of error
 
-  **Call shape [`xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L107453):**
+  **Call shape [`xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L118813):**
 
   ```lm2
   document\xml\libxml2\xmlListDup(input_old)
@@ -2624,13 +2624,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b05e23c503bb82f7).
 
-- [`document\xml\xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L107378)
+- [`document\xml\xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L118738)
 
   Is the list empty ?
 
   **Result:** 1 if the list is empty, 0 if not empty and -1 in case of error
 
-  **Call shape [`xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L107378):**
+  **Call shape [`xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L118738):**
 
   ```lm2
   document\xml\libxml2\xmlListEmpty(input_l)
@@ -2642,13 +2642,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2a928c05878d4772).
 
-- [`document\xml\xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L107396)
+- [`document\xml\xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L118756)
 
   Get the last element in the list
 
   **Result:** the last element in the list, or NULL
 
-  **Call shape [`xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L107396):**
+  **Call shape [`xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L118756):**
 
   ```lm2
   document\xml\libxml2\xmlListEnd(input_l)
@@ -2660,13 +2660,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_44f8253e70013515).
 
-- [`document\xml\xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L107403)
+- [`document\xml\xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L118763)
 
   Get the first element in the list
 
   **Result:** the first element in the list, or NULL
 
-  **Call shape [`xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L107403):**
+  **Call shape [`xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L118763):**
 
   ```lm2
   document\xml\libxml2\xmlListFront(input_l)
@@ -2678,11 +2678,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b8a2bca09bc70f6f).
 
-- [`document\xml\xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L107367)
+- [`document\xml\xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L118727)
 
   include all the elements of the second list in the first one and clear the second list
 
-  **Call shape [`xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L107367):**
+  **Call shape [`xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L118727):**
 
   ```lm2
   document\xml\libxml2\xmlListMerge(input_l1 input_l2)
@@ -2694,11 +2694,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aa0c8dcd62ab022b).
 
-- [`document\xml\xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L107424)
+- [`document\xml\xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L118784)
 
   Removes the last element in the list
 
-  **Call shape [`xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L107424):**
+  **Call shape [`xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L118784):**
 
   ```lm2
   document\xml\libxml2\xmlListPopBack(input_l)
@@ -2710,11 +2710,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9bb4819c59764b94).
 
-- [`document\xml\xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L107430)
+- [`document\xml\xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L118790)
 
   Removes the first element in the list
 
-  **Call shape [`xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L107430):**
+  **Call shape [`xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L118790):**
 
   ```lm2
   document\xml\libxml2\xmlListPopFront(input_l)
@@ -2726,13 +2726,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1d151ff89bdc870e).
 
-- [`document\xml\xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L102508)
+- [`document\xml\xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L112997)
 
   add the new data at the end of the list
 
   **Result:** 1 if successful, 0 otherwise
 
-  **Call shape [`xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L102508):**
+  **Call shape [`xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L112997):**
 
   ```lm2
   document\xml\libxml2\xmlListPushBack(input_l input_data)
@@ -2744,13 +2744,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d66b6b366bd8ac57).
 
-- [`document\xml\xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L102516)
+- [`document\xml\xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L113005)
 
   add the new data at the beginning of the list
 
   **Result:** 1 if successful, 0 otherwise
 
-  **Call shape [`xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L102516):**
+  **Call shape [`xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L113005):**
 
   ```lm2
   document\xml\libxml2\xmlListPushFront(input_l input_data)
@@ -2762,13 +2762,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_53fe4fdaf0d80857).
 
-- [`document\xml\xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L102524)
+- [`document\xml\xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L113013)
 
   Remove the all instance associated to data in the list
 
   **Result:** the number of deallocation, or 0 if not found
 
-  **Call shape [`xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L102524):**
+  **Call shape [`xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L113013):**
 
   ```lm2
   document\xml\libxml2\xmlListRemoveAll(input_l input_data)
@@ -2780,13 +2780,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9964e6832b790735).
 
-- [`document\xml\xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L102532)
+- [`document\xml\xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L113021)
 
   Remove the first instance associated to data in the list
 
   **Result:** 1 if a deallocation occurred, or 0 if not found
 
-  **Call shape [`xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L102532):**
+  **Call shape [`xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L113021):**
 
   ```lm2
   document\xml\libxml2\xmlListRemoveFirst(input_l input_data)
@@ -2798,13 +2798,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_07fa8117a66ff0ef).
 
-- [`document\xml\xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L102540)
+- [`document\xml\xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L113029)
 
   Remove the last instance associated to data in the list
 
   **Result:** 1 if a deallocation occurred, or 0 if not found
 
-  **Call shape [`xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L102540):**
+  **Call shape [`xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L113029):**
 
   ```lm2
   document\xml\libxml2\xmlListRemoveLast(input_l input_data)
@@ -2816,11 +2816,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aff2217952b0ae4e).
 
-- [`document\xml\xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L107436)
+- [`document\xml\xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L118796)
 
   Advanced Operators
 
-  **Call shape [`xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L107436):**
+  **Call shape [`xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L118796):**
 
   ```lm2
   document\xml\libxml2\xmlListReverse(input_l)
@@ -2832,13 +2832,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c3d0263c692fface).
 
-- [`document\xml\xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L102553)
+- [`document\xml\xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L113042)
 
   Search the list in reverse order for an existing value of `data`
 
   **Result:** the value associated to `data` or NULL in case of error
 
-  **Call shape [`xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L102553):**
+  **Call shape [`xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L113042):**
 
   ```lm2
   document\xml\libxml2\xmlListReverseSearch(input_l input_data)
@@ -2850,11 +2850,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_84c5fd96decfcd75).
 
-- [`document\xml\xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L102470)
+- [`document\xml\xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L113064)
 
   Walk all the element of the list in reverse order and apply the walker function to it
 
-  **Call shape [`xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L102470):**
+  **Call shape [`xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L113064):**
 
   ```lm2
   document\xml\libxml2\xmlListReverseWalk(input_l input_walker input_user)
@@ -2866,13 +2866,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bebdd7bae9e56a3d).
 
-- [`document\xml\xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L102561)
+- [`document\xml\xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L113050)
 
   Basic Operators
 
   **Result:** the value associated to `data` or NULL in case of error
 
-  **Call shape [`xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L102561):**
+  **Call shape [`xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L113050):**
 
   ```lm2
   document\xml\libxml2\xmlListSearch(input_l input_data)
@@ -2884,13 +2884,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4e62dc7e33ef2e39).
 
-- [`document\xml\xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L107385)
+- [`document\xml\xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L118745)
 
   Get the number of elements in the list
 
   **Result:** the number of elements in the list or -1 in case of error
 
-  **Call shape [`xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L107385):**
+  **Call shape [`xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L118745):**
 
   ```lm2
   document\xml\libxml2\xmlListSize(input_l)
@@ -2902,11 +2902,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e298523fd350acf0).
 
-- [`document\xml\xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L107442)
+- [`document\xml\xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L118802)
 
   Sort all the elements in the list
 
-  **Call shape [`xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L107442):**
+  **Call shape [`xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L118802):**
 
   ```lm2
   document\xml\libxml2\xmlListSort(input_l)
@@ -2918,11 +2918,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c5071cd40d29234a).
 
-- [`document\xml\xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L102478)
+- [`document\xml\xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L113072)
 
   Walk all the element of the first from first to last and apply the walker function to it
 
-  **Call shape [`xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L102478):**
+  **Call shape [`xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L113072):**
 
   ```lm2
   document\xml\libxml2\xmlListWalk(input_l input_walker input_user)
@@ -2934,13 +2934,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f889536a71a16cb6).
 
-- [`document\xml\xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L107581)
+- [`document\xml\xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L118941)
 
   Find the closest following sibling which is a element.
 
   **Result:** the sibling or NULL if no sibling was found.
 
-  **Call shape [`xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L107581):**
+  **Call shape [`xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L118941):**
 
   ```lm2
   document\xml\libxml2\xmlNextElementSibling(input_node)
@@ -2952,14 +2952,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_11d076afb9fd2934).
 
-- [`document\xml\xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L98956)
+- [`document\xml\xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L110529)
 
   Look up the value of an element's attribute.
 
   **Result:** 0 on success, 1 if no attribute was found, -1 if a
   memory allocation failed.
 
-  **Call shape [`xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L98956):**
+  **Call shape [`xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L110529):**
 
   ```lm2
   document\xml\libxml2\xmlNodeGetAttrValue(input_node input_name input_nsUri input_out)
@@ -2971,9 +2971,9 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_58a3c5d2c8e46b7b).
 
-- [`document\xml\xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L98842)
+- [`document\xml\xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L110382)
 
-  **Call shape [`xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L98842):**
+  **Call shape [`xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L110382):**
 
   ```lm2
   document\xml\libxml2\xmlNodeListGetRawString(input_doc input_list input_inLine)
@@ -2985,13 +2985,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1b99f6d78876c52c).
 
-- [`document\xml\xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L101314)
+- [`document\xml\xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L111906)
 
   Serializes attribute children (text and entity reference nodes) into a string.
 
   **Result:** a string or NULL if a memory allocation failed.
 
-  **Call shape [`xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L101314):**
+  **Call shape [`xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L111906):**
 
   ```lm2
   document\xml\libxml2\xmlNodeListGetString(input_doc input_list input_inLine)
@@ -3003,13 +3003,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b2c0f8e199313aa7).
 
-- [`document\xml\xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L107588)
+- [`document\xml\xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L118948)
 
   Find the closest preceding sibling which is a element.
 
   **Result:** the sibling or NULL if no sibling was found.
 
-  **Call shape [`xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L107588):**
+  **Call shape [`xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L118948):**
 
   ```lm2
   document\xml\libxml2\xmlPreviousElementSibling(input_node)
@@ -3021,13 +3021,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_05f5caae212c3efe).
 
-- [`document\xml\xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97439)
+- [`document\xml\xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L121629)
 
   Registers a callback for node creation
 
   **Result:** the old value of the registration function
 
-  **Call shape [`xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97439):**
+  **Call shape [`xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L121629):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterNodeDefault(input_func)
@@ -3039,11 +3039,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9c320ab06c29508f).
 
-- [`document\xml\xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L97502)
+- [`document\xml\xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L108187)
 
   Set the global compression level, ZLIB based.
 
-  **Call shape [`xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L97502):**
+  **Call shape [`xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L108187):**
 
   ```lm2
   document\xml\libxml2\xmlSetCompressMode(input_mode)
@@ -3055,11 +3055,11 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_758a2676e851b5fe).
 
-- [`document\xml\xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L101366)
+- [`document\xml\xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L111586)
 
   Set the compression level of a document, ZLIB based.
 
-  **Call shape [`xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L101366):**
+  **Call shape [`xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L111586):**
 
   ```lm2
   document\xml\libxml2\xmlSetDocCompressMode(input_doc input_mode)
@@ -3071,13 +3071,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1c5b10f7c878c64a).
 
-- [`document\xml\xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97359)
+- [`document\xml\xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L120909)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97359):**
+  **Call shape [`xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L120909):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefDeregisterNodeDefault(input_func)
@@ -3089,13 +3089,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_902b576e1bd8f084).
 
-- [`document\xml\xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97446)
+- [`document\xml\xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L121636)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97446):**
+  **Call shape [`xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L121636):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefRegisterNodeDefault(input_func)

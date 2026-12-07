@@ -12,8 +12,8 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| FP16 | [Help](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L11567) | IEEE and ARM alternative half-precision conversions. |
-| Berkeley SoftFloat | [Help](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L11668) | Software IEEE floating-point operations over explicit bit-pattern structs rather than host floating-point aliases. |
+| FP16 | [Help](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L12770) | IEEE and ARM alternative half-precision conversions. |
+| Berkeley SoftFloat | [Help](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L12871) | Software IEEE floating-point operations over explicit bit-pattern structs rather than host floating-point aliases. |
 
 ## Contents
 
@@ -36,9 +36,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 | `arg2`, `arg3` | For `to_i*`, `to_ui*` and `roundToInt`, `arg2` is rounding mode and `arg3` is `exact` (report inexact results). `_r_minMag` fixes the mode and takes `exact` as `arg2`. |
 | `arg2`, `arg4` | For `to_extF80M`/`to_f128M`, `arg2` is output storage; `M_roundToInt` writes through `arg4`. |
 
-- [`number\float\extF80M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13405)
+- [`number\float\extF80M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14579)
 
-  **Call shape [`extF80M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13405):**
+  **Call shape [`extF80M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14579):**
 
   ```lm2
   number\float\softfloat\extF80M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -50,9 +50,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_1002d6d4221d7474).
 
-- [`number\float\extF80M_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13566)
+- [`number\float\extF80M_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14511)
 
-  **Call shape [`extF80M_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13566):**
+  **Call shape [`extF80M_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14511):**
 
   ```lm2
   number\float\softfloat\extF80M_to_f128M(input_arg1 input_arg2)
@@ -64,9 +64,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_0f856cf795768cc3).
 
-- [`number\float\extF80M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12525)
+- [`number\float\extF80M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L14865)
 
-  **Call shape [`extF80M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12525):**
+  **Call shape [`extF80M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L14865):**
 
   ```lm2
   number\float\softfloat\extF80M_to_f16(input_arg1)
@@ -78,9 +78,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_fddd1b965fde99e8).
 
-- [`number\float\extF80M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12534)
+- [`number\float\extF80M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L14874)
 
-  **Call shape [`extF80M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12534):**
+  **Call shape [`extF80M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L14874):**
 
   ```lm2
   number\float\softfloat\extF80M_to_f32(input_arg1)
@@ -92,9 +92,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_f73e8cd9ef67150f).
 
-- [`number\float\extF80M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12543)
+- [`number\float\extF80M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L14883)
 
-  **Call shape [`extF80M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12543):**
+  **Call shape [`extF80M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L14883):**
 
   ```lm2
   number\float\softfloat\extF80M_to_f64(input_arg1)
@@ -106,9 +106,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_f3a52bcc6461a1d6).
 
-- [`number\float\extF80M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13464)
+- [`number\float\extF80M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14525)
 
-  **Call shape [`extF80M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13464):**
+  **Call shape [`extF80M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14525):**
 
   ```lm2
   number\float\softfloat\extF80M_to_i32(input_arg1 input_arg2 input_arg3)
@@ -120,9 +120,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_1f2b0b61dd1bb3d5).
 
-- [`number\float\extF80M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13417)
+- [`number\float\extF80M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14415)
 
-  **Call shape [`extF80M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13417):**
+  **Call shape [`extF80M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14415):**
 
   ```lm2
   number\float\softfloat\extF80M_to_i32_r_minMag(input_arg1 input_arg2)
@@ -134,9 +134,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_479160f805fe7565).
 
-- [`number\float\extF80M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13477)
+- [`number\float\extF80M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14538)
 
-  **Call shape [`extF80M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13477):**
+  **Call shape [`extF80M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14538):**
 
   ```lm2
   number\float\softfloat\extF80M_to_i64(input_arg1 input_arg2 input_arg3)
@@ -148,9 +148,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_3494e5a8f4002ac5).
 
-- [`number\float\extF80M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13428)
+- [`number\float\extF80M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14426)
 
-  **Call shape [`extF80M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13428):**
+  **Call shape [`extF80M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14426):**
 
   ```lm2
   number\float\softfloat\extF80M_to_i64_r_minMag(input_arg1 input_arg2)
@@ -162,9 +162,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_9fbbe1d1c470c333).
 
-- [`number\float\extF80M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13490)
+- [`number\float\extF80M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14551)
 
-  **Call shape [`extF80M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13490):**
+  **Call shape [`extF80M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14551):**
 
   ```lm2
   number\float\softfloat\extF80M_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -176,9 +176,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_dc14c34e1eedc9d0).
 
-- [`number\float\extF80M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13439)
+- [`number\float\extF80M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14437)
 
-  **Call shape [`extF80M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13439):**
+  **Call shape [`extF80M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14437):**
 
   ```lm2
   number\float\softfloat\extF80M_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -190,9 +190,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_f3bdf9cfce9935cb).
 
-- [`number\float\extF80M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13503)
+- [`number\float\extF80M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14564)
 
-  **Call shape [`extF80M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13503):**
+  **Call shape [`extF80M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14564):**
 
   ```lm2
   number\float\softfloat\extF80M_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -204,9 +204,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_f610bb96bf8609d0).
 
-- [`number\float\extF80M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13450)
+- [`number\float\extF80M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14448)
 
-  **Call shape [`extF80M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13450):**
+  **Call shape [`extF80M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14448):**
 
   ```lm2
   number\float\softfloat\extF80M_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -218,9 +218,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_951a27482d72f6be).
 
-- [`number\float\extF80_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L12784)
+- [`number\float\extF80_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13797)
 
-  **Call shape [`extF80_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L12784):**
+  **Call shape [`extF80_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13797):**
 
   ```lm2
   number\float\softfloat\extF80_roundToInt(input_arg1 input_arg2 input_arg3)
@@ -232,9 +232,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_9b12329295901522).
 
-- [`number\float\extF80_to_f128`](../../docs/core_catalog/bindings/number.lm2#L11770)
+- [`number\float\extF80_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12994)
 
-  **Call shape [`extF80_to_f128`](../../docs/core_catalog/bindings/number.lm2#L11770):**
+  **Call shape [`extF80_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12994):**
 
   ```lm2
   number\float\softfloat\extF80_to_f128(input_arg1)
@@ -246,9 +246,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_7e3c8db0562c27d1).
 
-- [`number\float\extF80_to_f16`](../../docs/core_catalog/bindings/number.lm2#L11779)
+- [`number\float\extF80_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13003)
 
-  **Call shape [`extF80_to_f16`](../../docs/core_catalog/bindings/number.lm2#L11779):**
+  **Call shape [`extF80_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13003):**
 
   ```lm2
   number\float\softfloat\extF80_to_f16(input_arg1)
@@ -260,9 +260,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_ee6225fb6690d562).
 
-- [`number\float\extF80_to_f32`](../../docs/core_catalog/bindings/number.lm2#L11788)
+- [`number\float\extF80_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13012)
 
-  **Call shape [`extF80_to_f32`](../../docs/core_catalog/bindings/number.lm2#L11788):**
+  **Call shape [`extF80_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13012):**
 
   ```lm2
   number\float\softfloat\extF80_to_f32(input_arg1)
@@ -274,9 +274,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_74c51d8a56a4db89).
 
-- [`number\float\extF80_to_f64`](../../docs/core_catalog/bindings/number.lm2#L11797)
+- [`number\float\extF80_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13021)
 
-  **Call shape [`extF80_to_f64`](../../docs/core_catalog/bindings/number.lm2#L11797):**
+  **Call shape [`extF80_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13021):**
 
   ```lm2
   number\float\softfloat\extF80_to_f64(input_arg1)
@@ -288,9 +288,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_b34b4a89521e94b1).
 
-- [`number\float\extF80_to_i32`](../../docs/core_catalog/bindings/number.lm2#L12797)
+- [`number\float\extF80_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13810)
 
-  **Call shape [`extF80_to_i32`](../../docs/core_catalog/bindings/number.lm2#L12797):**
+  **Call shape [`extF80_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13810):**
 
   ```lm2
   number\float\softfloat\extF80_to_i32(input_arg1 input_arg2 input_arg3)
@@ -302,9 +302,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_7e49cbd5044ea73e).
 
-- [`number\float\extF80_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12737)
+- [`number\float\extF80_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13750)
 
-  **Call shape [`extF80_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12737):**
+  **Call shape [`extF80_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13750):**
 
   ```lm2
   number\float\softfloat\extF80_to_i32_r_minMag(input_arg1 input_arg2)
@@ -316,9 +316,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_9f9363ccebc9918d).
 
-- [`number\float\extF80_to_i64`](../../docs/core_catalog/bindings/number.lm2#L12810)
+- [`number\float\extF80_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13823)
 
-  **Call shape [`extF80_to_i64`](../../docs/core_catalog/bindings/number.lm2#L12810):**
+  **Call shape [`extF80_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13823):**
 
   ```lm2
   number\float\softfloat\extF80_to_i64(input_arg1 input_arg2 input_arg3)
@@ -330,9 +330,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_4af99881e5570623).
 
-- [`number\float\extF80_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12748)
+- [`number\float\extF80_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13761)
 
-  **Call shape [`extF80_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12748):**
+  **Call shape [`extF80_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13761):**
 
   ```lm2
   number\float\softfloat\extF80_to_i64_r_minMag(input_arg1 input_arg2)
@@ -344,9 +344,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_55a2c4313a72ae71).
 
-- [`number\float\extF80_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L12823)
+- [`number\float\extF80_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13836)
 
-  **Call shape [`extF80_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L12823):**
+  **Call shape [`extF80_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13836):**
 
   ```lm2
   number\float\softfloat\extF80_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -358,9 +358,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_7be9f46360556049).
 
-- [`number\float\extF80_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12759)
+- [`number\float\extF80_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13772)
 
-  **Call shape [`extF80_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12759):**
+  **Call shape [`extF80_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13772):**
 
   ```lm2
   number\float\softfloat\extF80_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -372,9 +372,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_9dcfba27417bd69a).
 
-- [`number\float\extF80_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L12836)
+- [`number\float\extF80_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13849)
 
-  **Call shape [`extF80_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L12836):**
+  **Call shape [`extF80_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13849):**
 
   ```lm2
   number\float\softfloat\extF80_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -386,9 +386,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_5c42ca9c97b4b34e).
 
-- [`number\float\extF80_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12770)
+- [`number\float\extF80_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13783)
 
-  **Call shape [`extF80_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12770):**
+  **Call shape [`extF80_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13783):**
 
   ```lm2
   number\float\softfloat\extF80_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -409,9 +409,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 | `arg2`, `arg3` | For `to_i*`, `to_ui*` and `roundToInt`, `arg2` is rounding mode and `arg3` is `exact` (report inexact results). `_r_minMag` fixes the mode and takes `exact` as `arg2`. |
 | `arg2`, `arg4` | For `to_extF80M`/`to_f128M`, `arg2` is output storage; `M_roundToInt` writes through `arg4`. |
 
-- [`number\float\f128M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13596)
+- [`number\float\f128M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14770)
 
-  **Call shape [`f128M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13596):**
+  **Call shape [`f128M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14770):**
 
   ```lm2
   number\float\softfloat\f128M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -423,9 +423,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_cf3c9892d0592494).
 
-- [`number\float\f128M_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13746)
+- [`number\float\f128M_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14691)
 
-  **Call shape [`f128M_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13746):**
+  **Call shape [`f128M_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14691):**
 
   ```lm2
   number\float\softfloat\f128M_to_extF80M(input_arg1 input_arg2)
@@ -437,9 +437,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_e4dce6287b99599c).
 
-- [`number\float\f128M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12603)
+- [`number\float\f128M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L14943)
 
-  **Call shape [`f128M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12603):**
+  **Call shape [`f128M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L14943):**
 
   ```lm2
   number\float\softfloat\f128M_to_f16(input_arg1)
@@ -451,9 +451,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_fe112ec86e2f1854).
 
-- [`number\float\f128M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12612)
+- [`number\float\f128M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L14952)
 
-  **Call shape [`f128M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12612):**
+  **Call shape [`f128M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L14952):**
 
   ```lm2
   number\float\softfloat\f128M_to_f32(input_arg1)
@@ -465,9 +465,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_63eb14305637199b).
 
-- [`number\float\f128M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12621)
+- [`number\float\f128M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L14961)
 
-  **Call shape [`f128M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12621):**
+  **Call shape [`f128M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L14961):**
 
   ```lm2
   number\float\softfloat\f128M_to_f64(input_arg1)
@@ -479,9 +479,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_615a7a184f1fcd3c).
 
-- [`number\float\f128M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13696)
+- [`number\float\f128M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14716)
 
-  **Call shape [`f128M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13696):**
+  **Call shape [`f128M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14716):**
 
   ```lm2
   number\float\softfloat\f128M_to_i32(input_arg1 input_arg2 input_arg3)
@@ -493,9 +493,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_b40a4221f0c1f748).
 
-- [`number\float\f128M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13608)
+- [`number\float\f128M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14591)
 
-  **Call shape [`f128M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13608):**
+  **Call shape [`f128M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14591):**
 
   ```lm2
   number\float\softfloat\f128M_to_i32_r_minMag(input_arg1 input_arg2)
@@ -507,9 +507,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_56869a0fb2313354).
 
-- [`number\float\f128M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13709)
+- [`number\float\f128M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14729)
 
-  **Call shape [`f128M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13709):**
+  **Call shape [`f128M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14729):**
 
   ```lm2
   number\float\softfloat\f128M_to_i64(input_arg1 input_arg2 input_arg3)
@@ -521,9 +521,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_ea172e43efc039f4).
 
-- [`number\float\f128M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13619)
+- [`number\float\f128M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14602)
 
-  **Call shape [`f128M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13619):**
+  **Call shape [`f128M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14602):**
 
   ```lm2
   number\float\softfloat\f128M_to_i64_r_minMag(input_arg1 input_arg2)
@@ -535,9 +535,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_eeadbaa9f5e38b21).
 
-- [`number\float\f128M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13722)
+- [`number\float\f128M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14742)
 
-  **Call shape [`f128M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13722):**
+  **Call shape [`f128M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14742):**
 
   ```lm2
   number\float\softfloat\f128M_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -549,9 +549,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_114faffd429aa6bd).
 
-- [`number\float\f128M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13630)
+- [`number\float\f128M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14613)
 
-  **Call shape [`f128M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13630):**
+  **Call shape [`f128M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14613):**
 
   ```lm2
   number\float\softfloat\f128M_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -563,9 +563,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_0de0a220ec2b84f8).
 
-- [`number\float\f128M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13735)
+- [`number\float\f128M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14755)
 
-  **Call shape [`f128M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13735):**
+  **Call shape [`f128M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14755):**
 
   ```lm2
   number\float\softfloat\f128M_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -577,9 +577,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_9db65facb3c89e48).
 
-- [`number\float\f128M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13641)
+- [`number\float\f128M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14624)
 
-  **Call shape [`f128M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13641):**
+  **Call shape [`f128M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14624):**
 
   ```lm2
   number\float\softfloat\f128M_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -591,9 +591,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_9fda389957813416).
 
-- [`number\float\f128_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L12895)
+- [`number\float\f128_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13908)
 
-  **Call shape [`f128_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L12895):**
+  **Call shape [`f128_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13908):**
 
   ```lm2
   number\float\softfloat\f128_roundToInt(input_arg1 input_arg2 input_arg3)
@@ -605,9 +605,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_c4b78dec8c708a76).
 
-- [`number\float\f128_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L11914)
+- [`number\float\f128_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13148)
 
-  **Call shape [`f128_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L11914):**
+  **Call shape [`f128_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13148):**
 
   ```lm2
   number\float\softfloat\f128_to_extF80(input_arg1)
@@ -619,9 +619,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_75099c018224a30c).
 
-- [`number\float\f128_to_f16`](../../docs/core_catalog/bindings/number.lm2#L11923)
+- [`number\float\f128_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13157)
 
-  **Call shape [`f128_to_f16`](../../docs/core_catalog/bindings/number.lm2#L11923):**
+  **Call shape [`f128_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13157):**
 
   ```lm2
   number\float\softfloat\f128_to_f16(input_arg1)
@@ -633,9 +633,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_1cba2a4a0bb6c817).
 
-- [`number\float\f128_to_f32`](../../docs/core_catalog/bindings/number.lm2#L11932)
+- [`number\float\f128_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13166)
 
-  **Call shape [`f128_to_f32`](../../docs/core_catalog/bindings/number.lm2#L11932):**
+  **Call shape [`f128_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13166):**
 
   ```lm2
   number\float\softfloat\f128_to_f32(input_arg1)
@@ -647,9 +647,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_538a348f4e11022f).
 
-- [`number\float\f128_to_f64`](../../docs/core_catalog/bindings/number.lm2#L11941)
+- [`number\float\f128_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13175)
 
-  **Call shape [`f128_to_f64`](../../docs/core_catalog/bindings/number.lm2#L11941):**
+  **Call shape [`f128_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13175):**
 
   ```lm2
   number\float\softfloat\f128_to_f64(input_arg1)
@@ -661,9 +661,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_1bca971257a2f4c7).
 
-- [`number\float\f128_to_i32`](../../docs/core_catalog/bindings/number.lm2#L12908)
+- [`number\float\f128_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13921)
 
-  **Call shape [`f128_to_i32`](../../docs/core_catalog/bindings/number.lm2#L12908):**
+  **Call shape [`f128_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13921):**
 
   ```lm2
   number\float\softfloat\f128_to_i32(input_arg1 input_arg2 input_arg3)
@@ -675,9 +675,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_c26d786613038bba).
 
-- [`number\float\f128_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12848)
+- [`number\float\f128_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13861)
 
-  **Call shape [`f128_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12848):**
+  **Call shape [`f128_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13861):**
 
   ```lm2
   number\float\softfloat\f128_to_i32_r_minMag(input_arg1 input_arg2)
@@ -689,9 +689,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_82c6dfae1e837a3b).
 
-- [`number\float\f128_to_i64`](../../docs/core_catalog/bindings/number.lm2#L12921)
+- [`number\float\f128_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13934)
 
-  **Call shape [`f128_to_i64`](../../docs/core_catalog/bindings/number.lm2#L12921):**
+  **Call shape [`f128_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13934):**
 
   ```lm2
   number\float\softfloat\f128_to_i64(input_arg1 input_arg2 input_arg3)
@@ -703,9 +703,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_c51bbf6ac76cfb0d).
 
-- [`number\float\f128_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12859)
+- [`number\float\f128_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13872)
 
-  **Call shape [`f128_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12859):**
+  **Call shape [`f128_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13872):**
 
   ```lm2
   number\float\softfloat\f128_to_i64_r_minMag(input_arg1 input_arg2)
@@ -717,9 +717,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_03015f5808cacba7).
 
-- [`number\float\f128_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L12934)
+- [`number\float\f128_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13947)
 
-  **Call shape [`f128_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L12934):**
+  **Call shape [`f128_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13947):**
 
   ```lm2
   number\float\softfloat\f128_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -731,9 +731,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_be678feda884549a).
 
-- [`number\float\f128_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12870)
+- [`number\float\f128_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13883)
 
-  **Call shape [`f128_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12870):**
+  **Call shape [`f128_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13883):**
 
   ```lm2
   number\float\softfloat\f128_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -745,9 +745,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_ff7fd6ecdfdfdff5).
 
-- [`number\float\f128_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L12947)
+- [`number\float\f128_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13960)
 
-  **Call shape [`f128_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L12947):**
+  **Call shape [`f128_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13960):**
 
   ```lm2
   number\float\softfloat\f128_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -759,9 +759,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_eeeabac9cea86602).
 
-- [`number\float\f128_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12881)
+- [`number\float\f128_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13894)
 
-  **Call shape [`f128_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12881):**
+  **Call shape [`f128_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13894):**
 
   ```lm2
   number\float\softfloat\f128_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -783,9 +783,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 | `arg2` | For `to_extF80M`/`to_f128M`, `arg2` is output storage; `M_roundToInt` writes through `arg4`. |
 | `h`, `f`, `encoded`, `value` | fp16 input is a 16-bit encoding or float32 value. The `ieee` and `alt` families use their respective 16-bit formats. |
 
-- [`number\float\f16_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13006)
+- [`number\float\f16_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14041)
 
-  **Call shape [`f16_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13006):**
+  **Call shape [`f16_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14041):**
 
   ```lm2
   number\float\softfloat\f16_roundToInt(input_arg1 input_arg2 input_arg3)
@@ -797,9 +797,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_febe3b1bfaf41f4f).
 
-- [`number\float\f16_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12058)
+- [`number\float\f16_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13302)
 
-  **Call shape [`f16_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12058):**
+  **Call shape [`f16_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13302):**
 
   ```lm2
   number\float\softfloat\f16_to_extF80(input_arg1)
@@ -811,9 +811,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_dfc4ff11c45061d1).
 
-- [`number\float\f16_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13069)
+- [`number\float\f16_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14016)
 
-  **Call shape [`f16_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13069):**
+  **Call shape [`f16_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14016):**
 
   ```lm2
   number\float\softfloat\f16_to_extF80M(input_arg1 input_arg2)
@@ -825,9 +825,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_6f7e94b216025de0).
 
-- [`number\float\f16_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12067)
+- [`number\float\f16_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13311)
 
-  **Call shape [`f16_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12067):**
+  **Call shape [`f16_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13311):**
 
   ```lm2
   number\float\softfloat\f16_to_f128(input_arg1)
@@ -839,9 +839,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_3aed9e2361e75396).
 
-- [`number\float\f16_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13080)
+- [`number\float\f16_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14027)
 
-  **Call shape [`f16_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13080):**
+  **Call shape [`f16_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14027):**
 
   ```lm2
   number\float\softfloat\f16_to_f128M(input_arg1 input_arg2)
@@ -853,9 +853,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_addf765250d37a86).
 
-- [`number\float\f16_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12076)
+- [`number\float\f16_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13320)
 
-  **Call shape [`f16_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12076):**
+  **Call shape [`f16_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13320):**
 
   ```lm2
   number\float\softfloat\f16_to_f32(input_arg1)
@@ -867,9 +867,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_37a8588cd062157d).
 
-- [`number\float\f16_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12085)
+- [`number\float\f16_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13329)
 
-  **Call shape [`f16_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12085):**
+  **Call shape [`f16_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13329):**
 
   ```lm2
   number\float\softfloat\f16_to_f64(input_arg1)
@@ -881,9 +881,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_5cf6d280930e7ffd).
 
-- [`number\float\f16_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13019)
+- [`number\float\f16_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14054)
 
-  **Call shape [`f16_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13019):**
+  **Call shape [`f16_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14054):**
 
   ```lm2
   number\float\softfloat\f16_to_i32(input_arg1 input_arg2 input_arg3)
@@ -895,9 +895,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_e47e41f55af57379).
 
-- [`number\float\f16_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12959)
+- [`number\float\f16_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13972)
 
-  **Call shape [`f16_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12959):**
+  **Call shape [`f16_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13972):**
 
   ```lm2
   number\float\softfloat\f16_to_i32_r_minMag(input_arg1 input_arg2)
@@ -909,9 +909,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_aafbfef62f72b831).
 
-- [`number\float\f16_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13032)
+- [`number\float\f16_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14067)
 
-  **Call shape [`f16_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13032):**
+  **Call shape [`f16_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14067):**
 
   ```lm2
   number\float\softfloat\f16_to_i64(input_arg1 input_arg2 input_arg3)
@@ -923,9 +923,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_652e1bb744d6692f).
 
-- [`number\float\f16_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12970)
+- [`number\float\f16_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13983)
 
-  **Call shape [`f16_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12970):**
+  **Call shape [`f16_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13983):**
 
   ```lm2
   number\float\softfloat\f16_to_i64_r_minMag(input_arg1 input_arg2)
@@ -937,9 +937,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_eec5038a3ae861d2).
 
-- [`number\float\f16_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13045)
+- [`number\float\f16_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14080)
 
-  **Call shape [`f16_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13045):**
+  **Call shape [`f16_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14080):**
 
   ```lm2
   number\float\softfloat\f16_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -951,9 +951,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_1a798365d89d4c60).
 
-- [`number\float\f16_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12981)
+- [`number\float\f16_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13994)
 
-  **Call shape [`f16_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12981):**
+  **Call shape [`f16_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13994):**
 
   ```lm2
   number\float\softfloat\f16_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -965,9 +965,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_18fc02fb3415981c).
 
-- [`number\float\f16_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13058)
+- [`number\float\f16_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14093)
 
-  **Call shape [`f16_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13058):**
+  **Call shape [`f16_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14093):**
 
   ```lm2
   number\float\softfloat\f16_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -979,9 +979,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_056677fc1f126126).
 
-- [`number\float\f16_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12992)
+- [`number\float\f16_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14005)
 
-  **Call shape [`f16_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12992):**
+  **Call shape [`f16_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14005):**
 
   ```lm2
   number\float\softfloat\f16_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -993,11 +993,11 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_7a84325ff4a13c28).
 
-- [`number\float\fp16_alt_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L11629)
+- [`number\float\fp16_alt_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12780)
 
   Convert a 32-bit floating-point number in IEEE single-precision format to a 16-bit floating-point number in ARM alternative half-precision format, in bit representation.
 
-  **Call shape [`fp16_alt_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L11629):**
+  **Call shape [`fp16_alt_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12780):**
 
   ```lm2
   number\float\fp16\fp16_alt_from_fp32_value(input_f)
@@ -1009,11 +1009,11 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_fp16.md#method-capi_787b339a01eaeb12).
 
-- [`number\float\fp16_alt_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L11592)
+- [`number\float\fp16_alt_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L12846)
 
   Convert a 16-bit floating-point number in ARM alternative half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format, in bit representation.
 
-  **Call shape [`fp16_alt_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L11592):**
+  **Call shape [`fp16_alt_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L12846):**
 
   ```lm2
   number\float\fp16\fp16_alt_to_fp32_bits(input_h)
@@ -1025,11 +1025,11 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_fp16.md#method-capi_e9c66d559c0d3541).
 
-- [`number\float\fp16_alt_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L11610)
+- [`number\float\fp16_alt_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12828)
 
   Convert a 16-bit floating-point number in ARM alternative half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format.
 
-  **Call shape [`fp16_alt_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L11610):**
+  **Call shape [`fp16_alt_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12828):**
 
   ```lm2
   number\float\fp16\fp16_alt_to_fp32_value(input_h)
@@ -1041,11 +1041,11 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_fp16.md#method-capi_d4fe9dfd00889900).
 
-- [`number\float\fp16_ieee_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L11636)
+- [`number\float\fp16_ieee_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12787)
 
   Convert a 32-bit floating-point number in IEEE single-precision format to a 16-bit floating-point number in IEEE half-precision format, in bit representation.
 
-  **Call shape [`fp16_ieee_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L11636):**
+  **Call shape [`fp16_ieee_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12787):**
 
   ```lm2
   number\float\fp16\fp16_ieee_from_fp32_value(input_f)
@@ -1057,11 +1057,11 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_fp16.md#method-capi_e913ebfed223b8ee).
 
-- [`number\float\fp16_ieee_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L11599)
+- [`number\float\fp16_ieee_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L12853)
 
   Convert a 16-bit floating-point number in IEEE half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format, in bit representation.
 
-  **Call shape [`fp16_ieee_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L11599):**
+  **Call shape [`fp16_ieee_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L12853):**
 
   ```lm2
   number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
@@ -1073,11 +1073,11 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_fp16.md#method-capi_28c5f578890d1dbf).
 
-- [`number\float\fp16_ieee_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L11617)
+- [`number\float\fp16_ieee_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12835)
 
   Convert a 16-bit floating-point number in IEEE half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format.
 
-  **Call shape [`fp16_ieee_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L11617):**
+  **Call shape [`fp16_ieee_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12835):**
 
   ```lm2
   number\float\fp16\fp16_ieee_to_fp32_value(input_h)
@@ -1089,9 +1089,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_fp16.md#method-capi_489e42148ed8b5b6).
 
-- [`number\float\lmx_fp16_alt_from_float`](../../docs/core_catalog/bindings/number.lm2#L11645)
+- [`number\float\lmx_fp16_alt_from_float`](../../docs/core_catalog/bindings/number.lm2#L12796)
 
-  **Call shape [`lmx_fp16_alt_from_float`](../../docs/core_catalog/bindings/number.lm2#L11645):**
+  **Call shape [`lmx_fp16_alt_from_float`](../../docs/core_catalog/bindings/number.lm2#L12796):**
 
   ```lm2
   number\float\fp16\lmx_fp16_alt_from_float(input_value)
@@ -1103,9 +1103,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_fp16.md#method-capi_116ba00baa7b24a7).
 
-- [`number\float\lmx_fp16_alt_to_float`](../../docs/core_catalog/bindings/number.lm2#L11575)
+- [`number\float\lmx_fp16_alt_to_float`](../../docs/core_catalog/bindings/number.lm2#L12811)
 
-  **Call shape [`lmx_fp16_alt_to_float`](../../docs/core_catalog/bindings/number.lm2#L11575):**
+  **Call shape [`lmx_fp16_alt_to_float`](../../docs/core_catalog/bindings/number.lm2#L12811):**
 
   ```lm2
   number\float\fp16\lmx_fp16_alt_to_float(input_encoded)
@@ -1117,9 +1117,9 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_fp16.md#method-capi_21e753e6992e30af).
 
-- [`number\float\lmx_fp16_ieee_from_float`](../../docs/core_catalog/bindings/number.lm2#L11650)
+- [`number\float\lmx_fp16_ieee_from_float`](../../docs/core_catalog/bindings/number.lm2#L12801)
 
-  **Call shape [`lmx_fp16_ieee_from_float`](../../docs/core_catalog/bindings/number.lm2#L11650):**
+  **Call shape [`lmx_fp16_ieee_from_float`](../../docs/core_catalog/bindings/number.lm2#L12801):**
 
   ```lm2
   number\float\fp16\lmx_fp16_ieee_from_float(input_value)
@@ -1131,11 +1131,11 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_fp16.md#method-capi_13a34a69631f0371).
 
-- [`number\float\lmx_fp16_ieee_to_float`](../../docs/core_catalog/bindings/number.lm2#L11581)
+- [`number\float\lmx_fp16_ieee_to_float`](../../docs/core_catalog/bindings/number.lm2#L12817)
 
   Explicit scalar C entries for header-only FP16; no native half ABI needed.
 
-  **Call shape [`lmx_fp16_ieee_to_float`](../../docs/core_catalog/bindings/number.lm2#L11581):**
+  **Call shape [`lmx_fp16_ieee_to_float`](../../docs/core_catalog/bindings/number.lm2#L12817):**
 
   ```lm2
   number\float\fp16\lmx_fp16_ieee_to_float(input_encoded)
@@ -1157,7 +1157,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.uint16_t: encoded
+        uint16_t: encoded
         return: float
         run:
             return: number\float\lmx_fp16_ieee_to_float(encoded)
@@ -1171,7 +1171,7 @@ Native inputs of this example:
 
 The check expects the native result: `1.5`.
 
-[LMX example](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -1184,9 +1184,9 @@ Test execution status: `NOT_RUN`.
 | `arg2`, `arg3` | For `to_i*`, `to_ui*` and `roundToInt`, `arg2` is rounding mode and `arg3` is `exact` (report inexact results). `_r_minMag` fixes the mode and takes `exact` as `arg2`. |
 | `arg2` | For `to_extF80M`/`to_f128M`, `arg2` is output storage; `M_roundToInt` writes through `arg4`. |
 
-- [`number\float\f32_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13139)
+- [`number\float\f32_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14174)
 
-  **Call shape [`f32_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13139):**
+  **Call shape [`f32_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14174):**
 
   ```lm2
   number\float\softfloat\f32_roundToInt(input_arg1 input_arg2 input_arg3)
@@ -1198,9 +1198,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_4994121b4e3246b2).
 
-- [`number\float\f32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12202)
+- [`number\float\f32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13456)
 
-  **Call shape [`f32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12202):**
+  **Call shape [`f32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13456):**
 
   ```lm2
   number\float\softfloat\f32_to_extF80(input_arg1)
@@ -1212,9 +1212,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_849c49e7bb0fc719).
 
-- [`number\float\f32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13202)
+- [`number\float\f32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14149)
 
-  **Call shape [`f32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13202):**
+  **Call shape [`f32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14149):**
 
   ```lm2
   number\float\softfloat\f32_to_extF80M(input_arg1 input_arg2)
@@ -1226,9 +1226,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_66e23123cc04b97a).
 
-- [`number\float\f32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12211)
+- [`number\float\f32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13465)
 
-  **Call shape [`f32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12211):**
+  **Call shape [`f32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13465):**
 
   ```lm2
   number\float\softfloat\f32_to_f128(input_arg1)
@@ -1240,9 +1240,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_3e1627ba868a04fc).
 
-- [`number\float\f32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13213)
+- [`number\float\f32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14160)
 
-  **Call shape [`f32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13213):**
+  **Call shape [`f32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14160):**
 
   ```lm2
   number\float\softfloat\f32_to_f128M(input_arg1 input_arg2)
@@ -1254,9 +1254,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_89df8c77abc0ff83).
 
-- [`number\float\f32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12220)
+- [`number\float\f32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13474)
 
-  **Call shape [`f32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12220):**
+  **Call shape [`f32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13474):**
 
   ```lm2
   number\float\softfloat\f32_to_f16(input_arg1)
@@ -1268,9 +1268,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_28aad585384401b0).
 
-- [`number\float\f32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12229)
+- [`number\float\f32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13483)
 
-  **Call shape [`f32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12229):**
+  **Call shape [`f32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13483):**
 
   ```lm2
   number\float\softfloat\f32_to_f64(input_arg1)
@@ -1282,9 +1282,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_7db3420859b1d046).
 
-- [`number\float\f32_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13152)
+- [`number\float\f32_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14187)
 
-  **Call shape [`f32_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13152):**
+  **Call shape [`f32_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14187):**
 
   ```lm2
   number\float\softfloat\f32_to_i32(input_arg1 input_arg2 input_arg3)
@@ -1296,9 +1296,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_0b828faba2b87286).
 
-- [`number\float\f32_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13092)
+- [`number\float\f32_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14105)
 
-  **Call shape [`f32_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13092):**
+  **Call shape [`f32_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14105):**
 
   ```lm2
   number\float\softfloat\f32_to_i32_r_minMag(input_arg1 input_arg2)
@@ -1310,9 +1310,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_63eb69b936060ee4).
 
-- [`number\float\f32_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13165)
+- [`number\float\f32_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14200)
 
-  **Call shape [`f32_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13165):**
+  **Call shape [`f32_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14200):**
 
   ```lm2
   number\float\softfloat\f32_to_i64(input_arg1 input_arg2 input_arg3)
@@ -1324,9 +1324,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_ddb89d6aa8b44a28).
 
-- [`number\float\f32_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13103)
+- [`number\float\f32_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14116)
 
-  **Call shape [`f32_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13103):**
+  **Call shape [`f32_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14116):**
 
   ```lm2
   number\float\softfloat\f32_to_i64_r_minMag(input_arg1 input_arg2)
@@ -1338,9 +1338,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_3f52f440eb3a21f2).
 
-- [`number\float\f32_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13178)
+- [`number\float\f32_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14213)
 
-  **Call shape [`f32_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13178):**
+  **Call shape [`f32_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14213):**
 
   ```lm2
   number\float\softfloat\f32_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -1352,9 +1352,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_2028477b5d6154df).
 
-- [`number\float\f32_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13114)
+- [`number\float\f32_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14127)
 
-  **Call shape [`f32_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13114):**
+  **Call shape [`f32_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14127):**
 
   ```lm2
   number\float\softfloat\f32_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -1366,9 +1366,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_98a289244468c645).
 
-- [`number\float\f32_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13191)
+- [`number\float\f32_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14226)
 
-  **Call shape [`f32_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13191):**
+  **Call shape [`f32_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14226):**
 
   ```lm2
   number\float\softfloat\f32_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -1380,9 +1380,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_d8aa5f118dccb1ad).
 
-- [`number\float\f32_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13125)
+- [`number\float\f32_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14138)
 
-  **Call shape [`f32_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13125):**
+  **Call shape [`f32_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14138):**
 
   ```lm2
   number\float\softfloat\f32_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -1403,9 +1403,9 @@ Test execution status: `NOT_RUN`.
 | `arg2`, `arg3` | For `to_i*`, `to_ui*` and `roundToInt`, `arg2` is rounding mode and `arg3` is `exact` (report inexact results). `_r_minMag` fixes the mode and takes `exact` as `arg2`. |
 | `arg2` | For `to_extF80M`/`to_f128M`, `arg2` is output storage; `M_roundToInt` writes through `arg4`. |
 
-- [`number\float\f64_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13272)
+- [`number\float\f64_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14307)
 
-  **Call shape [`f64_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13272):**
+  **Call shape [`f64_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14307):**
 
   ```lm2
   number\float\softfloat\f64_roundToInt(input_arg1 input_arg2 input_arg3)
@@ -1417,9 +1417,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_4819eb8bf0337227).
 
-- [`number\float\f64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12346)
+- [`number\float\f64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13610)
 
-  **Call shape [`f64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12346):**
+  **Call shape [`f64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13610):**
 
   ```lm2
   number\float\softfloat\f64_to_extF80(input_arg1)
@@ -1431,9 +1431,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_38eafd6b6a8d08af).
 
-- [`number\float\f64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13335)
+- [`number\float\f64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14282)
 
-  **Call shape [`f64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13335):**
+  **Call shape [`f64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14282):**
 
   ```lm2
   number\float\softfloat\f64_to_extF80M(input_arg1 input_arg2)
@@ -1445,9 +1445,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_aca2746ce08ddcac).
 
-- [`number\float\f64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12355)
+- [`number\float\f64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13619)
 
-  **Call shape [`f64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12355):**
+  **Call shape [`f64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13619):**
 
   ```lm2
   number\float\softfloat\f64_to_f128(input_arg1)
@@ -1459,9 +1459,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_ea491535809c2176).
 
-- [`number\float\f64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13346)
+- [`number\float\f64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14293)
 
-  **Call shape [`f64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13346):**
+  **Call shape [`f64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14293):**
 
   ```lm2
   number\float\softfloat\f64_to_f128M(input_arg1 input_arg2)
@@ -1473,9 +1473,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_3350cba54d40e24a).
 
-- [`number\float\f64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12364)
+- [`number\float\f64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13628)
 
-  **Call shape [`f64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12364):**
+  **Call shape [`f64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13628):**
 
   ```lm2
   number\float\softfloat\f64_to_f16(input_arg1)
@@ -1487,9 +1487,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_daba76c8b437021a).
 
-- [`number\float\f64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12373)
+- [`number\float\f64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13637)
 
-  **Call shape [`f64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12373):**
+  **Call shape [`f64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13637):**
 
   ```lm2
   number\float\softfloat\f64_to_f32(input_arg1)
@@ -1501,9 +1501,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_2469eaac1af29340).
 
-- [`number\float\f64_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13285)
+- [`number\float\f64_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14320)
 
-  **Call shape [`f64_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13285):**
+  **Call shape [`f64_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14320):**
 
   ```lm2
   number\float\softfloat\f64_to_i32(input_arg1 input_arg2 input_arg3)
@@ -1515,9 +1515,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_b39fc24050b99e8f).
 
-- [`number\float\f64_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13225)
+- [`number\float\f64_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14238)
 
-  **Call shape [`f64_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13225):**
+  **Call shape [`f64_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14238):**
 
   ```lm2
   number\float\softfloat\f64_to_i32_r_minMag(input_arg1 input_arg2)
@@ -1529,9 +1529,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_4c7ece6c702a4992).
 
-- [`number\float\f64_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13298)
+- [`number\float\f64_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14333)
 
-  **Call shape [`f64_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13298):**
+  **Call shape [`f64_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14333):**
 
   ```lm2
   number\float\softfloat\f64_to_i64(input_arg1 input_arg2 input_arg3)
@@ -1543,9 +1543,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_54311251a136ed87).
 
-- [`number\float\f64_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13236)
+- [`number\float\f64_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14249)
 
-  **Call shape [`f64_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13236):**
+  **Call shape [`f64_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14249):**
 
   ```lm2
   number\float\softfloat\f64_to_i64_r_minMag(input_arg1 input_arg2)
@@ -1557,9 +1557,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_0970eaa65dfa1645).
 
-- [`number\float\f64_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13311)
+- [`number\float\f64_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14346)
 
-  **Call shape [`f64_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13311):**
+  **Call shape [`f64_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14346):**
 
   ```lm2
   number\float\softfloat\f64_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -1571,9 +1571,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_47df121659794e20).
 
-- [`number\float\f64_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13247)
+- [`number\float\f64_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14260)
 
-  **Call shape [`f64_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13247):**
+  **Call shape [`f64_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14260):**
 
   ```lm2
   number\float\softfloat\f64_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -1585,9 +1585,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_bb35110b97238306).
 
-- [`number\float\f64_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13324)
+- [`number\float\f64_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14359)
 
-  **Call shape [`f64_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13324):**
+  **Call shape [`f64_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14359):**
 
   ```lm2
   number\float\softfloat\f64_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -1599,9 +1599,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_3dff10b9188e7a36).
 
-- [`number\float\f64_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13258)
+- [`number\float\f64_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14271)
 
-  **Call shape [`f64_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13258):**
+  **Call shape [`f64_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14271):**
 
   ```lm2
   number\float\softfloat\f64_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -1621,9 +1621,9 @@ Test execution status: `NOT_RUN`.
 | `arg1` | Input integer of the indicated signedness and width. |
 | `arg2` | In `to_extF80M`/`to_f128M`, output representation storage; other forms return the number by value. |
 
-- [`number\float\i32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12383)
+- [`number\float\i32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13656)
 
-  **Call shape [`i32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12383):**
+  **Call shape [`i32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13656):**
 
   ```lm2
   number\float\softfloat\i32_to_extF80(input_arg1)
@@ -1635,9 +1635,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_10b19992bd17699f).
 
-- [`number\float\i32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13357)
+- [`number\float\i32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14370)
 
-  **Call shape [`i32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13357):**
+  **Call shape [`i32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14370):**
 
   ```lm2
   number\float\softfloat\i32_to_extF80M(input_arg1 input_arg2)
@@ -1649,9 +1649,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_fcb4719d2ce6005d).
 
-- [`number\float\i32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12392)
+- [`number\float\i32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13665)
 
-  **Call shape [`i32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12392):**
+  **Call shape [`i32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13665):**
 
   ```lm2
   number\float\softfloat\i32_to_f128(input_arg1)
@@ -1663,9 +1663,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_5af0a93eec380674).
 
-- [`number\float\i32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13368)
+- [`number\float\i32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14381)
 
-  **Call shape [`i32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13368):**
+  **Call shape [`i32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14381):**
 
   ```lm2
   number\float\softfloat\i32_to_f128M(input_arg1 input_arg2)
@@ -1677,9 +1677,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_df25cf787b40def7).
 
-- [`number\float\i32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12401)
+- [`number\float\i32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13674)
 
-  **Call shape [`i32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12401):**
+  **Call shape [`i32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13674):**
 
   ```lm2
   number\float\softfloat\i32_to_f16(input_arg1)
@@ -1691,9 +1691,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_22bda176c9691dbc).
 
-- [`number\float\i32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12410)
+- [`number\float\i32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13683)
 
-  **Call shape [`i32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12410):**
+  **Call shape [`i32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13683):**
 
   ```lm2
   number\float\softfloat\i32_to_f32(input_arg1)
@@ -1705,9 +1705,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_5ed3a4857704fb89).
 
-- [`number\float\i32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12419)
+- [`number\float\i32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13692)
 
-  **Call shape [`i32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12419):**
+  **Call shape [`i32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13692):**
 
   ```lm2
   number\float\softfloat\i32_to_f64(input_arg1)
@@ -1719,9 +1719,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_1a08f820bca338b0).
 
-- [`number\float\i64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12429)
+- [`number\float\i64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13702)
 
-  **Call shape [`i64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12429):**
+  **Call shape [`i64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13702):**
 
   ```lm2
   number\float\softfloat\i64_to_extF80(input_arg1)
@@ -1733,9 +1733,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_f78e2183c87fc9ea).
 
-- [`number\float\i64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13379)
+- [`number\float\i64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14392)
 
-  **Call shape [`i64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13379):**
+  **Call shape [`i64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14392):**
 
   ```lm2
   number\float\softfloat\i64_to_extF80M(input_arg1 input_arg2)
@@ -1747,9 +1747,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_5863428645b2266f).
 
-- [`number\float\i64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12438)
+- [`number\float\i64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13711)
 
-  **Call shape [`i64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12438):**
+  **Call shape [`i64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13711):**
 
   ```lm2
   number\float\softfloat\i64_to_f128(input_arg1)
@@ -1761,9 +1761,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_7c4d4013721787be).
 
-- [`number\float\i64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13390)
+- [`number\float\i64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14403)
 
-  **Call shape [`i64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13390):**
+  **Call shape [`i64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14403):**
 
   ```lm2
   number\float\softfloat\i64_to_f128M(input_arg1 input_arg2)
@@ -1775,9 +1775,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_42151f4d9d1e3575).
 
-- [`number\float\i64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12447)
+- [`number\float\i64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13720)
 
-  **Call shape [`i64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12447):**
+  **Call shape [`i64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13720):**
 
   ```lm2
   number\float\softfloat\i64_to_f16(input_arg1)
@@ -1789,9 +1789,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_032dcfbe10dfe46c).
 
-- [`number\float\i64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12456)
+- [`number\float\i64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13729)
 
-  **Call shape [`i64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12456):**
+  **Call shape [`i64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13729):**
 
   ```lm2
   number\float\softfloat\i64_to_f32(input_arg1)
@@ -1803,9 +1803,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_081060c4cf847de7).
 
-- [`number\float\i64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12465)
+- [`number\float\i64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13738)
 
-  **Call shape [`i64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12465):**
+  **Call shape [`i64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13738):**
 
   ```lm2
   number\float\softfloat\i64_to_f64(input_arg1)
@@ -1817,9 +1817,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_1a54e23e7563eaa6).
 
-- [`number\float\ui32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12631)
+- [`number\float\ui32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L14980)
 
-  **Call shape [`ui32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12631):**
+  **Call shape [`ui32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L14980):**
 
   ```lm2
   number\float\softfloat\ui32_to_extF80(input_arg1)
@@ -1831,9 +1831,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_722ab3432edc31dc).
 
-- [`number\float\ui32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13768)
+- [`number\float\ui32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14781)
 
-  **Call shape [`ui32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13768):**
+  **Call shape [`ui32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14781):**
 
   ```lm2
   number\float\softfloat\ui32_to_extF80M(input_arg1 input_arg2)
@@ -1845,9 +1845,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_282ff5ae017532f1).
 
-- [`number\float\ui32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12640)
+- [`number\float\ui32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L14989)
 
-  **Call shape [`ui32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12640):**
+  **Call shape [`ui32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L14989):**
 
   ```lm2
   number\float\softfloat\ui32_to_f128(input_arg1)
@@ -1859,9 +1859,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_b2a4324e0d66d0a3).
 
-- [`number\float\ui32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13779)
+- [`number\float\ui32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14792)
 
-  **Call shape [`ui32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13779):**
+  **Call shape [`ui32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14792):**
 
   ```lm2
   number\float\softfloat\ui32_to_f128M(input_arg1 input_arg2)
@@ -1873,9 +1873,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_ee11b7af19d433fd).
 
-- [`number\float\ui32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12649)
+- [`number\float\ui32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L14998)
 
-  **Call shape [`ui32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12649):**
+  **Call shape [`ui32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L14998):**
 
   ```lm2
   number\float\softfloat\ui32_to_f16(input_arg1)
@@ -1887,9 +1887,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_8bfbdb6e8f845964).
 
-- [`number\float\ui32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12658)
+- [`number\float\ui32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L15007)
 
-  **Call shape [`ui32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12658):**
+  **Call shape [`ui32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L15007):**
 
   ```lm2
   number\float\softfloat\ui32_to_f32(input_arg1)
@@ -1901,9 +1901,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_99742a7a9cfc8820).
 
-- [`number\float\ui32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12667)
+- [`number\float\ui32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L15016)
 
-  **Call shape [`ui32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12667):**
+  **Call shape [`ui32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L15016):**
 
   ```lm2
   number\float\softfloat\ui32_to_f64(input_arg1)
@@ -1915,9 +1915,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_52f05f046b9e3296).
 
-- [`number\float\ui64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12677)
+- [`number\float\ui64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L15026)
 
-  **Call shape [`ui64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12677):**
+  **Call shape [`ui64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L15026):**
 
   ```lm2
   number\float\softfloat\ui64_to_extF80(input_arg1)
@@ -1929,9 +1929,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_e8bdc436e2c60340).
 
-- [`number\float\ui64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13790)
+- [`number\float\ui64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14803)
 
-  **Call shape [`ui64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13790):**
+  **Call shape [`ui64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14803):**
 
   ```lm2
   number\float\softfloat\ui64_to_extF80M(input_arg1 input_arg2)
@@ -1943,9 +1943,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_2f3df2b04b59a405).
 
-- [`number\float\ui64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12686)
+- [`number\float\ui64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L15035)
 
-  **Call shape [`ui64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12686):**
+  **Call shape [`ui64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L15035):**
 
   ```lm2
   number\float\softfloat\ui64_to_f128(input_arg1)
@@ -1957,9 +1957,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_e31075d1ac295b39).
 
-- [`number\float\ui64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13801)
+- [`number\float\ui64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14814)
 
-  **Call shape [`ui64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13801):**
+  **Call shape [`ui64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14814):**
 
   ```lm2
   number\float\softfloat\ui64_to_f128M(input_arg1 input_arg2)
@@ -1971,9 +1971,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_b5e816686d88197b).
 
-- [`number\float\ui64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12695)
+- [`number\float\ui64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L15044)
 
-  **Call shape [`ui64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12695):**
+  **Call shape [`ui64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L15044):**
 
   ```lm2
   number\float\softfloat\ui64_to_f16(input_arg1)
@@ -1985,9 +1985,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_2eae39082113d72b).
 
-- [`number\float\ui64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12704)
+- [`number\float\ui64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L15053)
 
-  **Call shape [`ui64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12704):**
+  **Call shape [`ui64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L15053):**
 
   ```lm2
   number\float\softfloat\ui64_to_f32(input_arg1)
@@ -1999,9 +1999,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_06912acde5b8bfcf).
 
-- [`number\float\ui64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12713)
+- [`number\float\ui64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L15062)
 
-  **Call shape [`ui64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12713):**
+  **Call shape [`ui64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L15062):**
 
   ```lm2
   number\float\softfloat\ui64_to_f64(input_arg1)
@@ -2022,9 +2022,9 @@ Test execution status: `NOT_RUN`.
 
 **Arguments:** `arg1`, `arg2` — Numbers being compared; `isSignalingNaN` takes only `arg1`. `M` forms receive operands by address.
 
-- [`number\float\extF80M_eq`](../../docs/core_catalog/bindings/number.lm2#L12477)
+- [`number\float\extF80M_eq`](../../docs/core_catalog/bindings/number.lm2#L14826)
 
-  **Call shape [`extF80M_eq`](../../docs/core_catalog/bindings/number.lm2#L12477):**
+  **Call shape [`extF80M_eq`](../../docs/core_catalog/bindings/number.lm2#L14826):**
 
   ```lm2
   number\float\softfloat\extF80M_eq(input_arg1 input_arg2)
@@ -2036,9 +2036,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_9c10f0333a91d9a1).
 
-- [`number\float\extF80M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12483)
+- [`number\float\extF80M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L14832)
 
-  **Call shape [`extF80M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12483):**
+  **Call shape [`extF80M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L14832):**
 
   ```lm2
   number\float\softfloat\extF80M_eq_signaling(input_arg1 input_arg2)
@@ -2050,9 +2050,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_e22a675c48404dea).
 
-- [`number\float\extF80M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12516)
+- [`number\float\extF80M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L14892)
 
-  **Call shape [`extF80M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12516):**
+  **Call shape [`extF80M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L14892):**
 
   ```lm2
   number\float\softfloat\extF80M_isSignalingNaN(input_arg1)
@@ -2064,9 +2064,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_53f0887eb8142be3).
 
-- [`number\float\extF80M_le`](../../docs/core_catalog/bindings/number.lm2#L12489)
+- [`number\float\extF80M_le`](../../docs/core_catalog/bindings/number.lm2#L14838)
 
-  **Call shape [`extF80M_le`](../../docs/core_catalog/bindings/number.lm2#L12489):**
+  **Call shape [`extF80M_le`](../../docs/core_catalog/bindings/number.lm2#L14838):**
 
   ```lm2
   number\float\softfloat\extF80M_le(input_arg1 input_arg2)
@@ -2078,9 +2078,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_4cb8d3c3b0a5f3cd).
 
-- [`number\float\extF80M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12495)
+- [`number\float\extF80M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L14844)
 
-  **Call shape [`extF80M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12495):**
+  **Call shape [`extF80M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L14844):**
 
   ```lm2
   number\float\softfloat\extF80M_le_quiet(input_arg1 input_arg2)
@@ -2092,9 +2092,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_ca16ee433bf305b2).
 
-- [`number\float\extF80M_lt`](../../docs/core_catalog/bindings/number.lm2#L12501)
+- [`number\float\extF80M_lt`](../../docs/core_catalog/bindings/number.lm2#L14850)
 
-  **Call shape [`extF80M_lt`](../../docs/core_catalog/bindings/number.lm2#L12501):**
+  **Call shape [`extF80M_lt`](../../docs/core_catalog/bindings/number.lm2#L14850):**
 
   ```lm2
   number\float\softfloat\extF80M_lt(input_arg1 input_arg2)
@@ -2106,9 +2106,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_a69c627293310b0b).
 
-- [`number\float\extF80M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12507)
+- [`number\float\extF80M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L14856)
 
-  **Call shape [`extF80M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12507):**
+  **Call shape [`extF80M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L14856):**
 
   ```lm2
   number\float\softfloat\extF80M_lt_quiet(input_arg1 input_arg2)
@@ -2120,9 +2120,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_1e24a37a703d0176).
 
-- [`number\float\extF80_eq`](../../docs/core_catalog/bindings/number.lm2#L11722)
+- [`number\float\extF80_eq`](../../docs/core_catalog/bindings/number.lm2#L12955)
 
-  **Call shape [`extF80_eq`](../../docs/core_catalog/bindings/number.lm2#L11722):**
+  **Call shape [`extF80_eq`](../../docs/core_catalog/bindings/number.lm2#L12955):**
 
   ```lm2
   number\float\softfloat\extF80_eq(input_arg1 input_arg2)
@@ -2134,9 +2134,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_4927f978f652b68d).
 
-- [`number\float\extF80_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L11728)
+- [`number\float\extF80_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12961)
 
-  **Call shape [`extF80_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L11728):**
+  **Call shape [`extF80_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12961):**
 
   ```lm2
   number\float\softfloat\extF80_eq_signaling(input_arg1 input_arg2)
@@ -2148,9 +2148,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_f2c93a4c8c3dc3b9).
 
-- [`number\float\extF80_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L11761)
+- [`number\float\extF80_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13030)
 
-  **Call shape [`extF80_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L11761):**
+  **Call shape [`extF80_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13030):**
 
   ```lm2
   number\float\softfloat\extF80_isSignalingNaN(input_arg1)
@@ -2162,9 +2162,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_e7f3d13c0dab62a7).
 
-- [`number\float\extF80_le`](../../docs/core_catalog/bindings/number.lm2#L11734)
+- [`number\float\extF80_le`](../../docs/core_catalog/bindings/number.lm2#L12967)
 
-  **Call shape [`extF80_le`](../../docs/core_catalog/bindings/number.lm2#L11734):**
+  **Call shape [`extF80_le`](../../docs/core_catalog/bindings/number.lm2#L12967):**
 
   ```lm2
   number\float\softfloat\extF80_le(input_arg1 input_arg2)
@@ -2176,9 +2176,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_2fb942029a90981d).
 
-- [`number\float\extF80_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L11740)
+- [`number\float\extF80_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12973)
 
-  **Call shape [`extF80_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L11740):**
+  **Call shape [`extF80_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12973):**
 
   ```lm2
   number\float\softfloat\extF80_le_quiet(input_arg1 input_arg2)
@@ -2190,9 +2190,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_1bf2f94eeb71d1c3).
 
-- [`number\float\extF80_lt`](../../docs/core_catalog/bindings/number.lm2#L11746)
+- [`number\float\extF80_lt`](../../docs/core_catalog/bindings/number.lm2#L12979)
 
-  **Call shape [`extF80_lt`](../../docs/core_catalog/bindings/number.lm2#L11746):**
+  **Call shape [`extF80_lt`](../../docs/core_catalog/bindings/number.lm2#L12979):**
 
   ```lm2
   number\float\softfloat\extF80_lt(input_arg1 input_arg2)
@@ -2204,9 +2204,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_d67e2002221dfbe5).
 
-- [`number\float\extF80_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L11752)
+- [`number\float\extF80_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12985)
 
-  **Call shape [`extF80_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L11752):**
+  **Call shape [`extF80_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12985):**
 
   ```lm2
   number\float\softfloat\extF80_lt_quiet(input_arg1 input_arg2)
@@ -2223,9 +2223,9 @@ Test execution status: `NOT_RUN`.
 
 **Arguments:** `arg1`, `arg2` — Numbers being compared; `isSignalingNaN` takes only `arg1`. `M` forms receive operands by address.
 
-- [`number\float\f128M_eq`](../../docs/core_catalog/bindings/number.lm2#L12555)
+- [`number\float\f128M_eq`](../../docs/core_catalog/bindings/number.lm2#L14904)
 
-  **Call shape [`f128M_eq`](../../docs/core_catalog/bindings/number.lm2#L12555):**
+  **Call shape [`f128M_eq`](../../docs/core_catalog/bindings/number.lm2#L14904):**
 
   ```lm2
   number\float\softfloat\f128M_eq(input_arg1 input_arg2)
@@ -2237,9 +2237,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_367e49654803618c).
 
-- [`number\float\f128M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12561)
+- [`number\float\f128M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L14910)
 
-  **Call shape [`f128M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12561):**
+  **Call shape [`f128M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L14910):**
 
   ```lm2
   number\float\softfloat\f128M_eq_signaling(input_arg1 input_arg2)
@@ -2251,9 +2251,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_9ffe5a187fec92f8).
 
-- [`number\float\f128M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12594)
+- [`number\float\f128M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L14970)
 
-  **Call shape [`f128M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12594):**
+  **Call shape [`f128M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L14970):**
 
   ```lm2
   number\float\softfloat\f128M_isSignalingNaN(input_arg1)
@@ -2265,9 +2265,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_5e30659d2e11738f).
 
-- [`number\float\f128M_le`](../../docs/core_catalog/bindings/number.lm2#L12567)
+- [`number\float\f128M_le`](../../docs/core_catalog/bindings/number.lm2#L14916)
 
-  **Call shape [`f128M_le`](../../docs/core_catalog/bindings/number.lm2#L12567):**
+  **Call shape [`f128M_le`](../../docs/core_catalog/bindings/number.lm2#L14916):**
 
   ```lm2
   number\float\softfloat\f128M_le(input_arg1 input_arg2)
@@ -2279,9 +2279,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_16e05efc015b3bbf).
 
-- [`number\float\f128M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12573)
+- [`number\float\f128M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L14922)
 
-  **Call shape [`f128M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12573):**
+  **Call shape [`f128M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L14922):**
 
   ```lm2
   number\float\softfloat\f128M_le_quiet(input_arg1 input_arg2)
@@ -2293,9 +2293,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_78b28f0b8494876f).
 
-- [`number\float\f128M_lt`](../../docs/core_catalog/bindings/number.lm2#L12579)
+- [`number\float\f128M_lt`](../../docs/core_catalog/bindings/number.lm2#L14928)
 
-  **Call shape [`f128M_lt`](../../docs/core_catalog/bindings/number.lm2#L12579):**
+  **Call shape [`f128M_lt`](../../docs/core_catalog/bindings/number.lm2#L14928):**
 
   ```lm2
   number\float\softfloat\f128M_lt(input_arg1 input_arg2)
@@ -2307,9 +2307,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_75a53630764a7267).
 
-- [`number\float\f128M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12585)
+- [`number\float\f128M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L14934)
 
-  **Call shape [`f128M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12585):**
+  **Call shape [`f128M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L14934):**
 
   ```lm2
   number\float\softfloat\f128M_lt_quiet(input_arg1 input_arg2)
@@ -2321,9 +2321,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_1165404494c28f93).
 
-- [`number\float\f128_eq`](../../docs/core_catalog/bindings/number.lm2#L11866)
+- [`number\float\f128_eq`](../../docs/core_catalog/bindings/number.lm2#L13109)
 
-  **Call shape [`f128_eq`](../../docs/core_catalog/bindings/number.lm2#L11866):**
+  **Call shape [`f128_eq`](../../docs/core_catalog/bindings/number.lm2#L13109):**
 
   ```lm2
   number\float\softfloat\f128_eq(input_arg1 input_arg2)
@@ -2335,9 +2335,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_21bab0c7a628db79).
 
-- [`number\float\f128_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L11872)
+- [`number\float\f128_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13115)
 
-  **Call shape [`f128_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L11872):**
+  **Call shape [`f128_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13115):**
 
   ```lm2
   number\float\softfloat\f128_eq_signaling(input_arg1 input_arg2)
@@ -2349,9 +2349,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_a4eae39389ab0bdc).
 
-- [`number\float\f128_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L11905)
+- [`number\float\f128_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13184)
 
-  **Call shape [`f128_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L11905):**
+  **Call shape [`f128_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13184):**
 
   ```lm2
   number\float\softfloat\f128_isSignalingNaN(input_arg1)
@@ -2363,9 +2363,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_28cd63699e3b2710).
 
-- [`number\float\f128_le`](../../docs/core_catalog/bindings/number.lm2#L11878)
+- [`number\float\f128_le`](../../docs/core_catalog/bindings/number.lm2#L13121)
 
-  **Call shape [`f128_le`](../../docs/core_catalog/bindings/number.lm2#L11878):**
+  **Call shape [`f128_le`](../../docs/core_catalog/bindings/number.lm2#L13121):**
 
   ```lm2
   number\float\softfloat\f128_le(input_arg1 input_arg2)
@@ -2377,9 +2377,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_e03647c6046b8b6b).
 
-- [`number\float\f128_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L11884)
+- [`number\float\f128_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13127)
 
-  **Call shape [`f128_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L11884):**
+  **Call shape [`f128_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13127):**
 
   ```lm2
   number\float\softfloat\f128_le_quiet(input_arg1 input_arg2)
@@ -2391,9 +2391,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_c034cf49c61de0ba).
 
-- [`number\float\f128_lt`](../../docs/core_catalog/bindings/number.lm2#L11890)
+- [`number\float\f128_lt`](../../docs/core_catalog/bindings/number.lm2#L13133)
 
-  **Call shape [`f128_lt`](../../docs/core_catalog/bindings/number.lm2#L11890):**
+  **Call shape [`f128_lt`](../../docs/core_catalog/bindings/number.lm2#L13133):**
 
   ```lm2
   number\float\softfloat\f128_lt(input_arg1 input_arg2)
@@ -2405,9 +2405,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_f4a88891c2ff3da4).
 
-- [`number\float\f128_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L11896)
+- [`number\float\f128_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13139)
 
-  **Call shape [`f128_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L11896):**
+  **Call shape [`f128_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13139):**
 
   ```lm2
   number\float\softfloat\f128_lt_quiet(input_arg1 input_arg2)
@@ -2424,9 +2424,9 @@ Test execution status: `NOT_RUN`.
 
 **Arguments:** `arg1`, `arg2` — Numbers being compared; `isSignalingNaN` takes only `arg1`. `M` forms receive operands by address.
 
-- [`number\float\f16_eq`](../../docs/core_catalog/bindings/number.lm2#L12010)
+- [`number\float\f16_eq`](../../docs/core_catalog/bindings/number.lm2#L13263)
 
-  **Call shape [`f16_eq`](../../docs/core_catalog/bindings/number.lm2#L12010):**
+  **Call shape [`f16_eq`](../../docs/core_catalog/bindings/number.lm2#L13263):**
 
   ```lm2
   number\float\softfloat\f16_eq(input_arg1 input_arg2)
@@ -2438,9 +2438,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_1e5ece3dd9a6085b).
 
-- [`number\float\f16_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12016)
+- [`number\float\f16_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13269)
 
-  **Call shape [`f16_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12016):**
+  **Call shape [`f16_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13269):**
 
   ```lm2
   number\float\softfloat\f16_eq_signaling(input_arg1 input_arg2)
@@ -2452,9 +2452,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_2cedf6ac2fef4200).
 
-- [`number\float\f16_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12049)
+- [`number\float\f16_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13338)
 
-  **Call shape [`f16_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12049):**
+  **Call shape [`f16_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13338):**
 
   ```lm2
   number\float\softfloat\f16_isSignalingNaN(input_arg1)
@@ -2466,9 +2466,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_eeb4e8e65c25d83e).
 
-- [`number\float\f16_le`](../../docs/core_catalog/bindings/number.lm2#L12022)
+- [`number\float\f16_le`](../../docs/core_catalog/bindings/number.lm2#L13275)
 
-  **Call shape [`f16_le`](../../docs/core_catalog/bindings/number.lm2#L12022):**
+  **Call shape [`f16_le`](../../docs/core_catalog/bindings/number.lm2#L13275):**
 
   ```lm2
   number\float\softfloat\f16_le(input_arg1 input_arg2)
@@ -2480,9 +2480,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_53f4e66b4d14c5ec).
 
-- [`number\float\f16_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12028)
+- [`number\float\f16_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13281)
 
-  **Call shape [`f16_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12028):**
+  **Call shape [`f16_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13281):**
 
   ```lm2
   number\float\softfloat\f16_le_quiet(input_arg1 input_arg2)
@@ -2494,9 +2494,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_c38367ae37aafbb7).
 
-- [`number\float\f16_lt`](../../docs/core_catalog/bindings/number.lm2#L12034)
+- [`number\float\f16_lt`](../../docs/core_catalog/bindings/number.lm2#L13287)
 
-  **Call shape [`f16_lt`](../../docs/core_catalog/bindings/number.lm2#L12034):**
+  **Call shape [`f16_lt`](../../docs/core_catalog/bindings/number.lm2#L13287):**
 
   ```lm2
   number\float\softfloat\f16_lt(input_arg1 input_arg2)
@@ -2508,9 +2508,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_b33be2445b6e9bdc).
 
-- [`number\float\f16_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12040)
+- [`number\float\f16_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13293)
 
-  **Call shape [`f16_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12040):**
+  **Call shape [`f16_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13293):**
 
   ```lm2
   number\float\softfloat\f16_lt_quiet(input_arg1 input_arg2)
@@ -2527,9 +2527,9 @@ Test execution status: `NOT_RUN`.
 
 **Arguments:** `arg1`, `arg2` — Numbers being compared; `isSignalingNaN` takes only `arg1`. `M` forms receive operands by address.
 
-- [`number\float\f32_eq`](../../docs/core_catalog/bindings/number.lm2#L12154)
+- [`number\float\f32_eq`](../../docs/core_catalog/bindings/number.lm2#L13417)
 
-  **Call shape [`f32_eq`](../../docs/core_catalog/bindings/number.lm2#L12154):**
+  **Call shape [`f32_eq`](../../docs/core_catalog/bindings/number.lm2#L13417):**
 
   ```lm2
   number\float\softfloat\f32_eq(input_arg1 input_arg2)
@@ -2541,9 +2541,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_fd52152f1afd7d6e).
 
-- [`number\float\f32_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12160)
+- [`number\float\f32_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13423)
 
-  **Call shape [`f32_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12160):**
+  **Call shape [`f32_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13423):**
 
   ```lm2
   number\float\softfloat\f32_eq_signaling(input_arg1 input_arg2)
@@ -2555,9 +2555,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_0de97c8e36c23621).
 
-- [`number\float\f32_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12193)
+- [`number\float\f32_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13492)
 
-  **Call shape [`f32_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12193):**
+  **Call shape [`f32_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13492):**
 
   ```lm2
   number\float\softfloat\f32_isSignalingNaN(input_arg1)
@@ -2569,9 +2569,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_85f75ff6579b686d).
 
-- [`number\float\f32_le`](../../docs/core_catalog/bindings/number.lm2#L12166)
+- [`number\float\f32_le`](../../docs/core_catalog/bindings/number.lm2#L13429)
 
-  **Call shape [`f32_le`](../../docs/core_catalog/bindings/number.lm2#L12166):**
+  **Call shape [`f32_le`](../../docs/core_catalog/bindings/number.lm2#L13429):**
 
   ```lm2
   number\float\softfloat\f32_le(input_arg1 input_arg2)
@@ -2583,9 +2583,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_7f0c90ad9c95c5e7).
 
-- [`number\float\f32_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12172)
+- [`number\float\f32_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13435)
 
-  **Call shape [`f32_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12172):**
+  **Call shape [`f32_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13435):**
 
   ```lm2
   number\float\softfloat\f32_le_quiet(input_arg1 input_arg2)
@@ -2597,9 +2597,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_b381e09c412785d5).
 
-- [`number\float\f32_lt`](../../docs/core_catalog/bindings/number.lm2#L12178)
+- [`number\float\f32_lt`](../../docs/core_catalog/bindings/number.lm2#L13441)
 
-  **Call shape [`f32_lt`](../../docs/core_catalog/bindings/number.lm2#L12178):**
+  **Call shape [`f32_lt`](../../docs/core_catalog/bindings/number.lm2#L13441):**
 
   ```lm2
   number\float\softfloat\f32_lt(input_arg1 input_arg2)
@@ -2611,9 +2611,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_514e1c00bc14146b).
 
-- [`number\float\f32_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12184)
+- [`number\float\f32_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13447)
 
-  **Call shape [`f32_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12184):**
+  **Call shape [`f32_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13447):**
 
   ```lm2
   number\float\softfloat\f32_lt_quiet(input_arg1 input_arg2)
@@ -2635,9 +2635,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.float32_t: arg1
-        c.float32_t: arg2
-        return: c.bool
+        number\float\softfloat\float32_t: arg1
+        number\float\softfloat\float32_t: arg2
+        return: native_bool
         run:
             return: number\float\f32_eq(arg1 arg2)
 ```
@@ -2655,7 +2655,7 @@ Conditions of this example:
 
 The check expects the native result: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lm2#L50) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lm2#L64)
+[LMX example](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lm2#L65)
 
 Test execution status: `NOT_RUN`.
 
@@ -2664,9 +2664,9 @@ Test execution status: `NOT_RUN`.
 
 **Arguments:** `arg1`, `arg2` — Numbers being compared; `isSignalingNaN` takes only `arg1`. `M` forms receive operands by address.
 
-- [`number\float\f64_eq`](../../docs/core_catalog/bindings/number.lm2#L12298)
+- [`number\float\f64_eq`](../../docs/core_catalog/bindings/number.lm2#L13571)
 
-  **Call shape [`f64_eq`](../../docs/core_catalog/bindings/number.lm2#L12298):**
+  **Call shape [`f64_eq`](../../docs/core_catalog/bindings/number.lm2#L13571):**
 
   ```lm2
   number\float\softfloat\f64_eq(input_arg1 input_arg2)
@@ -2678,9 +2678,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_313bcb4f4ad97903).
 
-- [`number\float\f64_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12304)
+- [`number\float\f64_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13577)
 
-  **Call shape [`f64_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12304):**
+  **Call shape [`f64_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13577):**
 
   ```lm2
   number\float\softfloat\f64_eq_signaling(input_arg1 input_arg2)
@@ -2692,9 +2692,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_74b0c44f609a993c).
 
-- [`number\float\f64_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12337)
+- [`number\float\f64_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13646)
 
-  **Call shape [`f64_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12337):**
+  **Call shape [`f64_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13646):**
 
   ```lm2
   number\float\softfloat\f64_isSignalingNaN(input_arg1)
@@ -2706,9 +2706,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_4e35b65da2f7a2ec).
 
-- [`number\float\f64_le`](../../docs/core_catalog/bindings/number.lm2#L12310)
+- [`number\float\f64_le`](../../docs/core_catalog/bindings/number.lm2#L13583)
 
-  **Call shape [`f64_le`](../../docs/core_catalog/bindings/number.lm2#L12310):**
+  **Call shape [`f64_le`](../../docs/core_catalog/bindings/number.lm2#L13583):**
 
   ```lm2
   number\float\softfloat\f64_le(input_arg1 input_arg2)
@@ -2720,9 +2720,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_f724c59f96d68642).
 
-- [`number\float\f64_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12316)
+- [`number\float\f64_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13589)
 
-  **Call shape [`f64_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12316):**
+  **Call shape [`f64_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13589):**
 
   ```lm2
   number\float\softfloat\f64_le_quiet(input_arg1 input_arg2)
@@ -2734,9 +2734,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_7989ee3a62904c78).
 
-- [`number\float\f64_lt`](../../docs/core_catalog/bindings/number.lm2#L12322)
+- [`number\float\f64_lt`](../../docs/core_catalog/bindings/number.lm2#L13595)
 
-  **Call shape [`f64_lt`](../../docs/core_catalog/bindings/number.lm2#L12322):**
+  **Call shape [`f64_lt`](../../docs/core_catalog/bindings/number.lm2#L13595):**
 
   ```lm2
   number\float\softfloat\f64_lt(input_arg1 input_arg2)
@@ -2748,9 +2748,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_3fa1483a4dbf58de).
 
-- [`number\float\f64_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12328)
+- [`number\float\f64_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13601)
 
-  **Call shape [`f64_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12328):**
+  **Call shape [`f64_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13601):**
 
   ```lm2
   number\float\softfloat\f64_lt_quiet(input_arg1 input_arg2)
@@ -2776,9 +2776,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 | `arg1`, `arg2` | First and second operands. `M` forms receive representation addresses. |
 | `arg3` | In ordinary `mulAdd`, `arg3` is the third addend. In `M_add/sub/mul/div/rem`, `arg3` is output; in `M_mulAdd`, the third value is `arg3` and output is `arg4`. |
 
-- [`number\float\extF80M_add`](../../docs/core_catalog/bindings/number.lm2#L13516)
+- [`number\float\extF80M_add`](../../docs/core_catalog/bindings/number.lm2#L14461)
 
-  **Call shape [`extF80M_add`](../../docs/core_catalog/bindings/number.lm2#L13516):**
+  **Call shape [`extF80M_add`](../../docs/core_catalog/bindings/number.lm2#L14461):**
 
   ```lm2
   number\float\softfloat\extF80M_add(input_arg1 input_arg2 input_arg3)
@@ -2790,9 +2790,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_94277bf8aba65950).
 
-- [`number\float\extF80M_div`](../../docs/core_catalog/bindings/number.lm2#L13523)
+- [`number\float\extF80M_div`](../../docs/core_catalog/bindings/number.lm2#L14468)
 
-  **Call shape [`extF80M_div`](../../docs/core_catalog/bindings/number.lm2#L13523):**
+  **Call shape [`extF80M_div`](../../docs/core_catalog/bindings/number.lm2#L14468):**
 
   ```lm2
   number\float\softfloat\extF80M_div(input_arg1 input_arg2 input_arg3)
@@ -2804,9 +2804,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_db92bdb30b64849a).
 
-- [`number\float\extF80M_mul`](../../docs/core_catalog/bindings/number.lm2#L13530)
+- [`number\float\extF80M_mul`](../../docs/core_catalog/bindings/number.lm2#L14475)
 
-  **Call shape [`extF80M_mul`](../../docs/core_catalog/bindings/number.lm2#L13530):**
+  **Call shape [`extF80M_mul`](../../docs/core_catalog/bindings/number.lm2#L14475):**
 
   ```lm2
   number\float\softfloat\extF80M_mul(input_arg1 input_arg2 input_arg3)
@@ -2818,9 +2818,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_56152a505740c0f5).
 
-- [`number\float\extF80M_rem`](../../docs/core_catalog/bindings/number.lm2#L13537)
+- [`number\float\extF80M_rem`](../../docs/core_catalog/bindings/number.lm2#L14482)
 
-  **Call shape [`extF80M_rem`](../../docs/core_catalog/bindings/number.lm2#L13537):**
+  **Call shape [`extF80M_rem`](../../docs/core_catalog/bindings/number.lm2#L14482):**
 
   ```lm2
   number\float\softfloat\extF80M_rem(input_arg1 input_arg2 input_arg3)
@@ -2832,9 +2832,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_60d73e88105d0653).
 
-- [`number\float\extF80M_sub`](../../docs/core_catalog/bindings/number.lm2#L13544)
+- [`number\float\extF80M_sub`](../../docs/core_catalog/bindings/number.lm2#L14489)
 
-  **Call shape [`extF80M_sub`](../../docs/core_catalog/bindings/number.lm2#L13544):**
+  **Call shape [`extF80M_sub`](../../docs/core_catalog/bindings/number.lm2#L14489):**
 
   ```lm2
   number\float\softfloat\extF80M_sub(input_arg1 input_arg2 input_arg3)
@@ -2846,9 +2846,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_f4e8658ddc100e61).
 
-- [`number\float\extF80_add`](../../docs/core_catalog/bindings/number.lm2#L11687)
+- [`number\float\extF80_add`](../../docs/core_catalog/bindings/number.lm2#L12920)
 
-  **Call shape [`extF80_add`](../../docs/core_catalog/bindings/number.lm2#L11687):**
+  **Call shape [`extF80_add`](../../docs/core_catalog/bindings/number.lm2#L12920):**
 
   ```lm2
   number\float\softfloat\extF80_add(input_arg1 input_arg2)
@@ -2860,9 +2860,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_2c57de8a60a96b38).
 
-- [`number\float\extF80_div`](../../docs/core_catalog/bindings/number.lm2#L11693)
+- [`number\float\extF80_div`](../../docs/core_catalog/bindings/number.lm2#L12926)
 
-  **Call shape [`extF80_div`](../../docs/core_catalog/bindings/number.lm2#L11693):**
+  **Call shape [`extF80_div`](../../docs/core_catalog/bindings/number.lm2#L12926):**
 
   ```lm2
   number\float\softfloat\extF80_div(input_arg1 input_arg2)
@@ -2874,9 +2874,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_02c7fee9df80acbe).
 
-- [`number\float\extF80_mul`](../../docs/core_catalog/bindings/number.lm2#L11699)
+- [`number\float\extF80_mul`](../../docs/core_catalog/bindings/number.lm2#L12932)
 
-  **Call shape [`extF80_mul`](../../docs/core_catalog/bindings/number.lm2#L11699):**
+  **Call shape [`extF80_mul`](../../docs/core_catalog/bindings/number.lm2#L12932):**
 
   ```lm2
   number\float\softfloat\extF80_mul(input_arg1 input_arg2)
@@ -2888,9 +2888,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_bbdda61bdb64d6aa).
 
-- [`number\float\extF80_rem`](../../docs/core_catalog/bindings/number.lm2#L11705)
+- [`number\float\extF80_rem`](../../docs/core_catalog/bindings/number.lm2#L12938)
 
-  **Call shape [`extF80_rem`](../../docs/core_catalog/bindings/number.lm2#L11705):**
+  **Call shape [`extF80_rem`](../../docs/core_catalog/bindings/number.lm2#L12938):**
 
   ```lm2
   number\float\softfloat\extF80_rem(input_arg1 input_arg2)
@@ -2902,9 +2902,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_32b5b9b54c923e1c).
 
-- [`number\float\extF80_sub`](../../docs/core_catalog/bindings/number.lm2#L11711)
+- [`number\float\extF80_sub`](../../docs/core_catalog/bindings/number.lm2#L12944)
 
-  **Call shape [`extF80_sub`](../../docs/core_catalog/bindings/number.lm2#L11711):**
+  **Call shape [`extF80_sub`](../../docs/core_catalog/bindings/number.lm2#L12944):**
 
   ```lm2
   number\float\softfloat\extF80_sub(input_arg1 input_arg2)
@@ -2924,9 +2924,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 | `arg1`, `arg2` | First and second operands. `M` forms receive representation addresses. |
 | `arg3`, `arg4` | In ordinary `mulAdd`, `arg3` is the third addend. In `M_add/sub/mul/div/rem`, `arg3` is output; in `M_mulAdd`, the third value is `arg3` and output is `arg4`. |
 
-- [`number\float\f128M_add`](../../docs/core_catalog/bindings/number.lm2#L13654)
+- [`number\float\f128M_add`](../../docs/core_catalog/bindings/number.lm2#L14652)
 
-  **Call shape [`f128M_add`](../../docs/core_catalog/bindings/number.lm2#L13654):**
+  **Call shape [`f128M_add`](../../docs/core_catalog/bindings/number.lm2#L14652):**
 
   ```lm2
   number\float\softfloat\f128M_add(input_arg1 input_arg2 input_arg3)
@@ -2938,9 +2938,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_4a5d22ceae5fac7e).
 
-- [`number\float\f128M_div`](../../docs/core_catalog/bindings/number.lm2#L13661)
+- [`number\float\f128M_div`](../../docs/core_catalog/bindings/number.lm2#L14659)
 
-  **Call shape [`f128M_div`](../../docs/core_catalog/bindings/number.lm2#L13661):**
+  **Call shape [`f128M_div`](../../docs/core_catalog/bindings/number.lm2#L14659):**
 
   ```lm2
   number\float\softfloat\f128M_div(input_arg1 input_arg2 input_arg3)
@@ -2952,9 +2952,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_27187426189e1c3d).
 
-- [`number\float\f128M_mul`](../../docs/core_catalog/bindings/number.lm2#L13668)
+- [`number\float\f128M_mul`](../../docs/core_catalog/bindings/number.lm2#L14666)
 
-  **Call shape [`f128M_mul`](../../docs/core_catalog/bindings/number.lm2#L13668):**
+  **Call shape [`f128M_mul`](../../docs/core_catalog/bindings/number.lm2#L14666):**
 
   ```lm2
   number\float\softfloat\f128M_mul(input_arg1 input_arg2 input_arg3)
@@ -2966,9 +2966,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_388180e5480360b7).
 
-- [`number\float\f128M_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13581)
+- [`number\float\f128M_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L14639)
 
-  **Call shape [`f128M_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13581):**
+  **Call shape [`f128M_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L14639):**
 
   ```lm2
   number\float\softfloat\f128M_mulAdd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2980,9 +2980,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_64d66187fe2ef2b8).
 
-- [`number\float\f128M_rem`](../../docs/core_catalog/bindings/number.lm2#L13675)
+- [`number\float\f128M_rem`](../../docs/core_catalog/bindings/number.lm2#L14673)
 
-  **Call shape [`f128M_rem`](../../docs/core_catalog/bindings/number.lm2#L13675):**
+  **Call shape [`f128M_rem`](../../docs/core_catalog/bindings/number.lm2#L14673):**
 
   ```lm2
   number\float\softfloat\f128M_rem(input_arg1 input_arg2 input_arg3)
@@ -2994,9 +2994,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_cd5109b49ce58b90).
 
-- [`number\float\f128M_sub`](../../docs/core_catalog/bindings/number.lm2#L13682)
+- [`number\float\f128M_sub`](../../docs/core_catalog/bindings/number.lm2#L14680)
 
-  **Call shape [`f128M_sub`](../../docs/core_catalog/bindings/number.lm2#L13682):**
+  **Call shape [`f128M_sub`](../../docs/core_catalog/bindings/number.lm2#L14680):**
 
   ```lm2
   number\float\softfloat\f128M_sub(input_arg1 input_arg2 input_arg3)
@@ -3008,9 +3008,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_2e028c130dffa245).
 
-- [`number\float\f128_add`](../../docs/core_catalog/bindings/number.lm2#L11818)
+- [`number\float\f128_add`](../../docs/core_catalog/bindings/number.lm2#L13061)
 
-  **Call shape [`f128_add`](../../docs/core_catalog/bindings/number.lm2#L11818):**
+  **Call shape [`f128_add`](../../docs/core_catalog/bindings/number.lm2#L13061):**
 
   ```lm2
   number\float\softfloat\f128_add(input_arg1 input_arg2)
@@ -3022,9 +3022,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_e70e656bfc1fd2cc).
 
-- [`number\float\f128_div`](../../docs/core_catalog/bindings/number.lm2#L11824)
+- [`number\float\f128_div`](../../docs/core_catalog/bindings/number.lm2#L13067)
 
-  **Call shape [`f128_div`](../../docs/core_catalog/bindings/number.lm2#L11824):**
+  **Call shape [`f128_div`](../../docs/core_catalog/bindings/number.lm2#L13067):**
 
   ```lm2
   number\float\softfloat\f128_div(input_arg1 input_arg2)
@@ -3036,9 +3036,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_1157ef3729ce03f4).
 
-- [`number\float\f128_mul`](../../docs/core_catalog/bindings/number.lm2#L11830)
+- [`number\float\f128_mul`](../../docs/core_catalog/bindings/number.lm2#L13073)
 
-  **Call shape [`f128_mul`](../../docs/core_catalog/bindings/number.lm2#L11830):**
+  **Call shape [`f128_mul`](../../docs/core_catalog/bindings/number.lm2#L13073):**
 
   ```lm2
   number\float\softfloat\f128_mul(input_arg1 input_arg2)
@@ -3050,9 +3050,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_bf405d39bea7a8d2).
 
-- [`number\float\f128_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L11855)
+- [`number\float\f128_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13098)
 
-  **Call shape [`f128_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L11855):**
+  **Call shape [`f128_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13098):**
 
   ```lm2
   number\float\softfloat\f128_mulAdd(input_arg1 input_arg2 input_arg3)
@@ -3064,9 +3064,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_73c59907436a802e).
 
-- [`number\float\f128_rem`](../../docs/core_catalog/bindings/number.lm2#L11836)
+- [`number\float\f128_rem`](../../docs/core_catalog/bindings/number.lm2#L13079)
 
-  **Call shape [`f128_rem`](../../docs/core_catalog/bindings/number.lm2#L11836):**
+  **Call shape [`f128_rem`](../../docs/core_catalog/bindings/number.lm2#L13079):**
 
   ```lm2
   number\float\softfloat\f128_rem(input_arg1 input_arg2)
@@ -3078,9 +3078,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_38b5224be755b261).
 
-- [`number\float\f128_sub`](../../docs/core_catalog/bindings/number.lm2#L11842)
+- [`number\float\f128_sub`](../../docs/core_catalog/bindings/number.lm2#L13085)
 
-  **Call shape [`f128_sub`](../../docs/core_catalog/bindings/number.lm2#L11842):**
+  **Call shape [`f128_sub`](../../docs/core_catalog/bindings/number.lm2#L13085):**
 
   ```lm2
   number\float\softfloat\f128_sub(input_arg1 input_arg2)
@@ -3100,9 +3100,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 | `arg1`, `arg2` | First and second operands. `M` forms receive representation addresses. |
 | `arg3` | In ordinary `mulAdd`, `arg3` is the third addend. In `M_add/sub/mul/div/rem`, `arg3` is output; in `M_mulAdd`, the third value is `arg3` and output is `arg4`. |
 
-- [`number\float\f16_add`](../../docs/core_catalog/bindings/number.lm2#L11962)
+- [`number\float\f16_add`](../../docs/core_catalog/bindings/number.lm2#L13215)
 
-  **Call shape [`f16_add`](../../docs/core_catalog/bindings/number.lm2#L11962):**
+  **Call shape [`f16_add`](../../docs/core_catalog/bindings/number.lm2#L13215):**
 
   ```lm2
   number\float\softfloat\f16_add(input_arg1 input_arg2)
@@ -3114,9 +3114,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_5480714c999883ca).
 
-- [`number\float\f16_div`](../../docs/core_catalog/bindings/number.lm2#L11968)
+- [`number\float\f16_div`](../../docs/core_catalog/bindings/number.lm2#L13221)
 
-  **Call shape [`f16_div`](../../docs/core_catalog/bindings/number.lm2#L11968):**
+  **Call shape [`f16_div`](../../docs/core_catalog/bindings/number.lm2#L13221):**
 
   ```lm2
   number\float\softfloat\f16_div(input_arg1 input_arg2)
@@ -3128,9 +3128,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_5d3c905956ae4dcc).
 
-- [`number\float\f16_mul`](../../docs/core_catalog/bindings/number.lm2#L11974)
+- [`number\float\f16_mul`](../../docs/core_catalog/bindings/number.lm2#L13227)
 
-  **Call shape [`f16_mul`](../../docs/core_catalog/bindings/number.lm2#L11974):**
+  **Call shape [`f16_mul`](../../docs/core_catalog/bindings/number.lm2#L13227):**
 
   ```lm2
   number\float\softfloat\f16_mul(input_arg1 input_arg2)
@@ -3142,9 +3142,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_840d3e110aae4c0b).
 
-- [`number\float\f16_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L11999)
+- [`number\float\f16_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13252)
 
-  **Call shape [`f16_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L11999):**
+  **Call shape [`f16_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13252):**
 
   ```lm2
   number\float\softfloat\f16_mulAdd(input_arg1 input_arg2 input_arg3)
@@ -3156,9 +3156,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_644e0c15c30540a4).
 
-- [`number\float\f16_rem`](../../docs/core_catalog/bindings/number.lm2#L11980)
+- [`number\float\f16_rem`](../../docs/core_catalog/bindings/number.lm2#L13233)
 
-  **Call shape [`f16_rem`](../../docs/core_catalog/bindings/number.lm2#L11980):**
+  **Call shape [`f16_rem`](../../docs/core_catalog/bindings/number.lm2#L13233):**
 
   ```lm2
   number\float\softfloat\f16_rem(input_arg1 input_arg2)
@@ -3170,9 +3170,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_432477f7a1b7ed24).
 
-- [`number\float\f16_sub`](../../docs/core_catalog/bindings/number.lm2#L11986)
+- [`number\float\f16_sub`](../../docs/core_catalog/bindings/number.lm2#L13239)
 
-  **Call shape [`f16_sub`](../../docs/core_catalog/bindings/number.lm2#L11986):**
+  **Call shape [`f16_sub`](../../docs/core_catalog/bindings/number.lm2#L13239):**
 
   ```lm2
   number\float\softfloat\f16_sub(input_arg1 input_arg2)
@@ -3192,9 +3192,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 | `arg1`, `arg2` | First and second operands. `M` forms receive representation addresses. |
 | `arg3` | In ordinary `mulAdd`, `arg3` is the third addend. In `M_add/sub/mul/div/rem`, `arg3` is output; in `M_mulAdd`, the third value is `arg3` and output is `arg4`. |
 
-- [`number\float\f32_add`](../../docs/core_catalog/bindings/number.lm2#L12106)
+- [`number\float\f32_add`](../../docs/core_catalog/bindings/number.lm2#L13369)
 
-  **Call shape [`f32_add`](../../docs/core_catalog/bindings/number.lm2#L12106):**
+  **Call shape [`f32_add`](../../docs/core_catalog/bindings/number.lm2#L13369):**
 
   ```lm2
   number\float\softfloat\f32_add(input_arg1 input_arg2)
@@ -3206,9 +3206,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_1c243ee297004c7e).
 
-- [`number\float\f32_div`](../../docs/core_catalog/bindings/number.lm2#L12112)
+- [`number\float\f32_div`](../../docs/core_catalog/bindings/number.lm2#L13375)
 
-  **Call shape [`f32_div`](../../docs/core_catalog/bindings/number.lm2#L12112):**
+  **Call shape [`f32_div`](../../docs/core_catalog/bindings/number.lm2#L13375):**
 
   ```lm2
   number\float\softfloat\f32_div(input_arg1 input_arg2)
@@ -3220,9 +3220,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_906bc918952e7d7c).
 
-- [`number\float\f32_mul`](../../docs/core_catalog/bindings/number.lm2#L12118)
+- [`number\float\f32_mul`](../../docs/core_catalog/bindings/number.lm2#L13381)
 
-  **Call shape [`f32_mul`](../../docs/core_catalog/bindings/number.lm2#L12118):**
+  **Call shape [`f32_mul`](../../docs/core_catalog/bindings/number.lm2#L13381):**
 
   ```lm2
   number\float\softfloat\f32_mul(input_arg1 input_arg2)
@@ -3234,9 +3234,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_6610eaaa4e6c7374).
 
-- [`number\float\f32_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L12143)
+- [`number\float\f32_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13406)
 
-  **Call shape [`f32_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L12143):**
+  **Call shape [`f32_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13406):**
 
   ```lm2
   number\float\softfloat\f32_mulAdd(input_arg1 input_arg2 input_arg3)
@@ -3248,9 +3248,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_134c0c119f596a27).
 
-- [`number\float\f32_rem`](../../docs/core_catalog/bindings/number.lm2#L12124)
+- [`number\float\f32_rem`](../../docs/core_catalog/bindings/number.lm2#L13387)
 
-  **Call shape [`f32_rem`](../../docs/core_catalog/bindings/number.lm2#L12124):**
+  **Call shape [`f32_rem`](../../docs/core_catalog/bindings/number.lm2#L13387):**
 
   ```lm2
   number\float\softfloat\f32_rem(input_arg1 input_arg2)
@@ -3262,9 +3262,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_38a8e6fe8acdfb48).
 
-- [`number\float\f32_sub`](../../docs/core_catalog/bindings/number.lm2#L12130)
+- [`number\float\f32_sub`](../../docs/core_catalog/bindings/number.lm2#L13393)
 
-  **Call shape [`f32_sub`](../../docs/core_catalog/bindings/number.lm2#L12130):**
+  **Call shape [`f32_sub`](../../docs/core_catalog/bindings/number.lm2#L13393):**
 
   ```lm2
   number\float\softfloat\f32_sub(input_arg1 input_arg2)
@@ -3284,9 +3284,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 | `arg1`, `arg2` | First and second operands. `M` forms receive representation addresses. |
 | `arg3` | In ordinary `mulAdd`, `arg3` is the third addend. In `M_add/sub/mul/div/rem`, `arg3` is output; in `M_mulAdd`, the third value is `arg3` and output is `arg4`. |
 
-- [`number\float\f64_add`](../../docs/core_catalog/bindings/number.lm2#L12250)
+- [`number\float\f64_add`](../../docs/core_catalog/bindings/number.lm2#L13523)
 
-  **Call shape [`f64_add`](../../docs/core_catalog/bindings/number.lm2#L12250):**
+  **Call shape [`f64_add`](../../docs/core_catalog/bindings/number.lm2#L13523):**
 
   ```lm2
   number\float\softfloat\f64_add(input_arg1 input_arg2)
@@ -3298,9 +3298,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_6be15be8fda95332).
 
-- [`number\float\f64_div`](../../docs/core_catalog/bindings/number.lm2#L12256)
+- [`number\float\f64_div`](../../docs/core_catalog/bindings/number.lm2#L13529)
 
-  **Call shape [`f64_div`](../../docs/core_catalog/bindings/number.lm2#L12256):**
+  **Call shape [`f64_div`](../../docs/core_catalog/bindings/number.lm2#L13529):**
 
   ```lm2
   number\float\softfloat\f64_div(input_arg1 input_arg2)
@@ -3312,9 +3312,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_d4957181f28596f8).
 
-- [`number\float\f64_mul`](../../docs/core_catalog/bindings/number.lm2#L12262)
+- [`number\float\f64_mul`](../../docs/core_catalog/bindings/number.lm2#L13535)
 
-  **Call shape [`f64_mul`](../../docs/core_catalog/bindings/number.lm2#L12262):**
+  **Call shape [`f64_mul`](../../docs/core_catalog/bindings/number.lm2#L13535):**
 
   ```lm2
   number\float\softfloat\f64_mul(input_arg1 input_arg2)
@@ -3326,9 +3326,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_9420b1b8c354b179).
 
-- [`number\float\f64_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L12287)
+- [`number\float\f64_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13560)
 
-  **Call shape [`f64_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L12287):**
+  **Call shape [`f64_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13560):**
 
   ```lm2
   number\float\softfloat\f64_mulAdd(input_arg1 input_arg2 input_arg3)
@@ -3340,9 +3340,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_d1e7aa96cf23a65d).
 
-- [`number\float\f64_rem`](../../docs/core_catalog/bindings/number.lm2#L12268)
+- [`number\float\f64_rem`](../../docs/core_catalog/bindings/number.lm2#L13541)
 
-  **Call shape [`f64_rem`](../../docs/core_catalog/bindings/number.lm2#L12268):**
+  **Call shape [`f64_rem`](../../docs/core_catalog/bindings/number.lm2#L13541):**
 
   ```lm2
   number\float\softfloat\f64_rem(input_arg1 input_arg2)
@@ -3354,9 +3354,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_8aa8e33ed3f113fd).
 
-- [`number\float\f64_sub`](../../docs/core_catalog/bindings/number.lm2#L12274)
+- [`number\float\f64_sub`](../../docs/core_catalog/bindings/number.lm2#L13547)
 
-  **Call shape [`f64_sub`](../../docs/core_catalog/bindings/number.lm2#L12274):**
+  **Call shape [`f64_sub`](../../docs/core_catalog/bindings/number.lm2#L13547):**
 
   ```lm2
   number\float\softfloat\f64_sub(input_arg1 input_arg2)
@@ -3376,9 +3376,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 | `arg1` | Number whose square root is computed. |
 | `arg2` | Output representation in `extF80M_sqrt` and `f128M_sqrt`; other forms return the value directly. |
 
-- [`number\float\extF80M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13555)
+- [`number\float\extF80M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L14500)
 
-  **Call shape [`extF80M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13555):**
+  **Call shape [`extF80M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L14500):**
 
   ```lm2
   number\float\softfloat\extF80M_sqrt(input_arg1 input_arg2)
@@ -3390,9 +3390,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_6e187ecc809b35af).
 
-- [`number\float\extF80_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11676)
+- [`number\float\extF80_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12909)
 
-  **Call shape [`extF80_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11676):**
+  **Call shape [`extF80_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12909):**
 
   ```lm2
   number\float\softfloat\extF80_sqrt(input_arg1)
@@ -3404,9 +3404,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_60b84e9cfac9b587).
 
-- [`number\float\f128M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13757)
+- [`number\float\f128M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L14702)
 
-  **Call shape [`f128M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13757):**
+  **Call shape [`f128M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L14702):**
 
   ```lm2
   number\float\softfloat\f128M_sqrt(input_arg1 input_arg2)
@@ -3418,9 +3418,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_c9458016fc81db43).
 
-- [`number\float\f128_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11807)
+- [`number\float\f128_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13050)
 
-  **Call shape [`f128_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11807):**
+  **Call shape [`f128_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13050):**
 
   ```lm2
   number\float\softfloat\f128_sqrt(input_arg1)
@@ -3432,9 +3432,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_5ff6f7af24468277).
 
-- [`number\float\f16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11951)
+- [`number\float\f16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13204)
 
-  **Call shape [`f16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11951):**
+  **Call shape [`f16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13204):**
 
   ```lm2
   number\float\softfloat\f16_sqrt(input_arg1)
@@ -3446,9 +3446,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_6c9d879d129b7849).
 
-- [`number\float\f32_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12095)
+- [`number\float\f32_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13358)
 
-  **Call shape [`f32_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12095):**
+  **Call shape [`f32_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13358):**
 
   ```lm2
   number\float\softfloat\f32_sqrt(input_arg1)
@@ -3460,9 +3460,9 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_da15f789be9e1d22).
 
-- [`number\float\f64_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12239)
+- [`number\float\f64_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13512)
 
-  **Call shape [`f64_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12239):**
+  **Call shape [`f64_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13512):**
 
   ```lm2
   number\float\softfloat\f64_sqrt(input_arg1)
@@ -3479,11 +3479,11 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 **Arguments:** `arg1` — IEEE 754 flag bitmask added to the current SoftFloat exception state.
 
-- [`number\float\softfloat_raiseFlags`](../../docs/core_catalog/bindings/number.lm2#L12725)
+- [`number\float\softfloat_raiseFlags`](../../docs/core_catalog/bindings/number.lm2#L15074)
 
   ---------------------------------------------------------------------------- | Raises the exceptions specified by `flags'. Floating-point traps can be | defined here if desired. It is currently not possible for such a trap | to substitute a result value. If traps are not implemented, this routine | should be simply `softfloat_exceptionFlags |= flags;'. ----------------------------------------------------------------------------
 
-  **Call shape [`softfloat_raiseFlags`](../../docs/core_catalog/bindings/number.lm2#L12725):**
+  **Call shape [`softfloat_raiseFlags`](../../docs/core_catalog/bindings/number.lm2#L15074):**
 
   ```lm2
   number\float\softfloat\softfloat_raiseFlags(input_arg1)

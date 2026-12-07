@@ -12,9 +12,9 @@ MAC — проверяемый код подлинности сообщения,
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
-| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L23393) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L27024) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
 
 <a id="purpose-mac"></a>
 ## Проверка подлинности сообщений
@@ -32,9 +32,9 @@ MAC — проверяемый код подлинности сообщения,
 | `iv`, `iv_len`, `ad`, `ad_len`, `olen`, `tag_len` | Cipher_auth encrypt/decrypt получает `iv` и дополнительные аутентифицируемые данные; `output` принимает преобразованные байты вместе с tag выбранной длины. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\crypto_auth`](../../docs/core_catalog/bindings/crypto.lm2#L3666)
+- [`crypto\crypto_auth`](../../docs/core_catalog/bindings/crypto.lm2#L4769)
 
-  **Форма вызова [`crypto_auth`](../../docs/core_catalog/bindings/crypto.lm2#L3666):**
+  **Форма вызова [`crypto_auth`](../../docs/core_catalog/bindings/crypto.lm2#L4769):**
 
   ```lm2
   crypto\libsodium\crypto_auth(input_out input_in input_inlen input_k)
@@ -46,9 +46,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c0ba52ce84984f2c).
 
-- [`crypto\crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6391)
+- [`crypto\crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7287)
 
-  **Форма вызова [`crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6391):**
+  **Форма вызова [`crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7287):**
 
   ```lm2
   crypto\libsodium\crypto_auth_bytes()
@@ -60,9 +60,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_26e022e0ce201d66).
 
-- [`crypto\crypto_auth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6441)
+- [`crypto\crypto_auth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7337)
 
-  **Форма вызова [`crypto_auth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6441):**
+  **Форма вызова [`crypto_auth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7337):**
 
   ```lm2
   crypto\libsodium\crypto_auth_keybytes()
@@ -74,9 +74,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f957b926af37c02a).
 
-- [`crypto\crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1938)
+- [`crypto\crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9206)
 
-  **Форма вызова [`crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1938):**
+  **Форма вызова [`crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9206):**
 
   ```lm2
   crypto\libsodium\crypto_auth_keygen(input_k)
@@ -88,9 +88,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e85cab647dfbc680).
 
-- [`crypto\crypto_auth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6060)
+- [`crypto\crypto_auth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6999)
 
-  **Форма вызова [`crypto_auth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6060):**
+  **Форма вызова [`crypto_auth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6999):**
 
   ```lm2
   crypto\libsodium\crypto_auth_primitive()
@@ -102,9 +102,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4bb59685766adba9).
 
-- [`crypto\crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2475)
+- [`crypto\crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3146)
 
-  **Форма вызова [`crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2475):**
+  **Форма вызова [`crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3146):**
 
   ```lm2
   crypto\libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
@@ -116,13 +116,13 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7f6a07b9818f271c).
 
-- [`crypto\mbedtls_aes_cmac_prf_128`](../../docs/core_catalog/bindings/crypto.lm2#L12103)
+- [`crypto\mbedtls_aes_cmac_prf_128`](../../docs/core_catalog/bindings/crypto.lm2#L13002)
 
   Эта function реализует pseudorandom function AES-CMAC-PRF-128, определённую в RFC-4615: The Advanced Encryption Standard-Cipher-based Message Authentication Code-Pseudo-Random Function-128 (AES-CMAC-PRF-128) Algorithm for the Internet Key Exchange Protocol (IKE).
 
   **Результат:** `0` об успехе.
 
-  **Форма вызова [`mbedtls_aes_cmac_prf_128`](../../docs/core_catalog/bindings/crypto.lm2#L12103):**
+  **Форма вызова [`mbedtls_aes_cmac_prf_128`](../../docs/core_catalog/bindings/crypto.lm2#L13002):**
 
   ```lm2
   crypto\mbedtls\mbedtls_aes_cmac_prf_128(input_key input_key_len input_input input_in_len input_output)
@@ -134,7 +134,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8ac0e16b86dc86be).
 
-- [`crypto\mbedtls_cipher_auth_decrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15159)
+- [`crypto\mbedtls_cipher_auth_decrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L17094)
 
   Аутентифицированное шифрование (AEAD/NIST_KW) function.
 
@@ -143,7 +143,7 @@ MAC — проверяемый код подлинности сообщения,
   #MBEDTLS_ERR_CIPHER_AUTH_FAILED, если данные не являются подлинными.
   error code, зависящий от шифрования, в случае сбоя.
 
-  **Форма вызова [`mbedtls_cipher_auth_decrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15159):**
+  **Форма вызова [`mbedtls_cipher_auth_decrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L17094):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_auth_decrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
@@ -155,7 +155,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b2f92cea7a075354).
 
-- [`crypto\mbedtls_cipher_auth_encrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15187)
+- [`crypto\mbedtls_cipher_auth_encrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L17122)
 
   Аутентифицированное шифрование (AEAD/NIST_KW) function.
 
@@ -163,7 +163,7 @@ MAC — проверяемый код подлинности сообщения,
   #MBEDTLS_ERR_CIPHER_BAD_INPUT_DATA при сбое проверки parameter.
   error code, зависящий от шифрования, в случае сбоя.
 
-  **Форма вызова [`mbedtls_cipher_auth_encrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15187):**
+  **Форма вызова [`mbedtls_cipher_auth_encrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L17122):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_auth_encrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
@@ -175,14 +175,14 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2568bde1fa3abe31).
 
-- [`crypto\mbedtls_cipher_cmac`](../../docs/core_catalog/bindings/crypto.lm2#L10649)
+- [`crypto\mbedtls_cipher_cmac`](../../docs/core_catalog/bindings/crypto.lm2#L14630)
 
   Эта function вычисляет полный общий CMAC во input buffer с предоставленным ключом.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA, если проверка parameter не удалась.
 
-  **Форма вызова [`mbedtls_cipher_cmac`](../../docs/core_catalog/bindings/crypto.lm2#L10649):**
+  **Форма вызова [`mbedtls_cipher_cmac`](../../docs/core_catalog/bindings/crypto.lm2#L14630):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_cmac(input_cipher_info input_key input_keylen input_input input_ilen input_output)
@@ -194,14 +194,14 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3d2e7a726cbf5b01).
 
-- [`crypto\mbedtls_cipher_cmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L15355)
+- [`crypto\mbedtls_cipher_cmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17247)
 
   Эта function завершает текущую операцию CMAC и записывает результат в output buffer.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA, если проверка parameter не удалась.
 
-  **Форма вызова [`mbedtls_cipher_cmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L15355):**
+  **Форма вызова [`mbedtls_cipher_cmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17247):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_cmac_finish(input_ctx input_output)
@@ -213,14 +213,14 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c189ed6174dc8454).
 
-- [`crypto\mbedtls_cipher_cmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21029)
+- [`crypto\mbedtls_cipher_cmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L24574)
 
   Эта function запускает новую операцию CMAC с тем же ключом, что и предыдущая.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA, если проверка parameter не удалась.
 
-  **Форма вызова [`mbedtls_cipher_cmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21029):**
+  **Форма вызова [`mbedtls_cipher_cmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L24574):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_cmac_reset(input_ctx)
@@ -232,14 +232,14 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f06f5bab4ac9b320).
 
-- [`crypto\mbedtls_cipher_cmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L15276)
+- [`crypto\mbedtls_cipher_cmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L17034)
 
   Эта function запускает новое вычисление CMAC, устанавливая ключ CMAC и готовясь к аутентификации входных данных. Его необходимо вызывать с инициализированным context шифрования.
 
   **Результат:** `0` об успехе.
   error code, зависящий от шифрования, в случае сбоя.
 
-  **Форма вызова [`mbedtls_cipher_cmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L15276):**
+  **Форма вызова [`mbedtls_cipher_cmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L17034):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_cmac_starts(input_ctx input_key input_keybits)
@@ -251,14 +251,14 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9eb517507d8b4c2a).
 
-- [`crypto\mbedtls_cipher_cmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L15240)
+- [`crypto\mbedtls_cipher_cmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L16998)
 
   Эта function передает input buffer в текущие вычисления CMAC.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA, если проверка parameter не удалась.
 
-  **Форма вызова [`mbedtls_cipher_cmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L15240):**
+  **Форма вызова [`mbedtls_cipher_cmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L16998):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cipher_cmac_update(input_ctx input_input input_ilen)
@@ -270,14 +270,14 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_527e85bc2a9c7fe6).
 
-- [`crypto\mbedtls_cmac_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10154)
+- [`crypto\mbedtls_cmac_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11548)
 
   Процедура проверки CMAC.
 
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова [`mbedtls_cmac_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10154):**
+  **Форма вызова [`mbedtls_cmac_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11548):**
 
   ```lm2
   crypto\mbedtls\mbedtls_cmac_self_test(input_verbose)
@@ -289,7 +289,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cf99d7e45cabf378).
 
-- [`crypto\psa_mac_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21812)
+- [`crypto\psa_mac_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25357)
 
   Прервите операцию MAC.
 
@@ -320,7 +320,7 @@ MAC — проверяемый код подлинности сообщения,
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`psa_mac_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21812):**
+  **Форма вызова [`psa_mac_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25357):**
 
   ```lm2
   crypto\mbedtls\psa_mac_abort(input_operation)
@@ -332,7 +332,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f82cf22b2ca924a1).
 
-- [`crypto\psa_mac_compute`](../../docs/core_catalog/bindings/crypto.lm2#L13281)
+- [`crypto\psa_mac_compute`](../../docs/core_catalog/bindings/crypto.lm2#L13772)
 
   Вычислите MAC (код аутентификации сообщения) сообщения.
 
@@ -350,7 +350,7 @@ MAC — проверяемый код подлинности сообщения,
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_mac_compute`](../../docs/core_catalog/bindings/crypto.lm2#L13281):**
+  **Форма вызова [`psa_mac_compute`](../../docs/core_catalog/bindings/crypto.lm2#L13772):**
 
   ```lm2
   crypto\mbedtls\psa_mac_compute(input_key input_alg input_input input_input_length input_mac input_mac_size input_mac_length)
@@ -362,11 +362,11 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3d47e92e105ed2d4).
 
-- [`crypto\psa_mac_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20728)
+- [`crypto\psa_mac_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23267)
 
   Возвращает начальное значение для object операции MAC.
 
-  **Форма вызова [`psa_mac_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20728):**
+  **Форма вызова [`psa_mac_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23267):**
 
   ```lm2
   crypto\mbedtls\psa_mac_operation_init()
@@ -378,7 +378,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_36314240f19bb551).
 
-- [`crypto\psa_mac_update`](../../docs/core_catalog/bindings/crypto.lm2#L20029)
+- [`crypto\psa_mac_update`](../../docs/core_catalog/bindings/crypto.lm2#L21953)
 
   Добавьте фрагмент сообщения в составную операцию MAC.
 
@@ -411,7 +411,7 @@ MAC — проверяемый код подлинности сообщения,
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`psa_mac_update`](../../docs/core_catalog/bindings/crypto.lm2#L20029):**
+  **Форма вызова [`psa_mac_update`](../../docs/core_catalog/bindings/crypto.lm2#L21953):**
 
   ```lm2
   crypto\mbedtls\psa_mac_update(input_operation input_input input_input_length)
@@ -423,7 +423,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1593997f40b2bd65).
 
-- [`crypto\psa_mac_verify`](../../docs/core_catalog/bindings/crypto.lm2#L13435)
+- [`crypto\psa_mac_verify`](../../docs/core_catalog/bindings/crypto.lm2#L13675)
 
   Рассчитайте MAC сообщения и сравните его с эталонным значением.
 
@@ -441,7 +441,7 @@ MAC — проверяемый код подлинности сообщения,
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_mac_verify`](../../docs/core_catalog/bindings/crypto.lm2#L13435):**
+  **Форма вызова [`psa_mac_verify`](../../docs/core_catalog/bindings/crypto.lm2#L13675):**
 
   ```lm2
   crypto\mbedtls\psa_mac_verify(input_key input_alg input_input input_input_length input_mac input_mac_length)
@@ -453,7 +453,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c03a37f58005a0d3).
 
-- [`crypto\psa_mac_verify_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20050)
+- [`crypto\psa_mac_verify_finish`](../../docs/core_catalog/bindings/crypto.lm2#L21974)
 
   Завершите расчет MAC сообщения и сравните его с ожидаемым значением.
 
@@ -467,7 +467,7 @@ MAC — проверяемый код подлинности сообщения,
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (это должна быть активная операция проверки Mac), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_mac_verify_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20050):**
+  **Форма вызова [`psa_mac_verify_finish`](../../docs/core_catalog/bindings/crypto.lm2#L21974):**
 
   ```lm2
   crypto\mbedtls\psa_mac_verify_finish(input_operation input_mac input_mac_length)
@@ -479,7 +479,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_20e39c52d33234c2).
 
-- [`crypto\psa_mac_verify_setup`](../../docs/core_catalog/bindings/crypto.lm2#L20093)
+- [`crypto\psa_mac_verify_setup`](../../docs/core_catalog/bindings/crypto.lm2#L22017)
 
   Настройте многочастную операцию проверки MAC.
 
@@ -496,7 +496,7 @@ MAC — проверяемый код подлинности сообщения,
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть неактивным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_mac_verify_setup`](../../docs/core_catalog/bindings/crypto.lm2#L20093):**
+  **Форма вызова [`psa_mac_verify_setup`](../../docs/core_catalog/bindings/crypto.lm2#L22017):**
 
   ```lm2
   crypto\mbedtls\psa_mac_verify_setup(input_operation input_key input_alg)
@@ -521,9 +521,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 | `resistance`, `interval`, `path`, `verbose` | Prediction `resistance` выбирает reseed перед генерацией; `interval` — число запросов до reseed. `path` выбирает файл seed, `verbose` включает вывод результатов самопроверки. |
 | `oid`, `md_hmac` | `oid` — входной ASN.1 OID HMAC; `md_hmac` получает идентификатор соответствующего алгоритма хеширования. |
 
-- [`crypto\crypto_auth_hmacsha256`](../../docs/core_catalog/bindings/crypto.lm2#L3674)
+- [`crypto\crypto_auth_hmacsha256`](../../docs/core_catalog/bindings/crypto.lm2#L4779)
 
-  **Форма вызова [`crypto_auth_hmacsha256`](../../docs/core_catalog/bindings/crypto.lm2#L3674):**
+  **Форма вызова [`crypto_auth_hmacsha256`](../../docs/core_catalog/bindings/crypto.lm2#L4779):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha256(input_out input_in input_inlen input_k)
@@ -535,9 +535,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_15608a5ff450979b).
 
-- [`crypto\crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6396)
+- [`crypto\crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7292)
 
-  **Форма вызова [`crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6396):**
+  **Форма вызова [`crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7292):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha256_bytes()
@@ -549,9 +549,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_bb479689fe7f751f).
 
-- [`crypto\crypto_auth_hmacsha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5152)
+- [`crypto\crypto_auth_hmacsha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L3316)
 
-  **Форма вызова [`crypto_auth_hmacsha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5152):**
+  **Форма вызова [`crypto_auth_hmacsha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L3316):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha256_final(input_state input_out)
@@ -563,9 +563,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8eefc3d4e6e8e138).
 
-- [`crypto\crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L5126)
+- [`crypto\crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L3288)
 
-  **Форма вызова [`crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L5126):**
+  **Форма вызова [`crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L3288):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha256_init(input_state input_key input_keylen)
@@ -577,9 +577,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5c57e05a076ff78e).
 
-- [`crypto\crypto_auth_hmacsha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6401)
+- [`crypto\crypto_auth_hmacsha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7297)
 
-  **Форма вызова [`crypto_auth_hmacsha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6401):**
+  **Форма вызова [`crypto_auth_hmacsha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7297):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha256_keybytes()
@@ -591,9 +591,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0e083b2c7e1c12b4).
 
-- [`crypto\crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1947)
+- [`crypto\crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9226)
 
-  **Форма вызова [`crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1947):**
+  **Форма вызова [`crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9226):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha256_keygen(input_k)
@@ -605,9 +605,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_af1b42114e9ab769).
 
-- [`crypto\crypto_auth_hmacsha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6406)
+- [`crypto\crypto_auth_hmacsha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7302)
 
-  **Форма вызова [`crypto_auth_hmacsha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6406):**
+  **Форма вызова [`crypto_auth_hmacsha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7302):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha256_statebytes()
@@ -619,9 +619,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_96b912fbd8710d7d).
 
-- [`crypto\crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5140)
+- [`crypto\crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3303)
 
-  **Форма вызова [`crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5140):**
+  **Форма вызова [`crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3303):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha256_update(input_state input_in input_inlen)
@@ -633,9 +633,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_af8d29ede30e8ba5).
 
-- [`crypto\crypto_auth_hmacsha256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2451)
+- [`crypto\crypto_auth_hmacsha256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3117)
 
-  **Форма вызова [`crypto_auth_hmacsha256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2451):**
+  **Форма вызова [`crypto_auth_hmacsha256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3117):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha256_verify(input_h input_in input_inlen input_k)
@@ -647,9 +647,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d46596dc5f5c23c9).
 
-- [`crypto\crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L3682)
+- [`crypto\crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L4789)
 
-  **Форма вызова [`crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L3682):**
+  **Форма вызова [`crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L4789):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512(input_out input_in input_inlen input_k)
@@ -661,9 +661,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_194eab06bed6c0fb).
 
-- [`crypto\crypto_auth_hmacsha512256`](../../docs/core_catalog/bindings/crypto.lm2#L3690)
+- [`crypto\crypto_auth_hmacsha512256`](../../docs/core_catalog/bindings/crypto.lm2#L4799)
 
-  **Форма вызова [`crypto_auth_hmacsha512256`](../../docs/core_catalog/bindings/crypto.lm2#L3690):**
+  **Форма вызова [`crypto_auth_hmacsha512256`](../../docs/core_catalog/bindings/crypto.lm2#L4799):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512256(input_out input_in input_inlen input_k)
@@ -675,9 +675,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_154adb4b3bae77f3).
 
-- [`crypto\crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6411)
+- [`crypto\crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7307)
 
-  **Форма вызова [`crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6411):**
+  **Форма вызова [`crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7307):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512256_bytes()
@@ -689,9 +689,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_91dbbb81c5de9ef4).
 
-- [`crypto\crypto_auth_hmacsha512256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5192)
+- [`crypto\crypto_auth_hmacsha512256_final`](../../docs/core_catalog/bindings/crypto.lm2#L3360)
 
-  **Форма вызова [`crypto_auth_hmacsha512256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5192):**
+  **Форма вызова [`crypto_auth_hmacsha512256_final`](../../docs/core_catalog/bindings/crypto.lm2#L3360):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512256_final(input_state input_out)
@@ -703,9 +703,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d4274a469239859c).
 
-- [`crypto\crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L5166)
+- [`crypto\crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L3331)
 
-  **Форма вызова [`crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L5166):**
+  **Форма вызова [`crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L3331):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512256_init(input_state input_key input_keylen)
@@ -717,9 +717,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8eaaff07c0867f23).
 
-- [`crypto\crypto_auth_hmacsha512256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6416)
+- [`crypto\crypto_auth_hmacsha512256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7312)
 
-  **Форма вызова [`crypto_auth_hmacsha512256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6416):**
+  **Форма вызова [`crypto_auth_hmacsha512256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7312):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512256_keybytes()
@@ -731,9 +731,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_035a9201a5bde98b).
 
-- [`crypto\crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1956)
+- [`crypto\crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9246)
 
-  **Форма вызова [`crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1956):**
+  **Форма вызова [`crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9246):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512256_keygen(input_k)
@@ -745,9 +745,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0b8db7c5fdf895ec).
 
-- [`crypto\crypto_auth_hmacsha512256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6421)
+- [`crypto\crypto_auth_hmacsha512256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7317)
 
-  **Форма вызова [`crypto_auth_hmacsha512256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6421):**
+  **Форма вызова [`crypto_auth_hmacsha512256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7317):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512256_statebytes()
@@ -759,9 +759,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_24b60472dcd94627).
 
-- [`crypto\crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5180)
+- [`crypto\crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3346)
 
-  **Форма вызова [`crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5180):**
+  **Форма вызова [`crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3346):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512256_update(input_state input_in input_inlen)
@@ -773,9 +773,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6d401919d355cdf1).
 
-- [`crypto\crypto_auth_hmacsha512256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2459)
+- [`crypto\crypto_auth_hmacsha512256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3127)
 
-  **Форма вызова [`crypto_auth_hmacsha512256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2459):**
+  **Форма вызова [`crypto_auth_hmacsha512256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3127):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512256_verify(input_h input_in input_inlen input_k)
@@ -787,9 +787,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ec45865cab411620).
 
-- [`crypto\crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6426)
+- [`crypto\crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7322)
 
-  **Форма вызова [`crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6426):**
+  **Форма вызова [`crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7322):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512_bytes()
@@ -801,9 +801,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a8f4657e08dbc7f9).
 
-- [`crypto\crypto_auth_hmacsha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L5232)
+- [`crypto\crypto_auth_hmacsha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L3403)
 
-  **Форма вызова [`crypto_auth_hmacsha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L5232):**
+  **Форма вызова [`crypto_auth_hmacsha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L3403):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512_final(input_state input_out)
@@ -815,9 +815,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a896eb390c4b60af).
 
-- [`crypto\crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L5206)
+- [`crypto\crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L3375)
 
-  **Форма вызова [`crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L5206):**
+  **Форма вызова [`crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L3375):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512_init(input_state input_key input_keylen)
@@ -829,9 +829,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f4e15ae7dbe53b0c).
 
-- [`crypto\crypto_auth_hmacsha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6431)
+- [`crypto\crypto_auth_hmacsha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7327)
 
-  **Форма вызова [`crypto_auth_hmacsha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6431):**
+  **Форма вызова [`crypto_auth_hmacsha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7327):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512_keybytes()
@@ -843,9 +843,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_710cae41e80c3892).
 
-- [`crypto\crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1965)
+- [`crypto\crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9266)
 
-  **Форма вызова [`crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1965):**
+  **Форма вызова [`crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9266):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512_keygen(input_k)
@@ -857,9 +857,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0cf75ed2c27946a2).
 
-- [`crypto\crypto_auth_hmacsha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6436)
+- [`crypto\crypto_auth_hmacsha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7332)
 
-  **Форма вызова [`crypto_auth_hmacsha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6436):**
+  **Форма вызова [`crypto_auth_hmacsha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7332):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512_statebytes()
@@ -871,9 +871,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f57a9f719c7bf6bb).
 
-- [`crypto\crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L5220)
+- [`crypto\crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L3390)
 
-  **Форма вызова [`crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L5220):**
+  **Форма вызова [`crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L3390):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512_update(input_state input_in input_inlen)
@@ -885,9 +885,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ccfb3e0fc234ed0f).
 
-- [`crypto\crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2467)
+- [`crypto\crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3137)
 
-  **Форма вызова [`crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2467):**
+  **Форма вызова [`crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3137):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512_verify(input_h input_in input_inlen input_k)
@@ -899,11 +899,11 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5854a33ab64cf428).
 
-- [`crypto\mbedtls_hmac_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L21318)
+- [`crypto\mbedtls_hmac_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L24863)
 
   Эта function сбрасывает context HMAC_DRBG в состояние сразу после первоначального вызова mbedtls_hmac_drbg_init().
 
-  **Форма вызова [`mbedtls_hmac_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L21318):**
+  **Форма вызова [`mbedtls_hmac_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L24863):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_free(input_ctx)
@@ -915,11 +915,11 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_642521a4a248e004).
 
-- [`crypto\mbedtls_hmac_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L21324)
+- [`crypto\mbedtls_hmac_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L24869)
 
   HMAC_DRBG Инициализация context.
 
-  **Форма вызова [`mbedtls_hmac_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L21324):**
+  **Форма вызова [`mbedtls_hmac_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L24869):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_init(input_ctx)
@@ -931,7 +931,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9acee963d3abc690).
 
-- [`crypto\mbedtls_hmac_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L13861)
+- [`crypto\mbedtls_hmac_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L14221)
 
   out_len > #MBEDTLS_HMAC_DRBG_MAX_REQUEST.
 
@@ -939,7 +939,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   #MBEDTLS_ERR_HMAC_DRBG_ENTROPY_SOURCE_FAILED, если вызов источника энтропии не удался.
   #MBEDTLS_ERR_HMAC_DRBG_REQUEST_TOO_BIG, если
 
-  **Форма вызова [`mbedtls_hmac_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L13861):**
+  **Форма вызова [`mbedtls_hmac_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L14221):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_random(input_p_rng input_output input_out_len)
@@ -951,7 +951,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_11ee9e8f76f7bb68).
 
-- [`crypto\mbedtls_hmac_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L13932)
+- [`crypto\mbedtls_hmac_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L14292)
 
   Эта function обновляет instance HMAC_DRBG дополнительными данными и использует их для генерации случайных данных.
 
@@ -960,7 +960,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   #MBEDTLS_ERR_HMAC_DRBG_REQUEST_TOO_BIG, если
   #MBEDTLS_ERR_HMAC_DRBG_INPUT_TOO_BIG, если
 
-  **Форма вызова [`mbedtls_hmac_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L13932):**
+  **Форма вызова [`mbedtls_hmac_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L14292):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
@@ -972,14 +972,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7b10f9e2222587a8).
 
-- [`crypto\mbedtls_hmac_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L17077)
+- [`crypto\mbedtls_hmac_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L18954)
 
   Эта function повторно заполняет context HMAC_DRBG, то есть извлекает данные из источника энтропии.
 
   **Результат:** `0` в случае успеха.
   #MBEDTLS_ERR_HMAC_DRBG_ENTROPY_SOURCE_FAILED, если вызов function энтропии завершился неудачно.
 
-  **Форма вызова [`mbedtls_hmac_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L17077):**
+  **Форма вызова [`mbedtls_hmac_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L18954):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_reseed(input_ctx input_additional input_len)
@@ -991,7 +991,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6672c5538fe5ed9a).
 
-- [`crypto\mbedtls_hmac_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L17022)
+- [`crypto\mbedtls_hmac_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L19024)
 
   context p_entropy, buffer для заполнения и длина buffer. f_entropy всегда вызывается с длиной, меньшей или равной энтропийной длине.
 
@@ -1000,7 +1000,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   #MBEDTLS_ERR_MD_ALLOC_FAILED, если не хватило memory для выделения контекстных данных.
   #MBEDTLS_ERR_HMAC_DRBG_ENTROPY_SOURCE_FAILED, если вызов `f_entropy` не удался.
 
-  **Форма вызова [`mbedtls_hmac_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L17022):**
+  **Форма вызова [`mbedtls_hmac_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L19024):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_seed(input_ctx input_md_info input_f_entropy input_p_entropy input_custom input_len)
@@ -1012,7 +1012,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_52d7173a2eee6814).
 
-- [`crypto\mbedtls_hmac_drbg_seed_buf`](../../docs/core_catalog/bindings/crypto.lm2#L17041)
+- [`crypto\mbedtls_hmac_drbg_seed_buf`](../../docs/core_catalog/bindings/crypto.lm2#L18996)
 
   Упрощенная инициализация HMAC_DRBG (для использования с детерминированным ECDSA)
 
@@ -1020,7 +1020,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA, если `md_info` недействителен.
   #MBEDTLS_ERR_MD_ALLOC_FAILED, если не хватило memory для выделения контекстных данных.
 
-  **Форма вызова [`mbedtls_hmac_drbg_seed_buf`](../../docs/core_catalog/bindings/crypto.lm2#L17041):**
+  **Форма вызова [`mbedtls_hmac_drbg_seed_buf`](../../docs/core_catalog/bindings/crypto.lm2#L18996):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_seed_buf(input_ctx input_md_info input_data input_data_len)
@@ -1032,14 +1032,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_622c34d0b93c5147).
 
-- [`crypto\mbedtls_hmac_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10196)
+- [`crypto\mbedtls_hmac_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11590)
 
   Процедура проверки HMAC_DRBG.
 
   **Результат:** `0` в случае успеха.
   `1`, если тест не пройден.
 
-  **Форма вызова [`mbedtls_hmac_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10196):**
+  **Форма вызова [`mbedtls_hmac_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11590):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_self_test(input_verbose)
@@ -1051,11 +1051,11 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3d7c399fec9194fc).
 
-- [`crypto\mbedtls_hmac_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L17112)
+- [`crypto\mbedtls_hmac_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L19036)
 
   Эта function устанавливает количество энтропии, захватываемой каждым начальным или повторным начальным числом.
 
-  **Форма вызова [`mbedtls_hmac_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L17112):**
+  **Форма вызова [`mbedtls_hmac_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L19036):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_set_entropy_len(input_ctx input_len)
@@ -1067,11 +1067,11 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_02abfda5a54db2d6).
 
-- [`crypto\mbedtls_hmac_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L17100)
+- [`crypto\mbedtls_hmac_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L18977)
 
   Эта function включает или выключает сопротивление прогнозированию. Значение по умолчанию выключено.
 
-  **Форма вызова [`mbedtls_hmac_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L17100):**
+  **Форма вызова [`mbedtls_hmac_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L18977):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_set_prediction_resistance(input_ctx input_resistance)
@@ -1083,11 +1083,11 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cf65ad5013bf240c).
 
-- [`crypto\mbedtls_hmac_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L17089)
+- [`crypto\mbedtls_hmac_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L18966)
 
   Установите интервал повторного заполнения.
 
-  **Форма вызова [`mbedtls_hmac_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L17089):**
+  **Форма вызова [`mbedtls_hmac_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L18966):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_set_reseed_interval(input_ctx input_interval)
@@ -1099,13 +1099,13 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c89cea180accd91d).
 
-- [`crypto\mbedtls_hmac_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L17058)
+- [`crypto\mbedtls_hmac_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L18935)
 
   Эта function обновляет состояние context HMAC_DRBG.
 
   **Результат:** `0` в случае успеха или ошибки базового вычисления хэша.
 
-  **Форма вызова [`mbedtls_hmac_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L17058):**
+  **Форма вызова [`mbedtls_hmac_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L18935):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_update(input_ctx input_additional input_add_len)
@@ -1117,7 +1117,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a3bc0eac37987444).
 
-- [`crypto\mbedtls_hmac_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16985)
+- [`crypto\mbedtls_hmac_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L18909)
 
   Эта function читает и обновляет исходный файл. К этому instance добавляется начальное число.
 
@@ -1126,7 +1126,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   #MBEDTLS_ERR_HMAC_DRBG_ENTROPY_SOURCE_FAILED при ошибке повторного заполнения.
   #MBEDTLS_ERR_HMAC_DRBG_INPUT_TOO_BIG, если существующий исходный файл слишком велик.
 
-  **Форма вызова [`mbedtls_hmac_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16985):**
+  **Форма вызова [`mbedtls_hmac_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L18909):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_update_seed_file(input_ctx input_path)
@@ -1138,7 +1138,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_85b8bc38cef8c5fa).
 
-- [`crypto\mbedtls_hmac_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16994)
+- [`crypto\mbedtls_hmac_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L18918)
 
   Эта function записывает исходный файл.
 
@@ -1146,7 +1146,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   #MBEDTLS_ERR_HMAC_DRBG_FILE_IO_ERROR при ошибке файла.
   #MBEDTLS_ERR_HMAC_DRBG_ENTROPY_SOURCE_FAILED при ошибке повторного заполнения.
 
-  **Форма вызова [`mbedtls_hmac_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16994):**
+  **Форма вызова [`mbedtls_hmac_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L18918):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_write_seed_file(input_ctx input_path)
@@ -1158,14 +1158,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8f65459252632033).
 
-- [`crypto\mbedtls_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L11060)
+- [`crypto\mbedtls_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L15029)
 
   Эта function вычисляет полный общий HMAC во input buffer с предоставленным ключом.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA при сбое проверки parameter.
 
-  **Форма вызова [`mbedtls_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L11060):**
+  **Форма вызова [`mbedtls_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L15029):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_hmac(input_md_info input_key input_keylen input_input input_ilen input_output)
@@ -1177,7 +1177,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4e22a7d0ca1d07b0).
 
-- [`crypto\mbedtls_md_hmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17373)
+- [`crypto\mbedtls_md_hmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19297)
 
   Эта function завершает операцию HMAC и записывает результат в output buffer.
 
@@ -1204,7 +1204,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`mbedtls_md_hmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17373):**
+  **Форма вызова [`mbedtls_md_hmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19297):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_hmac_finish(input_ctx input_output)
@@ -1216,7 +1216,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9ee75deb1aa92996).
 
-- [`crypto\mbedtls_md_hmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21395)
+- [`crypto\mbedtls_md_hmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L24940)
 
   Эта function подготавливает аутентификацию нового сообщения с тем же ключом, что и предыдущая операция HMAC.
 
@@ -1243,7 +1243,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`mbedtls_md_hmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21395):**
+  **Форма вызова [`mbedtls_md_hmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L24940):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_hmac_reset(input_ctx)
@@ -1255,7 +1255,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1dd67acf25fc10d3).
 
-- [`crypto\mbedtls_md_hmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L17325)
+- [`crypto\mbedtls_md_hmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L19215)
 
   Эта function устанавливает ключ HMAC и готовится к аутентификации нового сообщения.
 
@@ -1282,7 +1282,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`mbedtls_md_hmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L17325):**
+  **Форма вызова [`mbedtls_md_hmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L19215):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_hmac_starts(input_ctx input_key input_keylen)
@@ -1294,7 +1294,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f11d89508e881d6d).
 
-- [`crypto\mbedtls_md_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L17301)
+- [`crypto\mbedtls_md_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L19191)
 
   Эта function передает input buffer в текущие вычисления HMAC.
 
@@ -1321,7 +1321,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`mbedtls_md_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L17301):**
+  **Форма вызова [`mbedtls_md_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L19191):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_hmac_update(input_ctx input_input input_ilen)
@@ -1333,13 +1333,13 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_38720656d901e7d3).
 
-- [`crypto\mbedtls_oid_get_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L10565)
+- [`crypto\mbedtls_oid_get_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L14546)
 
   Перевести алгоритм hmac OID в md_type
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L10565):**
+  **Форма вызова [`mbedtls_oid_get_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L14546):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_md_hmac(input_oid input_md_hmac)
@@ -1362,9 +1362,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 | `out`, `h`, `mac` | Результат Poly1305 — 16 байтов. Final/finish пишет `mac`, verify читает ожидаемый `h`. |
 | `state`, `ctx`, `verbose` | Состояние хранит обработанные части до завершения; `verbose` включает вывод результатов самопроверки. |
 
-- [`crypto\crypto_onetimeauth`](../../docs/core_catalog/bindings/crypto.lm2#L3698)
+- [`crypto\crypto_onetimeauth`](../../docs/core_catalog/bindings/crypto.lm2#L4809)
 
-  **Форма вызова [`crypto_onetimeauth`](../../docs/core_catalog/bindings/crypto.lm2#L3698):**
+  **Форма вызова [`crypto_onetimeauth`](../../docs/core_catalog/bindings/crypto.lm2#L4809):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth(input_out input_in input_inlen input_k)
@@ -1376,9 +1376,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3e0a08d902c238b9).
 
-- [`crypto\crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7095)
+- [`crypto\crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7991)
 
-  **Форма вызова [`crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7095):**
+  **Форма вызова [`crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7991):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_bytes()
@@ -1390,9 +1390,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0a742400fb68cc48).
 
-- [`crypto\crypto_onetimeauth_final`](../../docs/core_catalog/bindings/crypto.lm2#L5613)
+- [`crypto\crypto_onetimeauth_final`](../../docs/core_catalog/bindings/crypto.lm2#L3794)
 
-  **Форма вызова [`crypto_onetimeauth_final`](../../docs/core_catalog/bindings/crypto.lm2#L5613):**
+  **Форма вызова [`crypto_onetimeauth_final`](../../docs/core_catalog/bindings/crypto.lm2#L3794):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_final(input_state input_out)
@@ -1404,9 +1404,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_32d7ceed00ce6a7d).
 
-- [`crypto\crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L5587)
+- [`crypto\crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L3767)
 
-  **Форма вызова [`crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L5587):**
+  **Форма вызова [`crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L3767):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_init(input_state input_key)
@@ -1418,9 +1418,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d6461aa8bc98b8aa).
 
-- [`crypto\crypto_onetimeauth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7100)
+- [`crypto\crypto_onetimeauth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7996)
 
-  **Форма вызова [`crypto_onetimeauth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7100):**
+  **Форма вызова [`crypto_onetimeauth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7996):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_keybytes()
@@ -1432,9 +1432,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_31b504a35716f19b).
 
-- [`crypto\crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2055)
+- [`crypto\crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9627)
 
-  **Форма вызова [`crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2055):**
+  **Форма вызова [`crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9627):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_keygen(input_k)
@@ -1446,9 +1446,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_70e827b411095391).
 
-- [`crypto\crypto_onetimeauth_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L3706)
+- [`crypto\crypto_onetimeauth_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4819)
 
-  **Форма вызова [`crypto_onetimeauth_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L3706):**
+  **Форма вызова [`crypto_onetimeauth_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4819):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_poly1305(input_out input_in input_inlen input_k)
@@ -1460,9 +1460,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6fba656353272e5c).
 
-- [`crypto\crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7105)
+- [`crypto\crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8001)
 
-  **Форма вызова [`crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7105):**
+  **Форма вызова [`crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8001):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_poly1305_bytes()
@@ -1474,9 +1474,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3ac714b5a1391fe1).
 
-- [`crypto\crypto_onetimeauth_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L5575)
+- [`crypto\crypto_onetimeauth_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L3753)
 
-  **Форма вызова [`crypto_onetimeauth_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L5575):**
+  **Форма вызова [`crypto_onetimeauth_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L3753):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_poly1305_final(input_state input_out)
@@ -1488,9 +1488,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5a32bbdb92e5f34a).
 
-- [`crypto\crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L5549)
+- [`crypto\crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L3724)
 
-  **Форма вызова [`crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L5549):**
+  **Форма вызова [`crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L3724):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_poly1305_init(input_state input_key)
@@ -1502,9 +1502,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_33704822936188a7).
 
-- [`crypto\crypto_onetimeauth_poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7110)
+- [`crypto\crypto_onetimeauth_poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8006)
 
-  **Форма вызова [`crypto_onetimeauth_poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7110):**
+  **Форма вызова [`crypto_onetimeauth_poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8006):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_poly1305_keybytes()
@@ -1516,9 +1516,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_46921b4e2afd74a5).
 
-- [`crypto\crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2064)
+- [`crypto\crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9647)
 
-  **Форма вызова [`crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2064):**
+  **Форма вызова [`crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9647):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_poly1305_keygen(input_k)
@@ -1530,9 +1530,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_25cf44e617415305).
 
-- [`crypto\crypto_onetimeauth_poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7115)
+- [`crypto\crypto_onetimeauth_poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8011)
 
-  **Форма вызова [`crypto_onetimeauth_poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7115):**
+  **Форма вызова [`crypto_onetimeauth_poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8011):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_poly1305_statebytes()
@@ -1544,9 +1544,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_9a10a8278da76c41).
 
-- [`crypto\crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L5563)
+- [`crypto\crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L3739)
 
-  **Форма вызова [`crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L5563):**
+  **Форма вызова [`crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L3739):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_poly1305_update(input_state input_in input_inlen)
@@ -1558,9 +1558,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a68eb2f1f134d535).
 
-- [`crypto\crypto_onetimeauth_poly1305_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2483)
+- [`crypto\crypto_onetimeauth_poly1305_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3156)
 
-  **Форма вызова [`crypto_onetimeauth_poly1305_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2483):**
+  **Форма вызова [`crypto_onetimeauth_poly1305_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3156):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_poly1305_verify(input_h input_in input_inlen input_k)
@@ -1572,9 +1572,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_55b5aa61e2facc05).
 
-- [`crypto\crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6095)
+- [`crypto\crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7034)
 
-  **Форма вызова [`crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6095):**
+  **Форма вызова [`crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7034):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_primitive()
@@ -1586,9 +1586,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_96d99ddd863829df).
 
-- [`crypto\crypto_onetimeauth_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7120)
+- [`crypto\crypto_onetimeauth_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8016)
 
-  **Форма вызова [`crypto_onetimeauth_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7120):**
+  **Форма вызова [`crypto_onetimeauth_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8016):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_statebytes()
@@ -1600,9 +1600,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7552414123145dd1).
 
-- [`crypto\crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L5601)
+- [`crypto\crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L3781)
 
-  **Форма вызова [`crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L5601):**
+  **Форма вызова [`crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L3781):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_update(input_state input_in input_inlen)
@@ -1614,9 +1614,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_19ad26f4909f76bb).
 
-- [`crypto\crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2491)
+- [`crypto\crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3166)
 
-  **Форма вызова [`crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2491):**
+  **Форма вызова [`crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3166):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_verify(input_h input_in input_inlen input_k)
@@ -1628,11 +1628,11 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0d7a4634071b7538).
 
-- [`crypto\crypto_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L23509)
+- [`crypto\crypto_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L27666)
 
   Поли 1305 ---------
 
-  **Форма вызова [`crypto_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L23509):**
+  **Форма вызова [`crypto_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L27666):**
 
   ```lm2
   crypto\monocypher\crypto_poly1305(input_mac input_message input_message_size input_key)
@@ -1644,9 +1644,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_e42d998e7a39d1a6).
 
-- [`crypto\crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L23939)
+- [`crypto\crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L27368)
 
-  **Форма вызова [`crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L23939):**
+  **Форма вызова [`crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L27368):**
 
   ```lm2
   crypto\monocypher\crypto_poly1305_final(input_ctx input_mac)
@@ -1658,9 +1658,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_3d051ae3f26dc6ff).
 
-- [`crypto\crypto_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L23928)
+- [`crypto\crypto_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L27344)
 
-  **Форма вызова [`crypto_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L23928):**
+  **Форма вызова [`crypto_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L27344):**
 
   ```lm2
   crypto\monocypher\crypto_poly1305_init(input_ctx input_key)
@@ -1672,9 +1672,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_b62de33bdd3f09f5).
 
-- [`crypto\crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L23917)
+- [`crypto\crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L27357)
 
-  **Форма вызова [`crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L23917):**
+  **Форма вызова [`crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L27357):**
 
   ```lm2
   crypto\monocypher\crypto_poly1305_update(input_ctx input_message input_message_size)
@@ -1686,14 +1686,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_1d5b01688ef6eb2c).
 
-- [`crypto\mbedtls_poly1305_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18370)
+- [`crypto\mbedtls_poly1305_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20294)
 
   Эта function генерирует код аутентификации сообщения Poly1305 (MAC).
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_poly1305_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18370):**
+  **Форма вызова [`mbedtls_poly1305_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20294):**
 
   ```lm2
   crypto\mbedtls\mbedtls_poly1305_finish(input_ctx input_mac)
@@ -1705,11 +1705,11 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_eef6f051b9d161c1).
 
-- [`crypto\mbedtls_poly1305_free`](../../docs/core_catalog/bindings/crypto.lm2#L21562)
+- [`crypto\mbedtls_poly1305_free`](../../docs/core_catalog/bindings/crypto.lm2#L25107)
 
   Эта function освобождает и очищает указанный context Poly1305.
 
-  **Форма вызова [`mbedtls_poly1305_free`](../../docs/core_catalog/bindings/crypto.lm2#L21562):**
+  **Форма вызова [`mbedtls_poly1305_free`](../../docs/core_catalog/bindings/crypto.lm2#L25107):**
 
   ```lm2
   crypto\mbedtls\mbedtls_poly1305_free(input_ctx)
@@ -1721,11 +1721,11 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0c40006b117257cf).
 
-- [`crypto\mbedtls_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L21568)
+- [`crypto\mbedtls_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L25113)
 
   Эта function инициализирует указанный context Poly1305.
 
-  **Форма вызова [`mbedtls_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L21568):**
+  **Форма вызова [`mbedtls_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L25113):**
 
   ```lm2
   crypto\mbedtls\mbedtls_poly1305_init(input_ctx)
@@ -1737,14 +1737,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_16f372a2e768825b).
 
-- [`crypto\mbedtls_poly1305_mac`](../../docs/core_catalog/bindings/crypto.lm2#L12000)
+- [`crypto\mbedtls_poly1305_mac`](../../docs/core_catalog/bindings/crypto.lm2#L12980)
 
   Эта function вычисляет Poly1305 MAC input buffer с предоставленным ключом.
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_poly1305_mac`](../../docs/core_catalog/bindings/crypto.lm2#L12000):**
+  **Форма вызова [`mbedtls_poly1305_mac`](../../docs/core_catalog/bindings/crypto.lm2#L12980):**
 
   ```lm2
   crypto\mbedtls\mbedtls_poly1305_mac(input_key input_input input_ilen input_mac)
@@ -1756,14 +1756,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d2b29457685d772b).
 
-- [`crypto\mbedtls_poly1305_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10238)
+- [`crypto\mbedtls_poly1305_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11632)
 
   Процедура проверки Poly1305.
 
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова [`mbedtls_poly1305_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10238):**
+  **Форма вызова [`mbedtls_poly1305_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11632):**
 
   ```lm2
   crypto\mbedtls\mbedtls_poly1305_self_test(input_verbose)
@@ -1775,14 +1775,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0595337b25e050f6).
 
-- [`crypto\mbedtls_poly1305_starts`](../../docs/core_catalog/bindings/crypto.lm2#L18337)
+- [`crypto\mbedtls_poly1305_starts`](../../docs/core_catalog/bindings/crypto.lm2#L20261)
 
   Эта function устанавливает одноразовый ключ аутентификации.
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_poly1305_starts`](../../docs/core_catalog/bindings/crypto.lm2#L18337):**
+  **Форма вызова [`mbedtls_poly1305_starts`](../../docs/core_catalog/bindings/crypto.lm2#L20261):**
 
   ```lm2
   crypto\mbedtls\mbedtls_poly1305_starts(input_ctx input_key)
@@ -1794,14 +1794,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ebfd5a517c50cc22).
 
-- [`crypto\mbedtls_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L18354)
+- [`crypto\mbedtls_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L20278)
 
   Эта function передает input buffer в текущие вычисления Poly1305.
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L18354):**
+  **Форма вызова [`mbedtls_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L20278):**
 
   ```lm2
   crypto\mbedtls\mbedtls_poly1305_update(input_ctx input_input input_ilen)

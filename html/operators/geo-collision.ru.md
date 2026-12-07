@@ -13,7 +13,7 @@
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
 | cute_c2 | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L12) | Двумерные проверки столкновений, контактные данные и расстояния между простыми выпуклыми фигурами. |
-| libccd | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L1098) | Обнаружение столкновений выпуклых фигур через опорные функции приложения и алгоритмы GJK или MPR. |
+| libccd | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L1268) | Обнаружение столкновений выпуклых фигур через опорные функции приложения и алгоритмы GJK или MPR. |
 
 ## Содержание
 
@@ -33,11 +33,11 @@
 | `shape`, `type`, `skin_factor` | Двумерная фигура, её тип и величина расширения границы. |
 | `p`, `h`, `radians` | Положение, преобразование или угол в радианах для построения координатного преобразования. |
 
-- [`geo\collision\c2Inflate`](../../docs/core_catalog/bindings/geo.lm2#L888)
+- [`geo\collision\c2Inflate`](../../docs/core_catalog/bindings/geo.lm2#L1021)
 
   Надувание формы.
 
-  **Форма вызова [`c2Inflate`](../../docs/core_catalog/bindings/geo.lm2#L888):**
+  **Форма вызова [`c2Inflate`](../../docs/core_catalog/bindings/geo.lm2#L1021):**
 
   ```lm2
   geo\collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
@@ -49,9 +49,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_eadfeede3e68a243).
 
-- [`geo\collision\c2Project`](../../docs/core_catalog/bindings/geo.lm2#L566)
+- [`geo\collision\c2Project`](../../docs/core_catalog/bindings/geo.lm2#L736)
 
-  **Форма вызова [`c2Project`](../../docs/core_catalog/bindings/geo.lm2#L566):**
+  **Форма вызова [`c2Project`](../../docs/core_catalog/bindings/geo.lm2#L736):**
 
   ```lm2
   geo\collision\cute_c2\c2Project(input_h input_p)
@@ -63,9 +63,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_6ae29fa33ad71b6d).
 
-- [`geo\collision\c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L685)
+- [`geo\collision\c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L855)
 
-  **Форма вызова [`c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L685):**
+  **Форма вызова [`c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L855):**
 
   ```lm2
   geo\collision\cute_c2\c2Transform(input_p input_radians)
@@ -89,9 +89,9 @@
 | `out`, `m`, `outA`, `outB` | Результат столкновения, manifold или ближайшие точки на фигурах. |
 | `use_radius`, `iterations`, `cache` | Учитывать радиусы оболочки, место для числа итераций и повторно используемый cache GJK. |
 
-- [`geo\collision\c2CastRay`](../../docs/core_catalog/bindings/geo.lm2#L554)
+- [`geo\collision\c2CastRay`](../../docs/core_catalog/bindings/geo.lm2#L708)
 
-  **Форма вызова [`c2CastRay`](../../docs/core_catalog/bindings/geo.lm2#L554):**
+  **Форма вызова [`c2CastRay`](../../docs/core_catalog/bindings/geo.lm2#L708):**
 
   ```lm2
   geo\collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
@@ -103,9 +103,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_055bc5d59d206cf4).
 
-- [`geo\collision\c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L837)
+- [`geo\collision\c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L970)
 
-  **Форма вызова [`c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L837):**
+  **Форма вызова [`c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L970):**
 
   ```lm2
   geo\collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx input_typeB input_m)
@@ -117,11 +117,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_4d9fc477aaf8834d).
 
-- [`geo\collision\c2Collided`](../../docs/core_catalog/bindings/geo.lm2#L861)
+- [`geo\collision\c2Collided`](../../docs/core_catalog/bindings/geo.lm2#L994)
 
   Общие процедуры обнаружения коллизий, полезные для игр, которые хотят использовать некоторый полиморфизм для написания более общего кода. Внутренне вызывает различные вышеуказанные function. Для AABB/кругов/капсул ax и bx игнорируются. Для полигонов ax и bx могут определять трансформации модели в мир (только для полигонов) или быть NULL для тождественных преобразований.
 
-  **Форма вызова [`c2Collided`](../../docs/core_catalog/bindings/geo.lm2#L861):**
+  **Форма вызова [`c2Collided`](../../docs/core_catalog/bindings/geo.lm2#L994):**
 
   ```lm2
   geo\collision\cute_c2\c2Collided(input_A input_ax input_typeA input_B input_bx input_typeB)
@@ -133,11 +133,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_2a2e753ef9aa55f9).
 
-- [`geo\collision\c2GJK`](../../docs/core_catalog/bindings/geo.lm2#L789)
+- [`geo\collision\c2GJK`](../../docs/core_catalog/bindings/geo.lm2#L949)
 
   Это расширенная function, предназначенная для людей, которые знают, что делают.
 
-  **Форма вызова [`c2GJK`](../../docs/core_catalog/bindings/geo.lm2#L789):**
+  **Форма вызова [`c2GJK`](../../docs/core_catalog/bindings/geo.lm2#L949):**
 
   ```lm2
   geo\collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB input_bx_ptr input_outA input_outB input_use_radius input_iterations input_cache)
@@ -149,9 +149,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_7ceb1872dc84d7b0).
 
-- [`geo\collision\c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L656)
+- [`geo\collision\c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L826)
 
-  **Форма вызова [`c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L656):**
+  **Форма вызова [`c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L826):**
 
   ```lm2
   geo\collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
@@ -163,11 +163,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_b021649bf645ab0c).
 
-- [`geo\collision\ccdGJKIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1265)
+- [`geo\collision\ccdGJKIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1414)
 
   Возвращает true, если интересуют два заданных object.
 
-  **Форма вызова [`ccdGJKIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1265):**
+  **Форма вызова [`ccdGJKIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1414):**
 
   ```lm2
   geo\collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
@@ -179,11 +179,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_6bc0a889cada71cd).
 
-- [`geo\collision\ccdGJKPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1315)
+- [`geo\collision\ccdGJKPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1445)
 
   Вычисляет проникновение obj2 в obj1. Возвращается глубина проникновения, направление и положение. Это значит, что если obj2 переводится на глубину расстояния в направлении dir, то object будут иметь соприкасающийся контакт, pos должна быть позицией в глобальных координатах, где должна иметь место сила.
 
-  **Форма вызова [`ccdGJKPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1315):**
+  **Форма вызова [`ccdGJKPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1445):**
 
   ```lm2
   geo\collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
@@ -195,11 +195,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_644b2984617de276).
 
-- [`geo\collision\ccdGJKSeparate`](../../docs/core_catalog/bindings/geo.lm2#L1292)
+- [`geo\collision\ccdGJKSeparate`](../../docs/core_catalog/bindings/geo.lm2#L1477)
 
   Эта function вычисляет вектор разделения двух object. Вектор разделения — это минимальный перевод obj2 для разделения obj1 и obj2 (без пересечения). Возвращает 0, если obj1 и obj2 пересекаются и sep заполнен вектором перевода. Если obj1 и obj2 не пересекаются, возвращается -1. Если memory allocation не удалось, возвращается -2.
 
-  **Форма вызова [`ccdGJKSeparate`](../../docs/core_catalog/bindings/geo.lm2#L1292):**
+  **Форма вызова [`ccdGJKSeparate`](../../docs/core_catalog/bindings/geo.lm2#L1477):**
 
   ```lm2
   geo\collision\libccd\ccdGJKSeparate(input_obj1 input_obj2 input_ccd input_sep)
@@ -211,11 +211,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_0eed090aaae55860).
 
-- [`geo\collision\ccdMPRIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1273)
+- [`geo\collision\ccdMPRIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1422)
 
   Возвращает true, если два заданных object пересекаются — используется алгоритм MPR.
 
-  **Форма вызова [`ccdMPRIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1273):**
+  **Форма вызова [`ccdMPRIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1422):**
 
   ```lm2
   geo\collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
@@ -237,9 +237,9 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7: obj1
-        c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7: obj2
-        c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d: ccd
+        const_void_ptr: obj1
+        const_void_ptr: obj2
+        @geo\collision\libccd\const_ccd_t: ccd
         return: int
         run:
             return: geo\collision\ccdGJKIntersect(obj1 obj2 ccd)
@@ -261,7 +261,7 @@ Examples:
 
 Проверка ожидает нативный результат: `0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lm2#L71)
+[Пример LMX](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lm2#L57) · [Проверка LMX](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lm2#L72)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -275,9 +275,9 @@ Examples:
 | `m`, `out` | Места для manifold либо результата пересечения. |
 | `verts`, `count`, `p` | Массив двумерных вершин, их число и строящийся polygon. |
 
-- [`geo\collision\c2AABBtoAABB`](../../docs/core_catalog/bindings/geo.lm2#L22)
+- [`geo\collision\c2AABBtoAABB`](../../docs/core_catalog/bindings/geo.lm2#L42)
 
-  **Форма вызова [`c2AABBtoAABB`](../../docs/core_catalog/bindings/geo.lm2#L22):**
+  **Форма вызова [`c2AABBtoAABB`](../../docs/core_catalog/bindings/geo.lm2#L42):**
 
   ```lm2
   geo\collision\cute_c2\c2AABBtoAABB(input_A input_B)
@@ -289,9 +289,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_1f7619bffab42ace).
 
-- [`geo\collision\c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L283)
+- [`geo\collision\c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L453)
 
-  **Форма вызова [`c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L283):**
+  **Форма вызова [`c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L453):**
 
   ```lm2
   geo\collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
@@ -303,9 +303,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_f7c8f917aa244f58).
 
-- [`geo\collision\c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L295)
+- [`geo\collision\c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L465)
 
-  **Форма вызова [`c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L295):**
+  **Форма вызова [`c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L465):**
 
   ```lm2
   geo\collision\cute_c2\c2AABBtoCapsule(input_A input_B)
@@ -317,9 +317,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_caac0f126563c0df).
 
-- [`geo\collision\c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L308)
+- [`geo\collision\c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L478)
 
-  **Форма вызова [`c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L308):**
+  **Форма вызова [`c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L478):**
 
   ```lm2
   geo\collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
@@ -331,9 +331,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_2164ef3867deaa90).
 
-- [`geo\collision\c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L322)
+- [`geo\collision\c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L492)
 
-  **Форма вызова [`c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L322):**
+  **Форма вызова [`c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L492):**
 
   ```lm2
   geo\collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
@@ -345,11 +345,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_e19f2804269d45a0).
 
-- [`geo\collision\c2AABBtoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L338)
+- [`geo\collision\c2AABBtoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L508)
 
   Формирует c2Poly и использует c2PolytoPolyManifold.
 
-  **Форма вызова [`c2AABBtoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L338):**
+  **Форма вызова [`c2AABBtoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L508):**
 
   ```lm2
   geo\collision\cute_c2\c2AABBtoPolyManifold(input_A input_B input_bx input_m)
@@ -361,9 +361,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_05fcbf54452de098).
 
-- [`geo\collision\c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L34)
+- [`geo\collision\c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L64)
 
-  **Форма вызова [`c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L34):**
+  **Форма вызова [`c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L64):**
 
   ```lm2
   geo\collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
@@ -375,9 +375,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_52b77997513b0e97).
 
-- [`geo\collision\c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L351)
+- [`geo\collision\c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L521)
 
-  **Форма вызова [`c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L351):**
+  **Форма вызова [`c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L521):**
 
   ```lm2
   geo\collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
@@ -389,9 +389,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_576e713c2fcbef54).
 
-- [`geo\collision\c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L365)
+- [`geo\collision\c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L535)
 
-  **Форма вызова [`c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L365):**
+  **Форма вызова [`c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L535):**
 
   ```lm2
   geo\collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
@@ -403,9 +403,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_1b96a912e50f5a2c).
 
-- [`geo\collision\c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L380)
+- [`geo\collision\c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L550)
 
-  **Форма вызова [`c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L380):**
+  **Форма вызова [`c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L550):**
 
   ```lm2
   geo\collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
@@ -417,9 +417,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_e243a2dbb850e17d).
 
-- [`geo\collision\c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L392)
+- [`geo\collision\c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L562)
 
-  **Форма вызова [`c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L392):**
+  **Форма вызова [`c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L562):**
 
   ```lm2
   geo\collision\cute_c2\c2CircletoAABB(input_A input_B)
@@ -431,9 +431,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_1894ad112fcaaf21).
 
-- [`geo\collision\c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L405)
+- [`geo\collision\c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L575)
 
-  **Форма вызова [`c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L405):**
+  **Форма вызова [`c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L575):**
 
   ```lm2
   geo\collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
@@ -445,11 +445,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_be428887cfa981cd).
 
-- [`geo\collision\c2CircletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L418)
+- [`geo\collision\c2CircletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L588)
 
   См.: https://randygaul.github.io/math/collision-detection/2014/07/01/Distance-Point-to-Line-Segment.html.
 
-  **Форма вызова [`c2CircletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L418):**
+  **Форма вызова [`c2CircletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L588):**
 
   ```lm2
   geo\collision\cute_c2\c2CircletoCapsule(input_A input_B)
@@ -461,9 +461,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_c819d89ca70b8a41).
 
-- [`geo\collision\c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L431)
+- [`geo\collision\c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L601)
 
-  **Форма вызова [`c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L431):**
+  **Форма вызова [`c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L601):**
 
   ```lm2
   geo\collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
@@ -475,11 +475,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_9906dc148100cb9c).
 
-- [`geo\collision\c2CircletoCircle`](../../docs/core_catalog/bindings/geo.lm2#L47)
+- [`geo\collision\c2CircletoCircle`](../../docs/core_catalog/bindings/geo.lm2#L87)
 
   boolean обнаружение столкновений, эти версии работают быстрее, чем версии коллектора, но дают только результат YES/нет результата.
 
-  **Форма вызова [`c2CircletoCircle`](../../docs/core_catalog/bindings/geo.lm2#L47):**
+  **Форма вызова [`c2CircletoCircle`](../../docs/core_catalog/bindings/geo.lm2#L87):**
 
   ```lm2
   geo\collision\cute_c2\c2CircletoCircle(input_A input_B)
@@ -491,11 +491,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_c7c06695b6a0cf60).
 
-- [`geo\collision\c2CircletoCircleManifold`](../../docs/core_catalog/bindings/geo.lm2#L447)
+- [`geo\collision\c2CircletoCircleManifold`](../../docs/core_catalog/bindings/geo.lm2#L617)
 
   создание многообразия. Эти function (обычно) медленнее, чем boolean версии, но вычисляют одну или две точки, представляющие плоскость контакта. Эта информация обычно необходима для разрешения и предотвращения столкновений фигур. Если конфликта не произошло, элемент счетчика структуры коллектора устанавливается на 0.
 
-  **Форма вызова [`c2CircletoCircleManifold`](../../docs/core_catalog/bindings/geo.lm2#L447):**
+  **Форма вызова [`c2CircletoCircleManifold`](../../docs/core_catalog/bindings/geo.lm2#L617):**
 
   ```lm2
   geo\collision\cute_c2\c2CircletoCircleManifold(input_A input_B input_m)
@@ -507,9 +507,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_61ba49f01970b4b9).
 
-- [`geo\collision\c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L476)
+- [`geo\collision\c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L631)
 
-  **Форма вызова [`c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L476):**
+  **Форма вызова [`c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L631):**
 
   ```lm2
   geo\collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
@@ -521,9 +521,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_7919335e68a0564b).
 
-- [`geo\collision\c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L462)
+- [`geo\collision\c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L646)
 
-  **Форма вызова [`c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L462):**
+  **Форма вызова [`c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L646):**
 
   ```lm2
   geo\collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
@@ -535,11 +535,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_4448a7849196aca6).
 
-- [`geo\collision\c2Hull`](../../docs/core_catalog/bindings/geo.lm2#L902)
+- [`geo\collision\c2Hull`](../../docs/core_catalog/bindings/geo.lm2#L1035)
 
   Вычисляет двумерную выпуклую оболочку. Ничего не будет делать, если подано менее двух вертов. Если указано более C2_MAX_POLYGON_VERTS, дополнительные параметры игнорируются.
 
-  **Форма вызова [`c2Hull`](../../docs/core_catalog/bindings/geo.lm2#L902):**
+  **Форма вызова [`c2Hull`](../../docs/core_catalog/bindings/geo.lm2#L1035):**
 
   ```lm2
   geo\collision\cute_c2\c2Hull(input_verts input_count)
@@ -551,11 +551,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_3e522ed6e3d77237).
 
-- [`geo\collision\c2MakePoly`](../../docs/core_catalog/bindings/geo.lm2#L954)
+- [`geo\collision\c2MakePoly`](../../docs/core_catalog/bindings/geo.lm2#L1124)
 
   запускает c2Hull и c2Norms, предполагает, что для p->verts и p->count установлены действительные значения
 
-  **Форма вызова [`c2MakePoly`](../../docs/core_catalog/bindings/geo.lm2#L954):**
+  **Форма вызова [`c2MakePoly`](../../docs/core_catalog/bindings/geo.lm2#L1124):**
 
   ```lm2
   geo\collision\cute_c2\c2MakePoly(input_p)
@@ -567,9 +567,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_0905d734027bce8c).
 
-- [`geo\collision\c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L758)
+- [`geo\collision\c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L1075)
 
-  **Форма вызова [`c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L758):**
+  **Форма вызова [`c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L1075):**
 
   ```lm2
   geo\collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
@@ -581,11 +581,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_a3a0c33938ca43e7).
 
-- [`geo\collision\c2PolytoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L742)
+- [`geo\collision\c2PolytoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L1096)
 
   Полный обзор алгоритма см. в лекции Дирка Грегориуса 2013 GDC  по теореме о разделяющей оси. Краткое описание: Испытание A на гранях B, испытание B на гранях A. Определить опорную и инцидентную формы (обозначенные r и i соответственно). Определить опорную грань как ось минимального проникновения. Найти падающую грань, которая наиболее антинормальна. Обрезать инцидентную грань по боковым плоскостям эталонной грани. Сохранять все точки позади эталонной грани.
 
-  **Форма вызова [`c2PolytoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L742):**
+  **Форма вызова [`c2PolytoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L1096):**
 
   ```lm2
   geo\collision\cute_c2\c2PolytoPolyManifold(input_A input_ax input_B input_bx input_m)
@@ -597,9 +597,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_a31968e15b3df06d).
 
-- [`geo\collision\c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L490)
+- [`geo\collision\c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L660)
 
-  **Форма вызова [`c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L490):**
+  **Форма вызова [`c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L660):**
 
   ```lm2
   geo\collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
@@ -611,9 +611,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_47d8caef8e09a0e3).
 
-- [`geo\collision\c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L504)
+- [`geo\collision\c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L674)
 
-  **Форма вызова [`c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L504):**
+  **Форма вызова [`c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L674):**
 
   ```lm2
   geo\collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
@@ -625,11 +625,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_22e87aaee1258a76).
 
-- [`geo\collision\c2RaytoCircle`](../../docs/core_catalog/bindings/geo.lm2#L520)
+- [`geo\collision\c2RaytoCircle`](../../docs/core_catalog/bindings/geo.lm2#L690)
 
   Вывод операций с лучами помещается в структуру c2Raycast, которая представляет местоположение попадания луча. параметр out не содержит значимой информации, если эти функции возвращают 0
 
-  **Форма вызова [`c2RaytoCircle`](../../docs/core_catalog/bindings/geo.lm2#L520):**
+  **Форма вызова [`c2RaytoCircle`](../../docs/core_catalog/bindings/geo.lm2#L690):**
 
   ```lm2
   geo\collision\cute_c2\c2RaytoCircle(input_A input_B input_out)
@@ -641,9 +641,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_6e06e5206151a291).
 
-- [`geo\collision\c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L536)
+- [`geo\collision\c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L724)
 
-  **Форма вызова [`c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L536):**
+  **Форма вызова [`c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L724):**
 
   ```lm2
   geo\collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
@@ -665,8 +665,8 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.c2Circle: A
-        c.c2Circle: B
+        geo\collision\cute_c2\c2Circle: A
+        geo\collision\cute_c2\c2Circle: B
         return: int
         run:
             return: geo\collision\c2CircletoCircle(A B)
@@ -681,7 +681,7 @@ Examples:
 
 Проверка ожидает нативный результат: `1`.
 
-[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lm2#L49) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lm2#L63)
+[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lm2#L50) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lm2#L64)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -696,9 +696,9 @@ Examples:
 | `witness` | Место для ближайшей точки на фигуре. |
 | `q`, `angle`, `axis` | Кватернион, угол в радианах и ось поворота для установки/чтения ориентации. |
 
-- [`geo\collision\c2Dot`](../../docs/core_catalog/bindings/geo.lm2#L227)
+- [`geo\collision\c2Dot`](../../docs/core_catalog/bindings/geo.lm2#L367)
 
-  **Форма вызова [`c2Dot`](../../docs/core_catalog/bindings/geo.lm2#L227):**
+  **Форма вызова [`c2Dot`](../../docs/core_catalog/bindings/geo.lm2#L367):**
 
   ```lm2
   geo\collision\cute_c2\c2Dot(input_a input_b)
@@ -710,9 +710,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_88ea02d6ebf2df28).
 
-- [`geo\collision\ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1372)
+- [`geo\collision\ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1521)
 
-  **Форма вызова [`ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1372):**
+  **Форма вызова [`ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1521):**
 
   ```lm2
   geo\collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
@@ -724,11 +724,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_93240ac296a61c3b).
 
-- [`geo\collision\ccdVec3Cross`](../../docs/core_catalog/bindings/geo.lm2#L1506)
+- [`geo\collision\ccdVec3Cross`](../../docs/core_catalog/bindings/geo.lm2#L1655)
 
   Перекрестное произведение: d = a x b.
 
-  **Форма вызова [`ccdVec3Cross`](../../docs/core_catalog/bindings/geo.lm2#L1506):**
+  **Форма вызова [`ccdVec3Cross`](../../docs/core_catalog/bindings/geo.lm2#L1655):**
 
   ```lm2
   geo\collision\libccd\ccdVec3Cross(input_d input_a input_b)
@@ -740,11 +740,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_c4ca968e6236c1df).
 
-- [`geo\collision\ccdVec3Dot`](../../docs/core_catalog/bindings/geo.lm2#L1161)
+- [`geo\collision\ccdVec3Dot`](../../docs/core_catalog/bindings/geo.lm2#L1770)
 
   Скалярное произведение двух векторов.
 
-  **Форма вызова [`ccdVec3Dot`](../../docs/core_catalog/bindings/geo.lm2#L1161):**
+  **Форма вызова [`ccdVec3Dot`](../../docs/core_catalog/bindings/geo.lm2#L1770):**
 
   ```lm2
   geo\collision\libccd\ccdVec3Dot(input_a input_b)
@@ -756,11 +756,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_9ba547e077fffd17).
 
-- [`geo\collision\ccdVec3PointSegmentDist2`](../../docs/core_catalog/bindings/geo.lm2#L1216)
+- [`geo\collision\ccdVec3PointSegmentDist2`](../../docs/core_catalog/bindings/geo.lm2#L1707)
 
   Возвращает расстояние^2 от точки P до сегмента ab. Если свидетель не NULL, он заполняется координатами точки, от которой было вычислено расстояние до точки P.
 
-  **Форма вызова [`ccdVec3PointSegmentDist2`](../../docs/core_catalog/bindings/geo.lm2#L1216):**
+  **Форма вызова [`ccdVec3PointSegmentDist2`](../../docs/core_catalog/bindings/geo.lm2#L1707):**
 
   ```lm2
   geo\collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witness)
@@ -772,11 +772,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_3a8687f038a297c4).
 
-- [`geo\collision\ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/geo.lm2#L1236)
+- [`geo\collision\ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/geo.lm2#L1689)
 
   Возвращает расстояние^2 точки P от треугольника, образованного тройкой a, b, c. Если указан вектор-свидетель, он заполняется координатами точки, от которой было вычислено расстояние до точки P.
 
-  **Форма вызова [`ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/geo.lm2#L1236):**
+  **Форма вызова [`ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/geo.lm2#L1689):**
 
   ```lm2
   geo\collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_witness)
@@ -798,9 +798,9 @@ Examples:
 | `x`, `y`, `z`, `radians` | Координаты компонентов и угол поворота в радианах. |
 | `s`, `k`, `val`, `lo`, `hi` | Скалярный множитель, значение заполнения либо границы ограничения. |
 
-- [`geo\collision\c2Absv`](../../docs/core_catalog/bindings/geo.lm2#L118)
+- [`geo\collision\c2Absv`](../../docs/core_catalog/bindings/geo.lm2#L258)
 
-  **Форма вызова [`c2Absv`](../../docs/core_catalog/bindings/geo.lm2#L118):**
+  **Форма вызова [`c2Absv`](../../docs/core_catalog/bindings/geo.lm2#L258):**
 
   ```lm2
   geo\collision\cute_c2\c2Absv(input_a)
@@ -812,9 +812,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_b9a7de0b6dac141a).
 
-- [`geo\collision\c2Add`](../../docs/core_catalog/bindings/geo.lm2#L186)
+- [`geo\collision\c2Add`](../../docs/core_catalog/bindings/geo.lm2#L326)
 
-  **Форма вызова [`c2Add`](../../docs/core_catalog/bindings/geo.lm2#L186):**
+  **Форма вызова [`c2Add`](../../docs/core_catalog/bindings/geo.lm2#L326):**
 
   ```lm2
   geo\collision\cute_c2\c2Add(input_a input_b)
@@ -826,9 +826,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_ca799efe0a30c69f).
 
-- [`geo\collision\c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L913)
+- [`geo\collision\c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L1046)
 
-  **Форма вызова [`c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L913):**
+  **Форма вызова [`c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L1046):**
 
   ```lm2
   geo\collision\cute_c2\c2BBVerts(input_out input_bb)
@@ -840,9 +840,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_1b7869f7eba89ded).
 
-- [`geo\collision\c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L123)
+- [`geo\collision\c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L263)
 
-  **Форма вызова [`c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L123):**
+  **Форма вызова [`c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L263):**
 
   ```lm2
   geo\collision\cute_c2\c2CCW90(input_a)
@@ -854,9 +854,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_be2125befcecddff).
 
-- [`geo\collision\c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L156)
+- [`geo\collision\c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L296)
 
-  **Форма вызова [`c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L156):**
+  **Форма вызова [`c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L296):**
 
   ```lm2
   geo\collision\cute_c2\c2Clampv(input_a input_lo input_hi)
@@ -868,9 +868,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_bbeb0aef16e7b22b).
 
-- [`geo\collision\c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L221)
+- [`geo\collision\c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L361)
 
-  **Форма вызова [`c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L221):**
+  **Форма вызова [`c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L361):**
 
   ```lm2
   geo\collision\cute_c2\c2Det2(input_a input_b)
@@ -882,9 +882,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_7ac7997858a16472).
 
-- [`geo\collision\c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L577)
+- [`geo\collision\c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L747)
 
-  **Форма вызова [`c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L577):**
+  **Форма вызова [`c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L747):**
 
   ```lm2
   geo\collision\cute_c2\c2Dist(input_h input_p)
@@ -896,9 +896,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_12ddcb4e56d43fc9).
 
-- [`geo\collision\c2Div`](../../docs/core_catalog/bindings/geo.lm2#L668)
+- [`geo\collision\c2Div`](../../docs/core_catalog/bindings/geo.lm2#L838)
 
-  **Форма вызова [`c2Div`](../../docs/core_catalog/bindings/geo.lm2#L668):**
+  **Форма вызова [`c2Div`](../../docs/core_catalog/bindings/geo.lm2#L838):**
 
   ```lm2
   geo\collision\cute_c2\c2Div(input_a input_b)
@@ -910,9 +910,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_c81faf46273d02a5).
 
-- [`geo\collision\c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L165)
+- [`geo\collision\c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L305)
 
-  **Форма вызова [`c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L165):**
+  **Форма вызова [`c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L305):**
 
   ```lm2
   geo\collision\cute_c2\c2Hmax(input_a)
@@ -924,9 +924,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_b2f7e81014b74b83).
 
-- [`geo\collision\c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L170)
+- [`geo\collision\c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L310)
 
-  **Форма вызова [`c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L170):**
+  **Форма вызова [`c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L310):**
 
   ```lm2
   geo\collision\cute_c2\c2Hmin(input_a)
@@ -938,9 +938,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_c6cde31c783ab631).
 
-- [`geo\collision\c2Len`](../../docs/core_catalog/bindings/geo.lm2#L175)
+- [`geo\collision\c2Len`](../../docs/core_catalog/bindings/geo.lm2#L315)
 
-  **Форма вызова [`c2Len`](../../docs/core_catalog/bindings/geo.lm2#L175):**
+  **Форма вызова [`c2Len`](../../docs/core_catalog/bindings/geo.lm2#L315):**
 
   ```lm2
   geo\collision\cute_c2\c2Len(input_a)
@@ -952,9 +952,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_5ba1c9535dcd7c18).
 
-- [`geo\collision\c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L640)
+- [`geo\collision\c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L810)
 
-  **Форма вызова [`c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L640):**
+  **Форма вызова [`c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L810):**
 
   ```lm2
   geo\collision\cute_c2\c2Lerp(input_a input_b input_t)
@@ -966,9 +966,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_49359d19b3e9c8d1).
 
-- [`geo\collision\c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L192)
+- [`geo\collision\c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L332)
 
-  **Форма вызова [`c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L192):**
+  **Форма вызова [`c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L332):**
 
   ```lm2
   geo\collision\cute_c2\c2Maxv(input_a input_b)
@@ -980,9 +980,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_870fb96f32e3cd08).
 
-- [`geo\collision\c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L198)
+- [`geo\collision\c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L338)
 
-  **Форма вызова [`c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L198):**
+  **Форма вызова [`c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L338):**
 
   ```lm2
   geo\collision\cute_c2\c2Minv(input_a input_b)
@@ -994,9 +994,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_cdc81af6b117d57a).
 
-- [`geo\collision\c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L70)
+- [`geo\collision\c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L190)
 
-  **Форма вызова [`c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L70):**
+  **Форма вызова [`c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L190):**
 
   ```lm2
   geo\collision\cute_c2\c2Mulmm(input_a input_b)
@@ -1008,9 +1008,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_b0e6e39224bd9ad0).
 
-- [`geo\collision\c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L76)
+- [`geo\collision\c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L196)
 
-  **Форма вызова [`c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L76):**
+  **Форма вызова [`c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L196):**
 
   ```lm2
   geo\collision\cute_c2\c2MulmmT(input_a input_b)
@@ -1022,9 +1022,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_17a42b77ed2e75aa).
 
-- [`geo\collision\c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L589)
+- [`geo\collision\c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L759)
 
-  **Форма вызова [`c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L589):**
+  **Форма вызова [`c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L759):**
 
   ```lm2
   geo\collision\cute_c2\c2Mulmv(input_a input_b)
@@ -1036,9 +1036,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_306c0ae98c8c896a).
 
-- [`geo\collision\c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L595)
+- [`geo\collision\c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L765)
 
-  **Форма вызова [`c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L595):**
+  **Форма вызова [`c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L765):**
 
   ```lm2
   geo\collision\cute_c2\c2MulmvT(input_a input_b)
@@ -1050,9 +1050,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_cc3917f65799ab84).
 
-- [`geo\collision\c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L88)
+- [`geo\collision\c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L218)
 
-  **Форма вызова [`c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L88):**
+  **Форма вызова [`c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L218):**
 
   ```lm2
   geo\collision\cute_c2\c2Mulrr(input_a input_b)
@@ -1064,9 +1064,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_3bea752901c588eb).
 
-- [`geo\collision\c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L94)
+- [`geo\collision\c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L224)
 
-  **Форма вызова [`c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L94):**
+  **Форма вызова [`c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L224):**
 
   ```lm2
   geo\collision\cute_c2\c2MulrrT(input_a input_b)
@@ -1078,9 +1078,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_641d7d6099c28a85).
 
-- [`geo\collision\c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L607)
+- [`geo\collision\c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L777)
 
-  **Форма вызова [`c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L607):**
+  **Форма вызова [`c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L777):**
 
   ```lm2
   geo\collision\cute_c2\c2Mulrv(input_a input_b)
@@ -1092,9 +1092,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_316a29dcf84e3ee7).
 
-- [`geo\collision\c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L613)
+- [`geo\collision\c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L783)
 
-  **Форма вызова [`c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L613):**
+  **Форма вызова [`c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L783):**
 
   ```lm2
   geo\collision\cute_c2\c2MulrvT(input_a input_b)
@@ -1106,9 +1106,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_3eaeb4232e4f10c3).
 
-- [`geo\collision\c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L674)
+- [`geo\collision\c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L844)
 
-  **Форма вызова [`c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L674):**
+  **Форма вызова [`c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L844):**
 
   ```lm2
   geo\collision\cute_c2\c2Mulvs(input_a input_b)
@@ -1120,9 +1120,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_131a5aea0bf81ac8).
 
-- [`geo\collision\c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L204)
+- [`geo\collision\c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L344)
 
-  **Форма вызова [`c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L204):**
+  **Форма вызова [`c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L344):**
 
   ```lm2
   geo\collision\cute_c2\c2Mulvv(input_a input_b)
@@ -1134,9 +1134,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_0ea98f9859ae4f14).
 
-- [`geo\collision\c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L697)
+- [`geo\collision\c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L867)
 
-  **Форма вызова [`c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L697):**
+  **Форма вызова [`c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L867):**
 
   ```lm2
   geo\collision\cute_c2\c2Mulxh(input_a input_b)
@@ -1148,9 +1148,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_f865084132de49d5).
 
-- [`geo\collision\c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L703)
+- [`geo\collision\c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L873)
 
-  **Форма вызова [`c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L703):**
+  **Форма вызова [`c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L873):**
 
   ```lm2
   geo\collision\cute_c2\c2MulxhT(input_a input_b)
@@ -1162,9 +1162,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_26270bc9116224df).
 
-- [`geo\collision\c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L715)
+- [`geo\collision\c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L885)
 
-  **Форма вызова [`c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L715):**
+  **Форма вызова [`c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L885):**
 
   ```lm2
   geo\collision\cute_c2\c2Mulxv(input_a input_b)
@@ -1176,9 +1176,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_be6ea5534d175035).
 
-- [`geo\collision\c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L721)
+- [`geo\collision\c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L891)
 
-  **Форма вызова [`c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L721):**
+  **Форма вызова [`c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L891):**
 
   ```lm2
   geo\collision\cute_c2\c2MulxvT(input_a input_b)
@@ -1190,9 +1190,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_cd7217af35070468).
 
-- [`geo\collision\c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L239)
+- [`geo\collision\c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L389)
 
-  **Форма вызова [`c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L239):**
+  **Форма вызова [`c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L389):**
 
   ```lm2
   geo\collision\cute_c2\c2Mulxx(input_a input_b)
@@ -1204,9 +1204,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_f3fdfcd919f841f5).
 
-- [`geo\collision\c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L245)
+- [`geo\collision\c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L395)
 
-  **Форма вызова [`c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L245):**
+  **Форма вызова [`c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L395):**
 
   ```lm2
   geo\collision\cute_c2\c2MulxxT(input_a input_b)
@@ -1218,9 +1218,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_5b04858576c94dd6).
 
-- [`geo\collision\c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L128)
+- [`geo\collision\c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L268)
 
-  **Форма вызова [`c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L128):**
+  **Форма вызова [`c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L268):**
 
   ```lm2
   geo\collision\cute_c2\c2Neg(input_a)
@@ -1232,9 +1232,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_d3e4b43f5bf1ba24).
 
-- [`geo\collision\c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L133)
+- [`geo\collision\c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L273)
 
-  **Форма вызова [`c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L133):**
+  **Форма вызова [`c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L273):**
 
   ```lm2
   geo\collision\cute_c2\c2Norm(input_a)
@@ -1246,9 +1246,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_1179e64d6de84967).
 
-- [`geo\collision\c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L926)
+- [`geo\collision\c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L1059)
 
-  **Форма вызова [`c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L926):**
+  **Форма вызова [`c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L1059):**
 
   ```lm2
   geo\collision\cute_c2\c2Norms(input_verts input_norms input_count)
@@ -1260,11 +1260,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_3cca7066ae2f56b0).
 
-- [`geo\collision\c2Origin`](../../docs/core_catalog/bindings/geo.lm2#L58)
+- [`geo\collision\c2Origin`](../../docs/core_catalog/bindings/geo.lm2#L168)
 
   полупространственные операции
 
-  **Форма вызова [`c2Origin`](../../docs/core_catalog/bindings/geo.lm2#L58):**
+  **Форма вызова [`c2Origin`](../../docs/core_catalog/bindings/geo.lm2#L168):**
 
   ```lm2
   geo\collision\cute_c2\c2Origin(input_h)
@@ -1276,9 +1276,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_1d00b18f9f17d0a9).
 
-- [`geo\collision\c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L627)
+- [`geo\collision\c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L797)
 
-  **Форма вызова [`c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L627):**
+  **Форма вызова [`c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L797):**
 
   ```lm2
   geo\collision\cute_c2\c2Parallel(input_a input_b input_kTol)
@@ -1290,11 +1290,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_a050842712e1f701).
 
-- [`geo\collision\c2Rot`](../../docs/core_catalog/bindings/geo.lm2#L256)
+- [`geo\collision\c2Rot`](../../docs/core_catalog/bindings/geo.lm2#L426)
 
   ротация
 
-  **Форма вызова [`c2Rot`](../../docs/core_catalog/bindings/geo.lm2#L256):**
+  **Форма вызова [`c2Rot`](../../docs/core_catalog/bindings/geo.lm2#L426):**
 
   ```lm2
   geo\collision\cute_c2\c2Rot(input_radians)
@@ -1306,9 +1306,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_c8d948d0d4b2b826).
 
-- [`geo\collision\c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L935)
+- [`geo\collision\c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L1105)
 
-  **Форма вызова [`c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L935):**
+  **Форма вызова [`c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L1105):**
 
   ```lm2
   geo\collision\cute_c2\c2RotIdentity()
@@ -1320,9 +1320,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_63e02f002374c80d).
 
-- [`geo\collision\c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L103)
+- [`geo\collision\c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L233)
 
-  **Форма вызова [`c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L103):**
+  **Форма вызова [`c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L233):**
 
   ```lm2
   geo\collision\cute_c2\c2RotX(input_r)
@@ -1334,9 +1334,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_d7e47d1318d6199b).
 
-- [`geo\collision\c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L108)
+- [`geo\collision\c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L238)
 
-  **Форма вызова [`c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L108):**
+  **Форма вызова [`c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L238):**
 
   ```lm2
   geo\collision\cute_c2\c2RotY(input_r)
@@ -1348,9 +1348,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_ffd0c710f631085c).
 
-- [`geo\collision\c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L138)
+- [`geo\collision\c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L278)
 
-  **Форма вызова [`c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L138):**
+  **Форма вызова [`c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L278):**
 
   ```lm2
   geo\collision\cute_c2\c2SafeNorm(input_a)
@@ -1362,9 +1362,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_521b2a5c55901219).
 
-- [`geo\collision\c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L874)
+- [`geo\collision\c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L1007)
 
-  **Форма вызова [`c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L874):**
+  **Форма вызова [`c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L1007):**
 
   ```lm2
   geo\collision\cute_c2\c2SinCos(input_radians input_s input_c)
@@ -1376,9 +1376,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_208a01a5937e2dae).
 
-- [`geo\collision\c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L143)
+- [`geo\collision\c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L283)
 
-  **Форма вызова [`c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L143):**
+  **Форма вызова [`c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L283):**
 
   ```lm2
   geo\collision\cute_c2\c2Skew(input_a)
@@ -1390,9 +1390,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_ca6aa26a754ed7ef).
 
-- [`geo\collision\c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L210)
+- [`geo\collision\c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L350)
 
-  **Форма вызова [`c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L210):**
+  **Форма вызова [`c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L350):**
 
   ```lm2
   geo\collision\cute_c2\c2Sub(input_a input_b)
@@ -1404,11 +1404,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_2b4562bc06015fea).
 
-- [`geo\collision\c2TOI`](../../docs/core_catalog/bindings/geo.lm2#L816)
+- [`geo\collision\c2TOI`](../../docs/core_catalog/bindings/geo.lm2#L918)
 
   Это расширенная function, предназначенная для людей, которые знают, что делают.
 
-  **Форма вызова [`c2TOI`](../../docs/core_catalog/bindings/geo.lm2#L816):**
+  **Форма вызова [`c2TOI`](../../docs/core_catalog/bindings/geo.lm2#L918):**
 
   ```lm2
   geo\collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B input_typeB input_bx_ptr input_vB input_use_radius)
@@ -1420,11 +1420,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_4702357cd5335eb2).
 
-- [`geo\collision\c2V`](../../docs/core_catalog/bindings/geo.lm2#L270)
+- [`geo\collision\c2V`](../../docs/core_catalog/bindings/geo.lm2#L440)
 
   Остальные function в части, содержащей только заголовок, предназначены для внутреннего использования и используют личные соглашения об именах автора. Рекомендуется использовать собственную математическую библиотеку вместо встроенной в cute_c2, но для тех, кому интересно или интересно попробовать ее, вот подробности:
 
-  **Форма вызова [`c2V`](../../docs/core_catalog/bindings/geo.lm2#L270):**
+  **Форма вызова [`c2V`](../../docs/core_catalog/bindings/geo.lm2#L440):**
 
   ```lm2
   geo\collision\cute_c2\c2V(input_x input_y)
@@ -1436,11 +1436,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_c53f564f8928f7a7).
 
-- [`geo\collision\c2xIdentity`](../../docs/core_catalog/bindings/geo.lm2#L944)
+- [`geo\collision\c2xIdentity`](../../docs/core_catalog/bindings/geo.lm2#L1114)
 
   трансформировать операции
 
-  **Форма вызова [`c2xIdentity`](../../docs/core_catalog/bindings/geo.lm2#L944):**
+  **Форма вызова [`c2xIdentity`](../../docs/core_catalog/bindings/geo.lm2#L1114):**
 
   ```lm2
   geo\collision\cute_c2\c2xIdentity()
@@ -1452,11 +1452,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_114e3c20083ecd0c).
 
-- [`geo\collision\ccdEq`](../../docs/core_catalog/bindings/geo.lm2#L1109)
+- [`geo\collision\ccdEq`](../../docs/core_catalog/bindings/geo.lm2#L1329)
 
   Возвращает true, если a и b равны. *
 
-  **Форма вызова [`ccdEq`](../../docs/core_catalog/bindings/geo.lm2#L1109):**
+  **Форма вызова [`ccdEq`](../../docs/core_catalog/bindings/geo.lm2#L1329):**
 
   ```lm2
   geo\collision\libccd\ccdEq(input_a input_b)
@@ -1468,11 +1468,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_18caf5ebfbf9e9b5).
 
-- [`geo\collision\ccdFirstDirDefault`](../../docs/core_catalog/bindings/geo.lm2#L1250)
+- [`geo\collision\ccdFirstDirDefault`](../../docs/core_catalog/bindings/geo.lm2#L1399)
 
   Первое направление по умолчанию.
 
-  **Форма вызова [`ccdFirstDirDefault`](../../docs/core_catalog/bindings/geo.lm2#L1250):**
+  **Форма вызова [`ccdFirstDirDefault`](../../docs/core_catalog/bindings/geo.lm2#L1399):**
 
   ```lm2
   geo\collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
@@ -1484,11 +1484,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_918d28002d0c9ea3).
 
-- [`geo\collision\ccdIsZero`](../../docs/core_catalog/bindings/geo.lm2#L1119)
+- [`geo\collision\ccdIsZero`](../../docs/core_catalog/bindings/geo.lm2#L1339)
 
   Возвращает true, если val равно нулю. *
 
-  **Форма вызова [`ccdIsZero`](../../docs/core_catalog/bindings/geo.lm2#L1119):**
+  **Форма вызова [`ccdIsZero`](../../docs/core_catalog/bindings/geo.lm2#L1339):**
 
   ```lm2
   geo\collision\libccd\ccdIsZero(input_val)
@@ -1500,11 +1500,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_ffea12cdf4f1104c).
 
-- [`geo\collision\ccdMPRPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1328)
+- [`geo\collision\ccdMPRPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1458)
 
   Вычисляет проникновение obj2 в obj1. Возвращаются глубина проникновения, направление и положение, т. е. если obj2 перемещается по вычисленной глубине в результирующем направлении, obj1 и obj2 будут иметь соприкасающийся контакт. Позиция — это точка в глобальных координатах, где должна иметь место сила.
 
-  **Форма вызова [`ccdMPRPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1328):**
+  **Форма вызова [`ccdMPRPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1458):**
 
   ```lm2
   geo\collision\libccd\ccdMPRPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
@@ -1516,9 +1516,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_4c3090e68d08eb34).
 
-- [`geo\collision\ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1410)
+- [`geo\collision\ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1544)
 
-  **Форма вызова [`ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1410):**
+  **Форма вызова [`ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1544):**
 
   ```lm2
   geo\collision\libccd\ccdQuatCopy(input_dest input_src)
@@ -1530,11 +1530,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_2c9f763769c345de).
 
-- [`geo\collision\ccdQuatInvert`](../../docs/core_catalog/bindings/geo.lm2#L1531)
+- [`geo\collision\ccdQuatInvert`](../../docs/core_catalog/bindings/geo.lm2#L1718)
 
   Инвертирует кватернион. В случае успеха возвращает 0.
 
-  **Форма вызова [`ccdQuatInvert`](../../docs/core_catalog/bindings/geo.lm2#L1531):**
+  **Форма вызова [`ccdQuatInvert`](../../docs/core_catalog/bindings/geo.lm2#L1718):**
 
   ```lm2
   geo\collision\libccd\ccdQuatInvert(input_q)
@@ -1546,9 +1546,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_7b9683dbd9ca0f47).
 
-- [`geo\collision\ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1399)
+- [`geo\collision\ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1533)
 
-  **Форма вызова [`ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1399):**
+  **Форма вызова [`ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1533):**
 
   ```lm2
   geo\collision\libccd\ccdQuatInvert2(input_dest input_src)
@@ -1560,9 +1560,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_054c48d1ee8a64c6).
 
-- [`geo\collision\ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1135)
+- [`geo\collision\ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1744)
 
-  **Форма вызова [`ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1135):**
+  **Форма вызова [`ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1744):**
 
   ```lm2
   geo\collision\libccd\ccdQuatLen(input_q)
@@ -1574,11 +1574,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_c79d0e55fd6915da).
 
-- [`geo\collision\ccdQuatLen2`](../../docs/core_catalog/bindings/geo.lm2#L1141)
+- [`geo\collision\ccdQuatLen2`](../../docs/core_catalog/bindings/geo.lm2#L1750)
 
   * INLINES ***
 
-  **Форма вызова [`ccdQuatLen2`](../../docs/core_catalog/bindings/geo.lm2#L1141):**
+  **Форма вызова [`ccdQuatLen2`](../../docs/core_catalog/bindings/geo.lm2#L1750):**
 
   ```lm2
   geo\collision\libccd\ccdQuatLen2(input_q)
@@ -1590,11 +1590,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_e203008ee5d99d0c).
 
-- [`geo\collision\ccdQuatMul`](../../docs/core_catalog/bindings/geo.lm2#L1422)
+- [`geo\collision\ccdQuatMul`](../../docs/core_catalog/bindings/geo.lm2#L1556)
 
   q = q * q2
 
-  **Форма вызова [`ccdQuatMul`](../../docs/core_catalog/bindings/geo.lm2#L1422):**
+  **Форма вызова [`ccdQuatMul`](../../docs/core_catalog/bindings/geo.lm2#L1556):**
 
   ```lm2
   geo\collision\libccd\ccdQuatMul(input_q input_q2)
@@ -1606,11 +1606,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_f253d37051c5c50e).
 
-- [`geo\collision\ccdQuatMul2`](../../docs/core_catalog/bindings/geo.lm2#L1387)
+- [`geo\collision\ccdQuatMul2`](../../docs/core_catalog/bindings/geo.lm2#L1571)
 
   д = а * б
 
-  **Форма вызова [`ccdQuatMul2`](../../docs/core_catalog/bindings/geo.lm2#L1387):**
+  **Форма вызова [`ccdQuatMul2`](../../docs/core_catalog/bindings/geo.lm2#L1571):**
 
   ```lm2
   geo\collision\libccd\ccdQuatMul2(input_q input_a input_b)
@@ -1622,9 +1622,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_42616380d128f77b).
 
-- [`geo\collision\ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1536)
+- [`geo\collision\ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1723)
 
-  **Форма вызова [`ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1536):**
+  **Форма вызова [`ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1723):**
 
   ```lm2
   geo\collision\libccd\ccdQuatNormalize(input_q)
@@ -1636,11 +1636,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_042eaebb961b52b5).
 
-- [`geo\collision\ccdQuatRotVec`](../../docs/core_catalog/bindings/geo.lm2#L1464)
+- [`geo\collision\ccdQuatRotVec`](../../docs/core_catalog/bindings/geo.lm2#L1613)
 
   Поворот вектора v на кватернион q.
 
-  **Форма вызова [`ccdQuatRotVec`](../../docs/core_catalog/bindings/geo.lm2#L1464):**
+  **Форма вызова [`ccdQuatRotVec`](../../docs/core_catalog/bindings/geo.lm2#L1613):**
 
   ```lm2
   geo\collision\libccd\ccdQuatRotVec(input_v input_q)
@@ -1652,9 +1652,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_8bc38776e0e76ce2).
 
-- [`geo\collision\ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1340)
+- [`geo\collision\ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1489)
 
-  **Форма вызова [`ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1340):**
+  **Форма вызова [`ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1489):**
 
   ```lm2
   geo\collision\libccd\ccdQuatScale(input_q input_k)
@@ -1666,9 +1666,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_ff68009124284565).
 
-- [`geo\collision\ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1358)
+- [`geo\collision\ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1507)
 
-  **Форма вызова [`ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1358):**
+  **Форма вызова [`ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1507):**
 
   ```lm2
   geo\collision\libccd\ccdQuatSet(input_q input_x input_y input_z input_w)
@@ -1680,11 +1680,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_41007660bc3a0e29).
 
-- [`geo\collision\ccdSign`](../../docs/core_catalog/bindings/geo.lm2#L1125)
+- [`geo\collision\ccdSign`](../../docs/core_catalog/bindings/geo.lm2#L1345)
 
   Возвращает знак значения.
 
-  **Форма вызова [`ccdSign`](../../docs/core_catalog/bindings/geo.lm2#L1125):**
+  **Форма вызова [`ccdSign`](../../docs/core_catalog/bindings/geo.lm2#L1345):**
 
   ```lm2
   geo\collision\libccd\ccdSign(input_val)
@@ -1696,11 +1696,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_2c82d3cdedfa1202).
 
-- [`geo\collision\ccdVec3Add`](../../docs/core_catalog/bindings/geo.lm2#L1477)
+- [`geo\collision\ccdVec3Add`](../../docs/core_catalog/bindings/geo.lm2#L1626)
 
   Добавляет координаты вектора w к вектору v. v = v + w
 
-  **Форма вызова [`ccdVec3Add`](../../docs/core_catalog/bindings/geo.lm2#L1477):**
+  **Форма вызова [`ccdVec3Add`](../../docs/core_catalog/bindings/geo.lm2#L1626):**
 
   ```lm2
   geo\collision\libccd\ccdVec3Add(input_v input_w)
@@ -1712,11 +1712,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_65a3968744a01d79).
 
-- [`geo\collision\ccdVec3Copy`](../../docs/core_catalog/bindings/geo.lm2#L1484)
+- [`geo\collision\ccdVec3Copy`](../../docs/core_catalog/bindings/geo.lm2#L1633)
 
   v = ш
 
-  **Форма вызова [`ccdVec3Copy`](../../docs/core_catalog/bindings/geo.lm2#L1484):**
+  **Форма вызова [`ccdVec3Copy`](../../docs/core_catalog/bindings/geo.lm2#L1633):**
 
   ```lm2
   geo\collision\libccd\ccdVec3Copy(input_v input_w)
@@ -1728,11 +1728,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_61e04c44a0b49cee).
 
-- [`geo\collision\ccdVec3Dist2`](../../docs/core_catalog/bindings/geo.lm2#L1154)
+- [`geo\collision\ccdVec3Dist2`](../../docs/core_catalog/bindings/geo.lm2#L1763)
 
   Возвращает расстояние между a и b.
 
-  **Форма вызова [`ccdVec3Dist2`](../../docs/core_catalog/bindings/geo.lm2#L1154):**
+  **Форма вызова [`ccdVec3Dist2`](../../docs/core_catalog/bindings/geo.lm2#L1763):**
 
   ```lm2
   geo\collision\libccd\ccdVec3Dist2(input_a input_b)
@@ -1744,11 +1744,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_327f50326bad13d0).
 
-- [`geo\collision\ccdVec3Eq`](../../docs/core_catalog/bindings/geo.lm2#L1173)
+- [`geo\collision\ccdVec3Eq`](../../docs/core_catalog/bindings/geo.lm2#L1782)
 
   Возвращает true, если a и b равны.
 
-  **Форма вызова [`ccdVec3Eq`](../../docs/core_catalog/bindings/geo.lm2#L1173):**
+  **Форма вызова [`ccdVec3Eq`](../../docs/core_catalog/bindings/geo.lm2#L1782):**
 
   ```lm2
   geo\collision\libccd\ccdVec3Eq(input_a input_b)
@@ -1760,11 +1760,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_9fc95c637d97b8f2).
 
-- [`geo\collision\ccdVec3Len2`](../../docs/core_catalog/bindings/geo.lm2#L1183)
+- [`geo\collision\ccdVec3Len2`](../../docs/core_catalog/bindings/geo.lm2#L1792)
 
   Возвращает квадрат длины вектора.
 
-  **Форма вызова [`ccdVec3Len2`](../../docs/core_catalog/bindings/geo.lm2#L1183):**
+  **Форма вызова [`ccdVec3Len2`](../../docs/core_catalog/bindings/geo.lm2#L1792):**
 
   ```lm2
   geo\collision\libccd\ccdVec3Len2(input_v)
@@ -1776,11 +1776,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_5109b193bd6148bd).
 
-- [`geo\collision\ccdVec3Normalize`](../../docs/core_catalog/bindings/geo.lm2#L1547)
+- [`geo\collision\ccdVec3Normalize`](../../docs/core_catalog/bindings/geo.lm2#L1734)
 
   Нормализует заданный вектор к единичной длине.
 
-  **Форма вызова [`ccdVec3Normalize`](../../docs/core_catalog/bindings/geo.lm2#L1547):**
+  **Форма вызова [`ccdVec3Normalize`](../../docs/core_catalog/bindings/geo.lm2#L1734):**
 
   ```lm2
   geo\collision\libccd\ccdVec3Normalize(input_d)
@@ -1792,11 +1792,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_37658ec0b8f4e19a).
 
-- [`geo\collision\ccdVec3Scale`](../../docs/core_catalog/bindings/geo.lm2#L1435)
+- [`geo\collision\ccdVec3Scale`](../../docs/core_catalog/bindings/geo.lm2#L1584)
 
   д = д*к;
 
-  **Форма вызова [`ccdVec3Scale`](../../docs/core_catalog/bindings/geo.lm2#L1435):**
+  **Форма вызова [`ccdVec3Scale`](../../docs/core_catalog/bindings/geo.lm2#L1584):**
 
   ```lm2
   geo\collision\libccd\ccdVec3Scale(input_d input_k)
@@ -1808,9 +1808,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_01c6a315019a2b31).
 
-- [`geo\collision\ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1451)
+- [`geo\collision\ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1600)
 
-  **Форма вызова [`ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1451):**
+  **Форма вызова [`ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1600):**
 
   ```lm2
   geo\collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
@@ -1822,11 +1822,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_114136701cd97310).
 
-- [`geo\collision\ccdVec3Sub`](../../docs/core_catalog/bindings/geo.lm2#L1491)
+- [`geo\collision\ccdVec3Sub`](../../docs/core_catalog/bindings/geo.lm2#L1640)
 
   Вычитает координаты вектора w из вектора v. v = v - w
 
-  **Форма вызова [`ccdVec3Sub`](../../docs/core_catalog/bindings/geo.lm2#L1491):**
+  **Форма вызова [`ccdVec3Sub`](../../docs/core_catalog/bindings/geo.lm2#L1640):**
 
   ```lm2
   geo\collision\libccd\ccdVec3Sub(input_v input_w)
@@ -1838,11 +1838,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_4bbf79f8cdcee0c5).
 
-- [`geo\collision\ccdVec3Sub2`](../../docs/core_catalog/bindings/geo.lm2#L1520)
+- [`geo\collision\ccdVec3Sub2`](../../docs/core_catalog/bindings/geo.lm2#L1669)
 
   д = v - ш
 
-  **Форма вызова [`ccdVec3Sub2`](../../docs/core_catalog/bindings/geo.lm2#L1520):**
+  **Форма вызова [`ccdVec3Sub2`](../../docs/core_catalog/bindings/geo.lm2#L1669):**
 
   ```lm2
   geo\collision\libccd\ccdVec3Sub2(input_d input_v input_w)
@@ -1854,9 +1854,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_f885b45c72994398).
 
-- [`geo\collision\ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1188)
+- [`geo\collision\ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1797)
 
-  **Форма вызова [`ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1188):**
+  **Форма вызова [`ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1797):**
 
   ```lm2
   geo\collision\libccd\ccdVec3X(input_v)
@@ -1868,9 +1868,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_d58b5c578838b73b).
 
-- [`geo\collision\ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L1193)
+- [`geo\collision\ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L1802)
 
-  **Форма вызова [`ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L1193):**
+  **Форма вызова [`ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L1802):**
 
   ```lm2
   geo\collision\libccd\ccdVec3Y(input_v)
@@ -1882,9 +1882,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_a95d6466c4e2de16).
 
-- [`geo\collision\ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1198)
+- [`geo\collision\ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1807)
 
-  **Форма вызова [`ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1198):**
+  **Форма вызова [`ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1807):**
 
   ```lm2
   geo\collision\libccd\ccdVec3Z(input_v)

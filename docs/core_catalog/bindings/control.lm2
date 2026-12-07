@@ -2,9 +2,19 @@ include: "lmx_native/control_extra_pid.h"
 
 control:
     pid:
-        mixed_ref_c_PIDController_float_float:
+        PIDController:
+            []char: lmxType "PIDController"
+            []char: cType "PIDController"
+            []char: cRole "any"
+            []char: header "PID.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:pid"
+            []char: target "LMX::pid"
+            []char: source "third_party/lmx_c99_compact/vendor/pid/PID.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        mixed_ref_PIDController_float_float:
             pid_setpoint_measurement_to_float:
-                @c.PIDController: pid
+                @PIDController: pid
                 float: setpoint
                 float: measurement
                 return: float
@@ -16,18 +26,18 @@ control:
                 PIDController_Update:
                     return: c.PIDController_Update(pid setpoint measurement)
         ---
-        ref_c_PIDController:
+        ref_PIDController:
             pid_to_void:
-                @c.PIDController: pid
+                @PIDController: pid
                 # Arguments:
                 #   pid (PIDController *)
                 # Usage and sources: help/control_extra_pid.md#method-capi_3b81ddd5a532c191
                 PIDController_Init:
                     c.PIDController_Init(pid)
         ---
-        pid_mixed_ref_c_PIDController_float_float_pid_setpoint_measurement_to_float :: control\pid\mixed_ref_c_PIDController_float_float\pid_setpoint_measurement_to_float
-        pid_ref_c_PIDController_pid_to_void :: control\pid\ref_c_PIDController\pid_to_void
-        @pid_ref_c_PIDController_pid_to_void: PIDController_Init control\pid\ref_c_PIDController\pid_to_void\PIDController_Init
-        @pid_mixed_ref_c_PIDController_float_float_pid_setpoint_measurement_to_float: PIDController_Update control\pid\mixed_ref_c_PIDController_float_float\pid_setpoint_measurement_to_float\PIDController_Update
-    @control\pid\pid_ref_c_PIDController_pid_to_void: PIDController_Init control\pid\ref_c_PIDController\pid_to_void\PIDController_Init
-    @control\pid\pid_mixed_ref_c_PIDController_float_float_pid_setpoint_measurement_to_float: PIDController_Update control\pid\mixed_ref_c_PIDController_float_float\pid_setpoint_measurement_to_float\PIDController_Update
+        pid_mixed_ref_PIDController_float_float_pid_setpoint_measurement_to_float :: control\pid\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float
+        pid_ref_PIDController_pid_to_void :: control\pid\ref_PIDController\pid_to_void
+        @pid_ref_PIDController_pid_to_void: PIDController_Init control\pid\ref_PIDController\pid_to_void\PIDController_Init
+        @pid_mixed_ref_PIDController_float_float_pid_setpoint_measurement_to_float: PIDController_Update control\pid\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float\PIDController_Update
+    @control\pid\pid_ref_PIDController_pid_to_void: PIDController_Init control\pid\ref_PIDController\pid_to_void\PIDController_Init
+    @control\pid\pid_mixed_ref_PIDController_float_float_pid_setpoint_measurement_to_float: PIDController_Update control\pid\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float\PIDController_Update

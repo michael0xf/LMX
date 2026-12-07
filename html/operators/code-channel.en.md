@@ -32,11 +32,11 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 | `encoded`, `parity` | `encoded` receives the codeword; `parity` receives Reed–Solomon parity bytes. Convolutional `encode_len` returns bits; round up to obtain the byte capacity. |
 | `x` | Word for `parity`: the result is 1 for an odd number of set bits, otherwise 0. |
 
-- [`code\channel\correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L244)
+- [`code\channel\correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L276)
 
   correct_convolutional_encode uses the given conv instance to encode a block of data and write it to encoded. The length of encoded must be long enough to hold the resulting encoded length, which can be calculated by calling correct_convolutional_encode_len. However, this length should first be converted to bytes, as that function returns the length in bits.
 
-  **Call shape [`correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L244):**
+  **Call shape [`correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L276):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
@@ -48,11 +48,11 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_128e6e0a854da17b).
 
-- [`code\channel\correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L278)
+- [`code\channel\correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L310)
 
   correct_convolutional_encode_len returns the number of *bits* in a msg_len of given size, in *bytes*. In order to convert this returned length to bytes, save the result of the length modulo 8. If it's nonzero, then the length in bytes is length/8 + 1. If it is zero, then the length is just length/8.
 
-  **Call shape [`correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L278):**
+  **Call shape [`correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L310):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
@@ -64,9 +64,9 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_7417b0b7eb49a01f).
 
-- [`code\channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L325)
+- [`code\channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L341)
 
-  **Call shape [`correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L325):**
+  **Call shape [`correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L341):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
@@ -78,9 +78,9 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_dac08bc78825b8dd).
 
-- [`code\channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L337)
+- [`code\channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L369)
 
-  **Call shape [`correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L337):**
+  **Call shape [`correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L369):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
@@ -92,11 +92,11 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_35a518dcb32ca340).
 
-- [`code\channel\correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L373)
+- [`code\channel\correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L429)
 
   correct_reed_solomon_encode uses the rs instance to encode parity information onto a block of data. msg_length should be no more than the payload size for one block e.g. no more than 223 for a (255, 223) code. Shorter blocks will be encoded with virtual padding where the padding is not emitted.
 
-  **Call shape [`correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L373):**
+  **Call shape [`correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L429):**
 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
@@ -108,9 +108,9 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_320400d09ffa620f).
 
-- [`code\channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L86)
+- [`code\channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L118)
 
-  **Call shape [`encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L86):**
+  **Call shape [`encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L118):**
 
   ```lm2
   code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
@@ -122,7 +122,7 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_8dc624226f7b146c).
 
-- [`code\channel\parity`](../../docs/core_catalog/bindings/code.lm2#L503)
+- [`code\channel\parity`](../../docs/core_catalog/bindings/code.lm2#L553)
 
   Misc other
 
@@ -134,7 +134,7 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   Source-grounded example from the component help. Expected result: 1. Execution: NOT_RUN.
 
-  **Call shape [`parity`](../../docs/core_catalog/bindings/code.lm2#L503):**
+  **Call shape [`parity`](../../docs/core_catalog/bindings/code.lm2#L553):**
 
   ```lm2
   code\channel\libcorrect\parity(input_x)
@@ -154,7 +154,7 @@ Compute odd parity of the unsigned bit pattern 7.
 ```lm2
 Examples:
     usage:
-        unsigned: x 7
+        uint: x 7
         return: int
         run:
             return: code\channel\parity(x)
@@ -168,7 +168,7 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
 The check expects the native result: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L41) · [LMX test](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L53)
+[LMX example](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L54)
 
 Test execution status: `NOT_RUN`.
 
@@ -193,11 +193,11 @@ The decoder uses the selected code’s redundancy to recover payload data. A sof
 
 In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 0, 255 bit 1, and 128 an erasure. `correct_*` decoders return bytes written or −1 on failure. The libcorrect `decode_rs_char` wrapper returns `void` and writes the recovered payload at the start of `block`. Check recovered-message integrity separately.
 
-- [`code\channel\correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L226)
+- [`code\channel\correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L258)
 
   correct_convolutional_decode uses the given conv instance to decode a block encoded by correct_convolutional_encode. This call can cope with some bits being corrupted. This function cannot detect if there are too many bits corrupted, however, and will still write a message even if it is not recovered correctly. It is up to the user to perform checksums or CRC in order to guarantee that the decoded message is intact.
 
-  **Call shape [`correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L226):**
+  **Call shape [`correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L258):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -209,11 +209,11 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_993620d9b9309b06).
 
-- [`code\channel\correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L263)
+- [`code\channel\correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L295)
 
   correct_convolutional_decode_soft uses the given conv instance to decode a block encoded by correct_convolutional_encode and then modulated/demodulated to 8-bit symbols. This function expects that 1 is mapped to 255 and 0 to 0. An erased symbol should be set to 128. The decoded message may contain errors.
 
-  **Call shape [`correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L263):**
+  **Call shape [`correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L295):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -225,9 +225,9 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_0798ab870cb95668).
 
-- [`code\channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L310)
+- [`code\channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L326)
 
-  **Call shape [`correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L310):**
+  **Call shape [`correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L326):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -239,9 +239,9 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_62ba1c366a2693ac).
 
-- [`code\channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L294)
+- [`code\channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L357)
 
-  **Call shape [`correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L294):**
+  **Call shape [`correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L357):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -253,11 +253,11 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_6c101c1e93ca8fc8).
 
-- [`code\channel\correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L355)
+- [`code\channel\correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L411)
 
   correct_reed_solomon_decode uses the rs instance to decode a payload from a block containing payload and parity bytes. This function can recover in spite of some bytes being corrupted.
 
-  **Call shape [`correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L355):**
+  **Call shape [`correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L411):**
 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
@@ -269,11 +269,11 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_bb61b7190aef74af).
 
-- [`code\channel\correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L397)
+- [`code\channel\correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L393)
 
   correct_reed_solomon_decode_with_erasures uses the rs instance to decode a payload from a block containing payload and parity bytes. Additionally, the user can provide the indices of bytes which have been suspected to be corrupted. This erasure information is typically provided by a demodulating or receiving device. This function can recover with some additional errors on top of the erasures.
 
-  **Call shape [`correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L397):**
+  **Call shape [`correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L393):**
 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
@@ -285,9 +285,9 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_4e1e5b57421ba93e).
 
-- [`code\channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L136)
+- [`code\channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L198)
 
-  **Call shape [`decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L136):**
+  **Call shape [`decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L198):**
 
   ```lm2
   code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
@@ -315,9 +315,9 @@ The following methods operate on the selected family’s state and data.
 | `decoded`, `n_decoded_bits` | Decoded output bytes and requested decoded bit count. |
 | `_mystery` | Compatibility parameter of `chainback`; this wrapper ignores it, so pass 0. |
 
-- [`code\channel\chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L152)
+- [`code\channel\chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L214)
 
-  **Call shape [`chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L152):**
+  **Call shape [`chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L214):**
 
   ```lm2
   code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -329,9 +329,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_9c69bf27d8d6e854).
 
-- [`code\channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L160)
+- [`code\channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L222)
 
-  **Call shape [`chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L160):**
+  **Call shape [`chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L222):**
 
   ```lm2
   code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -343,9 +343,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_56e18e9879de279c).
 
-- [`code\channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L168)
+- [`code\channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L230)
 
-  **Call shape [`chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L168):**
+  **Call shape [`chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L230):**
 
   ```lm2
   code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -357,9 +357,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_973feced513ef94f).
 
-- [`code\channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L176)
+- [`code\channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L238)
 
-  **Call shape [`chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L176):**
+  **Call shape [`chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L238):**
 
   ```lm2
   code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -371,9 +371,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_33f36c148b5822b4).
 
-- [`code\channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L446)
+- [`code\channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L496)
 
-  **Call shape [`delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L446):**
+  **Call shape [`delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L496):**
 
   ```lm2
   code\channel\libcorrect\delete_viterbi27(input_vit)
@@ -385,9 +385,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_6f40a0da46ff3025).
 
-- [`code\channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L451)
+- [`code\channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L501)
 
-  **Call shape [`delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L451):**
+  **Call shape [`delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L501):**
 
   ```lm2
   code\channel\libcorrect\delete_viterbi29(input_vit)
@@ -399,9 +399,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_f0bd3dfb5c9cf168).
 
-- [`code\channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L456)
+- [`code\channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L506)
 
-  **Call shape [`delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L456):**
+  **Call shape [`delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L506):**
 
   ```lm2
   code\channel\libcorrect\delete_viterbi39(input_vit)
@@ -413,9 +413,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_ed6311cb1c6231d6).
 
-- [`code\channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L461)
+- [`code\channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L511)
 
-  **Call shape [`delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L461):**
+  **Call shape [`delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L511):**
 
   ```lm2
   code\channel\libcorrect\delete_viterbi615(input_vit)
@@ -427,9 +427,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_825b0d1b5f0746b8).
 
-- [`code\channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L100)
+- [`code\channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L162)
 
-  **Call shape [`update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L100):**
+  **Call shape [`update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L162):**
 
   ```lm2
   code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -441,9 +441,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_06465746ed8393b4).
 
-- [`code\channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L107)
+- [`code\channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L169)
 
-  **Call shape [`update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L107):**
+  **Call shape [`update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L169):**
 
   ```lm2
   code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -455,9 +455,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_08298eab287c426a).
 
-- [`code\channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L114)
+- [`code\channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L176)
 
-  **Call shape [`update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L114):**
+  **Call shape [`update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L176):**
 
   ```lm2
   code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -469,9 +469,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_bfc2c1072983a795).
 
-- [`code\channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L121)
+- [`code\channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L183)
 
-  **Call shape [`update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L121):**
+  **Call shape [`update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L183):**
 
   ```lm2
   code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -494,11 +494,11 @@ Creation and initialization prepare working state; reset returns it to the start
 | `symbol_size`, `pad` | Init_rs_char takes symbol_size = 8; pad shortens the block from 255 to 255 − pad bytes. |
 | `num_decoded_bits`, `vit`, `_mystery` | Create_viterbi takes decoded-message capacity in bits. Init_viterbi resets vit; _mystery is an interface-compatibility parameter passed as 0. |
 
-- [`code\channel\create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L16)
+- [`code\channel\create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L66)
 
   Convolutional Methods
 
-  **Call shape [`create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L16):**
+  **Call shape [`create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L66):**
 
   ```lm2
   code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
@@ -510,11 +510,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_054767d4a3f7c150).
 
-- [`code\channel\create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L22)
+- [`code\channel\create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L72)
 
   Rate 1/2, k = 9
 
-  **Call shape [`create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L22):**
+  **Call shape [`create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L72):**
 
   ```lm2
   code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
@@ -526,11 +526,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_5c6d0b1cc6364c3d).
 
-- [`code\channel\create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L28)
+- [`code\channel\create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L78)
 
   Rate 1/3, k = 9
 
-  **Call shape [`create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L28):**
+  **Call shape [`create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L78):**
 
   ```lm2
   code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
@@ -542,11 +542,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_90329349fc535a03).
 
-- [`code\channel\create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L34)
+- [`code\channel\create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L84)
 
   Rate 1/6, k = 15
 
-  **Call shape [`create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L34):**
+  **Call shape [`create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L84):**
 
   ```lm2
   code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
@@ -558,11 +558,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_5919f728de22d7df).
 
-- [`code\channel\init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L73)
+- [`code\channel\init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L105)
 
   Reed-Solomon
 
-  **Call shape [`init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L73):**
+  **Call shape [`init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L105):**
 
   ```lm2
   code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
@@ -574,9 +574,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_2368c531b6f44f28).
 
-- [`code\channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L188)
+- [`code\channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L130)
 
-  **Call shape [`init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L188):**
+  **Call shape [`init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L130):**
 
   ```lm2
   code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
@@ -588,9 +588,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_e62b8c064b548fa2).
 
-- [`code\channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L194)
+- [`code\channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L136)
 
-  **Call shape [`init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L194):**
+  **Call shape [`init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L136):**
 
   ```lm2
   code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
@@ -602,9 +602,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_0923d6291774812a).
 
-- [`code\channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L200)
+- [`code\channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L142)
 
-  **Call shape [`init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L200):**
+  **Call shape [`init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L142):**
 
   ```lm2
   code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
@@ -616,9 +616,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_8b8212a2a0056eef).
 
-- [`code\channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L206)
+- [`code\channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L148)
 
-  **Call shape [`init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L206):**
+  **Call shape [`init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L148):**
 
   ```lm2
   code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
@@ -630,11 +630,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_2ea9799492b5ed67).
 
-- [`code\channel\correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L414)
+- [`code\channel\correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L446)
 
   correct_convolutional_create allocates and initializes an encoder/decoder for a convolutional code with the given parameters. This function expects that poly will contain inv_rate elements. E.g., to create a conv. code instance with rate 1/2, order 7 and polynomials 0161, 0127, call correct_convolutional_create(2, 7, []correct_convolutional_polynomial_t{0161, 0127});
 
-  **Call shape [`correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L414):**
+  **Call shape [`correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L446):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
@@ -646,11 +646,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_474805c5f9d651f6).
 
-- [`code\channel\correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L429)
+- [`code\channel\correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L461)
 
   SSE versions of libcorrect's convolutional encoder/decoder. These instances should not be used with the non-sse functions, and non-sse instances should not be used with the sse functions.
 
-  **Call shape [`correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L429):**
+  **Call shape [`correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L461):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
@@ -662,11 +662,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_3679d2f31b1c9741).
 
-- [`code\channel\correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L52)
+- [`code\channel\correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L479)
 
   correct_reed_solomon_create allocates and initializes an encoder/decoder for a given reed solomon error correction code. The block size must be 255 bytes with 8-bit symbols.
 
-  **Call shape [`correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L52):**
+  **Call shape [`correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L479):**
 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
@@ -684,9 +684,9 @@ Completion operations close an exchange or release resources owned by an object.
 
 `conv` or `rs` is an object obtained from the corresponding create/init function. Destroy/free releases it; subsequent work uses a new object.
 
-- [`code\channel\free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L438)
+- [`code\channel\free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L488)
 
-  **Call shape [`free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L438):**
+  **Call shape [`free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L488):**
 
   ```lm2
   code\channel\libcorrect\free_rs_char(input_rs)
@@ -698,11 +698,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_79473fa948ada8b0).
 
-- [`code\channel\correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L472)
+- [`code\channel\correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L522)
 
   correct_convolutional_destroy releases all resources associated with conv. This pointer should not be used for further calls after calling destroy.
 
-  **Call shape [`correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L472):**
+  **Call shape [`correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L522):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_destroy(input_conv)
@@ -714,9 +714,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_b1249244e2976ccc).
 
-- [`code\channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L481)
+- [`code\channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L531)
 
-  **Call shape [`correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L481):**
+  **Call shape [`correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L531):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
@@ -728,11 +728,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_055b0252dade3088).
 
-- [`code\channel\correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L492)
+- [`code\channel\correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L542)
 
   correct_reed_solomon_destroy releases the resources associated with rs. This pointer should not be used for any functions after this call.
 
-  **Call shape [`correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L492):**
+  **Call shape [`correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L542):**
 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)

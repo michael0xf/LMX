@@ -4,6 +4,7 @@ C99Help_systems_miniz:
     []char: component "systems:miniz"
     []char: revision "2026-12-06"
     []char: adapterFile "archive.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/systems_miniz.lmx"
     []char: methodGuide "help/systems_miniz.md#method-capi_21c948acc80dbbdd"
     Brief:
@@ -13,8 +14,8 @@ C99Help_systems_miniz:
         []char: nativeSymbol "mz_crc32"
         []char: cDeclaration "MINIZ_EXPORT mz_ulong mz_crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_len )"
         []char: nativeResult "mz_ulong"
-        []char: resultModel "c.mz_ulong"
-        []char: adapterResult "c.mz_ulong"
+        []char: resultModel "mz_ulong"
+        []char: adapterResult "mz_ulong"
         []char: version "3.1.2"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -49,10 +50,10 @@ C99Help_systems_miniz:
     ---
     Examples:
         usage:
-            c.mz_ulong: crc
-            c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab: ptr
+            archive\miniz\mz_ulong: crc
+            const_uchar_ptr: ptr
             size_t: buf_len
-            return: c.mz_ulong
+            return: archive\miniz\mz_ulong
             run:
                 return: archive\mz_crc32(crc ptr buf_len)
     ---
@@ -64,15 +65,15 @@ C99Help_systems_miniz:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Calculate the finalized CRC-32 of ASCII 123456789."
         behavior:
-            c.mz_ulong: crc
-            c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab: ptr
+            archive\miniz\mz_ulong: crc
+            const_uchar_ptr: ptr
             size_t: buf_len
             return: int
             check:
-                c.mz_ulong: input00_00 crc
-                c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab: input00_01 ptr
+                archive\miniz\mz_ulong: input00_00 crc
+                const_uchar_ptr: input00_01 ptr
                 size_t: input00_02 buf_len
-                c.mz_ulong: actual00 C99Help_systems_miniz\Examples\usage\run(input00_00 input00_01 input00_02)
+                archive\miniz\mz_ulong: actual00 C99Help_systems_miniz\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (3421780262)
                     return: 0
                 return: 1

@@ -4,6 +4,7 @@ C99Help_base_curl:
     []char: component "base:curl"
     []char: revision "2026-12-06"
     []char: adapterFile "net.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_curl.lmx"
     []char: methodGuide "help/base_curl.md#method-capi_24a6fc47304e058f"
     Brief:
@@ -50,8 +51,8 @@ C99Help_base_curl:
     ---
     Examples:
         usage:
-            c.lmx_base_curl_readonly_char_2eaabb6ce7: s1
-            c.lmx_base_curl_readonly_char_2eaabb6ce7: s2
+            const_char_ptr: s1
+            const_char_ptr: s2
             return: int
             run:
                 return: net\curl_strequal(s1 s2)
@@ -64,12 +65,12 @@ C99Help_base_curl:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compare two ASCII protocol names without case sensitivity."
         behavior:
-            c.lmx_base_curl_readonly_char_2eaabb6ce7: s1
-            c.lmx_base_curl_readonly_char_2eaabb6ce7: s2
+            const_char_ptr: s1
+            const_char_ptr: s2
             return: int
             check:
-                c.lmx_base_curl_readonly_char_2eaabb6ce7: input00_00 s1
-                c.lmx_base_curl_readonly_char_2eaabb6ce7: input00_01 s2
+                const_char_ptr: input00_00 s1
+                const_char_ptr: input00_01 s2
                 int: actual00 C99Help_base_curl\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0

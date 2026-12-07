@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96317) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L107393) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 ## Операции по назначению
 
@@ -43,11 +43,11 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 | `reader`, `node` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `comp`, `stream`, `pattern`, `namespaces`, `name`, `ns`, `dict`, `flags` | Текст/скомпилированный шаблон пути и окружение namespace; stream хранит стек текущего пути, name/ns/nodeType описывают очередной узел. |
 
-- [`document\xml\xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L108372)
+- [`document\xml\xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L119732)
 
   Освободите memory, выделенную `comp`.
 
-  **Форма вызова [`xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L108372):**
+  **Форма вызова [`xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L119732):**
 
   ```lm2
   document\xml\libxml2\xmlFreePattern(input_comp)
@@ -59,11 +59,11 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b4104191c4ee0c99).
 
-- [`document\xml\xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L108378)
+- [`document\xml\xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L119738)
 
   Освободить memory, выделенную всеми элементами `comp`
 
-  **Форма вызова [`xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L108378):**
+  **Форма вызова [`xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L119738):**
 
   ```lm2
   document\xml\libxml2\xmlFreePatternList(input_comp)
@@ -75,11 +75,11 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f8c1573992f99c54).
 
-- [`document\xml\xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108513)
+- [`document\xml\xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L119873)
 
   Освободите context stream
 
-  **Форма вызова [`xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108513):**
+  **Форма вызова [`xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L119873):**
 
   ```lm2
   document\xml\libxml2\xmlFreeStreamCtxt(input_stream)
@@ -91,13 +91,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5990d4940586f60c).
 
-- [`document\xml\xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L98623)
+- [`document\xml\xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L110216)
 
   Составьте выкройку.
 
   **Результат:** 0 в случае успеха, 1 в случае ошибки, -1, если memory allocation не удалось.
 
-  **Форма вызова [`xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L98623):**
+  **Форма вызова [`xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L110216):**
 
   ```lm2
   document\xml\libxml2\xmlPatternCompileSafe(input_pattern input_dict input_flags input_namespaces input_patternOut)
@@ -109,13 +109,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_11a959fa37667ee0).
 
-- [`document\xml\xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L108331)
+- [`document\xml\xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L119691)
 
   Проверьте, нужно ли рассматривать узор от корня.
 
   **Результат:** 1, если истинно, 0, если ложно, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L108331):**
+  **Форма вызова [`xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L119691):**
 
   ```lm2
   document\xml\libxml2\xmlPatternFromRoot(input_comp)
@@ -127,13 +127,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c19eb807171847ae).
 
-- [`document\xml\xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108363)
+- [`document\xml\xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L119723)
 
   Получите context потоковой передачи для этого шаблона. Используйте #xmlFreeStreamCtxt, чтобы освободить context.
 
   **Результат:** pointer на context или NULL в случае неудачи
 
-  **Форма вызова [`xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108363):**
+  **Форма вызова [`xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L119723):**
 
   ```lm2
   document\xml\libxml2\xmlPatternGetStreamCtxt(input_comp)
@@ -145,13 +145,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1bb57b191ff8cd26).
 
-- [`document\xml\xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L104119)
+- [`document\xml\xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L114630)
 
   Проверьте, соответствует ли узел шаблону
 
   **Результат:** 1, если соответствует, 0, если нет, и -1 в случае сбоя.
 
-  **Форма вызова [`xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L104119):**
+  **Форма вызова [`xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L114630):**
 
   ```lm2
   document\xml\libxml2\xmlPatternMatch(input_comp input_node)
@@ -163,13 +163,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_504adcf6dcf62f37).
 
-- [`document\xml\xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L108338)
+- [`document\xml\xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L119698)
 
   Проверьте максимальную глубину, достижимую по шаблону
 
   **Результат:** -2, если нет предела (с использованием //), в противном случае — глубина, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L108338):**
+  **Форма вызова [`xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L119698):**
 
   ```lm2
   document\xml\libxml2\xmlPatternMaxDepth(input_comp)
@@ -181,13 +181,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_39c96492762a0ae4).
 
-- [`document\xml\xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L108345)
+- [`document\xml\xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L119705)
 
   Проверьте минимальную глубину, достижимую по шаблону, 0 означает / или . являются частью набора.
 
   **Результат:** -1 в случае ошибки в противном случае глубина,
 
-  **Форма вызова [`xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L108345):**
+  **Форма вызова [`xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L119705):**
 
   ```lm2
   document\xml\libxml2\xmlPatternMinDepth(input_comp)
@@ -199,13 +199,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fff975d22ba69cf6).
 
-- [`document\xml\xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L108352)
+- [`document\xml\xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L119712)
 
   Проверьте, является ли шаблон потоковым, т. е. #xmlPatternGetStreamCtxt должен работать.
 
   **Результат:** 1, если доступна потоковая передача, 0, если нет, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L108352):**
+  **Форма вызова [`xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L119712):**
 
   ```lm2
   document\xml\libxml2\xmlPatternStreamable(input_comp)
@@ -217,13 +217,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a2945aa41b65f53f).
 
-- [`document\xml\xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L98641)
+- [`document\xml\xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L110196)
 
   Составьте выкройку.
 
   **Результат:** скомпилированная форма паттерна или NULL в случае ошибки
 
-  **Форма вызова [`xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L98641):**
+  **Форма вызова [`xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L110196):**
 
   ```lm2
   document\xml\libxml2\xmlPatterncompile(input_pattern input_dict input_flags input_namespaces)
@@ -235,13 +235,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f04d436c85b1fcb3).
 
-- [`document\xml\xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L108496)
+- [`document\xml\xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L119856)
 
   оттолкнуться на один уровень от stream.
 
   **Результат:** -1 в случае ошибки, 0 в противном случае.
 
-  **Форма вызова [`xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L108496):**
+  **Форма вызова [`xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L119856):**
 
   ```lm2
   document\xml\libxml2\xmlStreamPop(input_stream)
@@ -253,13 +253,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a510e8c2c6d1e8c1).
 
-- [`document\xml\xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L104585)
+- [`document\xml\xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L115096)
 
   Вставляйте новые данные в stream. примечание: если вызов #xmlPatterncompile указывает на словарь, то ожидается, что string name и ns будут взяты из словаря. И `name`, и `ns`, будучи NULL, означают /, то есть корень документа. Это также может действовать как сброс. В противном случае function будет действовать так, как если бы ей был присвоен элемент-узел.
 
   **Результат:** -1 в случае ошибки, 1, если текущее состояние stream совпадает, и 0 в противном случае.
 
-  **Форма вызова [`xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L104585):**
+  **Форма вызова [`xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L115096):**
 
   ```lm2
   document\xml\libxml2\xmlStreamPush(input_stream input_name input_ns)
@@ -271,13 +271,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_14727a8fbe2a029f).
 
-- [`document\xml\xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L104594)
+- [`document\xml\xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L115105)
 
   Вставьте новые данные атрибутов в stream.
 
   **Результат:** -1 в случае ошибки, 1, если текущее состояние stream совпадает, и 0 в противном случае.
 
-  **Форма вызова [`xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L104594):**
+  **Форма вызова [`xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L115105):**
 
   ```lm2
   document\xml\libxml2\xmlStreamPushAttr(input_stream input_name input_ns)
@@ -289,13 +289,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b6787248c3e97fb9).
 
-- [`document\xml\xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L104615)
+- [`document\xml\xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L115126)
 
   Вставляйте новые данные в stream. примечание: если вызов #xmlPatterncompile указывает на словарь, то ожидается, что string name и ns будут взяты из словаря. И `name`, и `ns`, будучи NULL, означают /, то есть корень документа. Это также может действовать как сброс. В отличие от #xmlStreamPush, эта function может быть снабжена узлами type: элемент-, атрибут-, текст-, раздел-cdata-, комментарий- и узел-инструкции по обработке.
 
   **Результат:** -1 в случае ошибки, 1, если текущее состояние stream совпадает, и 0 в противном случае.
 
-  **Форма вызова [`xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L104615):**
+  **Форма вызова [`xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L115126):**
 
   ```lm2
   document\xml\libxml2\xmlStreamPushNode(input_stream input_name input_ns input_nodeType)
@@ -307,13 +307,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9b9f862e4e5fa34a).
 
-- [`document\xml\xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L108504)
+- [`document\xml\xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L119864)
 
   Запросите, нужно ли дополнительно снабжать шаблон потоковой передачи текстовыми узлами, узлами разделов cdata, комментариями и инструкциями по обработке. Если результатом является 0, то необходимо отправить только узлы-элементы и узлы-атрибуты.
 
   **Результат:** 1 в случае необходимости узлов вышеописанных type, 0 в противном случае. -1 об ошибках API.
 
-  **Форма вызова [`xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L108504):**
+  **Форма вызова [`xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L119864):**
 
   ```lm2
   document\xml\libxml2\xmlStreamWantsAnyNode(input_stream)
@@ -325,13 +325,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cd7c181271118f53).
 
-- [`document\xml\xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L104737)
+- [`document\xml\xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L115403)
 
   Это сообщает считывателю XML сохранять все узлы, соответствующие шаблону. Вызывающий также должен использовать #xmlTextReaderCurrentDoc, чтобы сохранить handle результирующего документа после завершения синтаксического анализа.
 
   **Результат:** неотрицательное число в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L104737):**
+  **Форма вызова [`xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L115403):**
 
   ```lm2
   document\xml\libxml2\xmlTextReaderPreservePattern(input_reader input_pattern input_namespaces)
@@ -349,13 +349,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 | --- | --- |
 | `am`, `from`, `to`, `token`, `data`, `min`, `max`, `token2` | Автомат, исходное/целевое состояние и метка перехода. Min/max/counter ограничивают повторения; data передаётся обработчику перехода. |
 
-- [`document\xml\xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L106924)
+- [`document\xml\xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L118294)
 
   Скомпилируйте автоматы в Reg Exp, готовый к выполнению. После этого автоматы должны быть свободны.
 
   **Результат:** скомпилированное регулярное выражение или NULL в случае ошибки
 
-  **Форма вызова [`xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L106924):**
+  **Форма вызова [`xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L118294):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataCompile(input_am)
@@ -367,13 +367,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_73c1265e67b2cbc2).
 
-- [`document\xml\xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L106945)
+- [`document\xml\xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L118305)
 
   Поиск начального состояния
 
   **Результат:** начальное состояние автоматов
 
-  **Форма вызова [`xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L106945):**
+  **Форма вызова [`xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L118305):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataGetInitState(input_am)
@@ -385,13 +385,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_07df8119261b24cb).
 
-- [`document\xml\xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L106913)
+- [`document\xml\xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L118273)
 
   Проверяет, является ли автомат детерминированным.
 
   **Результат:** 1, если истинно, 0, если нет, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L106913):**
+  **Форма вызова [`xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L118273):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataIsDeterminist(input_am)
@@ -403,13 +403,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2374d5b61f79312d).
 
-- [`document\xml\xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L100327)
+- [`document\xml\xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L110696)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход ALL из состояния `from` в целевое состояние. Этот переход является эпсилон-переходом, разрешенным только тогда, когда все переходы из узла `from` активированы.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова [`xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L100327):**
+  **Форма вызова [`xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L110696):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataNewAllTrans(input_am input_from input_to input_lax)
@@ -421,13 +421,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e2dc667c7bbeae5e).
 
-- [`document\xml\xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L100145)
+- [`document\xml\xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L110823)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из состояния `from` в целевое состояние, активируемое последовательным вводом значения `token` и номер которого находится между `min` и `max`.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова [`xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L100145):**
+  **Форма вызова [`xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L110823):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataNewCountTrans(input_am input_from input_to input_token input_min input_max input_data)
@@ -439,13 +439,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_73d72b15e254bb0a).
 
-- [`document\xml\xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L100225)
+- [`document\xml\xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L110761)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из состояния `from` в целевое состояние, активируемое последовательным вводом значений `token` и `token2` и номер которого находится между `min` и `max`
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова [`xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L100225):**
+  **Форма вызова [`xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L110761):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataNewCountTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
@@ -457,13 +457,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_de0a705aabe03bd0).
 
-- [`document\xml\xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L100297)
+- [`document\xml\xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L110666)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автомате, а затем добавляет эпсилон-переход из состояния `from` в целевое состояние, что увеличит предоставленный счетчик.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова [`xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L100297):**
+  **Форма вызова [`xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L110666):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataNewCountedTrans(input_am input_from input_to input_counter)
@@ -475,13 +475,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c90fdcbc5703584f).
 
-- [`document\xml\xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L100105)
+- [`document\xml\xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L110616)
 
   Создать новый счетчик
 
   **Результат:** номер счетчика или -1 в случае ошибки
 
-  **Форма вызова [`xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L100105):**
+  **Форма вызова [`xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L110616):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataNewCounter(input_am input_min input_max)
@@ -493,13 +493,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8c58b7861cf116e2).
 
-- [`document\xml\xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L100308)
+- [`document\xml\xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L110677)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет эпсилон-переход из состояния `from` в целевое состояние, которое будет разрешено только в том случае, если счетчик находится в правильном диапазоне.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова [`xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L100308):**
+  **Форма вызова [`xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L110677):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataNewCounterTrans(input_am input_from input_to input_counter)
@@ -511,13 +511,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_62ead8ceac0608b0).
 
-- [`document\xml\xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L100278)
+- [`document\xml\xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L110647)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет эпсилон-переход из состояния `from` в целевое состояние.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова [`xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L100278):**
+  **Форма вызова [`xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L110647):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataNewEpsilon(input_am input_from input_to)
@@ -529,13 +529,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c5328f496a6c28ae).
 
-- [`document\xml\xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L100184)
+- [`document\xml\xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L110720)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из `from` в целевое состояние, активируемое любым значением, кроме (`token`,`token2`) . Обратите внимание, что если `token2` не NULL, то (X, NULL) не будет соответствовать семантике XSD \#\#other
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова [`xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L100184):**
+  **Форма вызова [`xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L110720):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataNewNegTrans(input_am input_from input_to input_token input_token2 input_data)
@@ -547,13 +547,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e3794d415376009d).
 
-- [`document\xml\xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L100160)
+- [`document\xml\xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L110838)
 
   Если `to` равен NULL, то это создает сначала новое целевое состояние в автоматах, а затем добавляет переход из `from` в целевое состояние, активируемое последовательным вводом значения `token` и номер которого находится между `min` и `max`, причем этот переход может быть только пересек один раз.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова [`xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L100160):**
+  **Форма вызова [`xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L110838):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataNewOnceTrans(input_am input_from input_to input_token input_min input_max input_data)
@@ -565,13 +565,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9543f77ca350f07d).
 
-- [`document\xml\xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L100241)
+- [`document\xml\xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L110777)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из состояния `from` в целевое состояние, активируемое последовательным вводом значений `token` и `token2` и номер которого находится между `min` и `max`, причем этот переход можно пересечь только один раз.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова [`xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L100241):**
+  **Форма вызова [`xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L110777):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataNewOnceTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
@@ -583,13 +583,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7fa71123c535976e).
 
-- [`document\xml\xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L106952)
+- [`document\xml\xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L118312)
 
   Создать новое отключенное состояние в автоматах
 
   **Результат:** новое состояние или NULL в случае ошибки
 
-  **Форма вызова [`xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L106952):**
+  **Форма вызова [`xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L118312):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataNewState(input_am)
@@ -601,13 +601,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_04f3d747cc7b6e5d).
 
-- [`document\xml\xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L100261)
+- [`document\xml\xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L110797)
 
   Добавьте переход.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова [`xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L100261):**
+  **Форма вызова [`xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L110797):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataNewTransition(input_am input_from input_to input_token input_data)
@@ -619,13 +619,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_76eb637c9ec92c89).
 
-- [`document\xml\xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L100197)
+- [`document\xml\xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L110733)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из состояния `from` в целевое состояние, активируемое значением `token`.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова [`xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L100197):**
+  **Форма вызова [`xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L110733):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataNewTransition2(input_am input_from input_to input_token input_token2 input_data)
@@ -637,13 +637,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dbc3e2c06b908f86).
 
-- [`document\xml\xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L100119)
+- [`document\xml\xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L110630)
 
   Делает это состояние окончательным.
 
   **Результат:** 0 или -1 в случае ошибки.
 
-  **Форма вызова [`xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L100119):**
+  **Форма вызова [`xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L110630):**
 
   ```lm2
   document\xml\libxml2\xmlAutomataSetFinalState(input_am input_state)
@@ -655,11 +655,11 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a0faf7226d723b19).
 
-- [`document\xml\xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L106934)
+- [`document\xml\xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L118283)
 
   Освободите автомат
 
-  **Форма вызова [`xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L106934):**
+  **Форма вызова [`xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L118283):**
 
   ```lm2
   document\xml\libxml2\xmlFreeAutomata(input_am)
@@ -671,13 +671,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ef5d71770a668b87).
 
-- [`document\xml\xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L106395)
+- [`document\xml\xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L117129)
 
   Здание API
 
   **Результат:** новый object или NULL в случае сбоя
 
-  **Форма вызова [`xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L106395):**
+  **Форма вызова [`xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L117129):**
 
   ```lm2
   document\xml\libxml2\xmlNewAutomata()
@@ -695,13 +695,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 | --- | --- |
 | `exec`, `regexp`, `comp`, `value`, `data`, `nbval`, `nbneg`, `values` | Скомпилированное regex, контекст выполнения и очередной token. Callback/data получают события, values/nbval возвращают допустимые следующие значения. |
 
-- [`document\xml\xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L104144)
+- [`document\xml\xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L114711)
 
   Извлеките информацию об ошибке из выполнения регулярного выражения. parameter `string` будет обновлен с добавленным и непринятым значением. parameter `values` должен указывать на array pointer string `nbval` при возврате. nbval будет содержать количество возможных string в этом состоянии, и array `values` будет обновлен с их учетом. Возвращенные строковые значения будут освобождены с помощью context `exec`, и их не нужно освобождать.
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова [`xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L104144):**
+  **Форма вызова [`xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L114711):**
 
   ```lm2
   document\xml\libxml2\xmlRegExecErrInfo(input_exec input_string input_nbval input_nbneg input_values input_terminal)
@@ -713,13 +713,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_37d497b18f16a3b1).
 
-- [`document\xml\xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L104200)
+- [`document\xml\xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L114686)
 
   Извлеките информацию из выполнения регулярного выражения. parameter `values` должен указывать на array pointer string `nbval` при возврате. nbval будет содержать количество возможных string в этом состоянии, и array `values` будет обновлен с их учетом. Возвращенные строковые значения будут освобождены с помощью context `exec`, и их не нужно освобождать.
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова [`xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L104200):**
+  **Форма вызова [`xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L114686):**
 
   ```lm2
   document\xml\libxml2\xmlRegExecNextValues(input_exec input_nbval input_nbneg input_values input_terminal)
@@ -731,13 +731,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b6c1f11ec205426d).
 
-- [`document\xml\xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L104178)
+- [`document\xml\xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L114646)
 
   Нажмите один входной token в context выполнения.
 
   **Результат:** 1, если регулярное выражение достигло конечного состояния, 0, если оно не окончательное, и отрицательное значение в случае ошибки.
 
-  **Форма вызова [`xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L104178):**
+  **Форма вызова [`xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L114646):**
 
   ```lm2
   document\xml\libxml2\xmlRegExecPushString(input_exec input_value input_data)
@@ -749,13 +749,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b3dd04b21d789d73).
 
-- [`document\xml\xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L104162)
+- [`document\xml\xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L114664)
 
   Нажмите один входной token в context выполнения.
 
   **Результат:** 1, если регулярное выражение достигло конечного состояния, 0, если оно не окончательное, и отрицательное значение в случае ошибки.
 
-  **Форма вызова [`xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L104162):**
+  **Форма вызова [`xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L114664):**
 
   ```lm2
   document\xml\libxml2\xmlRegExecPushString2(input_exec input_value input_value2 input_data)
@@ -767,11 +767,11 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cb4af7b2e00350f7).
 
-- [`document\xml\xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L108421)
+- [`document\xml\xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L119781)
 
   Освободите structure, связанные с context оценки регулярного выражения.
 
-  **Форма вызова [`xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L108421):**
+  **Форма вызова [`xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L119781):**
 
   ```lm2
   document\xml\libxml2\xmlRegFreeExecCtxt(input_exec)
@@ -783,11 +783,11 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_22a11015eb53cdb2).
 
-- [`document\xml\xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L108442)
+- [`document\xml\xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L119802)
 
   Освободите регулярное выражение.
 
-  **Форма вызова [`xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L108442):**
+  **Форма вызова [`xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L119802):**
 
   ```lm2
   document\xml\libxml2\xmlRegFreeRegexp(input_regexp)
@@ -799,13 +799,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_901c4a0771c995a7).
 
-- [`document\xml\xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L104231)
+- [`document\xml\xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L114742)
 
   Прогрессивный API
 
   **Результат:** новый context
 
-  **Форма вызова [`xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L104231):**
+  **Форма вызова [`xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L114742):**
 
   ```lm2
   document\xml\libxml2\xmlRegNewExecCtxt(input_comp input_callback input_data)
@@ -817,13 +817,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cbd561e9ff74475c).
 
-- [`document\xml\xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L96896)
+- [`document\xml\xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L117836)
 
   POSIX похож на API
 
   **Результат:** скомпилированное выражение или NULL в случае ошибки
 
-  **Форма вызова [`xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L96896):**
+  **Форма вызова [`xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L117836):**
 
   ```lm2
   document\xml\libxml2\xmlRegexpCompile(input_regexp)
@@ -835,13 +835,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cfa196f97efa8598).
 
-- [`document\xml\xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L104214)
+- [`document\xml\xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L114725)
 
   Проверьте, соответствует ли регулярное выражение string.
 
   **Результат:** 1, если соответствует, 0, если нет, и отрицательное значение в случае ошибки.
 
-  **Форма вызова [`xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L104214):**
+  **Форма вызова [`xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L114725):**
 
   ```lm2
   document\xml\libxml2\xmlRegexpExec(input_comp input_value)
@@ -853,13 +853,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b83ad0672e4d4a19).
 
-- [`document\xml\xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L108433)
+- [`document\xml\xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L119793)
 
   Проверьте, является ли регулярное выражение детерминированным.
 
   **Результат:** 1, если да, 0, если нет, и отрицательное значение в случае ошибки.
 
-  **Форма вызова [`xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L108433):**
+  **Форма вызова [`xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L119793):**
 
   ```lm2
   document\xml\libxml2\xmlRegexpIsDeterminist(input_comp)
@@ -871,9 +871,9 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_72e43d2b92ba2845).
 
-- [`document\xml\xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L100063)
+- [`document\xml\xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L109335)
 
-  **Форма вызова [`xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L100063):**
+  **Форма вызова [`xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L109335):**
 
   ```lm2
   document\xml\libxml2\xmlRegexpPrint(input_output input_regexp)
@@ -892,13 +892,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 | `ctx`, `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `str`, `here`, `origin` | Текст выражения или скомпилированная форма и место результата. Node/here/origin задают узлы контекста XPath/XPointer. |
 
-- [`document\xml\xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L98655)
+- [`document\xml\xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L110230)
 
   Оцените выражение XPointer.
 
   **Результат:** xmlXPathObject, полученный в результате оценки, или NULL в случае ошибки.
 
-  **Форма вызова [`xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L98655):**
+  **Форма вызова [`xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L110230):**
 
   ```lm2
   document\xml\libxml2\xmlXPtrEval(input_str input_ctx)
@@ -910,13 +910,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25050b49d133e7b1).
 
-- [`document\xml\xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L101721)
+- [`document\xml\xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L112269)
 
   function.
 
   **Результат:** только что выделенный xmlXPathContext.
 
-  **Форма вызова [`xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L101721):**
+  **Форма вызова [`xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L112269):**
 
   ```lm2
   document\xml\libxml2\xmlXPtrNewContext(input_doc input_here input_origin)
@@ -938,9 +938,9 @@ HTTP-помощники загружают внешний ресурс и пре
 | `ctx`, `ctxt` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `URL`, `contentType`, `filename`, `method`, `input`, `ilen`, `headers`, `redir` | Адрес, HTTP-метод, тело с длиной и заголовки. ContentType/redir принимают сведения ответа; dest/len предоставляют буфер чтения тела. |
 
-- [`document\xml\xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L106691)
+- [`document\xml\xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L117424)
 
-  **Форма вызова [`xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L106691):**
+  **Форма вызова [`xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L117424):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPAuthHeader(input_ctx)
@@ -952,9 +952,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e159a90b65314056).
 
-- [`document\xml\xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L106355)
+- [`document\xml\xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L117040)
 
-  **Форма вызова [`xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L106355):**
+  **Форма вызова [`xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L117040):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPCleanup()
@@ -966,9 +966,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a6ed54e84f47c364).
 
-- [`document\xml\xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106715)
+- [`document\xml\xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L117376)
 
-  **Форма вызова [`xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106715):**
+  **Форма вызова [`xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L117376):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPClose(input_ctx)
@@ -980,9 +980,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_204366aa37c4d91e).
 
-- [`document\xml\xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L106677)
+- [`document\xml\xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L117362)
 
-  **Форма вызова [`xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L106677):**
+  **Форма вызова [`xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L117362):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPContentLength(input_ctx)
@@ -994,9 +994,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_60f7fa9c1e6274db).
 
-- [`document\xml\xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L106696)
+- [`document\xml\xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L117429)
 
-  **Форма вызова [`xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L106696):**
+  **Форма вызова [`xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L117429):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPEncoding(input_ctx)
@@ -1008,9 +1008,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b6aca7df5bc60724).
 
-- [`document\xml\xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L97690)
+- [`document\xml\xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L108444)
 
-  **Форма вызова [`xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L97690):**
+  **Форма вызова [`xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L108444):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPFetch(input_URL input_filename input_contentType)
@@ -1022,9 +1022,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_77d761177be086e3).
 
-- [`document\xml\xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L106360)
+- [`document\xml\xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L117045)
 
-  **Форма вызова [`xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L106360):**
+  **Форма вызова [`xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L117045):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPInit()
@@ -1036,9 +1036,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6d0bbe59924a0ce3).
 
-- [`document\xml\xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L97728)
+- [`document\xml\xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L108348)
 
-  **Форма вызова [`xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L97728):**
+  **Форма вызова [`xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L108348):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPMethod(input_URL input_method input_input input_contentType input_headers input_ilen)
@@ -1050,9 +1050,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d1f84c87560d1a19).
 
-- [`document\xml\xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L97766)
+- [`document\xml\xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L108370)
 
-  **Форма вызова [`xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L97766):**
+  **Форма вызова [`xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L108370):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPMethodRedir(input_URL input_method input_input input_contentType input_redir input_headers input_ilen)
@@ -1064,9 +1064,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_77c85085ee6a470a).
 
-- [`document\xml\xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L106701)
+- [`document\xml\xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L117434)
 
-  **Форма вызова [`xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L106701):**
+  **Форма вызова [`xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L117434):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPMimeType(input_ctx)
@@ -1078,9 +1078,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a3b54dc6c65785f8).
 
-- [`document\xml\xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L98287)
+- [`document\xml\xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L108755)
 
-  **Форма вызова [`xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L98287):**
+  **Форма вызова [`xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L108755):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPOpen(input_URL input_contentType)
@@ -1092,9 +1092,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_edaedf2106f7b7bf).
 
-- [`document\xml\xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L98196)
+- [`document\xml\xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L108769)
 
-  **Форма вызова [`xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L98196):**
+  **Форма вызова [`xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L108769):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPOpenRedir(input_URL input_contentType input_redir)
@@ -1106,9 +1106,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2386403e898a9971).
 
-- [`document\xml\xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99750)
+- [`document\xml\xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L109387)
 
-  **Форма вызова [`xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99750):**
+  **Форма вызова [`xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L109387):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPRead(input_ctx input_dest input_len)
@@ -1120,9 +1120,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cdb46916e59747b5).
 
-- [`document\xml\xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L106706)
+- [`document\xml\xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L117439)
 
-  **Форма вызова [`xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L106706):**
+  **Форма вызова [`xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L117439):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPRedir(input_ctx)
@@ -1134,9 +1134,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_047b67719597c85a).
 
-- [`document\xml\xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L106682)
+- [`document\xml\xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L117367)
 
-  **Форма вызова [`xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L106682):**
+  **Форма вызова [`xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L117367):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPReturnCode(input_ctx)
@@ -1148,9 +1148,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_35ab21dfb551961c).
 
-- [`document\xml\xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L99339)
+- [`document\xml\xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L109373)
 
-  **Форма вызова [`xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L99339):**
+  **Форма вызова [`xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L109373):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPSave(input_ctxt input_filename)
@@ -1162,9 +1162,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c0bc5011f5e2f645).
 
-- [`document\xml\xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L96336)
+- [`document\xml\xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L107812)
 
-  **Форма вызова [`xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L96336):**
+  **Форма вызова [`xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L107812):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPScanProxy(input_URL)
@@ -1186,13 +1186,13 @@ HTTP-помощники загружают внешний ресурс и пре
 | `ctxt` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `context`, `filename`, `buffer`, `len`, `path`, `matchFunc`, `openFunc`, `readFunc` | Ресурс ввода-вывода и callbacks его открытия, чтения/записи и закрытия. Буфер сопровождается длиной, context/ioctx связывает вызовы одного ресурса. |
 
-- [`document\xml\xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L96540)
+- [`document\xml\xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L108016)
 
   если статистика недоступна на целевой машине,
 
   **Результат:** 0, если stat завершился неудачно, 2, если stat завершился успешно и файл является каталогом, 1 в противном случае.
 
-  **Форма вызова [`xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L96540):**
+  **Форма вызова [`xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L108016):**
 
   ```lm2
   document\xml\libxml2\xmlCheckFilename(input_path)
@@ -1204,9 +1204,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb182d0fdc95d7f7).
 
-- [`document\xml\xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L103809)
+- [`document\xml\xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L114331)
 
-  **Форма вызова [`xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L103809):**
+  **Форма вызова [`xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L114331):**
 
   ```lm2
   document\xml\libxml2\xmlCheckHTTPInput(input_ctxt input_ret)
@@ -1218,11 +1218,11 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ddaab9a35233f1b4).
 
-- [`document\xml\xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L97643)
+- [`document\xml\xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L108328)
 
   проверьте скомпилированную версию библиотеки на соответствие включенной.
 
-  **Форма вызова [`xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L97643):**
+  **Форма вызова [`xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L108328):**
 
   ```lm2
   document\xml\libxml2\xmlCheckVersion(input_version)
@@ -1234,11 +1234,11 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_865b38068cd7cbfc).
 
-- [`document\xml\xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106589)
+- [`document\xml\xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117244)
 
   Интерфейсы ввода
 
-  **Форма вызова [`xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106589):**
+  **Форма вызова [`xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117244):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupInputCallbacks()
@@ -1250,11 +1250,11 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0c74599ac68e6961).
 
-- [`document\xml\xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L106663)
+- [`document\xml\xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L117348)
 
   **Результат:** 0 или -1 error code случай ошибки
 
-  **Форма вызова [`xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L106663):**
+  **Форма вызова [`xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L117348):**
 
   ```lm2
   document\xml\libxml2\xmlFileClose(input_context)
@@ -1266,9 +1266,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f8a10795fee2c6ce).
 
-- [`document\xml\xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L96378)
+- [`document\xml\xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L107854)
 
-  **Форма вызова [`xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L96378):**
+  **Форма вызова [`xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L107854):**
 
   ```lm2
   document\xml\libxml2\xmlFileMatch(input_filename)
@@ -1280,11 +1280,11 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fa54c07bff3fac4c).
 
-- [`document\xml\xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L96394)
+- [`document\xml\xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L107883)
 
   **Результат:** context IO или NULL в случае сбоя
 
-  **Форма вызова [`xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L96394):**
+  **Форма вызова [`xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L107883):**
 
   ```lm2
   document\xml\libxml2\xmlFileOpen(input_filename)
@@ -1296,11 +1296,11 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7b7547100b950b8e).
 
-- [`document\xml\xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L99776)
+- [`document\xml\xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L109402)
 
   **Результат:** количество прочитанных byte или < 0 в случае сбоя
 
-  **Форма вызова [`xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L99776):**
+  **Форма вызова [`xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L109402):**
 
   ```lm2
   document\xml\libxml2\xmlFileRead(input_context input_buffer input_len)
@@ -1312,9 +1312,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_168eaf0500a016b1).
 
-- [`document\xml\xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106668)
+- [`document\xml\xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L117353)
 
-  **Форма вызова [`xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106668):**
+  **Форма вызова [`xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L117353):**
 
   ```lm2
   document\xml\libxml2\xmlIOHTTPClose(input_context)
@@ -1326,11 +1326,11 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b612567c44953abb).
 
-- [`document\xml\xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L96384)
+- [`document\xml\xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L107860)
 
   IGNORE
 
-  **Форма вызова [`xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L96384):**
+  **Форма вызова [`xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L107860):**
 
   ```lm2
   document\xml\libxml2\xmlIOHTTPMatch(input_filename)
@@ -1342,9 +1342,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5332422e4e9a7761).
 
-- [`document\xml\xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L96399)
+- [`document\xml\xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L107888)
 
-  **Форма вызова [`xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L96399):**
+  **Форма вызова [`xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L107888):**
 
   ```lm2
   document\xml\libxml2\xmlIOHTTPOpen(input_filename)
@@ -1356,9 +1356,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_58addad0b88a4272).
 
-- [`document\xml\xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L98027)
+- [`document\xml\xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L108602)
 
-  **Форма вызова [`xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L98027):**
+  **Форма вызова [`xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L108602):**
 
   ```lm2
   document\xml\libxml2\xmlIOHTTPOpenW(input_post_uri input_compression)
@@ -1370,9 +1370,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_79f5dce2dd025752).
 
-- [`document\xml\xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99783)
+- [`document\xml\xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L109409)
 
-  **Форма вызова [`xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99783):**
+  **Форма вызова [`xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L109409):**
 
   ```lm2
   document\xml\libxml2\xmlIOHTTPRead(input_context input_buffer input_len)
@@ -1384,13 +1384,13 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6aab0cf2d6f129bb).
 
-- [`document\xml\xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106487)
+- [`document\xml\xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117102)
 
   Очистите верхний callback ввода из stack ввода. это включает в себя встроенный ввод-вывод.
 
   **Результат:** номер зарегистрированного входного callback или -1 в случае ошибки.
 
-  **Форма вызова [`xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106487):**
+  **Форма вызова [`xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117102):**
 
   ```lm2
   document\xml\libxml2\xmlPopInputCallbacks()
@@ -1402,11 +1402,11 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bd1c5757646c61a3).
 
-- [`document\xml\xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106625)
+- [`document\xml\xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117280)
 
   Регистрирует скомпилированные обработчики ввода-вывода по умолчанию.
 
-  **Форма вызова [`xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106625):**
+  **Форма вызова [`xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117280):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterDefaultInputCallbacks()
@@ -1418,9 +1418,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f5a0e0edaa5a7138).
 
-- [`document\xml\xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106365)
+- [`document\xml\xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117050)
 
-  **Форма вызова [`xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106365):**
+  **Форма вызова [`xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117050):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterHTTPPostCallbacks()
@@ -1432,13 +1432,13 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cd66fbe6e088b682).
 
-- [`document\xml\xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99086)
+- [`document\xml\xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L116805)
 
   Зарегистрируйте новый набор callback ввода-вывода для обработки входных данных анализатора.
 
   **Результат:** зарегистрированный номер обработчика или -1 в случае ошибки
 
-  **Форма вызова [`xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99086):**
+  **Форма вызова [`xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L116805):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterInputCallbacks(input_matchFunc input_openFunc input_readFunc input_closeFunc)

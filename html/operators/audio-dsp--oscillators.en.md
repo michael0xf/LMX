@@ -12,7 +12,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L3835) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4616) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 <a id="purpose-oscillators"></a>
 ## Oscillators and signal generation
@@ -28,9 +28,9 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 | `_eta`, `_sig`, `_nstd` | Normal mean and standard deviation; `_nstd` is the standard deviation of added noise. |
 | `_alpha`, `_beta`, `_gamma`, `_g`, `_lambda`, `_m`, `_omega`, `_K` | Parameters of the selected distribution: Gamma/Weibull, exponential rate, Nakagami shape/power or Rice factor. |
 
-- [`audio\dsp\awgn`](../../docs/core_catalog/bindings/audio.lm2#L25981)
+- [`audio\dsp\awgn`](../../docs/core_catalog/bindings/audio.lm2#L20187)
 
-  **Call shape [`awgn`](../../docs/core_catalog/bindings/audio.lm2#L25981):**
+  **Call shape [`awgn`](../../docs/core_catalog/bindings/audio.lm2#L20187):**
 
   ```lm2
   audio\dsp\liquid_dsp\awgn(input__x input__nstd)
@@ -42,9 +42,9 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2dad3968b468159b).
 
-- [`audio\dsp\cawgn`](../../docs/core_catalog/bindings/audio.lm2#L24229)
+- [`audio\dsp\cawgn`](../../docs/core_catalog/bindings/audio.lm2#L21970)
 
-  **Call shape [`cawgn`](../../docs/core_catalog/bindings/audio.lm2#L24229):**
+  **Call shape [`cawgn`](../../docs/core_catalog/bindings/audio.lm2#L21970):**
 
   ```lm2
   audio\dsp\liquid_dsp\cawgn(input__x input__nstd)
@@ -56,9 +56,9 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_24a29dcf5e9807c0).
 
-- [`audio\dsp\crandnf`](../../docs/core_catalog/bindings/audio.lm2#L29725)
+- [`audio\dsp\crandnf`](../../docs/core_catalog/bindings/audio.lm2#L30416)
 
-  **Call shape [`crandnf`](../../docs/core_catalog/bindings/audio.lm2#L29725):**
+  **Call shape [`crandnf`](../../docs/core_catalog/bindings/audio.lm2#L30416):**
 
   ```lm2
   audio\dsp\liquid_dsp\crandnf(input__y)
@@ -70,11 +70,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_696c9ffa94d382a1).
 
-- [`audio\dsp\randexpf`](../../docs/core_catalog/bindings/audio.lm2#L11566)
+- [`audio\dsp\randexpf`](../../docs/core_catalog/bindings/audio.lm2#L8514)
 
   Exponential f(x) = lambda exp{ -lambda x } where lambda = spread parameter, lambda > 0 x >= 0
 
-  **Call shape [`randexpf`](../../docs/core_catalog/bindings/audio.lm2#L11566):**
+  **Call shape [`randexpf`](../../docs/core_catalog/bindings/audio.lm2#L8514):**
 
   ```lm2
   audio\dsp\liquid_dsp\randexpf(input__lambda)
@@ -86,11 +86,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_542b5682a7c3cd08).
 
-- [`audio\dsp\randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11873)
+- [`audio\dsp\randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8821)
 
   Exponential random number cumulative distribution function
 
-  **Call shape [`randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11873):**
+  **Call shape [`randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8821):**
 
   ```lm2
   audio\dsp\liquid_dsp\randexpf_cdf(input__x input__lambda)
@@ -102,11 +102,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_db200a03e9f28f16).
 
-- [`audio\dsp\randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11880)
+- [`audio\dsp\randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8828)
 
   Exponential random number probability distribution function
 
-  **Call shape [`randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11880):**
+  **Call shape [`randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8828):**
 
   ```lm2
   audio\dsp\liquid_dsp\randexpf_pdf(input__x input__lambda)
@@ -128,11 +128,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd8bb2080fccb3a0).
 
-- [`audio\dsp\randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11732)
+- [`audio\dsp\randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8680)
 
   uniform random number cumulative distribution function
 
-  **Call shape [`randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11732):**
+  **Call shape [`randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8680):**
 
   ```lm2
   audio\dsp\liquid_dsp\randf_cdf(input__x)
@@ -144,11 +144,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e35c962a103a2ba9).
 
-- [`audio\dsp\randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11738)
+- [`audio\dsp\randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8686)
 
   uniform random number probability distribution function
 
-  **Call shape [`randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11738):**
+  **Call shape [`randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8686):**
 
   ```lm2
   audio\dsp\liquid_dsp\randf_pdf(input__x)
@@ -160,11 +160,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_60e32078d587760b).
 
-- [`audio\dsp\randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L11466)
+- [`audio\dsp\randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L8414)
 
   Gamma x^(a-1) exp(-x/b) f(x) = ------------------- Gamma(a) b^a where a = alpha : shape parameter, a > 0 b = beta : scale parameter, b > 0 Gamma(z) = regular gamma function x >= 0
 
-  **Call shape [`randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L11466):**
+  **Call shape [`randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L8414):**
 
   ```lm2
   audio\dsp\liquid_dsp\randgammaf(input__alpha input__beta)
@@ -176,11 +176,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4ee6df3c2b3df618).
 
-- [`audio\dsp\randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11830)
+- [`audio\dsp\randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8778)
 
   Gamma distribution cumulative distribution function F(x) = gamma(a,x/b) / Gamma(a) where a = alpha, alpha > 0 b = beta, beta > 0 gamma(a,z) = lower incomplete gamma function Gamma(z) = regular gamma function
 
-  **Call shape [`randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11830):**
+  **Call shape [`randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8778):**
 
   ```lm2
   audio\dsp\liquid_dsp\randgammaf_cdf(input__x input__alpha input__beta)
@@ -192,11 +192,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_951d887a902d8082).
 
-- [`audio\dsp\randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11839)
+- [`audio\dsp\randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8787)
 
   Gamma distribution cumulative distribution function x^(a-1) exp{-x/b) f(x) = ------------------- Gamma(a) b^a where a = alpha, a > 0 b = beta, b > 0 Gamma(z) = regular gamma function x >= 0
 
-  **Call shape [`randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11839):**
+  **Call shape [`randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8787):**
 
   ```lm2
   audio\dsp\liquid_dsp\randgammaf_pdf(input__x input__alpha input__beta)
@@ -208,11 +208,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2f816bae48d93bcf).
 
-- [`audio\dsp\randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L11579)
+- [`audio\dsp\randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L8527)
 
   Nakagami-m f(x) = (2/Gamma(m)) (m/omega)^m x^(2m-1) exp{-(m/omega)x^2} where m : shape parameter, m >= 0.5 omega : spread parameter, omega > 0 Gamma(z): regular complete gamma function x >= 0
 
-  **Call shape [`randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L11579):**
+  **Call shape [`randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L8527):**
 
   ```lm2
   audio\dsp\liquid_dsp\randnakmf(input__m input__omega)
@@ -224,11 +224,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_477ffe7e1020afa1).
 
-- [`audio\dsp\randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11895)
+- [`audio\dsp\randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8843)
 
   Nakagami-m distribution cumulative distribution function F(x) = gamma(m, x^2 m / omega) / Gamma(m) where gamma(z,a) = lower incomplete gamma function Gamma(z) = regular gamma function
 
-  **Call shape [`randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11895):**
+  **Call shape [`randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8843):**
 
   ```lm2
   audio\dsp\liquid_dsp\randnakmf_cdf(input__x input__m input__omega)
@@ -240,11 +240,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c459dce503ae581c).
 
-- [`audio\dsp\randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11905)
+- [`audio\dsp\randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8853)
 
   Nakagami-m distribution probability distribution function Nakagami-m f(x) = (2/Gamma(m)) (m/omega)^m x^(2m-1) exp{-(m/omega)x^2} where m : shape parameter, m >= 0.5 omega : spread parameter, omega > 0 Gamma(z): regular complete gamma function x >= 0
 
-  **Call shape [`randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11905):**
+  **Call shape [`randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8853):**
 
   ```lm2
   audio\dsp\liquid_dsp\randnakmf_pdf(input__x input__m input__omega)
@@ -266,11 +266,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f693373e764aca09).
 
-- [`audio\dsp\randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11853)
+- [`audio\dsp\randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8801)
 
   Gauss random number cumulative distribution function
 
-  **Call shape [`randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11853):**
+  **Call shape [`randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8801):**
 
   ```lm2
   audio\dsp\liquid_dsp\randnf_cdf(input__x input__eta input__sig)
@@ -282,11 +282,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5a8d6104cfb1923e).
 
-- [`audio\dsp\randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11861)
+- [`audio\dsp\randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8809)
 
   Gauss random number probability distribution function
 
-  **Call shape [`randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11861):**
+  **Call shape [`randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8809):**
 
   ```lm2
   audio\dsp\liquid_dsp\randnf_pdf(input__x input__eta input__sig)
@@ -298,11 +298,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0fa8c5cb4e465f23).
 
-- [`audio\dsp\randricekf`](../../docs/core_catalog/bindings/audio.lm2#L11434)
+- [`audio\dsp\randricekf`](../../docs/core_catalog/bindings/audio.lm2#L8382)
 
   Rice-K f(x) = (x/sigma^2) exp{ -(x^2+s^2)/(2sigma^2) } I0( x s / sigma^2 ) where s = sqrt( omega*K/(K+1) ) sigma = sqrt(0.5 omega/(K+1)) and K = shape parameter omega = spread parameter I0 = modified Bessel function of the first kind x >= 0
 
-  **Call shape [`randricekf`](../../docs/core_catalog/bindings/audio.lm2#L11434):**
+  **Call shape [`randricekf`](../../docs/core_catalog/bindings/audio.lm2#L8382):**
 
   ```lm2
   audio\dsp\liquid_dsp\randricekf(input__K input__omega)
@@ -314,11 +314,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_51f879c1f9ee545f).
 
-- [`audio\dsp\randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11758)
+- [`audio\dsp\randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8706)
 
   Rice-K random number cumulative distribution function
 
-  **Call shape [`randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11758):**
+  **Call shape [`randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8706):**
 
   ```lm2
   audio\dsp\liquid_dsp\randricekf_cdf(input__x input__K input__omega)
@@ -330,11 +330,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7e0f30b3fde2b9ae).
 
-- [`audio\dsp\randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11768)
+- [`audio\dsp\randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8716)
 
   Rice-K random number probability distribution function f(x) = (x/sigma^2) exp{ -(x^2+s^2)/(2sigma^2) } I0( x s / sigma^2 ) where s = sqrt( omega*K/(K+1) ) sigma = sqrt(0.5 omega/(K+1)) and K = shape parameter omega = spread parameter I0 = modified Bessel function of the first kind x >= 0
 
-  **Call shape [`randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11768):**
+  **Call shape [`randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8716):**
 
   ```lm2
   audio\dsp\liquid_dsp\randricekf_pdf(input__x input__K input__omega)
@@ -346,11 +346,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_df26af60b1a4c838).
 
-- [`audio\dsp\randuf`](../../docs/core_catalog/bindings/audio.lm2#L11446)
+- [`audio\dsp\randuf`](../../docs/core_catalog/bindings/audio.lm2#L8394)
 
   Uniform random number generator with arbitrary bounds, [a,b)
 
-  **Call shape [`randuf`](../../docs/core_catalog/bindings/audio.lm2#L11446):**
+  **Call shape [`randuf`](../../docs/core_catalog/bindings/audio.lm2#L8394):**
 
   ```lm2
   audio\dsp\liquid_dsp\randuf(input__a input__b)
@@ -362,11 +362,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6be4c30cb94a7124).
 
-- [`audio\dsp\randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11782)
+- [`audio\dsp\randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8730)
 
   uniform random number cumulative distribution function
 
-  **Call shape [`randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11782):**
+  **Call shape [`randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8730):**
 
   ```lm2
   audio\dsp\liquid_dsp\randuf_cdf(input__x input__a input__b)
@@ -378,11 +378,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_97d54f39ace981cd).
 
-- [`audio\dsp\randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11790)
+- [`audio\dsp\randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8738)
 
   uniform random number probability distribution function
 
-  **Call shape [`randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11790):**
+  **Call shape [`randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8738):**
 
   ```lm2
   audio\dsp\liquid_dsp\randuf_pdf(input__x input__a input__b)
@@ -394,11 +394,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8dba88d10d49a849).
 
-- [`audio\dsp\randweibf`](../../docs/core_catalog/bindings/audio.lm2#L11481)
+- [`audio\dsp\randweibf`](../../docs/core_catalog/bindings/audio.lm2#L8429)
 
   Weibull f(x) = (a/b) (x/b)^(a-1) exp{ -(x/b)^a } where a = alpha : shape parameter b = beta : scaling parameter g = gamma : location (threshold) parameter
 
-  **Call shape [`randweibf`](../../docs/core_catalog/bindings/audio.lm2#L11481):**
+  **Call shape [`randweibf`](../../docs/core_catalog/bindings/audio.lm2#L8429):**
 
   ```lm2
   audio\dsp\liquid_dsp\randweibf(input__alpha input__beta input__gamma)
@@ -410,11 +410,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f4b1fc66dc08663e).
 
-- [`audio\dsp\randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11806)
+- [`audio\dsp\randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8754)
 
   Weibull random number cumulative distribution function
 
-  **Call shape [`randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11806):**
+  **Call shape [`randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8754):**
 
   ```lm2
   audio\dsp\liquid_dsp\randweibf_cdf(input__x input__a input__b input__g)
@@ -426,11 +426,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c726a7c44a7f4cfa).
 
-- [`audio\dsp\randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11815)
+- [`audio\dsp\randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8763)
 
   Weibull random number probability distribution function
 
-  **Call shape [`randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11815):**
+  **Call shape [`randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8763):**
 
   ```lm2
   audio\dsp\liquid_dsp\randweibf_pdf(input__x input__a input__b input__g)
@@ -450,11 +450,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 | `_q` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
 | `_noise_floor`, `_snr` | Noise floor and signal-to-noise ratio in dB for the AWGN channel model. |
 
-- [`audio\dsp\channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L13005)
+- [`audio\dsp\channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L11673)
 
   Include additive white Gaussian noise impairment
 
-  **Call shape [`channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L13005):**
+  **Call shape [`channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L11673):**
 
   ```lm2
   audio\dsp\liquid_dsp\channel_cccf_add_awgn(input__q input__noise_floor input__snr)
@@ -476,11 +476,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 | `_fc`, `_bw`, `_as` | Frequency/bandwidth are normalized to sample rate; attenuation `_as`/`_As` and passband ripple `_ap` are in dB. |
 | `_scale` | Output-sample scale: a value for `set_scale`, a result location for `get_scale`. |
 
-- [`audio\dsp\dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4943)
+- [`audio\dsp\dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6102)
 
   Copy object including all internal objects and state
 
-  **Call shape [`dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4943):**
+  **Call shape [`dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6102):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_copy(input__q)
@@ -492,11 +492,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_265081667e7a9401).
 
-- [`audio\dsp\dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L27703)
+- [`audio\dsp\dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25967)
 
   Create digital synthesizer object
 
-  **Call shape [`dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L27703):**
+  **Call shape [`dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25967):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_create(input__num_stages input__fc input__bw input__as)
@@ -508,11 +508,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dd98602e11a7fc5c).
 
-- [`audio\dsp\dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4963)
+- [`audio\dsp\dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6122)
 
   Destroy digital synthesizer object
 
-  **Call shape [`dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4963):**
+  **Call shape [`dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6122):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_destroy(input__q)
@@ -524,11 +524,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b0bf688d83e5f94d).
 
-- [`audio\dsp\dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L4991)
+- [`audio\dsp\dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L6150)
 
   Get number of half-band states in DDS object
 
-  **Call shape [`dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L4991):**
+  **Call shape [`dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L6150):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_get_num_stages(input__q)
@@ -540,11 +540,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9f13e642e4f943d1).
 
-- [`audio\dsp\dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13311)
+- [`audio\dsp\dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L11994)
 
   Get output scaling for synthesizer
 
-  **Call shape [`dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13311):**
+  **Call shape [`dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L11994):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_get_scale(input__q input__scale)
@@ -556,11 +556,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5881669189f0de50).
 
-- [`audio\dsp\dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4969)
+- [`audio\dsp\dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6128)
 
   Print synthesizer object internals
 
-  **Call shape [`dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4969):**
+  **Call shape [`dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6128):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_print(input__q)
@@ -572,11 +572,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d620c9addccde652).
 
-- [`audio\dsp\dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4975)
+- [`audio\dsp\dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6134)
 
   Reset synthesizer object internals
 
-  **Call shape [`dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4975):**
+  **Call shape [`dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6134):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_reset(input__q)
@@ -588,11 +588,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_56fbea64bfa8b133).
 
-- [`audio\dsp\dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13283)
+- [`audio\dsp\dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L11966)
 
   Set output scaling for synthesizer
 
-  **Call shape [`dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13283):**
+  **Call shape [`dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L11966):**
 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_set_scale(input__q input__scale)
@@ -609,11 +609,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 **Arguments:** `_q` — Processing object with current settings and history; `copy` takes the original object, `reset` resets its state.
 
-- [`audio\dsp\modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L8067)
+- [`audio\dsp\modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L28261)
 
   Generate random symbol for modulation
 
-  **Call shape [`modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L8067):**
+  **Call shape [`modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L28261):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_gen_rand_sym(input__q)
@@ -625,11 +625,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e0b33ad8a211e736).
 
-- [`audio\dsp\modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L8143)
+- [`audio\dsp\modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L28347)
 
   Generate random symbol for modulation
 
-  **Call shape [`modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L8143):**
+  **Call shape [`modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L28347):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_gen_rand_sym(input__q)
@@ -653,11 +653,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 | `_buf`, `_num_samples` | Output buffer of `_num_samples` complex samples of the combined signal. |
 | `_userdata`, `_callback` | User-defined sample generator and its user data. |
 
-- [`audio\dsp\msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L18903)
+- [`audio\dsp\msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L18048)
 
   Add chirp to signal generator, returning id of signal _single : run single chirp? or repeatedly
 
-  **Call shape [`msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L18903):**
+  **Call shape [`msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L18048):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_chirp(input__q input__fc input__bw input__gain input__duration input__negate input__repeat)
@@ -669,11 +669,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_70ae7286f01fb731).
 
-- [`audio\dsp\msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L18989)
+- [`audio\dsp\msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L18134)
 
   Add frequency-shift keying modem signal source, returning id of signal
 
-  **Call shape [`msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L18989):**
+  **Call shape [`msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L18134):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_fsk(input__q input__fc input__bw input__gain input__m input__k)
@@ -685,11 +685,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_70c13d2ac97b678c).
 
-- [`audio\dsp\msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18968)
+- [`audio\dsp\msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18113)
 
   Add GMSK modem signal source, returning id of signal
 
-  **Call shape [`msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18968):**
+  **Call shape [`msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18113):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_gmsk(input__q input__fc input__bw input__gain input__m input__bt)
@@ -701,11 +701,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0d0b5d16949eacce).
 
-- [`audio\dsp\msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L18926)
+- [`audio\dsp\msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L18071)
 
   Add modem signal source, returning id of signal
 
-  **Call shape [`msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L18926):**
+  **Call shape [`msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L18071):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_modem(input__q input__fc input__bw input__gain input__ms input__m input__beta)
@@ -717,11 +717,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_45430c49b2886ff1).
 
-- [`audio\dsp\msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L18871)
+- [`audio\dsp\msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L18016)
 
   Add noise source to signal generator, returning id of signal _nstd : ...
 
-  **Call shape [`msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L18871):**
+  **Call shape [`msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L18016):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_noise(input__q input__fc input__bw input__gain)
@@ -733,11 +733,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_79f459164369ee09).
 
-- [`audio\dsp\msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L18880)
+- [`audio\dsp\msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L18025)
 
   Add tone to signal generator, returning id of signal
 
-  **Call shape [`msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L18880):**
+  **Call shape [`msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L18025):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_tone(input__q input__fc input__bw input__gain)
@@ -749,11 +749,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_126058dda8bcca07).
 
-- [`audio\dsp\msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L18947)
+- [`audio\dsp\msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L18092)
 
   Add user-defined signal generator
 
-  **Call shape [`msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L18947):**
+  **Call shape [`msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L18092):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_user(input__q input__fc input__bw input__gain input__userdata input__callback)
@@ -765,11 +765,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_06a5031f69cb40d4).
 
-- [`audio\dsp\msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8290)
+- [`audio\dsp\msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28524)
 
   Copy object recursively, including all internal objects and state
 
-  **Call shape [`msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8290):**
+  **Call shape [`msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28524):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_copy(input__q)
@@ -781,11 +781,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_52c5d65ba1ef6d4a).
 
-- [`audio\dsp\msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L28606)
+- [`audio\dsp\msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L27065)
 
   Create msource object by specifying channelizer parameters
 
-  **Call shape [`msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L28606):**
+  **Call shape [`msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L27065):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_create(input__M input__m input__as)
@@ -797,11 +797,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a6709f85606b038b).
 
-- [`audio\dsp\msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29578)
+- [`audio\dsp\msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29175)
 
   Create default msource object with default parameters: M = 1200, m = 4, as = 60
 
-  **Call shape [`msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29578):**
+  **Call shape [`msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29175):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_create_default()
@@ -813,11 +813,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cf44627abb5e2c56).
 
-- [`audio\dsp\msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8310)
+- [`audio\dsp\msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28534)
 
   Destroy msource object
 
-  **Call shape [`msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8310):**
+  **Call shape [`msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28534):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_destroy(input__q)
@@ -829,11 +829,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2c6bd669476a3d25).
 
-- [`audio\dsp\msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L19002)
+- [`audio\dsp\msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L18147)
 
   Disable signal source with a particular id
 
-  **Call shape [`msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L19002):**
+  **Call shape [`msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L18147):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_disable(input__q input__id)
@@ -845,11 +845,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_888b9ac4b8bf5f10).
 
-- [`audio\dsp\msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L19009)
+- [`audio\dsp\msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L18154)
 
   Enable signal source with a particular id
 
-  **Call shape [`msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L19009):**
+  **Call shape [`msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L18154):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_enable(input__q input__id)
@@ -861,11 +861,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_605fe3e918a63f23).
 
-- [`audio\dsp\msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19075)
+- [`audio\dsp\msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18205)
 
   Get carrier offset to signal _fc : normalized carrier frequency offset
 
-  **Call shape [`msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19075):**
+  **Call shape [`msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18205):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_get_frequency(input__q input__id input__dphi)
@@ -877,11 +877,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dc23c95a047de57e).
 
-- [`audio\dsp\msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L19089)
+- [`audio\dsp\msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L18219)
 
   Get gain in decibels on signal
 
-  **Call shape [`msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L19089):**
+  **Call shape [`msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L18219):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_get_gain(input__q input__id input__gain)
@@ -893,11 +893,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1b670a72bee5c138).
 
-- [`audio\dsp\msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L8300)
+- [`audio\dsp\msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L28556)
 
   Get number of samples generated by the object so far _return : number of time-domain samples generated
 
-  **Call shape [`msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L8300):**
+  **Call shape [`msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L28556):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_get_num_samples(input__q)
@@ -909,11 +909,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2152903379d67d4d).
 
-- [`audio\dsp\msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L19031)
+- [`audio\dsp\msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L18234)
 
   Get number of samples generated by specific source so far
 
-  **Call shape [`msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L19031):**
+  **Call shape [`msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L18234):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_get_num_samples_source(input__q input__id input__num_samples)
@@ -925,11 +925,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f2eae4716152e4fe).
 
-- [`audio\dsp\msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L8316)
+- [`audio\dsp\msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L28540)
 
   Print msource object
 
-  **Call shape [`msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L8316):**
+  **Call shape [`msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L28540):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_print(input__q)
@@ -941,11 +941,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a9e5864d25758cae).
 
-- [`audio\dsp\msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L19016)
+- [`audio\dsp\msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L18161)
 
   Remove signal with a particular id, returning 0 upon success
 
-  **Call shape [`msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L19016):**
+  **Call shape [`msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L18161):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_remove(input__q input__id)
@@ -957,11 +957,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bfc7ae33594d8b05).
 
-- [`audio\dsp\msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8322)
+- [`audio\dsp\msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28546)
 
   Reset msource object
 
-  **Call shape [`msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8322):**
+  **Call shape [`msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28546):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_reset(input__q)
@@ -973,11 +973,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3359379434d7dab7).
 
-- [`audio\dsp\msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19046)
+- [`audio\dsp\msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18176)
 
   Set carrier offset to signal _fc : normalized carrier frequency offset, -0.5 <= _fc <= 0.5
 
-  **Call shape [`msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19046):**
+  **Call shape [`msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18176):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_set_frequency(input__q input__id input__dphi)
@@ -989,11 +989,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_384375ed75061c17).
 
-- [`audio\dsp\msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L19060)
+- [`audio\dsp\msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L18190)
 
   Set gain in decibels on signal
 
-  **Call shape [`msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L19060):**
+  **Call shape [`msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L18190):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_set_gain(input__q input__id input__gain)
@@ -1005,11 +1005,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_06ec6e00d2750e3b).
 
-- [`audio\dsp\msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L19104)
+- [`audio\dsp\msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L18249)
 
   Write block of samples to output buffer
 
-  **Call shape [`msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L19104):**
+  **Call shape [`msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L18249):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_write_samples(input__q input__buf input__buf_len)
@@ -1033,11 +1033,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 | `_s`, `_c` | Destinations for the sine and cosine of the current phase. |
 | `_bw`, `_type` | PLL bandwidth and NCO type. |
 
-- [`audio\dsp\nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19346)
+- [`audio\dsp\nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18468)
 
   Adjust frequency of nco object by a step size in radians per sample
 
-  **Call shape [`nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19346):**
+  **Call shape [`nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18468):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_adjust_frequency(input__q input__step)
@@ -1049,11 +1049,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4010f8e8c451c456).
 
-- [`audio\dsp\nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L19302)
+- [`audio\dsp\nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L18424)
 
   Adjust phase of nco object by a step of \(\Delta \phi\) radians
 
-  **Call shape [`nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L19302):**
+  **Call shape [`nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L18424):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_adjust_phase(input__q input__dphi)
@@ -1065,11 +1065,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ac6ef58d711f0fb9).
 
-- [`audio\dsp\nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L19373)
+- [`audio\dsp\nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L18547)
 
   Compute complex exponential output given internal phase
 
-  **Call shape [`nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L19373):**
+  **Call shape [`nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L18547):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_cexpf(input__q input__y)
@@ -1081,11 +1081,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fa653f01b8113871).
 
-- [`audio\dsp\nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8675)
+- [`audio\dsp\nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28990)
 
   Copy object including all internal objects and state
 
-  **Call shape [`nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8675):**
+  **Call shape [`nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28990):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_copy(input__q)
@@ -1097,11 +1097,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e2b1f4bb1c02955f).
 
-- [`audio\dsp\nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L8685)
+- [`audio\dsp\nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L29001)
 
   Compute cosine output given internal phase
 
-  **Call shape [`nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L8685):**
+  **Call shape [`nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L29001):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_cos(input__q)
@@ -1113,11 +1113,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cb51f836f0a7b936).
 
-- [`audio\dsp\nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L7861)
+- [`audio\dsp\nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L10587)
 
   Create nco object with either fixed-point or floating-point phase
 
-  **Call shape [`nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L7861):**
+  **Call shape [`nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L10587):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_create(input__type)
@@ -1129,11 +1129,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2cdf380984b5b252).
 
-- [`audio\dsp\nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8713)
+- [`audio\dsp\nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29033)
 
   Destroy nco object, freeing all internally allocated memory
 
-  **Call shape [`nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8713):**
+  **Call shape [`nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29033):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_destroy(input__q)
@@ -1145,11 +1145,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1e4b58c10cd74213).
 
-- [`audio\dsp\nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L8691)
+- [`audio\dsp\nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L29008)
 
   Get frequency of nco object in radians per sample
 
-  **Call shape [`nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L8691):**
+  **Call shape [`nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L29008):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_get_frequency(input__q)
@@ -1161,11 +1161,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a3e718ea2fe799b2).
 
-- [`audio\dsp\nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L8697)
+- [`audio\dsp\nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L29015)
 
   Get phase of nco object in radians
 
-  **Call shape [`nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L8697):**
+  **Call shape [`nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L29015):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_get_phase(input__q)
@@ -1177,11 +1177,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_897618694965e4d4).
 
-- [`audio\dsp\nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19430)
+- [`audio\dsp\nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18534)
 
   Get frequency of nco object as fraction of sample rate (n/m)
 
-  **Call shape [`nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19430):**
+  **Call shape [`nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18534):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_get_vcodirect_frequency(input__q input__n input__m)
@@ -1193,11 +1193,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_27587cacfa802ec4).
 
-- [`audio\dsp\nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L19391)
+- [`audio\dsp\nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L18565)
 
   Rotate input vector down by NCO angle (stepping) Note that this *does* adjust the internal phase as the signal steps through each input sample.
 
-  **Call shape [`nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L19391):**
+  **Call shape [`nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L18565):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_mix_block_down(input__q input__x input__y input__n)
@@ -1209,11 +1209,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cb57942dc90471f8).
 
-- [`audio\dsp\nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L19401)
+- [`audio\dsp\nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L18575)
 
   Rotate input vector up by NCO angle (stepping) Note that this *does* adjust the internal phase as the signal steps through each input sample.
 
-  **Call shape [`nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L19401):**
+  **Call shape [`nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L18575):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_mix_block_up(input__q input__x input__y input__n)
@@ -1225,11 +1225,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7e10d1ce50114d40).
 
-- [`audio\dsp\nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L19269)
+- [`audio\dsp\nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L18497)
 
   Rotate input sample down by nco angle. Note that this does not adjust the internal phase or frequency.
 
-  **Call shape [`nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L19269):**
+  **Call shape [`nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L18497):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_mix_down(input__q input__x input__y)
@@ -1241,11 +1241,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bec9da87d1798685).
 
-- [`audio\dsp\nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L19277)
+- [`audio\dsp\nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L18505)
 
   Rotate input sample up by nco angle. Note that this does not adjust the internal phase or frequency.
 
-  **Call shape [`nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L19277):**
+  **Call shape [`nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L18505):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_mix_up(input__q input__x input__y)
@@ -1257,11 +1257,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a8fb1683cf4a1e4c).
 
-- [`audio\dsp\nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L19290)
+- [`audio\dsp\nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L18412)
 
   Set bandwidth of internal phase-locked loop
 
-  **Call shape [`nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L19290):**
+  **Call shape [`nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L18412):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(input__q input__bw)
@@ -1273,11 +1273,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7530c861ac4d0567).
 
-- [`audio\dsp\nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L19310)
+- [`audio\dsp\nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L18432)
 
   Step internal phase-locked loop given input phase error, adjusting internal phase and frequency proportional to coefficients defined by internal PLL bandwidth
 
-  **Call shape [`nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L19310):**
+  **Call shape [`nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L18432):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_pll_step(input__q input__dphi)
@@ -1289,11 +1289,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_de8ecb6301b620ef).
 
-- [`audio\dsp\nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L8719)
+- [`audio\dsp\nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29040)
 
   Print nco object internals to stdout
 
-  **Call shape [`nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L8719):**
+  **Call shape [`nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29040):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_print(input__q)
@@ -1305,11 +1305,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_123c197e5b041b5f).
 
-- [`audio\dsp\nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8725)
+- [`audio\dsp\nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29047)
 
   Set phase/frequency to zero and reset the phase-locked loop filter state
 
-  **Call shape [`nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8725):**
+  **Call shape [`nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29047):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_reset(input__q)
@@ -1321,11 +1321,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5e022edbff768880).
 
-- [`audio\dsp\nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19322)
+- [`audio\dsp\nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18444)
 
   Set frequency of nco object in radians per sample
 
-  **Call shape [`nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19322):**
+  **Call shape [`nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18444):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_set_frequency(input__q input__dtheta)
@@ -1337,11 +1337,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f1912c654488865d).
 
-- [`audio\dsp\nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L19334)
+- [`audio\dsp\nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L18456)
 
   Set phase of nco object in radians
 
-  **Call shape [`nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L19334):**
+  **Call shape [`nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L18456):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_set_phase(input__q input__phi)
@@ -1353,11 +1353,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3135db85870c62b4).
 
-- [`audio\dsp\nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19360)
+- [`audio\dsp\nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18482)
 
   Set frequency of nco object as fraction of sample rate (n/m)
 
-  **Call shape [`nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19360):**
+  **Call shape [`nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L18482):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_set_vcodirect_frequency(input__q input__n input__m)
@@ -1369,11 +1369,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c8aaea2d42896f2e).
 
-- [`audio\dsp\nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L8703)
+- [`audio\dsp\nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L29022)
 
   Compute sine output given internal phase
 
-  **Call shape [`nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L8703):**
+  **Call shape [`nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L29022):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_sin(input__q)
@@ -1385,11 +1385,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c891eabcb7292a43).
 
-- [`audio\dsp\nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L19416)
+- [`audio\dsp\nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L18520)
 
   Compute sine and cosine outputs given internal phase
 
-  **Call shape [`nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L19416):**
+  **Call shape [`nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L18520):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_sincos(input__q input__s input__c)
@@ -1401,11 +1401,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e17837d3a214d2ad).
 
-- [`audio\dsp\nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L8731)
+- [`audio\dsp\nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L29054)
 
   Increment phase by internal phase step (frequency)
 
-  **Call shape [`nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L8731):**
+  **Call shape [`nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L29054):**
 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_step(input__q)
@@ -1477,11 +1477,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 | `_bw` | Normalized signal bandwidth for `symstreamr`. |
 | `_buf`, `_buf_len` | Output buffer and number of complex samples to write. |
 
-- [`audio\dsp\symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10711)
+- [`audio\dsp\symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31832)
 
   Copy object recursively including all internal objects and state
 
-  **Call shape [`symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10711):**
+  **Call shape [`symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31832):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_copy(input__q)
@@ -1493,11 +1493,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_701751f6fdf59885).
 
-- [`audio\dsp\symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29588)
+- [`audio\dsp\symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29185)
 
   Create symstream object with default parameters. This is equivalent to invoking the create_linear() method with _ftype=LIQUID_FIRFILT_ARKAISER, _k=2, _m=7, _beta=0.3, and with _ms=LIQUID_MODEM_QPSK
 
-  **Call shape [`symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29588):**
+  **Call shape [`symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29185):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_create()
@@ -1509,11 +1509,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e9f0181235feda25).
 
-- [`audio\dsp\symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L23249)
+- [`audio\dsp\symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L17096)
 
   Create symstream object with linear modulation
 
-  **Call shape [`symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L23249):**
+  **Call shape [`symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L17096):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_create_linear(input__ftype input__k input__m input__beta input__ms)
@@ -1525,11 +1525,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1b390c3189b58733).
 
-- [`audio\dsp\symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10753)
+- [`audio\dsp\symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31864)
 
   Destroy symstream object, freeing all internal memory
 
-  **Call shape [`symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10753):**
+  **Call shape [`symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31864):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_destroy(input__q)
@@ -1541,11 +1541,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_10afbf820470c5a6).
 
-- [`audio\dsp\symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L10731)
+- [`audio\dsp\symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L31842)
 
   Get internal filter excess bandwidth factor
 
-  **Call shape [`symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L10731):**
+  **Call shape [`symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L31842):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_beta(input__q)
@@ -1557,11 +1557,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_db8b84053d6c0576).
 
-- [`audio\dsp\symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10787)
+- [`audio\dsp\symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31898)
 
   Get delay in samples
 
-  **Call shape [`symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10787):**
+  **Call shape [`symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31898):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_delay(input__q)
@@ -1573,11 +1573,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d2bbd7a9e1610559).
 
-- [`audio\dsp\symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L10759)
+- [`audio\dsp\symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L31870)
 
   Get internal filter type
 
-  **Call shape [`symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L10759):**
+  **Call shape [`symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L31870):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_ftype(input__q)
@@ -1589,11 +1589,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_24226fb48f568cfc).
 
-- [`audio\dsp\symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L10737)
+- [`audio\dsp\symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L31848)
 
   Get internal linear gain (before interpolation)
 
-  **Call shape [`symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L10737):**
+  **Call shape [`symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L31848):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_gain(input__q)
@@ -1605,11 +1605,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_19c7fe38c5c54e1a).
 
-- [`audio\dsp\symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L10743)
+- [`audio\dsp\symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L31854)
 
   Get internal samples per symbol
 
-  **Call shape [`symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L10743):**
+  **Call shape [`symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L31854):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_k(input__q)
@@ -1621,11 +1621,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1274b114570822b9).
 
-- [`audio\dsp\symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L10793)
+- [`audio\dsp\symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L31904)
 
   Get internal filter semi-length
 
-  **Call shape [`symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L10793):**
+  **Call shape [`symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L31904):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_m(input__q)
@@ -1637,11 +1637,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_20d8d88aa95867ce).
 
-- [`audio\dsp\symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10721)
+- [`audio\dsp\symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L31914)
 
   Get number of samples generated by the object so far _return : number of time-domain samples generated
 
-  **Call shape [`symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10721):**
+  **Call shape [`symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L31914):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(input__q)
@@ -1653,11 +1653,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_767a8907903e1bea).
 
-- [`audio\dsp\symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L10765)
+- [`audio\dsp\symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L31876)
 
   Get internal linear modulation scheme
 
-  **Call shape [`symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L10765):**
+  **Call shape [`symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L31876):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_scheme(input__q)
@@ -1669,11 +1669,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_362a77eaeac254eb).
 
-- [`audio\dsp\symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10771)
+- [`audio\dsp\symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31882)
 
   Print symstream object's parameters
 
-  **Call shape [`symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10771):**
+  **Call shape [`symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31882):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_print(input__q)
@@ -1685,11 +1685,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_51bd3119bb74d3c6).
 
-- [`audio\dsp\symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10777)
+- [`audio\dsp\symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31888)
 
   Reset symstream internal state
 
-  **Call shape [`symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10777):**
+  **Call shape [`symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31888):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_reset(input__q)
@@ -1701,11 +1701,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d45aa8364e0f5714).
 
-- [`audio\dsp\symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L21970)
+- [`audio\dsp\symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L25109)
 
   Set internal linear gain (before interpolation)
 
-  **Call shape [`symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L21970):**
+  **Call shape [`symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L25109):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_set_gain(input__q input__gain)
@@ -1717,11 +1717,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3b59be4ef985f1b7).
 
-- [`audio\dsp\symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L21983)
+- [`audio\dsp\symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L25122)
 
   Set internal linear modulation scheme, leaving the filter parameters (interpolator) unmodified
 
-  **Call shape [`symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L21983):**
+  **Call shape [`symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L25122):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_set_scheme(input__q input__ms)
@@ -1733,11 +1733,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_72e31678aa5c3b4a).
 
-- [`audio\dsp\symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L21998)
+- [`audio\dsp\symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L25137)
 
   Write block of samples to output buffer
 
-  **Call shape [`symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L21998):**
+  **Call shape [`symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L25137):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_write_samples(input__q input__buf input__buf_len)
@@ -1749,11 +1749,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0d8cdc730ed9e88f).
 
-- [`audio\dsp\symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10804)
+- [`audio\dsp\symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31935)
 
   Copy object recursively including all internal objects and state
 
-  **Call shape [`symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10804):**
+  **Call shape [`symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31935):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_copy(input__q)
@@ -1765,11 +1765,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2edb1fe27832901d).
 
-- [`audio\dsp\symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29598)
+- [`audio\dsp\symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29195)
 
   Create symstream object with default parameters. This is equivalent to invoking the create_linear() method with _ftype=LIQUID_FIRFILT_ARKAISER, _k=2, _m=7, _beta=0.3, and with _ms=LIQUID_MODEM_QPSK
 
-  **Call shape [`symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29598):**
+  **Call shape [`symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29195):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_create()
@@ -1781,11 +1781,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_73777ff2543c7dcd).
 
-- [`audio\dsp\symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L22901)
+- [`audio\dsp\symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L16748)
 
   Create symstream object with linear modulation
 
-  **Call shape [`symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L22901):**
+  **Call shape [`symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L16748):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_create_linear(input__ftype input__bw input__m input__beta input__ms)
@@ -1797,11 +1797,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_522ce1924bd4ec81).
 
-- [`audio\dsp\symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10842)
+- [`audio\dsp\symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31973)
 
   Destroy symstream object, freeing all internal memory
 
-  **Call shape [`symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10842):**
+  **Call shape [`symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31973):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_destroy(input__q)
@@ -1813,11 +1813,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_46a59b45cbe2cf6d).
 
-- [`audio\dsp\symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L10814)
+- [`audio\dsp\symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L31945)
 
   Get internal filter excess bandwidth factor
 
-  **Call shape [`symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L10814):**
+  **Call shape [`symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L31945):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_beta(input__q)
@@ -1829,11 +1829,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_137e50ac3234c8de).
 
-- [`audio\dsp\symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L10820)
+- [`audio\dsp\symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L31951)
 
   Get internal signal bandwidth (symbol rate)
 
-  **Call shape [`symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L10820):**
+  **Call shape [`symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L31951):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_bw(input__q)
@@ -1845,11 +1845,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3d4679293e15c875).
 
-- [`audio\dsp\symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10826)
+- [`audio\dsp\symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31957)
 
   Get delay in samples
 
-  **Call shape [`symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10826):**
+  **Call shape [`symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31957):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_delay(input__q)
@@ -1861,11 +1861,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9e8dadc5951b2d36).
 
-- [`audio\dsp\symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L10848)
+- [`audio\dsp\symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L31979)
 
   Get internal filter type
 
-  **Call shape [`symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L10848):**
+  **Call shape [`symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L31979):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_ftype(input__q)
@@ -1877,11 +1877,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e2427cdac96173b9).
 
-- [`audio\dsp\symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L10832)
+- [`audio\dsp\symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L31963)
 
   Get internal linear gain (before interpolation)
 
-  **Call shape [`symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L10832):**
+  **Call shape [`symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L31963):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_gain(input__q)
@@ -1893,11 +1893,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_869ca21f4c826d44).
 
-- [`audio\dsp\symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L10876)
+- [`audio\dsp\symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L32007)
 
   Get internal filter semi-length
 
-  **Call shape [`symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L10876):**
+  **Call shape [`symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L32007):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_m(input__q)
@@ -1909,11 +1909,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1bd8e93c2e4f70f5).
 
-- [`audio\dsp\symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L10854)
+- [`audio\dsp\symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L31985)
 
   Get internal linear modulation scheme
 
-  **Call shape [`symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L10854):**
+  **Call shape [`symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L31985):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_scheme(input__q)
@@ -1925,11 +1925,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2049ed69f5c50861).
 
-- [`audio\dsp\symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10860)
+- [`audio\dsp\symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31991)
 
   Print symstream object's parameters
 
-  **Call shape [`symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10860):**
+  **Call shape [`symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31991):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_print(input__q)
@@ -1941,11 +1941,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3a06c655249c5b9f).
 
-- [`audio\dsp\symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10866)
+- [`audio\dsp\symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31997)
 
   Reset symstream internal state
 
-  **Call shape [`symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10866):**
+  **Call shape [`symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31997):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_reset(input__q)
@@ -1957,11 +1957,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9a07b5be203f251e).
 
-- [`audio\dsp\symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L22011)
+- [`audio\dsp\symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L25150)
 
   Set internal linear gain (before interpolation)
 
-  **Call shape [`symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L22011):**
+  **Call shape [`symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L25150):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_set_gain(input__q input__gain)
@@ -1973,11 +1973,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5675237609e7c384).
 
-- [`audio\dsp\symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L22024)
+- [`audio\dsp\symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L25163)
 
   Set internal linear modulation scheme, leaving the filter parameters (interpolator) unmodified
 
-  **Call shape [`symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L22024):**
+  **Call shape [`symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L25163):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_set_scheme(input__q input__ms)
@@ -1989,11 +1989,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9989634be4979788).
 
-- [`audio\dsp\symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L22039)
+- [`audio\dsp\symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L25178)
 
   Write block of samples to output buffer
 
-  **Call shape [`symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L22039):**
+  **Call shape [`symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L25178):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_write_samples(input__q input__buf input__buf_len)
@@ -2017,9 +2017,9 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 | `_x`, `_y`, `_n` | Input `_x` and output `_y` samples; block forms process `_n` elements. |
 | `_early`, `_punctual`, `_late`, `_bandwidth` | Tracking correlation points and loop bandwidth. |
 
-- [`audio\dsp\synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22314)
+- [`audio\dsp\synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L25430)
 
-  **Call shape [`synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22314):**
+  **Call shape [`synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L25430):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_adjust_frequency(input__q input__df)
@@ -2027,13 +2027,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6505d5451ae96667).
 
-- [`audio\dsp\synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L22324)
+- [`audio\dsp\synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L25441)
 
-  **Call shape [`synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L22324):**
+  **Call shape [`synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L25441):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_adjust_phase(input__q input__dphi)
@@ -2041,13 +2041,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d430ba30ffd31bef).
 
-- [`audio\dsp\synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L18311)
+- [`audio\dsp\synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19583)
 
-  **Call shape [`synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L18311):**
+  **Call shape [`synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19583):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_create(input__table input__length)
@@ -2059,9 +2059,9 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_076179db7ea01e3e).
 
-- [`audio\dsp\synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L22380)
+- [`audio\dsp\synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L25516)
 
-  **Call shape [`synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L22380):**
+  **Call shape [`synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L25516):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_despread(input__q input__x input__y)
@@ -2069,13 +2069,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd5becd9ec4b3dc3).
 
-- [`audio\dsp\synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L22367)
+- [`audio\dsp\synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L25534)
 
-  **Call shape [`synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L22367):**
+  **Call shape [`synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L25534):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_despread_triple(input__q input__x input__early input__punctual input__late)
@@ -2083,13 +2083,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ebdda31db07f0285).
 
-- [`audio\dsp\synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11161)
+- [`audio\dsp\synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L32381)
 
-  **Call shape [`synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11161):**
+  **Call shape [`synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L32381):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_destroy(input__q)
@@ -2097,13 +2097,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f98a2720dd3d80d1).
 
-- [`audio\dsp\synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L11119)
+- [`audio\dsp\synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L32350)
 
-  **Call shape [`synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L11119):**
+  **Call shape [`synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L32350):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_get_current(input__q)
@@ -2111,15 +2111,15 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_81f2f42a862ae132).
 
-- [`audio\dsp\synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L11139)
+- [`audio\dsp\synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L32334)
 
   get/set/adjust internal frequency/phase
 
-  **Call shape [`synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L11139):**
+  **Call shape [`synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L32334):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_get_frequency(input__q)
@@ -2131,9 +2131,9 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ff3696ede86c925d).
 
-- [`audio\dsp\synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L11124)
+- [`audio\dsp\synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L32356)
 
-  **Call shape [`synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L11124):**
+  **Call shape [`synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L32356):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_get_half_next(input__q)
@@ -2141,13 +2141,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b37c87948e49c220).
 
-- [`audio\dsp\synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L11129)
+- [`audio\dsp\synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L32362)
 
-  **Call shape [`synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L11129):**
+  **Call shape [`synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L32362):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_get_half_previous(input__q)
@@ -2155,13 +2155,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1eece961c44520a7).
 
-- [`audio\dsp\synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L11153)
+- [`audio\dsp\synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L32372)
 
-  **Call shape [`synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L11153):**
+  **Call shape [`synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L32372):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_get_length(input__q)
@@ -2169,13 +2169,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9067c865a3a152a9).
 
-- [`audio\dsp\synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L11144)
+- [`audio\dsp\synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L32340)
 
-  **Call shape [`synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L11144):**
+  **Call shape [`synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L32340):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_get_phase(input__q)
@@ -2183,15 +2183,15 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_27a0ce0b9ca2ba10).
 
-- [`audio\dsp\synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L22396)
+- [`audio\dsp\synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L25551)
 
   Rotate input vector down by SYNTH angle (stepping)
 
-  **Call shape [`synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L22396):**
+  **Call shape [`synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L25551):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_mix_block_down(input__q input__x input__y input__n)
@@ -2203,11 +2203,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d7878eeb8ba6441b).
 
-- [`audio\dsp\synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L22405)
+- [`audio\dsp\synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L25561)
 
   Rotate input vector up by SYNTH angle (stepping)
 
-  **Call shape [`synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L22405):**
+  **Call shape [`synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L25561):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_mix_block_up(input__q input__x input__y input__n)
@@ -2219,11 +2219,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c40e3abe15a5c743).
 
-- [`audio\dsp\synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L22277)
+- [`audio\dsp\synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L25485)
 
   Rotate input sample down by SYNTH angle (no stepping)
 
-  **Call shape [`synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L22277):**
+  **Call shape [`synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L25485):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_mix_down(input__q input__x input__y)
@@ -2235,11 +2235,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4f807c8ebab2f204).
 
-- [`audio\dsp\synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L22285)
+- [`audio\dsp\synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L25494)
 
   Rotate input sample up by SYNTH angle (no stepping)
 
-  **Call shape [`synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L22285):**
+  **Call shape [`synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L25494):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_mix_up(input__q input__x input__y)
@@ -2251,11 +2251,11 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_225c0c535132791e).
 
-- [`audio\dsp\synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L22304)
+- [`audio\dsp\synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L25419)
 
   pll : phase-locked loop
 
-  **Call shape [`synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L22304):**
+  **Call shape [`synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L25419):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_pll_set_bandwidth(input__q input__bandwidth)
@@ -2267,9 +2267,9 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_be396e3e48fa6905).
 
-- [`audio\dsp\synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L22330)
+- [`audio\dsp\synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L25448)
 
-  **Call shape [`synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L22330):**
+  **Call shape [`synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L25448):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_pll_step(input__q input__dphi)
@@ -2277,13 +2277,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_991e2bef8720deb6).
 
-- [`audio\dsp\synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11166)
+- [`audio\dsp\synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L32387)
 
-  **Call shape [`synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11166):**
+  **Call shape [`synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L32387):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_reset(input__q)
@@ -2291,13 +2291,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_139857a04cf68e35).
 
-- [`audio\dsp\synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22340)
+- [`audio\dsp\synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L25459)
 
-  **Call shape [`synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22340):**
+  **Call shape [`synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L25459):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_set_frequency(input__q input__f)
@@ -2305,13 +2305,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c79a49a7eeadea24).
 
-- [`audio\dsp\synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L22350)
+- [`audio\dsp\synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L25470)
 
-  **Call shape [`synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L22350):**
+  **Call shape [`synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L25470):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_set_phase(input__q input__phi)
@@ -2319,13 +2319,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_162f982009e03459).
 
-- [`audio\dsp\synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L22292)
+- [`audio\dsp\synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L25502)
 
-  **Call shape [`synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L22292):**
+  **Call shape [`synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L25502):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_spread(input__q input__x input__y)
@@ -2333,13 +2333,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5971fa78604f2cf1).
 
-- [`audio\dsp\synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L11171)
+- [`audio\dsp\synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L32393)
 
-  **Call shape [`synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L11171):**
+  **Call shape [`synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L32393):**
 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_step(input__q)
@@ -2347,7 +2347,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
+  Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c8affb4340ba1f03).
 

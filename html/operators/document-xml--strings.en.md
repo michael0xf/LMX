@@ -10,8 +10,8 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96102) | Additional APR services: encoding, containers, XML and data access. |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96317) | XML parsing, creation and editing, XPath queries and document validation. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107068) | Additional APR services: encoding, containers, XML and data access. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107393) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-strings"></a>
 ## Text, encodings and URIs
@@ -25,13 +25,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 | `cur`, `doc` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `len`, `utf`, `str`, `str1`, `str2`, `cur`, `add`, `start` | xmlChar/UTF-8 strings, appended text and a length bound. UTF8 variants select code points; ordinary byte variants count bytes. |
 
-- [`document\xml\xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L96909)
+- [`document\xml\xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L117849)
 
   Check if both strings are equal of have same content. Should be a bit more readable and faster than #xmlStrcmp
 
   **Result:** 1 if they are equal, 0 if they are different
 
-  **Call shape [`xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L96909):**
+  **Call shape [`xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L117849):**
 
   ```lm2
   document\xml\libxml2\xmlStrEqual(input_str1 input_str2)
@@ -51,13 +51,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_270a2344c4baa1a8).
 
-- [`document\xml\xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L96837)
+- [`document\xml\xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L117777)
 
   Check if a QName is Equal to a given string
 
   **Result:** 1 if they are equal, 0 if they are different
 
-  **Call shape [`xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L96837):**
+  **Call shape [`xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L117777):**
 
   ```lm2
   document\xml\libxml2\xmlStrQEqual(input_pref input_name input_str)
@@ -69,13 +69,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_36f5904b5323596d).
 
-- [`document\xml\xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L100904)
+- [`document\xml\xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L111382)
 
   Formats `msg` and places result into `buf`.
 
   **Result:** the number of characters written to `buf` or -1 if an error occurs.
 
-  **Call shape [`xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L100904):**
+  **Call shape [`xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L111382):**
 
   ```lm2
   document\xml\libxml2\xmlStrVPrintf(input_buf input_len input_msg input_ap)
@@ -87,13 +87,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_be335a153c1b4179).
 
-- [`document\xml\xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L96917)
+- [`document\xml\xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L117857)
 
   a strcasecmp for xmlChar's
 
   **Result:** the integer result of the comparison
 
-  **Call shape [`xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L96917):**
+  **Call shape [`xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L117857):**
 
   ```lm2
   document\xml\libxml2\xmlStrcasecmp(input_str1 input_str2)
@@ -105,13 +105,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d0387037c39814e8).
 
-- [`document\xml\xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L96975)
+- [`document\xml\xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L117915)
 
   a case-ignoring strstr for xmlChar's
 
   **Result:** the xmlChar * for the first occurrence or NULL.
 
-  **Call shape [`xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L96975):**
+  **Call shape [`xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L117915):**
 
   ```lm2
   document\xml\libxml2\xmlStrcasestr(input_str input_val)
@@ -123,14 +123,14 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ac0152d1a6c3b40b).
 
-- [`document\xml\xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L100855)
+- [`document\xml\xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L111398)
 
   a strcat for array of xmlChar's. Since they are supposed to be encoded in UTF-8 or an encoding with 8bit based chars, we assume a termination mark of '0'.
 
   **Result:** a new xmlChar * containing the concatenated string. The original
   `cur` is reallocated and should not be freed.
 
-  **Call shape [`xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L100855):**
+  **Call shape [`xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L111398):**
 
   ```lm2
   document\xml\libxml2\xmlStrcat(input_cur input_add)
@@ -142,13 +142,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_086e88b7261d380d).
 
-- [`document\xml\xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L98468)
+- [`document\xml\xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L110244)
 
   a strchr for xmlChar's
 
   **Result:** the xmlChar * for the first occurrence or NULL.
 
-  **Call shape [`xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L98468):**
+  **Call shape [`xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L110244):**
 
   ```lm2
   document\xml\libxml2\xmlStrchr(input_str input_val)
@@ -160,13 +160,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2415519d978b070).
 
-- [`document\xml\xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L96925)
+- [`document\xml\xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L117865)
 
   a strcmp for xmlChar's
 
   **Result:** the integer result of the comparison
 
-  **Call shape [`xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L96925):**
+  **Call shape [`xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L117865):**
 
   ```lm2
   document\xml\libxml2\xmlStrcmp(input_str1 input_str2)
@@ -178,13 +178,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_80c56e302c2271be).
 
-- [`document\xml\xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L96724)
+- [`document\xml\xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L117664)
 
   xmlChar handling
 
   **Result:** a new xmlChar * or NULL
 
-  **Call shape [`xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L96724):**
+  **Call shape [`xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L117664):**
 
   ```lm2
   document\xml\libxml2\xmlStrdup(input_cur)
@@ -196,14 +196,14 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_73fc332b7e49213b).
 
-- [`document\xml\xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98779)
+- [`document\xml\xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L110323)
 
   Parse an attribute value and build a node list with text and entity reference nodes. The resulting nodes will be associated with the document if provided. The document is also used to look up entities.
 
   **Result:** a pointer to the first child or NULL if the value if empty
   or a memory allocation failed.
 
-  **Call shape [`xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98779):**
+  **Call shape [`xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L110323):**
 
   ```lm2
   document\xml\libxml2\xmlStringGetNodeList(input_doc input_value)
@@ -215,14 +215,14 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b22947def191a7fe).
 
-- [`document\xml\xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98795)
+- [`document\xml\xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L110339)
 
   See #xmlStringGetNodeList.
 
   **Result:** a pointer to the first child or NULL if the value if empty
   or a memory allocation failed.
 
-  **Call shape [`xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98795):**
+  **Call shape [`xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L110339):**
 
   ```lm2
   document\xml\libxml2\xmlStringLenGetNodeList(input_doc input_value input_len)
@@ -234,13 +234,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b4ed4bb22c3674c5).
 
-- [`document\xml\xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L96950)
+- [`document\xml\xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L117890)
 
   length of a xmlChar's string
 
   **Result:** the number of xmlChar contained in the ARRAY.
 
-  **Call shape [`xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L96950):**
+  **Call shape [`xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L117890):**
 
   ```lm2
   document\xml\libxml2\xmlStrlen(input_str)
@@ -252,13 +252,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_de52a96810e94fae).
 
-- [`document\xml\xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L98379)
+- [`document\xml\xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L110078)
 
   a strncasecmp for xmlChar's
 
   **Result:** the integer result of the comparison
 
-  **Call shape [`xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L98379):**
+  **Call shape [`xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L110078):**
 
   ```lm2
   document\xml\libxml2\xmlStrncasecmp(input_str1 input_str2 input_len)
@@ -270,14 +270,14 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c5679d1cb3eac491).
 
-- [`document\xml\xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L100872)
+- [`document\xml\xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L111415)
 
   a strncat for array of xmlChar's, it will extend `cur` with the len first bytes of `add`. Note that if `len` < 0 then this is an API error and NULL will be returned.
 
   **Result:** a new xmlChar *, the original `cur` is reallocated and should
   not be freed.
 
-  **Call shape [`xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L100872):**
+  **Call shape [`xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L111415):**
 
   ```lm2
   document\xml\libxml2\xmlStrncat(input_cur input_add input_len)
@@ -289,13 +289,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_44eeb0202e74805a).
 
-- [`document\xml\xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L98404)
+- [`document\xml\xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L110103)
 
   same as #xmlStrncat, but creates a new string. The original two strings are not freed. If `len` is < 0 then the length will be calculated automatically.
 
   **Result:** a new xmlChar * or NULL
 
-  **Call shape [`xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L98404):**
+  **Call shape [`xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L110103):**
 
   ```lm2
   document\xml\libxml2\xmlStrncatNew(input_str1 input_str2 input_len)
@@ -307,13 +307,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_905bee83e9a3a61d).
 
-- [`document\xml\xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L98388)
+- [`document\xml\xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L110087)
 
   a strncmp for xmlChar's
 
   **Result:** the integer result of the comparison
 
-  **Call shape [`xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L98388):**
+  **Call shape [`xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L110087):**
 
   ```lm2
   document\xml\libxml2\xmlStrncmp(input_str1 input_str2 input_len)
@@ -325,13 +325,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f5c8ebd314b52f4).
 
-- [`document\xml\xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L98495)
+- [`document\xml\xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L109954)
 
   a strndup for array of xmlChar's
 
   **Result:** a new xmlChar * or NULL
 
-  **Call shape [`xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L98495):**
+  **Call shape [`xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L109954):**
 
   ```lm2
   document\xml\libxml2\xmlStrndup(input_cur input_len)
@@ -343,13 +343,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7aebfb4fd836c669).
 
-- [`document\xml\xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L96983)
+- [`document\xml\xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L117923)
 
   a strstr for xmlChar's
 
   **Result:** the xmlChar * for the first occurrence or NULL.
 
-  **Call shape [`xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L96983):**
+  **Call shape [`xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L117923):**
 
   ```lm2
   document\xml\libxml2\xmlStrstr(input_str input_val)
@@ -361,13 +361,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_082919557b8527b8).
 
-- [`document\xml\xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L98587)
+- [`document\xml\xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L110046)
 
   Extract a substring of a given string
 
   **Result:** the xmlChar * for the first occurrence or NULL.
 
-  **Call shape [`xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L98587):**
+  **Call shape [`xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L110046):**
 
   ```lm2
   document\xml\libxml2\xmlStrsub(input_str input_start input_len)
@@ -379,13 +379,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_50eabf3aea988cd2).
 
-- [`document\xml\xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L97047)
+- [`document\xml\xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L117987)
 
   compares the two UCS4 values
 
   **Result:** result of the compare as with #xmlStrncmp
 
-  **Call shape [`xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L97047):**
+  **Call shape [`xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L117987):**
 
   ```lm2
   document\xml\libxml2\xmlUTF8Charcmp(input_utf1 input_utf2)
@@ -397,13 +397,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_20ea24761e460def).
 
-- [`document\xml\xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L97058)
+- [`document\xml\xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L117998)
 
   calculates the internal size of a UTF8 character
 
   **Result:** the numbers of bytes in the character, -1 on format error
 
-  **Call shape [`xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L97058):**
+  **Call shape [`xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L117998):**
 
   ```lm2
   document\xml\libxml2\xmlUTF8Size(input_utf)
@@ -415,13 +415,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_18d0684aa9520dc0).
 
-- [`document\xml\xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L97065)
+- [`document\xml\xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L118005)
 
   compute the length of an UTF8 string, it doesn't do a full UTF8 checking of the content of the string.
 
   **Result:** the number of characters in the string or -1 in case of error
 
-  **Call shape [`xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L97065):**
+  **Call shape [`xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L118005):**
 
   ```lm2
   document\xml\libxml2\xmlUTF8Strlen(input_utf)
@@ -433,14 +433,14 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b16970308d927675).
 
-- [`document\xml\xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L97078)
+- [`document\xml\xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L118018)
 
   a function to provide the relative location of a UTF8 char
 
   **Result:** the relative character position of the desired char
   or -1 if not found
 
-  **Call shape [`xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L97078):**
+  **Call shape [`xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L118018):**
 
   ```lm2
   document\xml\libxml2\xmlUTF8Strloc(input_utf input_utfchar)
@@ -452,13 +452,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0609ab043ebf7d5e).
 
-- [`document\xml\xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L98521)
+- [`document\xml\xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L109980)
 
   a strndup for array of UTF8's
 
   **Result:** a new UTF8 * or NULL
 
-  **Call shape [`xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L98521):**
+  **Call shape [`xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L109980):**
 
   ```lm2
   document\xml\libxml2\xmlUTF8Strndup(input_utf input_len)
@@ -470,13 +470,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2bdef006426d5e21).
 
-- [`document\xml\xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L98534)
+- [`document\xml\xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L109993)
 
   a function to provide the equivalent of fetching a character from a string array
 
   **Result:** a pointer to the UTF8 character or NULL
 
-  **Call shape [`xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L98534):**
+  **Call shape [`xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L109993):**
 
   ```lm2
   document\xml\libxml2\xmlUTF8Strpos(input_utf input_pos)
@@ -488,14 +488,14 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e44131584af129e1).
 
-- [`document\xml\xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L98508)
+- [`document\xml\xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L109967)
 
   storage size of an UTF8 string the behaviour is not guaranteed if the input string is not UTF-8
 
   **Result:** the storage size of
   the first 'len' characters of ARRAY
 
-  **Call shape [`xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L98508):**
+  **Call shape [`xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L109967):**
 
   ```lm2
   document\xml\libxml2\xmlUTF8Strsize(input_utf input_len)
@@ -507,7 +507,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ed7f98e57e0be874).
 
-- [`document\xml\xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L98603)
+- [`document\xml\xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L110062)
 
   Create a substring from a given UTF-8 string Note: positions are given in units of UTF-8 chars
 
@@ -515,7 +515,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
   start index is out of bounds or a memory allocation failed.
   If len is too large, the result is truncated.
 
-  **Call shape [`xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L98603):**
+  **Call shape [`xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L110062):**
 
   ```lm2
   document\xml\libxml2\xmlUTF8Strsub(input_utf input_start input_len)
@@ -527,13 +527,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d2923cdce4889d9e).
 
-- [`document\xml\xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L98999)
+- [`document\xml\xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L110586)
 
   Export a few useful functions
 
   **Result:** the number of bytes written or an xmlCharEncError code.
 
-  **Call shape [`xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L98999):**
+  **Call shape [`xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L110586):**
 
   ```lm2
   document\xml\libxml2\xmlUTF8ToIsolat1(input_out input_outlen input_in input_inlen)
@@ -555,7 +555,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_scientific_formats_libxml2_readonly_xmlChar_18ee657dac: str
+        @document\xml\libxml2\const_xmlChar: str
         return: int
         run:
             return: document\xml\xmlStrlen(str)
@@ -573,7 +573,7 @@ Conditions of this example:
 
 The check expects the native result: `5`.
 
-[LMX example](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -583,13 +583,13 @@ Test execution status: `NOT_RUN`.
 | --- | --- |
 | `out`, `name`, `in`, `handler`, `output`, `enc`, `alias`, `input` | Encoding-conversion input/output and available lengths; after the call, inlen/outlen reports consumed/written lengths. Handler and its contexts retain converter state. |
 
-- [`document\xml\xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96506)
+- [`document\xml\xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L107982)
 
   Interfaces for encoding names and aliases.
 
   **Result:** 0 in case of success, -1 in case of error.
 
-  **Call shape [`xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96506):**
+  **Call shape [`xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L107982):**
 
   ```lm2
   document\xml\libxml2\xmlAddEncodingAlias(input_name input_alias)
@@ -601,13 +601,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f06e9e4523197d9a).
 
-- [`document\xml\xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L107064)
+- [`document\xml\xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L118424)
 
   Releases an xmlCharEncodingHandler. Must be called after a handler is no longer in use.
 
   **Result:** 0.
 
-  **Call shape [`xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L107064):**
+  **Call shape [`xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L118424):**
 
   ```lm2
   document\xml\libxml2\xmlCharEncCloseFunc(input_handler)
@@ -619,13 +619,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0b6961b7f19fcd01).
 
-- [`document\xml\xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L100815)
+- [`document\xml\xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L111326)
 
   DEPERECATED: Don't use.
 
   **Result:** the number of bytes written or an xmlCharEncError code.
 
-  **Call shape [`xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L100815):**
+  **Call shape [`xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L111326):**
 
   ```lm2
   document\xml\libxml2\xmlCharEncFirstLine(input_handler input_out input_in)
@@ -637,13 +637,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dc45835bec64314b).
 
-- [`document\xml\xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L100830)
+- [`document\xml\xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L111341)
 
   Generic front-end for input encoding conversion.
 
   **Result:** the number of bytes written or an xmlCharEncError code.
 
-  **Call shape [`xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L100830):**
+  **Call shape [`xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L111341):**
 
   ```lm2
   document\xml\libxml2\xmlCharEncInFunc(input_handler input_out input_in)
@@ -655,13 +655,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_69021894180b661d).
 
-- [`document\xml\xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L97882)
+- [`document\xml\xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L108886)
 
   Create a custom xmlCharEncodingHandler.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape [`xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L97882):**
+  **Call shape [`xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L108886):**
 
   ```lm2
   document\xml\libxml2\xmlCharEncNewCustomHandler(input_name input_input input_output input_ctxtDtor input_inputCtxt input_outputCtxt input_out)
@@ -673,13 +673,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_936f6865494221b9).
 
-- [`document\xml\xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L100839)
+- [`document\xml\xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L111350)
 
   Generic front-end for output encoding conversion.
 
   **Result:** the number of bytes written or an xmlCharEncError code.
 
-  **Call shape [`xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L100839):**
+  **Call shape [`xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L111350):**
 
   ```lm2
   document\xml\libxml2\xmlCharEncOutFunc(input_handler input_out input_in)
@@ -691,13 +691,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_002495ed92ab664a).
 
-- [`document\xml\xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L96598)
+- [`document\xml\xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L108074)
 
   Checks `utf` for being valid UTF-8. `utf` is assumed to be null-terminated. This function is not super-strict, as it will allow longer UTF-8 sequences than necessary. Note that Java is capable of producing these sequences if provoked. Also note, this routine checks for the 4-byte maximum size, but does not check for 0x10ffff maximum value.
 
   **Result:** value: true if `utf` is valid.
 
-  **Call shape [`xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L96598):**
+  **Call shape [`xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L108074):**
 
   ```lm2
   document\xml\libxml2\xmlCheckUTF8(input_utf)
@@ -709,11 +709,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3e06489fb5decf4d).
 
-- [`document\xml\xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106294)
+- [`document\xml\xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L116979)
 
   Cleanup the memory allocated for the char encoding support, it unregisters all the encoding handlers and the aliases.
 
-  **Call shape [`xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106294):**
+  **Call shape [`xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L116979):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupCharEncodingHandlers()
@@ -725,11 +725,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d68206ca6f8d9f83).
 
-- [`document\xml\xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L106300)
+- [`document\xml\xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L116985)
 
   Unregisters all aliases.
 
-  **Call shape [`xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L106300):**
+  **Call shape [`xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L116985):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupEncodingAliases()
@@ -741,14 +741,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d62ee66691fe2a93).
 
-- [`document\xml\xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97920)
+- [`document\xml\xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L108906)
 
   Find or create a handler matching the encoding. The following converters are looked up in order:
 
   **Result:** XML_ERR_OK, XML_ERR_UNSUPPORTED_ENCODING or another
   xmlParserErrors error code.
 
-  **Call shape [`xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97920):**
+  **Call shape [`xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L108906):**
 
   ```lm2
   document\xml\libxml2\xmlCreateCharEncodingHandler(input_name input_flags input_impl input_implCtxt input_out)
@@ -760,13 +760,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_253dc1cb247ac728).
 
-- [`document\xml\xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96347)
+- [`document\xml\xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L107823)
 
   Unregisters an encoding alias.
 
   **Result:** 0 in case of success, -1 in case of error.
 
-  **Call shape [`xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96347):**
+  **Call shape [`xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L107823):**
 
   ```lm2
   document\xml\libxml2\xmlDelEncodingAlias(input_alias)
@@ -778,13 +778,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_927097622dc2e555).
 
-- [`document\xml\xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L98302)
+- [`document\xml\xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L108987)
 
   Interfaces directly used by the parsers.
 
   **Result:** a xmlCharEncoding value.
 
-  **Call shape [`xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L98302):**
+  **Call shape [`xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L108987):**
 
   ```lm2
   document\xml\libxml2\xmlDetectCharEncoding(input_in input_len)
@@ -796,14 +796,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_36a19c89355d149d).
 
-- [`document\xml\xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L96529)
+- [`document\xml\xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L107993)
 
   If the encoding is UTF-8, this will return a no-op handler that shouldn't be used.
 
   **Result:** the handler or NULL if no handler was found or an error
   occurred.
 
-  **Call shape [`xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L96529):**
+  **Call shape [`xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L107993):**
 
   ```lm2
   document\xml\libxml2\xmlFindCharEncodingHandler(input_name)
@@ -815,12 +815,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4016865a9b578093).
 
-- [`document\xml\xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97329)
+- [`document\xml\xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L120859)
 
   **Result:** the handler or NULL if no handler was found or an error
   occurred.
 
-  **Call shape [`xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97329):**
+  **Call shape [`xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L120859):**
 
   ```lm2
   document\xml\libxml2\xmlGetCharEncodingHandler(input_enc)
@@ -832,13 +832,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e480ab7da54cbb15).
 
-- [`document\xml\xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L97319)
+- [`document\xml\xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L120849)
 
   The "canonical" name for XML encoding. C.f. http://www.w3.org/TR/REC-xml#charencoding Section 4.3.3 Character Encoding in Entities
 
   **Result:** the canonical name for the given encoding.
 
-  **Call shape [`xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L97319):**
+  **Call shape [`xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L120849):**
 
   ```lm2
   document\xml\libxml2\xmlGetCharEncodingName(input_enc)
@@ -850,13 +850,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_26caef7bc44d6688).
 
-- [`document\xml\xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96358)
+- [`document\xml\xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L107834)
 
   Lookup an encoding name for the given alias.
 
   **Result:** NULL if not found, otherwise the original name.
 
-  **Call shape [`xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96358):**
+  **Call shape [`xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L107834):**
 
   ```lm2
   document\xml\libxml2\xmlGetEncodingAlias(input_alias)
@@ -868,14 +868,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9761a43d5524b898).
 
-- [`document\xml\xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L98318)
+- [`document\xml\xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L109003)
 
   Read the first UTF8 character from `utf`
 
   **Result:** the char value or -1 in case of error, and sets *len to
   the actual number of bytes consumed (0 in case of error)
 
-  **Call shape [`xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L98318):**
+  **Call shape [`xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L109003):**
 
   ```lm2
   document\xml\libxml2\xmlGetUTF8Char(input_utf input_len)
@@ -887,11 +887,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1c8fad6736efc1cc).
 
-- [`document\xml\xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106334)
+- [`document\xml\xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L117019)
 
   Interfaces for encoding handlers.
 
-  **Call shape [`xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106334):**
+  **Call shape [`xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L117019):**
 
   ```lm2
   document\xml\libxml2\xmlInitCharEncodingHandlers()
@@ -903,13 +903,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e212ace04a05b805).
 
-- [`document\xml\xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L98989)
+- [`document\xml\xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L110576)
 
   Take a block of ISO Latin 1 chars in and try to convert it to an UTF-8 block of chars out.
 
   **Result:** the number of bytes written or an xmlCharEncError code.
 
-  **Call shape [`xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L98989):**
+  **Call shape [`xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L110576):**
 
   ```lm2
   document\xml\libxml2\xmlIsolat1ToUTF8(input_out input_outlen input_in input_inlen)
@@ -921,14 +921,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c6ded24621516cbe).
 
-- [`document\xml\xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L99027)
+- [`document\xml\xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L116746)
 
   Find or create a handler matching the encoding. The following converters are looked up in order:
 
   **Result:** XML_ERR_OK, XML_ERR_UNSUPPORTED_ENCODING or another
   xmlParserErrors error code.
 
-  **Call shape [`xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L99027):**
+  **Call shape [`xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L116746):**
 
   ```lm2
   document\xml\libxml2\xmlLookupCharEncodingHandler(input_enc input_out)
@@ -940,13 +940,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7721ce9572e7041a).
 
-- [`document\xml\xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97858)
+- [`document\xml\xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L108938)
 
   Create and registers an xmlCharEncodingHandler.
 
   **Result:** the xmlCharEncodingHandler created (or NULL in case of error).
 
-  **Call shape [`xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97858):**
+  **Call shape [`xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L108938):**
 
   ```lm2
   document\xml\libxml2\xmlNewCharEncodingHandler(input_name input_input input_output)
@@ -958,14 +958,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_88fec74312352efe).
 
-- [`document\xml\xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L98085)
+- [`document\xml\xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L108702)
 
   Find or create a handler matching the encoding. The following converters are looked up in order:
 
   **Result:** XML_ERR_OK, XML_ERR_UNSUPPORTED_ENCODING or another
   xmlParserErrors error code.
 
-  **Call shape [`xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L98085):**
+  **Call shape [`xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L108702):**
 
   ```lm2
   document\xml\libxml2\xmlOpenCharEncodingHandler(input_name input_output input_out)
@@ -977,11 +977,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0f194dafd062a650).
 
-- [`document\xml\xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L107053)
+- [`document\xml\xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L118413)
 
   Register the char encoding handler.
 
-  **Call shape [`xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L107053):**
+  **Call shape [`xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L118413):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterCharEncodingHandler(input_handler)
@@ -1000,11 +1000,11 @@ Test execution status: `NOT_RUN`.
 | `cur`, `elem` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `URI`, `base`, `uri`, `path`, `str`, `target`, `text`, `quotes` | A URI/path and base URI for resolution, or text to represent with quotes. Pbuf/psize receives the constructed string and its size. |
 
-- [`document\xml\text_append`](../../docs/core_catalog/bindings/document.lm2#L96182)
+- [`document\xml\text_append`](../../docs/core_catalog/bindings/document.lm2#L107220)
 
   Append a piece of text to the end of a list
 
-  **Call shape [`apr_text_append`](../../docs/core_catalog/bindings/document.lm2#L96182):**
+  **Call shape [`apr_text_append`](../../docs/core_catalog/bindings/document.lm2#L107220):**
 
   ```lm2
   document\xml\apr_util\text_append(input_p input_hdr input_text)
@@ -1016,13 +1016,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_19c7d87691b5cabe).
 
-- [`document\xml\xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L96114)
+- [`document\xml\xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L107190)
 
   return the URI's (existing) index, or insert it and return a new index
 
   **Result:** int The uri's index
 
-  **Call shape [`apr_xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L96114):**
+  **Call shape [`apr_xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L107190):**
 
   ```lm2
   document\xml\apr_util\xml_insert_uri(input_uri_array input_uri)
@@ -1034,11 +1034,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6d7106be78076d98).
 
-- [`document\xml\xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L96210)
+- [`document\xml\xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L107248)
 
   Quote an XML element
 
-  **Call shape [`apr_xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L96210):**
+  **Call shape [`apr_xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L107248):**
 
   ```lm2
   document\xml\apr_util\xml_quote_elem(input_p input_elem)
@@ -1050,13 +1050,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c30dc69229a2cc40).
 
-- [`document\xml\xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L96168)
+- [`document\xml\xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L107206)
 
   quote an XML string Replace '\<', '\>', and '\&' with '\<', '\>', and '\&'.
 
   **Result:** The quoted string
 
-  **Call shape [`apr_xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L96168):**
+  **Call shape [`apr_xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L107206):**
 
   ```lm2
   document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
@@ -1068,11 +1068,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_029c5d43f01e7863).
 
-- [`document\xml\xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L96138)
+- [`document\xml\xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L107286)
 
   Converts an XML element tree to flat text
 
-  **Call shape [`apr_xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L96138):**
+  **Call shape [`apr_xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L107286):**
 
   ```lm2
   document\xml\apr_util\xml_to_text(input_p input_elem input_style input_namespaces input_ns_map input_pbuf input_psize)
@@ -1084,14 +1084,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0c835d7d0cd1f2cf).
 
-- [`document\xml\xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L96648)
+- [`document\xml\xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L117588)
 
   See #xmlBuildRelativeURISafe.
 
   **Result:** a new URI string (to be freed by the caller) or NULL in case
   error.
 
-  **Call shape [`xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L96648):**
+  **Call shape [`xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L117588):**
 
   ```lm2
   document\xml\libxml2\xmlBuildRelativeURI(input_URI input_base)
@@ -1103,14 +1103,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_72ab821f655ecfad).
 
-- [`document\xml\xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L98334)
+- [`document\xml\xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L110119)
 
   Expresses the URI of the reference in terms relative to the base. Some examples of this operation include:
 
   **Result:** 0 on success, -1 if a memory allocation failed or an error
   code if URI or base are invalid.
 
-  **Call shape [`xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L98334):**
+  **Call shape [`xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L110119):**
 
   ```lm2
   document\xml\libxml2\xmlBuildRelativeURISafe(input_URI input_base input_out)
@@ -1122,14 +1122,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_016952d38ed81dfa).
 
-- [`document\xml\xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L96657)
+- [`document\xml\xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L117597)
 
   Computes he final URI of the reference done by checking that the given URI is valid, and building the final URI using the base URI. This is processed according to section 5.2 of the RFC 2396
 
   **Result:** a new URI string (to be freed by the caller) or NULL in case
   of error.
 
-  **Call shape [`xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L96657):**
+  **Call shape [`xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L117597):**
 
   ```lm2
   document\xml\libxml2\xmlBuildURI(input_URI input_base)
@@ -1141,14 +1141,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12c77ceb64ec9e5d).
 
-- [`document\xml\xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L98344)
+- [`document\xml\xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L110129)
 
   Computes he final URI of the reference done by checking that the given URI is valid, and building the final URI using the base URI. This is processed according to section 5.2 of the RFC 2396
 
   **Result:** 0 on success, -1 if a memory allocation failed or an error
   code if URI or base are invalid.
 
-  **Call shape [`xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L98344):**
+  **Call shape [`xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L110129):**
 
   ```lm2
   document\xml\libxml2\xmlBuildURISafe(input_URI input_base input_out)
@@ -1160,13 +1160,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6c5a614fdf0418b2).
 
-- [`document\xml\xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L96813)
+- [`document\xml\xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L117753)
 
   Prepares a path.
 
   **Result:** the escaped path.
 
-  **Call shape [`xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L96813):**
+  **Call shape [`xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L117753):**
 
   ```lm2
   document\xml\libxml2\xmlCanonicPath(input_path)
@@ -1178,13 +1178,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0231e9645092f7a4).
 
-- [`document\xml\xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L96369)
+- [`document\xml\xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L107845)
 
   a strdup for char's to xmlChar's
 
   **Result:** a new xmlChar * or NULL
 
-  **Call shape [`xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L96369):**
+  **Call shape [`xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L107845):**
 
   ```lm2
   document\xml\libxml2\xmlCharStrdup(input_cur)
@@ -1196,13 +1196,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6308e3c5fe1dee6c).
 
-- [`document\xml\xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L97991)
+- [`document\xml\xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L108566)
 
   a strndup for char's to xmlChar's
 
   **Result:** a new xmlChar * or NULL
 
-  **Call shape [`xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L97991):**
+  **Call shape [`xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L108566):**
 
   ```lm2
   document\xml\libxml2\xmlCharStrndup(input_cur input_len)
@@ -1214,13 +1214,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f6326a010e1d69ee).
 
-- [`document\xml\xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L106565)
+- [`document\xml\xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L117220)
 
   Simply creates an empty xmlURI
 
   **Result:** the new structure or NULL in case of error
 
-  **Call shape [`xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L106565):**
+  **Call shape [`xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L117220):**
 
   ```lm2
   document\xml\libxml2\xmlCreateURI()
@@ -1232,11 +1232,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0842d5ce2fd8a4b5).
 
-- [`document\xml\xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L109055)
+- [`document\xml\xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L120415)
 
   Free up the xmlURI struct
 
-  **Call shape [`xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L109055):**
+  **Call shape [`xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L120415):**
 
   ```lm2
   document\xml\libxml2\xmlFreeURI(input_uri)
@@ -1248,13 +1248,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4f3525e4a6a0580f).
 
-- [`document\xml\xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L109097)
+- [`document\xml\xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L117538)
 
   Applies the 5 normalization steps to a path string--that is, RFC 2396 Section 5.2, steps 6.c through 6.g.
 
   **Result:** 0 or an error code
 
-  **Call shape [`xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L109097):**
+  **Call shape [`xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L117538):**
 
   ```lm2
   document\xml\libxml2\xmlNormalizeURIPath(input_path)
@@ -1266,7 +1266,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_592642c3c720b5cc).
 
-- [`document\xml\xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L96822)
+- [`document\xml\xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L117762)
 
   Constructs an URI expressing the existing path
 
@@ -1275,7 +1275,7 @@ Test execution status: `NOT_RUN`.
   occupied by the returned string. If there is insufficient memory available,
   or the argument is NULL, the function returns NULL.
 
-  **Call shape [`xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L96822):**
+  **Call shape [`xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L117762):**
 
   ```lm2
   document\xml\libxml2\xmlPathToURI(input_path)
@@ -1287,11 +1287,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ea9167fab546dc19).
 
-- [`document\xml\xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L100075)
+- [`document\xml\xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L109347)
 
   Prints the URI in the stream `stream`.
 
-  **Call shape [`xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L100075):**
+  **Call shape [`xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L109347):**
 
   ```lm2
   document\xml\libxml2\xmlPrintURI(input_stream input_uri)
@@ -1303,13 +1303,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b33e88d009e323fc).
 
-- [`document\xml\xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L96962)
+- [`document\xml\xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L117902)
 
   Escaping routine, does not do validity checks ! It will try to escape the chars needing this, but this is heuristic based it's impossible to be sure.
 
   **Result:** an copy of the string, but escaped
 
-  **Call shape [`xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L96962):**
+  **Call shape [`xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L117902):**
 
   ```lm2
   document\xml\libxml2\xmlURIEscape(input_str)
@@ -1321,13 +1321,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7d42dae1074369c5).
 
-- [`document\xml\xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L96939)
+- [`document\xml\xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L117879)
 
   This routine escapes a string to hex, ignoring unreserved characters a-z, A-Z, 0-9, "-._~", a few sub-delims "!*'()", the gen-delim "@" (why?) and the characters in the exception list.
 
   **Result:** a new escaped string or NULL in case of error.
 
-  **Call shape [`xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L96939):**
+  **Call shape [`xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L117879):**
 
   ```lm2
   document\xml\libxml2\xmlURIEscapeStr(input_str input_list)
@@ -1339,14 +1339,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cb2c6f4fcae52494).
 
-- [`document\xml\xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L98168)
+- [`document\xml\xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L108686)
 
   Unescaping routine, but does not check that the string is an URI. The output is a direct unsigned char translation of %XX values (no encoding) Note that the length of the result can only be smaller or same size as the input string.
 
   **Result:** a copy of the string, but unescaped, will return NULL only in case
   of error
 
-  **Call shape [`xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L98168):**
+  **Call shape [`xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L108686):**
 
   ```lm2
   document\xml\libxml2\xmlURIUnescapeString(input_str input_len input_target)

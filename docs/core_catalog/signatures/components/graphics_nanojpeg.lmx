@@ -50,10 +50,10 @@ C99SignatureData_graphics_nanojpeg:
 
 C99Signatures_graphics_nanojpeg:
     Facades:
-        njDecode :: image\nanojpeg\mixed_c_lmx_graphics_nanojpeg_readonly_void_f2c9c02075_c_lmx_graphic_57d92cb92726\jpeg_size_to_c_nj_result_t
+        njDecode :: image\nanojpeg\mixed_const_void_ptr_const_int\jpeg_size_to_nj_result_t
         njDone :: image\nanojpeg\none\empty_to_void
         njGetHeight :: image\nanojpeg\none\empty_to_int
-        njGetImage :: image\nanojpeg\none\empty_to_c_lmx_graphics_nanojpeg_unsigned_char_c56ac3113e
+        njGetImage :: image\nanojpeg\none\empty_to_ref_uchar
         njGetImageSize :: image\nanojpeg\none\empty_to_int
         njGetWidth :: image\nanojpeg\none\empty_to_int
         njInit :: image\nanojpeg\none\empty_to_void
@@ -65,7 +65,7 @@ C99Signatures_graphics_nanojpeg:
         njClip :: C99SignatureData_graphics_nanojpeg\d_3f5d62c04633d99d448d
         njColIDCT :: C99SignatureData_graphics_nanojpeg\d_0558bb100347c8696b08
         njConvert :: C99SignatureData_graphics_nanojpeg\d_08896be2c6da41363a8c
-        njDecode :: image\nanojpeg\mixed_c_lmx_graphics_nanojpeg_readonly_void_f2c9c02075_c_lmx_graphic_57d92cb92726\jpeg_size_to_c_nj_result_t
+        njDecode :: image\nanojpeg\mixed_const_void_ptr_const_int\jpeg_size_to_nj_result_t
         njDecode16 :: C99SignatureData_graphics_nanojpeg\d_21dc08dc69c7643c9460
         njDecodeBlock :: C99SignatureData_graphics_nanojpeg\d_28ed5a2493034901fb2b
         njDecodeDHT :: C99SignatureData_graphics_nanojpeg\d_08896be2c6da41363a8c
@@ -78,7 +78,7 @@ C99Signatures_graphics_nanojpeg:
         njFreeMem_cd28f2fff051b3fd :: C99SignatureData_graphics_nanojpeg\d_654a6282e629fed178df
         njGetBits :: C99SignatureData_graphics_nanojpeg\d_9bc7d7620536b19716ee
         njGetHeight :: image\nanojpeg\none\empty_to_int
-        njGetImage :: image\nanojpeg\none\empty_to_c_lmx_graphics_nanojpeg_unsigned_char_c56ac3113e
+        njGetImage :: image\nanojpeg\none\empty_to_ref_uchar
         njGetImageSize :: image\nanojpeg\none\empty_to_int
         njGetVLC :: C99SignatureData_graphics_nanojpeg\d_ae1dcf48f00993a0598b
         njGetWidth :: image\nanojpeg\none\empty_to_int

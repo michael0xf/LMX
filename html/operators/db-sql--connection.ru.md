@@ -10,9 +10,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SQLite | [Справка](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L20555) | Встраиваемые SQL-базы, подготовленные запросы, транзакции и расширения. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L17569) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| libpq | [Справка](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L18117) | Подключение к PostgreSQL, выполнение SQL-запросов и чтение результатов. |
+| SQLite | [Справка](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L24690) | Встраиваемые SQL-базы, подготовленные запросы, транзакции и расширения. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L21313) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| libpq | [Справка](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L21951) | Подключение к PostgreSQL, выполнение SQL-запросов и чтение результатов. |
 
 <a id="purpose-connection"></a>
 ## Соединения и параметры
@@ -28,11 +28,11 @@
 | `filename`, `ppDb`, `conninfo`, `params`, `flags`, `zVfs` | Путь SQLite либо параметры подключения libpq/APR. flags и zVfs выбирают режим/VFS SQLite; ppDb получает открытое соединение. |
 | `arg1` | В sqlite3_close arg1 — соединение, в sqlite3_busy_timeout — соединение и миллисекунды (arg1, ms). У db_config arg1 — соединение, далее op выбирает смысл следующих аргументов. |
 
-- [`db\sql\PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L19302)
+- [`db\sql\PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L22768)
 
   PQclosePortal Закрыть ранее созданный портал.
 
-  **Форма вызова [`PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L19302):**
+  **Форма вызова [`PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L22768):**
 
   ```lm2
   db\sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
@@ -44,11 +44,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_a0999f2735e6cf5f).
 
-- [`db\sql\PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L19994)
+- [`db\sql\PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23890)
 
   ---------------- PQconnectPoll
 
-  **Форма вызова [`PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L19994):**
+  **Форма вызова [`PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23890):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconnectPoll(input_conn)
@@ -60,11 +60,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_40aedac9b316bbf2).
 
-- [`db\sql\PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L18403)
+- [`db\sql\PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L22278)
 
   Асинхронный (неблокирующий)
 
-  **Форма вызова [`PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L18403):**
+  **Форма вызова [`PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L22278):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconnectStart(input_conninfo)
@@ -76,7 +76,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_eef84ccdc21c5c80).
 
-- [`db\sql\PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L18409)
+- [`db\sql\PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L22284)
 
   Синхронный (блокирующий)
 
@@ -100,7 +100,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-  **Форма вызова [`PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L18409):**
+  **Форма вызова [`PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L22284):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconnectdb(input_conninfo)
@@ -112,9 +112,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_2ddfc3605fd1818d).
 
-- [`db\sql\PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L18221)
+- [`db\sql\PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L24199)
 
-  **Форма вызова [`PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L18221):**
+  **Форма вызова [`PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L24199):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
@@ -126,9 +126,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_c3a619e8250a7eeb).
 
-- [`db\sql\PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L18226)
+- [`db\sql\PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L24204)
 
-  **Форма вызова [`PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L18226):**
+  **Форма вызова [`PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L24204):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
@@ -140,9 +140,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_3567d8859dfc4107).
 
-- [`db\sql\PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L18231)
+- [`db\sql\PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L24209)
 
-  **Форма вызова [`PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L18231):**
+  **Форма вызова [`PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L24209):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
@@ -154,11 +154,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_fd90d2e5a36024f0).
 
-- [`db\sql\PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L19864)
+- [`db\sql\PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23497)
 
   Это обработчик по умолчанию, возвращающий пароль сертификата клиента из conn->sslpassword. Приложения могут установить его явно, если они хотят запретить openssl когда-либо запрашивать стандартный ввод.
 
-  **Форма вызова [`PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L19864):**
+  **Форма вызова [`PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23497):**
 
   ```lm2
   db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size input_conn)
@@ -170,7 +170,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_1848d80ca12651af).
 
-- [`db\sql\PQfinish`](../../docs/core_catalog/bindings/db.lm2#L20177)
+- [`db\sql\PQfinish`](../../docs/core_catalog/bindings/db.lm2#L24073)
 
   закройте текущее соединение и освободите structure данных PGconn
 
@@ -194,7 +194,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-  **Форма вызова [`PQfinish`](../../docs/core_catalog/bindings/db.lm2#L20177):**
+  **Форма вызова [`PQfinish`](../../docs/core_catalog/bindings/db.lm2#L24073):**
 
   ```lm2
   db\sql\postgresql_libpq\PQfinish(input_conn)
@@ -206,11 +206,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_135fd64ce24116bc).
 
-- [`db\sql\PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L18484)
+- [`db\sql\PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L22349)
 
   Более подробный способ сообщить libpq, нужно ли ему инициализировать OpenSSL.
 
-  **Форма вызова [`PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L18484):**
+  **Форма вызова [`PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L22349):**
 
   ```lm2
   db\sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
@@ -222,11 +222,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_9a93daf5c6108986).
 
-- [`db\sql\PQreset`](../../docs/core_catalog/bindings/db.lm2#L20183)
+- [`db\sql\PQreset`](../../docs/core_catalog/bindings/db.lm2#L24079)
 
   Синхронный (блокирующий)
 
-  **Форма вызова [`PQreset`](../../docs/core_catalog/bindings/db.lm2#L20183):**
+  **Форма вызова [`PQreset`](../../docs/core_catalog/bindings/db.lm2#L24079):**
 
   ```lm2
   db\sql\postgresql_libpq\PQreset(input_conn)
@@ -238,11 +238,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_2a5e68a16c1c201c).
 
-- [`db\sql\PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L20000)
+- [`db\sql\PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23896)
 
   PQresetPoll: сбрасывает соединение с серверной частью, закрывает существующее соединение и создает новое.
 
-  **Форма вызова [`PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L20000):**
+  **Форма вызова [`PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23896):**
 
   ```lm2
   db\sql\postgresql_libpq\PQresetPoll(input_conn)
@@ -254,11 +254,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_c1e3bbf5e177a551).
 
-- [`db\sql\PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L20075)
+- [`db\sql\PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23971)
 
   Асинхронный (неблокирующий)
 
-  **Форма вызова [`PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L20075):**
+  **Форма вызова [`PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23971):**
 
   ```lm2
   db\sql\postgresql_libpq\PQresetStart(input_conn)
@@ -270,13 +270,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_fb6b9afa7f627f9e).
 
-- [`db\sql\PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L19282)
+- [`db\sql\PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22748)
 
   PQsendClosePortal Отправьте команду закрытия портала, но не ждите ее завершения.
 
   **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-  **Форма вызова [`PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L19282):**
+  **Форма вызова [`PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22748):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
@@ -288,9 +288,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_1574e6bb85dda079).
 
-- [`db\sql\PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L18143)
+- [`db\sql\PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L22187)
 
-  **Форма вызова [`PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L18143):**
+  **Форма вызова [`PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L22187):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
@@ -302,13 +302,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_841abab3e29dbefb).
 
-- [`db\sql\dbd_close`](../../docs/core_catalog/bindings/db.lm2#L17593)
+- [`db\sql\dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21506)
 
   apr_dbd_close: закрыть соединение с серверной частью.
 
   **Результат:** APR_SUCCESS для статуса успеха или ошибки.
 
-  **Форма вызова [`apr_dbd_close`](../../docs/core_catalog/bindings/db.lm2#L17593):**
+  **Форма вызова [`apr_dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21506):**
 
   ```lm2
   db\sql\apr_util\dbd_close(input_driver input_handle)
@@ -320,13 +320,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_a0419a6ef21d4ade).
 
-- [`db\sql\dbd_open`](../../docs/core_catalog/bindings/db.lm2#L18031)
+- [`db\sql\dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21640)
 
   apr_dbd_open: открыть соединение с серверной частью.
 
   **Результат:** APR_SUCCESS для успеха APR_EGENERAL, если драйвер существует, но соединение не удалось
 
-  **Форма вызова [`apr_dbd_open`](../../docs/core_catalog/bindings/db.lm2#L18031):**
+  **Форма вызова [`apr_dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21640):**
 
   ```lm2
   db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
@@ -338,13 +338,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_1dc9920e6c348060).
 
-- [`db\sql\dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L17819)
+- [`db\sql\dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21622)
 
   apr_dbd_open_ex: открыть соединение с серверной частью.
 
   **Результат:** APR_SUCCESS для успеха APR_EGENERAL, если драйвер существует, но соединение не удалось
 
-  **Форма вызова [`apr_dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L17819):**
+  **Форма вызова [`apr_dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21622):**
 
   ```lm2
   db\sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle input_error)
@@ -356,11 +356,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_75d9368837832de1).
 
-- [`db\sql\close`](../../docs/core_catalog/bindings/db.lm2#L24592)
+- [`db\sql\close`](../../docs/core_catalog/bindings/db.lm2#L28818)
 
   * CAPI3REF: Закрытие соединения с базой данных * DESTRUCTOR: sqlite3 * * ^Процедуры sqlite3_close() и sqlite3_close_v2() являются деструкторами * для object [sqlite3]. * ^Вызовы sqlite3_close() и sqlite3_close_v2() возвращают [SQLITE_OK], если * object [sqlite3] успешно уничтожен и все связанные * ресурсы освобождены. * * В идеале приложения должны [sqlite3_finalize | завершить] все * [подготовленные заявления], [sqlite3_blob_close | close] все [handle BLOB] и * [sqlite3_backup_finish | Finish] все object [sqlite3_backup], связанные * с object [sqlite3], перед попыткой закрытия object. * ^Если соединение с базой данных связано с незавершенными подготовленными * операторами, обработчиками BLOB и/или незавершенными object sqlite3_backup, то * sqlite3_close() оставит соединение с базой данных открытым и вернет * [SQLITE_BUSY]. ^Если sqlite3_close_v2() вызывается с незавершенными подготовленными * операторами, незакрытыми обработчиками BLOB и/или незавершенным sqlite3_backups, * он возвращает [SQLITE_OK] независимо, но вместо немедленного освобождения * соединения с базой данных он помечает соединение с базой данных как непригодное * "zombie" и принимает меры для автоматически освобождать соединение с базой данных * после завершения всех подготовленных операторов, закрытия всех handle BLOB и завершения всех резервных копий. Интерфейс sqlite3_close_v2() * предназначен для использования с основными языками, в которых используется сборщик мусора, и * где порядок вызова деструкторов является произвольным. * * ^Если object [sqlite3] уничтожается во время открытой транзакции, * транзакция автоматически откатывается. * * parameter C для [sqlite3_close(C)] и [sqlite3_close_v2(C)] * должен быть либо pointer NULL *, либо pointer object [sqlite3], полученным * из [sqlite3_open()], [sqlite3_open16()], or * [sqlite3_open_v2()] и ранее не закрытым. * ^Вызов sqlite3_close() или sqlite3_close_v2() с argument pointer NULL * является безобидным бездействием.
 
-  **Форма вызова [`sqlite3_close`](../../docs/core_catalog/bindings/db.lm2#L24592):**
+  **Форма вызова [`sqlite3_close`](../../docs/core_catalog/bindings/db.lm2#L28818):**
 
   ```lm2
   db\sql\sqlite3\close(input_arg1)
@@ -372,9 +372,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cb59b44b1ad13b08).
 
-- [`db\sql\close_v2`](../../docs/core_catalog/bindings/db.lm2#L24597)
+- [`db\sql\close_v2`](../../docs/core_catalog/bindings/db.lm2#L28824)
 
-  **Форма вызова [`sqlite3_close_v2`](../../docs/core_catalog/bindings/db.lm2#L24597):**
+  **Форма вызова [`sqlite3_close_v2`](../../docs/core_catalog/bindings/db.lm2#L28824):**
 
   ```lm2
   db\sql\sqlite3\close_v2(input_arg1)
@@ -382,15 +382,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [sqlite3.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L357)
+  Источник: [sqlite3.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L357) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f934fefe31fd494d).
 
-- [`db\sql\open`](../../docs/core_catalog/bindings/db.lm2#L20998)
+- [`db\sql\open`](../../docs/core_catalog/bindings/db.lm2#L25002)
 
   * CAPI3REF: Открытие нового подключения к базе данных * CONSTRUCTOR: sqlite3 * * ^Эти процедуры открывают файл базы данных SQLite, как указано в argument * filename. ^argument имени файла интерпретируется как UTF-8  для * sqlite3_open() и sqlite3_open_v2() и как UTF-16  в собственном * byte order для sqlite3_open16(). ^(handle [соединения с базой данных] обычно * возвращается в *ppDb, даже если происходит ошибка. Единственным исключением является то, что * если SQLite не может выделить memory для хранения object [sqlite3], * в *ppDb будет записан NULL вместо pointer на object [sqlite3] *.)^ ^(Если база данных открыта (и/или создано) успешно, то * возвращается [SQLITE_OK]. В противном случае возвращается [error code].)^ ^Процедуры * [sqlite3_errmsg()] или [sqlite3_errmsg16()] можно использовать для получения * описания ошибки на английском языке после сбоя любой * процедуры sqlite3_open(). * * ^Кодировка по умолчанию — UTF-8  для баз данных, созданных с помощью * sqlite3_open() или sqlite3_open_v2(). ^Кодировка по умолчанию для баз данных, * созданных с помощью sqlite3_open16(), будет UTF-16  в собственном byte order. * * Независимо от того, происходит ли ошибка при открытии, ресурсы, * связанные с handle [подключения к базе данных], должны быть освобождены путем * передачи его в [sqlite3_close()], когда он больше не требуется. * * Интерфейс sqlite3_open_v2() работает аналогично sqlite3_open() * за исключением того, что он принимает два дополнительных parameter для дополнительного контроля * над новым соединением с базой данных. ^(parameter flags для * sqlite3_open_v2() должен включать как минимум одну из следующих * трех комбинаций flag:)^ * * <dl> * ^(<dt>[SQLITE_OPEN_READONLY]</dt> * <dd>База данных открывается в режиме read-only. Если база данных * еще не существует, возвращается ошибка.</dd>)^ * * ^(<dt>[SQLITE_OPEN_READWRITE]</dt> * <dd>База данных открывается read-write, если это возможно, или * read-only, если файл защищен от записи операционной * системой. В любом случае база данных должна уже существовать, в противном случае * возвращается ошибка. По историческим причинам, если открытие * в режиме чтения-записи не удается из-за уровня OS разрешений * делается попытка открыть ее в режиме read-only. [sqlite3_db_readonly()] может * использоваться для определения того, действительно ли база данных * доступна read-write.</dd>)^ * * ^(<dt>[SQLITE_OPEN_READWRITE] | [SQLITE_OPEN_CREATE]</dt> * <dd>База данных открывается read-write и создается, если * она еще не существует. Это поведение, которое всегда используется для * sqlite3_open() и sqlite3_open16().</dd>)^ * </dl> * * В дополнение к обязательным flag * также поддерживаются следующие дополнительные flag: * * <dl> * ^(<dt>[SQLITE_OPEN_URI]</dt> * <dd>Имя файла может интерпретироваться как URI, если этот flag установлен set.</dd>)^ * * ^(<dt>[SQLITE_OPEN_MEMORY]</dt> * <dd>База данных будет открыта как база данных в memory. База данных * именуется argument "filename" для целей совместного использования cache, * если включен режим общего cache, но в противном случае "filename" игнорируется. * </dd>)^ * * ^(<dt>[SQLITE_OPEN_NOMUTEX]</dt> * <dd>Новое соединение с базой данных будет использовать "multi-thread" * [режим потоковой обработки].)^ Это означает, что отдельные thread могут * использовать SQLite одновременно, при условии, что каждый thread использует * другое [соединение с базой данных]. * * ^(<dt>[SQLITE_OPEN_FULLMUTEX]</dt> * <dd>Новое соединение с базой данных будет использовать "serialized" * [режим потоковой обработки].)^ Это означает, что несколько thread могут * безопасно попытаться использовать одно и то же соединение с базой данных одновременно. * (mutex будут блокировать любой реальный параллелизм, но в этом режиме * попытка не причинит вреда.) * * ^(<dt>[SQLITE_OPEN_SHAREDCACHE]</dt> * <dd>База данных открывается с включенным [общим cache], переопределяя * настройку общего cache по умолчанию, предоставляемую * [sqlite3_enable_shared_cache()].)^ * [использование режима общего cache не рекомендуется] и, следовательно, возможности общего cache * могут быть опущены во многих сборках SQLite. В таких случаях * эта опция не используется. * * ^(<dt>[SQLITE_OPEN_PRIVATECACHE]</dt> * <dd>База данных открывается с отключенным [общим cache], переопределяя * настройку общего cache по умолчанию, предоставленную * [sqlite3_enable_shared_cache()].)^ * * [[OPEN_EXRESCODE]] ^(<dt>[SQLITE_OPEN_EXRESCODE]</dt> * <dd>Соединение с базой данных происходит в "extended result code mode". * Другими словами, база данных ведет себя так, как будто * [sqlite3_extended_result_codes(db,1)] вызывались при соединении с базой данных * сразу после создания соединения. Помимо установки * режима расширенного кода результата, этот flag также заставляет [sqlite3_open_v2()] * возвращать расширенный код результата. </dd> * * [[OPEN_NOFOLLOW]] ^(<dt>[SQLITE_OPEN_NOFOLLOW]</dt> * <dd>Имя файла базы данных не может содержать символическое значение. link</dd> * </dl>)^ * * Если третий parameter sqlite3_open_v2() не является одной из * обязательных комбинаций, показанных выше, в сочетании с другими * [SQLITE_OPEN_READONLY | SQLITE_OPEN_* bits] *, тогда поведение не определено. Исторические версии SQLite * молча игнорировали лишние bit в parameter flags для * sqlite3_open_v2(), однако такое поведение может не поддерживаться. * в будущие версии SQLite, поэтому приложения не должны * полагаться на него. Обратите внимание, что flag SQLITE_OPEN_EXCLUSIVE не используется * для sqlite3_open_v2(). SQLITE_OPEN_EXCLUSIVE * не вызывает * сбой при открытии, если база данных уже существует. flag SQLITE_OPEN_EXCLUSIVE * предназначен для использования [sqlite3_vfs|VFS interface]. только, а не * с помощью sqlite3_open_v2(). * * ^Четвертый parameter sqlite3_open_v2() — это имя object * [sqlite3_vfs], который определяет интерфейс операционной системы, который * должно использовать новое соединение с базой данных. ^Если четвертый parameter * является pointer NULL, то используется object по умолчанию [sqlite3_vfs]. * * ^Если имя файла — ":memory:", то для соединения * создается частная временная база данных в memory. ^Эта база данных в memory исчезнет, * когда соединение с базой данных будет закрыто. Будущие версии SQLite могут * использовать дополнительные специальные имена файлов, начинающиеся с символа ":". * Если имя файла базы данных действительно начинается с * символа ":", рекомендуется добавлять к имени файла путь, например * "./", чтобы избежать двусмысленности. * * ^Если имя файла представляет собой пустую string, то будет создана частная временная * база данных на диске. ^Эта частная база данных будет * автоматически удалена, как только соединение с базой данных будет закрыто. * * [[Имена файлов URI в sqlite3_open()]] <h3>URI Filenames</h3> * * ^Если включена интерпретация [URI filename] и argument имени файла * начинается с "file:", то имя файла интерпретируется как URI. ^URI * интерпретация имени файла включена, если flag [SQLITE_OPEN_URI] * установлен в третьем argument sqlite3_open_v2(), или если он * включен глобально с помощью опции [SQLITE_CONFIG_URI] с помощью * method [sqlite3_config()] или с помощью [SQLITE_USE_URI] опция времени компиляции. * Интерпретация имени файла URI отключена * по умолчанию, но будущие выпуски SQLite могут включать интерпретацию имени файла URI * по умолчанию. Дополнительную * информацию см. в "[URI filenames]". * * Имена файлов URI анализируются в соответствии с RFC 3986. ^Если URI содержит полномочия *, то это должна быть либо пустая string, либо string * "localhost". ^Если полномочия не являются пустой string или "localhost", вызывающей стороне возвращается ошибка *. ^Компонент фрагмента URI, * если он присутствует, игнорируется. * * ^SQLite использует компонент пути URI в качестве имени дискового файла, * содержащего базу данных. ^Если путь начинается с символа '/', * тогда он интерпретируется как абсолютный путь. ^Если путь не начинается * с '/' (это означает, что раздел полномочий опущен в URI) * тогда путь интерпретируется как относительный путь. * ^(В Windows первым компонентом абсолютного пути * является спецификация диска (например, "C:").)^ * * [[основные parameter запроса URI]] * Компонент запроса URI может содержать parameter, которые интерпретируются * либо самим SQLite, либо [VFS | пользовательская реализация VFS]. * SQLite и его встроенные [VFSes] интерпретируют * следующие parameter запроса: * * <ul> * <li> vfs : ^parameter "vfs" может использоваться для указания имени * object VFS, который предоставляет интерфейс операционной системы, который * должен использоваться для доступа к файлу базы данных на диске. ^Если для этой опции установлено значение * пустая string, используется object VFS по умолчанию. ^Указание неизвестного * VFS является ошибкой. ^ Если используется sqlite3_open_v2() и * присутствует опция vfs, то VFS, указанный в этой опции, имеет приоритет над * значением, переданным в качестве четвертого parameter в sqlite3_open_v2(). * * <li> mode : ^(parameter режима может быть установлен как "ro", "rw", * "rwc", , так и "memory". Попытка установить для него любое другое значение это * ошибка)^. * ^Если указан "ro", база данных открывается * read-only, как если бы flag [SQLITE_OPEN_READONLY] был установлен в * третьем argument функции sqlite3_open_v2(). ^Если для parameter режима установлено значение * "rw", то база данных открывается read-write (но не создания) * доступа, как если бы был * установлен SQLITE_OPEN_READWRITE (но не SQLITE_OPEN_CREATE). ^Значение "rwc" эквивалентно настройке * SQLITE_OPEN_READWRITE и SQLITE_OPEN_CREATE. ^Если для parameter режима * установлено значение "memory", то используется чистая [база данных в memory], которая никогда не читает * и не записывает с диска. ^Ошибкой является указание значения * parameter режима, которое является менее ограничительным, чем значение, указанное * flag, передаваемыми в третьем parameter в sqlite3_open_v2(). * * <li> cache : ^parameter cache может быть установлен как "shared", так и * "private". ^Установка "shared" эквивалентна установке bit * SQLITE_OPEN_SHAREDCACHE в argument flags, передаваемом в * sqlite3_open_v2(). ^Установка parameter cache на "private" * эквивалентна установке bit SQLITE_OPEN_PRIVATECACHE. * ^Если используется sqlite3_open_v2() и parameter "cache" присутствует в * имени файла URI, его значение переопределяет любое поведение, запрошенное установкой * SQLITE_OPEN_PRIVATECACHE или SQLITE_OPEN_SHAREDCACHE flag. * * <li> psow : ^parameter psow указывает, применяется или нет свойство * [powersafe overwrite] к носителю *, на котором находится файл базы данных. * * <li> nolock : ^parameter nolock — это boolean parameter запроса, * который, если он установлен, отключает блокировку файлов в режимах журнала отката. Это * полезно для доступа к базе данных в файловой системе, * которая не поддерживает блокировку. Внимание: повреждение базы данных может произойти, если два * или более процесса записывают данные в одну и ту же базу данных, и любой из этих * процессов использует nolock=1. * * <li> immutable : ^immutable parameter — это boolean parameter запроса, * который указывает, что файл базы данных хранится на * носителе, доступном read-only. ^Когда установлен immutable, SQLite предполагает, что * файл базы данных не может быть изменен даже процессом с более высокими * привилегиями, поэтому база данных открывается read-only, а все блокировки * и обнаружение изменений отключены. Внимание: Установка immutable * свойства в файле базы данных, который действительно изменяется, может * привести к неверным результатам запроса и/или ошибкам [SQLITE_CORRUPT]. * См. также: [SQLITE_IOCAP_IMMUTABLE]. * * </ul> * * ^Указание неизвестного parameter в компоненте запроса URI * не является ошибкой. Будущие версии SQLite могут * понимать дополнительные parameter запроса. Дополнительную информацию см. в "[query parameters with special meaning to SQLite]" *. * * [[URI примеры имен файлов]] <h3>URI примеры имен файлов</h3> * * <table border="1" align=center cellpadding=5> * <tr><th> URI filenames <th> Результаты * <tr><td> file:data.db <td> * Откройте файл "data.db" в текущем каталоге. * <tr><td> file:/home/fred/data.db * file:///home/fred/data.db * file://localhost/home/fred/data.db <td> * Откройте файл базы данных "/home/fred/data.db". * <tr><td> file://darkstar/home/fred/data.db <td> * Ошибка. "darkstar" не является признанным авторитетом. * <tr><td style="white-space:nowrap"> * file:///C:/Documents%20and%20Settings/fred/Desktop/data.db * <td> Только для Windows: откройте файл "data.db" на рабочем столе Фреда на диске * C:. Обратите внимание, что экранирование %20 в этом примере не является * строго обязательным - символы пробела могут использоваться * буквально * в именах файлов URI. * <tr><td> file:data.db?mode=ro&cache=private <td> * Откройте файл "data.db" в текущем каталоге для доступа read-only. * Независимо от того, включен ли режим общего cache по * умолчанию, используйте частный cache. * <tr><td> file:/home/fred/data.db?vfs=unix-dotfile <td> * Откройте файл "/home/fred/data.db". Используйте специальный VFS "unix-dotfile" * , который использует точечные файлы вместо рекомендательной блокировки posix. * <tr><td> file:data.db?mode=read-only <td> * Ошибка. "readonly" не является допустимым вариантом для parameter "mode". * Вместо этого используйте "ro": "file:data.db?mode=ro". * </table> * * ^URI шестнадцатеричные escape-последовательности (%HH) поддерживаются в компонентах пути и * запроса URI. Шестнадцатеричная escape-последовательность состоит из знака процента * — "%", за которым следуют ровно две шестнадцатеричные цифры *, определяющие значение октета. ^Перед интерпретацией компонентов пути или запроса имени файла * URI они кодируются с использованием UTF-8 , и все * шестнадцатеричные escape-последовательности заменяются одним byte, содержащим * соответствующий октет. Если этот процесс генерирует недопустимую кодировку UTF-8 encoding, * результаты не определены. * * Примечание для пользователей Windows: кодировка, используемая для argument имени файла * в sqlite3_open() и sqlite3_open_v2(), должна быть UTF-8, , а не какая бы * кодовая страница ни была определена в данный момент. Имена файлов, содержащие международные символы *, должны быть преобразованы в UTF-8  перед передачей их в * sqlite3_open() или sqlite3_open_v2(). * * Примечание для пользователей среды выполнения Windows: временный каталог должен быть установлен * до вызова sqlite3_open() или sqlite3_open_v2(). В противном случае различные * функции, требующие использования временных файлов, могут не работать. * * См. также: [sqlite3_temp_directory]
 
-  **Форма вызова [`sqlite3_open`](../../docs/core_catalog/bindings/db.lm2#L20998):**
+  **Форма вызова [`sqlite3_open`](../../docs/core_catalog/bindings/db.lm2#L25002):**
 
   ```lm2
   db\sql\sqlite3\open(input_filename input_ppDb)
@@ -402,11 +402,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b1344ff538ee4437).
 
-- [`db\sql\open16`](../../docs/core_catalog/bindings/db.lm2#L21027)
+- [`db\sql\open16`](../../docs/core_catalog/bindings/db.lm2#L25044)
 
   * Откройте новый handle базы данных.
 
-  **Форма вызова [`sqlite3_open16`](../../docs/core_catalog/bindings/db.lm2#L21027):**
+  **Форма вызова [`sqlite3_open16`](../../docs/core_catalog/bindings/db.lm2#L25044):**
 
   ```lm2
   db\sql\sqlite3\open16(input_filename input_ppDb)
@@ -418,9 +418,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f3f4e2577c4c258b).
 
-- [`db\sql\open_v2`](../../docs/core_catalog/bindings/db.lm2#L21014)
+- [`db\sql\open_v2`](../../docs/core_catalog/bindings/db.lm2#L25018)
 
-  **Форма вызова [`sqlite3_open_v2`](../../docs/core_catalog/bindings/db.lm2#L21014):**
+  **Форма вызова [`sqlite3_open_v2`](../../docs/core_catalog/bindings/db.lm2#L25018):**
 
   ```lm2
   db\sql\sqlite3\open_v2(input_filename input_ppDb input_flags input_zVfs)
@@ -441,9 +441,9 @@
 | `ms`, `varargs`, `encoding`, `op`, `N` | Таймаут, кодировка, код настройки или конкретная база/файл. Для ожидания сокета forRead/forWrite выбирают события, end_time задаёт срок. |
 | `arg1`, `arg2`, `arg3` | В sqlite3_close arg1 — соединение, в sqlite3_busy_timeout — соединение и миллисекунды (arg1, ms). У db_config arg1 — соединение, далее op выбирает смысл следующих аргументов. |
 
-- [`db\sql\PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L18216)
+- [`db\sql\PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L24194)
 
-  **Форма вызова [`PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L18216):**
+  **Форма вызова [`PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L24194):**
 
   ```lm2
   db\sql\postgresql_libpq\PQclientEncoding(input_conn)
@@ -455,11 +455,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_8dde6bdd53981b7c).
 
-- [`db\sql\PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L20168)
+- [`db\sql\PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L24064)
 
   вернуть параметры подключения, используемые при реальном соединении
 
-  **Форма вызова [`PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L20168):**
+  **Форма вызова [`PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L24064):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconninfo(input_conn)
@@ -471,11 +471,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6cf3398d17f83664).
 
-- [`db\sql\PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L20225)
+- [`db\sql\PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L24121)
 
   освободить structure данных, возвращаемую PQconndefaults() или PQconninfoParse()
 
-  **Форма вызова [`PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L20225):**
+  **Форма вызова [`PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L24121):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconninfoFree(input_connOptions)
@@ -487,11 +487,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_52121c86e83cf04b).
 
-- [`db\sql\PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L18789)
+- [`db\sql\PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L22458)
 
   проанализировать параметры подключения так же, как PQconnectdb
 
-  **Форма вызова [`PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L18789):**
+  **Форма вызова [`PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L22458):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
@@ -503,11 +503,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_40dd27759e00f603).
 
-- [`db\sql\PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L20057)
+- [`db\sql\PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23953)
 
   Подпрограммы для управления асинхронным запросом
 
-  **Форма вызова [`PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L20057):**
+  **Форма вызова [`PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23953):**
 
   ```lm2
   db\sql\postgresql_libpq\PQisBusy(input_conn)
@@ -519,9 +519,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_eb9f0e6c4b851751).
 
-- [`db\sql\PQoptions`](../../docs/core_catalog/bindings/db.lm2#L18290)
+- [`db\sql\PQoptions`](../../docs/core_catalog/bindings/db.lm2#L24268)
 
-  **Форма вызова [`PQoptions`](../../docs/core_catalog/bindings/db.lm2#L18290):**
+  **Форма вызова [`PQoptions`](../../docs/core_catalog/bindings/db.lm2#L24268):**
 
   ```lm2
   db\sql\postgresql_libpq\PQoptions(input_conn)
@@ -533,9 +533,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_659cd3481e2a06ac).
 
-- [`db\sql\PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L19245)
+- [`db\sql\PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22711)
 
-  **Форма вызова [`PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L19245):**
+  **Форма вызова [`PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22711):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
@@ -547,9 +547,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_c0ec5f7560a1f09c).
 
-- [`db\sql\PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L19234)
+- [`db\sql\PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22700)
 
-  **Форма вызова [`PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L19234):**
+  **Форма вызова [`PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22700):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
@@ -561,9 +561,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_e13bce1f165db1d9).
 
-- [`db\sql\PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L20009)
+- [`db\sql\PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23905)
 
-  **Форма вызова [`PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L20009):**
+  **Форма вызова [`PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23905):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsslAttributeNames(input_conn)
@@ -575,11 +575,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_168a90da81afb603).
 
-- [`db\sql\PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L20100)
+- [`db\sql\PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23996)
 
   SSL информационные function
 
-  **Форма вызова [`PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L20100):**
+  **Форма вызова [`PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23996):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsslInUse(input_conn)
@@ -591,9 +591,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6437f8275ec19391).
 
-- [`db\sql\PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L19398)
+- [`db\sql\PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22864)
 
-  **Форма вызова [`PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L19398):**
+  **Форма вызова [`PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22864):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
@@ -605,11 +605,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_ebbc602c948bdeef).
 
-- [`db\sql\busy_handler`](../../docs/core_catalog/bindings/db.lm2#L21410)
+- [`db\sql\busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27475)
 
   * CAPI3REF: зарегистрировать callback для обработки ошибок SQLITE_BUSY * KEYWORDS: {callback обработчика занятости} {обработчик занятости} * METHOD: sqlite3 * * ^Процедура sqlite3_busy_handler(D,X,P) устанавливает callback X *, которая может быть вызвана с argument P всякий раз, * когда предпринимается попытка доступа к таблице базы данных, связанной с * [соединением с базой данных] D, когда другой thread * или процесс блокирует таблицу. * Интерфейс sqlite3_busy_handler() используется для реализации * [sqlite3_busy_timeout()] и [PRAGMA busy_timeout]. * * ^Если callback занятости равен NULL, то [SQLITE_BUSY] * возвращается немедленно при обнаружении lock. ^Если callback занятости * не NULL, то callback может быть вызван с двумя argument. * * ^Первый argument обработчика занятости — это копия pointer void*, который * является третьим argument sqlite3_busy_handler(). ^Второй argument * callback обработчика занятости — это количество раз, которое обработчик занятости * вызывался ранее для одного и того же события lock. ^Если * callback «занято» возвращает 0, то никаких дополнительных попыток * доступа к базе данных не предпринимается и [SQLITE_BUSY] возвращается * в приложение. * ^Если callback возвращает ненулевое значение, то делается еще одна попытка * доступа к базе данных, и цикл повторяется. * * Наличие обработчика занятости не гарантирует, что он будет вызван * при возникновении конфликта блокировок. ^Если SQLite определит, что вызов обработчика занятости * может привести к взаимоблокировке, он продолжит работу и вернет [SQLITE_BUSY] * приложению вместо вызова обработчика * занятости. * Рассмотрим сценарий, в котором один процесс удерживает lock чтения, которую * он пытается повысить до зарезервированной lock, а * второй процесс удерживает зарезервированную lock, которую он пытается * превратить в монопольную lock. Первый процесс не может продолжиться *, потому что он заблокирован вторым, а второй процесс не может * продолжиться, потому что он заблокирован первым. Если оба процесса * вызовут обработчики занятости, ни один из них не достигнет никакого прогресса. Поэтому * SQLite возвращает [SQLITE_BUSY] для первого процесса, надеясь, что это * заставит первый процесс снять lock чтения и позволит * второму процессу продолжить работу. * * ^callback занятости по умолчанию — NULL. * * ^(Для каждого * [соединения с базой данных] может быть определен только один обработчик занятости. Установка нового обработчика занятости очищает * любой ранее установленный обработчик.)^ ^Обратите внимание, что вызов [sqlite3_busy_timeout()] * или оценка [PRAGMA busy_timeout=N] изменит * обработчик занятости и, таким образом, очистит любой ранее установленный обработчик занятости. * * callback занятости не должен предпринимать никаких действий, * изменяющих соединение с базой данных, которое вызвало обработчик занятости. Другими словами, * обработчик занятости не является реентерабельным. Любые такие действия * приводят к неопределенному поведению. * * Обработчик занятости не должен закрывать соединение с базой данных, * или [подготовленный оператор], вызвавший обработчик занятости.
 
-  **Форма вызова [`sqlite3_busy_handler`](../../docs/core_catalog/bindings/db.lm2#L21410):**
+  **Форма вызова [`sqlite3_busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27475):**
 
   ```lm2
   db\sql\sqlite3\busy_handler(input_arg1 input_arg2 input_arg3)
@@ -621,11 +621,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_fe74d2bb7cd96f4d).
 
-- [`db\sql\busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L23123)
+- [`db\sql\busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26879)
 
   * CAPI3REF: Установить timeout занятости * METHOD: sqlite3 * * ^Эта процедура устанавливает [sqlite3_busy_handler | обработчик занятости], который спит * в течение указанного периода времени, когда таблица заблокирована. ^Обработчик * перейдет в режим сна несколько раз, пока не накопится хотя бы "ms" миллисекунд сна *. ^После как минимум "ms" миллисекунд сна * обработчик возвращает 0, что заставляет [sqlite3_step()] возвращать * [SQLITE_BUSY]. * * ^Вызов этой процедуры с argument, меньшим или равным нулю, * отключает все занятые обработчики. * * ^(В любой момент времени для конкретного * [соединения с базой данных] может быть только один обработчик занятости. Если другой обработчик занятости * был определен (с помощью [sqlite3_busy_handler()]) до вызова * этой процедуры, другой обработчик занятости очищается.)^ * * См. также: [PRAGMA busy_timeout]
 
-  **Форма вызова [`sqlite3_busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L23123):**
+  **Форма вызова [`sqlite3_busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26879):**
 
   ```lm2
   db\sql\sqlite3\busy_timeout(input_arg1 input_ms)
@@ -637,11 +637,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_38df05db6916d7dd).
 
-- [`db\sql\compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L20778)
+- [`db\sql\compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24832)
 
   * Возвращает N-ю string параметра времени компиляции. Если N выходит за пределы диапазона, * верните pointer NULL.
 
-  **Форма вызова [`sqlite3_compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L20778):**
+  **Форма вызова [`sqlite3_compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24832):**
 
   ```lm2
   db\sql\sqlite3\compileoption_get(input_N)
@@ -653,11 +653,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5ef40bfcfae99a6b).
 
-- [`db\sql\compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L20632)
+- [`db\sql\compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24767)
 
   * CAPI3REF: Диагностика параметров компиляции библиотеки времени выполнения * * ^function sqlite3_compileoption_used() возвращает 0 или 1 *, указывая, была ли указанная опция определена * во время компиляции. ^Префикс SQLITE_ может быть опущен в имени опции *, передаваемой в sqlite3_compileoption_used(). * * ^function sqlite3_compileoption_get() позволяет перебирать * список параметров, которые были определены во время компиляции, * возвращая N-ю string параметров времени компиляции. ^Если N выходит за пределы диапазона, * sqlite3_compileoption_get() возвращает pointer NULL. ^Префикс SQLITE_ * опускается во всех string, возвращаемых function * sqlite3_compileoption_get(). * * ^Поддержка диагностических function sqlite3_compileoption_used() * и sqlite3_compileoption_get() может быть опущена путем указания опции * [SQLITE_OMIT_COMPILEOPTION_DIAGS] во время компиляции. * * См. также: function SQL [sqlite_compileoption_used()] и * [sqlite_compileoption_get()] и прагма [compile_options].
 
-  **Форма вызова [`sqlite3_compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L20632):**
+  **Форма вызова [`sqlite3_compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24767):**
 
   ```lm2
   db\sql\sqlite3\compileoption_used(input_zOptName)
@@ -689,11 +689,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_807cf0845ec7fe13).
 
-- [`db\sql\setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L23252)
+- [`db\sql\setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26996)
 
   * CAPI3REF: Установите timeout Setlk * METHOD: sqlite3 * * Эта процедура полезна только в сборках SQLITE_ENABLE_SETLK_TIMEOUT. Если * VFS поддерживает блокирующие lock, он устанавливает timeout в мс, используемое * подходящими lock, выполняемыми в базах данных режима wal с помощью * указанного handle базы данных. В сборках, отличных от SQLITE_ENABLE_SETLK_TIMEOUT, или если VFS * не поддерживает блокирующие lock, эта function неактивна. * * Передача 0 этой function полностью отключает lock блокировок. Передача * -1 в эту function требует, чтобы VFS блокировался на долгое время - * на неопределенный срок, если это возможно. Результаты передачи любого другого отрицательного значения * не определены. * * Внутренне каждый handle базы данных SQLite хранит два значения timeout - * busy-timeout (используется для баз данных в режиме отката или если VFS * не поддерживает блокирующие lock) и setlk-timeout (используется для блокирования блокировок * в базах данных в режиме wal). method sqlite3_busy_timeout() устанавливает оба значения *, эта function устанавливает только значение setlk-timeout. Таким образом, * чтобы настроить отдельные значения timeout занятости и setlk-timeout для одного * handle базы данных, вызовите sqlite3_busy_timeout(), а затем эту function. * * Всякий раз, когда количество подключений к базе данных в режиме wal падает с * 1 до 0, последнее соединение устанавливает исключительную lock базы данных, * затем проверяет точки и удаляет файл wal. При этом любое * новое соединение, пытающееся прочитать данные из базы данных, завершается * ошибкой SQLITE_BUSY. Или, если flag SQLITE_SETLK_BLOCK_ON_CONNECT * передан этому API, новое соединение блокируется до тех пор, пока не будет снята исключительная lock *.
 
-  **Форма вызова [`sqlite3_setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L23252):**
+  **Форма вызова [`sqlite3_setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26996):**
 
   ```lm2
   db\sql\sqlite3\setlk_timeout(input_arg1 input_ms input_flags)
@@ -715,11 +715,11 @@
 | `N`, `zDbName`, `op`, `zDatabase`, `zJournal`, `zWal`, `sock`, `forRead` | Таймаут, кодировка, код настройки или конкретная база/файл. Для ожидания сокета forRead/forWrite выбирают события, end_time задаёт срок. |
 | `arg1`, `arg2`, `arg3`, `arg4`, `arg5` | В sqlite3_close arg1 — соединение, в sqlite3_busy_timeout — соединение и миллисекунды (arg1, ms). У db_config arg1 — соединение, далее op выбирает смысл следующих аргументов. |
 
-- [`db\sql\PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L19921)
+- [`db\sql\PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L23787)
 
   получить информацию о вариантах подключения, известных PQconnectdb
 
-  **Форма вызова [`PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L19921):**
+  **Форма вызова [`PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L23787):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconndefaults()
@@ -731,11 +731,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_9a1e18835fd02f0a).
 
-- [`db\sql\PQdb`](../../docs/core_catalog/bindings/db.lm2#L18270)
+- [`db\sql\PQdb`](../../docs/core_catalog/bindings/db.lm2#L24248)
 
   function доступа для object PGconn
 
-  **Форма вызова [`PQdb`](../../docs/core_catalog/bindings/db.lm2#L18270):**
+  **Форма вызова [`PQdb`](../../docs/core_catalog/bindings/db.lm2#L24248):**
 
   ```lm2
   db\sql\postgresql_libpq\PQdb(input_conn)
@@ -747,11 +747,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_800110ccae66107f).
 
-- [`db\sql\PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L20051)
+- [`db\sql\PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23947)
 
   Возвращайте true, если используется шифрование GSSAPI.
 
-  **Форма вызова [`PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L20051):**
+  **Форма вызова [`PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23947):**
 
   ```lm2
   db\sql\postgresql_libpq\PQgssEncInUse(input_conn)
@@ -763,9 +763,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_22504fbe18361486).
 
-- [`db\sql\PQhost`](../../docs/core_catalog/bindings/db.lm2#L18280)
+- [`db\sql\PQhost`](../../docs/core_catalog/bindings/db.lm2#L24258)
 
-  **Форма вызова [`PQhost`](../../docs/core_catalog/bindings/db.lm2#L18280):**
+  **Форма вызова [`PQhost`](../../docs/core_catalog/bindings/db.lm2#L24258):**
 
   ```lm2
   db\sql\postgresql_libpq\PQhost(input_conn)
@@ -777,9 +777,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_fa1a70c2384010a5).
 
-- [`db\sql\PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L18285)
+- [`db\sql\PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L24263)
 
-  **Форма вызова [`PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L18285):**
+  **Форма вызова [`PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L24263):**
 
   ```lm2
   db\sql\postgresql_libpq\PQhostaddr(input_conn)
@@ -791,9 +791,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_f345c1bfb592b769).
 
-- [`db\sql\PQpass`](../../docs/core_catalog/bindings/db.lm2#L18295)
+- [`db\sql\PQpass`](../../docs/core_catalog/bindings/db.lm2#L24273)
 
-  **Форма вызова [`PQpass`](../../docs/core_catalog/bindings/db.lm2#L18295):**
+  **Форма вызова [`PQpass`](../../docs/core_catalog/bindings/db.lm2#L24273):**
 
   ```lm2
   db\sql\postgresql_libpq\PQpass(input_conn)
@@ -805,11 +805,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_fe7ea39cdccb8474).
 
-- [`db\sql\PQping`](../../docs/core_catalog/bindings/db.lm2#L18393)
+- [`db\sql\PQping`](../../docs/core_catalog/bindings/db.lm2#L22268)
 
   PQping
 
-  **Форма вызова [`PQping`](../../docs/core_catalog/bindings/db.lm2#L18393):**
+  **Форма вызова [`PQping`](../../docs/core_catalog/bindings/db.lm2#L22268):**
 
   ```lm2
   db\sql\postgresql_libpq\PQping(input_conninfo)
@@ -821,9 +821,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6e2d3baf67cf8618).
 
-- [`db\sql\PQport`](../../docs/core_catalog/bindings/db.lm2#L18300)
+- [`db\sql\PQport`](../../docs/core_catalog/bindings/db.lm2#L24278)
 
-  **Форма вызова [`PQport`](../../docs/core_catalog/bindings/db.lm2#L18300):**
+  **Форма вызова [`PQport`](../../docs/core_catalog/bindings/db.lm2#L24278):**
 
   ```lm2
   db\sql\postgresql_libpq\PQport(input_conn)
@@ -835,9 +835,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_608f8b8d54740278).
 
-- [`db\sql\PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L18247)
+- [`db\sql\PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L24225)
 
-  **Форма вызова [`PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L18247):**
+  **Форма вызова [`PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L24225):**
 
   ```lm2
   db\sql\postgresql_libpq\PQprotocolVersion(input_conn)
@@ -849,9 +849,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_1536917162c64970).
 
-- [`db\sql\PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L18252)
+- [`db\sql\PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L24230)
 
-  **Форма вызова [`PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L18252):**
+  **Форма вызова [`PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L24230):**
 
   ```lm2
   db\sql\postgresql_libpq\PQserverVersion(input_conn)
@@ -863,11 +863,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_49d20a699dab8821).
 
-- [`db\sql\PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L18453)
+- [`db\sql\PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L22328)
 
   ---------------- PQsetdbLogin
 
-  **Форма вызова [`PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L18453):**
+  **Форма вызова [`PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L22328):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions input_pgtty input_dbName input_login input_pwd)
@@ -879,7 +879,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_07cb86e3c1e643f5).
 
-- [`db\sql\PQsocket`](../../docs/core_catalog/bindings/db.lm2#L18260)
+- [`db\sql\PQsocket`](../../docs/core_catalog/bindings/db.lm2#L24238)
 
   В Windows значения socket являются unsigned, а недопустимое значение socket (INVALID_SOCKET) — ~0, что при сравнении равно -1 (без предупреждения compiler). В идеале мы должны возвращать unsigned значение для PQsocket() в Windows, но это приведет к тому, что return value function будет отличаться от Unix, поэтому мы просто возвращаем -1 для недопустимых socket. http://msdn.microsoft.com/en-us/library/windows/desktop/cc507522%28v=vs.85%29.aspx http://stackoverflow.com/questions/10817252/why-is-invalid-socket-defined-as-0-in-winsock2-h-c
 
@@ -903,7 +903,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и четыре команды NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-  **Форма вызова [`PQsocket`](../../docs/core_catalog/bindings/db.lm2#L18260):**
+  **Форма вызова [`PQsocket`](../../docs/core_catalog/bindings/db.lm2#L24238):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsocket(input_conn)
@@ -915,11 +915,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_0973d5d1bdfcd4a4).
 
-- [`db\sql\PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L18872)
+- [`db\sql\PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22504)
 
   Опрос socket на чтение и/или запись с дополнительным timeout
 
-  **Форма вызова [`PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L18872):**
+  **Форма вызова [`PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22504):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite input_end_time)
@@ -931,7 +931,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7c0046fbe1bb1c37).
 
-- [`db\sql\PQstatus`](../../docs/core_catalog/bindings/db.lm2#L18184)
+- [`db\sql\PQstatus`](../../docs/core_catalog/bindings/db.lm2#L24162)
 
   **Фрагмент исходного примера:**
 
@@ -953,7 +953,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-  **Форма вызова [`PQstatus`](../../docs/core_catalog/bindings/db.lm2#L18184):**
+  **Форма вызова [`PQstatus`](../../docs/core_catalog/bindings/db.lm2#L24162):**
 
   ```lm2
   db\sql\postgresql_libpq\PQstatus(input_conn)
@@ -965,11 +965,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_9b2050117e282cc1).
 
-- [`db\sql\PQtty`](../../docs/core_catalog/bindings/db.lm2#L18306)
+- [`db\sql\PQtty`](../../docs/core_catalog/bindings/db.lm2#L24284)
 
   Больше ничего не делает, но function осталась для обратной совместимости API.
 
-  **Форма вызова [`PQtty`](../../docs/core_catalog/bindings/db.lm2#L18306):**
+  **Форма вызова [`PQtty`](../../docs/core_catalog/bindings/db.lm2#L24284):**
 
   ```lm2
   db\sql\postgresql_libpq\PQtty(input_conn)
@@ -981,9 +981,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_accd3a7c7c3ee010).
 
-- [`db\sql\PQuser`](../../docs/core_catalog/bindings/db.lm2#L18311)
+- [`db\sql\PQuser`](../../docs/core_catalog/bindings/db.lm2#L24289)
 
-  **Форма вызова [`PQuser`](../../docs/core_catalog/bindings/db.lm2#L18311):**
+  **Форма вызова [`PQuser`](../../docs/core_catalog/bindings/db.lm2#L24289):**
 
   ```lm2
   db\sql\postgresql_libpq\PQuser(input_conn)
@@ -995,13 +995,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_d1d4ae74e15e059b).
 
-- [`db\sql\dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L17799)
+- [`db\sql\dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21676)
 
   check_conn: проверить состояние подключения к базе данных.
 
   **Результат:** APR_SUCCESS или ошибка
 
-  **Форма вызова [`apr_dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L17799):**
+  **Форма вызова [`apr_dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21676):**
 
   ```lm2
   db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
@@ -1013,13 +1013,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_ec09b7891bd18b77).
 
-- [`db\sql\dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L17721)
+- [`db\sql\dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21694)
 
   apr_dbd_set_dbname: выберите имя базы данных. Может быть неактивен, если не поддерживается.
 
   **Результат:** 0 для кода успеха или ошибки.
 
-  **Форма вызова [`apr_dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L17721):**
+  **Форма вызова [`apr_dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21694):**
 
   ```lm2
   db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
@@ -1031,11 +1031,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_614a4ae39d730047).
 
-- [`db\sql\context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L24863)
+- [`db\sql\context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L29138)
 
   * CAPI3REF: Соединение с базой данных для function * METHOD: sqlite3_context * * ^Интерфейс sqlite3_context_db_handle() возвращает копию * pointer на [соединение с базой данных] (первый parameter) * подпрограмм [sqlite3_create_function()] * и [sqlite3_create_function16()], которые изначально * зарегистрировали function, определенную приложением.
 
-  **Форма вызова [`sqlite3_context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L24863):**
+  **Форма вызова [`sqlite3_context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L29138):**
 
   ```lm2
   db\sql\sqlite3\context_db_handle(input_arg1)
@@ -1047,11 +1047,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4e030dfc1904c4ae).
 
-- [`db\sql\create_filename`](../../docs/core_catalog/bindings/db.lm2#L20928)
+- [`db\sql\create_filename`](../../docs/core_catalog/bindings/db.lm2#L24944)
 
   * CAPI3REF: Создание и удаление имен файлов VFS * * Эти интерфейсы предоставляются для использования реализациями [VFS shim] и * бесполезны вне этого context. * * sqlite3_create_filename(D,J,W,N,P) выделяет memory для хранения версии * имени файла базы данных D с соответствующим файлом журнала J и файла WAL W и * array P из N URI пар ключ/значение. Результатом * sqlite3_create_filename(D,J,W,N,P) является pointer на имя файла базы данных, который * можно безопасно передать таким процедурам, как: * <ul> * <li> [sqlite3_uri_parameter()], * <li> [sqlite3_uri_boolean()], * <li> [sqlite3_uri_int64()], * <li> [sqlite3_uri_key()], * <li> [sqlite3_filename_database()], * <li> [sqlite3_filename_journal()], or * <li> [sqlite3_filename_wal()]. * </ul> * . Если происходит ошибка распределения memory, sqlite3_create_filename() может * вернуть pointer NULL. memory, полученная из sqlite3_create_filename(X) *, должна быть освобождена соответствующим вызовом sqlite3_free_filename(Y). * * parameter P в sqlite3_create_filename(D,J,W,N,P) должен быть array * pointer 2*N на string. Каждая пара pointer в этом array * соответствует ключу и значению parameter запроса. parameter P может быть pointer NULL *, если N равно нулю. Ни один из pointer 2*N в array P не может быть * pointer NULL, а pointer ключей не должны быть пустыми string. * Ни один из parameter D, J или W для sqlite3_create_filename(D,J,W,N,P) не может * быть pointer NULL, хотя они могут быть пустыми string. * * Подпрограмма sqlite3_free_filename(Y) освобождает memory allocation, * ранее полученное из sqlite3_create_filename(). Вызов * sqlite3_free_filename(Y), где Y — pointer NULL, является безобидным бездействием. * * Если parameter Y для sqlite3_free_filename(Y) отличается от * pointer NULL или pointer, полученного ранее из * sqlite3_create_filename(), то могут произойти такие плохие вещи, как * повреждение heap или сбои сегментов. Значение Y не следует * использовать снова после вызова sqlite3_free_filename(Y). Это означает, * что если [sqlite3_vfs.xOpen()] method VFS был вызван с использованием Y, * то соответствующий [sqlite3_module.xClose() method также должен быть * вызван до вызова sqlite3_free_filename(Y).
 
-  **Форма вызова [`sqlite3_create_filename`](../../docs/core_catalog/bindings/db.lm2#L20928):**
+  **Форма вызова [`sqlite3_create_filename`](../../docs/core_catalog/bindings/db.lm2#L24944):**
 
   ```lm2
   db\sql\sqlite3\create_filename(input_zDatabase input_zJournal input_zWal input_nParam input_azParam)
@@ -1063,11 +1063,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b0e2c4b8eee4cad2).
 
-- [`db\sql\db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L24606)
+- [`db\sql\db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28834)
 
   * CAPI3REF: Сбрасывать cache на диск в середине транзакции * METHOD: sqlite3 * * ^Если транзакция записи открыта в [подключении к базе данных] D, когда вызывается интерфейс * [sqlite3_db_cacheflush(D)], все грязные * страницы в пейджерном cache, которые в данный момент не используются, записываются * на диск. Грязная страница может использоваться, если курсор базы данных, созданный * активным оператором SQL, читает ее, или если это страница 1 файла базы данных * (страница 1 всегда равна "in use"). ^Интерфейс [sqlite3_db_cacheflush(D)] * очищает cache для всех схем - "main", "temp",  и * любых [присоединённых] баз данных. * * ^Если этой function необходимо получить дополнительные lock базы данных, прежде чем грязные страницы * могут быть сброшены на диск, она так и делает. ^Если эти lock невозможно получить * немедленно и настроен callback обработчика занятости, он вызывается * обычным способом. ^Если требуемая lock по-прежнему не может быть получена, то * база данных пропускается и предпринимается попытка очистить все грязные страницы, * принадлежащие следующей (если есть) базе данных. ^Если какие-либо базы данных пропускаются * из-за невозможности получения блокировок, но при этом не возникает никакой другой ошибки, эта * function возвращает SQLITE_BUSY. * * ^Если при сбросе грязных страниц на диск возникает какая-либо другая ошибка (например, * ошибка IO или нехватка memory), то обработка * прекращается и вызывающему объекту немедленно возвращается SQLite [error code]. * * ^Иначе, если ошибок не возникает, [sqlite3_db_cacheflush()] возвращает SQLITE_OK. * * ^Эта function не устанавливает error code handle базы данных или сообщение, * возвращаемое function [sqlite3_errcode()] и [sqlite3_errmsg()].
 
-  **Форма вызова [`sqlite3_db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L24606):**
+  **Форма вызова [`sqlite3_db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28834):**
 
   ```lm2
   db\sql\sqlite3\db_cacheflush(input_arg1)
@@ -1079,11 +1079,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ff01cf500b14c235).
 
-- [`db\sql\db_filename`](../../docs/core_catalog/bindings/db.lm2#L21597)
+- [`db\sql\db_filename`](../../docs/core_catalog/bindings/db.lm2#L25774)
 
   * CAPI3REF: Возвращает имя файла для подключения к базе данных * METHOD: sqlite3 * * ^Интерфейс sqlite3_db_filename(D,N) возвращает pointer на имя файла, * связанное с базой данных N соединения D. * ^Если к базе данных * соединения D нет присоединенной базы данных N, или если база данных N является временной базой данных или базой данных в memory, то * эта function вернет либо a pointer NULL или пустая string. * * ^Строковое значение, возвращаемое этой подпрограммой, принадлежит и управляется * соединением с базой данных. ^Значение будет действительным до тех пор, пока база данных N * не будет обновлена ​​[DETACH] или пока не закроется соединение с базой данных. * * ^Имя файла, возвращаемое этой function, является результатом * xFullPathname method [VFS]. ^Другими словами, имя файла * будет абсолютным путем, даже если имя файла, * использованное для открытия базы данных, изначально было URI или относительным путем. * * Если pointer имени файла, возвращаемый этой подпрограммой, не NULL, то его * можно использовать в качестве входного parameter имени файла для следующих подпрограмм: * <ul> * <li> [sqlite3_uri_parameter()] * <li> [sqlite3_uri_boolean()] * <li> [sqlite3_uri_int64()] * <li> [sqlite3_filename_database()] * <li> [sqlite3_filename_journal()] * <li> [sqlite3_filename_wal()] * </ul>
 
-  **Форма вызова [`sqlite3_db_filename`](../../docs/core_catalog/bindings/db.lm2#L21597):**
+  **Форма вызова [`sqlite3_db_filename`](../../docs/core_catalog/bindings/db.lm2#L25774):**
 
   ```lm2
   db\sql\sqlite3\db_filename(input_db input_zDbName)
@@ -1095,11 +1095,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8fbf4fc0ef0a09ef).
 
-- [`db\sql\db_handle`](../../docs/core_catalog/bindings/db.lm2#L25105)
+- [`db\sql\db_handle`](../../docs/core_catalog/bindings/db.lm2#L29391)
 
   * CAPI3REF: Найдите handle базы данных подготовленного оператора * METHOD: sqlite3_stmt * * ^Интерфейс sqlite3_db_handle возвращает handle [подключения к базе данных], * которому принадлежит [подготовленный оператор]. ^[Соединение с базой данных] *, возвращаемое sqlite3_db_handle, - это то же самое [соединение с базой данных] *, которое было первым argument * для вызова [sqlite3_prepare_v2()] (или его вариантов), который использовался для * создания оператора в первую очередь.
 
-  **Форма вызова [`sqlite3_db_handle`](../../docs/core_catalog/bindings/db.lm2#L25105):**
+  **Форма вызова [`sqlite3_db_handle`](../../docs/core_catalog/bindings/db.lm2#L29391):**
 
   ```lm2
   db\sql\sqlite3\db_handle(input_arg1)
@@ -1111,11 +1111,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ee27609a8233fe47).
 
-- [`db\sql\db_mutex`](../../docs/core_catalog/bindings/db.lm2#L24689)
+- [`db\sql\db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28927)
 
   * CAPI3REF: Получить mutex для соединения с базой данных * METHOD: sqlite3 * * ^Этот интерфейс возвращает pointer на object [sqlite3_mutex], который * сериализует доступ к [подключению к базе данных], указанному в argument, * когда [режим потоковой передачи] является сериализованным. * ^Если [режим thread] — «Однопоточный» или «Многопоточный», то эта * процедура возвращает pointer NULL.
 
-  **Форма вызова [`sqlite3_db_mutex`](../../docs/core_catalog/bindings/db.lm2#L24689):**
+  **Форма вызова [`sqlite3_db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28927):**
 
   ```lm2
   db\sql\sqlite3\db_mutex(input_arg1)
@@ -1127,11 +1127,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8467ada5f9df7b03).
 
-- [`db\sql\db_name`](../../docs/core_catalog/bindings/db.lm2#L23152)
+- [`db\sql\db_name`](../../docs/core_catalog/bindings/db.lm2#L26910)
 
   * CAPI3REF: возврат имени схемы для подключения к базе данных * METHOD: sqlite3 * * ^Интерфейс sqlite3_db_name(D,N) возвращает pointer на имя схемы * для N-й базы данных при подключении к базе данных D или pointer NULL, если N * находится вне диапазона. Значение N 0 означает основной файл базы данных. N в 1 — это * схема "temp". Большие значения N соответствуют различным базам данных ATTACH-ed*. * * Пространство для хранения string, возвращаемой sqlite3_db_name(), управляется * самим SQLite. string может быть освобождена любой операцией, * изменяющей схему, включая [ATTACH] или [DETACH] или вызовами * [sqlite3_serialize()] или [sqlite3_deserialize()], даже операциями, которые * происходят в другом thread. Приложения, которым необходимо * запоминать string в течение длительного времени, должны создать собственную копию. Приложения, которые * обращаются к одному и тому же соединению с базой данных одновременно в нескольких * thread, должны защищать вызовы этого API mutex и создавать собственную * частную копию результата перед освобождением mutex.
 
-  **Форма вызова [`sqlite3_db_name`](../../docs/core_catalog/bindings/db.lm2#L23152):**
+  **Форма вызова [`sqlite3_db_name`](../../docs/core_catalog/bindings/db.lm2#L26910):**
 
   ```lm2
   db\sql\sqlite3\db_name(input_db input_N)
@@ -1143,11 +1143,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_053651a828523ed2).
 
-- [`db\sql\db_readonly`](../../docs/core_catalog/bindings/db.lm2#L21611)
+- [`db\sql\db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25758)
 
   * CAPI3REF: определяет, доступна ли база данных read-only * METHOD: sqlite3 * * ^Интерфейс sqlite3_db_readonly(D,N) возвращает 1, если база данных N * соединения D доступна read-only, 0, если она доступна для чтения/записи, или -1, если N не является * именем базы данных в соединении D.
 
-  **Форма вызова [`sqlite3_db_readonly`](../../docs/core_catalog/bindings/db.lm2#L21611):**
+  **Форма вызова [`sqlite3_db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25758):**
 
   ```lm2
   db\sql\sqlite3\db_readonly(input_db input_zDbName)
@@ -1159,11 +1159,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cd46868aab6f2840).
 
-- [`db\sql\db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L24615)
+- [`db\sql\db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28844)
 
   * CAPI3REF: Свободная memory, используемая подключением к базе данных * METHOD: sqlite3 * * ^Интерфейс sqlite3_db_release_memory(D) пытается освободить как можно больше heap * memory от подключения к базе данных D. В отличие от * интерфейса [sqlite3_release_memory()], этот интерфейс действует даже * во время компиляции [SQLITE_ENABLE_MEMORY_MANAGEMENT] опция * опущена. * * См. также: [sqlite3_release_memory()]
 
-  **Форма вызова [`sqlite3_db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L24615):**
+  **Форма вызова [`sqlite3_db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28844):**
 
   ```lm2
   db\sql\sqlite3\db_release_memory(input_arg1)
@@ -1175,11 +1175,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b467eea7e8963018).
 
-- [`db\sql\db_status`](../../docs/core_catalog/bindings/db.lm2#L23367)
+- [`db\sql\db_status`](../../docs/core_catalog/bindings/db.lm2#L27093)
 
   * CAPI3REF: Статус подключения к базе данных * METHOD: sqlite3 * * ^Этот интерфейс используется для получения информации о состоянии выполнения * об одном [подключении к базе данных]. ^Первый argument * — это object подключения к базе данных, который будет запрошен. ^Второй argument * представляет собой integer константу, взятую из набора * [опций SQLITE_DBSTATUS], которая * определяет запрашиваемый parameter. Набор * [опций SQLITE_DBSTATUS], вероятно, * будет расширяться в будущих выпусках SQLite. * * ^Текущее значение запрошенного parameter записывается в *pCur *, а максимальное мгновенное значение записывается в *pHiwtr. ^ Если * resetFlg истинно, то максимальное мгновенное значение * сбрасывается до текущего значения. * * ^Программа sqlite3_db_status() возвращает SQLITE_OK в случае успеха и * ненулевой [error code] в случае неудачи. * * ^Подпрограмма sqlite3_db_status64(D,O,C,H,R) работает точно так же *, как и подпрограмма sqlite3_db_status(D,O,C,H,R), за исключением того, что parameter C и H * являются pointer на битовые integer 64 (type: sqlite3_int64) вместо * pointer на 32-битные integer, которые позволяют * возвращать большие значения состояния. Если значение статуса превышает 2,147,483,647 , то * sqlite3_db_status() усекает значение, тогда как sqlite3_db_status64() * возвращает полное значение. * * См. также: [sqlite3_status()] и [sqlite3_stmt_status()].
 
-  **Форма вызова [`sqlite3_db_status`](../../docs/core_catalog/bindings/db.lm2#L23367):**
+  **Форма вызова [`sqlite3_db_status`](../../docs/core_catalog/bindings/db.lm2#L27093):**
 
   ```lm2
   db\sql\sqlite3\db_status(input_arg1 input_op input_pCur input_pHiwtr input_resetFlg)
@@ -1191,9 +1191,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3a057499e65c4bea).
 
-- [`db\sql\db_status64`](../../docs/core_catalog/bindings/db.lm2#L23346)
+- [`db\sql\db_status64`](../../docs/core_catalog/bindings/db.lm2#L27140)
 
-  **Форма вызова [`sqlite3_db_status64`](../../docs/core_catalog/bindings/db.lm2#L23346):**
+  **Форма вызова [`sqlite3_db_status64`](../../docs/core_catalog/bindings/db.lm2#L27140):**
 
   ```lm2
   db\sql\sqlite3\db_status64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1205,11 +1205,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_0c0ccfdab8d73ac1).
 
-- [`db\sql\enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L20802)
+- [`db\sql\enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24856)
 
   * CAPI3REF: включить или отключить общий пейджерный cache * * ^(Эта процедура включает или отключает совместное использование cache базы данных * и structure данных схемы между [соединением с базой данных | соединения] * с одной и той же базой данных. Совместное использование включено, если argument имеет значение true *, и отключено, если argument является ложным.)^ * * Этот интерфейс опускается, если SQLite скомпилирован с * [-DSQLITE_OMIT_SHARED_CACHE]. Параметр времени компиляции [-DSQLITE_OMIT_SHARED_CACHE] * рекомендуется, поскольку * [использование режима общего cache не рекомендуется]. * * ^Общий доступ к cache включается и отключается для всего процесса. * Это изменение по сравнению с SQLite [версия 3.5.0] ([dateof:3.5.0]). * . В предыдущих версиях SQLite * общий доступ включался или отключался для каждого thread отдельно. * * ^(Режим совместного использования cache, установленный этим интерфейсом, влияет на все последующие * вызовы [sqlite3_open()], [sqlite3_open_v2()],  и [sqlite3_open16()]. * Существующие подключения к базе данных продолжают использовать режим совместного использования *, который действовал на момент их открытия.)^ * * ^(Эта подпрограмма возвращает [SQLITE_OK], если общий cache был включен или отключен * успешно. В противном случае возвращается [error code].)^ * * ^По умолчанию общий cache отключен. Рекомендуется оставить * таким. Другими словами, не используйте эту процедуру. Этот интерфейс * по-прежнему предоставляется для исторической совместимости, но его использование * не рекомендуется. Любое использование общего cache не рекомендуется. Если необходимо использовать общий cache *, рекомендуется включать общий cache только для * отдельных подключений к базе данных с использованием интерфейса [sqlite3_open_v2()] * с flag [SQLITE_OPEN_SHAREDCACHE]. * * Примечание. Этот method отключен в MacOS X 10.7 и iOS версии 5.0 * и всегда возвращает SQLITE_MISUSE. В этих системах * режим общего cache должен быть включен для каждого подключения к базе данных через * [sqlite3_open_v2()] с помощью [SQLITE_OPEN_SHAREDCACHE]. * * Этот интерфейс является потокобезопасным на процессорах, где запись * 32-битного integer является atomic. * * См. также: [Режим общего cache SQLite]
 
-  **Форма вызова [`sqlite3_enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L20802):**
+  **Форма вызова [`sqlite3_enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24856):**
 
   ```lm2
   db\sql\sqlite3\enable_shared_cache(input_arg1)
@@ -1221,11 +1221,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a5f8e0423f9f73ca).
 
-- [`db\sql\filename_database`](../../docs/core_catalog/bindings/db.lm2#L20716)
+- [`db\sql\filename_database`](../../docs/core_catalog/bindings/db.lm2#L30205)
 
   * CAPI3REF: Перевод имен файлов * * Эти процедуры доступны для [VFS|пользовательских реализаций VFS] для * перевода имен файлов между основным файлом базы данных, файлом журнала * и файлом WAL. * * Если F — это имя файла базы данных sqlite, файла журнала или файла WAL,* передаваемого ядром SQLite в VFS, то sqlite3_filename_database(F) * возвращает имя соответствующего файла базы данных. * * Если F — имя файла базы данных sqlite, файла журнала или файла WAL *, передаваемого ядром SQLite в VFS, или если F — имя файла базы данных, * полученное из [sqlite3_db_filename()], то sqlite3_filename_journal(F) * возвращает имя соответствующего файла журнала отката. * * Если F — имя файла базы данных sqlite, файла журнала или файла WAL, * которое было передано ядром SQLite в VFS, или если F — имя файла базы данных, * полученное из [sqlite3_db_filename()], то * sqlite3_filename_wal(F) возвращает имя соответствующего * WAL файла. * * Во всем вышеперечисленном, если F не является именем базы данных, журнала или имени файла WAL *, переданного в VFS из ядра SQLite, и F не является * return value из [sqlite3_db_filename()], то результат * не определен и, вероятно, является нарушением доступа к memory.
 
-  **Форма вызова [`sqlite3_filename_database`](../../docs/core_catalog/bindings/db.lm2#L20716):**
+  **Форма вызова [`sqlite3_filename_database`](../../docs/core_catalog/bindings/db.lm2#L30205):**
 
   ```lm2
   db\sql\sqlite3\filename_database(input_arg1)
@@ -1237,9 +1237,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3105247726da05c6).
 
-- [`db\sql\filename_journal`](../../docs/core_catalog/bindings/db.lm2#L20721)
+- [`db\sql\filename_journal`](../../docs/core_catalog/bindings/db.lm2#L30210)
 
-  **Форма вызова [`sqlite3_filename_journal`](../../docs/core_catalog/bindings/db.lm2#L20721):**
+  **Форма вызова [`sqlite3_filename_journal`](../../docs/core_catalog/bindings/db.lm2#L30210):**
 
   ```lm2
   db\sql\sqlite3\filename_journal(input_arg1)
@@ -1251,9 +1251,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_7a44ff40296cf362).
 
-- [`db\sql\filename_wal`](../../docs/core_catalog/bindings/db.lm2#L20726)
+- [`db\sql\filename_wal`](../../docs/core_catalog/bindings/db.lm2#L30215)
 
-  **Форма вызова [`sqlite3_filename_wal`](../../docs/core_catalog/bindings/db.lm2#L20726):**
+  **Форма вызова [`sqlite3_filename_wal`](../../docs/core_catalog/bindings/db.lm2#L30215):**
 
   ```lm2
   db\sql\sqlite3\filename_wal(input_arg1)
@@ -1265,9 +1265,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_81d7b9ac367ec0c9).
 
-- [`db\sql\free_filename`](../../docs/core_catalog/bindings/db.lm2#L20734)
+- [`db\sql\free_filename`](../../docs/core_catalog/bindings/db.lm2#L30223)
 
-  **Форма вызова [`sqlite3_free_filename`](../../docs/core_catalog/bindings/db.lm2#L20734):**
+  **Форма вызова [`sqlite3_free_filename`](../../docs/core_catalog/bindings/db.lm2#L30223):**
 
   ```lm2
   db\sql\sqlite3\free_filename(input_arg1)
@@ -1279,11 +1279,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_1ec15449ce437cb1).
 
-- [`db\sql\hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L20748)
+- [`db\sql\hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30257)
 
   * Установите жесткий предел размера heap для библиотеки. argument, равный нулю *, отключает ограничение жесткой heap. Отрицательный argument — это бездействующий argument, используемый * для получения return value, не затрагивая предел жесткой heap. * * return value — это значение предела жесткой heap непосредственно перед * вызовом этого интерфейса. * * Установка ограничения жесткой heap также активирует ограничение мягкой heap * и ограничивает предел мягкой heap, чтобы он не превышал * предел жесткой heap.
 
-  **Форма вызова [`sqlite3_hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L20748):**
+  **Форма вызова [`sqlite3_hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30257):**
 
   ```lm2
   db\sql\sqlite3\hard_heap_limit64(input_N)
@@ -1295,11 +1295,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_96addae727b9c47b).
 
-- [`db\sql\limit`](../../docs/core_catalog/bindings/db.lm2#L23235)
+- [`db\sql\limit`](../../docs/core_catalog/bindings/db.lm2#L26978)
 
   * CAPI3REF: Ограничения времени выполнения * METHOD: sqlite3 * * ^(Этот интерфейс позволяет ограничивать размер различных конструкций * на основе соединения. Первый parameter — это * [соединение с базой данных], ограничение которого должно быть установлено или запрошено. Второй parameter — это одна из [категорий ограничений], которые определяют * class конструкций с ограничением по размеру. Третий parameter — это * новое ограничение для этого build.)^ * * ^Если новый предел является отрицательным числом, предел не изменяется. * ^(Для каждой категории пределов SQLITE_LIMIT_<i>NAME</i>  существует * [limits | жесткая верхняя граница] *, установленная во время компиляции макросом препроцессора C, называемым * [limits | SQLITE_MAX_<i>NAME</i>]. * (. "_LIMIT_" в названии меняется на "_MAX_".))^ * ^Попытки увеличить предел выше его жесткой верхней границы * выполняются без уведомления. усечено до жесткой верхней границы. * * ^Независимо от того, был ли изменен лимит, интерфейс * [sqlite3_limit()] возвращает предыдущее значение лимита. * ^Следовательно, чтобы найти текущее значение предела, не меняя его, * просто вызовите этот интерфейс с третьим parameter, установленным в -1. * * Ограничения времени выполнения предназначены для использования в приложениях, которые управляют * как собственной внутренней базой данных, так и базами данных, контролируемыми * ненадежными внешними источниками. Примером приложения может быть * веб-браузер, имеющий собственные базы данных для хранения истории и * отдельные базы данных, управляемые приложениями JavaScript, загруженными * из Интернета. Внутренним базам данных могут быть * установлены большие ограничения по умолчанию. Базам данных, управляемых внешними источниками, могут * быть установлены гораздо меньшие ограничения, предназначенные для предотвращения * атак типа «отказ в обслуживании». Разработчики также могут захотеть использовать интерфейс [sqlite3_set_authorizer()] * для дальнейшего управления ненадежными SQL. Размер базы данных, * созданной ненадежным сценарием, можно ограничить с помощью * [max_page_count] [PRAGMA]. * * Новые категории ограничения времени выполнения могут быть добавлены в будущих выпусках.
 
-  **Форма вызова [`sqlite3_limit`](../../docs/core_catalog/bindings/db.lm2#L23235):**
+  **Форма вызова [`sqlite3_limit`](../../docs/core_catalog/bindings/db.lm2#L26978):**
 
   ```lm2
   db\sql\sqlite3\limit(input_arg1 input_id input_newVal)
@@ -1311,11 +1311,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_55cb1f20c8f9f1e2).
 
-- [`db\sql\soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L20789)
+- [`db\sql\soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24843)
 
   * CAPI3REF: Устаревший интерфейс мягкого ограничения heap * устарел * * Это устаревшая версия интерфейса [sqlite3_soft_heap_limit64()] *. Эта процедура предусмотрена только для исторической совместимости*. Все новые приложения должны использовать интерфейс * [sqlite3_soft_heap_limit64()], а не этот.
 
-  **Форма вызова [`sqlite3_soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L20789):**
+  **Форма вызова [`sqlite3_soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24843):**
 
   ```lm2
   db\sql\sqlite3\soft_heap_limit(input_N)
@@ -1327,11 +1327,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_51f30e3e2f6cc9a5).
 
-- [`db\sql\soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L20757)
+- [`db\sql\soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30266)
 
   * CAPI3REF: наложить ограничение на размер heap * * Эти интерфейсы накладывают ограничения на объем memory heap, которая будет * использоваться всеми соединениями с базой данных в рамках одного процесса. * * ^Интерфейс sqlite3_soft_heap_limit64() устанавливает и/или запрашивает * мягкий предел объема heap memory, который может быть выделен SQLite. * ^SQLite стремится поддерживать использование memory heap ниже предела мягкой heap, * уменьшая количество страниц, хранящихся в страничном cache * по мере того, как использование memory heap приближается к пределу. * ^Предел мягкой heap равен "soft", потому что даже несмотря на то, что SQLite стремится оставаться * ниже предела, он скорее превысит предел, чем создаст * ошибку [SQLITE_NOMEM]. Другими словами, мягкий предел heap* носит лишь рекомендательный характер. * * ^Интерфейс sqlite3_hard_heap_limit64(N) устанавливает жесткую верхнюю границу * N byte на объем выделяемой memory. ^Интерфейс * sqlite3_hard_heap_limit64(N) аналогичен * sqlite3_soft_heap_limit64(N), за исключением того, что memory allocation прекращается * при достижении предела жесткой heap. * * ^return value как из sqlite3_soft_heap_limit64(), так и из * sqlite3_hard_heap_limit64() — это размер * ограничения heap перед вызовом или отрицательное значение в случае * ошибки. ^Если argument N отрицательный *, предел heap не изменяется. Следовательно, текущий * размер ограничений heap можно определить, вызвав * sqlite3_soft_heap_limit64(-1)  или sqlite3_hard_heap_limit(-1). * * ^Установка пределов heap на ноль отключает механизм ограничения heap. * * ^Предел мягкой heap не может превышать предел жесткой heap. * ^Если ограничение жесткой heap включено и если sqlite3_soft_heap_limit(N) * вызывается со значением N, превышающим предел жесткой heap, * предел мягкой heap устанавливается равным значению ограничения жесткой heap. * ^Мягкое ограничение heap включается автоматически всякий раз, когда включено * жесткое ограничение heap. ^Когда вызывается sqlite3_hard_heap_limit64(N) и * предел мягкой heap находится за пределами диапазона 1..N, тогда предел мягкой heap * устанавливается равным N. ^Вызов sqlite3_soft_heap_limit64(0) , когда * включен предел жесткой heap, делает предел мягкой heap равным * пределу жесткой heap. * * Пределы memory allocation также можно настроить с помощью * [PRAGMA soft_heap_limit] and [PRAGMA hard_heap_limit]. * * ^(Ограничения heap не применяются в текущей реализации *, если выполняется одно или несколько из следующих условий: * * <ul> * <li>  Значение ограничения установлено в ноль. * <li> Учет memory отключается с помощью комбинации * [sqlite3_config]([SQLITE_CONFIG_MEMSTATUS],...) опция времени запуска и * опция времени компиляции [SQLITE_DEFAULT_MEMSTATUS] * <li> Альтернативная реализация страничного cache определяется с помощью * [sqlite3_config]([SQLITE_CONFIG_PCACHE2],...). * <li> cache страниц распределяется из собственного пула memory, предоставленного * [sqlite3_config]([SQLITE_CONFIG_PAGECACHE],...) , а не из heap *). </ul>)^ * * Обстоятельства, при которых SQLite будет применять ограничения heap, * могут измениться в будущих выпусках SQLite.
 
-  **Форма вызова [`sqlite3_soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L20757):**
+  **Форма вызова [`sqlite3_soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30266):**
 
   ```lm2
   db\sql\sqlite3\soft_heap_limit64(input_N)
@@ -1343,9 +1343,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f5f0c1e1305103c7).
 
-- [`db\sql\uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L21125)
+- [`db\sql\uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28473)
 
-  **Форма вызова [`sqlite3_uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L21125):**
+  **Форма вызова [`sqlite3_uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28473):**
 
   ```lm2
   db\sql\sqlite3\uri_boolean(input_z input_zParam input_bDefault)
@@ -1357,9 +1357,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5900abc2d7735c9b).
 
-- [`db\sql\uri_int64`](../../docs/core_catalog/bindings/db.lm2#L21111)
+- [`db\sql\uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28487)
 
-  **Форма вызова [`sqlite3_uri_int64`](../../docs/core_catalog/bindings/db.lm2#L21111):**
+  **Форма вызова [`sqlite3_uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28487):**
 
   ```lm2
   db\sql\sqlite3\uri_int64(input_arg1 input_arg2 input_arg3)
@@ -1371,9 +1371,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_fb2baf64b4c94840).
 
-- [`db\sql\uri_key`](../../docs/core_catalog/bindings/db.lm2#L21137)
+- [`db\sql\uri_key`](../../docs/core_catalog/bindings/db.lm2#L28499)
 
-  **Форма вызова [`sqlite3_uri_key`](../../docs/core_catalog/bindings/db.lm2#L21137):**
+  **Форма вызова [`sqlite3_uri_key`](../../docs/core_catalog/bindings/db.lm2#L28499):**
 
   ```lm2
   db\sql\sqlite3\uri_key(input_z input_N)

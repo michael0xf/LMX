@@ -12,7 +12,7 @@ JIT строит машинный код во время работы прогр
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SLJIT | [Справка](../../docs/core_catalog/bindings/base_sljit.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/code.lm2#L618) | Переносимая низкоуровневая JIT-генерация через объект компилятора. |
+| SLJIT | [Справка](../../docs/core_catalog/bindings/base_sljit.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/code.lm2#L668) | Переносимая низкоуровневая JIT-генерация через объект компилятора. |
 
 ## Содержание
 
@@ -37,11 +37,11 @@ Emit-методы добавляют инструкции в текущий ко
 | `buffers` | Необязательная связная цепочка описаний буферов размещается после метки; каждый получает отдельный участок и метку адреса. |
 | `jump` | `jump` — ранее созданное описание перехода; jump_is_mov_addr проверяет, создано ли оно операцией mov_addr. |
 
-- [`code\jit\sljit_emit_aligned_label`](../../docs/core_catalog/bindings/code.lm2#L1263)
+- [`code\jit\sljit_emit_aligned_label`](../../docs/core_catalog/bindings/code.lm2#L959)
 
   Создает метку, адрес которой соответствует степени значения 2. Когда для выравнивания метки необходимо добавить дополнительное пространство, оно заполняется инструкциями SLJIT_NOP. Эти метки обычно обозначают конец блока компиляции, а за ним следуют новая function или некоторые данные, доступные read-only (например, таблица переходов). В этих типичных случаях SLJIT_NOPs никогда не выполняется.
 
-  **Форма вызова [`sljit_emit_aligned_label`](../../docs/core_catalog/bindings/code.lm2#L1263):**
+  **Форма вызова [`sljit_emit_aligned_label`](../../docs/core_catalog/bindings/code.lm2#L959):**
 
   ```lm2
   code\jit\sljit\sljit_emit_aligned_label(input_compiler input_alignment input_buffers)
@@ -53,9 +53,9 @@ Emit-методы добавляют инструкции в текущий ко
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_296c709d002e404d).
 
-- [`code\jit\sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L781)
+- [`code\jit\sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L2108)
 
-  **Форма вызова [`sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L781):**
+  **Форма вызова [`sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L2108):**
 
   ```lm2
   code\jit\sljit\sljit_jump_is_mov_addr(input_jump)
@@ -79,11 +79,11 @@ SIMD обрабатывает несколько элементов регист
 | `dst_reg`, `mem_reg`, `src_reg`, `temp_reg` | В атомарных операциях `mem_reg` содержит адрес памяти, `dst_reg` получает прочитанное значение; `src_reg` задаёт записываемое, `temp_reg` — временный регистр. |
 | `vreg`, `dst_vreg`, `src1_vreg`, `lane_index`, `src_lane_index` | Векторные регистры источника/назначения и индексы их элементов. Флаги SIMD задают размер регистра и элемента; у `lane_mov` флаг STORE выбирает передачу из векторного регистра. |
 
-- [`code\jit\sljit_emit_atomic_load`](../../docs/core_catalog/bindings/code.lm2#L1167)
+- [`code\jit\sljit_emit_atomic_load`](../../docs/core_catalog/bindings/code.lm2#L1025)
 
   Пара операций sljit_emit_atomic_load и sljit_emit_atomic_store может выполнять atomic операцию чтения-изменения-записи. Сначала необходимо загрузить unsigned значение из memory с помощью sljit_emit_atomic_load. Затем обновленное значение должно быть записано обратно в ту же ячейку memory с помощью sljit_emit_atomic_store. thread может выполнять только одну atomic операцию за раз.
 
-  **Форма вызова [`sljit_emit_atomic_load`](../../docs/core_catalog/bindings/code.lm2#L1167):**
+  **Форма вызова [`sljit_emit_atomic_load`](../../docs/core_catalog/bindings/code.lm2#L1025):**
 
   ```lm2
   code\jit\sljit\sljit_emit_atomic_load(input_compiler input_op input_dst_reg input_mem_reg)
@@ -95,11 +95,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_6aa5a5f908f7baf1).
 
-- [`code\jit\sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L1715)
+- [`code\jit\sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L1130)
 
   Операции sljit_emit_atomic_load и sljit_emit_atomic_store позволяют выполнять atomic операции чтения-изменения-записи. См. описание sljit_emit_atomic_load.
 
-  **Форма вызова [`sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L1715):**
+  **Форма вызова [`sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L1130):**
 
   ```lm2
   code\jit\sljit\sljit_emit_atomic_store(input_compiler input_op input_src_reg input_mem_reg input_temp_reg)
@@ -111,11 +111,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_22365a0f0e1ca400).
 
-- [`code\jit\sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L1667)
+- [`code\jit\sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L1342)
 
   Расширяет элементы и сохраняет их в векторном регистре. Операция расширения увеличивает размер элементов (например, с bit 16 до bit 64). Для integer значений расширение может быть подписанным или unsigned.
 
-  **Форма вызова [`sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L1667):**
+  **Форма вызова [`sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L1342):**
 
   ```lm2
   code\jit\sljit\sljit_emit_simd_extend(input_compiler input_type input_vreg input_src input_srcw)
@@ -127,11 +127,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_24434f760eb220a0).
 
-- [`code\jit\sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L986)
+- [`code\jit\sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L1225)
 
   Перемещает данные между дорожкой векторного регистра и регистром или memory. Если argument srcdst является регистром, он должен быть регистром с плавающей запятой, если указан SLJIT_SIMD_FLOAT, или регистром общего назначения в противном случае.
 
-  **Форма вызова [`sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L986):**
+  **Форма вызова [`sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L1225):**
 
   ```lm2
   code\jit\sljit\sljit_emit_simd_lane_mov(input_compiler input_type input_vreg input_lane_index input_srcdst input_srcdstw)
@@ -143,11 +143,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_f4e79027b1601892).
 
-- [`code\jit\sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L1733)
+- [`code\jit\sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L1148)
 
   Реплицирует скалярное значение из дорожки во все дорожки векторного регистра.
 
-  **Форма вызова [`sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L1733):**
+  **Форма вызова [`sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L1148):**
 
   ```lm2
   code\jit\sljit\sljit_emit_simd_lane_replicate(input_compiler input_type input_vreg input_src input_src_lane_index)
@@ -159,11 +159,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_35d416cd69e0bd0f).
 
-- [`code\jit\sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L1695)
+- [`code\jit\sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L1370)
 
   Перемещает данные между векторным регистром и memory.
 
-  **Форма вызова [`sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L1695):**
+  **Форма вызова [`sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L1370):**
 
   ```lm2
   code\jit\sljit\sljit_emit_simd_mov(input_compiler input_type input_vreg input_srcdst input_srcdstw)
@@ -175,11 +175,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_fe406532e63186fd).
 
-- [`code\jit\sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L965)
+- [`code\jit\sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L1204)
 
   Выполняйте операции SIMD с использованием векторных регистров.
 
-  **Форма вызова [`sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L965):**
+  **Форма вызова [`sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L1204):**
 
   ```lm2
   code\jit\sljit\sljit_emit_simd_op2(input_compiler input_type input_dst_vreg input_src1_vreg input_src2 input_src2w)
@@ -191,11 +191,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_44249766b2c6bf1a).
 
-- [`code\jit\sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L1677)
+- [`code\jit\sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L1352)
 
   Реплицирует скалярное значение на все дорожки векторного регистра.
 
-  **Форма вызова [`sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L1677):**
+  **Форма вызова [`sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L1352):**
 
   ```lm2
   code\jit\sljit\sljit_emit_simd_replicate(input_compiler input_type input_vreg input_src input_srcw)
@@ -207,11 +207,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_62fad6277fa678c6).
 
-- [`code\jit\sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L1648)
+- [`code\jit\sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L1323)
 
   Извлеките старший bit (обычно знаковый bit) из каждого элемента вектора.
 
-  **Форма вызова [`sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L1648):**
+  **Форма вызова [`sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L1323):**
 
   ```lm2
   code\jit\sljit\sljit_emit_simd_sign(input_compiler input_type input_vreg input_dst input_dstw)
@@ -236,11 +236,11 @@ SIMD обрабатывает несколько элементов регист
 | `shift_arg` | Число битов сдвига второго операнда в `sljit_emit_op2_shift`: складываются `src1` и `src2 << shift_arg`. |
 | `instruction`, `size` | Уже закодированная нативная инструкция и её длина в байтах для `emit_op_custom`. |
 
-- [`code\jit\sljit_emit_cmp`](../../docs/core_catalog/bindings/code.lm2#L1406)
+- [`code\jit\sljit_emit_cmp`](../../docs/core_catalog/bindings/code.lm2#L1590)
 
   Операция integer сравнения. В большинстве архитектур это реализовано как операция сравнения (sljit_emit_op2u с SLJIT_SUB), за которой следует sljit_emit_jump. Однако некоторые архитектуры (например, ARM64 или RISCV) могут дополнительно оптимизировать сгенерированный код. При необходимости рекомендуется использовать эту форму сравнения. type должен быть между SLJIT_EQUAL и SLJIT_SIG_LESS_EQUAL. type можно комбинировать (или редактировать) с SLJIT_32 или SLJIT_REWRITABLE_JUMP.
 
-  **Форма вызова [`sljit_emit_cmp`](../../docs/core_catalog/bindings/code.lm2#L1406):**
+  **Форма вызова [`sljit_emit_cmp`](../../docs/core_catalog/bindings/code.lm2#L1590):**
 
   ```lm2
   code\jit\sljit\sljit_emit_cmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
@@ -252,11 +252,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_bf11b4c3cd5e9b56).
 
-- [`code\jit\sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L1618)
+- [`code\jit\sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L1293)
 
   sljit_emit_mem выдает инструкции для различных операций с memory:
 
-  **Форма вызова [`sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L1618):**
+  **Форма вызова [`sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L1293):**
 
   ```lm2
   code\jit\sljit\sljit_emit_mem(input_compiler input_type input_reg input_mem input_memw)
@@ -268,11 +268,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_ddc85f4a8ee2b31e).
 
-- [`code\jit\sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L1630)
+- [`code\jit\sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L1305)
 
   Выполните одну загрузку или сохранение memory с помощью инструкции обновления. Если запрошенная форма инструкции не поддерживается CPU, она возвращает SLJIT_ERR_UNSUPPORTED вместо эмуляции инструкции. Это позволяет специализировать жесткие циклы на основе поддерживаемых форм инструкций (см. flag SLJIT_MEM_SUPP). Формы абсолютного адреса (SLJIT_MEM0) никогда не поддерживаются, а базовый (первый) регистр, указанный argument mem, не должен быть SLJIT_SP, а также должен отличаться от регистра, указанного argument reg.
 
-  **Форма вызова [`sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L1630):**
+  **Форма вызова [`sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L1305):**
 
   ```lm2
   code\jit\sljit\sljit_emit_mem_update(input_compiler input_type input_reg input_mem input_memw)
@@ -284,11 +284,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e53b20a91e5cd4b5).
 
-- [`code\jit\sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L916)
+- [`code\jit\sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L880)
 
   flag: - (может уничтожить flag) Пропускать stack frame перед возвратом, если включена технология Intel Control-flow Enforcement (CET). Для других архитектур инструкции не выдаются.
 
-  **Форма вызова [`sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L916):**
+  **Форма вызова [`sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L880):**
 
   ```lm2
   code\jit\sljit\sljit_emit_op0(input_compiler input_op)
@@ -300,11 +300,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_3d0c4359f8810532).
 
-- [`code\jit\sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L1363)
+- [`code\jit\sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L1547)
 
   Следующие унарные операции поддерживаются с помощью sljit_emit_op2: - двоичное not: SLJIT_XOR с немедленным -1 в качестве src1 или src2 - отрицание: SLJIT_SUB с немедленным 0 в качестве src1 Примечание: эти операции оптимизируются compiler, если цель CPU имеет для них специальные формы инструкций.
 
-  **Форма вызова [`sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L1363):**
+  **Форма вызова [`sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L1547):**
 
   ```lm2
   code\jit\sljit\sljit_emit_op1(input_compiler input_op input_dst input_dstw input_src input_srcw)
@@ -316,11 +316,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e9f435b919df9c97).
 
-- [`code\jit\sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L1550)
+- [`code\jit\sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L1670)
 
   flag: - (может уничтожить flag) Пусть bit_length будет длиной операции поворота: 32 или 64. Второй операнд всегда маскируется (bit_length - 1).
 
-  **Форма вызова [`sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L1550):**
+  **Форма вызова [`sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L1670):**
 
   ```lm2
   code\jit\sljit\sljit_emit_op2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
@@ -332,11 +332,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_cee8276803d6605e).
 
-- [`code\jit\sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L1245)
+- [`code\jit\sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L1631)
 
   Выполняет операцию сложения, при которой второй argument сдвигается на значение.
 
-  **Форма вызова [`sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L1245):**
+  **Форма вызова [`sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L1631):**
 
   ```lm2
   code\jit\sljit\sljit_emit_op2_shift(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w input_shift_arg)
@@ -348,11 +348,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_cd75c21c3dc411b2).
 
-- [`code\jit\sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L1512)
+- [`code\jit\sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L1697)
 
   Выполните integer арифметическую операцию, затем ее результат сравнивается с нулем. В большинстве архитектур он реализуется как sljit_emit_op2, за которым следует sljit_emit_jump. Однако некоторые архитектуры (например: RISCV) могут дополнительно оптимизировать сгенерированный код. Рекомендуется использовать эту форму операции, когда это необходимо (например, для циклов со счетчиками).
 
-  **Форма вызова [`sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L1512):**
+  **Форма вызова [`sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L1697):**
 
   ```lm2
   code\jit\sljit\sljit_emit_op2cmpz(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
@@ -364,11 +364,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_6544ad6fbf9e7e21).
 
-- [`code\jit\sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L1070)
+- [`code\jit\sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L1086)
 
   Аналогично sljit_emit_fop2, за исключением того, что местом назначения всегда является регистр.
 
-  **Форма вызова [`sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L1070):**
+  **Форма вызова [`sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L1086):**
 
   ```lm2
   code\jit\sljit\sljit_emit_op2r(input_compiler input_op input_dst_reg input_src1 input_src1w input_src2 input_src2w)
@@ -380,11 +380,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e65778ab4885b559).
 
-- [`code\jit\sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L1383)
+- [`code\jit\sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L1567)
 
   function sljit_emit_op2u аналогична sljit_emit_op2, за исключением того, что результат отбрасывается.
 
-  **Форма вызова [`sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L1383):**
+  **Форма вызова [`sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L1567):**
 
   ```lm2
   code\jit\sljit\sljit_emit_op2u(input_compiler input_op input_src1 input_src1w input_src2 input_src2w)
@@ -396,11 +396,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_7c9af844d1b221d1).
 
-- [`code\jit\sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L1104)
+- [`code\jit\sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L1449)
 
   Сохраните значение метки (см.: sljit_set_label / sljit_set_target) Flags: - (не изменяет flag)
 
-  **Форма вызова [`sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L1104):**
+  **Форма вызова [`sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L1449):**
 
   ```lm2
   code\jit\sljit\sljit_emit_op_addr(input_compiler input_op input_dst input_dstw)
@@ -412,11 +412,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b5375daf8329889f).
 
-- [`code\jit\sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L1818)
+- [`code\jit\sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L853)
 
   Любая инструкция может быть вставлена в stream команд с помощью sljit_emit_op_custom. Он имеет ту же цель, что и встроенная сборка. parameter size должен соответствовать размеру инструкции целевой архитектуры:
 
-  **Форма вызова [`sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L1818):**
+  **Форма вызова [`sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L853):**
 
   ```lm2
   code\jit\sljit\sljit_emit_op_custom(input_compiler input_instruction input_size)
@@ -428,11 +428,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_bada82f2c1c0695b).
 
-- [`code\jit\sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L1088)
+- [`code\jit\sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L1433)
 
   Копирует обратный адрес в dst. Адрес возврата — это адрес, по которому выполнение продолжается после возврата вызванной function (см.: sljit_emit_return / sljit_emit_return_void). Flags: — (не изменяет flag)
 
-  **Форма вызова [`sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L1088):**
+  **Форма вызова [`sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L1433):**
 
   ```lm2
   code\jit\sljit\sljit_emit_op_dst(input_compiler input_op input_dst input_dstw)
@@ -444,11 +444,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_505ea03dc1f47d16).
 
-- [`code\jit\sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L1329)
+- [`code\jit\sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L1513)
 
   Выполните операцию, используя условные flag в качестве второго argument. type всегда должен находиться в диапазоне от SLJIT_EQUAL до SLJIT_ORDERED_LESS_EQUAL. Значение, представленное type, равно 1, если условие, представленное type, выполнено, и 0 в противном случае.
 
-  **Форма вызова [`sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L1329):**
+  **Форма вызова [`sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L1513):**
 
   ```lm2
   code\jit\sljit\sljit_emit_op_flags(input_compiler input_op input_dst input_dstw input_type)
@@ -460,11 +460,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_74952049f64c7b61).
 
-- [`code\jit\sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L1122)
+- [`code\jit\sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L1467)
 
   Предварительная выборка значения, которое используется только один раз (и может быть впоследствии удалено). Примечание: то же, что и SLJIT_PREFETCH_L1, если целевой CPU не поддерживает эту форму инструкции. Примечание: эта инструкция никогда не дает сбоя, даже если адрес memory недействителен. flag: - (не изменяет flag)
 
-  **Форма вызова [`sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L1122):**
+  **Форма вызова [`sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L1467):**
 
   ```lm2
   code\jit\sljit\sljit_emit_op_src(input_compiler input_op input_src input_srcw)
@@ -476,11 +476,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b018c06c5401ee25).
 
-- [`code\jit\sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L1308)
+- [`code\jit\sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L1415)
 
   Выдайте команду условного выбора, которая перемещает src1 в dst_reg, если установлен условный flag, или src2_reg в dst_reg в противном случае. Условный flag должен быть установлен перед выполнением инструкции выбора, если не указан SLJIT_COMPARE_SELECT.
 
-  **Форма вызова [`sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L1308):**
+  **Форма вызова [`sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L1415):**
 
   ```lm2
   code\jit\sljit\sljit_emit_select(input_compiler input_type input_dst_reg input_src1 input_src1w input_src2_reg)
@@ -492,11 +492,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_710286f6686cd228).
 
-- [`code\jit\sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L1757)
+- [`code\jit\sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L1110)
 
   Операнд src3 содержит ненулевое значение. Улучшает сгенерированный код на определенных архитектурах, что обеспечивает небольшое повышение производительности.
 
-  **Форма вызова [`sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L1757):**
+  **Форма вызова [`sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L1110):**
 
   ```lm2
   code\jit\sljit\sljit_emit_shift_into(input_compiler input_op input_dst_reg input_src1_reg input_src2_reg input_src3 input_src3w)
@@ -519,11 +519,11 @@ SIMD обрабатывает несколько элементов регист
 | `src`, `srcw`, `src1`, `src1w`, `src2`, `src2w`, `dst`, `dstw`, `mem`, `memw` | Пары `src/srcw`, `dst/dstw` и аналогичные задают регистр, адрес памяти либо непосредственное значение. Дополнительное слово хранит значение или смещение; назначение выбирается среди допустимых для инструкции регистров и адресов. |
 | `freg`, `dst_freg`, `src2_freg`, `reg` | Вещественные регистры и целочисленный регистр для копирования представления; `dst_freg` получает результат. В загрузке/записи направление выбирается флагами операции. |
 
-- [`code\jit\sljit_emit_fcmp`](../../docs/core_catalog/bindings/code.lm2#L1420)
+- [`code\jit\sljit_emit_fcmp`](../../docs/core_catalog/bindings/code.lm2#L1604)
 
   Операция сравнения с плавающей запятой. В большинстве архитектур это реализовано как операция SLJIT_CMP_F32/64  (установка соответствующих flag), за которой следует sljit_emit_jump. Однако некоторые архитектуры (например: MIPS) могут дополнительно оптимизировать сгенерированный код. При необходимости рекомендуется использовать эту форму сравнения. type должен быть между SLJIT_F_EQUAL и SLJIT_ORDERED_LESS_EQUAL. type можно комбинировать (или редактировать) с SLJIT_32 или SLJIT_REWRITABLE_JUMP.
 
-  **Форма вызова [`sljit_emit_fcmp`](../../docs/core_catalog/bindings/code.lm2#L1420):**
+  **Форма вызова [`sljit_emit_fcmp`](../../docs/core_catalog/bindings/code.lm2#L1604):**
 
   ```lm2
   code\jit\sljit\sljit_emit_fcmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
@@ -535,11 +535,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e0c4f88879c156c9).
 
-- [`code\jit\sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L1183)
+- [`code\jit\sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L1041)
 
   Специальное копирование данных, включающее регистры с плавающей запятой.
 
-  **Форма вызова [`sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L1183):**
+  **Форма вызова [`sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L1041):**
 
   ```lm2
   code\jit\sljit\sljit_emit_fcopy(input_compiler input_op input_freg input_reg)
@@ -551,11 +551,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_57c4dfc0095f6ae5).
 
-- [`code\jit\sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L1590)
+- [`code\jit\sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L1265)
 
   То же, что sljit_emit_mem, за исключением следующего:
 
-  **Форма вызова [`sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L1590):**
+  **Форма вызова [`sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L1265):**
 
   ```lm2
   code\jit\sljit\sljit_emit_fmem(input_compiler input_type input_freg input_mem input_memw)
@@ -567,11 +567,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_12710799cc4f94d4).
 
-- [`code\jit\sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L1600)
+- [`code\jit\sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L1275)
 
   То же, что sljit_emit_mem_update, за исключением следующего:
 
-  **Форма вызова [`sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L1600):**
+  **Форма вызова [`sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L1275):**
 
   ```lm2
   code\jit\sljit\sljit_emit_fmem_update(input_compiler input_type input_freg input_mem input_memw)
@@ -583,11 +583,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_58369f4d532d513e).
 
-- [`code\jit\sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L1350)
+- [`code\jit\sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L1534)
 
   flag: - (может уничтожить flag)
 
-  **Форма вызова [`sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L1350):**
+  **Форма вызова [`sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L1534):**
 
   ```lm2
   code\jit\sljit\sljit_emit_fop1(input_compiler input_op input_dst input_dstw input_src input_srcw)
@@ -599,11 +599,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_83b455229edfb9da).
 
-- [`code\jit\sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L1536)
+- [`code\jit\sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L1656)
 
   flag: - (может уничтожить flag)
 
-  **Форма вызова [`sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L1536):**
+  **Форма вызова [`sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L1656):**
 
   ```lm2
   code\jit\sljit\sljit_emit_fop2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
@@ -615,11 +615,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b340ec0317bbb8ec).
 
-- [`code\jit\sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L1048)
+- [`code\jit\sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L1064)
 
   Аналогично sljit_emit_fop2, за исключением того, что местом назначения всегда является регистр.
 
-  **Форма вызова [`sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L1048):**
+  **Форма вызова [`sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L1064):**
 
   ```lm2
   code\jit\sljit\sljit_emit_fop2r(input_compiler input_op input_dst_freg input_src1 input_src1w input_src2 input_src2w)
@@ -631,11 +631,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b9f62ba062960d38).
 
-- [`code\jit\sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L1286)
+- [`code\jit\sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L1393)
 
   Выдайте команду условного выбора с плавающей запятой, которая перемещает src1 в dst_reg, если установлен условный flag, или src2_reg в dst_reg в противном случае. Условный flag должен быть установлен перед выполнением инструкции выбора.
 
-  **Форма вызова [`sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L1286):**
+  **Форма вызова [`sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L1393):**
 
   ```lm2
   code\jit\sljit\sljit_emit_fselect(input_compiler input_type input_dst_freg input_src1 input_src1w input_src2_freg)
@@ -663,9 +663,9 @@ SIMD обрабатывает несколько элементов регист
 | `addr`, `new_target`, `executable_offset` | Адрес изменяемого перехода, новый адрес цели и смещение исполняемого отображения относительно доступного для записи. |
 | `arg_types` | Сигнатура вызова: тип результата и типы аргументов, закодированные через `SLJIT_ARGS*`. |
 
-- [`code\jit\sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L676)
+- [`code\jit\sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L2009)
 
-  **Форма вызова [`sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L676):**
+  **Форма вызова [`sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L2009):**
 
   ```lm2
   code\jit\sljit\sljit_get_first_jump(input_compiler)
@@ -677,11 +677,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_5a839b5f4ebd55b6).
 
-- [`code\jit\sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L688)
+- [`code\jit\sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L2021)
 
   function перечисления меток/переходов/констант. Элементы в каждой группе нумеруются в порядке создания. Сериализация/десериализация сохраняет этот порядок для каждой группы. Например, пятая метка после десериализации относится к тому же местоположению машинного кода, что и пятая метка до сериализации.
 
-  **Форма вызова [`sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L688):**
+  **Форма вызова [`sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L2021):**
 
   ```lm2
   code\jit\sljit\sljit_get_first_label(input_compiler)
@@ -693,11 +693,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_d095412b00b097f6).
 
-- [`code\jit\sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L811)
+- [`code\jit\sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L2129)
 
   Возвращает address инструкций перехода и константы после вызова sljit_generate_code и до освобождения compiler с помощью sljit_free_compiler. Рекомендуется сохранить эти address в другом месте до вызова sljit_free_compiler.
 
-  **Форма вызова [`sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L811):**
+  **Форма вызова [`sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L2129):**
 
   ```lm2
   code\jit\sljit\sljit_get_jump_addr(input_jump)
@@ -709,9 +709,9 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_aee8914cb283a0d3).
 
-- [`code\jit\sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L847)
+- [`code\jit\sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L2165)
 
-  **Форма вызова [`sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L847):**
+  **Форма вызова [`sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L2165):**
 
   ```lm2
   code\jit\sljit\sljit_get_label_abs_addr(input_label)
@@ -723,11 +723,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_0f1a0192338594a0).
 
-- [`code\jit\sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L854)
+- [`code\jit\sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L2172)
 
   Возвращает address метки после вызова sljit_generate_code и до освобождения compiler с помощью sljit_free_compiler. Рекомендуется сохранить эти address в другом месте до вызова sljit_free_compiler.
 
-  **Форма вызова [`sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L854):**
+  **Форма вызова [`sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L2172):**
 
   ```lm2
   code\jit\sljit\sljit_get_label_addr(input_label)
@@ -739,11 +739,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_1d168eeab7ab7dd9).
 
-- [`code\jit\sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L829)
+- [`code\jit\sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L2156)
 
   Каждой метке присваивается номер, начинающийся с 0, который представляет index ее создания. Первая метка, созданная compiler, имеет index 0, вторая — index 1, третья — index 2 и так далее. Возвращаемое значение не указано после вызова sljit_generate_code().
 
-  **Форма вызова [`sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L829):**
+  **Форма вызова [`sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L2156):**
 
   ```lm2
   code\jit\sljit\sljit_get_label_index(input_label)
@@ -755,9 +755,9 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_3e1db3cf0361fb88).
 
-- [`code\jit\sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L790)
+- [`code\jit\sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L2086)
 
-  **Форма вызова [`sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L790):**
+  **Форма вызова [`sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L2086):**
 
   ```lm2
   code\jit\sljit\sljit_get_next_jump(input_jump)
@@ -769,9 +769,9 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_2f7cc0cfca1c0862).
 
-- [`code\jit\sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L838)
+- [`code\jit\sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L2144)
 
-  **Форма вызова [`sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L838):**
+  **Форма вызова [`sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L2144):**
 
   ```lm2
   code\jit\sljit\sljit_get_next_label(input_label)
@@ -783,9 +783,9 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_0f5e97140ac38178).
 
-- [`code\jit\sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L799)
+- [`code\jit\sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L2117)
 
-  **Форма вызова [`sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L799):**
+  **Форма вызова [`sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L2117):**
 
   ```lm2
   code\jit\sljit\sljit_jump_get_label(input_jump)
@@ -797,9 +797,9 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_20f5537baa7c3a08).
 
-- [`code\jit\sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L816)
+- [`code\jit\sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L2134)
 
-  **Форма вызова [`sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L816):**
+  **Форма вызова [`sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L2134):**
 
   ```lm2
   code\jit\sljit\sljit_jump_get_target(input_jump)
@@ -811,11 +811,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b4def31a1a0d27b6).
 
-- [`code\jit\sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L771)
+- [`code\jit\sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L2098)
 
   function sljit_jump_has_label() и sljit_jump_has_target() возвращают ненулевое значение, если для перехода установлена метка или цель соответственно. Оба могут вернуться с нулевым значением. Две другие function возвращают значение, присвоенное переходу.
 
-  **Форма вызова [`sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L771):**
+  **Форма вызова [`sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L2098):**
 
   ```lm2
   code\jit\sljit\sljit_jump_has_label(input_jump)
@@ -827,9 +827,9 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_2fd3eb74e4e623bc).
 
-- [`code\jit\sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L776)
+- [`code\jit\sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L2103)
 
-  **Форма вызова [`sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L776):**
+  **Форма вызова [`sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L2103):**
 
   ```lm2
   code\jit\sljit\sljit_jump_has_target(input_jump)
@@ -841,11 +841,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_32cc30e5e6f91921).
 
-- [`code\jit\sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L1920)
+- [`code\jit\sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L1859)
 
   Для выполнения динамических модификаций кода требуются только адрес и исполняемое offset. См. function sljit_get_executable_offset.
 
-  **Форма вызова [`sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L1920):**
+  **Форма вызова [`sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L1859):**
 
   ```lm2
   code\jit\sljit\sljit_set_jump_addr(input_addr input_new_target input_executable_offset)
@@ -857,11 +857,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_47e5e6375a190554).
 
-- [`code\jit\sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L1844)
+- [`code\jit\sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L1767)
 
   Установите пункт назначения перехода на эту метку.
 
-  **Форма вызова [`sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L1844):**
+  **Форма вызова [`sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L1767):**
 
   ```lm2
   code\jit\sljit\sljit_set_label(input_jump input_label)
@@ -873,11 +873,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_4c91f95f854e2630).
 
-- [`code\jit\sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L1466)
+- [`code\jit\sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L1005)
 
   Вызов function, совместимой с compiler C (ABI). type должен быть SLJIT_CALL или SLJIT_CALL_REG_ARG. type можно комбинировать (или редактировать) с SLJIT_REWRITABLE_JUMP и/или SLJIT_CALL_RETURN arg_types , можно указать с помощью макроса SLJIT_ARGSx (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) .
 
-  **Форма вызова [`sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L1466):**
+  **Форма вызова [`sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L1005):**
 
   ```lm2
   code\jit\sljit\sljit_emit_call(input_compiler input_type input_arg_types)
@@ -889,11 +889,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_6b9ddf9c8f47f674).
 
-- [`code\jit\sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L1572)
+- [`code\jit\sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L1247)
 
   Вызов function, совместимой с compiler C (ABI). Прямая форма: установите src в SLJIT_IMM() и srcw в адрес Косвенная форма: любой другой допустимый type режима адресации должен быть SLJIT_CALL или SLJIT_CALL_REG_ARG. type можно комбинировать (или редактировать) с SLJIT_CALL_RETURN arg_types может быть указан с помощью макроса SLJIT_ARGSx (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) .
 
-  **Форма вызова [`sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L1572):**
+  **Форма вызова [`sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L1247):**
 
   ```lm2
   code\jit\sljit\sljit_emit_icall(input_compiler input_type input_arg_types input_src input_srcw)
@@ -905,11 +905,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_49bae83f20a9a67e).
 
-- [`code\jit\sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L1147)
+- [`code\jit\sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L1492)
 
   Выполните непрямой прыжок или быстрый вызов. Прямая форма: установите для src значение SLJIT_IMM() и для srcw адрес. Косвенная форма: любой другой допустимый type режима адресации должен находиться между SLJIT_JUMP и SLJIT_FAST_CALL.
 
-  **Форма вызова [`sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L1147):**
+  **Форма вызова [`sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L1492):**
 
   ```lm2
   code\jit\sljit\sljit_emit_ijump(input_compiler input_type input_src input_srcw)
@@ -921,11 +921,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_749a507ea3af7d07).
 
-- [`code\jit\sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L944)
+- [`code\jit\sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L908)
 
   Выдать команду перехода. Пункт назначения не задан, только type прыжка. type должен быть между SLJIT_JUMP и SLJIT_FAST_CALL. type можно комбинировать (или редактировать) с SLJIT_REWRITABLE_JUMP.
 
-  **Форма вызова [`sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L944):**
+  **Форма вызова [`sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L908):**
 
   ```lm2
   code\jit\sljit\sljit_emit_jump(input_compiler input_type)
@@ -937,11 +937,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_13cfe4257a58a99d).
 
-- [`code\jit\sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L640)
+- [`code\jit\sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L1991)
 
   Создает метку, которая может быть целью инструкций перехода / mov_addr.
 
-  **Форма вызова [`sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L640):**
+  **Форма вызова [`sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L1991):**
 
   ```lm2
   code\jit\sljit\sljit_emit_label(input_compiler)
@@ -953,9 +953,9 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_d88ccb833f6ff19b).
 
-- [`code\jit\sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1130)
+- [`code\jit\sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1475)
 
-  **Форма вызова [`sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1130):**
+  **Форма вызова [`sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1475):**
 
   ```lm2
   code\jit\sljit\sljit_emit_return(input_compiler input_op input_src input_srcw)
@@ -967,11 +967,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_27c67c56ff6514d4).
 
-- [`code\jit\sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L1484)
+- [`code\jit\sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L1735)
 
   Восстанавливает сохраненные регистры и освобождает область stack, затем выполнение продолжается с адреса, указанного исходным операндом. Эта операция аналогична sljit_emit_return, но игнорирует обратный адрес. Код, в котором продолжается выполнение, должен использовать тот же context, что и вызывающая function (см. sljit_set_context). Значение слова (pointer) можно передать в регистр SLJIT_RETURN_REG. Эту function можно использовать для перехода к обработчикам исключений.
 
-  **Форма вызова [`sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L1484):**
+  **Форма вызова [`sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L1735):**
 
   ```lm2
   code\jit\sljit\sljit_emit_return_to(input_compiler input_src input_srcw)
@@ -983,11 +983,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_37a2c9f6df6f1bf7).
 
-- [`code\jit\sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L630)
+- [`code\jit\sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L1948)
 
   Вернитесь к вызывающей function. function sljit_emit_return_void не возвращает никакого значения. function sljit_emit_return возвращает одно значение, загруженное из исходного операнда. Операция загрузки может быть между SLJIT_MOV и SLJIT_MOV_P (см. sljit_emit_op1) и SLJIT_MOV_F32/SLJIT_MOV_F64 ( (см. sljit_emit_fop1) в зависимости от return value, указанного sljit_emit_enter/sljit_set_context..
 
-  **Форма вызова [`sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L630):**
+  **Форма вызова [`sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L1948):**
 
   ```lm2
   code\jit\sljit\sljit_emit_return_void(input_compiler)
@@ -1014,11 +1014,11 @@ SIMD обрабатывает несколько элементов регист
 | `stack`, `start_size`, `max_size`, `new_start`, `extra_allocation`, `allocator_data` | Стек SLJIT, начальный/предельный размеры и резерв в байтах, новая начальная граница при resize; `allocator_data` передаётся выделителю. |
 | `func_ptr`, `context`, `func` | `set_function_context` заполняет `context` по адресу `addr` и функции `func`; `func_ptr`, если передан, получает адрес этого описания. |
 
-- [`code\jit\sljit_allocate_stack`](../../docs/core_catalog/bindings/code.lm2#L1964)
+- [`code\jit\sljit_allocate_stack`](../../docs/core_catalog/bindings/code.lm2#L1843)
 
   Выделяет новый stack. Возвращает NULL в случае неудачи. Примечание: см. sljit_create_compiler для объяснения allocator_data.
 
-  **Форма вызова [`sljit_allocate_stack`](../../docs/core_catalog/bindings/code.lm2#L1964):**
+  **Форма вызова [`sljit_allocate_stack`](../../docs/core_catalog/bindings/code.lm2#L1843):**
 
   ```lm2
   code\jit\sljit\sljit_allocate_stack(input_start_size input_max_size input_allocator_data)
@@ -1030,9 +1030,9 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_c0d0ccc561e36951).
 
-- [`code\jit\sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1869)
+- [`code\jit\sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1792)
 
-  **Форма вызова [`sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1869):**
+  **Форма вызова [`sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1792):**
 
   ```lm2
   code\jit\sljit\sljit_free_stack(input_stack input_allocator_data)
@@ -1044,9 +1044,9 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_4f0fb179182bcbb8).
 
-- [`code\jit\sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L758)
+- [`code\jit\sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L2076)
 
-  **Форма вызова [`sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L758):**
+  **Форма вызова [`sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L2076):**
 
   ```lm2
   code\jit\sljit\sljit_get_const_addr(input_const_)
@@ -1058,9 +1058,9 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_15d73ba7aaf58862).
 
-- [`code\jit\sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L667)
+- [`code\jit\sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L2000)
 
-  **Форма вызова [`sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L667):**
+  **Форма вызова [`sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L2000):**
 
   ```lm2
   code\jit\sljit\sljit_get_first_const(input_compiler)
@@ -1072,11 +1072,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_46300508dc8ab139).
 
-- [`code\jit\sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L1025)
+- [`code\jit\sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L1754)
 
   Копирует базовый адрес SLJIT_SP + offset в dst. offset может представлять начальный адрес значения в локальных данных (stack). offset не ограничено пределами локальных данных и может иметь любое значение. Например, если в stack хранится array byte со offset 0x40, а R0 содержит offset элемента array плюс 0x120, этот элемент можно изменить двумя инструкциями SLJIT:
 
-  **Форма вызова [`sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L1025):**
+  **Форма вызова [`sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L1754):**
 
   ```lm2
   code\jit\sljit\sljit_get_local_base(input_compiler input_dst input_dstw input_offset)
@@ -1088,9 +1088,9 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_a59a49327611f990).
 
-- [`code\jit\sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L749)
+- [`code\jit\sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L2067)
 
-  **Форма вызова [`sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L749):**
+  **Форма вызова [`sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L2067):**
 
   ```lm2
   code\jit\sljit\sljit_get_next_const(input_const_)
@@ -1102,11 +1102,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_15e35a565499d4c7).
 
-- [`code\jit\sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L877)
+- [`code\jit\sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L2225)
 
   Следующая function является вспомогательной для sljit_emit_op_custom. Он возвращает реальный index регистра машины ( >=0 ) всех регистров.
 
-  **Форма вызова [`sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L877):**
+  **Форма вызова [`sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L2225):**
 
   ```lm2
   code\jit\sljit\sljit_get_register_index(input_type input_reg)
@@ -1118,11 +1118,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_c1043f8d4f46cc27).
 
-- [`code\jit\sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L1904)
+- [`code\jit\sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L1827)
 
   Для кода операции должно быть установлено то же значение, которое было передано в sljit_emit_const.
 
-  **Форма вызова [`sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L1904):**
+  **Форма вызова [`sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L1827):**
 
   ```lm2
   code\jit\sljit\sljit_set_const(input_addr input_op input_new_constant input_executable_offset)
@@ -1134,11 +1134,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_2cd05aab0b797262).
 
-- [`code\jit\sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L1218)
+- [`code\jit\sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L1183)
 
   compiler SLJIT имеет текущий context (который содержит размер локального стекового пространства, количество используемых регистров и т. д.), который инициализируется sljit_emit_enter. Некоторым function (например, sljit_emit_return) требуется этот context, чтобы иметь возможность генерировать соответствующий код. Однако некоторые фрагменты кода (скомпилированные отдельно) могут не иметь нормальной точки входа, поэтому их context неизвестен compiler.
 
-  **Форма вызова [`sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L1218):**
+  **Форма вызова [`sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L1183):**
 
   ```lm2
   code\jit\sljit\sljit_set_context(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
@@ -1150,11 +1150,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_0e16c90d30ed64b3).
 
-- [`code\jit\sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L2000)
+- [`code\jit\sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L794)
 
   Заполните argument context, используя адрес и function. Если func_ptr равен NULL, он не будет установлен в адрес context. Если addr равен NULL, адрес function также берется из pointer function.
 
-  **Форма вызова [`sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L2000):**
+  **Форма вызова [`sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L794):**
 
   ```lm2
   code\jit\sljit\sljit_set_function_context(input_func_ptr input_context input_addr input_func)
@@ -1166,11 +1166,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_97843b57a7cf1127).
 
-- [`code\jit\sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L1857)
+- [`code\jit\sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L1780)
 
   Установите адрес назначения перехода на эту метку.
 
-  **Форма вызова [`sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L1857):**
+  **Форма вызова [`sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L1780):**
 
   ```lm2
   code\jit\sljit\sljit_set_target(input_jump input_target)
@@ -1182,11 +1182,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_d811d6781fc64e0e).
 
-- [`code\jit\sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L1887)
+- [`code\jit\sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L1810)
 
   Может использоваться для увеличения (расширения) или уменьшения (сжатия) области стековой memory. Новое начальное местоположение внутри области memory stack передается в argument new_start. Если операция прошла успешно, возвращаемое значение содержит начальное местоположение. Это значение также устанавливается в стартовом field object stack. В случае ошибки object stack не изменяется, и возвращается значение NULL. function всегда завершается с ошибкой, если new_start меньше min_start или больше конечных field object stack.
 
-  **Форма вызова [`sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L1887):**
+  **Форма вызова [`sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L1810):**
 
   ```lm2
   code\jit\sljit\sljit_stack_resize(input_stack input_new_start input_extra_allocation)
@@ -1198,11 +1198,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_118ab28167165076).
 
-- [`code\jit\sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L1006)
+- [`code\jit\sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L1717)
 
   Сохраните значение, которое можно изменить во время выполнения. Константой можно управлять с помощью sljit_get_const_addr и sljit_set_const.
 
-  **Форма вызова [`sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L1006):**
+  **Форма вызова [`sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L1717):**
 
   ```lm2
   code\jit\sljit\sljit_emit_const(input_compiler input_op input_dst input_dstw input_init_value)
@@ -1214,11 +1214,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_f8269fd3ab88345d).
 
-- [`code\jit\sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L1204)
+- [`code\jit\sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L1169)
 
   local_size должен быть >= 0 и <= SLJIT_MAX_LOCAL_SIZE.
 
-  **Форма вызова [`sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L1204):**
+  **Форма вызова [`sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L1169):**
 
   ```lm2
   code\jit\sljit\sljit_emit_enter(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
@@ -1230,11 +1230,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b9e11618c06dbbf5).
 
-- [`code\jit\sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L1435)
+- [`code\jit\sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L974)
 
   Устанавливает в регистр с плавающей запятой немедленное значение.
 
-  **Форма вызова [`sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L1435):**
+  **Форма вызова [`sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L974):**
 
   ```lm2
   code\jit\sljit\sljit_emit_fset32(input_compiler input_freg input_value)
@@ -1246,9 +1246,9 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_a9ad0efac3ae5827).
 
-- [`code\jit\sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L1449)
+- [`code\jit\sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L988)
 
-  **Форма вызова [`sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L1449):**
+  **Форма вызова [`sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L988):**
 
   ```lm2
   code\jit\sljit\sljit_emit_fset64(input_compiler input_freg input_value)
@@ -1273,11 +1273,11 @@ SIMD обрабатывает несколько элементов регист
 | `code`, `exec_allocator_data` | `generate_code` возвращает исполняемый код; `options` выбирает SLJIT_GENERATE_CODE_*. `exec_allocator_data` относится к allocator исполняемой памяти и передаётся также в free_code. |
 | `verbose` | Поток FILE для диагностического вывода; NULL отключает вывод. |
 
-- [`code\jit\sljit_alloc_memory`](../../docs/core_catalog/bindings/code.lm2#L931)
+- [`code\jit\sljit_alloc_memory`](../../docs/core_catalog/bindings/code.lm2#L895)
 
   Выделите небольшой объем memory. Размер должен быть <= 64 byte для битовой архитектуры 32 и <= 128 byte для битовой архитектуры 64. Область memory принадлежит compiler и освобождается sljit_free_compiler. Возвращаемый pointer выравнивается по sizeof(sljit_sw). Отлично подходит для выделения небольших блоков во время компиляции и не нужно беспокоиться об их освобождении. Размера достаточно, чтобы вместить не более pointer 16. Если размер находится за пределами диапазона, function вернет значение NULL. Однако это return value не указывает на то, что memory больше нет (не устанавливает текущий error code compiler в состояние нехватки memory).
 
-  **Форма вызова [`sljit_alloc_memory`](../../docs/core_catalog/bindings/code.lm2#L931):**
+  **Форма вызова [`sljit_alloc_memory`](../../docs/core_catalog/bindings/code.lm2#L895):**
 
   ```lm2
   code\jit\sljit\sljit_alloc_memory(input_compiler input_size)
@@ -1289,11 +1289,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e89b0a52ecf8cbb8).
 
-- [`code\jit\sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L734)
+- [`code\jit\sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L1976)
 
   Возвращает данные allocator, переданные в sljit_create_compiler.
 
-  **Форма вызова [`sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L734):**
+  **Форма вызова [`sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L1976):**
 
   ```lm2
   code\jit\sljit\sljit_compiler_get_allocator_data(input_compiler)
@@ -1305,9 +1305,9 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_fe7cf6c412eca20e).
 
-- [`code\jit\sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L739)
+- [`code\jit\sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L1981)
 
-  **Форма вызова [`sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L739):**
+  **Форма вызова [`sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L1981):**
 
   ```lm2
   code\jit\sljit\sljit_compiler_get_user_data(input_compiler)
@@ -1319,11 +1319,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b1e07e9c1248f388).
 
-- [`code\jit\sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L1802)
+- [`code\jit\sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L824)
 
   Устанавливает/получает пользовательские данные для compiler.
 
-  **Форма вызова [`sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L1802):**
+  **Форма вызова [`sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L824):**
 
   ```lm2
   code\jit\sljit\sljit_compiler_set_user_data(input_compiler input_user_data)
@@ -1335,11 +1335,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_48c07dc146d75ffa).
 
-- [`code\jit\sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L1831)
+- [`code\jit\sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L837)
 
   Передача NULL отключает подробную информацию.
 
-  **Форма вызова [`sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L1831):**
+  **Форма вызова [`sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L837):**
 
   ```lm2
   code\jit\sljit\sljit_compiler_verbose(input_compiler input_verbose)
@@ -1351,11 +1351,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_06b5b0ec035a99da).
 
-- [`code\jit\sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L2035)
+- [`code\jit\sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L1922)
 
   Создает compiler SLJIT. allocator_data требуется некоторым специальным менеджерам memory. Этот pointer передается макросам SLJIT_MALLOC и SLJIT_FREE. Большинство allocator (в том числе и по умолчанию) игнорируют это значение, и рекомендуется передавать NULL в качестве фиктивного значения для allocator_data.
 
-  **Форма вызова [`sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L2035):**
+  **Форма вызова [`sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L1922):**
 
   ```lm2
   code\jit\sljit\sljit_create_compiler(input_allocator_data)
@@ -1367,11 +1367,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_a4af95035a7ed909).
 
-- [`code\jit\sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L1982)
+- [`code\jit\sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L812)
 
   Создайте новый instance compiler из buffer, созданного sljit_serialize_compiler(). Если операция прошла успешно, возвращается новый instance compiler. В противном случае возвращаемое значение — NULL.
 
-  **Форма вызова [`sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L1982):**
+  **Форма вызова [`sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L812):**
 
   ```lm2
   code\jit\sljit\sljit_deserialize_compiler(input_buffer input_size input_options input_allocator_data)
@@ -1383,11 +1383,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_872a5a2a475c00bb).
 
-- [`code\jit\sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L2047)
+- [`code\jit\sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L1934)
 
   Бесплатный исполняемый код.
 
-  **Форма вызова [`sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L2047):**
+  **Форма вызова [`sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L1934):**
 
   ```lm2
   code\jit\sljit\sljit_free_code(input_code input_exec_allocator_data)
@@ -1399,11 +1399,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_9501204662de9933).
 
-- [`code\jit\sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L650)
+- [`code\jit\sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L1958)
 
   Освобождает все, кроме скомпилированного машинного кода.
 
-  **Форма вызова [`sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L650):**
+  **Форма вызова [`sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L1958):**
 
   ```lm2
   code\jit\sljit\sljit_free_compiler(input_compiler)
@@ -1415,11 +1415,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_7dfaf473734e3b73).
 
-- [`code\jit\sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L2022)
+- [`code\jit\sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L1899)
 
   Свободная неиспользуемая исполняемая memory. allocator сохраняет некоторую свободную memory, чтобы уменьшить количество выделений memory для исполняемых файлов OS. Это повышает производительность, поскольку такие вызовы являются дорогостоящими. Однако иногда желательно освободить все неиспользуемые области memory, например. до завершения работы приложения.
 
-  **Форма вызова [`sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L2022):**
+  **Форма вызова [`sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L1899):**
 
   ```lm2
   code\jit\sljit\sljit_free_unused_memory_exec()
@@ -1431,11 +1431,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_56bef411404977c5).
 
-- [`code\jit\sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L1773)
+- [`code\jit\sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L924)
 
   Создайте исполняемый код из stream инструкций. Это последний шаг генерации кода, и после этого вызова больше никаких инструкций выдаваться не может.
 
-  **Форма вызова [`sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L1773):**
+  **Форма вызова [`sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L924):**
 
   ```lm2
   code\jit\sljit\sljit_generate_code(input_compiler input_options input_exec_allocator_data)
@@ -1447,11 +1447,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_19caaac27d8c7c51).
 
-- [`code\jit\sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L700)
+- [`code\jit\sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L2033)
 
   Возвращает текущий error code. Если возникает ошибка, будущие вызовы, использующие тот же argument compiler, возвращаются раньше с тем же error code. Таким образом, нет необходимости проверять ошибку после каждого вызова, достаточно сделать это после компиляции кода. Удаление этих проверок повышает производительность процесса компиляции.
 
-  **Форма вызова [`sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L700):**
+  **Форма вызова [`sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L2033):**
 
   ```lm2
   code\jit\sljit\sljit_get_compiler_error(input_compiler)
@@ -1463,11 +1463,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b9a63a4225f0c477).
 
-- [`code\jit\sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L713)
+- [`code\jit\sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L2046)
 
   Когда используется защищенный allocator исполняемых файлов, код JIT сопоставляется дважды. Первое сопоставление имеет разрешения на чтение/запись, а второе сопоставление имеет разрешения на чтение/исполнение. Эта function возвращает относительное offset исполняемого сопоставления, используя записываемое сопоставление в качестве основы после успешной генерации машинного кода. Возвращаемое значение всегда равно 0 для обычного allocator исполняемых файлов, поскольку он использует только одно сопоставление с разрешениями на чтение/запись/исполнение. Для динамических модификаций кода требуется это значение.
 
-  **Форма вызова [`sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L713):**
+  **Форма вызова [`sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L2046):**
 
   ```lm2
   code\jit\sljit\sljit_get_executable_offset(input_compiler)
@@ -1479,11 +1479,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_37f7766a0f632dd7).
 
-- [`code\jit\sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L724)
+- [`code\jit\sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L2057)
 
   С помощью этой function можно получить информацию о потреблении исполняемой memory сгенерированного кода. Возвращаемое значение можно использовать в статистических целях.
 
-  **Форма вызова [`sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L724):**
+  **Форма вызова [`sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L2057):**
 
   ```lm2
   code\jit\sljit\sljit_get_generated_code_size(input_compiler)
@@ -1495,11 +1495,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_406080f344b99a1e).
 
-- [`code\jit\sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L1790)
+- [`code\jit\sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L941)
 
   Сериализуйте внутреннюю structure compiler в buffer. Если сериализация прошла успешно, возвращаемое значение представляет собой вновь выделенный buffer, который выделяется memory allocator, назначенным compiler. В противном случае возвращаемое значение — NULL. В отличие от sljit_generate_code(), сериализация не изменяет внутреннее состояние compiler, поэтому генерацию кода можно продолжить.
 
-  **Форма вызова [`sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L1790):**
+  **Форма вызова [`sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L941):**
 
   ```lm2
   code\jit\sljit\sljit_serialize_compiler(input_compiler input_options input_size)
@@ -1511,11 +1511,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e2201e439a5d8198).
 
-- [`code\jit\sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L658)
+- [`code\jit\sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L1966)
 
   Устанавливает error code compiler SLJIT_ERR_ALLOC_FAILED, за исключением случаев, когда ошибка была обнаружена ранее. После установки error code compiler ведет себя так, как если бы ошибка выделения произошла во время вызова function SLJIT. Это может значительно упростить проверку ошибок, поскольку достаточно проверить состояние compiler после компиляции кода.
 
-  **Форма вызова [`sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L658):**
+  **Форма вызова [`sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L1966):**
 
   ```lm2
   code\jit\sljit\sljit_set_compiler_memory_error(input_compiler)
@@ -1537,8 +1537,8 @@ SIMD обрабатывает несколько элементов регист
 ```lm2
 Examples:
     usage:
-        c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
-        return: c.sljit_s32
+        @code\jit\sljit\struct_sljit_compiler: compiler
+        return: code\jit\sljit\sljit_s32
         run:
             return: code\jit\sljit_get_compiler_error(compiler)
 ```
@@ -1556,7 +1556,7 @@ Examples:
 
 Проверка ожидает нативный результат: `0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_sljit.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/base_sljit.help.lm2#L60)
+[Пример LMX](../../docs/core_catalog/bindings/base_sljit.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/base_sljit.help.lm2#L61)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1571,11 +1571,11 @@ Examples:
 | `compiler`, `current_flags` | `set_current_flags` сообщает `compiler`, какие flags уже установлены перед следующим использованием. |
 | `addr`, `size`, `executable_offset` | Адрес и размер в байтах выбирают буфер только для чтения; `executable_offset` связывает записываемое и исполняемое отображения. Пара start_writing → end_writing разрешает изменение одного буфера за раз. |
 
-- [`code\jit\sljit_cmp_info`](../../docs/core_catalog/bindings/code.lm2#L889)
+- [`code\jit\sljit_cmp_info`](../../docs/core_catalog/bindings/code.lm2#L2237)
 
   Если type находится между SLJIT_ORDERED_EQUAL и SLJIT_ORDERED_LESS_EQUAL, sljit_cmp_info , возвращается: ноль — если процессор поддерживает type сравнения с плавающей запятой один — если для сравнения требуется две машинные инструкции два — если для сравнения требуется более двух машинных инструкций
 
-  **Форма вызова [`sljit_cmp_info`](../../docs/core_catalog/bindings/code.lm2#L889):**
+  **Форма вызова [`sljit_cmp_info`](../../docs/core_catalog/bindings/code.lm2#L2237):**
 
   ```lm2
   code\jit\sljit\sljit_cmp_info(input_type)
@@ -1587,11 +1587,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_242972bdfcc2c16c).
 
-- [`code\jit\sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L2011)
+- [`code\jit\sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L1909)
 
   Получите удобочитаемое имя платформы. Может быть полезно на таких платформах, как ARM, где function ARM и Thumb2 могут быть смешаны, и полезно знать type генератора кода.
 
-  **Форма вызова [`sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L2011):**
+  **Форма вызова [`sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L1909):**
 
   ```lm2
   code\jit\sljit\sljit_get_platform_name()
@@ -1603,9 +1603,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_33ffb3378d7e33f7).
 
-- [`code\jit\sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L864)
+- [`code\jit\sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L2212)
 
-  **Форма вызова [`sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L864):**
+  **Форма вызова [`sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L2212):**
 
   ```lm2
   code\jit\sljit\sljit_has_cpu_feature(input_feature_type)
@@ -1617,9 +1617,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_fa5718aae5b7d38b).
 
-- [`code\jit\sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1948)
+- [`code\jit\sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1872)
 
-  **Форма вызова [`sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1948):**
+  **Форма вызова [`sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1872):**
 
   ```lm2
   code\jit\sljit\sljit_read_only_buffer_end_writing(input_addr input_size input_executable_offset)
@@ -1631,11 +1631,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_a79ca1cd787517cf).
 
-- [`code\jit\sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L1935)
+- [`code\jit\sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L1887)
 
   Одновременно доступен для записи только один buffer, поэтому sljit_read_only_buffer_end_writing() необходимо вызвать перед повторным вызовом sljit_read_only_buffer_start_writing().
 
-  **Форма вызова [`sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L1935):**
+  **Форма вызова [`sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L1887):**
 
   ```lm2
   code\jit\sljit\sljit_read_only_buffer_start_writing(input_addr input_size input_executable_offset)
@@ -1647,11 +1647,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_ce2eda03dea317c4).
 
-- [`code\jit\sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L903)
+- [`code\jit\sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L867)
 
   Определите доступные на данный момент flag состояния CPU. Обычно он используется после операций sljit_emit_label или sljit_emit_op_custom, чтобы определить, какие flag состояния CPU доступны.
 
-  **Форма вызова [`sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L903):**
+  **Форма вызова [`sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L867):**
 
   ```lm2
   code\jit\sljit\sljit_set_current_flags(input_compiler input_current_flags)

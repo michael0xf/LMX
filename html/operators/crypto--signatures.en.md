@@ -12,9 +12,9 @@ A private key creates a signature and a public key verifies it. Detached variant
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Authenticated encryption, hashing and secure-memory utilities. |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
-| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L23393) | Encryption, hashing, key exchange and digital signatures. |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L27024) | Encryption, hashing, key exchange and digital signatures. |
 
 <a id="purpose-signatures"></a>
 ## Digital signatures
@@ -28,9 +28,9 @@ These operations perform group arithmetic and validate element representations.
 | `p`, `q`, `r`, `h` | Add/sub reads encoded points p/q and writes r; from_hash/from_uniform maps h to a point. Bytes/hashbytes/uniformbytes return the sizes. |
 | `x`, `y`, `z`, `s`, `comp`, `recip`, `neg` | Scalar operations use 32-byte scalars. Reduce reads 64 bytes and writes 32; random creates a scalar, while complement/invert/negate writes a separate result. |
 
-- [`crypto\crypto_core_ed25519_add`](../../docs/core_catalog/bindings/crypto.lm2#L3261)
+- [`crypto\crypto_core_ed25519_add`](../../docs/core_catalog/bindings/crypto.lm2#L4460)
 
-  **Call shape [`crypto_core_ed25519_add`](../../docs/core_catalog/bindings/crypto.lm2#L3261):**
+  **Call shape [`crypto_core_ed25519_add`](../../docs/core_catalog/bindings/crypto.lm2#L4460):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_add(input_r input_p input_q)
@@ -42,9 +42,9 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1edd54cdf12b2223).
 
-- [`crypto\crypto_core_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6585)
+- [`crypto\crypto_core_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7481)
 
-  **Call shape [`crypto_core_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6585):**
+  **Call shape [`crypto_core_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7481):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_bytes()
@@ -56,11 +56,11 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4e7670a67d0de050).
 
-- [`crypto\crypto_core_ed25519_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3516)
+- [`crypto\crypto_core_ed25519_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L4233)
 
   LCOV_EXCL_START
 
-  **Call shape [`crypto_core_ed25519_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3516):**
+  **Call shape [`crypto_core_ed25519_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L4233):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_from_hash(input_p input_h)
@@ -72,11 +72,11 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6e339f142f3fe12b).
 
-- [`crypto\crypto_core_ed25519_from_uniform`](../../docs/core_catalog/bindings/crypto.lm2#L3540)
+- [`crypto\crypto_core_ed25519_from_uniform`](../../docs/core_catalog/bindings/crypto.lm2#L4257)
 
   Removal notice: this function is undocumented and has been marked as deprecated since 2019. It will be removed. Bindings should not refer to it.
 
-  **Call shape [`crypto_core_ed25519_from_uniform`](../../docs/core_catalog/bindings/crypto.lm2#L3540):**
+  **Call shape [`crypto_core_ed25519_from_uniform`](../../docs/core_catalog/bindings/crypto.lm2#L4257):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_from_uniform(input_p input_r)
@@ -88,9 +88,9 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9566338db6c46a1d).
 
-- [`crypto\crypto_core_ed25519_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6590)
+- [`crypto\crypto_core_ed25519_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7486)
 
-  **Call shape [`crypto_core_ed25519_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6590):**
+  **Call shape [`crypto_core_ed25519_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7486):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_hashbytes()
@@ -102,9 +102,9 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_32908c08ebb373fc).
 
-- [`crypto\crypto_core_ed25519_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L1771)
+- [`crypto\crypto_core_ed25519_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2321)
 
-  **Call shape [`crypto_core_ed25519_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L1771):**
+  **Call shape [`crypto_core_ed25519_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2321):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_is_valid_point(input_p)
@@ -116,9 +116,9 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_28b967732bb4b42f).
 
-- [`crypto\crypto_core_ed25519_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6595)
+- [`crypto\crypto_core_ed25519_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7491)
 
-  **Call shape [`crypto_core_ed25519_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6595):**
+  **Call shape [`crypto_core_ed25519_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7491):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_nonreducedscalarbytes()
@@ -130,11 +130,11 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b9cb3e7a9eaa5191).
 
-- [`crypto\crypto_core_ed25519_random`](../../docs/core_catalog/bindings/crypto.lm2#L1809)
+- [`crypto\crypto_core_ed25519_random`](../../docs/core_catalog/bindings/crypto.lm2#L8961)
 
   LCOV_EXCL_STOP
 
-  **Call shape [`crypto_core_ed25519_random`](../../docs/core_catalog/bindings/crypto.lm2#L1809):**
+  **Call shape [`crypto_core_ed25519_random`](../../docs/core_catalog/bindings/crypto.lm2#L8961):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_random(input_p)
@@ -146,9 +146,9 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8985f5e5fc4263ad).
 
-- [`crypto\crypto_core_ed25519_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3307)
+- [`crypto\crypto_core_ed25519_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L4506)
 
-  **Call shape [`crypto_core_ed25519_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3307):**
+  **Call shape [`crypto_core_ed25519_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L4506):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_scalar_add(input_z input_x input_y)
@@ -160,9 +160,9 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_fa38461222462ad6).
 
-- [`crypto\crypto_core_ed25519_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3460)
+- [`crypto\crypto_core_ed25519_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L4177)
 
-  **Call shape [`crypto_core_ed25519_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3460):**
+  **Call shape [`crypto_core_ed25519_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L4177):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_scalar_complement(input_comp input_s)
@@ -174,9 +174,9 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b4ce162dd678d5ff).
 
-- [`crypto\crypto_core_ed25519_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3592)
+- [`crypto\crypto_core_ed25519_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L4309)
 
-  **Call shape [`crypto_core_ed25519_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3592):**
+  **Call shape [`crypto_core_ed25519_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L4309):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_scalar_invert(input_recip input_s)
@@ -188,9 +188,9 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_76421f214fef5522).
 
-- [`crypto\crypto_core_ed25519_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3314)
+- [`crypto\crypto_core_ed25519_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L4513)
 
-  **Call shape [`crypto_core_ed25519_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3314):**
+  **Call shape [`crypto_core_ed25519_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L4513):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_scalar_mul(input_z input_x input_y)
@@ -202,9 +202,9 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6cf363b04ce9f88d).
 
-- [`crypto\crypto_core_ed25519_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3498)
+- [`crypto\crypto_core_ed25519_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L4215)
 
-  **Call shape [`crypto_core_ed25519_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3498):**
+  **Call shape [`crypto_core_ed25519_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L4215):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_scalar_negate(input_neg input_s)
@@ -216,9 +216,9 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_efd1119ea003e1cf).
 
-- [`crypto\crypto_core_ed25519_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L1870)
+- [`crypto\crypto_core_ed25519_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L9028)
 
-  **Call shape [`crypto_core_ed25519_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L1870):**
+  **Call shape [`crypto_core_ed25519_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L9028):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_scalar_random(input_r)
@@ -230,11 +230,11 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_defca0679ddc5cc2).
 
-- [`crypto\crypto_core_ed25519_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3609)
+- [`crypto\crypto_core_ed25519_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L4326)
 
   The interval `s` is sampled from should be at least 317 bits to ensure almost uniformity of `r` over `L`.
 
-  **Call shape [`crypto_core_ed25519_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3609):**
+  **Call shape [`crypto_core_ed25519_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L4326):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_scalar_reduce(input_r input_s)
@@ -246,9 +246,9 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_00db3485b0d7759e).
 
-- [`crypto\crypto_core_ed25519_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3321)
+- [`crypto\crypto_core_ed25519_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L4520)
 
-  **Call shape [`crypto_core_ed25519_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3321):**
+  **Call shape [`crypto_core_ed25519_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L4520):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_scalar_sub(input_z input_x input_y)
@@ -260,9 +260,9 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a67842aa64e5e04b).
 
-- [`crypto\crypto_core_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6600)
+- [`crypto\crypto_core_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7496)
 
-  **Call shape [`crypto_core_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6600):**
+  **Call shape [`crypto_core_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7496):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_scalarbytes()
@@ -274,9 +274,9 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_68eab4eb1d113d81).
 
-- [`crypto\crypto_core_ed25519_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3268)
+- [`crypto\crypto_core_ed25519_sub`](../../docs/core_catalog/bindings/crypto.lm2#L4467)
 
-  **Call shape [`crypto_core_ed25519_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3268):**
+  **Call shape [`crypto_core_ed25519_sub`](../../docs/core_catalog/bindings/crypto.lm2#L4467):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_sub(input_r input_p input_q)
@@ -288,9 +288,9 @@ These operations perform group arithmetic and validate element representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_067129486c90a05a).
 
-- [`crypto\crypto_core_ed25519_uniformbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6605)
+- [`crypto\crypto_core_ed25519_uniformbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7501)
 
-  **Call shape [`crypto_core_ed25519_uniformbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6605):**
+  **Call shape [`crypto_core_ed25519_uniformbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7501):**
 
   ```lm2
   crypto\libsodium\crypto_core_ed25519_uniformbytes()
@@ -314,9 +314,9 @@ Key preparation, signing and verification use a matching variant and message for
 | `h_ram`, `r`, `a`, `b`, `c`, `reduced`, `expanded`, `point`, `scalar`, `in`, `out` | Low-level EdDSA operations work with points and scalars. Reduce maps expanded[64] to reduced[32]; mul_add computes r = a × b + c for 32-byte scalars. |
 | `x25519`, `eddsa`, `curve25519_pk`, `ed25519_pk`, `curve25519_sk`, `ed25519_sk` | Conversion takes a source-scheme key and writes the target representation; public/private forms use different functions. |
 
-- [`crypto\crypto_ed25519_check`](../../docs/core_catalog/bindings/crypto.lm2#L23457)
+- [`crypto\crypto_ed25519_check`](../../docs/core_catalog/bindings/crypto.lm2#L27182)
 
-  **Call shape [`crypto_ed25519_check`](../../docs/core_catalog/bindings/crypto.lm2#L23457):**
+  **Call shape [`crypto_ed25519_check`](../../docs/core_catalog/bindings/crypto.lm2#L27182):**
 
   ```lm2
   crypto\monocypher\crypto_ed25519_check(input_signature input_public_key input_message input_message_size)
@@ -328,9 +328,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_6149a30314b9161b).
 
-- [`crypto\crypto_ed25519_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L23737)
+- [`crypto\crypto_ed25519_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L27911)
 
-  **Call shape [`crypto_ed25519_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L23737):**
+  **Call shape [`crypto_ed25519_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L27911):**
 
   ```lm2
   crypto\monocypher\crypto_ed25519_key_pair(input_secret_key input_public_key input_seed)
@@ -342,9 +342,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_4b0dd7136ba9083e).
 
-- [`crypto\crypto_ed25519_ph_check`](../../docs/core_catalog/bindings/crypto.lm2#L23479)
+- [`crypto\crypto_ed25519_ph_check`](../../docs/core_catalog/bindings/crypto.lm2#L27152)
 
-  **Call shape [`crypto_ed25519_ph_check`](../../docs/core_catalog/bindings/crypto.lm2#L23479):**
+  **Call shape [`crypto_ed25519_ph_check`](../../docs/core_catalog/bindings/crypto.lm2#L27152):**
 
   ```lm2
   crypto\monocypher\crypto_ed25519_ph_check(input_signature input_public_key input_message_hash)
@@ -356,11 +356,11 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_a78da4aa22380e2d).
 
-- [`crypto\crypto_ed25519_ph_sign`](../../docs/core_catalog/bindings/crypto.lm2#L23701)
+- [`crypto\crypto_ed25519_ph_sign`](../../docs/core_catalog/bindings/crypto.lm2#L27868)
 
   Pre-hash variants
 
-  **Call shape [`crypto_ed25519_ph_sign`](../../docs/core_catalog/bindings/crypto.lm2#L23701):**
+  **Call shape [`crypto_ed25519_ph_sign`](../../docs/core_catalog/bindings/crypto.lm2#L27868):**
 
   ```lm2
   crypto\monocypher\crypto_ed25519_ph_sign(input_signature input_secret_key input_message_hash)
@@ -372,9 +372,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_a587bd3d7d067776).
 
-- [`crypto\crypto_ed25519_sign`](../../docs/core_catalog/bindings/crypto.lm2#L23716)
+- [`crypto\crypto_ed25519_sign`](../../docs/core_catalog/bindings/crypto.lm2#L27846)
 
-  **Call shape [`crypto_ed25519_sign`](../../docs/core_catalog/bindings/crypto.lm2#L23716):**
+  **Call shape [`crypto_ed25519_sign`](../../docs/core_catalog/bindings/crypto.lm2#L27846):**
 
   ```lm2
   crypto\monocypher\crypto_ed25519_sign(input_signature input_secret_key input_message input_message_size)
@@ -386,9 +386,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_01844052d53afd94).
 
-- [`crypto\crypto_eddsa_check`](../../docs/core_catalog/bindings/crypto.lm2#L23465)
+- [`crypto\crypto_eddsa_check`](../../docs/core_catalog/bindings/crypto.lm2#L27190)
 
-  **Call shape [`crypto_eddsa_check`](../../docs/core_catalog/bindings/crypto.lm2#L23465):**
+  **Call shape [`crypto_eddsa_check`](../../docs/core_catalog/bindings/crypto.lm2#L27190):**
 
   ```lm2
   crypto\monocypher\crypto_eddsa_check(input_signature input_public_key input_message input_message_size)
@@ -400,9 +400,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_b2fea0e053aea5d6).
 
-- [`crypto\crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L23493)
+- [`crypto\crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L27166)
 
-  **Call shape [`crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L23493):**
+  **Call shape [`crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L27166):**
 
   ```lm2
   crypto\monocypher\crypto_eddsa_check_equation(input_signature input_public_key input_h_ram)
@@ -414,9 +414,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_dae24583143a317a).
 
-- [`crypto\crypto_eddsa_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L23744)
+- [`crypto\crypto_eddsa_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L27918)
 
-  **Call shape [`crypto_eddsa_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L23744):**
+  **Call shape [`crypto_eddsa_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L27918):**
 
   ```lm2
   crypto\monocypher\crypto_eddsa_key_pair(input_secret_key input_public_key input_seed)
@@ -428,9 +428,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_8b14b575f514e503).
 
-- [`crypto\crypto_eddsa_mul_add`](../../docs/core_catalog/bindings/crypto.lm2#L23658)
+- [`crypto\crypto_eddsa_mul_add`](../../docs/core_catalog/bindings/crypto.lm2#L27790)
 
-  **Call shape [`crypto_eddsa_mul_add`](../../docs/core_catalog/bindings/crypto.lm2#L23658):**
+  **Call shape [`crypto_eddsa_mul_add`](../../docs/core_catalog/bindings/crypto.lm2#L27790):**
 
   ```lm2
   crypto\monocypher\crypto_eddsa_mul_add(input_r input_a input_b input_c)
@@ -442,9 +442,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_00f4586875e3d90b).
 
-- [`crypto\crypto_eddsa_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L23616)
+- [`crypto\crypto_eddsa_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L27831)
 
-  **Call shape [`crypto_eddsa_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L23616):**
+  **Call shape [`crypto_eddsa_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L27831):**
 
   ```lm2
   crypto\monocypher\crypto_eddsa_reduce(input_reduced input_expanded)
@@ -456,9 +456,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_4be0922f97fad5d2).
 
-- [`crypto\crypto_eddsa_scalarbase`](../../docs/core_catalog/bindings/crypto.lm2#L23583)
+- [`crypto\crypto_eddsa_scalarbase`](../../docs/core_catalog/bindings/crypto.lm2#L27726)
 
-  **Call shape [`crypto_eddsa_scalarbase`](../../docs/core_catalog/bindings/crypto.lm2#L23583):**
+  **Call shape [`crypto_eddsa_scalarbase`](../../docs/core_catalog/bindings/crypto.lm2#L27726):**
 
   ```lm2
   crypto\monocypher\crypto_eddsa_scalarbase(input_point input_scalar)
@@ -470,9 +470,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_b08c4fc83c8e243d).
 
-- [`crypto\crypto_eddsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L23724)
+- [`crypto\crypto_eddsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L27854)
 
-  **Call shape [`crypto_eddsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L23724):**
+  **Call shape [`crypto_eddsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L27854):**
 
   ```lm2
   crypto\monocypher\crypto_eddsa_sign(input_signature input_secret_key input_message input_message_size)
@@ -484,11 +484,11 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_b38ee4947a17e7c4).
 
-- [`crypto\crypto_eddsa_to_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L23605)
+- [`crypto\crypto_eddsa_to_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L27748)
 
   Conversion to X25519
 
-  **Call shape [`crypto_eddsa_to_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L23605):**
+  **Call shape [`crypto_eddsa_to_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L27748):**
 
   ```lm2
   crypto\monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
@@ -500,11 +500,11 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_1a96c4d4019746d8).
 
-- [`crypto\crypto_eddsa_trim_scalar`](../../docs/core_catalog/bindings/crypto.lm2#L23556)
+- [`crypto\crypto_eddsa_trim_scalar`](../../docs/core_catalog/bindings/crypto.lm2#L27699)
 
   EdDSA building blocks
 
-  **Call shape [`crypto_eddsa_trim_scalar`](../../docs/core_catalog/bindings/crypto.lm2#L23556):**
+  **Call shape [`crypto_eddsa_trim_scalar`](../../docs/core_catalog/bindings/crypto.lm2#L27699):**
 
   ```lm2
   crypto\monocypher\crypto_eddsa_trim_scalar(input_out input_in)
@@ -516,9 +516,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_afb124e58d90502c).
 
-- [`crypto\crypto_sign`](../../docs/core_catalog/bindings/crypto.lm2#L3970)
+- [`crypto\crypto_sign`](../../docs/core_catalog/bindings/crypto.lm2#L6028)
 
-  **Call shape [`crypto_sign`](../../docs/core_catalog/bindings/crypto.lm2#L3970):**
+  **Call shape [`crypto_sign`](../../docs/core_catalog/bindings/crypto.lm2#L6028):**
 
   ```lm2
   crypto\libsodium\crypto_sign(input_sm input_smlen_p input_m input_mlen input_sk)
@@ -530,9 +530,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cf6466e23bdff68b).
 
-- [`crypto\crypto_sign_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7614)
+- [`crypto\crypto_sign_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8510)
 
-  **Call shape [`crypto_sign_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7614):**
+  **Call shape [`crypto_sign_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8510):**
 
   ```lm2
   crypto\libsodium\crypto_sign_bytes()
@@ -544,9 +544,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8a501c1cdc87c9eb).
 
-- [`crypto\crypto_sign_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3944)
+- [`crypto\crypto_sign_detached`](../../docs/core_catalog/bindings/crypto.lm2#L6002)
 
-  **Call shape [`crypto_sign_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3944):**
+  **Call shape [`crypto_sign_detached`](../../docs/core_catalog/bindings/crypto.lm2#L6002):**
 
   ```lm2
   crypto\libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mlen input_sk)
@@ -558,9 +558,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_62635e0dd688d303).
 
-- [`crypto\crypto_sign_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L3979)
+- [`crypto\crypto_sign_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L6037)
 
-  **Call shape [`crypto_sign_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L3979):**
+  **Call shape [`crypto_sign_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L6037):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519(input_sm input_smlen_p input_m input_mlen input_sk)
@@ -572,9 +572,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_afb45f8c4158ed9d).
 
-- [`crypto\crypto_sign_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7619)
+- [`crypto\crypto_sign_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8515)
 
-  **Call shape [`crypto_sign_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7619):**
+  **Call shape [`crypto_sign_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8515):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_bytes()
@@ -586,9 +586,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_794507d2d698b7fa).
 
-- [`crypto\crypto_sign_ed25519_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3953)
+- [`crypto\crypto_sign_ed25519_detached`](../../docs/core_catalog/bindings/crypto.lm2#L6011)
 
-  **Call shape [`crypto_sign_ed25519_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3953):**
+  **Call shape [`crypto_sign_ed25519_detached`](../../docs/core_catalog/bindings/crypto.lm2#L6011):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_detached(input_sig input_siglen_p input_m input_mlen input_sk)
@@ -600,9 +600,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c4242ee3164ed2ec).
 
-- [`crypto\crypto_sign_ed25519_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1849)
+- [`crypto\crypto_sign_ed25519_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L9007)
 
-  **Call shape [`crypto_sign_ed25519_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1849):**
+  **Call shape [`crypto_sign_ed25519_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L9007):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_keypair(input_pk input_sk)
@@ -614,9 +614,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_453ab15a2dc30db0).
 
-- [`crypto\crypto_sign_ed25519_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7624)
+- [`crypto\crypto_sign_ed25519_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8520)
 
-  **Call shape [`crypto_sign_ed25519_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7624):**
+  **Call shape [`crypto_sign_ed25519_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8520):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_messagebytes_max()
@@ -628,9 +628,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b60dd59bd05c47fc).
 
-- [`crypto\crypto_sign_ed25519_open`](../../docs/core_catalog/bindings/crypto.lm2#L3909)
+- [`crypto\crypto_sign_ed25519_open`](../../docs/core_catalog/bindings/crypto.lm2#L5967)
 
-  **Call shape [`crypto_sign_ed25519_open`](../../docs/core_catalog/bindings/crypto.lm2#L3909):**
+  **Call shape [`crypto_sign_ed25519_open`](../../docs/core_catalog/bindings/crypto.lm2#L5967):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_open(input_m input_mlen_p input_sm input_smlen input_pk)
@@ -642,9 +642,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_98819c66a57a5d7d).
 
-- [`crypto\crypto_sign_ed25519_pk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3477)
+- [`crypto\crypto_sign_ed25519_pk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L4194)
 
-  **Call shape [`crypto_sign_ed25519_pk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3477):**
+  **Call shape [`crypto_sign_ed25519_pk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L4194):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_pk_to_curve25519(input_curve25519_pk input_ed25519_pk)
@@ -656,9 +656,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_67897461798d4aa7).
 
-- [`crypto\crypto_sign_ed25519_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7629)
+- [`crypto\crypto_sign_ed25519_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8525)
 
-  **Call shape [`crypto_sign_ed25519_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7629):**
+  **Call shape [`crypto_sign_ed25519_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8525):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_publickeybytes()
@@ -670,9 +670,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f65d935006711180).
 
-- [`crypto\crypto_sign_ed25519_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7634)
+- [`crypto\crypto_sign_ed25519_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8530)
 
-  **Call shape [`crypto_sign_ed25519_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7634):**
+  **Call shape [`crypto_sign_ed25519_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8530):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_secretkeybytes()
@@ -684,9 +684,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ff03864e6c86360f).
 
-- [`crypto\crypto_sign_ed25519_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4443)
+- [`crypto\crypto_sign_ed25519_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5417)
 
-  **Call shape [`crypto_sign_ed25519_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4443):**
+  **Call shape [`crypto_sign_ed25519_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5417):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_seed_keypair(input_pk input_sk input_seed)
@@ -698,9 +698,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8a66c83e5362cc0e).
 
-- [`crypto\crypto_sign_ed25519_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7639)
+- [`crypto\crypto_sign_ed25519_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8535)
 
-  **Call shape [`crypto_sign_ed25519_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7639):**
+  **Call shape [`crypto_sign_ed25519_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8535):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_seedbytes()
@@ -712,9 +712,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d2a5d48b54ba8861).
 
-- [`crypto\crypto_sign_ed25519_sk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3488)
+- [`crypto\crypto_sign_ed25519_sk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L4205)
 
-  **Call shape [`crypto_sign_ed25519_sk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3488):**
+  **Call shape [`crypto_sign_ed25519_sk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L4205):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_sk_to_curve25519(input_curve25519_sk input_ed25519_sk)
@@ -726,9 +726,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_56d8d936ef8e13f7).
 
-- [`crypto\crypto_sign_ed25519_sk_to_pk`](../../docs/core_catalog/bindings/crypto.lm2#L3527)
+- [`crypto\crypto_sign_ed25519_sk_to_pk`](../../docs/core_catalog/bindings/crypto.lm2#L4244)
 
-  **Call shape [`crypto_sign_ed25519_sk_to_pk`](../../docs/core_catalog/bindings/crypto.lm2#L3527):**
+  **Call shape [`crypto_sign_ed25519_sk_to_pk`](../../docs/core_catalog/bindings/crypto.lm2#L4244):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_sk_to_pk(input_pk input_sk)
@@ -740,9 +740,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d0425c29ebd86f96).
 
-- [`crypto\crypto_sign_ed25519_sk_to_seed`](../../docs/core_catalog/bindings/crypto.lm2#L3627)
+- [`crypto\crypto_sign_ed25519_sk_to_seed`](../../docs/core_catalog/bindings/crypto.lm2#L4344)
 
-  **Call shape [`crypto_sign_ed25519_sk_to_seed`](../../docs/core_catalog/bindings/crypto.lm2#L3627):**
+  **Call shape [`crypto_sign_ed25519_sk_to_seed`](../../docs/core_catalog/bindings/crypto.lm2#L4344):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_sk_to_seed(input_seed input_sk)
@@ -754,9 +754,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_18ded24660b15fb5).
 
-- [`crypto\crypto_sign_ed25519_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2506)
+- [`crypto\crypto_sign_ed25519_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3181)
 
-  **Call shape [`crypto_sign_ed25519_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2506):**
+  **Call shape [`crypto_sign_ed25519_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3181):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519_verify_detached(input_sig input_m input_mlen input_pk)
@@ -768,9 +768,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f0787149371a62cf).
 
-- [`crypto\crypto_sign_ed25519ph_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L5733)
+- [`crypto\crypto_sign_ed25519ph_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3914)
 
-  **Call shape [`crypto_sign_ed25519ph_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L5733):**
+  **Call shape [`crypto_sign_ed25519ph_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3914):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519ph_final_create(input_state input_sig input_siglen_p input_sk)
@@ -782,9 +782,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e28b01c0acb6ee09).
 
-- [`crypto\crypto_sign_ed25519ph_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L5717)
+- [`crypto\crypto_sign_ed25519ph_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3884)
 
-  **Call shape [`crypto_sign_ed25519ph_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L5717):**
+  **Call shape [`crypto_sign_ed25519ph_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3884):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519ph_final_verify(input_state input_sig input_pk)
@@ -796,9 +796,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_30034df8d6261474).
 
-- [`crypto\crypto_sign_ed25519ph_init`](../../docs/core_catalog/bindings/crypto.lm2#L7959)
+- [`crypto\crypto_sign_ed25519ph_init`](../../docs/core_catalog/bindings/crypto.lm2#L8898)
 
-  **Call shape [`crypto_sign_ed25519ph_init`](../../docs/core_catalog/bindings/crypto.lm2#L7959):**
+  **Call shape [`crypto_sign_ed25519ph_init`](../../docs/core_catalog/bindings/crypto.lm2#L8898):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519ph_init(input_state)
@@ -810,9 +810,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5a7161a5250e1262).
 
-- [`crypto\crypto_sign_ed25519ph_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7644)
+- [`crypto\crypto_sign_ed25519ph_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8540)
 
-  **Call shape [`crypto_sign_ed25519ph_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7644):**
+  **Call shape [`crypto_sign_ed25519ph_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8540):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519ph_statebytes()
@@ -824,9 +824,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_55c5e740b23b148d).
 
-- [`crypto\crypto_sign_ed25519ph_update`](../../docs/core_catalog/bindings/crypto.lm2#L5703)
+- [`crypto\crypto_sign_ed25519ph_update`](../../docs/core_catalog/bindings/crypto.lm2#L3898)
 
-  **Call shape [`crypto_sign_ed25519ph_update`](../../docs/core_catalog/bindings/crypto.lm2#L5703):**
+  **Call shape [`crypto_sign_ed25519ph_update`](../../docs/core_catalog/bindings/crypto.lm2#L3898):**
 
   ```lm2
   crypto\libsodium\crypto_sign_ed25519ph_update(input_state input_m input_mlen)
@@ -838,9 +838,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_dbde8dc087dfe443).
 
-- [`crypto\crypto_sign_edwards25519sha512batch`](../../docs/core_catalog/bindings/crypto.lm2#L3988)
+- [`crypto\crypto_sign_edwards25519sha512batch`](../../docs/core_catalog/bindings/crypto.lm2#L6046)
 
-  **Call shape [`crypto_sign_edwards25519sha512batch`](../../docs/core_catalog/bindings/crypto.lm2#L3988):**
+  **Call shape [`crypto_sign_edwards25519sha512batch`](../../docs/core_catalog/bindings/crypto.lm2#L6046):**
 
   ```lm2
   crypto\libsodium\crypto_sign_edwards25519sha512batch(input_sm input_smlen_p input_m input_mlen input_sk)
@@ -852,11 +852,11 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_bd9152bd04129abf).
 
-- [`crypto\crypto_sign_edwards25519sha512batch_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1856)
+- [`crypto\crypto_sign_edwards25519sha512batch_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L9014)
 
   LCOV_EXCL_START
 
-  **Call shape [`crypto_sign_edwards25519sha512batch_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1856):**
+  **Call shape [`crypto_sign_edwards25519sha512batch_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L9014):**
 
   ```lm2
   crypto\libsodium\crypto_sign_edwards25519sha512batch_keypair(input_pk input_sk)
@@ -868,9 +868,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_809d4cb687597562).
 
-- [`crypto\crypto_sign_edwards25519sha512batch_open`](../../docs/core_catalog/bindings/crypto.lm2#L3918)
+- [`crypto\crypto_sign_edwards25519sha512batch_open`](../../docs/core_catalog/bindings/crypto.lm2#L5976)
 
-  **Call shape [`crypto_sign_edwards25519sha512batch_open`](../../docs/core_catalog/bindings/crypto.lm2#L3918):**
+  **Call shape [`crypto_sign_edwards25519sha512batch_open`](../../docs/core_catalog/bindings/crypto.lm2#L5976):**
 
   ```lm2
   crypto\libsodium\crypto_sign_edwards25519sha512batch_open(input_m input_mlen_p input_sm input_smlen input_pk)
@@ -882,9 +882,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_067601e59ab7bcf8).
 
-- [`crypto\crypto_sign_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L5777)
+- [`crypto\crypto_sign_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3958)
 
-  **Call shape [`crypto_sign_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L5777):**
+  **Call shape [`crypto_sign_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3958):**
 
   ```lm2
   crypto\libsodium\crypto_sign_final_create(input_state input_sig input_siglen_p input_sk)
@@ -896,9 +896,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c811036db2bdf5d0).
 
-- [`crypto\crypto_sign_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L5761)
+- [`crypto\crypto_sign_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3928)
 
-  **Call shape [`crypto_sign_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L5761):**
+  **Call shape [`crypto_sign_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3928):**
 
   ```lm2
   crypto\libsodium\crypto_sign_final_verify(input_state input_sig input_pk)
@@ -910,9 +910,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_acab75be5cc25759).
 
-- [`crypto\crypto_sign_init`](../../docs/core_catalog/bindings/crypto.lm2#L7969)
+- [`crypto\crypto_sign_init`](../../docs/core_catalog/bindings/crypto.lm2#L8908)
 
-  **Call shape [`crypto_sign_init`](../../docs/core_catalog/bindings/crypto.lm2#L7969):**
+  **Call shape [`crypto_sign_init`](../../docs/core_catalog/bindings/crypto.lm2#L8908):**
 
   ```lm2
   crypto\libsodium\crypto_sign_init(input_state)
@@ -924,9 +924,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d47244f4a9a9459c).
 
-- [`crypto\crypto_sign_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1862)
+- [`crypto\crypto_sign_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L9020)
 
-  **Call shape [`crypto_sign_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1862):**
+  **Call shape [`crypto_sign_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L9020):**
 
   ```lm2
   crypto\libsodium\crypto_sign_keypair(input_pk input_sk)
@@ -938,9 +938,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ec4aa024b096adb7).
 
-- [`crypto\crypto_sign_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7649)
+- [`crypto\crypto_sign_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8545)
 
-  **Call shape [`crypto_sign_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7649):**
+  **Call shape [`crypto_sign_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8545):**
 
   ```lm2
   crypto\libsodium\crypto_sign_messagebytes_max()
@@ -952,9 +952,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_353e847bfb09d589).
 
-- [`crypto\crypto_sign_open`](../../docs/core_catalog/bindings/crypto.lm2#L3927)
+- [`crypto\crypto_sign_open`](../../docs/core_catalog/bindings/crypto.lm2#L5985)
 
-  **Call shape [`crypto_sign_open`](../../docs/core_catalog/bindings/crypto.lm2#L3927):**
+  **Call shape [`crypto_sign_open`](../../docs/core_catalog/bindings/crypto.lm2#L5985):**
 
   ```lm2
   crypto\libsodium\crypto_sign_open(input_m input_mlen_p input_sm input_smlen input_pk)
@@ -966,9 +966,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2f2eec9bf3d88508).
 
-- [`crypto\crypto_sign_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6140)
+- [`crypto\crypto_sign_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7079)
 
-  **Call shape [`crypto_sign_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6140):**
+  **Call shape [`crypto_sign_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7079):**
 
   ```lm2
   crypto\libsodium\crypto_sign_primitive()
@@ -980,9 +980,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_75239c7e6dfd8d2b).
 
-- [`crypto\crypto_sign_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7654)
+- [`crypto\crypto_sign_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8550)
 
-  **Call shape [`crypto_sign_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7654):**
+  **Call shape [`crypto_sign_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8550):**
 
   ```lm2
   crypto\libsodium\crypto_sign_publickeybytes()
@@ -994,9 +994,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c9d638df1f19722b).
 
-- [`crypto\crypto_sign_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7659)
+- [`crypto\crypto_sign_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8555)
 
-  **Call shape [`crypto_sign_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7659):**
+  **Call shape [`crypto_sign_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8555):**
 
   ```lm2
   crypto\libsodium\crypto_sign_secretkeybytes()
@@ -1008,9 +1008,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_93cae8478e61b619).
 
-- [`crypto\crypto_sign_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4450)
+- [`crypto\crypto_sign_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5424)
 
-  **Call shape [`crypto_sign_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4450):**
+  **Call shape [`crypto_sign_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5424):**
 
   ```lm2
   crypto\libsodium\crypto_sign_seed_keypair(input_pk input_sk input_seed)
@@ -1022,9 +1022,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8e08f7d33e339091).
 
-- [`crypto\crypto_sign_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7664)
+- [`crypto\crypto_sign_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8560)
 
-  **Call shape [`crypto_sign_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7664):**
+  **Call shape [`crypto_sign_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8560):**
 
   ```lm2
   crypto\libsodium\crypto_sign_seedbytes()
@@ -1036,9 +1036,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8e0dbffbcb135965).
 
-- [`crypto\crypto_sign_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7669)
+- [`crypto\crypto_sign_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8565)
 
-  **Call shape [`crypto_sign_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7669):**
+  **Call shape [`crypto_sign_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8565):**
 
   ```lm2
   crypto\libsodium\crypto_sign_statebytes()
@@ -1050,9 +1050,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_534ff95bdb5404a6).
 
-- [`crypto\crypto_sign_update`](../../docs/core_catalog/bindings/crypto.lm2#L5747)
+- [`crypto\crypto_sign_update`](../../docs/core_catalog/bindings/crypto.lm2#L3942)
 
-  **Call shape [`crypto_sign_update`](../../docs/core_catalog/bindings/crypto.lm2#L5747):**
+  **Call shape [`crypto_sign_update`](../../docs/core_catalog/bindings/crypto.lm2#L3942):**
 
   ```lm2
   crypto\libsodium\crypto_sign_update(input_state input_m input_mlen)
@@ -1064,9 +1064,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0baf56c99e9c5675).
 
-- [`crypto\crypto_sign_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2514)
+- [`crypto\crypto_sign_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3189)
 
-  **Call shape [`crypto_sign_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2514):**
+  **Call shape [`crypto_sign_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3189):**
 
   ```lm2
   crypto\libsodium\crypto_sign_verify_detached(input_sig input_m input_mlen input_pk)
@@ -1092,11 +1092,11 @@ Select a key and message or hash format; verification reports whether the signat
 | `hmac`, `key_size`, `data`, `datalen`, `pkcs7`, `cert` | The SHA-512/HMAC helper takes key and data; PKCS#7 verification takes a signed-data object, certificate and external message or hash. |
 | `key_len` | `lms_export_public_key` output: bytes written to the public-key buffer. |
 
-- [`crypto\crypto_scalarmult_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L3233)
+- [`crypto\crypto_scalarmult_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L4432)
 
   NOTE: Do not use the result of this function directly for key exchange.
 
-  **Call shape [`crypto_scalarmult_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L3233):**
+  **Call shape [`crypto_scalarmult_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L4432):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
@@ -1108,9 +1108,9 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a8be56e6988ce8d9).
 
-- [`crypto\crypto_scalarmult_ed25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3569)
+- [`crypto\crypto_scalarmult_ed25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L4286)
 
-  **Call shape [`crypto_scalarmult_ed25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3569):**
+  **Call shape [`crypto_scalarmult_ed25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L4286):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_ed25519_base(input_q input_n)
@@ -1122,9 +1122,9 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b524a891e1e09077).
 
-- [`crypto\crypto_scalarmult_ed25519_base_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3575)
+- [`crypto\crypto_scalarmult_ed25519_base_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L4292)
 
-  **Call shape [`crypto_scalarmult_ed25519_base_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3575):**
+  **Call shape [`crypto_scalarmult_ed25519_base_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L4292):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_ed25519_base_noclamp(input_q input_n)
@@ -1136,9 +1136,9 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f8893937c329d29f).
 
-- [`crypto\crypto_scalarmult_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7450)
+- [`crypto\crypto_scalarmult_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8346)
 
-  **Call shape [`crypto_scalarmult_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7450):**
+  **Call shape [`crypto_scalarmult_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8346):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_ed25519_bytes()
@@ -1150,9 +1150,9 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_775d9a54866f5668).
 
-- [`crypto\crypto_scalarmult_ed25519_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3240)
+- [`crypto\crypto_scalarmult_ed25519_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L4439)
 
-  **Call shape [`crypto_scalarmult_ed25519_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3240):**
+  **Call shape [`crypto_scalarmult_ed25519_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L4439):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_ed25519_noclamp(input_q input_n input_p)
@@ -1164,9 +1164,9 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_173817948c980ff9).
 
-- [`crypto\crypto_scalarmult_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7455)
+- [`crypto\crypto_scalarmult_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8351)
 
-  **Call shape [`crypto_scalarmult_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7455):**
+  **Call shape [`crypto_scalarmult_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8351):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_ed25519_scalarbytes()
@@ -1178,9 +1178,9 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1bb96ad1865c21c7).
 
-- [`crypto\crypto_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L23687)
+- [`crypto\crypto_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L27881)
 
-  **Call shape [`crypto_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L23687):**
+  **Call shape [`crypto_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L27881):**
 
   ```lm2
   crypto\monocypher\crypto_sha512(input_hash input_message input_message_size)
@@ -1192,9 +1192,9 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_e861f9254ba496e9).
 
-- [`crypto\crypto_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L23963)
+- [`crypto\crypto_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L27392)
 
-  **Call shape [`crypto_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L23963):**
+  **Call shape [`crypto_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L27392):**
 
   ```lm2
   crypto\monocypher\crypto_sha512_final(input_ctx input_hash)
@@ -1206,9 +1206,9 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_a027cc20a641bf6a).
 
-- [`crypto\crypto_sha512_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L23761)
+- [`crypto\crypto_sha512_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L27898)
 
-  **Call shape [`crypto_sha512_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L23761):**
+  **Call shape [`crypto_sha512_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L27898):**
 
   ```lm2
   crypto\monocypher\crypto_sha512_hmac(input_hmac input_key input_key_size input_message input_message_size)
@@ -1220,9 +1220,9 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_cf86fd4fb260b8f1).
 
-- [`crypto\crypto_sha512_hmac_final`](../../docs/core_catalog/bindings/crypto.lm2#L23999)
+- [`crypto\crypto_sha512_hmac_final`](../../docs/core_catalog/bindings/crypto.lm2#L27428)
 
-  **Call shape [`crypto_sha512_hmac_final`](../../docs/core_catalog/bindings/crypto.lm2#L23999):**
+  **Call shape [`crypto_sha512_hmac_final`](../../docs/core_catalog/bindings/crypto.lm2#L27428):**
 
   ```lm2
   crypto\monocypher\crypto_sha512_hmac_final(input_ctx input_hmac)
@@ -1234,9 +1234,9 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_05e5221c2744eeae).
 
-- [`crypto\crypto_sha512_hmac_init`](../../docs/core_catalog/bindings/crypto.lm2#L23976)
+- [`crypto\crypto_sha512_hmac_init`](../../docs/core_catalog/bindings/crypto.lm2#L27405)
 
-  **Call shape [`crypto_sha512_hmac_init`](../../docs/core_catalog/bindings/crypto.lm2#L23976):**
+  **Call shape [`crypto_sha512_hmac_init`](../../docs/core_catalog/bindings/crypto.lm2#L27405):**
 
   ```lm2
   crypto\monocypher\crypto_sha512_hmac_init(input_ctx input_key input_key_size)
@@ -1248,9 +1248,9 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_0feee801d7e96315).
 
-- [`crypto\crypto_sha512_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L23988)
+- [`crypto\crypto_sha512_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L27417)
 
-  **Call shape [`crypto_sha512_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L23988):**
+  **Call shape [`crypto_sha512_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L27417):**
 
   ```lm2
   crypto\monocypher\crypto_sha512_hmac_update(input_ctx input_message input_message_size)
@@ -1262,11 +1262,11 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_9d7fec1b59857b41).
 
-- [`crypto\crypto_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L24231)
+- [`crypto\crypto_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L27928)
 
   SHA 512 -------
 
-  **Call shape [`crypto_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L24231):**
+  **Call shape [`crypto_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L27928):**
 
   ```lm2
   crypto\monocypher\crypto_sha512_init(input_ctx)
@@ -1278,9 +1278,9 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_485f062d722ec821).
 
-- [`crypto\crypto_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L23952)
+- [`crypto\crypto_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L27381)
 
-  **Call shape [`crypto_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L23952):**
+  **Call shape [`crypto_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L27381):**
 
   ```lm2
   crypto\monocypher\crypto_sha512_update(input_ctx input_message input_message_size)
@@ -1292,11 +1292,11 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_6533ea3b35cd76ef).
 
-- [`crypto\crypto_x25519_to_eddsa`](../../docs/core_catalog/bindings/crypto.lm2#L23545)
+- [`crypto\crypto_x25519_to_eddsa`](../../docs/core_catalog/bindings/crypto.lm2#L27688)
 
   Conversion to EdDSA
 
-  **Call shape [`crypto_x25519_to_eddsa`](../../docs/core_catalog/bindings/crypto.lm2#L23545):**
+  **Call shape [`crypto_x25519_to_eddsa`](../../docs/core_catalog/bindings/crypto.lm2#L27688):**
 
   ```lm2
   crypto\monocypher\crypto_x25519_to_eddsa(input_eddsa input_x25519)
@@ -1308,14 +1308,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_5ded4ce4c812af2e).
 
-- [`crypto\mbedtls_lms_calculate_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L17178)
+- [`crypto\mbedtls_lms_calculate_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L19119)
 
   This function calculates an LMS public key from a LMS context that already contains a private key.
 
   **Result:** `0` on success.
   A non-zero error code on failure.
 
-  **Call shape [`mbedtls_lms_calculate_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L17178):**
+  **Call shape [`mbedtls_lms_calculate_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L19119):**
 
   ```lm2
   crypto\mbedtls\mbedtls_lms_calculate_public_key(input_ctx input_priv_ctx)
@@ -1327,14 +1327,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b8b4c0116dbc9f6c).
 
-- [`crypto\mbedtls_lms_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L10955)
+- [`crypto\mbedtls_lms_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L14957)
 
   This function exports an LMS public key from a LMS public context that already contains a public key.
 
   **Result:** `0` on success.
   A non-zero error code on failure.
 
-  **Call shape [`mbedtls_lms_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L10955):**
+  **Call shape [`mbedtls_lms_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L14957):**
 
   ```lm2
   crypto\mbedtls\mbedtls_lms_export_public_key(input_ctx input_key input_key_size input_key_len)
@@ -1346,14 +1346,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7e6cdaf59064ac3f).
 
-- [`crypto\mbedtls_lms_generate_private_key`](../../docs/core_catalog/bindings/crypto.lm2#L17136)
+- [`crypto\mbedtls_lms_generate_private_key`](../../docs/core_catalog/bindings/crypto.lm2#L19060)
 
   This function generates an LMS private key, and stores in into an LMS private context.
 
   **Result:** `0` on success.
   A non-zero error code on failure.
 
-  **Call shape [`mbedtls_lms_generate_private_key`](../../docs/core_catalog/bindings/crypto.lm2#L17136):**
+  **Call shape [`mbedtls_lms_generate_private_key`](../../docs/core_catalog/bindings/crypto.lm2#L19060):**
 
   ```lm2
   crypto\mbedtls\mbedtls_lms_generate_private_key(input_ctx input_type input_otstype input_f_rng input_p_rng input_seed input_seed_size)
@@ -1365,14 +1365,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_25c5ee8003093d28).
 
-- [`crypto\mbedtls_lms_import_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L17195)
+- [`crypto\mbedtls_lms_import_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L19104)
 
   This function imports an LMS public key into a public LMS context.
 
   **Result:** `0` on success.
   A non-zero error code on failure.
 
-  **Call shape [`mbedtls_lms_import_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L17195):**
+  **Call shape [`mbedtls_lms_import_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L19104):**
 
   ```lm2
   crypto\mbedtls\mbedtls_lms_import_public_key(input_ctx input_key input_key_size)
@@ -1384,11 +1384,11 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1dc953e8d87dd72f).
 
-- [`crypto\mbedtls_lms_private_free`](../../docs/core_catalog/bindings/crypto.lm2#L21334)
+- [`crypto\mbedtls_lms_private_free`](../../docs/core_catalog/bindings/crypto.lm2#L24879)
 
   This function uninitializes an LMS private context
 
-  **Call shape [`mbedtls_lms_private_free`](../../docs/core_catalog/bindings/crypto.lm2#L21334):**
+  **Call shape [`mbedtls_lms_private_free`](../../docs/core_catalog/bindings/crypto.lm2#L24879):**
 
   ```lm2
   crypto\mbedtls\mbedtls_lms_private_free(input_ctx)
@@ -1400,11 +1400,11 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_77b463137e368745).
 
-- [`crypto\mbedtls_lms_private_init`](../../docs/core_catalog/bindings/crypto.lm2#L21340)
+- [`crypto\mbedtls_lms_private_init`](../../docs/core_catalog/bindings/crypto.lm2#L24885)
 
   This function initializes an LMS private context
 
-  **Call shape [`mbedtls_lms_private_init`](../../docs/core_catalog/bindings/crypto.lm2#L21340):**
+  **Call shape [`mbedtls_lms_private_init`](../../docs/core_catalog/bindings/crypto.lm2#L24885):**
 
   ```lm2
   crypto\mbedtls\mbedtls_lms_private_init(input_ctx)
@@ -1416,11 +1416,11 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1a5997beae8ef7a3).
 
-- [`crypto\mbedtls_lms_public_free`](../../docs/core_catalog/bindings/crypto.lm2#L21350)
+- [`crypto\mbedtls_lms_public_free`](../../docs/core_catalog/bindings/crypto.lm2#L24895)
 
   This function uninitializes an LMS public context
 
-  **Call shape [`mbedtls_lms_public_free`](../../docs/core_catalog/bindings/crypto.lm2#L21350):**
+  **Call shape [`mbedtls_lms_public_free`](../../docs/core_catalog/bindings/crypto.lm2#L24895):**
 
   ```lm2
   crypto\mbedtls\mbedtls_lms_public_free(input_ctx)
@@ -1432,11 +1432,11 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b8ea7de770932be1).
 
-- [`crypto\mbedtls_lms_public_init`](../../docs/core_catalog/bindings/crypto.lm2#L21356)
+- [`crypto\mbedtls_lms_public_init`](../../docs/core_catalog/bindings/crypto.lm2#L24901)
 
   This function initializes an LMS public context
 
-  **Call shape [`mbedtls_lms_public_init`](../../docs/core_catalog/bindings/crypto.lm2#L21356):**
+  **Call shape [`mbedtls_lms_public_init`](../../docs/core_catalog/bindings/crypto.lm2#L24901):**
 
   ```lm2
   crypto\mbedtls\mbedtls_lms_public_init(input_ctx)
@@ -1448,14 +1448,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f36194e9291824a1).
 
-- [`crypto\mbedtls_lms_sign`](../../docs/core_catalog/bindings/crypto.lm2#L17163)
+- [`crypto\mbedtls_lms_sign`](../../docs/core_catalog/bindings/crypto.lm2#L19087)
 
   This function creates a LMS signature, using a LMS context that contains unused private keys.
 
   **Result:** `0` on success.
   A non-zero error code on failure.
 
-  **Call shape [`mbedtls_lms_sign`](../../docs/core_catalog/bindings/crypto.lm2#L17163):**
+  **Call shape [`mbedtls_lms_sign`](../../docs/core_catalog/bindings/crypto.lm2#L19087):**
 
   ```lm2
   crypto\mbedtls\mbedtls_lms_sign(input_ctx input_f_rng input_p_rng input_msg input_msg_size input_sig input_sig_size input_sig_len)
@@ -1467,14 +1467,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_edd338d36a379db5).
 
-- [`crypto\mbedtls_lms_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10976)
+- [`crypto\mbedtls_lms_verify`](../../docs/core_catalog/bindings/crypto.lm2#L14938)
 
   This function verifies a LMS signature, using a LMS context that contains a public key.
 
   **Result:** `0` on successful verification.
   A non-zero error code on failure.
 
-  **Call shape [`mbedtls_lms_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10976):**
+  **Call shape [`mbedtls_lms_verify`](../../docs/core_catalog/bindings/crypto.lm2#L14938):**
 
   ```lm2
   crypto\mbedtls\mbedtls_lms_verify(input_ctx input_msg input_msg_size input_sig input_sig_size)
@@ -1486,7 +1486,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_20a46d5fbf27924b).
 
-- [`crypto\mbedtls_mpi_safe_cond_assign`](../../docs/core_catalog/bindings/crypto.lm2#L17477)
+- [`crypto\mbedtls_mpi_safe_cond_assign`](../../docs/core_catalog/bindings/crypto.lm2#L19612)
 
   Perform a safe conditional copy of MPI which doesn't reveal whether the condition was true or not.
 
@@ -1494,7 +1494,7 @@ Select a key and message or hash format; verification reports whether the signat
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_mpi_safe_cond_assign`](../../docs/core_catalog/bindings/crypto.lm2#L17477):**
+  **Call shape [`mbedtls_mpi_safe_cond_assign`](../../docs/core_catalog/bindings/crypto.lm2#L19612):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_safe_cond_assign(input_X input_Y input_assign)
@@ -1506,13 +1506,13 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f9591b3d5804a1a8).
 
-- [`crypto\mbedtls_pk_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18250)
+- [`crypto\mbedtls_pk_sign`](../../docs/core_catalog/bindings/crypto.lm2#L20159)
 
   Make signature, including padding if relevant.
 
   **Result:** 0 on success, or a specific error code.
 
-  **Call shape [`mbedtls_pk_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18250):**
+  **Call shape [`mbedtls_pk_sign`](../../docs/core_catalog/bindings/crypto.lm2#L20159):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_sign(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
@@ -1524,13 +1524,13 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ce172ca14aa133e4).
 
-- [`crypto\mbedtls_pk_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13075)
+- [`crypto\mbedtls_pk_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13409)
 
   Make signature given a signature type.
 
   **Result:** 0 on success, or a specific error code.
 
-  **Call shape [`mbedtls_pk_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13075):**
+  **Call shape [`mbedtls_pk_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13409):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_sign_ext(input_pk_type input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
@@ -1542,7 +1542,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0bf3a46353a49e4c).
 
-- [`crypto\mbedtls_pk_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18170)
+- [`crypto\mbedtls_pk_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L20129)
 
   Restartable version of `mbedtls_pk_sign`()
 
@@ -1550,7 +1550,7 @@ Select a key and message or hash format; verification reports whether the signat
   #MBEDTLS_ERR_ECP_IN_PROGRESS if maximum number of
   operations was reached: see `mbedtls_ecp_set_max_ops`().
 
-  **Call shape [`mbedtls_pk_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18170):**
+  **Call shape [`mbedtls_pk_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L20129):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_sign_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng input_rs_ctx)
@@ -1562,13 +1562,13 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b8a45646325302d2).
 
-- [`crypto\mbedtls_pkcs7_signed_data_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18288)
+- [`crypto\mbedtls_pkcs7_signed_data_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20229)
 
   Verification of PKCS #7 signature against a caller-supplied certificate.
 
   **Result:** 0 if the signature verifies, or a negative error code on failure.
 
-  **Call shape [`mbedtls_pkcs7_signed_data_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18288):**
+  **Call shape [`mbedtls_pkcs7_signed_data_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20229):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs7_signed_data_verify(input_pkcs7 input_cert input_data input_datalen)
@@ -1580,13 +1580,13 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b646b5b8b994f287).
 
-- [`crypto\mbedtls_pkcs7_signed_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18305)
+- [`crypto\mbedtls_pkcs7_signed_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20246)
 
   Verification of PKCS #7 signature against a caller-supplied certificate.
 
   **Result:** 0 if the signature verifies, or a negative error code on failure.
 
-  **Call shape [`mbedtls_pkcs7_signed_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18305):**
+  **Call shape [`mbedtls_pkcs7_signed_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20246):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs7_signed_hash_verify(input_pkcs7 input_cert input_hash input_hashlen)
@@ -1598,14 +1598,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_165ef04735ac06a9).
 
-- [`crypto\mbedtls_rsa_pkcs1_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18788)
+- [`crypto\mbedtls_rsa_pkcs1_sign`](../../docs/core_catalog/bindings/crypto.lm2#L20678)
 
   This function performs a private RSA operation to sign a message digest using PKCS#1.
 
   **Result:** `0` if the signing operation was successful.
   An `MBEDTLS_ERR_RSA_XXX` error code on failure.
 
-  **Call shape [`mbedtls_rsa_pkcs1_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18788):**
+  **Call shape [`mbedtls_rsa_pkcs1_sign`](../../docs/core_catalog/bindings/crypto.lm2#L20678):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_pkcs1_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
@@ -1617,14 +1617,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3b0e3359c402079f).
 
-- [`crypto\mbedtls_rsa_rsassa_pkcs1_v15_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18808)
+- [`crypto\mbedtls_rsa_rsassa_pkcs1_v15_sign`](../../docs/core_catalog/bindings/crypto.lm2#L20698)
 
   This function performs a PKCS#1 v1.5 signature operation (RSASSA-PKCS1-v1_5-SIGN).
 
   **Result:** `0` if the signing operation was successful.
   An `MBEDTLS_ERR_RSA_XXX` error code on failure.
 
-  **Call shape [`mbedtls_rsa_rsassa_pkcs1_v15_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18808):**
+  **Call shape [`mbedtls_rsa_rsassa_pkcs1_v15_sign`](../../docs/core_catalog/bindings/crypto.lm2#L20698):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
@@ -1636,14 +1636,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_77c46faeda6c458b).
 
-- [`crypto\mbedtls_rsa_rsassa_pss_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18827)
+- [`crypto\mbedtls_rsa_rsassa_pss_sign`](../../docs/core_catalog/bindings/crypto.lm2#L20717)
 
   This function performs a PKCS#1 v2.1 PSS signature operation (RSASSA-PSS-SIGN).
 
   **Result:** `0` if the signing operation was successful.
   An `MBEDTLS_ERR_RSA_XXX` error code on failure.
 
-  **Call shape [`mbedtls_rsa_rsassa_pss_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18827):**
+  **Call shape [`mbedtls_rsa_rsassa_pss_sign`](../../docs/core_catalog/bindings/crypto.lm2#L20717):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
@@ -1655,14 +1655,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8760e18315731946).
 
-- [`crypto\mbedtls_rsa_rsassa_pss_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L18758)
+- [`crypto\mbedtls_rsa_rsassa_pss_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L20751)
 
   This function performs a PKCS#1 v2.1 PSS signature operation (RSASSA-PSS-SIGN).
 
   **Result:** `0` if the signing operation was successful.
   An `MBEDTLS_ERR_RSA_XXX` error code on failure.
 
-  **Call shape [`mbedtls_rsa_rsassa_pss_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L18758):**
+  **Call shape [`mbedtls_rsa_rsassa_pss_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L20751):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign_ext(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_saltlen input_sig)
@@ -1685,13 +1685,13 @@ An ECDSA context connects curve parameters, a key and the message hash.
 | `r`, `s`, `sig`, `slen`, `sig_size` | Low-level sign/verify uses an MPI r/s pair; read/write_signature uses an encoded signature with length/capacity. |
 | `der`, `der_len`, `der_size`, `raw`, `raw_size`, `raw_len` | DER/raw conversion reads the source and writes the target, with separate input size, output capacity and actual length. |
 
-- [`crypto\mbedtls_ecdsa_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L9859)
+- [`crypto\mbedtls_ecdsa_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L12076)
 
   This function checks whether a given group can be used for ECDSA.
 
   **Result:** `1` if the group can be used, `0` otherwise
 
-  **Call shape [`mbedtls_ecdsa_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L9859):**
+  **Call shape [`mbedtls_ecdsa_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L12076):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_can_do(input_gid)
@@ -1703,7 +1703,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0b17f78b1f5992b4).
 
-- [`crypto\mbedtls_ecdsa_der_to_raw`](../../docs/core_catalog/bindings/crypto.lm2#L20560)
+- [`crypto\mbedtls_ecdsa_der_to_raw`](../../docs/core_catalog/bindings/crypto.lm2#L23114)
 
   Convert an ECDSA signature from DER ASN.1 format to raw format.
 
@@ -1714,7 +1714,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   #MBEDTLS_ERR_ASN1_INVALID_DATA if the data in
   An `MBEDTLS_ERR_ASN1_xxx` error code if
 
-  **Call shape [`mbedtls_ecdsa_der_to_raw`](../../docs/core_catalog/bindings/crypto.lm2#L20560):**
+  **Call shape [`mbedtls_ecdsa_der_to_raw`](../../docs/core_catalog/bindings/crypto.lm2#L23114):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_der_to_raw(input_bits input_der input_der_len input_raw input_raw_size input_raw_len)
@@ -1726,7 +1726,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_db77b32522c81716).
 
-- [`crypto\mbedtls_ecdsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L21164)
+- [`crypto\mbedtls_ecdsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L24709)
 
   This function frees an ECDSA context.
 
@@ -1750,7 +1750,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecdsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L21164):**
+  **Call shape [`mbedtls_ecdsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L24709):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_free(input_ctx)
@@ -1762,14 +1762,14 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8f853deb2e8076cf).
 
-- [`crypto\mbedtls_ecdsa_from_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L15968)
+- [`crypto\mbedtls_ecdsa_from_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L18035)
 
   This function sets up an ECDSA context from an EC key pair.
 
   **Result:** `0` on success.
   An `MBEDTLS_ERR_ECP_XXX` code on failure.
 
-  **Call shape [`mbedtls_ecdsa_from_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L15968):**
+  **Call shape [`mbedtls_ecdsa_from_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L18035):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_from_keypair(input_ctx input_key)
@@ -1781,7 +1781,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a1adb12e3ba678f7).
 
-- [`crypto\mbedtls_ecdsa_genkey`](../../docs/core_catalog/bindings/crypto.lm2#L16040)
+- [`crypto\mbedtls_ecdsa_genkey`](../../docs/core_catalog/bindings/crypto.lm2#L17948)
 
   This function generates an ECDSA keypair on the given curve.
 
@@ -1808,7 +1808,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecdsa_genkey`](../../docs/core_catalog/bindings/crypto.lm2#L16040):**
+  **Call shape [`mbedtls_ecdsa_genkey`](../../docs/core_catalog/bindings/crypto.lm2#L17948):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_genkey(input_ctx input_gid input_f_rng input_p_rng)
@@ -1820,7 +1820,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_141e1902bb439490).
 
-- [`crypto\mbedtls_ecdsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L21170)
+- [`crypto\mbedtls_ecdsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L24715)
 
   This function initializes an ECDSA context.
 
@@ -1844,7 +1844,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecdsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L21170):**
+  **Call shape [`mbedtls_ecdsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L24715):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_init(input_ctx)
@@ -1856,7 +1856,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0959a065d2bc5b94).
 
-- [`crypto\mbedtls_ecdsa_raw_to_der`](../../docs/core_catalog/bindings/crypto.lm2#L20587)
+- [`crypto\mbedtls_ecdsa_raw_to_der`](../../docs/core_catalog/bindings/crypto.lm2#L23141)
 
   Convert an ECDSA signature from raw format to DER ASN.1 format.
 
@@ -1867,7 +1867,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   #MBEDTLS_ERR_ASN1_INVALID_DATA if one of the
   numbers in the signature is 0.
 
-  **Call shape [`mbedtls_ecdsa_raw_to_der`](../../docs/core_catalog/bindings/crypto.lm2#L20587):**
+  **Call shape [`mbedtls_ecdsa_raw_to_der`](../../docs/core_catalog/bindings/crypto.lm2#L23141):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_raw_to_der(input_bits input_raw input_raw_len input_der input_der_size input_der_len)
@@ -1879,7 +1879,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0a1fbed4e22ae1dd).
 
-- [`crypto\mbedtls_ecdsa_read_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15993)
+- [`crypto\mbedtls_ecdsa_read_signature`](../../docs/core_catalog/bindings/crypto.lm2#L17930)
 
   This function reads and verifies an ECDSA signature.
 
@@ -1910,7 +1910,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecdsa_read_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15993):**
+  **Call shape [`mbedtls_ecdsa_read_signature`](../../docs/core_catalog/bindings/crypto.lm2#L17930):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_read_signature(input_ctx input_hash input_hlen input_sig input_slen)
@@ -1922,7 +1922,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9c3c5b0aadc4e2ca).
 
-- [`crypto\mbedtls_ecdsa_read_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16022)
+- [`crypto\mbedtls_ecdsa_read_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L17905)
 
   This function reads and verifies an ECDSA signature, in a restartable way.
 
@@ -1935,7 +1935,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   Another `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_ERR_MPI_XXX`
   error code on failure for any other reason.
 
-  **Call shape [`mbedtls_ecdsa_read_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16022):**
+  **Call shape [`mbedtls_ecdsa_read_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L17905):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_read_signature_restartable(input_ctx input_hash input_hlen input_sig input_slen input_rs_ctx)
@@ -1947,11 +1947,11 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_efa19559292f285b).
 
-- [`crypto\mbedtls_ecdsa_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L21181)
+- [`crypto\mbedtls_ecdsa_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L24726)
 
   Free the components of a restart context.
 
-  **Call shape [`mbedtls_ecdsa_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L21181):**
+  **Call shape [`mbedtls_ecdsa_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L24726):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_restart_free(input_ctx)
@@ -1963,11 +1963,11 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d54335d9d5f6c8a7).
 
-- [`crypto\mbedtls_ecdsa_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L21187)
+- [`crypto\mbedtls_ecdsa_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L24732)
 
   Initialize a restart context.
 
-  **Call shape [`mbedtls_ecdsa_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L21187):**
+  **Call shape [`mbedtls_ecdsa_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L24732):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_restart_init(input_ctx)
@@ -1979,7 +1979,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6e75b8ceb002aafd).
 
-- [`crypto\mbedtls_ecdsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16595)
+- [`crypto\mbedtls_ecdsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18551)
 
   This function computes the ECDSA signature of a previously-hashed message.
 
@@ -1987,7 +1987,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   An `MBEDTLS_ERR_ECP_XXX`
   or `MBEDTLS_MPI_XXX` error code on failure.
 
-  **Call shape [`mbedtls_ecdsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16595):**
+  **Call shape [`mbedtls_ecdsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18551):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_sign(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng)
@@ -1999,7 +1999,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_70bab30f4955b1d8).
 
-- [`crypto\mbedtls_ecdsa_sign_det_ext`](../../docs/core_catalog/bindings/crypto.lm2#L16663)
+- [`crypto\mbedtls_ecdsa_sign_det_ext`](../../docs/core_catalog/bindings/crypto.lm2#L18522)
 
   This function computes the ECDSA signature of a previously-hashed message, deterministic version.
 
@@ -2007,7 +2007,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX`
   error code on failure.
 
-  **Call shape [`mbedtls_ecdsa_sign_det_ext`](../../docs/core_catalog/bindings/crypto.lm2#L16663):**
+  **Call shape [`mbedtls_ecdsa_sign_det_ext`](../../docs/core_catalog/bindings/crypto.lm2#L18522):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_sign_det_ext(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind)
@@ -2019,7 +2019,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_df5e2bc4f6055e11).
 
-- [`crypto\mbedtls_ecdsa_sign_det_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16631)
+- [`crypto\mbedtls_ecdsa_sign_det_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18625)
 
   This function computes the ECDSA signature of a previously-hashed message, in a restartable way.
 
@@ -2031,7 +2031,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   MBEDTLS_ERR_MPI_XXX or `MBEDTLS_ERR_ASN1_XXX`
   error code on failure.
 
-  **Call shape [`mbedtls_ecdsa_sign_det_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16631):**
+  **Call shape [`mbedtls_ecdsa_sign_det_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18625):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_sign_det_restartable(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind input_rs_ctx)
@@ -2043,7 +2043,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8410853f69de36e7).
 
-- [`crypto\mbedtls_ecdsa_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16701)
+- [`crypto\mbedtls_ecdsa_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18589)
 
   This function computes the ECDSA signature of a previously-hashed message, in a restartable way.
 
@@ -2055,7 +2055,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   MBEDTLS_ERR_MPI_XXX or `MBEDTLS_ERR_ASN1_XXX`
   error code on failure.
 
-  **Call shape [`mbedtls_ecdsa_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16701):**
+  **Call shape [`mbedtls_ecdsa_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18589):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_sign_restartable(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng input_f_rng_blind input_p_rng_blind input_rs_ctx)
@@ -2067,7 +2067,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e093ad92f6da291c).
 
-- [`crypto\mbedtls_ecdsa_verify`](../../docs/core_catalog/bindings/crypto.lm2#L16318)
+- [`crypto\mbedtls_ecdsa_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18220)
 
   This function verifies the ECDSA signature of a previously-hashed message.
 
@@ -2075,7 +2075,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX`
   error code on failure.
 
-  **Call shape [`mbedtls_ecdsa_verify`](../../docs/core_catalog/bindings/crypto.lm2#L16318):**
+  **Call shape [`mbedtls_ecdsa_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18220):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_verify(input_grp input_buf input_blen input_Q input_r input_s)
@@ -2087,7 +2087,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_aafd7febd64749d5).
 
-- [`crypto\mbedtls_ecdsa_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16346)
+- [`crypto\mbedtls_ecdsa_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18248)
 
   This function verifies the ECDSA signature of a previously-hashed message, in a restartable manner
 
@@ -2097,7 +2097,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX`
   error code on failure.
 
-  **Call shape [`mbedtls_ecdsa_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16346):**
+  **Call shape [`mbedtls_ecdsa_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18248):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_verify_restartable(input_grp input_buf input_blen input_Q input_r input_s input_rs_ctx)
@@ -2109,7 +2109,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2d9cc34047b48395).
 
-- [`crypto\mbedtls_ecdsa_write_signature`](../../docs/core_catalog/bindings/crypto.lm2#L16074)
+- [`crypto\mbedtls_ecdsa_write_signature`](../../docs/core_catalog/bindings/crypto.lm2#L17982)
 
   This function computes the ECDSA signature and writes it to a buffer, serialized as defined in RFC-4492: Elliptic Curve Cryptography (ECC) Cipher Suites for Transport Layer Security (TLS) .
 
@@ -2136,7 +2136,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecdsa_write_signature`](../../docs/core_catalog/bindings/crypto.lm2#L16074):**
+  **Call shape [`mbedtls_ecdsa_write_signature`](../../docs/core_catalog/bindings/crypto.lm2#L17982):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_write_signature(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng)
@@ -2148,7 +2148,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fb7b3ec2a8d82e19).
 
-- [`crypto\mbedtls_ecdsa_write_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16111)
+- [`crypto\mbedtls_ecdsa_write_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18019)
 
   This function computes the ECDSA signature and writes it to a buffer, in a restartable way.
 
@@ -2157,7 +2157,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   operations was reached: see `mbedtls_ecp_set_max_ops`().
   Another `MBEDTLS_ERR_ECP_XXX`, `MBEDTLS_ERR_MPI_XXX` or
 
-  **Call shape [`mbedtls_ecdsa_write_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16111):**
+  **Call shape [`mbedtls_ecdsa_write_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18019):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_write_signature_restartable(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng input_rs_ctx)
@@ -2179,7 +2179,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 | `input`, `input_length`, `hash`, `hash_length` | Sign/verify_message takes message bytes; sign/verify_hash takes a completed digest. Lengths are bytes. |
 | `signature`, `signature_size`, `signature_length`, `mac`, `mac_size`, `mac_length` | Sign/finish writes a result with explicit capacity; verify reads a signature. Output length pointers receive the actual size. |
 
-- [`crypto\psa_mac_sign_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20119)
+- [`crypto\psa_mac_sign_finish`](../../docs/core_catalog/bindings/crypto.lm2#L22043)
 
   Finish the calculation of the MAC of a message.
 
@@ -2220,7 +2220,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`psa_mac_sign_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20119):**
+  **Call shape [`psa_mac_sign_finish`](../../docs/core_catalog/bindings/crypto.lm2#L22043):**
 
   ```lm2
   crypto\mbedtls\psa_mac_sign_finish(input_operation input_mac input_mac_size input_mac_length)
@@ -2232,7 +2232,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_302d9355181427fb).
 
-- [`crypto\psa_mac_sign_setup`](../../docs/core_catalog/bindings/crypto.lm2#L20075)
+- [`crypto\psa_mac_sign_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21999)
 
   Set up a multipart MAC calculation operation.
 
@@ -2274,7 +2274,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`psa_mac_sign_setup`](../../docs/core_catalog/bindings/crypto.lm2#L20075):**
+  **Call shape [`psa_mac_sign_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21999):**
 
   ```lm2
   crypto\mbedtls\psa_mac_sign_setup(input_operation input_key input_alg)
@@ -2286,7 +2286,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6ae960f8bc813cac).
 
-- [`crypto\psa_sign_hash`](../../docs/core_catalog/bindings/crypto.lm2#L13250)
+- [`crypto\psa_sign_hash`](../../docs/core_catalog/bindings/crypto.lm2#L13741)
 
   Sign a hash or short message with a private key.
 
@@ -2312,7 +2312,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_sign_hash`](../../docs/core_catalog/bindings/crypto.lm2#L13250):**
+  **Call shape [`psa_sign_hash`](../../docs/core_catalog/bindings/crypto.lm2#L13741):**
 
   ```lm2
   crypto\mbedtls\psa_sign_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_size input_signature_length)
@@ -2324,7 +2324,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8bb76f84ec6d30e9).
 
-- [`crypto\psa_sign_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21840)
+- [`crypto\psa_sign_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25385)
 
   Abort a sign hash operation.
 
@@ -2337,7 +2337,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_sign_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21840):**
+  **Call shape [`psa_sign_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25385):**
 
   ```lm2
   crypto\mbedtls\psa_sign_hash_abort(input_operation)
@@ -2349,7 +2349,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_69c49da692b31613).
 
-- [`crypto\psa_sign_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L20422)
+- [`crypto\psa_sign_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L22346)
 
   Continue and eventually complete the action of signing a hash or short message with a private key, in an interruptible manner.
 
@@ -2387,7 +2387,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   implementation-dependent whether a failure to initialize results in
   this error code.
 
-  **Call shape [`psa_sign_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L20422):**
+  **Call shape [`psa_sign_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L22346):**
 
   ```lm2
   crypto\mbedtls\psa_sign_hash_complete(input_operation input_signature input_signature_size input_signature_length)
@@ -2399,14 +2399,14 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f7b6fdd6c2f64a8c).
 
-- [`crypto\psa_sign_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L9771)
+- [`crypto\psa_sign_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L24394)
 
   Get the number of ops that a hash signing operation has taken so far. If the operation has completed, then this will represent the number of ops required for the entire operation. After initialization or calling psa_sign_hash_interruptible_abort() on the operation, a value of 0 will be returned.
 
   **Result:** Number of ops that the operation has taken so
   far.
 
-  **Call shape [`psa_sign_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L9771):**
+  **Call shape [`psa_sign_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L24394):**
 
   ```lm2
   crypto\mbedtls\psa_sign_hash_get_num_ops(input_operation)
@@ -2418,9 +2418,9 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c39097a504378de3).
 
-- [`crypto\psa_sign_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20656)
+- [`crypto\psa_sign_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23345)
 
-  **Call shape [`psa_sign_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20656):**
+  **Call shape [`psa_sign_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23345):**
 
   ```lm2
   crypto\mbedtls\psa_sign_hash_interruptible_operation_init()
@@ -2432,7 +2432,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3a560acf0821d733).
 
-- [`crypto\psa_sign_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L20387)
+- [`crypto\psa_sign_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L22311)
 
   Start signing a hash or short message with a private key, in an interruptible manner.
 
@@ -2462,7 +2462,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_sign_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L20387):**
+  **Call shape [`psa_sign_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L22311):**
 
   ```lm2
   crypto\mbedtls\psa_sign_hash_start(input_operation input_key input_alg input_hash input_hash_length)
@@ -2474,7 +2474,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_867ffa6e3de19643).
 
-- [`crypto\psa_sign_message`](../../docs/core_catalog/bindings/crypto.lm2#L13374)
+- [`crypto\psa_sign_message`](../../docs/core_catalog/bindings/crypto.lm2#L13865)
 
   Sign a message with a private key. For hash-and-sign algorithms, this includes the hashing step.
 
@@ -2504,7 +2504,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_sign_message`](../../docs/core_catalog/bindings/crypto.lm2#L13374):**
+  **Call shape [`psa_sign_message`](../../docs/core_catalog/bindings/crypto.lm2#L13865):**
 
   ```lm2
   crypto\mbedtls\psa_sign_message(input_key input_alg input_input input_input_length input_signature input_signature_size input_signature_length)
@@ -2516,7 +2516,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a8e8c0e9c81efc16).
 
-- [`crypto\psa_verify_message`](../../docs/core_catalog/bindings/crypto.lm2#L13466)
+- [`crypto\psa_verify_message`](../../docs/core_catalog/bindings/crypto.lm2#L13706)
 
   Verify the signature of a message with a public key, using a hash-and-sign verification algorithm.
 
@@ -2542,7 +2542,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_verify_message`](../../docs/core_catalog/bindings/crypto.lm2#L13466):**
+  **Call shape [`psa_verify_message`](../../docs/core_catalog/bindings/crypto.lm2#L13706):**
 
   ```lm2
   crypto\mbedtls\psa_verify_message(input_key input_alg input_input input_input_length input_signature input_signature_length)
@@ -2554,7 +2554,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3a28758fc64492e6).
 
-- [`crypto\psa_verify_hash`](../../docs/core_catalog/bindings/crypto.lm2#L13405)
+- [`crypto\psa_verify_hash`](../../docs/core_catalog/bindings/crypto.lm2#L13645)
 
   Verify the signature of a hash or short message using a public key.
 
@@ -2577,7 +2577,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_verify_hash`](../../docs/core_catalog/bindings/crypto.lm2#L13405):**
+  **Call shape [`psa_verify_hash`](../../docs/core_catalog/bindings/crypto.lm2#L13645):**
 
   ```lm2
   crypto\mbedtls\psa_verify_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_length)
@@ -2589,7 +2589,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c7817cb9c14792d5).
 
-- [`crypto\psa_verify_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21854)
+- [`crypto\psa_verify_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25399)
 
   Abort a verify hash operation.
 
@@ -2602,7 +2602,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_verify_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21854):**
+  **Call shape [`psa_verify_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25399):**
 
   ```lm2
   crypto\mbedtls\psa_verify_hash_abort(input_operation)
@@ -2614,7 +2614,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_76191315bae09984).
 
-- [`crypto\psa_verify_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L21875)
+- [`crypto\psa_verify_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L25420)
 
   Continue and eventually complete the action of reading and verifying a hash or short message signed with a private key, in an interruptible manner.
 
@@ -2649,7 +2649,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   implementation-dependent whether a failure to initialize results in
   this error code.
 
-  **Call shape [`psa_verify_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L21875):**
+  **Call shape [`psa_verify_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L25420):**
 
   ```lm2
   crypto\mbedtls\psa_verify_hash_complete(input_operation)
@@ -2661,14 +2661,14 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a907a2382f559583).
 
-- [`crypto\psa_verify_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L9786)
+- [`crypto\psa_verify_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L24409)
 
   Get the number of ops that a hash verification operation has taken so far. If the operation has completed, then this will represent the number of ops required for the entire operation. After initialization or calling \c psa_verify_hash_interruptible_abort() on the operation, a value of 0 will be returned.
 
   **Result:** Number of ops that the operation has taken so
   far.
 
-  **Call shape [`psa_verify_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L9786):**
+  **Call shape [`psa_verify_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L24409):**
 
   ```lm2
   crypto\mbedtls\psa_verify_hash_get_num_ops(input_operation)
@@ -2680,9 +2680,9 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9e821459eab8605d).
 
-- [`crypto\psa_verify_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20664)
+- [`crypto\psa_verify_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23353)
 
-  **Call shape [`psa_verify_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20664):**
+  **Call shape [`psa_verify_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23353):**
 
   ```lm2
   crypto\mbedtls\psa_verify_hash_interruptible_operation_init()
@@ -2694,7 +2694,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b9ae587a4f4d3b72).
 
-- [`crypto\psa_verify_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L20458)
+- [`crypto\psa_verify_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L22382)
 
   Start reading and verifying a hash or short message, in an interruptible manner.
 
@@ -2725,7 +2725,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_verify_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L20458):**
+  **Call shape [`psa_verify_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L22382):**
 
   ```lm2
   crypto\mbedtls\psa_verify_hash_start(input_operation input_key input_alg input_hash input_hash_length input_signature input_signature_length)

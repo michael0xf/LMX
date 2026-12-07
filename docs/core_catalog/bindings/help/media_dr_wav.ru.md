@@ -14,7 +14,7 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pOut` | `@float` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -23,9 +23,9 @@ DRWAV_API void drwav_alaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size
 
 function низкого уровня для преобразования выборок по закону A в выборки с плавающей запятой IEEE 32-bit.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_alaw_to_f32`](../audio.lm2#L3592):**
+**Форма вызова [`drwav_alaw_to_f32`](../audio.lm2#L4298):**
 
 ```lm2
 audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
@@ -43,8 +43,8 @@ audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@c.drwav_int16` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int16` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -53,9 +53,9 @@ DRWAV_API void drwav_alaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn 
 
 function низкого уровня для преобразования выборок A-law в подписанные 16-битные выборки PCM.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_alaw_to_s16`](../audio.lm2#L3303):**
+**Форма вызова [`drwav_alaw_to_s16`](../audio.lm2#L3939):**
 
 ```lm2
 audio\dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
@@ -73,8 +73,8 @@ audio\dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@c.drwav_int32` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int32` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -83,9 +83,9 @@ DRWAV_API void drwav_alaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn 
 
 function низкого уровня для преобразования выборок A-law в подписанные 32-битные выборки PCM.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_alaw_to_s32`](../audio.lm2#L3384):**
+**Форма вызова [`drwav_alaw_to_s32`](../audio.lm2#L4020):**
 
 ```lm2
 audio\dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
@@ -103,15 +103,17 @@ audio\dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `data` | `@const_drwav_uint8` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 DRWAV_API float drwav_bytes_to_f32 ( const drwav_uint8 * data )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`drwav_bytes_to_f32`](../audio.lm2#L2411):**
+**Форма вызова [`drwav_bytes_to_f32`](../audio.lm2#L4407):**
 
 ```lm2
 audio\dr_wav\drwav_bytes_to_f32(input_data)
@@ -131,15 +133,17 @@ audio\dr_wav\drwav_bytes_to_f32(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `data` | `@const_drwav_uint8` | — |
+
+**Тип результата LMX:** `drwav_int16`.
 
 ```c
 DRWAV_API drwav_int16 drwav_bytes_to_s16 ( const drwav_uint8 * data )
 ```
 
-**Native result:** `drwav_int16`.
+**Нативный результат:** `drwav_int16`.
 
-**Форма вызова [`drwav_bytes_to_s16`](../audio.lm2#L2356):**
+**Форма вызова [`drwav_bytes_to_s16`](../audio.lm2#L4352):**
 
 ```lm2
 audio\dr_wav\drwav_bytes_to_s16(input_data)
@@ -159,15 +163,17 @@ audio\dr_wav\drwav_bytes_to_s16(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `data` | `@const_drwav_uint8` | — |
+
+**Тип результата LMX:** `drwav_int32`.
 
 ```c
 DRWAV_API drwav_int32 drwav_bytes_to_s32 ( const drwav_uint8 * data )
 ```
 
-**Native result:** `drwav_int32`.
+**Нативный результат:** `drwav_int32`.
 
-**Форма вызова [`drwav_bytes_to_s32`](../audio.lm2#L2365):**
+**Форма вызова [`drwav_bytes_to_s32`](../audio.lm2#L4361):**
 
 ```lm2
 audio\dr_wav\drwav_bytes_to_s32(input_data)
@@ -187,15 +193,17 @@ audio\dr_wav\drwav_bytes_to_s32(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `data` | `@const_drwav_uint8` | — |
+
+**Тип результата LMX:** `drwav_int64`.
 
 ```c
 DRWAV_API drwav_int64 drwav_bytes_to_s64 ( const drwav_uint8 * data )
 ```
 
-**Native result:** `drwav_int64`.
+**Нативный результат:** `drwav_int64`.
 
-**Форма вызова [`drwav_bytes_to_s64`](../audio.lm2#L2374):**
+**Форма вызова [`drwav_bytes_to_s64`](../audio.lm2#L4370):**
 
 ```lm2
 audio\dr_wav\drwav_bytes_to_s64(input_data)
@@ -215,7 +223,9 @@ audio\dr_wav\drwav_bytes_to_s64(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `data` | `@const_drwav_uint8` | — |
+
+**Тип результата LMX:** `drwav_uint16`.
 
 ```c
 DRWAV_API drwav_uint16 drwav_bytes_to_u16 ( const drwav_uint8 * data )
@@ -223,9 +233,9 @@ DRWAV_API drwav_uint16 drwav_bytes_to_u16 ( const drwav_uint8 * data )
 
 Преобразует byte из stream WAV в размерный type с собственным порядком byte.
 
-**Native result:** `drwav_uint16`.
+**Нативный результат:** `drwav_uint16`.
 
-**Форма вызова [`drwav_bytes_to_u16`](../audio.lm2#L2384):**
+**Форма вызова [`drwav_bytes_to_u16`](../audio.lm2#L4380):**
 
 ```lm2
 audio\dr_wav\drwav_bytes_to_u16(input_data)
@@ -243,15 +253,17 @@ audio\dr_wav\drwav_bytes_to_u16(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `data` | `@const_drwav_uint8` | — |
+
+**Тип результата LMX:** `drwav_uint32`.
 
 ```c
 DRWAV_API drwav_uint32 drwav_bytes_to_u32 ( const drwav_uint8 * data )
 ```
 
-**Native result:** `drwav_uint32`.
+**Нативный результат:** `drwav_uint32`.
 
-**Форма вызова [`drwav_bytes_to_u32`](../audio.lm2#L2393):**
+**Форма вызова [`drwav_bytes_to_u32`](../audio.lm2#L4389):**
 
 ```lm2
 audio\dr_wav\drwav_bytes_to_u32(input_data)
@@ -271,15 +283,17 @@ audio\dr_wav\drwav_bytes_to_u32(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `data` | `@const_drwav_uint8` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_bytes_to_u64 ( const drwav_uint8 * data )
 ```
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_bytes_to_u64`](../audio.lm2#L2402):**
+**Форма вызова [`drwav_bytes_to_u64`](../audio.lm2#L4398):**
 
 ```lm2
 audio\dr_wav\drwav_bytes_to_u64(input_data)
@@ -299,8 +313,8 @@ audio\dr_wav\drwav_bytes_to_u64(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@c.drwav_int16` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_float_965ace7e6a` | — |
+| `pOut` | `@drwav_int16` | — |
+| `pIn` | `const_float_ptr` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -309,9 +323,9 @@ DRWAV_API void drwav_f32_to_s16 ( drwav_int16 * pOut , const float * pIn , size_
 
 function низкого уровня для преобразования выборок с плавающей запятой IEEE 32-bit в выборки 16-bit PCM со знаком.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_f32_to_s16`](../audio.lm2#L3342):**
+**Форма вызова [`drwav_f32_to_s16`](../audio.lm2#L3911):**
 
 ```lm2
 audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
@@ -329,8 +343,8 @@ audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@c.drwav_int32` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_float_965ace7e6a` | — |
+| `pOut` | `@drwav_int32` | — |
+| `pIn` | `const_float_ptr` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -339,9 +353,9 @@ DRWAV_API void drwav_f32_to_s32 ( drwav_int32 * pOut , const float * pIn , size_
 
 function низкого уровня для преобразования выборок с плавающей запятой IEEE 32-bit в выборки 32-bit PCM со знаком.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_f32_to_s32`](../audio.lm2#L3423):**
+**Форма вызова [`drwav_f32_to_s32`](../audio.lm2#L3992):**
 
 ```lm2
 audio\dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
@@ -360,7 +374,7 @@ audio\dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pOut` | `@float` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_double_229eb338aa` | — |
+| `pIn` | `const_double_ptr` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -369,9 +383,9 @@ DRWAV_API void drwav_f64_to_f32 ( float * pOut , const double * pIn , size_t sam
 
 function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки с плавающей запятой IEEE 32-bit.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_f64_to_f32`](../audio.lm2#L3550):**
+**Форма вызова [`drwav_f64_to_f32`](../audio.lm2#L4256):**
 
 ```lm2
 audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
@@ -389,8 +403,8 @@ audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@c.drwav_int16` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_double_229eb338aa` | — |
+| `pOut` | `@drwav_int16` | — |
+| `pIn` | `const_double_ptr` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -399,9 +413,9 @@ DRWAV_API void drwav_f64_to_s16 ( drwav_int16 * pOut , const double * pIn , size
 
 function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки 16-bit PCM со знаком.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_f64_to_s16`](../audio.lm2#L3275):**
+**Форма вызова [`drwav_f64_to_s16`](../audio.lm2#L3897):**
 
 ```lm2
 audio\dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
@@ -419,8 +433,8 @@ audio\dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@c.drwav_int32` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_double_229eb338aa` | — |
+| `pOut` | `@drwav_int32` | — |
+| `pIn` | `const_double_ptr` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -429,9 +443,9 @@ DRWAV_API void drwav_f64_to_s32 ( drwav_int32 * pOut , const double * pIn , size
 
 function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки 32-bit PCM со знаком.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_f64_to_s32`](../audio.lm2#L3356):**
+**Форма вызова [`drwav_f64_to_s32`](../audio.lm2#L3978):**
 
 ```lm2
 audio\dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
@@ -449,15 +463,17 @@ audio\dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFMT` | `c.lmx_media_dr_wav_readonly_drwav_fmt_02574b1a9e` | — |
+| `pFMT` | `@const_drwav_fmt` | — |
+
+**Тип результата LMX:** `drwav_uint16`.
 
 ```c
 DRWAV_API drwav_uint16 drwav_fmt_get_format ( const drwav_fmt * pFMT )
 ```
 
-**Native result:** `drwav_uint16`.
+**Нативный результат:** `drwav_uint16`.
 
-**Форма вызова [`drwav_fmt_get_format`](../audio.lm2#L2333):**
+**Форма вызова [`drwav_fmt_get_format`](../audio.lm2#L4342):**
 
 ```lm2
 audio\dr_wav\drwav_fmt_get_format(input_pFMT)
@@ -477,8 +493,10 @@ audio\dr_wav\drwav_fmt_get_format(input_pFMT)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
-| `b` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `a` | `@const_drwav_uint8` | — |
+| `b` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_fourcc_equal ( const drwav_uint8 * a , const char * b )
@@ -486,9 +504,9 @@ DRWAV_API drwav_bool32 drwav_fourcc_equal ( const drwav_uint8 * a , const char *
 
 Сравнивает четырехсимвольный код с целью проверки type фрагмента RIFF.
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_fourcc_equal`](../audio.lm2#L2566):**
+**Форма вызова [`drwav_fourcc_equal`](../audio.lm2#L3395):**
 
 ```lm2
 audio\dr_wav\drwav_fourcc_equal(input_a input_b)
@@ -507,7 +525,7 @@ audio\dr_wav\drwav_fourcc_equal(input_a input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
 
 ```c
 DRWAV_API void drwav_free ( void * p , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -515,9 +533,9 @@ DRWAV_API void drwav_free ( void * p , const drwav_allocation_callbacks * pAlloc
 
 Освобождает данные, которые были выделены внутри dr_wav.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_free`](../audio.lm2#L2689):**
+**Форма вызова [`drwav_free`](../audio.lm2#L3364):**
 
 ```lm2
 audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
@@ -535,8 +553,10 @@ audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `pCursor` | `@c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `pCursor` | `@drwav_uint64` | — |
+
+**Тип результата LMX:** `drwav_result`.
 
 ```c
 DRWAV_API drwav_result drwav_get_cursor_in_pcm_frames ( drwav * pWav , drwav_uint64 * pCursor )
@@ -544,9 +564,9 @@ DRWAV_API drwav_result drwav_get_cursor_in_pcm_frames ( drwav * pWav , drwav_uin
 
 Получает текущую позицию чтения в frame PCM.
 
-**Native result:** `drwav_result`.
+**Нативный результат:** `drwav_result`.
 
-**Форма вызова [`drwav_get_cursor_in_pcm_frames`](../audio.lm2#L3436):**
+**Форма вызова [`drwav_get_cursor_in_pcm_frames`](../audio.lm2#L4142):**
 
 ```lm2
 audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
@@ -564,8 +584,10 @@ audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `pLength` | `@c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `pLength` | `@drwav_uint64` | — |
+
+**Тип результата LMX:** `drwav_result`.
 
 ```c
 DRWAV_API drwav_result drwav_get_length_in_pcm_frames ( drwav * pWav , drwav_uint64 * pLength )
@@ -573,9 +595,9 @@ DRWAV_API drwav_result drwav_get_length_in_pcm_frames ( drwav * pWav , drwav_uin
 
 Получает длину файла.
 
-**Native result:** `drwav_result`.
+**Нативный результат:** `drwav_result`.
 
-**Форма вызова [`drwav_get_length_in_pcm_frames`](../audio.lm2#L3448):**
+**Форма вызова [`drwav_get_length_in_pcm_frames`](../audio.lm2#L4154):**
 
 ```lm2
 audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
@@ -593,8 +615,10 @@ audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_media_dr_wav_readonly_drwav_uint8_16_cc7e42d058` | — |
-| `b` | `c.lmx_media_dr_wav_readonly_drwav_uint8_16_cc7e42d058` | — |
+| `a` | `const_drwav_uint8_array_16` | — |
+| `b` | `const_drwav_uint8_array_16` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_guid_equal ( const drwav_uint8 a [ 16 ] , const drwav_uint8 b [ 16 ] )
@@ -602,9 +626,9 @@ DRWAV_API drwav_bool32 drwav_guid_equal ( const drwav_uint8 a [ 16 ] , const drw
 
 Сравнивает GUID с целью проверки type чанка Wave64.
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_guid_equal`](../audio.lm2#L2346):**
+**Форма вызова [`drwav_guid_equal`](../audio.lm2#L2967):**
 
 ```lm2
 audio\dr_wav\drwav_guid_equal(input_a input_b)
@@ -622,12 +646,14 @@ audio\dr_wav\drwav_guid_equal(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `onRead` | `c.drwav_read_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
-| `onTell` | `c.drwav_tell_proc` | — |
+| `pWav` | `@drwav` | — |
+| `onRead` | `drwav_read_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
+| `onTell` | `drwav_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -658,9 +684,9 @@ callback onChunk не вызывается для фрагментов WAVE ил
 
 См. также: drwav_init_file(), drwav_init_memory(), drwav_uninit()
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init`](../audio.lm2#L2736):**
+**Форма вызова [`drwav_init`](../audio.lm2#L3725):**
 
 ```lm2
 audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
@@ -678,23 +704,25 @@ audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `onRead` | `c.drwav_read_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
-| `onTell` | `c.drwav_tell_proc` | — |
-| `onChunk` | `c.drwav_chunk_proc` | — |
+| `pWav` | `@drwav` | — |
+| `onRead` | `drwav_read_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
+| `onTell` | `drwav_tell_proc` | — |
+| `onChunk` | `drwav_chunk_proc` | — |
 | `pReadSeekTellUserData` | `@` | — |
 | `pChunkUserData` | `@` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_ex ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , drwav_chunk_proc onChunk , void * pReadSeekTellUserData , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_ex`](../audio.lm2#L2715):**
+**Форма вызова [`drwav_init_ex`](../audio.lm2#L3682):**
 
 ```lm2
 audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell input_onChunk input_pReadSeekTellUserData input_pChunkUserData input_flags input_pAllocationCallbacks)
@@ -714,9 +742,11 @@ audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_char_ptr` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file ( drwav * pWav , const char * filename , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -726,9 +756,9 @@ DRWAV_API drwav_bool32 drwav_init_file ( drwav * pWav , const char * filename , 
 
 Он удерживает внутренний object FILE до вызова drwav_uninit(). Имейте это в виду, если вы кэшируете object drwav, поскольку операционная система может ограничить количество file handle, которые приложение может открыть в любой момент времени.
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_file`](../audio.lm2#L2967):**
+**Форма вызова [`drwav_init_file`](../audio.lm2#L3446):**
 
 ```lm2
 audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
@@ -746,20 +776,22 @@ audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallback
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `onChunk` | `c.drwav_chunk_proc` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_char_ptr` | — |
+| `onChunk` | `drwav_chunk_proc` | — |
 | `pChunkUserData` | `@` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_ex ( drwav * pWav , const char * filename , drwav_chunk_proc onChunk , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_file_ex`](../audio.lm2#L2952):**
+**Форма вызова [`drwav_init_file_ex`](../audio.lm2#L3415):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
@@ -779,20 +811,22 @@ audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pC
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `onChunk` | `c.drwav_chunk_proc` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `onChunk` | `drwav_chunk_proc` | — |
 | `pChunkUserData` | `@` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_ex_w ( drwav * pWav , const wchar_t * filename , drwav_chunk_proc onChunk , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_file_ex_w`](../audio.lm2#L3180):**
+**Форма вызова [`drwav_init_file_ex_w`](../audio.lm2#L3575):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
@@ -812,17 +846,19 @@ audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_w ( drwav * pWav , const wchar_t * filename , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_file_w`](../audio.lm2#L3210):**
+**Форма вызова [`drwav_init_file_w`](../audio.lm2#L3605):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallbacks)
@@ -842,18 +878,20 @@ audio\dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallba
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_char_ptr` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_with_metadata ( drwav * pWav , const char * filename , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_file_with_metadata`](../audio.lm2#L2932):**
+**Форма вызова [`drwav_init_file_with_metadata`](../audio.lm2#L3431):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags input_pAllocationCallbacks)
@@ -873,18 +911,20 @@ audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_with_metadata_w ( drwav * pWav , const wchar_t * filename , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_file_with_metadata_w`](../audio.lm2#L3196):**
+**Форма вызова [`drwav_init_file_with_metadata_w`](../audio.lm2#L3591):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_flags input_pAllocationCallbacks)
@@ -904,10 +944,12 @@ audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_fla
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_char_ptr` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -917,9 +959,9 @@ DRWAV_API drwav_bool32 drwav_init_file_write ( drwav * pWav , const char * filen
 
 Он удерживает внутренний object FILE до вызова drwav_uninit(). Имейте это в виду, если вы кэшируете object drwav, поскольку операционная система может ограничить количество file handle, которые приложение может открыть в любой момент времени.
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_file_write`](../audio.lm2#L3019):**
+**Форма вызова [`drwav_init_file_write`](../audio.lm2#L3498):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
@@ -937,19 +979,21 @@ audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalSampleCount` | `c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_char_ptr` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalSampleCount` | `drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_file_write_sequential`](../audio.lm2#L3002):**
+**Форма вызова [`drwav_init_file_write_sequential`](../audio.lm2#L3481):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
@@ -969,19 +1013,21 @@ audio\dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pF
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalPCMFrameCount` | `c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_char_ptr` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalPCMFrameCount` | `drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_file_write_sequential_pcm_frames`](../audio.lm2#L2985):**
+**Форма вызова [`drwav_init_file_write_sequential_pcm_frames`](../audio.lm2#L3464):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -1001,19 +1047,21 @@ audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filena
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalPCMFrameCount` | `c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalPCMFrameCount` | `drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames_w ( drwav * pWav , const wchar_t * filename , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_file_write_sequential_pcm_frames_w`](../audio.lm2#L3228):**
+**Форма вызова [`drwav_init_file_write_sequential_pcm_frames_w`](../audio.lm2#L3623):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -1033,19 +1081,21 @@ audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_file
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalSampleCount` | `c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalSampleCount` | `drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential_w ( drwav * pWav , const wchar_t * filename , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_file_write_sequential_w`](../audio.lm2#L3245):**
+**Форма вызова [`drwav_init_file_write_sequential_w`](../audio.lm2#L3640):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
@@ -1065,18 +1115,20 @@ audio\dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_w ( drwav * pWav , const wchar_t * filename , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_file_write_w`](../audio.lm2#L3261):**
+**Форма вызова [`drwav_init_file_write_w`](../audio.lm2#L3656):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
@@ -1096,10 +1148,12 @@ audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `pWav` | `@drwav` | — |
+| `data` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory ( drwav * pWav , const void * data , size_t dataSize , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1111,9 +1165,9 @@ DRWAV_API drwav_bool32 drwav_init_memory ( drwav * pWav , const void * data , si
 
 buffer должен содержать содержимое всего волнового файла, а не только данные выборки.
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_memory`](../audio.lm2#L3120):**
+**Форма вызова [`drwav_init_memory`](../audio.lm2#L3555):**
 
 ```lm2
 audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
@@ -1131,21 +1185,23 @@ audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAlloc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `pWav` | `@drwav` | — |
+| `data` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `onChunk` | `c.drwav_chunk_proc` | — |
+| `onChunk` | `drwav_chunk_proc` | — |
 | `pChunkUserData` | `@` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_ex ( drwav * pWav , const void * data , size_t dataSize , drwav_chunk_proc onChunk , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_memory_ex`](../audio.lm2#L3160):**
+**Форма вызова [`drwav_init_memory_ex`](../audio.lm2#L3520):**
 
 ```lm2
 audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
@@ -1165,19 +1221,21 @@ audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onC
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `pWav` | `@drwav` | — |
+| `data` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_with_metadata ( drwav * pWav , const void * data , size_t dataSize , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_memory_with_metadata`](../audio.lm2#L3138):**
+**Форма вызова [`drwav_init_memory_with_metadata`](../audio.lm2#L3538):**
 
 ```lm2
 audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSize input_flags input_pAllocationCallbacks)
@@ -1197,11 +1255,13 @@ audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSiz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
+| `pWav` | `@drwav` | — |
 | `ppData` | `@@` | — |
 | `pDataSize` | `@size_t` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_write ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1213,9 +1273,9 @@ dr_wav будет управлять выделением memory, однако �
 
 buffer останется выделенным даже после вызова drwav_uninit(). buffer не следует считать действительным до тех пор, пока не будет вызван drwav_uninit().
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_memory_write`](../audio.lm2#L3467):**
+**Форма вызова [`drwav_init_memory_write`](../audio.lm2#L4212):**
 
 ```lm2
 audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
@@ -1233,20 +1293,22 @@ audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
+| `pWav` | `@drwav` | — |
 | `ppData` | `@@` | — |
 | `pDataSize` | `@size_t` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalSampleCount` | `c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalSampleCount` | `drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_write_sequential ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_memory_write_sequential`](../audio.lm2#L3506):**
+**Форма вызова [`drwav_init_memory_write_sequential`](../audio.lm2#L4193):**
 
 ```lm2
 audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pDataSize input_pFormat input_totalSampleCount input_pAllocationCallbacks)
@@ -1266,20 +1328,22 @@ audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pD
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
+| `pWav` | `@drwav` | — |
 | `ppData` | `@@` | — |
 | `pDataSize` | `@size_t` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalPCMFrameCount` | `c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalPCMFrameCount` | `drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_write_sequential_pcm_frames ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_memory_write_sequential_pcm_frames`](../audio.lm2#L3487):**
+**Форма вызова [`drwav_init_memory_write_sequential_pcm_frames`](../audio.lm2#L4174):**
 
 ```lm2
 audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppData input_pDataSize input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -1299,21 +1363,23 @@ audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppDa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `onRead` | `c.drwav_read_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
-| `onTell` | `c.drwav_tell_proc` | — |
+| `pWav` | `@drwav` | — |
+| `onRead` | `drwav_read_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
+| `onTell` | `drwav_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_with_metadata ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_with_metadata`](../audio.lm2#L2758):**
+**Форма вызова [`drwav_init_with_metadata`](../audio.lm2#L3704):**
 
 ```lm2
 audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_flags input_pAllocationCallbacks)
@@ -1333,12 +1399,14 @@ audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `onWrite` | `c.drwav_write_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
+| `pWav` | `@drwav` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `onWrite` | `drwav_write_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
 | `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write ( drwav * pWav , const drwav_data_format * pFormat , drwav_write_proc onWrite , drwav_seek_proc onSeek , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1361,9 +1429,9 @@ pUserData [in, необязательно] pointer на данные, опред
 
 См. также: drwav_init_file_write(), drwav_init_memory_write(), drwav_uninit()
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_write`](../audio.lm2#L3103):**
+**Форма вызова [`drwav_init_write`](../audio.lm2#L4129):**
 
 ```lm2
 audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
@@ -1381,20 +1449,22 @@ audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSee
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalSampleCount` | `c.drwav_uint64` | — |
-| `onWrite` | `c.drwav_write_proc` | — |
+| `pWav` | `@drwav` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalSampleCount` | `drwav_uint64` | — |
+| `onWrite` | `drwav_write_proc` | — |
 | `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write_sequential ( drwav * pWav , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , drwav_write_proc onWrite , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_write_sequential`](../audio.lm2#L3082):**
+**Форма вызова [`drwav_init_write_sequential`](../audio.lm2#L4084):**
 
 ```lm2
 audio\dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSampleCount input_onWrite input_pUserData input_pAllocationCallbacks)
@@ -1414,20 +1484,22 @@ audio\dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSam
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalPCMFrameCount` | `c.drwav_uint64` | — |
-| `onWrite` | `c.drwav_write_proc` | — |
+| `pWav` | `@drwav` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalPCMFrameCount` | `drwav_uint64` | — |
+| `onWrite` | `drwav_write_proc` | — |
 | `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write_sequential_pcm_frames ( drwav * pWav , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , drwav_write_proc onWrite , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_write_sequential_pcm_frames`](../audio.lm2#L3063):**
+**Форма вызова [`drwav_init_write_sequential_pcm_frames`](../audio.lm2#L4065):**
 
 ```lm2
 audio\dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat input_totalPCMFrameCount input_onWrite input_pUserData input_pAllocationCallbacks)
@@ -1447,22 +1519,24 @@ audio\dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `onWrite` | `c.drwav_write_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
+| `pWav` | `@drwav` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `onWrite` | `drwav_write_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
 | `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
-| `pMetadata` | `@c.drwav_metadata` | — |
-| `metadataCount` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pMetadata` | `@drwav_metadata` | — |
+| `metadataCount` | `drwav_uint32` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write_with_metadata ( drwav * pWav , const drwav_data_format * pFormat , drwav_write_proc onWrite , drwav_seek_proc onSeek , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks , drwav_metadata * pMetadata , drwav_uint32 metadataCount )
 ```
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_init_write_with_metadata`](../audio.lm2#L3043):**
+**Форма вызова [`drwav_init_write_with_metadata`](../audio.lm2#L4108):**
 
 ```lm2
 audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks input_pMetadata input_metadataCount)
@@ -1483,7 +1557,7 @@ audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWri
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pOut` | `@float` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -1492,9 +1566,9 @@ DRWAV_API void drwav_mulaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , siz
 
 function низкого уровня для преобразования выборок U-law в выборки IEEE 32-bit с плавающей запятой.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_mulaw_to_f32`](../audio.lm2#L3600):**
+**Форма вызова [`drwav_mulaw_to_f32`](../audio.lm2#L4306):**
 
 ```lm2
 audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
@@ -1512,8 +1586,8 @@ audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@c.drwav_int16` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int16` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -1522,9 +1596,9 @@ DRWAV_API void drwav_mulaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn
 
 function низкого уровня для преобразования выборок U-law в подписанные 16-битные выборки PCM.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_mulaw_to_s16`](../audio.lm2#L3311):**
+**Форма вызова [`drwav_mulaw_to_s16`](../audio.lm2#L3947):**
 
 ```lm2
 audio\dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
@@ -1542,8 +1616,8 @@ audio\dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@c.drwav_int32` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int32` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -1552,9 +1626,9 @@ DRWAV_API void drwav_mulaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn
 
 function низкого уровня для преобразования выборок U-law в подписанные 32-битные выборки PCM.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_mulaw_to_s32`](../audio.lm2#L3392):**
+**Форма вызова [`drwav_mulaw_to_s32`](../audio.lm2#L4028):**
 
 ```lm2
 audio\dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
@@ -1572,22 +1646,24 @@ audio\dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `c.drwav_read_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
-| `onTell` | `c.drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
+| `onTell` | `drwav_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@float`.
 
 ```c
 DRWAV_API float * drwav_open_and_read_pcm_frames_f32 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`drwav_open_and_read_pcm_frames_f32`](../audio.lm2#L2435):**
+**Форма вызова [`drwav_open_and_read_pcm_frames_f32`](../audio.lm2#L3328):**
 
 ```lm2
 audio\dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1607,14 +1683,16 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `c.drwav_read_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
-| `onTell` | `c.drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
+| `onTell` | `drwav_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drwav_int16`.
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_and_read_pcm_frames_s16 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1624,9 +1702,9 @@ DRWAV_API drwav_int16 * drwav_open_and_read_pcm_frames_s16 ( drwav_read_proc onR
 
 return value — это выделенный в heap buffer, содержащий аудиоданные. Используйте drwav_free(), чтобы освободить buffer.
 
-**Native result:** `drwav_int16 *`.
+**Нативный результат:** `drwav_int16 *`.
 
-**Форма вызова [`drwav_open_and_read_pcm_frames_s16`](../audio.lm2#L2482):**
+**Форма вызова [`drwav_open_and_read_pcm_frames_s16`](../audio.lm2#L3352):**
 
 ```lm2
 audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1644,22 +1722,24 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `c.drwav_read_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
-| `onTell` | `c.drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
+| `onTell` | `drwav_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drwav_int32`.
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_and_read_pcm_frames_s32 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_int32 *`.
+**Нативный результат:** `drwav_int32 *`.
 
-**Форма вызова [`drwav_open_and_read_pcm_frames_s32`](../audio.lm2#L2458):**
+**Форма вызова [`drwav_open_and_read_pcm_frames_s32`](../audio.lm2#L3305):**
 
 ```lm2
 audio\dr_wav\drwav_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1679,19 +1759,21 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `filename` | `const_char_ptr` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@float`.
 
 ```c
 DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`drwav_open_file_and_read_pcm_frames_f32`](../audio.lm2#L2535):**
+**Форма вызова [`drwav_open_file_and_read_pcm_frames_f32`](../audio.lm2#L3170):**
 
 ```lm2
 audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1711,19 +1793,21 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(input_filename input_channe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@float`.
 
 ```c
 DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32_w ( const wchar_t * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`drwav_open_file_and_read_pcm_frames_f32_w`](../audio.lm2#L2677):**
+**Форма вызова [`drwav_open_file_and_read_pcm_frames_f32_w`](../audio.lm2#L3281):**
 
 ```lm2
 audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1743,11 +1827,13 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_chan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `filename` | `const_char_ptr` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drwav_int16`.
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1757,9 +1843,9 @@ DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16 ( const char * f
 
 return value — это выделенный в heap buffer, содержащий аудиоданные. Используйте drwav_free(), чтобы освободить buffer.
 
-**Native result:** `drwav_int16 *`.
+**Нативный результат:** `drwav_int16 *`.
 
-**Форма вызова [`drwav_open_file_and_read_pcm_frames_s16`](../audio.lm2#L2501):**
+**Форма вызова [`drwav_open_file_and_read_pcm_frames_s16`](../audio.lm2#L3153):**
 
 ```lm2
 audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1777,19 +1863,21 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drwav_int16`.
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16_w ( const wchar_t * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_int16 *`.
+**Нативный результат:** `drwav_int16 *`.
 
-**Форма вызова [`drwav_open_file_and_read_pcm_frames_s16_w`](../audio.lm2#L2643):**
+**Форма вызова [`drwav_open_file_and_read_pcm_frames_s16_w`](../audio.lm2#L3264):**
 
 ```lm2
 audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1809,19 +1897,21 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(input_filename input_chan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `filename` | `const_char_ptr` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drwav_int32`.
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_int32 *`.
+**Нативный результат:** `drwav_int32 *`.
 
-**Форма вызова [`drwav_open_file_and_read_pcm_frames_s32`](../audio.lm2#L2518):**
+**Форма вызова [`drwav_open_file_and_read_pcm_frames_s32`](../audio.lm2#L3135):**
 
 ```lm2
 audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1841,19 +1931,21 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(input_filename input_channe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drwav_int32`.
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32_w ( const wchar_t * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_int32 *`.
+**Нативный результат:** `drwav_int32 *`.
 
-**Форма вызова [`drwav_open_file_and_read_pcm_frames_s32_w`](../audio.lm2#L2660):**
+**Форма вызова [`drwav_open_file_and_read_pcm_frames_s32_w`](../audio.lm2#L3247):**
 
 ```lm2
 audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1873,20 +1965,22 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(input_filename input_chan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `data` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@float`.
 
 ```c
 DRWAV_API float * drwav_open_memory_and_read_pcm_frames_f32 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`drwav_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L2605):**
+**Форма вызова [`drwav_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L3210):**
 
 ```lm2
 audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1906,12 +2000,14 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `data` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drwav_int16`.
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_memory_and_read_pcm_frames_s16 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1921,9 +2017,9 @@ DRWAV_API drwav_int16 * drwav_open_memory_and_read_pcm_frames_s16 ( const void *
 
 return value — это выделенный в heap buffer, содержащий аудиоданные. Используйте drwav_free(), чтобы освободить buffer.
 
-**Native result:** `drwav_int16 *`.
+**Нативный результат:** `drwav_int16 *`.
 
-**Форма вызова [`drwav_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L2625):**
+**Форма вызова [`drwav_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L3191):**
 
 ```lm2
 audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1941,20 +2037,22 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `data` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drwav_int32`.
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_memory_and_read_pcm_frames_s32 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drwav_int32 *`.
+**Нативный результат:** `drwav_int32 *`.
 
-**Форма вызова [`drwav_open_memory_and_read_pcm_frames_s32`](../audio.lm2#L2586):**
+**Форма вызова [`drwav_open_memory_and_read_pcm_frames_s32`](../audio.lm2#L3229):**
 
 ```lm2
 audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1974,9 +2072,11 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )
@@ -1992,9 +2092,9 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames ( drwav * pWav , drwav_uint64 frame
 
 pBufferOut может быть NULL, и в этом случае будет выполнен поиск.
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_read_pcm_frames`](../audio.lm2#L2815):**
+**Форма вызова [`drwav_read_pcm_frames`](../audio.lm2#L3782):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
@@ -2012,17 +2112,19 @@ audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_be ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )
 ```
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_read_pcm_frames_be`](../audio.lm2#L2822):**
+**Форма вызова [`drwav_read_pcm_frames_be`](../audio.lm2#L3789):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBufferOut)
@@ -2042,9 +2144,11 @@ audio\dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBuffe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@float` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32 ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )
@@ -2058,9 +2162,9 @@ pBufferOut может быть NULL, и в этом случае будет вы
 
 Если return value меньше <framesToRead>, это означает, что достигнут конец файла.
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_read_pcm_frames_f32`](../audio.lm2#L2902):**
+**Форма вызова [`drwav_read_pcm_frames_f32`](../audio.lm2#L3869):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBufferOut)
@@ -2078,17 +2182,19 @@ audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBuff
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@float` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32be ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )
 ```
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_read_pcm_frames_f32be`](../audio.lm2#L2909):**
+**Форма вызова [`drwav_read_pcm_frames_f32be`](../audio.lm2#L3876):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_f32be(input_pWav input_framesToRead input_pBufferOut)
@@ -2108,17 +2214,19 @@ audio\dr_wav\drwav_read_pcm_frames_f32be(input_pWav input_framesToRead input_pBu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@float` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32le ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )
 ```
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_read_pcm_frames_f32le`](../audio.lm2#L2916):**
+**Форма вызова [`drwav_read_pcm_frames_f32le`](../audio.lm2#L3883):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_f32le(input_pWav input_framesToRead input_pBufferOut)
@@ -2138,17 +2246,19 @@ audio\dr_wav\drwav_read_pcm_frames_f32le(input_pWav input_framesToRead input_pBu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_le ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )
 ```
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_read_pcm_frames_le`](../audio.lm2#L2829):**
+**Форма вызова [`drwav_read_pcm_frames_le`](../audio.lm2#L3796):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBufferOut)
@@ -2168,9 +2278,11 @@ audio\dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBuffe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
-| `pBufferOut` | `@c.drwav_int16` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
+| `pBufferOut` | `@drwav_int16` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16 ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )
@@ -2184,9 +2296,9 @@ pBufferOut может быть NULL, и в этом случае будет вы
 
 Если return value меньше <framesToRead>, это означает, что достигнут конец файла.
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_read_pcm_frames_s16`](../audio.lm2#L2844):**
+**Форма вызова [`drwav_read_pcm_frames_s16`](../audio.lm2#L3811):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBufferOut)
@@ -2204,17 +2316,19 @@ audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBuff
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
-| `pBufferOut` | `@c.drwav_int16` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
+| `pBufferOut` | `@drwav_int16` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16be ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )
 ```
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_read_pcm_frames_s16be`](../audio.lm2#L2851):**
+**Форма вызова [`drwav_read_pcm_frames_s16be`](../audio.lm2#L3818):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s16be(input_pWav input_framesToRead input_pBufferOut)
@@ -2234,17 +2348,19 @@ audio\dr_wav\drwav_read_pcm_frames_s16be(input_pWav input_framesToRead input_pBu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
-| `pBufferOut` | `@c.drwav_int16` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
+| `pBufferOut` | `@drwav_int16` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16le ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )
 ```
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_read_pcm_frames_s16le`](../audio.lm2#L2858):**
+**Форма вызова [`drwav_read_pcm_frames_s16le`](../audio.lm2#L3825):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBufferOut)
@@ -2264,9 +2380,11 @@ audio\dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
-| `pBufferOut` | `@c.drwav_int32` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
+| `pBufferOut` | `@drwav_int32` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32 ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )
@@ -2280,9 +2398,9 @@ pBufferOut может быть NULL, и в этом случае будет вы
 
 Если return value меньше <framesToRead>, это означает, что достигнут конец файла.
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_read_pcm_frames_s32`](../audio.lm2#L2873):**
+**Форма вызова [`drwav_read_pcm_frames_s32`](../audio.lm2#L3840):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBufferOut)
@@ -2300,17 +2418,19 @@ audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBuff
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
-| `pBufferOut` | `@c.drwav_int32` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
+| `pBufferOut` | `@drwav_int32` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32be ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )
 ```
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_read_pcm_frames_s32be`](../audio.lm2#L2880):**
+**Форма вызова [`drwav_read_pcm_frames_s32be`](../audio.lm2#L3847):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s32be(input_pWav input_framesToRead input_pBufferOut)
@@ -2330,17 +2450,19 @@ audio\dr_wav\drwav_read_pcm_frames_s32be(input_pWav input_framesToRead input_pBu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
-| `pBufferOut` | `@c.drwav_int32` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
+| `pBufferOut` | `@drwav_int32` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32le ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )
 ```
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_read_pcm_frames_s32le`](../audio.lm2#L2887):**
+**Форма вызова [`drwav_read_pcm_frames_s32le`](../audio.lm2#L3854):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBufferOut)
@@ -2360,9 +2482,11 @@ audio\dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
+| `pWav` | `@drwav` | — |
 | `bytesToRead` | `size_t` | — |
 | `pBufferOut` | `@` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 DRWAV_API size_t drwav_read_raw ( drwav * pWav , size_t bytesToRead , void * pBufferOut )
@@ -2378,9 +2502,9 @@ pBufferOut может быть NULL, и в этом случае будет вы
 
 Возвращает количество фактически прочитанных byte.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`drwav_read_raw`](../audio.lm2#L3536):**
+**Форма вызова [`drwav_read_raw`](../audio.lm2#L4242):**
 
 ```lm2
 audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
@@ -2399,7 +2523,7 @@ audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pOut` | `@float` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int16_9250b515d7` | — |
+| `pIn` | `@const_drwav_int16` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2408,9 +2532,9 @@ DRWAV_API void drwav_s16_to_f32 ( float * pOut , const drwav_int16 * pIn , size_
 
 function низкого уровня для преобразования signed 16-битных выборок PCM в IEEE 32-bit выборки с плавающей запятой.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_s16_to_f32`](../audio.lm2#L3564):**
+**Форма вызова [`drwav_s16_to_f32`](../audio.lm2#L4270):**
 
 ```lm2
 audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
@@ -2428,8 +2552,8 @@ audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@c.drwav_int32` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int16_9250b515d7` | — |
+| `pOut` | `@drwav_int32` | — |
+| `pIn` | `@const_drwav_int16` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2438,9 +2562,9 @@ DRWAV_API void drwav_s16_to_s32 ( drwav_int32 * pOut , const drwav_int16 * pIn ,
 
 function низкого уровня для преобразования signed 16-битных выборок PCM в подписанные 32-битовые выборки PCM.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_s16_to_s32`](../audio.lm2#L3370):**
+**Форма вызова [`drwav_s16_to_s32`](../audio.lm2#L4006):**
 
 ```lm2
 audio\dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
@@ -2459,7 +2583,7 @@ audio\dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pOut` | `@float` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2468,9 +2592,9 @@ DRWAV_API void drwav_s24_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_
 
 function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы IEEE 32-bit с плавающей запятой.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_s24_to_f32`](../audio.lm2#L3609):**
+**Форма вызова [`drwav_s24_to_f32`](../audio.lm2#L4315):**
 
 ```lm2
 audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
@@ -2488,8 +2612,8 @@ audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@c.drwav_int16` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int16` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2498,9 +2622,9 @@ DRWAV_API void drwav_s24_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn ,
 
 function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы 16-bit PCM со знаком.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_s24_to_s16`](../audio.lm2#L3320):**
+**Форма вызова [`drwav_s24_to_s16`](../audio.lm2#L3956):**
 
 ```lm2
 audio\dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
@@ -2518,8 +2642,8 @@ audio\dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@c.drwav_int32` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int32` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2528,9 +2652,9 @@ DRWAV_API void drwav_s24_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn ,
 
 function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы 32-bit PCM со знаком.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_s24_to_s32`](../audio.lm2#L3401):**
+**Форма вызова [`drwav_s24_to_s32`](../audio.lm2#L4037):**
 
 ```lm2
 audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
@@ -2549,7 +2673,7 @@ audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pOut` | `@float` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int32_c8f796e693` | — |
+| `pIn` | `@const_drwav_int32` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2558,9 +2682,9 @@ DRWAV_API void drwav_s32_to_f32 ( float * pOut , const drwav_int32 * pIn , size_
 
 function низкого уровня для преобразования signed 32-битных выборок PCM в IEEE 32-bit выборки с плавающей запятой.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_s32_to_f32`](../audio.lm2#L3578):**
+**Форма вызова [`drwav_s32_to_f32`](../audio.lm2#L4284):**
 
 ```lm2
 audio\dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
@@ -2578,8 +2702,8 @@ audio\dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@c.drwav_int16` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int32_c8f796e693` | — |
+| `pOut` | `@drwav_int16` | — |
+| `pIn` | `@const_drwav_int32` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2588,9 +2712,9 @@ DRWAV_API void drwav_s32_to_s16 ( drwav_int16 * pOut , const drwav_int32 * pIn ,
 
 function низкого уровня для преобразования signed 32-битных выборок PCM в подписанные 16-битовые выборки PCM.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_s32_to_s16`](../audio.lm2#L3289):**
+**Форма вызова [`drwav_s32_to_s16`](../audio.lm2#L3925):**
 
 ```lm2
 audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
@@ -2608,8 +2732,10 @@ audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `targetFrameIndex` | `c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `targetFrameIndex` | `drwav_uint64` | — |
+
+**Тип результата LMX:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_seek_to_pcm_frame ( drwav * pWav , drwav_uint64 targetFrameIndex )
@@ -2619,9 +2745,9 @@ DRWAV_API drwav_bool32 drwav_seek_to_pcm_frame ( drwav * pWav , drwav_uint64 tar
 
 Возвращает true в случае успеха; ложь в противном случае.
 
-**Native result:** `drwav_bool32`.
+**Нативный результат:** `drwav_bool32`.
 
-**Форма вызова [`drwav_seek_to_pcm_frame`](../audio.lm2#L2771):**
+**Форма вызова [`drwav_seek_to_pcm_frame`](../audio.lm2#L3738):**
 
 ```lm2
 audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
@@ -2639,7 +2765,9 @@ audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
+| `pWav` | `@drwav` | — |
+
+**Тип результата LMX:** `@drwav_metadata`.
 
 ```c
 DRWAV_API drwav_metadata * drwav_take_ownership_of_metadata ( drwav * pWav )
@@ -2651,9 +2779,9 @@ DRWAV_API drwav_metadata * drwav_take_ownership_of_metadata ( drwav * pWav )
 
 Вы должны освободить данные, возвращаемые этой function, с помощью drwav_free().
 
-**Native result:** `drwav_metadata *`.
+**Нативный результат:** `drwav_metadata *`.
 
-**Форма вызова [`drwav_take_ownership_of_metadata`](../audio.lm2#L3648):**
+**Форма вызова [`drwav_take_ownership_of_metadata`](../audio.lm2#L4429):**
 
 ```lm2
 audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
@@ -2671,10 +2799,12 @@ audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalFrameCount` | `c.drwav_uint64` | — |
-| `pMetadata` | `@c.drwav_metadata` | — |
-| `metadataCount` | `c.drwav_uint32` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalFrameCount` | `drwav_uint64` | — |
+| `pMetadata` | `@drwav_metadata` | — |
+| `metadataCount` | `drwav_uint32` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_target_write_size_bytes ( const drwav_data_format * pFormat , drwav_uint64 totalFrameCount , drwav_metadata * pMetadata , drwav_uint32 metadataCount )
@@ -2692,9 +2822,9 @@ argument метаданных может быть NULL, что означает 
 
 См. также: drwav_init_write(), drwav_init_file_write(), drwav_init_memory_write()
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_target_write_size_bytes`](../audio.lm2#L2553):**
+**Форма вызова [`drwav_target_write_size_bytes`](../audio.lm2#L3382):**
 
 ```lm2
 audio\dr_wav\drwav_target_write_size_bytes(input_pFormat input_totalFrameCount input_pMetadata input_metadataCount)
@@ -2713,7 +2843,7 @@ audio\dr_wav\drwav_target_write_size_bytes(input_pFormat input_totalFrameCount i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pOut` | `@float` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2722,9 +2852,9 @@ DRWAV_API void drwav_u8_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t
 
 function низкого уровня для преобразования unsigned выборок 8-bit PCM в выборки с плавающей запятой IEEE 32-bit.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_u8_to_f32`](../audio.lm2#L3617):**
+**Форма вызова [`drwav_u8_to_f32`](../audio.lm2#L4323):**
 
 ```lm2
 audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
@@ -2742,8 +2872,8 @@ audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@c.drwav_int16` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int16` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2752,9 +2882,9 @@ DRWAV_API void drwav_u8_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , 
 
 function низкого уровня для преобразования unsigned 8-битных выборок PCM в signed 16-битовые выборки PCM.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_u8_to_s16`](../audio.lm2#L3328):**
+**Форма вызова [`drwav_u8_to_s16`](../audio.lm2#L3964):**
 
 ```lm2
 audio\dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
@@ -2772,8 +2902,8 @@ audio\dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@c.drwav_int32` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int32` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2782,9 +2912,9 @@ DRWAV_API void drwav_u8_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , 
 
 function низкого уровня для преобразования unsigned 8-битных выборок PCM в signed 32-битовые выборки PCM.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_u8_to_s32`](../audio.lm2#L3409):**
+**Форма вызова [`drwav_u8_to_s32`](../audio.lm2#L4045):**
 
 ```lm2
 audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
@@ -2802,7 +2932,9 @@ audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
+| `pWav` | `@drwav` | — |
+
+**Тип результата LMX:** `drwav_result`.
 
 ```c
 DRWAV_API drwav_result drwav_uninit ( drwav * pWav )
@@ -2812,9 +2944,9 @@ DRWAV_API drwav_result drwav_uninit ( drwav * pWav )
 
 Используйте это только для object, инициализированных с помощью function drwav_init*() (drwav_init(), drwav_init_ex(), drwav_init_write(), drwav_init_write_sequential()).
 
-**Native result:** `drwav_result`.
+**Нативный результат:** `drwav_result`.
 
-**Форма вызова [`drwav_uninit`](../audio.lm2#L3637):**
+**Форма вызова [`drwav_uninit`](../audio.lm2#L4418):**
 
 ```lm2
 audio\dr_wav\drwav_uninit(input_pWav)
@@ -2832,9 +2964,9 @@ audio\dr_wav\drwav_uninit(input_pWav)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMajor` | `@c.drwav_uint32` | — |
-| `pMinor` | `@c.drwav_uint32` | — |
-| `pRevision` | `@c.drwav_uint32` | — |
+| `pMajor` | `@drwav_uint32` | — |
+| `pMinor` | `@drwav_uint32` | — |
+| `pRevision` | `@drwav_uint32` | — |
 
 ```c
 DRWAV_API void drwav_version ( drwav_uint32 * pMajor , drwav_uint32 * pMinor , drwav_uint32 * pRevision )
@@ -2842,9 +2974,9 @@ DRWAV_API void drwav_version ( drwav_uint32 * pMajor , drwav_uint32 * pMinor , d
 
 flag для передачи в drwav_init_ex() и т. д.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drwav_version`](../audio.lm2#L3662):**
+**Форма вызова [`drwav_version`](../audio.lm2#L4443):**
 
 ```lm2
 audio\dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
@@ -2862,13 +2994,15 @@ audio\dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 DRWAV_API const char * drwav_version_string ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`drwav_version_string`](../audio.lm2#L3626):**
+**Форма вызова [`drwav_version_string`](../audio.lm2#L4332):**
 
 ```lm2
 audio\dr_wav\drwav_version_string()
@@ -2888,9 +3022,11 @@ audio\dr_wav\drwav_version_string()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToWrite` | `c.drwav_uint64` | — |
-| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `pWav` | `@drwav` | — |
+| `framesToWrite` | `drwav_uint64` | — |
+| `pData` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_write_pcm_frames ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )
@@ -2902,9 +3038,9 @@ DRWAV_API drwav_uint64 drwav_write_pcm_frames ( drwav * pWav , drwav_uint64 fram
 
 Входные образцы должны быть в byte order с прямым byte order. В архитектурах с прямым byte order входные данные будут преобразованы в формат с прямым byte order. Используйте drwav_write_raw() для записи необработанных аудиоданных без выполнения какого-либо преобразования.
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_write_pcm_frames`](../audio.lm2#L2786):**
+**Форма вызова [`drwav_write_pcm_frames`](../audio.lm2#L3753):**
 
 ```lm2
 audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
@@ -2922,17 +3058,19 @@ audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToWrite` | `c.drwav_uint64` | — |
-| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `pWav` | `@drwav` | — |
+| `framesToWrite` | `drwav_uint64` | — |
+| `pData` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_write_pcm_frames_be ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )
 ```
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_write_pcm_frames_be`](../audio.lm2#L2793):**
+**Форма вызова [`drwav_write_pcm_frames_be`](../audio.lm2#L3760):**
 
 ```lm2
 audio\dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pData)
@@ -2952,17 +3090,19 @@ audio\dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pDat
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToWrite` | `c.drwav_uint64` | — |
-| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `pWav` | `@drwav` | — |
+| `framesToWrite` | `drwav_uint64` | — |
+| `pData` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_write_pcm_frames_le ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )
 ```
 
-**Native result:** `drwav_uint64`.
+**Нативный результат:** `drwav_uint64`.
 
-**Форма вызова [`drwav_write_pcm_frames_le`](../audio.lm2#L2800):**
+**Форма вызова [`drwav_write_pcm_frames_le`](../audio.lm2#L3767):**
 
 ```lm2
 audio\dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pData)
@@ -2982,9 +3122,11 @@ audio\dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pDat
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
+| `pWav` | `@drwav` | — |
 | `bytesToWrite` | `size_t` | — |
-| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `pData` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 DRWAV_API size_t drwav_write_raw ( drwav * pWav , size_t bytesToWrite , const void * pData )
@@ -2994,9 +3136,9 @@ DRWAV_API size_t drwav_write_raw ( drwav * pWav , size_t bytesToWrite , const vo
 
 Возвращает количество фактически записанных byte. Если оно отличается от bytesToWrite, это указывает на ошибку.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`drwav_write_raw`](../audio.lm2#L3521):**
+**Форма вызова [`drwav_write_raw`](../audio.lm2#L4227):**
 
 ```lm2
 audio\dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
